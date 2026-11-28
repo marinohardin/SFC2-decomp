@@ -1,4 +1,4 @@
-#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tESGLance.h"
 #include "unsorted/tNetMsg_kCreateDirect.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
@@ -6,15 +6,6 @@
 
 extern tEntityMgr g_008e1060;
 extern double g_00799f68;
-
-// HYPOTHESIS: tESGLance (RTTI) derives from tBaseWeapon; this unit's function sits among its
-// vtable entries and calls its 0x004de01f.
-class tESGLance : public tBaseWeapon
-{
-public:
-	int fn_004de01f();
-	void fn_004de035(float param_1);
-};
 
 // HYPOTHESIS: sends the create message for the lance's shot to its target, delayed by the
 // frame time plus three times the argument.
