@@ -377,4 +377,76 @@ public:
 	virtual char* vfunction3();
 };
 
+class tDisruptor1_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDisruptor1_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDisruptorF_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDisruptorF_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tStandard_Fusion_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tStandard_Fusion_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tStandard_Fusion_Fighter_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tStandard_Fusion_Fighter_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tHeavy_Photon_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tHeavy_Photon_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tStandard_Hellbore_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tStandard_Hellbore_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tStandard_Hellbore_Fighter_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tStandard_Hellbore_Fighter_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tStandard_Photon_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tStandard_Photon_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tStandard_Photon_Fighter_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tStandard_Photon_Fighter_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
 #endif	// tWeaponMgr__tWeaponCreator_h

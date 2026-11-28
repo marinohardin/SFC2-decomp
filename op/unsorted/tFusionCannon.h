@@ -1,0 +1,23 @@
+//	tFusionCannon.h: tFusionCannon, the fusion cannon, a weapon system, as its creator uses it.
+// Evidence:  class (RTTI; original file unknown). Constructor 0x004de348 is called from its creators
+//            with an allocation of 0x480 bytes.
+
+#ifndef tFusionCannon_h
+#define tFusionCannon_h 1
+
+#include "unsorted/tBaseWeapon.h"
+
+// HYPOTHESIS: only what the creators use is declared; the slots they call are tBaseWeapon's.
+class tFusionCannon : public tBaseWeapon
+{
+public:
+	// 0x004de348: (owner, a four-integer value), as tPlasmaLauncher's.
+	tFusionCannon(int param_1, fn_004e1e99_arg* param_2);
+
+	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
+	char pad14c[0x480 - 0x14c];
+};
+
+typedef char tFusionCannon_size_is_0x480[ sizeof( tFusionCannon ) == 0x480 ? 1 : -1 ];
+
+#endif	// tFusionCannon_h

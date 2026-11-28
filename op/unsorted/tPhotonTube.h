@@ -1,0 +1,23 @@
+//	tPhotonTube.h: tPhotonTube, a photon tube, a weapon system, as its creator uses it.
+// Evidence:  class (RTTI; original file unknown). Constructor 0x004e65ea is called from its creators
+//            with an allocation of 0x478 bytes.
+
+#ifndef tPhotonTube_h
+#define tPhotonTube_h 1
+
+#include "unsorted/tBaseWeapon.h"
+
+// HYPOTHESIS: only what the creators use is declared; the slots they call are tBaseWeapon's.
+class tPhotonTube : public tBaseWeapon
+{
+public:
+	// 0x004e65ea: (owner, a four-integer value), as tPlasmaLauncher's.
+	tPhotonTube(int param_1, fn_004e1e99_arg* param_2);
+
+	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
+	char pad14c[0x478 - 0x14c];
+};
+
+typedef char tPhotonTube_size_is_0x478[ sizeof( tPhotonTube ) == 0x478 ? 1 : -1 ];
+
+#endif	// tPhotonTube_h
