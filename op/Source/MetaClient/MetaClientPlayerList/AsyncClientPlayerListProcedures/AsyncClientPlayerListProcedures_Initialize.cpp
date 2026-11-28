@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      Source/MetaClient/MetaClientPlayerList/AsyncClientPlayerListProcedures/AsyncClientPlayerListProcedures_Initialize.cpp
-// Functions: 0x00601f08 to 0x00601fec, 4 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+namespace nAsyncClientPlayerListProcedures
+{
+
+	// Name from the exe's RTTI (.?AVtInitialize@nAsyncClientPlayerListProcedures@@).
+	class tInitialize : public nSwitch::tAsyncProcedure
+	{
+	public:
+		virtual ~tInitialize();
+	};
+
+};
+
+using namespace nAsyncClientPlayerListProcedures;
+
+// FUNCTION: STARFLEETOP 0x00601fc5
+// FUNCTION: STARFLEETOP 0x00601fe1
+tInitialize::~tInitialize()
+{
+}
