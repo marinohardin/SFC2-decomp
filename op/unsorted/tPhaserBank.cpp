@@ -3,7 +3,7 @@
 #include "unsorted/fn_004e2895_field148_type.h"
 #include "unsorted/fn_004e2b02_ship_type.h"
 #include "unsorted/fn_0090be9c_type.h"
-#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tPhaserBank.h"
 
 // HYPOTHESIS: the stream archive helpers of the SDK's sfcstreams, called as
 // (value, stream, mode, field name); which sibling each address is has not been confirmed.
@@ -68,61 +68,6 @@ extern const float g_00856a9c[];
 extern const float g_00856ae0[];
 extern const float g_00856b48[];
 extern const float g_00856bac[];
-
-class tPhaserBank : public tBaseWeapon
-{
-public:
-    tPhaserBank(int param_1, fn_004e1e99_arg* param_2);
-    void fn_004e20d1(const char* name, int a2);
-    void fn_004e20f4();
-    void fn_004e2895();
-    float fn_004e2aaa(int param_1, char param_2);
-    float fn_004e2243(int i);
-    // HYPOTHESIS: a test on the bank that returns a bool; 0x004e2542 calls it.
-    bool fn_004e3d9a();
-    // HYPOTHESIS: 0x004e28fc calls these two when a bank fires; their roles are not known.
-    void fn_004e3b3e(float param_1);
-    void fn_004e39c1();
-    // HYPOTHESIS: 0x004e2b02 calls 0x004e39c1 or 0x004e340e after the timers, as 0x004e3d9a
-    // says, then 0x004e2cfb with the id 0x0042753a returns and 0x004e301e.
-    void fn_004e340e();
-    void fn_004e2cfb(int param_1);
-    void fn_004e301e();
-    virtual float vfunction79();
-    virtual float vfunction109();
-    virtual float vfunction110();
-    virtual float vfunction111();
-    virtual void vfunction105(int param_1);
-    virtual void vfunction102();
-    virtual float vfunction74(float param_1, float param_2);
-    virtual float vfunction143(char param_1, unsigned char param_2);
-    virtual float vfunction135(unsigned char param_1);
-    virtual int vfunction136(char param_1);
-    // HYPOTHESIS: the slot at offset 0x224, a test 0x004e2b02 makes before counting the
-    // recovery timers down. Declared here only to give it that offset after the three above.
-    virtual bool vfunction138();
-    virtual float vfunction114(unsigned char param_1, int param_2, int param_3);
-    virtual float vfunction116(unsigned char param_1);
-    virtual float vfunction118(unsigned char param_1);
-    virtual void vfunction80();
-    virtual void vfunction39(float param_1);
-    virtual float vfunction70();
-    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
-
-    // Offsets 0x04 to 0x14b are tBaseWeapon's members.
-    char pad14c[0x470 - 0x14c];
-    float field_470[4];
-    // HYPOTHESIS: 16 floats; the constructor clears the first four, 0x004e2243 reads every fourth.
-    float field_480[16];
-    bool field_4c0;
-    char pad4c1[0x4c4 - 0x4c1];
-    int field_4c4;
-    int field_4c8;
-    bool field_4cc;
-    char pad4cd[0x4d0 - 0x4cd];
-    double field_4d0;
-    bool field_4d8;
-};
 
 // FUNCTION: STARFLEETOP 0x004e1e8f
 tPhaserBank::tPhaserBank(int param_1, fn_004e1e99_arg* param_2)
