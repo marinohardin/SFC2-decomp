@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-11-28T21:08:53Z",
+ "generated_at": "2026-11-28T22:21:53Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "20a2738f0bcf915ad3cf983647d315beeb0d71cc12f86bab6445b169571fedf8"
+   "sha256": "f0558c45a69f4b08a078dad73228fec98e948bb5b5ed8ab95ab96d682765a719"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "0576a5631c559c042faebcabb61f27fa6324c62f897be4ea59a2dc07cc5e1036"
+   "sha256": "e8a82dd21e3107bd88024c0f6bbfaefc1ea527093355301bbb39c1b289ccccc0"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 5400,
-     "pct_functions": 23.406,
-     "function_bytes": 600085,
-     "funclet_bytes": 14642,
-     "bytes": 614727,
-     "pct_bytes": 17.6959,
-     "pct_text": 16.3843
+     "functions": 5457,
+     "pct_functions": 23.6531,
+     "function_bytes": 602147,
+     "funclet_bytes": 14771,
+     "bytes": 616918,
+     "pct_bytes": 17.759,
+     "pct_text": 16.4427
     },
     "functional": {
      "functions": 0,
@@ -102,13 +102,13 @@
      "pct_text": 0.0
     },
     "partial": {
-     "functions": 462,
-     "pct_functions": 2.0025,
-     "function_bytes": 168937,
+     "functions": 463,
+     "pct_functions": 2.0068,
+     "function_bytes": 168965,
      "funclet_bytes": 8977,
-     "bytes": 177914,
-     "pct_bytes": 5.1215,
-     "pct_text": 4.7419
+     "bytes": 177942,
+     "pct_bytes": 5.1223,
+     "pct_text": 4.7427
     },
     "lifted": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 17209,
-     "pct_functions": 74.5915,
-     "function_bytes": 2537278,
-     "funclet_bytes": 143922,
-     "bytes": 2681200,
-     "pct_bytes": 77.1826,
-     "pct_text": 71.4618
+     "functions": 17151,
+     "pct_functions": 74.3401,
+     "function_bytes": 2535188,
+     "funclet_bytes": 143793,
+     "bytes": 2678981,
+     "pct_bytes": 77.1187,
+     "pct_text": 71.4026
     }
    },
    "named": {
@@ -161,14 +161,14 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 632,
-     "function_bytes": 68639,
-     "pct_functions": 2.7394
+     "functions": 682,
+     "function_bytes": 70419,
+     "pct_functions": 2.9561
     },
     "rtti-class": {
-     "functions": 7032,
-     "function_bytes": 935099,
-     "pct_functions": 30.4798
+     "functions": 6982,
+     "function_bytes": 933319,
+     "pct_functions": 30.2631
     },
     "none": {
      "functions": 12369,
@@ -177,8 +177,8 @@
     }
    },
    "named_real_symbol": {
-    "functions": 3670,
-    "pct_functions": 15.9074
+    "functions": 3720,
+    "pct_functions": 16.1241
    },
    "named_with_class": {
     "functions": 10702,
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 5399,
-     "pct_functions": 24.3593,
-     "function_bytes": 600057,
-     "funclet_bytes": 14642,
-     "bytes": 614699,
-     "pct_bytes": 18.455
+     "functions": 5454,
+     "pct_functions": 24.6075,
+     "function_bytes": 602063,
+     "funclet_bytes": 14771,
+     "bytes": 616834,
+     "pct_bytes": 18.5191
     },
     "functional": {
      "functions": 0,
@@ -208,12 +208,12 @@
      "pct_bytes": 0.0
     },
     "partial": {
-     "functions": 462,
-     "pct_functions": 2.0845,
-     "function_bytes": 168937,
+     "functions": 463,
+     "pct_functions": 2.089,
+     "function_bytes": 168965,
      "funclet_bytes": 8977,
-     "bytes": 177914,
-     "pct_bytes": 5.3415
+     "bytes": 177942,
+     "pct_bytes": 5.3423
     },
     "lifted": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 16303,
-     "pct_functions": 73.5562,
-     "function_bytes": 2402450,
-     "funclet_bytes": 135737,
-     "bytes": 2538187,
-     "pct_bytes": 76.2035
+     "functions": 16247,
+     "pct_functions": 73.3036,
+     "function_bytes": 2400416,
+     "funclet_bytes": 135608,
+     "bytes": 2536024,
+     "pct_bytes": 76.1386
     }
    },
    "named": {
@@ -264,14 +264,14 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 632,
-     "function_bytes": 68639,
-     "pct_functions": 2.8515
+     "functions": 682,
+     "function_bytes": 70419,
+     "pct_functions": 3.0771
     },
     "rtti-class": {
-     "functions": 6698,
-     "function_bytes": 891522,
-     "pct_functions": 30.2202
+     "functions": 6648,
+     "function_bytes": 889742,
+     "pct_functions": 29.9946
     },
     "none": {
      "functions": 12368,
@@ -280,8 +280,8 @@
     }
    },
    "named_real_symbol": {
-    "functions": 3098,
-    "pct_functions": 13.9776
+    "functions": 3148,
+    "pct_functions": 14.2032
    },
    "named_with_class": {
     "functions": 9796,
@@ -11629,6 +11629,14 @@
    "name": "tCampaignInfo::vfunction9_for_tAllocatedClass"
   },
   {
+   "address": "0054acb4",
+   "name": "nStoredProcedureArguments::tAllMetaMapHexesRequest::tResponse::vfunction2"
+  },
+  {
+   "address": "0054acc6",
+   "name": "nStoredProcedureArguments::tAllMetaMapHexesRequest::tResponse::vfunction3"
+  },
+  {
    "address": "0054b552",
    "name": "FUN_0054b552"
   },
@@ -11655,6 +11663,10 @@
   {
    "address": "0054c110",
    "name": "nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tResponse"
+  },
+  {
+   "address": "0054c19b",
+   "name": "nStoredProcedureArguments::tMetaMapDataRequest::tResponse::scalar_deleting_destructor"
   },
   {
    "address": "0054c1ec",
@@ -11713,6 +11725,38 @@
    "name": "nStoredProcedureArguments::tKillPreparedMissionRequest::vfunction3"
   },
   {
+   "address": "00551189",
+   "name": "nStoredProcedureArguments::tPushMatchedMission::tResponse::tResponse"
+  },
+  {
+   "address": "005511ca",
+   "name": "nStoredProcedureArguments::tPushMatchedMission::tResponse::scalar_deleting_destructor"
+  },
+  {
+   "address": "005512c0",
+   "name": "nStoredProcedureArguments::tPushMatchedMission::tResponse::vfunction2"
+  },
+  {
+   "address": "0055131a",
+   "name": "nStoredProcedureArguments::tPushMatchedMission::tResponse::vfunction3"
+  },
+  {
+   "address": "0055141f",
+   "name": "nStoredProcedureArguments::tReadyToPlayRequest::tResponse::tResponse"
+  },
+  {
+   "address": "00551478",
+   "name": "nStoredProcedureArguments::tReadyToPlayRequest::tResponse::scalar_deleting_destructor"
+  },
+  {
+   "address": "00551641",
+   "name": "nStoredProcedureArguments::tReadyToPlayRequest::tResponse::vfunction2"
+  },
+  {
+   "address": "0055168a",
+   "name": "nStoredProcedureArguments::tReadyToPlayRequest::tResponse::vfunction3"
+  },
+  {
    "address": "005517de",
    "name": "nStoredProcedureArguments::tReadyToPlayRequest::vfunction3"
   },
@@ -11759,6 +11803,14 @@
   {
    "address": "0055b183",
    "name": "FUN_0055b183"
+  },
+  {
+   "address": "0055d253",
+   "name": "nStoredProcedureArguments::tGetChatChannelsRequest::tResponse::vfunction2"
+  },
+  {
+   "address": "0055d270",
+   "name": "nStoredProcedureArguments::tGetChatChannelsRequest::tResponse::vfunction3"
   },
   {
    "address": "0056005c",
@@ -11823,6 +11875,14 @@
   {
    "address": "00564951",
    "name": "nAsyncDatabaseProcedure::tSetPreparedMissionsID::~tSetPreparedMissionsID"
+  },
+  {
+   "address": "00565053",
+   "name": "nStoredProcedureArguments::tAllMetaMapHexesRequest::tResponse::tResponse"
+  },
+  {
+   "address": "005650b1",
+   "name": "nStoredProcedureArguments::tAllMetaMapHexesRequest::tResponse::scalar_deleting_destructor"
   },
   {
    "address": "005671b6",
@@ -12725,6 +12785,14 @@
    "name": "FUN_0057abdb"
   },
   {
+   "address": "0057bcdb",
+   "name": "nAsyncMissionProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "0057bcf7",
+   "name": "nAsyncMissionProcedures::tInitialize::~tInitialize"
+  },
+  {
    "address": "005856fd",
    "name": "FUN_005856fd"
   },
@@ -13037,6 +13105,30 @@
    "name": "FUN_00585ffc"
   },
   {
+   "address": "005881de",
+   "name": "nAsyncShipProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "005881fa",
+   "name": "nAsyncShipProcedures::tInitialize::~tInitialize"
+  },
+  {
+   "address": "00596858",
+   "name": "nAsyncCharacterProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "00596874",
+   "name": "nAsyncCharacterProcedures::tInitialize::~tInitialize"
+  },
+  {
+   "address": "0059c68d",
+   "name": "nAsyncScoreProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "0059c6a9",
+   "name": "nAsyncScoreProcedures::tInitialize::~tInitialize"
+  },
+  {
    "address": "005a4173",
    "name": "FUN_005a4173"
   },
@@ -13175,6 +13267,26 @@
   {
    "address": "005a4cdb",
    "name": "FUN_005a4cdb"
+  },
+  {
+   "address": "005a5650",
+   "name": "nAsyncNewsProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "005a566c",
+   "name": "nAsyncNewsProcedures::tInitialize::~tInitialize"
+  },
+  {
+   "address": "005a6bd8",
+   "name": "nAsyncEconomyProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "005a6bf4",
+   "name": "nAsyncEconomyProcedures::tInitialize::~tInitialize"
+  },
+  {
+   "address": "005adca2",
+   "name": "nAsyncMapProcedures::tInitialize::vfunction5"
   },
   {
    "address": "005bc012",
@@ -13781,6 +13893,14 @@
    "name": "FUN_005c4ff4"
   },
   {
+   "address": "005c5a05",
+   "name": "nAsyncTimeProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "005c5a21",
+   "name": "nAsyncTimeProcedures::tInitialize::~tInitialize"
+  },
+  {
    "address": "005c7eac",
    "name": "FUN_005c7eac"
   },
@@ -13799,6 +13919,54 @@
   {
    "address": "005c7fc6",
    "name": "FUN_005c7fc6"
+  },
+  {
+   "address": "005c840a",
+   "name": "nAsyncChatProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "005c8426",
+   "name": "nAsyncChatProcedures::tInitialize::~tInitialize"
+  },
+  {
+   "address": "005c864b",
+   "name": "nStoredProcedureArguments::tGetChatChannelsRequest::tResponse::tResponse"
+  },
+  {
+   "address": "005c86e4",
+   "name": "nStoredProcedureArguments::tGetChatChannelsRequest::tResponse::scalar_deleting_destructor"
+  },
+  {
+   "address": "005cb58e",
+   "name": "nAsyncNotifyProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "005cb5aa",
+   "name": "nAsyncNotifyProcedures::tInitialize::~tInitialize"
+  },
+  {
+   "address": "005cb5ec",
+   "name": "nAsyncNotifyProcedures::tInitialize::vfunction5"
+  },
+  {
+   "address": "005cf8e2",
+   "name": "nAsyncSecurityProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "005cf8fe",
+   "name": "nAsyncSecurityProcedures::tInitialize::~tInitialize"
+  },
+  {
+   "address": "005cf925",
+   "name": "nAsyncCharacterProcedures::tInitialize::vfunction5"
+  },
+  {
+   "address": "005d1353",
+   "name": "nAsyncInfoProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "005d136f",
+   "name": "nAsyncInfoProcedures::tInitialize::~tInitialize"
   },
   {
    "address": "005d37d2",
@@ -13947,6 +14115,18 @@
   {
    "address": "005dc8a8",
    "name": "FUN_005dc8a8"
+  },
+  {
+   "address": "005dca97",
+   "name": "nAsyncClientNewsProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "005dcab3",
+   "name": "nAsyncClientNewsProcedures::tInitialize::~tInitialize"
+  },
+  {
+   "address": "005dcb27",
+   "name": "nAsyncClientNewsProcedures::tInitialize::vfunction5"
   },
   {
    "address": "005dd252",
@@ -15037,6 +15217,18 @@
    "name": "FUN_005fbfe2"
   },
   {
+   "address": "005fdeab",
+   "name": "nAsyncClientPlayerProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "005fdec7",
+   "name": "nAsyncClientPlayerProcedures::tInitialize::~tInitialize"
+  },
+  {
+   "address": "005fe093",
+   "name": "nAsyncClientPlayerProcedures::tInitialize::vfunction5"
+  },
+  {
    "address": "00600181",
    "name": "tPlayerRelayCCreator::scalar_deleting_destructor"
   },
@@ -15285,6 +15477,14 @@
    "name": "FUN_00601ca9"
   },
   {
+   "address": "00601fc5",
+   "name": "nAsyncClientPlayerListProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "00601fe1",
+   "name": "nAsyncClientPlayerListProcedures::tInitialize::~tInitialize"
+  },
+  {
    "address": "0060237c",
    "name": "FUN_0060237c"
   },
@@ -15343,6 +15543,14 @@
   {
    "address": "00604259",
    "name": "FUN_00604259"
+  },
+  {
+   "address": "0060657a",
+   "name": "nAsyncClientSecurityProcedures::tInitialize::scalar_deleting_destructor"
+  },
+  {
+   "address": "00606596",
+   "name": "nAsyncClientSecurityProcedures::tInitialize::~tInitialize"
   },
   {
    "address": "00606efd",
@@ -21669,6 +21877,18 @@
    "name": "tTimer::SignalTimerEvent"
   },
   {
+   "address": "00716230",
+   "name": "nSwitch::tResponse::tResponse"
+  },
+  {
+   "address": "00716250",
+   "name": "nSwitch::tResponse::scalar_deleting_destructor"
+  },
+  {
+   "address": "00716270",
+   "name": "nSwitch::tResponse::~tResponse"
+  },
+  {
    "address": "0071c8a0",
    "name": "nSwitch::tDataHandler::scalar_deleting_destructor"
   },
@@ -21683,6 +21903,14 @@
   {
    "address": "0071d220",
    "name": "FUN_0071d220"
+  },
+  {
+   "address": "00726160",
+   "name": "nSwitch::tGetConnectionIP::tResponse::tResponse"
+  },
+  {
+   "address": "007261a0",
+   "name": "nSwitch::tGetConnectionIP::tResponse::scalar_deleting_destructor"
   },
   {
    "address": "00757250",
@@ -22554,6 +22782,10 @@
   {
    "address": "005237dc",
    "name": "FUN_005237dc"
+  },
+  {
+   "address": "00529a75",
+   "name": "nStoredProcedureArguments::tMetaMapSizeRequest::tResponse::scalar_deleting_destructor"
   },
   {
    "address": "005344a3",
