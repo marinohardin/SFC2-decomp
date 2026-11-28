@@ -1,6 +1,28 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tAllMetaMapHexesRequest__tResponse.cpp
-// Functions: 0x0054acb4 to 0x0054acc6, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/nStoredProcedureArguments__tAllMetaMapHexesRequest.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
+
+// The original's reader for this vector (0x0054add0) builds each element as tMetaMapHex( 0 )
+// rather than by default construction, so it is a specialization of its own; only declared here.
+namespace nDataStore
+{
+template<>
+tInput& operator>>( tInput& input, std::vector< tMetaMapHex >& value );
+};
+
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x0054acb4
+void tAllMetaMapHexesRequest::tResponse::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << m_0c;
+}
+
+// FUNCTION: STARFLEETOP 0x0054acc6
+void tAllMetaMapHexesRequest::tResponse::StreamIn( nDataStore::tInput& input )
+{
+	input >> m_0c;
+}
+
+};
