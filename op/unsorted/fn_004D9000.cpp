@@ -1,6 +1,5 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004D9000.cpp
-// Functions: 0x004d962f to 0x004d984c, 8 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tWeaponMgr__tWeaponCreator.h"
+
+// FUNCTION: STARFLEETOP 0x004d9836
+// FUNCTION: STARFLEETOP 0x004d982c
+tAntiDroneRack6 g_AntiDroneRack6_Creator;

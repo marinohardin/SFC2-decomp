@@ -1,6 +1,29 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tAntiDroneRack12.cpp
-// Functions: 0x004d992d to 0x004d9945, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tWeaponMgr__tWeaponCreator.h"
+#include "unsorted/tAntiDroneRack.h"
+
+// FUNCTION: STARFLEETOP 0x004d992d
+tAntiDroneRack12::tAntiDroneRack12()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x004d993f
+char* tAntiDroneRack12::vfunction3()
+{
+	return g_00841ddc[52];
+}
+
+// FUNCTION: STARFLEETOP 0x004d9945
+tBaseWeapon* tAntiDroneRack12::vfunction2(int param_1, int param_2)
+{
+	fn_004e1e99_arg arg;
+	arg.field_00 = 58;
+	arg.field_08 = 0;
+	arg.field_04 = 0;
+	arg.field_0c = 150;
+	tAntiDroneRack* w = new tAntiDroneRack(param_1, &arg);
+	w->vfunction12(52);
+	w->vfunction61(20);
+	w->vfunction92(59);
+	w->vfunction94(4, -1);
+	return w;
+}

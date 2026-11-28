@@ -305,4 +305,76 @@ public:
 	virtual char* vfunction3();
 };
 
+class tAntiDroneRack6 : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tAntiDroneRack6();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tAntiDroneRack12 : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tAntiDroneRack12();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tAntiDroneRack30 : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tAntiDroneRack30();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDisruptor2_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDisruptor2_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDisruptor3_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDisruptor3_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDisruptor4_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDisruptor4_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tHeavyDisruptor_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tHeavyDisruptor_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tMauler_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tMauler_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPPD_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPPD_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
 #endif	// tWeaponMgr__tWeaponCreator_h
