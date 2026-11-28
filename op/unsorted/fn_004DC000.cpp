@@ -1,9 +1,4 @@
-class tDroneRackMIRV_Creator
-{
-public:
-    tDroneRackMIRV_Creator();
-    virtual ~tDroneRackMIRV_Creator();
-};
+#include "unsorted/tWeaponMgr__tWeaponCreator.h"
 
 // FUNCTION: STARFLEETOP 0x004dc0be
 // FUNCTION: STARFLEETOP 0x004dc0b4

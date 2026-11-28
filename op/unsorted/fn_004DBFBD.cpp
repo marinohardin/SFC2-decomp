@@ -1,9 +1,4 @@
-class tDroneRackFighter4
-{
-public:
-    tDroneRackFighter4();
-    virtual ~tDroneRackFighter4();
-};
+#include "unsorted/tWeaponMgr__tWeaponCreator.h"
 
 // FUNCTION: STARFLEETOP 0x004dbfc7
 // FUNCTION: STARFLEETOP 0x004dbfbd
