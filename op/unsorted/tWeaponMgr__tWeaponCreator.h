@@ -197,6 +197,7 @@ class tTRBeamHeavy_Creator : public tWeaponMgr::tWeaponCreator
 {
 public:
 	tTRBeamHeavy_Creator();
+	virtual ~tTRBeamHeavy_Creator();
 	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
 	virtual char* vfunction3();
 };
@@ -456,5 +457,12 @@ public:
 	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
 	virtual char* vfunction3();
 };
+
+// MATCH-ONLY: the creators' shared deleting destructor 0x004ebb71 needs a definition of the
+// derived destructor to stand on.
+// FUNCTION: STARFLEETOP 0x004ebb71
+inline tTRBeamHeavy_Creator::~tTRBeamHeavy_Creator()
+{
+}
 
 #endif	// tWeaponMgr__tWeaponCreator_h
