@@ -1,16 +1,4 @@
-#include "Switch/AsyncProcedure.h"
-
-namespace nAsyncClientPlayerProcedures
-{
-
-	// Name from the exe's RTTI (.?AVtInitialize@nAsyncClientPlayerProcedures@@).
-	class tInitialize : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tInitialize();
-	};
-
-};
+#include "unsorted/nAsyncClientPlayerProcedures__tInitialize.h"
 
 using namespace nAsyncClientPlayerProcedures;
 
