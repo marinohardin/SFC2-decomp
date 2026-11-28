@@ -1,4 +1,4 @@
-#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tTRBeam.h"
 #include "unsorted/tNetMsg_kCreateDirect.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
@@ -6,16 +6,6 @@
 
 extern tEntityMgr g_008e1060;
 extern double g_00799f68;
-
-// HYPOTHESIS: tTRBeam (RTTI) derives from tBaseWeapon; this unit's function sits among its
-// vtable entries and calls its 0x004eb5a7, as tPhaserA's twin at 0x004e492c does. It has no
-// shared header yet, so it is declared here.
-class tTRBeam : public tBaseWeapon
-{
-public:
-	int fn_004eb5a7();
-	void fn_004eb7f9(float param_1);
-};
 
 // HYPOTHESIS: sends the create message for the beam's shot to its target, delayed by the
 // frame time plus three times the argument.
