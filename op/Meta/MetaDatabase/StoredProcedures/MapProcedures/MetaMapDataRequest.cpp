@@ -109,9 +109,17 @@ tMetaMapDataRequest::tResponse::tResponse( int32 param_1, int32 param_2, bool pa
 	}
 }
 
-// Not claimed: the empty body is not the original's code yet.
-tMetaMapDataRequest::tResponse::~tResponse()
+// FUNCTION: STARFLEETOP 0x0054c19b
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
+// it is written out as a member; tResponse declares no destructor, so the compiler's own
+// (0x0054c1b7, which has no source line either) is called, then the object is deleted when
+// bit 0 of the flag is set.
+tMetaMapDataRequest::tResponse* tMetaMapDataRequest::tResponse::scalar_deleting_destructor( unsigned char flags )
 {
+	this->tResponse::~tResponse();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
 }
 
 // FUNCTION: STARFLEETOP 0x0054c1ec
