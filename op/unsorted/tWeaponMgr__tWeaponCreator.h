@@ -185,4 +185,44 @@ public:
 	virtual char* vfunction3();
 };
 
+class tTRBeamLight_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tTRBeamLight_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tTRBeamHeavy_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tTRBeamHeavy_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPhaserA_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPhaserA_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPhaserB_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPhaserB_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tESGLance_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tESGLance_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
 #endif	// tWeaponMgr__tWeaponCreator_h

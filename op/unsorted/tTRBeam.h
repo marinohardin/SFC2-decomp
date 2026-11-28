@@ -11,8 +11,15 @@
 class tTRBeam : public tBaseWeapon
 {
 public:
+	// 0x004eb2fd: (owner, a four-integer value), as tPlasmaLauncher's.
+	tTRBeam(int param_1, fn_004e1e99_arg* param_2);
+
 	int fn_004eb5a7();
 	void fn_004eb7f9(float param_1);
+	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
+	char pad14c[0x470 - 0x14c];
 };
+
+typedef char tTRBeam_size_is_0x470[ sizeof( tTRBeam ) == 0x470 ? 1 : -1 ];
 
 #endif	// tTRBeam_h

@@ -11,8 +11,15 @@
 class tPhaserA : public tBaseWeapon
 {
 public:
+	// 0x004e4552: (owner, a four-integer value), as tPlasmaLauncher's.
+	tPhaserA(int param_1, fn_004e1e99_arg* param_2);
+
 	int fn_004e475a();
 	void fn_004e492c(float param_1);
+	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
+	char pad14c[0x470 - 0x14c];
 };
+
+typedef char tPhaserA_size_is_0x470[ sizeof( tPhaserA ) == 0x470 ? 1 : -1 ];
 
 #endif	// tPhaserA_h
