@@ -18,6 +18,22 @@ namespace nSwitch
 	// that they are addresses is a guess.
 	class tAddress : public nDataStore::tStreamable, public tRefCount
 	{
+	public:
+		// HYPOTHESIS: the constructor 0x00716a30, which the push matched mission response's
+		// StreamIn calls on a new address; the object is 0x48 bytes.
+		tAddress();
+
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+		// HYPOTHESIS: 0x00717a90, called on the address a response holds before it is written
+		// and after it is read; its meaning is not recovered.
+		bool fn_00717a90();
+
+	protected:
+		// HYPOTHESIS: the object is 0x48 bytes (the push matched mission response allocates that
+		// many); its members are not recovered.
+		int8u field_14[0x48 - 0x14];
 	};
 
 };

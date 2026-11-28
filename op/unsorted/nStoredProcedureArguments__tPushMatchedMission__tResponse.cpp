@@ -1,4 +1,8 @@
+#define DATASTORE_OUT_OF_LINE_GET	// MATCH-ONLY: the original calls the out-of-line copy of tInput::Get (0x0042a309)
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tAddressMgr.h"
 
@@ -13,6 +17,13 @@ inline tConstSmartPtr<tnPtr>::tConstSmartPtr() :
 template< typename tnPtr >
 inline tSmartPtr<tnPtr>::tSmartPtr()
 {
+}
+
+// MATCH-ONLY: the original's smart pointer member access is inline as well.
+template< typename tnPtr >
+inline tnPtr* tSmartPtr<tnPtr>::operator->() const
+{
+	return fObject;
 }
 
 namespace nStoredProcedureArguments
@@ -59,6 +70,25 @@ tPushMatchedMission::tResponse* tPushMatchedMission::tResponse::scalar_deleting_
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x005512c0
+void tPushMatchedMission::tResponse::StreamOut( nDataStore::tOutput& output ) const
+{
+	if( m_10 && m_10->fn_00717a90() )
+	{
+		output << m_0c << m_14 << *m_10 << m_18;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0055131a
+void tPushMatchedMission::tResponse::StreamIn( nDataStore::tInput& input )
+{
+	nSwitch::tAddress* address = new nSwitch::tAddress;
+	m_0c = input.Get() != 0;
+	input >> m_14 >> *address >> m_18;
+	m_10 = address;
+	m_10->fn_00717a90();
 }
 
 };
