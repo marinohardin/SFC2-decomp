@@ -2099,6 +2099,46 @@ address	size	symbol	source	modes	decorated
 0x004d8916	70	fn_004d8916(int,int,float,int,int)	unsorted/tBaseWeapon.cpp	vc6 guest	?fn_004d8916@@YAXHHMHH@Z
 0x004d895c	7	tBaseWeapon::vfunction144()	unsorted/tBaseWeapon.cpp	vc6 guest	?vfunction144@tBaseWeapon@@UAEHXZ
 0x004d8963	4	tBaseWeapon::vfunction146()	unsorted/tBaseWeapon.cpp	vc6 guest	?vfunction146@tBaseWeapon@@UAEHXZ
+0x004d982c	10	g_AntiDroneRack6_Creator (dynamic initializer)	unsorted/fn_004D9000.cpp	vc6	
+0x004d9836	12	g_AntiDroneRack6_Creator (atexit registration)	unsorted/fn_004D9000.cpp	vc6	
+0x004d9851	18	tAntiDroneRack6::tAntiDroneRack6()	unsorted/tAntiDroneRack6.cpp	vc6	??0tAntiDroneRack6@@QAE@XZ
+0x004d9863	6	tAntiDroneRack6::vfunction3()	unsorted/tAntiDroneRack6.cpp	vc6 guest	?vfunction3@tAntiDroneRack6@@UAEPADXZ
+0x004d9869	154	tAntiDroneRack6::vfunction2(int,int)	unsorted/tAntiDroneRack6.cpp	vc6 guest	?vfunction2@tAntiDroneRack6@@UAEPAVtBaseWeapon@@HH@Z
+0x004d990d	10	g_AntiDroneRack12_Creator (dynamic initializer)	unsorted/fn_004D990D.cpp	vc6	
+0x004d9917	12	g_AntiDroneRack12_Creator (atexit registration)	unsorted/fn_004D990D.cpp	vc6	
+0x004d992d	18	tAntiDroneRack12::tAntiDroneRack12()	unsorted/tAntiDroneRack12.cpp	vc6	??0tAntiDroneRack12@@QAE@XZ
+0x004d993f	6	tAntiDroneRack12::vfunction3()	unsorted/tAntiDroneRack12.cpp	vc6 guest	?vfunction3@tAntiDroneRack12@@UAEPADXZ
+0x004d9945	141	tAntiDroneRack12::vfunction2(int,int)	unsorted/tAntiDroneRack12.cpp	vc6 guest	?vfunction2@tAntiDroneRack12@@UAEPAVtBaseWeapon@@HH@Z
+0x004d99dc	10	g_AntiDroneRack30_Creator (dynamic initializer)	unsorted/fn_004D99DC.cpp	vc6	
+0x004d99e6	12	g_AntiDroneRack30_Creator (atexit registration)	unsorted/fn_004D99DC.cpp	vc6	
+0x004d99fc	18	tAntiDroneRack30::tAntiDroneRack30()	unsorted/tAntiDroneRack30.cpp	vc6	??0tAntiDroneRack30@@QAE@XZ
+0x004d9a0e	6	tAntiDroneRack30::vfunction3()	unsorted/tAntiDroneRack30.cpp	vc6 guest	?vfunction3@tAntiDroneRack30@@UAEPADXZ
+0x004d9a14	141	tAntiDroneRack30::vfunction2(int,int)	unsorted/tAntiDroneRack30.cpp	vc6 guest	?vfunction2@tAntiDroneRack30@@UAEPAVtBaseWeapon@@HH@Z
+0x004da7c5	10	g_Disruptor1_Creator (dynamic initializer)	unsorted/fn_004DA000.cpp	vc6	
+0x004da7cf	12	g_Disruptor1_Creator (atexit registration)	unsorted/fn_004DA000.cpp	vc6	
+0x004da7e5	18	tDisruptor1_Creator::tDisruptor1_Creator()	unsorted/tDisruptor1_Creator.cpp	vc6	??0tDisruptor1_Creator@@QAE@XZ
+0x004da7f7	6	tDisruptor1_Creator::vfunction3()	unsorted/tDisruptor1_Creator.cpp	vc6 guest	?vfunction3@tDisruptor1_Creator@@UAEPADXZ
+0x004da7fd	217	tDisruptor1_Creator::vfunction2(int,int)	unsorted/tDisruptor1_Creator.cpp	vc6 guest	?vfunction2@tDisruptor1_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004da8e0	10	g_Disruptor2_Creator (dynamic initializer)	unsorted/fn_004DA8E0.cpp	vc6	
+0x004da8ea	12	g_Disruptor2_Creator (atexit registration)	unsorted/fn_004DA8E0.cpp	vc6	
+0x004da900	18	tDisruptor2_Creator::tDisruptor2_Creator()	unsorted/tDisruptor2_Creator.cpp	vc6	??0tDisruptor2_Creator@@QAE@XZ
+0x004da912	6	tDisruptor2_Creator::vfunction3()	unsorted/tDisruptor2_Creator.cpp	vc6 guest	?vfunction3@tDisruptor2_Creator@@UAEPADXZ
+0x004da918	154	tDisruptor2_Creator::vfunction2(int,int)	unsorted/tDisruptor2_Creator.cpp	vc6 guest	?vfunction2@tDisruptor2_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004da9bc	10	g_Disruptor3_Creator (dynamic initializer)	unsorted/fn_004DA9BC.cpp	vc6	
+0x004da9c6	12	g_Disruptor3_Creator (atexit registration)	unsorted/fn_004DA9BC.cpp	vc6	
+0x004da9dc	18	tDisruptor3_Creator::tDisruptor3_Creator()	unsorted/tDisruptor3_Creator.cpp	vc6	??0tDisruptor3_Creator@@QAE@XZ
+0x004da9ee	6	tDisruptor3_Creator::vfunction3()	unsorted/tDisruptor3_Creator.cpp	vc6 guest	?vfunction3@tDisruptor3_Creator@@UAEPADXZ
+0x004da9f4	154	tDisruptor3_Creator::vfunction2(int,int)	unsorted/tDisruptor3_Creator.cpp	vc6 guest	?vfunction2@tDisruptor3_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004daa98	10	g_Disruptor4_Creator (dynamic initializer)	unsorted/fn_004DAA98.cpp	vc6	
+0x004daaa2	12	g_Disruptor4_Creator (atexit registration)	unsorted/fn_004DAA98.cpp	vc6	
+0x004daab8	18	tDisruptor4_Creator::tDisruptor4_Creator()	unsorted/tDisruptor4_Creator.cpp	vc6	??0tDisruptor4_Creator@@QAE@XZ
+0x004daaca	6	tDisruptor4_Creator::vfunction3()	unsorted/tDisruptor4_Creator.cpp	vc6 guest	?vfunction3@tDisruptor4_Creator@@UAEPADXZ
+0x004daad0	154	tDisruptor4_Creator::vfunction2(int,int)	unsorted/tDisruptor4_Creator.cpp	vc6 guest	?vfunction2@tDisruptor4_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004dab74	10	g_DisruptorF_Creator (dynamic initializer)	unsorted/fn_004DAB74.cpp	vc6	
+0x004dab7e	12	g_DisruptorF_Creator (atexit registration)	unsorted/fn_004DAB74.cpp	vc6	
+0x004dab94	18	tDisruptorF_Creator::tDisruptorF_Creator()	unsorted/tDisruptorF_Creator.cpp	vc6	??0tDisruptorF_Creator@@QAE@XZ
+0x004daba6	6	tDisruptorF_Creator::vfunction3()	unsorted/tDisruptorF_Creator.cpp	vc6 guest	?vfunction3@tDisruptorF_Creator@@UAEPADXZ
+0x004dabac	186	tDisruptorF_Creator::vfunction2(int,int)	unsorted/tDisruptorF_Creator.cpp	vc6 guest	?vfunction2@tDisruptorF_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004db853	10	g_DroneRackA_Creator (dynamic initializer)	unsorted/fn_004DB000.cpp	vc6	
 0x004db85d	12	g_DroneRackA_Creator (atexit registration)	unsorted/fn_004DB000.cpp	vc6	
 0x004db873	18	tDroneRackA_Creator::tDroneRackA_Creator()	unsorted/tDroneRackA_Creator.cpp	vc6	??0tDroneRackA_Creator@@QAE@XZ
@@ -2149,9 +2189,52 @@ address	size	symbol	source	modes	decorated
 0x004dc0d4	18	tDroneRackMIRV_Creator::tDroneRackMIRV_Creator()	unsorted/tDroneRackMIRV_Creator.cpp	vc6	??0tDroneRackMIRV_Creator@@QAE@XZ
 0x004dc0e6	6	tDroneRackMIRV_Creator::vfunction3()	unsorted/tDroneRackMIRV_Creator.cpp	vc6 guest	?vfunction3@tDroneRackMIRV_Creator@@UAEPADXZ
 0x004dc0ec	169	tDroneRackMIRV_Creator::vfunction2(int,int)	unsorted/tDroneRackMIRV_Creator.cpp	vc6 guest	?vfunction2@tDroneRackMIRV_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004ddcaf	10	g_ESG_Creator (dynamic initializer)	unsorted/fn_004DD000.cpp	vc6	
+0x004ddcb9	12	g_ESG_Creator (atexit registration)	unsorted/fn_004DD000.cpp	vc6	
+0x004ddccf	18	tESG_Creator::tESG_Creator()	unsorted/tESG_Creator.cpp	vc6	??0tESG_Creator@@QAE@XZ
+0x004ddce1	6	tESG_Creator::vfunction3()	unsorted/tESG_Creator.cpp	vc6 guest	?vfunction3@tESG_Creator@@UAEPADXZ
+0x004ddce7	190	tESG_Creator::vfunction2(int,int)	unsorted/tESG_Creator.cpp	vc6 guest	?vfunction2@tESG_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004de035	201	tESGLance::fn_004de035(float)	unsorted/fn_004DE000.cpp	vc6 guest	?fn_004de035@tESGLance@@QAEXM@Z
 0x004de200	10	g_0092ec98 (dynamic initializer)	unsorted/fn_004DE000.cpp	vc6	
 0x004de20a	12	g_0092ec98 (atexit registration)	unsorted/fn_004DE000.cpp	vc6	
+0x004de220	18	tESGLance_Creator::tESGLance_Creator()	unsorted/tESGLance_Creator.cpp	vc6	??0tESGLance_Creator@@QAE@XZ
+0x004de232	6	tESGLance_Creator::vfunction3()	unsorted/tESGLance_Creator.cpp	vc6 guest	?vfunction3@tESGLance_Creator@@UAEPADXZ
+0x004de238	141	tESGLance_Creator::vfunction2(int,int)	unsorted/tESGLance_Creator.cpp	vc6 guest	?vfunction2@tESGLance_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004df3e6	10	g_Standard_Fusion_Creator (dynamic initializer)	unsorted/fn_004DF000.cpp	vc6	
+0x004df3f0	12	g_Standard_Fusion_Creator (atexit registration)	unsorted/fn_004DF000.cpp	vc6	
+0x004df406	18	tStandard_Fusion_Creator::tStandard_Fusion_Creator()	unsorted/tStandard_Fusion_Creator.cpp	vc6	??0tStandard_Fusion_Creator@@QAE@XZ
+0x004df418	6	tStandard_Fusion_Creator::vfunction3()	unsorted/tStandard_Fusion_Creator.cpp	vc6 guest	?vfunction3@tStandard_Fusion_Creator@@UAEPADXZ
+0x004df41e	190	tStandard_Fusion_Creator::vfunction2(int,int)	unsorted/tStandard_Fusion_Creator.cpp	vc6 guest	?vfunction2@tStandard_Fusion_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004df4e6	10	g_Standard_Fusion_Fighter_Creator (dynamic initializer)	unsorted/fn_004DF4E6.cpp	vc6	
+0x004df4f0	12	g_Standard_Fusion_Fighter_Creator (atexit registration)	unsorted/fn_004DF4E6.cpp	vc6	
+0x004df506	18	tStandard_Fusion_Fighter_Creator::tStandard_Fusion_Fighter_Creator()	unsorted/tStandard_Fusion_Fighter_Creator.cpp	vc6	??0tStandard_Fusion_Fighter_Creator@@QAE@XZ
+0x004df518	6	tStandard_Fusion_Fighter_Creator::vfunction3()	unsorted/tStandard_Fusion_Fighter_Creator.cpp	vc6 guest	?vfunction3@tStandard_Fusion_Fighter_Creator@@UAEPADXZ
+0x004df51e	222	tStandard_Fusion_Fighter_Creator::vfunction2(int,int)	unsorted/tStandard_Fusion_Fighter_Creator.cpp	vc6 guest	?vfunction2@tStandard_Fusion_Fighter_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004dfe6f	10	g_HeavyDisruptor_Creator (dynamic initializer)	unsorted/fn_004DFC16.cpp	vc6	
+0x004dfe79	12	g_HeavyDisruptor_Creator (atexit registration)	unsorted/fn_004DFC16.cpp	vc6	
+0x004dfe8f	18	tHeavyDisruptor_Creator::tHeavyDisruptor_Creator()	unsorted/tHeavyDisruptor_Creator.cpp	vc6	??0tHeavyDisruptor_Creator@@QAE@XZ
+0x004dfea1	6	tHeavyDisruptor_Creator::vfunction3()	unsorted/tHeavyDisruptor_Creator.cpp	vc6 guest	?vfunction3@tHeavyDisruptor_Creator@@UAEPADXZ
+0x004dfea7	154	tHeavyDisruptor_Creator::vfunction2(int,int)	unsorted/tHeavyDisruptor_Creator.cpp	vc6 guest	?vfunction2@tHeavyDisruptor_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e08ce	10	g_Heavy_Photon_Creator (dynamic initializer)	unsorted/fn_004E0000.cpp	vc6	
+0x004e08d8	12	g_Heavy_Photon_Creator (atexit registration)	unsorted/fn_004E0000.cpp	vc6	
+0x004e08ee	18	tHeavy_Photon_Creator::tHeavy_Photon_Creator()	unsorted/tHeavy_Photon_Creator.cpp	vc6	??0tHeavy_Photon_Creator@@QAE@XZ
+0x004e0900	6	tHeavy_Photon_Creator::vfunction3()	unsorted/tHeavy_Photon_Creator.cpp	vc6 guest	?vfunction3@tHeavy_Photon_Creator@@UAEPADXZ
+0x004e0906	190	tHeavy_Photon_Creator::vfunction2(int,int)	unsorted/tHeavy_Photon_Creator.cpp	vc6 guest	?vfunction2@tHeavy_Photon_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e1343	10	g_Standard_Hellbore_Creator (dynamic initializer)	unsorted/fn_004E1000.cpp	vc6	
+0x004e134d	12	g_Standard_Hellbore_Creator (atexit registration)	unsorted/fn_004E1000.cpp	vc6	
+0x004e1363	18	tStandard_Hellbore_Creator::tStandard_Hellbore_Creator()	unsorted/tStandard_Hellbore_Creator.cpp	vc6	??0tStandard_Hellbore_Creator@@QAE@XZ
+0x004e1375	6	tStandard_Hellbore_Creator::vfunction3()	unsorted/tStandard_Hellbore_Creator.cpp	vc6 guest	?vfunction3@tStandard_Hellbore_Creator@@UAEPADXZ
+0x004e137b	190	tStandard_Hellbore_Creator::vfunction2(int,int)	unsorted/tStandard_Hellbore_Creator.cpp	vc6 guest	?vfunction2@tStandard_Hellbore_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e1443	10	g_Standard_Hellbore_Fighter_Creator (dynamic initializer)	unsorted/fn_004E1443.cpp	vc6	
+0x004e144d	12	g_Standard_Hellbore_Fighter_Creator (atexit registration)	unsorted/fn_004E1443.cpp	vc6	
+0x004e1463	18	tStandard_Hellbore_Fighter_Creator::tStandard_Hellbore_Fighter_Creator()	unsorted/tStandard_Hellbore_Fighter_Creator.cpp	vc6	??0tStandard_Hellbore_Fighter_Creator@@QAE@XZ
+0x004e1475	6	tStandard_Hellbore_Fighter_Creator::vfunction3()	unsorted/tStandard_Hellbore_Fighter_Creator.cpp	vc6 guest	?vfunction3@tStandard_Hellbore_Fighter_Creator@@UAEPADXZ
+0x004e147b	222	tStandard_Hellbore_Fighter_Creator::vfunction2(int,int)	unsorted/tStandard_Hellbore_Fighter_Creator.cpp	vc6 guest	?vfunction2@tStandard_Hellbore_Fighter_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e1d8c	10	g_Mauler_Creator (dynamic initializer)	unsorted/fn_004E1A60.cpp	vc6	
+0x004e1d96	12	g_Mauler_Creator (atexit registration)	unsorted/fn_004E1A60.cpp	vc6	
+0x004e1dac	18	tMauler_Creator::tMauler_Creator()	unsorted/tMauler_Creator.cpp	vc6	??0tMauler_Creator@@QAE@XZ
+0x004e1dbe	6	tMauler_Creator::vfunction3()	unsorted/tMauler_Creator.cpp	vc6 guest	?vfunction3@tMauler_Creator@@UAEPADXZ
+0x004e1dc4	141	tMauler_Creator::vfunction2(int,int)	unsorted/tMauler_Creator.cpp	vc6 guest	?vfunction2@tMauler_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004e1e8f	209	tPhaserBank::tPhaserBank(int,fn_004e1e99_arg*)	unsorted/tPhaserBank.cpp	vc6	??0tPhaserBank@@QAE@HPAUfn_004e1e99_arg@@@Z
 0x004e1f61	367	tPhaserBank::mStreamOutSystemSpecificData(tSFCStream &,unsigned aFlags,unsigned mode)	unsorted/tPhaserBank.cpp	vc6 guest	?mStreamOutSystemSpecificData@tPhaserBank@@UAEIAAVtSFCStream@@II@Z
 0x004e20d1	35	tPhaserBank::fn_004e20d1(const char*,int)	unsorted/tPhaserBank.cpp	vc6 guest	?fn_004e20d1@tPhaserBank@@QAEXPBDH@Z
@@ -2174,12 +2257,60 @@ address	size	symbol	source	modes	decorated
 0x004e28fc	430	tPhaserBank::vfunction136(char)	unsorted/tPhaserBank.cpp	vc6 guest	?vfunction136@tPhaserBank@@UAEHD@Z
 0x004e2aaa	88	tPhaserBank::fn_004e2aaa(int,char)	unsorted/tPhaserBank.cpp	vc6 guest	?fn_004e2aaa@tPhaserBank@@QAEMHD@Z
 0x004e2b02	505	tPhaserBank::vfunction39(float)	unsorted/tPhaserBank.cpp	vc6 guest	?vfunction39@tPhaserBank@@UAEXM@Z
+0x004e3dba	10	g_HeavyPhaser_Creator (dynamic initializer)	unsorted/fn_004E3000.cpp	vc6	
+0x004e3dc4	12	g_HeavyPhaser_Creator (atexit registration)	unsorted/fn_004E3000.cpp	vc6	
+0x004e3dda	18	tHeavyPhaser_Creator::tHeavyPhaser_Creator()	unsorted/tHeavyPhaser_Creator.cpp	vc6	??0tHeavyPhaser_Creator@@QAE@XZ
+0x004e3dec	145	tHeavyPhaser_Creator::vfunction2(int,int)	unsorted/tHeavyPhaser_Creator.cpp	vc6 guest	?vfunction2@tHeavyPhaser_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e3e87	10	g_MediumPhaser_Creator (dynamic initializer)	unsorted/fn_004E3E87.cpp	vc6	
+0x004e3e91	12	g_MediumPhaser_Creator (atexit registration)	unsorted/fn_004E3E87.cpp	vc6	
+0x004e3ea7	18	tMediumPhaser_Creator::tMediumPhaser_Creator()	unsorted/tMediumPhaser_Creator.cpp	vc6	??0tMediumPhaser_Creator@@QAE@XZ
+0x004e3eb9	6	tMediumPhaser_Creator::vfunction3()	unsorted/tMediumPhaser_Creator.cpp	vc6 guest	?vfunction3@tMediumPhaser_Creator@@UAEPADXZ
+0x004e3ebf	141	tMediumPhaser_Creator::vfunction2(int,int)	unsorted/tMediumPhaser_Creator.cpp	vc6 guest	?vfunction2@tMediumPhaser_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e3f56	10	g_LightPhaser_Creator (dynamic initializer)	unsorted/fn_004E3F56.cpp	vc6	
+0x004e3f60	12	g_LightPhaser_Creator (atexit registration)	unsorted/fn_004E3F56.cpp	vc6	
+0x004e3f76	18	tLightPhaser_Creator::tLightPhaser_Creator()	unsorted/tLightPhaser_Creator.cpp	vc6	??0tLightPhaser_Creator@@QAE@XZ
+0x004e3f88	141	tLightPhaser_Creator::vfunction2(int,int)	unsorted/tLightPhaser_Creator.cpp	vc6 guest	?vfunction2@tLightPhaser_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e401f	10	g_XtraHeavyPhaser_Creator (dynamic initializer)	unsorted/fn_004E4000.cpp	vc6	
+0x004e4029	12	g_XtraHeavyPhaser_Creator (atexit registration)	unsorted/fn_004E4000.cpp	vc6	
+0x004e403f	18	tXtraHeavyPhaser_Creator::tXtraHeavyPhaser_Creator()	unsorted/tXtraHeavyPhaser_Creator.cpp	vc6	??0tXtraHeavyPhaser_Creator@@QAE@XZ
+0x004e4051	6	tXtraHeavyPhaser_Creator::vfunction3()	unsorted/tXtraHeavyPhaser_Creator.cpp	vc6 guest	?vfunction3@tXtraHeavyPhaser_Creator@@UAEPADXZ
+0x004e4057	144	tXtraHeavyPhaser_Creator::vfunction2(int,int)	unsorted/tXtraHeavyPhaser_Creator.cpp	vc6 guest	?vfunction2@tXtraHeavyPhaser_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e40f1	10	g_Ph1_Creator (dynamic initializer)	unsorted/fn_004E40F1.cpp	vc6	
+0x004e40fb	12	g_Ph1_Creator (atexit registration)	unsorted/fn_004E40F1.cpp	vc6	
+0x004e4111	18	tPh1_Creator::tPh1_Creator()	unsorted/tPh1_Creator.cpp	vc6	??0tPh1_Creator@@QAE@XZ
+0x004e4123	6	tPh1_Creator::vfunction3()	unsorted/tPh1_Creator.cpp	vc6 guest	?vfunction3@tPh1_Creator@@UAEPADXZ
+0x004e4129	141	tPh1_Creator::vfunction2(int,int)	unsorted/tPh1_Creator.cpp	vc6 guest	?vfunction2@tPh1_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e41c0	10	g_Ph2_Creator (dynamic initializer)	unsorted/fn_004E41C0.cpp	vc6	
+0x004e41ca	12	g_Ph2_Creator (atexit registration)	unsorted/fn_004E41C0.cpp	vc6	
+0x004e41e0	18	tPh2_Creator::tPh2_Creator()	unsorted/tPh2_Creator.cpp	vc6	??0tPh2_Creator@@QAE@XZ
+0x004e41f2	141	tPh2_Creator::vfunction2(int,int)	unsorted/tPh2_Creator.cpp	vc6 guest	?vfunction2@tPh2_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e4289	10	g_Ph3_Creator (dynamic initializer)	unsorted/fn_004E4289.cpp	vc6	
+0x004e4293	12	g_Ph3_Creator (atexit registration)	unsorted/fn_004E4289.cpp	vc6	
+0x004e42a9	18	tPh3_Creator::tPh3_Creator()	unsorted/tPh3_Creator.cpp	vc6	??0tPh3_Creator@@QAE@XZ
+0x004e42bb	6	tPh3_Creator::vfunction3()	unsorted/tPh3_Creator.cpp	vc6 guest	?vfunction3@tPh3_Creator@@UAEPADXZ
+0x004e42c1	141	tPh3_Creator::vfunction2(int,int)	unsorted/tPh3_Creator.cpp	vc6 guest	?vfunction2@tPh3_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e4358	10	g_PhG_Creator (dynamic initializer)	unsorted/fn_004E4358.cpp	vc6	
+0x004e4362	12	g_PhG_Creator (atexit registration)	unsorted/fn_004E4358.cpp	vc6	
+0x004e4378	18	tPhG_Creator::tPhG_Creator()	unsorted/tPhG_Creator.cpp	vc6	??0tPhG_Creator@@QAE@XZ
+0x004e438a	6	tPhG_Creator::vfunction3()	unsorted/tPhG_Creator.cpp	vc6 guest	?vfunction3@tPhG_Creator@@UAEPADXZ
+0x004e4390	141	tPhG_Creator::vfunction2(int,int)	unsorted/tPhG_Creator.cpp	vc6 guest	?vfunction2@tPhG_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e4427	10	g_PhG2_Creator (dynamic initializer)	unsorted/fn_004E4427.cpp	vc6	
+0x004e4431	12	g_PhG2_Creator (atexit registration)	unsorted/fn_004E4427.cpp	vc6	
+0x004e4447	18	tPhG2_Creator::tPhG2_Creator()	unsorted/tPhG2_Creator.cpp	vc6	??0tPhG2_Creator@@QAE@XZ
+0x004e4459	6	tPhG2_Creator::vfunction3()	unsorted/tPhG2_Creator.cpp	vc6 guest	?vfunction3@tPhG2_Creator@@UAEPADXZ
+0x004e445f	141	tPhG2_Creator::vfunction2(int,int)	unsorted/tPhG2_Creator.cpp	vc6 guest	?vfunction2@tPhG2_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004e492c	201	tPhaserA::fn_004e492c(float)	unsorted/fn_004E492C.cpp	vc6 guest	?fn_004e492c@tPhaserA@@QAEXM@Z
 0x004e4b0c	10	g_0092ef58 (dynamic initializer)	unsorted/fn_004E492C.cpp	vc6	
 0x004e4b16	12	g_0092ef58 (atexit registration)	unsorted/fn_004E492C.cpp	vc6	
+0x004e4b2c	18	tPhaserA_Creator::tPhaserA_Creator()	unsorted/tPhaserA_Creator.cpp	vc6	??0tPhaserA_Creator@@QAE@XZ
+0x004e4b3e	6	tPhaserA_Creator::vfunction3()	unsorted/tPhaserA_Creator.cpp	vc6 guest	?vfunction3@tPhaserA_Creator@@UAEPADXZ
+0x004e4b44	141	tPhaserA_Creator::vfunction2(int,int)	unsorted/tPhaserA_Creator.cpp	vc6 guest	?vfunction2@tPhaserA_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004e5022	201	tPhaserB::fn_004e5022(float)	unsorted/fn_004E5000.cpp	vc6 guest	?fn_004e5022@tPhaserB@@QAEXM@Z
 0x004e5218	10	g_0092efb0 (dynamic initializer)	unsorted/fn_004E5000.cpp	vc6	
 0x004e5222	12	g_0092efb0 (atexit registration)	unsorted/fn_004E5000.cpp	vc6	
+0x004e5238	18	tPhaserB_Creator::tPhaserB_Creator()	unsorted/tPhaserB_Creator.cpp	vc6	??0tPhaserB_Creator@@QAE@XZ
+0x004e524a	6	tPhaserB_Creator::vfunction3()	unsorted/tPhaserB_Creator.cpp	vc6 guest	?vfunction3@tPhaserB_Creator@@UAEPADXZ
+0x004e5250	141	tPhaserB_Creator::vfunction2(int,int)	unsorted/tPhaserB_Creator.cpp	vc6 guest	?vfunction2@tPhaserB_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004e531b	231	tPhaserXBank::tPhaserXBank(int,fn_004e1e99_arg*)	unsorted/tPhaserXBank.cpp	vc6	??0tPhaserXBank@@QAE@HPAUfn_004e1e99_arg@@@Z
 0x004e5403	367	tPhaserXBank::mStreamOutSystemSpecificData(tSFCStream &,unsigned aFlags,unsigned mode)	unsorted/tPhaserXBank.cpp	vc6 guest	?mStreamOutSystemSpecificData@tPhaserXBank@@UAEIAAVtSFCStream@@II@Z
 0x004e5573	23	tPhaserXBank::vfunction105(int)	unsorted/tPhaserXBank.cpp	vc6 guest	?vfunction105@tPhaserXBank@@UAEXH@Z
@@ -2203,6 +2334,21 @@ address	size	symbol	source	modes	decorated
 0x004e5bd9	43	tPhaserXBank::vfunction116(unsigned char)	unsorted/tPhaserXBank.cpp	vc6 guest	?vfunction116@tPhaserXBank@@UAEME@Z
 0x004e5c04	43	tPhaserXBank::vfunction118(unsigned char)	unsorted/tPhaserXBank.cpp	vc6 guest	?vfunction118@tPhaserXBank@@UAEME@Z
 0x004e5e83	9	fn_004e5e83()	unsorted/fn_004E5C2F.cpp	partial	?fn_004e5e83@@YAMXZ
+0x004e64a2	10	g_PhX_Creator (dynamic initializer)	unsorted/fn_004E6000.cpp	vc6	
+0x004e64ac	12	g_PhX_Creator (atexit registration)	unsorted/fn_004E6000.cpp	vc6	
+0x004e64c2	18	tPhX_Creator::tPhX_Creator()	unsorted/tPhX_Creator.cpp	vc6	??0tPhX_Creator@@QAE@XZ
+0x004e64d4	6	tPhX_Creator::vfunction3()	unsorted/tPhX_Creator.cpp	vc6 guest	?vfunction3@tPhX_Creator@@UAEPADXZ
+0x004e64da	141	tPhX_Creator::vfunction2(int,int)	unsorted/tPhX_Creator.cpp	vc6 guest	?vfunction2@tPhX_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e7062	10	g_Standard_Photon_Creator (dynamic initializer)	unsorted/fn_004E7000.cpp	vc6	
+0x004e706c	12	g_Standard_Photon_Creator (atexit registration)	unsorted/fn_004E7000.cpp	vc6	
+0x004e7082	18	tStandard_Photon_Creator::tStandard_Photon_Creator()	unsorted/tStandard_Photon_Creator.cpp	vc6	??0tStandard_Photon_Creator@@QAE@XZ
+0x004e7094	6	tStandard_Photon_Creator::vfunction3()	unsorted/tStandard_Photon_Creator.cpp	vc6 guest	?vfunction3@tStandard_Photon_Creator@@UAEPADXZ
+0x004e709a	195	tStandard_Photon_Creator::vfunction2(int,int)	unsorted/tStandard_Photon_Creator.cpp	vc6 guest	?vfunction2@tStandard_Photon_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e7167	10	g_Standard_Photon_Fighter_Creator (dynamic initializer)	unsorted/fn_004E7167.cpp	vc6	
+0x004e7171	12	g_Standard_Photon_Fighter_Creator (atexit registration)	unsorted/fn_004E7167.cpp	vc6	
+0x004e7187	18	tStandard_Photon_Fighter_Creator::tStandard_Photon_Fighter_Creator()	unsorted/tStandard_Photon_Fighter_Creator.cpp	vc6	??0tStandard_Photon_Fighter_Creator@@QAE@XZ
+0x004e7199	6	tStandard_Photon_Fighter_Creator::vfunction3()	unsorted/tStandard_Photon_Fighter_Creator.cpp	vc6 guest	?vfunction3@tStandard_Photon_Fighter_Creator@@UAEPADXZ
+0x004e719f	222	tStandard_Photon_Fighter_Creator::vfunction2(int,int)	unsorted/tStandard_Photon_Fighter_Creator.cpp	vc6 guest	?vfunction2@tStandard_Photon_Fighter_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004e770a	81	tPlasmaLauncher::fn_004e770a()	unsorted/tPlasmaLauncher.cpp	vc6 guest	?fn_004e770a@tPlasmaLauncher@@QAEHXZ
 0x004e775b	64	tPlasmaLauncher::mStreamOutSystemSpecificData(tSFCStream &,unsigned aFlags,unsigned mode)	unsorted/tPlasmaLauncher.cpp	vc6 guest	?mStreamOutSystemSpecificData@tPlasmaLauncher@@UAEIAAVtSFCStream@@II@Z
 0x004e779b	174	tPlasmaLauncher::vfunction142(char,unsigned char)	unsorted/tPlasmaLauncher.cpp	vc6 guest	?vfunction142@tPlasmaLauncher@@UAEMDE@Z
@@ -2216,24 +2362,65 @@ address	size	symbol	source	modes	decorated
 0x004e8a69	480	tPlasmaLauncher::vfunction65(char)	unsorted/tPlasmaLauncher.cpp	partial	?vfunction65@tPlasmaLauncher@@UAEXD@Z
 0x004e924d	10	g_0092f0f0 (dynamic initializer)	unsorted/fn_004E9000.cpp	vc6	
 0x004e9257	12	g_0092f0f0 (atexit registration)	unsorted/fn_004E9000.cpp	vc6	
+0x004e926d	18	tPlasmaR_Creator::tPlasmaR_Creator()	unsorted/tPlasmaR_Creator.cpp	vc6	??0tPlasmaR_Creator@@QAE@XZ
+0x004e927f	6	tPlasmaR_Creator::vfunction3()	unsorted/tPlasmaR_Creator.cpp	vc6 guest	?vfunction3@tPlasmaR_Creator@@UAEPADXZ
+0x004e9285	153	tPlasmaR_Creator::vfunction2(int,int)	unsorted/tPlasmaR_Creator.cpp	vc6 guest	?vfunction2@tPlasmaR_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004e9328	10	g_PlasmaS_Creator (dynamic initializer)	unsorted/fn_004E9328.cpp	vc6	
 0x004e9332	12	g_PlasmaS_Creator (atexit registration)	unsorted/fn_004E9328.cpp	vc6	
+0x004e9348	18	tPlasmaS_Creator::tPlasmaS_Creator()	unsorted/tPlasmaS_Creator.cpp	vc6	??0tPlasmaS_Creator@@QAE@XZ
+0x004e935a	6	tPlasmaS_Creator::vfunction3()	unsorted/tPlasmaS_Creator.cpp	vc6 guest	?vfunction3@tPlasmaS_Creator@@UAEPADXZ
+0x004e9360	154	tPlasmaS_Creator::vfunction2(int,int)	unsorted/tPlasmaS_Creator.cpp	vc6 guest	?vfunction2@tPlasmaS_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004e9404	10	g_PlasmaG_Creator (dynamic initializer)	unsorted/fn_004E9404.cpp	vc6	
 0x004e940e	12	g_PlasmaG_Creator (atexit registration)	unsorted/fn_004E9404.cpp	vc6	
+0x004e9424	18	tPlasmaG_Creator::tPlasmaG_Creator()	unsorted/tPlasmaG_Creator.cpp	vc6	??0tPlasmaG_Creator@@QAE@XZ
+0x004e9436	6	tPlasmaG_Creator::vfunction3()	unsorted/tPlasmaG_Creator.cpp	vc6 guest	?vfunction3@tPlasmaG_Creator@@UAEPADXZ
+0x004e943c	154	tPlasmaG_Creator::vfunction2(int,int)	unsorted/tPlasmaG_Creator.cpp	vc6 guest	?vfunction2@tPlasmaG_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004e94e0	10	g_PlasmaF_Creator (dynamic initializer)	unsorted/fn_004E94E0.cpp	vc6	
 0x004e94ea	12	g_PlasmaF_Creator (atexit registration)	unsorted/fn_004E94E0.cpp	vc6	
+0x004e9500	18	tPlasmaF_Creator::tPlasmaF_Creator()	unsorted/tPlasmaF_Creator.cpp	vc6	??0tPlasmaF_Creator@@QAE@XZ
+0x004e9512	6	tPlasmaF_Creator::vfunction3()	unsorted/tPlasmaF_Creator.cpp	vc6 guest	?vfunction3@tPlasmaF_Creator@@UAEPADXZ
+0x004e9518	217	tPlasmaF_Creator::vfunction2(int,int)	unsorted/tPlasmaF_Creator.cpp	vc6 guest	?vfunction2@tPlasmaF_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004e95fb	10	g_PlasmaI_Creator (dynamic initializer)	unsorted/fn_004E95FB.cpp	vc6	
 0x004e9605	12	g_PlasmaI_Creator (atexit registration)	unsorted/fn_004E95FB.cpp	vc6	
+0x004e961b	18	tPlasmaI_Creator::tPlasmaI_Creator()	unsorted/tPlasmaI_Creator.cpp	vc6	??0tPlasmaI_Creator@@QAE@XZ
+0x004e962d	6	tPlasmaI_Creator::vfunction3()	unsorted/tPlasmaI_Creator.cpp	vc6 guest	?vfunction3@tPlasmaI_Creator@@UAEPADXZ
+0x004e9633	154	tPlasmaI_Creator::vfunction2(int,int)	unsorted/tPlasmaI_Creator.cpp	vc6 guest	?vfunction2@tPlasmaI_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004e96d7	10	g_PlasmaX_Creator (dynamic initializer)	unsorted/fn_004E96D7.cpp	vc6	
 0x004e96e1	12	g_PlasmaX_Creator (atexit registration)	unsorted/fn_004E96D7.cpp	vc6	
+0x004e96f7	18	tPlasmaX_Creator::tPlasmaX_Creator()	unsorted/tPlasmaX_Creator.cpp	vc6	??0tPlasmaX_Creator@@QAE@XZ
+0x004e9709	6	tPlasmaX_Creator::vfunction3()	unsorted/tPlasmaX_Creator.cpp	vc6 guest	?vfunction3@tPlasmaX_Creator@@UAEPADXZ
+0x004e970f	157	tPlasmaX_Creator::vfunction2(int,int)	unsorted/tPlasmaX_Creator.cpp	vc6 guest	?vfunction2@tPlasmaX_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004e97b6	10	g_PlasmaE_Creator (dynamic initializer)	unsorted/fn_004E97B6.cpp	vc6	
 0x004e97c0	12	g_PlasmaE_Creator (atexit registration)	unsorted/fn_004E97B6.cpp	vc6	
+0x004e97d6	18	tPlasmaE_Creator::tPlasmaE_Creator()	unsorted/tPlasmaE_Creator.cpp	vc6	??0tPlasmaE_Creator@@QAE@XZ
+0x004e97e8	6	tPlasmaE_Creator::vfunction3()	unsorted/tPlasmaE_Creator.cpp	vc6 guest	?vfunction3@tPlasmaE_Creator@@UAEPADXZ
+0x004e97ee	157	tPlasmaE_Creator::vfunction2(int,int)	unsorted/tPlasmaE_Creator.cpp	vc6 guest	?vfunction2@tPlasmaE_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004ea379	141	tPlasmaDRackTube::fn_004ea379(int,int)	unsorted/fn_004EA000.cpp	vc6 guest	?fn_004ea379@tPlasmaDRackTube@@QAEXHH@Z
 0x004ea4cd	10	g_0092f168 (dynamic initializer)	unsorted/fn_004EA000.cpp	vc6	
 0x004ea4d7	12	g_0092f168 (atexit registration)	unsorted/fn_004EA000.cpp	vc6	
+0x004ea4ed	18	tPlasmaDRackTube12::tPlasmaDRackTube12()	unsorted/tPlasmaDRackTube12.cpp	vc6	??0tPlasmaDRackTube12@@QAE@XZ
+0x004ea4ff	6	tPlasmaDRackTube12::vfunction3()	unsorted/tPlasmaDRackTube12.cpp	vc6 guest	?vfunction3@tPlasmaDRackTube12@@UAEPADXZ
+0x004ea505	154	tPlasmaDRackTube12::vfunction2(int,int)	unsorted/tPlasmaDRackTube12.cpp	vc6 guest	?vfunction2@tPlasmaDRackTube12@@UAEPAVtBaseWeapon@@HH@Z
+0x004eb1f3	10	g_PPD_Creator (dynamic initializer)	unsorted/fn_004EB000.cpp	vc6	
+0x004eb1fd	12	g_PPD_Creator (atexit registration)	unsorted/fn_004EB000.cpp	vc6	
+0x004eb213	18	tPPD_Creator::tPPD_Creator()	unsorted/tPPD_Creator.cpp	vc6	??0tPPD_Creator@@QAE@XZ
+0x004eb225	6	tPPD_Creator::vfunction3()	unsorted/tPPD_Creator.cpp	vc6 guest	?vfunction3@tPPD_Creator@@UAEPADXZ
+0x004eb22b	154	tPPD_Creator::vfunction2(int,int)	unsorted/tPPD_Creator.cpp	vc6 guest	?vfunction2@tPPD_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004eb7f9	201	tTRBeam::fn_004eb7f9(float)	unsorted/fn_004EB7F9.cpp	vc6 guest	?fn_004eb7f9@tTRBeam@@QAEXM@Z
 0x004eb9da	10	g_0092f220 (dynamic initializer)	unsorted/fn_004EB7F9.cpp	vc6	
 0x004eb9e4	12	g_0092f220 (atexit registration)	unsorted/fn_004EB7F9.cpp	vc6	
+0x004eb9fa	18	tTRBeamLight_Creator::tTRBeamLight_Creator()	unsorted/tTRBeamLight_Creator.cpp	vc6	??0tTRBeamLight_Creator@@QAE@XZ
+0x004eba0c	6	tTRBeamLight_Creator::vfunction3()	unsorted/tTRBeamLight_Creator.cpp	vc6 guest	?vfunction3@tTRBeamLight_Creator@@UAEPADXZ
+0x004eba12	141	tTRBeamLight_Creator::vfunction2(int,int)	unsorted/tTRBeamLight_Creator.cpp	vc6 guest	?vfunction2@tTRBeamLight_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004ebaa9	10	g_TRBeamHeavy_Creator (dynamic initializer)	unsorted/fn_004EBAA9.cpp	vc6	
+0x004ebab3	12	g_TRBeamHeavy_Creator (atexit registration)	unsorted/fn_004EBAA9.cpp	vc6	
+0x004ebac9	18	tTRBeamHeavy_Creator::tTRBeamHeavy_Creator()	unsorted/tTRBeamHeavy_Creator.cpp	vc6	??0tTRBeamHeavy_Creator@@QAE@XZ
+0x004ebadb	6	tTRBeamHeavy_Creator::vfunction3()	unsorted/tTRBeamHeavy_Creator.cpp	vc6 guest	?vfunction3@tTRBeamHeavy_Creator@@UAEPADXZ
+0x004ebae1	144	tTRBeamHeavy_Creator::vfunction2(int,int)	unsorted/tTRBeamHeavy_Creator.cpp	vc6 guest	?vfunction2@tTRBeamHeavy_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004ebb71	28	tTRBeamHeavy_Creator::`scalar deleting destructor'	unsorted/tTRBeamHeavy_Creator.cpp	vc6	??_GtTRBeamHeavy_Creator@@UAEPAXI@Z
+0x004ebc4b	23	tWeaponMgr::tWeaponCreator::tWeaponCreator()	unsorted/tWeaponMgr__tWeaponCreator.cpp	vc6	??0tWeaponCreator@tWeaponMgr@@QAE@XZ
+0x004ebc62	28	tWeaponMgr::tWeaponCreator::`scalar deleting destructor'	unsorted/tWeaponMgr__tWeaponCreator.cpp	vc6	??_GtWeaponCreator@tWeaponMgr@@UAEPAXI@Z
+0x004ebc7e	45	tWeaponMgr::tWeaponCreator::~tWeaponCreator()	unsorted/tWeaponMgr__tWeaponCreator.cpp	vc6	??1tWeaponCreator@tWeaponMgr@@UAE@XZ
 0x004f851f	92	fn_004f851f()	unsorted/fn_004F851F.cpp	vc6 guest	?fn_004f851f@@YAPAVtFx_Hypermass@@XZ
 0x004f857c	81	tHypermass()	unsorted/fn_004F851F.cpp	vc6 guest	??0?$tHypermass@$0M@@@QAE@XZ
 0x004f8a02	81	tHypermass()	unsorted/fn_004F851F.cpp	vc6 guest	??0?$tHypermass@$0BA@@@QAE@XZ

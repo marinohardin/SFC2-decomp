@@ -6473,7 +6473,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d8b35	function	fn_004d8b35					none
 0x004d8bb7	function	fn_004d8bb7					none
 0x004d8c10	function	fn_004d8c10					none
-0x004d8c78	function	tAntiDroneRack::tAntiDroneRack	tAntiDroneRack				rtti
+0x004d8c78	function	tAntiDroneRack::tAntiDroneRack	tAntiDroneRack	??0tAntiDroneRack@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004d8da6	thunk	fn_004d8da6					none
 0x004d8dab	function	fn_004d8dab	tAntiDroneRack				vtable
 0x004d8ea1	function	fn_004d8ea1	tAntiDroneRack				vtable
@@ -6491,22 +6491,22 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d97eb	function	fn_004d97eb	tAntiDroneRack				vtable
 0x004d982c	function	fn_004d982c					none
 0x004d9836	function	fn_004d9836					none
-0x004d984c	thunk	fn_004d984c					none
-0x004d9851	function	tAntiDroneRack6::tAntiDroneRack6	tAntiDroneRack6				rtti
-0x004d9863	function	fn_004d9863	tAntiDroneRack6				vtable
-0x004d9869	function	fn_004d9869	tAntiDroneRack6				vtable
+0x004d984c	thunk	fn_004d984c		??1tTRBeamHeavy_Creator@@UAE@XZ	callers		none
+0x004d9851	function	tAntiDroneRack6::tAntiDroneRack6	tAntiDroneRack6	??0tAntiDroneRack6@@QAE@XZ	claim		claim
+0x004d9863	function	fn_004d9863	tAntiDroneRack6	?vfunction3@tAntiDroneRack6@@UAEPADXZ	claim		none
+0x004d9869	function	fn_004d9869	tAntiDroneRack6	?vfunction2@tAntiDroneRack6@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004d990d	function	fn_004d990d					none
 0x004d9917	function	fn_004d9917					none
-0x004d992d	function	tAntiDroneRack12::tAntiDroneRack12	tAntiDroneRack12				rtti
-0x004d993f	function	fn_004d993f	tAntiDroneRack12				vtable
-0x004d9945	function	fn_004d9945	tAntiDroneRack12				vtable
+0x004d992d	function	tAntiDroneRack12::tAntiDroneRack12	tAntiDroneRack12	??0tAntiDroneRack12@@QAE@XZ	claim		claim
+0x004d993f	function	fn_004d993f	tAntiDroneRack12	?vfunction3@tAntiDroneRack12@@UAEPADXZ	claim		none
+0x004d9945	function	fn_004d9945	tAntiDroneRack12	?vfunction2@tAntiDroneRack12@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004d99dc	function	fn_004d99dc					none
 0x004d99e6	function	fn_004d99e6					none
-0x004d99fc	function	tAntiDroneRack30::tAntiDroneRack30	tAntiDroneRack30				rtti
-0x004d9a0e	function	fn_004d9a0e	tAntiDroneRack30				vtable
-0x004d9a14	function	fn_004d9a14	tAntiDroneRack30				vtable
+0x004d99fc	function	tAntiDroneRack30::tAntiDroneRack30	tAntiDroneRack30	??0tAntiDroneRack30@@QAE@XZ	claim		claim
+0x004d9a0e	function	fn_004d9a0e	tAntiDroneRack30	?vfunction3@tAntiDroneRack30@@UAEPADXZ	claim		none
+0x004d9a14	function	fn_004d9a14	tAntiDroneRack30	?vfunction2@tAntiDroneRack30@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004d9ad9	function	fn_004d9ad9	tDisruptorTube				vtable
-0x004d9b1e	function	tDisruptorTube::tDisruptorTube	tDisruptorTube				rtti
+0x004d9b1e	function	tDisruptorTube::tDisruptorTube	tDisruptorTube	??0tDisruptorTube@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004d9bf4	function	fn_004d9bf4	tDisruptorTube				vtable
 0x004d9bfd	function	fn_004d9bfd	tDisruptorTube				vtable
 0x004d9c60	function	fn_004d9c60	tDisruptorTube				vtable
@@ -6525,29 +6525,29 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004da651	function	fn_004da651					none
 0x004da7c5	function	fn_004da7c5					none
 0x004da7cf	function	fn_004da7cf					none
-0x004da7e5	function	tDisruptor1_Creator::tDisruptor1_Creator	tDisruptor1_Creator				rtti
-0x004da7f7	function	fn_004da7f7	tDisruptor1_Creator				vtable
-0x004da7fd	function	fn_004da7fd	tDisruptor1_Creator				vtable
+0x004da7e5	function	tDisruptor1_Creator::tDisruptor1_Creator	tDisruptor1_Creator	??0tDisruptor1_Creator@@QAE@XZ	claim		claim
+0x004da7f7	function	fn_004da7f7	tDisruptor1_Creator	?vfunction3@tDisruptor1_Creator@@UAEPADXZ	claim		none
+0x004da7fd	function	fn_004da7fd	tDisruptor1_Creator	?vfunction2@tDisruptor1_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004da8e0	function	fn_004da8e0					none
 0x004da8ea	function	fn_004da8ea					none
-0x004da900	function	tDisruptor2_Creator::tDisruptor2_Creator	tDisruptor2_Creator				rtti
-0x004da912	function	fn_004da912	tDisruptor2_Creator				vtable
-0x004da918	function	fn_004da918	tDisruptor2_Creator				vtable
+0x004da900	function	tDisruptor2_Creator::tDisruptor2_Creator	tDisruptor2_Creator	??0tDisruptor2_Creator@@QAE@XZ	claim		claim
+0x004da912	function	fn_004da912	tDisruptor2_Creator	?vfunction3@tDisruptor2_Creator@@UAEPADXZ	claim		none
+0x004da918	function	fn_004da918	tDisruptor2_Creator	?vfunction2@tDisruptor2_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004da9bc	function	fn_004da9bc					none
 0x004da9c6	function	fn_004da9c6					none
-0x004da9dc	function	tDisruptor3_Creator::tDisruptor3_Creator	tDisruptor3_Creator				rtti
-0x004da9ee	function	fn_004da9ee	tDisruptor3_Creator				vtable
-0x004da9f4	function	fn_004da9f4	tDisruptor3_Creator				vtable
+0x004da9dc	function	tDisruptor3_Creator::tDisruptor3_Creator	tDisruptor3_Creator	??0tDisruptor3_Creator@@QAE@XZ	claim		claim
+0x004da9ee	function	fn_004da9ee	tDisruptor3_Creator	?vfunction3@tDisruptor3_Creator@@UAEPADXZ	claim		none
+0x004da9f4	function	fn_004da9f4	tDisruptor3_Creator	?vfunction2@tDisruptor3_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004daa98	function	fn_004daa98					none
 0x004daaa2	function	fn_004daaa2					none
-0x004daab8	function	tDisruptor4_Creator::tDisruptor4_Creator	tDisruptor4_Creator				rtti
-0x004daaca	function	fn_004daaca	tDisruptor4_Creator				vtable
-0x004daad0	function	fn_004daad0	tDisruptor4_Creator				vtable
+0x004daab8	function	tDisruptor4_Creator::tDisruptor4_Creator	tDisruptor4_Creator	??0tDisruptor4_Creator@@QAE@XZ	claim		claim
+0x004daaca	function	fn_004daaca	tDisruptor4_Creator	?vfunction3@tDisruptor4_Creator@@UAEPADXZ	claim		none
+0x004daad0	function	fn_004daad0	tDisruptor4_Creator	?vfunction2@tDisruptor4_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004dab74	function	fn_004dab74					none
 0x004dab7e	function	fn_004dab7e					none
-0x004dab94	function	tDisruptorF_Creator::tDisruptorF_Creator	tDisruptorF_Creator				rtti
-0x004daba6	function	fn_004daba6	tDisruptorF_Creator				vtable
-0x004dabac	function	fn_004dabac	tDisruptorF_Creator				vtable
+0x004dab94	function	tDisruptorF_Creator::tDisruptorF_Creator	tDisruptorF_Creator	??0tDisruptorF_Creator@@QAE@XZ	claim		claim
+0x004daba6	function	fn_004daba6	tDisruptorF_Creator	?vfunction3@tDisruptorF_Creator@@UAEPADXZ	claim		none
+0x004dabac	function	fn_004dabac	tDisruptorF_Creator	?vfunction2@tDisruptorF_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004dac66	function	fn_004dac66					none
 0x004dacb8	function	fn_004dacb8		??0tDroneRack@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		none
 0x004dade9	function	fn_004dade9	tDroneRack				vtable
@@ -6625,7 +6625,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dc200	function	fn_004dc200	tESG2				vtable
 0x004dc23e	function	fn_004dc23e	tESG2				vtable
 0x004dc24e	function	fn_004dc24e					none
-0x004dc297	function	tESG2::tESG2	tESG2				rtti
+0x004dc297	function	tESG2::tESG2	tESG2	??0tESG2@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004dc382	function	tESG2::scalar_deleting_destructor	tESG2				rtti
 0x004dc39e	function	tESG2::~tESG2	tESG2				rtti
 0x004dc3e2	function	fn_004dc3e2	tESG2				vtable
@@ -6666,10 +6666,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dda82	function	fn_004dda82					none
 0x004ddcaf	function	fn_004ddcaf					none
 0x004ddcb9	function	fn_004ddcb9					none
-0x004ddccf	function	tESG_Creator::tESG_Creator	tESG_Creator				rtti
-0x004ddce1	function	fn_004ddce1	tESG_Creator				vtable
-0x004ddce7	function	fn_004ddce7	tESG_Creator				vtable
-0x004ddddd	function	tESGLance::tESGLance	tESGLance				rtti
+0x004ddccf	function	tESG_Creator::tESG_Creator	tESG_Creator	??0tESG_Creator@@QAE@XZ	claim		claim
+0x004ddce1	function	fn_004ddce1	tESG_Creator	?vfunction3@tESG_Creator@@UAEPADXZ	claim		none
+0x004ddce7	function	fn_004ddce7	tESG_Creator	?vfunction2@tESG_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
+0x004ddddd	function	tESGLance::tESGLance	tESGLance	??0tESGLance@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004ddea1	function	fn_004ddea1	tESGLance				vtable
 0x004ddee6	function	fn_004ddee6	tESGLance				vtable
 0x004ddf0b	function	fn_004ddf0b	tESGLance				vtable
@@ -6684,12 +6684,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004de0fe	function	fn_004de0fe	tESGLance				vtable
 0x004de200	function	fn_004de200					none
 0x004de20a	function	fn_004de20a					none
-0x004de220	function	tESGLance_Creator::tESGLance_Creator	tESGLance_Creator	??0tESGLance_Creator@@QAE@XZ	add		rtti
-0x004de232	function	fn_004de232	tESGLance_Creator				vtable
-0x004de238	function	fn_004de238	tESGLance_Creator				vtable
+0x004de220	function	tESGLance_Creator::tESGLance_Creator	tESGLance_Creator	??0tESGLance_Creator@@QAE@XZ	claim		claim
+0x004de232	function	fn_004de232	tESGLance_Creator	?vfunction3@tESGLance_Creator@@UAEPADXZ	claim		none
+0x004de238	function	fn_004de238	tESGLance_Creator	?vfunction2@tESGLance_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004de2c5	function	fn_004de2c5					none
 0x004de303	function	fn_004de303	tFusionCannon				vtable
-0x004de348	function	tFusionCannon::tFusionCannon	tFusionCannon				rtti
+0x004de348	function	tFusionCannon::tFusionCannon	tFusionCannon	??0tFusionCannon@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004de41d	function	fn_004de41d	tFusionCannon				vtable
 0x004de467	function	fn_004de467	tFusionCannon				vtable
 0x004de50c	function	fn_004de50c	tFusionCannon				vtable
@@ -6710,16 +6710,16 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004df37b	function	fn_004df37b	tFusionCannon				vtable
 0x004df3e6	function	fn_004df3e6					none
 0x004df3f0	function	fn_004df3f0					none
-0x004df406	function	tStandard_Fusion_Creator::tStandard_Fusion_Creator	tStandard_Fusion_Creator				rtti
-0x004df418	function	fn_004df418	tStandard_Fusion_Creator				vtable
-0x004df41e	function	fn_004df41e	tStandard_Fusion_Creator				vtable
+0x004df406	function	tStandard_Fusion_Creator::tStandard_Fusion_Creator	tStandard_Fusion_Creator	??0tStandard_Fusion_Creator@@QAE@XZ	claim		claim
+0x004df418	function	fn_004df418	tStandard_Fusion_Creator	?vfunction3@tStandard_Fusion_Creator@@UAEPADXZ	claim		none
+0x004df41e	function	fn_004df41e	tStandard_Fusion_Creator	?vfunction2@tStandard_Fusion_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004df4e6	function	fn_004df4e6					none
 0x004df4f0	function	fn_004df4f0					none
-0x004df506	function	tStandard_Fusion_Fighter_Creator::tStandard_Fusion_Fighter_Creator	tStandard_Fusion_Fighter_Creator				rtti
-0x004df518	function	fn_004df518	tStandard_Fusion_Fighter_Creator				vtable
-0x004df51e	function	fn_004df51e	tStandard_Fusion_Fighter_Creator				vtable
+0x004df506	function	tStandard_Fusion_Fighter_Creator::tStandard_Fusion_Fighter_Creator	tStandard_Fusion_Fighter_Creator	??0tStandard_Fusion_Fighter_Creator@@QAE@XZ	claim		claim
+0x004df518	function	fn_004df518	tStandard_Fusion_Fighter_Creator	?vfunction3@tStandard_Fusion_Fighter_Creator@@UAEPADXZ	claim		none
+0x004df51e	function	fn_004df51e	tStandard_Fusion_Fighter_Creator	?vfunction2@tStandard_Fusion_Fighter_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004df5fc	function	fn_004df5fc					none
-0x004df63f	function	tHeavyDisruptorTube::tHeavyDisruptorTube	tHeavyDisruptorTube				rtti
+0x004df63f	function	tHeavyDisruptorTube::tHeavyDisruptorTube	tHeavyDisruptorTube	??0tHeavyDisruptorTube@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004df715	function	fn_004df715	tHeavyDisruptorTube				vtable
 0x004df75a	function	fn_004df75a	tHeavyDisruptorTube				vtable
 0x004df7a5	function	fn_004df7a5	tHeavyDisruptorTube				vtable
@@ -6738,12 +6738,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dfd58	function	fn_004dfd58	tHeavyDisruptorTube				vtable
 0x004dfe6f	function	fn_004dfe6f					none
 0x004dfe79	function	fn_004dfe79					none
-0x004dfe8f	function	tHeavyDisruptor_Creator::tHeavyDisruptor_Creator	tHeavyDisruptor_Creator				rtti
-0x004dfea1	function	fn_004dfea1	tHeavyDisruptor_Creator				vtable
-0x004dfea7	function	fn_004dfea7	tHeavyDisruptor_Creator				vtable
+0x004dfe8f	function	tHeavyDisruptor_Creator::tHeavyDisruptor_Creator	tHeavyDisruptor_Creator	??0tHeavyDisruptor_Creator@@QAE@XZ	claim		claim
+0x004dfea1	function	fn_004dfea1	tHeavyDisruptor_Creator	?vfunction3@tHeavyDisruptor_Creator@@UAEPADXZ	claim		none
+0x004dfea7	function	fn_004dfea7	tHeavyDisruptor_Creator	?vfunction2@tHeavyDisruptor_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004dff41	function	fn_004dff41					none
 0x004dff7f	function	fn_004dff7f	tHeavyPhotonTube				vtable
-0x004dffc4	function	tHeavyPhotonTube::tHeavyPhotonTube	tHeavyPhotonTube				rtti
+0x004dffc4	function	tHeavyPhotonTube::tHeavyPhotonTube	tHeavyPhotonTube	??0tHeavyPhotonTube@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004e0094	function	fn_004e0094	tHeavyPhotonTube				vtable
 0x004e00de	function	fn_004e00de	tHeavyPhotonTube				vtable
 0x004e015b	function	fn_004e015b	tHeavyPhotonTube				vtable
@@ -6761,13 +6761,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e0819	function	fn_004e0819					none
 0x004e08ce	function	fn_004e08ce					none
 0x004e08d8	function	fn_004e08d8					none
-0x004e08ee	function	tHeavy_Photon_Creator::tHeavy_Photon_Creator	tHeavy_Photon_Creator				rtti
-0x004e0900	function	fn_004e0900	tHeavy_Photon_Creator				vtable
-0x004e0906	function	fn_004e0906	tHeavy_Photon_Creator				vtable
+0x004e08ee	function	tHeavy_Photon_Creator::tHeavy_Photon_Creator	tHeavy_Photon_Creator	??0tHeavy_Photon_Creator@@QAE@XZ	claim		claim
+0x004e0900	function	fn_004e0900	tHeavy_Photon_Creator	?vfunction3@tHeavy_Photon_Creator@@UAEPADXZ	claim		none
+0x004e0906	function	fn_004e0906	tHeavy_Photon_Creator	?vfunction2@tHeavy_Photon_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e09c4	function	fn_004e09c4					none
 0x004e0a02	function	fn_004e0a02	tFusionCannon				vtable
 0x004e0a0a	function	fn_004e0a0a	tHellbore				vtable
-0x004e0a4f	function	tHellbore::tHellbore	tHellbore				rtti
+0x004e0a4f	function	tHellbore::tHellbore	tHellbore	??0tHellbore@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004e0b10	function	fn_004e0b10	tHellbore				vtable
 0x004e0b67	function	fn_004e0b67	tHellbore				vtable
 0x004e0bb5	function	fn_004e0bb5	tHellbore				vtable
@@ -6784,15 +6784,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e12f6	function	fn_004e12f6					none
 0x004e1343	function	fn_004e1343					none
 0x004e134d	function	fn_004e134d					none
-0x004e1363	function	tStandard_Hellbore_Creator::tStandard_Hellbore_Creator	tStandard_Hellbore_Creator				rtti
-0x004e1375	function	fn_004e1375	tStandard_Hellbore_Creator				vtable
-0x004e137b	function	fn_004e137b	tStandard_Hellbore_Creator				vtable
+0x004e1363	function	tStandard_Hellbore_Creator::tStandard_Hellbore_Creator	tStandard_Hellbore_Creator	??0tStandard_Hellbore_Creator@@QAE@XZ	claim		claim
+0x004e1375	function	fn_004e1375	tStandard_Hellbore_Creator	?vfunction3@tStandard_Hellbore_Creator@@UAEPADXZ	claim		none
+0x004e137b	function	fn_004e137b	tStandard_Hellbore_Creator	?vfunction2@tStandard_Hellbore_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e1443	function	fn_004e1443					none
 0x004e144d	function	fn_004e144d					none
-0x004e1463	function	tStandard_Hellbore_Fighter_Creator::tStandard_Hellbore_Fighter_Creator	tStandard_Hellbore_Fighter_Creator				rtti
-0x004e1475	function	fn_004e1475	tStandard_Hellbore_Fighter_Creator				vtable
-0x004e147b	function	fn_004e147b	tStandard_Hellbore_Fighter_Creator				vtable
-0x004e1591	function	tMaulerBeam::tMaulerBeam	tMaulerBeam				rtti
+0x004e1463	function	tStandard_Hellbore_Fighter_Creator::tStandard_Hellbore_Fighter_Creator	tStandard_Hellbore_Fighter_Creator	??0tStandard_Hellbore_Fighter_Creator@@QAE@XZ	claim		claim
+0x004e1475	function	fn_004e1475	tStandard_Hellbore_Fighter_Creator	?vfunction3@tStandard_Hellbore_Fighter_Creator@@UAEPADXZ	claim		none
+0x004e147b	function	fn_004e147b	tStandard_Hellbore_Fighter_Creator	?vfunction2@tStandard_Hellbore_Fighter_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
+0x004e1591	function	tMaulerBeam::tMaulerBeam	tMaulerBeam	??0tMaulerBeam@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004e1652	function	fn_004e1652	tMaulerBeam				vtable
 0x004e16bb	function	fn_004e16bb	tMaulerBeam				vtable
 0x004e16e0	function	fn_004e16e0	tMaulerBeam				vtable
@@ -6811,9 +6811,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e1c06	function	fn_004e1c06	tMaulerBeam				vtable
 0x004e1d8c	function	fn_004e1d8c					none
 0x004e1d96	function	fn_004e1d96					none
-0x004e1dac	function	tMauler_Creator::tMauler_Creator	tMauler_Creator				rtti
-0x004e1dbe	function	fn_004e1dbe	tMauler_Creator				vtable
-0x004e1dc4	function	fn_004e1dc4	tMauler_Creator				vtable
+0x004e1dac	function	tMauler_Creator::tMauler_Creator	tMauler_Creator	??0tMauler_Creator@@QAE@XZ	claim		claim
+0x004e1dbe	function	fn_004e1dbe	tMauler_Creator	?vfunction3@tMauler_Creator@@UAEPADXZ	claim		none
+0x004e1dc4	function	fn_004e1dc4	tMauler_Creator	?vfunction2@tMauler_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e1e51	function	fn_004e1e51					none
 0x004e1e8f	function	tPhaserBank::tPhaserBank	tPhaserBank	??0tPhaserBank@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		claim
 0x004e1f61	function	tPhaserBank::mStreamOutSystemSpecificData	tPhaserBank	?mStreamOutSystemSpecificData@tPhaserBank@@UAEIAAVtSFCStream@@II@Z	claim		claim
@@ -6854,49 +6854,49 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e3d9a	function	fn_004e3d9a		?fn_004e3d9a@tPhaserBank@@QAE_NXZ	callers		none
 0x004e3dba	function	fn_004e3dba					none
 0x004e3dc4	function	fn_004e3dc4					none
-0x004e3dda	function	tHeavyPhaser_Creator::tHeavyPhaser_Creator	tHeavyPhaser_Creator				rtti
-0x004e3dec	function	fn_004e3dec	tHeavyPhaser_Creator				vtable
+0x004e3dda	function	tHeavyPhaser_Creator::tHeavyPhaser_Creator	tHeavyPhaser_Creator	??0tHeavyPhaser_Creator@@QAE@XZ	claim		claim
+0x004e3dec	function	fn_004e3dec	tHeavyPhaser_Creator	?vfunction2@tHeavyPhaser_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e3e87	function	fn_004e3e87					none
 0x004e3e91	function	fn_004e3e91					none
-0x004e3ea7	function	tMediumPhaser_Creator::tMediumPhaser_Creator	tMediumPhaser_Creator				rtti
-0x004e3eb9	function	fn_004e3eb9	tMediumPhaser_Creator				vtable
-0x004e3ebf	function	fn_004e3ebf	tMediumPhaser_Creator				vtable
+0x004e3ea7	function	tMediumPhaser_Creator::tMediumPhaser_Creator	tMediumPhaser_Creator	??0tMediumPhaser_Creator@@QAE@XZ	claim		claim
+0x004e3eb9	function	fn_004e3eb9	tMediumPhaser_Creator	?vfunction3@tMediumPhaser_Creator@@UAEPADXZ	claim		none
+0x004e3ebf	function	fn_004e3ebf	tMediumPhaser_Creator	?vfunction2@tMediumPhaser_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e3f56	function	fn_004e3f56					none
 0x004e3f60	function	fn_004e3f60					none
-0x004e3f76	function	tLightPhaser_Creator::tLightPhaser_Creator	tLightPhaser_Creator				rtti
-0x004e3f88	function	fn_004e3f88	tLightPhaser_Creator				vtable
+0x004e3f76	function	tLightPhaser_Creator::tLightPhaser_Creator	tLightPhaser_Creator	??0tLightPhaser_Creator@@QAE@XZ	claim		claim
+0x004e3f88	function	fn_004e3f88	tLightPhaser_Creator	?vfunction2@tLightPhaser_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e401f	function	fn_004e401f					none
 0x004e4029	function	fn_004e4029					none
-0x004e403f	function	tXtraHeavyPhaser_Creator::tXtraHeavyPhaser_Creator	tXtraHeavyPhaser_Creator				rtti
-0x004e4051	function	fn_004e4051	tXtraHeavyPhaser_Creator				vtable
-0x004e4057	function	fn_004e4057	tXtraHeavyPhaser_Creator				vtable
+0x004e403f	function	tXtraHeavyPhaser_Creator::tXtraHeavyPhaser_Creator	tXtraHeavyPhaser_Creator	??0tXtraHeavyPhaser_Creator@@QAE@XZ	claim		claim
+0x004e4051	function	fn_004e4051	tXtraHeavyPhaser_Creator	?vfunction3@tXtraHeavyPhaser_Creator@@UAEPADXZ	claim		none
+0x004e4057	function	fn_004e4057	tXtraHeavyPhaser_Creator	?vfunction2@tXtraHeavyPhaser_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e40f1	function	fn_004e40f1					none
 0x004e40fb	function	fn_004e40fb					none
-0x004e4111	function	tPh1_Creator::tPh1_Creator	tPh1_Creator				rtti
-0x004e4123	function	fn_004e4123	tHeavyPhaser_Creator				vtable
-0x004e4129	function	fn_004e4129	tPh1_Creator				vtable
+0x004e4111	function	tPh1_Creator::tPh1_Creator	tPh1_Creator	??0tPh1_Creator@@QAE@XZ	claim		claim
+0x004e4123	function	fn_004e4123	tPh1_Creator	?vfunction3@tPh1_Creator@@UAEPADXZ	claim		none
+0x004e4129	function	fn_004e4129	tPh1_Creator	?vfunction2@tPh1_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e41c0	function	fn_004e41c0					none
 0x004e41ca	function	fn_004e41ca					none
-0x004e41e0	function	tPh2_Creator::tPh2_Creator	tPh2_Creator				rtti
-0x004e41f2	function	fn_004e41f2	tPh2_Creator				vtable
+0x004e41e0	function	tPh2_Creator::tPh2_Creator	tPh2_Creator	??0tPh2_Creator@@QAE@XZ	claim		claim
+0x004e41f2	function	fn_004e41f2	tPh2_Creator	?vfunction2@tPh2_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e4289	function	fn_004e4289					none
 0x004e4293	function	fn_004e4293					none
-0x004e42a9	function	tPh3_Creator::tPh3_Creator	tPh3_Creator				rtti
-0x004e42bb	function	fn_004e42bb	tLightPhaser_Creator				vtable
-0x004e42c1	function	fn_004e42c1	tPh3_Creator				vtable
+0x004e42a9	function	tPh3_Creator::tPh3_Creator	tPh3_Creator	??0tPh3_Creator@@QAE@XZ	claim		claim
+0x004e42bb	function	fn_004e42bb	tPh3_Creator	?vfunction3@tPh3_Creator@@UAEPADXZ	claim		none
+0x004e42c1	function	fn_004e42c1	tPh3_Creator	?vfunction2@tPh3_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e4358	function	fn_004e4358					none
 0x004e4362	function	fn_004e4362					none
-0x004e4378	function	tPhG_Creator::tPhG_Creator	tPhG_Creator				rtti
-0x004e438a	function	fn_004e438a	tPhG_Creator				vtable
-0x004e4390	function	fn_004e4390	tPhG_Creator				vtable
+0x004e4378	function	tPhG_Creator::tPhG_Creator	tPhG_Creator	??0tPhG_Creator@@QAE@XZ	claim		claim
+0x004e438a	function	fn_004e438a	tPhG_Creator	?vfunction3@tPhG_Creator@@UAEPADXZ	claim		none
+0x004e4390	function	fn_004e4390	tPhG_Creator	?vfunction2@tPhG_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e4427	function	fn_004e4427					none
 0x004e4431	function	fn_004e4431					none
 0x004e443d	function	fn_004e443d					none
-0x004e4447	function	tPhG2_Creator::tPhG2_Creator	tPhG2_Creator				rtti
-0x004e4459	function	fn_004e4459	tPhG2_Creator				vtable
-0x004e445f	function	fn_004e445f	tPhG2_Creator				vtable
+0x004e4447	function	tPhG2_Creator::tPhG2_Creator	tPhG2_Creator	??0tPhG2_Creator@@QAE@XZ	claim		claim
+0x004e4459	function	fn_004e4459	tPhG2_Creator	?vfunction3@tPhG2_Creator@@UAEPADXZ	claim		none
+0x004e445f	function	fn_004e445f	tPhG2_Creator	?vfunction2@tPhG2_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e44ec	function	fn_004e44ec					none
-0x004e4552	function	fn_004e4552					none
+0x004e4552	function	fn_004e4552		??0tPhaserA@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		none
 0x004e4556	function	tPhaserA::tPhaserA	tPhaserA				rtti
 0x004e4616	function	fn_004e4616	tPhaserA				vtable
 0x004e465b	function	fn_004e465b	tPhaserA				vtable
@@ -6911,11 +6911,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e49f5	function	fn_004e49f5	tPhaserA				vtable
 0x004e4b0c	function	fn_004e4b0c					none
 0x004e4b16	function	fn_004e4b16					none
-0x004e4b2c	function	tPhaserA_Creator::tPhaserA_Creator	tPhaserA_Creator	??0tPhaserA_Creator@@QAE@XZ	add		rtti
-0x004e4b3e	function	fn_004e4b3e	tPhaserA_Creator				vtable
-0x004e4b44	function	fn_004e4b44	tPhaserA_Creator				vtable
+0x004e4b2c	function	tPhaserA_Creator::tPhaserA_Creator	tPhaserA_Creator	??0tPhaserA_Creator@@QAE@XZ	claim		claim
+0x004e4b3e	function	fn_004e4b3e	tPhaserA_Creator	?vfunction3@tPhaserA_Creator@@UAEPADXZ	claim		none
+0x004e4b44	function	fn_004e4b44	tPhaserA_Creator	?vfunction2@tPhaserA_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e4bd1	function	fn_004e4bd1					none
-0x004e4c0f	function	tPhaserB::tPhaserB	tPhaserB				rtti
+0x004e4c0f	function	tPhaserB::tPhaserB	tPhaserB	??0tPhaserB@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004e4cd2	function	fn_004e4cd2	tPhaserB				vtable
 0x004e4d17	function	fn_004e4d17	tPhaserB				vtable
 0x004e4d3c	function	fn_004e4d3c	tPhaserA				vtable
@@ -6930,9 +6930,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e50eb	function	fn_004e50eb	tPhaserB				vtable
 0x004e5218	function	fn_004e5218					none
 0x004e5222	function	fn_004e5222					none
-0x004e5238	function	tPhaserB_Creator::tPhaserB_Creator	tPhaserB_Creator	??0tPhaserB_Creator@@QAE@XZ	add		rtti
-0x004e524a	function	fn_004e524a	tPhaserB_Creator				vtable
-0x004e5250	function	fn_004e5250	tPhaserB_Creator				vtable
+0x004e5238	function	tPhaserB_Creator::tPhaserB_Creator	tPhaserB_Creator	??0tPhaserB_Creator@@QAE@XZ	claim		claim
+0x004e524a	function	fn_004e524a	tPhaserB_Creator	?vfunction3@tPhaserB_Creator@@UAEPADXZ	claim		none
+0x004e5250	function	fn_004e5250	tPhaserB_Creator	?vfunction2@tPhaserB_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e52dd	function	fn_004e52dd					none
 0x004e531b	function	tPhaserXBank::tPhaserXBank	tPhaserXBank	??0tPhaserXBank@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		claim
 0x004e5403	function	tPhaserXBank::mStreamOutSystemSpecificData	tPhaserXBank	?mStreamOutSystemSpecificData@tPhaserXBank@@UAEIAAVtSFCStream@@II@Z	claim		claim
@@ -6964,12 +6964,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e6461	function	fn_004e6461					none
 0x004e64a2	function	fn_004e64a2					none
 0x004e64ac	function	fn_004e64ac					none
-0x004e64c2	function	tPhX_Creator::tPhX_Creator	tPhX_Creator				rtti
-0x004e64d4	function	fn_004e64d4	tPhX_Creator				vtable
-0x004e64da	function	fn_004e64da	tPhX_Creator				vtable
+0x004e64c2	function	tPhX_Creator::tPhX_Creator	tPhX_Creator	??0tPhX_Creator@@QAE@XZ	claim		claim
+0x004e64d4	function	fn_004e64d4	tPhX_Creator	?vfunction3@tPhX_Creator@@UAEPADXZ	claim		none
+0x004e64da	function	fn_004e64da	tPhX_Creator	?vfunction2@tPhX_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e6567	function	fn_004e6567					none
 0x004e65a5	function	fn_004e65a5	tPhotonTube				vtable
-0x004e65ea	function	tPhotonTube::tPhotonTube	tPhotonTube				rtti
+0x004e65ea	function	tPhotonTube::tPhotonTube	tPhotonTube	??0tPhotonTube@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004e66ba	function	fn_004e66ba	tPhotonTube				vtable
 0x004e6751	function	fn_004e6751	tPhotonTube				vtable
 0x004e6813	function	fn_004e6813	tPhotonTube				vtable
@@ -6987,14 +6987,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e7027	function	fn_004e7027	tDisruptorTube				vtable
 0x004e7062	function	fn_004e7062					none
 0x004e706c	function	fn_004e706c					none
-0x004e7082	function	tStandard_Photon_Creator::tStandard_Photon_Creator	tStandard_Photon_Creator				rtti
-0x004e7094	function	fn_004e7094	tStandard_Photon_Creator				vtable
-0x004e709a	function	fn_004e709a	tStandard_Photon_Creator				vtable
+0x004e7082	function	tStandard_Photon_Creator::tStandard_Photon_Creator	tStandard_Photon_Creator	??0tStandard_Photon_Creator@@QAE@XZ	claim		claim
+0x004e7094	function	fn_004e7094	tStandard_Photon_Creator	?vfunction3@tStandard_Photon_Creator@@UAEPADXZ	claim		none
+0x004e709a	function	fn_004e709a	tStandard_Photon_Creator	?vfunction2@tStandard_Photon_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e7167	function	fn_004e7167					none
 0x004e7171	function	fn_004e7171					none
-0x004e7187	function	tStandard_Photon_Fighter_Creator::tStandard_Photon_Fighter_Creator	tStandard_Photon_Fighter_Creator				rtti
-0x004e7199	function	fn_004e7199	tStandard_Photon_Fighter_Creator				vtable
-0x004e719f	function	fn_004e719f	tStandard_Photon_Fighter_Creator				vtable
+0x004e7187	function	tStandard_Photon_Fighter_Creator::tStandard_Photon_Fighter_Creator	tStandard_Photon_Fighter_Creator	??0tStandard_Photon_Fighter_Creator@@QAE@XZ	claim		claim
+0x004e7199	function	fn_004e7199	tStandard_Photon_Fighter_Creator	?vfunction3@tStandard_Photon_Fighter_Creator@@UAEPADXZ	claim		none
+0x004e719f	function	fn_004e719f	tStandard_Photon_Fighter_Creator	?vfunction2@tStandard_Photon_Fighter_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e727d	function	fn_004e727d					none
 0x004e72ca	function	fn_004e72ca					none
 0x004e72e7	function	fn_004e72e7					none
@@ -7003,7 +7003,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e775b	function	tPlasmaLauncher::mStreamOutSystemSpecificData	tPlasmaLauncher	?mStreamOutSystemSpecificData@tPlasmaLauncher@@UAEIAAVtSFCStream@@II@Z	claim		claim
 0x004e779b	function	fn_004e779b	tPlasmaLauncher	?vfunction142@tPlasmaLauncher@@UAEMDE@Z	claim		none
 0x004e7869	function	fn_004e7869	tPlasmaLauncher	?vfunction143@tPlasmaLauncher@@UAEMDE@Z	claim		none
-0x004e7949	function	tPlasmaLauncher::tPlasmaLauncher	tPlasmaLauncher				rtti
+0x004e7949	function	tPlasmaLauncher::tPlasmaLauncher	tPlasmaLauncher	??0tPlasmaLauncher@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004e7bb8	function	fn_004e7bb8	tPlasmaLauncher	?vfunction80@tPlasmaLauncher@@UAEXXZ	claim		none
 0x004e7be1	thunk	fn_004e7be1	tBaseWeapon				vtable
 0x004e7be6	function	fn_004e7be6	tPlasmaLauncher	?vfunction105@tPlasmaLauncher@@UAEXH@Z	claim		none
@@ -7026,43 +7026,43 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e917f	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
 0x004e924d	function	fn_004e924d					none
 0x004e9257	function	fn_004e9257					none
-0x004e926d	function	tPlasmaR_Creator::tPlasmaR_Creator	tPlasmaR_Creator	??0tPlasmaR_Creator@@QAE@XZ	add		rtti
-0x004e927f	function	fn_004e927f	tPlasmaR_Creator				vtable
-0x004e9285	function	fn_004e9285	tPlasmaR_Creator				vtable
+0x004e926d	function	tPlasmaR_Creator::tPlasmaR_Creator	tPlasmaR_Creator	??0tPlasmaR_Creator@@QAE@XZ	claim		claim
+0x004e927f	function	fn_004e927f	tPlasmaR_Creator	?vfunction3@tPlasmaR_Creator@@UAEPADXZ	claim		none
+0x004e9285	function	fn_004e9285	tPlasmaR_Creator	?vfunction2@tPlasmaR_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e9328	function	fn_004e9328					none
 0x004e9332	function	fn_004e9332					none
-0x004e9348	function	tPlasmaS_Creator::tPlasmaS_Creator	tPlasmaS_Creator				rtti
-0x004e935a	function	fn_004e935a	tPlasmaS_Creator				vtable
-0x004e9360	function	fn_004e9360	tPlasmaS_Creator				vtable
+0x004e9348	function	tPlasmaS_Creator::tPlasmaS_Creator	tPlasmaS_Creator	??0tPlasmaS_Creator@@QAE@XZ	claim		claim
+0x004e935a	function	fn_004e935a	tPlasmaS_Creator	?vfunction3@tPlasmaS_Creator@@UAEPADXZ	claim		none
+0x004e9360	function	fn_004e9360	tPlasmaS_Creator	?vfunction2@tPlasmaS_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e9404	function	fn_004e9404					none
 0x004e940e	function	fn_004e940e					none
-0x004e9424	function	tPlasmaG_Creator::tPlasmaG_Creator	tPlasmaG_Creator				rtti
-0x004e9436	function	fn_004e9436	tPlasmaG_Creator				vtable
-0x004e943c	function	fn_004e943c	tPlasmaG_Creator				vtable
+0x004e9424	function	tPlasmaG_Creator::tPlasmaG_Creator	tPlasmaG_Creator	??0tPlasmaG_Creator@@QAE@XZ	claim		claim
+0x004e9436	function	fn_004e9436	tPlasmaG_Creator	?vfunction3@tPlasmaG_Creator@@UAEPADXZ	claim		none
+0x004e943c	function	fn_004e943c	tPlasmaG_Creator	?vfunction2@tPlasmaG_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e94e0	function	fn_004e94e0					none
 0x004e94ea	function	fn_004e94ea					none
-0x004e9500	function	tPlasmaF_Creator::tPlasmaF_Creator	tPlasmaF_Creator				rtti
-0x004e9512	function	fn_004e9512	tPlasmaF_Creator				vtable
-0x004e9518	function	fn_004e9518	tPlasmaF_Creator				vtable
+0x004e9500	function	tPlasmaF_Creator::tPlasmaF_Creator	tPlasmaF_Creator	??0tPlasmaF_Creator@@QAE@XZ	claim		claim
+0x004e9512	function	fn_004e9512	tPlasmaF_Creator	?vfunction3@tPlasmaF_Creator@@UAEPADXZ	claim		none
+0x004e9518	function	fn_004e9518	tPlasmaF_Creator	?vfunction2@tPlasmaF_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e95fb	function	fn_004e95fb					none
 0x004e9605	function	fn_004e9605					none
-0x004e961b	function	tPlasmaI_Creator::tPlasmaI_Creator	tPlasmaI_Creator				rtti
-0x004e962d	function	fn_004e962d	tPlasmaI_Creator				vtable
-0x004e9633	function	fn_004e9633	tPlasmaI_Creator				vtable
+0x004e961b	function	tPlasmaI_Creator::tPlasmaI_Creator	tPlasmaI_Creator	??0tPlasmaI_Creator@@QAE@XZ	claim		claim
+0x004e962d	function	fn_004e962d	tPlasmaI_Creator	?vfunction3@tPlasmaI_Creator@@UAEPADXZ	claim		none
+0x004e9633	function	fn_004e9633	tPlasmaI_Creator	?vfunction2@tPlasmaI_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e96d7	function	fn_004e96d7					none
 0x004e96e1	function	fn_004e96e1					none
-0x004e96f7	function	tPlasmaX_Creator::tPlasmaX_Creator	tPlasmaX_Creator				rtti
-0x004e9709	function	fn_004e9709	tPlasmaX_Creator				vtable
-0x004e970f	function	fn_004e970f	tPlasmaX_Creator				vtable
+0x004e96f7	function	tPlasmaX_Creator::tPlasmaX_Creator	tPlasmaX_Creator	??0tPlasmaX_Creator@@QAE@XZ	claim		claim
+0x004e9709	function	fn_004e9709	tPlasmaX_Creator	?vfunction3@tPlasmaX_Creator@@UAEPADXZ	claim		none
+0x004e970f	function	fn_004e970f	tPlasmaX_Creator	?vfunction2@tPlasmaX_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e97b6	function	fn_004e97b6					none
 0x004e97c0	function	fn_004e97c0					none
-0x004e97d6	function	tPlasmaE_Creator::tPlasmaE_Creator	tPlasmaE_Creator				rtti
-0x004e97e8	function	fn_004e97e8	tPlasmaE_Creator				vtable
-0x004e97ee	function	fn_004e97ee	tPlasmaE_Creator				vtable
+0x004e97d6	function	tPlasmaE_Creator::tPlasmaE_Creator	tPlasmaE_Creator	??0tPlasmaE_Creator@@QAE@XZ	claim		claim
+0x004e97e8	function	fn_004e97e8	tPlasmaE_Creator	?vfunction3@tPlasmaE_Creator@@UAEPADXZ	claim		none
+0x004e97ee	function	fn_004e97ee	tPlasmaE_Creator	?vfunction2@tPlasmaE_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e988b	function	fn_004e988b					none
 0x004e98af	function	fn_004e98af					none
 0x004e98c0	function	fn_004e98c0					none
-0x004e9aff	function	tPlasmaDRackTube::tPlasmaDRackTube	tPlasmaDRackTube				rtti
+0x004e9aff	function	tPlasmaDRackTube::tPlasmaDRackTube	tPlasmaDRackTube	??0tPlasmaDRackTube@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004e9c07	function	fn_004e9c07	tPlasmaDRackTube				vtable
 0x004e9cfd	function	fn_004e9cfd	tPlasmaDRackTube				vtable
 0x004e9d36	function	fn_004e9d36	tPlasmaDRackTube				vtable
@@ -7078,11 +7078,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ea48c	function	fn_004ea48c	tPlasmaDRackTube				vtable
 0x004ea4cd	function	fn_004ea4cd					none
 0x004ea4d7	function	fn_004ea4d7					none
-0x004ea4ed	function	tPlasmaDRackTube12::tPlasmaDRackTube12	tPlasmaDRackTube12	??0tPlasmaDRackTube12@@QAE@XZ	add		rtti
-0x004ea4ff	function	fn_004ea4ff	tPlasmaDRackTube12				vtable
-0x004ea505	function	fn_004ea505	tPlasmaDRackTube12				vtable
+0x004ea4ed	function	tPlasmaDRackTube12::tPlasmaDRackTube12	tPlasmaDRackTube12	??0tPlasmaDRackTube12@@QAE@XZ	claim		claim
+0x004ea4ff	function	fn_004ea4ff	tPlasmaDRackTube12	?vfunction3@tPlasmaDRackTube12@@UAEPADXZ	claim		none
+0x004ea505	function	fn_004ea505	tPlasmaDRackTube12	?vfunction2@tPlasmaDRackTube12@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004ea5d7	function	fn_004ea5d7	tPPD				vtable
-0x004ea61c	function	tPPD::tPPD	tPPD				rtti
+0x004ea61c	function	tPPD::tPPD	tPPD	??0tPPD@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004ea712	function	fn_004ea712					none
 0x004ea775	function	fn_004ea775	tPPD				vtable
 0x004ea7e3	function	fn_004ea7e3	tPPD				vtable
@@ -7100,10 +7100,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004eb095	function	tNetMsg_kCreatePPDFire::~tNetMsg_kCreatePPDFire	tNetMsg_kCreatePPDFire				rtti
 0x004eb1f3	function	fn_004eb1f3					none
 0x004eb1fd	function	fn_004eb1fd					none
-0x004eb213	function	tPPD_Creator::tPPD_Creator	tPPD_Creator				rtti
-0x004eb225	function	fn_004eb225	tPPD_Creator				vtable
-0x004eb22b	function	fn_004eb22b	tPPD_Creator				vtable
-0x004eb2fd	function	tTRBeam::tTRBeam	tTRBeam				rtti
+0x004eb213	function	tPPD_Creator::tPPD_Creator	tPPD_Creator	??0tPPD_Creator@@QAE@XZ	claim		claim
+0x004eb225	function	fn_004eb225	tPPD_Creator	?vfunction3@tPPD_Creator@@UAEPADXZ	claim		none
+0x004eb22b	function	fn_004eb22b	tPPD_Creator	?vfunction2@tPPD_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
+0x004eb2fd	function	tTRBeam::tTRBeam	tTRBeam	??0tTRBeam@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004eb3bf	function	fn_004eb3bf	tESGLance				vtable
 0x004eb3c7	function	tTRBeam::scalar_deleting_destructor	tTRBeam				rtti
 0x004eb3e3	function	fn_004eb3e3	tTRBeam				vtable
@@ -7120,20 +7120,20 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004eb8c2	function	fn_004eb8c2	tTRBeam				vtable
 0x004eb9da	function	fn_004eb9da					none
 0x004eb9e4	function	fn_004eb9e4					none
-0x004eb9fa	function	tTRBeamLight_Creator::tTRBeamLight_Creator	tTRBeamLight_Creator	??0tTRBeamLight_Creator@@QAE@XZ	add		rtti
-0x004eba0c	function	fn_004eba0c	tTRBeamLight_Creator				vtable
-0x004eba12	function	fn_004eba12	tTRBeamLight_Creator				vtable
+0x004eb9fa	function	tTRBeamLight_Creator::tTRBeamLight_Creator	tTRBeamLight_Creator	??0tTRBeamLight_Creator@@QAE@XZ	claim		claim
+0x004eba0c	function	fn_004eba0c	tTRBeamLight_Creator	?vfunction3@tTRBeamLight_Creator@@UAEPADXZ	claim		none
+0x004eba12	function	fn_004eba12	tTRBeamLight_Creator	?vfunction2@tTRBeamLight_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004ebaa9	function	fn_004ebaa9					none
 0x004ebab3	function	fn_004ebab3					none
-0x004ebac9	function	tTRBeamHeavy_Creator::tTRBeamHeavy_Creator	tTRBeamHeavy_Creator				rtti
-0x004ebadb	function	fn_004ebadb	tTRBeamHeavy_Creator				vtable
-0x004ebae1	function	fn_004ebae1	tTRBeamHeavy_Creator				vtable
-0x004ebb71	function	tTRBeamHeavy_Creator::scalar_deleting_destructor	tTRBeamHeavy_Creator				rtti
+0x004ebac9	function	tTRBeamHeavy_Creator::tTRBeamHeavy_Creator	tTRBeamHeavy_Creator	??0tTRBeamHeavy_Creator@@QAE@XZ	claim		claim
+0x004ebadb	function	fn_004ebadb	tTRBeamHeavy_Creator	?vfunction3@tTRBeamHeavy_Creator@@UAEPADXZ	claim		none
+0x004ebae1	function	fn_004ebae1	tTRBeamHeavy_Creator	?vfunction2@tTRBeamHeavy_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
+0x004ebb71	function	tTRBeamHeavy_Creator::scalar_deleting_destructor	tTRBeamHeavy_Creator	??_GtTRBeamHeavy_Creator@@UAEPAXI@Z	claim		rtti
 0x004ebb8d	function	fn_004ebb8d					none
 0x004ebbd0	function	fn_004ebbd0					none
-0x004ebc4b	function	tWeaponMgr::tWeaponCreator::tWeaponCreator	tWeaponMgr::tWeaponCreator	??0tWeaponCreator@tWeaponMgr@@QAE@XZ	callers		rtti
-0x004ebc62	function	tWeaponMgr::tWeaponCreator::scalar_deleting_destructor	tWeaponMgr::tWeaponCreator				rtti
-0x004ebc7e	function	tWeaponMgr::tWeaponCreator::~tWeaponCreator	tWeaponMgr::tWeaponCreator				rtti
+0x004ebc4b	function	tWeaponMgr::tWeaponCreator::tWeaponCreator	tWeaponMgr::tWeaponCreator	??0tWeaponCreator@tWeaponMgr@@QAE@XZ	claim		claim
+0x004ebc62	function	tWeaponMgr::tWeaponCreator::scalar_deleting_destructor	tWeaponMgr::tWeaponCreator	??_GtWeaponCreator@tWeaponMgr@@UAEPAXI@Z	claim		rtti
+0x004ebc7e	function	tWeaponMgr::tWeaponCreator::~tWeaponCreator	tWeaponMgr::tWeaponCreator	??1tWeaponCreator@tWeaponMgr@@UAE@XZ	claim		claim
 0x004ebcf7	function	fn_004ebcf7					none
 0x004ebd0b	function	fn_004ebd0b					none
 0x004ebd1f	function	fn_004ebd1f					none

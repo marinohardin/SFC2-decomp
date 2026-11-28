@@ -18883,6 +18883,366 @@
    "exact": true,
    "recorded": "2026-11-17"
   },
+  "0x004d982c": {
+   "name": "FUN_004d982c",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004D9000.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004d9836": {
+   "name": "FUN_004d9836",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004D9000.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004d9851": {
+   "name": "tAntiDroneRack6::tAntiDroneRack6",
+   "symbol": "??0tAntiDroneRack6@@QAE@XZ",
+   "unit": "unsorted/tAntiDroneRack6.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004d9863": {
+   "name": "tAntiDroneRack6::vfunction3",
+   "symbol": "?vfunction3@tAntiDroneRack6@@UAEPADXZ",
+   "unit": "unsorted/tAntiDroneRack6.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004d9869": {
+   "name": "tAntiDroneRack6::vfunction2",
+   "symbol": "?vfunction2@tAntiDroneRack6@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tAntiDroneRack6.cpp",
+   "size": 154,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004d990d": {
+   "name": "FUN_004d990d",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004D990D.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004d9917": {
+   "name": "FUN_004d9917",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004D990D.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004d992d": {
+   "name": "tAntiDroneRack12::tAntiDroneRack12",
+   "symbol": "??0tAntiDroneRack12@@QAE@XZ",
+   "unit": "unsorted/tAntiDroneRack12.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004d993f": {
+   "name": "tAntiDroneRack12::vfunction3",
+   "symbol": "?vfunction3@tAntiDroneRack12@@UAEPADXZ",
+   "unit": "unsorted/tAntiDroneRack12.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004d9945": {
+   "name": "tAntiDroneRack12::vfunction2",
+   "symbol": "?vfunction2@tAntiDroneRack12@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tAntiDroneRack12.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004d99dc": {
+   "name": "FUN_004d99dc",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004D99DC.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004d99e6": {
+   "name": "FUN_004d99e6",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004D99DC.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004d99fc": {
+   "name": "tAntiDroneRack30::tAntiDroneRack30",
+   "symbol": "??0tAntiDroneRack30@@QAE@XZ",
+   "unit": "unsorted/tAntiDroneRack30.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004d9a0e": {
+   "name": "tAntiDroneRack30::vfunction3",
+   "symbol": "?vfunction3@tAntiDroneRack30@@UAEPADXZ",
+   "unit": "unsorted/tAntiDroneRack30.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004d9a14": {
+   "name": "tAntiDroneRack30::vfunction2",
+   "symbol": "?vfunction2@tAntiDroneRack30@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tAntiDroneRack30.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da7c5": {
+   "name": "FUN_004da7c5",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004DA000.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da7cf": {
+   "name": "FUN_004da7cf",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004DA000.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da7e5": {
+   "name": "tDisruptor1_Creator::tDisruptor1_Creator",
+   "symbol": "??0tDisruptor1_Creator@@QAE@XZ",
+   "unit": "unsorted/tDisruptor1_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da7f7": {
+   "name": "tDisruptor1_Creator::vfunction3",
+   "symbol": "?vfunction3@tDisruptor1_Creator@@UAEPADXZ",
+   "unit": "unsorted/tDisruptor1_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da7fd": {
+   "name": "tDisruptor1_Creator::vfunction2",
+   "symbol": "?vfunction2@tDisruptor1_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDisruptor1_Creator.cpp",
+   "size": 217,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da8e0": {
+   "name": "FUN_004da8e0",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004DA8E0.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da8ea": {
+   "name": "FUN_004da8ea",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004DA8E0.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da900": {
+   "name": "tDisruptor2_Creator::tDisruptor2_Creator",
+   "symbol": "??0tDisruptor2_Creator@@QAE@XZ",
+   "unit": "unsorted/tDisruptor2_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da912": {
+   "name": "tDisruptor2_Creator::vfunction3",
+   "symbol": "?vfunction3@tDisruptor2_Creator@@UAEPADXZ",
+   "unit": "unsorted/tDisruptor2_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da918": {
+   "name": "tDisruptor2_Creator::vfunction2",
+   "symbol": "?vfunction2@tDisruptor2_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDisruptor2_Creator.cpp",
+   "size": 154,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da9bc": {
+   "name": "FUN_004da9bc",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004DA9BC.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da9c6": {
+   "name": "FUN_004da9c6",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004DA9BC.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da9dc": {
+   "name": "tDisruptor3_Creator::tDisruptor3_Creator",
+   "symbol": "??0tDisruptor3_Creator@@QAE@XZ",
+   "unit": "unsorted/tDisruptor3_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da9ee": {
+   "name": "tDisruptor3_Creator::vfunction3",
+   "symbol": "?vfunction3@tDisruptor3_Creator@@UAEPADXZ",
+   "unit": "unsorted/tDisruptor3_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004da9f4": {
+   "name": "tDisruptor3_Creator::vfunction2",
+   "symbol": "?vfunction2@tDisruptor3_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDisruptor3_Creator.cpp",
+   "size": 154,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004daa98": {
+   "name": "FUN_004daa98",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004DAA98.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004daaa2": {
+   "name": "FUN_004daaa2",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004DAA98.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004daab8": {
+   "name": "tDisruptor4_Creator::tDisruptor4_Creator",
+   "symbol": "??0tDisruptor4_Creator@@QAE@XZ",
+   "unit": "unsorted/tDisruptor4_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004daaca": {
+   "name": "tDisruptor4_Creator::vfunction3",
+   "symbol": "?vfunction3@tDisruptor4_Creator@@UAEPADXZ",
+   "unit": "unsorted/tDisruptor4_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004daad0": {
+   "name": "tDisruptor4_Creator::vfunction2",
+   "symbol": "?vfunction2@tDisruptor4_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDisruptor4_Creator.cpp",
+   "size": 154,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dab74": {
+   "name": "FUN_004dab74",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004DAB74.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dab7e": {
+   "name": "FUN_004dab7e",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004DAB74.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dab94": {
+   "name": "tDisruptorF_Creator::tDisruptorF_Creator",
+   "symbol": "??0tDisruptorF_Creator@@QAE@XZ",
+   "unit": "unsorted/tDisruptorF_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004daba6": {
+   "name": "tDisruptorF_Creator::vfunction3",
+   "symbol": "?vfunction3@tDisruptorF_Creator@@UAEPADXZ",
+   "unit": "unsorted/tDisruptorF_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dabac": {
+   "name": "tDisruptorF_Creator::vfunction2",
+   "symbol": "?vfunction2@tDisruptorF_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDisruptorF_Creator.cpp",
+   "size": 186,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004db853": {
    "name": "FUN_004db853",
    "symbol": "_$E2",
@@ -19333,6 +19693,51 @@
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x004ddcaf": {
+   "name": "FUN_004ddcaf",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004DD000.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ddcb9": {
+   "name": "FUN_004ddcb9",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004DD000.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ddccf": {
+   "name": "tESG_Creator::tESG_Creator",
+   "symbol": "??0tESG_Creator@@QAE@XZ",
+   "unit": "unsorted/tESG_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ddce1": {
+   "name": "tESG_Creator::vfunction3",
+   "symbol": "?vfunction3@tESG_Creator@@UAEPADXZ",
+   "unit": "unsorted/tESG_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ddce7": {
+   "name": "tESG_Creator::vfunction2",
+   "symbol": "?vfunction2@tESG_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tESG_Creator.cpp",
+   "size": 190,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004de035": {
    "name": "tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect",
    "symbol": "?fn_004de035@tESGLance@@QAEXM@Z",
@@ -19344,7 +19749,7 @@
   },
   "0x004de200": {
    "name": "FUN_004de200",
-   "symbol": "_$E2",
+   "symbol": "_$E3",
    "unit": "unsorted/fn_004DE000.cpp",
    "size": 10,
    "score": 100.0,
@@ -19353,12 +19758,354 @@
   },
   "0x004de20a": {
    "name": "FUN_004de20a",
-   "symbol": "_$E4",
+   "symbol": "_$E5",
    "unit": "unsorted/fn_004DE000.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-27"
+  },
+  "0x004de220": {
+   "name": "tESGLance_Creator::tESGLance_Creator",
+   "symbol": "??0tESGLance_Creator@@QAE@XZ",
+   "unit": "unsorted/tESGLance_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004de232": {
+   "name": "tESGLance_Creator::vfunction3",
+   "symbol": "?vfunction3@tESGLance_Creator@@UAEPADXZ",
+   "unit": "unsorted/tESGLance_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004de238": {
+   "name": "tESGLance_Creator::vfunction2",
+   "symbol": "?vfunction2@tESGLance_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tESGLance_Creator.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004df3e6": {
+   "name": "FUN_004df3e6",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004DF000.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004df3f0": {
+   "name": "FUN_004df3f0",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004DF000.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004df406": {
+   "name": "tStandard_Fusion_Creator::tStandard_Fusion_Creator",
+   "symbol": "??0tStandard_Fusion_Creator@@QAE@XZ",
+   "unit": "unsorted/tStandard_Fusion_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004df418": {
+   "name": "tStandard_Fusion_Creator::vfunction3",
+   "symbol": "?vfunction3@tStandard_Fusion_Creator@@UAEPADXZ",
+   "unit": "unsorted/tStandard_Fusion_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004df41e": {
+   "name": "tStandard_Fusion_Creator::vfunction2",
+   "symbol": "?vfunction2@tStandard_Fusion_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tStandard_Fusion_Creator.cpp",
+   "size": 190,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004df4e6": {
+   "name": "FUN_004df4e6",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004DF4E6.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004df4f0": {
+   "name": "FUN_004df4f0",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004DF4E6.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004df506": {
+   "name": "tStandard_Fusion_Fighter_Creator::tStandard_Fusion_Fighter_Creator",
+   "symbol": "??0tStandard_Fusion_Fighter_Creator@@QAE@XZ",
+   "unit": "unsorted/tStandard_Fusion_Fighter_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004df518": {
+   "name": "tStandard_Fusion_Fighter_Creator::vfunction3",
+   "symbol": "?vfunction3@tStandard_Fusion_Fighter_Creator@@UAEPADXZ",
+   "unit": "unsorted/tStandard_Fusion_Fighter_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004df51e": {
+   "name": "tStandard_Fusion_Fighter_Creator::vfunction2",
+   "symbol": "?vfunction2@tStandard_Fusion_Fighter_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tStandard_Fusion_Fighter_Creator.cpp",
+   "size": 222,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dfe6f": {
+   "name": "FUN_004dfe6f",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004DFC16.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dfe79": {
+   "name": "FUN_004dfe79",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004DFC16.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dfe8f": {
+   "name": "tHeavyDisruptor_Creator::tHeavyDisruptor_Creator",
+   "symbol": "??0tHeavyDisruptor_Creator@@QAE@XZ",
+   "unit": "unsorted/tHeavyDisruptor_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dfea1": {
+   "name": "tHeavyDisruptor_Creator::vfunction3",
+   "symbol": "?vfunction3@tHeavyDisruptor_Creator@@UAEPADXZ",
+   "unit": "unsorted/tHeavyDisruptor_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dfea7": {
+   "name": "tHeavyDisruptor_Creator::vfunction2",
+   "symbol": "?vfunction2@tHeavyDisruptor_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tHeavyDisruptor_Creator.cpp",
+   "size": 154,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e08ce": {
+   "name": "FUN_004e08ce",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E0000.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e08d8": {
+   "name": "FUN_004e08d8",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E0000.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e08ee": {
+   "name": "tHeavy_Photon_Creator::tHeavy_Photon_Creator",
+   "symbol": "??0tHeavy_Photon_Creator@@QAE@XZ",
+   "unit": "unsorted/tHeavy_Photon_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e0900": {
+   "name": "tHeavy_Photon_Creator::vfunction3",
+   "symbol": "?vfunction3@tHeavy_Photon_Creator@@UAEPADXZ",
+   "unit": "unsorted/tHeavy_Photon_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e0906": {
+   "name": "tHeavy_Photon_Creator::vfunction2",
+   "symbol": "?vfunction2@tHeavy_Photon_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tHeavy_Photon_Creator.cpp",
+   "size": 190,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e1343": {
+   "name": "FUN_004e1343",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E1000.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e134d": {
+   "name": "FUN_004e134d",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E1000.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e1363": {
+   "name": "tStandard_Hellbore_Creator::tStandard_Hellbore_Creator",
+   "symbol": "??0tStandard_Hellbore_Creator@@QAE@XZ",
+   "unit": "unsorted/tStandard_Hellbore_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e1375": {
+   "name": "tStandard_Hellbore_Creator::vfunction3",
+   "symbol": "?vfunction3@tStandard_Hellbore_Creator@@UAEPADXZ",
+   "unit": "unsorted/tStandard_Hellbore_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e137b": {
+   "name": "tStandard_Hellbore_Creator::vfunction2",
+   "symbol": "?vfunction2@tStandard_Hellbore_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tStandard_Hellbore_Creator.cpp",
+   "size": 190,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e1443": {
+   "name": "FUN_004e1443",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E1443.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e144d": {
+   "name": "FUN_004e144d",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E1443.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e1463": {
+   "name": "tStandard_Hellbore_Fighter_Creator::tStandard_Hellbore_Fighter_Creator",
+   "symbol": "??0tStandard_Hellbore_Fighter_Creator@@QAE@XZ",
+   "unit": "unsorted/tStandard_Hellbore_Fighter_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e1475": {
+   "name": "tStandard_Hellbore_Fighter_Creator::vfunction3",
+   "symbol": "?vfunction3@tStandard_Hellbore_Fighter_Creator@@UAEPADXZ",
+   "unit": "unsorted/tStandard_Hellbore_Fighter_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e147b": {
+   "name": "tStandard_Hellbore_Fighter_Creator::vfunction2",
+   "symbol": "?vfunction2@tStandard_Hellbore_Fighter_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tStandard_Hellbore_Fighter_Creator.cpp",
+   "size": 222,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e1d8c": {
+   "name": "FUN_004e1d8c",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E1A60.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e1d96": {
+   "name": "FUN_004e1d96",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E1A60.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e1dac": {
+   "name": "tMauler_Creator::tMauler_Creator",
+   "symbol": "??0tMauler_Creator@@QAE@XZ",
+   "unit": "unsorted/tMauler_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e1dbe": {
+   "name": "tMauler_Creator::vfunction3",
+   "symbol": "?vfunction3@tMauler_Creator@@UAEPADXZ",
+   "unit": "unsorted/tMauler_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e1dc4": {
+   "name": "tMauler_Creator::vfunction2",
+   "symbol": "?vfunction2@tMauler_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tMauler_Creator.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
   },
   "0x004e1e8f": {
    "name": "tPhaserBank::tPhaserBank",
@@ -19558,6 +20305,384 @@
    "exact": true,
    "recorded": "2026-11-10"
   },
+  "0x004e3dba": {
+   "name": "FUN_004e3dba",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E3000.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e3dc4": {
+   "name": "FUN_004e3dc4",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E3000.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e3dda": {
+   "name": "tHeavyPhaser_Creator::tHeavyPhaser_Creator",
+   "symbol": "??0tHeavyPhaser_Creator@@QAE@XZ",
+   "unit": "unsorted/tHeavyPhaser_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e3dec": {
+   "name": "tHeavyPhaser_Creator::vfunction2",
+   "symbol": "?vfunction2@tHeavyPhaser_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tHeavyPhaser_Creator.cpp",
+   "size": 145,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e3e87": {
+   "name": "FUN_004e3e87",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E3E87.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e3e91": {
+   "name": "FUN_004e3e91",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E3E87.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e3ea7": {
+   "name": "tMediumPhaser_Creator::tMediumPhaser_Creator",
+   "symbol": "??0tMediumPhaser_Creator@@QAE@XZ",
+   "unit": "unsorted/tMediumPhaser_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e3eb9": {
+   "name": "tMediumPhaser_Creator::vfunction3",
+   "symbol": "?vfunction3@tMediumPhaser_Creator@@UAEPADXZ",
+   "unit": "unsorted/tMediumPhaser_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e3ebf": {
+   "name": "tMediumPhaser_Creator::vfunction2",
+   "symbol": "?vfunction2@tMediumPhaser_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tMediumPhaser_Creator.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e3f56": {
+   "name": "FUN_004e3f56",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E3F56.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e3f60": {
+   "name": "FUN_004e3f60",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E3F56.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e3f76": {
+   "name": "tLightPhaser_Creator::tLightPhaser_Creator",
+   "symbol": "??0tLightPhaser_Creator@@QAE@XZ",
+   "unit": "unsorted/tLightPhaser_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e3f88": {
+   "name": "tLightPhaser_Creator::vfunction2",
+   "symbol": "?vfunction2@tLightPhaser_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tLightPhaser_Creator.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e401f": {
+   "name": "FUN_004e401f",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E4000.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4029": {
+   "name": "FUN_004e4029",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E4000.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e403f": {
+   "name": "tXtraHeavyPhaser_Creator::tXtraHeavyPhaser_Creator",
+   "symbol": "??0tXtraHeavyPhaser_Creator@@QAE@XZ",
+   "unit": "unsorted/tXtraHeavyPhaser_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4051": {
+   "name": "tXtraHeavyPhaser_Creator::vfunction3",
+   "symbol": "?vfunction3@tXtraHeavyPhaser_Creator@@UAEPADXZ",
+   "unit": "unsorted/tXtraHeavyPhaser_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4057": {
+   "name": "tXtraHeavyPhaser_Creator::vfunction2",
+   "symbol": "?vfunction2@tXtraHeavyPhaser_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tXtraHeavyPhaser_Creator.cpp",
+   "size": 144,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e40f1": {
+   "name": "FUN_004e40f1",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E40F1.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e40fb": {
+   "name": "FUN_004e40fb",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E40F1.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4111": {
+   "name": "tPh1_Creator::tPh1_Creator",
+   "symbol": "??0tPh1_Creator@@QAE@XZ",
+   "unit": "unsorted/tPh1_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4123": {
+   "name": "tHeavyPhaser_Creator::vfunction3",
+   "symbol": "?vfunction3@tPh1_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPh1_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4129": {
+   "name": "tPh1_Creator::vfunction2",
+   "symbol": "?vfunction2@tPh1_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPh1_Creator.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e41c0": {
+   "name": "FUN_004e41c0",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E41C0.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e41ca": {
+   "name": "FUN_004e41ca",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E41C0.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e41e0": {
+   "name": "tPh2_Creator::tPh2_Creator",
+   "symbol": "??0tPh2_Creator@@QAE@XZ",
+   "unit": "unsorted/tPh2_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e41f2": {
+   "name": "tPh2_Creator::vfunction2",
+   "symbol": "?vfunction2@tPh2_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPh2_Creator.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4289": {
+   "name": "FUN_004e4289",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E4289.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4293": {
+   "name": "FUN_004e4293",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E4289.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e42a9": {
+   "name": "tPh3_Creator::tPh3_Creator",
+   "symbol": "??0tPh3_Creator@@QAE@XZ",
+   "unit": "unsorted/tPh3_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e42bb": {
+   "name": "tLightPhaser_Creator::vfunction3",
+   "symbol": "?vfunction3@tPh3_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPh3_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e42c1": {
+   "name": "tPh3_Creator::vfunction2",
+   "symbol": "?vfunction2@tPh3_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPh3_Creator.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4358": {
+   "name": "FUN_004e4358",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E4358.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4362": {
+   "name": "FUN_004e4362",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E4358.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4378": {
+   "name": "tPhG_Creator::tPhG_Creator",
+   "symbol": "??0tPhG_Creator@@QAE@XZ",
+   "unit": "unsorted/tPhG_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e438a": {
+   "name": "tPhG_Creator::vfunction3",
+   "symbol": "?vfunction3@tPhG_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPhG_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4390": {
+   "name": "tPhG_Creator::vfunction2",
+   "symbol": "?vfunction2@tPhG_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPhG_Creator.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4427": {
+   "name": "FUN_004e4427",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E4427.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4431": {
+   "name": "FUN_004e4431",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E4427.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4447": {
+   "name": "tPhG2_Creator::tPhG2_Creator",
+   "symbol": "??0tPhG2_Creator@@QAE@XZ",
+   "unit": "unsorted/tPhG2_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4459": {
+   "name": "tPhG2_Creator::vfunction3",
+   "symbol": "?vfunction3@tPhG2_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPhG2_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e445f": {
+   "name": "tPhG2_Creator::vfunction2",
+   "symbol": "?vfunction2@tPhG2_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPhG2_Creator.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004e492c": {
    "name": "tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect",
    "symbol": "?fn_004e492c@tPhaserA@@QAEXM@Z",
@@ -19569,7 +20694,7 @@
   },
   "0x004e4b0c": {
    "name": "FUN_004e4b0c",
-   "symbol": "_$E2",
+   "symbol": "_$E3",
    "unit": "unsorted/fn_004E492C.cpp",
    "size": 10,
    "score": 100.0,
@@ -19578,12 +20703,39 @@
   },
   "0x004e4b16": {
    "name": "FUN_004e4b16",
-   "symbol": "_$E4",
+   "symbol": "_$E5",
    "unit": "unsorted/fn_004E492C.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-27"
+  },
+  "0x004e4b2c": {
+   "name": "tPhaserA_Creator::tPhaserA_Creator",
+   "symbol": "??0tPhaserA_Creator@@QAE@XZ",
+   "unit": "unsorted/tPhaserA_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4b3e": {
+   "name": "tPhaserA_Creator::vfunction3",
+   "symbol": "?vfunction3@tPhaserA_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPhaserA_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e4b44": {
+   "name": "tPhaserA_Creator::vfunction2",
+   "symbol": "?vfunction2@tPhaserA_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPhaserA_Creator.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
   },
   "0x004e5022": {
    "name": "tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect",
@@ -19596,7 +20748,7 @@
   },
   "0x004e5218": {
    "name": "FUN_004e5218",
-   "symbol": "_$E2",
+   "symbol": "_$E3",
    "unit": "unsorted/fn_004E5000.cpp",
    "size": 10,
    "score": 100.0,
@@ -19605,12 +20757,39 @@
   },
   "0x004e5222": {
    "name": "FUN_004e5222",
-   "symbol": "_$E4",
+   "symbol": "_$E5",
    "unit": "unsorted/fn_004E5000.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-27"
+  },
+  "0x004e5238": {
+   "name": "tPhaserB_Creator::tPhaserB_Creator",
+   "symbol": "??0tPhaserB_Creator@@QAE@XZ",
+   "unit": "unsorted/tPhaserB_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e524a": {
+   "name": "tPhaserB_Creator::vfunction3",
+   "symbol": "?vfunction3@tPhaserB_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPhaserB_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e5250": {
+   "name": "tPhaserB_Creator::vfunction2",
+   "symbol": "?vfunction2@tPhaserB_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPhaserB_Creator.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
   },
   "0x004e531b": {
    "name": "tPhaserXBank::tPhaserXBank",
@@ -19819,6 +20998,141 @@
    "exact": false,
    "recorded": "2026-11-27"
   },
+  "0x004e64a2": {
+   "name": "FUN_004e64a2",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E6000.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e64ac": {
+   "name": "FUN_004e64ac",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E6000.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e64c2": {
+   "name": "tPhX_Creator::tPhX_Creator",
+   "symbol": "??0tPhX_Creator@@QAE@XZ",
+   "unit": "unsorted/tPhX_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e64d4": {
+   "name": "tPhX_Creator::vfunction3",
+   "symbol": "?vfunction3@tPhX_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPhX_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e64da": {
+   "name": "tPhX_Creator::vfunction2",
+   "symbol": "?vfunction2@tPhX_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPhX_Creator.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e7062": {
+   "name": "FUN_004e7062",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E7000.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e706c": {
+   "name": "FUN_004e706c",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E7000.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e7082": {
+   "name": "tStandard_Photon_Creator::tStandard_Photon_Creator",
+   "symbol": "??0tStandard_Photon_Creator@@QAE@XZ",
+   "unit": "unsorted/tStandard_Photon_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e7094": {
+   "name": "tStandard_Photon_Creator::vfunction3",
+   "symbol": "?vfunction3@tStandard_Photon_Creator@@UAEPADXZ",
+   "unit": "unsorted/tStandard_Photon_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e709a": {
+   "name": "tStandard_Photon_Creator::vfunction2",
+   "symbol": "?vfunction2@tStandard_Photon_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tStandard_Photon_Creator.cpp",
+   "size": 195,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e7167": {
+   "name": "FUN_004e7167",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004E7167.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e7171": {
+   "name": "FUN_004e7171",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004E7167.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e7187": {
+   "name": "tStandard_Photon_Fighter_Creator::tStandard_Photon_Fighter_Creator",
+   "symbol": "??0tStandard_Photon_Fighter_Creator@@QAE@XZ",
+   "unit": "unsorted/tStandard_Photon_Fighter_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e7199": {
+   "name": "tStandard_Photon_Fighter_Creator::vfunction3",
+   "symbol": "?vfunction3@tStandard_Photon_Fighter_Creator@@UAEPADXZ",
+   "unit": "unsorted/tStandard_Photon_Fighter_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e719f": {
+   "name": "tStandard_Photon_Fighter_Creator::vfunction2",
+   "symbol": "?vfunction2@tStandard_Photon_Fighter_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tStandard_Photon_Fighter_Creator.cpp",
+   "size": 222,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004e770a": {
    "name": "FUN_004e770a",
    "symbol": "?fn_004e770a@tPlasmaLauncher@@QAEHXZ",
@@ -19920,7 +21234,7 @@
   },
   "0x004e924d": {
    "name": "FUN_004e924d",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004E9000.cpp",
    "size": 10,
    "score": 100.0,
@@ -19929,16 +21243,43 @@
   },
   "0x004e9257": {
    "name": "FUN_004e9257",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004E9000.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-27"
   },
+  "0x004e926d": {
+   "name": "tPlasmaR_Creator::tPlasmaR_Creator",
+   "symbol": "??0tPlasmaR_Creator@@QAE@XZ",
+   "unit": "unsorted/tPlasmaR_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e927f": {
+   "name": "tPlasmaR_Creator::vfunction3",
+   "symbol": "?vfunction3@tPlasmaR_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPlasmaR_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e9285": {
+   "name": "tPlasmaR_Creator::vfunction2",
+   "symbol": "?vfunction2@tPlasmaR_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPlasmaR_Creator.cpp",
+   "size": 153,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004e9328": {
    "name": "FUN_004e9328",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004E9328.cpp",
    "size": 10,
    "score": 100.0,
@@ -19947,16 +21288,43 @@
   },
   "0x004e9332": {
    "name": "FUN_004e9332",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004E9328.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x004e9348": {
+   "name": "tPlasmaS_Creator::tPlasmaS_Creator",
+   "symbol": "??0tPlasmaS_Creator@@QAE@XZ",
+   "unit": "unsorted/tPlasmaS_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e935a": {
+   "name": "tPlasmaS_Creator::vfunction3",
+   "symbol": "?vfunction3@tPlasmaS_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPlasmaS_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e9360": {
+   "name": "tPlasmaS_Creator::vfunction2",
+   "symbol": "?vfunction2@tPlasmaS_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPlasmaS_Creator.cpp",
+   "size": 154,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004e9404": {
    "name": "FUN_004e9404",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004E9404.cpp",
    "size": 10,
    "score": 100.0,
@@ -19965,16 +21333,43 @@
   },
   "0x004e940e": {
    "name": "FUN_004e940e",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004E9404.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x004e9424": {
+   "name": "tPlasmaG_Creator::tPlasmaG_Creator",
+   "symbol": "??0tPlasmaG_Creator@@QAE@XZ",
+   "unit": "unsorted/tPlasmaG_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e9436": {
+   "name": "tPlasmaG_Creator::vfunction3",
+   "symbol": "?vfunction3@tPlasmaG_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPlasmaG_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e943c": {
+   "name": "tPlasmaG_Creator::vfunction2",
+   "symbol": "?vfunction2@tPlasmaG_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPlasmaG_Creator.cpp",
+   "size": 154,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004e94e0": {
    "name": "FUN_004e94e0",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004E94E0.cpp",
    "size": 10,
    "score": 100.0,
@@ -19983,16 +21378,43 @@
   },
   "0x004e94ea": {
    "name": "FUN_004e94ea",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004E94E0.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x004e9500": {
+   "name": "tPlasmaF_Creator::tPlasmaF_Creator",
+   "symbol": "??0tPlasmaF_Creator@@QAE@XZ",
+   "unit": "unsorted/tPlasmaF_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e9512": {
+   "name": "tPlasmaF_Creator::vfunction3",
+   "symbol": "?vfunction3@tPlasmaF_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPlasmaF_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e9518": {
+   "name": "tPlasmaF_Creator::vfunction2",
+   "symbol": "?vfunction2@tPlasmaF_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPlasmaF_Creator.cpp",
+   "size": 217,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004e95fb": {
    "name": "FUN_004e95fb",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004E95FB.cpp",
    "size": 10,
    "score": 100.0,
@@ -20001,16 +21423,43 @@
   },
   "0x004e9605": {
    "name": "FUN_004e9605",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004E95FB.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x004e961b": {
+   "name": "tPlasmaI_Creator::tPlasmaI_Creator",
+   "symbol": "??0tPlasmaI_Creator@@QAE@XZ",
+   "unit": "unsorted/tPlasmaI_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e962d": {
+   "name": "tPlasmaI_Creator::vfunction3",
+   "symbol": "?vfunction3@tPlasmaI_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPlasmaI_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e9633": {
+   "name": "tPlasmaI_Creator::vfunction2",
+   "symbol": "?vfunction2@tPlasmaI_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPlasmaI_Creator.cpp",
+   "size": 154,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004e96d7": {
    "name": "FUN_004e96d7",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004E96D7.cpp",
    "size": 10,
    "score": 100.0,
@@ -20019,16 +21468,43 @@
   },
   "0x004e96e1": {
    "name": "FUN_004e96e1",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004E96D7.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x004e96f7": {
+   "name": "tPlasmaX_Creator::tPlasmaX_Creator",
+   "symbol": "??0tPlasmaX_Creator@@QAE@XZ",
+   "unit": "unsorted/tPlasmaX_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e9709": {
+   "name": "tPlasmaX_Creator::vfunction3",
+   "symbol": "?vfunction3@tPlasmaX_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPlasmaX_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e970f": {
+   "name": "tPlasmaX_Creator::vfunction2",
+   "symbol": "?vfunction2@tPlasmaX_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPlasmaX_Creator.cpp",
+   "size": 157,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004e97b6": {
    "name": "FUN_004e97b6",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004E97B6.cpp",
    "size": 10,
    "score": 100.0,
@@ -20037,9 +21513,36 @@
   },
   "0x004e97c0": {
    "name": "FUN_004e97c0",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004E97B6.cpp",
    "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e97d6": {
+   "name": "tPlasmaE_Creator::tPlasmaE_Creator",
+   "symbol": "??0tPlasmaE_Creator@@QAE@XZ",
+   "unit": "unsorted/tPlasmaE_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e97e8": {
+   "name": "tPlasmaE_Creator::vfunction3",
+   "symbol": "?vfunction3@tPlasmaE_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPlasmaE_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004e97ee": {
+   "name": "tPlasmaE_Creator::vfunction2",
+   "symbol": "?vfunction2@tPlasmaE_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPlasmaE_Creator.cpp",
+   "size": 157,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
@@ -20055,7 +21558,7 @@
   },
   "0x004ea4cd": {
    "name": "FUN_004ea4cd",
-   "symbol": "_$E2",
+   "symbol": "_$E3",
    "unit": "unsorted/fn_004EA000.cpp",
    "size": 10,
    "score": 100.0,
@@ -20064,12 +21567,84 @@
   },
   "0x004ea4d7": {
    "name": "FUN_004ea4d7",
-   "symbol": "_$E4",
+   "symbol": "_$E5",
    "unit": "unsorted/fn_004EA000.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-27"
+  },
+  "0x004ea4ed": {
+   "name": "tPlasmaDRackTube12::tPlasmaDRackTube12",
+   "symbol": "??0tPlasmaDRackTube12@@QAE@XZ",
+   "unit": "unsorted/tPlasmaDRackTube12.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ea4ff": {
+   "name": "tPlasmaDRackTube12::vfunction3",
+   "symbol": "?vfunction3@tPlasmaDRackTube12@@UAEPADXZ",
+   "unit": "unsorted/tPlasmaDRackTube12.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ea505": {
+   "name": "tPlasmaDRackTube12::vfunction2",
+   "symbol": "?vfunction2@tPlasmaDRackTube12@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPlasmaDRackTube12.cpp",
+   "size": 154,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004eb1f3": {
+   "name": "FUN_004eb1f3",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004EB000.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004eb1fd": {
+   "name": "FUN_004eb1fd",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004EB000.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004eb213": {
+   "name": "tPPD_Creator::tPPD_Creator",
+   "symbol": "??0tPPD_Creator@@QAE@XZ",
+   "unit": "unsorted/tPPD_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004eb225": {
+   "name": "tPPD_Creator::vfunction3",
+   "symbol": "?vfunction3@tPPD_Creator@@UAEPADXZ",
+   "unit": "unsorted/tPPD_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004eb22b": {
+   "name": "tPPD_Creator::vfunction2",
+   "symbol": "?vfunction2@tPPD_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tPPD_Creator.cpp",
+   "size": 154,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
   },
   "0x004eb7f9": {
    "name": "tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect",
@@ -20082,7 +21657,7 @@
   },
   "0x004eb9da": {
    "name": "FUN_004eb9da",
-   "symbol": "_$E2",
+   "symbol": "_$E3",
    "unit": "unsorted/fn_004EB7F9.cpp",
    "size": 10,
    "score": 100.0,
@@ -20091,12 +21666,120 @@
   },
   "0x004eb9e4": {
    "name": "FUN_004eb9e4",
-   "symbol": "_$E4",
+   "symbol": "_$E5",
    "unit": "unsorted/fn_004EB7F9.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-27"
+  },
+  "0x004eb9fa": {
+   "name": "tTRBeamLight_Creator::tTRBeamLight_Creator",
+   "symbol": "??0tTRBeamLight_Creator@@QAE@XZ",
+   "unit": "unsorted/tTRBeamLight_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004eba0c": {
+   "name": "tTRBeamLight_Creator::vfunction3",
+   "symbol": "?vfunction3@tTRBeamLight_Creator@@UAEPADXZ",
+   "unit": "unsorted/tTRBeamLight_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004eba12": {
+   "name": "tTRBeamLight_Creator::vfunction2",
+   "symbol": "?vfunction2@tTRBeamLight_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tTRBeamLight_Creator.cpp",
+   "size": 141,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ebaa9": {
+   "name": "FUN_004ebaa9",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004EBAA9.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ebab3": {
+   "name": "FUN_004ebab3",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004EBAA9.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ebac9": {
+   "name": "tTRBeamHeavy_Creator::tTRBeamHeavy_Creator",
+   "symbol": "??0tTRBeamHeavy_Creator@@QAE@XZ",
+   "unit": "unsorted/tTRBeamHeavy_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ebadb": {
+   "name": "tTRBeamHeavy_Creator::vfunction3",
+   "symbol": "?vfunction3@tTRBeamHeavy_Creator@@UAEPADXZ",
+   "unit": "unsorted/tTRBeamHeavy_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ebae1": {
+   "name": "tTRBeamHeavy_Creator::vfunction2",
+   "symbol": "?vfunction2@tTRBeamHeavy_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tTRBeamHeavy_Creator.cpp",
+   "size": 144,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ebb71": {
+   "name": "tTRBeamHeavy_Creator::scalar_deleting_destructor",
+   "symbol": "??_GtTRBeamHeavy_Creator@@UAEPAXI@Z",
+   "unit": "unsorted/tTRBeamHeavy_Creator.cpp",
+   "size": 28,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ebc4b": {
+   "name": "tWeaponMgr::tWeaponCreator::tWeaponCreator",
+   "symbol": "??0tWeaponCreator@tWeaponMgr@@QAE@XZ",
+   "unit": "unsorted/tWeaponMgr__tWeaponCreator.cpp",
+   "size": 23,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ebc62": {
+   "name": "tWeaponMgr::tWeaponCreator::scalar_deleting_destructor",
+   "symbol": "??_GtWeaponCreator@tWeaponMgr@@UAEPAXI@Z",
+   "unit": "unsorted/tWeaponMgr__tWeaponCreator.cpp",
+   "size": 28,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004ebc7e": {
+   "name": "tWeaponMgr::tWeaponCreator::~tWeaponCreator",
+   "symbol": "??1tWeaponCreator@tWeaponMgr@@UAE@XZ",
+   "unit": "unsorted/tWeaponMgr__tWeaponCreator.cpp",
+   "size": 45,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
   },
   "0x004f851f": {
    "name": "FUN_004f851f",
