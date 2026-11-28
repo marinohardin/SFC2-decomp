@@ -225,4 +225,84 @@ public:
 	virtual char* vfunction3();
 };
 
+class tHeavyPhaser_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tHeavyPhaser_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tMediumPhaser_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tMediumPhaser_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tLightPhaser_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tLightPhaser_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tXtraHeavyPhaser_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tXtraHeavyPhaser_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPh1_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPh1_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPh2_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPh2_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPh3_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPh3_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPhG_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPhG_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPhG2_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPhG2_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPhX_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPhX_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
 #endif	// tWeaponMgr__tWeaponCreator_h

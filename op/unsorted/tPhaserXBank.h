@@ -64,5 +64,6 @@ public:
     float field_49c;
     bool field_4a0;
 };
+typedef char tPhaserXBank_size_is_0x4a8[ sizeof( tPhaserXBank ) == 0x4a8 ? 1 : -1 ];
 
 #endif	// tPhaserXBank_h

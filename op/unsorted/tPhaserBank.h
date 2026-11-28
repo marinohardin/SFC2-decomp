@@ -60,5 +60,6 @@ public:
     double field_4d0;
     bool field_4d8;
 };
+typedef char tPhaserBank_size_is_0x4e0[ sizeof( tPhaserBank ) == 0x4e0 ? 1 : -1 ];
 
 #endif	// tPhaserBank_h
