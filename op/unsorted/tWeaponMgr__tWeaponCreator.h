@@ -1,0 +1,124 @@
+//	tWeaponMgr__tWeaponCreator.h: tWeaponMgr::tWeaponCreator, the base of the weapon creators,
+//	and the creator classes that derive from it.
+// Evidence:  class (RTTI; original file unknown). tWeaponMgr::tWeaponCreator's vftable 0x007a976c
+//            holds its scalar deleting destructor 0x004ebc62 and two _purecall slots; its
+//            constructor 0x004ebc4b and destructor 0x004ebc7e link and unlink the object in a list
+//            whose head is 0x0092f27c. Every creator's constructor calls 0x004ebc4b and then stores
+//            its own vftable, whose slot 0 is the creators' shared deleting destructor 0x004ebb71.
+
+#ifndef tWeaponMgr__tWeaponCreator_h
+#define tWeaponMgr__tWeaponCreator_h 1
+
+class tBaseWeapon;
+
+// HYPOTHESIS: the table of weapon type names at 0x00841ddc, 54 entries ("DroA" is entry 31);
+// 0x00401c40 passes it with its count to 0x00401c57. A creator's vfunction3 returns the entry
+// whose index its vfunction2 passes to the new weapon's vfunction12.
+extern char* g_00841ddc[];
+
+// Only the nested class is known of tWeaponMgr.
+class tWeaponMgr
+{
+public:
+	class tWeaponCreator
+	{
+	public:
+		tWeaponCreator();
+		virtual ~tWeaponCreator();
+		// HYPOTHESIS: 0x004ebbd0 walks the list, compares vfunction3's result with its second
+		// argument through 0x0040f9ea, and calls vfunction2 of the match with its first and
+		// sixth arguments; it then treats the result as a tBaseWeapon.
+		virtual tBaseWeapon* vfunction2(int param_1, int param_2) = 0;
+		virtual char* vfunction3() = 0;
+
+		// The next creator in the list.
+		tWeaponCreator* field_04;
+		static tWeaponCreator* s_0092f27c;
+	};
+};
+
+// The creators. Each is a global object of its own class; its constructor only registers it,
+// its destructor is the base's (the derived ones are folded into 0x004d984c, a jump to
+// 0x004ebc7e), vfunction2 creates the weapon and vfunction3 returns its type name.
+
+class tDroneRackA_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDroneRackA_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDroneRackB_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDroneRackB_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDroneRackC_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDroneRackC_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDroneRackD_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDroneRackD_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDroneRackE_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDroneRackE_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDroneRackF_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDroneRackF_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDroneRackG_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDroneRackG_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDroneRackFighter1 : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDroneRackFighter1();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDroneRackFighter4 : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDroneRackFighter4();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDroneRackMIRV_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDroneRackMIRV_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+#endif	// tWeaponMgr__tWeaponCreator_h

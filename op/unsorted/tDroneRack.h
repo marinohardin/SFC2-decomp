@@ -1,0 +1,35 @@
+//	tDroneRack.h: tDroneRack, the drone rack, a weapon system, as its creators use it.
+// Evidence:  class (RTTI; original file unknown). vftable 0x007a6a8c; constructor 0x004dacb8
+//            calls tBaseWeapon's (0x004d70eb) and is called from the drone rack creators
+//            (0x004db88b and its siblings) with an allocation of 0x4c0 bytes.
+
+#ifndef tDroneRack_h
+#define tDroneRack_h 1
+
+#include "unsorted/tBaseWeapon.h"
+
+// HYPOTHESIS: a byte per rack, from A on, that the creators copy into field_4b8.
+extern const char g_0079e0d0[];
+
+// HYPOTHESIS: only what the creators use is declared; the slots they call are tBaseWeapon's.
+class tDroneRack : public tBaseWeapon
+{
+public:
+	// 0x004dacb8: (owner, a four-integer value), as tPlasmaLauncher's constructor.
+	tDroneRack(int param_1, fn_004e1e99_arg* param_2);
+
+	// 0x004db152: called by every creator after it has set field_4b4 and field_4b8.
+	void fn_004db152();
+
+	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
+	char pad14c[0x4b4 - 0x14c];
+	// HYPOTHESIS: set by the creators: 1.0f, 0.5f or 2.0f.
+	float field_4b4;
+	// HYPOTHESIS: set by the creators from the table at 0x0079e0d0, or to 1 by the fighter ones.
+	int field_4b8;
+	char pad4bc[0x4c0 - 0x4bc];
+};
+
+typedef char tDroneRack_size_is_0x4c0[ sizeof( tDroneRack ) == 0x4c0 ? 1 : -1 ];
+
+#endif	// tDroneRack_h
