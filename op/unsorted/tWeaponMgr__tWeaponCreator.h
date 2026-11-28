@@ -449,4 +449,12 @@ public:
 	virtual char* vfunction3();
 };
 
+class tESG_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tESG_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
 #endif	// tWeaponMgr__tWeaponCreator_h
