@@ -17,6 +17,9 @@ public:
 
 	// HYPOTHESIS: both take a value the map initialize procedure reads from its relay.
 	void fn_005cc674( int32 param_1 );
+	// HYPOTHESIS: the map procedures' initialize passes it a value read from its relay, as it does
+	// the two above.
+	void fn_005cc09f( int32 param_1 );
 	void fn_005cc6db( int32 param_1 );
 
 	// HYPOTHESIS: 0x00568b2e hands it the ID of each ship it repairs; 0x005682b2 the ID of each
