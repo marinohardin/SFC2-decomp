@@ -1,4 +1,4 @@
-#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tPhaserB.h"
 #include "unsorted/tNetMsg_kCreateDirect.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
@@ -6,15 +6,6 @@
 
 extern tEntityMgr g_008e1060;
 extern double g_00799f68;
-
-// HYPOTHESIS: tPhaserB (RTTI) derives from tBaseWeapon; this unit's function sits among its
-// vtable entries and calls its 0x004e4e50, as tPhaserA's twin at 0x004e492c does.
-class tPhaserB : public tBaseWeapon
-{
-public:
-	int fn_004e4e50();
-	void fn_004e5022(float param_1);
-};
 
 // HYPOTHESIS: sends the create message for the phaser's shot to its target, delayed by the
 // frame time plus three times the argument.
