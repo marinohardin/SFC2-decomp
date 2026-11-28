@@ -1,16 +1,12 @@
 #include "Switch/AsyncProcedure.h"
 
-namespace nAsyncScoreProcedures
-{
-
-	// Name from the exe's RTTI (.?AVtInitialize@nAsyncScoreProcedures@@).
-	class tInitialize : public nSwitch::tAsyncProcedure
+// Name from the exe's RTTI (.?AVtInitialize@nAsyncScoreProcedures@@).
+namespace nAsyncScoreProcedures { class tInitialize : public nSwitch::tAsyncProcedure
 	{
 	public:
 		virtual ~tInitialize();
 	};
-
-};
+}
 
 using namespace nAsyncScoreProcedures;
 

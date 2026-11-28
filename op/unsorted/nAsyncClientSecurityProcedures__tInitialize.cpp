@@ -17,11 +17,8 @@ protected:
 	int8u field_0c[0x424 - 0xc];
 };
 
-namespace nAsyncClientSecurityProcedures
-{
-
-	// Name from the exe's RTTI (.?AVtInitialize@nAsyncClientSecurityProcedures@@).
-	class tInitialize : public nSwitch::tAsyncProcedure
+// Name from the exe's RTTI (.?AVtInitialize@nAsyncClientSecurityProcedures@@).
+namespace nAsyncClientSecurityProcedures { class tInitialize : public nSwitch::tAsyncProcedure
 	{
 	public:
 		virtual ~tInitialize();
@@ -30,8 +27,7 @@ namespace nAsyncClientSecurityProcedures
 		tVerification field_48;
 		std::string field_46c;
 	};
-
-};
+}
 
 using namespace nAsyncClientSecurityProcedures;
 

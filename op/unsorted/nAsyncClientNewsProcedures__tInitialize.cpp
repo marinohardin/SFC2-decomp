@@ -24,11 +24,8 @@ public:
 	void fn_005dd5a9();
 };
 
-namespace nAsyncClientNewsProcedures
-{
-
-	// Name from the exe's RTTI (.?AVtInitialize@nAsyncClientNewsProcedures@@).
-	class tInitialize : public nSwitch::tAsyncProcedure
+// Name from the exe's RTTI (.?AVtInitialize@nAsyncClientNewsProcedures@@).
+namespace nAsyncClientNewsProcedures { class tInitialize : public nSwitch::tAsyncProcedure
 	{
 	public:
 		virtual ~tInitialize();
@@ -37,8 +34,7 @@ namespace nAsyncClientNewsProcedures
 		fn_005dcb27_class* fpMyRelay;
 		fn_005dd5a9_class* field_48;
 	};
-
-};
+}
 
 using namespace nAsyncClientNewsProcedures;
 

@@ -24,11 +24,8 @@ public:
 	virtual tSmartPtr<tObject_005d3679> vfunction7();
 };
 
-namespace nAsyncSecurityProcedures
-{
-
-	// Name from the exe's RTTI (.?AVtInitialize@nAsyncSecurityProcedures@@).
-	class tInitialize : public nSwitch::tAsyncProcedure
+// Name from the exe's RTTI (.?AVtInitialize@nAsyncSecurityProcedures@@).
+namespace nAsyncSecurityProcedures { class tInitialize : public nSwitch::tAsyncProcedure
 	{
 	public:
 		virtual ~tInitialize();
@@ -38,7 +35,6 @@ namespace nAsyncSecurityProcedures
 	protected:
 		fn_005cf925_class* fpMyRelay;
 	};
-
-};
+}
 
 #endif

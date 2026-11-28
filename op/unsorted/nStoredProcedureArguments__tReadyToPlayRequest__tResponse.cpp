@@ -8,35 +8,37 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tMissionCompleteResults.h"
 
-namespace nStoredProcedureArguments
-{
-
-	// Name from the exe's RTTI (.?AVtReadyToPlayRequest@nStoredProcedureArguments@@).
-	class tReadyToPlayRequest : public nSwitch::tRequestWithResponse
+// Name from the exe's RTTI (.?AVtReadyToPlayRequest@nStoredProcedureArguments@@). The namespace
+// opens on the line of the class so that the manifest qualifies it: another unit declares a
+// tReadyToPlayRequest of its own outside the namespace.
+namespace nStoredProcedureArguments { class tReadyToPlayRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
-		// Name from the exe's RTTI. Not derived from nSwitch::tResponse: the constructor calls
-		// tStreamable's directly.
-		class tResponse : public nDataStore::tStreamable
-		{
-		public:
-			tResponse();
-			// The destructor is the compiler's own; the original's deleting destructor is
-			// written out below.
-			tResponse* scalar_deleting_destructor( unsigned char flags );
+		class tResponse;
+	};
 
-			virtual	void StreamOut( nDataStore::tOutput& output ) const;
-			virtual	void StreamIn( nDataStore::tInput& input );
+	// Name from the exe's RTTI. Not derived from nSwitch::tResponse: the constructor calls
+	// tStreamable's directly. Defined outside tReadyToPlayRequest so that the manifest reads the
+	// qualified name.
+	class tReadyToPlayRequest::tResponse : public nDataStore::tStreamable
+	{
+	public:
+		tResponse();
+		// The destructor is the compiler's own; the original's deleting destructor is written
+		// out below.
+		tResponse* scalar_deleting_destructor( unsigned char flags );
 
-			nDatabase::tID m_0c;
-			std::string m_1c;
-			bool m_2c;
-			tMissionCompleteResults m_30;
-		};
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+		nDatabase::tID m_0c;
+		std::string m_1c;
+		bool m_2c;
+		tMissionCompleteResults m_30;
 	};
 
 // FUNCTION: STARFLEETOP 0x0055141f
-tReadyToPlayRequest::tResponse::tResponse() :
+nStoredProcedureArguments::tReadyToPlayRequest::tResponse::tResponse() :
 	tStreamable( 0 )
 {
 }
@@ -46,7 +48,7 @@ tReadyToPlayRequest::tResponse::tResponse() :
 // it is written out as a member; tResponse declares no destructor, so the compiler's own
 // (0x00551494, which has no source line either) is called, then the object is deleted when
 // bit 0 of the flag is set.
-tReadyToPlayRequest::tResponse* tReadyToPlayRequest::tResponse::scalar_deleting_destructor( unsigned char flags )
+nStoredProcedureArguments::tReadyToPlayRequest::tResponse* nStoredProcedureArguments::tReadyToPlayRequest::tResponse::scalar_deleting_destructor( unsigned char flags )
 {
 	this->tResponse::~tResponse();
 	if( flags & 1 )
@@ -55,13 +57,13 @@ tReadyToPlayRequest::tResponse* tReadyToPlayRequest::tResponse::scalar_deleting_
 }
 
 // FUNCTION: STARFLEETOP 0x00551641
-void tReadyToPlayRequest::tResponse::StreamOut( nDataStore::tOutput& output ) const
+void nStoredProcedureArguments::tReadyToPlayRequest::tResponse::StreamOut( nDataStore::tOutput& output ) const
 {
 	output << m_0c << m_1c << m_2c << m_30;
 }
 
 // FUNCTION: STARFLEETOP 0x0055168a
-void tReadyToPlayRequest::tResponse::StreamIn( nDataStore::tInput& input )
+void nStoredProcedureArguments::tReadyToPlayRequest::tResponse::StreamIn( nDataStore::tInput& input )
 {
 	input >> m_0c >> m_1c >> m_2c >> m_30;
 }

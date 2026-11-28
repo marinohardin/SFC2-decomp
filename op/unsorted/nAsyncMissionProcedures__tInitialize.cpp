@@ -1,10 +1,7 @@
 #include "Switch/AsyncProcedure.h"
 
-namespace nAsyncMissionProcedures
-{
-
-	// Name from the exe's RTTI (.?AVtInitialize@nAsyncMissionProcedures@@).
-	class tInitialize : public nSwitch::tAsyncProcedure
+// Name from the exe's RTTI (.?AVtInitialize@nAsyncMissionProcedures@@).
+namespace nAsyncMissionProcedures { class tInitialize : public nSwitch::tAsyncProcedure
 	{
 	public:
 		virtual ~tInitialize();
@@ -13,8 +10,7 @@ namespace nAsyncMissionProcedures
 		int32 field_48;
 		tSmartPtr<tObject_005d3679> field_4c;
 	};
-
-};
+}
 
 using namespace nAsyncMissionProcedures;
 

@@ -17,11 +17,8 @@ public:
 	virtual tSmartPtr<tObject_005d3679> vfunction7();
 };
 
-namespace nAsyncNotifyProcedures
-{
-
-	// Name from the exe's RTTI (.?AVtInitialize@nAsyncNotifyProcedures@@).
-	class tInitialize : public nSwitch::tAsyncProcedure
+// Name from the exe's RTTI (.?AVtInitialize@nAsyncNotifyProcedures@@).
+namespace nAsyncNotifyProcedures { class tInitialize : public nSwitch::tAsyncProcedure
 	{
 	public:
 		virtual ~tInitialize();
@@ -31,8 +28,7 @@ namespace nAsyncNotifyProcedures
 		fn_005cb5ec_class* fpMyRelay;
 		tSmartPtr<tObject_005d3679> field_4c;
 	};
-
-};
+}
 
 using namespace nAsyncNotifyProcedures;
 
