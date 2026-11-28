@@ -1,9 +1,4 @@
-class tPlasmaS_Creator
-{
-public:
-    tPlasmaS_Creator();
-    virtual ~tPlasmaS_Creator();
-};
+#include "unsorted/tWeaponMgr__tWeaponCreator.h"
 
 // FUNCTION: STARFLEETOP 0x004e9332
 // FUNCTION: STARFLEETOP 0x004e9328

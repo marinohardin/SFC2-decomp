@@ -1,6 +1,30 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tPlasmaE_Creator.cpp
-// Functions: 0x004e97d6 to 0x004e97ee, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tWeaponMgr__tWeaponCreator.h"
+#include "unsorted/tPlasmaLauncher.h"
+
+// FUNCTION: STARFLEETOP 0x004e97d6
+tPlasmaE_Creator::tPlasmaE_Creator()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x004e97e8
+char* tPlasmaE_Creator::vfunction3()
+{
+	return g_00841ddc[20];
+}
+
+// FUNCTION: STARFLEETOP 0x004e97ee
+tBaseWeapon* tPlasmaE_Creator::vfunction2(int param_1, int param_2)
+{
+	fn_004e1e99_arg arg;
+	arg.field_00 = 7;
+	arg.field_08 = 0;
+	arg.field_04 = 0;
+	arg.field_0c = 300;
+	tPlasmaLauncher* w = new tPlasmaLauncher(param_1, &arg);
+	w->vfunction12(20);
+	w->vfunction61(25);
+	w->vfunction92(200);
+	w->vfunction94(20, -1);
+	w->vfunction145(param_2);
+	return w;
+}

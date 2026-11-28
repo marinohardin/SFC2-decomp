@@ -1,9 +1,4 @@
-class tPlasmaX_Creator
-{
-public:
-    tPlasmaX_Creator();
-    virtual ~tPlasmaX_Creator();
-};
+#include "unsorted/tWeaponMgr__tWeaponCreator.h"
 
 // FUNCTION: STARFLEETOP 0x004e96e1
 // FUNCTION: STARFLEETOP 0x004e96d7

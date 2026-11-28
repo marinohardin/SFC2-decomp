@@ -121,4 +121,52 @@ public:
 	virtual char* vfunction3();
 };
 
+class tPlasmaR_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaR_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPlasmaS_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaS_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPlasmaG_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaG_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPlasmaI_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaI_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPlasmaX_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaX_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPlasmaE_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaE_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
 #endif	// tWeaponMgr__tWeaponCreator_h
