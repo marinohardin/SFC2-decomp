@@ -1,17 +1,9 @@
-#include "unsorted/tPlasmaLauncher.h"
+#include "unsorted/tPlasmaDRackTube.h"
 #include "unsorted/tNetMsg_kCreateSeeker.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
 
 extern tEntityMgr g_008e1060;
-
-// HYPOTHESIS: tPlasmaDRackTube (RTTI) is the plasma-D rack, a plasma launcher; this unit's
-// function sits among its vtable entries and reads the launcher's members at +0x478 and +0x488.
-class tPlasmaDRackTube : public tPlasmaLauncher
-{
-public:
-	void fn_004ea379(int param_1, int param_2);
-};
 
 // HYPOTHESIS: sends the create message for a seeker the rack launches when it is armed and
 // its float at +0x488 is not positive; the second argument is not read.
