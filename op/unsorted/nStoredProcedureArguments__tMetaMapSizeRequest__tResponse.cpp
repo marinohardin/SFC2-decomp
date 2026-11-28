@@ -1,6 +1,20 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tMetaMapSizeRequest__tResponse.cpp
-// Functions: 0x00529a75 to 0x00529a75, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/nStoredProcedureArguments__tMetaMapSizeRequest.h"
+
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x00529a75
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
+// it is written out as a member; tResponse declares no destructor, so the compiler's own is
+// called (the original reaches the linker's folded copy of tStreamable's, 0x00480672, which
+// the harness knows under that name, so the one relocation scores as a mismatch), then the
+// object is deleted when bit 0 of the flag is set.
+tMetaMapSizeRequest::tResponse* tMetaMapSizeRequest::tResponse::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tResponse::~tResponse();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
+};

@@ -26,6 +26,8 @@ namespace nStoredProcedureArguments
 		class tResponse : public nDataStore::tStreamable
 		{
 		public:
+			tResponse* scalar_deleting_destructor( unsigned char flags );
+
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;
 			virtual	void StreamIn( nDataStore::tInput& input );
 
