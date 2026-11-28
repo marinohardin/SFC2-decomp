@@ -1,6 +1,31 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tWeaponMgr__tWeaponCreator.cpp
-// Functions: 0x004ebc4b to 0x004ebc7e, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tWeaponMgr__tWeaponCreator.h"
+
+tWeaponMgr::tWeaponCreator* tWeaponMgr::tWeaponCreator::s_0092f27c;
+
+// FUNCTION: STARFLEETOP 0x004ebc4b
+tWeaponMgr::tWeaponCreator::tWeaponCreator()
+{
+	field_04 = s_0092f27c;
+	s_0092f27c = this;
+}
+
+// FUNCTION: STARFLEETOP 0x004ebc62
+// FUNCTION: STARFLEETOP 0x004ebc7e
+tWeaponMgr::tWeaponCreator::~tWeaponCreator()
+{
+	tWeaponCreator* prev = 0;
+	tWeaponCreator* p = s_0092f27c;
+	while (p)
+	{
+		if (p == this)
+		{
+			if (prev)
+				prev->field_04 = field_04;
+			else
+				s_0092f27c = field_04;
+			return;
+		}
+		prev = p;
+		p = p->field_04;
+	}
+}
