@@ -1,6 +1,25 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncNotifyProcedures__tInitialize.cpp
-// Functions: 0x005cb58e to 0x005cb5ec, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+namespace nAsyncNotifyProcedures
+{
+
+	// Name from the exe's RTTI (.?AVtInitialize@nAsyncNotifyProcedures@@).
+	class tInitialize : public nSwitch::tAsyncProcedure
+	{
+	public:
+		virtual ~tInitialize();
+	protected:
+		int32 field_44;
+		int32 field_48;
+		tSmartPtr<tObject_005d3679> field_4c;
+	};
+
+};
+
+using namespace nAsyncNotifyProcedures;
+
+// FUNCTION: STARFLEETOP 0x005cb58e
+// FUNCTION: STARFLEETOP 0x005cb5aa
+tInitialize::~tInitialize()
+{
+}
