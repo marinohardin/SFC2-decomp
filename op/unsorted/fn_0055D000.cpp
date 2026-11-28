@@ -1,6 +1,32 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0055D000.cpp
-// Functions: 0x0055d00d to 0x0055d2b3, 10 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+#define DATASTORE_OUT_OF_LINE_WRITE	// MATCH-ONLY: the original calls the out-of-line operator<<( const std::string& ) (0x0042a116)
+#define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
+#include "unsorted/nStoredProcedureArguments__tGetChatChannelsRequest.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
+
+// The original's stream operators for this vector (0x0055d51c, 0x0055d575) write and read each
+// channel as a streamable object, which tChatChannel.h does not declare yet; only declared here.
+namespace nDataStore
+{
+template<>
+tOutput& operator<<( tOutput& output, const std::vector< tChatChannel >& value );
+template<>
+tInput& operator>>( tInput& input, std::vector< tChatChannel >& value );
+};
+
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x0055d253
+void tGetChatChannelsRequest::tResponse::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << m_10 << m_20;
+}
+
+// FUNCTION: STARFLEETOP 0x0055d270
+void tGetChatChannelsRequest::tResponse::StreamIn( nDataStore::tInput& input )
+{
+	input >> m_10 >> m_20;
+}
+
+};

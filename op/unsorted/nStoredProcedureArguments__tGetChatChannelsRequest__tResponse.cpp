@@ -1,6 +1,25 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tGetChatChannelsRequest__tResponse.cpp
-// Functions: 0x005c864b to 0x005c86e4, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/nStoredProcedureArguments__tGetChatChannelsRequest.h"
+
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x005c864b
+tGetChatChannelsRequest::tResponse::tResponse() :
+	nSwitch::tResponse( 0 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005c86e4
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
+// it is written out as a member; tResponse declares no destructor, so the compiler's own
+// (0x005c86a0, which has no source line either) is called, then the object is deleted when
+// bit 0 of the flag is set.
+tGetChatChannelsRequest::tResponse* tGetChatChannelsRequest::tResponse::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tResponse::~tResponse();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
+};
