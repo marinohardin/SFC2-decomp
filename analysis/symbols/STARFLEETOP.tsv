@@ -6549,7 +6549,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004daba6	function	fn_004daba6	tDisruptorF_Creator				vtable
 0x004dabac	function	fn_004dabac	tDisruptorF_Creator				vtable
 0x004dac66	function	fn_004dac66					none
-0x004dacb8	function	fn_004dacb8					none
+0x004dacb8	function	fn_004dacb8		??0tDroneRack@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		none
 0x004dade9	function	fn_004dade9	tDroneRack				vtable
 0x004dadf2	function	fn_004dadf2	tDroneRack				vtable
 0x004dadfb	function	fn_004dadfb	tDroneRack				vtable
@@ -6557,7 +6557,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dae0e	function	fn_004dae0e	tDroneRack				vtable
 0x004db077	function	fn_004db077					none
 0x004db0af	function	fn_004db0af					none
-0x004db152	function	fn_004db152					none
+0x004db152	function	fn_004db152		?fn_004db152@tDroneRack@@QAEXXZ	callers		none
 0x004db1d8	function	fn_004db1d8					none
 0x004db218	function	fn_004db218	tDroneRack				vtable
 0x004db225	function	fn_004db225	tDroneRack				vtable
@@ -6573,54 +6573,54 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004db81c	function	fn_004db81c	tDroneRack				vtable
 0x004db853	function	fn_004db853					none
 0x004db85d	function	fn_004db85d					none
-0x004db873	function	tDroneRackA_Creator::tDroneRackA_Creator	tDroneRackA_Creator				rtti
-0x004db885	function	fn_004db885	tDroneRackA_Creator				vtable
-0x004db88b	function	fn_004db88b	tDroneRackA_Creator				vtable
+0x004db873	function	tDroneRackA_Creator::tDroneRackA_Creator	tDroneRackA_Creator	??0tDroneRackA_Creator@@QAE@XZ	claim		claim
+0x004db885	function	fn_004db885	tDroneRackA_Creator	?vfunction3@tDroneRackA_Creator@@UAEPADXZ	claim		none
+0x004db88b	function	fn_004db88b	tDroneRackA_Creator	?vfunction2@tDroneRackA_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004db93e	function	fn_004db93e					none
 0x004db948	function	fn_004db948					none
-0x004db95e	function	tDroneRackB_Creator::tDroneRackB_Creator	tDroneRackB_Creator				rtti
-0x004db970	function	fn_004db970	tDroneRackB_Creator				vtable
-0x004db976	function	fn_004db976	tDroneRackB_Creator				vtable
+0x004db95e	function	tDroneRackB_Creator::tDroneRackB_Creator	tDroneRackB_Creator	??0tDroneRackB_Creator@@QAE@XZ	claim		claim
+0x004db970	function	fn_004db970	tDroneRackB_Creator	?vfunction3@tDroneRackB_Creator@@UAEPADXZ	claim		none
+0x004db976	function	fn_004db976	tDroneRackB_Creator	?vfunction2@tDroneRackB_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004dba29	function	fn_004dba29					none
 0x004dba33	function	fn_004dba33					none
-0x004dba49	function	tDroneRackC_Creator::tDroneRackC_Creator	tDroneRackC_Creator				rtti
-0x004dba5b	function	fn_004dba5b	tDroneRackC_Creator				vtable
-0x004dba61	function	fn_004dba61	tDroneRackC_Creator				vtable
+0x004dba49	function	tDroneRackC_Creator::tDroneRackC_Creator	tDroneRackC_Creator	??0tDroneRackC_Creator@@QAE@XZ	claim		claim
+0x004dba5b	function	fn_004dba5b	tDroneRackC_Creator	?vfunction3@tDroneRackC_Creator@@UAEPADXZ	claim		none
+0x004dba61	function	fn_004dba61	tDroneRackC_Creator	?vfunction2@tDroneRackC_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004dbb16	function	fn_004dbb16					none
 0x004dbb20	function	fn_004dbb20					none
-0x004dbb36	function	tDroneRackD_Creator::tDroneRackD_Creator	tDroneRackD_Creator				rtti
-0x004dbb48	function	fn_004dbb48	tDroneRackD_Creator				vtable
-0x004dbb4e	function	fn_004dbb4e	tDroneRackD_Creator				vtable
+0x004dbb36	function	tDroneRackD_Creator::tDroneRackD_Creator	tDroneRackD_Creator	??0tDroneRackD_Creator@@QAE@XZ	claim		claim
+0x004dbb48	function	fn_004dbb48	tDroneRackD_Creator	?vfunction3@tDroneRackD_Creator@@UAEPADXZ	claim		none
+0x004dbb4e	function	fn_004dbb4e	tDroneRackD_Creator	?vfunction2@tDroneRackD_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004dbc01	function	fn_004dbc01					none
 0x004dbc0b	function	fn_004dbc0b					none
-0x004dbc21	function	tDroneRackE_Creator::tDroneRackE_Creator	tDroneRackE_Creator				rtti
-0x004dbc33	function	fn_004dbc33	tDroneRackE_Creator				vtable
-0x004dbc39	function	fn_004dbc39	tDroneRackE_Creator				vtable
+0x004dbc21	function	tDroneRackE_Creator::tDroneRackE_Creator	tDroneRackE_Creator	??0tDroneRackE_Creator@@QAE@XZ	claim		claim
+0x004dbc33	function	fn_004dbc33	tDroneRackE_Creator	?vfunction3@tDroneRackE_Creator@@UAEPADXZ	claim		none
+0x004dbc39	function	fn_004dbc39	tDroneRackE_Creator	?vfunction2@tDroneRackE_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004dbcee	function	fn_004dbcee					none
 0x004dbcf8	function	fn_004dbcf8					none
-0x004dbd0e	function	tDroneRackF_Creator::tDroneRackF_Creator	tDroneRackF_Creator				rtti
-0x004dbd20	function	fn_004dbd20	tDroneRackF_Creator				vtable
-0x004dbd26	function	fn_004dbd26	tDroneRackF_Creator				vtable
+0x004dbd0e	function	tDroneRackF_Creator::tDroneRackF_Creator	tDroneRackF_Creator	??0tDroneRackF_Creator@@QAE@XZ	claim		claim
+0x004dbd20	function	fn_004dbd20	tDroneRackF_Creator	?vfunction3@tDroneRackF_Creator@@UAEPADXZ	claim		none
+0x004dbd26	function	fn_004dbd26	tDroneRackF_Creator	?vfunction2@tDroneRackF_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004dbddb	function	fn_004dbddb					none
 0x004dbde5	function	fn_004dbde5					none
-0x004dbdfb	function	tDroneRackG_Creator::tDroneRackG_Creator	tDroneRackG_Creator				rtti
-0x004dbe0d	function	fn_004dbe0d	tDroneRackG_Creator				vtable
-0x004dbe13	function	fn_004dbe13	tDroneRackG_Creator				vtable
+0x004dbdfb	function	tDroneRackG_Creator::tDroneRackG_Creator	tDroneRackG_Creator	??0tDroneRackG_Creator@@QAE@XZ	claim		claim
+0x004dbe0d	function	fn_004dbe0d	tDroneRackG_Creator	?vfunction3@tDroneRackG_Creator@@UAEPADXZ	claim		none
+0x004dbe13	function	fn_004dbe13	tDroneRackG_Creator	?vfunction2@tDroneRackG_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004dbec6	function	fn_004dbec6					none
 0x004dbed0	function	fn_004dbed0					none
-0x004dbee6	function	tDroneRackFighter1::tDroneRackFighter1	tDroneRackFighter1				rtti
-0x004dbef8	function	fn_004dbef8	tDroneRackFighter1				vtable
-0x004dbefe	function	fn_004dbefe	tDroneRackFighter1				vtable
+0x004dbee6	function	tDroneRackFighter1::tDroneRackFighter1	tDroneRackFighter1	??0tDroneRackFighter1@@QAE@XZ	claim		claim
+0x004dbef8	function	fn_004dbef8	tDroneRackFighter1	?vfunction3@tDroneRackFighter1@@UAEPADXZ	claim		none
+0x004dbefe	function	fn_004dbefe	tDroneRackFighter1	?vfunction2@tDroneRackFighter1@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004dbfbd	function	fn_004dbfbd					none
 0x004dbfc7	function	fn_004dbfc7					none
-0x004dbfdd	function	tDroneRackFighter4::tDroneRackFighter4	tDroneRackFighter4				rtti
-0x004dbfef	function	fn_004dbfef	tDroneRackFighter4				vtable
-0x004dbff5	function	fn_004dbff5	tDroneRackFighter4				vtable
+0x004dbfdd	function	tDroneRackFighter4::tDroneRackFighter4	tDroneRackFighter4	??0tDroneRackFighter4@@QAE@XZ	claim		claim
+0x004dbfef	function	fn_004dbfef	tDroneRackFighter4	?vfunction3@tDroneRackFighter4@@UAEPADXZ	claim		none
+0x004dbff5	function	fn_004dbff5	tDroneRackFighter4	?vfunction2@tDroneRackFighter4@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004dc0b4	function	fn_004dc0b4					none
 0x004dc0be	function	fn_004dc0be					none
-0x004dc0d4	function	tDroneRackMIRV_Creator::tDroneRackMIRV_Creator	tDroneRackMIRV_Creator				rtti
-0x004dc0e6	function	fn_004dc0e6	tDroneRackMIRV_Creator				vtable
-0x004dc0ec	function	fn_004dc0ec	tDroneRackMIRV_Creator				vtable
+0x004dc0d4	function	tDroneRackMIRV_Creator::tDroneRackMIRV_Creator	tDroneRackMIRV_Creator	??0tDroneRackMIRV_Creator@@QAE@XZ	claim		claim
+0x004dc0e6	function	fn_004dc0e6	tDroneRackMIRV_Creator	?vfunction3@tDroneRackMIRV_Creator@@UAEPADXZ	claim		none
+0x004dc0ec	function	fn_004dc0ec	tDroneRackMIRV_Creator	?vfunction2@tDroneRackMIRV_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004dc195	function	fn_004dc195					none
 0x004dc200	function	fn_004dc200	tESG2				vtable
 0x004dc23e	function	fn_004dc23e	tESG2				vtable
@@ -7131,7 +7131,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ebb71	function	tTRBeamHeavy_Creator::scalar_deleting_destructor	tTRBeamHeavy_Creator				rtti
 0x004ebb8d	function	fn_004ebb8d					none
 0x004ebbd0	function	fn_004ebbd0					none
-0x004ebc4b	function	tWeaponMgr::tWeaponCreator::tWeaponCreator	tWeaponMgr::tWeaponCreator				rtti
+0x004ebc4b	function	tWeaponMgr::tWeaponCreator::tWeaponCreator	tWeaponMgr::tWeaponCreator	??0tWeaponCreator@tWeaponMgr@@QAE@XZ	callers		rtti
 0x004ebc62	function	tWeaponMgr::tWeaponCreator::scalar_deleting_destructor	tWeaponMgr::tWeaponCreator				rtti
 0x004ebc7e	function	tWeaponMgr::tWeaponCreator::~tWeaponCreator	tWeaponMgr::tWeaponCreator				rtti
 0x004ebcf7	function	fn_004ebcf7					none

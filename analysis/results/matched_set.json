@@ -18883,9 +18883,54 @@
    "exact": true,
    "recorded": "2026-11-17"
   },
+  "0x004db853": {
+   "name": "FUN_004db853",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_004DB000.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004db85d": {
+   "name": "FUN_004db85d",
+   "symbol": "_$E4",
+   "unit": "unsorted/fn_004DB000.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004db873": {
+   "name": "tDroneRackA_Creator::tDroneRackA_Creator",
+   "symbol": "??0tDroneRackA_Creator@@QAE@XZ",
+   "unit": "unsorted/tDroneRackA_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004db885": {
+   "name": "tDroneRackA_Creator::vfunction3",
+   "symbol": "?vfunction3@tDroneRackA_Creator@@UAEPADXZ",
+   "unit": "unsorted/tDroneRackA_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004db88b": {
+   "name": "tDroneRackA_Creator::vfunction2",
+   "symbol": "?vfunction2@tDroneRackA_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDroneRackA_Creator.cpp",
+   "size": 169,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004db93e": {
    "name": "FUN_004db93e",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004DB93E.cpp",
    "size": 10,
    "score": 100.0,
@@ -18894,16 +18939,43 @@
   },
   "0x004db948": {
    "name": "FUN_004db948",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004DB93E.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x004db95e": {
+   "name": "tDroneRackB_Creator::tDroneRackB_Creator",
+   "symbol": "??0tDroneRackB_Creator@@QAE@XZ",
+   "unit": "unsorted/tDroneRackB_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004db970": {
+   "name": "tDroneRackB_Creator::vfunction3",
+   "symbol": "?vfunction3@tDroneRackB_Creator@@UAEPADXZ",
+   "unit": "unsorted/tDroneRackB_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004db976": {
+   "name": "tDroneRackB_Creator::vfunction2",
+   "symbol": "?vfunction2@tDroneRackB_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDroneRackB_Creator.cpp",
+   "size": 169,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004dba29": {
    "name": "FUN_004dba29",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004DBA29.cpp",
    "size": 10,
    "score": 100.0,
@@ -18912,16 +18984,43 @@
   },
   "0x004dba33": {
    "name": "FUN_004dba33",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004DBA29.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x004dba49": {
+   "name": "tDroneRackC_Creator::tDroneRackC_Creator",
+   "symbol": "??0tDroneRackC_Creator@@QAE@XZ",
+   "unit": "unsorted/tDroneRackC_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dba5b": {
+   "name": "tDroneRackC_Creator::vfunction3",
+   "symbol": "?vfunction3@tDroneRackC_Creator@@UAEPADXZ",
+   "unit": "unsorted/tDroneRackC_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dba61": {
+   "name": "tDroneRackC_Creator::vfunction2",
+   "symbol": "?vfunction2@tDroneRackC_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDroneRackC_Creator.cpp",
+   "size": 171,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004dbb16": {
    "name": "FUN_004dbb16",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004DBB16.cpp",
    "size": 10,
    "score": 100.0,
@@ -18930,16 +19029,43 @@
   },
   "0x004dbb20": {
    "name": "FUN_004dbb20",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004DBB16.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x004dbb36": {
+   "name": "tDroneRackD_Creator::tDroneRackD_Creator",
+   "symbol": "??0tDroneRackD_Creator@@QAE@XZ",
+   "unit": "unsorted/tDroneRackD_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dbb48": {
+   "name": "tDroneRackD_Creator::vfunction3",
+   "symbol": "?vfunction3@tDroneRackD_Creator@@UAEPADXZ",
+   "unit": "unsorted/tDroneRackD_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dbb4e": {
+   "name": "tDroneRackD_Creator::vfunction2",
+   "symbol": "?vfunction2@tDroneRackD_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDroneRackD_Creator.cpp",
+   "size": 169,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004dbc01": {
    "name": "FUN_004dbc01",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004DBC01.cpp",
    "size": 10,
    "score": 100.0,
@@ -18948,16 +19074,43 @@
   },
   "0x004dbc0b": {
    "name": "FUN_004dbc0b",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004DBC01.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x004dbc21": {
+   "name": "tDroneRackE_Creator::tDroneRackE_Creator",
+   "symbol": "??0tDroneRackE_Creator@@QAE@XZ",
+   "unit": "unsorted/tDroneRackE_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dbc33": {
+   "name": "tDroneRackE_Creator::vfunction3",
+   "symbol": "?vfunction3@tDroneRackE_Creator@@UAEPADXZ",
+   "unit": "unsorted/tDroneRackE_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dbc39": {
+   "name": "tDroneRackE_Creator::vfunction2",
+   "symbol": "?vfunction2@tDroneRackE_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDroneRackE_Creator.cpp",
+   "size": 171,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004dbcee": {
    "name": "FUN_004dbcee",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004DBCEE.cpp",
    "size": 10,
    "score": 100.0,
@@ -18966,16 +19119,43 @@
   },
   "0x004dbcf8": {
    "name": "FUN_004dbcf8",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004DBCEE.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x004dbd0e": {
+   "name": "tDroneRackF_Creator::tDroneRackF_Creator",
+   "symbol": "??0tDroneRackF_Creator@@QAE@XZ",
+   "unit": "unsorted/tDroneRackF_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dbd20": {
+   "name": "tDroneRackF_Creator::vfunction3",
+   "symbol": "?vfunction3@tDroneRackF_Creator@@UAEPADXZ",
+   "unit": "unsorted/tDroneRackF_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dbd26": {
+   "name": "tDroneRackF_Creator::vfunction2",
+   "symbol": "?vfunction2@tDroneRackF_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDroneRackF_Creator.cpp",
+   "size": 171,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004dbddb": {
    "name": "FUN_004dbddb",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004DBDDB.cpp",
    "size": 10,
    "score": 100.0,
@@ -18984,16 +19164,43 @@
   },
   "0x004dbde5": {
    "name": "FUN_004dbde5",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004DBDDB.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x004dbdfb": {
+   "name": "tDroneRackG_Creator::tDroneRackG_Creator",
+   "symbol": "??0tDroneRackG_Creator@@QAE@XZ",
+   "unit": "unsorted/tDroneRackG_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dbe0d": {
+   "name": "tDroneRackG_Creator::vfunction3",
+   "symbol": "?vfunction3@tDroneRackG_Creator@@UAEPADXZ",
+   "unit": "unsorted/tDroneRackG_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dbe13": {
+   "name": "tDroneRackG_Creator::vfunction2",
+   "symbol": "?vfunction2@tDroneRackG_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDroneRackG_Creator.cpp",
+   "size": 169,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004dbec6": {
    "name": "FUN_004dbec6",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004DBEC6.cpp",
    "size": 10,
    "score": 100.0,
@@ -19002,16 +19209,43 @@
   },
   "0x004dbed0": {
    "name": "FUN_004dbed0",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004DBEC6.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x004dbee6": {
+   "name": "tDroneRackFighter1::tDroneRackFighter1",
+   "symbol": "??0tDroneRackFighter1@@QAE@XZ",
+   "unit": "unsorted/tDroneRackFighter1.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dbef8": {
+   "name": "tDroneRackFighter1::vfunction3",
+   "symbol": "?vfunction3@tDroneRackFighter1@@UAEPADXZ",
+   "unit": "unsorted/tDroneRackFighter1.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dbefe": {
+   "name": "tDroneRackFighter1::vfunction2",
+   "symbol": "?vfunction2@tDroneRackFighter1@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDroneRackFighter1.cpp",
+   "size": 181,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004dbfbd": {
    "name": "FUN_004dbfbd",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004DBFBD.cpp",
    "size": 10,
    "score": 100.0,
@@ -19020,16 +19254,43 @@
   },
   "0x004dbfc7": {
    "name": "FUN_004dbfc7",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004DBFBD.cpp",
    "size": 12,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x004dbfdd": {
+   "name": "tDroneRackFighter4::tDroneRackFighter4",
+   "symbol": "??0tDroneRackFighter4@@QAE@XZ",
+   "unit": "unsorted/tDroneRackFighter4.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dbfef": {
+   "name": "tDroneRackFighter4::vfunction3",
+   "symbol": "?vfunction3@tDroneRackFighter4@@UAEPADXZ",
+   "unit": "unsorted/tDroneRackFighter4.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dbff5": {
+   "name": "tDroneRackFighter4::vfunction2",
+   "symbol": "?vfunction2@tDroneRackFighter4@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDroneRackFighter4.cpp",
+   "size": 181,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
   "0x004dc0b4": {
    "name": "FUN_004dc0b4",
-   "symbol": "_$E1",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_004DC000.cpp",
    "size": 10,
    "score": 100.0,
@@ -19038,9 +19299,36 @@
   },
   "0x004dc0be": {
    "name": "FUN_004dc0be",
-   "symbol": "_$E3",
+   "symbol": "_$E4",
    "unit": "unsorted/fn_004DC000.cpp",
    "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dc0d4": {
+   "name": "tDroneRackMIRV_Creator::tDroneRackMIRV_Creator",
+   "symbol": "??0tDroneRackMIRV_Creator@@QAE@XZ",
+   "unit": "unsorted/tDroneRackMIRV_Creator.cpp",
+   "size": 18,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dc0e6": {
+   "name": "tDroneRackMIRV_Creator::vfunction3",
+   "symbol": "?vfunction3@tDroneRackMIRV_Creator@@UAEPADXZ",
+   "unit": "unsorted/tDroneRackMIRV_Creator.cpp",
+   "size": 6,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-28"
+  },
+  "0x004dc0ec": {
+   "name": "tDroneRackMIRV_Creator::vfunction2",
+   "symbol": "?vfunction2@tDroneRackMIRV_Creator@@UAEPAVtBaseWeapon@@HH@Z",
+   "unit": "unsorted/tDroneRackMIRV_Creator.cpp",
+   "size": 169,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
