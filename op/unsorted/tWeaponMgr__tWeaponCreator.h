@@ -177,4 +177,12 @@ public:
 	virtual char* vfunction3();
 };
 
+class tPlasmaDRackTube12 : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaDRackTube12();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
 #endif	// tWeaponMgr__tWeaponCreator_h
