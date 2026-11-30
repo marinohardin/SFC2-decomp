@@ -1670,6 +1670,7 @@ address	size	symbol	source	modes	decorated
 0x004a92a1	204	tShadowPlayer::vfunction12()	unsorted/tShadowBase.cpp	partial	?vfunction12@tShadowPlayer@@UAEXXZ
 0x004a936d	25	tShadowPlayer::vfunction5()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction5@tShadowPlayer@@UAEJXZ
 0x004a9386	125	tShadowPlayer::vfunction24()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction24@tShadowPlayer@@UAEXXZ
+0x004a943b	384	tShadowTarget::tShadowTarget()	unsorted/tShadowTarget.cpp	partial	??0tShadowTarget@@QAE@XZ
 0x004a9695	48	tShadowTarget::vfunction8()	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction8@tShadowTarget@@UAEXXZ
 0x004a9afe	15	tShadowTarget::vfunction11(long)	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction11@tShadowTarget@@UAEXJ@Z
 0x004a9c41	195	tShadowTarget::vfunction30()	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction30@tShadowTarget@@UAEXXZ

@@ -4838,7 +4838,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004a92a1	function	fn_004a92a1	tShadowPlayer	?vfunction12@tShadowPlayer@@UAEXXZ	claim		none
 0x004a936d	function	fn_004a936d	tShadowPlayer	?vfunction5@tShadowPlayer@@UAEJXZ	claim		none
 0x004a9386	function	fn_004a9386	tShadowPlayer	?vfunction24@tShadowPlayer@@UAEXXZ	claim		none
-0x004a943b	function	tShadowTarget::tShadowTarget	tShadowTarget				rtti
+0x004a943b	function	tShadowTarget::tShadowTarget	tShadowTarget	??0tShadowTarget@@QAE@XZ	claim		claim
 0x004a95bb	function	fn_004a95bb					none
 0x004a95db	function	tShadowTarget::scalar_deleting_destructor	tShadowTarget				rtti
 0x004a95f7	function	tShadowTarget::~tShadowTarget	tShadowTarget				rtti

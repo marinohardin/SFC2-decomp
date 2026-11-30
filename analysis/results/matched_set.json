@@ -15022,6 +15022,15 @@
    "exact": true,
    "recorded": "2026-11-29"
   },
+  "0x004a943b": {
+   "name": "tShadowTarget::tShadowTarget",
+   "symbol": "??0tShadowTarget@@QAE@XZ",
+   "unit": "unsorted/tShadowTarget.cpp",
+   "size": 384,
+   "score": 65.015,
+   "exact": false,
+   "recorded": "2026-11-30"
+  },
   "0x004a9695": {
    "name": "tShadowTarget::vfunction8",
    "symbol": "?vfunction8@tShadowTarget@@UAEXXZ",
