@@ -12,6 +12,7 @@
 
 class tEntity;
 class tString;
+class tSensorGroupSystem;
 class fn_004a9d1b_Object;
 class fn_004a7639_Object;
 
@@ -93,7 +94,7 @@ public:
 	void fn_004cf494( float param_1 );
 	void fn_004cf3fa( char param_1 );
 	void fn_004cf4f8( float param_1 );
-	void fn_004cf412( long param_1 );
+	void fn_004cf412( char param_1 );
 };
 
 // RTTI: tValueIntStat : tValue<tInternalStat> (vtable 0x007a109c, 0x28 bytes); slot 1 is its
@@ -226,7 +227,7 @@ public:
 	virtual void vfunction25();
 	virtual void vfunction26();
 	virtual void vfunction27();
-	virtual void vfunction28();
+	virtual bool vfunction28();
 	virtual void vfunction29();
 	virtual void vfunction30();
 	virtual void vfunction31();
@@ -304,19 +305,19 @@ public:
 	virtual void vfunction103();
 	virtual int vfunction104();
 	virtual void vfunction105();
-	virtual void vfunction106();
+	virtual char vfunction106();
 	virtual void vfunction107();
 	virtual void vfunction108();
 	virtual float vfunction109();
 	virtual float vfunction110();
 	virtual float vfunction111();
-	virtual void vfunction112();
-	virtual void vfunction113();
+	virtual unsigned char vfunction112( float param_1 );
+	virtual float vfunction113( float param_1, long param_2, long param_3 );
 	virtual void vfunction114();
 	virtual void vfunction115();
-	virtual void vfunction116();
+	virtual float vfunction116( unsigned char param_1 );
 	virtual void vfunction117();
-	virtual void vfunction118();
+	virtual float vfunction118( unsigned char param_1 );
 	virtual void vfunction119();
 	virtual void vfunction120();
 	virtual void vfunction121();
@@ -330,9 +331,10 @@ public:
 	virtual int vfunction129();
 	virtual void vfunction130();
 	virtual void vfunction131();
-	virtual int vfunction132( long param_1 );
+	virtual char vfunction132( long param_1 );
 	virtual int vfunction133();
-
+	virtual unsigned char vfunction134();
+	virtual float vfunction135( long param_1 );
 	char m04[0x34];
 	// HYPOTHESIS: a float 0x004a7ee6 hands the stat when the weapon is not of the kinds 8 to 0xe.
 	float m38;
@@ -682,7 +684,7 @@ public:
 	virtual void vfunction82();
 	virtual void vfunction83();
 	virtual fn_004a9803_Object *vfunction84();
-	virtual void vfunction85();
+	virtual tSensorGroupSystem *vfunction85();
 	virtual void vfunction86();
 	virtual void vfunction87();
 	virtual void vfunction88();
@@ -708,7 +710,7 @@ public:
 	virtual void vfunction108();
 	virtual void vfunction109();
 	virtual void vfunction110();
-	virtual void vfunction111();
+	virtual long vfunction111( long param_1 );
 	virtual void vfunction112();
 	virtual void vfunction113();
 	virtual void vfunction114();

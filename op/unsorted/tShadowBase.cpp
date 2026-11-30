@@ -5,6 +5,10 @@
 #include "Tiger/tstring.h"
 #include "Tiger/tFormatStr.h"
 #include "Tiger/tstringtag.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tSensorGroupSystem.h"
+#include <stdio.h>
+#include <string.h>
 
 tAngle ArcTangent( float x, float y );
 int fn_004a6f3d( void *aObject );
@@ -525,6 +529,28 @@ void tShadowBase::fn_004a836b( tEntity *aEntity )
 	}
 }
 
+// HYPOTHESIS: what the pointer at 0x00968d3c holds, a place the HUD puts text; only the slots
+// 0x004a8b06 calls are declared: one clears it, the two others add a line (a narrow or a wide
+// string) and take its color by address.
+class fn_004a8b06_Object
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3( const char *param_1, long *param_2 );
+	virtual void vfunction4( unsigned short *param_1, long *param_2 );
+};
+
+extern fn_004a8b06_Object *g_00968d3c;
+// HYPOTHESIS: three colors of the original's (0xffff0000, 0xff00ff00 and 0xffffff00), a flag
+// 0x004a8b06 reads as a test and a byte that picks the other language's texts.
+extern long g_007a0fc0;
+extern long g_007a0fc4;
+extern long g_007a0fc8;
+extern long g_00918734;
+extern char g_00c38458;
+void fn_004ab699( unsigned char *aColor );
+
 extern long g_00917e78;
 extern long g_0092df04;
 extern long g_0092df08;
@@ -779,6 +805,148 @@ void tShadowPlayer::vfunction18( long param_1, long param_2 )
 			weapons[param_2] = 0;
 			m60[param_2].fn_004cf574( param_1, 0 );
 		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004a8b06
+void tShadowPlayer::fn_004a8b06()
+{
+	if ( m30 && m2c )
+	{
+		long id = ((tEntityShip *)m2c)->vfunction12();
+		long fromID = ((tEntityShip *)m2c)->fID;
+		float distance = gObject_008e1060.fn_004246ab( fromID, id );
+		tEntity *other = gObject_008e1060.fn_lookup( id );
+		tPhysicalEntity *physical = gObject_008e1060.fn_00424a24( other );
+		float speed = 0.0f;
+		if ( physical )
+			speed = physical->vfunction63() * 0.1f;
+		g_00968d3c->vfunction2();
+		tStringGroupTag *messages = new tStringGroupTag( "Powerup" );
+		long flags[106];
+		long totals1[106];
+		long totals2[106];
+		long totals3[106];
+		long counts[106];
+		for ( int n = 0; n < 106; n++ )
+		{
+			counts[n] = 0;
+			totals3[n] = 0;
+			totals2[n] = 0;
+			totals1[n] = 0;
+			flags[n] = 0;
+		}
+		for ( int i = 0; i < 25; i++ )
+		{
+			if ( mc18[i] && mc18[i]->m136 )
+			{
+				long kind = mc18[i]->vfunction13();
+				long count = mc18[i]->vfunction106();
+				counts[kind] += count;
+				unsigned char level = mc18[i]->vfunction112( distance );
+				if ( ( mc18[i]->vfunction132( (long)other ) && level < 0xff ) || mc18[i]->vfunction28() )
+				{
+					int hits = 0;
+					for ( int j = 0; j < count; j++ )
+					{
+						if ( mc18[i]->vfunction135( j ) <= 0.000001f )
+							hits++;
+					}
+					totals3[kind] = (long)( mc18[i]->vfunction116( level ) * (float)hits + totals3[kind] );
+					totals2[kind] = (long)( mc18[i]->vfunction118( level ) * (float)hits + totals2[kind] );
+					totals1[kind] = (long)( mc18[i]->vfunction113( distance, 0, 0 ) * (float)hits + totals1[kind] );
+					flags[kind] = mc18[i]->vfunction134();
+				}
+			}
+		}
+		char text[0x80] = "";
+		long color = g_007a0fc8;
+		if ( g_00918734 )
+		{
+			sprintf( text, "%d", ((tEntityShip *)m2c)->fn_00414d69() );
+			tString name( text );
+			tString line;
+			tStringGroupTag *tags = new tStringGroupTag( "HUDText" );
+			if ( tags )
+			{
+				line = tags->mGetString( 5 );
+				delete tags;
+			}
+			line = line + name;
+			g_00968d3c->vfunction4( line.mWideStr(), &color );
+		}
+		if ( other )
+		{
+			color = g_007a0fc0;
+			tString first;
+			tString second;
+			tStringGroupTag *tags = new tStringGroupTag( "HUDText" );
+			if ( tags )
+			{
+				first = tags->mGetString( 6 );
+				second = tags->mGetString( 7 );
+				delete tags;
+			}
+			sprintf( text, "%.1f, ", distance * 0.1f );
+			first = first + text;
+			sprintf( text, "%.1f", speed );
+			second = second + text;
+			tString both( first + second );
+			g_00968d3c->vfunction4( both.mWideStr(), &color );
+			long defenseShift = 0;
+			long attackShift = ((fn_004a99eb_Object *)((tObject_0042496f *)m2c)->field_0xad4)->vfunction111( 0 );
+			if ( m2c )
+			{
+				tSensorGroupSystem *sensors = ((fn_004a99eb_Object *)((tObject_0042496f *)m2c)->field_0xad4)->vfunction85();
+				if ( sensors )
+					defenseShift = sensors->fn_0043edd8();
+			}
+			if ( !g_00c38458 )
+			{
+				sprintf( text, "Defense Shift : %d", defenseShift );
+				both = text;
+				g_00968d3c->vfunction4( both.mWideStr(), &g_007a0fc4 );
+				sprintf( text, "Attack Shift : %d", attackShift );
+			}
+			else
+			{
+				sprintf( text, "Verteidigung's Bonus : %d", defenseShift );
+				both = text;
+				g_00968d3c->vfunction4( both.mWideStr(), &g_007a0fc4 );
+				sprintf( text, "Angriffsstrafe : %d", attackShift );
+			}
+			both = text;
+			g_00968d3c->vfunction4( both.mWideStr(), &color );
+		}
+		else
+			g_00968d3c->vfunction3( "", &color );
+		for ( int k = 0; k < 106; k++ )
+		{
+			long n = counts[k];
+			if ( n > 0 )
+			{
+				if ( flags[k] )
+					color = g_007a0fc0;
+				else
+					fn_004ab699( (unsigned char *)&color );
+				tFormatStr format;
+				tString part1;
+				tString part2;
+				tString part3;
+				char buffer[0x80];
+				format.mTag( "Weapon", k );
+				format.mGenFormattedStr( part2, messages->mGetString( 8 ) );
+				sprintf( buffer, "%dX ", n );
+				part3 = buffer;
+				sprintf( buffer, " %d-%d (%d) ", totals3[k], totals2[k], totals1[k] );
+				part1 = buffer;
+				part3 = part3 + part2;
+				part3 = part3 + part1;
+				g_00968d3c->vfunction4( part3.mWideStr(), &color );
+			}
+		}
+		if ( messages )
+			delete messages;
 	}
 }
 
