@@ -166,6 +166,7 @@ void tShadowBase::vfunction22()
 	}
 }
 
+// MATCH-ONLY: vfunction23, vfunction25, vfunction26 and vfunction27 are near-duplicate bodies, each comparing ratio > 0.2 as a double: that form is what the original's bytes need; do not merge or simplify them.
 // FUNCTION: STARFLEETOP 0x004a808c
 void tShadowBase::vfunction25()
 {

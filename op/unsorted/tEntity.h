@@ -592,8 +592,8 @@ public:
 	// HYPOTHESIS: sends the ship a notice; 0x004c3784 passes 0x20000, the entry's ID and three
 	// zeros.
 	void fn_004102d9(int param_1, int param_2, int param_3, int param_4, int param_5);
-	// HYPOTHESIS: allocates and clears the array of 25 pointers at field_0xa54[param_1]
-	// (tEntityShip::fn_00414b47).
+	// HYPOTHESIS: allocates and clears the 25-pointer array at field_0xa54[param_1]; its owner may be tEntityShip, moving this declaration then.
+	// (declared on this class until evidence names the owner)
 	void fn_00414b47(int param_1);
 
 	char field_0x4[0x20];

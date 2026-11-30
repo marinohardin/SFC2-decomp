@@ -71,6 +71,7 @@ long tShadowTarget::vfunction5()
 	return result;
 }
 
+// HYPOTHESIS: the body is not the original's structure (16.22%): param_2 is unused and the switch over mfd4 is written plainly, while the original shares one call tail under an ebp frame.
 // FUNCTION: STARFLEETOP 0x004a9e05
 void tShadowTarget::vfunction28( long param_1, char param_2 )
 {
