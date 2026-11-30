@@ -71,32 +71,36 @@ long tShadowTarget::vfunction5()
 	return result;
 }
 
-// HYPOTHESIS: the body is not the original's structure (16.22%): param_2 is unused and the switch over mfd4 is written plainly, while the original shares one call tail under an ebp frame.
+// The original tests mfd4 against 1, 4, 6 and 7 in turn (no switch) and leaves param_2 unused.
+// Its two last tests are two branches with the same body: written as one, VC6 merges them but
+// drops the original's ebp frame.
 // FUNCTION: STARFLEETOP 0x004a9e05
 void tShadowTarget::vfunction28( long param_1, char param_2 )
 {
-	switch ( mfd4 )
-	{
-	case 0:
-	case 1:
+	long state = mfd4;
+	if ( state <= 1 )
 		tShadowBase::vfunction28( param_1, 0 );
-		break;
-	case 2:
-	case 3:
-	case 4:
+	else if ( state <= 4 )
+	{
 		if ( mfe0 < 0 )
-			m60[param_1].fn_004cf5ac( mfd4 );
+			m60[param_1].fn_004cf5ac( state );
 		tShadowBase::vfunction28( param_1, 1 );
-		break;
-	case 5:
-	case 6:
-	case 7:
+	}
+	else if ( state <= 6 )
+	{
 		if ( mfe0 < 0 )
 		{
 			m60[param_1].fn_004cf42a( 0 );
 			m60[param_1].fn_004cf5ac( mfd4 );
 		}
-		break;
+	}
+	else if ( state <= 7 )
+	{
+		if ( mfe0 < 0 )
+		{
+			m60[param_1].fn_004cf42a( 0 );
+			m60[param_1].fn_004cf5ac( mfd4 );
+		}
 	}
 }
 
