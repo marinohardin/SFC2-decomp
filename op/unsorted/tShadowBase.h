@@ -66,6 +66,9 @@ public:
 	virtual void vfunction2( tWeaponStat param_1 );
 	// HYPOTHESIS: takes the value 0x004a7639 reads from a slot of the weapon (0 to clear it).
 	void fn_004cf55c( long param_1 );
+	// HYPOTHESIS: takes the index of the ship's array of weapons and a flag (1 when the
+	// weapon was put in it, 0 when it was taken out).
+	void fn_004cf574( long param_1, long param_2 );
 };
 
 // RTTI: tValueIntStat : tValue<tInternalStat> (vtable 0x007a109c, 0x28 bytes); slot 1 is its
@@ -230,7 +233,7 @@ public:
 	virtual void vfunction61();
 	virtual void vfunction62();
 	virtual void vfunction63();
-	virtual void vfunction64();
+	virtual bool vfunction64();
 	virtual void vfunction65();
 	virtual void vfunction66();
 	virtual void vfunction67();
@@ -296,6 +299,17 @@ public:
 	virtual void vfunction127();
 	virtual void vfunction128();
 	virtual int vfunction129();
+	virtual void vfunction130();
+	virtual void vfunction131();
+	virtual void vfunction132();
+	virtual int vfunction133();
+
+	char m04[0xf4];
+	// HYPOTHESIS: a kind; 0x004a884c tests it against 8 to 0xe.
+	long mf8;
+	char mfc[0x3a];
+	// HYPOTHESIS: a flag 0x004a88ea sets on every weapon it finds in a ship's array.
+	char m136;
 };
 
 // HYPOTHESIS: what tShadowBase's mfc4, mfc8 and mfcc point at, and the two objects the one at mfc0
@@ -478,10 +492,18 @@ public:
 	virtual ~tShadowPlayer();
 	virtual long vfunction5();
 	virtual void vfunction11( long param_1 );
+	virtual void vfunction12();
 	virtual void vfunction13();
 	virtual void vfunction14();
+	virtual void vfunction15( long param_1 );
+	virtual void vfunction16( long param_1 );
+	virtual void vfunction17( long param_1, long param_2 );
+	virtual void vfunction18( long param_1, long param_2 );
+	virtual void vfunction28( long param_1, char param_2 );
 	// HYPOTHESIS: the step vfunction14 repeats while the player has an entity and mfd0 is set.
 	void fn_004a851c();
+	// HYPOTHESIS: a member 0x004a92a1 calls when the player's ship has changed.
+	void fn_004a8b06();
 
 	long mfd4;
 	long mfd8;
