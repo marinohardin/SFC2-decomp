@@ -1657,29 +1657,29 @@ address	size	symbol	source	modes	decorated
 0x004a812b	258	tShadowBase::vfunction23()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction23@tShadowBase@@UAEXXZ
 0x004a822d	159	tShadowBase::vfunction27()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction27@tShadowBase@@UAEXXZ
 0x004a82cc	159	tShadowBase::vfunction26()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction26@tShadowBase@@UAEXXZ
-0x004a846b	77	tShadowPlayer::tShadowPlayer()	unsorted/tShadowBase.cpp	vc6	??0tShadowPlayer@@QAE@XZ
-0x004a84b8	28	tShadowPlayer::`scalar deleting destructor'	unsorted/tShadowBase.cpp	vc6	??_GtShadowPlayer@@UAEPAXI@Z
-0x004a84d4	11	tShadowPlayer::~tShadowPlayer()	unsorted/tShadowBase.cpp	vc6	??1tShadowPlayer@@UAE@XZ
-0x004a84df	16	tShadowPlayer::vfunction13()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction13@tShadowPlayer@@UAEXXZ
-0x004a84ef	45	tShadowPlayer::vfunction14()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction14@tShadowPlayer@@UAEXXZ
-0x004a884c	158	tShadowPlayer::vfunction28(long,char)	unsorted/tShadowBase.cpp	partial	?vfunction28@tShadowPlayer@@UAEXJD@Z
-0x004a88ea	168	tShadowPlayer::vfunction15(long)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction15@tShadowPlayer@@UAEXJ@Z
-0x004a8992	194	tShadowPlayer::vfunction16(long)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction16@tShadowPlayer@@UAEXJ@Z
-0x004a8a54	109	tShadowPlayer::vfunction17(long,long)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction17@tShadowPlayer@@UAEXJJ@Z
-0x004a8ac1	69	tShadowPlayer::vfunction18(long,long)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction18@tShadowPlayer@@UAEXJJ@Z
-0x004a92a1	204	tShadowPlayer::vfunction12()	unsorted/tShadowBase.cpp	partial	?vfunction12@tShadowPlayer@@UAEXXZ
-0x004a936d	25	tShadowPlayer::vfunction5()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction5@tShadowPlayer@@UAEJXZ
-0x004a9386	125	tShadowPlayer::vfunction24()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction24@tShadowPlayer@@UAEXXZ
-0x004a9695	48	tShadowTarget::vfunction8()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction8@tShadowTarget@@UAEXXZ
-0x004a9afe	15	tShadowTarget::vfunction11(long)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction11@tShadowTarget@@UAEXJ@Z
-0x004a9c41	195	tShadowTarget::vfunction30()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction30@tShadowTarget@@UAEXXZ
-0x004a9d04	23	tShadowTarget::vfunction5()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction5@tShadowTarget@@UAEJXZ
-0x004a9e05	123	tShadowTarget::vfunction28(long,char)	unsorted/tShadowBase.cpp	partial	?vfunction28@tShadowTarget@@UAEXJD@Z
-0x004a9e80	15	tShadowTarget::vfunction25()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction25@tShadowTarget@@UAEXXZ
-0x004a9e8f	15	tShadowTarget::vfunction23()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction23@tShadowTarget@@UAEXXZ
-0x004a9e9e	15	tShadowTarget::vfunction21()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction21@tShadowTarget@@UAEXXZ
-0x004a9ead	15	tShadowTarget::vfunction27()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction27@tShadowTarget@@UAEXXZ
-0x004a9ebc	15	tShadowTarget::vfunction26()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction26@tShadowTarget@@UAEXXZ
+0x004a846b	77	tShadowPlayer::tShadowPlayer()	unsorted/tShadowPlayer.cpp	vc6	??0tShadowPlayer@@QAE@XZ
+0x004a84b8	28	tShadowPlayer::`scalar deleting destructor'	unsorted/tShadowPlayer.cpp	vc6	??_GtShadowPlayer@@UAEPAXI@Z
+0x004a84d4	11	tShadowPlayer::~tShadowPlayer()	unsorted/tShadowPlayer.cpp	vc6	??1tShadowPlayer@@UAE@XZ
+0x004a84df	16	tShadowPlayer::vfunction13()	unsorted/tShadowPlayer.cpp	vc6 guest	?vfunction13@tShadowPlayer@@UAEXXZ
+0x004a84ef	45	tShadowPlayer::vfunction14()	unsorted/tShadowPlayer.cpp	vc6 guest	?vfunction14@tShadowPlayer@@UAEXXZ
+0x004a884c	158	tShadowPlayer::vfunction28(long,char)	unsorted/tShadowPlayer.cpp	partial	?vfunction28@tShadowPlayer@@UAEXJD@Z
+0x004a88ea	168	tShadowPlayer::vfunction15(long)	unsorted/tShadowPlayer.cpp	vc6 guest	?vfunction15@tShadowPlayer@@UAEXJ@Z
+0x004a8992	194	tShadowPlayer::vfunction16(long)	unsorted/tShadowPlayer.cpp	vc6 guest	?vfunction16@tShadowPlayer@@UAEXJ@Z
+0x004a8a54	109	tShadowPlayer::vfunction17(long,long)	unsorted/tShadowPlayer.cpp	vc6 guest	?vfunction17@tShadowPlayer@@UAEXJJ@Z
+0x004a8ac1	69	tShadowPlayer::vfunction18(long,long)	unsorted/tShadowPlayer.cpp	vc6 guest	?vfunction18@tShadowPlayer@@UAEXJJ@Z
+0x004a92a1	204	tShadowPlayer::vfunction12()	unsorted/tShadowPlayer.cpp	partial	?vfunction12@tShadowPlayer@@UAEXXZ
+0x004a936d	25	tShadowPlayer::vfunction5()	unsorted/tShadowPlayer.cpp	vc6 guest	?vfunction5@tShadowPlayer@@UAEJXZ
+0x004a9386	125	tShadowPlayer::vfunction24()	unsorted/tShadowPlayer.cpp	vc6 guest	?vfunction24@tShadowPlayer@@UAEXXZ
+0x004a9695	48	tShadowTarget::vfunction8()	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction8@tShadowTarget@@UAEXXZ
+0x004a9afe	15	tShadowTarget::vfunction11(long)	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction11@tShadowTarget@@UAEXJ@Z
+0x004a9c41	195	tShadowTarget::vfunction30()	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction30@tShadowTarget@@UAEXXZ
+0x004a9d04	23	tShadowTarget::vfunction5()	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction5@tShadowTarget@@UAEJXZ
+0x004a9e05	123	tShadowTarget::vfunction28(long,char)	unsorted/tShadowTarget.cpp	partial	?vfunction28@tShadowTarget@@UAEXJD@Z
+0x004a9e80	15	tShadowTarget::vfunction25()	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction25@tShadowTarget@@UAEXXZ
+0x004a9e8f	15	tShadowTarget::vfunction23()	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction23@tShadowTarget@@UAEXXZ
+0x004a9e9e	15	tShadowTarget::vfunction21()	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction21@tShadowTarget@@UAEXXZ
+0x004a9ead	15	tShadowTarget::vfunction27()	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction27@tShadowTarget@@UAEXXZ
+0x004a9ebc	15	tShadowTarget::vfunction26()	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction26@tShadowTarget@@UAEXXZ
 0x004aaff9	28	tState_Tactical::`scalar deleting destructor'	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	vc6	??_GtState_Tactical@tState_Namespace_Tactical@@UAEPAXI@Z
 0x004ab015	220	tState_Tactical::~tState_Tactical()	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	vc6	??1tState_Tactical@tState_Namespace_Tactical@@UAE@XZ
 0x004ab4c3	48	fn_004ab4c3(int *,int,int *)	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	vc6	?fn_004ab4c3@@YIXPAHH0@Z
