@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-11-30T01:29:17Z",
+ "generated_at": "2026-11-30T12:47:17Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "e4750e2822fd06b22bf87916f7c69b8a5b1ef2d44f31668677f50bd26e3e0998"
+   "sha256": "a2a8888aa8c0570e51d70188333f83d4cc591527249b9b937838200354a5fc4f"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "e5849726651e96bf905228ec7425a192720d44b08413eb5ceff88cb1ae946753"
+   "sha256": "d33fcec8808a67c33ce5b12a29c760b7145baded1c88fa0965928808bdfa053e"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 5504,
-     "pct_functions": 23.8568,
-     "function_bytes": 606140,
-     "funclet_bytes": 14973,
-     "bytes": 621113,
-     "pct_bytes": 17.8797,
-     "pct_text": 16.5545
+     "functions": 5517,
+     "pct_functions": 23.9131,
+     "function_bytes": 613116,
+     "funclet_bytes": 15127,
+     "bytes": 628243,
+     "pct_bytes": 18.085,
+     "pct_text": 16.7445
     },
     "functional": {
      "functions": 0,
@@ -102,13 +102,13 @@
      "pct_text": 0.0
     },
     "partial": {
-     "functions": 468,
-     "pct_functions": 2.0285,
-     "function_bytes": 169972,
-     "funclet_bytes": 8977,
-     "bytes": 178949,
-     "pct_bytes": 5.1513,
-     "pct_text": 4.7695
+     "functions": 469,
+     "pct_functions": 2.0329,
+     "function_bytes": 170489,
+     "funclet_bytes": 9069,
+     "bytes": 179558,
+     "pct_bytes": 5.1689,
+     "pct_text": 4.7857
     },
     "lifted": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 17099,
-     "pct_functions": 74.1147,
-     "function_bytes": 2530188,
-     "funclet_bytes": 143591,
-     "bytes": 2673779,
-     "pct_bytes": 76.969,
-     "pct_text": 71.264
+     "functions": 17085,
+     "pct_functions": 74.054,
+     "function_bytes": 2522695,
+     "funclet_bytes": 143345,
+     "bytes": 2666040,
+     "pct_bytes": 76.7462,
+     "pct_text": 71.0577
     }
    },
    "named": {
@@ -161,14 +161,14 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 686,
-     "function_bytes": 70811,
-     "pct_functions": 2.9734
+     "functions": 687,
+     "function_bytes": 71195,
+     "pct_functions": 2.9778
     },
     "rtti-class": {
-     "functions": 6978,
-     "function_bytes": 932927,
-     "pct_functions": 30.2458
+     "functions": 6977,
+     "function_bytes": 932543,
+     "pct_functions": 30.2414
     },
     "none": {
      "functions": 12369,
@@ -177,8 +177,8 @@
     }
    },
    "named_real_symbol": {
-    "functions": 3724,
-    "pct_functions": 16.1415
+    "functions": 3725,
+    "pct_functions": 16.1458
    },
    "named_with_class": {
     "functions": 10702,
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 5501,
-     "pct_functions": 24.8195,
-     "function_bytes": 606056,
-     "funclet_bytes": 14973,
-     "bytes": 621029,
-     "pct_bytes": 18.645
+     "functions": 5514,
+     "pct_functions": 24.8782,
+     "function_bytes": 613032,
+     "funclet_bytes": 15127,
+     "bytes": 628159,
+     "pct_bytes": 18.8591
     },
     "functional": {
      "functions": 0,
@@ -208,12 +208,12 @@
      "pct_bytes": 0.0
     },
     "partial": {
-     "functions": 468,
-     "pct_functions": 2.1115,
-     "function_bytes": 169972,
-     "funclet_bytes": 8977,
-     "bytes": 178949,
-     "pct_bytes": 5.3726
+     "functions": 469,
+     "pct_functions": 2.116,
+     "function_bytes": 170489,
+     "funclet_bytes": 9069,
+     "bytes": 179558,
+     "pct_bytes": 5.3908
     },
     "lifted": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 16195,
-     "pct_functions": 73.0689,
-     "function_bytes": 2395416,
-     "funclet_bytes": 135406,
-     "bytes": 2530822,
-     "pct_bytes": 75.9824
+     "functions": 16181,
+     "pct_functions": 73.0058,
+     "function_bytes": 2387923,
+     "funclet_bytes": 135160,
+     "bytes": 2523083,
+     "pct_bytes": 75.7501
     }
    },
    "named": {
@@ -264,14 +264,14 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 686,
-     "function_bytes": 70811,
-     "pct_functions": 3.0951
+     "functions": 687,
+     "function_bytes": 71195,
+     "pct_functions": 3.0996
     },
     "rtti-class": {
-     "functions": 6644,
-     "function_bytes": 889350,
-     "pct_functions": 29.9765
+     "functions": 6643,
+     "function_bytes": 888966,
+     "pct_functions": 29.972
     },
     "none": {
      "functions": 12368,
@@ -280,8 +280,8 @@
     }
    },
    "named_real_symbol": {
-    "functions": 3152,
-    "pct_functions": 14.2213
+    "functions": 3153,
+    "pct_functions": 14.2258
    },
    "named_with_class": {
     "functions": 9796,
@@ -6497,12 +6497,28 @@
    "name": "tShadowBase::vfunction3"
   },
   {
+   "address": "004a743a",
+   "name": "tShadowBase::vfunction8"
+  },
+  {
    "address": "004a7639",
    "name": "tShadowBase::vfunction20"
   },
   {
+   "address": "004a76ab",
+   "name": "tShadowPlayer::vfunction9"
+  },
+  {
+   "address": "004a7856",
+   "name": "tShadowPlayer::vfunction10"
+  },
+  {
    "address": "004a7a89",
    "name": "tShadowPlayer::vfunction11"
+  },
+  {
+   "address": "004a7aa6",
+   "name": "tShadowBase::vfunction29"
   },
   {
    "address": "004a7c23",
@@ -6511,6 +6527,14 @@
   {
    "address": "004a7c5b",
    "name": "tShadowBase::vfunction12"
+  },
+  {
+   "address": "004a7d59",
+   "name": "tShadowBase::vfunction24"
+  },
+  {
+   "address": "004a7ee6",
+   "name": "tShadowBase::vfunction28"
   },
   {
    "address": "004a808c",
@@ -6549,6 +6573,10 @@
    "name": "tShadowPlayer::vfunction14"
   },
   {
+   "address": "004a851c",
+   "name": "FUN_004a851c"
+  },
+  {
    "address": "004a88ea",
    "name": "tShadowPlayer::vfunction15"
   },
@@ -6565,6 +6593,10 @@
    "name": "tShadowPlayer::vfunction18"
   },
   {
+   "address": "004a8b06",
+   "name": "FUN_004a8b06"
+  },
+  {
    "address": "004a936d",
    "name": "tShadowPlayer::vfunction5"
   },
@@ -6577,8 +6609,24 @@
    "name": "tShadowTarget::vfunction8"
   },
   {
+   "address": "004a96c5",
+   "name": "tShadowTarget::vfunction6"
+  },
+  {
+   "address": "004a9803",
+   "name": "tShadowTarget::vfunction12"
+  },
+  {
+   "address": "004a99eb",
+   "name": "tShadowTarget::vfunction9"
+  },
+  {
    "address": "004a9afe",
    "name": "tShadowTarget::vfunction11"
+  },
+  {
+   "address": "004a9b0d",
+   "name": "tShadowTarget::vfunction10"
   },
   {
    "address": "004a9c41",
@@ -6587,6 +6635,10 @@
   {
    "address": "004a9d04",
    "name": "tShadowTarget::vfunction5"
+  },
+  {
+   "address": "004a9e05",
+   "name": "tShadowTarget::vfunction28"
   },
   {
    "address": "004a9e80",
@@ -22756,6 +22808,10 @@
    "name": "tShadowBase::vfunction22"
   },
   {
+   "address": "004a836b",
+   "name": "FUN_004a836b"
+  },
+  {
    "address": "004a884c",
    "name": "tShadowPlayer::vfunction28"
   },
@@ -22764,8 +22820,8 @@
    "name": "tShadowPlayer::vfunction12"
   },
   {
-   "address": "004a9e05",
-   "name": "tShadowTarget::vfunction28"
+   "address": "004a943b",
+   "name": "tShadowTarget::tShadowTarget"
   },
   {
    "address": "004ab70a",
