@@ -5161,7 +5161,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bbda1	function	fn_004bbda1					none
 0x004bbed7	function	fn_004bbed7					none
 0x004bc197	function	fn_004bc197					none
-0x004bc256	function	fn_004bc256		?fn_004bc256@@YIXPAX@Z	add		none
+0x004bc256	function	fn_004bc256		?fn_004bc256@@YIXPAX@Z	claim		none
 0x004bc282	function	fn_004bc282					none
 0x004bc3e1	function	fn_004bc3e1					none
 0x004bc53a	function	fn_004bc53a					none
@@ -5188,7 +5188,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bca59	function	fn_004bca59					none
 0x004bcaa7	function	fn_004bcaa7					none
 0x004bcb55	function	tDropListData::tDropListData	tDropListData				rtti
-0x004bcd69	function	fn_004bcd69					none
+0x004bcd69	function	fn_004bcd69		??0fn_004bcd69_class@@QAE@XZ	claim		none
 0x004bcd87	function	tValueBase::~tValueBase	tValueBase				rtti
 0x004bce26	function	fn_004bce26					none
 0x004bcf06	function	fn_004bcf06					none
@@ -5271,12 +5271,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004be6ec	function	fn_004be6ec					none
 0x004be736	function	tListBox_Chat_Session::scalar_deleting_destructor	tListBox_Chat_Session				rtti
 0x004be773	function	fn_004be773		?fn_004be773@@YAPAVtObjBase@@HH@Z	callers		none
-0x004be81f	function	fn_004be81f		?fn_004be81f@@YAXH@Z	callers		none
+0x004be81f	function	fn_004be81f		?fn_004be81f@@YAXH@Z	claim		none
 0x004be86a	function	fn_004be86a					none
 0x004be8f0	function	fn_004be8f0					none
 0x004be969	function	fn_004be969					none
 0x004be9e7	function	fn_004be9e7					none
-0x004bea49	function	fn_004bea49					none
+0x004bea49	function	fn_004bea49	t_004bea49	?fn_004bea49@t_004bea49@@QAEXXZ	claim		none
 0x004beaba	function	fn_004beaba					none
 0x004beaef	function	tVarButtonGroup::tVarButtonGroup	tVarButtonGroup				rtti
 0x004beb53	function	tVisNotifiee::scalar_deleting_destructor	tVisNotifiee				rtti
