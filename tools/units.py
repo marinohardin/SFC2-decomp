@@ -555,9 +555,20 @@ def write_tree(rows, game_dir=GAME):
     return written, removed, kept
 
 
-def update_units_json(rows, path=UNITS_JSON, reprofile=False):
+def derived_only(entry):
+    """True when a units.json entry holds nothing but a profile an address range gives: nothing a
+    person recorded for that unit (a profile of its own, another key)."""
+    return set(entry) == {'profile'} and entry['profile'] in DERIVED
+
+
+def update_units_json(rows, path=UNITS_JSON, reprofile=False, game_dir=GAME):
     """Add an entry for every unit in the map; existing entries and profiles are kept, unless
-    `reprofile`, which sets every mapped unit's profile to the one its address range gives."""
+    `reprofile`, which sets every mapped unit's profile to the one its address range gives.
+
+    An entry whose unit has left the map is dropped when nothing is lost with it: no file of that
+    name is left under game_dir (a file with content keeps compiling under its entry) and the
+    entry holds only a derived profile (derived_only). An unmapped entry that holds more is kept.
+    Returns (dropped, kept_unmapped), the unit names of each, sorted."""
     with open(path) as f:
         cfg = json.load(f)
     units = cfg.setdefault('units', {})
@@ -565,8 +576,17 @@ def update_units_json(rows, path=UNITS_JSON, reprofile=False):
         entry = units.setdefault(r['unit'], {'profile': r['profile']})
         if reprofile and entry.get('profile') in DERIVED:   # a unit's own profile is kept
             entry['profile'] = r['profile']
+    mapped = {r['unit'] for r in rows}
+    dropped, kept = [], []
+    for unit in sorted(set(units) - mapped):
+        if derived_only(units[unit]) and not os.path.exists(os.path.join(game_dir, unit)):
+            del units[unit]
+            dropped.append(unit)
+        else:
+            kept.append(unit)
     with open(path, 'w', newline='\n') as f:
         f.write(format_units_json(cfg))
+    return dropped, kept
 
 
 def format_units_json(cfg):
@@ -626,7 +646,7 @@ def main(argv=None):
     with open(UNITS_TSV, 'w', newline='\n') as f:
         f.write(text)
     written, removed, kept = write_tree(rows)
-    update_units_json(rows, reprofile=args.reprofile)
+    dropped, kept_unmapped = update_units_json(rows, reprofile=args.reprofile)
     counts = collections.Counter(r['evidence'] for r in rows)
     fn_counts = collections.Counter()
     for r in rows:
@@ -637,6 +657,11 @@ def main(argv=None):
           f'left alone because they have content {len(kept)}')
     for rel in kept:
         print(f'  has content, not rewritten: {rel}')
+    print(f'units.py: harness/units.json entries of units no longer in the map: dropped '
+          f'{len(dropped)}, kept {len(kept_unmapped)}')
+    for unit in kept_unmapped:
+        print(f'  kept, its file is still there or the entry holds more than a derived profile '
+              f'(move it to the unit that now holds its functions, or remove it): {unit}')
     return 0
 
 

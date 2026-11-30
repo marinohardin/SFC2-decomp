@@ -94,6 +94,8 @@ block the generator writes; any added line, a note under the marker included, ma
 It never writes `port/` or `Common/DynamicAllocator.*`, which other packages own.
 
 In `harness/units.json` it adds an entry for each new unit and keeps every existing entry and
-profile. It never removes an entry, by design, even when the unit has left the map: an entry may
-hold a profile someone recorded for that unit, and the registry is the harness's, so a stale
-entry is removed by hand in the pull request that moves the unit.
+profile. An entry whose unit has left the map is dropped only when nothing is lost with it: no
+file of that name is left under `op/`, and the entry holds nothing but the profile an address
+range gives (`game-release` or `sdk-release`). An unmapped entry that holds more (a profile of its
+own, another key) or whose file is still there is kept and listed in the output, for whoever moved
+the unit to carry it to the unit that now holds its functions or remove it by hand.

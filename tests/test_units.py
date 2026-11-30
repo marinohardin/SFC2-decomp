@@ -420,11 +420,38 @@ def test_reprofile_replaces_the_profile_of_every_mapped_unit(tmp_path):
                                        'Tiger/tGone.cpp': {'profile': 'sdk-release'}}}))
     rows = [dict(unit='Source/test/Old.cpp', profile='game-release'),
             dict(unit='Source/test/Own.cpp', profile='game-release')]
-    units.update_units_json(rows, str(p), reprofile=True)
+    (tmp_path / 'op' / 'Tiger').mkdir(parents=True)
+    (tmp_path / 'op' / 'Tiger' / 'tGone.cpp').write_text('// FUNCTION: STARFLEETOP 0x00401000\n')
+    units.update_units_json(rows, str(p), reprofile=True, game_dir=str(tmp_path / 'op'))
     got = json.loads(p.read_text())['units']
     assert got == {'Source/test/Old.cpp': {'profile': 'game-release'},
                    'Source/test/Own.cpp': {'profile': 'test-own-flags'},   # its own: kept
-                   'Tiger/tGone.cpp': {'profile': 'sdk-release'}}   # unmapped: left as it was
+                   'Tiger/tGone.cpp': {'profile': 'sdk-release'}}   # unmapped, file there: as it was
+
+
+def test_an_entry_whose_unit_left_the_map_and_the_tree_is_dropped(tmp_path):
+    p = tmp_path / 'units.json'
+    game = tmp_path / 'op'
+    (game / 'unsorted').mkdir(parents=True)
+    (game / 'unsorted' / 'tTestKept.cpp').write_text('int x;\n')
+    p.write_text(json.dumps({'module': 'STARFLEETOP', 'default_profile': None,
+                             'profiles': {'sdk-release': {}, 'game-release': {}, 'test-own': {}},
+                             'units': {'unsorted/tTestHull.cpp': {'profile': 'game-release'},
+                                       'unsorted/tTestFolded.cpp': {'profile': 'game-release'},
+                                       'unsorted/fn_00401000.cpp': {'profile': 'sdk-release'},
+                                       'unsorted/tTestOwn.cpp': {'profile': 'test-own'},
+                                       'unsorted/tTestNote.cpp': {'profile': 'game-release',
+                                                                  'note': 'TestNote'},
+                                       'unsorted/tTestKept.cpp': {'profile': 'game-release'}}}))
+    rows = [dict(unit='unsorted/tTestHull.cpp', profile='game-release')]
+    dropped, kept = units.update_units_json(rows, str(p), game_dir=str(game))
+    # Gone from the map, no file, a derived profile only: nothing is lost by dropping them.
+    assert dropped == ['unsorted/fn_00401000.cpp', 'unsorted/tTestFolded.cpp']
+    # A profile of its own, another key, or a file still in the tree: kept, and listed.
+    assert kept == ['unsorted/tTestKept.cpp', 'unsorted/tTestNote.cpp', 'unsorted/tTestOwn.cpp']
+    assert sorted(json.loads(p.read_text())['units']) == [
+        'unsorted/tTestHull.cpp', 'unsorted/tTestKept.cpp', 'unsorted/tTestNote.cpp',
+        'unsorted/tTestOwn.cpp']
 
 
 # --- the committed map --------------------------------------------------------------------------
@@ -490,6 +517,15 @@ def test_units_json_profiles_every_unit_with_the_game_include_order():
     missing = [r['unit'] for r in rows if cfg['units'].get(r['unit'], {}).get('profile') not in cfg['profiles']]
     assert missing == []
     assert cfg['profiles']['game-release']['include_first'] == ['.', 'port']
+
+
+def test_units_json_has_no_entry_of_a_unit_gone_from_the_map_and_the_tree():
+    rows, _ = _committed()
+    cfg = json.loads((ROOT / 'harness' / 'units.json').read_text())
+    mapped = {r['unit'] for r in rows}
+    stale = [u for u, e in cfg['units'].items()
+             if u not in mapped and units.derived_only(e) and not (ROOT / 'op' / u).exists()]
+    assert stale == []
 
 
 def test_committed_profiles_follow_the_end_of_the_game_code():
