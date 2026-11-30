@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tShadowDragBar.cpp
-// Functions: 0x004a685f to 0x004a685f, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tShadowDragBar.cpp: tShadowDragBar (RTTI, vtable 0x007a0e34); original file unknown.
+
+#include "unsorted/tShadowValues.h"
+
+// FUNCTION: STARFLEETOP 0x004a685f
+void tShadowDragBar::vfunction1( long param_1 )
+{
+	if ( param_1 == 3 )
+	{
+		tMinMaxFloat *value = dynamic_cast< tMinMaxFloat * >( field_0x4 );
+		if ( value && m08 )
+		{
+			m08->vfunction3( value->m18 );
+		}
+	}
+}
