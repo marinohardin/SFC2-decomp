@@ -636,10 +636,10 @@ unsorted/tShadowFloatV.cpp	0x004a689d	0x004a689d	1	class	game-release
 unsorted/fn_004A68E2.cpp	0x004a68e2	0x004a6907	2	page	game-release	
 unsorted/tShadowIntStr.cpp	0x004a6949	0x004a6949	1	class	game-release	
 unsorted/tShadowFloatStr.cpp	0x004a69cc	0x004a69cc	1	class	game-release	
-unsorted/fn_004A6A96.cpp	0x004a6a96	0x004a6fd8	7	page	game-release	
-unsorted/tShadowBase.cpp	0x004a703d	0x004a9386	41	class	game-release	
-unsorted/tShadowTarget.cpp	0x004a943b	0x004a9ebc	19	class	game-release	
-unsorted/fn_004A9000.cpp	0x004a9ecb	0x004a9f1d	2	page	game-release	
+unsorted/fn_004A6A96.cpp	0x004a6a96	0x004a6cd1	5	page	game-release	
+unsorted/tShadowBase.cpp	0x004a6f3d	0x004a9386	43	class	game-release	
+unsorted/tShadowTarget.cpp	0x004a943b	0x004a9ecb	20	class	game-release	
+unsorted/fn_004A9000.cpp	0x004a9f1d	0x004a9f1d	1	page	game-release	
 unsorted/tShuttleConversionBase.cpp	0x004a9f83	0x004aa225	11	class	game-release	
 unsorted/fn_004AA000.cpp	0x004aa2ac	0x004aa2ac	1	page	game-release	
 unsorted/tShuttleConvertToSuicide.cpp	0x004aa3b1	0x004aa48c	5	class	game-release	
