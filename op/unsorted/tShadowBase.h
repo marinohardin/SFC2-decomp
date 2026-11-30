@@ -574,6 +574,15 @@ public:
 	virtual bool vfunction109();
 };
 
+// HYPOTHESIS: what the slot 83 of a ship's system object returns (0x004a9803 reads two values
+// from it, a count of 16 bits and a float); its class is not known.
+class fn_004a9803_Object
+{
+public:
+	unsigned short fn_004380e2( long param_1 );
+	float fn_00438105();
+};
+
 // HYPOTHESIS: the object at +0xad4 of a ship, as 0x004a99eb sees it: slots 101 to 106 (offsets
 // 0x190 to 0x1a4) each return one of the six objects tShadowBase keeps in me74, and slot 148 (offset 0x24c)
 // returns the weapon for a slot number (0x31 plus the index).
@@ -663,7 +672,7 @@ public:
 	virtual void vfunction81();
 	virtual void vfunction82();
 	virtual void vfunction83();
-	virtual void vfunction84();
+	virtual fn_004a9803_Object *vfunction84();
 	virtual void vfunction85();
 	virtual void vfunction86();
 	virtual void vfunction87();
@@ -937,6 +946,7 @@ public:
 	virtual void vfunction9( long param_1 );
 	virtual void vfunction10( long param_1 );
 	virtual void vfunction11( long param_1 );
+	virtual void vfunction12();
 	virtual void vfunction13() {}
 	virtual void vfunction21();
 	virtual void vfunction22() {}

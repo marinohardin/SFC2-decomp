@@ -1,12 +1,15 @@
 //	tShadowTarget.cpp: tShadowTarget (RTTI); original file unknown.
 
 #include "unsorted/tShadowBase.h"
+#include <string.h>
 #include "unsorted/tEntity.h"
+#include "Source/entity/entity_physical.h"
 
 extern char g_00917e74;
 // HYPOTHESIS: a table of the original's names: "Shield1" to "Shield6" come first.
 extern const char *g_0084fe30[18];
 // HYPOTHESIS: the 25 names "Weapon1"... and the name of each kind of weapon, tables of the original's.
+extern const char *g_0083d300[20];
 extern const char *g_0084fdcc[25];
 extern const char *g_008501e8[];
 void __cdecl fn_007364c0( char *aDest, const char *aSource );
@@ -98,6 +101,69 @@ void tShadowTarget::vfunction6( long param_1 )
 	mfe6 = 0;
 	mfe5 = 0;
 	fn_004a72a0();
+}
+
+// FUNCTION: STARFLEETOP 0x004a9803
+void tShadowTarget::vfunction12()
+{
+	tEntity *entity = gObject_008e1060.fn_00424946();
+	m2c = (long)entity;
+	if ( entity )
+	{
+		int id = entity->vfunction12();
+		tObject_0042496f *ship = (tObject_0042496f *)gObject_008e1060.fn_0042496f( id );
+		if ( (void *)ship != m28 || ( ship && m3c != ship->field_0x60 ) )
+			vfunction6( (long)ship );
+		if ( !ship )
+		{
+			m5c = -1;
+			tPhysicalEntity *other = gObject_008e1060.fn_004249d3( id );
+			if ( other )
+			{
+				const char *name = (const char *)other->vfunction40();
+				for ( int kind = 0x18; kind < 0x2c; kind++ )
+				{
+					if ( m5c != -1 )
+						break;
+					if ( stricmp( name, g_0083d300[kind - 0x18] ) == 0 )
+						m5c = kind;
+				}
+			}
+		}
+	}
+	else
+		vfunction6( 0 );
+	if ( m28 && ((tObject_0042496f *)m28)->field_0xad4 )
+	{
+		fn_004a9803_Object *system = ((fn_004a99eb_Object *)((tObject_0042496f *)m28)->field_0xad4)->vfunction84();
+		if ( system )
+		{
+			m1028 = system->fn_004380e2( 1 );
+			m1044 = system->fn_004380e2( 0 );
+			m1004.fn_004cf5c4( 1.0f - system->fn_00438105() );
+		}
+		else
+		{
+			m1028 = 0;
+			m1044 = 0;
+			m1004.fn_004cf5c4( 0.0f );
+		}
+		vfunction30();
+		tShadowBase::vfunction12();
+		if ( mfd4 <= 6 && m34 && !mfe5 )
+		{
+			for ( int j = 0; j < 4; j++ )
+				mefc[j].fn_004cf5ac( mfd4 );
+			mfe5 = 1;
+		}
+	}
+	else
+	{
+		mf9c.vfunction3( 0.0f );
+		m1028 = 0;
+		m1044 = 0;
+		m1004.fn_004cf5c4( 0.0f );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004a99eb
