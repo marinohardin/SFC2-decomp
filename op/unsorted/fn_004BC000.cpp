@@ -1,6 +1,24 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004BC000.cpp
-// Functions: 0x004bc197 to 0x004bc846, 12 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <new>
+
+// HYPOTHESIS: the object holds a count and two separately allocated buffers.
+struct fn_004bc256_fields
+{
+    int field_00;
+    void *field_04;
+    void *field_08;
+};
+
+// FUNCTION: STARFLEETOP 0x004bc256
+void __fastcall fn_004bc256(void *self)
+{
+    fn_004bc256_fields *p = (fn_004bc256_fields *)self;
+    p->field_00 = 0;
+    if (p->field_04) {
+        operator delete(p->field_04);
+        p->field_04 = 0;
+    }
+    if (p->field_08) {
+        operator delete(p->field_08);
+        p->field_08 = 0;
+    }
+}
