@@ -336,7 +336,7 @@ public:
 	virtual void vfunction32();
 	virtual void vfunction33();
 	virtual void vfunction34();
-	virtual void vfunction35();
+	virtual void *vfunction35();
 	virtual void vfunction36();
 	virtual void vfunction37();
 	virtual void vfunction38();
@@ -392,7 +392,7 @@ public:
 	virtual tObject_0044715d_system *vfunction82();
 	virtual tObject_0044715d_system *vfunction83();
 	virtual void vfunction84();
-	virtual void vfunction85();
+	virtual int vfunction85();
 	virtual void vfunction86();
 	virtual void vfunction87();
 	virtual void vfunction88();

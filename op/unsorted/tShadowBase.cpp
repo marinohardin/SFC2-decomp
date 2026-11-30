@@ -4,6 +4,7 @@
 #include "unsorted/tEntity.h"
 
 extern long g_00917e78;
+extern char g_00917e74;
 extern long g_0092df04;
 extern long g_0092df08;
 
@@ -12,6 +13,8 @@ void fn_0048f0d6();
 void fn_0048f689( fn_004a7639_Object *aObject );
 // HYPOTHESIS: an unclaimed function of the unit at 0x004ca9ff.
 void fn_004ca9ff( int param_1 );
+// HYPOTHESIS: an unclaimed function of the unit at 0x004a6cd1; takes the player's ship.
+long fn_004a6cd1( void *aShip );
 // HYPOTHESIS: an unclaimed function of the unit at 0x004d33a8 (a code and a value).
 void fn_004d33a8( long param_1, long param_2 );
 
@@ -465,6 +468,24 @@ long tShadowPlayer::vfunction5()
 	return ((tObject_0042496f *)entity)->field_0x86c;
 }
 
+// FUNCTION: STARFLEETOP 0x004a9386
+void tShadowPlayer::vfunction24()
+{
+	tEntity *ship = gObject_008e1060.fn_00424946();
+	if ( ship )
+	{
+		tShadowBase::vfunction24();
+		for ( int i = 0; i < 6; i++ )
+		{
+			if ( mfe0 != 0 )
+				break;
+			if ( me74[i] && me74[i]->vfunction109() )
+				mfe0 = 1;
+		}
+		fn_004a836b( gObject_008e1060.fn_lookup( ship->vfunction12() ) );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004a9695
 void tShadowTarget::vfunction8()
 {
@@ -479,6 +500,42 @@ void tShadowTarget::vfunction11( long param_1 )
 	tShadowBase::vfunction29( (long *)param_1, (long)m28 );
 }
 
+// FUNCTION: STARFLEETOP 0x004a9c41
+void tShadowTarget::vfunction30()
+{
+	long value;
+	if ( g_00917e74 == 1 )
+		value = 0;
+	else
+	{
+		value = fn_004a6cd1( m28 );
+		if ( ((tObject_0042496f *)m2c)->field_0xad4->vfunction85() )
+		{
+			if ( value < 0 )
+				value = 0;
+			else if ( value > 0xd )
+				value = 0xd;
+		}
+	}
+	long old = mfd4;
+	mfd8 = old;
+	if ( value == old )
+		mfe0 = 0;
+	else
+	{
+		mfd4 = value;
+		mfe0 = ( value > old ) ? 1 : -1;
+		mfdc = 0;
+	}
+	if ( mfd4 < 9 && m28 )
+	{
+		tValue<float> *stat = (tValue<float> *)((tObject_0042496f *)m28)->field_0xad4->vfunction35();
+		mf9c.vfunction3( stat->m18 );
+	}
+	else
+		mf9c.vfunction3( 0.0f );
+}
+
 // FUNCTION: STARFLEETOP 0x004a9d04
 long tShadowTarget::vfunction5()
 {
@@ -490,6 +547,34 @@ long tShadowTarget::vfunction5()
 			result = ship->field_0x86c;
 	}
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x004a9e05
+void tShadowTarget::vfunction28( long param_1, char param_2 )
+{
+	switch ( mfd4 )
+	{
+	case 0:
+	case 1:
+		tShadowBase::vfunction28( param_1, 0 );
+		break;
+	case 2:
+	case 3:
+	case 4:
+		if ( mfe0 < 0 )
+			m60[param_1].fn_004cf5ac( mfd4 );
+		tShadowBase::vfunction28( param_1, 1 );
+		break;
+	case 5:
+	case 6:
+	case 7:
+		if ( mfe0 < 0 )
+		{
+			m60[param_1].fn_004cf42a( 0 );
+			m60[param_1].fn_004cf5ac( mfd4 );
+		}
+		break;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004a9e80
