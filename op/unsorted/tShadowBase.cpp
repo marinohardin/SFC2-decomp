@@ -5,6 +5,11 @@
 
 tAngle ArcTangent( float x, float y );
 int fn_004a6f3d( void *aObject );
+// HYPOTHESIS: a table of the original's names: "Shield1" to "Shield6" come first.
+extern const char *g_0084fe30[18];
+// HYPOTHESIS: the 25 names "Weapon1"... and the name of each kind of weapon, tables of the original's.
+extern const char *g_0084fdcc[25];
+extern const char *g_00850040[];
 
 // FUNCTION: STARFLEETOP 0x004a703d
 tShadowBase::tShadowBase()
@@ -103,6 +108,122 @@ void tShadowBase::vfunction20( char param_1 )
 			{
 				if ( mc18[i] )
 					m60[i].fn_004cf55c( 0 );
+			}
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004a76ab
+void tShadowPlayer::vfunction9( long param_1 )
+{
+	if ( param_1 )
+	{
+		m38 = (fn_004bec6b_owner *)param_1;
+		tObject_0042496f *ship = (tObject_0042496f *)gObject_008e1060.fn_00424946();
+		if ( ship && ship->field_0xad4 )
+		{
+			me74[0] = ((fn_004a99eb_Object *)ship->field_0xad4)->vfunction101();
+			me74[1] = ((fn_004a99eb_Object *)ship->field_0xad4)->vfunction102();
+			me74[2] = ((fn_004a99eb_Object *)ship->field_0xad4)->vfunction103();
+			me74[3] = ((fn_004a99eb_Object *)ship->field_0xad4)->vfunction104();
+			me74[4] = ((fn_004a99eb_Object *)ship->field_0xad4)->vfunction105();
+			me74[5] = ((fn_004a99eb_Object *)ship->field_0xad4)->vfunction106();
+			for ( int i = 0; i < 6; i++ )
+			{
+				fn_004a9386_Object *system = me74[i];
+				fn_004a9d1b_Object *object = m38->fn_004bec6b( g_0084fe30[i] );
+				if ( object )
+				{
+					if ( (long)ship != m2c )
+					{
+						system = 0;
+						object->vfunction15( 1 );
+					}
+					object->vfunction49( mfd0 );
+					object->vfunction51( system );
+				}
+				object = m38->fn_004bec6b( g_0084fe30[i + 6] );
+				if ( object )
+				{
+					if ( (long)ship != m2c )
+						object->vfunction15( 1 );
+					object->vfunction49( mfd0 );
+					object->vfunction51( system );
+				}
+				object = m38->fn_004bec6b( g_0084fe30[i + 12] );
+				m44[i] = object;
+				if ( object )
+				{
+					if ( (long)ship != m2c )
+						object->vfunction15( 1 );
+					object->vfunction49( 1 );
+					object->vfunction51( system );
+				}
+			}
+			vfunction24();
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004a7856
+void tShadowPlayer::vfunction10( long param_1 )
+{
+	if ( param_1 )
+	{
+		m30 = (fn_004a84df_Object *)param_1;
+		tObject_0042496f *ship = (tObject_0042496f *)gObject_008e1060.fn_00424946();
+		if ( ship )
+		{
+			for ( int i = 0; i < 25; i++ )
+			{
+				fn_004a9d1b_Object *object = m30->fn_004bec6b( g_0084fdcc[i] );
+				if ( object )
+				{
+					fn_004a7639_Object *weapon = ((fn_004a99eb_Object *)ship->field_0xad4)->vfunction148( i + 0x31 );
+					if ( weapon )
+					{
+						long kind = weapon->vfunction13();
+						object->vfunction48( g_00850040[kind] );
+						m60[i].fn_004cf594( kind );
+						m60[i].fn_004cf42a( 0 );
+						m60[i].fn_004cf4e0( weapon->vfunction104() + 1 );
+						m60[i].fn_004cf494( weapon->m38 );
+						m60[i].fn_004cf442( 0, weapon->vfunction79() );
+						m60[i].fn_004cf442( 1, weapon->vfunction79() );
+						m60[i].fn_004cf442( 2, weapon->vfunction109() );
+						m60[i].fn_004cf442( 3, weapon->vfunction110() );
+						m60[i].fn_004cf442( 4, weapon->vfunction111() );
+						m60[i].fn_004cf544( -1 );
+						if ( mfd2 && ( kind < 0x1f || kind > 0x29 ) )
+							m60[i].fn_004cf55c( weapon->vfunction129() );
+						else
+							m60[i].fn_004cf55c( 0 );
+						tObject_0042496f *current = (tObject_0042496f *)gObject_008e1060.fn_00424946();
+						if ( current )
+						{
+							for ( int j = 0; j < 10; j++ )
+							{
+								void **weapons = current->field_0xa54[j];
+								if ( weapons && weapons[i] )
+									m60[i].fn_004cf574( j, 1 );
+								else
+									m60[i].fn_004cf574( j, 0 );
+							}
+							mc18[i] = weapon;
+							if ( (long)current != m2c )
+							{
+								weapon = 0;
+								object->vfunction15( 1 );
+							}
+							else if ( !mfd0 )
+								m60[i].fn_004cf5ac( 0 );
+							vfunction28( i, 0 );
+						}
+					}
+					else
+						object->vfunction48( 0 );
+					object->vfunction51( weapon );
+				}
 			}
 		}
 	}

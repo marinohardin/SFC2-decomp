@@ -783,9 +783,9 @@ public:
 	virtual void vfunction46();
 	virtual void vfunction47();
 	virtual void vfunction48( const char *param_1 );
-	virtual void vfunction49( long param_1 );
+	virtual void vfunction49( char param_1 );
 	virtual void vfunction50();
-	virtual void vfunction51( long param_1 );
+	virtual void vfunction51( void *param_1 );
 };
 
 // HYPOTHESIS: the group at tShadowBase's m38 (a panel of named objects, like the ones 0x004d3a02
@@ -863,6 +863,8 @@ public:
 	tShadowPlayer();
 	virtual ~tShadowPlayer();
 	virtual long vfunction5();
+	virtual void vfunction9( long param_1 );
+	virtual void vfunction10( long param_1 );
 	virtual void vfunction11( long param_1 );
 	virtual void vfunction12();
 	virtual void vfunction13();
