@@ -4,10 +4,18 @@
 #ifndef tValueBase_h
 #define tValueBase_h 1
 
+#include <set>
+
 class tNotifiee;
 
-// HYPOTHESIS: 0x18 bytes (the class recovery's estimate); only its destructor (0x006711c0) is
-// known.
+// 0x18 bytes: the vtable and the set of tNotifiee objects told about changes. The constructor's
+// out-of-line copy (0x004365cd) builds the set at +0x4 (the tree's _Init is 0x00436a66); the
+// destructor (0x006711c0) walks it and clears each member's +0x4, the tNotifier it follows.
+// Both constructors here are inline in the original: tBatterySystem's (0x004364b6) expands
+// tValueBase's and calls tNotifier's, tShadowTarget's (0x004a943b) expands both for two members
+// and only tValueBase's for a third. Declared inline here, VC6 makes other choices in some of
+// those units (tBatterySystem's would call tValueBase's), so they are declared out of line and a
+// unit that needs them inline defines them so (MATCH-ONLY).
 class tNotifier
 {
 public:
@@ -22,14 +30,17 @@ public:
 	void fn_00671410( tNotifiee *aNotifiee );
 	void fn_00671300( tNotifiee *aNotifiee );
 
-	char m_04[0x14];
+	std::set<tNotifiee *> m04;
 };
+
+typedef char tNotifier_size_is_0x18[ sizeof( tNotifier ) == 0x18 ? 1 : -1 ];
 
 // The destructor is inline: the exe's copy at 0x004a719c only stores the vtable (0x00799570)
 // and jumps to tNotifier's, and the derived classes' destructors repeat those two steps.
 class tValueBase : public tNotifier
 {
 public:
+	// body at 0x00436633
 	tValueBase();
 	virtual ~tValueBase() {}
 };
