@@ -8,7 +8,8 @@
 extern char g_00917e74;
 // HYPOTHESIS: a table of the original's names: "Shield1" to "Shield6" come first.
 extern const char *g_0084fe30[18];
-// HYPOTHESIS: the 25 names "Weapon1"... and the name of each kind of weapon, tables of the original's.
+// HYPOTHESIS: tables of the original's: the names of the kinds of entity (0x004a9803 compares
+// them with a class name), the 25 names "Weapon1"... and the name of each kind of weapon.
 extern const char *g_0083d300[20];
 extern const char *g_0084fdcc[25];
 extern const char *g_008501e8[];
