@@ -15063,9 +15063,9 @@
    "symbol": "?vfunction28@tShadowTarget@@UAEXJD@Z",
    "unit": "unsorted/tShadowTarget.cpp",
    "size": 123,
-   "score": 16.222,
-   "exact": false,
-   "recorded": "2026-11-29"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-30"
   },
   "0x004a9e80": {
    "name": "tShadowTarget::vfunction25",

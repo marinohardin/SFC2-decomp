@@ -6007,7 +6007,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004cf3de	function	tDropListData::scalar_deleting_destructor	tDropListData				rtti
 0x004cf3fa	function	fn_004cf3fa					none
 0x004cf412	function	fn_004cf412					none
-0x004cf42a	function	fn_004cf42a					none
+0x004cf42a	function	fn_004cf42a		?fn_004cf42a@tValueWeaponStat@@QAEXJ@Z	callers		none
 0x004cf442	function	fn_004cf442					none
 0x004cf494	function	fn_004cf494					none
 0x004cf4e0	function	fn_004cf4e0					none
@@ -6016,7 +6016,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004cf55c	function	fn_004cf55c		?fn_004cf55c@tValueWeaponStat@@QAEXJ@Z	callers		none
 0x004cf574	function	fn_004cf574		?fn_004cf574@tValueWeaponStat@@QAEXJJ@Z	callers		none
 0x004cf594	function	fn_004cf594					none
-0x004cf5ac	function	fn_004cf5ac					none
+0x004cf5ac	function	fn_004cf5ac		?fn_004cf5ac@tValueWeaponStat@@QAEXJ@Z	callers		none
 0x004cf5c4	function	fn_004cf5c4					none
 0x004cf610	function	fn_004cf610	tValueWeaponStat				vtable
 0x004cf672	function	fn_004cf672					none
