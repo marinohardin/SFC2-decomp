@@ -1,6 +1,38 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tShadowTrans.cpp
-// Functions: 0x004a0471 to 0x004a0471, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tShadowTrans.cpp: tShadowTrans (RTTI, vtable 0x007a0ee8); original file unknown.
+
+#include "unsorted/tShadowValues.h"
+
+// FUNCTION: STARFLEETOP 0x004a6c14
+void tShadowTrans::fn_004a6c14( long param_1 )
+{
+	if ( m08.m00 != param_1 )
+	{
+		m08.m00 = param_1;
+		if ( m18 )
+		{
+			m18->vfunction2( m08 );
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004a6c3e
+void tShadowTrans::vfunction1( long param_1 )
+{
+	switch ( param_1 )
+	{
+	case 1:
+	case 3:
+		tMinMaxFloat *value = dynamic_cast< tMinMaxFloat * >( field_0x4 );
+		if ( value )
+		{
+			m08.m0c = value->get_m20();
+			m08.m08 = value->get_m1c();
+			m08.m04 = *value;
+			if ( m18 )
+			{
+				m18->vfunction2( m08 );
+			}
+		}
+		break;
+	}
+}
