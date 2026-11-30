@@ -671,16 +671,16 @@ public:
 	void fn_004cf5c4( float param_1 );
 };
 
-// tShadowTarget (RTTI, vtable 0x007a114c, 0x1100 bytes, the size 0x004a700d allocates). Its
-// constructor (0x004a943b) and destructor (0x004a95f7) are not written: the original expands the
-// constructors of tNotifier and tValueBase inline for some members and calls them out of line
-// for others, which tValueBase.h's out-of-line declarations cannot reproduce. Overrides
+// tShadowTarget (RTTI, vtable 0x007a114c, 0x1100 bytes, the size 0x004a700d allocates). The
+// destructor is implicit: 0x004a95f7 stores no vtable before it destroys the members and calls
+// tShadowBase's (0x004a71c3); 0x004a95db is its scalar deleting destructor. Overrides
 // slots 0, 4, 5, 7 to 13, 19 to 28 of tShadowBase's and adds slot 29 (vfunction30). Slots 20,
 // 22, 24, 25 and 26 do their base's work only while mfd4 is 6 or less. The members after
 // tShadowBase's are named by offset.
 class tShadowTarget : public tShadowBase
 {
 public:
+	tShadowTarget();
 	virtual long vfunction5();
 	virtual void vfunction8();
 	virtual void vfunction11( long param_1 );
