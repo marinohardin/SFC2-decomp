@@ -1632,6 +1632,21 @@ address	size	symbol	source	modes	decorated
 0x004a3d72	126	tActualPlayer::vfunction23(void *)	unsorted/tActualPlayer.cpp	vc6 guest	?vfunction23@tActualPlayer@@UAEXPAX@Z
 0x004a3df0	126	tActualPlayer::vfunction24(void *)	unsorted/tActualPlayer.cpp	vc6 guest	?vfunction24@tActualPlayer@@UAEXPAX@Z
 0x004a3e6e	126	tActualPlayer::vfunction25(void *)	unsorted/tActualPlayer.cpp	vc6 guest	?vfunction25@tActualPlayer@@UAEXPAX@Z
+0x004a67b6	69	tShadowInt::vfunction1(long)	unsorted/tShadowInt.cpp	vc6 guest	?vfunction1@tShadowInt@@UAEXJ@Z
+0x004a67fb	100	tShadowFloat::vfunction1(long)	unsorted/tShadowFloat.cpp	vc6 guest	?vfunction1@tShadowFloat@@UAEXJ@Z
+0x004a685f	62	tShadowDragBar::vfunction1(long)	unsorted/tShadowDragBar.cpp	vc6 guest	?vfunction1@tShadowDragBar@@UAEXJ@Z
+0x004a689d	69	tShadowFloatV::vfunction1(long)	unsorted/tShadowFloatV.cpp	vc6 guest	?vfunction1@tShadowFloatV@@UAEXJ@Z
+0x004a6907	66	tShadowTStr::vfunction1(long)	unsorted/tShadowTStr.cpp	vc6 guest	?vfunction1@tShadowTStr@@UAEXJ@Z
+0x004a6949	131	tShadowIntStr::vfunction1(long)	unsorted/tShadowIntStr.cpp	vc6 guest	?vfunction1@tShadowIntStr@@UAEXJ@Z
+0x004a69cc	202	tShadowFloatStr::vfunction1(long)	unsorted/tShadowFloatStr.cpp	vc6 guest	?vfunction1@tShadowFloatStr@@UAEXJ@Z
+0x004a6a96	255	tShadowGaugeStr::vfunction1(long)	unsorted/tShadowGaugeStr.cpp	vc6 guest	?vfunction1@tShadowGaugeStr@@UAEXJ@Z
+0x004a6b95	127	tShadowMinMaxRadio::vfunction1(long)	unsorted/tShadowMinMaxRadio.cpp	vc6 guest	?vfunction1@tShadowMinMaxRadio@@UAEXJ@Z
+0x004a6c14	42	tShadowTrans::fn_004a6c14(long)	unsorted/tShadowTrans.cpp	vc6 guest	?fn_004a6c14@tShadowTrans@@QAEXJ@Z
+0x004a6c3e	91	tShadowTrans::vfunction1(long)	unsorted/tShadowTrans.cpp	vc6 guest	?vfunction1@tShadowTrans@@UAEXJ@Z
+0x004a703d	276	tShadowBase::tShadowBase()	unsorted/tShadowBase.cpp	vc6	??0tShadowBase@@QAE@XZ
+0x004a7198	4	tShadowBase::vfunction4()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction4@tShadowBase@@UAEJXZ
+0x004a72a0	399	tShadowBase::fn_004a72a0()	unsorted/tShadowBase.cpp	partial	?fn_004a72a0@tShadowBase@@QAEXXZ
+0x004a742f	11	tShadowBase::fn_00401038(long)	unsorted/tShadowBase.cpp	vc6 guest	?fn_00401038@tShadowBase@@UAEXJ@Z
 0x004aaff9	28	tState_Tactical::`scalar deleting destructor'	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	vc6	??_GtState_Tactical@tState_Namespace_Tactical@@UAEPAXI@Z
 0x004ab015	220	tState_Tactical::~tState_Tactical()	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	vc6	??1tState_Tactical@tState_Namespace_Tactical@@UAE@XZ
 0x004ab4c3	48	fn_004ab4c3(int *,int,int *)	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	vc6	?fn_004ab4c3@@YIXPAHH0@Z

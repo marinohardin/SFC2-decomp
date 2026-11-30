@@ -14680,6 +14680,141 @@
    "exact": true,
    "recorded": "2026-11-27"
   },
+  "0x004a67b6": {
+   "name": "tShadowInt::vfunction1",
+   "symbol": "?vfunction1@tShadowInt@@UAEXJ@Z",
+   "unit": "unsorted/tShadowInt.cpp",
+   "size": 69,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a67fb": {
+   "name": "tShadowFloat::vfunction1",
+   "symbol": "?vfunction1@tShadowFloat@@UAEXJ@Z",
+   "unit": "unsorted/tShadowFloat.cpp",
+   "size": 100,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a685f": {
+   "name": "tShadowDragBar::vfunction1",
+   "symbol": "?vfunction1@tShadowDragBar@@UAEXJ@Z",
+   "unit": "unsorted/tShadowDragBar.cpp",
+   "size": 62,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a689d": {
+   "name": "tShadowFloatV::vfunction1",
+   "symbol": "?vfunction1@tShadowFloatV@@UAEXJ@Z",
+   "unit": "unsorted/tShadowFloatV.cpp",
+   "size": 69,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a6907": {
+   "name": "tShadowTStr::vfunction1",
+   "symbol": "?vfunction1@tShadowTStr@@UAEXJ@Z",
+   "unit": "unsorted/tShadowTStr.cpp",
+   "size": 66,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a6949": {
+   "name": "tShadowIntStr::vfunction1",
+   "symbol": "?vfunction1@tShadowIntStr@@UAEXJ@Z",
+   "unit": "unsorted/tShadowIntStr.cpp",
+   "size": 131,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a69cc": {
+   "name": "tShadowFloatStr::vfunction1",
+   "symbol": "?vfunction1@tShadowFloatStr@@UAEXJ@Z",
+   "unit": "unsorted/tShadowFloatStr.cpp",
+   "size": 202,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a6a96": {
+   "name": "tShadowGaugeStr::vfunction1",
+   "symbol": "?vfunction1@tShadowGaugeStr@@UAEXJ@Z",
+   "unit": "unsorted/tShadowGaugeStr.cpp",
+   "size": 255,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a6b95": {
+   "name": "tShadowMinMaxRadio::vfunction1",
+   "symbol": "?vfunction1@tShadowMinMaxRadio@@UAEXJ@Z",
+   "unit": "unsorted/tShadowMinMaxRadio.cpp",
+   "size": 127,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a6c14": {
+   "name": "FUN_004a6c14",
+   "symbol": "?fn_004a6c14@tShadowTrans@@QAEXJ@Z",
+   "unit": "unsorted/tShadowTrans.cpp",
+   "size": 42,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a6c3e": {
+   "name": "tShadowTrans::vfunction1",
+   "symbol": "?vfunction1@tShadowTrans@@UAEXJ@Z",
+   "unit": "unsorted/tShadowTrans.cpp",
+   "size": 91,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a703d": {
+   "name": "tShadowBase::tShadowBase",
+   "symbol": "??0tShadowBase@@QAE@XZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 276,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a7198": {
+   "name": "tShadowBase::vfunction4",
+   "symbol": "?vfunction4@tShadowBase@@UAEJXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 4,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a72a0": {
+   "name": "FUN_004a72a0",
+   "symbol": "?fn_004a72a0@tShadowBase@@QAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 399,
+   "score": 95.642,
+   "exact": false,
+   "recorded": "2026-11-29"
+  },
+  "0x004a742f": {
+   "name": "tShadowBase::vfunction3",
+   "symbol": "?fn_00401038@tShadowBase@@UAEXJ@Z",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 11,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
   "0x004aaff9": {
    "name": "tState_Namespace_Tactical::tState_Tactical::scalar_deleting_destructor",
    "symbol": "??_GtState_Tactical@tState_Namespace_Tactical@@UAEPAXI@Z",
