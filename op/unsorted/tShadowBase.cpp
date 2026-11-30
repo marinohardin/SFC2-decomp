@@ -3,6 +3,8 @@
 #include "unsorted/tShadowBase.h"
 #include "unsorted/tEntity.h"
 
+tAngle ArcTangent( float x, float y );
+
 // FUNCTION: STARFLEETOP 0x004a703d
 tShadowBase::tShadowBase()
 {
@@ -242,6 +244,36 @@ void tShadowBase::vfunction26()
 			state = 1;
 		mefc[2].fn_004cf315( state );
 		mefc[2].fn_004cf32d( ratio );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004a836b
+void tShadowBase::fn_004a836b( tEntity *aEntity )
+{
+	if ( m28 )
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)m28;
+		tPoint3 position = ship->field_0x34;
+		short facing = ship->field_0x90;
+		tPoint3 target( 0.0f, 0.0f, 0.0f );
+		fn_004a9d1b_Object *sector = 0;
+		if ( aEntity )
+		{
+			target = aEntity->fCurrPos;
+			tPoint3 direction;
+			direction = target - position;
+			direction.mNormalize();
+			tAngle bearing = ( facing - ( ArcTangent( direction.x, direction.y ) & 0x1fff ) ) & 0x1fff;
+			sector = m44[ ( ( 30 - (int)( bearing * -0.0439453125 ) ) / 60 ) % 6 ];
+		}
+		if ( sector != m40 )
+		{
+			if ( m40 )
+				m40->vfunction49( 1 );
+			if ( sector )
+				sector->vfunction49( 0 );
+			m40 = sector;
+		}
 	}
 }
 

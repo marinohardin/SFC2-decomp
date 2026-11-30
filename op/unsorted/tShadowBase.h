@@ -11,6 +11,8 @@
 #include "unsorted/tShadowValues.h"
 
 class tEntity;
+class fn_004a9d1b_Object;
+class fn_004a7639_Object;
 
 // HYPOTHESIS: the value a tValueWeaponStat holds, 0x60 bytes. Its constructor (0x004cf379) is
 // out of line; the fields are named by offset, from what it stores.
@@ -75,6 +77,10 @@ public:
 	// tValueCaptureStat's (0x004cf5ac stores the second value).
 	void fn_004cf42a( long param_1 );
 	void fn_004cf5ac( long param_1 );
+	// HYPOTHESIS: two more setters 0x004a9b0d calls: the first takes the weapon's kind, the
+	// second a count (a slot's result plus one).
+	void fn_004cf594( long param_1 );
+	void fn_004cf4e0( long param_1 );
 };
 
 // RTTI: tValueIntStat : tValue<tInternalStat> (vtable 0x007a109c, 0x28 bytes); slot 1 is its
@@ -126,6 +132,10 @@ public:
 class fn_004a84df_Object
 {
 public:
+	// HYPOTHESIS: the same lookup by name as fn_004bec6b_owner's (0x004bec6b); 0x004a9b0d calls it
+	// on m30.
+	fn_004a9d1b_Object *fn_004bec6b( const char *aName );
+
 	virtual void vfunction1();
 	virtual void vfunction2();
 	virtual void vfunction3();
@@ -279,7 +289,7 @@ public:
 	virtual void vfunction101();
 	virtual void vfunction102();
 	virtual void vfunction103();
-	virtual void vfunction104();
+	virtual int vfunction104();
 	virtual void vfunction105();
 	virtual void vfunction106();
 	virtual void vfunction107();
@@ -548,6 +558,228 @@ public:
 	virtual bool vfunction109();
 };
 
+// HYPOTHESIS: the object at +0xad4 of a ship, as 0x004a99eb sees it: slots 101 to 106 (offsets
+// 0x190 to 0x1a4) each return one of the six objects tShadowBase keeps in me74, and slot 148 (offset 0x24c)
+// returns the weapon for a slot number (0x31 plus the index).
+class fn_004a99eb_Object
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual void vfunction9();
+	virtual void vfunction10();
+	virtual void vfunction11();
+	virtual void vfunction12();
+	virtual void vfunction13();
+	virtual void vfunction14();
+	virtual void vfunction15();
+	virtual void vfunction16();
+	virtual void vfunction17();
+	virtual void vfunction18();
+	virtual void vfunction19();
+	virtual void vfunction20();
+	virtual void vfunction21();
+	virtual void vfunction22();
+	virtual void vfunction23();
+	virtual void vfunction24();
+	virtual void vfunction25();
+	virtual void vfunction26();
+	virtual void vfunction27();
+	virtual void vfunction28();
+	virtual void vfunction29();
+	virtual void vfunction30();
+	virtual void vfunction31();
+	virtual void vfunction32();
+	virtual void vfunction33();
+	virtual void vfunction34();
+	virtual void vfunction35();
+	virtual void vfunction36();
+	virtual void vfunction37();
+	virtual void vfunction38();
+	virtual void vfunction39();
+	virtual void vfunction40();
+	virtual void vfunction41();
+	virtual void vfunction42();
+	virtual void vfunction43();
+	virtual void vfunction44();
+	virtual void vfunction45();
+	virtual void vfunction46();
+	virtual void vfunction47();
+	virtual void vfunction48();
+	virtual void vfunction49();
+	virtual void vfunction50();
+	virtual void vfunction51();
+	virtual void vfunction52();
+	virtual void vfunction53();
+	virtual void vfunction54();
+	virtual void vfunction55();
+	virtual void vfunction56();
+	virtual void vfunction57();
+	virtual void vfunction58();
+	virtual void vfunction59();
+	virtual void vfunction60();
+	virtual void vfunction61();
+	virtual void vfunction62();
+	virtual void vfunction63();
+	virtual void vfunction64();
+	virtual void vfunction65();
+	virtual void vfunction66();
+	virtual void vfunction67();
+	virtual void vfunction68();
+	virtual void vfunction69();
+	virtual void vfunction70();
+	virtual void vfunction71();
+	virtual void vfunction72();
+	virtual void vfunction73();
+	virtual void vfunction74();
+	virtual void vfunction75();
+	virtual void vfunction76();
+	virtual void vfunction77();
+	virtual void vfunction78();
+	virtual void vfunction79();
+	virtual void vfunction80();
+	virtual void vfunction81();
+	virtual void vfunction82();
+	virtual void vfunction83();
+	virtual void vfunction84();
+	virtual void vfunction85();
+	virtual void vfunction86();
+	virtual void vfunction87();
+	virtual void vfunction88();
+	virtual void vfunction89();
+	virtual void vfunction90();
+	virtual void vfunction91();
+	virtual void vfunction92();
+	virtual void vfunction93();
+	virtual void vfunction94();
+	virtual void vfunction95();
+	virtual void vfunction96();
+	virtual void vfunction97();
+	virtual void vfunction98();
+	virtual void vfunction99();
+	virtual void vfunction100();
+	virtual fn_004a9386_Object *vfunction101();
+	virtual fn_004a9386_Object *vfunction102();
+	virtual fn_004a9386_Object *vfunction103();
+	virtual fn_004a9386_Object *vfunction104();
+	virtual fn_004a9386_Object *vfunction105();
+	virtual fn_004a9386_Object *vfunction106();
+	virtual void vfunction107();
+	virtual void vfunction108();
+	virtual void vfunction109();
+	virtual void vfunction110();
+	virtual void vfunction111();
+	virtual void vfunction112();
+	virtual void vfunction113();
+	virtual void vfunction114();
+	virtual void vfunction115();
+	virtual void vfunction116();
+	virtual void vfunction117();
+	virtual void vfunction118();
+	virtual void vfunction119();
+	virtual void vfunction120();
+	virtual void vfunction121();
+	virtual void vfunction122();
+	virtual void vfunction123();
+	virtual void vfunction124();
+	virtual void vfunction125();
+	virtual void vfunction126();
+	virtual void vfunction127();
+	virtual void vfunction128();
+	virtual void vfunction129();
+	virtual void vfunction130();
+	virtual void vfunction131();
+	virtual void vfunction132();
+	virtual void vfunction133();
+	virtual void vfunction134();
+	virtual void vfunction135();
+	virtual void vfunction136();
+	virtual void vfunction137();
+	virtual void vfunction138();
+	virtual void vfunction139();
+	virtual void vfunction140();
+	virtual void vfunction141();
+	virtual void vfunction142();
+	virtual void vfunction143();
+	virtual void vfunction144();
+	virtual void vfunction145();
+	virtual void vfunction146();
+	virtual void vfunction147();
+	virtual fn_004a7639_Object *vfunction148( long param_1 );
+};
+
+// HYPOTHESIS: what 0x004a9d1b finds by name in the group at tShadowBase's m38; its class is not
+// known. Only slots 14, 47 (a name), 48 and 50 are used.
+class fn_004a9d1b_Object
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual void vfunction9();
+	virtual void vfunction10();
+	virtual void vfunction11();
+	virtual void vfunction12();
+	virtual void vfunction13();
+	virtual void vfunction14();
+	virtual void vfunction15( long param_1 );
+	virtual void vfunction16();
+	virtual void vfunction17();
+	virtual void vfunction18();
+	virtual void vfunction19();
+	virtual void vfunction20();
+	virtual void vfunction21();
+	virtual void vfunction22();
+	virtual void vfunction23();
+	virtual void vfunction24();
+	virtual void vfunction25();
+	virtual void vfunction26();
+	virtual void vfunction27();
+	virtual void vfunction28();
+	virtual void vfunction29();
+	virtual void vfunction30();
+	virtual void vfunction31();
+	virtual void vfunction32();
+	virtual void vfunction33();
+	virtual void vfunction34();
+	virtual void vfunction35();
+	virtual void vfunction36();
+	virtual void vfunction37();
+	virtual void vfunction38();
+	virtual void vfunction39();
+	virtual void vfunction40();
+	virtual void vfunction41();
+	virtual void vfunction42();
+	virtual void vfunction43();
+	virtual void vfunction44();
+	virtual void vfunction45();
+	virtual void vfunction46();
+	virtual void vfunction47();
+	virtual void vfunction48( const char *param_1 );
+	virtual void vfunction49( long param_1 );
+	virtual void vfunction50();
+	virtual void vfunction51( long param_1 );
+};
+
+// HYPOTHESIS: the group at tShadowBase's m38 (a panel of named objects, like the ones 0x004d3a02
+// looks up in); 0x004bec6b finds an object in it by name.
+class fn_004bec6b_owner
+{
+public:
+	fn_004a9d1b_Object *fn_004bec6b( const char *aName );
+};
+
 // tShadowBase, 0xfd4 bytes (tShadowPlayer's members start at +0xfd4). It overrides slots 0, 2,
 // 3, 5, 6, 7, 11 and 19, leaves 4, 8, 9, 10 and 12 pure, and adds slots 20 to 28. Every member
 // is named by its offset; the names the object gives some of them (0x004a743a registers the
@@ -582,10 +814,10 @@ public:
 	long m2c;
 	fn_004a84df_Object *m30;
 	long m34;
-	long m38;
+	fn_004bec6b_owner *m38;
 	long m3c;
-	long m40;
-	long m44[6];
+	fn_004a9d1b_Object *m40;
+	fn_004a9d1b_Object *m44[6];
 	long m5c;
 	tValueWeaponStat m60[25];
 	fn_004a7639_Object *mc18[25];
@@ -682,7 +914,10 @@ class tShadowTarget : public tShadowBase
 public:
 	tShadowTarget();
 	virtual long vfunction5();
+	virtual void vfunction6( long param_1 );
 	virtual void vfunction8();
+	virtual void vfunction9( long param_1 );
+	virtual void vfunction10( long param_1 );
 	virtual void vfunction11( long param_1 );
 	virtual void vfunction13() {}
 	virtual void vfunction21();
@@ -698,7 +933,10 @@ public:
 	long mfd8;
 	long mfdc;
 	long mfe0;
-	long mfe4;
+	char mfe4;
+	char mfe5;
+	char mfe6;
+	char mfe7;
 	tValue<long> mfe8;
 	tValueCaptureStat m1004;
 	tValue<long> m1028;
