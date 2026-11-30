@@ -442,8 +442,9 @@ public:
 	fn_004a808c_Object *m84;
 };
 
-// HYPOTHESIS: what the six entries of tShadowBase's me74 point at; its class is not known. Only
-// slot 108, a test, is used (0x004a9386).
+// HYPOTHESIS: what the six entries of tShadowBase's me74 point at; its class is not known. Slot 108,
+// a test, is used by 0x004a9386; 0x004a7d59 also takes a ratio of slots 55 and 57 (as 0x004a808c
+// does), a float from slot 99 and an integer from slot 105.
 class fn_004a9386_Object
 {
 public:
@@ -502,9 +503,9 @@ public:
 	virtual void vfunction53();
 	virtual void vfunction54();
 	virtual void vfunction55();
-	virtual void vfunction56();
+	virtual int vfunction56();
 	virtual void vfunction57();
-	virtual void vfunction58();
+	virtual int vfunction58();
 	virtual void vfunction59();
 	virtual void vfunction60();
 	virtual void vfunction61();
@@ -546,13 +547,13 @@ public:
 	virtual void vfunction97();
 	virtual void vfunction98();
 	virtual void vfunction99();
-	virtual void vfunction100();
+	virtual float vfunction100();
 	virtual void vfunction101();
 	virtual void vfunction102();
 	virtual void vfunction103();
 	virtual void vfunction104();
 	virtual void vfunction105();
-	virtual void vfunction106();
+	virtual int vfunction106();
 	virtual void vfunction107();
 	virtual void vfunction108();
 	virtual bool vfunction109();

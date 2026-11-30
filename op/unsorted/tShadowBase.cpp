@@ -168,6 +168,49 @@ void tShadowBase::vfunction22()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004a7d59
+void tShadowBase::vfunction24()
+{
+	tEntity *entity = gObject_008e1060.fn_00424946();
+	if ( entity )
+	{
+		for ( int i = 0; i < 6; i++ )
+		{
+			long state = 4;
+			if ( me74[i] )
+			{
+				float ratio = (float)me74[i]->vfunction56() / (float)me74[i]->vfunction58();
+				if ( ratio >= 0.01 && me74[i]->vfunction109() )
+				{
+					if ( ratio >= 0.9 )
+						state = 0;
+					else if ( ratio >= 0.45 )
+						state = 1;
+					else
+						state = 2;
+					if ( me74[i]->vfunction100() < 0.01 )
+						state = 4;
+				}
+				else
+					state = 4;
+				float margin = me74[i]->vfunction106();
+				if ( margin == 0.0f )
+				{
+					md24[i] = 4;
+					mdcc[i] = ( state != 4 );
+				}
+				else
+				{
+					md24[i] = (long)( 3.0f - margin );
+					mdcc[i] = 2;
+				}
+			}
+			mc7c[i] = state;
+		}
+		fn_004a836b( gObject_008e1060.fn_lookup( entity->vfunction12() ) );
+	}
+}
+
 // MATCH-ONLY: vfunction23, vfunction25, vfunction26 and vfunction27 are near-duplicate bodies, each comparing ratio > 0.2 as a double: that form is what the original's bytes need; do not merge or simplify them.
 // FUNCTION: STARFLEETOP 0x004a808c
 void tShadowBase::vfunction25()
