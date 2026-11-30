@@ -1917,7 +1917,7 @@ address	size	symbol	source	modes	decorated
 0x004cf989	7	tSFCPlayer::vfunction104()	unsorted/tSFCPlayer.cpp	vc6 guest	?vfunction104@tSFCPlayer@@UAEHXZ
 0x004cf990	7	tSFCPlayer::vfunction106()	unsorted/tSFCPlayer.cpp	vc6 guest	?vfunction106@tSFCPlayer@@UAEHXZ
 0x004cf997	28	tSFCPlayer::`scalar deleting destructor'	unsorted/tSFCPlayer.cpp	vc6	??_GtSFCPlayer@@UAEPAXI@Z
-0x004cf9b3	19	fn_004cf9b3()	unsorted/tSFCPlayer.cpp	vc6 guest	?fn_004cf9b3@@YAXXZ
+0x004cf9b3	19	??_F?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@QAEXXZ	unsorted/tSFCPlayer.cpp	vc6	??_F?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@QAEXXZ
 0x004cf9cb	358	tSFCPlayer::~tSFCPlayer()	unsorted/tSFCPlayer.cpp	vc6	??1tSFCPlayer@@UAE@XZ
 0x004cfb31	1330	tSFCPlayer::vfunction2(tSFCStream &,unsigned mode)	unsorted/tSFCPlayer.cpp	vc6 guest	?vfunction2@tSFCPlayer@@UAEXAAVtSFCStream@@I@Z
 0x004d0063	421	tSFCPlayer::vfunction108()	unsorted/tSFCPlayer.cpp	vc6 guest	?vfunction108@tSFCPlayer@@UAEXXZ

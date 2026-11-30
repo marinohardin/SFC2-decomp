@@ -6048,7 +6048,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004cf989	function	fn_004cf989	tSFCPlayer	?vfunction104@tSFCPlayer@@UAEHXZ	claim		none
 0x004cf990	function	fn_004cf990	tSFCPlayer	?vfunction106@tSFCPlayer@@UAEHXZ	claim		none
 0x004cf997	function	tSFCPlayer::scalar_deleting_destructor	tSFCPlayer	??_GtSFCPlayer@@UAEPAXI@Z	claim		rtti
-0x004cf9b3	function	fn_004cf9b3		?fn_004cf9b3@@YAXXZ	claim		none
+0x004cf9b3	function	fn_004cf9b3		??_F?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@QAEXXZ	claim		none
 0x004cf9cb	function	tSFCPlayer::~tSFCPlayer	tSFCPlayer	??1tSFCPlayer@@UAE@XZ	claim		claim
 0x004cfb31	function	fn_004cfb31	tSFCPlayer	?vfunction2@tSFCPlayer@@UAEXAAVtSFCStream@@I@Z	claim		none
 0x004d0063	function	fn_004d0063	tSFCPlayer	?vfunction108@tSFCPlayer@@UAEXXZ	claim		none
