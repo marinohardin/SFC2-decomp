@@ -1,0 +1,167 @@
+//	tShadowBase.h: tShadowShip (RTTI, vtable 0x007a1048) and tShadowBase (RTTI, vtable
+//	0x007a0fd0), the connector side of the shadow classes; tShadowPlayer (0x007a10c4) and
+//	tShadowTarget (0x007a114c) derive from tShadowBase.
+// Evidence:  class (RTTI: tShadowBase is a tShadowShip, a tConnector; original file unknown)
+
+#ifndef tShadowBase_h
+#define tShadowBase_h 1
+
+#include "unsorted/tConnector.h"
+#include "unsorted/tValueBase.h"
+
+// HYPOTHESIS: the value a tValueWeaponStat holds, 0x60 bytes. Its constructor (0x004cf379) is
+// out of line; the fields are named by offset, from what it stores.
+class tWeaponStat
+{
+public:
+	tWeaponStat();
+
+	long m00;
+	long m04;
+	char m08;
+	char m09;
+	long m0c;
+	float m10[5];
+	float m24;
+	long m28;
+	float m2c;
+	long m30;
+	long m34;
+	long m38[10];
+};
+
+// HYPOTHESIS: the value a tValueIntStat holds, 0x10 bytes; its constructor is inline
+// (0x004a7151 stores these four values after tValueBase's constructor).
+class tInternalStat
+{
+public:
+	tInternalStat() : m00( -1 ), m04( 0xd ), m08( 0 ), m0c( 1.0f ) {}
+
+	long m00;
+	long m04;
+	long m08;
+	float m0c;
+};
+
+// RTTI names tValue<tWeaponStat>. Its slot 1 is the set step of tValue<T> (tValueBase.h), but
+// this instantiation takes its T by value: 0x004a72a0 copies a whole tWeaponStat onto the stack
+// for it. tValueBase.h types that slot as taking a long for every T (an exact caller,
+// 0x0043e642, passes an int to it on a tMinMaxFloat), so this one is spelled out.
+template <>
+class tValue<tWeaponStat> : public tValueBase
+{
+public:
+	virtual void vfunction2( tWeaponStat param_1 );
+
+	tWeaponStat m18;
+};
+
+// RTTI: tValueWeaponStat : tValue<tWeaponStat> (vtable 0x007a55b0, 0x78 bytes); slot 1 is its
+// own (0x004cf610). The constructor is implicit; 0x004cf3c4 is its out-of-line copy, made for the
+// array in tShadowBase.
+class tValueWeaponStat : public tValue<tWeaponStat>
+{
+public:
+	virtual void vfunction2( tWeaponStat param_1 );
+};
+
+// RTTI: tValueIntStat : tValue<tInternalStat> (vtable 0x007a109c, 0x28 bytes); slot 1 is its
+// own (0x004a46f8). The constructor is implicit; 0x004a7151 is its out-of-line copy, made for
+// the array in tShadowBase.
+class tValueIntStat : public tValue<tInternalStat>
+{
+public:
+	virtual void vfunction2( long param_1 );
+	// HYPOTHESIS: three setters, each taking one integer; 0x004a72a0 resets with (-1), (0), (-1).
+	void fn_004cf315( long param_1 );
+	void fn_004cf594( long param_1 );
+	void fn_004cf5ac( long param_1 );
+};
+
+// tShadowShip adds slots 3 to 19 to tConnector's three; ten are pure (_purecall, 0x00737f86) and
+// the rest are the shared empty bodies (0x004bd431 `ret`, 0x00401038 `ret 4`, 0x005d6ef4
+// `ret 8`). vfunctionN is slot N-1. HYPOTHESIS: the argument and return types are placeholders
+// from the overrides in tShadowBase, tShadowPlayer and tShadowTarget (their `ret N`); an override
+// must repeat the signature exactly.
+class tShadowShip : public tConnector
+{
+public:
+	tShadowShip() {}
+	virtual long vfunction4() = 0;
+	virtual long vfunction5() = 0;
+	virtual void vfunction6( long param_1 ) = 0;
+	virtual long vfunction7() = 0;
+	virtual void vfunction8() = 0;
+	virtual void vfunction9( long param_1 ) = 0;
+	virtual void vfunction10( long param_1 ) = 0;
+	virtual void vfunction11( long param_1 ) = 0;
+	virtual void vfunction12() = 0;
+	virtual void vfunction13() = 0;
+	virtual void vfunction14() {}
+	virtual void vfunction15( long param_1 ) {}
+	virtual void vfunction16( long param_1 ) {}
+	virtual void vfunction17( long param_1, long param_2 ) {}
+	virtual void vfunction18( long param_1, long param_2 ) {}
+	virtual void vfunction19() {}
+	virtual void vfunction20( char param_1 ) {}
+};
+
+// tShadowBase, 0xfd4 bytes (tShadowPlayer's members start at +0xfd4). It overrides slots 0, 2,
+// 3, 5, 6, 7, 11 and 19, leaves 4, 8, 9, 10 and 12 pure, and adds slots 20 to 28. Every member
+// is named by its offset; the names the object gives some of them (0x004a743a registers the
+// values under "PhaserPower", "Weapon1"..., "Shield1"..., "Reinf1"..., "ShieldPowerR"...,
+// "Engine1"..., "Cloak", "Sensors"...) are strings, not identifiers.
+class tShadowBase : public tShadowShip
+{
+public:
+	tShadowBase();
+	virtual void fn_00401038( long param_1 );
+	virtual long vfunction4();
+	virtual void vfunction6( long param_1 );
+	virtual long vfunction7() { return (long)m28; }
+	virtual void vfunction8();
+	virtual void vfunction12();
+	virtual void vfunction20( char param_1 );
+	virtual void vfunction21() {}
+	virtual void vfunction22();
+	virtual void vfunction23();
+	virtual void vfunction24();
+	virtual void vfunction25();
+	virtual void vfunction26();
+	virtual void vfunction27();
+	virtual void vfunction28( long param_1, char param_2 );
+	virtual void vfunction29( long *param_1, long param_2 );
+
+	// HYPOTHESIS: the reset step, called by the constructor and by other members.
+	void fn_004a72a0();
+
+	long m2c;
+	long m30;
+	long m34;
+	long m38;
+	long m3c;
+	long m40;
+	long m44[6];
+	long m5c;
+	tValueWeaponStat m60[25];
+	void *mc18[25];
+	tValue<long> mc7c[6];
+	tValue<long> md24[6];
+	tValue<long> mdcc[6];
+	long me74[6];
+	tValue<long> me8c[3];
+	tValue<long> mee0;
+	tValueIntStat mefc[4];
+	tMinMaxFloat mf9c;
+	long mfc0;
+	long mfc4;
+	long mfc8;
+	long mfcc;
+	char mfd0;
+	char mfd1;
+	char mfd2;
+};
+
+typedef char tShadowBase_size_is_0xfd4[ sizeof( tShadowBase ) == 0xfd4 ? 1 : -1 ];
+
+#endif	// tShadowBase_h
