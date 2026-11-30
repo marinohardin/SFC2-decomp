@@ -1648,31 +1648,44 @@ address	size	symbol	source	modes	decorated
 0x004a7198	4	tShadowBase::vfunction4()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction4@tShadowBase@@UAEJXZ
 0x004a72a0	399	tShadowBase::fn_004a72a0()	unsorted/tShadowBase.cpp	partial	?fn_004a72a0@tShadowBase@@QAEXXZ
 0x004a742f	11	tShadowBase::fn_00401038(long)	unsorted/tShadowBase.cpp	vc6 guest	?fn_00401038@tShadowBase@@UAEXJ@Z
+0x004a743a	511	tShadowBase::vfunction8()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction8@tShadowBase@@UAEXXZ
 0x004a7639	114	tShadowBase::vfunction20(char)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction20@tShadowBase@@UAEXD@Z
+0x004a76ab	427	tShadowPlayer::vfunction9(long)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction9@tShadowPlayer@@UAEXJ@Z
+0x004a7856	563	tShadowPlayer::vfunction10(long)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction10@tShadowPlayer@@UAEXJ@Z
 0x004a7a89	29	tShadowPlayer::vfunction11(long)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction11@tShadowPlayer@@UAEXJ@Z
+0x004a7aa6	381	tShadowBase::vfunction29(long *,long)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction29@tShadowBase@@UAEXPAJJ@Z
 0x004a7c23	56	tShadowBase::vfunction6(long)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction6@tShadowBase@@UAEXJ@Z
 0x004a7c5b	131	tShadowBase::vfunction12()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction12@tShadowBase@@UAEXXZ
 0x004a7cde	123	tShadowBase::vfunction22()	unsorted/tShadowBase.cpp	partial	?vfunction22@tShadowBase@@UAEXXZ
+0x004a7d59	397	tShadowBase::vfunction24()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction24@tShadowBase@@UAEXXZ
+0x004a7ee6	422	tShadowBase::vfunction28(long,char)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction28@tShadowBase@@UAEXJD@Z
 0x004a808c	159	tShadowBase::vfunction25()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction25@tShadowBase@@UAEXXZ
 0x004a812b	258	tShadowBase::vfunction23()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction23@tShadowBase@@UAEXXZ
 0x004a822d	159	tShadowBase::vfunction27()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction27@tShadowBase@@UAEXXZ
 0x004a82cc	159	tShadowBase::vfunction26()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction26@tShadowBase@@UAEXXZ
+0x004a836b	256	tShadowBase::fn_004a836b(tEntity *)	unsorted/tShadowBase.cpp	partial	?fn_004a836b@tShadowBase@@QAEXPAVtEntity@@@Z
 0x004a846b	77	tShadowPlayer::tShadowPlayer()	unsorted/tShadowBase.cpp	vc6	??0tShadowPlayer@@QAE@XZ
 0x004a84b8	28	tShadowPlayer::`scalar deleting destructor'	unsorted/tShadowBase.cpp	vc6	??_GtShadowPlayer@@UAEPAXI@Z
 0x004a84d4	11	tShadowPlayer::~tShadowPlayer()	unsorted/tShadowBase.cpp	vc6	??1tShadowPlayer@@UAE@XZ
 0x004a84df	16	tShadowPlayer::vfunction13()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction13@tShadowPlayer@@UAEXXZ
 0x004a84ef	45	tShadowPlayer::vfunction14()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction14@tShadowPlayer@@UAEXXZ
+0x004a851c	816	tShadowPlayer::fn_004a851c()	unsorted/tShadowBase.cpp	vc6 guest	?fn_004a851c@tShadowPlayer@@QAEXXZ
 0x004a884c	158	tShadowPlayer::vfunction28(long,char)	unsorted/tShadowBase.cpp	partial	?vfunction28@tShadowPlayer@@UAEXJD@Z
 0x004a88ea	168	tShadowPlayer::vfunction15(long)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction15@tShadowPlayer@@UAEXJ@Z
 0x004a8992	194	tShadowPlayer::vfunction16(long)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction16@tShadowPlayer@@UAEXJ@Z
 0x004a8a54	109	tShadowPlayer::vfunction17(long,long)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction17@tShadowPlayer@@UAEXJJ@Z
 0x004a8ac1	69	tShadowPlayer::vfunction18(long,long)	unsorted/tShadowBase.cpp	vc6 guest	?vfunction18@tShadowPlayer@@UAEXJJ@Z
+0x004a8b06	1947	tShadowPlayer::fn_004a8b06()	unsorted/tShadowBase.cpp	vc6 guest	?fn_004a8b06@tShadowPlayer@@QAEXXZ
 0x004a92a1	204	tShadowPlayer::vfunction12()	unsorted/tShadowBase.cpp	partial	?vfunction12@tShadowPlayer@@UAEXXZ
 0x004a936d	25	tShadowPlayer::vfunction5()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction5@tShadowPlayer@@UAEJXZ
 0x004a9386	125	tShadowPlayer::vfunction24()	unsorted/tShadowBase.cpp	vc6 guest	?vfunction24@tShadowPlayer@@UAEXXZ
 0x004a943b	384	tShadowTarget::tShadowTarget()	unsorted/tShadowTarget.cpp	partial	??0tShadowTarget@@QAE@XZ
 0x004a9695	48	tShadowTarget::vfunction8()	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction8@tShadowTarget@@UAEXXZ
+0x004a96c5	318	tShadowTarget::vfunction6(long)	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction6@tShadowTarget@@UAEXJ@Z
+0x004a9803	488	tShadowTarget::vfunction12()	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction12@tShadowTarget@@UAEXXZ
+0x004a99eb	275	tShadowTarget::vfunction9(long)	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction9@tShadowTarget@@UAEXJ@Z
 0x004a9afe	15	tShadowTarget::vfunction11(long)	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction11@tShadowTarget@@UAEXJ@Z
+0x004a9b0d	308	tShadowTarget::vfunction10(long)	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction10@tShadowTarget@@UAEXJ@Z
 0x004a9c41	195	tShadowTarget::vfunction30()	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction30@tShadowTarget@@UAEXXZ
 0x004a9d04	23	tShadowTarget::vfunction5()	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction5@tShadowTarget@@UAEJXZ
 0x004a9e05	123	tShadowTarget::vfunction28(long,char)	unsorted/tShadowTarget.cpp	vc6 guest	?vfunction28@tShadowTarget@@UAEXJD@Z
