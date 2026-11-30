@@ -123,3 +123,65 @@ long tShadowPlayer::vfunction5()
 		return -2;
 	return ((tObject_0042496f *)entity)->field_0x86c;
 }
+
+// FUNCTION: STARFLEETOP 0x004a9695
+void tShadowTarget::vfunction8()
+{
+	tShadowBase::vfunction8();
+	fn_00482c00( &mfe8, "ShipRace" );
+	fn_00482c00( &m1004, "CaptureData" );
+}
+
+// FUNCTION: STARFLEETOP 0x004a9afe
+void tShadowTarget::vfunction11( long param_1 )
+{
+	tShadowBase::vfunction29( (long *)param_1, (long)m28 );
+}
+
+// FUNCTION: STARFLEETOP 0x004a9d04
+long tShadowTarget::vfunction5()
+{
+	long result = -2;
+	if ( m5c < 0x18 )
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)m28;
+		if ( ship )
+			result = ship->field_0x86c;
+	}
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x004a9e80
+void tShadowTarget::vfunction25()
+{
+	if ( mfd4 <= 6 )
+		tShadowBase::vfunction25();
+}
+
+// FUNCTION: STARFLEETOP 0x004a9e8f
+void tShadowTarget::vfunction23()
+{
+	if ( mfd4 <= 6 )
+		tShadowBase::vfunction23();
+}
+
+// FUNCTION: STARFLEETOP 0x004a9e9e
+void tShadowTarget::vfunction21()
+{
+	if ( mfd4 <= 6 )
+		tShadowBase::vfunction21();
+}
+
+// FUNCTION: STARFLEETOP 0x004a9ead
+void tShadowTarget::vfunction27()
+{
+	if ( mfd4 <= 6 )
+		tShadowBase::vfunction27();
+}
+
+// FUNCTION: STARFLEETOP 0x004a9ebc
+void tShadowTarget::vfunction26()
+{
+	if ( mfd4 <= 6 )
+		tShadowBase::vfunction26();
+}

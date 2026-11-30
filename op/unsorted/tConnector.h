@@ -5,6 +5,8 @@
 #ifndef tConnector_h
 #define tConnector_h 1
 
+class tValueBase;
+
 class tConnector
 {
 public:
@@ -15,6 +17,9 @@ public:
 	virtual void fn_00401038( long a );
 	// HYPOTHESIS: the argument's type is not known; 0x00496462 passes the object it connects.
 	void fn_00671880( void *object );
+	// HYPOTHESIS: files a value object under a name in the container at +0x4; the derived
+	// classes' registration steps call it once per value (0x004a743a, 0x004a9695).
+	void fn_00482c00( tValueBase *aValue, const char *aName );
 
 	char m04[0x28 - 0x04];
 	// HYPOTHESIS: the object connected; 0x00671880 compares it with its argument and stores it.

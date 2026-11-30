@@ -8,6 +8,7 @@
 
 #include "unsorted/tConnector.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tShadowValues.h"
 
 // HYPOTHESIS: the value a tValueWeaponStat holds, 0x60 bytes. Its constructor (0x004cf379) is
 // out of line; the fields are named by offset, from what it stores.
@@ -172,7 +173,7 @@ public:
 	virtual void vfunction8();
 	virtual void vfunction12();
 	virtual void vfunction20( char param_1 );
-	virtual void vfunction21() {}
+	virtual void vfunction21();
 	virtual void vfunction22();
 	virtual void vfunction23();
 	virtual void vfunction24();
@@ -236,6 +237,73 @@ public:
 
 typedef char tShadowBase_size_is_0xfd4[ sizeof( tShadowBase ) == 0xfd4 ? 1 : -1 ];
 
+// HYPOTHESIS: the value a tValueCaptureStat holds, 0xc bytes; the constructor's out-of-line copy
+// (0x004a95bb) stores 0x1a, 0x1a and 0.0f after tValueBase's constructor.
+class tCaptureStat
+{
+public:
+	tCaptureStat() : m00( 0x1a ), m04( 0x1a ), m08( 0.0f ) {}
+
+	long m00;
+	long m04;
+	float m08;
+};
+
+// RTTI names tValue<tCaptureStat>.
+template <>
+class tValue<tCaptureStat> : public tValueBase
+{
+public:
+	tCaptureStat m18;
+};
+
+// RTTI: tValueCaptureStat : tValue<tCaptureStat> (vtable 0x007a11c8, 0x24 bytes). The constructor
+// is implicit; 0x004a95bb is its out-of-line copy, made for tShadowTarget.
+class tValueCaptureStat : public tValue<tCaptureStat>
+{
+public:
+	// HYPOTHESIS: three setters on the stat's first, second and third value, each storing
+	// when the value differs and then notifying with (3, 0); tValueIntStat's share them.
+	void fn_004cf594( long param_1 );
+	void fn_004cf5ac( long param_1 );
+	void fn_004cf5c4( float param_1 );
+};
+
+// tShadowTarget (RTTI, vtable 0x007a114c, 0x1100 bytes, the size 0x004a700d allocates). Its
+// constructor (0x004a943b) and destructor (0x004a95f7) are not written: the original expands the
+// constructors of tNotifier and tValueBase inline for some members and calls them out of line
+// for others, which tValueBase.h's out-of-line declarations cannot reproduce. Overrides
+// slots 0, 4, 5, 7 to 13, 19 to 28 of tShadowBase's and adds slot 29 (vfunction30). Slots 20,
+// 22, 24, 25 and 26 do their base's work only while mfd4 is 6 or less. The members after
+// tShadowBase's are named by offset.
+class tShadowTarget : public tShadowBase
+{
+public:
+	virtual long vfunction5();
+	virtual void vfunction8();
+	virtual void vfunction11( long param_1 );
+	virtual void vfunction13() {}
+	virtual void vfunction21();
+	virtual void vfunction22() {}
+	virtual void vfunction23();
+	virtual void vfunction25();
+	virtual void vfunction26();
+	virtual void vfunction27();
+
+	long mfd4;
+	long mfd8;
+	long mfdc;
+	long mfe0;
+	long mfe4;
+	tValue<long> mfe8;
+	tValueCaptureStat m1004;
+	tValue<long> m1028;
+	tValue<long> m1044;
+	tShadowIntStr m1060;
+	tShadowIntStr m10b0;
+};
+
 typedef char tShadowPlayer_size_is_0xfe8[ sizeof( tShadowPlayer ) == 0xfe8 ? 1 : -1 ];
+typedef char tShadowTarget_size_is_0x1100[ sizeof( tShadowTarget ) == 0x1100 ? 1 : -1 ];
 
 #endif	// tShadowBase_h
