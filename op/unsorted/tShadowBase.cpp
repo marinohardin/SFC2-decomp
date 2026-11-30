@@ -7,9 +7,11 @@ tAngle ArcTangent( float x, float y );
 int fn_004a6f3d( void *aObject );
 // HYPOTHESIS: a table of the original's names: "Shield1" to "Shield6" come first.
 extern const char *g_0084fe30[18];
-// HYPOTHESIS: the 25 names "Weapon1"... and the name of each kind of weapon, tables of the original's.
+// HYPOTHESIS: tables of the original's: the 25 names "Weapon1"..., the name of each kind of
+// weapon and the four names "Sensors"...
 extern const char *g_0084fdcc[25];
 extern const char *g_00850040[];
+extern const char *g_0084fe78[4];
 
 // FUNCTION: STARFLEETOP 0x004a703d
 tShadowBase::tShadowBase()
@@ -81,6 +83,38 @@ void tShadowBase::fn_00401038( long param_1 )
 {
 	m28 = 0;
 	m2c = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004a743a
+void tShadowBase::vfunction8()
+{
+	fn_00482c00( &mf9c, "PhaserPower" );
+	for ( int i = 0; i < 25; i++ )
+		fn_00482c00( &m60[i], g_0084fdcc[i] );
+	fn_00482c00( &mc7c[0], "Shield1" );
+	fn_00482c00( &mc7c[1], "Shield2" );
+	fn_00482c00( &mc7c[2], "Shield3" );
+	fn_00482c00( &mc7c[3], "Shield4" );
+	fn_00482c00( &mc7c[4], "Shield5" );
+	fn_00482c00( &mc7c[5], "Shield6" );
+	fn_00482c00( &md24[0], "Reinf1" );
+	fn_00482c00( &md24[1], "Reinf2" );
+	fn_00482c00( &md24[2], "Reinf3" );
+	fn_00482c00( &md24[3], "Reinf4" );
+	fn_00482c00( &md24[4], "Reinf5" );
+	fn_00482c00( &md24[5], "Reinf6" );
+	fn_00482c00( &mdcc[0], "ShieldPowerR" );
+	fn_00482c00( &mdcc[1], "ShieldPowerBR" );
+	fn_00482c00( &mdcc[2], "ShieldPowerBL" );
+	fn_00482c00( &mdcc[3], "ShieldPowerL" );
+	fn_00482c00( &mdcc[4], "ShieldPowerTL" );
+	fn_00482c00( &mdcc[5], "ShieldPowerTR" );
+	fn_00482c00( &me8c[0], "Engine1" );
+	fn_00482c00( &me8c[1], "Engine2" );
+	fn_00482c00( &me8c[2], "Engine3" );
+	fn_00482c00( &mee0, "Cloak" );
+	for ( int j = 0; j < 4; j++ )
+		fn_00482c00( &mefc[j], g_0084fe78[j] );
 }
 
 // FUNCTION: STARFLEETOP 0x004a7639
