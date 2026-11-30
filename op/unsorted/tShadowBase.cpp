@@ -278,6 +278,65 @@ void tShadowPlayer::vfunction11( long param_1 )
 	tShadowBase::vfunction29( (long *)param_1, (long)gObject_008e1060.fn_00424946() );
 }
 
+// The original keeps the object it fetches in param_1; VC6 puts both parameters in memory then.
+// FUNCTION: STARFLEETOP 0x004a7aa6
+void tShadowBase::vfunction29( long *param_1, long param_2 )
+{
+	if ( param_1 && param_2 )
+	{
+		m34 = (long)param_1;
+		for ( int i = 0; i < 4; i++ )
+		{
+			fn_004a9d1b_Object *object = ((fn_004a84df_Object *)m34)->fn_004bec6b( g_0084fe78[i] );
+			if ( object )
+			{
+				switch ( i )
+				{
+				case 0:
+					param_1 = (long *)( mfc0 = (fn_004a812b_Group *)((fn_004a99eb_Object *)((tObject_0042496f *)param_2)->field_0xad4)->vfunction85() );
+					break;
+				case 1:
+					param_1 = (long *)( mfc4 = (fn_004a808c_Object *)((fn_004a99eb_Object *)((tObject_0042496f *)param_2)->field_0xad4)->vfunction88() );
+					break;
+				case 2:
+					param_1 = (long *)( mfc8 = (fn_004a808c_Object *)((fn_004a99eb_Object *)((tObject_0042496f *)param_2)->field_0xad4)->vfunction76() );
+					break;
+				case 3:
+					param_1 = (long *)( mfcc = (fn_004a808c_Object *)((fn_004a99eb_Object *)((tObject_0042496f *)param_2)->field_0xad4)->vfunction89() );
+					break;
+				}
+				if ( param_1 )
+				{
+					long kind = ((fn_004a7639_Object *)param_1)->vfunction13();
+					mefc[i].fn_004cf594( kind );
+					object->vfunction48( g_00850040[kind] );
+					mefc[i].fn_004cf315( 0 );
+					if ( param_2 != m2c )
+					{
+						mefc[i].fn_004cf5ac( 0xd );
+						param_1 = 0;
+						object->vfunction15( 1 );
+						object->vfunction49( 1 );
+					}
+					else
+					{
+						mefc[i].fn_004cf5ac( 0 );
+						object->vfunction49( 0 );
+					}
+				}
+				else
+				{
+					mefc[i].fn_004cf594( -1 );
+					mefc[i].fn_004cf315( -1 );
+					object->vfunction48( 0 );
+				}
+				object->vfunction51( param_1 );
+			}
+		}
+		vfunction12();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004a7c23
 void tShadowBase::vfunction6( long param_1 )
 {

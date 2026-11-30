@@ -675,7 +675,7 @@ public:
 	virtual void vfunction73();
 	virtual void vfunction74();
 	virtual void vfunction75();
-	virtual void vfunction76();
+	virtual fn_004a808c_Object *vfunction76();
 	virtual void vfunction77();
 	virtual void vfunction78();
 	virtual void vfunction79();
@@ -687,8 +687,8 @@ public:
 	virtual tSensorGroupSystem *vfunction85();
 	virtual void vfunction86();
 	virtual void vfunction87();
-	virtual void vfunction88();
-	virtual void vfunction89();
+	virtual fn_004a808c_Object *vfunction88();
+	virtual fn_004a808c_Object *vfunction89();
 	virtual void vfunction90();
 	virtual void vfunction91();
 	virtual void vfunction92();

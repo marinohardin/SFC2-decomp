@@ -12,7 +12,6 @@ extern const char *g_0084fe30[18];
 extern const char *g_0083d300[20];
 extern const char *g_0084fdcc[25];
 extern const char *g_008501e8[];
-void __cdecl fn_007364c0( char *aDest, const char *aSource );
 
 // HYPOTHESIS: an unclaimed function of the unit at 0x004a6cd1; takes the player's ship.
 long fn_004a6cd1( void *aShip );
