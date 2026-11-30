@@ -4,6 +4,7 @@
 #include "unsorted/tEntity.h"
 
 tAngle ArcTangent( float x, float y );
+int fn_004a6f3d( void *aObject );
 
 // FUNCTION: STARFLEETOP 0x004a703d
 tShadowBase::tShadowBase()
@@ -209,6 +210,50 @@ void tShadowBase::vfunction24()
 		}
 		fn_004a836b( gObject_008e1060.fn_lookup( entity->vfunction12() ) );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004a7ee6
+void tShadowBase::vfunction28( long param_1, char param_2 )
+{
+	char beam;
+	long kind = mc18[param_1]->mf8;
+	if ( kind >= 8 && kind <= 0xe )
+		beam = 1;
+	else
+	{
+		beam = 0;
+		if ( param_2 )
+			return;
+	}
+	long state = fn_004a6f3d( mc18[param_1] );
+	m60[param_1].fn_004cf442( 0, mc18[param_1]->vfunction79() );
+	m60[param_1].fn_004cf442( 1, mc18[param_1]->vfunction79() );
+	m60[param_1].fn_004cf442( 2, mc18[param_1]->vfunction109() );
+	m60[param_1].fn_004cf442( 3, mc18[param_1]->vfunction110() );
+	m60[param_1].fn_004cf442( 4, mc18[param_1]->vfunction111() );
+	if ( state == 0 && m60[param_1].m18.m28 > 1 )
+	{
+		long count = m60[param_1].m18.m28;
+		state = 0;
+		for ( long j = 1; j <= count; j++ )
+		{
+			if ( m60[param_1].m18.get_m10( j ) == m60[param_1].m18.get_m24() )
+				state++;
+		}
+		if ( state != count )
+			m60[param_1].fn_004cf42a( 3 );
+		else
+			m60[param_1].fn_004cf42a( 0 );
+	}
+	else
+		m60[param_1].fn_004cf42a( state );
+	if ( beam )
+		m60[param_1].fn_004cf544( mc18[param_1]->vfunction66() == 0xc );
+	else
+		m60[param_1].fn_004cf494( mc18[param_1]->m38 );
+	m60[param_1].fn_004cf3fa( mc18[param_1]->m136 );
+	m60[param_1].fn_004cf4f8( (float)mc18[param_1]->vfunction56() / (float)mc18[param_1]->vfunction58() );
+	m60[param_1].fn_004cf412( mc18[param_1]->vfunction132( 0 ) );
 }
 
 // MATCH-ONLY: vfunction23, vfunction25, vfunction26 and vfunction27 are near-duplicate bodies, each comparing ratio > 0.2 as a double: that form is what the original's bytes need; do not merge or simplify them.

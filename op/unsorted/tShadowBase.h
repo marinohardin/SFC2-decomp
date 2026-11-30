@@ -33,6 +33,10 @@ public:
 	long m30;
 	long m34;
 	long m38[10];
+	// MATCH-ONLY: inline readers of m24 and of m10's elements; 0x004a7ee6 compares two values that
+	// are each the result of a call, where plain members would compare against a memory operand.
+	float get_m24() const { return m24; }
+	float get_m10( int i ) const { return m10[i]; }
 };
 
 // HYPOTHESIS: the value a tValueIntStat holds, 0x10 bytes; its constructor is inline
@@ -81,6 +85,14 @@ public:
 	// second a count (a slot's result plus one).
 	void fn_004cf594( long param_1 );
 	void fn_004cf4e0( long param_1 );
+	// HYPOTHESIS: setters 0x004a7ee6 calls to copy the weapon's values into the stat: one takes
+	// an index (0 to 4) and a float, the others one value each.
+	void fn_004cf442( long param_1, float param_2 );
+	void fn_004cf544( long param_1 );
+	void fn_004cf494( float param_1 );
+	void fn_004cf3fa( char param_1 );
+	void fn_004cf4f8( float param_1 );
+	void fn_004cf412( long param_1 );
 };
 
 // RTTI: tValueIntStat : tValue<tInternalStat> (vtable 0x007a109c, 0x28 bytes); slot 1 is its
@@ -241,9 +253,9 @@ public:
 	virtual void vfunction53();
 	virtual void vfunction54();
 	virtual void vfunction55();
-	virtual void vfunction56();
+	virtual int vfunction56();
 	virtual void vfunction57();
-	virtual void vfunction58();
+	virtual int vfunction58();
 	virtual void vfunction59();
 	virtual void vfunction60();
 	virtual void vfunction61();
@@ -251,7 +263,7 @@ public:
 	virtual void vfunction63();
 	virtual bool vfunction64();
 	virtual void vfunction65();
-	virtual void vfunction66();
+	virtual char vfunction66();
 	virtual void vfunction67();
 	virtual void vfunction68();
 	virtual void vfunction69();
@@ -264,7 +276,7 @@ public:
 	virtual void vfunction76();
 	virtual void vfunction77();
 	virtual void vfunction78();
-	virtual void vfunction79();
+	virtual float vfunction79();
 	virtual void vfunction80();
 	virtual void vfunction81();
 	virtual void vfunction82();
@@ -294,9 +306,9 @@ public:
 	virtual void vfunction106();
 	virtual void vfunction107();
 	virtual void vfunction108();
-	virtual void vfunction109();
-	virtual void vfunction110();
-	virtual void vfunction111();
+	virtual float vfunction109();
+	virtual float vfunction110();
+	virtual float vfunction111();
 	virtual void vfunction112();
 	virtual void vfunction113();
 	virtual void vfunction114();
@@ -317,10 +329,13 @@ public:
 	virtual int vfunction129();
 	virtual void vfunction130();
 	virtual void vfunction131();
-	virtual void vfunction132();
+	virtual int vfunction132( long param_1 );
 	virtual int vfunction133();
 
-	char m04[0xf4];
+	char m04[0x34];
+	// HYPOTHESIS: a float 0x004a7ee6 hands the stat when the weapon is not of the kinds 8 to 0xe.
+	float m38;
+	char m3c[0xbc];
 	// HYPOTHESIS: a kind; 0x004a884c tests it against 8 to 0xe.
 	long mf8;
 	char mfc[0x3a];
