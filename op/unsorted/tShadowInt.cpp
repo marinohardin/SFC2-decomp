@@ -1,6 +1,19 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tShadowInt.cpp
-// Functions: 0x004a67b6 to 0x004a67b6, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tShadowInt.cpp: tShadowInt (RTTI, vtable 0x007a0df0); original file unknown.
+
+#include "unsorted/tShadowValues.h"
+
+// FUNCTION: STARFLEETOP 0x004a67b6
+void tShadowInt::vfunction1( long param_1 )
+{
+	switch ( param_1 )
+	{
+	case 1:
+	case 3:
+		tValue<long> *value = dynamic_cast< tValue<long> * >( field_0x4 );
+		if ( value && m08 )
+		{
+			*m08 = (long)*value;
+		}
+		break;
+	}
+}
