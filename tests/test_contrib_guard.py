@@ -379,3 +379,14 @@ def test_a_claim_overlapping_another_authors_open_claim_fails(tmp_path):
     assert _check(repo, issues=ISSUES + [bob, mine, closed]).failures == [
         'range 0x00402000-0x00402010 overlaps open claim #21 by bob (0x00402008-0x00402100)',
     ]
+
+
+def test_a_claim_by_symbol_is_a_function_to_build_at_its_address(tmp_path):
+    repo = _repo(tmp_path)
+    _write(repo, 'op/unsorted/a.cpp', '#include "a.h"\n\nvoid f() {}\n\n'
+           '// FUNCTION: STARFLEETOP 0x00401010 ??_FtA@@QAEXXZ\n')
+    _commit(repo)
+    res = _check(repo)
+    assert res.failures == []
+    assert res.added == {0x00401010}
+    assert res.functions == {0x00401010}

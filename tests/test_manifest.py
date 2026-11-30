@@ -680,3 +680,44 @@ def test_a_header_claim_without_a_unit_that_includes_it_is_refused(tmp_path, cap
     csv.write_text(DELETING_CSV)
     assert run(tmp_path, game, csv) == 2
     assert message in capsys.readouterr().err
+
+
+# The symbol form: a default constructor closure VC6 generated for an array of tTestShip, claimed
+# by its decorated symbol on an annotation that stands alone. 0x00401500 is in EXACT, 0x00401700
+# is not.
+GENERATED_SOURCE = SOURCE + (
+    '\n// the closure has no source line\n'
+    '// FUNCTION: STARFLEETOP 0x00401500 ??_FtTestShip@@QAEXXZ\n'
+    '\n// STUB: STARFLEETOP 0x00401700 ??_FtTestPart@@QAEXXZ\n'
+    '\nint g_after;\n')
+
+
+def test_a_claim_by_symbol_is_named_by_it_and_has_no_entry_point(tmp_path):
+    game, csv = make_tree(tmp_path, source=GENERATED_SOURCE)
+    csv.write_text(GLOBAL_CSV)
+    assert run(tmp_path, game, csv) == 0
+    rows = manifest_rows(tmp_path)
+    assert rows['0x00401500'] == ['18', '??_FtTestShip@@QAEXXZ', 'Test/TestShip.cpp', 'vc6']
+    assert rows['0x00401700'] == ['20', '??_FtTestPart@@QAEXXZ', 'Test/TestShip.cpp', 'stub']
+    text = (tmp_path / 'out' / 'override.cpp').read_text()
+    assert 'sub_00401500' not in text and '??_F' not in text
+    assert 'sfcop_guest_override_count = 4u;' in text
+
+
+@pytest.mark.parametrize('source,message', [
+    (SOURCE.replace('// FUNCTION: STARFLEETOP 0x00401400\n',
+                    '// FUNCTION: STARFLEETOP 0x00401500 ??_FtTestShip@@QAEXXZ\n'
+                    '// FUNCTION: STARFLEETOP 0x00401400\n'),
+     'TestShip.cpp:26: the annotation names a symbol, so it stands alone; line 27 stacks another '
+     'annotation on it'),
+    (SOURCE + '\n// FUNCTION: STARFLEETOP 0x00401600\n// a note\n'
+              '// FUNCTION: STARFLEETOP 0x00401500 ??_FtTestShip@@QAEXXZ\n\nint g_after;\n',
+     'TestShip.cpp:34: the annotation names a symbol, so it stands alone; line 32 stacks another '
+     'annotation on it'),
+])
+def test_a_claim_by_symbol_stacked_with_another_annotation_is_refused(tmp_path, capsys, source,
+                                                                      message):
+    game, csv = make_tree(tmp_path, source=source)
+    csv.write_text(GLOBAL_CSV)
+    assert run(tmp_path, game, csv) == 2
+    assert message in capsys.readouterr().err

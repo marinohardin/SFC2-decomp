@@ -562,3 +562,30 @@ def test_an_executable_that_is_not_the_retail_file_is_refused(tmp_path, capsys):
     exe = build_pe(tmp_path / 'image.exe')
     rc = lint_claims.main(['--repo', str(tmp_path), '--exe', str(exe)])
     assert rc == 2 and 'is not the retail file' in capsys.readouterr().err
+
+
+# --- the symbol form ---------------------------------------------------------------------------
+
+def test_a_claim_by_symbol_is_a_claim_on_its_address_with_no_body(tmp_path, capsys):
+    src = (fn('00401000', 'fn_a')
+           + '// FUNCTION: STARFLEETOP 0x00401100 ??_FtTestCaptain@@QAEXXZ\n\n'
+           + fn('00401200', 'fn_c'))
+    stacks = lint_claims.read_stacks(src)
+    assert [(s.anns, s.def_line, s.body is None) for s in stacks] == [
+        ([('FUNCTION', 0x00401000, 1)], 2, False),
+        ([('FUNCTION', 0x00401100, 7)], 7, True),
+        ([('FUNCTION', 0x00401200, 9)], 10, False)]
+    # In address order it passes; its claim is checked like any other (here, a listed fragment).
+    repo = make_repo(tmp_path, {'unsorted/fn_00401000.cpp': src})
+    assert run(repo, capsys) == (0, [])
+
+
+def test_a_claim_by_symbol_out_of_address_order_is_a_break(tmp_path, capsys):
+    src = (fn('00401000', 'fn_a') + fn('00401100', 'fn_b')
+           + '// FUNCTION: STARFLEETOP 0x00401500 ??_FtTestCaptain@@QAEXXZ\n\n'
+           + fn('00401200', 'fn_c') + fn('00401300', 'fn_d'))
+    repo = make_repo(tmp_path, {'unsorted/fn_00401000.cpp': src})
+    rc, out = run(repo, capsys)
+    assert rc == 1
+    assert out == ['op/unsorted/fn_00401000.cpp:13: address-order: 0x00401500 is out of address '
+                   'order: it sits after 0x00401100 (line 7) and before 0x00401200 (line 15)']

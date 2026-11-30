@@ -51,7 +51,9 @@ CLAIM_LINE = re.compile(r'^\s*Claim:\s*#(\d+)\s*$', re.M | re.I)
 RANGE_LINE = re.compile(r'^\s*range:\s*0x([0-9a-fA-F]{1,8})\s*-\s*0x([0-9a-fA-F]{1,8})\s*$', re.M)
 # Any claim line: the same pattern as CLAIM_LINE in harness/lib/guard.py (and ANNOTATION in
 # tools/manifest.py), kept here so the guard imports no harness code.
-ANNOTATION = re.compile(r'^\s*//\s*(FUNCTION|STUB|VTABLE):\s*(\w+)\s+0x([0-9A-Fa-f]{1,8})\s*$')
+# Group 4, when present, is the decorated symbol of the symbol form (harness/SRC_LAYOUT.md):
+# a compiler-generated function claimed by name. It claims its address like any other.
+ANNOTATION = re.compile(r'^\s*//\s*(FUNCTION|STUB|VTABLE):\s*(\w+)\s+0x([0-9A-Fa-f]{1,8})(?:\s+([?_]\S*))?\s*$')
 INCLUDE = re.compile(r'^\s*#\s*include\b\s*(.*)$')
 IMPORT = re.compile(r'^\s*#\s*import\b')
 LINE_DIRECTIVE = re.compile(r'^\s*#\s*line\b')

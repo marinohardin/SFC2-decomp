@@ -9,6 +9,12 @@ A function is claimed by an annotation on the line(s) before it (harness/SRC_LAY
 `STUB:` instead of `FUNCTION:` marks a placeholder that is not scored. An annotation in a unit is
 compiled in that unit; one in a header in the unit op/UNITS.tsv assigns to its address
 (harness/lib/claims.py), whose listing has line records for the header's inline code.
+
+A function the compiler generates with no source line of its own and no other claim form (a
+default constructor closure, `??_F`) is claimed by its decorated symbol after the address, on a
+line of its own (generated_symbol):
+
+    // FUNCTION: STARFLEETOP 0x004cf9b3 ??_F?$set@...@std@@QAEXXZ
 """
 import functools
 import hashlib
@@ -24,7 +30,9 @@ import time
 
 from . import cache, claims, deleting, paths
 
-ANNOTATION = re.compile(r'^\s*//\s*(FUNCTION|STUB):\s*(\w+)\s+0x([0-9a-fA-F]+)\s*$')
+# Group 4, when present, is the decorated symbol of a compiler-generated function (the symbol
+# form, generated_symbol). Decorated C++ names start with `?`; the compiler's own with `_`.
+ANNOTATION = re.compile(r'^\s*//\s*(FUNCTION|STUB):\s*(\w+)\s+0x([0-9a-fA-F]+)(?:\s+([?_]\S*))?\s*$')
 SOURCE_EXTS = ('.cpp', '.c', '.cxx')
 # Files scan_annotations reads: units, and headers, whose claims claim_unit places in a unit.
 ANNOTATED_EXTS = SOURCE_EXTS + claims.HEADER_EXTS
@@ -41,10 +49,12 @@ class SourceError(Exception):
 
 
 class Annotation:
-    __slots__ = ('kind', 'module', 'address', 'path', 'line')
+    """One annotation line. `symbol` is the decorated symbol of the symbol form, else None."""
+    __slots__ = ('kind', 'module', 'address', 'path', 'line', 'symbol')
 
-    def __init__(self, kind, module, address, path, line):
+    def __init__(self, kind, module, address, path, line, symbol=None):
         self.kind, self.module, self.address, self.path, self.line = kind, module, address, path, line
+        self.symbol = symbol
 
 
 def load_units(path=None):
@@ -73,7 +83,8 @@ def scan_annotations(src_root, module):
                 for n, line in enumerate(f, 1):
                     m = ANNOTATION.match(line)
                     if m and m.group(2) == module:
-                        a = Annotation(m.group(1), m.group(2), int(m.group(3), 16), p, n)
+                        a = Annotation(m.group(1), m.group(2), int(m.group(3), 16), p, n,
+                                       m.group(4))
                         found.setdefault(a.address, []).append(a)
     return found
 
@@ -481,6 +492,13 @@ def symbol_for_annotation(listing_text, unit_path, ann_line, other_ann_lines, de
     the unit has no `??1` to start from. The deleting destructor is then the `??_G` / `??_E`
     with line records of the destructor's definition in the header, or else the one whose
     mangled class is the class named on the definition line (_inline_deleting_destructor)."""
+    generated = annotation_symbol(unit_path, ann_line)
+    if generated is not None:
+        if deleting:
+            raise SourceError(f'the annotation at line {ann_line} names a symbol, but its address '
+                              'is a deleting destructor: claim it by the annotation stacked on its '
+                              "class's destructor definition (harness/SRC_LAYOUT.md)")
+        return generated_symbol(listing_text, generated, ann_line)
     if deleting:
         return _deleting_destructor(listing_text, unit_path, ann_line, other_ann_lines, deleting,
                                     unit)
@@ -509,6 +527,56 @@ def symbol_for_annotation(listing_text, unit_path, ann_line, other_ann_lines, de
     raise SourceError(f'the annotation at line {ann_line} is number {depth + 1} above the global '
                       f'whose initializer is {sym}; VC6 generates at most {len(GLOBAL_ROLES)} '
                       f'functions from a global ({", ".join(GLOBAL_ROLES)})')
+
+
+def _is_annotation_line(text):
+    return re.match(r'^\s*//\s*(?:FUNCTION|STUB|VTABLE):', text) is not None
+
+
+def annotation_symbol(path, ann_line):
+    """The decorated symbol the annotation at ann_line (1-based) of the file at path names (the
+    symbol form), or None for the plain form or a line that cannot be read. Raises SourceError
+    when a symbol-form annotation does not stand alone: the nearest line above it and the
+    nearest below it that is not a comment must not be annotations, since a stack claims what
+    follows it and this form claims nothing that follows."""
+    try:
+        with open(path, encoding='latin1') as f:
+            src = f.read().split('\n')
+    except OSError:
+        return None
+    if not 0 < ann_line <= len(src):
+        return None
+    m = ANNOTATION.match(src[ann_line - 1])
+    if not m or not m.group(4):
+        return None
+    for step in (-1, 1):
+        k = ann_line - 1 + step
+        while 0 <= k < len(src) and src[k].strip().startswith('//') \
+                and not _is_annotation_line(src[k]):
+            k += step
+        if 0 <= k < len(src) and _is_annotation_line(src[k]):
+            raise SourceError(f'the annotation at line {ann_line} names a symbol, so it stands '
+                              f'alone; line {k + 1} stacks another annotation on it')
+    return m.group(4)
+
+
+def generated_symbol(listing_text, symbol, ann_line=None):
+    """`symbol`, the decorated symbol a symbol-form annotation names, when the unit's listing
+    has it as a function with no source line records: a function the compiler generated (a
+    default constructor closure, `??_F`), which no annotation can reach by line. Raises
+    SourceError when the unit does not compile such a function, or when the function has line
+    records: a function with source lines is claimed on the line before its definition."""
+    where = f'the annotation at line {ann_line}' if ann_line else 'the annotation'
+    records = dict(listing_line_records(listing_text))
+    if symbol not in records:
+        raise SourceError(f'{where} names {symbol}, but the unit compiles no function of that '
+                          'name')
+    if records[symbol]:
+        f, n = records[symbol][0]
+        raise SourceError(f'{where} names {symbol}, which has source lines (line {n} of {f}): '
+                          'the symbol form is for functions the compiler generates with no '
+                          'source line; claim this one on the line before its definition')
+    return symbol
 
 
 def _deleting_destructor(listing_text, unit_path, ann_line, other_ann_lines, kind, unit=None):

@@ -75,6 +75,19 @@ compiled function the same way: the `??_G` / `??_E` that calls the destructor th
 (`harness/lib/source.symbol_for_claim`). All three read the evidence through
 `harness/lib/deleting.kind`.
 
+A function VC6 generates with no source line of its own and none of the forms above (a
+default constructor closure, `??_F`, which `eh vector constructor iterator' is given for an array
+of objects whose default constructor takes default arguments) is claimed by its decorated symbol
+after the address, on an annotation that stands alone (no annotation directly above or below it,
+comments aside), in the unit that compiles it:
+
+    // FUNCTION: STARFLEETOP 0x004cf9b3 ??_F?$set@PAVtNotifiee@@...@std@@QAEXXZ
+
+It claims nothing that follows it. Its row's symbol is the decorated symbol; exact it is `vc6`
+only, as above, not exact `partial`, a `// STUB:` `stub`. The harness accepts it only when the
+unit's object defines the symbol and its /FAs listing shows that function with no line records
+(`harness/lib/source.generated_symbol`).
+
 An annotation claims only what follows it, so these are refused rather than attached to
 something else: a `FUNCTION:` or `STUB:` annotation above a class or inside a class body (other
 than on a part binding, below), and one not followed by a definition, with only further
@@ -114,7 +127,9 @@ MANIFEST = os.path.join(GAME, 'manifest.tsv')
 MODULE = 'STARFLEETOP'
 SOURCES = ('.cpp', '.c', '.h', '.inl')
 COLUMNS = ('address', 'size', 'symbol', 'source', 'modes', 'decorated')
-ANNOTATION = re.compile(r'^\s*//\s*(FUNCTION|STUB|VTABLE):\s*(\w+)\s+0x([0-9A-Fa-f]{1,8})\s*$')
+# Group 4, when present, is the decorated symbol of the symbol form (harness/SRC_LAYOUT.md):
+# a compiler-generated function claimed by name. It claims its address like any other.
+ANNOTATION = re.compile(r'^\s*//\s*(FUNCTION|STUB|VTABLE):\s*(\w+)\s+0x([0-9A-Fa-f]{1,8})(?:\s+([?_]\S*))?\s*$')
 CLASS = re.compile(r'^\s*(?:class|struct)\s+(\w+(?:::\w+)*)\s*(?::(?!:)\s*(.*?))?\s*(\{)?\s*$')
 # A class opened on the line that opens its namespace, after the close of the class above:
 # `}; namespace nName { class tName`. The namespace qualifies the class.
@@ -267,6 +282,13 @@ def scan_file(path, rel, functions, classes):
             kind, module, address = m.group(1), m.group(2), int(m.group(3), 16)
             if module != MODULE:
                 raise ManifestError('%s:%d: module %s, not %s' % (rel, i + 1, module, MODULE))
+            if m.group(4):
+                read_generated(lines, i, rel, kind)
+                functions.append({'kind': kind, 'address': address, 'file': rel, 'line': i + 1,
+                                  'ret': '', 'name': m.group(4), 'types': (), 'names': (),
+                                  'const': False, 'generated': m.group(4)})
+                i += 1
+                continue
             bm = BINDING.match(strip_code(lines[i + 1])) if i + 1 < len(lines) else None
             if kind == 'VTABLE':
                 pending_vtable = (address, i + 1)
@@ -383,6 +405,10 @@ def follows_definition(lines, i, rel):
     only further annotations and comments may come between it and a definition."""
     j = i + 1
     while j < len(lines) and (ANNOTATION.match(lines[j]) or lines[j].strip().startswith('//')):
+        m = ANNOTATION.match(lines[j])
+        if m and m.group(4):
+            raise ManifestError('%s:%d: the annotation names a symbol, so it stands alone; line %d '
+                                'stacks another annotation on it' % (rel, j + 1, i + 1))
         j += 1
     code = strip_code(lines[j]).strip() if j < len(lines) else ''
     if not code or code.startswith(('#', '}')):
@@ -393,6 +419,21 @@ def follows_definition(lines, i, rel):
         raise ManifestError('%s:%d: an annotation above class %s claims no function; a '
                             'compiler-generated destructor is claimed on the out-of-class '
                             'destructor definition' % (rel, i + 1, cm.group(1)))
+
+
+def read_generated(lines, i, rel, kind):
+    """Refuse a symbol-form annotation at line i that is a VTABLE or does not stand alone: the
+    nearest line above it and below it that is not a comment must not be annotations."""
+    if kind == 'VTABLE':
+        raise ManifestError('%s:%d: a VTABLE annotation names no symbol' % (rel, i + 1))
+    for step in (-1, 1):
+        j = i + step
+        while 0 <= j < len(lines) and lines[j].strip().startswith('//') \
+                and not ANNOTATION.match(lines[j]):
+            j += step
+        if 0 <= j < len(lines) and ANNOTATION.match(lines[j]):
+            raise ManifestError('%s:%d: the annotation names a symbol, so it stands alone; line %d '
+                                'stacks another annotation on it' % (rel, i + 1, j + 1))
 
 
 def read_global(lines, i, rel, in_class):
@@ -462,7 +503,7 @@ def is_constructor_or_destructor(name):
 
 
 def symbol_of(f):
-    if 'global' in f or 'deleting' in f:
+    if 'global' in f or 'deleting' in f or 'generated' in f:
         return f['name']
     return '%s(%s)%s' % (f['name'], ','.join(f['types']), ' const' if f['const'] else '')
 
@@ -600,7 +641,7 @@ def build(game, functions_csv, matched_json=MATCHED, units_tsv=None):
         f['size'] = sizes[f['address']]
         entry, row = recorded.get(f['address'], {}), rows[f['address']]
         kind = deleting.kind(entry, row.get('mangled'), row.get('name'))
-        if kind and 'global' not in f:
+        if kind and 'global' not in f and 'generated' not in f:
             claim_deleting_destructor(f, kind)
         if f['kind'] != 'FUNCTION':
             f['modes'] = 'stub'
@@ -610,10 +651,10 @@ def build(game, functions_csv, matched_json=MATCHED, units_tsv=None):
             f['modes'] = 'partial'
         else:
             f['modes'] = 'vc6 guest'
-        if 'global' in f or 'deleting' in f:
-            # Generated from a global's definition or a virtual destructor: nothing in the guest
-            # can call it by a C++ name, so it has no entry point; exact, only the object lift
-            # takes it.
+        if 'global' in f or 'deleting' in f or 'generated' in f:
+            # Generated from a global's definition, a virtual destructor or a class (the symbol
+            # form): nothing in the guest can call it by a C++ name, so it has no entry point;
+            # exact, only the object lift takes it.
             if 'deleting' in f and not library_member(f['name'], classes):
                 owner_class(f['name'], classes)
             f['class'], f['static'] = None, False

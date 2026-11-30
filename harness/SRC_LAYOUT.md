@@ -67,6 +67,21 @@ tDynamicAllocator* tDynamicAllocator::Instance()
   usual rule for the claim form, from the header's line records in that unit's listing; an inline
   destructor's deleting destructor is the `??_G` / `??_E` whose mangled class is the class on the
   definition line. The manifest row names the unit, not the header.
+- A function the compiler generates with no source line of its own and none of the forms above
+  (a default constructor closure, `??_F`, which VC6 hands `eh vector constructor iterator` for
+  an array of objects whose default constructor takes default arguments) is claimed by its
+  decorated symbol after the address, in the unit that compiles it, at its address's place:
+
+  ```cpp
+  // FUNCTION: STARFLEETOP 0x004cf9b3 ??_F?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@QAEXXZ
+  ```
+
+  It claims the address like any other annotation and nothing that follows it, so it stands
+  alone: the nearest line above and below it that is not a comment is not an annotation. The
+  harness accepts it only when the unit's object defines that symbol and the compiler's listing
+  shows that function with no line records (`harness/lib/source.py`, `generated_symbol`); naming
+  a function that has source lines is an error, since that one is claimed on the line before its
+  definition. Deleting destructors and the functions of a global keep their stacked forms.
 - Functions the compiler does not emit on their own (unused inlines, functions folded into
   their callers) cannot be claimed; they are covered by the functions they are inlined into.
 

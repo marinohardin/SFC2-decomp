@@ -224,7 +224,7 @@ CACHE_OWN_FIELDS = ('address', 'name', 'unit', 'side_by_side', 'found_by', 'line
 
 def claim_symbol(fn, unit, obj, listing, table_symbol=None, symbol_hint=None, recorded=None):
     """(symbol, how) of the function an annotation claims in a compiled unit. `how` is 'hint',
-    'symbol' or 'line'. The symbol table's `claim` symbol (`table_symbol`) is used when the unit's
+    'annotation' (the symbol form, `unit['symbol']`), 'symbol' or 'line'. The symbol table's `claim` symbol (`table_symbol`) is used when the unit's
     object defines it: every compiled function has its own symbol, so no line record is read and
     moved lines, several functions on one line or an inline function opening on a bare `{` cannot
     attach the claim to a neighbour. A new claim, a row without a claim symbol, or a symbol the
@@ -232,6 +232,18 @@ def claim_symbol(fn, unit, obj, listing, table_symbol=None, symbol_hint=None, re
     (source.symbol_for_claim)."""
     if symbol_hint:
         return symbol_hint, 'hint'
+    if unit.get('symbol'):
+        # The symbol form (harness/SRC_LAYOUT.md): a compiler-generated function, named by the
+        # annotation, that the object must define and the listing must show without lines.
+        sym = unit['symbol']
+        defined = obj.by_name.get(sym)
+        if defined is None or defined.section <= 0:
+            raise source.SourceError(f'the annotation names {sym}, which the unit\'s object does '
+                                     'not define')
+        source.symbol_for_claim(
+            listing, unit.get('file', unit['path']), unit['line'], unit['other_lines'],
+            recorded=recorded, mangled=fn.mangled, name=fn.name, unit=unit['path'])
+        return sym, 'annotation'
     if table_symbol:
         defined = obj.by_name.get(table_symbol)
         if defined is not None and defined.section > 0:
@@ -620,7 +632,8 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
             fn = index.by_address[a]
             # The other annotations in the annotation's own file: the unit, or the header it is in.
             unit = dict(rel=rel, path=path, file=ann.path, line=ann.line,
-                        other_lines=[n for n in lines_in[ann.path] if n != ann.line])
+                        other_lines=[n for n in lines_in[ann.path] if n != ann.line],
+                        symbol=ann.symbol)
             row = table.get(f'0x{a:08x}')
             res = score_function(fn, unit, build, exe, index,
                                  recorded=data['functions'].get(matched.key(a)),
@@ -637,10 +650,13 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
         rep.objects.update(sub.objects)
         rep.failed = rep.failed or sub.failed
 
-    by_how = {h: sum(1 for r in rep.results if r.get('found_by') == h) for h in ('symbol', 'line')}
-    if by_how['symbol'] or by_how['line']:
+    by_how = {h: sum(1 for r in rep.results if r.get('found_by') == h)
+              for h in ('symbol', 'line', 'annotation')}
+    if by_how['symbol'] or by_how['line'] or by_how['annotation']:
+        named = (f', {by_how["annotation"]} by the symbol its annotation names'
+                 if by_how['annotation'] else '')
         rep.add('INFO', f'{by_how["symbol"]} claims found by symbol, {by_how["line"]} by line '
-                '(no current symbol in the symbol table)')
+                f'(no current symbol in the symbol table){named}')
     report_line_notes(rep, check_all, {f'0x{a:08x}' for a in claimed_addrs})
     report_shared_symbols(rep)
     if check_all:

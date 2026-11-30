@@ -126,7 +126,9 @@ from harness.lib import deleting  # noqa: E402  (the one rule for deleting destr
 from harness.lib.coff import CoffError, PeImage  # noqa: E402
 
 MODULE = 'STARFLEETOP'
-ANNOTATION = re.compile(r'^\s*//\s*(FUNCTION|STUB):\s*(\w+)\s+0x([0-9A-Fa-f]{1,8})\s*$')
+# Group 4, when present, is the decorated symbol of the symbol form (harness/SRC_LAYOUT.md):
+# a compiler-generated function claimed by name. It claims its address like any other.
+ANNOTATION = re.compile(r'^\s*//\s*(FUNCTION|STUB):\s*(\w+)\s+0x([0-9A-Fa-f]{1,8})(?:\s+([?_]\S*))?\s*$')
 MATCH_ONLY = re.compile(r'//\s*MATCH-ONLY:\s*\S')
 SOURCE_EXTS = ('.cpp', '.c')
 HEADER_EXTS = ('.h', '.inl')
@@ -165,7 +167,8 @@ class Break:
 
 class Stack:
     """The annotations stacked on one definition, and what follows them."""
-    __slots__ = ('anns', 'first_line', 'def_line', 'body', 'header', 'match_only', 'span')
+    __slots__ = ('anns', 'first_line', 'def_line', 'body', 'header', 'match_only', 'span',
+                 'generated')
 
     def __init__(self, anns, first_line):
         self.anns = anns              # [(kind, address, line)]
@@ -175,6 +178,7 @@ class Stack:
         self.header = ''              # the definition's code before its body
         self.match_only = False       # a MATCH-ONLY: comment directly above the stack
         self.span = None              # (offset of the body's first character, offset of its `}`)
+        self.generated = None         # the decorated symbol of a symbol-form annotation
 
 
 # --- reading C++ -----------------------------------------------------------------------------
@@ -255,7 +259,14 @@ def read_stacks(text):
     stacks, cur = [], None
     for n, raw in enumerate(lines, 1):
         m = ANNOTATION.match(raw)
-        if m and m.group(2) == MODULE:
+        if m and m.group(2) == MODULE and m.group(4):
+            # The symbol form (harness/SRC_LAYOUT.md) stands alone and claims a function with no
+            # source line: a stack of its own, at its own line, with no definition after it.
+            cur = Stack([(m.group(1), int(m.group(3), 16), n)], n)
+            cur.def_line, cur.generated = n, m.group(4)
+            stacks.append(cur)
+            cur = None
+        elif m and m.group(2) == MODULE:
             if cur is None:
                 cur = Stack([], n)
                 stacks.append(cur)
@@ -265,6 +276,8 @@ def read_stacks(text):
             cur = None
     for s in stacks:
         s.match_only = any(MATCH_ONLY.search(c) for c in comment_block_above(lines, s.first_line))
+        if s.generated:
+            continue
         last = s.anns[-1][2]
         k = next((k for k in range(last, len(lines)) if code_lines[k].strip()), None)
         if k is None:

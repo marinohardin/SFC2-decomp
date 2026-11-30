@@ -88,7 +88,9 @@ def check_lane(p, file_path):
 
 
 # Any claim line, in any module: a session may add or change only its own function's.
-CLAIM_LINE = re.compile(r'^\s*//\s*(FUNCTION|STUB|VTABLE):\s*(\w+)\s+0x([0-9A-Fa-f]{1,8})\s*$')
+# Group 4, when present, is the decorated symbol of the symbol form (harness/SRC_LAYOUT.md):
+# a compiler-generated function claimed by name. It claims its address like any other.
+CLAIM_LINE = re.compile(r'^\s*//\s*(FUNCTION|STUB|VTABLE):\s*(\w+)\s+0x([0-9A-Fa-f]{1,8})(?:\s+([?_]\S*))?\s*$')
 ANNOTATED_EXTS = ('.cpp', '.c', '.cxx', '.h', '.hpp', '.inl')
 
 

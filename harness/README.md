@@ -666,6 +666,13 @@ never a row) and a symbol two claims compile to. Each claim found by line prints
 found by symbol and by line. A deleting destructor and a header inline copy are found by symbol
 like any other claim once they have a row.
 
+A claim in the symbol form (`SRC_LAYOUT.md`, "Claiming a function"), which names a
+compiler-generated function's decorated symbol after the address, is found by that symbol before
+the table is asked: the unit's object must define it and the listing must show that function with
+no line records (`source.generated_symbol`), or the claim is an error. A run counts these apart
+(`... by the symbol its annotation names`). Landing records the symbol in the claim's table row
+like any other, so the manifest's `decorated` column carries it.
+
 ### What the loop does to the table
 
 After a session's function improves, and before the commit, the loop runs `lib/symsync.py` (never
