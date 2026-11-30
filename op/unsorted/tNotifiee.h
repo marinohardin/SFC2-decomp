@@ -7,8 +7,10 @@
 
 class tNotifier;
 
-// HYPOTHESIS: the vtable holds two slots, a function that only returns (0x00401038, shared
-// with many classes) and the scalar deleting destructor (0x004a039a). The destructor body
+// HYPOTHESIS: the vtable holds two slots, a function that only returns (0x00401038, `ret 4`,
+// shared with many classes) and the scalar deleting destructor (0x004a039a). Slot 0 is the
+// notification: the shadow classes (unsorted/tShadowValues.h) override it, and each acts on
+// codes 1 and 3. vfunctionN is slot N-1. The destructor body
 // (0x004a049e) stores the vtable and calls 0x004a0384, which asks the tNotifier at +0x4 to
 // drop this object (tNotifier 0x00671410) and clears the pointer; the constructors of the
 // derived classes clear +0x4 inline.
@@ -16,7 +18,7 @@ class tNotifiee
 {
 public:
 	tNotifiee() { field_0x4 = 0; }
-	virtual void vfunction0();
+	virtual void vfunction1( long param_1 );
 	virtual ~tNotifiee();
 	// HYPOTHESIS: the member of the destructor body, called by the two destructors.
 	void fn_004a0384();

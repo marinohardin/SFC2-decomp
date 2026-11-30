@@ -7,6 +7,7 @@
 
 #include "unsorted/tPlayerShadow.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tShadowValues.h"
 
 // The object is 0x201c bytes: 0x0049f480 pushes it to operator new before the constructor
 // (0x0049f4b2) and stores the result in the global at 0x00917cdc, which the destructor
@@ -18,26 +19,6 @@
 // also holds tPlayerShadow's constructor inline. vfunctionN is slot N-1; the one-argument
 // functions take a pointer to an object whose slots 0x200 and 0x228 they call (a ship), so
 // the argument is a void pointer here.
-
-// tShadowFloat (RTTI, vtable 0x007a0e44, constructor 0x004a03bc): a 12-byte shadow of one value.
-// Its slot names are not known; vfunctionN is slot N-1.
-class tShadowFloat
-{
-public:
-	tShadowFloat();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	// HYPOTHESIS: slot 2 sets the shadowed value; tActualPlayer::vfunction27 passes 0 to it.
-	virtual void vfunction3(int aValue);
-
-	int field_0x4;
-	int field_0x8;
-};
-
-// tShadowDragBar (RTTI, vtable 0x007a0e34): a tShadowFloat of the same size.
-class tShadowDragBar : public tShadowFloat
-{
-};
 
 class tActualPlayer : public tPlayerShadow
 {

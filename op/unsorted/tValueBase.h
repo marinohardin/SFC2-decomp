@@ -58,6 +58,11 @@ public:
 	virtual void vfunction5( float param_1 );
 	virtual void vfunction6();
 	virtual void vfunction7( float param_1 );
+	// HYPOTHESIS: inline reads of the two other floats, by offset; tShadowTrans::vfunction1
+	// (0x004a6c3e) copies all three through the FPU, the shape of inline calls returning a
+	// float, where a plain member copy is a mov.
+	float get_m1c() const { return m1c; }
+	float get_m20() const { return m20; }
 
 	float m1c;
 	float m20;
