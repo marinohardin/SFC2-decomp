@@ -4382,10 +4382,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048f094	function	tArea6Panel::scalar_deleting_destructor	tArea6Panel				rtti
 0x0048f0b0	function	tArea6Panel::~tArea6Panel	tArea6Panel				rtti
 0x0048f0bb	function	fn_0048f0bb	tArea6Panel				vtable
-0x0048f0d6	function	tMultiHeavyDisruptorPanel::~tMultiHeavyDisruptorPanel	tMultiHeavyDisruptorPanel				rtti
+0x0048f0d6	function	tMultiHeavyDisruptorPanel::~tMultiHeavyDisruptorPanel	tMultiHeavyDisruptorPanel	?fn_0048f0d6@@YAXXZ	callers		rtti
 0x0048f67f	function	fn_0048f67f	tMultiplePanel				vtable
 0x0048f684	thunk	fn_0048f684					none
-0x0048f689	function	fn_0048f689					none
+0x0048f689	function	fn_0048f689		?fn_0048f689@@YAXPAVfn_004a7639_Object@@@Z	callers		none
 0x0048f7b6	function	fn_0048f7b6					none
 0x0048fb73	function	fn_0048fb73	tArea6Panel				vtable
 0x0048fb8d	function	tDisruptorPanel::tDisruptorPanel	tDisruptorPanel				rtti
@@ -4786,7 +4786,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004a67fb	function	fn_004a67fb	tShadowFloat	?vfunction1@tShadowFloat@@UAEXJ@Z	claim		none
 0x004a685f	function	fn_004a685f	tShadowDragBar	?vfunction1@tShadowDragBar@@UAEXJ@Z	claim		none
 0x004a689d	function	fn_004a689d	tShadowFloatV	?vfunction1@tShadowFloatV@@UAEXJ@Z	claim		none
-0x004a68e2	function	fn_004a68e2					none
+0x004a68e2	function	fn_004a68e2	tNotifiee	?fn_004a68e2@tNotifiee@@QAEXPAVtNotifier@@@Z	claim		none
 0x004a6907	function	fn_004a6907	tShadowTStr	?vfunction1@tShadowTStr@@UAEXJ@Z	claim		none
 0x004a6949	function	fn_004a6949	tShadowIntStr	?vfunction1@tShadowIntStr@@UAEXJ@Z	claim		none
 0x004a69cc	function	fn_004a69cc	tShadowFloatStr	?vfunction1@tShadowFloatStr@@UAEXJ@Z	claim		none
@@ -4794,7 +4794,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004a6b95	function	fn_004a6b95	tShadowMinMaxRadio	?vfunction1@tShadowMinMaxRadio@@UAEXJ@Z	claim		none
 0x004a6c14	function	fn_004a6c14	tShadowTrans	?fn_004a6c14@tShadowTrans@@QAEXJ@Z	claim		none
 0x004a6c3e	function	fn_004a6c3e	tShadowTrans	?vfunction1@tShadowTrans@@UAEXJ@Z	claim		none
-0x004a6cd1	function	fn_004a6cd1					none
+0x004a6cd1	function	fn_004a6cd1		?fn_004a6cd1@@YAJPAX@Z	callers		none
 0x004a6f3d	function	fn_004a6f3d		?fn_004a6f3d@@YAHPAX@Z	add		none
 0x004a6fd8	function	fn_004a6fd8					none
 0x004a703d	function	tShadowBase::tShadowBase	tShadowBase	??0tShadowBase@@QAE@XZ	claim		claim
@@ -4804,59 +4804,59 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004a7198	function	fn_004a7198	tShadowBase	?vfunction4@tShadowBase@@UAEJXZ	claim		none
 0x004a719c	function	tValueBase::~tValueBase	tValueBase	??1c_tPanelMgr_value2c@@UAE@XZ	callers		rtti
 0x004a71a7	function	tShadowBase::scalar_deleting_destructor	tShadowBase				rtti
-0x004a71c3	function	tShadowBase::~tShadowBase	tShadowBase				rtti
+0x004a71c3	function	tShadowBase::~tShadowBase	tShadowBase	??1tShadowBase@@UAE@XZ	callers		rtti
 0x004a72a0	function	fn_004a72a0	tShadowBase	?fn_004a72a0@tShadowBase@@QAEXXZ	claim		none
 0x004a742f	function	fn_004a742f	tShadowBase	?fn_00401038@tShadowBase@@UAEXJ@Z	claim		none
 0x004a743a	function	fn_004a743a	tShadowBase				vtable
-0x004a7639	function	fn_004a7639	tShadowBase				vtable
+0x004a7639	function	fn_004a7639	tShadowBase	?vfunction20@tShadowBase@@UAEXD@Z	claim		none
 0x004a76ab	function	fn_004a76ab	tShadowPlayer				vtable
 0x004a7856	function	fn_004a7856	tShadowPlayer				vtable
-0x004a7a89	function	fn_004a7a89	tShadowPlayer				vtable
+0x004a7a89	function	fn_004a7a89	tShadowPlayer	?vfunction11@tShadowPlayer@@UAEXJ@Z	claim		none
 0x004a7aa6	function	fn_004a7aa6	tShadowBase				vtable
-0x004a7c23	function	fn_004a7c23	tShadowBase				vtable
-0x004a7c5b	function	fn_004a7c5b	tShadowBase				vtable
-0x004a7cde	function	fn_004a7cde	tShadowBase				vtable
+0x004a7c23	function	fn_004a7c23	tShadowBase	?vfunction6@tShadowBase@@UAEXJ@Z	claim		none
+0x004a7c5b	function	fn_004a7c5b	tShadowBase	?vfunction12@tShadowBase@@UAEXXZ	claim		none
+0x004a7cde	function	fn_004a7cde	tShadowBase	?vfunction22@tShadowBase@@UAEXXZ	claim		none
 0x004a7d59	function	fn_004a7d59	tShadowBase				vtable
 0x004a7ee6	function	fn_004a7ee6	tShadowBase				vtable
-0x004a808c	function	fn_004a808c	tShadowBase				vtable
-0x004a812b	function	fn_004a812b	tShadowBase				vtable
-0x004a822d	function	fn_004a822d	tShadowBase				vtable
-0x004a82cc	function	fn_004a82cc	tShadowBase				vtable
-0x004a836b	function	fn_004a836b					none
-0x004a846b	function	tShadowPlayer::tShadowPlayer	tShadowPlayer				rtti
-0x004a84b8	function	tShadowPlayer::scalar_deleting_destructor	tShadowPlayer				rtti
-0x004a84d4	function	tShadowPlayer::~tShadowPlayer	tShadowPlayer				rtti
-0x004a84df	function	fn_004a84df	tShadowPlayer				vtable
-0x004a84ef	function	fn_004a84ef	tShadowPlayer				vtable
-0x004a851c	function	fn_004a851c					none
-0x004a884c	function	fn_004a884c	tShadowPlayer				vtable
-0x004a88ea	function	fn_004a88ea	tShadowPlayer				vtable
-0x004a8992	function	fn_004a8992	tShadowPlayer				vtable
-0x004a8a54	function	fn_004a8a54	tShadowPlayer				vtable
-0x004a8ac1	function	fn_004a8ac1	tShadowPlayer				vtable
+0x004a808c	function	fn_004a808c	tShadowBase	?vfunction25@tShadowBase@@UAEXXZ	claim		none
+0x004a812b	function	fn_004a812b	tShadowBase	?vfunction23@tShadowBase@@UAEXXZ	claim		none
+0x004a822d	function	fn_004a822d	tShadowBase	?vfunction27@tShadowBase@@UAEXXZ	claim		none
+0x004a82cc	function	fn_004a82cc	tShadowBase	?vfunction26@tShadowBase@@UAEXXZ	claim		none
+0x004a836b	function	fn_004a836b		?fn_004a836b@tShadowBase@@QAEXPAVtEntity@@@Z	callers		none
+0x004a846b	function	tShadowPlayer::tShadowPlayer	tShadowPlayer	??0tShadowPlayer@@QAE@XZ	claim		claim
+0x004a84b8	function	tShadowPlayer::scalar_deleting_destructor	tShadowPlayer	??_GtShadowPlayer@@UAEPAXI@Z	claim		rtti
+0x004a84d4	function	tShadowPlayer::~tShadowPlayer	tShadowPlayer	??1tShadowPlayer@@UAE@XZ	claim		claim
+0x004a84df	function	fn_004a84df	tShadowPlayer	?vfunction13@tShadowPlayer@@UAEXXZ	claim		none
+0x004a84ef	function	fn_004a84ef	tShadowPlayer	?vfunction14@tShadowPlayer@@UAEXXZ	claim		none
+0x004a851c	function	fn_004a851c		?fn_004a851c@tShadowPlayer@@QAEXXZ	callers		none
+0x004a884c	function	fn_004a884c	tShadowPlayer	?vfunction28@tShadowPlayer@@UAEXJD@Z	claim		none
+0x004a88ea	function	fn_004a88ea	tShadowPlayer	?vfunction15@tShadowPlayer@@UAEXJ@Z	claim		none
+0x004a8992	function	fn_004a8992	tShadowPlayer	?vfunction16@tShadowPlayer@@UAEXJ@Z	claim		none
+0x004a8a54	function	fn_004a8a54	tShadowPlayer	?vfunction17@tShadowPlayer@@UAEXJJ@Z	claim		none
+0x004a8ac1	function	fn_004a8ac1	tShadowPlayer	?vfunction18@tShadowPlayer@@UAEXJJ@Z	claim		none
 0x004a8b06	function	fn_004a8b06					none
-0x004a92a1	function	fn_004a92a1	tShadowPlayer				vtable
-0x004a936d	function	fn_004a936d	tShadowPlayer				vtable
-0x004a9386	function	fn_004a9386	tShadowPlayer				vtable
+0x004a92a1	function	fn_004a92a1	tShadowPlayer	?vfunction12@tShadowPlayer@@UAEXXZ	claim		none
+0x004a936d	function	fn_004a936d	tShadowPlayer	?vfunction5@tShadowPlayer@@UAEJXZ	claim		none
+0x004a9386	function	fn_004a9386	tShadowPlayer	?vfunction24@tShadowPlayer@@UAEXXZ	claim		none
 0x004a943b	function	tShadowTarget::tShadowTarget	tShadowTarget				rtti
 0x004a95bb	function	fn_004a95bb					none
 0x004a95db	function	tShadowTarget::scalar_deleting_destructor	tShadowTarget				rtti
 0x004a95f7	function	tShadowTarget::~tShadowTarget	tShadowTarget				rtti
-0x004a9695	function	fn_004a9695	tShadowTarget				vtable
+0x004a9695	function	fn_004a9695	tShadowTarget	?vfunction8@tShadowTarget@@UAEXXZ	claim		none
 0x004a96c5	function	fn_004a96c5	tShadowTarget				vtable
 0x004a9803	function	fn_004a9803	tShadowTarget				vtable
 0x004a99eb	function	fn_004a99eb	tShadowTarget				vtable
-0x004a9afe	function	fn_004a9afe	tShadowTarget				vtable
+0x004a9afe	function	fn_004a9afe	tShadowTarget	?vfunction11@tShadowTarget@@UAEXJ@Z	claim		none
 0x004a9b0d	function	fn_004a9b0d	tShadowTarget				vtable
-0x004a9c41	function	fn_004a9c41	tShadowTarget				vtable
-0x004a9d04	function	fn_004a9d04	tShadowTarget				vtable
+0x004a9c41	function	fn_004a9c41	tShadowTarget	?vfunction30@tShadowTarget@@UAEXXZ	claim		none
+0x004a9d04	function	fn_004a9d04	tShadowTarget	?vfunction5@tShadowTarget@@UAEJXZ	claim		none
 0x004a9d1b	function	fn_004a9d1b	tShadowTarget				vtable
-0x004a9e05	function	fn_004a9e05	tShadowTarget				vtable
-0x004a9e80	function	fn_004a9e80	tShadowTarget				vtable
-0x004a9e8f	function	fn_004a9e8f	tShadowTarget				vtable
-0x004a9e9e	function	fn_004a9e9e	tShadowTarget				vtable
-0x004a9ead	function	fn_004a9ead	tShadowTarget				vtable
-0x004a9ebc	function	fn_004a9ebc	tShadowTarget				vtable
+0x004a9e05	function	fn_004a9e05	tShadowTarget	?vfunction28@tShadowTarget@@UAEXJD@Z	claim		none
+0x004a9e80	function	fn_004a9e80	tShadowTarget	?vfunction25@tShadowTarget@@UAEXXZ	claim		none
+0x004a9e8f	function	fn_004a9e8f	tShadowTarget	?vfunction23@tShadowTarget@@UAEXXZ	claim		none
+0x004a9e9e	function	fn_004a9e9e	tShadowTarget	?vfunction21@tShadowTarget@@UAEXXZ	claim		none
+0x004a9ead	function	fn_004a9ead	tShadowTarget	?vfunction27@tShadowTarget@@UAEXXZ	claim		none
+0x004a9ebc	function	fn_004a9ebc	tShadowTarget	?vfunction26@tShadowTarget@@UAEXXZ	claim		none
 0x004a9ecb	function	fn_004a9ecb	tValueCaptureStat				vtable
 0x004a9f1d	function	fn_004a9f1d					none
 0x004a9f83	function	tShuttleConversionBase::tShuttleConversionBase	tShuttleConversionBase				rtti
@@ -6000,8 +6000,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004cf1cd	function	fn_004cf1cd	tMinMaxFloat				vtable
 0x004cf236	function	fn_004cf236	tMinMaxFloat				vtable
 0x004cf302	function	fn_004cf302	tMinMaxFloat				vtable
-0x004cf315	function	fn_004cf315					none
-0x004cf32d	function	fn_004cf32d					none
+0x004cf315	function	fn_004cf315		?fn_004cf315@tValueIntStat@@QAEXJ@Z	callers		none
+0x004cf32d	function	fn_004cf32d		?fn_004cf32d@tValueIntStat@@QAEXM@Z	callers		none
 0x004cf379	function	fn_004cf379					none
 0x004cf3c4	function	fn_004cf3c4		??0tValueWeaponStat@@QAE@XZ	callers		none
 0x004cf3de	function	tDropListData::scalar_deleting_destructor	tDropListData				rtti
@@ -6013,8 +6013,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004cf4e0	function	fn_004cf4e0					none
 0x004cf4f8	function	fn_004cf4f8					none
 0x004cf544	function	fn_004cf544					none
-0x004cf55c	function	fn_004cf55c					none
-0x004cf574	function	fn_004cf574					none
+0x004cf55c	function	fn_004cf55c		?fn_004cf55c@tValueWeaponStat@@QAEXJ@Z	callers		none
+0x004cf574	function	fn_004cf574		?fn_004cf574@tValueWeaponStat@@QAEXJJ@Z	callers		none
 0x004cf594	function	fn_004cf594					none
 0x004cf5ac	function	fn_004cf5ac					none
 0x004cf5c4	function	fn_004cf5c4					none
@@ -17532,8 +17532,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006711b0	function	_GetTypefacebyName		?_GetTypefacebyName@@YA?AW4eTypeface@@ABVtString@@@Z	mangled		mangled
 0x006711c0	function	tNotifier::~tNotifier	tNotifier	??1tNotifier@@UAE@XZ	callers		rtti
 0x006712c0	function	fn_006712c0		?fn_006712c0@tNotifier@@QAEXJJ@Z	add		none
-0x00671300	function	fn_00671300					none
-0x00671410	function	fn_00671410					none
+0x00671300	function	fn_00671300		?fn_00671300@tNotifier@@QAEXPAVtNotifiee@@@Z	callers		none
+0x00671410	function	fn_00671410		?fn_00671410@tNotifier@@QAEXPAVtNotifiee@@@Z	callers		none
 0x00671520	function	fn_00671520					none
 0x006715f0	function	fn_006715f0	tMinMaxInt				vtable
 0x00671630	function	fn_00671630	tMinMaxInt				vtable

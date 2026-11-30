@@ -14716,6 +14716,15 @@
    "exact": true,
    "recorded": "2026-11-29"
   },
+  "0x004a68e2": {
+   "name": "FUN_004a68e2",
+   "symbol": "?fn_004a68e2@tNotifiee@@QAEXPAVtNotifier@@@Z",
+   "unit": "unsorted/fn_004A68E2.cpp",
+   "size": 37,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
   "0x004a6907": {
    "name": "tShadowTStr::vfunction1",
    "symbol": "?vfunction1@tShadowTStr@@UAEXJ@Z",
@@ -14811,6 +14820,294 @@
    "symbol": "?fn_00401038@tShadowBase@@UAEXJ@Z",
    "unit": "unsorted/tShadowBase.cpp",
    "size": 11,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a7639": {
+   "name": "tShadowBase::vfunction20",
+   "symbol": "?vfunction20@tShadowBase@@UAEXD@Z",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 114,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a7a89": {
+   "name": "tShadowPlayer::vfunction11",
+   "symbol": "?vfunction11@tShadowPlayer@@UAEXJ@Z",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 29,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a7c23": {
+   "name": "tShadowBase::vfunction6",
+   "symbol": "?vfunction6@tShadowBase@@UAEXJ@Z",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 56,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a7c5b": {
+   "name": "tShadowBase::vfunction12",
+   "symbol": "?vfunction12@tShadowBase@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 131,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a7cde": {
+   "name": "tShadowBase::vfunction22",
+   "symbol": "?vfunction22@tShadowBase@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 123,
+   "score": 95.326,
+   "exact": false,
+   "recorded": "2026-11-29"
+  },
+  "0x004a808c": {
+   "name": "tShadowBase::vfunction25",
+   "symbol": "?vfunction25@tShadowBase@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 159,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a812b": {
+   "name": "tShadowBase::vfunction23",
+   "symbol": "?vfunction23@tShadowBase@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 258,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a822d": {
+   "name": "tShadowBase::vfunction27",
+   "symbol": "?vfunction27@tShadowBase@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 159,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a82cc": {
+   "name": "tShadowBase::vfunction26",
+   "symbol": "?vfunction26@tShadowBase@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 159,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a846b": {
+   "name": "tShadowPlayer::tShadowPlayer",
+   "symbol": "??0tShadowPlayer@@QAE@XZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 77,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a84b8": {
+   "name": "tShadowPlayer::scalar_deleting_destructor",
+   "symbol": "??_GtShadowPlayer@@UAEPAXI@Z",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 28,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a84d4": {
+   "name": "tShadowPlayer::~tShadowPlayer",
+   "symbol": "??1tShadowPlayer@@UAE@XZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 11,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a84df": {
+   "name": "tShadowPlayer::vfunction13",
+   "symbol": "?vfunction13@tShadowPlayer@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 16,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a84ef": {
+   "name": "tShadowPlayer::vfunction14",
+   "symbol": "?vfunction14@tShadowPlayer@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 45,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a884c": {
+   "name": "tShadowPlayer::vfunction28",
+   "symbol": "?vfunction28@tShadowPlayer@@UAEXJD@Z",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 158,
+   "score": 99.444,
+   "exact": false,
+   "recorded": "2026-11-29"
+  },
+  "0x004a88ea": {
+   "name": "tShadowPlayer::vfunction15",
+   "symbol": "?vfunction15@tShadowPlayer@@UAEXJ@Z",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 168,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a8992": {
+   "name": "tShadowPlayer::vfunction16",
+   "symbol": "?vfunction16@tShadowPlayer@@UAEXJ@Z",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 194,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a8a54": {
+   "name": "tShadowPlayer::vfunction17",
+   "symbol": "?vfunction17@tShadowPlayer@@UAEXJJ@Z",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 109,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a8ac1": {
+   "name": "tShadowPlayer::vfunction18",
+   "symbol": "?vfunction18@tShadowPlayer@@UAEXJJ@Z",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 69,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a92a1": {
+   "name": "tShadowPlayer::vfunction12",
+   "symbol": "?vfunction12@tShadowPlayer@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 204,
+   "score": 50.595,
+   "exact": false,
+   "recorded": "2026-11-29"
+  },
+  "0x004a936d": {
+   "name": "tShadowPlayer::vfunction5",
+   "symbol": "?vfunction5@tShadowPlayer@@UAEJXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 25,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a9386": {
+   "name": "tShadowPlayer::vfunction24",
+   "symbol": "?vfunction24@tShadowPlayer@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 125,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a9695": {
+   "name": "tShadowTarget::vfunction8",
+   "symbol": "?vfunction8@tShadowTarget@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 48,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a9afe": {
+   "name": "tShadowTarget::vfunction11",
+   "symbol": "?vfunction11@tShadowTarget@@UAEXJ@Z",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 15,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a9c41": {
+   "name": "tShadowTarget::vfunction30",
+   "symbol": "?vfunction30@tShadowTarget@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 195,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a9d04": {
+   "name": "tShadowTarget::vfunction5",
+   "symbol": "?vfunction5@tShadowTarget@@UAEJXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 23,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a9e05": {
+   "name": "tShadowTarget::vfunction28",
+   "symbol": "?vfunction28@tShadowTarget@@UAEXJD@Z",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 123,
+   "score": 16.222,
+   "exact": false,
+   "recorded": "2026-11-29"
+  },
+  "0x004a9e80": {
+   "name": "tShadowTarget::vfunction25",
+   "symbol": "?vfunction25@tShadowTarget@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 15,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a9e8f": {
+   "name": "tShadowTarget::vfunction23",
+   "symbol": "?vfunction23@tShadowTarget@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 15,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a9e9e": {
+   "name": "tShadowTarget::vfunction21",
+   "symbol": "?vfunction21@tShadowTarget@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 15,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a9ead": {
+   "name": "tShadowTarget::vfunction27",
+   "symbol": "?vfunction27@tShadowTarget@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 15,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-11-29"
+  },
+  "0x004a9ebc": {
+   "name": "tShadowTarget::vfunction26",
+   "symbol": "?vfunction26@tShadowTarget@@UAEXXZ",
+   "unit": "unsorted/tShadowBase.cpp",
+   "size": 15,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-29"
