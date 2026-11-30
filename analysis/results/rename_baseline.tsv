@@ -112,3 +112,5 @@ address	base symbol	new symbol
 0x006b4010	?fn_006b4010@@YA_NPAVtDDSurfMgr@@JPBDH1ZZ	?mDDCheck@tDDSurfMgr@@IAAEJPBDH0ZZ
 0x00402d42	?fn_00402d42@fn_00402d42_Vec@@QAEXXZ	??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
 0x0046090a	??4fn_0046090a_object@@QAEAAV0@ABV0@@Z	??4?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+# 0x004cf9b3: the stand-in free function gave way to the set default constructor closure it was.
+0x004cf9b3	?fn_004cf9b3@@YAXXZ	??_F?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@QAEXXZ

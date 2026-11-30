@@ -58,38 +58,27 @@ class tListIterator_004cf9b3
 };
 
 #include "unsorted/tShipSystemMask.h"
+#include <set>
 
+class tNotifiee;
 
+// HYPOTHESIS: the elements of the two 0x1b0-element member arrays at +0x1198 and +0x61a8 are
+// sets. The constructor hands `eh vector constructor iterator' the set's default constructor
+// closure 0x004cf9b3, which calls the set constructor 0x004d1b74 (the one tNotifier's set and
+// tShadowTarget's constructor call), and the set's destructor 0x004cf9c6, a jump to the tree's
+// 0x004d1b97. Established: a set with a 4-byte key and a 0x14-byte tree. Not established: the
+// key type. The functions below read a node's value at +0xc as a `char *`, and the linker may
+// have folded several instantiations into one copy; the arrays are declared with the
+// instantiation whose constructor the exe's other callers name.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// HYPOTHESIS: the 0x14-byte element of two 0x1b0-element member arrays; constructor
-// 0x004cf9b3, destructor 0x004cf9c6 (original name unknown).
+// MATCH-ONLY: a view of one of those sets, kept from before they were known to be sets, so
+// that tSFCPlayer::vfunction2, vfunction108, vfunction109, vfunction69 and vfunction72 keep
+// their bytes and their callees' symbols: they reach the tree's head at +0x4 and its count at
+// +0x10 through the inline accessors below and call the tree's members (0x004d1c60, 0x004d1bcf)
+// through stand-in declarations. The set's own members are not tried in their place yet.
 class tObject_004cf9b3
 {
 	public:
-		tObject_004cf9b3();
-		~tObject_004cf9b3();
 		void fn_004d1c60(tListIterator_004cf9b3 *result, tListIterator_004cf9b3 first, tListIterator_004cf9b3 last);
 		void fn_004d1bcf(tListIterator_004cf9b3 *result, tListIterator_004cf9b3 position, char **value);
 		void fn_00599af1(tListIterator_004cf9b3 *result, char **key);
@@ -123,6 +112,12 @@ inline tListIterator_004cf9b3 tObject_004cf9b3::end()
 	tListIterator_004cf9b3 i;
 	i.fpNode = m_04;
 	return i;
+}
+
+// MATCH-ONLY: one set of the arrays seen through tObject_004cf9b3 (above).
+inline tObject_004cf9b3 &View(std::set<tNotifiee *> &aSet)
+{
+	return *(tObject_004cf9b3 *)&aSet;
 }
 
 // HYPOTHESIS: the 0xf8-byte object tSFCPlayer allocates first; constructor 0x004292ab.
@@ -316,7 +311,7 @@ class tSFCPlayer
 		int m_1130;
 		int m_1134;
 		int m_1138[4][6];
-		tObject_004cf9b3 m_1198[0x12][0x18];
+		std::set<tNotifiee *> m_1198[0x12][0x18];
 		int m_3358[6];
 		int m_3370[6];
 		int m_3388[0x24];
@@ -324,7 +319,7 @@ class tSFCPlayer
 		tString m_39b8[0x24];
 		tShipSystemMask m_3f58[0x24];
 		char pad_6118[0x61a8 - 0x6118];
-		tObject_004cf9b3 m_61a8[0x12][0x18];
+		std::set<tNotifiee *> m_61a8[0x12][0x18];
 		// HYPOTHESIS: the serialization walks 18 rows of 20 ints from here, which reaches over the
 		// members that follow; only the rows up to the next member are declared.
 		int m_8368[4][0x14];
@@ -545,15 +540,8 @@ tSFCPlayer::~tSFCPlayer()
 	m_85a4.Delete();
 }
 
-void __stdcall fn_004d1b74(char *param_1, char *param_2);
-
-// FUNCTION: STARFLEETOP 0x004cf9b3
-void fn_004cf9b3()
-{
-	char local_6;
-	char local_5;
-	fn_004d1b74(&local_6, &local_5);
-}
+// The default constructor closure of the arrays' sets: VC6 generates it, with no source line.
+// FUNCTION: STARFLEETOP 0x004cf9b3 ??_F?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@QAEXXZ
 
 // FUNCTION: STARFLEETOP 0x004cfb31
 void tSFCPlayer::vfunction2(tSFCStream &s, unsigned mode)
@@ -590,10 +578,10 @@ void tSFCPlayer::vfunction2(tSFCStream &s, unsigned mode)
 			limit = 0x14;
 		for (int hullType = 0; hullType < limit; hullType++) {
 			if (mode != 1) {
-				count = m_61a8[ishiploop][hullType].size();
+				count = View(m_61a8[ishiploop][hullType]).size();
 				fn_0040e9df(count, s, mode, "localInt");
 				tListIterator_004cf9b3 it;
-				for (it.fpNode = m_61a8[ishiploop][hullType].m_04->fpNext; it.fpNode != m_61a8[ishiploop][hullType].m_04; it.fn_00450ce5())
+				for (it.fpNode = View(m_61a8[ishiploop][hullType]).m_04->fpNext; it.fpNode != View(m_61a8[ishiploop][hullType]).m_04; it.fn_00450ce5())
 					fn_0040ecc4(it.fpNode->fpValue, s, mode, "fShipsSeenList[ishiploop][hullTypes]");
 			}
 			else {
@@ -667,12 +655,12 @@ void tSFCPlayer::vfunction108()
 	for (int ihull = 0; ihull < 0x12; ihull++) {
 		for (int iclass = 0; iclass < 0x18; iclass++) {
 			tListIterator_004cf9b3 erased;
-			m_1198[ihull][iclass].fn_004d1c60(&erased, m_1198[ihull][iclass].begin(), m_1198[ihull][iclass].end());
-			int count = m_61a8[ihull][iclass].size();
-			tListIterator_004cf9b3 it = m_61a8[ihull][iclass].begin();
+			View(m_1198[ihull][iclass]).fn_004d1c60(&erased, View(m_1198[ihull][iclass]).begin(), View(m_1198[ihull][iclass]).end());
+			int count = View(m_61a8[ihull][iclass]).size();
+			tListIterator_004cf9b3 it = View(m_61a8[ihull][iclass]).begin();
 			while (count-- != 0) {
 				tListIterator_004cf9b3 inserted;
-				m_1198[ihull][iclass].fn_004d1bcf(&inserted, m_61a8[ihull][iclass].begin(), &it.fpNode->fpValue);
+				View(m_1198[ihull][iclass]).fn_004d1bcf(&inserted, View(m_61a8[ihull][iclass]).begin(), &it.fpNode->fpValue);
 				it.fn_00450ce5();
 			}
 		}
@@ -709,12 +697,12 @@ void tSFCPlayer::vfunction109()
 	for (int ihull = 0; ihull < 0x12; ihull++) {
 		for (int iclass = 0; iclass < 0x18; iclass++) {
 			tListIterator_004cf9b3 erased;
-			m_61a8[ihull][iclass].fn_004d1c60(&erased, m_61a8[ihull][iclass].begin(), m_61a8[ihull][iclass].end());
-			int count = m_1198[ihull][iclass].size();
-			tListIterator_004cf9b3 it = m_1198[ihull][iclass].begin();
+			View(m_61a8[ihull][iclass]).fn_004d1c60(&erased, View(m_61a8[ihull][iclass]).begin(), View(m_61a8[ihull][iclass]).end());
+			int count = View(m_1198[ihull][iclass]).size();
+			tListIterator_004cf9b3 it = View(m_1198[ihull][iclass]).begin();
 			while (count-- != 0) {
 				tListIterator_004cf9b3 inserted;
-				m_61a8[ihull][iclass].fn_004d1bcf(&inserted, m_61a8[ihull][iclass].begin(), &it.fpNode->fpValue);
+				View(m_61a8[ihull][iclass]).fn_004d1bcf(&inserted, View(m_61a8[ihull][iclass]).begin(), &it.fpNode->fpValue);
 				it.fn_00450ce5();
 			}
 		}
@@ -1226,14 +1214,14 @@ void tSFCPlayer::vfunction69()
 	for (int ihull = 0; ihull < 0x12; ihull++) {
 		for (int iclass = 0; iclass < 0x18; iclass++) {
 			tListIterator_004cf9b3 erased;
-			m_61a8[ihull][iclass].fn_004d1c60(&erased, m_61a8[ihull][iclass].begin(), m_61a8[ihull][iclass].end());
+			View(m_61a8[ihull][iclass]).fn_004d1c60(&erased, View(m_61a8[ihull][iclass]).begin(), View(m_61a8[ihull][iclass]).end());
 		}
 	}
 }
 // FUNCTION: STARFLEETOP 0x004d1017
 bool tSFCPlayer::vfunction72(unsigned param_1, int param_2)
 {
-	if (param_1 == 0xfffffffe || (int)param_1 >= 0x12 || param_2 == -1 || param_2 >= 0x18 || m_61a8[param_1][param_2].size() == 0)
+	if (param_1 == 0xfffffffe || (int)param_1 >= 0x12 || param_2 == -1 || param_2 >= 0x18 || View(m_61a8[param_1][param_2]).size() == 0)
 		return false;
 	return true;
 }
