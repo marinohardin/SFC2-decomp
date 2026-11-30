@@ -159,6 +159,34 @@ def test_recorded_evidence_never_makes_a_unit_of_its_own(tmp_path):
         units.build(fns, recorded={0x00407050: 'Meta/Servers/TestDock.cpp'})
 
 
+def test_recorded_evidence_joins_functions_to_a_class_unit(tmp_path):
+    # A class with a function of another class between two of its own. The class evidence alone
+    # keeps the larger run (0x00409200, 0x00409300) and leaves 0x00409000 to a page.
+    p = tmp_path / 'functions.csv'
+    p.write_text(HEADER + '\n'.join([
+        '00409000,16,tTestShadow::tTestShadow,,,rtti-class-recovery,,,,0,,function,',
+        '00409100,16,tTestOther::Run,,,rtti-class-recovery,,,,0,,function,',
+        '00409200,16,tTestShadow::Update,,,rtti-class-recovery,,,,0,,function,',
+        '00409300,16,tTestShadow::Draw,,,rtti-class-recovery,,,,0,,function,',
+    ]) + '\n')
+    fns = units.read_functions(str(p))
+    without = [(r['unit'], r['first'], r['last'], r['functions'], r['evidence'])
+               for r in units.build(fns)]
+    assert without == [
+        ('unsorted/fn_00409000.cpp', '0x00409000', '0x00409000', 1, 'page'),
+        ('unsorted/tTestOther.cpp', '0x00409100', '0x00409100', 1, 'class'),
+        ('unsorted/tTestShadow.cpp', '0x00409200', '0x00409300', 2, 'class'),
+    ]
+    # Two recorded anchors name the class's unit: the function between them joins it, and the
+    # unit keeps its class label.
+    recorded = {0x00409000: 'unsorted/tTestShadow.cpp', 0x00409200: 'unsorted/tTestShadow.cpp'}
+    got = [(r['unit'], r['first'], r['last'], r['functions'], r['evidence'])
+           for r in units.build(fns, recorded=recorded)]
+    assert got == [('unsorted/tTestShadow.cpp', '0x00409000', '0x00409300', 4, 'class')]
+    with pytest.raises(ValueError, match='unsorted/tNoClass.cpp, which no other evidence'):
+        units.build(fns, recorded={0x00409000: 'unsorted/tNoClass.cpp'})
+
+
 def test_the_recorded_table_is_read_with_its_comments_and_checked(tmp_path):
     p = tmp_path / 'unit_evidence.tsv'
     p.write_text('# a note\naddress\tunit\treason\n'

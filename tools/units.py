@@ -17,7 +17,8 @@ Evidence, strongest first:
   emitted by every object that uses them, so they are not evidence.
 - recorded: a function `analysis/results/unit_evidence.tsv` puts in a unit, with the reason
   (a compiler experiment, the layout of the image). It joins a unit that the evidence above
-  already names, and the unit keeps that evidence's label; it never makes a unit of its own.
+  already names, or the `unsorted/<Class>.cpp` unit of a class the exe names, and the unit keeps
+  that evidence's label; it never makes a unit of its own.
 - `class`: functions of one class, outside every unit above, go to `unsorted/<Class>.cpp`.
 - `page`: the rest go to `unsorted/fn_<page>.cpp`, by 4 KB address page.
 
@@ -307,6 +308,12 @@ def build(fns, sdk_units=None, headers=(), recorded=None):
     sdk_units = sdk_units or {}
     recorded = recorded or {}
     spellings = []                                         # (path, evidence) for the spelling vote
+    class_units = {}                                       # lower-case path -> path, by class name
+    for fn in fns:
+        c = _class_of(fn)
+        if c:
+            path = 'unsorted/' + c.replace('::', '__') + '.cpp'
+            class_units.setdefault(path.lower(), path)
     strong = {}                                            # position -> lower-case unit path
     kinds = collections.defaultdict(set)
     for pos, fn in enumerate(fns):
@@ -322,7 +329,8 @@ def build(fns, sdk_units=None, headers=(), recorded=None):
             kinds[unit.lower()].add(kind)
             spellings.append((unit, kind))
         if fn.address in recorded:
-            strong[pos] = recorded[fn.address].lower()
+            named = recorded[fn.address].lower()
+            strong[pos] = class_units.get(named, named)
         for h in filter(None, fn.headers.split(';')):
             hp = header_path(h)
             if hp:
@@ -334,7 +342,7 @@ def build(fns, sdk_units=None, headers=(), recorded=None):
     for address, unit in sorted(recorded.items()):
         if address not in known:
             raise ValueError(f'recorded evidence names 0x{address:08x}, which is no function')
-        if unit.lower() not in kinds:
+        if unit.lower() not in kinds and unit.lower() not in class_units:
             raise ValueError(f'recorded evidence puts 0x{address:08x} in {unit}, which no other '
                              'evidence names')
 
