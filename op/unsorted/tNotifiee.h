@@ -22,6 +22,8 @@ public:
 	virtual ~tNotifiee();
 	// HYPOTHESIS: the member of the destructor body, called by the two destructors.
 	void fn_004a0384();
+	// HYPOTHESIS: follow another tNotifier: leave the old one, join the new one, remember it.
+	void fn_004a68e2( tNotifier *aNotifier );
 
 	tNotifier *field_0x4;
 };

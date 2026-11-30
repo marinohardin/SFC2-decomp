@@ -106,6 +106,56 @@ public:
 	virtual void vfunction20( char param_1 ) {}
 };
 
+// HYPOTHESIS: the object tShadowBase's m30 points at (set by slot 9 and slot 8, which look values
+// up in it by name); 0x004a84df calls its slot 41. Only the slots a function here calls are
+// declared.
+class fn_004a84df_Object
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual void vfunction9();
+	virtual void vfunction10();
+	virtual void vfunction11();
+	virtual void vfunction12();
+	virtual void vfunction13();
+	virtual void vfunction14();
+	virtual void vfunction15();
+	virtual void vfunction16();
+	virtual void vfunction17();
+	virtual void vfunction18();
+	virtual void vfunction19();
+	virtual void vfunction20();
+	virtual void vfunction21();
+	virtual void vfunction22();
+	virtual void vfunction23();
+	virtual void vfunction24();
+	virtual void vfunction25();
+	virtual void vfunction26();
+	virtual void vfunction27();
+	virtual void vfunction28();
+	virtual void vfunction29();
+	virtual void vfunction30();
+	virtual void vfunction31();
+	virtual void vfunction32();
+	virtual void vfunction33();
+	virtual void vfunction34();
+	virtual void vfunction35();
+	virtual void vfunction36();
+	virtual void vfunction37();
+	virtual void vfunction38();
+	virtual void vfunction39();
+	virtual void vfunction40();
+	virtual void vfunction41();
+	virtual void vfunction42();
+};
+
 // tShadowBase, 0xfd4 bytes (tShadowPlayer's members start at +0xfd4). It overrides slots 0, 2,
 // 3, 5, 6, 7, 11 and 19, leaves 4, 8, 9, 10 and 12 pure, and adds slots 20 to 28. Every member
 // is named by its offset; the names the object gives some of them (0x004a743a registers the
@@ -136,7 +186,7 @@ public:
 	void fn_004a72a0();
 
 	long m2c;
-	long m30;
+	fn_004a84df_Object *m30;
 	long m34;
 	long m38;
 	long m3c;
@@ -162,6 +212,30 @@ public:
 	char mfd2;
 };
 
+// tShadowPlayer (RTTI, vtable 0x007a10c4, 0xfe8 bytes): overrides slots 4, 8 to 17, 23 and 27 of
+// tShadowBase's and leaves the rest. Its destructor stores its vtable and goes on into
+// tShadowBase's implicit one. The members after tShadowBase's are named by offset.
+class tShadowPlayer : public tShadowBase
+{
+public:
+	tShadowPlayer();
+	virtual ~tShadowPlayer();
+	virtual long vfunction5();
+	virtual void vfunction11( long param_1 );
+	virtual void vfunction13();
+	virtual void vfunction14();
+	// HYPOTHESIS: the step vfunction14 repeats while the player has an entity and mfd0 is set.
+	void fn_004a851c();
+
+	long mfd4;
+	long mfd8;
+	long mfdc;
+	long mfe0;
+	char mfe4;
+};
+
 typedef char tShadowBase_size_is_0xfd4[ sizeof( tShadowBase ) == 0xfd4 ? 1 : -1 ];
+
+typedef char tShadowPlayer_size_is_0xfe8[ sizeof( tShadowPlayer ) == 0xfe8 ? 1 : -1 ];
 
 #endif	// tShadowBase_h

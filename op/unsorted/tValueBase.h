@@ -4,6 +4,8 @@
 #ifndef tValueBase_h
 #define tValueBase_h 1
 
+class tNotifiee;
+
 // HYPOTHESIS: 0x18 bytes (the class recovery's estimate); only its destructor (0x006711c0) is
 // known.
 class tNotifier
@@ -15,6 +17,10 @@ public:
 
 	// HYPOTHESIS: called with (3, 0) right after a value object's value is set; a notify step.
 	void fn_006712c0( long arg1, long arg2 );
+	// HYPOTHESIS: drop a tNotifiee (tNotifiee::fn_004a0384, fn_004a68e2) and add one
+	// (fn_004a68e2).
+	void fn_00671410( tNotifiee *aNotifiee );
+	void fn_00671300( tNotifiee *aNotifiee );
 
 	char m_04[0x14];
 };

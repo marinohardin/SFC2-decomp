@@ -1,6 +1,9 @@
 //	tShadowBase.cpp: tShadowShip and tShadowBase (RTTI); original file unknown.
 
 #include "unsorted/tShadowBase.h"
+#include "unsorted/tEntity.h"
+
+extern long g_00917e78;
 
 // FUNCTION: STARFLEETOP 0x004a703d
 tShadowBase::tShadowBase()
@@ -72,4 +75,51 @@ void tShadowBase::fn_00401038( long param_1 )
 {
 	m28 = 0;
 	m2c = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004a7a89
+void tShadowPlayer::vfunction11( long param_1 )
+{
+	tShadowBase::vfunction29( (long *)param_1, (long)gObject_008e1060.fn_00424946() );
+}
+
+// FUNCTION: STARFLEETOP 0x004a846b
+tShadowPlayer::tShadowPlayer() : mfd8( -1 ), mfdc( 0 )
+{
+	mfd0 = 1;
+	mfd1 = 1;
+	mfd4 = 0x19;
+	g_00917e78 = 0;
+	mfe0 = -1;
+	mfe4 = 1;
+}
+
+// FUNCTION: STARFLEETOP 0x004a84b8
+// FUNCTION: STARFLEETOP 0x004a84d4
+tShadowPlayer::~tShadowPlayer()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x004a84df
+void tShadowPlayer::vfunction13()
+{
+	if ( m30 )
+		m30->vfunction42();
+}
+
+// FUNCTION: STARFLEETOP 0x004a84ef
+void tShadowPlayer::vfunction14()
+{
+	tEntity *entity = gObject_008e1060.fn_00424946();
+	while ( mfd0 && entity )
+		fn_004a851c();
+}
+
+// FUNCTION: STARFLEETOP 0x004a936d
+long tShadowPlayer::vfunction5()
+{
+	tEntity *entity = gObject_008e1060.fn_00424946();
+	if ( !entity )
+		return -2;
+	return ((tObject_0042496f *)entity)->field_0x86c;
 }
