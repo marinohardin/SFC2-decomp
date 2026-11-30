@@ -1,6 +1,19 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tShadowFloatV.cpp
-// Functions: 0x004a689d to 0x004a689d, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tShadowFloatV.cpp: tShadowFloatV (RTTI, vtable 0x007a0e10); original file unknown.
+
+#include "unsorted/tShadowValues.h"
+
+// FUNCTION: STARFLEETOP 0x004a689d
+void tShadowFloatV::vfunction1( long param_1 )
+{
+	switch ( param_1 )
+	{
+	case 1:
+	case 3:
+		tValue<float> *value = dynamic_cast< tValue<float> * >( field_0x4 );
+		if ( value && m08 )
+		{
+			*m08 = (float)*value;
+		}
+		break;
+	}
+}
