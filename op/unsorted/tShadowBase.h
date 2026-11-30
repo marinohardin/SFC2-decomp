@@ -11,6 +11,7 @@
 #include "unsorted/tShadowValues.h"
 
 class tEntity;
+class tString;
 class fn_004a9d1b_Object;
 class fn_004a7639_Object;
 
@@ -144,8 +145,8 @@ public:
 class fn_004a84df_Object
 {
 public:
-	// HYPOTHESIS: the same lookup by name as fn_004bec6b_owner's (0x004bec6b); 0x004a9b0d calls it
-	// on m30.
+	// HYPOTHESIS: finds an object in the group by name (0x004bec6b); the group is also at
+	// tShadowBase's m38.
 	fn_004a9d1b_Object *fn_004bec6b( const char *aName );
 
 	virtual void vfunction1();
@@ -574,6 +575,14 @@ public:
 	virtual bool vfunction109();
 };
 
+// HYPOTHESIS: what slot 80 of a ship's system object returns (0x004a851c puts the text of a
+// message on it); its class is not known.
+class fn_004a851c_Object
+{
+public:
+	void fn_0043ae3e( long param_1, tString &param_2 );
+};
+
 // HYPOTHESIS: what the slot 83 of a ship's system object returns (0x004a9803 reads two values
 // from it, a count of 16 bits and a float); its class is not known.
 class fn_004a9803_Object
@@ -669,7 +678,7 @@ public:
 	virtual void vfunction78();
 	virtual void vfunction79();
 	virtual void vfunction80();
-	virtual void vfunction81();
+	virtual fn_004a851c_Object *vfunction81();
 	virtual void vfunction82();
 	virtual void vfunction83();
 	virtual fn_004a9803_Object *vfunction84();
@@ -795,14 +804,8 @@ public:
 	virtual void vfunction49( char param_1 );
 	virtual void vfunction50();
 	virtual void vfunction51( void *param_1 );
-};
-
-// HYPOTHESIS: the group at tShadowBase's m38 (a panel of named objects, like the ones 0x004d3a02
-// looks up in); 0x004bec6b finds an object in it by name.
-class fn_004bec6b_owner
-{
-public:
-	fn_004a9d1b_Object *fn_004bec6b( const char *aName );
+	virtual void vfunction52();
+	virtual void vfunction53();
 };
 
 // tShadowBase, 0xfd4 bytes (tShadowPlayer's members start at +0xfd4). It overrides slots 0, 2,
@@ -839,7 +842,7 @@ public:
 	long m2c;
 	fn_004a84df_Object *m30;
 	long m34;
-	fn_004bec6b_owner *m38;
+	fn_004a84df_Object *m38;
 	long m3c;
 	fn_004a9d1b_Object *m40;
 	fn_004a9d1b_Object *m44[6];

@@ -2,9 +2,14 @@
 
 #include "unsorted/tShadowBase.h"
 #include "unsorted/tEntity.h"
+#include "Tiger/tstring.h"
+#include "Tiger/tFormatStr.h"
+#include "Tiger/tstringtag.h"
 
 tAngle ArcTangent( float x, float y );
 int fn_004a6f3d( void *aObject );
+void __cdecl fn_007364c0( char *aDest, const char *aSource );
+void __cdecl fn_007364d0( char *aDest, const char *aSource );
 // HYPOTHESIS: a table of the original's names: "Shield1" to "Shield6" come first.
 extern const char *g_0084fe30[18];
 // HYPOTHESIS: tables of the original's: the 25 names "Weapon1"..., the name of each kind of
@@ -152,7 +157,7 @@ void tShadowPlayer::vfunction9( long param_1 )
 {
 	if ( param_1 )
 	{
-		m38 = (fn_004bec6b_owner *)param_1;
+		m38 = (fn_004a84df_Object *)param_1;
 		tObject_0042496f *ship = (tObject_0042496f *)gObject_008e1060.fn_00424946();
 		if ( ship && ship->field_0xad4 )
 		{
@@ -562,6 +567,90 @@ void tShadowPlayer::vfunction14()
 	tEntity *entity = gObject_008e1060.fn_00424946();
 	while ( mfd0 && entity )
 		fn_004a851c();
+}
+
+// FUNCTION: STARFLEETOP 0x004a851c
+void tShadowPlayer::fn_004a851c()
+{
+	tObject_0042496f *ship = (tObject_0042496f *)gObject_008e1060.fn_00424946();
+	tStringGroupTag *messages = new tStringGroupTag( "Powerup" );
+	fn_004a851c_Object *board = 0;
+	if ( ship )
+		board = ((fn_004a99eb_Object *)ship->field_0xad4)->vfunction81();
+	if ( mfd0 && ship )
+	{
+		if ( --mfdc <= 0 )
+		{
+			if ( mfd8 < 0 )
+				mfd8++;
+			mfdc = 10;
+			if ( mfd8 == 6 )
+			{
+				mfd4--;
+				while ( mfd4 >= 0 && !mc18[mfd4] )
+					mfd4--;
+				if ( mfd4 >= 0 )
+				{
+					char name[0x50];
+					fn_007364c0( name, "PlayerSchem." );
+					fn_007364d0( name, g_0084fdcc[mfd4] );
+					fn_004a9d1b_Object *object = m30->fn_004bec6b( name );
+					if ( object )
+					{
+						m60[mfd4].fn_004cf5ac( 0 );
+						object->vfunction53();
+						tFormatStr format;
+						tString text;
+						format.mTag( "Weapon", mc18[mfd4]->vfunction13() );
+						format.mGenFormattedStr( text, messages->mGetString( mfd8 ) );
+						if ( board )
+						{
+							text += "\n";
+							board->fn_0043ae3e( 0, text );
+						}
+					}
+					else
+						mfdc = 0;
+				}
+				else
+				{
+					ship->field_0xad4->vfunction18( 1 );
+					vfunction13();
+					fn_0048f0d6();
+					mfd8++;
+				}
+			}
+			if ( mfd8 != 6 )
+			{
+				tString message( messages->mGetString( mfd8 ) );
+				message += "\n";
+				if ( board )
+					board->fn_0043ae3e( 0, message );
+				if ( mfd8 == 3 && m38 )
+				{
+					char name[0x64];
+					fn_007364c0( name, "PlayerSchem." );
+					for ( int i = 0; i < 6; i++ )
+					{
+						fn_007364c0( name + 12, g_0084fe30[i] );
+						fn_004a9d1b_Object *object = m38->fn_004bec6b( name );
+						if ( object )
+							object->vfunction49( 0 );
+						fn_007364c0( name + 12, g_0084fe30[i + 6] );
+						object = m38->fn_004bec6b( name );
+						if ( object )
+							object->vfunction49( 0 );
+					}
+					m38->vfunction42();
+				}
+				mfd8++;
+			}
+			if ( mfd8 == 8 )
+				mfd0 = 0;
+		}
+	}
+	if ( messages )
+		delete messages;
 }
 
 // FUNCTION: STARFLEETOP 0x004a884c

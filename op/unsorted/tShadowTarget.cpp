@@ -172,7 +172,7 @@ void tShadowTarget::vfunction9( long param_1 )
 	if ( param_1 )
 	{
 		m40 = 0;
-		m38 = (fn_004bec6b_owner *)param_1;
+		m38 = (fn_004a84df_Object *)param_1;
 		if ( m28 && ((tObject_0042496f *)m28)->field_0xad4 )
 		{
 			me74[0] = ((fn_004a99eb_Object *)((tObject_0042496f *)m28)->field_0xad4)->vfunction101();
