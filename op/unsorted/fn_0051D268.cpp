@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0051D268.cpp
-// Functions: 0x0051d268 to 0x0051d75c, 15 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: a small record whose constructor stores three values; class name unknown
+struct fn_0051d530_Record {
+    long m00;
+    long m04;
+    long m08;
+    long m0c;
+    fn_0051d530_Record(long a, long b, long c);
+};
+
+// FUNCTION: STARFLEETOP 0x0051d530
+fn_0051d530_Record::fn_0051d530_Record(long a, long b, long c)
+{
+    m04 = 0;
+    m00 = a;
+    m08 = b;
+    m0c = c;
+}

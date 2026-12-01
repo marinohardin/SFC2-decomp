@@ -8224,7 +8224,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051d354	function	fn_0051d354					none
 0x0051d416	function	fn_0051d416					none
 0x0051d497	function	fn_0051d497					none
-0x0051d530	function	fn_0051d530					none
+0x0051d530	function	fn_0051d530		??0fn_0051d530_Record@@QAE@JJJ@Z	claim		none
 0x0051d54d	function	fn_0051d54d					none
 0x0051d561	function	fn_0051d561					none
 0x0051d581	function	fn_0051d581					none
