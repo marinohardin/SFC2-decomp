@@ -76,3 +76,11 @@ void fn_00509ba2_Holder::fn_00509ba2()
 		}
 	}
 }
+
+extern fn_00509ba2_Holder g_00967c10;
+
+// FUNCTION: STARFLEETOP 0x00509dff
+void fn_00509dff()
+{
+	g_00967c10.fn_00509ba2();
+}
