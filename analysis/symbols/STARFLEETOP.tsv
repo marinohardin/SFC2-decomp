@@ -7694,7 +7694,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00509899	function	fn_00509899					none
 0x00509970	function	fn_00509970					none
 0x00509a9a	function	fn_00509a9a		?fn_00509a9a@@YAXXZ	claim		none
-0x00509aaf	function	fn_00509aaf					none
+0x00509aaf	function	fn_00509aaf		?fn_00509aaf@@YAXPAVfn_00509aaf_View@@@Z	claim		none
 0x00509b18	function	fn_00509b18					none
 0x00509b24	function	fn_00509b24					none
 0x00509b30	function	fn_00509b30					none
