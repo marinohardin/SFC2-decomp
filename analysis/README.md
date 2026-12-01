@@ -13,6 +13,7 @@ Results:
 - `StarFleetOP_2500_sdklib_matches.tsv` — same against the original disc 2.5.0.0 exe (2,989 matches; different optimization).
 - `ServerPlatform_sdklib_matches.tsv` — 3,906 matches in the Dynaverse server kit exe (2.5.5.2 kit, linked 2004-01-20).
 - `StarFleetOP_2552_strings.txt` — `strings -n 8` of the game exe.
+- `object_markers.tsv` — 801 object starts in the game exe's `.text` (marker address, the object's first function), written by `python3 tools/object_markers.py generate`; `tools/units.py` starts a unit at each, less those `object_marker_holds.tsv` holds back with a reason (`op/README.md`, "Object starts").
 
 ## Fuzzy SDK matching (P0-7): `scripts/fuzzymatch.py`
 
