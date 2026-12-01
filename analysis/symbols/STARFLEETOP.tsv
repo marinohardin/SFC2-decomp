@@ -8021,7 +8021,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00513cb0	function	taiTRBeamOfficer::taiTRBeamOfficer	taiTRBeamOfficer				rtti
 0x00513d0f	function	fn_00513d0f					none
 0x00513d1b	function	fn_00513d1b		?fn_00513d1b@fn_00513d1b_Layout@@QAEXXZ	claim		none
-0x00513d44	function	fn_00513d44					none
+0x00513d44	function	fn_00513d44		?fn_00513d44@fn_00513d44_Layout@@QAEPAU1@XZ	claim		none
 0x00513d5c	function	fn_00513d5c					none
 0x00513d82	function	fn_00513d82					none
 0x00513e90	function	tAIWeaponOfficer::scalar_deleting_destructor	tAIWeaponOfficer	?scalar_deleting_destructor@tAIWeaponOfficer@@QAEPAV1@E@Z	claim		claim

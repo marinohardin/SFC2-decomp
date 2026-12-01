@@ -17,3 +17,24 @@ void fn_00513d1b_Layout::fn_00513d1b()
         m24[i] = 0.0f;
     }
 }
+
+struct fn_00513d44_Layout {
+    char m00;
+    char m01;
+    float m04;
+    float m08;
+    unsigned char m0c;
+    fn_00513d44_Layout* fn_00513d44();
+};
+
+// HYPOTHESIS: owning class unknown; the object arrives in ecx and is returned.
+// FUNCTION: STARFLEETOP 0x00513d44
+fn_00513d44_Layout* fn_00513d44_Layout::fn_00513d44()
+{
+    m00 = 0;
+    m01 = 0;
+    m04 = 0.0f;
+    m0c = 0xff;
+    m08 = 0.0f;
+    return this;
+}
