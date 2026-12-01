@@ -42,6 +42,7 @@ struct fn_0051d561_Record {
     long m08;
     long m0c;
     fn_0051d561_Record* fn_0051d561(char a, long b, long c, long d);
+    fn_0051d561_Record* fn_0051d581();
 };
 
 // FUNCTION: STARFLEETOP 0x0051d561
@@ -51,5 +52,15 @@ fn_0051d561_Record* fn_0051d561_Record::fn_0051d561(char a, long b, long c, long
     m04 = b;
     m08 = c;
     m0c = d;
+    return this;
+}
+
+// FUNCTION: STARFLEETOP 0x0051d581
+fn_0051d561_Record* fn_0051d561_Record::fn_0051d581()
+{
+    m00 = -1;
+    m04 = 0;
+    m08 = 0;
+    m0c = 0;
     return this;
 }
