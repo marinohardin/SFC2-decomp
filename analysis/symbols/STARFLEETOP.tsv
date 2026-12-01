@@ -10832,8 +10832,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00561f6c	function	nAsyncDatabaseProcedure::tGetCharacterRank::~tGetCharacterRank	nAsyncDatabaseProcedure::tGetCharacterRank	??1tGetCharacterRank@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00561f77	function	fn_00561f77		?fn_00561f77@tGetCharacterRank@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	callers		none
 0x0056210d	function	fn_0056210d					none
-0x00562172	function	nAsyncDatabaseProcedure::tGetCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetCharacters				rtti
-0x0056218e	function	nAsyncDatabaseProcedure::tGetCharacters::~tGetCharacters	nAsyncDatabaseProcedure::tGetCharacters				rtti
+0x00562172	function	nAsyncDatabaseProcedure::tGetCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetCharacters	??_GtGetCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0056218e	function	nAsyncDatabaseProcedure::tGetCharacters::~tGetCharacters	nAsyncDatabaseProcedure::tGetCharacters	??1tGetCharacters@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00562199	function	fn_00562199					none
 0x00562429	function	fn_00562429					none
 0x0056248e	function	nAsyncDatabaseProcedure::tGetCharactersForUpdate::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetCharactersForUpdate				rtti
