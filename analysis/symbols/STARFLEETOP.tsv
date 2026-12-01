@@ -10852,8 +10852,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00562dd9	function	nAsyncDatabaseProcedure::tGetLoggedOnAICharactersAnyForUpdate::~tGetLoggedOnAICharactersAnyForUpdate	nAsyncDatabaseProcedure::tGetLoggedOnAICharactersAnyForUpdate	??1tGetLoggedOnAICharactersAnyForUpdate@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00562de4	function	fn_00562de4					none
 0x00562f30	function	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs::tGetLoggedOnCharacterIDs	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs	??0tGetLoggedOnCharacterIDs@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	claim		claim
-0x00562fc3	function	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs				rtti
-0x00562fdf	function	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs::~tGetLoggedOnCharacterIDs	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs				rtti
+0x00562fc3	function	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs	??_GtGetLoggedOnCharacterIDs@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00562fdf	function	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs::~tGetLoggedOnCharacterIDs	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs	??1tGetLoggedOnCharacterIDs@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00562fea	function	fn_00562fea					none
 0x005630f4	function	fn_005630f4					none
 0x00563159	function	nAsyncDatabaseProcedure::tGetLoggedOnCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetLoggedOnCharacters				rtti
