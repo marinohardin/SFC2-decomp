@@ -678,10 +678,11 @@ recorded with `python3 tools/symbols.py fold <address> <symbol> --reason "<why>"
 [--confirm-identical]`, a `folded` row of the table (`analysis/symbols/README.md`, "One body under
 several names"): same evidence gate as `replace`, a real class only, and over 16 bytes only with
 `--confirm-identical` (a person compared the bodies). Every run reads those rows
-(`symtab.load_folded`, `funcs.add_folded`): each name of the address, the primary row's included,
-is known there, so `classify_break` classes a relocation naming one of them `folded`, in every
-check. A name that is not among them stays a break of its own class (`wrong-function` once the
-address has several known names).
+(`symtab.load_folded`, `funcs.add_folded`) into a record of their own, so `classify_break` classes
+a relocation naming any name of the address, the primary row's included, `folded`, in every
+check. It does not make those names evidence (`known`, `names_at`): no relocation is scored
+differently, and a name that is not among them keeps the class it had (a caller's stand-in name
+stays `stand-in`).
 
 What the exit 1 does depends on who ran `claim`:
 

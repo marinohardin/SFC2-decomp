@@ -1066,7 +1066,8 @@ def classify_break(b, unit, defined, evidence):
     step 8). An object defining S wins (the consumer binds by name), then the exe's evidence
     names (functions.csv and the SDK tables), then the address in the caller's original bytes.
     `unit` is the caller's; `defined` is defined_symbols; `evidence` has `known` (name ->
-    addresses) and `names_at` (address -> names), like funcs.FunctionIndex."""
+    addresses), `names_at` (address -> names) and `folded` (address -> the symbol table's
+    folded names), like funcs.FunctionIndex."""
     sym, target = b['symbol'], int(b['target'], 16)
     other = sorted(defined.get(sym, set()) - {unit})
     if other:
@@ -1076,6 +1077,9 @@ def classify_break(b, unit, defined, evidence):
     if elsewhere:
         return 'other-address', f'0x{elsewhere[0]:08x}'
     names = names_at.get(target, set())
+    folded = getattr(evidence, 'folded', {}).get(target, set())
+    if sym in folded:
+        return 'folded', ', '.join(sorted(names | folded))
     if names - {sym}:
         if sym in names:
             return 'folded', ', '.join(sorted(names))

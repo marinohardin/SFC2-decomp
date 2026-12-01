@@ -97,8 +97,9 @@ already anywhere in the table, and an address whose primary row has no real symb
 silences the harness's checks for that name, so `fold` prints the function's size from
 `functions.csv` and refuses one over 16 bytes unless `--confirm-identical` says that a person
 compared the bodies the names stand for. The reason is printed, not stored. The seed keeps folded
-rows in both modes; the harness (`symtab.load_folded`, `funcs.add_folded`) counts every name of
-such an address as known there, so a call through any of them is classed `folded`.
+rows in both modes; the harness (`symtab.load_folded`, `funcs.add_folded`) classes a call through
+any name of such an address `folded`. Folded names are not evidence for scoring: no relocation
+is verified or refused because of them.
 
 ## The data symbols: `STARFLEETOP.data.tsv`
 

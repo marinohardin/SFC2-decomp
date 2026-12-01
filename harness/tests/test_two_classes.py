@@ -159,8 +159,15 @@ def test_a_folded_row_naming_the_relocations_symbol_makes_the_break_folded(tmp_p
 
 
 def test_a_folded_row_naming_another_symbol_changes_nothing(tmp_path):
-    rep = run(OTHER_REAL, evidence=folded_index(tmp_path, '?fn_00401200@tTestBig@@QAEXXZ'))
-    assert [b['class'] for b in rep.table_breaks] == ['wrong-function']
-    assert rep.failed and 'two-classes' in errors(rep)[0]
-    rep = run(OTHER_REAL, evidence=folded_index(tmp_path))
-    assert [b['class'] for b in rep.table_breaks] == ['stand-in'] and rep.failed
+    for evidence in (folded_index(tmp_path, '?fn_00401200@tTestBig@@QAEXXZ'), folded_index(tmp_path)):
+        rep = run(OTHER_REAL, evidence=evidence)
+        assert [b['class'] for b in rep.table_breaks] == ['stand-in']
+        assert rep.failed and 'two-classes' in errors(rep)[0]
+
+
+def test_folded_names_are_not_evidence_for_scoring(tmp_path):
+    # a caller's stand-in name at a folded address stays a stand-in, not a wrong function
+    index = folded_index(tmp_path, OTHER_REAL)
+    assert not getattr(index, 'known', {}) and not getattr(index, 'names_at', {})
+    rep = run('?fn_00401200@tObject_00401200@@QAEXXZ', evidence=index)
+    assert [b['class'] for b in rep.table_breaks] == ['stand-in'] and not rep.failed
