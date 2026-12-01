@@ -28,7 +28,10 @@ resolved by keeping the unit's largest run (most anchors) and dropping the ancho
 largest units first; the functions between two anchors of a unit belong to it, and EH funclets
 directly after a unit's last function stay with it.
 
-Usage: python3 tools/units.py [--sdk DIR] [--check]
+Usage: python3 tools/units.py [--sdk DIR] [--check] [--reprofile] [--verbose]
+
+--verbose lists each harness/units.json entry kept for a unit no longer in the map; without it
+one line gives their number.
 """
 import argparse
 import collections

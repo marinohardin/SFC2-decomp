@@ -145,3 +145,12 @@ def test_a_deleting_destructor_keeps_its_stacked_form(tmp_path):
 def test_the_guard_reads_a_claim_by_symbol_as_a_claim_on_its_address():
     text = f'// FUNCTION: STARFLEETOP 0x00401000\n// FUNCTION: STARFLEETOP 0x00401020 {CLOSURE}\n'
     assert guard.other_claims(text, 0x00401000) == {('FUNCTION', 'STARFLEETOP', 0x00401020): 1}
+
+
+def test_a_symbol_form_whose_line_claims_another_function_is_refused(tmp_path, monkeypatch):
+    p = tmp_path / 'u.cpp'
+    p.write_text(SOURCE)
+    monkeypatch.setattr(source, 'symbol_for_claim', lambda *a, **k: OWNER)
+    with pytest.raises(source.SourceError, match=r'names \?\?_F\?\$tBox@H@@QAEXXZ, but its line '
+                                                 r'claims \?\?0tOwner@@QAE@XZ'):
+        verify.claim_symbol(fn(), unit(p, 9, [3], CLOSURE), obj(OWNER, CLOSURE, CTOR), LISTING)

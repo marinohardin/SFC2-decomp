@@ -226,9 +226,9 @@ CACHE_OWN_FIELDS = ('address', 'name', 'unit', 'side_by_side', 'found_by', 'line
 def claim_symbol(fn, unit, obj, listing, table_symbol=None, symbol_hint=None, recorded=None):
     """(symbol, how) of the function an annotation claims in a compiled unit. `how` is 'hint',
     'annotation' (the symbol form, `unit['symbol']`), 'symbol' or 'line'. The symbol table's
-    `claim` symbol (`table_symbol`) is used when the unit's object defines it: every compiled function has its own symbol, so no line record is read and
-    moved lines, several functions on one line or an inline function opening on a bare `{` cannot
-    attach the claim to a neighbour. A new claim, a row without a claim symbol, or a symbol the
+    `claim` symbol (`table_symbol`) is used when the unit's object defines it: every compiled
+    function has its own symbol, so no line record is read and moved lines, several functions on
+    one line or an inline function opening on a bare `{` cannot attach the claim to a neighbour. A new claim, a row without a claim symbol, or a symbol the
     unit no longer produces (the function was renamed or re-signed) is found by its line
     (source.symbol_for_claim)."""
     if symbol_hint:
@@ -247,7 +247,9 @@ def claim_symbol(fn, unit, obj, listing, table_symbol=None, symbol_hint=None, re
         found = source.symbol_for_claim(
             listing, unit.get('file', unit['path']), unit['line'], unit['other_lines'],
             recorded=recorded, mangled=fn.mangled, name=fn.name, unit=unit['path'])
-        assert found == sym, (found, sym)
+        if found != sym:
+            raise source.SourceError(f'the annotation names {sym}, but its line claims '
+                                     f'{found or "no function"}')
         return sym, 'annotation'
     if table_symbol:
         defined = obj.by_name.get(table_symbol)

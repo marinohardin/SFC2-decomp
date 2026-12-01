@@ -153,6 +153,7 @@ def test_the_real_test_reuses_the_harness_stand_in_patterns():
                  'tTestPanel::tObject_00401000'):
         assert not twoclasses.is_real(name, known), name
     assert not twoclasses.is_real('', known)
+    assert twoclasses.is_standin('tPanel12345678', {'tPanel12345678'})   # documented false negative
 
 
 def folded_index(tmp_path, *folded_symbols):
