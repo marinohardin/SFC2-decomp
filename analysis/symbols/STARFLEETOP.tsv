@@ -10864,8 +10864,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0056332a	function	nAsyncDatabaseProcedure::tGetNearbyLoggedOnCharacters::~tGetNearbyLoggedOnCharacters	nAsyncDatabaseProcedure::tGetNearbyLoggedOnCharacters	??1tGetNearbyLoggedOnCharacters@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00563335	function	fn_00563335					none
 0x0056377c	function	fn_0056377c					none
-0x005637e1	function	nAsyncDatabaseProcedure::tGetNumLoggedOnCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetNumLoggedOnCharacters				rtti
-0x005637fd	function	nAsyncDatabaseProcedure::tGetNumLoggedOnCharacters::~tGetNumLoggedOnCharacters	nAsyncDatabaseProcedure::tGetNumLoggedOnCharacters				rtti
+0x005637e1	function	nAsyncDatabaseProcedure::tGetNumLoggedOnCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetNumLoggedOnCharacters	??_GtGetNumLoggedOnCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x005637fd	function	nAsyncDatabaseProcedure::tGetNumLoggedOnCharacters::~tGetNumLoggedOnCharacters	nAsyncDatabaseProcedure::tGetNumLoggedOnCharacters	??1tGetNumLoggedOnCharacters@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00563808	function	fn_00563808					none
 0x0056399d	function	tMemberCallback<nAsyncDatabaseProcedure::tKillCharacters,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncDatabaseProcedure::tKillCharacters,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncDatabaseProcedure::tKillCharacters,nDataStore::tBuffer_const*>				rtti
 0x00563a18	function	nAsyncDatabaseProcedure::tKillCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tKillCharacters				fid
