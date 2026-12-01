@@ -1803,7 +1803,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043509f	function	fn_0043509f					none
 0x004350a9	function	twFileSystemPart::twFileSystemPart	twFileSystemPart	??0twFileSystemPart@@QAE@XZ	claim		rtti
 0x004350bb	function	fn_004350bb	tApplication				vtable
-0x004350be	function	twFileSystemPart::scalar_deleting_destructor	twFileSystemPart				rtti
+0x004350be	function	twFileSystemPart::scalar_deleting_destructor	twFileSystemPart	??_GtwFileSystemPart@@UAEPAXI@Z	claim		rtti
 0x004350da	function	tgFileSystemPart::~tgFileSystemPart	tgFileSystemPart				rtti
 0x004350e5	function	fn_004350e5					none
 0x00435112	function	fn_00435112					none
