@@ -122,3 +122,20 @@ void __stdcall fn_0051d68e(long param_1, fn_0051d9ba_Object** param_2)
     fn_0045a7c2()->v18((long)*param_2, 0x4000);
     fn_0045a7c2()->v3c((long)*param_2, 100);
 }
+
+// STAND-IN: fn_0051d6c5_Object 0x0051d6c5 class unknown; owner of a table of five slots at +0xa8
+struct fn_0051d6c5_Object {
+    char pad[0xa8];
+    long m_a8[5];
+    char fn_0051d6c5();
+};
+
+// FUNCTION: STARFLEETOP 0x0051d6c5
+char fn_0051d6c5_Object::fn_0051d6c5()
+{
+    for (int i = 0; i < 5; i++) {
+        if (m_a8[i] == 0)
+            return i;
+    }
+    return 0xff;
+}
