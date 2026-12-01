@@ -624,7 +624,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004106a2	function	fn_004106a2	tEntityAsteroid				vtable
 0x00410711	function	fn_00410711	tEntityAsteroid				vtable
 0x004107a4	function	fn_004107a4					none
-0x0041089e	function	fn_0041089e		?fn_0041089e@tEntity_Tractor@@QAEXPAUtPoint3@@@Z	callers		none
+0x0041089e	function	fn_0041089e		?fn_0041089e@tEntity@@QAEXPAUtPoint3@@@Z	add		none
 0x004108c9	function	fn_004108c9	tEntityAsteroid				vtable
 0x0041095a	function	fn_0041095a	tEntityAsteroid				vtable
 0x004109c9	function	fn_004109c9	tNetMsg_kDamage				vtable
@@ -6017,6 +6017,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004cf574	function	fn_004cf574		?fn_004cf574@tValueWeaponStat@@QAEXJJ@Z	callers		none
 0x004cf594	function	fn_004cf594					none
 0x004cf5ac	function	fn_004cf5ac		?fn_004cf5ac@tValueWeaponStat@@QAEXJ@Z	callers		none
+0x004cf5ac	folded	fn_004cf5ac	tValueCaptureStat	?fn_004cf5ac@tValueCaptureStat@@QAEXJ@Z	add		none
+0x004cf5ac	folded	fn_004cf5ac	tValueIntStat	?fn_004cf5ac@tValueIntStat@@QAEXJ@Z	add		none
 0x004cf5c4	function	fn_004cf5c4		?fn_004cf5c4@tValueCaptureStat@@QAEXM@Z	callers		none
 0x004cf610	function	fn_004cf610	tValueWeaponStat				vtable
 0x004cf672	function	fn_004cf672					none
@@ -10706,6 +10708,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055f203	function	fn_0055f203	nStoredProcedureArguments::tNotifyEvent				vtable
 0x0055f23c	function	fn_0055f23c	nStoredProcedureArguments::tNotifyEvent				vtable
 0x0055f269	function	fn_0055f269	tLogMessage	?fn_0055f269@tCurrentTime@@QAEJXZ	add		vtable
+0x0055f269	folded	fn_0055f269	tEntityMgr	?fn_0055f269@tEntityMgr@@QAEPAVtEntity@@XZ	add		none
+0x0055f269	folded	fn_0055f269	tHexPoint	?fn_0055f269@tHexPoint@@QBEJXZ	add		none
+0x0055f269	folded	fn_0055f269	tMetaClientMapQueue	?fn_0055f269@tMetaClientMapQueue@@QAEHXZ	add		none
 0x0055f26d	function	fn_0055f26d					none
 0x0055f292	function	nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotifyResponse::tRegisterForNotifyResponse	nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotifyResponse				rtti
 0x0055f2cb	function	nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotifyResponse::scalar_deleting_destructor	nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotifyResponse				fid
@@ -11865,6 +11870,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0058be95	function	fn_0058be95					none
 0x0058c202	function	fn_0058c202					none
 0x0058c2e1	function	fn_0058c2e1		?fn_0058c2e1@tMetaClientMapQueue@@QAEABVtHexPoint@@XZ	callers		none
+0x0058c2e1	folded	fn_0058c2e1	tGetClientCharacterResponse	?fn_0058c2e1@tGetClientCharacterResponse@@QAEJXZ	add		none
 0x0058c2e5	function	fn_0058c2e5					none
 0x0058c9d1	function	fn_0058c9d1					none
 0x0058caac	function	fn_0058caac					none
@@ -20673,6 +20679,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0070e1c7	function	fn_0070e1c7					none
 0x0070e1cd	function	fn_0070e1cd					none
 0x0070e240	function	tMapObjectPoint::tMapObjectPoint	tMapObjectPoint	??0tMapObjectPoint@@QAE@XZ	claim		claim
+0x0070e240	folded	fn_0070e240	tString::iterator	??0iterator@tString@@QAE@XZ	add		none
 0x0070e250	function	tWaitForObject::tResult::tResult	tWaitForObject::tResult	??0tResult@tWaitForObject@@QAE@K@Z	claim		claim
 0x0070e2a0	function	tWaitForObject::tResult::TimedOut	tWaitForObject::tResult	?TimedOut@tResult@tWaitForObject@@QBE_NXZ	claim		claim
 0x0070e2b0	function	tWaitForObject::tResult::Ready	tWaitForObject::tResult	?Ready@tResult@tWaitForObject@@QBE_NXZ	claim		claim
