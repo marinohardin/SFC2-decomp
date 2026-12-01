@@ -49042,6 +49042,15 @@
    "exact": true,
    "recorded": "2026-11-26"
   },
+  "0x0067d1c0": {
+   "name": "tObjBase::vfunction31",
+   "symbol": "?vfunction31@tObjBase@@UAE_NPAUc_tListBox_Base_Event@@@Z",
+   "unit": "unsorted/tObjBase.cpp",
+   "size": 272,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-01"
+  },
   "0x0067d2d0": {
    "name": "FUN_0067d2d0",
    "symbol": "?fn_0067d2d0@tVisObject@@QAE_NPAV1@@Z",
