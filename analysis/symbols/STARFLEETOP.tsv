@@ -7725,8 +7725,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050a552	function	fn_0050a552					none
 0x0050a60c	function	fn_0050a60c	tState_Namespace_HUDText::tHUDText_SFC				vtable
 0x0050a66f	function	fn_0050a66f	tState_Namespace_HUDText::tHUDText_SFC				vtable
-0x0050a710	function	fn_0050a710		?fn_0050a710@@YAXHPAVtView3D@@@Z	callers		none
-0x0050a745	function	fn_0050a745					none
+0x0050a710	function	fn_0050a710		?fn_0050a710@@YAHPAX@Z	claim		none
+0x0050a745	function	fn_0050a745		?fn_0050a745@@YGKPAX@Z	add		none
 0x0050ab5c	thunk	fn_0050ab5c					none
 0x0050ab99	function	fn_0050ab99					none
 0x0050abac	function	fn_0050abac					none
