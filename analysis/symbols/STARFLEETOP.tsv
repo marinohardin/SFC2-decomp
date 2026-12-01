@@ -7788,8 +7788,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050bd71	function	fn_0050bd71					none
 0x0050bdc4	function	fn_0050bdc4					none
 0x0050bed3	function	fn_0050bed3					none
-0x0050bf7e	function	fn_0050bf7e					none
-0x0050bfaa	function	fn_0050bfaa					none
+0x0050bf7e	function	fn_0050bf7e		?fn_0050bf7e@@YIXPAUfn_0050bf7e_Self@@HM@Z	claim		none
+0x0050bfaa	function	fn_0050bfaa		?fn_0050bfaa@@YAXXZ	add		none
 0x0050bfae	function	fn_0050bfae					none
 0x0050bfcd	function	fn_0050bfcd					none
 0x0050c35e	function	fn_0050c35e					none
