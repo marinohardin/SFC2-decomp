@@ -312,12 +312,12 @@ public:
 	// HYPOTHESIS: a member of tVisObject in the SDK library range; tListBox_Select::vfunction66
 	// calls it directly when its flag is set and bit 0 of field_40 is clear.
 	void fn_0067ce90();
-	// HYPOTHESIS: a member of tVisObject in the SDK library range; tScrollBar's destructor
-	// (0x004c8201) calls it on the object at +0xc with itself.
-	void fn_0067d311( tVisObject *object );
+	// tScrollBar's destructor (0x004c8201) and vfunction31 (0x004c8587) call tObjBase's
+	// fn_0067d310 on the object at +0xc with themselves: the base's member, inherited here,
+	// so tVisObject declares no member of its own for it.
 	// HYPOTHESIS: a member of tVisObject in the SDK library range; tScrollBar::vfunction31
 	// (0x004c8587) calls it on the object at +0xc with itself when a press starts, and goes on
-	// only when it returns true. Its pair is 0x0067d311.
+	// only when it returns true. Its pair is 0x0067d310.
 	bool fn_0067d2d0( tVisObject *object );
 	int fn_0067cc50( int a );	// HYPOTHESIS: in the SDK library range; tScrollBar::mLoad (0x004c878a)
 

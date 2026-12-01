@@ -42,7 +42,7 @@ tScrollBar::tScrollBar()
 tScrollBar::~tScrollBar()
 {
 	if ( field_80 && field_0C )
-		field_0C->fn_0067d311( this );
+		field_0C->fn_0067d310( this );
 	if ( field_A8 )
 		g_00c69100.fn_006773e0( field_A4 );
 }
@@ -223,7 +223,7 @@ bool tScrollBar::vfunction31( c_tListBox_Base_Event *event )
 		case 4:
 			if ( field_80 )
 			{
-				field_0C->fn_0067d311( this );
+				field_0C->fn_0067d310( this );
 				if ( field_80 == 8 )
 				{
 					tRect thumb;

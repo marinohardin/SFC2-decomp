@@ -142,7 +142,7 @@ public:
 	virtual void vfunction27();
 	// vfunction28: tObjBase
 	// vfunction29: tObjBase
-	virtual void vfunction30();
+	// vfunction30: tObjBase
 	// The event handler of tObjBase (vfunction31, slot 30); 0x0067d1c0 is the base's.
 	virtual bool vfunction31( c_tListBox_Base_Event *event );	// 0x0067dd00
 	virtual void vfunction32( const tRect *area );
