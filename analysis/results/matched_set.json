@@ -18285,9 +18285,9 @@
    "symbol": "?fn_004d1fcf@fn_004d1fcf_owner@@QAEXPAUfn_004d1fcf_node@@@Z",
    "unit": "unsorted/fn_004D1000.cpp",
    "size": 48,
-   "score": 37.414,
-   "exact": false,
-   "recorded": "2026-11-30"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-01"
   },
   "0x004d2143": {
    "name": "FUN_004d2143",

@@ -2032,7 +2032,7 @@ address	size	symbol	source	modes	decorated
 0x004d1580	10	tSFCPlayer::vfunction115(char)	unsorted/tSFCPlayer.cpp	vc6 guest	?vfunction115@tSFCPlayer@@UAEXD@Z
 0x004d158a	159	tSFCPlayer::vfunction17(int,unsigned param_2)	unsorted/tSFCPlayer.cpp	partial	?vfunction17@tSFCPlayer@@UAEXHI@Z
 0x004d1629	137	tSFCPlayer::vfunction18(int)	unsorted/tSFCPlayer.cpp	vc6 guest	?vfunction18@tSFCPlayer@@UAEXH@Z
-0x004d1fcf	48	fn_004d1fcf_owner::fn_004d1fcf(fn_004d1fcf_node *)	unsorted/fn_004D1000.cpp	partial	?fn_004d1fcf@fn_004d1fcf_owner@@QAEXPAUfn_004d1fcf_node@@@Z
+0x004d1fcf	48	fn_004d1fcf_owner::fn_004d1fcf(fn_004d1fcf_node *)	unsorted/fn_004D1000.cpp	vc6 guest	?fn_004d1fcf@fn_004d1fcf_owner@@QAEXPAUfn_004d1fcf_node@@@Z
 0x004d2143	42	fn_004d2143_tree::fn_004d2143(const unsigned long&)	unsorted/fn_004D2000.cpp	vc6 guest	?fn_004d2143@fn_004d2143_tree@@QAEPAUfn_004d2143_node@@ABK@Z
 0x004d216d	59	fn_004d216d_iter::fn_004d216d()	unsorted/fn_004D2000.cpp	vc6 guest	?fn_004d216d@fn_004d216d_iter@@QAEXXZ
 0x004d21a8	47	tSingleAccessWrapper_vector::~tSingleAccessWrapper_vector()	unsorted/fn_004D2000.cpp	partial	??1tSingleAccessWrapper_vector@@QAE@XZ
