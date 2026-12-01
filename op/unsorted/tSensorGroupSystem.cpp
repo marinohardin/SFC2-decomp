@@ -8,6 +8,9 @@
 #include "unsorted/MapObject.h"
 
 #include "unsorted/tSensorGroupSystem.h"
+// HYPOTHESIS: 0x00419c87 is tEntityShip's (the symbol table places it there); the callers below
+// cast their stand-in to it.
+#include "unsorted/tEntityShip.h"
 
 // HYPOTHESIS: an entity found by ID whose vftable slot 26 takes one value.
 class fn_0043e09e_entity
@@ -1142,7 +1145,7 @@ void tSensorGroupSystem::fn_0043eee8()
         tObject_0042496f* target = (tObject_0042496f*)found;
         tSensorGroupSystem* sensors = ((fn_0043eee8_member*)target->field_0xad4)->vfunction85();
         ((fn_0043eee8_member*)target->field_0xad4)->vfunction80();
-        if (!target->fn_00419c87() && sensors != 0)
+        if (!((tEntityShip *)target)->fn_00419c87() && sensors != 0)
         {
             field_170 = sensors->fn_0043e76f() + sensors->fn_0043e75a();
             if (((fn_0043edd8_owner*)target)->vfunction59() != -1)

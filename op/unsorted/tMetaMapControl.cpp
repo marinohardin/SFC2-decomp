@@ -7,6 +7,7 @@
 #include "unsorted/tListBox_Base.h"
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tMetaClientMapPanel.h"
+#include "unsorted/tVisGroup.h"
 
 // FUNCTION: STARFLEETOP 0x005e2f95
 tMetaMapControl::tMetaMapControl()
@@ -862,7 +863,8 @@ bool tMetaMapControl::vfunction31( c_tListBox_Base_Event *event )
 // FUNCTION: STARFLEETOP 0x005e4531
 void tMetaMapControl::vfunction43( int param_1 )
 {
-	field_74.fn_0067f090( this, 2, 0 );
+	// HYPOTHESIS: the object at +0x74 is a tMachine and this control is passed as its group.
+	( (tMachine*) &field_74 )->fn_0067f090( (tVisGroup*) (tVisObject*) this, 2, 0 );
 }
 
 // MATCH-ONLY: the library's vector destructor for the records 0x005e6aeb fills (destroyed

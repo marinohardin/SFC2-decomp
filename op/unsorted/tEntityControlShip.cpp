@@ -1,6 +1,9 @@
 // tEntityControlShip
 
 #include "unsorted/tEntity.h"
+// HYPOTHESIS: 0x00419c87 is tEntityShip's (the symbol table places it there); the callers below
+// cast their stand-in to it.
+#include "unsorted/tEntityShip.h"
 #include <math.h>
 
 // HYPOTHESIS: the base class of every entity controller; its constructor
@@ -659,7 +662,7 @@ void tEntityControlShip::fn_004222e8(short param_1, int param_2)
     short limit;
     switch (index) {
     case 0:
-        if (m_04->fn_00419c87()) {
+        if (((tEntityShip *)m_04)->fn_00419c87()) {
             limit = 0x1c7;
             factor *= 6.5f;
         } else if (m_04->m_874 == 1) {
@@ -771,7 +774,7 @@ void tEntityControlShip::fn_0042258d()
     float step;
     switch (index) {
     case 0:
-        if (m_04->fn_00419c87()) {
+        if (((tEntityShip *)m_04)->fn_00419c87()) {
             step = 9102.0f;
         } else if (m_04->m_874 == 1) {
             step = 8192.0f;

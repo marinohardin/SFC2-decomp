@@ -17,6 +17,7 @@
 
 
 #include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/tState_Tactical.h"
 
 
 
@@ -302,7 +303,8 @@ tFleetPanel::~tFleetPanel()
 		tObject_004b97cc_arg *pArg = &m_pCharacter->m_1f0;
 		pArg->m_n08 = m_n14;
 		pArg->m_n0c = m_n18;
-		m_pCharacter->fn_004b97cc(pArg);
+		// HYPOTHESIS: the object is the tactical state (the symbol table places 0x004b97cc there).
+		((tState_Namespace_Tactical::tState_Tactical *)m_pCharacter)->fn_004b97cc((int *)pArg);
 	}
 	int i;
 	for (i = 0; i < 6; i++)
@@ -396,7 +398,8 @@ void tFleetPanel::vfunction2()
 		tObject_004b97cc_arg *pArg = &m_pCharacter->m_1f0;
 		pArg->m_n08 = m_apLabel[0]->m_s34;
 		pArg->m_n0c = m_apButton[0]->m_p140 ? m_apButton[0]->m_p140->m_s36 : 0;
-		m_pCharacter->fn_004b97cc(pArg);
+		// HYPOTHESIS: the object is the tactical state (the symbol table places 0x004b97cc there).
+		((tState_Namespace_Tactical::tState_Tactical *)m_pCharacter)->fn_004b97cc((int *)pArg);
 	}
 }
 

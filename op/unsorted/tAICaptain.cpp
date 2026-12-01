@@ -13,6 +13,10 @@
 #include "fn_0090be9c_type.h"
 #include "tShipCommand.h"
 #include "unsorted/tAICaptain.h"
+// HYPOTHESIS: 0x00419c87 is tEntityShip's (the symbol table places it there); the callers below
+// cast their stand-in to it.
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tValueBase.h"
 
 
 
@@ -786,7 +790,7 @@ void tAICaptain::fn_0051e613()
 	if (target)
 		distance = gObject_0096eca8.fn_0052944d(0.0f, (int *)&selector);
 	int mode = field_0x37a8.fn_00515288();
-	if (!ship->fn_00419c87() && ship->field_0x874 != 1)
+	if (!((tEntityShip *)ship)->fn_00419c87() && ship->field_0x874 != 1)
 	{
 		if (distance > 200.0f)
 		{
@@ -864,7 +868,7 @@ void tAICaptain::fn_0051e613()
 		best.field_0x4 = 0;
 		best.field_0x8 = 3;
 	}
-	else if (field_0x35b4 == 11 && (ship->fn_00419c87() || ship->field_0x874 == 1))
+	else if (field_0x35b4 == 11 && (((tEntityShip *)ship)->fn_00419c87() || ship->field_0x874 == 1))
 	{
 		float most = 0.0f;
 		for (int heading = 0; heading < 4; heading++)
@@ -911,7 +915,7 @@ void tAICaptain::fn_0051e613()
 				slower = targetSpeed - shipSpeed >= 0.25;
 			}
 		}
-		if (!ship->fn_00419c87())
+		if (!((tEntityShip *)ship)->fn_00419c87())
 		{
 			float limit = 0.0f;
 			float level = 0.0f;
@@ -1295,7 +1299,8 @@ void tAICaptain::fn_0051f1ed()
 				{
 					tObject_006712c0 &timer = docking->field_0xc4;
 					timer.field_0x18 = count;
-					timer.fn_006712c0(3, 0);
+					// HYPOTHESIS: the object at +0xc4 is a tNotifier (the symbol table places 0x006712c0 there).
+					((tNotifier *)&timer)->fn_006712c0(3, 0);
 					docking->fn_00454803(0);
 					docking->vfunction62();
 				}
@@ -1551,7 +1556,7 @@ void tAICaptain::fn_0051f602()
 		if (!obj)
 			return;
 		tObject_0042496f *target = ((tObject_0042496f *)gObject_008e1060.fn_0042496f(field_0xc4));
-		if (field_0x35b4 == 11 && (ship->fn_00419c87() || ship->field_0x874 == 1))
+		if (field_0x35b4 == 11 && (((tEntityShip *)ship)->fn_00419c87() || ship->field_0x874 == 1))
 			return;
 		int order = field_0x35b4;
 		if (order == 2)
@@ -1777,7 +1782,7 @@ void tAICaptain::fn_0051fa3c()
 				fn_0051ffae(*(tPoint3 *)&order->field_0x10);
 				break;
 			case 11:
-				if (!ship->fn_00419c87() && ship->field_0x874 != 1)
+				if (!((tEntityShip *)ship)->fn_00419c87() && ship->field_0x874 != 1)
 				{
 					tPoint3 point = fn_0051feca(ship);
 					fn_0051ffae(point);

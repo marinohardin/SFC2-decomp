@@ -1,4 +1,5 @@
 #include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tNotifiee.h"
 #include "unsorted/tValueBtn.h"
 
 // HYPOTHESIS: the class is tMedalsPanel (neighbouring functions 0x00600e70..0x00600f61); no
@@ -8,9 +9,6 @@ class tMedalsPanel
 public:
 	void FUN_00600f90( fn_0042a480_object* character );
 	void FUN_00600fba( int index );
-	// MATCH-ONLY: 0x004a0384 is a member of the object at tValueBtn +0x110, not of tMedalsPanel;
-	// declared here only until a header declares it.
-	void fn_004a0384();
 };
 
 // FUNCTION: STARFLEETOP 0x00600f90
@@ -37,7 +35,8 @@ void tMedalsPanel::FUN_00600fba( int index )
 	// MATCH-ONLY: the claim at 0x004d353e is declared void; its result is reached through a cast.
 	tValueBtn* button = dynamic_cast<tValueBtn*>( ( (tVisObject* (*)( long, long )) fn_004d353e )( (long) g_00c39f28.c_str(), (long) fn_00601054( index ).c_str() ) );
 	button->vfunction21( 1 );
-	( (tMedalsPanel*) ( (char*) button + 0x110 ) )->fn_004a0384();
+	// HYPOTHESIS: the tVisNotifiee (a tNotifiee) tValueBtn holds at +0x110 (unsorted/tValueBtn.h).
+	( (tNotifiee*) ( (char*) button + 0x110 ) )->fn_004a0384();
 	button->vfunction13();
 	button->vfunction15( true );
 }

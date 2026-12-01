@@ -468,7 +468,8 @@ std::vector< c_004329af_entry >* fn_00616000_DirectPlayHolder::fn_00616700()
 		if ( hr < 0 )
 			throw fn_00614460_Error( hr, "Fail to create temp DP Interface", fn_00619a20_Context() );
 		fn_00616700_Entry* pEntry = (fn_00616700_Entry*)fProviders[3];
-		hr = pDirectPlay->InitializeConnection( pEntry->fProvider->fn_00618920(), 0 );
+		// HYPOTHESIS: the provider is a tString (the symbol table places 0x00618920 there).
+		hr = pDirectPlay->InitializeConnection( ( (tString*) pEntry->fProvider )->fn_00618920(), 0 );
 		if ( hr < 0 )
 			throw fn_00614460_Error( hr, "Fail Init Modem SP", fn_00619a20_Context() );
 		void* pAddress = 0;

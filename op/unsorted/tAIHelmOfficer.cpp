@@ -4,6 +4,9 @@
 #include <math.h>
 
 #include "tAIHelmOfficer.h"
+// HYPOTHESIS: 0x00419c87 is tEntityShip's (the symbol table places it there); the callers below
+// cast their stand-in to it.
+#include "unsorted/tEntityShip.h"
 #include "tObject_0096eca8.h"
 #include "tNetControl.h"
 #include "Source/network/NetMsgClass.h"
@@ -37,7 +40,7 @@ void tAIHelmOfficer::fn_00515db1()
 {
 	field_0x54 = -1;
 	tObject_0042496f *ship = ((tObject_0042496f *)gObject_008e1060.fn_0042496f(field_0x20));
-	if (field_0x140 == 0 && ship && !ship->fn_00419c87() && ship->field_0x874 != 1)
+	if (field_0x140 == 0 && ship && !((tEntityShip *)ship)->fn_00419c87() && ship->field_0x874 != 1)
 	{
 		tNetMsg_kAdjustSpeed msg;
 		msg.field_0x4 = 0.0f;
@@ -356,7 +359,7 @@ void tAIHelmOfficer::fn_00516879()
 		}
 		else
 		{
-			if (ship->fn_00419c87())
+			if (((tEntityShip *)ship)->fn_00419c87())
 				field_0x10 = 20.0f;
 			else
 				field_0x10 = 8.0f;
