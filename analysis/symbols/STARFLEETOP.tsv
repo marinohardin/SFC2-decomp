@@ -10848,8 +10848,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005629bf	function	nAsyncDatabaseProcedure::tGetFleetData::~tGetFleetData	nAsyncDatabaseProcedure::tGetFleetData	??1tGetFleetData@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x005629ca	function	fn_005629ca		?fn_005629ca@tGetFleetData@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	callers		none
 0x00562d58	function	fn_00562d58					none
-0x00562dbd	function	nAsyncDatabaseProcedure::tGetLoggedOnAICharactersAnyForUpdate::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetLoggedOnAICharactersAnyForUpdate				rtti
-0x00562dd9	function	nAsyncDatabaseProcedure::tGetLoggedOnAICharactersAnyForUpdate::~tGetLoggedOnAICharactersAnyForUpdate	nAsyncDatabaseProcedure::tGetLoggedOnAICharactersAnyForUpdate				rtti
+0x00562dbd	function	nAsyncDatabaseProcedure::tGetLoggedOnAICharactersAnyForUpdate::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetLoggedOnAICharactersAnyForUpdate	??_GtGetLoggedOnAICharactersAnyForUpdate@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00562dd9	function	nAsyncDatabaseProcedure::tGetLoggedOnAICharactersAnyForUpdate::~tGetLoggedOnAICharactersAnyForUpdate	nAsyncDatabaseProcedure::tGetLoggedOnAICharactersAnyForUpdate	??1tGetLoggedOnAICharactersAnyForUpdate@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00562de4	function	fn_00562de4					none
 0x00562f30	function	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs::tGetLoggedOnCharacterIDs	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs	??0tGetLoggedOnCharacterIDs@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	claim		claim
 0x00562fc3	function	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs				rtti
