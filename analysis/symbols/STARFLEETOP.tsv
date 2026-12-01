@@ -8153,7 +8153,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051a6cc	function	fn_0051a6cc	tAISeekingWeaponDefenseOfficer				vtable
 0x0051a91b	function	fn_0051a91b	tAISeekingWeaponDefenseOfficer				vtable
 0x0051a92b	function	fn_0051a92b	tEntity_Tractor				vtable
-0x0051a96a	function	fn_0051a96a					none
+0x0051a96a	function	fn_0051a96a		??0fn_0051a96a_Holder@@QAE@JMM@Z	claim		none
 0x0051aa59	function	tAIShieldReinforcementOfficer::tAIShieldReinforcementOfficer	tAIShieldReinforcementOfficer				rtti
 0x0051aaea	function	tAIShieldReinforcementOfficer::scalar_deleting_destructor	tAIShieldReinforcementOfficer				rtti
 0x0051ab06	function	fn_0051ab06	tAIShieldReinforcementOfficer				vtable
