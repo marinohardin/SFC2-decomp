@@ -18662,7 +18662,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a2f00	function	fn_006a2f00					none
 0x006a2f10	function	fn_006a2f10		??3tBaseItemBag@@SAXPAX@Z	callers		none
 0x006a2f20	function	tStream_Base::mByteOutput	tStream_Base				sdk
-0x006a2f80	function	tStream_Base::mByteInput	tStream_Base	?fn_006a2f80@tStream_BasicFile@@QAEXPAXK@Z	callers		sdk
+0x006a2f80	function	tStream_Base::mByteInput	tStream_Base	?mByteInput@tStream_Base@@QAEEPAXK@Z	add		sdk
 0x006a2fe0	function	tMouseMgr_Ex::mCopyImage	tMouseMgr_Ex				sdk
 0x006a30e0	function	tMouseMgr_Ex::mResetMembers	tMouseMgr_Ex				sdk
 0x006a3140	function	tMouseMgr_Ex::mInit	tMouseMgr_Ex				sdk
