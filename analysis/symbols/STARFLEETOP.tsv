@@ -10856,8 +10856,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00562fdf	function	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs::~tGetLoggedOnCharacterIDs	nAsyncDatabaseProcedure::tGetLoggedOnCharacterIDs	??1tGetLoggedOnCharacterIDs@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00562fea	function	fn_00562fea					none
 0x005630f4	function	fn_005630f4					none
-0x00563159	function	nAsyncDatabaseProcedure::tGetLoggedOnCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetLoggedOnCharacters				rtti
-0x00563175	function	nAsyncDatabaseProcedure::tGetLoggedOnCharacters::~tGetLoggedOnCharacters	nAsyncDatabaseProcedure::tGetLoggedOnCharacters				rtti
+0x00563159	function	nAsyncDatabaseProcedure::tGetLoggedOnCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetLoggedOnCharacters	??_GtGetLoggedOnCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00563175	function	nAsyncDatabaseProcedure::tGetLoggedOnCharacters::~tGetLoggedOnCharacters	nAsyncDatabaseProcedure::tGetLoggedOnCharacters	??1tGetLoggedOnCharacters@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00563180	function	fn_00563180					none
 0x005632a9	function	fn_005632a9					none
 0x0056330e	function	nAsyncDatabaseProcedure::tGetNearbyLoggedOnCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetNearbyLoggedOnCharacters				rtti
