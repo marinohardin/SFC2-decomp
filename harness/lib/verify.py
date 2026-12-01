@@ -28,7 +28,8 @@ import threading
 import sys
 import time
 
-from . import cache, clean, coff, funcs, matched, objclash, paths, source, symtab, target
+from . import (cache, clean, coff, funcs, matched, objclash, paths, source, symtab, target,
+               twoclasses)
 
 EXIT_OK, EXIT_REGRESSION, EXIT_FAILED = 0, 1, 2
 DIFF_ROWS = 12
@@ -670,7 +671,8 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
     report_claim_symbols(rep, data, load_reloc_baseline(RELOC_BASELINE), check_all,
                          symtab.load_claims(), index)
     report_table_breaks(rep, claimed_symbols(rep.results, data, symtab.load_claims()), table,
-                        check_all, {f'0x{a:08x}' for a in claimed_addrs}, index)
+                        check_all, {f'0x{a:08x}' for a in claimed_addrs}, index,
+                        load_reloc_baseline(RELOC_BASELINE))
     if check_all:
         report_claimed_credits(rep, index)
         report_renamed_exact(rep)
@@ -1091,6 +1093,50 @@ CLASS_TEXT = {
 }
 
 
+TWO_CLASSES = 'two-classes'
+
+
+def two_class_breaks(breaks, skip=()):
+    """{_break_key: (break, table scope, relocation scope)} of the breaks that place one function
+    on two different real classes or namespaces (harness/lib/twoclasses.py), leaving out a
+    `folded` break and a break whose class is in `skip`. The evidence's class names are read
+    only when a break has two different scopes."""
+    out, known = {}, None
+    for b in breaks:
+        if b['class'] == 'folded' or b['class'] in skip or _break_key(b) in out:
+            continue
+        ts, rs = twoclasses.scope(b['claimed']), twoclasses.scope(b['symbol'])
+        if not ts or not rs or ts == rs:
+            continue
+        if known is None:
+            known = twoclasses.known_names()
+        v = twoclasses.verdict(b['claimed'], b['symbol'], known)
+        if v:
+            out[_break_key(b)] = (b, v[0], v[1])
+    return out
+
+
+def report_two_classes(rep, found, listed, claimed_target):
+    """An ERROR for each break of two_class_breaks (`found`) the baseline does not list, with
+    what to do in the same pull request; returns how many the baseline listed."""
+    tolerated, decls = 0, None
+    for key, (b, ts, rs) in sorted(found.items()):
+        if key in listed:
+            tolerated += 1
+            continue
+        if decls is None:
+            from . import standins
+            decls = standins.tree_declarations(paths.REPO)
+        header = twoclasses.declaring_header(ts, twoclasses.member(b['claimed']), decls)
+        rep.add('ERROR', f'{b["function"]} relocation +0x{b["offset"]:x} names {b["symbol"]} on '
+                f'{rs}, but {b["target"]} is {b["claimed"]} on {ts} '
+                f'({"the claim" if claimed_target else "the symbol table"}): one function on two '
+                f'real classes ({TWO_CLASSES}); fix it in this pull request: '
+                + twoclasses.advice(b, ts, rs, header, claimed_target))
+        rep.failed = True
+    return tolerated
+
+
 def report_claim_symbols(rep, data, baseline, check_all, table=None, evidence=None):
     """Lines for claim_symbol_breaks, each sorted into a class by classify_break, from the unit
     objects the run built (rep.objects) and `evidence` (the funcs.FunctionIndex). A break of an
@@ -1136,6 +1182,9 @@ def report_claim_symbols(rep, data, baseline, check_all, table=None, evidence=No
                     f'but {b["target"]} is claimed as {b["claimed"]}; declare it as its claim '
                     'does (the class and header that define it), not again under another name')
     tolerated = 0
+    # Under --all, a break that places the claim on two real classes fails too (two_class_breaks).
+    two = two_class_breaks(rep.claim_breaks, skip=CLASS_ERRORS) if check_all else {}
+    tolerated += report_two_classes(rep, two, listed, claimed_target=True)
     for b in errors:
         if _break_key(b) in listed:
             tolerated += 1
@@ -1170,6 +1219,10 @@ def report_claim_symbols(rep, data, baseline, check_all, table=None, evidence=No
     scored_fns = {res['address'] for res in rep.results if res.get('exact')}
     for b in baseline:
         if not (check_all or b['function'] in scored_fns):
+            continue
+        if b['target'] not in claims:
+            continue        # a row for an unclaimed target: report_table_breaks judges it
+        if _break_key(b) in two:
             continue
         cls = now.get(_break_key(b))
         if cls is None:
@@ -1267,7 +1320,7 @@ def report_renamed_exact(rep, base=None):
         rep.failed = True
 
 
-def report_table_breaks(rep, claims, rows, check_all, own, evidence):
+def report_table_breaks(rep, claims, rows, check_all, own, evidence, baseline=()):
     """Relocations that reach an unclaimed function by another symbol than its table row's
     (claim_symbol_breaks against table_targets), sorted into the break classes of
     classify_break. Only the session's own function (`own`, the addresses of the functions the
@@ -1279,30 +1332,47 @@ def report_table_breaks(rep, claims, rows, check_all, own, evidence):
     the run, naming the table's symbol; a `stand-in` against one goes to rep.standins (the Stop
     hook refuses it, unless the function is exact and the break was already there at the start);
     a `folded` or `own-object` one, and any break against a provisional `callers` symbol, is a
-    WARN line. Sets rep.table_breaks."""
+    WARN line. Sets rep.table_breaks.
+
+    Under --all one case fails for every exact function: a break that places the function on two
+    different real classes or namespaces (two_class_breaks), unless `baseline` (the relocation
+    baseline's rows) lists it; a baseline row for an unclaimed target that is no longer such a
+    break is a WARN line asking for its removal."""
     targets = table_targets(rows, claims)
     rep.table_breaks = []
-    if not targets:
-        return
     if check_all:
         results = [r for r in rep.results if r.get('exact')]
     else:
         results = [r for r in rep.results if r['address'] in (own or ())]
-    breaks = claim_symbol_breaks(results, targets, exact_only=False)
-    if not breaks:
-        return
+    breaks = claim_symbol_breaks(results, targets, exact_only=False) if targets else []
     units = {res['address']: res['unit'] for res in rep.results}
-    defined = defined_symbols(rep.objects)
+    defined = defined_symbols(rep.objects) if breaks else {}
     for b in breaks:
         b['class'], b['detail'] = classify_break(b, units.get(b['function']), defined, evidence)
     rep.table_breaks = breaks
     if check_all:
-        by_class = {}
-        for b in breaks:
-            by_class[b['class']] = by_class.get(b['class'], 0) + 1
-        rep.add('WARN', f'{len(breaks)} relocations of exact functions name another symbol than '
-                f'the symbol table has at an unclaimed target ({", ".join(f"{n} {c}" for c, n in sorted(by_class.items()))}); '
-                f'written to {TABLE_BREAKS_FILE}; only the function a session works on is held to it')
+        if breaks:
+            by_class = {}
+            for b in breaks:
+                by_class[b['class']] = by_class.get(b['class'], 0) + 1
+            rep.add('WARN', f'{len(breaks)} relocations of exact functions name another symbol than '
+                    f'the symbol table has at an unclaimed target ({", ".join(f"{n} {c}" for c, n in sorted(by_class.items()))}); '
+                    f'written to {TABLE_BREAKS_FILE}; only the function a session works on is held '
+                    f'to it, except one on two real classes ({TWO_CLASSES})')
+        listed = {_break_key(b) for b in baseline}
+        two = two_class_breaks(breaks)
+        tolerated = report_two_classes(rep, two, listed, claimed_target=False)
+        if tolerated:
+            rep.add('INFO', f'{tolerated} relocations place an unclaimed function on another real '
+                    f'class than the symbol table, as {_shown(RELOC_BASELINE)} lists')
+        for b in baseline:
+            if b['target'] in claims or _break_key(b) in two:
+                continue
+            rep.add('WARN', f'{_shown(RELOC_BASELINE)} lists {b["function"]} +0x{b["offset"]:x} '
+                    f'{b["symbol"]} -> {b["target"]}, which no longer places an unclaimed '
+                    f'function on two real classes: remove the row')
+        return
+    if not breaks:
         return
     exact = {r['address'] for r in results if r.get('exact')}
     startup = startup_table_breaks()

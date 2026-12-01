@@ -157,6 +157,24 @@ An interrupted run (Ctrl-C) stops the compiles it started, in every worker, and 
    | `stand-in` | the symbol is defined in no other object and the evidence does not place it elsewhere (an invented class or signature): resolved by name or by address | `WARN`, one summary line, never fails | nothing needed; declaring the callee as its claim does removes it |
    | `own-object` | the symbol is defined in the caller's own object (an inline or template instance emitted there) | `WARN`, one summary line, never fails | nothing needed; **unresolved**: whether a consumer binds the call to that local body or to the exe's address is for the consumer's maintainer to say |
 
+   **Two real classes** (`--all` only; `lib/twoclasses.py`, `two_class_breaks` in
+   `lib/verify.py`). One case of any class but `folded` (and not already an error) also fails an
+   `--all`, for every exact function, whether the target is claimed (the claim's symbol) or not
+   (the symbol table's, any evidence, from `report_table_breaks`): the two symbols place the
+   function on two different classes or namespaces, and both are real. A scope is real when none
+   of its components is a stand-in as the harness already judges one: a placeholder name of
+   `lib/standins.py` (`fn_<address>_<Word>`, `c_...`, `<name>_<address>`), a `t...` class no
+   evidence knows (`standins.kind_of`), a placeholder of the symbol table's rules (`tObject_<address>`,
+   `c_<Class>_Field<N>`, `vfunction<N>`), or any name holding eight hex digits. A free function
+   with no namespace is on no class. Everything else stays as it was: a stand-in on either side,
+   a different signature on the same class, a free function against a member, and a `folded`
+   break warn only. The `ERROR` line names both classes and says what to do in the same pull
+   request: call the callee through the header under `op/` that declares it on the table's class
+   (named when one declares the class and mentions the function), or, if the caller's class is
+   the right one, `python3 tools/symbols.py replace <target> <symbol> --reason ...` (for a claimed
+   target: move the claim). Known cases are rows of the relocation baseline below; a row for an
+   unclaimed target that is no longer such a break is a `WARN` asking for its removal.
+
    An error is a line naming the function, the relocation offset, the symbol, the exe address,
    the claimed symbol and the reason. The claim's symbol is the one the run's rebuild of its
    unit defines; a matched-set `symbol` field is only a fallback, because it is rewritten only
@@ -707,7 +725,8 @@ is first-writer-wins: a session that calls the function through another symbol i
 `wrong-function` fail the run with the table's symbol in the message; a `stand-in` goes to the
 Stop hook; `folded` and `own-object` warn). A `callers` symbol is provisional and only warns. The
 rule holds for the session's own function only: under `--all` the breaks are counted in one
-`WARN` line and written to `<build>/table_breaks.tsv`, never failed, and nothing is added to
+`WARN` line and written to `<build>/table_breaks.tsv`, and only one case fails: a function placed
+on two real classes (step 8, "Two real classes"), whose known cases are rows of
 `analysis/results/reloc_baseline.tsv`.
 
 ### An `other-object` error on a standard-library instance claimed under a stand-in name
