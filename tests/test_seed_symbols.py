@@ -214,6 +214,30 @@ def test_an_existing_non_claim_symbol_is_kept_and_a_different_seed_value_reporte
     assert stats['kept'] == [('0x00401010', '?Hold2@tTestShip@@QAEXXZ', '?Hold@tTestShip@@QAEXXZ')]
 
 
+def test_the_class_replace_gave_a_kept_add_symbol_survives_a_seed(tmp_path):
+    rows, _ = run(tmp_path)
+    existing = {r['address']: dict(r) for r in rows
+                if r['address'] in ('0x00401020', '0x00401030', '0x00401120', '0x00401050')}
+    # replace's result: the add symbol and the class it decodes to, on a row with no other class
+    existing['0x00401030'].update(symbol='?Lock@tTestShip@@QAEXXZ', symbol_evidence='add',
+                                  **{'class': 'tTestShip'})
+    # a class that is not the symbol's is not kept
+    existing['0x00401120'].update(symbol='?fn_00401120@tTestShip@@QAEXXZ', symbol_evidence='add',
+                                  **{'class': 'tOther'})
+    # a callers symbol is not replace's: its class is recomputed as before
+    existing['0x00401020'].update(**{'class': 'tTestShip'})
+    # a class from other evidence (a vtable) wins over the symbol's
+    existing['0x00401050'].update(symbol='?fn_00401050@tTestShip@@QAEXXZ', symbol_evidence='add',
+                                  **{'class': 'tTestShip'})
+    got = by_address(run(tmp_path, existing=existing)[0])
+    assert [(a, got[a]['class'], got[a]['evidence']) for a in sorted(existing)] == [
+        ('0x00401020', '', 'none'),
+        ('0x00401030', 'tTestShip', 'none'),
+        ('0x00401050', 'tBase', 'vtable'),
+        ('0x00401120', '', 'none')]
+    assert by_address(run(tmp_path, existing=existing, reseed=True)[0])['0x00401030']['class'] == ''
+
+
 def test_reseed_takes_the_seeds_values_and_drops_declarations(tmp_path):
     rows, _ = run(tmp_path)
     existing = {r['address']: dict(r) for r in rows if r['address'] == '0x00401010'}

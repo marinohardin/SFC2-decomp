@@ -239,6 +239,14 @@ def seed(index, claim_syms, claimed, vtables, bases, results, existing=None, res
         name, cls, ev = level1(fn, claim_syms.get(key, ('', ''))[0], index, vt_entries, bases,
                                stats)
         decl = existing[key]['declaration'] if key in existing and not reseed else ''
+        old = existing.get(key) if not reseed else None
+        if old and a in kept and src == 'add' and not cls and old['class'] \
+                and ev in tool.PLACEHOLDER_EVIDENCE:
+            # The class `replace` set from a kept add symbol, where no other evidence gives one:
+            # it follows the symbol, so it survives the landing with it.
+            d = tool.decode_symbol(sym)
+            if d and d[1] == old['class']:
+                cls = old['class']
         if sym:
             stats['symbol'][src] = stats['symbol'].get(src, 0) + 1
         rows.append(dict(address=key, kind=fn.kind, name=name, **{'class': cls}, symbol=sym,

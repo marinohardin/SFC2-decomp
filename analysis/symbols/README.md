@@ -81,8 +81,9 @@ rebuild, then replace. It also refuses a `claim` row (the landing owns it), a `m
 row with no symbol (use `add`), a symbol with a placeholder class (the rule `add --callee`
 applies), a symbol held at another address, and a symbol whose name disagrees with a named row.
 The reason is printed, not stored (the table has no column for it), and belongs in the commit
-message. The landing's seed recomputes the `class` column of a row that is not claimed, so the
-class `replace` sets is reset there; the symbol is kept.
+message. The landing's seed recomputes the `class` column of a row that is not claimed, but keeps
+a class that a kept `add` symbol decodes to when no other evidence (a vtable, a name) gives one,
+so the class `replace` sets survives a landing with its symbol; a `--reseed` drops it.
 
 ## One body under several names
 

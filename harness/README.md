@@ -668,8 +668,8 @@ function's relocation names at that address in the last `--all` of the current t
 changed to the right declaration first and the table follows. It refuses a `claim` row (the
 landing owns it), a `mangled` row, an empty row (`add` fills those), a symbol with a placeholder
 class, and a symbol held at another address. The new symbol gets evidence `add`; the `class`
-column follows it when it was empty or the old symbol's, as `reclass` would set it, but the
-landing's seed recomputes that column, so the class is reset there (the symbol is kept). The
+column follows it when it was empty or the old symbol's, as `reclass` would set it, and the
+landing's seed keeps it while the row keeps that symbol and no other evidence gives a class. The
 reason is printed for the commit message; the table has no column for it
 (`analysis/symbols/README.md`).
 
