@@ -34,3 +34,22 @@ void fn_0051d54d_Holder::fn_0051d54d()
         m00 = 0;
     }
 }
+
+// HYPOTHESIS: a small record of one byte and three dwords; names unknown
+struct fn_0051d561_Record {
+    char m00;
+    long m04;
+    long m08;
+    long m0c;
+    fn_0051d561_Record* fn_0051d561(char a, long b, long c, long d);
+};
+
+// FUNCTION: STARFLEETOP 0x0051d561
+fn_0051d561_Record* fn_0051d561_Record::fn_0051d561(char a, long b, long c, long d)
+{
+    m00 = a;
+    m04 = b;
+    m08 = c;
+    m0c = d;
+    return this;
+}
