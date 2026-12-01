@@ -5451,6 +5451,7 @@ address	size	symbol	source	modes	decorated
 0x0067cf10	91	tObjBase::vfunction36(int,int)	unsorted/tObjBase.cpp	partial	?vfunction36@tObjBase@@UAE_NHH@Z
 0x0067cf70	179	tObjBase::fn_0067cf70(c_tObjBase_Field4C *,unsigned char)	unsorted/tObjBase.cpp	vc6 guest	?fn_0067cf70@tObjBase@@QAEXPAUc_tObjBase_Field4C@@E@Z
 0x0067d160	91	tObjBase::vfunction30()	unsorted/tObjBase.cpp	vc6 guest	?vfunction30@tObjBase@@UAEXXZ
+0x0067d1c0	264	tObjBase::vfunction31(c_tListBox_Base_Event *)	unsorted/tObjBase.cpp	vc6 guest	?vfunction31@tObjBase@@UAE_NPAUc_tListBox_Base_Event@@@Z
 0x0067d2d0	59	tVisObject::fn_0067d2d0(tVisObject *)	unsorted/tObjBase.cpp	vc6 guest	?fn_0067d2d0@tVisObject@@QAE_NPAV1@@Z
 0x0067d310	54	tObjBase::fn_0067d310(tObjBase *)	unsorted/tObjBase.cpp	vc6 guest	?fn_0067d310@tObjBase@@QAE_NPAV1@@Z
 0x0067d350	76	tObjBase::vfunction2(tObjBase *)	unsorted/tObjBase.cpp	vc6 guest	?vfunction2@tObjBase@@UAE_NPAV1@@Z

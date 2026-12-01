@@ -113,7 +113,7 @@ char __fastcall fn_005229b9(fn_0090bed4_Object *self, int, tEntity *pEntity)
 	vfunction33_result *pOwner = (vfunction33_result *)pEntity;
 	tObject_0051c668 *pObject = (tObject_0051c668 *)self->fn_00523543(pOwner->field_60);
 	if (pObject != 0) {
-		int value = pOwner->fn_00410223();
+		int value = ((const tShip *)pOwner)->fn_00410223();
 		pObject->fn_0051c668(value);
 	}
 	int id = pOwner->fn_00410231();

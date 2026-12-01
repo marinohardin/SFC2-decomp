@@ -209,6 +209,42 @@ void tObjBase::vfunction30()
 	field_18 = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0067d1c0
+bool tObjBase::vfunction31( c_tListBox_Base_Event *event )
+{
+	if ( field_54 && field_54( event, this ) )
+		return true;
+	if ( event->field_00 >= 1 && event->field_00 <= 7 && field_2C )
+	{
+		if ( field_2C->field_54 && field_2C->field_54( event, field_2C ) )
+			return true;
+		if ( field_2C->vfunction31( event ) )
+			return true;
+		int x = event->field_04;
+		int y = event->field_08;
+		for ( tVisObject *child = field_24; child; child = child->field_04 )
+		{
+			if ( ( child->field_40 & 1 ) && ( child->field_40 & 4 )
+				&& ( ( child->field_40 & 0x10 ) || child->vfunction36( x, y ) ) )
+			{
+				if ( child->field_54 && child->field_54( event, child ) )
+					return true;
+				if ( child->vfunction31( event ) )
+					return true;
+			}
+		}
+		return false;
+	}
+	for ( tVisObject *child = field_24; child; child = child->field_04 )
+	{
+		if ( child->field_54 && child->field_54( event, child ) )
+			return true;
+		if ( child->vfunction31( event ) )
+			return true;
+	}
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x0067d2d0
 bool tVisObject::fn_0067d2d0( tVisObject *object )
 {
