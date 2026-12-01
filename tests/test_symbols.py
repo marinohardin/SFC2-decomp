@@ -681,3 +681,82 @@ def test_replace_refuses_a_placeholder_class_and_a_symbol_held_elsewhere(tmp_pat
     rc, out = replace_run(tmp_path, capsys, '0x00401010', FIRE)
     assert (rc, out) == (1, f'ERROR symbol {FIRE} is already at 0x00401000\n')
     assert table.read_bytes() == text.encode()
+
+
+# --- fold ----------------------------------------------------------------------------------------
+
+PRIMARY = '0x00401010\tfunction\tfn_00401010\ttTestPanel\t?fn_00401010@tTestPanel@@QAEXXZ\tadd\t\tvtable'
+SECOND = '?fn_00401010@tTestShip@@QBEXXZ'
+FOLDED = '0x00401010\tfolded\tfn_00401010\ttTestShip\t?fn_00401010@tTestShip@@QBEXXZ\tadd\t\tnone'
+
+
+def fold_run(tmp_path, capsys, *args):
+    return run(tmp_path, capsys, 'fold', *args, '--reason', 'one getter, read from the exe',
+               '--build', str(tmp_path / 'build'), '--src-root', str(tmp_path / 'op'),
+               '--functions', str(tmp_path / 'functions.csv'))
+
+
+def fold_setup(tmp_path, monkeypatch, names=(SECOND,), primary=PRIMARY):
+    table, functions = setup(tmp_path, GOOD.replace(ROW_PLAIN, primary))
+    if not (tmp_path / 'build').exists():
+        replace_build(tmp_path, names=names)
+    else:
+        (tmp_path / 'build' / 'table_breaks.tsv').write_text(
+            'function\toffset\tsymbol\ttarget\tclaimed\tclass\n'
+            + ''.join(f'0x00401000\t0x1{i}\t{n}\t0x00401010\t?x@@YAXXZ\tstand-in\n'
+                      for i, n in enumerate(names)))
+    from harness.lib import twoclasses
+    monkeypatch.setattr(twoclasses, 'known_names', lambda: {'tTestPanel', 'tTestShip', 'tTestBig'})
+    return table, functions
+
+
+def test_fold_writes_a_folded_row_after_the_primary_and_check_passes(tmp_path, capsys, monkeypatch):
+    table, functions = fold_setup(tmp_path, monkeypatch)
+    rc, out = fold_run(tmp_path, capsys, '0x00401010', SECOND, '--confirm-identical')
+    assert (rc, out) == (0, f'0x00401010: 20 bytes in {functions}\n'
+                            f'0x00401010: folded {SECOND} under ?fn_00401010@tTestPanel@@QAEXXZ '
+                            '(one getter, read from the exe)\n')
+    assert table.read_bytes() == GOOD.replace(ROW_PLAIN, PRIMARY + '\n' + FOLDED).encode()
+    rc, out = run(tmp_path, capsys, 'check', '--functions', str(functions),
+                  '--build', str(tmp_path / 'nobuild'), '--src-root', str(tmp_path / 'op'))
+    assert (rc, out) == (0, f'ok: 5 rows in {table}\n')
+
+
+def test_fold_requires_confirm_identical_over_16_bytes(tmp_path, capsys, monkeypatch):
+    table, functions = fold_setup(tmp_path, monkeypatch)      # 0x00401010 is 20 bytes long
+    rc, out = fold_run(tmp_path, capsys, '0x00401010', SECOND)
+    assert (rc, out) == (1, f'0x00401010: 20 bytes in {functions}\n'
+                            'ERROR 0x00401010 is over 16 bytes: compare the bodies the names '
+                            'stand for, then pass --confirm-identical\n')
+    assert FOLDED not in table.read_text()
+
+
+def test_fold_refuses_without_build_evidence(tmp_path, capsys, monkeypatch):
+    table, _ = fold_setup(tmp_path, monkeypatch, names=('?fn_00401010@tTestBig@@QAEXXZ',))
+    rc, out = fold_run(tmp_path, capsys, '0x00401010', SECOND, '--confirm-identical')
+    assert rc == 1 and out.splitlines()[-1] == (
+        f'ERROR no exact function of the last build names {SECOND} at 0x00401010 (they name '
+        '?fn_00401010@tTestBig@@QAEXXZ): a folded row records a name exact callers use')
+    assert FOLDED not in table.read_text()
+
+
+def test_fold_refuses_a_placeholder_or_stand_in_class(tmp_path, capsys, monkeypatch):
+    for bad, why in (('?fn_00401010@tObject_00401010@@QAEXXZ', 'placeholder-class'),
+                     ('?fn_00401010@tNobodyKnows@@QAEXXZ', 'stand-in-class')):
+        fold_setup(tmp_path, monkeypatch, names=(bad,))
+        rc, out = fold_run(tmp_path, capsys, '0x00401010', bad, '--confirm-identical')
+        assert (rc, out) == (1, f'ERROR {bad} is not accepted for 0x00401010 ({why}): a folded '
+                                'row names a real class or none\n')
+
+
+def test_fold_refuses_a_duplicate_and_a_primary_without_a_real_symbol(tmp_path, capsys, monkeypatch):
+    fold_setup(tmp_path, monkeypatch)
+    assert fold_run(tmp_path, capsys, '0x00401010', SECOND, '--confirm-identical')[0] == 0
+    rc, out = fold_run(tmp_path, capsys, '0x00401010', SECOND, '--confirm-identical')
+    assert (rc, out) == (1, f'ERROR symbol {SECOND} is already in the table (0x00401010 folded)\n')
+    rc, out = fold_run(tmp_path, capsys, '0x00401010', FIRE, '--confirm-identical')
+    assert (rc, out) == (1, f'ERROR symbol {FIRE} is already in the table (0x00401000 function)\n')
+    fold_setup(tmp_path, monkeypatch, primary=ROW_PLAIN)
+    rc, out = fold_run(tmp_path, capsys, '0x00401010', SECOND, '--confirm-identical')
+    assert (rc, out) == (1, 'ERROR 0x00401010 has no symbol: a body is folded under a real '
+                            'primary symbol only (replace or claim it first)\n')

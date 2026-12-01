@@ -156,11 +156,13 @@ def caller_symbols(results, index, claimed):
     return out
 
 
-def seed(index, claim_syms, claimed, vtables, bases, results, existing=None, reseed=False):
+def seed(index, claim_syms, claimed, vtables, bases, results, existing=None, reseed=False,
+         folded=()):
     """(rows, stats) for the table. claim_syms {address text: (symbol, file)}, claimed the
     addresses a FUNCTION annotation claims, vtables [(vtable, class, function address text)],
     bases {class: set of base classes}, results the build's result dicts, existing {address
-    text: row} of the table so far."""
+    text: row} of the table so far. `folded`: the table's folded rows (tools/symbols.py fold),
+    kept as they are in both modes while their address has a row."""
     existing = existing or {}
     claim_syms = {k: v for k, v in claim_syms.items() if int(k, 16) in claimed}
     vt_entries = {}
@@ -241,6 +243,8 @@ def seed(index, claim_syms, claimed, vtables, bases, results, existing=None, res
             stats['symbol'][src] = stats['symbol'].get(src, 0) + 1
         rows.append(dict(address=key, kind=fn.kind, name=name, **{'class': cls}, symbol=sym,
                          symbol_evidence=src, declaration=decl, evidence=ev))
+    have = {r['address'] for r in rows}
+    rows += [dict(r) for r in folded if r['address'] in have]
     return sorted(rows, key=tool.sort_key), stats
 
 
@@ -338,10 +342,11 @@ def main(argv=None):
     claimed = {x for x, anns in source.scan_annotations(a.src_root, a.module).items()
                if any(n.kind == 'FUNCTION' for n in anns)}
     claim_syms = symtab.load_claims(table)
-    existing = {r['address']: r for r in tool.read_rows(a.out) if r['kind'] != 'folded'} \
-        if os.path.isfile(a.out) else {}
+    old_rows = tool.read_rows(a.out) if os.path.isfile(a.out) else []
+    existing = {r['address']: r for r in old_rows if r['kind'] != 'folded'}
+    folded = [r for r in old_rows if r['kind'] == 'folded']
     rows, stats = seed(index, claim_syms, claimed, vtables, bases, load_results(a.build),
-                       existing, a.reseed)
+                       existing, a.reseed, folded)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     tool.write_atomic(a.out, tool.format_rows(rows))
     tool.write_atomic(a.report, report_text(rows, stats))

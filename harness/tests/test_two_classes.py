@@ -6,7 +6,7 @@ import struct
 import pytest
 
 from conftest import FakeIndex, make_pe
-from harness.lib import coff, paths, target, twoclasses, verify
+from harness.lib import coff, funcs, paths, symtab, target, twoclasses, verify
 
 FN, CALLEE = 0x401000, 0x401200
 TABLE_SYM = '?fn_00401200@tTestPanel@@QAEXXZ'      # what the table has at CALLEE
@@ -135,3 +135,32 @@ def test_the_real_test_reuses_the_harness_stand_in_patterns():
                  'tTestPanel::tObject_00401000'):
         assert not twoclasses.is_real(name, known), name
     assert not twoclasses.is_real('', known)
+
+
+def folded_index(tmp_path, *folded_symbols):
+    """The evidence after the symbol table's folded rows are read (symtab.load_folded and
+    FunctionIndex.add_folded, as verify.run does)."""
+    rows = ['address\tkind\tname\tclass\tsymbol\tsymbol_evidence\tdeclaration\tevidence',
+            f'0x00401200\tfunction\tfn_00401200\ttTestPanel\t{TABLE_SYM}\tadd\t\tnone']
+    rows += [f'0x00401200\tfolded\tfn_00401200\t\t{s}\tadd\t\tnone' for s in folded_symbols]
+    path = tmp_path / 'T.tsv'
+    path.write_text('\n'.join(rows) + '\n')
+    folded = symtab.load_folded(str(path))
+    assert folded == ({0x401200: {TABLE_SYM, *folded_symbols}} if folded_symbols else {})
+    index = FakeIndex()
+    funcs.FunctionIndex.add_folded(index, folded)
+    return index
+
+
+def test_a_folded_row_naming_the_relocations_symbol_makes_the_break_folded(tmp_path):
+    rep = run(OTHER_REAL, evidence=folded_index(tmp_path, OTHER_REAL))
+    assert [b['class'] for b in rep.table_breaks] == ['folded']
+    assert not rep.failed and errors(rep) == []
+
+
+def test_a_folded_row_naming_another_symbol_changes_nothing(tmp_path):
+    rep = run(OTHER_REAL, evidence=folded_index(tmp_path, '?fn_00401200@tTestBig@@QAEXXZ'))
+    assert [b['class'] for b in rep.table_breaks] == ['wrong-function']
+    assert rep.failed and 'two-classes' in errors(rep)[0]
+    rep = run(OTHER_REAL, evidence=folded_index(tmp_path))
+    assert [b['class'] for b in rep.table_breaks] == ['stand-in'] and rep.failed

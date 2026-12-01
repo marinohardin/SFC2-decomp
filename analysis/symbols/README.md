@@ -23,8 +23,8 @@ A placeholder is never evidence: a name or class component such as `fn_<address>
 name (`tVtbl_<address>` is the one placeholder class, naming a vtable that has no evidence name).
 
 Level 1 (`address` to `evidence`) is complete from the start. Level 2 (`symbol`, `declaration`)
-fills in as it becomes known. One address has one primary row; only a `folded` row (for later
-hand or tool use; the seed writes none) may repeat an address, and one symbol appears once in
+fills in as it becomes known. One address has one primary row; only a `folded` row (written by
+`fold`, below; the seed writes none and keeps those it finds) may repeat an address, and one symbol appears once in
 the whole table.
 
 ## Who edits it
@@ -36,6 +36,7 @@ python3 tools/symbols.py check
 python3 tools/symbols.py add <address> <symbol> [--declaration TEXT]
 python3 tools/symbols.py reclass <address> <class> --evidence TEXT [--force]
 python3 tools/symbols.py replace <address> <symbol> --reason TEXT
+python3 tools/symbols.py fold <address> <symbol> --reason TEXT [--confirm-identical]
 python3 tools/symbols.py show <address>...
 ```
 
@@ -80,7 +81,24 @@ rebuild, then replace. It also refuses a `claim` row (the landing owns it), a `m
 row with no symbol (use `add`), a symbol with a placeholder class (the rule `add --callee`
 applies), a symbol held at another address, and a symbol whose name disagrees with a named row.
 The reason is printed, not stored (the table has no column for it), and belongs in the commit
-message.
+message. The landing's seed recomputes the `class` column of a row that is not claimed, so the
+class `replace` sets is reset there; the symbol is kept.
+
+## One body under several names
+
+The original's linker shares one body among identical functions, so one address can be called
+under several real names (a four-byte getter of many classes, say). `python3 tools/symbols.py fold
+<address> <symbol> --reason TEXT` records a second name as a `folded` row right after the
+address's primary row: name `fn_<address>`, evidence `none`, the class the symbol decodes to,
+`symbol_evidence` `add`. It has the same evidence gate as `replace` (an exact function's
+relocation names the symbol at the address in the current tree's last `--all`), and it refuses a
+placeholder or stand-in class (the harness's classifier, `harness/lib/twoclasses.py`), a symbol
+already anywhere in the table, and an address whose primary row has no real symbol. A wrong fold
+silences the harness's checks for that name, so `fold` prints the function's size from
+`functions.csv` and refuses one over 16 bytes unless `--confirm-identical` says that a person
+compared the bodies the names stand for. The reason is printed, not stored. The seed keeps folded
+rows in both modes; the harness (`symtab.load_folded`, `funcs.add_folded`) counts every name of
+such an address as known there, so a call through any of them is classed `folded`.
 
 ## The data symbols: `STARFLEETOP.data.tsv`
 

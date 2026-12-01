@@ -151,6 +151,27 @@ def load_table(src=None):
     return out
 
 
+def load_folded(src=None):
+    """{address int: set of symbols} for each address with folded rows in the committed symbol
+    table (tools/symbols.py fold): the folded rows' symbols and the primary row's. {} without a
+    table or folded rows."""
+    src = src or paths.SYMBOL_TABLE
+    try:
+        with open(src, encoding='utf-8', newline='') as f:
+            rows = list(csv.DictReader(f, delimiter='\t'))
+    except FileNotFoundError:
+        return {}
+    primary = {r['address']: r['symbol'] for r in rows if r.get('kind') != 'folded'}
+    out = {}
+    for r in rows:
+        if r.get('kind') == 'folded' and r.get('symbol'):
+            names = out.setdefault(int(r['address'], 16), set())
+            names.add(r['symbol'])
+            if primary.get(r['address']):
+                names.add(primary[r['address']])
+    return out
+
+
 def tool():
     """tools/symbols.py as a module: the table's rules (which symbols may be written) live there."""
     import importlib.util

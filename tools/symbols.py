@@ -12,6 +12,8 @@ analysis/scripts/seed_symbols.py.
     python3 tools/symbols.py [--table T] reclass <address> <class> --evidence TEXT [--force]
     python3 tools/symbols.py [--table T] replace <address> <symbol> --reason TEXT
                                                  [--build B] [--src-root R]
+    python3 tools/symbols.py [--table T] fold <address> <symbol> --reason TEXT
+                                                 [--confirm-identical] [--build B] [--src-root R]
     python3 tools/symbols.py [--table T] show <address>...
 
 `check` compares the table with <build>/symbols.tsv only when the build was made from the tree
@@ -684,6 +686,97 @@ def cmd_replace(a):
     return 0
 
 
+# A body larger than this is not taken as shared by several names without a person's word that
+# the bodies were compared (`fold --confirm-identical`).
+FOLD_SIZE_UNCONFIRMED = 16
+
+
+def function_size(functions_csv, address):
+    """The size functions.csv gives the function at `address` (text), or None."""
+    with open(functions_csv, newline='') as f:
+        for r in csv.DictReader(f):
+            if f'0x{int(r["address"], 16):08x}' == address:
+                return int(r.get('size') or 0)
+    return None
+
+
+def cmd_fold(a):
+    """Record a second real symbol for a body the original shares under several names: a
+    `folded` row after the address's primary row. The reason is printed, not stored."""
+    table = a.table or default_table()
+    from harness.lib import paths
+    build = a.build or paths.BUILD
+    src_root = a.src_root or paths.SRC_ROOT
+    functions = a.functions or paths.FUNCTIONS_CSV
+    try:
+        address = address_text(a.address)
+    except ValueError as e:
+        print(f'ERROR {e}')
+        return 1
+    symbol, reason = a.symbol, a.reason.strip()
+    if not reason or '\t' in reason or '\n' in reason:
+        print('ERROR --reason must be a one-line note that says how the bodies are known to be one')
+        return 1
+    if not plausible_symbol(symbol) or symbol.startswith(PER_UNIT_PREFIXES + ('__imp_', '_imp_')):
+        print(f'ERROR {symbol!r} is not a plausible MSVC symbol for a function')
+        return 1
+    ok, why = callee_verdict(symbol, int(address, 16))
+    d = decode_symbol(symbol)
+    if ok and d:
+        from harness.lib import twoclasses
+        scope = split_qualified(d[0])[0]
+        if scope and not twoclasses.is_real(scope, twoclasses.known_names()):
+            ok, why = False, 'stand-in-class'
+    if not ok:
+        print(f'ERROR {symbol} is not accepted for {address} ({why}): a folded row names a real '
+              'class or none')
+        return 1
+    with open(table, encoding='utf-8', newline='') as f:
+        lines = f.read().split('\n')
+    primary, held = None, []
+    for line in lines[1:]:
+        cells = line.split('\t')
+        if len(cells) != len(COLUMNS):
+            continue
+        if cells[0] == address and cells[1] != 'folded':
+            primary = cells
+        if cells[4] == symbol:
+            held.append(f'{cells[0]} {cells[1]}')
+    if primary is None:
+        print(f'ERROR {address} has no row in {shown(table)}')
+        return 1
+    if held:
+        print(f'ERROR symbol {symbol} is already in the table ({", ".join(held)})')
+        return 1
+    if not primary[4] or not callee_verdict(primary[4], int(address, 16))[0]:
+        print(f'ERROR {address} has {"no symbol" if not primary[4] else "the placeholder symbol " + primary[4]}: '
+              'a body is folded under a real primary symbol only (replace or claim it first)')
+        return 1
+    size = function_size(functions, address)
+    print(f'{address}: {size if size is not None else "unknown"} bytes in {shown(functions)}')
+    if (size is None or size > FOLD_SIZE_UNCONFIRMED) and not a.confirm_identical:
+        print(f'ERROR {address} is over {FOLD_SIZE_UNCONFIRMED} bytes: compare the bodies the '
+              'names stand for, then pass --confirm-identical')
+        return 1
+    from harness.lib import symtab
+    if not symtab.build_is_current(build, src_root, symtab.BREAKS_IDENTITY_FILE):
+        print('ERROR the relocation records in the build folder are not of the current source '
+              'tree: run harness/build-and-verify.sh --all first, so they say what the tree names')
+        return 1
+    named = build_names(build, address)
+    if not named or symbol not in named:
+        print(f'ERROR no exact function of the last build names {symbol} at {address}'
+              + (f' (they name {", ".join(sorted(named))})' if named else '')
+              + ': a folded row records a name exact callers use')
+        return 1
+    cls = d[1] if d else ''
+    row = [address, 'folded', 'fn_' + address[2:], cls, symbol, 'add', '', 'none']
+    rows = read_rows(table) + [dict(zip(COLUMNS, row))]
+    write_atomic(table, format_rows(rows))
+    print(f'{address}: folded {symbol} under {primary[4]} ({reason})')
+    return 0
+
+
 def read_result_symbols(path):
     """{address: symbol} of the claims a `build-and-verify.sh <function> --json` output rebuilt
     (every function of the units it built), as harness/lib/verify.symbol_table_rows names them;
@@ -818,6 +911,18 @@ def main(argv=None):
     r.add_argument('--build')
     r.add_argument('--src-root')
     r.set_defaults(fn=cmd_replace)
+    r = sub.add_parser('fold', help='record a second real symbol of a body the original shares '
+                       'under several names (a folded row)')
+    r.add_argument('address')
+    r.add_argument('symbol')
+    r.add_argument('--reason', required=True,
+                   help='how the bodies are known to be one (printed; no column holds it)')
+    r.add_argument('--confirm-identical', action='store_true',
+                   help=f'the bodies were compared: required over {FOLD_SIZE_UNCONFIRMED} bytes')
+    r.add_argument('--build')
+    r.add_argument('--src-root')
+    r.add_argument('--functions', help='functions.csv (default ghidra/exports/functions.csv)')
+    r.set_defaults(fn=cmd_fold)
     h = sub.add_parser('show', help='print rows')
     h.add_argument('address', nargs='+')
     h.set_defaults(fn=cmd_show)

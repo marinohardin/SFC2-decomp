@@ -598,6 +598,7 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
         rep.failed = True
         return rep
     index.add_claims(annotations_claimed(annotations), table)
+    funcs.add_folded(index, symtab.load_folded())
     if by_unit:
         exe = check_exe(rep)
 

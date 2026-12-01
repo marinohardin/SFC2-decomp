@@ -9,6 +9,19 @@ LABEL_TIERS = {'exact', 'exact+ctx', 'masked', 'masked+ctx', 'ref'}
 LABEL_MIN_SCORE = 0.85
 
 
+def add_folded(index, folded):
+    """FunctionIndex.add_folded for any object with `known` and `names_at` (a test's stand-in
+    index too); nothing is touched when `folded` is empty."""
+    n = 0
+    for a, names in (folded or {}).items():
+        for name in names:
+            if a not in index.known.setdefault(name, set()):
+                index.known[name].add(a)
+                index.names_at.setdefault(a, set()).add(name)
+                n += 1
+    return n
+
+
 class Function:
     __slots__ = ('address', 'size', 'name', 'mangled', 'demangled', 'name_source',
                  'translation_unit', 'is_library', 'library', 'kind', 'tags')
@@ -84,6 +97,13 @@ class FunctionIndex:
                 self.claimed.setdefault(sym, set()).add(a)
                 n += 1
         return n
+
+    def add_folded(self, folded):
+        """Let the symbol table's folded rows count as evidence: `folded` is symtab.load_folded's
+        {address: symbols}, one body the original shares under several names. Each symbol
+        becomes known at its address, so a relocation naming one of them is classed `folded`
+        (verify.classify_break). Returns how many names were added."""
+        return add_folded(self, folded)
 
     def _load_tsv(self, path):
         with open(path, newline='') as f:

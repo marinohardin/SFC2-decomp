@@ -306,3 +306,18 @@ def test_load_results_reads_each_function_folder_of_each_unit_in_order(tmp_path)
         (d / 'result.json').write_text(json.dumps({'address': address}))
     (tmp_path / 'a-1' / 'build.key').write_text('x')
     assert [r['address'] for r in seed_mod.load_results(str(tmp_path))] == ['0x00401000', '0x00402000']
+
+
+FOLDED_ROW = dict(address='0x00401010', kind='folded', name='fn_00401010', **{'class': 'tTestPanel'},
+                  symbol='?Hold@tTestPanel@@QAEXXZ', symbol_evidence='add', declaration='',
+                  evidence='none')
+
+
+def test_folded_rows_written_by_fold_are_kept_in_both_modes(tmp_path):
+    gone = dict(FOLDED_ROW, address='0x00409990')       # its address has no row: dropped
+    for reseed in (False, True):
+        rows, _ = seed_mod.seed(make(tmp_path), CLAIM_SYMS, CLAIMED, VTABLES, BASES, RESULTS,
+                                {}, reseed, [FOLDED_ROW, gone])
+        assert [r for r in rows if r['kind'] == 'folded'] == [FOLDED_ROW]
+        at = [r['kind'] for r in rows if r['address'] == '0x00401010']
+        assert at == ['function', 'folded']             # right after its primary row

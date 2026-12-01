@@ -153,7 +153,7 @@ An interrupted run (Ctrl-C) stops the compiles it started, in every worker, and 
    | `other-object` | the caller's symbol is defined in another built object: the consumer binds the call to that body | `ERROR`, exit 2 | declare the callee as its claim does |
    | `other-address` | the evidence names the caller's symbol at another address | `ERROR`, exit 2 | same |
    | `wrong-function` | the evidence names the callee's address, and the caller's symbol is not among those names: the caller names another real function | `ERROR`, exit 2 | same |
-   | `folded` | the evidence gives the target several names, the caller's symbol one of them (bodies the original folded into one address): resolved by name | `WARN`, one summary line, never fails | nothing needed |
+   | `folded` | the evidence (functions.csv, the SDK tables, and the symbol table's `folded` rows) gives the target several names, the caller's symbol one of them (bodies the original folded into one address): resolved by name | `WARN`, one summary line, never fails | nothing needed |
    | `stand-in` | the symbol is defined in no other object and the evidence does not place it elsewhere (an invented class or signature): resolved by name or by address | `WARN`, one summary line, never fails | nothing needed; declaring the callee as its claim does removes it |
    | `own-object` | the symbol is defined in the caller's own object (an inline or template instance emitted there) | `WARN`, one summary line, never fails | nothing needed; **unresolved**: whether a consumer binds the call to that local body or to the exe's address is for the consumer's maintainer to say |
 
@@ -668,8 +668,20 @@ function's relocation names at that address in the last `--all` of the current t
 changed to the right declaration first and the table follows. It refuses a `claim` row (the
 landing owns it), a `mangled` row, an empty row (`add` fills those), a symbol with a placeholder
 class, and a symbol held at another address. The new symbol gets evidence `add`; the `class`
-column follows it when it was empty or the old symbol's, as `reclass` would set it. The reason is
-printed for the commit message; the table has no column for it (`analysis/symbols/README.md`).
+column follows it when it was empty or the old symbol's, as `reclass` would set it, but the
+landing's seed recomputes that column, so the class is reset there (the symbol is kept). The
+reason is printed for the commit message; the table has no column for it
+(`analysis/symbols/README.md`).
+
+One body the original shares under several real names (identical functions the linker folded) is
+recorded with `python3 tools/symbols.py fold <address> <symbol> --reason "<why>"
+[--confirm-identical]`, a `folded` row of the table (`analysis/symbols/README.md`, "One body under
+several names"): same evidence gate as `replace`, a real class only, and over 16 bytes only with
+`--confirm-identical` (a person compared the bodies). Every run reads those rows
+(`symtab.load_folded`, `funcs.add_folded`): each name of the address, the primary row's included,
+is known there, so `classify_break` classes a relocation naming one of them `folded`, in every
+check. A name that is not among them stays a break of its own class (`wrong-function` once the
+address has several known names).
 
 What the exit 1 does depends on who ran `claim`:
 
