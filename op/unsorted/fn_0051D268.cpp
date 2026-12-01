@@ -15,3 +15,22 @@ fn_0051d530_Record::fn_0051d530_Record(long a, long b, long c)
     m08 = b;
     m0c = c;
 }
+
+// HYPOTHESIS: a holder of one owned object with a virtual destructor; names unknown
+struct fn_0051d54d_Owned {
+    virtual ~fn_0051d54d_Owned();
+};
+
+struct fn_0051d54d_Holder {
+    fn_0051d54d_Owned* m00;
+    void fn_0051d54d();
+};
+
+// FUNCTION: STARFLEETOP 0x0051d54d
+void fn_0051d54d_Holder::fn_0051d54d()
+{
+    if (m00 != 0) {
+        delete m00;
+        m00 = 0;
+    }
+}
