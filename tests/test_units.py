@@ -572,3 +572,13 @@ def test_the_calibration_idioms_are_counted_from_instructions():
            Ins('mov', 'dword ptr [esi + 0xc], 0', 7), Ins('fldz'), Ins('fstp', 'st(1)')]
     assert gf.idioms(ins) == dict(fldz_store=1, push_pop=1, and_zero=1, or_minus_one=1,
                                   mov_zero=1)
+
+
+def test_kept_entries_are_listed_one_by_one_only_when_verbose():
+    assert units.kept_lines([], False) == [] and units.kept_lines([], True) == []
+    assert units.kept_lines(['unsorted/tTestOld.cpp', 'unsorted/tTestGone.cpp'], False) == [
+        '  2 kept: each file is still there or the entry holds more than a derived profile; '
+        '--verbose lists them']
+    assert units.kept_lines(['unsorted/tTestOld.cpp'], True) == [
+        '  kept, its file is still there or the entry holds more than a derived profile (move it '
+        'to the unit that now holds its functions, or remove it): unsorted/tTestOld.cpp']
