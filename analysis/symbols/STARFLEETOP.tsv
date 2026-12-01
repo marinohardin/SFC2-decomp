@@ -1812,7 +1812,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00435137	function	twCoopThreadPart::~twCoopThreadPart	twCoopThreadPart				rtti
 0x0043519c	function	tThreadPart::~tThreadPart	tThreadPart	??1tThreadPart@@UAE@XZ	claim		rtti
 0x004351a7	function	tThreadPart::scalar_deleting_destructor	tThreadPart	??_GtThreadPart@@UAEPAXI@Z	claim		rtti
-0x004351c3	function	fn_004351c3	tCoopThreadPart				vtable
+0x004351c3	function	fn_004351c3	tCoopThreadPart	?vfunction31@tCoopThreadPart@@UAEJXZ	claim		vtable
 0x004351ca	function	tCoopThreadPart::scalar_deleting_destructor	tCoopThreadPart				rtti
 0x004351e6	function	twCoopThreadPart::twCoopThreadPart	twCoopThreadPart				rtti
 0x004351f8	function	tCoopThreadPart::tCoopThreadPart	tCoopThreadPart				rtti
