@@ -54,7 +54,10 @@ def member(symbol):
 
 
 def is_standin(name, known):
-    """True when one scope component is a stand-in (see the module's description)."""
+    """True when one scope component is a stand-in (see the module's description). Any name
+    holding eight hex digits counts as one, even a real class whose name happens to: the check is
+    conservative, so such a class is never judged real, and a break on it is missed (a known
+    false negative)."""
     return (bool(standins.kind_of(name, known)) or tool().is_placeholder(name)
             or bool(HEX8.search(name)))
 

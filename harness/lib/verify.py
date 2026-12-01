@@ -225,8 +225,8 @@ CACHE_OWN_FIELDS = ('address', 'name', 'unit', 'side_by_side', 'found_by', 'line
 
 def claim_symbol(fn, unit, obj, listing, table_symbol=None, symbol_hint=None, recorded=None):
     """(symbol, how) of the function an annotation claims in a compiled unit. `how` is 'hint',
-    'annotation' (the symbol form, `unit['symbol']`), 'symbol' or 'line'. The symbol table's `claim` symbol (`table_symbol`) is used when the unit's
-    object defines it: every compiled function has its own symbol, so no line record is read and
+    'annotation' (the symbol form, `unit['symbol']`), 'symbol' or 'line'. The symbol table's
+    `claim` symbol (`table_symbol`) is used when the unit's object defines it: every compiled function has its own symbol, so no line record is read and
     moved lines, several functions on one line or an inline function opening on a bare `{` cannot
     attach the claim to a neighbour. A new claim, a row without a claim symbol, or a symbol the
     unit no longer produces (the function was renamed or re-signed) is found by its line
@@ -241,9 +241,13 @@ def claim_symbol(fn, unit, obj, listing, table_symbol=None, symbol_hint=None, re
         if defined is None or defined.section <= 0:
             raise source.SourceError(f'the annotation names {sym}, which the unit\'s object does '
                                      'not define')
-        source.symbol_for_claim(
+        # Called for its checks (the annotation stands alone, the listing shows the function
+        # without lines; source.generated_symbol raises otherwise). For the symbol form it
+        # returns the annotation's own symbol, so it equals `sym`.
+        found = source.symbol_for_claim(
             listing, unit.get('file', unit['path']), unit['line'], unit['other_lines'],
             recorded=recorded, mangled=fn.mangled, name=fn.name, unit=unit['path'])
+        assert found == sym, (found, sym)
         return sym, 'annotation'
     if table_symbol:
         defined = obj.by_name.get(table_symbol)

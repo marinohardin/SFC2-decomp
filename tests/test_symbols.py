@@ -636,6 +636,7 @@ def test_replace_leaves_a_class_from_other_evidence_alone(tmp_path, capsys):
 
 def test_replace_refuses_a_claim_a_mangled_and_an_empty_row(tmp_path, capsys):
     claimed = HELD.format(ev='claim').replace('vtable', 'none')
+    replace_build(tmp_path)
     for text, want in (
             (GOOD.replace(ROW_PLAIN, claimed),
              'ERROR 0x00401010 is claimed: its claim defines ?fn_00401010@tGuess@@QAEXXZ, and '
@@ -645,8 +646,6 @@ def test_replace_refuses_a_claim_a_mangled_and_an_empty_row(tmp_path, capsys):
              '`replace` corrects an add or callers symbol only\n'),
             (GOOD, 'ERROR 0x00401010 has no symbol: use `add`\n')):
         table, _ = setup(tmp_path, text)
-        if not (tmp_path / 'build').exists():
-            replace_build(tmp_path)
         rc, out = replace_run(tmp_path, capsys, '0x00401010', RIGHT)
         assert (rc, out) == (1, want)
         assert table.read_bytes() == text.encode()
