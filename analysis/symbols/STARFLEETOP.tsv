@@ -7713,7 +7713,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050a2a1	function	fn_0050a2a1					none
 0x0050a2c1	function	fn_0050a2c1					none
 0x0050a2cb	function	fn_0050a2cb					none
-0x0050a2e1	function	fn_0050a2e1					none
+0x0050a2e1	function	fn_0050a2e1		??0fn_0050a2e1_Fields@@QAE@JJPBEJ@Z	claim		none
 0x0050a321	function	tState_Namespace_HUDText::tHUDText_SFC::tHUDText_SFC	tState_Namespace_HUDText::tHUDText_SFC				rtti
 0x0050a344	function	tState_Namespace_HUDText::tHUDText_SFC::scalar_deleting_destructor	tState_Namespace_HUDText::tHUDText_SFC				rtti
 0x0050a360	function	tState_Namespace_HUDText::tHUDText_SFC::~tHUDText_SFC	tState_Namespace_HUDText::tHUDText_SFC				rtti
