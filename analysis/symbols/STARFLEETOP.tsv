@@ -10836,8 +10836,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0056218e	function	nAsyncDatabaseProcedure::tGetCharacters::~tGetCharacters	nAsyncDatabaseProcedure::tGetCharacters	??1tGetCharacters@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00562199	function	fn_00562199					none
 0x00562429	function	fn_00562429					none
-0x0056248e	function	nAsyncDatabaseProcedure::tGetCharactersForUpdate::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetCharactersForUpdate				rtti
-0x005624aa	function	nAsyncDatabaseProcedure::tGetCharactersForUpdate::~tGetCharactersForUpdate	nAsyncDatabaseProcedure::tGetCharactersForUpdate				rtti
+0x0056248e	function	nAsyncDatabaseProcedure::tGetCharactersForUpdate::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetCharactersForUpdate	??_GtGetCharactersForUpdate@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x005624aa	function	nAsyncDatabaseProcedure::tGetCharactersForUpdate::~tGetCharactersForUpdate	nAsyncDatabaseProcedure::tGetCharactersForUpdate	??1tGetCharactersForUpdate@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x005624b5	function	fn_005624b5					none
 0x00562637	function	nAsyncDatabaseProcedure::tGetCharacterShipIDs::tGetCharacterShipIDs	nAsyncDatabaseProcedure::tGetCharacterShipIDs	??0tGetCharacterShipIDs@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	claim		claim
 0x005626ca	function	nAsyncDatabaseProcedure::tGetCharacterShipIDs::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetCharacterShipIDs				rtti
