@@ -112,6 +112,24 @@ def test_a_baselined_break_is_tolerated_and_a_stale_row_is_reported():
                                   'classes: remove the row')
 
 
+def test_a_stale_row_is_reported_when_the_table_has_no_unclaimed_target():
+    row = dict(function='0x00401000', offset=0x40, symbol=OTHER_REAL, target='0x00401200',
+               claimed=TABLE_SYM)
+    rep = verify.Report()
+    rep.results = [caller_naming(OTHER_REAL)]
+    rep.objects = {}
+    verify.report_table_breaks(rep, {}, {}, True, {'0x00401000'}, FakeIndex(), [row])
+    assert rep.table_breaks == [] and not rep.failed
+    assert rep.lines == [
+        f'WARN  {verify._shown(verify.RELOC_BASELINE)} lists 0x00401000 +0x40 {OTHER_REAL} -> '
+        '0x00401200, which no longer places an unclaimed function on two real classes: remove '
+        'the row']
+    rep.lines = []
+    verify.report_table_breaks(rep, {'0x00401200': 'b.cpp'}, {}, True, {'0x00401000'},
+                               FakeIndex(), [row])
+    assert rep.lines == []                                             # a claimed target: not this check's
+
+
 def test_a_claimed_target_on_two_real_classes_fails_too():
     rep = verify.Report()
     rep.results = [caller_naming(OTHER_REAL),
