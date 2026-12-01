@@ -25,6 +25,7 @@ struct fn_00513d44_Layout {
     float m08;
     unsigned char m0c;
     fn_00513d44_Layout* fn_00513d44();
+    fn_00513d44_Layout* fn_00513d5c(char a, float b, float c, unsigned char d, char e);
 };
 
 // HYPOTHESIS: owning class unknown; the object arrives in ecx and is returned.
@@ -36,5 +37,17 @@ fn_00513d44_Layout* fn_00513d44_Layout::fn_00513d44()
     m04 = 0.0f;
     m0c = 0xff;
     m08 = 0.0f;
+    return this;
+}
+
+// HYPOTHESIS: same layout as 0x00513d44; parameter types guessed from the stores.
+// FUNCTION: STARFLEETOP 0x00513d5c
+fn_00513d44_Layout* fn_00513d44_Layout::fn_00513d5c(char a, float b, float c, unsigned char d, char e)
+{
+    m00 = e;
+    m01 = a;
+    m04 = b;
+    m08 = c;
+    m0c = d;
     return this;
 }
