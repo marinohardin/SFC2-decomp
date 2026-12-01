@@ -3,13 +3,19 @@
 
 void __stdcall fn_005248bf(float, float);
 
-// FUNCTION: STARFLEETOP 0x0051863f
-// MATCH-ONLY: the original is a __thiscall member (three stack arguments, ret 0xc); written as a
-// free __fastcall function with a dummy edx argument until its class is declared.
-char* __fastcall fn_0051863f(char* param_1, int, long param_2, float param_3, float param_4)
+// HYPOTHESIS: the original is a constructor of a class not yet declared; written as a struct.
+struct fn_0051863f_Holder
 {
-    fn_005248bf(param_3, param_4);
-    *(long*)(param_1 + 4) = param_2;
-    *(float*)(param_1 + 8) = 0.0f;
-    return param_1;
+    int m0;
+    long m4;
+    float m8;
+    fn_0051863f_Holder(long a, float b, float c);
+};
+
+// FUNCTION: STARFLEETOP 0x0051863f
+fn_0051863f_Holder::fn_0051863f_Holder(long a, float b, float c)
+{
+    fn_005248bf(b, c);
+    m4 = a;
+    m8 = 0.0f;
 }
