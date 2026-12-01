@@ -63,6 +63,8 @@ public:
 	void fn_00509ba2();
 };
 
+void __stdcall fn_00509bd1(fn_00509ba2_Holder *holder, char *arg);
+
 // FUNCTION: STARFLEETOP 0x00509ba2
 void fn_00509ba2_Holder::fn_00509ba2()
 {
@@ -83,4 +85,12 @@ extern fn_00509ba2_Holder g_00967c10;
 void fn_00509dff()
 {
 	g_00967c10.fn_00509ba2();
+}
+
+// FUNCTION: STARFLEETOP 0x00509e09
+void fn_00509e09(fn_00509aaf_View *view, char arg)
+{
+	if ((view->vfunction9() & 0x20) != 0) {
+		fn_00509bd1(&g_00967c10, &arg);
+	}
 }

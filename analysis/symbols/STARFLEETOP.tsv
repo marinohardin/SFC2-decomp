@@ -7703,7 +7703,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00509bd1	function	fn_00509bd1					none
 0x00509df5	function	fn_00509df5					none
 0x00509dff	function	fn_00509dff		?fn_00509dff@@YAXXZ	claim		none
-0x00509e09	function	fn_00509e09					none
+0x00509e09	function	fn_00509e09		?fn_00509e09@@YAXPAVfn_00509aaf_View@@D@Z	claim		none
 0x00509ed1	function	fn_00509ed1					none
 0x00509f99	function	fn_00509f99					none
 0x0050a233	function	fn_0050a233					none
