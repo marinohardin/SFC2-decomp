@@ -7699,7 +7699,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00509b24	function	fn_00509b24					none
 0x00509b30	function	fn_00509b30					none
 0x00509b60	function	fn_00509b60					none
-0x00509ba2	function	fn_00509ba2					none
+0x00509ba2	function	fn_00509ba2		?fn_00509ba2@fn_00509ba2_Holder@@QAEXXZ	claim		none
 0x00509bd1	function	fn_00509bd1					none
 0x00509df5	function	fn_00509df5					none
 0x00509dff	function	fn_00509dff					none

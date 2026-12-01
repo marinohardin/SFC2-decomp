@@ -45,3 +45,34 @@ void fn_00509aaf(fn_00509aaf_View *view)
 		fn_0050975f((int *)view);
 	}
 }
+
+// HYPOTHESIS: the global holds an allocator-like object whose second virtual releases a pointer.
+class fn_008cc620_Object {
+public:
+	virtual void vfunction0();
+	virtual void vfunction1(void *p);
+};
+
+extern fn_008cc620_Object* g_008cc620;
+
+// HYPOTHESIS: three owned pointers followed by an active flag byte.
+class fn_00509ba2_Holder {
+public:
+	void* m_ptr[3];
+	char m_active;
+	void fn_00509ba2();
+};
+
+// FUNCTION: STARFLEETOP 0x00509ba2
+void fn_00509ba2_Holder::fn_00509ba2()
+{
+	if (m_active != 0) {
+		m_active = 0;
+		for (int i = 0; i < 3; i++) {
+			if (m_ptr[i] != 0) {
+				g_008cc620->vfunction1(m_ptr[i]);
+				m_ptr[i] = 0;
+			}
+		}
+	}
+}
