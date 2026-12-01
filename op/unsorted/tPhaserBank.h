@@ -10,7 +10,6 @@ class tPhaserBank : public tBaseWeapon
 {
 public:
     tPhaserBank(int param_1, fn_004e1e99_arg* param_2);
-    void fn_004e20d1(const char* name, int a2);
     void fn_004e20f4();
     void fn_004e2895();
     float fn_004e2aaa(int param_1, char param_2);

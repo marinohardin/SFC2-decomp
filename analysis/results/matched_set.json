@@ -20919,8 +20919,8 @@
   },
   "0x004e20d1": {
    "name": "FUN_004e20d1",
-   "symbol": "?fn_004e20d1@tPhaserBank@@QAEXPBDH@Z",
-   "unit": "unsorted/tPhaserBank.cpp",
+   "symbol": "?fn_004e20d1@tBaseWeapon@@QAEXPBDH@Z",
+   "unit": "unsorted/tBaseWeapon.cpp",
    "size": 35,
    "score": 100.0,
    "exact": true,

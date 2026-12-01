@@ -2325,7 +2325,7 @@ address	size	symbol	source	modes	decorated
 0x004e1dc4	141	tMauler_Creator::vfunction2(int,int)	unsorted/tMauler_Creator.cpp	vc6 guest	?vfunction2@tMauler_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004e1e8f	209	tPhaserBank::tPhaserBank(int,fn_004e1e99_arg*)	unsorted/tPhaserBank.cpp	vc6	??0tPhaserBank@@QAE@HPAUfn_004e1e99_arg@@@Z
 0x004e1f61	367	tPhaserBank::mStreamOutSystemSpecificData(tSFCStream &,unsigned aFlags,unsigned mode)	unsorted/tPhaserBank.cpp	vc6 guest	?mStreamOutSystemSpecificData@tPhaserBank@@UAEIAAVtSFCStream@@II@Z
-0x004e20d1	35	tPhaserBank::fn_004e20d1(const char*,int)	unsorted/tPhaserBank.cpp	vc6 guest	?fn_004e20d1@tPhaserBank@@QAEXPBDH@Z
+0x004e20d1	35	tBaseWeapon::fn_004e20d1(const char*,int)	unsorted/tBaseWeapon.cpp	vc6 guest	?fn_004e20d1@tBaseWeapon@@QAEXPBDH@Z
 0x004e20f4	335	tPhaserBank::fn_004e20f4()	unsorted/tPhaserBank.cpp	vc6 guest	?fn_004e20f4@tPhaserBank@@QAEXXZ
 0x004e2243	146	tPhaserBank::fn_004e2243(int)	unsorted/tPhaserBank.cpp	vc6 guest	?fn_004e2243@tPhaserBank@@QAEMH@Z
 0x004e22d5	8	tPhaserBank::vfunction79()	unsorted/tPhaserBank.cpp	vc6 guest	?vfunction79@tPhaserBank@@UAEMXZ

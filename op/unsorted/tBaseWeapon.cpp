@@ -1117,3 +1117,12 @@ int tBaseWeapon::vfunction146()
 {
     return 8;
 }
+
+// HYPOTHESIS: looks a name up and returns an id, as tCloakSystem calls it with "Cloak".
+int __cdecl fn_00453c60(const char* name, int a2, int a3);
+
+// FUNCTION: STARFLEETOP 0x004e20d1
+void tBaseWeapon::fn_004e20d1(const char* name, int a2)
+{
+    vfunction18(fn_00453c60(name, a2, 0));
+}

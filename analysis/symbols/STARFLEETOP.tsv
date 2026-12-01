@@ -6819,7 +6819,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e1e51	function	fn_004e1e51					none
 0x004e1e8f	function	tPhaserBank::tPhaserBank	tPhaserBank	??0tPhaserBank@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		claim
 0x004e1f61	function	tPhaserBank::mStreamOutSystemSpecificData	tPhaserBank	?mStreamOutSystemSpecificData@tPhaserBank@@UAEIAAVtSFCStream@@II@Z	claim		claim
-0x004e20d1	function	fn_004e20d1	tPhaserBank	?fn_004e20d1@tPhaserBank@@QAEXPBDH@Z	claim		none
+0x004e20d1	function	fn_004e20d1	tBaseWeapon	?fn_004e20d1@tBaseWeapon@@QAEXPBDH@Z	claim		none
 0x004e20f4	function	fn_004e20f4	tPhaserBank	?fn_004e20f4@tPhaserBank@@QAEXXZ	claim		none
 0x004e2243	function	fn_004e2243	tPhaserBank	?fn_004e2243@tPhaserBank@@QAEMH@Z	claim		none
 0x004e22d5	function	fn_004e22d5	tPhaserBank	?vfunction79@tPhaserBank@@UAEMXZ	claim		none

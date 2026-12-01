@@ -291,6 +291,9 @@ public:
     // HYPOTHESIS: a base class's own slot 39 (elapsed time), called directly by 0x004e2b02
     // as tCloakSystem's slot 39 calls it.
     void fn_0043d696(float elapsed);
+    // HYPOTHESIS: looks a name up and hands the id to slot 18; tPhaserBank's 0x004e20f4 and
+    // tPhaserXBank's 0x004e5868 call it.
+    void fn_004e20d1(const char* name, int a2);
 };
 
 #endif // tBaseWeapon_h

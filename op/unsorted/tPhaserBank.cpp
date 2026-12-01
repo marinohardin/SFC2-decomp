@@ -122,12 +122,6 @@ unsigned tPhaserBank::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlag
     return result;
 }
 
-// FUNCTION: STARFLEETOP 0x004e20d1
-void tPhaserBank::fn_004e20d1(const char* name, int a2)
-{
-    vfunction18(fn_00453c60(name, a2, 0));
-}
-
 // FUNCTION: STARFLEETOP 0x004e20f4
 void tPhaserBank::fn_004e20f4()
 {

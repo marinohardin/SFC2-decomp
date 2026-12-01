@@ -13,9 +13,6 @@ public:
     // HYPOTHESIS: the constructor calls these two as tPhaserBank's calls 0x004e20f4 and
     // 0x004e2895; their roles are not known.
     void fn_004e5868();
-    // HYPOTHESIS: 0x004e5868 calls the helper at 0x004e20d1, defined with tPhaserBank, on this
-    // object; it is probably a shared base-class member whose class is not yet known.
-    void fn_004e20d1(const char* name, int a2);
     void fn_004e558a();
     int fn_004e5958(int param_1);
     // HYPOTHESIS: turns a step and a range into damage; 0x004e5958 calls it.
