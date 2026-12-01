@@ -8113,7 +8113,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051842c	function	fn_0051842c	tAIHitAndRunOfficer				vtable
 0x00518603	function	fn_00518603	tAIECMOfficer				vtable
 0x0051863f	function	fn_0051863f		??0fn_0051863f_Holder@@QAE@JMM@Z	claim		none
-0x0051872f	function	fn_0051872f					none
+0x0051872f	function	fn_0051872f		??0fn_0051872f_Holder@@QAE@XZ	claim		none
 0x00518745	function	fn_00518745					none
 0x00518c26	function	tAIOffensiveOfficer::scalar_deleting_destructor	tAIOffensiveOfficer				rtti
 0x00518c42	function	tAIOffensiveOfficer::~tAIOffensiveOfficer	tAIOffensiveOfficer	??1tAIOffensiveOfficer@@UAE@XZ	callers		rtti
