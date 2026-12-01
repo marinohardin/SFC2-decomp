@@ -7689,7 +7689,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00509077	function	fn_00509077	tNebula_GlobalExt				vtable
 0x005090c7	function	fn_005090c7		?fn_005090c7@@YAXPAVfn_0040ca18_viewer@@PAVtMatrix@@PAUtPoint3@@HMMMM22@Z	callers		none
 0x005096a9	function	fn_005096a9					none
-0x005096fb	function	fn_005096fb					none
+0x005096fb	function	fn_005096fb		?fn_005096fb@fn_005096fb_Box@@QAEXMMMPBUtPoint3@@@Z	claim		none
 0x0050975f	function	fn_0050975f					none
 0x00509899	function	fn_00509899					none
 0x00509970	function	fn_00509970					none
