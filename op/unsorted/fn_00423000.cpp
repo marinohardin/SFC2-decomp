@@ -216,7 +216,7 @@ void fn_004232aa_List::fn_004232aa(int* node)
 class tEntityWayPntMarker : public tEntity {
 public:
     tEntityWayPntMarker();
-    void fn_0041089e(tPoint3* aPos);
+    // fn_0041089e, which places the marker at a point, is tEntity's.
     char fPad[0x1bc - sizeof(tEntity)];
 };
 

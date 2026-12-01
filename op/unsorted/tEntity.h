@@ -133,8 +133,8 @@ public:
 	tPoint3 fPoint7A;            // +0x7a
 	iTruth fField86;             // +0x86
 
-	// HYPOTHESIS: returns float; the original leaves the callee's result in place.
-	float fn_00410168();
+	float fn_00410168();	// HYPOTHESIS: returns float; the callee's result is left in place
+	void fn_0041089e(tPoint3 *aPos);	// copies the point to fCurrPos and fLastPos
 	// HYPOTHESIS: 0x00423b3b calls these on an entity with a point: 0x00413112 on the result
 	// of 0x004249c0, 0x00417d3f on the colliding entity with its swept position.
 	void fn_00413112(const tPoint3 &aPoint);

@@ -161,7 +161,7 @@ extern int gValue_0090bf1c;
 // HYPOTHESIS: the 0xb8-byte tractor beam entity (constructor 0x0041bb65, from the two IDs).
 class tEntity_Tractor: public tEntity { public:
 	tEntity_Tractor(tID aEntity, tID aTarget);
-	void fn_0041089e(tPoint3 *aPos);	// HYPOTHESIS: places the beam at the point
+	// fn_0041089e, which places the beam at a point, is tEntity's.
 	char field_0x88[0x30]; };
 
 

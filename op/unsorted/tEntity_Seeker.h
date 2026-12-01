@@ -77,9 +77,9 @@ class tEntity_HellboreBlast : public tEntity
 public:
 	tEntity_HellboreBlast( tID aTarget, int aValue );
 
-	// HYPOTHESIS: places the entity at the point; the symbol table's lead puts 0x0041089e in
-	// tEntity_Tractor, which is declared only inside another unit.
-	void fn_0041089e( tPoint3 *aPos );
+	// fn_0041089e, which places the entity at a point, is tEntity's: it writes only tEntity's
+	// fCurrPos and fLastPos, and the tractor beam and the way point marker call the same
+	// address.
 
 	char field_0x88[0xa0 - sizeof( tEntity )];
 };
