@@ -86,3 +86,39 @@ void fn_0051d5d9_Holder::fn_0051d5d9()
         mD0[i] = 0;
     }
 }
+
+// HYPOTHESIS: names and types unknown; fn_0045a7c2 returns an object with virtual functions at 0x18 and 0x3c
+struct fn_0045a7c2_Object {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0c();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18(long a, long b);
+    virtual void v1c();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2c();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3c(long a, long b);
+};
+
+// HYPOTHESIS: the object whose first member is the handle passed to the virtual calls
+struct fn_0051d9ba_Object {
+    long m00;
+    void fn_0051d9ba(long param_1);
+};
+
+fn_0045a7c2_Object* fn_0045a7c2();
+
+// FUNCTION: STARFLEETOP 0x0051d68e
+void __stdcall fn_0051d68e(long param_1, fn_0051d9ba_Object** param_2)
+{
+    (*param_2)->fn_0051d9ba(param_1);
+    fn_0045a7c2()->v18((long)*param_2, 0x4000);
+    fn_0045a7c2()->v3c((long)*param_2, 100);
+}

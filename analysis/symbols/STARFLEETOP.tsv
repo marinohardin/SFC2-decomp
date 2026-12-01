@@ -3125,7 +3125,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045a580	function	fn_0045a580					none
 0x0045a720	function	fn_0045a720					none
 0x0045a76a	function	fn_0045a76a					none
-0x0045a7c2	function	fn_0045a7c2					none
+0x0045a7c2	function	fn_0045a7c2		?fn_0045a7c2@@YAPAUfn_0045a7c2_Object@@XZ	add		none
 0x0045a837	function	fn_0045a837					none
 0x0045a8e2	function	fn_0045a8e2					none
 0x0045a9c4	function	fn_0045a9c4					none
@@ -8231,7 +8231,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051d592	function	fn_0051d592					none
 0x0051d5d9	function	fn_0051d5d9		?fn_0051d5d9@fn_0051d5d9_Holder@@QAEXXZ	claim		none
 0x0051d612	function	fn_0051d612					none
-0x0051d68e	function	fn_0051d68e					none
+0x0051d68e	function	fn_0051d68e		?fn_0051d68e@@YGXJPAPAUfn_0051d9ba_Object@@@Z	claim		none
 0x0051d6c5	function	fn_0051d6c5					none
 0x0051d6de	function	fn_0051d6de					none
 0x0051d75c	function	fn_0051d75c					none
