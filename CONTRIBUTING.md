@@ -144,6 +144,17 @@ only that the files are well formed. If the symbol table step after the rebuild 
 compiled another symbol than the table has, run `python3 tools/symbols.py claim`, check again, and
 still leave the table out of the pull request as above.
 
+If the harness fails with `two-classes`, one of your exact functions calls a function under a
+real class while the symbol table (or its claim) has it under another real class. Do not add a
+second declaration or a cast to make the names agree. Find which class the function belongs
+to: the vtables, the members its body touches, its other callers. When it is a base class's
+member that the caller reaches through a derived class, declare it once, on the base, and call
+it through that declaration; rebuild until the error is gone and your scores hold. When you
+cannot tell, or the table's name looks wrong, say so in the pull request with the address and
+both names and leave the table alone: correcting a held symbol (`tools/symbols.py replace`) and
+recording one body the original shares under several names (`tools/symbols.py fold`) are the
+maintainer's tools.
+
 Save the harness's output for your units and make the evidence block:
 
 ```sh
