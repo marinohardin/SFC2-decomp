@@ -1816,7 +1816,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004351ca	function	tCoopThreadPart::scalar_deleting_destructor	tCoopThreadPart				rtti
 0x004351e6	function	twCoopThreadPart::twCoopThreadPart	twCoopThreadPart				rtti
 0x004351f8	function	tCoopThreadPart::tCoopThreadPart	tCoopThreadPart				rtti
-0x00435265	function	fn_00435265	tCoopThread				vtable
+0x00435265	function	fn_00435265	tCoopThread	?fn_00435265@tCoopThread@@UAEXXZ	claim		vtable
 0x0043529b	function	twCoopThreadPart::scalar_deleting_destructor	twCoopThreadPart				rtti
 0x004352ed	function	fn_004352ed					none
 0x004352f7	function	fn_004352f7					none
