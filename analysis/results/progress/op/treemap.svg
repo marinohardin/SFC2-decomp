@@ -2859,7 +2859,7 @@
 <rect x="965.3" y="588.4" width="2.2" height="2.2" fill="#333633"><title>unsorted/tVisSprite.cpp: 0.0% of 22 bytes</title></rect>
 <rect x="965.3" y="590.6" width="2.2" height="2.1" fill="#333633"><title>unsorted/fn_00504000.cpp: 0.0% of 21 bytes</title></rect>
 <rect x="965.3" y="592.7" width="2.2" height="2.1" fill="#333633"><title>unsorted/fn_00553928.cpp: 0.0% of 21 bytes</title></rect>
-<rect x="965.3" y="594.8" width="2.2" height="2.1" fill="#333633"><title>unsorted/fn_00555000.cpp: 0.0% of 21 bytes</title></rect>
+<rect x="965.3" y="594.8" width="2.2" height="2.1" fill="#00d000"><title>unsorted/fn_00555000.cpp: 100.0% of 21 bytes</title></rect>
 <rect x="965.3" y="596.9" width="2.2" height="2.1" fill="#333633"><title>unsorted/tMultiStateText.cpp: 0.0% of 21 bytes</title></rect>
 <rect x="967.4" y="579.6" width="2.2" height="2.0" fill="#333633"><title>unsorted/fn_0075F000.cpp: 0.0% of 20 bytes</title></rect>
 <rect x="969.6" y="579.6" width="2.2" height="2.0" fill="#333633"><title>unsorted/fn_0077B000.cpp: 0.0% of 20 bytes</title></rect>
@@ -2897,7 +2897,7 @@
 <rect x="969.4" y="587.2" width="1.6" height="1.8" fill="#333633"><title>unsorted/fn_004A0464.cpp: 0.0% of 13 bytes</title></rect>
 <rect x="969.4" y="589.0" width="1.6" height="1.8" fill="#333633"><title>unsorted/fn_0057E9E3.cpp: 0.0% of 13 bytes</title></rect>
 <rect x="969.4" y="590.8" width="1.6" height="1.6" fill="#333633"><title>unsorted/fn_004CD000.cpp: 0.0% of 12 bytes</title></rect>
-<rect x="969.4" y="592.4" width="1.6" height="1.6" fill="#333633"><title>unsorted/fn_0055E60F.cpp: 0.0% of 12 bytes</title></rect>
+<rect x="969.4" y="592.4" width="1.6" height="1.6" fill="#00d000"><title>unsorted/fn_0055E60F.cpp: 100.0% of 12 bytes</title></rect>
 <rect x="969.4" y="594.1" width="1.6" height="1.6" fill="#333633"><title>unsorted/fn_005DF000.cpp: 0.0% of 12 bytes</title></rect>
 <rect x="969.4" y="595.7" width="1.6" height="1.6" fill="#333633"><title>unsorted/fn_0068EF10.cpp: 0.0% of 12 bytes</title></rect>
 <rect x="969.4" y="597.4" width="1.6" height="1.6" fill="#333633"><title>unsorted/tPart.cpp: 0.0% of 12 bytes</title></rect>

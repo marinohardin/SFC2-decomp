@@ -3127,6 +3127,9 @@ address	size	symbol	source	modes	decorated
 0x005517de	121	tReadyToPlayRequest::vfunction3(nDataStore::tInput&)	Meta/MetaDatabase/StoredProcedures/MissionProcedures/ReadyToPlayRequest.cpp	vc6 guest	?vfunction3@tReadyToPlayRequest@@UAEXAAVtInput@nDataStore@@@Z
 0x00551a84	96	tUpdatePreparedMissionRequest::vfunction3(nDataStore::tInput&)	Meta/MetaDatabase/StoredProcedures/MissionProcedures/UpdatePreparedMissionRequest.cpp	vc6 guest	?vfunction3@tUpdatePreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z
 0x00554ef9	4	fn_00554ef9(const unsigned char*)	unsorted/fn_00554EF9.cpp	vc6	?fn_00554ef9@@YIEPBE@Z
+0x005551c9	7	fn_005551c9_object::fn_005551c9()	unsorted/fn_00555000.cpp	vc6 guest	?fn_005551c9@fn_005551c9_object@@QAEHXZ
+0x005551d0	7	fn_005551c9_object::fn_005551d0()	unsorted/fn_00555000.cpp	vc6 guest	?fn_005551d0@fn_005551c9_object@@QAEHXZ
+0x005551d7	7	fn_005551c9_object::fn_005551d7()	unsorted/fn_00555000.cpp	vc6 guest	?fn_005551d7@fn_005551c9_object@@QAEDXZ
 0x00555f85	4	nStoredProcedureArguments::tSetPreparedMissionsIDRequest::fn_00555f85() const	unsorted/fn_00555F85.cpp	vc6 guest	?fn_00555f85@tSetPreparedMissionsIDRequest@nStoredProcedureArguments@@QBE_NXZ
 0x005596ed	77	tRepairRates::GetRepairRate(fRepairRateIter)	Meta/MetaDatabase/StoredProcedures/ShipProcedures/RepairShipsRequest.cpp	vc6 guest	?GetRepairRate@tRepairRates@@QAENUfRepairRateIter@@@Z
 0x0055a13a	84	tTradeInRates::fGetRate(const std::string&)	Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.cpp	vc6 guest	?fGetRate@tTradeInRates@@QAENABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
@@ -3138,6 +3141,9 @@ address	size	symbol	source	modes	decorated
 0x0055b183	84	tStoresStates::fn_0055b183(fStoresStateNode*)	Meta/MetaDatabase/StoredProcedures/ShipProcedures/TransactionUpdateStoresRequest.cpp	vc6 guest	?fn_0055b183@tStoresStates@@QAEPAHPAUfStoresStateNode@@@Z
 0x0055d253	29	tGetChatChannelsRequest::tResponse::StreamOut(nDataStore::tOutput&) const	unsorted/fn_0055D000.cpp	vc6 guest	?StreamOut@tResponse@tGetChatChannelsRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z
 0x0055d270	29	tGetChatChannelsRequest::tResponse::StreamIn(nDataStore::tInput&)	unsorted/fn_0055D000.cpp	vc6 guest	?StreamIn@tResponse@tGetChatChannelsRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z
+0x0055e60f	4	c_00427db2::fn_0055e60f()	unsorted/fn_0055E60F.cpp	vc6 guest	?fn_0055e60f@c_00427db2@@QAEPAVc_004280f1@@XZ
+0x0055e613	4	tSellShipRequest::fn_0055e613() const	unsorted/fn_0055E60F.cpp	vc6 guest	?fn_0055e613@tSellShipRequest@nStoredProcedureArguments@@QBEABVtID@nDatabase@@XZ
+0x0055e617	4	tObject_00528ddb::fn_0055e617()	unsorted/fn_0055E60F.cpp	vc6 guest	?fn_0055e617@tObject_00528ddb@@QAEHXZ
 0x0056005c	147	tGetCurrentTurn::tGetCurrentTurn(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBTimeProc/AsyncDatabaseProcedure_GetCurrentTurn.cpp	vc6	??0tGetCurrentTurn@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x005602ea	147	tLockCurrentTurn::tLockCurrentTurn(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBTimeProc/AsyncDatabaseProcedure_LockCurrentTurn.cpp	vc6	??0tLockCurrentTurn@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x005604f2	147	tUnlockCurrentTurn::tUnlockCurrentTurn(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBTimeProc/AsyncDatabaseProcedure_UnlockCurrentTurn.cpp	vc6	??0tUnlockCurrentTurn@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z

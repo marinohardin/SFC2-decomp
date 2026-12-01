@@ -28126,6 +28126,33 @@
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x005551c9": {
+   "name": "FUN_005551c9",
+   "symbol": "?fn_005551c9@fn_005551c9_object@@QAEHXZ",
+   "unit": "unsorted/fn_00555000.cpp",
+   "size": 7,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-01"
+  },
+  "0x005551d0": {
+   "name": "FUN_005551d0",
+   "symbol": "?fn_005551d0@fn_005551c9_object@@QAEHXZ",
+   "unit": "unsorted/fn_00555000.cpp",
+   "size": 7,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-01"
+  },
+  "0x005551d7": {
+   "name": "FUN_005551d7",
+   "symbol": "?fn_005551d7@fn_005551c9_object@@QAEDXZ",
+   "unit": "unsorted/fn_00555000.cpp",
+   "size": 7,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-01"
+  },
   "0x00555f85": {
    "name": "FUN_00555f85",
    "symbol": "?fn_00555f85@tSetPreparedMissionsIDRequest@nStoredProcedureArguments@@QBE_NXZ",
@@ -28224,6 +28251,33 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-28"
+  },
+  "0x0055e60f": {
+   "name": "FUN_0055e60f",
+   "symbol": "?fn_0055e60f@c_00427db2@@QAEPAVc_004280f1@@XZ",
+   "unit": "unsorted/fn_0055E60F.cpp",
+   "size": 4,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-01"
+  },
+  "0x0055e613": {
+   "name": "FUN_0055e613",
+   "symbol": "?fn_0055e613@tSellShipRequest@nStoredProcedureArguments@@QBEABVtID@nDatabase@@XZ",
+   "unit": "unsorted/fn_0055E60F.cpp",
+   "size": 4,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-01"
+  },
+  "0x0055e617": {
+   "name": "FUN_0055e617",
+   "symbol": "?fn_0055e617@tObject_00528ddb@@QAEHXZ",
+   "unit": "unsorted/fn_0055E60F.cpp",
+   "size": 4,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-01"
   },
   "0x0056005c": {
    "name": "nAsyncDatabaseProcedure::tGetCurrentTurn::~tGetCurrentTurn",

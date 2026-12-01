@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-12-01T06:35:52Z",
+ "generated_at": "2026-12-01T11:11:55Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "660b1aea77e9f7cabb5a59825e330e446c462456f06c9aff1d8e7b727d5c13c8"
+   "sha256": "94e021b0fda54ef69ff6ae9a0b6c84b0bc40937aafefe830ea0eb37e4e739368"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "863c278024d17ae1cee389c49f88a6cc088d40313f7ad8ed14606e9a5550f859"
+   "sha256": "777bd648c80a77a20f4c598b6696dc96a09b2425d5ff52c0e9017f1f64a9dde6"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 5538,
-     "pct_functions": 24.0042,
-     "function_bytes": 613956,
+     "functions": 5544,
+     "pct_functions": 24.0302,
+     "function_bytes": 613989,
      "funclet_bytes": 15127,
-     "bytes": 629083,
-     "pct_bytes": 18.1091,
-     "pct_text": 16.7669
+     "bytes": 629116,
+     "pct_bytes": 18.1101,
+     "pct_text": 16.7678
     },
     "functional": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 17063,
-     "pct_functions": 73.9586,
-     "function_bytes": 2521807,
+     "functions": 17057,
+     "pct_functions": 73.9326,
+     "function_bytes": 2521774,
      "funclet_bytes": 143345,
-     "bytes": 2665152,
-     "pct_bytes": 76.7206,
-     "pct_text": 71.034
+     "bytes": 2665119,
+     "pct_bytes": 76.7197,
+     "pct_text": 71.0332
     }
    },
    "named": {
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 5535,
-     "pct_functions": 24.9729,
-     "function_bytes": 613872,
+     "functions": 5541,
+     "pct_functions": 25.0,
+     "function_bytes": 613905,
      "funclet_bytes": 15127,
-     "bytes": 628999,
-     "pct_bytes": 18.8843
+     "bytes": 629032,
+     "pct_bytes": 18.8853
     },
     "functional": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 16159,
-     "pct_functions": 72.9065,
-     "function_bytes": 2387035,
+     "functions": 16153,
+     "pct_functions": 72.8794,
+     "function_bytes": 2387002,
      "funclet_bytes": 135160,
-     "bytes": 2522195,
-     "pct_bytes": 75.7234
+     "bytes": 2522162,
+     "pct_bytes": 75.7224
     }
    },
    "named": {
@@ -12093,6 +12093,18 @@
    "name": "FUN_00554ef9"
   },
   {
+   "address": "005551c9",
+   "name": "FUN_005551c9"
+  },
+  {
+   "address": "005551d0",
+   "name": "FUN_005551d0"
+  },
+  {
+   "address": "005551d7",
+   "name": "FUN_005551d7"
+  },
+  {
    "address": "00555f85",
    "name": "FUN_00555f85"
   },
@@ -12135,6 +12147,18 @@
   {
    "address": "0055d270",
    "name": "nStoredProcedureArguments::tGetChatChannelsRequest::tResponse::vfunction3"
+  },
+  {
+   "address": "0055e60f",
+   "name": "FUN_0055e60f"
+  },
+  {
+   "address": "0055e613",
+   "name": "FUN_0055e613"
+  },
+  {
+   "address": "0055e617",
+   "name": "FUN_0055e617"
   },
   {
    "address": "0056005c",

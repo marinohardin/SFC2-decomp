@@ -10237,9 +10237,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005550da	function	nStoredProcedureArguments::tGetNearbyLoggedOnCharactersRequest::~tGetNearbyLoggedOnCharactersRequest	nStoredProcedureArguments::tGetNearbyLoggedOnCharactersRequest				rtti
 0x00555115	function	fn_00555115	nStoredProcedureArguments::tGetNearbyLoggedOnCharactersRequest				vtable
 0x00555173	function	fn_00555173	nStoredProcedureArguments::tGetNearbyLoggedOnCharactersRequest				vtable
-0x005551c9	function	fn_005551c9					none
-0x005551d0	function	fn_005551d0					none
-0x005551d7	function	fn_005551d7					none
+0x005551c9	function	fn_005551c9		?fn_005551c9@fn_005551c9_object@@QAEHXZ	claim		none
+0x005551d0	function	fn_005551d0		?fn_005551d0@fn_005551c9_object@@QAEHXZ	claim		none
+0x005551d7	function	fn_005551d7		?fn_005551d7@fn_005551c9_object@@QAEDXZ	claim		none
 0x005551ff	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse::tGetNumLoggedOnCharactersRequestResponse	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse				rtti
 0x00555213	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse::tGetNumLoggedOnCharactersRequestResponse	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse				rtti
 0x00555232	function	fn_00555232	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse				vtable
@@ -10662,9 +10662,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055e574	function	nStoredProcedureArguments::tRequestPlaceBase::~tRequestPlaceBase	nStoredProcedureArguments::tRequestPlaceBase				rtti
 0x0055e5be	function	fn_0055e5be	nStoredProcedureArguments::tRequestPlaceBase				vtable
 0x0055e5e6	function	fn_0055e5e6	nStoredProcedureArguments::tRequestPlaceBase				vtable
-0x0055e60f	function	fn_0055e60f					none
-0x0055e613	function	fn_0055e613					none
-0x0055e617	function	fn_0055e617					none
+0x0055e60f	function	fn_0055e60f		?fn_0055e60f@c_00427db2@@QAEPAVc_004280f1@@XZ	claim		none
+0x0055e613	function	fn_0055e613	nStoredProcedureArguments::tSellShipRequest	?fn_0055e613@tSellShipRequest@nStoredProcedureArguments@@QBEABVtID@nDatabase@@XZ	claim		none
+0x0055e617	function	fn_0055e617		?fn_0055e617@tObject_00528ddb@@QAEHXZ	claim		none
 0x0055e63c	function	nStoredProcedureArguments::tRequestPostMissionTeamUpdate::tRequestPostMissionTeamUpdate	nStoredProcedureArguments::tRequestPostMissionTeamUpdate				rtti
 0x0055e6d3	function	nStoredProcedureArguments::tRequestPostMissionTeamUpdate::scalar_deleting_destructor	nStoredProcedureArguments::tRequestPostMissionTeamUpdate				rtti
 0x0055e6ef	function	nStoredProcedureArguments::tRequestPostMissionTeamUpdate::tRequestPostMissionTeamUpdate	nStoredProcedureArguments::tRequestPostMissionTeamUpdate				rtti
