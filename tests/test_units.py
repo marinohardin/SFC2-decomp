@@ -203,6 +203,118 @@ def test_the_recorded_table_is_read_with_its_comments_and_checked(tmp_path):
         units.read_recorded(str(p))
 
 
+MARKED = HEADER + '\n'.join([
+    # one page of unnamed functions with an object start at 0x0040a200; an EH funclet after it,
+    # then the next page
+    '0040a000,16,FUN_0040a000,,,default,,,,0,,function,',
+    '0040a100,16,FUN_0040a100,,,default,,,,0,,function,',
+    '0040a200,16,FUN_0040a200,,,default,,,,0,,function,',
+    '0040a300,16,Unwind@0040a300,,,eh-analyzer,,,,0,,eh-funclet,',
+    '0040a400,16,FUN_0040a400,,,default,,,,0,,function,',
+    '0040b000,16,FUN_0040b000,,,default,,,,0,,function,',
+]) + '\n'
+
+
+def test_an_object_start_splits_a_page_and_labels_the_run_it_starts(tmp_path):
+    p = tmp_path / 'functions.csv'
+    p.write_text(MARKED)
+    fns = units.read_functions(str(p))
+    got = [(r['unit'], r['first'], r['last'], r['functions'], r['evidence'])
+           for r in units.build(fns)]
+    assert got == [
+        ('unsorted/fn_0040A000.cpp', '0x0040a000', '0x0040a400', 5, 'page'),
+        ('unsorted/fn_0040B000.cpp', '0x0040b000', '0x0040b000', 1, 'page'),
+    ]
+    # The first run keeps the page's name; the run the start opens is named by its first address,
+    # the page rule for a page's later runs, and is labelled marker. A start at the first function
+    # of a page labels that run and keeps its name.
+    got = [(r['unit'], r['first'], r['last'], r['functions'], r['evidence'])
+           for r in units.build(fns, starts={0x0040a200, 0x0040b000})]
+    assert got == [
+        ('unsorted/fn_0040A000.cpp', '0x0040a000', '0x0040a100', 2, 'page'),
+        ('unsorted/fn_0040A200.cpp', '0x0040a200', '0x0040a400', 3, 'marker'),
+        ('unsorted/fn_0040B000.cpp', '0x0040b000', '0x0040b000', 1, 'marker'),
+    ]
+
+
+def test_a_class_never_runs_across_an_object_start_and_keeps_its_largest_run(tmp_path):
+    p = tmp_path / 'functions.csv'
+    p.write_text(HEADER + '\n'.join([
+        '0040c000,16,tTestBay::tTestBay,,,rtti-class-recovery,,,,0,,function,',
+        '0040c100,16,tTestBay::Open,,,rtti-class-recovery,,,,0,,function,',
+        '0040c200,16,tTestBay::Close,,,rtti-class-recovery,,,,0,,function,',
+        '0040c300,16,FUN_0040c300,,,default,,,,0,,function,',
+        '0040c400,16,tTestBay::Lock,,,rtti-class-recovery,,,,0,,function,',
+    ]) + '\n')
+    fns = units.read_functions(str(p))
+    assert [(r['unit'], r['first'], r['last']) for r in units.build(fns)] == [
+        ('unsorted/tTestBay.cpp', '0x0040c000', '0x0040c400')]
+    # A start at 0x0040c200: two class functions before it, two after (with one unnamed between);
+    # a tie keeps the first run, and the rest is a run of its own from the start, the page's
+    # first unnamed run, so named by the page.
+    got = [(r['unit'], r['first'], r['last'], r['functions'], r['evidence'])
+           for r in units.build(fns, starts={0x0040c200})]
+    assert got == [
+        ('unsorted/tTestBay.cpp', '0x0040c000', '0x0040c100', 2, 'class'),
+        ('unsorted/fn_0040C000.cpp', '0x0040c200', '0x0040c400', 3, 'marker'),
+    ]
+    # A start at 0x0040c100: the larger run after it (three class functions) is the class's.
+    got = [(r['unit'], r['first'], r['last'], r['functions'], r['evidence'])
+           for r in units.build(fns, starts={0x0040c100})]
+    assert got == [
+        ('unsorted/fn_0040C000.cpp', '0x0040c000', '0x0040c000', 1, 'page'),
+        ('unsorted/tTestBay.cpp', '0x0040c100', '0x0040c400', 4, 'class'),
+    ]
+
+
+def test_assert_path_and_recorded_units_are_not_split_and_a_crossing_is_reported(tmp_path):
+    p = tmp_path / 'functions.csv'
+    p.write_text(RECORDED_FIXTURE)
+    fns = units.read_functions(str(p))
+    rows = units.build(fns, starts={0x00407200, 0x00407300})
+    got = [(r['unit'], r['first'], r['last'], r['evidence']) for r in rows]
+    assert got == [
+        ('unsorted/tTestDock.cpp', '0x00407000', '0x00407100', 'class'),
+        ('Meta/Servers/TestDock.cpp', '0x00407200', '0x00407300', 'assert-path'),
+        ('unsorted/fn_00407000.cpp', '0x00407400', '0x00407500', 'page'),
+    ]
+    # a start at a unit's first function is where it should be; one inside it is reported
+    assert units.crossings(rows, {0x00407200, 0x00407300}) == [
+        ('Meta/Servers/TestDock.cpp', 0x00407300)]
+    assert units.crossings(rows, {0x00407200, 0x00407400}) == []
+    # recorded evidence outranks a start: the class unit two recorded anchors name stays whole
+    p.write_text(HEADER + '\n'.join([
+        '00409000,16,tTestShadow::tTestShadow,,,rtti-class-recovery,,,,0,,function,',
+        '00409100,16,tTestOther::Run,,,rtti-class-recovery,,,,0,,function,',
+        '00409200,16,tTestShadow::Update,,,rtti-class-recovery,,,,0,,function,',
+        '00409300,16,tTestShadow::Draw,,,rtti-class-recovery,,,,0,,function,',
+    ]) + '\n')
+    recorded = {0x00409000: 'unsorted/tTestShadow.cpp', 0x00409200: 'unsorted/tTestShadow.cpp'}
+    got = [(r['unit'], r['first'], r['last'], r['functions'], r['evidence'])
+           for r in units.build(units.read_functions(str(p)), recorded=recorded, starts={0x00409100})]
+    assert got == [('unsorted/tTestShadow.cpp', '0x00409000', '0x00409300', 4, 'class')]
+
+
+def test_object_starts_are_read_less_the_held_ones(tmp_path):
+    markers = tmp_path / 'object_markers.tsv'
+    markers.write_text('# a note\nmarker\tfirst_function\n'
+                       '0x0040a1c8\t0x0040a200\n0x0040a1e0\t0x0040a200\n0x0040afc8\t0x0040b000\n')
+    holds = tmp_path / 'holds.tsv'
+    assert units.read_starts(str(markers), str(holds)) == {0x0040a200, 0x0040b000}
+    holds.write_text('# a note\nfirst_function\treason\n0x0040b000\tan open claim covers the unit\n')
+    assert units.read_starts(str(markers), str(holds)) == {0x0040a200}
+    assert units.read_starts(str(tmp_path / 'absent.tsv'), str(holds)) == set()
+    holds.write_text('first_function\treason\n0x0040b000\tone\n0x0040b000\ttwo\n')
+    with pytest.raises(ValueError, match='0x0040b000 is listed twice'):
+        units.read_starts(str(markers), str(holds))
+    holds.write_text('first_function\treason\n0x0040b000\t \n')
+    with pytest.raises(ValueError, match='0x0040b000 gives no reason'):
+        units.read_starts(str(markers), str(holds))
+    holds.write_text('first_function\treason\n0x0040a1c8\tthe marker, not its first function\n')
+    with pytest.raises(ValueError, match='0x0040a1c8 is no object start'):
+        units.read_starts(str(markers), str(holds))
+
+
 BOUNDARY = HEADER + '\n'.join([
     # one unsorted page, 0x0060f000, with the end of the game's own code inside it at 0x0060f600
     '0060f500,16,FUN_0060f500,,,default,,,,0,,function,',
@@ -342,6 +454,12 @@ def test_only_the_exact_generated_text_is_a_placeholder():
            "// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)\n"
            "// Profile:   sdk-release (harness/units.json)\n")
     assert units.is_placeholder(old)                                 # an older range: still ours
+    marker = dict(unit='unsorted/fn_0040A200.cpp', first='0x0040a200', last='0x0040a400',
+                  functions=3, evidence='marker', profile='game-release', header='')
+    assert units.placeholder(marker).split('\n')[4] == (
+        '// Evidence:  marker (functions with no unit or class evidence from an object start the '
+        'exe shows; original file unknown)')
+    assert units.is_placeholder(units.placeholder(marker))
     assert not units.is_placeholder(old + '// tTestDock is the dock screen; see 0x00404100.\n')
     assert not units.is_placeholder(old.replace('// Profile:', '// Profile: ').rstrip('\n'))
     assert not units.is_placeholder(units.MARKER + '\n// a note of an author\n')
@@ -484,8 +602,19 @@ def test_no_two_units_overlap_and_no_unit_repeats():
     assert all(a[1] < b[0] for a, b in zip(spans, spans[1:]))
     names = [r['unit'].lower() for r in rows]
     assert len(names) == len(set(names))                              # case-insensitive filesystems
-    assert {r['evidence'] for r in rows} <= {'assert-path', 'sdk-member', 'class', 'page'}
-    assert all(r['unit'].startswith('unsorted/') == (r['evidence'] in ('class', 'page')) for r in rows)
+    assert {r['evidence'] for r in rows} <= {'assert-path', 'sdk-member', 'class', 'marker', 'page'}
+    assert all(r['unit'].startswith('unsorted/') == (r['evidence'] in ('class', 'marker', 'page'))
+               for r in rows)
+
+
+def test_no_assert_path_or_sdk_member_unit_runs_across_an_object_start():
+    rows, _ = _committed()
+    starts = units.read_starts()
+    assert starts                                                     # the table is committed
+    assert units.crossings(rows, starts) == []
+    # and every page run that starts at one is labelled so
+    assert all((r['evidence'] == 'marker') == (int(r['first'], 16) in starts)
+               for r in rows if r['evidence'] in ('marker', 'page'))
 
 
 def test_placeholders_match_the_tsv():

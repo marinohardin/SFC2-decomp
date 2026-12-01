@@ -1,0 +1,62 @@
+# Object starts tools/units.py does not apply yet (analysis/results/object_markers.tsv, op/README.md).
+# Each lies inside a unit with claimed functions after it: splitting the unit there gives those functions a
+# new unit, so their source moves to the new unit's file. That is done, and checked with
+# harness/build-and-verify.sh --all, in a pull request of its own that also removes the row. A start inside a
+# unit that an open claim or reservation covers is held the same way until the claim is closed.
+first_function	reason
+0x0040eddb	splits unsorted/fn_0040E000.cpp, whose file holds claims after this start; held until they move
+0x004145d7	splits unsorted/fn_0041455B.cpp, whose file holds claims after this start; held until they move
+0x00423517	splits unsorted/fn_004234CF.cpp, whose file holds claims after this start; held until they move
+0x00425463	splits unsorted/fn_00425000.cpp, whose file holds claims after this start; held until they move
+0x00425fef	splits unsorted/fn_00425000.cpp, whose file holds claims after this start; held until they move
+0x00426988	splits unsorted/fn_00426000.cpp, whose file holds claims after this start; held until they move
+0x00427c6b	splits unsorted/fn_00427382.cpp, whose file holds claims after this start; held until they move
+0x004292ab	splits unsorted/fn_00429000.cpp, whose functions after this start are claimed in another file; held until the claims move
+0x0042cc61	splits unsorted/fn_0042C000.cpp, whose file holds claims after this start; held until they move
+0x004364b6	splits unsorted/fn_00436000.cpp, whose file holds claims after this start; held until they move
+0x004964d1	splits unsorted/fn_00496000.cpp, whose file holds claims after this start; held until they move
+0x004add21	splits unsorted/fn_004AD000.cpp, whose file holds claims after this start; held until they move
+0x004af807	splits unsorted/fn_004AF706.cpp, whose file holds claims after this start; held until they move
+0x004afa1c	splits unsorted/fn_004AF706.cpp, whose file holds claims after this start; held until they move
+0x004afd4d	splits unsorted/fn_004AF706.cpp, whose file holds claims after this start; held until they move
+0x004b2f6c	splits unsorted/fn_004B2000.cpp, whose file holds claims after this start; held until they move
+0x004b3f79	splits unsorted/fn_004B3000.cpp, whose file holds claims after this start; held until they move
+0x004b97cc	splits unsorted/fn_004B9000.cpp, whose file holds claims after this start; held until they move
+0x004bc256	splits unsorted/fn_004BC000.cpp, whose file holds claims after this start; held until they move
+0x004bc53a	splits unsorted/fn_004BC000.cpp, whose file holds claims after this start; held until they move
+0x004bd24e	splits unsorted/fn_004BD000.cpp, whose file holds claims after this start; held until they move
+0x004bda7f	splits unsorted/fn_004BD43E.cpp, whose file holds claims after this start; held until they move
+0x004bdd0d	splits unsorted/fn_004BD43E.cpp, whose file holds claims after this start; held until they move
+0x004be23f	splits unsorted/fn_004BE000.cpp, whose file holds claims after this start; held until they move
+0x004be86a	splits unsorted/fn_004BE773.cpp, whose file holds claims after this start; held until they move
+0x004beaba	splits unsorted/fn_004BE773.cpp, whose file holds claims after this start; held until they move
+0x004bf887	splits unsorted/fn_004BF65F.cpp, whose file holds claims after this start; held until they move
+0x004c3da7	splits unsorted/tFleetEntry.cpp, whose file holds claims after this start; held until they move
+0x004c6085	splits unsorted/fn_004C6000.cpp, whose functions after this start are claimed in another file; held until the claims move
+0x004ce1d0	splits unsorted/fn_004CE000.cpp, whose file holds claims after this start; held until they move
+0x004ce58e	splits unsorted/fn_004CE000.cpp, whose file holds claims after this start; held until they move
+0x004d2238	splits unsorted/fn_004D2000.cpp, whose file holds claims after this start; held until they move
+0x004d39aa	splits unsorted/fn_004D3143.cpp, whose file holds claims after this start; held until they move
+0x004d3b6a	splits unsorted/fn_004D3143.cpp, whose file holds claims after this start; held until they move
+0x00500453	splits unsorted/fn_00500000.cpp, whose file holds claims after this start; held until they move
+0x005024e0	splits unsorted/fn_00502000.cpp, whose file holds claims after this start; held until they move
+0x00503e41	splits unsorted/fn_00503DAC.cpp, whose file holds claims after this start; held until they move
+0x00507903	splits unsorted/fn_0050786E.cpp, whose file holds claims after this start; held until they move
+0x00520966	splits unsorted/fn_00520000.cpp, whose file holds claims after this start; held until they move
+0x005224d8	splits unsorted/fn_00522000.cpp, whose functions after this start are claimed in another file; held until the claims move
+0x005236d8	splits unsorted/fn_00523000.cpp, whose file holds claims after this start; held until they move
+0x00534391	splits unsorted/fn_0053434B.cpp, whose file holds claims after this start; held until they move
+0x005381a3	splits unsorted/fn_00538000.cpp, whose file holds claims after this start; held until they move
+0x0055d253	splits unsorted/fn_0055D000.cpp, whose file holds claims after this start; held until they move
+0x005d9831	splits unsorted/fn_005D913F.cpp, whose file holds claims after this start; held until they move
+0x005d9a6f	splits unsorted/fn_005D913F.cpp, whose file holds claims after this start; held until they move
+0x005deaac	splits unsorted/fn_005DE000.cpp, whose file holds claims after this start; held until they move
+0x005e2799	splits unsorted/fn_005E2501.cpp, whose file holds claims after this start; held until they move
+0x005e469e	splits unsorted/tMetaMapControl.cpp, whose file holds claims after this start; held until they move
+0x0060041c	splits unsorted/fn_006003C2.cpp, whose functions after this start are claimed in another file; held until the claims move
+0x00600c7c	splits unsorted/fn_00600BE5.cpp, whose file holds claims after this start; held until they move
+0x0060161d	splits unsorted/fn_00601343.cpp, whose file holds claims after this start; held until they move
+0x006017d1	splits unsorted/fn_00601747.cpp, whose file holds claims after this start; held until they move
+0x0060237c	splits unsorted/fn_00602000.cpp, whose file holds claims after this start; held until they move
+0x0060c1c7	splits unsorted/fn_0060C000.cpp, whose file holds claims after this start; held until they move
+0x0060c7dc	splits unsorted/fn_0060C000.cpp, whose file holds claims after this start; held until they move

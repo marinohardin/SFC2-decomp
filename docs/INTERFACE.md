@@ -8,7 +8,7 @@ version and says what changed, then the consumer's pull request that moves its p
 
 ## Format version
 
-`6`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
+`7`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
 reads it and stops with an error on a version it does not know.
 
 ## Source
@@ -16,7 +16,8 @@ reads it and stops with an error on a version it does not know.
 - **Source root:** `op/`, with every include path relative to it. `eaw/` is never part of this
   interface until this file says otherwise.
 - **Units:** `op/UNITS.tsv` (one row per translation unit: unit, first and last address, function
-  count, evidence, compile profile, header).
+  count, evidence, compile profile, header). `evidence` is one of `assert-path`, `sdk-member`,
+  `class`, `marker` and `page` (`op/README.md`).
 - **Compile profiles:** `harness/units.json`; a unit is compiled exactly as
   `harness/lib/source.py` `compile_unit` compiles it.
 - **Guest mode:** `op/port/types.h` compiles `op/` source in a consumer's guest mode when
@@ -75,6 +76,13 @@ reads it and stops with an error on a version it does not know.
 
 ## Version history
 
+- `7`: the `evidence` column of `op/UNITS.tsv` has a fifth value, `marker`: an `unsorted/` unit with
+  no name evidence whose first function is an object start the executable shows. The map now
+  starts a unit at each such start (`op/README.md`, "Object starts"): it grows from 3,353 to 3,626
+  units, all under `unsorted/`, and `harness/units.json` gains and drops their entries the same
+  way. No claimed function changes unit and no column moved. A consumer that reads only `unit`, `first`, `last` and `profile`
+  needs no change beyond the version; one that checks `evidence` against a list of values adds
+  `marker`.
 - `6`: `harness/lib/funcs.py` gains a folded-name record, additive. `funcs.add_folded(index,
   folded)` (also `FunctionIndex.add_folded(folded)`) fills a new `FunctionIndex.folded`
   ({address: names}): for each address with `folded` rows in the symbol table

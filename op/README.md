@@ -29,7 +29,7 @@ One row per unit, in address order:
 | `unit` | path under `op/` |
 | `first`, `last` | address of the unit's first and last function |
 | `functions` | number of functions (EH funclets and thunks included) in that range |
-| `evidence` | `assert-path`, `sdk-member`, `class` or `page` (below) |
+| `evidence` | `assert-path`, `sdk-member`, `class`, `marker` or `page` (below) |
 | `profile` | compile profile in `harness/units.json` |
 | `header` | path of the unit's own header under `op/`, where one is evidenced |
 
@@ -45,12 +45,37 @@ overlap, because the linker kept each unit's functions together.
   game's shared source under `SCRIPTS\Shared`; it maps to the same directories as the game's.
 - `class`: functions of one class that no unit above holds, in `unsorted/<Class>.cpp`
   (`Outer__Inner.cpp` for a nested or namespaced class).
-- `page`: everything else, in `unsorted/fn_<page>.cpp` by 4 KB address page. Where a class
-  unit splits a page into several runs, only the first run is `fn_<page>.cpp`; each later run is
-  named by the address of its own first function, `fn_<first address>.cpp`, not by the page.
+- `marker` and `page`: everything else, in `unsorted/fn_<page>.cpp` by 4 KB address page, with a
+  new unit at each object start (below). Where a class unit or an object start splits a page into
+  several runs, only the first run is `fn_<page>.cpp`; each later run is named by the address of
+  its own first function, `fn_<first address>.cpp`, not by the page. A run that begins at an
+  object start is labelled `marker`, any other `page`.
+
+### Object starts
+
+Each object the original compiled with the game's common header begins in `.text` with a pair of
+compiler-generated static initializers that test and set one shared guard bit; the first of the
+pair has one exact shape. `tools/object_markers.py` finds them in the executable and writes
+`analysis/results/object_markers.tsv`: each marker's address and the object's first function, the
+first function after the pair that is not an EH funclet (the pair itself is not in
+`ghidra/exports/functions.csv` and belongs to no unit). `python3 tools/object_markers.py check`
+compares the committed file with the executable.
+
+An object start is a hard boundary: no `class`, `marker` or `page` unit runs across one, and a
+class whose functions lie on both sides keeps its largest run, as for any other class split. An
+`assert-path` or `sdk-member` unit, or a unit recorded functions hold together, is not split; an
+`assert-path` or `sdk-member` unit that runs across a start stops the generator with an error,
+because the evidence or the marker is wrong. A marker says only that an object starts there: the
+stretch between two starts may still hold several objects (one that does not include the header
+has no marker), so nothing is joined across a page because of it.
+
+`analysis/results/object_marker_holds.tsv` lists starts the generator does not apply yet, each
+with its reason: a start inside a unit whose claimed functions after it would have to move to the
+new unit's file (the move and the removal of the row are a pull request of their own, checked
+with `harness/build-and-verify.sh --all`), or inside a unit an open claim or reservation covers.
 
 A function can also be recorded in a unit: `analysis/results/unit_evidence.tsv` lists its address,
-the unit and the reason (a compiler experiment, the image's layout), for evidence that the two
+the unit and the reason (a compiler experiment, the image's layout), for evidence that the
 inputs above do not carry. A recorded function joins a unit that other evidence already names, and
 the unit keeps that evidence's label; the generator stops with an error on a row that names any
 other unit or no function.

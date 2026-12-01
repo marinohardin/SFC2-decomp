@@ -20,7 +20,18 @@ Evidence, strongest first:
   already names, or the `unsorted/<Class>.cpp` unit of a class the exe names, and the unit keeps
   that evidence's label; it never makes a unit of its own.
 - `class`: functions of one class, outside every unit above, go to `unsorted/<Class>.cpp`.
-- `page`: the rest go to `unsorted/fn_<page>.cpp`, by 4 KB address page.
+- `marker`: the rest go to `unsorted/fn_<page>.cpp` by 4 KB address page, and a new unit also
+  starts at each object start the executable shows (the first function after a marker in
+  `analysis/results/object_markers.tsv`, written by `tools/object_markers.py`). Such a run that
+  begins at an object start is labelled `marker`;
+- `page`: any other run of the rest.
+
+An object start is a hard boundary for every unit but those the evidence above names (assert-path,
+sdk-member, recorded): a class unit never runs across one (the class keeps its largest run between
+two of them) and neither does a run of the rest. An assert-path or sdk-member unit that runs across
+one is an error in the evidence or the marker, and the generator stops (exit status 1, `--check`
+included). A start listed in `analysis/results/object_marker_holds.tsv` is not applied, with the
+reason there. A stretch between two starts may still hold several objects: nothing is merged.
 
 The linker kept each unit's functions together, so a unit is one run of consecutive functions in
 address order and no two units overlap. Evidence that would put one unit in two places is
@@ -34,6 +45,7 @@ Usage: python3 tools/units.py [--sdk DIR] [--check] [--reprofile] [--verbose]
 one line gives their number.
 """
 import argparse
+import bisect
 import collections
 import csv
 import json
@@ -46,6 +58,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUNCTIONS_CSV = os.path.join(REPO, 'ghidra', 'exports', 'functions.csv')
 SDK_MATCHES = os.path.join(REPO, 'analysis', 'results', 'StarFleetOP_2552_sdklib_matches.tsv')
 RECORDED = os.path.join(REPO, 'analysis', 'results', 'unit_evidence.tsv')
+OBJECT_MARKERS = os.path.join(REPO, 'analysis', 'results', 'object_markers.tsv')
+MARKER_HOLDS = os.path.join(REPO, 'analysis', 'results', 'object_marker_holds.tsv')
 GAME = os.path.join(REPO, 'op')
 UNITS_TSV = os.path.join(GAME, 'UNITS.tsv')
 UNITS_JSON = os.path.join(REPO, 'harness', 'units.json')
@@ -129,6 +143,32 @@ def read_recorded(path=RECORDED):
                 raise ValueError(f'{os.path.basename(path)}: 0x{address:08x} gives no reason')
             out[address] = row['unit']
     return out
+
+
+def _read_table(path):
+    with open(path, newline='') as f:
+        return list(csv.DictReader((line for line in f if not line.startswith('#')), delimiter='\t'))
+
+
+def read_starts(path=OBJECT_MARKERS, holds=MARKER_HOLDS):
+    """The object starts: the set of first functions of the object-marker table, less those the
+    holds table lists (first_function, reason). An empty set when there is no marker table."""
+    if not os.path.exists(path):
+        return set()
+    starts = {int(r['first_function'], 16) for r in _read_table(path)}
+    held = set()
+    if os.path.exists(holds):
+        for r in _read_table(holds):
+            address = int(r['first_function'], 16)
+            name = os.path.basename(holds)
+            if address in held:
+                raise ValueError(f'{name}: 0x{address:08x} is listed twice')
+            if not r['reason'].strip():
+                raise ValueError(f'{name}: 0x{address:08x} gives no reason')
+            if address not in starts:
+                raise ValueError(f'{name}: 0x{address:08x} is no object start')
+            held.add(address)
+    return starts - held
 
 
 def game_path(original):
@@ -268,19 +308,22 @@ def sdk_tree_headers(sdk_dir):
 
 # --- the map ----------------------------------------------------------------------------------
 
-def _resolve(labels):
+def _resolve(labels, breaks=(), breakable=()):
     """Make every label one run: while a label occurs in more than one run of consecutive
     labelled positions, drop its runs but the largest, taking the label with the largest run
-    first. `labels` is {position: key}; returns the kept ones."""
+    first. `labels` is {position: key}; returns the kept ones. A run of a key in `breakable` also
+    ends before each position in `breaks` (an object start)."""
     labels = dict(labels)
+    breaks = sorted(breaks)
     while True:
         runs = collections.defaultdict(list)
         prev = None
         for pos in sorted(labels):
             key = labels[pos]
-            if key != prev:
+            seg = bisect.bisect_right(breaks, pos) if key in breakable else 0
+            if (key, seg) != prev:
                 runs[key].append([])
-                prev = key
+                prev = (key, seg)
             runs[key][-1].append(pos)
         split = {k: r for k, r in runs.items() if len(r) > 1}
         if not split:
@@ -304,12 +347,15 @@ def _class_of(fn):
     return m.group(1)
 
 
-def build(fns, sdk_units=None, headers=(), recorded=None):
+def build(fns, sdk_units=None, headers=(), recorded=None, starts=()):
     """The unit map: a list of dicts with the COLUMNS, in address order, covering every function
     once. `sdk_units` is {address: set of unit paths}; `headers` the evidenced header paths;
-    `recorded` is {address: unit path} from the recorded evidence table."""
+    `recorded` is {address: unit path} from the recorded evidence table; `starts` the addresses
+    of the functions an object starts at (read_starts)."""
     sdk_units = sdk_units or {}
     recorded = recorded or {}
+    starts = set(starts)
+    breaks = [pos for pos, fn in enumerate(fns) if fn.address in starts]
     spellings = []                                         # (path, evidence) for the spelling vote
     class_units = {}                                       # lower-case path -> path, by class name
     for fn in fns:
@@ -357,7 +403,8 @@ def build(fns, sdk_units=None, headers=(), recorded=None):
             c = _class_of(fn)
             if c:
                 classes[pos] = 'unsorted/' + c.replace('::', '__') + '.cpp'
-    combined = _resolve({**{p: k for p, k in unit_of.items()}, **classes})
+    combined = _resolve({**{p: k for p, k in unit_of.items()}, **classes}, breaks,
+                        set(classes.values()) - set(unit_of.values()))
     classes = {p: k for p, k in combined.items() if p not in unit_of}
     unit_of.update(_fill(len(fns), fns, classes, taken=unit_of))
 
@@ -367,7 +414,8 @@ def build(fns, sdk_units=None, headers=(), recorded=None):
         end = pos
         if key is None:
             page = _page(fns[pos].address)
-            while end + 1 < len(fns) and end + 1 not in unit_of and _page(fns[end + 1].address) == page:
+            while (end + 1 < len(fns) and end + 1 not in unit_of
+                   and _page(fns[end + 1].address) == page and fns[end + 1].address not in starts):
                 end += 1
         else:
             while end + 1 < len(fns) and unit_of.get(end + 1) == key:
@@ -382,7 +430,7 @@ def build(fns, sdk_units=None, headers=(), recorded=None):
             name = f'unsorted/fn_{first.address // PAGE * PAGE:08X}.cpp'
             if name.lower() in used:
                 name = f'unsorted/fn_{first.address:08X}.cpp'
-            evidence, unit = 'page', name
+            evidence, unit = ('marker' if first.address in starts else 'page'), name
         elif r['key'].startswith('unsorted/'):
             evidence, unit = 'class', r['key']
             if unit.lower() in used:                       # a case-only clash between classes
@@ -400,6 +448,22 @@ def build(fns, sdk_units=None, headers=(), recorded=None):
         if row['evidence'] in ('assert-path', 'sdk-member'):
             h = row['unit'].rsplit('.', 1)[0] + '.h'
             row['header'] = header_set.get(h.lower(), '')
+    return out
+
+
+def crossings(rows, starts):
+    """[(unit, object start)] for each assert-path or sdk-member unit that runs across an object
+    start: one after its first function, at or before its last. The map is wrong there, or the
+    evidence is."""
+    starts = sorted(starts)
+    out = []
+    for r in rows:
+        if r['evidence'] in ('assert-path', 'sdk-member'):
+            lo, hi = int(r['first'], 16), int(r['last'], 16)
+            i = bisect.bisect_right(starts, lo)
+            while i < len(starts) and starts[i] <= hi:
+                out.append((r['unit'], starts[i]))
+                i += 1
     return out
 
 
@@ -473,6 +537,8 @@ EVIDENCE_TEXT = {
     'assert-path': 'assert-path (the original\'s assertion strings name this file)',
     'sdk-member': 'sdk-member (an SDK library object compiled from this file has these functions)',
     'class': 'class (functions of this class outside every evidenced unit; original file unknown)',
+    'marker': 'marker (functions with no unit or class evidence from an object start the exe shows; '
+              'original file unknown)',
     'page': 'page (functions with no unit or class evidence, by 4 KB page; original file unknown)',
 }
 
@@ -647,13 +713,21 @@ def main(argv=None):
     sdk_units, object_headers = sdk_evidence(sdk)
     try:
         recorded = read_recorded()
-        rows = build(fns, sdk_units, [], recorded)
+        starts = read_starts()
+        rows = build(fns, sdk_units, [], recorded, starts)
     except ValueError as e:
         sys.exit(f'units.py: {e}')
     units = {r['unit'].lower() for r in rows}
     evidenced = [(h, 'sdk-member') for u, hs in object_headers.items() if u.lower() in units for h in hs]
     evidenced += [(h, 'sdk-tree') for h in sdk_tree_headers(sdk)]
-    rows = build(fns, sdk_units, evidenced, recorded)
+    rows = build(fns, sdk_units, evidenced, recorded, starts)
+    crossed = crossings(rows, starts)
+    for unit, start in crossed:
+        print(f'units.py: {unit} runs across the object start at 0x{start:08x} '
+              '(analysis/results/object_markers.tsv): the evidence or the marker is wrong',
+              file=sys.stderr)
+    if crossed:
+        return 1
     text = format_tsv(rows)
     if args.check:
         with open(UNITS_TSV) as f:

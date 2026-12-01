@@ -58,7 +58,9 @@ them.
 ## Find and claim work
 
 The unit of work is a translation unit: one row of `op/UNITS.tsv`, identified by its address
-range, because the `unsorted/` page units can be split again later.
+range, because the `unsorted/` page units can be split again later (at an object start the
+executable shows, for one; `op/README.md`). A unit an open claim covers is not split while the
+claim is open.
 
 1. `git fetch origin && python3 tools/claims.py free` lists units with functions not yet exact
    that nobody holds, smallest first, with each unit's `range:` line. Units labelled

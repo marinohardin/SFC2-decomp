@@ -44,7 +44,7 @@ Files
 | Kind | Convention | Example |
 | --- | --- | --- |
 | Decompiled unit | The original path and file name, drive and project root dropped | `op/Common/DynamicAllocator.cpp` |
-| Unknown-origin unit | `op/unsorted/<Class>.cpp`, or `fn_<page>.cpp` for free functions by 4 KB page | `op/unsorted/tShipYard.cpp` |
+| Unknown-origin unit | `op/unsorted/<Class>.cpp`, or `fn_<page>.cpp` for free functions by 4 KB page (`fn_<first address>.cpp` for a page's later run, split by a class or an object start) | `op/unsorted/tShipYard.cpp` |
 | Tests | `tests/test_<topic>.py` | `tests/test_manifest.py` |
 | Documents and data | `UPPER.md` for the documents the workflow names, lowercase for data | `docs/INTERFACE.md`, `analysis/results/matched_set.json` |
 
