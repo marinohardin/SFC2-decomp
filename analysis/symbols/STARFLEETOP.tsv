@@ -7734,7 +7734,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050acb6	function	fn_0050acb6					none
 0x0050ad96	function	fn_0050ad96					none
 0x0050ae13	function	fn_0050ae13					none
-0x0050af7c	function	fn_0050af7c					none
+0x0050af7c	function	fn_0050af7c		?fn_0050af7c@@YAXPAD@Z	claim		none
 0x0050afe1	function	fn_0050afe1	tScrollText_Base				vtable
 0x0050b07d	function	fn_0050b07d	tScrollText_Base				vtable
 0x0050b11d	function	fn_0050b11d	tScrollText_Base				vtable
