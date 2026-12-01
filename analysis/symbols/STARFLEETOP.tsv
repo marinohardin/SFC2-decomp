@@ -10828,8 +10828,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00561d18	function	fn_00561d18		?fn_00561d18@tGetCharacterPrestige@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	callers		none
 0x00561e8d	function	fn_00561e8d	tMemberCallback<tState_Namespace_CampaignSelector::tState_CampaignSelector,tServerListAquisition::tServerInfo_const&>				vtable
 0x00561ebd	function	nAsyncDatabaseProcedure::tGetCharacterRank::tGetCharacterRank	nAsyncDatabaseProcedure::tGetCharacterRank	??0tGetCharacterRank@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	claim		claim
-0x00561f50	function	nAsyncDatabaseProcedure::tGetCharacterRank::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetCharacterRank				rtti
-0x00561f6c	function	nAsyncDatabaseProcedure::tGetCharacterRank::~tGetCharacterRank	nAsyncDatabaseProcedure::tGetCharacterRank				rtti
+0x00561f50	function	nAsyncDatabaseProcedure::tGetCharacterRank::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetCharacterRank	??_GtGetCharacterRank@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00561f6c	function	nAsyncDatabaseProcedure::tGetCharacterRank::~tGetCharacterRank	nAsyncDatabaseProcedure::tGetCharacterRank	??1tGetCharacterRank@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00561f77	function	fn_00561f77		?fn_00561f77@tGetCharacterRank@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	callers		none
 0x0056210d	function	fn_0056210d					none
 0x00562172	function	nAsyncDatabaseProcedure::tGetCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetCharacters				rtti
