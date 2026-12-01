@@ -5258,8 +5258,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004be0d0	function	fn_004be0d0					none
 0x004be16f	function	fn_004be16f					none
 0x004be1d4	function	fn_004be1d4					none
-0x004be23f	function	fn_004be23f		?fn_004be23f@tListBox_Base@@QAEHXZ	callers		none
-0x004be24a	function	fn_004be24a		?fn_004be24a@tListBox_Base@@QAEHPAVtString@@@Z	callers		none
+0x004be23f	function	fn_004be23f	tListBox_Base	?fn_004be23f@tListBox_Base@@QAEHXZ	claim		none
+0x004be24a	function	fn_004be24a	tListBox_Base	?fn_004be24a@tListBox_Base@@QAEHPAVtString@@@Z	claim		none
 0x004be274	function	fn_004be274					none
 0x004be365	function	fn_004be365					none
 0x004be3e3	function	fn_004be3e3					none
@@ -5336,7 +5336,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bf7d9	function	fn_004bf7d9					none
 0x004bf81a	function	fn_004bf81a					none
 0x004bf887	function	fn_004bf887					none
-0x004bf8d6	function	fn_004bf8d6		?fn_004bf8d6@@YAXXZ	add		none
+0x004bf8d6	function	fn_004bf8d6		?fn_004bf8d6@@YAXXZ	claim		none
 0x004bf915	function	fn_004bf915	tDragBar				vtable
 0x004bf971	function	fn_004bf971	tDragBar				vtable
 0x004bfa5b	function	fn_004bfa5b	tDragBar				vtable
@@ -5608,21 +5608,21 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c5ad6	function	fn_004c5ad6					none
 0x004c5af7	function	fn_004c5af7					none
 0x004c5b33	function	fn_004c5b33	tHelpWinMgr_SFC::tFrame				vtable
-0x004c5b85	function	fn_004c5b85					none
-0x004c5b95	function	fn_004c5b95		?fn_004c5b95@@YIXPAX@Z	add		none
-0x004c5bdd	function	fn_004c5bdd					none
-0x004c5be8	function	fn_004c5be8					none
+0x004c5b85	function	fn_004c5b85	Object_004c5b85	?fn_004c5b85@Object_004c5b85@@QAEPAV1@XZ	claim		none
+0x004c5b95	function	fn_004c5b95		?fn_004c5b95@@YIXPAX@Z	claim		none
+0x004c5bdd	function	fn_004c5bdd	Object_004c5b85	?fn_004c5bdd@Object_004c5b85@@QAEXXZ	claim		none
+0x004c5be8	function	fn_004c5be8	Object_004c5b85	?fn_004c5be8@Object_004c5b85@@QAE_NHHHHH@Z	claim		none
 0x004c5c33	function	fn_004c5c33					none
 0x004c5ca1	function	fn_004c5ca1					none
-0x004c5cdf	function	fn_004c5cdf					none
-0x004c5d08	function	fn_004c5d08					none
+0x004c5cdf	function	fn_004c5cdf	Object_004c5b85	?fn_004c5cdf@Object_004c5b85@@QAEXHHH@Z	claim		none
+0x004c5d08	function	fn_004c5d08	Object_004c5b85	?fn_004c5d08@Object_004c5b85@@QAEXHH@Z	claim		none
 0x004c5d2e	function	fn_004c5d2e					none
-0x004c5d5f	function	fn_004c5d5f					none
-0x004c5d80	function	fn_004c5d80					none
-0x004c5dbf	function	fn_004c5dbf					none
+0x004c5d5f	function	fn_004c5d5f	Object_004c5b85	?fn_004c5d5f@Object_004c5b85@@QAEPAURecord_004c5b85@@HH@Z	claim		none
+0x004c5d80	function	fn_004c5d80	Object_004c5b85	?fn_004c5d80@Object_004c5b85@@QAEPAURecord_004c5b85@@HHH@Z	claim		none
+0x004c5dbf	function	fn_004c5dbf	Object_004c5b85	?fn_004c5dbf@Object_004c5b85@@QAEXPAURecord_004c5b85@@@Z	claim		none
 0x004c5df6	function	fn_004c5df6					none
 0x004c5e52	function	fn_004c5e52					none
-0x004c5ebf	function	fn_004c5ebf					none
+0x004c5ebf	function	fn_004c5ebf	Object_004c5b85	?fn_004c5ebf@Object_004c5b85@@QAE_NHHHHH@Z	claim		none
 0x004c5f0a	function	fn_004c5f0a		?fn_004c5f0a@@YIXPAX@Z	add		none
 0x004c5f52	function	fn_004c5f52					none
 0x004c5f98	function	fn_004c5f98					none
@@ -5667,7 +5667,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c6dc1	function	fn_004c6dc1		??1?$_Tree@HU?$pair@$$CBHUc_tListBox_Base_Colors@@@std@@U_Kfn@?$map@HUc_tListBox_Base_Colors@@U?$less@H@std@@V?$allocator@Uc_tListBox_Base_Colors@@@3@@2@U?$less@H@2@V?$allocator@Uc_tListBox_Base_Colors@@@2@@std@@QAE@XZ	callers		none
 0x004c6df9	function	fn_004c6df9					none
 0x004c6e6d	function	fn_004c6e6d		?insert@?$_Tree@HU?$pair@$$CBHUc_tListBox_Base_Colors@@@std@@U_Kfn@?$map@HUc_tListBox_Base_Colors@@U?$less@H@std@@V?$allocator@Uc_tListBox_Base_Colors@@@3@@2@U?$less@H@2@V?$allocator@Uc_tListBox_Base_Colors@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@HU?$pair@$$CBHUc_tListBox_Base_Colors@@@std@@U_Kfn@?$map@HUc_tListBox_Base_Colors@@U?$less@H@std@@V?$allocator@Uc_tListBox_Base_Colors@@@3@@2@U?$less@H@2@V?$allocator@Uc_tListBox_Base_Colors@@@2@@std@@_N@2@ABU?$pair@$$CBHUc_tListBox_Base_Colors@@@2@@Z	callers		none
-0x004c6f08	function	fn_004c6f08					none
+0x004c6f08	function	fn_004c6f08	Tree_004c6dc1	?fn_004c6f08@Tree_004c6dc1@@QAEXPAUNode_004c6dc1@@@Z	claim		none
 0x004c6f38	function	fn_004c6f38					none
 0x004c707c	function	fn_004c707c					none
 0x004c70b3	function	tListBox_Select::tListBox_Select	tListBox_Select	??0tListBox_Select@@QAE@XZ	claim		claim
@@ -5974,11 +5974,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004cd4fe	function	fn_004cd4fe					none
 0x004cd739	function	fn_004cd739		?fn_004cd739@tShipUI@@QAEXXZ	callers		none
 0x004cd766	function	fn_004cd766					none
-0x004ce194	function	fn_004ce194					none
+0x004ce194	function	fn_004ce194	t_004ce194	?fn_004ce194@t_004ce194@@QAEPAXH@Z	claim		none
 0x004ce1d0	function	fn_004ce1d0					none
 0x004ce28c	function	fn_004ce28c					none
-0x004ce41b	function	fn_004ce41b					none
-0x004ce434	function	fn_004ce434					none
+0x004ce41b	function	t_004ce41b::t_004ce41b	t_004ce41b	??0t_004ce41b@@QAE@XZ	claim		claim
+0x004ce434	function	fn_004ce434	t_004ce434	?fn_004ce434@t_004ce434@@QAEXXZ	claim		none
 0x004ce447	function	fn_004ce447					none
 0x004ce4ea	function	fn_004ce4ea					none
 0x004ce58e	function	fn_004ce58e					none
@@ -6158,7 +6158,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d1c60	function	fn_004d1c60					none
 0x004d1cd4	function	fn_004d1cd4					none
 0x004d1d6f	function	fn_004d1d6f					none
-0x004d1fcf	function	fn_004d1fcf					none
+0x004d1fcf	function	fn_004d1fcf		?fn_004d1fcf@fn_004d1fcf_owner@@QAEXPAUfn_004d1fcf_node@@@Z	claim		none
 0x004d1fff	function	fn_004d1fff					none
 0x004d2143	function	fn_004d2143		?fn_004d2143@fn_004d2143_tree@@QAEPAUfn_004d2143_node@@ABK@Z	claim		none
 0x004d216d	function	fn_004d216d		?fn_004d216d@fn_004d216d_iter@@QAEXXZ	claim		none
