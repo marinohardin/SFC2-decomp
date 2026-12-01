@@ -3,6 +3,7 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tObject_0090be60.h"
 #include "unsorted/tAICaptain.h"
+#include "unsorted/tShip.h"
 // FUNCTION: STARFLEETOP 0x00522679
 void __fastcall fn_00522679(char* self)
 {
@@ -205,7 +206,7 @@ char __fastcall fn_00522b29(fn_0090bed4_Object *self, int, void *pTeam)
 char __fastcall fn_00522b94(fn_0090bed4_Object *self, int, vfunction33_result *pOwner, int param_2)
 {
 	tObject_0051c668 *pObject = (tObject_0051c668 *)self->fn_00523543(pOwner->field_60);
-	int value = pOwner->fn_00410223();
+	int value = ((const tShip *)pOwner)->fn_00410223();
 	if (pObject != 0)
 		pObject->fn_0051c668(value);
 	pObject = (tObject_0051c668 *)self->fn_00523543(param_2);
@@ -240,7 +241,7 @@ char tObject_00522c00::fn_00522c00(void *pEntity, tCommandDestination *pDestinat
 	vfunction33_result *pShip = (vfunction33_result *)pEntity;
 	fn_0090bed4_Object *self = (fn_0090bed4_Object *)this;
 	if (pShip != 0) {
-		if (pShip->fn_00410223() == -1)
+		if (((const tShip *)pShip)->fn_00410223() == -1)
 			self->fn_0052280a((tEntity *)pShip);
 		tObject_0051c668 *pFleet = (tObject_0051c668 *)self->fn_00523543(pShip->field_60);
 		if (pFleet != 0) {
