@@ -31,5 +31,3 @@ function	offset	symbol	target	claimed
 0x0046090a	0x1a0	?_Construct@std@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABV21@@Z	0x004064d5	?fn_004064d5@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV12@@Z
 # two-classes, awaiting the owner's approval: 0x004e20d1 uses only tBaseWeapon's members and is called by the sibling classes tPhaserBank and tPhaserXBank; moving its claim to the base is a rename
 0x004e5868	0x1a	?fn_004e20d1@tPhaserXBank@@QAEXPBDH@Z	0x004e20d1	?fn_004e20d1@tPhaserBank@@QAEXPBDH@Z
-# two-classes, awaiting the owner's approval: 0x0067d1c0 is tObjBase::vfunction31 (vtable slot 30); the table does not take a vfunction name at an unclaimed address
-0x0067dd00	0x29	?vfunction31@tObjBase@@UAE_NPAUc_tListBox_Base_Event@@@Z	0x0067d1c0	?fn_0067d1c0@tVisGroup@@QAE_NPAH@Z

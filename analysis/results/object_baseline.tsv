@@ -56,4 +56,3 @@ unclaimed	Common/DataStore/Streamable.cpp	??1tCRCFailed@tStreamable@nDataStore@@
 unclaimed	Common/Database/DatabaseObject.cpp	??1tDatabaseObject@nDatabase@@UAE@XZ
 unclaimed	Common/Log/LogStream.cpp	??1tLogStream@nLog@@UAE@XZ
 unclaimed	Common/Log/LogStream.cpp	??1tStreamBuf@tLogStream@nLog@@UAE@XZ
-unclaimed	unsorted/tNetMsg_kNotifyScriptEvent.cpp	?fn_00410223@vfunction33_result@@QAEHXZ
