@@ -591,7 +591,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004101e4	function	fn_004101e4	tEntity	?vfunction16@tEntity@@UAEXXZ	claim		none
 0x0041020c	function	fn_0041020c	tEntity	?vfunction17@tEntity@@UAEXXZ	claim		none
 0x0041021f	function	fn_0041021f	vfunction33_result	?fn_0041021f@vfunction33_result@@QAEDXZ	claim		none
-0x00410223	function	fn_00410223	tShip	?fn_00410223@tShip@@QBEHXZ	add		none
+0x00410223	function	fn_00410223		?fn_00410223@tShip@@QBEHXZ	add		none
 0x00410227	function	fn_00410227	vfunction33_result	?fn_00410227@vfunction33_result@@QAEXH@Z	claim		none
 0x00410231	function	fn_00410231	vfunction33_result	?fn_00410231@vfunction33_result@@QAEHXZ	claim		none
 0x00410239	function	fn_00410239	vfunction33_result	?fn_00410239@vfunction33_result@@QAEXH@Z	claim		none
@@ -4703,7 +4703,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049f4b2	function	tActualPlayer::tActualPlayer	tActualPlayer				rtti
 0x004a0355	function	fn_004a0355					none
 0x004a037a	function	fn_004a037a	tListMember				vtable
-0x004a0384	function	fn_004a0384	tNotifiee	?fn_004a0384@tNotifiee@@QAEXXZ	add		none
+0x004a0384	function	fn_004a0384		?fn_004a0384@tNotifiee@@QAEXXZ	add		none
 0x004a039a	function	tNotifiee::scalar_deleting_destructor	tNotifiee				rtti
 0x004a03bc	function	tShadowFloat::tShadowFloat	tShadowFloat				rtti
 0x004a03cd	function	tShadowTStr::tShadowTStr	tShadowTStr				rtti
