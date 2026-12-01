@@ -641,6 +641,18 @@ the row, prints an `ERROR` naming the address, both symbols and the evidence, an
 A build symbol equal to the row's only turns its evidence into `claim`. `check` words a build
 difference on such a row the same way.
 
+An `add` or `callers` symbol of an unclaimed function is the first writer's guess, so it can name
+the wrong class (a caller's local stand-in). `python3 tools/symbols.py replace <address> <symbol>
+--reason "<why>"` corrects it, and nothing else does: it accepts only a symbol that an exact
+function's relocation names at that address in the last `--all` of the current tree (its
+`reloc_breaks.tsv` or `table_breaks.tsv`; `<build>/breaks.id` says which tree they are of, and an
+`--all` writes it with them even when the run fails, unlike `symbols.id`), so the callers are
+changed to the right declaration first and the table follows. It refuses a `claim` row (the
+landing owns it), a `mangled` row, an empty row (`add` fills those), a symbol with a placeholder
+class, and a symbol held at another address. The new symbol gets evidence `add`; the `class`
+column follows it when it was empty or the old symbol's, as `reclass` would set it. The reason is
+printed for the commit message; the table has no column for it (`analysis/symbols/README.md`).
+
 What the exit 1 does depends on who ran `claim`:
 
 - `symsync.sync` (the loop, one function, `--results`): a `WARN symbol table: claim sync failed`

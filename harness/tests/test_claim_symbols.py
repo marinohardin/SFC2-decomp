@@ -287,6 +287,8 @@ def test_run_checks_claim_symbols_and_all_writes_the_breaks(tmp_path, monkeypatc
     assert (tmp_path / 'build' / 'reloc_breaks.tsv').read_text() == (
         'function\toffset\tsymbol\ttarget\tclaimed\tclass\n'
         '0x00401000\t0x1\t?callee@@YAXXZ\t0x00401200\t?other@@YAXXZ\tstand-in\n')
+    # the records say which tree they are of, though the run failed (tools/symbols.py replace)
+    assert len((tmp_path / 'build' / 'breaks.id').read_text().strip()) == 64
 
 
 def test_defined_symbols_reads_external_definitions_per_unit(tmp_path):

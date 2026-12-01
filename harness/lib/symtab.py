@@ -55,6 +55,10 @@ def write_claims(out, rows):
 
 
 IDENTITY_FILE = 'symbols.id'
+# Which tree the relocation records of an --all (reloc_breaks.tsv, table_breaks.tsv) belong to.
+# Written whenever they are, failed run or not: they list what the exact functions name, which a
+# failed check does not make wrong (tools/symbols.py replace reads them).
+BREAKS_IDENTITY_FILE = 'breaks.id'
 
 
 def tree_id(src_root):
@@ -72,11 +76,11 @@ def tree_id(src_root):
     return h.hexdigest()
 
 
-def write_identity(build, src_root, tree=None):
-    """Record in `build` which source tree its symbols.tsv belongs to: `tree`, a tree_id taken
-    before the build started (so an edit during the run is not stamped as built), else the
-    tree's id now."""
-    with open(os.path.join(build, IDENTITY_FILE), 'w') as f:
+def write_identity(build, src_root, tree=None, name=IDENTITY_FILE):
+    """Record in `build` which source tree its symbols.tsv (or the file `name` stands for)
+    belongs to: `tree`, a tree_id taken before the build started (so an edit during the run is
+    not stamped as built), else the tree's id now."""
+    with open(os.path.join(build, name), 'w') as f:
         f.write((tree or tree_id(src_root)) + '\n')
 
 
@@ -92,10 +96,11 @@ def remove_identity(build):
         raise OSError(f'cannot remove {target}')
 
 
-def build_is_current(build, src_root):
-    """True when `build`'s symbols.tsv was written for the tree now under `src_root`."""
+def build_is_current(build, src_root, name=IDENTITY_FILE):
+    """True when `build`'s symbols.tsv (or the file `name` stands for) was written for the tree
+    now under `src_root`."""
     try:
-        with open(os.path.join(build, IDENTITY_FILE)) as f:
+        with open(os.path.join(build, name)) as f:
             return f.read().strip() == tree_id(src_root)
     except OSError:
         return False

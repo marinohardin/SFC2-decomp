@@ -35,6 +35,7 @@ The table is edited through `tools/symbols.py` only, never by hand:
 python3 tools/symbols.py check
 python3 tools/symbols.py add <address> <symbol> [--declaration TEXT]
 python3 tools/symbols.py reclass <address> <class> --evidence TEXT [--force]
+python3 tools/symbols.py replace <address> <symbol> --reason TEXT
 python3 tools/symbols.py show <address>...
 ```
 
@@ -64,6 +65,22 @@ address, kind or a symbol. `--evidence` is required; the table has no column for
 printed and belongs in the commit message. It refuses a row with `mangled` evidence, and a claimed
 row, or a row that has a symbol (it still encodes the old class until rebuilt and claimed), unless `--force` is given. A repeat is a
 no-op.
+
+## Correcting a held symbol
+
+An `add` or `callers` symbol is the first writer's guess, and a caller's local stand-in class can
+make it a wrong one. `python3 tools/symbols.py replace <address> <symbol> --reason TEXT` corrects
+it: the new symbol becomes the row's, with evidence `add`, and the `class` column follows the new
+symbol's class when it was empty or the old symbol's (the name changes as `reclass` changes it);
+a class from other evidence is left as it is. It refuses unless the last
+`harness/build-and-verify.sh --all` was made from the current tree (its `breaks.id`; `--build`,
+`--src-root`) and one of its exact functions' relocations names the new symbol at the address
+(that build's `reloc_breaks.tsv` or `table_breaks.tsv`): make the callers use the right declaration first,
+rebuild, then replace. It also refuses a `claim` row (the landing owns it), a `mangled` row, a
+row with no symbol (use `add`), a symbol with a placeholder class (the rule `add --callee`
+applies), a symbol held at another address, and a symbol whose name disagrees with a named row.
+The reason is printed, not stored (the table has no column for it), and belongs in the commit
+message.
 
 ## The data symbols: `STARFLEETOP.data.tsv`
 

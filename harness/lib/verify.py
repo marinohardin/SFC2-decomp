@@ -1483,6 +1483,8 @@ def main(argv=None):
             f.writelines('\t'.join(map(str, row)) + '\n' for row in rep.claimed_credits)
         with open(os.path.join(paths.BUILD, TABLE_BREAKS_FILE), 'w') as f:
             f.write(reloc_baseline_text(rep.table_breaks, classes=True))
+        symtab.write_identity(paths.BUILD, paths.SRC_ROOT, tree=built_tree,
+                              name=symtab.BREAKS_IDENTITY_FILE)
         if rep.exe_copies is not None:
             # What exe_copy_baseline.tsv would hold today (report_exe_copies).
             with open(os.path.join(paths.BUILD, EXE_COPIES_FILE), 'w') as f:

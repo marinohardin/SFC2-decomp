@@ -574,3 +574,110 @@ def test_reclass_force_on_a_claimed_constructor_still_makes_it_a_placeholder(tmp
     rc, out = run(tmp_path, capsys, 'reclass', '0x00401010', 'tNewView', '--evidence', 'x', '--force')
     assert rc == 0
     assert (tmp_path / 'T.tsv').read_text() == HEAD + '0x00401010\tfunction\tfn_00401010\ttNewView\t\t\t\tvtable\n'
+
+
+# --- replace -------------------------------------------------------------------------------------
+
+HELD = '0x00401010\tfunction\tfn_00401010\ttGuess\t?fn_00401010@tGuess@@QAEXXZ\t{ev}\t\tvtable'
+RIGHT = '?fn_00401010@tTestPanel@@QAEXXZ'
+
+
+def replace_build(tmp_path, names=(RIGHT,)):
+    """A build folder of the tree under tmp_path/op whose relocation records name `names` at
+    0x00401010 (the table has another symbol there)."""
+    build, src = build_folder(tmp_path)
+    (build / 'table_breaks.tsv').write_text(
+        'function\toffset\tsymbol\ttarget\tclaimed\tclass\n'
+        + ''.join(f'0x00401000\t0x1{i}\t{n}\t0x00401010\t?fn_00401010@tGuess@@QAEXXZ\tstand-in\n'
+                  for i, n in enumerate(names)))
+    (build / 'reloc_breaks.tsv').write_text('function\toffset\tsymbol\ttarget\tclaimed\tclass\n')
+    (build / 'symbols.id').unlink()     # a failed --all keeps no symbols.tsv identity ...
+    symtab.write_identity(str(build), str(src), name='breaks.id')   # ... but its records' one
+    return build, src
+
+
+def replace_run(tmp_path, capsys, *args):
+    return run(tmp_path, capsys, 'replace', *args, '--reason', 'the header declares it there',
+               '--build', str(tmp_path / 'build'), '--src-root', str(tmp_path / 'op'))
+
+
+def test_replace_corrects_an_add_row_and_its_class_and_keeps_the_other_columns(tmp_path, capsys):
+    table, functions = setup(tmp_path, GOOD.replace(ROW_PLAIN, HELD.format(ev='add')))
+    replace_build(tmp_path)
+    rc, out = replace_run(tmp_path, capsys, '0x00401010', RIGHT)
+    assert (rc, out) == (0, '0x00401010: ?fn_00401010@tGuess@@QAEXXZ (add) -> '
+                            '?fn_00401010@tTestPanel@@QAEXXZ (add), class tGuess -> tTestPanel '
+                            '(the header declares it there)\n')
+    want = GOOD.replace(ROW_PLAIN, '0x00401010\tfunction\tfn_00401010\ttTestPanel\t'
+                                   '?fn_00401010@tTestPanel@@QAEXXZ\tadd\t\tvtable')
+    assert table.read_bytes() == want.encode()
+    rc, out = run(tmp_path, capsys, 'check', '--functions', str(functions),
+                  '--build', str(tmp_path / 'nobuild'), '--src-root', str(tmp_path / 'op'))
+    assert (rc, out) == (0, f'ok: 4 rows in {table}\n')
+
+
+def test_replace_corrects_a_callers_row(tmp_path, capsys):
+    table, _ = setup(tmp_path, GOOD.replace(ROW_PLAIN, HELD.format(ev='callers')))
+    replace_build(tmp_path)
+    rc, out = replace_run(tmp_path, capsys, '0x00401010', RIGHT)
+    assert rc == 0 and '(callers) -> ?fn_00401010@tTestPanel@@QAEXXZ (add)' in out
+    assert ('0x00401010\tfunction\tfn_00401010\ttTestPanel\t?fn_00401010@tTestPanel@@QAEXXZ\tadd'
+            '\t\tvtable') in table.read_text()
+
+
+def test_replace_leaves_a_class_from_other_evidence_alone(tmp_path, capsys):
+    row = '0x00401010\tfunction\tfn_00401010\ttVtbl_00500000\t?fn_00401010@tGuess@@QAEXXZ\tadd\t\tvtable'
+    table, _ = setup(tmp_path, GOOD.replace(ROW_PLAIN, row))
+    replace_build(tmp_path)
+    rc, out = replace_run(tmp_path, capsys, '0x00401010', RIGHT)
+    assert rc == 0 and 'class' not in out.split('(add)')[1]
+    assert row.replace('?fn_00401010@tGuess@@QAEXXZ', RIGHT) in table.read_text()
+
+
+def test_replace_refuses_a_claim_a_mangled_and_an_empty_row(tmp_path, capsys):
+    claimed = HELD.format(ev='claim').replace('vtable', 'none')
+    for text, want in (
+            (GOOD.replace(ROW_PLAIN, claimed),
+             'ERROR 0x00401010 is claimed: its claim defines ?fn_00401010@tGuess@@QAEXXZ, and '
+             '`claim` (the landing) owns the row; change the claim instead\n'),
+            (GOOD.replace(ROW_PLAIN, HELD.format(ev='mangled')),
+             'ERROR 0x00401010 has ?fn_00401010@tGuess@@QAEXXZ with symbol_evidence mangled: '
+             '`replace` corrects an add or callers symbol only\n'),
+            (GOOD, 'ERROR 0x00401010 has no symbol: use `add`\n')):
+        table, _ = setup(tmp_path, text)
+        if not (tmp_path / 'build').exists():
+            replace_build(tmp_path)
+        rc, out = replace_run(tmp_path, capsys, '0x00401010', RIGHT)
+        assert (rc, out) == (1, want)
+        assert table.read_bytes() == text.encode()
+
+
+def test_replace_refuses_a_symbol_no_build_names(tmp_path, capsys):
+    text = GOOD.replace(ROW_PLAIN, HELD.format(ev='add'))
+    table, _ = setup(tmp_path, text)
+    replace_build(tmp_path, names=('?fn_00401010@tOther@@QAEXXZ',))
+    rc, out = replace_run(tmp_path, capsys, '0x00401010', RIGHT)
+    assert (rc, out) == (1, 'ERROR no exact function of the last build names '
+                            '?fn_00401010@tTestPanel@@QAEXXZ at 0x00401010 (they name '
+                            '?fn_00401010@tOther@@QAEXXZ): make the callers use the declaration '
+                            'first, rebuild, then replace\n')
+    (tmp_path / 'op' / 'a.cpp').write_text('// edited since the build\n')
+    replace_build_names = (tmp_path / 'build' / 'table_breaks.tsv').read_text()
+    (tmp_path / 'build' / 'table_breaks.tsv').write_text(
+        replace_build_names.replace('tOther', 'tTestPanel'))
+    rc, out = replace_run(tmp_path, capsys, '0x00401010', RIGHT)       # a build of another tree
+    assert rc == 1 and out.startswith('ERROR the relocation records in the build folder are not of '
+                                      'the current source tree')
+    assert table.read_bytes() == text.encode()
+
+
+def test_replace_refuses_a_placeholder_class_and_a_symbol_held_elsewhere(tmp_path, capsys):
+    text = GOOD.replace(ROW_PLAIN, HELD.format(ev='add'))
+    table, _ = setup(tmp_path, text)
+    replace_build(tmp_path, names=('?fn_00401010@tObject_00401010@@QAEXXZ', FIRE))
+    rc, out = replace_run(tmp_path, capsys, '0x00401010', '?fn_00401010@tObject_00401010@@QAEXXZ')
+    assert (rc, out) == (1, 'ERROR ?fn_00401010@tObject_00401010@@QAEXXZ is not accepted for '
+                            '0x00401010 (placeholder-class)\n')
+    rc, out = replace_run(tmp_path, capsys, '0x00401010', FIRE)
+    assert (rc, out) == (1, f'ERROR symbol {FIRE} is already at 0x00401000\n')
+    assert table.read_bytes() == text.encode()

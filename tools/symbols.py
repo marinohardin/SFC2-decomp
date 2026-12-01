@@ -10,6 +10,8 @@ analysis/scripts/seed_symbols.py.
     python3 tools/symbols.py [--table T] claim [<address>...] [--build B] [--src-root R]
                                                  [--replace-evidence]
     python3 tools/symbols.py [--table T] reclass <address> <class> --evidence TEXT [--force]
+    python3 tools/symbols.py [--table T] replace <address> <symbol> --reason TEXT
+                                                 [--build B] [--src-root R]
     python3 tools/symbols.py [--table T] show <address>...
 
 `check` compares the table with <build>/symbols.tsv only when the build was made from the tree
@@ -498,6 +500,25 @@ def cmd_add(a):
     return 0
 
 
+def reclassed(row, new_class):
+    """A copy of the row's cells with class `new_class` and, where the name starts with the old
+    class, the class part of the name changed; a constructor or destructor of the old class
+    becomes the placeholder fn_<address> with evidence vtable (it names nothing in the new
+    class). Address, kind and symbol are kept."""
+    old, address = row[3], row[0]
+    new = list(row)
+    new[3] = new_class
+    prefix = old + '::' if old else None
+    if prefix and row[2].startswith(prefix):
+        rest = row[2][len(prefix):]
+        base = components(old)[-1]
+        if rest in (base, '~' + base):
+            new[2], new[7] = 'fn_' + address[2:], 'vtable'
+        else:
+            new[2] = new_class + '::' + rest
+    return new
+
+
 def cmd_reclass(a):
     """Correct the class of a row (and the class part of its name). The note is printed, not
     stored: the table has no column for it."""
@@ -531,17 +552,7 @@ def cmd_reclass(a):
         print(f'ERROR {address} has a decorated name from the original ({row[4] or row[2]}): '
               'it is stronger than a correction')
         return 1
-    new = list(row)
-    new[3] = new_class
-    prefix = old + '::' if old else None
-    if prefix and row[2].startswith(prefix):
-        rest = row[2][len(prefix):]
-        base = components(old)[-1]
-        if rest in (base, '~' + base):
-            # a constructor or destructor of the old class names nothing in the new one
-            new[2], new[7] = 'fn_' + address[2:], 'vtable'
-        else:
-            new[2] = new_class + '::' + rest
+    new = reclassed(row, new_class)
     if new == row:
         print(f'{address}: unchanged')
         return 0
@@ -558,6 +569,118 @@ def cmd_reclass(a):
     lines[idx] = '\t'.join(new)
     write_atomic(table, '\n'.join(lines))
     print(f'{address}: class {old or "(none)"} -> {new_class}, name {new[2]} ({note})')
+    return 0
+
+
+# The relocation records an --all run writes to its build folder (harness/lib/verify.py): every
+# relocation of an exact function that names another symbol at its target than the claim
+# (reloc_breaks.tsv) or than this table (table_breaks.tsv) has.
+BREAK_FILES = ('reloc_breaks.tsv', 'table_breaks.tsv')
+
+
+def build_names(build, address):
+    """The symbols the build's exact functions' relocations name at `address` (text) where the
+    table or the claim has another one, from BREAK_FILES; None when the build has neither file."""
+    out, seen = set(), False
+    for name in BREAK_FILES:
+        try:
+            with open(os.path.join(build, name), newline='') as f:
+                seen = True
+                out.update(r['symbol'] for r in csv.DictReader(f, delimiter='\t')
+                           if r.get('target') == address and r.get('symbol'))
+        except OSError:
+            continue
+    return out if seen else None
+
+
+def cmd_replace(a):
+    """Correct a held symbol (evidence add or callers) with one the tree's build names at the
+    address. The reason is printed, not stored: the table has no column for it."""
+    table = a.table or default_table()
+    build, src_root = a.build, a.src_root
+    if not (build and src_root):
+        from harness.lib import paths
+        build = build or paths.BUILD
+        src_root = src_root or paths.SRC_ROOT
+    try:
+        address = address_text(a.address)
+    except ValueError as e:
+        print(f'ERROR {e}')
+        return 1
+    symbol, reason = a.symbol, a.reason.strip()
+    if not reason or '\t' in reason or '\n' in reason:
+        print('ERROR --reason must be a one-line note that says why the held symbol is wrong')
+        return 1
+    if not plausible_symbol(symbol) or symbol.startswith(PER_UNIT_PREFIXES + ('__imp_', '_imp_')):
+        print(f'ERROR {symbol!r} is not a plausible MSVC symbol for a function (a per-unit or '
+              'import symbol is never recorded)')
+        return 1
+    ok, why = callee_verdict(symbol, int(address, 16))
+    if not ok:
+        print(f'ERROR {symbol} is not accepted for {address} ({why})')
+        return 1
+    with open(table, encoding='utf-8', newline='') as f:
+        lines = f.read().split('\n')
+    idx, hit = None, []
+    for i, line in enumerate(lines[1:], 1):
+        cells = line.split('\t')
+        if len(cells) != len(COLUMNS):
+            continue
+        if cells[0] == address and cells[1] != 'folded':
+            idx = i
+        if cells[4] == symbol:
+            hit.append(cells[0])
+    if idx is None:
+        print(f'ERROR {address} has no row in {shown(table)}')
+        return 1
+    row = lines[idx].split('\t')
+    if row[5] == 'claim':
+        print(f'ERROR {address} is claimed: its claim defines {row[4]}, and `claim` (the landing) '
+              'owns the row; change the claim instead')
+        return 1
+    if not row[4]:
+        print(f'ERROR {address} has no symbol: use `add`')
+        return 1
+    if row[5] not in ('add', 'callers'):
+        print(f'ERROR {address} has {row[4]} with symbol_evidence {row[5]}: `replace` corrects an '
+              'add or callers symbol only')
+        return 1
+    if row[4] == symbol:
+        print(f'{address}: unchanged')
+        return 0
+    elsewhere = sorted(set(hit) - {address})
+    if elsewhere:
+        print(f'ERROR symbol {symbol} is already at {", ".join(elsewhere)}')
+        return 1
+    d = decode_symbol(symbol)
+    if row[7] not in PLACEHOLDER_EVIDENCE and d and d[0] != row[2]:
+        print(f'ERROR {address} is named {row[2]}, the symbol {symbol} decodes to {d[0]}')
+        return 1
+    from harness.lib import symtab
+    if not symtab.build_is_current(build, src_root, symtab.BREAKS_IDENTITY_FILE):
+        print('ERROR the relocation records in the build folder are not of the current source '
+              'tree: run harness/build-and-verify.sh --all first, so they say what the tree names')
+        return 1
+    named = build_names(build, address)
+    if named is None:
+        print(f'ERROR {shown(build)} has no relocation records ({", ".join(BREAK_FILES)}): run '
+              'harness/build-and-verify.sh --all first')
+        return 1
+    if symbol not in named:
+        print(f'ERROR no exact function of the last build names {symbol} at {address}'
+              + (f' (they name {", ".join(sorted(named))})' if named else '')
+              + ': make the callers use the declaration first, rebuild, then replace')
+        return 1
+    new = list(row)
+    new[4], new[5] = symbol, 'add'
+    old_d = decode_symbol(row[4]) if row[4] else None
+    if d and d[1] and (old_d is None or d[1] != old_d[1]) \
+            and row[3] in ('', old_d[1] if old_d else '') and not has_placeholder(d[1]):
+        new = reclassed(new, d[1])
+    lines[idx] = '\t'.join(new)
+    write_atomic(table, '\n'.join(lines))
+    cls = f', class {row[3] or "(none)"} -> {new[3]}' if new[3] != row[3] else ''
+    print(f'{address}: {row[4]} ({row[5]}) -> {symbol} (add){cls} ({reason})')
     return 0
 
 
@@ -686,6 +809,15 @@ def main(argv=None):
     r.add_argument('--force', action='store_true',
                    help='also change a claimed row, or rename a row that has a symbol')
     r.set_defaults(fn=cmd_reclass)
+    r = sub.add_parser('replace', help="correct an add or callers symbol with one the tree's "
+                       'last --all build names at the address')
+    r.add_argument('address')
+    r.add_argument('symbol')
+    r.add_argument('--reason', required=True,
+                   help='why the held symbol is wrong (printed; the table has no column for it)')
+    r.add_argument('--build')
+    r.add_argument('--src-root')
+    r.set_defaults(fn=cmd_replace)
     h = sub.add_parser('show', help='print rows')
     h.add_argument('address', nargs='+')
     h.set_defaults(fn=cmd_show)
