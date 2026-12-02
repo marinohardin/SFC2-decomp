@@ -10392,7 +10392,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055820c	function	fn_0055820c					none
 0x005584ee	function	fn_005584ee		?fn_005584ee@fn_005584ee_Tree@@QAEXPAUfn_005584ee_Node@@@Z	claim		none
 0x00558526	function	fn_00558526					none
-0x00558569	function	fn_00558569					none
+0x00558569	function	fn_00558569		?fn_00558569@fn_00558569_Iterator@@QAEXXZ	claim		none
 0x005585a1	function	fn_005585a1					none
 0x005585ce	function	nDatabase::tID::tID	nDatabase::tID				rtti
 0x00558621	function	fn_00558621					none

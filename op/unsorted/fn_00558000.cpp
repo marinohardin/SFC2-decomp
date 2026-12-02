@@ -104,3 +104,37 @@ void fn_005584ee_Tree::fn_005584ee(fn_005584ee_Node* node)
 		} while (next != field_08);
 	}
 }
+
+// HYPOTHESIS: owning class unknown; an in-order iterator over a red-black tree node
+struct fn_00558569_Node
+{
+	fn_00558569_Node* left;
+	fn_00558569_Node* parent;
+	fn_00558569_Node* right;
+	char pad[0x451 - 0x0c];
+	char isnil;
+};
+
+class fn_00558569_Iterator
+{
+public:
+	fn_00558569_Node* ptr;
+	void fn_00558569();
+};
+
+// FUNCTION: STARFLEETOP 0x00558569
+void fn_00558569_Iterator::fn_00558569()
+{
+	fn_00558569_Node* r = ptr->right;
+	fn_00558569_Node* node = ptr;
+	if (!r->isnil) {
+		while (!r->left->isnil)
+			r = r->left;
+		ptr = r;
+		return;
+	}
+	while (ptr == (node = node->parent)->right)
+		ptr = node;
+	if (ptr->right != node)
+		ptr = node;
+}
