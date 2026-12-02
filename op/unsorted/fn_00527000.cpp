@@ -113,3 +113,21 @@ float* fn_00527a2c_Holder::fn_00527c51(float* param_1)
     param_1[2] = 0.0f;
     return param_1;
 }
+
+// HYPOTHESIS: the class is unknown; only the double at +0x20 and the virtual in slot 1 are used.
+class fn_00527c83_Holder
+{
+public:
+    virtual void vfunction1();
+    virtual void vfunction2();
+    char pad[0x18];
+    double m20;
+    void fn_00527c83();
+};
+
+// FUNCTION: STARFLEETOP 0x00527c83
+void fn_00527c83_Holder::fn_00527c83()
+{
+    m20 = -1.0;
+    vfunction2();
+}
