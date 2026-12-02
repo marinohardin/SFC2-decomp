@@ -1,6 +1,22 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004014E1.cpp
-// Functions: 0x004014e1 to 0x004016a5, 8 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <windows.h>
+
+// HYPOTHESIS: the class is not known. Only that slot 4 of its vftable returns a rectangle with
+// 32-bit sides is shown; slots 0 to 3 are not called here.
+class fn_0040163a_Object
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual const RECT *vfunction4();
+};
+
+// HYPOTHESIS: the rectangle's width, never negative; the object arrives in ecx.
+// FUNCTION: STARFLEETOP 0x0040163a
+int __fastcall fn_0040163a( fn_0040163a_Object *object )
+{
+	const RECT *r = object->vfunction4();
+	int width = r->right - r->left;
+	return width >= 0 ? width : 0;
+}
