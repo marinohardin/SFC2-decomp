@@ -10884,8 +10884,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0056434b	function	nAsyncDatabaseProcedure::tLogOnCharacter::~tLogOnCharacter	nAsyncDatabaseProcedure::tLogOnCharacter	??1tLogOnCharacter@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00564356	function	fn_00564356					none
 0x005647e4	function	fn_005647e4					none
-0x00564849	function	nAsyncDatabaseProcedure::tSetMustPlay::scalar_deleting_destructor	nAsyncDatabaseProcedure::tSetMustPlay				rtti
-0x00564865	function	nAsyncDatabaseProcedure::tSetMustPlay::~tSetMustPlay	nAsyncDatabaseProcedure::tSetMustPlay				rtti
+0x00564849	function	nAsyncDatabaseProcedure::tSetMustPlay::scalar_deleting_destructor	nAsyncDatabaseProcedure::tSetMustPlay	??_GtSetMustPlay@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00564865	function	nAsyncDatabaseProcedure::tSetMustPlay::~tSetMustPlay	nAsyncDatabaseProcedure::tSetMustPlay	??1tSetMustPlay@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00564870	function	fn_00564870					none
 0x00564909	function	nDatabase::tID::tID	nDatabase::tID	??0tID@nDatabase@@QAE@ABV01@@Z	mangled		mangled
 0x00564951	function	nAsyncDatabaseProcedure::tSetPreparedMissionsID::tSetPreparedMissionsID	nAsyncDatabaseProcedure::tSetPreparedMissionsID	??0tSetPreparedMissionsID@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	claim		claim
