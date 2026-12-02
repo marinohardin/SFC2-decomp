@@ -31,3 +31,17 @@ void tgSoundPart::vfunction119()
     {
     }
 }
+
+// HYPOTHESIS: slot 120 undoes slot 119: it drops the counter at 0x24 while it is positive, otherwise releases the lock at 0xf0.
+// FUNCTION: STARFLEETOP 0x00435757
+void tgSoundPart::vfunction120()
+{
+    if (field_0x24 > 0)
+    {
+        field_0x24--;
+    }
+    else
+    {
+        field_0xf0.mRelease();
+    }
+}
