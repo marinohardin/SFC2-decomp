@@ -17,6 +17,7 @@ struct fn_00524f48_List {
 	fn_00524f48_Node* m_head;
 	short fn_00524f48(int value);
 	short fn_00524f6a(int value);
+	bool fn_00524f92(int value);
 };
 
 // FUNCTION: STARFLEETOP 0x00524f48
@@ -42,4 +43,10 @@ short fn_00524f48_List::fn_00524f6a(int value)
 			index++;
 	}
 	return -1;
+}
+
+// FUNCTION: STARFLEETOP 0x00524f92
+bool fn_00524f48_List::fn_00524f92(int value)
+{
+	return fn_00524f48(value) != -1;
 }
