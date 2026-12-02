@@ -7942,7 +7942,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051070f	function	fn_0051070f	tSndMgr_Miles				vtable
 0x00510917	function	fn_00510917					none
 0x00510955	function	fn_00510955					none
-0x005109d2	function	fn_005109d2					none
+0x005109d2	function	fn_005109d2		?fn_005109d2@fn_005109d2_Value@@QBE_NPBU1@@Z	claim		none
 0x00510a05	function	fn_00510a05					none
 0x00510a50	function	fn_00510a50					none
 0x00510a85	function	fn_00510a85					none
