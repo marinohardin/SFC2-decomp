@@ -1,6 +1,36 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00526000.cpp
-// Functions: 0x005260dd to 0x0052687f, 15 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: class unknown; layout taken from the stores
+class fn_00526128_Type {
+public:
+    float m0;
+    short m4;
+    long m8;
+    fn_00526128_Type* fn_00526128();
+};
+
+// FUNCTION: STARFLEETOP 0x00526128
+fn_00526128_Type* fn_00526128_Type::fn_00526128()
+{
+    m4 = 0;
+    m8 = 0;
+    m0 = 0.0f;
+    return this;
+}
+
+// HYPOTHESIS: class unknown; layout taken from the loads
+class fn_0052645c_Type {
+public:
+    char pad[0xa18];
+    float ma18;
+    float ma1c;
+    float fn_0052645c(float x);
+    float fn_0052648f(float x);
+};
+
+// FUNCTION: STARFLEETOP 0x0052645c
+float fn_0052645c_Type::fn_0052645c(float x)
+{
+    if (x == 0.0f) {
+        return ma1c;
+    }
+    return fn_0052648f(x) - ma18;
+}

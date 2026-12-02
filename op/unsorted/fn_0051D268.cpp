@@ -1,6 +1,141 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0051D268.cpp
-// Functions: 0x0051d268 to 0x0051d75c, 15 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: a small record whose constructor stores three values; class name unknown
+struct fn_0051d530_Record {
+    long m00;
+    long m04;
+    long m08;
+    long m0c;
+    fn_0051d530_Record(long a, long b, long c);
+};
+
+// FUNCTION: STARFLEETOP 0x0051d530
+fn_0051d530_Record::fn_0051d530_Record(long a, long b, long c)
+{
+    m04 = 0;
+    m00 = a;
+    m08 = b;
+    m0c = c;
+}
+
+// HYPOTHESIS: a holder of one owned object with a virtual destructor; names unknown
+struct fn_0051d54d_Owned {
+    virtual ~fn_0051d54d_Owned();
+};
+
+struct fn_0051d54d_Holder {
+    fn_0051d54d_Owned* m00;
+    void fn_0051d54d();
+};
+
+// FUNCTION: STARFLEETOP 0x0051d54d
+void fn_0051d54d_Holder::fn_0051d54d()
+{
+    if (m00 != 0) {
+        delete m00;
+        m00 = 0;
+    }
+}
+
+// HYPOTHESIS: a small record of one byte and three dwords; names unknown
+struct fn_0051d561_Record {
+    char m00;
+    long m04;
+    long m08;
+    long m0c;
+    fn_0051d561_Record* fn_0051d561(char a, long b, long c, long d);
+    fn_0051d561_Record* fn_0051d581();
+};
+
+// FUNCTION: STARFLEETOP 0x0051d561
+fn_0051d561_Record* fn_0051d561_Record::fn_0051d561(char a, long b, long c, long d)
+{
+    m00 = a;
+    m04 = b;
+    m08 = c;
+    m0c = d;
+    return this;
+}
+
+// FUNCTION: STARFLEETOP 0x0051d581
+fn_0051d561_Record* fn_0051d561_Record::fn_0051d581()
+{
+    m00 = -1;
+    m04 = 0;
+    m08 = 0;
+    m0c = 0;
+    return this;
+}
+
+// HYPOTHESIS: holds five slots of owned objects with a virtual destructor, plus five flag bytes; names unknown
+struct fn_0051d5d9_Holder {
+    char pad00[0xbc];
+    fn_0051d54d_Owned* mBc[5];
+    char mD0[5];
+    void fn_0051d5d9();
+    void fn_0051d6de(int index);
+};
+
+// FUNCTION: STARFLEETOP 0x0051d5d9
+void fn_0051d5d9_Holder::fn_0051d5d9()
+{
+    for (int i = 0; i < 5; i++) {
+        if (mBc[i] != 0) {
+            delete mBc[i];
+            mBc[i] = 0;
+        }
+        fn_0051d6de(i);
+        mD0[i] = 0;
+    }
+}
+
+// HYPOTHESIS: names and types unknown; fn_0045a7c2 returns an object with virtual functions at 0x18 and 0x3c
+struct fn_0045a7c2_Object {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0c();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18(long a, long b);
+    virtual void v1c();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2c();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3c(long a, long b);
+};
+
+// HYPOTHESIS: the object whose first member is the handle passed to the virtual calls
+struct fn_0051d9ba_Object {
+    long m00;
+    void fn_0051d9ba(long param_1);
+};
+
+fn_0045a7c2_Object* fn_0045a7c2();
+
+// FUNCTION: STARFLEETOP 0x0051d68e
+void __stdcall fn_0051d68e(long param_1, fn_0051d9ba_Object** param_2)
+{
+    (*param_2)->fn_0051d9ba(param_1);
+    fn_0045a7c2()->v18((long)*param_2, 0x4000);
+    fn_0045a7c2()->v3c((long)*param_2, 100);
+}
+
+// STAND-IN: fn_0051d6c5_Object 0x0051d6c5 class unknown; owner of a table of five slots at +0xa8
+struct fn_0051d6c5_Object {
+    char pad[0xa8];
+    long m_a8[5];
+    char fn_0051d6c5();
+};
+
+// FUNCTION: STARFLEETOP 0x0051d6c5
+char fn_0051d6c5_Object::fn_0051d6c5()
+{
+    for (int i = 0; i < 5; i++) {
+        if (m_a8[i] == 0)
+            return i;
+    }
+    return 0xff;
+}
