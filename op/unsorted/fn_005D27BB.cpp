@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_005D27BB.cpp
-// Functions: 0x005d27bb to 0x005d2ff1, 15 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Switch/Switch.h"
+
+// HYPOTHESIS: the class of the object fn_005d2a41 and fn_005d2a58 work on; nothing in the exe
+// names it. Only the members these bytes need are declared.
+class fn_005d2a41_Object
+{
+public:
+	void fn_005d2a41();
+	void fn_005d2a58();
+
+	bool m_00;
+	nSwitch::tSwitch* m_04;
+};
+
+// FUNCTION: STARFLEETOP 0x005d2a41
+void fn_005d2a41_Object::fn_005d2a41()
+{
+	m_04 = nSwitch::tSwitch::fn_00713b20();
+	fn_005d2a58();
+	m_00 = true;
+}
