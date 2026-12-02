@@ -18,3 +18,9 @@ int tRadioGroup::vfunction20()
 {
 	return field_10c;
 }
+
+// FUNCTION: STARFLEETOP 0x004bf01d
+void tRadioGroup::vfunction21(int n)
+{
+	vfunction41(n);
+}
