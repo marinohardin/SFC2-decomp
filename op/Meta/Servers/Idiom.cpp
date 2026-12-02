@@ -55,3 +55,9 @@ void tIdiom::fn_005d39b7( int index, const std::string& text )
 	}
 	field_0c[index] = text;
 }
+
+// FUNCTION: STARFLEETOP 0x005d3a6a
+void tIdiom::fn_005d3a6a( const std::string& text )
+{
+	fn_005d39b7( 0, text );
+}
