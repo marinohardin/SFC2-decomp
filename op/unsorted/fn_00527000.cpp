@@ -34,8 +34,11 @@ class fn_00527a2c_Holder
 public:
     char pad[0x10];
     float m10;
+    char pad2[0x20];
+    int m34;
     void fn_005279d0(int a, float b);
     int fn_00527a2c(int param_1);
+    float* fn_00527c51(float* param_1);
 };
 
 // FUNCTION: STARFLEETOP 0x00527a2c
@@ -93,4 +96,20 @@ void fn_00527b07_Holder::fn_00527b07(long a, long b, long c)
     m10 = a;
     m14 = b;
     m18 = c;
+}
+
+// FUNCTION: STARFLEETOP 0x00527c51
+float* fn_00527a2c_Holder::fn_00527c51(float* param_1)
+{
+    int count = m34;
+    if (count > 0) {
+        // HYPOTHESIS: the last 0x58-byte element of an array following the header
+        fn_00527a2c_Holder* last = (fn_00527a2c_Holder*)((char*)this + count * 0x58 - 0x20);
+        last->fn_00527a2c((int)param_1);
+        return param_1;
+    }
+    param_1[0] = 0.0f;
+    param_1[1] = 0.0f;
+    param_1[2] = 0.0f;
+    return param_1;
 }
