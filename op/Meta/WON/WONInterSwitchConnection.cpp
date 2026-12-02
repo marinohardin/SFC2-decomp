@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      Meta/WON/WONInterSwitchConnection.cpp
-// Functions: 0x005d77d2 to 0x005d870f, 29 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   game-release (harness/units.json)
+// Meta/WON/WONInterSwitchConnection.cpp
+
+#include "Common/Thread/Thread.h"
+
+class tWONInterSwitchConnection
+{
+public:
+	virtual bool fn_005d7ec8();
+
+protected:
+	// HYPOTHESIS: only the flag's offset and its tInterlockedType<bool> base are known (a
+	// tInterlockedScalar<bool> as in tThread); the members before it are not yet recovered.
+	char						field_4[ 0x18c ];
+	tInterlockedScalar< bool >	field_190;
+};
+
+// FUNCTION: STARFLEETOP 0x005d7ec8
+bool tWONInterSwitchConnection::fn_005d7ec8()
+{
+	return field_190 ? true : false;
+}

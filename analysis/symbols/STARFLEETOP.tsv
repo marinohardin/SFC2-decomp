@@ -13864,7 +13864,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d7c9c	function	WONAPI::RecvBytesOp::~RecvBytesOp	WONAPI::RecvBytesOp				rtti
 0x005d7d05	function	WONAPI::ConnectOp::~ConnectOp	WONAPI::ConnectOp				rtti
 0x005d7d3e	function	tWONInterSwitchConnection::~tWONInterSwitchConnection	tWONInterSwitchConnection				rtti
-0x005d7ec8	function	fn_005d7ec8	tWONInterSwitchConnection				vtable
+0x005d7ec8	function	fn_005d7ec8	tWONInterSwitchConnection	?fn_005d7ec8@tWONInterSwitchConnection@@UAE_NXZ	claim		vtable
 0x005d7ed9	function	fn_005d7ed9	tWONInterSwitchConnection				vtable
 0x005d7fc3	function	fn_005d7fc3					none
 0x005d800e	function	fn_005d800e	WONAPI::SocketOp				vtable
