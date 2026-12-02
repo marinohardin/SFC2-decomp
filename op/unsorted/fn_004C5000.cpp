@@ -10,13 +10,16 @@ void __cdecl fn_007364c0(char* aDest, const char* aSource) throw();
 class tHelpWinMgr_Base
 {
 public:
-    virtual ~tHelpWinMgr_Base();
+    virtual ~tHelpWinMgr_Base() {}
 };
 
 class tHelpWinMgr_SFC : public tHelpWinMgr_Base
 {
 public:
     tHelpWinMgr_SFC();
+    virtual ~tHelpWinMgr_SFC();
+    // HYPOTHESIS: the signature and the vtable slot; the class's other virtuals are not declared.
+    virtual void fn_004c533a();
 
     long m04;
     long m08;
@@ -29,4 +32,11 @@ tHelpWinMgr_SFC::tHelpWinMgr_SFC()
     : m04(0), m08(0), m0c(0)
 {
     fn_007364c0(m0d, "assets/help/");
+}
+
+// FUNCTION: STARFLEETOP 0x004c52b5
+// FUNCTION: STARFLEETOP 0x004c52d1
+tHelpWinMgr_SFC::~tHelpWinMgr_SFC()
+{
+    fn_004c533a();
 }
