@@ -1,11 +1,27 @@
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in fn_0042A000.cpp (0x0042a31c)
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: no unit defines tBuffer::Read (0x00428313) yet; a consumer keeps the original code until one does
+#define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
 #include "Common/DateAndTime.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/Streamable.h"
 
 #include <string>
 
+nDataStore::tInput& fn_0055e108( nDataStore::tInput& input, std::string* value );
+
 // HYPOTHESIS: the callee takes the stream and the second string-sized field.
 nDataStore::tOutput& fn_0055e09c( nDataStore::tOutput& output, const std::string* value );
+
+namespace nSwitch
+{
+// HYPOTHESIS: only the member this unit calls is declared; the class is not known yet.
+class tAssignSwitchID
+{
+public:
+	virtual void vfunction3( nDataStore::tInput& input );
+};
+}
 
 namespace nStoredProcedureArguments
 {
@@ -16,6 +32,7 @@ class tRequestChatServerInfoResponse : public tDateAndTime
 {
 public:
 	virtual void vfunction2( nDataStore::tOutput& output ) const;
+	virtual void vfunction3( nDataStore::tInput& input );
 
 protected:
 	// HYPOTHESIS: a streamable sub-object of 0x50 bytes; its class is not known yet.
@@ -29,6 +46,14 @@ void tRequestChatServerInfoResponse::vfunction2( nDataStore::tOutput& output ) c
 {
 	tDateAndTime::StreamOut( output );
 	fn_0055e09c( output << *(const nDataStore::tStreamable*)f10 << f60, &f70 );
+}
+
+// FUNCTION: STARFLEETOP 0x0055dafb
+void tRequestChatServerInfoResponse::vfunction3( nDataStore::tInput& input )
+{
+	// HYPOTHESIS: the original calls the Switch library's date reader (0x00716280), not tDateAndTime::StreamIn.
+	( (nSwitch::tAssignSwitchID*)this )->tAssignSwitchID::vfunction3( input );
+	fn_0055e108( input >> *(nDataStore::tStreamable*)f10 >> f60, &f70 );
 }
 
 }
