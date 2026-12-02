@@ -26,6 +26,9 @@ class tMissionRelayC : public tRelay
 {
 public:
 	virtual ~tMissionRelayC();
+	// HYPOTHESIS: bool return; the vtable slots before this one are not recovered, so its
+	// position here is not the original's.
+	virtual bool vfunction4();
 
 protected:
 	nSwitch::tAddress field_d4;
@@ -51,4 +54,12 @@ tMissionRelayC::~tMissionRelayC()
 	tOptex::tGuard guard( &field_b8 );
 
 	field_16c.Delete();
+}
+
+// FUNCTION: STARFLEETOP 0x005eff00
+bool tMissionRelayC::vfunction4()
+{
+	field_b8.Enter();
+	field_b8.Leave();
+	return true;
 }
