@@ -9563,7 +9563,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005475fa	function	tNotify::scalar_deleting_destructor	tNotify				rtti
 0x00547616	function	tNotify::tNotify	tNotify				rtti
 0x00547687	function	tNotify::~tNotify	tNotify				rtti
-0x005476c9	function	fn_005476c9					none
+0x005476c9	function	fn_005476c9		?fn_005476c9@@YGDJ@Z	add		none
 0x00547712	function	fn_00547712	tNotify				vtable
 0x00547769	function	fn_00547769	tNotify				vtable
 0x005477b6	function	fn_005477b6	tNotify				vtable
@@ -13494,7 +13494,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cc7a9	function	fn_005cc7a9					none
 0x005cc7bd	function	fn_005cc7bd					none
 0x005cc836	function	fn_005cc836					none
-0x005cc8a2	function	fn_005cc8a2					none
+0x005cc8a2	function	fn_005cc8a2		?fn_005cc8a2@@YG_NJ@Z	claim		none
 0x005cc8b3	function	tNotifyCtrlS::tNotifyCtrlS	tNotifyCtrlS				rtti
 0x005cc90b	function	tNotifyCtrlS::scalar_deleting_destructor	tNotifyCtrlS				rtti
 0x005cc927	function	tNotifyCtrlS::~tNotifyCtrlS	tNotifyCtrlS				rtti
