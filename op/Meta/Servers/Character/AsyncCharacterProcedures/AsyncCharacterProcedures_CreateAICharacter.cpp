@@ -1,6 +1,23 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      Meta/Servers/Character/AsyncCharacterProcedures/AsyncCharacterProcedures_CreateAICharacter.cpp
-// Functions: 0x005920a1 to 0x0059317f, 13 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+namespace nAsyncCharacterProcedures
+{
+
+class tCreateAICharacter : public nSwitch::tAsyncProcedure
+{
+public:
+	virtual ~tCreateAICharacter();
+};
+
+}
+
+using namespace nAsyncCharacterProcedures;
+
+// HYPOTHESIS: the original destructor (0x005922b3, 167 bytes) also destroys members at +0x4c..+0x80
+// whose types are not recovered; they are left out here and that address is not claimed.
+// MATCH-ONLY: the body is empty only because those members are unknown; the deleting destructor
+// (call the destructor, test the flag, delete) is exact from it.
+// FUNCTION: STARFLEETOP 0x00592297
+tCreateAICharacter::~tCreateAICharacter()
+{
+}
