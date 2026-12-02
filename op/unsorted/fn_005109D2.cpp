@@ -72,3 +72,21 @@ void fn_00510af7_object::fn_00510af7()
     fn_00510d8f();
     m20 = g_p008cc580->vfunction5("Sound", "voice", 0);
 }
+
+// HYPOTHESIS: class of 0x00510b1b; only the members this function touches are known.
+class fn_00510b1b_object {
+public:
+    void fn_004adc89();
+    void fn_00510b46();
+    void fn_00510b1b();
+    int pad00[8];
+    int m20;
+};
+
+// FUNCTION: STARFLEETOP 0x00510b1b
+void fn_00510b1b_object::fn_00510b1b()
+{
+    g_p008cc580->vfunction6("Sound", "voice", m20);
+    fn_004adc89();
+    fn_00510b46();
+}
