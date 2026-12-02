@@ -10632,7 +10632,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055d86e	function	fn_0055d86e					none
 0x0055dac5	function	fn_0055dac5	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse	?vfunction2@tRequestChatServerInfoResponse@tRequestChatServerInfo@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0055dafb	function	fn_0055dafb	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse	?vfunction3@tRequestChatServerInfoResponse@tRequestChatServerInfo@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
-0x0055db31	function	fn_0055db31					none
+0x0055db31	function	fn_0055db31		?fn_0055db31@fn_0055db31_Owner@@QAEXH@Z	claim		none
 0x0055db40	function	fn_0055db40					none
 0x0055dbb1	function	fn_0055dbb1					none
 0x0055dbc8	function	fn_0055dbc8					none

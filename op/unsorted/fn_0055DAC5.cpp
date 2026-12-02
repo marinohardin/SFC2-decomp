@@ -58,3 +58,26 @@ void tRequestChatServerInfoResponse::vfunction3( nDataStore::tInput& input )
 
 }
 }
+
+// HYPOTHESIS: the sub-object at +0x10 and its owner are of unknown classes.
+class fn_0055db40_Holder
+{
+public:
+	void fn_0055db40( int param_1 );
+};
+
+class fn_0055db31_Owner
+{
+public:
+	void fn_0055db31( int param_1 );
+
+protected:
+	char f00[0x10];
+	fn_0055db40_Holder f10;
+};
+
+// FUNCTION: STARFLEETOP 0x0055db31
+void fn_0055db31_Owner::fn_0055db31( int param_1 )
+{
+	f10.fn_0055db40( param_1 );
+}
