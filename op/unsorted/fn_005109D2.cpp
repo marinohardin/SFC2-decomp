@@ -15,3 +15,26 @@ bool fn_005109d2_Value::fn_005109d2(const fn_005109d2_Value* other) const
         return true;
     return false;
 }
+
+#include "unsorted/fn_005717f7_vector.h"
+
+// HYPOTHESIS: the 0xc-byte list object whose destructor is 0x005d6a72 (original class unknown).
+class fn_005d6a72_list {
+public:
+    ~fn_005d6a72_list();
+    int m00;
+    int m04;
+    int m08;
+};
+
+// HYPOTHESIS: a class derived from that list that owns a vector of pointers at +0xc.
+class fn_00510a50_object : public fn_005d6a72_list {
+public:
+    ~fn_00510a50_object();
+    fn_005717f7_vector m0c;
+};
+
+// FUNCTION: STARFLEETOP 0x00510a50
+fn_00510a50_object::~fn_00510a50_object()
+{
+}
