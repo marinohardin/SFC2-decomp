@@ -9981,7 +9981,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00550344	function	fn_00550344					none
 0x00550355	function	fn_00550355					none
 0x005503ac	function	fn_005503ac					none
-0x005505f1	function	fn_005505f1					none
+0x005505f1	function	fn_005505f1		?fn_005505f1@fn_005505f1_Record@@QAEAAV1@PBV1@@Z	claim		none
 0x00550622	function	nStoredProcedureArguments::tClearMissionEvent::tClearMissionEvent	nStoredProcedureArguments::tClearMissionEvent				rtti
 0x0055065b	function	nStoredProcedureArguments::tClearMissionEvent::scalar_deleting_destructor	nStoredProcedureArguments::tClearMissionEvent				fid
 0x00550677	function	nStoredProcedureArguments::tClearMissionEvent::~tClearMissionEvent	nStoredProcedureArguments::tClearMissionEvent				fid
