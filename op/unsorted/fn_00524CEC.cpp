@@ -20,6 +20,11 @@ struct fn_00524f48_List {
 	short fn_00524f6a(int value);
 	bool fn_00524f92(int value);
 	int fn_00524fae();
+	// HYPOTHESIS: a second list lives at +0x1c, with its element count at +0x20
+	int m_08[5];
+	fn_00524f48_Node* m_list;
+	int m_count;
+	bool fn_00524fc5(int value);
 };
 
 // FUNCTION: STARFLEETOP 0x00524f48
@@ -68,4 +73,21 @@ int fn_00524f48_List::fn_00524fae()
 			count++;
 	}
 	return count;
+}
+
+// FUNCTION: STARFLEETOP 0x00524fc5
+bool fn_00524f48_List::fn_00524fc5(int value)
+{
+	fn_00524f48_Node* node = m_list->m_next;
+	while (node != m_list) {
+		if (node->m_value == value) {
+			node->m_prev->m_next = node->m_next;
+			node->m_next->m_prev = node->m_prev;
+			delete node;
+			m_count--;
+			return true;
+		}
+		node = node->m_next;
+	}
+	return false;
 }

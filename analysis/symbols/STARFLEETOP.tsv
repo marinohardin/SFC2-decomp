@@ -8485,7 +8485,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00524f92	function	fn_00524f92		?fn_00524f92@fn_00524f48_List@@QAE_NH@Z	claim		none
 0x00524fa9	function	fn_00524fa9		?fn_00524fa9@fn_00524f48_Node@@QAEFXZ	claim		none
 0x00524fae	function	fn_00524fae		?fn_00524fae@fn_00524f48_List@@QAEHXZ	claim		none
-0x00524fc5	function	fn_00524fc5					none
+0x00524fc5	function	fn_00524fc5		?fn_00524fc5@fn_00524f48_List@@QAE_NH@Z	claim		none
 0x00525001	function	fn_00525001					none
 0x00525081	function	fn_00525081					none
 0x00525085	function	fn_00525085					none
