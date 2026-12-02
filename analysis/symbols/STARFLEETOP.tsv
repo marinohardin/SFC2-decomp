@@ -5613,14 +5613,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c5bdd	function	fn_004c5bdd	Object_004c5b85	?fn_004c5bdd@Object_004c5b85@@QAEXXZ	claim		none
 0x004c5be8	function	fn_004c5be8	Object_004c5b85	?fn_004c5be8@Object_004c5b85@@QAE_NHHHHH@Z	claim		none
 0x004c5c33	function	fn_004c5c33					none
-0x004c5ca1	function	fn_004c5ca1					none
+0x004c5ca1	function	fn_004c5ca1		?fn_004c5ca1@Object_004c5b85@@QAEXH@Z	claim		none
 0x004c5cdf	function	fn_004c5cdf	Object_004c5b85	?fn_004c5cdf@Object_004c5b85@@QAEXHHH@Z	claim		none
 0x004c5d08	function	fn_004c5d08	Object_004c5b85	?fn_004c5d08@Object_004c5b85@@QAEXHH@Z	claim		none
 0x004c5d2e	function	fn_004c5d2e					none
 0x004c5d5f	function	fn_004c5d5f	Object_004c5b85	?fn_004c5d5f@Object_004c5b85@@QAEPAURecord_004c5b85@@HH@Z	claim		none
 0x004c5d80	function	fn_004c5d80	Object_004c5b85	?fn_004c5d80@Object_004c5b85@@QAEPAURecord_004c5b85@@HHH@Z	claim		none
 0x004c5dbf	function	fn_004c5dbf	Object_004c5b85	?fn_004c5dbf@Object_004c5b85@@QAEXPAURecord_004c5b85@@@Z	claim		none
-0x004c5df6	function	fn_004c5df6					none
+0x004c5df6	function	fn_004c5df6		?fn_004c5df6@Record_004c5b85@@QAE_NH@Z	add		none
 0x004c5e52	function	fn_004c5e52					none
 0x004c5ebf	function	fn_004c5ebf	Object_004c5b85	?fn_004c5ebf@Object_004c5b85@@QAE_NHHHHH@Z	claim		none
 0x004c5f0a	function	fn_004c5f0a		?fn_004c5f0a@@YIXPAX@Z	add		none

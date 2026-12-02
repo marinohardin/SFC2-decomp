@@ -8,6 +8,7 @@ struct Record_004c5b85 {
     int field_14;
     Record_004c5b85(int a, int b, int c, int d, int e)
     { field_04 = a; field_10 = b; field_0c = c; field_08 = d; field_14 = e; }
+    bool fn_004c5df6(int);
 };
 class Object_004c5b85 {
 public:
@@ -19,6 +20,7 @@ public:
 
     void fn_004c5bdd();
     bool fn_004c5be8(int, int, int, int, int);
+    void fn_004c5ca1(int);
     void fn_004c5cdf(int, int, int);
     void fn_004c5d08(int, int);
     Record_004c5b85 *fn_004c5d5f(int, int);
@@ -62,6 +64,20 @@ bool Object_004c5b85::fn_004c5be8(int field_04, int field_10, int field_0c, int 
     node->next = this->field_04;
     this->field_04 = node;
     return true;
+}
+
+// FUNCTION: STARFLEETOP 0x004c5ca1
+void Object_004c5b85::fn_004c5ca1(int a)
+{
+    if (!field_0c) {
+        for (Record_004c5b85 *node = field_00; node; node = node->next)
+            if (node->fn_004c5df6(a))
+                return;
+    } else {
+        for (Record_004c5b85 *node = field_04; node; node = node->next)
+            if (node->fn_004c5df6(a))
+                return;
+    }
 }
 
 // FUNCTION: STARFLEETOP 0x004c5cdf
