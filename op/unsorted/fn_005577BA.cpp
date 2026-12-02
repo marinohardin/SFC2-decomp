@@ -27,3 +27,23 @@ void fn_005578b0_Vector::fn_005578b0()
 	m08 = 0;
 	m0c = 0;
 }
+
+#include <new>
+
+// HYPOTHESIS: tMetaSpecLoader and its nested tCreateShipParams are declared here only as far as this construct() needs.
+class tMetaSpecLoader
+{
+public:
+	class tCreateShipParams
+	{
+	public:
+		tCreateShipParams(int param_1);
+	};
+};
+
+// HYPOTHESIS: the library allocator's construct() instantiation for tCreateShipParams.
+// FUNCTION: STARFLEETOP 0x005578e5
+void fn_005578e5(tMetaSpecLoader::tCreateShipParams* _P, int _V)
+{
+	new ((void*)_P) tMetaSpecLoader::tCreateShipParams(_V);
+}
