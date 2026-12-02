@@ -3,6 +3,7 @@ struct fn_0052486f_Owner {
 	char m00;
 	fn_0052486f_Owner();
 	bool fn_00524875();
+	void fn_00524883();
 };
 
 // FUNCTION: STARFLEETOP 0x0052486f
@@ -19,4 +20,10 @@ bool fn_0052486f_Owner::fn_00524875()
 		return true;
 	}
 	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x00524883
+void fn_0052486f_Owner::fn_00524883()
+{
+	m00 = 1;
 }
