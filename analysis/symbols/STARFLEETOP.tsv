@@ -12003,8 +12003,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00591de9	function	fn_00591de9					none
 0x00591efe	function	fn_00591efe					none
 0x005920a1	function	tMemberCallback<nAsyncCharacterProcedures::tCreateAICharacter,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tCreateAICharacter,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncCharacterProcedures::tCreateAICharacter,nDataStore::tBuffer_const*>				rtti
-0x00592297	function	nAsyncCharacterProcedures::tCreateAICharacter::scalar_deleting_destructor	nAsyncCharacterProcedures::tCreateAICharacter	??_GtCreateAICharacter@nAsyncCharacterProcedures@@UAEPAXI@Z	claim		rtti
-0x005922b3	function	nAsyncCharacterProcedures::tCreateAICharacter::~tCreateAICharacter	nAsyncCharacterProcedures::tCreateAICharacter	??1tCreateAICharacter@nAsyncCharacterProcedures@@UAE@XZ	add		rtti
+0x00592297	function	nAsyncCharacterProcedures::tCreateAICharacter::scalar_deleting_destructor	nAsyncCharacterProcedures::tCreateAICharacter				rtti
+0x005922b3	function	nAsyncCharacterProcedures::tCreateAICharacter::~tCreateAICharacter	nAsyncCharacterProcedures::tCreateAICharacter				rtti
 0x0059235a	function	fn_0059235a					none
 0x0059250d	function	fn_0059250d					none
 0x00592646	function	fn_00592646					none
