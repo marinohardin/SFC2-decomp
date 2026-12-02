@@ -20,3 +20,12 @@ int __fastcall fn_0040163a( fn_0040163a_Object *object )
 	int width = r->right - r->left;
 	return width >= 0 ? width : 0;
 }
+
+// HYPOTHESIS: the same rectangle's height, never negative; the object arrives in ecx.
+// FUNCTION: STARFLEETOP 0x0040164c
+int __fastcall fn_0040164c( fn_0040163a_Object *object )
+{
+	const RECT *r = object->vfunction4();
+	int height = r->bottom - r->top;
+	return height >= 0 ? height : 0;
+}
