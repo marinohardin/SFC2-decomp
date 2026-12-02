@@ -27,3 +27,20 @@ int* fn_00527958_Holder::fn_00527965()
     fn_00527972();
     return &m3c;
 }
+
+// HYPOTHESIS: the class is unknown; only the member at +0x10 is used.
+class fn_00527a2c_Holder
+{
+public:
+    char pad[0x10];
+    float m10;
+    void fn_005279d0(int a, float b);
+    int fn_00527a2c(int param_1);
+};
+
+// FUNCTION: STARFLEETOP 0x00527a2c
+int fn_00527a2c_Holder::fn_00527a2c(int param_1)
+{
+    this->fn_005279d0(param_1, m10);
+    return param_1;
+}
