@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0052486F.cpp
-// Functions: 0x0052486f to 0x00524883, 3 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: the owning class is unknown; a constructor that clears a byte at offset 0.
+struct fn_0052486f_Owner {
+	char m00;
+	fn_0052486f_Owner();
+};
+
+// FUNCTION: STARFLEETOP 0x0052486f
+fn_0052486f_Owner::fn_0052486f_Owner()
+{
+	m00 = 0;
+}
