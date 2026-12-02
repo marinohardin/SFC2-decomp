@@ -81,3 +81,20 @@ void fn_0055db31_Owner::fn_0055db31( int param_1 )
 {
 	f10.fn_0055db40( param_1 );
 }
+
+// HYPOTHESIS: a class holding a string; the class is not known yet.
+class fn_0055dbb1_Owner
+{
+public:
+	void fn_0055dbb1( const std::string& param_1 );
+
+protected:
+	char f00[0x60];
+	std::string f60;
+};
+
+// FUNCTION: STARFLEETOP 0x0055dbb1
+void fn_0055dbb1_Owner::fn_0055dbb1( const std::string& param_1 )
+{
+	f60.assign( param_1, 0, std::string::npos );
+}
