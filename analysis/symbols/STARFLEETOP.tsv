@@ -1883,7 +1883,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004357cf	function	fn_004357cf	tgSoundPart	?vfunction128@tgSoundPart@@UAEJXZ	claim		vtable
 0x004357d6	function	fn_004357d6	tgSoundPart				vtable
 0x004357e3	function	fn_004357e3	tgSoundPart				vtable
-0x0043580d	function	fn_0043580d	tgSoundPart				vtable
+0x0043580d	function	fn_0043580d	tgSoundPart	?vfunction25@tSoundPart@@UAEEXZ	claim		vtable
 0x00435814	function	fn_00435814	tgSoundPart				vtable
 0x00435821	function	tgSoundPart::scalar_deleting_destructor	tgSoundPart				rtti
 0x0043583d	function	tDynamicMemoryFreeListViaHandles::~tDynamicMemoryFreeListViaHandles	tDynamicMemoryFreeListViaHandles				rtti

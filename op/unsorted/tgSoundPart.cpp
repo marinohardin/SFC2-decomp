@@ -104,3 +104,11 @@ long tgSoundPart::vfunction128()
 {
     return (long)field_0xb0;
 }
+
+// FUNCTION: STARFLEETOP 0x0043580d
+// HYPOTHESIS: slot 25 returns the byte at 0x12a; defined on the base like slot 77, as declaring
+// the override in tgSoundPart moves a stack slot in tgSoundPart::mSetNumberOfSoundChannelCommands.
+unsigned char tSoundPart::vfunction25()
+{
+    return ((tgSoundPart*)this)->field_0x12a;
+}

@@ -592,7 +592,9 @@ public:
     virtual unsigned char mStopAndResetAllChannels();
     // The SDK library's symbol for tgSoundPart's override gives the signature.
     virtual unsigned char mStopAndClearAllChannels();
-    virtual void vfunction24(); virtual void vfunction25();
+    virtual void vfunction24();
+    // HYPOTHESIS: slot 25 returns a truth, as tgSoundPart's function in this slot reads the byte at 0x12a.
+    virtual unsigned char vfunction25();
     // The exe's symbol for tgSoundPart's override gives the signature.
     virtual unsigned char mSetFrequency(long channel, long frequency, unsigned char immediate);
     // The exe's symbol for tgSoundPart's override gives the signature.
