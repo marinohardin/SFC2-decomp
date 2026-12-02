@@ -7801,7 +7801,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050c715	function	fn_0050c715					none
 0x0050c7c6	function	fn_0050c7c6					none
 0x0050cab5	function	fn_0050cab5					none
-0x0050cb19	function	fn_0050cb19		??1tSndZipInfoMgr@@QAE@XZ	callers		none
+0x0050cb19	function	fn_0050cb19		??1tSndZipInfoMgr@@QAE@XZ	claim		none
 0x0050cb59	function	fn_0050cb59					none
 0x0050cc11	function	fn_0050cc11					none
 0x0050ccaa	function	fn_0050ccaa					none
