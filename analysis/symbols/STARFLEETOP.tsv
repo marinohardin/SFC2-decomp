@@ -13871,7 +13871,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d8013	function	WONAPI::SocketOp::scalar_deleting_destructor	WONAPI::SocketOp				rtti
 0x005d802f	function	WONAPI::ConnectOp::scalar_deleting_destructor	WONAPI::ConnectOp				rtti
 0x005d804b	function	fn_005d804b	tWONInterSwitchConnection				vtable
-0x005d80ce	function	fn_005d80ce	tWONInterSwitchConnection				vtable
+0x005d80ce	function	fn_005d80ce	tWONInterSwitchConnection	?fn_005d80ce@tWONInterSwitchConnection@@UAE_NXZ	claim		vtable
 0x005d80e0	function	fn_005d80e0	tApp3dBase				vtable
 0x005d80e1	function	fn_005d80e1	tWONInterSwitchConnection				vtable
 0x005d825f	function	fn_005d825f					none
