@@ -1871,7 +1871,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00435723	function	fn_00435723	tgSoundPart	?vfunction119@tgSoundPart@@UAEXXZ	claim		vtable
 0x00435757	function	tgSoundPart::mEnableInterruptMode	tgSoundPart	?vfunction120@tgSoundPart@@UAEXXZ	claim		sdk
 0x0043576e	function	fn_0043576e	tgSoundPart	?vfunction121@tgSoundPart@@UAEXXZ	claim		vtable
-0x00435776	function	fn_00435776	tgSoundPart				vtable
+0x00435776	function	fn_00435776	tgSoundPart	?vfunction122@tgSoundPart@@UAEXXZ	claim		vtable
 0x0043577d	function	fn_0043577d	tgSoundPart				vtable
 0x00435784	function	fn_00435784	tgSoundPart				vtable
 0x00435794	function	fn_00435794	tgSoundPart				vtable

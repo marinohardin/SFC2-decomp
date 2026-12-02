@@ -52,3 +52,10 @@ void tgSoundPart::vfunction121()
 {
     field_0x128 = 0;
 }
+
+// HYPOTHESIS: slot 122 bumps the reentry count at 0xc8.
+// FUNCTION: STARFLEETOP 0x00435776
+void tgSoundPart::vfunction122()
+{
+    field_0xc8++;
+}
