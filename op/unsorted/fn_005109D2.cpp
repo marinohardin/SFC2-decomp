@@ -107,3 +107,9 @@ void fn_00510b1b_object::fn_00510b46()
 {
     m0c.fn_00511007(m14);
 }
+
+// FUNCTION: STARFLEETOP 0x00510e00
+char fn_00510a85_object::fn_00510e00()
+{
+    return (unsigned int)pad00[2] >= 4;
+}
