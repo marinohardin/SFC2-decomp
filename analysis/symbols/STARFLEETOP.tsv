@@ -10997,7 +10997,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00568538	function	fn_00568538					none
 0x00568563	function	fn_00568563					none
 0x0056867c	function	fn_0056867c					none
-0x00568699	function	fn_00568699					none
+0x00568699	function	fn_00568699		??0fn_00568699_owner@@QAE@_NH0@Z	claim		none
 0x005686b8	function	fn_005686b8		?fn_005686b8@fn_005686b8_owner@@QAEHHH@Z	claim		none
 0x0056872c	function	fn_0056872c		?fn_0056872c@fn_005686b8_owner@@QAEHPACCI@Z	claim		none
 0x0056882f	function	fn_0056882f		?fn_0056882f@fn_005686b8_owner@@QAEHHDDH@Z	claim		none
