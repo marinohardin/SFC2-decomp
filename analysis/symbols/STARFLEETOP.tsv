@@ -5482,7 +5482,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c2410	function	fn_004c2410		?mClip@tRect@@QAEXPBU1@@Z	callers		none
 0x004c246d	function	fn_004c246d	tValueBtn				vtable
 0x004c2478	function	fn_004c2478	tDropList				vtable
-0x004c249a	function	fn_004c249a					none
+0x004c249a	function	fn_004c249a		?fn_004c249a@@YAPAVtFleetEntry@@XZ	claim		none
 0x004c24cf	function	fn_004c24cf		?fn_004c24cf@@YA?AVtString@@PAVtObject_0042496f@@@Z	callers		none
 0x004c265f	function	tFleetEntry::tFleetEntry	tFleetEntry	??0tFleetEntry@@QAE@XZ	claim		claim
 0x004c26f2	function	tFleetEntry::vfunction49_for_tVisGroup	tFleetEntry	?vfunction49_for_tVisGroup@tFleetEntry@@QAEXPAVtFleetPanel@@@Z	claim		claim
