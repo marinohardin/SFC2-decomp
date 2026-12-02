@@ -5253,7 +5253,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bdf64	function	fn_004bdf64		?fn_004bdf64@c_004bdd0d_Object@@QAEPAUc_004bd805_Entry@@H@Z	claim		none
 0x004bdf8d	function	fn_004bdf8d					none
 0x004bdf97	function	fn_004bdf97					none
-0x004bdfce	function	fn_004bdfce	tListBox_BigChat_Session				vtable
+0x004bdfce	function	fn_004bdfce	tListBox_BigChat_Session	?vfunction66@tListBox_BigChat_Session@@UAEXXZ	claim		vtable
 0x004bdffc	function	fn_004bdffc	tListBox_BigChat_Session				vtable
 0x004be0d0	function	fn_004be0d0					none
 0x004be16f	function	fn_004be16f					none
