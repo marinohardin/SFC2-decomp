@@ -675,7 +675,8 @@ public:
     virtual double vfunction75();
     // HYPOTHESIS: slot 76 returns the global pan, which twStandardSoundChannel::mSetPan adds to the channel's.
     virtual long vfunction76();
-    virtual void vfunction77();
+    // HYPOTHESIS: slot 77 returns the word at 0x50.
+    virtual long vfunction77();
     virtual t3DListenerProfile* mGet3DListener();
     virtual tPoint3* mGet3DListener3DPosition(); virtual tPoint3* mGet3DListenerForwardDirection(); virtual tPoint3* mGet3DListenerUpDirection(); virtual tPoint3* mGet3DListenerVelocity();
     virtual double mGet3DListenerUnitScaleInMeters();

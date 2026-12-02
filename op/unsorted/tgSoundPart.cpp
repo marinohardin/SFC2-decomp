@@ -72,3 +72,11 @@ double tgSoundPart::vfunction125()
 {
     return field_0x58;
 }
+
+// FUNCTION: STARFLEETOP 0x0043579c
+// HYPOTHESIS: the original's slot 77 is tgSoundPart's own; declaring it there moves a stack slot in
+// tgSoundPart::mSetNumberOfSoundChannelCommands, so it is defined on the base and reads the derived member.
+long tSoundPart::vfunction77()
+{
+    return ((tgSoundPart*)this)->field_0x50;
+}
