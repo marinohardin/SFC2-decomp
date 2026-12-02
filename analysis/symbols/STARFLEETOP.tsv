@@ -8904,7 +8904,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00535833	function	tShipStrength::tShipStrength	tShipStrength				rtti
 0x00535877	function	fn_00535877					none
 0x005358b0	function	fn_005358b0	tShipStrength				vtable
-0x00535919	function	fn_00535919					none
+0x00535919	function	fn_00535919		??6tOutput@nDataStore@@QAEAAV01@K@Z	add		none
 0x0053593a	function	fn_0053593a	tShipStrength				vtable
 0x00535998	function	fn_00535998					none
 0x005359b6	function	fn_005359b6					none
@@ -10744,7 +10744,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055f8a6	function	nStoredProcedureArguments::tServerChallengeRequest::~tServerChallengeRequest	nStoredProcedureArguments::tServerChallengeRequest				rtti
 0x0055f8b1	function	fn_0055f8b1	nStoredProcedureArguments::tAllMetaMapHexesRequest				vtable
 0x0055f8bd	function	fn_0055f8bd	nStoredProcedureArguments::tAllMetaMapHexesRequest				vtable
-0x0055f8ea	function	fn_0055f8ea	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse				vtable
+0x0055f8ea	function	fn_0055f8ea	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse	?vfunction2@tVerifyClientRequestResponse@tVerifyClientRequest@nStoredProcedureArguments@@QBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0055f911	function	fn_0055f911	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse				vtable
 0x0055f939	function	fn_0055f939					none
 0x0055f96f	function	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequest	nStoredProcedureArguments::tVerifyClientRequest				rtti
