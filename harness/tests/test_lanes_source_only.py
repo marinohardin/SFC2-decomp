@@ -200,6 +200,139 @@ def test_the_loop_seeds_the_lane_set_from_the_committed_one_and_tops_it_up(tmp_p
     assert (got['0x00401000']['score'], got['0x00402000']['score']) == (100.0, 95.0)
 
 
+# --- the whole-tree checks see the round's symbol-table rows ----------------------------------
+
+# Stands in for harness/lib/wholetree.py. Mode `table`: fails when the symbol table holds the
+# callee row the sync adds (the row that broke another function's claim in a real lane). Mode
+# `red`: passes the start check, then fails every run (the tree is red without the session).
+# Mode `once`: fails only the run after the session (the session's own fault).
+WHOLETREE_STUB = '''import os, sys
+count = os.environ['WT_COUNT']
+n = (int(open(count).read()) if os.path.exists(count) else 0) + 1
+open(count, 'w').write(str(n))
+mode = os.environ['WT_MODE']
+if mode == 'table':
+    bad = '?fn_00401200@@YAXXZ\\tadd' in open('analysis/symbols/STARFLEETOP.tsv').read()
+else:
+    bad = n > 1 if mode == 'red' else n == 2
+if bad:
+    print('The whole-tree checks failed.')
+sys.exit(1 if bad else 0)
+'''
+
+
+def _stub_wholetree(repo, tmp_path, mode):
+    (repo / 'harness' / 'lib' / 'wholetree.py').write_text(WHOLETREE_STUB)
+    _git(repo, 'add', '-A')
+    _git(repo, 'commit', '-q', '-m', 'stub the whole-tree checks')
+    return dict(WT_MODE=mode, WT_COUNT=str(tmp_path / 'wt-count'), HARNESS_WHOLETREE='1')
+
+
+def _attempts(state):
+    return workqueue.read_tsv(str(state / 'attempts.tsv'), workqueue.ATTEMPT_FIELDS)
+
+
+def test_a_callee_row_that_fails_the_whole_tree_checks_undoes_the_round_with_it(tmp_path):
+    # The sync adds 0x00401200's row; the checks must judge the tree with it, so the round is
+    # refused and neither the source nor the row is committed.
+    repo, state, env = _lane_repo(tmp_path, with_table=True)
+    r = _run_loop(repo, env, **_stub_wholetree(repo, tmp_path, 'table'))
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert 'ERROR 0x00401000: the whole-tree checks failed' in r.stdout
+    assert 'the checks ran with the symbol-table rows this round writes' in r.stdout
+    assert _git(repo, 'rev-list', '--count', 'HEAD').strip() == '2'     # base and the stub only
+    assert (repo / 'analysis/symbols/STARFLEETOP.tsv').read_text() == TABLE
+    assert _git(repo, 'status', '--porcelain') == ''
+    assert [x['outcome'] for x in _attempts(state)] == ['failed']
+    assert json.loads((state / 'matched_set.json').read_text())['functions'] == {}
+
+
+def test_a_tree_red_without_the_session_stops_the_lane_and_does_not_count_the_try(tmp_path):
+    repo, state, env = _lane_repo(tmp_path, with_table=True)
+    r = _run_loop(repo, env, **_stub_wholetree(repo, tmp_path, 'red'))
+    assert r.returncode == 2, r.stdout + r.stderr
+    assert 'the tree was red before the session' in r.stderr
+    assert 'stub the whole-tree checks (no commit in this run' in r.stderr
+    assert 'stopping the lane' in r.stderr
+    assert _git(repo, 'rev-list', '--count', 'HEAD').strip() == '2'
+    assert [x['outcome'] for x in _attempts(state)] == ['error']
+    assert not [p for p in (state / 'lists').rglob('*.tsv')
+                if p.name in ('revisit_functions.tsv', 'difficult_functions.tsv')]
+    assert not (state / 'claims' / '0x00401000').exists()
+
+
+def test_a_whole_tree_failure_of_the_session_alone_counts_and_the_lane_goes_on(tmp_path):
+    repo, state, env = _lane_repo(tmp_path, with_table=True)
+    r = _run_loop(repo, env, **_stub_wholetree(repo, tmp_path, 'once'))
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert 'red before the session' not in r.stderr
+    assert [x['outcome'] for x in _attempts(state)] == ['failed']
+    assert (tmp_path / 'wt-count').read_text() == '3'   # start, after the session, the reset tree
+
+
+# --- a reverted function leaves the lane's matched set ----------------------------------------
+
+def _entry(score=100.0):
+    return dict(name='g', symbol='?g@@YAXXZ', unit='a.cpp', size=4, score=score, exact=True,
+                recorded='d')
+
+
+LOG = ('aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111\nRevert "feat(op): match g (0x00402000)"\n\n'
+       'This reverts commit bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222.\n\0'
+       'bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222\nfeat(op): match g (0x00402000)\n\n'
+       'build-and-verify: 0.00% -> 100.00% (exact) with sonnet.\n\n'
+       'Harness-Score: STARFLEETOP 0x00402000 exact\n\0'
+       'cccc3333cccc3333cccc3333cccc3333cccc3333\nfeat(op): match h (0x00403000)\n\n'
+       'Harness-Score: STARFLEETOP 0x00403000 exact\n\0')
+
+
+def test_reverted_scores_reads_the_trailer_and_the_revert_line():
+    assert loopio.reverted_scores(LOG, 'STARFLEETOP') == {'0x00402000'}
+    assert loopio.reverted_scores(LOG, 'OTHER') == set()
+
+
+def test_drop_reverted_drops_only_an_unclaimed_reverted_entry_develop_never_had(tmp_path):
+    lane, committed = tmp_path / 'lane.json', tmp_path / 'committed.json'
+    committed.write_text(json.dumps({'version': 1, 'functions': {'0x00404000': _entry()}}))
+    lane.write_text(json.dumps({'version': 1, 'functions': {
+        '0x00402000': _entry(), '0x00403000': _entry(), '0x00404000': _entry()}}))
+    lines = loopio.drop_reverted(str(lane), set(), LOG, 'STARFLEETOP', str(committed))
+    assert lines == ['INFO  lane matched set: dropped 0x00402000 g (100.00%): its commit on this '
+                     'branch was reverted and no source claims it; the committed matched set '
+                     'never had it']
+    # 0x00403000 was never reverted and 0x00404000 is develop's: both stay, for the start check.
+    assert sorted(json.loads(lane.read_text())['functions']) == ['0x00403000', '0x00404000']
+
+
+def test_drop_reverted_keeps_a_reverted_entry_that_develop_has_or_a_source_claims(tmp_path):
+    lane, committed = tmp_path / 'lane.json', tmp_path / 'committed.json'
+    committed.write_text(json.dumps({'version': 1, 'functions': {'0x00402000': _entry(90.0)}}))
+    lane.write_text(json.dumps({'version': 1, 'functions': {'0x00402000': _entry()}}))
+    assert loopio.drop_reverted(str(lane), set(), LOG, 'STARFLEETOP', str(committed)) == []
+    committed.write_text(json.dumps({'version': 1, 'functions': {}}))
+    assert loopio.drop_reverted(str(lane), {'0x00402000'}, LOG, 'STARFLEETOP',
+                                str(committed)) == []
+    assert sorted(json.loads(lane.read_text())['functions']) == ['0x00402000']
+
+
+def test_the_loop_drops_a_reverted_lane_entry_at_start(tmp_path):
+    repo, state, env = _lane_repo(tmp_path)
+    (repo / 'op' / 'b.cpp').write_text('// FUNCTION: STARFLEETOP 0x00402000\nvoid g() {}\n')
+    _git(repo, 'add', '-A')
+    _git(repo, 'commit', '-q', '-m', 'feat(op): match g (0x00402000)', '-m',
+         'Harness-Score: STARFLEETOP 0x00402000 exact')
+    _git(repo, 'revert', '--no-edit', 'HEAD')
+    state.mkdir(exist_ok=True)
+    (state / 'matched_set.json').write_text(json.dumps(
+        {'version': 1, 'functions': {'0x00402000': _entry(), '0x00405000': _entry()}}))
+    r = _run_loop(repo, env)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert 'INFO  lane matched set: dropped 0x00402000 g (100.00%)' in r.stdout
+    # 0x00405000 has no reverted commit: it stays (the real start check would report it).
+    got = json.loads((state / 'matched_set.json').read_text())['functions']
+    assert sorted(got) == ['0x00401000', '0x00405000']
+
+
 def test_the_trailer_names_the_module_address_and_result():
     assert loopio.score_trailer('STARFLEETOP', '0x00401234', 100.0, True) == \
         'Harness-Score: STARFLEETOP 0x00401234 exact'

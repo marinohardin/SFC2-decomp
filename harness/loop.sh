@@ -165,6 +165,10 @@ if [ -z "${HARNESS_MATCHED_SET:-}" ]; then
     export HARNESS_MATCHED_SET="$state/matched_set.json"
 fi
 py seed "$HARNESS_MATCHED_SET" || exit 2
+# A function whose commit this branch reverted leaves its score in the lane's set, and the start
+# check would call it a regression: drop it when the committed set never had it and no source
+# claims it (harness/lib/loopio.py, drop_reverted; harness/README.md, "Lanes commit source only").
+py prune "$HARNESS_MATCHED_SET" "$src" || echo "WARN  could not check the lane's matched set for reverted functions"
 export SFCOP_LANE=1
 judges="harness toolchain analysis ghidra scripts oracle"
 export HARNESS_LOOP_PID=$$
@@ -246,6 +250,8 @@ if [ -n "$selargs" ]; then
 fi
 
 rounds=0
+# The commit the lane started from: the commits after it are this run's.
+start=$(git rev-parse HEAD)
 while :; do
     entry="$state/entry.json"
     python3 harness/queue.py next > "$entry" || exit 2
@@ -368,22 +374,20 @@ while :; do
         # file the session touched, so a kept pair round is scanned before its commit.
         set -- $(py judge "$entry" "$tag.after.json" "$before")
         after=$1 kind=$2 code=$3 improved=$4
-        if [ "$code" = 0 ] && [ "$improved" = 1 ] && ! python3 -m harness.lib.wholetree > "$tag.wholetree.txt" 2>&1; then
-            # The Stop hook runs the same checks; this catches a session it let go after three
-            # refusals. The round is undone like any other failure.
-            code=6
-            echo "ERROR $addr: the whole-tree checks failed (see $tag.wholetree.txt)"
-        fi
-        # The stand-in scan again on its own, before anything is committed: a text scan that does not
+        # The stand-in scan on its own, before anything is committed: a text scan that does not
         # depend on HARNESS_WHOLETREE or the whole-tree time budget (harness/README.md, "New stand-in
-        # classes").
+        # classes"). It runs before the symbol table is synced, so a class only a row this round
+        # writes would name is not taken as known.
         if [ "$code" = 0 ] && [ "$improved" = 1 ] && ! python3 -m harness.lib.standins > "$tag.standins.txt" 2>&1; then
             code=6
             echo "ERROR $addr: the round adds a stand-in class (see $tag.standins.txt)"
         fi
         # The symbol table is the one non-source file a lane commits, and only the tool writes it
         # (harness/lib/symsync.py): the claims of the rebuilt units, and the symbols of the
-        # unclaimed functions this one calls. A sync that fails leaves no half-synced table.
+        # unclaimed functions this one calls. A sync that fails leaves no half-synced table. It runs
+        # before the whole-tree checks, so they judge the tree with the rows this round would
+        # commit, and a round they refuse is undone with its rows (harness/README.md, "Whole-tree
+        # checks").
         table=analysis/symbols/STARFLEETOP.tsv
         if [ "$code" = 0 ] && [ "$improved" = 1 ] && [ -f "$table" ] && [ -f tools/symbols.py ]; then
             if python3 -m harness.lib.symsync "$tag.after.json" "$addr" > "$tag.symbols.txt" 2>&1; then
@@ -393,6 +397,17 @@ while :; do
                 git checkout -q -- "$table"
                 code=7
                 echo "ERROR $addr: the symbol table sync failed (see $tag.symbols.txt); the table is restored"
+            fi
+        fi
+        wtfail=0
+        if [ "$code" = 0 ] && [ "$improved" = 1 ] && ! python3 -m harness.lib.wholetree > "$tag.wholetree.txt" 2>&1; then
+            # The Stop hook runs the same checks; this catches a session it let go after three
+            # refusals, and a symbol-table row the sync above wrote. The round is undone like any
+            # other failure, rows included.
+            code=6 wtfail=1
+            echo "ERROR $addr: the whole-tree checks failed (see $tag.wholetree.txt)"
+            if [ -f "$table" ] && ! git diff --quiet -- "$table"; then
+                echo "INFO  $addr: the checks ran with the symbol-table rows this round writes (see $tag.symbols.txt), so a row that breaks another function's claim fails the round"
             fi
         fi
         if [ "$code" = 0 ] && [ "$improved" = 1 ]; then
@@ -410,6 +425,21 @@ while :; do
             outcome=$([ "$code" = 0 ] && echo no-change || echo failed)
             reset_round "$head0"
             echo "INFO  $addr $outcome ($before% -> $after%); worktree reset"
+            # A tree that is red without this round (an earlier commit, a merge) fails every later
+            # round too: check the reset tree once, and stop the lane rather than count the try
+            # against this function (harness/README.md, "Whole-tree checks").
+            if [ "$wtfail" = 1 ] && ! python3 -m harness.lib.wholetree > "$tag.wholetree-base.txt" 2>&1; then
+                python3 harness/queue.py record "$(py row "$entry" error "$before" "$before" "$tag.claude.json" "$secs" "$now")"
+                python3 harness/queue.py release "$addr"; addr=
+                echo "ERROR the whole-tree checks fail on $head0 without this round (see $tag.wholetree-base.txt): the tree was red before the session, so the try is not counted against the function. The likeliest causes:" >&2
+                if [ "$start" != "$head0" ]; then
+                    git log --format='  %h %s (committed by this run)' "$start..$head0" >&2
+                else
+                    git log -5 --format='  %h %s (no commit in this run; the last five on the branch)' "$head0" >&2
+                fi
+                echo "ERROR stopping the lane: revert or fix the commit that turned the tree red, then restart" >&2
+                exit 2
+            fi
         fi
     fi
     # A session stopped by its time box is logged as a timeout unless it left an exact match;

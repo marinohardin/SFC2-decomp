@@ -10,6 +10,7 @@
     python3 -m harness.lib.loopio autherror <claude.json>              # exit 0 on a login failure
     claude auth status | python3 -m harness.lib.loopio login -        # exit 0 on a Max login
     python3 -m harness.lib.loopio outcome <outcome> <session exit status>
+    python3 -m harness.lib.loopio prune <lane matched set> [src root]  # drop reverted lane entries
     python3 -m harness.lib.loopio row <entry.json> <outcome> <before> <after> <claude.json> <secs> <time> [after.json]
 """
 import json
@@ -108,6 +109,65 @@ def seed_matched(dest, src=None):
         os.makedirs(os.path.dirname(os.path.abspath(dest)), exist_ok=True)
         matched.save(dest, out)
     return out
+
+
+REVERTS = re.compile(r'^This reverts commit ([0-9a-f]{7,40})', re.M)
+
+
+def reverted_scores(log_text, module):
+    """{matched-set key} of the functions whose `Harness-Score:` commit a later commit reverted,
+    from `git log -z --format=%H%n%B` text: a record is the commit's full hash, a newline, then
+    its message; `git revert` writes `This reverts commit <hash>.` into the message."""
+    scored, reverted = {}, set()
+    for record in log_text.split('\0'):
+        record = record.strip('\n')
+        if not record:
+            continue
+        sha, _, body = record.partition('\n')
+        reverted.update(REVERTS.findall(body))
+        for line in body.splitlines():
+            m = re.fullmatch(rf'Harness-Score: {re.escape(module)} (0x[0-9a-fA-F]{{1,8}}) \S+',
+                             line.strip())
+            if m:
+                scored.setdefault(matched.key(int(m.group(1), 16)), set()).add(sha)
+    return {k for k, shas in scored.items()
+            if any(s.startswith(r) or r.startswith(s) for s in shas for r in reverted)}
+
+
+def drop_reverted(dest, claimed, log_text, module, src=None):
+    """Drop from the lane's matched set at `dest` each entry that (1) the committed set does not
+    have, so develop never recorded it, (2) no source claims now (`claimed`: matched-set keys),
+    and (3) whose `Harness-Score:` commit on this branch was reverted (reverted_scores). Such an
+    entry is the lane's record of its own reverted work, which the start check would otherwise
+    report as a regression. Any other unclaimed entry stays and is reported. Returns the INFO
+    lines, one per dropped entry."""
+    lane = matched.load(dest)
+    base = matched.load(src or paths.COMMITTED_MATCHED_SET)
+    gone = [k for k in sorted(lane['functions']) if k not in base['functions'] and k not in claimed]
+    if not gone:
+        return []
+    drop = [k for k in gone if k in reverted_scores(log_text, module)]
+    lines = []
+    for k in drop:
+        old = lane['functions'].pop(k)
+        lines.append(f'INFO  lane matched set: dropped {k} {old.get("name", "")} '
+                     f'({old.get("score", 0):.2f}%): its commit on this branch was reverted and no '
+                     'source claims it; the committed matched set never had it')
+    if drop:
+        matched.save(dest, lane)
+    return lines
+
+
+def prune_reverted(dest, src_root=None):
+    """drop_reverted on the lane's set at `dest`, reading the claims under the source root and
+    the branch's history from git."""
+    import subprocess
+    module = source.load_units()['module']
+    claimed = {matched.key(a) for a, anns in source.scan_annotations(
+        src_root or paths.SRC_ROOT, module).items() if any(x.kind == 'FUNCTION' for x in anns)}
+    log = subprocess.run(['git', 'log', '-z', '--format=%H%n%B', 'HEAD'], cwd=paths.REPO,
+                         capture_output=True, text=True, check=True).stdout
+    return drop_reverted(dest, claimed, log, module)
 
 
 def score_trailers(module, address, score, exact, entry=None, verify=None):
@@ -350,6 +410,9 @@ def main(argv):
         print(f'{s:.2f} {"exact" if exact else "partial"} {code}')
     elif cmd == 'seed':
         seed_matched(argv[1])
+    elif cmd == 'prune':
+        for line in prune_reverted(argv[1], argv[2] if len(argv) > 2 else None):
+            print(line)
     elif cmd == 'trailer':
         entry = load(argv[4]) if len(argv) > 4 else None
         print(score_trailers(source.load_units()['module'], argv[1], argv[2], argv[3] == 'exact',

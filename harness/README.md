@@ -420,7 +420,12 @@ table").
   through `lib/paths.py`, so the queue, the verifier, the hooks and the whole-tree step see the
   lane's scores, and `update-matched-set.sh` writes them there. A round that is undone restores
   the lane's set to its state when the round began (`git reset` cannot: it is outside the
-  worktree).
+  worktree). At every start, after the top-up, the loop drops a lane entry that is the record of
+  work this branch reverted (`python3 -m harness.lib.loopio prune`), with one `INFO` line each:
+  only when the committed set does not have the function, no source claims it, and a commit on
+  the branch carrying its `Harness-Score:` trailer was reverted with `git revert` (its message
+  says `This reverts commit <hash>`). Any other unclaimed entry stays, and the start check
+  reports it as a regression; the committed set is never touched.
 - **Lists.** `queue.py` keeps the revisit and difficult lists in `$HARNESS_LISTS/<lane>/`
   (default `$SFCOP_WORK/harness/lists/`), the lane being the state folder's name (`HARNESS_LANE`
   overrides). A loop writes only its own lane's two files; the queue reads the union of every
@@ -480,7 +485,12 @@ matched set; exit 2 means a function could not be built. The agents' guard refus
 
 Once the function itself is judged good, the Stop hook runs six checks on the whole tree
 (`lib/wholetree.py`), and `loop.sh` runs them again before it commits the round, so the session
-that causes a problem is told while it still has the context:
+that causes a problem is told while it still has the context. The loop's run comes after its
+symbol-table sync ("What the loop does to the table"), so it judges the tree with the rows the
+round would commit: a callee row that puts a function on another class than an exact caller
+names (`two-classes`), or one that places a symbol the session's unit defines at an address
+nobody claims, fails the round, which is undone with its rows. The stand-in scan the loop runs on
+its own comes before the sync, against the table as committed:
 
 1. `build-and-verify.sh --all --json`: a regression or an `ERROR` in any unit, the relocation,
    claim-symbol and renamed-exact steps included (an exact function at the base compiling another
@@ -503,6 +513,12 @@ one sentence saying what to do. It counts against `HARNESS_MAX_STOP_BLOCKS` like
 when they are used up the session is let go, the loop's own run of the same checks fails, and
 the round is undone and recorded as `failed`, as for a regression. `HARNESS_WHOLETREE=0` turns
 the checks off, in the hook and in the loop (default 1; for emergencies).
+
+When the loop's run fails, it runs the checks once more on the reset tree. If they fail there
+too, the tree was red before the session (an earlier commit, a merge into the lane): the try is
+recorded as `error`, which the stop rule does not count, so the function stays off the revisit
+and difficult lists, and the loop stops (exit 2), listing the commits this run made (or the
+branch's last five) as the likeliest causes. Revert or fix the cause, then restart.
 
 The checks are not compared with a baseline: a tree that already fails would refuse every
 session. So `loop.sh` runs them once at start, after its own `--all` (that run is reused, not
