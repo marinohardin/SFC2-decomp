@@ -38,3 +38,20 @@ public:
 fn_00510a50_object::~fn_00510a50_object()
 {
 }
+
+// HYPOTHESIS: class of 0x00510a85; only the members this function touches are known.
+class fn_00510a85_object {
+public:
+    char fn_00510e00();
+    void fn_00510c00(int param);
+    void fn_00510a85(int param);
+    int pad00[8];
+    int m20;
+};
+
+// FUNCTION: STARFLEETOP 0x00510a85
+void fn_00510a85_object::fn_00510a85(int param)
+{
+    if (!fn_00510e00() && m20 != 0)
+        fn_00510c00(param);
+}
