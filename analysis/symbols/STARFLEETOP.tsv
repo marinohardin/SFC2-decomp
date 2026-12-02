@@ -1879,7 +1879,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043579c	function	fn_0043579c	tgSoundPart	?vfunction77@tSoundPart@@UAEJXZ	claim		vtable
 0x004357a0	function	fn_004357a0	tgSoundPart	?mGet3DListener@tSoundPart@@UAEPAVt3DListenerProfile@@XZ	claim		vtable
 0x004357a4	function	fn_004357a4	tgSoundPart				vtable
-0x004357ab	function	fn_004357ab	tgSoundPart				vtable
+0x004357ab	function	fn_004357ab	tgSoundPart	?vfunction127@tgSoundPart@@UAEXXZ	claim		vtable
 0x004357cf	function	fn_004357cf	tgSoundPart				vtable
 0x004357d6	function	fn_004357d6	tgSoundPart				vtable
 0x004357e3	function	fn_004357e3	tgSoundPart				vtable

@@ -87,3 +87,13 @@ t3DListenerProfile* tSoundPart::mGet3DListener()
 {
     return (t3DListenerProfile*)((tgSoundPart*)this)->field_0x54;
 }
+
+// FUNCTION: STARFLEETOP 0x004357ab
+// HYPOTHESIS: slot 127 samples the time callback at 0xb0 into 0xb8, or 0 without one.
+void tgSoundPart::vfunction127()
+{
+    if (field_0xb0 != 0)
+        field_0xb8 = field_0xb0();
+    else
+        field_0xb8 = 0.0;
+}
