@@ -125,16 +125,16 @@ public:
 // FUNCTION: STARFLEETOP 0x00558569
 void fn_00558569_Iterator::fn_00558569()
 {
-	fn_00558569_Node* r = ptr->right;
-	fn_00558569_Node* node = ptr;
-	if (!r->isnil) {
+	if (!ptr->right->isnil) {
+		fn_00558569_Node* r = ptr->right;
 		while (!r->left->isnil)
 			r = r->left;
 		ptr = r;
-		return;
+	} else {
+		fn_00558569_Node* node;
+		while (ptr == (node = ptr->parent)->right)
+			ptr = node;
+		if (ptr->right != node)
+			ptr = node;
 	}
-	while (ptr == (node = node->parent)->right)
-		ptr = node;
-	if (ptr->right != node)
-		ptr = node;
 }
