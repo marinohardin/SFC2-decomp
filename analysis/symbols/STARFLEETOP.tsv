@@ -10260,7 +10260,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005554c9	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest	nStoredProcedureArguments::tKillCharactersRequest				rtti
 0x00555541	function	fn_00555541					none
 0x00555575	function	fn_00555575					none
-0x005555a9	function	fn_005555a9	nStoredProcedureArguments::tRequestAssignCombatDamagePrestige				vtable
+0x005555a9	function	fn_005555a9	nStoredProcedureArguments::tRequestAssignCombatDamagePrestige	?vfunction3@tRequestAssignCombatDamagePrestige@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x005555bb	function	fn_005555bb	nStoredProcedureArguments::tRequestAssignCombatDamagePrestige				vtable
 0x005555cd	function	nStoredProcedureArguments::tMoveToNearestBaseRequest::tMoveToNearestBaseRequest	nStoredProcedureArguments::tMoveToNearestBaseRequest				rtti
 0x00555606	function	nStoredProcedureArguments::tMoveToNearestBaseRequest::scalar_deleting_destructor	nStoredProcedureArguments::tMoveToNearestBaseRequest				fid
