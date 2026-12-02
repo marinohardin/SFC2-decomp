@@ -53,6 +53,7 @@ public:
 	int field_10;
 	void fn_005580fe();
 	void fn_00558136(fn_005580fe_Iterator* result, fn_005580fe_Iterator first, fn_005580fe_Iterator last);
+	void fn_005586d9();
 };
 
 // FUNCTION: STARFLEETOP 0x005580fe
@@ -157,4 +158,16 @@ void fn_005585a1(void* where, int32u value)
 // FUNCTION: STARFLEETOP 0x00558621
 fn_00558621_Pair::~fn_00558621_Pair()
 {
+}
+
+// HYPOTHESIS: the same container as fn_005580fe_Container; erases the whole range
+// FUNCTION: STARFLEETOP 0x005586d9
+void fn_005580fe_Container::fn_005586d9()
+{
+	fn_005580fe_Iterator result;
+	fn_005580fe_Iterator first;
+	first.ptr = field_04->next;
+	fn_005580fe_Iterator last;
+	last.ptr = field_04;
+	fn_00558136(&result, first, last);
 }
