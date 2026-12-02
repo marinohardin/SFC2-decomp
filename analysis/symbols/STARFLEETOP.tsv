@@ -14797,7 +14797,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f13ac	thunk	fn_005f13ac					none
 0x005f13b1	function	fn_005f13b1	tCharacterLogOnRelayC				vtable
 0x005f1413	function	fn_005f1413					none
-0x005f144d	function	fn_005f144d					none
+0x005f144d	function	fn_005f144d		?fn_005f144d@tCharacterLogOnRelayC@@QAEXPAPAVtCharacterLoggedOn@nAsyncClientCharacterProcedures@@@Z	claim		none
 0x005f1491	function	fn_005f1491					none
 0x005f15a5	function	fn_005f15a5					none
 0x005f16d3	function	tMemberCallback<tSecurityRelayC,nSwitch::tAsyncProcedure**>::scalar_deleting_destructor	tMemberCallback<tSecurityRelayC,nSwitch::tAsyncProcedure**>				rtti
