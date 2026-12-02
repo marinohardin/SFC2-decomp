@@ -10,7 +10,7 @@ public:
 	virtual ~tLogOnCharacter();
 };
 
-// MATCH-ONLY: the original's body is empty (vtable store, jump to the base destructor); this definition scores 100% exact.
+// the original's body is empty (vtable store, jump to the base destructor); this definition scores 100% exact.
 // FUNCTION: STARFLEETOP 0x0056432f
 // FUNCTION: STARFLEETOP 0x0056434b
 tLogOnCharacter::~tLogOnCharacter()
