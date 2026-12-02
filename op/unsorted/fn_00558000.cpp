@@ -1,3 +1,6 @@
+#include <new>
+#include "Common/Database/DatabaseID.h"
+
 // HYPOTHESIS: the owning class is unknown; a plain record with a vtable-sized first field
 class fn_0055809f_Record
 {
@@ -137,4 +140,10 @@ void fn_00558569_Iterator::fn_00558569()
 		if (ptr->right != node)
 			ptr = node;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x005585a1
+void fn_005585a1(void* where, int32u value)
+{
+	new (where) nDatabase::tID(value);
 }
