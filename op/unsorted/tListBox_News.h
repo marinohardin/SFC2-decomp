@@ -19,7 +19,6 @@ public:
 class tListBox_News_Session : public tListBox_News
 {
 public:
-	virtual void vfunction66();
 };
 
 #endif	// tListBox_News_h

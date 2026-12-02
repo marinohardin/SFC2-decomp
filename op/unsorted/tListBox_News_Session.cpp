@@ -1,20 +1,6 @@
-#include "unsorted/tListBox_News.h"
-
-// HYPOTHESIS: the number of items the news list is filled up to.
-extern unsigned int g_0091f8b8;
-
-// FUNCTION: STARFLEETOP 0x004bd2f0
-void tListBox_News_Session::vfunction66()
-{
-	if ( field_6C != g_0091f8b8 && field_6C < g_0091f8b8 )
-	{
-		unsigned int n = g_0091f8b8 - field_6C;
-		do
-		{
-			vfunction55( 0, -1, 0, -1 );
-			n--;
-		}
-		while ( n != 0 );
-	}
-	fn_0045f4c2();
-}
+// Placeholder written by tools/units.py. Delete this block when the unit's first
+// function lands; the generator never touches a file with content.
+// Unit:      unsorted/tListBox_News_Session.cpp
+// Functions: 0x004bd2f0 to 0x004bd325, 2 in op/UNITS.tsv
+// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
+// Profile:   game-release (harness/units.json)
