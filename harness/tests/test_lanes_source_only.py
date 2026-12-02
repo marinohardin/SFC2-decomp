@@ -245,6 +245,9 @@ def test_a_callee_row_that_fails_the_whole_tree_checks_undoes_the_round_with_it(
     assert _git(repo, 'status', '--porcelain') == ''
     assert [x['outcome'] for x in _attempts(state)] == ['failed']
     assert json.loads((state / 'matched_set.json').read_text())['functions'] == {}
+    # The reset tree, without the row, passes: the lane goes on (start, the round, the reset tree).
+    assert 'red before the session' not in r.stderr
+    assert (tmp_path / 'wt-count').read_text() == '3'
 
 
 def test_a_tree_red_without_the_session_stops_the_lane_and_does_not_count_the_try(tmp_path):
@@ -289,6 +292,10 @@ LOG = ('aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111\nRevert "feat(op): match g (0x0
 def test_reverted_scores_reads_the_trailer_and_the_revert_line():
     assert loopio.reverted_scores(LOG, 'STARFLEETOP') == {'0x00402000'}
     assert loopio.reverted_scores(LOG, 'OTHER') == set()
+    # Scored again after the revert: the latest trailer commit stands, so nothing is dropped.
+    again = ('dddd4444dddd4444dddd4444dddd4444dddd4444\nfeat(op): match g (0x00402000)\n\n'
+             'Harness-Score: STARFLEETOP 0x00402000 exact\n\0')
+    assert loopio.reverted_scores(again + LOG, 'STARFLEETOP') == set()
 
 
 def test_drop_reverted_drops_only_an_unclaimed_reverted_entry_develop_never_had(tmp_path):

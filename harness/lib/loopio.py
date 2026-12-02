@@ -115,9 +115,10 @@ REVERTS = re.compile(r'^This reverts commit ([0-9a-f]{7,40})', re.M)
 
 
 def reverted_scores(log_text, module):
-    """{matched-set key} of the functions whose `Harness-Score:` commit a later commit reverted,
-    from `git log -z --format=%H%n%B` text: a record is the commit's full hash, a newline, then
-    its message; `git revert` writes `This reverts commit <hash>.` into the message."""
+    """{matched-set key} of the functions whose latest `Harness-Score:` commit a later commit
+    reverted, from `git log -z --format=%H%n%B` text (newest first): a record is the commit's full
+    hash, a newline, then its message; `git revert` writes `This reverts commit <hash>.` into the
+    message. A function scored again after a revert is not in the result."""
     scored, reverted = {}, set()
     for record in log_text.split('\0'):
         record = record.strip('\n')
@@ -129,9 +130,9 @@ def reverted_scores(log_text, module):
             m = re.fullmatch(rf'Harness-Score: {re.escape(module)} (0x[0-9a-fA-F]{{1,8}}) \S+',
                              line.strip())
             if m:
-                scored.setdefault(matched.key(int(m.group(1), 16)), set()).add(sha)
-    return {k for k, shas in scored.items()
-            if any(s.startswith(r) or r.startswith(s) for s in shas for r in reverted)}
+                scored.setdefault(matched.key(int(m.group(1), 16)), sha)
+    return {k for k, sha in scored.items()
+            if any(sha.startswith(r) or r.startswith(sha) for r in reverted)}
 
 
 def drop_reverted(dest, claimed, log_text, module, src=None):

@@ -422,9 +422,9 @@ table").
   the lane's set to its state when the round began (`git reset` cannot: it is outside the
   worktree). At every start, after the top-up, the loop drops a lane entry that is the record of
   work this branch reverted (`python3 -m harness.lib.loopio prune`), with one `INFO` line each:
-  only when the committed set does not have the function, no source claims it, and a commit on
-  the branch carrying its `Harness-Score:` trailer was reverted with `git revert` (its message
-  says `This reverts commit <hash>`). Any other unclaimed entry stays, and the start check
+  only when the committed set does not have the function, no source claims it, and the latest
+  commit on the branch carrying its `Harness-Score:` trailer was reverted with `git revert` (its
+  message says `This reverts commit <hash>`). Any other unclaimed entry stays, and the start check
   reports it as a regression; the committed set is never touched.
 - **Lists.** `queue.py` keeps the revisit and difficult lists in `$HARNESS_LISTS/<lane>/`
   (default `$SFCOP_WORK/harness/lists/`), the lane being the state folder's name (`HARNESS_LANE`
@@ -518,7 +518,9 @@ When the loop's run fails, it runs the checks once more on the reset tree. If th
 too, the tree was red before the session (an earlier commit, a merge into the lane): the try is
 recorded as `error`, which the stop rule does not count, so the function stays off the revisit
 and difficult lists, and the loop stops (exit 2), listing the commits this run made (or the
-branch's last five) as the likeliest causes. Revert or fix the cause, then restart.
+branch's last five) as the likeliest causes. Revert or fix the cause, then restart. A check
+that ran out of the time budget on the reset tree stops the lane the same way, and the message
+says so: the tree may only be slow (a cold build cache), so run the start's `--all` once by hand.
 
 The checks are not compared with a baseline: a tree that already fails would refuse every
 session. So `loop.sh` runs them once at start, after its own `--all` (that run is reused, not

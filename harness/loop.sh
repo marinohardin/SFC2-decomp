@@ -437,6 +437,9 @@ while :; do
                 else
                     git log -5 --format='  %h %s (no commit in this run; the last five on the branch)' "$head0" >&2
                 fi
+                if grep -qE 'timed out|not run: the' "$tag.wholetree-base.txt"; then
+                    echo "ERROR a check ran out of the whole-tree time budget (HARNESS_WHOLETREE_BUDGET), so the tree may only be slow (a cold build cache), not red: run the start's --all once by hand, then restart" >&2
+                fi
                 echo "ERROR stopping the lane: revert or fix the commit that turned the tree red, then restart" >&2
                 exit 2
             fi
