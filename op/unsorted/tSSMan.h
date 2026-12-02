@@ -10,12 +10,12 @@
 class tSSMan
 {
 public:
-	tSSMan();
+	tSSMan() {}
 	virtual ~tSSMan();
 	virtual void vfunction2();
 	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
+	virtual void vfunction4(void *);
+	virtual void *vfunction5(int);
 };
 
 typedef char tSSMan_size_check[ sizeof( tSSMan ) == 0x4 ? 1 : -1 ];

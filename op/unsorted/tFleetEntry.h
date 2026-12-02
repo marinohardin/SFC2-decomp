@@ -34,13 +34,22 @@ class tRadioGroup : public tVisGroup, public tVisNotifiee
 {
 public:
 	tRadioGroup();
+	virtual int vfunction20();
+	virtual void vfunction21(int n);
 	// The original declares no destructor: its implicit one (0x004bf048) stores no vtable.
 	// HYPOTHESIS: called with the button that was pressed.
 	void fn_0067e790(tVisGroup *pButton);
 	// HYPOTHESIS: a tRadioGroup member next to fn_0067e790, called with the selected button.
 	void fn_0067e7b6(tVisGroup *pButton);
 	bool vfunction31_for_tVisGroup(int *param_1);
-	char m_padD8[0x38];
+	// HYPOTHESIS: the bytes up to +0x104 are tVisNotifiee's own (a tNotifiee base and a tString
+	// at +0xdc, as its inline construction in 0x004befa2 shows); they stay padding here until
+	// tValueBtn.h, which declares the same bytes itself, changes with tVisNotifiee.
+	char m_padD8[0x2c];
+	// HYPOTHESIS: the types; the constructor clears all three.
+	int field_104;
+	int field_108;
+	int field_10c;
 };
 
 class tFleetEntry : public tRadioGroup

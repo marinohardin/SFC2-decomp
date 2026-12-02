@@ -18,9 +18,9 @@ public:
 	virtual ~tTacticalSubStateMan();
 	virtual void vfunction2();
 	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
+	virtual void vfunction4(void *);
+	virtual void *vfunction5(int);
+	virtual void vfunction6(int);
 
 	// HYPOTHESIS: a pointer (null from the constructor).
 	void *m_04;

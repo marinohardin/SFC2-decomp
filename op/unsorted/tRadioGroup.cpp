@@ -1,6 +1,26 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tRadioGroup.cpp
-// Functions: 0x004befa2 to 0x004bf048, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tRadioGroup.cpp: tRadioGroup.
+// Evidence:  class (RTTI; original file unknown)
+
+#include "unsorted/tFleetEntry.h"
+
+// The analysis splits off the first ten bytes of this constructor (its exception-frame prolog).
+// Partial until tVisNotifiee is declared in full (see the note in tFleetEntry.h).
+// FUNCTION: STARFLEETOP 0x004befa2
+tRadioGroup::tRadioGroup()
+{
+	field_104 = 0;
+	field_10c = 0;
+	field_108 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004bf016
+int tRadioGroup::vfunction20()
+{
+	return field_10c;
+}
+
+// FUNCTION: STARFLEETOP 0x004bf01d
+void tRadioGroup::vfunction21(int n)
+{
+	vfunction41(n);
+}
