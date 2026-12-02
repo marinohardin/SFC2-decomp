@@ -1,6 +1,18 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00458000.cpp
-// Functions: 0x0045849e to 0x004586de, 10 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: a constructor (it returns `this`) of a class the exe gives no name; the types of
+// its members are guesses, and the second one is not touched here.
+class fn_0045849e_Object
+{
+public:
+    fn_0045849e_Object();
+
+    void* m00;
+    long m04;
+    long m08;
+};
+
+// FUNCTION: STARFLEETOP 0x0045849e
+fn_0045849e_Object::fn_0045849e_Object()
+{
+    m00 = 0;
+    m08 = 0;
+}
