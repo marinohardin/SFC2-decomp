@@ -14739,8 +14739,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005efcc7	function	fn_005efcc7					none
 0x005efcfa	function	fn_005efcfa					none
 0x005efd2a	function	fn_005efd2a					none
-0x005efe44	function	tMissionRelayC::scalar_deleting_destructor	tMissionRelayC				rtti
-0x005efe60	function	tMissionRelayC::~tMissionRelayC	tMissionRelayC				rtti
+0x005efe44	function	tMissionRelayC::scalar_deleting_destructor	tMissionRelayC	??_GtMissionRelayC@@UAEPAXI@Z	claim		rtti
+0x005efe60	function	tMissionRelayC::~tMissionRelayC	tMissionRelayC	??1tMissionRelayC@@UAE@XZ	claim		rtti
 0x005eff00	function	fn_005eff00	tMissionRelayC				vtable
 0x005eff19	function	fn_005eff19	tMissionRelayC				vtable
 0x005f003d	function	fn_005f003d					none
