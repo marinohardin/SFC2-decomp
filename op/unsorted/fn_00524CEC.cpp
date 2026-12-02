@@ -19,6 +19,7 @@ struct fn_00524f48_List {
 	short fn_00524f48(int value);
 	short fn_00524f6a(int value);
 	bool fn_00524f92(int value);
+	int fn_00524fae();
 };
 
 // FUNCTION: STARFLEETOP 0x00524f48
@@ -56,4 +57,15 @@ bool fn_00524f48_List::fn_00524f92(int value)
 short fn_00524f48_Node::fn_00524fa9()
 {
 	return (short)m_value;
+}
+
+// FUNCTION: STARFLEETOP 0x00524fae
+int fn_00524f48_List::fn_00524fae()
+{
+	int count = 0;
+	for (fn_00524f48_Node* node = m_head->m_next; node != m_head; node = node->m_next) {
+		if ((node->m_flags & 2) > 0)
+			count++;
+	}
+	return count;
 }
