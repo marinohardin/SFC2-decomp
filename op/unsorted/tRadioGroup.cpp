@@ -12,3 +12,9 @@ tRadioGroup::tRadioGroup()
 	field_10c = 0;
 	field_108 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x004bf016
+int tRadioGroup::vfunction20()
+{
+	return field_10c;
+}

@@ -34,6 +34,7 @@ class tRadioGroup : public tVisGroup, public tVisNotifiee
 {
 public:
 	tRadioGroup();
+	virtual int vfunction20();
 	// The original declares no destructor: its implicit one (0x004bf048) stores no vtable.
 	// HYPOTHESIS: called with the button that was pressed.
 	void fn_0067e790(tVisGroup *pButton);
