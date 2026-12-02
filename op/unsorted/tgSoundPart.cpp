@@ -12,3 +12,22 @@ unsigned char tgSoundPart::vfunction118()
 {
     return field_0x128;
 }
+
+// HYPOTHESIS: slot 119 takes the lock at 0xf0: when its word is already 1 it only bumps the counter at 0x24, otherwise it spins on mAcquire; then it loops on slot 117 while that returns 1.
+// FUNCTION: STARFLEETOP 0x00435723
+void tgSoundPart::vfunction119()
+{
+    if (field_0xf0.fLock == 1)
+    {
+        field_0x24++;
+    }
+    else
+    {
+        while (field_0xf0.mAcquire() == 0)
+        {
+        }
+    }
+    while (mAreWeInInterruptMode() == 1)
+    {
+    }
+}
