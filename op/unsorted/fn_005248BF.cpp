@@ -24,3 +24,24 @@ bool fn_005248f5_Range::fn_005248f5(short value)
 	}
 	return false;
 }
+
+// HYPOTHESIS: a list of ranges: pointer array at +0, byte count at +4
+struct fn_00524986_RangeList {
+	fn_005248f5_Range** m_ranges;
+	unsigned char m_count;
+	int fn_00524986(unsigned int value);
+};
+
+// FUNCTION: STARFLEETOP 0x00524986
+int fn_00524986_RangeList::fn_00524986(unsigned int value)
+{
+	value &= 0x1fff;
+	int result = -1;
+	for (int i = 0; i < m_count; i++) {
+		if (m_ranges[i]->fn_005248f5(value)) {
+			result = i;
+			break;
+		}
+	}
+	return result;
+}
