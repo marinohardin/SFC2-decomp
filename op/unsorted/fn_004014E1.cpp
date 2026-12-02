@@ -58,3 +58,10 @@ void fn_00401672()
 	g_008930f0 = 1;
 	g_008930f4 = CreateThread( NULL, 0, fn_004016a5, NULL, 0, &threadId );
 }
+
+// HYPOTHESIS: clears the flag that fn_00401672 sets before it starts the thread.
+// FUNCTION: STARFLEETOP 0x0040169a
+void fn_0040169a()
+{
+	g_008930f0 = 0;
+}
