@@ -44,6 +44,7 @@ fn_00510a50_object::~fn_00510a50_object()
 class fn_00510a85_object {
 public:
     char fn_00510e00();
+    char fn_00510e08(int param_1);
     void fn_00510c00(int param);
     void fn_00510a85(int param);
     int pad00[8];
@@ -112,4 +113,12 @@ void fn_00510b1b_object::fn_00510b46()
 char fn_00510a85_object::fn_00510e00()
 {
     return (unsigned int)pad00[2] >= 4;
+}
+
+// FUNCTION: STARFLEETOP 0x00510e08
+char fn_00510a85_object::fn_00510e08(int param_1)
+{
+    if (param_1 == 0x1b || param_1 == 0x1c || param_1 == 0x1d || param_1 == 0x1e)
+        return 1;
+    return 0;
 }
