@@ -9,6 +9,7 @@ struct fn_00524f48_Node {
 	fn_00524f48_Node* m_prev;
 	int m_value;
 	unsigned char m_flags;
+	short fn_00524fa9();
 };
 
 // HYPOTHESIS: list owner with a sentinel node at +4
@@ -49,4 +50,10 @@ short fn_00524f48_List::fn_00524f6a(int value)
 bool fn_00524f48_List::fn_00524f92(int value)
 {
 	return fn_00524f48(value) != -1;
+}
+
+// FUNCTION: STARFLEETOP 0x00524fa9
+short fn_00524f48_Node::fn_00524fa9()
+{
+	return (short)m_value;
 }
