@@ -1,6 +1,26 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0050B96A.cpp
-// Functions: 0x0050b96a to 0x0050b96a, 1 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Tiger/tbasicfile.h"
+
+class tBasicFileCache : public tBasicFile
+{
+public:
+	tBasicFileCache( void );
+	long	m04;
+	long	m08;
+	long	m0c;
+	long	m10;
+	char	m14;
+	char	m15;
+	char	m16;
+};
+
+// FUNCTION: STARFLEETOP 0x0050b96a
+tBasicFileCache::tBasicFileCache( void )
+{
+	m08 = 0;
+	m04 = 0;
+	m10 = 0;
+	m0c = 0;
+	m15 = 0;
+	m16 = 0;
+	m14 = 0;
+}

@@ -7689,21 +7689,21 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00509077	function	fn_00509077	tNebula_GlobalExt				vtable
 0x005090c7	function	fn_005090c7		?fn_005090c7@@YAXPAVfn_0040ca18_viewer@@PAVtMatrix@@PAUtPoint3@@HMMMM22@Z	callers		none
 0x005096a9	function	fn_005096a9					none
-0x005096fb	function	fn_005096fb					none
+0x005096fb	function	fn_005096fb		?fn_005096fb@fn_005096fb_Box@@QAEXMMMPBUtPoint3@@@Z	claim		none
 0x0050975f	function	fn_0050975f					none
 0x00509899	function	fn_00509899					none
 0x00509970	function	fn_00509970					none
-0x00509a9a	function	fn_00509a9a					none
-0x00509aaf	function	fn_00509aaf					none
+0x00509a9a	function	fn_00509a9a		?fn_00509a9a@@YAXXZ	claim		none
+0x00509aaf	function	fn_00509aaf		?fn_00509aaf@@YAXPAVfn_00509aaf_View@@@Z	claim		none
 0x00509b18	function	fn_00509b18					none
 0x00509b24	function	fn_00509b24					none
 0x00509b30	function	fn_00509b30					none
 0x00509b60	function	fn_00509b60					none
-0x00509ba2	function	fn_00509ba2					none
+0x00509ba2	function	fn_00509ba2		?fn_00509ba2@fn_00509ba2_Holder@@QAEXXZ	claim		none
 0x00509bd1	function	fn_00509bd1					none
 0x00509df5	function	fn_00509df5					none
-0x00509dff	function	fn_00509dff					none
-0x00509e09	function	fn_00509e09					none
+0x00509dff	function	fn_00509dff		?fn_00509dff@@YAXXZ	claim		none
+0x00509e09	function	fn_00509e09		?fn_00509e09@@YAXPAVfn_00509aaf_View@@D@Z	claim		none
 0x00509ed1	function	fn_00509ed1					none
 0x00509f99	function	fn_00509f99					none
 0x0050a233	function	fn_0050a233					none
@@ -7713,7 +7713,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050a2a1	function	fn_0050a2a1					none
 0x0050a2c1	function	fn_0050a2c1					none
 0x0050a2cb	function	fn_0050a2cb					none
-0x0050a2e1	function	fn_0050a2e1					none
+0x0050a2e1	function	fn_0050a2e1		??0fn_0050a2e1_Fields@@QAE@JJPBEJ@Z	claim		none
 0x0050a321	function	tState_Namespace_HUDText::tHUDText_SFC::tHUDText_SFC	tState_Namespace_HUDText::tHUDText_SFC				rtti
 0x0050a344	function	tState_Namespace_HUDText::tHUDText_SFC::scalar_deleting_destructor	tState_Namespace_HUDText::tHUDText_SFC				rtti
 0x0050a360	function	tState_Namespace_HUDText::tHUDText_SFC::~tHUDText_SFC	tState_Namespace_HUDText::tHUDText_SFC				rtti
@@ -7725,8 +7725,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050a552	function	fn_0050a552					none
 0x0050a60c	function	fn_0050a60c	tState_Namespace_HUDText::tHUDText_SFC				vtable
 0x0050a66f	function	fn_0050a66f	tState_Namespace_HUDText::tHUDText_SFC				vtable
-0x0050a710	function	fn_0050a710		?fn_0050a710@@YAXHPAVtView3D@@@Z	callers		none
-0x0050a745	function	fn_0050a745					none
+0x0050a710	function	fn_0050a710		?fn_0050a710@@YAHPAX@Z	claim		none
+0x0050a745	function	fn_0050a745		?fn_0050a745@@YGKPAX@Z	add		none
 0x0050ab5c	thunk	fn_0050ab5c					none
 0x0050ab99	function	fn_0050ab99					none
 0x0050abac	function	fn_0050abac					none
@@ -7734,7 +7734,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050acb6	function	fn_0050acb6					none
 0x0050ad96	function	fn_0050ad96					none
 0x0050ae13	function	fn_0050ae13					none
-0x0050af7c	function	fn_0050af7c					none
+0x0050af7c	function	fn_0050af7c		?fn_0050af7c@@YAXPAD@Z	claim		none
 0x0050afe1	function	fn_0050afe1	tScrollText_Base				vtable
 0x0050b07d	function	fn_0050b07d	tScrollText_Base				vtable
 0x0050b11d	function	fn_0050b11d	tScrollText_Base				vtable
@@ -7764,7 +7764,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050b792	function	fn_0050b792					none
 0x0050b866	function	fn_0050b866	tState_Namespace_ScrollText::tScrollText_SFC				vtable
 0x0050b8c9	function	fn_0050b8c9	tState_Namespace_ScrollText::tScrollText_SFC				vtable
-0x0050b96a	function	tBasicFileCache::tBasicFileCache	tBasicFileCache				rtti
+0x0050b96a	function	tBasicFileCache::tBasicFileCache	tBasicFileCache	??0tBasicFileCache@@QAE@XZ	claim		rtti
 0x0050b98a	function	fn_0050b98a	tBasicFile				vtable
 0x0050b9a2	function	fn_0050b9a2	tShuttleConversionBase				vtable
 0x0050b9a6	function	fn_0050b9a6	tBasicFileCache				vtable
@@ -7788,9 +7788,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050bd71	function	fn_0050bd71					none
 0x0050bdc4	function	fn_0050bdc4					none
 0x0050bed3	function	fn_0050bed3					none
-0x0050bf7e	function	fn_0050bf7e					none
-0x0050bfaa	function	fn_0050bfaa					none
-0x0050bfae	function	fn_0050bfae					none
+0x0050bf7e	function	fn_0050bf7e		?fn_0050bf7e@@YIXPAUfn_0050bf7e_Self@@HM@Z	claim		none
+0x0050bfaa	function	fn_0050bfaa		?fn_0050bfaa@@YAXXZ	add		none
+0x0050bfae	function	fn_0050bfae		?fn_0050bfae@@YI_NPAUfn_0050bf7e_Self@@@Z	claim		none
 0x0050bfcd	function	fn_0050bfcd					none
 0x0050c35e	function	fn_0050c35e					none
 0x0050c38a	function	fn_0050c38a					none
@@ -7801,12 +7801,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050c715	function	fn_0050c715					none
 0x0050c7c6	function	fn_0050c7c6					none
 0x0050cab5	function	fn_0050cab5					none
-0x0050cb19	function	fn_0050cb19		??1tSndZipInfoMgr@@QAE@XZ	callers		none
+0x0050cb19	function	fn_0050cb19		??1tSndZipInfoMgr@@QAE@XZ	claim		none
 0x0050cb59	function	fn_0050cb59					none
 0x0050cc11	function	fn_0050cc11					none
 0x0050ccaa	function	fn_0050ccaa					none
 0x0050cddb	function	fn_0050cddb					none
-0x0050cec5	function	fn_0050cec5					none
+0x0050cec5	function	fn_0050cec5		?fn_0050cec5@fn_0050cec5_Owner@@QAEXPBD@Z	claim		none
 0x0050cef5	function	fn_0050cef5					none
 0x0050d0fa	function	fn_0050d0fa					none
 0x0050d40c	function	fn_0050d40c					none
@@ -7942,33 +7942,33 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051070f	function	fn_0051070f	tSndMgr_Miles				vtable
 0x00510917	function	fn_00510917					none
 0x00510955	function	fn_00510955					none
-0x005109d2	function	fn_005109d2					none
+0x005109d2	function	fn_005109d2		?fn_005109d2@fn_005109d2_Value@@QBE_NPBU1@@Z	claim		none
 0x00510a05	function	fn_00510a05					none
-0x00510a50	function	fn_00510a50					none
-0x00510a85	function	fn_00510a85					none
+0x00510a50	function	fn_00510a50		??1fn_00510a50_object@@QAE@XZ	claim		none
+0x00510a85	function	fn_00510a85		?fn_00510a85@fn_00510a85_object@@QAEXH@Z	claim		none
 0x00510aa6	function	fn_00510aa6					none
-0x00510af7	function	fn_00510af7					none
-0x00510b1b	function	fn_00510b1b					none
-0x00510b46	function	fn_00510b46					none
+0x00510af7	function	fn_00510af7		?fn_00510af7@fn_00510af7_object@@QAEXXZ	claim		none
+0x00510b1b	function	fn_00510b1b		?fn_00510b1b@fn_00510b1b_object@@QAEXXZ	claim		none
+0x00510b46	function	fn_00510b46		?fn_00510b46@fn_00510b1b_object@@QAEXXZ	claim		none
 0x00510b55	function	fn_00510b55					none
 0x00510c00	function	fn_00510c00					none
 0x00510d8f	function	fn_00510d8f					none
-0x00510e00	function	fn_00510e00					none
-0x00510e08	function	fn_00510e08					none
-0x00510e29	function	fn_00510e29					none
-0x00510e4a	function	fn_00510e4a					none
-0x00510e75	function	fn_00510e75					none
-0x00510e82	function	fn_00510e82					none
-0x00510ebb	function	fn_00510ebb					none
-0x00510ee6	function	fn_00510ee6					none
-0x00510f11	function	fn_00510f11					none
+0x00510e00	function	fn_00510e00		?fn_00510e00@fn_00510a85_object@@QAEDXZ	claim		none
+0x00510e08	function	fn_00510e08		?fn_00510e08@fn_00510a85_object@@QAEDH@Z	claim		none
+0x00510e29	function	fn_00510e29		?fn_00510e29@fn_00510a85_object@@QAEDH@Z	claim		none
+0x00510e4a	function	fn_00510e4a		?fn_00510e4a@fn_00510a85_object@@QAEDH@Z	claim		none
+0x00510e75	function	fn_00510e75		?fn_00510e75@fn_00510a85_object@@QAE_NH@Z	claim		none
+0x00510e82	function	fn_00510e82		?fn_00510e82@fn_00510a85_object@@QAE_NXZ	claim		none
+0x00510ebb	function	fn_00510ebb		?fn_00510ebb@fn_00510a85_object@@QAE_NXZ	claim		none
+0x00510ee6	function	fn_00510ee6		?fn_00510ee6@fn_00510a85_object@@QAE_NXZ	claim		none
+0x00510f11	function	fn_00510f11		?fn_00510f11@fn_00510f11_object@@QAEHHH@Z	claim		none
 0x00510f5a	function	fn_00510f5a					none
 0x00510f64	function	fn_00510f64					none
-0x00510f8a	function	fn_00510f8a					none
+0x00510f8a	function	fn_00510f8a		?fn_00510f8a@fn_00510f8a_object@@QAEXXZ	claim		none
 0x00510fad	function	fn_00510fad					none
-0x00510ff6	function	fn_00510ff6					none
+0x00510ff6	function	fn_00510ff6		?fn_00510ff6@fn_00510ff6_object@@QAEXH@Z	claim		none
 0x00511007	function	fn_00511007					none
-0x00511048	function	fn_00511048					none
+0x00511048	function	fn_00511048		?fn_00511048@@YGXPAVfn_00511048_object@@HH@Z	add		none
 0x005112d7	function	tAIDisruptorOfficer::tAIDisruptorOfficer	tAIDisruptorOfficer				rtti
 0x005113b4	function	fn_005113b4	tFx_Base				vtable
 0x005113be	thunk	fn_005113be					none

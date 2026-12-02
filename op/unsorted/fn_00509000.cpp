@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00509000.cpp
-// Functions: 0x005090c7 to 0x005096fb, 3 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: two corner points (a box); the original class is not known.
+struct fn_005096fb_Box
+{
+	tPoint3	m00;
+	tPoint3	m0c;
+
+	void fn_005096fb(float a, float b, float c, const tPoint3 *p);
+};
+
+// FUNCTION: STARFLEETOP 0x005096fb
+void fn_005096fb_Box::fn_005096fb(float a, float b, float c, const tPoint3 *p)
+{
+	m00.mSet(a, b, c);
+	m0c = *p;
+}
