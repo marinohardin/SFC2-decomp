@@ -183,3 +183,33 @@ bool fn_00510a85_object::fn_00510ee6()
     }
     return false;
 }
+
+// HYPOTHESIS: a 24-byte record (six dwords) kept in a vector at +0x10/+0x14 of the 0x00510f11 class.
+struct fn_00510f11_record {
+    int m00;
+    int m04;
+    int m08;
+    int m0c;
+    int m10;
+    int m14;
+};
+
+// HYPOTHESIS: class of 0x00510f11; only the members this function touches are known.
+class fn_00510f11_object {
+public:
+    int fn_00510f11(int param_1, int param_2);
+    int pad00[4];
+    fn_00510f11_record* m10;
+    fn_00510f11_record* m14;
+};
+
+// FUNCTION: STARFLEETOP 0x00510f11
+int fn_00510f11_object::fn_00510f11(int param_1, int param_2)
+{
+    for (fn_00510f11_record* p = m10; p != m14; p++) {
+        fn_00510f11_record rec = *p;
+        if (rec.m04 == param_1 && rec.m00 == param_2)
+            return rec.m0c;
+    }
+    return -1;
+}
