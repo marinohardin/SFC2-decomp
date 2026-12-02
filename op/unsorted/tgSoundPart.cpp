@@ -45,3 +45,10 @@ void tgSoundPart::vfunction120()
         field_0xf0.mRelease();
     }
 }
+
+// HYPOTHESIS: slot 121 clears the byte at 0x128 (the one slot 118 returns).
+// FUNCTION: STARFLEETOP 0x0043576e
+void tgSoundPart::vfunction121()
+{
+    field_0x128 = 0;
+}
