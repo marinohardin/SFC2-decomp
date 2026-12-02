@@ -8548,7 +8548,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00527570	function	fn_00527570					none
 0x005277b0	function	fn_005277b0	tRealitiveFlightPath				vtable
 0x00527908	function	fn_00527908					none
-0x00527958	function	fn_00527958					none
+0x00527958	function	fn_00527958		?fn_00527958@fn_00527958_Holder@@QAEPAHXZ	claim		none
 0x00527965	function	fn_00527965					none
 0x00527972	function	fn_00527972					none
 0x005279d0	function	fn_005279d0					none
