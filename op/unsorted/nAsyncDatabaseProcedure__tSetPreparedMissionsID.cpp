@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncDatabaseProcedure__tSetPreparedMissionsID.cpp
-// Functions: 0x005649e4 to 0x00564a00, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBCharacterProc/AsyncDatabaseProcedure_SetPreparedMissionsID.h"
+
+namespace nAsyncDatabaseProcedure
+{
+
+// MATCH-ONLY: the original's body is empty; the bytes are the vtable store and the jump to the
+// base destructor, and this definition scores 100% exact.
+// FUNCTION: STARFLEETOP 0x005649e4
+// FUNCTION: STARFLEETOP 0x00564a00
+tSetPreparedMissionsID::~tSetPreparedMissionsID()
+{
+}
+
+}

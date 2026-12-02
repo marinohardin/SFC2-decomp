@@ -10889,8 +10889,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00564870	function	fn_00564870					none
 0x00564909	function	nDatabase::tID::tID	nDatabase::tID	??0tID@nDatabase@@QAE@ABV01@@Z	mangled		mangled
 0x00564951	function	nAsyncDatabaseProcedure::tSetPreparedMissionsID::tSetPreparedMissionsID	nAsyncDatabaseProcedure::tSetPreparedMissionsID	??0tSetPreparedMissionsID@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	claim		claim
-0x005649e4	function	nAsyncDatabaseProcedure::tSetPreparedMissionsID::scalar_deleting_destructor	nAsyncDatabaseProcedure::tSetPreparedMissionsID				rtti
-0x00564a00	function	nAsyncDatabaseProcedure::tSetPreparedMissionsID::~tSetPreparedMissionsID	nAsyncDatabaseProcedure::tSetPreparedMissionsID				rtti
+0x005649e4	function	nAsyncDatabaseProcedure::tSetPreparedMissionsID::scalar_deleting_destructor	nAsyncDatabaseProcedure::tSetPreparedMissionsID	??_GtSetPreparedMissionsID@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00564a00	function	nAsyncDatabaseProcedure::tSetPreparedMissionsID::~tSetPreparedMissionsID	nAsyncDatabaseProcedure::tSetPreparedMissionsID	??1tSetPreparedMissionsID@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00564a0b	function	fn_00564a0b					none
 0x00564c5c	function	fn_00564c5c					none
 0x00564cc1	function	nAsyncDatabaseProcedure::tUpdateCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tUpdateCharacters				rtti
