@@ -10880,8 +10880,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00564032	function	nAsyncDatabaseProcedure::tLogOffCharacter::~tLogOffCharacter	nAsyncDatabaseProcedure::tLogOffCharacter	??1tLogOffCharacter@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
 0x0056403d	function	fn_0056403d		?fn_0056403d@tLogOffCharacter@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	callers		none
 0x005642ca	function	fn_005642ca					none
-0x0056432f	function	nAsyncDatabaseProcedure::tLogOnCharacter::scalar_deleting_destructor	nAsyncDatabaseProcedure::tLogOnCharacter				rtti
-0x0056434b	function	nAsyncDatabaseProcedure::tLogOnCharacter::~tLogOnCharacter	nAsyncDatabaseProcedure::tLogOnCharacter				rtti
+0x0056432f	function	nAsyncDatabaseProcedure::tLogOnCharacter::scalar_deleting_destructor	nAsyncDatabaseProcedure::tLogOnCharacter	??_GtLogOnCharacter@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0056434b	function	nAsyncDatabaseProcedure::tLogOnCharacter::~tLogOnCharacter	nAsyncDatabaseProcedure::tLogOnCharacter	??1tLogOnCharacter@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00564356	function	fn_00564356					none
 0x005647e4	function	fn_005647e4					none
 0x00564849	function	nAsyncDatabaseProcedure::tSetMustPlay::scalar_deleting_destructor	nAsyncDatabaseProcedure::tSetMustPlay				rtti

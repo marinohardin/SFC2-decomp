@@ -1,6 +1,20 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncDatabaseProcedure__tLogOnCharacter.cpp
-// Functions: 0x0056432f to 0x0056434b, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+
+namespace nAsyncDatabaseProcedure
+{
+
+// HYPOTHESIS: the class is named by RTTI; its members are unknown.
+class tLogOnCharacter : public tAsyncDatabaseProcedure
+{
+public:
+	virtual ~tLogOnCharacter();
+};
+
+// MATCH-ONLY: the original's body is empty (vtable store, jump to the base destructor); this definition scores 100% exact.
+// FUNCTION: STARFLEETOP 0x0056432f
+// FUNCTION: STARFLEETOP 0x0056434b
+tLogOnCharacter::~tLogOnCharacter()
+{
+}
+
+}
