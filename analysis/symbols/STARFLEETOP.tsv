@@ -5582,7 +5582,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c51fb	function	fn_004c51fb	tHelpMgr_SFC				vtable
 0x004c525d	function	fn_004c525d					none
 0x004c5267	function	fn_004c5267					none
-0x004c528d	function	tHelpWinMgr_SFC::tHelpWinMgr_SFC	tHelpWinMgr_SFC				rtti
+0x004c528d	function	tHelpWinMgr_SFC::tHelpWinMgr_SFC	tHelpWinMgr_SFC	??0tHelpWinMgr_SFC@@QAE@XZ	claim		rtti
 0x004c52b5	function	tHelpWinMgr_SFC::scalar_deleting_destructor	tHelpWinMgr_SFC				rtti
 0x004c52d1	function	tHelpWinMgr_SFC::~tHelpWinMgr_SFC	tHelpWinMgr_SFC				rtti
 0x004c5304	function	tHelpWinMgr_Base::~tHelpWinMgr_Base	tHelpWinMgr_Base				rtti
