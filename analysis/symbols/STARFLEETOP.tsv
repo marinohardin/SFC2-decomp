@@ -8556,7 +8556,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00527a43	function	fn_00527a43					none
 0x00527aa4	function	fn_00527aa4					none
 0x00527afe	function	fn_00527afe	tSphere	?fn_00527afe@fn_00527afe_Holder@@QAEPAXXZ	claim		vtable
-0x00527b02	function	fn_00527b02					none
+0x00527b02	function	fn_00527b02		?fn_00527b02@fn_00527b02_Holder@@QAEFXZ	claim		none
 0x00527b07	function	fn_00527b07					none
 0x00527b1f	function	fn_00527b1f					none
 0x00527ba5	function	fn_00527ba5					none

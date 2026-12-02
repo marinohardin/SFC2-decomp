@@ -60,3 +60,18 @@ void* fn_00527afe_Holder::fn_00527afe()
 {
     return m28;
 }
+
+// HYPOTHESIS: the class is unknown; only the short at +0x30 is used.
+class fn_00527b02_Holder
+{
+public:
+    char pad[0x30];
+    short m30;
+    short fn_00527b02();
+};
+
+// FUNCTION: STARFLEETOP 0x00527b02
+short fn_00527b02_Holder::fn_00527b02()
+{
+    return m30;
+}
