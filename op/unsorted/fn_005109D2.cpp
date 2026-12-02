@@ -213,3 +213,22 @@ int fn_00510f11_object::fn_00510f11(int param_1, int param_2)
     }
     return -1;
 }
+
+// HYPOTHESIS: class of 0x00510f8a; a list head pointer at +4 and an element count at +8.
+class fn_00510f8a_object {
+public:
+    void fn_00510f8a();
+    int pad00[1];
+    fn_005d6a72_list* m04;
+    int m08;
+};
+
+// FUNCTION: STARFLEETOP 0x00510f8a
+void fn_00510f8a_object::fn_00510f8a()
+{
+    int* node = (int*)m04->m00;
+    *(int*)node[1] = *node;
+    *(int*)(*node + 4) = node[1];
+    delete node;
+    m08--;
+}

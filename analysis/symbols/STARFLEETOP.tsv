@@ -7964,7 +7964,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00510f11	function	fn_00510f11		?fn_00510f11@fn_00510f11_object@@QAEHHH@Z	claim		none
 0x00510f5a	function	fn_00510f5a					none
 0x00510f64	function	fn_00510f64					none
-0x00510f8a	function	fn_00510f8a					none
+0x00510f8a	function	fn_00510f8a		?fn_00510f8a@fn_00510f8a_object@@QAEXXZ	claim		none
 0x00510fad	function	fn_00510fad					none
 0x00510ff6	function	fn_00510ff6					none
 0x00511007	function	fn_00511007					none
