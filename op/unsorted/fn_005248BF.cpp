@@ -45,3 +45,21 @@ int fn_00524986_RangeList::fn_00524986(unsigned int value)
 	}
 	return result;
 }
+
+// HYPOTHESIS: owner of a range list at +0xa8 and a converter helper
+struct fn_00528ed7_Helper {
+	unsigned int fn_00528ed7(int a, int b);
+};
+
+// HYPOTHESIS: global helper object at 0x0096eca8
+extern fn_00528ed7_Helper g_0096eca8;
+
+struct fn_005249c5_List : fn_00524986_RangeList {
+	int fn_005249c5(int a, int b);
+};
+
+// FUNCTION: STARFLEETOP 0x005249c5
+int fn_005249c5_List::fn_005249c5(int a, int b)
+{
+	return fn_00524986(g_0096eca8.fn_00528ed7(a, b));
+}
