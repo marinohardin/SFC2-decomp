@@ -112,6 +112,7 @@ class fn_0055dbc8_Owner
 {
 public:
 	void fn_0055dbc8( int param_1 );
+	fn_0055dc6c_Holder* fn_0055dbdb();
 
 protected:
 	char f00[0x70];
@@ -128,4 +129,10 @@ void fn_0055dbc8_Owner::fn_0055dbc8( int param_1 )
 const std::string* fn_0055dbb1_Owner::fn_0055dbd7() const
 {
 	return &f60;
+}
+
+// FUNCTION: STARFLEETOP 0x0055dbdb
+fn_0055dc6c_Holder* fn_0055dbc8_Owner::fn_0055dbdb()
+{
+	return &f70;
 }
