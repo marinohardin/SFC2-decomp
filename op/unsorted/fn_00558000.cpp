@@ -1,5 +1,6 @@
 #include <new>
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/tShip.h"
 
 // HYPOTHESIS: the owning class is unknown; a plain record with a vtable-sized first field
 class fn_0055809f_Record
@@ -71,10 +72,15 @@ void fn_005580fe_Container::fn_005580fe()
 }
 
 // HYPOTHESIS: owning class unknown; a tree container, field_08 is the sentinel node
-struct fn_005584ee_Value
+// HYPOTHESIS: the node's value is a (tID, tShip) pair, read through fn_00558621_Pair
+struct fn_00558621_Pair
 {
-	void fn_00558621();
+	nDatabase::tID first;
+	tShip second;
+	~fn_00558621_Pair();
 };
+
+typedef fn_00558621_Pair fn_005584ee_Value;
 
 struct fn_005584ee_Node
 {
@@ -101,8 +107,8 @@ void fn_005584ee_Tree::fn_005584ee(fn_005584ee_Node* node)
 		do {
 			fn_005584ee(next->right);
 			next = next->left;
-			node->value.fn_00558621();
-			delete node;
+			node->value.~fn_00558621_Pair();
+			::operator delete(node);
 			node = next;
 		} while (next != field_08);
 	}
@@ -146,4 +152,9 @@ void fn_00558569_Iterator::fn_00558569()
 void fn_005585a1(void* where, int32u value)
 {
 	new (where) nDatabase::tID(value);
+}
+
+// FUNCTION: STARFLEETOP 0x00558621
+fn_00558621_Pair::~fn_00558621_Pair()
+{
 }

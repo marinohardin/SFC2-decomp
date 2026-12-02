@@ -10395,7 +10395,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00558569	function	fn_00558569		?fn_00558569@fn_00558569_Iterator@@QAEXXZ	claim		none
 0x005585a1	function	fn_005585a1		?fn_005585a1@@YAXPAXK@Z	claim		none
 0x005585ce	function	nDatabase::tID::tID	nDatabase::tID				rtti
-0x00558621	function	fn_00558621					none
+0x00558621	function	fn_00558621		??1fn_00558621_Pair@@QAE@XZ	claim		none
 0x00558656	function	fn_00558656					none
 0x005586d9	function	fn_005586d9					none
 0x005586ed	function	nDatabase::tID::tID	nDatabase::tID				rtti
