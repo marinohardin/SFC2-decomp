@@ -11,6 +11,7 @@ namespace nStoredProcedureArguments
 		{
 		public:
 			void vfunction2( nDataStore::tOutput& output ) const;
+			std::string fn_0055f939() const;
 
 		protected:
 			int32u m10;	// HYPOTHESIS: unsigned 32-bit value written by the 0x00535919 write
@@ -27,6 +28,12 @@ void tVerifyClientRequest::tVerifyClientRequestResponse::vfunction2( nDataStore:
 {
 	tDateAndTime::StreamOut( output );
 	output << m10 << m14;
+}
+
+// FUNCTION: STARFLEETOP 0x0055f939
+std::string tVerifyClientRequest::tVerifyClientRequestResponse::fn_0055f939() const
+{
+	return m14;
 }
 
 }
