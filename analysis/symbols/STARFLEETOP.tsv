@@ -8519,7 +8519,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00525c67	function	fn_00525c67					none
 0x005260dd	function	fn_005260dd		?fn_005260dd@@YAXXZ	claim		none
 0x00526101	function	fn_00526101		?fn_00526101@@YAXXZ	claim		none
-0x00526128	function	fn_00526128					none
+0x00526128	function	fn_00526128		?fn_00526128@fn_00526128_Type@@QAEPAV1@XZ	claim		none
 0x00526138	function	fn_00526138					none
 0x00526214	function	fn_00526214					none
 0x0052628e	function	fn_0052628e					none
