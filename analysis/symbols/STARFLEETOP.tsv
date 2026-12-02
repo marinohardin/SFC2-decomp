@@ -8572,12 +8572,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00528698	function	fn_00528698					none
 0x0052887d	function	fn_0052887d					none
 0x0052888e	function	fn_0052888e					none
-0x005288a4	function	fn_005288a4					none
+0x005288a4	function	fn_005288a4		?fn_005288a4@@YIPAXPAX@Z	claim		none
 0x005288cb	function	fn_005288cb					none
 0x0052893f	function	fn_0052893f					none
 0x0052899c	function	fn_0052899c					none
 0x005289c4	function	tRealitiveFlightPath::~tRealitiveFlightPath	tRealitiveFlightPath				rtti
-0x005289e7	function	fn_005289e7					none
+0x005289e7	function	fn_005289e7		?fn_005289e7@@YIXPAX@Z	add		none
 0x005289fc	function	tRealitiveFlightPath::~tRealitiveFlightPath	tRealitiveFlightPath				rtti
 0x00528a11	function	fn_00528a11					none
 0x00528a23	function	fn_00528a23					none
