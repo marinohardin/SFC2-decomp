@@ -17,6 +17,7 @@ bool fn_005109d2_Value::fn_005109d2(const fn_005109d2_Value* other) const
 }
 
 #include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/tApplication.h"
 
 // HYPOTHESIS: the 0xc-byte list object whose destructor is 0x005d6a72 (original class unknown).
 class fn_005d6a72_list {
@@ -54,4 +55,20 @@ void fn_00510a85_object::fn_00510a85(int param)
 {
     if (!fn_00510e00() && m20 != 0)
         fn_00510c00(param);
+}
+
+// HYPOTHESIS: class of 0x00510af7; only the members this function touches are known.
+class fn_00510af7_object {
+public:
+    void fn_00510d8f();
+    void fn_00510af7();
+    int pad00[8];
+    int m20;
+};
+
+// FUNCTION: STARFLEETOP 0x00510af7
+void fn_00510af7_object::fn_00510af7()
+{
+    fn_00510d8f();
+    m20 = g_p008cc580->vfunction5("Sound", "voice", 0);
 }
