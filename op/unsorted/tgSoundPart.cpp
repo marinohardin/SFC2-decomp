@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tgSoundPart.cpp
-// Functions: 0x0043570d to 0x00435821, 21 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Tiger/tgSound.h"
+
+// HYPOTHESIS: slot 117 returns the word at 0x124 (next to the interrupt flag); the slot is a guess from the address order.
+// FUNCTION: STARFLEETOP 0x0043570d
+long tgSoundPart::vfunction117()
+{
+    return field_0x124;
+}

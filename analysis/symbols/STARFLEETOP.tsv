@@ -1865,7 +1865,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004356c9	function	tSoundPart::~tSoundPart	tSoundPart				rtti
 0x004356d4	function	tSoundPart::scalar_deleting_destructor	tSoundPart				rtti
 0x004356f0	function	fn_004356f0	tSoundTimerResponse				vtable
-0x0043570d	function	fn_0043570d	tgSoundPart				vtable
+0x0043570d	function	fn_0043570d	tgSoundPart	?vfunction117@tgSoundPart@@UAEJXZ	claim		vtable
 0x00435714	function	fn_00435714	tgSoundPart				vtable
 0x0043571b	function	fn_0043571b	tgSoundPart				vtable
 0x00435723	function	fn_00435723	tgSoundPart				vtable
