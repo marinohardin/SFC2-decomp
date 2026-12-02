@@ -7949,7 +7949,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00510aa6	function	fn_00510aa6					none
 0x00510af7	function	fn_00510af7		?fn_00510af7@fn_00510af7_object@@QAEXXZ	claim		none
 0x00510b1b	function	fn_00510b1b		?fn_00510b1b@fn_00510b1b_object@@QAEXXZ	claim		none
-0x00510b46	function	fn_00510b46					none
+0x00510b46	function	fn_00510b46		?fn_00510b46@fn_00510b1b_object@@QAEXXZ	claim		none
 0x00510b55	function	fn_00510b55					none
 0x00510c00	function	fn_00510c00					none
 0x00510d8f	function	fn_00510d8f					none

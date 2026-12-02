@@ -73,13 +73,24 @@ void fn_00510af7_object::fn_00510af7()
     m20 = g_p008cc580->vfunction5("Sound", "voice", 0);
 }
 
+// HYPOTHESIS: a sub-object at +0xc of the 0x00510b1b class, one dword wide.
+class fn_00511007_object {
+public:
+    void fn_00511007(int param);
+    int m00;
+    int m04;
+};
+
 // HYPOTHESIS: class of 0x00510b1b; only the members this function touches are known.
 class fn_00510b1b_object {
 public:
     void fn_004adc89();
     void fn_00510b46();
     void fn_00510b1b();
-    int pad00[8];
+    int pad00[3];
+    fn_00511007_object m0c;
+    int m14;
+    int pad18[2];
     int m20;
 };
 
@@ -89,4 +100,10 @@ void fn_00510b1b_object::fn_00510b1b()
     g_p008cc580->vfunction6("Sound", "voice", m20);
     fn_004adc89();
     fn_00510b46();
+}
+
+// FUNCTION: STARFLEETOP 0x00510b46
+void fn_00510b1b_object::fn_00510b46()
+{
+    m0c.fn_00511007(m14);
 }
