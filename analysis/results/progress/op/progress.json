@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-12-02T10:19:41Z",
+ "generated_at": "2026-12-02T20:10:04Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "f56343c93ff45cff146df031452fa257bb6c25c679cd200d94243bb1ce3b3595"
+   "sha256": "5487a2f3e4f896f9076745572f60753c11973963ed809112504400562135a2cf"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "99bdcb5ad84c73bdbad33fc359cd927a6106c78bf9b6b254c522ba15bca8bece"
+   "sha256": "67fb89f43195b8a15b3a7ebd0521d65d0558f516859d735b6c135b3181b9c23b"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 5699,
-     "pct_functions": 24.702,
-     "function_bytes": 618771,
+     "functions": 5711,
+     "pct_functions": 24.754,
+     "function_bytes": 618903,
      "funclet_bytes": 15234,
-     "bytes": 634005,
-     "pct_bytes": 18.2508,
-     "pct_text": 16.8981
+     "bytes": 634137,
+     "pct_bytes": 18.2546,
+     "pct_text": 16.9016
     },
     "functional": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 16893,
-     "pct_functions": 73.2218,
-     "function_bytes": 2516494,
+     "functions": 16881,
+     "pct_functions": 73.1698,
+     "function_bytes": 2516362,
      "funclet_bytes": 143139,
-     "bytes": 2659633,
-     "pct_bytes": 76.5617,
-     "pct_text": 70.887
+     "bytes": 2659501,
+     "pct_bytes": 76.5579,
+     "pct_text": 70.8834
     }
    },
    "named": {
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 5696,
-     "pct_functions": 25.6993,
-     "function_bytes": 618687,
+     "functions": 5708,
+     "pct_functions": 25.7535,
+     "function_bytes": 618819,
      "funclet_bytes": 15234,
-     "bytes": 633921,
-     "pct_bytes": 19.0321
+     "bytes": 634053,
+     "pct_bytes": 19.0361
     },
     "functional": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 15989,
-     "pct_functions": 72.1395,
-     "function_bytes": 2381722,
+     "functions": 15977,
+     "pct_functions": 72.0854,
+     "function_bytes": 2381590,
      "funclet_bytes": 134954,
-     "bytes": 2516676,
-     "pct_bytes": 75.5577
+     "bytes": 2516544,
+     "pct_bytes": 75.5537
     }
    },
    "named": {
@@ -11489,8 +11489,24 @@
    "name": "tClassAllocator<tMetaMapHex>::vfunction3"
   },
   {
+   "address": "0053ad87",
+   "name": "FUN_0053ad87"
+  },
+  {
+   "address": "0053ad91",
+   "name": "FUN_0053ad91"
+  },
+  {
    "address": "0053e70e",
    "name": "tPlayingTeamInfo::vfunction3"
+  },
+  {
+   "address": "0053eb0a",
+   "name": "FUN_0053eb0a"
+  },
+  {
+   "address": "0053eb14",
+   "name": "FUN_0053eb14"
   },
   {
    "address": "0053f22f",
@@ -11639,6 +11655,14 @@
   {
    "address": "00541499",
    "name": "FUN_00541499"
+  },
+  {
+   "address": "005415f8",
+   "name": "FUN_005415f8"
+  },
+  {
+   "address": "00541602",
+   "name": "FUN_00541602"
   },
   {
    "address": "005430ad",
@@ -12073,6 +12097,14 @@
    "name": "tClassAllocator<tAuctionItem>::vfunction3"
   },
   {
+   "address": "00545717",
+   "name": "FUN_00545717"
+  },
+  {
+   "address": "00545721",
+   "name": "FUN_00545721"
+  },
+  {
    "address": "00546027",
    "name": "FUN_00546027"
   },
@@ -12205,6 +12237,14 @@
    "name": "FUN_005468e1"
   },
   {
+   "address": "00547b37",
+   "name": "FUN_00547b37"
+  },
+  {
+   "address": "00547b41",
+   "name": "FUN_00547b41"
+  },
+  {
    "address": "00547b57",
    "name": "tBattles::tBattles"
   },
@@ -12291,6 +12331,14 @@
   {
    "address": "0054841d",
    "name": "tClassAllocator<tBattles>::vfunction3"
+  },
+  {
+   "address": "0054849d",
+   "name": "FUN_0054849d"
+  },
+  {
+   "address": "005484a7",
+   "name": "FUN_005484a7"
   },
   {
    "address": "00549d84",

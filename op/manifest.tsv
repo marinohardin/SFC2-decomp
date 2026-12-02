@@ -2977,7 +2977,11 @@ address	size	symbol	source	modes	decorated
 0x0053ac7e	60	tClassAllocator()	unsorted/tMetaMapHex.cpp	vc6 guest	??0?$tClassAllocator@VtMetaMapHex@@@@QAE@XZ
 0x0053acba	77	mAllocate()	unsorted/tMetaMapHex.cpp	vc6 guest	?mAllocate@?$tClassAllocator@VtMetaMapHex@@@@UAEPAVtAllocatedClass@@XZ
 0x0053ad07	12	mAssignAllocID(iAllocatorID)	unsorted/tMetaMapHex.cpp	vc6 guest	?mAssignAllocID@?$tClassAllocator@VtMetaMapHex@@@@MAEXJ@Z
+0x0053ad87	10	g_00c384a0 (dynamic initializer)	unsorted/fn_0053A000.cpp	vc6	
+0x0053ad91	12	g_00c384a0 (atexit registration)	unsorted/fn_0053A000.cpp	vc6	
 0x0053e70e	461	tPlayingTeamInfo::StreamIn(nDataStore::tInput&)	Meta/MetaDatabase/Objects/MissionObjects/PlayingTeamInfo.cpp	vc6 guest	?StreamIn@tPlayingTeamInfo@@UAEXAAVtInput@nDataStore@@@Z
+0x0053eb0a	10	g_00c384a4 (dynamic initializer)	unsorted/fn_0053EB0A.cpp	vc6	
+0x0053eb14	12	g_00c384a4 (atexit registration)	unsorted/fn_0053EB0A.cpp	vc6	
 0x0053f22f	45	tPreparedMissions::GetCharacterID() const	unsorted/fn_0053F000.cpp	vc6 guest	?GetCharacterID@tPreparedMissions@@QBE?AVtID@nDatabase@@XZ
 0x0053f25c	4	fn_0053f25c_owner::fn_0053f25c()	unsorted/fn_0053F000.cpp	vc6 guest	?fn_0053f25c@fn_0053f25c_owner@@QAEPAV?$vector@Vfn_0053f491_elem@@V?$allocator@Vfn_0053f491_elem@@@std@@@std@@XZ
 0x0053f260	4	fn_0053f25c_owner::fn_0053f260()	unsorted/fn_0053F000.cpp	vc6 guest	?fn_0053f260@fn_0053f25c_owner@@QAEDXZ
@@ -3015,6 +3019,8 @@ address	size	symbol	source	modes	decorated
 0x0053ff43	148	operator>>(tInput&,std::vector< fn_0053f491_elem >&)	unsorted/fn_0053F000.cpp	vc6 guest	??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@Vfn_0053f491_elem@@V?$allocator@Vfn_0053f491_elem@@@std@@@std@@@Z
 0x0053ffd7	182	operator>>(tInput&,std::vector< fn_0054340c_owner >&)	unsorted/fn_0053F000.cpp	vc6 guest	??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@Vfn_0054340c_owner@@V?$allocator@Vfn_0054340c_owner@@@std@@@std@@@Z
 0x00541499	308	tTeamSlot::fn_00541499(tServCharacter*)	Meta/MetaDatabase/Objects/MissionObjects/TeamSlot.cpp	vc6 guest	?fn_00541499@tTeamSlot@@QAEXPAVtServCharacter@@@Z
+0x005415f8	10	g_00c384a8 (dynamic initializer)	unsorted/fn_005415F8.cpp	vc6	
+0x00541602	12	g_00c384a8 (atexit registration)	unsorted/fn_005415F8.cpp	vc6	
 0x005430ad	12	fn_005430ad_owner::fn_005430ad()	unsorted/fn_00543000.cpp	vc6 guest	?fn_005430ad@fn_005430ad_owner@@QAE_NXZ
 0x005430b9	26	fn_005430ad_owner::fn_005430b9(bool)	unsorted/fn_00543000.cpp	vc6 guest	?fn_005430b9@fn_005430ad_owner@@QAEX_N@Z
 0x005430d3	32	fn_005430ad_owner::fn_005430d3(int)	unsorted/fn_00543000.cpp	vc6 guest	?fn_005430d3@fn_005430ad_owner@@QAEXH@Z
@@ -3128,6 +3134,8 @@ address	size	symbol	source	modes	decorated
 0x0054560f	60	tClassAllocator()	unsorted/tAuctionItem.cpp	vc6 guest	??0?$tClassAllocator@VtAuctionItem@@@@QAE@XZ
 0x0054564b	76	mAllocate()	unsorted/tAuctionItem.cpp	vc6 guest	?mAllocate@?$tClassAllocator@VtAuctionItem@@@@UAEPAVtAllocatedClass@@XZ
 0x00545697	12	mAssignAllocID(iAllocatorID)	unsorted/tAuctionItem.cpp	vc6 guest	?mAssignAllocID@?$tClassAllocator@VtAuctionItem@@@@MAEXJ@Z
+0x00545717	10	g_00c384d8 (dynamic initializer)	unsorted/fn_00545000.cpp	vc6	
+0x00545721	12	g_00c384d8 (atexit registration)	unsorted/fn_00545000.cpp	vc6	
 0x00546027	22	c_00546027::fn_00546027(int,int)	unsorted/fn_00546000.cpp	vc6 guest	?fn_00546027@c_00546027@@QAENHH@Z
 0x0054603d	50	c_00546027::fn_0054603d(double)	unsorted/fn_00546000.cpp	vc6 guest	?fn_0054603d@c_00546027@@QAEHN@Z
 0x0054606f	501	c_00546027::fn_0054606f(double,double,c_0045139e)	unsorted/fn_00546000.cpp	vc6 guest	?fn_0054606f@c_00546027@@QAEHNNVc_0045139e@@@Z
@@ -3161,6 +3169,8 @@ address	size	symbol	source	modes	decorated
 0x0054685f	12	mAssignAllocID(iAllocatorID)	unsorted/fn_00546000.cpp	vc6 guest	?mAssignAllocID@?$tClassAllocator@VtShip@@@@MAEXJ@Z
 0x005468d7	10	g_00c384dc (dynamic initializer)	unsorted/fn_00546000.cpp	vc6	
 0x005468e1	12	g_00c384dc (atexit registration)	unsorted/fn_00546000.cpp	vc6	
+0x00547b37	10	g_00c384e4 (dynamic initializer)	unsorted/fn_00547B37.cpp	vc6	
+0x00547b41	12	g_00c384e4 (atexit registration)	unsorted/fn_00547B37.cpp	vc6	
 0x00547b57	110	tBattles::tBattles()	unsorted/tBattles.cpp	vc6	??0tBattles@@QAE@XZ
 0x00547bc5	28	tBattles::scalar_deleting_destructor(unsigned char)	unsorted/tBattles.cpp	vc6 guest	?scalar_deleting_destructor@tBattles@@QAEPAV1@E@Z
 0x00547be1	126	tBattles::tBattles(const tBattles&)	unsorted/tBattles.cpp	vc6	??0tBattles@@QAE@ABV0@@Z
@@ -3184,6 +3194,8 @@ address	size	symbol	source	modes	decorated
 0x00548395	60	tClassAllocator()	unsorted/tBattles.cpp	vc6 guest	??0?$tClassAllocator@VtBattles@@@@QAE@XZ
 0x005483d1	76	mAllocate()	unsorted/tBattles.cpp	vc6 guest	?mAllocate@?$tClassAllocator@VtBattles@@@@UAEPAVtAllocatedClass@@XZ
 0x0054841d	12	mAssignAllocID(iAllocatorID)	unsorted/tBattles.cpp	vc6 guest	?mAssignAllocID@?$tClassAllocator@VtBattles@@@@MAEXJ@Z
+0x0054849d	10	g_00c384fc (dynamic initializer)	unsorted/fn_00548000.cpp	vc6	
+0x005484a7	12	g_00c384fc (atexit registration)	unsorted/fn_00548000.cpp	vc6	
 0x00549d84	6	tCampaignInfo::SQLTableName() const	unsorted/tCampaignInfo.cpp	vc6 guest	?SQLTableName@tCampaignInfo@@UBEPBDXZ
 0x00549d8a	6	tCampaignInfo::SQLFieldNames() const	unsorted/tCampaignInfo.cpp	vc6 guest	?SQLFieldNames@tCampaignInfo@@UBEPBDXZ
 0x0054acb4	18	tAllMetaMapHexesRequest::tResponse::StreamOut(nDataStore::tOutput&) const	unsorted/nStoredProcedureArguments__tAllMetaMapHexesRequest__tResponse.cpp	vc6 guest	?StreamOut@tResponse@tAllMetaMapHexesRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z
