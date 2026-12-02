@@ -8466,7 +8466,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005247ee	function	tCommandHelmFireProbe::tCommandHelmFireProbe	tCommandHelmFireProbe				rtti
 0x0052480f	function	fn_0052480f	tCommandHelmFireProbe				vtable
 0x0052486f	function	fn_0052486f		??0fn_0052486f_Owner@@QAE@XZ	claim		none
-0x00524875	function	fn_00524875					none
+0x00524875	function	fn_00524875		?fn_00524875@fn_0052486f_Owner@@QAE_NXZ	claim		none
 0x00524883	function	fn_00524883					none
 0x005248bf	function	fn_005248bf		?fn_005248bf@@YGXMM@Z	add		none
 0x005248f5	function	fn_005248f5					none
