@@ -5323,8 +5323,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bf526	function	fn_004bf526	tTallyGroup				vtable
 0x004bf531	function	fn_004bf531	tMarineGroup				vtable
 0x004bf53c	function	fn_004bf53c					none
-0x004bf5c8	function	fn_004bf5c8					none
-0x004bf5ef	function	tActionBase::tActionBase	tActionBase				rtti
+0x004bf5c8	function	fn_004bf5c8		??0tEventAction@@QAE@J@Z	claim		none
+0x004bf5ef	function	tActionBase::tActionBase	tActionBase	??0tActionBase@@QAE@XZ	add		rtti
 0x004bf61d	function	tActionBase::scalar_deleting_destructor	tActionBase				rtti
 0x004bf639	function	fn_004bf639	tEventAction				vtable
 0x004bf654	function	tActionBase::~tActionBase	tActionBase				rtti
