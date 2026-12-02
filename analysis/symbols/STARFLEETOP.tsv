@@ -5085,7 +5085,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004b6463	function	tGLPixFmt::tGLPixFmt	tGLPixFmt				rtti
 0x004b64b4	function	fn_004b64b4					none
 0x004b65af	function	fn_004b65af					none
-0x004b65f9	function	tTexBmp::scalar_deleting_destructor	tTexBmp				rtti
+0x004b65f9	function	tTexBmp::scalar_deleting_destructor	tTexBmp	??_GtTexBmp@@UAEPAXI@Z	claim		rtti
 0x004b661b	function	tTexBmpZip::scalar_deleting_destructor	tTexBmpZip				rtti
 0x004b6637	function	tTexBmp::~tTexBmp	tTexBmp				rtti
 0x004b6642	function	fn_004b6642					none
