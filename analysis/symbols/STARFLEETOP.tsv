@@ -8576,7 +8576,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005288cb	function	fn_005288cb					none
 0x0052893f	function	fn_0052893f					none
 0x0052899c	function	fn_0052899c		?fn_0052899c@@YIPAXPAXHJJ@Z	claim		none
-0x005289c4	function	tRealitiveFlightPath::~tRealitiveFlightPath	tRealitiveFlightPath				rtti
+0x005289c4	function	tRealitiveFlightPath::~tRealitiveFlightPath	tRealitiveFlightPath	?fn_005289c4@@YIXPAX@Z	claim		rtti
 0x005289e7	function	fn_005289e7		?fn_005289e7@@YIXPAX@Z	add		none
 0x005289fc	function	tRealitiveFlightPath::~tRealitiveFlightPath	tRealitiveFlightPath				rtti
 0x00528a11	function	fn_00528a11					none

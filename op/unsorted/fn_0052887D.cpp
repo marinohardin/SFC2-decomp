@@ -34,3 +34,24 @@ void* __fastcall fn_0052899c(void* p, int, long a, long b)
         values[i] = 0;
     return p;
 }
+
+// HYPOTHESIS: only what the delete below needs: a vtable at +0 (0x007b03a4) and an inline,
+// non-virtual destructor; the slot's name and signature are unknown.
+class tRealitiveFlightPath
+{
+public:
+    ~tRealitiveFlightPath() {}
+    virtual void vfunction1();
+};
+
+// HYPOTHESIS: this is the destructor of the unnamed class constructed by 0x005288a4, deleting its
+// five paths. The symbol table calls it ~tRealitiveFlightPath, but it treats +0 to +0x10 as
+// pointers and stores that class's vtable into each pointee, so `this` is not a
+// tRealitiveFlightPath; with no class to name it is written as a __fastcall function.
+// FUNCTION: STARFLEETOP 0x005289c4
+void __fastcall fn_005289c4(void* p)
+{
+    tRealitiveFlightPath** paths = (tRealitiveFlightPath**)p;
+    for (int i = 0; i < 5; i++)
+        delete paths[i];
+}
