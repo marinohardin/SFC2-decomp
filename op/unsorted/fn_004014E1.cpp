@@ -29,3 +29,15 @@ int __fastcall fn_0040164c( fn_0040163a_Object *object )
 	int height = r->bottom - r->top;
 	return height >= 0 ? height : 0;
 }
+
+// HYPOTHESIS: the global's type is not known; only a 32-bit value that is set once is shown.
+extern int g_008930ec;
+
+// FUNCTION: STARFLEETOP 0x0040165f
+void fn_0040165f( int value )
+{
+	if( g_008930ec == 0 )
+	{
+		g_008930ec = value;
+	}
+}

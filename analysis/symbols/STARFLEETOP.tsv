@@ -16,7 +16,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040156f	function	fn_0040156f		?fn_0040156f@@YAXPAVtView3D@@PBD@Z	callers		none
 0x0040163a	function	fn_0040163a		?fn_0040163a@@YIHPAVfn_0040163a_Object@@@Z	claim		none
 0x0040164c	function	fn_0040164c		?fn_0040164c@@YIHPAVfn_0040163a_Object@@@Z	claim		none
-0x0040165f	function	fn_0040165f					none
+0x0040165f	function	fn_0040165f		?fn_0040165f@@YAXH@Z	claim		none
 0x00401672	function	fn_00401672					none
 0x0040169a	function	fn_0040169a					none
 0x004016a5	function	fn_004016a5					none
