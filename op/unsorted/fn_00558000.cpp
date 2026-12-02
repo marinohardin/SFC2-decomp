@@ -66,3 +66,41 @@ void fn_005580fe_Container::fn_005580fe()
 	delete field_08;
 	field_08 = 0;
 }
+
+// HYPOTHESIS: owning class unknown; a tree container, field_08 is the sentinel node
+struct fn_005584ee_Value
+{
+	void fn_00558621();
+};
+
+struct fn_005584ee_Node
+{
+	fn_005584ee_Node* left;
+	fn_005584ee_Node* up;
+	fn_005584ee_Node* right;
+	fn_005584ee_Value value;
+};
+
+class fn_005584ee_Tree
+{
+public:
+	int field_00;
+	int field_04;
+	fn_005584ee_Node* field_08;
+	void fn_005584ee(fn_005584ee_Node* node);
+};
+
+// FUNCTION: STARFLEETOP 0x005584ee
+void fn_005584ee_Tree::fn_005584ee(fn_005584ee_Node* node)
+{
+	fn_005584ee_Node* next = node;
+	if (node != field_08) {
+		do {
+			fn_005584ee(next->right);
+			next = next->left;
+			node->value.fn_00558621();
+			delete node;
+			node = next;
+		} while (next != field_08);
+	}
+}
