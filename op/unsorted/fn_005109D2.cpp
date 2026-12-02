@@ -93,7 +93,7 @@ public:
 // HYPOTHESIS: class of 0x00510b1b; only the members this function touches are known.
 class fn_00510b1b_object {
 public:
-    void fn_004adc89();
+    void fn_004adc89(); // HYPOTHESIS: the call passes this in ecx; which class owns 0x004adc89 is unknown
     void fn_00510b46();
     void fn_00510b1b();
     int pad00[3];
