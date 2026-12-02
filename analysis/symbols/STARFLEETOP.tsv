@@ -10386,7 +10386,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00557e2a	function	fn_00557e2a					none
 0x0055809f	function	fn_0055809f		?fn_0055809f@fn_0055809f_Record@@QAEAAV1@PBV1@@Z	claim		none
 0x005580f9	thunk	fn_005580f9					none
-0x005580fe	function	fn_005580fe					none
+0x005580fe	function	fn_005580fe		?fn_005580fe@fn_005580fe_Container@@QAEXXZ	claim		none
 0x00558136	function	fn_00558136					none
 0x005581aa	function	fn_005581aa					none
 0x0055820c	function	fn_0055820c					none

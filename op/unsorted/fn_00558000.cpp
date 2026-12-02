@@ -27,3 +27,42 @@ fn_0055809f_Record& fn_0055809f_Record::fn_0055809f(const fn_0055809f_Record* ot
 	field_20 = other->field_20;
 	return *this;
 }
+
+// HYPOTHESIS: owning class unknown; a container holding two heap blocks
+struct fn_005580fe_Node
+{
+	fn_005580fe_Node* next;
+};
+
+struct fn_005580fe_Iterator
+{
+	fn_005580fe_Node* ptr;
+};
+
+class fn_005580fe_Container
+{
+public:
+	int field_00;
+	fn_005580fe_Node* field_04;
+	int* field_08;
+	int field_0c;
+	int field_10;
+	void fn_005580fe();
+	void fn_00558136(fn_005580fe_Iterator* result, fn_005580fe_Iterator first, fn_005580fe_Iterator last);
+};
+
+// FUNCTION: STARFLEETOP 0x005580fe
+void fn_005580fe_Container::fn_005580fe()
+{
+	fn_005580fe_Iterator result;
+	fn_005580fe_Iterator first;
+	first.ptr = field_04->next;
+	fn_005580fe_Iterator last;
+	last.ptr = field_04;
+	fn_00558136(&result, first, last);
+	delete field_04;
+	field_04 = 0;
+	field_10 = 0;
+	delete field_08;
+	field_08 = 0;
+}
