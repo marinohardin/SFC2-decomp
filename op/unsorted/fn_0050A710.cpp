@@ -19,10 +19,3 @@ int fn_0050a710(void* param)
 	}
 	return thread != 0;
 }
-
-// HYPOTHESIS: this address is the shared exit of a function with a try/catch (restores the handler list, pops registers, ret 4), not a function of its own; the body is the simplest that compiles.
-// FUNCTION: STARFLEETOP 0x0050ab99
-int fn_0050ab99()
-{
-	return 0;
-}

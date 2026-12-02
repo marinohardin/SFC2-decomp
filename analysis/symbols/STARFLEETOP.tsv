@@ -7728,7 +7728,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050a710	function	fn_0050a710		?fn_0050a710@@YAHPAX@Z	claim		none
 0x0050a745	function	fn_0050a745		?fn_0050a745@@YGKPAX@Z	add		none
 0x0050ab5c	thunk	fn_0050ab5c					none
-0x0050ab99	function	fn_0050ab99		?fn_0050ab99@@YAHXZ	claim		none
+0x0050ab99	function	fn_0050ab99					none
 0x0050abac	function	fn_0050abac					none
 0x0050ac31	function	fn_0050ac31					none
 0x0050acb6	function	fn_0050acb6					none
