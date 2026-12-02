@@ -10893,8 +10893,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00564a00	function	nAsyncDatabaseProcedure::tSetPreparedMissionsID::~tSetPreparedMissionsID	nAsyncDatabaseProcedure::tSetPreparedMissionsID	??1tSetPreparedMissionsID@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00564a0b	function	fn_00564a0b					none
 0x00564c5c	function	fn_00564c5c					none
-0x00564cc1	function	nAsyncDatabaseProcedure::tUpdateCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tUpdateCharacters				rtti
-0x00564cdd	function	nAsyncDatabaseProcedure::tUpdateCharacters::~tUpdateCharacters	nAsyncDatabaseProcedure::tUpdateCharacters				rtti
+0x00564cc1	function	nAsyncDatabaseProcedure::tUpdateCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tUpdateCharacters	??_GtUpdateCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00564cdd	function	nAsyncDatabaseProcedure::tUpdateCharacters::~tUpdateCharacters	nAsyncDatabaseProcedure::tUpdateCharacters	??1tUpdateCharacters@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00564ce8	function	fn_00564ce8					none
 0x00564e97	function	fn_00564e97					none
 0x00564efc	function	nAsyncDatabaseProcedure::tGetAllMetaMapHexes::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetAllMetaMapHexes				rtti
