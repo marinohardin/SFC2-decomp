@@ -51,6 +51,7 @@ public:
     void fn_00510c00(int param);
     void fn_00510a85(int param);
     bool fn_00510e82();
+    bool fn_00510ebb();
     int pad00[1];
     fn_005d6a72_list* m04;
     int pad08[6];
@@ -157,6 +158,16 @@ bool fn_00510a85_object::fn_00510e82()
     // HYPOTHESIS: m04 is a circular list head; nodes share the 0xc-byte list shape (next, prev, value).
     for (fn_005d6a72_list* p = (fn_005d6a72_list*)m04->m00; p != m04; p = (fn_005d6a72_list*)p->m00) {
         if (fn_00510e08(p->m08) || fn_00510e29(p->m08))
+            return true;
+    }
+    return false;
+}
+
+// FUNCTION: STARFLEETOP 0x00510ebb
+bool fn_00510a85_object::fn_00510ebb()
+{
+    for (fn_005d6a72_list* p = (fn_005d6a72_list*)m04->m00; p != m04; p = (fn_005d6a72_list*)p->m00) {
+        if (fn_00510e4a(p->m08))
             return true;
     }
     return false;
