@@ -1,4 +1,10 @@
 #include "Tiger/tbasicfile.h"
+#include "unsorted/tObject_0092deb4.h"
+
+// HYPOTHESIS: slot 38 of the object at 0x0092deb4 takes one argument here; tObject_0092deb4.h
+// declares it with none. The cast calls through a vcall thunk, so fn_0045860b stays partial until
+// the header declares the argument and the call is written directly.
+typedef void (tObject_0092deb4::*tSlot38)(long a);
 
 // HYPOTHESIS: a constructor (it returns `this`) of a class the exe gives no name; the types of
 // its members are guesses, and the second one is not touched here. fn_004584ad compares the
@@ -8,7 +14,7 @@ class fn_0045849e_Object
 public:
     fn_0045849e_Object();
     void fn_004584ad();
-    void fn_0045860b();
+    int fn_0045860b();
 
     long m00;
     long m04;
@@ -33,4 +39,20 @@ void fn_0045849e_Object::fn_004584ad()
     if (m00 == 2)
         fn_0045860b();
     m00 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0045860b
+int fn_0045849e_Object::fn_0045860b()
+{
+    if (m00 == 2) {
+        (gObject_0092deb4->*(tSlot38)&tObject_0092deb4::vfunction38)(m04);
+        if (m08) {
+            m08->mClose();
+            m08->mDispose();
+            m08 = 0;
+        }
+        m00 = 0;
+        return 1;
+    }
+    return 0;
 }
