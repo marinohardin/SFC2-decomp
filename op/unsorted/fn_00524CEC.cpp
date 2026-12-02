@@ -1,6 +1,30 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00524CEC.cpp
 // Functions: 0x00524cec to 0x00524fc5, 10 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: node of a circular doubly linked list, next at +0, value at +8
+struct fn_00524f48_Node {
+	fn_00524f48_Node* m_next;
+	fn_00524f48_Node* m_prev;
+	int m_value;
+};
+
+// HYPOTHESIS: list owner with a sentinel node at +4
+struct fn_00524f48_List {
+	int m_00;
+	fn_00524f48_Node* m_head;
+	short fn_00524f48(int value);
+};
+
+// FUNCTION: STARFLEETOP 0x00524f48
+short fn_00524f48_List::fn_00524f48(int value)
+{
+	short index = 0;
+	for (fn_00524f48_Node* node = m_head->m_next; node != m_head; node = node->m_next) {
+		if (node->m_value == value)
+			return index;
+		index++;
+	}
+	return -1;
+}

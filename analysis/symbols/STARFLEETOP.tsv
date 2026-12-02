@@ -8480,7 +8480,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00524daa	function	fn_00524daa					none
 0x00524dfa	function	fn_00524dfa					none
 0x00524ead	function	fn_00524ead					none
-0x00524f48	function	fn_00524f48					none
+0x00524f48	function	fn_00524f48		?fn_00524f48@fn_00524f48_List@@QAEFH@Z	claim		none
 0x00524f6a	function	fn_00524f6a					none
 0x00524f92	function	fn_00524f92					none
 0x00524fa9	function	fn_00524fa9					none
