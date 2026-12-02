@@ -147,7 +147,8 @@ def drop_reverted(dest, claimed, log_text, module, src=None):
     gone = [k for k in sorted(lane['functions']) if k not in base['functions'] and k not in claimed]
     if not gone:
         return []
-    drop = [k for k in gone if k in reverted_scores(log_text, module)]
+    reverted = reverted_scores(log_text, module)
+    drop = [k for k in gone if k in reverted]
     lines = []
     for k in drop:
         old = lane['functions'].pop(k)

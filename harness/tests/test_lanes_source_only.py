@@ -214,9 +214,11 @@ mode = os.environ['WT_MODE']
 if mode == 'table':
     bad = '?fn_00401200@@YAXXZ\\tadd' in open('analysis/symbols/STARFLEETOP.tsv').read()
 else:
-    bad = n > 1 if mode == 'red' else n == 2
+    bad = n > 1 if mode in ('red', 'slow') else n == 2
 if bad:
     print('The whole-tree checks failed.')
+    if mode == 'slow':
+        print('verify timed out (the 600 s time budget of the whole-tree checks)')
 sys.exit(1 if bad else 0)
 '''
 
@@ -258,11 +260,20 @@ def test_a_tree_red_without_the_session_stops_the_lane_and_does_not_count_the_tr
     assert 'the tree was red before the session' in r.stderr
     assert 'stub the whole-tree checks (no commit in this run' in r.stderr
     assert 'stopping the lane' in r.stderr
+    assert 'may only be slow' not in r.stderr
     assert _git(repo, 'rev-list', '--count', 'HEAD').strip() == '2'
     assert [x['outcome'] for x in _attempts(state)] == ['error']
     assert not [p for p in (state / 'lists').rglob('*.tsv')
                 if p.name in ('revisit_functions.tsv', 'difficult_functions.tsv')]
     assert not (state / 'claims' / '0x00401000').exists()
+
+
+def test_a_reset_tree_check_that_ran_out_of_time_says_the_tree_may_only_be_slow(tmp_path):
+    repo, state, env = _lane_repo(tmp_path, with_table=True)
+    r = _run_loop(repo, env, **_stub_wholetree(repo, tmp_path, 'slow'))
+    assert r.returncode == 2, r.stdout + r.stderr
+    assert 'the tree may only be slow' in r.stderr
+    assert [x['outcome'] for x in _attempts(state)] == ['error']
 
 
 def test_a_whole_tree_failure_of_the_session_alone_counts_and_the_lane_goes_on(tmp_path):

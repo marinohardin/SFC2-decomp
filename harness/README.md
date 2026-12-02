@@ -521,6 +521,9 @@ and difficult lists, and the loop stops (exit 2), listing the commits this run m
 branch's last five) as the likeliest causes. Revert or fix the cause, then restart. A check
 that ran out of the time budget on the reset tree stops the lane the same way, and the message
 says so: the tree may only be slow (a cold build cache), so run the start's `--all` once by hand.
+Detection is lazy: only a round that fails the whole-tree checks triggers the second run, so a
+round refused earlier for another reason (a regression, a stand-in, a failed sync) on a red tree
+still counts; the next whole-tree failure stops the lane.
 
 The checks are not compared with a baseline: a tree that already fails would refuse every
 session. So `loop.sh` runs them once at start, after its own `--all` (that run is reused, not
