@@ -232,3 +232,21 @@ void fn_00510f8a_object::fn_00510f8a()
     delete node;
     m08--;
 }
+
+// HYPOTHESIS: the object held at +8 of the 0x00510ff6 class; only the callee is known.
+class fn_00511048_object;
+void __stdcall fn_00511048(fn_00511048_object* object, int param_1, int param_2);
+
+// HYPOTHESIS: class of 0x00510ff6; only the members this function touches are known.
+class fn_00510ff6_object {
+public:
+    void fn_00510ff6(int param_1);
+    int pad00[2];
+    fn_00511048_object* m08;
+};
+
+// FUNCTION: STARFLEETOP 0x00510ff6
+void fn_00510ff6_object::fn_00510ff6(int param_1)
+{
+    fn_00511048(m08, 1, param_1);
+}
