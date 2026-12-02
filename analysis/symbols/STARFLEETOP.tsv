@@ -5183,8 +5183,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bc9b0	function	fn_004bc9b0	tPhysicalEntity				vtable
 0x004bc9bd	function	fn_004bc9bd					none
 0x004bc9d1	function	tStandardTacticalSubState::tStandardTacticalSubState	tStandardTacticalSubState				rtti
-0x004bca05	function	tStandardTacticalSubState::scalar_deleting_destructor	tStandardTacticalSubState				rtti
-0x004bca21	function	tStandardTacticalSubState::~tStandardTacticalSubState	tStandardTacticalSubState				rtti
+0x004bca05	function	tStandardTacticalSubState::scalar_deleting_destructor	tStandardTacticalSubState	??_GtStandardTacticalSubState@@UAEPAXI@Z	claim		rtti
+0x004bca21	function	tStandardTacticalSubState::~tStandardTacticalSubState	tStandardTacticalSubState	??1tStandardTacticalSubState@@UAE@XZ	claim		rtti
 0x004bca59	function	fn_004bca59					none
 0x004bcaa7	function	fn_004bcaa7					none
 0x004bcb55	function	tDropListData::tDropListData	tDropListData				rtti
