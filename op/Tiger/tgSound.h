@@ -843,7 +843,8 @@ public:
     // interrupt.
     virtual iTruth mAreWeInInterruptMode();
     virtual long vfunction117();
-    virtual void vfunction118(); virtual void vfunction119(); virtual void vfunction120();
+    virtual unsigned char vfunction118();
+    virtual void vfunction119(); virtual void vfunction120();
     virtual void vfunction121(); virtual void vfunction122();
     virtual void vfunction123(long field);
     // HYPOTHESIS: slot 124 returns the global volume factor; twStandardSoundChannel::mSetVolume

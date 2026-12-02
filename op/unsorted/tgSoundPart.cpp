@@ -6,3 +6,9 @@ long tgSoundPart::vfunction117()
 {
     return field_0x124;
 }
+
+// FUNCTION: STARFLEETOP 0x00435714
+unsigned char tgSoundPart::vfunction118()
+{
+    return field_0x128;
+}
