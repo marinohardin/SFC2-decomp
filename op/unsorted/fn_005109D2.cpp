@@ -52,6 +52,7 @@ public:
     void fn_00510a85(int param);
     bool fn_00510e82();
     bool fn_00510ebb();
+    bool fn_00510ee6();
     int pad00[1];
     fn_005d6a72_list* m04;
     int pad08[6];
@@ -168,6 +169,16 @@ bool fn_00510a85_object::fn_00510ebb()
 {
     for (fn_005d6a72_list* p = (fn_005d6a72_list*)m04->m00; p != m04; p = (fn_005d6a72_list*)p->m00) {
         if (fn_00510e4a(p->m08))
+            return true;
+    }
+    return false;
+}
+
+// FUNCTION: STARFLEETOP 0x00510ee6
+bool fn_00510a85_object::fn_00510ee6()
+{
+    for (fn_005d6a72_list* p = (fn_005d6a72_list*)m04->m00; p != m04; p = (fn_005d6a72_list*)p->m00) {
+        if (fn_00510e75(p->m08))
             return true;
     }
     return false;
