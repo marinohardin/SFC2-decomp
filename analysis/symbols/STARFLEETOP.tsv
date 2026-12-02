@@ -11806,8 +11806,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005896a0	function	fn_005896a0					none
 0x005897d4	function	fn_005897d4					none
 0x005898ff	function	tMemberCallback<nAsyncShipProcedures::tUpdateStores,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncShipProcedures::tUpdateStores,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncShipProcedures::tUpdateStores,nDataStore::tBuffer_const*>				rtti
-0x00589a27	function	nAsyncShipProcedures::tUpdateStores::scalar_deleting_destructor	nAsyncShipProcedures::tUpdateStores				rtti
-0x00589a43	function	nAsyncShipProcedures::tUpdateStores::~tUpdateStores	nAsyncShipProcedures::tUpdateStores				rtti
+0x00589a27	function	nAsyncShipProcedures::tUpdateStores::scalar_deleting_destructor	nAsyncShipProcedures::tUpdateStores	??_GtUpdateStores@nAsyncShipProcedures@@UAEPAXI@Z	claim		rtti
+0x00589a43	function	nAsyncShipProcedures::tUpdateStores::~tUpdateStores	nAsyncShipProcedures::tUpdateStores	??1tUpdateStores@nAsyncShipProcedures@@UAE@XZ	claim		rtti
 0x00589a94	function	fn_00589a94					none
 0x00589b8b	function	fn_00589b8b					none
 0x00589d9c	function	fn_00589d9c					none
