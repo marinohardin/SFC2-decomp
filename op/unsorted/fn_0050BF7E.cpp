@@ -1,4 +1,4 @@
-extern float g_00c7c150;
+extern double g_00c7c150;
 
 void fn_0050bfaa( void );
 
@@ -24,4 +24,18 @@ void __fastcall fn_0050bf7e( fn_0050bf7e_Self *self, int unused, float v )
 	{
 		fn_0050bfaa();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0050bfae
+bool __fastcall fn_0050bfae( fn_0050bf7e_Self *self )
+{
+	double g = g_00c7c150;
+	double d = g - self->m04;
+	if (d > self->m08)
+	{
+		self->m00 = 0;
+		return true;
+	}
+	self->m00 = 1;
+	return false;
 }
