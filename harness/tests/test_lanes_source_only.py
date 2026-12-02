@@ -224,7 +224,8 @@ sys.exit(1 if bad else 0)
 def _stub_wholetree(repo, tmp_path, mode):
     (repo / 'harness' / 'lib' / 'wholetree.py').write_text(WHOLETREE_STUB)
     _git(repo, 'add', '-A')
-    _git(repo, 'commit', '-q', '-m', 'stub the whole-tree checks')
+    _git(repo, '-c', 'user.name=T', '-c', 'user.email=t@example.invalid', 'commit', '-q',
+         '-m', 'stub the whole-tree checks')
     return dict(WT_MODE=mode, WT_COUNT=str(tmp_path / 'wt-count'), HARNESS_WHOLETREE='1')
 
 
@@ -326,9 +327,11 @@ def test_the_loop_drops_a_reverted_lane_entry_at_start(tmp_path):
     repo, state, env = _lane_repo(tmp_path)
     (repo / 'op' / 'b.cpp').write_text('// FUNCTION: STARFLEETOP 0x00402000\nvoid g() {}\n')
     _git(repo, 'add', '-A')
-    _git(repo, 'commit', '-q', '-m', 'feat(op): match g (0x00402000)', '-m',
+    _git(repo, '-c', 'user.name=T', '-c', 'user.email=t@example.invalid', 'commit', '-q', '-m',
+         'feat(op): match g (0x00402000)', '-m',
          'Harness-Score: STARFLEETOP 0x00402000 exact')
-    _git(repo, 'revert', '--no-edit', 'HEAD')
+    _git(repo, '-c', 'user.name=T', '-c', 'user.email=t@example.invalid', 'revert', '--no-edit',
+         'HEAD')
     state.mkdir(exist_ok=True)
     (state / 'matched_set.json').write_text(json.dumps(
         {'version': 1, 'functions': {'0x00402000': _entry(), '0x00405000': _entry()}}))
