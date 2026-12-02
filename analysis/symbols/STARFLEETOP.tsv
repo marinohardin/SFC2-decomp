@@ -10869,7 +10869,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00563808	function	fn_00563808					none
 0x0056399d	function	tMemberCallback<nAsyncDatabaseProcedure::tKillCharacters,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncDatabaseProcedure::tKillCharacters,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncDatabaseProcedure::tKillCharacters,nDataStore::tBuffer_const*>				rtti
 0x00563a18	function	nAsyncDatabaseProcedure::tKillCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tKillCharacters				fid
-0x00563a34	function	nAsyncDatabaseProcedure::tKillCharacters::~tKillCharacters	nAsyncDatabaseProcedure::tKillCharacters				rtti
+0x00563a34	function	nAsyncDatabaseProcedure::tKillCharacters::~tKillCharacters	nAsyncDatabaseProcedure::tKillCharacters	??1tKillCharacters@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00563a6f	function	fn_00563a6f					none
 0x00563d53	function	fn_00563d53					none
 0x00563db8	function	nAsyncDatabaseProcedure::tKillOldCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tKillOldCharacters				rtti
