@@ -10,7 +10,7 @@
 class tSSMan
 {
 public:
-	tSSMan();
+	tSSMan() {}
 	virtual ~tSSMan();
 	virtual void vfunction2();
 	virtual void vfunction3();
