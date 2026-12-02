@@ -10630,7 +10630,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055d806	function	fn_0055d806					none
 0x0055d817	function	fn_0055d817					none
 0x0055d86e	function	fn_0055d86e					none
-0x0055dac5	function	fn_0055dac5	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse				vtable
+0x0055dac5	function	fn_0055dac5	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse	?vfunction2@tRequestChatServerInfoResponse@tRequestChatServerInfo@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0055dafb	function	fn_0055dafb	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse				vtable
 0x0055db31	function	fn_0055db31					none
 0x0055db40	function	fn_0055db40					none
@@ -10648,7 +10648,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055dd78	function	fn_0055dd78					none
 0x0055dfe3	function	fn_0055dfe3					none
 0x0055e064	function	fn_0055e064					none
-0x0055e09c	function	fn_0055e09c					none
+0x0055e09c	function	fn_0055e09c		?fn_0055e09c@@YAAAVtOutput@nDataStore@@AAV12@PBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	add		none
 0x0055e108	function	fn_0055e108					none
 0x0055e1a0	function	fn_0055e1a0					none
 0x0055e1cd	function	fn_0055e1cd					none
