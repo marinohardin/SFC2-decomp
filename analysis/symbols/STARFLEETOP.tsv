@@ -10897,8 +10897,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00564cdd	function	nAsyncDatabaseProcedure::tUpdateCharacters::~tUpdateCharacters	nAsyncDatabaseProcedure::tUpdateCharacters	??1tUpdateCharacters@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00564ce8	function	fn_00564ce8					none
 0x00564e97	function	fn_00564e97					none
-0x00564efc	function	nAsyncDatabaseProcedure::tGetAllMetaMapHexes::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetAllMetaMapHexes				rtti
-0x00564f18	function	nAsyncDatabaseProcedure::tGetAllMetaMapHexes::~tGetAllMetaMapHexes	nAsyncDatabaseProcedure::tGetAllMetaMapHexes				rtti
+0x00564efc	function	nAsyncDatabaseProcedure::tGetAllMetaMapHexes::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetAllMetaMapHexes	??_GtGetAllMetaMapHexes@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00564f18	function	nAsyncDatabaseProcedure::tGetAllMetaMapHexes::~tGetAllMetaMapHexes	nAsyncDatabaseProcedure::tGetAllMetaMapHexes	??1tGetAllMetaMapHexes@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00564f23	function	fn_00564f23					none
 0x00565053	function	nStoredProcedureArguments::tAllMetaMapHexesRequest::tResponse::tResponse	nStoredProcedureArguments::tAllMetaMapHexesRequest::tResponse	??0tResponse@tAllMetaMapHexesRequest@nStoredProcedureArguments@@QAE@XZ	claim		claim
 0x0056507c	function	nStoredProcedureArguments::tAllMetaMapHexesRequest::tResponse::~tResponse	nStoredProcedureArguments::tAllMetaMapHexesRequest::tResponse	??1tResponse@tAllMetaMapHexesRequest@nStoredProcedureArguments@@UAE@XZ	callers		fid
