@@ -73,21 +73,6 @@ double tgSoundPart::vfunction125()
     return field_0x58;
 }
 
-// FUNCTION: STARFLEETOP 0x0043579c
-// HYPOTHESIS: the original's slot 77 is tgSoundPart's own; declaring it there moves a stack slot in
-// tgSoundPart::mSetNumberOfSoundChannelCommands, so it is defined on the base and reads the derived member.
-long tSoundPart::vfunction77()
-{
-    return ((tgSoundPart*)this)->field_0x50;
-}
-
-// FUNCTION: STARFLEETOP 0x004357a0
-// HYPOTHESIS: slot 78 returns the word at 0x54; defined on the base like slot 77.
-t3DListenerProfile* tSoundPart::mGet3DListener()
-{
-    return (t3DListenerProfile*)((tgSoundPart*)this)->field_0x54;
-}
-
 // FUNCTION: STARFLEETOP 0x004357ab
 // HYPOTHESIS: slot 127 samples the time callback at 0xb0 into 0xb8, or 0 without one.
 void tgSoundPart::vfunction127()
@@ -103,12 +88,4 @@ void tgSoundPart::vfunction127()
 long tgSoundPart::vfunction128()
 {
     return (long)field_0xb0;
-}
-
-// FUNCTION: STARFLEETOP 0x0043580d
-// HYPOTHESIS: slot 25 returns the byte at 0x12a; defined on the base like slot 77, as declaring
-// the override in tgSoundPart moves a stack slot in tgSoundPart::mSetNumberOfSoundChannelCommands.
-unsigned char tSoundPart::vfunction25()
-{
-    return ((tgSoundPart*)this)->field_0x12a;
 }
