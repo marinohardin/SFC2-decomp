@@ -80,3 +80,10 @@ long tSoundPart::vfunction77()
 {
     return ((tgSoundPart*)this)->field_0x50;
 }
+
+// FUNCTION: STARFLEETOP 0x004357a0
+// HYPOTHESIS: slot 78 returns the word at 0x54; defined on the base like slot 77.
+t3DListenerProfile* tSoundPart::mGet3DListener()
+{
+    return (t3DListenerProfile*)((tgSoundPart*)this)->field_0x54;
+}
