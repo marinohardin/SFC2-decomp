@@ -10635,7 +10635,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055db31	function	fn_0055db31		?fn_0055db31@fn_0055db31_Owner@@QAEXH@Z	claim		none
 0x0055db40	function	fn_0055db40					none
 0x0055dbb1	function	fn_0055dbb1		?fn_0055dbb1@fn_0055dbb1_Owner@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
-0x0055dbc8	function	fn_0055dbc8					none
+0x0055dbc8	function	fn_0055dbc8		?fn_0055dbc8@fn_0055dbc8_Owner@@QAEXH@Z	claim		none
 0x0055dbd7	function	fn_0055dbd7					none
 0x0055dbdb	function	fn_0055dbdb					none
 0x0055dbdf	function	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfo	nStoredProcedureArguments::tRequestChatServerInfo				rtti

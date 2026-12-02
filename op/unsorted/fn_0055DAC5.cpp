@@ -98,3 +98,26 @@ void fn_0055dbb1_Owner::fn_0055dbb1( const std::string& param_1 )
 {
 	f60.assign( param_1, 0, std::string::npos );
 }
+
+// HYPOTHESIS: a class whose member forwards to the member at 0x0055dc6c.
+class fn_0055dc6c_Holder
+{
+public:
+	void fn_0055dc6c( int param_1 );
+};
+
+class fn_0055dbc8_Owner
+{
+public:
+	void fn_0055dbc8( int param_1 );
+
+protected:
+	char f00[0x70];
+	fn_0055dc6c_Holder f70;
+};
+
+// FUNCTION: STARFLEETOP 0x0055dbc8
+void fn_0055dbc8_Owner::fn_0055dbc8( int param_1 )
+{
+	f70.fn_0055dc6c( param_1 );
+}
