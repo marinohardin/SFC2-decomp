@@ -8469,7 +8469,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00524875	function	fn_00524875		?fn_00524875@fn_0052486f_Owner@@QAE_NXZ	claim		none
 0x00524883	function	fn_00524883		?fn_00524883@fn_0052486f_Owner@@QAEXXZ	claim		none
 0x005248bf	function	fn_005248bf		?fn_005248bf@@YGXMM@Z	add		none
-0x005248f5	function	fn_005248f5					none
+0x005248f5	function	fn_005248f5		?fn_005248f5@fn_005248f5_Range@@QAE_NF@Z	claim		none
 0x00524933	function	fn_00524933					none
 0x00524986	function	fn_00524986					none
 0x005249c5	function	fn_005249c5					none
