@@ -5179,7 +5179,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bc959	function	tSSMan::scalar_deleting_destructor	tSSMan				rtti
 0x004bc976	function	fn_004bc976	tTacticalSubStateMan				vtable
 0x004bc9a7	function	fn_004bc9a7	tGameState				vtable
-0x004bc9aa	function	fn_004bc9aa	tStandardTacticalSubState				vtable
+0x004bc9aa	function	fn_004bc9aa	tStandardTacticalSubState	?vfunction4@tStandardTacticalSubState@@UAEPADXZ	claim		vtable
 0x004bc9b0	function	fn_004bc9b0	tPhysicalEntity				vtable
 0x004bc9bd	function	fn_004bc9bd					none
 0x004bc9d1	function	tStandardTacticalSubState::tStandardTacticalSubState	tStandardTacticalSubState				rtti
