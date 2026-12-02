@@ -44,3 +44,19 @@ int fn_00527a2c_Holder::fn_00527a2c(int param_1)
     this->fn_005279d0(param_1, m10);
     return param_1;
 }
+
+// HYPOTHESIS: the class is unknown; the symbol table says tSphere, which is declared only in
+// unsorted/tSphere.cpp; only the pointer at +0x28 is used.
+class fn_00527afe_Holder
+{
+public:
+    char pad[0x28];
+    void* m28;
+    void* fn_00527afe();
+};
+
+// FUNCTION: STARFLEETOP 0x00527afe
+void* fn_00527afe_Holder::fn_00527afe()
+{
+    return m28;
+}
