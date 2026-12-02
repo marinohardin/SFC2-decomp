@@ -5296,7 +5296,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004beee7	function	fn_004beee7					none
 0x004bef1a	function	fn_004bef1a					none
 0x004bef4d	function	fn_004bef4d					none
-0x004befa2	function	tRadioGroup::tRadioGroup	tRadioGroup	??0tRadioGroup@@QAE@XZ	callers		rtti
+0x004befa2	function	tRadioGroup::tRadioGroup	tRadioGroup	??0tRadioGroup@@QAE@XZ	claim		rtti
 0x004bf016	function	fn_004bf016	tRadioGroup				vtable
 0x004bf01d	function	fn_004bf01d	tRadioGroup				vtable
 0x004bf02c	function	tRadioGroup::scalar_deleting_destructor	tRadioGroup				rtti
