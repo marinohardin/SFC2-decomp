@@ -1875,7 +1875,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043577d	function	fn_0043577d	tgSoundPart	?vfunction123@tgSoundPart@@UAEXJ@Z	claim		vtable
 0x00435784	function	fn_00435784	tgSoundPart				vtable
 0x00435794	function	fn_00435794	tgSoundPart				vtable
-0x00435798	function	fn_00435798	tgSoundPart				vtable
+0x00435798	function	fn_00435798	tgSoundPart	?vfunction125@tgSoundPart@@UAENXZ	claim		vtable
 0x0043579c	function	fn_0043579c	tgSoundPart				vtable
 0x004357a0	function	fn_004357a0	tgSoundPart				vtable
 0x004357a4	function	fn_004357a4	tgSoundPart				vtable

@@ -66,3 +66,9 @@ void tgSoundPart::vfunction123(long field)
 {
     field_0xc8--;
 }
+
+// FUNCTION: STARFLEETOP 0x00435798
+double tgSoundPart::vfunction125()
+{
+    return field_0x58;
+}
