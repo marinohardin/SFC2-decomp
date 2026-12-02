@@ -7806,7 +7806,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050cc11	function	fn_0050cc11					none
 0x0050ccaa	function	fn_0050ccaa					none
 0x0050cddb	function	fn_0050cddb					none
-0x0050cec5	function	fn_0050cec5					none
+0x0050cec5	function	fn_0050cec5		?fn_0050cec5@fn_0050cec5_Owner@@QAEXPBD@Z	claim		none
 0x0050cef5	function	fn_0050cef5					none
 0x0050d0fa	function	fn_0050d0fa					none
 0x0050d40c	function	fn_0050d40c					none
