@@ -14,6 +14,7 @@ Reads, all from the repository:
 
 Writes into analysis/results/progress/op/ (or --out):
   badge-exact.svg       game code rebuilt byte-exact, % of game code bytes
+  badge-functions.svg   game functions rebuilt byte-exact, % of game functions
   badge-partial.svg     game code claimed and scored but not yet exact, % of game code bytes
   badge-named.svg       game functions named from a real symbol, % of game functions
   treemap.svg           one rectangle per unit, area = its game code bytes (EH funclets counted
@@ -51,15 +52,17 @@ BADGE_VALUE = '#347abe'
 # --- inputs ------------------------------------------------------------------------------------
 
 def badge_values(progress):
-    """(exact, partial, named) percentages for the game-only scope.
+    """(exact, partial, named, functions) percentages for the game-only scope.
 
-    Partial is claimed and scored but not exact; a progress.json older than schema 3 has none."""
+    Partial is claimed and scored but not exact; a progress.json older than schema 3 has none.
+    Functions is the share of game functions that are exact (the others are shares of bytes)."""
     g = progress['scopes']['game']
     st = g['status']
     exact = st['exact']['pct_bytes']
     partial = st.get('partial', {}).get('pct_bytes', 0.0)
     named = g['named_real_symbol']['pct_functions']
-    return exact, partial, named
+    functions = st['exact'].get('pct_functions', 0.0)
+    return exact, partial, named, functions
 
 
 def _addresses(entries):
@@ -293,12 +296,13 @@ def main(argv=None):
     ap.add_argument('--matched-set', default=str(ROOT / 'analysis' / 'results' / 'matched_set.json'))
     ap.add_argument('--funclets', default=str(PROGRESS / 'eh_funclet_parents.tsv'))
     ap.add_argument('--not-started', action='store_true',
-                    help='write only the three badges, each reading "not started", for a module '
+                    help='write only the four badges, each reading "not started", for a module '
                          'whose decompilation has not begun (--out analysis/results/progress/eaw)')
     a = ap.parse_args(argv)
     if a.not_started:
         os.makedirs(a.out, exist_ok=True)
-        for name, label in (('exact', 'Exact'), ('partial', 'Partial'), ('named', 'Named')):
+        for name, label in (('exact', 'Exact'), ('functions', 'Functions'),
+                            ('partial', 'Partial'), ('named', 'Named')):
             write(os.path.join(a.out, f'badge-{name}.svg'),
                   badge_svg(label, 'not started'))
         print(f'not started -> {a.out}')
@@ -309,15 +313,16 @@ def main(argv=None):
     if os.path.exists(a.matched_set):
         with open(a.matched_set) as f:
             matched = json.load(f)
-    exact, partial, named = badge_values(progress)
+    exact, partial, named, functions = badge_values(progress)
     os.makedirs(a.out, exist_ok=True)
-    for name, label, v in (('exact', 'Exact', exact), ('partial', 'Partial', partial),
-                           ('named', 'Named', named)):
+    for name, label, v in (('exact', 'Exact', exact), ('functions', 'Functions', functions),
+                           ('partial', 'Partial', partial), ('named', 'Named', named)):
         write(os.path.join(a.out, f'badge-{name}.svg'), badge_svg(label, f'{v:.2f}%'))
     units = read_units(a.functions, a.units, progress, matched, read_funclet_parents(a.funclets))
     write(os.path.join(a.out, 'treemap.svg'), treemap_svg(units))
     done = sum(1 for u in units if u[4])
     print(f'exact {exact:.2f}%  partial {partial:.2f}%  named {named:.2f}%  '
+          f'functions {functions:.2f}%  '
           f'units {len(units)} ({done} complete) -> {a.out}')
     for w in warnings(progress, matched, sum(u[2] for u in units)):
         print('warning: ' + w, file=sys.stderr)
