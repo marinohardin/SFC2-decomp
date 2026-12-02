@@ -41,3 +41,20 @@ void fn_0040165f( int value )
 		g_008930ec = value;
 	}
 }
+
+// HYPOTHESIS: the thread procedure's signature is the one CreateThread requires.
+DWORD WINAPI fn_004016a5( LPVOID argument );
+
+// HYPOTHESIS: a flag set before the thread starts, and the thread's handle. The flag is volatile,
+// as one shared with a thread: its store stays ahead of the setup of the call's arguments.
+extern volatile int g_008930f0;
+extern HANDLE g_008930f4;
+
+// FUNCTION: STARFLEETOP 0x00401672
+void fn_00401672()
+{
+	DWORD threadId;
+
+	g_008930f0 = 1;
+	g_008930f4 = CreateThread( NULL, 0, fn_004016a5, NULL, 0, &threadId );
+}
