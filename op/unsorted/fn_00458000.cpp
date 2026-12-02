@@ -15,6 +15,7 @@ public:
     fn_0045849e_Object();
     void fn_004584ad();
     int fn_0045860b();
+    void fn_00458648(unsigned long* size, char* buffer);
 
     long m00;
     long m04;
@@ -55,4 +56,16 @@ int fn_0045849e_Object::fn_0045860b()
         return 1;
     }
     return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00458648
+void fn_0045849e_Object::fn_00458648(unsigned long* size, char* buffer)
+{
+    if (m08 && m00 == 2) {
+        m08->mRead(size, 4);
+        m08->mRead(buffer, *size);
+    } else {
+        *buffer = 0;
+        *size = 0;
+    }
 }

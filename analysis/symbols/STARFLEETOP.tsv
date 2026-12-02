@@ -3073,7 +3073,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004584d9	function	fn_004584d9					none
 0x00458562	function	fn_00458562					none
 0x0045860b	function	fn_0045860b		?fn_0045860b@fn_0045849e_Object@@QAEHXZ	claim		none
-0x00458648	function	fn_00458648					none
+0x00458648	function	fn_00458648		?fn_00458648@fn_0045849e_Object@@QAEXPAKPAD@Z	claim		none
 0x00458687	function	fn_00458687					none
 0x004586b6	function	fn_004586b6					none
 0x004586d4	function	fn_004586d4					none
