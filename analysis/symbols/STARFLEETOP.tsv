@@ -3251,7 +3251,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045f3d2	function	fn_0045f3d2					none
 0x0045f400	function	fn_0045f400					none
 0x0045f486	function	fn_0045f486					none
-0x0045f4c2	function	fn_0045f4c2	tVarButtonGroup				vtable
+0x0045f4c2	function	fn_0045f4c2	tVarButtonGroup	?fn_0045f4c2@tVisObject@@QAEXXZ	add		vtable
 0x0045f4e6	function	fn_0045f4e6		?mIsEmpty@tRect@@QBEEXZ	callers		none
 0x0045f500	function	fn_0045f500					none
 0x0045f571	function	fn_0045f571					none
@@ -5209,7 +5209,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bd281	function	fn_004bd281					none
 0x004bd2a4	function	fn_004bd2a4					none
 0x004bd2d7	function	fn_004bd2d7					none
-0x004bd2f0	function	fn_004bd2f0	tListBox_News_Session				vtable
+0x004bd2f0	function	fn_004bd2f0	tListBox_News_Session	?vfunction66@tListBox_News_Session@@UAEXXZ	claim		vtable
 0x004bd325	function	fn_004bd325	tListBox_News_Session				vtable
 0x004bd3f9	function	tListBox_News::tListBox_News	tListBox_News				rtti
 0x004bd431	function	fn_004bd431	tApp3dBase	?fn_004bd431@@YAXXZ	add		vtable
