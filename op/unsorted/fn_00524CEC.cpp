@@ -8,6 +8,7 @@ struct fn_00524f48_Node {
 	fn_00524f48_Node* m_next;
 	fn_00524f48_Node* m_prev;
 	int m_value;
+	unsigned char m_flags;
 };
 
 // HYPOTHESIS: list owner with a sentinel node at +4
@@ -15,6 +16,7 @@ struct fn_00524f48_List {
 	int m_00;
 	fn_00524f48_Node* m_head;
 	short fn_00524f48(int value);
+	short fn_00524f6a(int value);
 };
 
 // FUNCTION: STARFLEETOP 0x00524f48
@@ -25,6 +27,19 @@ short fn_00524f48_List::fn_00524f48(int value)
 		if (node->m_value == value)
 			return index;
 		index++;
+	}
+	return -1;
+}
+
+// FUNCTION: STARFLEETOP 0x00524f6a
+short fn_00524f48_List::fn_00524f6a(int value)
+{
+	short index = 0;
+	for (fn_00524f48_Node* node = m_head->m_next; node != m_head; node = node->m_next) {
+		if (node->m_value == value)
+			return index;
+		if ((node->m_flags & 2) > 0)
+			index++;
 	}
 	return -1;
 }
