@@ -1,4 +1,6 @@
-#include "Common/Thread/Optex.h"
+#include <vector>
+
+#include "Common/Thread/SingleAccessWrapper.h"
 
 // HYPOTHESIS: the class of the member at tMapCtlrS +0x574; its name is not recovered, only the
 // callee at 0x0054e4dc is known.
@@ -14,11 +16,16 @@ class tMapCtlrS
 {
 public:
 	void fn_005b9f12( unsigned long param_1 );
+	tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b9f5c();
 
 	char				m_00[0x18];
 	tOptex				m_18;
 	char				m_30[0x574 - 0x18 - sizeof( tOptex )];
 	fn_0054e4dc_Object	m_574;
+	char				m_575[0x5d4 - 0x574 - sizeof( fn_0054e4dc_Object )];
+	// HYPOTHESIS: the element type is not recovered; the Lock called on it (0x0042c709) is shared
+	// by several wrappers and is named for the vector of int.
+	tSingleAccessWrapper< std::vector< int > >	m_5d4;
 };
 
 // MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
@@ -38,4 +45,10 @@ void tMapCtlrS::fn_005b9f12( unsigned long param_1 )
 	m_574.fn_0054e4dc( param_1 );
 
 	guard.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005b9f5c
+tSingleAccessWrapper< std::vector< int > >::iPtr tMapCtlrS::fn_005b9f5c()
+{
+	return m_5d4.Lock();
 }

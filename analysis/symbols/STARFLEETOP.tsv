@@ -12949,7 +12949,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b9c7a	function	fn_005b9c7a					none
 0x005b9ec0	function	fn_005b9ec0					none
 0x005b9f12	function	fn_005b9f12		?fn_005b9f12@tMapCtlrS@@QAEXK@Z	claim		none
-0x005b9f5c	function	fn_005b9f5c					none
+0x005b9f5c	function	fn_005b9f5c		?fn_005b9f5c@tMapCtlrS@@QAE?AV?$tAccessPointer@V?$vector@HV?$allocator@H@std@@@std@@V?$tSingleAccessWrapper@V?$vector@HV?$allocator@H@std@@@std@@@@@@XZ	claim		none
 0x005b9f79	function	fn_005b9f79					none
 0x005ba479	thunk	fn_005ba479					none
 0x005ba47e	thunk	fn_005ba47e					none
