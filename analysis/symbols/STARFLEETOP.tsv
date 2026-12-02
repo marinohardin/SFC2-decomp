@@ -394,7 +394,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040c724	function	fn_0040c724	tMyApp	?vfunction23@tMyApp@@QAEXXZ	claim		none
 0x0040c74d	function	fn_0040c74d	tSSMan				vtable
 0x0040c78e	function	fn_0040c78e					none
-0x0040c79c	function	fn_0040c79c					none
+0x0040c79c	function	fn_0040c79c		?fn_0040c79c@@YGXPAX@Z	add		none
 0x0040c7e7	function	fn_0040c7e7	tTexBmpZip	?vfunction1@tTexBmpZip@@UAEPAVtBasicFile@@XZ	claim		none
 0x0040c832	function	fn_0040c832					none
 0x0040c841	function	fn_0040c841					none
