@@ -8,3 +8,9 @@ tTacticalSubStateMan::tTacticalSubStateMan()
 {
 	m_04 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x004bc91e
+void tTacticalSubStateMan::vfunction6(int param_1)
+{
+	vfunction4(vfunction5(param_1));
+}

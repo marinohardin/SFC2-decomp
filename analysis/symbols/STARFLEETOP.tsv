@@ -5173,7 +5173,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bc7d7	function	fn_004bc7d7					none
 0x004bc846	function	tNetMsg_kMoveTo::tNetMsg_kMoveTo_Constructor_or_Destructor	tNetMsg_kMoveTo				rtti
 0x004bc911	function	tTacticalSubStateMan::tTacticalSubStateMan	tTacticalSubStateMan	??0tTacticalSubStateMan@@QAE@XZ	claim		rtti
-0x004bc91e	function	fn_004bc91e	tTacticalSubStateMan				vtable
+0x004bc91e	function	fn_004bc91e	tTacticalSubStateMan	?vfunction6@tTacticalSubStateMan@@UAEXH@Z	claim		vtable
 0x004bc936	function	tTacticalSubStateMan::scalar_deleting_destructor	tTacticalSubStateMan				rtti
 0x004bc952	function	tSSMan::~tSSMan	tSSMan	??1tTacticalSubStateMan@@UAE@XZ	callers		rtti
 0x004bc959	function	tSSMan::scalar_deleting_destructor	tSSMan				rtti
