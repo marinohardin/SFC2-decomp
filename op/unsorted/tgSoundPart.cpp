@@ -97,3 +97,10 @@ void tgSoundPart::vfunction127()
     else
         field_0xb8 = 0.0;
 }
+
+// FUNCTION: STARFLEETOP 0x004357cf
+// HYPOTHESIS: slot 128 returns the time callback at 0xb0.
+long tgSoundPart::vfunction128()
+{
+    return (long)field_0xb0;
+}

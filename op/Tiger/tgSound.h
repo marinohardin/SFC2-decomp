@@ -856,7 +856,7 @@ public:
     virtual double vfunction125();
     virtual void vfunction126();
     virtual void vfunction127();
-    virtual void vfunction128();
+    virtual long vfunction128();
     virtual tSoundChannelCommand* mGetSoundChannelCommandPtrFromHandle(long handle);
     virtual long mFindAvailableSoundChannelCommandPtrAndReturnAHandle();
     virtual long mSetNumberOfSoundChannelCommands(long count);
