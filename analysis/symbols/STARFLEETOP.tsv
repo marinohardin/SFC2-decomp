@@ -2748,7 +2748,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044d8fe	function	fn_0044d8fe					none
 0x0044dd86	function	fn_0044dd86					none
 0x0044e236	function	tShuttleBaySystem::tShuttleBaySystem	tShuttleBaySystem				rtti
-0x0044e547	function	fn_0044e547	tOfficerSystem				vtable
+0x0044e547	function	fn_0044e547	tOfficerSystem	?vfunction100@tOfficerSystem@@UAEXJ@Z	claim		vtable
 0x0044e554	function	fn_0044e554	tShuttleBaySystem	?vfunction102@tShuttleBaySystem@@UAEPAV?$tValue@J@@XZ	claim		none
 0x0044e55b	function	fn_0044e55b	tShuttleBaySystem	?vfunction103@tShuttleBaySystem@@UAEPAV?$tValue@J@@XZ	claim		none
 0x0044e562	function	fn_0044e562	tShuttleBaySystem	?vfunction104@tShuttleBaySystem@@UAEHXZ	claim		none
