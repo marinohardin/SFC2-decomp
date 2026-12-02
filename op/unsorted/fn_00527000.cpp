@@ -75,3 +75,22 @@ short fn_00527b02_Holder::fn_00527b02()
 {
     return m30;
 }
+
+// HYPOTHESIS: the class is unknown; only three dwords at +0x10 are used.
+class fn_00527b07_Holder
+{
+public:
+    char pad[0x10];
+    long m10;
+    long m14;
+    long m18;
+    void fn_00527b07(long a, long b, long c);
+};
+
+// FUNCTION: STARFLEETOP 0x00527b07
+void fn_00527b07_Holder::fn_00527b07(long a, long b, long c)
+{
+    m10 = a;
+    m14 = b;
+    m18 = c;
+}
