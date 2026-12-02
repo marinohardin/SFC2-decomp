@@ -29,6 +29,7 @@ public:
 	// HYPOTHESIS: bool return; the vtable slots before this one are not recovered, so its
 	// position here is not the original's.
 	virtual bool vfunction4();
+	void fn_005f0306( int32u value );
 
 protected:
 	nSwitch::tAddress field_d4;
@@ -62,4 +63,12 @@ bool tMissionRelayC::vfunction4()
 	field_b8.Enter();
 	field_b8.Leave();
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x005f0306
+void tMissionRelayC::fn_005f0306( int32u value )
+{
+	field_b8.Enter();
+	field_168 = value;
+	field_b8.Leave();
 }

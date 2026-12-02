@@ -14750,7 +14750,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f01df	function	fn_005f01df					none
 0x005f023e	function	fn_005f023e					none
 0x005f02a8	function	fn_005f02a8					none
-0x005f0306	function	fn_005f0306					none
+0x005f0306	function	fn_005f0306		?fn_005f0306@tMissionRelayC@@QAEXK@Z	claim		none
 0x005f032d	function	fn_005f032d					none
 0x005f04b2	function	fn_005f04b2					none
 0x005f06f5	function	fn_005f06f5					none
