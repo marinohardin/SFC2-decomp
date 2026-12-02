@@ -1801,22 +1801,22 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043504e	function	tMemoryPart::scalar_deleting_destructor	tMemoryPart				rtti
 0x0043506a	function	fn_0043506a					none
 0x0043509f	function	fn_0043509f					none
-0x004350a9	function	twFileSystemPart::twFileSystemPart	twFileSystemPart				rtti
+0x004350a9	function	twFileSystemPart::twFileSystemPart	twFileSystemPart	??0twFileSystemPart@@QAE@XZ	claim		rtti
 0x004350bb	function	fn_004350bb	tApplication				vtable
-0x004350be	function	twFileSystemPart::scalar_deleting_destructor	twFileSystemPart				rtti
+0x004350be	function	twFileSystemPart::scalar_deleting_destructor	twFileSystemPart	??_GtwFileSystemPart@@UAEPAXI@Z	claim		rtti
 0x004350da	function	tgFileSystemPart::~tgFileSystemPart	tgFileSystemPart				rtti
 0x004350e5	function	fn_004350e5					none
 0x00435112	function	fn_00435112					none
 0x0043511c	function	fn_0043511c					none
 0x00435132	thunk	fn_00435132					none
 0x00435137	function	twCoopThreadPart::~twCoopThreadPart	twCoopThreadPart				rtti
-0x0043519c	function	tThreadPart::~tThreadPart	tThreadPart				rtti
-0x004351a7	function	tThreadPart::scalar_deleting_destructor	tThreadPart				rtti
-0x004351c3	function	fn_004351c3	tCoopThreadPart				vtable
+0x0043519c	function	tThreadPart::~tThreadPart	tThreadPart	??1tThreadPart@@UAE@XZ	claim		rtti
+0x004351a7	function	tThreadPart::scalar_deleting_destructor	tThreadPart	??_GtThreadPart@@UAEPAXI@Z	claim		rtti
+0x004351c3	function	fn_004351c3	tCoopThreadPart	?vfunction31@tCoopThreadPart@@UAEJXZ	claim		vtable
 0x004351ca	function	tCoopThreadPart::scalar_deleting_destructor	tCoopThreadPart				rtti
 0x004351e6	function	twCoopThreadPart::twCoopThreadPart	twCoopThreadPart				rtti
 0x004351f8	function	tCoopThreadPart::tCoopThreadPart	tCoopThreadPart				rtti
-0x00435265	function	fn_00435265	tCoopThread				vtable
+0x00435265	function	fn_00435265	tCoopThread	?fn_00435265@tCoopThread@@UAEXXZ	claim		vtable
 0x0043529b	function	twCoopThreadPart::scalar_deleting_destructor	twCoopThreadPart				rtti
 0x004352ed	function	fn_004352ed					none
 0x004352f7	function	fn_004352f7					none
@@ -1865,22 +1865,22 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004356c9	function	tSoundPart::~tSoundPart	tSoundPart				rtti
 0x004356d4	function	tSoundPart::scalar_deleting_destructor	tSoundPart				rtti
 0x004356f0	function	fn_004356f0	tSoundTimerResponse				vtable
-0x0043570d	function	fn_0043570d	tgSoundPart				vtable
-0x00435714	function	fn_00435714	tgSoundPart				vtable
+0x0043570d	function	fn_0043570d	tgSoundPart	?vfunction117@tgSoundPart@@UAEJXZ	claim		vtable
+0x00435714	function	fn_00435714	tgSoundPart	?vfunction118@tgSoundPart@@UAEEXZ	claim		vtable
 0x0043571b	function	fn_0043571b	tgSoundPart				vtable
-0x00435723	function	fn_00435723	tgSoundPart				vtable
-0x00435757	function	tgSoundPart::mEnableInterruptMode	tgSoundPart				sdk
-0x0043576e	function	fn_0043576e	tgSoundPart				vtable
-0x00435776	function	fn_00435776	tgSoundPart				vtable
-0x0043577d	function	fn_0043577d	tgSoundPart				vtable
+0x00435723	function	fn_00435723	tgSoundPart	?vfunction119@tgSoundPart@@UAEXXZ	claim		vtable
+0x00435757	function	tgSoundPart::mEnableInterruptMode	tgSoundPart	?vfunction120@tgSoundPart@@UAEXXZ	claim		sdk
+0x0043576e	function	fn_0043576e	tgSoundPart	?vfunction121@tgSoundPart@@UAEXXZ	claim		vtable
+0x00435776	function	fn_00435776	tgSoundPart	?vfunction122@tgSoundPart@@UAEXXZ	claim		vtable
+0x0043577d	function	fn_0043577d	tgSoundPart	?vfunction123@tgSoundPart@@UAEXJ@Z	claim		vtable
 0x00435784	function	fn_00435784	tgSoundPart				vtable
 0x00435794	function	fn_00435794	tgSoundPart				vtable
-0x00435798	function	fn_00435798	tgSoundPart				vtable
+0x00435798	function	fn_00435798	tgSoundPart	?vfunction125@tgSoundPart@@UAENXZ	claim		vtable
 0x0043579c	function	fn_0043579c	tgSoundPart				vtable
 0x004357a0	function	fn_004357a0	tgSoundPart				vtable
 0x004357a4	function	fn_004357a4	tgSoundPart				vtable
-0x004357ab	function	fn_004357ab	tgSoundPart				vtable
-0x004357cf	function	fn_004357cf	tgSoundPart				vtable
+0x004357ab	function	fn_004357ab	tgSoundPart	?vfunction127@tgSoundPart@@UAEXXZ	claim		vtable
+0x004357cf	function	fn_004357cf	tgSoundPart	?vfunction128@tgSoundPart@@UAEJXZ	claim		vtable
 0x004357d6	function	fn_004357d6	tgSoundPart				vtable
 0x004357e3	function	fn_004357e3	tgSoundPart				vtable
 0x0043580d	function	fn_0043580d	tgSoundPart				vtable

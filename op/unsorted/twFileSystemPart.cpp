@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/twFileSystemPart.cpp
-// Functions: 0x004350a9 to 0x004350be, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// unsorted/twFileSystemPart.cpp
+
+#include "Tiger/tpart.h"
+#include "Tiger/tFSSession.h"
+
+// FUNCTION: STARFLEETOP 0x004350a9
+twFileSystemPart::twFileSystemPart()
+    : tgFileSystemPart()
+{
+}
+
+// MATCH-ONLY: the original's destructor body is empty; the deleting destructor is exact with it.
+// FUNCTION: STARFLEETOP 0x004350be
+twFileSystemPart::~twFileSystemPart()
+{
+}

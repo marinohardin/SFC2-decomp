@@ -592,7 +592,9 @@ public:
     virtual unsigned char mStopAndResetAllChannels();
     // The SDK library's symbol for tgSoundPart's override gives the signature.
     virtual unsigned char mStopAndClearAllChannels();
-    virtual void vfunction24(); virtual void vfunction25();
+    virtual void vfunction24();
+    // HYPOTHESIS: slot 25 returns a truth, as tgSoundPart's function in this slot reads the byte at 0x12a.
+    virtual unsigned char vfunction25();
     // The exe's symbol for tgSoundPart's override gives the signature.
     virtual unsigned char mSetFrequency(long channel, long frequency, unsigned char immediate);
     // The exe's symbol for tgSoundPart's override gives the signature.
@@ -675,7 +677,8 @@ public:
     virtual double vfunction75();
     // HYPOTHESIS: slot 76 returns the global pan, which twStandardSoundChannel::mSetPan adds to the channel's.
     virtual long vfunction76();
-    virtual void vfunction77();
+    // HYPOTHESIS: slot 77 returns the word at 0x50.
+    virtual long vfunction77();
     virtual t3DListenerProfile* mGet3DListener();
     virtual tPoint3* mGet3DListener3DPosition(); virtual tPoint3* mGet3DListenerForwardDirection(); virtual tPoint3* mGet3DListenerUpDirection(); virtual tPoint3* mGet3DListenerVelocity();
     virtual double mGet3DListenerUnitScaleInMeters();
@@ -842,8 +845,12 @@ public:
     // HYPOTHESIS: slot 116 (vtable offset 0x1d0); true while the sound part is inside its
     // interrupt.
     virtual iTruth mAreWeInInterruptMode();
-    virtual void vfunction117(); virtual void vfunction118(); virtual void vfunction119(); virtual void vfunction120();
-    virtual void vfunction121(); virtual void vfunction122();
+    virtual long vfunction117();
+    virtual unsigned char vfunction118();
+    virtual void vfunction119();
+    virtual void vfunction120();
+    virtual void vfunction121();
+    virtual void vfunction122();
     virtual void vfunction123(long field);
     // HYPOTHESIS: slot 124 returns the global volume factor; twStandardSoundChannel::mSetVolume
     // multiplies the channel's volume by it.
@@ -851,7 +858,7 @@ public:
     virtual double vfunction125();
     virtual void vfunction126();
     virtual void vfunction127();
-    virtual void vfunction128();
+    virtual long vfunction128();
     virtual tSoundChannelCommand* mGetSoundChannelCommandPtrFromHandle(long handle);
     virtual long mFindAvailableSoundChannelCommandPtrAndReturnAHandle();
     virtual long mSetNumberOfSoundChannelCommands(long count);

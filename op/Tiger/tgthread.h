@@ -108,6 +108,8 @@ class	tCoopThreadPart : public tPart
 		virtual		tCoopThread*	mFindCoopThread		( tNativeThread* thread );
 		virtual		tCoopThread*	mGetBestNextThread	( tCoopThread* thread, double time );
 		virtual		void			mDoSleep			( double time, tNativeThread* thread );
+		// HYPOTHESIS: slot 31, past the last virtual recovered so far; it returns a 32-bit member.
+		virtual		long			vfunction31			( void );
 
 	protected:
 		// HYPOTHESIS: member names and the types of the scalars are not recovered yet.
