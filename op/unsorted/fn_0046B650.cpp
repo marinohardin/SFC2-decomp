@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 #include <vector>
 #include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/tVisObject.h"
 
 // HYPOTHESIS: the object held at +0x04; only its virtual destructor in slot 3 is used.
 class fn_0046b742_Item {
@@ -32,22 +33,38 @@ extern fn_0046b742_Owner* g_00c690d0;
 // are taken to be one class from their adjacency. The vector member at 0x1c is destroyed after
 // the destructor's call.
 // HYPOTHESIS: 0x0046b800 is also a member, from its adjacency and its store of the flag at 0x10.
+// HYPOTHESIS: 0x0046b650 is its constructor: it builds the vector that 0x0046b6ac destroys. The
+// four-short members are taken to be tRect from the order its default constructor stores them.
+// tState_Skirmish.h declares the same object as fn_0046b650_Object.
 class fn_0046b6ac_Object {
 public:
+	fn_0046b6ac_Object();
 	~fn_0046b6ac_Object();
 	void fn_0046b731();
 	void fn_0046b742();
 	void fn_0046b800( int value );
-	char m00[0x04];
+	int m00;
 	fn_0046b742_Item* m04;
 	char m08[0x04];
 	int m0c;
 	bool m10;
-	char m11[0x0b];
+	char m11[0x01];
+	tRect m12;
 	fn_005717f7_vector m1c;
-	char m2c[0x28];
+	char m2c[0x08];
+	tRect m34;
+	tRect m3c;
+	tRect m44;
+	char m4c[0x08];
 	int m54;
 };
+
+// FUNCTION: STARFLEETOP 0x0046b650
+fn_0046b6ac_Object::fn_0046b6ac_Object()
+{
+	m04 = 0;
+	m00 = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0046b6ac
 fn_0046b6ac_Object::~fn_0046b6ac_Object()
