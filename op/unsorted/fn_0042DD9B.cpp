@@ -1,6 +1,40 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0042DD9B.cpp
-// Functions: 0x0042dd9b to 0x0042de34, 4 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <windows.h>
+
+#include "Tiger/tvectormath.h"
+#include "dmp3d/common/stream_basicfile.h"
+
+// HYPOTHESIS: a chunk header of two 4-byte values, the tag and the data size. Its layout is
+// declared only in unsorted/t3DVisual_Model.cpp, so it is read here through a cast.
+struct tChunk_0042dd9b;
+
+// HYPOTHESIS: returns the stream it was given, as the original leaves it in eax. The caller's
+// declaration in unsorted/t3DVisual_Model.cpp still says void.
+// FUNCTION: STARFLEETOP 0x0042dd9b
+tStream_BasicFile *fn_0042dd9b(tStream_BasicFile *stream, tChunk_0042dd9b *chunk)
+{
+	unsigned long *value = (unsigned long *)chunk;
+	stream->mByteInput(value, 4);
+	stream->mByteInput(value + 1, 4);
+	return stream;
+}
+
+// FUNCTION: STARFLEETOP 0x0042ddc1
+tStream_BasicFile &operator>>(tStream_BasicFile &stream, tPoint3 &point)
+{
+	stream.mByteInput(&point.x, 4);
+	stream.mByteInput(&point.y, 4);
+	stream.mByteInput(&point.z, 4);
+	return stream;
+}
+
+// HYPOTHESIS: the four bytes are a Windows RGBQUAD, stored in the stream as red, green, blue,
+// reserved.
+// FUNCTION: STARFLEETOP 0x0042ddf4
+tStream_BasicFile &operator>>(tStream_BasicFile &stream, RGBQUAD &color)
+{
+	stream.mByteInput(&color.rgbRed, 1);
+	stream.mByteInput(&color.rgbGreen, 1);
+	stream.mByteInput(&color.rgbBlue, 1);
+	stream.mByteInput(&color.rgbReserved, 1);
+	return stream;
+}
