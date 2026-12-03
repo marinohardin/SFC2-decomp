@@ -1237,7 +1237,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00425def	function	fn_00425def		?fn_00425def@fn_004255b5_class@@QAEDPAVtEntity@@UtPoint3@@1MUfn_00425d5f_words@@@Z	claim		none
 0x00425eb6	function	fn_00425eb6					none
 0x00425ec0	function	fn_00425ec0					none
-0x00425ed6	function	fn_00425ed6					none
+0x00425ed6	function	fn_00425ed6		?erase@?$vector@PAVtObject@@V?$allocator@PAVtObject@@@std@@@std@@QAEPAPAVtObject@@PAPAV3@0@Z	add		none
 0x00425f08	function	fn_00425f08		?fn_00425f08@@YAPAIPAUfn_004255b5_vector@@PAI1@Z	claim		none
 0x00425f71	function	fn_00425f71		?fn_00425f71@@YAXPAI0H@Z	claim		none
 0x00425fef	function	fn_00425fef		?fn_00425fef@@YAXPAI0H@Z	claim		none
@@ -3555,7 +3555,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046b830	function	fn_0046b830					none
 0x0046b96f	function	fn_0046b96f					none
 0x0046b995	function	fn_0046b995					none
-0x0046bacc	function	fn_0046bacc					none
+0x0046bacc	function	fn_0046bacc		?fn_0046bacc@fn_0046b6ac_Object@@QAEXXZ	claim		none
 0x0046bb11	function	fn_0046bb11					none
 0x0046bb58	function	fn_0046bb58					none
 0x0046bb9c	function	fn_0046bb9c					none

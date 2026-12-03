@@ -3,6 +3,7 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include <vector>
+#include "Common/Object.h"
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tVisObject.h"
 
@@ -61,6 +62,7 @@ public:
 	void fn_0046b776();
 	void fn_0046b800( int value );
 	void fn_0046b830( int param1 );
+	void fn_0046bacc();
 	void fn_0046bb11();
 	int m00;
 	tMapDisplay::tMapFrame* m04;
@@ -144,6 +146,25 @@ void fn_0046b6ac_Object::fn_0046b800( int value )
 		m54 = 2;
 	m0c = value;
 	m10 = true;
+}
+
+// MATCH-ONLY: the library vector of pointers that the fn_005717f7_vector member stands for (its
+// destructor is the folded 0x00571a7a); its size, index and clear are used.
+// HYPOTHESIS: the elements are tObjects; the bytes show only a virtual destructor in slot 0.
+inline std::vector< tObject* >& fn_0046bacc_objects( fn_005717f7_vector& v )
+{
+	return *(std::vector< tObject* >*)&v;
+}
+
+// HYPOTHESIS: a member of the class above, from its adjacency and its use of the vector at 0x1c.
+
+// FUNCTION: STARFLEETOP 0x0046bacc
+void fn_0046b6ac_Object::fn_0046bacc()
+{
+	int i = fn_0046bacc_objects( m1c ).size();
+	while ( i-- != 0 )
+		delete fn_0046bacc_objects( m1c )[i];
+	fn_0046bacc_objects( m1c ).clear();
 }
 
 // HYPOTHESIS: the symbol table gives no class for 0x0046bc50 or 0x0046bc72, and nothing shows
