@@ -15537,7 +15537,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00607d2b	function	fn_00607d2b					none
 0x00607d3a	function	fn_00607d3a					none
 0x00607d61	function	fn_00607d61		?fn_00607d61@@YAPAVfn_0060a54d_class@@XZ	callers		none
-0x00607dce	function	fn_00607dce					none
+0x00607dce	function	fn_00607dce		?fn_00607dce@@YAPAUfn_0060810e_entry@@XZ	claim		none
 0x00607dd4	function	tPanelMgr::tPanelMgr	tPanelMgr				rtti
 0x00607f98	function	tDropListData::tDropListData	tDropListData				rtti
 0x00607faa	function	tPanelMgr::scalar_deleting_destructor	tPanelMgr	?scalar_deleting_destructor@tPanelMgr@@QAEPAV1@E@Z	claim		claim
