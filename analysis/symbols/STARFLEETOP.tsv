@@ -3178,7 +3178,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045d3ad	function	fn_0045d3ad		?fn_0045d3ad@fn_0045d3ad_Object@@QAEXXZ	claim		none
 0x0045d3d9	function	fn_0045d3d9		?fn_0045d3d9@fn_0045d3ad_Object@@QAEXXZ	claim		none
 0x0045d3fd	function	fn_0045d3fd		?fn_0045d3fd@fn_0045d3ad_Object@@QAEXM@Z	claim		none
-0x0045d432	function	fn_0045d432					none
+0x0045d432	function	fn_0045d432		?fn_0045d432@fn_0045d3ad_Object@@QAEXJ@Z	claim		none
 0x0045d459	function	fn_0045d459					none
 0x0045d476	function	fn_0045d476					none
 0x0045d4bb	function	fn_0045d4bb					none

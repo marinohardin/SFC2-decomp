@@ -13,6 +13,7 @@ public:
 	void fn_0045d3ad();
 	void fn_0045d3d9();
 	void fn_0045d3fd(float value);
+	void fn_0045d432(long index);
 
 	char m00[0x30];
 	long m30;
@@ -51,4 +52,15 @@ void fn_0045d3ad_Object::fn_0045d3fd(float value)
 		m34 = 0.25f;
 	}
 	fn_0045d34b(g_008438ac[m30]);
+}
+
+// FUNCTION: STARFLEETOP 0x0045d432
+void fn_0045d3ad_Object::fn_0045d432(long index)
+{
+	if (index < 0) {
+		index = 0;
+	} else if (index > 11) {
+		index = 11;
+	}
+	fn_0045d34b(g_008438ac[index]);
 }
