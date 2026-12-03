@@ -13306,7 +13306,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c76fb	function	fn_005c76fb					none
 0x005c7966	function	fn_005c7966		?fn_005c7966@fn_005c764f_Tree@@QAEXPAUfn_005c764f_Node@@@Z	claim		none
 0x005c799e	function	fn_005c799e		??0fn_005c799e_Object@@QAE@XZ	claim		none
-0x005c79d4	function	fn_005c79d4					none
+0x005c79d4	function	fn_005c79d4		??1fn_005c799e_Object@@QAE@XZ	claim		none
 0x005c7a0d	function	fn_005c7a0d					none
 0x005c7a4e	function	fn_005c7a4e					none
 0x005c7baf	function	fn_005c7baf					none

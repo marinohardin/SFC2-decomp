@@ -74,6 +74,7 @@ class fn_005c799e_Object
 {
 public:
 	fn_005c799e_Object();
+	~fn_005c799e_Object();
 
 	tOptex field_00;
 	int field_14;
@@ -89,4 +90,13 @@ fn_005c799e_Object::fn_005c799e_Object()
 	field_20 = 0;
 	field_14 = 50;
 	field_18 = 60000;
+}
+
+// HYPOTHESIS: the destructor of the object above: the same lock at offset 0, next in the unit.
+// It takes and drops the lock once before the lock is destroyed.
+// FUNCTION: STARFLEETOP 0x005c79d4
+fn_005c799e_Object::~fn_005c799e_Object()
+{
+	field_00.Enter();
+	field_00.Leave();
 }
