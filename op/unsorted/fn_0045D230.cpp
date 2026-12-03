@@ -64,3 +64,30 @@ void fn_0045d3ad_Object::fn_0045d432(long index)
 	}
 	fn_0045d34b(g_008438ac[index]);
 }
+
+extern double g_00c7c150;
+
+// HYPOTHESIS: the symbol table gives this member function no class; only the members used here
+// are declared, and their types are read from the accesses.
+class fn_0045d459_Object {
+public:
+	void fn_0045d459();
+
+	long m00;
+	float m04;
+	float m08;
+	char m0c[0xc];
+	double m18;
+	double m20;
+};
+
+// FUNCTION: STARFLEETOP 0x0045d459
+void fn_0045d459_Object::fn_0045d459()
+{
+	double last = m20;
+	double now = g_00c7c150;
+	m20 = now;
+	double delta = (now - last) * m04;
+	m08 = delta;
+	m18 += delta;
+}
