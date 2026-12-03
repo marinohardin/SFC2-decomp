@@ -21,3 +21,17 @@ void fn_004cbdae(const char* spec, int index, const char* name, const tString& v
     format.mGenFormattedStr(formatted, formatString);
     result = formatted;
 }
+
+// FUNCTION: STARFLEETOP 0x004cbe85
+void fn_004cbe85(const char* spec, int index, const char* name, long value, tString& result)
+{
+    tFormatStr format;
+    tString valueString;
+    valueString.mAppendInt32s(value);
+    format.mTag((char*)name, valueString);
+    tStringGroupTag tag((char*)spec);
+    tString formatString(tag.mGetString(index));
+    tString formatted;
+    format.mGenFormattedStr(formatted, formatString);
+    result = formatted;
+}
