@@ -12476,8 +12476,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a6cb8	function	fn_005a6cb8					none
 0x005a6dd4	function	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse::tCampaignInfoResponse	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse				rtti
 0x005a6ebf	function	tMemberCallback<nAsyncEconomyProcedures::tTurnBreak,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncEconomyProcedures::tTurnBreak,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncEconomyProcedures::tTurnBreak,nDataStore::tBuffer_const*>				rtti
-0x005a7059	function	nAsyncEconomyProcedures::tTurnBreak::scalar_deleting_destructor	nAsyncEconomyProcedures::tTurnBreak				rtti
-0x005a7075	function	nAsyncEconomyProcedures::tTurnBreak::~tTurnBreak	nAsyncEconomyProcedures::tTurnBreak				rtti
+0x005a7059	function	nAsyncEconomyProcedures::tTurnBreak::scalar_deleting_destructor	nAsyncEconomyProcedures::tTurnBreak	??_GtTurnBreak@nAsyncEconomyProcedures@@UAEPAXI@Z	claim		rtti
+0x005a7075	function	nAsyncEconomyProcedures::tTurnBreak::~tTurnBreak	nAsyncEconomyProcedures::tTurnBreak	??1tTurnBreak@nAsyncEconomyProcedures@@UAE@XZ	claim		rtti
 0x005a710e	function	fn_005a710e					none
 0x005a71c4	function	fn_005a71c4					none
 0x005a7296	function	fn_005a7296					none
