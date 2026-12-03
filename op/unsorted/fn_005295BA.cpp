@@ -24,3 +24,13 @@ void __fastcall fn_005295ed(char* data)
     if (*(char**)(data + 0x14))
         delete *(char**)(data + 0x14);
 }
+
+// HYPOTHESIS: a free __fastcall function on the same object; 0x0052960e takes it in ecx.
+void __fastcall fn_0052960e(char* data);
+
+// FUNCTION: STARFLEETOP 0x00529741
+char __fastcall fn_00529741(char* data)
+{
+    fn_0052960e(data);
+    return data[1];
+}
