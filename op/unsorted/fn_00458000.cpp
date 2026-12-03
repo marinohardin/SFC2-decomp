@@ -16,6 +16,7 @@ public:
     void fn_004584ad();
     int fn_0045860b();
     void fn_00458648(unsigned long* size, char* buffer);
+    void fn_00458687(unsigned long* size, char* buffer);
 
     long m00;
     long m04;
@@ -67,5 +68,14 @@ void fn_0045849e_Object::fn_00458648(unsigned long* size, char* buffer)
     } else {
         *buffer = 0;
         *size = 0;
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00458687
+void fn_0045849e_Object::fn_00458687(unsigned long* size, char* buffer)
+{
+    if (m08 && m00 == 1) {
+        m08->mWrite(size, 4);
+        m08->mWrite(buffer, *size);
     }
 }
