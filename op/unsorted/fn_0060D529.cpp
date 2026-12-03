@@ -33,3 +33,15 @@ unsigned int fn_0060de50(char c, unsigned int crc)
 	}
 	return crc ^ c;
 }
+
+// HYPOTHESIS: a table of 18 records of 0x28 bytes; only the stride and the bound are seen.
+extern char g_00c3a8f0[][0x28];
+
+void fn_0060de93(char* record);
+
+// FUNCTION: STARFLEETOP 0x0060de73
+void fn_0060de73(int index)
+{
+	if (index != -1 && index < 0x12)
+		fn_0060de93(g_00c3a8f0[index]);
+}
