@@ -5612,7 +5612,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c5b95	function	fn_004c5b95		?fn_004c5b95@@YIXPAX@Z	claim		none
 0x004c5bdd	function	fn_004c5bdd	Object_004c5b85	?fn_004c5bdd@Object_004c5b85@@QAEXXZ	claim		none
 0x004c5be8	function	fn_004c5be8	Object_004c5b85	?fn_004c5be8@Object_004c5b85@@QAE_NHHHHH@Z	claim		none
-0x004c5c33	function	fn_004c5c33					none
+0x004c5c33	function	fn_004c5c33		?fn_004c5c33@Object_004c5b85@@QAE_NHHHHH@Z	claim		none
 0x004c5ca1	function	fn_004c5ca1		?fn_004c5ca1@Object_004c5b85@@QAEXH@Z	claim		none
 0x004c5cdf	function	fn_004c5cdf	Object_004c5b85	?fn_004c5cdf@Object_004c5b85@@QAEXHHH@Z	claim		none
 0x004c5d08	function	fn_004c5d08	Object_004c5b85	?fn_004c5d08@Object_004c5b85@@QAEXHH@Z	claim		none

@@ -20,6 +20,7 @@ public:
 
     void fn_004c5bdd();
     bool fn_004c5be8(int, int, int, int, int);
+    bool fn_004c5c33(int, int, int, int, int);
     void fn_004c5ca1(int);
     void fn_004c5cdf(int, int, int);
     void fn_004c5d08(int, int);
@@ -68,6 +69,19 @@ bool Object_004c5b85::fn_004c5be8(int field_04, int field_10, int field_0c, int 
     if (!node) return false;
     node->next = this->field_04;
     this->field_04 = node;
+    return true;
+}
+
+// FUNCTION: STARFLEETOP 0x004c5c33
+bool Object_004c5b85::fn_004c5c33(int field_04, int field_10, int field_0c, int field_08, int field_14)
+{
+    if (field_10)
+        fn_004c5d08(field_10, field_14);
+    fn_004c5cdf(field_04, field_0c, field_08);
+    Record_004c5b85 *node = new Record_004c5b85(field_04, field_10, field_0c, field_08, field_14);
+    if (!node) return false;
+    node->next = this->field_00;
+    this->field_00 = node;
     return true;
 }
 
