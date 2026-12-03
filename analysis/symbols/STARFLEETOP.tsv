@@ -563,7 +563,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040f969	function	fn_0040f969	tSphere	?vfunction8@tSphere@@UAEXPAH@Z	claim		none
 0x0040f975	function	fn_0040f975	tSphere	?vfunction9@tSphere@@UAEXM@Z	claim		none
 0x0040f99d	function	fn_0040f99d	tSphere	?vfunction10@tSphere@@UAEXVtMatrix@@@Z	claim		none
-0x0040f9ea	function	fn_0040f9ea		?fn_0040f9ea@@YAHPAD0@Z	callers		none
+0x0040f9ea	function	fn_0040f9ea		?fn_0040f9ea@@YAHPAD0@Z	claim		none
 0x0040fa40	function	fn_0040fa40		?fn_0040fa40@@YAXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z	callers		none
 0x0040fb3f	function	fn_0040fb3f					none
 0x0040fda6	function	fn_0040fda6					none
