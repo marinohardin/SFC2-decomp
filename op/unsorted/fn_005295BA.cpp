@@ -13,3 +13,14 @@ char* __fastcall fn_005295da(char* data)
     data[0x18] = 0;
     return data;
 }
+
+// HYPOTHESIS: frees the two buffers of the object fn_005295da clears (it may be its
+// destructor; the class is not known).
+// FUNCTION: STARFLEETOP 0x005295ed
+void __fastcall fn_005295ed(char* data)
+{
+    if (*(char**)(data + 4))
+        delete *(char**)(data + 4);
+    if (*(char**)(data + 0x14))
+        delete *(char**)(data + 0x14);
+}
