@@ -1,6 +1,31 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0045D230.cpp
 // Functions: 0x0045d230 to 0x0045d50a, 12 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+extern float g_008438ac[];
+
+// HYPOTHESIS: the symbol table gives these member functions no class; only the members used here
+// are declared, and their types are read from the accesses.
+class fn_0045d3ad_Object {
+public:
+	void fn_0045d34b(float value);
+	void fn_0045d3ad();
+
+	char m00[0x30];
+	long m30;
+	float m34;
+	float m38;
+	long m3c;
+};
+
+// FUNCTION: STARFLEETOP 0x0045d3ad
+void fn_0045d3ad_Object::fn_0045d3ad()
+{
+	if (m3c == 0) {
+		m3c = 1;
+		m38 = m34;
+		m34 = 0.0f;
+		fn_0045d34b(g_008438ac[m30]);
+	}
+}
