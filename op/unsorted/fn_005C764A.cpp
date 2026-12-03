@@ -77,6 +77,7 @@ public:
 	~fn_005c799e_Object();
 	void fn_005c7baf();
 	int fn_005c7bc0();
+	int fn_005c7bd8();
 
 	tOptex field_00;
 	int field_14;
@@ -117,6 +118,16 @@ int fn_005c799e_Object::fn_005c7bc0()
 {
 	field_00.Enter();
 	int value = field_20;
+	field_00.Leave();
+	return value;
+}
+
+// HYPOTHESIS: a locked read of the word at +0x1c, next in the unit after the read of +0x20.
+// FUNCTION: STARFLEETOP 0x005c7bd8
+int fn_005c799e_Object::fn_005c7bd8()
+{
+	field_00.Enter();
+	int value = field_1c;
 	field_00.Leave();
 	return value;
 }
