@@ -9,18 +9,48 @@ extern float g_008438ac[];
 // are declared, and their types are read from the accesses.
 class fn_0045d3ad_Object {
 public:
+	fn_0045d3ad_Object();
 	void fn_0045d34b(float value);
 	void fn_0045d3ad();
 	void fn_0045d3d9();
 	void fn_0045d3fd(float value);
 	void fn_0045d432(long index);
+	void fn_0045d476(float value);
+	void fn_0045d4bb(float value);
 
-	char m00[0x30];
+	float m00;
+	float m04;
+	float m08;
+	float m0c;
+	float m10;
+	double m18;
+	double m20;
+	char m28[8];
 	long m30;
 	float m34;
 	float m38;
 	long m3c;
 };
+
+// HYPOTHESIS: a constructor, since it returns this; the offsets it sets also fit the members of
+// fn_0045d459_Object below, so the two may be one class.
+// FUNCTION: STARFLEETOP 0x0045d2eb
+fn_0045d3ad_Object::fn_0045d3ad_Object()
+{
+	m3c = 0;
+	m00 = 0.0f;
+	m04 = 0.0f;
+	m08 = 0.0f;
+	m0c = 0.0f;
+	m10 = 0.0f;
+	m18 = 0.0;
+	m20 = 0.0;
+	m34 = 1.0f;
+	m38 = 1.0f;
+	fn_0045d34b(g_008438ac[7]);
+	fn_0045d4bb(1.0f);
+	fn_0045d476(1.0f);
+}
 
 // FUNCTION: STARFLEETOP 0x0045d3ad
 void fn_0045d3ad_Object::fn_0045d3ad()
