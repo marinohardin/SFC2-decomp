@@ -432,12 +432,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040d208	function	fn_0040d208		?fn_0040d208@@YAXPBDPAVtMinMaxFloat@@H@Z	add		none
 0x0040d24d	function	fn_0040d24d		?fn_0040d24d@@YAXPBDPAVtMinMaxFloat@@H@Z	add		none
 0x0040d2d7	function	fn_0040d2d7					none
-0x0040d327	function	fn_0040d327					none
-0x0040d372	function	fn_0040d372		?fn_0040d372@@YAXPAVtMinMaxFloat@@HHPBD@Z	callers		none
+0x0040d327	function	fn_0040d327		?fn_0040d327@@YAXPAVtMinMaxFloat@@HH@Z	add		none
+0x0040d372	function	fn_0040d372		?fn_0040d372@@YAXPAVtMinMaxFloat@@HHPBD@Z	claim		none
 0x0040d3ab	function	fn_0040d3ab					none
 0x0040d3ee	function	fn_0040d3ee					none
-0x0040d44d	function	fn_0040d44d					none
-0x0040d4a1	function	fn_0040d4a1					none
+0x0040d44d	function	fn_0040d44d		?fn_0040d44d@@YAXPBDPAVtMinMaxFloat@@H@Z	add		none
+0x0040d4a1	function	fn_0040d4a1		?fn_0040d4a1@@YAXPBDPAVtMinMaxFloat@@H@Z	add		none
 0x0040d58f	function	fn_0040d58f	tPrimitiveSphere				vtable
 0x0040d60d	function	tSFCStream::tSFCStream	tSFCStream	??0tSFCStream@@QAE@PAEJ@Z	claim		claim
 0x0040d63f	function	tSFCStream::tSFCStream	tSFCStream	??0tSFCStream@@QAE@J@Z	claim		claim
