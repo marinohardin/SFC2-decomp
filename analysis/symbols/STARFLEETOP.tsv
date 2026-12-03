@@ -4207,7 +4207,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00487fc1	function	fn_00487fc1					none
 0x0048806b	function	fn_0048806b					none
 0x00488189	function	fn_00488189					none
-0x004881a9	function	fn_004881a9					none
+0x004881a9	function	fn_004881a9		?fn_004881a9@fn_004881a9_Object@@QBE_NABV1@@Z	claim		none
 0x004881bd	function	tState_Namespace_TutorialSelector::tState_TutorialSelector::tState_TutorialSelector	tState_Namespace_TutorialSelector::tState_TutorialSelector				rtti
 0x00488274	function	tState_Namespace_TutorialSelector::tState_TutorialSelector::scalar_deleting_destructor	tState_Namespace_TutorialSelector::tState_TutorialSelector				rtti
 0x00488290	function	tState_Namespace_TutorialSelector::tState_TutorialSelector::~tState_TutorialSelector	tState_Namespace_TutorialSelector::tState_TutorialSelector				rtti
