@@ -4,12 +4,19 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tHexPoint.h"
+#include "unsorted/tMetaClientMapPanel.h"
+
+void __fastcall fn_005c7fc6(char* param_1, int, float param_2);
 
 // HYPOTHESIS: the symbol table gives no class for this constructor; the four words' types are not
 // known.
 class fn_005e49e3_Object {
 public:
 	fn_005e49e3_Object();
+	void fn_005e4a01(int param_1, long param_2, int param_3, int param_4, long param_5);
+	void fn_005e4a5f(int param_1);
+	void fn_005e4a68(int param_1);
+	void fn_005e4a72(int param_1);
 	int m_00;
 	int m_04;
 	int m_08;
@@ -21,4 +28,22 @@ public:
 fn_005e49e3_Object::fn_005e49e3_Object()
 	: m_00(0), m_04(0), m_08(0), m_0c(0), m_10(0, 0)
 {
+}
+
+// FUNCTION: STARFLEETOP 0x005e4a01
+void fn_005e49e3_Object::fn_005e4a01(int param_1, long param_2, int param_3, int param_4, long param_5)
+{
+	// MATCH-ONLY: the original calls 0x005c7fc6 as a member with one stack argument; its unit
+	// writes it as a __fastcall function with a dummy edx argument, which would load edx here.
+	union {
+		void (__fastcall* function)(char*, int, float);
+		void (fn_005e49e3_Object::*member)(long);
+	} setter;
+	setter.function = fn_005c7fc6;
+	fn_005e4a72(param_1);
+	(this->*setter.member)(param_2);
+	fn_005e4a5f(param_3);
+	fn_005e4a68(param_4);
+	// HYPOTHESIS: the last two setters are bodies the linker shares with other classes.
+	((tMetaClientMapQueue*)this)->fn_0054b6cf(param_5);
 }
