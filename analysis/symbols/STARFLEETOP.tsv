@@ -13780,7 +13780,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d4e40	function	fn_005d4e40					none
 0x005d4e73	function	fn_005d4e73					none
 0x005d4ea6	function	fn_005d4ea6					none
-0x005d4ecf	function	fn_005d4ecf					none
+0x005d4ecf	function	fn_005d4ecf		?fn_005d4ecf@fn_005d4ecf_Object@@QBE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
 0x005d4ee3	function	tWONMemberCallback<tWonLogon,WONAPI::SmartPtr<WONAPI::AsyncOp>_>::tWONMemberCallback<tWonLogon,WONAPI::SmartPtr<WONAPI::AsyncOp>_>	tWONMemberCallback<tWonLogon,WONAPI::SmartPtr<WONAPI::AsyncOp>_>				rtti
 0x005d5377	function	WONAPI::ServerContext::ServerContext	WONAPI::ServerContext				rtti
 0x005d53f3	function	WONAPI::RefCount::scalar_deleting_destructor	WONAPI::RefCount				rtti
