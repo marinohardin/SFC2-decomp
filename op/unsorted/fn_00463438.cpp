@@ -39,6 +39,24 @@ fn_004635ea_Object fn_004634f7(fn_004635ea_Object a, fn_004635ea_Object b, fn_00
         return (a < c ? a : b < c ? c : b);
 }
 
+// HYPOTHESIS: the standard library's unguarded partition and swap, instantiated for this record.
+// FUNCTION: STARFLEETOP 0x00463575
+fn_004635ea_Object* fn_00463575(fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635ea_Object pivot)
+{
+    for (; ; ++first)
+    {
+        for (; *first < pivot; ++first)
+            ;
+        for (; pivot < *--last; )
+            ;
+        if (last <= first)
+            return first;
+        fn_004635ea_Object temp = *first;
+        *first = *last;
+        *last = temp;
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x004635ea
 bool fn_004635ea_Object::operator<(const fn_004635ea_Object& other) const
 {
