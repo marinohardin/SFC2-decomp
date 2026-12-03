@@ -188,7 +188,10 @@ public:
 class tMapObject {
 public:
 	tMapObject( int param1, int param2, int param3, bool param4, int param5, int param6, std::string param7 );
-	char pad00[0x2c];
+	char pad00[0x0c];
+	int m0c;
+	char pad10[0x18];
+	bool m28;
 };
 
 // HYPOTHESIS: the 0x2c-byte element of the vector walked by 0x0046bb11.
@@ -239,12 +242,16 @@ void fn_0046b6ac_Object::fn_0046bb9c( fn_0046bb58_Object item, int param2, int p
 	}
 }
 
-// HYPOTHESIS: the symbol table gives no class for 0x0046bc50 or 0x0046bc72, and nothing shows
-// they share the class above; the two arguments' types are not known.
+// HYPOTHESIS: the symbol table gives no class for 0x0046bc72 or 0x0046be61. The vector at 0x1c
+// suggests the class above, but 0x0046bc50 is recorded under this name; the two arguments' types
+// are not known. The vector's elements are taken to be tMapObjects, as 0x0046bb9c adds them.
 class fn_0046bc50_Object {
 public:
 	void fn_0046bc50( int param1, int param2 );
 	void fn_0046bc72( int index, int param1, int param2 );
+	void fn_0046be61( int param1, int param2, tMapObject* object );
+	char pad00[0x1c];
+	fn_005717f7_vector m1c;
 };
 
 // FUNCTION: STARFLEETOP 0x0046bc50
@@ -252,4 +259,15 @@ void fn_0046bc50_Object::fn_0046bc50( int param1, int param2 )
 {
 	for ( int i = 2; i < 0x16; i++ )
 		fn_0046bc72( i, param1, param2 );
+}
+
+// FUNCTION: STARFLEETOP 0x0046bc72
+void fn_0046bc50_Object::fn_0046bc72( int index, int param1, int param2 )
+{
+	int i = fn_0046bacc_objects( m1c ).size();
+	while ( i-- != 0 ) {
+		tMapObject* object = (tMapObject*)fn_0046bacc_objects( m1c )[i];
+		if ( object->m0c == index && object->m28 )
+			fn_0046be61( param1, param2, object );
+	}
 }
