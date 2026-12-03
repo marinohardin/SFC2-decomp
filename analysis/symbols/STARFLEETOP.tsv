@@ -12770,8 +12770,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b2d2c	function	fn_005b2d2c					none
 0x005b2d56	function	fn_005b2d56					none
 0x005b2dbc	function	tMemberCallback<nAsyncMapProcedures::tRequestMapData,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tRequestMapData,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tRequestMapData,nDataStore::tBuffer_const*>	??0tMemberCallback_tRequestMapData@@QAE@PAX@Z	callers		rtti
-0x005b2e50	function	nAsyncMapProcedures::tRequestMapData::scalar_deleting_destructor	nAsyncMapProcedures::tRequestMapData				rtti
-0x005b2e6c	function	nAsyncMapProcedures::tRequestMapData::~tRequestMapData	nAsyncMapProcedures::tRequestMapData				rtti
+0x005b2e50	function	nAsyncMapProcedures::tRequestMapData::scalar_deleting_destructor	nAsyncMapProcedures::tRequestMapData	??_GtRequestMapData@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005b2e6c	function	nAsyncMapProcedures::tRequestMapData::~tRequestMapData	nAsyncMapProcedures::tRequestMapData	??1tRequestMapData@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005b2e77	function	fn_005b2e77					none
 0x005b3286	function	tMemberCallback<nAsyncMapProcedures::tRequestMapSize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tRequestMapSize,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tRequestMapSize,nDataStore::tBuffer_const*>	??0tMemberCallback_tRequestMapSize@@QAE@PAX@Z	callers		rtti
 0x005b32ee	function	nAsyncMapProcedures::tRequestMapSize::scalar_deleting_destructor	nAsyncMapProcedures::tRequestMapSize				rtti

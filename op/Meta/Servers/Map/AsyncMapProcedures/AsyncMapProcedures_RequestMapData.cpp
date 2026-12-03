@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      Meta/Servers/Map/AsyncMapProcedures/AsyncMapProcedures_RequestMapData.cpp
-// Functions: 0x005b2dbc to 0x005b2e77, 4 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+// Name from the exe's RTTI; only the virtual destructor is recovered.
+namespace nAsyncMapProcedures { class tRequestMapData : public nSwitch::tAsyncProcedure
+	{
+	public:
+		virtual ~tRequestMapData();
+	};
+}
+
+// FUNCTION: STARFLEETOP 0x005b2e50
+// FUNCTION: STARFLEETOP 0x005b2e6c
+nAsyncMapProcedures::tRequestMapData::~tRequestMapData()
+{
+}
