@@ -3585,7 +3585,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046c4bc	function	tObjBase::~tObjBase	tObjBase				rtti
 0x0046c4c3	function	tObjBase::scalar_deleting_destructor	tObjBase				rtti
 0x0046c4e0	function	fn_0046c4e0	tMapDisplay::tMapFrame				vtable
-0x0046c52a	function	fn_0046c52a					none
+0x0046c52a	function	fn_0046c52a		?fn_0046c52a@fn_0046c52a_Object@@QAEXXZ	claim		none
 0x0046c5c5	function	fn_0046c5c5					none
 0x0046c62a	function	fn_0046c62a					none
 0x0046c678	function	fn_0046c678		?fn_0046c678@@YIXPAPBD@Z	claim		none
