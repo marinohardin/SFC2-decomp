@@ -15502,7 +15502,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00607129	function	fn_00607129					none
 0x00607150	function	fn_00607150					none
 0x006071ba	function	fn_006071ba		??0fn_006071ba_Object@@QAE@XZ	claim		none
-0x006071c8	function	fn_006071c8					none
+0x006071c8	function	fn_006071c8		?fn_006071c8@@YAXXZ	claim		none
 0x006071d4	function	fn_006071d4					none
 0x006071da	function	fn_006071da					none
 0x006071f6	function	fn_006071f6		??4?$c_auto_ptr@Vc_005cf073_Object@@@@QAEAAV0@ABV0@@Z	callers		none

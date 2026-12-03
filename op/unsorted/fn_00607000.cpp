@@ -15,3 +15,11 @@ fn_006071ba_Object::fn_006071ba_Object()
 {
 	field_0 = fn_00607d61();
 }
+
+bool fn_0046a62d(char *name);
+
+// FUNCTION: STARFLEETOP 0x006071c8
+void fn_006071c8()
+{
+	fn_0046a62d("PanelMgr");
+}
