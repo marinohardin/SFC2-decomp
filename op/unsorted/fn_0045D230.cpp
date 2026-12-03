@@ -154,6 +154,19 @@ void fn_0045d3ad_Object::fn_0045d476(float value)
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0045d4bb
+void fn_0045d3ad_Object::fn_0045d4bb(float value)
+{
+	float old = m0c;
+	m0c = value;
+	if (value <= 0.0f) {
+		m0c = 0.1f;
+	}
+	if (m0c != old) {
+		fn_004d319b((long)"DesireChargeRate", m0c);
+	}
+}
+
 // HYPOTHESIS: a member of the same object as 0x0045d459, which uses the same clock global; only
 // the neighbouring address and that global tie them together.
 // FUNCTION: STARFLEETOP 0x0045d500
