@@ -14382,7 +14382,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e48be	function	fn_005e48be					none
 0x005e48d4	function	tMetaMapNormalIcon::tMetaMapNormalIcon	tMetaMapNormalIcon				rtti
 0x005e4942	function	fn_005e4942					none
-0x005e49e3	function	fn_005e49e3					none
+0x005e49e3	function	fn_005e49e3		??0fn_005e49e3_Object@@QAE@XZ	claim		none
 0x005e4a01	function	fn_005e4a01					none
 0x005e4a3c	function	fn_005e4a3c					none
 0x005e4a4d	function	fn_005e4a4d					none
