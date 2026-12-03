@@ -55,3 +55,12 @@ void __fastcall fn_005289c4(void* p)
     for (int i = 0; i < 5; i++)
         delete paths[i];
 }
+
+// HYPOTHESIS: this deletes the path kept at +0xc of an unnamed class. The symbol table calls it
+// ~tRealitiveFlightPath for the vtable it stores into the pointee, so `this` is not a
+// tRealitiveFlightPath; with no class to name it is written as a __fastcall function.
+// FUNCTION: STARFLEETOP 0x005289fc
+void __fastcall fn_005289fc(void* p)
+{
+    delete *(tRealitiveFlightPath**)((char*)p + 0xc);
+}
