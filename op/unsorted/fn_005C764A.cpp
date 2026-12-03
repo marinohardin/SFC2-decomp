@@ -1,5 +1,10 @@
 // Unit:      unsorted/fn_005C764A.cpp
 
+#include "Common/Thread/Optex.h"
+
+// HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
+tThreadState *fn_005d4c97();
+
 // HYPOTHESIS: a tree container's teardown (head at +4, nil at +8, size at +0x10); neither the
 // class nor the node's value type is known. The node's links are at +0 and +8, its value at +0xc.
 // HYPOTHESIS: 0x005c7214, called on the value before the node is freed, is the value's teardown.
@@ -61,4 +66,27 @@ void fn_005c764f_Tree::fn_005c7966(fn_005c764f_Node* node)
 		node->value.fn_005c7214();
 		::operator delete(node);
 	}
+}
+
+// HYPOTHESIS: an object that starts with its lock, holds two settings (50 and 60000) and clears
+// a word at +0x20; the class, its member names and the word at +0x1c are not known.
+class fn_005c799e_Object
+{
+public:
+	fn_005c799e_Object();
+
+	tOptex field_00;
+	int field_14;
+	int field_18;
+	int field_1c;
+	int field_20;
+};
+
+// FUNCTION: STARFLEETOP 0x005c799e
+fn_005c799e_Object::fn_005c799e_Object()
+	: field_00(fn_005d4c97()->DefaultThreadObjectUse())
+{
+	field_20 = 0;
+	field_14 = 50;
+	field_18 = 60000;
 }
