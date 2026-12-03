@@ -13964,7 +13964,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005da4a0	function	fn_005da4a0					none
 0x005da4a4	function	fn_005da4a4		?fn_005da4a4@@YIEPAE@Z	claim		none
 0x005da4a8	function	fn_005da4a8					none
-0x005da4fa	function	fn_005da4fa					none
+0x005da4fa	function	fn_005da4fa		?fn_005da4fa@@YGXH@Z	claim		none
 0x005da502	function	fn_005da502					none
 0x005da53f	function	fn_005da53f					none
 0x005da6d2	function	tPresence::scalar_deleting_destructor	tPresence				rtti
@@ -19240,7 +19240,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006c9da0	function	fn_006c9da0					none
 0x006c9e90	function	fn_006c9e90					none
 0x006c9f01	function	fn_006c9f01					none
-0x006c9f40	function	fn_006c9f40					none
+0x006c9f40	function	fn_006c9f40		?fn_006c9f40@@YAXXZ	add		none
 0x006c9f50	function	fn_006c9f50					none
 0x006ca080	function	fn_006ca080					none
 0x006ca110	function	fn_006ca110					none

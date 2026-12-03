@@ -17,3 +17,12 @@ unsigned char __fastcall fn_005da4a4(unsigned char* param_1)
 {
     return param_1[2];
 }
+
+void fn_006c9f40();
+
+// HYPOTHESIS: the one stack argument the original pops is unused; its type is not known.
+// FUNCTION: STARFLEETOP 0x005da4fa
+void __stdcall fn_005da4fa(int)
+{
+    fn_006c9f40();
+}
