@@ -5,6 +5,7 @@
 #include "Source/entity/entity_physical.h"
 
 #include <string>
+#include <stdio.h>
 
 // HYPOTHESIS: the class of these two member functions; the symbol table gives none and no
 // header declares one. The parameter types are read from how 0x00573a8a passes them on.
@@ -24,4 +25,22 @@ void fn_00573a8a_Object::fn_00573a8a(int param_1, std::string param_2, std::stri
 	fn_005739a2(param_1, param_2, param_3,
 		((tDynamicMemoryFreeList*)&param_4)->tDynamicMemoryFreeList::vfunction17(),
 		param_4.Size(), param_5);
+}
+
+// FUNCTION: STARFLEETOP 0x00573b22
+std::string __stdcall fn_00573b22(const unsigned char* param_1, int param_2)
+{
+	// HYPOTHESIS: the calling convention; the callee pops its arguments and never reads ecx, so
+	// this may also be a member of a class the table does not give.
+	std::string result;
+	char text[3];
+	text[2] = 0;
+
+	for (int i = 0; i < param_2; i++)
+	{
+		sprintf(text, "%02X", param_1[i]);
+		result.append(text);
+	}
+
+	return result;
 }

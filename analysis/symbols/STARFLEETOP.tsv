@@ -11268,7 +11268,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005739a2	function	fn_005739a2					none
 0x00573a8a	function	fn_00573a8a		?fn_00573a8a@fn_00573a8a_Object@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0ABVtBuffer@nDataStore@@H@Z	claim		none
 0x00573b12	function	fn_00573b12		?Size@tBuffer@nDataStore@@QBEKXZ	add		none
-0x00573b22	function	fn_00573b22					none
+0x00573b22	function	fn_00573b22		?fn_00573b22@@YG?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBEH@Z	claim		none
 0x00573c0d	function	fn_00573c0d					none
 0x00573c19	function	fn_00573c19					none
 0x00573c25	function	fn_00573c25					none
