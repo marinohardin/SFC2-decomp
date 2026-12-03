@@ -1,6 +1,56 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0060CE78.cpp
 // Functions: 0x0060ce78 to 0x0060cfe2, 8 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: the 0x1d4-byte object built by the constructor at 0x0060cfe2; neither RTTI nor the
+// symbol table names its class, and only its size is known from the allocation.
+class fn_0060cfe2_Object
+{
+public:
+	fn_0060cfe2_Object();
+	~fn_0060cfe2_Object();
+	void fn_0060d0d4(int param_1);
+	void fn_0060d1bb(int param_1);
+
+	char	pad000[0x1d4];
+};
+
+// HYPOTHESIS: an unnamed class whose first member points to a fn_0060cfe2_Object.
+// HYPOTHESIS: the same class as C_0060cf03, which unsorted/fn_0060C000.cpp declares for the object
+// at +0x00 of tObject_0090b730; its destructor is 0x0060cf03.
+class fn_0060ceba_Object
+{
+public:
+	fn_0060ceba_Object();
+	~fn_0060ceba_Object();
+	void fn_0060cf1a(int param_1);
+	void fn_0060cf28(int param_1);
+
+	fn_0060cfe2_Object	*field_00;
+};
+
+// FUNCTION: STARFLEETOP 0x0060ceba
+fn_0060ceba_Object::fn_0060ceba_Object()
+{
+	field_00 = new fn_0060cfe2_Object;
+}
+
+// FUNCTION: STARFLEETOP 0x0060cf03
+fn_0060ceba_Object::~fn_0060ceba_Object()
+{
+	delete field_00;
+}
+
+// HYPOTHESIS: the parameter and return types; the argument is only passed on.
+// FUNCTION: STARFLEETOP 0x0060cf1a
+void fn_0060ceba_Object::fn_0060cf1a(int param_1)
+{
+	field_00->fn_0060d0d4(param_1);
+}
+
+// HYPOTHESIS: a member forwarding to the held object, like 0x0060cf1a; the parameter and return
+// types are unknown, the argument is only passed on.
+// FUNCTION: STARFLEETOP 0x0060cf28
+void fn_0060ceba_Object::fn_0060cf28(int param_1)
+{
+	field_00->fn_0060d1bb(param_1);
+}

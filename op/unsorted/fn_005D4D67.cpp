@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_005D4D67.cpp
-// Functions: 0x005d4d67 to 0x005d4ee3, 10 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <string>
+
+// HYPOTHESIS: the class of 0x005d4ecf is not known; only the string at +0x48 is shown.
+class fn_005d4ecf_Object
+{
+public:
+	bool fn_005d4ecf(const std::string& name) const;
+
+	char m_00[0x48];
+	std::string m_48;
+};
+
+// FUNCTION: STARFLEETOP 0x005d4ecf
+bool fn_005d4ecf_Object::fn_005d4ecf(const std::string& name) const
+{
+	return m_48.compare(name) == 0;
+}
