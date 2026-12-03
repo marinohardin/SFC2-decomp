@@ -8604,7 +8604,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005295ed	function	fn_005295ed		?fn_005295ed@@YIXPAD@Z	claim		none
 0x0052960e	function	fn_0052960e		?fn_0052960e@@YIXPAD@Z	add		none
 0x00529741	function	fn_00529741		?fn_00529741@@YIDPAD@Z	claim		none
-0x0052974e	function	fn_0052974e					none
+0x0052974e	function	fn_0052974e		?fn_0052974e@@YIDPAD@Z	claim		none
 0x0052975b	function	fn_0052975b					none
 0x005297a0	function	fn_005297a0					none
 0x005298a6	function	fn_005298a6					none

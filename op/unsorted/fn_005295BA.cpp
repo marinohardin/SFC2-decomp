@@ -34,3 +34,10 @@ char __fastcall fn_00529741(char* data)
     fn_0052960e(data);
     return data[1];
 }
+
+// FUNCTION: STARFLEETOP 0x0052974e
+char __fastcall fn_0052974e(char* data)
+{
+    fn_0052960e(data);
+    return data[0x10];
+}
