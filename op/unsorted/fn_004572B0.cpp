@@ -1,5 +1,9 @@
 // Unit: unsorted/fn_004572B0.cpp (marker unit; original file unknown)
 
+#include <windows.h>
+#include <stdio.h>
+
+#include "Tiger/tstring.h"
 #include "unsorted/tEntityShip.h"
 
 // HYPOTHESIS: the class of 0x004572d6 is not known (no vtable); it returns this, so it is
@@ -58,6 +62,19 @@ fn_004572d6_Object::fn_004572d6_Object()
 	field_4c = 100;
 	field_50 = 100;
 	field_54 = 3;
+}
+
+// HYPOTHESIS: the name of the global string and the parameter names; it is the file name handed
+// to WritePrivateProfileString. __stdcall follows from the callee popping its three arguments.
+extern tString g_0090b600;
+
+// FUNCTION: STARFLEETOP 0x00457841
+void __stdcall fn_00457841(const char *section, const char *key, int value)
+{
+	tString fileName(g_0090b600);
+	char text[256];
+	sprintf(text, "%i", value);
+	WritePrivateProfileString(section, key, text, fileName.mCharStr());
 }
 
 // HYPOTHESIS: the object slot 93 (offset 0x174) of the object at 0xad4 returns; only slot 107
