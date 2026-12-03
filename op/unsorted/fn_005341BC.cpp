@@ -9,6 +9,7 @@ class fn_005341bc_Object
 {
 public:
     fn_005341bc_Object(long a, long b, long c, long d, long e, long f);
+    void fn_005341e8(long a, long b, long c, long d, long e, long f);
 
     long m_00;
     long m_04;
@@ -20,6 +21,18 @@ public:
 
 // FUNCTION: STARFLEETOP 0x005341bc
 fn_005341bc_Object::fn_005341bc_Object(long a, long b, long c, long d, long e, long f)
+{
+    m_00 = a;
+    m_04 = b;
+    m_08 = c;
+    m_0c = d;
+    m_10 = e;
+    m_14 = f;
+}
+
+// HYPOTHESIS: a setter of the same six dwords; the symbol table gives no class for it.
+// FUNCTION: STARFLEETOP 0x005341e8
+void fn_005341bc_Object::fn_005341e8(long a, long b, long c, long d, long e, long f)
 {
     m_00 = a;
     m_04 = b;

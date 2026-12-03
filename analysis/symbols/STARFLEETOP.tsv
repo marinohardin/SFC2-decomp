@@ -8833,7 +8833,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00533efc	function	fn_00533efc					none
 0x00534040	function	fn_00534040					none
 0x005341bc	function	fn_005341bc		??0fn_005341bc_Object@@QAE@JJJJJJ@Z	claim		none
-0x005341e8	function	fn_005341e8					none
+0x005341e8	function	fn_005341e8		?fn_005341e8@fn_005341bc_Object@@QAEXJJJJJJ@Z	claim		none
 0x00534212	function	fn_00534212					none
 0x00534283	function	fn_00534283					none
 0x0053430f	function	tShipInGame::tShipInGame	tShipInGame	??0tShipInGame@@QAE@XZ	mangled		mangled
