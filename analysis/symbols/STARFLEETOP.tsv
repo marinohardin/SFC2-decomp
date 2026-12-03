@@ -8668,7 +8668,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052ad30	function	fn_0052ad30					none
 0x0052ad9b	function	fn_0052ad9b					none
 0x0052af73	function	fn_0052af73					none
-0x0052afe4	function	fn_0052afe4					none
+0x0052afe4	function	fn_0052afe4		??4fn_0052afe4_Object@@QAEAAV0@ABV0@@Z	claim		none
 0x0052b011	function	fn_0052b011					none
 0x0052b063	function	fn_0052b063					none
 0x0052b06d	function	fn_0052b06d					none
