@@ -1,3 +1,5 @@
+#include <windows.h>
+
 #include "Tiger/tvectormath.h"
 #include "dmp3d/common/stream_basicfile.h"
 
@@ -22,5 +24,17 @@ tStream_BasicFile &operator>>(tStream_BasicFile &stream, tPoint3 &point)
 	stream.mByteInput(&point.x, 4);
 	stream.mByteInput(&point.y, 4);
 	stream.mByteInput(&point.z, 4);
+	return stream;
+}
+
+// HYPOTHESIS: the four bytes are a Windows RGBQUAD, stored in the stream as red, green, blue,
+// reserved.
+// FUNCTION: STARFLEETOP 0x0042ddf4
+tStream_BasicFile &operator>>(tStream_BasicFile &stream, RGBQUAD &color)
+{
+	stream.mByteInput(&color.rgbRed, 1);
+	stream.mByteInput(&color.rgbGreen, 1);
+	stream.mByteInput(&color.rgbBlue, 1);
+	stream.mByteInput(&color.rgbReserved, 1);
 	return stream;
 }

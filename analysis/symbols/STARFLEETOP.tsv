@@ -1518,7 +1518,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042dd36	function	fn_0042dd36					none
 0x0042dd9b	function	fn_0042dd9b		?fn_0042dd9b@@YAPAVtStream_BasicFile@@PAV1@PAUtChunk_0042dd9b@@@Z	claim		none
 0x0042ddc1	function	fn_0042ddc1		??5@YAAAVtStream_BasicFile@@AAV0@AAUtPoint3@@@Z	claim		none
-0x0042ddf4	function	fn_0042ddf4					none
+0x0042ddf4	function	fn_0042ddf4		??5@YAAAVtStream_BasicFile@@AAV0@AAUtagRGBQUAD@@@Z	claim		none
 0x0042de34	function	fn_0042de34					none
 0x0042def5	function	tModel0::tModel0	tModel0				rtti
 0x0042e11d	function	t3DModel::~t3DModel	t3DModel				rtti
