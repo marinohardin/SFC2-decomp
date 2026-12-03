@@ -5211,7 +5211,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bd2d7	function	fn_004bd2d7					none
 0x004bd2f0	function	fn_004bd2f0	tListBox_News_Session				vtable
 0x004bd325	function	fn_004bd325	tListBox_News_Session				vtable
-0x004bd3f9	function	tListBox_News::tListBox_News	tListBox_News				rtti
+0x004bd3f9	function	tListBox_News::tListBox_News	tListBox_News	??0tListBox_News@@QAE@XZ	claim		rtti
 0x004bd431	function	fn_004bd431	tApp3dBase	?fn_004bd431@@YAXXZ	add		vtable
 0x004bd432	function	fn_004bd432	tListBox_News	?vfunction44@tListBox_News@@UAE_NPAUc_tListBox_Base_DrawItem@@@Z	claim		none
 0x004bd43e	thunk	fn_004bd43e					none
