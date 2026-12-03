@@ -67,11 +67,13 @@ public:
 	void fn_0046b800( int value );
 	void fn_0046b830( int param1 );
 	void fn_0046bacc();
+	tPoint fn_0046bdbf( int column, int row );
 	void fn_0046bb11();
 	void fn_0046bb9c( fn_0046bb58_Object item, int param2, int param3, bool param4, int param5 );
 	int m00;
 	tMapDisplay::tMapFrame* m04;
-	char m08[0x04];
+	short m08;
+	short m0a;
 	int m0c;
 	bool m10;
 	char m11[0x01];
@@ -270,4 +272,19 @@ void fn_0046bc50_Object::fn_0046bc72( int index, int param1, int param2 )
 		if ( object->m0c == index && object->m28 )
 			fn_0046be61( param1, param2, object );
 	}
+}
+
+// HYPOTHESIS: a member of the class of 0x0046b6ac, from its use of the rectangle at 0x34; it maps
+// a cell to the point at its middle, with the shorts at 0x08 and 0x0a as the numbers of cells.
+// FUNCTION: STARFLEETOP 0x0046bdbf
+tPoint fn_0046b6ac_Object::fn_0046bdbf( int column, int row )
+{
+	float width = (float)m34.mWidth() / m08;
+	float height = (float)m34.mHeight() / m0a;
+	float halfWidth = width / 2;
+	float halfHeight = height / 2;
+	tPoint point;
+	point.x = (short)( column * width + halfWidth + m34.left );
+	point.y = (short)( row * height + halfHeight + m34.top );
+	return point;
 }
