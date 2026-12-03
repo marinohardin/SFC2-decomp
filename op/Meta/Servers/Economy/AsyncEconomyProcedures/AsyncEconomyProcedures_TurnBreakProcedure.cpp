@@ -47,6 +47,16 @@ namespace nStoredProcedureArguments
 
 };
 
+// Name from the exe's RTTI. Only the members tTurnBreak calls are declared.
+// HYPOTHESIS: fn_005a7fee and fn_005a8000, which follow the relay's own functions, are members
+// of it; their types follow how tTurnBreak uses them.
+class tEconomyRelayS
+{
+public:
+	int32 fn_005a7fee( int32 param_1 );
+	int32 fn_005a8000();
+};
+
 namespace nAsyncEconomyProcedures
 {
 
@@ -55,9 +65,14 @@ namespace nAsyncEconomyProcedures
 	public:
 		virtual ~tTurnBreak();
 
+		// HYPOTHESIS: fn_005a744b and fn_005a75a2 are members; both are called with the procedure
+		// in ecx.
+		void fn_005a744b();
+		void fn_005a75a2();
+
 	protected:
 		// HYPOTHESIS: the relay the procedure belongs to.
-		int8u field_44[0x4];
+		tEconomyRelayS* field_44;
 		tSmartPtr<tObject_005d3679> field_48;
 		tSmartPtr<tObject_005d3679> field_4c;
 		int32 field_50;
@@ -73,4 +88,18 @@ using namespace nAsyncEconomyProcedures;
 // FUNCTION: STARFLEETOP 0x005a7075
 tTurnBreak::~tTurnBreak()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x005a75a2
+void tTurnBreak::fn_005a75a2()
+{
+	field_50 = field_44->fn_005a7fee( field_50 );
+	if ( field_50 != field_44->fn_005a8000() )
+	{
+		fn_005a744b();
+	}
+	else
+	{
+		vfunction3();
+	}
 }

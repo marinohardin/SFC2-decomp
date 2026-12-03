@@ -12483,9 +12483,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a7296	function	fn_005a7296					none
 0x005a7358	function	fn_005a7358					none
 0x005a73dc	function	fn_005a73dc					none
-0x005a744b	function	fn_005a744b					none
+0x005a744b	function	fn_005a744b		?fn_005a744b@tTurnBreak@nAsyncEconomyProcedures@@QAEXXZ	add		none
 0x005a74df	function	fn_005a74df					none
-0x005a75a2	function	fn_005a75a2					none
+0x005a75a2	function	fn_005a75a2		?fn_005a75a2@tTurnBreak@nAsyncEconomyProcedures@@QAEXXZ	claim		none
 0x005a75d2	function	fn_005a75d2					none
 0x005a7639	function	fn_005a7639					none
 0x005a768d	function	fn_005a768d					none
@@ -12507,8 +12507,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a7eb9	function	fn_005a7eb9					none
 0x005a7f20	function	fn_005a7f20					none
 0x005a7f87	function	fn_005a7f87					none
-0x005a7fee	function	fn_005a7fee					none
-0x005a8000	function	fn_005a8000					none
+0x005a7fee	function	fn_005a7fee		?fn_005a7fee@tEconomyRelayS@@QAEJJ@Z	add		none
+0x005a8000	function	fn_005a8000		?fn_005a8000@tEconomyRelayS@@QAEJXZ	add		none
 0x005a8004	function	fn_005a8004					none
 0x005a8027	function	fn_005a8027					none
 0x005a804a	function	fn_005a804a					none
