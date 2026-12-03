@@ -3,21 +3,21 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Common/DataStore/Streamable.h"
+#include "unsorted/tMetaLocationSpec.h"
 
-// The SDK's MissionMatchLocation.h declares this class; only the members these bytes need.
-class tMetaLocationSpec : public nDataStore::tStreamable
-{
-public:
-	tMetaLocationSpec();
+// tMetaLocationSpec is declared in unsorted/tMetaLocationSpec.h.
 
-	virtual	void StreamOut( nDataStore::tOutput& output ) const;
-	virtual	void StreamIn( nDataStore::tInput& input );
 
-	int32 fRange;
-	int32 fLocationWhoHexFlags;
-	int32 fLocationObjectFlags;
-};
+
+
+
+
+
+
+
+
+
+
 
 // The initial values are the SDK's: kAnyTerrainHex for the who flags and kPlayerRaceHex for
 // the object flags, as its own source has them.
