@@ -87,7 +87,9 @@ void fn_005288cb_Object::fn_0052893f(long a)
     {
         if (field_14[i])
         {
-            for (int j = 0; j < 5; j++)
+            // MATCH-ONLY: the separate countdown; a plain 0..4 loop ends on the byte offset instead.
+            int j = 0;
+            for (int n = 5; n; n--, j++)
             {
                 if (field_14[i]->field_0[j])
                     field_14[i]->field_0[j]->fn_00528532(a);
