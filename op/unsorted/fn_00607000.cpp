@@ -23,3 +23,12 @@ void fn_006071c8()
 {
 	fn_0046a62d("PanelMgr");
 }
+
+// HYPOTHESIS: a one-byte flag; only the width of the read is known
+extern bool g_00c3a688;
+
+// FUNCTION: STARFLEETOP 0x006071d4
+bool fn_006071d4()
+{
+	return g_00c3a688;
+}
