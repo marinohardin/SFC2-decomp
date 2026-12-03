@@ -330,7 +330,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040b5e6	function	fn_0040b5e6	tSfcApp3d				vtable
 0x0040b603	function	fn_0040b603	tSfcApp3d				vtable
 0x0040b633	function	fn_0040b633					none
-0x0040b659	function	fn_0040b659					none
+0x0040b659	function	fn_0040b659		?fn_0040b659@fn_0040b659_Object@@QAEXXZ	claim		none
 0x0040b688	function	fn_0040b688					none
 0x0040b6bc	function	tSfcMouseMgr_Ex::~tSfcMouseMgr_Ex	tSfcMouseMgr_Ex				rtti
 0x0040b6e7	function	fn_0040b6e7					none
