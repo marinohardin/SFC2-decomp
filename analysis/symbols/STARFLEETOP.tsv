@@ -5616,7 +5616,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c5ca1	function	fn_004c5ca1		?fn_004c5ca1@Object_004c5b85@@QAEXH@Z	claim		none
 0x004c5cdf	function	fn_004c5cdf	Object_004c5b85	?fn_004c5cdf@Object_004c5b85@@QAEXHHH@Z	claim		none
 0x004c5d08	function	fn_004c5d08	Object_004c5b85	?fn_004c5d08@Object_004c5b85@@QAEXHH@Z	claim		none
-0x004c5d2e	function	fn_004c5d2e					none
+0x004c5d2e	function	fn_004c5d2e		?fn_004c5d2e@Object_004c5b85@@QAEHHH@Z	claim		none
 0x004c5d5f	function	fn_004c5d5f	Object_004c5b85	?fn_004c5d5f@Object_004c5b85@@QAEPAURecord_004c5b85@@HH@Z	claim		none
 0x004c5d80	function	fn_004c5d80	Object_004c5b85	?fn_004c5d80@Object_004c5b85@@QAEPAURecord_004c5b85@@HHH@Z	claim		none
 0x004c5dbf	function	fn_004c5dbf	Object_004c5b85	?fn_004c5dbf@Object_004c5b85@@QAEXPAURecord_004c5b85@@@Z	claim		none
@@ -5625,9 +5625,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c5ebf	function	fn_004c5ebf	Object_004c5b85	?fn_004c5ebf@Object_004c5b85@@QAE_NHHHHH@Z	claim		none
 0x004c5f0a	function	fn_004c5f0a		?fn_004c5f0a@@YIXPAX@Z	add		none
 0x004c5f52	function	fn_004c5f52					none
-0x004c5f98	function	fn_004c5f98					none
+0x004c5f98	function	fn_004c5f98		?fn_004c5f98@@YAHH@Z	add		none
 0x004c5fdb	function	fn_004c5fdb					none
-0x004c6021	function	fn_004c6021					none
+0x004c6021	function	fn_004c6021		?fn_004c6021@@YAHH@Z	add		none
 0x004c6085	function	tListBox_Base::tListBox_Base	tListBox_Base	??0tListBox_Base@@QAE@XZ	callers		rtti
 0x004c617d	function	tListBox_Base::scalar_deleting_destructor	tListBox_Base				rtti
 0x004c6199	thunk	fn_004c6199					none

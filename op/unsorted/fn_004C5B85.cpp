@@ -23,12 +23,17 @@ public:
     void fn_004c5ca1(int);
     void fn_004c5cdf(int, int, int);
     void fn_004c5d08(int, int);
+    int fn_004c5d2e(int, int);
     Record_004c5b85 *fn_004c5d5f(int, int);
     Record_004c5b85 *fn_004c5d80(int, int, int);
     void fn_004c5dbf(Record_004c5b85 *);
     bool fn_004c5ebf(int, int, int, int, int);
 };
 #include "unsorted/tState_Tactical.h"
+extern char g_b00c38458;    // "ASCIICharacterSet"
+// HYPOTHESIS: the return and parameter types of these two.
+int fn_004c5f98(int);
+int fn_004c6021(int);
 // FUNCTION: STARFLEETOP 0x004c5b85
 Object_004c5b85 *Object_004c5b85::fn_004c5b85()
 {
@@ -96,6 +101,15 @@ void Object_004c5b85::fn_004c5d08(int field_10, int field_14)
         fn_004c5dbf(node);
         field_14 = 0;
     }
+}
+
+// FUNCTION: STARFLEETOP 0x004c5d2e
+int Object_004c5b85::fn_004c5d2e(int field_10, int field_14)
+{
+    Record_004c5b85 *node = fn_004c5d5f(field_10, field_14);
+    if (node)
+        return !g_b00c38458 ? fn_004c5f98(node->field_04) : fn_004c6021(node->field_04);
+    return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x004c5d5f
