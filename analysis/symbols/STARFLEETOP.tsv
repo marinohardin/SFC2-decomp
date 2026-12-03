@@ -8573,7 +8573,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052887d	function	fn_0052887d					none
 0x0052888e	function	fn_0052888e					none
 0x005288a4	function	fn_005288a4		?fn_005288a4@@YIPAXPAX@Z	claim		none
-0x005288cb	function	fn_005288cb					none
+0x005288cb	function	fn_005288cb		??1fn_005288cb_Object@@QAE@XZ	claim		none
 0x0052893f	function	fn_0052893f					none
 0x0052899c	function	fn_0052899c		?fn_0052899c@@YIPAXPAXHJJ@Z	claim		none
 0x005289c4	function	tRealitiveFlightPath::~tRealitiveFlightPath	tRealitiveFlightPath	?fn_005289c4@@YIXPAX@Z	claim		rtti

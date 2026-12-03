@@ -19,6 +19,51 @@ void* __fastcall fn_005288a4(void* p)
     return p;
 }
 
+void __fastcall fn_005289c4(void* p);
+void __fastcall fn_005289fc(void* p);
+
+// HYPOTHESIS: the type of the hundred objects at +0x14, destroyed by 0x005289c4; the symbol table
+// gives that callee as a __fastcall function here, so the inline destructor forwards to it.
+class fn_005288cb_Element
+{
+public:
+    ~fn_005288cb_Element() { fn_005289c4(this); }
+};
+
+// HYPOTHESIS: the type of the member at +0x1a4, destroyed by 0x005289fc; its size is unknown.
+class fn_005288cb_Member
+{
+public:
+    ~fn_005288cb_Member() { fn_005289fc(this); }
+};
+
+// HYPOTHESIS: this is the destructor of the unnamed class constructed by 0x005288a4; the five
+// objects at +0 have no destructor of their own and their type is unknown.
+class fn_005288cb_Object
+{
+public:
+    ~fn_005288cb_Object();
+    void* field_0[5];
+    fn_005288cb_Element* field_14[100];
+    fn_005288cb_Member field_1a4;
+};
+
+// FUNCTION: STARFLEETOP 0x005288cb
+fn_005288cb_Object::~fn_005288cb_Object()
+{
+    int i;
+    for (i = 0; i < 5; i++)
+    {
+        if (field_0[i])
+            delete field_0[i];
+    }
+    for (i = 0; i < 100; i++)
+    {
+        if (field_14[i])
+            delete field_14[i];
+    }
+}
+
 // HYPOTHESIS: this is the constructor of an unnamed class (five dwords, two dword arguments kept
 // at +0x14 and +0x18, a word at +0x1c and a float at +0x20); with no class to name it is written
 // as a __fastcall function returning its object.
