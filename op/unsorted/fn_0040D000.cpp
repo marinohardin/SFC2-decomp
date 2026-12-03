@@ -3,7 +3,8 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-class tMinMaxFloat;
+#include "unsorted/sfcstreams.h"
+#include "unsorted/tValueBase.h"
 
 // HYPOTHESIS: parameter names and the int types, from the caller's declaration in
 // tSensorGroupSystem.cpp and the pushes here.
@@ -19,6 +20,21 @@ void fn_0040d1b5(tMinMaxFloat* value, int param_1);
 void fn_0040d327(tMinMaxFloat* value, int param_1, int param_3);
 void fn_0040d44d(const char* name, tMinMaxFloat* value, int param_1);
 void fn_0040d4a1(const char* name, tMinMaxFloat* value, int param_1);
+
+// HYPOTHESIS: parameter names and that the stream and the value are passed as references.
+// FUNCTION: STARFLEETOP 0x0040d0b2
+tSFCStream& fn_0040d0b2(tSFCStream& stream, tMinMaxFloat& value)
+{
+	int num;
+
+	stream.fn_0040d897(&num, 4, 1);
+	value.vfunction5((float)num);
+	stream.fn_0040d897(&num, 4, 1);
+	value.vfunction4((float)num);
+	stream.fn_0040d897(&num, 4, 1);
+	value.vfunction3((float)num);
+	return stream;
+}
 
 // FUNCTION: STARFLEETOP 0x0040d11a
 void fn_0040d11a(tMinMaxFloat* value, int param_1, int param_3, const char* name)
