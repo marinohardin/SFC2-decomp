@@ -15392,7 +15392,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00603c9a	function	fn_00603c9a		?fn_00603c9a@fn_006032e7_object@@QAEXHHH@Z	claim		none
 0x00603d4a	function	fn_00603d4a		??0fn_00603d4a_node@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z	claim		none
 0x00603d8f	function	fn_00603d8f		?fn_00603d8f@fn_00603d8f_object@@QAEXH@Z	claim		none
-0x00603dee	function	fn_00603dee					none
+0x00603dee	function	fn_00603dee		?erase@?$vector@PAXV?$allocator@PAX@std@@@std@@QAEPAPAXPAPAX@Z	add		none
 0x00603e24	function	fn_00603e24		?fn_00603e24@fn_00603e24_object@@QAEXH@Z	claim		none
 0x00603e35	function	fn_00603e35		?fn_00603e35@fn_00603351_vector@@QAEXXZ	claim		none
 0x00603e41	function	fn_00603e41					none
@@ -15741,7 +15741,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060de93	function	fn_0060de93		?fn_0060de93@@YAXPAD@Z	add		none
 0x0060def5	function	fn_0060def5					none
 0x0060df57	function	fn_0060df57					none
-0x0060df6e	function	fn_0060df6e					none
+0x0060df6e	function	fn_0060df6e		?fn_0060df6e@@YAPAXXZ	claim		none
 0x0060dfab	function	fn_0060dfab					none
 0x0060e006	function	fn_0060e006					none
 0x0060e061	function	fn_0060e061					none
@@ -15752,7 +15752,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060e173	function	fn_0060e173					none
 0x0060e219	function	fn_0060e219					none
 0x0060e2a9	function	fn_0060e2a9					none
-0x0060e2bf	function	fn_0060e2bf					none
+0x0060e2bf	function	fn_0060e2bf		?fn_0060e2bf@@YAXPAX@Z	add		none
 0x0060e30e	function	fn_0060e30e		?fn_0060e30e@@YAXAAVtSFCStream@@I@Z	callers		none
 0x0060e584	function	fn_0060e584					none
 0x0060e67a	function	tMissionMap::tMissionMap	tMissionMap				rtti

@@ -3,6 +3,8 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <vector>
+
 // HYPOTHESIS: a 32-bit flag; only the test against zero is seen.
 extern int g_00c3ac3c;
 
@@ -44,4 +46,25 @@ void fn_0060de73(int index)
 {
 	if (index != -1 && index < 0x12)
 		fn_0060de93(g_00c3a8f0[index]);
+}
+
+// HYPOTHESIS: a vector of pointers used as a stack, and the object last handed to
+// fn_0060e2bf; the element type is not recovered. The inlined size test is the library's
+// vector, so the call to 0x00603dee is taken to be its erase (other units call it fn_00603dee).
+extern std::vector<void*> g_00c3abd0;
+extern void* g_00c3ac40;
+
+void fn_0060e2bf(void* p);
+
+// FUNCTION: STARFLEETOP 0x0060df6e
+void* fn_0060df6e()
+{
+	void* p = 0;
+	if (!g_00c3abd0.empty())
+	{
+		p = g_00c3abd0.back();
+		g_00c3abd0.pop_back();
+	}
+	fn_0060e2bf(p);
+	return g_00c3ac40;
 }
