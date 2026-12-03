@@ -14,6 +14,7 @@ class tEntity_Astral_Sun : public tPhysicalEntity
 public:
 	tEntity_Astral_Sun();
 	virtual ~tEntity_Astral_Sun();
+	virtual int vfunction18();
 
 	int field_0x1bc;
 	double field_0x1c0;
@@ -28,4 +29,10 @@ tEntity_Astral_Sun::tEntity_Astral_Sun()
 	fClassification |= 0x10;
 	field_0x1c0 = 0.0;
 	field_0x1b4 = field_0x1b8 = 0x7d000;
+}
+
+// FUNCTION: STARFLEETOP 0x00410c38
+int tEntity_Astral_Sun::vfunction18()
+{
+	return 0x16;
 }
