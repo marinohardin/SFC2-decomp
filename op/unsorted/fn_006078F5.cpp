@@ -1,6 +1,6 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_006078F5.cpp
-// Functions: 0x006078f5 to 0x00607906, 2 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: reads a 24-bit little-endian value; the argument arrives in ecx and no class is known.
+// FUNCTION: STARFLEETOP 0x006078f5
+unsigned int __fastcall fn_006078f5(const unsigned char* p)
+{
+	return (((p[2] << 8) | p[1]) << 8) | p[0];
+}
