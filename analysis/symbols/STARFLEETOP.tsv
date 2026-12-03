@@ -3588,7 +3588,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046c52a	function	fn_0046c52a					none
 0x0046c5c5	function	fn_0046c5c5					none
 0x0046c62a	function	fn_0046c62a					none
-0x0046c678	function	fn_0046c678					none
+0x0046c678	function	fn_0046c678		?fn_0046c678@@YIXPAPBD@Z	claim		none
 0x0046c691	function	fn_0046c691	tState_Namespace_Medals::tState_Medals				vtable
 0x0046c697	function	fn_0046c697	tState_Namespace_Medals::tState_Medals				vtable
 0x0046c9e0	function	fn_0046c9e0					none
