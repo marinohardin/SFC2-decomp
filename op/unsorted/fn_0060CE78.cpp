@@ -8,6 +8,7 @@ class fn_0060cfe2_Object
 public:
 	fn_0060cfe2_Object();
 	~fn_0060cfe2_Object();
+	void fn_0060d0d4(int param_1);
 
 	char	pad000[0x1d4];
 };
@@ -20,6 +21,7 @@ class fn_0060ceba_Object
 public:
 	fn_0060ceba_Object();
 	~fn_0060ceba_Object();
+	void fn_0060cf1a(int param_1);
 
 	fn_0060cfe2_Object	*field_00;
 };
@@ -34,4 +36,11 @@ fn_0060ceba_Object::fn_0060ceba_Object()
 fn_0060ceba_Object::~fn_0060ceba_Object()
 {
 	delete field_00;
+}
+
+// HYPOTHESIS: the parameter and return types; the argument is only passed on.
+// FUNCTION: STARFLEETOP 0x0060cf1a
+void fn_0060ceba_Object::fn_0060cf1a(int param_1)
+{
+	field_00->fn_0060d0d4(param_1);
 }
