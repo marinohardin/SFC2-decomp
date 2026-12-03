@@ -2927,7 +2927,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00452e16	function	tStoresState::tFighterInfo::tFighterInfo	tStoresState::tFighterInfo				rtti
 0x00452ea6	function	fn_00452ea6					none
 0x00452ea7	function	fn_00452ea7					none
-0x00452ebd	function	fn_00452ebd					none
+0x00452ebd	function	fn_00452ebd		?fn_00452ebd@@YGJPBD0J@Z	claim		none
 0x00452f40	function	fn_00452f40	tIndividualShipSystem				vtable
 0x00452f97	function	fn_00452f97					none
 0x00452fdb	function	fn_00452fdb	tIndividualShipSystem				vtable
