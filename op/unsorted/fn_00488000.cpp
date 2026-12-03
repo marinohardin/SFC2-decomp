@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00488000.cpp
-// Functions: 0x0048806b to 0x004881a9, 3 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: the class has no name or RTTI evidence; only the member at +4 is shown by the bytes.
+class fn_004881a9_Object
+{
+public:
+    bool fn_004881a9(const fn_004881a9_Object& other) const;
+
+    int field_0;
+    int field_4;
+};
+
+// FUNCTION: STARFLEETOP 0x004881a9
+bool fn_004881a9_Object::fn_004881a9(const fn_004881a9_Object& other) const
+{
+    return field_4 < other.field_4;
+}

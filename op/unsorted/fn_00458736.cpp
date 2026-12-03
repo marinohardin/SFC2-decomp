@@ -1,6 +1,38 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00458736.cpp
-// Functions: 0x00458736 to 0x00458b0c, 16 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: six pairs of a key and a value.
+extern int g_00842c40[6][2];
+
+// FUNCTION: STARFLEETOP 0x00458780
+int* fn_00458780(int key)
+{
+	for (int i = 0; i < 6; i++) {
+		if (g_00842c40[i][0] == key)
+			return &g_00842c40[i][1];
+	}
+	return 0;
+}
+
+// HYPOTHESIS: a constructor (it returns `this`) of a class the exe gives no name; the types of
+// its members are guesses, and the ones not written here are padding.
+class fn_004587a5_Object
+{
+public:
+	fn_004587a5_Object();
+
+	char m00;
+	char m01;
+	long m04;
+	char m08;
+	long m0c;
+	char m10[2];
+	char m12;
+};
+
+// FUNCTION: STARFLEETOP 0x004587a5
+fn_004587a5_Object::fn_004587a5_Object()
+{
+	m01 = 0;
+	m04 = 1;
+	m08 = 0;
+	m0c = 0;
+	m12 = 0;
+}
