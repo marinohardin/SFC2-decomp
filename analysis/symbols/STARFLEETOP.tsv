@@ -1608,7 +1608,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00430505	function	fn_00430505	t3DVisual_Model	?vfunction27@t3DVisual_Model@@QAEMXZ	claim		none
 0x0043051b	function	fn_0043051b					none
 0x0043052c	function	fn_0043052c					none
-0x004307c5	function	fn_004307c5					none
+0x004307c5	function	fn_004307c5		?fn_004307c5@@YAPADXZ	claim		none
 0x0043080d	function	fn_0043080d					none
 0x00430837	function	fn_00430837					none
 0x0043085e	function	fn_0043085e					none

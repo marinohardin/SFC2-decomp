@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004307C5.cpp
-// Functions: 0x004307c5 to 0x004307c5, 1 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: the type of the object at 0x00798618 is unknown; only its address is used here.
+extern char g_00798618[];
+
+// FUNCTION: STARFLEETOP 0x004307c5
+char* fn_004307c5()
+{
+	return g_00798618;
+}
