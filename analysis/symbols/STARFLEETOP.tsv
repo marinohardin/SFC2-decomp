@@ -15733,7 +15733,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060d6cc	function	fn_0060d6cc					none
 0x0060d757	function	fn_0060d757					none
 0x0060d7c1	thunk	fn_0060d7c1					none
-0x0060d7c6	function	fn_0060d7c6					none
+0x0060d7c6	function	fn_0060d7c6		?fn_0060d7c6@@YAXXZ	claim		none
 0x0060d7d9	function	tSession::~tSession	tSession				rtti
 0x0060ddd3	function	fn_0060ddd3					none
 0x0060de50	function	fn_0060de50					none
@@ -15748,7 +15748,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060e0cf	function	fn_0060e0cf					none
 0x0060e11e	function	fn_0060e11e		?fn_0060e11e@@YAPAVC_0060e11e@@XZ	callers		none
 0x0060e124	function	fn_0060e124					none
-0x0060e135	function	fn_0060e135					none
+0x0060e135	function	fn_0060e135		?fn_0060e135@@YAXXZ	add		none
 0x0060e173	function	fn_0060e173					none
 0x0060e219	function	fn_0060e219					none
 0x0060e2a9	function	fn_0060e2a9					none
