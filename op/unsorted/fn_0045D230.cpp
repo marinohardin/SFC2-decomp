@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 extern float g_008438ac[];
+void fn_004d319b( long arg1, float arg2 );
 
 // HYPOTHESIS: the symbol table gives these member functions no class; only the members used here
 // are declared, and their types are read from the accesses.
@@ -50,6 +51,22 @@ fn_0045d3ad_Object::fn_0045d3ad_Object()
 	fn_0045d34b(g_008438ac[7]);
 	fn_0045d4bb(1.0f);
 	fn_0045d476(1.0f);
+}
+
+// FUNCTION: STARFLEETOP 0x0045d34b
+void fn_0045d3ad_Object::fn_0045d34b(float value)
+{
+	long old = m30;
+	for (m30 = 1; m30 < 11; m30++) {
+		if (value >= g_008438ac[m30]) {
+			break;
+		}
+	}
+	m00 = g_008438ac[m30];
+	m04 = 1.0f / m00 * m34;
+	if (m30 != old) {
+		fn_004d319b((long)"DesireGameSpeed", (float)m30);
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0045d3ad
