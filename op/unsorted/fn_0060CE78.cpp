@@ -9,6 +9,7 @@ public:
 	fn_0060cfe2_Object();
 	~fn_0060cfe2_Object();
 	void fn_0060d0d4(int param_1);
+	void fn_0060d1bb(int param_1);
 
 	char	pad000[0x1d4];
 };
@@ -22,6 +23,7 @@ public:
 	fn_0060ceba_Object();
 	~fn_0060ceba_Object();
 	void fn_0060cf1a(int param_1);
+	void fn_0060cf28(int param_1);
 
 	fn_0060cfe2_Object	*field_00;
 };
@@ -43,4 +45,12 @@ fn_0060ceba_Object::~fn_0060ceba_Object()
 void fn_0060ceba_Object::fn_0060cf1a(int param_1)
 {
 	field_00->fn_0060d0d4(param_1);
+}
+
+// HYPOTHESIS: a member forwarding to the held object, like 0x0060cf1a; the parameter and return
+// types are unknown, the argument is only passed on.
+// FUNCTION: STARFLEETOP 0x0060cf28
+void fn_0060ceba_Object::fn_0060cf28(int param_1)
+{
+	field_00->fn_0060d1bb(param_1);
 }

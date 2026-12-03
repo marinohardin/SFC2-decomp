@@ -15710,7 +15710,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060cef7	function	fn_0060cef7					none
 0x0060cf03	function	fn_0060cf03		??1fn_0060ceba_Object@@QAE@XZ	claim		none
 0x0060cf1a	function	fn_0060cf1a		?fn_0060cf1a@fn_0060ceba_Object@@QAEXH@Z	claim		none
-0x0060cf28	function	fn_0060cf28					none
+0x0060cf28	function	fn_0060cf28		?fn_0060cf28@fn_0060ceba_Object@@QAEXH@Z	claim		none
 0x0060cf36	function	tTexBmp::~tTexBmp	tTexBmp				rtti
 0x0060cfe2	function	fn_0060cfe2					none
 0x0060d066	function	fn_0060d066					none
