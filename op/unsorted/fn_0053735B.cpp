@@ -9,6 +9,7 @@ class fn_0053735b_Object
 {
 public:
     fn_0053735b_Object();
+    void fn_00537379(const float *values);
 
     float m00;
     float m04;
@@ -27,5 +28,17 @@ fn_0053735b_Object::fn_0053735b_Object()
     m00 = 0.0f;
     m04 = 0.0f;
     m08 = 0.0f;
+    m1c = 0.0f;
+}
+
+// HYPOTHESIS: a member of the same class as the constructor above (same unit, same offsets 0x00
+// to 0x1c); the argument is taken to point at three floats.
+// FUNCTION: STARFLEETOP 0x00537379
+void fn_0053735b_Object::fn_00537379(const float *values)
+{
+    m00 = values[0];
+    m04 = values[1];
+    m08 = values[2];
+    m18 = 0;
     m1c = 0.0f;
 }
