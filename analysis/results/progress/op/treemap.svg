@@ -120,7 +120,7 @@
 <rect x="217.0" y="302.2" width="29.4" height="29.9" fill="#333633"><title>unsorted/fn_0052D000.cpp: 0.0% of 4,090 bytes</title></rect>
 <rect x="217.0" y="332.0" width="29.4" height="29.8" fill="#344234"><title>unsorted/fn_004B7000.cpp: 13.4% of 4,077 bytes</title></rect>
 <rect x="217.0" y="361.8" width="29.4" height="29.7" fill="#333633"><title>unsorted/tMapSettings.cpp: 0.0% of 4,073 bytes</title></rect>
-<rect x="217.0" y="391.6" width="29.4" height="29.7" fill="#333633"><title>unsorted/tState_Namespace_VesselLibrary__tState_VesselLibrary.cpp: 0.0% of 4,073 bytes</title></rect>
+<rect x="217.0" y="391.6" width="29.4" height="29.7" fill="#343a34"><title>unsorted/tState_Namespace_VesselLibrary__tState_VesselLibrary.cpp: 5.0% of 4,073 bytes</title></rect>
 <rect x="217.0" y="421.3" width="29.4" height="29.7" fill="#333633"><title>unsorted/fn_005BB000.cpp: 0.0% of 4,069 bytes</title></rect>
 <rect x="217.0" y="451.0" width="29.4" height="29.7" fill="#344034"><title>unsorted/fn_004B9000.cpp: 10.8% of 4,066 bytes</title></rect>
 <rect x="217.0" y="480.7" width="29.4" height="29.7" fill="#3b803b"><title>unsorted/fn_006E3000.cpp: 82.6% of 4,062 bytes</title></rect>
@@ -271,7 +271,7 @@
 <rect x="691.2" y="1.0" width="24.7" height="25.9" fill="#00d000"><title>unsorted/fn_0060C000.cpp: 100.0% of 2,977 bytes</title></rect>
 <rect x="715.9" y="1.0" width="24.7" height="25.9" fill="#333633"><title>unsorted/fn_0069A000.cpp: 0.0% of 2,972 bytes</title></rect>
 <rect x="740.6" y="1.0" width="24.6" height="25.9" fill="#333633"><title>unsorted/fn_00428417.cpp: 0.0% of 2,958 bytes</title></rect>
-<rect x="765.2" y="1.0" width="24.6" height="25.9" fill="#333633"><title>unsorted/tPanelMgr__tClearOnNextClickScene.cpp: 0.0% of 2,958 bytes</title></rect>
+<rect x="765.2" y="1.0" width="24.6" height="25.9" fill="#333833"><title>unsorted/tPanelMgr__tClearOnNextClickScene.cpp: 2.2% of 2,958 bytes</title></rect>
 <rect x="789.8" y="1.0" width="24.5" height="25.9" fill="#333633"><title>unsorted/fn_006BF000.cpp: 0.0% of 2,948 bytes</title></rect>
 <rect x="814.3" y="1.0" width="24.5" height="25.9" fill="#00d000"><title>unsorted/tListBox_Base.cpp: 100.0% of 2,946 bytes</title></rect>
 <rect x="838.7" y="1.0" width="24.5" height="25.9" fill="#333633"><title>unsorted/fn_00725000.cpp: 0.0% of 2,945 bytes</title></rect>
@@ -342,7 +342,7 @@
 <rect x="738.0" y="50.9" width="22.8" height="23.4" fill="#333633"><title>unsorted/tState_Namespace_SingleCampaignScreen__tState_SingleCampaignScreen.cpp: 0.0% of 2,485 bytes</title></rect>
 <rect x="760.8" y="50.9" width="22.8" height="23.4" fill="#3a763a"><title>unsorted/tBattles.cpp: 72.0% of 2,482 bytes</title></rect>
 <rect x="783.6" y="50.9" width="22.7" height="23.4" fill="#333633"><title>unsorted/tMachine.cpp: 0.0% of 2,469 bytes</title></rect>
-<rect x="806.2" y="50.9" width="22.6" height="23.4" fill="#333633"><title>unsorted/tFader.cpp: 0.0% of 2,462 bytes</title></rect>
+<rect x="806.2" y="50.9" width="22.6" height="23.4" fill="#354435"><title>unsorted/tFader.cpp: 15.7% of 2,462 bytes</title></rect>
 <rect x="828.8" y="50.9" width="22.4" height="23.4" fill="#333633"><title>unsorted/fn_0060F600.cpp: 0.0% of 2,445 bytes</title></rect>
 <rect x="851.3" y="50.9" width="22.4" height="23.4" fill="#333633"><title>unsorted/fn_00691000.cpp: 0.0% of 2,443 bytes</title></rect>
 <rect x="873.7" y="50.9" width="22.4" height="23.4" fill="#333833"><title>unsorted/fn_00526000.cpp: 2.8% of 2,435 bytes</title></rect>
@@ -541,7 +541,7 @@
 <rect x="521.4" y="542.2" width="18.7" height="19.0" fill="#333633"><title>unsorted/tMetaSpecLoader__tMetaSpecSettings.cpp: 0.0% of 1,651 bytes</title></rect>
 <rect x="521.4" y="561.1" width="18.7" height="19.0" fill="#333633"><title>unsorted/fn_00714380.cpp: 0.0% of 1,650 bytes</title></rect>
 <rect x="521.4" y="580.1" width="18.7" height="18.9" fill="#333633"><title>unsorted/fn_005E08AA.cpp: 0.0% of 1,645 bytes</title></rect>
-<rect x="540.1" y="136.2" width="18.8" height="18.7" fill="#333633"><title>unsorted/tBucket.cpp: 0.0% of 1,642 bytes</title></rect>
+<rect x="540.1" y="136.2" width="18.8" height="18.7" fill="#3c823c"><title>unsorted/tBucket.cpp: 85.2% of 1,642 bytes</title></rect>
 <rect x="558.9" y="136.2" width="18.8" height="18.7" fill="#333633"><title>unsorted/fn_004CEA3A.cpp: 0.0% of 1,640 bytes</title></rect>
 <rect x="577.7" y="136.2" width="18.8" height="18.7" fill="#343f34"><title>unsorted/fn_004AD000.cpp: 10.6% of 1,638 bytes</title></rect>
 <rect x="596.5" y="136.2" width="18.7" height="18.7" fill="#333633"><title>unsorted/fn_0055A000.cpp: 0.0% of 1,633 bytes</title></rect>
@@ -570,7 +570,7 @@
 <rect x="540.1" y="192.7" width="17.8" height="18.9" fill="#375937"><title>unsorted/fn_005109D2.cpp: 39.7% of 1,561 bytes</title></rect>
 <rect x="540.1" y="211.5" width="17.8" height="18.8" fill="#333633"><title>unsorted/fn_00698000.cpp: 0.0% of 1,558 bytes</title></rect>
 <rect x="540.1" y="230.4" width="17.8" height="18.8" fill="#333933"><title>unsorted/fn_005D3C8B.cpp: 3.6% of 1,556 bytes</title></rect>
-<rect x="540.1" y="249.2" width="17.8" height="18.8" fill="#333633"><title>unsorted/nAsyncMapProcedures__tTurnBreak.cpp: 0.0% of 1,553 bytes</title></rect>
+<rect x="540.1" y="249.2" width="17.8" height="18.8" fill="#343e34"><title>unsorted/nAsyncMapProcedures__tTurnBreak.cpp: 9.4% of 1,553 bytes</title></rect>
 <rect x="540.1" y="267.9" width="17.8" height="18.7" fill="#333633"><title>unsorted/tHeavyPhotonTube.cpp: 0.0% of 1,549 bytes</title></rect>
 <rect x="540.1" y="286.6" width="17.8" height="18.7" fill="#333633"><title>unsorted/tFx_FusionCannon.cpp: 0.0% of 1,546 bytes</title></rect>
 <rect x="540.1" y="305.3" width="17.8" height="18.6" fill="#333633"><title>unsorted/fn_0049C000.cpp: 0.0% of 1,537 bytes</title></rect>
@@ -707,7 +707,7 @@
 <rect x="575.4" y="474.7" width="16.3" height="15.6" fill="#333633"><title>unsorted/nSwitch__tAddress.cpp: 0.0% of 1,187 bytes</title></rect>
 <rect x="575.4" y="490.3" width="16.3" height="15.6" fill="#333633"><title>unsorted/tAITBombOfficer.cpp: 0.0% of 1,186 bytes</title></rect>
 <rect x="575.4" y="505.9" width="16.3" height="15.6" fill="#333833"><title>unsorted/fn_004DA000.cpp: 1.9% of 1,184 bytes</title></rect>
-<rect x="575.4" y="521.5" width="16.3" height="15.6" fill="#333633"><title>unsorted/tFighterSpecEntry.cpp: 0.0% of 1,184 bytes</title></rect>
+<rect x="575.4" y="521.5" width="16.3" height="15.6" fill="#354635"><title>unsorted/tFighterSpecEntry.cpp: 18.3% of 1,184 bytes</title></rect>
 <rect x="575.4" y="537.0" width="16.3" height="15.5" fill="#333633"><title>unsorted/t2DMapControl.cpp: 0.0% of 1,181 bytes</title></rect>
 <rect x="575.4" y="552.6" width="16.3" height="15.5" fill="#3b7e3b"><title>unsorted/fn_004C5B85.cpp: 80.4% of 1,180 bytes</title></rect>
 <rect x="575.4" y="568.1" width="16.3" height="15.5" fill="#3c893c"><title>unsorted/tCampaignState.cpp: 93.3% of 1,177 bytes</title></rect>
@@ -3353,14 +3353,14 @@
 </g>
 <g><title>Meta/Servers</title>
 <rect x="986.7" y="319.6" width="44.2" height="43.3" fill="#333633"><title>Meta/Servers/Mission/AsynchMissionProcedures/AsyncMissionProcedures_ChooseMissionProcedure.cpp: 0.0% of 9,101 bytes</title></rect>
-<rect x="1030.8" y="319.6" width="40.8" height="43.3" fill="#333733"><title>Meta/Servers/Map/MapCtlrS.cpp: 1.3% of 8,404 bytes</title></rect>
+<rect x="1030.8" y="319.6" width="40.8" height="43.3" fill="#343e34"><title>Meta/Servers/Map/MapCtlrS.cpp: 8.8% of 8,404 bytes</title></rect>
 <rect x="1071.6" y="319.6" width="39.1" height="43.3" fill="#333833"><title>Meta/Servers/Score/AsyncScoreProcedures/AsyncScoreProcedures_MissionComplete.cpp: 2.1% of 8,055 bytes</title></rect>
-<rect x="986.7" y="362.8" width="35.3" height="44.5" fill="#333633"><title>Meta/Servers/Mission/AsynchMissionProcedures/AsyncMissionProcedures_MatchCharacterProcedure.cpp: 0.0% of 7,501 bytes</title></rect>
+<rect x="986.7" y="362.8" width="35.3" height="44.5" fill="#333733"><title>Meta/Servers/Mission/AsynchMissionProcedures/AsyncMissionProcedures_MatchCharacterProcedure.cpp: 0.9% of 7,501 bytes</title></rect>
 <rect x="986.7" y="407.4" width="35.3" height="32.6" fill="#333633"><title>Meta/Servers/Character/AsyncCharacterProcedures/AsyncCharacterProcedures_CreateAICharacter.cpp: 0.0% of 5,488 bytes</title></rect>
 <rect x="986.7" y="440.0" width="35.3" height="26.0" fill="#333633"><title>Meta/Servers/Character/AsyncCharacterProcedures/AsyncCharacterProcedures_CreateCharacter.cpp: 0.0% of 4,381 bytes</title></rect>
-<rect x="1022.0" y="362.8" width="32.3" height="24.9" fill="#333633"><title>Meta/Servers/Mission/AsynchMissionProcedures/TaskDetermineMissionList.cpp: 0.0% of 3,833 bytes</title></rect>
+<rect x="1022.0" y="362.8" width="32.3" height="24.9" fill="#343d34"><title>Meta/Servers/Mission/AsynchMissionProcedures/TaskDetermineMissionList.cpp: 7.8% of 3,833 bytes</title></rect>
 <rect x="1054.3" y="362.8" width="28.4" height="24.9" fill="#364f36"><title>Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp: 27.8% of 3,363 bytes</title></rect>
-<rect x="1082.7" y="362.8" width="28.0" height="24.9" fill="#333633"><title>Meta/Servers/Mission/AsynchMissionProcedures/TaskPrepareMatchedMission.cpp: 0.0% of 3,319 bytes</title></rect>
+<rect x="1082.7" y="362.8" width="28.0" height="24.9" fill="#344134"><title>Meta/Servers/Mission/AsynchMissionProcedures/TaskPrepareMatchedMission.cpp: 12.0% of 3,319 bytes</title></rect>
 <rect x="1022.0" y="387.7" width="22.7" height="23.0" fill="#333633"><title>Meta/Servers/WonLogon.cpp: 0.0% of 2,486 bytes</title></rect>
 <rect x="1022.0" y="410.7" width="22.7" height="20.6" fill="#333633"><title>Meta/Servers/Ship/MetaSpecLoader.cpp: 0.0% of 2,221 bytes</title></rect>
 <rect x="1022.0" y="431.3" width="22.7" height="19.6" fill="#333633"><title>Meta/Servers/Mission/AsynchMissionProcedures/TaskAssignTeams.cpp: 0.0% of 2,116 bytes</title></rect>
