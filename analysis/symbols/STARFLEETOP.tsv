@@ -10361,7 +10361,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005576e7	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse::~tScrapShipsResponse	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse				fid
 0x0055771c	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsRequest	nStoredProcedureArguments::tScrapShipsRequest				rtti
 0x00557735	thunk	fn_00557735					none
-0x0055773a	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsRequest	nStoredProcedureArguments::tScrapShipsRequest				rtti
+0x0055773a	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsRequest	nStoredProcedureArguments::tScrapShipsRequest	??0tScrapShipsRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@@Z	add		rtti
 0x005577ba	function	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse::~tCreateShipsResponse	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse				rtti
 0x005577fe	function	nStoredProcedureArguments::tCreateShipsRequest::~tCreateShipsRequest	nStoredProcedureArguments::tCreateShipsRequest				rtti
 0x00557842	function	fn_00557842					none
@@ -10671,7 +10671,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055e750	function	nStoredProcedureArguments::tRequestPostMissionTeamUpdate::~tRequestPostMissionTeamUpdate	nStoredProcedureArguments::tRequestPostMissionTeamUpdate				rtti
 0x0055e7a6	function	fn_0055e7a6	nStoredProcedureArguments::tRequestPostMissionTeamUpdate				vtable
 0x0055e811	function	fn_0055e811	nStoredProcedureArguments::tRequestPostMissionTeamUpdate				vtable
-0x0055e877	function	fn_0055e877					none
+0x0055e877	function	fn_0055e877		?fn_0055e877@tScrapShipsRequest@nStoredProcedureArguments@@QAEAAJXZ	add		none
 0x0055e87b	function	fn_0055e87b					none
 0x0055e896	function	fn_0055e896					none
 0x0055e89a	function	fn_0055e89a					none
@@ -12479,7 +12479,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a7059	function	nAsyncEconomyProcedures::tTurnBreak::scalar_deleting_destructor	nAsyncEconomyProcedures::tTurnBreak	??_GtTurnBreak@nAsyncEconomyProcedures@@UAEPAXI@Z	claim		rtti
 0x005a7075	function	nAsyncEconomyProcedures::tTurnBreak::~tTurnBreak	nAsyncEconomyProcedures::tTurnBreak	??1tTurnBreak@nAsyncEconomyProcedures@@UAE@XZ	claim		rtti
 0x005a710e	function	fn_005a710e		?fn_005a710e@tTurnBreak@nAsyncEconomyProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
-0x005a71c4	function	fn_005a71c4					none
+0x005a71c4	function	fn_005a71c4		?fn_005a71c4@tTurnBreak@nAsyncEconomyProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x005a7296	function	fn_005a7296					none
 0x005a7358	function	fn_005a7358					none
 0x005a73dc	function	fn_005a73dc					none
@@ -12509,7 +12509,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a7f87	function	fn_005a7f87					none
 0x005a7fee	function	fn_005a7fee		?fn_005a7fee@tEconomyRelayS@@QAEJJ@Z	add		none
 0x005a8000	function	fn_005a8000		?fn_005a8000@tEconomyRelayS@@QAEJXZ	add		none
-0x005a8004	function	fn_005a8004					none
+0x005a8004	function	fn_005a8004		?fn_005a8004@tEconomyRelayS@@QAEJXZ	add		none
 0x005a8027	function	fn_005a8027					none
 0x005a804a	function	fn_005a804a					none
 0x005a816f	function	fn_005a816f					none

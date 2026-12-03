@@ -7,6 +7,8 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tCurrentTime.h"
+#include "Common/Settings.h"
+#include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
 
 // Name from the exe's RTTI; destructor 0x005b67cf.
 // HYPOTHESIS: derived from tStreamable; the size follows the offsets in tTurnBreak.
@@ -59,7 +61,27 @@ namespace nStoredProcedureArguments
 		virtual void StreamIn( nDataStore::tInput& input );
 	};
 
+	// Name from the exe's RTTI. The destructor is the implicit one.
+	class tScrapShipsRequest : public nSwitch::tRequestWithResponse
+	{
+	public:
+		tScrapShipsRequest( tSmartPtr<tObject_005d3679> replyAddress );
+
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void StreamIn( nDataStore::tInput& input );
+
+		// HYPOTHESIS: 0x005a71c4 stores the relay's value through the result.
+		int32& fn_0055e877();
+
+		// HYPOTHESIS: the size is the stack frame's of 0x005a71c4; member names are not recovered.
+		int32 field_18;
+		int32 field_1c;
+	};
+
 };
+
+// HYPOTHESIS: fn_005d481f returns the server settings; name not known.
+tSettings* fn_005d481f();
 
 // Name from the exe's RTTI. Only the members tTurnBreak calls are declared.
 // HYPOTHESIS: fn_005a7fee and fn_005a8000, which follow the relay's own functions, are members
@@ -69,6 +91,8 @@ class tEconomyRelayS
 public:
 	int32 fn_005a7fee( int32 param_1 );
 	int32 fn_005a8000();
+	// HYPOTHESIS: 0x005a71c4 passes the result on in a tScrapShipsRequest.
+	int32 fn_005a8004();
 	// HYPOTHESIS: 0x005a710e calls 0x005a2b23 on the relay with the announced turn.
 	void fn_005a2b23( int32 param_1 );
 };
@@ -87,6 +111,8 @@ namespace nAsyncEconomyProcedures
 		void fn_005a75a2();
 		// HYPOTHESIS: a callback for the turn announcement, shaped like the client procedures'.
 		void fn_005a710e( const nDataStore::tBuffer* buffer );
+		// HYPOTHESIS: a callback with an unused argument; the body returns with ret 4.
+		void fn_005a71c4( const nDataStore::tBuffer* buffer );
 
 	protected:
 		// HYPOTHESIS: the relay the procedure belongs to.
@@ -125,6 +151,25 @@ void tTurnBreak::fn_005a710e( const nDataStore::tBuffer* buffer )
 	// fn_00719580's result is likely a second argument of the request's constructor instead.
 	nStoredProcedureArguments::tCloseBidsRequest request( fn_00719490( fn_00719580( 2 ) ) );
 	field_1c->fn_00714020( field_4c.Get(), 0x39, &request );
+}
+
+// FUNCTION: STARFLEETOP 0x005a71c4
+void tTurnBreak::fn_005a71c4( const nDataStore::tBuffer* buffer )
+{
+	fn_00719050();
+
+	// HYPOTHESIS: written with AsyncProcedure.h's declarations, as 0x005a710e is.
+	nStoredProcedureArguments::tScrapShipsRequest request( fn_00719490( fn_00719580( 3 ) ) );
+	request.fn_0055e877() = field_44->fn_005a8004();
+
+	{
+		std::string key( "Economy/Auction/Ship/MaximumAge" );
+		// HYPOTHESIS: 0x0055e613 is a folded accessor, known in the symbol table under
+		// tSellShipRequest.
+		fn_005d481f()->GetValue( key, (long*)&reinterpret_cast<nStoredProcedureArguments::tSellShipRequest&>( request ).fn_0055e613() );
+	}
+
+	field_1c->fn_00714020( field_4c.Get(), 0x3a, &request );
 }
 
 // FUNCTION: STARFLEETOP 0x005a75a2
