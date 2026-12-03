@@ -126,10 +126,10 @@ public:
 	void fn_005a2b23( int32 param_1 );
 };
 
-namespace nAsyncEconomyProcedures
-{
 
-	class tTurnBreak : public nSwitch::tAsyncProcedure
+
+
+namespace nAsyncEconomyProcedures { class tTurnBreak : public nSwitch::tAsyncProcedure
 	{
 	public:
 		virtual ~tTurnBreak();
@@ -161,12 +161,12 @@ using namespace nAsyncEconomyProcedures;
 
 // FUNCTION: STARFLEETOP 0x005a7059
 // FUNCTION: STARFLEETOP 0x005a7075
-tTurnBreak::~tTurnBreak()
+nAsyncEconomyProcedures::tTurnBreak::~tTurnBreak()
 {
 }
 
 // FUNCTION: STARFLEETOP 0x005a710e
-void tTurnBreak::fn_005a710e( const nDataStore::tBuffer* buffer )
+void nAsyncEconomyProcedures::tTurnBreak::fn_005a710e( const nDataStore::tBuffer* buffer )
 {
 	nDataStore::tInput input( buffer );
 	input >> field_9c;
@@ -185,7 +185,7 @@ void tTurnBreak::fn_005a710e( const nDataStore::tBuffer* buffer )
 }
 
 // FUNCTION: STARFLEETOP 0x005a71c4
-void tTurnBreak::fn_005a71c4( const nDataStore::tBuffer* buffer )
+void nAsyncEconomyProcedures::tTurnBreak::fn_005a71c4( const nDataStore::tBuffer* buffer )
 {
 	fn_00719050();
 
@@ -204,7 +204,7 @@ void tTurnBreak::fn_005a71c4( const nDataStore::tBuffer* buffer )
 }
 
 // FUNCTION: STARFLEETOP 0x005a7296
-void tTurnBreak::fn_005a7296( const nDataStore::tBuffer* buffer )
+void nAsyncEconomyProcedures::tTurnBreak::fn_005a7296( const nDataStore::tBuffer* buffer )
 {
 	nDataStore::tInput input( buffer );
 	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse response( 0 );
@@ -220,7 +220,7 @@ void tTurnBreak::fn_005a7296( const nDataStore::tBuffer* buffer )
 }
 
 // FUNCTION: STARFLEETOP 0x005a75a2
-void tTurnBreak::fn_005a75a2()
+void nAsyncEconomyProcedures::tTurnBreak::fn_005a75a2()
 {
 	field_50 = field_44->fn_005a7fee( field_50 );
 	if ( field_50 != field_44->fn_005a8000() )

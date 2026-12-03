@@ -1,10 +1,10 @@
 #include "Switch/AsyncProcedure.h"
 #include "unsorted/tPoliticalTensionMatrix.h"
 
-namespace nAsyncMapProcedures
-{
 
-class tTurnBreak : public nSwitch::tAsyncProcedure
+
+
+namespace nAsyncMapProcedures { class tTurnBreak : public nSwitch::tAsyncProcedure
 {
 public:
     void fn_005b46d2();
@@ -19,7 +19,7 @@ private:
 };
 
 // FUNCTION: STARFLEETOP 0x005b46d2
-void tTurnBreak::fn_005b46d2()
+void nAsyncMapProcedures::tTurnBreak::fn_005b46d2()
 {
     typedef tPoliticalTensionMatrix::tPoliticalTensionVector tVector;
     typedef tVector::tPoliticalTension tTension;
