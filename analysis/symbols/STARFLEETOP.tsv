@@ -12,7 +12,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040135f	function	fn_0040135f					none
 0x004013f0	function	fn_004013f0					none
 0x0040147b	function	fn_0040147b					none
-0x004014e1	function	fn_004014e1		?fn_004014e1@@YAXHPBD@Z	callers		none
+0x004014e1	function	fn_004014e1		?fn_004014e1@@YAXPAUHWND__@@PBD@Z	claim		none
 0x0040156f	function	fn_0040156f		?fn_0040156f@@YAXPAVtView3D@@PBD@Z	callers		none
 0x0040163a	function	fn_0040163a		?fn_0040163a@@YIHPAVfn_0040163a_Object@@@Z	claim		none
 0x0040164c	function	fn_0040164c		?fn_0040164c@@YIHPAVfn_0040163a_Object@@@Z	claim		none

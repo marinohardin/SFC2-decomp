@@ -1,4 +1,22 @@
 #include <windows.h>
+#include <string.h>
+
+// HYPOTHESIS: the name and return type are not known; clears the window to black and writes the
+// text in white at its centre.
+// FUNCTION: STARFLEETOP 0x004014e1
+void fn_004014e1( HWND window, const char *text )
+{
+	HDC dc = GetDC( window );
+	RECT rect;
+
+	GetClientRect( window, &rect );
+	FillRect( dc, &rect, (HBRUSH) GetStockObject( BLACK_BRUSH ) );
+	SetTextAlign( dc, TA_CENTER );
+	SetBkColor( dc, RGB( 0, 0, 0 ) );
+	SetTextColor( dc, RGB( 255, 255, 255 ) );
+	TextOut( dc, ( rect.right + rect.left ) / 2, ( rect.bottom + rect.top ) / 2, text, strlen( text ) );
+	ReleaseDC( window, dc );
+}
 
 // HYPOTHESIS: the class is not known. Only that slot 4 of its vftable returns a rectangle with
 // 32-bit sides is shown; slots 0 to 3 are not called here.
