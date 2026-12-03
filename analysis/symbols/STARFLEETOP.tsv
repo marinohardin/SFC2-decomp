@@ -15539,7 +15539,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00607d61	function	fn_00607d61		?fn_00607d61@@YAPAVfn_0060a54d_class@@XZ	callers		none
 0x00607dce	function	fn_00607dce		?fn_00607dce@@YAPAUfn_0060810e_entry@@XZ	claim		none
 0x00607dd4	function	tPanelMgr::tPanelMgr	tPanelMgr				rtti
-0x00607f98	function	tDropListData::tDropListData	tDropListData				rtti
+0x00607f98	function	tDropListData::tDropListData	tDropListData	??0tDropListData@@QAE@XZ	claim		rtti
 0x00607faa	function	tPanelMgr::scalar_deleting_destructor	tPanelMgr	?scalar_deleting_destructor@tPanelMgr@@QAEPAV1@E@Z	claim		claim
 0x00607fc6	thunk	fn_00607fc6					none
 0x00607fcb	thunk	fn_00607fcb					none
@@ -15601,7 +15601,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060a7ce	function	tPanelMgr::tClearOnNextClickScene::tClearOnNextClickScene	tPanelMgr::tClearOnNextClickScene				rtti
 0x0060a80b	function	fn_0060a80b	tPanelMgr::tClearOnNextClickScene				vtable
 0x0060a827	function	fn_0060a827					none
-0x0060a82b	function	tValue<tListData>::tValue<tListData>	tValue<tListData>				rtti
+0x0060a82b	function	tValue<tListData>::tValue<tListData>	tValue<tListData>	??0?$tValue@VtListData@@@@QAE@XZ	add		rtti
 0x0060a84f	function	fn_0060a84f					none
 0x0060a88f	function	fn_0060a88f					none
 0x0060a8b8	function	fn_0060a8b8		??1c_tPanelMgr_1b4@@QAE@XZ	callers		none
