@@ -3556,7 +3556,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046b96f	function	fn_0046b96f					none
 0x0046b995	function	fn_0046b995					none
 0x0046bacc	function	fn_0046bacc		?fn_0046bacc@fn_0046b6ac_Object@@QAEXXZ	claim		none
-0x0046bb11	function	fn_0046bb11					none
+0x0046bb11	function	fn_0046bb11		?fn_0046bb11@fn_0046b6ac_Object@@QAEXXZ	claim		none
 0x0046bb58	function	fn_0046bb58					none
 0x0046bb9c	function	fn_0046bb9c					none
 0x0046bc45	function	fn_0046bc45					none

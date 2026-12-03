@@ -2,12 +2,14 @@
 // Functions: 0x0046b650 to 0x0046bf4d, 22 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include <typeinfo>
 #include <vector>
 #include "Common/Object.h"
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tVisObject.h"
 
 class fn_0046b6ac_Object;
+class fn_0046bb58_Object;
 
 // HYPOTHESIS: tMapFrame is likely a tVisObject (0x64 bytes, as allocated; its unit holds
 // tObjBase's inline virtuals), but the call to slot 8 here sign-extends the four shorts to int,
@@ -64,6 +66,7 @@ public:
 	void fn_0046b830( int param1 );
 	void fn_0046bacc();
 	void fn_0046bb11();
+	void fn_0046bb9c( fn_0046bb58_Object item, int param2, int param3, bool param4, int param5 );
 	int m00;
 	tMapDisplay::tMapFrame* m04;
 	char m08[0x04];
@@ -165,6 +168,42 @@ void fn_0046b6ac_Object::fn_0046bacc()
 	while ( i-- != 0 )
 		delete fn_0046bacc_objects( m1c )[i];
 	fn_0046bacc_objects( m1c ).clear();
+}
+
+// HYPOTHESIS: the 0x1c-byte class whose copy constructor is 0x0046bb58; 0x0046bb9c takes it by
+// value and destroys it. Only the int at 0x04 is read here.
+class fn_0046bb58_Object {
+public:
+	fn_0046bb58_Object( const fn_0046bb58_Object& other );
+	~fn_0046bb58_Object();
+	int m00;
+	int m04;
+	char m08[0x14];
+};
+
+// HYPOTHESIS: the 0x2c-byte element of the vector walked by 0x0046bb11.
+struct fn_0046bb11_Entry {
+	int m00;
+	fn_0046bb58_Object m04;
+	int m20;
+	int m24;
+	bool m28;
+};
+
+// MATCH-ONLY: the call goes to 0x00533b6b, which returns the address of the member at 0x08 and
+// is named type_info::raw_name in the symbol table (identical bodies fold to one address).
+// HYPOTHESIS: the object at m00 holds the vector of entries there.
+inline std::vector< fn_0046bb11_Entry >& fn_0046bb11_entries( int object )
+{
+	return *(std::vector< fn_0046bb11_Entry >*)((const type_info*)object)->raw_name();
+}
+
+// FUNCTION: STARFLEETOP 0x0046bb11
+void fn_0046b6ac_Object::fn_0046bb11()
+{
+	std::vector< fn_0046bb11_Entry >& entries = fn_0046bb11_entries( m00 );
+	for ( std::vector< fn_0046bb11_Entry >::iterator it = entries.begin(); it != entries.end(); ++it )
+		fn_0046bb9c( it->m04, it->m20, it->m24, it->m28, it->m04.m04 );
 }
 
 // HYPOTHESIS: the symbol table gives no class for 0x0046bc50 or 0x0046bc72, and nothing shows
