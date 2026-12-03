@@ -11,6 +11,7 @@ class fn_005298b0_Object
 {
 public:
 	fn_005298b0_Object();
+	bool fn_00529937(const fn_005298b0_Object& other) const;
 	int m_field0;
 	int m_field4;
 	// HYPOTHESIS: a word the constructor leaves unset.
@@ -22,4 +23,13 @@ public:
 fn_005298b0_Object::fn_005298b0_Object()
 	: m_field0(0), m_field4(-1)
 {
+}
+
+// HYPOTHESIS: a member of the same class; it compares the two words the constructor sets.
+// FUNCTION: STARFLEETOP 0x00529937
+bool fn_005298b0_Object::fn_00529937(const fn_005298b0_Object& other) const
+{
+	if (m_field0 == other.m_field0 && m_field4 == other.m_field4)
+		return true;
+	return false;
 }
