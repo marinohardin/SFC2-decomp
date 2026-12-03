@@ -19,3 +19,17 @@ void fn_0060d7c6()
 	else
 		fn_0060d7d9();
 }
+
+// HYPOTHESIS: a 16-bit CRC step with polynomial 0x1021; parameter types from the loads.
+// FUNCTION: STARFLEETOP 0x0060de50
+unsigned int fn_0060de50(char c, unsigned int crc)
+{
+	for (int i = 0; i < 8; i++)
+	{
+		if (crc & 0x8000)
+			crc = (crc << 1) ^ 0x1021;
+		else
+			crc <<= 1;
+	}
+	return crc ^ c;
+}

@@ -15736,7 +15736,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060d7c6	function	fn_0060d7c6		?fn_0060d7c6@@YAXXZ	claim		none
 0x0060d7d9	function	tSession::~tSession	tSession				rtti
 0x0060ddd3	function	fn_0060ddd3					none
-0x0060de50	function	fn_0060de50					none
+0x0060de50	function	fn_0060de50		?fn_0060de50@@YAIDI@Z	claim		none
 0x0060de73	function	fn_0060de73					none
 0x0060de93	function	fn_0060de93					none
 0x0060def5	function	fn_0060def5					none
