@@ -47,3 +47,15 @@ void fn_005e49e3_Object::fn_005e4a01(int param_1, long param_2, int param_3, int
 	// HYPOTHESIS: the last two setters are bodies the linker shares with other classes.
 	((tMetaClientMapQueue*)this)->fn_0054b6cf(param_5);
 }
+
+// HYPOTHESIS: the object's class is declared only inside other units, so the word at +0x27a is
+// read through its address.
+class fn_0060a54d_class;
+fn_0060a54d_class* fn_00607d61();
+
+// FUNCTION: STARFLEETOP 0x005e4a3c
+int fn_005e4a3c()
+{
+	short* value = (short*)((char*)fn_00607d61() + 0x27a);
+	return *value + 0x71;
+}
