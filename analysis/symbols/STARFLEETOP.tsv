@@ -3196,7 +3196,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045d8a2	function	fn_0045d8a2					none
 0x0045d8b8	function	tState_Namespace_Academy::tState_Academy::tState_Academy	tState_Namespace_Academy::tState_Academy				rtti
 0x0045d8ca	function	fn_0045d8ca					none
-0x0045d908	function	fn_0045d908					none
+0x0045d908	function	fn_0045d908		?fn_0045d908@fn_0045d908_Object@@QAEXXZ	claim		none
 0x0045d942	function	fn_0045d942					none
 0x0045d95d	function	fn_0045d95d	tState_Campaign				vtable
 0x0045d963	function	fn_0045d963	tState_Campaign				vtable
