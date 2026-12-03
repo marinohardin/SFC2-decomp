@@ -13960,7 +13960,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005da317	function	fn_005da317					none
 0x005da3d9	function	fn_005da3d9					none
 0x005da44a	function	fn_005da44a					none
-0x005da49d	function	fn_005da49d					none
+0x005da49d	function	fn_005da49d		?fn_005da49d@fn_004d77ec_type@@QAEEXZ	claim		none
 0x005da4a0	function	fn_005da4a0					none
 0x005da4a4	function	fn_005da4a4					none
 0x005da4a8	function	fn_005da4a8					none
