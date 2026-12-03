@@ -3070,7 +3070,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00457fb4	function	tNetMsg_kAdjustSpeed::~tNetMsg_kAdjustSpeed	tNetMsg_kAdjustSpeed				rtti
 0x0045849e	function	fn_0045849e		??0fn_0045849e_Object@@QAE@XZ	claim		none
 0x004584ad	function	fn_004584ad		?fn_004584ad@fn_0045849e_Object@@QAEXXZ	claim		none
-0x004584d9	function	fn_004584d9					none
+0x004584d9	function	fn_004584d9		?fn_004584d9@fn_0045849e_Object@@QAEHPBD00J@Z	claim		none
 0x00458562	function	fn_00458562					none
 0x0045860b	function	fn_0045860b		?fn_0045860b@fn_0045849e_Object@@QAEHXZ	claim		none
 0x00458648	function	fn_00458648		?fn_00458648@fn_0045849e_Object@@QAEXPAKPAD@Z	claim		none
