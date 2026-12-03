@@ -22,12 +22,21 @@ void* __fastcall fn_005288a4(void* p)
 void __fastcall fn_005289c4(void* p);
 void __fastcall fn_005289fc(void* p);
 
+// HYPOTHESIS: the type of the pointees that 0x00528532 is called on; its one dword argument is of
+// unknown type.
+class fn_00528532_Object
+{
+public:
+    void fn_00528532(long a);
+};
+
 // HYPOTHESIS: the type of the hundred objects at +0x14, destroyed by 0x005289c4; the symbol table
 // gives that callee as a __fastcall function here, so the inline destructor forwards to it.
 class fn_005288cb_Element
 {
 public:
     ~fn_005288cb_Element() { fn_005289c4(this); }
+    fn_00528532_Object* field_0[5];
 };
 
 // HYPOTHESIS: the type of the member at +0x1a4, destroyed by 0x005289fc; its size is unknown.
@@ -43,7 +52,8 @@ class fn_005288cb_Object
 {
 public:
     ~fn_005288cb_Object();
-    void* field_0[5];
+    void fn_0052893f(long a);
+    fn_00528532_Object* field_0[5];
     fn_005288cb_Element* field_14[100];
     fn_005288cb_Member field_1a4;
 };
@@ -61,6 +71,28 @@ fn_005288cb_Object::~fn_005288cb_Object()
     {
         if (field_14[i])
             delete field_14[i];
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x0052893f
+void fn_005288cb_Object::fn_0052893f(long a)
+{
+    int i;
+    for (i = 0; i < 5; i++)
+    {
+        if (field_0[i])
+            field_0[i]->fn_00528532(a);
+    }
+    for (i = 0; i < 100; i++)
+    {
+        if (field_14[i])
+        {
+            for (int j = 0; j < 5; j++)
+            {
+                if (field_14[i]->field_0[j])
+                    field_14[i]->field_0[j]->fn_00528532(a);
+            }
+        }
     }
 }
 
