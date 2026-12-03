@@ -2,6 +2,12 @@
 
 #include "Tiger/tinifile.h"
 
+class tSFCStream;
+
+void fn_0040ecfd(char* text, tSFCStream& buf, unsigned char flags);
+void fn_0040e689(tSFCStream& buf);
+void fn_0040e9df(long* value, tSFCStream& buf, unsigned char flags, char* name);
+
 // HYPOTHESIS: the NEWDATA1.INI file, opened on first use; the flag records that it was tried
 extern char g_0090b511;
 extern tINIFile* g_0090b514;
@@ -28,4 +34,17 @@ long __stdcall fn_00452ebd(const char* sectionName, const char* key, long def)
 			return section->mGetInt32s(key, def);
 	}
 	return def;
+}
+
+// HYPOTHESIS: the second argument is not read; its type and meaning are unknown
+// FUNCTION: STARFLEETOP 0x00452f97
+long fn_00452f97(tSFCStream& buf, long param_2, unsigned char flags)
+{
+	char title[256];
+	fn_0040ecfd(title, buf, flags);
+	fn_0040e689(buf);
+	long id;
+	fn_0040e9df(&id, buf, flags, "fUniqueShipSystemID");
+	fn_0040e689(buf);
+	return id;
 }
