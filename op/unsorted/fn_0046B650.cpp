@@ -8,6 +8,7 @@
 #include "Common/Object.h"
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tVisObject.h"
+#include "unsorted/tSurface.h"
 
 class fn_0046b6ac_Object;
 class fn_0046bb58_Object;
@@ -287,4 +288,15 @@ tPoint fn_0046b6ac_Object::fn_0046bdbf( int column, int row )
 	point.x = (short)( column * width + halfWidth + m34.left );
 	point.y = (short)( row * height + halfHeight + m34.top );
 	return point;
+}
+
+// HYPOTHESIS: a free __stdcall function: it takes four stack arguments, loads ecx from the first
+// for each call and the symbol table gives no class. It draws the four edges of the rectangle.
+// FUNCTION: STARFLEETOP 0x0046beca
+void __stdcall fn_0046beca( tSurface* surface, const tRect* clip, int color, const tRect* rect )
+{
+	surface->fn_006757f0( color, rect->left, rect->top, rect->right, rect->top, 1, clip );
+	surface->fn_006757f0( color, rect->right, rect->top, rect->right, rect->bottom, 1, clip );
+	surface->fn_006757f0( color, rect->left, rect->bottom, rect->right, rect->bottom, 1, clip );
+	surface->fn_006757f0( color, rect->left, rect->top, rect->left, rect->bottom, 1, clip );
 }

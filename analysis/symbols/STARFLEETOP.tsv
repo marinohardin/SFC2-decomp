@@ -3565,7 +3565,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046bcbc	function	fn_0046bcbc					none
 0x0046bdbf	function	fn_0046bdbf		?fn_0046bdbf@fn_0046b6ac_Object@@QAE?AUtPoint@@HH@Z	claim		none
 0x0046be61	function	fn_0046be61					none
-0x0046beca	function	fn_0046beca					none
+0x0046beca	function	fn_0046beca		?fn_0046beca@@YGXPAVtSurface@@PBUtRect@@H1@Z	claim		none
 0x0046bf4d	function	fn_0046bf4d					none
 0x0046c055	function	fn_0046c055					none
 0x0046c0bd	function	fn_0046c0bd					none
