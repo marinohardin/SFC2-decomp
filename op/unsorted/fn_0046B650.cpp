@@ -31,17 +31,22 @@ extern fn_0046b742_Owner* g_00c690d0;
 // HYPOTHESIS: the symbol table gives no class for 0x0046b6ac, 0x0046b731 or 0x0046b742; they
 // are taken to be one class from their adjacency. The vector member at 0x1c is destroyed after
 // the destructor's call.
+// HYPOTHESIS: 0x0046b800 is also a member, from its adjacency and its store of the flag at 0x10.
 class fn_0046b6ac_Object {
 public:
 	~fn_0046b6ac_Object();
 	void fn_0046b731();
 	void fn_0046b742();
+	void fn_0046b800( int value );
 	char m00[0x04];
 	fn_0046b742_Item* m04;
-	char m08[0x08];
+	char m08[0x04];
+	int m0c;
 	bool m10;
 	char m11[0x0b];
 	fn_005717f7_vector m1c;
+	char m2c[0x28];
+	int m54;
 };
 
 // FUNCTION: STARFLEETOP 0x0046b6ac
@@ -60,4 +65,17 @@ void fn_0046b6ac_Object::fn_0046b742()
 		delete m04;
 		m04 = 0;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0046b800
+void fn_0046b6ac_Object::fn_0046b800( int value )
+{
+	if ( value == m0c || m0c == 0 )
+		m54 = 0;
+	else if ( value == 1 )
+		m54 = 1;
+	else
+		m54 = 2;
+	m0c = value;
+	m10 = true;
 }
