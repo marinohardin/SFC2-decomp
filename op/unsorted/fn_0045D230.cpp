@@ -11,6 +11,7 @@ class fn_0045d3ad_Object {
 public:
 	void fn_0045d34b(float value);
 	void fn_0045d3ad();
+	void fn_0045d3d9();
 
 	char m00[0x30];
 	long m30;
@@ -26,6 +27,16 @@ void fn_0045d3ad_Object::fn_0045d3ad()
 		m3c = 1;
 		m38 = m34;
 		m34 = 0.0f;
+		fn_0045d34b(g_008438ac[m30]);
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0045d3d9
+void fn_0045d3ad_Object::fn_0045d3d9()
+{
+	if (m3c != 0) {
+		m3c = 0;
+		m34 = m38;
 		fn_0045d34b(g_008438ac[m30]);
 	}
 }
