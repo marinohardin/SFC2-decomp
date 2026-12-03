@@ -6,25 +6,40 @@
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tVisObject.h"
 
-// HYPOTHESIS: the object held at +0x04; only its virtual destructor in slot 3 is used.
-class fn_0046b742_Item {
+class fn_0046b6ac_Object;
+
+// HYPOTHESIS: tMapFrame is likely a tVisObject (0x64 bytes, as allocated; its unit holds
+// tObjBase's inline virtuals), but the call to slot 8 here sign-extends the four shorts to int,
+// which tObjBase::vfunction9 as declared (short parameters) does not give. Only the slots used
+// are declared, and the size is kept. Its constructor (0x0046c3ed) takes the creating object.
+class tMapDisplay {
 public:
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual ~fn_0046b742_Item();
+	class tMapFrame {
+	public:
+		tMapFrame( fn_0046b6ac_Object* owner );
+		virtual void vfunction1();
+		virtual void vfunction2();
+		virtual void vfunction3();
+		virtual ~tMapFrame();
+		virtual void vfunction5();
+		virtual void vfunction6();
+		virtual void vfunction7();
+		virtual void vfunction8();
+		virtual void vfunction9( int left, int top, int right, int bottom );
+		char pad04[0x60];
+	};
 };
 
-// HYPOTHESIS: the object at 0x00c690d0; slot 5 takes the item and a flag. Other units declare
-// only non-virtual members for it.
+// HYPOTHESIS: the object at 0x00c690d0; slot 4 takes the frame, slot 5 the frame and a flag.
+// Other units declare only non-virtual members for it.
 class fn_0046b742_Owner {
 public:
 	virtual void vfunction1();
 	virtual void vfunction2();
 	virtual void vfunction3();
 	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6( fn_0046b742_Item* item, bool flag );
+	virtual void vfunction5( tMapDisplay::tMapFrame* frame );
+	virtual void vfunction6( tMapDisplay::tMapFrame* frame, bool flag );
 };
 
 extern fn_0046b742_Owner* g_00c690d0;
@@ -43,11 +58,12 @@ public:
 	void fn_0046b6df( const tRect* rect, int param2, int param3 );
 	void fn_0046b731();
 	void fn_0046b742();
+	void fn_0046b776();
 	void fn_0046b800( int value );
 	void fn_0046b830( int param1 );
 	void fn_0046bb11();
 	int m00;
-	fn_0046b742_Item* m04;
+	tMapDisplay::tMapFrame* m04;
 	char m08[0x04];
 	int m0c;
 	bool m10;
@@ -99,6 +115,22 @@ void fn_0046b6ac_Object::fn_0046b742()
 		delete m04;
 		m04 = 0;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0046b776
+void fn_0046b6ac_Object::fn_0046b776()
+{
+	m04 = new tMapDisplay::tMapFrame( this );
+	if ( g_00c690d0 ) {
+		g_00c690d0->vfunction5( m04 );
+		m04->vfunction9( m12.left, m12.top, m12.right, m12.bottom );
+	}
+	else {
+		delete m04;
+		m04 = 0;
+	}
+	if ( m0c == 2 )
+		m4c = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0046b800
