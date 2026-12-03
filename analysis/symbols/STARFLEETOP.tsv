@@ -3549,7 +3549,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046b6ac	function	fn_0046b6ac		??1fn_0046b6ac_Object@@QAE@XZ	claim		none
 0x0046b6df	function	fn_0046b6df					none
 0x0046b731	function	fn_0046b731					none
-0x0046b742	function	fn_0046b742					none
+0x0046b742	function	fn_0046b742		?fn_0046b742@fn_0046b6ac_Object@@QAEXXZ	claim		none
 0x0046b776	function	fn_0046b776					none
 0x0046b800	function	fn_0046b800					none
 0x0046b830	function	fn_0046b830					none
