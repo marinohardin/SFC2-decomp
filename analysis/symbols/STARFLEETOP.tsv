@@ -5702,8 +5702,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c7a4e	function	tQuickTipMgr_Base::scalar_deleting_destructor	tQuickTipMgr_Base				rtti
 0x004c7a6b	function	fn_004c7a6b	tQuickTipMgr_SFC				vtable
 0x004c7a85	function	fn_004c7a85	tQuickTipMgr_SFC				vtable
-0x004c7b45	function	fn_004c7b45					none
-0x004c7c18	function	fn_004c7c18					none
+0x004c7b45	function	fn_004c7b45		?fn_004c7b45@fn_004c7b45_Object@@QAEXXZ	claim		none
+0x004c7c18	function	fn_004c7c18		?fn_004c7c18@@YAPAVtObjBase@@PAVfn_004c7b45_Object@@PAE@Z	add		none
 0x004c7ca6	function	tScrollBarButton::tScrollBarButton	tScrollBarButton				rtti
 0x004c7cec	function	fn_004c7cec	tPushBtnBase				vtable
 0x004c7cf2	function	tPushBtn::~tPushBtn	tPushBtn				rtti
