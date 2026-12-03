@@ -1771,7 +1771,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00434830	function	fn_00434830		?fn_00434830@@YAXPBD0@Z	callers		none
 0x004348f2	function	fn_004348f2					none
 0x00434940	function	fn_00434940					none
-0x004349d8	function	fn_004349d8					none
+0x004349d8	function	fn_004349d8		?fn_004349d8@@YA_NPBD@Z	claim		none
 0x00434a14	function	tNetMsg::mStream	tNetMsg	?mStream@tNetMsg@@IAEIPBXEPAU1@@Z	claim		claim
 0x00434cff	function	fn_00434cff	tNetMsg	?mStreamTo@tNetMsg@@UAEIPAE@Z	callers		vtable
 0x00434d0e	function	fn_00434d0e	tNetMsg				vtable
@@ -21744,7 +21744,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00738cb2	function	fn_00738cb2					none
 0x00738ce9	function	fn_00738ce9					none
 0x00738d17	function	fn_00738d17					none
-0x00738dcf	function	fn_00738dcf					none
+0x00738dcf	function	fn_00738dcf		?fn_00738dcf@@YAHPBDPAU_stat@@@Z	add		none
 0x0073908a	function	fn_0073908a					none
 0x007390fa	function	fn_007390fa		_time	callers		none
 0x007391d6	function	fn_007391d6					none
