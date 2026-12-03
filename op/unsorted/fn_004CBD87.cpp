@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004CBD87.cpp
-// Functions: 0x004cbd87 to 0x004cbf66, 4 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Tiger/tstring.h"
+#include "Tiger/tstringtag.h"
+
+// FUNCTION: STARFLEETOP 0x004cbd87
+void fn_004cbd87(const char* spec, int index, tString& result)
+{
+    tStringGroupTag tag((char*)spec);
+    result = tag.mGetString(index);
+}

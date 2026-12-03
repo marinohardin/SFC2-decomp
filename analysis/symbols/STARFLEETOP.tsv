@@ -5913,7 +5913,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004cba2a	function	fn_004cba2a					none
 0x004cbb73	function	fn_004cbb73					none
 0x004cbba3	function	fn_004cbba3					none
-0x004cbd87	function	fn_004cbd87		?fn_004cbd87@@YAXPBDHAAVtString@@@Z	callers		none
+0x004cbd87	function	fn_004cbd87		?fn_004cbd87@@YAXPBDHAAVtString@@@Z	claim		none
 0x004cbdae	function	fn_004cbdae		?fn_004cbdae@@YAXPBDH0ABVtString@@AAV1@@Z	callers		none
 0x004cbe85	function	fn_004cbe85					none
 0x004cbf66	function	fn_004cbf66					none
