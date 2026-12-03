@@ -6633,7 +6633,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dc3e2	function	fn_004dc3e2	tESG2				vtable
 0x004dc479	function	fn_004dc479	tESG2				vtable
 0x004dc47e	function	fn_004dc47e	tESG2				vtable
-0x004dc62d	function	fn_004dc62d					none
+0x004dc62d	function	fn_004dc62d		?fn_004dc62d@@YIXPAVtBaseWeapon@@@Z	claim		none
 0x004dc6b5	function	fn_004dc6b5	tESG2				vtable
 0x004dc6cc	function	fn_004dc6cc	tESG2				vtable
 0x004dc734	function	fn_004dc734		?fn_004dc734@@YIXPAD@Z	claim		none
