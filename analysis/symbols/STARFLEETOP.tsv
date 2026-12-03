@@ -3060,7 +3060,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045721e	function	fn_0045721e					none
 0x004572b0	function	fn_004572b0					none
 0x004572c0	function	fn_004572c0					none
-0x004572d6	function	fn_004572d6					none
+0x004572d6	function	fn_004572d6		??0fn_004572d6_Object@@QAE@XZ	claim		none
 0x00457338	function	tINIMgr::~tINIMgr	tINIMgr				rtti
 0x00457836	function	tINIMgr::~tINIMgr	tINIMgr				rtti
 0x00457841	function	fn_00457841					none

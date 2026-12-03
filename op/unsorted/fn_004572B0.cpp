@@ -2,6 +2,64 @@
 
 #include "unsorted/tEntityShip.h"
 
+// HYPOTHESIS: the class of 0x004572d6 is not known (no vtable); it returns this, so it is
+// written as a constructor. Member types follow the widths of its stores.
+class fn_004572d6_Object
+{
+public:
+	fn_004572d6_Object();
+
+	long field_0;
+	bool field_4;
+	bool field_5;
+	long field_8[5];
+	long field_1c;
+	bool field_20;
+	bool field_21;
+	bool field_22;
+	bool field_23;
+	bool field_24;
+	bool field_25;
+	long field_28;
+	long field_2c;
+	long field_30;
+	char field_34[11];
+	char field_3f[11];
+	long field_4c;
+	long field_50;
+	long field_54;
+};
+
+// FUNCTION: STARFLEETOP 0x004572d6
+fn_004572d6_Object::fn_004572d6_Object()
+{
+	field_0 = 0;
+	field_4 = false;
+	field_5 = true;
+	field_8[0] = 5;
+	field_8[1] = 5;
+	field_8[2] = 5;
+	field_8[3] = 5;
+	field_8[4] = 5;
+	field_1c = 0;
+	field_20 = false;
+	field_21 = false;
+	field_22 = false;
+	field_23 = false;
+	field_24 = false;
+	field_25 = false;
+	field_28 = 0;
+	field_2c = 0;
+	field_30 = 0;
+	for (int i = 0; i < 10; i++)
+		field_34[i] = 0;
+	for (int j = 0; j < 10; j++)
+		field_3f[j] = 0;
+	field_4c = 100;
+	field_50 = 100;
+	field_54 = 3;
+}
+
 // HYPOTHESIS: the object slot 93 (offset 0x174) of the object at 0xad4 returns; only slot 107
 // (offset 0x1ac) is called here, without arguments, for a truth value.
 class fn_00457d02_System
