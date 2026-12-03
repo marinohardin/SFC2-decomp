@@ -13692,7 +13692,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d27bb	function	fn_005d27bb					none
 0x005d27ca	function	fn_005d27ca					none
 0x005d27f1	function	fn_005d27f1					none
-0x005d285b	function	fn_005d285b					none
+0x005d285b	function	fn_005d285b		??0fn_005d2a41_Object@@QAE@XZ	claim		none
 0x005d28c1	function	fn_005d28c1					none
 0x005d2a41	function	fn_005d2a41		?fn_005d2a41@fn_005d2a41_Object@@QAEXXZ	claim		none
 0x005d2a58	function	fn_005d2a58					none
