@@ -1,5 +1,7 @@
 #include <stdlib.h>
 
+#include "Tiger/tvectormath.h"
+
 float fn_004fc632();
 
 extern float g_0092f61c;
@@ -25,4 +27,47 @@ float *__fastcall fn_004fc595(float *p)
 float fn_004fc632()
 {
 	return rand() * (1.0f / RAND_MAX);
+}
+
+// HYPOTHESIS: the object fn_004fc595 sets up; neither its name nor its members' names are known.
+struct fn_004fc649_Object
+{
+	tPoint3 pos;
+	tPoint3 vel;
+	float lastTime;
+	float nextTime;
+
+	void fn_004fc649();
+};
+
+// FUNCTION: STARFLEETOP 0x004fc649
+void fn_004fc649_Object::fn_004fc649()
+{
+	pos += vel * (g_0092f61c - lastTime);
+
+	if (pos.x < -50.0f) {
+		vel.x *= -1.0f;
+		pos.x = -50.0f;
+	} else if (pos.x > 50.0f) {
+		vel.x *= -1.0f;
+		pos.x = 50.0f;
+	}
+	if (pos.y < -50.0f) {
+		vel.y *= -1.0f;
+		pos.y = -50.0f;
+	} else if (pos.y > 50.0f) {
+		vel.y *= -1.0f;
+		pos.y = 50.0f;
+	}
+	if (pos.z < -50.0f) {
+		vel.z *= -1.0f;
+		pos.z = -50.0f;
+	} else if (pos.z > 50.0f) {
+		vel.z *= -1.0f;
+		pos.z = 50.0f;
+	}
+
+	lastTime = g_0092f61c;
+	if (lastTime > nextTime)
+		nextTime = fn_004fc632() * 10.0f + lastTime;
 }
