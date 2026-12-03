@@ -4597,7 +4597,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00498dff	function	fn_00498dff					none
 0x00498e18	function	fn_00498e18	tGornOutlinedRedicle				vtable
 0x00498ebf	function	fn_00498ebf	tGornOutlinedRedicle				vtable
-0x00499146	function	fn_00499146	tHETTacticalSubState				vtable
+0x00499146	function	fn_00499146	tHETTacticalSubState	?vfunction4@tHETTacticalSubState@@UAEPADXZ	claim		vtable
 0x0049914c	function	fn_0049914c	tSupplyDockItem				vtable
 0x0049915b	function	fn_0049915b					none
 0x0049916f	function	tHETTacticalSubState::tHETTacticalSubState	tHETTacticalSubState				rtti
