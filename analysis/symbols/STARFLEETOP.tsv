@@ -8608,7 +8608,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052975b	function	fn_0052975b		?fn_0052975b@@YIPADPAD@Z	claim		none
 0x005297a0	function	fn_005297a0					none
 0x005298a6	function	fn_005298a6					none
-0x005298b0	function	fn_005298b0					none
+0x005298b0	function	fn_005298b0		??0fn_005298b0_Object@@QAE@XZ	claim		none
 0x005298d0	function	fn_005298d0					none
 0x00529937	function	fn_00529937					none
 0x00529952	function	tMapObject::tMapObject	tMapObject				rtti
