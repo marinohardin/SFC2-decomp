@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0043080D.cpp
-// Functions: 0x0043080d to 0x00430922, 6 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: g_008f59c0 heads a singly linked list whose blocks start with the next pointer.
+extern void** g_008f59c0;
+extern int g_008f59bc;
+
+// FUNCTION: STARFLEETOP 0x0043085e
+void fn_0043085e()
+{
+	while (g_008f59c0)
+	{
+		void** next = (void**)*g_008f59c0;
+		delete g_008f59c0;
+		g_008f59c0 = next;
+	}
+	g_008f59bc = 0;
+}
