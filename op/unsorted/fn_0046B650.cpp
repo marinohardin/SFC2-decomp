@@ -79,3 +79,18 @@ void fn_0046b6ac_Object::fn_0046b800( int value )
 	m0c = value;
 	m10 = true;
 }
+
+// HYPOTHESIS: the symbol table gives no class for 0x0046bc50 or 0x0046bc72, and nothing shows
+// they share the class above; the two arguments' types are not known.
+class fn_0046bc50_Object {
+public:
+	void fn_0046bc50( int param1, int param2 );
+	void fn_0046bc72( int index, int param1, int param2 );
+};
+
+// FUNCTION: STARFLEETOP 0x0046bc50
+void fn_0046bc50_Object::fn_0046bc50( int param1, int param2 )
+{
+	for ( int i = 2; i < 0x16; i++ )
+		fn_0046bc72( i, param1, param2 );
+}
