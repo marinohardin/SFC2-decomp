@@ -64,3 +64,16 @@ void __fastcall fn_005289fc(void* p)
 {
     delete *(tRealitiveFlightPath**)((char*)p + 0xc);
 }
+
+// HYPOTHESIS: this is the constructor of an unnamed class (four dwords set to -1, 0, 0, -1); with
+// no class to name it is written as a __fastcall function returning its object.
+// FUNCTION: STARFLEETOP 0x00528a11
+void* __fastcall fn_00528a11(void* p)
+{
+    long* values = (long*)p;
+    values[0] = -1;
+    values[1] = 0;
+    values[2] = 0;
+    values[3] = -1;
+    return p;
+}
