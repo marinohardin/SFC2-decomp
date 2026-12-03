@@ -32,3 +32,11 @@ void fn_0045d908_Object::fn_0045d908()
 		fn_004d35e3(g_00843e70[i].name, g_00843e70[i].group, 0);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0045d942
+void fn_0045d942()
+{
+	for (int i = 0; i < 12; i++) {
+		fn_004d35fa(g_00843e70[i].group);
+	}
+}
