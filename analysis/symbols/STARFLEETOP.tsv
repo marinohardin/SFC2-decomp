@@ -7420,7 +7420,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004fc1d7	function	fn_004fc1d7					none
 0x004fc261	function	fn_004fc261		?fn_004fa6ec@?$tHypermass@$0CE@@@QAEXXZ	add		none
 0x004fc595	function	fn_004fc595					none
-0x004fc632	function	fn_004fc632					none
+0x004fc632	function	fn_004fc632		?fn_004fc632@@YAMXZ	claim		none
 0x004fc649	function	fn_004fc649					none
 0x004fc73c	function	fn_004fc73c					none
 0x004fc7ff	function	fn_004fc7ff	tFx_IonStorm				vtable
