@@ -40,9 +40,12 @@ class fn_0046b6ac_Object {
 public:
 	fn_0046b6ac_Object();
 	~fn_0046b6ac_Object();
+	void fn_0046b6df( const tRect* rect, int param2, int param3 );
 	void fn_0046b731();
 	void fn_0046b742();
 	void fn_0046b800( int value );
+	void fn_0046b830( int param1 );
+	void fn_0046bb11();
 	int m00;
 	fn_0046b742_Item* m04;
 	char m08[0x04];
@@ -55,7 +58,8 @@ public:
 	tRect m34;
 	tRect m3c;
 	tRect m44;
-	char m4c[0x08];
+	int m4c;
+	char m50[0x04];
 	int m54;
 };
 
@@ -70,6 +74,19 @@ fn_0046b6ac_Object::fn_0046b6ac_Object()
 fn_0046b6ac_Object::~fn_0046b6ac_Object()
 {
 	fn_0046b731();
+}
+
+// FUNCTION: STARFLEETOP 0x0046b6df
+void fn_0046b6ac_Object::fn_0046b6df( const tRect* rect, int param2, int param3 )
+{
+	m00 = param3;
+	fn_0046b731();
+	m0c = 0;
+	m10 = false;
+	m12 = *rect;
+	m4c = 0;
+	fn_0046b830( param2 );
+	fn_0046bb11();
 }
 
 // FUNCTION: STARFLEETOP 0x0046b742
