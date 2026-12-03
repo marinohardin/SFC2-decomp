@@ -7231,7 +7231,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f0044	function	fn_004f0044					none
 0x004f0760	function	fn_004f0760	tFx_Drone				vtable
 0x004f08d4	function	fn_004f08d4					none
-0x004f0944	function	fn_004f0944					none
+0x004f0944	function	fn_004f0944		?fn_004f0944@@YAMM@Z	claim		none
 0x004f094f	function	fn_004f094f					none
 0x004f0960	function	tFx_ESG::tFx_ESG	tFx_ESG				rtti
 0x004f09d3	function	fn_004f09d3	tFx_ESG				vtable
