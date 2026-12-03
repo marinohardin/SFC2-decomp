@@ -113,3 +113,11 @@ void* __fastcall fn_00528a4d(void* p, int, long a, long b, long c, const long* d
     ((char*)p)[0x20] = e;
     return p;
 }
+
+// HYPOTHESIS: this reads the float at +0 of an unnamed class; with no class to name it is written
+// as a __fastcall function.
+// FUNCTION: STARFLEETOP 0x00528a88
+float __fastcall fn_00528a88(const float* value)
+{
+    return value[0];
+}
