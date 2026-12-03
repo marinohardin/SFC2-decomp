@@ -216,3 +216,14 @@ int fn_004c5f52(unsigned char *text)
             return g_00854220[i].code;
     return *text;
 }
+
+// HYPOTHESIS: a second table of the same layout.
+extern KeyName_00854220 g_008543c0[];
+// FUNCTION: STARFLEETOP 0x004c5fdb
+int fn_004c5fdb(unsigned char *text)
+{
+    for (int i = 0; *g_008543c0[i].name; i++)
+        if (!stricmp((char *)text, g_008543c0[i].name))
+            return g_008543c0[i].code;
+    return *text;
+}
