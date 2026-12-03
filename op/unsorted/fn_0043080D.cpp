@@ -29,3 +29,17 @@ void fn_00430885( void** block )
 		g_008f59c0 = block;
 	}
 }
+
+// HYPOTHESIS: takes a list head in ecx, so probably a member of an unidentified class whose
+// word 0 is that head; written __fastcall. Empties the list, then frees the g_008f59c0 list.
+// FUNCTION: STARFLEETOP 0x00430922
+void __fastcall fn_00430922( void** head )
+{
+	while (*head)
+	{
+		void** block = (void**)*head;
+		*head = *block;
+		fn_00430885( block );
+	}
+	fn_0043085e();
+}

@@ -1614,7 +1614,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043085e	function	fn_0043085e		?fn_0043085e@@YAXXZ	claim		none
 0x00430885	function	fn_00430885		?fn_00430885@@YAXPAPAX@Z	claim		none
 0x004308b2	function	fn_004308b2		?fn_004308b2@@YAPAVc_004308b2@@HPAE@Z	callers		none
-0x00430922	function	fn_00430922					none
+0x00430922	function	fn_00430922		?fn_00430922@@YIXPAPAX@Z	claim		none
 0x00430981	function	fn_00430981					none
 0x00430997	function	fn_00430997					none
 0x004309ad	function	fn_004309ad					none
