@@ -7194,7 +7194,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ed97d	function	tFx_TRBeam::scalar_deleting_destructor	tFx_TRBeam				rtti
 0x004ed999	function	fn_004ed999	tFx_Corpses				vtable
 0x004edc1e	function	fn_004edc1e					none
-0x004edd2f	function	fn_004edd2f					none
+0x004edd2f	function	fn_004edd2f		?fn_004edd2f@@YAMM@Z	claim		none
 0x004ee046	function	tFx_Disruptor::tFx_Disruptor	tFx_Disruptor				rtti
 0x004ee0aa	function	tFx_Disruptor::scalar_deleting_destructor	tFx_Disruptor				rtti
 0x004ee0c6	function	tFx_Disruptor::~tFx_Disruptor	tFx_Disruptor				rtti

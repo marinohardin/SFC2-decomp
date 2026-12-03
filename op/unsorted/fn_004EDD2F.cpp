@@ -1,6 +1,5 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004EDD2F.cpp
-// Functions: 0x004edd2f to 0x004edd2f, 1 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// FUNCTION: STARFLEETOP 0x004edd2f
+float fn_004edd2f(float value)
+{
+	return value * 0.0078125f;
+}
