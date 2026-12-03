@@ -12273,7 +12273,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0059e678	function	fn_0059e678					none
 0x0059e71f	function	fn_0059e71f					none
 0x0059e793	function	fn_0059e793					none
-0x0059e7f6	function	fn_0059e7f6					none
+0x0059e7f6	function	fn_0059e7f6		?fn_0059e7f6@@YGNNN@Z	claim		none
 0x0059e81b	function	fn_0059e81b					none
 0x0059e8bf	function	fn_0059e8bf					none
 0x0059eb2f	function	nDataStore::tStreamable::~tStreamable	nDataStore::tStreamable				rtti
@@ -21781,7 +21781,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00739bad	function	fn_00739bad					none
 0x00739d10	function	__alldiv					fid
 0x00739dba	function	fn_00739dba		_localtime	callers		none
-0x00739f20	function	fn_00739f20					none
+0x00739f20	function	fn_00739f20		?fn_00739f20@@YANN@Z	add		none
 0x00739f2a	function	fn_00739f2a					none
 0x00739f34	function	fn_00739f34					none
 0x00739f4d	function	fn_00739f4d					none

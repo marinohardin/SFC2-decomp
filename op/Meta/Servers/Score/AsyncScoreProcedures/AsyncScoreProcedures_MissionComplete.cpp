@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      Meta/Servers/Score/AsyncScoreProcedures/AsyncScoreProcedures_MissionComplete.cpp
-// Functions: 0x0059cb25 to 0x0059e81b, 13 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: 0x00739f20 takes and returns a double (an exponential, from its use here).
+double fn_00739f20(double x);
+
+// HYPOTHESIS: parameter names and meaning; the shape is a logistic curve of x / scale.
+// FUNCTION: STARFLEETOP 0x0059e7f6
+double __stdcall fn_0059e7f6(double x, double scale)
+{
+    return 1.0 / (fn_00739f20(-(x / scale)) + 1.0);
+}
