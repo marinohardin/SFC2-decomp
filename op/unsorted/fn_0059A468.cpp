@@ -1,6 +1,39 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0059A468.cpp
-// Functions: 0x0059a468 to 0x0059a46d, 2 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: a tree container's teardown (head at +4, nil at +8, size at +0x10); neither the
+// class nor the node's value type is known. Only the node's left link at +0 is read here.
+struct fn_0059a46d_Node
+{
+	fn_0059a46d_Node* left;
+};
+
+class fn_0059a46d_Tree
+{
+public:
+	class iterator
+	{
+	public:
+		iterator() {}
+		iterator(fn_0059a46d_Node* node) : ptr(node) {}
+		fn_0059a46d_Node* ptr;
+	};
+
+	iterator begin() { return iterator(head->left); }
+	iterator end() { return iterator(head); }
+	iterator fn_00599c87(iterator first, iterator last);
+	void fn_0059a46d();
+
+	int field_00;
+	fn_0059a46d_Node* head;
+	fn_0059a46d_Node* nil;
+	int field_0c;
+	int size;
+};
+
+// FUNCTION: STARFLEETOP 0x0059a46d
+void fn_0059a46d_Tree::fn_0059a46d()
+{
+	fn_00599c87(begin(), end());
+	::operator delete(head);
+	head = 0, size = 0;
+	::operator delete(nil);
+	nil = 0;
+}
