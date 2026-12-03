@@ -13312,7 +13312,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c7baf	function	fn_005c7baf		?fn_005c7baf@fn_005c799e_Object@@QAEXXZ	claim		none
 0x005c7bc0	function	fn_005c7bc0		?fn_005c7bc0@fn_005c799e_Object@@QAEHXZ	claim		none
 0x005c7bd8	function	fn_005c7bd8		?fn_005c7bd8@fn_005c799e_Object@@QAEHXZ	claim		none
-0x005c7bf0	function	fn_005c7bf0					none
+0x005c7bf0	function	fn_005c7bf0		?fn_005c7bf0@fn_005c799e_Object@@QAEHXZ	claim		none
 0x005c7c29	function	tClockWatchdog::tClockWatchdog	tClockWatchdog				rtti
 0x005c7cf3	function	tClockWatchdog::scalar_deleting_destructor	tClockWatchdog				rtti
 0x005c7d0f	function	tClockWatchdog::~tClockWatchdog	tClockWatchdog				rtti
