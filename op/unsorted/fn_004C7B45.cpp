@@ -5,6 +5,7 @@
 
 #include "unsorted/tScrollBar.h"
 #include "unsorted/tSlider.h"
+#include "unsorted/tPushBtnBase.h"
 
 class fn_004c7b45_Object;
 
@@ -24,6 +25,31 @@ public:
 	unsigned char field_178;	// HYPOTHESIS: set for the button that steps backwards
 	int field_17C;
 	unsigned long field_180;	// a millisecond clock reading (0x00672870)
+	tScrollBar *field_184;
+	tSlider *field_188;
+	int field_18C;	// HYPOTHESIS: the number of tries left to find the control
+};
+
+// HYPOTHESIS: tPushBtn (RTTI: derives from tPushBtnBase) fills the space up to +0x178, where the
+// members tScrollBarButton's constructor sets begin. 0x004c7cf2, which the symbol table names
+// tPushBtn::~tPushBtn, is the base constructor that constructor calls.
+class tPushBtn : public tPushBtnBase
+{
+public:
+	tPushBtn();
+	virtual ~tPushBtn();
+
+	unsigned char field_11C[ 0x178 - 0x11c ];
+};
+
+class tScrollBarButton : public tPushBtn
+{
+public:
+	tScrollBarButton();
+
+	unsigned char field_178;	// HYPOTHESIS: set for the button that steps backwards
+	int field_17C;
+	unsigned long field_180;
 	tScrollBar *field_184;
 	tSlider *field_188;
 	int field_18C;	// HYPOTHESIS: the number of tries left to find the control
@@ -63,4 +89,18 @@ void fn_004c7b45_Object::fn_004c7b45()
 		else
 			field_188->vfunction21( field_188->vfunction20() + 10 );
 	}
+}
+
+// The original also stores a second vftable (0x007a3c7c) at +0x110, for the tActionUser part;
+// tPushBtnBase.h does not yet declare that base, so the store is missing here. The members set
+// here are at the offsets 0x004c7b45 uses.
+// FUNCTION: STARFLEETOP 0x004c7ca6
+tScrollBarButton::tScrollBarButton()
+{
+	field_178 = 0;
+	field_17C = 0;
+	field_180 = 0;
+	field_188 = 0;
+	field_184 = 0;
+	field_18C = 5;
 }
