@@ -29,6 +29,16 @@ void fn_00463438(fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635e
     }
 }
 
+// HYPOTHESIS: the standard library's median of three, instantiated for this record.
+// FUNCTION: STARFLEETOP 0x004634f7
+fn_004635ea_Object fn_004634f7(fn_004635ea_Object a, fn_004635ea_Object b, fn_004635ea_Object c)
+{
+    if (a < b)
+        return (b < c ? b : a < c ? c : a);
+    else
+        return (a < c ? a : b < c ? c : b);
+}
+
 // FUNCTION: STARFLEETOP 0x004635ea
 bool fn_004635ea_Object::operator<(const fn_004635ea_Object& other) const
 {
