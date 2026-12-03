@@ -12269,9 +12269,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0059d857	function	fn_0059d857					none
 0x0059d9a9	function	nStoredProcedureArguments::tProcessBattleRequest::tProcessBattleRequestResponse::tProcessBattleRequestResponse	nStoredProcedureArguments::tProcessBattleRequest::tProcessBattleRequestResponse				rtti
 0x0059dac4	function	fn_0059dac4					none
-0x0059e496	function	fn_0059e496					none
+0x0059e496	function	fn_0059e496		?fn_0059e496@@YG?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@J@Z	add		none
 0x0059e678	function	fn_0059e678					none
-0x0059e71f	function	fn_0059e71f					none
+0x0059e71f	function	fn_0059e71f		?fn_0059e71f@@YGJJ@Z	claim		none
 0x0059e793	function	fn_0059e793					none
 0x0059e7f6	function	fn_0059e7f6		?fn_0059e7f6@@YGNNN@Z	claim		none
 0x0059e81b	function	fn_0059e81b					none
