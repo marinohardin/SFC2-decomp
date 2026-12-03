@@ -8,6 +8,8 @@ struct Record_004c5b85 {
     int field_14;
     Record_004c5b85(int a, int b, int c, int d, int e)
     { field_04 = a; field_10 = b; field_0c = c; field_08 = d; field_14 = e; }
+    bool fn_004c5df6(int);
+    bool fn_004c5e52(int *);
 };
 class Object_004c5b85 {
 public:
@@ -19,14 +21,26 @@ public:
 
     void fn_004c5bdd();
     bool fn_004c5be8(int, int, int, int, int);
+    bool fn_004c5c33(int, int, int, int, int);
+    void fn_004c5ca1(int);
     void fn_004c5cdf(int, int, int);
     void fn_004c5d08(int, int);
+    int fn_004c5d2e(int, int);
     Record_004c5b85 *fn_004c5d5f(int, int);
     Record_004c5b85 *fn_004c5d80(int, int, int);
     void fn_004c5dbf(Record_004c5b85 *);
     bool fn_004c5ebf(int, int, int, int, int);
 };
 #include "unsorted/tState_Tactical.h"
+#include <string.h>
+// HYPOTHESIS: the types of these three, as the unit that defines them gives them.
+char fn_0046a75b(unsigned int);
+bool fn_0046a9e2();
+char fn_0046a9f3();
+extern char g_00c38458;    // "ASCIICharacterSet"
+// HYPOTHESIS: the return and parameter types of these two.
+int fn_004c5f98(int);
+int fn_004c6021(int);
 // FUNCTION: STARFLEETOP 0x004c5b85
 Object_004c5b85 *Object_004c5b85::fn_004c5b85()
 {
@@ -64,6 +78,33 @@ bool Object_004c5b85::fn_004c5be8(int field_04, int field_10, int field_0c, int 
     return true;
 }
 
+// FUNCTION: STARFLEETOP 0x004c5c33
+bool Object_004c5b85::fn_004c5c33(int field_04, int field_10, int field_0c, int field_08, int field_14)
+{
+    if (field_10)
+        fn_004c5d08(field_10, field_14);
+    fn_004c5cdf(field_04, field_0c, field_08);
+    Record_004c5b85 *node = new Record_004c5b85(field_04, field_10, field_0c, field_08, field_14);
+    if (!node) return false;
+    node->next = this->field_00;
+    this->field_00 = node;
+    return true;
+}
+
+// FUNCTION: STARFLEETOP 0x004c5ca1
+void Object_004c5b85::fn_004c5ca1(int a)
+{
+    if (!field_0c) {
+        for (Record_004c5b85 *node = field_00; node; node = node->next)
+            if (node->fn_004c5df6(a))
+                return;
+    } else {
+        for (Record_004c5b85 *node = field_04; node; node = node->next)
+            if (node->fn_004c5df6(a))
+                return;
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x004c5cdf
 void Object_004c5b85::fn_004c5cdf(int field_04, int field_0c, int field_08)
 {
@@ -80,6 +121,15 @@ void Object_004c5b85::fn_004c5d08(int field_10, int field_14)
         fn_004c5dbf(node);
         field_14 = 0;
     }
+}
+
+// FUNCTION: STARFLEETOP 0x004c5d2e
+int Object_004c5b85::fn_004c5d2e(int field_10, int field_14)
+{
+    Record_004c5b85 *node = fn_004c5d5f(field_10, field_14);
+    if (node)
+        return !g_00c38458 ? fn_004c5f98(node->field_04) : fn_004c6021(node->field_04);
+    return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x004c5d5f
@@ -126,6 +176,22 @@ void Object_004c5b85::fn_004c5dbf(Record_004c5b85 *node)
     }
 }
 
+// HYPOTHESIS: a member of the record; the argument points to a 32-byte block.
+// FUNCTION: STARFLEETOP 0x004c5e52
+bool Record_004c5b85::fn_004c5e52(int *out)
+{
+    // HYPOTHESIS: the cast; the original zero-extends the char result.
+    if (fn_0046a75b(field_04)
+        && (!field_08 || (field_08 == 1) == (unsigned char)fn_0046a9f3())
+        && (!field_0c || (field_0c == 1) == fn_0046a9e2())) {
+        memset(out, 0, 32);
+        out[0] = field_10;
+        out[1] = field_14;
+        return true;
+    }
+    return false;
+}
+
 // FUNCTION: STARFLEETOP 0x004c5ebf
 bool Object_004c5b85::fn_004c5ebf(int field_04, int field_10, int field_0c, int field_08, int field_14)
 {
@@ -134,4 +200,30 @@ bool Object_004c5b85::fn_004c5ebf(int field_04, int field_10, int field_0c, int 
     node->next = this->field_08;
     this->field_08 = node;
     return true;
+}
+
+// HYPOTHESIS: a table of key names and their codes, ended by an empty name.
+struct KeyName_00854220 {
+    int code;
+    char *name;
+};
+extern KeyName_00854220 g_00854220[];
+// FUNCTION: STARFLEETOP 0x004c5f52
+int fn_004c5f52(unsigned char *text)
+{
+    for (int i = 0; *g_00854220[i].name; i++)
+        if (!stricmp((char *)text, g_00854220[i].name))
+            return g_00854220[i].code;
+    return *text;
+}
+
+// HYPOTHESIS: a second table of the same layout.
+extern KeyName_00854220 g_008543c0[];
+// FUNCTION: STARFLEETOP 0x004c5fdb
+int fn_004c5fdb(unsigned char *text)
+{
+    for (int i = 0; *g_008543c0[i].name; i++)
+        if (!stricmp((char *)text, g_008543c0[i].name))
+            return g_008543c0[i].code;
+    return *text;
 }

@@ -1,6 +1,34 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004F1C94.cpp
-// Functions: 0x004f1c94 to 0x004f1d61, 2 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <math.h>
+#include "unsorted/fn_008cc620_object.h"
+
+extern char g_00934048;
+extern long g_00857914;
+extern long g_00857918;
+
+// HYPOTHESIS: 8 by 8 cells of three floats (x, y, height) from 0x00933c00.
+extern float g_00933c00[8][8][3];
+
+// FUNCTION: STARFLEETOP 0x004f1c94
+void fn_004f1c94()
+{
+	if( !g_00934048 )
+	{
+		g_00857914 = g_008cc620->vfunction2( "assets/textures/esg-impact-long-1.bmp", 1, 0, 0 );
+		g_00857918 = g_008cc620->vfunction2( "assets/textures/esg-impact-long-2.bmp", 1, 0, 0 );
+		for( int i = 0; i < 8; i++ )
+		{
+			for( int j = 0; j < 8; j++ )
+			{
+				float y = (float)( i - 4 ) * 0.15f;
+				float x = (float)( j - 4 ) * 0.15f;
+				g_00933c00[i][j][2] = sqrt( 1.0f - x * x - y * y );
+				// MATCH-ONLY: height stored by index, x and y through a cell pointer, which sets
+				// the base the compiler picks for the reduced table pointer.
+				float *p = g_00933c00[i][j];
+				p[0] = x;
+				p[1] = y;
+			}
+		}
+	}
+	g_00934048 = 1;
+}

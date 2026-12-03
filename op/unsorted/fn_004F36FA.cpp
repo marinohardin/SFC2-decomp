@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004F36FA.cpp
-// Functions: 0x004f36fa to 0x004f3be2, 8 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/fn_008cc620_object.h"
+
+extern char g_009342d8;
+extern long g_00857a44;
+
+// FUNCTION: STARFLEETOP 0x004f3be2
+void fn_004f3be2()
+{
+	if (!g_009342d8)
+	{
+		g_00857a44 = g_008cc620->vfunction2( "assets/textures/space-rift.bmp", 1, 0, 0 );
+	}
+	g_009342d8 = 1;
+}
