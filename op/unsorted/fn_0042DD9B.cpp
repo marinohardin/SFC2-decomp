@@ -1,3 +1,4 @@
+#include "Tiger/tvectormath.h"
 #include "dmp3d/common/stream_basicfile.h"
 
 // HYPOTHESIS: a chunk header of two 4-byte values, the tag and the data size. Its layout is
@@ -12,5 +13,14 @@ tStream_BasicFile *fn_0042dd9b(tStream_BasicFile *stream, tChunk_0042dd9b *chunk
 	unsigned long *value = (unsigned long *)chunk;
 	stream->mByteInput(value, 4);
 	stream->mByteInput(value + 1, 4);
+	return stream;
+}
+
+// FUNCTION: STARFLEETOP 0x0042ddc1
+tStream_BasicFile &operator>>(tStream_BasicFile &stream, tPoint3 &point)
+{
+	stream.mByteInput(&point.x, 4);
+	stream.mByteInput(&point.y, 4);
+	stream.mByteInput(&point.z, 4);
 	return stream;
 }
