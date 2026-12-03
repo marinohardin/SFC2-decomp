@@ -7476,7 +7476,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ff138	function	fn_004ff138					none
 0x004ff14c	function	fn_004ff14c					none
 0x004ff160	function	fn_004ff160					none
-0x004ffac8	function	fn_004ffac8					none
+0x004ffac8	function	fn_004ffac8		?fn_004ffac8@@YAXXZ	claim		none
 0x004ffaf3	function	tFx_Organian::tFx_Organian	tFx_Organian				rtti
 0x004ffb3b	function	fn_004ffb3b	tFx_Organian				vtable
 0x004ffb42	function	fn_004ffb42	tFx_Organian				vtable
