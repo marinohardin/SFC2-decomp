@@ -94,3 +94,22 @@ void* __fastcall fn_00528a23(void* p, int, long a, long b, long c, long d, char 
     ((char*)p)[0x20] = e;
     return p;
 }
+
+// HYPOTHESIS: this is another constructor of the class of 0x00528a23 (three dword arguments, a
+// dword at +0xc set to 1, three dwords copied to +0x14 and a byte at +0x20); with no class to name
+// it is written as a __fastcall function returning its object.
+// MATCH-ONLY: the unused second parameter stands for edx, so that the five arguments are on the stack.
+// FUNCTION: STARFLEETOP 0x00528a4d
+void* __fastcall fn_00528a4d(void* p, int, long a, long b, long c, const long* d, char e)
+{
+    long* values = (long*)p;
+    values[0] = a;
+    values[1] = b;
+    values[2] = c;
+    values[3] = 1;
+    values[5] = d[0];
+    values[6] = d[1];
+    values[7] = d[2];
+    ((char*)p)[0x20] = e;
+    return p;
+}
