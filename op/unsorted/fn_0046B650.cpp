@@ -11,6 +11,7 @@
 
 class fn_0046b6ac_Object;
 class fn_0046bb58_Object;
+class fn_00534461_entry;
 
 // HYPOTHESIS: tMapFrame is likely a tVisObject (0x64 bytes, as allocated; its unit holds
 // tObjBase's inline virtuals), but the call to slot 8 here sign-extends the four shorts to int,
@@ -176,11 +177,18 @@ void fn_0046b6ac_Object::fn_0046bacc()
 class fn_0046bb58_Object {
 public:
 	fn_0046bb58_Object( const fn_0046bb58_Object& other );
-	~fn_0046bb58_Object();
 	int m00;
 	int m04;
 	int m08;
 	std::string m0c;
+};
+
+// HYPOTHESIS: declared only as far as 0x0046bb9c needs it: the size it allocates and the
+// constructor it calls. The parameter types are taken from the values passed.
+class tMapObject {
+public:
+	tMapObject( int param1, int param2, int param3, bool param4, int param5, int param6, std::string param7 );
+	char pad00[0x2c];
 };
 
 // HYPOTHESIS: the 0x2c-byte element of the vector walked by 0x0046bb11.
@@ -213,6 +221,22 @@ void fn_0046b6ac_Object::fn_0046bb11()
 fn_0046bb58_Object::fn_0046bb58_Object( const fn_0046bb58_Object& other )
 	: m00( other.m00 ), m04( other.m04 ), m08( other.m08 ), m0c( other.m0c )
 {
+}
+
+// MATCH-ONLY: the push_back called is 0x00534e70, the folded push_back of the pointer vectors,
+// which the symbol table names for fn_00534461_entry pointers.
+inline std::vector< fn_00534461_entry* >& fn_0046bb9c_objects( fn_005717f7_vector& v )
+{
+	return *(std::vector< fn_00534461_entry* >*)&v;
+}
+
+// FUNCTION: STARFLEETOP 0x0046bb9c
+void fn_0046b6ac_Object::fn_0046bb9c( fn_0046bb58_Object item, int param2, int param3, bool param4, int param5 )
+{
+	if ( item.m00 ) {
+		tMapObject* object = new tMapObject( item.m00, param2, param3, param4 != 0, param5, item.m08, item.m0c );
+		fn_0046bb9c_objects( m1c ).push_back( (fn_00534461_entry* const&)object );
+	}
 }
 
 // HYPOTHESIS: the symbol table gives no class for 0x0046bc50 or 0x0046bc72, and nothing shows
