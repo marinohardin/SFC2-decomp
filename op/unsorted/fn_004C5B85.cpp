@@ -9,6 +9,7 @@ struct Record_004c5b85 {
     Record_004c5b85(int a, int b, int c, int d, int e)
     { field_04 = a; field_10 = b; field_0c = c; field_08 = d; field_14 = e; }
     bool fn_004c5df6(int);
+    bool fn_004c5e52(int *);
 };
 class Object_004c5b85 {
 public:
@@ -31,6 +32,11 @@ public:
     bool fn_004c5ebf(int, int, int, int, int);
 };
 #include "unsorted/tState_Tactical.h"
+#include <string.h>
+// HYPOTHESIS: the types of these three, as the unit that defines them gives them.
+char fn_0046a75b(unsigned int);
+bool fn_0046a9e2();
+char fn_0046a9f3();
 extern char g_b00c38458;    // "ASCIICharacterSet"
 // HYPOTHESIS: the return and parameter types of these two.
 int fn_004c5f98(int);
@@ -168,6 +174,22 @@ void Object_004c5b85::fn_004c5dbf(Record_004c5b85 *node)
             }
         }
     }
+}
+
+// HYPOTHESIS: a member of the record; the argument points to a 32-byte block.
+// FUNCTION: STARFLEETOP 0x004c5e52
+bool Record_004c5b85::fn_004c5e52(int *out)
+{
+    // HYPOTHESIS: the cast; the original zero-extends the char result.
+    if (fn_0046a75b(field_04)
+        && (!field_08 || (field_08 == 1) == (unsigned char)fn_0046a9f3())
+        && (!field_0c || (field_0c == 1) == fn_0046a9e2())) {
+        memset(out, 0, 32);
+        out[0] = field_10;
+        out[1] = field_14;
+        return true;
+    }
+    return false;
 }
 
 // FUNCTION: STARFLEETOP 0x004c5ebf
