@@ -1,8 +1,12 @@
 //	AsyncEconomyProcedures_TurnBreakProcedure.cpp
 //
 #include "Switch/AsyncProcedure.h"
-#include "Common/DateAndTime.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Switch/Switch.h"
+#include "unsorted/c_00546027.h"
+#include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/tCurrentTime.h"
 
 // Name from the exe's RTTI; destructor 0x005b67cf.
 // HYPOTHESIS: derived from tStreamable; the size follows the offsets in tTurnBreak.
@@ -34,15 +38,25 @@ namespace nStoredProcedureArguments
 		};
 	};
 
-	// HYPOTHESIS: the member at +0x0c is a tDateAndTime; the destructor only shows a class
-	// whose destructor is tStreamable's.
+	// HYPOTHESIS: the member at +0x0c is a tCurrentTime: 0x005a710e takes its address
+	// (0x0055e60f) and calls 0x0055f269 on it.
 	class tTurnAnnouncement : public nDataStore::tStreamable
 	{
 	public:
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
 
-		tDateAndTime field_0c;
+		tCurrentTime field_0c;
+	};
+
+	// Name from the exe's RTTI. The destructor is the implicit one.
+	class tCloseBidsRequest : public nSwitch::tRequestWithResponse
+	{
+	public:
+		tCloseBidsRequest( tSmartPtr<tObject_005d3679> replyAddress );
+
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void StreamIn( nDataStore::tInput& input );
 	};
 
 };
@@ -55,6 +69,8 @@ class tEconomyRelayS
 public:
 	int32 fn_005a7fee( int32 param_1 );
 	int32 fn_005a8000();
+	// HYPOTHESIS: 0x005a710e calls 0x005a2b23 on the relay with the announced turn.
+	void fn_005a2b23( int32 param_1 );
 };
 
 namespace nAsyncEconomyProcedures
@@ -69,6 +85,8 @@ namespace nAsyncEconomyProcedures
 		// in ecx.
 		void fn_005a744b();
 		void fn_005a75a2();
+		// HYPOTHESIS: a callback for the turn announcement, shaped like the client procedures'.
+		void fn_005a710e( const nDataStore::tBuffer* buffer );
 
 	protected:
 		// HYPOTHESIS: the relay the procedure belongs to.
@@ -88,6 +106,25 @@ using namespace nAsyncEconomyProcedures;
 // FUNCTION: STARFLEETOP 0x005a7075
 tTurnBreak::~tTurnBreak()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x005a710e
+void tTurnBreak::fn_005a710e( const nDataStore::tBuffer* buffer )
+{
+	nDataStore::tInput input( buffer );
+	input >> field_9c;
+
+	fn_00719050();
+
+	// HYPOTHESIS: 0x0055e60f and 0x0055f269 are folded accessors, known in the symbol table
+	// under other classes; they return the announcement's clock and its turn.
+	field_44->fn_005a2b23( reinterpret_cast<tCurrentTime*>( reinterpret_cast<c_00427db2*>( &field_9c )->fn_0055e60f() )->fn_0055f269() );
+
+	// HYPOTHESIS: written with AsyncProcedure.h's declarations, as the client procedures do. The
+	// symbol table has 0x00719490 as tThreadPool::GetThreadCount, a getter without arguments, so
+	// fn_00719580's result is likely a second argument of the request's constructor instead.
+	nStoredProcedureArguments::tCloseBidsRequest request( fn_00719490( fn_00719580( 2 ) ) );
+	field_1c->fn_00714020( field_4c.Get(), 0x39, &request );
 }
 
 // FUNCTION: STARFLEETOP 0x005a75a2
