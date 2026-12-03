@@ -14391,7 +14391,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e4a72	function	fn_005e4a72					none
 0x005e4c77	function	fn_005e4c77					none
 0x005e4caa	function	fn_005e4caa					none
-0x005e4cc3	function	fn_005e4cc3					none
+0x005e4cc3	function	fn_005e4cc3		??0fn_005ea9ce_pred@@QAE@ABUfn_005ea9ce_elem@@@Z	claim		none
 0x005e4cd5	function	fn_005e4cd5					none
 0x005e4d1c	function	fn_005e4d1c		??0tMetaMapSprite@@QAE@ABV0@@Z	callers		none
 0x005e4db9	function	fn_005e4db9					none
