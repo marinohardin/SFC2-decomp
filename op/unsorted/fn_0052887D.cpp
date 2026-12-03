@@ -1,3 +1,5 @@
+#include "unsorted/tEntityMgr.h"
+
 // HYPOTHESIS: 0x005289e7 initialises the part of the object at +0x1a4; its class is unknown.
 void __fastcall fn_005289e7(void* p);
 
@@ -120,4 +122,15 @@ void* __fastcall fn_00528a4d(void* p, int, long a, long b, long c, const long* d
 float __fastcall fn_00528a88(const float* value)
 {
     return value[0];
+}
+
+// HYPOTHESIS: the object at 0x008e1060 is the entity manager.
+extern tEntityMgr g_008e1060;
+
+// HYPOTHESIS: a __stdcall free function returning the distance between two entities by ID; the
+// float return is taken from the callee.
+// FUNCTION: STARFLEETOP 0x00528fbc
+float __stdcall fn_00528fbc(const tID a, const tID b)
+{
+    return g_008e1060.mGetDistanceFromEntities(a, b);
 }
