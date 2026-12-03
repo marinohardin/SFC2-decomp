@@ -8,6 +8,7 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tCurrentTime.h"
 #include "Common/Settings.h"
+#include "Common/Database/DatabaseID.h"
 #include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
 
 // Name from the exe's RTTI; destructor 0x005b67cf.
@@ -65,6 +66,20 @@ namespace nStoredProcedureArguments
 	class tScrapShipsRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		// Name from the exe's RTTI. Its constructor is 0x0055769f; the destructor is the implicit
+		// one, which 0x005a7296 inlines (the vector's destructor 0x0053d691, then tResponse's).
+		class tScrapShipsResponse : public nSwitch::tResponse
+		{
+		public:
+			// HYPOTHESIS: passed on to tResponse's constructor, whose argument is not used.
+			tScrapShipsResponse( int32 param_1 );
+
+			virtual void StreamOut( nDataStore::tOutput& output ) const;
+			virtual void StreamIn( nDataStore::tInput& input );
+
+			std::vector<nDatabase::tID> field_10;
+		};
+
 		tScrapShipsRequest( tSmartPtr<tObject_005d3679> replyAddress );
 
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
@@ -76,6 +91,20 @@ namespace nStoredProcedureArguments
 		// HYPOTHESIS: the size is the stack frame's of 0x005a71c4; member names are not recovered.
 		int32 field_18;
 		int32 field_1c;
+	};
+
+	// Name from the exe's RTTI. Constructor 0x0055526b, destructor 0x005552f7.
+	// HYPOTHESIS: the parameter types and the member follow how 0x005a7296 builds one.
+	class tGetNumLoggedOnCharactersRequest : public nSwitch::tRequestWithResponse
+	{
+	public:
+		tGetNumLoggedOnCharactersRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2 );
+		virtual ~tGetNumLoggedOnCharactersRequest();
+
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void StreamIn( nDataStore::tInput& input );
+
+		int32 field_18;
 	};
 
 };
@@ -113,6 +142,8 @@ namespace nAsyncEconomyProcedures
 		void fn_005a710e( const nDataStore::tBuffer* buffer );
 		// HYPOTHESIS: a callback with an unused argument; the body returns with ret 4.
 		void fn_005a71c4( const nDataStore::tBuffer* buffer );
+		// HYPOTHESIS: a callback taking the ship scrapping response.
+		void fn_005a7296( const nDataStore::tBuffer* buffer );
 
 	protected:
 		// HYPOTHESIS: the relay the procedure belongs to.
@@ -170,6 +201,22 @@ void tTurnBreak::fn_005a71c4( const nDataStore::tBuffer* buffer )
 	}
 
 	field_1c->fn_00714020( field_4c.Get(), 0x3a, &request );
+}
+
+// FUNCTION: STARFLEETOP 0x005a7296
+void tTurnBreak::fn_005a7296( const nDataStore::tBuffer* buffer )
+{
+	nDataStore::tInput input( buffer );
+	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse response( 0 );
+	input >> response;
+
+	fn_00719050();
+
+	// HYPOTHESIS: written with AsyncProcedure.h's declarations, as 0x005a710e is. If 0x00719490
+	// takes no argument, as its symbol (tThreadPool::GetThreadCount) says, fn_00719580's result
+	// is the request's second argument and the 1 its third.
+	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest request( fn_00719490( fn_00719580( 4 ) ), 1 );
+	field_1c->fn_00714020( field_4c.Get(), 0x1a, &request );
 }
 
 // FUNCTION: STARFLEETOP 0x005a75a2

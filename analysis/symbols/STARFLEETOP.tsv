@@ -10244,10 +10244,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00555213	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse::tGetNumLoggedOnCharactersRequestResponse	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse				rtti
 0x00555232	function	fn_00555232	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse				vtable
 0x0055524e	function	fn_0055524e	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse				vtable
-0x0055526b	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequest	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest				rtti
+0x0055526b	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequest	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest	??0tGetNumLoggedOnCharactersRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@J@Z	add		rtti
 0x005552c5	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::scalar_deleting_destructor	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest				rtti
 0x005552e1	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequest	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest				rtti
-0x005552f7	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::~tGetNumLoggedOnCharactersRequest	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest				rtti
+0x005552f7	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::~tGetNumLoggedOnCharactersRequest	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest	??1tGetNumLoggedOnCharactersRequest@nStoredProcedureArguments@@UAE@XZ	add		rtti
 0x00555302	function	fn_00555302	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest				vtable
 0x0055532d	function	fn_0055532d	nStoredProcedureArguments::tMetaMapDescRequest				vtable
 0x0055536f	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse::tKillCharactersResponse	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse				rtti
@@ -10356,7 +10356,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055741d	function	fn_0055741d					none
 0x005574c2	function	fn_005574c2					none
 0x0055763a	function	fn_0055763a					none
-0x0055769f	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse::tScrapShipsResponse	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse				rtti
+0x0055769f	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse::tScrapShipsResponse	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse	??0tScrapShipsResponse@tScrapShipsRequest@nStoredProcedureArguments@@QAE@J@Z	add		rtti
 0x005576cb	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse::scalar_deleting_destructor	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse				fid
 0x005576e7	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse::~tScrapShipsResponse	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse				fid
 0x0055771c	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsRequest	nStoredProcedureArguments::tScrapShipsRequest				rtti
@@ -12480,7 +12480,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a7075	function	nAsyncEconomyProcedures::tTurnBreak::~tTurnBreak	nAsyncEconomyProcedures::tTurnBreak	??1tTurnBreak@nAsyncEconomyProcedures@@UAE@XZ	claim		rtti
 0x005a710e	function	fn_005a710e		?fn_005a710e@tTurnBreak@nAsyncEconomyProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x005a71c4	function	fn_005a71c4		?fn_005a71c4@tTurnBreak@nAsyncEconomyProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
-0x005a7296	function	fn_005a7296					none
+0x005a7296	function	fn_005a7296		?fn_005a7296@tTurnBreak@nAsyncEconomyProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x005a7358	function	fn_005a7358					none
 0x005a73dc	function	fn_005a73dc					none
 0x005a744b	function	fn_005a744b		?fn_005a744b@tTurnBreak@nAsyncEconomyProcedures@@QAEXXZ	add		none
