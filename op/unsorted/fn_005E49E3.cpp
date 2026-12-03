@@ -67,3 +67,9 @@ int fn_005e4a4d()
 	short* value = (short*)((char*)fn_00607d61() + 0x27a);
 	return value[1] + 0x7e;
 }
+
+// FUNCTION: STARFLEETOP 0x005e4a5f
+void fn_005e49e3_Object::fn_005e4a5f(int param_1)
+{
+	m_00 = param_1;
+}
