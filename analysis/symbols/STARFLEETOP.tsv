@@ -13301,7 +13301,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c75dc	function	tMemberCallback<tMetaClientChatCtlrC,unsigned_long>::scalar_deleting_destructor	tMemberCallback<tMetaClientChatCtlrC,unsigned_long>				rtti
 0x005c75f8	function	fn_005c75f8					none
 0x005c764a	thunk	fn_005c764a					none
-0x005c764f	function	fn_005c764f					none
+0x005c764f	function	fn_005c764f		?fn_005c764f@fn_005c764f_Tree@@QAEXXZ	claim		none
 0x005c7687	function	fn_005c7687					none
 0x005c76fb	function	fn_005c76fb					none
 0x005c7966	function	fn_005c7966					none
