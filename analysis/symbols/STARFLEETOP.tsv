@@ -426,9 +426,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040d05e	function	fn_0040d05e	tINIMgr	?fn_0040d05e@tINIMgr@@UAEEHHH@Z	claim		none
 0x0040d0b2	function	fn_0040d0b2					none
 0x0040d11a	function	fn_0040d11a		?fn_0040d11a@@YAXPAVtMinMaxFloat@@HHPBD@Z	claim		none
-0x0040d153	function	fn_0040d153		?fn_0040d153@@YAXPAVtMinMaxFloat@@HH@Z	add		none
-0x0040d172	function	fn_0040d172					none
-0x0040d1b5	function	fn_0040d1b5					none
+0x0040d153	function	fn_0040d153		?fn_0040d153@@YAXPAVtMinMaxFloat@@HH@Z	claim		none
+0x0040d172	function	fn_0040d172		?fn_0040d172@@YAXPAVtMinMaxFloat@@H@Z	add		none
+0x0040d1b5	function	fn_0040d1b5		?fn_0040d1b5@@YAXPAVtMinMaxFloat@@H@Z	add		none
 0x0040d208	function	fn_0040d208		?fn_0040d208@@YAXPBDPAVtMinMaxFloat@@H@Z	add		none
 0x0040d24d	function	fn_0040d24d		?fn_0040d24d@@YAXPBDPAVtMinMaxFloat@@H@Z	add		none
 0x0040d2d7	function	fn_0040d2d7					none

@@ -11,6 +11,10 @@ void fn_0040d153(tMinMaxFloat* value, int param_1, int param_3);
 void fn_0040d208(const char* name, tMinMaxFloat* value, int param_1);
 void fn_0040d24d(const char* name, tMinMaxFloat* value, int param_1);
 
+// HYPOTHESIS: parameter types, carried over from fn_0040d153, which passes both on.
+void fn_0040d172(tMinMaxFloat* value, int param_1);
+void fn_0040d1b5(tMinMaxFloat* value, int param_1);
+
 // FUNCTION: STARFLEETOP 0x0040d11a
 void fn_0040d11a(tMinMaxFloat* value, int param_1, int param_3, const char* name)
 {
@@ -23,4 +27,13 @@ void fn_0040d11a(tMinMaxFloat* value, int param_1, int param_3, const char* name
 	}
 	else
 		fn_0040d153(value, param_1, param_3);
+}
+
+// FUNCTION: STARFLEETOP 0x0040d153
+void fn_0040d153(tMinMaxFloat* value, int param_1, int param_3)
+{
+	if (param_3 & 2)
+		fn_0040d172(value, param_1);
+	else
+		fn_0040d1b5(value, param_1);
 }
