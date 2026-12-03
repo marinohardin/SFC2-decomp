@@ -37,6 +37,9 @@ class fn_005288cb_Element
 public:
     ~fn_005288cb_Element() { fn_005289c4(this); }
     fn_00528532_Object* field_0[5];
+    long field_14;
+    long field_18;
+    char pad_1c[8];
 };
 
 // HYPOTHESIS: the type of the member at +0x1a4, destroyed by 0x005289fc; its size is unknown.
@@ -201,6 +204,45 @@ void* __fastcall fn_00528a4d(void* p, int, long a, long b, long c, const long* d
 float __fastcall fn_00528a88(const float* value)
 {
     return value[0];
+}
+
+// HYPOTHESIS: the unnamed class that owns 0x00528a8b and the lookup 0x00528e62, which returns the
+// object holding the hundred elements for an ID and writes the element's index (0xff for none); the
+// argument types are guesses.
+class fn_00528a8b_Object
+{
+public:
+    fn_005288cb_Element* fn_00528a8b(long a, long b, long c);
+    fn_005288cb_Object* fn_00528e62(long a, unsigned char* index, long c);
+};
+
+void* __fastcall fn_0052899c(void* p, int, long a, long b);
+
+// FUNCTION: STARFLEETOP 0x00528a8b
+fn_005288cb_Element* fn_00528a8b_Object::fn_00528a8b(long a, long b, long c)
+{
+    unsigned char first;
+    unsigned char index;
+    fn_005288cb_Object* object = fn_00528e62(a, &first, 0);
+    if (!object)
+        return 0;
+    fn_00528e62(b, &index, c);
+    if (index == 0xff)
+        return 0;
+    fn_005288cb_Element* element = object->field_14[index];
+    if (element && element->field_18 != b)
+    {
+        delete element;
+        element = 0;
+    }
+    if (!element)
+    {
+        // MATCH-ONLY: 0x0052899c, which reads as the element's constructor, is declared __fastcall,
+        // so the new expression is written out and a zero stands for edx.
+        void* memory = operator new(sizeof(fn_005288cb_Element));
+        element = object->field_14[index] = (fn_005288cb_Element*)(memory ? fn_0052899c(memory, 0, a, b) : 0);
+    }
+    return element;
 }
 
 // HYPOTHESIS: the object at 0x008e1060 is the entity manager.

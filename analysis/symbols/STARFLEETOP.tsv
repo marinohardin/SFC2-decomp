@@ -8583,7 +8583,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00528a23	function	fn_00528a23		?fn_00528a23@@YIPAXPAXHJJJJD@Z	claim		none
 0x00528a4d	function	fn_00528a4d		?fn_00528a4d@@YIPAXPAXHJJJPBJD@Z	claim		none
 0x00528a88	function	fn_00528a88		?fn_00528a88@@YIMPBM@Z	claim		none
-0x00528a8b	function	fn_00528a8b					none
+0x00528a8b	function	fn_00528a8b		?fn_00528a8b@fn_00528a8b_Object@@QAEPAVfn_005288cb_Element@@JJJ@Z	claim		none
 0x00528b17	function	fn_00528b17					none
 0x00528dad	function	fn_00528dad					none
 0x00528ddb	function	fn_00528ddb					none
