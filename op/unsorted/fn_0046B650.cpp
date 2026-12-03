@@ -2,6 +2,7 @@
 // Functions: 0x0046b650 to 0x0046bf4d, 22 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include <string>
 #include <typeinfo>
 #include <vector>
 #include "Common/Object.h"
@@ -178,7 +179,8 @@ public:
 	~fn_0046bb58_Object();
 	int m00;
 	int m04;
-	char m08[0x14];
+	int m08;
+	std::string m0c;
 };
 
 // HYPOTHESIS: the 0x2c-byte element of the vector walked by 0x0046bb11.
@@ -204,6 +206,13 @@ void fn_0046b6ac_Object::fn_0046bb11()
 	std::vector< fn_0046bb11_Entry >& entries = fn_0046bb11_entries( m00 );
 	for ( std::vector< fn_0046bb11_Entry >::iterator it = entries.begin(); it != entries.end(); ++it )
 		fn_0046bb9c( it->m04, it->m20, it->m24, it->m28, it->m04.m04 );
+}
+
+// HYPOTHESIS: the string at 0x0c is taken from the calls to 0x005da20a and 0x00403b49.
+// FUNCTION: STARFLEETOP 0x0046bb58
+fn_0046bb58_Object::fn_0046bb58_Object( const fn_0046bb58_Object& other )
+	: m00( other.m00 ), m04( other.m04 ), m08( other.m08 ), m0c( other.m0c )
+{
 }
 
 // HYPOTHESIS: the symbol table gives no class for 0x0046bc50 or 0x0046bc72, and nothing shows
