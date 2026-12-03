@@ -59,3 +59,11 @@ int fn_005e4a3c()
 	short* value = (short*)((char*)fn_00607d61() + 0x27a);
 	return *value + 0x71;
 }
+
+// FUNCTION: STARFLEETOP 0x005e4a4d
+int fn_005e4a4d()
+{
+	// HYPOTHESIS: the second of the words that start at +0x27a.
+	short* value = (short*)((char*)fn_00607d61() + 0x27a);
+	return value[1] + 0x7e;
+}
