@@ -37,7 +37,7 @@ public:
 char fn_0046a75b(unsigned int);
 bool fn_0046a9e2();
 char fn_0046a9f3();
-extern char g_b00c38458;    // "ASCIICharacterSet"
+extern char g_00c38458;    // "ASCIICharacterSet"
 // HYPOTHESIS: the return and parameter types of these two.
 int fn_004c5f98(int);
 int fn_004c6021(int);
@@ -128,7 +128,7 @@ int Object_004c5b85::fn_004c5d2e(int field_10, int field_14)
 {
     Record_004c5b85 *node = fn_004c5d5f(field_10, field_14);
     if (node)
-        return !g_b00c38458 ? fn_004c5f98(node->field_04) : fn_004c6021(node->field_04);
+        return !g_00c38458 ? fn_004c5f98(node->field_04) : fn_004c6021(node->field_04);
     return 0;
 }
 
