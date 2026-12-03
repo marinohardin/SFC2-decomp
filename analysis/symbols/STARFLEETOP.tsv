@@ -3357,7 +3357,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00463438	function	fn_00463438					none
 0x004634f7	function	fn_004634f7					none
 0x00463575	function	fn_00463575					none
-0x004635ea	function	fn_004635ea					none
+0x004635ea	function	fn_004635ea		??Mfn_004635ea_Object@@QBE_NABV0@@Z	claim		none
 0x00463612	function	fn_00463612	tState_Namespace_FilmRoom::tState_FilmRoom				vtable
 0x00463618	function	fn_00463618					none
 0x004636e2	function	fn_004636e2					none
