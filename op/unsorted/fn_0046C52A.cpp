@@ -19,6 +19,7 @@ class fn_0046c5c5_Object
 {
 public:
 	void fn_0046c5c5( const char *name );
+	void fn_0046c678();
 
 	char				pad00[0x04];
 	const char			*m04;
@@ -29,6 +30,7 @@ class fn_0046c52a_Object
 {
 public:
 	void fn_0046c52a();
+	void fn_0046c62a();
 
 	char				pad00[0x0c];
 	fn_0046c5c5_Object	m0c;
@@ -55,11 +57,26 @@ void fn_0046c5c5_Object::fn_0046c5c5( const char *name )
 	fn_004d35ac( new tValueI<tString>, m04 );
 }
 
-// HYPOTHESIS: a member function of an unidentified class whose word at +0x4 is the name a value
-// object is bound to; it unbinds the name and deletes the object.
-// MATCH-ONLY: written __fastcall on the object's words, since the exe gives no class for it.
-// FUNCTION: STARFLEETOP 0x0046c678
-void __fastcall fn_0046c678( const char **object )
+// HYPOTHESIS: the counterpart of 0x0046c52a: it drops the control groups and unbinds the values.
+// FUNCTION: STARFLEETOP 0x0046c62a
+void fn_0046c52a_Object::fn_0046c62a()
 {
-	delete fn_004d35bf( object[1], false );
+	int i;
+
+	for ( i = 0; i < 4; i++ )
+		fn_004d35fa( g_00846d98[i][1] );
+
+	for ( i = 0; i < 38; i++ )
+		delete fn_004d35bf( g_00846db8[i], false );
+
+	m0c.fn_0046c678();
+}
+
+// HYPOTHESIS: a member of the class of 0x0046c5c5: it unbinds the name kept at +0x4 and deletes
+// the value object. 0x0046c62a calls it with the member at +0xc and does not turn that last call
+// into a jump, as it would for a free __fastcall function.
+// FUNCTION: STARFLEETOP 0x0046c678
+void fn_0046c5c5_Object::fn_0046c678()
+{
+	delete fn_004d35bf( m04, false );
 }
