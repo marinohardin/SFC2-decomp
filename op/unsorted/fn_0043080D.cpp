@@ -13,3 +13,19 @@ void fn_0043085e()
 	}
 	g_008f59bc = 0;
 }
+
+// HYPOTHESIS: word 0 of a block is the next pointer and word 1 the previous one; unlinks it and
+// puts it on the g_008f59c0 list.
+// FUNCTION: STARFLEETOP 0x00430885
+void fn_00430885( void** block )
+{
+	if (block)
+	{
+		if (block[1])
+			*(void**)block[1] = block[0];
+		if (block[0])
+			((void**)block[0])[1] = block[1];
+		block[0] = g_008f59c0;
+		g_008f59c0 = block;
+	}
+}
