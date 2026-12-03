@@ -635,7 +635,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00410af6	function	fn_00410af6	tEntityWayPntMarker				vtable
 0x00410b19	function	tEntityWayPntMarker::~tEntityWayPntMarker	tEntityWayPntMarker				rtti
 0x00410b24	function	fn_00410b24	tEntityWayPntMarker				vtable
-0x00410bfd	function	tEntity_Astral_Sun::tEntity_Astral_Sun	tEntity_Astral_Sun				rtti
+0x00410bfd	function	tEntity_Astral_Sun::tEntity_Astral_Sun	tEntity_Astral_Sun	??0tEntity_Astral_Sun@@QAE@XZ	claim		rtti
 0x00410c38	function	fn_00410c38	tEntity_Astral_Sun				vtable
 0x00410c3c	function	tEntity_Astral_Sun::scalar_deleting_destructor	tEntity_Astral_Sun				rtti
 0x00410c58	function	tEntity_Astral::~tEntity_Astral	tEntity_Astral				rtti
