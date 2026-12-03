@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0042DD9B.cpp
-// Functions: 0x0042dd9b to 0x0042de34, 4 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "dmp3d/common/stream_basicfile.h"
+
+// HYPOTHESIS: a chunk header of two 4-byte values, the tag and the data size. Its layout is
+// declared only in unsorted/t3DVisual_Model.cpp, so it is read here through a cast.
+struct tChunk_0042dd9b;
+
+// HYPOTHESIS: returns the stream it was given, as the original leaves it in eax. The caller's
+// declaration in unsorted/t3DVisual_Model.cpp still says void.
+// FUNCTION: STARFLEETOP 0x0042dd9b
+tStream_BasicFile *fn_0042dd9b(tStream_BasicFile *stream, tChunk_0042dd9b *chunk)
+{
+	unsigned long *value = (unsigned long *)chunk;
+	stream->mByteInput(value, 4);
+	stream->mByteInput(value + 1, 4);
+	return stream;
+}
