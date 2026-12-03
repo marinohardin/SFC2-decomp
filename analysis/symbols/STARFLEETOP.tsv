@@ -8587,7 +8587,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00528b17	function	fn_00528b17					none
 0x00528dad	function	fn_00528dad					none
 0x00528ddb	function	fn_00528ddb					none
-0x00528e62	function	fn_00528e62					none
+0x00528e62	function	fn_00528e62		?fn_00528e62@fn_00528a8b_Object@@QAEPAVfn_005288cb_Object@@JPAEJ@Z	claim		none
 0x00528ed7	function	fn_00528ed7					none
 0x00528fbc	function	fn_00528fbc		?fn_00528fbc@@YGMJJ@Z	claim		none
 0x00528fd1	function	fn_00528fd1					none

@@ -1,4 +1,6 @@
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tAIData.h"
+#include "unsorted/fn_0090bed4_Object.h"
 
 // HYPOTHESIS: 0x005289e7 initialises the part of the object at +0x1a4; its class is unknown.
 void __fastcall fn_005289e7(void* p);
@@ -42,11 +44,13 @@ public:
     char pad_1c[8];
 };
 
-// HYPOTHESIS: the type of the member at +0x1a4, destroyed by 0x005289fc; its size is unknown.
+// HYPOTHESIS: the type of the member at +0x1a4, destroyed by 0x005289fc; its 0x10 bytes are what
+// the 0x1b4 allocated by 0x00528e62 leaves for it.
 class fn_005288cb_Member
 {
 public:
     ~fn_005288cb_Member() { fn_005289fc(this); }
+    char pad_0[0x10];
 };
 
 // HYPOTHESIS: this is the destructor of the unnamed class constructed by 0x005288a4; the five
@@ -54,6 +58,8 @@ public:
 class fn_005288cb_Object
 {
 public:
+    // MATCH-ONLY: 0x005288a4, which reads as this constructor, is claimed as a __fastcall function.
+    fn_005288cb_Object() { fn_005288a4(this); }
     ~fn_005288cb_Object();
     void fn_0052893f(long a);
     fn_00528532_Object* field_0[5];
@@ -243,6 +249,25 @@ fn_005288cb_Element* fn_00528a8b_Object::fn_00528a8b(long a, long b, long c)
         element = object->field_14[index] = (fn_005288cb_Element*)(memory ? fn_0052899c(memory, 0, a, b) : 0);
     }
     return element;
+}
+
+// HYPOTHESIS: the ID is an entity ID, and the object returned is the one the entity's AI data
+// keeps at +0x18, created on first use.
+// FUNCTION: STARFLEETOP 0x00528e62
+fn_005288cb_Object* fn_00528a8b_Object::fn_00528e62(long a, unsigned char* index, long c)
+{
+    tAIData* data = g_p0090bed4->fn_0052327e(a, (char)c);
+    if (!data)
+    {
+        if (index)
+            *index = 0xff;
+        return 0;
+    }
+    if (index)
+        *index = data->m_10;
+    if (!data->field_18)
+        data->field_18 = new fn_005288cb_Object;
+    return (fn_005288cb_Object*)data->field_18;
 }
 
 // HYPOTHESIS: the object at 0x008e1060 is the entity manager.
