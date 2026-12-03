@@ -8970,7 +8970,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005372d9	function	tETrait_Creator_Explosion_Debris::tETrait_Creator_Explosion_Debris	tETrait_Creator_Explosion_Debris				rtti
 0x005372eb	function	fn_005372eb	tETrait_Creator_Explosion_Debris				vtable
 0x005372f1	function	fn_005372f1	tETrait_Creator_Explosion_Debris				vtable
-0x0053735b	function	fn_0053735b					none
+0x0053735b	function	fn_0053735b		??0fn_0053735b_Object@@QAE@XZ	claim		none
 0x00537379	function	fn_00537379					none
 0x00537399	function	fn_00537399					none
 0x005373f2	function	tETrait_PlasmaVent::tETrait_PlasmaVent	tETrait_PlasmaVent				rtti
