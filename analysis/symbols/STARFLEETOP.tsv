@@ -8609,7 +8609,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005297a0	function	fn_005297a0					none
 0x005298a6	function	fn_005298a6					none
 0x005298b0	function	fn_005298b0		??0fn_005298b0_Object@@QAE@XZ	claim		none
-0x005298d0	function	fn_005298d0					none
+0x005298d0	function	fn_005298d0		??0fn_005298b0_Object@@QAE@HHHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
 0x00529937	function	fn_00529937		?fn_00529937@fn_005298b0_Object@@QBE_NABV1@@Z	claim		none
 0x00529952	function	tMapObject::tMapObject	tMapObject				rtti
 0x00529973	function	tMapObject::scalar_deleting_destructor	tMapObject				rtti

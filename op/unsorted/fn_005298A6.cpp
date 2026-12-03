@@ -11,6 +11,7 @@ class fn_005298b0_Object
 {
 public:
 	fn_005298b0_Object();
+	fn_005298b0_Object(int field0, int field4, int field8, std::basic_string<char, std::char_traits<char>, std::allocator<char> > fieldC);
 	bool fn_00529937(const fn_005298b0_Object& other) const;
 	int m_field0;
 	int m_field4;
@@ -22,6 +23,14 @@ public:
 // FUNCTION: STARFLEETOP 0x005298b0
 fn_005298b0_Object::fn_005298b0_Object()
 	: m_field0(0), m_field4(-1)
+{
+}
+
+// HYPOTHESIS: a second constructor of the same class; it fills the same words and string.
+// FUNCTION: STARFLEETOP 0x005298d0
+fn_005298b0_Object::fn_005298b0_Object(int field0, int field4, int field8,
+	std::basic_string<char, std::char_traits<char>, std::allocator<char> > fieldC)
+	: m_field0(field0), m_field4(field4), m_field8(field8), m_fieldC(fieldC)
 {
 }
 
