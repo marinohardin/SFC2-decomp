@@ -26,3 +26,17 @@ void __stdcall fn_005da4fa(int)
 {
     fn_006c9f40();
 }
+
+// HYPOTHESIS: the object 0x005da4a8 is called on; the table gives no class for it. The five
+// stack arguments are passed through unchanged and their types are not known.
+class fn_005da4a8_Object
+{
+public:
+    void fn_005da4a8(int, int, int, int, int);
+};
+
+// FUNCTION: STARFLEETOP 0x005da502
+void fn_005da502(int a, int b, int c, int d, int e, fn_005da4a8_Object* object)
+{
+    object->fn_005da4a8(a, b, c, d, e);
+}
