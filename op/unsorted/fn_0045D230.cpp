@@ -12,6 +12,7 @@ public:
 	void fn_0045d34b(float value);
 	void fn_0045d3ad();
 	void fn_0045d3d9();
+	void fn_0045d3fd(float value);
 
 	char m00[0x30];
 	long m30;
@@ -39,4 +40,15 @@ void fn_0045d3ad_Object::fn_0045d3d9()
 		m34 = m38;
 		fn_0045d34b(g_008438ac[m30]);
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0045d3fd
+void fn_0045d3ad_Object::fn_0045d3fd(float value)
+{
+	if (value > 0.25f) {
+		m34 = value;
+	} else {
+		m34 = 0.25f;
+	}
+	fn_0045d34b(g_008438ac[m30]);
 }
