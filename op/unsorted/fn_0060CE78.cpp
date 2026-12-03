@@ -7,15 +7,19 @@ class fn_0060cfe2_Object
 {
 public:
 	fn_0060cfe2_Object();
+	~fn_0060cfe2_Object();
 
 	char	pad000[0x1d4];
 };
 
 // HYPOTHESIS: an unnamed class whose first member points to a fn_0060cfe2_Object.
+// HYPOTHESIS: the same class as C_0060cf03, which unsorted/fn_0060C000.cpp declares for the object
+// at +0x00 of tObject_0090b730; its destructor is 0x0060cf03.
 class fn_0060ceba_Object
 {
 public:
 	fn_0060ceba_Object();
+	~fn_0060ceba_Object();
 
 	fn_0060cfe2_Object	*field_00;
 };
@@ -24,4 +28,10 @@ public:
 fn_0060ceba_Object::fn_0060ceba_Object()
 {
 	field_00 = new fn_0060cfe2_Object;
+}
+
+// FUNCTION: STARFLEETOP 0x0060cf03
+fn_0060ceba_Object::~fn_0060ceba_Object()
+{
+	delete field_00;
 }

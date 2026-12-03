@@ -15708,7 +15708,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060ce78	function	fn_0060ce78					none
 0x0060ceba	function	fn_0060ceba		??0fn_0060ceba_Object@@QAE@XZ	claim		none
 0x0060cef7	function	fn_0060cef7					none
-0x0060cf03	function	fn_0060cf03					none
+0x0060cf03	function	fn_0060cf03		??1fn_0060ceba_Object@@QAE@XZ	claim		none
 0x0060cf1a	function	fn_0060cf1a					none
 0x0060cf28	function	fn_0060cf28					none
 0x0060cf36	function	tTexBmp::~tTexBmp	tTexBmp				rtti
