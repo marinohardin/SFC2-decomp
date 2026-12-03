@@ -30,12 +30,17 @@ public:
 	public:
 		iterator() {}
 		iterator(fn_005c764f_Node* node) : ptr(node) {}
+		void fn_005c7249();
+		iterator operator++(int) { iterator tmp = *this; fn_005c7249(); return tmp; }
+		bool operator==(const iterator& other) const { return ptr == other.ptr; }
+		bool operator!=(const iterator& other) const { return !(*this == other); }
 		fn_005c764f_Node* ptr;
 	};
 
 	iterator begin() { return iterator(head->left); }
 	iterator end() { return iterator(head); }
 	iterator fn_005c7687(iterator first, iterator last);
+	iterator fn_005c76fb(iterator where);
 	void fn_005c764f();
 	void fn_005c7966(fn_005c764f_Node* node);
 
@@ -54,6 +59,25 @@ void fn_005c764f_Tree::fn_005c764f()
 	head = 0, size = 0;
 	::operator delete(nil);
 	nil = 0;
+}
+
+// HYPOTHESIS: the range erase of the same tree: 0x005c7249 steps an iterator, 0x005c76fb erases one.
+// FUNCTION: STARFLEETOP 0x005c7687
+fn_005c764f_Tree::iterator fn_005c764f_Tree::fn_005c7687(iterator first, iterator last)
+{
+	if (size == 0 || first != begin() || last != end())
+	{
+		while (first != last)
+			fn_005c76fb(first++);
+		return first;
+	}
+	else
+	{
+		fn_005c7966(head->parent);
+		head->parent = nil, size = 0;
+		head->left = head, head->right = head;
+		return begin();
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005c7966

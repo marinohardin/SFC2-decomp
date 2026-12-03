@@ -13302,7 +13302,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c75f8	function	fn_005c75f8					none
 0x005c764a	thunk	fn_005c764a					none
 0x005c764f	function	fn_005c764f		?fn_005c764f@fn_005c764f_Tree@@QAEXXZ	claim		none
-0x005c7687	function	fn_005c7687					none
+0x005c7687	function	fn_005c7687		?fn_005c7687@fn_005c764f_Tree@@QAE?AViterator@1@V21@0@Z	claim		none
 0x005c76fb	function	fn_005c76fb					none
 0x005c7966	function	fn_005c7966		?fn_005c7966@fn_005c764f_Tree@@QAEXPAUfn_005c764f_Node@@@Z	claim		none
 0x005c799e	function	fn_005c799e		??0fn_005c799e_Object@@QAE@XZ	claim		none
