@@ -5624,7 +5624,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c5e52	function	fn_004c5e52		?fn_004c5e52@Record_004c5b85@@QAE_NPAH@Z	claim		none
 0x004c5ebf	function	fn_004c5ebf	Object_004c5b85	?fn_004c5ebf@Object_004c5b85@@QAE_NHHHHH@Z	claim		none
 0x004c5f0a	function	fn_004c5f0a		?fn_004c5f0a@@YIXPAX@Z	add		none
-0x004c5f52	function	fn_004c5f52					none
+0x004c5f52	function	fn_004c5f52		?fn_004c5f52@@YAHPAE@Z	claim		none
 0x004c5f98	function	fn_004c5f98		?fn_004c5f98@@YAHH@Z	add		none
 0x004c5fdb	function	fn_004c5fdb					none
 0x004c6021	function	fn_004c6021		?fn_004c6021@@YAHH@Z	add		none

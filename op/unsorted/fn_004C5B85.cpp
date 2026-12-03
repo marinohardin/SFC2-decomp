@@ -201,3 +201,18 @@ bool Object_004c5b85::fn_004c5ebf(int field_04, int field_10, int field_0c, int 
     this->field_08 = node;
     return true;
 }
+
+// HYPOTHESIS: a table of key names and their codes, ended by an empty name.
+struct KeyName_00854220 {
+    int code;
+    char *name;
+};
+extern KeyName_00854220 g_00854220[];
+// FUNCTION: STARFLEETOP 0x004c5f52
+int fn_004c5f52(unsigned char *text)
+{
+    for (int i = 0; *g_00854220[i].name; i++)
+        if (!stricmp((char *)text, g_00854220[i].name))
+            return g_00854220[i].code;
+    return *text;
+}
