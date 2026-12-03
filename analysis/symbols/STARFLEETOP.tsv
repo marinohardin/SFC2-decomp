@@ -9178,7 +9178,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053cf87	function	fn_0053cf87					none
 0x0053d1bd	function	fn_0053d1bd		?_Construct@std@@YAXPAVtObject_0053d20b@@ABV2@@Z	callers		none
 0x0053d20b	function	fn_0053d20b					none
-0x0053d27e	function	tTeamMissionCompleteResults::tTeamMissionCompleteResults	tTeamMissionCompleteResults				rtti
+0x0053d27e	function	tTeamMissionCompleteResults::tTeamMissionCompleteResults	tTeamMissionCompleteResults	??0tTeamMissionCompleteResults@@QAE@ABV0@@Z	claim		rtti
 0x0053d342	function	tTeamMissionCompleteResults::scalar_deleting_destructor	tTeamMissionCompleteResults				rtti
 0x0053d35e	function	tMissionProfile::tMissionProfile	tMissionProfile				rtti
 0x0053d3c3	function	tMissionProfile::scalar_deleting_destructor	tMissionProfile				rtti
