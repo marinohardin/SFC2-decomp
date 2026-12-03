@@ -99,6 +99,8 @@ class fn_005c799e_Object
 public:
 	fn_005c799e_Object();
 	~fn_005c799e_Object();
+	void fn_005c7a0d();
+	void fn_005c7a4e();
 	void fn_005c7baf();
 	int fn_005c7bc0();
 	int fn_005c7bd8();
@@ -127,6 +129,25 @@ fn_005c799e_Object::~fn_005c799e_Object()
 {
 	field_00.Enter();
 	field_00.Leave();
+}
+
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// HYPOTHESIS: a member of the same object: under a scoped lock on the lock at offset 0 it calls
+// the members at 0x005c7baf and 0x005c7a4e.
+// FUNCTION: STARFLEETOP 0x005c7a0d
+void fn_005c799e_Object::fn_005c7a0d()
+{
+	tOptex::tGuard guard(&field_00);
+	fn_005c7baf();
+	fn_005c7a4e();
+	guard.Leave();
 }
 
 // HYPOTHESIS: a member of the same object: it takes and drops a lock at offset 0, in the same unit.
