@@ -72,6 +72,7 @@ extern double g_00c7c150;
 class fn_0045d459_Object {
 public:
 	void fn_0045d459();
+	void fn_0045d500();
 
 	long m00;
 	float m04;
@@ -79,6 +80,7 @@ public:
 	char m0c[0xc];
 	double m18;
 	double m20;
+	double m28;
 };
 
 // FUNCTION: STARFLEETOP 0x0045d459
@@ -90,4 +92,12 @@ void fn_0045d459_Object::fn_0045d459()
 	double delta = (now - last) * m04;
 	m08 = delta;
 	m18 += delta;
+}
+
+// HYPOTHESIS: a member of the same object as 0x0045d459, which uses the same clock global; only
+// the neighbouring address and that global tie them together.
+// FUNCTION: STARFLEETOP 0x0045d500
+void fn_0045d459_Object::fn_0045d500()
+{
+	m28 = g_00c7c150;
 }

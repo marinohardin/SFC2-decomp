@@ -3182,7 +3182,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045d459	function	fn_0045d459		?fn_0045d459@fn_0045d459_Object@@QAEXXZ	claim		none
 0x0045d476	function	fn_0045d476					none
 0x0045d4bb	function	fn_0045d4bb					none
-0x0045d500	function	fn_0045d500					none
+0x0045d500	function	fn_0045d500		?fn_0045d500@fn_0045d459_Object@@QAEXXZ	claim		none
 0x0045d50a	function	fn_0045d50a					none
 0x0045d54c	function	fn_0045d54c					none
 0x0045d5d6	function	fn_0045d5d6					none
