@@ -12858,7 +12858,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b6376	function	tDistanceToEmpireBase::tDistanceToEmpireBase	tDistanceToEmpireBase				rtti
 0x005b63e9	function	fn_005b63e9					none
 0x005b644e	function	tDistanceToEmpireBase::~tDistanceToEmpireBase	tDistanceToEmpireBase	??1tDistanceToEmpireBase@@UAE@XZ	claim		rtti
-0x005b649e	function	fn_005b649e					none
+0x005b649e	function	fn_005b649e		?fn_005b649e@tDistanceToEmpireBase@@QAEJXZ	claim		none
 0x005b64bb	function	fn_005b64bb					none
 0x005b64dc	function	fn_005b64dc					none
 0x005b64f9	function	fn_005b64f9					none
