@@ -1,4 +1,4 @@
-//	tShadowBase.cpp: tShadowShip, tShadowBase and tShadowPlayer (RTTI); original file unknown.
+//	tShadowBase.cpp: shadow-class construction and tShadowBase/tShadowPlayer methods; original file unknown.
 
 #include "unsorted/tShadowBase.h"
 #include "unsorted/tEntityMgr.h"
@@ -1098,3 +1098,39 @@ void tShadowPlayer::vfunction24()
 		fn_004a836b( gObject_008e1060.fn_lookup( ship->vfunction12() ) );
 	}
 }
+
+// Keep the shadow constructors together: their implicit destructors must have one
+// code-generation owner, including tShadowBase's exception-unwind cleanup.
+// MATCH-ONLY: tShadowTarget's constructor (STARFLEETOP 0x004a943b) has the constructors of
+// tValueBase and tNotifier expanded inline, which unsorted/tValueBase.h declares out of line.
+// Defined inline here, VC6 expands tNotifier's for all three tValue<long> members, where the
+// original calls it out of line (0x004365cd) for the third (m1044).
+inline tNotifier::tNotifier()
+{
+}
+
+inline tValueBase::tValueBase()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x004a943b
+tShadowTarget::tShadowTarget()
+{
+	mfd0 = 0;
+	mfdc = 0;
+	mfd4 = 0xd;
+	mfd8 = 0xd;
+	mf9c.vfunction4( 1.0f );
+	mf9c.vfunction3( 0.0f );
+	mfe8 = 0;
+	m1004.fn_004cf594( 0x1a );
+	m1004.fn_004cf5ac( 0x1a );
+	m1004.fn_004cf5c4( 0.0f );
+	m3c = -1;
+	m1060.fn_004a68e2( &m1028 );
+	m1060.vfunction3( "EnemyMarines" );
+	m10b0.fn_004a68e2( &m1044 );
+	m10b0.vfunction3( "FriendlyMarines" );
+}
+
+// FUNCTION: STARFLEETOP 0x004a95f7 ??1tShadowTarget@@UAE@XZ
