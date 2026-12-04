@@ -8,7 +8,7 @@ import sys
 
 import pytest
 
-from harness.lib import paths, standins, wholetree
+from harness.lib import fullcheck, paths, standins, wholetree
 
 OK_VERIFY = json.dumps(dict(exit=0, lines=['INFO fine'], results=[]))
 SUMMARY_0 = 'lint_claims: 0 new (empty-body 0), 12 in the baseline, 0 stale baseline rows\n'
@@ -19,6 +19,14 @@ def _no_standin_scan(monkeypatch):
     """These tests are about the commands; the stand-in scan reads the checkout (its own tests are
     in test_standins.py) and finds nothing here."""
     monkeypatch.setattr(standins, 'check_report', lambda told=(), **kw: (None, []))
+
+
+@pytest.fixture(autouse=True)
+def _round_changed_one_unit(monkeypatch):
+    """The round changed only a unit's own source (harness/lib/fullcheck.py reads nothing from
+    the checkout here), so `auto` is the scoped check."""
+    monkeypatch.setattr(fullcheck, 'changed', lambda src_root=None: {'unsorted/a.cpp'})
+    monkeypatch.setattr(fullcheck, 'unit_sources', lambda units_tsv=None: {'unsorted/a.cpp'})
 
 
 def fake(**overrides):
@@ -261,8 +269,8 @@ def test_a_verify_run_the_loop_already_made_is_used_instead_of_a_new_one(tmp_pat
 def test_main_reads_the_loops_log_and_exit(tmp_path, monkeypatch, capsys):
     log = tmp_path / 'symbols.log'
     log.write_text('ERROR 0x00401000 f REGRESSION: was 100.00%\n')
-    monkeypatch.setattr(wholetree, 'check', lambda run=None, environ=None, verify_done=None:
-                        (False, 'X %r' % (verify_done,)))
+    monkeypatch.setattr(wholetree, 'check', lambda run=None, environ=None, verify_done=None,
+                        scope='auto': (False, 'X %r' % (verify_done,)))
     assert wholetree.main(['--verify-log', str(log), '--verify-exit', '1']) == 1
     assert "X (1, 'ERROR 0x00401000 f REGRESSION: was 100.00%\\n')" in capsys.readouterr().out
 

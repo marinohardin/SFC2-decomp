@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Stop hook for function sessions: re-run build-and-verify.sh for the claimed function and
 block completion unless it improved and the whole-tree checks
-(harness/lib/wholetree.py) pass. Inert unless HARNESS_FUNCTION_SESSION=1. The claim (which
+(harness/lib/wholetree.py; scoped unless the round changed a header or HARNESS_WHOLETREE=full,
+harness/lib/fullcheck.py) pass. Inert unless HARNESS_FUNCTION_SESSION=1. The claim (which
 function, its score at the start) is written by harness/loop.sh to $HARNESS_STATE/claim.json."""
 import json
 import os

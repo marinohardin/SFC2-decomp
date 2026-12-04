@@ -320,8 +320,11 @@ A second run does only the work that changed (`lib/cache.py`):
   and the inputs (the exe, the function index, the SDK symbol tables). Entries are
   content-addressed under `$HARNESS_SHARED/cache/scores/`, shared by every checkout; only a
   completed objdiff comparison is stored.
+- **Unit-results cache.** Every `--all` keeps each unit's results under its unit-results key in
+  `build/.unit-results/`; only `--all --reuse`, the scoped round check, reads them ("Scoped round
+  checks").
 
-`HARNESS_NO_CACHE=1` turns both off. CI's `check` runs that way, so no cached build or score
+`HARNESS_NO_CACHE=1` turns all three off. CI's `check` runs that way, so no cached build or score
 stands in a pull request's check. Measured on 2026-11-19 over all 158 units and 4,228 claimed
 functions: an uncached, a cold and a warm `--all` printed the same lines; the warm run took
 115 s against 228 s cold. The caches are safe to delete at any time.
@@ -494,7 +497,8 @@ its own comes before the sync, against the table as committed:
 
 1. `build-and-verify.sh --all --json`: a regression or an `ERROR` in any unit, the relocation,
    claim-symbol and renamed-exact steps included (an exact function at the base compiling another
-   symbol; below). Warm, unchanged units are neither recompiled nor rescored.
+   symbol; below). Warm, unchanged units are neither recompiled nor rescored. In a scoped check
+   ("Scoped round checks", below) this is `--all --json --reuse`.
 2. `tools/manifest.py`, written to a scratch file in the harness state: a claim on a non-function,
    a class declared twice or a declaration it cannot read. The loop never regenerates
    `op/manifest.tsv`; the landing step does.
@@ -512,9 +516,11 @@ A failure reaches the session as a refusal to stop: the tools' own lines (at mos
 one sentence saying what to do. It counts against `HARNESS_MAX_STOP_BLOCKS` like any refusal;
 when they are used up the session is let go, the loop's own run of the same checks fails, and
 the round is undone and recorded as `failed`, as for a regression. `HARNESS_WHOLETREE=0` turns
-the checks off, in the hook and in the loop (default 1; for emergencies).
+the checks off, in the hook and in the loop (default 1; for emergencies). `HARNESS_WHOLETREE=full`
+makes every check full, as it was before scoped checks; the default, 1, runs the scoped check in
+the hook and in the loop and a full one now and then ("Scoped round checks").
 
-When the loop's run fails, it runs the checks once more on the reset tree. If they fail there
+When the loop's run fails, it runs the checks once more, with the same scope, on the reset tree. If they fail there
 too, the tree was red before the session (an earlier commit, a merge into the lane): the try is
 recorded as `error`, which the stop rule does not count, so the function stays off the revisit
 and difficult lists, and the loop stops (exit 2), listing the commits this run made (or the
@@ -534,6 +540,70 @@ non-zero exit of that startup `--all` used to be a warning and now stops the loo
 out of it is a failure that names it, the ones after it reported as not run. With a cold build
 cache the `--all` alone is a full build (189 s here), so run the loop's start once before
 sessions.
+
+### Scoped round checks
+
+A full check rescores every claimed function. Measured over 159 committed rounds of one grind
+batch (2026-12-04), a committed round took 693 s (median): the session 349 s, of which the model
+about 30 s and the Stop hook's checks 318 s, and the loop's own check another 316 s. Inside each
+check, `--all` took about 300 s and the other five steps about 15 s. Most of that `--all` was one
+function: a function on `analysis/results/released.tsv` that objdiff never finishes is scored
+again on every run, since only a finished comparison is cached, and waits out the 300 s objdiff
+time limit while every other unit is done in about 60 s.
+
+So each round gets a **scoped** check unless something calls for a full one. It is the same six
+steps; only step 1 differs, `build-and-verify.sh --all --json --reuse`:
+
+- Every unit is still compiled when its build key changed ("Caches"), so a header edit rebuilds
+  and rescores every unit that reads it.
+- A unit whose **unit-results key** is the same as at an earlier `--all` (a full one or a scoped
+  one) takes that run's results instead of being scored again. The key is the unit's build key,
+  the judge's code and objdiff, the inputs the score cache keys on, and what else scoring the
+  unit reads: which functions it claims, their annotations, their symbol-table claim rows and
+  their matched-set entries (`lib/cache.py` `unit_key`, `lib/verify.py` `unit_signature`). Every
+  `--all` stores each unit's results under its key in `build/.unit-results/` in the harness
+  state; only a `--reuse` run reads them. A unit with an error is not stored, except a released
+  function objdiff cannot finish, whose result is the same on every run.
+- Every tree-wide step of `--all` then runs on all units' results and objects, reused or not: the
+  regression check against the matched set, the shared-symbol, COMDAT, object-clash and
+  exe-copy checks, the claim-symbol and table breaks with `two-classes`, the claimed credits and
+  the renamed-exact guard. So does everything after step 1, and `--all --reuse` writes the build
+  folder's `symbols.tsv`, `reloc_breaks.tsv` and `table_breaks.tsv` as `--all` does.
+
+What can break the tree from one unit is still caught in the round that does it: a callee row
+the sync writes that puts a function on another class than an exact caller in an untouched unit
+names (`two-classes`; the caller's results are reused, the row is read fresh), a body the round's
+unit defines under an original's symbol at an address nobody claims, a symbol two exact functions
+use at two addresses, a claim compiled to another symbol than its table row, a stand-in class.
+`harness/tests/test_scoped_checks.py` rebuilds two such poisonings from an earlier batch.
+
+A **full** check (step 1 without `--reuse`) runs:
+
+- at the lane's start, as before, on the startup `--all`; the lane must start from a green tree;
+- in a round that changed any file under the source root that is not a unit's own source as
+  `op/UNITS.tsv` lists it (a header, a new file): the loop prints `a full whole-tree check:` and
+  why (`lib/fullcheck.py` `scope`);
+- every `HARNESS_WHOLETREE_EVERY` exact functions (default 10; 0: only at the end), after the
+  round that reaches the count is committed and logged;
+- at the end of a run that committed anything since the last green full check.
+
+A green full check is recorded (`$HARNESS_STATE/wholetree-green.json`: the commit and the exact
+functions since). A red periodic or end-of-run check stops the lane (exit 2), prints the check's
+failures and lists the commits since the last green full check as the suspects; nothing is
+reverted, as when the tree was red before a session. Revert or fix the cause, then restart. The
+round that reached the count stays committed and logged.
+
+The Stop hook runs the scoped check too (the full one under `HARNESS_WHOLETREE=full`), so a
+session still hears about a lint finding, a stand-in or a symbol clash while it can fix it; the
+loop's run after the symbol-table sync remains the one that decides. `HARNESS_WHOLETREE=full`
+gives the earlier behaviour: a full check in the hook and in the loop every round, and no
+periodic or end-of-run check.
+
+Expected, from the same measurements and not yet measured on a lane: a scoped check of a round
+that touched one unit takes about 25 to 40 s (annotations scan about 3 to 7 s, the build keys of
+all units about 3 s, reading the unit results, the tree-wide steps about 4 s, the round's unit,
+and the other five steps about 15 s), so a committed round drops from about 690 s to about
+150 to 200 s with the periodic full check (about 320 s every ten exact functions) included.
 
 ### Correcting a wrong class in the symbol table
 

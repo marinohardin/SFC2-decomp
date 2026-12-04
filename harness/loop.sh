@@ -67,7 +67,9 @@
 # HARNESS_SMALL_BYTES (128; 0: one order for every size), HARNESS_NEAR (90), HARNESS_ALLOW_FABLE (0),
 # HARNESS_FABLE_TRIES (1), HARNESS_FABLE_MAX_TURNS (30), HARNESS_FABLE_TIMEOUT (1800 s),
 # HARNESS_MAX_TURNS (60), HARNESS_SESSION_TIMEOUT (0: none), HARNESS_LEAN_INSTRUCTIONS,
-# HARNESS_NO_LEAN (0), HARNESS_WHOLETREE (1; 0 skips the whole-tree checks), HARNESS_WHOLETREE_BUDGET (600 s), HARNESS_LANE_FILES,
+# HARNESS_NO_LEAN (0), HARNESS_WHOLETREE (1: a scoped whole-tree check each round and a full one
+# every HARNESS_WHOLETREE_EVERY exact functions and at the end; full: a full one every round; 0:
+# none), HARNESS_WHOLETREE_EVERY (10), HARNESS_WHOLETREE_BUDGET (600 s), HARNESS_LANE_FILES,
 # HARNESS_TAKE_REVISIT (0), HARNESS_PACK (1), HARNESS_PACK_MAX (12000), HARNESS_NEARMISS (1; 0:
 # reference-only near misses take the tiers like any other),
 # HARNESS_PAIRS (1; 0: a deleting destructor and its real destructor are handed out alone),
@@ -223,6 +225,11 @@ if [ "$dry" = 0 ]; then
         echo "ERROR the whole-tree checks fail before any session: the lane must start from a green tree. Fix the failures above (or start from a green develop); HARNESS_WHOLETREE=0 skips this check and the ones after each session" >&2
         exit 2
     fi
+    # That was a full check: the scoped round checks count from this commit (harness/README.md,
+    # "Scoped round checks").
+    if [ "$(python3 -m harness.lib.fullcheck mode)" != off ]; then
+        python3 -m harness.lib.fullcheck green || echo "WARN  could not record the green full check"
+    fi
     # The near-miss label of every function this --all left short of exact (harness/lib/nearmiss.py),
     # stored in the lane's lists; queue.py next routes reference-only functions by it.
     python3 -m harness.lib.nearmiss --store --tsv > "$state/nearmiss.tsv" 2>> "$state/nearmiss.log" \
@@ -249,6 +256,26 @@ if [ -n "$selargs" ]; then
     export HARNESS_SELECTION="$state/selection.json"
 fi
 
+# full_check WHAT FILE: a full whole-tree check of the tree as committed. Green: recorded, so the
+# next ones count from here. Red: the commits since the last green full check are listed and the
+# caller stops the lane; nothing is reverted (harness/README.md, "Scoped round checks").
+full_check() {
+    echo "INFO  $1: a full whole-tree check (see $2)"
+    if python3 -m harness.lib.wholetree --scope full > "$2" 2>&1; then
+        python3 -m harness.lib.fullcheck green || echo "WARN  could not record the green full check"
+        echo "OK    $1 passed"
+        return 0
+    fi
+    sed 's/^/  /' "$2" | head -40 >&2
+    echo "ERROR $1 failed (see $2). The commits since the last green full check are the suspects:" >&2
+    python3 -m harness.lib.fullcheck suspects >&2
+    if grep -qE 'timed out|not run: the' "$2"; then
+        echo "ERROR a check ran out of the whole-tree time budget (HARNESS_WHOLETREE_BUDGET), so the tree may only be slow (a cold build cache), not red: run the start's --all once by hand, then restart" >&2
+    fi
+    echo "ERROR stopping the lane: revert or fix the commit that turned the tree red, then restart" >&2
+    return 1
+}
+
 rounds=0
 # The commit the lane started from: the commits after it are this run's.
 start=$(git rev-parse HEAD)
@@ -265,6 +292,7 @@ while :; do
     model=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["model"])' "$entry")
     tag="$state/attempts/$addr-$(date +%Y%m%dT%H%M%S)"
     head0=$(git rev-parse HEAD)
+    periodic=0 scope=auto
     msnap="$tag.matched.before"; cp "$HARNESS_MATCHED_SET" "$msnap"
     harness/build-and-verify.sh "$addr" --json > "$tag.before.json" 2>&1
     before=$(py claim "$entry" "$tag.before.json")
@@ -399,8 +427,19 @@ while :; do
                 echo "ERROR $addr: the symbol table sync failed (see $tag.symbols.txt); the table is restored"
             fi
         fi
+        # Which check the round gets (harness/lib/fullcheck.py): scoped when it changed only units'
+        # own sources, full when it changed a header or any other file under the source root, or
+        # under HARNESS_WHOLETREE=full.
+        if [ "$code" = 0 ] && [ "$improved" = 1 ]; then
+            scope=$(python3 -m harness.lib.fullcheck scope) || scope="full the scope could not be decided"
+            case "$scope" in
+                "full HARNESS_WHOLETREE=full") scope=full ;;
+                full\ *) echo "INFO  $addr: a full whole-tree check: ${scope#full }"; scope=full ;;
+                off) scope=auto ;;
+            esac
+        fi
         wtfail=0
-        if [ "$code" = 0 ] && [ "$improved" = 1 ] && ! python3 -m harness.lib.wholetree > "$tag.wholetree.txt" 2>&1; then
+        if [ "$code" = 0 ] && [ "$improved" = 1 ] && ! python3 -m harness.lib.wholetree --scope "$scope" > "$tag.wholetree.txt" 2>&1; then
             # The Stop hook runs the same checks; this catches a session it let go after three
             # refusals, and a symbol-table row the sync above wrote. The round is undone like any
             # other failure, rows included.
@@ -421,6 +460,14 @@ while :; do
                 && echo "OK    $addr $outcome $before% -> $after%, committed"
             python3 -m harness.lib.nearmiss "$addr" --store --tsv > /dev/null 2>> "$state/nearmiss.log" \
                 || echo "WARN  could not relabel $addr after the commit; its stored label is stale (see $state/nearmiss.log)"
+            # A full check that passed covers this commit; a scoped one counts an exact function
+            # towards the next full check (HARNESS_WHOLETREE_EVERY), run once the round is logged.
+            if [ "$scope" = full ]; then
+                python3 -m harness.lib.fullcheck green || echo "WARN  could not record the green full check"
+            elif [ "$scope" = scoped ] && [ "$kind" = exact ] \
+                    && [ "$(python3 -m harness.lib.fullcheck count)" = due ]; then
+                periodic=1
+            fi
         else
             outcome=$([ "$code" = 0 ] && echo no-change || echo failed)
             reset_round "$head0"
@@ -428,7 +475,7 @@ while :; do
             # A tree that is red without this round (an earlier commit, a merge) fails every later
             # round too: check the reset tree once, and stop the lane rather than count the try
             # against this function (harness/README.md, "Whole-tree checks").
-            if [ "$wtfail" = 1 ] && ! python3 -m harness.lib.wholetree > "$tag.wholetree-base.txt" 2>&1; then
+            if [ "$wtfail" = 1 ] && ! python3 -m harness.lib.wholetree --scope "$scope" > "$tag.wholetree-base.txt" 2>&1; then
                 python3 harness/queue.py record "$(py row "$entry" error "$before" "$before" "$tag.claude.json" "$secs" "$now")"
                 python3 harness/queue.py release "$addr"; addr=
                 echo "ERROR the whole-tree checks fail on $head0 without this round (see $tag.wholetree-base.txt): the tree was red before the session, so the try is not counted against the function. The likeliest causes:" >&2
@@ -458,6 +505,10 @@ while :; do
     case "$outcome" in exact|improved) scored="$tag.after.json" ;; esac
     python3 harness/queue.py record "$(py row "$entry" "$outcome" "$before" "$after" "$tag.claude.json" "$secs" "$now" "$scored")"
     python3 harness/queue.py release "$addr"; addr=
+    if [ "$periodic" = 1 ]; then
+        full_check "the periodic full whole-tree check (every ${HARNESS_WHOLETREE_EVERY:-10} exact functions)" \
+            "$tag.wholetree-full.txt" || exit 2
+    fi
 
     rounds=$((rounds + 1))
     [ "$once" = 1 ] && break
@@ -465,3 +516,9 @@ while :; do
     [ "$dry" = 1 ] && break
     case "$outcome" in failed|no-change) sleep "${HARNESS_FAIL_SLEEP:-5}" ;; esac
 done
+# The lane's end: the commits since the last green full check get one (harness/README.md, "Scoped
+# round checks"); a red one stops with them listed, as a periodic one does.
+if [ "$dry" = 0 ] && [ "$(python3 -m harness.lib.fullcheck mode)" = scoped ] \
+        && python3 -m harness.lib.fullcheck pending; then
+    full_check "the full whole-tree check at the end of the run" "$state/wholetree-end.txt" || exit 2
+fi

@@ -12,10 +12,21 @@ caused a problem is told while it still has the context. Six checks, each the to
   symbols   tools/symbols.py claim (all) then check, on a copy of the symbol table
   standins  no new stand-in class in op/ against the base (harness/lib/standins.py): a text scan
 
-HARNESS_WHOLETREE=0 turns all of it off. HARNESS_WHOLETREE_BUDGET (seconds, default 600) is the time
+A scoped check (harness/README.md, "Scoped round checks") is the same six checks with the verify
+step run as `--all --reuse`: units unchanged since an earlier --all take their scores from the
+unit-results cache instead of being scored again, and every tree-wide check still reads every
+unit's results and objects. A full check scores every function, through the score cache.
+harness/lib/fullcheck.py says which one a round gets.
+
+HARNESS_WHOLETREE=0 turns all of it off; HARNESS_WHOLETREE=full makes every check full (the
+behaviour before scoped checks). HARNESS_WHOLETREE_BUDGET (seconds, default 600) is the time
 for the whole step; each command gets what remains. At its start the loop runs them once on the tree as it stands, reusing its own
-startup `--all` (`--verify-log FILE --verify-exit N`), and refuses to start on a failing tree. `python3 -m harness.lib.wholetree` prints the failures
-and exits 1, or prints nothing and exits 0.
+startup `--all` (`--verify-log FILE --verify-exit N`), and refuses to start on a failing tree.
+
+    python3 -m harness.lib.wholetree [--scope auto|full|scoped] [--verify-log FILE --verify-exit N]
+
+prints the failures and exits 1, or prints nothing and exits 0. `auto` (the default) asks
+harness/lib/fullcheck.py.
 """
 import json
 import os
@@ -24,7 +35,7 @@ import subprocess
 import sys
 import time
 
-from . import paths, standins
+from . import fullcheck, paths, standins
 
 MAX_LINES = 15
 STALE = re.compile(r'is in the baseline but no longer occurs')
@@ -73,13 +84,15 @@ def _trim(lines, keep=None):
     return picked[:MAX_LINES] + ([f'... and {more} more'] if more > 0 else [])
 
 
-def check_verify(run, done=None):
-    """done: (exit code, text) of an `--all` run already made, in place of a new one."""
+def check_verify(run, done=None, reuse=False):
+    """done: (exit code, text) of an `--all` run already made, in place of a new one. reuse: the
+    scoped check's `--all --reuse`."""
     if done:
         rc, out, err = done[0], '', done[1]
         lines = err.splitlines()
     else:
-        rc, out, err = run([os.path.join(paths.HARNESS, 'build-and-verify.sh'), '--all', '--json'])
+        rc, out, err = run([os.path.join(paths.HARNESS, 'build-and-verify.sh'), '--all', '--json']
+                           + (['--reuse'] if reuse else []))
         try:
             lines = json.loads(out).get('lines', [])
         except ValueError:
@@ -126,6 +139,7 @@ def check_tests(run):
 
 
 STANDINS_SHOWN = []   # the names the last check() put in its message (the Stop hook marks them told)
+LAST_SCOPE = []       # the scope the last check() ran ('full' or 'scoped') and why, when it ran
 
 
 def check_standins(run, told=()):
@@ -144,14 +158,27 @@ CHECKS = (('verify (harness/build-and-verify.sh --all)', check_verify),
           ('standins (harness/lib/standins.py)', check_standins))
 
 
-def check(run=None, environ=None, verify_done=None, told=()):
+def check(run=None, environ=None, verify_done=None, told=(), scope='auto'):
     """(ok, message): message is empty when everything passes or the checks are off. `run` is
     called as run(argv, env=None, timeout=seconds_left); once HARNESS_WHOLETREE_BUDGET seconds
     are spent, the checks still to run are reported as not run. `told`: stand-in names an earlier
-    refusal already named (the Stop hook passes them, so the same finding is refused once)."""
+    refusal already named (the Stop hook passes them, so the same finding is refused once).
+    scope: 'full', 'scoped', or 'auto' to ask harness/lib/fullcheck.py; HARNESS_WHOLETREE=full
+    makes any scope full."""
     del STANDINS_SHOWN[:]
+    del LAST_SCOPE[:]
     if not enabled(environ):
         return True, ''
+    why = ''
+    if fullcheck.mode(environ) == 'full':
+        scope, why = 'full', 'HARNESS_WHOLETREE=full'
+    elif scope == 'auto':
+        scope, why = fullcheck.scope(environ)
+        if scope == 'off':
+            return True, ''
+    if verify_done:
+        scope = 'full'          # the loop's own --all, made before this call
+    LAST_SCOPE.extend([scope, why])
     run = run or run_command
     budget = int((os.environ if environ is None else environ).get('HARNESS_WHOLETREE_BUDGET',
                                                                   BUDGET))
@@ -166,7 +193,7 @@ def check(run=None, environ=None, verify_done=None, told=()):
         return inner(argv, env, timeout=left)
     parts = []
     for name, fn in CHECKS:
-        lines = (fn(run, verify_done) if fn is check_verify else
+        lines = (fn(run, verify_done, reuse=scope == 'scoped') if fn is check_verify else
                  fn(run, told) if fn is check_standins else fn(run))
         if lines:
             parts.append(f'{name} failed:\n' + '\n'.join('  ' + x for x in lines))
@@ -177,6 +204,13 @@ def check(run=None, environ=None, verify_done=None, told=()):
 
 def main(argv=None):
     a = list(sys.argv[1:] if argv is None else argv)
+    scope = 'auto'
+    if a[:1] == ['--scope']:
+        if len(a) < 2 or a[1] not in ('auto', 'full', 'scoped'):
+            print('usage: python3 -m harness.lib.wholetree [--scope auto|full|scoped] '
+                  '[--verify-log FILE --verify-exit N]')
+            return 2
+        scope, a = a[1], a[2:]
     done = None
     if a[:1] == ['--verify-log'] and a[2:3] == ['--verify-exit']:
         try:
@@ -184,7 +218,7 @@ def main(argv=None):
                 done = (int(a[3]), f.read())
         except (OSError, ValueError, IndexError):
             done = None
-    ok, message = check(verify_done=done)
+    ok, message = check(verify_done=done, scope=scope)
     if message:
         print(message)
     return 0 if ok else 1
