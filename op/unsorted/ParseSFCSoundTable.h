@@ -40,7 +40,7 @@ public:
 	virtual const char *vfunction11( long param_1 );
 	virtual long vfunction12( long param_1 );
 	virtual char vfunction13( long param_1 );
-	virtual void vfunction14();
+	virtual long vfunction14( long param_1 );
 	virtual long vfunction15( long param_1 );
 	virtual char vfunction16( long param_1, unsigned long *param_2, unsigned long *param_3 );
 	virtual char vfunction17( long param_1, unsigned long *param_2, unsigned long *param_3 );

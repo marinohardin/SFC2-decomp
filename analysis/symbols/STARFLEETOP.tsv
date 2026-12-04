@@ -7862,7 +7862,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050e874	function	fn_0050e874	ParseSFCSoundTable	?vfunction11@ParseSFCSoundTable@@UAEPBDJ@Z	claim		vtable
 0x0050e88d	function	fn_0050e88d	ParseSFCSoundTable	?vfunction12@ParseSFCSoundTable@@UAEJJ@Z	claim		vtable
 0x0050e8a6	function	fn_0050e8a6	ParseSFCSoundTable	?vfunction13@ParseSFCSoundTable@@UAEDJ@Z	claim		vtable
-0x0050e8d4	function	fn_0050e8d4	ParseSFCSoundTable				vtable
+0x0050e8d4	function	fn_0050e8d4	ParseSFCSoundTable	?vfunction14@ParseSFCSoundTable@@UAEJJ@Z	claim		vtable
 0x0050e8ee	function	fn_0050e8ee	ParseSFCSoundTable				vtable
 0x0050e908	function	fn_0050e908	ParseSFCSoundTable				vtable
 0x0050e94b	function	fn_0050e94b	ParseSFCSoundTable				vtable
