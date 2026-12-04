@@ -4277,7 +4277,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048a6ca	function	tState_Namespace_VesselLibrary::tState_VesselLibrary::scalar_deleting_destructor	tState_Namespace_VesselLibrary::tState_VesselLibrary				rtti
 0x0048a6e6	function	fn_0048a6e6					none
 0x0048a724	function	tArea3Panel::tArea3Panel	tArea3Panel	??0tArea3Panel@@QAE@XZ	callers		rtti
-0x0048a74a	function	fn_0048a74a	tArea3Panel				vtable
+0x0048a74a	function	fn_0048a74a	tArea3Panel	?vfunction2@tArea3Panel@@UAEXXZ	claim		vtable
 0x0048a754	function	tArea3Panel::scalar_deleting_destructor	tArea3Panel				rtti
 0x0048a77a	function	fn_0048a77a					none
 0x0048a9c1	function	fn_0048a9c1	tArea3Panel				vtable
