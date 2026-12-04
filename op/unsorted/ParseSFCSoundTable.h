@@ -1,16 +1,16 @@
 #if !defined( ParseSFCSoundTable_h )
 #define ParseSFCSoundTable_h
 
-// HYPOTHESIS: size 0x3c, from its place in tSndMgr_Miles (+0x1f24 up to the next member at
-// +0x1f60); the fields are not known yet. The vtable (0x007aaf98) has 21 slots; slots 3 to 9
-// are inherited from ParseTabData (vtable 0x007aaf4c), which is not declared yet. Only the
-// slots tSndMgr_Miles calls carry parameters.
-class ParseSFCSoundTable
+// HYPOTHESIS: size 0x1c, from the first member of ParseSFCSoundTable the destructor frees. The
+// vtable (0x007aaf4c) is not fully declared: only the slots ParseSFCSoundTable's declaration
+// needs are here, and which of them the base introduces is a guess apart from slots 3 to 9,
+// which ParseSFCSoundTable inherits.
+class ParseTabData
 {
 public:
-	~ParseSFCSoundTable();
+	~ParseTabData();
 
-	// HYPOTHESIS: parses the named sound table
+	// HYPOTHESIS: parses the named table
 	virtual void vfunction1( const char *param_1 );
 	virtual void vfunction2();
 	virtual void vfunction3();
@@ -21,6 +21,18 @@ public:
 	virtual void vfunction8();
 	virtual void vfunction9();
 	virtual void vfunction10();
+
+	char pad_0004[0x18];
+};
+
+// HYPOTHESIS: size 0x3c, from its place in tSndMgr_Miles (+0x1f24 up to the next member at
+// +0x1f60); most fields are not known yet. The vtable (0x007aaf98) has 21 slots. Only the
+// slots tSndMgr_Miles calls carry parameters.
+class ParseSFCSoundTable : public ParseTabData
+{
+public:
+	~ParseSFCSoundTable();
+
 	// HYPOTHESIS: slots 11 to 19 take a sound id; tSndMgr_Miles::vfunction29 (0x0050f2fc) reads
 	// from them the file name, a looping flag, a priority, two ranges and a group with its limit.
 	virtual const char *vfunction11( long param_1 );
@@ -36,7 +48,11 @@ public:
 	// HYPOTHESIS: takes the two zip directories of tSndMgr_Miles (sounds, voice)
 	virtual void vfunction21( void *param_1, void *param_2 );
 
-	char pad_0004[0x38];
+	// HYPOTHESIS: two blocks the destructor frees; element types not known
+	char *field_001c;
+	char pad_0020[0x4];
+	char *field_0024;
+	char pad_0028[0x14];
 };
 
 #endif

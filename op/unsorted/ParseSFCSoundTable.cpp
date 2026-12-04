@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/ParseSFCSoundTable.cpp
-// Functions: 0x0050e577 to 0x0050eafb, 18 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <new>
+
+#include "unsorted/ParseSFCSoundTable.h"
+
+// FUNCTION: STARFLEETOP 0x0050e670
+ParseSFCSoundTable::~ParseSFCSoundTable()
+{
+	if ( field_001c )
+		delete field_001c;
+	field_001c = 0;
+	if ( field_0024 )
+		delete field_0024;
+	field_0024 = 0;
+}

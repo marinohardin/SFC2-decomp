@@ -7835,7 +7835,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050df66	function	fn_0050df66	ParseTabData				vtable
 0x0050df70	function	fn_0050df70	ParseTabData				vtable
 0x0050df7a	function	fn_0050df7a	tEntity				vtable
-0x0050df7e	function	ParseTabData::~ParseTabData	ParseTabData				rtti
+0x0050df7e	function	ParseTabData::~ParseTabData	ParseTabData	??1ParseTabData@@QAE@XZ	add		rtti
 0x0050dfa3	function	fn_0050dfa3	ParseTabData				vtable
 0x0050e02d	function	fn_0050e02d	ParseTabData				vtable
 0x0050e166	function	ParseTabData::StringNode::StringNode	ParseTabData::StringNode				rtti
@@ -7854,7 +7854,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050e501	function	fn_0050e501					none
 0x0050e524	function	fn_0050e524					none
 0x0050e577	function	ParseSFCSoundTable::ParseSFCSoundTable	ParseSFCSoundTable				rtti
-0x0050e670	function	ParseSFCSoundTable::~ParseSFCSoundTable	ParseSFCSoundTable	??1ParseSFCSoundTable@@QAE@XZ	callers		rtti
+0x0050e670	function	ParseSFCSoundTable::~ParseSFCSoundTable	ParseSFCSoundTable	??1ParseSFCSoundTable@@QAE@XZ	claim		rtti
 0x0050e6a6	function	fn_0050e6a6	ParseSFCSoundTable				vtable
 0x0050e6b2	function	fn_0050e6b2					none
 0x0050e7f1	function	fn_0050e7f1	ParseSFCSoundTable				vtable
