@@ -360,3 +360,10 @@ void tShadowTarget::vfunction26()
 	if ( mfd4 <= 6 )
 		tShadowBase::vfunction26();
 }
+
+// FUNCTION: STARFLEETOP 0x004a9ecb
+void tValueCaptureStat::vfunction2( tCaptureStat param_1 )
+{
+	m18 = param_1;
+	fn_006712c0( 3, 0 );
+}
