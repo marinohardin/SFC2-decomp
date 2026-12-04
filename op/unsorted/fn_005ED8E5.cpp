@@ -24,3 +24,7 @@ std::string g_00c394c0 = "PreBriefingTextBox";
 // HYPOTHESIS: a global std::string at 0x00c394b0; its name is not known.
 // FUNCTION: STARFLEETOP 0x005eda6d
 std::string g_00c394b0 = "Briefing_Timer_A";
+
+// HYPOTHESIS: a global std::string at 0x00c394a0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005edad3
+std::string g_00c394a0 = "Briefing_Timer_B";
