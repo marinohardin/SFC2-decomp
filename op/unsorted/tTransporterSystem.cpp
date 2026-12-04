@@ -1,6 +1,34 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tTransporterSystem.cpp
-// Functions: 0x00455b58 to 0x0045604d, 13 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// Evidence:  class (RTTI .?AVtTransporterSystem@@, vtable 0x0079e448; original file unknown)
+
+#include <vector>
+
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tValueBase.h"
+#include "unsorted/tHexPoint.h"
+
+class tTransporterSystem : public tRepairableShipSystem
+{
+public:
+	virtual ~tTransporterSystem();
+
+	// HYPOTHESIS: members known only from the destructor; 0x80..0x93 and 0xb8..0xc3 are not
+	// identified.
+	// HYPOTHESIS: the 0x24-byte value objects at +0x94 and +0xd4 are tMinMaxFloat; the destructor
+	// shows only the size and the tValueBase base (the array's element destructor is the folded
+	// copy at 0x004a719c).
+	char pad80[0x94 - 0x80];
+	tMinMaxFloat m_94;
+	char padb8[0xc4 - 0xb8];
+	// HYPOTHESIS: the element type is the one the symbol of the vector's destructor
+	// (0x0042b0af) names.
+	std::vector<tHexPoint> m_c4;
+	tMinMaxFloat m_d4[25];
+};
+
+// FUNCTION: STARFLEETOP 0x00455cfe
+// FUNCTION: STARFLEETOP 0x00455d1a
+tTransporterSystem::~tTransporterSystem()
+{
+	m_c4.clear();
+}

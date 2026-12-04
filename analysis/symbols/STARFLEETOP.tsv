@@ -3031,8 +3031,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00455a40	function	fn_00455a40		?fn_00455a40@tObject_00455897@@QAEPAVtObject_0045565f@@H@Z	claim		none
 0x00455a59	function	fn_00455a59		?fn_00455a59@tObject_00455897@@QAEPAVtObject_0045565f@@XZ	claim		none
 0x00455b58	function	tTransporterSystem::tTransporterSystem	tTransporterSystem				rtti
-0x00455cfe	function	tTransporterSystem::scalar_deleting_destructor	tTransporterSystem				rtti
-0x00455d1a	function	tTransporterSystem::~tTransporterSystem	tTransporterSystem				rtti
+0x00455cfe	function	tTransporterSystem::scalar_deleting_destructor	tTransporterSystem	??_GtTransporterSystem@@UAEPAXI@Z	claim		rtti
+0x00455d1a	function	tTransporterSystem::~tTransporterSystem	tTransporterSystem	??1tTransporterSystem@@UAE@XZ	claim		rtti
 0x00455dac	function	fn_00455dac					none
 0x00455db3	thunk	fn_00455db3	tRepairableShipSystem				vtable
 0x00455db8	function	fn_00455db8					none
