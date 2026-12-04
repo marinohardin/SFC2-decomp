@@ -2,12 +2,16 @@
 #include "Common/DataStore/Streamable.h"
 #include "Common/Thread/Optex.h"
 
+// HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
+tThreadState *fn_005d4c97();
+
 class tDistanceToEmpireBase : public nDataStore::tStreamable
 {
 public:
+	tDistanceToEmpireBase();
 	virtual ~tDistanceToEmpireBase();
 	long fn_005b649e();
-	void fn_005b64bb( long value );
+	void fn_005b64bb( float value );
 	long fn_005b64dc();
 	void fn_005b64f9( long value );
 
@@ -16,10 +20,22 @@ protected:
 	long m0c;
 	// HYPOTHESIS: a 32-bit value read and written under the optex; its type and name are not recovered.
 	long m10;
-	// HYPOTHESIS: a 32-bit value written under the optex; its type and name are not recovered.
-	long m14;
+	// HYPOTHESIS: a float (the constructor stores 1.0 through the FPU), written under the optex;
+	// its name is not recovered.
+	float m14;
 	tOptex m18;
 };
+
+// FUNCTION: STARFLEETOP 0x005b627d
+tDistanceToEmpireBase::tDistanceToEmpireBase() :
+	m0c( -2 ),
+	m10( -1 ),
+	m14( 1.0f ),
+	m18( fn_005d4c97()->DefaultThreadObjectUse() )
+{
+	m18.Enter();
+	m18.Leave();
+}
 
 // FUNCTION: STARFLEETOP 0x005b62f2
 // FUNCTION: STARFLEETOP 0x005b644e
@@ -39,7 +55,7 @@ long tDistanceToEmpireBase::fn_005b649e()
 }
 
 // FUNCTION: STARFLEETOP 0x005b64bb
-void tDistanceToEmpireBase::fn_005b64bb( long value )
+void tDistanceToEmpireBase::fn_005b64bb( float value )
 {
 	m18.Enter();
 	m14 = value;
