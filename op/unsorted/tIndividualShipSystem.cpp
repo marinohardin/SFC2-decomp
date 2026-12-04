@@ -141,6 +141,26 @@ void tIndividualShipSystem::vfunction49(int value)
     }
 }
 
+// FUNCTION: STARFLEETOP 0x004535da
+void tIndividualShipSystem::vfunction50(int param_1)
+{
+    int level = field_14 - param_1;
+    if (level < 0)
+    {
+        level = 0;
+        param_1 = -field_14;
+    }
+    field_14 = level;
+    if (field_28 != 0)
+    {
+        ((tIndividualShipSystem*)field_28)->vfunction49(param_1);
+    }
+    if (field_10 > field_14)
+    {
+        vfunction48(field_10 - field_14);
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x0045361e
 void tIndividualShipSystem::vfunction51()
 {
