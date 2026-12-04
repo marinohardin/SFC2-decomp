@@ -707,7 +707,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004127c7	function	fn_004127c7	tEntity_IonStorm				vtable
 0x004127e4	function	tEntity_IonStorm::~tEntity_IonStorm	tEntity_IonStorm				rtti
 0x00412831	function	fn_00412831					none
-0x004128e0	function	tEntity_Mine::tEntity_Mine	tEntity_Mine				rtti
+0x004128e0	function	tEntity_Mine::tEntity_Mine	tEntity_Mine	??0tEntity_Mine@@QAE@XZ	claim		rtti
 0x00412981	function	fn_00412981	tEntity_Mine	?fn_00412981@tEntity_Mine@@UAEXH@Z	claim		vtable
 0x0041298e	function	fn_0041298e	tEntity_Mine	?fn_0041298e@tEntity_Mine@@UAEHXZ	claim		vtable
 0x00412995	function	fn_00412995	tEntity_Mine	?vfunction18@tEntity_Mine@@UAEHXZ	claim		vtable
@@ -1565,7 +1565,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042f351	function	fn_0042f351	t3DVisual_Sun				vtable
 0x0042f358	function	fn_0042f358	t3DVisual_Sun				vtable
 0x0042f37e	function	fn_0042f37e	t3DVisual				vtable
-0x0042f39a	function	fn_0042f39a					none
+0x0042f39a	function	fn_0042f39a		?fn_0042f39a@@YAPAVtObject_00413a8d_arg@@PBD@Z	add		none
 0x0042f421	function	fn_0042f421		??0tNode_0042f467@@QAE@PBDH@Z	callers		none
 0x0042f467	function	fn_0042f467		??1tNode_0042f467@@QAE@XZ	callers		none
 0x0042f488	function	fn_0042f488		?fn_0042f488@tNode_0042f467@@QAEXPAUtEntry_0042fa82@@@Z	callers		none

@@ -1,10 +1,16 @@
 #include "Source/entity/entity_physical.h"
 
-// HYPOTHESIS: only the destructor, the override at slot 17, the members at 0x1bc, 0x1c4, 0x1c8 and 0x1d0 and their
-// accessors are declared; the base the exe's RTTI gives for tEntity_Mine is assumed to be tPhysicalEntity.
+extern double g_0090bef0;
+// HYPOTHESIS: returns the object the entity draws, looked up by name; 0x004128e0 passes the
+// result to 0x00413a8d.
+tObject_00413a8d_arg *fn_0042f39a(const char *aName);
+
+// HYPOTHESIS: only the constructor, the destructor, the override at slot 17, the members the exact functions use and
+// their accessors are declared; the base the exe's RTTI gives for tEntity_Mine is assumed to be tPhysicalEntity.
 class tEntity_Mine : public tPhysicalEntity
 {
 public:
+	tEntity_Mine();
 	virtual ~tEntity_Mine();
 	virtual int vfunction18();
 	virtual void vfunction26(short a1, int a2, int a3, int a4, int a5);
@@ -30,9 +36,28 @@ public:
 	char field_0x1c4;
 	char field_0x1c5[0x3];
 	int field_0x1c8;
-	char field_0x1cc[0x4];
+	// HYPOTHESIS: a float; the constructor stores 0.0 into it with fldz and fstp.
+	float field_0x1cc;
 	char field_0x1d0;
+	char field_0x1d1[0x7];
+	// HYPOTHESIS: a time; the constructor stores the clock at 0x0090bef0 plus a constant.
+	double field_0x1d8;
 };
+
+// FUNCTION: STARFLEETOP 0x004128e0
+tEntity_Mine::tEntity_Mine()
+{
+	fClassification |= 0x4000;
+	field_0x1bc = 0xa;
+	double now = g_0090bef0;
+	field_0x1d8 = now + 10.0;
+	field_0x1c0 = field_0x1b4 = field_0x1b8 = 0x100;
+	fn_00413a8d(fn_0042f39a("assets/models/XMn/XMn.mod"));
+	field_0x1c4 = 0;
+	field_0x1cc = 0.0f;
+	tPoint3 pos(0.0f, 0.0f, 0.0f);
+	fn_0041089e(&pos);
+}
 
 // FUNCTION: STARFLEETOP 0x00412981
 void tEntity_Mine::fn_00412981(int aValue)
