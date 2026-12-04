@@ -3592,7 +3592,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046c691	function	fn_0046c691	tState_Namespace_Medals::tState_Medals	?vfunction13@tState_Medals@tState_Namespace_Medals@@UAEPADXZ	claim		vtable
 0x0046c697	function	fn_0046c697	tState_Namespace_Medals::tState_Medals				vtable
 0x0046c9e0	function	fn_0046c9e0					none
-0x0046ca2f	function	fn_0046ca2f					none
+0x0046ca2f	function	fn_0046ca2f		?fn_0046ca2f@tState_Medals@tState_Namespace_Medals@@QAEXJJ@Z	claim		none
 0x0046ca64	function	fn_0046ca64	tState_Namespace_Medals::tState_Medals				vtable
 0x0046ca91	function	fn_0046ca91	tState_Namespace_Medals::tState_Medals				vtable
 0x0046cbca	function	fn_0046cbca	tState_Namespace_Medals::tState_Medals				vtable
