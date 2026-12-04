@@ -393,11 +393,12 @@ void tShadowBase::vfunction12()
 // FUNCTION: STARFLEETOP 0x004a7cde
 void tShadowBase::vfunction22()
 {
-	tObject_0042496f *ship = (tObject_0042496f *)gObject_008e1060.fn_00424946();
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.mGetPlayersControledEntity();
 	if ( ship && ship->field_0xad4 )
 	{
 		mf9c.vfunction4( ship->field_0xad4->vfunction121() );
-		mf9c.vfunction3( ship->field_0xad4->vfunction122() );
+		float level = ship->field_0xad4->vfunction122();
+		mf9c.vfunction3( level );
 	}
 	else
 	{
