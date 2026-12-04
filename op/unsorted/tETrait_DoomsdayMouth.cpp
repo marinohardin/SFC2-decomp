@@ -1,6 +1,25 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tETrait_DoomsdayMouth.cpp
-// Functions: 0x00536419 to 0x00536512, 7 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tETrait_DoomsdayMouth.cpp: functions of tETrait_DoomsdayMouth.
+// Evidence:  class (RTTI; original file unknown)
+
+// HYPOTHESIS: the class derives from tETrait, which is declared only inside
+// unsorted/fn_0043665C.cpp; only the slots up to the one defined here are declared.
+class tETrait_DoomsdayMouth
+{
+public:
+    virtual void vfunction0();
+    virtual void vfunction1();
+    virtual void vfunction2();
+    virtual void vfunction3();
+    virtual void vfunction4();
+    virtual void vfunction5();
+    virtual const char* vfunction6();
+};
+
+// HYPOTHESIS: a pointer to the string "tETrait_DoomsdayMouth", the class's name.
+extern const char* g_0085ad18;
+
+// FUNCTION: STARFLEETOP 0x00536469
+const char* tETrait_DoomsdayMouth::vfunction6()
+{
+    return g_0085ad18;
+}
