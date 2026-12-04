@@ -39,3 +39,10 @@ unsigned long tGLDC::mSetTextAlign(unsigned long align)
 	m04 = align;
 	return previous;
 }
+
+// FUNCTION: STARFLEETOP 0x006a0310
+void tGLDC::mMoveTo(int x, int y)
+{
+	m0c = x;
+	m10 = y;
+}
