@@ -187,3 +187,13 @@ bool tIndividualShipSystem::vfunction25()
     }
     return false;
 }
+
+// FUNCTION: STARFLEETOP 0x00453aca
+bool tIndividualShipSystem::vfunction26()
+{
+    if (field_0c >= 0 && field_0c <= 0x2b)
+    {
+        return true;
+    }
+    return false;
+}
