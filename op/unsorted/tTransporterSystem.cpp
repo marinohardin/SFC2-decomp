@@ -11,6 +11,9 @@ class tTransporterSystem : public tRepairableShipSystem
 {
 public:
 	virtual ~tTransporterSystem();
+	// HYPOTHESIS: a non-virtual member of this class; the symbol table gives no class, and only
+	// the address (between this class's functions) and the ECX use point here.
+	int fn_00455dac();
 
 	// HYPOTHESIS: members known only from the destructor; 0x80..0x93 and 0xb8..0xc3 are not
 	// identified.
@@ -31,4 +34,10 @@ public:
 tTransporterSystem::~tTransporterSystem()
 {
 	m_c4.clear();
+}
+
+// FUNCTION: STARFLEETOP 0x00455dac
+int tTransporterSystem::fn_00455dac()
+{
+	return field_14 >> 7;
 }
