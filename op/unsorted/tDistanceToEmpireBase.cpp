@@ -40,6 +40,36 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// The SDK's inline destructor; with its body in view the compiler sets no unwind state before
+// calling it from ~tDistanceToEmpireBase, as the original does.
+// HYPOTHESIS: the original took it from the SDK header; here it is repeated as
+// unsorted/tMetaMapHex.cpp does.
+inline tOptex::~tOptex()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005b627d
 tDistanceToEmpireBase::tDistanceToEmpireBase() :
 	m0c( -2 ),
