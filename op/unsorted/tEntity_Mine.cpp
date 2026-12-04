@@ -1,6 +1,11 @@
 #include "Source/entity/entity_physical.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tIndividualShipSystem.h"
 
 extern double g_0090bef0;
+extern tEntityMgr g_008e1060;
+extern float g_008e0abc;
+extern float g_0090bee0;
 // HYPOTHESIS: returns the object the entity draws, looked up by name; 0x004128e0 passes the
 // result to 0x00413a8d.
 tObject_00413a8d_arg *fn_0042f39a(const char *aName);
@@ -21,6 +26,7 @@ class tEntity_Mine : public tPhysicalEntity
 public:
 	tEntity_Mine();
 	virtual ~tEntity_Mine();
+	virtual void vfunction3();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 	virtual int vfunction18();
 	virtual void vfunction26(short a1, int a2, int a3, int a4, int a5);
@@ -160,4 +166,49 @@ void tEntity_Mine::vfunction26(short a1, int a2, int a3, int a4, int a5)
 		else
 			vfunction67(1);
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00412c1e
+void tEntity_Mine::vfunction3()
+{
+	tPhysicalEntity::vfunction3();
+	if (!g_00967af4->vfunction4())
+	{
+		if (!field_0x1c4)
+		{
+			if (field_0x1cc > 0.03f)
+			{
+				if (fID < 0)
+				{
+					vfunction51();
+					field_0x1c4 = 1;
+				}
+				else
+				{
+					float distance = g_008e1060.mGetDistanceFromEntities(field_0x1c8, fID);
+					// MATCH-ONLY: the store is written in both arms; a single store after the if
+					// gives the last compare's branch the opposite sense.
+					if (distance > g_008e0abc || distance == -1.0f)
+					{
+						vfunction51();
+						field_0x1c4 = 1;
+						field_0x1cc = 0.0f;
+					}
+					else
+						field_0x1cc = 0.0f;
+				}
+			}
+			else
+				field_0x1cc += g_0090bee0;
+		}
+		else if (g_008e1060.fn_004235fa(fID))
+		{
+			if (field_0x1cc > 0.03f)
+				vfunction67(1);
+			else
+				field_0x1cc += g_0090bee0;
+		}
+	}
+	if (g_0090bef0 > field_0x1d8)
+		vfunction5();
 }
