@@ -12,3 +12,15 @@ int tEntity_HellboreBlast::vfunction18()
 {
 	return 8;
 }
+
+// FUNCTION: STARFLEETOP 0x00421549
+void tEntity_HellboreBlast::vfunction11(tSFCStream &s, int32u mode)
+{
+	tEntity::vfunction11(s, mode);
+	fn_0040ed22(s, mode);
+	fn_0040ecfd("Entity HellboreBlast:", s, mode);
+	fn_0040e689(s);
+	fn_0040ec85(8, &fBirthTime, s, mode, "fBirthTime");
+	fn_0040eb35(&fScale, s, mode, "fScale");
+	fn_0040e691(s);
+}
