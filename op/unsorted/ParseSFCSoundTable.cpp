@@ -50,3 +50,22 @@ long ParseSFCSoundTable::vfunction12( long param_1 )
 		return *(long *)( node + 0x14 );
 	return 0;
 }
+
+// MATCH-ONLY: the original builds the answer for a found node as a full-width 0 or 1 and the
+// answer for a missing node as a byte, which points to an inlined helper with a wider return type.
+// HYPOTHESIS: the helper's form; it has no address of its own.
+static inline long IsYes( const char *value )
+{
+	if ( value && ( *value == 'y' || *value == 'Y' ) )
+		return 1;
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0050e8a6
+char ParseSFCSoundTable::vfunction13( long param_1 )
+{
+	char *node = fn_0050e84e( param_1, 9 );
+	if ( node )
+		return IsYes( *(char **)( node + 0x14 ) );
+	return 0;
+}
