@@ -146,3 +146,12 @@ void tIndividualShipSystem::vfunction63()
     field_45 = false;
     field_3c = 0.0f;
 }
+
+// FUNCTION: STARFLEETOP 0x00453913
+void tIndividualShipSystem::vfunction80()
+{
+    vfunction81();
+    field_30 = 0;
+    field_3c = 0.0f;
+    field_40 = 0.0f;
+}
