@@ -94,3 +94,18 @@ int tIndividualShipSystem::vfunction38()
     }
     return entity->fID;
 }
+
+// FUNCTION: STARFLEETOP 0x00453744
+bool tIndividualShipSystem::vfunction35()
+{
+    if (!field_2c)
+    {
+        return false;
+    }
+    if (!field_2c->vfunction108())
+    {
+        return false;
+    }
+    int id = field_2c->vfunction108()->field_1c;
+    return gObject_008e1060.fn_00525081() == id;
+}
