@@ -11,11 +11,14 @@ public:
 	tDistanceToEmpireBase();
 	// HYPOTHESIS: the two arguments initialise m0c and m10; their types are those of the members.
 	tDistanceToEmpireBase( long first, long second );
+	tDistanceToEmpireBase( const tDistanceToEmpireBase& other );
 	virtual ~tDistanceToEmpireBase();
 	long fn_005b649e();
 	void fn_005b64bb( float value );
 	long fn_005b64dc();
 	void fn_005b64f9( long value );
+	// HYPOTHESIS: copies the other object's values into this one; the return type is not known.
+	void fn_005b63e9( const tDistanceToEmpireBase& other );
 
 protected:
 	// HYPOTHESIS: a 32-bit value read under the optex; its type and name are not recovered.
@@ -27,6 +30,15 @@ protected:
 	float m14;
 	tOptex m18;
 };
+
+// The copy constructor expands this destructor; the same definition is in Common/Thread/Thread.cpp.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x005b627d
 tDistanceToEmpireBase::tDistanceToEmpireBase() :
@@ -46,6 +58,14 @@ tDistanceToEmpireBase::tDistanceToEmpireBase( long first, long second ) :
 {
 	m18.Enter();
 	m18.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005b6376
+tDistanceToEmpireBase::tDistanceToEmpireBase( const tDistanceToEmpireBase& other )
+{
+	tOptex::tGuard guard( &m18 );
+	fn_005b63e9( other );
+	guard.Leave();
 }
 
 // FUNCTION: STARFLEETOP 0x005b62f2
