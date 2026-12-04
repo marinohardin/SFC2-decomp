@@ -691,8 +691,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00411f4f	function	tEntity_Corpses::tEntity_Corpses	tEntity_Corpses				rtti
 0x00411fc0	function	fn_00411fc0	tEntity_Corpses				vtable
 0x00411fcd	function	fn_00411fcd	tEntity_Corpses	?vfunction18@tEntity_Corpses@@UAEHXZ	claim		vtable
-0x00411fd1	function	tEntity_Corpses::scalar_deleting_destructor	tEntity_Corpses				rtti
-0x00411fed	function	tEntity_Corpses::~tEntity_Corpses	tEntity_Corpses				rtti
+0x00411fd1	function	tEntity_Corpses::scalar_deleting_destructor	tEntity_Corpses	??_GtEntity_Corpses@@UAEPAXI@Z	claim		rtti
+0x00411fed	function	tEntity_Corpses::~tEntity_Corpses	tEntity_Corpses	??1tEntity_Corpses@@UAE@XZ	claim		rtti
 0x0041203a	function	fn_0041203a	tEntity_Corpses				vtable
 0x00412085	function	fn_00412085	tEntity_Corpses				vtable
 0x004120ea	function	fn_004120ea	tEntity_Corpses				vtable

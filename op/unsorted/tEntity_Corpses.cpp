@@ -1,14 +1,45 @@
-#include "unsorted/tEntity.h"
+#include "Source/entity/entity_physical.h"
 
-// HYPOTHESIS: derives from tEntity; only the override at slot 17 is declared.
-class tEntity_Corpses : public tEntity
+// HYPOTHESIS: only the slots up to the one called (offset 0x24) are declared; the base the
+// exe's RTTI gives, tFx_Base, is declared only inside another unit and is left out here.
+class tFx_Corpses
 {
 public:
+	virtual ~tFx_Corpses();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual void vfunction9();
+	virtual void vfunction10();
+};
+
+// HYPOTHESIS: only the override at slot 17 and the member the destructor uses are declared.
+class tEntity_Corpses : public tPhysicalEntity
+{
+public:
+	virtual ~tEntity_Corpses();
 	virtual int vfunction18();
+
+	tFx_Corpses *field_0x1bc;
 };
 
 // FUNCTION: STARFLEETOP 0x00411fcd
 int tEntity_Corpses::vfunction18()
 {
 	return 0x15;
+}
+
+// FUNCTION: STARFLEETOP 0x00411fd1
+// FUNCTION: STARFLEETOP 0x00411fed
+tEntity_Corpses::~tEntity_Corpses()
+{
+	if (field_0x1bc)
+	{
+		field_0x1bc->vfunction10();
+		field_0x1bc = 0;
+	}
 }
