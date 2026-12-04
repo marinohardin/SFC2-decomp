@@ -166,3 +166,14 @@ void tIndividualShipSystem::vfunction81()
         ((tIndividualShipSystem*)field_28)->vfunction81();
     }
 }
+
+// FUNCTION: STARFLEETOP 0x00453a34
+float tIndividualShipSystem::vfunction74(float param_1, float param_2)
+{
+    // MATCH-ONLY: both paths return the argument; only the test's compare survives in the original.
+    if (vfunction46() == true)
+    {
+        return param_1;
+    }
+    return param_1;
+}
