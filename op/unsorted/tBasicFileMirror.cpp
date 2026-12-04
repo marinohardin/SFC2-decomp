@@ -13,6 +13,7 @@ public:
 	virtual unsigned long	mWrite( const void *buffer, unsigned long size );
 	virtual unsigned long	mFilePos( void );
 	virtual unsigned long	mFileSize( void );
+	virtual unsigned char	mSeekSet( long position );
 
 private:
 	tBasicFile				*field_4;
@@ -62,4 +63,10 @@ unsigned long tBasicFileMirror::mFilePos( void )
 unsigned long tBasicFileMirror::mFileSize( void )
 {
 	return field_4->mFileSize();
+}
+
+// FUNCTION: STARFLEETOP 0x005106b7
+unsigned char tBasicFileMirror::mSeekSet( long position )
+{
+	return field_4->mSeekSet( position );
 }
