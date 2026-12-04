@@ -13,7 +13,7 @@ public:
 
 	// HYPOTHESIS: parses the named table
 	virtual void vfunction1( const char *param_1 );
-	virtual void vfunction2();
+	virtual char vfunction2( const char *param_1 );
 	// HYPOTHESIS: takes a key and the kind of its value; ParseSFCSoundTable's constructor
 	// (0x0050e577) calls it once per key
 	virtual void vfunction3( long param_1, long param_2 );
@@ -25,7 +25,10 @@ public:
 	virtual void vfunction9();
 	virtual void vfunction10();
 
-	char pad_0004[0xc];
+	// HYPOTHESIS: the first row of the parsed table (0x0050e7f1); next row at +0x4 of a row,
+	// next node of the same row at +0x8, key at +0x10, value at +0x14
+	char *field_0004;
+	char pad_0008[0x8];
 	// HYPOTHESIS: two flags ParseSFCSoundTable's constructor sets
 	char field_0010;
 	char field_0011;
@@ -42,6 +45,7 @@ public:
 	~ParseSFCSoundTable();
 
 	virtual void vfunction1( const char *param_1 );
+	virtual char vfunction2( const char *param_1 );
 
 	// HYPOTHESIS: slots 11 to 19 take a sound id; tSndMgr_Miles::vfunction29 (0x0050f2fc) reads
 	// from them the file name, a looping flag, a priority, two ranges and a group with its limit.
@@ -58,6 +62,10 @@ public:
 	virtual long vfunction20( unsigned long param_1 );
 	// HYPOTHESIS: takes the two zip directories of tSndMgr_Miles (sounds, voice)
 	virtual void vfunction21( void *param_1, void *param_2 );
+
+	// HYPOTHESIS: a member of this class (0x0050e7f1 calls it with its own this); takes the value
+	// under key 13 of a row and the row. The return type is not known.
+	void fn_0050e6b2( const char *param_1, char *param_2 );
 
 	// HYPOTHESIS: a member of this class; it lies among its functions and reads +0x1c and +0x20.
 	// Returns the node of chain param_1 whose key is param_2.

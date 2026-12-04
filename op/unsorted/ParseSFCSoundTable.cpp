@@ -1,4 +1,5 @@
 #include <new>
+#include <string.h>
 
 #include "unsorted/ParseSFCSoundTable.h"
 
@@ -48,6 +49,31 @@ ParseSFCSoundTable::~ParseSFCSoundTable()
 void ParseSFCSoundTable::vfunction1( const char *param_1 )
 {
 	ParseTabData::vfunction1( param_1 );
+}
+
+// FUNCTION: STARFLEETOP 0x0050e7f1
+char ParseSFCSoundTable::vfunction2( const char *param_1 )
+{
+	if ( ParseTabData::vfunction2( param_1 ) )
+	{
+		for ( char *row = field_0004; row; row = *(char **)( row + 0x4 ) )
+		{
+			char *node = row;
+			if ( stricmp( *(char **)( row + 0x14 ), "wave" ) == 0 )
+			{
+				for ( ; node; node = *(char **)( node + 0x8 ) )
+				{
+					if ( *(long *)( node + 0x10 ) == 13 )
+					{
+						fn_0050e6b2( *(char **)( node + 0x14 ), row );
+						break;
+					}
+				}
+			}
+		}
+		return 1;
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0050e84e
