@@ -10,6 +10,8 @@
 
 class fn_004c7b45_Object;
 
+extern unsigned char g_00c6933c;	// HYPOTHESIS: only its address is used, so its type is not known
+
 // HYPOTHESIS: finds the object the button scrolls, from the button and its member at +0xe4;
 // the caller pushes both and pops them.
 tObjBase *fn_004c7c18( fn_004c7b45_Object *button, unsigned char *target );
@@ -106,6 +108,12 @@ tScrollBarButton::tScrollBarButton()
 	field_188 = 0;
 	field_184 = 0;
 	field_18C = 5;
+}
+
+// FUNCTION: STARFLEETOP 0x004c7cec
+void *tPushBtnBase::vfunction41()
+{
+	return &g_00c6933c;
 }
 
 // HYPOTHESIS: a constructor, although the symbol table names it a destructor. The original also

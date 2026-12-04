@@ -5705,7 +5705,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c7b45	function	fn_004c7b45		?fn_004c7b45@fn_004c7b45_Object@@QAEXXZ	claim		none
 0x004c7c18	function	fn_004c7c18		?fn_004c7c18@@YAPAVtObjBase@@PAVfn_004c7b45_Object@@PAE@Z	add		none
 0x004c7ca6	function	tScrollBarButton::tScrollBarButton	tScrollBarButton	??0tScrollBarButton@@QAE@XZ	claim		claim
-0x004c7cec	function	fn_004c7cec	tPushBtnBase				vtable
+0x004c7cec	function	fn_004c7cec	tPushBtnBase	?vfunction41@tPushBtnBase@@UAEPAXXZ	claim		vtable
 0x004c7cf2	function	tPushBtn::tPushBtn	tPushBtn	??0tPushBtn@@QAE@XZ	claim		claim
 0x004c7d36	function	tNotifiee::~tNotifiee	tNotifiee				rtti
 0x004c7d96	function	tActionUser::scalar_deleting_destructor	tActionUser				rtti

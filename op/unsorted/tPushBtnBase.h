@@ -38,7 +38,7 @@ public:
 	virtual void vfunction38();
 	virtual void vfunction39();	// 0x00686770
 	virtual void vfunction40();
-	virtual void vfunction41();
+	virtual void *vfunction41();	// 0x004c7cec; HYPOTHESIS: the type pointed to is not known
 	virtual void vfunction42();
 	virtual void vfunction43( tPoint pt );	// 0x00686640
 	virtual void vfunction44( tPoint pt );	// 0x006866f0
