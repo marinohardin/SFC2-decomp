@@ -7856,7 +7856,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050e577	function	ParseSFCSoundTable::ParseSFCSoundTable	ParseSFCSoundTable	??0ParseSFCSoundTable@@QAE@XZ	claim		rtti
 0x0050e670	function	ParseSFCSoundTable::~ParseSFCSoundTable	ParseSFCSoundTable	??1ParseSFCSoundTable@@QAE@XZ	claim		rtti
 0x0050e6a6	function	fn_0050e6a6	ParseSFCSoundTable	?vfunction1@ParseSFCSoundTable@@UAEXPBD@Z	claim		vtable
-0x0050e6b2	function	fn_0050e6b2					none
+0x0050e6b2	function	fn_0050e6b2		?fn_0050e6b2@ParseSFCSoundTable@@QAEXJPAD@Z	add		none
 0x0050e7f1	function	fn_0050e7f1	ParseSFCSoundTable	?vfunction2@ParseSFCSoundTable@@UAEDPBD@Z	claim		vtable
 0x0050e84e	function	fn_0050e84e		?fn_0050e84e@ParseSFCSoundTable@@QAEPADKJ@Z	claim		none
 0x0050e874	function	fn_0050e874	ParseSFCSoundTable	?vfunction11@ParseSFCSoundTable@@UAEPBDJ@Z	claim		vtable
@@ -7869,7 +7869,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050e98e	function	fn_0050e98e	ParseSFCSoundTable	?vfunction18@ParseSFCSoundTable@@UAEJJ@Z	claim		vtable
 0x0050e9dc	function	fn_0050e9dc	ParseSFCSoundTable	?vfunction19@ParseSFCSoundTable@@UAEKJPAD@Z	claim		vtable
 0x0050ea3b	function	fn_0050ea3b	ParseSFCSoundTable	?vfunction20@ParseSFCSoundTable@@UAEJK@Z	claim		vtable
-0x0050ea68	function	fn_0050ea68	ParseSFCSoundTable				vtable
+0x0050ea68	function	fn_0050ea68	ParseSFCSoundTable	?vfunction10@ParseSFCSoundTable@@UAEPADPBDPADJJJ@Z	claim		vtable
 0x0050eafb	function	fn_0050eafb	ParseSFCSoundTable	?vfunction21@ParseSFCSoundTable@@UAEXPAX0@Z	claim		vtable
 0x0050eb44	function	fn_0050eb44	tMilesCallBack				vtable
 0x0050eb4f	function	fn_0050eb4f	tAILServeCallBack				vtable

@@ -65,7 +65,7 @@ char ParseSFCSoundTable::vfunction2( const char *param_1 )
 				{
 					if ( *(long *)( node + 0x10 ) == 13 )
 					{
-						fn_0050e6b2( *(char **)( node + 0x14 ), row );
+						fn_0050e6b2( *(long *)( node + 0x14 ), row );
 						break;
 					}
 				}
@@ -227,6 +227,30 @@ long ParseSFCSoundTable::vfunction20( unsigned long param_1 )
 		}
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0050ea68
+char *ParseSFCSoundTable::vfunction10( const char *param_1, char *param_2, long param_3, long param_4, long param_5 )
+{
+	if ( param_4 == 0 )
+	{
+		*param_2 = 0;
+		if ( stricmp( param_1, "wave" ) && stricmp( param_1, "class" ) )
+		{
+			field_0030 = 1;
+			return 0;
+		}
+		field_0030 = 0;
+	}
+	else if ( field_0030 )
+		return 0;
+	char *row = ParseTabData::vfunction10( param_1, param_2, param_3, param_4, param_5 );
+	if ( row && param_4 == 0 && stricmp( param_1, "class" ) == 0 )
+	{
+		fn_0050e6b2( field_002c, row );
+		field_002c++;
+	}
+	return row;
 }
 
 // FUNCTION: STARFLEETOP 0x0050eafb

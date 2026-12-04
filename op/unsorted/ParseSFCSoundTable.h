@@ -23,7 +23,9 @@ public:
 	virtual void vfunction7();
 	virtual void vfunction8();
 	virtual void vfunction9();
-	virtual void vfunction10();
+	// HYPOTHESIS: takes the key, a byte it clears for a new row, and three more values; answers a
+	// row (0x0050ea68 passes it on to fn_0050e6b2)
+	virtual char *vfunction10( const char *param_1, char *param_2, long param_3, long param_4, long param_5 );
 
 	// HYPOTHESIS: the first row of the parsed table (0x0050e7f1); next row at +0x4 of a row,
 	// next node of the same row at +0x8, key at +0x10, value at +0x14
@@ -46,6 +48,7 @@ public:
 
 	virtual void vfunction1( const char *param_1 );
 	virtual char vfunction2( const char *param_1 );
+	virtual char *vfunction10( const char *param_1, char *param_2, long param_3, long param_4, long param_5 );
 
 	// HYPOTHESIS: slots 11 to 19 take a sound id; tSndMgr_Miles::vfunction29 (0x0050f2fc) reads
 	// from them the file name, a looping flag, a priority, two ranges and a group with its limit.
@@ -64,8 +67,9 @@ public:
 	virtual void vfunction21( void *param_1, void *param_2 );
 
 	// HYPOTHESIS: a member of this class (0x0050e7f1 calls it with its own this); takes the value
-	// under key 13 of a row and the row. The return type is not known.
-	void fn_0050e6b2( const char *param_1, char *param_2 );
+	// under key 13 of a row (0x0050e7f1) or the chain count field_002c (0x0050ea68), and the row.
+	// The return type is not known.
+	void fn_0050e6b2( long param_1, char *param_2 );
 
 	// HYPOTHESIS: a member of this class; it lies among its functions and reads +0x1c and +0x20.
 	// Returns the node of chain param_1 whose key is param_2.
