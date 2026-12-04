@@ -9,11 +9,12 @@ public:
 	long fn_005b649e();
 	void fn_005b64bb( long value );
 	long fn_005b64dc();
+	void fn_005b64f9( long value );
 
 protected:
 	// HYPOTHESIS: a 32-bit value read under the optex; its type and name are not recovered.
 	long m0c;
-	// HYPOTHESIS: a 32-bit value read under the optex; its type and name are not recovered.
+	// HYPOTHESIS: a 32-bit value read and written under the optex; its type and name are not recovered.
 	long m10;
 	// HYPOTHESIS: a 32-bit value written under the optex; its type and name are not recovered.
 	long m14;
@@ -52,4 +53,12 @@ long tDistanceToEmpireBase::fn_005b64dc()
 	long value = m10;
 	m18.Leave();
 	return value;
+}
+
+// FUNCTION: STARFLEETOP 0x005b64f9
+void tDistanceToEmpireBase::fn_005b64f9( long value )
+{
+	m18.Enter();
+	m10 = value;
+	m18.Leave();
 }
