@@ -20,22 +20,30 @@ public:
 	virtual void vfunction12(const tPoint3 &aPoint1, const tPoint3 &aPoint2, float aValue);
 };
 
-// HYPOTHESIS: only the overrides at slots 2 and 17 and the member at 0x1bc are declared.
+// HYPOTHESIS: only the overrides at slots 2, 10 and 17 and the members at 0x1bc and 0x1c0 are declared.
 class tEntity_Corpses : public tPhysicalEntity
 {
 public:
 	tEntity_Corpses();
 	virtual ~tEntity_Corpses();
 	virtual void vfunction3();
+	virtual void vfunction11(tSFCStream &s, int32u mode);
 	virtual int vfunction18();
 
 	tFx_Corpses *field_0x1bc;
+	// HYPOTHESIS: the parent's ID; 0x0041203a saves it as "fParentID".
+	long field_0x1c0;
 };
 
 // HYPOTHESIS: returns the effect object the entity keeps; 0x004edc1e takes no argument.
 tFx_Corpses *fn_004edc1e();
 
 void __cdecl fn_007364c0(char *aDest, const char *aSource);
+void fn_0040ed22(tSFCStream &s, unsigned char flags);
+void fn_0040ecfd(char *text, tSFCStream &s, unsigned char flags);
+void fn_0040e689(tSFCStream &s);
+void fn_0040e9df(long *value, tSFCStream &s, unsigned char flags, char *name);
+void fn_0040e691(tSFCStream &s);
 
 // FUNCTION: STARFLEETOP 0x00411f4f
 tEntity_Corpses::tEntity_Corpses()
@@ -63,6 +71,16 @@ tEntity_Corpses::~tEntity_Corpses()
 		field_0x1bc->vfunction10();
 		field_0x1bc = 0;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0041203a
+void tEntity_Corpses::vfunction11(tSFCStream &s, int32u mode)
+{
+	fn_0040ed22(s, mode);
+	fn_0040ecfd("EntityCorpses:", s, mode);
+	fn_0040e689(s);
+	fn_0040e9df(&field_0x1c0, s, mode, "fParentID");
+	fn_0040e691(s);
 }
 
 // FUNCTION: STARFLEETOP 0x004120ea
