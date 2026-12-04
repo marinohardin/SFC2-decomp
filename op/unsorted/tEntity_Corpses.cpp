@@ -24,12 +24,29 @@ public:
 class tEntity_Corpses : public tPhysicalEntity
 {
 public:
+	tEntity_Corpses();
 	virtual ~tEntity_Corpses();
 	virtual void vfunction3();
 	virtual int vfunction18();
 
 	tFx_Corpses *field_0x1bc;
 };
+
+// HYPOTHESIS: returns the effect object the entity keeps; 0x004edc1e takes no argument.
+tFx_Corpses *fn_004edc1e();
+
+void __cdecl fn_007364c0(char *aDest, const char *aSource);
+
+// FUNCTION: STARFLEETOP 0x00411f4f
+tEntity_Corpses::tEntity_Corpses()
+	: field_0x1bc(fn_004edc1e())
+{
+	fProperties |= 3;
+	fClassification |= 1;
+	fn_007364c0((char *)&field_0x11c, "KDEAD");
+	tPoint3 pos(0.0f, 0.0f, 0.0f);
+	fn_0041089e(&pos);
+}
 
 // FUNCTION: STARFLEETOP 0x00411fcd
 int tEntity_Corpses::vfunction18()

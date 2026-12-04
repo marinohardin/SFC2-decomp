@@ -688,7 +688,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00411a72	function	fn_00411a72	tEntity_Astral_Edge_O_Space				vtable
 0x00411bda	function	fn_00411bda	tEntity_Astral_Edge_O_Space				vtable
 0x00411cf3	function	fn_00411cf3					none
-0x00411f4f	function	tEntity_Corpses::tEntity_Corpses	tEntity_Corpses				rtti
+0x00411f4f	function	tEntity_Corpses::tEntity_Corpses	tEntity_Corpses	??0tEntity_Corpses@@QAE@XZ	claim		rtti
 0x00411fc0	function	fn_00411fc0	tEntity_Corpses				vtable
 0x00411fcd	function	fn_00411fcd	tEntity_Corpses	?vfunction18@tEntity_Corpses@@UAEHXZ	claim		vtable
 0x00411fd1	function	tEntity_Corpses::scalar_deleting_destructor	tEntity_Corpses	??_GtEntity_Corpses@@UAEPAXI@Z	claim		rtti
@@ -7193,7 +7193,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ed970	function	fn_004ed970	tFx_Corpses				vtable
 0x004ed97d	function	tFx_TRBeam::scalar_deleting_destructor	tFx_TRBeam				rtti
 0x004ed999	function	fn_004ed999	tFx_Corpses				vtable
-0x004edc1e	function	fn_004edc1e					none
+0x004edc1e	function	fn_004edc1e		?fn_004edc1e@@YAPAVtFx_Corpses@@XZ	add		none
 0x004edd2f	function	fn_004edd2f		?fn_004edd2f@@YAMM@Z	claim		none
 0x004ee046	function	tFx_Disruptor::tFx_Disruptor	tFx_Disruptor				rtti
 0x004ee0aa	function	tFx_Disruptor::scalar_deleting_destructor	tFx_Disruptor				rtti
