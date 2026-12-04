@@ -145,6 +145,20 @@ long ParseSFCSoundTable::vfunction15( long param_1 )
 	return -1;
 }
 
+// FUNCTION: STARFLEETOP 0x0050e908
+char ParseSFCSoundTable::vfunction16( long param_1, unsigned long *param_2, unsigned long *param_3 )
+{
+	char *first = fn_0050e84e( param_1, 18 );
+	char *second = fn_0050e84e( param_1, 19 );
+	if ( first && second )
+	{
+		*param_2 = *(unsigned long *)( first + 0x14 );
+		*param_3 = *(unsigned long *)( second + 0x14 );
+		return 1;
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0050ea3b
 long ParseSFCSoundTable::vfunction20( unsigned long param_1 )
 {
