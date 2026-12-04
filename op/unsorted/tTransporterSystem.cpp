@@ -21,6 +21,8 @@ public:
 	// of m_d4 by index.
 	tMinMaxFloat* fn_00455dcf(int index);
 	bool fn_00455de9();
+	// HYPOTHESIS: a member of this class too; the symbol table gives none.
+	int fn_00455e46();
 
 	// HYPOTHESIS: members known only from the destructor; 0x80..0x93 and 0xb8..0xc3 are not
 	// identified.
@@ -78,4 +80,15 @@ bool tTransporterSystem::fn_00455de9()
 		}
 	}
 	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x00455e46
+int tTransporterSystem::fn_00455e46()
+{
+	int count = 0;
+	for (int i = 0; i < fn_00455dac(); i++) {
+		if (m_d4[i] == 1.0f && m_458[i] == 1)
+			count++;
+	}
+	return count;
 }
