@@ -309,6 +309,23 @@ float tIndividualShipSystem::vfunction70()
     return total;
 }
 
+// FUNCTION: STARFLEETOP 0x0045385b
+void tIndividualShipSystem::vfunction77(float param_1)
+{
+    if (!vfunction46())
+    {
+        vfunction55((int)(vfunction58() * param_1));
+    }
+    else
+    {
+        vfunction81();
+        for (tIndividualShipSystem* pSystem = field_24->vfunction2(); pSystem; pSystem = field_24->vfunction5(pSystem))
+        {
+            pSystem->vfunction77(param_1);
+        }
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x00453913
 void tIndividualShipSystem::vfunction80()
 {

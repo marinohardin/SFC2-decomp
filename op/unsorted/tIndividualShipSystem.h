@@ -350,7 +350,9 @@ public:
     virtual float vfunction74(float param_1, float param_2);
     virtual float vfunction75(float param_1);
     virtual void vfunction76();
-    virtual void vfunction77();
+    // vftable slot 76; scales slot 57's value by the argument for slot 54, or forwards the
+    // argument to every member system.
+    virtual void vfunction77(float param_1);
     virtual void vfunction78();
     virtual float vfunction79();
     virtual void vfunction80();
