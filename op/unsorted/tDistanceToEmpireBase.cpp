@@ -1,5 +1,6 @@
 // Unit:      unsorted/tDistanceToEmpireBase.cpp
 #include "Common/DataStore/Streamable.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/Thread/Optex.h"
 
 // HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
@@ -13,6 +14,7 @@ public:
 	tDistanceToEmpireBase( long first, long second );
 	tDistanceToEmpireBase( const tDistanceToEmpireBase& other );
 	virtual ~tDistanceToEmpireBase();
+	virtual void StreamIn( nDataStore::tInput& input );
 	long fn_005b649e();
 	void fn_005b64bb( float value );
 	long fn_005b64dc();
@@ -138,4 +140,12 @@ void tDistanceToEmpireBase::fn_005b64f9( long value )
 	m18.Enter();
 	m10 = value;
 	m18.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005b6579
+void tDistanceToEmpireBase::StreamIn( nDataStore::tInput& input )
+{
+	tOptex::tGuard guard( &m18 );
+	input >> m0c >> m10 >> m14;
+	guard.Leave();
 }
