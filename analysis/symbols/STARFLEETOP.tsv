@@ -7830,7 +7830,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050de56	function	fn_0050de56					none
 0x0050de91	function	fn_0050de91					none
 0x0050deb5	function	fn_0050deb5					none
-0x0050df10	function	ParseTabData::ParseTabData	ParseTabData				rtti
+0x0050df10	function	ParseTabData::ParseTabData	ParseTabData	??0ParseTabData@@QAE@XZ	add		rtti
 0x0050df5c	function	fn_0050df5c	ParseTabData				vtable
 0x0050df66	function	fn_0050df66	ParseTabData				vtable
 0x0050df70	function	fn_0050df70	ParseTabData				vtable
@@ -7853,7 +7853,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050e4e5	function	ParseTabData::OutlineNode::scalar_deleting_destructor	ParseTabData::OutlineNode				rtti
 0x0050e501	function	fn_0050e501					none
 0x0050e524	function	fn_0050e524					none
-0x0050e577	function	ParseSFCSoundTable::ParseSFCSoundTable	ParseSFCSoundTable				rtti
+0x0050e577	function	ParseSFCSoundTable::ParseSFCSoundTable	ParseSFCSoundTable	??0ParseSFCSoundTable@@QAE@XZ	claim		rtti
 0x0050e670	function	ParseSFCSoundTable::~ParseSFCSoundTable	ParseSFCSoundTable	??1ParseSFCSoundTable@@QAE@XZ	claim		rtti
 0x0050e6a6	function	fn_0050e6a6	ParseSFCSoundTable	?vfunction1@ParseSFCSoundTable@@UAEXPBD@Z	claim		vtable
 0x0050e6b2	function	fn_0050e6b2					none

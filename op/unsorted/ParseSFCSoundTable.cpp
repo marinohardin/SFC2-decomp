@@ -2,6 +2,37 @@
 
 #include "unsorted/ParseSFCSoundTable.h"
 
+// FUNCTION: STARFLEETOP 0x0050e577
+ParseSFCSoundTable::ParseSFCSoundTable()
+{
+	vfunction3( 1, 1 );
+	vfunction3( 2, 2 );
+	vfunction3( 4, 1 );
+	vfunction3( 3, 2 );
+	vfunction3( 5, 2 );
+	vfunction3( 0, 1 );
+	vfunction3( 2, 1 );
+	vfunction3( 9, 1 );
+	vfunction3( 12, 2 );
+	vfunction3( 13, 2 );
+	vfunction3( 16, 2 );
+	vfunction3( 17, 1 );
+	vfunction3( 18, 2 );
+	vfunction3( 19, 2 );
+	vfunction3( 20, 2 );
+	vfunction3( 20, 2 );
+	field_0010 = 1;
+	field_0011 = 1;
+	field_001c = 0;
+	field_0020 = 0;
+	field_0024 = 0;
+	field_0028 = 0;
+	field_002c = 0;
+	field_0030 = 1;
+	field_0034 = 0;
+	field_0038 = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0050e670
 ParseSFCSoundTable::~ParseSFCSoundTable()
 {

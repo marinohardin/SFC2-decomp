@@ -8,12 +8,15 @@
 class ParseTabData
 {
 public:
+	ParseTabData();
 	~ParseTabData();
 
 	// HYPOTHESIS: parses the named table
 	virtual void vfunction1( const char *param_1 );
 	virtual void vfunction2();
-	virtual void vfunction3();
+	// HYPOTHESIS: takes a key and the kind of its value; ParseSFCSoundTable's constructor
+	// (0x0050e577) calls it once per key
+	virtual void vfunction3( long param_1, long param_2 );
 	virtual void vfunction4();
 	virtual void vfunction5();
 	virtual void vfunction6();
@@ -22,7 +25,11 @@ public:
 	virtual void vfunction9();
 	virtual void vfunction10();
 
-	char pad_0004[0x18];
+	char pad_0004[0xc];
+	// HYPOTHESIS: two flags ParseSFCSoundTable's constructor sets
+	char field_0010;
+	char field_0011;
+	char pad_0012[0xa];
 };
 
 // HYPOTHESIS: size 0x3c, from its place in tSndMgr_Miles (+0x1f24 up to the next member at
@@ -31,6 +38,7 @@ public:
 class ParseSFCSoundTable : public ParseTabData
 {
 public:
+	ParseSFCSoundTable();
 	~ParseSFCSoundTable();
 
 	virtual void vfunction1( const char *param_1 );
@@ -60,10 +68,11 @@ public:
 	char *field_001c;
 	unsigned long field_0020;
 	char *field_0024;
-	char pad_0028[0x4];
+	unsigned long field_0028;
 	// HYPOTHESIS: the number of chain heads in field_0024 (0x0050ea3b); nodes as in field_001c.
 	unsigned long field_002c;
-	char pad_0030[0x4];
+	char field_0030;
+	char pad_0031[0x3];
 	// HYPOTHESIS: the two zip directories vfunction21 (0x0050eafb) stores
 	void *field_0034;
 	void *field_0038;
