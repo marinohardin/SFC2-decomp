@@ -3393,7 +3393,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00465563	function	fn_00465563					none
 0x004656cd	function	fn_004656cd					none
 0x004658e3	function	fn_004658e3	tState_Namespace_GameBrowser::tState_GameBrowser	?vfunction6@tState_GameBrowser@tState_Namespace_GameBrowser@@UAEXH@Z	claim		vtable
-0x004658f1	function	fn_004658f1	tState_Namespace_GameBrowser::tState_GameBrowser				vtable
+0x004658f1	function	fn_004658f1	tState_Namespace_GameBrowser::tState_GameBrowser	?vfunction15@tState_GameBrowser@tState_Namespace_GameBrowser@@UAEXPAUc_0046aa10_message@@@Z	claim		vtable
 0x00465916	function	fn_00465916					none
 0x00465a67	function	fn_00465a67					none
 0x00465b48	function	fn_00465b48					none

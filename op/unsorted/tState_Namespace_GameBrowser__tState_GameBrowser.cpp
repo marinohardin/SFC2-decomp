@@ -3,6 +3,8 @@
 
 #include "unsorted/tGameState.h"
 #include "unsorted/tState_Skirmish.h"
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_004D3143.h"
 
 namespace tState_Namespace_GameBrowser
 {
@@ -12,6 +14,7 @@ class tState_GameBrowser : public tGameState
 public:
 	virtual void vfunction6( int param_1 );
 	virtual char *vfunction13();
+	virtual void vfunction15(c_0046aa10_message *msg);
 
 	// HYPOTHESIS: members not named here are not recovered; the object is of the class whose
 	// method 0x0046b995 tState_Skirmish also calls from this slot.
@@ -29,6 +32,20 @@ char *tState_GameBrowser::vfunction13()
 void tState_GameBrowser::vfunction6( int param_1 )
 {
 	field_0x0d8.fn_0046b995();
+}
+
+// FUNCTION: STARFLEETOP 0x004658f1
+void tState_GameBrowser::vfunction15(c_0046aa10_message *msg)
+{
+	switch (msg->m_04)
+	{
+	case 0x102:
+		fn_004d3774(0x1000f);
+		break;
+	case 0x103:
+		msg->id = 0x102;
+		break;
+	}
 }
 
 }	// namespace tState_Namespace_GameBrowser
