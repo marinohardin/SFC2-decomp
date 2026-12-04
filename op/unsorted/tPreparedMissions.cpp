@@ -19,3 +19,9 @@ fn_0053ec2d_Object::fn_0053ec2d_Object( unsigned long a, bool b )
 	, m04( b )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0053f223
+const char* tPreparedMissions::SQLTableName() const
+{
+	return "PreparedMissions";
+}
