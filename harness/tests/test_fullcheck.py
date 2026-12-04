@@ -79,6 +79,30 @@ def repo(tmp_path, monkeypatch):
     return r
 
 
+def test_changed_asks_git_under_a_source_root_below_the_repository(repo):
+    src = repo / 'op' / 'unsorted'
+    src.mkdir(parents=True)
+    for name in ('a.cpp', 'b.cpp', 'c.cpp'):
+        (src / name).write_text(f'// {name}\n')
+    (repo / 'op' / 'UNITS.tsv').write_text('unit\nunsorted/a.cpp\n')
+    _commit(repo, 'notes.txt')
+    (src / 'a.cpp').write_text('// a.cpp, edited\n')
+    (src / 'b.cpp').unlink()
+    (src / 'd.cpp').write_text('// d.cpp, new\n')
+    (repo / 'notes.txt').write_text('outside the source root\n')
+    root = str(repo / 'op')
+    files = fullcheck.changed(root)
+    assert files == {'unsorted/a.cpp': 'M', 'unsorted/b.cpp': 'D', 'unsorted/d.cpp': '?'}
+    units = {'unsorted/a.cpp', 'unsorted/b.cpp', 'unsorted/c.cpp', 'unsorted/d.cpp'}
+    assert fullcheck.scope({}, files=files, units=units) == \
+        ('full', 'the round deleted a file: unsorted/b.cpp')
+    _git(repo, 'checkout', '--', 'op/unsorted/b.cpp')
+    assert fullcheck.scope({}, files=fullcheck.changed(root), units=units) == ('scoped', '')
+    assert fullcheck.scope({}, files=fullcheck.changed(root), units=units - {'unsorted/d.cpp'}) \
+        == ('full', "the round changed a file that is not a unit's own source: unsorted/d.cpp")
+    assert fullcheck.changed(str(repo.parent / 'not-a-repo')) is None
+
+
 def test_the_counter_is_due_every_n_exact_functions_and_a_green_check_resets_it(repo):
     env = {'HARNESS_WHOLETREE_EVERY': '3'}
     assert fullcheck.green() == 0

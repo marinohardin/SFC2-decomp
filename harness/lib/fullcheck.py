@@ -76,24 +76,31 @@ def unit_sources(units_tsv=None):
 
 
 def changed(src_root=None):
-    """The files under the source root that differ from HEAD (the round's edits), relative to it,
-    or None when git cannot list them."""
+    """{path: status} of the files under the source root that differ from HEAD (the round's
+    edits), paths relative to the source root: 'D' for a deleted file, '?' for an untracked one,
+    git's letter (M, A, T) otherwise. None when git cannot list them."""
     root = src_root or paths.SRC_ROOT
-    out = set()
-    for args in (['diff', '--name-only', '--no-renames', '--relative', 'HEAD', '--', '.'],
-                 ['ls-files', '--others', '--exclude-standard', '--', '.']):
-        text = _git(args, cwd=root)
-        if text is None:
-            return None
-        out.update(p for p in text.splitlines() if p)
+    text = _git(['diff', '--name-status', '--no-renames', '--relative', 'HEAD', '--', '.'],
+                cwd=root)
+    others = _git(['ls-files', '--others', '--exclude-standard', '--', '.'], cwd=root)
+    if text is None or others is None:
+        return None
+    out = {}
+    for line in text.splitlines():
+        status, _, path = line.partition('\t')
+        if path:
+            out[path] = status[:1]
+    out.update((p, '?') for p in others.splitlines() if p)
     return out
 
 
 def scope(environ=None, files=None, units=None):
     """('off' | 'full' | 'scoped', why). A round may be checked scoped when every file it changed
-    under the source root is a unit's own source, as op/UNITS.tsv lists it: a header, any other
-    file and a new or unlisted source get the full check. `files` and `units` stand in for
-    changed() and unit_sources() in tests."""
+    under the source root is a unit's own source, as op/UNITS.tsv lists it, and none was deleted:
+    a header, any other file, a new or unlisted source and a deleted unit source get the full
+    check (a deleted unit leaves no object for the reused results to stand for). `files` ({path:
+    status} or a set of modified paths) and `units` stand in for changed() and unit_sources() in
+    tests."""
     m = mode(environ)
     if m == 'off':
         return 'off', 'HARNESS_WHOLETREE=0'
@@ -102,15 +109,23 @@ def scope(environ=None, files=None, units=None):
     files = changed() if files is None else files
     if files is None:
         return 'full', 'git could not list the files the round changed'
+    if not isinstance(files, dict):
+        files = dict.fromkeys(files, 'M')
     units = unit_sources() if units is None else units
     if units is None:
         return 'full', 'op/UNITS.tsv could not be read'
+    gone = sorted(f for f, st in files.items() if st == 'D')
+    if gone:
+        return 'full', f'the round deleted a file: {_shown(gone)}'
     other = sorted(f for f in files
                    if not (f.endswith(UNIT_SOURCES) and f.replace(os.sep, '/') in units))
     if other:
-        shown = ', '.join(other[:3]) + (f' and {len(other) - 3} more' if len(other) > 3 else '')
-        return 'full', f'the round changed a file that is not a unit\'s own source: {shown}'
+        return 'full', f'the round changed a file that is not a unit\'s own source: {_shown(other)}'
     return 'scoped', ''
+
+
+def _shown(paths_):
+    return ', '.join(paths_[:3]) + (f' and {len(paths_) - 3} more' if len(paths_) > 3 else '')
 
 
 def _record_path():
