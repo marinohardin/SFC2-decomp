@@ -2936,7 +2936,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004532a9	function	fn_004532a9	tIndividualShipSystemList				vtable
 0x00453326	function	fn_00453326	tIndividualShipSystemList				vtable
 0x00453385	function	fn_00453385	tIndividualShipSystemList				vtable
-0x004533e2	function	tIndividualShipSystem::tIndividualShipSystem	tIndividualShipSystem	??0tIndividualShipSystem@@QAE@XZ	callers		rtti
+0x004533e2	function	tIndividualShipSystem::tIndividualShipSystem	tIndividualShipSystem	??0tIndividualShipSystem@@QAE@XZ	claim		rtti
 0x00453455	function	tIndividualShipSystem::scalar_deleting_destructor	tIndividualShipSystem	??_GtIndividualShipSystem@@UAEPAXI@Z	claim		rtti
 0x00453471	function	tIndividualShipSystem::~tIndividualShipSystem	tIndividualShipSystem	??1tIndividualShipSystem@@UAE@XZ	claim		rtti
 0x004534bc	function	fn_004534bc	tIndividualShipSystem				vtable

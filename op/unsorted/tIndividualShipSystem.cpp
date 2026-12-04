@@ -10,6 +10,38 @@
 
 extern tEntity *g_008e1090[];
 extern tEntityMgr g_008e1060;
+// HYPOTHESIS: the next free value for the dword at +0x20 of any ship system.
+extern int g_0090b518;
+// HYPOTHESIS: a float global at 0x0090b564, set to 1/128 by every ship system constructed.
+extern float g_0090b564;
+
+// FUNCTION: STARFLEETOP 0x004533e2
+tIndividualShipSystem::tIndividualShipSystem()
+{
+    field_0c = -1;
+    // HYPOTHESIS: +0x34 holds a float here, though slot 68 stores an int into it.
+    *(float*)&field_34 = 0.0f;
+    field_38 = 0.0f;
+    field_45 = true;
+    field_3c = 0.0f;
+    field_30 = 0;
+    field_10 = 0;
+    field_40 = 0.0f;
+    field_14 = 0;
+    field_1c = 10;
+    g_0090b518++;
+    field_20 = g_0090b518;
+    field_24 = 0;
+    field_28 = 0;
+    field_2c = 0;
+    g_0090b564 = 0.0078125f;
+    field_18 = 0;
+    field_48 = 0.0;
+    field_46 = false;
+    // HYPOTHESIS: +0x44 is a byte holding a count, though slots 82 and 83 treat it as a bool.
+    *(char*)&field_44 = 5;
+    field_50 = 0.0f;
+}
 
 // FUNCTION: STARFLEETOP 0x00453455
 // FUNCTION: STARFLEETOP 0x00453471
