@@ -52,3 +52,12 @@ void tGLDC::mMoveToY(int y)
 {
 	m10 = y;
 }
+
+// FUNCTION: STARFLEETOP 0x006a0340
+void tGLDC::mGetCurrentPosition(int *x, int *y)
+{
+	if (x != 0)
+		*x = m0c;
+	if (y != 0)
+		*y = m10;
+}
