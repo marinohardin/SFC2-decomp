@@ -7,3 +7,7 @@
 
 // FUNCTION: STARFLEETOP 0x005e20d3
 std::string g_00c38dd8 = "MapCompass";
+
+// HYPOTHESIS: a global std::string at 0x00c38dc0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005e2139
+std::string g_00c38dc0 = "mapup";
