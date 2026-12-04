@@ -11,3 +11,9 @@ tUniFont &tGLDC::mFont()
 {
 	return m68;
 }
+
+// FUNCTION: STARFLEETOP 0x006a02c0
+tGLRgbQuad tGLDC::mGetFgColor()
+{
+	return m14;
+}
