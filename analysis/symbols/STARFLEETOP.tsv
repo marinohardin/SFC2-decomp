@@ -4080,7 +4080,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00484cfa	function	tState_Namespace_SupplyDock::tState_SupplyDock::scalar_deleting_destructor	tState_Namespace_SupplyDock::tState_SupplyDock				rtti
 0x00484d16	function	tState_Namespace_SupplyDock::tState_SupplyDock::~tState_SupplyDock	tState_Namespace_SupplyDock::tState_SupplyDock				rtti
 0x00484da0	function	fn_00484da0	tState_Namespace_SupplyDock::tState_SupplyDock				vtable
-0x00484e47	function	fn_00484e47	tState_Namespace_SupplyDock::tState_SupplyDock				vtable
+0x00484e47	function	fn_00484e47	tState_Namespace_SupplyDock::tState_SupplyDock	?vfunction4@tState_SupplyDock@tState_Namespace_SupplyDock@@UAE_NXZ	claim		vtable
 0x00484e77	function	fn_00484e77	tState_Namespace_SupplyDock::tState_SupplyDock				vtable
 0x004850c6	function	fn_004850c6	tState_Namespace_SupplyDock::tState_SupplyDock				vtable
 0x00485137	function	fn_00485137					none
@@ -4091,7 +4091,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00485658	function	fn_00485658	tState_Namespace_SupplyDock::tState_SupplyDock				vtable
 0x0048565e	function	fn_0048565e					none
 0x0048573d	function	fn_0048573d					none
-0x0048575c	function	fn_0048575c					none
+0x0048575c	function	fn_0048575c		?fn_0048575c@@YAXXZ	add		none
 0x004857a2	function	fn_004857a2					none
 0x004857ac	function	fn_004857ac					none
 0x004857c2	function	fn_004857c2					none
