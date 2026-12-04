@@ -2970,7 +2970,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00453adc	function	fn_00453adc	tIndividualShipSystem	?vfunction31@tIndividualShipSystem@@UAE_NXZ	claim		vtable
 0x00453afd	function	fn_00453afd	tIndividualShipSystem	?vfunction32@tIndividualShipSystem@@UAE_NXZ	claim		vtable
 0x00453b2e	function	fn_00453b2e	tIndividualShipSystem	?vfunction28@tIndividualShipSystem@@UAE_NXZ	claim		vtable
-0x00453b36	function	fn_00453b36	tIndividualShipSystem				vtable
+0x00453b36	function	fn_00453b36	tIndividualShipSystem	?vfunction27@tIndividualShipSystem@@UAE_NXZ	claim		vtable
 0x00453b49	function	fn_00453b49	tIndividualShipSystem				vtable
 0x00453b5c	function	fn_00453b5c	tIndividualShipSystem				vtable
 0x00453b6f	function	fn_00453b6f	tIndividualShipSystemList				vtable
