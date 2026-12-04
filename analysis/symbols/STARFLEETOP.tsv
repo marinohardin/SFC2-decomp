@@ -717,7 +717,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004129b4	function	tEntity_Mine::scalar_deleting_destructor	tEntity_Mine	??_GtEntity_Mine@@UAEPAXI@Z	claim		rtti
 0x004129d0	function	tEntity_Mine::~tEntity_Mine	tEntity_Mine	??1tEntity_Mine@@UAE@XZ	claim		rtti
 0x004129db	function	fn_004129db	tEntity_Mine	?fn_004129db@tEntity_Mine@@UAEDXZ	claim		vtable
-0x004129e2	function	fn_004129e2					none
+0x004129e2	function	fn_004129e2		?fn_004129e2@tEntity_Mine@@QAEXXZ	claim		none
 0x00412a14	function	fn_00412a14	tEntity_Mine				vtable
 0x00412abe	function	fn_00412abe	tEntity_Mine				vtable
 0x00412bf4	function	fn_00412bf4	tEntity_Mine				vtable

@@ -17,8 +17,14 @@ public:
 	virtual char fn_004129ad();
 	virtual char fn_004129db();
 
+	// HYPOTHESIS: a non-virtual member of this class; the symbol table gives the address no class, but it
+	// lies among this class's functions and tests the flags at 0x1d0.
+	void fn_004129e2();
+
 	char field_0x1bc;
-	char field_0x1bd[0x7];
+	char field_0x1bd[0x3];
+	// HYPOTHESIS: an int; 0x004129e2 stores the same value into it as into tPhysicalEntity's 0x1b4 and 0x1b8.
+	int field_0x1c0;
 	char field_0x1c4;
 	char field_0x1c5[0x3];
 	int field_0x1c8;
@@ -73,4 +79,18 @@ tEntity_Mine::~tEntity_Mine()
 char tEntity_Mine::fn_004129db()
 {
 	return field_0x1bc;
+}
+
+// FUNCTION: STARFLEETOP 0x004129e2
+void tEntity_Mine::fn_004129e2()
+{
+	if (field_0x1d0 & 2)
+	{
+		field_0x1bc = 0x23;
+		field_0x1b8 = 0x180;
+		field_0x1b4 = 0x180;
+		field_0x1c0 = 0x180;
+	}
+	fProperties &= ~2;
+	fProperties |= 1;
 }
