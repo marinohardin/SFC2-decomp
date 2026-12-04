@@ -5,6 +5,8 @@
 #include "unsorted/fn_004D3143.h"
 
 void fn_0045d54c();
+// HYPOTHESIS: a free function; the bytes of its caller would be the same for a member.
+void fn_0045d5d6();
 // HYPOTHESIS: a global whose address is passed to fn_004d31ed; its type is not known.
 extern char g_00843980[];
 
@@ -15,6 +17,7 @@ class tState_Academy : public tGameState
 {
 public:
 	virtual bool vfunction2();
+	virtual bool vfunction4();
 	virtual char *vfunction13();
 	// HYPOTHESIS: a member, as the call passes this in ecx.
 	void fn_0045d652();
@@ -32,6 +35,14 @@ bool tState_Academy::vfunction2()
 	fn_0045d54c();
 	fn_004d31ed( vfunction13(), 1, g_00843980, 640, 480 );
 	fn_0045d652();
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0045d7aa
+bool tState_Academy::vfunction4()
+{
+	fn_0045d5d6();
+	fn_004d32c4( vfunction13() );
 	return true;
 }
 
