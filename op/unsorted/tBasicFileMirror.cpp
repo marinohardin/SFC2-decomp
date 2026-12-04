@@ -1,6 +1,19 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tBasicFileMirror.cpp
-// Functions: 0x005105f9 to 0x005106e4, 11 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Tiger/tbasicfile.h"
+
+// HYPOTHESIS: a file that forwards to two files; only the members the matched functions use
+// are declared, and the member names are unknown.
+class tBasicFileMirror : public tBasicFile
+{
+public:
+	virtual unsigned char	mIsOpen( void );
+
+private:
+	tBasicFile				*field_4;
+	tBasicFile				*field_8;
+};
+
+// FUNCTION: STARFLEETOP 0x005105f9
+unsigned char tBasicFileMirror::mIsOpen( void )
+{
+	return field_4->mIsOpen() && field_8->mIsOpen();
+}
