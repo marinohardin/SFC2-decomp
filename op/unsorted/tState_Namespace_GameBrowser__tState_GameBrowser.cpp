@@ -54,10 +54,12 @@ void tState_GameBrowser::vfunction15(c_0046aa10_message *msg)
 // HYPOTHESIS: the class has no RTTI and no recovered name; its place among this unit's
 // functions and the control name it fills suggest the browser's game details. Only the two
 // members 0x004661d4 reads are declared.
+// HYPOTHESIS: 0x004661eb, the next function, clears the same byte, so it is a member too.
 class fn_004661d4_Object
 {
 public:
 	void fn_004661d4();
+	void fn_004661eb();
 
 	char				fUnknown_00[0x50];
 	tString				field_0x50;
@@ -71,4 +73,10 @@ void fn_004661d4_Object::fn_004661d4()
 	{
 		fn_004d3179("GameDetails", field_0x50);
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004661eb
+void fn_004661d4_Object::fn_004661eb()
+{
+	field_0x78 = false;
 }
