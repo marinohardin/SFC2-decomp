@@ -19,3 +19,6 @@ tValue<long> g_00925708;
 
 // FUNCTION: STARFLEETOP 0x004ccfa7
 tValue<long> g_009256e8;
+
+// FUNCTION: STARFLEETOP 0x004ccfd1
+tValue<long> g_009256c8;
