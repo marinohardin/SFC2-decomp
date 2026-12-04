@@ -4,8 +4,11 @@
 #include "unsorted/tGameState.h"
 #include "unsorted/tState_Skirmish.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/c_0046aa10_msg.h"
 
 void fn_004d3306( long arg1 );
+// Defined in fn_004D3143.cpp; its header does not declare it yet.
+bool fn_004d37c1( long arg1 );
 // HYPOTHESIS: a table of control names (every other word) and a table of five names.
 extern const char *g_00844664[];
 extern const char *g_00844688[];
@@ -121,6 +124,7 @@ public:
 	virtual bool vfunction4();
 	virtual void vfunction6( int param_1 );
 	virtual char *vfunction13();
+	virtual void vfunction15( c_0046aa10_message *msg );
 	void fn_004625f8( int param_1 );
 	void fn_00462da4( int param_1 );
 
@@ -165,6 +169,28 @@ bool tState_CustomizeMultiplayer::vfunction4()
 void tState_CustomizeMultiplayer::vfunction6( int param_1 )
 {
 	field_0x11c.fn_0046b995();
+}
+
+// FUNCTION: STARFLEETOP 0x00462072
+void tState_CustomizeMultiplayer::vfunction15( c_0046aa10_message *msg )
+{
+	switch (msg->m_04)
+	{
+	case 0x101:
+		if (fn_004d37c1(0x10009))
+			fn_004d3774(0x1000a);
+		else if (fn_004d37c1(0x1000a))
+			fn_004d3774(0x1000b);
+		else if (fn_004d37c1(0x1000b))
+			fn_004d3774(0x10009);
+		break;
+	case 0x102:
+		fn_004d3774(0x10007);
+		break;
+	case 0x103:
+		msg->id = 0x10005;
+		break;
+	}
 }
 
 // HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).
