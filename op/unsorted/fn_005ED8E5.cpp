@@ -32,3 +32,7 @@ std::string g_00c394a0 = "Briefing_Timer_B";
 // HYPOTHESIS: a global std::string at 0x00c39490; its name is not known.
 // FUNCTION: STARFLEETOP 0x005edb39
 std::string g_00c39490 = "CountdownTimerA";
+
+// HYPOTHESIS: a global std::string at 0x00c39480; its name is not known.
+// FUNCTION: STARFLEETOP 0x005edb9f
+std::string g_00c39480 = "CountdownTimerB";
