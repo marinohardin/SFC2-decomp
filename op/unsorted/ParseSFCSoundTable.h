@@ -50,9 +50,14 @@ public:
 	// HYPOTHESIS: takes the two zip directories of tSndMgr_Miles (sounds, voice)
 	virtual void vfunction21( void *param_1, void *param_2 );
 
-	// HYPOTHESIS: two blocks the destructor frees; element types not known
+	// HYPOTHESIS: a member of this class; it lies among its functions and reads +0x1c and +0x20.
+	// Returns the node of chain param_1 whose key is param_2.
+	char *fn_0050e84e( unsigned long param_1, long param_2 );
+
+	// HYPOTHESIS: two blocks the destructor frees. The first holds field_0020 chain heads
+	// (0x0050e84e); the node type is not known (next node at +0x8, key at +0x10).
 	char *field_001c;
-	char pad_0020[0x4];
+	unsigned long field_0020;
 	char *field_0024;
 	char pad_0028[0x14];
 };

@@ -18,3 +18,17 @@ void ParseSFCSoundTable::vfunction1( const char *param_1 )
 {
 	ParseTabData::vfunction1( param_1 );
 }
+
+// FUNCTION: STARFLEETOP 0x0050e84e
+char *ParseSFCSoundTable::fn_0050e84e( unsigned long param_1, long param_2 )
+{
+	if ( param_1 < field_0020 )
+	{
+		for ( char *node = ( (char **)field_001c )[param_1]; node; node = *(char **)( node + 0x8 ) )
+		{
+			if ( *(long *)( node + 0x10 ) == param_2 )
+				return node;
+		}
+	}
+	return 0;
+}
