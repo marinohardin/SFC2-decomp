@@ -49,6 +49,8 @@ tShadowTarget::tShadowTarget()
 	m10b0.vfunction3( "FriendlyMarines" );
 }
 
+// FUNCTION: STARFLEETOP 0x004a95f7 ??1tShadowTarget@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x004a9695
 void tShadowTarget::vfunction8()
 {
