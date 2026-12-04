@@ -9834,7 +9834,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054df93	function	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveRequest	nStoredProcedureArguments::tMetaMapMoveRequest				rtti
 0x0054e023	function	fn_0054e023	nStoredProcedureArguments::tMetaMapMoveRequest				vtable
 0x0054e058	function	fn_0054e058	nStoredProcedureArguments::tMetaMapMoveRequest				vtable
-0x0054e0af	function	fn_0054e0af	tCompressedPosition				vtable
+0x0054e0af	function	fn_0054e0af	tCompressedPosition	?StreamOut@tCompressedPosition@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0054e0c8	function	nStoredProcedureArguments::tMetaMapSizeRequest::tMetaMapSizeRequest	nStoredProcedureArguments::tMetaMapSizeRequest				rtti
 0x0054e0da	function	nStoredProcedureArguments::tMetaMapSizeRequest::tMetaMapSizeRequest	nStoredProcedureArguments::tMetaMapSizeRequest				rtti
 0x0054e14f	function	nStoredProcedureArguments::tMoveAIRequest::tMoveAIRequest	nStoredProcedureArguments::tMoveAIRequest				rtti

@@ -7,6 +7,7 @@
 #define tCompressedPosition_h
 
 #include "Common/BaseTypes.h"
+#include "Common/DataStore/DataStorePre.h"
 #include "unsorted/tHexPoint.h"
 
 // HYPOTHESIS: a 4-byte value without a destructor, built by 0x00538c23 from the object ID a
@@ -26,6 +27,9 @@ class tCompressedPosition : public tHexPoint
 public:
 	tCompressedPosition( const fn_00538c23_class& compressed );
 	virtual ~tCompressedPosition();
+	// HYPOTHESIS: vtable slot 1, tStreamable's StreamOut; tHexPoint.h does not declare that
+	// base, so the slot is first declared here.
+	virtual void StreamOut( nDataStore::tOutput& output ) const;
 };
 
 #endif
