@@ -90,9 +90,9 @@ def test_a_red_periodic_full_check_stops_the_lane_and_names_the_suspect_commits(
     r = _run_loop(repo, env)
     assert r.returncode == 2, r.stdout + r.stderr
     assert _runs(log)[1:] == ['--scope scoped', '--scope full']
-    assert 'INFO  the periodic full whole-tree check (every 1 exact functions): a full ' \
+    assert 'INFO  the periodic full whole-tree check (every 1 committed rounds): a full ' \
            'whole-tree check' in r.stdout
-    assert 'ERROR the periodic full whole-tree check (every 1 exact functions) failed' in r.stderr
+    assert 'ERROR the periodic full whole-tree check (every 1 committed rounds) failed' in r.stderr
     suspects = [x for x in r.stderr.splitlines() if x.endswith('(since the last green full check)')]
     assert [x.split(' ', 3)[3] for x in suspects] == \
         ['feat(op): match f (0x00401000) (since the last green full check)']
@@ -127,3 +127,30 @@ def test_the_off_switch_runs_no_full_check(tmp_path):
     assert r.returncode == 0, r.stdout + r.stderr
     assert _runs(log)[1:] == ['--scope auto']         # the step itself turns itself off
     assert not os.path.exists(state / 'wholetree-green.json')
+
+
+def test_an_improved_round_counts_towards_the_periodic_full_check(tmp_path):
+    repo, state, env, log = _scoped_lane(tmp_path, HARNESS_WHOLETREE_EVERY='1')
+    stub = repo / 'harness' / 'update-matched-set.sh'
+    text = stub.read_text().replace('dict(address=a, score=100.0, exact=True,',
+                                    'dict(address=a, score=60.0, exact=False,')
+    assert 'score=60.0' in text
+    stub.write_text(text)
+    _git(repo, 'add', '-A')
+    _git(repo, '-c', 'user.name=T', '-c', 'user.email=t@example.invalid', 'commit', '-q',
+         '-m', 'report an improvement')
+    r = _run_loop(repo, env)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert [x['outcome'] for x in _attempts(state)] == ['improved']
+    assert _runs(log)[1:] == ['--scope scoped', '--scope full']
+    assert 'OK    the periodic full whole-tree check (every 1 committed rounds) passed' in r.stdout
+
+
+def test_a_lane_whose_green_record_cannot_be_written_does_not_start(tmp_path):
+    repo, state, env, log = _scoped_lane(tmp_path)
+    (state / 'wholetree-green.json').mkdir(parents=True)   # a folder where the record goes
+    r = _run_loop(repo, env)
+    assert r.returncode == 2, r.stdout + r.stderr
+    assert 'ERROR could not record the green full check in ' in r.stderr
+    assert len(_runs(log)) == 1                            # the start's check only
+    assert _attempts(state) == []

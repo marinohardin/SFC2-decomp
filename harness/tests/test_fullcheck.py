@@ -103,14 +103,14 @@ def test_changed_asks_git_under_a_source_root_below_the_repository(repo):
     assert fullcheck.changed(str(repo.parent / 'not-a-repo')) is None
 
 
-def test_the_counter_is_due_every_n_exact_functions_and_a_green_check_resets_it(repo):
+def test_the_counter_is_due_every_n_committed_rounds_and_a_green_check_resets_it(repo):
     env = {'HARNESS_WHOLETREE_EVERY': '3'}
     assert fullcheck.green() == 0
     assert [fullcheck.count(env) for _ in range(3)] == [False, False, True]
     assert fullcheck.count(env) is True                  # still due until a green check
     fullcheck.green()
     assert fullcheck.count(env) is False
-    assert fullcheck.load()['exact_since'] == 1
+    assert fullcheck.load()['rounds_since'] == 1
 
 
 def test_the_default_is_ten_and_zero_means_only_at_the_end(repo):
@@ -158,7 +158,7 @@ def test_the_cli_prints_what_the_loop_reads(repo, capsys, monkeypatch):
     assert fullcheck.main(['mode']) == 0 and capsys.readouterr().out == 'scoped\n'
     assert fullcheck.main(['green']) == 0
     with open(paths.STATE + '/wholetree-green.json') as f:
-        assert json.load(f)['exact_since'] == 0
+        assert json.load(f)['rounds_since'] == 0
     assert fullcheck.main(['count']) == 0 and capsys.readouterr().out == 'due\n'
     assert fullcheck.main(['pending']) == 1
     assert fullcheck.main(['nonsense']) == 2

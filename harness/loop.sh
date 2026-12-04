@@ -68,8 +68,8 @@
 # HARNESS_FABLE_TRIES (1), HARNESS_FABLE_MAX_TURNS (30), HARNESS_FABLE_TIMEOUT (1800 s),
 # HARNESS_MAX_TURNS (60), HARNESS_SESSION_TIMEOUT (0: none), HARNESS_LEAN_INSTRUCTIONS,
 # HARNESS_NO_LEAN (0), HARNESS_WHOLETREE (1: a scoped whole-tree check each round and a full one
-# every HARNESS_WHOLETREE_EVERY exact functions and at the end; full: a full one every round; 0:
-# none), HARNESS_WHOLETREE_EVERY (10), HARNESS_WHOLETREE_BUDGET (600 s), HARNESS_LANE_FILES,
+# every HARNESS_WHOLETREE_EVERY committed rounds, exact or improved, and at the end; full: a full
+# one every round; 0: none), HARNESS_WHOLETREE_EVERY (10), HARNESS_WHOLETREE_BUDGET (600 s), HARNESS_LANE_FILES,
 # HARNESS_TAKE_REVISIT (0), HARNESS_PACK (1), HARNESS_PACK_MAX (12000), HARNESS_NEARMISS (1; 0:
 # reference-only near misses take the tiers like any other),
 # HARNESS_PAIRS (1; 0: a deleting destructor and its real destructor are handed out alone),
@@ -227,8 +227,12 @@ if [ "$dry" = 0 ]; then
     fi
     # That was a full check: the scoped round checks count from this commit (harness/README.md,
     # "Scoped round checks").
-    if [ "$(python3 -m harness.lib.fullcheck mode)" != off ]; then
-        python3 -m harness.lib.fullcheck green || echo "WARN  could not record the green full check"
+    # Without the record every round would be due a full check, so a lane that cannot write it
+    # does not start.
+    if [ "$(python3 -m harness.lib.fullcheck mode)" != off ] \
+            && ! python3 -m harness.lib.fullcheck green; then
+        echo "ERROR could not record the green full check in $state (harness/README.md, \"Scoped round checks\"): fix the state folder, then restart" >&2
+        exit 2
     fi
     # The near-miss label of every function this --all left short of exact (harness/lib/nearmiss.py),
     # stored in the lane's lists; queue.py next routes reference-only functions by it.
@@ -460,11 +464,12 @@ while :; do
                 && echo "OK    $addr $outcome $before% -> $after%, committed"
             python3 -m harness.lib.nearmiss "$addr" --store --tsv > /dev/null 2>> "$state/nearmiss.log" \
                 || echo "WARN  could not relabel $addr after the commit; its stored label is stale (see $state/nearmiss.log)"
-            # A full check that passed covers this commit; a scoped one counts an exact function
-            # towards the next full check (HARNESS_WHOLETREE_EVERY), run once the round is logged.
+            # A full check that passed covers this commit; a scoped one counts the committed round,
+            # exact or improved, towards the next full check (HARNESS_WHOLETREE_EVERY), run once the
+            # round is logged.
             if [ "$scope" = full ]; then
                 python3 -m harness.lib.fullcheck green || echo "WARN  could not record the green full check"
-            elif [ "$scope" = scoped ] && [ "$kind" = exact ] \
+            elif [ "$scope" = scoped ] \
                     && [ "$(python3 -m harness.lib.fullcheck count)" = due ]; then
                 periodic=1
             fi
@@ -506,7 +511,7 @@ while :; do
     python3 harness/queue.py record "$(py row "$entry" "$outcome" "$before" "$after" "$tag.claude.json" "$secs" "$now" "$scored")"
     python3 harness/queue.py release "$addr"; addr=
     if [ "$periodic" = 1 ]; then
-        full_check "the periodic full whole-tree check (every ${HARNESS_WHOLETREE_EVERY:-10} exact functions)" \
+        full_check "the periodic full whole-tree check (every ${HARNESS_WHOLETREE_EVERY:-10} committed rounds)" \
             "$tag.wholetree-full.txt" || exit 2
     fi
 

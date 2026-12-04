@@ -3,21 +3,21 @@
 
 HARNESS_WHOLETREE picks the mode: 0 runs no whole-tree check; full runs the full one every round,
 in the Stop hook and in the loop (the behaviour before scoped checks); anything else (the default,
-1) runs the scoped one each round and a full one every HARNESS_WHOLETREE_EVERY exact functions
-(default 10; 0: only at the lane's end), at the lane's end, and in any round that changed a file
+1) runs the scoped one each round and a full one every HARNESS_WHOLETREE_EVERY committed rounds,
+exact or improved (default 10; 0: only at the lane's end), at the lane's end, and in any round that changed a file
 under the source root that is not a unit's own source (a header, say).
 
     python3 -m harness.lib.fullcheck mode       prints `off`, `full` or `scoped`
     python3 -m harness.lib.fullcheck scope      prints `scoped`, or `full <why>`; `off` when off
     python3 -m harness.lib.fullcheck green      HEAD passed a full check: record it, count from 0
-    python3 -m harness.lib.fullcheck count      one more exact function; prints `due` when a full
+    python3 -m harness.lib.fullcheck count      one more committed round; prints `due` when a full
                                                 check is due
     python3 -m harness.lib.fullcheck pending    exit 0 when commits since the last green full
                                                 check are unchecked by one (a full check is due at
                                                 the lane's end), else 1
     python3 -m harness.lib.fullcheck suspects   the commits since the last green full check
 
-The record is $HARNESS_STATE/wholetree-green.json: {"commit": <sha>, "exact_since": <n>}.
+The record is $HARNESS_STATE/wholetree-green.json: {"commit": <sha>, "rounds_since": <n>}.
 """
 import json
 import os
@@ -40,7 +40,7 @@ def mode(environ=None):
 
 
 def every(environ=None):
-    """HARNESS_WHOLETREE_EVERY: exact functions between full checks; 0 means only at the lane's
+    """HARNESS_WHOLETREE_EVERY: committed rounds between full checks; 0 means only at the lane's
     end. A value that is not a whole number gives the default."""
     v = (os.environ if environ is None else environ).get('HARNESS_WHOLETREE_EVERY', '')
     try:
@@ -140,7 +140,7 @@ def load():
         return None
     if not isinstance(r, dict) or not isinstance(r.get('commit'), str):
         return None
-    r['exact_since'] = r.get('exact_since') if isinstance(r.get('exact_since'), int) else 0
+    r['rounds_since'] = r.get('rounds_since') if isinstance(r.get('rounds_since'), int) else 0
     return r
 
 
@@ -162,20 +162,20 @@ def green():
     h = head()
     if h is None:
         return 1
-    save({'commit': h, 'exact_since': 0})
+    save({'commit': h, 'rounds_since': 0})
     return 0
 
 
 def count(environ=None):
-    """One more exact function committed since the last green full check: True when a full check
+    """One more round committed (exact or improved) since the last green full check: True when a full check
     is due. Without a record (no green full check in this state folder) it is due at once."""
     r = load()
     if r is None:
         return True
-    r['exact_since'] += 1
+    r['rounds_since'] += 1
     save(r)
     n = every(environ)
-    return n > 0 and r['exact_since'] >= n
+    return n > 0 and r['rounds_since'] >= n
 
 
 def pending():
