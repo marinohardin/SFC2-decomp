@@ -1029,17 +1029,17 @@ void tShadowPlayer::vfunction12()
 {
 	mfe0 = 0;
 	fn_004ca9ff( 0 );
-	tEntity *entity = gObject_008e1060.fn_00424946();
+	tEntity *entity = g_008e1060.mGetPlayersControledEntity();
 	void *ship = m28;
 	if ( ship != entity )
 	{
 		mfe0 = -1;
 		mfe4 = 1;
 		vfunction6( (long)entity );
-		if ( entity && ship )
+		if ( !entity )
+			goto finish;
+		if ( ship )
 			fn_0048f0d6();
-		if ( entity )
-			fn_004a8b06();
 	}
 	else
 	{
@@ -1054,13 +1054,22 @@ void tShadowPlayer::vfunction12()
 		}
 		tShadowBase::vfunction12();
 	}
-	if ( mfe4 && mfe0 > -1 )
+	if ( entity )
+		fn_004a8b06();
+
+finish:
+	if ( mfe4 )
 	{
-		mfe4 = 0;
-		fn_004d33a8( 0x1009b, mfe0 );
+		long result = mfe0;
+		if ( result > -1 )
+		{
+			mfe4 = 0;
+			fn_004d33a8( 0x1009b, result );
+		}
 	}
-	g_0092df04 = m34;
+	long overlay = m34;
 	g_0092df08 = (long)m30;
+	g_0092df04 = overlay;
 }
 
 // FUNCTION: STARFLEETOP 0x004a936d
