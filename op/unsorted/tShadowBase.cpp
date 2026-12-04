@@ -57,8 +57,8 @@ void tShadowBase::fn_004a72a0()
 {
 	tWeaponStat stat;
 	stat.m0c = -1;
-	stat.m28 = -1;
 	m30 = 0;
+	stat.m28 = -1;
 	m34 = 0;
 	m38 = 0;
 	m40 = 0;
