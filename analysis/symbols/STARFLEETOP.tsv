@@ -3186,7 +3186,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045d50a	function	fn_0045d50a					none
 0x0045d54c	function	fn_0045d54c					none
 0x0045d5d6	function	fn_0045d5d6					none
-0x0045d618	function	fn_0045d618	tState_Namespace_Academy::tState_Academy				vtable
+0x0045d618	function	fn_0045d618	tState_Namespace_Academy::tState_Academy	?vfunction13@tState_Academy@tState_Namespace_Academy@@UAEPADXZ	claim		vtable
 0x0045d61e	function	fn_0045d61e	tState_Namespace_Academy::tState_Academy				vtable
 0x0045d652	function	fn_0045d652					none
 0x0045d7aa	function	fn_0045d7aa	tState_Namespace_Academy::tState_Academy				vtable
