@@ -27,3 +27,13 @@ void tIndividualShipSystem::vfunction51()
         vfunction48(0x40);
     }
 }
+
+// FUNCTION: STARFLEETOP 0x00453645
+void tIndividualShipSystem::vfunction52()
+{
+    if (vfunction46() != true)
+    {
+        vfunction81();
+        vfunction47(0x40);
+    }
+}
