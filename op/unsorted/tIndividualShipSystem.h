@@ -272,7 +272,8 @@ public:
     virtual void vfunction32();
     // HYPOTHESIS: slot 32 returns the owning object (an int at +0x1c is read from it).
     virtual struct vfunction33_result* vfunction33();
-    virtual void vfunction34();
+    // HYPOTHESIS: slot 33; returns the entity the table at 0x008e1090 holds for the owner's ID.
+    virtual class tEntity* vfunction34();
     // HYPOTHESIS: slot 34 returns a flag; tShuttleBaySystem's 0x0044efae tests it.
     virtual bool vfunction35();
     virtual void vfunction36();

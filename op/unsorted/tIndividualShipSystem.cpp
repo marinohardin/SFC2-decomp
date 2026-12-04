@@ -5,6 +5,9 @@
 
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tIndividualShipSystemList.h"
+#include "unsorted/tEntity.h"
+
+extern tEntity *g_008e1090[];
 
 // FUNCTION: STARFLEETOP 0x00453455
 // FUNCTION: STARFLEETOP 0x00453471
@@ -66,4 +69,17 @@ vfunction33_result* tIndividualShipSystem::vfunction33()
         return 0;
     }
     return field_2c->vfunction108();
+}
+
+// HYPOTHESIS: the object slot 107 of the owner returns is the one entity.h declares as
+// tObject_0042496f, whose offset 0x2c returns an entity ID.
+// FUNCTION: STARFLEETOP 0x004536dc
+tEntity* tIndividualShipSystem::vfunction34()
+{
+    if (field_2c && field_2c->vfunction108())
+    {
+        int id = ((tObject_0042496f*)field_2c->vfunction108())->vfunction12();
+        return (id < 0 || id >= 0x4000) ? 0 : g_008e1090[id];
+    }
+    return 0;
 }
