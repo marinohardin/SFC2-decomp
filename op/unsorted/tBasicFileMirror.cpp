@@ -11,6 +11,7 @@ public:
 	virtual unsigned char	mEOF( void );
 	virtual unsigned long	mRead( void *buffer, unsigned long size );
 	virtual unsigned long	mWrite( const void *buffer, unsigned long size );
+	virtual unsigned long	mFilePos( void );
 
 private:
 	tBasicFile				*field_4;
@@ -48,4 +49,10 @@ unsigned long tBasicFileMirror::mWrite( const void *buffer, unsigned long size )
 {
 	assert( 0 );
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x005106a7
+unsigned long tBasicFileMirror::mFilePos( void )
+{
+	return field_4->mFilePos();
 }
