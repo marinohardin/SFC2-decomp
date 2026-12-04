@@ -272,7 +272,8 @@ public:
     virtual void vfunction30();
     // HYPOTHESIS: slot 30; says whether the type index at +0xc is in 0..0x1e but not 0xb, 0x15 or 0x17.
     virtual bool vfunction31();
-    virtual void vfunction32();
+    // HYPOTHESIS: slot 31; says whether the type index at +0xc is in 0x1f..0x29 or is one of a few others.
+    virtual bool vfunction32();
     // HYPOTHESIS: slot 32 returns the owning object (an int at +0x1c is read from it).
     virtual struct vfunction33_result* vfunction33();
     // HYPOTHESIS: slot 33; returns the entity the table at 0x008e1090 holds for the owner's ID.
