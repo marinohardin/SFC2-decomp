@@ -1,5 +1,6 @@
 //	tETrait_DoomsdayMouth.cpp: functions of tETrait_DoomsdayMouth.
 // Evidence:  class (RTTI; original file unknown)
+#include "unsorted/fn_008cc620_object.h"
 
 // HYPOTHESIS: the class derives from tETrait, which is declared only inside
 // unsorted/fn_0043665C.cpp; only the slots up to the one defined here are declared.
@@ -43,4 +44,17 @@ int tETrait_DoomsdayMouth::vfunction5(int param_1, int* param_2, int param_3)
         break;
     }
     return 1;
+}
+
+extern char g_00c320f8;
+extern long g_0085ad1c;
+
+// FUNCTION: STARFLEETOP 0x005364e7
+void fn_005364e7()
+{
+    if (!g_00c320f8)
+    {
+        g_0085ad1c = g_008cc620->vfunction2("assets/textures/pk-maw.bmp", 1, 0, 0);
+    }
+    g_00c320f8 = 1;
 }

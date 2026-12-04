@@ -8927,7 +8927,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053646f	function	tETrait_DoomsdayMouth::scalar_deleting_destructor	tETrait_DoomsdayMouth				rtti
 0x0053648b	function	tETrait_DoomsdayMouth::~tETrait_DoomsdayMouth	tETrait_DoomsdayMouth				rtti
 0x005364c5	function	fn_005364c5	tETrait_DoomsdayMouth	?vfunction5@tETrait_DoomsdayMouth@@UAEHHPAHH@Z	claim		vtable
-0x005364e7	function	fn_005364e7					none
+0x005364e7	function	fn_005364e7		?fn_005364e7@@YAXXZ	claim		none
 0x00536512	function	fn_00536512	tETrait_DoomsdayMouth				vtable
 0x005368fb	function	fn_005368fb					none
 0x00536905	function	fn_00536905					none
