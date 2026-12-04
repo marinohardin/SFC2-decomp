@@ -1,6 +1,8 @@
 //	tState_Namespace_CustomizeMultiplayer__tState_CustomizeMultiplayer.cpp: tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer.
 // Evidence:  class (RTTI; original file unknown)
 
+#include <string>
+
 #include "unsorted/tGameState.h"
 #include "unsorted/tState_Skirmish.h"
 #include "unsorted/fn_004D3143.h"
@@ -8,7 +10,12 @@
 #include "Tiger/tstring.h"
 #include "Tiger/tstringtag.h"
 #include "unsorted/tValueI.h"
+#include "unsorted/c_00468677_source.h"
+#include "unsorted/tObject_0092deb4.h"
 
+void fn_0060d7c6();
+// HYPOTHESIS: returns the entry after the given one (0 for the first); types from 0x004628c9 only.
+void *fn_0060e061( int param_1, int param_2, void *param_3 );
 void fn_004d3306( long arg1 );
 // Defined in fn_004D3143.cpp; its header does not declare it yet.
 bool fn_004d37c1( long arg1 );
@@ -134,6 +141,9 @@ public:
 	void fn_004620cf( int param_1 );
 	void fn_004625f8( int param_1 );
 	void fn_00462854( char *param_1, long param_2 );
+	void fn_004628c9();
+	void fn_004629b7();
+	void fn_00462c0f( int param_1 );
 	void fn_00462da4( int param_1 );
 
 	// HYPOTHESIS: members not named here are not recovered; the object at 0x11c is of the class
@@ -142,7 +152,8 @@ public:
 	// HYPOTHESIS: a tValueI<tString> (0x00462854 assigns its string and notifies it).
 	tValueI<tString>	field_0xcc;
 	int					field_0x10c;
-	int					field_0x110;
+	// 0x004628c9 stores the control fn_004d3446 returns here.
+	c_00468677_source *	field_0x110;
 	fn_00462da4_Object *field_0x114;
 	const char *		field_0x118;
 	fn_0046b650_Object	field_0x11c;
@@ -226,6 +237,35 @@ void tState_CustomizeMultiplayer::fn_00462854( char *param_1, long param_2 )
 	field_0xcc = tag->mGetString( param_2 );
 	if ( tag )
 		delete tag;
+}
+
+// HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).
+// It fills the control 0x10001 with the string at +0x18 of each entry 0x0060e061 walks.
+// FUNCTION: STARFLEETOP 0x004628c9
+void tState_CustomizeMultiplayer::fn_004628c9()
+{
+	field_0x110 = fn_004d3446( 0x10001 );
+	fn_0060d7c6();
+	if (field_0x110)
+	{
+		field_0x110->vfunction50();
+		void *entry;
+		for (entry = fn_0060e061( gObject_0092deb4->vfunction39(), 5, 0 ); entry; entry = fn_0060e061( gObject_0092deb4->vfunction39(), 5, entry ))
+		{
+			// HYPOTHESIS: the entry's class is not known; only the std::string at +0x14 is read (the
+			// pointer at +0x18, falling back to the string at 0x0079564c, is c_str()).
+			tString text( ((const std::string *)((char *)entry + 0x14))->c_str() );
+			field_0x110->vfunction54( text, -1, 0, -1 );
+		}
+		fn_004629b7();
+		if ((unsigned int)field_0x110->vfunction44() > 0)
+		{
+			// The original passes 0 to this slot; c_00468677_source.h declares it without arguments.
+			field_0x110->vfunction69();
+			field_0x110->vfunction67( 1, 0 );
+			fn_00462c0f( 0 );
+		}
+	}
 }
 
 // HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).

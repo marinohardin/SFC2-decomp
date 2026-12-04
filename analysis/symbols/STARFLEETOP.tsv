@@ -3334,8 +3334,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004625f8	function	fn_004625f8		?fn_004625f8@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@QAEXH@Z	add		none
 0x004626c8	function	fn_004626c8					none
 0x00462854	function	fn_00462854		?fn_00462854@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@QAEXPADJ@Z	claim		none
-0x004628c9	function	fn_004628c9					none
-0x004629b7	function	fn_004629b7					none
+0x004628c9	function	fn_004628c9		?fn_004628c9@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@QAEXXZ	claim		none
+0x004629b7	function	fn_004629b7		?fn_004629b7@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@QAEXXZ	add		none
 0x00462b0d	function	fn_00462b0d					none
 0x00462c0f	function	fn_00462c0f					none
 0x00462da4	function	fn_00462da4		?fn_00462da4@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@QAEXH@Z	claim		none
@@ -15744,7 +15744,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060df6e	function	fn_0060df6e		?fn_0060df6e@@YAPAXXZ	claim		none
 0x0060dfab	function	fn_0060dfab					none
 0x0060e006	function	fn_0060e006					none
-0x0060e061	function	fn_0060e061					none
+0x0060e061	function	fn_0060e061		?fn_0060e061@@YAPAXHHPAX@Z	add		none
 0x0060e0cf	function	fn_0060e0cf					none
 0x0060e11e	function	fn_0060e11e		?fn_0060e11e@@YAPAVC_0060e11e@@XZ	callers		none
 0x0060e124	function	fn_0060e124					none
