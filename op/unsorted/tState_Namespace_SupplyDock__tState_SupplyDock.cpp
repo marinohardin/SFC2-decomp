@@ -18,6 +18,7 @@ class tState_SupplyDock : public tGameState
 {
 public:
 	virtual bool vfunction4();
+	virtual char *vfunction13();
 
 	char pad_0c[0x10 - 0x0c];
 	// HYPOTHESIS: a heap block the state owns; its element type is not recovered.
@@ -36,6 +37,12 @@ bool tState_SupplyDock::vfunction4()
 	tGameState::vfunction3();
 	fn_004d32c4("MPSpacedock");
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00485658
+char *tState_SupplyDock::vfunction13()
+{
+	return "SupplyDock";
 }
 
 }

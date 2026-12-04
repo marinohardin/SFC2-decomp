@@ -4088,7 +4088,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00485352	function	fn_00485352					none
 0x0048535e	function	fn_0048535e					none
 0x004855da	function	fn_004855da					none
-0x00485658	function	fn_00485658	tState_Namespace_SupplyDock::tState_SupplyDock				vtable
+0x00485658	function	fn_00485658	tState_Namespace_SupplyDock::tState_SupplyDock	?vfunction13@tState_SupplyDock@tState_Namespace_SupplyDock@@UAEPADXZ	claim		vtable
 0x0048565e	function	fn_0048565e					none
 0x0048573d	function	fn_0048573d					none
 0x0048575c	function	fn_0048575c		?fn_0048575c@@YAXXZ	add		none
