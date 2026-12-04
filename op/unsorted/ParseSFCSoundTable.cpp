@@ -32,3 +32,12 @@ char *ParseSFCSoundTable::fn_0050e84e( unsigned long param_1, long param_2 )
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0050e874
+const char *ParseSFCSoundTable::vfunction11( long param_1 )
+{
+	char *node = fn_0050e84e( param_1, 2 );
+	if ( node )
+		return *(const char **)( node + 0x14 );
+	return 0;
+}

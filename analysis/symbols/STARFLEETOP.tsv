@@ -7859,7 +7859,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050e6b2	function	fn_0050e6b2					none
 0x0050e7f1	function	fn_0050e7f1	ParseSFCSoundTable				vtable
 0x0050e84e	function	fn_0050e84e		?fn_0050e84e@ParseSFCSoundTable@@QAEPADKJ@Z	claim		none
-0x0050e874	function	fn_0050e874	ParseSFCSoundTable				vtable
+0x0050e874	function	fn_0050e874	ParseSFCSoundTable	?vfunction11@ParseSFCSoundTable@@UAEPBDJ@Z	claim		vtable
 0x0050e88d	function	fn_0050e88d	ParseSFCSoundTable				vtable
 0x0050e8a6	function	fn_0050e8a6	ParseSFCSoundTable				vtable
 0x0050e8d4	function	fn_0050e8d4	ParseSFCSoundTable				vtable
