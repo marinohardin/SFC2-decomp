@@ -4765,7 +4765,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004a5dc6	function	tSchematicPanel::~tSchematicPanel	tSchematicPanel				rtti
 0x004a5e32	function	fn_004a5e32	tSchematicPanel				vtable
 0x004a6015	function	fn_004a6015	tSchematicPanel	?vfunction5@tSchematicPanel@@UAEXXZ	claim		vtable
-0x004a602a	function	fn_004a602a	tSchematicPanel				vtable
+0x004a602a	function	fn_004a602a	tSchematicPanel	?vfunction6@tSchematicPanel@@UAEXXZ	claim		vtable
 0x004a6048	function	fn_004a6048					none
 0x004a6069	function	fn_004a6069					none
 0x004a6095	function	fn_004a6095	tSchematicPanel				vtable
