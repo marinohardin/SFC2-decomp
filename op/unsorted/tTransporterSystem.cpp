@@ -14,6 +14,9 @@ public:
 	// HYPOTHESIS: a non-virtual member of this class; the symbol table gives no class, and only
 	// the address (between this class's functions) and the ECX use point here.
 	int fn_00455dac();
+	// HYPOTHESIS: also a member of this class; the symbol table gives none. Its bound matches the
+	// 25 elements of m_d4, and the offset it reads is right after that array.
+	int fn_00455db8(int index);
 
 	// HYPOTHESIS: members known only from the destructor; 0x80..0x93 and 0xb8..0xc3 are not
 	// identified.
@@ -27,6 +30,8 @@ public:
 	// (0x0042b0af) names.
 	std::vector<tHexPoint> m_c4;
 	tMinMaxFloat m_d4[25];
+	// HYPOTHESIS: element type; the bytes show only a 4-byte read.
+	int m_458[25];
 };
 
 // FUNCTION: STARFLEETOP 0x00455cfe
@@ -40,4 +45,12 @@ tTransporterSystem::~tTransporterSystem()
 int tTransporterSystem::fn_00455dac()
 {
 	return field_14 >> 7;
+}
+
+// FUNCTION: STARFLEETOP 0x00455db8
+int tTransporterSystem::fn_00455db8(int index)
+{
+	if (index < 25)
+		return m_458[index];
+	return 0;
 }
