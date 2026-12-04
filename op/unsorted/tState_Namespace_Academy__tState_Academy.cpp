@@ -3,6 +3,7 @@
 
 #include "unsorted/tGameState.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/c_0046aa10_msg.h"
 
 void fn_0045d54c();
 // HYPOTHESIS: a free function; the bytes of its caller would be the same for a member.
@@ -19,6 +20,7 @@ public:
 	virtual bool vfunction2();
 	virtual bool vfunction4();
 	virtual char *vfunction13();
+	virtual void vfunction15(c_0046aa10_message *param_1);
 	// HYPOTHESIS: a member, as the call passes this in ecx.
 	void fn_0045d652();
 };
@@ -44,6 +46,18 @@ bool tState_Academy::vfunction4()
 	fn_0045d5d6();
 	fn_004d32c4( vfunction13() );
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0045d870
+void tState_Academy::vfunction15( c_0046aa10_message *param_1 )
+{
+	switch ( param_1->m_04 )
+	{
+	case 0x102:
+	case 0x103:
+		param_1->id = 0x104;
+		break;
+	}
 }
 
 }	// namespace tState_Namespace_Academy

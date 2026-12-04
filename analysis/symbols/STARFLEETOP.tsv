@@ -3191,7 +3191,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045d652	function	fn_0045d652		?fn_0045d652@tState_Academy@tState_Namespace_Academy@@QAEXXZ	add		none
 0x0045d7aa	function	fn_0045d7aa	tState_Namespace_Academy::tState_Academy	?vfunction4@tState_Academy@tState_Namespace_Academy@@UAE_NXZ	claim		vtable
 0x0045d7c4	function	fn_0045d7c4	tState_Namespace_Academy::tState_Academy				vtable
-0x0045d870	function	fn_0045d870	tState_Namespace_Academy::tState_Academy				vtable
+0x0045d870	function	fn_0045d870	tState_Namespace_Academy::tState_Academy	?vfunction15@tState_Academy@tState_Namespace_Academy@@UAEXPAUc_0046aa10_message@@@Z	claim		vtable
 0x0045d898	function	fn_0045d898					none
 0x0045d8a2	function	fn_0045d8a2					none
 0x0045d8b8	function	tState_Namespace_Academy::tState_Academy::tState_Academy	tState_Namespace_Academy::tState_Academy				rtti
