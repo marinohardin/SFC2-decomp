@@ -64,6 +64,7 @@ class Report:
         self.claimed_credits = []   # claimed_credits
         self.exe_copies = None   # report_exe_copies: (unit, symbol) of every copy unlike the original
         self.objects = {}      # unit (as in a result's `unit`) -> its object file, for step 8
+        self.reused = 0        # units whose scores a --reuse run took from the unit-results cache
 
     def add(self, tag, text):
         self.lines.append(f'{tag:<5} {text}')
@@ -473,11 +474,39 @@ def _in_threads(fn, items, jobs):
             raise e
     return results
 
+
+def unit_signature(items, table, data):
+    """What scoring a unit's functions reads besides its object and the inputs cache.unit_key
+    names: each function's address, annotation (file, line, named symbol), claim row in the
+    symbol table and matched-set entry. Text, for the unit-results key."""
+    rows = []
+    for a, ann in sorted(items, key=lambda x: x[0]):
+        row = table.get(f'0x{a:08x}')
+        rows.append([f'0x{a:08x}', ann.path, ann.line, getattr(ann, 'symbol', None),
+                     row[0] if row and row[1] == 'claim' else None,
+                     data['functions'].get(matched.key(a))])
+    return json.dumps(rows, sort_keys=True)
+
+
+def keepable(results, released=None):
+    """True when a unit's results may be kept for --reuse: none has an error, except an address
+    on the released list that objdiff could not finish (it never does; analysis/results/
+    released.tsv says so), whose result is the same on every run. Any other error may be passing
+    (a full disk, a slow machine), so that unit is scored again next time."""
+    return all(not r.get('error') or (r.get('not_scored') and 'relocs' not in r
+                                      and matched.key(int(r['address'], 16)) in (released or {}))
+               for r in results)
+
+
 def run(ids, check_all=False, behavioural=False, record=False, now=None, base=None,
-        base_sizes=None, jobs=None, land=False):
+        base_sizes=None, jobs=None, land=False, reuse=False):
     """base: (matched set, label) to hold the run to as well, from load_base; base_sizes: the
     base's functions.csv sizes, from load_base_sizes, or None to release nothing for them.
-    jobs: how many units build at once (default HARNESS_JOBS, else DEFAULT_JOBS)."""
+    jobs: how many units build at once (default HARNESS_JOBS, else DEFAULT_JOBS).
+    reuse (with check_all only): a unit whose unit-results key (cache.unit_key) is unchanged
+    since an earlier --all takes that run's results instead of being scored again; it is still
+    compiled when its build key changed, and every tree-wide check below runs on all results."""
+    reuse = bool(reuse and check_all and cache.enabled())
     jobs = jobs or default_jobs()
     rep = Report()
     index = funcs.FunctionIndex(paths.FUNCTIONS_CSV, paths.SYMBOL_TSVS)
@@ -633,9 +662,30 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
                     sub.add('ERROR', f'0x{a:08x} REGRESSION: unit no longer builds')
             sub.failed = any(a in claimed_addrs for a, _ in items)
             return sub
+        # The unit-results cache (cache.unit_key): every --all keeps what it scored for the unit;
+        # only a --reuse run takes it back, in place of scoring the unit's functions again.
+        ukey = (cache.unit_key(build.get('out_dir'), getattr(exe, 'sha256', None),
+                               unit_signature(items, table, data)) if check_all else None)
+        kept = cache.load_unit(ukey) if reuse else None
+        if kept is not None and (sorted(r.get('address') for r in kept) != sorted(
+                f'0x{a:08x}' for a, _ in items) or any(
+                int(r['address'], 16) not in index.by_address for r in kept)):
+            kept = None
         how = 'unchanged, not rebuilt' if build.get('cached') else f'{build["secs"]} s'
+        if kept is not None:
+            how += ', scores reused'
         sub.add('OK', f'build {rel} ({how}, profile {profile["name"]})')
         sub.objects[rel] = build['obj']
+        if kept is not None:
+            for res in kept:
+                res['diff_rows'] = [tuple(r) for r in res.get('diff_rows') or []]
+                res['claimed'] = int(res['address'], 16) in claimed_addrs
+                sub.results.append(res)
+                _report_function(sub, data, index.by_address[int(res['address'], 16)], res,
+                                 released_list)
+            sub.reused = 1
+            return sub
+        scored = []
         for a, ann in sorted(items, key=lambda x: x[0]):
             fn = index.by_address[a]
             # The other annotations in the annotation's own file: the unit, or the header it is in.
@@ -648,7 +698,11 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
                                  table_symbol=row[0] if row and row[1] == 'claim' else None)
             res['claimed'] = a in claimed_addrs
             sub.results.append(res)
+            scored.append(res)
             _report_function(sub, data, fn, res, released_list)
+        if ukey is not None and keepable(scored, released_list):
+            cache.store_unit(ukey, [{k: v for k, v in r.items() if k != 'claimed'}
+                                    for r in scored])
         return sub
 
     for sub in _in_threads(build_and_score, sorted(by_unit.items()), jobs):
@@ -657,6 +711,10 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
         rep.regressions.extend(sub.regressions)
         rep.objects.update(sub.objects)
         rep.failed = rep.failed or sub.failed
+        rep.reused += sub.reused
+    if reuse:
+        rep.add('INFO', f'{rep.reused} of {len(by_unit)} units unchanged since a full or scoped '
+                '--all: their scores were reused, not scored again (--reuse)')
 
     by_how = {h: sum(1 for r in rep.results if r.get('found_by') == h)
               for h in ('symbol', 'line', 'annotation')}
@@ -1517,6 +1575,9 @@ def main(argv=None):
     ap.add_argument('--record', action='store_true', help=argparse.SUPPRESS)
     ap.add_argument('--land', action='store_true', help=argparse.SUPPRESS)
     ap.add_argument('--json', action='store_true', help='print the result as JSON')
+    ap.add_argument('--reuse', action='store_true',
+                    help='with --all: take the scores of units unchanged since an earlier --all '
+                    'from the unit-results cache (the loop\'s scoped round check)')
     ap.add_argument('--jobs', '-j', type=int, metavar='N',
                     help=f'units to build at once (default HARNESS_JOBS, else {DEFAULT_JOBS})')
     a = ap.parse_args(argv)
@@ -1530,6 +1591,8 @@ def main(argv=None):
         ap.error('give a function id, or --all')
     if a.jobs is not None and a.jobs < 1:
         ap.error('--jobs must be 1 or more')
+    if a.reuse and (not a.all or a.record or a.base):
+        ap.error('--reuse is for a checking --all run (no --record, --land or --base)')
     if a.record and a.base and not a.land:
         ap.error('--base is for checking; it cannot be combined with recording')
     os.makedirs(paths.BUILD, exist_ok=True)
@@ -1540,7 +1603,7 @@ def main(argv=None):
         base = load_base(a.base) if a.base else None
         sizes = load_base_sizes(a.base) if a.base else None
         rep = run(a.ids, check_all=a.all, behavioural=a.behavioural, record=a.record, base=base,
-                  base_sizes=sizes, jobs=a.jobs, land=a.land)
+                  base_sizes=sizes, jobs=a.jobs, land=a.land, reuse=a.reuse)
     except Untrusted as e:
         rep = Report()
         rep.add('ERROR', str(e))

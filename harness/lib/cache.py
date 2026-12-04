@@ -297,3 +297,71 @@ def store_score(key, value):
             os.remove(tmp)
         except OSError:
             pass
+
+
+# The unit-results cache: what one --all run scored for a unit's functions, kept so a scoped run
+# (verify --all --reuse, the loop's per-round whole-tree check) need not score them again while
+# nothing they depend on has changed (harness/README.md, "Scoped round checks"). It lives in the
+# checkout's build folder, since results name its files, and goes when that folder is cleaned.
+# Only a run given --reuse reads it: a full --all still scores every function, through the score
+# cache, as before.
+UNIT_RESULTS = '.unit-results'
+
+
+def unit_key(out_dir, exe_sha, signature):
+    """The key of one unit's results, or None (nothing kept): the unit's build key (its compile
+    command, the compiler and every file it includes, as compile_unit stamped it in `out_dir`),
+    the judge's code and objdiff, the inputs (the exe, the function index, the SDK tables), and
+    `signature`, a text naming everything else its scoring read (verify.unit_signature: which
+    functions, their annotations, their claim rows and their matched-set entries)."""
+    if not enabled() or not exe_sha or not out_dir:
+        return None
+    try:
+        with open(os.path.join(out_dir, 'build.key')) as f:
+            bkey = f.read().strip()
+    except OSError:
+        return None
+    if not bkey:
+        return None
+    h = hashlib.sha256(b'unit 1\0')
+    for part in (bkey, _judge_id(), _inputs_id(exe_sha), signature):
+        h.update(part.encode() + b'\0')
+    return h.hexdigest()
+
+
+def _unit_path(key):
+    return os.path.join(paths.BUILD, UNIT_RESULTS, key[:2], key + '.json')
+
+
+def load_unit(key):
+    """The results stored under `key`, or None: a missing, unreadable or malformed entry is a
+    miss."""
+    if key is None:
+        return None
+    try:
+        with open(_unit_path(key)) as f:
+            entry = json.load(f)
+    except (OSError, ValueError):
+        return None
+    results = entry.get('results') if isinstance(entry, dict) else None
+    if not isinstance(results, list) or not all(isinstance(r, dict) for r in results):
+        return None
+    return results
+
+
+def store_unit(key, results):
+    """Keep `results` under `key`; an entry that cannot be written is left out."""
+    if key is None:
+        return
+    path = _unit_path(key)
+    tmp = f'{path}.{os.getpid()}.{threading.get_ident()}.part'
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(tmp, 'w') as f:
+            json.dump({'results': results}, f)
+        os.replace(tmp, path)
+    except (OSError, TypeError, ValueError):
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
