@@ -378,7 +378,9 @@ public:
     float field_40;
     bool field_44;
     bool field_45;
-    char pad46[0x48 - 0x46];
+    // HYPOTHESIS: a changed flag; slot 80 (vfunction81) sets it here and up the +0x28 chain.
+    bool field_46;
+    char pad47[0x48 - 0x47];
     double field_48;
     float field_50;
     // The double at +0x48 aligns the class to 8, so derived members start at +0x58:

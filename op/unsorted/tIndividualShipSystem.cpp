@@ -155,3 +155,14 @@ void tIndividualShipSystem::vfunction80()
     field_3c = 0.0f;
     field_40 = 0.0f;
 }
+
+// FUNCTION: STARFLEETOP 0x0045392e
+void tIndividualShipSystem::vfunction81()
+{
+    field_46 = true;
+    // HYPOTHESIS: field_28 holds the parent system, as tShieldSystem's casts to tShieldGroup suggest.
+    if (field_28 != 0)
+    {
+        ((tIndividualShipSystem*)field_28)->vfunction81();
+    }
+}
