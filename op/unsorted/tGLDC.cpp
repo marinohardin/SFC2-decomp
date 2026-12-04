@@ -61,3 +61,9 @@ void tGLDC::mGetCurrentPosition(int *x, int *y)
 	if (y != 0)
 		*y = m10;
 }
+
+// FUNCTION: STARFLEETOP 0x006a0360
+unsigned char tGLDC::mTextOut(int x, int y, const char *text, int count, int flags)
+{
+	return _mTextOut(m04, flags, x, y, text, 0, count);
+}
