@@ -18,6 +18,7 @@ public:
 	tOscillatingAnimationIterator();
 	virtual ~tOscillatingAnimationIterator();
 	void fn_005e1e97(long a, long b, long c);
+	virtual void fn_005e1eb6();
 
 	long m_04;
 	long m_08;
@@ -48,4 +49,14 @@ void tOscillatingAnimationIterator::fn_005e1e97(long a, long b, long c)
 	m_04 = b;
 	m_08 = a;
 	m_0c = c;
+}
+
+// FUNCTION: STARFLEETOP 0x005e1eb6
+void tOscillatingAnimationIterator::fn_005e1eb6()
+{
+	m_0c += m_10;
+	if (m_0c == m_08)
+		m_10 = -1;
+	if (m_0c == m_04)
+		m_10 = 1;
 }
