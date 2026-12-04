@@ -63,7 +63,10 @@ public:
 	char pad_0028[0x4];
 	// HYPOTHESIS: the number of chain heads in field_0024 (0x0050ea3b); nodes as in field_001c.
 	unsigned long field_002c;
-	char pad_0030[0xc];
+	char pad_0030[0x4];
+	// HYPOTHESIS: the two zip directories vfunction21 (0x0050eafb) stores
+	void *field_0034;
+	void *field_0038;
 };
 
 #endif

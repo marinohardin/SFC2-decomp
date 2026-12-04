@@ -101,3 +101,10 @@ long ParseSFCSoundTable::vfunction20( unsigned long param_1 )
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0050eafb
+void ParseSFCSoundTable::vfunction21( void *param_1, void *param_2 )
+{
+	field_0034 = param_1;
+	field_0038 = param_2;
+}
