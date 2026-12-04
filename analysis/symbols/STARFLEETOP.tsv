@@ -2224,7 +2224,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043d1b6	function	fn_0043d1b6					none
 0x0043d1da	function	tNetMsg_kLayMine::~tNetMsg_kLayMine	tNetMsg_kLayMine				rtti
 0x0043d2e8	function	fn_0043d2e8					none
-0x0043d2ef	function	tValueI<tString>::tValueI<tString>	tValueI<tString>				rtti
+0x0043d2ef	function	tValueI<tString>::tValueI<tString>	tValueI<tString>	??0?$tValueI@VtString@@@@QAE@XZ	add		rtti
 0x0043d326	function	fn_0043d326	tValueI<tString>				vtable
 0x0043d344	function	fn_0043d344		??B?$tValueI@VtString@@@@QAE?AVtString@@XZ	callers		none
 0x0043d35f	function	tValueI<tString>::scalar_deleting_destructor	tValueI<tString>				rtti

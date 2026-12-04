@@ -1,4 +1,9 @@
+#include "Tiger/tstring.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tValueI.h"
 
 // FUNCTION: STARFLEETOP 0x004cced5
 tValue<long> g_009257e8;
+
+// FUNCTION: STARFLEETOP 0x004cceff
+tValueI< tString > g_009257a8;
