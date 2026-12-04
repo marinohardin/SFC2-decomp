@@ -285,6 +285,30 @@ void tIndividualShipSystem::vfunction63()
     field_3c = 0.0f;
 }
 
+// FUNCTION: STARFLEETOP 0x004537e6
+float tIndividualShipSystem::vfunction70()
+{
+    if (!vfunction46())
+    {
+        if (vfunction64() == true)
+        {
+            return *(float*)&field_34;
+        }
+        return 0.0f;
+    }
+    float total = 0.0f;
+    for (tIndividualShipSystem* pSystem = field_24->vfunction2(); pSystem; pSystem = field_24->vfunction5(pSystem))
+    {
+        if (pSystem->vfunction64() == true)
+        {
+            total += pSystem->vfunction70();
+        }
+    }
+    // HYPOTHESIS: +0x34 holds a float, as in the constructor.
+    *(float*)&field_34 = total;
+    return total;
+}
+
 // FUNCTION: STARFLEETOP 0x00453913
 void tIndividualShipSystem::vfunction80()
 {
