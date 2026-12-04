@@ -1,6 +1,22 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tDistanceToEmpireBase.cpp
-// Functions: 0x005b627d to 0x005b6579, 12 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Common/DataStore/Streamable.h"
+#include "Common/Thread/Optex.h"
+
+class tDistanceToEmpireBase : public nDataStore::tStreamable
+{
+public:
+	virtual ~tDistanceToEmpireBase();
+
+protected:
+	// HYPOTHESIS: the members between the base and the optex are not recovered.
+	char m0c[0x0c];
+	tOptex m18;
+};
+
+// FUNCTION: STARFLEETOP 0x005b62f2
+// FUNCTION: STARFLEETOP 0x005b644e
+tDistanceToEmpireBase::~tDistanceToEmpireBase()
+{
+	m18.Enter();
+	m18.Leave();
+}
