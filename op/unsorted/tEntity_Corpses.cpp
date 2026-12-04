@@ -26,7 +26,7 @@ public:
 	virtual void vfunction12(const tPoint3 &aPoint1, const tPoint3 &aPoint2, float aValue);
 };
 
-// HYPOTHESIS: only the overrides at slots 2, 4, 10 and 17 and the members at 0x1bc and 0x1c0 are declared.
+// HYPOTHESIS: only the overrides at slots 2, 4, 10 and 17, the new slot 66 and the members at 0x1bc and 0x1c0 are declared.
 class tEntity_Corpses : public tPhysicalEntity
 {
 public:
@@ -36,6 +36,8 @@ public:
 	virtual void vfunction5();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 	virtual int vfunction18();
+	// HYPOTHESIS: the first slot this class adds; it sets the parent's ID.
+	virtual void vfunction67(long aID);
 
 	tFx_Corpses *field_0x1bc;
 	// HYPOTHESIS: the parent's ID; 0x0041203a saves it as "fParentID".
@@ -61,6 +63,12 @@ tEntity_Corpses::tEntity_Corpses()
 	fn_007364c0((char *)&field_0x11c, "KDEAD");
 	tPoint3 pos(0.0f, 0.0f, 0.0f);
 	fn_0041089e(&pos);
+}
+
+// FUNCTION: STARFLEETOP 0x00411fc0
+void tEntity_Corpses::vfunction67(long aID)
+{
+	field_0x1c0 = aID;
 }
 
 // FUNCTION: STARFLEETOP 0x00411fcd

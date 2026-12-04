@@ -689,7 +689,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00411bda	function	fn_00411bda	tEntity_Astral_Edge_O_Space				vtable
 0x00411cf3	function	fn_00411cf3					none
 0x00411f4f	function	tEntity_Corpses::tEntity_Corpses	tEntity_Corpses	??0tEntity_Corpses@@QAE@XZ	claim		rtti
-0x00411fc0	function	fn_00411fc0	tEntity_Corpses				vtable
+0x00411fc0	function	fn_00411fc0	tEntity_Corpses	?vfunction67@tEntity_Corpses@@UAEXJ@Z	claim		vtable
 0x00411fcd	function	fn_00411fcd	tEntity_Corpses	?vfunction18@tEntity_Corpses@@UAEHXZ	claim		vtable
 0x00411fd1	function	tEntity_Corpses::scalar_deleting_destructor	tEntity_Corpses	??_GtEntity_Corpses@@UAEPAXI@Z	claim		rtti
 0x00411fed	function	tEntity_Corpses::~tEntity_Corpses	tEntity_Corpses	??1tEntity_Corpses@@UAE@XZ	claim		rtti
