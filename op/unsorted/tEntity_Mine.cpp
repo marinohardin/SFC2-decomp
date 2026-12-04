@@ -1,6 +1,6 @@
 #include "Source/entity/entity_physical.h"
 
-// HYPOTHESIS: only the override at slot 17, the members at 0x1c8 and 0x1d0 and their accessors are
+// HYPOTHESIS: only the override at slot 17, the members at 0x1c4, 0x1c8 and 0x1d0 and their accessors are
 // declared; the base the exe's RTTI gives for tEntity_Mine is assumed to be tPhysicalEntity.
 class tEntity_Mine : public tPhysicalEntity
 {
@@ -13,8 +13,11 @@ public:
 	// HYPOTHESIS: the parameter is a one-byte value; it may be a bool.
 	virtual void fn_00412999(char aValue);
 	virtual char fn_004129a6();
+	virtual char fn_004129ad();
 
-	char field_0x1bc[0xc];
+	char field_0x1bc[0x8];
+	char field_0x1c4;
+	char field_0x1c5[0x3];
 	int field_0x1c8;
 	char field_0x1cc[0x4];
 	char field_0x1d0;
@@ -48,4 +51,10 @@ void tEntity_Mine::fn_00412999(char aValue)
 char tEntity_Mine::fn_004129a6()
 {
 	return field_0x1d0;
+}
+
+// FUNCTION: STARFLEETOP 0x004129ad
+char tEntity_Mine::fn_004129ad()
+{
+	return field_0x1c4;
 }
