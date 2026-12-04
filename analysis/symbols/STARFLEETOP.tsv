@@ -2951,7 +2951,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004536ca	function	fn_004536ca	tIndividualShipSystem	?vfunction33@tIndividualShipSystem@@UAEPAUvfunction33_result@@XZ	claim		vtable
 0x004536dc	function	fn_004536dc	tIndividualShipSystem	?vfunction34@tIndividualShipSystem@@UAEPAVtEntity@@XZ	claim		vtable
 0x0045371c	function	fn_0045371c	tIndividualShipSystem				vtable
-0x00453730	function	fn_00453730	tIndividualShipSystem				vtable
+0x00453730	function	fn_00453730	tIndividualShipSystem	?vfunction38@tIndividualShipSystem@@UAEHXZ	claim		vtable
 0x00453744	function	fn_00453744	tIndividualShipSystem				vtable
 0x0045377f	function	fn_0045377f	tIndividualShipSystem				vtable
 0x004537b3	function	fn_004537b3	tIndividualShipSystem				vtable

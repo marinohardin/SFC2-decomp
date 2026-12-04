@@ -83,3 +83,14 @@ tEntity* tIndividualShipSystem::vfunction34()
     }
     return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00453730
+int tIndividualShipSystem::vfunction38()
+{
+    tEntity* entity = vfunction34();
+    if (!entity)
+    {
+        return -1;
+    }
+    return entity->fID;
+}

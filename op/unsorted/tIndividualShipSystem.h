@@ -279,7 +279,8 @@ public:
     virtual void vfunction36();
     // HYPOTHESIS: slot 36 takes four ints and returns a value; 0x0043e09e passes (0, 100, 0, 0).
     virtual int vfunction37(int param_1, int param_2, int param_3, int param_4);
-    virtual void vfunction38();
+    // HYPOTHESIS: slot 37; returns the ID of the entity slot 33 gives, or -1.
+    virtual int vfunction38();
     virtual void vfunction39();
     virtual void vfunction40();
     virtual void vfunction41();
