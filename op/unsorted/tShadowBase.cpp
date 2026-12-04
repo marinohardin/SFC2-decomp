@@ -1,7 +1,7 @@
 //	tShadowBase.cpp: tShadowShip, tShadowBase and tShadowPlayer (RTTI); original file unknown.
 
 #include "unsorted/tShadowBase.h"
-#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
 #include "Tiger/tstring.h"
 #include "Tiger/tFormatStr.h"
 #include "Tiger/tstringtag.h"
@@ -9,6 +9,8 @@
 #include "unsorted/tSensorGroupSystem.h"
 #include <stdio.h>
 #include <string.h>
+
+extern tEntityMgr g_008e1060;
 
 tAngle ArcTangent( float x, float y );
 int fn_004a6f3d( void *aObject );
@@ -21,6 +23,16 @@ extern const char *g_0084fe30[18];
 extern const char *g_0084fdcc[25];
 extern const char *g_00850040[];
 extern const char *g_0084fe78[4];
+
+// FUNCTION: STARFLEETOP 0x004a6fd8
+tShadowShip *fn_004a6fd8( long param_1 )
+{
+	if ( param_1 == 0 )
+		return new tShadowPlayer;
+	if ( param_1 == 1 )
+		return new tShadowTarget;
+	return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x004a703d
 tShadowBase::tShadowBase()
@@ -37,6 +49,7 @@ long tShadowBase::vfunction4()
 {
 	return m5c;
 }
+
 
 // FUNCTION: STARFLEETOP 0x004a72a0
 void tShadowBase::fn_004a72a0()
@@ -620,7 +633,7 @@ void fn_0048f689( fn_004a7639_Object *aObject );
 // HYPOTHESIS: an unclaimed function of the unit at 0x004ca9ff.
 void fn_004ca9ff( int param_1 );
 // HYPOTHESIS: an unclaimed function of the unit at 0x004d33a8 (a code and a value).
-void fn_004d33a8( long param_1, long param_2 );
+long fn_004d33a8( long param_1, long param_2 );
 
 // FUNCTION: STARFLEETOP 0x004a846b
 tShadowPlayer::tShadowPlayer() : mfd8( -1 ), mfdc( 0 )
