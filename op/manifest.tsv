@@ -2256,7 +2256,7 @@ address	size	symbol	source	modes	decorated
 0x004d3b6a	10	g_0092e4a0 (dynamic initializer)	unsorted/fn_004D3143.cpp	vc6	
 0x004d3b74	25	tUIStage::tUIStage()	unsorted/fn_004D3143.cpp	vc6	??0tUIStage@@QAE@XZ
 0x004d3b8d	18	tStageBase::vfunction32(long)	unsorted/fn_004D3143.cpp	vc6 guest	?vfunction32@tStageBase@@QAEXJ@Z
-0x004d6fb5	31	fn_004d77ec_type::fn_004d6fb5(unsigned char,float)	unsorted/fn_004D6E73.cpp	partial	?fn_004d6fb5@fn_004d77ec_type@@QAEXEM@Z
+0x004d6fb5	31	fn_004d77ec_type::fn_004d6fb5(unsigned char,float)	unsorted/fn_004D6E73.cpp	vc6 guest	?fn_004d6fb5@fn_004d77ec_type@@QAE_NEM@Z
 0x004d6fd4	27	fn_004d6fd4(fn_004d77ec_type*)	unsorted/fn_004D6E73.cpp	vc6	?fn_004d6fd4@@YIXPAUfn_004d77ec_type@@@Z
 0x004d703f	61	fn_004d703f_Array::fn_004d703f()	unsorted/fn_004D7000.cpp	vc6 guest	?fn_004d703f@fn_004d703f_Array@@QAEXXZ
 0x004d707c	29	fn_004d703f_Array::fn_004d707c(unsigned char)	unsorted/fn_004D7000.cpp	vc6 guest	?fn_004d707c@fn_004d703f_Array@@QAEME@Z

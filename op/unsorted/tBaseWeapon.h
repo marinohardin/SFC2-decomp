@@ -29,7 +29,7 @@ struct fn_004d77ec_type
     unsigned char fn_005da49d();
     void fn_004d6f77(unsigned char param_1, float param_2);
     void fn_004d6f96(unsigned char param_1, float param_2);
-    void fn_004d6fb5(unsigned char param_1, float param_2);
+    bool fn_004d6fb5(unsigned char param_1, float param_2);
 };
 
 // HYPOTHESIS: tBaseWeapon's constructor (0x004d70eb) takes the first constructor argument.

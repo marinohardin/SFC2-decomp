@@ -20298,11 +20298,11 @@
   },
   "0x004d6fb5": {
    "name": "FUN_004d6fb5",
-   "symbol": "?fn_004d6fb5@fn_004d77ec_type@@QAEXEM@Z",
+   "symbol": "?fn_004d6fb5@fn_004d77ec_type@@QAE_NEM@Z",
    "unit": "unsorted/fn_004D6E73.cpp",
    "size": 31,
-   "score": 72.273,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-03"
   },
   "0x004d6fd4": {
