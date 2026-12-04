@@ -4213,13 +4213,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00488290	function	tState_Namespace_TutorialSelector::tState_TutorialSelector::~tState_TutorialSelector	tState_Namespace_TutorialSelector::tState_TutorialSelector				rtti
 0x0048831d	function	fn_0048831d	tState_Namespace_TutorialSelector::tState_TutorialSelector	?vfunction13@tState_TutorialSelector@tState_Namespace_TutorialSelector@@UAEPADXZ	claim		vtable
 0x00488323	function	tValueI<tString>::tValueI<tString>_Constructor_or_Destructor	tValueI<tString>				rtti
-0x0048843b	function	fn_0048843b					none
+0x0048843b	function	fn_0048843b		?fn_0048843b@@YAXXZ	add		none
 0x004884b0	function	fn_004884b0	tState_Namespace_TutorialSelector::tState_TutorialSelector				vtable
 0x00488653	function	fn_00488653					none
 0x004886b0	function	fn_004886b0		?fn_004886b0@@YGHABVtString@@@Z	claim		none
 0x004886e0	function	fn_004886e0		?fn_004886e0@@YGXKAAVtString@@@Z	claim		none
 0x0048870a	function	fn_0048870a					none
-0x00488934	function	fn_00488934	tState_Namespace_TutorialSelector::tState_TutorialSelector				vtable
+0x00488934	function	fn_00488934	tState_Namespace_TutorialSelector::tState_TutorialSelector	?vfunction4@tState_TutorialSelector@tState_Namespace_TutorialSelector@@UAE_NXZ	claim		vtable
 0x00488959	function	fn_00488959	tState_Namespace_TutorialSelector::tState_TutorialSelector				vtable
 0x00488c53	function	fn_00488c53					none
 0x00488e66	function	fn_00488e66					none

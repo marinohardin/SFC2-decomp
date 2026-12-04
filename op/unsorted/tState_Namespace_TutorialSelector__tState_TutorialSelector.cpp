@@ -5,6 +5,12 @@
 
 #include "unsorted/tGameState.h"
 #include "Tiger/tstring.h"
+#include "unsorted/fn_004D3143.h"
+
+void fn_004d3306( long arg1 );
+
+// HYPOTHESIS: a free function, as fn_0048575c of tState_SupplyDock.
+void fn_0048843b();
 
 // The state's name: a pointer to the string "TutorialSelector" (exe 0x0084c270).
 extern char *g_0084c270;
@@ -21,6 +27,7 @@ namespace tState_Namespace_TutorialSelector
 class tState_TutorialSelector : public tGameState
 {
 public:
+	virtual bool vfunction4();
 	virtual char *vfunction13();
 };
 
@@ -57,4 +64,18 @@ void __stdcall fn_004886e0(unsigned long flags, tString &name)
 			break;
 	}
 	name = g_00915908[i];
+}
+
+namespace tState_Namespace_TutorialSelector
+{
+
+// FUNCTION: STARFLEETOP 0x00488934
+bool tState_TutorialSelector::vfunction4()
+{
+	fn_0048843b();
+	fn_004d3306( (long) "TutorialList" );
+	fn_004d32c4( vfunction13() );
+	return true;
+}
+
 }
