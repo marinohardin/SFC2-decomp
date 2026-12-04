@@ -317,12 +317,15 @@ A second run does only the work that changed (`lib/cache.py`):
   the unit's build folder, `build.key`, and a reused build prints "unchanged, not rebuilt".
 - **Score cache.** A function is rescored only when its score key changes: its object (COFF
   timestamp masked), the symbol scored, its address and size, the judge's own code (every module of `lib/`) and objdiff,
-  and the inputs (the exe, the function index, the SDK symbol tables). Entries are
-  content-addressed under `$HARNESS_SHARED/cache/scores/`, shared by every checkout; only a
-  completed objdiff comparison is stored.
+  the inputs (the exe, the function index, the SDK symbol tables), and the source claims credited
+  to the symbols the object names (`lib/verify.py` `claim_credits`; nothing for most objects).
+  Entries are content-addressed under `$HARNESS_SHARED/cache/scores/`, shared by every checkout;
+  only a completed objdiff comparison is stored.
 - **Unit-results cache.** Every `--all` keeps each unit's results under its unit-results key in
   `build/.unit-results/`; only `--all --reuse`, the scoped round check, reads them ("Scoped round
-  checks").
+  checks"). Nothing prunes it: each changed unit adds an entry, so it grows with every round of
+  the checkout. Delete the folder at any time to clear it; the next `--reuse` run then scores
+  every unit.
 
 `HARNESS_NO_CACHE=1` turns all three off. CI's `check` runs that way, so no cached build or score
 stands in a pull request's check. Measured on 2026-11-19 over all 158 units and 4,228 claimed
@@ -560,7 +563,15 @@ steps; only step 1 differs, `build-and-verify.sh --all --json --reuse`:
   one) takes that run's results instead of being scored again. The key is the unit's build key,
   the judge's code and objdiff, the inputs the score cache keys on, and what else scoring the
   unit reads: which functions it claims, their annotations, their symbol-table claim rows and
-  their matched-set entries (`lib/cache.py` `unit_key`, `lib/verify.py` `unit_signature`). Every
+  their matched-set entries (`lib/cache.py` `unit_key`, `lib/verify.py` `unit_signature`), and
+  the one input other units decide. A relocation to a symbol the evidence places at another
+  address is accepted only when a source claim with that symbol in its claim row covers the
+  target (`claimed address`, `lib/funcs.py` `add_claims`); that claim and row may belong to any
+  unit. Every claim so credited is part of the key (`claim_credits`), and of the score key for the
+  symbols an object names, so a callee row another unit changes rescores the caller.
+  `test_a_callee_row_changed_by_another_unit_rescores_a_reused_caller` checks it against a run
+  with the caches off. Everything else a stored result holds comes from the unit's own object
+  and listing, its own rows and entries, the exe, the function index and the SDK tables. Every
   `--all` stores each unit's results under its key in `build/.unit-results/` in the harness
   state; only a `--reuse` run reads them. A unit with an error is not stored, except a released
   function objdiff cannot finish, whose result is the same on every run.
@@ -581,14 +592,15 @@ A **full** check (step 1 without `--reuse`) runs:
 
 - at the lane's start, as before, on the startup `--all`; the lane must start from a green tree;
 - in a round that changed any file under the source root that is not a unit's own source as
-  `op/UNITS.tsv` lists it (a header, a new file): the loop prints `a full whole-tree check:` and
-  why (`lib/fullcheck.py` `scope`);
-- every `HARNESS_WHOLETREE_EVERY` exact functions (default 10; 0: only at the end), after the
-  round that reaches the count is committed and logged;
+  `op/UNITS.tsv` lists it (a header, a new file), or deleted any file there: the loop prints `a
+  full whole-tree check:` and why (`lib/fullcheck.py` `scope`);
+- every `HARNESS_WHOLETREE_EVERY` committed rounds, exact or improved (default 10; 0: only at
+  the end), after the round that reaches the count is committed and logged;
 - at the end of a run that committed anything since the last green full check.
 
-A green full check is recorded (`$HARNESS_STATE/wholetree-green.json`: the commit and the exact
-functions since). A red periodic or end-of-run check stops the lane (exit 2), prints the check's
+A green full check is recorded (`$HARNESS_STATE/wholetree-green.json`: the commit and the
+committed rounds since). A lane whose start cannot write that record stops with an `ERROR`: with
+no record every round would be due a full check. A red periodic or end-of-run check stops the lane (exit 2), prints the check's
 failures and lists the commits since the last green full check as the suspects; nothing is
 reverted, as when the tree was red before a session. Revert or fix the cause, then restart. The
 round that reached the count stays committed and logged.
@@ -603,7 +615,7 @@ Expected, from the same measurements and not yet measured on a lane: a scoped ch
 that touched one unit takes about 25 to 40 s (annotations scan about 3 to 7 s, the build keys of
 all units about 3 s, reading the unit results, the tree-wide steps about 4 s, the round's unit,
 and the other five steps about 15 s), so a committed round drops from about 690 s to about
-150 to 200 s with the periodic full check (about 320 s every ten exact functions) included.
+150 to 200 s with the periodic full check (about 320 s every ten committed rounds) included.
 
 ### Correcting a wrong class in the symbol table
 
