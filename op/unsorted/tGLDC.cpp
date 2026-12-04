@@ -17,3 +17,9 @@ tGLRgbQuad tGLDC::mGetFgColor()
 {
 	return m14;
 }
+
+// FUNCTION: STARFLEETOP 0x006a02d0
+tGLRgbQuad tGLDC::mGetBgColor()
+{
+	return m1c;
+}
