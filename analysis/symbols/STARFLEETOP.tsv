@@ -5750,7 +5750,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c8ef3	function	fn_004c8ef3	tQuickChargeBtn				vtable
 0x004c8f07	function	fn_004c8f07					none
 0x004c8f19	function	fn_004c8f19					none
-0x004c8f4e	function	tPushToggle::tPushToggle	tPushToggle				rtti
+0x004c8f4e	function	tPushToggle::tPushToggle	tPushToggle	??0tPushToggle@@QAE@XZ	add		rtti
 0x004c8f92	function	fn_004c8f92	tPushToggle				vtable
 0x004c8f9e	function	fn_004c8f9e	tPushToggle				vtable
 0x004c8fb1	function	tPushToggle::scalar_deleting_destructor	tPushToggle				rtti
@@ -5834,7 +5834,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ca373	function	fn_004ca373	tTallyButton				vtable
 0x004ca390	function	fn_004ca390	tTallyButton				vtable
 0x004ca3a5	function	fn_004ca3a5					none
-0x004ca3da	function	tCaptureGauge::tCaptureGauge	tCaptureGauge				rtti
+0x004ca3da	function	tCaptureGauge::tCaptureGauge	tCaptureGauge	??0tCaptureGauge@@QAE@XZ	claim		rtti
 0x004ca414	function	tCaptureGauge::scalar_deleting_destructor	tCaptureGauge				rtti
 0x004ca430	function	fn_004ca430	tCaptureGauge				vtable
 0x004ca4b3	function	fn_004ca4b3					none
