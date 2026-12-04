@@ -17,6 +17,9 @@ public:
 	// HYPOTHESIS: also a member of this class; the symbol table gives none. Its bound matches the
 	// 25 elements of m_d4, and the offset it reads is right after that array.
 	int fn_00455db8(int index);
+	// HYPOTHESIS: a member of this class too; the symbol table gives none. It returns an element
+	// of m_d4 by index.
+	tMinMaxFloat* fn_00455dcf(int index);
 
 	// HYPOTHESIS: members known only from the destructor; 0x80..0x93 and 0xb8..0xc3 are not
 	// identified.
@@ -52,5 +55,13 @@ int tTransporterSystem::fn_00455db8(int index)
 {
 	if (index < 25)
 		return m_458[index];
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00455dcf
+tMinMaxFloat* tTransporterSystem::fn_00455dcf(int index)
+{
+	if (index < 25)
+		return &m_d4[index];
 	return 0;
 }

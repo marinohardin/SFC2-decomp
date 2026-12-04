@@ -3036,7 +3036,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00455dac	function	fn_00455dac		?fn_00455dac@tTransporterSystem@@QAEHXZ	claim		none
 0x00455db3	thunk	fn_00455db3	tRepairableShipSystem				vtable
 0x00455db8	function	fn_00455db8		?fn_00455db8@tTransporterSystem@@QAEHH@Z	claim		none
-0x00455dcf	function	fn_00455dcf					none
+0x00455dcf	function	fn_00455dcf		?fn_00455dcf@tTransporterSystem@@QAEPAVtMinMaxFloat@@H@Z	claim		none
 0x00455de9	function	fn_00455de9					none
 0x00455e46	function	fn_00455e46					none
 0x00455e9a	function	fn_00455e9a	tTransporterSystem				vtable
