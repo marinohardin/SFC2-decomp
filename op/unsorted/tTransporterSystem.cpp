@@ -23,6 +23,9 @@ public:
 	bool fn_00455de9();
 	// HYPOTHESIS: a member of this class too; the symbol table gives none.
 	int fn_00455e46();
+	// HYPOTHESIS: vftable slot 75, declared as in tCloakSystem and tShuttleBaySystem (the base
+	// header still has it as void vfunction76()). The second argument is popped and never read.
+	virtual float vfunction76(float amount, int param_2);
 
 	// HYPOTHESIS: members known only from the destructor; 0x80..0x93 and 0xb8..0xc3 are not
 	// identified.
@@ -91,4 +94,22 @@ int tTransporterSystem::fn_00455e46()
 			count++;
 	}
 	return count;
+}
+
+// FUNCTION: STARFLEETOP 0x00455fbf
+float tTransporterSystem::vfunction76(float amount, int param_2)
+{
+	if (field_45) {
+		float level = vfunction72();
+		if (amount < level) {
+			for (int i = 0; i < 25; i++) {
+				tMinMaxFloat* value = &m_d4[i];
+				value->vfunction3(0.0f);
+			}
+			return amount;
+		} else {
+			return amount - level;
+		}
+	}
+	return amount;
 }

@@ -3040,7 +3040,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00455de9	function	fn_00455de9		?fn_00455de9@tTransporterSystem@@QAE_NXZ	claim		none
 0x00455e46	function	fn_00455e46		?fn_00455e46@tTransporterSystem@@QAEHXZ	claim		none
 0x00455e9a	function	fn_00455e9a	tTransporterSystem				vtable
-0x00455fbf	function	fn_00455fbf	tTransporterSystem				vtable
+0x00455fbf	function	fn_00455fbf	tTransporterSystem	?vfunction76@tTransporterSystem@@UAEMMH@Z	claim		vtable
 0x0045600f	function	fn_0045600f	tTransporterSystem				vtable
 0x0045604d	function	fn_0045604d	tTransporterSystem				vtable
 0x00456213	function	fn_00456213					none
