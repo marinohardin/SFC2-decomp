@@ -17,3 +17,13 @@ tIndividualShipSystem::~tIndividualShipSystem()
         field_24 = 0;
     }
 }
+
+// FUNCTION: STARFLEETOP 0x0045361e
+void tIndividualShipSystem::vfunction51()
+{
+    if (vfunction46() != true)
+    {
+        vfunction81();
+        vfunction48(0x40);
+    }
+}
