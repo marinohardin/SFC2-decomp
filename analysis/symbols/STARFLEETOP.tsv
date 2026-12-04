@@ -3384,7 +3384,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00464ae0	function	fn_00464ae0					none
 0x00464b6a	function	fn_00464b6a					none
 0x00464be8	function	fn_00464be8		?fn_00464be8@@YAXXZ	callers		none
-0x00464d49	function	fn_00464d49	tState_Namespace_GameBrowser::tState_GameBrowser				vtable
+0x00464d49	function	fn_00464d49	tState_Namespace_GameBrowser::tState_GameBrowser	?vfunction13@tState_GameBrowser@tState_Namespace_GameBrowser@@UAEPADXZ	claim		vtable
 0x00464d4f	function	fn_00464d4f	tState_Namespace_GameBrowser::tState_GameBrowser				vtable
 0x00464eb2	function	fn_00464eb2					none
 0x00464f13	function	fn_00464f13					none
