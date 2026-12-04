@@ -1,3 +1,28 @@
-// tSlider.cpp: the class declaration only; the functions are written one at a time.
-
 #include "unsorted/tSlider.h"
+
+// FUNCTION: STARFLEETOP 0x00687ea0
+void tSlider::vfunction49()
+{
+	int minimum = field_118;
+	int range = field_11C - minimum;
+	tVisObject *child = field_24;
+	if ( child != 0 && range != 0 )
+	{
+		short x = child->field_3C.x;
+		short y = child->field_3C.y;
+		tRect rect = child->field_04->field_34;
+		if ( field_120 )
+		{
+			int width = rect.right - rect.left;
+			int offset = field_114 - minimum;
+			x = (short)(offset * (width >= 0 ? width : 0) / range + rect.left);
+		}
+		else
+		{
+			int height = rect.bottom - rect.top;
+			int offset = field_114 - minimum;
+			y = (short)(offset * (height >= 0 ? height : 0) / range + rect.top);
+		}
+		child->vfunction7( x, y );
+	}
+}
