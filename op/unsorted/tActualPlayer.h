@@ -9,6 +9,15 @@
 #include "unsorted/tValueBase.h"
 #include "unsorted/tShadowValues.h"
 
+// RTTI and vtable 0x007a0ec0; the constructor at 0x004a0355 initializes m18.
+class tTransporterStat : public tValue<tTransData>
+{
+public:
+	virtual void vfunction2( tTransData param_1 );
+};
+
+typedef char tTransporterStat_size_is_0x28[ sizeof( tTransporterStat ) == 0x28 ? 1 : -1 ];
+
 // The object is 0x201c bytes: 0x0049f480 pushes it to operator new before the constructor
 // (0x0049f4b2) and stores the result in the global at 0x00917cdc, which the destructor
 // (0x004a04a9) resets. The constructor builds every member in place, in offset order, so the
@@ -50,86 +59,88 @@ public:
 	virtual void vfunction26();
 	virtual void vfunction27();
 
+	void fn_004a282c();
+
 	char field_0x2c[0x8];  // after tConnector (0x2c bytes); the first member starts at 0x34
-	char field_0x34[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x40[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
+	tShadowFloat field_0x34;
+	tShadowFloat field_0x40;
 	tShadowDragBar field_0x4c;
-	char field_0x58[0x54];  // tShadowGaugeStr (RTTI, vtable 0x007a0e20; a tShadowFloat)
+	tShadowGaugeStr field_0x58;
 	char field_0xac[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
 	tShadowFloat field_0xb8;
-	char field_0xc4[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0xd0[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
+	tShadowFloat field_0xc4;
+	tShadowFloat field_0xd0;
 	tShadowFloat field_0xdc;
 	tShadowFloat field_0xe8;
-	char field_0xf4[0x54];  // tShadowGaugeStr (RTTI, vtable 0x007a0e20; a tShadowFloat)
-	char field_0x148[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x154[0x54];  // tShadowGaugeStr (RTTI, vtable 0x007a0e20; a tShadowFloat)
-	char field_0x1a8[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
+	tShadowGaugeStr field_0xf4;
+	tShadowFloat field_0x148;
+	tShadowGaugeStr field_0x154;
+	tShadowFloat field_0x1a8;
 	tShadowFloat field_0x1b4;
-	char field_0x1c0[0x54];  // tShadowGaugeStr (RTTI, vtable 0x007a0e20; a tShadowFloat)
-	char field_0x214[0x54];  // tShadowGaugeStr (RTTI, vtable 0x007a0e20; a tShadowFloat)
-	char field_0x268[0x54];  // tShadowGaugeStr (RTTI, vtable 0x007a0e20; a tShadowFloat)
-	char field_0x2bc[0x54];  // tShadowGaugeStr (RTTI, vtable 0x007a0e20; a tShadowFloat)
-	char field_0x310[0x54];  // tShadowGaugeStr (RTTI, vtable 0x007a0e20; a tShadowFloat)
-	char field_0x364[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x370[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x37c[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x388[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x394[0x54];  // tShadowGaugeStr (RTTI, vtable 0x007a0e20; a tShadowFloat)
-	char field_0x3e8[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
+	tShadowGaugeStr field_0x1c0;
+	tShadowGaugeStr field_0x214;
+	tShadowGaugeStr field_0x268;
+	tShadowGaugeStr field_0x2bc;
+	tShadowGaugeStr field_0x310;
+	tShadowFloat field_0x364;
+	tShadowFloat field_0x370;
+	tShadowFloat field_0x37c;
+	tShadowFloat field_0x388;
+	tShadowGaugeStr field_0x394;
+	tShadowFloat field_0x3e8;
 	tShadowFloat field_0x3f4;
-	char field_0x400[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
+	tShadowFloat field_0x400;
 	tShadowFloat field_0x40c;
-	char field_0x418[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x424[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x430[0x54];  // tShadowGaugeStr (RTTI, vtable 0x007a0e20; a tShadowFloat)
-	char field_0x484[0xc];  // tShadowFloatV (RTTI, vtable 0x007a0e10)
-	char field_0x490[0x50];  // tShadowTStr (RTTI, vtable 0x007a0dbc, constructor 0x004a03cd)
-	char field_0x4e0[0x14];
-	char field_0x4f4[0x14];
-	char field_0x508[0x8];
+	tShadowFloat field_0x418;
+	tShadowFloat field_0x424;
+	tShadowGaugeStr field_0x430;
+	tShadowFloatV field_0x484;
+	tShadowFloatStr field_0x490;
+	tShadowInt field_0x4e0;
+	tShadowInt field_0x4ec;
+	tShadowInt field_0x4f8;
+	tShadowInt field_0x504;
 	// HYPOTHESIS: an int; vfunction13 stores the result of the object's slot 138 here.
 	int field_0x510;
-	char field_0x514[0x8];
-	char field_0x51c[0x10];
+	tShadowInt field_0x514;
+	tShadowInt field_0x520;
 	char field_0x52c[0x1c];  // a value object, constructed by tValueBase (0x00436633) and given its own vtable
-	char field_0x548[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x554[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x560[0xa0];  // tRadioShadow (RTTI, vtable 0x007a0ed8, constructor 0x004a041e)
-	int field_0x600;
-	char field_0x604[0xa0];  // tRadioShadow (RTTI, vtable 0x007a0ed8, constructor 0x004a041e)
-	int field_0x6a4;
-	char field_0x6a8[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x6b4[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x6c0[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
+	tShadowFloat field_0x548;
+	tShadowFloat field_0x554;
+	tShadowMinMaxRadio field_0x560;
+	tShadowMinMaxRadio field_0x604;
+	tShadowFloat field_0x6a8;
+	tShadowFloat field_0x6b4;
+	tShadowFloat field_0x6c0;
 	tMinMaxFloat field_0x6cc;
 	tMinMaxFloat field_0x6f0;
 	char field_0x714[0x1c];  // a value object, constructed by tValueBase (0x00436633) and given its own vtable
-	char field_0x730[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
+	tShadowFloat field_0x730;
 	// HYPOTHESIS: the object vfunction9 is given; it reads ints at +0x47c and +0x480 through it.
 	void *field_0x73c;
 	// HYPOTHESIS: the object vfunction15 is given; it reads ints at +0x490 and +0x47c through it.
 	void *field_0x740;
 	// HYPOTHESIS: the object vfunction16 is given; it reads ints at +0x494 and +0x47c through it.
 	void *field_0x744;
-	char field_0x748[0x50];  // tShadowTStr (RTTI, vtable 0x007a0dbc, constructor 0x004a03cd)
-	char field_0x798[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x7a4[0xc];  // tShadowInt (RTTI, vtable 0x007a0df0)
-	char field_0x7b0[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
+	tShadowIntStr field_0x748;
+	tShadowFloat field_0x798;
+	tShadowInt field_0x7a4;
+	tShadowFloat field_0x7b0;
 	tMinMaxFloat field_0x7bc;
-	char field_0x7e0[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x7ec[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x7f8[0xb4];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	char field_0x8ac[0x50];
-	char field_0x8fc[0x50];
-	char field_0x94c[0x50];
-	char field_0x99c[0x50];  // tShadowTStr (RTTI, vtable 0x007a0dbc, constructor 0x004a03cd)
-	char field_0x9ec[0x50];  // tShadowTStr (RTTI, vtable 0x007a0dbc, constructor 0x004a03cd)
-	char field_0xa3c[0x50];  // tShadowTStr (RTTI, vtable 0x007a0dbc, constructor 0x004a03cd)
-	char field_0xa8c[0x50];  // tShadowTStr (RTTI, vtable 0x007a0dbc, constructor 0x004a03cd)
-	char field_0xadc[0x50];  // tShadowTStr (RTTI, vtable 0x007a0dbc, constructor 0x004a03cd)
-	char field_0xb2c[0x50];  // tShadowTStr (RTTI, vtable 0x007a0dbc, constructor 0x004a03cd)
-	char field_0xb7c[0x50];  // tShadowTStr (RTTI, vtable 0x007a0dbc, constructor 0x004a03cd)
+	tShadowFloat field_0x7e0;
+	tShadowFloat field_0x7ec;
+	tShadowFloat field_0x7f8;
+	tShadowTrans field_0x804[6];
+	tShadowTStr field_0x8ac;
+	tShadowTStr field_0x8fc;
+	tShadowTStr field_0x94c;
+	tShadowIntStr field_0x99c;
+	tShadowIntStr field_0x9ec;
+	tShadowIntStr field_0xa3c;
+	tShadowIntStr field_0xa8c;
+	tShadowIntStr field_0xadc;
+	tShadowIntStr field_0xb2c;
+	tShadowIntStr field_0xb7c;
 	char field_0xbcc[0x1c];  // a value object, constructed by tValueBase (0x00436633) and given its own vtable
 	// HYPOTHESIS: the object the vfunction5 to vfunction9 family is given; the next four are set
 	// to the addresses of tMinMaxFloat members by vfunction5.
@@ -188,8 +199,8 @@ public:
 	// HYPOTHESIS: tValue<long>: vfunction17 stores at +0x18 and then notifies with (3, 0).
 	tValue<long> field_0x1220;
 	tValue<long> field_0x123c;
-	char field_0x1258[0x50];  // tShadowTStr (RTTI, vtable 0x007a0dbc, constructor 0x004a03cd)
-	char field_0x12a8[0x50];  // tShadowTStr (RTTI, vtable 0x007a0dbc, constructor 0x004a03cd)
+	tShadowIntStr field_0x1258;
+	tShadowIntStr field_0x12a8;
 	tMinMaxFloat field_0x12f8;
 	tMinMaxFloat field_0x131c;
 	tMinMaxFloat field_0x1340;
@@ -223,12 +234,12 @@ public:
 	tMinMaxFloat field_0x1730;
 	tMinMaxFloat field_0x1754;
 	char field_0x1778[0x4];
-	char field_0x177c[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
+	tShadowFloat field_0x177c;
 	// HYPOTHESIS: tValue<long>, the next three: vfunction9 stores at +0x18 and notifies with (3, 0).
 	tValue<long> field_0x1788;
 	tValue<long> field_0x17a4;
 	tValue<long> field_0x17c0;
-	char field_0x17dc[0x1c];  // a value object, constructed by tValueBase (0x00436633) and given its own vtable
+	tValue<long> field_0x17dc;
 	// HYPOTHESIS: tValue<long>, the next two: vfunction15 stores at +0x18 and notifies with (3, 0).
 	tValue<long> field_0x17f8;
 	tValue<long> field_0x1814;
@@ -280,7 +291,8 @@ public:
 	tValue<long> field_0x1e1c;
 	tMinMaxFloat field_0x1e38;
 	tValue<long> field_0x1e5c;
-	char field_0x1e78[0x114];
+	tMinMaxFloat field_0x1e78;
+	tTransporterStat field_0x1e9c[6];
 	tMinMaxFloat field_0x1f8c;
 	tMinMaxFloat field_0x1fb0;
 	tMinMaxFloat field_0x1fd4;

@@ -14,6 +14,7 @@ void tActualPlayer::vfunction27()
 	field_0x3f4.vfunction3(0);
 }
 
+
 // HYPOTHESIS: the object the vfunction5 family is given (the header calls it a ship); its class
 // is not known. Only its no-argument slot 128 (+0x200), which returns an int, is used here.
 class fn_004a2e75_Object
@@ -232,6 +233,7 @@ void tActualPlayer::vfunction9(void *aObject)
 	field_0x17a4 = *(long *)((char *)field_0x73c + 0x480) - gValue_0083bb28;
 }
 
+
 // FUNCTION: STARFLEETOP 0x004a368d
 void tActualPlayer::vfunction11(void *aObject)
 {
@@ -259,14 +261,6 @@ void tActualPlayer::vfunction12(void *aObject)
 	field_0xbfc = ((fn_004a2e75_Object *)aObject)->vfunction129();
 }
 
-// HYPOTHESIS: the member at +0x7f8 has no known class; only the non-virtual 0x004a68e2 is called
-// on it, with an address inside the vfunction5 family's object.
-class fn_004a68e2_Object
-{
-public:
-	void fn_004a68e2(void *aArg);
-};
-
 // FUNCTION: STARFLEETOP 0x004a3777
 void tActualPlayer::vfunction13(void *aObject)
 {
@@ -278,7 +272,7 @@ void tActualPlayer::vfunction13(void *aObject)
 	field_0xc18 = fn_004a6f3d(aObject);
 	field_0xbfc = ((fn_004a2e75_Object *)aObject)->vfunction129();
 	field_0x510 = ((fn_004a2e75_Object *)aObject)->vfunction139();
-	((fn_004a68e2_Object *)field_0x7f8)->fn_004a68e2((char *)aObject + 0x9c);
+	field_0x7f8.fn_004a68e2((tNotifier *)((char *)aObject + 0x9c));
 }
 
 // FUNCTION: STARFLEETOP 0x004a3817
