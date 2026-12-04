@@ -9,6 +9,8 @@ class tDistanceToEmpireBase : public nDataStore::tStreamable
 {
 public:
 	tDistanceToEmpireBase();
+	// HYPOTHESIS: the two arguments initialise m0c and m10; their types are those of the members.
+	tDistanceToEmpireBase( long first, long second );
 	virtual ~tDistanceToEmpireBase();
 	long fn_005b649e();
 	void fn_005b64bb( float value );
@@ -32,6 +34,15 @@ tDistanceToEmpireBase::tDistanceToEmpireBase() :
 	m10( -1 ),
 	m14( 1.0f ),
 	m18( fn_005d4c97()->DefaultThreadObjectUse() )
+{
+	m18.Enter();
+	m18.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005b630e
+tDistanceToEmpireBase::tDistanceToEmpireBase( long first, long second ) :
+	m0c( first ),
+	m10( second )
 {
 	m18.Enter();
 	m18.Leave();
