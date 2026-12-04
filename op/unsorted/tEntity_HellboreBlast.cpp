@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tEntity_HellboreBlast.cpp
-// Functions: 0x0042135f to 0x004215ad, 7 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tEntity_Seeker.h"
+
+void fn_0040ed22(tSFCStream &s, unsigned char mode);
+void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
+void fn_0040e689(tSFCStream &s);
+void fn_0040ec85(int aSize, void *aValue, tSFCStream &s, unsigned char mode, char *aText);
+void fn_0040eb35(float *aValue, tSFCStream &s, unsigned char mode, char *aText);
+void fn_0040e691(tSFCStream &s);
+
+// FUNCTION: STARFLEETOP 0x004214be
+int tEntity_HellboreBlast::vfunction18()
+{
+	return 8;
+}
