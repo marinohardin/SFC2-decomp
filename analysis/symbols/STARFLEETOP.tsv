@@ -12860,7 +12860,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b644e	function	tDistanceToEmpireBase::~tDistanceToEmpireBase	tDistanceToEmpireBase	??1tDistanceToEmpireBase@@UAE@XZ	claim		rtti
 0x005b649e	function	fn_005b649e		?fn_005b649e@tDistanceToEmpireBase@@QAEJXZ	claim		none
 0x005b64bb	function	fn_005b64bb		?fn_005b64bb@tDistanceToEmpireBase@@QAEXJ@Z	claim		none
-0x005b64dc	function	fn_005b64dc					none
+0x005b64dc	function	fn_005b64dc		?fn_005b64dc@tDistanceToEmpireBase@@QAEJXZ	claim		none
 0x005b64f9	function	fn_005b64f9					none
 0x005b651a	function	fn_005b651a	tDistanceToEmpireBase				vtable
 0x005b6579	function	fn_005b6579	tDistanceToEmpireBase				vtable
