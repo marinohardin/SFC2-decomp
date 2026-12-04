@@ -78,3 +78,12 @@ long ParseSFCSoundTable::vfunction14( long param_1 )
 		return *(long *)( node + 0x14 );
 	return -1;
 }
+
+// FUNCTION: STARFLEETOP 0x0050e8ee
+long ParseSFCSoundTable::vfunction15( long param_1 )
+{
+	char *node = fn_0050e84e( param_1, 16 );
+	if ( node )
+		return *(long *)( node + 0x14 );
+	return -1;
+}
