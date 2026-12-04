@@ -25,3 +25,9 @@ const char* tPreparedMissions::SQLTableName() const
 {
 	return "PreparedMissions";
 }
+
+// FUNCTION: STARFLEETOP 0x0053f229
+const char* tPreparedMissions::SQLFieldNames() const
+{
+	return " ( ID, Locked, LockID, CharacterID, MissionProfilesSize, MissionProfiles, HaveTriggeredMission, NearbyCharactersSize, NearbyCharacters, NearbyHumanIDsSize, NearbyHumanIDs, NumHumanPlayers, X, Y ) ";
+}

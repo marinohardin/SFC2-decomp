@@ -9243,7 +9243,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053efc7	function	fn_0053efc7					none
 0x0053efd6	function	fn_0053efd6	tPreparedMissions				vtable
 0x0053f223	function	fn_0053f223	tPreparedMissions	?SQLTableName@tPreparedMissions@@UBEPBDXZ	claim		vtable
-0x0053f229	function	fn_0053f229	tPreparedMissions				vtable
+0x0053f229	function	fn_0053f229	tPreparedMissions	?SQLFieldNames@tPreparedMissions@@UBEPBDXZ	claim		vtable
 0x0053f22f	function	tPreparedMissions::GetCharacterID	tPreparedMissions	?GetCharacterID@tPreparedMissions@@QBE?AVtID@nDatabase@@XZ	claim		claim
 0x0053f25c	function	fn_0053f25c		?fn_0053f25c@fn_0053f25c_owner@@QAEPAV?$vector@Vfn_0053f491_elem@@V?$allocator@Vfn_0053f491_elem@@@std@@@std@@XZ	claim		none
 0x0053f260	function	fn_0053f260		?fn_0053f260@fn_0053f25c_owner@@QAEDXZ	claim		none

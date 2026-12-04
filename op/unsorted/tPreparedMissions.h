@@ -18,6 +18,7 @@ public:
 	// 0x00567270 calls the destructor out of line (0x0053ebd1).
 	virtual ~tPreparedMissions();
 	virtual const char* SQLTableName() const;
+	virtual const char* SQLFieldNames() const;
 	// The name is 0x00567270's assertion text; 0x0056d9d3 queries on it.
 	nDatabase::tID GetCharacterID() const;
 	// HYPOTHESIS: a non-virtual accessor that returns a tID; 0x0056d9d3 queries on it. The exe
