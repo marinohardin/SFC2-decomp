@@ -44,3 +44,17 @@ int __stdcall fn_004886b0(const tString &name)
 	}
 	return 0;
 }
+
+// HYPOTHESIS: __stdcall free function, as fn_004886b0; copies out the string for the lowest
+// set bit among the first 21.
+// FUNCTION: STARFLEETOP 0x004886e0
+void __stdcall fn_004886e0(unsigned long flags, tString &name)
+{
+	int i;
+	for (i = 0; i < 21; i++)
+	{
+		if (flags & (1 << i))
+			break;
+	}
+	name = g_00915908[i];
+}

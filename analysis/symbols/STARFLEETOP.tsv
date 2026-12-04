@@ -4217,7 +4217,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004884b0	function	fn_004884b0	tState_Namespace_TutorialSelector::tState_TutorialSelector				vtable
 0x00488653	function	fn_00488653					none
 0x004886b0	function	fn_004886b0		?fn_004886b0@@YGHABVtString@@@Z	claim		none
-0x004886e0	function	fn_004886e0					none
+0x004886e0	function	fn_004886e0		?fn_004886e0@@YGXKAAVtString@@@Z	claim		none
 0x0048870a	function	fn_0048870a					none
 0x00488934	function	fn_00488934	tState_Namespace_TutorialSelector::tState_TutorialSelector				vtable
 0x00488959	function	fn_00488959	tState_Namespace_TutorialSelector::tState_TutorialSelector				vtable
