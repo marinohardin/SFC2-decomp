@@ -12,6 +12,9 @@ bool fn_004d37c1( long arg1 );
 // HYPOTHESIS: a table of control names (every other word) and a table of five names.
 extern const char *g_00844664[];
 extern const char *g_00844688[];
+// HYPOTHESIS: a control name, and a table of five control names.
+extern const char *g_00844650[];
+extern const char *g_00844700[];
 
 class fn_0045df74_Object;
 
@@ -125,12 +128,14 @@ public:
 	virtual void vfunction6( int param_1 );
 	virtual char *vfunction13();
 	virtual void vfunction15( c_0046aa10_message *msg );
+	void fn_004620cf( int param_1 );
 	void fn_004625f8( int param_1 );
 	void fn_00462da4( int param_1 );
 
 	// HYPOTHESIS: members not named here are not recovered; the object at 0x11c is of the class
 	// whose method 0x0046b995 tState_Skirmish also calls from this slot.
-	char				fUnknown_000c[0x104];
+	char				fUnknown_000c[0x100];
+	int					field_0x10c;
 	int					field_0x110;
 	fn_00462da4_Object *field_0x114;
 	const char *		field_0x118;
@@ -191,6 +196,20 @@ void tState_CustomizeMultiplayer::vfunction15( c_0046aa10_message *msg )
 		msg->id = 0x10005;
 		break;
 	}
+}
+
+// HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).
+// FUNCTION: STARFLEETOP 0x004620cf
+void tState_CustomizeMultiplayer::fn_004620cf( int param_1 )
+{
+	field_0x10c = param_1;
+	int i;
+	for (i = 0; i < 5; i++)
+		fn_004d34e8( (long)g_00844700[i], (long)field_0x118, 0 );
+	fn_004d3564( field_0x118, g_00844650[0], field_0x10c - 1 );
+	for (i = 0; i < 5; i++)
+		if (i + 2 > field_0x10c)
+			fn_004d34e8( (long)g_00844700[i], (long)field_0x118, 1 );
 }
 
 // HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).
