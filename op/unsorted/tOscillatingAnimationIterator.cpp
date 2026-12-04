@@ -17,6 +17,7 @@ class tOscillatingAnimationIterator : public tAnimationIterator
 public:
 	tOscillatingAnimationIterator();
 	virtual ~tOscillatingAnimationIterator();
+	void fn_005e1e97(long a, long b, long c);
 
 	long m_04;
 	long m_08;
@@ -37,4 +38,14 @@ tOscillatingAnimationIterator::tOscillatingAnimationIterator()
 // FUNCTION: STARFLEETOP 0x005e1e8c
 tOscillatingAnimationIterator::~tOscillatingAnimationIterator()
 {
+}
+
+// HYPOTHESIS: a member of this class (it lies in the class's unit range and writes its four dwords); parameter types.
+// FUNCTION: STARFLEETOP 0x005e1e97
+void tOscillatingAnimationIterator::fn_005e1e97(long a, long b, long c)
+{
+	m_10 = 1;
+	m_04 = b;
+	m_08 = a;
+	m_0c = c;
 }
