@@ -3331,14 +3331,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00462072	function	fn_00462072	tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer				vtable
 0x004620cf	function	fn_004620cf					none
 0x00462150	function	fn_00462150					none
-0x004625f8	function	fn_004625f8					none
+0x004625f8	function	fn_004625f8		?fn_004625f8@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@QAEXH@Z	add		none
 0x004626c8	function	fn_004626c8					none
 0x00462854	function	fn_00462854					none
 0x004628c9	function	fn_004628c9					none
 0x004629b7	function	fn_004629b7					none
 0x00462b0d	function	fn_00462b0d					none
 0x00462c0f	function	fn_00462c0f					none
-0x00462da4	function	fn_00462da4					none
+0x00462da4	function	fn_00462da4		?fn_00462da4@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@QAEXH@Z	claim		none
 0x00462ddb	function	fn_00462ddb					none
 0x00462de5	function	fn_00462de5					none
 0x00462dfb	function	tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer::~tState_CustomizeMultiplayer	tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer				rtti
