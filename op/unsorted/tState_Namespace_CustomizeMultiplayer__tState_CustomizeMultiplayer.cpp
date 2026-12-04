@@ -3,6 +3,37 @@
 
 #include "unsorted/tGameState.h"
 #include "unsorted/tState_Skirmish.h"
+#include "unsorted/fn_004D3143.h"
+
+void fn_004d3306( long arg1 );
+// HYPOTHESIS: a table of control names (every other word) and a table of five names.
+extern const char *g_00844664[];
+extern const char *g_00844688[];
+
+class fn_0045df74_Object;
+
+// HYPOTHESIS: a position and its container; 0x0045df74 takes two and returns one.
+class fn_0045df74_Iterator
+{
+public:
+	fn_0045df74_Iterator( int pos, fn_0045df74_Object *owner ) : m_00( pos ), m_04( owner ) {}
+	int					m_00;
+	fn_0045df74_Object *m_04;
+};
+
+// HYPOTHESIS: the container at 0x18c, the class of 0x0045df74 (the original name is not known):
+// the word at 0xc is the first position and the word at 0x10 the count. The two inline members
+// stand for its begin and end.
+class fn_0045df74_Object
+{
+public:
+	fn_0045df74_Iterator mBegin() { return fn_0045df74_Iterator( m_0c, this ); }
+	fn_0045df74_Iterator mEnd() { return fn_0045df74_Iterator( m_10 + m_0c, this ); }
+	fn_0045df74_Iterator fn_0045df74( fn_0045df74_Iterator first, fn_0045df74_Iterator last );
+	char	fUnknown_00[0xc];
+	int		m_0c;
+	int		m_10;
+};
 
 namespace tState_Namespace_CustomizeMultiplayer
 {
@@ -87,6 +118,7 @@ public:
 class tState_CustomizeMultiplayer : public tGameState
 {
 public:
+	virtual bool vfunction4();
 	virtual void vfunction6( int param_1 );
 	virtual char *vfunction13();
 	void fn_004625f8( int param_1 );
@@ -94,18 +126,39 @@ public:
 
 	// HYPOTHESIS: members not named here are not recovered; the object at 0x11c is of the class
 	// whose method 0x0046b995 tState_Skirmish also calls from this slot.
-	char				fUnknown_000c[0x108];
+	char				fUnknown_000c[0x104];
+	int					field_0x110;
 	fn_00462da4_Object *field_0x114;
-	char				fUnknown_0118[0x4];
+	const char *		field_0x118;
 	fn_0046b650_Object	field_0x11c;
 	char				fUnknown_0168[0x1c];
 	int					field_0x184;
+	char				fUnknown_0188[0x4];
+	fn_0045df74_Object	field_0x18c;
 };
 
 // FUNCTION: STARFLEETOP 0x00461c61
 char *tState_CustomizeMultiplayer::vfunction13()
 {
 	return "CustomizeMultiplayer";
+}
+
+// FUNCTION: STARFLEETOP 0x00461e57
+bool tState_CustomizeMultiplayer::vfunction4()
+{
+	const char **p;
+	for (p = g_00844664; (int)p < (int)&g_00844664[10]; p += 2)
+		fn_004d35fa( *p );
+	for (p = g_00844688; (int)p < (int)&g_00844688[5]; p++)
+		fn_004d35bf( *p, 0 );
+	fn_004d32c4( field_0x118 );
+	field_0x11c.fn_0046b731();
+	fn_004d3306( (long)"MapIcons" );
+	// HYPOTHESIS: erases the whole container.
+	field_0x18c.fn_0045df74( field_0x18c.mBegin(), field_0x18c.mEnd() );
+	field_0x110 = 0;
+	field_0x114 = 0;
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x00462064
