@@ -50,4 +50,9 @@ void tState_Medals::fn_0046ca2f(long param_1, long param_2)
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0046d036
+tState_Medals::tState_Medals() : tGameState()
+{
+}
+
 }

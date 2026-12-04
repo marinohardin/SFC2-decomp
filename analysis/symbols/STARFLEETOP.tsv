@@ -3602,7 +3602,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046d011	function	fn_0046d011					none
 0x0046d01b	function	fn_0046d01b					none
 0x0046d031	thunk	fn_0046d031					none
-0x0046d036	function	tState_Namespace_Medals::tState_Medals::tState_Medals	tState_Namespace_Medals::tState_Medals				rtti
+0x0046d036	function	tState_Namespace_Medals::tState_Medals::tState_Medals	tState_Namespace_Medals::tState_Medals	??0tState_Medals@tState_Namespace_Medals@@QAE@XZ	claim		rtti
 0x0046d048	function	fn_0046d048					none
 0x0046d090	function	fn_0046d090					none
 0x0046d09a	function	fn_0046d09a					none
