@@ -46,7 +46,8 @@ public:
 	virtual char vfunction17( long param_1, unsigned long *param_2, unsigned long *param_3 );
 	virtual long vfunction18( long param_1 );
 	virtual unsigned long vfunction19( long param_1, char *param_2 );
-	virtual void vfunction20();
+	// HYPOTHESIS: takes a 1-based chain number of field_0024; answers the value under key 5
+	virtual long vfunction20( unsigned long param_1 );
 	// HYPOTHESIS: takes the two zip directories of tSndMgr_Miles (sounds, voice)
 	virtual void vfunction21( void *param_1, void *param_2 );
 
@@ -59,7 +60,10 @@ public:
 	char *field_001c;
 	unsigned long field_0020;
 	char *field_0024;
-	char pad_0028[0x14];
+	char pad_0028[0x4];
+	// HYPOTHESIS: the number of chain heads in field_0024 (0x0050ea3b); nodes as in field_001c.
+	unsigned long field_002c;
+	char pad_0030[0xc];
 };
 
 #endif
