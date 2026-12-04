@@ -33,6 +33,8 @@ class ParseSFCSoundTable : public ParseTabData
 public:
 	~ParseSFCSoundTable();
 
+	virtual void vfunction1( const char *param_1 );
+
 	// HYPOTHESIS: slots 11 to 19 take a sound id; tSndMgr_Miles::vfunction29 (0x0050f2fc) reads
 	// from them the file name, a looping flag, a priority, two ranges and a group with its limit.
 	virtual const char *vfunction11( long param_1 );

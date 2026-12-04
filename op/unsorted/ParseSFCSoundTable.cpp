@@ -12,3 +12,9 @@ ParseSFCSoundTable::~ParseSFCSoundTable()
 		delete field_0024;
 	field_0024 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0050e6a6
+void ParseSFCSoundTable::vfunction1( const char *param_1 )
+{
+	ParseTabData::vfunction1( param_1 );
+}
