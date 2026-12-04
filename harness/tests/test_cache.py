@@ -234,6 +234,18 @@ def test_a_score_is_keyed_to_the_exe_it_was_scored_against(cached, tmp_path):
     assert cache.score_key(str(obj), '_f', 0x401000, 1, object()) is None
 
 
+def test_a_score_is_keyed_to_the_claims_credited_to_its_symbols(cached, tmp_path):
+    obj = tmp_path / 'u.obj'
+    obj.write_bytes(bytes(coff.write_object(b'\xc3', '_f', [])))
+    exe = type('Exe', (), {'sha256': 'a' * 64})()
+    plain = cache.score_key(str(obj), '_f', 0x401000, 1, exe)
+    assert cache.score_key(str(obj), '_f', 0x401000, 1, exe, extra='') == plain
+    credited = cache.score_key(str(obj), '_f', 0x401000, 1, exe, extra='[["?g@@YAXXZ", [16]]]')
+    assert credited not in (None, plain)
+    assert credited != cache.score_key(str(obj), '_f', 0x401000, 1, exe,
+                                       extra='[["?g@@YAXXZ", [32]]]')
+
+
 @pytest.mark.parametrize('text', ['{"result": {}}', '[]', '{"result": 1, "side_by_side": ""}',
                                   'not json'])
 def test_a_malformed_entry_is_a_miss(cached, text):

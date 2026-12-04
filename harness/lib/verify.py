@@ -305,6 +305,19 @@ def function_secrel(obj, symbol):
                if typ == coff.REL_SECREL and off <= r_off < off + size)
 
 
+def claim_credits(index, names=None):
+    """Text of the source claims that count as a symbol's address (funcs.add_claims,
+    `index.claimed`), for the symbols in `names` (all when None): '' when there are none. The
+    only thing score_function reads that other units decide: target._check accepts a
+    relocation to a claimed address ('claimed address') and refuses it otherwise ('known at'),
+    and a claim is credited from another unit's annotation and its symbol-table row. So it is
+    part of the score key and of the unit-results key."""
+    claimed = getattr(index, 'claimed', None) or {}
+    picked = sorted((n, sorted(a)) for n, a in claimed.items()
+                    if a and (names is None or n in names))
+    return json.dumps(picked) if picked else ''
+
+
 def score_function(fn, unit, build, exe, index, symbol_hint=None, recorded=None,
                    table_symbol=None):
     """Score one annotated function against an already compiled unit; `recorded` is its
@@ -339,7 +352,10 @@ def score_function(fn, unit, build, exe, index, symbol_hint=None, recorded=None,
     fdir = os.path.join(build['out_dir'], res['address'])
     os.makedirs(fdir, exist_ok=True)
     # The score cache (harness/lib/cache.py): an unchanged object is not compared again.
-    skey = cache.score_key(build['obj'], sym, fn.address, fn.size, exe)
+    # The claims credited to the symbols this object names are part of the key: they decide
+    # its relocations' statuses, and they change when another unit's claim or row does.
+    skey = cache.score_key(build['obj'], sym, fn.address, fn.size, exe,
+                           extra=claim_credits(index, obj.by_name))
     hit = cache.load_score(skey)
     if hit is not None:
         res.update({k: v for k, v in hit['result'].items() if k not in CACHE_OWN_FIELDS})
@@ -475,17 +491,18 @@ def _in_threads(fn, items, jobs):
     return results
 
 
-def unit_signature(items, table, data):
+def unit_signature(items, table, data, index=None):
     """What scoring a unit's functions reads besides its object and the inputs cache.unit_key
     names: each function's address, annotation (file, line, named symbol), claim row in the
-    symbol table and matched-set entry. Text, for the unit-results key."""
+    symbol table and matched-set entry, and every claim credited to a symbol (claim_credits),
+    the one input other units decide. Text, for the unit-results key."""
     rows = []
     for a, ann in sorted(items, key=lambda x: x[0]):
         row = table.get(f'0x{a:08x}')
         rows.append([f'0x{a:08x}', ann.path, ann.line, getattr(ann, 'symbol', None),
                      row[0] if row and row[1] == 'claim' else None,
                      data['functions'].get(matched.key(a))])
-    return json.dumps(rows, sort_keys=True)
+    return json.dumps({'functions': rows, 'credits': claim_credits(index)}, sort_keys=True)
 
 
 def keepable(results, released=None):
@@ -665,7 +682,7 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
         # The unit-results cache (cache.unit_key): every --all keeps what it scored for the unit;
         # only a --reuse run takes it back, in place of scoring the unit's functions again.
         ukey = (cache.unit_key(build.get('out_dir'), getattr(exe, 'sha256', None),
-                               unit_signature(items, table, data)) if check_all else None)
+                               unit_signature(items, table, data, index)) if check_all else None)
         kept = cache.load_unit(ukey) if reuse else None
         if kept is not None and (sorted(r.get('address') for r in kept) != sorted(
                 f'0x{a:08x}' for a, _ in items) or any(

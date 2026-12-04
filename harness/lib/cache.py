@@ -247,9 +247,12 @@ def object_hash(obj_path):
     return hashlib.sha256(raw).hexdigest()
 
 
-def score_key(obj_path, symbol, address, size, exe=None):
+def score_key(obj_path, symbol, address, size, exe=None, extra=''):
     """The key of one function's score, or None (nothing reused). `exe` is the image scored
-    against: verify's check_exe gives it the sha256 of its bytes; None stands for paths.EXE."""
+    against: verify's check_exe gives it the sha256 of its bytes; None stands for paths.EXE.
+    `extra` is the rest of what the comparison read (verify.claim_credits: the source claims
+    credited to the symbols the object names); when it is empty the key is the one it was before
+    `extra` existed, so the stored scores of every other object stay valid."""
     if not enabled():
         return None
     exe_sha = _file_sha(paths.EXE) if exe is None else getattr(exe, 'sha256', None)
@@ -257,7 +260,7 @@ def score_key(obj_path, symbol, address, size, exe=None):
         return None
     h = hashlib.sha256(b'score 1\0')
     for part in (object_hash(obj_path), symbol, f'{address:08x}', str(size), _judge_id(),
-                 _inputs_id(exe_sha)):
+                 _inputs_id(exe_sha)) + ((extra,) if extra else ()):
         h.update(part.encode() + b'\0')
     return h.hexdigest()
 

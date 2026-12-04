@@ -12,6 +12,7 @@ from conftest import FakeIndex
 from test_objclash import CODE, make_obj
 from harness.lib import cache, funcs, matched, paths, source, symtab, twoclasses, verify
 
+ADD_CLAIMS = funcs.FunctionIndex.add_claims     # the real rule, before a fixture replaces the class
 TABLE_HEAD = 'address\tkind\tname\tclass\tsymbol\tsymbol_evidence\tdeclaration\tevidence\n'
 
 # The first poisoning: an exact caller in a unit the round does not touch names the callee
@@ -211,6 +212,72 @@ def test_the_unclaimed_destructor_poisoning_is_caught_in_the_round_that_adds_the
         "not held to the original's bytes while it carries the original's symbol: claim the "
         "function as a real attempt at the original's code, remove the body, or give it a "
         "placeholder name (not the original's symbol)"]
+
+
+def test_a_callee_row_changed_by_another_unit_rescores_a_reused_caller(tree, monkeypatch):
+    # The caller's relocation names KNOWN_AT's SDK symbol at NEWS: target._check accepts it only
+    # while news.cpp's claim of NEWS, with that symbol in its claim row, is credited
+    # (funcs.add_claims). The scorer stand-in decides the status the way target._check does.
+    known_sym, known_at = '?callee@tPanel@@QAEXXZ', 0x00401000
+
+    class Credited(Index):
+        def __init__(self, functions):
+            super().__init__(functions)
+            self.known = {known_sym: {known_at}}
+            self.names_at = {known_at: {known_sym}}
+        add_claims = ADD_CLAIMS
+
+    monkeypatch.setattr(funcs, 'FunctionIndex', lambda *a: Credited(
+        {CALLER: 'tVarButtonGroup::fn', NEWS: 'tListBox::vfunction66'}))
+
+    def score_function(fn, unit, build, exe, index, symbol_hint=None, recorded=None,
+                       table_symbol=None):
+        tree['calls'].append(unit['rel'])
+        res = json.loads(json.dumps([r for r in tree['results'][unit['rel']]
+                                     if r['address'] == f'0x{fn.address:08x}'][0]))
+        for r in res['relocs']:
+            if NEWS in index.claimed.get(r['symbol'], ()):
+                r.update(status='ok', detail='claimed address')
+            else:
+                r.update(status='mismatch', detail=f'known at 0x{known_at:08x}')
+                res.update(exact=False, strict=False)
+        return res
+
+    monkeypatch.setattr(verify, 'score_function', score_function)
+    tree['results']['caller.cpp'] = [result(CALLER, 'caller.cpp', '?fn_004d375b@@YAXXZ',
+                                            [reloc(known_sym, NEWS)])]
+    tree['results']['news.cpp'] = [result(NEWS, 'news.cpp', known_sym)]
+    entries = matched.load(paths.MATCHED_SET)
+    entries['functions']['0x004bd2f0']['symbol'] = known_sym
+    matched.save(paths.MATCHED_SET, entries)
+    add_row(NEWS, known_sym, 'claim')
+    first = verify.run([], check_all=True, jobs=1)
+    assert [r['exact'] for r in first.results] == [True, True] and not first.failed, first.lines
+    del tree['calls'][:]
+    # The round edits news.cpp and its claim row names another symbol: the claim no longer
+    # credits NEWS to the caller's relocation. caller.cpp is not touched.
+    tree['keys']['news.cpp'] = 'k2'
+    tree['results']['news.cpp'] = [result(NEWS, 'news.cpp', '?fn_004bd2f0@@YAXXZ')]
+    with open(paths.SYMBOL_TABLE, 'w') as f:
+        f.write(TABLE_HEAD)
+    add_row(NEWS, '?fn_004bd2f0@@YAXXZ', 'claim')
+    scoped = verify.run([], check_all=True, jobs=1, reuse=True)
+    assert tree['calls'] == ['caller.cpp', 'news.cpp']   # the caller is scored, not reused
+    caller = [r for r in scoped.results if r['address'] == '0x004d375b'][0]
+    assert caller['relocs'][0]['status'] == 'mismatch' and not caller['exact']
+    assert scoped.regressions == [CALLER]
+    monkeypatch.setenv('HARNESS_NO_CACHE', '1')
+    full = verify.run([], check_all=True, jobs=1)
+    assert errors(full) == errors(scoped) and full.regressions == scoped.regressions
+
+
+def test_claim_credits_names_only_the_symbols_asked_for():
+    index = types.SimpleNamespace(claimed={'?b@@YAXXZ': {0x20, 0x10}, '?a@@YAXXZ': {0x30},
+                                           '?gone@@YAXXZ': set()})
+    assert verify.claim_credits(index) == '[["?a@@YAXXZ", [48]], ["?b@@YAXXZ", [16, 32]]]'
+    assert verify.claim_credits(index, {'?b@@YAXXZ': 1}) == '[["?b@@YAXXZ", [16, 32]]]'
+    assert verify.claim_credits(index, {'?c@@YAXXZ': 1}) == ''
+    assert verify.claim_credits(types.SimpleNamespace()) == ''
 
 
 def test_a_unit_with_an_error_is_not_kept_but_a_released_function_that_never_finishes_is(tree):
