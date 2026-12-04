@@ -260,7 +260,8 @@ public:
     // flag word; the flags select saving (0x08, or 0x80 without 0x20) or loading (0x40).
     virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);
     virtual unsigned int vfunction24(int param_1, unsigned int param_2, int param_3);
-    virtual void vfunction25();
+    // HYPOTHESIS: slot 24; says whether the type index at +0xc is in the range 0..0x1e.
+    virtual bool vfunction25();
     virtual void vfunction26();
     // HYPOTHESIS: slot 26 returns a flag; 0x0044cced compares it with 1.
     virtual bool vfunction27();

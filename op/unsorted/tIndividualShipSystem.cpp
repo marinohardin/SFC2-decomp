@@ -177,3 +177,13 @@ float tIndividualShipSystem::vfunction74(float param_1, float param_2)
     }
     return param_1;
 }
+
+// FUNCTION: STARFLEETOP 0x00453ab8
+bool tIndividualShipSystem::vfunction25()
+{
+    if (field_0c >= 0 && field_0c <= 0x1e)
+    {
+        return true;
+    }
+    return false;
+}
