@@ -3333,7 +3333,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00462150	function	fn_00462150					none
 0x004625f8	function	fn_004625f8		?fn_004625f8@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@QAEXH@Z	add		none
 0x004626c8	function	fn_004626c8					none
-0x00462854	function	fn_00462854					none
+0x00462854	function	fn_00462854		?fn_00462854@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@QAEXPADJ@Z	claim		none
 0x004628c9	function	fn_004628c9					none
 0x004629b7	function	fn_004629b7					none
 0x00462b0d	function	fn_00462b0d					none

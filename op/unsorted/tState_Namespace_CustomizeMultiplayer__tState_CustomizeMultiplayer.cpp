@@ -5,6 +5,9 @@
 #include "unsorted/tState_Skirmish.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/c_0046aa10_msg.h"
+#include "Tiger/tstring.h"
+#include "Tiger/tstringtag.h"
+#include "unsorted/tValueI.h"
 
 void fn_004d3306( long arg1 );
 // Defined in fn_004D3143.cpp; its header does not declare it yet.
@@ -130,11 +133,14 @@ public:
 	virtual void vfunction15( c_0046aa10_message *msg );
 	void fn_004620cf( int param_1 );
 	void fn_004625f8( int param_1 );
+	void fn_00462854( char *param_1, long param_2 );
 	void fn_00462da4( int param_1 );
 
 	// HYPOTHESIS: members not named here are not recovered; the object at 0x11c is of the class
 	// whose method 0x0046b995 tState_Skirmish also calls from this slot.
-	char				fUnknown_000c[0x100];
+	char				fUnknown_000c[0xc0];
+	// HYPOTHESIS: a tValueI<tString> (0x00462854 assigns its string and notifies it).
+	tValueI<tString>	field_0xcc;
 	int					field_0x10c;
 	int					field_0x110;
 	fn_00462da4_Object *field_0x114;
@@ -210,6 +216,16 @@ void tState_CustomizeMultiplayer::fn_004620cf( int param_1 )
 	for (i = 0; i < 5; i++)
 		if (i + 2 > field_0x10c)
 			fn_004d34e8( (long)g_00844700[i], (long)field_0x118, 1 );
+}
+
+// HYPOTHESIS: a non-virtual member of this class (it lies among its members).
+// FUNCTION: STARFLEETOP 0x00462854
+void tState_CustomizeMultiplayer::fn_00462854( char *param_1, long param_2 )
+{
+	tStringGroupTag *tag = new tStringGroupTag( param_1 );
+	field_0xcc = tag->mGetString( param_2 );
+	if ( tag )
+		delete tag;
 }
 
 // HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).
