@@ -189,6 +189,32 @@ long ParseSFCSoundTable::vfunction18( long param_1 )
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0050e9dc
+unsigned long ParseSFCSoundTable::vfunction19( long param_1, char *param_2 )
+{
+	if ( param_1 != 0 && (unsigned long)param_1 <= field_002c )
+	{
+		for ( char *node = ( (char **)field_0024 )[param_1 - 1]; node; node = *(char **)( node + 0x8 ) )
+		{
+			if ( *(long *)( node + 0x10 ) == 3 )
+			{
+				*param_2 = 1;
+				char *found = node;
+				for ( ; node; node = *(char **)( node + 0x8 ) )
+				{
+					if ( *(long *)( node + 0x10 ) == 4 )
+					{
+						*param_2 = stricmp( *(char **)( node + 0x14 ), "never" ) != 0;
+						break;
+					}
+				}
+				return *(unsigned long *)( found + 0x14 );
+			}
+		}
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0050ea3b
 long ParseSFCSoundTable::vfunction20( unsigned long param_1 )
 {
