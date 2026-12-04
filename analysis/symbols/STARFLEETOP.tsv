@@ -9235,7 +9235,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053eb2a	function	tPreparedMissions::tPreparedMissions	tPreparedMissions	??0tPreparedMissions@@QAE@XZ	callers		rtti
 0x0053ebb5	function	tPreparedMissions::scalar_deleting_destructor	tPreparedMissions				rtti
 0x0053ebd1	function	tPreparedMissions::~tPreparedMissions	tPreparedMissions				rtti
-0x0053ec2d	function	fn_0053ec2d					none
+0x0053ec2d	function	fn_0053ec2d		??0fn_0053ec2d_Object@@QAE@K_N@Z	claim		none
 0x0053ec3f	function	fn_0053ec3f	tPreparedMissions				vtable
 0x0053ecc1	function	fn_0053ecc1	tPreparedMissions				vtable
 0x0053edc7	function	fn_0053edc7					none
