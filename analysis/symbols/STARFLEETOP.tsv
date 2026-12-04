@@ -2141,7 +2141,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043aa06	function	fn_0043aa06	tOfficerGroupSystem				vtable
 0x0043aaab	function	tCommunicationsOfficerSystem::tCommunicationsOfficerSystem	tCommunicationsOfficerSystem				rtti
 0x0043ac5d	function	tCommunicationsOfficerSystem::scalar_deleting_destructor	tCommunicationsOfficerSystem				rtti
-0x0043ac79	function	tValueI<tString>::~tValueI<tString>	tValueI<tString>				rtti
+0x0043ac79	function	tValueI<tString>::~tValueI<tString>	tValueI<tString>	??1?$tValueI@VtString@@@@UAE@XZ	add		rtti
 0x0043acb4	function	fn_0043acb4					none
 0x0043ace5	function	tCommunicationsOfficerSystem::~tCommunicationsOfficerSystem	tCommunicationsOfficerSystem				rtti
 0x0043ae3e	function	fn_0043ae3e					none
