@@ -57,3 +57,13 @@ void tIndividualShipSystem::vfunction54(int param_1)
         vfunction47(param_1 << 6);
     }
 }
+
+// FUNCTION: STARFLEETOP 0x004536ca
+vfunction33_result* tIndividualShipSystem::vfunction33()
+{
+    if (!field_2c)
+    {
+        return 0;
+    }
+    return field_2c->vfunction108();
+}
