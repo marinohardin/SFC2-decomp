@@ -349,7 +349,9 @@ public:
     // HYPOTHESIS: slot 73 takes two floats; slot 74 passes its float and 0.0.
     virtual float vfunction74(float param_1, float param_2);
     virtual float vfunction75(float param_1);
-    virtual void vfunction76();
+    // HYPOTHESIS: slot 75; takes an amount and a second float it only forwards, and returns what is left of
+    // the amount.
+    virtual float vfunction76(float param_1, float param_2);
     // vftable slot 76; scales slot 57's value by the argument for slot 54, or forwards the
     // argument to every member system.
     virtual void vfunction77(float param_1);

@@ -418,6 +418,24 @@ float tIndividualShipSystem::vfunction74(float param_1, float param_2)
     return param_1;
 }
 
+// FUNCTION: STARFLEETOP 0x00453a45
+float tIndividualShipSystem::vfunction76(float param_1, float param_2)
+{
+    if (vfunction46() == true)
+    {
+        for (tIndividualShipSystem* pSystem = field_24->vfunction2(); pSystem; pSystem = field_24->vfunction5(pSystem))
+        {
+            param_1 = pSystem->vfunction76(param_1, param_2);
+        }
+        return param_1;
+    }
+    if (!vfunction64())
+    {
+        return param_1;
+    }
+    return param_1 > field_40 ? param_1 - field_40 : param_1;
+}
+
 // FUNCTION: STARFLEETOP 0x00453ab8
 bool tIndividualShipSystem::vfunction25()
 {
