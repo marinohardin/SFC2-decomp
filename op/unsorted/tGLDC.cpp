@@ -5,3 +5,9 @@ tGLSurface *tGLDC::mGetSurface()
 {
 	return m28;
 }
+
+// FUNCTION: STARFLEETOP 0x006a0230
+tUniFont &tGLDC::mFont()
+{
+	return m68;
+}
