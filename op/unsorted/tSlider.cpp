@@ -68,3 +68,30 @@ void tSlider::vfunction55( int value )
 		vfunction49();
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006880c0
+void tSlider::vfunction50()
+{
+	tVisObject *child = field_24;
+	if ( child != 0 )
+	{
+		tRect rect = child->field_04->field_34;
+		int start, position, length;
+		if ( field_120 )
+		{
+			start = rect.left;
+			length = rect.mWidth();
+			position = child->field_3C.x;
+		}
+		else
+		{
+			start = rect.top;
+			length = rect.mHeight();
+			position = child->field_3C.y;
+		}
+		if ( length != 0 )
+			vfunction21( field_118 + (position - start) * (field_11C - field_118) / length );
+		else
+			vfunction21( field_118 );
+	}
+}
