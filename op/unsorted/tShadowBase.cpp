@@ -1036,6 +1036,8 @@ void tShadowPlayer::vfunction12()
 		mfe0 = -1;
 		mfe4 = 1;
 		vfunction6( (long)entity );
+		// Match the original null-entity jump to the shared final update,
+		// keeping the normal entity path out of an extra conditional.
 		if ( !entity )
 			goto finish;
 		if ( ship )

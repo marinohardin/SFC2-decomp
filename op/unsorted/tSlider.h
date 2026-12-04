@@ -74,7 +74,7 @@ public:
 	int field_114;	// 0 in the constructor
 	int field_118;	// 0 in the constructor
 	int field_11C;	// 0 in the constructor
-	unsigned char field_120;	// Selects the horizontal axis when nonzero.
+	unsigned char field_120;	// HYPOTHESIS: selects the horizontal axis when nonzero.
 };
 
 typedef char tSlider_size_is_0x124[ sizeof( tSlider ) == 0x124 ? 1 : -1 ];

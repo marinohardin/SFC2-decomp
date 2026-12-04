@@ -8,6 +8,11 @@
 struct tGLRectI;
 class tGLSurface;
 
+// SDK names: OP API - R2.1/Scripts/Libraries/dmp3D_MSVCR.lib exports
+// ?mGetSurface@tGLDC@@UAEPAVtGLSurface@@XZ, ?mMoveToY@tGLDC@@UAEXH@Z,
+// ?mGetClipRect@tGLDC@@UAEABUtGLRectI@@XZ, ?mMoveToX@tGLDC@@UAEXH@Z,
+// ?mOpaqueBkgndEnabled@tGLDC@@UAEEXZ and ?mGetTextAlign@tGLDC@@UAEKXZ.
+// Their virtual positions follow RTTI vftable 0x007b90cc and its original targets.
 class tGLDC
 {
 public:
