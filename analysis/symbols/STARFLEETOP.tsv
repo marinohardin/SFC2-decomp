@@ -2939,7 +2939,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004533e2	function	tIndividualShipSystem::tIndividualShipSystem	tIndividualShipSystem	??0tIndividualShipSystem@@QAE@XZ	claim		rtti
 0x00453455	function	tIndividualShipSystem::scalar_deleting_destructor	tIndividualShipSystem	??_GtIndividualShipSystem@@UAEPAXI@Z	claim		rtti
 0x00453471	function	tIndividualShipSystem::~tIndividualShipSystem	tIndividualShipSystem	??1tIndividualShipSystem@@UAE@XZ	claim		rtti
-0x004534bc	function	fn_004534bc	tIndividualShipSystem				vtable
+0x004534bc	function	fn_004534bc	tIndividualShipSystem	?vfunction44@tIndividualShipSystem@@UAEPAV1@H@Z	claim		vtable
 0x00453502	function	fn_00453502	tIndividualShipSystem				vtable
 0x0045354d	function	fn_0045354d	tIndividualShipSystem				vtable
 0x00453595	function	fn_00453595	tIndividualShipSystem				vtable

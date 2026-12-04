@@ -55,6 +55,27 @@ tIndividualShipSystem::~tIndividualShipSystem()
     }
 }
 
+// FUNCTION: STARFLEETOP 0x004534bc
+tIndividualShipSystem* tIndividualShipSystem::vfunction44(int param_1)
+{
+    if (field_20 == param_1)
+    {
+        return this;
+    }
+    if (field_24)
+    {
+        for (tIndividualShipSystem* pSystem = field_24->vfunction2(); pSystem; pSystem = field_24->vfunction5(pSystem))
+        {
+            tIndividualShipSystem* pFound = pSystem->vfunction44(param_1);
+            if (pFound)
+            {
+                return pFound;
+            }
+        }
+    }
+    return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0045361e
 void tIndividualShipSystem::vfunction51()
 {
