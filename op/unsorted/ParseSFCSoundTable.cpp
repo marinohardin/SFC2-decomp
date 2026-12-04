@@ -173,6 +173,22 @@ char ParseSFCSoundTable::vfunction17( long param_1, unsigned long *param_2, unsi
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0050e98e
+long ParseSFCSoundTable::vfunction18( long param_1 )
+{
+	char *found = fn_0050e84e( param_1, 17 );
+	if ( found )
+	{
+		for ( unsigned long i = 0; i < field_002c; i++ )
+		{
+			char *node = *(char **)( ( (char **)field_0024 )[i] + 0x8 );
+			if ( node && stricmp( *(char **)( found + 0x14 ), *(char **)( node + 0x14 ) ) == 0 )
+				return i + 1;
+		}
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0050ea3b
 long ParseSFCSoundTable::vfunction20( unsigned long param_1 )
 {
