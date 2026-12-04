@@ -46,3 +46,9 @@ void tGLDC::mMoveTo(int x, int y)
 	m0c = x;
 	m10 = y;
 }
+
+// FUNCTION: STARFLEETOP 0x006a0330
+void tGLDC::mMoveToY(int y)
+{
+	m10 = y;
+}
