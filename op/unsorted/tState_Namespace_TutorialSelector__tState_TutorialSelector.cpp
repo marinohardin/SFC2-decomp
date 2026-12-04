@@ -4,9 +4,14 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tGameState.h"
+#include "Tiger/tstring.h"
 
 // The state's name: a pointer to the string "TutorialSelector" (exe 0x0084c270).
 extern char *g_0084c270;
+
+// HYPOTHESIS: a table of strings from 0x00915908 up to 0x00915c50, the end address of the
+// loop in fn_004886b0.
+extern tString g_00915908[];
 
 namespace tState_Namespace_TutorialSelector
 {
@@ -25,4 +30,17 @@ char *tState_TutorialSelector::vfunction13()
 	return g_0084c270;
 }
 
+}
+
+// HYPOTHESIS: __stdcall free function. The original pops its one argument and never reads
+// ecx, so it could also be a member that does not use this; the symbol table gives no class.
+// FUNCTION: STARFLEETOP 0x004886b0
+int __stdcall fn_004886b0(const tString &name)
+{
+	for (int i = 0; i < 21; i++)
+	{
+		if (name == g_00915908[i])
+			return i;
+	}
+	return 0;
 }
