@@ -6,3 +6,7 @@
 // HYPOTHESIS: a global std::string at 0x00c38a90; its name is not known.
 // FUNCTION: STARFLEETOP 0x005dcb96
 std::string g_00c38a90 = "MetaNewsText";
+
+// HYPOTHESIS: a global std::string at 0x00c38a78; its name is not known.
+// FUNCTION: STARFLEETOP 0x005dcbfc
+std::string g_00c38a78 = "Sorted By Time";
