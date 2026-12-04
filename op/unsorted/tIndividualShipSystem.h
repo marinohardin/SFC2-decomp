@@ -268,7 +268,8 @@ public:
     virtual bool vfunction27();
     // HYPOTHESIS: slot 27 returns a flag; 0x0044ce2a compares it with 1.
     virtual bool vfunction28();
-    virtual void vfunction29();
+    // HYPOTHESIS: slot 28; says whether the type index at +0xc is in the range 0x1f..0x29.
+    virtual bool vfunction29();
     virtual void vfunction30();
     // HYPOTHESIS: slot 30; says whether the type index at +0xc is in 0..0x1e but not 0xb, 0x15 or 0x17.
     virtual bool vfunction31();
