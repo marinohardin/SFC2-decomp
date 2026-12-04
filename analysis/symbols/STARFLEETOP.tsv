@@ -712,7 +712,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041298e	function	fn_0041298e	tEntity_Mine	?fn_0041298e@tEntity_Mine@@UAEHXZ	claim		vtable
 0x00412995	function	fn_00412995	tEntity_Mine	?vfunction18@tEntity_Mine@@UAEHXZ	claim		vtable
 0x00412999	function	fn_00412999	tEntity_Mine	?fn_00412999@tEntity_Mine@@UAEXD@Z	claim		vtable
-0x004129a6	function	fn_004129a6	tEntity_Mine				vtable
+0x004129a6	function	fn_004129a6	tEntity_Mine	?fn_004129a6@tEntity_Mine@@UAEDXZ	claim		vtable
 0x004129ad	function	fn_004129ad	tEntity_Mine				vtable
 0x004129b4	function	tEntity_Mine::scalar_deleting_destructor	tEntity_Mine				rtti
 0x004129d0	function	tEntity_Mine::~tEntity_Mine	tEntity_Mine				rtti

@@ -12,6 +12,7 @@ public:
 	virtual int fn_0041298e();
 	// HYPOTHESIS: the parameter is a one-byte value; it may be a bool.
 	virtual void fn_00412999(char aValue);
+	virtual char fn_004129a6();
 
 	char field_0x1bc[0xc];
 	int field_0x1c8;
@@ -41,4 +42,10 @@ int tEntity_Mine::vfunction18()
 void tEntity_Mine::fn_00412999(char aValue)
 {
 	field_0x1d0 = aValue;
+}
+
+// FUNCTION: STARFLEETOP 0x004129a6
+char tEntity_Mine::fn_004129a6()
+{
+	return field_0x1d0;
 }
