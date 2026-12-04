@@ -10,7 +10,8 @@ the exe bytes and checked:
 - unverified  nothing is known about the symbol, and the function uses one address for it
               consistently, not one already known under another name;
 - mismatch    anything else: a wrong callee, a wrong global, an inconsistent use, a field past
-              the end of the original, or a constant whose value differs from the exe's.
+              the end of the original (its last byte that is not trailing int3/nop padding),
+              or a constant whose value differs from the exe's.
 
 A floating-point constant (`__real@`) or string literal (`??_C@`) that the rebuilt object defines
 is also compared by value: the bytes the object holds for it must equal the bytes at the address
@@ -68,6 +69,16 @@ def target_length(fn_address, fn_size, base_size, exe, next_start):
     return data
 
 
+def real_end(data):
+    """The length of `data` without its trailing int3/nop padding. objdiff sizes a function the
+    same way, and a relocation field that reaches past this end crosses into padding, which
+    cannot hold one of the original's relocations."""
+    n = len(data)
+    while n and data[n - 1] in PADDING:
+        n -= 1
+    return n
+
+
 def build(fn_address, fn_size, obj, symbol, exe, index):
     """Returns dict(base, target, object, relocs, strict, first_diff, rewritten).
     `object` is for objdiff: its SECREL relocations are rewritten as DIR32 (`rewritten` of
@@ -75,6 +86,7 @@ def build(fn_address, fn_size, obj, symbol, exe, index):
     sec, off, bsize = obj.function(symbol)
     base = sec.data[off:off + bsize]
     target = bytearray(target_length(fn_address, fn_size, bsize, exe, index.next_start(fn_address)))
+    end = real_end(target)
     seen = {}
     relocs, out_relocs, locals_ = [], [], []
     for r_off, symidx, typ in sorted(sec.relocs):
@@ -85,7 +97,7 @@ def build(fn_address, fn_size, obj, symbol, exe, index):
         name = sym.name
         if sym.section == sec.number:
             locals_.append((name, sym.value - off))
-        if o + 4 > len(target):
+        if o + 4 > end:
             relocs.append(Reloc(o, typ, name, None, 'mismatch', 'past the end of the original'))
             continue
         fb, ft = _u32(base, o), _u32(target, o)

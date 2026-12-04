@@ -198,3 +198,41 @@ def test_a_call_to_another_address_than_the_function_itself_is_a_mismatch():
     tobj = coff.CoffObject(t['object'])
     (_, idx, _), = tobj.sections[1].relocs
     assert tobj.symbols[idx].name == f'$exe_{FN + 0x40:08x}'
+
+
+def reloc_names(t):
+    tobj = coff.CoffObject(t['object'])
+    return [(o, tobj.symbols[i].name) for o, i, _ in tobj.sections[1].relocs]
+
+
+def test_relocations_reaching_the_originals_trailing_padding_are_left_out():
+    # Rebuilt, 16 bytes: mov eax, imm32 ; mov eax, [g] ; call h ; ret
+    # b8 <dir32 @1> ; a1 <dir32 @6> ; e8 <rel32 @11> ; c3
+    base = bytes.fromhex('b800000000' 'a100000000' 'e800000000' 'c3')
+    relocs = [(1, '?k@@3HA', coff.REL_DIR32), (6, '?g@@3HA', coff.REL_DIR32),
+              (11, '?h@@YAXXZ', coff.REL_REL32)]
+    obj = coff.CoffObject(coff.write_object(base, '?f@@YAXXZ', relocs))
+    # Original, 15 bytes before the next function: 7 real bytes, then 8 nops.
+    # The field at 6 holds the last real byte (6) and three nops; the field at 11 is all nops.
+    code = bytes.fromhex('b810005000' 'a110' '9090909090909090')
+    exe = coff.PeImage(make_pe(code + b'\xcc' * 32))
+    t = target.build(FN, 15, obj, '?f@@YAXXZ', exe, FakeIndex({}, [FN, FN + 15]))
+    assert len(t['target']) == 15
+    assert [(r.offset, r.status, r.detail) for r in t['relocs']] == [
+        (1, 'unverified', 'no address known for this symbol'),
+        (6, 'mismatch', 'past the end of the original'),
+        (11, 'mismatch', 'past the end of the original'),
+    ]
+    assert reloc_names(t) == [(1, '?k@@3HA')]
+    assert t['strict'] is False
+
+
+def test_a_relocation_ending_on_the_last_real_byte_is_kept():
+    # Rebuilt: mov eax, imm32 ; ret ; ret     Original: mov eax, imm32 ; int3 ; int3
+    base = bytes.fromhex('b800000000' 'c3c3')
+    obj = coff.CoffObject(coff.write_object(base, '?f@@YAXXZ', [(1, '?k@@3HA', coff.REL_DIR32)]))
+    exe = coff.PeImage(make_pe(bytes.fromhex('b810005000' 'cccc') + b'\xcc' * 32))
+    t = target.build(FN, 7, obj, '?f@@YAXXZ', exe, FakeIndex({}, [FN, FN + 7]))
+    assert [(r.offset, r.status) for r in t['relocs']] == [(1, 'unverified')]
+    assert reloc_names(t) == [(1, '?k@@3HA')]
+    assert t['target'] == bytes.fromhex('b800000000' 'cccc')

@@ -90,6 +90,10 @@ An interrupted run (Ctrl-C) stops the compiles it started, in every worker, and 
    ok and unverified fields are masked so objdiff sees them equal; a mismatch keeps the exe bytes
    and points at a symbol named after the exe address, so objdiff counts it. Identical opcodes
    calling the wrong function therefore do not pass.
+   "Past the end" is measured from the original's last byte that is not trailing `int3`/`nop`
+   padding, even when the compared bytes keep some padding: objdiff sizes the function without
+   it, and a relocation field reaching into it is left out of the target object (objdiff 3.8.3
+   never returns on a relocation that runs past the function's end).
    **Claimed addresses.** A symbol is known at the addresses the evidence gives it
    (`functions.csv`, the SDK tables). A relocation naming symbol S that reaches address A is also
    accepted when a `// FUNCTION:` annotation claims A and the symbol table's row for A carries
