@@ -16,6 +16,7 @@ class tOscillatingAnimationIterator : public tAnimationIterator
 {
 public:
 	tOscillatingAnimationIterator();
+	virtual ~tOscillatingAnimationIterator();
 
 	long m_04;
 	long m_08;
@@ -30,4 +31,10 @@ tOscillatingAnimationIterator::tOscillatingAnimationIterator()
 	m_08 = 0;
 	m_0c = 0;
 	m_10 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x005e1e70
+// FUNCTION: STARFLEETOP 0x005e1e8c
+tOscillatingAnimationIterator::~tOscillatingAnimationIterator()
+{
 }
