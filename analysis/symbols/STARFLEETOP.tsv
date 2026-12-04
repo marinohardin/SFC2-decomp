@@ -3528,7 +3528,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046adf5	function	fn_0046adf5	tState_HotKeys	?vfunction13@tState_HotKeys@@UAEPADXZ	claim		vtable
 0x0046adfb	function	fn_0046adfb	tState_HotKeys				vtable
 0x0046b0f7	function	fn_0046b0f7					none
-0x0046b18d	function	fn_0046b18d					none
+0x0046b18d	function	fn_0046b18d		?fn_0046b18d@@YAHH@Z	claim		none
 0x0046b1b9	function	fn_0046b1b9	tState_HotKeys				vtable
 0x0046b21f	function	fn_0046b21f	tState_HotKeys				vtable
 0x0046b325	function	fn_0046b325	tState_HotKeys				vtable

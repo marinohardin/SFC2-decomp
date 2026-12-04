@@ -19,3 +19,18 @@ char *tState_HotKeys::vfunction13()
 {
 	return "HotKeys";
 }
+
+// HYPOTHESIS: a table of word pairs (key, value) that a zero key ends.
+extern int g_00845d30[][2];
+
+// HYPOTHESIS: returns the value paired with the key, or zero; types are guessed.
+// FUNCTION: STARFLEETOP 0x0046b18d
+int fn_0046b18d(int key)
+{
+	for (int i = 0; g_00845d30[i][0] != 0; i++)
+	{
+		if (g_00845d30[i][0] == key)
+			return g_00845d30[i][1];
+	}
+	return 0;
+}
