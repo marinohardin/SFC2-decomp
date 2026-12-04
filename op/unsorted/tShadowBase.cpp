@@ -50,6 +50,7 @@ long tShadowBase::vfunction4()
 	return m5c;
 }
 
+// FUNCTION: STARFLEETOP 0x004a71c3 ??1tShadowBase@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x004a72a0
 void tShadowBase::fn_004a72a0()
