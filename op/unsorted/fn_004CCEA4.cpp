@@ -1,6 +1,4 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004CCEA4.cpp
-// Functions: 0x004ccea4 to 0x004ccffb, 17 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tValueBase.h"
+
+// FUNCTION: STARFLEETOP 0x004cced5
+tValue<long> g_009257e8;
