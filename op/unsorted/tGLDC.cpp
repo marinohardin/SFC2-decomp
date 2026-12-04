@@ -23,3 +23,11 @@ tGLRgbQuad tGLDC::mGetBgColor()
 {
 	return m1c;
 }
+
+// FUNCTION: STARFLEETOP 0x006a02e0
+unsigned char tGLDC::mEnableOpaqueBkgnd(unsigned char enable)
+{
+	unsigned char previous = (unsigned char)m08;
+	m08 = enable;
+	return previous;
+}
