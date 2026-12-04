@@ -6,8 +6,10 @@
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tIndividualShipSystemList.h"
 #include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
 
 extern tEntity *g_008e1090[];
+extern tEntityMgr g_008e1060;
 
 // FUNCTION: STARFLEETOP 0x00453455
 // FUNCTION: STARFLEETOP 0x00453471
@@ -108,4 +110,18 @@ bool tIndividualShipSystem::vfunction35()
     }
     int id = field_2c->vfunction108()->field_1c;
     return gObject_008e1060.fn_00525081() == id;
+}
+
+// FUNCTION: STARFLEETOP 0x0045377f
+unsigned char tIndividualShipSystem::vfunction36()
+{
+    if (!field_2c)
+    {
+        return 0;
+    }
+    if (!field_2c->vfunction108())
+    {
+        return 0;
+    }
+    return g_008e1060.fn_004235fa(field_2c->vfunction108()->field_1c);
 }
