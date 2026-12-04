@@ -5,6 +5,15 @@ extern double g_0090bef0;
 // result to 0x00413a8d.
 tObject_00413a8d_arg *fn_0042f39a(const char *aName);
 
+void fn_0040e689(tSFCStream &s);
+void fn_0040e691(tSFCStream &s);
+void fn_0040e9df(long *aValue, tSFCStream &s, unsigned char mode, char *aText);
+void fn_0040ea8a(unsigned char *aValue, tSFCStream &s, unsigned char mode, char *aText);
+void fn_0040eafc(unsigned char *aValue, tSFCStream &s, unsigned char mode, char *aText);
+void fn_0040eb35(float *aValue, tSFCStream &s, unsigned char mode, char *aText);
+void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
+void fn_0040ed22(tSFCStream &s, unsigned char mode);
+
 // HYPOTHESIS: only the constructor, the destructor, the override at slot 17, the members the exact functions use and
 // their accessors are declared; the base the exe's RTTI gives for tEntity_Mine is assumed to be tPhysicalEntity.
 class tEntity_Mine : public tPhysicalEntity
@@ -12,6 +21,7 @@ class tEntity_Mine : public tPhysicalEntity
 public:
 	tEntity_Mine();
 	virtual ~tEntity_Mine();
+	virtual void vfunction11(tSFCStream &s, int32u mode);
 	virtual int vfunction18();
 	virtual void vfunction26(short a1, int a2, int a3, int a4, int a5);
 	// HYPOTHESIS: slot 66, the first after tPhysicalEntity's; 0x00412bf4 passes it 1, and the
@@ -120,6 +130,23 @@ void tEntity_Mine::fn_004129e2()
 	}
 	fProperties &= ~2;
 	fProperties |= 1;
+}
+
+// HYPOTHESIS: the members cast here may be declared unsigned char and long in the original; the
+// casts give the archive helpers' parameter types.
+// FUNCTION: STARFLEETOP 0x00412a14
+void tEntity_Mine::vfunction11(tSFCStream &s, int32u mode)
+{
+	fn_0040ed22(s, mode);
+	fn_0040ecfd("EntityMine:", s, mode);
+	fn_0040e689(s);
+	fn_0040ea8a((unsigned char *)&field_0x1bc, s, mode, "fMineDamage");
+	fn_0040e9df((long *)&field_0x1c0, s, mode, "fHealth");
+	fn_0040eafc((unsigned char *)&field_0x1c4, s, mode, "fActivated");
+	fn_0040e9df((long *)&field_0x1c8, s, mode, "fParentID");
+	fn_0040eb35(&field_0x1cc, s, mode, "fPercentOfTimeSinceLastCheck");
+	fn_0040ea8a((unsigned char *)&field_0x1d0, s, mode, "fType");
+	fn_0040e691(s);
 }
 
 // FUNCTION: STARFLEETOP 0x00412bf4
