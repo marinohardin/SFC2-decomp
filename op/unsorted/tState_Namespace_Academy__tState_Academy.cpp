@@ -17,6 +17,7 @@ namespace tState_Namespace_Academy
 class tState_Academy : public tGameState
 {
 public:
+	tState_Academy();
 	virtual bool vfunction2();
 	virtual bool vfunction4();
 	virtual char *vfunction13();
@@ -58,6 +59,11 @@ void tState_Academy::vfunction15( c_0046aa10_message *param_1 )
 		param_1->id = 0x104;
 		break;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0045d8b8
+tState_Academy::tState_Academy() : tGameState()
+{
 }
 
 }	// namespace tState_Namespace_Academy
