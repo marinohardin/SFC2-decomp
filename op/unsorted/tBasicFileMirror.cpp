@@ -14,6 +14,7 @@ public:
 	virtual unsigned long	mFilePos( void );
 	virtual unsigned long	mFileSize( void );
 	virtual unsigned char	mSeekSet( long position );
+	virtual unsigned char	mSeekCur( long offset );
 
 private:
 	tBasicFile				*field_4;
@@ -69,4 +70,10 @@ unsigned long tBasicFileMirror::mFileSize( void )
 unsigned char tBasicFileMirror::mSeekSet( long position )
 {
 	return field_4->mSeekSet( position );
+}
+
+// FUNCTION: STARFLEETOP 0x005106c6
+unsigned char tBasicFileMirror::mSeekCur( long offset )
+{
+	return field_4->mSeekCur( offset );
 }
