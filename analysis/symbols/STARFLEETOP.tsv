@@ -4211,7 +4211,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004881bd	function	tState_Namespace_TutorialSelector::tState_TutorialSelector::tState_TutorialSelector	tState_Namespace_TutorialSelector::tState_TutorialSelector				rtti
 0x00488274	function	tState_Namespace_TutorialSelector::tState_TutorialSelector::scalar_deleting_destructor	tState_Namespace_TutorialSelector::tState_TutorialSelector				rtti
 0x00488290	function	tState_Namespace_TutorialSelector::tState_TutorialSelector::~tState_TutorialSelector	tState_Namespace_TutorialSelector::tState_TutorialSelector				rtti
-0x0048831d	function	fn_0048831d	tState_Namespace_TutorialSelector::tState_TutorialSelector				vtable
+0x0048831d	function	fn_0048831d	tState_Namespace_TutorialSelector::tState_TutorialSelector	?vfunction13@tState_TutorialSelector@tState_Namespace_TutorialSelector@@UAEPADXZ	claim		vtable
 0x00488323	function	tValueI<tString>::tValueI<tString>_Constructor_or_Destructor	tValueI<tString>				rtti
 0x0048843b	function	fn_0048843b					none
 0x004884b0	function	fn_004884b0	tState_Namespace_TutorialSelector::tState_TutorialSelector				vtable
