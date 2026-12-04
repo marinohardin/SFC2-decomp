@@ -12,3 +12,7 @@ std::string g_00c394f8 = "MissionRelayNameC";
 // HYPOTHESIS: a global std::string at 0x00c394e8; its name is not known.
 // FUNCTION: STARFLEETOP 0x005ed93b
 std::string g_00c394e8 = "MetaGameSession";
+
+// HYPOTHESIS: a global std::string at 0x00c394d0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005ed9a1
+std::string g_00c394d0 = "PreBriefingText";
