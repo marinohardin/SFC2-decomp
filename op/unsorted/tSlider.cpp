@@ -40,3 +40,17 @@ void tSlider::vfunction51( int value )
 		vfunction49();
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00688020
+void tSlider::vfunction56( int value )
+{
+	if ( value < field_118 )
+		value = field_118;
+	if ( value != field_11C )
+	{
+		field_11C = value;
+		if ( field_114 > value )
+			vfunction51( value );
+		vfunction49();
+	}
+}
