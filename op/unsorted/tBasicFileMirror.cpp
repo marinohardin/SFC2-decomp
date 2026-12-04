@@ -7,6 +7,7 @@ class tBasicFileMirror : public tBasicFile
 public:
 	virtual unsigned char	mIsOpen( void );
 	virtual unsigned char	mClose( void );
+	virtual unsigned char	mEOF( void );
 
 private:
 	tBasicFile				*field_4;
@@ -23,4 +24,10 @@ unsigned char tBasicFileMirror::mIsOpen( void )
 unsigned char tBasicFileMirror::mClose( void )
 {
 	return field_4->mClose() && field_8->mClose();
+}
+
+// FUNCTION: STARFLEETOP 0x00510641
+unsigned char tBasicFileMirror::mEOF( void )
+{
+	return field_4->mEOF() && field_8->mEOF();
 }
