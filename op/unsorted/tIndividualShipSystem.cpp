@@ -76,6 +76,29 @@ tIndividualShipSystem* tIndividualShipSystem::vfunction44(int param_1)
     return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x00453502
+void tIndividualShipSystem::vfunction47(int value)
+{
+    int level = field_10 + value;
+    if (level < 0)
+    {
+        level = 0;
+        value = -field_10;
+    }
+    else if (level > field_14)
+    {
+        level = field_14;
+        value = level - field_10;
+    }
+    vfunction81();
+    field_10 = level;
+    // HYPOTHESIS: field_28 holds the parent system (see vfunction81), which takes the applied change.
+    if (field_28 != 0)
+    {
+        ((tIndividualShipSystem*)field_28)->vfunction47(value);
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x0045361e
 void tIndividualShipSystem::vfunction51()
 {
