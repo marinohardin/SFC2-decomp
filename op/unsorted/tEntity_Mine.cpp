@@ -7,8 +7,10 @@ class tEntity_Mine : public tPhysicalEntity
 public:
 	virtual ~tEntity_Mine();
 	virtual int vfunction18();
-	// HYPOTHESIS: a placeholder for slot 66, the first after tPhysicalEntity's, to keep the order.
-	virtual void vfunction67();
+	virtual void vfunction26(short a1, int a2, int a3, int a4, int a5);
+	// HYPOTHESIS: slot 66, the first after tPhysicalEntity's; 0x00412bf4 passes it 1, and the
+	// parameter may be a bool.
+	virtual void vfunction67(char aValue);
 	virtual void fn_00412981(int aValue);
 	virtual int fn_0041298e();
 	// HYPOTHESIS: the parameter is a one-byte value; it may be a bool.
@@ -93,4 +95,17 @@ void tEntity_Mine::fn_004129e2()
 	}
 	fProperties &= ~2;
 	fProperties |= 1;
+}
+
+// FUNCTION: STARFLEETOP 0x00412bf4
+void tEntity_Mine::vfunction26(short a1, int a2, int a3, int a4, int a5)
+{
+	field_0x1c0 -= a2;
+	if (field_0x1c0 <= 0)
+	{
+		if (a4 == 5)
+			vfunction5();
+		else
+			vfunction67(1);
+	}
 }
