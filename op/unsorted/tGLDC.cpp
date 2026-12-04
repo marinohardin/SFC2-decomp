@@ -67,3 +67,9 @@ unsigned char tGLDC::mTextOut(int x, int y, const char *text, int count, int fla
 {
 	return _mTextOut(m04, flags, x, y, text, 0, count);
 }
+
+// FUNCTION: STARFLEETOP 0x006a0390
+unsigned char tGLDC::mTextOut(int x, int y, const unsigned short *text, int count, int flags)
+{
+	return _mTextOut(m04, flags, x, y, text, 1, count);
+}
