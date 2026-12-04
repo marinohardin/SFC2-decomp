@@ -31,3 +31,11 @@ unsigned char tGLDC::mEnableOpaqueBkgnd(unsigned char enable)
 	m08 = enable;
 	return previous;
 }
+
+// FUNCTION: STARFLEETOP 0x006a0300
+unsigned long tGLDC::mSetTextAlign(unsigned long align)
+{
+	unsigned long previous = m04;
+	m04 = align;
+	return previous;
+}
