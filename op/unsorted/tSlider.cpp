@@ -26,3 +26,17 @@ void tSlider::vfunction49()
 		child->vfunction7( x, y );
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00687f80
+void tSlider::vfunction51( int value )
+{
+	if ( value < field_118 )
+		value = field_118;
+	if ( value > field_11C )
+		value = field_11C;
+	if ( value != field_114 )
+	{
+		field_114 = value;
+		vfunction49();
+	}
+}
