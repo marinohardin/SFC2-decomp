@@ -8,6 +8,7 @@ public:
 	virtual unsigned char	mIsOpen( void );
 	virtual unsigned char	mClose( void );
 	virtual unsigned char	mEOF( void );
+	virtual unsigned long	mRead( void *buffer, unsigned long size );
 
 private:
 	tBasicFile				*field_4;
@@ -30,4 +31,12 @@ unsigned char tBasicFileMirror::mClose( void )
 unsigned char tBasicFileMirror::mEOF( void )
 {
 	return field_4->mEOF() && field_8->mEOF();
+}
+
+// FUNCTION: STARFLEETOP 0x00510665
+unsigned long tBasicFileMirror::mRead( void *buffer, unsigned long size )
+{
+	unsigned long count = field_4->mRead( buffer, size );
+	field_8->mWrite( buffer, count );
+	return count;
 }
