@@ -3525,7 +3525,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046ad4d	function	fn_0046ad4d	tGameState	?vfunction18@tGameState@@UAEXPAH@Z	claim		none
 0x0046ad61	function	fn_0046ad61					none
 0x0046ad85	function	fn_0046ad85		?insert@?$list@HV?$allocator@H@std@@@std@@QAE?AViterator@12@V312@ABH@Z	add		none
-0x0046adf5	function	fn_0046adf5	tState_HotKeys				vtable
+0x0046adf5	function	fn_0046adf5	tState_HotKeys	?vfunction13@tState_HotKeys@@UAEPADXZ	claim		vtable
 0x0046adfb	function	fn_0046adfb	tState_HotKeys				vtable
 0x0046b0f7	function	fn_0046b0f7					none
 0x0046b18d	function	fn_0046b18d					none
