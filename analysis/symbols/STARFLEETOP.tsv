@@ -6767,7 +6767,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e0900	function	fn_004e0900	tHeavy_Photon_Creator	?vfunction3@tHeavy_Photon_Creator@@UAEPADXZ	claim		none
 0x004e0906	function	fn_004e0906	tHeavy_Photon_Creator	?vfunction2@tHeavy_Photon_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e09c4	function	fn_004e09c4					none
-0x004e0a02	function	fn_004e0a02	tFusionCannon				vtable
+0x004e0a02	function	fn_004e0a02	tFusionCannon	?vfunction146@tFusionCannon@@UAEHXZ	claim		vtable
 0x004e0a0a	function	fn_004e0a0a	tHellbore				vtable
 0x004e0a4f	function	tHellbore::tHellbore	tHellbore	??0tHellbore@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004e0b10	function	fn_004e0b10	tHellbore				vtable
