@@ -10,7 +10,12 @@
 class tState_HotKeys : public tGameState
 {
 public:
+	tState_HotKeys();
 	virtual char *vfunction13();	// slot 12
+
+	// HYPOTHESIS: types and meanings unknown; the constructor sets only the word at +0x10.
+	int m_0c;
+	int m_10;
 };
 
 // HYPOTHESIS: returns the state's name.
@@ -33,4 +38,10 @@ int fn_0046b18d(int key)
 			return g_00845d30[i][1];
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0046b421
+tState_HotKeys::tState_HotKeys()
+{
+	m_10 = 1;
 }

@@ -3534,7 +3534,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046b325	function	fn_0046b325	tState_HotKeys				vtable
 0x0046b363	function	fn_0046b363					none
 0x0046b417	function	fn_0046b417					none
-0x0046b421	function	tState_HotKeys::tState_HotKeys	tState_HotKeys				rtti
+0x0046b421	function	tState_HotKeys::tState_HotKeys	tState_HotKeys	??0tState_HotKeys@@QAE@XZ	claim		rtti
 0x0046b43a	function	fn_0046b43a					none
 0x0046b450	function	fn_0046b450					none
 0x0046b477	function	fn_0046b477	tState_Namespace_LoadSave::tState_Load				vtable
