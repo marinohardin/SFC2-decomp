@@ -46,3 +46,7 @@ std::string g_00c389f0 = "Zeit";
 // HYPOTHESIS: a global std::string at 0x00c389e0; its name is not known.
 // FUNCTION: STARFLEETOP 0x005dcf92
 std::string g_00c389e0 = "Kategorie";
+
+// HYPOTHESIS: a global std::string at 0x00c389d0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005dcff8
+std::string g_00c389d0 = "Dringlichkeit";
