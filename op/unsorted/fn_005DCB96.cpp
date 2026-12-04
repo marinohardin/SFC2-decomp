@@ -30,3 +30,7 @@ std::string g_00c38a38 = " -- OFF";
 // HYPOTHESIS: a global std::string at 0x00c38a28; its name is not known.
 // FUNCTION: STARFLEETOP 0x005dcdfa
 std::string g_00c38a28 = "Universal";
+
+// HYPOTHESIS: a global std::string at 0x00c38a18; its name is not known.
+// FUNCTION: STARFLEETOP 0x005dce60
+std::string g_00c38a18 = "Personal";
