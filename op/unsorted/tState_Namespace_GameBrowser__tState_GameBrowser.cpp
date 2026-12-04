@@ -1,6 +1,7 @@
 //	tState_Namespace_GameBrowser__tState_GameBrowser.cpp: tState_Namespace_GameBrowser::tState_GameBrowser.
 // Evidence:  class (RTTI; original file unknown)
 
+#include "Tiger/tstring.h"
 #include "unsorted/tGameState.h"
 #include "unsorted/tState_Skirmish.h"
 #include "unsorted/c_0046aa10_msg.h"
@@ -49,3 +50,25 @@ void tState_GameBrowser::vfunction15(c_0046aa10_message *msg)
 }
 
 }	// namespace tState_Namespace_GameBrowser
+
+// HYPOTHESIS: the class has no RTTI and no recovered name; its place among this unit's
+// functions and the control name it fills suggest the browser's game details. Only the two
+// members 0x004661d4 reads are declared.
+class fn_004661d4_Object
+{
+public:
+	void fn_004661d4();
+
+	char				fUnknown_00[0x50];
+	tString				field_0x50;
+	bool				field_0x78;
+};
+
+// FUNCTION: STARFLEETOP 0x004661d4
+void fn_004661d4_Object::fn_004661d4()
+{
+	if (field_0x78)
+	{
+		fn_004d3179("GameDetails", field_0x50);
+	}
+}
