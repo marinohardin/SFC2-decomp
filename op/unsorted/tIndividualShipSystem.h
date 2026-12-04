@@ -270,7 +270,8 @@ public:
     virtual bool vfunction28();
     // HYPOTHESIS: slot 28; says whether the type index at +0xc is in the range 0x1f..0x29.
     virtual bool vfunction29();
-    virtual void vfunction30();
+    // HYPOTHESIS: slot 29; says whether the type index at +0xc is in the range 0xd..0x14.
+    virtual bool vfunction30();
     // HYPOTHESIS: slot 30; says whether the type index at +0xc is in 0..0x1e but not 0xb, 0x15 or 0x17.
     virtual bool vfunction31();
     // HYPOTHESIS: slot 31; says whether the type index at +0xc is in 0x1f..0x29 or is one of a few others.
