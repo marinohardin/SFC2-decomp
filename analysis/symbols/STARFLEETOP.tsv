@@ -3327,7 +3327,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00461c67	function	fn_00461c67	tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer				vtable
 0x00461e57	function	fn_00461e57	tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer				vtable
 0x00461eea	function	fn_00461eea	tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer				vtable
-0x00462064	function	fn_00462064	tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer				vtable
+0x00462064	function	fn_00462064	tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer	?vfunction6@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@UAEXH@Z	claim		vtable
 0x00462072	function	fn_00462072	tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer				vtable
 0x004620cf	function	fn_004620cf					none
 0x00462150	function	fn_00462150					none
