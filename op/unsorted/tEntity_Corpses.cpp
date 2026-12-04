@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tEntity_Corpses.cpp
-// Functions: 0x00411f4f to 0x004120ea, 8 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tEntity.h"
+
+// HYPOTHESIS: derives from tEntity; only the override at slot 17 is declared.
+class tEntity_Corpses : public tEntity
+{
+public:
+	virtual int vfunction18();
+};
+
+// FUNCTION: STARFLEETOP 0x00411fcd
+int tEntity_Corpses::vfunction18()
+{
+	return 0x15;
+}
