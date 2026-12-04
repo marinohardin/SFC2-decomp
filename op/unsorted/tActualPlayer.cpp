@@ -322,6 +322,78 @@ void tActualPlayer::vfunction9(void *aObject)
 	field_0x17a4 = *(long *)((char *)field_0x73c + 0x480) - gValue_0083bb28;
 }
 
+// FUNCTION: STARFLEETOP 0x004a3150
+void tActualPlayer::vfunction10()
+{
+	field_0xbe8 = 0;
+	field_0xbec = &field_0xf04;
+	tMinMaxFloat *value = &field_0xc34;
+	field_0xbf0 = 0;
+	field_0xbf4 = 0;
+	field_0xbf8 = 0;
+	value->vfunction3(0.0f);
+	field_0xc58.vfunction3(0.0f);
+	field_0xc7c.vfunction3(0.0f);
+	field_0xca0.vfunction3(0.0f);
+	field_0xcc4.vfunction3(0.0f);
+	field_0xce8.vfunction3(0.0f);
+	field_0xd0c.vfunction3(0.0f);
+	field_0xd30.vfunction3(0.0f);
+	field_0xd54.vfunction3(0.0f);
+	field_0xd78.vfunction3(0.0f);
+	field_0xd9c.vfunction3(0.0f);
+	field_0xdc0.vfunction3(0.0f);
+	field_0xde4.vfunction3(0.0f);
+	field_0xe08.vfunction3(0.0f);
+	field_0xe2c.vfunction3(0.0f);
+	field_0xe50.vfunction3(0.0f);
+	field_0xfdc.vfunction3(0.0f);
+	field_0x1000.vfunction3(0.0f);
+	field_0x1024.vfunction3(0.0f);
+	field_0x1048.vfunction3(0.0f);
+	field_0xf28.vfunction3(0.0f);
+	field_0xf4c.vfunction3(0.0f);
+	field_0xf70.vfunction3(0.0f);
+	field_0xf94.vfunction3(0.0f);
+	field_0x106c.vfunction3(0.0f);
+	field_0x1090.vfunction3(0.0f);
+	field_0x10b4.vfunction3(0.0f);
+	field_0x10d8.vfunction3(0.0f);
+	field_0x118c.vfunction3(0.0f);
+	field_0x10fc.vfunction3(0.0f);
+	field_0x12f8.vfunction3(0.0f);
+	field_0x131c.vfunction3(0.0f);
+	field_0x1340.vfunction3(0.0f);
+	field_0x1364.vfunction3(0.0f);
+	field_0x1388.vfunction3(0.0f);
+	field_0x13ac.vfunction3(0.0f);
+	field_0x13d0.vfunction3(0.0f);
+	field_0x13f4.vfunction3(0.0f);
+	field_0x1418.vfunction3(0.0f);
+	field_0x143c.vfunction3(0.0f);
+	field_0x1460.vfunction3(0.0f);
+	field_0x1484.vfunction3(0.0f);
+	field_0x14a8.vfunction3(0.0f);
+	field_0x14cc.vfunction3(0.0f);
+	field_0x14f0.vfunction3(0.0f);
+	field_0x1514.vfunction3(0.0f);
+	field_0x1538.vfunction3(0.0f);
+	field_0x155c.vfunction3(0.0f);
+	field_0x1580.vfunction3(0.0f);
+	field_0x15a4.vfunction3(0.0f);
+	field_0x15c8.vfunction3(0.0f);
+	field_0x15ec.vfunction3(0.0f);
+	field_0x1610.vfunction3(0.0f);
+	field_0x1634.vfunction3(0.0f);
+	field_0x1658.vfunction3(0.0f);
+	field_0x167c.vfunction3(0.0f);
+	field_0x16a0.vfunction3(0.0f);
+	field_0x16c4.vfunction3(0.0f);
+	field_0x16e8.vfunction3(0.0f);
+	field_0x170c.vfunction3(0.0f);
+	field_0x1730.vfunction3(0.0f);
+	field_0x1754.vfunction3(0.0f);
+}
 
 // FUNCTION: STARFLEETOP 0x004a368d
 void tActualPlayer::vfunction11(void *aObject)
