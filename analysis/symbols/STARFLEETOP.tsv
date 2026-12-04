@@ -3707,7 +3707,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00473df7	function	fn_00473df7	tState_Namespace_IPandIPX::tState_IPandIPX				vtable
 0x00473e87	function	fn_00473e87	tState_Namespace_IPandIPX::tState_IPandIPX				vtable
 0x004741ef	function	fn_004741ef	tState_Namespace_IPandIPX::tState_IPandIPX	?vfunction6@tState_IPandIPX@tState_Namespace_IPandIPX@@UAEXH@Z	claim		vtable
-0x004741fd	function	fn_004741fd	tState_Namespace_IPandIPX::tState_IPandIPX				vtable
+0x004741fd	function	fn_004741fd	tState_Namespace_IPandIPX::tState_IPandIPX	?vfunction15@tState_IPandIPX@tState_Namespace_IPandIPX@@UAEXPAUc_0046aa10_message@@@Z	claim		vtable
 0x00474222	function	fn_00474222					none
 0x0047435f	function	fn_0047435f					none
 0x004747b7	function	fn_004747b7					none

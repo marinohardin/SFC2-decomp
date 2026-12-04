@@ -3,6 +3,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_004D3143.h"
 #include "unsorted/tGameState.h"
 #include "unsorted/tState_Skirmish.h"
 
@@ -16,6 +18,7 @@ class tState_IPandIPX : public tGameState
 public:
 	virtual void vfunction6( int param_1 );	// slot 5
 	virtual char *vfunction13();	// slot 12
+	virtual void vfunction15( c_0046aa10_message *param_1 );	// slot 14
 
 	// HYPOTHESIS: members not named here are not recovered; the object at 0xd0 is of the class
 	// whose method 0x0046b995 tState_Skirmish also calls from this slot.
@@ -34,6 +37,20 @@ char *tState_IPandIPX::vfunction13()
 void tState_IPandIPX::vfunction6( int param_1 )
 {
 	field_0x0d0.fn_0046b995();
+}
+
+// FUNCTION: STARFLEETOP 0x004741fd
+void tState_IPandIPX::vfunction15( c_0046aa10_message *param_1 )
+{
+	switch (param_1->m_04)
+	{
+	case 0x103:
+		param_1->id = 0x102;
+		break;
+	case 0x102:
+		fn_004d3774(0x1000d);
+		break;
+	}
 }
 
 }
