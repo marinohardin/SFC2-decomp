@@ -125,3 +125,13 @@ unsigned char tIndividualShipSystem::vfunction36()
     }
     return g_008e1060.fn_004235fa(field_2c->vfunction108()->field_1c);
 }
+
+// FUNCTION: STARFLEETOP 0x004537b3
+void tIndividualShipSystem::vfunction62()
+{
+    if (field_45 != true)
+    {
+        vfunction81();
+    }
+    field_45 = true;
+}

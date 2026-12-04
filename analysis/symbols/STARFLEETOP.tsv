@@ -2954,7 +2954,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00453730	function	fn_00453730	tIndividualShipSystem	?vfunction38@tIndividualShipSystem@@UAEHXZ	claim		vtable
 0x00453744	function	fn_00453744	tIndividualShipSystem	?vfunction35@tIndividualShipSystem@@UAE_NXZ	claim		vtable
 0x0045377f	function	fn_0045377f	tIndividualShipSystem	?vfunction36@tIndividualShipSystem@@UAEEXZ	claim		vtable
-0x004537b3	function	fn_004537b3	tIndividualShipSystem				vtable
+0x004537b3	function	fn_004537b3	tIndividualShipSystem	?vfunction62@tIndividualShipSystem@@UAEXXZ	claim		vtable
 0x004537ca	function	fn_004537ca	tIndividualShipSystem				vtable
 0x004537e6	function	fn_004537e6	tIndividualShipSystem				vtable
 0x0045385b	function	fn_0045385b	tIndividualShipSystem				vtable
