@@ -1,4 +1,10 @@
+#include "Source/network/NetMsgClass.h"
 #include "Source/entity/entity_physical.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tObject_0040ce21.h"
+
+extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: only the slots up to the last one called (offset 0x2c) are declared; the base the
 // exe's RTTI gives, tFx_Base, is declared only inside another unit and is left out here.
@@ -20,13 +26,14 @@ public:
 	virtual void vfunction12(const tPoint3 &aPoint1, const tPoint3 &aPoint2, float aValue);
 };
 
-// HYPOTHESIS: only the overrides at slots 2, 10 and 17 and the members at 0x1bc and 0x1c0 are declared.
+// HYPOTHESIS: only the overrides at slots 2, 4, 10 and 17 and the members at 0x1bc and 0x1c0 are declared.
 class tEntity_Corpses : public tPhysicalEntity
 {
 public:
 	tEntity_Corpses();
 	virtual ~tEntity_Corpses();
 	virtual void vfunction3();
+	virtual void vfunction5();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 	virtual int vfunction18();
 
@@ -81,6 +88,23 @@ void tEntity_Corpses::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040e689(s);
 	fn_0040e9df(&field_0x1c0, s, mode, "fParentID");
 	fn_0040e691(s);
+}
+
+// FUNCTION: STARFLEETOP 0x00412085
+void tEntity_Corpses::vfunction5()
+{
+	if (!fIsAlive)
+	{
+		static tObject_0040ce21 marker("Pufft! oh it dead already.");
+	}
+	else
+	{
+		fIsAlive = 0;
+		if (g_008e1060.fn_004235fa(fID))
+		{
+			gNetControl.mQueueMsg(0, tNetMsg::kKillEntity, fID, 0.0);
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004120ea
