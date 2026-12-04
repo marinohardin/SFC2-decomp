@@ -36,3 +36,16 @@ std::string g_00c39490 = "CountdownTimerA";
 // HYPOTHESIS: a global std::string at 0x00c39480; its name is not known.
 // FUNCTION: STARFLEETOP 0x005edb9f
 std::string g_00c39480 = "CountdownTimerB";
+
+// HYPOTHESIS: a global at 0x00c39478 whose constructor clears a byte at +0
+// and a word at +4; its class, member types and name are not known.
+class fn_005edc05_Object {
+public:
+    fn_005edc05_Object() : field_0(false), field_4(0) {}
+
+    bool field_0;
+    long field_4;
+};
+
+// FUNCTION: STARFLEETOP 0x005edc05
+fn_005edc05_Object g_00c39478;
