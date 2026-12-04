@@ -38,7 +38,7 @@ public:
 	// HYPOTHESIS: slots 11 to 19 take a sound id; tSndMgr_Miles::vfunction29 (0x0050f2fc) reads
 	// from them the file name, a looping flag, a priority, two ranges and a group with its limit.
 	virtual const char *vfunction11( long param_1 );
-	virtual void vfunction12();
+	virtual long vfunction12( long param_1 );
 	virtual char vfunction13( long param_1 );
 	virtual void vfunction14();
 	virtual long vfunction15( long param_1 );
