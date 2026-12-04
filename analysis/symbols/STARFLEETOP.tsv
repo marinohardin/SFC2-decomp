@@ -14235,10 +14235,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e1d92	function	fn_005e1d92					none
 0x005e1dc8	function	fn_005e1dc8					none
 0x005e1df2	function	fn_005e1df2					none
-0x005e1e24	function	tAnimationIterator::tAnimationIterator	tAnimationIterator				rtti
+0x005e1e24	function	tAnimationIterator::tAnimationIterator	tAnimationIterator	??0tAnimationIterator@@QAE@XZ	add		rtti
 0x005e1e2d	function	tAnimationIterator::scalar_deleting_destructor	tAnimationIterator				rtti
 0x005e1e49	function	tAnimationIterator::~tAnimationIterator	tAnimationIterator				rtti
-0x005e1e50	function	tOscillatingAnimationIterator::tOscillatingAnimationIterator	tOscillatingAnimationIterator				rtti
+0x005e1e50	function	tOscillatingAnimationIterator::tOscillatingAnimationIterator	tOscillatingAnimationIterator	??0tOscillatingAnimationIterator@@QAE@XZ	claim		rtti
 0x005e1e70	function	tOscillatingAnimationIterator::scalar_deleting_destructor	tOscillatingAnimationIterator				rtti
 0x005e1e8c	function	tOscillatingAnimationIterator::~tOscillatingAnimationIterator	tOscillatingAnimationIterator				rtti
 0x005e1e97	function	fn_005e1e97					none
