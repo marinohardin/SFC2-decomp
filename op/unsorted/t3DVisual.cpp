@@ -12,3 +12,9 @@ int t3DVisual::vfunction3()
 {
 	return ++m04;
 }
+
+// FUNCTION: STARFLEETOP 0x0042f2ed
+const char *t3DVisual::vfunction5()
+{
+	return "";
+}
