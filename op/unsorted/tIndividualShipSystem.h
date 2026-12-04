@@ -300,7 +300,7 @@ public:
     virtual void vfunction51();
     // vftable slot 51; tIndividualShipSystem's own body is at 0x0043d66b.
     virtual void vfunction52();
-    virtual void vfunction53();
+    virtual void vfunction53(int param_1);
     // vftable slot 53; tIndividualShipSystem's own body is at 0x0043d68f.
     virtual void vfunction54(int param_1);
     // HYPOTHESIS: vftable slots 54 and 56 take a level; tShieldGroup passes each shield the
