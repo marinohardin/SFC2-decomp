@@ -7931,7 +7931,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051061d	function	fn_0051061d	tBasicFileMirror	?mClose@tBasicFileMirror@@UAEEXZ	claim		vtable
 0x00510641	function	fn_00510641	tBasicFileMirror	?mEOF@tBasicFileMirror@@UAEEXZ	claim		vtable
 0x00510665	function	fn_00510665	tBasicFileMirror	?mRead@tBasicFileMirror@@UAEKPAXK@Z	claim		vtable
-0x0051068f	function	fn_0051068f	tBasicFileMirror				vtable
+0x0051068f	function	fn_0051068f	tBasicFileMirror	?mWrite@tBasicFileMirror@@UAEKPBXK@Z	claim		vtable
 0x005106a7	function	fn_005106a7	tBasicFileMirror				vtable
 0x005106af	function	fn_005106af	tBasicFileMirror				vtable
 0x005106b7	function	fn_005106b7	tBasicFileMirror				vtable

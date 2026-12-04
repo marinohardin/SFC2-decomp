@@ -1,3 +1,4 @@
+#include "Tiger/tbasic.h"
 #include "Tiger/tbasicfile.h"
 
 // HYPOTHESIS: a file that forwards to two files; only the members the matched functions use
@@ -9,6 +10,7 @@ public:
 	virtual unsigned char	mClose( void );
 	virtual unsigned char	mEOF( void );
 	virtual unsigned long	mRead( void *buffer, unsigned long size );
+	virtual unsigned long	mWrite( const void *buffer, unsigned long size );
 
 private:
 	tBasicFile				*field_4;
@@ -39,4 +41,11 @@ unsigned long tBasicFileMirror::mRead( void *buffer, unsigned long size )
 	unsigned long count = field_4->mRead( buffer, size );
 	field_8->mWrite( buffer, count );
 	return count;
+}
+
+// FUNCTION: STARFLEETOP 0x0051068f
+unsigned long tBasicFileMirror::mWrite( const void *buffer, unsigned long size )
+{
+	assert( 0 );
+	return 0;
 }
