@@ -41,3 +41,9 @@ void tPlasmaDRackTube::vfunction148()
 	fn_004d6fd4((fn_004d77ec_type*)&field_148);
 	field_148.fn_004d6f22(0, 70);
 }
+
+// FUNCTION: STARFLEETOP 0x004e9dc9
+int tPlasmaDRackTube::vfunction136(char param_1)
+{
+	return 0x20;
+}

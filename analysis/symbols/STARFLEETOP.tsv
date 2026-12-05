@@ -7070,7 +7070,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e9d36	function	fn_004e9d36	tPlasmaDRackTube				vtable
 0x004e9d8f	function	fn_004e9d8f	tPlasmaDRackTube	?vfunction118@tPlasmaDRackTube@@UAEME@Z	claim		vtable
 0x004e9da7	function	fn_004e9da7	tPlasmaDRackTube	?vfunction148@tPlasmaDRackTube@@UAEXXZ	claim		vtable
-0x004e9dc9	function	fn_004e9dc9	tPlasmaDRackTube				vtable
+0x004e9dc9	function	fn_004e9dc9	tPlasmaDRackTube	?vfunction136@tPlasmaDRackTube@@UAEHD@Z	claim		vtable
 0x004e9dcf	function	fn_004e9dcf	tPlasmaDRackTube				vtable
 0x004e9ecb	function	fn_004e9ecb	tPlasmaDRackTube				vtable
 0x004ea379	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004ea379@tPlasmaDRackTube@@QAEXHH@Z	claim		rtti

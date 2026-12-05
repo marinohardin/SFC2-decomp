@@ -16,6 +16,7 @@ public:
 	tPlasmaDRackTube(int param_1, fn_004e1e99_arg* param_2);
 	virtual void vfunction102();
 	virtual float vfunction118(unsigned char param_1);
+	virtual int vfunction136(char param_1);
 	virtual void vfunction148();
 	void fn_004ea379(int param_1, int param_2);
 };
