@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tEntity_Astral_Organian.cpp
-// Functions: 0x004118b6 to 0x004118d6, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tEntity_Astral_Organian.cpp: tEntity_Astral_Organian, an astral entity.
+
+// HYPOTHESIS: only the members matched code needs are declared; the base classes and
+// the earlier virtual slots are not yet declared.
+class tEntity_Astral_Organian
+{
+public:
+	virtual int vfunction18();	// HYPOTHESIS: overrides tEntity's slot 18, which returns an int
+};
+
+// FUNCTION: STARFLEETOP 0x004118b6
+int tEntity_Astral_Organian::vfunction18()
+{
+	return 0x1c;
+}

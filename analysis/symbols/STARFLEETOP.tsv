@@ -671,7 +671,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00411809	function	tEntity_Astral_Fissure::~tEntity_Astral_Fissure	tEntity_Astral_Fissure				rtti
 0x0041185c	function	fn_0041185c	tEntity_Astral_Fissure				vtable
 0x00411872	function	fn_00411872					none
-0x004118b6	function	fn_004118b6	tEntity_Astral_Organian				vtable
+0x004118b6	function	fn_004118b6	tEntity_Astral_Organian	?vfunction18@tEntity_Astral_Organian@@UAEHXZ	claim		vtable
 0x004118ba	function	tEntity_Astral_Organian::scalar_deleting_destructor	tEntity_Astral_Organian				rtti
 0x004118d6	function	tEntity_Astral_Organian::~tEntity_Astral_Organian	tEntity_Astral_Organian				rtti
 0x00411929	function	fn_00411929	tEntity_Astral_WormHole				vtable
