@@ -14883,8 +14883,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f4639	function	fn_005f4639					none
 0x005f4649	function	fn_005f4649					none
 0x005f464b	function	tMemberCallback<nAsyncClientSupplyDockProcedures::tRepairShipsResponse,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientSupplyDockProcedures::tRepairShipsResponse,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientSupplyDockProcedures::tRepairShipsResponse,nDataStore::tBuffer_const*>				rtti
-0x005f46df	function	nAsyncClientSupplyDockProcedures::tRepairShipsResponse::scalar_deleting_destructor	nAsyncClientSupplyDockProcedures::tRepairShipsResponse				rtti
-0x005f46fb	function	nAsyncClientSupplyDockProcedures::tRepairShipsResponse::~tRepairShipsResponse	nAsyncClientSupplyDockProcedures::tRepairShipsResponse				rtti
+0x005f46df	function	nAsyncClientSupplyDockProcedures::tRepairShipsResponse::scalar_deleting_destructor	nAsyncClientSupplyDockProcedures::tRepairShipsResponse	??_GtRepairShipsResponse@nAsyncClientSupplyDockProcedures@@UAEPAXI@Z	claim		rtti
+0x005f46fb	function	nAsyncClientSupplyDockProcedures::tRepairShipsResponse::~tRepairShipsResponse	nAsyncClientSupplyDockProcedures::tRepairShipsResponse	??1tRepairShipsResponse@nAsyncClientSupplyDockProcedures@@UAE@XZ	claim		rtti
 0x005f4706	function	fn_005f4706					none
 0x005f4734	function	fn_005f4734					none
 0x005f476c	function	tMemberCallback<nAsyncClientSupplyDockProcedures::tCharacterShipsChanged,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientSupplyDockProcedures::tCharacterShipsChanged,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientSupplyDockProcedures::tCharacterShipsChanged,nDataStore::tBuffer_const*>				rtti
