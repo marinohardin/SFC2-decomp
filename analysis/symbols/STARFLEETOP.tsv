@@ -15403,7 +15403,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006041ff	function	tRemoveItem_00604390::~tRemoveItem_00604390	tRemoveItem_00604390	??1tRemoveItem_00604390@@QAE@XZ	claim		claim
 0x0060422e	function	tAccessPointer_0060422e::~tAccessPointer_0060422e	tAccessPointer_0060422e	??1tAccessPointer_0060422e@@QAE@XZ	claim		claim
 0x00604259	function	fn_00604259		??D?$tAccessPointer@HH@@QAEAAHXZ	claim		none
-0x00604271	function	fn_00604271					none
+0x00604271	function	fn_00604271		??1?$tAccessPointer@HH@@QAE@XZ	claim		none
 0x0060429c	function	fn_0060429c					none
 0x006042c7	function	fn_006042c7					none
 0x0060430d	function	tMetaClientPlayerListPanel::tRemoveItem::scalar_deleting_destructor	tMetaClientPlayerListPanel::tRemoveItem				rtti

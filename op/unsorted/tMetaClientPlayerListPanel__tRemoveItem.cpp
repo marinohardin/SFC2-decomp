@@ -68,6 +68,18 @@ tAccessPointer_0060422e::~tAccessPointer_0060422e()
 	Done();
 }
 
+// HYPOTHESIS: another instantiation of the SDK's tAccessPointer destructor, by its body (Done at
+// 0x005f4352, shared through identical code folding, then the tOptex at +0); the instantiation
+// written here is arbitrary. The original sets no unwind state before ~tOptex, which VC6 does
+// when that destructor is declared throw(); Common/Thread/Optex.h does not declare it so.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// MATCH-ONLY: the cast names the folded Done by its one symbol, declared on the class above.
+// FUNCTION: STARFLEETOP 0x00604271
+template<> tAccessPointer< int, int >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
 // HYPOTHESIS: operator* is shared by every instantiation through identical code folding; the
 // instantiation written here is arbitrary.
 // FUNCTION: STARFLEETOP 0x00604259
