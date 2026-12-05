@@ -10927,8 +10927,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00565988	function	nAsyncDatabaseProcedure::tGetPoliticalTensionMatrixForUpdate::~tGetPoliticalTensionMatrixForUpdate	nAsyncDatabaseProcedure::tGetPoliticalTensionMatrixForUpdate				rtti
 0x00565993	function	fn_00565993	nAsyncDatabaseProcedure::tGetPoliticalTensionMatrixForUpdate	?fn_00565993@tGetPoliticalTensionMatrixForUpdate@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x00565b49	function	fn_00565b49					none
-0x00565bae	function	nAsyncDatabaseProcedure::tMoveCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tMoveCharacters				rtti
-0x00565bca	function	nAsyncDatabaseProcedure::tMoveCharacters::~tMoveCharacters	nAsyncDatabaseProcedure::tMoveCharacters				rtti
+0x00565bae	function	nAsyncDatabaseProcedure::tMoveCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tMoveCharacters	??_GtMoveCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00565bca	function	nAsyncDatabaseProcedure::tMoveCharacters::~tMoveCharacters	nAsyncDatabaseProcedure::tMoveCharacters	??1tMoveCharacters@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00565bd5	function	fn_00565bd5					none
 0x00565ce5	function	fn_00565ce5					none
 0x00565d4a	function	nAsyncDatabaseProcedure::tMoveCompleted::scalar_deleting_destructor	nAsyncDatabaseProcedure::tMoveCompleted				rtti
