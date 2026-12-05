@@ -7305,7 +7305,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f44b8	function	fn_004f44b8					none
 0x004f44cc	function	fn_004f44cc					none
 0x004f46b4	function	tFx_FusionCannon::tFx_FusionCannon	tFx_FusionCannon				rtti
-0x004f46dc	function	fn_004f46dc	tFx_FusionCannon				vtable
+0x004f46dc	function	fn_004f46dc	tFx_FusionCannon	?vfunction12@tFx_FusionCannon@@UAEXABUtPoint3@@0J@Z	claim		vtable
 0x004f4719	function	fn_004f4719	tFx_FusionCannon				vtable
 0x004f4cbe	function	fn_004f4cbe					none
 0x004f4d5a	function	tFx_HeavyDisruptor::tFx_HeavyDisruptor	tFx_HeavyDisruptor				rtti
