@@ -11235,8 +11235,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00572ac3	function	fn_00572ac3					none
 0x00572b2b	function	fn_00572b2b					none
 0x00572b30	function	fn_00572b30					none
-0x00572b95	function	nAsyncDatabaseProcedure::tAddNotifier::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAddNotifier				rtti
-0x00572bb1	function	nAsyncDatabaseProcedure::tAddNotifier::~tAddNotifier	nAsyncDatabaseProcedure::tAddNotifier				rtti
+0x00572b95	function	nAsyncDatabaseProcedure::tAddNotifier::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAddNotifier	??_GtAddNotifier@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00572bb1	function	nAsyncDatabaseProcedure::tAddNotifier::~tAddNotifier	nAsyncDatabaseProcedure::tAddNotifier	??1tAddNotifier@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00572bbc	function	fn_00572bbc					none
 0x00572dca	function	fn_00572dca					none
 0x00572e2f	function	nAsyncDatabaseProcedure::tGetAllNotifies::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetAllNotifies				rtti
