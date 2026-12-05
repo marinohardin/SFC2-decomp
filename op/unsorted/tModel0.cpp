@@ -74,3 +74,34 @@ tModel0::~tModel0()
 {
     fn_0042e1c7();
 }
+
+// HYPOTHESIS: a 0x1c-byte record with no vtable, RTTI or recovered name; the member types
+// beyond their widths are not shown, and 0x0042ee2c may be its copy constructor instead.
+class fn_0042ee2c_Object
+{
+public:
+    fn_0042ee2c_Object& operator=(const fn_0042ee2c_Object& other);
+
+    short field_00;
+    short field_02;
+    int field_04;
+    int field_08;
+    int field_0c;
+    int field_10;
+    int field_14;
+    int field_18;
+};
+
+// FUNCTION: STARFLEETOP 0x0042ee2c
+fn_0042ee2c_Object& fn_0042ee2c_Object::operator=(const fn_0042ee2c_Object& other)
+{
+    field_00 = other.field_00;
+    field_02 = other.field_02;
+    field_04 = other.field_04;
+    field_08 = other.field_08;
+    field_0c = other.field_0c;
+    field_10 = other.field_10;
+    field_14 = other.field_14;
+    field_18 = other.field_18;
+    return *this;
+}

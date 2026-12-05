@@ -1537,7 +1537,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042e6d0	function	fn_0042e6d0	tModel0				vtable
 0x0042e9d6	function	fn_0042e9d6	tModel0				vtable
 0x0042eb52	function	fn_0042eb52	tModel0				vtable
-0x0042ee2c	function	fn_0042ee2c					none
+0x0042ee2c	function	fn_0042ee2c		??4fn_0042ee2c_Object@@QAEAAV0@ABV0@@Z	claim		none
 0x0042ee67	function	fn_0042ee67	tModel0				vtable
 0x0042ee7a	function	fn_0042ee7a	tModel0				vtable
 0x0042eecf	function	fn_0042eecf	tModel0				vtable
