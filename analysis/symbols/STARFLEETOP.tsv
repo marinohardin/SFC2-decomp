@@ -12618,8 +12618,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005abac8	function	nAsyncMapProcedures::tGetEmpireStatus::~tGetEmpireStatus	nAsyncMapProcedures::tGetEmpireStatus	??1tGetEmpireStatus@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005abad3	function	fn_005abad3					none
 0x005abbd9	function	tMemberCallback<nAsyncMapProcedures::tGetHex,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tGetHex,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tGetHex,nDataStore::tBuffer_const*>	??0tMemberCallback_tGetHex@@QAE@PAX@Z	callers		rtti
-0x005abc41	function	nAsyncMapProcedures::tGetHex::scalar_deleting_destructor	nAsyncMapProcedures::tGetHex				rtti
-0x005abc5d	function	nAsyncMapProcedures::tGetHex::~tGetHex	nAsyncMapProcedures::tGetHex				rtti
+0x005abc41	function	nAsyncMapProcedures::tGetHex::scalar_deleting_destructor	nAsyncMapProcedures::tGetHex	??_GtGetHex@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005abc5d	function	nAsyncMapProcedures::tGetHex::~tGetHex	nAsyncMapProcedures::tGetHex	??1tGetHex@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005abc68	function	fn_005abc68					none
 0x005abdc0	function	tMemberCallback<nAsyncMapProcedures::tGetHexForUpdate,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tGetHexForUpdate,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tGetHexForUpdate,nDataStore::tBuffer_const*>	??0tMemberCallback_tGetHexForUpdate@@QAE@XZ	callers		rtti
 0x005abe69	function	nAsyncMapProcedures::tGetHexForUpdate::scalar_deleting_destructor	nAsyncMapProcedures::tGetHexForUpdate				rtti
