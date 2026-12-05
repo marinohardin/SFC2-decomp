@@ -2200,7 +2200,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043c722	function	tNetMsg_kEnableShipModeChange::~tNetMsg_kEnableShipModeChange	tNetMsg_kEnableShipModeChange				rtti
 0x0043c783	function	fn_0043c783	tScienceOfficerSystem	?fn_0043c783@tScienceOfficerSystem@@UAEMXZ	claim		vtable
 0x0043c798	function	fn_0043c798		?fn_0043c798@tScienceOfficerSystem@@QAEHXZ	claim		none
-0x0043c79f	function	fn_0043c79f					none
+0x0043c79f	function	fn_0043c79f		?fn_0043c79f@tScienceOfficerSystem@@QAEXH@Z	claim		none
 0x0043c7ac	function	fn_0043c7ac	tScienceOfficerSystem				vtable
 0x0043c802	function	fn_0043c802	tScienceOfficerSystem				vtable
 0x0043c89e	function	fn_0043c89e					none
