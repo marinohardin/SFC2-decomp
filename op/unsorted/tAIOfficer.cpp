@@ -14,3 +14,9 @@ tAIOfficer::tAIOfficer(int aParam)
 tAIOfficer::~tAIOfficer()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0051a0a7
+void tAIOfficer::vfunction4(int param_1)
+{
+	fField08 = *(bool *)&param_1;	// MATCH-ONLY: the original stores the argument's low byte
+}
