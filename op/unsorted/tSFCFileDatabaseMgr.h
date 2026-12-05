@@ -28,6 +28,10 @@ public:
 	virtual nDatabase::tDatabase* Load(int32 index);
 	virtual void Save(const std::string& name);
 
+protected:
+	virtual void AddDBInfo(const std::string& name);
+
+public:
 	// HYPOTHESIS: 0x00576e12 (7 bytes, next to this class's virtual functions) returns a
 	// member list.
 	const std::vector<fn_00576e12_entry>& fn_00576e12();

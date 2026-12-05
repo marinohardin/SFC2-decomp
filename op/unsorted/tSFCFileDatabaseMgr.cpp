@@ -76,3 +76,18 @@ void tSFCFileDatabaseMgr::Save(const std::string& name)
 		m_0x1dd = false;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00576852
+void tSFCFileDatabaseMgr::AddDBInfo(const std::string& name)
+{
+	tDatabaseInfo info;
+
+	if (ReadDatabaseInfo(name, &info))
+	{
+		fField54.push_back(info);
+
+		tCampaignInfo campaignInfo;
+		fn_00576ad6(&campaignInfo, name);
+		m_0x1cc.push_back(campaignInfo);
+	}
+}
