@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncMissionProcedures__tClearMissionSetting.cpp
-// Functions: 0x0057ad1e to 0x0057ad3a, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+// Name from the exe's RTTI (.?AVtClearMissionSetting@nAsyncMissionProcedures@@).
+namespace nAsyncMissionProcedures { class tClearMissionSetting : public nSwitch::tAsyncProcedure
+	{
+	public:
+		virtual ~tClearMissionSetting();
+	};
+}
+
+// FUNCTION: STARFLEETOP 0x0057ad1e
+// FUNCTION: STARFLEETOP 0x0057ad3a
+nAsyncMissionProcedures::tClearMissionSetting::~tClearMissionSetting()
+{
+}

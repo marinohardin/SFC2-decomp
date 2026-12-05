@@ -11476,8 +11476,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0057ac72	function	fn_0057ac72					none
 0x0057ac7e	function	fn_0057ac7e					none
 0x0057ac8a	function	tMemberCallback<nAsyncMissionProcedures::tClearMissionSetting,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMissionProcedures::tClearMissionSetting,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMissionProcedures::tClearMissionSetting,nDataStore::tBuffer_const*>				rtti
-0x0057ad1e	function	nAsyncMissionProcedures::tClearMissionSetting::scalar_deleting_destructor	nAsyncMissionProcedures::tClearMissionSetting				rtti
-0x0057ad3a	function	nAsyncMissionProcedures::tClearMissionSetting::~tClearMissionSetting	nAsyncMissionProcedures::tClearMissionSetting				rtti
+0x0057ad1e	function	nAsyncMissionProcedures::tClearMissionSetting::scalar_deleting_destructor	nAsyncMissionProcedures::tClearMissionSetting	??_GtClearMissionSetting@nAsyncMissionProcedures@@UAEPAXI@Z	claim		rtti
+0x0057ad3a	function	nAsyncMissionProcedures::tClearMissionSetting::~tClearMissionSetting	nAsyncMissionProcedures::tClearMissionSetting	??1tClearMissionSetting@nAsyncMissionProcedures@@UAE@XZ	claim		rtti
 0x0057ad45	function	fn_0057ad45					none
 0x0057aec6	function	tMemberCallback<nAsyncMissionProcedures::tForfeitCharacter,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMissionProcedures::tForfeitCharacter,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMissionProcedures::tForfeitCharacter,nDataStore::tBuffer_const*>				rtti
 0x0057b005	function	nAsyncMissionProcedures::tForfeitCharacter::scalar_deleting_destructor	nAsyncMissionProcedures::tForfeitCharacter				rtti
