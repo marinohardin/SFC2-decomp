@@ -14,6 +14,7 @@ tValueI< tString > g_009257a8;
 // FUNCTION: STARFLEETOP 0x004ccf29
 tValueI< tString > g_00925768;
 
+// FUNCTION: STARFLEETOP 0x004ccf5d
 // FUNCTION: STARFLEETOP 0x004ccf53
 tValueI< tString > g_00925728;
 
