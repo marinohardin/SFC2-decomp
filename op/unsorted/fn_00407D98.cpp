@@ -17,6 +17,17 @@ public:
 	long m_18;
 };
 
+// HYPOTHESIS: no evidence names the class of the accessors from 0x00407db2 on, nor ties it to
+// the classes above; sized only as far as the bytes need. The member's type is a 32-bit value.
+class fn_00407db2_Object
+{
+public:
+	void fn_00407dbf( long value );
+
+	char m_00[0x658];
+	long m_658;
+};
+
 // FUNCTION: STARFLEETOP 0x00407d98
 long fn_00407d98_Object::fn_00407d98( fn_00407e2a_Object* object )
 {
@@ -24,4 +35,10 @@ long fn_00407d98_Object::fn_00407d98( fn_00407e2a_Object* object )
 		return object->fn_00407e2a( m_18 );
 	else
 		return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00407dbf
+void fn_00407db2_Object::fn_00407dbf( long value )
+{
+	m_658 = value;
 }
