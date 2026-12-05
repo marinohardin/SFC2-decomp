@@ -260,25 +260,34 @@ public:
     // flag word; the flags select saving (0x08, or 0x80 without 0x20) or loading (0x40).
     virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);
     virtual unsigned int vfunction24(int param_1, unsigned int param_2, int param_3);
-    virtual void vfunction25();
-    virtual void vfunction26();
+    // HYPOTHESIS: slot 24; says whether the type index at +0xc is in the range 0..0x1e.
+    virtual bool vfunction25();
+    // HYPOTHESIS: slot 25; says whether the type index at +0xc is in the range 0..0x2b.
+    virtual bool vfunction26();
     // HYPOTHESIS: slot 26 returns a flag; 0x0044cced compares it with 1.
     virtual bool vfunction27();
     // HYPOTHESIS: slot 27 returns a flag; 0x0044ce2a compares it with 1.
     virtual bool vfunction28();
-    virtual void vfunction29();
-    virtual void vfunction30();
-    virtual void vfunction31();
-    virtual void vfunction32();
+    // HYPOTHESIS: slot 28; says whether the type index at +0xc is in the range 0x1f..0x29.
+    virtual bool vfunction29();
+    // HYPOTHESIS: slot 29; says whether the type index at +0xc is in the range 0xd..0x14.
+    virtual bool vfunction30();
+    // HYPOTHESIS: slot 30; says whether the type index at +0xc is in 0..0x1e but not 0xb, 0x15 or 0x17.
+    virtual bool vfunction31();
+    // HYPOTHESIS: slot 31; says whether the type index at +0xc is in 0x1f..0x29 or is one of a few others.
+    virtual bool vfunction32();
     // HYPOTHESIS: slot 32 returns the owning object (an int at +0x1c is read from it).
     virtual struct vfunction33_result* vfunction33();
-    virtual void vfunction34();
+    // HYPOTHESIS: slot 33; returns the entity the table at 0x008e1090 holds for the owner's ID.
+    virtual class tEntity* vfunction34();
     // HYPOTHESIS: slot 34 returns a flag; tShuttleBaySystem's 0x0044efae tests it.
     virtual bool vfunction35();
-    virtual void vfunction36();
+    // HYPOTHESIS: slot 35; asks the entity manager's 0x004235fa test about the owner's ID.
+    virtual unsigned char vfunction36();
     // HYPOTHESIS: slot 36 takes four ints and returns a value; 0x0043e09e passes (0, 100, 0, 0).
     virtual int vfunction37(int param_1, int param_2, int param_3, int param_4);
-    virtual void vfunction38();
+    // HYPOTHESIS: slot 37; returns the ID of the entity slot 33 gives, or -1.
+    virtual int vfunction38();
     virtual void vfunction39();
     virtual void vfunction40();
     virtual void vfunction41();
@@ -300,7 +309,7 @@ public:
     virtual void vfunction51();
     // vftable slot 51; tIndividualShipSystem's own body is at 0x0043d66b.
     virtual void vfunction52();
-    virtual void vfunction53();
+    virtual void vfunction53(int param_1);
     // vftable slot 53; tIndividualShipSystem's own body is at 0x0043d68f.
     virtual void vfunction54(int param_1);
     // HYPOTHESIS: vftable slots 54 and 56 take a level; tShieldGroup passes each shield the
@@ -340,8 +349,12 @@ public:
     // HYPOTHESIS: slot 73 takes two floats; slot 74 passes its float and 0.0.
     virtual float vfunction74(float param_1, float param_2);
     virtual float vfunction75(float param_1);
-    virtual void vfunction76();
-    virtual void vfunction77();
+    // HYPOTHESIS: slot 75; takes an amount and a second float it only forwards, and returns what is left of
+    // the amount.
+    virtual float vfunction76(float param_1, float param_2);
+    // vftable slot 76; scales slot 57's value by the argument for slot 54, or forwards the
+    // argument to every member system.
+    virtual void vfunction77(float param_1);
     virtual void vfunction78();
     virtual float vfunction79();
     virtual void vfunction80();
@@ -375,7 +388,9 @@ public:
     float field_40;
     bool field_44;
     bool field_45;
-    char pad46[0x48 - 0x46];
+    // HYPOTHESIS: a changed flag; slot 80 (vfunction81) sets it here and up the +0x28 chain.
+    bool field_46;
+    char pad47[0x48 - 0x47];
     double field_48;
     float field_50;
     // The double at +0x48 aligns the class to 8, so derived members start at +0x58:

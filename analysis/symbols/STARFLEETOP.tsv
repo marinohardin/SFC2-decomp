@@ -688,14 +688,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00411a72	function	fn_00411a72	tEntity_Astral_Edge_O_Space				vtable
 0x00411bda	function	fn_00411bda	tEntity_Astral_Edge_O_Space				vtable
 0x00411cf3	function	fn_00411cf3					none
-0x00411f4f	function	tEntity_Corpses::tEntity_Corpses	tEntity_Corpses				rtti
-0x00411fc0	function	fn_00411fc0	tEntity_Corpses				vtable
-0x00411fcd	function	fn_00411fcd	tEntity_Corpses				vtable
-0x00411fd1	function	tEntity_Corpses::scalar_deleting_destructor	tEntity_Corpses				rtti
-0x00411fed	function	tEntity_Corpses::~tEntity_Corpses	tEntity_Corpses				rtti
-0x0041203a	function	fn_0041203a	tEntity_Corpses				vtable
-0x00412085	function	fn_00412085	tEntity_Corpses				vtable
-0x004120ea	function	fn_004120ea	tEntity_Corpses				vtable
+0x00411f4f	function	tEntity_Corpses::tEntity_Corpses	tEntity_Corpses	??0tEntity_Corpses@@QAE@XZ	claim		rtti
+0x00411fc0	function	fn_00411fc0	tEntity_Corpses	?vfunction67@tEntity_Corpses@@UAEXJ@Z	claim		vtable
+0x00411fcd	function	fn_00411fcd	tEntity_Corpses	?vfunction18@tEntity_Corpses@@UAEHXZ	claim		vtable
+0x00411fd1	function	tEntity_Corpses::scalar_deleting_destructor	tEntity_Corpses	??_GtEntity_Corpses@@UAEPAXI@Z	claim		rtti
+0x00411fed	function	tEntity_Corpses::~tEntity_Corpses	tEntity_Corpses	??1tEntity_Corpses@@UAE@XZ	claim		rtti
+0x0041203a	function	fn_0041203a	tEntity_Corpses	?vfunction11@tEntity_Corpses@@UAEXAAVtSFCStream@@K@Z	claim		vtable
+0x00412085	function	fn_00412085	tEntity_Corpses	?vfunction5@tEntity_Corpses@@UAEXXZ	claim		vtable
+0x004120ea	function	fn_004120ea	tEntity_Corpses	?vfunction3@tEntity_Corpses@@UAEXXZ	claim		vtable
 0x00412146	function	fn_00412146					none
 0x00412222	function	tEntity_DustCloud::tEntity_DustCloud	tEntity_DustCloud				rtti
 0x004122e8	function	tEntity_DustCloud::scalar_deleting_destructor	tEntity_DustCloud				rtti
@@ -707,21 +707,21 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004127c7	function	fn_004127c7	tEntity_IonStorm				vtable
 0x004127e4	function	tEntity_IonStorm::~tEntity_IonStorm	tEntity_IonStorm				rtti
 0x00412831	function	fn_00412831					none
-0x004128e0	function	tEntity_Mine::tEntity_Mine	tEntity_Mine				rtti
-0x00412981	function	fn_00412981	tEntity_Mine				vtable
-0x0041298e	function	fn_0041298e	tEntity_Mine				vtable
-0x00412995	function	fn_00412995	tEntity_Mine				vtable
-0x00412999	function	fn_00412999	tEntity_Mine				vtable
-0x004129a6	function	fn_004129a6	tEntity_Mine				vtable
-0x004129ad	function	fn_004129ad	tEntity_Mine				vtable
-0x004129b4	function	tEntity_Mine::scalar_deleting_destructor	tEntity_Mine				rtti
-0x004129d0	function	tEntity_Mine::~tEntity_Mine	tEntity_Mine				rtti
-0x004129db	function	fn_004129db	tEntity_Mine				vtable
-0x004129e2	function	fn_004129e2					none
-0x00412a14	function	fn_00412a14	tEntity_Mine				vtable
+0x004128e0	function	tEntity_Mine::tEntity_Mine	tEntity_Mine	??0tEntity_Mine@@QAE@XZ	claim		rtti
+0x00412981	function	fn_00412981	tEntity_Mine	?fn_00412981@tEntity_Mine@@UAEXH@Z	claim		vtable
+0x0041298e	function	fn_0041298e	tEntity_Mine	?fn_0041298e@tEntity_Mine@@UAEHXZ	claim		vtable
+0x00412995	function	fn_00412995	tEntity_Mine	?vfunction18@tEntity_Mine@@UAEHXZ	claim		vtable
+0x00412999	function	fn_00412999	tEntity_Mine	?fn_00412999@tEntity_Mine@@UAEXD@Z	claim		vtable
+0x004129a6	function	fn_004129a6	tEntity_Mine	?fn_004129a6@tEntity_Mine@@UAEDXZ	claim		vtable
+0x004129ad	function	fn_004129ad	tEntity_Mine	?fn_004129ad@tEntity_Mine@@UAEDXZ	claim		vtable
+0x004129b4	function	tEntity_Mine::scalar_deleting_destructor	tEntity_Mine	??_GtEntity_Mine@@UAEPAXI@Z	claim		rtti
+0x004129d0	function	tEntity_Mine::~tEntity_Mine	tEntity_Mine	??1tEntity_Mine@@UAE@XZ	claim		rtti
+0x004129db	function	fn_004129db	tEntity_Mine	?fn_004129db@tEntity_Mine@@UAEDXZ	claim		vtable
+0x004129e2	function	fn_004129e2		?fn_004129e2@tEntity_Mine@@QAEXXZ	claim		none
+0x00412a14	function	fn_00412a14	tEntity_Mine	?vfunction11@tEntity_Mine@@UAEXAAVtSFCStream@@K@Z	claim		vtable
 0x00412abe	function	fn_00412abe	tEntity_Mine				vtable
-0x00412bf4	function	fn_00412bf4	tEntity_Mine				vtable
-0x00412c1e	function	fn_00412c1e	tEntity_Mine				vtable
+0x00412bf4	function	fn_00412bf4	tEntity_Mine	?vfunction26@tEntity_Mine@@UAEXFHHHH@Z	claim		vtable
+0x00412c1e	function	fn_00412c1e	tEntity_Mine	?vfunction3@tEntity_Mine@@UAEXXZ	claim		vtable
 0x00412d0f	function	fn_00412d0f	tEntity_Mine				vtable
 0x00412f08	function	fn_00412f08		??0tPoint3@@QAE@ABU0@@Z	add		none
 0x00412f21	function	fn_00412f21		?fn_00412f21@@YAMXZ	callers		none
@@ -1148,7 +1148,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042345f	thunk	fn_0042345f					none
 0x00423464	function	tEntityControlShip_Creator::tEntityControlShip_Creator	tEntityControlShip_Creator				rtti
 0x00423476	function	fn_00423476	tEntityControlShip_Creator				vtable
-0x004234ad	function	fn_004234ad	tEntityControlShip_Creator				vtable
+0x004234ad	function	fn_004234ad	tEntityControlShip_Creator	?vfunction3@tEntityControlShip_Creator@@UAEPADXZ	claim		vtable
 0x004234b3	function	tEntityControlShip_Creator::scalar_deleting_destructor	tEntityControlShip_Creator				rtti
 0x004234cf	function	fn_004234cf		?fn_004234cf@@YAPAXXZ	claim		none
 0x00423517	function	fn_00423517					none
@@ -1565,7 +1565,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042f351	function	fn_0042f351	t3DVisual_Sun				vtable
 0x0042f358	function	fn_0042f358	t3DVisual_Sun				vtable
 0x0042f37e	function	fn_0042f37e	t3DVisual				vtable
-0x0042f39a	function	fn_0042f39a					none
+0x0042f39a	function	fn_0042f39a		?fn_0042f39a@@YAPAVtObject_00413a8d_arg@@PBD@Z	add		none
 0x0042f421	function	fn_0042f421		??0tNode_0042f467@@QAE@PBDH@Z	callers		none
 0x0042f467	function	fn_0042f467		??1tNode_0042f467@@QAE@XZ	callers		none
 0x0042f488	function	fn_0042f488		?fn_0042f488@tNode_0042f467@@QAEXPAUtEntry_0042fa82@@@Z	callers		none
@@ -2936,43 +2936,43 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004532a9	function	fn_004532a9	tIndividualShipSystemList				vtable
 0x00453326	function	fn_00453326	tIndividualShipSystemList				vtable
 0x00453385	function	fn_00453385	tIndividualShipSystemList				vtable
-0x004533e2	function	tIndividualShipSystem::tIndividualShipSystem	tIndividualShipSystem	??0tIndividualShipSystem@@QAE@XZ	callers		rtti
-0x00453455	function	tIndividualShipSystem::scalar_deleting_destructor	tIndividualShipSystem				rtti
-0x00453471	function	tIndividualShipSystem::~tIndividualShipSystem	tIndividualShipSystem	??1tIndividualShipSystem@@UAE@XZ	callers		rtti
-0x004534bc	function	fn_004534bc	tIndividualShipSystem				vtable
-0x00453502	function	fn_00453502	tIndividualShipSystem				vtable
-0x0045354d	function	fn_0045354d	tIndividualShipSystem				vtable
-0x00453595	function	fn_00453595	tIndividualShipSystem				vtable
-0x004535da	function	fn_004535da	tIndividualShipSystem				vtable
-0x0045361e	function	fn_0045361e	tIndividualShipSystem				vtable
-0x00453645	function	fn_00453645	tIndividualShipSystem				vtable
-0x0045366c	function	fn_0045366c	tIndividualShipSystem				vtable
-0x0045369b	function	fn_0045369b	tIndividualShipSystem				vtable
-0x004536ca	function	fn_004536ca	tIndividualShipSystem				vtable
-0x004536dc	function	fn_004536dc	tIndividualShipSystem				vtable
+0x004533e2	function	tIndividualShipSystem::tIndividualShipSystem	tIndividualShipSystem	??0tIndividualShipSystem@@QAE@XZ	claim		rtti
+0x00453455	function	tIndividualShipSystem::scalar_deleting_destructor	tIndividualShipSystem	??_GtIndividualShipSystem@@UAEPAXI@Z	claim		rtti
+0x00453471	function	tIndividualShipSystem::~tIndividualShipSystem	tIndividualShipSystem	??1tIndividualShipSystem@@UAE@XZ	claim		rtti
+0x004534bc	function	fn_004534bc	tIndividualShipSystem	?vfunction44@tIndividualShipSystem@@UAEPAV1@H@Z	claim		vtable
+0x00453502	function	fn_00453502	tIndividualShipSystem	?vfunction47@tIndividualShipSystem@@UAEXH@Z	claim		vtable
+0x0045354d	function	fn_0045354d	tIndividualShipSystem	?vfunction48@tIndividualShipSystem@@UAEXH@Z	claim		vtable
+0x00453595	function	fn_00453595	tIndividualShipSystem	?vfunction49@tIndividualShipSystem@@UAEXH@Z	claim		vtable
+0x004535da	function	fn_004535da	tIndividualShipSystem	?vfunction50@tIndividualShipSystem@@UAEXH@Z	claim		vtable
+0x0045361e	function	fn_0045361e	tIndividualShipSystem	?vfunction51@tIndividualShipSystem@@UAEXXZ	claim		vtable
+0x00453645	function	fn_00453645	tIndividualShipSystem	?vfunction52@tIndividualShipSystem@@UAEXXZ	claim		vtable
+0x0045366c	function	fn_0045366c	tIndividualShipSystem	?vfunction53@tIndividualShipSystem@@UAEXH@Z	claim		vtable
+0x0045369b	function	fn_0045369b	tIndividualShipSystem	?vfunction54@tIndividualShipSystem@@UAEXH@Z	claim		vtable
+0x004536ca	function	fn_004536ca	tIndividualShipSystem	?vfunction33@tIndividualShipSystem@@UAEPAUvfunction33_result@@XZ	claim		vtable
+0x004536dc	function	fn_004536dc	tIndividualShipSystem	?vfunction34@tIndividualShipSystem@@UAEPAVtEntity@@XZ	claim		vtable
 0x0045371c	function	fn_0045371c	tIndividualShipSystem				vtable
-0x00453730	function	fn_00453730	tIndividualShipSystem				vtable
-0x00453744	function	fn_00453744	tIndividualShipSystem				vtable
-0x0045377f	function	fn_0045377f	tIndividualShipSystem				vtable
-0x004537b3	function	fn_004537b3	tIndividualShipSystem				vtable
-0x004537ca	function	fn_004537ca	tIndividualShipSystem				vtable
-0x004537e6	function	fn_004537e6	tIndividualShipSystem				vtable
-0x0045385b	function	fn_0045385b	tIndividualShipSystem				vtable
-0x004538ca	function	fn_004538ca	tIndividualShipSystem				vtable
-0x00453913	function	fn_00453913	tIndividualShipSystem				vtable
-0x0045392e	function	fn_0045392e	tIndividualShipSystem				vtable
-0x00453942	function	fn_00453942	tIndividualShipSystem				vtable
-0x004539b7	function	fn_004539b7	tIndividualShipSystem				vtable
-0x00453a34	function	fn_00453a34	tIndividualShipSystem				vtable
-0x00453a45	function	fn_00453a45	tIndividualShipSystem				vtable
-0x00453ab8	function	fn_00453ab8	tIndividualShipSystem				vtable
-0x00453aca	function	fn_00453aca	tIndividualShipSystem				vtable
-0x00453adc	function	fn_00453adc	tIndividualShipSystem				vtable
-0x00453afd	function	fn_00453afd	tIndividualShipSystem				vtable
-0x00453b2e	function	fn_00453b2e	tIndividualShipSystem				vtable
-0x00453b36	function	fn_00453b36	tIndividualShipSystem				vtable
-0x00453b49	function	fn_00453b49	tIndividualShipSystem				vtable
-0x00453b5c	function	fn_00453b5c	tIndividualShipSystem				vtable
+0x00453730	function	fn_00453730	tIndividualShipSystem	?vfunction38@tIndividualShipSystem@@UAEHXZ	claim		vtable
+0x00453744	function	fn_00453744	tIndividualShipSystem	?vfunction35@tIndividualShipSystem@@UAE_NXZ	claim		vtable
+0x0045377f	function	fn_0045377f	tIndividualShipSystem	?vfunction36@tIndividualShipSystem@@UAEEXZ	claim		vtable
+0x004537b3	function	fn_004537b3	tIndividualShipSystem	?vfunction62@tIndividualShipSystem@@UAEXXZ	claim		vtable
+0x004537ca	function	fn_004537ca	tIndividualShipSystem	?vfunction63@tIndividualShipSystem@@UAEXXZ	claim		vtable
+0x004537e6	function	fn_004537e6	tIndividualShipSystem	?vfunction70@tIndividualShipSystem@@UAEMXZ	claim		vtable
+0x0045385b	function	fn_0045385b	tIndividualShipSystem	?vfunction77@tIndividualShipSystem@@UAEXM@Z	claim		vtable
+0x004538ca	function	fn_004538ca	tIndividualShipSystem	?vfunction78@tIndividualShipSystem@@UAEXXZ	claim		vtable
+0x00453913	function	fn_00453913	tIndividualShipSystem	?vfunction80@tIndividualShipSystem@@UAEXXZ	claim		vtable
+0x0045392e	function	fn_0045392e	tIndividualShipSystem	?vfunction81@tIndividualShipSystem@@UAEXXZ	claim		vtable
+0x00453942	function	fn_00453942	tIndividualShipSystem	?vfunction72@tIndividualShipSystem@@UAEMXZ	claim		vtable
+0x004539b7	function	fn_004539b7	tIndividualShipSystem	?vfunction73@tIndividualShipSystem@@UAEMMM@Z	claim		vtable
+0x00453a34	function	fn_00453a34	tIndividualShipSystem	?vfunction74@tIndividualShipSystem@@UAEMMM@Z	claim		vtable
+0x00453a45	function	fn_00453a45	tIndividualShipSystem	?vfunction76@tIndividualShipSystem@@UAEMMM@Z	claim		vtable
+0x00453ab8	function	fn_00453ab8	tIndividualShipSystem	?vfunction25@tIndividualShipSystem@@UAE_NXZ	claim		vtable
+0x00453aca	function	fn_00453aca	tIndividualShipSystem	?vfunction26@tIndividualShipSystem@@UAE_NXZ	claim		vtable
+0x00453adc	function	fn_00453adc	tIndividualShipSystem	?vfunction31@tIndividualShipSystem@@UAE_NXZ	claim		vtable
+0x00453afd	function	fn_00453afd	tIndividualShipSystem	?vfunction32@tIndividualShipSystem@@UAE_NXZ	claim		vtable
+0x00453b2e	function	fn_00453b2e	tIndividualShipSystem	?vfunction28@tIndividualShipSystem@@UAE_NXZ	claim		vtable
+0x00453b36	function	fn_00453b36	tIndividualShipSystem	?vfunction27@tIndividualShipSystem@@UAE_NXZ	claim		vtable
+0x00453b49	function	fn_00453b49	tIndividualShipSystem	?vfunction29@tIndividualShipSystem@@UAE_NXZ	claim		vtable
+0x00453b5c	function	fn_00453b5c	tIndividualShipSystem	?vfunction30@tIndividualShipSystem@@UAE_NXZ	claim		vtable
 0x00453b6f	function	fn_00453b6f	tIndividualShipSystemList				vtable
 0x00453bd8	function	fn_00453bd8	tIndividualShipSystemList				vtable
 0x00453c0a	function	fn_00453c0a	tIndividualShipSystemList				vtable
@@ -7193,7 +7193,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ed970	function	fn_004ed970	tFx_Corpses				vtable
 0x004ed97d	function	tFx_TRBeam::scalar_deleting_destructor	tFx_TRBeam				rtti
 0x004ed999	function	fn_004ed999	tFx_Corpses				vtable
-0x004edc1e	function	fn_004edc1e					none
+0x004edc1e	function	fn_004edc1e		?fn_004edc1e@@YAPAVtFx_Corpses@@XZ	add		none
 0x004edd2f	function	fn_004edd2f		?fn_004edd2f@@YAMM@Z	claim		none
 0x004ee046	function	tFx_Disruptor::tFx_Disruptor	tFx_Disruptor				rtti
 0x004ee0aa	function	tFx_Disruptor::scalar_deleting_destructor	tFx_Disruptor				rtti
