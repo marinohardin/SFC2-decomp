@@ -13582,8 +13582,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cf49a	function	fn_005cf49a					none
 0x005cf4df	function	fn_005cf4df					none
 0x005cf50a	function	tMemberCallback<nAsyncSecurityProcedures::tChallengeClient,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncSecurityProcedures::tChallengeClient,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncSecurityProcedures::tChallengeClient,nDataStore::tBuffer_const*>				rtti
-0x005cf572	function	nAsyncSecurityProcedures::tChallengeClient::scalar_deleting_destructor	nAsyncSecurityProcedures::tChallengeClient				rtti
-0x005cf58e	function	nAsyncSecurityProcedures::tChallengeClient::~tChallengeClient	nAsyncSecurityProcedures::tChallengeClient				rtti
+0x005cf572	function	nAsyncSecurityProcedures::tChallengeClient::scalar_deleting_destructor	nAsyncSecurityProcedures::tChallengeClient	??_GtChallengeClient@nAsyncSecurityProcedures@@UAEPAXI@Z	claim		rtti
+0x005cf58e	function	nAsyncSecurityProcedures::tChallengeClient::~tChallengeClient	nAsyncSecurityProcedures::tChallengeClient	??1tChallengeClient@nAsyncSecurityProcedures@@UAE@XZ	claim		rtti
 0x005cf599	function	fn_005cf599					none
 0x005cf693	function	nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeResponse::tServerChallengeResponse	nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeResponse				rtti
 0x005cf6d4	function	nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeResponse::~tServerChallengeResponse	nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeResponse				rtti

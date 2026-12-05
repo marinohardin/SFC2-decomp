@@ -1,6 +1,20 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncSecurityProcedures__tChallengeClient.cpp
-// Functions: 0x005cf572 to 0x005cf58e, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+// Name from the exe's RTTI (.?AVtChallengeClient@nAsyncSecurityProcedures@@). Only what the
+// destructor needs is declared yet.
+namespace nAsyncSecurityProcedures
+{
+	class tChallengeClient : public nSwitch::tAsyncProcedure
+	{
+	public:
+		virtual ~tChallengeClient();
+	};
+}
+
+using namespace nAsyncSecurityProcedures;
+
+// FUNCTION: STARFLEETOP 0x005cf572
+// FUNCTION: STARFLEETOP 0x005cf58e
+tChallengeClient::~tChallengeClient()
+{
+}
