@@ -31,6 +31,7 @@ class tState_ContCampaign : public tState_RunCampaign
 public:
 	tState_ContCampaign();
 	virtual ~tState_ContCampaign();
+	virtual char *vfunction13();
 };
 
 #endif	// tState_ContCampaign_h

@@ -16,3 +16,9 @@ void* __stdcall fn_0047b30f()
 {
 	return &g_00910da0;
 }
+
+// FUNCTION: STARFLEETOP 0x0047b315
+char *tState_ContCampaign::vfunction13()
+{
+	return "ContinueCampaign";
+}
