@@ -27,3 +27,6 @@ int tCommandHelmMoveObject::vfunction1()
 {
 	return (int)new tCommandHelmMoveObject(*this);
 }
+
+// The compiler's own copy constructor, emitted for the clone above.
+// FUNCTION: STARFLEETOP 0x005247a9 ??0tCommandHelmMoveObject@@QAE@ABV0@@Z
