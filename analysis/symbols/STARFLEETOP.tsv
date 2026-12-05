@@ -10957,8 +10957,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00566f4b	function	nStoredProcedureArguments::tMetaMapHexUpdateRequest::tMetaMapHexUpdateResponse::~tMetaMapHexUpdateResponse	nStoredProcedureArguments::tMetaMapHexUpdateRequest::tMetaMapHexUpdateResponse				fid
 0x00566f80	function	nStoredProcedureArguments::tMetaMapHexUpdateRequest::tMetaMapHexUpdateResponse::scalar_deleting_destructor	nStoredProcedureArguments::tMetaMapHexUpdateRequest::tMetaMapHexUpdateResponse				fid
 0x00566fbd	function	fn_00566fbd					none
-0x00567022	function	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix::scalar_deleting_destructor	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix				rtti
-0x0056703e	function	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix::~tUpdatePoliticalTensionMatrix	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix				rtti
+0x00567022	function	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix::scalar_deleting_destructor	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix	??_GtUpdatePoliticalTensionMatrix@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0056703e	function	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix::~tUpdatePoliticalTensionMatrix	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix	??1tUpdatePoliticalTensionMatrix@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00567049	function	fn_00567049					none
 0x005671b6	function	nAsyncDatabaseProcedure::tAddPreparedMission::tAddPreparedMission	nAsyncDatabaseProcedure::tAddPreparedMission	??0tAddPreparedMission@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	claim		claim
 0x00567249	function	nAsyncDatabaseProcedure::tAddPreparedMission::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAddPreparedMission	??_GtAddPreparedMission@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
