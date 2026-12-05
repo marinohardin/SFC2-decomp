@@ -5,6 +5,12 @@
 
 #include "unsorted/tPlayerInfoPanelCreator.h"
 
+// FUNCTION: STARFLEETOP 0x005ff8d3
+tPlayerInfoPanelCreator::tPlayerInfoPanelCreator()
+	: tMetaClientCreator("PlayerInfoPanel")
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005ff940
 // FUNCTION: STARFLEETOP 0x005ff95c
 tPlayerInfoPanelCreator::~tPlayerInfoPanelCreator()
