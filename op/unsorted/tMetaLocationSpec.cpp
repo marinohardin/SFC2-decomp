@@ -18,3 +18,15 @@ tMetaLocationSpec::tMetaLocationSpec( const tMetaLocationSpec& aMetaLocationSpec
 {
 	*this = aMetaLocationSpec;
 }
+
+// FUNCTION: STARFLEETOP 0x00529af9
+tMetaLocationSpec& tMetaLocationSpec::operator= ( const tMetaLocationSpec& aMetaLocationSpec )
+{
+	if ( this != &aMetaLocationSpec )
+	{
+		fRange = aMetaLocationSpec.fRange;
+		fLocationWhoHexFlags = aMetaLocationSpec.fLocationWhoHexFlags;
+		fLocationObjectFlags = aMetaLocationSpec.fLocationObjectFlags;
+	}
+	return *this;
+}
