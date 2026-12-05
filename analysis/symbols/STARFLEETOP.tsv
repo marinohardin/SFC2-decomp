@@ -14874,7 +14874,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f4444	function	tMetaClientShipPanelCreator::~tMetaClientShipPanelCreator	tMetaClientShipPanelCreator				rtti
 0x005f4496	function	tMetaClientShipPanelCreator::scalar_deleting_destructor	tMetaClientShipPanelCreator	??_GtMetaClientShipPanelCreator@@UAEPAXI@Z	claim		rtti
 0x005f44b2	function	tMetaClientShipPanelCreator::~tMetaClientShipPanelCreator	tMetaClientShipPanelCreator	??1tMetaClientShipPanelCreator@@UAE@XZ	claim		rtti
-0x005f44bd	function	fn_005f44bd	tMetaClientShipPanelCreator				vtable
+0x005f44bd	function	fn_005f44bd	tMetaClientShipPanelCreator	?vfunction3@tMetaClientShipPanelCreator@@UAEXXZ	claim		vtable
 0x005f452a	function	tMemberCallback<nAsyncClientSupplyDockProcedures::tCharacterChanged,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientSupplyDockProcedures::tCharacterChanged,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientSupplyDockProcedures::tCharacterChanged,nDataStore::tBuffer_const*>				rtti
 0x005f45be	function	nAsyncClientSupplyDockProcedures::tCharacterChanged::scalar_deleting_destructor	nAsyncClientSupplyDockProcedures::tCharacterChanged				rtti
 0x005f45da	function	nAsyncClientSupplyDockProcedures::tCharacterChanged::~tCharacterChanged	nAsyncClientSupplyDockProcedures::tCharacterChanged				rtti
