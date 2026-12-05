@@ -15148,8 +15148,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fcce2	function	fn_005fcce2					none
 0x005fce42	function	fn_005fce42					none
 0x005fd0ab	function	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterMedalsChanged,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tCharacterMedalsChanged,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterMedalsChanged,nDataStore::tBuffer_const*>				rtti
-0x005fd134	function	nAsyncClientPlayerProcedures::tCharacterMedalsChanged::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterMedalsChanged				rtti
-0x005fd150	function	nAsyncClientPlayerProcedures::tCharacterMedalsChanged::~tCharacterMedalsChanged	nAsyncClientPlayerProcedures::tCharacterMedalsChanged				rtti
+0x005fd134	function	nAsyncClientPlayerProcedures::tCharacterMedalsChanged::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterMedalsChanged	??_GtCharacterMedalsChanged@nAsyncClientPlayerProcedures@@UAEPAXI@Z	claim		rtti
+0x005fd150	function	nAsyncClientPlayerProcedures::tCharacterMedalsChanged::~tCharacterMedalsChanged	nAsyncClientPlayerProcedures::tCharacterMedalsChanged	??1tCharacterMedalsChanged@nAsyncClientPlayerProcedures@@UAE@XZ	claim		rtti
 0x005fd15b	function	fn_005fd15b					none
 0x005fd2b0	function	fn_005fd2b0					none
 0x005fd3c1	function	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterPrestigeChanged,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tCharacterPrestigeChanged,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterPrestigeChanged,nDataStore::tBuffer_const*>				rtti
