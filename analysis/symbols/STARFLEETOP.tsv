@@ -13757,8 +13757,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d491c	function	fn_005d491c					none
 0x005d4943	function	fn_005d4943					none
 0x005d49ad	function	tServerStats::tServerStats	tServerStats				rtti
-0x005d4a4f	function	tServerStats::scalar_deleting_destructor	tServerStats				rtti
-0x005d4a6b	function	tServerStats::~tServerStats	tServerStats				rtti
+0x005d4a4f	function	tServerStats::scalar_deleting_destructor	tServerStats	??_GtServerStats@@UAEPAXI@Z	claim		rtti
+0x005d4a6b	function	tServerStats::~tServerStats	tServerStats	??1tServerStats@@UAE@XZ	claim		rtti
 0x005d4a81	function	fn_005d4a81					none
 0x005d4ac6	function	tServerWatchdog::tServerWatchdog	tServerWatchdog				rtti
 0x005d4b34	function	tServerWatchdog::scalar_deleting_destructor	tServerWatchdog				rtti

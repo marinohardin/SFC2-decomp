@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tServerStats.cpp
-// Functions: 0x005d49ad to 0x005d4a6b, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Common/AutoPtr.h"
+
+// HYPOTHESIS: the member is a std::auto_ptr (an owns flag followed by the pointer, deleted
+// when the flag is set); its name and element type are not evidenced.
+class tServerStats
+{
+public:
+	virtual ~tServerStats();
+
+	std::auto_ptr<char> field_4;
+};
+
+// FUNCTION: STARFLEETOP 0x005d4a4f
+// FUNCTION: STARFLEETOP 0x005d4a6b
+tServerStats::~tServerStats()
+{
+}
