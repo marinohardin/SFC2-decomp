@@ -2210,7 +2210,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043c96c	function	tSecurityOfficerSystem::tSecurityOfficerSystem	tSecurityOfficerSystem				rtti
 0x0043c9a4	function	tSecurityOfficerSystem::scalar_deleting_destructor	tSecurityOfficerSystem				rtti
 0x0043c9c0	function	tSecurityOfficerSystem::~tSecurityOfficerSystem	tSecurityOfficerSystem				rtti
-0x0043ca04	function	fn_0043ca04					none
+0x0043ca04	function	fn_0043ca04		?fn_0043ca04@tSecurityOfficerSystem@@QAE_NH@Z	claim		none
 0x0043ca2b	function	fn_0043ca2b					none
 0x0043ca94	function	fn_0043ca94	tSecurityOfficerSystem				vtable
 0x0043ccf9	function	tWeaponsOfficerSystem::tWeaponsOfficerSystem	tWeaponsOfficerSystem				rtti
