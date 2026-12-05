@@ -5,6 +5,7 @@
 
 #include <string>
 
+// FUNCTION: STARFLEETOP 0x005e2106
 // FUNCTION: STARFLEETOP 0x005e20d3
 std::string g_00c38dd8 = "MapCompass";
 
