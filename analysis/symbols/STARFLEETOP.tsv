@@ -10804,8 +10804,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00560f46	function	fn_00560f46					none
 0x005610f5	function	CryptoPP::GF2NP::IsUnit	CryptoPP::GF2NP				sdk
 0x00561106	function	fn_00561106					none
-0x0056116b	function	nAsyncDatabaseProcedure::tGetAllHumanCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetAllHumanCharacters				rtti
-0x00561187	function	nAsyncDatabaseProcedure::tGetAllHumanCharacters::~tGetAllHumanCharacters	nAsyncDatabaseProcedure::tGetAllHumanCharacters				rtti
+0x0056116b	function	nAsyncDatabaseProcedure::tGetAllHumanCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetAllHumanCharacters	??_GtGetAllHumanCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00561187	function	nAsyncDatabaseProcedure::tGetAllHumanCharacters::~tGetAllHumanCharacters	nAsyncDatabaseProcedure::tGetAllHumanCharacters	??1tGetAllHumanCharacters@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00561192	function	fn_00561192					none
 0x00561330	function	fn_00561330					none
 0x005613a2	function	fn_005613a2					none
