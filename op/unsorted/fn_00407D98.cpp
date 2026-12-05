@@ -31,6 +31,7 @@ public:
 	long fn_00407e07();
 	long fn_00407e0e();
 	long fn_00407e15();
+	long fn_00407e1c();
 
 	char m_00[0x654];
 	long m_654;
@@ -102,4 +103,10 @@ long fn_00407db2_Object::fn_00407e0e()
 long fn_00407db2_Object::fn_00407e15()
 {
 	return m_660;
+}
+
+// FUNCTION: STARFLEETOP 0x00407e1c
+long fn_00407db2_Object::fn_00407e1c()
+{
+	return m_664;
 }
