@@ -10942,8 +10942,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00566837	function	fn_00566837					none
 0x0056691f	function	fn_0056691f					none
 0x0056695b	function	fn_0056695b					none
-0x005669c0	function	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes				rtti
-0x005669dc	function	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes::~tStoreAllMetaMapHexes	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes				rtti
+0x005669c0	function	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes	??_GtStoreAllMetaMapHexes@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x005669dc	function	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes::~tStoreAllMetaMapHexes	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes	??1tStoreAllMetaMapHexes@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x005669e7	function	fn_005669e7					none
 0x00566b03	function	fn_00566b03					none
 0x00566b68	function	nAsyncDatabaseProcedure::tStoreMetaMapDesc::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreMetaMapDesc				rtti
