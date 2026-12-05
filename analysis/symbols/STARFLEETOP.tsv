@@ -14893,8 +14893,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f4827	function	fn_005f4827					none
 0x005f4855	function	tMemberCallback<nAsyncClientSecurityProcedures::tInitialize,nDataStore::tBuffer_const*>::scalar_deleting_destructor	tMemberCallback<nAsyncClientSecurityProcedures::tInitialize,nDataStore::tBuffer_const*>				rtti
 0x005f48a9	function	tMemberCallback<nAsyncClientSupplyDockProcedures::tUpdateStoresResponse,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientSupplyDockProcedures::tUpdateStoresResponse,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientSupplyDockProcedures::tUpdateStoresResponse,nDataStore::tBuffer_const*>				rtti
-0x005f493d	function	nAsyncClientSupplyDockProcedures::tUpdateStoresResponse::scalar_deleting_destructor	nAsyncClientSupplyDockProcedures::tUpdateStoresResponse				rtti
-0x005f4959	function	nAsyncClientSupplyDockProcedures::tUpdateStoresResponse::~tUpdateStoresResponse	nAsyncClientSupplyDockProcedures::tUpdateStoresResponse				rtti
+0x005f493d	function	nAsyncClientSupplyDockProcedures::tUpdateStoresResponse::scalar_deleting_destructor	nAsyncClientSupplyDockProcedures::tUpdateStoresResponse	??_GtUpdateStoresResponse@nAsyncClientSupplyDockProcedures@@UAEPAXI@Z	claim		rtti
+0x005f4959	function	nAsyncClientSupplyDockProcedures::tUpdateStoresResponse::~tUpdateStoresResponse	nAsyncClientSupplyDockProcedures::tUpdateStoresResponse	??1tUpdateStoresResponse@nAsyncClientSupplyDockProcedures@@UAE@XZ	claim		rtti
 0x005f4964	function	fn_005f4964					none
 0x005f49d4	function	fn_005f49d4					none
 0x005f49f5	function	fn_005f49f5					none
