@@ -11045,8 +11045,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0056bb31	function	fn_0056bb31					none
 0x0056bda8	function	fn_0056bda8					none
 0x0056bdf6	function	fn_0056bdf6					none
-0x0056be5b	function	nAsyncDatabaseProcedure::tScrapShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tScrapShips				rtti
-0x0056be77	function	nAsyncDatabaseProcedure::tScrapShips::~tScrapShips	nAsyncDatabaseProcedure::tScrapShips				rtti
+0x0056be5b	function	nAsyncDatabaseProcedure::tScrapShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tScrapShips	??_GtScrapShips@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0056be77	function	nAsyncDatabaseProcedure::tScrapShips::~tScrapShips	nAsyncDatabaseProcedure::tScrapShips	??1tScrapShips@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x0056be82	function	fn_0056be82					none
 0x0056bfa8	function	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::tAsyncDatabaseSingle	nAsyncDatabaseProcedure::tAsyncDatabaseSingle				rtti
 0x0056c127	function	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAsyncDatabaseSingle				rtti
