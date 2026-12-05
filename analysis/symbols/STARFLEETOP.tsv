@@ -10799,8 +10799,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005609e3	function	nAsyncDatabaseProcedure::tCreateCharacter::~tCreateCharacter	nAsyncDatabaseProcedure::tCreateCharacter	??1tCreateCharacter@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x005609ee	function	fn_005609ee					none
 0x00560eba	function	fn_00560eba					none
-0x00560f1f	function	nAsyncDatabaseProcedure::tFindCharacterByLogOn::scalar_deleting_destructor	nAsyncDatabaseProcedure::tFindCharacterByLogOn				rtti
-0x00560f3b	function	nAsyncDatabaseProcedure::tFindCharacterByLogOn::~tFindCharacterByLogOn	nAsyncDatabaseProcedure::tFindCharacterByLogOn				rtti
+0x00560f1f	function	nAsyncDatabaseProcedure::tFindCharacterByLogOn::scalar_deleting_destructor	nAsyncDatabaseProcedure::tFindCharacterByLogOn	??_GtFindCharacterByLogOn@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00560f3b	function	nAsyncDatabaseProcedure::tFindCharacterByLogOn::~tFindCharacterByLogOn	nAsyncDatabaseProcedure::tFindCharacterByLogOn	??1tFindCharacterByLogOn@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00560f46	function	fn_00560f46					none
 0x005610f5	function	CryptoPP::GF2NP::IsUnit	CryptoPP::GF2NP				sdk
 0x00561106	function	fn_00561106					none
