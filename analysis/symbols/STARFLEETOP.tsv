@@ -9542,7 +9542,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00546e56	function	fn_00546e56	tNewsStory				vtable
 0x00546f7b	function	fn_00546f7b	tNewsStory				vtable
 0x00547100	function	fn_00547100	tNewsStory	?SQLFieldNames@tNewsStory@@UBEPBDXZ	claim		vtable
-0x00547106	function	fn_00547106	tNewsStory				vtable
+0x00547106	function	fn_00547106	tNewsStory	?SQLTableName@tNewsStory@@UBEPBDXZ	claim		vtable
 0x0054710c	function	fn_0054710c					none
 0x0054715e	function	fn_0054715e					none
 0x0054716f	function	fn_0054716f					none

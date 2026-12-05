@@ -30,6 +30,7 @@ public:
 		long fField10;
 	};
 
+	virtual const char* SQLTableName() const;
 	virtual const char* SQLFieldNames() const;
 
 	// HYPOTHESIS: a non-virtual accessor that returns a tID; 0x0056d874 queries on it.
