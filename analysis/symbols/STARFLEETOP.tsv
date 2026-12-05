@@ -654,7 +654,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004110ee	function	fn_004110ee					none
 0x00411166	function	fn_00411166	tEntity_Astral_Sun				vtable
 0x004113d5	function	fn_004113d5					none
-0x00411424	function	fn_00411424	tEntity_Astral_Hypermass				vtable
+0x00411424	function	fn_00411424	tEntity_Astral_Hypermass	?vfunction18@tEntity_Astral_Hypermass@@UAEHXZ	claim		vtable
 0x00411428	function	tEntity_Astral_Hypermass::scalar_deleting_destructor	tEntity_Astral_Hypermass				rtti
 0x00411444	function	tEntity_Astral_Hypermass::~tEntity_Astral_Hypermass	tEntity_Astral_Hypermass				rtti
 0x00411497	function	fn_00411497	tEntity_Astral_Hypermass				vtable
