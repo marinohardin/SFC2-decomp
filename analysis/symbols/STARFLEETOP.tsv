@@ -3881,7 +3881,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047c3ef	function	fn_0047c3ef	tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen				vtable
 0x0047c4fb	function	fn_0047c4fb	tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen				vtable
 0x0047cb87	function	fn_0047cb87	tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen				vtable
-0x0047cc02	function	fn_0047cc02	tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen				vtable
+0x0047cc02	function	fn_0047cc02	tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen	?vfunction13@tState_SingleCampaignScreen@tState_Namespace_SingleCampaignScreen@@UAEPADXZ	claim		vtable
 0x0047cc08	function	tValueI<tString>::tValueI<tString>_Constructor_or_Destructor	tValueI<tString>				rtti
 0x0047cd54	function	fn_0047cd54					none
 0x0047cdb2	function	fn_0047cdb2					none
