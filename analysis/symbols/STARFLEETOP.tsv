@@ -13230,8 +13230,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c575f	function	tMapWatchdog::~tMapWatchdog	tMapWatchdog				rtti
 0x005c576a	function	fn_005c576a	tMapWatchdog				vtable
 0x005c57e1	function	tMemberCallback<nAsyncTimeProcedures::tCauseTurnBreak,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncTimeProcedures::tCauseTurnBreak,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncTimeProcedures::tCauseTurnBreak,nDataStore::tBuffer_const*>				rtti
-0x005c5849	function	nAsyncTimeProcedures::tCauseTurnBreak::scalar_deleting_destructor	nAsyncTimeProcedures::tCauseTurnBreak				rtti
-0x005c5865	function	nAsyncTimeProcedures::tCauseTurnBreak::~tCauseTurnBreak	nAsyncTimeProcedures::tCauseTurnBreak				rtti
+0x005c5849	function	nAsyncTimeProcedures::tCauseTurnBreak::scalar_deleting_destructor	nAsyncTimeProcedures::tCauseTurnBreak	??_GtCauseTurnBreak@nAsyncTimeProcedures@@UAEPAXI@Z	claim		rtti
+0x005c5865	function	nAsyncTimeProcedures::tCauseTurnBreak::~tCauseTurnBreak	nAsyncTimeProcedures::tCauseTurnBreak	??1tCauseTurnBreak@nAsyncTimeProcedures@@UAE@XZ	claim		rtti
 0x005c5870	function	fn_005c5870					none
 0x005c5935	function	tMemberCallback<nAsyncTimeProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncTimeProcedures::tInitialize,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncTimeProcedures::tInitialize,nDataStore::tBuffer_const*>				rtti
 0x005c5a05	function	nAsyncTimeProcedures::tInitialize::scalar_deleting_destructor	nAsyncTimeProcedures::tInitialize	??_GtInitialize@nAsyncTimeProcedures@@UAEPAXI@Z	claim		rtti
