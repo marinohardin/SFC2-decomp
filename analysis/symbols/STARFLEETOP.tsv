@@ -676,7 +676,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004118d6	function	tEntity_Astral_Organian::~tEntity_Astral_Organian	tEntity_Astral_Organian	??1tEntity_Astral_Organian@@UAE@XZ	claim		rtti
 0x00411929	function	fn_00411929	tEntity_Astral_WormHole				vtable
 0x00411951	function	fn_00411951					none
-0x00411995	function	fn_00411995	tEntity_Astral_Pulsar				vtable
+0x00411995	function	fn_00411995	tEntity_Astral_Pulsar	?vfunction18@tEntity_Astral_Pulsar@@UAEHXZ	claim		vtable
 0x00411999	function	tEntity_Astral_Pulsar::scalar_deleting_destructor	tEntity_Astral_Pulsar				rtti
 0x004119b5	function	tEntity_Astral_Pulsar::~tEntity_Astral_Pulsar	tEntity_Astral_Pulsar				rtti
 0x00411a08	function	fn_00411a08	tEntity_Astral_Hypermass				vtable
