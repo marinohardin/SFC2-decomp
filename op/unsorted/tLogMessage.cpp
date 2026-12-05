@@ -10,6 +10,7 @@
 class tLogMessage
 {
 public:
+	tLogMessage();
 	virtual ~tLogMessage();
 
 	tLogMessage *field_04;
@@ -18,6 +19,15 @@ public:
 	int field_10;
 	tString field_14;
 };
+
+// The symbol table lists this address as a destructor; the code constructs the object (it sets the
+// vftable, constructs field_14 and returns this).
+// FUNCTION: STARFLEETOP 0x0060cd2b
+tLogMessage::tLogMessage()
+{
+	field_04 = field_08 = 0;
+	field_14 = "";
+}
 
 // FUNCTION: STARFLEETOP 0x0060cd74
 // FUNCTION: STARFLEETOP 0x0060cd90

@@ -15696,7 +15696,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060ca9e	function	fn_0060ca9e		?fn_0060ca9e@tObject_0090b730@@QAEHXZ	claim		none
 0x0060cac6	function	fn_0060cac6		?fn_0060cac6@tObject_0090b730@@QAEXXZ	claim		none
 0x0060cb1b	function	tNetMsg_kTeamScriptDescription::~tNetMsg_kTeamScriptDescription	tNetMsg_kTeamScriptDescription	?fn_0060cb1b@tObject_0090b730@@QAEXXZ	claim		rtti
-0x0060cd2b	function	tLogMessage::~tLogMessage	tLogMessage				rtti
+0x0060cd2b	function	tLogMessage::~tLogMessage	tLogMessage	??0tLogMessage@@QAE@XZ	claim		rtti
 0x0060cd74	function	tLogMessage::scalar_deleting_destructor	tLogMessage	??_GtLogMessage@@UAEPAXI@Z	claim		rtti
 0x0060cd90	function	tLogMessage::~tLogMessage	tLogMessage	??1tLogMessage@@UAE@XZ	claim		rtti
 0x0060cdb8	function	fn_0060cdb8	tSupplyDockItem				vtable
