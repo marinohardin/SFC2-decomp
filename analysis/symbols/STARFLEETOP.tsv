@@ -9119,7 +9119,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053ae53	function	tPoliticalTensionMatrix::tPoliticalTensionMatrix	tPoliticalTensionMatrix	??0tPoliticalTensionMatrix@@QAE@XZ	claim		rtti
 0x0053ae90	function	tPoliticalTensionMatrix::scalar_deleting_destructor	tPoliticalTensionMatrix				fid
 0x0053aeac	function	tPoliticalTensionMatrix::~tPoliticalTensionMatrix	tPoliticalTensionMatrix				fid
-0x0053aee1	function	fn_0053aee1	tPoliticalTensionMatrix				vtable
+0x0053aee1	function	fn_0053aee1	tPoliticalTensionMatrix	?StreamOut@tPoliticalTensionMatrix@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0053afa8	function	fn_0053afa8	tPoliticalTensionMatrix				vtable
 0x0053b120	function	fn_0053b120	tPoliticalTensionMatrix				vtable
 0x0053b216	function	nDataStore::tBuffer::tBuffer	nDataStore::tBuffer				rtti
@@ -9897,7 +9897,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054eee0	function	nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequest	nStoredProcedureArguments::tTakeCensusRequest				rtti
 0x0054ef44	function	nStoredProcedureArguments::tTakeCensusRequest::~tTakeCensusRequest	nStoredProcedureArguments::tTakeCensusRequest				rtti
 0x0054ef4f	function	fn_0054ef4f	nStoredProcedureArguments::tTakeCensusRequest				vtable
-0x0054ef79	function	fn_0054ef79					none
+0x0054ef79	function	fn_0054ef79		??6tOutput@nDataStore@@QAEAAV01@G@Z	add		none
 0x0054ef9a	function	fn_0054ef9a	nStoredProcedureArguments::tTakeCensusRequest				vtable
 0x0054efc2	function	fn_0054efc2					none
 0x0054efe0	function	fn_0054efe0					none
