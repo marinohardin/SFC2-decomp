@@ -7089,7 +7089,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ea775	function	fn_004ea775	tPPD				vtable
 0x004ea7e3	function	fn_004ea7e3	tPPD				vtable
 0x004ea91f	function	fn_004ea91f	tPPD				vtable
-0x004ea993	function	fn_004ea993	tPPD				vtable
+0x004ea993	function	fn_004ea993	tPPD	?vfunction114@tPPD@@UAEMEHH@Z	claim		vtable
 0x004ea9b9	function	fn_004ea9b9	tPPD				vtable
 0x004ea9df	function	fn_004ea9df	tPPD				vtable
 0x004eaa05	function	fn_004eaa05	tPPD				vtable

@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tPPD.cpp
-// Functions: 0x004ea5d7 to 0x004eac4d, 14 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tPPD.h"
+
+// HYPOTHESIS: a byte table of seven entries, indexed by vfunction114's first argument.
+extern unsigned char g_00857508[];
+
+// FUNCTION: STARFLEETOP 0x004ea993
+float tPPD::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+	if (param_1 >= 7)
+		return 0.0f;
+	return g_00857508[param_1];
+}
