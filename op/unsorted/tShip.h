@@ -150,6 +150,7 @@ public:
 	virtual ~tShip();
 
 	virtual const char* SQLTableName() const;
+	virtual const char* SQLFieldNames() const;
 
 	// HYPOTHESIS: a four-byte member getter; identical getters fold to this address.
 	int fn_00410223() const;
