@@ -1057,7 +1057,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00420d0b	function	fn_00420d0b	tEntity_ProximityDetonation				vtable
 0x00420d52	function	fn_00420d52	tEntity_Shockwave				vtable
 0x00420dce	function	tEntity_ADDBlast::tEntity_ADDBlast	tEntity_ADDBlast				rtti
-0x00420e46	function	fn_00420e46	tEntity_ADDBlast				vtable
+0x00420e46	function	fn_00420e46	tEntity_ADDBlast	?vfunction18@tEntity_ADDBlast@@UAEHXZ	claim		vtable
 0x00420e4a	function	tEntity_ADDBlast::scalar_deleting_destructor	tEntity_ADDBlast				rtti
 0x00420e66	function	tEntity_ADDBlast::~tEntity_ADDBlast	tEntity_ADDBlast				rtti
 0x00420ecb	function	fn_00420ecb	tEntity_ADDBlast				vtable
