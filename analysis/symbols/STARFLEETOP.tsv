@@ -3872,7 +3872,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047c100	function	fn_0047c100					none
 0x0047c10a	function	fn_0047c10a					none
 0x0047c120	function	tState_Namespace_Setup::tState_Setup::~tState_Setup	tState_Namespace_Setup::tState_Setup				fid
-0x0047c155	function	tState_Namespace_Setup::tState_Setup::tState_Setup	tState_Namespace_Setup::tState_Setup				rtti
+0x0047c155	function	tState_Namespace_Setup::tState_Setup::tState_Setup	tState_Namespace_Setup::tState_Setup	??0tState_Setup@tState_Namespace_Setup@@QAE@XZ	add		rtti
 0x0047c17b	function	tState_Namespace_Setup::tState_Setup::scalar_deleting_destructor	tState_Namespace_Setup::tState_Setup				fid
 0x0047c197	function	fn_0047c197					none
 0x0047c1d5	function	tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>::tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>	tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>				rtti
