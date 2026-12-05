@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tEntity_Transporter.cpp
-// Functions: 0x0041beee to 0x0041c0b9, 7 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tEntity_Transporter.cpp: tEntity_Transporter, a transporter entity.
+
+#include "unsorted/tEntity.h"
+
+// HYPOTHESIS: the base is tEntity, or a class between them; only the members this unit's matched
+// functions need are declared.
+class tEntity_Transporter : public tEntity
+{
+public:
+	virtual int vfunction18();
+};
+
+// FUNCTION: STARFLEETOP 0x0041bf64
+int tEntity_Transporter::vfunction18()
+{
+	return 15;
+}
