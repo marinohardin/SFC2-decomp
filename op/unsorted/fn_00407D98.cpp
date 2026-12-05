@@ -17,16 +17,13 @@ public:
 	long m_18;
 };
 
-// HYPOTHESIS: no evidence names the class of the accessors from 0x00407db2 on, nor ties it to
+// HYPOTHESIS: no evidence names the class of the getters from 0x00407e00 on, nor ties it to
 // the classes above; sized only as far as the bytes need. The member's type is a 32-bit value.
+// The setters 0x00407db2-0x00407df3, which write the same fields, are declared on
+// fn_004026ec_Dest in unsorted/fn_00402000.cpp, so this may be that class.
 class fn_00407db2_Object
 {
 public:
-	void fn_00407dbf( long value );
-	void fn_00407dcc( long value );
-	void fn_00407dd9( long value );
-	void fn_00407de6( long value );
-	void fn_00407df3( long value );
 	long fn_00407e00();
 	long fn_00407e07();
 	long fn_00407e0e();
@@ -50,36 +47,6 @@ long fn_00407d98_Object::fn_00407d98( fn_00407e2a_Object* object )
 		return object->fn_00407e2a( m_18 );
 	else
 		return 0;
-}
-
-// FUNCTION: STARFLEETOP 0x00407dbf
-void fn_00407db2_Object::fn_00407dbf( long value )
-{
-	m_658 = value;
-}
-
-// FUNCTION: STARFLEETOP 0x00407dcc
-void fn_00407db2_Object::fn_00407dcc( long value )
-{
-	m_65c = value;
-}
-
-// FUNCTION: STARFLEETOP 0x00407dd9
-void fn_00407db2_Object::fn_00407dd9( long value )
-{
-	m_660 = value;
-}
-
-// FUNCTION: STARFLEETOP 0x00407de6
-void fn_00407db2_Object::fn_00407de6( long value )
-{
-	m_664 = value;
-}
-
-// FUNCTION: STARFLEETOP 0x00407df3
-void fn_00407db2_Object::fn_00407df3( long value )
-{
-	m_668 = value;
 }
 
 // FUNCTION: STARFLEETOP 0x00407e00
