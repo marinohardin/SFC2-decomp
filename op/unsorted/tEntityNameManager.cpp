@@ -13,6 +13,8 @@ public:
 	// HYPOTHESIS: listed in this class's vtable; the slot (perhaps an override of mDone) is not confirmed.
 	virtual void fn_00424d0d();
 
+	void fn_00424cfa();
+
 	char field_44[4];
 	std::vector<tString> field_48;
 };
@@ -22,4 +24,13 @@ public:
 tEntityNameManager::~tEntityNameManager()
 {
 	fn_00424d0d();
+}
+
+// HYPOTHESIS: a member of this class: it sits among its functions, reads the untouched bytes at
+// +0x44 as a flag and calls vtable slot 3, mLoadStringFile's file-name form.
+// FUNCTION: STARFLEETOP 0x00424cfa
+void tEntityNameManager::fn_00424cfa()
+{
+	if (!field_44[0])
+		mLoadStringFile("assets/strings/shipnames.txt", false);
 }
