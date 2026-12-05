@@ -2295,9 +2295,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043f651	function	fn_0043f651	tSensorGroupSystem	?vfunction90@tSensorGroupSystem@@UAEMMH@Z	claim		none
 0x0043f6c3	function	fn_0043f6c3	tSensorGroupSystem	?vfunction91@tSensorGroupSystem@@UAEXIH@Z	claim		none
 0x0043f71b	function	fn_0043f71b		?fn_0043f71b@tSensorGroupSystem@@QAEXHH@Z	callers		none
-0x0043f946	function	tShieldSystem::tShieldSystem	tShieldSystem	??0tShieldSystem@@QAE@PAVfn_owner_type@@PAVtIndividualShipSystem@@PBUtShipSystemEntry@@H@Z	callers		rtti
-0x0043fa24	function	fn_0043fa24	tShieldSystem				vtable
-0x0043fa2b	function	fn_0043fa2b	tShieldSystem				vtable
+0x0043f946	function	tShieldSystem::tShieldSystem	tShieldSystem	??0tShieldSystem@@QAE@PAVfn_owner_type@@PAVtIndividualShipSystem@@PBUtShipSystemEntry@@H@Z	claim		rtti
+0x0043fa24	function	fn_0043fa24	tShieldSystem	?vfunction108@tShieldSystem@@UAE_NXZ	claim		vtable
+0x0043fa2b	function	fn_0043fa2b	tShieldSystem	?vfunction109@tShieldSystem@@UAE_NXZ	claim		vtable
 0x0043fa4a	function	fn_0043fa4a	tEntityWayPntMarker				vtable
 0x0043fa4e	function	fn_0043fa4e	tShieldSystem	?vfunction52@tShieldSystem@@UAEXXZ	claim		none
 0x0043fa6a	function	fn_0043fa6a	tShieldSystem	?vfunction54@tShieldSystem@@UAEXH@Z	claim		none
@@ -5705,7 +5705,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c7b45	function	fn_004c7b45		?fn_004c7b45@fn_004c7b45_Object@@QAEXXZ	claim		none
 0x004c7c18	function	fn_004c7c18		?fn_004c7c18@@YAPAVtObjBase@@PAVfn_004c7b45_Object@@PAE@Z	add		none
 0x004c7ca6	function	tScrollBarButton::tScrollBarButton	tScrollBarButton	??0tScrollBarButton@@QAE@XZ	claim		claim
-0x004c7cec	function	fn_004c7cec	tPushBtnBase				vtable
+0x004c7cec	function	fn_004c7cec	tPushBtnBase	?vfunction41@tPushBtnBase@@UAEPAXXZ	claim		vtable
 0x004c7cf2	function	tPushBtn::tPushBtn	tPushBtn	??0tPushBtn@@QAE@XZ	claim		claim
 0x004c7d36	function	tNotifiee::~tNotifiee	tNotifiee				rtti
 0x004c7d96	function	tActionUser::scalar_deleting_destructor	tActionUser				rtti
@@ -6767,7 +6767,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e0900	function	fn_004e0900	tHeavy_Photon_Creator	?vfunction3@tHeavy_Photon_Creator@@UAEPADXZ	claim		none
 0x004e0906	function	fn_004e0906	tHeavy_Photon_Creator	?vfunction2@tHeavy_Photon_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e09c4	function	fn_004e09c4					none
-0x004e0a02	function	fn_004e0a02	tFusionCannon				vtable
+0x004e0a02	function	fn_004e0a02	tFusionCannon	?vfunction146@tFusionCannon@@UAEHXZ	claim		vtable
 0x004e0a0a	function	fn_004e0a0a	tHellbore				vtable
 0x004e0a4f	function	tHellbore::tHellbore	tHellbore	??0tHellbore@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004e0b10	function	fn_004e0b10	tHellbore				vtable
@@ -9834,7 +9834,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054df93	function	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveRequest	nStoredProcedureArguments::tMetaMapMoveRequest				rtti
 0x0054e023	function	fn_0054e023	nStoredProcedureArguments::tMetaMapMoveRequest				vtable
 0x0054e058	function	fn_0054e058	nStoredProcedureArguments::tMetaMapMoveRequest				vtable
-0x0054e0af	function	fn_0054e0af	tCompressedPosition				vtable
+0x0054e0af	function	fn_0054e0af	tCompressedPosition	?StreamOut@tCompressedPosition@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0054e0c8	function	nStoredProcedureArguments::tMetaMapSizeRequest::tMetaMapSizeRequest	nStoredProcedureArguments::tMetaMapSizeRequest				rtti
 0x0054e0da	function	nStoredProcedureArguments::tMetaMapSizeRequest::tMetaMapSizeRequest	nStoredProcedureArguments::tMetaMapSizeRequest				rtti
 0x0054e14f	function	nStoredProcedureArguments::tMoveAIRequest::tMoveAIRequest	nStoredProcedureArguments::tMoveAIRequest				rtti
