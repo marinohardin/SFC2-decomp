@@ -9169,9 +9169,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053ccd0	function	tMissionCompleteResults::scalar_deleting_destructor	tMissionCompleteResults	??_GtMissionCompleteResults@@UAEPAXI@Z	claim		rtti
 0x0053ccec	function	tMissionCompleteResults::~tMissionCompleteResults	tMissionCompleteResults	??1tMissionCompleteResults@@UAE@XZ	callers		rtti
 0x0053cd36	function	fn_0053cd36	tMissionCompleteResults	?StreamOut@tMissionCompleteResults@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
-0x0053cd54	function	fn_0053cd54	tMissionCompleteResults				vtable
+0x0053cd54	function	fn_0053cd54	tMissionCompleteResults	?StreamIn@tMissionCompleteResults@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0053cd72	function	fn_0053cd72		?fn_0053cd72@@YAAAVtOutput@nDataStore@@AAV12@ABV?$vector@VtObject_0053d20b@@V?$allocator@VtObject_0053d20b@@@std@@@std@@@Z	add		none
-0x0053cdcb	function	fn_0053cdcb					none
+0x0053cdcb	function	fn_0053cdcb		?fn_0053cdcb@@YAAAVtInput@nDataStore@@AAV12@AAV?$vector@VtObject_0053d20b@@V?$allocator@VtObject_0053d20b@@@std@@@std@@@Z	add		none
 0x0053ce5f	function	fn_0053ce5f					none
 0x0053cf1f	function	fn_0053cf1f					none
 0x0053cf30	function	fn_0053cf30					none

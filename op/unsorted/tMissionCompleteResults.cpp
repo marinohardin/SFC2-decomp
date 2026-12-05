@@ -1,6 +1,7 @@
 // tMissionCompleteResults (original file unknown).
 
 #include "unsorted/tMissionCompleteResults.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
 // MATCH-ONLY: written out of line to carry the deleting destructor's claim. The empty body is the
@@ -17,4 +18,11 @@ void tMissionCompleteResults::StreamOut( nDataStore::tOutput& output ) const
 	// MATCH-ONLY: the cast; tHexPoint is a tStreamable in the exe, and tHexPoint.h does not
 	// declare that base yet.
 	fn_0053cd72( output << *(const nDataStore::tStreamable*)&m_0c, m_20 );
+}
+
+// FUNCTION: STARFLEETOP 0x0053cd54
+void tMissionCompleteResults::StreamIn( nDataStore::tInput& input )
+{
+	// MATCH-ONLY: the cast, as in StreamOut.
+	fn_0053cdcb( input >> *(nDataStore::tStreamable*)&m_0c, m_20 );
 }
