@@ -12,7 +12,9 @@ inputs:
 # or in a Docker image built from toolchain/ (on the Linux runner, and the scheduled audit).
 # `auto` picks from the runner's OS, which a job cannot read in its runs-on or its env; the
 # choice is written to $GITHUB_ENV as HARNESS_COMPILER, so the job's later steps compile with
-# the compiler this step checked. Keep two rules whatever is added later:
+# the compiler this step checked. The harness's default objdiff is the Mac build: the Linux
+# runner sets OBJDIFF to the Linux build in its own environment (CONTRIBUTING.md, "What you
+# need"), outside the repository. Keep two rules whatever is added later:
 # - pin versions from a file in the repository, never "latest";
 # - on a self-hosted runner, keep caches and stores under $RUNNER_TOOL_CACHE or $RUNNER_TEMP,
 #   never in the home directory, because several runners on one machine share a home directory.
