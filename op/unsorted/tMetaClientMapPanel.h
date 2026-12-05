@@ -85,6 +85,8 @@ public:
 class tMetaClientMapPanel
 {
 public:
+	// HYPOTHESIS: 0x005e4dec is this constructor: tMetaClientMapPanelCreator builds a 0x1e4-byte object with it (0x005eb7b8) and it sits just before this class's destructors.
+	tMetaClientMapPanel();
 	virtual void vfunction0();
 	virtual void vfunction1();
 	virtual void vfunction2();
