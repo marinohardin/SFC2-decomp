@@ -13656,8 +13656,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d137a	function	fn_005d137a					none
 0x005d1413	function	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse::tCampaignInfoResponse	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse				rtti
 0x005d14e4	function	tMemberCallback<nAsyncInfoProcedures::tRequestInfo,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncInfoProcedures::tRequestInfo,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncInfoProcedures::tRequestInfo,nDataStore::tBuffer_const*>				rtti
-0x005d1575	function	nAsyncInfoProcedures::tRequestInfo::scalar_deleting_destructor	nAsyncInfoProcedures::tRequestInfo				rtti
-0x005d1591	function	nAsyncInfoProcedures::tRequestInfo::~tRequestInfo	nAsyncInfoProcedures::tRequestInfo				rtti
+0x005d1575	function	nAsyncInfoProcedures::tRequestInfo::scalar_deleting_destructor	nAsyncInfoProcedures::tRequestInfo	??_GtRequestInfo@nAsyncInfoProcedures@@UAEPAXI@Z	claim		rtti
+0x005d1591	function	nAsyncInfoProcedures::tRequestInfo::~tRequestInfo	nAsyncInfoProcedures::tRequestInfo	??1tRequestInfo@nAsyncInfoProcedures@@UAE@XZ	claim		rtti
 0x005d159c	function	fn_005d159c					none
 0x005d162d	function	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse::tCampaignInfoResponse	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse				rtti
 0x005d16fe	function	fn_005d16fe					none
