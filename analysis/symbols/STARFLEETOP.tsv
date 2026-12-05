@@ -13359,8 +13359,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c89be	function	nChat::tServerInfo::~tServerInfo	nChat::tServerInfo				rtti
 0x005c8a22	function	fn_005c8a22					none
 0x005c8a7b	function	nChat::tChannelSeed::tChannelSeed	nChat::tChannelSeed	??0tChannelSeed@nChat@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		rtti
-0x005c8ab2	function	fn_005c8ab2	nChat::tChannelSeed				vtable
-0x005c8acd	function	fn_005c8acd					none
+0x005c8ab2	function	fn_005c8ab2	nChat::tChannelSeed	?fn_005c8ab2@tChannelSeed@nChat@@UAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	claim		vtable
+0x005c8acd	function	fn_005c8acd		?fn_005c8acd@tChannelSeed@nChat@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z	add		none
 0x005c8b61	function	fn_005c8b61					none
 0x005c8bd4	function	nChat::tDecoratedChannelSeed::tDecoratedChannelSeed	nChat::tDecoratedChannelSeed				rtti
 0x005c8c2f	function	fn_005c8c2f					none
