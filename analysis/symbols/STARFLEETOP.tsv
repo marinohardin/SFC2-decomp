@@ -14196,8 +14196,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e0616	function	fn_005e0616					none
 0x005e0649	function	fn_005e0649					none
 0x005e081b	function	tMemberCallback<nAsyncClientMapProcedures::tReceiveMapData,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMapProcedures::tReceiveMapData,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientMapProcedures::tReceiveMapData,nDataStore::tBuffer_const*>				rtti
-0x005e0883	function	nAsyncClientMapProcedures::tReceiveMapData::scalar_deleting_destructor	nAsyncClientMapProcedures::tReceiveMapData				rtti
-0x005e089f	function	nAsyncClientMapProcedures::tReceiveMapData::~tReceiveMapData	nAsyncClientMapProcedures::tReceiveMapData				rtti
+0x005e0883	function	nAsyncClientMapProcedures::tReceiveMapData::scalar_deleting_destructor	nAsyncClientMapProcedures::tReceiveMapData	??_GtReceiveMapData@nAsyncClientMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005e089f	function	nAsyncClientMapProcedures::tReceiveMapData::~tReceiveMapData	nAsyncClientMapProcedures::tReceiveMapData	??1tReceiveMapData@nAsyncClientMapProcedures@@UAE@XZ	claim		rtti
 0x005e08aa	function	fn_005e08aa					none
 0x005e09cd	function	fn_005e09cd					none
 0x005e0d3a	function	fn_005e0d3a		??0tPoint@@QAE@FF@Z	callers		none
