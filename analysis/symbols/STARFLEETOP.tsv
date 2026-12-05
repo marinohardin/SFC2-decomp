@@ -8533,7 +8533,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005267d4	function	fn_005267d4					none
 0x0052687f	function	fn_0052687f					none
 0x00526a77	function	fn_00526a77	tRealitiveFlightPath				vtable
-0x00526ac3	function	fn_00526ac3					none
+0x00526ac3	function	fn_00526ac3		?fn_00526ac3@@YIXPAX@Z	claim		none
 0x00526adf	function	fn_00526adf					none
 0x00526b55	function	fn_00526b55					none
 0x00526cdc	function	fn_00526cdc					none

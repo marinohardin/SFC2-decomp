@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tRealitiveFlightPath.cpp
 // Functions: 0x00526a77 to 0x005277b0, 15 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
+extern double g_00c7c148;
+
+// HYPOTHESIS: a method of an unnamed class (a double time at +0x20 and a byte flag at +0x878, set
+// when the time changes); with no class to name it is written as a __fastcall function.
+// FUNCTION: STARFLEETOP 0x00526ac3
+void __fastcall fn_00526ac3(void* p)
+{
+	char* object = (char*)p;
+	double now = g_00c7c148;
+	if (now != *(double*)(object + 0x20))
+	{
+		object[0x878] = 1;
+		*(double*)(object + 0x20) = now;
+	}
+}
