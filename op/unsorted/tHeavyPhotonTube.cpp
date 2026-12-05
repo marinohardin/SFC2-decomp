@@ -44,29 +44,24 @@ int tHeavyPhotonTube::vfunction133()
 	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
 	if (field_fc == 1)
 	{
-		if (field_f4 < g_008567d4)
-			return 0;
-		else
+		if (field_f4 >= g_008567d4)
 			return 1;
 	}
 	else if (field_fc == 3)
 	{
 		if (field_f4 < g_008567d4)
 			return -1;
-		else if (field_f4 <= g_008567e0)
-			return 0;
-		else
+		else if (field_f4 > g_008567e0)
 			return 1;
 	}
 	else
 	{
 		if (field_f4 < g_008567c8)
 			return 0;
-		else if (field_f4 <= g_008567dc)
-			return 0;
-		else
+		else if (field_f4 > g_008567dc)
 			return 1;
 	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x004e02ef
