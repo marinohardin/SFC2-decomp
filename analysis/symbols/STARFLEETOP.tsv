@@ -3816,7 +3816,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00479bbe	function	tState_ContCampaign::~tState_ContCampaign	tState_ContCampaign				rtti
 0x00479c44	function	fn_00479c44					none
 0x00479c5a	function	fn_00479c5a		?fn_00479c5a@@YGPAXXZ	claim		none
-0x00479c60	function	fn_00479c60	tState_RunCampaign				vtable
+0x00479c60	function	fn_00479c60	tState_RunCampaign	?vfunction13@tState_RunCampaign@@UAEPADXZ	claim		vtable
 0x00479c66	function	fn_00479c66					none
 0x00479d45	function	fn_00479d45					none
 0x00479da0	function	fn_00479da0					none
