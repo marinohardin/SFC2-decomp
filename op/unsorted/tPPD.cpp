@@ -26,3 +26,26 @@ float tPPD::vfunction118(unsigned char param_1)
 		return 0.0f;
 	return g_00857508[param_1];
 }
+
+// HYPOTHESIS: the table handed to fn_004d6f22 with its entry count; its element type is not
+// known.
+extern const float g_00857510[];
+
+// HYPOTHESIS: the member of the 0x148 object that 0x004d6fd4 is, declared as its unit
+// defines it.
+void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
+
+// HYPOTHESIS: declared as the symbol table has 0x0050bfaa. The original loads the 0x148 object
+// into ecx for this call, so it is probably a member of that object.
+void fn_0050bfaa(void);
+
+// FUNCTION: STARFLEETOP 0x004eaa05
+void tPPD::vfunction148()
+{
+	// MATCH-ONLY: the cast of the function; it passes the 0x148 object in ecx and keeps the
+	// symbol table's name.
+	((void (__fastcall*)(fn_004e2895_field148_type*))fn_0050bfaa)(&field_148);
+	// MATCH-ONLY: the cast; 0x004d6fd4 is claimed as a __fastcall free function.
+	fn_004d6fd4((fn_004d77ec_type*)&field_148);
+	field_148.fn_004d6f22(g_00857510, 7);
+}
