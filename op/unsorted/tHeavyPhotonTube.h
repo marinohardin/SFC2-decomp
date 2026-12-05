@@ -14,6 +14,8 @@ public:
 	// 0x004dffc4: (owner, a four-integer value), as tPlasmaLauncher's.
 	tHeavyPhotonTube(int param_1, fn_004e1e99_arg* param_2);
 
+	virtual float vfunction119();
+
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x478 - 0x14c];
 };

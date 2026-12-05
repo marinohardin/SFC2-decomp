@@ -6752,7 +6752,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e01e6	function	fn_004e01e6	tHeavyPhotonTube				vtable
 0x004e0248	function	fn_004e0248	tHeavyPhotonTube				vtable
 0x004e02aa	function	fn_004e02aa	tHeavyPhotonTube				vtable
-0x004e02ef	function	fn_004e02ef	tHeavyPhotonTube				vtable
+0x004e02ef	function	fn_004e02ef	tHeavyPhotonTube	?vfunction119@tHeavyPhotonTube@@UAEMXZ	claim		vtable
 0x004e02f6	function	fn_004e02f6	tHeavyPhotonTube				vtable
 0x004e0327	function	fn_004e0327	tHeavyPhotonTube				vtable
 0x004e0442	function	fn_004e0442	tHeavyPhotonTube				vtable
