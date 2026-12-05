@@ -9486,7 +9486,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00545a17	function	fn_00545a17	tShip				vtable
 0x00545ad1	function	fn_00545ad1	tShip				vtable
 0x00545d13	function	fn_00545d13	tShip				vtable
-0x0054601b	function	fn_0054601b	tShip				vtable
+0x0054601b	function	fn_0054601b	tShip	?SQLTableName@tShip@@UBEPBDXZ	claim		vtable
 0x00546021	function	fn_00546021	tShip				vtable
 0x00546027	function	fn_00546027		?fn_00546027@c_00546027@@QAENHH@Z	claim		none
 0x0054603d	function	fn_0054603d		?fn_0054603d@c_00546027@@QAEHN@Z	claim		none

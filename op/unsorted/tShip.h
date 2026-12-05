@@ -149,6 +149,8 @@ public:
 	// HYPOTHESIS: the exe holds the destructor out of line (0x0042801a); 0x0056e095 calls it.
 	virtual ~tShip();
 
+	virtual const char* SQLTableName() const;
+
 	// HYPOTHESIS: a four-byte member getter; identical getters fold to this address.
 	int fn_00410223() const;
 	std::string fn_00546296() const;
