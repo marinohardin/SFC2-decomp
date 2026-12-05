@@ -23,7 +23,11 @@ public:
 // 32-bit value that the caller stores.
 class tMetaClientCreator : public nSwitch::tCreateHandler {
 public:
+    // HYPOTHESIS: the default constructor is kept only because derived classes in other units still
+    // declare no constructor of their own; the constructor at 0x006073af takes the string (the call
+    // at 0x005f6cde passes a temporary built from a literal, and the callee pops 4 bytes).
     tMetaClientCreator();
+    tMetaClientCreator(const std::string &name);
     virtual ~tMetaClientCreator();
     virtual void *vfunction2();
     virtual void vfunction3() = 0;

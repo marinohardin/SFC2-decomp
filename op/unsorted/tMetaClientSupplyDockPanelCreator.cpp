@@ -15,6 +15,12 @@ public:
 	char	pad00[0x1cc];
 };
 
+// FUNCTION: STARFLEETOP 0x005f6cde
+tMetaClientSupplyDockPanelCreator::tMetaClientSupplyDockPanelCreator()
+	: tMetaClientCreator("MetaClientSupplyDockPanel")
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005f6d4b
 // FUNCTION: STARFLEETOP 0x005f6d67
 tMetaClientSupplyDockPanelCreator::~tMetaClientSupplyDockPanelCreator()
