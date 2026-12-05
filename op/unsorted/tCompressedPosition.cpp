@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tCompressedPosition.cpp
-// Functions: 0x00538b65 to 0x00538bf6, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tCompressedPosition.cpp
+//
+
+#include "unsorted/tCompressedPosition.h"
+
+// MATCH-ONLY: only the deleting destructor is claimed. The destructor itself (0x00538bf6) jumps
+// to ~tStreamable in the exe and to ~tHexPoint here, until the header's base is corrected.
+// FUNCTION: STARFLEETOP 0x00538b89
+tCompressedPosition::~tCompressedPosition()
+{
+}
