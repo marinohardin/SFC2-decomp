@@ -56,7 +56,8 @@ public:
 	void fn_005c7fc6(float aValue);
 
 	int fShipID;                    // +0x04
-	char fField08[0x8];             // +0x08
+	bool fField08;                  // +0x08, HYPOTHESIS: a flag; the constructor sets it
+	float fField0c;                 // +0x0c, the constructor sets 1.0f
 	tObject_00525270 *fField10;     // +0x10
 };
 
