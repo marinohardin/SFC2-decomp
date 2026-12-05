@@ -5,10 +5,17 @@
 #include "unsorted/tHeavyPhotonTube.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
 
 // Float constants at fixed exe addresses.
 extern float g_007a77d8;
 extern float g_007a77dc;
+extern const float g_008567c8;
+extern const float g_008567d4;
+extern const float g_008567dc;
+extern const float g_008567e0;
 
 // FUNCTION: STARFLEETOP 0x004dff7f
 unsigned tHeavyPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
@@ -29,6 +36,37 @@ void tHeavyPhotonTube::vfunction124(int param_1)
 	// MATCH-ONLY: without the (float) cast the reference is folded into the member accesses.
 	((tIndividualShipSystem *)this)->vfunction71((float)(level * 0.5f) * param_1);
 	field_34 = rest;
+}
+
+// FUNCTION: STARFLEETOP 0x004e00de
+int tHeavyPhotonTube::vfunction133()
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	if (field_fc == 1)
+	{
+		if (field_f4 < g_008567d4)
+			return 0;
+		else
+			return 1;
+	}
+	else if (field_fc == 3)
+	{
+		if (field_f4 < g_008567d4)
+			return -1;
+		else if (field_f4 <= g_008567e0)
+			return 0;
+		else
+			return 1;
+	}
+	else
+	{
+		if (field_f4 < g_008567c8)
+			return 0;
+		else if (field_f4 <= g_008567dc)
+			return 0;
+		else
+			return 1;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004e02ef
