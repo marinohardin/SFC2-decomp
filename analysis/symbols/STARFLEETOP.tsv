@@ -4466,10 +4466,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049367a	function	tMultiplePanel::tMultiplePanel	tMultiplePanel				rtti
 0x0049370a	function	tMultiPhaserAPanel::scalar_deleting_destructor	tMultiPhaserAPanel				rtti
 0x00493726	function	fn_00493726	tMultiplePanel				vtable
-0x00493855	function	fn_00493855	tMultiplePanel				vtable
+0x00493855	function	fn_00493855	tMultiplePanel	?fn_00493855@tMultiplePanel@@UAEPAVtBaseWeapon@@H@Z	add		vtable
 0x00493891	function	fn_00493891	tMultiplePanel				vtable
 0x00493a24	function	fn_00493a24	tMultiDisruptorPanel				vtable
-0x00493abe	function	fn_00493abe	tMultiDisruptorPanel				vtable
+0x00493abe	function	fn_00493abe	tMultiDisruptorPanel	?fn_00493abe@tMultiDisruptorPanel@@UAEPAVtBaseWeapon@@H@Z	claim		vtable
 0x00493af5	function	fn_00493af5	tMultiDisruptorPanel				vtable
 0x00493b19	function	fn_00493b19	tMultiDisruptorPanel				vtable
 0x00493c58	function	fn_00493c58	tMultiESGPanel				vtable
