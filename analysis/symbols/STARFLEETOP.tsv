@@ -3856,7 +3856,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047b857	function	tState_Namespace_Setup::tState_SelectGame::tState_SelectGame	tState_Namespace_Setup::tState_SelectGame				rtti
 0x0047b8a0	function	tState_Namespace_Setup::tState_SelectGame::scalar_deleting_destructor	tState_Namespace_Setup::tState_SelectGame				fid
 0x0047b8bc	function	tState_Namespace_Setup::tState_SelectGame::~tState_SelectGame	tState_Namespace_Setup::tState_SelectGame				fid
-0x0047b8f1	function	fn_0047b8f1	tState_Namespace_Setup::tState_SelectGame				vtable
+0x0047b8f1	function	fn_0047b8f1	tState_Namespace_Setup::tState_SelectGame	?vfunction13@tState_SelectGame@tState_Namespace_Setup@@UAEPADXZ	claim		vtable
 0x0047b8f7	function	fn_0047b8f7	tState_Namespace_Setup::tState_SelectGame				vtable
 0x0047b9f4	function	fn_0047b9f4	tState_Namespace_Setup::tState_SelectGame				vtable
 0x0047ba63	function	fn_0047ba63	tState_Namespace_Setup::tState_SelectGame				vtable
