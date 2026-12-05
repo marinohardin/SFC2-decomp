@@ -620,7 +620,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00410667	function	fn_00410667	tPhysicalEntity	?vfunction64@tPhysicalEntity@@UAEMXZ	claim		none
 0x0041066f	function	tEntityAsteroid::scalar_deleting_destructor	tEntityAsteroid				rtti
 0x0041068b	function	tEntityAsteroid::~tEntityAsteroid	tEntityAsteroid				rtti
-0x00410696	function	fn_00410696	tEntityAsteroid				vtable
+0x00410696	function	fn_00410696	tEntityAsteroid	?vfunction4@tEntityAsteroid@@UAEXPAVtObject_00413ac3_arg@@@Z	claim		vtable
 0x004106a2	function	fn_004106a2	tEntityAsteroid				vtable
 0x00410711	function	fn_00410711	tEntityAsteroid				vtable
 0x004107a4	function	fn_004107a4					none
