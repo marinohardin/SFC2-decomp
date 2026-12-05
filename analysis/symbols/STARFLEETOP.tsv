@@ -6902,7 +6902,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e4556	function	tPhaserA::tPhaserA	tPhaserA				rtti
 0x004e4616	function	fn_004e4616	tPhaserA				vtable
 0x004e465b	function	fn_004e465b	tPhaserA	?vfunction148@tPhaserA@@UAEXXZ	claim		vtable
-0x004e4680	function	fn_004e4680	tPhaserA				vtable
+0x004e4680	function	fn_004e4680	tPhaserA	?vfunction65@tPhaserA@@UAEXD@Z	claim		vtable
 0x004e46ae	function	fn_004e46ae	tPhaserA				vtable
 0x004e46f4	function	fn_004e46f4	tPhaserA				vtable
 0x004e4727	function	fn_004e4727	tPhaserA				vtable

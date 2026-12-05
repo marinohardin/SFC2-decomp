@@ -23,3 +23,16 @@ void tPhaserA::vfunction148()
     fn_004d6fd4((fn_004d77ec_type*)&field_148);
     field_148.fn_004d6f22(g_00856dd0, 9);
 }
+
+// HYPOTHESIS: two constants at fixed addresses, 4.0 and 2.0 by the analysis; names not known.
+extern const float g_007a82b8;
+extern const float g_007a82bc;
+
+// FUNCTION: STARFLEETOP 0x004e4680
+void tPhaserA::vfunction65(char param_1)
+{
+    field_fc = param_1;
+    field_38 = g_007a82b8;
+    field_d4 = g_007a82bc;
+    vfunction124(field_e8);
+}
