@@ -15201,17 +15201,17 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005feaf3	function	fn_005feaf3	tPlayerInfoPanel	?vfunction19@tPlayerInfoPanel@@UAEXXZ	claim		vtable
 0x005febd1	function	fn_005febd1	tPlayerInfoPanel				vtable
 0x005fec24	function	fn_005fec24	tPlayerInfoPanel	?fn_005fec24@tPlayerInfoPanel@@UAEXJJJJJJJJ@Z	claim		vtable
-0x005fec3d	function	fn_005fec3d	tPlayerInfoPanel				vtable
+0x005fec3d	function	fn_005fec3d	tPlayerInfoPanel	?fn_005fec3d@tPlayerInfoPanel@@UAEXXZ	claim		vtable
 0x005feca4	function	fn_005feca4		?fn_005feca4@@YAPAUfn_0060810e_entry@@XZ	callers		none
 0x005fecbf	function	fn_005fecbf		?fn_005fecbf@@YAHXZ	callers		none
 0x005fecdf	function	fn_005fecdf					none
 0x005fed42	function	fn_005fed42					none
-0x005fed98	function	fn_005fed98					none
-0x005fee7f	function	fn_005fee7f					none
-0x005fef88	function	fn_005fef88					none
-0x005ff141	function	fn_005ff141					none
-0x005ff35b	function	fn_005ff35b					none
-0x005ff451	function	fn_005ff451					none
+0x005fed98	function	fn_005fed98		?fn_005fed98@tPlayerInfoPanel@@QAEXXZ	add		none
+0x005fee7f	function	fn_005fee7f		?fn_005fee7f@tPlayerInfoPanel@@QAEXXZ	add		none
+0x005fef88	function	fn_005fef88		?fn_005fef88@tPlayerInfoPanel@@QAEXXZ	add		none
+0x005ff141	function	fn_005ff141		?fn_005ff141@tPlayerInfoPanel@@QAEXXZ	add		none
+0x005ff35b	function	fn_005ff35b		?fn_005ff35b@tPlayerInfoPanel@@QAEXXZ	add		none
+0x005ff451	function	fn_005ff451		?fn_005ff451@tPlayerInfoPanel@@QAEXXZ	add		none
 0x005ff505	function	fn_005ff505					none
 0x005ff5bb	function	fn_005ff5bb					none
 0x005ff61b	function	fn_005ff61b					none

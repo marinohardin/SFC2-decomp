@@ -67,8 +67,8 @@ class tMetaClientPanel
 {
 public:
 	virtual ~tMetaClientPanel();
-	// HYPOTHESIS: slots 1 to 14, declared for the offsets of 4 and 13, which 0x005fea19 overrides
-	// and calls; the other slots, and every signature but slot 4's result, are not recovered.
+	// HYPOTHESIS: declared for the offsets of the calls to 11 and 13; the order of the overrides
+	// and the destructor, and every signature but slot 4's result, are not recovered.
 	virtual void vfunction1();
 	virtual void vfunction2();
 	virtual void vfunction3();
@@ -83,7 +83,6 @@ public:
 	virtual void vfunction11( int32 param_1, tCallback< nSwitch::tAsyncProcedure** >* param_2 );
 	virtual void vfunction12();
 	virtual void vfunction13();
-	virtual void vfunction14();
 
 protected:
 	int8u field_4[0xb8 - 0x4];
@@ -100,17 +99,26 @@ public:
 	// The members vfunction5 binds its two callbacks to.
 	void fn_005ff6e1( nSwitch::tAsyncProcedure** result );
 	void fn_005ff745( nSwitch::tAsyncProcedure** result );
-	// HYPOTHESIS: eight unused argument words (the original pops 0x20 bytes); their types and the
-	// slot's place among the base's virtuals are not recovered.
+	// HYPOTHESIS: eight unused argument words (the original pops 0x20 bytes); their types are not
+	// recovered.
 	virtual void fn_005fec24( long, long, long, long, long, long, long, long );
-	// HYPOTHESIS: slots 16 to 19; 0x005feaf3 passes the results of 16 and 17 as the last two
-	// arguments of fn_004d3278. Slot 18's signature is not recovered.
+	// The vtable at 0x007b5b7c holds 0x005fec24 at +0x38 and this at +0x3c.
+	virtual void fn_005fec3d();
+	// HYPOTHESIS: the slots at +0x40 to +0x4c; 0x005feaf3 passes the results of the first two as
+	// the last two arguments of fn_004d3278. The signature at +0x48 is not recovered.
 	virtual long vfunction16();
 	virtual long vfunction17();
 	virtual void vfunction18();
 	virtual void vfunction19();
 	// HYPOTHESIS: takes an element of field_d8 and returns the pointer kept in field_f8.
 	void* fn_005ff67b( void* param_1 );
+	// HYPOTHESIS: the members 0x005fec3d calls in turn; results, if any, are unused there.
+	void fn_005fed98();
+	void fn_005fee7f();
+	void fn_005fef88();
+	void fn_005ff141();
+	void fn_005ff35b();
+	void fn_005ff451();
 
 protected:
 	fn_005717f7_vector field_d8;
@@ -167,4 +175,17 @@ void tPlayerInfoPanel::fn_005fec24( long, long, long, long, long, long, long, lo
 {
 	field_b8.Enter();
 	field_b8.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005fec3d
+void tPlayerInfoPanel::fn_005fec3d()
+{
+	tOptex::tGuard guard( &field_b8 );
+	fn_005fed98();
+	fn_005fee7f();
+	fn_005fef88();
+	fn_005ff141();
+	fn_005ff35b();
+	fn_005ff451();
+	guard.Leave();
 }
