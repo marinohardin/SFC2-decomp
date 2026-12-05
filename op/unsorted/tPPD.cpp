@@ -18,3 +18,11 @@ float tPPD::vfunction116(unsigned char param_1)
 		return 0.0f;
 	return g_00857508[param_1];
 }
+
+// FUNCTION: STARFLEETOP 0x004ea9df
+float tPPD::vfunction118(unsigned char param_1)
+{
+	if (param_1 >= 7)
+		return 0.0f;
+	return g_00857508[param_1];
+}

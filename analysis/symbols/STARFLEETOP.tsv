@@ -7091,7 +7091,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ea91f	function	fn_004ea91f	tPPD				vtable
 0x004ea993	function	fn_004ea993	tPPD	?vfunction114@tPPD@@UAEMEHH@Z	claim		vtable
 0x004ea9b9	function	fn_004ea9b9	tPPD	?vfunction116@tPPD@@UAEME@Z	claim		vtable
-0x004ea9df	function	fn_004ea9df	tPPD				vtable
+0x004ea9df	function	fn_004ea9df	tPPD	?vfunction118@tPPD@@UAEME@Z	claim		vtable
 0x004eaa05	function	fn_004eaa05	tPPD				vtable
 0x004eaa2a	function	fn_004eaa2a	tPPD				vtable
 0x004eab22	function	fn_004eab22	tPPD				vtable
