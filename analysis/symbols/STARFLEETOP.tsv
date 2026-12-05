@@ -2198,7 +2198,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043c6cb	function	fn_0043c6cb					none
 0x0043c6d6	function	tNetMsg_kMoveInDirection::tNetMsg_kMoveInDirection_Constructor_or_Destructor	tNetMsg_kMoveInDirection				rtti
 0x0043c722	function	tNetMsg_kEnableShipModeChange::~tNetMsg_kEnableShipModeChange	tNetMsg_kEnableShipModeChange				rtti
-0x0043c783	function	fn_0043c783	tScienceOfficerSystem				vtable
+0x0043c783	function	fn_0043c783	tScienceOfficerSystem	?fn_0043c783@tScienceOfficerSystem@@UAEMXZ	claim		vtable
 0x0043c798	function	fn_0043c798					none
 0x0043c79f	function	fn_0043c79f					none
 0x0043c7ac	function	fn_0043c7ac	tScienceOfficerSystem				vtable
