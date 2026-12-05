@@ -8620,7 +8620,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00529a91	function	tMetaLocationSpec::tMetaLocationSpec	tMetaLocationSpec	??0tMetaLocationSpec@@QAE@JJJ@Z	claim		rtti
 0x00529abc	function	tMetaLocationSpec::tMetaLocationSpec	tMetaLocationSpec	??0tMetaLocationSpec@@QAE@ABV0@@Z	claim		rtti
 0x00529af9	function	tMetaLocationSpec::operator=	tMetaLocationSpec	??4tMetaLocationSpec@@QAEAAV0@ABV0@@Z	claim		mangled
-0x00529b18	function	fn_00529b18	tMetaLocationSpec				vtable
+0x00529b18	function	fn_00529b18	tMetaLocationSpec	?StreamOut@tMetaLocationSpec@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x00529b3b	function	fn_00529b3b	tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension				vtable
 0x00529b82	function	tTeamSpec::scalar_deleting_destructor	tTeamSpec				rtti
 0x00529b9e	function	tStrength::tStrength	tStrength				rtti

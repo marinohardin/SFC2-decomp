@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tMetaLocationSpec.h"
+#include "Common/DataStore/DataStoreOutput.h"
 
 // FUNCTION: STARFLEETOP 0x00529a91
 tMetaLocationSpec::tMetaLocationSpec( int32 range, int32 who, int32 object ) :
@@ -29,4 +30,14 @@ tMetaLocationSpec& tMetaLocationSpec::operator= ( const tMetaLocationSpec& aMeta
 		fLocationObjectFlags = aMetaLocationSpec.fLocationObjectFlags;
 	}
 	return *this;
+}
+
+// MATCH-ONLY: the SDK's members are int32; the casts name the write the symbol table lists at
+// 0x00535919 (the int32u one), which has the same bytes.
+// FUNCTION: STARFLEETOP 0x00529b18
+void tMetaLocationSpec::StreamOut( nDataStore::tOutput& output ) const
+{
+	output	<<	(int32u)fRange
+			<<	(int32u)fLocationWhoHexFlags
+			<<	(int32u)fLocationObjectFlags;
 }
