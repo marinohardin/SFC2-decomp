@@ -7982,9 +7982,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00511b7c	function	taiTRBeamOfficer::scalar_deleting_destructor	taiTRBeamOfficer				rtti
 0x00511bd0	function	tAIESGOfficer::tAIESGOfficer	tAIESGOfficer				rtti
 0x00511c45	function	fn_00511c45	tAIESGOfficer				vtable
-0x0051208a	function	fn_0051208a	tAIESGOfficer				vtable
+0x0051208a	function	fn_0051208a	tAIESGOfficer	?vfunction13@tAIESGOfficer@@UAEXPAHH@Z	claim		vtable
 0x005120b5	function	fn_005120b5	tAIESGOfficer				vtable
-0x00512172	function	fn_00512172					none
+0x00512172	function	fn_00512172		?fn_00512172@tAIESGOfficer@@QAEMXZ	add		none
 0x00512228	function	fn_00512228	tAIESGOfficer				vtable
 0x0051227f	function	tAIFusionOfficer::tAIFusionOfficer	tAIFusionOfficer				rtti
 0x005123a2	function	fn_005123a2	tAIESGLanceOfficer				vtable
