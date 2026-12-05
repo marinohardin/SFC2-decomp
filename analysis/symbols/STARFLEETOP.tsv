@@ -4241,7 +4241,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00489568	function	fn_00489568					none
 0x00489572	function	fn_00489572					none
 0x00489588	function	tState_Namespace_Upsell::tState_Upsell::~tState_Upsell	tState_Namespace_Upsell::tState_Upsell				fid
-0x004895bd	function	tState_Namespace_Upsell::tState_Upsell::tState_Upsell	tState_Namespace_Upsell::tState_Upsell				rtti
+0x004895bd	function	tState_Namespace_Upsell::tState_Upsell::tState_Upsell	tState_Namespace_Upsell::tState_Upsell	??0tState_Upsell@tState_Namespace_Upsell@@QAE@XZ	add		rtti
 0x004895f4	function	tState_Namespace_Upsell::tState_Upsell::scalar_deleting_destructor	tState_Namespace_Upsell::tState_Upsell				fid
 0x00489610	function	fn_00489610					none
 0x0048964e	function	fn_0048964e					none
