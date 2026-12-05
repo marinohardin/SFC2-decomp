@@ -1,3 +1,5 @@
+#include <string>
+
 #include "Common/Thread/Optex.h"
 
 // HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
@@ -9,3 +11,6 @@ tThreadState *fn_005d4c97();
 // HYPOTHESIS: a global optex at 0x00c39d68; the original's name is not known.
 // FUNCTION: STARFLEETOP 0x005fe738
 tOptex g_00c39d68 = DEFAULT_THREAD_USE;
+
+// FUNCTION: STARFLEETOP 0x005fe78a
+std::string g_00c39d50 = "Ship1Health";
