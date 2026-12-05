@@ -5,6 +5,7 @@
 
 #include <stdlib.h>
 #include "unsorted/tEntityMgr.h"
+#include "Tiger/tvectormath.h"
 
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
@@ -177,6 +178,27 @@ short fn_00526ee6(float x, float y)
 		return g_008a770e[*(short*)&x];
 	}
 	return 0;
+}
+
+void __stdcall fn_00527012(unsigned short* angle);
+
+// HYPOTHESIS: turns the offset of a point from an origin by an angle, in place (x and y only), and
+// adds the angle to a heading; the argument names and types. The original keeps this in ecx and
+// reloads it for the call to 0x00527012, so both are probably members of one unnamed class.
+// FUNCTION: STARFLEETOP 0x00526fa0
+void __stdcall fn_00526fa0(tPoint3 origin, int angle, tPoint3* point, unsigned short* heading)
+{
+	if (point)
+	{
+		tPoint3 offset = *point - origin;
+		point->x = Cosine(angle) * offset.x - Sine(angle) * offset.y;
+		point->y = Sine(angle) * offset.x + Cosine(angle) * offset.y;
+		if (heading)
+		{
+			*heading += angle;
+			fn_00527012(heading);
+		}
+	}
 }
 
 // HYPOTHESIS: wraps a 13-bit value (an angle) into 0..0x1fff; the callee pops its argument and

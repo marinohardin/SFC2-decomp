@@ -8540,7 +8540,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00526d57	function	fn_00526d57		??4fn_00526d57_Element@@QAEAAV0@ABV0@@Z	claim		none
 0x00526de4	function	fn_00526de4					none
 0x00526ee6	function	fn_00526ee6		?fn_00526ee6@@YAFMM@Z	claim		none
-0x00526fa0	function	fn_00526fa0					none
+0x00526fa0	function	fn_00526fa0		?fn_00526fa0@@YGXUtPoint3@@HPAU1@PAG@Z	claim		none
 0x00527012	function	fn_00527012		?fn_00527012@@YGXPAG@Z	claim		none
 0x0052702f	function	fn_0052702f					none
 0x00527417	function	fn_00527417		?fn_00527417@@YGHHHH@Z	claim		none
