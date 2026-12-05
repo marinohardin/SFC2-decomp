@@ -4459,9 +4459,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049302f	function	fn_0049302f	tTractorPanel				vtable
 0x004931c2	function	tTransporterPanel::tTransporterPanel	tTransporterPanel				rtti
 0x00493318	thunk	fn_00493318	tTransporterPanel				vtable
-0x0049331e	function	tTransporterPanel::scalar_deleting_destructor	tTransporterPanel				rtti
+0x0049331e	function	tTransporterPanel::scalar_deleting_destructor	tTransporterPanel	??_GtTransporterPanel@@UAEPAXI@Z	claim		rtti
 0x0049333a	function	fn_0049333a	tTransporterPanel				vtable
-0x00493598	function	tTransporterPanel::~tTransporterPanel	tTransporterPanel				rtti
+0x00493598	function	tTransporterPanel::~tTransporterPanel	tTransporterPanel	??1tTransporterPanel@@UAE@XZ	claim		rtti
 0x004935d6	function	fn_004935d6	tTransporterPanel				vtable
 0x0049367a	function	tMultiplePanel::tMultiplePanel	tMultiplePanel				rtti
 0x0049370a	function	tMultiPhaserAPanel::scalar_deleting_destructor	tMultiPhaserAPanel				rtti
