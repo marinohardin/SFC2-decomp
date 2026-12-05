@@ -14,6 +14,16 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from harness.lib import loopio, paths, standins, stophook, wholetree  # noqa: E402
 
 
+def exact_now(claim, verify):
+    """The session's own addresses (the claimed function and its pair partners) that this hook's
+    verify run scored exact. The loop records them only after the session, so the whole-tree
+    lint is told; without it the empty-body rule refuses an exact `{}` (harness/lib/wholetree.py,
+    lint_matched_set)."""
+    own = {a.lower() for a in [claim.get('address', '')] + list(claim.get('partners') or [])}
+    return sorted(r['address'] for r in (verify or {}).get('results', [])
+                  if r.get('exact') and str(r.get('address', '')).lower() in own)
+
+
 def main():
     if os.environ.get('HARNESS_FUNCTION_SESSION') != '1':
         return 0
@@ -41,7 +51,7 @@ def main():
     if allow and claim.get('blocks', 0) < claim.get('max_blocks', 3):
         # The function is good: now the rest of the tree (harness/lib/wholetree.py).
         told = claim.get('standins_told', [])
-        ok, text = wholetree.check(told=told)
+        ok, text = wholetree.check(told=told, exact=exact_now(claim, verify))
         if not ok:
             allow, message = False, text
             # A stand-in is named once: the next stop does not refuse it again (so it does not
