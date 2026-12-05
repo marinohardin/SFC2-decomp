@@ -41,9 +41,10 @@ def test_the_build_review_is_started_by_hand_and_checks_out_develop():
     top = lines.index('permissions:')
     assert lines[top + 1:top + 3] == ['contents: read', 'concurrency:']
     build = _job(lines, 'build-review')
-    assert 'runs-on: [self-hosted, sfcop-mac]' in build
+    assert 'runs-on: self-hosted' in build
     assert 'ref: develop' in build and 'persist-credentials: false' in build
-    assert 'compiler: native' in build and 'HARNESS_COMPILER: native' in build
+    # The compiler follows the runner it landed on (the setup action exports HARNESS_COMPILER).
+    assert 'compiler: auto' in build and not [l for l in build if l.startswith('HARNESS_COMPILER:')]
     assert 'timeout-minutes: 60' in build
     i = build.index('permissions:')
     assert build[i + 1:i + 3] == ['contents: read', 'outputs:']

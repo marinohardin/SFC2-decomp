@@ -4,8 +4,10 @@ A tag such as `v4` can be moved to other code by whoever controls that repositor
 cannot. One job runs on a self-hosted runner, so an action that changed under a tag would run there.
 Local actions (`./.github/actions/...`) are part of this repository and need no pin.
 """
+import os
 import pathlib
 import re
+import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 USES = re.compile(r"^\s*(?:-\s*)?uses:\s*(\S+)")
@@ -45,18 +47,28 @@ def code_lines(*parts):
     return [l.strip() for l in text.splitlines() if l.strip() and not l.strip().startswith("#")]
 
 
-def test_check_scores_with_the_native_compiler():
+def test_check_takes_its_compiler_from_the_runner_it_landed_on():
     lines = code_lines(".github", "workflows", "check.yml")
-    assert 'HARNESS_COMPILER: native' in lines
-    assert not [l for l in lines if l.startswith("HARNESS_COMPILER: docker")]
-    assert "compiler: native" in lines
+    # The setup step picks it from the runner's OS and exports it; no step sets its own.
+    assert "compiler: auto" in lines
+    assert not [l for l in lines if l.startswith("HARNESS_COMPILER:")]
+    # Any self-hosted runner on a push; a hand start may pin one machine.
+    assert "options: [any, mac, linux]" in lines and "default: any" in lines
+    raw = (WORKFLOWS / "check.yml").read_text().splitlines()
+    at = next(i for i, l in enumerate(raw) if l.strip().startswith("runs-on:"))
+    runs_on = " ".join(l.strip() for l in block_after(raw, at))
+    assert runs_on.endswith("|| 'self-hosted' }}")
+    assert "inputs.runner == 'mac' && fromJSON('[\"self-hosted\", \"sfcop-mac\"]')" in runs_on
+    assert "inputs.runner == 'linux' && fromJSON('[\"self-hosted\", \"sfcop-linux\"]')" in runs_on
+    # Two pinned hand starts on one commit do not cancel each other.
+    assert "group: check-${{ inputs.ref || github.ref_name }}-${{ inputs.runner || 'any' }}" in lines
 
 
 def test_docker_audit_runs_the_check_with_the_image_on_a_schedule():
     lines = code_lines(".github", "workflows", "docker-audit.yml")
     for line in ("HARNESS_COMPILER: docker", "schedule:", "workflow_dispatch:",
-                 "timeout-minutes: 180", "group: docker-audit", "cancel-in-progress: false",
-                 "runs-on: [self-hosted, sfcop-mac]", "compiler: docker",
+                 "timeout-minutes: 60", "group: docker-audit", "cancel-in-progress: false",
+                 "runs-on: [self-hosted, sfcop-linux]", "compiler: docker",
                  "nice -n 5 sh scripts/check.sh 2>&1 | tee \"$log\""):
         assert line in lines, line
 
@@ -73,17 +85,70 @@ def test_docker_audit_forces_the_rebuild_and_fails_when_it_did_not_run():
 
 def test_setup_action_checks_docker_only_for_the_docker_compiler():
     lines = code_lines(".github", "actions", "setup", "action.yml")
-    native = lines.index('if [ "${{ inputs.compiler }}" = native ]; then')
+    native = lines.index('if [ "$compiler" = native ]; then')
     other = lines.index("else")
     docker = [i for i, l in enumerate(lines) if l.startswith("docker version")]
     assert native < other and docker and all(i > other for i in docker)
     assert any("sh toolchain/fetch-native.sh" in l for l in lines[native:other])
 
 
+def setup_script():
+    """The setup action's run block as the runner gets it: dedented, the input left to fill."""
+    lines = (ROOT / ".github" / "actions" / "setup" / "action.yml").read_text().splitlines()
+    i = next(i for i, l in enumerate(lines) if l.strip() == "run: |")
+    body = lines[i + 1:]
+    pad = min(indent(l) for l in body if l.strip())
+    return "\n".join(l[pad:] for l in body) + "\n"
+
+
+def run_setup(tmp_path, compiler, runner_os):
+    """Run the setup step with a stand-in docker and an empty tools folder: (rc, output, env)."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (bin_dir / "docker").write_text("#!/bin/sh\necho 27.0.0\n")
+    (bin_dir / "docker").chmod(0o755)
+    github_env = tmp_path / "github_env"
+    github_env.write_text("")
+    script = tmp_path / "setup.sh"
+    script.write_text(setup_script().replace("${{ inputs.compiler }}", compiler))
+    env = dict(os.environ, PATH=f"{bin_dir}{os.pathsep}{os.environ['PATH']}", RUNNER_OS=runner_os,
+               GITHUB_ENV=str(github_env), RUNNER_TOOL_CACHE=str(tmp_path / "cache"),
+               SFCOP_TOOLS=str(tmp_path / "tools"))
+    r = subprocess.run(["bash", str(script)], cwd=ROOT, env=env, capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr, github_env.read_text()
+
+
+def test_setup_auto_picks_the_image_on_a_linux_runner(tmp_path):
+    rc, out, exported = run_setup(tmp_path, "auto", "Linux")
+    assert rc == 0, out
+    assert "setup: this Linux runner compiles with docker" in out
+    assert "HARNESS_COMPILER=docker\n" in exported
+
+
+def test_setup_auto_picks_the_native_compiler_on_a_mac_runner(tmp_path):
+    # The tools folder is empty, so the native check stops the job before anything is exported.
+    rc, out, exported = run_setup(tmp_path, "auto", "macOS")
+    assert rc == 1
+    assert "setup: this macOS runner compiles with native" in out
+    assert "the native compiler is not installed on this runner" in out
+    assert "HARNESS_COMPILER" not in exported
+
+
+def test_setup_refuses_an_unknown_runner_os(tmp_path):
+    rc, out, exported = run_setup(tmp_path, "auto", "Windows")
+    assert rc == 1 and "no compiler is set for a Windows runner" in out and exported == ""
+
+
+def test_setup_keeps_a_named_compiler_whatever_the_runner(tmp_path):
+    rc, out, exported = run_setup(tmp_path, "docker", "macOS")
+    assert rc == 0, out
+    assert "HARNESS_COMPILER=docker\n" in exported
+
+
 WORKFLOWS = ROOT / ".github" / "workflows"
 # A workflow with a job on the owner's machine may only be started by one of these.
 SELF_HOSTED_TRIGGERS = {"push", "schedule", "workflow_dispatch"}
-SELF_HOSTED_WORDS = ("self-hosted", "sfcop-mac")
+SELF_HOSTED_WORDS = ("self-hosted", "sfcop-mac", "sfcop-linux")
 
 
 def indent(line):
@@ -182,6 +247,8 @@ def test_self_hosted_parser_forms():
         return "jobs:\n  a:\n    runs-on: ubuntu-latest\n  b:\n" + runs_on
     assert self_hosted_jobs(doc("    runs-on: [self-hosted, x]\n")) == ["b"]
     assert self_hosted_jobs(doc("    runs-on: sfcop-mac\n")) == ["b"]
+    assert self_hosted_jobs(doc("    runs-on: [sfcop-linux]\n")) == ["b"]
+    assert self_hosted_jobs(doc("    runs-on: >-\n      ${{ inputs.x && 'self-hosted' }}\n")) == ["b"]
     assert self_hosted_jobs(doc("    runs-on:\n      - self-hosted\n      - mac\n")) == ["b"]
     assert self_hosted_jobs(doc("    runs-on:\n      labels: [sfcop-mac]\n")) == ["b"]
     assert self_hosted_jobs(doc("    runs-on:\n      group: self-hosted-pool\n")) == ["b"]
@@ -209,7 +276,8 @@ def test_only_push_schedule_and_dispatch_start_a_self_hosted_job():
     files = sorted(WORKFLOWS.glob("*.yml"))
     assert files, "no workflow files found"
     with_job = {f.name for f in files if self_hosted_jobs(f.read_text())}
-    assert {"check.yml", "docker-audit.yml"} <= with_job, "the parser lost the self-hosted jobs"
+    assert {"check.yml", "docker-audit.yml", "build-review.yml"} <= with_job, \
+        "the parser lost the self-hosted jobs"
     bad = {f.name: disallowed_self_hosted(f.read_text()) for f in files}
     assert {n: t for n, t in bad.items() if t} == {}
 

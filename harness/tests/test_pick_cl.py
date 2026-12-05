@@ -209,13 +209,17 @@ def test_an_interrupted_run_leaves_compiles_allowed(tmp_path, monkeypatch):
     assert source._stopping is False
 
 
-def test_ci_checks_natively_and_the_audit_uses_the_image():
-    """The check job's runner is a Mac that has the native compiler; the per-pull-request check
-    uses it, and the scheduled audit rebuilds with the image, the compiler of record."""
+def test_ci_checks_with_the_runners_compiler_and_the_audit_uses_the_image():
+    """The check job lands on the Mac runner, which compiles natively, or the Linux runner, which
+    uses the image; the setup action picks from the runner's OS. The scheduled audit rebuilds
+    with the image, the compiler of record."""
     workflows = os.path.join(paths.REPO, '.github', 'workflows')
     with open(os.path.join(workflows, 'check.yml')) as f:
         check = f.read()
-    assert 'HARNESS_COMPILER: native' in check
+    assert 'compiler: auto' in check and 'HARNESS_COMPILER: native' not in check
+    with open(os.path.join(paths.REPO, '.github', 'actions', 'setup', 'action.yml')) as f:
+        setup = f.read()
+    assert 'macOS) compiler=native ;;' in setup and 'Linux) compiler=docker ;;' in setup
     with open(os.path.join(workflows, 'docker-audit.yml')) as f:
         assert 'HARNESS_COMPILER: docker' in f.read()
 

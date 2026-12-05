@@ -5,7 +5,9 @@ name: Build review
 # develop's copy of this file, the harness and tools/verify_pr.py; the pull request's op/ files
 # are copied in as text and compiled, and nothing from the pull request is run.
 #
-# Two jobs. The build compiles the contributor's source on the owner's runner with a read-only
+# Two jobs. The build compiles the contributor's source on one of the owner's self-hosted runners,
+# whichever is free (the Mac runner with the native compiler, the Linux runner with the image,
+# where the compiler runs in a container with no network), with a read-only
 # token. Only the second job, on a hosted runner, which compiles nothing, can write: it posts the
 # report, the status and starts the automated review. A third, `no-report`, sets the status to
 # error when the build stopped before it handed over a report.
@@ -29,7 +31,8 @@ concurrency:
 
 jobs:
   build-review:
-    runs-on: [self-hosted, sfcop-mac]
+    # Every self-hosted runner of this repository is a check machine with the install (check.yml).
+    runs-on: self-hosted
     timeout-minutes: 60
     permissions:
       contents: read
@@ -44,9 +47,10 @@ jobs:
           # The compiler reads the contributor's source: no token is left in .git/config.
           persist-credentials: false
 
+      # Native on the Mac runner, the image on the Linux runner; it sets HARNESS_COMPILER.
       - uses: ./.github/actions/setup
         with:
-          compiler: native
+          compiler: auto
 
       - name: Re-verify with develop's harness
         id: verify
@@ -56,9 +60,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ inputs.pr }}
           SHA: ${{ inputs.sha }}
-          # As the check job: the native compiler, the image staying the compiler of record.
-          # verify_pr.py sets HARNESS_NO_CACHE=1 and runs each step under nice -n 5.
-          HARNESS_COMPILER: native
+          # As the check job, HARNESS_COMPILER comes from the setup step, the image staying the
+          # compiler of record. verify_pr.py keeps it, sets HARNESS_NO_CACHE=1 and runs each
+          # step under nice -n 5.
         run: |
           set -u
           printf '%s' "$PR" | grep -Eqx '[0-9]+' || { echo "pr must be a number"; exit 2; }

@@ -1,15 +1,18 @@
 name: Set up
-description: Checks that the self-hosted runner has the tools the jobs need. Nothing is installed.
+description: Checks that the self-hosted runner has the tools the jobs need and sets HARNESS_COMPILER for the job's later steps. Nothing is installed.
 
 inputs:
   compiler:
-    description: "The compiler the job uses: native (wibo and VC6 from toolchain/fetch-native.sh) or docker (the sfcop-msvc6 image)."
+    description: "The compiler the job uses: native (wibo and VC6 from toolchain/fetch-native.sh), docker (the sfcop-msvc6 image) or auto (native on a macOS runner, docker on a Linux runner)."
     default: docker
 
-# The check job runs on a self-hosted runner that has the retail install. The toolchain is not
-# installed by CI: Python 3 comes from the machine and the VC6 SP4 compiler lives either in
-# tools/ beside the clone (toolchain/fetch-native.sh, the per-pull-request check) or in a Docker
-# image built from toolchain/ (the scheduled audit). Keep two rules whatever is added later:
+# The self-hosted jobs run on a runner that has the retail install: the Mac runner or the Linux
+# runner. The toolchain is not installed by CI: Python 3 comes from the machine and the VC6 SP4
+# compiler lives either in tools/ beside the clone (toolchain/fetch-native.sh, on the Mac runner)
+# or in a Docker image built from toolchain/ (on the Linux runner, and the scheduled audit).
+# `auto` picks from the runner's OS, which a job cannot read in its runs-on or its env; the
+# choice is written to $GITHUB_ENV as HARNESS_COMPILER, so the job's later steps compile with
+# the compiler this step checked. Keep two rules whatever is added later:
 # - pin versions from a file in the repository, never "latest";
 # - on a self-hosted runner, keep caches and stores under $RUNNER_TOOL_CACHE or $RUNNER_TEMP,
 #   never in the home directory, because several runners on one machine share a home directory.
@@ -22,7 +25,20 @@ runs:
         set -eu
         python3 --version
         python3 -c "import pytest" 2>/dev/null || python3 -m pip install --quiet --user pytest==8.3.3
-        if [ "${{ inputs.compiler }}" = native ]; then
+        compiler="${{ inputs.compiler }}"
+        if [ "$compiler" = auto ]; then
+          case "$RUNNER_OS" in
+            macOS) compiler=native ;;
+            Linux) compiler=docker ;;
+            *) echo "no compiler is set for a $RUNNER_OS runner"; exit 1 ;;
+          esac
+        fi
+        case "$compiler" in
+          native|docker) ;;
+          *) echo "compiler must be native, docker or auto, not $compiler"; exit 1 ;;
+        esac
+        echo "setup: this $RUNNER_OS runner compiles with $compiler"
+        if [ "$compiler" = native ]; then
           python3 - <<'EOF'
         import os, sys
         sys.path.insert(0, ".")
@@ -38,4 +54,5 @@ runs:
         else
           docker version --format '{{.Server.Version}}' >/dev/null || { echo "docker is not available on this runner"; exit 1; }
         fi
+        echo "HARNESS_COMPILER=$compiler" >> "$GITHUB_ENV"
         echo "PIP_CACHE_DIR=$RUNNER_TOOL_CACHE/pip-cache" >> "$GITHUB_ENV"
