@@ -25,6 +25,7 @@ class tEntity_ADDBlast : public tEntity
 {
 public:
 	virtual ~tEntity_ADDBlast();
+	virtual float vfunction14();
 	virtual int vfunction18();	// HYPOTHESIS: overrides tEntity's slot 18, which returns an int
 	virtual void vfunction23();	// HYPOTHESIS: slots 23 and 24 are placeholders that keep the vftable order
 	virtual void vfunction24();
@@ -33,7 +34,8 @@ public:
 	char field_0x88[8];
 	tFx_ADDBlast *field_0x90;
 	tFx_ADDBlast *field_0x94;
-	char field_0x98[0xc];
+	float field_0x98;	// HYPOTHESIS: a scale on the radius; slot 14 returns the product
+	char field_0x9c[8];
 	int field_0xa4;	// HYPOTHESIS: a 4-byte value; slot 25 stores its argument here
 };
 
@@ -63,4 +65,10 @@ tEntity_ADDBlast::~tEntity_ADDBlast()
 void tEntity_ADDBlast::vfunction25(int param_1)
 {
 	field_0xa4 = param_1;
+}
+
+// FUNCTION: STARFLEETOP 0x004210bc
+float tEntity_ADDBlast::vfunction14()
+{
+	return field_0x98 * fRadius;
 }
