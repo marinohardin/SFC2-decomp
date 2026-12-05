@@ -143,6 +143,13 @@ address	size	symbol	source	modes	decorated
 0x00407d14	34	tDynamicMemoryFreeList::`scalar deleting destructor'	unsorted/tDynamicMemoryFreeList.cpp	vc6	??_GtDynamicMemoryFreeList@@UAEPAXI@Z
 0x00407d36	28	tShipSpecManager::`scalar deleting destructor'	unsorted/tShipSpecManager.cpp	vc6	??_GtShipSpecManager@@UAEPAXI@Z
 0x00407d52	70	tShipSpecManager::~tShipSpecManager()	unsorted/tShipSpecManager.cpp	vc6	??1tShipSpecManager@@UAE@XZ
+0x00407d98	26	fn_00407d98_Object::fn_00407d98(fn_00407e2a_Object*)	unsorted/fn_00407D98.cpp	vc6 guest	?fn_00407d98@fn_00407d98_Object@@QAEJPAVfn_00407e2a_Object@@@Z
+0x00407e00	7	fn_00407db2_Object::fn_00407e00()	unsorted/fn_00407D98.cpp	vc6 guest	?fn_00407e00@fn_00407db2_Object@@QAEJXZ
+0x00407e07	7	fn_00407db2_Object::fn_00407e07()	unsorted/fn_00407D98.cpp	vc6 guest	?fn_00407e07@fn_00407db2_Object@@QAEJXZ
+0x00407e0e	7	fn_00407db2_Object::fn_00407e0e()	unsorted/fn_00407D98.cpp	vc6 guest	?fn_00407e0e@fn_00407db2_Object@@QAEJXZ
+0x00407e15	7	fn_00407db2_Object::fn_00407e15()	unsorted/fn_00407D98.cpp	vc6 guest	?fn_00407e15@fn_00407db2_Object@@QAEJXZ
+0x00407e1c	7	fn_00407db2_Object::fn_00407e1c()	unsorted/fn_00407D98.cpp	vc6 guest	?fn_00407e1c@fn_00407db2_Object@@QAEJXZ
+0x00407e23	7	fn_00407db2_Object::fn_00407e23()	unsorted/fn_00407D98.cpp	vc6 guest	?fn_00407e23@fn_00407db2_Object@@QAEJXZ
 0x004088c6	7	tListMember::~tListMember()	unsorted/tListMember.cpp	vc6	??1tListMember@@UAE@XZ
 0x004088cd	9	tListMember::vfunction2()	unsorted/tListMember.cpp	vc6 guest	?vfunction2@tListMember@@UAEXXZ
 0x004088d6	4	tListMember::vfunction3()	unsorted/tListMember.cpp	vc6 guest	?vfunction3@tListMember@@UAEPAV1@XZ

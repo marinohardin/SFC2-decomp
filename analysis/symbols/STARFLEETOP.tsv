@@ -246,19 +246,19 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00407d14	function	tDynamicMemoryFreeList::scalar_deleting_destructor	tDynamicMemoryFreeList	??_GtDynamicMemoryFreeList@@UAEPAXI@Z	claim		rtti
 0x00407d36	function	tShipSpecManager::scalar_deleting_destructor	tShipSpecManager	??_GtShipSpecManager@@UAEPAXI@Z	claim		rtti
 0x00407d52	function	tShipSpecManager::~tShipSpecManager	tShipSpecManager	??1tShipSpecManager@@UAE@XZ	claim		claim
-0x00407d98	function	fn_00407d98					none
+0x00407d98	function	fn_00407d98		?fn_00407d98@fn_00407d98_Object@@QAEJPAVfn_00407e2a_Object@@@Z	claim		none
 0x00407db2	function	fn_00407db2					none
 0x00407dbf	function	fn_00407dbf					none
 0x00407dcc	function	fn_00407dcc					none
 0x00407dd9	function	fn_00407dd9					none
 0x00407de6	function	fn_00407de6					none
 0x00407df3	function	fn_00407df3					none
-0x00407e00	function	fn_00407e00					none
-0x00407e07	function	fn_00407e07					none
-0x00407e0e	function	fn_00407e0e					none
-0x00407e15	function	fn_00407e15					none
-0x00407e1c	function	fn_00407e1c					none
-0x00407e23	function	fn_00407e23					none
+0x00407e00	function	fn_00407e00		?fn_00407e00@fn_00407db2_Object@@QAEJXZ	claim		none
+0x00407e07	function	fn_00407e07		?fn_00407e07@fn_00407db2_Object@@QAEJXZ	claim		none
+0x00407e0e	function	fn_00407e0e		?fn_00407e0e@fn_00407db2_Object@@QAEJXZ	claim		none
+0x00407e15	function	fn_00407e15		?fn_00407e15@fn_00407db2_Object@@QAEJXZ	claim		none
+0x00407e1c	function	fn_00407e1c		?fn_00407e1c@fn_00407db2_Object@@QAEJXZ	claim		none
+0x00407e23	function	fn_00407e23		?fn_00407e23@fn_00407db2_Object@@QAEJXZ	claim		none
 0x00407e2a	function	fn_00407e2a					none
 0x004082c3	function	fn_004082c3					none
 0x004082ef	function	fn_004082ef					none

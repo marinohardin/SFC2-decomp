@@ -1297,6 +1297,69 @@
    "exact": true,
    "recorded": "2026-11-24"
   },
+  "0x00407d98": {
+   "name": "FUN_00407d98",
+   "symbol": "?fn_00407d98@fn_00407d98_Object@@QAEJPAVfn_00407e2a_Object@@@Z",
+   "unit": "unsorted/fn_00407D98.cpp",
+   "size": 26,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-05"
+  },
+  "0x00407e00": {
+   "name": "FUN_00407e00",
+   "symbol": "?fn_00407e00@fn_00407db2_Object@@QAEJXZ",
+   "unit": "unsorted/fn_00407D98.cpp",
+   "size": 7,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-05"
+  },
+  "0x00407e07": {
+   "name": "FUN_00407e07",
+   "symbol": "?fn_00407e07@fn_00407db2_Object@@QAEJXZ",
+   "unit": "unsorted/fn_00407D98.cpp",
+   "size": 7,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-05"
+  },
+  "0x00407e0e": {
+   "name": "FUN_00407e0e",
+   "symbol": "?fn_00407e0e@fn_00407db2_Object@@QAEJXZ",
+   "unit": "unsorted/fn_00407D98.cpp",
+   "size": 7,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-05"
+  },
+  "0x00407e15": {
+   "name": "FUN_00407e15",
+   "symbol": "?fn_00407e15@fn_00407db2_Object@@QAEJXZ",
+   "unit": "unsorted/fn_00407D98.cpp",
+   "size": 7,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-05"
+  },
+  "0x00407e1c": {
+   "name": "FUN_00407e1c",
+   "symbol": "?fn_00407e1c@fn_00407db2_Object@@QAEJXZ",
+   "unit": "unsorted/fn_00407D98.cpp",
+   "size": 7,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-05"
+  },
+  "0x00407e23": {
+   "name": "FUN_00407e23",
+   "symbol": "?fn_00407e23@fn_00407db2_Object@@QAEJXZ",
+   "unit": "unsorted/fn_00407D98.cpp",
+   "size": 7,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-05"
+  },
   "0x004088c6": {
    "name": "tListMember::~tListMember",
    "symbol": "??1tListMember@@UAE@XZ",
@@ -44268,9 +44331,9 @@
    "symbol": "??Giterator@tString@@QAE?AV01@J@Z",
    "unit": "Tiger/tstring.cpp",
    "size": 96,
-   "score": 32.5,
+   "score": 34.333,
    "exact": false,
-   "recorded": "2026-11-19"
+   "recorded": "2026-12-05"
   },
   "0x006254f0": {
    "name": "tString::iterator::operator++",
@@ -44322,18 +44385,18 @@
    "symbol": "?mStrChr@tString@@QAE?AViterator@1@G@Z",
    "unit": "Tiger/tstring.cpp",
    "size": 256,
-   "score": 54.753,
+   "score": 59.38,
    "exact": false,
-   "recorded": "2026-11-16"
+   "recorded": "2026-12-05"
   },
   "0x00625730": {
    "name": "tString::mStrRChr",
    "symbol": "?mStrRChr@tString@@QAE?AViterator@1@G@Z",
    "unit": "Tiger/tstring.cpp",
    "size": 192,
-   "score": 20.976,
+   "score": 23.036,
    "exact": false,
-   "recorded": "2026-11-16"
+   "recorded": "2026-12-05"
   },
   "0x006257f0": {
    "name": "tString::mToUpper",
@@ -44376,9 +44439,9 @@
    "symbol": "?end@tString@@QAE?AViterator@1@XZ",
    "unit": "Tiger/tstring.cpp",
    "size": 80,
-   "score": 23.333,
+   "score": 33.158,
    "exact": false,
-   "recorded": "2026-11-16"
+   "recorded": "2026-12-05"
   },
   "0x00625f30": {
    "name": "StrLen",
@@ -45627,9 +45690,9 @@
    "symbol": "?mGetString@tIntTag@@UAE?AVtString@@PAVtFormatTag@@@Z",
    "unit": "Tiger/tFormatStr.cpp",
    "size": 400,
-   "score": 76.932,
+   "score": 77.441,
    "exact": false,
-   "recorded": "2026-11-09"
+   "recorded": "2026-12-05"
   },
   "0x0062da60": {
    "name": "tIntTag::mAddCopy",
@@ -48147,9 +48210,9 @@
    "symbol": "??1tSoundChannel@@UAE@XZ",
    "unit": "Tiger/tgSound.cpp",
    "size": 192,
-   "score": 85.975,
+   "score": 87.475,
    "exact": false,
-   "recorded": "2026-11-25"
+   "recorded": "2026-12-05"
   },
   "0x00646720": {
    "name": "tSoundChannel::mGetAttachmentsList",
@@ -53853,9 +53916,9 @@
    "symbol": "?fn_00676a30@@YAPAVtAsset@@GH@Z",
    "unit": "unsorted/tCastMgr.cpp",
    "size": 1504,
-   "score": 14.966,
+   "score": 14.963,
    "exact": false,
-   "recorded": "2026-11-19"
+   "recorded": "2026-12-05"
   },
   "0x00677010": {
    "name": "tCastMgr::vfunction1",
@@ -56850,9 +56913,9 @@
    "symbol": "?fn_006ccd60@@YAXPAUfn_006ccb20_record@@@Z",
    "unit": "unsorted/fn_006CC000.cpp",
    "size": 160,
-   "score": 65.278,
+   "score": 71.939,
    "exact": false,
-   "recorded": "2026-11-17"
+   "recorded": "2026-12-05"
   },
   "0x006cce00": {
    "name": "FUN_006cce00",
@@ -58551,9 +58614,9 @@
    "symbol": "?New@tFileDatabaseMgr@nDatabase@@UAEPAVtDatabase@2@ABVtDatabaseInfo@12@@Z",
    "unit": "Common/Database/FileDatabaseMgr.cpp",
    "size": 448,
-   "score": 30.383,
+   "score": 43.685,
    "exact": false,
-   "recorded": "2026-11-09"
+   "recorded": "2026-12-05"
   },
   "0x00709270": {
    "name": "nDatabase::tFileDatabaseMgr::Load",
