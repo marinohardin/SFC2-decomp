@@ -21,4 +21,4 @@ public:
 }
 
 // FUNCTION: STARFLEETOP 0x00489568
-tState_Namespace_Upsell::tState_Upsell g_00489568;
+tState_Namespace_Upsell::tState_Upsell g_00915c48;
