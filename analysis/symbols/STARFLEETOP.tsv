@@ -8000,9 +8000,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00512b45	function	fn_00512b45					none
 0x00512bb1	function	tAIPhaserOfficer::tAIPhaserOfficer	tAIPhaserOfficer				rtti
 0x00512bfe	function	fn_00512bfe	tAIPhaserOfficer				vtable
-0x00512c58	function	fn_00512c58	tAIPhaserOfficer				vtable
+0x00512c58	function	fn_00512c58	tAIPhaserOfficer	?vfunction13@tAIPhaserOfficer@@UAEXPAHH@Z	claim		vtable
 0x00512c83	function	fn_00512c83	tAIPhaserOfficer				vtable
-0x00512d7e	function	fn_00512d7e					none
+0x00512d7e	function	fn_00512d7e		?fn_00512d7e@tAIPhaserOfficer@@QAEMXZ	add		none
 0x00512e34	function	fn_00512e34	tAIPhaserOfficer				vtable
 0x00512e96	function	tAIPhotonOfficer::tAIPhotonOfficer	tAIPhotonOfficer				rtti
 0x00512fdd	function	fn_00512fdd	tAIPhotonOfficer				vtable
