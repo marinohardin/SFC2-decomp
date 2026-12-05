@@ -1,6 +1,5 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tUIStage.cpp
-// Functions: 0x004d3caf to 0x004d3e92, 17 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Tiger/tgStrMgr.h"
+
+// HYPOTHESIS: a string manager global that does not throw on a failed lookup.
+// FUNCTION: STARFLEETOP 0x004d3d75
+tStrMgrCore g_0092e458 = 0;
