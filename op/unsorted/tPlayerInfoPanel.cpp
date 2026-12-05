@@ -9,9 +9,13 @@
 #include "Common/BaseTypes.h"
 #include "Common/MemberCallback.h"
 #include "Common/Thread/SingleAccessWrapper.h"
+#include "unsorted/fn_00571a58_owner.h"
 #include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_004D3143.h"
 
 class tObject_005391b0;
+class fn_004d3ef7_object;
+fn_004d3ef7_object* fn_004d3278( long arg1, long arg2, long arg3, long arg4, long arg5, long arg6, long arg7 );
 
 namespace nSwitch
 {
@@ -99,6 +103,14 @@ public:
 	// HYPOTHESIS: eight unused argument words (the original pops 0x20 bytes); their types and the
 	// slot's place among the base's virtuals are not recovered.
 	virtual void fn_005fec24( long, long, long, long, long, long, long, long );
+	// HYPOTHESIS: slots 16 to 19; 0x005feaf3 passes the results of 16 and 17 as the last two
+	// arguments of fn_004d3278. Slot 18's signature is not recovered.
+	virtual long vfunction16();
+	virtual long vfunction17();
+	virtual void vfunction18();
+	virtual void vfunction19();
+	// HYPOTHESIS: takes an element of field_d8 and returns the pointer kept in field_f8.
+	void* fn_005ff67b( void* param_1 );
 
 protected:
 	fn_005717f7_vector field_d8;
@@ -128,6 +140,25 @@ void tPlayerInfoPanel::vfunction5()
 	tOptex::tGuard guard( &field_b8 );
 	vfunction11( 0, new tMemberCallback< tPlayerInfoPanel, nSwitch::tAsyncProcedure** >( this, fn_005ff6e1 ) );
 	vfunction11( 1, new tMemberCallback< tPlayerInfoPanel, nSwitch::tAsyncProcedure** >( this, fn_005ff745 ) );
+	guard.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005feaf3
+void tPlayerInfoPanel::vfunction19()
+{
+	tOptex::tGuard guard( &field_b8 );
+	for ( std::vector< std::string >::iterator it = field_e8.begin(); it != field_e8.end(); ++it )
+	{
+		const char* name = it->c_str();
+		fn_004d3ef7_object* control = fn_004d3278( (long) name, 0, 0, 0, 0, vfunction17(), vfunction16() );
+		( (fn_00571a58_owner*) &field_d8 )->fn_00571a69( (int) &control );
+		fn_004d3340( it->c_str() );
+	}
+	for ( void** p = field_d8.m_first; p != field_d8.m_last; ++p )
+	{
+		void* item = fn_005ff67b( *p );
+		( (fn_00571a58_owner*) &field_f8 )->fn_00571a69( (int) &item );
+	}
 	guard.Leave();
 }
 

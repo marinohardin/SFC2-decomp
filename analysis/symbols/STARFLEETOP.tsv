@@ -15198,7 +15198,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fe99a	function	tPlayerInfoPanel::~tPlayerInfoPanel	tPlayerInfoPanel	??1tPlayerInfoPanel@@UAE@XZ	claim		rtti
 0x005fea19	function	fn_005fea19	tPlayerInfoPanel	?vfunction4@tPlayerInfoPanel@@UAE_NXZ	claim		vtable
 0x005fea63	function	fn_005fea63	tPlayerInfoPanel	?vfunction5@tPlayerInfoPanel@@UAEXXZ	claim		vtable
-0x005feaf3	function	fn_005feaf3	tPlayerInfoPanel				vtable
+0x005feaf3	function	fn_005feaf3	tPlayerInfoPanel	?vfunction19@tPlayerInfoPanel@@UAEXXZ	claim		vtable
 0x005febd1	function	fn_005febd1	tPlayerInfoPanel				vtable
 0x005fec24	function	fn_005fec24	tPlayerInfoPanel	?fn_005fec24@tPlayerInfoPanel@@UAEXJJJJJJJJ@Z	claim		vtable
 0x005fec3d	function	fn_005fec3d	tPlayerInfoPanel				vtable
@@ -15215,7 +15215,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ff505	function	fn_005ff505					none
 0x005ff5bb	function	fn_005ff5bb					none
 0x005ff61b	function	fn_005ff61b					none
-0x005ff67b	function	fn_005ff67b					none
+0x005ff67b	function	fn_005ff67b		?fn_005ff67b@tPlayerInfoPanel@@QAEPAXPAX@Z	add		none
 0x005ff6e1	function	fn_005ff6e1		?fn_005ff6e1@tPlayerInfoPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	add		none
 0x005ff745	function	fn_005ff745		?fn_005ff745@tPlayerInfoPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	add		none
 0x005ff7ac	function	fn_005ff7ac					none
