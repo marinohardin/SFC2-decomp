@@ -7717,8 +7717,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050a321	function	tState_Namespace_HUDText::tHUDText_SFC::tHUDText_SFC	tState_Namespace_HUDText::tHUDText_SFC				rtti
 0x0050a344	function	tState_Namespace_HUDText::tHUDText_SFC::scalar_deleting_destructor	tState_Namespace_HUDText::tHUDText_SFC				rtti
 0x0050a360	function	tState_Namespace_HUDText::tHUDText_SFC::~tHUDText_SFC	tState_Namespace_HUDText::tHUDText_SFC				rtti
-0x0050a3a9	function	tHUDText_Base::~tHUDText_Base	tHUDText_Base				rtti
-0x0050a3b0	function	tHUDText_Base::scalar_deleting_destructor	tHUDText_Base				rtti
+0x0050a3a9	function	tHUDText_Base::~tHUDText_Base	tHUDText_Base	??1tHUDText_Base@@UAE@XZ	claim		rtti
+0x0050a3b0	function	tHUDText_Base::scalar_deleting_destructor	tHUDText_Base	??_GtHUDText_Base@@UAEPAXI@Z	claim		rtti
 0x0050a3cd	function	fn_0050a3cd					none
 0x0050a419	function	fn_0050a419	tState_Namespace_HUDText::tHUDText_SFC				vtable
 0x0050a4d2	function	fn_0050a4d2					none
