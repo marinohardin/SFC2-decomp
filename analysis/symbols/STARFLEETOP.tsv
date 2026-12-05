@@ -3408,7 +3408,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00466227	function	fn_00466227					none
 0x00466231	function	fn_00466231					none
 0x00466247	function	tState_Namespace_GameBrowser::tState_GameBrowser::~tState_GameBrowser	tState_Namespace_GameBrowser::tState_GameBrowser				rtti
-0x004662cf	function	tState_Namespace_GameBrowser::tState_GameBrowser::tState_GameBrowser	tState_Namespace_GameBrowser::tState_GameBrowser				rtti
+0x004662cf	function	tState_Namespace_GameBrowser::tState_GameBrowser::tState_GameBrowser	tState_Namespace_GameBrowser::tState_GameBrowser	??0tState_GameBrowser@tState_Namespace_GameBrowser@@QAE@XZ	add		rtti
 0x00466377	function	tState_Namespace_GameBrowser::tState_GameBrowser::scalar_deleting_destructor	tState_Namespace_GameBrowser::tState_GameBrowser				rtti
 0x00466393	function	fn_00466393					none
 0x00466399	function	fn_00466399					none

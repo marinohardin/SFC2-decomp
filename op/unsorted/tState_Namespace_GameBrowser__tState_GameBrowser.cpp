@@ -13,6 +13,8 @@ namespace tState_Namespace_GameBrowser
 class tState_GameBrowser : public tGameState
 {
 public:
+	tState_GameBrowser();
+	virtual ~tState_GameBrowser();
 	virtual void vfunction6( int param_1 );
 	virtual char *vfunction13();
 	virtual void vfunction15(c_0046aa10_message *msg);
@@ -80,3 +82,6 @@ void fn_004661d4_Object::fn_004661eb()
 {
 	field_0x78 = false;
 }
+
+// FUNCTION: STARFLEETOP 0x00466227
+tState_Namespace_GameBrowser::tState_GameBrowser g_0090d600;
