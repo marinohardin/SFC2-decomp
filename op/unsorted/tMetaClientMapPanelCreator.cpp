@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tMetaClientMapPanelCreator.cpp
-// Functions: 0x005eb77a to 0x005eb7b8, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tMetaClientMapPanelCreator.h"
+
+// MATCH-ONLY: the empty definition is the class's own: the original destructor at 0x005eb7ad only
+// stores the vtable and goes on to ~tMetaClientCreator, which this body compiles to byte for byte.
+// FUNCTION: STARFLEETOP 0x005eb791
+tMetaClientMapPanelCreator::~tMetaClientMapPanelCreator()
+{
+}
