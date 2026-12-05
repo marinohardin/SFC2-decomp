@@ -7,7 +7,7 @@ class tEnergyRequest
 {
 public:
 	tEnergyRequest();
-	virtual void vfunction1();
+	virtual bool fn_005240fa(float amount);   // HYPOTHESIS: return and parameter types
 
 	float field_0x4;              // +0x04
 };
@@ -16,4 +16,11 @@ public:
 tEnergyRequest::tEnergyRequest()
 {
 	field_0x4 = 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x005240fa
+bool tEnergyRequest::fn_005240fa(float amount)
+{
+	field_0x4 += amount;
+	return false;
 }
