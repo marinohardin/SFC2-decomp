@@ -15228,8 +15228,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ff8bb	function	fn_005ff8bb					none
 0x005ff8c7	function	fn_005ff8c7					none
 0x005ff8d3	function	tPlayerInfoPanelCreator::tPlayerInfoPanelCreator	tPlayerInfoPanelCreator	??0tPlayerInfoPanelCreator@@QAE@XZ	callers		rtti
-0x005ff940	function	tPlayerInfoPanelCreator::scalar_deleting_destructor	tPlayerInfoPanelCreator				rtti
-0x005ff95c	function	tPlayerInfoPanelCreator::~tPlayerInfoPanelCreator	tPlayerInfoPanelCreator	??1tPlayerInfoPanelCreator@@UAE@XZ	callers		rtti
+0x005ff940	function	tPlayerInfoPanelCreator::scalar_deleting_destructor	tPlayerInfoPanelCreator	??_GtPlayerInfoPanelCreator@@UAEPAXI@Z	claim		rtti
+0x005ff95c	function	tPlayerInfoPanelCreator::~tPlayerInfoPanelCreator	tPlayerInfoPanelCreator	??1tPlayerInfoPanelCreator@@UAE@XZ	claim		rtti
 0x005ff967	function	fn_005ff967	tPlayerInfoPanelCreator				vtable
 0x005ff9d4	function	tPlayerRelayC::tPlayerRelayC	tPlayerRelayC				rtti
 0x005ff9e6	function	tPlayerRelayC::scalar_deleting_destructor	tPlayerRelayC				rtti
