@@ -8430,7 +8430,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00524109	function	fn_00524109	tPriorityPowerRequest	?fn_00524109@tPriorityPowerRequest@@QAEMXZ	claim		none
 0x00524112	function	tPriorityPowerRequest::tPriorityPowerRequest	tPriorityPowerRequest	??0tPriorityPowerRequest@@QAE@H@Z	callers		rtti
 0x00524136	function	fn_00524136					none
-0x0052416e	function	tShipCommand::tShipCommand	tShipCommand				rtti
+0x0052416e	function	tShipCommand::tShipCommand	tShipCommand	??0tShipCommand@@QAE@HH@Z	claim		rtti
 0x0052418f	function	tShipCommand::scalar_deleting_destructor	tShipCommand				rtti
 0x005241ab	function	tShipCommand::~tShipCommand	tShipCommand	??1tShipCommand@@UAE@XZ	callers		rtti
 0x005241b2	function	tShipAction::tShipAction	tShipAction				rtti
