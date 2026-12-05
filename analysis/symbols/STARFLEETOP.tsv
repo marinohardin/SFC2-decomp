@@ -11247,8 +11247,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00573000	function	nAsyncDatabaseProcedure::tAddNews::~tAddNews	nAsyncDatabaseProcedure::tAddNews	??1tAddNews@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x0057300b	function	fn_0057300b					none
 0x00573194	function	fn_00573194					none
-0x005731f9	function	nAsyncDatabaseProcedure::tGetNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetNews				rtti
-0x00573215	function	nAsyncDatabaseProcedure::tGetNews::~tGetNews	nAsyncDatabaseProcedure::tGetNews				rtti
+0x005731f9	function	nAsyncDatabaseProcedure::tGetNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetNews	??_GtGetNews@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00573215	function	nAsyncDatabaseProcedure::tGetNews::~tGetNews	nAsyncDatabaseProcedure::tGetNews	??1tGetNews@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00573220	function	fn_00573220					none
 0x00573443	function	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::tGetNewsResponse	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse				rtti
 0x00573490	function	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::~tGetNewsResponse	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse				fid
