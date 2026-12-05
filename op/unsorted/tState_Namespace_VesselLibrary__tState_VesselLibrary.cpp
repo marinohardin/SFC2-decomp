@@ -26,7 +26,7 @@ public:
 	void fn_00489946();
 	void fn_00489973();
 	int fn_004899d0( int control );
-	// 0x0048a1b4 compares the incoming index with the value at +0x44 and returns in AL.
+	// HYPOTHESIS: the parameter types and bool return are inferred from the index comparison at +0x44 and the result in AL.
 	bool fn_0048a1b4( long value, int filter );
 	void fn_0048a55f( int value );
 
@@ -80,7 +80,7 @@ int tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_004899d0( int contr
 		return -1;
 	}
 }
-
+// 0x0048a59c maps inputs 0 through 8 to arguments 0, 0, 1, 2, 3, 7, 6, 4, 5. The cases follow ascending target addresses.
 // FUNCTION: STARFLEETOP 0x0048a55f
 void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a55f( int value )
 {

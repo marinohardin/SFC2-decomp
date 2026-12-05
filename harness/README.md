@@ -510,7 +510,11 @@ its own comes before the sync, against the table as committed:
    a class declared twice or a declaration it cannot read. The loop never regenerates
    `op/manifest.tsv`; the landing step does.
 3. `tools/lint_claims.py`: a new finding. A stale baseline row is not the session's doing and
-   does not fail.
+   does not fail. In the Stop hook the lint reads a copy of the matched set in which the
+   session's own addresses that the hook's verify run scored exact are recorded exact
+   (`lint_matched_set`): the loop records them only after the session, and the lint's
+   empty-body rule accepts `{}` only for a claim recorded exact, so an exact empty body was
+   refused. The loop's own run reads the matched set as it is, after the recording.
 4. `pytest tests/test_units.py tests/test_manifest.py`, without
    `test_committed_manifest_matches_the_tree`, which the loop cannot satisfy because it never
    regenerates the manifest.

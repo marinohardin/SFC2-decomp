@@ -18,15 +18,15 @@ fn_0058a1f6_element::fn_0058a1f6_element() : field_04(), field_14()
 
 // FUNCTION: STARFLEETOP 0x0058a239 ??1fn_0058a1f6_element@@QAE@XZ
 
-// MATCH-ONLY: never called. Constructing an array makes VC6 emit the implicit
-// destructor 0x0058a239 out of line for the array construction helper.
+// MATCH-ONLY: without this unused array construction, VC6 does not emit the implicit
+// destructor at 0x0058a239 out of line for its array construction helper.
 void fn_0058a239_emit_array_destructor()
 {
     fn_0058a1f6_element elements[5];
 }
 
-// RTTI names the class and its base. The constructor at 0x0058a100 gives the
-// string positions and array extent. Other field names and types are placeholders.
+// RTTI names the class and its base. Constructor 0x0058a100 gives the string positions and array extent.
+// HYPOTHESIS: the remaining fields are longs at the offsets written by the initializer.
 class tFighterSpecEntry : public nDataStore::tStreamable
 {
 public:

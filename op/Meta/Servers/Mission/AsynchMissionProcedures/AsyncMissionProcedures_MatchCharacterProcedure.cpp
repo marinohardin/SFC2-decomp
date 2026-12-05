@@ -7,8 +7,8 @@
 namespace nAsyncMissionProcedures
 {
 
-// RTTI and vtable 0x007b3080 give the class and its base. The constructor at
-// 0x0057bfd0 identifies the embedded objects, and 0x0058654b allocates 0x3b8 bytes.
+// RTTI and vtable 0x007b3080 give the class and its base.
+// HYPOTHESIS: member layout from constructor 0x0057bfd0 and the 0x3b8-byte allocation at 0x0058654b.
 class tMatchCharacter : public nSwitch::tAsyncProcedure
 {
 public:
@@ -43,4 +43,4 @@ void tMatchCharacter::fn_0057e070( std::vector<tPoliticalTensionVector>::iterato
 	failed.ReportException();
 }
 
-};
+}

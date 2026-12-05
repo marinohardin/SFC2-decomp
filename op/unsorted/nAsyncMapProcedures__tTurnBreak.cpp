@@ -11,8 +11,8 @@ public:
     int fn_005b4775(int32u param_1);
 
 private:
-    // 0x005b4368 constructs this member. The object's vtable and size are recorded
-    // in the executable's class recovery (vtable 0x007b4144, size 0xc4).
+    // HYPOTHESIS: base and member layout inferred from constructor 0x005b4368,
+    // vtable 0x007b4144 and the 0xc4-byte object size.
     char field_44[0x0c];
     tPoliticalTensionMatrix field_50;
     char field_b0[0x14];
@@ -44,12 +44,12 @@ void nAsyncMapProcedures::tTurnBreak::fn_005b46d2()
             if (tension > maximum)
                 maximum = tension;
         }
-
+        // HYPOTHESIS: 0.0 models the x87 comparison against a double.
         for (entry = row->field_0x10.begin();
              entry != row->field_0x10.end(); ++entry) {
             const float ratio = maximum > 0.0
                 ? static_cast<float>(static_cast<int>(entry->field_0x10)) / maximum : 0.0f;
-            *reinterpret_cast<float*>(&entry->field_0x14) = ratio;
+            *reinterpret_cast<float*>(&entry->field_0x14) = ratio; // HYPOTHESIS: fstp writes a float into the slot declared int32u.
         }
     }
 }

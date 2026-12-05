@@ -9,7 +9,7 @@ extern int g_00c69d00;
 unsigned int fn_00698e70();
 void fn_00695180( void* p ) throw();
 
-// RTTI names tBucket. The constructor at 0x00698f10 installs its vtable.
+// RTTI names tBucket. 0x00698f10 installs its vtable. In tFader, 0x006946e0 places it at +0xa8 before the next field at +0xf0 (0x48 bytes).
 class tBucket
 {
 public:
@@ -25,7 +25,7 @@ public:
     void fn_00699240();
     tPoint fn_00699290();
     tPoint fn_00699320();
-    int fn_006993b0( int* remaining );
+    int fn_006993b0( int* remaining ); // HYPOTHESIS: one in/out count pointer and an integer result forwarded by 0x00699440.
     int fn_00699440( int width, int height, int* remaining, tPoint* points );
     int fn_006994b0( int count );
     int fn_006994c0();

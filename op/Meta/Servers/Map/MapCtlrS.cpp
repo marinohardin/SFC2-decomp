@@ -18,14 +18,14 @@ public:
 	void fn_005b9f12( unsigned long param_1 );
 	tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b9f5c();
 	int fn_005baa25( const std::string& param_1 );
-	char				m_00[0x18];
-	tOptex				m_18;
-	char				m_30[0x574 - 0x18 - sizeof( tOptex )];
-	fn_0054e4dc_Object	m_574;
-	char				m_575[0x5d4 - 0x574 - sizeof( fn_0054e4dc_Object )];
+	char m_00[0x18];
+	tOptex m_18;
+	char m_30[0x574 - 0x18 - sizeof( tOptex )];
+	fn_0054e4dc_Object m_574;
+	char m_575[0x5d4 - 0x574 - sizeof( fn_0054e4dc_Object )];
 	// HYPOTHESIS: the element type is not recovered; the Lock called on it (0x0042c709) is shared
 	// by several wrappers and is named for the vector of int.
-	tSingleAccessWrapper< std::vector< int > >	m_5d4;
+	tSingleAccessWrapper< std::vector< int > > m_5d4;
 };
 
 // MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
@@ -54,7 +54,7 @@ tSingleAccessWrapper< std::vector< int > >::iPtr tMapCtlrS::fn_005b9f5c()
 }
 
 #include "Common/Exceptions/Validate.h"
-
+// HYPOTHESIS: the free-function form and char return type are inferred from the calls.
 char fn_0040503b( const std::string& param_1, char* param_2 );
 
 // FUNCTION: STARFLEETOP 0x005baa25

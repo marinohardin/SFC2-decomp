@@ -2,7 +2,7 @@
 #include "unsorted/tSFCFileDatabaseMgr.h"
 
 // The factory at 0x00576475 passes its tSFCFileDatabaseMgr owner to this shared assignment.
-// MATCH-ONLY: emit the SDK auto_ptr member out of line in the unit that carries its folded body.
+// MATCH-ONLY: 0x0060a84f is the folded SDK assignment. VC6 omits it when no code takes its address.
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x0060a84f
@@ -24,7 +24,7 @@ template<> auto_ptr<tSFCFileDatabaseMgr>& auto_ptr<tSFCFileDatabaseMgr>::operato
 }
 }
 
-// MATCH-ONLY: taking the address makes VC6 emit the specialized assignment.
+// MATCH-ONLY: taking the address forces out-of-line emission of 0x0060a84f.
 typedef std::auto_ptr<tSFCFileDatabaseMgr> tSFCFileDatabaseOwner;
 tSFCFileDatabaseOwner& (tSFCFileDatabaseOwner::*fn_autoPtrAssignment())( const tSFCFileDatabaseOwner& )
 {

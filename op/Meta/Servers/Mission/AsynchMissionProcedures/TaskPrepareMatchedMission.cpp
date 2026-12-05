@@ -13,8 +13,8 @@
 
 
 
-// The type and destructor slot are from vtable 0x007b30d8. The constructor
-// at 0x00581a65 initializes four words after the vtable pointer.
+// The type and destructor slot are from vtable 0x007b30d8.
+// HYPOTHESIS: field_04 covers the four words initialized by constructor 0x00581a65.
 class tTaskPrepareMatchedMission
 {
 public:

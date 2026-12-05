@@ -162,7 +162,7 @@ def load_stop_hook():
     return mod
 
 
-def run_stop_hook(monkeypatch, tmp_path, blocks, whole):
+def run_stop_hook(monkeypatch, tmp_path, blocks, whole, result=None):
     hook = load_stop_hook()
     claim = tmp_path / 'claim.json'
     claim.write_text(json.dumps(dict(address='0x006fc690', baseline_score=80.0,
@@ -170,7 +170,8 @@ def run_stop_hook(monkeypatch, tmp_path, blocks, whole):
     monkeypatch.setenv('HARNESS_FUNCTION_SESSION', '1')
     monkeypatch.setattr(paths, 'CLAIM', str(claim))
     monkeypatch.setattr(sys, 'stdin', io.StringIO('{}'))
-    verify = dict(exit=0, lines=[], results=[dict(address='0x006fc690', score=90.0, exact=False)])
+    verify = dict(exit=0, lines=[], results=[result or dict(address='0x006fc690', score=90.0,
+                                                           exact=False)])
 
     class P:
         stdout = json.dumps(verify)
@@ -182,7 +183,8 @@ def run_stop_hook(monkeypatch, tmp_path, blocks, whole):
 
 def test_the_stop_hook_blocks_an_improved_function_when_the_tree_fails(monkeypatch, tmp_path,
                                                                        capsys):
-    hook, claim = run_stop_hook(monkeypatch, tmp_path, 0, lambda told=(): (False, 'MANIFEST BROKE'))
+    hook, claim = run_stop_hook(monkeypatch, tmp_path, 0,
+                                lambda told=(), **kw: (False, 'MANIFEST BROKE'))
     hook.main()
     out = json.loads(capsys.readouterr().out)
     assert out == {'decision': 'block', 'reason': 'MANIFEST BROKE'}
@@ -191,9 +193,63 @@ def test_the_stop_hook_blocks_an_improved_function_when_the_tree_fails(monkeypat
 
 def test_the_stop_hook_lets_an_improved_function_go_when_the_tree_passes(monkeypatch, tmp_path,
                                                                          capsys):
-    hook, claim = run_stop_hook(monkeypatch, tmp_path, 0, lambda told=(): (True, ''))
+    hook, claim = run_stop_hook(monkeypatch, tmp_path, 0, lambda told=(), **kw: (True, ''))
     hook.main()
     assert 'improved from 80.00% to 90.00%' in json.loads(capsys.readouterr().out)['systemMessage']
+
+
+def lint_env_runner(envs):
+    """fake(), keeping the environment each lint run is given."""
+    base = fake()
+
+    def run(argv, env=None, timeout=None):
+        if argv[1].endswith('lint_claims.py'):
+            envs.append(env)
+        return base(argv, env, timeout)
+    return run
+
+
+def test_the_lint_reads_the_callers_exact_addresses_as_recorded_exact(monkeypatch, tmp_path):
+    committed = {'version': 1, 'functions': {
+        '0x00401000': {'name': 'FUN_00401000', 'score': 40.0, 'exact': False},
+        '0x00402000': {'name': 'FUN_00402000', 'score': 100.0, 'exact': True}}}
+    matched = tmp_path / 'matched_set.json'
+    matched.write_text(json.dumps(committed))
+    monkeypatch.setattr(paths, 'MATCHED_SET', str(matched))
+    monkeypatch.setattr(paths, 'STATE', str(tmp_path / 'state'))
+    envs = []
+    assert wholetree.check(lint_env_runner(envs), {},
+                           exact=['0x00401000', '0x00403000']) == (True, '')
+    seen = json.loads(open(envs[0]['HARNESS_MATCHED_SET']).read())['functions']
+    assert seen == {
+        '0x00401000': {'name': 'FUN_00401000', 'score': 100.0, 'exact': True},
+        '0x00402000': {'name': 'FUN_00402000', 'score': 100.0, 'exact': True},
+        '0x00403000': {'score': 100.0, 'exact': True}}
+    assert json.loads(matched.read_text()) == committed
+
+
+def test_without_exact_addresses_the_lint_reads_the_matched_set_as_it_is(monkeypatch, tmp_path):
+    monkeypatch.setattr(paths, 'STATE', str(tmp_path / 'state'))
+    envs = []
+    assert wholetree.check(lint_env_runner(envs), {}) == (True, '')
+    assert envs == [None]
+    assert not (tmp_path / 'state').exists()
+
+
+def test_the_stop_hook_tells_the_tree_checks_its_own_addresses_that_are_exact_now(
+        monkeypatch, tmp_path, capsys):
+    seen = []
+
+    def whole(told=(), exact=()):
+        seen.append(list(exact))
+        return True, ''
+    hook, _ = run_stop_hook(monkeypatch, tmp_path, 0, whole,
+                            result=dict(address='0x006fc690', score=100.0, exact=True))
+    hook.main()
+    assert 'is now exact' in json.loads(capsys.readouterr().out)['systemMessage']
+    hook, _ = run_stop_hook(monkeypatch, tmp_path, 0, whole)
+    hook.main()
+    assert seen == [['0x006fc690'], []]
 
 
 def test_the_stop_hook_does_not_run_the_tree_checks_once_refusals_are_used_up(monkeypatch,
@@ -295,7 +351,7 @@ def test_the_stop_hook_names_a_stand_in_once_and_keeps_the_final_message_allowan
         monkeypatch, tmp_path, capsys):
     told_seen = []
 
-    def whole(told=()):
+    def whole(told=(), **kw):
         told_seen.append(list(told))
         wholetree.STANDINS_SHOWN[:] = ['c_0067b2b0']
         return (False, 'STAND-IN REFUSAL')
