@@ -15416,7 +15416,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00604417	function	fn_00604417					none
 0x00604423	function	fn_00604423					none
 0x0060445b	function	tMetaClientPlayerListPanelCreator::tMetaClientPlayerListPanelCreator	tMetaClientPlayerListPanelCreator	??0tMetaClientPlayerListPanelCreator@@QAE@XZ	callers		rtti
-0x006044c8	function	tMetaClientPlayerListPanelCreator::scalar_deleting_destructor	tMetaClientPlayerListPanelCreator				rtti
+0x006044c8	function	tMetaClientPlayerListPanelCreator::scalar_deleting_destructor	tMetaClientPlayerListPanelCreator	??_GtMetaClientPlayerListPanelCreator@@UAEPAXI@Z	claim		rtti
 0x006044e4	function	tMetaClientPlayerListPanelCreator::~tMetaClientPlayerListPanelCreator	tMetaClientPlayerListPanelCreator	??1tMetaClientPlayerListPanelCreator@@UAE@XZ	callers		rtti
 0x006044ef	function	fn_006044ef	tMetaClientPlayerListPanelCreator				vtable
 0x0060455c	function	tMemberCallback<nAsyncClientHelpListProcedures::tGetEmpireInfo,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientHelpListProcedures::tGetEmpireInfo,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientHelpListProcedures::tGetEmpireInfo,nDataStore::tBuffer_const*>				rtti
