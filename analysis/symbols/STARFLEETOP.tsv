@@ -3320,7 +3320,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00461b7b	function	fn_00461b7b					none
 0x00461b85	function	fn_00461b85					none
 0x00461b9b	function	tState_Namespace_Credits::tState_Credits::~tState_Credits	tState_Namespace_Credits::tState_Credits				fid
-0x00461bd0	function	tState_Namespace_Credits::tState_Credits::tState_Credits	tState_Namespace_Credits::tState_Credits				rtti
+0x00461bd0	function	tState_Namespace_Credits::tState_Credits::tState_Credits	tState_Namespace_Credits::tState_Credits	??0tState_Credits@tState_Namespace_Credits@@QAE@XZ	add		rtti
 0x00461c07	function	tState_Namespace_Credits::tState_Credits::scalar_deleting_destructor	tState_Namespace_Credits::tState_Credits				fid
 0x00461c23	function	fn_00461c23					none
 0x00461c61	function	fn_00461c61	tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer	?vfunction13@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@UAEPADXZ	claim		none
