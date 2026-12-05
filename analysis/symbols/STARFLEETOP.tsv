@@ -4332,8 +4332,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048ce28	function	fn_0048ce28	tSciencePanel				vtable
 0x0048ce98	function	tSecurityPanel::tSecurityPanel	tSecurityPanel				rtti
 0x0048d11f	function	fn_0048d11f					none
-0x0048d183	function	tSecurityPanel::scalar_deleting_destructor	tSecurityPanel				rtti
-0x0048d19f	function	tSecurityPanel::~tSecurityPanel	tSecurityPanel				rtti
+0x0048d183	function	tSecurityPanel::scalar_deleting_destructor	tSecurityPanel	??_GtSecurityPanel@@UAEPAXI@Z	claim		rtti
+0x0048d19f	function	tSecurityPanel::~tSecurityPanel	tSecurityPanel	??1tSecurityPanel@@UAE@XZ	claim		rtti
 0x0048d207	function	fn_0048d207	tSecurityPanel				vtable
 0x0048d22c	function	fn_0048d22c	tSecurityPanel				vtable
 0x0048d2b4	function	fn_0048d2b4	tSecurityPanel				vtable
