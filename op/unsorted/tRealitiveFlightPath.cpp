@@ -142,6 +142,43 @@ fn_00526d57_Element& fn_00526d57_Element::operator=(const fn_00526d57_Element& o
 	return *this;
 }
 
+// HYPOTHESIS: four tables of 10001 shorts, one per quadrant, indexed by the first argument's
+// magnitude in ten-thousandths; adding 1.5 * 2^23 leaves the rounded integer in the float's low bits.
+extern short g_00898ca8[10001];
+extern short g_0089daca[10001];
+extern short g_008a28ec[10001];
+extern short g_008a770e[10001];
+// HYPOTHESIS: the scale and the rounding bias are float objects, not literals: the original loads
+// the scale before the argument.
+extern float g_007b0388;
+extern float g_007b0390;
+
+// FUNCTION: STARFLEETOP 0x00526ee6
+short fn_00526ee6(float x, float y)
+{
+	if (x >= 0.0f && y >= 0.0f)
+	{
+		x = g_007b0390 * x + g_007b0388;
+		return g_00898ca8[*(short*)&x];
+	}
+	if (x <= 0.0f && y >= 0.0f)
+	{
+		x = g_007b0388 - g_007b0390 * x;
+		return g_0089daca[*(short*)&x];
+	}
+	if (x <= 0.0f && y < 0.0f)
+	{
+		x = g_007b0388 - g_007b0390 * x;
+		return g_008a28ec[*(short*)&x];
+	}
+	if (x >= 0.0f && y <= 0.0f)
+	{
+		x = g_007b0390 * x + g_007b0388;
+		return g_008a770e[*(short*)&x];
+	}
+	return 0;
+}
+
 // HYPOTHESIS: wraps a 13-bit value (an angle) into 0..0x1fff; the callee pops its argument and
 // reads no this, so it is written as a __stdcall function.
 // FUNCTION: STARFLEETOP 0x00527012
