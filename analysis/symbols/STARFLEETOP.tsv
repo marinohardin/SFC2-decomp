@@ -13342,8 +13342,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c8426	function	nAsyncChatProcedures::tInitialize::~tInitialize	nAsyncChatProcedures::tInitialize	??1tInitialize@nAsyncChatProcedures@@UAE@XZ	claim		claim
 0x005c8431	function	fn_005c8431					none
 0x005c84b3	function	tMemberCallback<nAsyncChatProcedures::tRequestChatChannels,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncChatProcedures::tRequestChatChannels,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncChatProcedures::tRequestChatChannels,nDataStore::tBuffer_const*>				rtti
-0x005c851b	function	nAsyncChatProcedures::tRequestChatChannels::scalar_deleting_destructor	nAsyncChatProcedures::tRequestChatChannels				rtti
-0x005c8537	function	nAsyncChatProcedures::tRequestChatChannels::~tRequestChatChannels	nAsyncChatProcedures::tRequestChatChannels				rtti
+0x005c851b	function	nAsyncChatProcedures::tRequestChatChannels::scalar_deleting_destructor	nAsyncChatProcedures::tRequestChatChannels	??_GtRequestChatChannels@nAsyncChatProcedures@@UAEPAXI@Z	claim		rtti
+0x005c8537	function	nAsyncChatProcedures::tRequestChatChannels::~tRequestChatChannels	nAsyncChatProcedures::tRequestChatChannels	??1tRequestChatChannels@nAsyncChatProcedures@@UAE@XZ	claim		rtti
 0x005c8542	function	fn_005c8542					none
 0x005c864b	function	nStoredProcedureArguments::tGetChatChannelsRequest::tResponse::tResponse	nStoredProcedureArguments::tGetChatChannelsRequest::tResponse	??0tResponse@tGetChatChannelsRequest@nStoredProcedureArguments@@QAE@XZ	claim		claim
 0x005c86a0	function	nStoredProcedureArguments::tGetChatChannelsRequest::tResponse::~tResponse	nStoredProcedureArguments::tGetChatChannelsRequest::tResponse	??1tResponse@tGetChatChannelsRequest@nStoredProcedureArguments@@UAE@XZ	callers		rtti
