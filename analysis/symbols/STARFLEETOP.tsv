@@ -1678,7 +1678,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00431ea9	function	tNetMsg_Header::~tNetMsg_Header	tNetMsg_Header				rtti
 0x00431eda	function	fn_00431eda	tNetMsg_Header				vtable
 0x00431ee0	function	tNetMsg_Header::~tNetMsg_Header	tNetMsg_Header	?fn_00431ee0@tNetControl@@QAEXXZ	callers		rtti
-0x004321e1	function	fn_004321e1	tNetMsg_kCueRecording				vtable
+0x004321e1	function	fn_004321e1	tNetMsg_kCueRecording	?mGetMap@tNetMsg_kCueRecording@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x004321e7	function	fn_004321e7					none
 0x004321ef	function	fn_004321ef					none
 0x004321f9	function	fn_004321f9					none

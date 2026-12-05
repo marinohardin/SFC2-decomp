@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tNetMsg_kCueRecording.cpp
-// Functions: 0x004321e1 to 0x004321e1, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Source/network/NetMsgClass.h"
+
+// HYPOTHESIS: only the map override is declared; the message's fields are not known.
+struct tNetMsg_kCueRecording: public tNetMsg
+{
+	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+};
+
+extern char g_0083ee18[];
+
+// HYPOTHESIS: returns the address of a static descriptor of the message class
+// FUNCTION: STARFLEETOP 0x004321e1
+const tNetMsg::tMapItem *tNetMsg_kCueRecording::mGetMap(void) const
+{
+	return (const tNetMsg::tMapItem *)g_0083ee18;
+}
