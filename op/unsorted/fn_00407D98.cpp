@@ -23,9 +23,11 @@ class fn_00407db2_Object
 {
 public:
 	void fn_00407dbf( long value );
+	void fn_00407dcc( long value );
 
 	char m_00[0x658];
 	long m_658;
+	long m_65c;
 };
 
 // FUNCTION: STARFLEETOP 0x00407d98
@@ -41,4 +43,10 @@ long fn_00407d98_Object::fn_00407d98( fn_00407e2a_Object* object )
 void fn_00407db2_Object::fn_00407dbf( long value )
 {
 	m_658 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x00407dcc
+void fn_00407db2_Object::fn_00407dcc( long value )
+{
+	m_65c = value;
 }
