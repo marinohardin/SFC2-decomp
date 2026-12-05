@@ -1498,7 +1498,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042d4af	function	fn_0042d4af					none
 0x0042d4fd	function	fn_0042d4fd					none
 0x0042d507	function	fn_0042d507					none
-0x0042d51d	function	tModelMgr::tModelMgr	tModelMgr				rtti
+0x0042d51d	function	tModelMgr::tModelMgr	tModelMgr	??0tModelMgr@@QAE@XZ	claim		rtti
 0x0042d593	function	tModelMgr::scalar_deleting_destructor	tModelMgr				rtti
 0x0042d5af	function	tModelMgr::~tModelMgr	tModelMgr				rtti
 0x0042d5ff	function	fn_0042d5ff					none
@@ -1507,7 +1507,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042d8e8	function	fn_0042d8e8					none
 0x0042d920	function	fn_0042d920					none
 0x0042d990	function	fn_0042d990					none
-0x0042d9c8	function	fn_0042d9c8					none
+0x0042d9c8	function	fn_0042d9c8		?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	add		none
 0x0042d9ec	function	fn_0042d9ec					none
 0x0042da60	function	fn_0042da60					none
 0x0042da9a	function	fn_0042da9a					none
@@ -10760,7 +10760,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055fca4	function	fn_0055fca4					none
 0x0055fcab	function	fn_0055fcab					none
 0x0055fcb2	function	fn_0055fcb2					none
-0x0055fd14	function	fn_0055fd14					none
+0x0055fd14	function	fn_0055fd14		?_Init@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@IAEXXZ	add		none
 0x0055fd64	function	fn_0055fd64					none
 0x0055fde5	function	fn_0055fde5					none
 0x0055fe12	function	fn_0055fe12					none
