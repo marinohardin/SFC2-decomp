@@ -8435,7 +8435,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005241ab	function	tShipCommand::~tShipCommand	tShipCommand	??1tShipCommand@@UAE@XZ	claim		rtti
 0x005241b2	function	tShipAction::tShipAction	tShipAction				rtti
 0x005241d2	function	tCommandHelmFireProbe::scalar_deleting_destructor	tCommandHelmFireProbe				rtti
-0x005241ee	function	tCommandTacticOverrun::tCommandTacticOverrun	tCommandTacticOverrun				rtti
+0x005241ee	function	tCommandTacticOverrun::tCommandTacticOverrun	tCommandTacticOverrun	??0tCommandTacticOverrun@@QAE@HH@Z	claim		rtti
 0x0052420f	function	fn_0052420f	tCommandTacticOverrun				vtable
 0x0052424e	function	tCommandTacticSnipe::tCommandTacticSnipe	tCommandTacticSnipe				rtti
 0x0052426f	function	fn_0052426f	tCommandTacticSnipe				vtable
