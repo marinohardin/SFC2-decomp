@@ -1,6 +1,4 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00606382.cpp
-// Functions: 0x00606382 to 0x0060649a, 7 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <string>
+
+// FUNCTION: STARFLEETOP 0x0060643e
+std::string g_00c3a370 = "BogusInABigWay1234567890";
