@@ -10795,8 +10795,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00560779	function	nAsyncDatabaseProcedure::tClearPreparedMissionsID::~tClearPreparedMissionsID	nAsyncDatabaseProcedure::tClearPreparedMissionsID				rtti
 0x00560784	function	fn_00560784					none
 0x00560962	function	fn_00560962					none
-0x005609c7	function	nAsyncDatabaseProcedure::tCreateCharacter::scalar_deleting_destructor	nAsyncDatabaseProcedure::tCreateCharacter				rtti
-0x005609e3	function	nAsyncDatabaseProcedure::tCreateCharacter::~tCreateCharacter	nAsyncDatabaseProcedure::tCreateCharacter				rtti
+0x005609c7	function	nAsyncDatabaseProcedure::tCreateCharacter::scalar_deleting_destructor	nAsyncDatabaseProcedure::tCreateCharacter	??_GtCreateCharacter@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x005609e3	function	nAsyncDatabaseProcedure::tCreateCharacter::~tCreateCharacter	nAsyncDatabaseProcedure::tCreateCharacter	??1tCreateCharacter@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x005609ee	function	fn_005609ee					none
 0x00560eba	function	fn_00560eba					none
 0x00560f1f	function	nAsyncDatabaseProcedure::tFindCharacterByLogOn::scalar_deleting_destructor	nAsyncDatabaseProcedure::tFindCharacterByLogOn				rtti
