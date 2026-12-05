@@ -5,3 +5,6 @@
 
 // FUNCTION: STARFLEETOP 0x0047500f
 tString g_00910ac8 = "8";
+
+// FUNCTION: STARFLEETOP 0x0047503f
+tString g_00910aa0 = "N";
