@@ -26,6 +26,7 @@ public:
 	virtual void SetPath(const std::string& path);
 	virtual nDatabase::tDatabase* Load(const tDatabaseInfo& info);
 	virtual nDatabase::tDatabase* Load(int32 index);
+	virtual void Save(const std::string& name);
 
 	// HYPOTHESIS: 0x00576e12 (7 bytes, next to this class's virtual functions) returns a
 	// member list.
@@ -36,6 +37,10 @@ public:
 	// for 0x00576ad6 (a tBuffer destructor) does not fit a call with two arguments.
 	bool fn_00576ad6(tCampaignInfo* campaignInfo, const std::string& path);
 
+	// HYPOTHESIS: writes the campaign information to the save directory. Name, return type and
+	// parameter types are inferred from the call in Save (0x0057679e), after fn_00576ad6 above.
+	void fn_00576c0e(tCampaignInfo* campaignInfo, const std::string& path);
+
 	// HYPOTHESIS: the destructor (0x0057658f) destroys a tCampaignInfo (0x168 bytes) here.
 	tCampaignInfo m_0x64;
 	// HYPOTHESIS: the list SetPath empties holds tCampaignInfo (0x168 bytes; the vector's
@@ -44,6 +49,8 @@ public:
 	std::vector<tCampaignInfo> m_0x1cc;
 	// HYPOTHESIS: set when the loaded save's version is "2.0.0.2" (Load, 0x0057669f).
 	bool m_0x1dc;
+	// HYPOTHESIS: set while Save (0x0057679e) runs, so that it does not enter itself again.
+	bool m_0x1dd;
 };
 
 // HYPOTHESIS: returns the game's tSFCFileDatabaseMgr (0x00576475).

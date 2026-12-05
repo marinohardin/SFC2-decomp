@@ -11387,12 +11387,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00576602	function	fn_00576602					none
 0x0057669f	function	fn_0057669f	tSFCFileDatabaseMgr	?Load@tSFCFileDatabaseMgr@@UAEPAVtDatabase@nDatabase@@ABVtDatabaseInfo@tFileDatabaseMgr@3@@Z	claim		vtable
 0x00576792	function	fn_00576792	tSFCFileDatabaseMgr	?Load@tSFCFileDatabaseMgr@@UAEPAVtDatabase@nDatabase@@J@Z	claim		vtable
-0x0057679e	function	fn_0057679e	tSFCFileDatabaseMgr				vtable
+0x0057679e	function	fn_0057679e	tSFCFileDatabaseMgr	?Save@tSFCFileDatabaseMgr@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		vtable
 0x00576852	function	fn_00576852	tSFCFileDatabaseMgr				vtable
 0x005768eb	function	fn_005768eb	tSFCFileDatabaseMgr				vtable
 0x00576a95	function	fn_00576a95					none
 0x00576ad6	function	nDataStore::tBuffer::~tBuffer	nDataStore::tBuffer				rtti
-0x00576c0e	function	fn_00576c0e					none
+0x00576c0e	function	fn_00576c0e		?fn_00576c0e@tSFCFileDatabaseMgr@@QAEXPAVtCampaignInfo@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	add		none
 0x00576d28	function	fn_00576d28					none
 0x00576da6	function	fn_00576da6					none
 0x00576daa	function	fn_00576daa					none

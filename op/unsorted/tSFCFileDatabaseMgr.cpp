@@ -61,3 +61,18 @@ nDatabase::tDatabase* tSFCFileDatabaseMgr::Load(int32 index)
 {
 	return tFileDatabaseMgr::Load(index);
 }
+
+// FUNCTION: STARFLEETOP 0x0057679e
+void tSFCFileDatabaseMgr::Save(const std::string& name)
+{
+	if (!m_0x1dd)
+	{
+		m_0x1dd = true;
+		tFileDatabaseMgr::Save(name);
+
+		std::string saveDirectory = fField14 + kDatabaseSaveDirectory + "\\" + name;
+		fn_00576c0e(&m_0x64, saveDirectory);
+
+		m_0x1dd = false;
+	}
+}
