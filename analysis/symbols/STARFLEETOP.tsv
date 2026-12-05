@@ -11984,7 +11984,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00591643	function	fn_00591643					none
 0x0059164f	function	fn_0059164f					none
 0x0059165b	function	fn_0059165b					none
-0x00591667	function	tSupplyDockInfo::tSupplyDockInfo	tSupplyDockInfo	??0tSupplyDockInfo@@QAE@XZ	callers		rtti
+0x00591667	function	tSupplyDockInfo::tSupplyDockInfo	tSupplyDockInfo	??0tSupplyDockInfo@@QAE@XZ	claim		rtti
 0x005916f8	function	fn_005916f8	tSupplyDockInfo	?fn_005916f8@tSupplyDockInfo@@QAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0059172e	function	fn_0059172e	tSupplyDockInfo	?fn_0059172e@tSupplyDockInfo@@QAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00591764	function	fn_00591764					none
