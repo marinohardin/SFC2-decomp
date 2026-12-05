@@ -2388,8 +2388,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00442b35	function	fn_00442b35	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT				vtable
 0x00442b3b	function	fn_00442b3b					none
 0x00442bf0	function	tShipSystemManager::tShipSystemManager	tShipSystemManager	??0tShipSystemManager@@QAE@XZ	claim		rtti
-0x00442c11	function	tShipSystemManager::scalar_deleting_destructor	tShipSystemManager				rtti
-0x00442c2d	function	tShipSystemManager::~tShipSystemManager	tShipSystemManager				rtti
+0x00442c11	function	tShipSystemManager::scalar_deleting_destructor	tShipSystemManager	??_GtShipSystemManager@@UAEPAXI@Z	claim		rtti
+0x00442c2d	function	tShipSystemManager::~tShipSystemManager	tShipSystemManager	??1tShipSystemManager@@UAE@XZ	claim		rtti
 0x00442c87	function	fn_00442c87					none
 0x00442d16	function	fn_00442d16					none
 0x00442e97	function	fn_00442e97	tNetMsg_kSetPercentage				vtable
