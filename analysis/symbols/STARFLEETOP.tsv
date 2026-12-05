@@ -14397,7 +14397,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e4db9	function	fn_005e4db9					none
 0x005e4dec	function	fn_005e4dec					none
 0x005e5041	function	tMetaClientMapPanel::scalar_deleting_destructor	tMetaClientMapPanel				rtti
-0x005e505d	function	fn_005e505d					none
+0x005e505d	function	fn_005e505d		??1fn_005e505d_class@@QAE@XZ	claim		none
 0x005e5065	thunk	fn_005e5065					none
 0x005e506a	thunk	fn_005e506a					none
 0x005e506f	function	tMetaClientMapPanel::~tMetaClientMapPanel	tMetaClientMapPanel				rtti
