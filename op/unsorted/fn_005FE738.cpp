@@ -14,3 +14,6 @@ tOptex g_00c39d68 = DEFAULT_THREAD_USE;
 
 // FUNCTION: STARFLEETOP 0x005fe78a
 std::string g_00c39d50 = "Ship1Health";
+
+// FUNCTION: STARFLEETOP 0x005fe7f0
+std::string g_00c39d40 = "Ship2Health";
