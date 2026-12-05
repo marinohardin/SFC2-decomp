@@ -4077,8 +4077,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004848a2	function	tState_Namespace_Startup::tState_Startup::scalar_deleting_destructor	tState_Namespace_Startup::tState_Startup				rtti
 0x004848be	function	fn_004848be					none
 0x00484ca1	function	tState_Namespace_SupplyDock::tState_SupplyDock::tState_SupplyDock	tState_Namespace_SupplyDock::tState_SupplyDock				rtti
-0x00484cfa	function	tState_Namespace_SupplyDock::tState_SupplyDock::scalar_deleting_destructor	tState_Namespace_SupplyDock::tState_SupplyDock				rtti
-0x00484d16	function	tState_Namespace_SupplyDock::tState_SupplyDock::~tState_SupplyDock	tState_Namespace_SupplyDock::tState_SupplyDock				rtti
+0x00484cfa	function	tState_Namespace_SupplyDock::tState_SupplyDock::scalar_deleting_destructor	tState_Namespace_SupplyDock::tState_SupplyDock	??_GtState_SupplyDock@tState_Namespace_SupplyDock@@UAEPAXI@Z	claim		rtti
+0x00484d16	function	tState_Namespace_SupplyDock::tState_SupplyDock::~tState_SupplyDock	tState_Namespace_SupplyDock::tState_SupplyDock	??1tState_SupplyDock@tState_Namespace_SupplyDock@@UAE@XZ	claim		rtti
 0x00484da0	function	fn_00484da0	tState_Namespace_SupplyDock::tState_SupplyDock				vtable
 0x00484e47	function	fn_00484e47	tState_Namespace_SupplyDock::tState_SupplyDock	?vfunction4@tState_SupplyDock@tState_Namespace_SupplyDock@@UAE_NXZ	claim		none
 0x00484e77	function	fn_00484e77	tState_Namespace_SupplyDock::tState_SupplyDock				vtable

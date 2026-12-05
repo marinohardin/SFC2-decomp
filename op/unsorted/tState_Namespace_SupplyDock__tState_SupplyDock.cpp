@@ -17,6 +17,7 @@ namespace tState_Namespace_SupplyDock
 class tState_SupplyDock : public tGameState
 {
 public:
+	virtual ~tState_SupplyDock();
 	virtual bool vfunction4();
 	virtual char *vfunction13();
 
@@ -24,6 +25,15 @@ public:
 	// HYPOTHESIS: a heap block the state owns; its element type is not recovered.
 	char *m_10;
 };
+
+// FUNCTION: STARFLEETOP 0x00484cfa
+// FUNCTION: STARFLEETOP 0x00484d16
+tState_SupplyDock::~tState_SupplyDock()
+{
+	// The members at +0x14 (destroyed by 0x004d2636), +0x80 and +0x98 (each runs 0x00485924 or
+	// 0x004858f3, then destroys a tOptex at its +4) are not declared yet, so this stays partial.
+	vfunction3();
+}
 
 // FUNCTION: STARFLEETOP 0x00484e47
 bool tState_SupplyDock::vfunction4()
