@@ -18,3 +18,9 @@ tCommandAttackTillDead::tCommandAttackTillDead(int param_1, int param_2)
 {
 	field_10 = param_1;
 }
+
+// FUNCTION: STARFLEETOP 0x005242cf
+int tCommandAttackTillDead::vfunction1()
+{
+	return (int)new tCommandAttackTillDead(*this);
+}

@@ -8440,7 +8440,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052424e	function	tCommandTacticSnipe::tCommandTacticSnipe	tCommandTacticSnipe	??0tCommandTacticSnipe@@QAE@HH@Z	claim		rtti
 0x0052426f	function	fn_0052426f	tCommandTacticSnipe	?vfunction1@tCommandTacticSnipe@@UAEHXZ	claim		vtable
 0x005242ae	function	tCommandAttackTillDead::tCommandAttackTillDead	tCommandAttackTillDead	??0tCommandAttackTillDead@@QAE@HH@Z	claim		rtti
-0x005242cf	function	fn_005242cf	tCommandAttackTillDead				vtable
+0x005242cf	function	fn_005242cf	tCommandAttackTillDead	?vfunction1@tCommandAttackTillDead@@UAEHXZ	claim		vtable
 0x0052430e	function	tCommandDestination::tCommandDestination	tCommandDestination	??0tCommandDestination@@QAE@VtObject_00412f08@@_NH@Z	callers		rtti
 0x00524343	function	fn_00524343	tCommandDestination				vtable
 0x0052437a	function	tCommandDestination::tCommandDestination	tCommandDestination				rtti
