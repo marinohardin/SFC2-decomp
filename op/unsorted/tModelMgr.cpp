@@ -10,8 +10,10 @@ public:
 	virtual ~tModelMgr();
 
 	// HYPOTHESIS: element, key and value types; the constructor builds a list at +0x404 (_Buynode
-	// 0x0042d9c8) and a map at +0x410 (_Init 0x0055fd14), neither of which tells the types.
-	std::list<int>		f_404;
+	// 0x0042d9c8) and a map at +0x410 (_Init 0x0055fd14), neither of which tells the types. The list's
+	// destructor (0x0042d8e8) is not the one tAICaptain's std::list<int> calls (0x005d6a72), so the
+	// element is taken to be another 4-byte type, long.
+	std::list<long>		f_404;
 	std::map<int, int>	f_410;
 	int					f_424;
 };
@@ -20,4 +22,10 @@ public:
 tModelMgr::tModelMgr()
 {
 	f_424 = 0xdeadbeef;
+}
+
+// FUNCTION: STARFLEETOP 0x0042d593
+// FUNCTION: STARFLEETOP 0x0042d5af
+tModelMgr::~tModelMgr()
+{
 }
