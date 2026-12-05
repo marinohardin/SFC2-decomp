@@ -3845,7 +3845,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047b2dc	thunk	fn_0047b2dc					none
 0x0047b2e1	function	tState_ContCampaign::tState_ContCampaign	tState_ContCampaign	??0tState_ContCampaign@@QAE@XZ	claim		rtti
 0x0047b2f3	function	tState_ContCampaign::scalar_deleting_destructor	tState_ContCampaign				rtti
-0x0047b30f	function	fn_0047b30f					none
+0x0047b30f	function	fn_0047b30f		?fn_0047b30f@@YGPAXXZ	claim		none
 0x0047b315	function	fn_0047b315	tState_ContCampaign				vtable
 0x0047b31b	function	fn_0047b31b	tState_ContCampaign				vtable
 0x0047b55d	function	fn_0047b55d	tState_ContCampaign				vtable
