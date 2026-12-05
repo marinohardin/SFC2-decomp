@@ -14603,8 +14603,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ec118	function	fn_005ec118					none
 0x005ec14b	function	fn_005ec14b					none
 0x005ec164	function	tMemberCallback<nAsyncClientMissionProcedures::tPlayNewMissionMsg,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMissionProcedures::tPlayNewMissionMsg,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientMissionProcedures::tPlayNewMissionMsg,nDataStore::tBuffer_const*>				rtti
-0x005ec228	function	nAsyncClientMissionProcedures::tPlayNewMissionMsg::scalar_deleting_destructor	nAsyncClientMissionProcedures::tPlayNewMissionMsg				rtti
-0x005ec244	function	nAsyncClientMissionProcedures::tPlayNewMissionMsg::~tPlayNewMissionMsg	nAsyncClientMissionProcedures::tPlayNewMissionMsg				rtti
+0x005ec228	function	nAsyncClientMissionProcedures::tPlayNewMissionMsg::scalar_deleting_destructor	nAsyncClientMissionProcedures::tPlayNewMissionMsg	??_GtPlayNewMissionMsg@nAsyncClientMissionProcedures@@UAEPAXI@Z	claim		rtti
+0x005ec244	function	nAsyncClientMissionProcedures::tPlayNewMissionMsg::~tPlayNewMissionMsg	nAsyncClientMissionProcedures::tPlayNewMissionMsg	??1tPlayNewMissionMsg@nAsyncClientMissionProcedures@@UAE@XZ	claim		rtti
 0x005ec24f	function	fn_005ec24f					none
 0x005ec35a	function	fn_005ec35a					none
 0x005ec38d	function	fn_005ec38d					none
