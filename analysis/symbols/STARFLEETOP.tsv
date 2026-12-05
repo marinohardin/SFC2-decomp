@@ -8237,7 +8237,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051d75c	function	fn_0051d75c					none
 0x0051d7cf	function	tNetMsg_kAICalculation::~tNetMsg_kAICalculation	tNetMsg_kAICalculation				rtti
 0x0051d87e	function	fn_0051d87e	tNetMsg_kAICalculation				vtable
-0x0051d8a5	function	tCalculationData::tCalculationData	tCalculationData				rtti
+0x0051d8a5	function	tCalculationData::tCalculationData	tCalculationData	??0tCalculationData@@QAE@J@Z	add		rtti
 0x0051d8b7	function	tCalculationData::scalar_deleting_destructor	tCalculationData				rtti
 0x0051d8d3	function	tCalculationData::~tCalculationData	tCalculationData	??1tCalculationData@@UAE@XZ	add		rtti
 0x0051d8da	function	tCalculationInitData::tCalculationInitData	tCalculationInitData	??0tCalculationInitData@@QAE@H@Z	add		rtti
@@ -8335,7 +8335,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00521b5d	function	fn_00521b5d		?fn_00521b5d@@YGXPAVtAIEntryTable@@PAM@Z	claim		none
 0x00521b98	function	fn_00521b98		?fn_00521b98@fn_00521b98_owner@@QAEXPAU1@@Z	claim		none
 0x00521bc8	function	fn_00521bc8		?fn_00521bc8@fn_00521b98_owner@@QAEXPAUfn_00521b98_payload@@@Z	claim		none
-0x00521c58	function	tAIDesignateTargetsCalcResult::tAIDesignateTargetsCalcResult	tAIDesignateTargetsCalcResult				rtti
+0x00521c58	function	tAIDesignateTargetsCalcResult::tAIDesignateTargetsCalcResult	tAIDesignateTargetsCalcResult	??0tAIDesignateTargetsCalcResult@@QAE@XZ	claim		rtti
 0x00521ca0	function	tAIDesignateTargetsCalcResult::scalar_deleting_destructor	tAIDesignateTargetsCalcResult				rtti
 0x00521cbc	function	tAIDesignateTargetsCalcResult::~tAIDesignateTargetsCalcResult	tAIDesignateTargetsCalcResult	??1tAIDesignateTargetsCalcResult@@UAE@XZ	claim		rtti
 0x00521cfb	function	tAIDesignateTargetsCalcResult::tAIDesignateTargetsCalcResult	tAIDesignateTargetsCalcResult				rtti

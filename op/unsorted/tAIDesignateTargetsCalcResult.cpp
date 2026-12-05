@@ -5,12 +5,12 @@
 
 #include "unsorted/fn_005717f7_vector.h"
 
-// HYPOTHESIS: tCalculationData has one four-byte member after its vtable pointer; its name and
-// type are unknown.
+// HYPOTHESIS: tCalculationData has one four-byte member after its vtable pointer, set from its
+// constructor's argument; their names and type are unknown.
 class tCalculationData
 {
 public:
-	tCalculationData();
+	tCalculationData(long param_1);
 	virtual ~tCalculationData();
 
 	long field_04;
@@ -25,8 +25,9 @@ public:
 	fn_005717f7_vector field_08[2];
 };
 
-// HYPOTHESIS: the body of the constructor at 0x00521c58, which is not rebuilt yet (unclaimed).
+// FUNCTION: STARFLEETOP 0x00521c58
 tAIDesignateTargetsCalcResult::tAIDesignateTargetsCalcResult()
+	: tCalculationData(2)
 {
 }
 
