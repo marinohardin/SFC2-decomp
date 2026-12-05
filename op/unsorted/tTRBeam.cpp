@@ -13,6 +13,11 @@ extern char g_008575e8[];
 void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
 void fn_0050bfaa(void);
 
+// HYPOTHESIS: two byte tables indexed by vfunction118's argument; the first is used when
+// field_f8 is 0x21.
+extern unsigned char g_008575a0[];
+extern unsigned char g_008575c4[];
+
 // HYPOTHESIS: clears the object at 0x148 and fills it from the beam's single table, as
 // tPhaserXBank's 0x004e558a does.
 // FUNCTION: STARFLEETOP 0x004eb428
@@ -31,4 +36,12 @@ int tTRBeam::vfunction133()
 	if (field_f4 < 250.0f)
 		return 0;
 	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x004eb76a
+float tTRBeam::vfunction118(unsigned char param_1)
+{
+	if (field_f8 != 0x21)
+		return g_008575c4[param_1];
+	return g_008575a0[param_1];
 }
