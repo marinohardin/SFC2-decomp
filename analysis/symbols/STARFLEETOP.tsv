@@ -14615,8 +14615,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ec5ab	function	fn_005ec5ab					none
 0x005ec5de	function	fn_005ec5de					none
 0x005ec60e	function	tMemberCallback<nAsyncClientMissionProcedures::tReceiveMissionLists,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMissionProcedures::tReceiveMissionLists,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientMissionProcedures::tReceiveMissionLists,nDataStore::tBuffer_const*>				rtti
-0x005ec6dc	function	nAsyncClientMissionProcedures::tReceiveMissionLists::scalar_deleting_destructor	nAsyncClientMissionProcedures::tReceiveMissionLists				rtti
-0x005ec6f8	function	nAsyncClientMissionProcedures::tReceiveMissionLists::~tReceiveMissionLists	nAsyncClientMissionProcedures::tReceiveMissionLists				rtti
+0x005ec6dc	function	nAsyncClientMissionProcedures::tReceiveMissionLists::scalar_deleting_destructor	nAsyncClientMissionProcedures::tReceiveMissionLists	??_GtReceiveMissionLists@nAsyncClientMissionProcedures@@UAEPAXI@Z	claim		rtti
+0x005ec6f8	function	nAsyncClientMissionProcedures::tReceiveMissionLists::~tReceiveMissionLists	nAsyncClientMissionProcedures::tReceiveMissionLists	??1tReceiveMissionLists@nAsyncClientMissionProcedures@@UAE@XZ	claim		rtti
 0x005ec703	function	fn_005ec703					none
 0x005ec94d	function	fn_005ec94d					none
 0x005ec980	function	fn_005ec980					none
