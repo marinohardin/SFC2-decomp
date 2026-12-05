@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncTimeProcedures__tToggleTime.cpp
-// Functions: 0x005c5ef7 to 0x005c5f13, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+// Name from the exe's RTTI (.?AVtToggleTime@nAsyncTimeProcedures@@).
+namespace nAsyncTimeProcedures { class tToggleTime : public nSwitch::tAsyncProcedure
+	{
+	public:
+		virtual ~tToggleTime();
+	};
+}
+
+// FUNCTION: STARFLEETOP 0x005c5ef7
+// FUNCTION: STARFLEETOP 0x005c5f13
+nAsyncTimeProcedures::tToggleTime::~tToggleTime()
+{
+}
