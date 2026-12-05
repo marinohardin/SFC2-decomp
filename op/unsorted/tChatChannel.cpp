@@ -4,6 +4,11 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/tChatChannel.h"
 
+// FUNCTION: STARFLEETOP 0x005c8da5
+tChatChannel::tChatChannel()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005c8e7a
 void tChatChannel::StreamOut( nDataStore::tOutput& output ) const
 {

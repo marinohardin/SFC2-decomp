@@ -11,6 +11,7 @@
 class tChatChannel : public nDataStore::tStreamable
 {
 public:
+	tChatChannel();
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 
