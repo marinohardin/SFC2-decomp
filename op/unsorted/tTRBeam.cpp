@@ -1,5 +1,8 @@
 //	tTRBeam.cpp: tTRBeam's functions (original file unknown).
 #include "unsorted/tTRBeam.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: the table handed to fn_004d6f22 with its entry count; its element type is not
 // known.
@@ -19,4 +22,13 @@ void tTRBeam::vfunction148()
 	((void (__fastcall*)(fn_004e2895_field148_type*))fn_0050bfaa)(&field_148);
 	fn_004d6fd4((fn_004d77ec_type*)&field_148);
 	field_148.fn_004d6f22(g_008575e8, 6);
+}
+
+// FUNCTION: STARFLEETOP 0x004eb44d
+int tTRBeam::vfunction133()
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	if (field_f4 < 250.0f)
+		return 0;
+	return 1;
 }

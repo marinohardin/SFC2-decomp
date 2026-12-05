@@ -7110,7 +7110,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004eb3c7	function	tTRBeam::scalar_deleting_destructor	tTRBeam				rtti
 0x004eb3e3	function	fn_004eb3e3	tTRBeam				vtable
 0x004eb428	function	fn_004eb428	tTRBeam	?vfunction148@tTRBeam@@UAEXXZ	claim		vtable
-0x004eb44d	function	fn_004eb44d	tTRBeam				vtable
+0x004eb44d	function	fn_004eb44d	tTRBeam	?vfunction133@tTRBeam@@UAEHXZ	claim		vtable
 0x004eb487	function	fn_004eb487	tTRBeam				vtable
 0x004eb4cd	function	fn_004eb4cd	tTRBeam				vtable
 0x004eb517	function	fn_004eb517	tTRBeam				vtable
