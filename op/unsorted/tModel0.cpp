@@ -12,12 +12,14 @@ public:
     virtual void fn_0042e150();
     virtual bool fn_0042e155(unsigned int param_1);
     virtual float fn_0042e161();
+    virtual float fn_0042e165();
 
     unsigned int field_04;
     char field_08[0x14];
     unsigned int field_1c;
     char field_20[4];
     float field_24;
+    float field_28;
 };
 
 // FUNCTION: STARFLEETOP 0x0042e141
@@ -43,4 +45,10 @@ bool tModel0::fn_0042e155(unsigned int param_1)
 float tModel0::fn_0042e161()
 {
     return field_24;
+}
+
+// FUNCTION: STARFLEETOP 0x0042e165
+float tModel0::fn_0042e165()
+{
+    return field_28;
 }
