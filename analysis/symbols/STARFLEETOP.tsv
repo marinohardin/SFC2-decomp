@@ -15176,8 +15176,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fe093	function	fn_005fe093	nAsyncClientPlayerProcedures::tInitialize	?vfunction5@tInitialize@nAsyncClientPlayerProcedures@@UAEXXZ	claim		none
 0x005fe0b4	function	tCallback<nDataStore::tBuffer_const*>::~tCallback<nDataStore::tBuffer_const*>	tCallback<nDataStore::tBuffer_const*>				rtti
 0x005fe0f3	function	tMemberCallback<nAsyncClientPlayerProcedures::tPlayerTeleported,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tPlayerTeleported,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tPlayerTeleported,nDataStore::tBuffer_const*>				rtti
-0x005fe17c	function	nAsyncClientPlayerProcedures::tPlayerTeleported::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tPlayerTeleported				rtti
-0x005fe198	function	nAsyncClientPlayerProcedures::tPlayerTeleported::~tPlayerTeleported	nAsyncClientPlayerProcedures::tPlayerTeleported				rtti
+0x005fe17c	function	nAsyncClientPlayerProcedures::tPlayerTeleported::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tPlayerTeleported	??_GtPlayerTeleported@nAsyncClientPlayerProcedures@@UAEPAXI@Z	claim		rtti
+0x005fe198	function	nAsyncClientPlayerProcedures::tPlayerTeleported::~tPlayerTeleported	nAsyncClientPlayerProcedures::tPlayerTeleported	??1tPlayerTeleported@nAsyncClientPlayerProcedures@@UAE@XZ	claim		rtti
 0x005fe1a3	function	fn_005fe1a3					none
 0x005fe2f8	function	fn_005fe2f8					none
 0x005fe544	function	tMemberCallback<nAsyncClientPlayerProcedures::tTurnBreak,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tTurnBreak,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tTurnBreak,nDataStore::tBuffer_const*>				rtti
