@@ -50,6 +50,7 @@ public:
 	virtual ~tEntity_MineBlast();
 	virtual void vfunction3();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
+	virtual void vfunction22(unsigned aIndex, void *aRecord);
 
 	double field_0x88;	// HYPOTHESIS: the time of construction
 	tFx_MineBlast *field_0x90;
@@ -98,4 +99,33 @@ void tEntity_MineBlast::vfunction3()
 		vfunction5();
 	if (field_0x90)
 		field_0x90->vfunction12(fCurrPos, fCurrPos, field_0x94);
+}
+
+// HYPOTHESIS: the record is filled through casts, as its type is not declared; the value at
+// +0x28 falls from 100 to 0 over the first quarter of the lifetime.
+// MATCH-ONLY: the lifetime local and the double age narrowed by a cast give the original's
+// order of x87 instructions.
+// FUNCTION: STARFLEETOP 0x004212d7
+void tEntity_MineBlast::vfunction22(unsigned aIndex, void *aRecord)
+{
+	if (aIndex < vfunction21())
+	{
+		int32 *record = (int32 *)aRecord;
+		record[0] = 1;
+		*(tPoint3 *)&record[4] = fCurrPos;
+		double age = g_00c7c148 - field_0x88;
+		float value;
+		if (age >= 0.0)
+		{
+			float life = g_0079741c;
+			age /= life;
+			value = (1.0f - (float)age * 4.0f) * 100.0f;
+			if (value <= 0.0f)
+				value = 0.0f;
+		}
+		else
+			value = 0.0f;
+		((float *)record)[10] = value;
+		((tPoint3 *)&record[7])->mSet(1.0f, 0.25f, 0.25f);
+	}
 }
