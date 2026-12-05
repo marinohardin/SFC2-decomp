@@ -3910,7 +3910,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047dd62	function	fn_0047dd62					none
 0x0047dd68	function	fn_0047dd68		??1?$vector@VtCampaignInfo@@V?$allocator@VtCampaignInfo@@@std@@@std@@QAE@XZ	callers		none
 0x0047dda0	function	fn_0047dda0					none
-0x0047ddb1	function	fn_0047ddb1					none
+0x0047ddb1	function	fn_0047ddb1		?erase@?$vector@VtCampaignInfo@@V?$allocator@VtCampaignInfo@@@std@@@std@@QAEPAVtCampaignInfo@@PAV3@0@Z	add		none
 0x0047de14	function	fn_0047de14					none
 0x0047e08b	function	fn_0047e08b	tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>				vtable
 0x0047e0cd	function	fn_0047e0cd	tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>				vtable
@@ -11383,7 +11383,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005764e2	function	tSFCFileDatabaseMgr::tSFCFileDatabaseMgr	tSFCFileDatabaseMgr				rtti
 0x00576573	function	tSFCFileDatabaseMgr::scalar_deleting_destructor	tSFCFileDatabaseMgr				rtti
 0x0057658f	function	tSFCFileDatabaseMgr::~tSFCFileDatabaseMgr	tSFCFileDatabaseMgr				rtti
-0x005765dc	function	fn_005765dc	tSFCFileDatabaseMgr				vtable
+0x005765dc	function	fn_005765dc	tSFCFileDatabaseMgr	?SetPath@tSFCFileDatabaseMgr@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		vtable
 0x00576602	function	fn_00576602					none
 0x0057669f	function	fn_0057669f	tSFCFileDatabaseMgr				vtable
 0x00576792	function	fn_00576792	tSFCFileDatabaseMgr				vtable
