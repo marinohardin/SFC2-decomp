@@ -12781,8 +12781,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b334d	function	nException::tOutOfBounds::scalar_deleting_destructor	nException::tOutOfBounds				rtti
 0x005b3369	function	fn_005b3369					none
 0x005b349b	function	tMemberCallback<nAsyncMapProcedures::tRequestTerrainAtHex,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tRequestTerrainAtHex,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tRequestTerrainAtHex,nDataStore::tBuffer_const*>	??0tMemberCallback_tRequestTerrainAtHex@@QAE@PAX@Z	callers		rtti
-0x005b352f	function	nAsyncMapProcedures::tRequestTerrainAtHex::scalar_deleting_destructor	nAsyncMapProcedures::tRequestTerrainAtHex				rtti
-0x005b354b	function	nAsyncMapProcedures::tRequestTerrainAtHex::~tRequestTerrainAtHex	nAsyncMapProcedures::tRequestTerrainAtHex				rtti
+0x005b352f	function	nAsyncMapProcedures::tRequestTerrainAtHex::scalar_deleting_destructor	nAsyncMapProcedures::tRequestTerrainAtHex	??_GtRequestTerrainAtHex@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005b354b	function	nAsyncMapProcedures::tRequestTerrainAtHex::~tRequestTerrainAtHex	nAsyncMapProcedures::tRequestTerrainAtHex	??1tRequestTerrainAtHex@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005b3556	function	fn_005b3556					none
 0x005b3701	function	fn_005b3701		??0tMemberCallback_fn_005c15f3@@QAE@PAX@Z	add		none
 0x005b3825	function	nAsyncMapProcedures::tTakeCensus::scalar_deleting_destructor	nAsyncMapProcedures::tTakeCensus				rtti
