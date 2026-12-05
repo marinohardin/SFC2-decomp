@@ -6,6 +6,9 @@
 
 void fn_004d3306( long arg1 );
 
+// HYPOTHESIS: a flag choosing which of the two names the panel releases.
+extern bool g_00916f5c;
+
 // HYPOTHESIS: layout recovered from the destructor (0x0048d19f) only; unknown members are
 // named by offset.
 class tSecurityPanel : public tArea3Panel
@@ -30,4 +33,14 @@ tSecurityPanel::~tSecurityPanel()
 	fn_004d3306( (long) m_sz50 );
 	fn_004d3306( (long) "A3_CapMarines" );
 	fn_004d3306( (long) "A3_HitNRunQueue" );
+}
+
+// FUNCTION: STARFLEETOP 0x0048d207
+void tSecurityPanel::fn_0048d207()
+{
+	fn_004d3340( m_psz04 );
+	if( g_00916f5c )
+		fn_004d3340( "A3_CapMarines" );
+	else
+		fn_004d3340( "A3_HitNRunQueue" );
 }
