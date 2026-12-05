@@ -9116,7 +9116,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053adef	function	tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTensionVector	tPoliticalTensionMatrix::tPoliticalTensionVector				rtti
 0x0053ae1c	function	fn_0053ae1c	tPoliticalTensionMatrix::tPoliticalTensionVector				vtable
 0x0053ae37	function	fn_0053ae37	tPoliticalTensionMatrix::tPoliticalTensionVector				vtable
-0x0053ae53	function	tPoliticalTensionMatrix::tPoliticalTensionMatrix	tPoliticalTensionMatrix				rtti
+0x0053ae53	function	tPoliticalTensionMatrix::tPoliticalTensionMatrix	tPoliticalTensionMatrix	??0tPoliticalTensionMatrix@@QAE@XZ	claim		rtti
 0x0053ae90	function	tPoliticalTensionMatrix::scalar_deleting_destructor	tPoliticalTensionMatrix				fid
 0x0053aeac	function	tPoliticalTensionMatrix::~tPoliticalTensionMatrix	tPoliticalTensionMatrix				fid
 0x0053aee1	function	fn_0053aee1	tPoliticalTensionMatrix				vtable

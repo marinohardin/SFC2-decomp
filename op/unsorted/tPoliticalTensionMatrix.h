@@ -50,10 +50,11 @@ public:
 
 	// HYPOTHESIS: 0x0056571c destroys a local matrix by destroying a 16-byte member at +0x48
 	// out of line (0x0045275f), then the base; the object is 0x60 bytes. Taken as the
-	// matrix's vectors; the two words after it are not recovered.
+	// matrix's vectors. The two words after it are floats: the constructor at 0x0053ae53
+	// stores them from the x87 stack.
 	std::vector< tPoliticalTensionVector >	field_0x48;
-	int32u									field_0x58;
-	int32u									field_0x5c;
+	float									field_0x58;
+	float									field_0x5c;
 };
 
 #endif
