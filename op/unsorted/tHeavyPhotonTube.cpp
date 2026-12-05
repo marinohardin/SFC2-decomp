@@ -4,6 +4,7 @@
 
 #include "unsorted/tHeavyPhotonTube.h"
 #include "unsorted/fn_0040ce21_type.h"
+#include "unsorted/tIndividualShipSystem.h"
 
 // Float constants at fixed exe addresses.
 extern float g_007a77d8;
@@ -15,6 +16,19 @@ unsigned tHeavyPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned 
 	static fn_0040ce21_type marker("tHeavyPhotonTube::mStreamOutSystemSpecificData");
 
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
+
+// FUNCTION: STARFLEETOP 0x004e0094
+void tHeavyPhotonTube::vfunction124(int param_1)
+{
+	float& level = field_d4;
+	float rest = (4 - param_1) * level;
+	field_e8 = param_1;
+	// HYPOTHESIS: slot 71 takes a float, as tIndividualShipSystem (tBaseWeapon's real base)
+	// declares it; tBaseWeapon.h has it as an int.
+	// MATCH-ONLY: without the (float) cast the reference is folded into the member accesses.
+	((tIndividualShipSystem *)this)->vfunction71((float)(level * 0.5f) * param_1);
+	field_34 = rest;
 }
 
 // FUNCTION: STARFLEETOP 0x004e02ef

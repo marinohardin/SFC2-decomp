@@ -6746,7 +6746,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dff41	function	fn_004dff41					none
 0x004dff7f	function	fn_004dff7f	tHeavyPhotonTube	?mStreamOutSystemSpecificData@tHeavyPhotonTube@@UAEIAAVtSFCStream@@II@Z	claim		vtable
 0x004dffc4	function	tHeavyPhotonTube::tHeavyPhotonTube	tHeavyPhotonTube	??0tHeavyPhotonTube@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
-0x004e0094	function	fn_004e0094	tHeavyPhotonTube				vtable
+0x004e0094	function	fn_004e0094	tHeavyPhotonTube	?vfunction124@tHeavyPhotonTube@@UAEXH@Z	claim		vtable
 0x004e00de	function	fn_004e00de	tHeavyPhotonTube				vtable
 0x004e015b	function	fn_004e015b	tHeavyPhotonTube				vtable
 0x004e01e6	function	fn_004e01e6	tHeavyPhotonTube				vtable
