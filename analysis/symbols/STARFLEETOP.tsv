@@ -703,9 +703,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041230f	function	fn_0041230f	tEntity_DustCloud				vtable
 0x0041267e	function	fn_0041267e					none
 0x0041274d	function	tEntity_IonStorm::tEntity_IonStorm	tEntity_IonStorm				rtti
-0x004127ab	function	tEntity_IonStorm::scalar_deleting_destructor	tEntity_IonStorm				rtti
+0x004127ab	function	tEntity_IonStorm::scalar_deleting_destructor	tEntity_IonStorm	??_GtEntity_IonStorm@@UAEPAXI@Z	claim		rtti
 0x004127c7	function	fn_004127c7	tEntity_IonStorm				vtable
-0x004127e4	function	tEntity_IonStorm::~tEntity_IonStorm	tEntity_IonStorm				rtti
+0x004127e4	function	tEntity_IonStorm::~tEntity_IonStorm	tEntity_IonStorm	??1tEntity_IonStorm@@UAE@XZ	claim		rtti
 0x00412831	function	fn_00412831					none
 0x004128e0	function	tEntity_Mine::tEntity_Mine	tEntity_Mine	??0tEntity_Mine@@QAE@XZ	claim		claim
 0x00412981	function	fn_00412981	tEntity_Mine	?fn_00412981@tEntity_Mine@@UAEXH@Z	claim		none
