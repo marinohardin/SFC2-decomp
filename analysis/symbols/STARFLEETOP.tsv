@@ -15158,8 +15158,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fd471	function	fn_005fd471					none
 0x005fd5c6	function	fn_005fd5c6					none
 0x005fd749	function	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterRankChanged,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tCharacterRankChanged,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterRankChanged,nDataStore::tBuffer_const*>				rtti
-0x005fd7d2	function	nAsyncClientPlayerProcedures::tCharacterRankChanged::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterRankChanged				rtti
-0x005fd7ee	function	nAsyncClientPlayerProcedures::tCharacterRankChanged::~tCharacterRankChanged	nAsyncClientPlayerProcedures::tCharacterRankChanged				rtti
+0x005fd7d2	function	nAsyncClientPlayerProcedures::tCharacterRankChanged::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterRankChanged	??_GtCharacterRankChanged@nAsyncClientPlayerProcedures@@UAEPAXI@Z	claim		rtti
+0x005fd7ee	function	nAsyncClientPlayerProcedures::tCharacterRankChanged::~tCharacterRankChanged	nAsyncClientPlayerProcedures::tCharacterRankChanged	??1tCharacterRankChanged@nAsyncClientPlayerProcedures@@UAE@XZ	claim		rtti
 0x005fd7f9	function	fn_005fd7f9					none
 0x005fd94e	function	fn_005fd94e					none
 0x005fda5f	function	tMemberCallback<nAsyncClientPlayerProcedures::tGetSupplyDockInfo,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tGetSupplyDockInfo,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tGetSupplyDockInfo,nDataStore::tBuffer_const*>				rtti
