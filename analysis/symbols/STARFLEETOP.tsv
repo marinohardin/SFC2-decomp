@@ -14812,8 +14812,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f18d1	function	nAsyncClientShipProcedures::tBidResponse::~tBidResponse	nAsyncClientShipProcedures::tBidResponse	??1tBidResponse@nAsyncClientShipProcedures@@UAE@XZ	claim		rtti
 0x005f18dc	function	fn_005f18dc					none
 0x005f19cb	function	tMemberCallback<nAsyncClientShipProcedures::tCharacterChanged,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientShipProcedures::tCharacterChanged,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientShipProcedures::tCharacterChanged,nDataStore::tBuffer_const*>				rtti
-0x005f1a5f	function	nAsyncClientShipProcedures::tCharacterChanged::scalar_deleting_destructor	nAsyncClientShipProcedures::tCharacterChanged				rtti
-0x005f1a7b	function	nAsyncClientShipProcedures::tCharacterChanged::~tCharacterChanged	nAsyncClientShipProcedures::tCharacterChanged				rtti
+0x005f1a5f	function	nAsyncClientShipProcedures::tCharacterChanged::scalar_deleting_destructor	nAsyncClientShipProcedures::tCharacterChanged	??_GtCharacterChanged@nAsyncClientShipProcedures@@UAEPAXI@Z	claim		rtti
+0x005f1a7b	function	nAsyncClientShipProcedures::tCharacterChanged::~tCharacterChanged	nAsyncClientShipProcedures::tCharacterChanged	??1tCharacterChanged@nAsyncClientShipProcedures@@UAE@XZ	claim		rtti
 0x005f1a86	function	fn_005f1a86					none
 0x005f1b49	function	tMemberCallback<nAsyncClientShipProcedures::tGetShipsResponse,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientShipProcedures::tGetShipsResponse,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientShipProcedures::tGetShipsResponse,nDataStore::tBuffer_const*>				rtti
 0x005f1bdd	function	nAsyncClientShipProcedures::tGetShipsResponse::scalar_deleting_destructor	nAsyncClientShipProcedures::tGetShipsResponse				rtti
