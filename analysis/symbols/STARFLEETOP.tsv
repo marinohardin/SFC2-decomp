@@ -12644,8 +12644,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ac721	function	fn_005ac721					none
 0x005ac7bb	function	fn_005ac7bb					none
 0x005ac897	function	tMemberCallback<nAsyncMapProcedures::tGetStartLocation,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tGetStartLocation,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tGetStartLocation,nDataStore::tBuffer_const*>	??0tMemberCallback_tGetStartLocation@@QAE@PAX@Z	callers		rtti
-0x005ac92b	function	nAsyncMapProcedures::tGetStartLocation::scalar_deleting_destructor	nAsyncMapProcedures::tGetStartLocation				rtti
-0x005ac947	function	nAsyncMapProcedures::tGetStartLocation::~tGetStartLocation	nAsyncMapProcedures::tGetStartLocation				rtti
+0x005ac92b	function	nAsyncMapProcedures::tGetStartLocation::scalar_deleting_destructor	nAsyncMapProcedures::tGetStartLocation	??_GtGetStartLocation@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005ac947	function	nAsyncMapProcedures::tGetStartLocation::~tGetStartLocation	nAsyncMapProcedures::tGetStartLocation	??1tGetStartLocation@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005ac952	function	fn_005ac952					none
 0x005aca6f	function	tMemberCallback<nAsyncMapProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tInitialize,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tInitialize,nDataStore::tBuffer_const*>	??0tMemberCallback_tInitialize@@QAE@PAX0@Z	callers		rtti
 0x005acd16	function	nAsyncMapProcedures::tInitialize::scalar_deleting_destructor	nAsyncMapProcedures::tInitialize				rtti
