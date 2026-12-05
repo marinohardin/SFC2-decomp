@@ -8450,7 +8450,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00524440	function	fn_00524440	tCommandHelmFollowEntity	?vfunction1@tCommandHelmFollowEntity@@UAEHXZ	claim		vtable
 0x0052447f	function	tCommandCombatStyleCapture::tCommandCombatStyleCapture	tCommandCombatStyleCapture	??0tCommandCombatStyleCapture@@QAE@H@Z	claim		rtti
 0x00524499	function	fn_00524499	tCommandCombatStyleCapture	?vfunction1@tCommandCombatStyleCapture@@UAEHXZ	claim		vtable
-0x005244cc	function	tCommandCombatStyleKill::tCommandCombatStyleKill	tCommandCombatStyleKill				rtti
+0x005244cc	function	tCommandCombatStyleKill::tCommandCombatStyleKill	tCommandCombatStyleKill	??0tCommandCombatStyleKill@@QAE@H@Z	claim		rtti
 0x005244e6	function	fn_005244e6	tCommandCombatStyleKill				vtable
 0x00524519	function	tCommandClearCurrentOrders::tCommandClearCurrentOrders	tCommandClearCurrentOrders	??0tCommandClearCurrentOrders@@QAE@H@Z	callers		rtti
 0x00524538	function	fn_00524538	tCommandClearCurrentOrders				vtable
