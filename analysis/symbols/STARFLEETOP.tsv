@@ -3825,9 +3825,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047a00b	function	fn_0047a00b	tState_RunCampaign				vtable
 0x0047a4c3	function	fn_0047a4c3					none
 0x0047a4f5	function	fn_0047a4f5		?fn_0047a4f5@tState_RunCampaign@@QAEXXZ	claim		none
-0x0047a506	function	fn_0047a506					none
+0x0047a506	function	fn_0047a506		?fn_0047a506@tState_RunCampaign@@QAEXXZ	claim		none
 0x0047a512	function	fn_0047a512					none
-0x0047a6de	function	fn_0047a6de					none
+0x0047a6de	function	fn_0047a6de		?fn_0047a6de@tState_RunCampaign@@QAEXXZ	add		none
 0x0047a961	function	fn_0047a961					none
 0x0047aaf4	function	fn_0047aaf4	tState_RunCampaign				vtable
 0x0047ab69	function	fn_0047ab69	tState_RunCampaign				vtable

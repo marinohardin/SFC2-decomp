@@ -9,9 +9,13 @@ public:
 	virtual char *vfunction13();
 	// HYPOTHESIS: a member of this class by its place in the unit; the symbol table gives none.
 	void fn_0047a4f5();
+	// HYPOTHESIS: members of this class too, by their place and the member they follow.
+	void fn_0047a506();
+	void fn_0047a6de();
 
 	char m_0c[0x11fc - 0xc];
 	bool field_11fc;
+	bool field_11fd;
 };
 
 // HYPOTHESIS: the global state object of tState_RunCampaign, by analogy with the other
@@ -36,4 +40,11 @@ void tState_RunCampaign::fn_0047a4f5()
 {
 	field_11fc = true;
 	gNetControl.fn_00431917();
+}
+
+// FUNCTION: STARFLEETOP 0x0047a506
+void tState_RunCampaign::fn_0047a506()
+{
+	field_11fd = true;
+	fn_0047a6de();
 }
