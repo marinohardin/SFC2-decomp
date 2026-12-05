@@ -1067,7 +1067,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00420f56	function	fn_00420f56	tEntity_ADDBlast				vtable
 0x004210bc	function	fn_004210bc	tEntity_ADDBlast				vtable
 0x004210c6	function	fn_004210c6	tEntity_ADDBlast				vtable
-0x0042114e	function	tEntity_MineBlast::tEntity_MineBlast	tEntity_MineBlast				rtti
+0x0042114e	function	tEntity_MineBlast::tEntity_MineBlast	tEntity_MineBlast	??0tEntity_MineBlast@@QAE@XZ	claim		rtti
 0x004211bf	function	tEntity_MineBlast::scalar_deleting_destructor	tEntity_MineBlast	??_GtEntity_MineBlast@@UAEPAXI@Z	claim		rtti
 0x004211db	function	tEntity_MineBlast::~tEntity_MineBlast	tEntity_MineBlast	??1tEntity_MineBlast@@UAE@XZ	claim		rtti
 0x00421228	function	fn_00421228	tEntity_MineBlast				vtable
@@ -7456,7 +7456,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004fe32b	function	fn_004fe32b	tFx_MineBlast				vtable
 0x004fe33e	function	fn_004fe33e	tFx_MineBlast				vtable
 0x004fe513	function	fn_004fe513	tFx_MineBlast				vtable
-0x004fe786	function	fn_004fe786					none
+0x004fe786	function	fn_004fe786		?fn_004fe786@@YAPAVtFx_MineBlast@@M@Z	add		none
 0x004fe832	function	fn_004fe832					none
 0x004fe846	function	fn_004fe846					none
 0x004fe85a	function	fn_004fe85a					none

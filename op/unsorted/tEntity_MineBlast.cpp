@@ -1,8 +1,8 @@
 #include "unsorted/tEntity.h"
 
 // HYPOTHESIS: the effect object the entity keeps, taken to be tFx_MineBlast from the names, as
-// tEntity_Corpses keeps a tFx_Corpses; only the slots up to the one called (offset 0x24) are
-// declared.
+// tEntity_Corpses keeps a tFx_Corpses; only the slots up to the last one called (offset 0x34)
+// are declared.
 class tFx_MineBlast
 {
 public:
@@ -16,18 +16,46 @@ public:
 	virtual void vfunction8();
 	virtual void vfunction9();
 	virtual void vfunction10();
+	virtual void vfunction11();
+	virtual void vfunction12();
+	virtual void vfunction13();
+	// HYPOTHESIS: returns a float the constructor stores in fRadius.
+	virtual float vfunction14();
 };
 
-// HYPOTHESIS: only the destructor and the effect pointer at 0x90 are declared. The destructor
+// HYPOTHESIS: makes the effect object from a float, taken to be its size; the types are read
+// from the constructor's use only.
+tFx_MineBlast *fn_004fe786(float aValue);
+
+// HYPOTHESIS: a float and a double at fixed addresses whose product is passed to 0x004fe786.
+extern float g_0079741c;
+extern double g_00797408;
+// HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
+extern double g_00c7c148;
+
+// HYPOTHESIS: only the members the constructor and destructor use are declared. The destructor
 // calls ~tEntity (0x0040ffc9), so the base is tEntity.
 class tEntity_MineBlast : public tEntity
 {
 public:
+	tEntity_MineBlast();
 	virtual ~tEntity_MineBlast();
 
-	char field_0x88[0x8];
+	double field_0x88;	// HYPOTHESIS: the time of construction
 	tFx_MineBlast *field_0x90;
+	float field_0x94;
 };
+
+// FUNCTION: STARFLEETOP 0x0042114e
+tEntity_MineBlast::tEntity_MineBlast()
+{
+	fClassification |= 0x80;
+	field_0x90 = fn_004fe786(g_0079741c * g_00797408);
+	if (field_0x90)
+		fRadius = field_0x90->vfunction14();
+	field_0x88 = g_00c7c148;
+	field_0x94 = 0.0f;
+}
 
 // FUNCTION: STARFLEETOP 0x004211bf
 // FUNCTION: STARFLEETOP 0x004211db
