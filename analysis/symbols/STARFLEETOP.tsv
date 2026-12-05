@@ -14816,8 +14816,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f1a7b	function	nAsyncClientShipProcedures::tCharacterChanged::~tCharacterChanged	nAsyncClientShipProcedures::tCharacterChanged	??1tCharacterChanged@nAsyncClientShipProcedures@@UAE@XZ	claim		rtti
 0x005f1a86	function	fn_005f1a86					none
 0x005f1b49	function	tMemberCallback<nAsyncClientShipProcedures::tGetShipsResponse,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientShipProcedures::tGetShipsResponse,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientShipProcedures::tGetShipsResponse,nDataStore::tBuffer_const*>				rtti
-0x005f1bdd	function	nAsyncClientShipProcedures::tGetShipsResponse::scalar_deleting_destructor	nAsyncClientShipProcedures::tGetShipsResponse				rtti
-0x005f1bf9	function	nAsyncClientShipProcedures::tGetShipsResponse::~tGetShipsResponse	nAsyncClientShipProcedures::tGetShipsResponse				rtti
+0x005f1bdd	function	nAsyncClientShipProcedures::tGetShipsResponse::scalar_deleting_destructor	nAsyncClientShipProcedures::tGetShipsResponse	??_GtGetShipsResponse@nAsyncClientShipProcedures@@UAEPAXI@Z	claim		rtti
+0x005f1bf9	function	nAsyncClientShipProcedures::tGetShipsResponse::~tGetShipsResponse	nAsyncClientShipProcedures::tGetShipsResponse	??1tGetShipsResponse@nAsyncClientShipProcedures@@UAE@XZ	claim		rtti
 0x005f1c04	function	fn_005f1c04					none
 0x005f1cdf	function	fn_005f1cdf					none
 0x005f1d00	function	fn_005f1d00					none
