@@ -8,3 +8,9 @@ tCompassRose::tCompassRose( tMetaMapControl *pControl )
 	: field_04( pControl )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x005e24de
+// FUNCTION: STARFLEETOP 0x005e24fa
+tCompassRose::~tCompassRose()
+{
+}

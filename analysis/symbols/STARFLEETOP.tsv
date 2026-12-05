@@ -14260,8 +14260,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e239d	function	fn_005e239d					none
 0x005e23d0	function	fn_005e23d0					none
 0x005e24cc	function	tCompassRose::tCompassRose	tCompassRose	??0tCompassRose@@QAE@PAVtMetaMapControl@@@Z	claim		rtti
-0x005e24de	function	tCompassRose::scalar_deleting_destructor	tCompassRose				rtti
-0x005e24fa	function	tCompassRose::~tCompassRose	tCompassRose				rtti
+0x005e24de	function	tCompassRose::scalar_deleting_destructor	tCompassRose	??_GtCompassRose@@UAEPAXI@Z	claim		rtti
+0x005e24fa	function	tCompassRose::~tCompassRose	tCompassRose	??1tCompassRose@@UAE@XZ	claim		rtti
 0x005e2501	function	fn_005e2501	tCompassRose	?fn_005e2501@tCompassRose@@QAEXXZ	claim		none
 0x005e2539	function	fn_005e2539	tCompassRose	?fn_005e2539@tCompassRose@@QAEXXZ	claim		none
 0x005e254f	function	fn_005e254f	tCompassRose	?fn_005e254f@tCompassRose@@QAEXPAJ@Z	claim		none
