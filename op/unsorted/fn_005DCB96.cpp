@@ -4,6 +4,7 @@
 #include <string>
 
 // HYPOTHESIS: a global std::string at 0x00c38a90; its name is not known.
+// FUNCTION: STARFLEETOP 0x005dcbc9
 // FUNCTION: STARFLEETOP 0x005dcb96
 std::string g_00c38a90 = "MetaNewsText";
 
