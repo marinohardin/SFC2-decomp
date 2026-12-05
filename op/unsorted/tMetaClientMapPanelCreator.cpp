@@ -1,8 +1,9 @@
 #include "unsorted/tMetaClientMapPanelCreator.h"
 
-// MATCH-ONLY: the empty definition is the class's own: the original destructor at 0x005eb7ad only
-// stores the vtable and goes on to ~tMetaClientCreator, which this body compiles to byte for byte.
+// The original destructor at 0x005eb7ad only stores the vtable and goes on to ~tMetaClientCreator,
+// so the class's own destructor body is empty.
 // FUNCTION: STARFLEETOP 0x005eb791
+// FUNCTION: STARFLEETOP 0x005eb7ad
 tMetaClientMapPanelCreator::~tMetaClientMapPanelCreator()
 {
 }

@@ -14576,7 +14576,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005eb761	function	fn_005eb761					none
 0x005eb77a	function	tMetaClientMapPanelCreator::tMetaClientMapPanelCreator	tMetaClientMapPanelCreator	??0tMetaClientMapPanelCreator@@QAE@XZ	callers		rtti
 0x005eb791	function	tMetaClientMapPanelCreator::scalar_deleting_destructor	tMetaClientMapPanelCreator	??_GtMetaClientMapPanelCreator@@UAEPAXI@Z	claim		rtti
-0x005eb7ad	function	tMetaClientMapPanelCreator::~tMetaClientMapPanelCreator	tMetaClientMapPanelCreator	??1tMetaClientMapPanelCreator@@UAE@XZ	callers		rtti
+0x005eb7ad	function	tMetaClientMapPanelCreator::~tMetaClientMapPanelCreator	tMetaClientMapPanelCreator	??1tMetaClientMapPanelCreator@@UAE@XZ	claim		rtti
 0x005eb7b8	function	fn_005eb7b8	tMetaClientMapPanelCreator				vtable
 0x005eb818	function	fn_005eb818					none
 0x005eb84b	function	fn_005eb84b					none
