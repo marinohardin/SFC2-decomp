@@ -4,7 +4,7 @@
 #ifndef tTacticalStoresManager_h
 #define tTacticalStoresManager_h 1
 
-#include <vector>
+#include "unsorted/fn_005717f7_vector.h"	// includes <vector>
 
 // HYPOTHESIS: 0x1c bytes; tShipSystemsExt holds one at +0x984 with its next member at +0x9a0.
 class tTacticalStoresManager
@@ -21,9 +21,10 @@ public:
 	int m04;
 	// not set by the constructor
 	int m08;
-	// HYPOTHESIS: a std::vector (the constructor copies an empty allocator byte and clears
-	// three pointers); the element type is not known.
-	std::vector<void*> m0c;
+	// HYPOTHESIS: a std::vector of owned pointers (the constructor copies an empty allocator byte
+	// and clears three pointers; the destructor deletes the entries and destroys it through
+	// 0x00571a7a); the element type is not known.
+	fn_005717f7_vector m0c;
 };
 
 #endif	// tTacticalStoresManager_h
