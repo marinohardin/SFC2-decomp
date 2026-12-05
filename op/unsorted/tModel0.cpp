@@ -4,14 +4,16 @@
 
 // HYPOTHESIS: tModel0 probably derives from t3DModel, which is declared only in t3DModel.cpp, so
 // no base is declared here. Only the members and virtuals this unit's functions need are
-// declared; the virtuals' slots (9 and 10 in the exe) are not reproduced.
+// declared; the virtuals' slots (9, 10 and 12 in the exe) are not reproduced.
 class tModel0
 {
 public:
     virtual void fn_0042e141(unsigned int param_1);
     virtual void fn_0042e150();
+    virtual bool fn_0042e155(unsigned int param_1);
 
-    char field_04[0x18];
+    unsigned int field_04;
+    char field_08[0x14];
     unsigned int field_1c;
 };
 
@@ -25,4 +27,11 @@ void tModel0::fn_0042e141(unsigned int param_1)
 void tModel0::fn_0042e150()
 {
     field_1c = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0042e155
+bool tModel0::fn_0042e155(unsigned int param_1)
+{
+    field_04 = param_1;
+    return true;
 }
