@@ -9194,7 +9194,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053d662	function	fn_0053d662	tMissionProfile::tMissionInfo				vtable
 0x0053d691	function	fn_0053d691		??1?$vector@VtID@nDatabase@@V?$allocator@VtID@nDatabase@@@std@@@std@@QAE@XZ	callers		none
 0x0053d6c6	function	fn_0053d6c6					none
-0x0053d6fe	function	fn_0053d6fe					none
+0x0053d6fe	function	fn_0053d6fe		?fn_0053d6fe@@YAAAVtOutput@nDataStore@@AAV12@ABVfn_0042b0fd_owner@@@Z	add		none
 0x0053d754	function	fn_0053d754		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtMissionInfo@tMissionProfile@@V?$allocator@VtMissionInfo@tMissionProfile@@@std@@@std@@@Z	callers		none
 0x0053d7e8	function	fn_0053d7e8					none
 0x0053d847	function	fn_0053d847					none
@@ -9236,7 +9236,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053ebb5	function	tPreparedMissions::scalar_deleting_destructor	tPreparedMissions				rtti
 0x0053ebd1	function	tPreparedMissions::~tPreparedMissions	tPreparedMissions				rtti
 0x0053ec2d	function	fn_0053ec2d		??0fn_0053ec2d_Object@@QAE@K_N@Z	claim		none
-0x0053ec3f	function	fn_0053ec3f	tPreparedMissions				vtable
+0x0053ec3f	function	fn_0053ec3f	tPreparedMissions	?StreamOut@tPreparedMissions@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0053ecc1	function	fn_0053ecc1	tPreparedMissions				vtable
 0x0053edc7	function	fn_0053edc7					none
 0x0053ee4c	function	fn_0053ee4c	tPreparedMissions				vtable

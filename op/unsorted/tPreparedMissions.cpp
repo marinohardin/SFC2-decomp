@@ -1,5 +1,7 @@
 //	tPreparedMissions.cpp
 
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/Streamable.h"
 #include "unsorted/tPreparedMissions.h"
 
 // HYPOTHESIS: a nameless pair of a 4-byte value and a flag, both passed by value. It lies between
@@ -18,6 +20,16 @@ fn_0053ec2d_Object::fn_0053ec2d_Object( unsigned long a, bool b )
 	: m00( a )
 	, m04( b )
 {
+}
+
+// FUNCTION: STARFLEETOP 0x0053ec3f
+void tPreparedMissions::StreamOut( nDataStore::tOutput& output ) const
+{
+	tDatabaseObject::StreamOut( output );
+
+	nDataStore::tOutput& stream = output << fCharacterID << fMissionProfiles;
+	stream << fHaveTriggeredMission;
+	fn_0053d6fe( stream << fNearbyCharacters, fNearbyHumanIDs ) << fNumHumanPlayers << fX << fY;
 }
 
 // FUNCTION: STARFLEETOP 0x0053f223
