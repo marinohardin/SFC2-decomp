@@ -48,3 +48,6 @@ const int8u kBitSize_0090bea0 = 31;
 
 // FUNCTION: STARFLEETOP 0x004587cc
 tCRandomSequence g_0090bea0 = kBitSize_0090bea0;
+
+// FUNCTION: STARFLEETOP 0x004587fd
+tCRandomSequence g_0090be68;
