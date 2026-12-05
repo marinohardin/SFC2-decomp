@@ -15,6 +15,12 @@ public:
 	char	pad00[0x160];
 };
 
+// FUNCTION: STARFLEETOP 0x00606277
+tMetaClientHelpListPanelCreator::tMetaClientHelpListPanelCreator()
+	: tMetaClientCreator("MetaClientHelpListPanel")
+{
+}
+
 // MATCH-ONLY: the destructor is empty; its body is the vtable store and the call to the base
 // destructor that VC6 generates around an empty body. The deleting destructor and the destructor
 // itself both come from this definition.

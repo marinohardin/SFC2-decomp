@@ -15468,7 +15468,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006061df	function	fn_006061df					none
 0x0060620f	function	fn_0060620f					none
 0x0060623a	function	tMemberCallback<tPanelMgr,long>::scalar_deleting_destructor	tMemberCallback<tPanelMgr,long>				rtti
-0x00606277	function	tMetaClientHelpListPanelCreator::tMetaClientHelpListPanelCreator	tMetaClientHelpListPanelCreator	??0tMetaClientHelpListPanelCreator@@QAE@XZ	callers		rtti
+0x00606277	function	tMetaClientHelpListPanelCreator::tMetaClientHelpListPanelCreator	tMetaClientHelpListPanelCreator	??0tMetaClientHelpListPanelCreator@@QAE@XZ	claim		rtti
 0x006062e4	function	tMetaClientHelpListPanelCreator::scalar_deleting_destructor	tMetaClientHelpListPanelCreator	??_GtMetaClientHelpListPanelCreator@@UAEPAXI@Z	claim		rtti
 0x00606300	function	tMetaClientHelpListPanelCreator::~tMetaClientHelpListPanelCreator	tMetaClientHelpListPanelCreator	??1tMetaClientHelpListPanelCreator@@UAE@XZ	claim		rtti
 0x0060630b	function	fn_0060630b	tMetaClientHelpListPanelCreator	?vfunction3@tMetaClientHelpListPanelCreator@@UAEXXZ	claim		vtable
