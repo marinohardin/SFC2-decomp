@@ -1,6 +1,26 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tSetupScript.cpp
-// Functions: 0x00534eb9 to 0x00534f21, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: the class of tSetupScript's two members has no name in the exe; only its
+// destructor (0x0052b2d1) and its size, the distance between the two members, are used.
+class fn_0052b2d1_Member
+{
+public:
+	~fn_0052b2d1_Member();
+
+	char m_0[0x1528];
+};
+
+class tSetupScript
+{
+public:
+	virtual ~tSetupScript();
+
+	fn_0052b2d1_Member m_4;
+	fn_0052b2d1_Member m_152c;
+};
+
+// FUNCTION: STARFLEETOP 0x00534f05
+// FUNCTION: STARFLEETOP 0x00534f21
+tSetupScript::~tSetupScript()
+{
+}

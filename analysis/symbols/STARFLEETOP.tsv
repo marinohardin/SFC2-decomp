@@ -8879,8 +8879,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00534e59	function	fn_00534e59		?fn_00534e59@fn_00534950_object@@QAEXH_N@Z	claim		none
 0x00534e70	function	fn_00534e70		?push_back@?$vector@PAVfn_00534461_entry@@V?$allocator@PAVfn_00534461_entry@@@std@@@std@@QAEXABQAVfn_00534461_entry@@@Z	claim		none
 0x00534eb9	function	tSetupScript::tSetupScript	tSetupScript				rtti
-0x00534f05	function	tSetupScript::scalar_deleting_destructor	tSetupScript				rtti
-0x00534f21	function	tSetupScript::~tSetupScript	tSetupScript				rtti
+0x00534f05	function	tSetupScript::scalar_deleting_destructor	tSetupScript	??_GtSetupScript@@UAEPAXI@Z	claim		rtti
+0x00534f21	function	tSetupScript::~tSetupScript	tSetupScript	??1tSetupScript@@UAE@XZ	claim		rtti
 0x00534f60	function	fn_00534f60					none
 0x00534fc1	function	tNetMsg::~tNetMsg	tNetMsg				rtti
 0x005351c1	function	fn_005351c1					none
