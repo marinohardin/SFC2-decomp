@@ -6977,7 +6977,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e6813	function	fn_004e6813	tPhotonTube				vtable
 0x004e68a6	function	fn_004e68a6	tPhotonTube				vtable
 0x004e6939	function	fn_004e6939	tPhotonTube				vtable
-0x004e69a0	function	fn_004e69a0	tPhotonTube				vtable
+0x004e69a0	function	fn_004e69a0	tPhotonTube	?vfunction119@tPhotonTube@@UAEMXZ	claim		vtable
 0x004e69a7	function	fn_004e69a7	tPhotonTube				vtable
 0x004e69e4	function	fn_004e69e4	tPhotonTube				vtable
 0x004e6aff	function	fn_004e6aff	tPhotonTube				vtable
