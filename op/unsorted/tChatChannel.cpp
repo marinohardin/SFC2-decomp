@@ -9,6 +9,12 @@ tChatChannel::tChatChannel()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x005c8df9
+tChatChannel::tChatChannel( const std::string& param_1, const std::string& param_2 )
+	: m_0c( param_1 ), m_1c( param_2 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005c8e7a
 void tChatChannel::StreamOut( nDataStore::tOutput& output ) const
 {
