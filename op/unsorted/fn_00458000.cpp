@@ -126,3 +126,6 @@ int fn_0045849e_Object::fn_004586b6()
         return m08->mEOF();
     return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x004586d4
+fn_0045849e_Object g_0090b670;

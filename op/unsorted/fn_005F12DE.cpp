@@ -1,6 +1,4 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_005F12DE.cpp
-// Functions: 0x005f12de to 0x005f1311, 2 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <string>
+
+// FUNCTION: STARFLEETOP 0x005f12de
+std::string g_00c39630 = "CharacterLogOnRelayNameC";

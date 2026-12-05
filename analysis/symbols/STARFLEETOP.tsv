@@ -1627,7 +1627,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00430ad1	function	fn_00430ad1					none
 0x00430ae7	function	fn_00430ae7					none
 0x00430b87	function	fn_00430b87					none
-0x00430b91	function	tSFCCallback::tSFCCallback	tSFCCallback				rtti
+0x00430b91	function	tSFCCallback::tSFCCallback	tSFCCallback	??0tSFCCallback@@QAE@XZ	add		rtti
 0x00430bce	function	tSFCCallback::scalar_deleting_destructor	tSFCCallback				rtti
 0x00430bea	function	tSFCCallback::~tSFCCallback	tSFCCallback				rtti
 0x00430c52	function	tNetCallback::~tNetCallback	tNetCallback				rtti
@@ -3320,7 +3320,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00461b7b	function	fn_00461b7b					none
 0x00461b85	function	fn_00461b85					none
 0x00461b9b	function	tState_Namespace_Credits::tState_Credits::~tState_Credits	tState_Namespace_Credits::tState_Credits				fid
-0x00461bd0	function	tState_Namespace_Credits::tState_Credits::tState_Credits	tState_Namespace_Credits::tState_Credits				rtti
+0x00461bd0	function	tState_Namespace_Credits::tState_Credits::tState_Credits	tState_Namespace_Credits::tState_Credits	??0tState_Credits@tState_Namespace_Credits@@QAE@XZ	add		rtti
 0x00461c07	function	tState_Namespace_Credits::tState_Credits::scalar_deleting_destructor	tState_Namespace_Credits::tState_Credits				fid
 0x00461c23	function	fn_00461c23					none
 0x00461c61	function	fn_00461c61	tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer	?vfunction13@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@UAEPADXZ	claim		none
@@ -3408,7 +3408,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00466227	function	fn_00466227					none
 0x00466231	function	fn_00466231					none
 0x00466247	function	tState_Namespace_GameBrowser::tState_GameBrowser::~tState_GameBrowser	tState_Namespace_GameBrowser::tState_GameBrowser				rtti
-0x004662cf	function	tState_Namespace_GameBrowser::tState_GameBrowser::tState_GameBrowser	tState_Namespace_GameBrowser::tState_GameBrowser				rtti
+0x004662cf	function	tState_Namespace_GameBrowser::tState_GameBrowser::tState_GameBrowser	tState_Namespace_GameBrowser::tState_GameBrowser	??0tState_GameBrowser@tState_Namespace_GameBrowser@@QAE@XZ	add		rtti
 0x00466377	function	tState_Namespace_GameBrowser::tState_GameBrowser::scalar_deleting_destructor	tState_Namespace_GameBrowser::tState_GameBrowser				rtti
 0x00466393	function	fn_00466393					none
 0x00466399	function	fn_00466399					none
@@ -3719,7 +3719,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00474e59	function	fn_00474e59					none
 0x00474e63	function	fn_00474e63					none
 0x00474e79	function	tState_Namespace_IPandIPX::tState_IPandIPX::~tState_IPandIPX	tState_Namespace_IPandIPX::tState_IPandIPX				rtti
-0x00474f0b	function	tState_Namespace_IPandIPX::tState_IPandIPX::tState_IPandIPX	tState_Namespace_IPandIPX::tState_IPandIPX				rtti
+0x00474f0b	function	tState_Namespace_IPandIPX::tState_IPandIPX::tState_IPandIPX	tState_Namespace_IPandIPX::tState_IPandIPX	??0tState_IPandIPX@tState_Namespace_IPandIPX@@QAE@XZ	add		rtti
 0x00474fab	function	tState_Namespace_IPandIPX::tState_IPandIPX::scalar_deleting_destructor	tState_Namespace_IPandIPX::tState_IPandIPX				rtti
 0x00474fc7	function	fn_00474fc7					none
 0x0047500f	function	fn_0047500f					none
@@ -3807,11 +3807,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004799d9	function	fn_004799d9					none
 0x004799e3	function	fn_004799e3					none
 0x004799f9	function	tState_Namespace_Race::tState_Race::~tState_Race	tState_Namespace_Race::tState_Race				rtti
-0x00479a34	function	tState_Namespace_Race::tState_Race::tState_Race	tState_Namespace_Race::tState_Race				rtti
+0x00479a34	function	tState_Namespace_Race::tState_Race::tState_Race	tState_Namespace_Race::tState_Race	??0tState_Race@tState_Namespace_Race@@QAE@XZ	add		rtti
 0x00479a75	function	tState_Namespace_Race::tState_Race::scalar_deleting_destructor	tState_Namespace_Race::tState_Race				rtti
 0x00479a91	function	fn_00479a91					none
 0x00479ad9	function	fn_00479ad9					none
-0x00479ae3	function	tState_RunCampaign::tState_RunCampaign	tState_RunCampaign				rtti
+0x00479ae3	function	tState_RunCampaign::tState_RunCampaign	tState_RunCampaign	??0tState_RunCampaign@@QAE@XZ	add		rtti
 0x00479ba2	function	tState_RunCampaign::scalar_deleting_destructor	tState_RunCampaign				rtti
 0x00479bbe	function	tState_ContCampaign::~tState_ContCampaign	tState_ContCampaign				rtti
 0x00479c44	function	fn_00479c44					none
@@ -3872,7 +3872,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047c100	function	fn_0047c100					none
 0x0047c10a	function	fn_0047c10a					none
 0x0047c120	function	tState_Namespace_Setup::tState_Setup::~tState_Setup	tState_Namespace_Setup::tState_Setup				fid
-0x0047c155	function	tState_Namespace_Setup::tState_Setup::tState_Setup	tState_Namespace_Setup::tState_Setup				rtti
+0x0047c155	function	tState_Namespace_Setup::tState_Setup::tState_Setup	tState_Namespace_Setup::tState_Setup	??0tState_Setup@tState_Namespace_Setup@@QAE@XZ	add		rtti
 0x0047c17b	function	tState_Namespace_Setup::tState_Setup::scalar_deleting_destructor	tState_Namespace_Setup::tState_Setup				fid
 0x0047c197	function	fn_0047c197					none
 0x0047c1d5	function	tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>::tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>	tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>				rtti
@@ -4241,7 +4241,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00489568	function	fn_00489568					none
 0x00489572	function	fn_00489572					none
 0x00489588	function	tState_Namespace_Upsell::tState_Upsell::~tState_Upsell	tState_Namespace_Upsell::tState_Upsell				fid
-0x004895bd	function	tState_Namespace_Upsell::tState_Upsell::tState_Upsell	tState_Namespace_Upsell::tState_Upsell				rtti
+0x004895bd	function	tState_Namespace_Upsell::tState_Upsell::tState_Upsell	tState_Namespace_Upsell::tState_Upsell	??0tState_Upsell@tState_Namespace_Upsell@@QAE@XZ	add		rtti
 0x004895f4	function	tState_Namespace_Upsell::tState_Upsell::scalar_deleting_destructor	tState_Namespace_Upsell::tState_Upsell				fid
 0x00489610	function	fn_00489610					none
 0x0048964e	function	fn_0048964e					none
@@ -5695,7 +5695,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c7943	function	fn_004c7943					none
 0x004c79ca	function	fn_004c79ca	tQuickTipMgr_SFC				vtable
 0x004c79e6	function	fn_004c79e6					none
-0x004c79eb	function	tQuickTipMgr_SFC::tQuickTipMgr_SFC	tQuickTipMgr_SFC				rtti
+0x004c79eb	function	tQuickTipMgr_SFC::tQuickTipMgr_SFC	tQuickTipMgr_SFC	??0tQuickTipMgr_SFC@@QAE@XZ	add		rtti
 0x004c79f8	function	tQuickTipMgr_SFC::scalar_deleting_destructor	tQuickTipMgr_SFC				rtti
 0x004c7a14	function	tQuickTipMgr_SFC::~tQuickTipMgr_SFC	tQuickTipMgr_SFC				rtti
 0x004c7a47	function	tQuickTipMgr_Base::~tQuickTipMgr_Base	tQuickTipMgr_Base				rtti
@@ -17584,7 +17584,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00672a60	function	fn_00672a60	tQBoxRectListEx				vtable
 0x00672a80	function	fn_00672a80	tQBoxRectListEx				vtable
 0x00672aa0	function	fn_00672aa0		?mWriteStringToStream@tSFCStream@@QAEXPAD@Z	callers		none
-0x00672b00	function	tTigerQ3Glue::tTigerQ3Glue	tTigerQ3Glue				rtti
+0x00672b00	function	tTigerQ3Glue::tTigerQ3Glue	tTigerQ3Glue	??0tTigerQ3Glue@@QAE@XZ	add		rtti
 0x00672b20	function	tTigerQ3Glue::scalar_deleting_destructor	tTigerQ3Glue				rtti
 0x00672b40	function	tTigerQ3Glue::~tTigerQ3Glue	tTigerQ3Glue				rtti
 0x00672b60	function	fn_00672b60					none

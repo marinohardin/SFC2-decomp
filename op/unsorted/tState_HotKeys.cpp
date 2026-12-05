@@ -40,6 +40,9 @@ int fn_0046b18d(int key)
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0046b417
+tState_HotKeys g_0090e018;
+
 // FUNCTION: STARFLEETOP 0x0046b421
 tState_HotKeys::tState_HotKeys()
 {

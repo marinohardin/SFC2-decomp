@@ -1,15 +1,7 @@
+#include "Tiger/tcrandsequence.h"
+
 // HYPOTHESIS: six pairs of a key and a value.
 extern int g_00842c40[6][2];
-
-// FUNCTION: STARFLEETOP 0x00458780
-int* fn_00458780(int key)
-{
-	for (int i = 0; i < 6; i++) {
-		if (g_00842c40[i][0] == key)
-			return &g_00842c40[i][1];
-	}
-	return 0;
-}
 
 // HYPOTHESIS: a constructor (it returns `this`) of a class the exe gives no name; the types of
 // its members are guesses, and the ones not written here are padding.
@@ -27,6 +19,19 @@ public:
 	char m12;
 };
 
+// FUNCTION: STARFLEETOP 0x00458736
+fn_004587a5_Object g_0090bf18;
+
+// FUNCTION: STARFLEETOP 0x00458780
+int* fn_00458780(int key)
+{
+	for (int i = 0; i < 6; i++) {
+		if (g_00842c40[i][0] == key)
+			return &g_00842c40[i][1];
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x004587a5
 fn_004587a5_Object::fn_004587a5_Object()
 {
@@ -36,3 +41,13 @@ fn_004587a5_Object::fn_004587a5_Object()
 	m0c = 0;
 	m12 = 0;
 }
+
+// MATCH-ONLY: the manifest reads a global's definition only without parentheses, so the bit size
+// that selects the constructor is a typed constant instead of a cast argument.
+const int8u kBitSize_0090bea0 = 31;
+
+// FUNCTION: STARFLEETOP 0x004587cc
+tCRandomSequence g_0090bea0 = kBitSize_0090bea0;
+
+// FUNCTION: STARFLEETOP 0x004587fd
+tCRandomSequence g_0090be68;

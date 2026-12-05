@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_005E0EAA.cpp
-// Functions: 0x005e0eaa to 0x005e0f0d, 3 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// Functions: 0x005e0eaa to 0x005e0f0d (op/UNITS.tsv); original file unknown.
+
+#include <string>
+
+// HYPOTHESIS: a global std::string at 0x00c38cf8; its name is not known.
+// FUNCTION: STARFLEETOP 0x005e0eaa
+std::string g_00c38cf8 = "MetaViewPortHandlerNameC";

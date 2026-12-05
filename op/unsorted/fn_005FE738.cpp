@@ -1,6 +1,22 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_005FE738.cpp
-// Functions: 0x005fe738 to 0x005fe8b2, 9 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <string>
+
+#include "Common/Thread/Optex.h"
+
+// HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
+tThreadState *fn_005d4c97();
+
+// MATCH-ONLY: the manifest reads a global's definition only without a parameter list.
+#define DEFAULT_THREAD_USE fn_005d4c97()->DefaultThreadObjectUse()
+
+// HYPOTHESIS: a global optex at 0x00c39d68; the original's name is not known.
+// FUNCTION: STARFLEETOP 0x005fe738
+tOptex g_00c39d68 = DEFAULT_THREAD_USE;
+
+// FUNCTION: STARFLEETOP 0x005fe78a
+std::string g_00c39d50 = "Ship1Health";
+
+// FUNCTION: STARFLEETOP 0x005fe7f0
+std::string g_00c39d40 = "Ship2Health";
+
+// FUNCTION: STARFLEETOP 0x005fe856
+std::string g_00c39d30 = "Ship3Health";

@@ -1,6 +1,13 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00475000.cpp
-// Functions: 0x0047500f to 0x0047507f, 6 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: global tString objects of an unidentified original file.
+
+#include "Tiger/tstring.h"
+
+// FUNCTION: STARFLEETOP 0x0047500f
+tString g_00910ac8 = "8";
+
+// FUNCTION: STARFLEETOP 0x0047503f
+tString g_00910aa0 = "N";
+
+// FUNCTION: STARFLEETOP 0x0047506f
+tString g_00910a78 = "1";
