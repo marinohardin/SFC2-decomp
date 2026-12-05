@@ -8,11 +8,15 @@
 // Only the members and virtuals this unit's functions need are declared; the virtuals' slots
 // (9, 10, 12 and 14 in the exe) are not reproduced.
 // HYPOTHESIS: the class of the member at +0x2c has no RTTI and no recovered name; only its
-// destructor (0x0042f100) is declared, and its size is not known.
+// destructor (0x0042f100) and the members read here are declared, and its size is not known.
 class fn_0042f100_Member
 {
 public:
     ~fn_0042f100_Member();
+
+    bool field_00;
+    char field_01[7];
+    unsigned int field_08;
 };
 
 class tModel0
@@ -24,6 +28,7 @@ public:
     virtual bool fn_0042e155(unsigned int param_1);
     virtual float fn_0042e161();
     virtual float fn_0042e165();
+    virtual unsigned int fn_0042ee67();
 
     unsigned int field_04;
     char field_08[0x14];
@@ -35,6 +40,8 @@ public:
 
     // HYPOTHESIS: a member function, as the destructor calls it with this still in ecx.
     void fn_0042e1c7();
+    // HYPOTHESIS: a member function, as 0x0042ee67 calls it with this still in ecx.
+    void fn_0042ef28();
 };
 
 // FUNCTION: STARFLEETOP 0x0042e141
@@ -104,4 +111,12 @@ fn_0042ee2c_Object& fn_0042ee2c_Object::operator=(const fn_0042ee2c_Object& othe
     field_14 = other.field_14;
     field_18 = other.field_18;
     return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x0042ee67
+unsigned int tModel0::fn_0042ee67()
+{
+    if (!field_2c.field_00)
+        fn_0042ef28();
+    return field_2c.field_08;
 }
