@@ -14,6 +14,7 @@ public:
 	// 0x004dffc4: (owner, a four-integer value), as tPlasmaLauncher's.
 	tHeavyPhotonTube(int param_1, fn_004e1e99_arg* param_2);
 
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
 	virtual float vfunction119();
 	virtual float vfunction120(unsigned char param_1);
 

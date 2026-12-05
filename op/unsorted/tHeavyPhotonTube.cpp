@@ -3,10 +3,19 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tHeavyPhotonTube.h"
+#include "unsorted/fn_0040ce21_type.h"
 
 // Float constants at fixed exe addresses.
 extern float g_007a77d8;
 extern float g_007a77dc;
+
+// FUNCTION: STARFLEETOP 0x004dff7f
+unsigned tHeavyPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tHeavyPhotonTube::mStreamOutSystemSpecificData");
+
+	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
 
 // FUNCTION: STARFLEETOP 0x004e02ef
 float tHeavyPhotonTube::vfunction119()
