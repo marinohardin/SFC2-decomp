@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-12-05T00:37:02Z",
+ "generated_at": "2026-12-05T08:29:56Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "7cfaa5b32da5f1d4283852e417cec8dc5aeee2f7c2c6984a429da42eb8a468e6"
+   "sha256": "1cdfe9b40c6aa9cbdedbdbc88a465d415809ce64cc7878725afa66c36f66d2b4"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "8d730508aac2cff662aceeedffde443ff3e8d8dd5e42faf0204c717bd33cf794"
+   "sha256": "4cbd683d2eebe83de289fcc21c0bb6667a65ddf84bc70dec984713e9e4fb9a62"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 6127,
-     "pct_functions": 26.5571,
-     "function_bytes": 641475,
+     "functions": 6134,
+     "pct_functions": 26.5875,
+     "function_bytes": 641543,
      "funclet_bytes": 16045,
-     "bytes": 657520,
-     "pct_bytes": 18.9278,
-     "pct_text": 17.5248
+     "bytes": 657588,
+     "pct_bytes": 18.9297,
+     "pct_text": 17.5266
     },
     "functional": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 16446,
-     "pct_functions": 71.2843,
-     "function_bytes": 2490965,
+     "functions": 16439,
+     "pct_functions": 71.254,
+     "function_bytes": 2490897,
      "funclet_bytes": 142206,
-     "bytes": 2633171,
-     "pct_bytes": 75.8,
-     "pct_text": 70.1817
+     "bytes": 2633103,
+     "pct_bytes": 75.798,
+     "pct_text": 70.1798
     }
    },
    "named": {
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 6124,
-     "pct_functions": 27.6304,
-     "function_bytes": 641391,
+     "functions": 6131,
+     "pct_functions": 27.662,
+     "function_bytes": 641459,
      "funclet_bytes": 16045,
-     "bytes": 657436,
-     "pct_bytes": 19.7381
+     "bytes": 657504,
+     "pct_bytes": 19.7401
     },
     "functional": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 15542,
-     "pct_functions": 70.1227,
-     "function_bytes": 2356193,
+     "functions": 15535,
+     "pct_functions": 70.0911,
+     "function_bytes": 2356125,
      "funclet_bytes": 134021,
-     "bytes": 2490214,
-     "pct_bytes": 74.7632
+     "bytes": 2490146,
+     "pct_bytes": 74.7612
     }
    },
    "named": {
@@ -859,6 +859,34 @@
   {
    "address": "00407d52",
    "name": "tShipSpecManager::~tShipSpecManager"
+  },
+  {
+   "address": "00407d98",
+   "name": "FUN_00407d98"
+  },
+  {
+   "address": "00407e00",
+   "name": "FUN_00407e00"
+  },
+  {
+   "address": "00407e07",
+   "name": "FUN_00407e07"
+  },
+  {
+   "address": "00407e0e",
+   "name": "FUN_00407e0e"
+  },
+  {
+   "address": "00407e15",
+   "name": "FUN_00407e15"
+  },
+  {
+   "address": "00407e1c",
+   "name": "FUN_00407e1c"
+  },
+  {
+   "address": "00407e23",
+   "name": "FUN_00407e23"
   },
   {
    "address": "004088c6",

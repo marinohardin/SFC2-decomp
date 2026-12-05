@@ -174,7 +174,7 @@
 <rect x="304.7" y="58.9" width="27.5" height="28.8" fill="#333633"><title>unsorted/fn_005B8000.cpp: 0.0% of 3,683 bytes</title></rect>
 <rect x="304.7" y="87.7" width="27.5" height="28.8" fill="#333633"><title>unsorted/fn_004BA000.cpp: 0.0% of 3,681 bytes</title></rect>
 <rect x="304.7" y="116.5" width="27.5" height="28.7" fill="#333633"><title>unsorted/tRealitiveFlightPath.cpp: 0.0% of 3,673 bytes</title></rect>
-<rect x="304.7" y="145.2" width="27.5" height="28.7" fill="#3d8d3d"><title>unsorted/fn_006CC000.cpp: 98.0% of 3,672 bytes</title></rect>
+<rect x="304.7" y="145.2" width="27.5" height="28.7" fill="#3d8d3d"><title>unsorted/fn_006CC000.cpp: 98.3% of 3,672 bytes</title></rect>
 <rect x="304.7" y="174.0" width="27.5" height="28.7" fill="#333633"><title>unsorted/fn_00409000.cpp: 0.0% of 3,665 bytes</title></rect>
 <rect x="304.7" y="202.6" width="27.5" height="28.7" fill="#333633"><title>unsorted/fn_0056B000.cpp: 0.0% of 3,662 bytes</title></rect>
 <rect x="304.7" y="231.3" width="27.5" height="28.7" fill="#333633"><title>unsorted/fn_00692000.cpp: 0.0% of 3,662 bytes</title></rect>
@@ -645,7 +645,7 @@
 <rect x="645.3" y="172.7" width="17.4" height="16.5" fill="#333633"><title>unsorted/tMetaClientHelpListPanel.cpp: 0.0% of 1,341 bytes</title></rect>
 <rect x="662.7" y="172.7" width="17.2" height="16.5" fill="#333633"><title>unsorted/fn_00533000.cpp: 0.0% of 1,325 bytes</title></rect>
 <rect x="679.9" y="172.7" width="17.2" height="16.5" fill="#333733"><title>unsorted/tArea3Panel.cpp: 0.8% of 1,324 bytes</title></rect>
-<rect x="697.1" y="172.7" width="17.2" height="16.5" fill="#333633"><title>unsorted/fn_00407D98.cpp: 0.0% of 1,323 bytes</title></rect>
+<rect x="697.1" y="172.7" width="17.2" height="16.5" fill="#343b34"><title>unsorted/fn_00407D98.cpp: 5.1% of 1,323 bytes</title></rect>
 <rect x="714.3" y="172.7" width="17.2" height="16.5" fill="#333633"><title>unsorted/tFx_ESGLance.cpp: 0.0% of 1,321 bytes</title></rect>
 <rect x="731.5" y="172.7" width="17.1" height="16.5" fill="#333633"><title>unsorted/fn_0057E000.cpp: 0.0% of 1,319 bytes</title></rect>
 <rect x="748.6" y="172.7" width="17.0" height="16.5" fill="#333633"><title>unsorted/nStoredProcedureArguments__tTransactionUpdateStoresRequest.cpp: 0.0% of 1,307 bytes</title></rect>
@@ -827,7 +827,7 @@
 <rect x="622.1" y="426.7" width="14.5" height="14.5" fill="#333633"><title>unsorted/fn_00712F20.cpp: 0.0% of 978 bytes</title></rect>
 <rect x="622.1" y="441.2" width="14.5" height="14.5" fill="#333633"><title>unsorted/tShipRelayS.cpp: 0.0% of 975 bytes</title></rect>
 <rect x="622.1" y="455.7" width="14.5" height="14.4" fill="#333633"><title>unsorted/fn_0056A9D5.cpp: 0.0% of 972 bytes</title></rect>
-<rect x="622.1" y="470.1" width="14.5" height="14.4" fill="#3c883c"><title>unsorted/tSoundChannel.cpp: 91.9% of 971 bytes</title></rect>
+<rect x="622.1" y="470.1" width="14.5" height="14.4" fill="#3c883c"><title>unsorted/tSoundChannel.cpp: 92.3% of 971 bytes</title></rect>
 <rect x="622.1" y="484.6" width="14.5" height="14.4" fill="#333633"><title>unsorted/tFx_IonStorm.cpp: 0.0% of 967 bytes</title></rect>
 <rect x="622.1" y="498.9" width="14.5" height="14.4" fill="#333633"><title>unsorted/tVariableBtn.cpp: 0.0% of 967 bytes</title></rect>
 <rect x="622.1" y="513.3" width="14.5" height="14.3" fill="#333633"><title>unsorted/fn_005F8066.cpp: 0.0% of 966 bytes</title></rect>
@@ -3319,7 +3319,7 @@
 <rect x="986.7" y="183.8" width="50.8" height="69.7" fill="#3d8d3d"><title>Tiger/tgfsys.cpp: 98.2% of 16,619 bytes</title></rect>
 <rect x="986.7" y="253.4" width="50.8" height="64.1" fill="#3c873c"><title>Tiger/twmemory.cpp: 91.0% of 15,295 bytes</title></rect>
 <rect x="1037.4" y="183.8" width="55.4" height="51.5" fill="#3b803b"><title>Tiger/tpaging.cpp: 82.7% of 13,420 bytes</title></rect>
-<rect x="1037.4" y="235.3" width="55.4" height="47.7" fill="#375c37"><title>Tiger/tstring.cpp: 43.0% of 12,430 bytes</title></rect>
+<rect x="1037.4" y="235.3" width="55.4" height="47.7" fill="#375c37"><title>Tiger/tstring.cpp: 43.2% of 12,430 bytes</title></rect>
 <rect x="1037.4" y="283.0" width="55.4" height="34.5" fill="#3b7d3b"><title>Tiger/tFile.cpp: 79.9% of 8,996 bytes</title></rect>
 <rect x="1092.9" y="183.8" width="41.0" height="39.9" fill="#3c833c"><title>Tiger/taudiopriority.cpp: 86.6% of 7,689 bytes</title></rect>
 <rect x="1133.9" y="183.8" width="33.7" height="39.9" fill="#3c823c"><title>Tiger/Twdebug.cpp: 85.9% of 6,324 bytes</title></rect>
@@ -3425,7 +3425,7 @@
 <rect x="1160.9" y="319.6" width="38.1" height="40.1" fill="#3c833c"><title>Common/Database/DatabaseObject.cpp: 87.0% of 7,333 bytes</title></rect>
 <rect x="1112.7" y="359.7" width="31.4" height="34.8" fill="#3c873c"><title>Common/Thread/ThreadPool.cpp: 91.5% of 5,254 bytes</title></rect>
 <rect x="1144.1" y="359.7" width="29.2" height="34.8" fill="#333633"><title>Common/Database/StreamDatabaseStorage.cpp: 0.0% of 4,873 bytes</title></rect>
-<rect x="1173.3" y="359.7" width="25.7" height="34.8" fill="#3a773a"><title>Common/Database/FileDatabaseMgr.cpp: 72.6% of 4,295 bytes</title></rect>
+<rect x="1173.3" y="359.7" width="25.7" height="34.8" fill="#3a783a"><title>Common/Database/FileDatabaseMgr.cpp: 74.1% of 4,295 bytes</title></rect>
 <rect x="1112.7" y="394.5" width="31.0" height="26.0" fill="#3c863c"><title>Common/Timer/HeartbeatTimer.cpp: 90.1% of 3,860 bytes</title></rect>
 <rect x="1112.7" y="420.5" width="31.0" height="25.9" fill="#333633"><title>Common/Debug/CallStack.cpp: 0.0% of 3,845 bytes</title></rect>
 <rect x="1112.7" y="446.4" width="31.0" height="19.6" fill="#396839"><title>Common/Thread/Thread.cpp: 56.7% of 2,916 bytes</title></rect>
