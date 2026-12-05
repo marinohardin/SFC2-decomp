@@ -680,7 +680,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00411999	function	tEntity_Astral_Pulsar::scalar_deleting_destructor	tEntity_Astral_Pulsar				rtti
 0x004119b5	function	tEntity_Astral_Pulsar::~tEntity_Astral_Pulsar	tEntity_Astral_Pulsar				rtti
 0x00411a08	function	fn_00411a08	tEntity_Astral_Hypermass				vtable
-0x00411a0b	function	tEntity_Astral_Edge_O_Space::tEntity_Astral_Edge_O_Space	tEntity_Astral_Edge_O_Space				rtti
+0x00411a0b	function	tEntity_Astral_Edge_O_Space::tEntity_Astral_Edge_O_Space	tEntity_Astral_Edge_O_Space	??0tEntity_Astral_Edge_O_Space@@QAE@XZ	claim		rtti
 0x00411a3a	function	fn_00411a3a	tEntity_Astral_Edge_O_Space				vtable
 0x00411a3e	function	fn_00411a3e	tEntity_Astral_Edge_O_Space				vtable
 0x00411a4b	function	tEntity_Astral_Edge_O_Space::scalar_deleting_destructor	tEntity_Astral_Edge_O_Space				rtti
