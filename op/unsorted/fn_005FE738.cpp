@@ -17,3 +17,6 @@ std::string g_00c39d50 = "Ship1Health";
 
 // FUNCTION: STARFLEETOP 0x005fe7f0
 std::string g_00c39d40 = "Ship2Health";
+
+// FUNCTION: STARFLEETOP 0x005fe856
+std::string g_00c39d30 = "Ship3Health";
