@@ -24,6 +24,7 @@ class tSFCFileDatabaseMgr : public nDatabase::tFileDatabaseMgr
 {
 public:
 	virtual void SetPath(const std::string& path);
+	virtual nDatabase::tDatabase* Load(int32 index);
 
 	// HYPOTHESIS: 0x00576e12 (7 bytes, next to this class's virtual functions) returns a
 	// member list.

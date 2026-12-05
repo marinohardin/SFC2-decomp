@@ -11386,7 +11386,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005765dc	function	fn_005765dc	tSFCFileDatabaseMgr	?SetPath@tSFCFileDatabaseMgr@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		vtable
 0x00576602	function	fn_00576602					none
 0x0057669f	function	fn_0057669f	tSFCFileDatabaseMgr				vtable
-0x00576792	function	fn_00576792	tSFCFileDatabaseMgr				vtable
+0x00576792	function	fn_00576792	tSFCFileDatabaseMgr	?Load@tSFCFileDatabaseMgr@@UAEPAVtDatabase@nDatabase@@J@Z	claim		vtable
 0x0057679e	function	fn_0057679e	tSFCFileDatabaseMgr				vtable
 0x00576852	function	fn_00576852	tSFCFileDatabaseMgr				vtable
 0x005768eb	function	fn_005768eb	tSFCFileDatabaseMgr				vtable

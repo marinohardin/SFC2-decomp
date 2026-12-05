@@ -12,3 +12,9 @@ void tSFCFileDatabaseMgr::SetPath(const std::string& path)
 	m_0x1cc.clear();
 	tFileDatabaseMgr::SetPath(path);
 }
+
+// FUNCTION: STARFLEETOP 0x00576792
+nDatabase::tDatabase* tSFCFileDatabaseMgr::Load(int32 index)
+{
+	return tFileDatabaseMgr::Load(index);
+}
