@@ -8055,7 +8055,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00514ed8	function	tAIDefensiveOfficer::scalar_deleting_destructor	tAIDefensiveOfficer				rtti
 0x00514ef4	function	tAIDefensiveOfficer::~tAIDefensiveOfficer	tAIDefensiveOfficer	??1tAIDefensiveOfficer@@UAE@XZ	callers		rtti
 0x00514f06	function	fn_00514f06	tAIDefensiveOfficer				vtable
-0x00514f4b	function	fn_00514f4b	tAIDefensiveOfficer				vtable
+0x00514f4b	function	fn_00514f4b	tAIDefensiveOfficer	?vfunction15@tAIDefensiveOfficer@@UAEMPAHH@Z	claim		vtable
 0x00514f8b	function	fn_00514f8b					none
 0x00514fc8	function	fn_00514fc8					none
 0x0051503d	function	fn_0051503d					none
