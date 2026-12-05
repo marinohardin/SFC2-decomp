@@ -4697,7 +4697,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049ea5f	function	fn_0049ea5f	tOrionRedicle				vtable
 0x0049ef70	thunk	fn_0049ef70					none
 0x0049ef75	function	tOrionOutlinedRedicle::tOrionOutlinedRedicle_Constructor_or_Destructor	tOrionOutlinedRedicle				rtti
-0x0049efa1	function	fn_0049efa1					none
+0x0049efa1	function	fn_0049efa1		?fn_0049efa1@@YAXXZ	claim		none
 0x0049efcc	function	fn_0049efcc	tOrionOutlinedRedicle				vtable
 0x0049f46c	function	fn_0049f46c					none
 0x0049f4b2	function	tActualPlayer::tActualPlayer	tActualPlayer				rtti
