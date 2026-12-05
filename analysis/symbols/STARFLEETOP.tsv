@@ -4513,7 +4513,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00495181	function	fn_00495181	tMultiPlasmaXPanel				vtable
 0x0049521a	function	fn_0049521a	tMultiPlasmaXPanel				vtable
 0x00495256	function	fn_00495256	tMultiPlasmaXPanel				vtable
-0x00495324	function	fn_00495324	tMultiPlasmaXPanel				vtable
+0x00495324	function	fn_00495324	tMultiPlasmaXPanel	?fn_00495324@tMultiPlasmaXPanel@@UAEXXZ	claim		vtable
 0x00495348	function	fn_00495348	tMultiMaulerPanel				vtable
 0x004953b6	function	fn_004953b6	tMultiMaulerPanel				vtable
 0x0049542a	function	fn_0049542a	tMultiESGLancePanel				vtable
