@@ -1,6 +1,7 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_005ECB47.cpp
-// Functions: 0x005ecb47 to 0x005ecde8, 9 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <string>
+
+// FUNCTION: STARFLEETOP 0x005ecb47
+std::string g_00c393b0 = "Briefing_Timer_A";
+
+// FUNCTION: STARFLEETOP 0x005ecbad
+std::string g_00c39398 = "Briefing_Timer_B";

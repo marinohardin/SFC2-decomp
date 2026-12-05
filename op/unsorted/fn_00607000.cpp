@@ -1,6 +1,19 @@
 class fn_0060a54d_class;
 fn_0060a54d_class* fn_00607d61();
 
+// HYPOTHESIS: a flag and a dword that its inline constructor clears; its class is unnamed
+class fn_00c3a440_Object
+{
+public:
+	fn_00c3a440_Object() : field_0(false), field_4(0) {}
+
+	bool field_0;
+	long field_4;
+};
+
+// FUNCTION: STARFLEETOP 0x0060711a
+fn_00c3a440_Object g_00c3a440;
+
 // HYPOTHESIS: a small object that keeps the pointer 0x00607d61 returns; its class is unnamed
 class fn_006071ba_Object
 {
