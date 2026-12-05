@@ -4299,8 +4299,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048b2ee	function	fn_0048b2ee	tEnergyPanel				vtable
 0x0048b317	function	fn_0048b317	tEnergyPanel				vtable
 0x0048b638	function	tEngineeringPanel::tEngineeringPanel	tEngineeringPanel				rtti
-0x0048b714	function	tEngineeringPanel::scalar_deleting_destructor	tEngineeringPanel				rtti
-0x0048b730	function	tEngineeringPanel::~tEngineeringPanel	tEngineeringPanel				rtti
+0x0048b714	function	tEngineeringPanel::scalar_deleting_destructor	tEngineeringPanel	??_GtEngineeringPanel@@UAEPAXI@Z	claim		rtti
+0x0048b730	function	tEngineeringPanel::~tEngineeringPanel	tEngineeringPanel	??1tEngineeringPanel@@UAE@XZ	claim		rtti
 0x0048b790	function	fn_0048b790	tEngineeringPanel				vtable
 0x0048b7c5	function	fn_0048b7c5	tEngineeringPanel				vtable
 0x0048b84e	function	fn_0048b84e	tEngineeringPanel				vtable
