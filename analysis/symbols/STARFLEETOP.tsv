@@ -7830,12 +7830,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050de56	function	fn_0050de56					none
 0x0050de91	function	fn_0050de91					none
 0x0050deb5	function	fn_0050deb5					none
-0x0050df10	function	ParseTabData::ParseTabData	ParseTabData				rtti
+0x0050df10	function	ParseTabData::ParseTabData	ParseTabData	??0ParseTabData@@QAE@XZ	add		rtti
 0x0050df5c	function	fn_0050df5c	ParseTabData				vtable
 0x0050df66	function	fn_0050df66	ParseTabData				vtable
 0x0050df70	function	fn_0050df70	ParseTabData				vtable
 0x0050df7a	function	fn_0050df7a	tEntity				vtable
-0x0050df7e	function	ParseTabData::~ParseTabData	ParseTabData				rtti
+0x0050df7e	function	ParseTabData::~ParseTabData	ParseTabData	??1ParseTabData@@QAE@XZ	add		rtti
 0x0050dfa3	function	fn_0050dfa3	ParseTabData				vtable
 0x0050e02d	function	fn_0050e02d	ParseTabData				vtable
 0x0050e166	function	ParseTabData::StringNode::StringNode	ParseTabData::StringNode				rtti
@@ -7853,24 +7853,24 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050e4e5	function	ParseTabData::OutlineNode::scalar_deleting_destructor	ParseTabData::OutlineNode				rtti
 0x0050e501	function	fn_0050e501					none
 0x0050e524	function	fn_0050e524					none
-0x0050e577	function	ParseSFCSoundTable::ParseSFCSoundTable	ParseSFCSoundTable				rtti
-0x0050e670	function	ParseSFCSoundTable::~ParseSFCSoundTable	ParseSFCSoundTable	??1ParseSFCSoundTable@@QAE@XZ	callers		rtti
-0x0050e6a6	function	fn_0050e6a6	ParseSFCSoundTable				vtable
-0x0050e6b2	function	fn_0050e6b2					none
-0x0050e7f1	function	fn_0050e7f1	ParseSFCSoundTable				vtable
-0x0050e84e	function	fn_0050e84e					none
-0x0050e874	function	fn_0050e874	ParseSFCSoundTable				vtable
-0x0050e88d	function	fn_0050e88d	ParseSFCSoundTable				vtable
-0x0050e8a6	function	fn_0050e8a6	ParseSFCSoundTable				vtable
-0x0050e8d4	function	fn_0050e8d4	ParseSFCSoundTable				vtable
-0x0050e8ee	function	fn_0050e8ee	ParseSFCSoundTable				vtable
-0x0050e908	function	fn_0050e908	ParseSFCSoundTable				vtable
-0x0050e94b	function	fn_0050e94b	ParseSFCSoundTable				vtable
-0x0050e98e	function	fn_0050e98e	ParseSFCSoundTable				vtable
-0x0050e9dc	function	fn_0050e9dc	ParseSFCSoundTable				vtable
-0x0050ea3b	function	fn_0050ea3b	ParseSFCSoundTable				vtable
-0x0050ea68	function	fn_0050ea68	ParseSFCSoundTable				vtable
-0x0050eafb	function	fn_0050eafb	ParseSFCSoundTable				vtable
+0x0050e577	function	ParseSFCSoundTable::ParseSFCSoundTable	ParseSFCSoundTable	??0ParseSFCSoundTable@@QAE@XZ	claim		rtti
+0x0050e670	function	ParseSFCSoundTable::~ParseSFCSoundTable	ParseSFCSoundTable	??1ParseSFCSoundTable@@QAE@XZ	claim		rtti
+0x0050e6a6	function	fn_0050e6a6	ParseSFCSoundTable	?vfunction1@ParseSFCSoundTable@@UAEXPBD@Z	claim		vtable
+0x0050e6b2	function	fn_0050e6b2		?fn_0050e6b2@ParseSFCSoundTable@@QAEXJPAD@Z	add		none
+0x0050e7f1	function	fn_0050e7f1	ParseSFCSoundTable	?vfunction2@ParseSFCSoundTable@@UAEDPBD@Z	claim		vtable
+0x0050e84e	function	fn_0050e84e		?fn_0050e84e@ParseSFCSoundTable@@QAEPADKJ@Z	claim		none
+0x0050e874	function	fn_0050e874	ParseSFCSoundTable	?vfunction11@ParseSFCSoundTable@@UAEPBDJ@Z	claim		vtable
+0x0050e88d	function	fn_0050e88d	ParseSFCSoundTable	?vfunction12@ParseSFCSoundTable@@UAEJJ@Z	claim		vtable
+0x0050e8a6	function	fn_0050e8a6	ParseSFCSoundTable	?vfunction13@ParseSFCSoundTable@@UAEDJ@Z	claim		vtable
+0x0050e8d4	function	fn_0050e8d4	ParseSFCSoundTable	?vfunction14@ParseSFCSoundTable@@UAEJJ@Z	claim		vtable
+0x0050e8ee	function	fn_0050e8ee	ParseSFCSoundTable	?vfunction15@ParseSFCSoundTable@@UAEJJ@Z	claim		vtable
+0x0050e908	function	fn_0050e908	ParseSFCSoundTable	?vfunction16@ParseSFCSoundTable@@UAEDJPAK0@Z	claim		vtable
+0x0050e94b	function	fn_0050e94b	ParseSFCSoundTable	?vfunction17@ParseSFCSoundTable@@UAEDJPAK0@Z	claim		vtable
+0x0050e98e	function	fn_0050e98e	ParseSFCSoundTable	?vfunction18@ParseSFCSoundTable@@UAEJJ@Z	claim		vtable
+0x0050e9dc	function	fn_0050e9dc	ParseSFCSoundTable	?vfunction19@ParseSFCSoundTable@@UAEKJPAD@Z	claim		vtable
+0x0050ea3b	function	fn_0050ea3b	ParseSFCSoundTable	?vfunction20@ParseSFCSoundTable@@UAEJK@Z	claim		vtable
+0x0050ea68	function	fn_0050ea68	ParseSFCSoundTable	?vfunction10@ParseSFCSoundTable@@UAEPADPBDPADJJJ@Z	claim		vtable
+0x0050eafb	function	fn_0050eafb	ParseSFCSoundTable	?vfunction21@ParseSFCSoundTable@@UAEXPAX0@Z	claim		vtable
 0x0050eb44	function	fn_0050eb44	tMilesCallBack				vtable
 0x0050eb4f	function	fn_0050eb4f	tAILServeCallBack				vtable
 0x0050eba4	function	fn_0050eba4					none
@@ -7927,16 +7927,16 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051039b	function	fn_0051039b	tSndMgr_Miles	?vfunction36@tSndMgr_Miles@@UAEDXZ	claim		none
 0x00510470	function	fn_00510470					none
 0x005105f4	function	fn_005105f4	tApp3dBase				vtable
-0x005105f9	function	fn_005105f9	tBasicFileMirror				vtable
-0x0051061d	function	fn_0051061d	tBasicFileMirror				vtable
-0x00510641	function	fn_00510641	tBasicFileMirror				vtable
-0x00510665	function	fn_00510665	tBasicFileMirror				vtable
-0x0051068f	function	fn_0051068f	tBasicFileMirror				vtable
-0x005106a7	function	fn_005106a7	tBasicFileMirror				vtable
-0x005106af	function	fn_005106af	tBasicFileMirror				vtable
-0x005106b7	function	fn_005106b7	tBasicFileMirror				vtable
-0x005106c6	function	fn_005106c6	tBasicFileMirror				vtable
-0x005106d5	function	fn_005106d5	tBasicFileMirror				vtable
+0x005105f9	function	fn_005105f9	tBasicFileMirror	?mIsOpen@tBasicFileMirror@@UAEEXZ	claim		vtable
+0x0051061d	function	fn_0051061d	tBasicFileMirror	?mClose@tBasicFileMirror@@UAEEXZ	claim		vtable
+0x00510641	function	fn_00510641	tBasicFileMirror	?mEOF@tBasicFileMirror@@UAEEXZ	claim		vtable
+0x00510665	function	fn_00510665	tBasicFileMirror	?mRead@tBasicFileMirror@@UAEKPAXK@Z	claim		vtable
+0x0051068f	function	fn_0051068f	tBasicFileMirror	?mWrite@tBasicFileMirror@@UAEKPBXK@Z	claim		vtable
+0x005106a7	function	fn_005106a7	tBasicFileMirror	?mFilePos@tBasicFileMirror@@UAEKXZ	claim		vtable
+0x005106af	function	fn_005106af	tBasicFileMirror	?mFileSize@tBasicFileMirror@@UAEKXZ	claim		vtable
+0x005106b7	function	fn_005106b7	tBasicFileMirror	?mSeekSet@tBasicFileMirror@@UAEEJ@Z	claim		vtable
+0x005106c6	function	fn_005106c6	tBasicFileMirror	?mSeekCur@tBasicFileMirror@@UAEEJ@Z	claim		vtable
+0x005106d5	function	fn_005106d5	tBasicFileMirror	?mSeekEnd@tBasicFileMirror@@UAEEJ@Z	claim		vtable
 0x005106e4	function	tBasicFileMirror::scalar_deleting_destructor	tBasicFileMirror				rtti
 0x00510700	function	tBasicFile::~tBasicFile	tBasicFile				rtti
 0x0051070f	function	fn_0051070f	tSndMgr_Miles				vtable
@@ -8923,11 +8923,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00535fa5	function	fn_00535fa5					none
 0x00535fb9	function	fn_00535fb9					none
 0x00536419	function	tETrait_DoomsdayMouth::tETrait_DoomsdayMouth	tETrait_DoomsdayMouth				rtti
-0x00536469	function	fn_00536469	tETrait_DoomsdayMouth				vtable
+0x00536469	function	fn_00536469	tETrait_DoomsdayMouth	?vfunction6@tETrait_DoomsdayMouth@@UAEPBDXZ	claim		vtable
 0x0053646f	function	tETrait_DoomsdayMouth::scalar_deleting_destructor	tETrait_DoomsdayMouth				rtti
 0x0053648b	function	tETrait_DoomsdayMouth::~tETrait_DoomsdayMouth	tETrait_DoomsdayMouth				rtti
-0x005364c5	function	fn_005364c5	tETrait_DoomsdayMouth				vtable
-0x005364e7	function	fn_005364e7					none
+0x005364c5	function	fn_005364c5	tETrait_DoomsdayMouth	?vfunction5@tETrait_DoomsdayMouth@@UAEHHPAHH@Z	claim		vtable
+0x005364e7	function	fn_005364e7		?fn_005364e7@@YAXXZ	claim		none
 0x00536512	function	fn_00536512	tETrait_DoomsdayMouth				vtable
 0x005368fb	function	fn_005368fb					none
 0x00536905	function	fn_00536905					none
@@ -9194,7 +9194,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053d662	function	fn_0053d662	tMissionProfile::tMissionInfo				vtable
 0x0053d691	function	fn_0053d691		??1?$vector@VtID@nDatabase@@V?$allocator@VtID@nDatabase@@@std@@@std@@QAE@XZ	callers		none
 0x0053d6c6	function	fn_0053d6c6					none
-0x0053d6fe	function	fn_0053d6fe					none
+0x0053d6fe	function	fn_0053d6fe		?fn_0053d6fe@@YAAAVtOutput@nDataStore@@AAV12@ABVfn_0042b0fd_owner@@@Z	add		none
 0x0053d754	function	fn_0053d754		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtMissionInfo@tMissionProfile@@V?$allocator@VtMissionInfo@tMissionProfile@@@std@@@std@@@Z	callers		none
 0x0053d7e8	function	fn_0053d7e8					none
 0x0053d847	function	fn_0053d847					none
@@ -9235,15 +9235,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053eb2a	function	tPreparedMissions::tPreparedMissions	tPreparedMissions	??0tPreparedMissions@@QAE@XZ	callers		rtti
 0x0053ebb5	function	tPreparedMissions::scalar_deleting_destructor	tPreparedMissions				rtti
 0x0053ebd1	function	tPreparedMissions::~tPreparedMissions	tPreparedMissions				rtti
-0x0053ec2d	function	fn_0053ec2d					none
-0x0053ec3f	function	fn_0053ec3f	tPreparedMissions				vtable
+0x0053ec2d	function	fn_0053ec2d		??0fn_0053ec2d_Object@@QAE@K_N@Z	claim		none
+0x0053ec3f	function	fn_0053ec3f	tPreparedMissions	?StreamOut@tPreparedMissions@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0053ecc1	function	fn_0053ecc1	tPreparedMissions				vtable
 0x0053edc7	function	fn_0053edc7					none
 0x0053ee4c	function	fn_0053ee4c	tPreparedMissions				vtable
 0x0053efc7	function	fn_0053efc7					none
 0x0053efd6	function	fn_0053efd6	tPreparedMissions				vtable
-0x0053f223	function	fn_0053f223	tPreparedMissions				vtable
-0x0053f229	function	fn_0053f229	tPreparedMissions				vtable
+0x0053f223	function	fn_0053f223	tPreparedMissions	?SQLTableName@tPreparedMissions@@UBEPBDXZ	claim		vtable
+0x0053f229	function	fn_0053f229	tPreparedMissions	?SQLFieldNames@tPreparedMissions@@UBEPBDXZ	claim		vtable
 0x0053f22f	function	tPreparedMissions::GetCharacterID	tPreparedMissions	?GetCharacterID@tPreparedMissions@@QBE?AVtID@nDatabase@@XZ	claim		claim
 0x0053f25c	function	fn_0053f25c		?fn_0053f25c@fn_0053f25c_owner@@QAEPAV?$vector@Vfn_0053f491_elem@@V?$allocator@Vfn_0053f491_elem@@@std@@@std@@XZ	claim		none
 0x0053f260	function	fn_0053f260		?fn_0053f260@fn_0053f25c_owner@@QAEDXZ	claim		none

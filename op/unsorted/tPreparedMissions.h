@@ -6,10 +6,26 @@
 #pragma once
 
 #include "Common/Database/DatabaseObject.h"
+#include "unsorted/fn_0042b0fd_owner.h"
+
+#include <vector>
+
+// The element classes are declared in unsorted/fn_0053F000.cpp.
+class fn_0053f491_elem;
+class fn_0054340c_owner;
+
+namespace nDataStore
+{
+tOutput& operator<<( tOutput& output, const std::vector< fn_0053f491_elem >& value );
+tOutput& operator<<( tOutput& output, const std::vector< fn_0054340c_owner >& value );
+}
+
+// 0x0053d6fe, unclaimed; declared as unsorted/fn_00543000.cpp calls it.
+nDataStore::tOutput &fn_0053d6fe( nDataStore::tOutput &output, const fn_0042b0fd_owner &value );
 
 // The class and its base are the exe's RTTI (tPreparedMissions, nDatabase::tQuery<tPreparedMissions>,
 // nDatabase::tMemberEval<tPreparedMissions,nDatabase::tID,...>). 0x0056d9d3 steps a vector of them
-// by 0x98 bytes. Its own members are not known yet.
+// by 0x98 bytes.
 class tPreparedMissions : public nDatabase::tDatabaseObject
 {
 public:
@@ -17,13 +33,25 @@ public:
 	tPreparedMissions();
 	// 0x00567270 calls the destructor out of line (0x0053ebd1).
 	virtual ~tPreparedMissions();
+	virtual void StreamOut( nDataStore::tOutput& output ) const;
+	virtual const char* SQLTableName() const;
+	virtual const char* SQLFieldNames() const;
 	// The name is 0x00567270's assertion text; 0x0056d9d3 queries on it.
 	nDatabase::tID GetCharacterID() const;
 	// HYPOTHESIS: a non-virtual accessor that returns a tID; 0x0056d9d3 queries on it. The exe
 	// shares its 5-byte body with tNewsStory's accessor at the same address.
 	const nDatabase::tID& fn_00572b2b() const;
 
-	char fPad48[0x98 - 0x48];
+	// HYPOTHESIS: the member names follow SQLFieldNames' column names, in the order StreamOut
+	// writes them.
+	nDatabase::tID fCharacterID;
+	std::vector< fn_0053f491_elem > fMissionProfiles;
+	bool fHaveTriggeredMission;
+	std::vector< fn_0054340c_owner > fNearbyCharacters;
+	fn_0042b0fd_owner fNearbyHumanIDs;
+	int32u fNumHumanPlayers;
+	int32u fX;
+	int32u fY;
 };
 
 #endif
