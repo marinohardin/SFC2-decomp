@@ -1116,7 +1116,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042258d	function	fn_0042258d	tEntityControlShip	?fn_0042258d@tEntityControlShip@@UAEXXZ	claim		none
 0x00422711	function	fn_00422711	tEntityControlShip	?fn_00422711@tEntityControlShip@@UAEXXZ	claim		none
 0x00422737	function	fn_00422737		?fn_00422737@tEntityControlShip@@QAEXXZ	callers		none
-0x00422914	function	fn_00422914	tTestEntity				vtable
+0x00422914	function	fn_00422914	tTestEntity	?vfunction18@tTestEntity@@UAEHXZ	claim		vtable
 0x00422918	thunk	fn_00422918					none
 0x0042291d	function	tTestEntity::scalar_deleting_destructor	tTestEntity				rtti
 0x00422939	function	fn_00422939					none
