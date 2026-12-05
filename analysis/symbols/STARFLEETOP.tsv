@@ -15513,7 +15513,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060733d	function	tClientSettings::scalar_deleting_destructor	tClientSettings				rtti
 0x00607359	function	tClientSettings::~tClientSettings	tClientSettings				rtti
 0x00607364	function	fn_00607364					none
-0x006073af	function	tMetaClientCreator::tMetaClientCreator	tMetaClientCreator	??0tMetaClientCreator@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	add		rtti
+0x006073af	function	tMetaClientCreator::tMetaClientCreator	tMetaClientCreator	??0tMetaClientCreator@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		rtti
 0x00607407	function	tMetaClientCreator::scalar_deleting_destructor	tMetaClientCreator	??_GtMetaClientCreator@@UAEPAXI@Z	claim		rtti
 0x00607423	function	tMetaClientCreator::~tMetaClientCreator	tMetaClientCreator	??1tMetaClientCreator@@UAE@XZ	claim		rtti
 0x00607460	function	fn_00607460	tMetaClientCreator				vtable
@@ -21046,7 +21046,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0071d3c0	function	fn_0071d3c0					none
 0x0071d3d0	function	fn_0071d3d0					none
 0x0071d3e0	function	fn_0071d3e0					none
-0x0071d3f0	function	nSwitch::tCreateHandler::tCreateHandler	nSwitch::tCreateHandler				rtti
+0x0071d3f0	function	nSwitch::tCreateHandler::tCreateHandler	nSwitch::tCreateHandler	??0tCreateHandler@nSwitch@@QAE@XZ	add		rtti
 0x0071d410	function	nSwitch::tCreateHandler::scalar_deleting_destructor	nSwitch::tCreateHandler				rtti
 0x0071d430	function	nSwitch::tCreateHandler::tCreateHandler	nSwitch::tCreateHandler				rtti
 0x0071d450	function	nSwitch::tCreateHandler::~tCreateHandler	nSwitch::tCreateHandler				rtti

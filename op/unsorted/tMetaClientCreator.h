@@ -5,10 +5,12 @@
 
 namespace nSwitch {
 
-// HYPOTHESIS: only the virtual destructor (0x0071d450) and the size (0x34 bytes, from the offset of
-// the string member that tMetaClientCreator's destructor destroys) are known.
+// HYPOTHESIS: only the constructor (0x0071d3f0), the virtual destructor (0x0071d450) and the size
+// (0x34 bytes, from the offset of the string member that tMetaClientCreator's destructor destroys)
+// are known.
 class tCreateHandler {
 public:
+    tCreateHandler();
     virtual ~tCreateHandler();
 
     char m_0x04[0x30];
