@@ -1070,7 +1070,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042114e	function	tEntity_MineBlast::tEntity_MineBlast	tEntity_MineBlast	??0tEntity_MineBlast@@QAE@XZ	claim		rtti
 0x004211bf	function	tEntity_MineBlast::scalar_deleting_destructor	tEntity_MineBlast	??_GtEntity_MineBlast@@UAEPAXI@Z	claim		rtti
 0x004211db	function	tEntity_MineBlast::~tEntity_MineBlast	tEntity_MineBlast	??1tEntity_MineBlast@@UAE@XZ	claim		rtti
-0x00421228	function	fn_00421228	tEntity_MineBlast				vtable
+0x00421228	function	fn_00421228	tEntity_MineBlast	?vfunction11@tEntity_MineBlast@@UAEXAAVtSFCStream@@K@Z	claim		vtable
 0x0042128c	function	fn_0042128c	tEntity_MineBlast				vtable
 0x004212d7	function	fn_004212d7	tEntity_MineBlast				vtable
 0x0042135f	function	tEntity_HellboreBlast::tEntity_HellboreBlast	tEntity_HellboreBlast	??0tEntity_HellboreBlast@@QAE@JH@Z	add		rtti

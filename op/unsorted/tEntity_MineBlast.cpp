@@ -33,13 +33,21 @@ extern double g_00797408;
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
 
-// HYPOTHESIS: only the members the constructor and destructor use are declared. The destructor
+void fn_0040ed22(tSFCStream &s, unsigned char mode);
+void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
+void fn_0040e689(tSFCStream &s);
+void fn_0040ec85(int aSize, void *aValue, tSFCStream &s, unsigned char mode, char *aText);
+void fn_0040eb35(float *aValue, tSFCStream &s, unsigned char mode, char *aText);
+void fn_0040e691(tSFCStream &s);
+
+// HYPOTHESIS: only the members the constructor, destructor and slot 11 use are declared. The destructor
 // calls ~tEntity (0x0040ffc9), so the base is tEntity.
 class tEntity_MineBlast : public tEntity
 {
 public:
 	tEntity_MineBlast();
 	virtual ~tEntity_MineBlast();
+	virtual void vfunction11(tSFCStream &s, int32u mode);
 
 	double field_0x88;	// HYPOTHESIS: the time of construction
 	tFx_MineBlast *field_0x90;
@@ -66,4 +74,16 @@ tEntity_MineBlast::~tEntity_MineBlast()
 		field_0x90->vfunction10();
 		field_0x90 = 0;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00421228
+void tEntity_MineBlast::vfunction11(tSFCStream &s, int32u mode)
+{
+	tEntity::vfunction11(s, mode);
+	fn_0040ed22(s, mode);
+	fn_0040ecfd("Entity MineBlast:", s, mode);
+	fn_0040e689(s);
+	fn_0040ec85(8, &field_0x88, s, mode, "fBirthTime");
+	fn_0040eb35(&field_0x94, s, mode, "fScale");
+	fn_0040e691(s);
 }
