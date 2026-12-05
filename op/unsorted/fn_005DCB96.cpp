@@ -19,6 +19,7 @@ std::string g_00c38a78 = "Sorted By Time";
 std::string g_00c38a68 = "Sorted By Category";
 
 // HYPOTHESIS: a global std::string at 0x00c38a58; its name is not known.
+// FUNCTION: STARFLEETOP 0x005dccfb
 // FUNCTION: STARFLEETOP 0x005dccc8
 std::string g_00c38a58 = "Sorted By Urgency";
 
