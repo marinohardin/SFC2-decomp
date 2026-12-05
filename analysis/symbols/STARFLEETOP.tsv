@@ -4470,7 +4470,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00493891	function	fn_00493891	tMultiplePanel				vtable
 0x00493a24	function	fn_00493a24	tMultiDisruptorPanel				vtable
 0x00493abe	function	fn_00493abe	tMultiDisruptorPanel	?fn_00493abe@tMultiDisruptorPanel@@UAEPAVtBaseWeapon@@H@Z	claim		vtable
-0x00493af5	function	fn_00493af5	tMultiDisruptorPanel				vtable
+0x00493af5	function	fn_00493af5	tMultiDisruptorPanel	?fn_00493af5@tMultiDisruptorPanel@@UAEXXZ	claim		vtable
 0x00493b19	function	fn_00493b19	tMultiDisruptorPanel				vtable
 0x00493c58	function	fn_00493c58	tMultiESGPanel				vtable
 0x00493ccf	function	fn_00493ccf	tMultiESGPanel				vtable

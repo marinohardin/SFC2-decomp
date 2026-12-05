@@ -1,6 +1,7 @@
 //	tMultiDisruptorPanel.cpp: tMultiDisruptorPanel.
 // Evidence:  the exe's RTTI name for the class (original file unknown)
 
+#include "unsorted/fn_004D3143.h"
 #include "unsorted/tBaseWeapon.h"
 
 // HYPOTHESIS: only the slot called directly here is declared; the class's bases and members
@@ -17,6 +18,7 @@ class tMultiDisruptorPanel : public tMultiplePanel
 public:
 	// HYPOTHESIS: overrides the slot of tMultiplePanel::fn_00493855.
 	virtual tBaseWeapon* fn_00493abe( int param_1 );
+	virtual void fn_00493af5();
 };
 
 // FUNCTION: STARFLEETOP 0x00493abe
@@ -43,4 +45,12 @@ tBaseWeapon* tMultiDisruptorPanel::fn_00493abe( int param_1 )
 	}
 
 	return weapon;
+}
+
+// FUNCTION: STARFLEETOP 0x00493af5
+void tMultiDisruptorPanel::fn_00493af5()
+{
+	fn_004d3340( "A6_Disruptor_Gauge_2" );
+	fn_004d3340( "A6_Disruptor_Gauge_3" );
+	fn_004d3340( "A6_Disruptor_Gauge_4" );
 }
