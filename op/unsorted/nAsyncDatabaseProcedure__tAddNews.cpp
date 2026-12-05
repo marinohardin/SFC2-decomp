@@ -1,6 +1,19 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncDatabaseProcedure__tAddNews.cpp
-// Functions: 0x00572fe4 to 0x00573000, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+
+namespace nAsyncDatabaseProcedure
+{
+
+// HYPOTHESIS: the class is named by RTTI; its members are unknown.
+class tAddNews : public tAsyncDatabaseProcedure
+{
+public:
+	virtual ~tAddNews();
+};
+
+// FUNCTION: STARFLEETOP 0x00572fe4
+// FUNCTION: STARFLEETOP 0x00573000
+tAddNews::~tAddNews()
+{
+}
+
+}

@@ -11243,8 +11243,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00572e4b	function	nAsyncDatabaseProcedure::tGetAllNotifies::~tGetAllNotifies	nAsyncDatabaseProcedure::tGetAllNotifies	??1tGetAllNotifies@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00572e56	function	fn_00572e56					none
 0x00572f7f	function	fn_00572f7f					none
-0x00572fe4	function	nAsyncDatabaseProcedure::tAddNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAddNews				rtti
-0x00573000	function	nAsyncDatabaseProcedure::tAddNews::~tAddNews	nAsyncDatabaseProcedure::tAddNews				rtti
+0x00572fe4	function	nAsyncDatabaseProcedure::tAddNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAddNews	??_GtAddNews@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00573000	function	nAsyncDatabaseProcedure::tAddNews::~tAddNews	nAsyncDatabaseProcedure::tAddNews	??1tAddNews@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x0057300b	function	fn_0057300b					none
 0x00573194	function	fn_00573194					none
 0x005731f9	function	nAsyncDatabaseProcedure::tGetNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetNews				rtti
