@@ -15133,7 +15133,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fc79c	function	fn_005fc79c		?fn_005fc79c@@YAHXZ	callers		none
 0x005fc7bc	function	fn_005fc7bc					none
 0x005fc7c3	function	fn_005fc7c3					none
-0x005fc84e	function	tMetaClientChatPanelCreator::tMetaClientChatPanelCreator	tMetaClientChatPanelCreator	??0tMetaClientChatPanelCreator@@QAE@XZ	callers		rtti
+0x005fc84e	function	tMetaClientChatPanelCreator::tMetaClientChatPanelCreator	tMetaClientChatPanelCreator	??0tMetaClientChatPanelCreator@@QAE@XZ	claim		rtti
 0x005fc8bb	function	tMetaClientChatPanelCreator::scalar_deleting_destructor	tMetaClientChatPanelCreator	??_GtMetaClientChatPanelCreator@@UAEPAXI@Z	claim		rtti
 0x005fc8d7	function	tMetaClientChatPanelCreator::~tMetaClientChatPanelCreator	tMetaClientChatPanelCreator	??1tMetaClientChatPanelCreator@@UAE@XZ	claim		rtti
 0x005fc8e2	function	fn_005fc8e2	tMetaClientChatPanelCreator	?vfunction3@tMetaClientChatPanelCreator@@UAEXXZ	claim		vtable
