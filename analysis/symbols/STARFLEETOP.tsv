@@ -14660,7 +14660,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ed7da	function	tMetaClientMissionPanelCreator::tMetaClientMissionPanelCreator	tMetaClientMissionPanelCreator	??0tMetaClientMissionPanelCreator@@QAE@XZ	callers		rtti
 0x005ed847	function	tMetaClientMissionPanelCreator::scalar_deleting_destructor	tMetaClientMissionPanelCreator	??_GtMetaClientMissionPanelCreator@@UAEPAXI@Z	claim		rtti
 0x005ed863	function	tMetaClientMissionPanelCreator::~tMetaClientMissionPanelCreator	tMetaClientMissionPanelCreator	??1tMetaClientMissionPanelCreator@@UAE@XZ	claim		rtti
-0x005ed86e	function	fn_005ed86e	tMetaClientMissionPanelCreator				vtable
+0x005ed86e	function	fn_005ed86e	tMetaClientMissionPanelCreator	?vfunction3@tMetaClientMissionPanelCreator@@UAEXXZ	claim		vtable
 0x005ed8e5	function	fn_005ed8e5					none
 0x005ed918	function	fn_005ed918					none
 0x005ed93b	function	fn_005ed93b					none
