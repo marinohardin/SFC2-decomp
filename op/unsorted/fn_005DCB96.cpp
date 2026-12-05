@@ -44,6 +44,7 @@ std::string g_00c38a28 = "Universal";
 std::string g_00c38a18 = "Personal";
 
 // HYPOTHESIS: a global std::string at 0x00c38a08; its name is not known.
+// FUNCTION: STARFLEETOP 0x005dcef9
 // FUNCTION: STARFLEETOP 0x005dcec6
 std::string g_00c38a08 = "Empire";
 
