@@ -1,6 +1,51 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_005ED8E5.cpp
 // Functions: 0x005ed8e5 to 0x005edfc5, 25 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <string>
+
+// HYPOTHESIS: a global std::string at 0x00c394f8; its name is not known.
+// FUNCTION: STARFLEETOP 0x005ed8e5
+std::string g_00c394f8 = "MissionRelayNameC";
+
+// HYPOTHESIS: a global std::string at 0x00c394e8; its name is not known.
+// FUNCTION: STARFLEETOP 0x005ed93b
+std::string g_00c394e8 = "MetaGameSession";
+
+// HYPOTHESIS: a global std::string at 0x00c394d0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005ed9a1
+std::string g_00c394d0 = "PreBriefingText";
+
+// HYPOTHESIS: a global std::string at 0x00c394c0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005eda07
+std::string g_00c394c0 = "PreBriefingTextBox";
+
+// HYPOTHESIS: a global std::string at 0x00c394b0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005eda6d
+std::string g_00c394b0 = "Briefing_Timer_A";
+
+// HYPOTHESIS: a global std::string at 0x00c394a0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005edad3
+std::string g_00c394a0 = "Briefing_Timer_B";
+
+// HYPOTHESIS: a global std::string at 0x00c39490; its name is not known.
+// FUNCTION: STARFLEETOP 0x005edb39
+std::string g_00c39490 = "CountdownTimerA";
+
+// HYPOTHESIS: a global std::string at 0x00c39480; its name is not known.
+// FUNCTION: STARFLEETOP 0x005edb9f
+std::string g_00c39480 = "CountdownTimerB";
+
+// HYPOTHESIS: a global at 0x00c39478 whose constructor clears a byte at +0
+// and a word at +4; its class, member types and name are not known.
+class fn_005edc05_Object {
+public:
+    fn_005edc05_Object() : field_0(false), field_4(0) {}
+
+    bool field_0;
+    long field_4;
+};
+
+// FUNCTION: STARFLEETOP 0x005edc05
+fn_005edc05_Object g_00c39478;
