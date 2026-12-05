@@ -14609,8 +14609,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ec35a	function	fn_005ec35a					none
 0x005ec38d	function	fn_005ec38d					none
 0x005ec3a6	function	tMemberCallback<nAsyncClientMissionProcedures::tReadyToPlayResponseMsg,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMissionProcedures::tReadyToPlayResponseMsg,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientMissionProcedures::tReadyToPlayResponseMsg,nDataStore::tBuffer_const*>				rtti
-0x005ec46a	function	nAsyncClientMissionProcedures::tReadyToPlayResponseMsg::scalar_deleting_destructor	nAsyncClientMissionProcedures::tReadyToPlayResponseMsg				rtti
-0x005ec486	function	nAsyncClientMissionProcedures::tReadyToPlayResponseMsg::~tReadyToPlayResponseMsg	nAsyncClientMissionProcedures::tReadyToPlayResponseMsg				rtti
+0x005ec46a	function	nAsyncClientMissionProcedures::tReadyToPlayResponseMsg::scalar_deleting_destructor	nAsyncClientMissionProcedures::tReadyToPlayResponseMsg	??_GtReadyToPlayResponseMsg@nAsyncClientMissionProcedures@@UAEPAXI@Z	claim		rtti
+0x005ec486	function	nAsyncClientMissionProcedures::tReadyToPlayResponseMsg::~tReadyToPlayResponseMsg	nAsyncClientMissionProcedures::tReadyToPlayResponseMsg	??1tReadyToPlayResponseMsg@nAsyncClientMissionProcedures@@UAE@XZ	claim		rtti
 0x005ec491	function	fn_005ec491					none
 0x005ec5ab	function	fn_005ec5ab					none
 0x005ec5de	function	fn_005ec5de					none
