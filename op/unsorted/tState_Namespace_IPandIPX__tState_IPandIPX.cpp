@@ -16,6 +16,8 @@ namespace tState_Namespace_IPandIPX
 class tState_IPandIPX : public tGameState
 {
 public:
+	tState_IPandIPX();
+	virtual ~tState_IPandIPX();
 	virtual void vfunction6( int param_1 );	// slot 5
 	virtual char *vfunction13();	// slot 12
 	virtual void vfunction15( c_0046aa10_message *param_1 );	// slot 14
@@ -54,3 +56,6 @@ void tState_IPandIPX::vfunction15( c_0046aa10_message *param_1 )
 }
 
 }
+
+// FUNCTION: STARFLEETOP 0x00474e59
+tState_Namespace_IPandIPX::tState_IPandIPX g_009106a8;

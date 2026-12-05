@@ -3719,7 +3719,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00474e59	function	fn_00474e59					none
 0x00474e63	function	fn_00474e63					none
 0x00474e79	function	tState_Namespace_IPandIPX::tState_IPandIPX::~tState_IPandIPX	tState_Namespace_IPandIPX::tState_IPandIPX				rtti
-0x00474f0b	function	tState_Namespace_IPandIPX::tState_IPandIPX::tState_IPandIPX	tState_Namespace_IPandIPX::tState_IPandIPX				rtti
+0x00474f0b	function	tState_Namespace_IPandIPX::tState_IPandIPX::tState_IPandIPX	tState_Namespace_IPandIPX::tState_IPandIPX	??0tState_IPandIPX@tState_Namespace_IPandIPX@@QAE@XZ	add		rtti
 0x00474fab	function	tState_Namespace_IPandIPX::tState_IPandIPX::scalar_deleting_destructor	tState_Namespace_IPandIPX::tState_IPandIPX				rtti
 0x00474fc7	function	fn_00474fc7					none
 0x0047500f	function	fn_0047500f					none
