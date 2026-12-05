@@ -8119,8 +8119,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00518c42	function	tAIOffensiveOfficer::~tAIOffensiveOfficer	tAIOffensiveOfficer	??1tAIOffensiveOfficer@@UAE@XZ	claim		rtti
 0x00518cbc	function	fn_00518cbc					none
 0x00518cf0	function	fn_00518cf0	tAIOffensiveOfficer				vtable
-0x00518f59	function	fn_00518f59	tAIOffensiveOfficer				vtable
-0x00518f89	function	fn_00518f89					none
+0x00518f59	function	fn_00518f59	tAIOffensiveOfficer	?fn_00518f59@tAIOffensiveOfficer@@QAEMPAHH@Z	claim		vtable
+0x00518f89	function	fn_00518f89		?fn_00518f89@tAIOffensiveOfficer@@QAEXXZ	add		none
 0x00519130	function	fn_00519130		?fn_00519130@tAIOffensiveOfficer@@QAEXH@Z	callers		none
 0x005191f9	function	fn_005191f9					none
 0x0051932c	function	fn_0051932c					none
