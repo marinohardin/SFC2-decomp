@@ -2218,7 +2218,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043ce16	function	tWeaponsOfficerSystem::~tWeaponsOfficerSystem	tWeaponsOfficerSystem				rtti
 0x0043ce89	function	fn_0043ce89					none
 0x0043d007	function	fn_0043d007	tWeaponsOfficerSystem				vtable
-0x0043d046	function	fn_0043d046					none
+0x0043d046	function	fn_0043d046		?fn_0043d046@tWeaponsOfficerSystem@@QAEXXZ	claim		none
 0x0043d064	function	fn_0043d064	tWeaponsOfficerSystem				vtable
 0x0043d192	function	fn_0043d192					none
 0x0043d1b6	function	fn_0043d1b6					none
