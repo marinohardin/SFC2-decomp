@@ -11896,7 +11896,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0058da7d	thunk	fn_0058da7d					none
 0x0058da82	function	tShipRelayS::~tShipRelayS	tShipRelayS				rtti
 0x0058db7d	function	fn_0058db7d	tShipRelayS				vtable
-0x0058dbc3	function	fn_0058dbc3					none
+0x0058dbc3	function	fn_0058dbc3		?fn_0058dbc3@tShipRelayS@@QAEAAHXZ	claim		none
 0x0058dbe6	function	fn_0058dbe6	tShipRelayS				vtable
 0x0058dda5	function	fn_0058dda5					none
 0x0058de0c	function	fn_0058de0c					none
