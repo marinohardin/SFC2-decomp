@@ -10461,7 +10461,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005596ed	function	tRepairRates::GetRepairRate	tRepairRates	?GetRepairRate@tRepairRates@@QAENUfRepairRateIter@@@Z	claim		claim
 0x0055973a	function	fn_0055973a					none
 0x0055977b	function	fn_0055977b		?fn_0055977b@@YAAAVtInput@nDataStore@@AAV12@PAX@Z	add		none
-0x005597df	function	fn_005597df					none
+0x005597df	function	fn_005597df		?fn_005597df@@YAAAVtInput@nDataStore@@AAV12@PAX@Z	add		none
 0x0055986f	function	fn_0055986f					none
 0x005598ce	function	fn_005598ce					none
 0x005598e2	function	fn_005598e2					none
@@ -10487,7 +10487,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055a18e	function	tShipRepairRates::fGetRate	tShipRepairRates	?fGetRate@tShipRepairRates@@QAENPAUfShipRepairRateNode@@@Z	claim		claim
 0x0055a1e2	function	tShipItemRates::fGetRateAddress	tShipItemRates	?fGetRateAddress@tShipItemRates@@QAEPANPAUfShipRepairRateNode@@@Z	claim		claim
 0x0055a236	function	fn_0055a236		?fn_0055a236@@YAAAVtInput@nDataStore@@AAV12@PAX@Z	add		none
-0x0055a297	function	fn_0055a297					none
+0x0055a297	function	fn_0055a297		?fn_0055a297@@YAAAVtInput@nDataStore@@AAV12@PAX@Z	add		none
 0x0055a352	function	fn_0055a352					none
 0x0055a39f	function	fn_0055a39f					none
 0x0055a54c	function	fn_0055a54c					none
@@ -11986,7 +11986,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0059165b	function	fn_0059165b					none
 0x00591667	function	tSupplyDockInfo::tSupplyDockInfo	tSupplyDockInfo	??0tSupplyDockInfo@@QAE@XZ	callers		rtti
 0x005916f8	function	fn_005916f8	tSupplyDockInfo	?fn_005916f8@tSupplyDockInfo@@QAEXAAVtInput@nDataStore@@@Z	claim		vtable
-0x0059172e	function	fn_0059172e	tSupplyDockInfo				vtable
+0x0059172e	function	fn_0059172e	tSupplyDockInfo	?fn_0059172e@tSupplyDockInfo@@QAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00591764	function	fn_00591764					none
 0x00591768	function	fn_00591768	tServerWatchdog				vtable
 0x0059178d	function	tMemberCallback<nAsyncCharacterProcedures::tAwardMedal,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tAwardMedal,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncCharacterProcedures::tAwardMedal,nDataStore::tBuffer_const*>				rtti
