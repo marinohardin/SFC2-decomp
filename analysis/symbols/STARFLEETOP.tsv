@@ -1731,7 +1731,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043386b	function	fn_0043386b					none
 0x004338d7	function	fn_004338d7					none
 0x004338f8	function	tNetMsg::~tNetMsg	tNetMsg				rtti
-0x00433b7d	function	fn_00433b7d	tNetMsg_kSessionChat				vtable
+0x00433b7d	function	fn_00433b7d	tNetMsg_kSessionChat	?mGetMap@tNetMsg_kSessionChat@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x00433b83	function	fn_00433b83					none
 0x00433b8b	function	fn_00433b8b					none
 0x00433c46	function	fn_00433c46		?fn_00433c46@tNetControl@@QAEXXZ	callers		none
