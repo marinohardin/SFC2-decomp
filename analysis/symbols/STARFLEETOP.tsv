@@ -4622,7 +4622,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049a2fa	function	fn_0049a2fa	tHydranOutlinedRedicle				vtable
 0x0049a866	thunk	fn_0049a866					none
 0x0049a86b	function	tISCRedicle::tISCRedicle_Constructor_or_Destructor	tISCRedicle				rtti
-0x0049a897	function	fn_0049a897					none
+0x0049a897	function	fn_0049a897		?fn_0049a897@@YAXXZ	claim		none
 0x0049a8c2	function	fn_0049a8c2	tISCRedicle				vtable
 0x0049ae5e	thunk	fn_0049ae5e					none
 0x0049ae63	function	tISCOutlinedRedicle::tISCOutlinedRedicle_Constructor_or_Destructor	tISCOutlinedRedicle				rtti
