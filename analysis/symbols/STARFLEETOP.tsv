@@ -10946,8 +10946,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005669dc	function	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes::~tStoreAllMetaMapHexes	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes	??1tStoreAllMetaMapHexes@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x005669e7	function	fn_005669e7					none
 0x00566b03	function	fn_00566b03					none
-0x00566b68	function	nAsyncDatabaseProcedure::tStoreMetaMapDesc::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreMetaMapDesc				rtti
-0x00566b84	function	nAsyncDatabaseProcedure::tStoreMetaMapDesc::~tStoreMetaMapDesc	nAsyncDatabaseProcedure::tStoreMetaMapDesc				rtti
+0x00566b68	function	nAsyncDatabaseProcedure::tStoreMetaMapDesc::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreMetaMapDesc	??_GtStoreMetaMapDesc@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00566b84	function	nAsyncDatabaseProcedure::tStoreMetaMapDesc::~tStoreMetaMapDesc	nAsyncDatabaseProcedure::tStoreMetaMapDesc	??1tStoreMetaMapDesc@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00566b8f	function	fn_00566b8f					none
 0x00566cfe	function	fn_00566cfe					none
 0x00566d63	function	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure_UpdateMetaMapHex::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure_UpdateMetaMapHex				rtti
