@@ -57,3 +57,12 @@ float tPhaserA::vfunction142(char param_1, unsigned char param_2)
         return g_007a82c0;
     return 0.0f;
 }
+
+// HYPOTHESIS: a per-row byte table; name not known.
+extern const unsigned char g_00856d98[];
+
+// FUNCTION: STARFLEETOP 0x004e48cc
+float tPhaserA::vfunction118(unsigned char param_1)
+{
+    return g_00856d98[param_1];
+}
