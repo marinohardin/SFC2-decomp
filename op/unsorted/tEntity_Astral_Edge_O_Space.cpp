@@ -12,6 +12,7 @@ class tEntity_Astral_Edge_O_Space : public tPhysicalEntity
 {
 public:
 	tEntity_Astral_Edge_O_Space();
+	virtual int vfunction18();	// HYPOTHESIS: overrides tEntity's slot 18, which returns an int
 
 	char field_0x1bc;
 	char field_0x1bd;
@@ -26,4 +27,10 @@ tEntity_Astral_Edge_O_Space::tEntity_Astral_Edge_O_Space()
 	field_0x1be = -1;
 	fProperties |= 5;
 	field_0x1bd = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00411a3a
+int tEntity_Astral_Edge_O_Space::vfunction18()
+{
+	return 0x19;
 }
