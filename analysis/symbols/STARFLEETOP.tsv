@@ -14156,8 +14156,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005df4ee	function	fn_005df4ee					none
 0x005df557	function	fn_005df557					none
 0x005df5d7	function	tMetaClientNewsPanelCreator::tMetaClientNewsPanelCreator	tMetaClientNewsPanelCreator	??0tMetaClientNewsPanelCreator@@QAE@XZ	callers		rtti
-0x005df644	function	tMetaClientNewsPanelCreator::scalar_deleting_destructor	tMetaClientNewsPanelCreator				rtti
-0x005df660	function	tMetaClientNewsPanelCreator::~tMetaClientNewsPanelCreator	tMetaClientNewsPanelCreator	??1tMetaClientNewsPanelCreator@@UAE@XZ	callers		rtti
+0x005df644	function	tMetaClientNewsPanelCreator::scalar_deleting_destructor	tMetaClientNewsPanelCreator	??_GtMetaClientNewsPanelCreator@@UAEPAXI@Z	claim		rtti
+0x005df660	function	tMetaClientNewsPanelCreator::~tMetaClientNewsPanelCreator	tMetaClientNewsPanelCreator	??1tMetaClientNewsPanelCreator@@UAE@XZ	claim		rtti
 0x005df66b	function	fn_005df66b	tMetaClientNewsPanelCreator				vtable
 0x005df6e2	function	fn_005df6e2					none
 0x005df715	function	fn_005df715					none
