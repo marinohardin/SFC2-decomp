@@ -11727,7 +11727,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00586198	function	fn_00586198					none
 0x005861fe	function	tMissionMatcherRelayS::scalar_deleting_destructor	tMissionMatcherRelayS				rtti
 0x0058621a	function	tMissionMatcherRelayS::~tMissionMatcherRelayS	tMissionMatcherRelayS				rtti
-0x0058629d	function	fn_0058629d	tMissionMatcherRelayS				vtable
+0x0058629d	function	fn_0058629d	tMissionMatcherRelayS	?fn_slot3@tMissionMatcherRelayS@@UAE_NXZ	claim		vtable
 0x005862e3	function	fn_005862e3		?fn_005862e3@tMissionMatcherRelayS@@QAEXXZ	claim		none
 0x00586301	function	fn_00586301	tMissionMatcherRelayS				vtable
 0x0058642c	function	fn_0058642c					none
