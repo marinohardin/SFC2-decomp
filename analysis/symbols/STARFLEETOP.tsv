@@ -15196,7 +15196,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fe8b2	function	fn_005fe8b2					none
 0x005fe97e	function	tPlayerInfoPanel::scalar_deleting_destructor	tPlayerInfoPanel	??_GtPlayerInfoPanel@@UAEPAXI@Z	claim		rtti
 0x005fe99a	function	tPlayerInfoPanel::~tPlayerInfoPanel	tPlayerInfoPanel	??1tPlayerInfoPanel@@UAE@XZ	claim		rtti
-0x005fea19	function	fn_005fea19	tPlayerInfoPanel				vtable
+0x005fea19	function	fn_005fea19	tPlayerInfoPanel	?vfunction4@tPlayerInfoPanel@@UAE_NXZ	claim		vtable
 0x005fea63	function	fn_005fea63	tPlayerInfoPanel				vtable
 0x005feaf3	function	fn_005feaf3	tPlayerInfoPanel				vtable
 0x005febd1	function	fn_005febd1	tPlayerInfoPanel				vtable

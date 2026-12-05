@@ -33,6 +33,15 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+// The SDK's inline guard destructor, in the form tClientCharacter.cpp claims as the game's copy
+// (0x00429a18).
+inline tOptex::tGuard::~tGuard()
+{
+	if (fNeedToLeave) {
+		fOptex->Leave();
+	}
+}
+
 // HYPOTHESIS: the base is the class whose destructor 0x006075e2 this class's destructor ends in;
 // only its size (up to this class's first member) and the optex 0x005fec24 locks are taken from
 // these bytes.
@@ -40,6 +49,22 @@ class tMetaClientPanel
 {
 public:
 	virtual ~tMetaClientPanel();
+	// HYPOTHESIS: slots 1 to 14, declared for the offsets of 4 and 13, which 0x005fea19 overrides
+	// and calls; the other slots, and every signature but slot 4's result, are not recovered.
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual bool vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual void vfunction9();
+	virtual void vfunction10();
+	virtual void vfunction11();
+	virtual void vfunction12();
+	virtual void vfunction13();
+	virtual void vfunction14();
 
 protected:
 	int8u field_4[0xb8 - 0x4];
@@ -51,6 +76,7 @@ class tPlayerInfoPanel : public tMetaClientPanel
 {
 public:
 	virtual ~tPlayerInfoPanel();
+	virtual bool vfunction4();
 	// HYPOTHESIS: eight unused argument words (the original pops 0x20 bytes); their types and the
 	// slot's place among the base's virtuals are not recovered.
 	virtual void fn_005fec24( long, long, long, long, long, long, long, long );
@@ -67,6 +93,14 @@ protected:
 // FUNCTION: STARFLEETOP 0x005fe99a
 tPlayerInfoPanel::~tPlayerInfoPanel()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x005fea19
+bool tPlayerInfoPanel::vfunction4()
+{
+	tOptex::tGuard guard( &field_b8 );
+	vfunction13();
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x005fec24
