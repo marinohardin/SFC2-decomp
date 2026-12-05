@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncMapProcedures__tBaseTransitionVictoryPointAdjustment.cpp
-// Functions: 0x005a951d to 0x005a9539, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+// Name from the exe's RTTI; only the virtual destructor is recovered.
+namespace nAsyncMapProcedures { class tBaseTransitionVictoryPointAdjustment : public nSwitch::tAsyncProcedure
+	{
+	public:
+		virtual ~tBaseTransitionVictoryPointAdjustment();
+	};
+}
+
+// FUNCTION: STARFLEETOP 0x005a951d
+// FUNCTION: STARFLEETOP 0x005a9539
+nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment::~tBaseTransitionVictoryPointAdjustment()
+{
+}

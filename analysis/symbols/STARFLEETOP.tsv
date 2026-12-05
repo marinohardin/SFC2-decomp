@@ -12551,8 +12551,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a905f	function	fn_005a905f					none
 0x005a93df	function	fn_005a93df					none
 0x005a94bd	function	tMemberCallback<nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment,nDataStore::tBuffer_const*>	??0tMemberCallback_tBaseTransitionVictoryPointAdjustment@@QAE@XZ	callers		rtti
-0x005a951d	function	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment::scalar_deleting_destructor	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment				rtti
-0x005a9539	function	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment::~tBaseTransitionVictoryPointAdjustment	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment				rtti
+0x005a951d	function	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment::scalar_deleting_destructor	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment	??_GtBaseTransitionVictoryPointAdjustment@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005a9539	function	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment::~tBaseTransitionVictoryPointAdjustment	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment	??1tBaseTransitionVictoryPointAdjustment@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005a9544	function	fn_005a9544					none
 0x005a98e1	function	fn_005a98e1					none
 0x005a9959	function	fn_005a9959					none
