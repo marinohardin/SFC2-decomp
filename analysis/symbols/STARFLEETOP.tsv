@@ -13451,8 +13451,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cb8c7	function	nAsyncNotifyProcedures::tSparkNotifyEvent::~tSparkNotifyEvent	nAsyncNotifyProcedures::tSparkNotifyEvent	??1tSparkNotifyEvent@nAsyncNotifyProcedures@@UAE@XZ	claim		rtti
 0x005cb8d2	function	fn_005cb8d2					none
 0x005cb981	function	tNotifierAgent::tNotifierAgent	tNotifierAgent	??0tNotifierAgent@@QAE@XZ	callers		rtti
-0x005cb9ed	function	tNotifierAgent::scalar_deleting_destructor	tNotifierAgent				rtti
-0x005cba09	function	tNotifierAgent::~tNotifierAgent	tNotifierAgent	??1tNotifierAgent@@UAE@XZ	callers		rtti
+0x005cb9ed	function	tNotifierAgent::scalar_deleting_destructor	tNotifierAgent	??_GtNotifierAgent@@UAEPAXI@Z	claim		rtti
+0x005cba09	function	tNotifierAgent::~tNotifierAgent	tNotifierAgent	??1tNotifierAgent@@UAE@XZ	claim		rtti
 0x005cba1f	function	fn_005cba1f					none
 0x005cba6e	function	fn_005cba6e					none
 0x005cbabd	function	fn_005cbabd					none

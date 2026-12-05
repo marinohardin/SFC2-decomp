@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tNotifierAgent.cpp
-// Functions: 0x005cb981 to 0x005cba09, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tNotifierAgent.cpp
+//
+//	Original file unknown.
+//
+#include "unsorted/tNotifierAgent.h"
+#include "unsorted/nSwitch__tAddress.h"
+
+// FUNCTION: STARFLEETOP 0x005cb9ed
+// FUNCTION: STARFLEETOP 0x005cba09
+tNotifierAgent::~tNotifierAgent()
+{
+}
