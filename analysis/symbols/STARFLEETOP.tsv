@@ -8425,7 +8425,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00523e72	function	fn_00523e72					none
 0x00523ffd	function	fn_00523ffd		?fn_00523ffd@tObject_005237dc@@QAEXM_N@Z	claim		none
 0x00524090	function	fn_00524090					none
-0x005240ec	function	tEnergyRequest::tEnergyRequest	tEnergyRequest				rtti
+0x005240ec	function	tEnergyRequest::tEnergyRequest	tEnergyRequest	??0tEnergyRequest@@QAE@XZ	claim		rtti
 0x005240fa	function	fn_005240fa	tEnergyRequest				vtable
 0x00524109	function	fn_00524109	tPriorityPowerRequest	?fn_00524109@tPriorityPowerRequest@@QAEMXZ	claim		none
 0x00524112	function	tPriorityPowerRequest::tPriorityPowerRequest	tPriorityPowerRequest	??0tPriorityPowerRequest@@QAE@H@Z	callers		rtti
