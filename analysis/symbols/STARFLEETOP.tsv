@@ -1726,7 +1726,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043363a	function	fn_0043363a					none
 0x00433685	function	tNetMsg::~tNetMsg	tNetMsg				rtti
 0x00433857	function	fn_00433857	tNetMsg_kPlayerInfo				vtable
-0x0043385d	function	fn_0043385d	tNetMsg_kRejectPlayer				vtable
+0x0043385d	function	fn_0043385d	tNetMsg_kRejectPlayer	?mGetMap@tNetMsg_kRejectPlayer@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x00433863	function	fn_00433863					none
 0x0043386b	function	fn_0043386b					none
 0x004338d7	function	fn_004338d7					none
