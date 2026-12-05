@@ -10986,8 +10986,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00567d3c	function	nAsyncDatabaseProcedure::tGetShips::~tGetShips	nAsyncDatabaseProcedure::tGetShips	??1tGetShips@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00567d47	function	fn_00567d47					none
 0x00567ecb	function	fn_00567ecb					none
-0x00567f30	function	nAsyncDatabaseProcedure::tGetShipsForUpdate::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetShipsForUpdate				rtti
-0x00567f4c	function	nAsyncDatabaseProcedure::tGetShipsForUpdate::~tGetShipsForUpdate	nAsyncDatabaseProcedure::tGetShipsForUpdate				rtti
+0x00567f30	function	nAsyncDatabaseProcedure::tGetShipsForUpdate::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetShipsForUpdate	??_GtGetShipsForUpdate@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00567f4c	function	nAsyncDatabaseProcedure::tGetShipsForUpdate::~tGetShipsForUpdate	nAsyncDatabaseProcedure::tGetShipsForUpdate	??1tGetShipsForUpdate@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00567f57	function	fn_00567f57					none
 0x0056807b	function	tMemberCallback<nAsyncDatabaseProcedure::tKillShips,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncDatabaseProcedure::tKillShips,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncDatabaseProcedure::tKillShips,nDataStore::tBuffer_const*>				rtti
 0x0056814c	function	nAsyncDatabaseProcedure::tKillShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tKillShips				rtti
