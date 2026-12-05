@@ -14808,8 +14808,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f17a2	function	tCharacterLogOnRelayCreator::~tCharacterLogOnRelayCreator	tCharacterLogOnRelayCreator				rtti
 0x005f17ad	function	fn_005f17ad	tCharacterLogOnRelayCreator				vtable
 0x005f1821	function	tMemberCallback<nAsyncClientShipProcedures::tBidResponse,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientShipProcedures::tBidResponse,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientShipProcedures::tBidResponse,nDataStore::tBuffer_const*>				rtti
-0x005f18b5	function	nAsyncClientShipProcedures::tBidResponse::scalar_deleting_destructor	nAsyncClientShipProcedures::tBidResponse				rtti
-0x005f18d1	function	nAsyncClientShipProcedures::tBidResponse::~tBidResponse	nAsyncClientShipProcedures::tBidResponse				rtti
+0x005f18b5	function	nAsyncClientShipProcedures::tBidResponse::scalar_deleting_destructor	nAsyncClientShipProcedures::tBidResponse	??_GtBidResponse@nAsyncClientShipProcedures@@UAEPAXI@Z	claim		rtti
+0x005f18d1	function	nAsyncClientShipProcedures::tBidResponse::~tBidResponse	nAsyncClientShipProcedures::tBidResponse	??1tBidResponse@nAsyncClientShipProcedures@@UAE@XZ	claim		rtti
 0x005f18dc	function	fn_005f18dc					none
 0x005f19cb	function	tMemberCallback<nAsyncClientShipProcedures::tCharacterChanged,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientShipProcedures::tCharacterChanged,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientShipProcedures::tCharacterChanged,nDataStore::tBuffer_const*>				rtti
 0x005f1a5f	function	nAsyncClientShipProcedures::tCharacterChanged::scalar_deleting_destructor	nAsyncClientShipProcedures::tCharacterChanged				rtti
