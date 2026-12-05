@@ -4689,7 +4689,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049e0a4	function	fn_0049e0a4					none
 0x0049e131	thunk	fn_0049e131					none
 0x0049e136	function	tMirakOutlinedRedicle::tMirakOutlinedRedicle_Constructor_or_Destructor	tMirakOutlinedRedicle				rtti
-0x0049e162	function	fn_0049e162					none
+0x0049e162	function	fn_0049e162		?fn_0049e162@@YAXXZ	claim		none
 0x0049e18d	function	fn_0049e18d	tMirakOutlinedRedicle				vtable
 0x0049ea03	thunk	fn_0049ea03					none
 0x0049ea08	function	tOrionRedicle::tOrionRedicle_Constructor_or_Destructor	tOrionRedicle				rtti
