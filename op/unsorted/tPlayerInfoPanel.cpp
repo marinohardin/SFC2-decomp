@@ -7,10 +7,24 @@
 #include <vector>
 
 #include "Common/BaseTypes.h"
+#include "Common/MemberCallback.h"
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/fn_005717f7_vector.h"
 
 class tObject_005391b0;
+
+namespace nSwitch
+{
+	class tAsyncProcedure;
+};
+
+// The SDK's template constructor, which Common/MemberCallback.h leaves to the units that
+// instantiate it; the original inlines it in 0x005fea63.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
 
 // The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
 // copy (0x004296c8). The original sets no unwind state before calling it at 0x005fe99a.
@@ -61,7 +75,8 @@ public:
 	virtual void vfunction8();
 	virtual void vfunction9();
 	virtual void vfunction10();
-	virtual void vfunction11();
+	// HYPOTHESIS: slot 11's parameter types are those 0x005fea63 passes.
+	virtual void vfunction11( int32 param_1, tCallback< nSwitch::tAsyncProcedure** >* param_2 );
 	virtual void vfunction12();
 	virtual void vfunction13();
 	virtual void vfunction14();
@@ -77,6 +92,10 @@ class tPlayerInfoPanel : public tMetaClientPanel
 public:
 	virtual ~tPlayerInfoPanel();
 	virtual bool vfunction4();
+	virtual void vfunction5();
+	// The members vfunction5 binds its two callbacks to.
+	void fn_005ff6e1( nSwitch::tAsyncProcedure** result );
+	void fn_005ff745( nSwitch::tAsyncProcedure** result );
 	// HYPOTHESIS: eight unused argument words (the original pops 0x20 bytes); their types and the
 	// slot's place among the base's virtuals are not recovered.
 	virtual void fn_005fec24( long, long, long, long, long, long, long, long );
@@ -101,6 +120,15 @@ bool tPlayerInfoPanel::vfunction4()
 	tOptex::tGuard guard( &field_b8 );
 	vfunction13();
 	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x005fea63
+void tPlayerInfoPanel::vfunction5()
+{
+	tOptex::tGuard guard( &field_b8 );
+	vfunction11( 0, new tMemberCallback< tPlayerInfoPanel, nSwitch::tAsyncProcedure** >( this, fn_005ff6e1 ) );
+	vfunction11( 1, new tMemberCallback< tPlayerInfoPanel, nSwitch::tAsyncProcedure** >( this, fn_005ff745 ) );
+	guard.Leave();
 }
 
 // FUNCTION: STARFLEETOP 0x005fec24
