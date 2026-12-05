@@ -15348,8 +15348,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00601b33	function	fn_00601b33					none
 0x00601ca9	function	fn_00601ca9	tCharacterInfoProcedure	?fn_00601ca9@tCharacterInfoProcedure@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x00601d69	function	tMemberCallback<nAsyncClientPlayerListProcedures::tCharacterReceived,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerListProcedures::tCharacterReceived,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerListProcedures::tCharacterReceived,nDataStore::tBuffer_const*>				rtti
-0x00601dfd	function	nAsyncClientPlayerListProcedures::tCharacterReceived::scalar_deleting_destructor	nAsyncClientPlayerListProcedures::tCharacterReceived				rtti
-0x00601e19	function	nAsyncClientPlayerListProcedures::tCharacterReceived::~tCharacterReceived	nAsyncClientPlayerListProcedures::tCharacterReceived				rtti
+0x00601dfd	function	nAsyncClientPlayerListProcedures::tCharacterReceived::scalar_deleting_destructor	nAsyncClientPlayerListProcedures::tCharacterReceived	??_GtCharacterReceived@nAsyncClientPlayerListProcedures@@UAEPAXI@Z	claim		rtti
+0x00601e19	function	nAsyncClientPlayerListProcedures::tCharacterReceived::~tCharacterReceived	nAsyncClientPlayerListProcedures::tCharacterReceived	??1tCharacterReceived@nAsyncClientPlayerListProcedures@@UAE@XZ	claim		rtti
 0x00601e24	function	fn_00601e24					none
 0x00601f08	function	tMemberCallback<nAsyncClientPlayerListProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerListProcedures::tInitialize,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerListProcedures::tInitialize,nDataStore::tBuffer_const*>				rtti
 0x00601fc5	function	nAsyncClientPlayerListProcedures::tInitialize::scalar_deleting_destructor	nAsyncClientPlayerListProcedures::tInitialize	??_GtInitialize@nAsyncClientPlayerListProcedures@@UAEPAXI@Z	claim		rtti
