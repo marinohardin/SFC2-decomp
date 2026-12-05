@@ -1524,7 +1524,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042e11d	function	t3DModel::~t3DModel	t3DModel	??1t3DModel@@UAE@XZ	claim		rtti
 0x0042e124	function	t3DModel::scalar_deleting_destructor	t3DModel	??_Gt3DModel@@UAEPAXI@Z	claim		rtti
 0x0042e141	function	fn_0042e141	tModel0	?fn_0042e141@tModel0@@UAEXI@Z	claim		vtable
-0x0042e150	function	fn_0042e150	tModel0				vtable
+0x0042e150	function	fn_0042e150	tModel0	?fn_0042e150@tModel0@@UAEXXZ	claim		vtable
 0x0042e155	function	fn_0042e155	tModel0				vtable
 0x0042e161	function	fn_0042e161	tModel0				vtable
 0x0042e165	function	fn_0042e165	tModel0				vtable
