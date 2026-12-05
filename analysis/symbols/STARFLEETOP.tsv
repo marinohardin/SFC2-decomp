@@ -14190,8 +14190,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e0403	function	fn_005e0403					none
 0x005e0436	function	fn_005e0436					none
 0x005e0466	function	tMemberCallback<nAsyncClientMapProcedures::tPlayerChange,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMapProcedures::tPlayerChange,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientMapProcedures::tPlayerChange,nDataStore::tBuffer_const*>				rtti
-0x005e04ce	function	nAsyncClientMapProcedures::tPlayerChange::scalar_deleting_destructor	nAsyncClientMapProcedures::tPlayerChange				rtti
-0x005e04ea	function	nAsyncClientMapProcedures::tPlayerChange::~tPlayerChange	nAsyncClientMapProcedures::tPlayerChange				rtti
+0x005e04ce	function	nAsyncClientMapProcedures::tPlayerChange::scalar_deleting_destructor	nAsyncClientMapProcedures::tPlayerChange	??_GtPlayerChange@nAsyncClientMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005e04ea	function	nAsyncClientMapProcedures::tPlayerChange::~tPlayerChange	nAsyncClientMapProcedures::tPlayerChange	??1tPlayerChange@nAsyncClientMapProcedures@@UAE@XZ	claim		rtti
 0x005e04f5	function	fn_005e04f5					none
 0x005e0616	function	fn_005e0616					none
 0x005e0649	function	fn_005e0649					none
