@@ -36,3 +36,12 @@ void tPhaserA::vfunction65(char param_1)
     field_d4 = g_007a82bc;
     vfunction124(field_e8);
 }
+
+// FUNCTION: STARFLEETOP 0x004e46f4
+float tPhaserA::vfunction143(char param_1, unsigned char param_2)
+{
+    // HYPOTHESIS: param_2 (ret 8) is unused, as in tPhaserBank's override.
+    if (param_1 == -1 || (param_1 >= field_e8 && param_1 < vfunction106()))
+        return 2.0f;
+    return 0.0f;
+}
