@@ -4,9 +4,12 @@
 #ifndef tAIOffensiveOfficer_h
 #define tAIOffensiveOfficer_h 1
 
+#include "Common/BaseTypes.h"
 #include "tAIOfficer.h"
 
 class tObject_005237dc;
+class tObject_00413ac3_arg;
+class fn_004afa40_Array;
 
 // HYPOTHESIS: declared only as far as tAICaptain uses it; tAICaptain's constructor passes its
 // ship ID and its power object at 0xd4.
@@ -39,7 +42,14 @@ public:
 	char field_0x14[0x8c];
 	int field_0xa0;                         // +0xa0
 	int field_0xa4;                         // +0xa4
-	char field_0xa8[0xd0];
+	char field_0xa8[0x4c];
+	// The destructor deletes it, calling 0x004afa40 as its destructor.
+	fn_004afa40_Array *field_0xf4;          // +0xf4
+	int8u field_0xf8;                       // +0xf8
+	char field_0xf9[0x3];
+	// HYPOTHESIS: the element type and the length: the destructor deletes the first field_0xf8
+	// entries through a virtual destructor, and the room up to +0x178 holds 31.
+	tAIOfficer *field_0xfc[0x1f];           // +0xfc
 	// HYPOTHESIS: 0x0051e454 sets it to 3 for a ship standing still outside a larger formation.
 	short field_0x178;                      // +0x178
 	char field_0x17a[0x22];
