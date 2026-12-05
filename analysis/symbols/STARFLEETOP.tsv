@@ -13368,7 +13368,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c8caf	function	fn_005c8caf					none
 0x005c8da5	function	tChatChannel::tChatChannel	tChatChannel				rtti
 0x005c8df9	function	tChatChannel::tChatChannel	tChatChannel				rtti
-0x005c8e7a	function	fn_005c8e7a	tChatChannel				vtable
+0x005c8e7a	function	fn_005c8e7a	tChatChannel	?StreamOut@tChatChannel@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x005c8e95	function	fn_005c8e95	tChatChannel				vtable
 0x005c8eb0	function	fn_005c8eb0					none
 0x005c8efd	function	fn_005c8efd					none

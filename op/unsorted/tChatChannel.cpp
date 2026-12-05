@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tChatChannel.cpp
-// Functions: 0x005c8da5 to 0x005c8e95, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#define DATASTORE_OUT_OF_LINE_WRITE	// MATCH-ONLY: the string write is the out-of-line copy in tClientCharacter.cpp (0x0042a116)
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/tChatChannel.h"
+
+// FUNCTION: STARFLEETOP 0x005c8e7a
+void tChatChannel::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << m_0c << m_1c;
+}
