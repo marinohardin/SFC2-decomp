@@ -1,3 +1,5 @@
+#include <vector>
+
 #include "unsorted/tObject_0090b730.h"
 
 // HYPOTHESIS: probably the constructor of an unidentified class (this in ecx, returned in eax);
@@ -29,3 +31,7 @@ public:
 
 // FUNCTION: STARFLEETOP 0x00430a0c
 fn_00430ae7_Object g_008f5b08;
+
+// HYPOTHESIS: a global std::vector; the element type is unknown.
+// FUNCTION: STARFLEETOP 0x00430ab4
+std::vector<void*> g_008f5af8;
