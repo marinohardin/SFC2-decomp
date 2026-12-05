@@ -258,7 +258,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00407e0e	function	fn_00407e0e		?fn_00407e0e@fn_00407db2_Object@@QAEJXZ	claim		none
 0x00407e15	function	fn_00407e15		?fn_00407e15@fn_00407db2_Object@@QAEJXZ	claim		none
 0x00407e1c	function	fn_00407e1c		?fn_00407e1c@fn_00407db2_Object@@QAEJXZ	claim		none
-0x00407e23	function	fn_00407e23					none
+0x00407e23	function	fn_00407e23		?fn_00407e23@fn_00407db2_Object@@QAEJXZ	claim		none
 0x00407e2a	function	fn_00407e2a					none
 0x004082c3	function	fn_004082c3					none
 0x004082ef	function	fn_004082ef					none
