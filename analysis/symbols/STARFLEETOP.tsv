@@ -8541,7 +8541,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00526de4	function	fn_00526de4					none
 0x00526ee6	function	fn_00526ee6					none
 0x00526fa0	function	fn_00526fa0					none
-0x00527012	function	fn_00527012					none
+0x00527012	function	fn_00527012		?fn_00527012@@YGXPAG@Z	claim		none
 0x0052702f	function	fn_0052702f					none
 0x00527417	function	fn_00527417					none
 0x00527437	function	fn_00527437					none

@@ -19,3 +19,15 @@ void __fastcall fn_00526ac3(void* p)
 		*(double*)(object + 0x20) = now;
 	}
 }
+
+// HYPOTHESIS: wraps a 13-bit value (an angle) into 0..0x1fff; the callee pops its argument and
+// reads no this, so it is written as a __stdcall function.
+// FUNCTION: STARFLEETOP 0x00527012
+void __stdcall fn_00527012(unsigned short* angle)
+{
+	if ((short)*angle < 0)
+	{
+		*angle += 0x2000;
+	}
+	*angle &= 0x1fff;
+}
