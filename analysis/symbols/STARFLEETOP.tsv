@@ -14581,8 +14581,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005eb818	function	fn_005eb818					none
 0x005eb84b	function	fn_005eb84b					none
 0x005eb87b	function	tMemberCallback<nAsyncClientMissionProcedures::tClearMissionLists,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMissionProcedures::tClearMissionLists,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientMissionProcedures::tClearMissionLists,nDataStore::tBuffer_const*>				rtti
-0x005eb8db	function	nAsyncClientMissionProcedures::tClearMissionLists::scalar_deleting_destructor	nAsyncClientMissionProcedures::tClearMissionLists				rtti
-0x005eb8f7	function	nAsyncClientMissionProcedures::tClearMissionLists::~tClearMissionLists	nAsyncClientMissionProcedures::tClearMissionLists				rtti
+0x005eb8db	function	nAsyncClientMissionProcedures::tClearMissionLists::scalar_deleting_destructor	nAsyncClientMissionProcedures::tClearMissionLists	??_GtClearMissionLists@nAsyncClientMissionProcedures@@UAEPAXI@Z	claim		rtti
+0x005eb8f7	function	nAsyncClientMissionProcedures::tClearMissionLists::~tClearMissionLists	nAsyncClientMissionProcedures::tClearMissionLists	??1tClearMissionLists@nAsyncClientMissionProcedures@@UAE@XZ	claim		rtti
 0x005eb902	function	fn_005eb902					none
 0x005eb95b	function	fn_005eb95b					none
 0x005eb98e	function	fn_005eb98e					none
