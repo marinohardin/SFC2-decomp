@@ -13569,8 +13569,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cf097	function	tMessengerRelayS::tMessengerRelayS	tMessengerRelayS				rtti
 0x005cf0d1	function	tMessengerRelayS::scalar_deleting_destructor	tMessengerRelayS				rtti
 0x005cf0ed	function	tMessengerRelayS::~tMessengerRelayS	tMessengerRelayS				rtti
-0x005cf148	function	fn_005cf148	tMessengerRelayS				vtable
-0x005cf1af	function	fn_005cf1af					none
+0x005cf148	function	fn_005cf148	tMessengerRelayS	?fn_slot4@tMessengerRelayS@@UAEXXZ	claim		vtable
+0x005cf1af	function	fn_005cf1af		?fn_005cf1af@tMessengerRelayS@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	add		none
 0x005cf232	function	tMessengerWatchdog::tMessengerWatchdog	tMessengerWatchdog				rtti
 0x005cf2fc	function	tMessengerWatchdog::scalar_deleting_destructor	tMessengerWatchdog				rtti
 0x005cf318	function	tMessengerWatchdog::~tMessengerWatchdog	tMessengerWatchdog				rtti
