@@ -3,7 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: only what 0x0043c783, 0x0043c798 and 0x0043c79f need. The earlier slots and the base
+// HYPOTHESIS: only what 0x0043c783, 0x0043c798, 0x0043c79f and 0x0043c89e need. The earlier slots and the base
 // classes are not declared here; the member names and types are guesses.
 class tScienceOfficerSystem
 {
@@ -11,13 +11,15 @@ public:
     virtual float fn_0043c783();
     int fn_0043c798();
     void fn_0043c79f(int value);
+    void fn_0043c89e();
 
     char pad_04[0x38];
     float field_3c;
     float field_40;
     char pad_44[0x6c];
     bool field_b0;
-    char pad_b1[7];
+    char pad_b1[3];
+    float field_b4;
     int field_b8;
 };
 
@@ -43,4 +45,15 @@ int tScienceOfficerSystem::fn_0043c798()
 void tScienceOfficerSystem::fn_0043c79f(int value)
 {
     field_b8 = value;
+}
+
+// HYPOTHESIS: the symbol table gives this address no class. It sits among functions of
+// tScienceOfficerSystem and uses a member between two of that class's, so it is placed here.
+// FUNCTION: STARFLEETOP 0x0043c89e
+void tScienceOfficerSystem::fn_0043c89e()
+{
+    if (field_b4 > 0.0)
+        field_b4 = -1.0f;
+    else
+        field_b4 = 0.5f;
 }
