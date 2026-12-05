@@ -8446,7 +8446,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052437a	function	tCommandDestination::tCommandDestination	tCommandDestination				rtti
 0x005243bf	function	tCommandDisengage::tCommandDisengage	tCommandDisengage	??0tCommandDisengage@@QAE@HH@Z	callers		rtti
 0x005243e0	function	fn_005243e0	tCommandDisengage				vtable
-0x0052441f	function	tCommandHelmFollowEntity::tCommandHelmFollowEntity	tCommandHelmFollowEntity				rtti
+0x0052441f	function	tCommandHelmFollowEntity::tCommandHelmFollowEntity	tCommandHelmFollowEntity	??0tCommandHelmFollowEntity@@QAE@HH@Z	claim		rtti
 0x00524440	function	fn_00524440	tCommandHelmFollowEntity				vtable
 0x0052447f	function	tCommandCombatStyleCapture::tCommandCombatStyleCapture	tCommandCombatStyleCapture				rtti
 0x00524499	function	fn_00524499	tCommandCombatStyleCapture				vtable
