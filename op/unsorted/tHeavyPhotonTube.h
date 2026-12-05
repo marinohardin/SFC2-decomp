@@ -15,9 +15,13 @@ public:
 	tHeavyPhotonTube(int param_1, fn_004e1e99_arg* param_2);
 
 	virtual float vfunction119();
+	virtual float vfunction120(unsigned char param_1);
 
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x478 - 0x14c];
+	char pad14c[0x470 - 0x14c];
+	// HYPOTHESIS: the highest argument vfunction120 gives a non-zero value for.
+	unsigned char field_470;
+	char pad471[0x478 - 0x471];
 };
 
 typedef char tHeavyPhotonTube_size_is_0x478[ sizeof( tHeavyPhotonTube ) == 0x478 ? 1 : -1 ];
