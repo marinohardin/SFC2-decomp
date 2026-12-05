@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tOrionRedicle.cpp
-// Functions: 0x0049ea08 to 0x0049ea5f, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/fn_008cc620_object.h"
+
+extern char g_00917c94;
+// HYPOTHESIS: the Orion reticle texture handle.
+extern long g_0084f1cc;
+
+// FUNCTION: STARFLEETOP 0x0049ea34
+void fn_0049ea34()
+{
+	if( !g_00917c94 )
+	{
+		g_0084f1cc = g_008cc620->vfunction2( "assets/textures/Orion_reticle.bmp", 1, 0, 0 );
+	}
+	g_00917c94 = 1;
+}
