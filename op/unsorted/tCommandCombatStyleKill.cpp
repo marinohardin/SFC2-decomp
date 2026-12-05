@@ -15,3 +15,9 @@ tCommandCombatStyleKill::tCommandCombatStyleKill(int param_1)
 	: tShipAction(0x16, param_1)
 {
 }
+
+// FUNCTION: STARFLEETOP 0x005244e6
+int tCommandCombatStyleKill::vfunction1()
+{
+	return (int)new tCommandCombatStyleKill(*this);
+}
