@@ -13243,8 +13243,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c5c64	function	nAsyncTimeProcedures::tRegisterForTurnBreak::~tRegisterForTurnBreak	nAsyncTimeProcedures::tRegisterForTurnBreak	??1tRegisterForTurnBreak@nAsyncTimeProcedures@@UAE@XZ	claim		rtti
 0x005c5c6f	function	fn_005c5c6f					none
 0x005c5dcb	function	tMemberCallback<nAsyncTimeProcedures::tRSVP,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncTimeProcedures::tRSVP,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncTimeProcedures::tRSVP,nDataStore::tBuffer_const*>				rtti
-0x005c5e33	function	nAsyncTimeProcedures::tRSVP::scalar_deleting_destructor	nAsyncTimeProcedures::tRSVP				rtti
-0x005c5e4f	function	nAsyncTimeProcedures::tRSVP::~tRSVP	nAsyncTimeProcedures::tRSVP				rtti
+0x005c5e33	function	nAsyncTimeProcedures::tRSVP::scalar_deleting_destructor	nAsyncTimeProcedures::tRSVP	??_GtRSVP@nAsyncTimeProcedures@@UAEPAXI@Z	claim		rtti
+0x005c5e4f	function	nAsyncTimeProcedures::tRSVP::~tRSVP	nAsyncTimeProcedures::tRSVP	??1tRSVP@nAsyncTimeProcedures@@UAE@XZ	claim		rtti
 0x005c5e5a	function	fn_005c5e5a					none
 0x005c5e8f	function	tMemberCallback<nAsyncTimeProcedures::tToggleTime,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncTimeProcedures::tToggleTime,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncTimeProcedures::tToggleTime,nDataStore::tBuffer_const*>				rtti
 0x005c5ef7	function	nAsyncTimeProcedures::tToggleTime::scalar_deleting_destructor	nAsyncTimeProcedures::tToggleTime				rtti
