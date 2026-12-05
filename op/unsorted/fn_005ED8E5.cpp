@@ -6,34 +6,42 @@
 #include <string>
 
 // HYPOTHESIS: a global std::string at 0x00c394f8; its name is not known.
+// FUNCTION: STARFLEETOP 0x005ed918
 // FUNCTION: STARFLEETOP 0x005ed8e5
 std::string g_00c394f8 = "MissionRelayNameC";
 
 // HYPOTHESIS: a global std::string at 0x00c394e8; its name is not known.
+// FUNCTION: STARFLEETOP 0x005ed96e
 // FUNCTION: STARFLEETOP 0x005ed93b
 std::string g_00c394e8 = "MetaGameSession";
 
 // HYPOTHESIS: a global std::string at 0x00c394d0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005ed9d4
 // FUNCTION: STARFLEETOP 0x005ed9a1
 std::string g_00c394d0 = "PreBriefingText";
 
 // HYPOTHESIS: a global std::string at 0x00c394c0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005eda3a
 // FUNCTION: STARFLEETOP 0x005eda07
 std::string g_00c394c0 = "PreBriefingTextBox";
 
 // HYPOTHESIS: a global std::string at 0x00c394b0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005edaa0
 // FUNCTION: STARFLEETOP 0x005eda6d
 std::string g_00c394b0 = "Briefing_Timer_A";
 
 // HYPOTHESIS: a global std::string at 0x00c394a0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005edb06
 // FUNCTION: STARFLEETOP 0x005edad3
 std::string g_00c394a0 = "Briefing_Timer_B";
 
 // HYPOTHESIS: a global std::string at 0x00c39490; its name is not known.
+// FUNCTION: STARFLEETOP 0x005edb6c
 // FUNCTION: STARFLEETOP 0x005edb39
 std::string g_00c39490 = "CountdownTimerA";
 
 // HYPOTHESIS: a global std::string at 0x00c39480; its name is not known.
+// FUNCTION: STARFLEETOP 0x005edbd2
 // FUNCTION: STARFLEETOP 0x005edb9f
 std::string g_00c39480 = "CountdownTimerB";
 
