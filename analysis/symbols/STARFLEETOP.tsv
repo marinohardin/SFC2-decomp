@@ -14950,8 +14950,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f6caf	function	fn_005f6caf					none
 0x005f6cbb	function	fn_005f6cbb					none
 0x005f6cde	function	tMetaClientSupplyDockPanelCreator::tMetaClientSupplyDockPanelCreator	tMetaClientSupplyDockPanelCreator	??0tMetaClientSupplyDockPanelCreator@@QAE@XZ	callers		rtti
-0x005f6d4b	function	tMetaClientSupplyDockPanelCreator::scalar_deleting_destructor	tMetaClientSupplyDockPanelCreator				rtti
-0x005f6d67	function	tMetaClientSupplyDockPanelCreator::~tMetaClientSupplyDockPanelCreator	tMetaClientSupplyDockPanelCreator	??1tMetaClientSupplyDockPanelCreator@@UAE@XZ	callers		rtti
+0x005f6d4b	function	tMetaClientSupplyDockPanelCreator::scalar_deleting_destructor	tMetaClientSupplyDockPanelCreator	??_GtMetaClientSupplyDockPanelCreator@@UAEPAXI@Z	claim		rtti
+0x005f6d67	function	tMetaClientSupplyDockPanelCreator::~tMetaClientSupplyDockPanelCreator	tMetaClientSupplyDockPanelCreator	??1tMetaClientSupplyDockPanelCreator@@UAE@XZ	claim		rtti
 0x005f6d72	function	fn_005f6d72	tMetaClientSupplyDockPanelCreator				vtable
 0x005f6dc8	function	tMemberCallback<nAsyncChatPanelProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncChatPanelProcedures::tInitialize,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncChatPanelProcedures::tInitialize,nDataStore::tBuffer_const*>				rtti
 0x005f6ea0	function	nAsyncChatPanelProcedures::tInitialize::scalar_deleting_destructor	nAsyncChatPanelProcedures::tInitialize				fid
