@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tMissionCompleteResults.cpp
-// Functions: 0x0053cc85 to 0x0053cd54, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// tMissionCompleteResults (original file unknown).
+
+#include "unsorted/tMissionCompleteResults.h"
+
+// MATCH-ONLY: written out of line to carry the deleting destructor's claim. The empty body is the
+// class's destructor: it compiled to all 74 bytes of the original's at 0x0053ccec (the teardown
+// of m_20, m_0c and the base). That address is not claimed here yet.
+// FUNCTION: STARFLEETOP 0x0053ccd0
+tMissionCompleteResults::~tMissionCompleteResults()
+{
+}

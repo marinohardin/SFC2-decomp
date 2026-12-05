@@ -9166,7 +9166,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053cb10	function	fn_0053cb10					none
 0x0053cba4	function	fn_0053cba4					none
 0x0053cc85	function	tMissionCompleteResults::tMissionCompleteResults	tMissionCompleteResults	??0tMissionCompleteResults@@QAE@XZ	callers		rtti
-0x0053ccd0	function	tMissionCompleteResults::scalar_deleting_destructor	tMissionCompleteResults				rtti
+0x0053ccd0	function	tMissionCompleteResults::scalar_deleting_destructor	tMissionCompleteResults	??_GtMissionCompleteResults@@UAEPAXI@Z	claim		rtti
 0x0053ccec	function	tMissionCompleteResults::~tMissionCompleteResults	tMissionCompleteResults	??1tMissionCompleteResults@@UAE@XZ	callers		rtti
 0x0053cd36	function	fn_0053cd36	tMissionCompleteResults				vtable
 0x0053cd54	function	fn_0053cd54	tMissionCompleteResults				vtable
