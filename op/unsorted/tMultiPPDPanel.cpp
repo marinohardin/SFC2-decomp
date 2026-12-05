@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tMultiPPDPanel.cpp
-// Functions: 0x00493e01 to 0x00493f1a, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tMultiPPDPanel.cpp: tMultiPPDPanel.
+// Evidence:  the exe's RTTI name for the class (original file unknown)
+
+#include "unsorted/fn_004D3143.h"
+
+// HYPOTHESIS: the class's bases and members are not established; tMultiplePanel, its likely
+// base, is declared only inside tMultiDisruptorPanel.cpp.  It belongs in a header of its own.
+class tMultiPPDPanel
+{
+public:
+	virtual void fn_00493eea();
+};
+
+// FUNCTION: STARFLEETOP 0x00493eea
+void tMultiPPDPanel::fn_00493eea()
+{
+	fn_004d3340( "A6_PPD_Gauge_1" );
+	fn_004d3340( "A6_PPD_Gauge_2" );
+	fn_004d3340( "A6_PPD_Gauge_3" );
+	fn_004d3340( "A6_PPD_Gauge_4" );
+}
