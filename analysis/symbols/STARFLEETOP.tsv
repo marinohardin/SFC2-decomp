@@ -8537,7 +8537,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00526adf	function	fn_00526adf		?fn_00526adf@@YI_NPAX@Z	claim		none
 0x00526b55	function	fn_00526b55					none
 0x00526cdc	function	fn_00526cdc		??0tShipFlightPath@@QAE@ABV0@@Z	claim		none
-0x00526d57	function	fn_00526d57					none
+0x00526d57	function	fn_00526d57		??4fn_00526d57_Element@@QAEAAV0@ABV0@@Z	claim		none
 0x00526de4	function	fn_00526de4					none
 0x00526ee6	function	fn_00526ee6					none
 0x00526fa0	function	fn_00526fa0					none
