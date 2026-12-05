@@ -8475,7 +8475,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005249c5	function	fn_005249c5		?fn_005249c5@fn_005249c5_List@@QAEHHH@Z	claim		none
 0x005249e6	function	fn_005249e6					none
 0x00524a9c	function	fn_00524a9c					none
-0x00524c17	function	fn_00524c17					none
+0x00524c17	function	fn_00524c17		?fn_00524c17@@YAFHHH@Z	add		none
 0x00524cec	function	fn_00524cec					none
 0x00524daa	function	fn_00524daa					none
 0x00524dfa	function	fn_00524dfa					none
@@ -8543,7 +8543,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00526fa0	function	fn_00526fa0					none
 0x00527012	function	fn_00527012		?fn_00527012@@YGXPAG@Z	claim		none
 0x0052702f	function	fn_0052702f					none
-0x00527417	function	fn_00527417					none
+0x00527417	function	fn_00527417		?fn_00527417@@YGHHHH@Z	claim		none
 0x00527437	function	fn_00527437					none
 0x00527570	function	fn_00527570					none
 0x005277b0	function	fn_005277b0	tRealitiveFlightPath				vtable

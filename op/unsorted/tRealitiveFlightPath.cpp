@@ -3,6 +3,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdlib.h>
+
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
 
@@ -30,4 +32,14 @@ void __stdcall fn_00527012(unsigned short* angle)
 		*angle += 0x2000;
 	}
 	*angle &= 0x1fff;
+}
+
+// HYPOTHESIS: the argument types of fn_00524c17 and of this function; the callee pops its arguments
+// here and reads no this, so it is written as a __stdcall function.
+short fn_00524c17(int a, int b, int c);
+
+// FUNCTION: STARFLEETOP 0x00527417
+int __stdcall fn_00527417(int a, int b, int c)
+{
+	return abs(fn_00524c17(a, b, c));
 }
