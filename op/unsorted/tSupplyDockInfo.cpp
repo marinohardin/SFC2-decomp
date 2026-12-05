@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSupplyDockInfo.cpp
-// Functions: 0x00591667 to 0x0059172e, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tSupplyDockInfo.cpp
+// Evidence:  class (RTTI name; original file unknown)
+
+#include "unsorted/tSupplyDockInfo.h"
+#include "Common/DataStore/DataStoreInput.h"
+
+// FUNCTION: STARFLEETOP 0x005916f8
+// HYPOTHESIS: slot 2 of the vtable, the stream-in member of a tStreamable.
+void tSupplyDockInfo::fn_005916f8(nDataStore::tInput& input)
+{
+	fn_0055a236(fn_0055977b(fn_0055977b(fn_0053e8db(input, m_0c), m_1c), m_30), m_44);
+}
