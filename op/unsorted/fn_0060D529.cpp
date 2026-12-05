@@ -13,6 +13,10 @@ std::vector<void*> g_00c3abe8;
 // FUNCTION: STARFLEETOP 0x0060d577
 std::vector<void*> g_00c3abd0;
 
+// HYPOTHESIS: a global vector; the element type is not recovered.
+// FUNCTION: STARFLEETOP 0x0060d5c5
+std::vector<void*> g_00c3abc0;
+
 // HYPOTHESIS: a 32-bit flag; only the test against zero is seen.
 extern int g_00c3ac3c;
 
