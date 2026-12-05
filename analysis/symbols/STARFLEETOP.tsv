@@ -15514,8 +15514,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00607359	function	tClientSettings::~tClientSettings	tClientSettings				rtti
 0x00607364	function	fn_00607364					none
 0x006073af	function	tMetaClientCreator::tMetaClientCreator	tMetaClientCreator				rtti
-0x00607407	function	tMetaClientCreator::scalar_deleting_destructor	tMetaClientCreator				rtti
-0x00607423	function	tMetaClientCreator::~tMetaClientCreator	tMetaClientCreator	??1tMetaClientCreator@@UAE@XZ	callers		rtti
+0x00607407	function	tMetaClientCreator::scalar_deleting_destructor	tMetaClientCreator	??_GtMetaClientCreator@@UAEPAXI@Z	claim		rtti
+0x00607423	function	tMetaClientCreator::~tMetaClientCreator	tMetaClientCreator	??1tMetaClientCreator@@UAE@XZ	claim		rtti
 0x00607460	function	fn_00607460	tMetaClientCreator				vtable
 0x0060757e	function	tMetaClientPanel::tMetaClientPanel	tMetaClientPanel				rtti
 0x006075c6	function	tMetaClientPanel::scalar_deleting_destructor	tMetaClientPanel				rtti
