@@ -21,6 +21,7 @@ std::string g_00c394e8 = "MetaGameSession";
 std::string g_00c394d0 = "PreBriefingText";
 
 // HYPOTHESIS: a global std::string at 0x00c394c0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005eda3a
 // FUNCTION: STARFLEETOP 0x005eda07
 std::string g_00c394c0 = "PreBriefingTextBox";
 
