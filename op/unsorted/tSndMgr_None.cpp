@@ -1,6 +1,28 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tSndMgr_None.cpp
 // Functions: 0x0048402c to 0x00484057, 4 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tSndMgr_Base.h"
+
+// HYPOTHESIS: the three longs at +4 to +0xc probably belong to tSndMgr_Base (tSndMgr_Miles pads
+// the same range); they are declared here while the base header declares no members.
+class tSndMgr_None : public tSndMgr_Base
+{
+public:
+	tSndMgr_None()
+	{
+		field_4 = 100;
+		field_8 = 100;
+		field_c = 100;
+	}
+
+	long field_4;
+	long field_8;
+	long field_c;
+};
+
+// The range the analysis gives 0x0048402c is two functions: this global's 10-byte dynamic
+// initializer, then the 21-byte constructor at 0x00484036.
+// FUNCTION: STARFLEETOP 0x0048402c
+tSndMgr_None g_00915608;
