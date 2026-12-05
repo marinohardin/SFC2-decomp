@@ -5,6 +5,9 @@
 // FUNCTION: STARFLEETOP 0x00607b42
 std::string g_00c3a5c0 = "MessengerRelayNameC";
 
+// FUNCTION: STARFLEETOP 0x00607b98
+std::string g_00c3a5b0 = "cRaceIcons";
+
 // HYPOTHESIS: the table fn_0060810e builds; its entry type is declared in unsorted/tPanelMgr.cpp.
 struct fn_0060810e_entry;
 
