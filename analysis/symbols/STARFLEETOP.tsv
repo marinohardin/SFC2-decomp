@@ -8906,7 +8906,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005358b0	function	fn_005358b0	tShipStrength				vtable
 0x00535919	function	fn_00535919		??6tOutput@nDataStore@@QAEAAV01@K@Z	add		none
 0x0053593a	function	fn_0053593a	tShipStrength				vtable
-0x00535998	function	fn_00535998					none
+0x00535998	function	fn_00535998		??5tInput@nDataStore@@QAEAAV01@AAJ@Z	add		none
 0x005359b6	function	fn_005359b6					none
 0x00535a23	function	fn_00535a23					none
 0x00535a47	function	fn_00535a47					none
@@ -12852,18 +12852,18 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b61b0	function	fn_005b61b0					none
 0x005b61ed	function	fn_005b61ed					none
 0x005b6229	function	fn_005b6229					none
-0x005b627d	function	tDistanceToEmpireBase::tDistanceToEmpireBase	tDistanceToEmpireBase				rtti
-0x005b62f2	function	tDistanceToEmpireBase::scalar_deleting_destructor	tDistanceToEmpireBase				rtti
-0x005b630e	function	tDistanceToEmpireBase::tDistanceToEmpireBase	tDistanceToEmpireBase				rtti
-0x005b6376	function	tDistanceToEmpireBase::tDistanceToEmpireBase	tDistanceToEmpireBase				rtti
-0x005b63e9	function	fn_005b63e9					none
-0x005b644e	function	tDistanceToEmpireBase::~tDistanceToEmpireBase	tDistanceToEmpireBase				rtti
-0x005b649e	function	fn_005b649e					none
-0x005b64bb	function	fn_005b64bb					none
-0x005b64dc	function	fn_005b64dc					none
-0x005b64f9	function	fn_005b64f9					none
+0x005b627d	function	tDistanceToEmpireBase::tDistanceToEmpireBase	tDistanceToEmpireBase	??0tDistanceToEmpireBase@@QAE@XZ	claim		rtti
+0x005b62f2	function	tDistanceToEmpireBase::scalar_deleting_destructor	tDistanceToEmpireBase	??_GtDistanceToEmpireBase@@UAEPAXI@Z	claim		rtti
+0x005b630e	function	tDistanceToEmpireBase::tDistanceToEmpireBase	tDistanceToEmpireBase	??0tDistanceToEmpireBase@@QAE@JJ@Z	claim		rtti
+0x005b6376	function	tDistanceToEmpireBase::tDistanceToEmpireBase	tDistanceToEmpireBase	??0tDistanceToEmpireBase@@QAE@ABV0@@Z	claim		rtti
+0x005b63e9	function	fn_005b63e9		?fn_005b63e9@tDistanceToEmpireBase@@QAEXABV1@@Z	add		none
+0x005b644e	function	tDistanceToEmpireBase::~tDistanceToEmpireBase	tDistanceToEmpireBase	??1tDistanceToEmpireBase@@UAE@XZ	claim		rtti
+0x005b649e	function	fn_005b649e		?fn_005b649e@tDistanceToEmpireBase@@QAEJXZ	claim		none
+0x005b64bb	function	fn_005b64bb		?fn_005b64bb@tDistanceToEmpireBase@@QAEXM@Z	claim		none
+0x005b64dc	function	fn_005b64dc		?fn_005b64dc@tDistanceToEmpireBase@@QAEJXZ	claim		none
+0x005b64f9	function	fn_005b64f9		?fn_005b64f9@tDistanceToEmpireBase@@QAEXJ@Z	claim		none
 0x005b651a	function	fn_005b651a	tDistanceToEmpireBase				vtable
-0x005b6579	function	fn_005b6579	tDistanceToEmpireBase				vtable
+0x005b6579	function	fn_005b6579	tDistanceToEmpireBase	?StreamIn@tDistanceToEmpireBase@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x005b65f8	function	tEmpireEconomicStatus::tEmpireEconomicStatus	tEmpireEconomicStatus				rtti
 0x005b666d	function	tEmpireEconomicStatus::scalar_deleting_destructor	tEmpireEconomicStatus				rtti
 0x005b6689	function	tEmpireEconomicStatus::tEmpireEconomicStatus	tEmpireEconomicStatus				rtti
@@ -14235,14 +14235,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e1d92	function	fn_005e1d92					none
 0x005e1dc8	function	fn_005e1dc8					none
 0x005e1df2	function	fn_005e1df2					none
-0x005e1e24	function	tAnimationIterator::tAnimationIterator	tAnimationIterator				rtti
+0x005e1e24	function	tAnimationIterator::tAnimationIterator	tAnimationIterator	??0tAnimationIterator@@QAE@XZ	add		rtti
 0x005e1e2d	function	tAnimationIterator::scalar_deleting_destructor	tAnimationIterator				rtti
 0x005e1e49	function	tAnimationIterator::~tAnimationIterator	tAnimationIterator				rtti
-0x005e1e50	function	tOscillatingAnimationIterator::tOscillatingAnimationIterator	tOscillatingAnimationIterator				rtti
-0x005e1e70	function	tOscillatingAnimationIterator::scalar_deleting_destructor	tOscillatingAnimationIterator				rtti
-0x005e1e8c	function	tOscillatingAnimationIterator::~tOscillatingAnimationIterator	tOscillatingAnimationIterator				rtti
-0x005e1e97	function	fn_005e1e97					none
-0x005e1eb6	function	fn_005e1eb6	tOscillatingAnimationIterator				vtable
+0x005e1e50	function	tOscillatingAnimationIterator::tOscillatingAnimationIterator	tOscillatingAnimationIterator	??0tOscillatingAnimationIterator@@QAE@XZ	claim		rtti
+0x005e1e70	function	tOscillatingAnimationIterator::scalar_deleting_destructor	tOscillatingAnimationIterator	??_GtOscillatingAnimationIterator@@UAEPAXI@Z	claim		rtti
+0x005e1e8c	function	tOscillatingAnimationIterator::~tOscillatingAnimationIterator	tOscillatingAnimationIterator	??1tOscillatingAnimationIterator@@UAE@XZ	claim		rtti
+0x005e1e97	function	fn_005e1e97		?fn_005e1e97@tOscillatingAnimationIterator@@QAEXJJJ@Z	claim		none
+0x005e1eb6	function	fn_005e1eb6	tOscillatingAnimationIterator	?fn_005e1eb6@tOscillatingAnimationIterator@@UAEXXZ	claim		vtable
 0x005e20d3	function	fn_005e20d3					none
 0x005e2106	function	fn_005e2106					none
 0x005e2139	function	fn_005e2139					none
