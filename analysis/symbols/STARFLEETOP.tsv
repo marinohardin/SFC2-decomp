@@ -7250,7 +7250,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f28e3	function	fn_004f28e3	tFx_ESGLance				vtable
 0x004f294c	function	fn_004f294c					none
 0x004f29e1	function	tFx_Explosion::tFx_Explosion	tFx_Explosion				rtti
-0x004f2a10	function	fn_004f2a10	tFx_Explosion				vtable
+0x004f2a10	function	fn_004f2a10	tFx_Explosion	?vfunction12@tFx_Explosion@@UAEXABUtPoint3@@JJ@Z	claim		vtable
 0x004f2a4a	function	fn_004f2a4a					none
 0x004f2c50	function	fn_004f2c50	tFx_Explosion				vtable
 0x004f2cb9	function	fn_004f2cb9					none
