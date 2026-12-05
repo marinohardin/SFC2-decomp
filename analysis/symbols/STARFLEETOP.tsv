@@ -14403,7 +14403,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e506f	function	tMetaClientMapPanel::~tMetaClientMapPanel	tMetaClientMapPanel				rtti
 0x005e51db	function	fn_005e51db	tMetaClientMapPanel				vtable
 0x005e5296	function	fn_005e5296	tMetaClientMapPanel				vtable
-0x005e5430	function	fn_005e5430					none
+0x005e5430	function	fn_005e5430		?fn_005e5430@tMetaClientMapPanel@@QAEXPAPAVtTurnBreak@nAsyncClientMapProcedures@@@Z	claim		none
 0x005e5497	function	fn_005e5497					none
 0x005e54fb	function	fn_005e54fb					none
 0x005e555f	function	fn_005e555f					none
