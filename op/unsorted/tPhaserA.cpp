@@ -45,3 +45,15 @@ float tPhaserA::vfunction143(char param_1, unsigned char param_2)
         return 2.0f;
     return 0.0f;
 }
+
+// HYPOTHESIS: a third constant after the two above, 2.0 by its use; name not known.
+extern const float g_007a82c0;
+
+// FUNCTION: STARFLEETOP 0x004e4727
+float tPhaserA::vfunction142(char param_1, unsigned char param_2)
+{
+    // HYPOTHESIS: param_2 (ret 8) is unused, as in vfunction143.
+    if (param_1 == -1 || (param_1 < field_e8 && param_1 < vfunction106()))
+        return g_007a82c0;
+    return 0.0f;
+}
