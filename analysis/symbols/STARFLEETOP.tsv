@@ -13358,7 +13358,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c89a2	function	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse::scalar_deleting_destructor	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse				rtti
 0x005c89be	function	nChat::tServerInfo::~tServerInfo	nChat::tServerInfo				rtti
 0x005c8a22	function	fn_005c8a22					none
-0x005c8a7b	function	nChat::tChannelSeed::tChannelSeed	nChat::tChannelSeed				rtti
+0x005c8a7b	function	nChat::tChannelSeed::tChannelSeed	nChat::tChannelSeed	??0tChannelSeed@nChat@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		rtti
 0x005c8ab2	function	fn_005c8ab2	nChat::tChannelSeed				vtable
 0x005c8acd	function	fn_005c8acd					none
 0x005c8b61	function	fn_005c8b61					none
