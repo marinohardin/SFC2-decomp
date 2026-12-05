@@ -47,12 +47,12 @@ public:
 	virtual void vfunction48();
 	virtual void vfunction49();
 	virtual void vfunction50();
-	virtual void vfunction51();
+	virtual void vfunction51( int value );
 	virtual void vfunction52();
 	virtual void vfunction53();
 	virtual void vfunction54();
-	virtual void vfunction55();
-	virtual void vfunction56();
+	virtual void vfunction55( int value );
+	virtual void vfunction56( int value );
 
 	// HYPOTHESIS: overrides, at the addresses of the analysis: vfunction20 0x0068a260,
 	// vfunction21 0x00687fc0, vfunction37 0x0068a250, vfunction48 0x00688160, vfunction49
@@ -74,7 +74,7 @@ public:
 	int field_114;	// 0 in the constructor
 	int field_118;	// 0 in the constructor
 	int field_11C;	// 0 in the constructor
-	int field_120;	// not written by the constructor
+	unsigned char field_120;	// HYPOTHESIS: selects the horizontal axis when nonzero.
 };
 
 typedef char tSlider_size_is_0x124[ sizeof( tSlider ) == 0x124 ? 1 : -1 ];
