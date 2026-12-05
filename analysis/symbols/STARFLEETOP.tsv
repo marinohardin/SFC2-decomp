@@ -13589,8 +13589,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cf6d4	function	nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeResponse::~tServerChallengeResponse	nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeResponse				rtti
 0x005cf70b	function	nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeResponse::scalar_deleting_destructor	nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeResponse				rtti
 0x005cf748	function	tMemberCallback<nAsyncSecurityProcedures::tDisconnectAuthenticatedClient,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncSecurityProcedures::tDisconnectAuthenticatedClient,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncSecurityProcedures::tDisconnectAuthenticatedClient,nDataStore::tBuffer_const*>				rtti
-0x005cf7b0	function	nAsyncSecurityProcedures::tDisconnectAuthenticatedClient::scalar_deleting_destructor	nAsyncSecurityProcedures::tDisconnectAuthenticatedClient				rtti
-0x005cf7cc	function	nAsyncSecurityProcedures::tDisconnectAuthenticatedClient::~tDisconnectAuthenticatedClient	nAsyncSecurityProcedures::tDisconnectAuthenticatedClient				rtti
+0x005cf7b0	function	nAsyncSecurityProcedures::tDisconnectAuthenticatedClient::scalar_deleting_destructor	nAsyncSecurityProcedures::tDisconnectAuthenticatedClient	??_GtDisconnectAuthenticatedClient@nAsyncSecurityProcedures@@UAEPAXI@Z	claim		rtti
+0x005cf7cc	function	nAsyncSecurityProcedures::tDisconnectAuthenticatedClient::~tDisconnectAuthenticatedClient	nAsyncSecurityProcedures::tDisconnectAuthenticatedClient	??1tDisconnectAuthenticatedClient@nAsyncSecurityProcedures@@UAE@XZ	claim		rtti
 0x005cf7d7	function	fn_005cf7d7					none
 0x005cf874	function	tMemberCallback<nAsyncSecurityProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncSecurityProcedures::tInitialize,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncSecurityProcedures::tInitialize,nDataStore::tBuffer_const*>				rtti
 0x005cf8e2	function	nAsyncSecurityProcedures::tInitialize::scalar_deleting_destructor	nAsyncSecurityProcedures::tInitialize	??_GtInitialize@nAsyncSecurityProcedures@@UAEPAXI@Z	claim		rtti
