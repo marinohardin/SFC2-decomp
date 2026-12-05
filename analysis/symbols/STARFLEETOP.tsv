@@ -4482,7 +4482,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00493f1a	function	fn_00493f1a	tMultiPPDPanel				vtable
 0x004940c1	function	fn_004940c1	tMultiFusionPanel				vtable
 0x00494175	function	fn_00494175	tMultiFusionPanel				vtable
-0x004941a7	function	fn_004941a7	tMultiFusionPanel				vtable
+0x004941a7	function	fn_004941a7	tMultiFusionPanel	?fn_004941a7@tMultiFusionPanel@@UAEXXZ	claim		vtable
 0x004941d7	function	fn_004941d7	tMultiFusionPanel				vtable
 0x0049437e	function	fn_0049437e	tMultiHellborePanel				vtable
 0x00494443	function	fn_00494443	tMultiHellborePanel				vtable
