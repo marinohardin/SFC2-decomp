@@ -8211,7 +8211,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051c7e3	function	fn_0051c7e3					none
 0x0051c81f	function	fn_0051c81f					none
 0x0051cb40	function	fn_0051cb40					none
-0x0051cb7d	function	fn_0051cb7d					none
+0x0051cb7d	function	fn_0051cb7d		?assign@?$vector@PAXV?$allocator@PAX@std@@@std@@QAEXPBQAX0@Z	add		none
 0x0051cba1	function	fn_0051cba1		?reserve@?$vector@UtObject_0051e3ac_entry@@V?$allocator@UtObject_0051e3ac_entry@@@std@@@std@@QAEXI@Z	callers		none
 0x0051cc3b	function	fn_0051cc3b		?push_back@?$vector@UtObject_0051e3ac_entry@@V?$allocator@UtObject_0051e3ac_entry@@@std@@@std@@QAEXABUtObject_0051e3ac_entry@@@Z	callers		none
 0x0051cc4c	function	fn_0051cc4c					none
@@ -8338,7 +8338,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00521c58	function	tAIDesignateTargetsCalcResult::tAIDesignateTargetsCalcResult	tAIDesignateTargetsCalcResult	??0tAIDesignateTargetsCalcResult@@QAE@XZ	claim		rtti
 0x00521ca0	function	tAIDesignateTargetsCalcResult::scalar_deleting_destructor	tAIDesignateTargetsCalcResult				rtti
 0x00521cbc	function	tAIDesignateTargetsCalcResult::~tAIDesignateTargetsCalcResult	tAIDesignateTargetsCalcResult	??1tAIDesignateTargetsCalcResult@@UAE@XZ	claim		rtti
-0x00521cfb	function	tAIDesignateTargetsCalcResult::tAIDesignateTargetsCalcResult	tAIDesignateTargetsCalcResult				rtti
+0x00521cfb	function	tAIDesignateTargetsCalcResult::tAIDesignateTargetsCalcResult	tAIDesignateTargetsCalcResult	??0tAIDesignateTargetsCalcResult@@QAE@PBV?$vector@PAXV?$allocator@PAX@std@@@std@@@Z	claim		rtti
 0x00521d73	function	fn_00521d73		?fn_00521d73@tObject_00521d73@@QAEXH@Z	claim		none
 0x00521db5	function	fn_00521db5		?fn_00521db5@fn_00521db5_owner@@QAEXHH@Z	claim		none
 0x00521dd9	function	fn_00521dd9		?fn_00521dd9@fn_00521dd9_owner@@QAEXXZ	claim		none

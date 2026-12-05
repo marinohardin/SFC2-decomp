@@ -21,6 +21,7 @@ class tAIDesignateTargetsCalcResult : public tCalculationData
 {
 public:
 	tAIDesignateTargetsCalcResult();
+	tAIDesignateTargetsCalcResult(const std::vector<void*>* targets);
 
 	fn_005717f7_vector field_08[2];
 };
@@ -36,3 +37,15 @@ tAIDesignateTargetsCalcResult::tAIDesignateTargetsCalcResult()
 // declarations but is left unclaimed: with no destructor definition there is nothing to stack on.
 
 // FUNCTION: STARFLEETOP 0x00521cbc ??1tAIDesignateTargetsCalcResult@@UAE@XZ
+
+// HYPOTHESIS: the argument points at two vectors of pointers, one for each member, and the
+// unnamed callee 0x0051cb7d is the library vector's range assign. The relocation to the vector's
+// default constructor closure (0x0052132e) differs only in name, as in 0x00521c58.
+// FUNCTION: STARFLEETOP 0x00521cfb
+tAIDesignateTargetsCalcResult::tAIDesignateTargetsCalcResult(const std::vector<void*>* targets)
+	: tCalculationData(2)
+{
+	// MATCH-ONLY: the library vector that the fn_005717f7_vector members stand for.
+	for (int i = 0; i < 2; i++)
+		((std::vector<void*>*)&field_08[i])->assign(targets[i].begin(), targets[i].end());
+}
