@@ -12760,8 +12760,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b26cc	function	fn_005b26cc					none
 0x005b26d8	function	fn_005b26d8					none
 0x005b26e4	function	tMemberCallback<nAsyncMapProcedures::tProcessMap,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tProcessMap,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tProcessMap,nDataStore::tBuffer_const*>	??0tMemberCallback_tProcessMap@@QAE@PAX@Z	callers		rtti
-0x005b274c	function	nAsyncMapProcedures::tProcessMap::scalar_deleting_destructor	nAsyncMapProcedures::tProcessMap				rtti
-0x005b2768	function	nAsyncMapProcedures::tProcessMap::~tProcessMap	nAsyncMapProcedures::tProcessMap				rtti
+0x005b274c	function	nAsyncMapProcedures::tProcessMap::scalar_deleting_destructor	nAsyncMapProcedures::tProcessMap	??_GtProcessMap@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005b2768	function	nAsyncMapProcedures::tProcessMap::~tProcessMap	nAsyncMapProcedures::tProcessMap	??1tProcessMap@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005b2773	function	fn_005b2773					none
 0x005b27d9	function	tMemberCallback<nAsyncMapProcedures::tRandomNews,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tRandomNews,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tRandomNews,nDataStore::tBuffer_const*>	??0tMemberCallback_fn_005c18d7@@QAE@PAVtMapRelayS@@PAX@Z	callers		rtti
 0x005b2847	function	nAsyncMapProcedures::tRandomNews::scalar_deleting_destructor	nAsyncMapProcedures::tRandomNews				rtti
