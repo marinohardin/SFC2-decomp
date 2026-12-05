@@ -16,3 +16,16 @@ void* __fastcall fn_004309ad( void* object )
 	p[9] = 0;
 	return object;
 }
+
+// HYPOTHESIS: the object at 0x008f5b08, whose constructor is at 0x00430ae7; no constructor,
+// vtable or symbol names its class, and only the constructor is declared. tNetControl.cpp reads
+// the strings at 0x008f5b08 and 0x008f5b14 and the fields up to 0x008f5b90, which probably lie
+// inside it.
+class fn_00430ae7_Object
+{
+public:
+	fn_00430ae7_Object();
+};
+
+// FUNCTION: STARFLEETOP 0x00430a0c
+fn_00430ae7_Object g_008f5b08;
