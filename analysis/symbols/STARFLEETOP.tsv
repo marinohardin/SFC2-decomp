@@ -11257,8 +11257,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005735f4	function	fn_005735f4					none
 0x0057362c	function	fn_0057362c					none
 0x005736ab	function	fn_005736ab					none
-0x00573710	function	nAsyncDatabaseProcedure::tKillNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tKillNews				rtti
-0x0057372c	function	nAsyncDatabaseProcedure::tKillNews::~tKillNews	nAsyncDatabaseProcedure::tKillNews				rtti
+0x00573710	function	nAsyncDatabaseProcedure::tKillNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tKillNews	??_GtKillNews@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0057372c	function	nAsyncDatabaseProcedure::tKillNews::~tKillNews	nAsyncDatabaseProcedure::tKillNews	??1tKillNews@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00573737	function	fn_00573737					none
 0x0057384c	function	fn_0057384c					none
 0x0057385b	function	fn_0057385b					none
