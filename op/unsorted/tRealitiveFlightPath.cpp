@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <stdlib.h>
+#include "unsorted/tEntityMgr.h"
 
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
@@ -20,6 +21,30 @@ void __fastcall fn_00526ac3(void* p)
 		object[0x878] = 1;
 		*(double*)(object + 0x20) = now;
 	}
+}
+
+// HYPOTHESIS: a method of an unnamed class (ship IDs at +0x10 and +0x87c), written as a
+// __fastcall function like the one above: true when either ship's docking object (slot 76 of its
+// 0xad4 object) holds the other's ID at +0x144.
+// FUNCTION: STARFLEETOP 0x00526adf
+bool __fastcall fn_00526adf(void* p)
+{
+	char* object = (char*)p;
+	tObject_0042496f* ship = (tObject_0042496f*)((tEntityMgr*)&gObject_008e1060)->fn_0042496f(*(int*)(object + 0x10));
+	tObject_0042496f* other = (tObject_0042496f*)((tEntityMgr*)&gObject_008e1060)->fn_0042496f(*(int*)(object + 0x87c));
+	if (ship && other)
+	{
+		char* docking = (char*)ship->field_0xad4->vfunction76();
+		char* otherDocking = (char*)other->field_0xad4->vfunction76();
+		if (docking && otherDocking)
+		{
+			if (*(int*)(docking + 0x144) == *(int*)(object + 0x87c) || *(int*)(otherDocking + 0x144) == *(int*)(object + 0x10))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 // HYPOTHESIS: wraps a 13-bit value (an angle) into 0..0x1fff; the callee pops its argument and
