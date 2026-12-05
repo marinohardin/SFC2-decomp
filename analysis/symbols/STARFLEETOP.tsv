@@ -11284,8 +11284,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005742f4	function	fn_005742f4					none
 0x00574300	function	fn_00574300					none
 0x0057430c	function	fn_0057430c					none
-0x00574371	function	nAsyncDatabaseProcedure::tStoreBattleResult::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreBattleResult				rtti
-0x0057438d	function	nAsyncDatabaseProcedure::tStoreBattleResult::~tStoreBattleResult	nAsyncDatabaseProcedure::tStoreBattleResult				rtti
+0x00574371	function	nAsyncDatabaseProcedure::tStoreBattleResult::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreBattleResult	??_GtStoreBattleResult@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0057438d	function	nAsyncDatabaseProcedure::tStoreBattleResult::~tStoreBattleResult	nAsyncDatabaseProcedure::tStoreBattleResult	??1tStoreBattleResult@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00574398	function	fn_00574398					none
 0x0057444c	function	nAsyncDatabaseProcedure::tAsyncDatabase::tAsyncDatabase	nAsyncDatabaseProcedure::tAsyncDatabase				rtti
 0x00574455	function	nAsyncDatabaseProcedure::tAsyncDatabase::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAsyncDatabase				rtti
