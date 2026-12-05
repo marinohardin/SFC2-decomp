@@ -19,6 +19,43 @@ void tSFCFileDatabaseMgr::SetPath(const std::string& path)
 	tFileDatabaseMgr::SetPath(path);
 }
 
+// MATCH-ONLY: instantiating these two here makes this unit emit its own std::string::append,
+// which differs from the copies unsorted/fn_00406000.cpp and unsorted/fn_0040D63F.cpp claim.
+// Declared as defined elsewhere, so this unit only calls them (0x00461358, 0x00450d17).
+namespace std
+{
+template<> string __cdecl operator+(const string& _L, const string& _R);
+template<> string __cdecl operator+(const string& _L, const char* _R);
+}
+
+// HYPOTHESIS: the free-function form and the types of these two are inferred from the calls;
+// fn_0040503b is declared as in Meta/Servers/Map/MapCtlrS.cpp.
+char fn_0040503b( const std::string& param_1, char* param_2 );
+void fn_0070c770( bool param_1 );
+
+// FUNCTION: STARFLEETOP 0x0057669f
+nDatabase::tDatabase* tSFCFileDatabaseMgr::Load(const tDatabaseInfo& info)
+{
+	std::string saveDirectory = fField14 + kDatabaseSaveDirectory + "\\" + info.fField0c;
+	std::string version = GetVersionInfo(saveDirectory);
+
+	if (fn_0040503b(version, "2.0.0.2"))
+	{
+		m_0x1dc = true;
+		fn_0070c770(true);
+	}
+	else
+	{
+		m_0x1dc = false;
+		fn_0070c770(false);
+	}
+
+	tFileDatabaseMgr::Load(info);
+	fn_00576ad6(&m_0x64, saveDirectory);
+
+	return fField50;
+}
+
 // FUNCTION: STARFLEETOP 0x00576792
 nDatabase::tDatabase* tSFCFileDatabaseMgr::Load(int32 index)
 {

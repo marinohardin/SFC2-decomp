@@ -164,7 +164,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00404ece	function	fn_00404ece		?fn_00404ece@fn_00404ece_Streambuf@@QAEHE@Z	claim		none
 0x00404f00	function	fn_00404f00		?fn_00404f00@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@std@@AAV12@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	claim		none
 0x00404fee	function	fn_00404fee					none
-0x0040503b	function	fn_0040503b					none
+0x0040503b	function	fn_0040503b		?fn_0040503b@@YADABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAD@Z	add		none
 0x0040505e	function	fn_0040505e					none
 0x0040513a	function	fn_0040513a	std::num_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>				vtable
 0x004052e4	function	fn_004052e4	std::num_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>				vtable
@@ -11385,7 +11385,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0057658f	function	tSFCFileDatabaseMgr::~tSFCFileDatabaseMgr	tSFCFileDatabaseMgr	??1tSFCFileDatabaseMgr@@UAE@XZ	claim		rtti
 0x005765dc	function	fn_005765dc	tSFCFileDatabaseMgr	?SetPath@tSFCFileDatabaseMgr@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		vtable
 0x00576602	function	fn_00576602					none
-0x0057669f	function	fn_0057669f	tSFCFileDatabaseMgr				vtable
+0x0057669f	function	fn_0057669f	tSFCFileDatabaseMgr	?Load@tSFCFileDatabaseMgr@@UAEPAVtDatabase@nDatabase@@ABVtDatabaseInfo@tFileDatabaseMgr@3@@Z	claim		vtable
 0x00576792	function	fn_00576792	tSFCFileDatabaseMgr	?Load@tSFCFileDatabaseMgr@@UAEPAVtDatabase@nDatabase@@J@Z	claim		vtable
 0x0057679e	function	fn_0057679e	tSFCFileDatabaseMgr				vtable
 0x00576852	function	fn_00576852	tSFCFileDatabaseMgr				vtable
@@ -20639,7 +20639,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0070c100	function	nDatabase::tStreamDatabaseStorage::SaveBlock	nDatabase::tStreamDatabaseStorage	?SaveBlock@tStreamDatabaseStorage@nDatabase@@IAEXAAV?$basic_ofstream@DU?$char_traits@D@std@@@std@@AAVtBlock@12@@Z	mangled		mangled
 0x0070c400	function	nDatabase::tStreamDatabaseStorage::FindBlockInFreeList	nDatabase::tStreamDatabaseStorage	?FindBlockInFreeList@tStreamDatabaseStorage@nDatabase@@IAE_NAAVtBlock@12@K@Z	mangled		mangled
 0x0070c490	function	nDatabase::tStreamDatabaseStorage::Free	nDatabase::tStreamDatabaseStorage	?Free@tStreamDatabaseStorage@nDatabase@@UAEXVtID@2@@Z	mangled		mangled
-0x0070c770	function	fn_0070c770					none
+0x0070c770	function	fn_0070c770		?fn_0070c770@@YAX_N@Z	add		none
 0x0070c780	function	std::basic_ostream<char,std::char_traits<char>_>::write	std::basic_ostream<char,std::char_traits<char>_>	?write@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@PBDH@Z	mangled		mangled
 0x0070c832	function	fn_0070c832					none
 0x0070c8e0	function	std::basic_ostream<char,std::char_traits<char>_>::seekp	std::basic_ostream<char,std::char_traits<char>_>	?seekp@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@V?$fpos@H@2@@Z	mangled		mangled
