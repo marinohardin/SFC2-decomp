@@ -15163,8 +15163,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fd7f9	function	fn_005fd7f9					none
 0x005fd94e	function	fn_005fd94e					none
 0x005fda5f	function	tMemberCallback<nAsyncClientPlayerProcedures::tGetSupplyDockInfo,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tGetSupplyDockInfo,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tGetSupplyDockInfo,nDataStore::tBuffer_const*>				rtti
-0x005fdae8	function	nAsyncClientPlayerProcedures::tGetSupplyDockInfo::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tGetSupplyDockInfo				rtti
-0x005fdb04	function	nAsyncClientPlayerProcedures::tGetSupplyDockInfo::~tGetSupplyDockInfo	nAsyncClientPlayerProcedures::tGetSupplyDockInfo				rtti
+0x005fdae8	function	nAsyncClientPlayerProcedures::tGetSupplyDockInfo::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tGetSupplyDockInfo	??_GtGetSupplyDockInfo@nAsyncClientPlayerProcedures@@UAEPAXI@Z	claim		rtti
+0x005fdb04	function	nAsyncClientPlayerProcedures::tGetSupplyDockInfo::~tGetSupplyDockInfo	nAsyncClientPlayerProcedures::tGetSupplyDockInfo	??1tGetSupplyDockInfo@nAsyncClientPlayerProcedures@@UAE@XZ	claim		rtti
 0x005fdb0f	function	fn_005fdb0f					none
 0x005fdc04	function	fn_005fdc04					none
 0x005fdd82	function	fn_005fdd82					none
