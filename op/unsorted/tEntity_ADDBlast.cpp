@@ -26,10 +26,15 @@ class tEntity_ADDBlast : public tEntity
 public:
 	virtual ~tEntity_ADDBlast();
 	virtual int vfunction18();	// HYPOTHESIS: overrides tEntity's slot 18, which returns an int
+	virtual void vfunction23();	// HYPOTHESIS: slots 23 and 24 are placeholders that keep the vftable order
+	virtual void vfunction24();
+	virtual void vfunction25(int param_1);
 
 	char field_0x88[8];
 	tFx_ADDBlast *field_0x90;
 	tFx_ADDBlast *field_0x94;
+	char field_0x98[0xc];
+	int field_0xa4;	// HYPOTHESIS: a 4-byte value; slot 25 stores its argument here
 };
 
 // FUNCTION: STARFLEETOP 0x00420e46
@@ -52,4 +57,10 @@ tEntity_ADDBlast::~tEntity_ADDBlast()
 		field_0x94->vfunction10();
 		field_0x94 = 0;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00420f49
+void tEntity_ADDBlast::vfunction25(int param_1)
+{
+	field_0xa4 = param_1;
 }
