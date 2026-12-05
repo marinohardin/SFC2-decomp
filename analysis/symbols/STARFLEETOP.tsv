@@ -3811,7 +3811,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00479a75	function	tState_Namespace_Race::tState_Race::scalar_deleting_destructor	tState_Namespace_Race::tState_Race				rtti
 0x00479a91	function	fn_00479a91					none
 0x00479ad9	function	fn_00479ad9					none
-0x00479ae3	function	tState_RunCampaign::tState_RunCampaign	tState_RunCampaign				rtti
+0x00479ae3	function	tState_RunCampaign::tState_RunCampaign	tState_RunCampaign	??0tState_RunCampaign@@QAE@XZ	add		rtti
 0x00479ba2	function	tState_RunCampaign::scalar_deleting_destructor	tState_RunCampaign				rtti
 0x00479bbe	function	tState_ContCampaign::~tState_ContCampaign	tState_ContCampaign				rtti
 0x00479c44	function	fn_00479c44					none
