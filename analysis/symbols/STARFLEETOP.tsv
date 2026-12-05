@@ -1193,8 +1193,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00424c23	function	tStrMgrCore::~tStrMgrCore	tStrMgrCore	??1tStrMgrCore@@UAE@XZ	callers		rtti
 0x00424c77	thunk	fn_00424c77					none
 0x00424c7c	thunk	fn_00424c7c					none
-0x00424c81	function	tEntityNameManager::scalar_deleting_destructor	tEntityNameManager				rtti
-0x00424c9d	function	tEntityNameManager::~tEntityNameManager	tEntityNameManager				rtti
+0x00424c81	function	tEntityNameManager::scalar_deleting_destructor	tEntityNameManager	??_GtEntityNameManager@@UAEPAXI@Z	claim		rtti
+0x00424c9d	function	tEntityNameManager::~tEntityNameManager	tEntityNameManager	??1tEntityNameManager@@UAE@XZ	claim		rtti
 0x00424ce4	function	fn_00424ce4					none
 0x00424cfa	function	fn_00424cfa					none
 0x00424d0d	function	fn_00424d0d	tEntityNameManager				vtable
