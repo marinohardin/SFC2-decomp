@@ -4474,7 +4474,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00493b19	function	fn_00493b19	tMultiDisruptorPanel				vtable
 0x00493c58	function	fn_00493c58	tMultiESGPanel				vtable
 0x00493ccf	function	fn_00493ccf	tMultiESGPanel				vtable
-0x00493d01	function	fn_00493d01	tMultiESGPanel				vtable
+0x00493d01	function	fn_00493d01	tMultiESGPanel	?fn_00493d01@tMultiESGPanel@@UAEXXZ	claim		vtable
 0x00493d19	function	fn_00493d19	tMultiESGPanel				vtable
 0x00493e01	function	fn_00493e01	tMultiPPDPanel				vtable
 0x00493eb8	function	fn_00493eb8	tMultiPPDPanel				vtable
