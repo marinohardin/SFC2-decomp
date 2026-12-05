@@ -1,6 +1,20 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_004C762F.cpp
-// Functions: 0x004c762f to 0x004c7639, 2 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: only the members the global's generated functions need; the full
+// declaration belongs with the class's own functions.
+class tQuickTipMgr_Base
+{
+public:
+    virtual ~tQuickTipMgr_Base();
+};
+
+class tQuickTipMgr_SFC : public tQuickTipMgr_Base
+{
+public:
+    tQuickTipMgr_SFC();
+    virtual ~tQuickTipMgr_SFC();
+};
+
+// FUNCTION: STARFLEETOP 0x004c762f
+tQuickTipMgr_SFC g_009254a0;
