@@ -117,3 +117,13 @@ int& tAccessPointer< int, int >::operator*()
 	fAccess.Leave();
 	return *result;
 }
+
+// HYPOTHESIS: one more instantiation of the SDK's tAccessPointer destructor, by the same body as
+// 0x00604271; the instantiation written here is arbitrary.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// MATCH-ONLY: the cast names the folded Done by its one symbol, declared on the class above.
+// FUNCTION: STARFLEETOP 0x0060429c
+template<> tAccessPointer< const int, int >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
