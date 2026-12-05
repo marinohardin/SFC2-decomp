@@ -9,6 +9,10 @@
 // FUNCTION: STARFLEETOP 0x0060d529
 std::vector<void*> g_00c3abe8;
 
+// HYPOTHESIS: a vector of pointers used as a stack; the element type is not recovered.
+// FUNCTION: STARFLEETOP 0x0060d577
+std::vector<void*> g_00c3abd0;
+
 // HYPOTHESIS: a 32-bit flag; only the test against zero is seen.
 extern int g_00c3ac3c;
 
@@ -52,10 +56,8 @@ void fn_0060de73(int index)
 		fn_0060de93(g_00c3a8f0[index]);
 }
 
-// HYPOTHESIS: a vector of pointers used as a stack, and the object last handed to
-// fn_0060e2bf; the element type is not recovered. The inlined size test is the library's
+// HYPOTHESIS: the object last handed to fn_0060e2bf. The inlined size test is the library's
 // vector, so the call to 0x00603dee is taken to be its erase (other units call it fn_00603dee).
-extern std::vector<void*> g_00c3abd0;
 extern void* g_00c3ac40;
 
 void fn_0060e2bf(void* p);
