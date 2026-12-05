@@ -1627,7 +1627,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00430ad1	function	fn_00430ad1					none
 0x00430ae7	function	fn_00430ae7					none
 0x00430b87	function	fn_00430b87					none
-0x00430b91	function	tSFCCallback::tSFCCallback	tSFCCallback				rtti
+0x00430b91	function	tSFCCallback::tSFCCallback	tSFCCallback	??0tSFCCallback@@QAE@XZ	add		rtti
 0x00430bce	function	tSFCCallback::scalar_deleting_destructor	tSFCCallback				rtti
 0x00430bea	function	tSFCCallback::~tSFCCallback	tSFCCallback				rtti
 0x00430c52	function	tNetCallback::~tNetCallback	tNetCallback				rtti

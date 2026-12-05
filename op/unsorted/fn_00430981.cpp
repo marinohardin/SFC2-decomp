@@ -35,3 +35,14 @@ fn_00430ae7_Object g_008f5b08;
 // HYPOTHESIS: a global std::vector; the element type is unknown.
 // FUNCTION: STARFLEETOP 0x00430ab4
 std::vector<void*> g_008f5af8;
+
+// HYPOTHESIS: only the constructor is declared. The exe's RTTI class also has a virtual destructor,
+// yet no atexit registration follows this global's initializer, so none is declared here.
+class tSFCCallback
+{
+public:
+	tSFCCallback();
+};
+
+// FUNCTION: STARFLEETOP 0x00430b87
+tSFCCallback g_008f5ac0;
