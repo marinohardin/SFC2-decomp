@@ -14596,8 +14596,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ebedd	function	fn_005ebedd					none
 0x005ebf10	function	fn_005ebf10					none
 0x005ebf29	function	tMemberCallback<nAsyncClientMissionProcedures::tHostNewMissionMsg,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMissionProcedures::tHostNewMissionMsg,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientMissionProcedures::tHostNewMissionMsg,nDataStore::tBuffer_const*>				rtti
-0x005ebf97	function	nAsyncClientMissionProcedures::tHostNewMissionMsg::scalar_deleting_destructor	nAsyncClientMissionProcedures::tHostNewMissionMsg				rtti
-0x005ebfb3	function	nAsyncClientMissionProcedures::tHostNewMissionMsg::~tHostNewMissionMsg	nAsyncClientMissionProcedures::tHostNewMissionMsg				rtti
+0x005ebf97	function	nAsyncClientMissionProcedures::tHostNewMissionMsg::scalar_deleting_destructor	nAsyncClientMissionProcedures::tHostNewMissionMsg	??_GtHostNewMissionMsg@nAsyncClientMissionProcedures@@UAEPAXI@Z	claim		rtti
+0x005ebfb3	function	nAsyncClientMissionProcedures::tHostNewMissionMsg::~tHostNewMissionMsg	nAsyncClientMissionProcedures::tHostNewMissionMsg	??1tHostNewMissionMsg@nAsyncClientMissionProcedures@@UAE@XZ	claim		rtti
 0x005ebfbe	function	fn_005ebfbe					none
 0x005ec09e	function	nStoredProcedureArguments::tPushMatchedMission::tPushMatchedMission	nStoredProcedureArguments::tPushMatchedMission				rtti
 0x005ec118	function	fn_005ec118					none
