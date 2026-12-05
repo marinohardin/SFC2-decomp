@@ -47,6 +47,53 @@ bool __fastcall fn_00526adf(void* p)
 	return false;
 }
 
+// HYPOTHESIS: the type of the 24 elements of 0x58 bytes at +0x38 of tShipFlightPath, copied one by
+// one through 0x00526d57; no class name is known for it, nor whether the callee is its assignment.
+class fn_00526d57_Element
+{
+public:
+	fn_00526d57_Element& operator=(const fn_00526d57_Element& other);
+	char pad_0[0x58];
+};
+
+// HYPOTHESIS: the member types and names; the virtual's name and signature are unknown. The
+// original stores the vtable after the copies, as a compiler-generated copy constructor does, so
+// this constructor was probably not written out.
+class tShipFlightPath
+{
+public:
+	tShipFlightPath(const tShipFlightPath& other);
+	virtual void vfunction1();
+	long field_8;
+	long field_c;
+	long field_10;
+	long field_14;
+	long field_18;
+	double field_20;
+	long field_28;
+	long field_2c;
+	short field_30;
+	long field_34;
+	fn_00526d57_Element field_38[24];
+};
+
+// FUNCTION: STARFLEETOP 0x00526cdc
+tShipFlightPath::tShipFlightPath(const tShipFlightPath& other)
+{
+	field_8 = other.field_8;
+	field_c = other.field_c;
+	field_10 = other.field_10;
+	field_14 = other.field_14;
+	field_18 = other.field_18;
+	field_20 = other.field_20;
+	field_28 = other.field_28;
+	field_2c = other.field_2c;
+	field_30 = other.field_30;
+	field_34 = other.field_34;
+	for (int i = 0; i < 24; i++)
+		field_38[i] = other.field_38[i];
+}
+
 // HYPOTHESIS: wraps a 13-bit value (an angle) into 0..0x1fff; the callee pops its argument and
 // reads no this, so it is written as a __stdcall function.
 // FUNCTION: STARFLEETOP 0x00527012
