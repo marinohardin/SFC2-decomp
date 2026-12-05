@@ -11024,8 +11024,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00569c78	function	nAsyncDatabaseProcedure::tTransactionUpdateStores::~tTransactionUpdateStores	nAsyncDatabaseProcedure::tTransactionUpdateStores	??1tTransactionUpdateStores@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
 0x00569c83	function	fn_00569c83	nAsyncDatabaseProcedure::tTransactionUpdateStores	?fn_00569c83@tTransactionUpdateStores@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x0056a6e2	function	fn_0056a6e2					none
-0x0056a747	function	nAsyncDatabaseProcedure::tUpdateShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tUpdateShips				rtti
-0x0056a763	function	nAsyncDatabaseProcedure::tUpdateShips::~tUpdateShips	nAsyncDatabaseProcedure::tUpdateShips				rtti
+0x0056a747	function	nAsyncDatabaseProcedure::tUpdateShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tUpdateShips	??_GtUpdateShips@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0056a763	function	nAsyncDatabaseProcedure::tUpdateShips::~tUpdateShips	nAsyncDatabaseProcedure::tUpdateShips	??1tUpdateShips@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x0056a76e	function	fn_0056a76e					none
 0x0056a91b	function	nAsyncDatabaseProcedure::tCloseBids::~tCloseBids	nAsyncDatabaseProcedure::tCloseBids				rtti
 0x0056a9ae	function	nAsyncDatabaseProcedure::tCloseBids::scalar_deleting_destructor	nAsyncDatabaseProcedure::tCloseBids				rtti
