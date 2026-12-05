@@ -10918,8 +10918,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0056561e	function	nStoredProcedureArguments::tMetaMapHexRequest::tMetaMapHexResponse::~tMetaMapHexResponse	nStoredProcedureArguments::tMetaMapHexRequest::tMetaMapHexResponse				fid
 0x00565653	function	nStoredProcedureArguments::tMetaMapHexRequest::tMetaMapHexResponse::scalar_deleting_destructor	nStoredProcedureArguments::tMetaMapHexRequest::tMetaMapHexResponse				fid
 0x00565690	function	fn_00565690					none
-0x005656f5	function	nAsyncDatabaseProcedure::tGetPoliticalTensionMatrix::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetPoliticalTensionMatrix				rtti
-0x00565711	function	nAsyncDatabaseProcedure::tGetPoliticalTensionMatrix::~tGetPoliticalTensionMatrix	nAsyncDatabaseProcedure::tGetPoliticalTensionMatrix				rtti
+0x005656f5	function	nAsyncDatabaseProcedure::tGetPoliticalTensionMatrix::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetPoliticalTensionMatrix	??_GtGetPoliticalTensionMatrix@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00565711	function	nAsyncDatabaseProcedure::tGetPoliticalTensionMatrix::~tGetPoliticalTensionMatrix	nAsyncDatabaseProcedure::tGetPoliticalTensionMatrix	??1tGetPoliticalTensionMatrix@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x0056571c	function	fn_0056571c	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure_GetPoliticalTensionMatrix	?fn_0056571c@tAsyncDatabaseProcedure_GetPoliticalTensionMatrix@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x005658b1	function	fn_005658b1					none
 0x00565907	function	fn_00565907					none

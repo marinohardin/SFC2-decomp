@@ -1,6 +1,23 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncDatabaseProcedure__tGetPoliticalTensionMatrix.cpp
-// Functions: 0x005656f5 to 0x00565711, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+
+namespace nAsyncDatabaseProcedure
+{
+
+// HYPOTHESIS: RTTI names the class; only the destructor is declared so far.
+class tGetPoliticalTensionMatrix : public tAsyncDatabaseProcedure
+{
+public:
+	virtual ~tGetPoliticalTensionMatrix();
+};
+
+}
+
+using namespace nAsyncDatabaseProcedure;
+
+// The original's body is empty: the bytes are the vtable store and the jump to the base
+// destructor.
+// FUNCTION: STARFLEETOP 0x005656f5
+// FUNCTION: STARFLEETOP 0x00565711
+tGetPoliticalTensionMatrix::~tGetPoliticalTensionMatrix()
+{
+}
