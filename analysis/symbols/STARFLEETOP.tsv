@@ -12631,8 +12631,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ac128	function	nAsyncMapProcedures::tGetNearestBase::~tGetNearestBase	nAsyncMapProcedures::tGetNearestBase				rtti
 0x005ac17b	function	fn_005ac17b					none
 0x005ac284	function	tMemberCallback<nAsyncMapProcedures::tGetPoliticalTension,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tGetPoliticalTension,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tGetPoliticalTension,nDataStore::tBuffer_const*>	??0tMemberCallback_tGetPoliticalTension@@QAE@PAX@Z	callers		rtti
-0x005ac318	function	nAsyncMapProcedures::tGetPoliticalTension::scalar_deleting_destructor	nAsyncMapProcedures::tGetPoliticalTension				rtti
-0x005ac334	function	nAsyncMapProcedures::tGetPoliticalTension::~tGetPoliticalTension	nAsyncMapProcedures::tGetPoliticalTension				rtti
+0x005ac318	function	nAsyncMapProcedures::tGetPoliticalTension::scalar_deleting_destructor	nAsyncMapProcedures::tGetPoliticalTension	??_GtGetPoliticalTension@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005ac334	function	nAsyncMapProcedures::tGetPoliticalTension::~tGetPoliticalTension	nAsyncMapProcedures::tGetPoliticalTension	??1tGetPoliticalTension@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005ac33f	function	fn_005ac33f					none
 0x005ac452	function	tMemberCallback<nAsyncMapProcedures::tGetPoliticalTensionMatrix,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tGetPoliticalTensionMatrix,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tGetPoliticalTensionMatrix,nDataStore::tBuffer_const*>	??0tMemberCallback_tGetPoliticalTensionMatrix@@QAE@PAX@Z	callers		rtti
 0x005ac4ba	function	nAsyncMapProcedures::tGetPoliticalTensionMatrix::scalar_deleting_destructor	nAsyncMapProcedures::tGetPoliticalTensionMatrix				rtti
