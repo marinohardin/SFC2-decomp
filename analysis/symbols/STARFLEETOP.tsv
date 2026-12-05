@@ -12572,8 +12572,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005aa434	function	fn_005aa434					none
 0x005aa525	function	fn_005aa525					none
 0x005aa5dd	function	tMemberCallback<nAsyncMapProcedures::tCorrectBaseAIBug,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tCorrectBaseAIBug,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tCorrectBaseAIBug,nDataStore::tBuffer_const*>	??0tMemberCallback_fn_005c195f@@QAE@PAVtMapRelayS@@PAX@Z	callers		rtti
-0x005aa6e6	function	nAsyncMapProcedures::tCorrectBaseAIBug::scalar_deleting_destructor	nAsyncMapProcedures::tCorrectBaseAIBug				rtti
-0x005aa702	function	nAsyncMapProcedures::tCorrectBaseAIBug::~tCorrectBaseAIBug	nAsyncMapProcedures::tCorrectBaseAIBug				rtti
+0x005aa6e6	function	nAsyncMapProcedures::tCorrectBaseAIBug::scalar_deleting_destructor	nAsyncMapProcedures::tCorrectBaseAIBug	??_GtCorrectBaseAIBug@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005aa702	function	nAsyncMapProcedures::tCorrectBaseAIBug::~tCorrectBaseAIBug	nAsyncMapProcedures::tCorrectBaseAIBug	??1tCorrectBaseAIBug@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005aa70d	function	fn_005aa70d					none
 0x005aa7e8	function	fn_005aa7e8					none
 0x005aabeb	function	fn_005aabeb					none
