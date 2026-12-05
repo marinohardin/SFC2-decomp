@@ -944,8 +944,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041b386	function	fn_0041b386					none
 0x0041b528	function	fn_0041b528					none
 0x0041b657	function	tEntity_ShipPiece::tEntity_ShipPiece	tEntity_ShipPiece				rtti
-0x0041b898	function	tEntity_ShipPiece::scalar_deleting_destructor	tEntity_ShipPiece				rtti
-0x0041b8b4	function	tEntity_ShipPiece::~tEntity_ShipPiece	tEntity_ShipPiece				rtti
+0x0041b898	function	tEntity_ShipPiece::scalar_deleting_destructor	tEntity_ShipPiece	??_GtEntity_ShipPiece@@UAEPAXI@Z	claim		rtti
+0x0041b8b4	function	tEntity_ShipPiece::~tEntity_ShipPiece	tEntity_ShipPiece	??1tEntity_ShipPiece@@UAE@XZ	claim		rtti
 0x0041b900	function	fn_0041b900	tEntity_ShipPiece				vtable
 0x0041ba0f	function	fn_0041ba0f	tEntity_ShipPiece				vtable
 0x0041bab6	function	fn_0041bab6					none
