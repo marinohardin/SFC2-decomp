@@ -25,6 +25,7 @@ std::string g_00c38db0 = "mapdown";
 std::string g_00c38da0 = "mapright";
 
 // HYPOTHESIS: a global std::string at 0x00c38d90; its name is not known.
+// FUNCTION: STARFLEETOP 0x005e229e
 // FUNCTION: STARFLEETOP 0x005e226b
 std::string g_00c38d90 = "mapleft";
 
