@@ -26,12 +26,14 @@ public:
 	void fn_00407dcc( long value );
 	void fn_00407dd9( long value );
 	void fn_00407de6( long value );
+	void fn_00407df3( long value );
 
 	char m_00[0x658];
 	long m_658;
 	long m_65c;
 	long m_660;
 	long m_664;
+	long m_668;
 };
 
 // FUNCTION: STARFLEETOP 0x00407d98
@@ -65,4 +67,10 @@ void fn_00407db2_Object::fn_00407dd9( long value )
 void fn_00407db2_Object::fn_00407de6( long value )
 {
 	m_664 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x00407df3
+void fn_00407db2_Object::fn_00407df3( long value )
+{
+	m_668 = value;
 }
