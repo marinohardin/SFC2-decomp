@@ -8618,7 +8618,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00529a4f	function	tMetaLocationSpec::tMetaLocationSpec	tMetaLocationSpec	??0tMetaLocationSpec@@QAE@XZ	claim		claim
 0x00529a75	function	nStoredProcedureArguments::tMetaMapSizeRequest::tResponse::scalar_deleting_destructor	nStoredProcedureArguments::tMetaMapSizeRequest::tResponse	?scalar_deleting_destructor@tResponse@tMetaMapSizeRequest@nStoredProcedureArguments@@QAEPAV123@E@Z	claim		claim
 0x00529a91	function	tMetaLocationSpec::tMetaLocationSpec	tMetaLocationSpec	??0tMetaLocationSpec@@QAE@JJJ@Z	claim		rtti
-0x00529abc	function	tMetaLocationSpec::tMetaLocationSpec	tMetaLocationSpec				rtti
+0x00529abc	function	tMetaLocationSpec::tMetaLocationSpec	tMetaLocationSpec	??0tMetaLocationSpec@@QAE@ABV0@@Z	claim		rtti
 0x00529af9	function	tMetaLocationSpec::operator=	tMetaLocationSpec	??4tMetaLocationSpec@@QAEAAV0@ABV0@@Z	mangled		mangled
 0x00529b18	function	fn_00529b18	tMetaLocationSpec				vtable
 0x00529b3b	function	fn_00529b3b	tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension				vtable

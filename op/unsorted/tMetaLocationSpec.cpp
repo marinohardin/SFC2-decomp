@@ -12,3 +12,9 @@ tMetaLocationSpec::tMetaLocationSpec( int32 range, int32 who, int32 object ) :
 	fLocationObjectFlags( object )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x00529abc
+tMetaLocationSpec::tMetaLocationSpec( const tMetaLocationSpec& aMetaLocationSpec )
+{
+	*this = aMetaLocationSpec;
+}
