@@ -17,6 +17,11 @@ public:
 	char field_0x1bc;
 	char field_0x1bd;
 	char field_0x1be;
+
+	// HYPOTHESIS: vfunction67 only holds the slot after tPhysicalEntity's last one, and may belong
+	// to an intermediate base; its signature is not known. vfunction68 stores the byte at 0x1be.
+	virtual void vfunction67();
+	virtual void vfunction68(char param_1);
 };
 
 // FUNCTION: STARFLEETOP 0x00411a0b
@@ -33,4 +38,10 @@ tEntity_Astral_Edge_O_Space::tEntity_Astral_Edge_O_Space()
 int tEntity_Astral_Edge_O_Space::vfunction18()
 {
 	return 0x19;
+}
+
+// FUNCTION: STARFLEETOP 0x00411a3e
+void tEntity_Astral_Edge_O_Space::vfunction68(char param_1)
+{
+	field_0x1be = param_1;
 }
