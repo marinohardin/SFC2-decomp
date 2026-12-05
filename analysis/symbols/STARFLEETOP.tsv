@@ -4684,7 +4684,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049d670	function	fn_0049d670					none
 0x0049d73c	thunk	fn_0049d73c					none
 0x0049d741	function	tMirakRedicle::tMirakRedicle_Constructor_or_Destructor	tMirakRedicle				rtti
-0x0049d76d	function	fn_0049d76d					none
+0x0049d76d	function	fn_0049d76d		?fn_0049d76d@@YAXXZ	claim		none
 0x0049d798	function	fn_0049d798	tMirakRedicle				vtable
 0x0049e0a4	function	fn_0049e0a4					none
 0x0049e131	thunk	fn_0049e131					none
