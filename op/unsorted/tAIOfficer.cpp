@@ -8,3 +8,9 @@ tAIOfficer::tAIOfficer(int aParam)
 	: fShipID(aParam), fField08(true), fField0c(1.0f), fField10(0)
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0051a084
+// FUNCTION: STARFLEETOP 0x0051a0a0
+tAIOfficer::~tAIOfficer()
+{
+}
