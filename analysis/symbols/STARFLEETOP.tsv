@@ -8438,7 +8438,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005241ee	function	tCommandTacticOverrun::tCommandTacticOverrun	tCommandTacticOverrun	??0tCommandTacticOverrun@@QAE@HH@Z	claim		rtti
 0x0052420f	function	fn_0052420f	tCommandTacticOverrun	?vfunction1@tCommandTacticOverrun@@UAEHXZ	claim		vtable
 0x0052424e	function	tCommandTacticSnipe::tCommandTacticSnipe	tCommandTacticSnipe	??0tCommandTacticSnipe@@QAE@HH@Z	claim		rtti
-0x0052426f	function	fn_0052426f	tCommandTacticSnipe				vtable
+0x0052426f	function	fn_0052426f	tCommandTacticSnipe	?vfunction1@tCommandTacticSnipe@@UAEHXZ	claim		vtable
 0x005242ae	function	tCommandAttackTillDead::tCommandAttackTillDead	tCommandAttackTillDead				rtti
 0x005242cf	function	fn_005242cf	tCommandAttackTillDead				vtable
 0x0052430e	function	tCommandDestination::tCommandDestination	tCommandDestination	??0tCommandDestination@@QAE@VtObject_00412f08@@_NH@Z	callers		rtti

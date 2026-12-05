@@ -18,3 +18,9 @@ tCommandTacticSnipe::tCommandTacticSnipe(int param_1, int param_2)
 {
 	field_10 = param_1;
 }
+
+// FUNCTION: STARFLEETOP 0x0052426f
+int tCommandTacticSnipe::vfunction1()
+{
+	return (int)new tCommandTacticSnipe(*this);
+}
