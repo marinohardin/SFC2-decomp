@@ -12635,8 +12635,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ac334	function	nAsyncMapProcedures::tGetPoliticalTension::~tGetPoliticalTension	nAsyncMapProcedures::tGetPoliticalTension	??1tGetPoliticalTension@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005ac33f	function	fn_005ac33f					none
 0x005ac452	function	tMemberCallback<nAsyncMapProcedures::tGetPoliticalTensionMatrix,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tGetPoliticalTensionMatrix,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tGetPoliticalTensionMatrix,nDataStore::tBuffer_const*>	??0tMemberCallback_tGetPoliticalTensionMatrix@@QAE@PAX@Z	callers		rtti
-0x005ac4ba	function	nAsyncMapProcedures::tGetPoliticalTensionMatrix::scalar_deleting_destructor	nAsyncMapProcedures::tGetPoliticalTensionMatrix				rtti
-0x005ac4d6	function	nAsyncMapProcedures::tGetPoliticalTensionMatrix::~tGetPoliticalTensionMatrix	nAsyncMapProcedures::tGetPoliticalTensionMatrix				rtti
+0x005ac4ba	function	nAsyncMapProcedures::tGetPoliticalTensionMatrix::scalar_deleting_destructor	nAsyncMapProcedures::tGetPoliticalTensionMatrix	??_GtGetPoliticalTensionMatrix@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005ac4d6	function	nAsyncMapProcedures::tGetPoliticalTensionMatrix::~tGetPoliticalTensionMatrix	nAsyncMapProcedures::tGetPoliticalTensionMatrix	??1tGetPoliticalTensionMatrix@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005ac4e1	function	fn_005ac4e1					none
 0x005ac60b	function	tMemberCallback<nAsyncMapProcedures::tGetPoliticalTensionMatrixForUpdate,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tGetPoliticalTensionMatrixForUpdate,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tGetPoliticalTensionMatrixForUpdate,nDataStore::tBuffer_const*>	??0tMemberCallback_tGetPoliticalTensionMatrixForUpdate@@QAE@XZ	callers		rtti
 0x005ac6b4	function	nAsyncMapProcedures::tGetPoliticalTensionMatrixForUpdate::scalar_deleting_destructor	nAsyncMapProcedures::tGetPoliticalTensionMatrixForUpdate				rtti
