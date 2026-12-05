@@ -17,7 +17,8 @@ public:
 	virtual void vfunction9();
 	virtual void vfunction10();
 	virtual void vfunction11();
-	virtual void vfunction12();
+	// HYPOTHESIS: takes the entity's position twice and its scale.
+	virtual void vfunction12(const tPoint3 &aFrom, const tPoint3 &aTo, float aScale);
 	virtual void vfunction13();
 	// HYPOTHESIS: returns a float the constructor stores in fRadius.
 	virtual float vfunction14();
@@ -47,6 +48,7 @@ class tEntity_MineBlast : public tEntity
 public:
 	tEntity_MineBlast();
 	virtual ~tEntity_MineBlast();
+	virtual void vfunction3();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 
 	double field_0x88;	// HYPOTHESIS: the time of construction
@@ -86,4 +88,14 @@ void tEntity_MineBlast::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040ec85(8, &field_0x88, s, mode, "fBirthTime");
 	fn_0040eb35(&field_0x94, s, mode, "fScale");
 	fn_0040e691(s);
+}
+
+// FUNCTION: STARFLEETOP 0x0042128c
+void tEntity_MineBlast::vfunction3()
+{
+	field_0x94 = (g_00c7c148 - field_0x88) / g_0079741c;
+	if (field_0x94 >= 1.0f)
+		vfunction5();
+	if (field_0x90)
+		field_0x90->vfunction12(fCurrPos, fCurrPos, field_0x94);
 }
