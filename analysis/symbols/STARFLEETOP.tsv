@@ -15200,7 +15200,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fea63	function	fn_005fea63	tPlayerInfoPanel				vtable
 0x005feaf3	function	fn_005feaf3	tPlayerInfoPanel				vtable
 0x005febd1	function	fn_005febd1	tPlayerInfoPanel				vtable
-0x005fec24	function	fn_005fec24	tPlayerInfoPanel				vtable
+0x005fec24	function	fn_005fec24	tPlayerInfoPanel	?fn_005fec24@tPlayerInfoPanel@@UAEXJJJJJJJJ@Z	claim		vtable
 0x005fec3d	function	fn_005fec3d	tPlayerInfoPanel				vtable
 0x005feca4	function	fn_005feca4		?fn_005feca4@@YAPAUfn_0060810e_entry@@XZ	callers		none
 0x005fecbf	function	fn_005fecbf		?fn_005fecbf@@YAHXZ	callers		none

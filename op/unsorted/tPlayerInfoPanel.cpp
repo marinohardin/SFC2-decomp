@@ -34,20 +34,26 @@ inline tOptex::~tOptex() throw()
 }
 
 // HYPOTHESIS: the base is the class whose destructor 0x006075e2 this class's destructor ends in;
-// only its size (up to this class's first member) is taken from these bytes.
+// only its size (up to this class's first member) and the optex 0x005fec24 locks are taken from
+// these bytes.
 class tMetaClientPanel
 {
 public:
 	virtual ~tMetaClientPanel();
 
 protected:
-	int8u field_4[0xd8 - 0x4];
+	int8u field_4[0xb8 - 0x4];
+	tOptex field_b8;
+	int8u field_cc[0xd8 - 0xcc];
 };
 
 class tPlayerInfoPanel : public tMetaClientPanel
 {
 public:
 	virtual ~tPlayerInfoPanel();
+	// HYPOTHESIS: eight unused argument words (the original pops 0x20 bytes); their types and the
+	// slot's place among the base's virtuals are not recovered.
+	virtual void fn_005fec24( long, long, long, long, long, long, long, long );
 
 protected:
 	fn_005717f7_vector field_d8;
@@ -61,4 +67,11 @@ protected:
 // FUNCTION: STARFLEETOP 0x005fe99a
 tPlayerInfoPanel::~tPlayerInfoPanel()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x005fec24
+void tPlayerInfoPanel::fn_005fec24( long, long, long, long, long, long, long, long )
+{
+	field_b8.Enter();
+	field_b8.Leave();
 }
