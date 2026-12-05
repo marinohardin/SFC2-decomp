@@ -2346,7 +2346,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044127f	function	fn_0044127f	tShieldGroup	?vfunction97@tShieldGroup@@UAE_NH@Z	claim		none
 0x004413d8	function	fn_004413d8	tShieldGroup	?vfunction96@tShieldGroup@@UAEHH@Z	claim		none
 0x0044140c	function	fn_0044140c	tShieldGroup	?vfunction89@tShieldGroup@@UAEHIH@Z	claim		none
-0x00441d6c	function	tTacticalStoresManager::tTacticalStoresManager	tTacticalStoresManager				rtti
+0x00441d6c	function	tTacticalStoresManager::tTacticalStoresManager	tTacticalStoresManager	??0tTacticalStoresManager@@QAE@XZ	claim		rtti
 0x00441d8d	function	tTacticalStoresManager::scalar_deleting_destructor	tTacticalStoresManager				rtti
 0x00441da9	function	tTacticalStoresManager::~tTacticalStoresManager	tTacticalStoresManager				rtti
 0x00441dfd	function	fn_00441dfd					none
