@@ -9,7 +9,7 @@ own. Where it and `AGENTS.md` differ for you, this file wins.
 - You are an outside contributor. You are not the integrator, no one gives you a brief, no lane
   is assigned to you, and you do not run grind batches. Those are the owner's (see the glossary).
 - You work as one lane would: on units you have claimed, committing source only, judged by the
-  harness. The owner then rebuilds your work on the owner's machine and merges it.
+  harness. The owner then rebuilds your work on one of the owner's machines and merges it.
 - AI-written work is welcome. It is held to the same byte-exact check and the same review as any
   other work.
 
@@ -24,10 +24,11 @@ in with a subscription (the loop refuses an API key).
 | Platform | State | Notes |
 | --- | --- | --- |
 | macOS on Apple silicon | Tested | The harness uses the native compiler, which `setup.sh` fetches |
-| Linux x86-64 | **Untested** | The compiler runs in the Docker image. Before running the harness, `export OBJDIFF=<tools>/objdiff/objdiff-cli-linux-x86_64` (the harness's default is the Mac build). `shasum` must be installed (it comes with Perl). A native Linux compiler is planned |
+| Linux x86-64 | **Untested by a contributor** | The compiler runs in the Docker image. The project's CI runs the whole `scripts/check.sh` this way on a Linux runner set up by the owner; no contributor's own Linux setup has been tried. Before running the harness, `export OBJDIFF=<tools>/objdiff/objdiff-cli-linux-x86_64` (the harness's default is the Mac build). `shasum` must be installed (it comes with Perl). A native Linux compiler is planned |
 | Windows | **Untested** | Use WSL2 with a Linux distribution and Docker, then follow the Linux steps. Keep the clone, `work/` and `tools/` inside the WSL file system (for example `~/sfc2`), not under `/mnt/c` |
 
-Linux and Windows have not been run end to end. If you try one, say what happened in an issue.
+Outside the project's own Linux CI runner, Linux and Windows have not been run end to end. If you
+try one, say what happened in an issue.
 
 Disk and time, as far as the repository records them (`toolchain/README.md`, `harness/README.md`):
 the compiler image is about 100 MB, and building it leaves about 1.5 GB of Docker build cache
@@ -174,7 +175,7 @@ the `RESULT` line, and the evidence block. Mark it ready when it is done.
 
 What runs on a fork's pull request, on hosted runners, once the owner approves the run: the
 tests, the guard (`tools/contrib_guard.py`, which reads your diff) and the hosted check
-(`scripts/check.sh` without the rebuild). What does not run: the build on the owner's machine and
+(`scripts/check.sh` without the rebuild). What does not run: the build on the owner's machines and
 the automated review.
 
 The owner then starts a build review. It takes the head commit the owner read, copies only your

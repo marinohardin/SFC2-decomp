@@ -62,10 +62,11 @@ Docker, and Python 3.9 or later with pytest, on one of these
 ([CONTRIBUTING.md](CONTRIBUTING.md#what-you-need) has the details):
 
 - macOS on Apple silicon: tested, with the native compiler;
-- Linux x86-64: the compiler in the Docker image; untested;
+- Linux x86-64: the compiler in the Docker image; runs in the project's CI, untested on a
+  contributor's own setup;
 - Windows: WSL2 with a Linux distribution and Docker, then the Linux steps; untested.
 
-Linux and Windows have not been run end to end.
+Outside the project's own Linux CI runner, Linux and Windows have not been run end to end.
 Clone into a folder of its own: generated data and downloaded tools go in `work/` and `tools/`
 beside the clone.
 

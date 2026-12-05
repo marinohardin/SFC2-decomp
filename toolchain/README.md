@@ -119,7 +119,8 @@ Checked on 2026-11-19 against the image, over every unit with a claim (158):
   order. Each compiler is deterministic: a second run of either reproduced its own objects.
   So the native compiler is for the harness's per-function scores only: anything that links
   objects or compares whole objects (a link, a consumer of `docs/INTERFACE.md`) uses the
-  image's `toolchain/bin/cl`. CI's per-pull-request `check` also compiles natively; the image
+  image's `toolchain/bin/cl`. CI's per-pull-request `check` also compiles natively when it runs
+  on the Mac runner (on the Linux runner it uses the image); the image
   stays the compiler of record through the scheduled Docker audit
   (`.github/workflows/docker-audit.yml`), which also runs before a consumer's pin is bumped or a
   release. The audit rebuilds every matched function with the image and holds each score to the
