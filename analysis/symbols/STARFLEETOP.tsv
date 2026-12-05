@@ -17584,7 +17584,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00672a60	function	fn_00672a60	tQBoxRectListEx				vtable
 0x00672a80	function	fn_00672a80	tQBoxRectListEx				vtable
 0x00672aa0	function	fn_00672aa0		?mWriteStringToStream@tSFCStream@@QAEXPAD@Z	callers		none
-0x00672b00	function	tTigerQ3Glue::tTigerQ3Glue	tTigerQ3Glue				rtti
+0x00672b00	function	tTigerQ3Glue::tTigerQ3Glue	tTigerQ3Glue	??0tTigerQ3Glue@@QAE@XZ	add		rtti
 0x00672b20	function	tTigerQ3Glue::scalar_deleting_destructor	tTigerQ3Glue				rtti
 0x00672b40	function	tTigerQ3Glue::~tTigerQ3Glue	tTigerQ3Glue				rtti
 0x00672b60	function	fn_00672b60					none
