@@ -4509,7 +4509,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00494fba	function	fn_00494fba	tMultiPhaserBPanel				vtable
 0x00495053	function	fn_00495053	tMultiPhaserBPanel				vtable
 0x0049508f	function	fn_0049508f	tMultiPhaserBPanel				vtable
-0x0049515d	function	fn_0049515d	tMultiPhaserBPanel				vtable
+0x0049515d	function	fn_0049515d	tMultiPhaserBPanel	?fn_0049515d@tMultiPhaserBPanel@@UAEXXZ	claim		vtable
 0x00495181	function	fn_00495181	tMultiPlasmaXPanel				vtable
 0x0049521a	function	fn_0049521a	tMultiPlasmaXPanel				vtable
 0x00495256	function	fn_00495256	tMultiPlasmaXPanel				vtable
