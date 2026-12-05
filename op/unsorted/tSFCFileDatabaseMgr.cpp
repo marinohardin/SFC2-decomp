@@ -6,6 +6,12 @@
 #include "unsorted/tCampaignInfo.h"
 #include "unsorted/tSFCFileDatabaseMgr.h"
 
+// FUNCTION: STARFLEETOP 0x00576573
+// FUNCTION: STARFLEETOP 0x0057658f
+tSFCFileDatabaseMgr::~tSFCFileDatabaseMgr()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005765dc
 void tSFCFileDatabaseMgr::SetPath(const std::string& path)
 {

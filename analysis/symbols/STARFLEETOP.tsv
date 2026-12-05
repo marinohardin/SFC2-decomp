@@ -11381,8 +11381,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005763f9	function	fn_005763f9	tSFCFileDatabaseMgr::tSFCDatabaseInfo				vtable
 0x00576475	function	fn_00576475		?fn_00576475@@YAPAVtSFCFileDatabaseMgr@@XZ	callers		none
 0x005764e2	function	tSFCFileDatabaseMgr::tSFCFileDatabaseMgr	tSFCFileDatabaseMgr				rtti
-0x00576573	function	tSFCFileDatabaseMgr::scalar_deleting_destructor	tSFCFileDatabaseMgr				rtti
-0x0057658f	function	tSFCFileDatabaseMgr::~tSFCFileDatabaseMgr	tSFCFileDatabaseMgr				rtti
+0x00576573	function	tSFCFileDatabaseMgr::scalar_deleting_destructor	tSFCFileDatabaseMgr	??_GtSFCFileDatabaseMgr@@UAEPAXI@Z	claim		rtti
+0x0057658f	function	tSFCFileDatabaseMgr::~tSFCFileDatabaseMgr	tSFCFileDatabaseMgr	??1tSFCFileDatabaseMgr@@UAE@XZ	claim		rtti
 0x005765dc	function	fn_005765dc	tSFCFileDatabaseMgr	?SetPath@tSFCFileDatabaseMgr@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		vtable
 0x00576602	function	fn_00576602					none
 0x0057669f	function	fn_0057669f	tSFCFileDatabaseMgr				vtable
