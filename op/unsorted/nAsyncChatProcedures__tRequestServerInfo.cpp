@@ -1,6 +1,19 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncChatProcedures__tRequestServerInfo.cpp
-// Functions: 0x005c87b4 to 0x005c87d0, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+// Name from the exe's RTTI (.?AVtRequestServerInfo@nAsyncChatProcedures@@).
+namespace nAsyncChatProcedures
+{
+	class tRequestServerInfo : public nSwitch::tAsyncProcedure
+	{
+	public:
+		virtual ~tRequestServerInfo();
+	};
+}
+
+using namespace nAsyncChatProcedures;
+
+// FUNCTION: STARFLEETOP 0x005c87b4
+// FUNCTION: STARFLEETOP 0x005c87d0
+tRequestServerInfo::~tRequestServerInfo()
+{
+}

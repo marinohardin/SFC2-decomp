@@ -13350,8 +13350,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c86e4	function	nStoredProcedureArguments::tGetChatChannelsRequest::tResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetChatChannelsRequest::tResponse	?scalar_deleting_destructor@tResponse@tGetChatChannelsRequest@nStoredProcedureArguments@@QAEPAV123@E@Z	claim		claim
 0x005c8700	function	fn_005c8700					none
 0x005c874c	function	tMemberCallback<nAsyncChatProcedures::tRequestServerInfo,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncChatProcedures::tRequestServerInfo,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncChatProcedures::tRequestServerInfo,nDataStore::tBuffer_const*>				rtti
-0x005c87b4	function	nAsyncChatProcedures::tRequestServerInfo::scalar_deleting_destructor	nAsyncChatProcedures::tRequestServerInfo				rtti
-0x005c87d0	function	nAsyncChatProcedures::tRequestServerInfo::~tRequestServerInfo	nAsyncChatProcedures::tRequestServerInfo				rtti
+0x005c87b4	function	nAsyncChatProcedures::tRequestServerInfo::scalar_deleting_destructor	nAsyncChatProcedures::tRequestServerInfo	??_GtRequestServerInfo@nAsyncChatProcedures@@UAEPAXI@Z	claim		rtti
+0x005c87d0	function	nAsyncChatProcedures::tRequestServerInfo::~tRequestServerInfo	nAsyncChatProcedures::tRequestServerInfo	??1tRequestServerInfo@nAsyncChatProcedures@@UAE@XZ	claim		rtti
 0x005c87db	function	fn_005c87db					none
 0x005c88e8	function	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse::tRequestChatServerInfoResponse	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse				rtti
 0x005c8950	function	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse::~tRequestChatServerInfoResponse	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse				rtti
