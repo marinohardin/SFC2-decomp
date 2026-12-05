@@ -15134,8 +15134,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fc7bc	function	fn_005fc7bc					none
 0x005fc7c3	function	fn_005fc7c3					none
 0x005fc84e	function	tMetaClientChatPanelCreator::tMetaClientChatPanelCreator	tMetaClientChatPanelCreator	??0tMetaClientChatPanelCreator@@QAE@XZ	callers		rtti
-0x005fc8bb	function	tMetaClientChatPanelCreator::scalar_deleting_destructor	tMetaClientChatPanelCreator				rtti
-0x005fc8d7	function	tMetaClientChatPanelCreator::~tMetaClientChatPanelCreator	tMetaClientChatPanelCreator	??1tMetaClientChatPanelCreator@@UAE@XZ	callers		rtti
+0x005fc8bb	function	tMetaClientChatPanelCreator::scalar_deleting_destructor	tMetaClientChatPanelCreator	??_GtMetaClientChatPanelCreator@@UAEPAXI@Z	claim		rtti
+0x005fc8d7	function	tMetaClientChatPanelCreator::~tMetaClientChatPanelCreator	tMetaClientChatPanelCreator	??1tMetaClientChatPanelCreator@@UAE@XZ	claim		rtti
 0x005fc8e2	function	fn_005fc8e2	tMetaClientChatPanelCreator				vtable
 0x005fc94f	function	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterBidsChanged,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tCharacterBidsChanged,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterBidsChanged,nDataStore::tBuffer_const*>				rtti
 0x005fc9d8	function	nAsyncClientPlayerProcedures::tCharacterBidsChanged::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterBidsChanged				rtti
