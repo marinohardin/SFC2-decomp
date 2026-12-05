@@ -10982,8 +10982,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00567b81	function	nAsyncDatabaseProcedure::tUpdatePreparedMission::~tUpdatePreparedMission	nAsyncDatabaseProcedure::tUpdatePreparedMission				rtti
 0x00567b8c	function	fn_00567b8c		?fn_00567b8c@tUpdatePreparedMission@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	callers		none
 0x00567cbb	function	fn_00567cbb					none
-0x00567d20	function	nAsyncDatabaseProcedure::tGetShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetShips				rtti
-0x00567d3c	function	nAsyncDatabaseProcedure::tGetShips::~tGetShips	nAsyncDatabaseProcedure::tGetShips				rtti
+0x00567d20	function	nAsyncDatabaseProcedure::tGetShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetShips	??_GtGetShips@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00567d3c	function	nAsyncDatabaseProcedure::tGetShips::~tGetShips	nAsyncDatabaseProcedure::tGetShips	??1tGetShips@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00567d47	function	fn_00567d47					none
 0x00567ecb	function	fn_00567ecb					none
 0x00567f30	function	nAsyncDatabaseProcedure::tGetShipsForUpdate::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetShipsForUpdate				rtti
