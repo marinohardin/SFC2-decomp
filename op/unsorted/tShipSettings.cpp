@@ -1,6 +1,19 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tShipSettings.cpp
-// Functions: 0x0058f8da to 0x0058f944, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: original file unknown; the class name comes from RTTI.
+#include "Common/Thread/Optex.h"
+
+// Only the members the destructor shows are declared.
+class tShipSettings
+{
+public:
+	virtual ~tShipSettings();
+
+	// HYPOTHESIS: a lock at +0x4, destroyed by the destructor; the member's name is not recovered.
+	tOptex m04;
+};
+
+// FUNCTION: STARFLEETOP 0x0058f928
+// FUNCTION: STARFLEETOP 0x0058f944
+tShipSettings::~tShipSettings()
+{
+}

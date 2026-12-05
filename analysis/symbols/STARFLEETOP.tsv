@@ -11942,8 +11942,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0058f8c2	function	fn_0058f8c2					none
 0x0058f8ce	function	fn_0058f8ce					none
 0x0058f8da	function	tShipSettings::tShipSettings	tShipSettings				rtti
-0x0058f928	function	tShipSettings::scalar_deleting_destructor	tShipSettings				rtti
-0x0058f944	function	tShipSettings::~tShipSettings	tShipSettings				rtti
+0x0058f928	function	tShipSettings::scalar_deleting_destructor	tShipSettings	??_GtShipSettings@@UAEPAXI@Z	claim		rtti
+0x0058f944	function	tShipSettings::~tShipSettings	tShipSettings	??1tShipSettings@@UAE@XZ	claim		rtti
 0x0058f952	function	fn_0058f952					none
 0x0058f99e	function	fn_0058f99e					none
 0x0058fb4d	function	fn_0058fb4d					none
