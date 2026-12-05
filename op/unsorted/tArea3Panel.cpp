@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tArea3Panel.cpp
-// Functions: 0x0048a724 to 0x0048ac38, 7 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tArea3Panel.cpp: tArea3Panel, the base class of the fleet panel.
+// Evidence:  the analysis's class names for the panel's functions (original file unknown)
+
+#include "unsorted/tArea3Panel.h"
+#include "unsorted/fn_004D3143.h"
+
+// FUNCTION: STARFLEETOP 0x0048a74a
+void tArea3Panel::vfunction2()
+{
+	fn_004d3331(m_psz04);
+}
