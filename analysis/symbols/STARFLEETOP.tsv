@@ -12173,8 +12173,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0059a137	function	fn_0059a137					none
 0x0059a172	function	fn_0059a172					none
 0x0059a17e	function	fn_0059a17e					none
-0x0059a1cf	function	fn_0059a1cf					none
-0x0059a1f8	function	fn_0059a1f8					none
+0x0059a1cf	function	fn_0059a1cf		??0?$tStatCounter@J@@QAE@PAJ@Z	add		none
+0x0059a1f8	function	fn_0059a1f8		??4?$tStatCounter@J@@QAEAAV0@ABV0@@Z	add		none
 0x0059a24e	function	fn_0059a24e					none
 0x0059a25d	function	fn_0059a25d					none
 0x0059a28c	function	fn_0059a28c	tMemberCallback<tCharacterCtlrS,nSwitch::tAddress::tStatusChangeInfo>				vtable
@@ -13756,7 +13756,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d490d	function	fn_005d490d					none
 0x005d491c	function	fn_005d491c					none
 0x005d4943	function	fn_005d4943					none
-0x005d49ad	function	tServerStats::tServerStats	tServerStats				rtti
+0x005d49ad	function	tServerStats::tServerStats	tServerStats	??0tServerStats@@QAE@XZ	claim		rtti
 0x005d4a4f	function	tServerStats::scalar_deleting_destructor	tServerStats	??_GtServerStats@@UAEPAXI@Z	claim		rtti
 0x005d4a6b	function	tServerStats::~tServerStats	tServerStats	??1tServerStats@@UAE@XZ	claim		rtti
 0x005d4a81	function	fn_005d4a81					none
