@@ -957,9 +957,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041bc90	function	fn_0041bc90	tEntity_Tractor				vtable
 0x0041beee	function	tEntity_Transporter::tEntity_Transporter	tEntity_Transporter				rtti
 0x0041bf64	function	fn_0041bf64	tEntity_Transporter	?vfunction18@tEntity_Transporter@@UAEHXZ	claim		vtable
-0x0041bf68	function	tEntity_Transporter::scalar_deleting_destructor	tEntity_Transporter				rtti
+0x0041bf68	function	tEntity_Transporter::scalar_deleting_destructor	tEntity_Transporter	??_GtEntity_Transporter@@UAEPAXI@Z	claim		rtti
 0x0041bf84	function	tEntity_Transporter::tEntity_Transporter	tEntity_Transporter				rtti
-0x0041c008	function	tEntity_Transporter::~tEntity_Transporter	tEntity_Transporter				rtti
+0x0041c008	function	tEntity_Transporter::~tEntity_Transporter	tEntity_Transporter	??1tEntity_Transporter@@UAE@XZ	claim		rtti
 0x0041c055	function	fn_0041c055	tEntity_Transporter				vtable
 0x0041c0b9	function	fn_0041c0b9	tEntity_Transporter				vtable
 0x0041c1ef	function	tEntity_Weapon::tEntity_Weapon	tEntity_Weapon	??0tEntity_Weapon@@QAE@XZ	claim		claim
