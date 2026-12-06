@@ -86,18 +86,7 @@ bool tShieldGroup::vfunction108()
     }
     return true;
 }
-// MATCH-ONLY: stands in for the compiler-generated scalar deleting destructor, which has no
-// source line the harness could claim. It calls tShieldGroup's destructor (0x004406ae, which
-// stores the class's vftable and jumps to tIndividualShipSystem's at 0x00453471), then
-// operator delete when bit 0 of the flag is set.
 // FUNCTION: STARFLEETOP 0x00440692
-tShieldGroup* tShieldGroup::scalar_deleting_destructor(unsigned char flags)
-{
-    this->tShieldGroup::~tShieldGroup();
-    if (flags & 1)
-        operator delete(this);
-    return this;
-}
 // FUNCTION: STARFLEETOP 0x004406ae
 tShieldGroup::~tShieldGroup()
 {

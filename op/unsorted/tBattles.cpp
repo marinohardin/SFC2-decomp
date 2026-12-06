@@ -13,7 +13,6 @@ public:
 	tBattles( const tBattles& other ); // HYPOTHESIS: its one call is to the assignment operator.
 	tBattles& operator=( const tBattles& other );
 	virtual ~tBattles();
-	tBattles* scalar_deleting_destructor( unsigned char flags );
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 	virtual void SQLFillInsertStream( std::stringstream* SQL, bool lastOne = false );
@@ -42,18 +41,6 @@ tBattles::tBattles() : m_68( 0 ), m_138( 0 )
 {
 }
 
-// FUNCTION: STARFLEETOP 0x00547bc5
-tBattles* tBattles::scalar_deleting_destructor( unsigned char flags )
-{
-	// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line,
-	// so it is written out as a member: destroy, then delete when bit 0 of the flag is set.
-	// HYPOTHESIS: ~tBattles is defined out of line in another unit; it is called, not inlined.
-	this->tBattles::~tBattles();
-	if( flags & 1 )
-		::operator delete( this );
-	return this;
-}
-
 // FUNCTION: STARFLEETOP 0x00547be1
 tBattles::tBattles( const tBattles& other ) : m_68( 0 ), m_138( 0 )
 {
@@ -64,6 +51,7 @@ tBattles::tBattles( const tBattles& other ) : m_68( 0 ), m_138( 0 )
 // __EH_prolog), so these bytes cannot match until the two addresses are one function. After
 // that stub the original destroys the same members in the same order: m_208, m_138, m_68,
 // m_50, then the tDatabaseObject base.
+// FUNCTION: STARFLEETOP 0x00547bc5
 // FUNCTION: STARFLEETOP 0x00547c5f
 tBattles::~tBattles()
 {

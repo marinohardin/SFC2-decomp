@@ -56,7 +56,6 @@ class tEntity
 public:
 	tEntity();
 	virtual ~tEntity();
-	tEntity *scalar_deleting_destructor(unsigned char flags);
 	virtual int vfunction2();
 	virtual void vfunction3();
 	// HYPOTHESIS: draws the entity through the object passed in, as tPhysicalEntity's

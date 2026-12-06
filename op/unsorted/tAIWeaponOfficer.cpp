@@ -274,7 +274,6 @@ class tAIWeaponOfficer : public tAIOfficer, public tPriorityPowerRequest
 public:
 	tAIWeaponOfficer(int aPowerParam, int aOfficerParam, int aMinType, int aMaxType);
 	virtual ~tAIWeaponOfficer();
-	tAIWeaponOfficer *scalar_deleting_destructor(unsigned char flags);
 
 	int fMinType;                             // +0x24
 	int fMaxType;                             // +0x28
@@ -737,21 +736,10 @@ int8u tAIWeaponOfficer::vfunction17(int param_1, int8u param_2, tObject_0096da08
 	return row;
 }
 
+// FUNCTION: STARFLEETOP 0x00513e90
 // FUNCTION: STARFLEETOP 0x00513fc2
 tAIWeaponOfficer::~tAIWeaponOfficer()
 {
-}
-
-// FUNCTION: STARFLEETOP 0x00513e90
-// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line,
-// so the harness cannot claim it directly; it is written out as a member that calls the
-// destructor, then deletes when bit 0 of the flag is set.
-tAIWeaponOfficer *tAIWeaponOfficer::scalar_deleting_destructor(unsigned char flags)
-{
-	tAIWeaponOfficer::~tAIWeaponOfficer();
-	if (flags & 1)
-		::operator delete(this);
-	return this;
 }
 
 // HYPOTHESIS: not a class of the original. 0x00513eac is not a function of its own: the

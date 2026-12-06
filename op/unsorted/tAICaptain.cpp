@@ -362,19 +362,6 @@ int tAICaptain::vfunction18()
 	return 19;
 }
 
-// FUNCTION: STARFLEETOP 0x0051e09e
-// MATCH-ONLY: the scalar deleting destructor is compiler-generated from the virtual
-// destructor and has no source line, so the harness cannot claim it directly; it is
-// written out as a member that runs the destructor, then deletes when bit 0 of the
-// flag is set. The destructor's own body is not recovered yet.
-tAICaptain *tAICaptain::scalar_deleting_destructor(unsigned char flags)
-{
-	tAICaptain::~tAICaptain();
-	if (flags & 1)
-		::operator delete(this);
-	return this;
-}
-
 // HYPOTHESIS: the objects tAICaptain's list at 0x94 points to; its destructor deletes each
 // through the virtual destructor in vtable slot 0. Nothing else is known.
 class tObject_0051e0c4_list
@@ -431,6 +418,7 @@ class tObject_0051e0c4_3a34 : public tObject_0051e3ac_entry_vector
 
 // HYPOTHESIS: the analysis starts this function 10 bytes into the destructor, after its
 // exception-frame prolog (0x0051e0ba); the source is the whole destructor.
+// FUNCTION: STARFLEETOP 0x0051e09e
 // FUNCTION: STARFLEETOP 0x0051e0ba
 tAICaptain::~tAICaptain()
 {

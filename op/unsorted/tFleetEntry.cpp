@@ -520,18 +520,7 @@ void tFleetEntry::vfunction49_for_tVisGroup(tFleetPanel *pPanel)
 	m_p120 = pPanel;
 }
 
-// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line of
-// its own; it is written out as a member that calls the destructor, then deletes when bit 0
-// of the flag is set.
 // FUNCTION: STARFLEETOP 0x004c26ff
-tFleetEntry *tFleetEntry::scalar_deleting_destructor(unsigned char flags)
-{
-	tFleetEntry::~tFleetEntry();
-	if (flags & 1)
-		::operator delete(this);
-	return this;
-}
-
 // FUNCTION: STARFLEETOP 0x004c271b
 tFleetEntry::~tFleetEntry()
 {

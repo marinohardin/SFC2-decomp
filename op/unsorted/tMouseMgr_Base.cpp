@@ -43,7 +43,6 @@ public:
     };
 
     ~tMouseMgr_Ex();
-    tMouseMgr_Ex *scalar_deleting_destructor(unsigned char flags);
     // The SDK's symbols: mDone is virtual, mAsync protected (the timer is a friend).
     virtual void mDone();
 protected:
@@ -54,22 +53,10 @@ public:
     tAtomicLock m_lock;      // +0x14
 };
 
-// FUNCTION: STARFLEETOP 0x0040bd95
-// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no
-// source line, so the harness cannot claim it directly; it is written out as a
-// member that calls the destructor at 0x0040bdb1, then deletes when bit 0
-// of the flag is set.
-tMouseMgr_Ex *tMouseMgr_Ex::scalar_deleting_destructor(unsigned char flags)
-{
-    tMouseMgr_Ex::~tMouseMgr_Ex();
-    if (flags & 1)
-        ::operator delete(this);
-    return this;
-}
-
 // The destructor calls mDone, then destroys the tAtomicLock member at +0x14; the original
 // inlines ~tMouseMgr_Base here.
 #include "Tiger/tatomic.h"
+// FUNCTION: STARFLEETOP 0x0040bd95
 // FUNCTION: STARFLEETOP 0x0040bdb1
 tMouseMgr_Ex::~tMouseMgr_Ex()
 {

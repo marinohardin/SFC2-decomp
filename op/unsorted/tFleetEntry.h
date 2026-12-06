@@ -57,7 +57,6 @@ class tFleetEntry : public tRadioGroup
 public:
 	tFleetEntry();
 	virtual ~tFleetEntry();
-	tFleetEntry *scalar_deleting_destructor(unsigned char flags);
 	void vfunction49_for_tVisGroup(tFleetPanel *pPanel);
 	// HYPOTHESIS: param_1 is a message: a type at +0x0 (9: a button was pressed) and the
 	// button at +0x10.

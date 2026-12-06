@@ -146,6 +146,7 @@ public:
 	void fn_00426b63(tID aID);
 };
 
+// FUNCTION: STARFLEETOP 0x0040ffad
 // FUNCTION: STARFLEETOP 0x0040ffc9
 tEntity::~tEntity()
 {
@@ -171,11 +172,6 @@ tEntity::~tEntity()
 		pNode = pNext;
 	}
 }
-
-// FUNCTION: STARFLEETOP 0x0040ffad
-// MATCH-ONLY: the scalar deleting destructor, written out as a member that calls the destructor.
-tEntity *tEntity::scalar_deleting_destructor(unsigned char flags)
-{ tEntity::~tEntity(); if (flags & 1) ::operator delete(this); return this; }
 
 // HYPOTHESIS: a dword at 0x0090b670 compared with 2; tEntityMgr.cpp declares it too.
 extern int32 gValue_0090b670;

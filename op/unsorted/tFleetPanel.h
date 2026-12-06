@@ -17,7 +17,6 @@ class tFleetPanel : public tArea3Panel
 public:
 	tFleetPanel(tObject_0048bd57_arg *pCharacter);
 	virtual ~tFleetPanel();
-	tFleetPanel *scalar_deleting_destructor(unsigned char flags);
 	// HYPOTHESIS: the analysis names 0x0048c1ab tFleetPanel::vfunction2; 0x0048c1b5 is its body.
 	void vfunction2();
 	// HYPOTHESIS: a member of the panel, since it walks the button array at this+0x1c.

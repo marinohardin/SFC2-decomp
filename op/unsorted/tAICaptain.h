@@ -191,7 +191,6 @@ public:
 	void fn_0051f9d1(int aID);
 	void fn_0051f9e9(int aID);
 	void fn_0051ffa0(int aID, char aFlag); // HYPOTHESIS: argument types; 0x0051f9d1 passes its argument and 1.
-	tAICaptain *scalar_deleting_destructor(unsigned char flags);
 	void fn_0054814e(int param_1, const char *param_2); // HYPOTHESIS: 0x0054814e is three bytes, so an empty function that takes two arguments.
 	int field_0x88;                  // +0x88
 	int field_0x8c;                         // +0x8c

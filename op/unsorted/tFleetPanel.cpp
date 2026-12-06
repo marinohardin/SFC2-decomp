@@ -291,6 +291,7 @@ tFleetPanel::tFleetPanel(tObject_0048bd57_arg *pCharacter)
 	g_0096908c->vfunction10(25.0f);
 }
 
+// FUNCTION: STARFLEETOP 0x0048c040
 // FUNCTION: STARFLEETOP 0x0048c05c
 tFleetPanel::~tFleetPanel()
 {
@@ -327,18 +328,6 @@ tFleetPanel::~tFleetPanel()
 		g_00916f50 = 0;
 		fn_004d3306(m_sz98);
 	}
-}
-
-// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line,
-// so the harness cannot claim it directly; it is written out as a member that runs the
-// destructor, then deletes when bit 0 of the flag is set.
-// FUNCTION: STARFLEETOP 0x0048c040
-tFleetPanel *tFleetPanel::scalar_deleting_destructor(unsigned char flags)
-{
-	tFleetPanel::~tFleetPanel();
-	if (flags & 1)
-		::operator delete(this);
-	return this;
 }
 
 // HYPOTHESIS: the whole of tFleetPanel::vfunction2, which the analysis splits into its

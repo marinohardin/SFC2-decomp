@@ -13,7 +13,6 @@ public:
     ~tShieldGroup();
     // MATCH-ONLY: stands in for the compiler-generated scalar deleting destructor (vftable slot
     // 0); the class declares no destructor of its own.
-    tShieldGroup* scalar_deleting_destructor(unsigned char flags);
     // vftable slot 22; saves or loads the group's fields.
     virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);
     // Slots 63..83 are tIndividualShipSystem's (vfunction64..vfunction84); this class's own
