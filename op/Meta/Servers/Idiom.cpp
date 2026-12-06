@@ -4,6 +4,7 @@
 #include "unsorted/tIdiom.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/Exceptions/Validate.h"
 
 // FUNCTION: STARFLEETOP 0x005d37d2
 tIdiom::tIdiom()
@@ -42,6 +43,24 @@ void tIdiom::StreamOut( nDataStore::tOutput& output ) const
 void tIdiom::StreamIn( nDataStore::tInput& input )
 {
 	input >> field_0c;
+}
+
+// FUNCTION: STARFLEETOP 0x005d392a
+const std::string& tIdiom::fn_005d392a( int language ) const
+{
+	const int kLanguageLimit = 2;
+	if ( !(language < kLanguageLimit) ) {
+		nException::tValidationFailed failed( "language < kLanguageLimit", __FILE__, 73 );
+		failed.ReportException();
+	}
+
+	if ( language >= field_0c.size() ) {
+		language = 0;
+	}
+	if ( field_0c.size() == 0 ) {
+		throw nException::tBaseException( "tIdiom had no language text", __FILE__, 81 );
+	}
+	return field_0c[language];
 }
 
 // FUNCTION: STARFLEETOP 0x005d39b7
