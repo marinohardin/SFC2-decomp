@@ -1,5 +1,8 @@
+#include "Common/Callback.h"
 #include "Common/SmartPtr.h"
 #include "Common/Thread/Thread.h"
+
+#include <list>
 
 namespace nSwitch
 {
@@ -17,10 +20,15 @@ protected:
 	virtual ~tSwitchDirectory();
 
 private:
+	// HYPOTHESIS: private void member. The directory caller checks no result.
+	void fn_00720220();
+
 	char field_08[ 0x28 ];
 	// The constructor sets the tInterlockedScalar<long> vtable at offset 0x30.
 	tInterlockedScalar< long > field_30;
-	char field_50[ 0xa4 ];
+	char field_50[ 0x98 ];
+	// The constructor creates the list at +0xe8; registration passes tCallback<long> objects.
+	std::list< tCallback< long >* > field_e8;
 };
 
 // Both original factory paths allocate 0xf4 bytes for this constructor.
@@ -30,6 +38,15 @@ typedef char tSwitchDirectory_size_check[ sizeof( tSwitchDirectory ) == 0xf4 ? 1
 void tSwitchDirectory::fn_0071f630( long value )
 {
 	field_30 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x00720220
+void tSwitchDirectory::fn_00720220()
+{
+	for( std::list< tCallback< long >* >::iterator it = field_e8.begin(); it != field_e8.end(); ++it )
+	{
+		(*it)->Callback( 0 );
+	}
 }
 
 }
