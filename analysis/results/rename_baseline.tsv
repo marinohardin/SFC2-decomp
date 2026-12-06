@@ -116,3 +116,13 @@ address	base symbol	new symbol
 0x004cf9b3	?fn_004cf9b3@@YAXXZ	??_F?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@QAEXXZ
 # 0x004e20d1: uses only tBaseWeapon's members; its callers are in the sibling classes tPhaserBank and tPhaserXBank, so it moved to their base.
 0x004e20d1	?fn_004e20d1@tPhaserBank@@QAEXPBDH@Z	?fn_004e20d1@tBaseWeapon@@QAEXPBDH@Z
+0x0040bd95	?scalar_deleting_destructor@tMouseMgr_Ex@@QAEPAV1@E@Z	??_GtMouseMgr_Ex@@UAEPAXI@Z
+0x0040ffad	?scalar_deleting_destructor@tEntity@@QAEPAV1@E@Z	??_GtEntity@@UAEPAXI@Z
+0x00440692	?scalar_deleting_destructor@tShieldGroup@@QAEPAV1@E@Z	??_GtShieldGroup@@UAEPAXI@Z
+0x0048c040	?scalar_deleting_destructor@tFleetPanel@@QAEPAV1@E@Z	??_GtFleetPanel@@UAEPAXI@Z
+0x004c26ff	?scalar_deleting_destructor@tFleetEntry@@QAEPAV1@E@Z	??_GtFleetEntry@@UAEPAXI@Z
+0x00513e90	?scalar_deleting_destructor@tAIWeaponOfficer@@QAEPAV1@E@Z	??_GtAIWeaponOfficer@@UAEPAXI@Z
+0x0051e09e	?scalar_deleting_destructor@tAICaptain@@QAEPAV1@E@Z	??_GtAICaptain@@UAEPAXI@Z
+0x00547bc5	?scalar_deleting_destructor@tBattles@@QAEPAV1@E@Z	??_GtBattles@@UAEPAXI@Z
+0x00607faa	?scalar_deleting_destructor@tPanelMgr@@QAEPAV1@E@Z	??_GtPanelMgr@@UAEPAXI@Z
+0x0067dba0	?scalar_deleting_destructor@tVisGroup@@QAEPAV1@E@Z	??_GtVisGroup@@UAEPAXI@Z
