@@ -1,6 +1,35 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      Switch/SwitchDirectory.cpp
-// Functions: 0x0071f160 to 0x00720540, 18 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   sdk-release (harness/units.json)
+#include "Common/SmartPtr.h"
+#include "Common/Thread/Thread.h"
+
+namespace nSwitch
+{
+
+// RTTI at 0x007bb874 identifies the class and its tRefCount base.
+class tSwitchDirectory : public tRefCount
+{
+public:
+	// HYPOTHESIS: public void wrapper taking long. The direct caller discards EAX,
+	// and the wrapper passes the argument to the scalar assignment unchanged.
+	void fn_0071f630( long value );
+
+protected:
+	// Slot 0 is the deleting destructor. HYPOTHESIS: protected as in tRefCount.
+	virtual ~tSwitchDirectory();
+
+private:
+	char field_08[ 0x28 ];
+	// The constructor sets the tInterlockedScalar<long> vtable at offset 0x30.
+	tInterlockedScalar< long > field_30;
+	char field_50[ 0xa4 ];
+};
+
+// Both original factory paths allocate 0xf4 bytes for this constructor.
+typedef char tSwitchDirectory_size_check[ sizeof( tSwitchDirectory ) == 0xf4 ? 1 : -1 ];
+
+// FUNCTION: STARFLEETOP 0x0071f630
+void tSwitchDirectory::fn_0071f630( long value )
+{
+	field_30 = value;
+}
+
+}
