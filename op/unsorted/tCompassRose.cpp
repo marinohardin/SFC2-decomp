@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tCompassRose.cpp
-// Functions: 0x005e24cc to 0x005e24fa, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tCompassRose.cpp
+// Evidence:  class (RTTI; original file unknown)
+
+#include "unsorted/tCompassRose.h"
+
+// FUNCTION: STARFLEETOP 0x005e24cc
+tCompassRose::tCompassRose( tMetaMapControl *pControl )
+	: field_04( pControl )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005e24de
+// FUNCTION: STARFLEETOP 0x005e24fa
+tCompassRose::~tCompassRose()
+{
+}

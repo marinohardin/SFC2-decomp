@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncClientMapProcedures__tPlayerChange.cpp
-// Functions: 0x005e04ce to 0x005e04ea, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+namespace nAsyncClientMapProcedures
+{
+
+	// Name from the exe's RTTI (.?AVtPlayerChange@nAsyncClientMapProcedures@@).
+	class tPlayerChange : public nSwitch::tAsyncProcedure
+	{
+	public:
+		virtual ~tPlayerChange();
+	};
+
+};
+
+using namespace nAsyncClientMapProcedures;
+
+// FUNCTION: STARFLEETOP 0x005e04ce
+// FUNCTION: STARFLEETOP 0x005e04ea
+tPlayerChange::~tPlayerChange()
+{
+}

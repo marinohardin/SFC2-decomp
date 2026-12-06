@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncClientSupplyDockProcedures__tUpdateStoresResponse.cpp
-// Functions: 0x005f493d to 0x005f4959, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+// Name from the exe's RTTI. Only the destructor is declared; the other members are not
+// recovered yet. The namespace opens on the class's line so tools/manifest.py qualifies it.
+namespace nAsyncClientSupplyDockProcedures { class tUpdateStoresResponse : public nSwitch::tAsyncProcedure
+	{
+	public:
+		virtual ~tUpdateStoresResponse();
+	};
+
+};
+
+// FUNCTION: STARFLEETOP 0x005f493d
+// FUNCTION: STARFLEETOP 0x005f4959
+nAsyncClientSupplyDockProcedures::tUpdateStoresResponse::~tUpdateStoresResponse()
+{
+}

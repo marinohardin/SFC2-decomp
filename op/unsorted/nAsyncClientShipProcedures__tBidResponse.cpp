@@ -1,6 +1,22 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncClientShipProcedures__tBidResponse.cpp
-// Functions: 0x005f18b5 to 0x005f18d1, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+namespace nAsyncClientShipProcedures
+{
+
+	// Name from the exe's RTTI. Only the destructor is declared; the other members are not
+	// recovered yet.
+	class tBidResponse : public nSwitch::tAsyncProcedure
+	{
+	public:
+		virtual ~tBidResponse();
+	};
+
+};
+
+using namespace nAsyncClientShipProcedures;
+
+// FUNCTION: STARFLEETOP 0x005f18b5
+// FUNCTION: STARFLEETOP 0x005f18d1
+tBidResponse::~tBidResponse()
+{
+}

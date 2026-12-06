@@ -1,6 +1,84 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tMetaClientMapPanel.cpp
 // Functions: 0x005e5041 to 0x005e57b2, 17 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tMetaClientMapPanel.h"
+#include "Switch/AsyncProcedure.h"
+
+namespace nAsyncClientMapProcedures
+{
+
+	// Name from the exe's RTTI. Only the constructor (0x005e1606) is declared; the size is the
+	// one 0x005e5430 allocates.
+	class tTurnBreak : public nSwitch::tAsyncProcedure
+	{
+	public:
+		// HYPOTHESIS: the parameter follows the sibling procedures of this namespace.
+		tTurnBreak( void* relay );
+
+		unsigned char field_44[ 0x84 - sizeof( nSwitch::tAsyncProcedure ) ];
+	};
+
+};
+
+// MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
+// out-of-line copy (0x00429a18); the header cannot define it while that unit does.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// HYPOTHESIS: 0x005e505d is the destructor of a class whose only member with a destructor is a
+// tHexPoint at +0x10; the class is not identified.
+class fn_005e505d_class
+{
+public:
+	~fn_005e505d_class();
+	unsigned char field_0[ 0x10 ];
+	tHexPoint field_10;
+};
+
+// MATCH-ONLY: the original most likely let the compiler generate this destructor; it is written
+// out so that the claim has a line of its own.
+// FUNCTION: STARFLEETOP 0x005e505d
+fn_005e505d_class::~fn_005e505d_class()
+{
+}
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
+// release below, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+// HYPOTHESIS: a member of the panel (it locks the optex at +0xdc and passes itself on).
+// FUNCTION: STARFLEETOP 0x005e5430
+void tMetaClientMapPanel::fn_005e5430( nAsyncClientMapProcedures::tTurnBreak** out )
+{
+	tOptex::tGuard guard( &field_dc );
+	*out = new nAsyncClientMapProcedures::tTurnBreak( this );
+}

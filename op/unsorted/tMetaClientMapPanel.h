@@ -17,6 +17,10 @@
 class fn_005e6642_record;
 class fn_005e78c6_object;
 class fn_005eadc8_class;
+namespace nAsyncClientMapProcedures
+{
+	class tTurnBreak;
+}
 // HYPOTHESIS: only the members read here are placed; the class at 0x1b8 and its argument are not recovered. The member at 0xfc is some container; only its 0x54b6cf method is placed. Its +0x24 takes the panel's new value (0x005e8e55); that object's size is unknown. The wrapper at +0x78 (0x174 in the panel) holds an object of unknown type whose 0x005e907e takes the panel's argument (0x005e6469).
 class fn_00717950_object
 {
@@ -85,6 +89,8 @@ public:
 class tMetaClientMapPanel
 {
 public:
+	// HYPOTHESIS: 0x005e4dec is this constructor: tMetaClientMapPanelCreator builds a 0x1e4-byte object with it (0x005eb7b8) and it sits just before this class's destructors.
+	tMetaClientMapPanel();
 	virtual void vfunction0();
 	virtual void vfunction1();
 	virtual void vfunction2();
@@ -106,6 +112,7 @@ public:
 	virtual void vfunction18();
 	virtual void vfunction19();
 	virtual void vfunction20();
+	void fn_005e5430( nAsyncClientMapProcedures::tTurnBreak** out );
 	int fn_005e5957( unsigned long flag );
 	bool fn_005e5a8f();
 	void fn_005e5abe();
