@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncDatabaseProcedure__tMoveCharacters.cpp
-// Functions: 0x00565bae to 0x00565bca, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+
+namespace nAsyncDatabaseProcedure
+{
+
+// HYPOTHESIS: the class is named by RTTI; its members are unknown.
+class tMoveCharacters : public tAsyncDatabaseProcedure
+{
+public:
+	virtual ~tMoveCharacters();
+};
+
+// the original's body is empty; the bytes are the vtable store and the jump to the
+// base destructor.
+// FUNCTION: STARFLEETOP 0x00565bae
+// FUNCTION: STARFLEETOP 0x00565bca
+tMoveCharacters::~tMoveCharacters()
+{
+}
+
+}

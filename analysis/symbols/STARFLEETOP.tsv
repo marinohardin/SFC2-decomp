@@ -164,7 +164,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00404ece	function	fn_00404ece		?fn_00404ece@fn_00404ece_Streambuf@@QAEHE@Z	claim		none
 0x00404f00	function	fn_00404f00		?fn_00404f00@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@std@@AAV12@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	claim		none
 0x00404fee	function	fn_00404fee					none
-0x0040503b	function	fn_0040503b					none
+0x0040503b	function	fn_0040503b		?fn_0040503b@@YADABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAD@Z	add		none
 0x0040505e	function	fn_0040505e					none
 0x0040513a	function	fn_0040513a	std::num_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>				vtable
 0x004052e4	function	fn_004052e4	std::num_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>				vtable
@@ -3909,8 +3909,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047dd4c	function	fn_0047dd4c					none
 0x0047dd62	function	fn_0047dd62					none
 0x0047dd68	function	fn_0047dd68		??1?$vector@VtCampaignInfo@@V?$allocator@VtCampaignInfo@@@std@@@std@@QAE@XZ	callers		none
-0x0047dda0	function	fn_0047dda0					none
-0x0047ddb1	function	fn_0047ddb1					none
+0x0047dda0	function	fn_0047dda0		?push_back@?$vector@VtCampaignInfo@@V?$allocator@VtCampaignInfo@@@std@@@std@@QAEXABVtCampaignInfo@@@Z	add		none
+0x0047ddb1	function	fn_0047ddb1		?erase@?$vector@VtCampaignInfo@@V?$allocator@VtCampaignInfo@@@std@@@std@@QAEPAVtCampaignInfo@@PAV3@0@Z	add		none
 0x0047de14	function	fn_0047de14					none
 0x0047e08b	function	fn_0047e08b	tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>				vtable
 0x0047e0cd	function	fn_0047e0cd	tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>				vtable
@@ -9227,7 +9227,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053e638	function	tPlayingTeamInfo::~tPlayingTeamInfo	tPlayingTeamInfo	??1tPlayingTeamInfo@@UAE@XZ	callers		rtti
 0x0053e690	function	fn_0053e690	tPlayingTeamInfo				vtable
 0x0053e70e	function	tPlayingTeamInfo::StreamIn	tPlayingTeamInfo	?StreamIn@tPlayingTeamInfo@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
-0x0053e8db	function	fn_0053e8db					none
+0x0053e8db	function	fn_0053e8db		?fn_0053e8db@@YAAAVtInput@nDataStore@@AAV12@PAX@Z	add		none
 0x0053e950	function	fn_0053e950		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtShip@@V?$allocator@VtShip@@@std@@@std@@@Z	callers		none
 0x0053ea04	function	fn_0053ea04					none
 0x0053eb0a	function	fn_0053eb0a					none
@@ -10460,8 +10460,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005596e9	function	fn_005596e9					none
 0x005596ed	function	tRepairRates::GetRepairRate	tRepairRates	?GetRepairRate@tRepairRates@@QAENUfRepairRateIter@@@Z	claim		claim
 0x0055973a	function	fn_0055973a					none
-0x0055977b	function	fn_0055977b					none
-0x005597df	function	fn_005597df					none
+0x0055977b	function	fn_0055977b		?fn_0055977b@@YAAAVtInput@nDataStore@@AAV12@PAX@Z	add		none
+0x005597df	function	fn_005597df		?fn_005597df@@YAAAVtInput@nDataStore@@AAV12@PAX@Z	add		none
 0x0055986f	function	fn_0055986f					none
 0x005598ce	function	fn_005598ce					none
 0x005598e2	function	fn_005598e2					none
@@ -10486,8 +10486,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055a13a	function	tTradeInRates::fGetRate	tTradeInRates	?fGetRate@tTradeInRates@@QAENABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		claim
 0x0055a18e	function	tShipRepairRates::fGetRate	tShipRepairRates	?fGetRate@tShipRepairRates@@QAENPAUfShipRepairRateNode@@@Z	claim		claim
 0x0055a1e2	function	tShipItemRates::fGetRateAddress	tShipItemRates	?fGetRateAddress@tShipItemRates@@QAEPANPAUfShipRepairRateNode@@@Z	claim		claim
-0x0055a236	function	fn_0055a236					none
-0x0055a297	function	fn_0055a297					none
+0x0055a236	function	fn_0055a236		?fn_0055a236@@YAAAVtInput@nDataStore@@AAV12@PAX@Z	add		none
+0x0055a297	function	fn_0055a297		?fn_0055a297@@YAAAVtInput@nDataStore@@AAV12@PAX@Z	add		none
 0x0055a352	function	fn_0055a352					none
 0x0055a39f	function	fn_0055a39f					none
 0x0055a54c	function	fn_0055a54c					none
@@ -10927,12 +10927,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00565988	function	nAsyncDatabaseProcedure::tGetPoliticalTensionMatrixForUpdate::~tGetPoliticalTensionMatrixForUpdate	nAsyncDatabaseProcedure::tGetPoliticalTensionMatrixForUpdate				rtti
 0x00565993	function	fn_00565993	nAsyncDatabaseProcedure::tGetPoliticalTensionMatrixForUpdate	?fn_00565993@tGetPoliticalTensionMatrixForUpdate@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x00565b49	function	fn_00565b49					none
-0x00565bae	function	nAsyncDatabaseProcedure::tMoveCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tMoveCharacters				rtti
-0x00565bca	function	nAsyncDatabaseProcedure::tMoveCharacters::~tMoveCharacters	nAsyncDatabaseProcedure::tMoveCharacters				rtti
+0x00565bae	function	nAsyncDatabaseProcedure::tMoveCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tMoveCharacters	??_GtMoveCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00565bca	function	nAsyncDatabaseProcedure::tMoveCharacters::~tMoveCharacters	nAsyncDatabaseProcedure::tMoveCharacters	??1tMoveCharacters@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00565bd5	function	fn_00565bd5					none
 0x00565ce5	function	fn_00565ce5					none
-0x00565d4a	function	nAsyncDatabaseProcedure::tMoveCompleted::scalar_deleting_destructor	nAsyncDatabaseProcedure::tMoveCompleted				rtti
-0x00565d66	function	nAsyncDatabaseProcedure::tMoveCompleted::~tMoveCompleted	nAsyncDatabaseProcedure::tMoveCompleted				rtti
+0x00565d4a	function	nAsyncDatabaseProcedure::tMoveCompleted::scalar_deleting_destructor	nAsyncDatabaseProcedure::tMoveCompleted	??_GtMoveCompleted@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00565d66	function	nAsyncDatabaseProcedure::tMoveCompleted::~tMoveCompleted	nAsyncDatabaseProcedure::tMoveCompleted	??1tMoveCompleted@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00565d71	function	fn_00565d71					none
 0x005661d8	function	fn_005661d8					none
 0x00566283	function	nAsyncDatabaseProcedure::tMoveRequest::scalar_deleting_destructor	nAsyncDatabaseProcedure::tMoveRequest				rtti
@@ -10942,12 +10942,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00566837	function	fn_00566837					none
 0x0056691f	function	fn_0056691f					none
 0x0056695b	function	fn_0056695b					none
-0x005669c0	function	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes				rtti
-0x005669dc	function	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes::~tStoreAllMetaMapHexes	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes				rtti
+0x005669c0	function	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes	??_GtStoreAllMetaMapHexes@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x005669dc	function	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes::~tStoreAllMetaMapHexes	nAsyncDatabaseProcedure::tStoreAllMetaMapHexes	??1tStoreAllMetaMapHexes@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x005669e7	function	fn_005669e7					none
 0x00566b03	function	fn_00566b03					none
-0x00566b68	function	nAsyncDatabaseProcedure::tStoreMetaMapDesc::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreMetaMapDesc				rtti
-0x00566b84	function	nAsyncDatabaseProcedure::tStoreMetaMapDesc::~tStoreMetaMapDesc	nAsyncDatabaseProcedure::tStoreMetaMapDesc				rtti
+0x00566b68	function	nAsyncDatabaseProcedure::tStoreMetaMapDesc::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreMetaMapDesc	??_GtStoreMetaMapDesc@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00566b84	function	nAsyncDatabaseProcedure::tStoreMetaMapDesc::~tStoreMetaMapDesc	nAsyncDatabaseProcedure::tStoreMetaMapDesc	??1tStoreMetaMapDesc@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00566b8f	function	fn_00566b8f					none
 0x00566cfe	function	fn_00566cfe					none
 0x00566d63	function	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure_UpdateMetaMapHex::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure_UpdateMetaMapHex				rtti
@@ -10957,8 +10957,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00566f4b	function	nStoredProcedureArguments::tMetaMapHexUpdateRequest::tMetaMapHexUpdateResponse::~tMetaMapHexUpdateResponse	nStoredProcedureArguments::tMetaMapHexUpdateRequest::tMetaMapHexUpdateResponse				fid
 0x00566f80	function	nStoredProcedureArguments::tMetaMapHexUpdateRequest::tMetaMapHexUpdateResponse::scalar_deleting_destructor	nStoredProcedureArguments::tMetaMapHexUpdateRequest::tMetaMapHexUpdateResponse				fid
 0x00566fbd	function	fn_00566fbd					none
-0x00567022	function	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix::scalar_deleting_destructor	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix				rtti
-0x0056703e	function	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix::~tUpdatePoliticalTensionMatrix	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix				rtti
+0x00567022	function	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix::scalar_deleting_destructor	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix	??_GtUpdatePoliticalTensionMatrix@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0056703e	function	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix::~tUpdatePoliticalTensionMatrix	nAsyncDatabaseProcedure::tUpdatePoliticalTensionMatrix	??1tUpdatePoliticalTensionMatrix@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00567049	function	fn_00567049					none
 0x005671b6	function	nAsyncDatabaseProcedure::tAddPreparedMission::tAddPreparedMission	nAsyncDatabaseProcedure::tAddPreparedMission	??0tAddPreparedMission@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	claim		claim
 0x00567249	function	nAsyncDatabaseProcedure::tAddPreparedMission::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAddPreparedMission	??_GtAddPreparedMission@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
@@ -10982,12 +10982,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00567b81	function	nAsyncDatabaseProcedure::tUpdatePreparedMission::~tUpdatePreparedMission	nAsyncDatabaseProcedure::tUpdatePreparedMission				rtti
 0x00567b8c	function	fn_00567b8c		?fn_00567b8c@tUpdatePreparedMission@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	callers		none
 0x00567cbb	function	fn_00567cbb					none
-0x00567d20	function	nAsyncDatabaseProcedure::tGetShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetShips				rtti
-0x00567d3c	function	nAsyncDatabaseProcedure::tGetShips::~tGetShips	nAsyncDatabaseProcedure::tGetShips				rtti
+0x00567d20	function	nAsyncDatabaseProcedure::tGetShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetShips	??_GtGetShips@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00567d3c	function	nAsyncDatabaseProcedure::tGetShips::~tGetShips	nAsyncDatabaseProcedure::tGetShips	??1tGetShips@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00567d47	function	fn_00567d47					none
 0x00567ecb	function	fn_00567ecb					none
-0x00567f30	function	nAsyncDatabaseProcedure::tGetShipsForUpdate::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetShipsForUpdate				rtti
-0x00567f4c	function	nAsyncDatabaseProcedure::tGetShipsForUpdate::~tGetShipsForUpdate	nAsyncDatabaseProcedure::tGetShipsForUpdate				rtti
+0x00567f30	function	nAsyncDatabaseProcedure::tGetShipsForUpdate::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetShipsForUpdate	??_GtGetShipsForUpdate@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00567f4c	function	nAsyncDatabaseProcedure::tGetShipsForUpdate::~tGetShipsForUpdate	nAsyncDatabaseProcedure::tGetShipsForUpdate	??1tGetShipsForUpdate@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00567f57	function	fn_00567f57					none
 0x0056807b	function	tMemberCallback<nAsyncDatabaseProcedure::tKillShips,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncDatabaseProcedure::tKillShips,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncDatabaseProcedure::tKillShips,nDataStore::tBuffer_const*>				rtti
 0x0056814c	function	nAsyncDatabaseProcedure::tKillShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tKillShips				rtti
@@ -11024,8 +11024,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00569c78	function	nAsyncDatabaseProcedure::tTransactionUpdateStores::~tTransactionUpdateStores	nAsyncDatabaseProcedure::tTransactionUpdateStores	??1tTransactionUpdateStores@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
 0x00569c83	function	fn_00569c83	nAsyncDatabaseProcedure::tTransactionUpdateStores	?fn_00569c83@tTransactionUpdateStores@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x0056a6e2	function	fn_0056a6e2					none
-0x0056a747	function	nAsyncDatabaseProcedure::tUpdateShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tUpdateShips				rtti
-0x0056a763	function	nAsyncDatabaseProcedure::tUpdateShips::~tUpdateShips	nAsyncDatabaseProcedure::tUpdateShips				rtti
+0x0056a747	function	nAsyncDatabaseProcedure::tUpdateShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tUpdateShips	??_GtUpdateShips@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0056a763	function	nAsyncDatabaseProcedure::tUpdateShips::~tUpdateShips	nAsyncDatabaseProcedure::tUpdateShips	??1tUpdateShips@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x0056a76e	function	fn_0056a76e					none
 0x0056a91b	function	nAsyncDatabaseProcedure::tCloseBids::~tCloseBids	nAsyncDatabaseProcedure::tCloseBids				rtti
 0x0056a9ae	function	nAsyncDatabaseProcedure::tCloseBids::scalar_deleting_destructor	nAsyncDatabaseProcedure::tCloseBids				rtti
@@ -11045,8 +11045,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0056bb31	function	fn_0056bb31					none
 0x0056bda8	function	fn_0056bda8					none
 0x0056bdf6	function	fn_0056bdf6					none
-0x0056be5b	function	nAsyncDatabaseProcedure::tScrapShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tScrapShips				rtti
-0x0056be77	function	nAsyncDatabaseProcedure::tScrapShips::~tScrapShips	nAsyncDatabaseProcedure::tScrapShips				rtti
+0x0056be5b	function	nAsyncDatabaseProcedure::tScrapShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tScrapShips	??_GtScrapShips@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0056be77	function	nAsyncDatabaseProcedure::tScrapShips::~tScrapShips	nAsyncDatabaseProcedure::tScrapShips	??1tScrapShips@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x0056be82	function	fn_0056be82					none
 0x0056bfa8	function	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::tAsyncDatabaseSingle	nAsyncDatabaseProcedure::tAsyncDatabaseSingle				rtti
 0x0056c127	function	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAsyncDatabaseSingle				rtti
@@ -11235,20 +11235,20 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00572ac3	function	fn_00572ac3					none
 0x00572b2b	function	fn_00572b2b					none
 0x00572b30	function	fn_00572b30					none
-0x00572b95	function	nAsyncDatabaseProcedure::tAddNotifier::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAddNotifier				rtti
-0x00572bb1	function	nAsyncDatabaseProcedure::tAddNotifier::~tAddNotifier	nAsyncDatabaseProcedure::tAddNotifier				rtti
+0x00572b95	function	nAsyncDatabaseProcedure::tAddNotifier::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAddNotifier	??_GtAddNotifier@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00572bb1	function	nAsyncDatabaseProcedure::tAddNotifier::~tAddNotifier	nAsyncDatabaseProcedure::tAddNotifier	??1tAddNotifier@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00572bbc	function	fn_00572bbc					none
 0x00572dca	function	fn_00572dca					none
-0x00572e2f	function	nAsyncDatabaseProcedure::tGetAllNotifies::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetAllNotifies				rtti
-0x00572e4b	function	nAsyncDatabaseProcedure::tGetAllNotifies::~tGetAllNotifies	nAsyncDatabaseProcedure::tGetAllNotifies				rtti
+0x00572e2f	function	nAsyncDatabaseProcedure::tGetAllNotifies::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetAllNotifies	??_GtGetAllNotifies@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00572e4b	function	nAsyncDatabaseProcedure::tGetAllNotifies::~tGetAllNotifies	nAsyncDatabaseProcedure::tGetAllNotifies	??1tGetAllNotifies@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00572e56	function	fn_00572e56					none
 0x00572f7f	function	fn_00572f7f					none
-0x00572fe4	function	nAsyncDatabaseProcedure::tAddNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAddNews				rtti
-0x00573000	function	nAsyncDatabaseProcedure::tAddNews::~tAddNews	nAsyncDatabaseProcedure::tAddNews				rtti
+0x00572fe4	function	nAsyncDatabaseProcedure::tAddNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAddNews	??_GtAddNews@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00573000	function	nAsyncDatabaseProcedure::tAddNews::~tAddNews	nAsyncDatabaseProcedure::tAddNews	??1tAddNews@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x0057300b	function	fn_0057300b					none
 0x00573194	function	fn_00573194					none
-0x005731f9	function	nAsyncDatabaseProcedure::tGetNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetNews				rtti
-0x00573215	function	nAsyncDatabaseProcedure::tGetNews::~tGetNews	nAsyncDatabaseProcedure::tGetNews				rtti
+0x005731f9	function	nAsyncDatabaseProcedure::tGetNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetNews	??_GtGetNews@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00573215	function	nAsyncDatabaseProcedure::tGetNews::~tGetNews	nAsyncDatabaseProcedure::tGetNews	??1tGetNews@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00573220	function	fn_00573220					none
 0x00573443	function	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::tGetNewsResponse	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse				rtti
 0x00573490	function	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::~tGetNewsResponse	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse				fid
@@ -11257,8 +11257,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005735f4	function	fn_005735f4					none
 0x0057362c	function	fn_0057362c					none
 0x005736ab	function	fn_005736ab					none
-0x00573710	function	nAsyncDatabaseProcedure::tKillNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tKillNews				rtti
-0x0057372c	function	nAsyncDatabaseProcedure::tKillNews::~tKillNews	nAsyncDatabaseProcedure::tKillNews				rtti
+0x00573710	function	nAsyncDatabaseProcedure::tKillNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tKillNews	??_GtKillNews@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0057372c	function	nAsyncDatabaseProcedure::tKillNews::~tKillNews	nAsyncDatabaseProcedure::tKillNews	??1tKillNews@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00573737	function	fn_00573737					none
 0x0057384c	function	fn_0057384c					none
 0x0057385b	function	fn_0057385b					none
@@ -11273,8 +11273,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00573c19	function	fn_00573c19					none
 0x00573c25	function	fn_00573c25					none
 0x00573c31	function	tMemberCallback<nAsyncDatabaseProcedure::tGetCampaignInfo,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncDatabaseProcedure::tGetCampaignInfo,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncDatabaseProcedure::tGetCampaignInfo,nDataStore::tBuffer_const*>				rtti
-0x00573c9c	function	nAsyncDatabaseProcedure::tGetCampaignInfo::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetCampaignInfo				rtti
-0x00573cb8	function	nAsyncDatabaseProcedure::tGetCampaignInfo::~tGetCampaignInfo	nAsyncDatabaseProcedure::tGetCampaignInfo				rtti
+0x00573c9c	function	nAsyncDatabaseProcedure::tGetCampaignInfo::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetCampaignInfo	??_GtGetCampaignInfo@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00573cb8	function	nAsyncDatabaseProcedure::tGetCampaignInfo::~tGetCampaignInfo	nAsyncDatabaseProcedure::tGetCampaignInfo	??1tGetCampaignInfo@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00573cc3	function	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse::tCampaignInfoResponse	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse				rtti
 0x00573e1c	function	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse::~tCampaignInfoResponse	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse				fid
 0x00573e51	function	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse::scalar_deleting_destructor	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse				fid
@@ -11284,8 +11284,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005742f4	function	fn_005742f4					none
 0x00574300	function	fn_00574300					none
 0x0057430c	function	fn_0057430c					none
-0x00574371	function	nAsyncDatabaseProcedure::tStoreBattleResult::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreBattleResult				rtti
-0x0057438d	function	nAsyncDatabaseProcedure::tStoreBattleResult::~tStoreBattleResult	nAsyncDatabaseProcedure::tStoreBattleResult				rtti
+0x00574371	function	nAsyncDatabaseProcedure::tStoreBattleResult::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreBattleResult	??_GtStoreBattleResult@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0057438d	function	nAsyncDatabaseProcedure::tStoreBattleResult::~tStoreBattleResult	nAsyncDatabaseProcedure::tStoreBattleResult	??1tStoreBattleResult@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x00574398	function	fn_00574398					none
 0x0057444c	function	nAsyncDatabaseProcedure::tAsyncDatabase::tAsyncDatabase	nAsyncDatabaseProcedure::tAsyncDatabase				rtti
 0x00574455	function	nAsyncDatabaseProcedure::tAsyncDatabase::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAsyncDatabase				rtti
@@ -11375,31 +11375,31 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005762f4	function	fn_005762f4					none
 0x0057631b	function	tSFCFileDatabaseMgr::tSFCDatabaseInfo::tSFCDatabaseInfo	tSFCFileDatabaseMgr::tSFCDatabaseInfo				rtti
 0x00576356	function	tSFCFileDatabaseMgr::tSFCDatabaseInfo::scalar_deleting_destructor	tSFCFileDatabaseMgr::tSFCDatabaseInfo				fid
-0x00576372	function	nDatabase::tFileDatabaseMgr::tDatabaseInfo::~tDatabaseInfo	nDatabase::tFileDatabaseMgr::tDatabaseInfo				sdk
+0x00576372	function	nDatabase::tFileDatabaseMgr::tDatabaseInfo::~tDatabaseInfo	nDatabase::tFileDatabaseMgr::tDatabaseInfo	??1tDatabaseInfo@tFileDatabaseMgr@nDatabase@@UAE@XZ	add		sdk
 0x005763b8	function	tSFCFileDatabaseMgr::tSFCDatabaseInfo::~tSFCDatabaseInfo	tSFCFileDatabaseMgr::tSFCDatabaseInfo				fid
 0x005763ed	function	fn_005763ed	tSFCFileDatabaseMgr::tSFCDatabaseInfo				vtable
 0x005763f9	function	fn_005763f9	tSFCFileDatabaseMgr::tSFCDatabaseInfo				vtable
 0x00576475	function	fn_00576475		?fn_00576475@@YAPAVtSFCFileDatabaseMgr@@XZ	callers		none
 0x005764e2	function	tSFCFileDatabaseMgr::tSFCFileDatabaseMgr	tSFCFileDatabaseMgr				rtti
-0x00576573	function	tSFCFileDatabaseMgr::scalar_deleting_destructor	tSFCFileDatabaseMgr				rtti
-0x0057658f	function	tSFCFileDatabaseMgr::~tSFCFileDatabaseMgr	tSFCFileDatabaseMgr				rtti
-0x005765dc	function	fn_005765dc	tSFCFileDatabaseMgr				vtable
+0x00576573	function	tSFCFileDatabaseMgr::scalar_deleting_destructor	tSFCFileDatabaseMgr	??_GtSFCFileDatabaseMgr@@UAEPAXI@Z	claim		rtti
+0x0057658f	function	tSFCFileDatabaseMgr::~tSFCFileDatabaseMgr	tSFCFileDatabaseMgr	??1tSFCFileDatabaseMgr@@UAE@XZ	claim		rtti
+0x005765dc	function	fn_005765dc	tSFCFileDatabaseMgr	?SetPath@tSFCFileDatabaseMgr@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		vtable
 0x00576602	function	fn_00576602					none
-0x0057669f	function	fn_0057669f	tSFCFileDatabaseMgr				vtable
-0x00576792	function	fn_00576792	tSFCFileDatabaseMgr				vtable
-0x0057679e	function	fn_0057679e	tSFCFileDatabaseMgr				vtable
-0x00576852	function	fn_00576852	tSFCFileDatabaseMgr				vtable
+0x0057669f	function	fn_0057669f	tSFCFileDatabaseMgr	?Load@tSFCFileDatabaseMgr@@UAEPAVtDatabase@nDatabase@@ABVtDatabaseInfo@tFileDatabaseMgr@3@@Z	claim		vtable
+0x00576792	function	fn_00576792	tSFCFileDatabaseMgr	?Load@tSFCFileDatabaseMgr@@UAEPAVtDatabase@nDatabase@@J@Z	claim		vtable
+0x0057679e	function	fn_0057679e	tSFCFileDatabaseMgr	?Save@tSFCFileDatabaseMgr@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		vtable
+0x00576852	function	fn_00576852	tSFCFileDatabaseMgr	?AddDBInfo@tSFCFileDatabaseMgr@@MAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		vtable
 0x005768eb	function	fn_005768eb	tSFCFileDatabaseMgr				vtable
 0x00576a95	function	fn_00576a95					none
 0x00576ad6	function	nDataStore::tBuffer::~tBuffer	nDataStore::tBuffer				rtti
-0x00576c0e	function	fn_00576c0e					none
+0x00576c0e	function	fn_00576c0e		?fn_00576c0e@tSFCFileDatabaseMgr@@QAEXPAVtCampaignInfo@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	add		none
 0x00576d28	function	fn_00576d28					none
 0x00576da6	function	fn_00576da6					none
 0x00576daa	function	fn_00576daa					none
 0x00576e12	function	fn_00576e12		?fn_00576e12@tSFCFileDatabaseMgr@@QAEABV?$vector@Ufn_00576e12_entry@@V?$allocator@Ufn_00576e12_entry@@@std@@@std@@XZ	callers		none
 0x00576e19	function	fn_00576e19	tSFCFileDatabaseMgr				vtable
 0x00576eb1	function	fn_00576eb1	tSFCFileDatabaseMgr				vtable
-0x00576eca	function	fn_00576eca					none
+0x00576eca	function	fn_00576eca		?push_back@?$vector@VtDatabaseInfo@tFileDatabaseMgr@nDatabase@@V?$allocator@VtDatabaseInfo@tFileDatabaseMgr@nDatabase@@@std@@@std@@QAEXABVtDatabaseInfo@tFileDatabaseMgr@nDatabase@@@Z	add		none
 0x00576edb	function	fn_00576edb					none
 0x00577111	function	fn_00577111					none
 0x0057713e	function	nDatabase::tFileDatabaseMgr::tDatabaseInfo::tDatabaseInfo	nDatabase::tFileDatabaseMgr::tDatabaseInfo				rtti
@@ -11476,8 +11476,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0057ac72	function	fn_0057ac72					none
 0x0057ac7e	function	fn_0057ac7e					none
 0x0057ac8a	function	tMemberCallback<nAsyncMissionProcedures::tClearMissionSetting,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMissionProcedures::tClearMissionSetting,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMissionProcedures::tClearMissionSetting,nDataStore::tBuffer_const*>				rtti
-0x0057ad1e	function	nAsyncMissionProcedures::tClearMissionSetting::scalar_deleting_destructor	nAsyncMissionProcedures::tClearMissionSetting				rtti
-0x0057ad3a	function	nAsyncMissionProcedures::tClearMissionSetting::~tClearMissionSetting	nAsyncMissionProcedures::tClearMissionSetting				rtti
+0x0057ad1e	function	nAsyncMissionProcedures::tClearMissionSetting::scalar_deleting_destructor	nAsyncMissionProcedures::tClearMissionSetting	??_GtClearMissionSetting@nAsyncMissionProcedures@@UAEPAXI@Z	claim		rtti
+0x0057ad3a	function	nAsyncMissionProcedures::tClearMissionSetting::~tClearMissionSetting	nAsyncMissionProcedures::tClearMissionSetting	??1tClearMissionSetting@nAsyncMissionProcedures@@UAE@XZ	claim		rtti
 0x0057ad45	function	fn_0057ad45					none
 0x0057aec6	function	tMemberCallback<nAsyncMissionProcedures::tForfeitCharacter,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMissionProcedures::tForfeitCharacter,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMissionProcedures::tForfeitCharacter,nDataStore::tBuffer_const*>				rtti
 0x0057b005	function	nAsyncMissionProcedures::tForfeitCharacter::scalar_deleting_destructor	nAsyncMissionProcedures::tForfeitCharacter				rtti
@@ -11727,8 +11727,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00586198	function	fn_00586198					none
 0x005861fe	function	tMissionMatcherRelayS::scalar_deleting_destructor	tMissionMatcherRelayS				rtti
 0x0058621a	function	tMissionMatcherRelayS::~tMissionMatcherRelayS	tMissionMatcherRelayS				rtti
-0x0058629d	function	fn_0058629d	tMissionMatcherRelayS				vtable
-0x005862e3	function	fn_005862e3					none
+0x0058629d	function	fn_0058629d	tMissionMatcherRelayS	?fn_slot3@tMissionMatcherRelayS@@UAE_NXZ	claim		vtable
+0x005862e3	function	fn_005862e3		?fn_005862e3@tMissionMatcherRelayS@@QAEXXZ	claim		none
 0x00586301	function	fn_00586301	tMissionMatcherRelayS				vtable
 0x0058642c	function	fn_0058642c					none
 0x00586496	function	fn_00586496					none
@@ -11895,8 +11895,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0058da61	function	tShipRelayS::scalar_deleting_destructor	tShipRelayS				rtti
 0x0058da7d	thunk	fn_0058da7d					none
 0x0058da82	function	tShipRelayS::~tShipRelayS	tShipRelayS				rtti
-0x0058db7d	function	fn_0058db7d	tShipRelayS				vtable
-0x0058dbc3	function	fn_0058dbc3					none
+0x0058db7d	function	fn_0058db7d	tShipRelayS	?fn_slot3@tShipRelayS@@UAE_NXZ	claim		vtable
+0x0058dbc3	function	fn_0058dbc3		?fn_0058dbc3@tShipRelayS@@QAEAAHXZ	claim		none
 0x0058dbe6	function	fn_0058dbe6	tShipRelayS				vtable
 0x0058dda5	function	fn_0058dda5					none
 0x0058de0c	function	fn_0058de0c					none
@@ -11941,9 +11941,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0058f8b6	function	fn_0058f8b6					none
 0x0058f8c2	function	fn_0058f8c2					none
 0x0058f8ce	function	fn_0058f8ce					none
-0x0058f8da	function	tShipSettings::tShipSettings	tShipSettings				rtti
-0x0058f928	function	tShipSettings::scalar_deleting_destructor	tShipSettings				rtti
-0x0058f944	function	tShipSettings::~tShipSettings	tShipSettings				rtti
+0x0058f8da	function	tShipSettings::tShipSettings	tShipSettings	??0tShipSettings@@QAE@XZ	claim		rtti
+0x0058f928	function	tShipSettings::scalar_deleting_destructor	tShipSettings	??_GtShipSettings@@UAEPAXI@Z	claim		rtti
+0x0058f944	function	tShipSettings::~tShipSettings	tShipSettings	??1tShipSettings@@UAE@XZ	claim		rtti
 0x0058f952	function	fn_0058f952					none
 0x0058f99e	function	fn_0058f99e					none
 0x0058fb4d	function	fn_0058fb4d					none
@@ -11984,9 +11984,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00591643	function	fn_00591643					none
 0x0059164f	function	fn_0059164f					none
 0x0059165b	function	fn_0059165b					none
-0x00591667	function	tSupplyDockInfo::tSupplyDockInfo	tSupplyDockInfo	??0tSupplyDockInfo@@QAE@XZ	callers		rtti
-0x005916f8	function	fn_005916f8	tSupplyDockInfo				vtable
-0x0059172e	function	fn_0059172e	tSupplyDockInfo				vtable
+0x00591667	function	tSupplyDockInfo::tSupplyDockInfo	tSupplyDockInfo	??0tSupplyDockInfo@@QAE@XZ	claim		rtti
+0x005916f8	function	fn_005916f8	tSupplyDockInfo	?fn_005916f8@tSupplyDockInfo@@QAEXAAVtInput@nDataStore@@@Z	claim		vtable
+0x0059172e	function	fn_0059172e	tSupplyDockInfo	?fn_0059172e@tSupplyDockInfo@@QAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00591764	function	fn_00591764					none
 0x00591768	function	fn_00591768	tServerWatchdog				vtable
 0x0059178d	function	tMemberCallback<nAsyncCharacterProcedures::tAwardMedal,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tAwardMedal,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncCharacterProcedures::tAwardMedal,nDataStore::tBuffer_const*>				rtti
@@ -12551,8 +12551,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a905f	function	fn_005a905f					none
 0x005a93df	function	fn_005a93df					none
 0x005a94bd	function	tMemberCallback<nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment,nDataStore::tBuffer_const*>	??0tMemberCallback_tBaseTransitionVictoryPointAdjustment@@QAE@XZ	callers		rtti
-0x005a951d	function	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment::scalar_deleting_destructor	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment				rtti
-0x005a9539	function	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment::~tBaseTransitionVictoryPointAdjustment	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment				rtti
+0x005a951d	function	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment::scalar_deleting_destructor	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment	??_GtBaseTransitionVictoryPointAdjustment@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005a9539	function	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment::~tBaseTransitionVictoryPointAdjustment	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment	??1tBaseTransitionVictoryPointAdjustment@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005a9544	function	fn_005a9544					none
 0x005a98e1	function	fn_005a98e1					none
 0x005a9959	function	fn_005a9959					none
@@ -12572,8 +12572,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005aa434	function	fn_005aa434					none
 0x005aa525	function	fn_005aa525					none
 0x005aa5dd	function	tMemberCallback<nAsyncMapProcedures::tCorrectBaseAIBug,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tCorrectBaseAIBug,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tCorrectBaseAIBug,nDataStore::tBuffer_const*>	??0tMemberCallback_fn_005c195f@@QAE@PAVtMapRelayS@@PAX@Z	callers		rtti
-0x005aa6e6	function	nAsyncMapProcedures::tCorrectBaseAIBug::scalar_deleting_destructor	nAsyncMapProcedures::tCorrectBaseAIBug				rtti
-0x005aa702	function	nAsyncMapProcedures::tCorrectBaseAIBug::~tCorrectBaseAIBug	nAsyncMapProcedures::tCorrectBaseAIBug				rtti
+0x005aa6e6	function	nAsyncMapProcedures::tCorrectBaseAIBug::scalar_deleting_destructor	nAsyncMapProcedures::tCorrectBaseAIBug	??_GtCorrectBaseAIBug@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005aa702	function	nAsyncMapProcedures::tCorrectBaseAIBug::~tCorrectBaseAIBug	nAsyncMapProcedures::tCorrectBaseAIBug	??1tCorrectBaseAIBug@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005aa70d	function	fn_005aa70d					none
 0x005aa7e8	function	fn_005aa7e8					none
 0x005aabeb	function	fn_005aabeb					none
@@ -12601,8 +12601,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ab58d	function	fn_005ab58d					none
 0x005ab599	function	fn_005ab599					none
 0x005ab5a5	function	tMemberCallback<nAsyncMapProcedures::tEconomicReport,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tEconomicReport,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tEconomicReport,nDataStore::tBuffer_const*>	??0tMemberCallback_fn_005c191b@@QAE@PAVtMapRelayS@@PAX@Z	callers		rtti
-0x005ab613	function	nAsyncMapProcedures::tEconomicReport::scalar_deleting_destructor	nAsyncMapProcedures::tEconomicReport				rtti
-0x005ab62f	function	nAsyncMapProcedures::tEconomicReport::~tEconomicReport	nAsyncMapProcedures::tEconomicReport				rtti
+0x005ab613	function	nAsyncMapProcedures::tEconomicReport::scalar_deleting_destructor	nAsyncMapProcedures::tEconomicReport	??_GtEconomicReport@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005ab62f	function	nAsyncMapProcedures::tEconomicReport::~tEconomicReport	nAsyncMapProcedures::tEconomicReport	??1tEconomicReport@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005ab63a	function	fn_005ab63a					none
 0x005ab671	function	tMemberCallback<nAsyncMapProcedures::tEconomicStatusRequest,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tEconomicStatusRequest,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tEconomicStatusRequest,nDataStore::tBuffer_const*>	??0tMemberCallback_tEconomicStatusRequest@@QAE@PAX@Z	callers		rtti
 0x005ab6d9	function	nAsyncMapProcedures::tEconomicStatusRequest::scalar_deleting_destructor	nAsyncMapProcedures::tEconomicStatusRequest				rtti
@@ -20639,7 +20639,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0070c100	function	nDatabase::tStreamDatabaseStorage::SaveBlock	nDatabase::tStreamDatabaseStorage	?SaveBlock@tStreamDatabaseStorage@nDatabase@@IAEXAAV?$basic_ofstream@DU?$char_traits@D@std@@@std@@AAVtBlock@12@@Z	mangled		mangled
 0x0070c400	function	nDatabase::tStreamDatabaseStorage::FindBlockInFreeList	nDatabase::tStreamDatabaseStorage	?FindBlockInFreeList@tStreamDatabaseStorage@nDatabase@@IAE_NAAVtBlock@12@K@Z	mangled		mangled
 0x0070c490	function	nDatabase::tStreamDatabaseStorage::Free	nDatabase::tStreamDatabaseStorage	?Free@tStreamDatabaseStorage@nDatabase@@UAEXVtID@2@@Z	mangled		mangled
-0x0070c770	function	fn_0070c770					none
+0x0070c770	function	fn_0070c770		?fn_0070c770@@YAX_N@Z	add		none
 0x0070c780	function	std::basic_ostream<char,std::char_traits<char>_>::write	std::basic_ostream<char,std::char_traits<char>_>	?write@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@PBDH@Z	mangled		mangled
 0x0070c832	function	fn_0070c832					none
 0x0070c8e0	function	std::basic_ostream<char,std::char_traits<char>_>::seekp	std::basic_ostream<char,std::char_traits<char>_>	?seekp@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@V?$fpos@H@2@@Z	mangled		mangled
