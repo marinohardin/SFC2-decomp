@@ -4693,11 +4693,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049e18d	function	fn_0049e18d	tMirakOutlinedRedicle				vtable
 0x0049ea03	thunk	fn_0049ea03					none
 0x0049ea08	function	tOrionRedicle::tOrionRedicle_Constructor_or_Destructor	tOrionRedicle				rtti
-0x0049ea34	function	fn_0049ea34					none
+0x0049ea34	function	fn_0049ea34		?fn_0049ea34@@YAXXZ	claim		none
 0x0049ea5f	function	fn_0049ea5f	tOrionRedicle				vtable
 0x0049ef70	thunk	fn_0049ef70					none
 0x0049ef75	function	tOrionOutlinedRedicle::tOrionOutlinedRedicle_Constructor_or_Destructor	tOrionOutlinedRedicle				rtti
-0x0049efa1	function	fn_0049efa1					none
+0x0049efa1	function	fn_0049efa1		?fn_0049efa1@@YAXXZ	claim		none
 0x0049efcc	function	fn_0049efcc	tOrionOutlinedRedicle				vtable
 0x0049f46c	function	fn_0049f46c					none
 0x0049f4b2	function	tActualPlayer::tActualPlayer	tActualPlayer				rtti
@@ -4717,8 +4717,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004a0482	function	tActualPlayer::scalar_deleting_destructor	tActualPlayer				rtti
 0x004a049e	function	tNotifiee::~tNotifiee	tNotifiee				rtti
 0x004a04a9	function	tActualPlayer::~tActualPlayer	tActualPlayer				rtti
-0x004a1284	function	tPlayerShadow::scalar_deleting_destructor	tPlayerShadow				rtti
-0x004a12a0	function	tPlayerShadow::~tPlayerShadow	tPlayerShadow				rtti
+0x004a1284	function	tPlayerShadow::scalar_deleting_destructor	tPlayerShadow	??_GtPlayerShadow@@UAEPAXI@Z	claim		rtti
+0x004a12a0	function	tPlayerShadow::~tPlayerShadow	tPlayerShadow	??1tPlayerShadow@@UAE@XZ	claim		rtti
 0x004a12ba	function	fn_004a12ba	tActualPlayer				vtable
 0x004a203a	function	fn_004a203a	tActualPlayer	?vfunction27@tActualPlayer@@UAEXXZ	claim		none
 0x004a20ad	function	fn_004a20ad					none
@@ -4862,7 +4862,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004a9f83	function	tShuttleConversionBase::tShuttleConversionBase	tShuttleConversionBase				rtti
 0x004a9fb1	function	fn_004a9fb1	tShuttleConversionBase				vtable
 0x004a9fb6	function	tShuttleConversionBase::scalar_deleting_destructor	tShuttleConversionBase				rtti
-0x004a9fd2	function	tShuttleConversionBase::~tShuttleConversionBase	tShuttleConversionBase				rtti
+0x004a9fd2	function	tShuttleConversionBase::~tShuttleConversionBase	tShuttleConversionBase	??1tShuttleConversionBase@@UAE@XZ	add		rtti
 0x004a9fd9	function	fn_004a9fd9	tShuttleConversionBase				vtable
 0x004a9ff2	function	fn_004a9ff2	tShuttleConversionBase				vtable
 0x004aa000	function	fn_004aa000					none
@@ -4879,8 +4879,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004aa497	function	fn_004aa497	tShuttleConvertToScatterPack				vtable
 0x004aa524	function	fn_004aa524	tShuttleConvertToScatterPack				vtable
 0x004aa60f	function	fn_004aa60f	tShuttleConvertToScatterPack				vtable
-0x004aa6a1	function	tShuttleConvertToScatterPack::scalar_deleting_destructor	tShuttleConvertToScatterPack				rtti
-0x004aa6bd	function	tShuttleConvertToScatterPack::~tShuttleConvertToScatterPack	tShuttleConvertToScatterPack				rtti
+0x004aa6a1	function	tShuttleConvertToScatterPack::scalar_deleting_destructor	tShuttleConvertToScatterPack	??_GtShuttleConvertToScatterPack@@UAEPAXI@Z	claim		rtti
+0x004aa6bd	function	tShuttleConvertToScatterPack::~tShuttleConvertToScatterPack	tShuttleConvertToScatterPack	??1tShuttleConvertToScatterPack@@UAE@XZ	claim		rtti
 0x004aa6c8	function	tShuttleConvertToSensorDecoy::scalar_deleting_destructor	tShuttleConvertToSensorDecoy				rtti
 0x004aa6e4	function	tShuttleConvertToSensorDecoy::~tShuttleConvertToSensorDecoy	tShuttleConvertToSensorDecoy				rtti
 0x004aa6ef	function	fn_004aa6ef	tShuttleConvertToAssault				vtable

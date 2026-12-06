@@ -1,6 +1,20 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tShuttleConvertToScatterPack.cpp
-// Functions: 0x004aa497 to 0x004aa6bd, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: only the virtual destructors are declared; the other virtuals and the members
+// of these two classes are not recovered yet. tShuttleConversionBase belongs in a shared
+// header once one exists.
+class tShuttleConversionBase
+{
+public:
+	virtual ~tShuttleConversionBase();
+};
+
+class tShuttleConvertToScatterPack : public tShuttleConversionBase
+{
+public:
+	virtual ~tShuttleConvertToScatterPack();
+};
+
+// FUNCTION: STARFLEETOP 0x004aa6a1
+// FUNCTION: STARFLEETOP 0x004aa6bd
+tShuttleConvertToScatterPack::~tShuttleConvertToScatterPack()
+{
+}
