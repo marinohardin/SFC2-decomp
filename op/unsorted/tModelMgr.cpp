@@ -1,6 +1,31 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tModelMgr.cpp
-// Functions: 0x0042d51d to 0x0042d5af, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <list>
+#include <map>
+#include "Common/Crypto/CRC32.h"
+
+// The base is tCRC32 by RTTI; the constructor calls tCRC32's and stores the vtable 0x007983cc.
+class tModelMgr : public tCRC32
+{
+public:
+	tModelMgr();
+	virtual ~tModelMgr();
+
+	// HYPOTHESIS: element, key and value types; the constructor builds a list at +0x404 (_Buynode
+	// 0x0042d9c8) and a map at +0x410 (_Init 0x0055fd14), neither of which tells the types. The list's
+	// destructor (0x0042d8e8) is not the one tAICaptain's std::list<int> calls (0x005d6a72), so the
+	// element is taken to be another 4-byte type, long.
+	std::list<long>		f_404;
+	std::map<int, int>	f_410;
+	int					f_424;
+};
+
+// FUNCTION: STARFLEETOP 0x0042d51d
+tModelMgr::tModelMgr()
+{
+	f_424 = 0xdeadbeef;
+}
+
+// FUNCTION: STARFLEETOP 0x0042d593
+// FUNCTION: STARFLEETOP 0x0042d5af
+tModelMgr::~tModelMgr()
+{
+}
