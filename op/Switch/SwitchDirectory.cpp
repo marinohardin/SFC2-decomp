@@ -14,6 +14,8 @@ public:
 	// HYPOTHESIS: public void wrapper taking long. The direct caller discards EAX,
 	// and the wrapper passes the argument to the scalar assignment unchanged.
 	void fn_0071f630( long value );
+	// HYPOTHESIS: public void member. The removal wrapper passes the saved registration iterator.
+	void fn_0071fed0( std::list< tCallback< long >* >::iterator it );
 
 protected:
 	// Slot 0 is the deleting destructor. HYPOTHESIS: protected as in tRefCount.
@@ -38,6 +40,12 @@ typedef char tSwitchDirectory_size_check[ sizeof( tSwitchDirectory ) == 0xf4 ? 1
 void tSwitchDirectory::fn_0071f630( long value )
 {
 	field_30 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x0071fed0
+void tSwitchDirectory::fn_0071fed0( std::list< tCallback< long >* >::iterator it )
+{
+	field_e8.erase( it );
 }
 
 // FUNCTION: STARFLEETOP 0x00720220
