@@ -64,15 +64,20 @@ const std::string& tIdiom::fn_005d392a( int language ) const
 }
 
 // FUNCTION: STARFLEETOP 0x005d39b7
-void tIdiom::fn_005d39b7( int index, const std::string& text )
+void tIdiom::fn_005d39b7( int language, const std::string& text )
 {
-	if ( index >= 2 ) {
-		index = 1;
+	const int kLanguageLimit = 2;
+	if ( !(language < kLanguageLimit) ) {
+		{
+			nException::tValidationFailed failed( "language < kLanguageLimit", __FILE__, 91 );
+			failed.ReportException();
+		}
+		language = kLanguageLimit - 1;
 	}
-	if ( field_0c.size() <= index ) {
-		field_0c.resize( index + 1 );
+	if ( language >= field_0c.size() ) {
+		field_0c.resize( language + 1 );
 	}
-	field_0c[index] = text;
+	field_0c[language] = text;
 }
 
 // FUNCTION: STARFLEETOP 0x005d3a6a
