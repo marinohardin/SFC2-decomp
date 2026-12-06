@@ -19,6 +19,8 @@ public:
 	virtual ~tEmpireEconomicStatus();
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
+	// HYPOTHESIS: 0x005a768d calls this on the status and consumes an x87 result.
+	float fn_005b681f();
 	int8u field_0c[0x2c];
 };
 namespace nStoredProcedureArguments
@@ -134,6 +136,8 @@ namespace nAsyncEconomyProcedures { class tTurnBreak : public nSwitch::tAsyncPro
 		// in ecx.
 		void fn_005a744b();
 		void fn_005a75a2();
+		// HYPOTHESIS: takes the procedure in ecx and returns through _ftol.
+		int fn_005a768d();
 		// HYPOTHESIS: the caller passes this procedure in ecx; reads field_50 and clamps 0..5.
 		int fn_005a76a7( int param_1 );
 		// HYPOTHESIS: the caller passes this procedure; the helper returns a random-offset band.
@@ -231,6 +235,14 @@ void nAsyncEconomyProcedures::tTurnBreak::fn_005a75a2()
 	{
 		vfunction3();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x005a768d
+int nAsyncEconomyProcedures::tTurnBreak::fn_005a768d()
+{
+	// HYPOTHESIS: the folded 0x0058c2e1 call returns the status at response +0x10.
+	// Direct access represents that offset without reproducing the original call.
+	return static_cast<int>( field_54.field_10.fn_005b681f() * 5.0f );
 }
 
 // FUNCTION: STARFLEETOP 0x005a76a7
