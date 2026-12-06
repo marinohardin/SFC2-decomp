@@ -127,8 +127,6 @@ public:
 };
 
 
-
-
 namespace nAsyncEconomyProcedures { class tTurnBreak : public nSwitch::tAsyncProcedure
 	{
 	public:
@@ -138,6 +136,8 @@ namespace nAsyncEconomyProcedures { class tTurnBreak : public nSwitch::tAsyncPro
 		// in ecx.
 		void fn_005a744b();
 		void fn_005a75a2();
+		// HYPOTHESIS: the caller passes this procedure in ecx; reads field_50 and clamps 0..5.
+		int fn_005a76a7( int param_1 );
 		// HYPOTHESIS: a callback for the turn announcement, shaped like the client procedures'.
 		void fn_005a710e( const nDataStore::tBuffer* buffer );
 		// HYPOTHESIS: a callback with an unused argument; the body returns with ret 4.
@@ -231,4 +231,59 @@ void nAsyncEconomyProcedures::tTurnBreak::fn_005a75a2()
 	{
 		vfunction3();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x005a76a7
+int nAsyncEconomyProcedures::tTurnBreak::fn_005a76a7( int param_1 )
+{
+	if ( param_1 == 5 )
+		return 5;
+	// MATCH-ONLY: separate case bodies retain the original dense switch table in VC6.
+	switch ( field_50 )
+	{
+	case 1:
+		++param_1;
+		break;
+	case 2:
+		--param_1;
+		break;
+	case 5:
+		--param_1;
+		break;
+	case 6:
+		--param_1;
+		break;
+	case 7:
+		++param_1;
+		break;
+	case 8:
+		--param_1;
+		break;
+	case 9:
+		--param_1;
+		break;
+	case 10:
+		--param_1;
+		break;
+	case 11:
+		--param_1;
+		break;
+	case 12:
+		--param_1;
+		break;
+	case 13:
+		--param_1;
+		break;
+	case 14:
+		--param_1;
+		break;
+	case 15:
+		--param_1;
+		break;
+	}
+	if ( param_1 > 5 )
+		param_1 = 5;
+	else if ( param_1 < 0 )
+		param_1 = 0;
+	return param_1;
 }
