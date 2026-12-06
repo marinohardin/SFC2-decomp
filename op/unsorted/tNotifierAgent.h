@@ -8,6 +8,12 @@
 
 #include "Common/BaseTypes.h"
 #include "Common/Database/DatabaseID.h"
+#include "Common/SmartPtr.h"
+
+namespace nSwitch
+{
+	class tAddress;
+};
 
 class tNotifierAgent
 {
@@ -30,7 +36,10 @@ public:
 	void fn_005cbc48( const nDatabase::tID& id );
 
 protected:
-	int8u field_04[0x8];
+	// HYPOTHESIS: the destructor 0x005cba09 releases a reference count 0xc into the object held
+	// here, where nSwitch::tAddress has its tRefCount; the pointee's class is a guess from that.
+	tSmartPtr<nSwitch::tAddress> field_04;
+	int8u field_08[0x4];
 };
 
 #endif

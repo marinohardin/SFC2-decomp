@@ -2,12 +2,23 @@
 #define TCHATCHANNEL_H
 
 // tChatChannel (name from RTTI). Only what the matched code uses is declared.
-// HYPOTHESIS: the members are not known yet; the size is 0x2c, the stride of the game's
-// std::for_each over a range of channels (0x005fbb74).
+// HYPOTHESIS: a streamable object holding two strings (written by 0x005c8e7a); the size is 0x2c,
+// the stride of the game's std::for_each over a range of channels (0x005fbb74). StreamOut and
+// StreamIn are the names of the SDK's tStreamable virtuals that its vtable slots override.
 
-class tChatChannel
+#include "Common/DataStore/Streamable.h"
+
+class tChatChannel : public nDataStore::tStreamable
 {
-	char m_unknown[0x2c];
+public:
+	tChatChannel();
+	tChatChannel( const std::string& param_1, const std::string& param_2 );
+	virtual	void StreamOut( nDataStore::tOutput& output ) const;
+	virtual	void StreamIn( nDataStore::tInput& input );
+
+protected:
+	std::string m_0c;
+	std::string m_1c;
 };
 
 #endif

@@ -1,6 +1,20 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncSecurityProcedures__tDisconnectAuthenticatedClient.cpp
-// Functions: 0x005cf7b0 to 0x005cf7cc, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+// Name from the exe's RTTI (.?AVtDisconnectAuthenticatedClient@nAsyncSecurityProcedures@@).
+// Only what the destructor needs is declared yet.
+namespace nAsyncSecurityProcedures
+{
+	class tDisconnectAuthenticatedClient : public nSwitch::tAsyncProcedure
+	{
+	public:
+		virtual ~tDisconnectAuthenticatedClient();
+	};
+}
+
+using namespace nAsyncSecurityProcedures;
+
+// FUNCTION: STARFLEETOP 0x005cf7b0
+// FUNCTION: STARFLEETOP 0x005cf7cc
+tDisconnectAuthenticatedClient::~tDisconnectAuthenticatedClient()
+{
+}
