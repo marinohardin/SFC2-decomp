@@ -1,6 +1,51 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tPPD.cpp
-// Functions: 0x004ea5d7 to 0x004eac4d, 14 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tPPD.h"
+
+// HYPOTHESIS: a byte table of seven entries, indexed by vfunction114's and vfunction116's first argument.
+extern unsigned char g_00857508[];
+
+// FUNCTION: STARFLEETOP 0x004ea993
+float tPPD::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+	if (param_1 >= 7)
+		return 0.0f;
+	return g_00857508[param_1];
+}
+
+// FUNCTION: STARFLEETOP 0x004ea9b9
+float tPPD::vfunction116(unsigned char param_1)
+{
+	if (param_1 >= 7)
+		return 0.0f;
+	return g_00857508[param_1];
+}
+
+// FUNCTION: STARFLEETOP 0x004ea9df
+float tPPD::vfunction118(unsigned char param_1)
+{
+	if (param_1 >= 7)
+		return 0.0f;
+	return g_00857508[param_1];
+}
+
+// HYPOTHESIS: the table handed to fn_004d6f22 with its entry count; its element type is not
+// known.
+extern const float g_00857510[];
+
+// HYPOTHESIS: the member of the 0x148 object that 0x004d6fd4 is, declared as its unit
+// defines it.
+void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
+
+// HYPOTHESIS: declared as the symbol table has 0x0050bfaa. The original loads the 0x148 object
+// into ecx for this call, so it is probably a member of that object.
+void fn_0050bfaa(void);
+
+// FUNCTION: STARFLEETOP 0x004eaa05
+void tPPD::vfunction148()
+{
+	// MATCH-ONLY: the cast of the function; it passes the 0x148 object in ecx and keeps the
+	// symbol table's name.
+	((void (__fastcall*)(fn_004e2895_field148_type*))fn_0050bfaa)(&field_148);
+	// MATCH-ONLY: the cast; 0x004d6fd4 is claimed as a __fastcall free function.
+	fn_004d6fd4((fn_004d77ec_type*)&field_148);
+	field_148.fn_004d6f22(g_00857510, 7);
+}

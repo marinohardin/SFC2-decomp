@@ -7,15 +7,22 @@
 
 #include "unsorted/tBaseWeapon.h"
 
-// HYPOTHESIS: only what the creators use is declared; the slots they call are tBaseWeapon's.
+// HYPOTHESIS: only what the creators and the unit use is declared; the slots the creators call are
+// tBaseWeapon's.
 class tPhotonTube : public tBaseWeapon
 {
 public:
 	// 0x004e65ea: (owner, a four-integer value), as tPlasmaLauncher's.
 	tPhotonTube(int param_1, fn_004e1e99_arg* param_2);
 
+	virtual float vfunction119();
+	virtual float vfunction120(unsigned char param_1);
+
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x478 - 0x14c];
+	char pad14c[0x470 - 0x14c];
+	// HYPOTHESIS: the highest argument vfunction120 gives a non-zero value for.
+	unsigned char field_470;
+	char pad471[0x478 - 0x471];
 };
 
 typedef char tPhotonTube_size_is_0x478[ sizeof( tPhotonTube ) == 0x478 ? 1 : -1 ];

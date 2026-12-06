@@ -1,6 +1,84 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tHeavyPhotonTube.cpp
-// Functions: 0x004dff7f to 0x004e0534, 14 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tHeavyPhotonTube.h"
+#include "unsorted/fn_0040ce21_type.h"
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+
+// Float constants at fixed exe addresses.
+extern float g_007a77d8;
+extern float g_007a77dc;
+extern const float g_008567c8;
+extern const float g_008567d4;
+extern const float g_008567dc;
+extern const float g_008567e0;
+
+// FUNCTION: STARFLEETOP 0x004dff7f
+unsigned tHeavyPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tHeavyPhotonTube::mStreamOutSystemSpecificData");
+
+	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
+
+// FUNCTION: STARFLEETOP 0x004e0094
+void tHeavyPhotonTube::vfunction124(int param_1)
+{
+	float& level = field_d4;
+	float rest = (4 - param_1) * level;
+	field_e8 = param_1;
+	// HYPOTHESIS: slot 71 takes a float, as tIndividualShipSystem (tBaseWeapon's real base)
+	// declares it; tBaseWeapon.h has it as an int.
+	// MATCH-ONLY: without the (float) cast the reference is folded into the member accesses.
+	((tIndividualShipSystem *)this)->vfunction71((float)(level * 0.5f) * param_1);
+	field_34 = rest;
+}
+
+// FUNCTION: STARFLEETOP 0x004e00de
+int tHeavyPhotonTube::vfunction133()
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	if (field_fc == 1)
+	{
+		if (field_f4 >= g_008567d4)
+			return 1;
+	}
+	else if (field_fc == 3)
+	{
+		if (field_f4 < g_008567d4)
+			return -1;
+		else if (field_f4 > g_008567e0)
+			return 1;
+	}
+	else
+	{
+		if (field_f4 < g_008567c8)
+			return 0;
+		else if (field_f4 > g_008567dc)
+			return 1;
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004e02ef
+float tHeavyPhotonTube::vfunction119()
+{
+	return g_007a77d8;
+}
+
+// FUNCTION: STARFLEETOP 0x004e02f6
+float tHeavyPhotonTube::vfunction120(unsigned char param_1)
+{
+	if (param_1 <= field_470)
+	{
+		// HYPOTHESIS: the byte at tBaseWeapon offset 0x30, in its pad_30.
+		if (pad_30[0] == 1)
+			return g_007a77dc;
+		return g_007a77dc * 0.5f;
+	}
+	return 0.0f;
+}

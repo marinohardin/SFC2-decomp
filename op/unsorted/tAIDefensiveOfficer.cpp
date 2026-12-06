@@ -1,6 +1,28 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tAIDefensiveOfficer.cpp
-// Functions: 0x00514ea1 to 0x00514f4b, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tAIDefensiveOfficer.cpp: tAIDefensiveOfficer.
+// Evidence:  class (RTTI; original file unknown)
+
+#include "tAICaptain.h"
+
+// FUNCTION: STARFLEETOP 0x00514f4b
+// HYPOTHESIS: the header's vfunction15, whose arguments and use of the target ID at 0x28 agree
+// with this body; the analysis names it by vtable slot 6. The second argument is unused.
+// The original passes the selector through its copy constructor (0x00514f8b), which the
+// selector's class does not declare yet.
+// MATCH-ONLY: the goto into the second test's block places the one shared zero return ahead of the
+// table return, as the original does; the plainer forms tried put it after.
+float tAIDefensiveOfficer::vfunction15(int *param_1, int param_2)
+{
+	tObject_00528a11 *selector;
+	if (field_0x28 == -1)
+		goto none;
+	{
+		selector = (tObject_00528a11 *)param_1;
+		fn_0051503d(*selector);
+		if (field_0x38)
+		{
+none:
+			return 0.0f;
+		}
+		return field_0x3c[selector->field_0x4][selector->field_0x8];
+	}
+}
