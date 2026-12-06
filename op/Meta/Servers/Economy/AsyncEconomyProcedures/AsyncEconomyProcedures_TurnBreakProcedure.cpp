@@ -1,5 +1,6 @@
 //	AsyncEconomyProcedures_TurnBreakProcedure.cpp
 //
+#include <stdlib.h>
 #include "Switch/AsyncProcedure.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Switch/Switch.h"
@@ -10,7 +11,6 @@
 #include "Common/Settings.h"
 #include "Common/Database/DatabaseID.h"
 #include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
-
 // Name from the exe's RTTI; destructor 0x005b67cf.
 // HYPOTHESIS: derived from tStreamable; the size follows the offsets in tTurnBreak.
 class tEmpireEconomicStatus : public nDataStore::tStreamable
@@ -19,10 +19,10 @@ public:
 	virtual ~tEmpireEconomicStatus();
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
-
+	// HYPOTHESIS: 0x005a768d calls this on the status and consumes an x87 result.
+	float fn_005b681f();
 	int8u field_0c[0x2c];
 };
-
 namespace nStoredProcedureArguments
 {
 
@@ -127,8 +127,6 @@ public:
 };
 
 
-
-
 namespace nAsyncEconomyProcedures { class tTurnBreak : public nSwitch::tAsyncProcedure
 	{
 	public:
@@ -138,6 +136,12 @@ namespace nAsyncEconomyProcedures { class tTurnBreak : public nSwitch::tAsyncPro
 		// in ecx.
 		void fn_005a744b();
 		void fn_005a75a2();
+		// HYPOTHESIS: takes the procedure in ecx and returns through _ftol.
+		int fn_005a768d();
+		// HYPOTHESIS: the caller passes this procedure in ecx; reads field_50 and clamps 0..5.
+		int fn_005a76a7( int param_1 );
+		// HYPOTHESIS: the caller passes this procedure; the helper returns a random-offset band.
+		int fn_005a7924( int param_1 );
 		// HYPOTHESIS: a callback for the turn announcement, shaped like the client procedures'.
 		void fn_005a710e( const nDataStore::tBuffer* buffer );
 		// HYPOTHESIS: a callback with an unused argument; the body returns with ret 4.
@@ -231,4 +235,130 @@ void nAsyncEconomyProcedures::tTurnBreak::fn_005a75a2()
 	{
 		vfunction3();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x005a768d
+int nAsyncEconomyProcedures::tTurnBreak::fn_005a768d()
+{
+	// HYPOTHESIS: the folded 0x0058c2e1 call returns the status at response +0x10.
+	// Direct access represents that offset without reproducing the original call.
+	return static_cast<int>( field_54.field_10.fn_005b681f() * 5.0f );
+}
+
+// FUNCTION: STARFLEETOP 0x005a76a7
+int nAsyncEconomyProcedures::tTurnBreak::fn_005a76a7( int param_1 )
+{
+	if ( param_1 == 5 )
+		return 5;
+	// MATCH-ONLY: separate case bodies retain the original dense switch table in VC6.
+	switch ( field_50 )
+	{
+	case 1:
+		++param_1;
+		break;
+	case 2:
+		--param_1;
+		break;
+	case 5:
+		--param_1;
+		break;
+	case 6:
+		--param_1;
+		break;
+	case 7:
+		++param_1;
+		break;
+	case 8:
+		--param_1;
+		break;
+	case 9:
+		--param_1;
+		break;
+	case 10:
+		--param_1;
+		break;
+	case 11:
+		--param_1;
+		break;
+	case 12:
+		--param_1;
+		break;
+	case 13:
+		--param_1;
+		break;
+	case 14:
+		--param_1;
+		break;
+	case 15:
+		--param_1;
+		break;
+	}
+	if ( param_1 > 5 )
+		param_1 = 5;
+	else if ( param_1 < 0 )
+		param_1 = 0;
+	return param_1;
+}
+
+// FUNCTION: STARFLEETOP 0x005a7924
+int nAsyncEconomyProcedures::tTurnBreak::fn_005a7924( int param_1 )
+{
+	int result = 7;
+	int value = rand() % 33;
+	value += param_1;
+	if ( value > 32 )
+		value = 32;
+	// MATCH-ONLY: descending cases retain the original switch block order in VC6.
+	switch ( value )
+	{
+	case 32:
+		result = 12;
+		break;
+	case 31:
+	case 30:
+		result = 11;
+		break;
+	case 29:
+	case 28:
+		result = 10;
+		break;
+	case 27:
+	case 26:
+		result = 9;
+		break;
+	case 25:
+	case 24:
+		result = 8;
+		break;
+	case 18:
+	case 17:
+	case 16:
+	case 15:
+	case 14:
+		result = 6;
+		break;
+	case 13:
+	case 12:
+	case 11:
+		result = 5;
+		break;
+	case 10:
+	case 9:
+	case 8:
+		result = 4;
+		break;
+	case 7:
+	case 6:
+	case 5:
+	case 4:
+	case 3:
+		result = 3;
+		break;
+	case 2:
+	case 1:
+	case 0:
+		result = 2;
+		break;
+	}
+	return result;
 }

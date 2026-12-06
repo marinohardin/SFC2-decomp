@@ -33,6 +33,9 @@ public:
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 
+	// HYPOTHESIS: returns a reference to the selected language string.
+	const std::string& fn_005d392a( int language ) const;
+
 	// HYPOTHESIS: stores a string at an index below two, growing the vector to index + 1 when
 	// it is short; an index of two or more asserts (Idiom.cpp line 0x5b) and is taken as one.
 	void fn_005d39b7( int index, const std::string& text );
