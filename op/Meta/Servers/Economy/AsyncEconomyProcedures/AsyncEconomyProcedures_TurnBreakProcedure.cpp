@@ -1,5 +1,6 @@
 //	AsyncEconomyProcedures_TurnBreakProcedure.cpp
 //
+#include <stdlib.h>
 #include "Switch/AsyncProcedure.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Switch/Switch.h"
@@ -10,7 +11,6 @@
 #include "Common/Settings.h"
 #include "Common/Database/DatabaseID.h"
 #include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
-
 // Name from the exe's RTTI; destructor 0x005b67cf.
 // HYPOTHESIS: derived from tStreamable; the size follows the offsets in tTurnBreak.
 class tEmpireEconomicStatus : public nDataStore::tStreamable
@@ -19,10 +19,8 @@ public:
 	virtual ~tEmpireEconomicStatus();
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
-
 	int8u field_0c[0x2c];
 };
-
 namespace nStoredProcedureArguments
 {
 
@@ -138,6 +136,8 @@ namespace nAsyncEconomyProcedures { class tTurnBreak : public nSwitch::tAsyncPro
 		void fn_005a75a2();
 		// HYPOTHESIS: the caller passes this procedure in ecx; reads field_50 and clamps 0..5.
 		int fn_005a76a7( int param_1 );
+		// HYPOTHESIS: the caller passes this procedure; the helper returns a random-offset band.
+		int fn_005a7924( int param_1 );
 		// HYPOTHESIS: a callback for the turn announcement, shaped like the client procedures'.
 		void fn_005a710e( const nDataStore::tBuffer* buffer );
 		// HYPOTHESIS: a callback with an unused argument; the body returns with ret 4.
@@ -286,4 +286,67 @@ int nAsyncEconomyProcedures::tTurnBreak::fn_005a76a7( int param_1 )
 	else if ( param_1 < 0 )
 		param_1 = 0;
 	return param_1;
+}
+
+// FUNCTION: STARFLEETOP 0x005a7924
+int nAsyncEconomyProcedures::tTurnBreak::fn_005a7924( int param_1 )
+{
+	int result = 7;
+	int value = rand() % 33;
+	value += param_1;
+	if ( value > 32 )
+		value = 32;
+	// MATCH-ONLY: descending cases retain the original switch block order in VC6.
+	switch ( value )
+	{
+	case 32:
+		result = 12;
+		break;
+	case 31:
+	case 30:
+		result = 11;
+		break;
+	case 29:
+	case 28:
+		result = 10;
+		break;
+	case 27:
+	case 26:
+		result = 9;
+		break;
+	case 25:
+	case 24:
+		result = 8;
+		break;
+	case 18:
+	case 17:
+	case 16:
+	case 15:
+	case 14:
+		result = 6;
+		break;
+	case 13:
+	case 12:
+	case 11:
+		result = 5;
+		break;
+	case 10:
+	case 9:
+	case 8:
+		result = 4;
+		break;
+	case 7:
+	case 6:
+	case 5:
+	case 4:
+	case 3:
+		result = 3;
+		break;
+	case 2:
+	case 1:
+	case 0:
+		result = 2;
+		break;
+	}
+	return result;
 }
