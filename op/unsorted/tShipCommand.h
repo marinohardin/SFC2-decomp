@@ -45,6 +45,15 @@ public:
 	char field_10;                          // +0x10, copied by the clone; the constructor leaves it alone
 };
 
+// Constructor 0x005241b2 takes two arguments; tCommandCombatStyleCapture passes 0x17 and its own.
+// HYPOTHESIS: it derives from tShipCommand and the arguments are the command's type and an int; its
+// own members are not declared.
+class tShipAction : public tShipCommand
+{
+public:
+	tShipAction(int param_1, int param_2);
+};
+
 // Last in the file: a typedef between declarations once changed another function's score.
 typedef char tShipCommand_size_is_0x10[ sizeof( tShipCommand ) == 0x10 ? 1 : -1 ];
 typedef char tCommandDisengage_size_is_0x14[ sizeof( tCommandDisengage ) == 0x14 ? 1 : -1 ];

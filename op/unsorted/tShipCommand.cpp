@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tShipCommand.cpp
-// Functions: 0x0052416e to 0x005241ab, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tShipCommand.cpp: tShipCommand, an order given to a ship.
+// Evidence:  class (RTTI; original file unknown)
+
+#include "tShipCommand.h"
+
+// FUNCTION: STARFLEETOP 0x0052416e
+tShipCommand::tShipCommand(int param_1, int param_2)
+	: field_4(param_1), field_8(param_2), field_c(0), field_d(0)
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0052418f
+// FUNCTION: STARFLEETOP 0x005241ab
+tShipCommand::~tShipCommand()
+{
+}

@@ -15,6 +15,9 @@ class tMetaLocationSpec : public nDataStore::tStreamable
 {
 public:
 	tMetaLocationSpec();
+	tMetaLocationSpec( const tMetaLocationSpec& aMetaLocationSpec );
+	tMetaLocationSpec& operator= ( const tMetaLocationSpec& aMetaLocationSpec );
+	tMetaLocationSpec( int32 range, int32 who, int32 object );
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );

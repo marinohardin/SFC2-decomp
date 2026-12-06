@@ -28,10 +28,11 @@ public:
 			virtual	void StreamIn( nDataStore::tInput& input );
 
 			// HYPOTHESIS: 0x18 bytes in all, from the element stride of the vector copy at
-			// 0x00427740; the three members' types are not recovered.
+			// 0x00427740; the first two members' types are not recovered. 0x0053aee1 loads the
+			// third on the x87 stack.
 			int32u	field_0xc;
 			int32u	field_0x10;
-			int32u	field_0x14;
+			float	field_0x14;
 		};
 
 		tPoliticalTensionVector( const tPoliticalTensionVector& source );
@@ -48,12 +49,15 @@ public:
 
 	tPoliticalTensionMatrix();
 
+	virtual	void StreamOut( nDataStore::tOutput& output ) const;
+
 	// HYPOTHESIS: 0x0056571c destroys a local matrix by destroying a 16-byte member at +0x48
 	// out of line (0x0045275f), then the base; the object is 0x60 bytes. Taken as the
-	// matrix's vectors; the two words after it are not recovered.
+	// matrix's vectors. The two words after it are floats: the constructor at 0x0053ae53
+	// stores them from the x87 stack.
 	std::vector< tPoliticalTensionVector >	field_0x48;
-	int32u									field_0x58;
-	int32u									field_0x5c;
+	float									field_0x58;
+	float									field_0x5c;
 };
 
 #endif

@@ -30,6 +30,9 @@ public:
 		long fField10;
 	};
 
+	virtual const char* SQLTableName() const;
+	virtual const char* SQLFieldNames() const;
+
 	// HYPOTHESIS: a non-virtual accessor that returns a tID; 0x0056d874 queries on it.
 	const nDatabase::tID& fn_00572b2b() const;
 	// HYPOTHESIS: a non-virtual accessor that returns the story's time; 0x0056d91b queries on it.

@@ -1,6 +1,23 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tCommandCombatStyleCapture.cpp
-// Functions: 0x0052447f to 0x00524499, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tCommandCombatStyleCapture.cpp: tCommandCombatStyleCapture, a command derived from tShipAction.
+// Evidence:  class (RTTI; original file unknown)
+
+#include "unsorted/tShipCommand.h"
+
+class tCommandCombatStyleCapture : public tShipAction
+{
+public:
+	tCommandCombatStyleCapture(int param_1);
+	virtual int vfunction1();               // 0x00524499
+};
+
+// FUNCTION: STARFLEETOP 0x0052447f
+tCommandCombatStyleCapture::tCommandCombatStyleCapture(int param_1)
+	: tShipAction(0x17, param_1)
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00524499
+int tCommandCombatStyleCapture::vfunction1()
+{
+	return (int)new tCommandCombatStyleCapture(*this);
+}

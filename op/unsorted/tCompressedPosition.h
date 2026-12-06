@@ -21,7 +21,8 @@ public:
 };
 
 // HYPOTHESIS: 0x14 bytes like tHexPoint, whose coordinate getters (0x0055f269, 0x005e8f21)
-// the map change procedure calls on it, so it is taken to derive from tHexPoint.
+// the map change procedure calls on it, so it is taken to derive from tHexPoint. The exe
+// disagrees: RTTI lists only tStreamable as a base, and 0x00538bf6 jumps to ~tStreamable.
 class tCompressedPosition : public tHexPoint
 {
 public:

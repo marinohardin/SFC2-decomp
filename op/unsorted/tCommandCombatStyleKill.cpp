@@ -1,6 +1,23 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tCommandCombatStyleKill.cpp
-// Functions: 0x005244cc to 0x005244e6, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tCommandCombatStyleKill.cpp: tCommandCombatStyleKill, a command derived from tShipAction.
+// Evidence:  class (RTTI; original file unknown)
+
+#include "unsorted/tShipCommand.h"
+
+class tCommandCombatStyleKill : public tShipAction
+{
+public:
+	tCommandCombatStyleKill(int param_1);
+	virtual int vfunction1();               // 0x005244e6
+};
+
+// FUNCTION: STARFLEETOP 0x005244cc
+tCommandCombatStyleKill::tCommandCombatStyleKill(int param_1)
+	: tShipAction(0x16, param_1)
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005244e6
+int tCommandCombatStyleKill::vfunction1()
+{
+	return (int)new tCommandCombatStyleKill(*this);
+}

@@ -44,6 +44,11 @@ public:
 	std::vector< tObject_0053d20b > m_20;
 };
 
+// HYPOTHESIS: the vector's output operator, called by tMissionCompleteResults::StreamOut.
+nDataStore::tOutput& fn_0053cd72( nDataStore::tOutput& output, const std::vector< tObject_0053d20b >& v );
+// HYPOTHESIS: the vector's input operator, called by tMissionCompleteResults::StreamIn.
+nDataStore::tInput& fn_0053cdcb( nDataStore::tInput& input, std::vector< tObject_0053d20b >& v );
+
 // MATCH-ONLY: the original's vector assignment is the library template's, instantiated for
 // tMissionCompleteResults::operator=; tBattles's unit writes it out as a specialization so its
 // lines are in that unit. The code is the library's.
