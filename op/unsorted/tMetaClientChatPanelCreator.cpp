@@ -1,6 +1,31 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tMetaClientChatPanelCreator.cpp
-// Functions: 0x005fc84e to 0x005fc8e2, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tMetaClientChatPanelCreator.h"
+
+// The constructor is at 0x005fc090; the 0xfc size is the operator new argument below. The members
+// and bases are not recovered.
+class tMetaClientChatPanel
+{
+public:
+	tMetaClientChatPanel();
+
+	char	pad00[0xfc];
+};
+
+// FUNCTION: STARFLEETOP 0x005fc84e
+tMetaClientChatPanelCreator::tMetaClientChatPanelCreator()
+	: tMetaClientCreator("MetaClientChatPanel")
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005fc8bb
+// FUNCTION: STARFLEETOP 0x005fc8d7
+tMetaClientChatPanelCreator::~tMetaClientChatPanelCreator()
+{
+}
+
+// HYPOTHESIS: the original returns the new object (a null-checked result is left in eax); the
+// base declares the slot as void, so it is discarded here.
+// FUNCTION: STARFLEETOP 0x005fc8e2
+void tMetaClientChatPanelCreator::vfunction3()
+{
+	new tMetaClientChatPanel;
+}

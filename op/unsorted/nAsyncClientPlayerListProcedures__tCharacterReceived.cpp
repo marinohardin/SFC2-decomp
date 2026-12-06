@@ -1,6 +1,20 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncClientPlayerListProcedures__tCharacterReceived.cpp
-// Functions: 0x00601dfd to 0x00601e19, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+// Name from the exe's RTTI (.?AVtCharacterReceived@nAsyncClientPlayerListProcedures@@). Only the
+// destructor is declared yet.
+namespace nAsyncClientPlayerListProcedures
+{
+	class tCharacterReceived : public nSwitch::tAsyncProcedure
+	{
+	public:
+		virtual ~tCharacterReceived();
+	};
+}
+
+using namespace nAsyncClientPlayerListProcedures;
+
+// FUNCTION: STARFLEETOP 0x00601dfd
+// FUNCTION: STARFLEETOP 0x00601e19
+tCharacterReceived::~tCharacterReceived()
+{
+}

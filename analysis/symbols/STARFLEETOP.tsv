@@ -14949,10 +14949,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f6ca3	function	fn_005f6ca3					none
 0x005f6caf	function	fn_005f6caf					none
 0x005f6cbb	function	fn_005f6cbb					none
-0x005f6cde	function	tMetaClientSupplyDockPanelCreator::tMetaClientSupplyDockPanelCreator	tMetaClientSupplyDockPanelCreator	??0tMetaClientSupplyDockPanelCreator@@QAE@XZ	callers		rtti
-0x005f6d4b	function	tMetaClientSupplyDockPanelCreator::scalar_deleting_destructor	tMetaClientSupplyDockPanelCreator				rtti
-0x005f6d67	function	tMetaClientSupplyDockPanelCreator::~tMetaClientSupplyDockPanelCreator	tMetaClientSupplyDockPanelCreator	??1tMetaClientSupplyDockPanelCreator@@UAE@XZ	callers		rtti
-0x005f6d72	function	fn_005f6d72	tMetaClientSupplyDockPanelCreator				vtable
+0x005f6cde	function	tMetaClientSupplyDockPanelCreator::tMetaClientSupplyDockPanelCreator	tMetaClientSupplyDockPanelCreator	??0tMetaClientSupplyDockPanelCreator@@QAE@XZ	claim		rtti
+0x005f6d4b	function	tMetaClientSupplyDockPanelCreator::scalar_deleting_destructor	tMetaClientSupplyDockPanelCreator	??_GtMetaClientSupplyDockPanelCreator@@UAEPAXI@Z	claim		rtti
+0x005f6d67	function	tMetaClientSupplyDockPanelCreator::~tMetaClientSupplyDockPanelCreator	tMetaClientSupplyDockPanelCreator	??1tMetaClientSupplyDockPanelCreator@@UAE@XZ	claim		rtti
+0x005f6d72	function	fn_005f6d72	tMetaClientSupplyDockPanelCreator	?vfunction3@tMetaClientSupplyDockPanelCreator@@UAEXXZ	claim		vtable
 0x005f6dc8	function	tMemberCallback<nAsyncChatPanelProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncChatPanelProcedures::tInitialize,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncChatPanelProcedures::tInitialize,nDataStore::tBuffer_const*>				rtti
 0x005f6ea0	function	nAsyncChatPanelProcedures::tInitialize::scalar_deleting_destructor	nAsyncChatPanelProcedures::tInitialize				fid
 0x005f6ebc	function	nAsyncChatPanelProcedures::tInitialize::~tInitialize	nAsyncChatPanelProcedures::tInitialize				rtti
@@ -15133,38 +15133,38 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fc79c	function	fn_005fc79c		?fn_005fc79c@@YAHXZ	callers		none
 0x005fc7bc	function	fn_005fc7bc					none
 0x005fc7c3	function	fn_005fc7c3					none
-0x005fc84e	function	tMetaClientChatPanelCreator::tMetaClientChatPanelCreator	tMetaClientChatPanelCreator	??0tMetaClientChatPanelCreator@@QAE@XZ	callers		rtti
-0x005fc8bb	function	tMetaClientChatPanelCreator::scalar_deleting_destructor	tMetaClientChatPanelCreator				rtti
-0x005fc8d7	function	tMetaClientChatPanelCreator::~tMetaClientChatPanelCreator	tMetaClientChatPanelCreator	??1tMetaClientChatPanelCreator@@UAE@XZ	callers		rtti
-0x005fc8e2	function	fn_005fc8e2	tMetaClientChatPanelCreator				vtable
+0x005fc84e	function	tMetaClientChatPanelCreator::tMetaClientChatPanelCreator	tMetaClientChatPanelCreator	??0tMetaClientChatPanelCreator@@QAE@XZ	claim		rtti
+0x005fc8bb	function	tMetaClientChatPanelCreator::scalar_deleting_destructor	tMetaClientChatPanelCreator	??_GtMetaClientChatPanelCreator@@UAEPAXI@Z	claim		rtti
+0x005fc8d7	function	tMetaClientChatPanelCreator::~tMetaClientChatPanelCreator	tMetaClientChatPanelCreator	??1tMetaClientChatPanelCreator@@UAE@XZ	claim		rtti
+0x005fc8e2	function	fn_005fc8e2	tMetaClientChatPanelCreator	?vfunction3@tMetaClientChatPanelCreator@@UAEXXZ	claim		vtable
 0x005fc94f	function	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterBidsChanged,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tCharacterBidsChanged,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterBidsChanged,nDataStore::tBuffer_const*>				rtti
-0x005fc9d8	function	nAsyncClientPlayerProcedures::tCharacterBidsChanged::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterBidsChanged				rtti
-0x005fc9f4	function	nAsyncClientPlayerProcedures::tCharacterBidsChanged::~tCharacterBidsChanged	nAsyncClientPlayerProcedures::tCharacterBidsChanged				rtti
+0x005fc9d8	function	nAsyncClientPlayerProcedures::tCharacterBidsChanged::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterBidsChanged	??_GtCharacterBidsChanged@nAsyncClientPlayerProcedures@@UAEPAXI@Z	claim		rtti
+0x005fc9f4	function	nAsyncClientPlayerProcedures::tCharacterBidsChanged::~tCharacterBidsChanged	nAsyncClientPlayerProcedures::tCharacterBidsChanged	??1tCharacterBidsChanged@nAsyncClientPlayerProcedures@@UAE@XZ	claim		rtti
 0x005fc9ff	function	fn_005fc9ff					none
 0x005fcb54	function	fn_005fcb54					none
 0x005fcc32	function	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterChange,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tCharacterChange,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterChange,nDataStore::tBuffer_const*>				rtti
-0x005fccbb	function	nAsyncClientPlayerProcedures::tCharacterChange::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterChange				rtti
-0x005fccd7	function	nAsyncClientPlayerProcedures::tCharacterChange::~tCharacterChange	nAsyncClientPlayerProcedures::tCharacterChange				rtti
+0x005fccbb	function	nAsyncClientPlayerProcedures::tCharacterChange::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterChange	??_GtCharacterChange@nAsyncClientPlayerProcedures@@UAEPAXI@Z	claim		rtti
+0x005fccd7	function	nAsyncClientPlayerProcedures::tCharacterChange::~tCharacterChange	nAsyncClientPlayerProcedures::tCharacterChange	??1tCharacterChange@nAsyncClientPlayerProcedures@@UAE@XZ	claim		rtti
 0x005fcce2	function	fn_005fcce2					none
 0x005fce42	function	fn_005fce42					none
 0x005fd0ab	function	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterMedalsChanged,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tCharacterMedalsChanged,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterMedalsChanged,nDataStore::tBuffer_const*>				rtti
-0x005fd134	function	nAsyncClientPlayerProcedures::tCharacterMedalsChanged::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterMedalsChanged				rtti
-0x005fd150	function	nAsyncClientPlayerProcedures::tCharacterMedalsChanged::~tCharacterMedalsChanged	nAsyncClientPlayerProcedures::tCharacterMedalsChanged				rtti
+0x005fd134	function	nAsyncClientPlayerProcedures::tCharacterMedalsChanged::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterMedalsChanged	??_GtCharacterMedalsChanged@nAsyncClientPlayerProcedures@@UAEPAXI@Z	claim		rtti
+0x005fd150	function	nAsyncClientPlayerProcedures::tCharacterMedalsChanged::~tCharacterMedalsChanged	nAsyncClientPlayerProcedures::tCharacterMedalsChanged	??1tCharacterMedalsChanged@nAsyncClientPlayerProcedures@@UAE@XZ	claim		rtti
 0x005fd15b	function	fn_005fd15b					none
 0x005fd2b0	function	fn_005fd2b0					none
 0x005fd3c1	function	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterPrestigeChanged,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tCharacterPrestigeChanged,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterPrestigeChanged,nDataStore::tBuffer_const*>				rtti
-0x005fd44a	function	nAsyncClientPlayerProcedures::tCharacterPrestigeChanged::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterPrestigeChanged				rtti
-0x005fd466	function	nAsyncClientPlayerProcedures::tCharacterPrestigeChanged::~tCharacterPrestigeChanged	nAsyncClientPlayerProcedures::tCharacterPrestigeChanged				rtti
+0x005fd44a	function	nAsyncClientPlayerProcedures::tCharacterPrestigeChanged::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterPrestigeChanged	??_GtCharacterPrestigeChanged@nAsyncClientPlayerProcedures@@UAEPAXI@Z	claim		rtti
+0x005fd466	function	nAsyncClientPlayerProcedures::tCharacterPrestigeChanged::~tCharacterPrestigeChanged	nAsyncClientPlayerProcedures::tCharacterPrestigeChanged	??1tCharacterPrestigeChanged@nAsyncClientPlayerProcedures@@UAE@XZ	claim		rtti
 0x005fd471	function	fn_005fd471					none
 0x005fd5c6	function	fn_005fd5c6					none
 0x005fd749	function	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterRankChanged,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tCharacterRankChanged,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tCharacterRankChanged,nDataStore::tBuffer_const*>				rtti
-0x005fd7d2	function	nAsyncClientPlayerProcedures::tCharacterRankChanged::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterRankChanged				rtti
-0x005fd7ee	function	nAsyncClientPlayerProcedures::tCharacterRankChanged::~tCharacterRankChanged	nAsyncClientPlayerProcedures::tCharacterRankChanged				rtti
+0x005fd7d2	function	nAsyncClientPlayerProcedures::tCharacterRankChanged::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tCharacterRankChanged	??_GtCharacterRankChanged@nAsyncClientPlayerProcedures@@UAEPAXI@Z	claim		rtti
+0x005fd7ee	function	nAsyncClientPlayerProcedures::tCharacterRankChanged::~tCharacterRankChanged	nAsyncClientPlayerProcedures::tCharacterRankChanged	??1tCharacterRankChanged@nAsyncClientPlayerProcedures@@UAE@XZ	claim		rtti
 0x005fd7f9	function	fn_005fd7f9					none
 0x005fd94e	function	fn_005fd94e					none
 0x005fda5f	function	tMemberCallback<nAsyncClientPlayerProcedures::tGetSupplyDockInfo,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tGetSupplyDockInfo,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tGetSupplyDockInfo,nDataStore::tBuffer_const*>				rtti
-0x005fdae8	function	nAsyncClientPlayerProcedures::tGetSupplyDockInfo::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tGetSupplyDockInfo				rtti
-0x005fdb04	function	nAsyncClientPlayerProcedures::tGetSupplyDockInfo::~tGetSupplyDockInfo	nAsyncClientPlayerProcedures::tGetSupplyDockInfo				rtti
+0x005fdae8	function	nAsyncClientPlayerProcedures::tGetSupplyDockInfo::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tGetSupplyDockInfo	??_GtGetSupplyDockInfo@nAsyncClientPlayerProcedures@@UAEPAXI@Z	claim		rtti
+0x005fdb04	function	nAsyncClientPlayerProcedures::tGetSupplyDockInfo::~tGetSupplyDockInfo	nAsyncClientPlayerProcedures::tGetSupplyDockInfo	??1tGetSupplyDockInfo@nAsyncClientPlayerProcedures@@UAE@XZ	claim		rtti
 0x005fdb0f	function	fn_005fdb0f					none
 0x005fdc04	function	fn_005fdc04					none
 0x005fdd82	function	fn_005fdd82					none
@@ -15176,8 +15176,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fe093	function	fn_005fe093	nAsyncClientPlayerProcedures::tInitialize	?vfunction5@tInitialize@nAsyncClientPlayerProcedures@@UAEXXZ	claim		none
 0x005fe0b4	function	tCallback<nDataStore::tBuffer_const*>::~tCallback<nDataStore::tBuffer_const*>	tCallback<nDataStore::tBuffer_const*>				rtti
 0x005fe0f3	function	tMemberCallback<nAsyncClientPlayerProcedures::tPlayerTeleported,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tPlayerTeleported,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tPlayerTeleported,nDataStore::tBuffer_const*>				rtti
-0x005fe17c	function	nAsyncClientPlayerProcedures::tPlayerTeleported::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tPlayerTeleported				rtti
-0x005fe198	function	nAsyncClientPlayerProcedures::tPlayerTeleported::~tPlayerTeleported	nAsyncClientPlayerProcedures::tPlayerTeleported				rtti
+0x005fe17c	function	nAsyncClientPlayerProcedures::tPlayerTeleported::scalar_deleting_destructor	nAsyncClientPlayerProcedures::tPlayerTeleported	??_GtPlayerTeleported@nAsyncClientPlayerProcedures@@UAEPAXI@Z	claim		rtti
+0x005fe198	function	nAsyncClientPlayerProcedures::tPlayerTeleported::~tPlayerTeleported	nAsyncClientPlayerProcedures::tPlayerTeleported	??1tPlayerTeleported@nAsyncClientPlayerProcedures@@UAE@XZ	claim		rtti
 0x005fe1a3	function	fn_005fe1a3					none
 0x005fe2f8	function	fn_005fe2f8					none
 0x005fe544	function	tMemberCallback<nAsyncClientPlayerProcedures::tTurnBreak,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerProcedures::tTurnBreak,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerProcedures::tTurnBreak,nDataStore::tBuffer_const*>				rtti
@@ -15194,30 +15194,30 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fe856	function	fn_005fe856					none
 0x005fe889	function	fn_005fe889					none
 0x005fe8b2	function	fn_005fe8b2					none
-0x005fe97e	function	tPlayerInfoPanel::scalar_deleting_destructor	tPlayerInfoPanel				rtti
-0x005fe99a	function	tPlayerInfoPanel::~tPlayerInfoPanel	tPlayerInfoPanel				rtti
-0x005fea19	function	fn_005fea19	tPlayerInfoPanel				vtable
-0x005fea63	function	fn_005fea63	tPlayerInfoPanel				vtable
-0x005feaf3	function	fn_005feaf3	tPlayerInfoPanel				vtable
+0x005fe97e	function	tPlayerInfoPanel::scalar_deleting_destructor	tPlayerInfoPanel	??_GtPlayerInfoPanel@@UAEPAXI@Z	claim		rtti
+0x005fe99a	function	tPlayerInfoPanel::~tPlayerInfoPanel	tPlayerInfoPanel	??1tPlayerInfoPanel@@UAE@XZ	claim		rtti
+0x005fea19	function	fn_005fea19	tPlayerInfoPanel	?vfunction4@tPlayerInfoPanel@@UAE_NXZ	claim		vtable
+0x005fea63	function	fn_005fea63	tPlayerInfoPanel	?vfunction5@tPlayerInfoPanel@@UAEXXZ	claim		vtable
+0x005feaf3	function	fn_005feaf3	tPlayerInfoPanel	?vfunction19@tPlayerInfoPanel@@UAEXXZ	claim		vtable
 0x005febd1	function	fn_005febd1	tPlayerInfoPanel				vtable
-0x005fec24	function	fn_005fec24	tPlayerInfoPanel				vtable
-0x005fec3d	function	fn_005fec3d	tPlayerInfoPanel				vtable
+0x005fec24	function	fn_005fec24	tPlayerInfoPanel	?fn_005fec24@tPlayerInfoPanel@@UAEXJJJJJJJJ@Z	claim		vtable
+0x005fec3d	function	fn_005fec3d	tPlayerInfoPanel	?fn_005fec3d@tPlayerInfoPanel@@UAEXXZ	claim		vtable
 0x005feca4	function	fn_005feca4		?fn_005feca4@@YAPAUfn_0060810e_entry@@XZ	callers		none
 0x005fecbf	function	fn_005fecbf		?fn_005fecbf@@YAHXZ	callers		none
 0x005fecdf	function	fn_005fecdf					none
 0x005fed42	function	fn_005fed42					none
-0x005fed98	function	fn_005fed98					none
-0x005fee7f	function	fn_005fee7f					none
-0x005fef88	function	fn_005fef88					none
-0x005ff141	function	fn_005ff141					none
-0x005ff35b	function	fn_005ff35b					none
-0x005ff451	function	fn_005ff451					none
+0x005fed98	function	fn_005fed98		?fn_005fed98@tPlayerInfoPanel@@QAEXXZ	add		none
+0x005fee7f	function	fn_005fee7f		?fn_005fee7f@tPlayerInfoPanel@@QAEXXZ	add		none
+0x005fef88	function	fn_005fef88		?fn_005fef88@tPlayerInfoPanel@@QAEXXZ	add		none
+0x005ff141	function	fn_005ff141		?fn_005ff141@tPlayerInfoPanel@@QAEXXZ	add		none
+0x005ff35b	function	fn_005ff35b		?fn_005ff35b@tPlayerInfoPanel@@QAEXXZ	add		none
+0x005ff451	function	fn_005ff451		?fn_005ff451@tPlayerInfoPanel@@QAEXXZ	add		none
 0x005ff505	function	fn_005ff505					none
 0x005ff5bb	function	fn_005ff5bb					none
 0x005ff61b	function	fn_005ff61b					none
-0x005ff67b	function	fn_005ff67b					none
-0x005ff6e1	function	fn_005ff6e1					none
-0x005ff745	function	fn_005ff745					none
+0x005ff67b	function	fn_005ff67b		?fn_005ff67b@tPlayerInfoPanel@@QAEPAXPAX@Z	add		none
+0x005ff6e1	function	fn_005ff6e1		?fn_005ff6e1@tPlayerInfoPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	add		none
+0x005ff745	function	fn_005ff745		?fn_005ff745@tPlayerInfoPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	add		none
 0x005ff7ac	function	fn_005ff7ac					none
 0x005ff7b8	function	fn_005ff7b8					none
 0x005ff7c5	function	fn_005ff7c5					none
@@ -15227,9 +15227,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ff8af	function	fn_005ff8af					none
 0x005ff8bb	function	fn_005ff8bb					none
 0x005ff8c7	function	fn_005ff8c7					none
-0x005ff8d3	function	tPlayerInfoPanelCreator::tPlayerInfoPanelCreator	tPlayerInfoPanelCreator	??0tPlayerInfoPanelCreator@@QAE@XZ	callers		rtti
-0x005ff940	function	tPlayerInfoPanelCreator::scalar_deleting_destructor	tPlayerInfoPanelCreator				rtti
-0x005ff95c	function	tPlayerInfoPanelCreator::~tPlayerInfoPanelCreator	tPlayerInfoPanelCreator	??1tPlayerInfoPanelCreator@@UAE@XZ	callers		rtti
+0x005ff8d3	function	tPlayerInfoPanelCreator::tPlayerInfoPanelCreator	tPlayerInfoPanelCreator	??0tPlayerInfoPanelCreator@@QAE@XZ	claim		rtti
+0x005ff940	function	tPlayerInfoPanelCreator::scalar_deleting_destructor	tPlayerInfoPanelCreator	??_GtPlayerInfoPanelCreator@@UAEPAXI@Z	claim		rtti
+0x005ff95c	function	tPlayerInfoPanelCreator::~tPlayerInfoPanelCreator	tPlayerInfoPanelCreator	??1tPlayerInfoPanelCreator@@UAE@XZ	claim		rtti
 0x005ff967	function	fn_005ff967	tPlayerInfoPanelCreator				vtable
 0x005ff9d4	function	tPlayerRelayC::tPlayerRelayC	tPlayerRelayC				rtti
 0x005ff9e6	function	tPlayerRelayC::scalar_deleting_destructor	tPlayerRelayC				rtti
@@ -15319,8 +15319,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00601259	function	fn_00601259					none
 0x0060128c	function	fn_0060128c					none
 0x006012bc	function	tMemberCallback<nAsyncClientMessengerProcedures::tAcceptMessage,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMessengerProcedures::tAcceptMessage,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientMessengerProcedures::tAcceptMessage,nDataStore::tBuffer_const*>				rtti
-0x0060131c	function	nAsyncClientMessengerProcedures::tAcceptMessage::scalar_deleting_destructor	nAsyncClientMessengerProcedures::tAcceptMessage				rtti
-0x00601338	function	nAsyncClientMessengerProcedures::tAcceptMessage::~tAcceptMessage	nAsyncClientMessengerProcedures::tAcceptMessage				rtti
+0x0060131c	function	nAsyncClientMessengerProcedures::tAcceptMessage::scalar_deleting_destructor	nAsyncClientMessengerProcedures::tAcceptMessage	??_GtAcceptMessage@nAsyncClientMessengerProcedures@@UAEPAXI@Z	claim		rtti
+0x00601338	function	nAsyncClientMessengerProcedures::tAcceptMessage::~tAcceptMessage	nAsyncClientMessengerProcedures::tAcceptMessage	??1tAcceptMessage@nAsyncClientMessengerProcedures@@UAE@XZ	claim		rtti
 0x00601343	function	fn_00601343					none
 0x00601498	function	fn_00601498		?fn_00601498@@YGXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z	claim		none
 0x00601540	function	fn_00601540		?fn_00601540@@YGXHH@Z	claim		none
@@ -15348,8 +15348,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00601b33	function	fn_00601b33					none
 0x00601ca9	function	fn_00601ca9	tCharacterInfoProcedure	?fn_00601ca9@tCharacterInfoProcedure@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x00601d69	function	tMemberCallback<nAsyncClientPlayerListProcedures::tCharacterReceived,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerListProcedures::tCharacterReceived,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerListProcedures::tCharacterReceived,nDataStore::tBuffer_const*>				rtti
-0x00601dfd	function	nAsyncClientPlayerListProcedures::tCharacterReceived::scalar_deleting_destructor	nAsyncClientPlayerListProcedures::tCharacterReceived				rtti
-0x00601e19	function	nAsyncClientPlayerListProcedures::tCharacterReceived::~tCharacterReceived	nAsyncClientPlayerListProcedures::tCharacterReceived				rtti
+0x00601dfd	function	nAsyncClientPlayerListProcedures::tCharacterReceived::scalar_deleting_destructor	nAsyncClientPlayerListProcedures::tCharacterReceived	??_GtCharacterReceived@nAsyncClientPlayerListProcedures@@UAEPAXI@Z	claim		rtti
+0x00601e19	function	nAsyncClientPlayerListProcedures::tCharacterReceived::~tCharacterReceived	nAsyncClientPlayerListProcedures::tCharacterReceived	??1tCharacterReceived@nAsyncClientPlayerListProcedures@@UAE@XZ	claim		rtti
 0x00601e24	function	fn_00601e24					none
 0x00601f08	function	tMemberCallback<nAsyncClientPlayerListProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerListProcedures::tInitialize,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientPlayerListProcedures::tInitialize,nDataStore::tBuffer_const*>				rtti
 0x00601fc5	function	nAsyncClientPlayerListProcedures::tInitialize::scalar_deleting_destructor	nAsyncClientPlayerListProcedures::tInitialize	??_GtInitialize@nAsyncClientPlayerListProcedures@@UAEPAXI@Z	claim		rtti
@@ -15403,8 +15403,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006041ff	function	tRemoveItem_00604390::~tRemoveItem_00604390	tRemoveItem_00604390	??1tRemoveItem_00604390@@QAE@XZ	claim		claim
 0x0060422e	function	tAccessPointer_0060422e::~tAccessPointer_0060422e	tAccessPointer_0060422e	??1tAccessPointer_0060422e@@QAE@XZ	claim		claim
 0x00604259	function	fn_00604259		??D?$tAccessPointer@HH@@QAEAAHXZ	claim		none
-0x00604271	function	fn_00604271					none
-0x0060429c	function	fn_0060429c					none
+0x00604271	function	fn_00604271		??1?$tAccessPointer@HH@@QAE@XZ	claim		none
+0x0060429c	function	fn_0060429c		??1?$tAccessPointer@$$CBHH@@QAE@XZ	claim		none
 0x006042c7	function	fn_006042c7					none
 0x0060430d	function	tMetaClientPlayerListPanel::tRemoveItem::scalar_deleting_destructor	tMetaClientPlayerListPanel::tRemoveItem				rtti
 0x00604329	thunk	fn_00604329					none
@@ -15415,9 +15415,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060440b	function	fn_0060440b					none
 0x00604417	function	fn_00604417					none
 0x00604423	function	fn_00604423					none
-0x0060445b	function	tMetaClientPlayerListPanelCreator::tMetaClientPlayerListPanelCreator	tMetaClientPlayerListPanelCreator	??0tMetaClientPlayerListPanelCreator@@QAE@XZ	callers		rtti
-0x006044c8	function	tMetaClientPlayerListPanelCreator::scalar_deleting_destructor	tMetaClientPlayerListPanelCreator				rtti
-0x006044e4	function	tMetaClientPlayerListPanelCreator::~tMetaClientPlayerListPanelCreator	tMetaClientPlayerListPanelCreator	??1tMetaClientPlayerListPanelCreator@@UAE@XZ	callers		rtti
+0x0060445b	function	tMetaClientPlayerListPanelCreator::tMetaClientPlayerListPanelCreator	tMetaClientPlayerListPanelCreator	??0tMetaClientPlayerListPanelCreator@@QAE@XZ	claim		rtti
+0x006044c8	function	tMetaClientPlayerListPanelCreator::scalar_deleting_destructor	tMetaClientPlayerListPanelCreator	??_GtMetaClientPlayerListPanelCreator@@UAEPAXI@Z	claim		rtti
+0x006044e4	function	tMetaClientPlayerListPanelCreator::~tMetaClientPlayerListPanelCreator	tMetaClientPlayerListPanelCreator	??1tMetaClientPlayerListPanelCreator@@UAE@XZ	claim		rtti
 0x006044ef	function	fn_006044ef	tMetaClientPlayerListPanelCreator				vtable
 0x0060455c	function	tMemberCallback<nAsyncClientHelpListProcedures::tGetEmpireInfo,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientHelpListProcedures::tGetEmpireInfo,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientHelpListProcedures::tGetEmpireInfo,nDataStore::tBuffer_const*>				rtti
 0x0060461d	function	nAsyncClientHelpListProcedures::tGetEmpireInfo::scalar_deleting_destructor	nAsyncClientHelpListProcedures::tGetEmpireInfo				rtti
@@ -15468,10 +15468,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006061df	function	fn_006061df					none
 0x0060620f	function	fn_0060620f					none
 0x0060623a	function	tMemberCallback<tPanelMgr,long>::scalar_deleting_destructor	tMemberCallback<tPanelMgr,long>				rtti
-0x00606277	function	tMetaClientHelpListPanelCreator::tMetaClientHelpListPanelCreator	tMetaClientHelpListPanelCreator	??0tMetaClientHelpListPanelCreator@@QAE@XZ	callers		rtti
-0x006062e4	function	tMetaClientHelpListPanelCreator::scalar_deleting_destructor	tMetaClientHelpListPanelCreator				rtti
-0x00606300	function	tMetaClientHelpListPanelCreator::~tMetaClientHelpListPanelCreator	tMetaClientHelpListPanelCreator	??1tMetaClientHelpListPanelCreator@@UAE@XZ	callers		rtti
-0x0060630b	function	fn_0060630b	tMetaClientHelpListPanelCreator				vtable
+0x00606277	function	tMetaClientHelpListPanelCreator::tMetaClientHelpListPanelCreator	tMetaClientHelpListPanelCreator	??0tMetaClientHelpListPanelCreator@@QAE@XZ	claim		rtti
+0x006062e4	function	tMetaClientHelpListPanelCreator::scalar_deleting_destructor	tMetaClientHelpListPanelCreator	??_GtMetaClientHelpListPanelCreator@@UAEPAXI@Z	claim		rtti
+0x00606300	function	tMetaClientHelpListPanelCreator::~tMetaClientHelpListPanelCreator	tMetaClientHelpListPanelCreator	??1tMetaClientHelpListPanelCreator@@UAE@XZ	claim		rtti
+0x0060630b	function	fn_0060630b	tMetaClientHelpListPanelCreator	?vfunction3@tMetaClientHelpListPanelCreator@@UAEXXZ	claim		vtable
 0x00606382	function	fn_00606382					none
 0x006063b5	function	fn_006063b5					none
 0x006063d8	function	fn_006063d8					none
@@ -15513,9 +15513,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060733d	function	tClientSettings::scalar_deleting_destructor	tClientSettings				rtti
 0x00607359	function	tClientSettings::~tClientSettings	tClientSettings				rtti
 0x00607364	function	fn_00607364					none
-0x006073af	function	tMetaClientCreator::tMetaClientCreator	tMetaClientCreator				rtti
-0x00607407	function	tMetaClientCreator::scalar_deleting_destructor	tMetaClientCreator				rtti
-0x00607423	function	tMetaClientCreator::~tMetaClientCreator	tMetaClientCreator	??1tMetaClientCreator@@UAE@XZ	callers		rtti
+0x006073af	function	tMetaClientCreator::tMetaClientCreator	tMetaClientCreator	??0tMetaClientCreator@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		rtti
+0x00607407	function	tMetaClientCreator::scalar_deleting_destructor	tMetaClientCreator	??_GtMetaClientCreator@@UAEPAXI@Z	claim		rtti
+0x00607423	function	tMetaClientCreator::~tMetaClientCreator	tMetaClientCreator	??1tMetaClientCreator@@UAE@XZ	claim		rtti
 0x00607460	function	fn_00607460	tMetaClientCreator				vtable
 0x0060757e	function	tMetaClientPanel::tMetaClientPanel	tMetaClientPanel				rtti
 0x006075c6	function	tMetaClientPanel::scalar_deleting_destructor	tMetaClientPanel				rtti
@@ -15696,9 +15696,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060ca9e	function	fn_0060ca9e		?fn_0060ca9e@tObject_0090b730@@QAEHXZ	claim		none
 0x0060cac6	function	fn_0060cac6		?fn_0060cac6@tObject_0090b730@@QAEXXZ	claim		none
 0x0060cb1b	function	tNetMsg_kTeamScriptDescription::~tNetMsg_kTeamScriptDescription	tNetMsg_kTeamScriptDescription	?fn_0060cb1b@tObject_0090b730@@QAEXXZ	claim		rtti
-0x0060cd2b	function	tLogMessage::~tLogMessage	tLogMessage				rtti
-0x0060cd74	function	tLogMessage::scalar_deleting_destructor	tLogMessage				rtti
-0x0060cd90	function	tLogMessage::~tLogMessage	tLogMessage				rtti
+0x0060cd2b	function	tLogMessage::~tLogMessage	tLogMessage	??0tLogMessage@@QAE@XZ	claim		rtti
+0x0060cd74	function	tLogMessage::scalar_deleting_destructor	tLogMessage	??_GtLogMessage@@UAEPAXI@Z	claim		rtti
+0x0060cd90	function	tLogMessage::~tLogMessage	tLogMessage	??1tLogMessage@@UAE@XZ	claim		rtti
 0x0060cdb8	function	fn_0060cdb8	tSupplyDockItem				vtable
 0x0060cdbd	function	tStringMessage::tStringMessage	tStringMessage				rtti
 0x0060cdff	function	tStringMessage::scalar_deleting_destructor	tStringMessage				rtti
@@ -21046,7 +21046,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0071d3c0	function	fn_0071d3c0					none
 0x0071d3d0	function	fn_0071d3d0					none
 0x0071d3e0	function	fn_0071d3e0					none
-0x0071d3f0	function	nSwitch::tCreateHandler::tCreateHandler	nSwitch::tCreateHandler				rtti
+0x0071d3f0	function	nSwitch::tCreateHandler::tCreateHandler	nSwitch::tCreateHandler	??0tCreateHandler@nSwitch@@QAE@XZ	add		rtti
 0x0071d410	function	nSwitch::tCreateHandler::scalar_deleting_destructor	nSwitch::tCreateHandler				rtti
 0x0071d430	function	nSwitch::tCreateHandler::tCreateHandler	nSwitch::tCreateHandler				rtti
 0x0071d450	function	nSwitch::tCreateHandler::~tCreateHandler	nSwitch::tCreateHandler				rtti
