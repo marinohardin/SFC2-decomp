@@ -891,7 +891,7 @@ public:
 	virtual void vfunction28( long param_1, char param_2 );
 	// HYPOTHESIS: the step vfunction14 repeats while the player has an entity and mfd0 is set.
 	void fn_004a851c();
-	// HYPOTHESIS: a member 0x004a92a1 calls when the player's ship has changed.
+	// HYPOTHESIS: a member 0x004a92a1 calls whenever the player has an entity.
 	void fn_004a8b06();
 
 	long mfd4;
@@ -928,6 +928,7 @@ public:
 class tValueCaptureStat : public tValue<tCaptureStat>
 {
 public:
+	virtual void vfunction2( tCaptureStat param_1 );
 	// HYPOTHESIS: three setters on the stat's first, second and third value, each storing
 	// when the value differs and then notifying with (3, 0); tValueIntStat's share them.
 	void fn_004cf594( long param_1 );

@@ -1,27 +1,65 @@
-//	tGLDC.h: the drawing context class built on the stack by the frame-rate overlay at 0x0046aa9a.
+// tGLDC: the 0x9c-byte drawing context used by the overlay at 0x0046aa9a.
 #ifndef tGLDC_h
 #define tGLDC_h 1
 
+#include "Tiger/tUniFont.h"
 #include "unsorted/tGLRgbQuad.h"
 
+struct tGLRectI;
 class tGLSurface;
 
-// HYPOTHESIS: only the members this overlay calls are declared, by their SDK symbols; the
-// object is 0x9c bytes (stack slots of the caller) with the vtable pointer first. The overlay
-// calls the virtuals on the object itself, so the calls are direct.
+// SDK names: OP API - R2.1/Scripts/Libraries/dmp3D_MSVCR.lib exports
+// ?mGetSurface@tGLDC@@UAEPAVtGLSurface@@XZ, ?mMoveToY@tGLDC@@UAEXH@Z,
+// ?mGetClipRect@tGLDC@@UAEABUtGLRectI@@XZ, ?mMoveToX@tGLDC@@UAEXH@Z,
+// ?mOpaqueBkgndEnabled@tGLDC@@UAEEXZ and ?mGetTextAlign@tGLDC@@UAEKXZ.
+// Their virtual positions follow RTTI vftable 0x007b90cc and its original targets.
 class tGLDC
 {
 public:
 	tGLDC();
 	virtual ~tGLDC();
 	virtual tGLSurface *mSetSurface(tGLSurface *surface);
+	virtual tGLSurface *mGetSurface();
+	virtual long mGetSurfaceWidth();
+	virtual long mGetSurfaceHeight();
+	virtual void mSetClipRect(const tGLRectI &rect);
+	virtual const tGLRectI &mGetClipRect();
+	virtual tUniFont &mFont();
 	virtual tGLRgbQuad mSetFgColor(const tGLRgbQuad &color);
 	virtual tGLRgbQuad mSetBgColor(const tGLRgbQuad &color);
+	virtual tGLRgbQuad mGetFgColor();
+	virtual tGLRgbQuad mGetBgColor();
 	virtual unsigned char mEnableOpaqueBkgnd(unsigned char enable);
+	virtual unsigned char mOpaqueBkgndEnabled();
+	virtual unsigned long mGetTextAlign();
 	virtual unsigned long mSetTextAlign(unsigned long align);
-	virtual unsigned char mTextOut(int x, int y, const char *text, int a, int b);
+	virtual void mMoveTo(int x, int y);
+	virtual void mMoveToX(int x);
+	virtual void mMoveToY(int y);
+	virtual void mGetCurrentPosition(int *x, int *y);
+	virtual unsigned char mTextOut(int x, int y, const char *text, int count, int flags);
+	virtual unsigned char mTextOut(int x, int y, const unsigned short *text, int count, int flags);
+	virtual int mDrawText(const char *text, tGLRectI &rect, unsigned long format, int count);
+	virtual int mDrawText(const unsigned short *text, tGLRectI &rect, unsigned long format, int count);
+	virtual unsigned char mFillRect(const tGLRectI *rect, const tGLRgbQuad *color);
+	virtual unsigned char mCopyBits(const tGLRectI &rect, tGLDC &source, int x, int y);
 
-	char m_pad[0x98];
+protected:
+	unsigned char _mTextOut(unsigned long align, int flags, int x, int y, const void *text, unsigned char wide, int count);
+
+private:
+	unsigned long m04;
+	unsigned long m08;
+	int m0c;
+	int m10;
+	tGLRgbQuad m14;
+	char m18[4];
+	tGLRgbQuad m1c;
+	char m20[8];
+	tGLSurface *m28;
+	char m2c[0x3c];    // tGLPixFmt at 0x2c, declaration pending.
+	tUniFont m68;
+	char m7c[0x20];    // Requested and effective clip rectangles.
 };
 
 #endif // tGLDC_h
