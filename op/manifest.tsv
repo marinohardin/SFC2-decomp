@@ -4252,6 +4252,9 @@ address	size	symbol	source	modes	decorated
 0x005a71c4	210	nAsyncEconomyProcedures::tTurnBreak::fn_005a71c4(const nDataStore::tBuffer*)	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	partial	?fn_005a71c4@tTurnBreak@nAsyncEconomyProcedures@@QAEXPBVtBuffer@nDataStore@@@Z
 0x005a7296	194	nAsyncEconomyProcedures::tTurnBreak::fn_005a7296(const nDataStore::tBuffer*)	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	partial	?fn_005a7296@tTurnBreak@nAsyncEconomyProcedures@@QAEXPBVtBuffer@nDataStore@@@Z
 0x005a75a2	48	nAsyncEconomyProcedures::tTurnBreak::fn_005a75a2()	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	vc6 guest	?fn_005a75a2@tTurnBreak@nAsyncEconomyProcedures@@QAEXXZ
+0x005a768d	26	nAsyncEconomyProcedures::tTurnBreak::fn_005a768d()	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	partial	?fn_005a768d@tTurnBreak@nAsyncEconomyProcedures@@QAEHXZ
+0x005a76a7	48	nAsyncEconomyProcedures::tTurnBreak::fn_005a76a7(int)	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	vc6 guest	?fn_005a76a7@tTurnBreak@nAsyncEconomyProcedures@@QAEHH@Z
+0x005a7924	86	nAsyncEconomyProcedures::tTurnBreak::fn_005a7924(int)	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	partial	?fn_005a7924@tTurnBreak@nAsyncEconomyProcedures@@QAEHH@Z
 0x005a951d	28	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment::`scalar deleting destructor'	unsorted/nAsyncMapProcedures__tBaseTransitionVictoryPointAdjustment.cpp	vc6	??_GtBaseTransitionVictoryPointAdjustment@nAsyncMapProcedures@@UAEPAXI@Z
 0x005a9539	11	nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment::~tBaseTransitionVictoryPointAdjustment()	unsorted/nAsyncMapProcedures__tBaseTransitionVictoryPointAdjustment.cpp	vc6	??1tBaseTransitionVictoryPointAdjustment@nAsyncMapProcedures@@UAE@XZ
 0x005aa6e6	28	nAsyncMapProcedures::tCorrectBaseAIBug::`scalar deleting destructor'	unsorted/nAsyncMapProcedures__tCorrectBaseAIBug.cpp	vc6	??_GtCorrectBaseAIBug@nAsyncMapProcedures@@UAEPAXI@Z
@@ -4541,7 +4544,8 @@ address	size	symbol	source	modes	decorated
 0x005d38a4	98	tIdiom::tIdiom(const tIdiom&)	Meta/Servers/Idiom.cpp	vc6	??0tIdiom@@QAE@ABV0@@Z
 0x005d3906	18	tIdiom::StreamOut(nDataStore::tOutput&) const	Meta/Servers/Idiom.cpp	vc6 guest	?StreamOut@tIdiom@@UBEXAAVtOutput@nDataStore@@@Z
 0x005d3918	18	tIdiom::StreamIn(nDataStore::tInput&)	Meta/Servers/Idiom.cpp	vc6 guest	?StreamIn@tIdiom@@UAEXAAVtInput@nDataStore@@@Z
-0x005d39b7	179	tIdiom::fn_005d39b7(int,const std::string&)	Meta/Servers/Idiom.cpp	partial	?fn_005d39b7@tIdiom@@QAEXHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x005d392a	141	tIdiom::fn_005d392a(int) const	Meta/Servers/Idiom.cpp	partial	?fn_005d392a@tIdiom@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z
+0x005d39b7	179	tIdiom::fn_005d39b7(int,const std::string&)	Meta/Servers/Idiom.cpp	vc6 guest	?fn_005d39b7@tIdiom@@QAEXHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x005d3a6a	14	tIdiom::fn_005d3a6a(const std::string&)	Meta/Servers/Idiom.cpp	vc6 guest	?fn_005d3a6a@tIdiom@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x005d3c8b	56	fn_005d3c8b_Record::fn_005d3c8b_Record(const std::string&,bool,bool)	unsorted/fn_005D3C8B.cpp	vc6	??0fn_005d3c8b_Record@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N1@Z
 0x005d49ad	162	tServerStats::tServerStats()	unsorted/tServerStats.cpp	vc6	??0tServerStats@@QAE@XZ
@@ -7020,6 +7024,10 @@ address	size	symbol	source	modes	decorated
 0x0071d1a0	62	nSwitch::tDataHandler::fn_slot7()	unsorted/nSwitch__tDataHandler.cpp	partial	?fn_slot7@tDataHandler@nSwitch@@UAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@XZ
 0x0071d1f0	41	nSwitch::tDataHandler::fn_slot9()	unsorted/nSwitch__tDataHandler.cpp	partial	?fn_slot9@tDataHandler@nSwitch@@UAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@XZ
 0x0071d220	148	nSwitch::tDataHandler::fn_0071d220(tRefCount*)	unsorted/fn_0071D1F0.cpp	vc6 guest	?fn_0071d220@tDataHandler@nSwitch@@QAEXPAVtRefCount@@@Z
+0x0071f630	16	tSwitchDirectory::fn_0071f630(long)	Switch/SwitchDirectory.cpp	vc6 guest	?fn_0071f630@tSwitchDirectory@nSwitch@@QAEXJ@Z
+0x0071fe60	101	tSwitchDirectory::fn_0071fe60(tCallback< long >*)	Switch/SwitchDirectory.cpp	vc6 guest	?fn_0071fe60@tSwitchDirectory@nSwitch@@QAE?AViterator@?$list@PAV?$tCallback@J@@V?$allocator@PAV?$tCallback@J@@@std@@@std@@PAV?$tCallback@J@@@Z
+0x0071fed0	48	tSwitchDirectory::fn_0071fed0(std::list< tCallback< long >* >::iterator)	Switch/SwitchDirectory.cpp	vc6 guest	?fn_0071fed0@tSwitchDirectory@nSwitch@@QAEXViterator@?$list@PAV?$tCallback@J@@V?$allocator@PAV?$tCallback@J@@@std@@@std@@@Z
+0x00720220	41	tSwitchDirectory::fn_00720220()	Switch/SwitchDirectory.cpp	vc6 guest	?fn_00720220@tSwitchDirectory@nSwitch@@AAEXXZ
 0x00726160	50	tGetConnectionIP::tResponse::tResponse()	unsorted/nSwitch__tGetConnectionIP__tResponse.cpp	vc6	??0tResponse@tGetConnectionIP@nSwitch@@QAE@XZ
 0x007261a0	30	tGetConnectionIP::tResponse::scalar_deleting_destructor(unsigned char)	unsorted/nSwitch__tGetConnectionIP__tResponse.cpp	vc6 guest	?scalar_deleting_destructor@tResponse@tGetConnectionIP@nSwitch@@QAEPAV123@E@Z
 0x00757250	167	tFile::gGetPath(tString,tDir)	Tiger/tFile.cpp	vc6 guest	?gGetPath@tFile@@SA?AVtPath@@VtString@@VtDir@@@Z
