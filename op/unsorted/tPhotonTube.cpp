@@ -3,6 +3,15 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tPhotonTube.h"
+#include "unsorted/fn_0040ce21_type.h"
+
+// FUNCTION: STARFLEETOP 0x004e65a5
+unsigned tPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tPhotonTube::mStreamOutSystemSpecificData");
+
+	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
 
 // HYPOTHESIS: a float constant; name not known.
 extern float g_007a8a28;
