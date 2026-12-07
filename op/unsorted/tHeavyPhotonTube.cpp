@@ -69,6 +69,43 @@ extern unsigned char g_00856744[];
 extern unsigned char g_00856770[];
 extern unsigned char g_0085679c[];
 
+extern float g_0079bc20;
+
+// FUNCTION: STARFLEETOP 0x004e015b
+float tHeavyPhotonTube::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+	if (param_1 >= 7)
+		return 0.0f;
+
+	float sum = 0.0f;
+	if (param_3 < 6)
+	{
+		int type = field_f8;
+		int offset = param_3 * 7;
+		do
+		{
+			if (type == 17)
+			{
+				unsigned char mode = field_fc;
+				switch (mode)
+				{
+				case 3:
+					sum += g_00856770[offset + param_1];
+					break;
+				case 1:
+					sum += g_0085679c[offset + param_1];
+					break;
+				case 0:
+					sum += g_00856744[offset + param_1];
+					break;
+				}
+			}
+			offset += 7;
+		} while (offset < 42);
+	}
+	return sum * g_0079bc20;
+}
+
 // FUNCTION: STARFLEETOP 0x004e0248
 float tHeavyPhotonTube::vfunction118(unsigned char param_1)
 {

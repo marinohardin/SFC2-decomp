@@ -15,6 +15,7 @@ public:
 	tHeavyPhotonTube(int param_1, fn_004e1e99_arg* param_2);
 
 	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual float vfunction114(unsigned char param_1, int param_2, int param_3);
 	virtual float vfunction118(unsigned char param_1);
 	virtual float vfunction119();
 	virtual float vfunction120(unsigned char param_1);
