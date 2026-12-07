@@ -13,6 +13,51 @@ unsigned tPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlag
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+extern unsigned char g_00857058[];
+extern unsigned char g_00857084[];
+extern unsigned char g_008570b0[];
+extern unsigned char g_008570dc[];
+
+// MATCH-ONLY: 0x004e6813 keeps separate zero-return arms for VC6's type-16 dispatch.
+// FUNCTION: STARFLEETOP 0x004e6813
+float tPhotonTube::vfunction116(unsigned char param_1)
+{
+	unsigned char mode;
+	switch (field_f8)
+	{
+	case 16:
+		if (param_1 >= 3)
+			goto L_zero;
+		mode = field_fc;
+		switch (mode)
+		{
+		case 0:
+			return g_00857084[param_1];
+		case 1:
+			return 0.0f;
+		case 3:
+			return 0.0f;
+		}
+		goto L_zero;
+	case 15:
+		mode = field_fc;
+		switch (mode)
+		{
+		default:
+		L_zero:
+			return 0.0f;
+		case 3:
+			return g_008570b0[35 + param_1];
+		case 1:
+			return g_008570dc[35 + param_1];
+		case 0:
+			return g_00857058[35 + param_1];
+		}
+	default:
+		goto L_zero;
+	}
+}
+
 // HYPOTHESIS: a float constant; name not known.
 extern float g_007a8a28;
 extern const float g_007a8a2c;
