@@ -147,6 +147,7 @@ float tHeavyPhotonTube::vfunction120(unsigned char param_1)
 	return 0.0f;
 }
 
+// MATCH-ONLY: 0x004e0442 spells the mode-3 branch polarity to preserve VC6's jump layout.
 // FUNCTION: STARFLEETOP 0x004e0442
 void tHeavyPhotonTube::vfunction65(char param_1)
 {
