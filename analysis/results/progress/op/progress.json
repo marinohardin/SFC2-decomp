@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-12-06T03:25:12Z",
+ "generated_at": "2026-12-07T01:15:54Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "8d94c0cc93a9ed42de9a50d695614ec665a46d4c93e2815e1af3b8b4356db0ba"
+   "sha256": "1bbf996b0de71025d77cebdf1740167bc4fe94d0d45301f8ab20ae297f705721"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "eb16b0c9def62b4b020c485ba35e0a2b1470e2e9115853240d5eca1c40109661"
+   "sha256": "6d4b2a2c0e3db87dea337bd1b4446baaacf1ee042239de909e3549ec2b0b636a"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 6583,
-     "pct_functions": 28.5337,
-     "function_bytes": 657487,
-     "funclet_bytes": 16725,
-     "bytes": 674212,
-     "pct_bytes": 19.4083,
-     "pct_text": 17.9697
+     "functions": 6589,
+     "pct_functions": 28.5597,
+     "function_bytes": 657920,
+     "funclet_bytes": 16733,
+     "bytes": 674653,
+     "pct_bytes": 19.421,
+     "pct_text": 17.9815
     },
     "functional": {
      "functions": 0,
@@ -102,13 +102,13 @@
      "pct_text": 0.0
     },
     "partial": {
-     "functions": 509,
-     "pct_functions": 2.2062,
-     "function_bytes": 174697,
-     "funclet_bytes": 9372,
-     "bytes": 184069,
-     "pct_bytes": 5.2987,
-     "pct_text": 4.906
+     "functions": 511,
+     "pct_functions": 2.2149,
+     "function_bytes": 174771,
+     "funclet_bytes": 9364,
+     "bytes": 184135,
+     "pct_bytes": 5.3006,
+     "pct_text": 4.9077
     },
     "lifted": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 15979,
-     "pct_functions": 69.2601,
-     "function_bytes": 2474116,
+     "functions": 15971,
+     "pct_functions": 69.2254,
+     "function_bytes": 2473609,
      "funclet_bytes": 141444,
-     "bytes": 2615560,
-     "pct_bytes": 75.293,
-     "pct_text": 69.7123
+     "bytes": 2615053,
+     "pct_bytes": 75.2784,
+     "pct_text": 69.6988
     }
    },
    "named": {
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 6580,
-     "pct_functions": 29.6878,
-     "function_bytes": 657403,
-     "funclet_bytes": 16725,
-     "bytes": 674128,
-     "pct_bytes": 20.2392
+     "functions": 6586,
+     "pct_functions": 29.7149,
+     "function_bytes": 657836,
+     "funclet_bytes": 16733,
+     "bytes": 674569,
+     "pct_bytes": 20.2525
     },
     "functional": {
      "functions": 0,
@@ -208,12 +208,12 @@
      "pct_bytes": 0.0
     },
     "partial": {
-     "functions": 509,
-     "pct_functions": 2.2965,
-     "function_bytes": 174697,
-     "funclet_bytes": 9372,
-     "bytes": 184069,
-     "pct_bytes": 5.5263
+     "functions": 511,
+     "pct_functions": 2.3055,
+     "function_bytes": 174771,
+     "funclet_bytes": 9364,
+     "bytes": 184135,
+     "pct_bytes": 5.5283
     },
     "lifted": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 15075,
-     "pct_functions": 68.0157,
-     "function_bytes": 2339344,
+     "functions": 15067,
+     "pct_functions": 67.9796,
+     "function_bytes": 2338837,
      "funclet_bytes": 133259,
-     "bytes": 2472603,
-     "pct_bytes": 74.2345
+     "bytes": 2472096,
+     "pct_bytes": 74.2193
     }
    },
    "named": {
@@ -16385,6 +16385,10 @@
    "name": "FUN_005a75a2"
   },
   {
+   "address": "005a76a7",
+   "name": "FUN_005a76a7"
+  },
+  {
    "address": "005a951d",
    "name": "nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment::scalar_deleting_destructor"
   },
@@ -17439,6 +17443,10 @@
   {
    "address": "005d3918",
    "name": "tIdiom::vfunction3"
+  },
+  {
+   "address": "005d39b7",
+   "name": "FUN_005d39b7"
   },
   {
    "address": "005d3a6a",
@@ -26409,6 +26417,22 @@
    "name": "FUN_0071d220"
   },
   {
+   "address": "0071f630",
+   "name": "FUN_0071f630"
+  },
+  {
+   "address": "0071fe60",
+   "name": "FUN_0071fe60"
+  },
+  {
+   "address": "0071fed0",
+   "name": "FUN_0071fed0"
+  },
+  {
+   "address": "00720220",
+   "name": "FUN_00720220"
+  },
+  {
    "address": "00726160",
    "name": "nSwitch::tGetConnectionIP::tResponse::tResponse"
   },
@@ -27596,6 +27620,14 @@
    "name": "FUN_005a7296"
   },
   {
+   "address": "005a768d",
+   "name": "FUN_005a768d"
+  },
+  {
+   "address": "005a7924",
+   "name": "FUN_005a7924"
+  },
+  {
    "address": "005b46d2",
    "name": "FUN_005b46d2"
   },
@@ -27696,8 +27728,8 @@
    "name": "FUN_005c7fbb"
   },
   {
-   "address": "005d39b7",
-   "name": "FUN_005d39b7"
+   "address": "005d392a",
+   "name": "FUN_005d392a"
   },
   {
    "address": "005d9cd3",
