@@ -15,6 +15,8 @@ unsigned tPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlag
 
 // HYPOTHESIS: a float constant; name not known.
 extern float g_007a8a28;
+extern const float g_007a8a2c;
+extern const float g_007a8a30;
 
 // FUNCTION: STARFLEETOP 0x004e69a0
 float tPhotonTube::vfunction119()
@@ -31,9 +33,9 @@ float tPhotonTube::vfunction120(unsigned char param_1)
 		switch ((unsigned char)field_fc)
 		{
 		case 0:
-			return 2.0f;
+			return g_007a8a2c;
 		case 1:
-			return 4.0f;
+			return g_007a8a30;
 		}
 	}
 	return 0.0f;
