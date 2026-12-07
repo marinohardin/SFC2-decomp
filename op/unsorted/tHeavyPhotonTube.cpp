@@ -106,6 +106,7 @@ float tHeavyPhotonTube::vfunction114(unsigned char param_1, int param_2, int par
 	return sum * g_0079bc20;
 }
 
+// MATCH-ONLY: 0x004e0248 shares the leading zero return to preserve VC6's case order.
 // FUNCTION: STARFLEETOP 0x004e0248
 float tHeavyPhotonTube::vfunction118(unsigned char param_1)
 {
