@@ -1,4 +1,13 @@
 #include "unsorted/tPPD.h"
+#include "unsorted/fn_0040ce21_type.h"
+
+// FUNCTION: STARFLEETOP 0x004ea5d7
+unsigned tPPD::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tPPD::mStreamOutSystemSpecificData");
+
+	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
 
 // HYPOTHESIS: a byte table of seven entries, indexed by vfunction114's and vfunction116's first argument.
 extern unsigned char g_00857508[];
