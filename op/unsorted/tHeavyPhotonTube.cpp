@@ -146,6 +146,47 @@ float tHeavyPhotonTube::vfunction120(unsigned char param_1)
 	return 0.0f;
 }
 
+// FUNCTION: STARFLEETOP 0x004e0442
+void tHeavyPhotonTube::vfunction65(char param_1)
+{
+	char oldMode = field_fc;
+	float scale = 0.0f;
+	field_fc = param_1;
+	unsigned char mode = param_1;
+	switch (mode)
+	{
+	case 3:
+		if (oldMode == 0)
+			goto L_one;
+		if (oldMode != 1)
+			goto L_normal;
+		goto L_half;
+	case 1:
+		if (oldMode == 0 || oldMode == 3)
+			scale = 2.0f;
+		field_38 = 16.0f;
+		field_d4 = 8.0f;
+		break;
+	case 0:
+		if (oldMode == 1)
+		{
+		L_half:
+			scale = 0.5f;
+		}
+		else if (oldMode == 3)
+		{
+		L_one:
+			scale = 1.0f;
+		}
+	L_normal:
+		field_38 = 8.0f;
+		field_d4 = 4.0f;
+		break;
+	}
+	vfunction126(scale);
+	vfunction124(field_e8);
+}
+
 // FUNCTION: STARFLEETOP 0x004e04e2
 float tHeavyPhotonTube::vfunction142(char param_1, unsigned char param_2)
 {
