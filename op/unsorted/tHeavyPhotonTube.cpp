@@ -102,3 +102,23 @@ float tHeavyPhotonTube::vfunction142(char param_1, unsigned char param_2)
 	}
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x004e0534
+float tHeavyPhotonTube::vfunction143(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 1:
+		result = 8.0f;
+		break;
+	case 0:
+	case 3:
+		result = 4.0f;
+		break;
+	}
+	return result;
+}
