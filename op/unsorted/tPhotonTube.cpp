@@ -38,3 +38,28 @@ float tPhotonTube::vfunction120(unsigned char param_1)
 	}
 	return 0.0f;
 }
+
+// MATCH-ONLY: 0x004e6b9f puts mode 1 after the shared return to preserve VC6's jump layout.
+// FUNCTION: STARFLEETOP 0x004e6b9f
+float tPhotonTube::vfunction142(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 1:
+		goto L_two;
+	case 0:
+	case 3:
+		result = 1.0f;
+	}
+
+L_return:
+	return result;
+
+L_two:
+	result = 2.0f;
+	goto L_return;
+}
