@@ -41,7 +41,10 @@ find the registration (`_$E3` for a unit's first global) and the destructor (`_$
 A member of a standard-library class that op/ does not declare (`std::string::append`, the
 library's own copy that a game unit compiled from the compiler's headers) is read without its
 class: exact it is `vc6` only, since the guest build has no declaration to take a member pointer
-from; not exact `partial`, a `// STUB:` `stub`.
+from; not exact `partial`, a `// STUB:` `stub`. The same holds for a template's definition or an
+explicit specialization (`template<> ...`) and for a member of a class template's instance
+(`nDatabase::tQuery<tShip>::~tQuery`), whose row keeps the class with its template arguments
+(spelled `tCallback<tA, tB*>`): the scanner keeps no template declarations.
 
 The scanner reads the original's style of C++ (one declaration per line, braces on their own or
 at the end of a line); what it does not understand it reports rather than guesses:
@@ -192,6 +195,99 @@ def param_type_and_name(param, index):
     return param, 'a%d' % index
 
 
+def strip_template_header(text):
+    """(text without a leading `template <...>`, True if it had one). An explicit specialization
+    (`template<>`) and a template's own definition are both read this way."""
+    text = text.strip()
+    m = re.match(r'template\s*<', text)
+    if not m:
+        return text, False
+    depth = 0
+    for k in range(m.end() - 1, len(text)):
+        if text[k] == '<':
+            depth += 1
+        elif text[k] == '>':
+            depth -= 1
+            if depth == 0:
+                return text[k + 1:].strip(), True
+    raise ManifestError('unbalanced template header in %r' % text)
+
+
+def normalize_qualifier(text):
+    """One spelling of a scope that may carry template arguments: `tCallback< tA, tB* >` and
+    `tCallback<tA,tB *>` are both `tCallback<tA, tB*>`."""
+    text = ' '.join(text.split())
+    text = re.sub(r'<\s+', '<', text)
+    text = re.sub(r'\s+>', '>', text)
+    text = re.sub(r'\s*,\s*', ', ', text)
+    text = re.sub(r'\s+([*&])', r'\1', text)
+    while '>>' in text:
+        text = text.replace('>>', '> >')
+    return text
+
+
+def split_name(head):
+    """(return type, qualified name) of a definition head up to its parameter list, or (head, None)
+    when it ends in no name. A scope may carry template arguments (`tQuery<tShip>::~tQuery`,
+    `std::vector< tHexPoint >::reserve`), which may hold `::` of their own."""
+    m = re.search(r'(operator\s*(?:\(\)|[^\s\w(]+)|~?[A-Za-z_]\w*)$', head)
+    if not m:
+        return head, None
+    parts, begin = [m.group(1).replace(' ', '')], m.start()
+    while True:
+        k = len(head[:begin].rstrip())
+        if head[k - 2:k] != '::':
+            break
+        k = len(head[:k - 2].rstrip())
+        end = k
+        if k and head[k - 1] == '>':
+            depth = 0
+            for j in range(k - 1, -1, -1):
+                if head[j] == '>':
+                    depth += 1
+                elif head[j] == '<':
+                    depth -= 1
+                    if depth == 0:
+                        break
+            else:
+                return head, None
+            k = len(head[:j].rstrip())
+        ident = re.search(r'[A-Za-z_]\w*$', head[:k])
+        if not ident:
+            break
+        parts.insert(0, normalize_qualifier(head[ident.start():end]))
+        begin = ident.start()
+    return head[:begin].strip(), '::'.join(parts)
+
+
+def class_short_name(qual):
+    """The last component of a scope, without its template arguments (`std::vector<tShip>` ->
+    `vector`): the name a constructor or destructor of that class carries."""
+    qual = qual.strip()
+    if qual.endswith('>'):
+        depth = 0
+        for j in range(len(qual) - 1, -1, -1):
+            if qual[j] == '>':
+                depth += 1
+            elif qual[j] == '<':
+                depth -= 1
+                if depth == 0:
+                    qual = qual[:j].rstrip()
+                    break
+    return qual.rpartition('::')[2]
+
+
+def owner_of(name):
+    """The scope a qualified name is a member of (`tA<x::y>::f` -> `tA<x::y>`), or ''."""
+    _, found = split_name(name)
+    return name.rsplit('::', 1)[0] if found and '::' in name else ''
+
+
+def template_instance(name):
+    """True for a member of a class template's instance (`tQuery<tShip>::~tQuery`)."""
+    return '<' in owner_of(name)
+
+
 def parse_signature(text):
     """Return type, qualified name, parameter types, parameter names and const-ness of a
     declaration or definition head (`int32 X::Y::operator==( const char* raw_name ) const`)."""
@@ -212,11 +308,9 @@ def parse_signature(text):
     if end is None:
         raise ManifestError('unbalanced parameter list in %r' % text)
     head, params, tail = text[:start].strip(), text[start + 1:end].strip(), text[end + 1:].strip()
-    m = re.search(r'((?:[A-Za-z_]\w*::)*(?:operator\s*(?:\(\)|[^\s\w(]+)|~?[A-Za-z_]\w*))$', head)
-    if not m:
+    ret, name = split_name(strip_template_header(head)[0])
+    if name is None:
         raise ManifestError('no function name in %r' % text)
-    name = m.group(1).replace(' ', '')
-    ret = head[:m.start()].strip()
     for word in ('virtual', 'static', 'inline', 'explicit'):
         ret = re.sub(r'\b%s\b' % word, '', ret).strip()
     convention = None
@@ -493,13 +587,16 @@ def read_definition(lines, i, rel, kind, address):
         raise ManifestError('%s:%d: cannot read the definition %r' % (rel, i + 2, head))
     except ManifestError as e:
         raise ManifestError('%s:%d: %s' % (rel, i + 2, e))
-    return {'kind': kind, 'address': address, 'file': rel, 'line': i + 1, 'ret': ret, 'name': name,
-            'types': types, 'names': names, 'const': is_const, 'convention': convention}
+    f = {'kind': kind, 'address': address, 'file': rel, 'line': i + 1, 'ret': ret, 'name': name,
+         'types': types, 'names': names, 'const': is_const, 'convention': convention}
+    if strip_template_header(head)[1] or template_instance(name):
+        f['template'] = True
+    return f
 
 
 def is_constructor_or_destructor(name):
     qual, _, short = name.rpartition('::')
-    return short.startswith('~') or short == qual.rpartition('::')[2]
+    return short.startswith('~') or short == class_short_name(qual)
 
 
 def symbol_of(f):
@@ -590,7 +687,7 @@ def claim_deleting_destructor(f, kind):
     """Rename a claim on a destructor definition to the deleting destructor it claims; a claim on
     anything else is warned about and left as it is."""
     qual, _, short = f['name'].rpartition('::')
-    if not (qual and short == '~' + qual.rpartition('::')[2]):
+    if not (qual and short == '~' + class_short_name(qual)):
         # A function written only to make the compiler emit the deleting destructor's body is
         # not this form; it keeps its own row, as the harness scores it, until it is replaced.
         print('manifest: warning: %s:%d: 0x%08x is a %s claimed on %s; claim it on the class\'s '
@@ -655,16 +752,17 @@ def build(game, functions_csv, matched_json=MATCHED, units_tsv=None):
             # Generated from a global's definition, a virtual destructor or a class (the symbol
             # form): nothing in the guest can call it by a C++ name, so it has no entry point;
             # exact, only the object lift takes it.
-            if 'deleting' in f and not library_member(f['name'], classes):
+            if 'deleting' in f and not library_member(f['name'], classes) and 'template' not in f:
                 owner_class(f['name'], classes)
             f['class'], f['static'] = None, False
             if f['modes'] == 'vc6 guest':
                 f['modes'] = 'vc6'
             continue
-        if library_member(f['name'], classes):
+        if library_member(f['name'], classes) or 'template' in f:
             # A member of a library class (an instance the game's units compiled from the
-            # compiler's own headers): exact, only the object lift takes it, since the guest build
-            # has no declaration of the class to take a member pointer from.
+            # compiler's own headers), or a template's definition or instance (the scanner keeps
+            # no template declarations): exact, only the object lift takes it, since the guest
+            # build has no declaration it can take a pointer from.
             f['class'], f['static'] = None, False
             if f['modes'] == 'vc6 guest':
                 f['modes'] = 'vc6'

@@ -323,6 +323,76 @@ def test_signatures_are_read_from_definition_heads():
         'long', 'tWin::mWndProcThunk', ('void*', 'unsigned int'), ('w', 'm'), False, '__stdcall')
 
 
+def test_a_scope_with_template_arguments_is_kept_in_the_name():
+    assert manifest.parse_signature(
+        'template<>  tHolder< tShip, const nData::tID& >::~tHolder()') == (
+        '', 'tHolder<tShip, const nData::tID&>::~tHolder', (), (), False, None)
+    assert manifest.parse_signature(
+        'template<> std::vector< tPoint >::iterator std::vector< tPoint >::erase( iterator where )') == (
+        'std::vector< tPoint >::iterator', 'std::vector<tPoint>::erase', ('iterator',), ('where',),
+        False, None)
+    assert manifest.parse_signature('void nData::tQuery<tShip>::mRun( void * p )') == (
+        'void', 'nData::tQuery<tShip>::mRun', ('void *',), ('p',), False, None)
+    assert manifest.parse_signature('template<class T> tBox<std::pair<T, int> >::tBox()') == (
+        '', 'tBox<std::pair<T, int> >::tBox', (), (), False, None)
+    assert manifest.parse_signature('template<> void mSort( tShip** first )') == (
+        'void', 'mSort', ('tShip**',), ('first',), False, None)
+    assert manifest.is_constructor_or_destructor('tBox<std::pair<T, int> >::tBox')
+    assert manifest.is_constructor_or_destructor('tHolder<tShip, const nData::tID&>::~tHolder')
+    assert not manifest.is_constructor_or_destructor('tHolder<tShip, const nData::tID&>::mRun')
+
+
+TEMPLATE_SOURCE = SOURCE + '''
+// FUNCTION: STARFLEETOP 0x00401500
+// FUNCTION: STARFLEETOP 0x00401600
+template<>
+inline tTestHolder< tTestShip, const nTest::tID& >::~tTestHolder()
+{}
+
+// FUNCTION: STARFLEETOP 0x00401650
+template<> int32 tTestHolder< tTestShip, const nTest::tID& >::mCount() const
+{
+	return 0;
+}
+'''
+
+TEMPLATE_CSV = CSV + (
+    '00401500,28,tTestHolder::scalar_deleting_destructor,??_G?$tTestHolder@VtTestShip@@ABVtID@nTest@@@@UAEPAXI@Z,'
+    ',default,,,,0,,function,\n'
+    '00401600,12,tTestHolder::~tTestHolder,,,default,,,,0,,function,\n'
+    '00401650,8,tTestHolder::mCount,,,default,,,,0,,function,\n')
+
+
+def test_a_template_specializations_members_keep_their_class_and_are_lifted_only(tmp_path, capsys):
+    # tTestHolder is declared nowhere in the tree: a template instance's class is not looked up,
+    # and the guest table gets no entry for any of its members.
+    game, csv = make_tree(tmp_path, source=TEMPLATE_SOURCE)
+    csv.write_text(TEMPLATE_CSV)
+    write_matched(tmp_path, EXACT + ('0x00401650',))
+    assert run(tmp_path, game, csv) == 0
+    assert 'warning' not in capsys.readouterr().err
+    rows = manifest_rows(tmp_path)
+    assert rows['0x00401500'] == [
+        '28', "tTestHolder<tTestShip, const nTest::tID&>::`scalar deleting destructor'",
+        'Test/TestShip.cpp', 'vc6']
+    assert rows['0x00401600'] == [
+        '12', 'tTestHolder<tTestShip, const nTest::tID&>::~tTestHolder()', 'Test/TestShip.cpp', 'vc6']
+    assert rows['0x00401650'] == [
+        '8', 'tTestHolder<tTestShip, const nTest::tID&>::mCount() const', 'Test/TestShip.cpp', 'vc6']
+    text = (tmp_path / 'out' / 'override.cpp').read_text()
+    assert 'sub_00401500' not in text and 'sub_00401600' not in text and 'sub_00401650' not in text
+
+
+def test_an_explicit_specialization_of_a_free_function_is_lifted_only(tmp_path):
+    source = SOURCE + '\n// FUNCTION: STARFLEETOP 0x00401500\ntemplate<> void TestSort( tTestShip** first )\n{\n}\n'
+    game, csv = make_tree(tmp_path, source=source)
+    csv.write_text(CSV + '00401500,40,TestSort,,,default,,,,0,,function,\n')
+    assert run(tmp_path, game, csv) == 0
+    assert manifest_rows(tmp_path)['0x00401500'] == [
+        '40', 'TestSort(tTestShip**)', 'Test/TestShip.cpp', 'vc6']
+    assert 'sub_00401500' not in (tmp_path / 'out' / 'override.cpp').read_text()
+
+
 def test_an_exception_specification_is_not_part_of_the_signature():
     assert manifest.parse_signature('tBaseException::~tBaseException() throw()') == (
         '', 'tBaseException::~tBaseException', (), (), False, None)
