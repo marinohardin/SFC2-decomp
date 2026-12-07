@@ -64,6 +64,32 @@ int tHeavyPhotonTube::vfunction133()
 	return 0;
 }
 
+// Byte-table starting addresses used by the three modes.
+extern unsigned char g_00856744[];
+extern unsigned char g_00856770[];
+extern unsigned char g_0085679c[];
+
+// FUNCTION: STARFLEETOP 0x004e0248
+float tHeavyPhotonTube::vfunction118(unsigned char param_1)
+{
+	unsigned char mode;
+	if (field_f8 != 17)
+		goto L_zero;
+	mode = field_fc;
+	switch (mode)
+	{
+	default:
+	L_zero:
+		return 0.0f;
+	case 3:
+		return g_00856770[param_1];
+	case 1:
+		return g_0085679c[param_1];
+	case 0:
+		return g_00856744[param_1];
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004e02ef
 float tHeavyPhotonTube::vfunction119()
 {
