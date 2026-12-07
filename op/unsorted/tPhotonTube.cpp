@@ -18,6 +18,62 @@ extern unsigned char g_00857084[];
 extern unsigned char g_008570b0[];
 extern unsigned char g_008570dc[];
 
+extern float g_0079bc20;
+
+// MATCH-ONLY: 0x004e6751 spells the type-16 mode-1 advance separately for VC6's case layout.
+// FUNCTION: STARFLEETOP 0x004e6751
+float tPhotonTube::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+	if (param_1 >= 7)
+		return 0.0f;
+
+	float sum = 0.0f;
+	if (param_3 < 6)
+	{
+		int type = field_f8;
+		int offset = param_3 * 7;
+		do
+		{
+			unsigned char mode;
+			switch (type)
+			{
+			case 16:
+				if (param_1 >= 3)
+					goto L_next;
+				mode = field_fc;
+				switch (mode)
+				{
+				case 0:
+					sum += g_00857084[offset + param_1];
+					break;
+				case 1:
+					offset += 7;
+					continue;
+				}
+				break;
+			case 15:
+				mode = field_fc;
+				switch (mode)
+				{
+				case 3:
+					sum += g_008570b0[offset + param_1];
+					break;
+				case 1:
+					sum += g_008570dc[offset + param_1];
+					break;
+				case 0:
+					sum += g_00857058[offset + param_1];
+					break;
+				}
+				break;
+			}
+		L_next:
+			offset += 7;
+		} while (offset < 42);
+	}
+	return sum * g_0079bc20;
+}
+
 // MATCH-ONLY: 0x004e6813 keeps separate zero-return arms for VC6's type-16 dispatch.
 // FUNCTION: STARFLEETOP 0x004e6813
 float tPhotonTube::vfunction116(unsigned char param_1)
