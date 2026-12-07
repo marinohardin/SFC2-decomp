@@ -65,3 +65,27 @@ L_two:
 	result = 2.0f;
 	goto L_return;
 }
+
+// MATCH-ONLY: 0x004e6bed keeps separate 0 and 3 arms for VC6 to fold into the shared return.
+// FUNCTION: STARFLEETOP 0x004e6bed
+float tPhotonTube::vfunction143(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 0:
+		result = 2.0f;
+		goto L_return;
+	case 3:
+		result = 2.0f;
+	default:
+	L_return:
+		return result;
+	case 1:
+		result = 4.0f;
+		goto L_return;
+	}
+}
