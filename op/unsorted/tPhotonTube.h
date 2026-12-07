@@ -17,6 +17,7 @@ public:
 
 	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
 	virtual float vfunction116(unsigned char param_1);
+	virtual float vfunction118(unsigned char param_1);
 	virtual float vfunction119();
 	virtual float vfunction120(unsigned char param_1);
 	virtual float vfunction142(char param_1, unsigned char param_2);
