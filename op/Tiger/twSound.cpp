@@ -1542,15 +1542,14 @@ unsigned char twStandardSoundChannel::mDoFillSelection( unsigned char param_1 )
 	long total = first->vfunction9();
 	long firstSize = total;
 	long secondSize = 0;
-	void* secondData = NULL;
 	if( second )
 	{
 		second->vfunction14( kFalse );
 		secondSize = second->vfunction9();
 		total += secondSize;
 	}
-
-	if( total != (&field_0x10)->vfunction3() )
+	tSoundChannelFormat& format = field_0x10;
+	if( total != format.vfunction3() )
 	{
 		AddSoundErrorDuringInterrupt( "Major Trouble!" );
 #line 1735
@@ -1566,6 +1565,7 @@ unsigned char twStandardSoundChannel::mDoFillSelection( unsigned char param_1 )
 		AddSoundErrorDuringInterrupt( " -- %s %d\n", __FILE__, __LINE__ );
 		return kFalse;
 	}
+	void* secondData = NULL;
 	if( second )
 	{
 		secondData = second->vfunction22();
@@ -1584,7 +1584,7 @@ unsigned char twStandardSoundChannel::mDoFillSelection( unsigned char param_1 )
 	DWORD	bytes1;
 	DWORD	bytes2;
 	LPDIRECTSOUNDBUFFER buffer = fSoundBuffer;
-	if( buffer->Lock( 0, (&field_0x10)->vfunction3(), &ptr1, &bytes1, &ptr2, &bytes2, 0 ) == DS_OK && bytes1 == (&field_0x10)->vfunction3() )
+	if( buffer->Lock( 0, format.vfunction3(), &ptr1, &bytes1, &ptr2, &bytes2, 0 ) == DS_OK && bytes1 == format.vfunction3() )
 	{
 		memcpy( ptr1, data, firstSize );
 		// The second block is copied at the offset of its own size, as the original does.
