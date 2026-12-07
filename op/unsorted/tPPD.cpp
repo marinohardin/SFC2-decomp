@@ -81,3 +81,26 @@ float tPPD::vfunction142(char param_1, unsigned char param_2)
 	}
 	return result;
 }
+
+// MATCH-ONLY: 0x004eac4d keeps modes 2, 1 and 0 in the original VC6 case layout.
+// FUNCTION: STARFLEETOP 0x004eac4d
+float tPPD::vfunction143(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 2:
+		result = 2.0f;
+		break;
+	case 1:
+		result = 6.0f;
+		break;
+	case 0:
+		result = 4.0f;
+		break;
+	}
+	return result;
+}
