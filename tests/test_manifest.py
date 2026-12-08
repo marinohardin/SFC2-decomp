@@ -410,6 +410,8 @@ def test_a_stub_on_a_template_member_is_a_stub(tmp_path):
 def test_an_unbalanced_template_header_is_refused():
     with pytest.raises(manifest.ManifestError, match='unbalanced template header'):
         manifest.parse_signature('template< class T void tBox::mRun()')
+    with pytest.raises(manifest.ManifestError, match='no function name'):
+        manifest.parse_signature('void tBox<int::mRun>()')
 
 
 def test_an_explicit_specialization_of_a_free_function_is_lifted_only(tmp_path):

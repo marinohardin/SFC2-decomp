@@ -42,7 +42,8 @@ A member of a standard-library class that op/ does not declare (`std::string::ap
 library's own copy that a game unit compiled from the compiler's headers) is read without its
 class: exact it is `vc6` only, since the guest build has no declaration to take a member pointer
 from; not exact `partial`, a `// STUB:` `stub`. The same holds for a template's definition or an
-explicit specialization (`template<> ...`) and for a member of a class template's instance
+explicit specialization (`template<> ...`), for any definition with a template header (a member
+template of a declared class included), and for a member of a class template's instance
 (`nDatabase::tQuery<tShip>::~tQuery`), whose row keeps the class with its template arguments
 (spelled `tCallback<tA, tB*>`): the scanner keeps no template declarations.
 
