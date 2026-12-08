@@ -50,10 +50,56 @@ float tHellbore::vfunction143(char param_1, unsigned char param_2)
 	return result;
 }
 
-// Byte tables indexed directly by 0x004e0c8a.
+// Byte tables indexed directly by 0x004e0c03 and 0x004e0c8a.
+extern unsigned char g_00856870[];
 extern unsigned char g_00856878[];
 extern unsigned char g_00856880[];
 extern unsigned char g_00856888[];
+
+// The difference after the lower-bound check indexes this single-precision table.
+extern const float g_007a7cb0[];
+
+// FUNCTION: STARFLEETOP 0x004e0c03
+float tHellbore::vfunction114(unsigned char param_1, int, int param_3)
+{
+	unsigned char difference;
+	if (param_1 < 7)
+	{
+		difference = g_00856870[param_1] - (unsigned char)param_3;
+		if (difference >= 2)
+			goto compute;
+	}
+	return 0.0f;
+
+compute:
+	float factor;
+	if (difference > 12)
+		factor = 1.0f;
+	else
+	{
+		difference -= 2;
+		factor = g_007a7cb0[difference];
+	}
+
+	float damage = 0.0f;
+	if (field_f8 == 0x15)
+	{
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			damage = g_00856878[param_1];
+			break;
+		case 1:
+			damage = g_00856888[param_1];
+			break;
+		}
+	}
+	else
+	{
+		damage = g_00856880[param_1];
+	}
+	return factor * damage;
+}
 
 // FUNCTION: STARFLEETOP 0x004e0c8a
 float tHellbore::vfunction118(unsigned char param_1)
