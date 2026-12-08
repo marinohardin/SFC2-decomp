@@ -1677,7 +1677,7 @@
   },
   "0x0040bd95": {
    "name": "tMouseMgr_Ex::scalar_deleting_destructor",
-   "symbol": "?scalar_deleting_destructor@tMouseMgr_Ex@@QAEPAV1@E@Z",
+   "symbol": "??_GtMouseMgr_Ex@@UAEPAXI@Z",
    "unit": "unsorted/tMouseMgr_Base.cpp",
    "size": 28,
    "score": 100.0,
@@ -3441,7 +3441,7 @@
   },
   "0x0040ffad": {
    "name": "tEntity::scalar_deleting_destructor",
-   "symbol": "?scalar_deleting_destructor@tEntity@@QAEPAV1@E@Z",
+   "symbol": "??_GtEntity@@UAEPAXI@Z",
    "unit": "unsorted/tEntity.cpp",
    "size": 28,
    "score": 100.0,
@@ -10218,7 +10218,7 @@
   },
   "0x00440692": {
    "name": "tShieldGroup::scalar_deleting_destructor",
-   "symbol": "?scalar_deleting_destructor@tShieldGroup@@QAEPAV1@E@Z",
+   "symbol": "??_GtShieldGroup@@UAEPAXI@Z",
    "unit": "unsorted/tShieldGroup.cpp",
    "size": 28,
    "score": 100.0,
@@ -16626,7 +16626,7 @@
   },
   "0x0048c040": {
    "name": "tFleetPanel::scalar_deleting_destructor",
-   "symbol": "?scalar_deleting_destructor@tFleetPanel@@QAEPAV1@E@Z",
+   "symbol": "??_GtFleetPanel@@UAEPAXI@Z",
    "unit": "unsorted/tFleetPanel.cpp",
    "size": 28,
    "score": 100.0,
@@ -19119,7 +19119,7 @@
   },
   "0x004c26ff": {
    "name": "tFleetEntry::scalar_deleting_destructor",
-   "symbol": "?scalar_deleting_destructor@tFleetEntry@@QAEPAV1@E@Z",
+   "symbol": "??_GtFleetEntry@@UAEPAXI@Z",
    "unit": "unsorted/tFleetEntry.cpp",
    "size": 28,
    "score": 100.0,
@@ -27381,7 +27381,7 @@
   },
   "0x00513e90": {
    "name": "tAIWeaponOfficer::scalar_deleting_destructor",
-   "symbol": "?scalar_deleting_destructor@tAIWeaponOfficer@@QAEPAV1@E@Z",
+   "symbol": "??_GtAIWeaponOfficer@@UAEPAXI@Z",
    "unit": "unsorted/tAIWeaponOfficer.cpp",
    "size": 28,
    "score": 100.0,
@@ -27903,7 +27903,7 @@
   },
   "0x0051e09e": {
    "name": "tAICaptain::scalar_deleting_destructor",
-   "symbol": "?scalar_deleting_destructor@tAICaptain@@QAEPAV1@E@Z",
+   "symbol": "??_GtAICaptain@@UAEPAXI@Z",
    "unit": "unsorted/tAICaptain.cpp",
    "size": 28,
    "score": 100.0,
@@ -32862,7 +32862,7 @@
   },
   "0x00547bc5": {
    "name": "tBattles::scalar_deleting_destructor",
-   "symbol": "?scalar_deleting_destructor@tBattles@@QAEPAV1@E@Z",
+   "symbol": "??_GtBattles@@UAEPAXI@Z",
    "unit": "unsorted/tBattles.cpp",
    "size": 28,
    "score": 100.0,
@@ -38251,6 +38251,33 @@
    "exact": true,
    "recorded": "2026-12-03"
   },
+  "0x005a768d": {
+   "name": "FUN_005a768d",
+   "symbol": "?fn_005a768d@tTurnBreak@nAsyncEconomyProcedures@@QAEHXZ",
+   "unit": "Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp",
+   "size": 26,
+   "score": 21.462,
+   "exact": false,
+   "recorded": "2026-12-06"
+  },
+  "0x005a76a7": {
+   "name": "FUN_005a76a7",
+   "symbol": "?fn_005a76a7@tTurnBreak@nAsyncEconomyProcedures@@QAEHH@Z",
+   "unit": "Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp",
+   "size": 108,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-06"
+  },
+  "0x005a7924": {
+   "name": "FUN_005a7924",
+   "symbol": "?fn_005a7924@tTurnBreak@nAsyncEconomyProcedures@@QAEHH@Z",
+   "unit": "Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp",
+   "size": 133,
+   "score": 41.731,
+   "exact": false,
+   "recorded": "2026-12-06"
+  },
   "0x005a951d": {
    "name": "nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment::scalar_deleting_destructor",
    "symbol": "??_GtBaseTransitionVictoryPointAdjustment@nAsyncMapProcedures@@UAEPAXI@Z",
@@ -40852,14 +40879,23 @@
    "exact": true,
    "recorded": "2026-11-28"
   },
+  "0x005d392a": {
+   "name": "FUN_005d392a",
+   "symbol": "?fn_005d392a@tIdiom@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z",
+   "unit": "Meta/Servers/Idiom.cpp",
+   "size": 141,
+   "score": 83.421,
+   "exact": false,
+   "recorded": "2026-12-06"
+  },
   "0x005d39b7": {
    "name": "FUN_005d39b7",
    "symbol": "?fn_005d39b7@tIdiom@@QAEXHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
    "unit": "Meta/Servers/Idiom.cpp",
    "size": 179,
-   "score": 28.345,
-   "exact": false,
-   "recorded": "2026-11-28"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-06"
   },
   "0x005d3a6a": {
    "name": "FUN_005d3a6a",
@@ -46740,7 +46776,7 @@
   },
   "0x00607faa": {
    "name": "tPanelMgr::scalar_deleting_destructor",
-   "symbol": "?scalar_deleting_destructor@tPanelMgr@@QAEPAV1@E@Z",
+   "symbol": "??_GtPanelMgr@@UAEPAXI@Z",
    "unit": "unsorted/tPanelMgr.cpp",
    "size": 28,
    "score": 100.0,
@@ -58584,7 +58620,7 @@
   },
   "0x0067dba0": {
    "name": "tVisGroup::scalar_deleting_destructor",
-   "symbol": "?scalar_deleting_destructor@tVisGroup@@QAEPAV1@E@Z",
+   "symbol": "??_GtVisGroup@@UAEPAXI@Z",
    "unit": "unsorted/tVisGroup.cpp",
    "size": 32,
    "score": 100.0,
@@ -63153,6 +63189,42 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-26"
+  },
+  "0x0071f630": {
+   "name": "FUN_0071f630",
+   "symbol": "?fn_0071f630@tSwitchDirectory@nSwitch@@QAEXJ@Z",
+   "unit": "Switch/SwitchDirectory.cpp",
+   "size": 16,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-06"
+  },
+  "0x0071fe60": {
+   "name": "FUN_0071fe60",
+   "symbol": "?fn_0071fe60@tSwitchDirectory@nSwitch@@QAE?AViterator@?$list@PAV?$tCallback@J@@V?$allocator@PAV?$tCallback@J@@@std@@@std@@PAV?$tCallback@J@@@Z",
+   "unit": "Switch/SwitchDirectory.cpp",
+   "size": 112,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-06"
+  },
+  "0x0071fed0": {
+   "name": "FUN_0071fed0",
+   "symbol": "?fn_0071fed0@tSwitchDirectory@nSwitch@@QAEXViterator@?$list@PAV?$tCallback@J@@V?$allocator@PAV?$tCallback@J@@@std@@@std@@@Z",
+   "unit": "Switch/SwitchDirectory.cpp",
+   "size": 48,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-06"
+  },
+  "0x00720220": {
+   "name": "FUN_00720220",
+   "symbol": "?fn_00720220@tSwitchDirectory@nSwitch@@AAEXXZ",
+   "unit": "Switch/SwitchDirectory.cpp",
+   "size": 48,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-06"
   },
   "0x00726160": {
    "name": "nSwitch::tGetConnectionIP::tResponse::tResponse",
