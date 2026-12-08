@@ -49,3 +49,28 @@ float tHellbore::vfunction143(char param_1, unsigned char param_2)
 	}
 	return result;
 }
+
+// Byte tables indexed directly by 0x004e0c8a.
+extern unsigned char g_00856878[];
+extern unsigned char g_00856880[];
+extern unsigned char g_00856888[];
+
+// FUNCTION: STARFLEETOP 0x004e0c8a
+float tHellbore::vfunction118(unsigned char param_1)
+{
+	if (field_f8 == 0x15)
+	{
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			return g_00856878[param_1];
+		case 1:
+			return g_00856888[param_1];
+		}
+	}
+	else if (field_f8 == 0x16)
+	{
+		return g_00856880[param_1];
+	}
+	return 0.0f;
+}
