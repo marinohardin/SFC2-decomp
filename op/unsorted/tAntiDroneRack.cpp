@@ -45,3 +45,60 @@ float tAntiDroneRack::vfunction118(unsigned char param_1)
 		return 0.0f;
 	return g_00855ae8[param_1];
 }
+
+// FUNCTION: STARFLEETOP 0x004d90b9
+float tAntiDroneRack::vfunction79()
+{
+	if (!vfunction106())
+	{
+		field_e4 = 0.0f;
+		field_e0 = 0.0f;
+		field_dc = 0.0f;
+		field_3c = 0.0f;
+		return 0.0f;
+	}
+
+	if (field_478 > 0)
+	{
+		long loaded = field_478;
+		long capacity = field_490;
+		if (loaded < capacity)
+		{
+			field_3c = (float)loaded / capacity;
+			loaded = 0;
+		}
+		else
+		{
+			loaded -= capacity;
+			field_3c = 1.0f;
+		}
+
+		if (loaded < capacity)
+		{
+			field_dc = (float)loaded / capacity;
+			loaded = 0;
+		}
+		else
+		{
+			loaded -= capacity;
+			field_dc = 1.0f;
+		}
+
+		if (loaded < capacity)
+		{
+			field_e0 = (float)loaded / capacity;
+			loaded = 0;
+		}
+		else
+		{
+			loaded -= capacity;
+			field_e0 = 1.0f;
+		}
+
+		field_e4 = loaded < capacity ? (float)loaded / capacity : 1.0f;
+		return field_3c;
+	}
+
+	return field_3c = field_dc = field_e0 = field_e4 =
+		(1.0 - field_480 / field_484) * field_38;
+}

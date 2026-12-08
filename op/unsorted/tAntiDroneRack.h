@@ -7,7 +7,7 @@
 
 #include "unsorted/tBaseWeapon.h"
 
-// HYPOTHESIS: only what the creators use is declared; the slots they call are tBaseWeapon's.
+// Evidence: partial class declaration from the creators and recovered virtual methods.
 class tAntiDroneRack : public tBaseWeapon
 {
 public:
@@ -15,6 +15,7 @@ public:
 	tAntiDroneRack(int param_1, fn_004e1e99_arg* param_2);
 
 	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual float vfunction79();
 	virtual void vfunction102();
 	virtual float vfunction118(unsigned char param_1);
 
