@@ -22,6 +22,8 @@ public:
 	virtual float vfunction120(unsigned char param_1);
 	// 0x004da27f, vftable offset 0x234.
 	virtual float vfunction142(char param_1, unsigned char param_2);
+	// 0x004da2d8, vftable offset 0x238.
+	virtual float vfunction143(char param_1, unsigned char param_2);
 	// 0x004d9bf4, vftable offset 0x244.
 	virtual int vfunction146();
 
