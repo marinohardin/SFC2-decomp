@@ -279,8 +279,7 @@ def class_short_name(qual):
 
 def owner_of(name):
     """The scope a qualified name is a member of (`tA<x::y>::f` -> `tA<x::y>`), or ''."""
-    _, found = split_name(name)
-    return name.rsplit('::', 1)[0] if found and '::' in name else ''
+    return name.rsplit('::', 1)[0] if '::' in name else ''
 
 
 def template_instance(name):

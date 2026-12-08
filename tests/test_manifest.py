@@ -398,6 +398,20 @@ def test_a_template_claim_not_recorded_exact_is_partial(tmp_path):
     assert manifest_rows(tmp_path)['0x00401650'][3] == 'partial'
 
 
+def test_a_stub_on_a_template_member_is_a_stub(tmp_path):
+    game, csv = make_tree(tmp_path, source=TEMPLATE_SOURCE.replace(
+        '// FUNCTION: STARFLEETOP 0x00401650', '// STUB: STARFLEETOP 0x00401650'))
+    csv.write_text(TEMPLATE_CSV)
+    assert run(tmp_path, game, csv) == 0
+    assert manifest_rows(tmp_path)['0x00401650'][3] == 'stub'
+    assert 'sub_00401650' not in (tmp_path / 'out' / 'override.cpp').read_text()
+
+
+def test_an_unbalanced_template_header_is_refused():
+    with pytest.raises(manifest.ManifestError, match='unbalanced template header'):
+        manifest.parse_signature('template< class T void tBox::mRun()')
+
+
 def test_an_explicit_specialization_of_a_free_function_is_lifted_only(tmp_path):
     source = SOURCE + '\n// FUNCTION: STARFLEETOP 0x00401500\ntemplate<> void TestSort( tTestShip** first )\n{\n}\n'
     game, csv = make_tree(tmp_path, source=source)
