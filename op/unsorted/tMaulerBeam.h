@@ -14,6 +14,8 @@ public:
 	// 0x004e1591: (owner, a four-integer value), as tPlasmaLauncher's.
 	tMaulerBeam(int param_1, fn_004e1e99_arg* param_2);
 
+	virtual void vfunction65(char);
+
 	virtual float vfunction143(char, unsigned char);
 
 	virtual float vfunction142(char, unsigned char);
