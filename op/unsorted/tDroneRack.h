@@ -11,7 +11,6 @@
 // HYPOTHESIS: a byte per rack, from A on, that the creators copy into field_4b8.
 extern const char g_0079e0d0[];
 
-// HYPOTHESIS: only what the creators use is declared; the slots they call are tBaseWeapon's.
 class tDroneRack : public tBaseWeapon
 {
 public:
@@ -21,8 +20,13 @@ public:
 	// 0x004db152: called by every creator after it has set field_4b4 and field_4b8.
 	void fn_004db152();
 
+	virtual float vfunction79();
+
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x4b4 - 0x14c];
+	char pad14c[0x484 - 0x14c];
+	// Initialized as four consecutive floats by 0x004dacb8.
+	float field_484[4];
+	char pad494[0x4b4 - 0x494];
 	// HYPOTHESIS: set by the creators: 1.0f, 0.5f or 2.0f.
 	float field_4b4;
 	// HYPOTHESIS: set by the creators from the table at 0x0079e0d0, or to 1 by the fighter ones.
