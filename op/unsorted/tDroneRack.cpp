@@ -17,3 +17,9 @@ float tDroneRack::vfunction110()
 {
 	return 1.0f - field_484[2];
 }
+
+// FUNCTION: STARFLEETOP 0x004dae04
+float tDroneRack::vfunction111()
+{
+	return 1.0f - field_484[3];
+}
