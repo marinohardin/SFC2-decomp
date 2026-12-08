@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-12-07T01:15:54Z",
+ "generated_at": "2026-12-08T19:13:22Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "1bbf996b0de71025d77cebdf1740167bc4fe94d0d45301f8ab20ae297f705721"
+   "sha256": "b5ab1a3a34d041cb3c352c1c45172cafaf1e8af95996115451f115e4330ad0a6"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "6d4b2a2c0e3db87dea337bd1b4446baaacf1ee042239de909e3549ec2b0b636a"
+   "sha256": "443d9b5ed6717b0bf334e95c5b91c743283ff46df3518f6efa927a856bf692b9"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 6589,
-     "pct_functions": 28.5597,
-     "function_bytes": 657920,
-     "funclet_bytes": 16733,
-     "bytes": 674653,
-     "pct_bytes": 19.421,
-     "pct_text": 17.9815
+     "functions": 6660,
+     "pct_functions": 28.8674,
+     "function_bytes": 666401,
+     "funclet_bytes": 17011,
+     "bytes": 683412,
+     "pct_bytes": 19.6731,
+     "pct_text": 18.2149
     },
     "functional": {
      "functions": 0,
@@ -102,13 +102,13 @@
      "pct_text": 0.0
     },
     "partial": {
-     "functions": 511,
-     "pct_functions": 2.2149,
-     "function_bytes": 174771,
+     "functions": 512,
+     "pct_functions": 2.2192,
+     "function_bytes": 174680,
      "funclet_bytes": 9364,
-     "bytes": 184135,
-     "pct_bytes": 5.3006,
-     "pct_text": 4.9077
+     "bytes": 184044,
+     "pct_bytes": 5.298,
+     "pct_text": 4.9053
     },
     "lifted": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 15971,
-     "pct_functions": 69.2254,
-     "function_bytes": 2473609,
-     "funclet_bytes": 141444,
-     "bytes": 2615053,
-     "pct_bytes": 75.2784,
-     "pct_text": 69.6988
+     "functions": 15899,
+     "pct_functions": 68.9134,
+     "function_bytes": 2465219,
+     "funclet_bytes": 141166,
+     "bytes": 2606385,
+     "pct_bytes": 75.0289,
+     "pct_text": 69.4677
     }
    },
    "named": {
@@ -161,14 +161,14 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 1060,
-     "function_bytes": 85154,
-     "pct_functions": 4.5945
+     "functions": 1069,
+     "function_bytes": 86064,
+     "pct_functions": 4.6335
     },
     "rtti-class": {
-     "functions": 6613,
-     "function_bytes": 919094,
-     "pct_functions": 28.6637
+     "functions": 6604,
+     "function_bytes": 918184,
+     "pct_functions": 28.6247
     },
     "none": {
      "functions": 12360,
@@ -177,8 +177,8 @@
     }
    },
    "named_real_symbol": {
-    "functions": 4098,
-    "pct_functions": 17.7626
+    "functions": 4107,
+    "pct_functions": 17.8016
    },
    "named_with_class": {
     "functions": 10711,
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 6586,
-     "pct_functions": 29.7149,
-     "function_bytes": 657836,
-     "funclet_bytes": 16733,
-     "bytes": 674569,
-     "pct_bytes": 20.2525
+     "functions": 6656,
+     "pct_functions": 30.0307,
+     "function_bytes": 666289,
+     "funclet_bytes": 17011,
+     "bytes": 683300,
+     "pct_bytes": 20.5146
     },
     "functional": {
      "functions": 0,
@@ -208,12 +208,12 @@
      "pct_bytes": 0.0
     },
     "partial": {
-     "functions": 511,
-     "pct_functions": 2.3055,
-     "function_bytes": 174771,
+     "functions": 512,
+     "pct_functions": 2.3101,
+     "function_bytes": 174680,
      "funclet_bytes": 9364,
-     "bytes": 184135,
-     "pct_bytes": 5.5283
+     "bytes": 184044,
+     "pct_bytes": 5.5255
     },
     "lifted": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 15067,
-     "pct_functions": 67.9796,
-     "function_bytes": 2338837,
-     "funclet_bytes": 133259,
-     "bytes": 2472096,
-     "pct_bytes": 74.2193
+     "functions": 14996,
+     "pct_functions": 67.6593,
+     "function_bytes": 2330475,
+     "funclet_bytes": 132981,
+     "bytes": 2463456,
+     "pct_bytes": 73.9599
     }
    },
    "named": {
@@ -264,14 +264,14 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 1060,
-     "function_bytes": 85154,
-     "pct_functions": 4.7825
+     "functions": 1069,
+     "function_bytes": 86064,
+     "pct_functions": 4.8231
     },
     "rtti-class": {
-     "functions": 6279,
-     "function_bytes": 875517,
-     "pct_functions": 28.3297
+     "functions": 6270,
+     "function_bytes": 874607,
+     "pct_functions": 28.2891
     },
     "none": {
      "functions": 12359,
@@ -280,8 +280,8 @@
     }
    },
    "named_real_symbol": {
-    "functions": 3526,
-    "pct_functions": 15.9087
+    "functions": 3535,
+    "pct_functions": 15.9493
    },
    "named_with_class": {
     "functions": 9805,
@@ -923,6 +923,10 @@
   {
    "address": "0040aad2",
    "name": "tSfcApp3d::tSfcApp3d"
+  },
+  {
+   "address": "0040ab1d",
+   "name": "tSfcApp3d::scalar_deleting_destructor"
   },
   {
    "address": "0040ab39",
@@ -2549,6 +2553,14 @@
    "name": "tEntity_MineBlast::vfunction22"
   },
   {
+   "address": "004214be",
+   "name": "tEntity_HellboreBlast::vfunction18"
+  },
+  {
+   "address": "00421549",
+   "name": "tEntity_HellboreBlast::vfunction11"
+  },
+  {
    "address": "00421740",
    "name": "FUN_00421740"
   },
@@ -3515,6 +3527,18 @@
   {
    "address": "0042ddf4",
    "name": "FUN_0042ddf4"
+  },
+  {
+   "address": "0042f2de",
+   "name": "t3DVisual::vfunction2"
+  },
+  {
+   "address": "0042f2e6",
+   "name": "t3DVisual::vfunction3"
+  },
+  {
+   "address": "0042f2ed",
+   "name": "t3DVisual::vfunction5"
   },
   {
    "address": "0042f858",
@@ -7461,6 +7485,10 @@
    "name": "tActualPlayer::vfunction27"
   },
   {
+   "address": "004a282c",
+   "name": "FUN_004a282c"
+  },
+  {
    "address": "004a2e75",
    "name": "tActualPlayer::vfunction5"
   },
@@ -7479,6 +7507,10 @@
   {
    "address": "004a306d",
    "name": "tActualPlayer::vfunction9"
+  },
+  {
+   "address": "004a3150",
+   "name": "tActualPlayer::vfunction10"
   },
   {
    "address": "004a368d",
@@ -7601,12 +7633,24 @@
    "name": "tShadowTrans::vfunction1"
   },
   {
+   "address": "004a6fd8",
+   "name": "FUN_004a6fd8"
+  },
+  {
    "address": "004a703d",
    "name": "tShadowBase::tShadowBase"
   },
   {
    "address": "004a7198",
    "name": "tShadowBase::vfunction4"
+  },
+  {
+   "address": "004a71c3",
+   "name": "tShadowBase::~tShadowBase"
+  },
+  {
+   "address": "004a72a0",
+   "name": "FUN_004a72a0"
   },
   {
    "address": "004a742f",
@@ -7643,6 +7687,10 @@
   {
    "address": "004a7c5b",
    "name": "tShadowBase::vfunction12"
+  },
+  {
+   "address": "004a7cde",
+   "name": "tShadowBase::vfunction22"
   },
   {
    "address": "004a7d59",
@@ -7713,12 +7761,20 @@
    "name": "FUN_004a8b06"
   },
   {
+   "address": "004a92a1",
+   "name": "tShadowPlayer::vfunction12"
+  },
+  {
    "address": "004a936d",
    "name": "tShadowPlayer::vfunction5"
   },
   {
    "address": "004a9386",
    "name": "tShadowPlayer::vfunction24"
+  },
+  {
+   "address": "004a95f7",
+   "name": "tShadowTarget::~tShadowTarget"
   },
   {
    "address": "004a9695",
@@ -7775,6 +7831,10 @@
   {
    "address": "004a9ebc",
    "name": "tShadowTarget::vfunction26"
+  },
+  {
+   "address": "004a9ecb",
+   "name": "FUN_004a9ecb"
   },
   {
    "address": "004aa6a1",
@@ -9909,6 +9969,22 @@
    "name": "tBaseWeapon::vfunction146"
   },
   {
+   "address": "004d8dab",
+   "name": "tAntiDroneRack::vfunction23"
+  },
+  {
+   "address": "004d8ea1",
+   "name": "tAntiDroneRack::vfunction102"
+  },
+  {
+   "address": "004d8f59",
+   "name": "tAntiDroneRack::vfunction118"
+  },
+  {
+   "address": "004d90b9",
+   "name": "tAntiDroneRack::vfunction79"
+  },
+  {
    "address": "004d982c",
    "name": "FUN_004d982c"
   },
@@ -9967,6 +10043,46 @@
   {
    "address": "004d9a14",
    "name": "tAntiDroneRack30::vfunction2"
+  },
+  {
+   "address": "004d9ad9",
+   "name": "tDisruptorTube::vfunction23"
+  },
+  {
+   "address": "004d9bf4",
+   "name": "tDisruptorTube::vfunction146"
+  },
+  {
+   "address": "004d9ca6",
+   "name": "tDisruptorTube::vfunction114"
+  },
+  {
+   "address": "004d9e47",
+   "name": "tDisruptorTube::vfunction116"
+  },
+  {
+   "address": "004d9f6e",
+   "name": "tDisruptorTube::vfunction118"
+  },
+  {
+   "address": "004da0ba",
+   "name": "tDisruptorTube::vfunction119"
+  },
+  {
+   "address": "004da0c1",
+   "name": "tDisruptorTube::vfunction120"
+  },
+  {
+   "address": "004da20b",
+   "name": "tDisruptorTube::vfunction65"
+  },
+  {
+   "address": "004da27f",
+   "name": "tDisruptorTube::vfunction142"
+  },
+  {
+   "address": "004da2d8",
+   "name": "tDisruptorTube::vfunction143"
   },
   {
    "address": "004da7c5",
@@ -10067,6 +10183,30 @@
   {
    "address": "004dabac",
    "name": "tDisruptorF_Creator::vfunction2"
+  },
+  {
+   "address": "004dade9",
+   "name": "tDroneRack::vfunction79"
+  },
+  {
+   "address": "004dadf2",
+   "name": "tDroneRack::vfunction109"
+  },
+  {
+   "address": "004dadfb",
+   "name": "tDroneRack::vfunction110"
+  },
+  {
+   "address": "004dae04",
+   "name": "tDroneRack::vfunction111"
+  },
+  {
+   "address": "004db218",
+   "name": "tDroneRack::vfunction124"
+  },
+  {
+   "address": "004db2dc",
+   "name": "tDroneRack::vfunction149"
   },
   {
    "address": "004db853",
@@ -10361,6 +10501,42 @@
    "name": "tStandard_Fusion_Fighter_Creator::vfunction2"
   },
   {
+   "address": "004df715",
+   "name": "tHeavyDisruptorTube::vfunction23"
+  },
+  {
+   "address": "004df7ca",
+   "name": "tHeavyDisruptorTube::vfunction119"
+  },
+  {
+   "address": "004df817",
+   "name": "tHeavyDisruptorTube::vfunction65"
+  },
+  {
+   "address": "004df88b",
+   "name": "tHeavyDisruptorTube::vfunction142"
+  },
+  {
+   "address": "004df8e4",
+   "name": "tHeavyDisruptorTube::vfunction143"
+  },
+  {
+   "address": "004df961",
+   "name": "tHeavyDisruptorTube::vfunction114"
+  },
+  {
+   "address": "004df9d6",
+   "name": "tHeavyDisruptorTube::vfunction116"
+  },
+  {
+   "address": "004dfa17",
+   "name": "tHeavyDisruptorTube::vfunction118"
+  },
+  {
+   "address": "004dfbf9",
+   "name": "tHeavyDisruptorTube::vfunction120"
+  },
+  {
    "address": "004dfe6f",
    "name": "FUN_004dfe6f"
   },
@@ -10421,6 +10597,26 @@
    "name": "tFusionCannon::vfunction146"
   },
   {
+   "address": "004e0a0a",
+   "name": "tHellbore::vfunction23"
+  },
+  {
+   "address": "004e0b67",
+   "name": "tHellbore::vfunction142"
+  },
+  {
+   "address": "004e0bb5",
+   "name": "tHellbore::vfunction143"
+  },
+  {
+   "address": "004e0c8a",
+   "name": "tHellbore::vfunction118"
+  },
+  {
+   "address": "004e0e24",
+   "name": "tHellbore::vfunction65"
+  },
+  {
    "address": "004e1343",
    "name": "FUN_004e1343"
   },
@@ -10459,6 +10655,26 @@
   {
    "address": "004e147b",
    "name": "tStandard_Hellbore_Fighter_Creator::vfunction2"
+  },
+  {
+   "address": "004e1652",
+   "name": "tMaulerBeam::vfunction23"
+  },
+  {
+   "address": "004e173e",
+   "name": "tMaulerBeam::vfunction65"
+  },
+  {
+   "address": "004e1751",
+   "name": "tMaulerBeam::vfunction143"
+  },
+  {
+   "address": "004e175a",
+   "name": "tMaulerBeam::vfunction142"
+  },
+  {
+   "address": "004e1816",
+   "name": "tMaulerBeam::vfunction135"
   },
   {
    "address": "004e1d8c",
@@ -24653,6 +24869,10 @@
    "name": "tSeqScene::vfunction30"
   },
   {
+   "address": "006824c0",
+   "name": "FUN_006824c0"
+  },
+  {
    "address": "00686640",
    "name": "tPushBtnBase::vfunction43"
   },
@@ -24679,6 +24899,18 @@
   {
    "address": "00687060",
    "name": "tNotifiee::~tNotifiee"
+  },
+  {
+   "address": "00687f80",
+   "name": "tSlider::vfunction51_for_tControl"
+  },
+  {
+   "address": "00688020",
+   "name": "tSlider::vfunction56_for_tControl"
+  },
+  {
+   "address": "00688070",
+   "name": "tSlider::vfunction55_for_tControl"
   },
   {
    "address": "006896d0",
@@ -24801,12 +25033,20 @@
    "name": "FUN_00694980"
   },
   {
+   "address": "00694e00",
+   "name": "FUN_00694e00"
+  },
+  {
    "address": "00694e90",
    "name": "FUN_00694e90"
   },
   {
    "address": "00694eb0",
    "name": "FUN_00694eb0"
+  },
+  {
+   "address": "00694f60",
+   "name": "FUN_00694f60"
   },
   {
    "address": "00694ff0",
@@ -25007,6 +25247,50 @@
   {
    "address": "0069fe40",
    "name": "tSWView3D::vfunction51"
+  },
+  {
+   "address": "006a0110",
+   "name": "tGLDC::vfunction3"
+  },
+  {
+   "address": "006a0230",
+   "name": "tGLDC::vfunction8"
+  },
+  {
+   "address": "006a02c0",
+   "name": "tGLDC::vfunction11"
+  },
+  {
+   "address": "006a02d0",
+   "name": "tGLDC::vfunction12"
+  },
+  {
+   "address": "006a02e0",
+   "name": "tGLDC::vfunction13"
+  },
+  {
+   "address": "006a0300",
+   "name": "tGLDC::vfunction16"
+  },
+  {
+   "address": "006a0310",
+   "name": "tGLDC::vfunction17"
+  },
+  {
+   "address": "006a0330",
+   "name": "tGLDC::vfunction19"
+  },
+  {
+   "address": "006a0340",
+   "name": "tGLDC::vfunction20"
+  },
+  {
+   "address": "006a0360",
+   "name": "tGLDC::vfunction22"
+  },
+  {
+   "address": "006a0390",
+   "name": "tGLDC::vfunction21"
   },
   {
    "address": "006a2dc0",
@@ -27116,24 +27400,12 @@
    "name": "FUN_00496253"
   },
   {
-   "address": "004a72a0",
-   "name": "FUN_004a72a0"
-  },
-  {
-   "address": "004a7cde",
-   "name": "tShadowBase::vfunction22"
-  },
-  {
    "address": "004a836b",
    "name": "FUN_004a836b"
   },
   {
    "address": "004a884c",
    "name": "tShadowPlayer::vfunction28"
-  },
-  {
-   "address": "004a92a1",
-   "name": "tShadowPlayer::vfunction12"
   },
   {
    "address": "004a943b",
@@ -27212,12 +27484,20 @@
    "name": "FUN_004d87e3"
   },
   {
+   "address": "004db152",
+   "name": "FUN_004db152"
+  },
+  {
    "address": "004dc62d",
    "name": "FUN_004dc62d"
   },
   {
    "address": "004e0094",
    "name": "tHeavyPhotonTube::vfunction124"
+  },
+  {
+   "address": "004e0c03",
+   "name": "tHellbore::vfunction114"
   },
   {
    "address": "004e24b0",
@@ -28454,6 +28734,14 @@
   {
    "address": "0067da80",
    "name": "tVisGroup::tVisGroup"
+  },
+  {
+   "address": "00687ea0",
+   "name": "tSlider::vfunction49_for_tControl"
+  },
+  {
+   "address": "006880c0",
+   "name": "tSlider::vfunction50_for_tControl"
   },
   {
    "address": "0068ff60",

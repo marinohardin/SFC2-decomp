@@ -14,6 +14,96 @@ void tActualPlayer::vfunction27()
 	field_0x3f4.vfunction3(0);
 }
 
+// FUNCTION: STARFLEETOP 0x004a282c
+void tActualPlayer::fn_004a282c()
+{
+	field_0x58.vfunction3(&field_0x194c);
+	field_0x58.vfunction4("MovementCost");
+	field_0xf4.vfunction3(&field_0x19b8);
+	field_0xf4.vfunction4("ShieldPower");
+	field_0x148.vfunction3(&field_0x19dc);
+	field_0x154.vfunction3(&field_0x1a00);
+	field_0x154.vfunction4("ExcessPower");
+	field_0x214.vfunction3(&field_0x1a6c);
+	field_0x214.vfunction4("WeaponPower");
+	field_0x268.vfunction3(&field_0x1a90);
+	field_0x268.vfunction4("TractorGauge");
+	field_0x2bc.vfunction3(&field_0x1ab4);
+	field_0x2bc.vfunction4("OtherSysPower");
+	field_0x310.vfunction3(&field_0x1ad8);
+	field_0x310.vfunction4("ElecWarPower");
+	field_0x364.vfunction3(&field_0x1afc);
+	field_0x370.vfunction3(&field_0x1b20);
+	field_0x37c.vfunction3(&field_0x1b44);
+	field_0x388.vfunction3(&field_0x1b68);
+	field_0xa8c.fn_004a68e2(&field_0x17dc);
+	field_0xa8c.vfunction3("TotalMarines");
+	field_0x394.vfunction3(&field_0x1b8c);
+	field_0x3e8.vfunction3(&field_0x1bb0);
+	field_0x3f4.fn_004a68e2(&field_0x1bb0);
+	field_0x1a8.vfunction3(&field_0x1a24);
+	field_0x1b4.fn_004a68e2(&field_0x1a24);
+	field_0x1c0.vfunction3(&field_0x1a48);
+	field_0x1c0.vfunction4("TotalPowerUsed");
+	field_0x34.vfunction3(&field_0x1904);
+	field_0x40.vfunction3(&field_0x1928);
+	field_0x4c.fn_004a68e2(&field_0x1928);
+	field_0xc4.vfunction3(&field_0x1970);
+	field_0xd0.vfunction3(&field_0x1994);
+	field_0xdc.fn_004a68e2(&field_0x1970);
+	field_0xe8.fn_004a68e2(&field_0x1994);
+	field_0x400.vfunction3(&field_0x1bd4);
+	field_0x40c.fn_004a68e2(&field_0x1bd4);
+	field_0x424.vfunction3(&field_0x1bf8);
+	field_0x418.vfunction3(&field_0x1c1c);
+	field_0x430.vfunction3(&field_0x1c40);
+	field_0x490.vfunction3("PowerBar");
+	field_0x484.vfunction3(&field_0x1c64);
+	field_0x730.vfunction3(&field_0x1df8);
+	field_0x4e0.vfunction3(&field_0x1c80);
+	field_0x4ec.vfunction3(&field_0x1c9c);
+	field_0x4f8.vfunction3(&field_0x1cb8);
+	field_0x504.vfunction3(&field_0x1cd4);
+	field_0x514.vfunction3(&field_0x1d0c);
+	field_0x99c.fn_004a68e2(&field_0x1788);
+	field_0x99c.vfunction3("MissileReady");
+	field_0x9ec.fn_004a68e2(&field_0x17a4);
+	field_0x9ec.vfunction3("MissileReload");
+	field_0xa3c.fn_004a68e2(&field_0x17c0);
+	field_0xa3c.vfunction3("RackNumber");
+	field_0xadc.fn_004a68e2(&field_0x17f8);
+	field_0xadc.vfunction3("AMDReady");
+	field_0xb2c.fn_004a68e2(&field_0x1814);
+	field_0xb2c.vfunction3("AMDPerRack");
+	field_0xb7c.fn_004a68e2(&field_0x1830);
+	field_0xb7c.vfunction3("AMDReloads");
+	field_0x1258.fn_004a68e2(&field_0x1220);
+	field_0x1258.vfunction3("MaulerBattPower");
+	field_0x12a8.fn_004a68e2(&field_0x123c);
+	field_0x12a8.vfunction3("MaulerDamPower");
+	field_0x548.vfunction3(&field_0x1d44);
+	field_0x554.vfunction3(&field_0x1d68);
+	field_0x560.vfunction3("A6_SENSOR", "ECMRadio", 1);
+	field_0x604.vfunction3("A6_SENSOR", "ECCMRadio", 1);
+	field_0x6a8.vfunction3(&field_0x1d8c);
+	field_0x6b4.vfunction3(&field_0x1db0);
+	field_0x6c0.vfunction3(&field_0x1dd4);
+	field_0x520.vfunction3(&field_0x1d28);
+	field_0x177c.vfunction3(&field_0x1fd4);
+	field_0x7a4.vfunction3(&field_0x1e5c);
+	field_0x7b0.vfunction3(&field_0x1e78);
+	field_0x748.vfunction3("NumMines");
+	field_0x798.vfunction3(&field_0x1e38);
+	field_0x7f8.vfunction3(&field_0xfb8);
+	for (int i = 0; i < 6; ++i)
+		field_0x804[i].vfunction3(&field_0x1e9c[i]);
+	field_0x7e0.vfunction3(&field_0x1f8c);
+	field_0x7ec.vfunction3(&field_0x1fb0);
+	field_0x8ac.vfunction3("CommText");
+	field_0x8fc.vfunction3("CommText1");
+	field_0x94c.vfunction3("CommText2");
+}
+
 // HYPOTHESIS: the object the vfunction5 family is given (the header calls it a ship); its class
 // is not known. Only its no-argument slot 128 (+0x200), which returns an int, is used here.
 class fn_004a2e75_Object
@@ -232,6 +322,79 @@ void tActualPlayer::vfunction9(void *aObject)
 	field_0x17a4 = *(long *)((char *)field_0x73c + 0x480) - gValue_0083bb28;
 }
 
+// FUNCTION: STARFLEETOP 0x004a3150
+void tActualPlayer::vfunction10()
+{
+	field_0xbe8 = 0;
+	field_0xbec = &field_0xf04;
+	tMinMaxFloat *value = &field_0xc34;
+	field_0xbf0 = 0;
+	field_0xbf4 = 0;
+	field_0xbf8 = 0;
+	value->vfunction3(0.0f);
+	field_0xc58.vfunction3(0.0f);
+	field_0xc7c.vfunction3(0.0f);
+	field_0xca0.vfunction3(0.0f);
+	field_0xcc4.vfunction3(0.0f);
+	field_0xce8.vfunction3(0.0f);
+	field_0xd0c.vfunction3(0.0f);
+	field_0xd30.vfunction3(0.0f);
+	field_0xd54.vfunction3(0.0f);
+	field_0xd78.vfunction3(0.0f);
+	field_0xd9c.vfunction3(0.0f);
+	field_0xdc0.vfunction3(0.0f);
+	field_0xde4.vfunction3(0.0f);
+	field_0xe08.vfunction3(0.0f);
+	field_0xe2c.vfunction3(0.0f);
+	field_0xe50.vfunction3(0.0f);
+	field_0xfdc.vfunction3(0.0f);
+	field_0x1000.vfunction3(0.0f);
+	field_0x1024.vfunction3(0.0f);
+	field_0x1048.vfunction3(0.0f);
+	field_0xf28.vfunction3(0.0f);
+	field_0xf4c.vfunction3(0.0f);
+	field_0xf70.vfunction3(0.0f);
+	field_0xf94.vfunction3(0.0f);
+	field_0x106c.vfunction3(0.0f);
+	field_0x1090.vfunction3(0.0f);
+	field_0x10b4.vfunction3(0.0f);
+	field_0x10d8.vfunction3(0.0f);
+	field_0x118c.vfunction3(0.0f);
+	field_0x10fc.vfunction3(0.0f);
+	field_0x12f8.vfunction3(0.0f);
+	field_0x131c.vfunction3(0.0f);
+	field_0x1340.vfunction3(0.0f);
+	field_0x1364.vfunction3(0.0f);
+	field_0x1388.vfunction3(0.0f);
+	field_0x13ac.vfunction3(0.0f);
+	field_0x13d0.vfunction3(0.0f);
+	field_0x13f4.vfunction3(0.0f);
+	field_0x1418.vfunction3(0.0f);
+	field_0x143c.vfunction3(0.0f);
+	field_0x1460.vfunction3(0.0f);
+	field_0x1484.vfunction3(0.0f);
+	field_0x14a8.vfunction3(0.0f);
+	field_0x14cc.vfunction3(0.0f);
+	field_0x14f0.vfunction3(0.0f);
+	field_0x1514.vfunction3(0.0f);
+	field_0x1538.vfunction3(0.0f);
+	field_0x155c.vfunction3(0.0f);
+	field_0x1580.vfunction3(0.0f);
+	field_0x15a4.vfunction3(0.0f);
+	field_0x15c8.vfunction3(0.0f);
+	field_0x15ec.vfunction3(0.0f);
+	field_0x1610.vfunction3(0.0f);
+	field_0x1634.vfunction3(0.0f);
+	field_0x1658.vfunction3(0.0f);
+	field_0x167c.vfunction3(0.0f);
+	field_0x16a0.vfunction3(0.0f);
+	field_0x16c4.vfunction3(0.0f);
+	field_0x16e8.vfunction3(0.0f);
+	field_0x170c.vfunction3(0.0f);
+	field_0x1730.vfunction3(0.0f);
+	field_0x1754.vfunction3(0.0f);
+}
+
 // FUNCTION: STARFLEETOP 0x004a368d
 void tActualPlayer::vfunction11(void *aObject)
 {
@@ -259,14 +422,6 @@ void tActualPlayer::vfunction12(void *aObject)
 	field_0xbfc = ((fn_004a2e75_Object *)aObject)->vfunction129();
 }
 
-// HYPOTHESIS: the member at +0x7f8 has no known class; only the non-virtual 0x004a68e2 is called
-// on it, with an address inside the vfunction5 family's object.
-class fn_004a68e2_Object
-{
-public:
-	void fn_004a68e2(void *aArg);
-};
-
 // FUNCTION: STARFLEETOP 0x004a3777
 void tActualPlayer::vfunction13(void *aObject)
 {
@@ -278,7 +433,7 @@ void tActualPlayer::vfunction13(void *aObject)
 	field_0xc18 = fn_004a6f3d(aObject);
 	field_0xbfc = ((fn_004a2e75_Object *)aObject)->vfunction129();
 	field_0x510 = ((fn_004a2e75_Object *)aObject)->vfunction139();
-	((fn_004a68e2_Object *)field_0x7f8)->fn_004a68e2((char *)aObject + 0x9c);
+	field_0x7f8.fn_004a68e2((tNotifier *)((char *)aObject + 0x9c));
 }
 
 // FUNCTION: STARFLEETOP 0x004a3817

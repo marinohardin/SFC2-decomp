@@ -17,38 +17,6 @@ extern const char *g_008501e8[];
 // HYPOTHESIS: an unclaimed function of the unit at 0x004a6cd1; takes the player's ship.
 long fn_004a6cd1( void *aShip );
 
-// MATCH-ONLY: tShadowTarget's constructor (STARFLEETOP 0x004a943b) has the constructors of
-// tValueBase and tNotifier expanded inline, which unsorted/tValueBase.h declares out of line.
-// Defined inline here, VC6 expands tNotifier's for all three tValue<long> members, where the
-// original calls it out of line (0x004365cd) for the third (m1044).
-inline tNotifier::tNotifier()
-{
-}
-
-inline tValueBase::tValueBase()
-{
-}
-
-// FUNCTION: STARFLEETOP 0x004a943b
-tShadowTarget::tShadowTarget()
-{
-	mfd0 = 0;
-	mfdc = 0;
-	mfd4 = 0xd;
-	mfd8 = 0xd;
-	mf9c.vfunction4( 1.0f );
-	mf9c.vfunction3( 0.0f );
-	mfe8 = 0;
-	m1004.fn_004cf594( 0x1a );
-	m1004.fn_004cf5ac( 0x1a );
-	m1004.fn_004cf5c4( 0.0f );
-	m3c = -1;
-	m1060.fn_004a68e2( &m1028 );
-	m1060.vfunction3( "EnemyMarines" );
-	m10b0.fn_004a68e2( &m1044 );
-	m10b0.vfunction3( "FriendlyMarines" );
-}
-
 // FUNCTION: STARFLEETOP 0x004a9695
 void tShadowTarget::vfunction8()
 {
@@ -357,4 +325,11 @@ void tShadowTarget::vfunction26()
 {
 	if ( mfd4 <= 6 )
 		tShadowBase::vfunction26();
+}
+
+// FUNCTION: STARFLEETOP 0x004a9ecb
+void tValueCaptureStat::vfunction2( tCaptureStat param_1 )
+{
+	m18 = param_1;
+	fn_006712c0( 3, 0 );
 }

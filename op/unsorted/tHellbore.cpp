@@ -1,6 +1,151 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tHellbore.cpp
-// Functions: 0x004e0a0a to 0x004e102c, 12 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tHellbore.h"
+#include "unsorted/fn_0040ce21_type.h"
+
+// FUNCTION: STARFLEETOP 0x004e0a0a
+unsigned tHellbore::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tHellbore::mStreamOutSystemSpecificData");
+
+	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
+
+extern const float g_00797558;
+extern const float g_00798018;
+
+// FUNCTION: STARFLEETOP 0x004e0b67
+float tHellbore::vfunction142(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 0:
+		result = g_00797558;
+		break;
+	case 1:
+		result = g_00798018;
+		break;
+	}
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x004e0bb5
+float tHellbore::vfunction143(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 0:
+		result = g_00797558;
+		break;
+	case 1:
+		result = g_00798018;
+		break;
+	}
+	return result;
+}
+
+// Byte tables indexed directly by 0x004e0c03 and 0x004e0c8a.
+extern unsigned char g_00856870[];
+extern unsigned char g_00856878[];
+extern unsigned char g_00856880[];
+extern unsigned char g_00856888[];
+
+// The difference after the lower-bound check indexes this single-precision table.
+extern const float g_007a7cb0[];
+
+// FUNCTION: STARFLEETOP 0x004e0c03
+float tHellbore::vfunction114(unsigned char param_1, int, int param_3)
+{
+	unsigned char difference;
+	if (param_1 < 7)
+	{
+		difference = g_00856870[param_1] - (unsigned char)param_3;
+		if (difference >= 2)
+			goto compute;
+	}
+	return 0.0f;
+
+compute:
+	float factor;
+	if (difference > 12)
+		factor = 1.0f;
+	else
+	{
+		difference -= 2;
+		factor = g_007a7cb0[difference];
+	}
+
+	float damage = 0.0f;
+	if (field_f8 == 0x15)
+	{
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			damage = g_00856878[param_1];
+			break;
+		case 1:
+			damage = g_00856888[param_1];
+			break;
+		}
+	}
+	else
+	{
+		damage = g_00856880[param_1];
+	}
+	return factor * damage;
+}
+
+// FUNCTION: STARFLEETOP 0x004e0c8a
+float tHellbore::vfunction118(unsigned char param_1)
+{
+	if (field_f8 == 0x15)
+	{
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			return g_00856878[param_1];
+		case 1:
+			return g_00856888[param_1];
+		}
+	}
+	else if (field_f8 == 0x16)
+	{
+		return g_00856880[param_1];
+	}
+	return 0.0f;
+}
+
+// The mode transitions load these separate single-precision constants.
+extern const float g_007a7cdc;
+extern const float g_007a7ce0;
+
+// FUNCTION: STARFLEETOP 0x004e0e24
+void tHellbore::vfunction65(char param_1)
+{
+	char previousMode = field_fc;
+	float multiplier = 0.0f;
+	field_fc = param_1;
+	switch ((unsigned char)param_1)
+	{
+	case 0:
+		if (previousMode == 1)
+			multiplier = g_007a7cdc;
+		field_38 = 5.0f;
+		field_d4 = 2.5f;
+		break;
+	case 1:
+		if (previousMode == 0)
+			multiplier = g_007a7ce0;
+		field_38 = 9.0f;
+		field_d4 = 4.5f;
+		break;
+	}
+	vfunction126(multiplier);
+	vfunction124(field_e8);
+}

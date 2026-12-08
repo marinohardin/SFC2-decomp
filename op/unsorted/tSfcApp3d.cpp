@@ -213,6 +213,8 @@ tSfcApp3d::tSfcApp3d()
 
 // The exception-handling prolog (mov eax, $L; call __EH_prolog) sits at 0x0040ab39, ten
 // bytes before the recorded start; the 49 bytes from 0x0040ab43 match this body.
+// The destructor is reached directly from the compiler-generated scalar deleting destructor.
+// FUNCTION: STARFLEETOP 0x0040ab1d
 // FUNCTION: STARFLEETOP 0x0040ab39
 tSfcApp3d::~tSfcApp3d()
 {

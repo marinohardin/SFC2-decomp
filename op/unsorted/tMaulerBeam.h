@@ -7,15 +7,27 @@
 
 #include "unsorted/tBaseWeapon.h"
 
-// HYPOTHESIS: only what the creators use is declared; the slots they call are tBaseWeapon's.
+// Evidence: the constructor at 0x004e1591 installs the vtable at 0x007a7d3c.
 class tMaulerBeam : public tBaseWeapon
 {
 public:
 	// 0x004e1591: (owner, a four-integer value), as tPlasmaLauncher's.
 	tMaulerBeam(int param_1, fn_004e1e99_arg* param_2);
 
+	virtual void vfunction65(char);
+
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+
+	virtual float vfunction143(char, unsigned char);
+
+	virtual float vfunction142(char, unsigned char);
+
+	virtual float vfunction135(unsigned char);
+
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x478 - 0x14c];
+	char pad14c[0x470 - 0x14c];
+	float field_470;
+	char pad474[0x478 - 0x474];
 };
 
 typedef char tMaulerBeam_size_is_0x478[ sizeof( tMaulerBeam ) == 0x478 ? 1 : -1 ];

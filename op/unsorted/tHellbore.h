@@ -1,4 +1,4 @@
-//	tHellbore.h: tHellbore, the hellbore, a weapon system, as its creator uses it.
+//	tHellbore.h: tHellbore, the hellbore, a weapon system.
 // Evidence:  class (RTTI; original file unknown). Constructor 0x004e0a4f is called from its creators
 //            with an allocation of 0x470 bytes.
 
@@ -7,12 +7,28 @@
 
 #include "unsorted/tBaseWeapon.h"
 
-// HYPOTHESIS: only what the creators use is declared; the slots they call are tBaseWeapon's.
+// HYPOTHESIS: partial class declaration from the creators and vftable.
 class tHellbore : public tBaseWeapon
 {
 public:
 	// 0x004e0a4f: (owner, a four-integer value), as tPlasmaLauncher's.
 	tHellbore(int param_1, fn_004e1e99_arg* param_2);
+
+	// 0x004e0a0a, vftable offset 0x58.
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+
+	// 0x004e0e24, vftable offset 0x100.
+	virtual void vfunction65(char param_1);
+
+	// 0x004e0c03, vftable offset 0x1c4.
+	virtual float vfunction114(unsigned char param_1, int param_2, int param_3);
+	// 0x004e0c8a, vftable offset 0x1d4.
+	virtual float vfunction118(unsigned char param_1);
+
+	// 0x004e0b67, vftable offset 0x234.
+	virtual float vfunction142(char param_1, unsigned char param_2);
+	// 0x004e0bb5, vftable offset 0x238.
+	virtual float vfunction143(char param_1, unsigned char param_2);
 
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x470 - 0x14c];

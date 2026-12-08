@@ -1,7 +1,7 @@
-//	tShadowBase.cpp: tShadowShip, tShadowBase and tShadowPlayer (RTTI); original file unknown.
+//	tShadowBase.cpp: shadow-class construction and tShadowBase/tShadowPlayer methods; original file unknown.
 
 #include "unsorted/tShadowBase.h"
-#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
 #include "Tiger/tstring.h"
 #include "Tiger/tFormatStr.h"
 #include "Tiger/tstringtag.h"
@@ -9,6 +9,8 @@
 #include "unsorted/tSensorGroupSystem.h"
 #include <stdio.h>
 #include <string.h>
+
+extern tEntityMgr g_008e1060;
 
 tAngle ArcTangent( float x, float y );
 int fn_004a6f3d( void *aObject );
@@ -21,6 +23,16 @@ extern const char *g_0084fe30[18];
 extern const char *g_0084fdcc[25];
 extern const char *g_00850040[];
 extern const char *g_0084fe78[4];
+
+// FUNCTION: STARFLEETOP 0x004a6fd8
+tShadowShip *fn_004a6fd8( long param_1 )
+{
+	if ( param_1 == 0 )
+		return new tShadowPlayer;
+	if ( param_1 == 1 )
+		return new tShadowTarget;
+	return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x004a703d
 tShadowBase::tShadowBase()
@@ -38,13 +50,15 @@ long tShadowBase::vfunction4()
 	return m5c;
 }
 
+// FUNCTION: STARFLEETOP 0x004a71c3 ??1tShadowBase@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x004a72a0
 void tShadowBase::fn_004a72a0()
 {
 	tWeaponStat stat;
 	stat.m0c = -1;
-	stat.m28 = -1;
 	m30 = 0;
+	stat.m28 = -1;
 	m34 = 0;
 	m38 = 0;
 	m40 = 0;
@@ -379,11 +393,12 @@ void tShadowBase::vfunction12()
 // FUNCTION: STARFLEETOP 0x004a7cde
 void tShadowBase::vfunction22()
 {
-	tObject_0042496f *ship = (tObject_0042496f *)gObject_008e1060.fn_00424946();
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.mGetPlayersControledEntity();
 	if ( ship && ship->field_0xad4 )
 	{
 		mf9c.vfunction4( ship->field_0xad4->vfunction121() );
-		mf9c.vfunction3( ship->field_0xad4->vfunction122() );
+		float level = ship->field_0xad4->vfunction122();
+		mf9c.vfunction3( level );
 	}
 	else
 	{
@@ -620,7 +635,7 @@ void fn_0048f689( fn_004a7639_Object *aObject );
 // HYPOTHESIS: an unclaimed function of the unit at 0x004ca9ff.
 void fn_004ca9ff( int param_1 );
 // HYPOTHESIS: an unclaimed function of the unit at 0x004d33a8 (a code and a value).
-void fn_004d33a8( long param_1, long param_2 );
+long fn_004d33a8( long param_1, long param_2 );
 
 // FUNCTION: STARFLEETOP 0x004a846b
 tShadowPlayer::tShadowPlayer() : mfd8( -1 ), mfdc( 0 )
@@ -1014,17 +1029,19 @@ void tShadowPlayer::vfunction12()
 {
 	mfe0 = 0;
 	fn_004ca9ff( 0 );
-	tEntity *entity = gObject_008e1060.fn_00424946();
+	tEntity *entity = g_008e1060.mGetPlayersControledEntity();
 	void *ship = m28;
 	if ( ship != entity )
 	{
 		mfe0 = -1;
 		mfe4 = 1;
 		vfunction6( (long)entity );
-		if ( entity && ship )
+		// Match the original null-entity jump to the shared final update,
+		// keeping the normal entity path out of an extra conditional.
+		if ( !entity )
+			goto finish;
+		if ( ship )
 			fn_0048f0d6();
-		if ( entity )
-			fn_004a8b06();
 	}
 	else
 	{
@@ -1039,13 +1056,22 @@ void tShadowPlayer::vfunction12()
 		}
 		tShadowBase::vfunction12();
 	}
-	if ( mfe4 && mfe0 > -1 )
+	if ( entity )
+		fn_004a8b06();
+
+finish:
+	if ( mfe4 )
 	{
-		mfe4 = 0;
-		fn_004d33a8( 0x1009b, mfe0 );
+		long result = mfe0;
+		if ( result > -1 )
+		{
+			mfe4 = 0;
+			fn_004d33a8( 0x1009b, result );
+		}
 	}
-	g_0092df04 = m34;
+	long overlay = m34;
 	g_0092df08 = (long)m30;
+	g_0092df04 = overlay;
 }
 
 // FUNCTION: STARFLEETOP 0x004a936d
@@ -1074,3 +1100,39 @@ void tShadowPlayer::vfunction24()
 		fn_004a836b( gObject_008e1060.fn_lookup( ship->vfunction12() ) );
 	}
 }
+
+// Keep the shadow constructors together: their implicit destructors must have one
+// code-generation owner, including tShadowBase's exception-unwind cleanup.
+// MATCH-ONLY: tShadowTarget's constructor (STARFLEETOP 0x004a943b) has the constructors of
+// tValueBase and tNotifier expanded inline, which unsorted/tValueBase.h declares out of line.
+// Defined inline here, VC6 expands tNotifier's for all three tValue<long> members, where the
+// original calls it out of line (0x004365cd) for the third (m1044).
+inline tNotifier::tNotifier()
+{
+}
+
+inline tValueBase::tValueBase()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x004a943b
+tShadowTarget::tShadowTarget()
+{
+	mfd0 = 0;
+	mfdc = 0;
+	mfd4 = 0xd;
+	mfd8 = 0xd;
+	mf9c.vfunction4( 1.0f );
+	mf9c.vfunction3( 0.0f );
+	mfe8 = 0;
+	m1004.fn_004cf594( 0x1a );
+	m1004.fn_004cf5ac( 0x1a );
+	m1004.fn_004cf5c4( 0.0f );
+	m3c = -1;
+	m1060.fn_004a68e2( &m1028 );
+	m1060.vfunction3( "EnemyMarines" );
+	m10b0.fn_004a68e2( &m1044 );
+	m10b0.vfunction3( "FriendlyMarines" );
+}
+
+// FUNCTION: STARFLEETOP 0x004a95f7 ??1tShadowTarget@@UAE@XZ

@@ -7,15 +7,30 @@
 
 #include "unsorted/tBaseWeapon.h"
 
-// HYPOTHESIS: only what the creators use is declared; the slots they call are tBaseWeapon's.
+// Evidence: partial class declaration from the creators and recovered virtual methods.
 class tAntiDroneRack : public tBaseWeapon
 {
 public:
 	// 0x004d8c78: (owner, a four-integer value), as tPlasmaLauncher's.
 	tAntiDroneRack(int param_1, fn_004e1e99_arg* param_2);
 
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual float vfunction79();
+	virtual void vfunction102();
+	virtual float vfunction118(unsigned char param_1);
+
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x4a8 - 0x14c];
+	char pad14c[0x470 - 0x14c];
+	long field_470;
+	char pad474[0x478 - 0x474];
+	long field_478;
+	long field_47c;
+	float field_480;
+	float field_484;
+	char pad488[0x490 - 0x488];
+	long field_490;
+	unsigned char field_494;
+	char pad495[0x4a8 - 0x495];
 };
 
 typedef char tAntiDroneRack_size_is_0x4a8[ sizeof( tAntiDroneRack ) == 0x4a8 ? 1 : -1 ];

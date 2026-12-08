@@ -76,12 +76,17 @@ class tEntity_HellboreBlast : public tEntity
 {
 public:
 	tEntity_HellboreBlast( tID aTarget, int aValue );
+	virtual int vfunction18();
+	virtual void vfunction11(tSFCStream &s, int32u mode);
 
 	// fn_0041089e, which places the entity at a point, is tEntity's: it writes only tEntity's
 	// fCurrPos and fLastPos, and the tractor beam and the way point marker call the same
 	// address.
 
-	char field_0x88[0xa0 - sizeof( tEntity )];
+	double fBirthTime;	// +0x88, named and archived by 0x00421549
+	char field_0x90[0x4];
+	float fScale;	// +0x94, named and archived by 0x00421549
+	char field_0x98[0x8];
 };
 
 class tEntity_HellboreSeeker : public tEntity_Seeker

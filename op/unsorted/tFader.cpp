@@ -1,4 +1,5 @@
 #include "unsorted/tVisObject.h"
+#include "unsorted/tSurface.h"
 
 extern int g_00883e58;
 extern int g_00c69848;
@@ -17,6 +18,8 @@ public:
 	int fn_00694e00(); // HYPOTHESIS: member call with no stack arguments. The callee returns 5 in EAX.
 	int fn_00694e90( int value );
 	int fn_00694eb0( int value );
+	int fn_00694f20( int mode );
+	int fn_00694f60( int mode );
 	int fn_00694ff0( short x, short y );
 	void fn_00695040();
 
@@ -35,7 +38,7 @@ public:
 	unsigned char padding_A0[0xf0 - 0xa0];
 	int field_F0;
 	int field_F4;
-	unsigned char padding_F8[4];
+	int field_F8;
 	int field_FC;
 	unsigned short *field_100;
 	bool field_104;
@@ -72,6 +75,23 @@ int tFader::fn_00694980( tPoint point )
 	return 5;
 }
 
+// FUNCTION: STARFLEETOP 0x00694e00
+int tFader::fn_00694e00()
+{
+	// 0x00693900 stores the tStageBase surface at +0x60; 0x00693906 sets its target to itself.
+	tSurface *surface = *(tSurface **)( (char *)field_10 + 0x60 );
+	field_F0 = surface->field_64.mHeight();
+	field_F4 = surface->field_64.mWidth();
+	field_FC = surface->field_70;
+	field_F8 = field_FC * field_F0;
+	field_100 = (unsigned short *)surface->field_60;
+	field_94 = field_100;
+	field_FC /= 2;
+	g_00c69848 = field_F4;
+	g_00c6984c = field_F0;
+	return 5;
+}
+
 // FUNCTION: STARFLEETOP 0x00694e90
 int tFader::fn_00694e90( int value )
 {
@@ -84,6 +104,25 @@ int tFader::fn_00694eb0( int value )
 {
 	g_00c69850 = value;
 	return 5;
+}
+
+// FUNCTION: STARFLEETOP 0x00694f60
+int tFader::fn_00694f60( int mode )
+{
+	if ( !field_104 )
+		return 2;
+	if ( !field_6C )
+		return 3;
+
+	int status = fn_00694f20( mode );
+	if ( status == 5 )
+	{
+		int flags = field_40;
+		field_104 = false;
+		field_40 = flags | 8;
+		return 5;
+	}
+	return status;
 }
 
 // FUNCTION: STARFLEETOP 0x00694ff0
