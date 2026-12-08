@@ -20,6 +20,8 @@ public:
 	virtual void vfunction65(char param_1);
 	// 0x004d9e47, vftable offset 0x1cc.
 	virtual float vfunction116(unsigned char param_1);
+	// 0x004d9f6e, vftable offset 0x1d4.
+	virtual float vfunction118(unsigned char param_1);
 	// 0x004da0ba, vftable offset 0x1d8.
 	virtual float vfunction119();
 	// 0x004da0c1, vftable offset 0x1dc.

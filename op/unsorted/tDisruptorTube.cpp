@@ -61,6 +61,41 @@ float tDisruptorTube::vfunction116(unsigned char param_1)
 	return 0.0f;
 }
 
+// FUNCTION: STARFLEETOP 0x004d9f6e
+float tDisruptorTube::vfunction118(unsigned char param_1)
+{
+	switch (field_f8)
+	{
+	case 0x17:
+		if (field_fc == 0)
+			return g_00855ca4[0][param_1];
+		if (field_fc == 1)
+			return g_00855d14[0][param_1];
+		break;
+	case 0x18:
+		if (field_fc == 0)
+			return g_00855d4c[0][param_1];
+		if (field_fc == 1)
+			return g_00855d84[0][param_1];
+		break;
+	case 0x19:
+		if (field_fc == 0)
+			return g_00855dbc[0][param_1];
+		if (field_fc == 1)
+			return g_00855df4[0][param_1];
+		break;
+	case 0x1a:
+		if (field_fc == 0)
+			return g_00855e2c[0][param_1];
+		if (field_fc == 1)
+			return g_00855e64[0][param_1];
+		break;
+	case 0x1b:
+		return g_00855cdc[0][param_1];
+	}
+	return 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x004da0ba
 float tDisruptorTube::vfunction119()
 {
