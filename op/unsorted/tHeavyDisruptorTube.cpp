@@ -1,4 +1,13 @@
 #include "unsorted/tHeavyDisruptorTube.h"
+#include "unsorted/fn_0040ce21_type.h"
+
+// FUNCTION: STARFLEETOP 0x004df715
+unsigned tHeavyDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tHeavyDisruptorTube::mStreamOutSystemSpecificData");
+
+	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
 
 // The original loads the separate 20.0f constant at 0x007a7560.
 extern const float g_007a7560;
