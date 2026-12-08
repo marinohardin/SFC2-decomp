@@ -1,6 +1,249 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tDisruptorTube.cpp
-// Functions: 0x004d9ad9 to 0x004da2d8, 15 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tDisruptorTube.h"
+#include "unsorted/fn_0040ce21_type.h"
+
+// FUNCTION: STARFLEETOP 0x004d9ad9
+unsigned tDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tDisruptorTube::mStreamOutSystemSpecificData");
+
+	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
+
+// FUNCTION: STARFLEETOP 0x004d9bf4
+int tDisruptorTube::vfunction146()
+{
+	return tBaseWeapon::vfunction146() * 4;
+}
+
+// HYPOTHESIS: byte tables with nine columns, as indexed by 0x004d9ca6.
+extern unsigned char g_00855ca4[][9];
+extern unsigned char g_00855cdc[][9];
+extern unsigned char g_00855d14[][9];
+extern unsigned char g_00855d4c[][9];
+extern unsigned char g_00855d84[][9];
+extern unsigned char g_00855dbc[][9];
+extern unsigned char g_00855df4[][9];
+extern unsigned char g_00855e2c[][9];
+extern unsigned char g_00855e64[][9];
+
+extern float g_0079bc20;
+
+// FUNCTION: STARFLEETOP 0x004d9ca6
+float tDisruptorTube::vfunction114(unsigned char param_1, int, int param_3)
+{
+	if (param_1 >= 9)
+		return 0.0f;
+
+	unsigned char nextRow = (unsigned char)param_3 + 1;
+	float sum = 0.0f;
+	if (nextRow <= 6)
+	{
+		int type = field_f8;
+		do
+		{
+			unsigned char row = nextRow - 1;
+			switch (type)
+			{
+			case 0x17:
+				if (field_fc == 0)
+					sum += g_00855ca4[row][param_1];
+				else if (field_fc == 1)
+					sum += g_00855d14[row][param_1];
+				break;
+			case 0x18:
+				if (field_fc == 0)
+					sum += g_00855d4c[row][param_1];
+				else if (field_fc == 1)
+					sum += g_00855d84[row][param_1];
+				break;
+			case 0x19:
+				if (field_fc == 0)
+					sum += g_00855dbc[row][param_1];
+				else if (field_fc == 1)
+					sum += g_00855df4[row][param_1];
+				break;
+			case 0x1a:
+				if (field_fc == 0)
+					sum += g_00855e2c[row][param_1];
+				else if (field_fc == 1)
+					sum += g_00855e64[row][param_1];
+				break;
+			case 0x1b:
+				sum += g_00855cdc[row][param_1];
+				break;
+			}
+		} while (++nextRow <= 6);
+	}
+	return sum * g_0079bc20;
+}
+
+// FUNCTION: STARFLEETOP 0x004d9e47
+float tDisruptorTube::vfunction116(unsigned char param_1)
+{
+	switch (field_f8)
+	{
+	case 0x17:
+		if (field_fc == 0)
+			return g_00855ca4[5][param_1];
+		if (field_fc == 1)
+			return g_00855d14[5][param_1];
+		break;
+	case 0x18:
+		if (field_fc == 0)
+			return g_00855d4c[5][param_1];
+		if (field_fc == 1)
+			return g_00855d84[5][param_1];
+		break;
+	case 0x19:
+		if (field_fc == 0)
+			return g_00855dbc[5][param_1];
+		if (field_fc == 1)
+			return g_00855df4[5][param_1];
+		break;
+	case 0x1a:
+		if (field_fc == 0)
+			return g_00855e2c[5][param_1];
+		if (field_fc == 1)
+			return g_00855e64[5][param_1];
+		break;
+	case 0x1b:
+		return g_00855cdc[5][param_1];
+	}
+	return 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x004d9f6e
+float tDisruptorTube::vfunction118(unsigned char param_1)
+{
+	switch (field_f8)
+	{
+	case 0x17:
+		if (field_fc == 0)
+			return g_00855ca4[0][param_1];
+		if (field_fc == 1)
+			return g_00855d14[0][param_1];
+		break;
+	case 0x18:
+		if (field_fc == 0)
+			return g_00855d4c[0][param_1];
+		if (field_fc == 1)
+			return g_00855d84[0][param_1];
+		break;
+	case 0x19:
+		if (field_fc == 0)
+			return g_00855dbc[0][param_1];
+		if (field_fc == 1)
+			return g_00855df4[0][param_1];
+		break;
+	case 0x1a:
+		if (field_fc == 0)
+			return g_00855e2c[0][param_1];
+		if (field_fc == 1)
+			return g_00855e64[0][param_1];
+		break;
+	case 0x1b:
+		return g_00855cdc[0][param_1];
+	}
+	return 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x004da0ba
+float tDisruptorTube::vfunction119()
+{
+	return 10.0f;
+}
+
+// The original mode-0 load uses the separate 1.0f constant at 0x007a679c.
+extern const float g_007a679c;
+
+// The mode overrides load a separate copy of 2.0f at 0x007977c0.
+extern float g_007977c0;
+
+// FUNCTION: STARFLEETOP 0x004da0c1
+float tDisruptorTube::vfunction120(unsigned char param_1)
+{
+	if (param_1 < field_470 && field_f8 != 0x1b)
+	{
+		// HYPOTHESIS: the original reads the mode byte unsigned.
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			return g_007a679c;
+		case 1:
+			return 2.0f;
+		}
+	}
+	return 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x004da20b
+void tDisruptorTube::vfunction65(char param_1)
+{
+	char previousMode = field_fc;
+	float multiplier = 0.0f;
+	float level;
+	field_fc = param_1;
+	switch ((unsigned char)param_1)
+	{
+	case 0:
+		if (previousMode == 1)
+			multiplier = 0.5f;
+		level = g_007977c0;
+		break;
+	case 1:
+		if (previousMode == 0)
+			multiplier = g_007977c0;
+		level = 4.0f;
+		break;
+	default:
+		goto update;
+	}
+	field_d4 = field_38 = level;
+update:
+	vfunction126(multiplier);
+	vfunction124(field_e8);
+}
+
+// FUNCTION: STARFLEETOP 0x004da27f
+float tDisruptorTube::vfunction142(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 0:
+	case 4:
+	case 5:
+		result = g_007977c0;
+		break;
+	case 1:
+	case 6:
+		result = 4.0f;
+		break;
+	}
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x004da2d8
+float tDisruptorTube::vfunction143(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 0:
+	case 4:
+	case 5:
+		result = g_007977c0;
+		break;
+	case 1:
+	case 6:
+		result = 4.0f;
+		break;
+	}
+	return result;
+}
