@@ -355,7 +355,10 @@ def _check_claims(res, body, issues, repo, author, units):
         got = parse_ranges(issue.get('body'))
         if not got:
             res.fail(f'claim #{n}: the issue has no `range: 0x<first>-0x<last>` line')
-        named = set(re.findall(r'(?<![\w/])op/\S+', issue.get('body') or ''))
+        # A path may be written as Markdown (`op/unsorted/a.cpp`, **op/...**, a list item
+        # ending in a comma): the marks around it are not part of the name.
+        named = {p.rstrip('`*_,.;:)]\'"') for p in
+                 re.findall(r'(?<![\w/])op/\S+', issue.get('body') or '')}
         for lo, hi in got:
             unit = [u for first, last, u in units if first <= lo and hi <= last]
             if not unit:

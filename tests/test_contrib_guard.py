@@ -268,6 +268,15 @@ def test_a_range_must_lie_in_one_unit_the_issue_names(tmp_path):
     ]
 
 
+def test_a_unit_path_written_as_markdown_is_named(tmp_path):
+    repo = _repo(tmp_path)
+    _write(repo, 'op/unsorted/a.cpp', 'void f() { }\n')
+    _commit(repo)
+    issues = [_claim('- `op/unsorted/a.cpp` - 3 targets\n\n  range: 0x00401000-0x004010ff\n\n'
+                     '- **op/unsorted/b.cpp**, a consumer\n\n  range: 0x00402000-0x00402010\n')]
+    assert _check(repo, body='Claim: #20', issues=issues).failures == []
+
+
 def test_a_claim_overlapping_a_reserved_issue_fails(tmp_path):
     repo = _repo(tmp_path)
     _write(repo, 'op/unsorted/a.cpp', 'void f() { }\n')
