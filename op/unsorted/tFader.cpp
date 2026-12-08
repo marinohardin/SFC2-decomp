@@ -17,6 +17,8 @@ public:
 	int fn_00694e00(); // HYPOTHESIS: member call with no stack arguments. The callee returns 5 in EAX.
 	int fn_00694e90( int value );
 	int fn_00694eb0( int value );
+	int fn_00694f20( int mode );
+	int fn_00694f60( int mode );
 	int fn_00694ff0( short x, short y );
 	void fn_00695040();
 
@@ -84,6 +86,25 @@ int tFader::fn_00694eb0( int value )
 {
 	g_00c69850 = value;
 	return 5;
+}
+
+// FUNCTION: STARFLEETOP 0x00694f60
+int tFader::fn_00694f60( int mode )
+{
+	if ( !field_104 )
+		return 2;
+	if ( !field_6C )
+		return 3;
+
+	int status = fn_00694f20( mode );
+	if ( status == 5 )
+	{
+		int flags = field_40;
+		field_104 = false;
+		field_40 = flags | 8;
+		return 5;
+	}
+	return status;
 }
 
 // FUNCTION: STARFLEETOP 0x00694ff0
