@@ -23,3 +23,9 @@ float tDroneRack::vfunction111()
 {
 	return 1.0f - field_484[3];
 }
+
+// FUNCTION: STARFLEETOP 0x004db218
+void tDroneRack::vfunction124(int param_1)
+{
+	field_e8 = param_1;
+}
