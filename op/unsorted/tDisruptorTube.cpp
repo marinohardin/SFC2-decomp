@@ -40,3 +40,28 @@ float tDisruptorTube::vfunction120(unsigned char param_1)
 	}
 	return 0.0f;
 }
+
+// The mode overrides load a separate copy of 2.0f at 0x007977c0.
+extern float g_007977c0;
+
+// FUNCTION: STARFLEETOP 0x004da27f
+float tDisruptorTube::vfunction142(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 0:
+	case 4:
+	case 5:
+		result = g_007977c0;
+		break;
+	case 1:
+	case 6:
+		result = 4.0f;
+		break;
+	}
+	return result;
+}
