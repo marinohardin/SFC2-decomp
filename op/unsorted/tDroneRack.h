@@ -23,6 +23,7 @@ public:
 	virtual float vfunction79();
 
 	virtual float vfunction109();
+	virtual float vfunction110();
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x484 - 0x14c];
 	// Initialized as four consecutive floats by 0x004dacb8.
