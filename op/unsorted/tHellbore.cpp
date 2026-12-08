@@ -74,3 +74,32 @@ float tHellbore::vfunction118(unsigned char param_1)
 	}
 	return 0.0f;
 }
+
+// The mode transitions load these separate single-precision constants.
+extern const float g_007a7cdc;
+extern const float g_007a7ce0;
+
+// FUNCTION: STARFLEETOP 0x004e0e24
+void tHellbore::vfunction65(char param_1)
+{
+	char previousMode = field_fc;
+	float multiplier = 0.0f;
+	field_fc = param_1;
+	switch ((unsigned char)param_1)
+	{
+	case 0:
+		if (previousMode == 1)
+			multiplier = g_007a7cdc;
+		field_38 = 5.0f;
+		field_d4 = 2.5f;
+		break;
+	case 1:
+		if (previousMode == 0)
+			multiplier = g_007a7ce0;
+		field_38 = 9.0f;
+		field_d4 = 4.5f;
+		break;
+	}
+	vfunction126(multiplier);
+	vfunction124(field_e8);
+}
