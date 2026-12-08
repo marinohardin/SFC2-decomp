@@ -17,6 +17,9 @@ public:
 	// 0x004e0a0a, vftable offset 0x58.
 	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
 
+	// 0x004e0b67, vftable offset 0x234.
+	virtual float vfunction142(char param_1, unsigned char param_2);
+
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x470 - 0x14c];
 };
