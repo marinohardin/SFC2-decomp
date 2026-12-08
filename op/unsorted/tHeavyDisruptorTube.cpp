@@ -100,6 +100,31 @@ float tHeavyDisruptorTube::vfunction143(char param_1, unsigned char param_2)
 extern unsigned char g_00856614[][9];
 extern unsigned char g_0085664c[][9];
 
+extern float g_0079bc20;
+
+// FUNCTION: STARFLEETOP 0x004df961
+float tHeavyDisruptorTube::vfunction114(unsigned char param_1, int, int param_3)
+{
+	if (param_1 >= 9)
+		return 0.0f;
+
+	unsigned char nextRow = (unsigned char)param_3 + 1;
+	float sum = 0.0f;
+	if (nextRow <= 6)
+	{
+		char mode = field_fc;
+		do
+		{
+			unsigned char row = nextRow - 1;
+			if (mode == 0)
+				sum += g_00856614[row][param_1];
+			else if (mode == 1)
+				sum += g_0085664c[row][param_1];
+		} while (++nextRow <= 6);
+	}
+	return sum * g_0079bc20;
+}
+
 // FUNCTION: STARFLEETOP 0x004df9d6
 float tHeavyDisruptorTube::vfunction116(unsigned char param_1)
 {
