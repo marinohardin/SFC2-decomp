@@ -26,6 +26,57 @@ extern unsigned char g_00855df4[][9];
 extern unsigned char g_00855e2c[][9];
 extern unsigned char g_00855e64[][9];
 
+extern float g_0079bc20;
+
+// FUNCTION: STARFLEETOP 0x004d9ca6
+float tDisruptorTube::vfunction114(unsigned char param_1, int, int param_3)
+{
+	if (param_1 >= 9)
+		return 0.0f;
+
+	unsigned char nextRow = (unsigned char)param_3 + 1;
+	float sum = 0.0f;
+	if (nextRow <= 6)
+	{
+		int type = field_f8;
+		do
+		{
+			unsigned char row = nextRow - 1;
+			switch (type)
+			{
+			case 0x17:
+				if (field_fc == 0)
+					sum += g_00855ca4[row][param_1];
+				else if (field_fc == 1)
+					sum += g_00855d14[row][param_1];
+				break;
+			case 0x18:
+				if (field_fc == 0)
+					sum += g_00855d4c[row][param_1];
+				else if (field_fc == 1)
+					sum += g_00855d84[row][param_1];
+				break;
+			case 0x19:
+				if (field_fc == 0)
+					sum += g_00855dbc[row][param_1];
+				else if (field_fc == 1)
+					sum += g_00855df4[row][param_1];
+				break;
+			case 0x1a:
+				if (field_fc == 0)
+					sum += g_00855e2c[row][param_1];
+				else if (field_fc == 1)
+					sum += g_00855e64[row][param_1];
+				break;
+			case 0x1b:
+				sum += g_00855cdc[row][param_1];
+				break;
+			}
+		} while (++nextRow <= 6);
+	}
+	return sum * g_0079bc20;
+}
+
 // FUNCTION: STARFLEETOP 0x004d9e47
 float tDisruptorTube::vfunction116(unsigned char param_1)
 {
