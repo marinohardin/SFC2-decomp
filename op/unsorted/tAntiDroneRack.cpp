@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tAntiDroneRack.cpp
-// Functions: 0x004d8c78 to 0x004d91b5, 11 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tAntiDroneRack.h"
+
+extern unsigned char g_00855ae8[];
+
+// FUNCTION: STARFLEETOP 0x004d8f59
+float tAntiDroneRack::vfunction118(unsigned char param_1)
+{
+	if (param_1 >= 4)
+		return 0.0f;
+	return g_00855ae8[param_1];
+}

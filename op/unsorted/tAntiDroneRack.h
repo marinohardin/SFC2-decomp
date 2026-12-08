@@ -14,6 +14,8 @@ public:
 	// 0x004d8c78: (owner, a four-integer value), as tPlasmaLauncher's.
 	tAntiDroneRack(int param_1, fn_004e1e99_arg* param_2);
 
+	virtual float vfunction118(unsigned char param_1);
+
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x4a8 - 0x14c];
 };
