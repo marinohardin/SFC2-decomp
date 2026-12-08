@@ -15,6 +15,52 @@ int tDisruptorTube::vfunction146()
 	return tBaseWeapon::vfunction146() * 4;
 }
 
+// HYPOTHESIS: byte tables with nine columns, as indexed by 0x004d9ca6.
+extern unsigned char g_00855ca4[][9];
+extern unsigned char g_00855cdc[][9];
+extern unsigned char g_00855d14[][9];
+extern unsigned char g_00855d4c[][9];
+extern unsigned char g_00855d84[][9];
+extern unsigned char g_00855dbc[][9];
+extern unsigned char g_00855df4[][9];
+extern unsigned char g_00855e2c[][9];
+extern unsigned char g_00855e64[][9];
+
+// FUNCTION: STARFLEETOP 0x004d9e47
+float tDisruptorTube::vfunction116(unsigned char param_1)
+{
+	switch (field_f8)
+	{
+	case 0x17:
+		if (field_fc == 0)
+			return g_00855ca4[5][param_1];
+		if (field_fc == 1)
+			return g_00855d14[5][param_1];
+		break;
+	case 0x18:
+		if (field_fc == 0)
+			return g_00855d4c[5][param_1];
+		if (field_fc == 1)
+			return g_00855d84[5][param_1];
+		break;
+	case 0x19:
+		if (field_fc == 0)
+			return g_00855dbc[5][param_1];
+		if (field_fc == 1)
+			return g_00855df4[5][param_1];
+		break;
+	case 0x1a:
+		if (field_fc == 0)
+			return g_00855e2c[5][param_1];
+		if (field_fc == 1)
+			return g_00855e64[5][param_1];
+		break;
+	case 0x1b:
+		return g_00855cdc[5][param_1];
+	}
+	return 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x004da0ba
 float tDisruptorTube::vfunction119()
 {
