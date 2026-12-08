@@ -507,7 +507,7 @@
 <rect x="735.5" y="116.7" width="19.3" height="19.5" fill="#333633"><title>unsorted/fn_00618000.cpp: 0.0% of 1,755 bytes</title></rect>
 <rect x="754.8" y="116.7" width="19.3" height="19.5" fill="#344334"><title>unsorted/fn_006ABEB0.cpp: 14.9% of 1,755 bytes</title></rect>
 <rect x="774.2" y="116.7" width="19.3" height="19.5" fill="#333933"><title>unsorted/fn_0050A710.cpp: 3.0% of 1,752 bytes</title></rect>
-<rect x="793.5" y="116.7" width="19.3" height="19.5" fill="#343e34"><title>unsorted/tPPD.cpp: 8.6% of 1,751 bytes</title></rect>
+<rect x="793.5" y="116.7" width="19.3" height="19.5" fill="#365536"><title>unsorted/tPPD.cpp: 34.8% of 1,751 bytes</title></rect>
 <rect x="812.8" y="116.7" width="19.3" height="19.5" fill="#333833"><title>unsorted/fn_004BC000.cpp: 2.5% of 1,749 bytes</title></rect>
 <rect x="832.0" y="116.7" width="19.2" height="19.5" fill="#333633"><title>unsorted/fn_00557000.cpp: 0.0% of 1,743 bytes</title></rect>
 <rect x="851.2" y="116.7" width="19.2" height="19.5" fill="#333633"><title>unsorted/fn_0071C000.cpp: 0.0% of 1,743 bytes</title></rect>
@@ -520,7 +520,7 @@
 <rect x="521.4" y="136.2" width="18.7" height="19.6" fill="#333633"><title>unsorted/fn_0060B7F4.cpp: 0.0% of 1,707 bytes</title></rect>
 <rect x="521.4" y="155.8" width="18.7" height="19.6" fill="#333633"><title>unsorted/fn_00431000.cpp: 0.0% of 1,702 bytes</title></rect>
 <rect x="521.4" y="175.4" width="18.7" height="19.5" fill="#333633"><title>unsorted/fn_005A9544.cpp: 0.0% of 1,700 bytes</title></rect>
-<rect x="521.4" y="194.9" width="18.7" height="19.5" fill="#333a33"><title>unsorted/tPhotonTube.cpp: 4.0% of 1,696 bytes</title></rect>
+<rect x="521.4" y="194.9" width="18.7" height="19.5" fill="#386638"><title>unsorted/tPhotonTube.cpp: 54.2% of 1,696 bytes</title></rect>
 <rect x="521.4" y="214.4" width="18.7" height="19.5" fill="#333633"><title>unsorted/fn_00673000.cpp: 0.0% of 1,695 bytes</title></rect>
 <rect x="521.4" y="233.9" width="18.7" height="19.4" fill="#00d000"><title>unsorted/fn_005E2501.cpp: 100.0% of 1,692 bytes</title></rect>
 <rect x="521.4" y="253.3" width="18.7" height="19.4" fill="#333633"><title>unsorted/fn_007368B5.cpp: 0.0% of 1,692 bytes</title></rect>
@@ -571,7 +571,7 @@
 <rect x="540.1" y="211.5" width="17.8" height="18.8" fill="#333633"><title>unsorted/fn_00698000.cpp: 0.0% of 1,558 bytes</title></rect>
 <rect x="540.1" y="230.4" width="17.8" height="18.8" fill="#333933"><title>unsorted/fn_005D3C8B.cpp: 3.6% of 1,556 bytes</title></rect>
 <rect x="540.1" y="249.2" width="17.8" height="18.8" fill="#343e34"><title>unsorted/nAsyncMapProcedures__tTurnBreak.cpp: 9.4% of 1,553 bytes</title></rect>
-<rect x="540.1" y="267.9" width="17.8" height="18.7" fill="#354835"><title>unsorted/tHeavyPhotonTube.cpp: 20.5% of 1,549 bytes</title></rect>
+<rect x="540.1" y="267.9" width="17.8" height="18.7" fill="#386538"><title>unsorted/tHeavyPhotonTube.cpp: 52.9% of 1,549 bytes</title></rect>
 <rect x="540.1" y="286.6" width="17.8" height="18.7" fill="#333a33"><title>unsorted/tFx_FusionCannon.cpp: 3.9% of 1,546 bytes</title></rect>
 <rect x="540.1" y="305.3" width="17.8" height="18.6" fill="#333633"><title>unsorted/fn_0049C000.cpp: 0.0% of 1,537 bytes</title></rect>
 <rect x="540.1" y="323.9" width="17.8" height="18.6" fill="#333933"><title>unsorted/fn_004BE000.cpp: 3.4% of 1,537 bytes</title></rect>
@@ -3315,7 +3315,7 @@
 <rect x="1127.2" y="1.0" width="71.8" height="101.0" fill="#3c8a3c"><title>Tiger/taudiochannel.cpp: 94.8% of 34,053 bytes</title></rect>
 <rect x="986.7" y="102.0" width="85.7" height="81.8" fill="#3a733a"><title>Tiger/tsndmgr.cpp: 68.1% of 32,932 bytes</title></rect>
 <rect x="1072.4" y="102.0" width="74.8" height="81.8" fill="#386238"><title>Tiger/twfsys.cpp: 50.0% of 28,763 bytes</title></rect>
-<rect x="1147.2" y="102.0" width="51.8" height="81.8" fill="#3c833c"><title>Tiger/twSound.cpp: 86.7% of 19,892 bytes</title></rect>
+<rect x="1147.2" y="102.0" width="51.8" height="81.8" fill="#3c843c"><title>Tiger/twSound.cpp: 87.1% of 19,892 bytes</title></rect>
 <rect x="986.7" y="183.8" width="50.8" height="69.7" fill="#3d8d3d"><title>Tiger/tgfsys.cpp: 98.2% of 16,619 bytes</title></rect>
 <rect x="986.7" y="253.4" width="50.8" height="64.1" fill="#3c873c"><title>Tiger/twmemory.cpp: 91.0% of 15,295 bytes</title></rect>
 <rect x="1037.4" y="183.8" width="55.4" height="51.5" fill="#3b803b"><title>Tiger/tpaging.cpp: 82.7% of 13,420 bytes</title></rect>
@@ -3507,7 +3507,7 @@
 <rect x="1088.4" y="530.4" width="5.3" height="5.4" fill="#00d000"><title>Source/MetaClient/MetaClientNews/MetaClientNewsPanel.cpp: 100.0% of 139 bytes</title></rect>
 </g>
 <g><title>Meta/MetaDatabase</title>
-<rect x="986.7" y="537.8" width="32.7" height="61.2" fill="#3b813b"><title>Meta/MetaDatabase/AsyncDatabaseProcedures/Single/AsyncDBSingle.cpp: 84.0% of 9,736 bytes</title></rect>
+<rect x="986.7" y="537.8" width="32.7" height="61.2" fill="#3b813b"><title>Meta/MetaDatabase/AsyncDatabaseProcedures/Single/AsyncDBSingle.cpp: 84.2% of 9,736 bytes</title></rect>
 <rect x="1019.4" y="537.8" width="21.8" height="28.0" fill="#3d8f3d"><title>Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBShipProc/AsyncDatabaseProcedure_TransactionUpdateStores.cpp: 100.0% of 2,969 bytes</title></rect>
 <rect x="1019.4" y="565.8" width="21.8" height="19.6" fill="#3d8c3d"><title>Meta/MetaDatabase/StoredProcedures/MapProcedures/MetaMapDataRequest.cpp: 97.1% of 2,083 bytes</title></rect>
 <rect x="1019.4" y="585.4" width="21.8" height="13.6" fill="#396a39"><title>Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBShipProc/AsyncDatabaseProcedure_RepairShips.cpp: 58.3% of 1,440 bytes</title></rect>

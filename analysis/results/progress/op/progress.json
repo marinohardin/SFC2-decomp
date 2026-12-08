@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-12-08T19:13:22Z",
+ "generated_at": "2026-12-08T22:31:41Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "b5ab1a3a34d041cb3c352c1c45172cafaf1e8af95996115451f115e4330ad0a6"
+   "sha256": "3f3af0af21ea4223beb98f3307b559bbc90b74d3140b8758391a274cbbcd60f4"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "443d9b5ed6717b0bf334e95c5b91c743283ff46df3518f6efa927a856bf692b9"
+   "sha256": "31bc68adfac695876ab6a6c28e04880c70ca9f89e62b3ad124f000f44b0782aa"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 6660,
-     "pct_functions": 28.8674,
-     "function_bytes": 666401,
+     "functions": 6676,
+     "pct_functions": 28.9368,
+     "function_bytes": 668694,
      "funclet_bytes": 17011,
-     "bytes": 683412,
-     "pct_bytes": 19.6731,
-     "pct_text": 18.2149
+     "bytes": 685705,
+     "pct_bytes": 19.7391,
+     "pct_text": 18.276
     },
     "functional": {
      "functions": 0,
@@ -102,13 +102,13 @@
      "pct_text": 0.0
     },
     "partial": {
-     "functions": 512,
-     "pct_functions": 2.2192,
-     "function_bytes": 174680,
+     "functions": 514,
+     "pct_functions": 2.2279,
+     "function_bytes": 174298,
      "funclet_bytes": 9364,
-     "bytes": 184044,
-     "pct_bytes": 5.298,
-     "pct_text": 4.9053
+     "bytes": 183662,
+     "pct_bytes": 5.287,
+     "pct_text": 4.8951
     },
     "lifted": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 15899,
-     "pct_functions": 68.9134,
-     "function_bytes": 2465219,
+     "functions": 15881,
+     "pct_functions": 68.8353,
+     "function_bytes": 2463308,
      "funclet_bytes": 141166,
-     "bytes": 2606385,
-     "pct_bytes": 75.0289,
-     "pct_text": 69.4677
+     "bytes": 2604474,
+     "pct_bytes": 74.9739,
+     "pct_text": 69.4168
     }
    },
    "named": {
@@ -161,28 +161,28 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 1069,
-     "function_bytes": 86064,
-     "pct_functions": 4.6335
+     "functions": 1051,
+     "function_bytes": 83464,
+     "pct_functions": 4.5555
     },
     "rtti-class": {
-     "functions": 6604,
-     "function_bytes": 918184,
-     "pct_functions": 28.6247
+     "functions": 6607,
+     "function_bytes": 918303,
+     "pct_functions": 28.6377
     },
     "none": {
-     "functions": 12360,
-     "function_bytes": 1716510,
-     "pct_functions": 53.5738
+     "functions": 12375,
+     "function_bytes": 1718991,
+     "pct_functions": 53.6388
     }
    },
    "named_real_symbol": {
-    "functions": 4107,
-    "pct_functions": 17.8016
+    "functions": 4089,
+    "pct_functions": 17.7235
    },
    "named_with_class": {
-    "functions": 10711,
-    "pct_functions": 46.4262
+    "functions": 10696,
+    "pct_functions": 46.3612
    }
   },
   "game": {
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 6656,
-     "pct_functions": 30.0307,
-     "function_bytes": 666289,
+     "functions": 6672,
+     "pct_functions": 30.1029,
+     "function_bytes": 668582,
      "funclet_bytes": 17011,
-     "bytes": 683300,
-     "pct_bytes": 20.5146
+     "bytes": 685593,
+     "pct_bytes": 20.5834
     },
     "functional": {
      "functions": 0,
@@ -208,12 +208,12 @@
      "pct_bytes": 0.0
     },
     "partial": {
-     "functions": 512,
-     "pct_functions": 2.3101,
-     "function_bytes": 174680,
+     "functions": 514,
+     "pct_functions": 2.3191,
+     "function_bytes": 174298,
      "funclet_bytes": 9364,
-     "bytes": 184044,
-     "pct_bytes": 5.5255
+     "bytes": 183662,
+     "pct_bytes": 5.5141
     },
     "lifted": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 14996,
-     "pct_functions": 67.6593,
-     "function_bytes": 2330475,
+     "functions": 14978,
+     "pct_functions": 67.5781,
+     "function_bytes": 2328564,
      "funclet_bytes": 132981,
-     "bytes": 2463456,
-     "pct_bytes": 73.9599
+     "bytes": 2461545,
+     "pct_bytes": 73.9025
     }
    },
    "named": {
@@ -264,28 +264,28 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 1069,
-     "function_bytes": 86064,
-     "pct_functions": 4.8231
+     "functions": 1051,
+     "function_bytes": 83464,
+     "pct_functions": 4.7419
     },
     "rtti-class": {
-     "functions": 6270,
-     "function_bytes": 874607,
-     "pct_functions": 28.2891
+     "functions": 6273,
+     "function_bytes": 874726,
+     "pct_functions": 28.3027
     },
     "none": {
-     "functions": 12359,
-     "function_bytes": 1716482,
-     "pct_functions": 55.7616
+     "functions": 12374,
+     "function_bytes": 1718963,
+     "pct_functions": 55.8293
     }
    },
    "named_real_symbol": {
-    "functions": 3535,
-    "pct_functions": 15.9493
+    "functions": 3517,
+    "pct_functions": 15.8681
    },
    "named_with_class": {
-    "functions": 9805,
-    "pct_functions": 44.2384
+    "functions": 9790,
+    "pct_functions": 44.1707
    }
   }
  },
@@ -10565,12 +10565,24 @@
    "name": "tHeavyPhotonTube::vfunction133"
   },
   {
+   "address": "004e015b",
+   "name": "tHeavyPhotonTube::vfunction114"
+  },
+  {
+   "address": "004e0248",
+   "name": "tHeavyPhotonTube::vfunction118"
+  },
+  {
    "address": "004e02ef",
    "name": "tHeavyPhotonTube::vfunction119"
   },
   {
    "address": "004e02f6",
    "name": "tHeavyPhotonTube::vfunction120"
+  },
+  {
+   "address": "004e0442",
+   "name": "tHeavyPhotonTube::vfunction65"
   },
   {
    "address": "004e08ce",
@@ -11121,12 +11133,36 @@
    "name": "tPhX_Creator::vfunction2"
   },
   {
+   "address": "004e65a5",
+   "name": "tPhotonTube::vfunction23"
+  },
+  {
+   "address": "004e6751",
+   "name": "tPhotonTube::vfunction114"
+  },
+  {
+   "address": "004e6813",
+   "name": "tPhotonTube::vfunction116"
+  },
+  {
+   "address": "004e68a6",
+   "name": "tPhotonTube::vfunction118"
+  },
+  {
    "address": "004e69a0",
    "name": "tPhotonTube::vfunction119"
   },
   {
    "address": "004e69a7",
    "name": "tPhotonTube::vfunction120"
+  },
+  {
+   "address": "004e6aff",
+   "name": "tPhotonTube::vfunction65"
+  },
+  {
+   "address": "004e6bed",
+   "name": "tPhotonTube::vfunction143"
   },
   {
    "address": "004e7062",
@@ -11385,6 +11421,10 @@
    "name": "tPlasmaDRackTube12::vfunction2"
   },
   {
+   "address": "004ea5d7",
+   "name": "tPPD::vfunction23"
+  },
+  {
    "address": "004ea993",
    "name": "tPPD::vfunction114"
   },
@@ -11399,6 +11439,18 @@
   {
    "address": "004eaa05",
    "name": "tPPD::vfunction148"
+  },
+  {
+   "address": "004eab22",
+   "name": "tPPD::vfunction65"
+  },
+  {
+   "address": "004eabf6",
+   "name": "tPPD::vfunction142"
+  },
+  {
+   "address": "004eac4d",
+   "name": "tPPD::vfunction143"
   },
   {
    "address": "004eb1f3",
@@ -15165,8 +15217,16 @@
    "name": "nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction23"
   },
   {
+   "address": "0056d9cb",
+   "name": "FUN_0056d9cb"
+  },
+  {
    "address": "0056d9d3",
    "name": "nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction24"
+  },
+  {
+   "address": "0056db22",
+   "name": "FUN_0056db22"
   },
   {
    "address": "0056db2a",
@@ -21781,6 +21841,10 @@
    "name": "twStandardSoundChannel::mDuplicateSoundChannel"
   },
   {
+   "address": "00644110",
+   "name": "twStandardSoundChannel::mDoFillSelection"
+  },
+  {
    "address": "00644380",
    "name": "twStandardSoundChannel::mAddActiveSoundChannel"
   },
@@ -27496,6 +27560,14 @@
    "name": "tHeavyPhotonTube::vfunction124"
   },
   {
+   "address": "004e04e2",
+   "name": "tHeavyPhotonTube::vfunction142"
+  },
+  {
+   "address": "004e0534",
+   "name": "tHeavyPhotonTube::vfunction143"
+  },
+  {
    "address": "004e0c03",
    "name": "tHellbore::vfunction114"
   },
@@ -27510,6 +27582,10 @@
   {
    "address": "004e5e83",
    "name": "FUN_004e5e83"
+  },
+  {
+   "address": "004e6b9f",
+   "name": "tPhotonTube::vfunction142"
   },
   {
    "address": "004e83ab",
@@ -28614,10 +28690,6 @@
   {
    "address": "00643b30",
    "name": "twStandardSoundChannel::mAddSoundChannel"
-  },
-  {
-   "address": "00644110",
-   "name": "twStandardSoundChannel::mDoFillSelection"
   },
   {
    "address": "00646010",
