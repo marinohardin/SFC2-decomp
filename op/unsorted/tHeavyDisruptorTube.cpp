@@ -24,6 +24,17 @@ float tHeavyDisruptorTube::vfunction116(unsigned char param_1)
 	return 0.0f;
 }
 
+// FUNCTION: STARFLEETOP 0x004dfa17
+float tHeavyDisruptorTube::vfunction118(unsigned char param_1)
+{
+	char mode = field_fc;
+	if (mode == 0)
+		return g_00856614[0][param_1];
+	if (mode == 1)
+		return g_0085664c[0][param_1];
+	return 0.0f;
+}
+
 // The original loads the separate 4.0f constant at 0x007a7564.
 extern const float g_007a7564;
 

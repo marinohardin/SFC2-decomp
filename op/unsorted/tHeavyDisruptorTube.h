@@ -16,6 +16,8 @@ public:
 
 	// 0x004df9d6, vftable offset 0x1cc.
 	virtual float vfunction116(unsigned char param_1);
+	// 0x004dfa17, vftable offset 0x1d4.
+	virtual float vfunction118(unsigned char param_1);
 	// 0x004df7ca, vftable offset 0x1d8.
 	virtual float vfunction119();
 
