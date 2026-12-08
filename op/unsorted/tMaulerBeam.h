@@ -16,6 +16,8 @@ public:
 
 	virtual float vfunction143(char, unsigned char);
 
+	virtual float vfunction142(char, unsigned char);
+
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x478 - 0x14c];
 };
