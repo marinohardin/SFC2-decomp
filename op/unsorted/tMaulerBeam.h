@@ -18,8 +18,12 @@ public:
 
 	virtual float vfunction142(char, unsigned char);
 
+	virtual float vfunction135(unsigned char);
+
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x478 - 0x14c];
+	char pad14c[0x470 - 0x14c];
+	float field_470;
+	char pad474[0x478 - 0x474];
 };
 
 typedef char tMaulerBeam_size_is_0x478[ sizeof( tMaulerBeam ) == 0x478 ? 1 : -1 ];

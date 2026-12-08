@@ -14,3 +14,9 @@ float tMaulerBeam::vfunction142(char, unsigned char)
 {
 	return g_007a7d30;
 }
+
+// FUNCTION: STARFLEETOP 0x004e1816
+float tMaulerBeam::vfunction135(unsigned char)
+{
+	return field_470;
+}
