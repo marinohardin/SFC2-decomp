@@ -16,6 +16,8 @@ public:
 
 	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
 
+	// 0x004df817, vftable offset 0x100.
+	virtual void vfunction65(char param_1);
 	// 0x004df9d6, vftable offset 0x1cc.
 	virtual float vfunction116(unsigned char param_1);
 	// 0x004dfa17, vftable offset 0x1d4.

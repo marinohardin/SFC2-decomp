@@ -21,6 +21,37 @@ float tHeavyDisruptorTube::vfunction119()
 extern float g_00795bf4;
 extern float g_007961a8;
 
+extern float g_007959c8;
+extern float g_007977c0;
+
+// FUNCTION: STARFLEETOP 0x004df817
+void tHeavyDisruptorTube::vfunction65(char param_1)
+{
+	char previousMode = field_fc;
+	float multiplier = 0.0f;
+	float level;
+	field_fc = param_1;
+	switch ((unsigned char)param_1)
+	{
+	case 0:
+		if (previousMode == 1)
+			multiplier = g_007959c8;
+		level = g_00795bf4;
+		break;
+	case 1:
+		if (previousMode == 0)
+			multiplier = g_007977c0;
+		level = g_007961a8;
+		break;
+	default:
+		goto update;
+	}
+	field_d4 = field_38 = level;
+update:
+	vfunction126(multiplier);
+	vfunction124(field_e8);
+}
+
 // FUNCTION: STARFLEETOP 0x004df88b
 float tHeavyDisruptorTube::vfunction142(char param_1, unsigned char param_2)
 {
