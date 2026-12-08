@@ -7,13 +7,15 @@
 
 #include "unsorted/tBaseWeapon.h"
 
-// HYPOTHESIS: only what the creators use is declared; the slots they call are tBaseWeapon's.
+// HYPOTHESIS: partial class layout recovered from the creator and vftable.
 class tHeavyDisruptorTube : public tBaseWeapon
 {
 public:
 	// 0x004df63f: (owner, a four-integer value), as tPlasmaLauncher's.
 	tHeavyDisruptorTube(int param_1, fn_004e1e99_arg* param_2);
 
+	// 0x004df9d6, vftable offset 0x1cc.
+	virtual float vfunction116(unsigned char param_1);
 	// 0x004df7ca, vftable offset 0x1d8.
 	virtual float vfunction119();
 

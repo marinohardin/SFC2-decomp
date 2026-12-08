@@ -9,6 +9,21 @@ float tHeavyDisruptorTube::vfunction119()
 	return g_007a7560;
 }
 
+// HYPOTHESIS: byte tables with nine columns, as indexed by 0x004df961.
+extern unsigned char g_00856614[][9];
+extern unsigned char g_0085664c[][9];
+
+// FUNCTION: STARFLEETOP 0x004df9d6
+float tHeavyDisruptorTube::vfunction116(unsigned char param_1)
+{
+	char mode = field_fc;
+	if (mode == 0)
+		return g_00856614[5][param_1];
+	if (mode == 1)
+		return g_0085664c[5][param_1];
+	return 0.0f;
+}
+
 // The original loads the separate 4.0f constant at 0x007a7564.
 extern const float g_007a7564;
 
