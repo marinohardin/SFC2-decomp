@@ -30,3 +30,22 @@ float tHellbore::vfunction142(char param_1, unsigned char param_2)
 	}
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x004e0bb5
+float tHellbore::vfunction143(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 0:
+		result = g_00797558;
+		break;
+	case 1:
+		result = g_00798018;
+		break;
+	}
+	return result;
+}
