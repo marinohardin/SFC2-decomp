@@ -31,15 +31,20 @@ public:
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x470 - 0x14c];
 	unsigned char field_470;
-	char pad471[0x484 - 0x471];
+	char pad471[0x474 - 0x471];
+	long field_474;
+	char pad478[0x47c - 0x478];
+	long field_47c;
+	long field_480;
 	// Initialized as four consecutive floats by 0x004dacb8.
 	float field_484[4];
 	char pad494[0x4b4 - 0x494];
 	// HYPOTHESIS: set by the creators: 1.0f, 0.5f or 2.0f.
 	float field_4b4;
 	// HYPOTHESIS: set by the creators from the table at 0x0079e0d0, or to 1 by the fighter ones.
-	int field_4b8;
-	char pad4bc[0x4c0 - 0x4bc];
+	long field_4b8;
+	unsigned char field_4bc;
+	char pad4bd[0x4c0 - 0x4bd];
 };
 
 typedef char tDroneRack_size_is_0x4c0[ sizeof( tDroneRack ) == 0x4c0 ? 1 : -1 ];
