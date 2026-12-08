@@ -1,7 +1,16 @@
 #include "unsorted/tMaulerBeam.h"
+#include "unsorted/fn_0040ce21_type.h"
 
 extern const float g_007a7d2c;
 extern const float g_007a7d30;
+
+// FUNCTION: STARFLEETOP 0x004e1652
+unsigned tMaulerBeam::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tMaulerBeam::mStreamOutSystemSpecificData");
+
+	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
 
 // FUNCTION: STARFLEETOP 0x004e173e
 void tMaulerBeam::vfunction65(char)
