@@ -340,6 +340,13 @@ def test_a_scope_with_template_arguments_is_kept_in_the_name():
     assert manifest.is_constructor_or_destructor('tBox<std::pair<T, int> >::tBox')
     assert manifest.is_constructor_or_destructor('tHolder<tShip, const nData::tID&>::~tHolder')
     assert not manifest.is_constructor_or_destructor('tHolder<tShip, const nData::tID&>::mRun')
+    # An operator named by `<` or `>` in a template scope; a class nested in an instance.
+    assert manifest.parse_signature('bool tBox<int>::operator<( const tBox<int>& other ) const') == (
+        'bool', 'tBox<int>::operator<', ('const tBox<int>&',), ('other',), True, None)
+    assert manifest.parse_signature('template<> bool tBox< int >::operator>( int v )') == (
+        'bool', 'tBox<int>::operator>', ('int',), ('v',), False, None)
+    assert manifest.template_instance('tBox<int>::tInner::mRun')
+    assert not manifest.template_instance('tBox::tInner::mRun')
 
 
 TEMPLATE_SOURCE = SOURCE + '''
@@ -381,6 +388,14 @@ def test_a_template_specializations_members_keep_their_class_and_are_lifted_only
         '8', 'tTestHolder<tTestShip, const nTest::tID&>::mCount() const', 'Test/TestShip.cpp', 'vc6']
     text = (tmp_path / 'out' / 'override.cpp').read_text()
     assert 'sub_00401500' not in text and 'sub_00401600' not in text and 'sub_00401650' not in text
+
+
+def test_a_template_claim_not_recorded_exact_is_partial(tmp_path):
+    game, csv = make_tree(tmp_path, source=TEMPLATE_SOURCE)
+    csv.write_text(TEMPLATE_CSV)
+    write_matched(tmp_path, EXACT, partial=(('0x00401650', 40.0),))
+    assert run(tmp_path, game, csv) == 0
+    assert manifest_rows(tmp_path)['0x00401650'][3] == 'partial'
 
 
 def test_an_explicit_specialization_of_a_free_function_is_lifted_only(tmp_path):
