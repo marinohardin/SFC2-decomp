@@ -16,11 +16,16 @@ public:
 
 	// 0x004da0ba, vftable offset 0x1d8.
 	virtual float vfunction119();
+	// 0x004da0c1, vftable offset 0x1dc.
+	virtual float vfunction120(unsigned char param_1);
 	// 0x004d9bf4, vftable offset 0x244.
 	virtual int vfunction146();
 
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x478 - 0x14c];
+	char pad14c[0x470 - 0x14c];
+	// HYPOTHESIS: exclusive upper bound for vfunction120's argument.
+	unsigned char field_470;
+	char pad471[0x478 - 0x471];
 };
 
 typedef char tDisruptorTube_size_is_0x478[ sizeof( tDisruptorTube ) == 0x478 ? 1 : -1 ];
