@@ -6748,16 +6748,16 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dffc4	function	tHeavyPhotonTube::tHeavyPhotonTube	tHeavyPhotonTube	??0tHeavyPhotonTube@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004e0094	function	fn_004e0094	tHeavyPhotonTube	?vfunction124@tHeavyPhotonTube@@UAEXH@Z	claim		none
 0x004e00de	function	fn_004e00de	tHeavyPhotonTube	?vfunction133@tHeavyPhotonTube@@UAEHXZ	claim		none
-0x004e015b	function	fn_004e015b	tHeavyPhotonTube				vtable
+0x004e015b	function	fn_004e015b	tHeavyPhotonTube	?vfunction114@tHeavyPhotonTube@@UAEMEHH@Z	claim		none
 0x004e01e6	function	fn_004e01e6	tHeavyPhotonTube				vtable
-0x004e0248	function	fn_004e0248	tHeavyPhotonTube				vtable
+0x004e0248	function	fn_004e0248	tHeavyPhotonTube	?vfunction118@tHeavyPhotonTube@@UAEME@Z	claim		none
 0x004e02aa	function	fn_004e02aa	tHeavyPhotonTube				vtable
 0x004e02ef	function	fn_004e02ef	tHeavyPhotonTube	?vfunction119@tHeavyPhotonTube@@UAEMXZ	claim		none
 0x004e02f6	function	fn_004e02f6	tHeavyPhotonTube	?vfunction120@tHeavyPhotonTube@@UAEME@Z	claim		none
 0x004e0327	function	fn_004e0327	tHeavyPhotonTube				vtable
-0x004e0442	function	fn_004e0442	tHeavyPhotonTube				vtable
-0x004e04e2	function	fn_004e04e2	tHeavyPhotonTube				vtable
-0x004e0534	function	fn_004e0534	tHeavyPhotonTube				vtable
+0x004e0442	function	fn_004e0442	tHeavyPhotonTube	?vfunction65@tHeavyPhotonTube@@UAEXD@Z	claim		none
+0x004e04e2	function	fn_004e04e2	tHeavyPhotonTube	?vfunction142@tHeavyPhotonTube@@UAEMDE@Z	claim		none
+0x004e0534	function	fn_004e0534	tHeavyPhotonTube	?vfunction143@tHeavyPhotonTube@@UAEMDE@Z	claim		none
 0x004e0586	function	fn_004e0586					none
 0x004e06cc	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
 0x004e0819	function	fn_004e0819					none
@@ -6970,19 +6970,19 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e64d4	function	fn_004e64d4	tPhX_Creator	?vfunction3@tPhX_Creator@@UAEPADXZ	claim		none
 0x004e64da	function	fn_004e64da	tPhX_Creator	?vfunction2@tPhX_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e6567	function	fn_004e6567					none
-0x004e65a5	function	fn_004e65a5	tPhotonTube				vtable
+0x004e65a5	function	tPhotonTube::mStreamOutSystemSpecificData	tPhotonTube	?mStreamOutSystemSpecificData@tPhotonTube@@UAEIAAVtSFCStream@@II@Z	claim		claim
 0x004e65ea	function	tPhotonTube::tPhotonTube	tPhotonTube	??0tPhotonTube@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004e66ba	function	fn_004e66ba	tPhotonTube				vtable
-0x004e6751	function	fn_004e6751	tPhotonTube				vtable
-0x004e6813	function	fn_004e6813	tPhotonTube				vtable
-0x004e68a6	function	fn_004e68a6	tPhotonTube				vtable
+0x004e6751	function	fn_004e6751	tPhotonTube	?vfunction114@tPhotonTube@@UAEMEHH@Z	claim		none
+0x004e6813	function	fn_004e6813	tPhotonTube	?vfunction116@tPhotonTube@@UAEME@Z	claim		none
+0x004e68a6	function	fn_004e68a6	tPhotonTube	?vfunction118@tPhotonTube@@UAEME@Z	claim		none
 0x004e6939	function	fn_004e6939	tPhotonTube				vtable
 0x004e69a0	function	fn_004e69a0	tPhotonTube	?vfunction119@tPhotonTube@@UAEMXZ	claim		none
 0x004e69a7	function	fn_004e69a7	tPhotonTube	?vfunction120@tPhotonTube@@UAEME@Z	claim		none
 0x004e69e4	function	fn_004e69e4	tPhotonTube				vtable
-0x004e6aff	function	fn_004e6aff	tPhotonTube				vtable
-0x004e6b9f	function	fn_004e6b9f	tPhotonTube				vtable
-0x004e6bed	function	fn_004e6bed	tPhotonTube				vtable
+0x004e6aff	function	fn_004e6aff	tPhotonTube	?vfunction65@tPhotonTube@@UAEXD@Z	claim		none
+0x004e6b9f	function	fn_004e6b9f	tPhotonTube	?vfunction142@tPhotonTube@@UAEMDE@Z	claim		none
+0x004e6bed	function	fn_004e6bed	tPhotonTube	?vfunction143@tPhotonTube@@UAEMDE@Z	claim		none
 0x004e6c3f	function	fn_004e6c3f					none
 0x004e6dc6	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
 0x004e6f66	function	fn_004e6f66					none
@@ -7083,7 +7083,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ea4ed	function	tPlasmaDRackTube12::tPlasmaDRackTube12	tPlasmaDRackTube12	??0tPlasmaDRackTube12@@QAE@XZ	claim		claim
 0x004ea4ff	function	fn_004ea4ff	tPlasmaDRackTube12	?vfunction3@tPlasmaDRackTube12@@UAEPADXZ	claim		none
 0x004ea505	function	fn_004ea505	tPlasmaDRackTube12	?vfunction2@tPlasmaDRackTube12@@UAEPAVtBaseWeapon@@HH@Z	claim		none
-0x004ea5d7	function	fn_004ea5d7	tPPD				vtable
+0x004ea5d7	function	tPPD::mStreamOutSystemSpecificData	tPPD	?mStreamOutSystemSpecificData@tPPD@@UAEIAAVtSFCStream@@II@Z	claim		claim
 0x004ea61c	function	tPPD::tPPD	tPPD	??0tPPD@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004ea712	function	fn_004ea712					none
 0x004ea775	function	fn_004ea775	tPPD				vtable
@@ -7094,9 +7094,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ea9df	function	fn_004ea9df	tPPD	?vfunction118@tPPD@@UAEME@Z	claim		none
 0x004eaa05	function	fn_004eaa05	tPPD	?vfunction148@tPPD@@UAEXXZ	claim		none
 0x004eaa2a	function	fn_004eaa2a	tPPD				vtable
-0x004eab22	function	fn_004eab22	tPPD				vtable
-0x004eabf6	function	fn_004eabf6	tPPD				vtable
-0x004eac4d	function	fn_004eac4d	tPPD				vtable
+0x004eab22	function	fn_004eab22	tPPD	?vfunction65@tPPD@@UAEXD@Z	claim		none
+0x004eabf6	function	fn_004eabf6	tPPD	?vfunction142@tPPD@@UAEMDE@Z	claim		none
+0x004eac4d	function	fn_004eac4d	tPPD	?vfunction143@tPPD@@UAEMDE@Z	claim		none
 0x004eaca8	function	fn_004eaca8					none
 0x004eafa6	function	fn_004eafa6					none
 0x004eb095	function	tNetMsg_kCreatePPDFire::~tNetMsg_kCreatePPDFire	tNetMsg_kCreatePPDFire				rtti
@@ -11074,9 +11074,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0056d81a	function	fn_0056d81a	nAsyncDatabaseProcedure::tAsyncDatabaseSingle	?vfunction21@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXPAV?$vector@VtNotify@@V?$allocator@VtNotify@@@std@@@std@@@Z	claim		none
 0x0056d874	function	fn_0056d874	nAsyncDatabaseProcedure::tAsyncDatabaseSingle	?vfunction22@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXVtID@nDatabase@@PAV?$vector@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@@Z	claim		none
 0x0056d91b	function	fn_0056d91b	nAsyncDatabaseProcedure::tAsyncDatabaseSingle	?vfunction23@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXABVtDetailTime@tNewsStory@@PAV?$vector@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@@Z	claim		none
-0x0056d9cb	function	fn_0056d9cb					none
+0x0056d9cb	function	fn_0056d9cb		??1?$tMemberEval@VtNewsStory@@VtDetailTime@1@U?$less@VtDetailTime@tNewsStory@@@std@@@nDatabase@@QAE@XZ	claim		none
 0x0056d9d3	function	fn_0056d9d3	nAsyncDatabaseProcedure::tAsyncDatabaseSingle	?vfunction24@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXVtID@nDatabase@@_NPAV?$vector@VtPreparedMissions@@V?$allocator@VtPreparedMissions@@@std@@@std@@H@Z	claim		none
-0x0056db22	function	fn_0056db22					none
+0x0056db22	function	fn_0056db22		??1?$tMemberEval@VtPreparedMissions@@VtID@nDatabase@@U?$equal_to@VtID@nDatabase@@@std@@@nDatabase@@QAE@XZ	claim		none
 0x0056db2a	function	fn_0056db2a	nAsyncDatabaseProcedure::tAsyncDatabaseSingle	?vfunction25@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXPAVtCampaignInfo@@@Z	claim		none
 0x0056dbe5	function	fn_0056dbe5	nAsyncDatabaseProcedure::tAsyncDatabaseSingle	?vfunction26@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXPAVtServCharacter@@0@Z	claim		none
 0x0056dc5e	function	fn_0056dc5e	nAsyncDatabaseProcedure::tAsyncDatabaseSingle	?vfunction27@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXPAV?$vector@VtMetaMapHex@@V?$allocator@VtMetaMapHex@@@std@@@std@@@Z	claim		none

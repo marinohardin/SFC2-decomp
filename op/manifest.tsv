@@ -2695,8 +2695,13 @@ address	size	symbol	source	modes	decorated
 0x004dff7f	68	tHeavyPhotonTube::mStreamOutSystemSpecificData(tSFCStream &,unsigned aFlags,unsigned mode)	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?mStreamOutSystemSpecificData@tHeavyPhotonTube@@UAEIAAVtSFCStream@@II@Z
 0x004e0094	74	tHeavyPhotonTube::vfunction124(int)	unsorted/tHeavyPhotonTube.cpp	partial	?vfunction124@tHeavyPhotonTube@@UAEXH@Z
 0x004e00de	125	tHeavyPhotonTube::vfunction133()	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction133@tHeavyPhotonTube@@UAEHXZ
+0x004e015b	139	tHeavyPhotonTube::vfunction114(unsigned char,int,int)	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction114@tHeavyPhotonTube@@UAEMEHH@Z
+0x004e0248	98	tHeavyPhotonTube::vfunction118(unsigned char)	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction118@tHeavyPhotonTube@@UAEME@Z
 0x004e02ef	7	tHeavyPhotonTube::vfunction119()	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction119@tHeavyPhotonTube@@UAEMXZ
 0x004e02f6	49	tHeavyPhotonTube::vfunction120(unsigned char)	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction120@tHeavyPhotonTube@@UAEME@Z
+0x004e0442	160	tHeavyPhotonTube::vfunction65(char)	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction65@tHeavyPhotonTube@@UAEXD@Z
+0x004e04e2	82	tHeavyPhotonTube::vfunction142(char,unsigned char)	unsorted/tHeavyPhotonTube.cpp	partial	?vfunction142@tHeavyPhotonTube@@UAEMDE@Z
+0x004e0534	82	tHeavyPhotonTube::vfunction143(char,unsigned char)	unsorted/tHeavyPhotonTube.cpp	partial	?vfunction143@tHeavyPhotonTube@@UAEMDE@Z
 0x004e08ce	10	g_Heavy_Photon_Creator (dynamic initializer)	unsorted/fn_004E0000.cpp	vc6	
 0x004e08d8	12	g_Heavy_Photon_Creator (atexit registration)	unsorted/fn_004E0000.cpp	vc6	
 0x004e08ee	18	tHeavy_Photon_Creator::tHeavy_Photon_Creator()	unsorted/tHeavy_Photon_Creator.cpp	vc6	??0tHeavy_Photon_Creator@@QAE@XZ
@@ -2838,8 +2843,15 @@ address	size	symbol	source	modes	decorated
 0x004e64c2	18	tPhX_Creator::tPhX_Creator()	unsorted/tPhX_Creator.cpp	vc6	??0tPhX_Creator@@QAE@XZ
 0x004e64d4	6	tPhX_Creator::vfunction3()	unsorted/tPhX_Creator.cpp	vc6 guest	?vfunction3@tPhX_Creator@@UAEPADXZ
 0x004e64da	141	tPhX_Creator::vfunction2(int,int)	unsorted/tPhX_Creator.cpp	vc6 guest	?vfunction2@tPhX_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e65a5	68	tPhotonTube::mStreamOutSystemSpecificData(tSFCStream &,unsigned aFlags,unsigned mode)	unsorted/tPhotonTube.cpp	vc6 guest	?mStreamOutSystemSpecificData@tPhotonTube@@UAEIAAVtSFCStream@@II@Z
+0x004e6751	194	tPhotonTube::vfunction114(unsigned char,int,int)	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction114@tPhotonTube@@UAEMEHH@Z
+0x004e6813	147	tPhotonTube::vfunction116(unsigned char)	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction116@tPhotonTube@@UAEME@Z
+0x004e68a6	147	tPhotonTube::vfunction118(unsigned char)	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction118@tPhotonTube@@UAEME@Z
 0x004e69a0	7	tPhotonTube::vfunction119()	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction119@tPhotonTube@@UAEMXZ
 0x004e69a7	61	tPhotonTube::vfunction120(unsigned char)	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction120@tPhotonTube@@UAEME@Z
+0x004e6aff	160	tPhotonTube::vfunction65(char)	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction65@tPhotonTube@@UAEXD@Z
+0x004e6b9f	78	tPhotonTube::vfunction142(char,unsigned char)	unsorted/tPhotonTube.cpp	partial	?vfunction142@tPhotonTube@@UAEMDE@Z
+0x004e6bed	82	tPhotonTube::vfunction143(char,unsigned char)	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction143@tPhotonTube@@UAEMDE@Z
 0x004e7062	10	g_Standard_Photon_Creator (dynamic initializer)	unsorted/fn_004E7000.cpp	vc6	
 0x004e706c	12	g_Standard_Photon_Creator (atexit registration)	unsorted/fn_004E7000.cpp	vc6	
 0x004e7082	18	tStandard_Photon_Creator::tStandard_Photon_Creator()	unsorted/tStandard_Photon_Creator.cpp	vc6	??0tStandard_Photon_Creator@@QAE@XZ
@@ -2906,10 +2918,14 @@ address	size	symbol	source	modes	decorated
 0x004ea4ed	18	tPlasmaDRackTube12::tPlasmaDRackTube12()	unsorted/tPlasmaDRackTube12.cpp	vc6	??0tPlasmaDRackTube12@@QAE@XZ
 0x004ea4ff	6	tPlasmaDRackTube12::vfunction3()	unsorted/tPlasmaDRackTube12.cpp	vc6 guest	?vfunction3@tPlasmaDRackTube12@@UAEPADXZ
 0x004ea505	154	tPlasmaDRackTube12::vfunction2(int,int)	unsorted/tPlasmaDRackTube12.cpp	vc6 guest	?vfunction2@tPlasmaDRackTube12@@UAEPAVtBaseWeapon@@HH@Z
+0x004ea5d7	68	tPPD::mStreamOutSystemSpecificData(tSFCStream &,unsigned aFlags,unsigned mode)	unsorted/tPPD.cpp	vc6 guest	?mStreamOutSystemSpecificData@tPPD@@UAEIAAVtSFCStream@@II@Z
 0x004ea993	38	tPPD::vfunction114(unsigned char,int,int)	unsorted/tPPD.cpp	vc6 guest	?vfunction114@tPPD@@UAEMEHH@Z
 0x004ea9b9	38	tPPD::vfunction116(unsigned char)	unsorted/tPPD.cpp	vc6 guest	?vfunction116@tPPD@@UAEME@Z
 0x004ea9df	38	tPPD::vfunction118(unsigned char)	unsorted/tPPD.cpp	vc6 guest	?vfunction118@tPPD@@UAEME@Z
 0x004eaa05	37	tPPD::vfunction148()	unsorted/tPPD.cpp	vc6 guest	?vfunction148@tPPD@@UAEXXZ
+0x004eab22	212	tPPD::vfunction65(char)	unsorted/tPPD.cpp	vc6 guest	?vfunction65@tPPD@@UAEXD@Z
+0x004eabf6	87	tPPD::vfunction142(char,unsigned char)	unsorted/tPPD.cpp	vc6 guest	?vfunction142@tPPD@@UAEMDE@Z
+0x004eac4d	91	tPPD::vfunction143(char,unsigned char)	unsorted/tPPD.cpp	vc6 guest	?vfunction143@tPPD@@UAEMDE@Z
 0x004eb1f3	10	g_PPD_Creator (dynamic initializer)	unsorted/fn_004EB000.cpp	vc6	
 0x004eb1fd	12	g_PPD_Creator (atexit registration)	unsorted/fn_004EB000.cpp	vc6	
 0x004eb213	18	tPPD_Creator::tPPD_Creator()	unsorted/tPPD_Creator.cpp	vc6	??0tPPD_Creator@@QAE@XZ
@@ -3933,7 +3949,9 @@ address	size	symbol	source	modes	decorated
 0x0056d81a	90	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction21(std::vector<tNotify>*)	Meta/MetaDatabase/AsyncDatabaseProcedures/Single/AsyncDBSingle.cpp	vc6 guest	?vfunction21@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXPAV?$vector@VtNotify@@V?$allocator@VtNotify@@@std@@@std@@@Z
 0x0056d874	167	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction22(nDatabase::tID,std::vector<tNewsStory>*)	Meta/MetaDatabase/AsyncDatabaseProcedures/Single/AsyncDBSingle.cpp	vc6 guest	?vfunction22@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXVtID@nDatabase@@PAV?$vector@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@@Z
 0x0056d91b	176	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction23(const tNewsStory::tDetailTime&,std::vector<tNewsStory>*)	Meta/MetaDatabase/AsyncDatabaseProcedures/Single/AsyncDBSingle.cpp	vc6 guest	?vfunction23@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXABVtDetailTime@tNewsStory@@PAV?$vector@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@@Z
+0x0056d9cb	8	??1?$tMemberEval@VtNewsStory@@VtDetailTime@1@U?$less@VtDetailTime@tNewsStory@@@std@@@nDatabase@@QAE@XZ	Meta/MetaDatabase/AsyncDatabaseProcedures/Single/AsyncDBSingle.cpp	vc6	??1?$tMemberEval@VtNewsStory@@VtDetailTime@1@U?$less@VtDetailTime@tNewsStory@@@std@@@nDatabase@@QAE@XZ
 0x0056d9d3	335	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction24(nDatabase::tID,bool,std::vector<tPreparedMissions>*,int)	Meta/MetaDatabase/AsyncDatabaseProcedures/Single/AsyncDBSingle.cpp	vc6 guest	?vfunction24@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXVtID@nDatabase@@_NPAV?$vector@VtPreparedMissions@@V?$allocator@VtPreparedMissions@@@std@@@std@@H@Z
+0x0056db22	8	??1?$tMemberEval@VtPreparedMissions@@VtID@nDatabase@@U?$equal_to@VtID@nDatabase@@@std@@@nDatabase@@QAE@XZ	Meta/MetaDatabase/AsyncDatabaseProcedures/Single/AsyncDBSingle.cpp	vc6	??1?$tMemberEval@VtPreparedMissions@@VtID@nDatabase@@U?$equal_to@VtID@nDatabase@@@std@@@nDatabase@@QAE@XZ
 0x0056db2a	187	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction25(tCampaignInfo*)	Meta/MetaDatabase/AsyncDatabaseProcedures/Single/AsyncDBSingle.cpp	vc6 guest	?vfunction25@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXPAVtCampaignInfo@@@Z
 0x0056dbe5	121	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction26(tServCharacter*,tServCharacter*)	Meta/MetaDatabase/AsyncDatabaseProcedures/Single/AsyncDBSingle.cpp	vc6 guest	?vfunction26@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXPAVtServCharacter@@0@Z
 0x0056dc5e	92	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction27(std::vector<tMetaMapHex>*)	Meta/MetaDatabase/AsyncDatabaseProcedures/Single/AsyncDBSingle.cpp	vc6 guest	?vfunction27@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXPAV?$vector@VtMetaMapHex@@V?$allocator@VtMetaMapHex@@@std@@@std@@@Z
@@ -5779,7 +5797,7 @@ address	size	symbol	source	modes	decorated
 0x006434e0	201	twStandardSoundChannel::mCreate3DBuffer()	Tiger/twSound.cpp	vc6 guest	?mCreate3DBuffer@twStandardSoundChannel@@MAEEXZ
 0x006435b0	1408	twStandardSoundChannel::mDuplicateSoundChannel(long,long)	Tiger/twSound.cpp	vc6 guest	?mDuplicateSoundChannel@twStandardSoundChannel@@UAEEJJ@Z
 0x00643b30	1496	twStandardSoundChannel::mAddSoundChannel(tSoundChannelFormat*,long)	Tiger/twSound.cpp	partial	?mAddSoundChannel@twStandardSoundChannel@@UAEEPAVtSoundChannelFormat@@J@Z
-0x00644110	624	twStandardSoundChannel::mDoFillSelection(unsigned char)	Tiger/twSound.cpp	partial	?mDoFillSelection@twStandardSoundChannel@@UAEEE@Z
+0x00644110	624	twStandardSoundChannel::mDoFillSelection(unsigned char)	Tiger/twSound.cpp	vc6 guest	?mDoFillSelection@twStandardSoundChannel@@UAEEE@Z
 0x00644380	81	twStandardSoundChannel::mAddActiveSoundChannel(tSoundChannelFormat*,long,tFillSelectionFunction&,tSelectionFunction&,unsigned long)	Tiger/twSound.cpp	vc6 guest	?mAddActiveSoundChannel@twStandardSoundChannel@@UAEEPAVtSoundChannelFormat@@JAAP6APAVtSoundSelection@@AAKEAAPAV3@@ZAAP6APAV3@KJ@ZK@Z
 0x006443e0	624	twStandardSoundChannel::mPlayChannel()	Tiger/twSound.cpp	vc6 guest	?mPlayChannel@twStandardSoundChannel@@UAEEXZ
 0x00644650	107	twStandardSoundChannel::mSetFrequency(long)	Tiger/twSound.cpp	vc6 guest	?mSetFrequency@twStandardSoundChannel@@UAEEJ@Z
