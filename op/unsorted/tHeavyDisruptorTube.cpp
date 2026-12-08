@@ -1,6 +1,10 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tHeavyDisruptorTube.cpp
-// Functions: 0x004df63f to 0x004dfbf9, 15 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tHeavyDisruptorTube.h"
+
+// The original loads the separate 20.0f constant at 0x007a7560.
+extern const float g_007a7560;
+
+// FUNCTION: STARFLEETOP 0x004df7ca
+float tHeavyDisruptorTube::vfunction119()
+{
+	return g_007a7560;
+}

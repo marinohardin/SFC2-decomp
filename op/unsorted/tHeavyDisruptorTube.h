@@ -14,6 +14,9 @@ public:
 	// 0x004df63f: (owner, a four-integer value), as tPlasmaLauncher's.
 	tHeavyDisruptorTube(int param_1, fn_004e1e99_arg* param_2);
 
+	// 0x004df7ca, vftable offset 0x1d8.
+	virtual float vfunction119();
+
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x478 - 0x14c];
 };
