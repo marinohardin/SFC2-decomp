@@ -18,6 +18,31 @@ float tHeavyDisruptorTube::vfunction119()
 	return g_007a7560;
 }
 
+extern float g_00795bf4;
+extern float g_007961a8;
+
+// FUNCTION: STARFLEETOP 0x004df88b
+float tHeavyDisruptorTube::vfunction142(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 0:
+	case 4:
+	case 5:
+		result = g_00795bf4;
+		break;
+	case 1:
+	case 6:
+		result = g_007961a8;
+		break;
+	}
+	return result;
+}
+
 // HYPOTHESIS: byte tables with nine columns, as indexed by 0x004df961.
 extern unsigned char g_00856614[][9];
 extern unsigned char g_0085664c[][9];
