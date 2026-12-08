@@ -14,6 +14,8 @@ public:
 	// 0x004d9b1e: (owner, a four-integer value), as tPlasmaLauncher's.
 	tDisruptorTube(int param_1, fn_004e1e99_arg* param_2);
 
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+
 	// 0x004da0ba, vftable offset 0x1d8.
 	virtual float vfunction119();
 	// 0x004da0c1, vftable offset 0x1dc.
