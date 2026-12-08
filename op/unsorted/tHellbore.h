@@ -14,6 +14,9 @@ public:
 	// 0x004e0a4f: (owner, a four-integer value), as tPlasmaLauncher's.
 	tHellbore(int param_1, fn_004e1e99_arg* param_2);
 
+	// 0x004e0a0a, vftable offset 0x58.
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x470 - 0x14c];
 };
