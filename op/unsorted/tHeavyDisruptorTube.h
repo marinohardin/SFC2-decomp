@@ -28,6 +28,9 @@ public:
 
 	// 0x004df88b, vftable offset 0x234.
 	virtual float vfunction142(char param_1, unsigned char param_2);
+	// 0x004df8e4, vftable offset 0x238.
+	virtual float vfunction143(char param_1, unsigned char param_2);
+
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x470 - 0x14c];
 	// HYPOTHESIS: inclusive upper bound for vfunction120's argument.
