@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tMaulerBeam.cpp
-// Functions: 0x004e1591 to 0x004e19ea, 14 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tMaulerBeam.h"
+
+extern const float g_007a7d2c;
+
+// FUNCTION: STARFLEETOP 0x004e1751
+float tMaulerBeam::vfunction143(char, unsigned char)
+{
+	return g_007a7d2c;
+}
