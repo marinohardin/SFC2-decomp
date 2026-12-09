@@ -37986,9 +37986,9 @@
    "symbol": "?fn_00585ccc@fn_00585ccc_owner@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
    "unit": "unsorted/fn_00585000.cpp",
    "size": 99,
-   "score": 29.86,
-   "exact": false,
-   "recorded": "2026-11-17"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-08"
   },
   "0x00585d2f": {
    "name": "FUN_00585d2f",
@@ -38517,18 +38517,18 @@
    "symbol": "?fn_005A4208@fn_005A4173_Owner@@QAEPAHXZ",
    "unit": "unsorted/fn_005A4000.cpp",
    "size": 24,
-   "score": 25.882,
-   "exact": false,
-   "recorded": "2026-11-17"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-08"
   },
   "0x005a4220": {
    "name": "FUN_005a4220",
    "symbol": "?fn_005A4220@fn_005A4173_Owner@@QAEPAHXZ",
    "unit": "unsorted/fn_005A4000.cpp",
    "size": 24,
-   "score": 25.882,
-   "exact": false,
-   "recorded": "2026-11-17"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-08"
   },
   "0x005a4238": {
    "name": "FUN_005a4238",
@@ -63126,6 +63126,33 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-04"
+  },
+  "0x006fc610": {
+   "name": "tCleanupGlobalPointer<tDynamicAllocator>::tCleanupGlobalPointer<tDynamicAllocator>_Constructor_or_Destructor",
+   "symbol": "_$E4",
+   "unit": "Common/DynamicAllocator.cpp",
+   "size": 32,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-08"
+  },
+  "0x006fc630": {
+   "name": "FUN_006fc630",
+   "symbol": "_$E7",
+   "unit": "Common/DynamicAllocator.cpp",
+   "size": 16,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-08"
+  },
+  "0x006fc640": {
+   "name": "tCleanupGlobalPointer<tDynamicAllocator>::tCleanupGlobalPointer<tDynamicAllocator>_Constructor_or_Destructor",
+   "symbol": "_$E5",
+   "unit": "Common/DynamicAllocator.cpp",
+   "size": 80,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-08"
   },
   "0x006fc690": {
    "name": "tDynamicAllocator::Instance",

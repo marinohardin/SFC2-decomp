@@ -4222,7 +4222,7 @@ address	size	symbol	source	modes	decorated
 0x00585c7b	27	fn_00585c60_owner::fn_00585c7b()	unsorted/fn_00585000.cpp	vc6 guest	?fn_00585c7b@fn_00585c60_owner@@QAEHXZ
 0x00585c96	27	fn_00585c60_owner::fn_00585c96()	unsorted/fn_00585000.cpp	vc6 guest	?fn_00585c96@fn_00585c60_owner@@QAEHXZ
 0x00585cb1	27	fn_00585c60_owner::fn_00585cb1()	unsorted/fn_00585000.cpp	vc6 guest	?fn_00585cb1@fn_00585c60_owner@@QAEHXZ
-0x00585ccc	99	fn_00585ccc_owner::fn_00585ccc()	unsorted/fn_00585000.cpp	partial	?fn_00585ccc@fn_00585ccc_owner@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+0x00585ccc	99	fn_00585ccc_owner::fn_00585ccc()	unsorted/fn_00585000.cpp	vc6 guest	?fn_00585ccc@fn_00585ccc_owner@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
 0x00585d2f	31	fn_00585d2f_owner::fn_00585d2f()	unsorted/fn_00585000.cpp	vc6 guest	?fn_00585d2f@fn_00585d2f_owner@@QAEMXZ
 0x00585d4e	24	fn_00585d4e_owner::fn_00585d4e()	unsorted/fn_00585000.cpp	vc6 guest	?fn_00585d4e@fn_00585d4e_owner@@QAEHXZ
 0x00585d66	24	fn_00585d66_owner::fn_00585d66()	unsorted/fn_00585000.cpp	vc6 guest	?fn_00585d66@fn_00585d66_owner@@QAEHXZ
@@ -4281,8 +4281,8 @@ address	size	symbol	source	modes	decorated
 0x005a41a9	27	fn_005A4173_Owner::fn_005A41a9()	unsorted/fn_005A4000.cpp	vc6 guest	?fn_005A41a9@fn_005A4173_Owner@@QAEHXZ
 0x005a41c4	34	fn_005A4173_Owner::fn_005A41c4()	unsorted/fn_005A4000.cpp	vc6 guest	?fn_005A41c4@fn_005A4173_Owner@@QAEMXZ
 0x005a41e6	34	fn_005A4173_Owner::fn_005A41e6()	unsorted/fn_005A4000.cpp	vc6 guest	?fn_005A41e6@fn_005A4173_Owner@@QAEMXZ
-0x005a4208	24	fn_005A4173_Owner::fn_005A4208()	unsorted/fn_005A4000.cpp	partial	?fn_005A4208@fn_005A4173_Owner@@QAEPAHXZ
-0x005a4220	24	fn_005A4173_Owner::fn_005A4220()	unsorted/fn_005A4000.cpp	partial	?fn_005A4220@fn_005A4173_Owner@@QAEPAHXZ
+0x005a4208	24	fn_005A4173_Owner::fn_005A4208()	unsorted/fn_005A4000.cpp	vc6 guest	?fn_005A4208@fn_005A4173_Owner@@QAEPAHXZ
+0x005a4220	24	fn_005A4173_Owner::fn_005A4220()	unsorted/fn_005A4000.cpp	vc6 guest	?fn_005A4220@fn_005A4173_Owner@@QAEPAHXZ
 0x005a4238	31	fn_005A4173_Owner::fn_005A4238()	unsorted/fn_005A4000.cpp	vc6 guest	?fn_005A4238@fn_005A4173_Owner@@QAEMXZ
 0x005a4257	24	fn_005A4173_Owner::fn_005A4257()	unsorted/fn_005A4000.cpp	vc6 guest	?fn_005A4257@fn_005A4173_Owner@@QAEPAHXZ
 0x005a426f	24	fn_005A4173_Owner::fn_005A426f()	unsorted/fn_005A4000.cpp	vc6 guest	?fn_005A426f@fn_005A4173_Owner@@QAEPAHXZ
@@ -7016,6 +7016,9 @@ address	size	symbol	source	modes	decorated
 0x006fc500	122	tDynamicAllocator::tAllocatorInfo::operator<(const tAllocatorInfo&) const	Common/DynamicAllocator.cpp	vc6 guest	??MtAllocatorInfo@tDynamicAllocator@@QBEJABV01@@Z
 0x006fc580	24	tDynamicAllocator::tAllocatorInfo::operator==(const type_info&) const	Common/DynamicAllocator.cpp	vc6 guest	??8tAllocatorInfo@tDynamicAllocator@@QBEJABVtype_info@@@Z
 0x006fc5a0	93	tDynamicAllocator::tAllocatorInfo::operator==(const char*) const	Common/DynamicAllocator.cpp	vc6 guest	??8tAllocatorInfo@tDynamicAllocator@@QBEJPBD@Z
+0x006fc610	21	tDynamicAllocator::fCleanupSingletion (dynamic initializer)	Common/DynamicAllocator.cpp	vc6	
+0x006fc630	12	tDynamicAllocator::fCleanupSingletion (atexit registration)	Common/DynamicAllocator.cpp	vc6	
+0x006fc640	77	tDynamicAllocator::fCleanupSingletion (atexit destructor)	Common/DynamicAllocator.cpp	vc6	
 0x006fc690	106	tDynamicAllocator::Instance()	Common/DynamicAllocator.cpp	vc6 guest	?Instance@tDynamicAllocator@@SAPAV1@XZ
 0x006fc700	13	tDynamicAllocator::tDynamicAllocator()	Common/DynamicAllocator.cpp	vc6	??0tDynamicAllocator@@AAE@XZ
 0x006fc710	55	tDynamicAllocator::~tDynamicAllocator()	Common/DynamicAllocator.cpp	vc6	??1tDynamicAllocator@@AAE@XZ
