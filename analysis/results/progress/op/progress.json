@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-12-08T22:31:41Z",
+ "generated_at": "2026-12-09T00:49:52Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "3f3af0af21ea4223beb98f3307b559bbc90b74d3140b8758391a274cbbcd60f4"
+   "sha256": "571223821e8adaccfdf5dab5a620d10f82332b99925f3081952ace2fee5878d8"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "31bc68adfac695876ab6a6c28e04880c70ca9f89e62b3ad124f000f44b0782aa"
+   "sha256": "c7e6c63c393c0a59e021e6460b1a7d4d55729b50247bffffd96e9573227b9740"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 6676,
-     "pct_functions": 28.9368,
-     "function_bytes": 668694,
-     "funclet_bytes": 17011,
-     "bytes": 685705,
-     "pct_bytes": 19.7391,
-     "pct_text": 18.276
+     "functions": 6682,
+     "pct_functions": 28.9628,
+     "function_bytes": 668951,
+     "funclet_bytes": 17019,
+     "bytes": 685970,
+     "pct_bytes": 19.7467,
+     "pct_text": 18.2831
     },
     "functional": {
      "functions": 0,
@@ -102,13 +102,13 @@
      "pct_text": 0.0
     },
     "partial": {
-     "functions": 514,
-     "pct_functions": 2.2279,
-     "function_bytes": 174298,
-     "funclet_bytes": 9364,
-     "bytes": 183662,
-     "pct_bytes": 5.287,
-     "pct_text": 4.8951
+     "functions": 511,
+     "pct_functions": 2.2149,
+     "function_bytes": 174151,
+     "funclet_bytes": 9356,
+     "bytes": 183507,
+     "pct_bytes": 5.2825,
+     "pct_text": 4.891
     },
     "lifted": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 15881,
-     "pct_functions": 68.8353,
-     "function_bytes": 2463308,
+     "functions": 15878,
+     "pct_functions": 68.8223,
+     "function_bytes": 2463198,
      "funclet_bytes": 141166,
-     "bytes": 2604474,
-     "pct_bytes": 74.9739,
-     "pct_text": 69.4168
+     "bytes": 2604364,
+     "pct_bytes": 74.9707,
+     "pct_text": 69.4139
     }
    },
    "named": {
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 6672,
-     "pct_functions": 30.1029,
-     "function_bytes": 668582,
-     "funclet_bytes": 17011,
-     "bytes": 685593,
-     "pct_bytes": 20.5834
+     "functions": 6678,
+     "pct_functions": 30.1299,
+     "function_bytes": 668839,
+     "funclet_bytes": 17019,
+     "bytes": 685858,
+     "pct_bytes": 20.5914
     },
     "functional": {
      "functions": 0,
@@ -208,12 +208,12 @@
      "pct_bytes": 0.0
     },
     "partial": {
-     "functions": 514,
-     "pct_functions": 2.3191,
-     "function_bytes": 174298,
-     "funclet_bytes": 9364,
-     "bytes": 183662,
-     "pct_bytes": 5.5141
+     "functions": 511,
+     "pct_functions": 2.3055,
+     "function_bytes": 174151,
+     "funclet_bytes": 9356,
+     "bytes": 183507,
+     "pct_bytes": 5.5094
     },
     "lifted": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 14978,
-     "pct_functions": 67.5781,
-     "function_bytes": 2328564,
+     "functions": 14975,
+     "pct_functions": 67.5645,
+     "function_bytes": 2328454,
      "funclet_bytes": 132981,
-     "bytes": 2461545,
-     "pct_bytes": 73.9025
+     "bytes": 2461435,
+     "pct_bytes": 73.8992
     }
    },
    "named": {
@@ -16281,6 +16281,10 @@
    "name": "FUN_00585cb1"
   },
   {
+   "address": "00585ccc",
+   "name": "FUN_00585ccc"
+  },
+  {
    "address": "00585d2f",
    "name": "FUN_00585d2f"
   },
@@ -16511,6 +16515,14 @@
   {
    "address": "005a41e6",
    "name": "FUN_005a41e6"
+  },
+  {
+   "address": "005a4208",
+   "name": "FUN_005a4208"
+  },
+  {
+   "address": "005a4220",
+   "name": "FUN_005a4220"
   },
   {
    "address": "005a4238",
@@ -26429,6 +26441,18 @@
    "name": "tDynamicAllocator::tAllocatorInfo::operator=="
   },
   {
+   "address": "006fc610",
+   "name": "tCleanupGlobalPointer<tDynamicAllocator>::tCleanupGlobalPointer<tDynamicAllocator>_Constructor_or_Destructor"
+  },
+  {
+   "address": "006fc630",
+   "name": "FUN_006fc630"
+  },
+  {
+   "address": "006fc640",
+   "name": "tCleanupGlobalPointer<tDynamicAllocator>::tCleanupGlobalPointer<tDynamicAllocator>_Constructor_or_Destructor"
+  },
+  {
    "address": "006fc690",
    "name": "tDynamicAllocator::Instance"
   },
@@ -27950,18 +27974,6 @@
   {
    "address": "005822ae",
    "name": "FUN_005822ae"
-  },
-  {
-   "address": "00585ccc",
-   "name": "FUN_00585ccc"
-  },
-  {
-   "address": "005a4208",
-   "name": "FUN_005a4208"
-  },
-  {
-   "address": "005a4220",
-   "name": "FUN_005a4220"
   },
   {
    "address": "005a710e",

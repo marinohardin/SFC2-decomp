@@ -237,7 +237,7 @@
 <rect x="386.2" y="1.0" width="26.3" height="26.7" fill="#333633"><title>unsorted/tRomulanRedicle.cpp: 0.0% of 3,259 bytes</title></rect>
 <rect x="386.2" y="27.7" width="26.3" height="26.6" fill="#333633"><title>unsorted/nSwitch__tInterSwitchConnection.cpp: 0.0% of 3,247 bytes</title></rect>
 <rect x="386.2" y="54.3" width="26.3" height="26.5" fill="#333633"><title>unsorted/fn_00445A14.cpp: 0.0% of 3,238 bytes</title></rect>
-<rect x="386.2" y="80.8" width="26.3" height="26.5" fill="#3d8e3d"><title>unsorted/fn_005A4000.cpp: 98.9% of 3,233 bytes</title></rect>
+<rect x="386.2" y="80.8" width="26.3" height="26.5" fill="#00d000"><title>unsorted/fn_005A4000.cpp: 100.0% of 3,233 bytes</title></rect>
 <rect x="386.2" y="107.2" width="26.3" height="26.4" fill="#333633"><title>unsorted/fn_006E1000.cpp: 0.0% of 3,227 bytes</title></rect>
 <rect x="386.2" y="133.7" width="26.3" height="26.3" fill="#333633"><title>unsorted/fn_00611000.cpp: 0.0% of 3,213 bytes</title></rect>
 <rect x="386.2" y="160.0" width="26.3" height="26.3" fill="#333633"><title>unsorted/fn_00498000.cpp: 0.0% of 3,209 bytes</title></rect>
@@ -360,7 +360,7 @@
 <rect x="436.9" y="236.1" width="22.1" height="23.0" fill="#343b34"><title>unsorted/tMetaClientMapPanel.cpp: 5.5% of 2,366 bytes</title></rect>
 <rect x="436.9" y="259.2" width="22.1" height="22.9" fill="#333633"><title>unsorted/tMetaClientSupplyDockPanel.cpp: 0.0% of 2,358 bytes</title></rect>
 <rect x="436.9" y="282.1" width="22.1" height="22.9" fill="#333633"><title>unsorted/fn_00706000.cpp: 0.0% of 2,355 bytes</title></rect>
-<rect x="436.9" y="305.0" width="22.1" height="22.9" fill="#3d8c3d"><title>unsorted/fn_00585000.cpp: 96.8% of 2,354 bytes</title></rect>
+<rect x="436.9" y="305.0" width="22.1" height="22.9" fill="#00d000"><title>unsorted/fn_00585000.cpp: 100.0% of 2,354 bytes</title></rect>
 <rect x="436.9" y="327.9" width="22.1" height="22.8" fill="#333633"><title>unsorted/tKlingonRedicle.cpp: 0.0% of 2,347 bytes</title></rect>
 <rect x="436.9" y="350.7" width="22.1" height="22.8" fill="#333633"><title>unsorted/fn_0044987A.cpp: 0.0% of 2,343 bytes</title></rect>
 <rect x="436.9" y="373.5" width="22.1" height="22.8" fill="#3d8c3d"><title>unsorted/fn_005C1000.cpp: 96.6% of 2,343 bytes</title></rect>
@@ -3432,7 +3432,7 @@
 <rect x="1143.7" y="394.5" width="29.0" height="18.5" fill="#386138"><title>Common/Log/LogStream.cpp: 48.8% of 2,571 bytes</title></rect>
 <rect x="1172.7" y="394.5" width="26.3" height="18.5" fill="#333633"><title>Common/Database/DatabaseObjectUpdate.cpp: 0.0% of 2,338 bytes</title></rect>
 <rect x="1143.7" y="413.0" width="21.2" height="21.5" fill="#3c8a3c"><title>Common/DataStore/Streamable.cpp: 94.7% of 2,183 bytes</title></rect>
-<rect x="1143.7" y="434.5" width="21.2" height="16.8" fill="#3c893c"><title>Common/DynamicAllocator.cpp: 93.6% of 1,707 bytes</title></rect>
+<rect x="1143.7" y="434.5" width="21.2" height="16.8" fill="#00d000"><title>Common/DynamicAllocator.cpp: 100.0% of 1,707 bytes</title></rect>
 <rect x="1143.7" y="451.3" width="21.2" height="14.7" fill="#333633"><title>Common/GenericFile.cpp: 0.0% of 1,489 bytes</title></rect>
 <rect x="1164.9" y="413.0" width="17.5" height="12.8" fill="#333633"><title>Common/Stats/Stats.cpp: 0.0% of 1,075 bytes</title></rect>
 <rect x="1182.3" y="413.0" width="16.7" height="12.8" fill="#00d000"><title>Common/Timer/WinTimer.cpp: 100.0% of 1,025 bytes</title></rect>
