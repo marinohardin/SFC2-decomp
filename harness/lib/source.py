@@ -330,6 +330,14 @@ def listing_line_records(listing_text):
     """[(symbol, [(file, line)])] from a VC6 /FAs listing: each PROC, in order, with every line
     record inside it and the file each one is in, read as listing_functions reads the first. An
     inline function from a header that VC6 expanded in a PROC leaves its header's records there."""
+    return [(proc, [(f, n) for f, n, _ in recs])
+            for proc, recs in listing_line_texts(listing_text)]
+
+
+@functools.lru_cache(maxsize=8)
+def listing_line_texts(listing_text):
+    """[(symbol, [(file, line, text)])]: listing_line_records with the source text each line
+    record quotes."""
     out = []
     cur_file, pending, proc, recs = None, None, None, None
     for line in listing_text.splitlines():
@@ -357,9 +365,9 @@ def listing_line_records(listing_text):
             proc, recs = m.group(1), []
             continue
         if proc:
-            m = LINE.match(line)
+            m = LINE_TEXT.match(line)
             if m:
-                recs.append((cur_file, int(m.group(1))))
+                recs.append((cur_file, int(m.group(1)), m.group(2)))
             elif ENDP.match(line):
                 out.append((proc, recs))
                 proc = None
@@ -655,41 +663,41 @@ def _inline_deleting_destructor(listing_text, path, ann_line, other_ann_lines, c
 LINE_TEXT = re.compile(r'^; (\d+)\s+:(.*)$')
 
 
-@functools.lru_cache(maxsize=8)
-def listing_first_texts(listing_text):
-    """{symbol: (line, text)}: the source line each PROC's first line record quotes."""
-    out, proc = {}, None
-    for line in listing_text.splitlines():
-        m = PROC.match(line)
-        if m:
-            proc = m.group(1)
-            continue
-        if proc:
-            m = LINE_TEXT.match(line)
-            if m:
-                out[proc] = (int(m.group(1)), m.group(2))
-                proc = None
-            elif ENDP.match(line):
-                proc = None
-    return out
-
-
 def _same_text(a, b):
     return ' '.join(a.split()) == ' '.join(b.split())
 
 
+def _quotes(src, n, text):
+    """The listing's quote of line n is the file's text there, or the start of it (a long line
+    may be quoted cut short)."""
+    if not 0 < n <= len(src):
+        return False
+    quoted, have = ' '.join(text.split()), ' '.join(src[n - 1].split())
+    return have.startswith(quoted)
+
+
 def _from_this_file(listing_text, unit_path):
-    """The symbols whose first line record quotes the text the unit has at that line, or None
-    when the unit cannot be read. VC6 writes no `; File` record before the template instances it
-    emits after the unit's own code, so listing_functions gives them the unit's file; the text
-    the listing quotes for their first line is the header's, which tells them apart."""
+    """The symbols whose first line record quotes the text the unit has at that line, and whose
+    other line records under the same file quote the unit's text too; None when the unit cannot
+    be read. VC6 writes no `; File` record before the template instances it emits after the
+    unit's own code, so listing_functions gives them the unit's file; the text the listing quotes
+    for their lines is the header's, which tells them apart. The first line alone does not: a
+    header function can open on a bare `{` at a line where the unit also has one."""
     try:
         with open(unit_path, encoding='latin1') as f:
             src = f.read().split('\n')
     except OSError:
         return None
-    return {sym for sym, (n, text) in listing_first_texts(listing_text).items()
-            if 0 < n <= len(src) and _same_text(src[n - 1], text)}
+    out = set()
+    for sym, recs in listing_line_texts(listing_text):
+        if not recs:
+            continue
+        first_file, n, text = recs[0]
+        if not (0 < n <= len(src) and _same_text(src[n - 1], text)):
+            continue
+        if all(_quotes(src, n, text) for f, n, text in recs[1:] if f == first_file):
+            out.add(sym)
+    return out
 
 
 def _nearest_function(listing_text, unit_path, ann_line, other_ann_lines, unit=None):

@@ -683,3 +683,81 @@ def test_a_header_function_listed_under_the_units_file_is_told_apart_by_its_text
     (game / 'Test' / 'unit.cpp').write_text('#include "Test/ship.h"\n\n\n\n\n'
                                             '\tGenAbstractBinding( tShip );\n')
     assert source.symbol_for_annotation(TRAILING_BINDING_LISTING, header, 5, [10], unit=unit) is None
+
+
+# A unit's 16-byte wrapper and a header's inline function that VC6 emits after it with no
+# `; File` record. Both open on a bare `{` at line 5, so their first line records quote the
+# same text; the header function's later lines quote the header's text, not the unit's.
+COLLIDING_BRACE_UNIT = ('#include "Test/scalar.h"\n'
+                        '\n'
+                        '// FUNCTION: STARFLEETOP 0x00401000\n'
+                        'void tDirectory::fn_00401000( long value )\n'
+                        '{\n'
+                        '\tfield_30 = value;\n'
+                        '}\n')
+COLLIDING_BRACE_HEADER = ('template< class T > class tScalar\n'
+                          '{\n'
+                          'public:\n'
+                          '\ttScalar& operator=( T value )\n'
+                          '{\n'
+                          '\t\tfValue = value;\n'
+                          '\t\treturn *this;\n'
+                          '\t}\n'
+                          '};\n')
+COLLIDING_BRACE_LISTING = """\
+\tTITLE\tunit.cpp
+_TEXT\tSEGMENT
+?fn_00401000@tDirectory@@QAEXJ@Z PROC NEAR\t\t; tDirectory::fn_00401000
+
+; 5    : {
+
+; 6    : \tfield_30 = value;
+
+; 7    : }
+
+\tret\t4
+?fn_00401000@tDirectory@@QAEXJ@Z ENDP\t\t\t; tDirectory::fn_00401000
+_TEXT\tENDS
+; File C:\\game\\.\\Test/scalar.h
+CONST\tSEGMENT
+??_7?$tScalar@J@@6B@ DD FLAT:??4?$tScalar@J@@QAEAAV0@J@Z
+CONST\tENDS
+_TEXT\tSEGMENT
+??4?$tScalar@J@@QAEAAV0@J@Z PROC NEAR\t\t\t; tScalar<long>::operator=, COMDAT
+
+; 5    : {
+
+; 6    : \t\tfValue = value;
+; 7    : \t\treturn *this;
+
+; 8    : \t}
+
+\tret\t4
+??4?$tScalar@J@@QAEAAV0@J@Z ENDP\t\t\t; tScalar<long>::operator=
+_TEXT\tENDS
+END
+"""
+
+
+def test_a_header_function_opening_on_the_units_brace_line_is_not_the_units(tmp_path):
+    (tmp_path / 'Test').mkdir()
+    unit, header = tmp_path / 'Test' / 'unit.cpp', tmp_path / 'Test' / 'scalar.h'
+    unit.write_text(COLLIDING_BRACE_UNIT)
+    header.write_text(COLLIDING_BRACE_HEADER)
+    # The listing gives both the unit's file and line 5.
+    assert [(f, n) for _, f, n in source.listing_functions(COLLIDING_BRACE_LISTING)] == \
+        [('unit.cpp', 5), ('unit.cpp', 5)]
+    # The unit's annotation claims its own wrapper, not the header's operator= beside it.
+    assert source.symbol_for_annotation(COLLIDING_BRACE_LISTING, str(unit), 3, []) == \
+        '?fn_00401000@tDirectory@@QAEXJ@Z'
+    # An annotation in the header above operator= claims it, though its first line is the
+    # unit's text too.
+    assert source.symbol_for_annotation(COLLIDING_BRACE_LISTING, str(header), 3, [],
+                                        unit=str(unit)) == '??4?$tScalar@J@@QAEAAV0@J@Z'
+
+
+def test_a_line_the_listing_quotes_cut_short_still_counts_as_the_files():
+    src = ['\tif( fSomething && fSomethingElse && fYetAnotherCondition )']
+    assert source._quotes(src, 1, '\tif( fSomething && fSomething')
+    assert not source._quotes(src, 1, '\treturn *this;')
+    assert not source._quotes(src, 2, '')
