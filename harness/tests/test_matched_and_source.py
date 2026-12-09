@@ -761,3 +761,41 @@ def test_a_line_the_listing_quotes_cut_short_still_counts_as_the_files():
     assert source._quotes(src, 1, '\tif( fSomething && fSomething')
     assert not source._quotes(src, 1, '\treturn *this;')
     assert not source._quotes(src, 2, '')
+    # A blank line quotes nothing, which is the start of any line.
+    assert source._quotes(src, 1, '')
+
+
+# The unit's own function, with a blank line and a long line the listing quotes cut short among
+# its later records: it is still the unit's.
+CUT_SHORT_UNIT = ('// FUNCTION: STARFLEETOP 0x00401000\n'
+                  'void fn_00401000()\n'
+                  '{\n'
+                  '\n'
+                  '\tg_Value = fSomething && fSomethingElse && fYetAnotherCondition;\n'
+                  '}\n')
+CUT_SHORT_LISTING = """\
+\tTITLE\tunit.cpp
+_TEXT\tSEGMENT
+?fn_00401000@@YAXXZ PROC NEAR\t\t\t; fn_00401000
+
+; 3    : {
+; 4    : 
+; 5    : \tg_Value = fSomething && fSomething
+
+; 6    : }
+
+\tret\t0
+?fn_00401000@@YAXXZ ENDP\t\t\t; fn_00401000
+_TEXT\tENDS
+END
+"""
+
+
+def test_the_units_own_function_with_blank_and_cut_short_lines_is_still_the_units(tmp_path):
+    unit = tmp_path / 'unit.cpp'
+    unit.write_text(CUT_SHORT_UNIT)
+    assert source.symbol_for_annotation(CUT_SHORT_LISTING, str(unit), 1, []) == \
+        '?fn_00401000@@YAXXZ'
+    # A later line that quotes other text makes it not the unit's: the rule the header case uses.
+    unit.write_text(CUT_SHORT_UNIT.replace('g_Value', 'g_Other'))
+    assert source.symbol_for_annotation(CUT_SHORT_LISTING, str(unit), 1, []) is None
