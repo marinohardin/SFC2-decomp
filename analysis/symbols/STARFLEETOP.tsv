@@ -3007,7 +3007,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00454f0a	function	tNetMsg_kTractorChangeMessage::~tNetMsg_kTractorChangeMessage	tNetMsg_kTractorChangeMessage				rtti
 0x00454f5b	function	tNetMsg_kTractorChangeMessage::~tNetMsg_kTractorChangeMessage	tNetMsg_kTractorChangeMessage				rtti
 0x00454fc9	function	fn_00454fc9		?fn_00454fc9@fn_00454fc9_Object@@QAEHXZ	claim		none
-0x00454fd5	function	fn_00454fd5					none
+0x00454fd5	function	fn_00454fd5		?fn_00454fd5@fn_00454fc9_Object@@QAEHXZ	claim		none
 0x00454fe1	function	fn_00454fe1					none
 0x00455058	function	fn_00455058					none
 0x00455083	function	fn_00455083	tTractorSystem				vtable
