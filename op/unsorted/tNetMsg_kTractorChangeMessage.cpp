@@ -2,6 +2,8 @@
 
 // HYPOTHESIS: the class of 0x00454fc9 and 0x00454fd5 is unknown (the symbol table gives none
 // and no vtable holds them). Only the virtuals at +0x24 and +0x28, signed ints, are evidenced.
+#include "unsorted/tValueBase.h"
+
 class fn_00454fc9_Object
 {
 public:
@@ -19,6 +21,13 @@ public:
 
 	int fn_00454fc9();
 	int fn_00454fd5();
+	// HYPOTHESIS: 0x00455058 passes itself to 0x00454fe1, so both are taken as members here.
+	void fn_00454fe1();
+	void fn_00455058(float value);
+
+	char pad04[0xe4 - 4];
+	// HYPOTHESIS: a value object; only its slot 2 (one float) is evidenced.
+	tMinMaxFloat fieldE4;
 };
 
 // FUNCTION: STARFLEETOP 0x00454fc9
@@ -37,4 +46,14 @@ int fn_00454fc9_Object::fn_00454fd5()
 	if (count < 0)
 		count = 0;
 	return count;
+}
+
+// FUNCTION: STARFLEETOP 0x00455058
+void fn_00454fc9_Object::fn_00455058(float value)
+{
+	// MATCH-ONLY: the local makes the argument load ahead of the prologue's copy of this.
+	float level = value;
+	tMinMaxFloat *target = &fieldE4;
+	target->vfunction3(level + 0.5);
+	fn_00454fe1();
 }
