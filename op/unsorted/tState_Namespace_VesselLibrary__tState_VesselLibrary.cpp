@@ -23,6 +23,7 @@ extern const char g_0079ff28[];
 namespace tState_Namespace_VesselLibrary { class tState_VesselLibrary : public tGameState
 {
 public:
+	virtual char *vfunction13();	// slot 12
 	void fn_00489946();
 	void fn_00489973();
 	int fn_004899d0( int control );
@@ -38,6 +39,13 @@ private:
 	tValue<long> m_2c;
 	char m_pad_48[0x1164 - 0x48];
 };
+}
+
+// HYPOTHESIS: returns the state's name.
+// FUNCTION: STARFLEETOP 0x00489744
+char *tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction13()
+{
+	return "VesselLibrary";
 }
 
 // FUNCTION: STARFLEETOP 0x00489946

@@ -3798,7 +3798,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047944b	function	fn_0047944b					none
 0x00479457	function	fn_00479457					none
 0x00479463	function	fn_00479463					none
-0x00479486	function	fn_00479486	tState_Namespace_Race::tState_Race				vtable
+0x00479486	function	fn_00479486	tState_Namespace_Race::tState_Race	?vfunction13@tState_Race@tState_Namespace_Race@@UAEPADXZ	claim		vtable
 0x0047948c	function	fn_0047948c					none
 0x00479525	function	fn_00479525					none
 0x00479574	function	fn_00479574	tState_Namespace_Race::tState_Race				vtable
@@ -3806,7 +3806,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00479867	function	fn_00479867	tState_Namespace_Race::tState_Race				vtable
 0x004799d9	function	fn_004799d9					none
 0x004799e3	function	fn_004799e3					none
-0x004799f9	function	tState_Namespace_Race::tState_Race::~tState_Race	tState_Namespace_Race::tState_Race				rtti
+0x004799f9	function	tState_Namespace_Race::tState_Race::~tState_Race	tState_Namespace_Race::tState_Race	??1tState_Race@tState_Namespace_Race@@UAE@XZ	claim		rtti
 0x00479a34	function	tState_Namespace_Race::tState_Race::tState_Race	tState_Namespace_Race::tState_Race	??0tState_Race@tState_Namespace_Race@@QAE@XZ	add		rtti
 0x00479a75	function	tState_Namespace_Race::tState_Race::scalar_deleting_destructor	tState_Namespace_Race::tState_Race				rtti
 0x00479a91	function	fn_00479a91					none
@@ -3863,7 +3863,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047bc38	function	fn_0047bc38					none
 0x0047bc42	function	fn_0047bc42					none
 0x0047bc58	function	fn_0047bc58					none
-0x0047bc96	function	fn_0047bc96	tState_Namespace_Setup::tState_Setup				vtable
+0x0047bc96	function	fn_0047bc96	tState_Namespace_Setup::tState_Setup	?vfunction13@tState_Setup@tState_Namespace_Setup@@UAEPADXZ	claim		vtable
 0x0047bc9c	function	fn_0047bc9c	tState_Namespace_Setup::tState_Setup				vtable
 0x0047bd6f	function	fn_0047bd6f	tState_Namespace_Setup::tState_Setup				vtable
 0x0047bdde	function	fn_0047bdde	tState_Namespace_Setup::tState_Setup				vtable
@@ -3871,8 +3871,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047c08a	function	fn_0047c08a					none
 0x0047c100	function	fn_0047c100					none
 0x0047c10a	function	fn_0047c10a					none
-0x0047c120	function	tState_Namespace_Setup::tState_Setup::~tState_Setup	tState_Namespace_Setup::tState_Setup				fid
-0x0047c155	function	tState_Namespace_Setup::tState_Setup::tState_Setup	tState_Namespace_Setup::tState_Setup	??0tState_Setup@tState_Namespace_Setup@@QAE@XZ	add		rtti
+0x0047c120	function	tState_Namespace_Setup::tState_Setup::~tState_Setup	tState_Namespace_Setup::tState_Setup	??1tState_Setup@tState_Namespace_Setup@@UAE@XZ	claim		fid
+0x0047c155	function	tState_Namespace_Setup::tState_Setup::tState_Setup	tState_Namespace_Setup::tState_Setup	??0tState_Setup@tState_Namespace_Setup@@QAE@XZ	claim		rtti
 0x0047c17b	function	tState_Namespace_Setup::tState_Setup::scalar_deleting_destructor	tState_Namespace_Setup::tState_Setup				fid
 0x0047c197	function	fn_0047c197					none
 0x0047c1d5	function	tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>::tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>	tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>				rtti
@@ -4051,16 +4051,16 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00483e8b	function	fn_00483e8b					none
 0x00483f4a	function	fn_00483f4a					none
 0x0048402c	function	tSndMgr_None::tSndMgr_None_Constructor_or_Destructor	tSndMgr_None				rtti
-0x0048404b	function	fn_0048404b	tSndMgr_None				vtable
-0x00484051	function	fn_00484051	tSndMgr_None				vtable
-0x00484057	function	tSndMgr_None::scalar_deleting_destructor	tSndMgr_None				rtti
+0x0048404b	function	fn_0048404b	tSndMgr_None	?vfunction7@tSndMgr_None@@UAEJJJ@Z	claim		vtable
+0x00484051	function	fn_00484051	tSndMgr_None	?vfunction13@tSndMgr_None@@UAEJJ@Z	claim		vtable
+0x00484057	function	tSndMgr_None::scalar_deleting_destructor	tSndMgr_None	??_GtSndMgr_None@@UAEPAXI@Z	claim		rtti
 0x00484073	function	tSndMgr_Base::scalar_deleting_destructor	tSndMgr_Base				rtti
 0x00484090	function	fn_00484090					none
 0x004840b0	function	fn_004840b0					none
 0x004840e3	function	fn_004840e3					none
-0x004840fc	function	fn_004840fc	tState_Namespace_Startup::tState_Startup				vtable
+0x004840fc	function	fn_004840fc	tState_Namespace_Startup::tState_Startup	?vfunction13@tState_Startup@tState_Namespace_Startup@@UAEPADXZ	claim		vtable
 0x00484102	function	fn_00484102					none
-0x0048415d	function	fn_0048415d					none
+0x0048415d	function	fn_0048415d		?fn_0048415d@tState_Startup@tState_Namespace_Startup@@QAEXXZ	claim		none
 0x00484197	function	fn_00484197	tState_Namespace_Startup::tState_Startup				vtable
 0x004842eb	function	fn_004842eb					none
 0x00484340	function	fn_00484340	tState_Namespace_Startup::tState_Startup				vtable
@@ -4069,7 +4069,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00484567	function	fn_00484567					none
 0x004845b3	function	fn_004845b3	tState_Namespace_Startup::tState_Startup				vtable
 0x00484799	function	fn_00484799	tState_Namespace_LoadSave::tState_Load				vtable
-0x004847b8	function	fn_004847b8	tState_Namespace_Startup::tState_Startup				vtable
+0x004847b8	function	fn_004847b8	tState_Namespace_Startup::tState_Startup	?vfunction17@tState_Startup@tState_Namespace_Startup@@UAEXPAH@Z	claim		vtable
 0x004847de	function	fn_004847de					none
 0x004847e8	function	fn_004847e8					none
 0x004847fe	function	tState_Namespace_Startup::tState_Startup::~tState_Startup	tState_Namespace_Startup::tState_Startup				rtti
@@ -4246,7 +4246,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00489610	function	fn_00489610					none
 0x0048964e	function	fn_0048964e					none
 0x004896f7	function	fn_004896f7					none
-0x00489744	function	fn_00489744	tState_Namespace_VesselLibrary::tState_VesselLibrary				vtable
+0x00489744	function	fn_00489744	tState_Namespace_VesselLibrary::tState_VesselLibrary	?vfunction13@tState_VesselLibrary@tState_Namespace_VesselLibrary@@UAEPADXZ	claim		vtable
 0x0048974a	function	fn_0048974a	tState_Namespace_VesselLibrary::tState_VesselLibrary				vtable
 0x00489825	function	fn_00489825					none
 0x00489946	function	fn_00489946	tState_Namespace_VesselLibrary::tState_VesselLibrary	?fn_00489946@tState_VesselLibrary@tState_Namespace_VesselLibrary@@QAEXXZ	claim		none
