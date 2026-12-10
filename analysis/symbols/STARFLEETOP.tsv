@@ -9185,7 +9185,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053d3df	function	tMissionProfile::tMissionInfo::~tMissionInfo	tMissionProfile::tMissionInfo	??1tMissionInfo@tMissionProfile@@UAE@XZ	add		rtti
 0x0053d423	function	tMissionProfile::~tMissionProfile	tMissionProfile	??1tMissionProfile@@UAE@XZ	claim		rtti
 0x0053d473	function	fn_0053d473	tMissionProfile	?StreamOut@tMissionProfile@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
-0x0053d4cf	function	fn_0053d4cf	tMissionProfile				vtable
+0x0053d4cf	function	fn_0053d4cf	tMissionProfile	?StreamIn@tMissionProfile@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0053d530	function	tMissionProfile::tMissionInfo::tMissionInfo	tMissionProfile::tMissionInfo	??0tMissionInfo@tMissionProfile@@QAE@XZ	add		rtti
 0x0053d58f	function	tMissionProfile::tMissionInfo::scalar_deleting_destructor	tMissionProfile::tMissionInfo				rtti
 0x0053d5ab	function	tMissionProfile::tMissionInfo::tMissionInfo	tMissionProfile::tMissionInfo				rtti
