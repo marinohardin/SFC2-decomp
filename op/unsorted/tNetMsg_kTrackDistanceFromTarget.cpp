@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tNetMsg_kTrackDistanceFromTarget.cpp
-// Functions: 0x0052bdfe to 0x0052bdfe, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Source/network/NetMsgClass.h"
+
+// HYPOTHESIS: layout beyond the vtable is not known.
+struct tNetMsg_kTrackDistanceFromTarget: public tNetMsg
+{
+	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+};
+
+extern char g_00859948[];
+
+// HYPOTHESIS: returns the address of a static descriptor of the message class
+// FUNCTION: STARFLEETOP 0x0052bdfe
+const tNetMsg::tMapItem *tNetMsg_kTrackDistanceFromTarget::mGetMap(void) const
+{
+	return (const tNetMsg::tMapItem *)g_00859948;
+}
