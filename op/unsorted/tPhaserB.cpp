@@ -46,3 +46,16 @@ float tPhaserB::vfunction143(char param_1, unsigned char param_2)
         return 2.0f;
     return 0.0f;
 }
+
+// HYPOTHESIS: a constant of this function's own; it holds 2.0 at an address apart from the one
+// vfunction143 reads.
+extern const float g_007a8540;
+
+// FUNCTION: STARFLEETOP 0x004e4e1d
+float tPhaserB::vfunction142(char param_1, unsigned char param_2)
+{
+    // HYPOTHESIS: param_2 (ret 8) is unused, as in vfunction143.
+    if (param_1 == -1 || (param_1 < field_e8 && param_1 < vfunction106()))
+        return g_007a8540;
+    return 0.0f;
+}
