@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tNetMsg_kDisplayInGameMessage.cpp
-// Functions: 0x0052bde0 to 0x0052bde0, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Source/network/NetMsgClass.h"
+
+// HYPOTHESIS: layout beyond the vtable is not known.
+struct tNetMsg_kDisplayInGameMessage: public tNetMsg
+{
+	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+};
+
+extern char g_008598f8[];
+
+// HYPOTHESIS: the first virtual is the SDK's mGetMap, returning the class's static map; its fields are not known.
+// FUNCTION: STARFLEETOP 0x0052bde0
+const tNetMsg::tMapItem *tNetMsg_kDisplayInGameMessage::mGetMap(void) const
+{
+	return (const tNetMsg::tMapItem *)g_008598f8;
+}
