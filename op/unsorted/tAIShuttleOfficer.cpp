@@ -3,6 +3,9 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/tEntity.h"
+#include "unsorted/tBaseWeapon.h"
+
 // HYPOTHESIS: what fn_0051b071_Object returns by index; only slot 8 (offset 0x1c), which returns
 // the value compared, is known.
 class fn_0051b071_Item
@@ -170,6 +173,23 @@ bool fn_0051b071(fn_0051b071_Object *aList, int aValue)
 	for (int i = 0; (item = aList->vfunction138(i)) != 0; i++)
 	{
 		if (item->vfunction8() == aValue)
+			return true;
+	}
+	return false;
+}
+
+// HYPOTHESIS: says whether the ship has a weapon whose type (tBaseWeapon's value at 0xf8) is 0 to
+// 7; the weapons slot 57 of the ship's 0xad4 object returns are taken to be tBaseWeapons.
+// FUNCTION: STARFLEETOP 0x0051b112
+bool fn_0051b112(tObject_0042496f *aShip)
+{
+	tBaseWeapon **weapons = 0;
+	if (aShip->field_0xad4)
+		weapons = (tBaseWeapon **)aShip->field_0xad4->vfunction58();
+	for (short i = 0; i < 25; i++)
+	{
+		tBaseWeapon *weapon = weapons[i];
+		if (weapon && weapon->field_f8 >= 0 && weapon->field_f8 <= 7)
 			return true;
 	}
 	return false;
