@@ -3147,7 +3147,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045ba1b	function	fn_0045ba1b					none
 0x0045bd12	function	fn_0045bd12					none
 0x0045be62	function	fn_0045be62		??4tCurrentTime@@QAEAAV0@ABV0@@Z	callers		none
-0x0045beac	function	fn_0045beac					none
+0x0045beac	function	fn_0045beac		??4fn_0045beac_object@@QAEAAV0@ABV0@@Z	claim		none
 0x0045bed7	function	tNetMsg_kTeamScriptDescription::~tNetMsg_kTeamScriptDescription	tNetMsg_kTeamScriptDescription				rtti
 0x0045c23c	function	fn_0045c23c	tNetMsg_kTeamReady				vtable
 0x0045c242	function	tNetMsg::~tNetMsg	tNetMsg	??0tNetMsg_kShipScriptDescription@@QAE@XZ	callers		rtti
