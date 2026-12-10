@@ -30,3 +30,11 @@ int tBridgeGroupSystem::vfunction17()
 tBridgeGroupSystem::~tBridgeGroupSystem()
 {
 }
+
+// HYPOTHESIS: a getter of the dword at +0xc4, probably an inline member of a class not yet
+// identified; written as a free __fastcall function, which takes the object in the same way.
+// FUNCTION: STARFLEETOP 0x00437550
+int __fastcall fn_00437550(const char* object)
+{
+    return *(const int*)(object + 0xc4);
+}

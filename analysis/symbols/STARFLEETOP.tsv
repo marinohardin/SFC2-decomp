@@ -2046,7 +2046,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00437440	function	tIndividualShipSystemList::~tIndividualShipSystemList	tIndividualShipSystemList	??1tIndividualShipSystemList@@UAE@XZ	callers		rtti
 0x00437529	function	tBridgeGroupSystem::scalar_deleting_destructor	tBridgeGroupSystem	??_GtBridgeGroupSystem@@UAEPAXI@Z	claim		rtti
 0x00437545	function	tBridgeGroupSystem::~tBridgeGroupSystem	tBridgeGroupSystem	??1tBridgeGroupSystem@@UAE@XZ	claim		rtti
-0x00437550	function	fn_00437550					none
+0x00437550	function	fn_00437550		?fn_00437550@@YIHPBD@Z	claim		none
 0x00437557	function	fn_00437557	tBridgeGroupSystem				vtable
 0x004376c5	function	fn_004376c5	tBridgeGroupSystem				vtable
 0x00437804	function	fn_00437804					none
