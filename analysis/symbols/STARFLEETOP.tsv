@@ -13598,8 +13598,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cf909	function	fn_005cf909					none
 0x005cf925	function	fn_005cf925	nAsyncSecurityProcedures::tInitialize	?vfunction5@tInitialize@nAsyncSecurityProcedures@@UAEXXZ	claim		none
 0x005cf967	function	tMemberCallback<nAsyncSecurityProcedures::tVerifyClient,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncSecurityProcedures::tVerifyClient,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncSecurityProcedures::tVerifyClient,nDataStore::tBuffer_const*>				rtti
-0x005cfa00	function	nAsyncSecurityProcedures::tVerifyClient::scalar_deleting_destructor	nAsyncSecurityProcedures::tVerifyClient				rtti
-0x005cfa1c	function	nAsyncSecurityProcedures::tVerifyClient::~tVerifyClient	nAsyncSecurityProcedures::tVerifyClient				rtti
+0x005cfa00	function	nAsyncSecurityProcedures::tVerifyClient::scalar_deleting_destructor	nAsyncSecurityProcedures::tVerifyClient	??_GtVerifyClient@nAsyncSecurityProcedures@@UAEPAXI@Z	claim		rtti
+0x005cfa1c	function	nAsyncSecurityProcedures::tVerifyClient::~tVerifyClient	nAsyncSecurityProcedures::tVerifyClient	??1tVerifyClient@nAsyncSecurityProcedures@@UAE@XZ	claim		rtti
 0x005cfa62	function	fn_005cfa62					none
 0x005cfd75	function	fn_005cfd75					none
 0x005cfe09	function	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse::tVerifyClientRequestResponse	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse				rtti
