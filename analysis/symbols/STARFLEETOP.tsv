@@ -12517,8 +12517,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a8279	function	fn_005a8279					none
 0x005a8285	function	fn_005a8285					none
 0x005a8291	function	tEconomySettings::tEconomySettings	tEconomySettings				rtti
-0x005a8315	function	tEconomySettings::scalar_deleting_destructor	tEconomySettings				rtti
-0x005a8331	function	tEconomySettings::~tEconomySettings	tEconomySettings				rtti
+0x005a8315	function	tEconomySettings::scalar_deleting_destructor	tEconomySettings	??_GtEconomySettings@@UAEPAXI@Z	claim		rtti
+0x005a8331	function	tEconomySettings::~tEconomySettings	tEconomySettings	??1tEconomySettings@@UAE@XZ	claim		rtti
 0x005a8373	function	fn_005a8373					none
 0x005a83bb	function	fn_005a83bb					none
 0x005a8a34	function	fn_005a8a34					none
