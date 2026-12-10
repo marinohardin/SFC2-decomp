@@ -3372,7 +3372,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004641e4	function	fn_004641e4					none
 0x004644e0	function	fn_004644e0					none
 0x004644ea	function	fn_004644ea					none
-0x00464500	function	tState_Namespace_FilmRoom::tState_FilmRoom::~tState_FilmRoom	tState_Namespace_FilmRoom::tState_FilmRoom				rtti
+0x00464500	function	tState_Namespace_FilmRoom::tState_FilmRoom::~tState_FilmRoom	tState_Namespace_FilmRoom::tState_FilmRoom	??1tState_FilmRoom@tState_Namespace_FilmRoom@@UAE@XZ	claim		rtti
 0x00464553	function	tState_Namespace_FilmRoom::tState_FilmRoom::tState_FilmRoom	tState_Namespace_FilmRoom::tState_FilmRoom				rtti
 0x004645a4	function	tState_Namespace_FilmRoom::tState_FilmRoom::scalar_deleting_destructor	tState_Namespace_FilmRoom::tState_FilmRoom				rtti
 0x004645c0	function	fn_004645c0					none

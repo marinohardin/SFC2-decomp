@@ -4,6 +4,7 @@
 #include "unsorted/tGameState.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tValueI.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/c_00468677_source.h"
 #include "Tiger/tstring.h"
@@ -39,8 +40,8 @@ public:
 
 	// HYPOTHESIS: the types and meanings of the members at 0x0c and 0x50; 0x0c is a list.
 	c_00468677_source *m_0c;
-	char pad_10[0x50 - 0x10];
-	char *m_50;
+	// The destructor destroys this value at 0x10.
+	tValueI<tString> m_10;	char *m_50;
 	char pad_54[0x58 - 0x54];
 	// HYPOTHESIS: a mode with the values 0, 1 and others.
 	int m_58;
@@ -107,5 +108,13 @@ tString tState_FilmRoom::fn_0046409d()
 	text += ".rec";
 	return text;
 }
+
+// The destructor is the compiler's own: the class declares none. The deleting destructor
+// (0x004645a4) is unclaimed, as there is no destructor definition to stack it on.
+// FUNCTION: STARFLEETOP 0x00464500 ??1tState_FilmRoom@tState_Namespace_FilmRoom@@UAE@XZ
+
+// HYPOTHESIS: the one object of the state; the code after the class's constructor and deleting
+// destructor has the shape of its initializer and atexit pieces. Its name is ours.
+tState_FilmRoom g_tState_FilmRoom;
 
 }
