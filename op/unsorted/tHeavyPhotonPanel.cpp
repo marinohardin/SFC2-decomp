@@ -1,6 +1,30 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tHeavyPhotonPanel.cpp
-// Functions: 0x00490b3d to 0x00490c03, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tHeavyPhotonPanel.cpp: tHeavyPhotonPanel.
+// Evidence:  the exe's RTTI name for the class (original file unknown)
+
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/tBaseWeapon.h"
+
+// HYPOTHESIS: only what 0x00490bca needs is declared; the base classes (tArea6Panel among them)
+// are not established here.
+class tHeavyPhotonPanel
+{
+public:
+	virtual void fn_00490bca();
+
+	// HYPOTHESIS: the weapon at +4; the type rests on the slot at offset 0x19c returning an int.
+	tBaseWeapon* m_pWeapon;
+};
+
+// FUNCTION: STARFLEETOP 0x00490bca
+void tHeavyPhotonPanel::fn_00490bca()
+{
+	switch ( m_pWeapon->vfunction104() )
+	{
+	case 0:
+		fn_004d3340( "A6_PhotonH_Gauge_2" );
+	case 1:
+		fn_004d3340( "A6_PhotonH_Gauge_3" );
+	case 2:
+		fn_004d3340( "A6_PhotonH_Gauge_4" );
+	}
+}

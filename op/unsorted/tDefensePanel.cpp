@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tDefensePanel.cpp
-// Functions: 0x0048aeac to 0x0048b249, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tDefensePanel.cpp: tDefensePanel.
+// Evidence:  the exe's RTTI name for the class (original file unknown)
+
+#include "unsorted/tArea3Panel.h"
+
+void fn_004d3306( long arg1 );
+
+// HYPOTHESIS: base class taken from the destructor (0x0048af53), which ends with the inline
+// destructor of tArea3Panel; members of the panel itself are not declared yet.
+class tDefensePanel : public tArea3Panel
+{
+public:
+	virtual ~tDefensePanel();
+};
+
+// FUNCTION: STARFLEETOP 0x0048af37
+// FUNCTION: STARFLEETOP 0x0048af53
+tDefensePanel::~tDefensePanel()
+{
+	fn_004d3306( (long) "A3_DefWildWeasels" );
+}
