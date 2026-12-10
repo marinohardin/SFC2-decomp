@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tCommandHelmDefendEntity.cpp
-// Functions: 0x0052467d to 0x005246f8, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tCommandHelmDefendEntity.cpp: tCommandHelmDefendEntity, a command derived from tShipCommand.
+// Evidence:  class (RTTI; original file unknown)
+
+#include "unsorted/tShipCommand.h"
+
+class tCommandHelmDefendEntity : public tShipCommand
+{
+public:
+	// 0x005246f8, called out of line by the clone.
+	// HYPOTHESIS: it may be the compiler's own; the members it copies are not recovered.
+	tCommandHelmDefendEntity(const tCommandHelmDefendEntity &param_1);
+	virtual int vfunction1();               // 0x005246c1, clones the command
+
+	char pad10[0x10];                       // +0x10, the clone allocates 0x20 bytes
+};
+
+// FUNCTION: STARFLEETOP 0x005246c1
+int tCommandHelmDefendEntity::vfunction1()
+{
+	return (int)new tCommandHelmDefendEntity(*this);
+}
