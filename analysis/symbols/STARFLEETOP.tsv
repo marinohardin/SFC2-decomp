@@ -2505,11 +2505,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00445464	function	fn_00445464	tShipSystemsFighter				vtable
 0x004454c1	function	fn_004454c1		??0tShipSystemMask@@QAE@XZ	callers		none
 0x00445573	function	tOfficerList::tOfficerList	tOfficerList				rtti
-0x004455bb	function	tShipSystemMask::scalar_deleting_destructor	tShipSystemMask				rtti
+0x004455bb	function	tShipSystemMask::scalar_deleting_destructor	tShipSystemMask	??_GtShipSystemMask@@UAEPAXI@Z	claim		rtti
 0x004455d7	function	fn_004455d7		??0tShipSystemMask@@QAE@JJJJ@Z	callers		none
 0x004456a1	function	fn_004456a1					none
 0x004457b7	function	fn_004457b7					none
-0x004459be	function	tShipSystemMask::~tShipSystemMask	tShipSystemMask	??1tShipSystemMask@@QAE@XZ	callers		rtti
+0x004459be	function	tShipSystemMask::~tShipSystemMask	tShipSystemMask	??1tShipSystemMask@@UAE@XZ	claim		rtti
 0x00445a14	function	fn_00445a14		??4tShipSystemMask@@QAEAAV0@ABV0@@Z	callers		none
 0x00445a8c	function	fn_00445a8c		?fn_00445a8c@tShipSystemMask@@QAEXPAVtObject_0042496f@@@Z	callers		none
 0x00445fe1	function	fn_00445fe1		?fn_00445fe1@tShipSystemMask@@QAEXPAVtObject_0042496f@@@Z	callers		none
