@@ -13111,8 +13111,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c195f	function	fn_005c195f	tMapRelayS	?fn_005c195f@tMapRelayS@@QAEXPAPAVtMemberCallback_fn_005c195f@@@Z	claim		none
 0x005c19a3	function	fn_005c19a3	tMapRelayS	?fn_005c19a3@tMapRelayS@@QAEPAXXZ	claim		none
 0x005c19e7	function	tMapSettings::tMapSettings	tMapSettings				rtti
-0x005c1fc9	function	tMapSettings::scalar_deleting_destructor	tMapSettings				rtti
-0x005c1fe5	function	tMapSettings::~tMapSettings	tMapSettings				rtti
+0x005c1fc9	function	tMapSettings::scalar_deleting_destructor	tMapSettings	??_GtMapSettings@@UAEPAXI@Z	claim		rtti
+0x005c1fe5	function	tMapSettings::~tMapSettings	tMapSettings	??1tMapSettings@@UAE@XZ	claim		rtti
 0x005c2394	function	fn_005c2394		?FUN_005c2394@fn_005c427c_Owner@@QAEXXZ	claim		none
 0x005c23dc	function	fn_005c23dc					none
 0x005c427c	function	fn_005c427c		?FUN_005c427c@fn_005c427c_Owner@@QAEXXZ	claim		none
