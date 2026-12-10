@@ -7259,7 +7259,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f2e07	function	fn_004f2e07					none
 0x004f2e60	function	fn_004f2e60					none
 0x004f3066	function	fn_004f3066	tFx_Explosion_Debris				vtable
-0x004f30f3	function	fn_004f30f3	tFx_Explosion_Debris				vtable
+0x004f30f3	function	fn_004f30f3	tFx_Explosion_Debris	?fn_004f30f3@tFx_Explosion_Debris@@QAEXXZ	claim		vtable
 0x004f316a	function	fn_004f316a					none
 0x004f3232	function	fn_004f3232					none
 0x004f324a	function	fn_004f324a					none
