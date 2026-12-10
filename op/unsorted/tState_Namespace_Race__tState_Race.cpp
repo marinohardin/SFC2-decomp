@@ -5,12 +5,11 @@
 
 #include "unsorted/tGameState.h"
 
-namespace tState_Namespace_Race
-{
+extern char *g_0084999c;	// HYPOTHESIS: the state's name
 
 // HYPOTHESIS: derives from tGameState, as the other states do; members are not recovered, and
-// only what the global's definition needs is declared.
-class tState_Race : public tGameState
+// only what the unit's claimed functions need is declared.
+namespace tState_Namespace_Race { class tState_Race : public tGameState
 {
 public:
 	tState_Race();
@@ -18,6 +17,12 @@ public:
 	virtual char *vfunction13();	// slot 12
 };
 
+}
+
+// FUNCTION: STARFLEETOP 0x00479486
+char *tState_Namespace_Race::tState_Race::vfunction13()
+{
+	return g_0084999c;
 }
 
 // FUNCTION: STARFLEETOP 0x004799d9

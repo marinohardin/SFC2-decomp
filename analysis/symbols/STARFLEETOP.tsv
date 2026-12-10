@@ -3798,7 +3798,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047944b	function	fn_0047944b					none
 0x00479457	function	fn_00479457					none
 0x00479463	function	fn_00479463					none
-0x00479486	function	fn_00479486	tState_Namespace_Race::tState_Race				vtable
+0x00479486	function	fn_00479486	tState_Namespace_Race::tState_Race	?vfunction13@tState_Race@tState_Namespace_Race@@UAEPADXZ	claim		vtable
 0x0047948c	function	fn_0047948c					none
 0x00479525	function	fn_00479525					none
 0x00479574	function	fn_00479574	tState_Namespace_Race::tState_Race				vtable
