@@ -15,6 +15,7 @@ public:
 class tMapCtlrS
 {
 public:
+	void fn_005b9980( unsigned long param_1 );
 	void fn_005b9f12( unsigned long param_1 );
 	tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b9f5c();
 	int fn_005baa25( const std::string& param_1 );
@@ -35,6 +36,16 @@ inline tOptex::tGuard::~tGuard()
 	if (fNeedToLeave) {
 		fOptex->Leave();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x005b9980
+void tMapCtlrS::fn_005b9980( unsigned long param_1 )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	m_574.fn_0054e4dc( param_1 );
+
+	guard.Leave();
 }
 
 // FUNCTION: STARFLEETOP 0x005b9f12
