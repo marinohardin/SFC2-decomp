@@ -3046,7 +3046,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00456213	function	fn_00456213					none
 0x0045621a	function	fn_0045621a					none
 0x00456276	function	tNetMsg_kTransportMen::~tNetMsg_kTransportMen	tNetMsg_kTransportMen				rtti
-0x00456a73	function	fn_00456a73					none
+0x00456a73	function	fn_00456a73		?fn_00456a73@tNetMsg_kTransportMen@@QAEHH@Z	claim		none
 0x00456aa5	function	tNetMsg_kTransportMen::~tNetMsg_kTransportMen	tNetMsg_kTransportMen				rtti
 0x00456c50	function	tNetMsg_kTransportMen::~tNetMsg_kTransportMen	tNetMsg_kTransportMen				rtti
 0x00456d49	function	fn_00456d49					none
