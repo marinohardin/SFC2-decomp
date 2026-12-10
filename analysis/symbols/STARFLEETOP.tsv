@@ -11297,7 +11297,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00574598	function	tDataBaseHandler::scalar_deleting_destructor	tDataBaseHandler				rtti
 0x005745b4	function	tDataBaseHandler::~tDataBaseHandler	tDataBaseHandler				rtti
 0x00574602	function	fn_00574602	tDataBaseHandler				vtable
-0x00574f77	function	fn_00574f77	tDataBaseHandler				vtable
+0x00574f77	function	fn_00574f77	tDataBaseHandler	?fn_00574f77@tDataBaseHandler@@QAE_NXZ	claim		vtable
 0x00574fc1	function	fn_00574fc1					none
 0x00574fdf	function	fn_00574fdf					none
 0x00575023	function	fn_00575023		?fn_00575023@fn_00575023_owner@@QAEXPAPAVfn_0057430c_object@@@Z	claim		none
