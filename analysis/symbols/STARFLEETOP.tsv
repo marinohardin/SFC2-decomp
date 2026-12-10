@@ -12460,8 +12460,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a642d	function	tNewsWatchdog::~tNewsWatchdog	tNewsWatchdog				rtti
 0x005a6438	function	fn_005a6438	tNewsWatchdog				vtable
 0x005a648e	function	tMemberCallback<nAsyncEconomyProcedures::tBidRequest,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncEconomyProcedures::tBidRequest,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncEconomyProcedures::tBidRequest,nDataStore::tBuffer_const*>				rtti
-0x005a656a	function	nAsyncEconomyProcedures::tBidRequest::scalar_deleting_destructor	nAsyncEconomyProcedures::tBidRequest				rtti
-0x005a6586	function	nAsyncEconomyProcedures::tBidRequest::~tBidRequest	nAsyncEconomyProcedures::tBidRequest				rtti
+0x005a656a	function	nAsyncEconomyProcedures::tBidRequest::scalar_deleting_destructor	nAsyncEconomyProcedures::tBidRequest	??_GtBidRequest@nAsyncEconomyProcedures@@UAEPAXI@Z	claim		rtti
+0x005a6586	function	nAsyncEconomyProcedures::tBidRequest::~tBidRequest	nAsyncEconomyProcedures::tBidRequest	??1tBidRequest@nAsyncEconomyProcedures@@UAE@XZ	claim		rtti
 0x005a65d7	function	fn_005a65d7					none
 0x005a66e1	function	fn_005a66e1					none
 0x005a67bd	function	tMemberCallback<nAsyncEconomyProcedures::tGetAuctionShips,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncEconomyProcedures::tGetAuctionShips,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncEconomyProcedures::tGetAuctionShips,nDataStore::tBuffer_const*>				rtti
