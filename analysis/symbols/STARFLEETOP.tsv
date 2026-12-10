@@ -12300,8 +12300,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0059f7e4	function	fn_0059f7e4					none
 0x0059f7f0	function	fn_0059f7f0					none
 0x0059f7fc	function	tMemberCallback<nAsyncScoreProcedures::tPlaceBase,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncScoreProcedures::tPlaceBase,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncScoreProcedures::tPlaceBase,nDataStore::tBuffer_const*>				rtti
-0x0059f923	function	nAsyncScoreProcedures::tPlaceBase::scalar_deleting_destructor	nAsyncScoreProcedures::tPlaceBase				rtti
-0x0059f93f	function	nAsyncScoreProcedures::tPlaceBase::~tPlaceBase	nAsyncScoreProcedures::tPlaceBase				rtti
+0x0059f923	function	nAsyncScoreProcedures::tPlaceBase::scalar_deleting_destructor	nAsyncScoreProcedures::tPlaceBase	??_GtPlaceBase@nAsyncScoreProcedures@@UAEPAXI@Z	claim		rtti
+0x0059f93f	function	nAsyncScoreProcedures::tPlaceBase::~tPlaceBase	nAsyncScoreProcedures::tPlaceBase	??1tPlaceBase@nAsyncScoreProcedures@@UAE@XZ	claim		rtti
 0x0059f9aa	function	fn_0059f9aa					none
 0x0059fad5	function	fn_0059fad5					none
 0x0059fd53	function	fn_0059fd53					none
