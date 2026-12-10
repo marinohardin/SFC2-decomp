@@ -15,6 +15,7 @@ public:
 	tFusionCannon(int param_1, fn_004e1e99_arg* param_2);
 	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
 	virtual void vfunction103();
+	virtual void vfunction124(int param_1);
 	virtual int vfunction146();
 
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
