@@ -3117,7 +3117,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045a182	function	fn_0045a182					none
 0x0045a1ad	function	tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec	tNetMsg_kCreateShipFromSpec				rtti
 0x0045a37b	function	tNetMsg::~tNetMsg	tNetMsg				rtti
-0x0045a3bb	function	fn_0045a3bb	tNetMsg_kSelectMap				vtable
+0x0045a3bb	function	fn_0045a3bb	tNetMsg_kSelectMap	?mGetMap@tNetMsg_kSelectMap@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x0045a3c1	function	fn_0045a3c1					none
 0x0045a3f7	function	fn_0045a3f7					none
 0x0045a4f9	function	fn_0045a4f9					none
