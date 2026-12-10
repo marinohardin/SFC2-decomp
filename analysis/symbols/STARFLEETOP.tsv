@@ -6926,7 +6926,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e4dea	function	fn_004e4dea	tPhaserB	?vfunction143@tPhaserB@@UAEMDE@Z	claim		vtable
 0x004e4e1d	function	fn_004e4e1d	tPhaserB	?vfunction142@tPhaserB@@UAEMDE@Z	claim		vtable
 0x004e4e50	function	fn_004e4e50		?fn_004e4e50@tPhaserB@@QAEHXZ	add		none
-0x004e4fc2	function	fn_004e4fc2	tPhaserB				vtable
+0x004e4fc2	function	fn_004e4fc2	tPhaserB	?vfunction118@tPhaserB@@UAEME@Z	claim		vtable
 0x004e4fda	function	fn_004e4fda	tPhaserB				vtable
 0x004e5022	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect	?fn_004e5022@tPhaserB@@QAEXM@Z	claim		rtti
 0x004e50eb	function	fn_004e50eb	tPhaserB				vtable
