@@ -4534,7 +4534,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00495e90	function	fn_00495e90	tState_EndSkirmish				vtable
 0x00495f68	function	fn_00495f68					none
 0x00495f72	function	fn_00495f72					none
-0x00495f88	function	tState_EndSkirmish::tState_EndSkirmish	tState_EndSkirmish				rtti
+0x00495f88	function	tState_EndSkirmish::tState_EndSkirmish	tState_EndSkirmish	??0tState_EndSkirmish@@QAE@XZ	claim		rtti
 0x00495f9a	function	tState_EndSkirmish::scalar_deleting_destructor	tState_EndSkirmish				rtti
 0x00495fb6	function	fn_00495fb6	tState_EndSkirmish				vtable
 0x00496040	function	fn_00496040	tState_EndSkirmish				vtable

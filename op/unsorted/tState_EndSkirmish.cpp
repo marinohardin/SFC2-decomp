@@ -10,6 +10,7 @@
 class tState_EndSkirmish : public tGameState
 {
 public:
+	tState_EndSkirmish();
 	virtual bool vfunction4();					// slot 3, 0x00495e6d
 	virtual char *vfunction13();				// slot 12, 0x00495df1
 	virtual void vfunction20();
@@ -33,4 +34,9 @@ bool tState_EndSkirmish::vfunction4()
 	fn_004d32c4( m_0c );
 	gObject_0092deb4->vfunction107();
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00495f88
+tState_EndSkirmish::tState_EndSkirmish()
+{
 }
