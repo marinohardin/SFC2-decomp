@@ -9571,7 +9571,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00547a10	function	fn_00547a10	tNotify				vtable
 0x00547a16	function	fn_00547a16	tNotify				vtable
 0x00547a1c	function	fn_00547a1c	tState_Namespace_Tactical::tCameraMgrEx				vtable
-0x00547a20	function	fn_00547a20					none
+0x00547a20	function	fn_00547a20		?fn_00547a20@@YIEPBX@Z	claim		none
 0x00547a24	function	fn_00547a24					none
 0x00547a28	function	fn_00547a28					none
 0x00547a2f	function	tClassAllocator<tNotify>::tClassAllocator<tNotify>	tClassAllocator<tNotify>				rtti
