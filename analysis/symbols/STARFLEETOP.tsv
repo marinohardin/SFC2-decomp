@@ -4321,8 +4321,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048c52c	function	fn_0048c52c		?fn_0048c52c@tFleetPanel@@QAEXPAV?$vector@HV?$allocator@H@std@@@std@@0@Z	callers		none
 0x0048c632	function	fn_0048c632		?fn_0048c632@tFleetPanel@@QAEXPAV?$vector@HV?$allocator@H@std@@@std@@@Z	callers		none
 0x0048c689	function	tHelmPanel::tHelmPanel	tHelmPanel				rtti
-0x0048c78c	function	tHelmPanel::scalar_deleting_destructor	tHelmPanel				rtti
-0x0048c7a8	function	tHelmPanel::~tHelmPanel	tHelmPanel				rtti
+0x0048c78c	function	tHelmPanel::scalar_deleting_destructor	tHelmPanel	??_GtHelmPanel@@UAEPAXI@Z	claim		rtti
+0x0048c7a8	function	tHelmPanel::~tHelmPanel	tHelmPanel	??1tHelmPanel@@UAE@XZ	claim		rtti
 0x0048c7eb	function	fn_0048c7eb	tHelmPanel				vtable
 0x0048c969	function	tPrefsPanel::tPrefsPanel	tPrefsPanel				rtti
 0x0048ca35	function	fn_0048ca35	tPrefsPanel				vtable
