@@ -7527,7 +7527,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00501c37	function	tFx_Plasma::scalar_deleting_destructor	tFx_Plasma				rtti
 0x00501c53	function	tFx_Plasma::~tFx_Plasma	tFx_Plasma				rtti
 0x00501c5e	function	fn_00501c5e	tFx_Plasma				vtable
-0x00501dcd	function	fn_00501dcd					none
+0x00501dcd	function	fn_00501dcd		?fn_00501dcd@fn_00501dcd_Object@@QBE?AUtPoint3@@XZ	claim		none
 0x00501e02	function	fn_00501e02					none
 0x00501fed	function	fn_00501fed	tFx_Plasma				vtable
 0x00502326	function	fn_00502326	tFx_Plasma				vtable
