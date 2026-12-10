@@ -2,6 +2,15 @@
 // Evidence:  class (functions of this class outside every evidenced unit)
 
 #include "unsorted/tPhaserB.h"
+#include "unsorted/fn_0040ce21_type.h"
+
+// FUNCTION: STARFLEETOP 0x004e4cd2
+unsigned tPhaserB::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+    static fn_0040ce21_type marker("tPhaserB::mStreamOutSystemSpecificData");
+
+    return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
 
 // HYPOTHESIS: the per-type table passed with its entry count, of the same kind as
 // tPhaserBank's tables.

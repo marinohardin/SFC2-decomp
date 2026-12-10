@@ -13,6 +13,7 @@ class tPhaserB : public tBaseWeapon
 public:
 	// 0x004e4c0f: (owner, a four-integer value), as tPlasmaLauncher's.
 	tPhaserB(int param_1, fn_004e1e99_arg* param_2);
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
 	virtual void vfunction65(char param_1);
 	virtual float vfunction118(unsigned char param_1);
 	virtual float vfunction142(char param_1, unsigned char param_2);
