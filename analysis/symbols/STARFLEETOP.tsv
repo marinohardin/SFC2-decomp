@@ -2841,8 +2841,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00450dc1	function	tDamageState::tDamageState	tDamageState				rtti
 0x00450e04	function	tDamageState::tDamageState	tDamageState	??0tDamageState@@QAE@ABV0@@Z	callers		rtti
 0x00450e41	function	fn_00450e41					none
-0x00450e9c	function	fn_00450e9c					none
-0x00450eed	function	fn_00450eed					none
+0x00450e9c	function	fn_00450e9c		?fn_00450e9c@@YG_NH@Z	add		none
+0x00450eed	function	fn_00450eed		?fn_00450eed@@YGHH@Z	claim		none
 0x00450efe	function	fn_00450efe	tDamageState				vtable
 0x00450f94	function	fn_00450f94	tDamageState				vtable
 0x00450fef	function	fn_00450fef	tDamageState				vtable
