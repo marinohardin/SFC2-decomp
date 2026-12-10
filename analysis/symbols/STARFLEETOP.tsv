@@ -3094,7 +3094,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00458928	function	fn_00458928					none
 0x004589a0	function	fn_004589a0					none
 0x00458b0c	function	tNetMsg_Header::~tNetMsg_Header	tNetMsg_Header				rtti
-0x004598ce	function	fn_004598ce	tNetMsg_kSetPlayerShipID				vtable
+0x004598ce	function	fn_004598ce	tNetMsg_kSetPlayerShipID	?mGetMap@tNetMsg_kSetPlayerShipID@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x004598d4	function	tNetMsg::~tNetMsg	tNetMsg				rtti
 0x0045993d	function	fn_0045993d					none
 0x00459a00	function	fn_00459a00	tNetMsg_kSetGameSpeed				vtable
