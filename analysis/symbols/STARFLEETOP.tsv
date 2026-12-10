@@ -8523,7 +8523,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00526138	function	fn_00526138					none
 0x00526214	function	fn_00526214					none
 0x0052628e	function	fn_0052628e					none
-0x0052635d	function	fn_0052635d					none
+0x0052635d	function	fn_0052635d		?fn_0052635d@fn_0052635d_Type@@QAE_NM@Z	claim		none
 0x005263a3	function	fn_005263a3					none
 0x0052645c	function	fn_0052645c		?fn_0052645c@fn_0052645c_Type@@QAEMM@Z	claim		none
 0x0052648f	function	fn_0052648f					none
