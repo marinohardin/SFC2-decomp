@@ -4,6 +4,7 @@
 #include "unsorted/tGameState.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/c_0046aa10_msg.h"
 
 // HYPOTHESIS: the state's name, a pointer variable at 0x0084498c to "FilmRoom".
 extern char *g_0084498c;
@@ -11,6 +12,9 @@ extern char *g_0084498c;
 // HYPOTHESIS: a table of 15 pairs of words at 0x008449ac, the first of each pair a control name
 // ("GoBack" first); this function does not read the second.
 extern char *g_008449ac[15][2];
+
+// Defined in fn_004D3143.cpp; its header does not declare it yet.
+bool fn_004d37c1( long arg1 );
 
 // HYPOTHESIS: a pointer variable at 0x0090d5fc to a control name.
 extern char *g_0090d5fc;
@@ -23,6 +27,7 @@ class tState_FilmRoom : public tGameState
 public:
 	virtual char *vfunction13();
 	virtual bool vfunction4();
+	virtual void vfunction15( c_0046aa10_message *msg );
 	// HYPOTHESIS: a member, as the call passes this in ecx.
 	void fn_004636e2();
 
@@ -30,6 +35,9 @@ public:
 	int m_0c;
 	char pad_10[0x50 - 0x10];
 	char *m_50;
+	char pad_54[0x58 - 0x54];
+	// HYPOTHESIS: a mode with the values 0, 1 and others.
+	int m_58;
 };
 
 // FUNCTION: STARFLEETOP 0x00463612
@@ -54,6 +62,26 @@ bool tState_FilmRoom::vfunction4()
 	fn_004d32c4(m_50);
 	m_0c = 0;
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00463c4e
+void tState_FilmRoom::vfunction15( c_0046aa10_message *msg )
+{
+	switch (msg->m_04)
+	{
+	case 0x103:
+		if (m_58 != 0)
+			msg->id = m_58 == 1 ? 0x1000a : 0x10008;
+		else
+			msg->id = 0x10000;
+		break;
+	case 0x102:
+		if (m_58 != 0)
+			msg->id = m_58 == 1 ? 0x10009 : 0x10007;
+		else if (!fn_004d37c1(0x1000b))
+			msg->id = 0x10002;
+		break;
+	}
 }
 
 }

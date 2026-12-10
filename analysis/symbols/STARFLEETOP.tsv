@@ -3364,7 +3364,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00463726	function	fn_00463726	tState_Namespace_FilmRoom::tState_FilmRoom				vtable
 0x0046395c	function	fn_0046395c	tState_Namespace_FilmRoom::tState_FilmRoom	?vfunction4@tState_FilmRoom@tState_Namespace_FilmRoom@@UAE_NXZ	claim		vtable
 0x00463975	function	fn_00463975	tState_Namespace_FilmRoom::tState_FilmRoom				vtable
-0x00463c4e	function	fn_00463c4e	tState_Namespace_FilmRoom::tState_FilmRoom				vtable
+0x00463c4e	function	fn_00463c4e	tState_Namespace_FilmRoom::tState_FilmRoom	?vfunction15@tState_FilmRoom@tState_Namespace_FilmRoom@@UAEXPAUc_0046aa10_message@@@Z	claim		vtable
 0x00463cad	function	fn_00463cad					none
 0x00464032	function	fn_00464032					none
 0x0046409d	function	fn_0046409d					none
