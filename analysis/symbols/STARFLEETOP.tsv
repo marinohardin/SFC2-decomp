@@ -8689,7 +8689,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052bdfe	function	fn_0052bdfe	tNetMsg_kTrackDistanceFromTarget	?mGetMap@tNetMsg_kTrackDistanceFromTarget@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x0052be04	function	fn_0052be04	tNetMsg_kSetFinalDestination	?mGetMap@tNetMsg_kSetFinalDestination@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x0052be0a	function	fn_0052be0a	tNetMsg_kSetGoalIndicator	?mGetMap@tNetMsg_kSetGoalIndicator@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
-0x0052be10	function	fn_0052be10	tNetMsg_kSetShipPlayerControlled				vtable
+0x0052be10	function	fn_0052be10	tNetMsg_kSetShipPlayerControlled	?mGetMap@tNetMsg_kSetShipPlayerControlled@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x0052be16	function	fn_0052be16					none
 0x0052be50	function	fn_0052be50					none
 0x0052be58	function	fn_0052be58					none
