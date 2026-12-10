@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-12-09T00:49:52Z",
+ "generated_at": "2026-12-10T10:08:27Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "571223821e8adaccfdf5dab5a620d10f82332b99925f3081952ace2fee5878d8"
+   "sha256": "0542fe46e51f5360c76f1abfa51d0b79786c9f3f53ebdde9e31a4024db742307"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "c7e6c63c393c0a59e021e6460b1a7d4d55729b50247bffffd96e9573227b9740"
+   "sha256": "844272d5bea06ecdd0ba6b7641f193dfc81d37f50eb3a94c2625a18091bf6990"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 6682,
-     "pct_functions": 28.9628,
-     "function_bytes": 668951,
+     "functions": 6692,
+     "pct_functions": 29.0061,
+     "function_bytes": 669069,
      "funclet_bytes": 17019,
-     "bytes": 685970,
-     "pct_bytes": 19.7467,
-     "pct_text": 18.2831
+     "bytes": 686088,
+     "pct_bytes": 19.7501,
+     "pct_text": 18.2862
     },
     "functional": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 15878,
-     "pct_functions": 68.8223,
-     "function_bytes": 2463198,
+     "functions": 15868,
+     "pct_functions": 68.779,
+     "function_bytes": 2463080,
      "funclet_bytes": 141166,
-     "bytes": 2604364,
-     "pct_bytes": 74.9707,
-     "pct_text": 69.4139
+     "bytes": 2604246,
+     "pct_bytes": 74.9673,
+     "pct_text": 69.4107
     }
    },
    "named": {
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 6678,
-     "pct_functions": 30.1299,
-     "function_bytes": 668839,
+     "functions": 6688,
+     "pct_functions": 30.1751,
+     "function_bytes": 668957,
      "funclet_bytes": 17019,
-     "bytes": 685858,
-     "pct_bytes": 20.5914
+     "bytes": 685976,
+     "pct_bytes": 20.5949
     },
     "functional": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 14975,
-     "pct_functions": 67.5645,
-     "function_bytes": 2328454,
+     "functions": 14965,
+     "pct_functions": 67.5194,
+     "function_bytes": 2328336,
      "funclet_bytes": 132981,
-     "bytes": 2461435,
-     "pct_bytes": 73.8992
+     "bytes": 2461317,
+     "pct_bytes": 73.8957
     }
    },
    "named": {
@@ -5897,6 +5897,10 @@
    "name": "FUN_0045d500"
   },
   {
+   "address": "0045d50a",
+   "name": "FUN_0045d50a"
+  },
+  {
    "address": "0045d618",
    "name": "tState_Namespace_Academy::tState_Academy::vfunction13"
   },
@@ -6103,6 +6107,10 @@
   {
    "address": "00461b7b",
    "name": "FUN_00461b7b"
+  },
+  {
+   "address": "00461b85",
+   "name": "FUN_00461b85"
   },
   {
    "address": "00461c61",
@@ -7267,6 +7275,10 @@
   {
    "address": "00489568",
    "name": "FUN_00489568"
+  },
+  {
+   "address": "00489572",
+   "name": "FUN_00489572"
   },
   {
    "address": "00489946",
@@ -19665,16 +19677,32 @@
    "name": "FUN_005fe738"
   },
   {
+   "address": "005fe759",
+   "name": "FUN_005fe759"
+  },
+  {
    "address": "005fe78a",
    "name": "FUN_005fe78a"
+  },
+  {
+   "address": "005fe7bd",
+   "name": "FUN_005fe7bd"
   },
   {
    "address": "005fe7f0",
    "name": "FUN_005fe7f0"
   },
   {
+   "address": "005fe823",
+   "name": "FUN_005fe823"
+  },
+  {
    "address": "005fe856",
    "name": "FUN_005fe856"
+  },
+  {
+   "address": "005fe889",
+   "name": "FUN_005fe889"
   },
   {
    "address": "005fe97e",
@@ -20089,6 +20117,10 @@
    "name": "FUN_0060526e"
   },
   {
+   "address": "0060528f",
+   "name": "FUN_0060528f"
+  },
+  {
    "address": "00606277",
    "name": "tMetaClientHelpListPanelCreator::tMetaClientHelpListPanelCreator"
   },
@@ -20157,8 +20189,16 @@
    "name": "FUN_00607b42"
   },
   {
+   "address": "00607b75",
+   "name": "FUN_00607b75"
+  },
+  {
    "address": "00607b98",
    "name": "FUN_00607b98"
+  },
+  {
+   "address": "00607bcb",
+   "name": "FUN_00607bcb"
   },
   {
    "address": "00607d2b",
