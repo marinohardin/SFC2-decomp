@@ -2384,7 +2384,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00442a2d	function	fn_00442a2d					none
 0x00442a5f	function	fn_00442a5f					none
 0x00442a96	function	fn_00442a96					none
-0x00442acd	function	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT::~tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT				rtti
+0x00442acd	function	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT::~tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	?fn_00442acd@tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT@@QAEXHHHH_N@Z	claim		rtti
 0x00442b35	function	fn_00442b35	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	?mGetMap@tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x00442b3b	function	fn_00442b3b					none
 0x00442bf0	function	tShipSystemManager::tShipSystemManager	tShipSystemManager	??0tShipSystemManager@@QAE@XZ	claim		claim
