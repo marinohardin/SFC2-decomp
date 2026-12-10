@@ -3,16 +3,24 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: tState_Namespace_Setup is a namespace; only the members the global's
-// initializer needs are declared.
-namespace tState_Namespace_Setup
+#include "unsorted/tGameState.h"
+
+// HYPOTHESIS: tState_Namespace_Setup is a namespace, and the state derives from tGameState as
+// the other states do; only the members the unit's claimed functions need are declared.
+namespace tState_Namespace_Setup { class tState_Setup : public tGameState
 {
-    class tState_Setup
-    {
-    public:
-        tState_Setup();
-        virtual ~tState_Setup();
-    };
+public:
+	tState_Setup();
+	virtual ~tState_Setup();
+	virtual char *vfunction13();	// slot 12
+};
+
+}
+
+// FUNCTION: STARFLEETOP 0x0047bc96
+char *tState_Namespace_Setup::tState_Setup::vfunction13()
+{
+    return "CS_setup";
 }
 
 // FUNCTION: STARFLEETOP 0x0047c100

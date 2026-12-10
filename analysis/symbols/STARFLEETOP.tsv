@@ -3863,7 +3863,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047bc38	function	fn_0047bc38					none
 0x0047bc42	function	fn_0047bc42					none
 0x0047bc58	function	fn_0047bc58					none
-0x0047bc96	function	fn_0047bc96	tState_Namespace_Setup::tState_Setup				vtable
+0x0047bc96	function	fn_0047bc96	tState_Namespace_Setup::tState_Setup	?vfunction13@tState_Setup@tState_Namespace_Setup@@UAEPADXZ	claim		vtable
 0x0047bc9c	function	fn_0047bc9c	tState_Namespace_Setup::tState_Setup				vtable
 0x0047bd6f	function	fn_0047bd6f	tState_Namespace_Setup::tState_Setup				vtable
 0x0047bdde	function	fn_0047bdde	tState_Namespace_Setup::tState_Setup				vtable
