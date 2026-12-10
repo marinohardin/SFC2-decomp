@@ -4289,8 +4289,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048acc0	function	fn_0048acc0	tCommunicationsPanel				vtable
 0x0048adfe	function	fn_0048adfe	tCommunicationsPanel				vtable
 0x0048aeac	function	tDefensePanel::tDefensePanel	tDefensePanel				rtti
-0x0048af37	function	tDefensePanel::scalar_deleting_destructor	tDefensePanel				rtti
-0x0048af53	function	tDefensePanel::~tDefensePanel	tDefensePanel				rtti
+0x0048af37	function	tDefensePanel::scalar_deleting_destructor	tDefensePanel	??_GtDefensePanel@@UAEPAXI@Z	claim		rtti
+0x0048af53	function	tDefensePanel::~tDefensePanel	tDefensePanel	??1tDefensePanel@@UAE@XZ	claim		rtti
 0x0048af99	function	fn_0048af99	tDefensePanel				vtable
 0x0048b118	function	fn_0048b118	tDefensePanel				vtable
 0x0048b249	function	fn_0048b249	tDefensePanel				vtable
