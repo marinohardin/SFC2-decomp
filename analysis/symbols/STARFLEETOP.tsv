@@ -2396,7 +2396,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00442e9d	function	fn_00442e9d	tNetMsg_kGetHealthOfSystem				vtable
 0x00442ea3	function	fn_00442ea3	tNetMsg_kGetPercentAtMark_Trigger				vtable
 0x00442ea9	function	fn_00442ea9	tNetMsg_kClearPreviousTrigger				vtable
-0x00442eaf	function	fn_00442eaf	tNetMsg_kDamageSystem				vtable
+0x00442eaf	function	fn_00442eaf	tNetMsg_kDamageSystem	?mGetMap@tNetMsg_kDamageSystem@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x00442eb5	function	tNetMsg_kDamageORHealSystem::~tNetMsg_kDamageORHealSystem	tNetMsg_kDamageORHealSystem				rtti
 0x00442f22	function	fn_00442f22	tNetMsg_kDamageORHealSystem				vtable
 0x00442f28	function	tNetMsg_kDamageORHealSystem::~tNetMsg_kDamageORHealSystem	tNetMsg_kDamageORHealSystem				rtti

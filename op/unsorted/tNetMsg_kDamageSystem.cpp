@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tNetMsg_kDamageSystem.cpp
-// Functions: 0x00442eaf to 0x00442eaf, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Source/network/NetMsgClass.h"
+
+// HYPOTHESIS: two four-byte fields, as the map at 0x00840a9c has room for; names and types unknown.
+struct tNetMsg_kDamageSystem: public tNetMsg
+{
+	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+	int field_0x4;
+	int field_0x8;
+};
+
+// FUNCTION: STARFLEETOP 0x00442eaf
+const tNetMsg::tMapItem *tNetMsg_kDamageSystem::mGetMap(void) const
+{
+	static tNetMsg::tMapItem map[] =
+	{
+		MAKE_NMMI(tNetMsg_kDamageSystem, field_0x4),
+		MAKE_NMMI(tNetMsg_kDamageSystem, field_0x8),
+		{	0, 0	}	// Terminator
+	};
+	return(map);
+}
