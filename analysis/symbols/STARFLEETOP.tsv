@@ -10935,8 +10935,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00565d66	function	nAsyncDatabaseProcedure::tMoveCompleted::~tMoveCompleted	nAsyncDatabaseProcedure::tMoveCompleted	??1tMoveCompleted@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
 0x00565d71	function	fn_00565d71					none
 0x005661d8	function	fn_005661d8					none
-0x00566283	function	nAsyncDatabaseProcedure::tMoveRequest::scalar_deleting_destructor	nAsyncDatabaseProcedure::tMoveRequest				rtti
-0x0056629f	function	nAsyncDatabaseProcedure::tMoveRequest::~tMoveRequest	nAsyncDatabaseProcedure::tMoveRequest				rtti
+0x00566283	function	nAsyncDatabaseProcedure::tMoveRequest::scalar_deleting_destructor	nAsyncDatabaseProcedure::tMoveRequest	??_GtMoveRequest@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0056629f	function	nAsyncDatabaseProcedure::tMoveRequest::~tMoveRequest	nAsyncDatabaseProcedure::tMoveRequest	??1tMoveRequest@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x005662ec	function	fn_005662ec					none
 0x0056682f	function	fn_0056682f					none
 0x00566837	function	fn_00566837					none
