@@ -12356,7 +12356,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a28ad	function	tDataValidatorS::tDataValidatorS	tDataValidatorS				rtti
 0x005a292c	function	tDataValidatorS::scalar_deleting_destructor	tDataValidatorS				rtti
 0x005a2948	function	tDataValidatorS::~tDataValidatorS	tDataValidatorS				rtti
-0x005a29b2	function	fn_005a29b2	tDataValidatorS				vtable
+0x005a29b2	function	fn_005a29b2	tDataValidatorS	?fn_slot3@tDataValidatorS@@UAE_NXZ	claim		vtable
 0x005a29f8	function	fn_005a29f8	tDataValidatorS				vtable
 0x005a2b23	function	fn_005a2b23		?fn_005a2b23@tEconomyRelayS@@QAEXJ@Z	add		none
 0x005a2b4a	function	fn_005a2b4a					none
