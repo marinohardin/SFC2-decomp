@@ -73,3 +73,21 @@ void tFusionCannon::vfunction103()
 	field_3c = 0.0f;
 	field_46 = 1;
 }
+
+// FUNCTION: STARFLEETOP 0x004deed4
+float tFusionCannon::vfunction135(unsigned char param_1)
+{
+	float base = tBaseWeapon::vfunction135(param_1);
+	float result = 0.0f;
+	if (param_1 == 0)
+		result = field_470[0] * 0.01f;
+	else if (param_1 == 1)
+		result = field_470[1] * 0.01f;
+	else if (param_1 == 2)
+		result = field_470[2] * 0.01f;
+	else if (param_1 == 3)
+		result = field_470[3] * 0.01f;
+	if (base > result)
+		result = base;
+	return result;
+}

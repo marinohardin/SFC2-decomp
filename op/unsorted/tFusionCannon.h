@@ -16,12 +16,15 @@ public:
 	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
 	virtual void vfunction103();
 	virtual void vfunction124(int param_1);
+	virtual float vfunction135(unsigned char param_1);
 	virtual float vfunction142(char param_1, unsigned char param_2);
 	virtual float vfunction143(char param_1, unsigned char param_2);
 	virtual int vfunction146();
 
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x480 - 0x14c];
+	char pad14c[0x470 - 0x14c];
+	// HYPOTHESIS: four percentages, one per bank index vfunction135 takes.
+	float field_470[4];
 };
 
 typedef char tFusionCannon_size_is_0x480[ sizeof( tFusionCannon ) == 0x480 ? 1 : -1 ];
