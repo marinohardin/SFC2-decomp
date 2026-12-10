@@ -8236,7 +8236,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051d6de	function	fn_0051d6de					none
 0x0051d75c	function	fn_0051d75c					none
 0x0051d7cf	function	tNetMsg_kAICalculation::~tNetMsg_kAICalculation	tNetMsg_kAICalculation				rtti
-0x0051d87e	function	fn_0051d87e	tNetMsg_kAICalculation				vtable
+0x0051d87e	function	fn_0051d87e	tNetMsg_kAICalculation	?mGetMap@tNetMsg_kAICalculation@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x0051d8a5	function	tCalculationData::tCalculationData	tCalculationData	??0tCalculationData@@QAE@J@Z	add		rtti
 0x0051d8b7	function	tCalculationData::scalar_deleting_destructor	tCalculationData				rtti
 0x0051d8d3	function	tCalculationData::~tCalculationData	tCalculationData	??1tCalculationData@@UAE@XZ	add		rtti
