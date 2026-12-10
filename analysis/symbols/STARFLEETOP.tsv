@@ -13661,8 +13661,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d159c	function	fn_005d159c					none
 0x005d162d	function	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse::tCampaignInfoResponse	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse				rtti
 0x005d16fe	function	fn_005d16fe					none
-0x005d185d	function	tInfoCtlrS::scalar_deleting_destructor	tInfoCtlrS				rtti
-0x005d1879	function	tInfoCtlrS::~tInfoCtlrS	tInfoCtlrS				rtti
+0x005d185d	function	tInfoCtlrS::scalar_deleting_destructor	tInfoCtlrS	??_GtInfoCtlrS@@UAEPAXI@Z	claim		rtti
+0x005d1879	function	tInfoCtlrS::~tInfoCtlrS	tInfoCtlrS	??1tInfoCtlrS@@UAE@XZ	claim		rtti
 0x005d1941	function	fn_005d1941					none
 0x005d198b	function	fn_005d198b					none
 0x005d1a5e	function	fn_005d1a5e					none
