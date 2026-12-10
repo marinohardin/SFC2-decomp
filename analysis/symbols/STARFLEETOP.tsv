@@ -13443,8 +13443,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cb5aa	function	nAsyncNotifyProcedures::tInitialize::~tInitialize	nAsyncNotifyProcedures::tInitialize	??1tInitialize@nAsyncNotifyProcedures@@UAE@XZ	claim		claim
 0x005cb5ec	function	fn_005cb5ec	nAsyncNotifyProcedures::tInitialize	?vfunction5@tInitialize@nAsyncNotifyProcedures@@UAEXXZ	claim		none
 0x005cb62e	function	tMemberCallback<nAsyncNotifyProcedures::tRegisterForNotify,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncNotifyProcedures::tRegisterForNotify,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncNotifyProcedures::tRegisterForNotify,nDataStore::tBuffer_const*>				rtti
-0x005cb6b6	function	nAsyncNotifyProcedures::tRegisterForNotify::scalar_deleting_destructor	nAsyncNotifyProcedures::tRegisterForNotify				rtti
-0x005cb6d2	function	nAsyncNotifyProcedures::tRegisterForNotify::~tRegisterForNotify	nAsyncNotifyProcedures::tRegisterForNotify				rtti
+0x005cb6b6	function	nAsyncNotifyProcedures::tRegisterForNotify::scalar_deleting_destructor	nAsyncNotifyProcedures::tRegisterForNotify	??_GtRegisterForNotify@nAsyncNotifyProcedures@@UAEPAXI@Z	claim		rtti
+0x005cb6d2	function	nAsyncNotifyProcedures::tRegisterForNotify::~tRegisterForNotify	nAsyncNotifyProcedures::tRegisterForNotify	??1tRegisterForNotify@nAsyncNotifyProcedures@@UAE@XZ	claim		rtti
 0x005cb723	function	fn_005cb723					none
 0x005cb843	function	tMemberCallback<nAsyncNotifyProcedures::tSparkNotifyEvent,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncNotifyProcedures::tSparkNotifyEvent,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncNotifyProcedures::tSparkNotifyEvent,nDataStore::tBuffer_const*>				rtti
 0x005cb8ab	function	nAsyncNotifyProcedures::tSparkNotifyEvent::scalar_deleting_destructor	nAsyncNotifyProcedures::tSparkNotifyEvent	??_GtSparkNotifyEvent@nAsyncNotifyProcedures@@UAEPAXI@Z	claim		rtti
