@@ -9794,7 +9794,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054d16c	function	nStoredProcedureArguments::tMetaMapHexUpdateRequest::tMetaMapHexUpdateRequest	nStoredProcedureArguments::tMetaMapHexUpdateRequest				rtti
 0x0054d206	function	fn_0054d206	nStoredProcedureArguments::tMetaMapHexUpdateRequest				vtable
 0x0054d225	function	fn_0054d225	nStoredProcedureArguments::tMetaMapHexUpdateRequest				vtable
-0x0054d244	function	fn_0054d244					none
+0x0054d244	function	fn_0054d244		??1?$vector@VtDatabaseObjectUpdate@nDatabase@@V?$allocator@VtDatabaseObjectUpdate@nDatabase@@@std@@@std@@QAE@XZ	add		none
 0x0054d279	function	fn_0054d279					none
 0x0054d28a	function	fn_0054d28a					none
 0x0054d4c0	function	fn_0054d4c0					none
@@ -12813,8 +12813,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b49ab	function	fn_005b49ab		?fn_005b49ab@tTurnBreak@nAsyncMapProcedures@@QAEXXZ	claim		none
 0x005b49df	function	fn_005b49df	nAsyncMapProcedures::tTurnBreak				vtable
 0x005b4a0b	function	tMemberCallback<nAsyncMapProcedures::tUpdateHex,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tUpdateHex,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tUpdateHex,nDataStore::tBuffer_const*>	??0tMemberCallback_tUpdateHex@@QAE@PAX@Z	callers		rtti
-0x005b4ae8	function	nAsyncMapProcedures::tUpdateHex::scalar_deleting_destructor	nAsyncMapProcedures::tUpdateHex				rtti
-0x005b4b04	function	nAsyncMapProcedures::tUpdateHex::~tUpdateHex	nAsyncMapProcedures::tUpdateHex				rtti
+0x005b4ae8	function	nAsyncMapProcedures::tUpdateHex::scalar_deleting_destructor	nAsyncMapProcedures::tUpdateHex	??_GtUpdateHex@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005b4b04	function	nAsyncMapProcedures::tUpdateHex::~tUpdateHex	nAsyncMapProcedures::tUpdateHex	??1tUpdateHex@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005b4b6a	function	fn_005b4b6a					none
 0x005b4c29	function	fn_005b4c29					none
 0x005b4d87	function	tMemberCallback<nAsyncMapProcedures::tUpdatePoliticalTensionMatrix,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tUpdatePoliticalTensionMatrix,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tUpdatePoliticalTensionMatrix,nDataStore::tBuffer_const*>	??0tMemberCallback_tUpdatePoliticalTensionMatrix@@QAE@PAX@Z	callers		rtti
