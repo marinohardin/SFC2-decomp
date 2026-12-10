@@ -13,6 +13,7 @@ class tPhaserB : public tBaseWeapon
 public:
 	// 0x004e4c0f: (owner, a four-integer value), as tPlasmaLauncher's.
 	tPhaserB(int param_1, fn_004e1e99_arg* param_2);
+	virtual void vfunction65(char param_1);
 	virtual void vfunction148();
 
 	int fn_004e4e50();

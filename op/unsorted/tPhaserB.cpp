@@ -24,3 +24,16 @@ void tPhaserB::vfunction148()
     fn_004d6fd4((fn_004d77ec_type*)&field_148);
     field_148.fn_004d6f22(g_00856eb4, 9);
 }
+
+// HYPOTHESIS: tPhaserB's own constants for the two floats, as tPhaserA's 0x004e4680 reads.
+extern const float g_007a8538;
+extern const float g_007a853c;
+
+// FUNCTION: STARFLEETOP 0x004e4d76
+void tPhaserB::vfunction65(char param_1)
+{
+    field_fc = param_1;
+    field_38 = g_007a8538;
+    field_d4 = g_007a853c;
+    vfunction124(field_e8);
+}
