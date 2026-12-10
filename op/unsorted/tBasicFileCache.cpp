@@ -3,6 +3,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdlib.h>
+
 // HYPOTHESIS: frees a singly linked list of the file cache's entries; each entry owns the
 // block at +0x08 and links to the next at +0x10. The entry's type has no known name, so the
 // two fields are read by offset.
@@ -16,4 +18,39 @@ void fn_0050baa5(void *entry)
         delete entry;
         entry = next;
     }
+}
+
+// HYPOTHESIS: allocates an entry with its 0x200-byte block and, given a previous entry,
+// links it in directly after that one (previous at +0x0c, next at +0x10).
+// FUNCTION: STARFLEETOP 0x0050bc1d
+void *fn_0050bc1d(void *prev)
+{
+    char *entry = (char *)malloc(0x20);
+    if (entry)
+    {
+        void *block = malloc(0x200);
+        *(void **)(entry + 0x08) = block;
+        if (!block)
+        {
+            delete (void *)entry;
+            return 0;
+        }
+        *(int *)entry = 0x200;
+        *(int *)(entry + 0x04) = 0;
+        *(void **)(entry + 0x0c) = prev;
+        *(void **)(entry + 0x10) = 0;
+        *(int *)(entry + 0x14) = 0;
+        *(char *)(entry + 0x18) = 0;
+        *(int *)(entry + 0x1c) = 0;
+        if (prev)
+        {
+            if (*(void **)((char *)prev + 0x10))
+            {
+                *(void **)(entry + 0x10) = *(void **)((char *)prev + 0x10);
+                *(void **)(*(char **)((char *)prev + 0x10) + 0x0c) = entry;
+            }
+            *(void **)((char *)prev + 0x10) = entry;
+        }
+    }
+    return entry;
 }

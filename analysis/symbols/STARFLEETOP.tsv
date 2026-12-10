@@ -7778,7 +7778,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050baa5	function	fn_0050baa5		?fn_0050baa5@@YAXPAX@Z	claim		none
 0x0050bacb	function	fn_0050bacb	tBasicFileCache				vtable
 0x0050bb75	function	fn_0050bb75	tBasicFileCache				vtable
-0x0050bc1d	function	fn_0050bc1d					none
+0x0050bc1d	function	fn_0050bc1d		?fn_0050bc1d@@YAPAXPAX@Z	claim		none
 0x0050bc84	function	fn_0050bc84	tBasicFileCache				vtable
 0x0050bc96	function	fn_0050bc96	tBasicFileCache				vtable
 0x0050bcc7	function	fn_0050bcc7					none
