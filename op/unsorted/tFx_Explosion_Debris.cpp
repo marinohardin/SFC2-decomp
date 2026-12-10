@@ -12,8 +12,12 @@ public:
 	void fn_004f3232(const tPoint3 &pos, long param_2, float param_3);
 	void fn_004f324a();
 
-	char pad_00[0x44];
+	char pad_00[0x40];
+	short field_40;		// HYPOTHESIS: a 16-bit value every piece is given
+	char pad_42[0x2];
 };
+
+extern float g_007aa26c;
 
 class tFx_Explosion_Debris
 {
@@ -25,6 +29,8 @@ public:
 	virtual void vfunction5();
 
 	void fn_004f2d97(const tPoint3 &pos, long param_2, float param_3);
+	// HYPOTHESIS: a member of this class (the symbol table gives it none): it sets these members.
+	void fn_004f2e07(long param_1, short param_2, long param_3);
 	void fn_004f30f3();
 
 	char pad_04[0x10];
@@ -49,6 +55,24 @@ void tFx_Explosion_Debris::fn_004f2d97(const tPoint3 &pos, long param_2, float p
 		for (long i = 0; i < mCount; i++)
 			mDebris[i].fn_004f3232(pos, param_2, param_3);
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004f2e07
+void tFx_Explosion_Debris::fn_004f2e07(long param_1, short param_2, long param_3)
+{
+	field_30 = param_1;
+	field_38 = param_3;
+	if (param_1 > 4)
+	{
+		mCount = (long) (param_1 * g_007aa26c);
+		if (mCount > 20)
+			mCount = 20;
+	}
+	else
+		mCount = 0;
+	mCount = 10;
+	for (long i = 0; i < mCount; i++)
+		mDebris[i].field_40 = param_2;
 }
 
 // FUNCTION: STARFLEETOP 0x004f30f3
