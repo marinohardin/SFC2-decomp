@@ -10335,7 +10335,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00556a3d	function	fn_00556a3d	nStoredProcedureArguments::tGetAuctionShipsRequest				vtable
 0x00556a76	function	fn_00556a76	nStoredProcedureArguments::tGetAuctionShipsRequest				vtable
 0x00556aac	function	fn_00556aac					none
-0x00556ab0	function	fn_00556ab0					none
+0x00556ab0	function	fn_00556ab0		?fn_00556ab0@@YIXPAX@Z	add		none
 0x00556ae8	function	fn_00556ae8					none
 0x00556b5c	function	fn_00556b5c					none
 0x00556bc4	function	fn_00556bc4					none
@@ -14823,7 +14823,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f1d00	function	fn_005f1d00					none
 0x005f1d27	function	fn_005f1d27					none
 0x005f1f20	function	tMetaClientShipPanel::scalar_deleting_destructor	tMetaClientShipPanel				rtti
-0x005f1f3c	function	fn_005f1f3c					none
+0x005f1f3c	function	fn_005f1f3c		?fn_005f1f3c@@YIXPAX@Z	claim		none
 0x005f1f41	thunk	fn_005f1f41					none
 0x005f1f46	function	tMetaClientShipPanel::~tMetaClientShipPanel	tMetaClientShipPanel				rtti
 0x005f2068	function	fn_005f2068	tMetaClientShipPanel				vtable
