@@ -6699,7 +6699,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004de604	function	fn_004de604	tFusionCannon				vtable
 0x004de68a	function	fn_004de68a	tFusionCannon				vtable
 0x004de833	function	fn_004de833	tFusionCannon				vtable
-0x004de8ed	function	fn_004de8ed	tFusionCannon				vtable
+0x004de8ed	function	fn_004de8ed	tFusionCannon	?vfunction142@tFusionCannon@@UAEMDE@Z	claim		vtable
 0x004de946	function	fn_004de946	tFusionCannon				vtable
 0x004de9a3	function	fn_004de9a3					none
 0x004ded9e	function	fn_004ded9e	tFusionCannon				vtable

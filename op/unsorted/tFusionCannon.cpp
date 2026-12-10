@@ -23,6 +23,28 @@ void tFusionCannon::vfunction124(int param_1)
 	field_34 = rest;
 }
 
+// FUNCTION: STARFLEETOP 0x004de8ed
+float tFusionCannon::vfunction142(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 0:
+		result = 1.0f;
+		break;
+	case 1:
+		result = 2.0f;
+		break;
+	case 7:
+		result = 3.5f;
+		break;
+	}
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x004deeca
 void tFusionCannon::vfunction103()
 {
