@@ -13538,7 +13538,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ce1c5	function	fn_005ce1c5					none
 0x005ce228	function	tNotifyRelayS::scalar_deleting_destructor	tNotifyRelayS				rtti
 0x005ce244	function	tNotifyRelayS::~tNotifyRelayS	tNotifyRelayS				rtti
-0x005ce2c0	function	fn_005ce2c0	tNotifyRelayS				vtable
+0x005ce2c0	function	fn_005ce2c0	tNotifyRelayS	?fn_slot3@tNotifyRelayS@@UAE_NXZ	claim		vtable
 0x005ce306	function	fn_005ce306	tNotifyRelayS				vtable
 0x005ce3bc	function	fn_005ce3bc					none
 0x005ce428	function	fn_005ce428					none
