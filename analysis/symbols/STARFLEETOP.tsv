@@ -13621,7 +13621,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d047a	function	tSecurityRelayS::scalar_deleting_destructor	tSecurityRelayS				rtti
 0x005d0496	function	tSecurityRelayS::~tSecurityRelayS	tSecurityRelayS				rtti
 0x005d0500	function	fn_005d0500	tSecurityRelayS				vtable
-0x005d05d9	function	fn_005d05d9	tSecurityRelayS				vtable
+0x005d05d9	function	fn_005d05d9	tSecurityRelayS	?fn_slot3@tSecurityRelayS@@UAE_NXZ	claim		vtable
 0x005d061f	function	fn_005d061f					none
 0x005d0689	function	fn_005d0689					none
 0x005d06f2	function	fn_005d06f2					none
