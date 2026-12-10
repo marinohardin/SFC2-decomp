@@ -2423,7 +2423,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00443e9e	function	tNetMsg_kQUERRYREQUEST_HEALTH::~tNetMsg_kQUERRYREQUEST_HEALTH	tNetMsg_kQUERRYREQUEST_HEALTH				rtti
 0x00443efa	function	fn_00443efa	tNetMsg_kQUERRYREQUEST_HEALTH	?mGetMap@tNetMsg_kQUERRYREQUEST_HEALTH@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x00443f00	function	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE::~tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE				rtti
-0x00443f4c	function	fn_00443f4c	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE				vtable
+0x00443f4c	function	fn_00443f4c	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE	?mGetMap@tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x00443f52	function	fn_00443f52					none
 0x00444004	function	fn_00444004	tShipSystemsFighter	?vfunction1@tShipSystemsFighter@@UAEHXZ	claim		none
 0x00444046	function	tShipSystemsFighter::tShipSystemsFighter	tShipSystemsFighter	??0tShipSystemsFighter@@QAE@H@Z	claim		claim
