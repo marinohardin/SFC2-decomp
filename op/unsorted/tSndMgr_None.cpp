@@ -17,6 +17,10 @@ public:
 		field_c = 100;
 	}
 
+	// HYPOTHESIS: slot 7 of the sound manager vtable (tSndMgr_Miles::vfunction7); the slots before
+	// it are not declared on this class.
+	virtual long vfunction7( long param_1, long param_2 );
+
 	long field_4;
 	long field_8;
 	long field_c;
@@ -26,3 +30,9 @@ public:
 // initializer, then the 21-byte constructor at 0x00484036.
 // FUNCTION: STARFLEETOP 0x0048402c
 tSndMgr_None g_00915608;
+
+// FUNCTION: STARFLEETOP 0x0048404b
+long tSndMgr_None::vfunction7( long param_1, long param_2 )
+{
+	return 1;
+}
