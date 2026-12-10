@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tFusionCannon.cpp
-// Functions: 0x004de303 to 0x004deed4, 15 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tFusionCannon.h"
+
+// FUNCTION: STARFLEETOP 0x004deeca
+void tFusionCannon::vfunction103()
+{
+	field_3c = 0.0f;
+	field_46 = 1;
+}

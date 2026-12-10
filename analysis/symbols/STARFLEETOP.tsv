@@ -6703,7 +6703,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004de946	function	fn_004de946	tFusionCannon				vtable
 0x004de9a3	function	fn_004de9a3					none
 0x004ded9e	function	fn_004ded9e	tFusionCannon				vtable
-0x004deeca	function	fn_004deeca	tFusionCannon				vtable
+0x004deeca	function	fn_004deeca	tFusionCannon	?vfunction103@tFusionCannon@@UAEXXZ	claim		vtable
 0x004deed4	function	fn_004deed4	tFusionCannon				vtable
 0x004def3d	function	fn_004def3d					none
 0x004df0c2	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect				rtti

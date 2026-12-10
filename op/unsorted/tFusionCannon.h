@@ -13,6 +13,7 @@ class tFusionCannon : public tBaseWeapon
 public:
 	// 0x004de348: (owner, a four-integer value), as tPlasmaLauncher's.
 	tFusionCannon(int param_1, fn_004e1e99_arg* param_2);
+	virtual void vfunction103();
 	virtual int vfunction146();
 
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
