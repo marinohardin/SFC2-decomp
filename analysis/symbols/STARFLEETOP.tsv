@@ -7775,7 +7775,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050ba24	function	tBasicFile::scalar_deleting_destructor	tBasicFile				rtti
 0x0050ba41	function	fn_0050ba41	tBasicFileCache				vtable
 0x0050ba75	function	fn_0050ba75	tBasicFileCache				vtable
-0x0050baa5	function	fn_0050baa5					none
+0x0050baa5	function	fn_0050baa5		?fn_0050baa5@@YAXPAX@Z	claim		none
 0x0050bacb	function	fn_0050bacb	tBasicFileCache				vtable
 0x0050bb75	function	fn_0050bb75	tBasicFileCache				vtable
 0x0050bc1d	function	fn_0050bc1d					none
