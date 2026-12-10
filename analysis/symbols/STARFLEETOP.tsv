@@ -4530,7 +4530,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00495a69	function	fn_00495a69	tMultiPlasmaPanel				vtable
 0x00495df1	function	fn_00495df1	tState_EndSkirmish	?vfunction13@tState_EndSkirmish@@UAEPADXZ	claim		vtable
 0x00495df7	function	fn_00495df7	tState_EndSkirmish				vtable
-0x00495e6d	function	fn_00495e6d	tState_EndSkirmish				vtable
+0x00495e6d	function	fn_00495e6d	tState_EndSkirmish	?vfunction4@tState_EndSkirmish@@UAE_NXZ	claim		vtable
 0x00495e90	function	fn_00495e90	tState_EndSkirmish				vtable
 0x00495f68	function	fn_00495f68					none
 0x00495f72	function	fn_00495f72					none
