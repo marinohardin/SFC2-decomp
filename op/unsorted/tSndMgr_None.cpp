@@ -20,6 +20,8 @@ public:
 	// HYPOTHESIS: slot 7 of the sound manager vtable (tSndMgr_Miles::vfunction7); the slots before
 	// it are not declared on this class.
 	virtual long vfunction7( long param_1, long param_2 );
+	// HYPOTHESIS: slot 13 (tSndMgr_Miles::vfunction13 takes one long); slots 8 to 12 are not declared.
+	virtual long vfunction13( long param_1 );
 
 	long field_4;
 	long field_8;
@@ -33,6 +35,12 @@ tSndMgr_None g_00915608;
 
 // FUNCTION: STARFLEETOP 0x0048404b
 long tSndMgr_None::vfunction7( long param_1, long param_2 )
+{
+	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x00484051
+long tSndMgr_None::vfunction13( long param_1 )
 {
 	return 1;
 }

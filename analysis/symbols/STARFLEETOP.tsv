@@ -4052,7 +4052,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00483f4a	function	fn_00483f4a					none
 0x0048402c	function	tSndMgr_None::tSndMgr_None_Constructor_or_Destructor	tSndMgr_None				rtti
 0x0048404b	function	fn_0048404b	tSndMgr_None	?vfunction7@tSndMgr_None@@UAEJJJ@Z	claim		vtable
-0x00484051	function	fn_00484051	tSndMgr_None				vtable
+0x00484051	function	fn_00484051	tSndMgr_None	?vfunction13@tSndMgr_None@@UAEJJ@Z	claim		vtable
 0x00484057	function	tSndMgr_None::scalar_deleting_destructor	tSndMgr_None				rtti
 0x00484073	function	tSndMgr_Base::scalar_deleting_destructor	tSndMgr_Base				rtti
 0x00484090	function	fn_00484090					none
