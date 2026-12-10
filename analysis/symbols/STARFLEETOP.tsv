@@ -434,7 +434,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040d2d7	function	fn_0040d2d7					none
 0x0040d327	function	fn_0040d327		?fn_0040d327@@YAXPAVtMinMaxFloat@@HH@Z	add		none
 0x0040d372	function	fn_0040d372		?fn_0040d372@@YAXPAVtMinMaxFloat@@HHPBD@Z	claim		none
-0x0040d3ab	function	fn_0040d3ab					none
+0x0040d3ab	function	fn_0040d3ab		?fn_0040d3ab@@YAXAAVtMinMaxFloat@@AAVtSFCStream@@@Z	claim		none
 0x0040d3ee	function	fn_0040d3ee					none
 0x0040d44d	function	fn_0040d44d		?fn_0040d44d@@YAXPBDPAVtMinMaxFloat@@H@Z	add		none
 0x0040d4a1	function	fn_0040d4a1		?fn_0040d4a1@@YAXPBDPAVtMinMaxFloat@@H@Z	add		none
