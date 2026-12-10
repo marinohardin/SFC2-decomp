@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tTeamSlot.cpp
-// Functions: 0x0053dfdd to 0x0053e063, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tTeamSlot.h"
+
+#include <vector>
+
+// HYPOTHESIS: field_0x2c is a std::vector of tIDs (0x0053d691 is its destructor); the header
+// still types it as the container record TeamSlot.cpp calls, so it is destroyed here by hand.
+// The original stores no vtable pointer in the destructor, as if the compiler had generated it.
+// FUNCTION: STARFLEETOP 0x0053e063
+// FUNCTION: STARFLEETOP 0x0053d944
+tTeamSlot::~tTeamSlot()
+{
+	typedef std::vector< nDatabase::tID > iIDList;
+	((iIDList*)&field_0x2c)->~iIDList();
+}

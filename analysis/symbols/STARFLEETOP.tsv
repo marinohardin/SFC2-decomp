@@ -9199,7 +9199,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053d7e8	function	fn_0053d7e8					none
 0x0053d847	function	fn_0053d847					none
 0x0053d8ea	function	tTeamInfo::~tTeamInfo	tTeamInfo				rtti
-0x0053d944	function	tTeamSlot::~tTeamSlot	tTeamSlot				rtti
+0x0053d944	function	tTeamSlot::~tTeamSlot	tTeamSlot	??1tTeamSlot@@UAE@XZ	claim		rtti
 0x0053d988	function	fn_0053d988					none
 0x0053da42	function	fn_0053da42					none
 0x0053db1d	function	fn_0053db1d					none
@@ -9211,7 +9211,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053df72	function	fn_0053df72					none
 0x0053dfc1	function	tTeamInfo::scalar_deleting_destructor	tTeamInfo				rtti
 0x0053dfdd	function	tTeamSlot::tTeamSlot	tTeamSlot				rtti
-0x0053e063	function	tTeamSlot::scalar_deleting_destructor	tTeamSlot				rtti
+0x0053e063	function	tTeamSlot::scalar_deleting_destructor	tTeamSlot	??_GtTeamSlot@@UAEPAXI@Z	claim		rtti
 0x0053e07f	function	fn_0053e07f		??0?$vector@VtID@nDatabase@@V?$allocator@VtID@nDatabase@@@std@@@std@@QAE@ABV01@@Z	callers		none
 0x0053e0e7	function	fn_0053e0e7					none
 0x0053e29e	function	tDateAndTime::operator=	tDateAndTime				sdk
