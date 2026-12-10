@@ -35,6 +35,8 @@ public:
     // HYPOTHESIS: slot 33 (0x00453c0a) calls slot 77 of every member system. It carries the
     // analysis name, which counts from one, unlike the slot-numbered names above.
     virtual void vfunction34();
+    // HYPOTHESIS: slot 34 (0x00453c30) passes its float to slot 76 of every member system.
+    virtual void vfunction35(float param_1);
     char pad04[0x580 - 4];	// HYPOTHESIS: layout unknown; tShieldGroup allocates 0x580 bytes
 };
 
