@@ -12622,8 +12622,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005abc5d	function	nAsyncMapProcedures::tGetHex::~tGetHex	nAsyncMapProcedures::tGetHex	??1tGetHex@nAsyncMapProcedures@@UAE@XZ	claim		claim
 0x005abc68	function	fn_005abc68					none
 0x005abdc0	function	tMemberCallback<nAsyncMapProcedures::tGetHexForUpdate,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tGetHexForUpdate,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tGetHexForUpdate,nDataStore::tBuffer_const*>	??0tMemberCallback_tGetHexForUpdate@@QAE@XZ	callers		rtti
-0x005abe69	function	nAsyncMapProcedures::tGetHexForUpdate::scalar_deleting_destructor	nAsyncMapProcedures::tGetHexForUpdate				rtti
-0x005abe85	function	nAsyncMapProcedures::tGetHexForUpdate::~tGetHexForUpdate	nAsyncMapProcedures::tGetHexForUpdate				rtti
+0x005abe69	function	nAsyncMapProcedures::tGetHexForUpdate::scalar_deleting_destructor	nAsyncMapProcedures::tGetHexForUpdate	??_GtGetHexForUpdate@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005abe85	function	nAsyncMapProcedures::tGetHexForUpdate::~tGetHexForUpdate	nAsyncMapProcedures::tGetHexForUpdate	??1tGetHexForUpdate@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005abeeb	function	fn_005abeeb					none
 0x005abfaa	function	fn_005abfaa					none
 0x005ac098	function	tMemberCallback<nAsyncMapProcedures::tGetNearestBase,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tGetNearestBase,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tGetNearestBase,nDataStore::tBuffer_const*>	??0tMemberCallback_fn_005c1851@@QAE@PAX@Z	callers		rtti
