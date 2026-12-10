@@ -682,7 +682,13 @@ def _from_this_file(listing_text, unit_path):
     be read. VC6 writes no `; File` record before the template instances it emits after the
     unit's own code, so listing_functions gives them the unit's file; the text the listing quotes
     for their lines is the header's, which tells them apart. The first line alone does not: a
-    header function can open on a bare `{` at a line where the unit also has one."""
+    header function can open on a bare `{` at a line where the unit also has one.
+
+    The first line must match exactly, since it is the one that names the function; the later
+    lines may be quoted cut short (_quotes). What this cannot tell apart: a header function with
+    no later line records in the unit's file, or only blank ones, since an empty quote matches
+    any line. Later records listed under another file (header code inlined in the function) are
+    not compared."""
     try:
         with open(unit_path, encoding='latin1') as f:
             src = f.read().split('\n')
