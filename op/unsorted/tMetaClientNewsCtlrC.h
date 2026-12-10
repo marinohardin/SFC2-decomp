@@ -7,6 +7,7 @@
 
 #include <vector>
 #include "Common/Thread/Optex.h"
+#include "unsorted/fn_005717f7_vector.h"
 
 class tNewsStory;
 
@@ -28,14 +29,18 @@ public:
 	virtual ~tMetaClientNewsCtlrC();
 
 protected:
+	void fn_005dd45c( fn_005717f7_vector& stories );
+	void fn_005dd92c();
+
 	// HYPOTHESIS: member types follow the constructor (+0x04 checked non-null, +0x08 receives
-	// two menu item types, +0x18 an optex); the element types of the later vectors are guesses.
+	// two menu item types, +0x18 an optex). The four vectors are all destroyed through
+	// 0x00571a7a, the folded vector destructor, so they are declared as its type.
 	void*							fRelay;
-	std::vector< tMenuItem::eType >	fMenuTypes;
+	fn_005717f7_vector				fMenuTypes;
 	tOptex							fOptex;
-	std::vector< tNewsStory* >		fStories;
-	std::vector< tMenuItem* >		fMenuItems;
-	std::vector< void* >			fSubscriptions;
+	fn_005717f7_vector				fStories;
+	fn_005717f7_vector				fMenuItems;
+	fn_005717f7_vector				fSubscriptions;
 };
 
 #endif

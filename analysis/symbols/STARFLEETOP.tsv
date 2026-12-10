@@ -14068,8 +14068,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005dd1f6	function	fn_005dd1f6					none
 0x005dd229	function	fn_005dd229					none
 0x005dd252	function	tMetaClientNewsCtlrC::tMetaClientNewsCtlrC	tMetaClientNewsCtlrC	??0tMetaClientNewsCtlrC@@QAE@PAX@Z	claim		claim
-0x005dd333	function	tMetaClientNewsCtlrC::scalar_deleting_destructor	tMetaClientNewsCtlrC				rtti
-0x005dd34f	function	tMetaClientNewsCtlrC::~tMetaClientNewsCtlrC	tMetaClientNewsCtlrC				rtti
+0x005dd333	function	tMetaClientNewsCtlrC::scalar_deleting_destructor	tMetaClientNewsCtlrC	??_GtMetaClientNewsCtlrC@@UAEPAXI@Z	claim		rtti
+0x005dd34f	function	tMetaClientNewsCtlrC::~tMetaClientNewsCtlrC	tMetaClientNewsCtlrC	??1tMetaClientNewsCtlrC@@UAE@XZ	claim		rtti
 0x005dd3e8	function	fn_005dd3e8					none
 0x005dd45c	function	fn_005dd45c					none
 0x005dd4bb	function	fn_005dd4bb					none
