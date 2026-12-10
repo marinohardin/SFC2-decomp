@@ -20,6 +20,17 @@ namespace nStoredProcedureArguments
     private:
         int8u field_18[0x4];
     };
+
+    // Name from the exe's RTTI; 0x18 bytes in 0x005b493a's frame.
+    class tMoveAIRequest : public nSwitch::tRequestWithResponse
+    {
+    public:
+        tMoveAIRequest(tSmartPtr<tObject_005d3679> replyAddress);
+        virtual ~tMoveAIRequest();
+
+        virtual void StreamOut(nDataStore::tOutput& output) const;
+        virtual void StreamIn(nDataStore::tInput& input);
+    };
 }
 // HYPOTHESIS: the owner of 0x005bbbcb, the object at tTurnBreak +0xb0, is not recovered.
 class fn_005bbbcb_Object
@@ -34,6 +45,7 @@ public:
     void fn_005b46d2();
     int fn_005b4775(int32u param_1);
     void fn_005b48c5();
+    void fn_005b493a();
     void fn_005b49ab();
 
 private:
@@ -92,6 +104,16 @@ void nAsyncMapProcedures::tTurnBreak::fn_005b48c5()
     // symbol table has 0x00719490 as tThreadPool::GetThreadCount, a getter without arguments.
     nStoredProcedureArguments::tTakeCensusRequest request(fn_00719490(fn_00719580(4)), -1, -1);
     field_1c->fn_00714020(field_4c.Get(), 0xf, &request);
+}
+
+// FUNCTION: STARFLEETOP 0x005b493a
+void nAsyncMapProcedures::tTurnBreak::fn_005b493a()
+{
+    fn_00719050();
+
+    // HYPOTHESIS: written with AsyncProcedure.h's declarations, as in 0x005b48c5.
+    nStoredProcedureArguments::tMoveAIRequest request(fn_00719490(fn_00719580(5)));
+    field_1c->fn_00714020(field_4c.Get(), 0x10, &request);
 }
 
 // FUNCTION: STARFLEETOP 0x005b49ab

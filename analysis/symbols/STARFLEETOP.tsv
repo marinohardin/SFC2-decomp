@@ -9839,8 +9839,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054e0da	function	nStoredProcedureArguments::tMetaMapSizeRequest::tMetaMapSizeRequest	nStoredProcedureArguments::tMetaMapSizeRequest				rtti
 0x0054e14f	function	nStoredProcedureArguments::tMoveAIRequest::tMoveAIRequest	nStoredProcedureArguments::tMoveAIRequest				rtti
 0x0054e161	function	nStoredProcedureArguments::tMoveAIRequest::scalar_deleting_destructor	nStoredProcedureArguments::tMoveAIRequest				rtti
-0x0054e17d	function	nStoredProcedureArguments::tMoveAIRequest::tMoveAIRequest	nStoredProcedureArguments::tMoveAIRequest				rtti
-0x0054e1d1	function	nStoredProcedureArguments::tMoveAIRequest::~tMoveAIRequest	nStoredProcedureArguments::tMoveAIRequest				rtti
+0x0054e17d	function	nStoredProcedureArguments::tMoveAIRequest::tMoveAIRequest	nStoredProcedureArguments::tMoveAIRequest	??0tMoveAIRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@@Z	add		rtti
+0x0054e1d1	function	nStoredProcedureArguments::tMoveAIRequest::~tMoveAIRequest	nStoredProcedureArguments::tMoveAIRequest	??1tMoveAIRequest@nStoredProcedureArguments@@UAE@XZ	add		rtti
 0x0054e1fd	function	nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse::tGetPoliticalTensionMatrixResponse	nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse				rtti
 0x0054e236	function	nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse				rtti
 0x0054e252	function	nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse::~tGetPoliticalTensionMatrixResponse	nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse				rtti
@@ -12809,7 +12809,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b4775	function	fn_005b4775					none
 0x005b4830	function	fn_005b4830					none
 0x005b48c5	function	fn_005b48c5		?fn_005b48c5@tTurnBreak@nAsyncMapProcedures@@QAEXXZ	claim		none
-0x005b493a	function	fn_005b493a					none
+0x005b493a	function	fn_005b493a		?fn_005b493a@tTurnBreak@nAsyncMapProcedures@@QAEXXZ	claim		none
 0x005b49ab	function	fn_005b49ab		?fn_005b49ab@tTurnBreak@nAsyncMapProcedures@@QAEXXZ	claim		none
 0x005b49df	function	fn_005b49df	nAsyncMapProcedures::tTurnBreak				vtable
 0x005b4a0b	function	tMemberCallback<nAsyncMapProcedures::tUpdateHex,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tUpdateHex,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tUpdateHex,nDataStore::tBuffer_const*>	??0tMemberCallback_tUpdateHex@@QAE@PAX@Z	callers		rtti
