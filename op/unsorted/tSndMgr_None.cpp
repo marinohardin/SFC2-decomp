@@ -16,6 +16,7 @@ public:
 		field_8 = 100;
 		field_c = 100;
 	}
+	virtual ~tSndMgr_None();
 
 	// HYPOTHESIS: slot 7 of the sound manager vtable (tSndMgr_Miles::vfunction7); the slots before
 	// it are not declared on this class.
@@ -43,4 +44,14 @@ long tSndMgr_None::vfunction7( long param_1, long param_2 )
 long tSndMgr_None::vfunction13( long param_1 )
 {
 	return 1;
+}
+
+// The deleting destructor calls the tSndMgr_Base destructor (0x0050ed4b) directly: this class's
+// own destructor adds nothing.
+// HYPOTHESIS: inline, as the global above registers no atexit destructor.
+// MATCH-ONLY: the empty definition only carries the claim; the original may have left the
+// destructor implicit.
+// FUNCTION: STARFLEETOP 0x00484057
+inline tSndMgr_None::~tSndMgr_None()
+{
 }
