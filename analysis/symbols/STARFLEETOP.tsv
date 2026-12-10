@@ -3107,7 +3107,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00459a2a	function	fn_00459a2a	tNetMsg_kSetPlayerFleetInfo				vtable
 0x00459a30	function	fn_00459a30	tNetMsg_kReadyToStart				vtable
 0x00459a36	function	fn_00459a36	tNetMsg_kChangeHost				vtable
-0x00459a3c	function	fn_00459a3c	tNetMsg_kReadyPolling				vtable
+0x00459a3c	function	fn_00459a3c	tNetMsg_kReadyPolling	?mGetMap@tNetMsg_kReadyPolling@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x00459a42	function	fn_00459a42	tNetMsg_kSendDropInPlayerInfo				vtable
 0x00459a48	function	fn_00459a48					none
 0x00459a74	function	fn_00459a74					none
