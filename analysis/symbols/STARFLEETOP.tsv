@@ -10401,7 +10401,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005586ed	function	nDatabase::tID::tID	nDatabase::tID				rtti
 0x0055873f	function	fn_0055873f					none
 0x005587e4	function	fn_005587e4					none
-0x0055895c	function	fn_0055895c					none
+0x0055895c	function	fn_0055895c		?fn_0055895c@fn_0055895c_Iterator@@QAEXXZ	claim		none
 0x005589c1	function	nStoredProcedureArguments::tGetShipsRequest::tGetShipsResponse::tGetShipsResponse	nStoredProcedureArguments::tGetShipsRequest::tGetShipsResponse				rtti
 0x005589ed	function	nStoredProcedureArguments::tGetShipsRequest::tGetShipsResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetShipsRequest::tGetShipsResponse				fid
 0x00558a09	function	nStoredProcedureArguments::tGetShipsRequest::tGetShipsResponse::~tGetShipsResponse	nStoredProcedureArguments::tGetShipsRequest::tGetShipsResponse				fid
