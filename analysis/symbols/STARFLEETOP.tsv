@@ -438,7 +438,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040d3ee	function	fn_0040d3ee					none
 0x0040d44d	function	fn_0040d44d		?fn_0040d44d@@YAXPBDPAVtMinMaxFloat@@H@Z	add		none
 0x0040d4a1	function	fn_0040d4a1		?fn_0040d4a1@@YAXPBDPAVtMinMaxFloat@@H@Z	add		none
-0x0040d58f	function	fn_0040d58f	tPrimitiveSphere				vtable
+0x0040d58f	function	fn_0040d58f	tPrimitiveSphere	?vfunction4@tPrimitiveSphere@@UAEXPAVtView3D@@@Z	claim		vtable
 0x0040d60d	function	tSFCStream::tSFCStream	tSFCStream	??0tSFCStream@@QAE@PAEJ@Z	claim		claim
 0x0040d63f	function	tSFCStream::tSFCStream	tSFCStream	??0tSFCStream@@QAE@J@Z	claim		claim
 0x0040d67d	function	tSFCStream::mReset	tSFCStream	?fn_0040d67d@tSFCStream@@QAEXXZ	claim		sdk
