@@ -2243,7 +2243,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043d722	function	fn_0043d722	tRepairableShipSystem				vtable
 0x0043d8b4	function	fn_0043d8b4	tRepairableShipSystem				vtable
 0x0043d96b	function	fn_0043d96b					none
-0x0043d9c7	function	fn_0043d9c7					none
+0x0043d9c7	function	fn_0043d9c7		?fn_0043d9c7@fn_0043d9c7_Object@@QAEXH@Z	claim		none
 0x0043da08	function	fn_0043da08					none
 0x0043da0f	function	fn_0043da0f					none
 0x0043dabd	function	fn_0043dabd	tSpecialSensorSystem				vtable
