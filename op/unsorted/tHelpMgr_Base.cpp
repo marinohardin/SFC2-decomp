@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tHelpMgr_Base.cpp
-// Functions: 0x004c4ce6 to 0x004c4d57, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// Evidence:  class (RTTI); original file unknown
+
+class tHelpMgr_Base
+{
+public:
+	virtual ~tHelpMgr_Base();
+};
+
+// The deleting destructor (0x004c4d57) stores the vtable itself, so the original destructor
+// was inline; it stays unclaimed until the use that emitted the copy below is written.
+// FUNCTION: STARFLEETOP 0x004c4d50
+tHelpMgr_Base::~tHelpMgr_Base()
+{
+}

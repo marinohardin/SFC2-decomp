@@ -5562,7 +5562,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c4cb6	function	fn_004c4cb6					none
 0x004c4cc0	function	fn_004c4cc0					none
 0x004c4ce6	function	tHelpMgr_Base::~tHelpMgr_Base	tHelpMgr_Base				rtti
-0x004c4d50	function	tHelpMgr_Base::~tHelpMgr_Base	tHelpMgr_Base				rtti
+0x004c4d50	function	tHelpMgr_Base::~tHelpMgr_Base	tHelpMgr_Base	??1tHelpMgr_Base@@UAE@XZ	claim		rtti
 0x004c4d57	function	tHelpMgr_Base::scalar_deleting_destructor	tHelpMgr_Base				rtti
 0x004c4d74	function	tHelpMgr_SFC::scalar_deleting_destructor	tHelpMgr_SFC				rtti
 0x004c4d90	function	tHelpMgr_SFC::~tHelpMgr_SFC	tHelpMgr_SFC				rtti
