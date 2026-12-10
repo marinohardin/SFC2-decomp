@@ -12671,8 +12671,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005adef0	function	fn_005adef0					none
 0x005adf23	function	fn_005adf23					none
 0x005adf3c	function	tMemberCallback<nAsyncMapProcedures::tMoveAccepted,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tMoveAccepted,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tMoveAccepted,nDataStore::tBuffer_const*>	??0tMemberCallback_tMoveAccepted@@QAE@PAX@Z	callers		rtti
-0x005ae013	function	nAsyncMapProcedures::tMoveAccepted::scalar_deleting_destructor	nAsyncMapProcedures::tMoveAccepted				rtti
-0x005ae02f	function	nAsyncMapProcedures::tMoveAccepted::~tMoveAccepted	nAsyncMapProcedures::tMoveAccepted				rtti
+0x005ae013	function	nAsyncMapProcedures::tMoveAccepted::scalar_deleting_destructor	nAsyncMapProcedures::tMoveAccepted	??_GtMoveAccepted@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005ae02f	function	nAsyncMapProcedures::tMoveAccepted::~tMoveAccepted	nAsyncMapProcedures::tMoveAccepted	??1tMoveAccepted@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005ae07c	function	fn_005ae07c					none
 0x005ae2a5	function	fn_005ae2a5					none
 0x005ae434	function	tMemberCallback<nAsyncMapProcedures::tMoveAIs,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tMoveAIs,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tMoveAIs,nDataStore::tBuffer_const*>	??0tMemberCallback_tMoveAIs@@QAE@PAX@Z	callers		rtti
