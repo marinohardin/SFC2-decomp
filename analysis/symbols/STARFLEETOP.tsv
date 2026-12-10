@@ -4069,7 +4069,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00484567	function	fn_00484567					none
 0x004845b3	function	fn_004845b3	tState_Namespace_Startup::tState_Startup				vtable
 0x00484799	function	fn_00484799	tState_Namespace_LoadSave::tState_Load				vtable
-0x004847b8	function	fn_004847b8	tState_Namespace_Startup::tState_Startup				vtable
+0x004847b8	function	fn_004847b8	tState_Namespace_Startup::tState_Startup	?vfunction17@tState_Startup@tState_Namespace_Startup@@UAEXPAH@Z	claim		vtable
 0x004847de	function	fn_004847de					none
 0x004847e8	function	fn_004847e8					none
 0x004847fe	function	tState_Namespace_Startup::tState_Startup::~tState_Startup	tState_Namespace_Startup::tState_Startup				rtti
