@@ -2035,7 +2035,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00436d9b	function	fn_00436d9b	tEmergencyBridgeSystem				vtable
 0x00436dfe	function	tAuxilliaryControlSystem::tAuxilliaryControlSystem	tAuxilliaryControlSystem				rtti
 0x00436eaf	function	fn_00436eaf	tAuxilliaryControlSystem				vtable
-0x00436f12	function	fn_00436f12	tBridgeGroupSystem				vtable
+0x00436f12	function	fn_00436f12	tBridgeGroupSystem	?vfunction17@tBridgeGroupSystem@@UAEHXZ	claim		vtable
 0x00436f3e	function	tBridgeGroupSystem::tBridgeGroupSystem	tBridgeGroupSystem				rtti
 0x00437142	function	fn_00437142	tIndividualShipSystem				vtable
 0x00437149	function	fn_00437149	tIndividualShipSystem				vtable
