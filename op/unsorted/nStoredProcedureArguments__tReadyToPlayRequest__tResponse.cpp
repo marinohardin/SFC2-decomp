@@ -31,6 +31,9 @@ namespace nStoredProcedureArguments { class tReadyToPlayRequest : public nSwitch
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 
+		// HYPOTHESIS: a member of tResponse, from the offsets it reads; no symbol names it.
+		void fn_00551605();
+
 		nDatabase::tID m_0c;
 		std::string m_1c;
 		bool m_2c;
@@ -54,6 +57,24 @@ nStoredProcedureArguments::tReadyToPlayRequest::tResponse* nStoredProcedureArgum
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x00551605
+void nStoredProcedureArguments::tReadyToPlayRequest::tResponse::fn_00551605()
+{
+	if( !m_2c )
+	{
+		std::vector< tObject_0053d20b >::iterator it = m_30.m_20.begin();
+		while( it != m_30.m_20.end() )
+		{
+			// HYPOTHESIS: the element holds a tID at 0x10 (fPad_04[3]); the shared header does
+			// not declare it yet.
+			if( *reinterpret_cast< const nDatabase::tID* >( &it->fPad_04[3] ) != m_0c )
+				it = m_30.m_20.erase( it );
+			else
+				++it;
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00551641

@@ -10043,7 +10043,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00551494	function	nStoredProcedureArguments::tReadyToPlayRequest::tResponse::~tResponse	nStoredProcedureArguments::tReadyToPlayRequest::tResponse	??1tResponse@tReadyToPlayRequest@nStoredProcedureArguments@@UAE@XZ	callers		rtti
 0x005514e6	function	nStoredProcedureArguments::tReadyToPlayRequest::tResponse::tResponse	nStoredProcedureArguments::tReadyToPlayRequest::tResponse				rtti
 0x005515a6	function	tMissionCompleteResults::tMissionCompleteResults	tMissionCompleteResults				rtti
-0x00551605	function	fn_00551605					none
+0x00551605	function	fn_00551605		?fn_00551605@tResponse@tReadyToPlayRequest@nStoredProcedureArguments@@QAEXXZ	claim		none
 0x00551641	function	nStoredProcedureArguments::tReadyToPlayRequest::tResponse::StreamOut	nStoredProcedureArguments::tReadyToPlayRequest::tResponse	?StreamOut@tResponse@tReadyToPlayRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0055168a	function	nStoredProcedureArguments::tReadyToPlayRequest::tResponse::StreamIn	nStoredProcedureArguments::tReadyToPlayRequest::tResponse	?StreamIn@tResponse@tReadyToPlayRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x005516ca	function	nStoredProcedureArguments::tReadyToPlayRequest::tReadyToPlayRequest	nStoredProcedureArguments::tReadyToPlayRequest				rtti
@@ -10053,7 +10053,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005517b6	function	fn_005517b6	nStoredProcedureArguments::tReadyToPlayRequest				vtable
 0x005517de	function	fn_005517de	tReadyToPlayRequest	?vfunction3@tReadyToPlayRequest@@UAEXAAVtInput@nDataStore@@@Z	claim		none
 0x00551857	function	fn_00551857					none
-0x005518c2	function	fn_005518c2					none
+0x005518c2	function	fn_005518c2		?erase@?$vector@VtObject_0053d20b@@V?$allocator@VtObject_0053d20b@@@std@@@std@@QAEPAVtObject_0053d20b@@PAV3@@Z	add		none
 0x00551959	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMissionResponse::tUpdatePreparedMissionResponse	nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMissionResponse				rtti
 0x00551971	function	nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequestResponse::scalar_deleting_destructor	nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequestResponse				rtti
 0x0055198d	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMissionRequest	nStoredProcedureArguments::tUpdatePreparedMissionRequest				rtti
