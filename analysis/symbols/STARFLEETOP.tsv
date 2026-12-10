@@ -4405,7 +4405,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049037a	function	fn_0049037a	tFusionPanel	?fn_0049037a@tFusionPanel@@UAEXXZ	claim		vtable
 0x004903b3	function	fn_004903b3	tFusionPanel				vtable
 0x0049050c	function	tHellborePanel::tHellborePanel	tHellborePanel				rtti
-0x004905bc	function	fn_004905bc	tHellborePanel				vtable
+0x004905bc	function	fn_004905bc	tHellborePanel	?fn_004905bc@tHellborePanel@@UAEXXZ	claim		vtable
 0x004905f5	function	fn_004905f5	tHellborePanel				vtable
 0x004906f8	function	tMissilePanel::tMissilePanel	tMissilePanel				rtti
 0x0049086e	function	fn_0049086e	tMissilePanel				vtable
