@@ -20,6 +20,7 @@ void fn_0040d1b5(tMinMaxFloat* value, int param_1);
 void fn_0040d327(tMinMaxFloat* value, int param_1, int param_3);
 void fn_0040d44d(const char* name, tMinMaxFloat* value, int param_1);
 void fn_0040d4a1(const char* name, tMinMaxFloat* value, int param_1);
+void fn_0040dac7(int* src, tSFCStream& buf);
 
 // HYPOTHESIS: parameter names and that the stream and the value are passed as references.
 // FUNCTION: STARFLEETOP 0x0040d0b2
@@ -71,4 +72,18 @@ void fn_0040d372(tMinMaxFloat* value, int param_1, int param_3, const char* name
 	}
 	else
 		fn_0040d327(value, param_1, param_3);
+}
+
+// HYPOTHESIS: parameter names and that the value and the stream are passed as references.
+// FUNCTION: STARFLEETOP 0x0040d3ab
+void fn_0040d3ab(tMinMaxFloat& value, tSFCStream& stream)
+{
+	float num;
+
+	num = value.get_m20();
+	fn_0040dac7((int*)&num, stream);
+	num = value.get_m1c();
+	fn_0040dac7((int*)&num, stream);
+	num = value;
+	fn_0040dac7((int*)&num, stream);
 }

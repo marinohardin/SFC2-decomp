@@ -7,6 +7,9 @@ class fn_0060cfe2_Object
 {
 public:
 	fn_0060cfe2_Object();
+	// HYPOTHESIS: the constructor at 0x0060cf36, which the symbol table lists as tTexBmp's
+	// destructor; it takes one argument and its result is used as the object pointer.
+	fn_0060cfe2_Object(int param_1);
 	~fn_0060cfe2_Object();
 	void fn_0060d0d4(int param_1);
 	void fn_0060d1bb(int param_1);
@@ -21,12 +24,20 @@ class fn_0060ceba_Object
 {
 public:
 	fn_0060ceba_Object();
+	fn_0060ceba_Object(int param_1);
 	~fn_0060ceba_Object();
 	void fn_0060cf1a(int param_1);
 	void fn_0060cf28(int param_1);
 
 	fn_0060cfe2_Object	*field_00;
 };
+
+// HYPOTHESIS: the one-argument constructor; the parameter's type is unknown, it is only passed on.
+// FUNCTION: STARFLEETOP 0x0060ce78
+fn_0060ceba_Object::fn_0060ceba_Object(int param_1)
+{
+	field_00 = new fn_0060cfe2_Object(param_1);
+}
 
 // FUNCTION: STARFLEETOP 0x0060ceba
 fn_0060ceba_Object::fn_0060ceba_Object()

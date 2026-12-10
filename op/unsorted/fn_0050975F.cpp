@@ -51,6 +51,7 @@ class fn_008cc620_Object {
 public:
 	virtual void vfunction0();
 	virtual void vfunction1(void *p);
+	virtual void* vfunction2(const char *name, int a, int b, int c);
 };
 
 extern fn_008cc620_Object* g_008cc620;
@@ -60,10 +61,22 @@ class fn_00509ba2_Holder {
 public:
 	void* m_ptr[3];
 	char m_active;
+	void fn_00509b60();
 	void fn_00509ba2();
 };
 
 void __stdcall fn_00509bd1(fn_00509ba2_Holder *holder, char *arg);
+
+// FUNCTION: STARFLEETOP 0x00509b60
+void fn_00509ba2_Holder::fn_00509b60()
+{
+	if (m_active == 0) {
+		m_active = 1;
+		m_ptr[0] = 0;
+		m_ptr[1] = g_008cc620->vfunction2("assets/textures/spacedustlight.BMP", 1, 0, 0);
+		m_ptr[2] = g_008cc620->vfunction2("assets/textures/spacedustheavy.BMP", 1, 0, 0);
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00509ba2
 void fn_00509ba2_Holder::fn_00509ba2()

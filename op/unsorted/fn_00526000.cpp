@@ -17,6 +17,31 @@ fn_00526128_Type* fn_00526128_Type::fn_00526128()
 }
 
 // HYPOTHESIS: class unknown; layout taken from the loads
+class fn_0052635d_Type {
+public:
+    char pad0[0x34];
+    long m34;
+    char pad38[0x89c - 0x38];
+    short m89c[1][8];
+    char fn_00527b1f(float a, long b, long c);
+    bool fn_0052635d(float a);
+};
+
+// FUNCTION: STARFLEETOP 0x0052635d
+bool fn_0052635d_Type::fn_0052635d(float a)
+{
+    char first = fn_00527b1f(a, 0, 0);
+    if (first != -1) {
+        for (long i = first; i < m34; i++) {
+            if (m89c[i][0] == 0) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+// HYPOTHESIS: class unknown; layout taken from the loads
 class fn_0052645c_Type {
 public:
     char pad[0xa18];

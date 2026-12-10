@@ -218,6 +218,7 @@ int fn_00510f11_object::fn_00510f11(int param_1, int param_2)
 class fn_00510f8a_object {
 public:
     void fn_00510f8a();
+    void fn_00510fad();
     int pad00[1];
     fn_005d6a72_list* m04;
     int m08;
@@ -231,6 +232,28 @@ void fn_00510f8a_object::fn_00510f8a()
     *(int*)(*node + 4) = node[1];
     delete node;
     m08--;
+}
+
+// HYPOTHESIS: a member of the 0x00510f8a list class (same head and count members);
+// each node is next, previous, then the 20-byte value at +8.
+// FUNCTION: STARFLEETOP 0x00510fad
+void fn_00510f8a_object::fn_00510fad()
+{
+    int* head = (int*)m04;
+    int* first = (int*)*head;
+    if (first != head) {
+        int* node;
+        while ((node = (int*)*first) != head) {
+            if (((fn_005109d2_Value*)(first + 2))->fn_005109d2((fn_005109d2_Value*)(node + 2))) {
+                *(int*)node[1] = *node;
+                *(int*)(*node + 4) = node[1];
+                delete node;
+                m08--;
+            } else {
+                first = node;
+            }
+        }
+    }
 }
 
 // HYPOTHESIS: the object held at +8 of the 0x00510ff6 class; only the callee is known.

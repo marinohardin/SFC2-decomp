@@ -1,6 +1,26 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0043D9C7.cpp
-// Functions: 0x0043d9c7 to 0x0043da0f, 3 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// Functions: 0x0043d9c7 to 0x0043da0f, original file unknown.
+
+// HYPOTHESIS: the owning class is not identified. It writes a 32-bit member at +0x80, where a
+// class derived from tRepairableShipSystem would start its own members; 0x0043da0f names a
+// system "Sensors". Only the offset is recovered, so the class stands in here.
+class fn_0043d9c7_Object
+{
+public:
+    void fn_0043d9c7(int param_1);
+
+    char pad0[0x80];
+    int field_80;
+};
+
+// FUNCTION: STARFLEETOP 0x0043d9c7
+void fn_0043d9c7_Object::fn_0043d9c7(int param_1)
+{
+    if (param_1 < 4)
+        field_80 = 3;
+    else if (param_1 <= 6)
+        field_80 = 2;
+    else if (param_1 <= 10)
+        field_80 = 1;
+    else
+        field_80 = 0;
+}
