@@ -21,3 +21,11 @@ void *__fastcall fn_00547a24(void *pObject)
 {
 	return (byte *)pObject + 0x54;
 }
+
+// HYPOTHESIS: a dword getter at +0x84 of an unidentified class (no vtable slot, no caller
+// recorded), so it takes the object as the getters above do; the member's type is not known.
+// FUNCTION: STARFLEETOP 0x00547a28
+unsigned long __fastcall fn_00547a28(const void *pObject)
+{
+	return *(const unsigned long *)((const byte *)pObject + 0x84);
+}

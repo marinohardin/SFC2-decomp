@@ -9573,7 +9573,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00547a1c	function	fn_00547a1c	tState_Namespace_Tactical::tCameraMgrEx				vtable
 0x00547a20	function	fn_00547a20		?fn_00547a20@@YIEPBX@Z	claim		none
 0x00547a24	function	fn_00547a24		?fn_00547a24@@YIPAXPAX@Z	claim		none
-0x00547a28	function	fn_00547a28					none
+0x00547a28	function	fn_00547a28		?fn_00547a28@@YIKPBX@Z	claim		none
 0x00547a2f	function	tClassAllocator<tNotify>::tClassAllocator<tNotify>	tClassAllocator<tNotify>				rtti
 0x00547a6b	function	fn_00547a6b	tClassAllocator<tNotify>				vtable
 0x00547ab7	function	fn_00547ab7	tClassAllocator<tNotify>				vtable
