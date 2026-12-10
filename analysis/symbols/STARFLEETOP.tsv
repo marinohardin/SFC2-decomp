@@ -10363,7 +10363,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00557735	thunk	fn_00557735					none
 0x0055773a	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsRequest	nStoredProcedureArguments::tScrapShipsRequest	??0tScrapShipsRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@@Z	add		rtti
 0x005577ba	function	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse::~tCreateShipsResponse	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse				rtti
-0x005577fe	function	nStoredProcedureArguments::tCreateShipsRequest::~tCreateShipsRequest	nStoredProcedureArguments::tCreateShipsRequest				rtti
+0x005577fe	function	nStoredProcedureArguments::tCreateShipsRequest::~tCreateShipsRequest	nStoredProcedureArguments::tCreateShipsRequest	??1tCreateShipsRequest@nStoredProcedureArguments@@UAE@XZ	add		rtti
 0x00557842	function	fn_00557842					none
 0x005578b0	function	fn_005578b0		?fn_005578b0@fn_005578b0_Vector@@QAEXXZ	claim		none
 0x005578e5	function	fn_005578e5		?fn_005578e5@@YAXPAVtCreateShipParams@tMetaSpecLoader@@H@Z	claim		none
@@ -11755,8 +11755,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00587300	function	fn_00587300					none
 0x0058730c	function	fn_0058730c					none
 0x00587318	function	tMemberCallback<nAsyncShipProcedures::tCreateShips,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncShipProcedures::tCreateShips,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncShipProcedures::tCreateShips,nDataStore::tBuffer_const*>				rtti
-0x005873f7	function	nAsyncShipProcedures::tCreateShips::scalar_deleting_destructor	nAsyncShipProcedures::tCreateShips				rtti
-0x00587413	function	nAsyncShipProcedures::tCreateShips::~tCreateShips	nAsyncShipProcedures::tCreateShips				rtti
+0x005873f7	function	nAsyncShipProcedures::tCreateShips::scalar_deleting_destructor	nAsyncShipProcedures::tCreateShips	??_GtCreateShips@nAsyncShipProcedures@@UAEPAXI@Z	claim		rtti
+0x00587413	function	nAsyncShipProcedures::tCreateShips::~tCreateShips	nAsyncShipProcedures::tCreateShips	??1tCreateShips@nAsyncShipProcedures@@UAE@XZ	claim		rtti
 0x00587464	function	fn_00587464					none
 0x00587690	function	fn_00587690					none
 0x005877c4	function	fn_005877c4					none
