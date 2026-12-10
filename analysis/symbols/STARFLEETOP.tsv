@@ -13735,8 +13735,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d3c14	function	fn_005d3c14	tRelay				vtable
 0x005d3c8b	function	fn_005d3c8b		??0fn_005d3c8b_Record@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N1@Z	claim		none
 0x005d3cc3	function	tMemberCallback<tServerManager,long>::tMemberCallback<tServerManager,long>	tMemberCallback<tServerManager,long>				rtti
-0x005d41c8	function	tServerManager::scalar_deleting_destructor	tServerManager				rtti
-0x005d41e4	function	tServerManager::~tServerManager	tServerManager				rtti
+0x005d41c8	function	tServerManager::scalar_deleting_destructor	tServerManager	??_GtServerManager@@UAEPAXI@Z	claim		rtti
+0x005d41e4	function	tServerManager::~tServerManager	tServerManager	??1tServerManager@@UAE@XZ	claim		rtti
 0x005d426f	function	fn_005d426f					none
 0x005d428b	function	fn_005d428b					none
 0x005d4488	function	fn_005d4488					none
