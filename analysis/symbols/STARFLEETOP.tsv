@@ -4058,7 +4058,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00484090	function	fn_00484090					none
 0x004840b0	function	fn_004840b0					none
 0x004840e3	function	fn_004840e3					none
-0x004840fc	function	fn_004840fc	tState_Namespace_Startup::tState_Startup				vtable
+0x004840fc	function	fn_004840fc	tState_Namespace_Startup::tState_Startup	?vfunction13@tState_Startup@tState_Namespace_Startup@@UAEPADXZ	claim		vtable
 0x00484102	function	fn_00484102					none
 0x0048415d	function	fn_0048415d					none
 0x00484197	function	fn_00484197	tState_Namespace_Startup::tState_Startup				vtable
