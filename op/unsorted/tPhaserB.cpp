@@ -84,8 +84,23 @@ float tPhaserB::vfunction142(char param_1, unsigned char param_2)
 // HYPOTHESIS: a per-row byte table, as tPhaserA's 0x004e48cc reads; name not known.
 extern const unsigned char g_00856e7c[];
 
+// 1/6, as the other weapons' units declare it.
+extern float g_0079bc20;
+
 // FUNCTION: STARFLEETOP 0x004e4fc2
 float tPhaserB::vfunction118(unsigned char param_1)
 {
     return g_00856e7c[param_1];
+}
+
+// FUNCTION: STARFLEETOP 0x004e4fda
+float tPhaserB::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+    // HYPOTHESIS: param_2 is unused, as in tPhaserBank's override.
+    if (param_1 >= 9)
+        return 0.0f;
+    float total = 0.0f;
+    for (int i = param_3; i < 6; i++)
+        total += g_00856e7c[i * 9 + param_1];
+    return total * g_0079bc20;
 }
