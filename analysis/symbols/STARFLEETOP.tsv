@@ -2984,7 +2984,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00453e85	function	fn_00453e85					none
 0x00453f8a	function	fn_00453f8a	tIndividualShipSystemList				vtable
 0x0045413e	function	fn_0045413e	tIndividualShipSystemList				vtable
-0x00454291	function	fn_00454291	tIndividualShipSystemList				vtable
+0x00454291	function	fn_00454291	tIndividualShipSystemList	?vfunction32@tIndividualShipSystemList@@UAEMH@Z	claim		vtable
 0x004542c4	function	fn_004542c4	tIndividualShipSystemList				vtable
 0x00454339	function	fn_00454339		?fn_00454339@@YAHI@Z	add		none
 0x004543e9	function	fn_004543e9	tTractorSystem				vtable

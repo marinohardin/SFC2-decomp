@@ -30,14 +30,22 @@ public:
     virtual void vfunction28();
     virtual void vfunction29();
     virtual void vfunction30();
-    virtual void vfunction31();
-    virtual void vfunction32();
+    // HYPOTHESIS: slot 31 (0x00454291) reads one of three float members, picked by its argument.
+    // It carries the analysis name (counted from one), as do the two slots after it.
+    virtual float vfunction32(int param_1);
+    virtual void vfunction33();
     // HYPOTHESIS: slot 33 (0x00453c0a) calls slot 77 of every member system. It carries the
     // analysis name, which counts from one, unlike the slot-numbered names above.
     virtual void vfunction34();
     // HYPOTHESIS: slot 34 (0x00453c30) passes its float to slot 76 of every member system.
     virtual void vfunction35(float param_1);
-    char pad04[0x580 - 4];	// HYPOTHESIS: layout unknown; tShieldGroup allocates 0x580 bytes
+    char pad04[0x498 - 4];	// HYPOTHESIS: layout unknown
+    float field_498;
+    char pad49c[0x4e0 - 0x49c];
+    float field_4e0;
+    char pad4e4[0x528 - 0x4e4];
+    float field_528;
+    char pad52c[0x580 - 0x52c];	// HYPOTHESIS: tShieldGroup allocates 0x580 bytes
 };
 
 #endif
