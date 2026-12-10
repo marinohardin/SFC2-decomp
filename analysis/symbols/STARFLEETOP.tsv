@@ -4427,7 +4427,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00491172	function	fn_00491172	tPhaserAPanel	?fn_00491172@tPhaserAPanel@@UAEXXZ	claim		vtable
 0x004911ab	function	tPhaserBPanel::tPhaserBPanel	tPhaserBPanel				rtti
 0x00491249	function	fn_00491249	tPhaserBPanel				vtable
-0x004912eb	function	fn_004912eb	tPhaserBPanel				vtable
+0x004912eb	function	fn_004912eb	tPhaserBPanel	?fn_004912eb@tPhaserBPanel@@UAEXXZ	claim		vtable
 0x00491324	function	tESGLancePanel::tESGLancePanel	tESGLancePanel				rtti
 0x004913c2	function	fn_004913c2	tESGLancePanel				vtable
 0x00491464	function	fn_00491464	tESGLancePanel				vtable
