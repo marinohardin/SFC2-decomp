@@ -14097,9 +14097,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005dddf4	function	fn_005dddf4					none
 0x005dde77	function	fn_005dde77					none
 0x005ddf18	function	fn_005ddf18					none
-0x005ddf76	function	tMetaClientNewsCtlrC::tMenuItem::tMenuItem	tMetaClientNewsCtlrC::tMenuItem				rtti
+0x005ddf76	function	tMetaClientNewsCtlrC::tMenuItem::tMenuItem	tMetaClientNewsCtlrC::tMenuItem	??0tMenuItem@tMetaClientNewsCtlrC@@QAE@W4eType@01@PBD@Z	add		rtti
 0x005ddfb4	function	fn_005ddfb4	tMetaClientNewsCtlrC::tMenuItem				vtable
-0x005ddfea	function	tMetaClientNewsCtlrC::tSubscription::tSubscription	tMetaClientNewsCtlrC::tSubscription				rtti
+0x005ddfea	function	tMetaClientNewsCtlrC::tSubscription::tSubscription	tMetaClientNewsCtlrC::tSubscription	??0tSubscription@tMetaClientNewsCtlrC@@QAE@W4eType@tMenuItem@1@PAXPBD1@Z	claim		rtti
 0x005de014	function	fn_005de014	tMetaClientNewsCtlrC::tSubscription				vtable
 0x005de0cf	function	fn_005de0cf					none
 0x005de1b8	function	fn_005de1b8					none

@@ -22,6 +22,27 @@ public:
 		enum eType
 		{
 		};
+
+		// HYPOTHESIS: the parameter types; the constructor only passes them to its members.
+		tMenuItem( eType type, const char* label );
+		virtual ~tMenuItem();
+
+	protected:
+		// HYPOTHESIS: the members. The derived class's constructor shows only that the base ends
+		// at +0x18.
+		eType			fType;
+		char			fUnknown08[0x10];
+	};
+
+	// Name from RTTI. HYPOTHESIS: the member types.
+	class tSubscription : public tMenuItem
+	{
+	public:
+		tSubscription( tMenuItem::eType type, void* param_2, const char* label, void* param_4 );
+
+	protected:
+		void*			fParam0c;
+		void*			fParam10;
 	};
 
 	// The parameter name is from the constructor's validate( relay ); its type is not known.
