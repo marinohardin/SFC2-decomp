@@ -11037,8 +11037,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0056ae1b	function	nAsyncDatabaseProcedure::tGetAuctionShips::~tGetAuctionShips	nAsyncDatabaseProcedure::tGetAuctionShips				rtti
 0x0056ae26	function	fn_0056ae26					none
 0x0056af4f	function	tMemberCallback<nAsyncDatabaseProcedure::tMakeBid,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncDatabaseProcedure::tMakeBid,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncDatabaseProcedure::tMakeBid,nDataStore::tBuffer_const*>				rtti
-0x0056b017	function	nAsyncDatabaseProcedure::tMakeBid::scalar_deleting_destructor	nAsyncDatabaseProcedure::tMakeBid				rtti
-0x0056b033	function	nAsyncDatabaseProcedure::tMakeBid::~tMakeBid	nAsyncDatabaseProcedure::tMakeBid				rtti
+0x0056b017	function	nAsyncDatabaseProcedure::tMakeBid::scalar_deleting_destructor	nAsyncDatabaseProcedure::tMakeBid	??_GtMakeBid@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0056b033	function	nAsyncDatabaseProcedure::tMakeBid::~tMakeBid	nAsyncDatabaseProcedure::tMakeBid	??1tMakeBid@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x0056b097	function	fn_0056b097					none
 0x0056babd	function	fn_0056babd					none
 0x0056bace	function	fn_0056bace					none
