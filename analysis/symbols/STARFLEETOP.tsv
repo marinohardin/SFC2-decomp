@@ -12445,7 +12445,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a5d88	function	fn_005a5d88					none
 0x005a5deb	function	tNewsRelayS::scalar_deleting_destructor	tNewsRelayS				rtti
 0x005a5e07	function	tNewsRelayS::~tNewsRelayS	tNewsRelayS				rtti
-0x005a5e8e	function	fn_005a5e8e	tNewsRelayS				vtable
+0x005a5e8e	function	fn_005a5e8e	tNewsRelayS	?fn_slot3@tNewsRelayS@@UAE_NXZ	claim		vtable
 0x005a5ed4	function	fn_005a5ed4	tNewsRelayS				vtable
 0x005a5fb0	function	fn_005a5fb0					none
 0x005a6014	function	fn_005a6014					none
