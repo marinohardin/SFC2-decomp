@@ -4392,7 +4392,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048fc12	function	fn_0048fc12	tDisruptorPanel	?fn_0048fc12@tDisruptorPanel@@UAEXXZ	claim		vtable
 0x0048fc4b	function	fn_0048fc4b	tDisruptorPanel				vtable
 0x0048fd4e	function	tAMDPanel::tAMDPanel	tAMDPanel				rtti
-0x0048fde8	function	fn_0048fde8	tAMDPanel				vtable
+0x0048fde8	function	fn_0048fde8	tAMDPanel	?fn_0048fde8@tAMDPanel@@UAEXXZ	claim		vtable
 0x0048fdf3	function	fn_0048fdf3	tAMDPanel				vtable
 0x0048fec2	function	tEmptyPanelA6::tEmptyPanelA6	tEmptyPanelA6				rtti
 0x0048ff3c	function	tESGPanel::tESGPanel	tESGPanel				rtti
