@@ -8160,7 +8160,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051ab2f	function	tAIShieldReinforcementOfficer::~tAIShieldReinforcementOfficer	tAIShieldReinforcementOfficer				rtti
 0x0051ab80	function	fn_0051ab80	tAIShieldReinforcementOfficer				vtable
 0x0051abd6	function	fn_0051abd6					none
-0x0051ac5b	function	fn_0051ac5b					none
+0x0051ac5b	function	fn_0051ac5b		?fn_0051ac5b@@YGJJ@Z	claim		none
 0x0051ac91	function	fn_0051ac91	tAIShieldReinforcementOfficer				vtable
 0x0051aca5	function	fn_0051aca5	tAIShieldReinforcementOfficer				vtable
 0x0051acce	function	fn_0051acce	tAIShieldReinforcementOfficer				vtable
