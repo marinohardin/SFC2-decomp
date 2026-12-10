@@ -8679,7 +8679,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052b2d1	function	fn_0052b2d1					none
 0x0052b31f	function	fn_0052b31f					none
 0x0052b327	function	tNetMsg_kTeamReady::~tNetMsg_kTeamReady	tNetMsg_kTeamReady				rtti
-0x0052bd80	function	fn_0052bd80	tShipSystemsInfo				vtable
+0x0052bd80	function	fn_0052bd80	tShipSystemsInfo	?mGetMap@tShipSystemsInfo@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x0052bd86	function	fn_0052bd86					none
 0x0052bde0	function	fn_0052bde0	tNetMsg_kDisplayInGameMessage				vtable
 0x0052bde6	function	fn_0052bde6	tNetMsg_kBriefingText				vtable
