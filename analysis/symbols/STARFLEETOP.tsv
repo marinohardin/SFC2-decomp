@@ -4396,7 +4396,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048fdf3	function	fn_0048fdf3	tAMDPanel				vtable
 0x0048fec2	function	tEmptyPanelA6::tEmptyPanelA6	tEmptyPanelA6				rtti
 0x0048ff3c	function	tESGPanel::tESGPanel	tESGPanel				rtti
-0x0048ffc9	function	fn_0048ffc9					none
+0x0048ffc9	function	fn_0048ffc9		?fn_0048ffc9@@YAPAXPAX@Z	claim		none
 0x0048ffce	function	fn_0048ffce	tESGPanel				vtable
 0x0049003b	function	fn_0049003b	tESGPanel				vtable
 0x00490100	function	tPPDPanel::tPPDPanel	tPPDPanel				rtti
