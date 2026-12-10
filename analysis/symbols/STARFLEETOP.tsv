@@ -7277,7 +7277,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f3be2	function	fn_004f3be2		?fn_004f3be2@@YAXXZ	claim		none
 0x004f3c0d	function	tFx_Fissure::tFx_Fissure	tFx_Fissure				rtti
 0x004f3c55	function	fn_004f3c55	tFx_Corpses				vtable
-0x004f3c7d	function	fn_004f3c7d	tFx_Fissure				vtable
+0x004f3c7d	function	fn_004f3c7d	tFx_Fissure	?fn_004f3c7d@tFx_Fissure@@QAEMXZ	claim		vtable
 0x004f3c84	function	fn_004f3c84	tFx_Fissure				vtable
 0x004f3eda	function	fn_004f3eda		?fn_004f3eda@@YAHXZ	add		none
 0x004f3f44	thunk	fn_004f3f44					none
