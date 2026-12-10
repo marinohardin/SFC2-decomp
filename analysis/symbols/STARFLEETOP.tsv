@@ -14627,7 +14627,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ecbad	function	fn_005ecbad					none
 0x005ecbe0	function	fn_005ecbe0					none
 0x005ecc09	function	fn_005ecc09					none
-0x005eccbb	function	fn_005eccbb					none
+0x005eccbb	function	fn_005eccbb		??0fn_005eccbb_Object@@QAE@XZ	claim		none
 0x005eccfd	function	fn_005eccfd					none
 0x005ecd58	function	fn_005ecd58					none
 0x005ecde8	function	fn_005ecde8					none
