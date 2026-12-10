@@ -9894,8 +9894,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054ee75	function	fn_0054ee75	nStoredProcedureArguments::tEconomicStatusRequest				vtable
 0x0054eeb2	function	nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequest	nStoredProcedureArguments::tTakeCensusRequest				rtti
 0x0054eec4	function	nStoredProcedureArguments::tTakeCensusRequest::scalar_deleting_destructor	nStoredProcedureArguments::tTakeCensusRequest				rtti
-0x0054eee0	function	nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequest	nStoredProcedureArguments::tTakeCensusRequest				rtti
-0x0054ef44	function	nStoredProcedureArguments::tTakeCensusRequest::~tTakeCensusRequest	nStoredProcedureArguments::tTakeCensusRequest				rtti
+0x0054eee0	function	nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequest	nStoredProcedureArguments::tTakeCensusRequest	??0tTakeCensusRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@JJ@Z	add		rtti
+0x0054ef44	function	nStoredProcedureArguments::tTakeCensusRequest::~tTakeCensusRequest	nStoredProcedureArguments::tTakeCensusRequest	??1tTakeCensusRequest@nStoredProcedureArguments@@UAE@XZ	add		rtti
 0x0054ef4f	function	fn_0054ef4f	nStoredProcedureArguments::tTakeCensusRequest				vtable
 0x0054ef79	function	fn_0054ef79		??6tOutput@nDataStore@@QAEAAV01@G@Z	add		none
 0x0054ef9a	function	fn_0054ef9a	nStoredProcedureArguments::tTakeCensusRequest				vtable
@@ -12808,7 +12808,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b46d2	function	fn_005b46d2	nAsyncMapProcedures::tTurnBreak	?fn_005b46d2@tTurnBreak@nAsyncMapProcedures@@QAEXXZ	claim		none
 0x005b4775	function	fn_005b4775					none
 0x005b4830	function	fn_005b4830					none
-0x005b48c5	function	fn_005b48c5					none
+0x005b48c5	function	fn_005b48c5		?fn_005b48c5@tTurnBreak@nAsyncMapProcedures@@QAEXXZ	claim		none
 0x005b493a	function	fn_005b493a					none
 0x005b49ab	function	fn_005b49ab		?fn_005b49ab@tTurnBreak@nAsyncMapProcedures@@QAEXXZ	claim		none
 0x005b49df	function	fn_005b49df	nAsyncMapProcedures::tTurnBreak				vtable
