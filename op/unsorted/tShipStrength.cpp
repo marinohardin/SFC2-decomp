@@ -1,5 +1,6 @@
 #include "Common/BaseTypes.h"
 #include "Common/DataStore/Streamable.h"
+#include "Common/DataStore/DataStoreOutput.h"
 
 // HYPOTHESIS: the SDK's ShipClasses.h enum; no shared header declares it yet.
 enum eClassTypes
@@ -95,4 +96,17 @@ void tShipStrength::fn_00535877( tShipStrength strength )
 	fMinRatio = strength.fMinRatio;
 	fMaxRatio = strength.fMaxRatio;
 	fRelativeToPrimaryTeam = strength.fRelativeToPrimaryTeam;
+}
+
+// FUNCTION: STARFLEETOP 0x005358b0
+void tShipStrength::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << (int32u)fMinClass << (int32u)fMaxClass;
+	// MATCH-ONLY: the casts name the write the symbol table has at 0x00535919.
+	output << (int32u)fMinBPV << (int32u)fMaxBPV;
+	// HYPOTHESIS: the original called operator<<( float ), folded by the linker into the write at
+	// 0x00535919: it loads the ratios through the x87 stack. That name is not the claimed one, so
+	// the ratios' bits go to the claimed write here and those loads differ.
+	output << *(const int32u*)&fMinRatio << *(const int32u*)&fMaxRatio;
+	output << fRelativeToPrimaryTeam;
 }
