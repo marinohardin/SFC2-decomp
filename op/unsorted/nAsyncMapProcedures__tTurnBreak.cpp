@@ -1,21 +1,32 @@
 #include "Switch/AsyncProcedure.h"
 #include "unsorted/tPoliticalTensionMatrix.h"
+#include "Switch/Switch.h"
+#include "unsorted/c_00546027.h"
 
 
-
+// HYPOTHESIS: the owner of 0x005bbbcb, the object at tTurnBreak +0xb0, is not recovered.
+class fn_005bbbcb_Object
+{
+public:
+    bool fn_005bbbcb(c_004280f1* param_1);
+};
 
 namespace nAsyncMapProcedures { class tTurnBreak : public nSwitch::tAsyncProcedure
 {
 public:
     void fn_005b46d2();
     int fn_005b4775(int32u param_1);
+    void fn_005b49ab();
 
 private:
     // HYPOTHESIS: base and member layout inferred from constructor 0x005b4368,
     // vtable 0x007b4144 and the 0xc4-byte object size.
-    char field_44[0x0c];
+    char field_44[0x08];
+    tSmartPtr<tObject_005d3679> field_4c;
     tPoliticalTensionMatrix field_50;
-    char field_b0[0x14];
+    fn_005bbbcb_Object* field_b0;
+    // HYPOTHESIS: a turn announcement, as at +0x9c of the economy server's tTurnBreak.
+    char field_b4[0x10];
 };
 
 // FUNCTION: STARFLEETOP 0x005b46d2
@@ -52,6 +63,16 @@ void nAsyncMapProcedures::tTurnBreak::fn_005b46d2()
             *reinterpret_cast<float*>(&entry->field_0x14) = ratio; // HYPOTHESIS: fstp writes a float into the slot declared int32u.
         }
     }
+}
+
+// FUNCTION: STARFLEETOP 0x005b49ab
+void nAsyncMapProcedures::tTurnBreak::fn_005b49ab()
+{
+    fn_00719050();
+
+    // HYPOTHESIS: 0x0055e60f is a folded accessor, known in the symbol table under another class.
+    if (field_b0->fn_005bbbcb(reinterpret_cast<c_00427db2*>(field_b4)->fn_0055e60f()))
+        field_1c->fn_00714000(field_4c.Get(), 0x1c, NULL);
 }
 
 }
