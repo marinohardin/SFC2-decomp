@@ -7,9 +7,8 @@ class tCommandHelmDefendEntity : public tShipCommand
 {
 public:
 	tCommandHelmDefendEntity(int param_1, int param_2, float param_3, int param_4);
-	// 0x005246f8, called out of line by the clone.
-	// HYPOTHESIS: it may be the compiler's own; the members it copies are not recovered.
-	tCommandHelmDefendEntity(const tCommandHelmDefendEntity &param_1);
+	// The copy constructor (0x005246f8, called out of line by the clone) is the compiler's own:
+	// the original sets this class's vtable after the members are copied.
 	virtual int vfunction1();               // 0x005246c1, clones the command
 
 	int field_10;                           // +0x10, the second constructor argument
@@ -36,3 +35,5 @@ int tCommandHelmDefendEntity::vfunction1()
 {
 	return (int)new tCommandHelmDefendEntity(*this);
 }
+
+// FUNCTION: STARFLEETOP 0x005246f8 ??0tCommandHelmDefendEntity@@QAE@ABV0@@Z

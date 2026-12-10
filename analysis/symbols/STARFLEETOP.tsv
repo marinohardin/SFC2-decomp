@@ -8459,7 +8459,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00524613	function	tCommandHelmPatrol::tCommandHelmPatrol	tCommandHelmPatrol	??0tCommandHelmPatrol@@QAE@ABV0@@Z	claim		rtti
 0x0052467d	function	tCommandHelmDefendEntity::tCommandHelmDefendEntity	tCommandHelmDefendEntity	??0tCommandHelmDefendEntity@@QAE@HHMH@Z	claim		rtti
 0x005246c1	function	fn_005246c1	tCommandHelmDefendEntity	?vfunction1@tCommandHelmDefendEntity@@UAEHXZ	claim		vtable
-0x005246f8	function	tCommandHelmDefendEntity::tCommandHelmDefendEntity	tCommandHelmDefendEntity	??0tCommandHelmDefendEntity@@QAE@ABV0@@Z	add		rtti
+0x005246f8	function	tCommandHelmDefendEntity::tCommandHelmDefendEntity	tCommandHelmDefendEntity	??0tCommandHelmDefendEntity@@QAE@ABV0@@Z	claim		rtti
 0x0052473d	function	tCommandHelmMoveObject::tCommandHelmMoveObject	tCommandHelmMoveObject	??0tCommandHelmMoveObject@@QAE@HMMMH@Z	claim		claim
 0x00524772	function	fn_00524772	tCommandHelmMoveObject	?vfunction1@tCommandHelmMoveObject@@UAEHXZ	claim		none
 0x005247a9	function	tCommandHelmMoveObject::tCommandHelmMoveObject	tCommandHelmMoveObject	??0tCommandHelmMoveObject@@QAE@ABV0@@Z	claim		claim
