@@ -85,3 +85,12 @@ void tIdiom::fn_005d3a6a( const std::string& text )
 {
 	fn_005d39b7( 0, text );
 }
+
+// FUNCTION: STARFLEETOP 0x005d3a78
+void std::vector< std::string >::resize( size_type count, const std::string& value )
+{
+	if( size() < count )
+		insert( end(), count - size(), value );
+	else if( count < size() )
+		erase( begin() + count, end() );
+}
