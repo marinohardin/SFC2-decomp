@@ -11008,8 +11008,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00568dfb	function	fn_00568dfb					none
 0x00568f29	function	fn_00568f29					none
 0x00568f83	function	tMemberCallback<nAsyncDatabaseProcedure::tStoreShips,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncDatabaseProcedure::tStoreShips,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncDatabaseProcedure::tStoreShips,nDataStore::tBuffer_const*>				rtti
-0x0056906b	function	nAsyncDatabaseProcedure::tStoreShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreShips				rtti
-0x00569087	function	nAsyncDatabaseProcedure::tStoreShips::~tStoreShips	nAsyncDatabaseProcedure::tStoreShips				rtti
+0x0056906b	function	nAsyncDatabaseProcedure::tStoreShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreShips	??_GtStoreShips@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x00569087	function	nAsyncDatabaseProcedure::tStoreShips::~tStoreShips	nAsyncDatabaseProcedure::tStoreShips	??1tStoreShips@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x005690e4	function	fn_005690e4					none
 0x005692ff	function	fn_005692ff					none
 0x00569356	function	fn_00569356	nAsyncDatabaseProcedure::tStoreShips				vtable
