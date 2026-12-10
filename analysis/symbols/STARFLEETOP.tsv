@@ -8892,7 +8892,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005353e7	function	fn_005353e7					none
 0x005354f4	function	fn_005354f4					none
 0x005354fe	function	fn_005354fe					none
-0x0053554c	function	fn_0053554c					none
+0x0053554c	function	fn_0053554c		??0fn_0053554c_Object@@QAE@XZ	claim		none
 0x005355b0	function	tStrength::tStrength	tStrength				rtti
 0x0053560a	function	fn_0053560a					none
 0x00535635	function	tStrength::tStrength	tStrength				rtti

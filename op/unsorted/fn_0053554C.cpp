@@ -1,6 +1,19 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0053554C.cpp
-// Functions: 0x0053554c to 0x0053554c, 1 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <string>
+
+// HYPOTHESIS: the class name and the member types other than the two strings are unknown; the
+// constructor leaves +0x00 and +0x14 unset.
+class fn_0053554c_Object
+{
+public:
+    fn_0053554c_Object();
+
+    int m_00;
+    std::string m_04;
+    int m_14;
+    std::string m_18;
+};
+
+// FUNCTION: STARFLEETOP 0x0053554c
+fn_0053554c_Object::fn_0053554c_Object()
+{
+}
