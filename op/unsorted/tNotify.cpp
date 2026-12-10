@@ -13,3 +13,11 @@ byte __fastcall fn_00547a20(const void *pObject)
 {
 	return *((const byte *)pObject + 0x4c);
 }
+
+// HYPOTHESIS: returns the address of a member at +0x54 of an unidentified class (no vtable
+// slot, no caller recorded), so it takes the object as the getter above does.
+// FUNCTION: STARFLEETOP 0x00547a24
+void *__fastcall fn_00547a24(void *pObject)
+{
+	return (byte *)pObject + 0x54;
+}
