@@ -6919,7 +6919,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e4bd1	function	fn_004e4bd1					none
 0x004e4c0f	function	tPhaserB::tPhaserB	tPhaserB	??0tPhaserB@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004e4cd2	function	fn_004e4cd2	tPhaserB				vtable
-0x004e4d17	function	fn_004e4d17	tPhaserB				vtable
+0x004e4d17	function	fn_004e4d17	tPhaserB	?vfunction148@tPhaserB@@UAEXXZ	claim		vtable
 0x004e4d3c	function	fn_004e4d3c	tPhaserA				vtable
 0x004e4d76	function	fn_004e4d76	tPhaserB				vtable
 0x004e4da4	function	fn_004e4da4	tPhaserB				vtable
