@@ -4246,7 +4246,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00489610	function	fn_00489610					none
 0x0048964e	function	fn_0048964e					none
 0x004896f7	function	fn_004896f7					none
-0x00489744	function	fn_00489744	tState_Namespace_VesselLibrary::tState_VesselLibrary				vtable
+0x00489744	function	fn_00489744	tState_Namespace_VesselLibrary::tState_VesselLibrary	?vfunction13@tState_VesselLibrary@tState_Namespace_VesselLibrary@@UAEPADXZ	claim		vtable
 0x0048974a	function	fn_0048974a	tState_Namespace_VesselLibrary::tState_VesselLibrary				vtable
 0x00489825	function	fn_00489825					none
 0x00489946	function	fn_00489946	tState_Namespace_VesselLibrary::tState_VesselLibrary	?fn_00489946@tState_VesselLibrary@tState_Namespace_VesselLibrary@@QAEXXZ	claim		none
