@@ -8682,7 +8682,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052bd80	function	fn_0052bd80	tShipSystemsInfo				vtable
 0x0052bd86	function	fn_0052bd86					none
 0x0052bde0	function	fn_0052bde0	tNetMsg_kDisplayInGameMessage				vtable
-0x0052bde6	function	fn_0052bde6	tNetMsg_kBriefingText				vtable
+0x0052bde6	function	fn_0052bde6	tNetMsg_kBriefingText	?mGetMap@tNetMsg_kBriefingText@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x0052bdec	function	fn_0052bdec	tNetMsg_kPlayerStatusChange				vtable
 0x0052bdf2	function	fn_0052bdf2	tNetMsg_kSetTeamRelation				vtable
 0x0052bdf8	function	fn_0052bdf8	tNetMsg_kScriptPrimitive				vtable
