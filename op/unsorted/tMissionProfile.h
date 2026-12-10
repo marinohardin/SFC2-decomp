@@ -25,6 +25,17 @@ struct fn_0053d60f_arg
 	std::string field_14;
 };
 
+// HYPOTHESIS: the element of tMissionInfo's vector. Its destructor (0x0053d8ea) follows the
+// vector's stream operators; the 0x9c size is the step of the vector's destructor (0x0053d6c6).
+class tTeamInfo : public nDataStore::tStreamable
+{
+public:
+	virtual void StreamOut( nDataStore::tOutput& output ) const;
+	virtual void StreamIn( nDataStore::tInput& input );
+
+	char field_0c[0x90];
+};
+
 class tMissionProfile : public nDataStore::tStreamable
 {
 public:
@@ -41,13 +52,12 @@ public:
 		void fn_0053d60f( const fn_0053d60f_arg& source );
 
 		const fn_0053d60f_arg* field_0c;
-		char field_10[0x10];
+		std::vector< tTeamInfo > field_10;
 		std::string field_20;
 		long field_30;
 	};
 
 	tMissionProfile();
-	virtual ~tMissionProfile();
 
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
