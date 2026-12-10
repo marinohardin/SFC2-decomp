@@ -51,9 +51,13 @@ void tMapCtlrS::fn_005b9549( tMetaMapHex hex )
 	tOptex::tGuard guard( &m_18 );
 	long index = hex.fn_00539f50() * m_40 + hex.fn_00539f04();
 	long size = m_30.size();
-#line 1243
-	validate( ( index > -1 ) && ( index < size ) );
-#line 60
+	if( !( ( index > -1 ) && ( index < size ) ) )
+	{
+		nException::tValidationFailed failed(
+			"( index > -1 ) && ( index < size )",
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Map\\MapCtlrS.cpp", 1243 );
+		failed.ReportException();
+	}
 	m_30[index] = hex;
 	guard.Leave();
 }

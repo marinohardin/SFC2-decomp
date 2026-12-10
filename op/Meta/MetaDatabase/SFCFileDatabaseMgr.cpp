@@ -29,9 +29,13 @@ void tSFCFileDatabaseMgr::fn_00576c0e( tCampaignInfo* campaignInfo, const std::s
 	std::string filename = path + "\\" + g_00c38758;
 	std::ofstream campaignInfoFile( filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary );
 
-#line 261
-	validate( !campaignInfoFile.fail() );
-#line 42
+	if( campaignInfoFile.fail() )
+	{
+		nException::tValidationFailed failed(
+			"!campaignInfoFile.fail()",
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\MetaDatabase\\SFCFileDatabaseMgr.cpp", 261 );
+		failed.ReportException();
+	}
 
 	nDataStore::tOutput output;
 	output.AddFlags( nDataStore::tOutput::kOutputVersion | nDataStore::tOutput::kOutputCRC, true );
