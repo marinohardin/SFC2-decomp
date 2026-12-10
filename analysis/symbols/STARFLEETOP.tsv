@@ -9180,13 +9180,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053d20b	function	fn_0053d20b					none
 0x0053d27e	function	tTeamMissionCompleteResults::tTeamMissionCompleteResults	tTeamMissionCompleteResults	??0tTeamMissionCompleteResults@@QAE@ABV0@@Z	claim		claim
 0x0053d342	function	tTeamMissionCompleteResults::scalar_deleting_destructor	tTeamMissionCompleteResults				rtti
-0x0053d35e	function	tMissionProfile::tMissionProfile	tMissionProfile				rtti
+0x0053d35e	function	tMissionProfile::tMissionProfile	tMissionProfile	??0tMissionProfile@@QAE@XZ	claim		rtti
 0x0053d3c3	function	tMissionProfile::scalar_deleting_destructor	tMissionProfile				rtti
 0x0053d3df	function	tMissionProfile::tMissionInfo::~tMissionInfo	tMissionProfile::tMissionInfo				rtti
 0x0053d423	function	tMissionProfile::~tMissionProfile	tMissionProfile				rtti
 0x0053d473	function	fn_0053d473	tMissionProfile				vtable
 0x0053d4cf	function	fn_0053d4cf	tMissionProfile				vtable
-0x0053d530	function	tMissionProfile::tMissionInfo::tMissionInfo	tMissionProfile::tMissionInfo				rtti
+0x0053d530	function	tMissionProfile::tMissionInfo::tMissionInfo	tMissionProfile::tMissionInfo	??0tMissionInfo@tMissionProfile@@QAE@XZ	add		rtti
 0x0053d58f	function	tMissionProfile::tMissionInfo::scalar_deleting_destructor	tMissionProfile::tMissionInfo				rtti
 0x0053d5ab	function	tMissionProfile::tMissionInfo::tMissionInfo	tMissionProfile::tMissionInfo				rtti
 0x0053d60f	function	fn_0053d60f		?fn_0053d60f@tMissionInfo@tMissionProfile@@QAEXABUfn_0053d60f_arg@@@Z	claim		none

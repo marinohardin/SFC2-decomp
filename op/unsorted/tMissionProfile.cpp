@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tMissionProfile.cpp
-// Functions: 0x0053d35e to 0x0053d4cf, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// Unit: unsorted/tMissionProfile.cpp
+#include "unsorted/tMissionProfile.h"
+
+// FUNCTION: STARFLEETOP 0x0053d35e
+tMissionProfile::tMissionProfile()
+	: field_50( 0x04000000 ), field_6c( 0 ), field_70( -1 )
+{
+}

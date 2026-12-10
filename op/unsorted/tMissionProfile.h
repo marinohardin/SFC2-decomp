@@ -2,7 +2,7 @@
 //
 //	A mission profile and the mission entries it holds; the exe's RTTI names both classes.
 //	HYPOTHESIS: both stream through the data store (their vfunction2 and vfunction3 sit where
-//	tStreamable's StreamOut and StreamIn do); the members are not recovered yet.
+//	tStreamable's StreamOut and StreamIn do); the member types come from the constructor alone.
 //
 #if !defined( tMissionProfile_h )
 #define tMissionProfile_h
@@ -10,8 +10,11 @@
 #pragma once
 
 #include <string>
+#include <vector>
 
 #include "Common/DataStore/Streamable.h"
+#include "Common/Database/DatabaseID.h"
+#include "Common/DateAndTime.h"
 
 // HYPOTHESIS: what 0x0053d60f is handed; its real type is not known. It reads the long at +0
 // and the string at +0x14.
@@ -28,6 +31,8 @@ public:
 	class tMissionInfo : public nDataStore::tStreamable
 	{
 	public:
+		tMissionInfo();
+
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
 
@@ -41,8 +46,21 @@ public:
 		long field_30;
 	};
 
+	tMissionProfile();
+	virtual ~tMissionProfile();
+
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
+
+	tMissionInfo field_0c;
+	tDateAndTime field_40;
+	long field_50;
+	// HYPOTHESIS: the element type; only the vector's shape shows here.
+	std::vector< nDatabase::tID > field_54;
+	long field_64;
+	long field_68;
+	long field_6c;
+	long field_70;
 };
 
 #endif
