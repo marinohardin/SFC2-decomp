@@ -9189,7 +9189,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053d530	function	tMissionProfile::tMissionInfo::tMissionInfo	tMissionProfile::tMissionInfo				rtti
 0x0053d58f	function	tMissionProfile::tMissionInfo::scalar_deleting_destructor	tMissionProfile::tMissionInfo				rtti
 0x0053d5ab	function	tMissionProfile::tMissionInfo::tMissionInfo	tMissionProfile::tMissionInfo				rtti
-0x0053d60f	function	fn_0053d60f					none
+0x0053d60f	function	fn_0053d60f		?fn_0053d60f@tMissionInfo@tMissionProfile@@QAEXABUfn_0053d60f_arg@@@Z	claim		none
 0x0053d638	function	fn_0053d638	tMissionProfile::tMissionInfo				vtable
 0x0053d662	function	fn_0053d662	tMissionProfile::tMissionInfo				vtable
 0x0053d691	function	fn_0053d691		??1?$vector@VtID@nDatabase@@V?$allocator@VtID@nDatabase@@@std@@@std@@QAE@XZ	callers		none

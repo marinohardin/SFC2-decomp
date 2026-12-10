@@ -9,7 +9,18 @@
 
 #pragma once
 
+#include <string>
+
 #include "Common/DataStore/Streamable.h"
+
+// HYPOTHESIS: what 0x0053d60f is handed; its real type is not known. It reads the long at +0
+// and the string at +0x14.
+struct fn_0053d60f_arg
+{
+	long field_00;
+	char field_04[0x10];
+	std::string field_14;
+};
 
 class tMissionProfile : public nDataStore::tStreamable
 {
@@ -19,6 +30,15 @@ public:
 	public:
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
+
+		// HYPOTHESIS: a member of this class by its address alone, between the constructor at
+		// 0x0053d5ab and the StreamOut at 0x0053d638.
+		void fn_0053d60f( const fn_0053d60f_arg& source );
+
+		const fn_0053d60f_arg* field_0c;
+		char field_10[0x10];
+		std::string field_20;
+		long field_30;
 	};
 
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
