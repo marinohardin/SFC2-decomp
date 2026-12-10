@@ -8455,8 +8455,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00524519	function	tCommandClearCurrentOrders::tCommandClearCurrentOrders	tCommandClearCurrentOrders	??0tCommandClearCurrentOrders@@QAE@H@Z	callers		rtti
 0x00524538	function	fn_00524538	tCommandClearCurrentOrders				vtable
 0x00524577	function	tCommandHelmPatrol::tCommandHelmPatrol	tCommandHelmPatrol				rtti
-0x005245d9	function	fn_005245d9	tCommandHelmPatrol				vtable
-0x00524613	function	tCommandHelmPatrol::tCommandHelmPatrol	tCommandHelmPatrol				rtti
+0x005245d9	function	fn_005245d9	tCommandHelmPatrol	?vfunction1@tCommandHelmPatrol@@UAEHXZ	claim		vtable
+0x00524613	function	tCommandHelmPatrol::tCommandHelmPatrol	tCommandHelmPatrol	??0tCommandHelmPatrol@@QAE@ABV0@@Z	add		rtti
 0x0052467d	function	tCommandHelmDefendEntity::tCommandHelmDefendEntity	tCommandHelmDefendEntity				rtti
 0x005246c1	function	fn_005246c1	tCommandHelmDefendEntity				vtable
 0x005246f8	function	tCommandHelmDefendEntity::tCommandHelmDefendEntity	tCommandHelmDefendEntity				rtti
