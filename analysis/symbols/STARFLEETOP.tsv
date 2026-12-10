@@ -13682,7 +13682,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d241a	function	tInfoRelayS::scalar_deleting_destructor	tInfoRelayS				rtti
 0x005d2436	function	tInfoRelayS::~tInfoRelayS	tInfoRelayS				rtti
 0x005d24a0	function	fn_005d24a0	tInfoRelayS				vtable
-0x005d2530	function	fn_005d2530	tInfoRelayS				vtable
+0x005d2530	function	fn_005d2530	tInfoRelayS	?fn_slot3@tInfoRelayS@@UAE_NXZ	claim		vtable
 0x005d2576	function	fn_005d2576					none
 0x005d25e0	function	fn_005d25e0					none
 0x005d266a	function	tInfoWatchdog::tInfoWatchdog	tInfoWatchdog				rtti
