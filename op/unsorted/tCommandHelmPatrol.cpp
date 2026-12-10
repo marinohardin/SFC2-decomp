@@ -7,9 +7,8 @@
 class tCommandHelmPatrol : public tShipCommand
 {
 public:
-	// 0x00524613, called out of line by the clone.
-	// HYPOTHESIS: it may be the compiler's own; the members it copies are not recovered.
-	tCommandHelmPatrol(const tCommandHelmPatrol &param_1);
+	// The copy constructor (0x00524613, called out of line by the clone) is the compiler's own:
+	// the original sets this class's vtable after the points are copied.
 	tCommandHelmPatrol(int param_1, int param_2, unsigned char param_3, const tPoint3 *param_4);
 	virtual int vfunction1();               // 0x005245d9, clones the command
 
@@ -35,6 +34,8 @@ int tCommandHelmPatrol::vfunction1()
 {
 	return (int)new tCommandHelmPatrol(*this);
 }
+
+// FUNCTION: STARFLEETOP 0x00524613 ??0tCommandHelmPatrol@@QAE@ABV0@@Z
 
 // Last in the file, as in the shared headers.
 typedef char tCommandHelmPatrol_size_is_0x90[ sizeof( tCommandHelmPatrol ) == 0x90 ? 1 : -1 ];
