@@ -3102,7 +3102,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00459a0c	function	fn_00459a0c	tNetMsg_kSetPlayerReady				vtable
 0x00459a12	function	fn_00459a12	tNetMsg_kSetPlayerTeam				vtable
 0x00459a18	function	fn_00459a18	tNetMsg_kSetPlayerTag	?mGetMap@tNetMsg_kSetPlayerTag@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
-0x00459a1e	function	fn_00459a1e	tNetMsg_kSetPlayerRace				vtable
+0x00459a1e	function	fn_00459a1e	tNetMsg_kSetPlayerRace	?mGetMap@tNetMsg_kSetPlayerRace@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x00459a24	function	fn_00459a24	tNetMsg_kSetPlayerBPVLimit				vtable
 0x00459a2a	function	fn_00459a2a	tNetMsg_kSetPlayerFleetInfo				vtable
 0x00459a30	function	fn_00459a30	tNetMsg_kReadyToStart				vtable
