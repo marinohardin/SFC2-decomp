@@ -13607,8 +13607,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cfe81	function	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse::scalar_deleting_destructor	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse				rtti
 0x005cfe9d	function	fn_005cfe9d					none
 0x005cfed3	function	fn_005cfed3					none
-0x005cff98	function	tSecurityCtlrS::scalar_deleting_destructor	tSecurityCtlrS				rtti
-0x005cffb4	function	tSecurityCtlrS::~tSecurityCtlrS	tSecurityCtlrS				rtti
+0x005cff98	function	tSecurityCtlrS::scalar_deleting_destructor	tSecurityCtlrS	??_GtSecurityCtlrS@@UAEPAXI@Z	claim		rtti
+0x005cffb4	function	tSecurityCtlrS::~tSecurityCtlrS	tSecurityCtlrS	??1tSecurityCtlrS@@UAE@XZ	claim		rtti
 0x005d004c	function	fn_005d004c					none
 0x005d01da	function	fn_005d01da					none
 0x005d01ff	function	fn_005d01ff					none
