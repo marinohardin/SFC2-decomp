@@ -4363,8 +4363,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048e922	function	fn_0048e922	tVisGroup				vtable
 0x0048e947	function	fn_0048e947					none
 0x0048e98b	function	fn_0048e98b					none
-0x0048e9e7	function	tShuttleConversionEntry::scalar_deleting_destructor	tShuttleConversionEntry				rtti
-0x0048ea03	function	tShuttleConversionEntry::~tShuttleConversionEntry	tShuttleConversionEntry				rtti
+0x0048e9e7	function	tShuttleConversionEntry::scalar_deleting_destructor	tShuttleConversionEntry	??_GtShuttleConversionEntry@@UAEPAXI@Z	claim		rtti
+0x0048ea03	function	tShuttleConversionEntry::~tShuttleConversionEntry	tShuttleConversionEntry	??1tShuttleConversionEntry@@UAE@XZ	claim		rtti
 0x0048ea58	function	fn_0048ea58					none
 0x0048eb9f	function	tFighterRearmEntry::tFighterRearmEntry	tFighterRearmEntry				rtti
 0x0048ecde	function	fn_0048ecde					none
