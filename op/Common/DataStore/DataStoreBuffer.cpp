@@ -1,6 +1,30 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      Common/DataStore/DataStoreBuffer.cpp
-// Functions: 0x0070de80 to 0x0070e060, 2 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   sdk-release (harness/units.json)
+#include "Common/DataStore/DataStoreBuffer.h"
+
+#include <istream>
+
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x0070de80
+std::istream& operator>>( std::istream& inputStream, tBuffer& input )
+{
+	tBuffer::iBufferSize size;
+	inputStream.read( (char*)&size, sizeof( size ) );
+
+	tBuffer::iBufferSize count;
+	for( count = 0; count < size && !inputStream.eof(); ++count )
+	{
+		byte data = inputStream.get();
+		input.Put( data );
+	}
+
+	if( count != size )
+	{
+		throw nException::tOutOfBounds( "std::istream inputStream", 0, count, size,
+			"F:\\Projects\\Taldren\\Projects\\Common\\DataStore\\DataStoreBuffer.cpp", 31 );
+	}
+
+	return inputStream;
+}
+
+}
