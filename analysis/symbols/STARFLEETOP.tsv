@@ -12440,8 +12440,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a5baf	function	fn_005a5baf					none
 0x005a5c60	function	fn_005a5c60	nAsyncNewsProcedures::tTurnBreak				vtable
 0x005a5c89	function	tNewsCtlrS::tNewsCtlrS	tNewsCtlrS				rtti
-0x005a5cd6	function	tNewsCtlrS::scalar_deleting_destructor	tNewsCtlrS				rtti
-0x005a5cf2	function	tNewsCtlrS::~tNewsCtlrS	tNewsCtlrS				rtti
+0x005a5cd6	function	tNewsCtlrS::scalar_deleting_destructor	tNewsCtlrS	??_GtNewsCtlrS@@UAEPAXI@Z	claim		rtti
+0x005a5cf2	function	tNewsCtlrS::~tNewsCtlrS	tNewsCtlrS	??1tNewsCtlrS@@UAE@XZ	claim		rtti
 0x005a5d88	function	fn_005a5d88					none
 0x005a5deb	function	tNewsRelayS::scalar_deleting_destructor	tNewsRelayS				rtti
 0x005a5e07	function	tNewsRelayS::~tNewsRelayS	tNewsRelayS				rtti
