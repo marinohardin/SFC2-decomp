@@ -4440,7 +4440,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004917a9	function	fn_004917a9					none
 0x0049189e	function	fn_0049189e	tPlasmaPanel				vtable
 0x00491b76	function	tSensorPanel::tSensorPanel	tSensorPanel				rtti
-0x00491be7	function	fn_00491be7	tSensorPanel				vtable
+0x00491be7	function	fn_00491be7	tSensorPanel	?fn_00491be7@tSensorPanel@@UAEXXZ	claim		vtable
 0x00491c1f	function	fn_00491c1f	tSensorPanel				vtable
 0x00491c91	function	tShieldsPanel::tShieldsPanel	tShieldsPanel				rtti
 0x00491d37	function	tShieldsPanel::scalar_deleting_destructor	tShieldsPanel				rtti
