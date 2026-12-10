@@ -4455,7 +4455,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00492d61	function	fn_00492d61	tShuttlePanel				vtable
 0x00492e55	function	fn_00492e55	tShuttlePanel				vtable
 0x00492f2f	function	tTractorPanel::tTractorPanel	tTractorPanel				rtti
-0x0049300d	function	fn_0049300d	tTractorPanel				vtable
+0x0049300d	function	fn_0049300d	tTractorPanel	?fn_0049300d@tTractorPanel@@UAEXXZ	claim		vtable
 0x0049302f	function	fn_0049302f	tTractorPanel				vtable
 0x004931c2	function	tTransporterPanel::tTransporterPanel	tTransporterPanel				rtti
 0x00493318	thunk	fn_00493318	tTransporterPanel				vtable
