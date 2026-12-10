@@ -15705,7 +15705,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060ce1b	thunk	fn_0060ce1b					none
 0x0060ce20	function	fn_0060ce20	tStringMessage				vtable
 0x0060ce3c	function	fn_0060ce3c	tStringMessage				vtable
-0x0060ce78	function	fn_0060ce78					none
+0x0060ce78	function	fn_0060ce78		??0fn_0060ceba_Object@@QAE@H@Z	claim		none
 0x0060ceba	function	fn_0060ceba		??0fn_0060ceba_Object@@QAE@XZ	claim		none
 0x0060cef7	function	fn_0060cef7					none
 0x0060cf03	function	fn_0060cf03		??1fn_0060ceba_Object@@QAE@XZ	claim		none
