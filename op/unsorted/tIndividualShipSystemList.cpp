@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tIndividualShipSystemList.cpp
-// Functions: 0x00453b6f to 0x004542c4, 13 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tIndividualShipSystemList.cpp: tIndividualShipSystemList members.
+// Evidence:  class (original file unknown)
+
+#include "unsorted/tIndividualShipSystemList.h"
+#include "unsorted/tIndividualShipSystem.h"
+
+// FUNCTION: STARFLEETOP 0x00453c0a
+void tIndividualShipSystemList::vfunction34()
+{
+    for (tIndividualShipSystem* pSystem = vfunction2(); pSystem; pSystem = vfunction5(pSystem))
+        pSystem->vfunction78();
+}

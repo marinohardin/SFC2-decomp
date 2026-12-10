@@ -2975,7 +2975,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00453b5c	function	fn_00453b5c	tIndividualShipSystem	?vfunction30@tIndividualShipSystem@@UAE_NXZ	claim		none
 0x00453b6f	function	fn_00453b6f	tIndividualShipSystemList				vtable
 0x00453bd8	function	fn_00453bd8	tIndividualShipSystemList				vtable
-0x00453c0a	function	fn_00453c0a	tIndividualShipSystemList				vtable
+0x00453c0a	function	fn_00453c0a	tIndividualShipSystemList	?vfunction34@tIndividualShipSystemList@@UAEXXZ	claim		vtable
 0x00453c30	function	fn_00453c30	tIndividualShipSystemList				vtable
 0x00453c60	function	fn_00453c60		?fn_00453c60@@YAHPBDHH@Z	callers		none
 0x00453c77	function	fn_00453c77	tIndividualShipSystem				vtable

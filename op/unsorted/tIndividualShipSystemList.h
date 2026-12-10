@@ -24,6 +24,17 @@ public:
     // HYPOTHESIS: slot 24 (+0x60) is called with no argument by ~tShipSystemsFighter
     // (0x00444558) before its members are destroyed; a clean-up step.
     virtual void vfunction24();
+    virtual void vfunction25();
+    virtual void vfunction26();
+    virtual void vfunction27();
+    virtual void vfunction28();
+    virtual void vfunction29();
+    virtual void vfunction30();
+    virtual void vfunction31();
+    virtual void vfunction32();
+    // HYPOTHESIS: slot 33 (0x00453c0a) calls slot 77 of every member system. It carries the
+    // analysis name, which counts from one, unlike the slot-numbered names above.
+    virtual void vfunction34();
     char pad04[0x580 - 4];	// HYPOTHESIS: layout unknown; tShieldGroup allocates 0x580 bytes
 };
 
