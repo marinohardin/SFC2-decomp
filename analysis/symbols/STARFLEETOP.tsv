@@ -12903,7 +12903,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b6e3d	function	fn_005b6e3d					none
 0x005b6e4c	function	fn_005b6e4c					none
 0x005b6e73	function	fn_005b6e73					none
-0x005b6edd	function	fn_005b6edd					none
+0x005b6edd	function	fn_005b6edd		?fn_005b6edd@@YGJJ@Z	claim		none
 0x005b6f26	function	fn_005b6f26					none
 0x005b6f8a	function	fn_005b6f8a					none
 0x005b72c2	function	tMapCtlrS::scalar_deleting_destructor	tMapCtlrS				rtti
