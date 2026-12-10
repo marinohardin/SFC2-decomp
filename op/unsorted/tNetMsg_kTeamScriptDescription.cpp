@@ -1,6 +1,24 @@
 // Unit:      unsorted/tNetMsg_kTeamScriptDescription.cpp
 // Functions: 0x0045b97d to 0x0045bed7, 7 in op/UNITS.tsv
 
+#include "unsorted/tCurrentTime.h"
+
+// HYPOTHESIS: the compiler's implicit memberwise assignment, written out.
+// FUNCTION: STARFLEETOP 0x0045be62
+tCurrentTime& tCurrentTime::operator=( const tCurrentTime& other )
+{
+	fObjectID = other.fObjectID;
+	fObjectVersion = other.fObjectVersion;
+	fField0c = other.fField0c;
+	fField10 = other.fField10;
+	fField14 = other.fField14;
+	fField18 = other.fField18;
+	fField1c = other.fField1c;
+	for ( int i = 0; i < 4; i++ )
+		fField20.fWord[i] = other.fField20.fWord[i];
+	return *this;
+}
+
 // HYPOTHESIS: the member at +0x10 of the class below. It is assigned by 0x0045c707, taken to be
 // its assignment operator; its class is not identified.
 class fn_0045c707_object
