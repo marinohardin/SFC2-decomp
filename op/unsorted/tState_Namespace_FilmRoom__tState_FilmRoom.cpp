@@ -34,6 +34,8 @@ public:
 	void fn_004636e2();
 	// HYPOTHESIS: a member, as the call passes this in ecx.
 	void fn_00464032(const char *name);
+	// HYPOTHESIS: returns the selected recording's file name.
+	tString fn_0046409d();
 
 	// HYPOTHESIS: the types and meanings of the members at 0x0c and 0x50; 0x0c is a list.
 	c_00468677_source *m_0c;
@@ -96,6 +98,14 @@ void tState_FilmRoom::fn_00464032(const char *name)
 	if (pos > 0)
 		text.mEndStrAt(pos);
 	m_0c->vfunction54(text, -1, 0, -1);
+}
+
+// FUNCTION: STARFLEETOP 0x0046409d
+tString tState_FilmRoom::fn_0046409d()
+{
+	tString text(*m_0c->vfunction68());
+	text += ".rec";
+	return text;
 }
 
 }

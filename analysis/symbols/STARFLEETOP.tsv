@@ -3367,7 +3367,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00463c4e	function	fn_00463c4e	tState_Namespace_FilmRoom::tState_FilmRoom	?vfunction15@tState_FilmRoom@tState_Namespace_FilmRoom@@UAEXPAUc_0046aa10_message@@@Z	claim		vtable
 0x00463cad	function	fn_00463cad					none
 0x00464032	function	fn_00464032		?fn_00464032@tState_FilmRoom@tState_Namespace_FilmRoom@@QAEXPBD@Z	claim		none
-0x0046409d	function	fn_0046409d					none
+0x0046409d	function	fn_0046409d		?fn_0046409d@tState_FilmRoom@tState_Namespace_FilmRoom@@QAE?AVtString@@XZ	claim		none
 0x00464103	function	fn_00464103					none
 0x004641e4	function	fn_004641e4					none
 0x004644e0	function	fn_004644e0					none
