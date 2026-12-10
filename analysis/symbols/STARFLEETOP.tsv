@@ -2857,7 +2857,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00451276	function	tStoresState::tItemRates::scalar_deleting_destructor	tStoresState::tItemRates				fid
 0x00451292	function	tStoresState::tItemRates::~tItemRates	tStoresState::tItemRates				fid
 0x004512c7	function	fn_004512c7	tStoresState::tItemRates				vtable
-0x00451319	function	fn_00451319		??6tOutput@nDataStore@@QAEAAV01@N@Z	callers		none
+0x00451319	function	fn_00451319		??6tOutput@nDataStore@@QAEAAV01@N@Z	claim		none
 0x0045133a	function	fn_0045133a	tStoresState::tItemRates				vtable
 0x00451380	function	fn_00451380		??5tInput@nDataStore@@QAEAAV01@AAN@Z	callers		none
 0x0045139e	function	fn_0045139e					none
