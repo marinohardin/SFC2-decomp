@@ -3806,7 +3806,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00479867	function	fn_00479867	tState_Namespace_Race::tState_Race				vtable
 0x004799d9	function	fn_004799d9					none
 0x004799e3	function	fn_004799e3					none
-0x004799f9	function	tState_Namespace_Race::tState_Race::~tState_Race	tState_Namespace_Race::tState_Race				rtti
+0x004799f9	function	tState_Namespace_Race::tState_Race::~tState_Race	tState_Namespace_Race::tState_Race	??1tState_Race@tState_Namespace_Race@@UAE@XZ	claim		rtti
 0x00479a34	function	tState_Namespace_Race::tState_Race::tState_Race	tState_Namespace_Race::tState_Race	??0tState_Race@tState_Namespace_Race@@QAE@XZ	add		rtti
 0x00479a75	function	tState_Namespace_Race::tState_Race::scalar_deleting_destructor	tState_Namespace_Race::tState_Race				rtti
 0x00479a91	function	fn_00479a91					none
