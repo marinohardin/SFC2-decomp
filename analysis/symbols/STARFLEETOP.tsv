@@ -12219,8 +12219,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0059b389	function	fn_0059b389					none
 0x0059b49e	function	fn_0059b49e					none
 0x0059b570	function	tCharacterSettings::tCharacterSettings	tCharacterSettings				rtti
-0x0059b747	function	tCharacterSettings::scalar_deleting_destructor	tCharacterSettings				rtti
-0x0059b763	function	tCharacterSettings::~tCharacterSettings	tCharacterSettings				rtti
+0x0059b747	function	tCharacterSettings::scalar_deleting_destructor	tCharacterSettings	??_GtCharacterSettings@@UAEPAXI@Z	claim		rtti
+0x0059b763	function	tCharacterSettings::~tCharacterSettings	tCharacterSettings	??1tCharacterSettings@@UAE@XZ	claim		rtti
 0x0059b8c6	function	fn_0059b8c6					none
 0x0059b90e	function	fn_0059b90e					none
 0x0059c139	function	fn_0059c139					none
