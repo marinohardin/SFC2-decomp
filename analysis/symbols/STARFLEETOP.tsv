@@ -5451,8 +5451,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c1847	function	tButton::~tButton	tButton				rtti
 0x004c1885	function	tButton::scalar_deleting_destructor	tButton				fid
 0x004c18a1	function	tTallyButton::~tTallyButton	tTallyButton	??1tValueBtn@@UAE@XZ	callers		rtti
-0x004c1919	function	tSpriteCntl::~tSpriteCntl	tSpriteCntl				rtti
-0x004c196d	function	tSpriteCntl::scalar_deleting_destructor	tSpriteCntl				rtti
+0x004c1919	function	tSpriteCntl::~tSpriteCntl	tSpriteCntl	??1tSpriteCntl@@UAE@XZ	claim		rtti
+0x004c196d	function	tSpriteCntl::scalar_deleting_destructor	tSpriteCntl	??_GtSpriteCntl@@UAEPAXI@Z	claim		rtti
 0x004c1989	function	fn_004c1989	tValueBtn				vtable
 0x004c198f	function	tValueBtn::scalar_deleting_destructor	tValueBtn				rtti
 0x004c19ab	function	tDropList::scalar_deleting_destructor	tDropList				rtti
