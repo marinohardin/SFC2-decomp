@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tFx_IonStorm.cpp
-// Functions: 0x004fc7ff to 0x004fc806, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: the base tFx_Base has no header, so it is left out here and the padding stands for
+// whatever lies before +0x94; member names are offsets.
+class tFx_IonStorm
+{
+public:
+	virtual float vfunction14();
+
+	unsigned char m_pad04[0x90];
+	float m_94;
+};
+
+// FUNCTION: STARFLEETOP 0x004fc7ff
+float tFx_IonStorm::vfunction14()
+{
+	return m_94;
+}

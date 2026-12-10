@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tFx_Organian.cpp
-// Functions: 0x004ffaf3 to 0x004ffb42, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: the base tFx_Base has no header, so it is left out here.
+class tFx_Organian
+{
+public:
+	virtual float vfunction14();
+};
+
+// HYPOTHESIS: a float global at this address, not a literal.
+extern float g_007aa800;
+
+// FUNCTION: STARFLEETOP 0x004ffb3b
+float tFx_Organian::vfunction14()
+{
+	return g_007aa800;
+}
