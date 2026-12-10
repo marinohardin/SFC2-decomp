@@ -2399,7 +2399,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00442eaf	function	fn_00442eaf	tNetMsg_kDamageSystem	?mGetMap@tNetMsg_kDamageSystem@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x00442eb5	function	tNetMsg_kDamageORHealSystem::~tNetMsg_kDamageORHealSystem	tNetMsg_kDamageORHealSystem				rtti
 0x00442f22	function	fn_00442f22	tNetMsg_kDamageORHealSystem	?mGetMap@tNetMsg_kDamageORHealSystem@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
-0x00442f28	function	tNetMsg_kDamageORHealSystem::~tNetMsg_kDamageORHealSystem	tNetMsg_kDamageORHealSystem				rtti
+0x00442f28	function	tNetMsg_kDamageORHealSystem::~tNetMsg_kDamageORHealSystem	tNetMsg_kDamageORHealSystem	?fn_00442f28@tNetMsg_kDamageORHealSystem@@QAEXHH@Z	claim		rtti
 0x00442f95	function	tNetMsg_kSetPercentage::~tNetMsg_kSetPercentage	tNetMsg_kSetPercentage				rtti
 0x0044300f	function	tNetMsg_kSetPercentage::~tNetMsg_kSetPercentage	tNetMsg_kSetPercentage				rtti
 0x00443089	function	tNetMsg_kGetHealthOfSystem::~tNetMsg_kGetHealthOfSystem	tNetMsg_kGetHealthOfSystem				rtti
@@ -2417,7 +2417,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00443430	function	fn_00443430					none
 0x0044347d	function	fn_0044347d					none
 0x004434c3	function	fn_004434c3					none
-0x004437f8	function	fn_004437f8					none
+0x004437f8	function	fn_004437f8		?fn_004437f8@tNetMsg_kDamageORHealSystem@@QAEXHH@Z	add		none
 0x0044394c	function	fn_0044394c					none
 0x00443c73	function	fn_00443c73					none
 0x00443e9e	function	tNetMsg_kQUERRYREQUEST_HEALTH::~tNetMsg_kQUERRYREQUEST_HEALTH	tNetMsg_kQUERRYREQUEST_HEALTH				rtti
