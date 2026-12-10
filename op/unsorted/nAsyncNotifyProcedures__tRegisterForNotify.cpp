@@ -1,6 +1,35 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncNotifyProcedures__tRegisterForNotify.cpp
-// Functions: 0x005cb6b6 to 0x005cb6d2, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+
+// HYPOTHESIS: only the destructor (0x0055f3f1, its own unit) is declared; the layout and base
+// are not needed here, the member being the last one.
+namespace nStoredProcedureArguments
+{
+
+	class tRegisterForNotify
+	{
+	public:
+		virtual ~tRegisterForNotify();
+	};
+
+}
+
+// Name from the exe's RTTI (.?AVtRegisterForNotify@nAsyncNotifyProcedures@@).
+namespace nAsyncNotifyProcedures { class tRegisterForNotify : public nSwitch::tAsyncProcedure
+	{
+	public:
+		virtual ~tRegisterForNotify();
+	protected:
+		int32 field_44;
+		// HYPOTHESIS: an address the reference count of which the destructor drops.
+		tSmartPtr<tObject_005d3679> field_48;
+		nStoredProcedureArguments::tRegisterForNotify field_4c;
+	};
+}
+
+using namespace nAsyncNotifyProcedures;
+
+// FUNCTION: STARFLEETOP 0x005cb6b6
+// FUNCTION: STARFLEETOP 0x005cb6d2
+tRegisterForNotify::~tRegisterForNotify()
+{
+}
