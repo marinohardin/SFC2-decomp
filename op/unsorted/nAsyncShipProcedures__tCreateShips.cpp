@@ -1,6 +1,35 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/nAsyncShipProcedures__tCreateShips.cpp
-// Functions: 0x005873f7 to 0x00587413, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Switch/AsyncProcedure.h"
+#include "unsorted/nSwitch__tAddress.h"
+
+namespace nStoredProcedureArguments
+{
+
+	// HYPOTHESIS: only the destructor is declared; the layout is not recovered.
+	class tCreateShipsRequest
+	{
+	public:
+		virtual ~tCreateShipsRequest();
+	};
+
+};
+
+// Name from the exe's RTTI.
+namespace nAsyncShipProcedures { class tCreateShips : public nSwitch::tAsyncProcedure
+{
+public:
+	virtual ~tCreateShips();
+
+private:
+	// HYPOTHESIS: member types and purpose beyond what the destructor releases are not
+	// recovered.
+	int32 field_44;
+	tSmartPtr<nSwitch::tAddress> field_48;
+	nStoredProcedureArguments::tCreateShipsRequest field_4c;
+}; }
+
+// FUNCTION: STARFLEETOP 0x005873f7
+// FUNCTION: STARFLEETOP 0x00587413
+nAsyncShipProcedures::tCreateShips::~tCreateShips()
+{
+}

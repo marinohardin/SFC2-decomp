@@ -30,6 +30,7 @@ void fn_0058a239_emit_array_destructor()
 class tFighterSpecEntry : public nDataStore::tStreamable
 {
 public:
+    virtual ~tFighterSpecEntry();
     void fn_0058a2e5();
 
 private:
@@ -51,6 +52,12 @@ private:
     std::string field_60;
     fn_0058a1f6_element field_70[5];
 };
+
+// FUNCTION: STARFLEETOP 0x0058a1da
+// FUNCTION: STARFLEETOP 0x0058a273
+tFighterSpecEntry::~tFighterSpecEntry()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x0058a2e5
 void tFighterSpecEntry::fn_0058a2e5()

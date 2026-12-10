@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tNetMsg_kSetTeamRelation.cpp
-// Functions: 0x0052bdf2 to 0x0052bdf2, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Source/network/NetMsgClass.h"
+
+// HYPOTHESIS: layout beyond the vtable is not known.
+struct tNetMsg_kSetTeamRelation: public tNetMsg
+{
+	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+};
+
+extern char g_00859924[];
+
+// HYPOTHESIS: returns the address of a static descriptor of the message class
+// FUNCTION: STARFLEETOP 0x0052bdf2
+const tNetMsg::tMapItem *tNetMsg_kSetTeamRelation::mGetMap(void) const
+{
+	return (const tNetMsg::tMapItem *)g_00859924;
+}

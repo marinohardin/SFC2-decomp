@@ -16,6 +16,7 @@ class tServCharacter;
 class tTeamSlot : public nDataStore::tStreamable
 {
 public:
+	virtual ~tTeamSlot();
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 
