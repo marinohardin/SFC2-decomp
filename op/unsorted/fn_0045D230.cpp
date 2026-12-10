@@ -120,7 +120,7 @@ class fn_0045d459_Object {
 public:
 	void fn_0045d459();
 	void fn_0045d500();
-
+	double fn_0045d50a();
 	long m00;
 	float m04;
 	float m08;
@@ -173,4 +173,10 @@ void fn_0045d3ad_Object::fn_0045d4bb(float value)
 void fn_0045d459_Object::fn_0045d500()
 {
 	m28 = g_00c7c150;
+}
+
+// FUNCTION: STARFLEETOP 0x0045d50a
+double fn_0045d459_Object::fn_0045d50a()
+{
+	return g_00c7c150 - m28;
 }

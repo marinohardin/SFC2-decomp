@@ -1481,6 +1481,7 @@ address	size	symbol	source	modes	decorated
 0x0045d476	69	fn_0045d3ad_Object::fn_0045d476(float)	unsorted/fn_0045D230.cpp	vc6 guest	?fn_0045d476@fn_0045d3ad_Object@@QAEXM@Z
 0x0045d4bb	69	fn_0045d3ad_Object::fn_0045d4bb(float)	unsorted/fn_0045D230.cpp	vc6 guest	?fn_0045d4bb@fn_0045d3ad_Object@@QAEXM@Z
 0x0045d500	10	fn_0045d459_Object::fn_0045d500()	unsorted/fn_0045D230.cpp	vc6 guest	?fn_0045d500@fn_0045d459_Object@@QAEXXZ
+0x0045d50a	10	fn_0045d459_Object::fn_0045d50a()	unsorted/fn_0045D230.cpp	vc6 guest	?fn_0045d50a@fn_0045d459_Object@@QAENXZ
 0x0045d618	6	tState_Academy::vfunction13()	unsorted/tState_Namespace_Academy__tState_Academy.cpp	vc6 guest	?vfunction13@tState_Academy@tState_Namespace_Academy@@UAEPADXZ
 0x0045d61e	52	tState_Academy::vfunction2()	unsorted/tState_Namespace_Academy__tState_Academy.cpp	vc6 guest	?vfunction2@tState_Academy@tState_Namespace_Academy@@UAE_NXZ
 0x0045d7aa	26	tState_Academy::vfunction4()	unsorted/tState_Namespace_Academy__tState_Academy.cpp	vc6 guest	?vfunction4@tState_Academy@tState_Namespace_Academy@@UAE_NXZ
@@ -1537,6 +1538,7 @@ address	size	symbol	source	modes	decorated
 0x0046190f	12	fn_0046190f()	unsorted/fn_00461528.cpp	vc6 guest	?fn_0046190f@@YAXXZ
 0x0046191b	12	fn_0046191b()	unsorted/fn_00461528.cpp	vc6 guest	?fn_0046191b@@YAXXZ
 0x00461b7b	10	g_0090d2b0 (dynamic initializer)	unsorted/tState_Namespace_Credits__tState_Credits.cpp	vc6	
+0x00461b85	12	g_0090d2b0 (atexit registration)	unsorted/tState_Namespace_Credits__tState_Credits.cpp	vc6	
 0x00461c61	6	tState_CustomizeMultiplayer::vfunction13()	unsorted/tState_Namespace_CustomizeMultiplayer__tState_CustomizeMultiplayer.cpp	vc6 guest	?vfunction13@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@UAEPADXZ
 0x00461e57	147	tState_CustomizeMultiplayer::vfunction4()	unsorted/tState_Namespace_CustomizeMultiplayer__tState_CustomizeMultiplayer.cpp	vc6 guest	?vfunction4@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@UAE_NXZ
 0x00462064	14	tState_CustomizeMultiplayer::vfunction6(int)	unsorted/tState_Namespace_CustomizeMultiplayer__tState_CustomizeMultiplayer.cpp	vc6 guest	?vfunction6@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@UAEXH@Z
@@ -1845,6 +1847,7 @@ address	size	symbol	source	modes	decorated
 0x004886e0	42	fn_004886e0(unsigned long,tString &)	unsorted/tState_Namespace_TutorialSelector__tState_TutorialSelector.cpp	vc6	?fn_004886e0@@YGXKAAVtString@@@Z
 0x00488934	37	tState_TutorialSelector::vfunction4()	unsorted/tState_Namespace_TutorialSelector__tState_TutorialSelector.cpp	vc6 guest	?vfunction4@tState_TutorialSelector@tState_Namespace_TutorialSelector@@UAE_NXZ
 0x00489568	10	g_00915c48 (dynamic initializer)	unsorted/tState_Namespace_Upsell__tState_Upsell.cpp	vc6	
+0x00489572	12	g_00915c48 (atexit registration)	unsorted/tState_Namespace_Upsell__tState_Upsell.cpp	vc6	
 0x00489946	45	tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_00489946()	unsorted/tState_Namespace_VesselLibrary__tState_VesselLibrary.cpp	vc6 guest	?fn_00489946@tState_VesselLibrary@tState_Namespace_VesselLibrary@@QAEXXZ
 0x00489973	93	tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_00489973()	unsorted/tState_Namespace_VesselLibrary__tState_VesselLibrary.cpp	vc6 guest	?fn_00489973@tState_VesselLibrary@tState_Namespace_VesselLibrary@@QAEXXZ
 0x004899d0	43	tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_004899d0(int)	unsorted/tState_Namespace_VesselLibrary__tState_VesselLibrary.cpp	vc6 guest	?fn_004899d0@tState_VesselLibrary@tState_Namespace_VesselLibrary@@QAEHH@Z
@@ -5127,9 +5130,13 @@ address	size	symbol	source	modes	decorated
 0x005fe17c	28	tPlayerTeleported::`scalar deleting destructor'	unsorted/nAsyncClientPlayerProcedures__tPlayerTeleported.cpp	vc6	??_GtPlayerTeleported@nAsyncClientPlayerProcedures@@UAEPAXI@Z
 0x005fe198	11	tPlayerTeleported::~tPlayerTeleported()	unsorted/nAsyncClientPlayerProcedures__tPlayerTeleported.cpp	vc6	??1tPlayerTeleported@nAsyncClientPlayerProcedures@@UAE@XZ
 0x005fe738	33	g_00c39d68 (dynamic initializer)	unsorted/fn_005FE738.cpp	vc6	
+0x005fe759	12	g_00c39d68 (atexit registration)	unsorted/fn_005FE738.cpp	vc6	
 0x005fe78a	51	g_00c39d50 (dynamic initializer)	unsorted/fn_005FE738.cpp	vc6	
+0x005fe7bd	12	g_00c39d50 (atexit registration)	unsorted/fn_005FE738.cpp	vc6	
 0x005fe7f0	51	g_00c39d40 (dynamic initializer)	unsorted/fn_005FE738.cpp	vc6	
+0x005fe823	12	g_00c39d40 (atexit registration)	unsorted/fn_005FE738.cpp	vc6	
 0x005fe856	51	g_00c39d30 (dynamic initializer)	unsorted/fn_005FE738.cpp	vc6	
+0x005fe889	12	g_00c39d30 (atexit registration)	unsorted/fn_005FE738.cpp	vc6	
 0x005fe97e	28	tPlayerInfoPanel::`scalar deleting destructor'	unsorted/tPlayerInfoPanel.cpp	vc6	??_GtPlayerInfoPanel@@UAEPAXI@Z
 0x005fe99a	127	tPlayerInfoPanel::~tPlayerInfoPanel()	unsorted/tPlayerInfoPanel.cpp	vc6	??1tPlayerInfoPanel@@UAE@XZ
 0x005fea19	74	tPlayerInfoPanel::vfunction4()	unsorted/tPlayerInfoPanel.cpp	vc6 guest	?vfunction4@tPlayerInfoPanel@@UAE_NXZ
@@ -5248,6 +5255,7 @@ address	size	symbol	source	modes	decorated
 0x006044c8	28	tMetaClientPlayerListPanelCreator::`scalar deleting destructor'	unsorted/tMetaClientPlayerListPanelCreator.cpp	vc6	??_GtMetaClientPlayerListPanelCreator@@UAEPAXI@Z
 0x006044e4	11	tMetaClientPlayerListPanelCreator::~tMetaClientPlayerListPanelCreator()	unsorted/tMetaClientPlayerListPanelCreator.cpp	vc6	??1tMetaClientPlayerListPanelCreator@@UAE@XZ
 0x0060526e	33	g_00c3a2a0 (dynamic initializer)	unsorted/fn_0060526E.cpp	vc6	
+0x0060528f	12	g_00c3a2a0 (atexit registration)	unsorted/fn_0060526E.cpp	vc6	
 0x00606277	109	tMetaClientHelpListPanelCreator::tMetaClientHelpListPanelCreator()	unsorted/tMetaClientHelpListPanelCreator.cpp	vc6	??0tMetaClientHelpListPanelCreator@@QAE@XZ
 0x006062e4	28	tMetaClientHelpListPanelCreator::`scalar deleting destructor'	unsorted/tMetaClientHelpListPanelCreator.cpp	vc6	??_GtMetaClientHelpListPanelCreator@@UAEPAXI@Z
 0x00606300	11	tMetaClientHelpListPanelCreator::~tMetaClientHelpListPanelCreator()	unsorted/tMetaClientHelpListPanelCreator.cpp	vc6	??1tMetaClientHelpListPanelCreator@@UAE@XZ
@@ -5266,7 +5274,9 @@ address	size	symbol	source	modes	decorated
 0x00607423	61	tMetaClientCreator::~tMetaClientCreator()	unsorted/tMetaClientCreator.cpp	vc6	??1tMetaClientCreator@@UAE@XZ
 0x006078f5	17	fn_006078f5(const unsigned char*)	unsorted/fn_006078F5.cpp	vc6	?fn_006078f5@@YIIPBE@Z
 0x00607b42	51	g_00c3a5c0 (dynamic initializer)	unsorted/fn_00607B42.cpp	vc6	
+0x00607b75	12	g_00c3a5c0 (atexit registration)	unsorted/fn_00607B42.cpp	vc6	
 0x00607b98	51	g_00c3a5b0 (dynamic initializer)	unsorted/fn_00607B42.cpp	vc6	
+0x00607bcb	12	g_00c3a5b0 (atexit registration)	unsorted/fn_00607B42.cpp	vc6	
 0x00607d2b	15	g_00c3a5a0 (dynamic initializer)	unsorted/fn_00607B42.cpp	vc6	
 0x00607dce	6	fn_00607dce()	unsorted/fn_00607B42.cpp	vc6 guest	?fn_00607dce@@YAPAUfn_0060810e_entry@@XZ
 0x00607f98	18	tDropListData::tDropListData()	unsorted/fn_00607B42.cpp	vc6	??0tDropListData@@QAE@XZ

@@ -3183,7 +3183,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045d476	function	fn_0045d476		?fn_0045d476@fn_0045d3ad_Object@@QAEXM@Z	claim		none
 0x0045d4bb	function	fn_0045d4bb		?fn_0045d4bb@fn_0045d3ad_Object@@QAEXM@Z	claim		none
 0x0045d500	function	fn_0045d500		?fn_0045d500@fn_0045d459_Object@@QAEXXZ	claim		none
-0x0045d50a	function	fn_0045d50a					none
+0x0045d50a	function	fn_0045d50a		?fn_0045d50a@fn_0045d459_Object@@QAENXZ	claim		none
 0x0045d54c	function	fn_0045d54c		?fn_0045d54c@@YAXXZ	add		none
 0x0045d5d6	function	fn_0045d5d6		?fn_0045d5d6@@YAXXZ	add		none
 0x0045d618	function	fn_0045d618	tState_Namespace_Academy::tState_Academy	?vfunction13@tState_Academy@tState_Namespace_Academy@@UAEPADXZ	claim		none
