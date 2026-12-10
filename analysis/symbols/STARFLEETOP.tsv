@@ -8228,7 +8228,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051d54d	function	fn_0051d54d		?fn_0051d54d@fn_0051d54d_Holder@@QAEXXZ	claim		none
 0x0051d561	function	fn_0051d561		?fn_0051d561@fn_0051d561_Record@@QAEPAU1@DJJJ@Z	claim		none
 0x0051d581	function	fn_0051d581		?fn_0051d581@fn_0051d561_Record@@QAEPAU1@XZ	claim		none
-0x0051d592	function	fn_0051d592					none
+0x0051d592	function	fn_0051d592		?fn_0051d592@fn_0051d5d9_Holder@@QAEPAU1@XZ	claim		none
 0x0051d5d9	function	fn_0051d5d9		?fn_0051d5d9@fn_0051d5d9_Holder@@QAEXXZ	claim		none
 0x0051d612	function	fn_0051d612					none
 0x0051d68e	function	fn_0051d68e		?fn_0051d68e@@YGXJPAPAUfn_0051d9ba_Object@@@Z	claim		none

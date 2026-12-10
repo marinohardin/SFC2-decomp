@@ -65,14 +65,34 @@ fn_0051d561_Record* fn_0051d561_Record::fn_0051d581()
     return this;
 }
 
-// HYPOTHESIS: holds five slots of owned objects with a virtual destructor, plus five flag bytes; names unknown
+// HYPOTHESIS: holds ten records and five slots of owned objects with a virtual destructor, plus five flag bytes; names unknown
 struct fn_0051d5d9_Holder {
-    char pad00[0xbc];
+    char m00;
+    fn_0051d561_Record m04[10];
+    char mA4;
+    long mA8[5];
     fn_0051d54d_Owned* mBc[5];
     char mD0[5];
+    fn_0051d5d9_Holder* fn_0051d592();
     void fn_0051d5d9();
     void fn_0051d6de(int index);
 };
+
+// FUNCTION: STARFLEETOP 0x0051d592
+fn_0051d5d9_Holder* fn_0051d5d9_Holder::fn_0051d592()
+{
+    m00 = 0;
+    for (int i = 0; i < 10; i++) {
+        m04[i].fn_0051d581();
+    }
+    mA4 = 0;
+    for (int j = 0; j < 5; j++) {
+        mA8[j] = 0;
+        mBc[j] = 0;
+        mD0[j] = 0;
+    }
+    return this;
+}
 
 // FUNCTION: STARFLEETOP 0x0051d5d9
 void fn_0051d5d9_Holder::fn_0051d5d9()
