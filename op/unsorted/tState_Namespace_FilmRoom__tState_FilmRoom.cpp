@@ -3,9 +3,17 @@
 
 #include "unsorted/tGameState.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/tValueBase.h"
 
 // HYPOTHESIS: the state's name, a pointer variable at 0x0084498c to "FilmRoom".
 extern char *g_0084498c;
+
+// HYPOTHESIS: a table of 15 pairs of words at 0x008449ac, the first of each pair a control name
+// ("GoBack" first); this function does not read the second.
+extern char *g_008449ac[15][2];
+
+// HYPOTHESIS: a pointer variable at 0x0090d5fc to a control name.
+extern char *g_0090d5fc;
 
 namespace tState_Namespace_FilmRoom
 {
@@ -28,6 +36,15 @@ public:
 char *tState_FilmRoom::vfunction13()
 {
 	return g_0084498c;
+}
+
+// FUNCTION: STARFLEETOP 0x004636e2
+void tState_FilmRoom::fn_004636e2()
+{
+	for (int i = 0; i < 15; i++)
+		fn_004d35fa(g_008449ac[i][0]);
+	delete fn_004d35bf(g_0090d5fc, false);
+	fn_004d35bf("FileName", false);
 }
 
 // FUNCTION: STARFLEETOP 0x0046395c

@@ -3360,7 +3360,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004635ea	function	fn_004635ea		??Mfn_004635ea_Object@@QBE_NABV0@@Z	claim		none
 0x00463612	function	fn_00463612	tState_Namespace_FilmRoom::tState_FilmRoom	?vfunction13@tState_FilmRoom@tState_Namespace_FilmRoom@@UAEPADXZ	claim		vtable
 0x00463618	function	fn_00463618					none
-0x004636e2	function	fn_004636e2		?fn_004636e2@tState_FilmRoom@tState_Namespace_FilmRoom@@QAEXXZ	add		none
+0x004636e2	function	fn_004636e2		?fn_004636e2@tState_FilmRoom@tState_Namespace_FilmRoom@@QAEXXZ	claim		none
 0x00463726	function	fn_00463726	tState_Namespace_FilmRoom::tState_FilmRoom				vtable
 0x0046395c	function	fn_0046395c	tState_Namespace_FilmRoom::tState_FilmRoom	?vfunction4@tState_FilmRoom@tState_Namespace_FilmRoom@@UAE_NXZ	claim		vtable
 0x00463975	function	fn_00463975	tState_Namespace_FilmRoom::tState_FilmRoom				vtable
