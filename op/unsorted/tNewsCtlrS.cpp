@@ -7,14 +7,23 @@
 #include "Common/Thread/Optex.h"
 
 // Name from the exe's RTTI.
+tThreadState *fn_005d4c97();
+
 class tNewsCtlrS : public tObject
 {
 public:
+	tNewsCtlrS();
 	virtual ~tNewsCtlrS();
 
 private:
 	tOptex fOptex;	// HYPOTHESIS: member name
 };
+
+// FUNCTION: STARFLEETOP 0x005a5c89
+tNewsCtlrS::tNewsCtlrS()
+	: fOptex( fn_005d4c97()->DefaultThreadObjectUse() )
+{
+}
 
 // FUNCTION: STARFLEETOP 0x005a5cd6
 // FUNCTION: STARFLEETOP 0x005a5cf2
