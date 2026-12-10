@@ -8169,7 +8169,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051ae36	function	tAIShuttleOfficer::tAIShuttleOfficer	tAIShuttleOfficer				rtti
 0x0051ae87	function	fn_0051ae87	tAIShuttleOfficer				vtable
 0x0051b071	function	fn_0051b071		?fn_0051b071@@YA_NPAVfn_0051b071_Object@@H@Z	claim		none
-0x0051b0a4	function	fn_0051b0a4					none
+0x0051b0a4	function	fn_0051b0a4		?fn_0051b0a4@@YA_NPAVtObject_0042496f@@G@Z	claim		none
 0x0051b112	function	fn_0051b112		?fn_0051b112@@YA_NPAVtObject_0042496f@@@Z	claim		none
 0x0051b152	function	fn_0051b152	tAIShuttleOfficer				vtable
 0x0051b1b8	function	tAITBombOfficer::tAITBombOfficer	tAITBombOfficer				rtti

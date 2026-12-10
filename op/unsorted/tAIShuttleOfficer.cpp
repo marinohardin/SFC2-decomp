@@ -5,6 +5,9 @@
 
 #include "unsorted/tEntity.h"
 #include "unsorted/tBaseWeapon.h"
+#include "unsorted/tDroneRack.h"
+
+extern long g_0083bb28;
 
 // HYPOTHESIS: what fn_0051b071_Object returns by index; only slot 8 (offset 0x1c), which returns
 // the value compared, is known.
@@ -174,6 +177,28 @@ bool fn_0051b071(fn_0051b071_Object *aList, int aValue)
 	{
 		if (item->vfunction8() == aValue)
 			return true;
+	}
+	return false;
+}
+
+// HYPOTHESIS: says whether the ship's drone racks together hold at least aCount, counting each
+// rack's field_480 less the offset at 0x0083bb28.
+// FUNCTION: STARFLEETOP 0x0051b0a4
+bool fn_0051b0a4(tObject_0042496f *aShip, unsigned short aCount)
+{
+	tBaseWeapon **weapons = 0;
+	short total = 0;
+	if (aShip->field_0xad4)
+		weapons = (tBaseWeapon **)aShip->field_0xad4->vfunction58();
+	for (short i = 0; i < 25; i++)
+	{
+		tDroneRack *rack = dynamic_cast<tDroneRack *>(weapons[i]);
+		if (rack)
+		{
+			total += rack->field_480 - g_0083bb28;
+			if (total >= aCount)
+				return true;
+		}
 	}
 	return false;
 }
