@@ -1,6 +1,63 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tShipStrength.cpp
-// Functions: 0x005357b0 to 0x0053593a, 7 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Common/BaseTypes.h"
+#include "Common/DataStore/Streamable.h"
+
+// HYPOTHESIS: the SDK's ShipClasses.h enum; no shared header declares it yet.
+enum eClassTypes
+{
+	kNoClassType = -1,
+	kClassShuttle = 0,
+	kClassPseudoFighter,
+	kClassFreighter,
+	kClassFrigate,
+	kClassDestroyer,
+	kClassWarDestroyer,
+	kClassLightCruiser,
+	kClassHeavyCruiser,
+	kClassNewHeavyCruiser,
+	kClassHeavyBattlecruiser,
+	kClassCarrier,
+	kClassDreadnought,
+	kClassBattleship,
+	kClassFirstShip = kClassShuttle,
+	kClassLastShip = kClassBattleship,
+	kClassListeningPost,
+	kClassBaseStation,
+	kClassBattleStation,
+	kClassStarBase,
+	kClassFirstBase = kClassListeningPost,
+	kClassLastBase = kClassStarBase,
+	kClassLastVessel = kClassLastBase,
+	kClassMonster,
+	kClassPlanets,
+	kClassSpecial,
+	kMaxClasses
+};
+
+const int32 kMinBPV = 0;
+const int32 kMaxBPV = 32767;
+
+class tShipStrength : public nDataStore::tStreamable
+{
+public:
+	tShipStrength( void );
+
+	virtual void StreamOut( nDataStore::tOutput& output ) const;
+	virtual void StreamIn( nDataStore::tInput& input );
+
+	eClassTypes fMinClass;
+	eClassTypes fMaxClass;
+	int32 fMinBPV;
+	int32 fMaxBPV;
+	float fMinRatio;
+	float fMaxRatio;
+	bool fRelativeToPrimaryTeam;
+};
+
+// FUNCTION: STARFLEETOP 0x005357b0
+tShipStrength::tShipStrength( void )
+:	fMinClass( kClassFreighter ), fMaxClass( kClassStarBase ),
+	fMinBPV( kMinBPV ), fMaxBPV( kMaxBPV ),
+	fMinRatio( 0.8f ), fMaxRatio( 1.2f ),
+	fRelativeToPrimaryTeam( false )
+{
+}
