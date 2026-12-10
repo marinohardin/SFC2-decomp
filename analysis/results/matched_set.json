@@ -13321,6 +13321,15 @@
    "exact": true,
    "recorded": "2026-12-03"
   },
+  "0x0045d50a": {
+   "name": "FUN_0045d50a",
+   "symbol": "?fn_0045d50a@fn_0045d459_Object@@QAENXZ",
+   "unit": "unsorted/fn_0045D230.cpp",
+   "size": 10,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-10"
+  },
   "0x0045d618": {
    "name": "tState_Namespace_Academy::tState_Academy::vfunction13",
    "symbol": "?vfunction13@tState_Academy@tState_Namespace_Academy@@UAEPADXZ",
@@ -13824,6 +13833,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-05"
+  },
+  "0x00461b85": {
+   "name": "FUN_00461b85",
+   "symbol": "_$E3",
+   "unit": "unsorted/tState_Namespace_Credits__tState_Credits.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-10"
   },
   "0x00461c61": {
    "name": "tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer::vfunction13",
@@ -16596,6 +16614,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-05"
+  },
+  "0x00489572": {
+   "name": "FUN_00489572",
+   "symbol": "_$E3",
+   "unit": "unsorted/tState_Namespace_Upsell__tState_Upsell.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-10"
   },
   "0x00489946": {
    "name": "FUN_00489946",
@@ -46126,6 +46153,15 @@
    "exact": true,
    "recorded": "2026-12-05"
   },
+  "0x005fe759": {
+   "name": "FUN_005fe759",
+   "symbol": "_$E21",
+   "unit": "unsorted/fn_005FE738.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-10"
+  },
   "0x005fe78a": {
    "name": "FUN_005fe78a",
    "symbol": "_$E24",
@@ -46134,6 +46170,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-05"
+  },
+  "0x005fe7bd": {
+   "name": "FUN_005fe7bd",
+   "symbol": "_$E26",
+   "unit": "unsorted/fn_005FE738.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-10"
   },
   "0x005fe7f0": {
    "name": "FUN_005fe7f0",
@@ -46144,6 +46189,15 @@
    "exact": true,
    "recorded": "2026-12-05"
   },
+  "0x005fe823": {
+   "name": "FUN_005fe823",
+   "symbol": "_$E31",
+   "unit": "unsorted/fn_005FE738.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-10"
+  },
   "0x005fe856": {
    "name": "FUN_005fe856",
    "symbol": "_$E34",
@@ -46152,6 +46206,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-05"
+  },
+  "0x005fe889": {
+   "name": "FUN_005fe889",
+   "symbol": "_$E36",
+   "unit": "unsorted/fn_005FE738.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-10"
   },
   "0x005fe97e": {
    "name": "tPlayerInfoPanel::scalar_deleting_destructor",
@@ -47215,6 +47278,15 @@
    "exact": true,
    "recorded": "2026-12-05"
   },
+  "0x0060528f": {
+   "name": "FUN_0060528f",
+   "symbol": "_$E8",
+   "unit": "unsorted/fn_0060526E.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-10"
+  },
   "0x00606277": {
    "name": "tMetaClientHelpListPanelCreator::tMetaClientHelpListPanelCreator",
    "symbol": "??0tMetaClientHelpListPanelCreator@@QAE@XZ",
@@ -47377,6 +47449,15 @@
    "exact": true,
    "recorded": "2026-12-05"
   },
+  "0x00607b75": {
+   "name": "FUN_00607b75",
+   "symbol": "_$E16",
+   "unit": "unsorted/fn_00607B42.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-10"
+  },
   "0x00607b98": {
    "name": "FUN_00607b98",
    "symbol": "_$E19",
@@ -47385,6 +47466,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-05"
+  },
+  "0x00607bcb": {
+   "name": "FUN_00607bcb",
+   "symbol": "_$E21",
+   "unit": "unsorted/fn_00607B42.cpp",
+   "size": 12,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-10"
   },
   "0x00607d2b": {
    "name": "FUN_00607d2b",
