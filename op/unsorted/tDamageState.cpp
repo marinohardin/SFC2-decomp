@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tDamageState.cpp
-// Functions: 0x00450dc1 to 0x00450fef, 8 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: free __stdcall functions (both pop their argument); the argument's type is not
+// known, and neither function has a name or class in the symbol table.
+bool __stdcall fn_00450e9c( int param_1 );
+
+// FUNCTION: STARFLEETOP 0x00450eed
+int __stdcall fn_00450eed( int param_1 )
+{
+	return !fn_00450e9c( param_1 );
+}

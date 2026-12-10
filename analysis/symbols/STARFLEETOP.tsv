@@ -2035,7 +2035,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00436d9b	function	fn_00436d9b	tEmergencyBridgeSystem				vtable
 0x00436dfe	function	tAuxilliaryControlSystem::tAuxilliaryControlSystem	tAuxilliaryControlSystem				rtti
 0x00436eaf	function	fn_00436eaf	tAuxilliaryControlSystem				vtable
-0x00436f12	function	fn_00436f12	tBridgeGroupSystem				vtable
+0x00436f12	function	fn_00436f12	tBridgeGroupSystem	?vfunction17@tBridgeGroupSystem@@UAEHXZ	claim		vtable
 0x00436f3e	function	tBridgeGroupSystem::tBridgeGroupSystem	tBridgeGroupSystem				rtti
 0x00437142	function	fn_00437142	tIndividualShipSystem				vtable
 0x00437149	function	fn_00437149	tIndividualShipSystem				vtable
@@ -2044,9 +2044,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043741c	function	fn_0043741c	tIndividualShipSystemList				vtable
 0x00437424	function	tIndividualShipSystemList::scalar_deleting_destructor	tIndividualShipSystemList				rtti
 0x00437440	function	tIndividualShipSystemList::~tIndividualShipSystemList	tIndividualShipSystemList	??1tIndividualShipSystemList@@UAE@XZ	callers		rtti
-0x00437529	function	tBridgeGroupSystem::scalar_deleting_destructor	tBridgeGroupSystem				rtti
-0x00437545	function	tBridgeGroupSystem::~tBridgeGroupSystem	tBridgeGroupSystem				rtti
-0x00437550	function	fn_00437550					none
+0x00437529	function	tBridgeGroupSystem::scalar_deleting_destructor	tBridgeGroupSystem	??_GtBridgeGroupSystem@@UAEPAXI@Z	claim		rtti
+0x00437545	function	tBridgeGroupSystem::~tBridgeGroupSystem	tBridgeGroupSystem	??1tBridgeGroupSystem@@UAE@XZ	claim		rtti
+0x00437550	function	fn_00437550		?fn_00437550@@YIHPBD@Z	claim		none
 0x00437557	function	fn_00437557	tBridgeGroupSystem				vtable
 0x004376c5	function	fn_004376c5	tBridgeGroupSystem				vtable
 0x00437804	function	fn_00437804					none
@@ -2384,8 +2384,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00442a2d	function	fn_00442a2d					none
 0x00442a5f	function	fn_00442a5f					none
 0x00442a96	function	fn_00442a96					none
-0x00442acd	function	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT::~tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT				rtti
-0x00442b35	function	fn_00442b35	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT				vtable
+0x00442acd	function	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT::~tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	?fn_00442acd@tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT@@QAEXHHHH_N@Z	claim		rtti
+0x00442b35	function	fn_00442b35	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	?mGetMap@tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x00442b3b	function	fn_00442b3b					none
 0x00442bf0	function	tShipSystemManager::tShipSystemManager	tShipSystemManager	??0tShipSystemManager@@QAE@XZ	claim		claim
 0x00442c11	function	tShipSystemManager::scalar_deleting_destructor	tShipSystemManager	??_GtShipSystemManager@@UAEPAXI@Z	claim		rtti
@@ -2396,10 +2396,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00442e9d	function	fn_00442e9d	tNetMsg_kGetHealthOfSystem				vtable
 0x00442ea3	function	fn_00442ea3	tNetMsg_kGetPercentAtMark_Trigger				vtable
 0x00442ea9	function	fn_00442ea9	tNetMsg_kClearPreviousTrigger				vtable
-0x00442eaf	function	fn_00442eaf	tNetMsg_kDamageSystem				vtable
+0x00442eaf	function	fn_00442eaf	tNetMsg_kDamageSystem	?mGetMap@tNetMsg_kDamageSystem@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x00442eb5	function	tNetMsg_kDamageORHealSystem::~tNetMsg_kDamageORHealSystem	tNetMsg_kDamageORHealSystem				rtti
-0x00442f22	function	fn_00442f22	tNetMsg_kDamageORHealSystem				vtable
-0x00442f28	function	tNetMsg_kDamageORHealSystem::~tNetMsg_kDamageORHealSystem	tNetMsg_kDamageORHealSystem				rtti
+0x00442f22	function	fn_00442f22	tNetMsg_kDamageORHealSystem	?mGetMap@tNetMsg_kDamageORHealSystem@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
+0x00442f28	function	tNetMsg_kDamageORHealSystem::~tNetMsg_kDamageORHealSystem	tNetMsg_kDamageORHealSystem	?fn_00442f28@tNetMsg_kDamageORHealSystem@@QAEXHH@Z	claim		rtti
 0x00442f95	function	tNetMsg_kSetPercentage::~tNetMsg_kSetPercentage	tNetMsg_kSetPercentage				rtti
 0x0044300f	function	tNetMsg_kSetPercentage::~tNetMsg_kSetPercentage	tNetMsg_kSetPercentage				rtti
 0x00443089	function	tNetMsg_kGetHealthOfSystem::~tNetMsg_kGetHealthOfSystem	tNetMsg_kGetHealthOfSystem				rtti
@@ -2417,13 +2417,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00443430	function	fn_00443430					none
 0x0044347d	function	fn_0044347d					none
 0x004434c3	function	fn_004434c3					none
-0x004437f8	function	fn_004437f8					none
+0x004437f8	function	fn_004437f8		?fn_004437f8@tNetMsg_kDamageORHealSystem@@QAEXHH@Z	add		none
 0x0044394c	function	fn_0044394c					none
 0x00443c73	function	fn_00443c73					none
-0x00443e9e	function	tNetMsg_kQUERRYREQUEST_HEALTH::~tNetMsg_kQUERRYREQUEST_HEALTH	tNetMsg_kQUERRYREQUEST_HEALTH				rtti
-0x00443efa	function	fn_00443efa	tNetMsg_kQUERRYREQUEST_HEALTH				vtable
-0x00443f00	function	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE::~tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE				rtti
-0x00443f4c	function	fn_00443f4c	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE				vtable
+0x00443e9e	function	tNetMsg_kQUERRYREQUEST_HEALTH::~tNetMsg_kQUERRYREQUEST_HEALTH	tNetMsg_kQUERRYREQUEST_HEALTH	?fn_00443e9e@tNetMsg_kQUERRYREQUEST_HEALTH@@QAEXHH_N@Z	claim		rtti
+0x00443efa	function	fn_00443efa	tNetMsg_kQUERRYREQUEST_HEALTH	?mGetMap@tNetMsg_kQUERRYREQUEST_HEALTH@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
+0x00443f00	function	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE::~tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE	?fn_00443f00@tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE@@QAEXHH@Z	claim		rtti
+0x00443f4c	function	fn_00443f4c	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE	?mGetMap@tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x00443f52	function	fn_00443f52					none
 0x00444004	function	fn_00444004	tShipSystemsFighter	?vfunction1@tShipSystemsFighter@@UAEHXZ	claim		none
 0x00444046	function	tShipSystemsFighter::tShipSystemsFighter	tShipSystemsFighter	??0tShipSystemsFighter@@QAE@H@Z	claim		claim
@@ -2505,11 +2505,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00445464	function	fn_00445464	tShipSystemsFighter				vtable
 0x004454c1	function	fn_004454c1		??0tShipSystemMask@@QAE@XZ	callers		none
 0x00445573	function	tOfficerList::tOfficerList	tOfficerList				rtti
-0x004455bb	function	tShipSystemMask::scalar_deleting_destructor	tShipSystemMask				rtti
+0x004455bb	function	tShipSystemMask::scalar_deleting_destructor	tShipSystemMask	??_GtShipSystemMask@@UAEPAXI@Z	claim		rtti
 0x004455d7	function	fn_004455d7		??0tShipSystemMask@@QAE@JJJJ@Z	callers		none
 0x004456a1	function	fn_004456a1					none
 0x004457b7	function	fn_004457b7					none
-0x004459be	function	tShipSystemMask::~tShipSystemMask	tShipSystemMask	??1tShipSystemMask@@QAE@XZ	callers		rtti
+0x004459be	function	tShipSystemMask::~tShipSystemMask	tShipSystemMask	??1tShipSystemMask@@UAE@XZ	claim		rtti
 0x00445a14	function	fn_00445a14		??4tShipSystemMask@@QAEAAV0@ABV0@@Z	callers		none
 0x00445a8c	function	fn_00445a8c		?fn_00445a8c@tShipSystemMask@@QAEXPAVtObject_0042496f@@@Z	callers		none
 0x00445fe1	function	fn_00445fe1		?fn_00445fe1@tShipSystemMask@@QAEXPAVtObject_0042496f@@@Z	callers		none
@@ -2841,8 +2841,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00450dc1	function	tDamageState::tDamageState	tDamageState				rtti
 0x00450e04	function	tDamageState::tDamageState	tDamageState	??0tDamageState@@QAE@ABV0@@Z	callers		rtti
 0x00450e41	function	fn_00450e41					none
-0x00450e9c	function	fn_00450e9c					none
-0x00450eed	function	fn_00450eed					none
+0x00450e9c	function	fn_00450e9c		?fn_00450e9c@@YG_NH@Z	add		none
+0x00450eed	function	fn_00450eed		?fn_00450eed@@YGHH@Z	claim		none
 0x00450efe	function	fn_00450efe	tDamageState				vtable
 0x00450f94	function	fn_00450f94	tDamageState				vtable
 0x00450fef	function	fn_00450fef	tDamageState				vtable
@@ -2857,7 +2857,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00451276	function	tStoresState::tItemRates::scalar_deleting_destructor	tStoresState::tItemRates				fid
 0x00451292	function	tStoresState::tItemRates::~tItemRates	tStoresState::tItemRates				fid
 0x004512c7	function	fn_004512c7	tStoresState::tItemRates				vtable
-0x00451319	function	fn_00451319		??6tOutput@nDataStore@@QAEAAV01@N@Z	callers		none
+0x00451319	function	fn_00451319		??6tOutput@nDataStore@@QAEAAV01@N@Z	claim		none
 0x0045133a	function	fn_0045133a	tStoresState::tItemRates				vtable
 0x00451380	function	fn_00451380		??5tInput@nDataStore@@QAEAAV01@AAN@Z	callers		none
 0x0045139e	function	fn_0045139e					none
@@ -2975,8 +2975,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00453b5c	function	fn_00453b5c	tIndividualShipSystem	?vfunction30@tIndividualShipSystem@@UAE_NXZ	claim		none
 0x00453b6f	function	fn_00453b6f	tIndividualShipSystemList				vtable
 0x00453bd8	function	fn_00453bd8	tIndividualShipSystemList				vtable
-0x00453c0a	function	fn_00453c0a	tIndividualShipSystemList				vtable
-0x00453c30	function	fn_00453c30	tIndividualShipSystemList				vtable
+0x00453c0a	function	fn_00453c0a	tIndividualShipSystemList	?vfunction34@tIndividualShipSystemList@@UAEXXZ	claim		vtable
+0x00453c30	function	fn_00453c30	tIndividualShipSystemList	?vfunction35@tIndividualShipSystemList@@UAEXM@Z	claim		vtable
 0x00453c60	function	fn_00453c60		?fn_00453c60@@YAHPBDHH@Z	callers		none
 0x00453c77	function	fn_00453c77	tIndividualShipSystem				vtable
 0x00453cb7	function	fn_00453cb7					none
@@ -2984,7 +2984,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00453e85	function	fn_00453e85					none
 0x00453f8a	function	fn_00453f8a	tIndividualShipSystemList				vtable
 0x0045413e	function	fn_0045413e	tIndividualShipSystemList				vtable
-0x00454291	function	fn_00454291	tIndividualShipSystemList				vtable
+0x00454291	function	fn_00454291	tIndividualShipSystemList	?vfunction32@tIndividualShipSystemList@@UAEMH@Z	claim		vtable
 0x004542c4	function	fn_004542c4	tIndividualShipSystemList				vtable
 0x00454339	function	fn_00454339		?fn_00454339@@YAHI@Z	add		none
 0x004543e9	function	fn_004543e9	tTractorSystem				vtable
@@ -3006,10 +3006,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00454eca	function	tNetMsg_kTractorChangeMessage::~tNetMsg_kTractorChangeMessage	tNetMsg_kTractorChangeMessage				rtti
 0x00454f0a	function	tNetMsg_kTractorChangeMessage::~tNetMsg_kTractorChangeMessage	tNetMsg_kTractorChangeMessage				rtti
 0x00454f5b	function	tNetMsg_kTractorChangeMessage::~tNetMsg_kTractorChangeMessage	tNetMsg_kTractorChangeMessage				rtti
-0x00454fc9	function	fn_00454fc9					none
-0x00454fd5	function	fn_00454fd5					none
+0x00454fc9	function	fn_00454fc9		?fn_00454fc9@fn_00454fc9_Object@@QAEHXZ	claim		none
+0x00454fd5	function	fn_00454fd5		?fn_00454fd5@fn_00454fc9_Object@@QAEHXZ	claim		none
 0x00454fe1	function	fn_00454fe1					none
-0x00455058	function	fn_00455058					none
+0x00455058	function	fn_00455058		?fn_00455058@fn_00454fc9_Object@@QAEXM@Z	claim		none
 0x00455083	function	fn_00455083	tTractorSystem				vtable
 0x0045508f	function	fn_0045508f	tTractorSystem				vtable
 0x004550d5	function	fn_004550d5	tTractorSystem				vtable
@@ -3046,7 +3046,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00456213	function	fn_00456213					none
 0x0045621a	function	fn_0045621a					none
 0x00456276	function	tNetMsg_kTransportMen::~tNetMsg_kTransportMen	tNetMsg_kTransportMen				rtti
-0x00456a73	function	fn_00456a73					none
+0x00456a73	function	fn_00456a73		?fn_00456a73@tNetMsg_kTransportMen@@QAEHH@Z	claim		none
 0x00456aa5	function	tNetMsg_kTransportMen::~tNetMsg_kTransportMen	tNetMsg_kTransportMen				rtti
 0x00456c50	function	tNetMsg_kTransportMen::~tNetMsg_kTransportMen	tNetMsg_kTransportMen				rtti
 0x00456d49	function	fn_00456d49					none
@@ -3094,21 +3094,21 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00458928	function	fn_00458928					none
 0x004589a0	function	fn_004589a0					none
 0x00458b0c	function	tNetMsg_Header::~tNetMsg_Header	tNetMsg_Header				rtti
-0x004598ce	function	fn_004598ce	tNetMsg_kSetPlayerShipID				vtable
+0x004598ce	function	fn_004598ce	tNetMsg_kSetPlayerShipID	?mGetMap@tNetMsg_kSetPlayerShipID@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x004598d4	function	tNetMsg::~tNetMsg	tNetMsg				rtti
 0x0045993d	function	fn_0045993d					none
 0x00459a00	function	fn_00459a00	tNetMsg_kSetGameSpeed				vtable
 0x00459a06	function	fn_00459a06	tNetMsg_kSetTurningAndFiringSpeed				vtable
 0x00459a0c	function	fn_00459a0c	tNetMsg_kSetPlayerReady				vtable
 0x00459a12	function	fn_00459a12	tNetMsg_kSetPlayerTeam				vtable
-0x00459a18	function	fn_00459a18	tNetMsg_kSetPlayerTag				vtable
-0x00459a1e	function	fn_00459a1e	tNetMsg_kSetPlayerRace				vtable
+0x00459a18	function	fn_00459a18	tNetMsg_kSetPlayerTag	?mGetMap@tNetMsg_kSetPlayerTag@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
+0x00459a1e	function	fn_00459a1e	tNetMsg_kSetPlayerRace	?mGetMap@tNetMsg_kSetPlayerRace@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x00459a24	function	fn_00459a24	tNetMsg_kSetPlayerBPVLimit				vtable
 0x00459a2a	function	fn_00459a2a	tNetMsg_kSetPlayerFleetInfo				vtable
 0x00459a30	function	fn_00459a30	tNetMsg_kReadyToStart				vtable
 0x00459a36	function	fn_00459a36	tNetMsg_kChangeHost				vtable
-0x00459a3c	function	fn_00459a3c	tNetMsg_kReadyPolling				vtable
-0x00459a42	function	fn_00459a42	tNetMsg_kSendDropInPlayerInfo				vtable
+0x00459a3c	function	fn_00459a3c	tNetMsg_kReadyPolling	?mGetMap@tNetMsg_kReadyPolling@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
+0x00459a42	function	fn_00459a42	tNetMsg_kSendDropInPlayerInfo	?mGetMap@tNetMsg_kSendDropInPlayerInfo@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x00459a48	function	fn_00459a48					none
 0x00459a74	function	fn_00459a74					none
 0x00459c26	function	fn_00459c26					none
@@ -3117,7 +3117,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045a182	function	fn_0045a182					none
 0x0045a1ad	function	tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec	tNetMsg_kCreateShipFromSpec				rtti
 0x0045a37b	function	tNetMsg::~tNetMsg	tNetMsg				rtti
-0x0045a3bb	function	fn_0045a3bb	tNetMsg_kSelectMap				vtable
+0x0045a3bb	function	fn_0045a3bb	tNetMsg_kSelectMap	?mGetMap@tNetMsg_kSelectMap@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x0045a3c1	function	fn_0045a3c1					none
 0x0045a3f7	function	fn_0045a3f7					none
 0x0045a4f9	function	fn_0045a4f9					none
@@ -3146,8 +3146,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045ba15	function	fn_0045ba15	tNetMsg_kTeamScriptDescription				vtable
 0x0045ba1b	function	fn_0045ba1b					none
 0x0045bd12	function	fn_0045bd12					none
-0x0045be62	function	fn_0045be62		??4tCurrentTime@@QAEAAV0@ABV0@@Z	callers		none
-0x0045beac	function	fn_0045beac					none
+0x0045be62	function	fn_0045be62		??4tCurrentTime@@QAEAAV0@ABV0@@Z	claim		none
+0x0045beac	function	fn_0045beac		??4fn_0045beac_object@@QAEAAV0@ABV0@@Z	claim		none
 0x0045bed7	function	tNetMsg_kTeamScriptDescription::~tNetMsg_kTeamScriptDescription	tNetMsg_kTeamScriptDescription				rtti
 0x0045c23c	function	fn_0045c23c	tNetMsg_kTeamReady				vtable
 0x0045c242	function	tNetMsg::~tNetMsg	tNetMsg	??0tNetMsg_kShipScriptDescription@@QAE@XZ	callers		rtti
@@ -3358,22 +3358,22 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004634f7	function	fn_004634f7		?fn_004634f7@@YA?AVfn_004635ea_Object@@V1@00@Z	claim		none
 0x00463575	function	fn_00463575		?fn_00463575@@YAPAVfn_004635ea_Object@@PAV1@0V1@@Z	claim		none
 0x004635ea	function	fn_004635ea		??Mfn_004635ea_Object@@QBE_NABV0@@Z	claim		none
-0x00463612	function	fn_00463612	tState_Namespace_FilmRoom::tState_FilmRoom				vtable
+0x00463612	function	fn_00463612	tState_Namespace_FilmRoom::tState_FilmRoom	?vfunction13@tState_FilmRoom@tState_Namespace_FilmRoom@@UAEPADXZ	claim		vtable
 0x00463618	function	fn_00463618					none
-0x004636e2	function	fn_004636e2					none
+0x004636e2	function	fn_004636e2		?fn_004636e2@tState_FilmRoom@tState_Namespace_FilmRoom@@QAEXXZ	claim		none
 0x00463726	function	fn_00463726	tState_Namespace_FilmRoom::tState_FilmRoom				vtable
-0x0046395c	function	fn_0046395c	tState_Namespace_FilmRoom::tState_FilmRoom				vtable
+0x0046395c	function	fn_0046395c	tState_Namespace_FilmRoom::tState_FilmRoom	?vfunction4@tState_FilmRoom@tState_Namespace_FilmRoom@@UAE_NXZ	claim		vtable
 0x00463975	function	fn_00463975	tState_Namespace_FilmRoom::tState_FilmRoom				vtable
-0x00463c4e	function	fn_00463c4e	tState_Namespace_FilmRoom::tState_FilmRoom				vtable
+0x00463c4e	function	fn_00463c4e	tState_Namespace_FilmRoom::tState_FilmRoom	?vfunction15@tState_FilmRoom@tState_Namespace_FilmRoom@@UAEXPAUc_0046aa10_message@@@Z	claim		vtable
 0x00463cad	function	fn_00463cad					none
-0x00464032	function	fn_00464032					none
-0x0046409d	function	fn_0046409d					none
+0x00464032	function	fn_00464032		?fn_00464032@tState_FilmRoom@tState_Namespace_FilmRoom@@QAEXPBD@Z	claim		none
+0x0046409d	function	fn_0046409d		?fn_0046409d@tState_FilmRoom@tState_Namespace_FilmRoom@@QAE?AVtString@@XZ	claim		none
 0x00464103	function	fn_00464103					none
 0x004641e4	function	fn_004641e4					none
 0x004644e0	function	fn_004644e0					none
 0x004644ea	function	fn_004644ea					none
-0x00464500	function	tState_Namespace_FilmRoom::tState_FilmRoom::~tState_FilmRoom	tState_Namespace_FilmRoom::tState_FilmRoom				rtti
-0x00464553	function	tState_Namespace_FilmRoom::tState_FilmRoom::tState_FilmRoom	tState_Namespace_FilmRoom::tState_FilmRoom				rtti
+0x00464500	function	tState_Namespace_FilmRoom::tState_FilmRoom::~tState_FilmRoom	tState_Namespace_FilmRoom::tState_FilmRoom	??1tState_FilmRoom@tState_Namespace_FilmRoom@@UAE@XZ	claim		rtti
+0x00464553	function	tState_Namespace_FilmRoom::tState_FilmRoom::tState_FilmRoom	tState_Namespace_FilmRoom::tState_FilmRoom	??0tState_FilmRoom@tState_Namespace_FilmRoom@@QAE@XZ	claim		rtti
 0x004645a4	function	tState_Namespace_FilmRoom::tState_FilmRoom::scalar_deleting_destructor	tState_Namespace_FilmRoom::tState_FilmRoom				rtti
 0x004645c0	function	fn_004645c0					none
 0x004645c6	function	fn_004645c6					none

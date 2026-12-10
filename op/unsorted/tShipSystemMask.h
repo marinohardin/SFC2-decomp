@@ -19,7 +19,7 @@ public:
 	// From tSFCPlayer, which keeps the object in arrays: the constructor (0x004454c1), the
 	// destructor (0x004459be), the copy (0x00445a14) and three more methods it calls.
 	tShipSystemMask();
-	~tShipSystemMask();
+	virtual ~tShipSystemMask();
 	tShipSystemMask &operator=(const tShipSystemMask &other);
 	void fn_00447af2(char *s, int v);
 	char fn_00508f68();
@@ -62,7 +62,6 @@ public:
 	int fn_00447d41(int index);
 	int fn_00447d55(int index);
 
-	char field_0x0[0x4];
 	char field_0x4;
 	char field_0x5[0x83];
 	int field_0x88;
