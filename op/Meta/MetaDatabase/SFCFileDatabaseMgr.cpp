@@ -3,6 +3,38 @@
 #include "unsorted/tSFCFileDatabaseMgr.h"
 #include <fstream>
 
+// MATCH-ONLY: VC6 emits both append instances here. Keep their definitions identical to
+// unsorted/fn_00406000.cpp and unsorted/fn_0040D63F.cpp so every copy matches the original.
+std::string& std::string::append( const std::string& _X, size_type _P, size_type _M )
+{
+	if( _X.size() < _P )
+		_Xran();
+	size_type _N = _X.size() - _P;
+	if( _N < _M )
+		_M = _N;
+	if( npos - _Len <= _M )
+		_Xlen();
+	if( 0 < _M && _Grow( _N = _Len + _M ) )
+	{
+		std::char_traits<char>::copy( _Ptr + _Len, &_X.c_str()[_P], _M );
+		_Eos( _N );
+	}
+	return *this;
+}
+
+std::string& std::string::append( const char* _S, size_type _M )
+{
+	if( npos - _Len <= _M )
+		_Xlen();
+	size_type _N;
+	if( 0 < _M && _Grow( _N = _Len + _M ) )
+	{
+		std::char_traits<char>::copy( _Ptr + _Len, _S, _M );
+		_Eos( _N );
+	}
+	return *this;
+}
+
 using nDataStore::tOutput;
 
 // The original appends the campaign-info filename from this shared string.
