@@ -12113,8 +12113,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005977b4	function	fn_005977b4					none
 0x005978d9	function	fn_005978d9					none
 0x005979b3	function	tMemberCallback<nAsyncCharacterProcedures::tMoveToNearestBase,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tMoveToNearestBase,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncCharacterProcedures::tMoveToNearestBase,nDataStore::tBuffer_const*>				rtti
-0x00597ac6	function	nAsyncCharacterProcedures::tMoveToNearestBase::scalar_deleting_destructor	nAsyncCharacterProcedures::tMoveToNearestBase				rtti
-0x00597ae2	function	nAsyncCharacterProcedures::tMoveToNearestBase::~tMoveToNearestBase	nAsyncCharacterProcedures::tMoveToNearestBase				rtti
+0x00597ac6	function	nAsyncCharacterProcedures::tMoveToNearestBase::scalar_deleting_destructor	nAsyncCharacterProcedures::tMoveToNearestBase	??_GtMoveToNearestBase@nAsyncCharacterProcedures@@UAEPAXI@Z	claim		rtti
+0x00597ae2	function	nAsyncCharacterProcedures::tMoveToNearestBase::~tMoveToNearestBase	nAsyncCharacterProcedures::tMoveToNearestBase	??1tMoveToNearestBase@nAsyncCharacterProcedures@@UAE@XZ	claim		rtti
 0x00597b40	function	fn_00597b40					none
 0x00597c37	function	fn_00597c37					none
 0x00597dcd	function	fn_00597dcd					none
