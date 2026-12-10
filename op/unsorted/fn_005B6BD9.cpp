@@ -26,3 +26,32 @@ long __stdcall fn_005b6edd( long classType )
 		return 0;
 	}
 }
+
+// HYPOTHESIS: the six 16-byte globals' type is not recovered.
+extern char g_00c38848[0x10];
+extern char g_00c38858[0x10];
+extern char g_00c38868[0x10];
+extern char g_00c38878[0x10];
+extern char g_00c38888[0x10];
+extern char g_00c388a0[0x10];
+
+// FUNCTION: STARFLEETOP 0x005b6f26
+// HYPOTHESIS: the argument is a ship class bit flag as fn_005b6edd returns it.
+void* __stdcall fn_005b6f26( long classFlag )
+{
+	switch( classFlag )
+	{
+	case 1:
+		return g_00c38868;
+	case 2:
+		return g_00c38878;
+	case 4:
+		return g_00c38888;
+	case 8:
+		return g_00c38858;
+	case 0x10:
+		return g_00c388a0;
+	default:
+		return g_00c38848;
+	}
+}
