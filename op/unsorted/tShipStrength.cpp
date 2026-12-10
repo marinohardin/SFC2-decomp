@@ -40,6 +40,7 @@ class tShipStrength : public nDataStore::tStreamable
 {
 public:
 	tShipStrength( void );
+	tShipStrength( eClassTypes minClass, eClassTypes maxClass, int32 minBPV, int32 maxBPV );
 
 	// HYPOTHESIS: name, return type and class of 0x00535877 are not recovered.
 	void fn_00535877( tShipStrength strength );
@@ -60,6 +61,15 @@ public:
 tShipStrength::tShipStrength( void )
 :	fMinClass( kClassFreighter ), fMaxClass( kClassStarBase ),
 	fMinBPV( kMinBPV ), fMaxBPV( kMaxBPV ),
+	fMinRatio( 0.8f ), fMaxRatio( 1.2f ),
+	fRelativeToPrimaryTeam( false )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005357ef
+tShipStrength::tShipStrength( eClassTypes minClass, eClassTypes maxClass, int32 minBPV, int32 maxBPV )
+:	fMinClass( minClass ), fMaxClass( maxClass ),
+	fMinBPV( minBPV ), fMaxBPV( maxBPV ),
 	fMinRatio( 0.8f ), fMaxRatio( 1.2f ),
 	fRelativeToPrimaryTeam( false )
 {

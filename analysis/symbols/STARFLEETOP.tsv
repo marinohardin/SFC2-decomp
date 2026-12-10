@@ -8900,7 +8900,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00535756	function	fn_00535756	tStrength				vtable
 0x00535782	function	fn_00535782	tStrength				vtable
 0x005357b0	function	tShipStrength::tShipStrength	tShipStrength	??0tShipStrength@@QAE@XZ	claim		rtti
-0x005357ef	function	tShipStrength::tShipStrength	tShipStrength				rtti
+0x005357ef	function	tShipStrength::tShipStrength	tShipStrength	??0tShipStrength@@QAE@W4eClassTypes@@0JJ@Z	claim		rtti
 0x00535833	function	tShipStrength::tShipStrength	tShipStrength				rtti
 0x00535877	function	fn_00535877		?fn_00535877@tShipStrength@@QAEXV1@@Z	claim		none
 0x005358b0	function	fn_005358b0	tShipStrength				vtable
