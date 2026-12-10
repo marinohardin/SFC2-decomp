@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSpriteCntl.cpp
-// Functions: 0x004c1919 to 0x004c196d, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tSpriteCntl.cpp: tSpriteCntl.
+// Unit:      unsorted/tSpriteCntl.cpp (original file unknown)
+
+#include "unsorted/tSpriteCntl.h"
+
+// FUNCTION: STARFLEETOP 0x004c196d
+// FUNCTION: STARFLEETOP 0x004c1919
+tSpriteCntl::~tSpriteCntl()
+{
+	fn_006861a0();
+}

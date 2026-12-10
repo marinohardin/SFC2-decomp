@@ -5451,8 +5451,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c1847	function	tButton::~tButton	tButton				rtti
 0x004c1885	function	tButton::scalar_deleting_destructor	tButton				fid
 0x004c18a1	function	tTallyButton::~tTallyButton	tTallyButton	??1tValueBtn@@UAE@XZ	callers		rtti
-0x004c1919	function	tSpriteCntl::~tSpriteCntl	tSpriteCntl				rtti
-0x004c196d	function	tSpriteCntl::scalar_deleting_destructor	tSpriteCntl				rtti
+0x004c1919	function	tSpriteCntl::~tSpriteCntl	tSpriteCntl	??1tSpriteCntl@@UAE@XZ	claim		rtti
+0x004c196d	function	tSpriteCntl::scalar_deleting_destructor	tSpriteCntl	??_GtSpriteCntl@@UAEPAXI@Z	claim		rtti
 0x004c1989	function	fn_004c1989	tValueBtn				vtable
 0x004c198f	function	tValueBtn::scalar_deleting_destructor	tValueBtn				rtti
 0x004c19ab	function	tDropList::scalar_deleting_destructor	tDropList				rtti
@@ -5562,7 +5562,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c4cb6	function	fn_004c4cb6					none
 0x004c4cc0	function	fn_004c4cc0					none
 0x004c4ce6	function	tHelpMgr_Base::~tHelpMgr_Base	tHelpMgr_Base				rtti
-0x004c4d50	function	tHelpMgr_Base::~tHelpMgr_Base	tHelpMgr_Base				rtti
+0x004c4d50	function	tHelpMgr_Base::~tHelpMgr_Base	tHelpMgr_Base	??1tHelpMgr_Base@@UAE@XZ	claim		rtti
 0x004c4d57	function	tHelpMgr_Base::scalar_deleting_destructor	tHelpMgr_Base				rtti
 0x004c4d74	function	tHelpMgr_SFC::scalar_deleting_destructor	tHelpMgr_SFC				rtti
 0x004c4d90	function	tHelpMgr_SFC::~tHelpMgr_SFC	tHelpMgr_SFC				rtti
