@@ -7234,7 +7234,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f0944	function	fn_004f0944		?fn_004f0944@@YAMM@Z	claim		none
 0x004f094f	function	fn_004f094f		?fn_004f094f@@YAXXZ	claim		none
 0x004f0960	function	tFx_ESG::tFx_ESG	tFx_ESG				rtti
-0x004f09d3	function	fn_004f09d3	tFx_ESG				vtable
+0x004f09d3	function	fn_004f09d3	tFx_ESG	?vfunction12@tFx_ESG@@UAEXABUtPoint3@@HH@Z	claim		vtable
 0x004f0f3d	function	fn_004f0f3d	tFx_ESG				vtable
 0x004f1732	function	fn_004f1732					none
 0x004f1c94	function	fn_004f1c94		?fn_004f1c94@@YAXXZ	claim		none
