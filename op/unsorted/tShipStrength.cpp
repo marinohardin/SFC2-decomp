@@ -1,6 +1,10 @@
+// MATCH-ONLY: keeps tInput::Get out of line, as the original calls it (0x0042a309).
+#define DATASTORE_OUT_OF_LINE_GET
+
 #include "Common/BaseTypes.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
 
 // HYPOTHESIS: the SDK's ShipClasses.h enum; no shared header declares it yet.
 enum eClassTypes
@@ -109,4 +113,15 @@ void tShipStrength::StreamOut( nDataStore::tOutput& output ) const
 	// the ratios' bits go to the claimed write here and those loads differ.
 	output << *(const int32u*)&fMinRatio << *(const int32u*)&fMaxRatio;
 	output << fRelativeToPrimaryTeam;
+}
+
+// FUNCTION: STARFLEETOP 0x0053593a
+void tShipStrength::StreamIn( nDataStore::tInput& input )
+{
+	input >> *(int32s*)&fMinClass >> *(int32s*)&fMaxClass;
+	input >> fMinBPV >> fMaxBPV;
+	// HYPOTHESIS: the original called operator>>( float& ), folded by the linker into the read at
+	// 0x00535998; the ratios' bits go to the claimed read here.
+	input >> *(int32s*)&fMinRatio >> *(int32s*)&fMaxRatio;
+	input >> fRelativeToPrimaryTeam;
 }
