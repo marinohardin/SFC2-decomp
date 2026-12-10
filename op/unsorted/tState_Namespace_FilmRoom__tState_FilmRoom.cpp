@@ -5,6 +5,8 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tValueBase.h"
 #include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/c_00468677_source.h"
+#include "Tiger/tstring.h"
 
 // HYPOTHESIS: the state's name, a pointer variable at 0x0084498c to "FilmRoom".
 extern char *g_0084498c;
@@ -30,9 +32,11 @@ public:
 	virtual void vfunction15( c_0046aa10_message *msg );
 	// HYPOTHESIS: a member, as the call passes this in ecx.
 	void fn_004636e2();
+	// HYPOTHESIS: a member, as the call passes this in ecx.
+	void fn_00464032(const char *name);
 
-	// HYPOTHESIS: the types and meanings of the members at 0x0c and 0x50.
-	int m_0c;
+	// HYPOTHESIS: the types and meanings of the members at 0x0c and 0x50; 0x0c is a list.
+	c_00468677_source *m_0c;
 	char pad_10[0x50 - 0x10];
 	char *m_50;
 	char pad_54[0x58 - 0x54];
@@ -82,6 +86,16 @@ void tState_FilmRoom::vfunction15( c_0046aa10_message *msg )
 			msg->id = 0x10002;
 		break;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00464032
+void tState_FilmRoom::fn_00464032(const char *name)
+{
+	tString text(name);
+	long pos = text.find(".rec", 0);
+	if (pos > 0)
+		text.mEndStrAt(pos);
+	m_0c->vfunction54(text, -1, 0, -1);
 }
 
 }
