@@ -28,6 +28,7 @@ namespace tState_Namespace_FilmRoom
 class tState_FilmRoom : public tGameState
 {
 public:
+	tState_FilmRoom();
 	virtual char *vfunction13();
 	virtual bool vfunction4();
 	virtual void vfunction15( c_0046aa10_message *msg );
@@ -116,5 +117,12 @@ tString tState_FilmRoom::fn_0046409d()
 // HYPOTHESIS: the one object of the state; the code after the class's constructor and deleting
 // destructor has the shape of its initializer and atexit pieces. Its name is ours.
 tState_FilmRoom g_tState_FilmRoom;
+
+// HYPOTHESIS: a declared constructor with an empty body; the compiler's own would give the
+// same code.
+// FUNCTION: STARFLEETOP 0x00464553
+tState_FilmRoom::tState_FilmRoom()
+{
+}
 
 }
