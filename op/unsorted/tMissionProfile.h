@@ -64,13 +64,13 @@ public:
 
 	tMissionInfo field_0c;
 	tDateAndTime field_40;
-	long field_50;
+	int32u field_50;
 	// HYPOTHESIS: the element type; only the vector's shape shows here.
 	std::vector< nDatabase::tID > field_54;
-	long field_64;
-	long field_68;
-	long field_6c;
-	long field_70;
+	int32u field_64;
+	int32u field_68;
+	int32u field_6c;
+	int32u field_70;
 };
 
 #endif
