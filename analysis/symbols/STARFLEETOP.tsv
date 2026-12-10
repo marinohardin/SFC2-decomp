@@ -4430,7 +4430,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004912eb	function	fn_004912eb	tPhaserBPanel	?fn_004912eb@tPhaserBPanel@@UAEXXZ	claim		vtable
 0x00491324	function	tESGLancePanel::tESGLancePanel	tESGLancePanel				rtti
 0x004913c2	function	fn_004913c2	tESGLancePanel				vtable
-0x00491464	function	fn_00491464	tESGLancePanel				vtable
+0x00491464	function	fn_00491464	tESGLancePanel	?fn_00491464@tESGLancePanel@@UAEXXZ	claim		vtable
 0x0049149d	function	tPhotonPanel::tPhotonPanel	tPhotonPanel				rtti
 0x0049152a	function	fn_0049152a	tPPDPanel				vtable
 0x00491563	function	fn_00491563	tPhotonPanel				vtable
