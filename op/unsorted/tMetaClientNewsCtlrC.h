@@ -7,6 +7,7 @@
 
 #include <vector>
 #include "Common/Thread/Optex.h"
+#include "unsorted/fn_005717f7_vector.h"
 
 class tNewsStory;
 
@@ -21,6 +22,27 @@ public:
 		enum eType
 		{
 		};
+
+		// HYPOTHESIS: the parameter types; the constructor only passes them to its members.
+		tMenuItem( eType type, const char* label );
+		virtual ~tMenuItem();
+
+	protected:
+		// HYPOTHESIS: the members. The derived class's constructor shows only that the base ends
+		// at +0x18.
+		eType			fType;
+		char			fUnknown08[0x10];
+	};
+
+	// Name from RTTI. HYPOTHESIS: the member types.
+	class tSubscription : public tMenuItem
+	{
+	public:
+		tSubscription( tMenuItem::eType type, void* param_2, const char* label, void* param_4 );
+
+	protected:
+		void*			fParam0c;
+		void*			fParam10;
 	};
 
 	// The parameter name is from the constructor's validate( relay ); its type is not known.
@@ -28,14 +50,18 @@ public:
 	virtual ~tMetaClientNewsCtlrC();
 
 protected:
+	void fn_005dd45c( fn_005717f7_vector& stories );
+	void fn_005dd92c();
+
 	// HYPOTHESIS: member types follow the constructor (+0x04 checked non-null, +0x08 receives
-	// two menu item types, +0x18 an optex); the element types of the later vectors are guesses.
+	// two menu item types, +0x18 an optex). The four vectors are all destroyed through
+	// 0x00571a7a, the folded vector destructor, so they are declared as its type.
 	void*							fRelay;
-	std::vector< tMenuItem::eType >	fMenuTypes;
+	fn_005717f7_vector				fMenuTypes;
 	tOptex							fOptex;
-	std::vector< tNewsStory* >		fStories;
-	std::vector< tMenuItem* >		fMenuItems;
-	std::vector< void* >			fSubscriptions;
+	fn_005717f7_vector				fStories;
+	fn_005717f7_vector				fMenuItems;
+	fn_005717f7_vector				fSubscriptions;
 };
 
 #endif

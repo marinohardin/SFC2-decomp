@@ -10335,7 +10335,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00556a3d	function	fn_00556a3d	nStoredProcedureArguments::tGetAuctionShipsRequest				vtable
 0x00556a76	function	fn_00556a76	nStoredProcedureArguments::tGetAuctionShipsRequest				vtable
 0x00556aac	function	fn_00556aac					none
-0x00556ab0	function	fn_00556ab0					none
+0x00556ab0	function	fn_00556ab0		?fn_00556ab0@@YIXPAX@Z	add		none
 0x00556ae8	function	fn_00556ae8					none
 0x00556b5c	function	fn_00556b5c					none
 0x00556bc4	function	fn_00556bc4					none
@@ -13735,8 +13735,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d3c14	function	fn_005d3c14	tRelay				vtable
 0x005d3c8b	function	fn_005d3c8b		??0fn_005d3c8b_Record@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N1@Z	claim		none
 0x005d3cc3	function	tMemberCallback<tServerManager,long>::tMemberCallback<tServerManager,long>	tMemberCallback<tServerManager,long>				rtti
-0x005d41c8	function	tServerManager::scalar_deleting_destructor	tServerManager				rtti
-0x005d41e4	function	tServerManager::~tServerManager	tServerManager				rtti
+0x005d41c8	function	tServerManager::scalar_deleting_destructor	tServerManager	??_GtServerManager@@UAEPAXI@Z	claim		rtti
+0x005d41e4	function	tServerManager::~tServerManager	tServerManager	??1tServerManager@@UAE@XZ	claim		rtti
 0x005d426f	function	fn_005d426f					none
 0x005d428b	function	fn_005d428b					none
 0x005d4488	function	fn_005d4488					none
@@ -13967,8 +13967,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005da4fa	function	fn_005da4fa		?fn_005da4fa@@YGXH@Z	claim		none
 0x005da502	function	fn_005da502		?fn_005da502@@YAXHHHHHPAVfn_005da4a8_Object@@@Z	claim		none
 0x005da53f	function	fn_005da53f					none
-0x005da6d2	function	tPresence::scalar_deleting_destructor	tPresence				rtti
-0x005da6ee	function	tPresence::~tPresence	tPresence				rtti
+0x005da6d2	function	tPresence::scalar_deleting_destructor	tPresence	??_GtPresence@@UAEPAXI@Z	claim		rtti
+0x005da6ee	function	tPresence::~tPresence	tPresence	??1tPresence@@UAE@XZ	claim		rtti
 0x005da7ae	function	fn_005da7ae					none
 0x005da7cd	function	fn_005da7cd					none
 0x005da7f7	function	fn_005da7f7					none
@@ -14068,8 +14068,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005dd1f6	function	fn_005dd1f6					none
 0x005dd229	function	fn_005dd229					none
 0x005dd252	function	tMetaClientNewsCtlrC::tMetaClientNewsCtlrC	tMetaClientNewsCtlrC	??0tMetaClientNewsCtlrC@@QAE@PAX@Z	claim		claim
-0x005dd333	function	tMetaClientNewsCtlrC::scalar_deleting_destructor	tMetaClientNewsCtlrC				rtti
-0x005dd34f	function	tMetaClientNewsCtlrC::~tMetaClientNewsCtlrC	tMetaClientNewsCtlrC				rtti
+0x005dd333	function	tMetaClientNewsCtlrC::scalar_deleting_destructor	tMetaClientNewsCtlrC	??_GtMetaClientNewsCtlrC@@UAEPAXI@Z	claim		rtti
+0x005dd34f	function	tMetaClientNewsCtlrC::~tMetaClientNewsCtlrC	tMetaClientNewsCtlrC	??1tMetaClientNewsCtlrC@@UAE@XZ	claim		rtti
 0x005dd3e8	function	fn_005dd3e8					none
 0x005dd45c	function	fn_005dd45c					none
 0x005dd4bb	function	fn_005dd4bb					none
@@ -14097,9 +14097,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005dddf4	function	fn_005dddf4					none
 0x005dde77	function	fn_005dde77					none
 0x005ddf18	function	fn_005ddf18					none
-0x005ddf76	function	tMetaClientNewsCtlrC::tMenuItem::tMenuItem	tMetaClientNewsCtlrC::tMenuItem				rtti
+0x005ddf76	function	tMetaClientNewsCtlrC::tMenuItem::tMenuItem	tMetaClientNewsCtlrC::tMenuItem	??0tMenuItem@tMetaClientNewsCtlrC@@QAE@W4eType@01@PBD@Z	add		rtti
 0x005ddfb4	function	fn_005ddfb4	tMetaClientNewsCtlrC::tMenuItem				vtable
-0x005ddfea	function	tMetaClientNewsCtlrC::tSubscription::tSubscription	tMetaClientNewsCtlrC::tSubscription				rtti
+0x005ddfea	function	tMetaClientNewsCtlrC::tSubscription::tSubscription	tMetaClientNewsCtlrC::tSubscription	??0tSubscription@tMetaClientNewsCtlrC@@QAE@W4eType@tMenuItem@1@PAXPBD1@Z	claim		rtti
 0x005de014	function	fn_005de014	tMetaClientNewsCtlrC::tSubscription				vtable
 0x005de0cf	function	fn_005de0cf					none
 0x005de1b8	function	fn_005de1b8					none
@@ -14823,7 +14823,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f1d00	function	fn_005f1d00					none
 0x005f1d27	function	fn_005f1d27					none
 0x005f1f20	function	tMetaClientShipPanel::scalar_deleting_destructor	tMetaClientShipPanel				rtti
-0x005f1f3c	function	fn_005f1f3c					none
+0x005f1f3c	function	fn_005f1f3c		?fn_005f1f3c@@YIXPAX@Z	claim		none
 0x005f1f41	thunk	fn_005f1f41					none
 0x005f1f46	function	tMetaClientShipPanel::~tMetaClientShipPanel	tMetaClientShipPanel				rtti
 0x005f2068	function	fn_005f2068	tMetaClientShipPanel				vtable

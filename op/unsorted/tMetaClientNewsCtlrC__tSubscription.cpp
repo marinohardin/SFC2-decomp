@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tMetaClientNewsCtlrC__tSubscription.cpp
-// Functions: 0x005ddfea to 0x005de014, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tMetaClientNewsCtlrC.h"
+
+// FUNCTION: STARFLEETOP 0x005ddfea
+tMetaClientNewsCtlrC::tSubscription::tSubscription( tMenuItem::eType type, void* param_2, const char* label, void* param_4 ) :
+	tMenuItem( type, label ),
+	fParam0c( param_2 ),
+	fParam10( param_4 )
+{
+}
