@@ -11815,10 +11815,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0058a02f	function	fn_0058a02f					none
 0x0058a0b9	function	fn_0058a0b9					none
 0x0058a100	function	tFighterSpecEntry::tFighterSpecEntry	tFighterSpecEntry				rtti
-0x0058a1da	function	tFighterSpecEntry::scalar_deleting_destructor	tFighterSpecEntry				rtti
+0x0058a1da	function	tFighterSpecEntry::scalar_deleting_destructor	tFighterSpecEntry	??_GtFighterSpecEntry@@UAEPAXI@Z	claim		rtti
 0x0058a1f6	function	fn_0058a1f6		??0fn_0058a1f6_element@@QAE@XZ	claim		none
 0x0058a239	function	fn_0058a239		??1fn_0058a1f6_element@@QAE@XZ	claim		none
-0x0058a273	function	tFighterSpecEntry::~tFighterSpecEntry	tFighterSpecEntry				rtti
+0x0058a273	function	tFighterSpecEntry::~tFighterSpecEntry	tFighterSpecEntry	??1tFighterSpecEntry@@UAE@XZ	claim		rtti
 0x0058a2e5	function	fn_0058a2e5	tFighterSpecEntry	?fn_0058a2e5@tFighterSpecEntry@@QAEXXZ	claim		none
 0x0058a32b	function	fn_0058a32b	tFighterSpecEntry				vtable
 0x0058a42d	function	fn_0058a42d	tFighterSpecEntry				vtable
