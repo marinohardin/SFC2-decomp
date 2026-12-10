@@ -7464,7 +7464,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004fe882	function	fn_004fe882					none
 0x004fe896	function	fn_004fe896					none
 0x004fe8aa	function	fn_004fe8aa					none
-0x004fed0a	function	fn_004fed0a					none
+0x004fed0a	function	fn_004fed0a		?fn_004fed0a@@YAXXZ	claim		none
 0x004fed50	function	tFx_NatExplosion::tFx_NatExplosion	tFx_NatExplosion				rtti
 0x004fed98	function	fn_004fed98					none
 0x004fef80	function	fn_004fef80	tFx_NatExplosion				vtable
