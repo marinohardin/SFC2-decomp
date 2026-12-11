@@ -22,12 +22,16 @@ bool fn_004d37c1( long arg1 );
 // HYPOTHESIS: a pointer variable at 0x0090d5fc to a control name.
 extern char *g_0090d5fc;
 
+// HYPOTHESIS: fifteen pairs of control names. The second column starts at g_008449ac.
+extern const char *g_008449a8[];
+
 namespace tState_Namespace_FilmRoom
 {
 
 class tState_FilmRoom : public tGameState
 {
 public:
+	void fn_00463618();
 	tState_FilmRoom();
 	virtual char *vfunction13();
 	virtual bool vfunction4();
@@ -52,6 +56,18 @@ public:
 char *tState_FilmRoom::vfunction13()
 {
 	return g_0084498c;
+}
+
+// HYPOTHESIS: a state member by the call from 0x00463726 and the fields at +0x10 and +0x58.
+// FUNCTION: STARFLEETOP 0x00463618
+void tState_FilmRoom::fn_00463618()
+{
+	for (const char **p = g_008449a8; (int)p < (int)(g_008449a8 + 30); p += 2)
+		fn_004d35e3( p[0], p[1], 0 );
+	fn_004d35ac( new tValueI<tString>, g_0090d5fc );
+	m_10 = tString( "" );
+	fn_004d35ac( &m_10, "FileName" );
+	m_58 = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x004636e2
