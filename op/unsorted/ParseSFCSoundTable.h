@@ -19,7 +19,7 @@ public:
 	virtual void vfunction3( long param_1, long param_2 );
 	virtual void vfunction4( char param_1 );
 	virtual void vfunction5( char param_1 );
-	virtual void vfunction6();
+	virtual void vfunction6( char param_1 );
 	virtual void vfunction7();
 	virtual void vfunction8();
 	virtual void vfunction9();
@@ -34,7 +34,9 @@ public:
 	// HYPOTHESIS: two flags ParseSFCSoundTable's constructor sets
 	char field_0010;
 	char field_0011;
-	char pad_0012[0xa];
+	// 0x0050df70 stores the third byte flag at +0x12.
+	char field_0012;
+	char pad_0013[0x9];
 };
 
 // HYPOTHESIS: size 0x3c, from its place in tSndMgr_Miles (+0x1f24 up to the next member at
