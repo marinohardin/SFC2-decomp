@@ -38,3 +38,28 @@ tStream_BasicFile &operator>>(tStream_BasicFile &stream, RGBQUAD &color)
 	stream.mByteInput(&color.rgbReserved, 1);
 	return stream;
 }
+
+// MATCH-ONLY: inlined in the original, so it has no address of its own.
+inline tStream_BasicFile &operator>>(tStream_BasicFile &stream, int &value)
+{
+	stream.mByteInput(&value, 4);
+	return stream;
+}
+
+// HYPOTHESIS: a record of nine dwords read field by field; the first dword holds flags, bit
+// 0x20 says the last two fields are present, and the fourth is a colour. The record's type is
+// not recovered, so it is read through offsets.
+// FUNCTION: STARFLEETOP 0x0042de34
+tStream_BasicFile *fn_0042de34(tStream_BasicFile *stream, int *record)
+{
+	*stream >> record[0];
+	*stream >> *(RGBQUAD *)&record[1] >> record[2] >> record[3] >> record[4];
+	*stream >> record[5];
+	*stream >> record[6];
+	if (record[0] & 0x20)
+	{
+		*stream >> record[7];
+		*stream >> record[8];
+	}
+	return stream;
+}

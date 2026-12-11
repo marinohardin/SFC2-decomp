@@ -444,20 +444,20 @@ void std::vector< fn_0053f491_elem >::assign( const_iterator _F, const_iterator 
 	insert( begin(), _F, _L );
 }
 
-// Not claimed: 0x0053f4ea destroys every element, frees the block and clears the three
-// pointers. AsyncDBSingle calls it as std::vector<tServCharacter>'s destructor, and this
-// compiler emits that member only in a unit that uses it; this unit's use is not known.
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+// HYPOTHESIS: std::vector<tServCharacter>'s destructor as AsyncDBSingle calls it; it
+// destroys every element, frees the block and clears the three pointers.
+// FUNCTION: STARFLEETOP 0x0053f4ea
+void fn_0053f522_owner::fn_0053f4ea()
+{
+	fn_0054340c_owner *last = m_08;
+	fn_0054340c_owner *first = m_04;
+	for ( ; first != last; ++first )
+		first->~fn_0054340c_owner();
+	operator delete( m_04 );
+	m_04 = 0;
+	m_08 = 0;
+	m_0c = 0;
+}
 
 // HYPOTHESIS: the vector at 0x6c above; its assign erases its own range, then inserts the
 // two arguments at its first.
