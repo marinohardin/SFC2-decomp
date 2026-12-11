@@ -11,6 +11,13 @@
 #include "unsorted/tGameState.h"
 #include "unsorted/tState_Skirmish.h"
 
+// HYPOTHESIS: six pairs of control names and two value names.
+extern const char *g_00849238[];
+extern const char *g_00849268[];
+bool fn_004d31b2( long arg1, long arg2 );
+int fn_0046abb9();
+int fn_0046abc5();
+
 namespace tState_Namespace_IPandIPX
 {
 
@@ -19,6 +26,7 @@ namespace tState_Namespace_IPandIPX
 class tState_IPandIPX : public tGameState
 {
 public:
+	void fn_00474cb0();
 	void fn_00474db0( char *name, long index );
 	tState_IPandIPX();
 	virtual ~tState_IPandIPX();
@@ -28,11 +36,16 @@ public:
 
 	// HYPOTHESIS: members not named here are not recovered; the object at 0xd0 is of the class
 	// whose method 0x0046b995 tState_Skirmish also calls from this slot.
-	char				fUnknown_000c[0x50 - 0x0c];
+	char				fUnknown_000c[4];
+	// HYPOTHESIS: assigned and bound like the next value.
+	tValueI<tString>	field_0x10;
 	// HYPOTHESIS: the string at +0x68 and the notification at +0x50 identify a value.
 	tValueI<tString>	field_0x50;
 	char				fUnknown_0090[0xd0 - 0x90];
 	fn_0046b650_Object	field_0x0d0;
+	char				fUnknown_011c[0xc];
+	int					field_0x128;
+	int					field_0x12c;
 };
 
 // HYPOTHESIS: returns the state's name.
@@ -60,6 +73,23 @@ void tState_IPandIPX::vfunction15( c_0046aa10_message *param_1 )
 		fn_004d3774(0x1000d);
 		break;
 	}
+}
+
+// HYPOTHESIS: a state member by the call from 0x00473c8a and the value at +0x50.
+// FUNCTION: STARFLEETOP 0x00474cb0
+void tState_IPandIPX::fn_00474cb0()
+{
+	for (const char **p = g_00849238; (int)p < (int)(g_00849238 + 12); p += 2)
+		fn_004d35e3( p[0], p[1], 0 );
+
+	field_0x10 = tString( "" );
+	field_0x50 = tString( "" );
+	fn_004d35ac( &field_0x50, g_00849268[0] );
+	fn_004d35ac( &field_0x10, g_00849268[1] );
+	fn_004d31b2( (long)"MapIcons", 0 );
+	fn_004d3340( "MapIcons" );
+	field_0x128 = (fn_0046abb9() - 640) / 2;
+	field_0x12c = (fn_0046abc5() - 480) / 2;
 }
 
 // HYPOTHESIS: a state member by the calls from 0x00473c8a and 0x00473e87.
