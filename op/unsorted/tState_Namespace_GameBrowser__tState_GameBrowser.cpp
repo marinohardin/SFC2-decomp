@@ -7,6 +7,8 @@
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_004D3143.h"
 
+#include "Tiger/tstringtag.h"
+
 namespace tState_Namespace_GameBrowser
 {
 
@@ -60,6 +62,7 @@ void tState_GameBrowser::vfunction15(c_0046aa10_message *msg)
 class fn_004661d4_Object
 {
 public:
+	void fn_00466177( char *name, long index );
 	void fn_004661d4();
 	void fn_004661eb();
 
@@ -67,6 +70,16 @@ public:
 	tString				field_0x50;
 	bool				field_0x78;
 };
+
+// HYPOTHESIS: the same receiver, by the string and flag the call to 0x004661d4 reads.
+// FUNCTION: STARFLEETOP 0x00466177
+void fn_004661d4_Object::fn_00466177( char *name, long index )
+{
+	tStringGroupTag *tag = new tStringGroupTag( name );
+	field_0x50 = tag->mGetString( index );
+	field_0x78 = true;
+	fn_004661d4();
+}
 
 // FUNCTION: STARFLEETOP 0x004661d4
 void fn_004661d4_Object::fn_004661d4()
