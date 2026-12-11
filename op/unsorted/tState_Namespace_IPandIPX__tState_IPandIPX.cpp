@@ -3,6 +3,9 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Tiger/tstring.h"
+#include "Tiger/tstringtag.h"
+#include "unsorted/tValueI.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tGameState.h"
@@ -16,6 +19,7 @@ namespace tState_Namespace_IPandIPX
 class tState_IPandIPX : public tGameState
 {
 public:
+	void fn_00474db0( char *name, long index );
 	tState_IPandIPX();
 	virtual ~tState_IPandIPX();
 	virtual void vfunction6( int param_1 );	// slot 5
@@ -24,7 +28,10 @@ public:
 
 	// HYPOTHESIS: members not named here are not recovered; the object at 0xd0 is of the class
 	// whose method 0x0046b995 tState_Skirmish also calls from this slot.
-	char				fUnknown_000c[0xd0 - 0x0c];
+	char				fUnknown_000c[0x50 - 0x0c];
+	// HYPOTHESIS: the string at +0x68 and the notification at +0x50 identify a value.
+	tValueI<tString>	field_0x50;
+	char				fUnknown_0090[0xd0 - 0x90];
 	fn_0046b650_Object	field_0x0d0;
 };
 
@@ -53,6 +60,16 @@ void tState_IPandIPX::vfunction15( c_0046aa10_message *param_1 )
 		fn_004d3774(0x1000d);
 		break;
 	}
+}
+
+// HYPOTHESIS: a state member by the calls from 0x00473c8a and 0x00473e87.
+// FUNCTION: STARFLEETOP 0x00474db0
+void tState_IPandIPX::fn_00474db0( char *name, long index )
+{
+	tStringGroupTag *tag = new tStringGroupTag( name );
+	field_0x50 = tag->mGetString( index );
+	if (tag)
+		delete tag;
 }
 
 }
