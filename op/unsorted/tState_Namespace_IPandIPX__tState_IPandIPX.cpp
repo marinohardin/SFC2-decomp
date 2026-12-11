@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Tiger/tstring.h"
+#include "unsorted/tListBox_Select.h"
 #include "Tiger/tstringtag.h"
 #include "unsorted/tValueI.h"
 #include "unsorted/c_0046aa10_msg.h"
@@ -26,6 +27,7 @@ namespace tState_Namespace_IPandIPX
 class tState_IPandIPX : public tGameState
 {
 public:
+	void fn_00474baa( tString &line, const char *text, int start, int end, bool center );
 	void fn_00474cb0();
 	void fn_00474db0( char *name, long index );
 	tState_IPandIPX();
@@ -41,7 +43,10 @@ public:
 	tValueI<tString>	field_0x10;
 	// HYPOTHESIS: the string at +0x68 and the notification at +0x50 identify a value.
 	tValueI<tString>	field_0x50;
-	char				fUnknown_0090[0xd0 - 0x90];
+	char				fUnknown_0090[0xc8 - 0x90];
+	// HYPOTHESIS: a selectable list by the width call here and the selection in 0x00474887.
+	tListBox_Select		*field_0xc8;
+	char				fUnknown_00cc[4];
 	fn_0046b650_Object	field_0x0d0;
 	char				fUnknown_011c[0xc];
 	int					field_0x128;
@@ -72,6 +77,26 @@ void tState_IPandIPX::vfunction15( c_0046aa10_message *param_1 )
 	case 0x102:
 		fn_004d3774(0x1000d);
 		break;
+	}
+}
+
+// HYPOTHESIS: 0x00474887 builds one list entry by calling this once per column.
+// FUNCTION: STARFLEETOP 0x00474baa
+void tState_IPandIPX::fn_00474baa( tString &line, const char *text, int start, int end, bool center )
+{
+	if (field_0xc8)
+	{
+		while (field_0xc8->vfunction53( line.mWideStr() ) < start)
+			line += " ";
+		if (center)
+		{
+			tString value( text );
+			int width = field_0xc8->vfunction53( value.mWideStr() );
+			int pos = (end - start - width) / 2 + start;
+			while (field_0xc8->vfunction53( line.mWideStr() ) < pos)
+				line += " ";
+		}
+		line += text;
 	}
 }
 
