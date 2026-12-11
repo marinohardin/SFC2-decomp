@@ -17,7 +17,7 @@ public:
 	// HYPOTHESIS: takes a key and the kind of its value; ParseSFCSoundTable's constructor
 	// (0x0050e577) calls it once per key
 	virtual void vfunction3( long param_1, long param_2 );
-	virtual void vfunction4();
+	virtual void vfunction4( char param_1 );
 	virtual void vfunction5();
 	virtual void vfunction6();
 	virtual void vfunction7();
