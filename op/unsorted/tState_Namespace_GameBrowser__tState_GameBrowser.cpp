@@ -1,6 +1,9 @@
 //	tState_Namespace_GameBrowser__tState_GameBrowser.cpp: tState_Namespace_GameBrowser::tState_GameBrowser.
 // Evidence:  class (RTTI; original file unknown)
 
+#include <vector>
+#include <utility>
+#include "unsorted/tListBox_Select.h"
 #include "Tiger/tstring.h"
 #include "unsorted/tGameState.h"
 #include "unsorted/tState_Skirmish.h"
@@ -15,6 +18,7 @@ namespace tState_Namespace_GameBrowser
 class tState_GameBrowser : public tGameState
 {
 public:
+	void fn_00464eb2();
 	tState_GameBrowser();
 	virtual ~tState_GameBrowser();
 	virtual void vfunction6( int param_1 );
@@ -23,7 +27,16 @@ public:
 
 	// HYPOTHESIS: members not named here are not recovered; the object is of the class whose
 	// method 0x0046b995 tState_Skirmish also calls from this slot.
-	char				fUnknown_000c[0xcc];
+	char				fUnknown_000c[0xb4 - 0x0c];
+	// HYPOTHESIS: four lists. Slot 50 clears each here and slot 54 adds text at 0x00464f13.
+	tListBox_Select *field_0xb4;
+	tListBox_Select *field_0xb8;
+	tListBox_Select *field_0xbc;
+	tListBox_Select *field_0xc0;
+	// HYPOTHESIS: 0x00464f13 appends a pointer and a number (0x00465e59) together.
+	// 0x00488e97 erases eight-byte elements, moving the end pointer at +8.
+	std::vector< std::pair<void *, int> > field_0xc4;
+	char				fUnknown_00d4[4];
 	fn_0046b650_Object	field_0x0d8;
 };
 
@@ -31,6 +44,20 @@ public:
 char *tState_GameBrowser::vfunction13()
 {
 	return "GameBrowser";
+}
+
+// FUNCTION: STARFLEETOP 0x00464eb2
+void tState_GameBrowser::fn_00464eb2()
+{
+	if (field_0xb4)
+		field_0xb4->vfunction51();
+	if (field_0xb8)
+		field_0xb8->vfunction51();
+	if (field_0xbc)
+		field_0xbc->vfunction51();
+	if (field_0xc0)
+		field_0xc0->vfunction51();
+	field_0xc4.clear();
 }
 
 // FUNCTION: STARFLEETOP 0x004658e3
