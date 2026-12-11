@@ -10,6 +10,12 @@
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_004D3143.h"
 
+#include "unsorted/tValueBase.h"
+
+// HYPOTHESIS: six names at a stride of eight bytes, then two value names.
+extern const char *g_00844c64[];
+extern const char *g_00844c90[];
+
 #include "Tiger/tstringtag.h"
 
 namespace tState_Namespace_GameBrowser
@@ -18,6 +24,7 @@ namespace tState_Namespace_GameBrowser
 class tState_GameBrowser : public tGameState
 {
 public:
+	void fn_0046610d();
 	void fn_00464eb2();
 	tState_GameBrowser();
 	virtual ~tState_GameBrowser();
@@ -78,6 +85,19 @@ void tState_GameBrowser::vfunction15(c_0046aa10_message *msg)
 		msg->id = 0x102;
 		break;
 	}
+}
+
+// HYPOTHESIS: the browser releases the value objects it registered at 0x00465f9e.
+// FUNCTION: STARFLEETOP 0x0046610d
+void tState_GameBrowser::fn_0046610d()
+{
+	const char **p;
+	for (p = g_00844c64; (int)p < (int)(g_00844c64 + 12); p += 2)
+		fn_004d35fa( *p );
+	for (p = g_00844c90; (int)p < (int)(g_00844c90 + 2); ++p)
+		fn_004d35bf( *p, false );
+	delete fn_004d35bf( "GameDetailsTitle", false );
+	delete fn_004d35bf( "GameDetails", false );
 }
 
 }	// namespace tState_Namespace_GameBrowser
