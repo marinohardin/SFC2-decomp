@@ -86,9 +86,9 @@ protected:
 	virtual unsigned char	mUpdateAmountPlayed	( void );
 	// HYPOTHESIS: own virtuals follow tSoundChannel's 122 slots; the getter at 125 and mCreate3DBuffer at 128 are called through the vtable.
 	virtual void vfunction122(); virtual void vfunction123(); virtual void vfunction124();
+public:
 	virtual LPDIRECTSOUNDBUFFER mGetfDSBuffer();
 	// Slot 126: twSoundPart::mAddActiveSoundChannel calls it through the vtable.
-public:
 	virtual unsigned char	mAddActiveSoundChannel	( tSoundChannelFormat*, long, tFillSelectionFunction&, tSelectionFunction&, unsigned long );
 protected:
 	virtual unsigned char	mRestoreBuffers	( void );

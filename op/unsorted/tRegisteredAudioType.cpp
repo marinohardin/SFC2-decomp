@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tRegisteredAudioType.cpp
-// Functions: 0x0066bdf0 to 0x0066bdf0, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "unsorted/tRegisteredAudioType.h"
+
+// FUNCTION: STARFLEETOP 0x0066bdf0
+tRegisteredAudioType::~tRegisteredAudioType( void )
+{
+	if ( field_0x0 )
+	{
+		delete [] field_0x0;
+		field_0x0 = 0;
+	}
+}
