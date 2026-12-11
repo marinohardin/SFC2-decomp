@@ -23,6 +23,12 @@ bool fn_004d37c1( long arg1 );
 // HYPOTHESIS: a pointer variable at 0x0090d5fc to a control name.
 extern char *g_0090d5fc;
 
+// Defined in fn_004CBD87.cpp.
+void fn_004cbd87( const char *spec, int index, tString &result );
+void fn_004cbdae( const char *spec, int index, const char *name, const tString &value, tString &result );
+void fn_004cbe85( const char *spec, int index, const char *name, long value, tString &result );
+extern const char *g_00844998;
+
 // HYPOTHESIS: fifteen pairs of control names. The second column starts at g_008449ac.
 extern const char *g_008449a8[];
 
@@ -52,7 +58,7 @@ public:
 	tListBox_Select *m_0c;
 	// The destructor destroys this value at 0x10.
 	tValueI<tString> m_10;	char *m_50;
-	char pad_54[0x58 - 0x54];
+	int m_54;	// HYPOTHESIS: the selected recording index, set by 0x00463cad.
 	// HYPOTHESIS: a mode with the values 0, 1 and others.
 	int m_58;
 };
@@ -111,6 +117,66 @@ void tState_FilmRoom::vfunction15( c_0046aa10_message *msg )
 			msg->id = 0x10002;
 		break;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00463cad
+void tState_FilmRoom::fn_00463cad( int index )
+{
+	m_10 = "";
+	tString details;
+	bool flag = true;
+	int count;
+	if (m_0c && (count = m_0c->vfunction45()) != 0)
+	{
+		if (count <= index)
+			index = count - 1;
+		m_0c->vfunction70( index );
+		m_54 = index;
+		tString fileName = fn_0046409d();
+		tString name( fileName );
+		long pos = name.find( ".rec", 0 );
+		if (pos > 0)
+			name.mEndStrAt( pos );
+		m_10 = name;
+		tBasicFile *file = tBasicFile::mNewBasicFile();
+		if (file)
+		{
+			// Reads 0x7c bytes. The two strings start at +4 and +0x54, and the
+			// MissionType and RaceName indices occupy the last two words.
+			int header[31];
+			if (file->mOpenForRead( fileName.mCharStr() ) &&
+				file->mRead( header, sizeof(header) ) == sizeof(header))
+			{
+				tString line;
+				fn_004cbdae( "FilmDetail", 0, "title", tString( (const char *)(header + 1) ), line );
+				details = line;
+				details += "\n";
+				fn_004cbdae( "FilmDetail", 1, "missionmap", tString( (const char *)(header + 21) ), line );
+				details += line;
+				details += "\n";
+				tString value;
+				fn_004cbd87( "MissionType", header[29], value );
+				fn_004cbdae( "FilmDetail", 2, "missiontype", value, line );
+				details += line;
+				details += "\n";
+				fn_004cbd87( "RaceName", header[30], value );
+				fn_004cbdae( "FilmDetail", 3, "racetype", value, line );
+				details += line;
+				details += "\n";
+				fn_004cbe85( "FilmDetail", 4, "filesize", file->mFileSize(), line );
+				details += line;
+				details += "\n";
+			}
+			file->mClose();
+			file->mDispose();
+		}
+		m_0c->vfunction68( true, 0 );
+		flag = false;
+	}
+	fn_004d3179( g_00844998, details );
+	fn_004d34c5( 0x10001, flag );
+	fn_004d34c5( 0x10002, flag );
+	fn_004d34c5( 0x10003, flag );
 }
 
 // FUNCTION: STARFLEETOP 0x00464032
