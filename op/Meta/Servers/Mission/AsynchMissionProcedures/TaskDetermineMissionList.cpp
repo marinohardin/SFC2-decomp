@@ -30,6 +30,7 @@ private:
     void fn_005801a4();
     void fn_00580266(int index);
     bool fn_005802a7(int index, int preferred);
+    int fn_00580146( std::string name );
 
     char field_04[4];
     tMissionMatcherCtlrS* field_08;
@@ -83,4 +84,16 @@ bool tTaskDetermineMissionList::fn_0057fb1f()
             fn_00580266(index);
     }
     return selected;
+}
+
+// FUNCTION: STARFLEETOP 0x00580146
+int tTaskDetermineMissionList::fn_00580146( std::string name )
+{
+    int index = 0;
+    for( std::vector<tMissionProfile::tMissionInfo>::iterator it = field_10.begin(); it != field_10.end(); ++it, ++index )
+    {
+        if( name.compare( it->field_0c->field_14 ) == 0 )
+            return index;
+    }
+    return -1;
 }
