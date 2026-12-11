@@ -1,9 +1,11 @@
 #include "Common/Callback.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/SmartPtr.h"
+#include "Common/Thread/SingleAccessWrapper.h"
 #include "Common/Thread/Thread.h"
 
 #include <list>
+#include <vector>
 
 namespace nSwitch
 {
@@ -23,6 +25,8 @@ public:
 	virtual void vfunction2( tSmartPtr< tSwitchDirectory > directory, long switchID );
 	// Pure slot 2. The WON override at 0x005d7ec8 returns a bool.
 	virtual bool vfunction3() = 0;
+	// HYPOTHESIS: slot 3 has no arguments or observed result (0x005d804b).
+	virtual void vfunction4() = 0;
 
 private:
 	// HYPOTHESIS: the derived constructor initializes its first byte at +0xd0.
@@ -35,6 +39,8 @@ class tSwitchDirectory : public tRefCount
 public:
 	// HYPOTHESIS: public access. The caller tests AL at 0x00713eed.
 	bool fn_0071f160();
+	// HYPOTHESIS: public void member. Initiates shutdown on the connected pipes.
+	void fn_0071f1d0();
 	// HYPOTHESIS: public void wrapper taking long. The direct caller discards EAX,
 	// and the wrapper passes the argument to the scalar assignment unchanged.
 	void fn_0071f630( long value );
@@ -57,10 +63,17 @@ private:
 	char field_50[ 0x4 ];
 	// Assertion at 0x0088d7e8. The constructor passes this directory to pipe slot 1.
 	tSmartPtr< tInterSwitchConnection > fpDefaultPipe;
-	char field_58[ 0x38 ];
+	// HYPOTHESIS: 0x0071f1d0 locks a vector with four-byte entries. 0x0071ff00
+	// clears an entry by smart pointer assignment before releasing the lock.
+	typedef std::vector< tSmartPtr< tInterSwitchConnection > > PipeList;
+	tSingleAccessWrapper< PipeList > field_58;
+	char field_70[ 0x20 ];
 	// The constructor installs the bool scalar vtable 0x007b4adc at +0x90.
 	tInterlockedScalar< bool > field_90;
-	char field_b0[ 0x38 ];
+	// Nested enum from RTTI at 0x007bb87c. Spelling from the assertion at 0x0088d838.
+	enum eShutdownMode { kShutingDown = 1 };
+	tInterlockedScalar< eShutdownMode > fShutdownMode;
+	char field_d0[ 0x18 ];
 	// The constructor creates the list at +0xe8; registration passes tCallback<long> objects.
 	std::list< tCallback< long >* > field_e8;
 };
@@ -81,6 +94,24 @@ bool tSwitchDirectory::fn_0071f160()
 		failed.ReportException();
 	}
 	return fpDefaultPipe.Get()->vfunction3();
+}
+
+// FUNCTION: STARFLEETOP 0x0071f1d0
+void tSwitchDirectory::fn_0071f1d0()
+{
+	fShutdownMode = kShutingDown;
+	if( field_90 )
+	{
+		tSingleAccessWrapper< PipeList >::iPtr pipes = field_58.Lock();
+		for( PipeList::iterator it = pipes->begin(); it != pipes->end(); ++it )
+		{
+			if( it->Get() )
+				it->Get()->vfunction4();
+		}
+		pipes.Done();
+	}
+	if( fpDefaultPipe.Get() )
+		fpDefaultPipe.Get()->vfunction4();
 }
 
 // FUNCTION: STARFLEETOP 0x0071f630
