@@ -6,7 +6,8 @@
 #include "unsorted/tValueBase.h"
 #include "unsorted/tValueI.h"
 #include "unsorted/c_0046aa10_msg.h"
-#include "unsorted/c_00468677_source.h"
+#include "unsorted/tListBox_Select.h"
+#include "Tiger/tbasicfile.h"
 #include "Tiger/tstring.h"
 
 // HYPOTHESIS: the state's name, a pointer variable at 0x0084498c to "FilmRoom".
@@ -31,6 +32,9 @@ namespace tState_Namespace_FilmRoom
 class tState_FilmRoom : public tGameState
 {
 public:
+	void fn_00464103();
+	void fn_00463cad( int index );
+	bool fn_004641e4( bool check );
 	void fn_00463618();
 	tState_FilmRoom();
 	virtual char *vfunction13();
@@ -44,7 +48,8 @@ public:
 	tString fn_0046409d();
 
 	// HYPOTHESIS: the types and meanings of the members at 0x0c and 0x50; 0x0c is a list.
-	c_00468677_source *m_0c;
+	// The selection calls at +0x114 and +0x118 in 0x004641e4 identify tListBox_Select.
+	tListBox_Select *m_0c;
 	// The destructor destroys this value at 0x10.
 	tValueI<tString> m_10;	char *m_50;
 	char pad_54[0x58 - 0x54];
@@ -115,15 +120,94 @@ void tState_FilmRoom::fn_00464032(const char *name)
 	long pos = text.find(".rec", 0);
 	if (pos > 0)
 		text.mEndStrAt(pos);
-	m_0c->vfunction54(text, -1, 0, -1);
+	m_0c->vfunction55(&text, -1, 0, -1);
 }
 
 // FUNCTION: STARFLEETOP 0x0046409d
 tString tState_FilmRoom::fn_0046409d()
 {
-	tString text(*m_0c->vfunction68());
+	// The list exposes the selected item's data pointer as an int (0x004c754b).
+	tString text(*(tString *)m_0c->vfunction69());
 	text += ".rec";
 	return text;
+}
+
+// HYPOTHESIS: the flag checks whether the requested recording name is already in the list.
+// FUNCTION: STARFLEETOP 0x004641e4
+bool tState_FilmRoom::fn_004641e4( bool check )
+{
+	if (m_0c && m_0c->vfunction45())
+	{
+		int selected = m_0c->vfunction71();
+		tString original = fn_0046409d();
+		tString name = m_10;
+		if (!name.mStrLen())
+			return true;
+		if (name.find( ".rec", 0 ) <= 0)
+			name += ".rec";
+
+		bool found = false;
+		int i = m_0c->vfunction45();
+		while (i--)
+		{
+			m_0c->vfunction70( i );
+			tString item = fn_0046409d();
+			if (item == name)
+			{
+				found = true;
+				break;
+			}
+		}
+		if (check && found)
+		{
+			m_0c->vfunction70( selected );
+			return false;
+		}
+		if (original == name)
+			return true;
+
+		tBasicFile *input = tBasicFile::mNewBasicFile();
+		tBasicFile *output = tBasicFile::mNewBasicFile();
+		if (input && output && input->mOpenForRead( original.mCharStr() ) &&
+			output->mOpenForWrite( name.mCharStr() ))
+		{
+			char buffer[1024];
+			int count;
+			while ((count = input->mRead( buffer, 1024 )) > 0 && count <= 1024)
+				output->mWrite( buffer, count );
+			fn_00464032( name.mCharStr() );
+			fn_00464103();
+			selected = 0;
+			i = m_0c->vfunction45();
+			while (i--)
+			{
+				m_0c->vfunction70( i );
+				tString item = fn_0046409d();
+				if (item == name)
+				{
+					selected = i;
+					if (found)
+					{
+						m_0c->vfunction56( m_0c->vfunction71() );
+						selected = i - 1;
+					}
+					break;
+				}
+			}
+		}
+		if (input)
+		{
+			input->mClose();
+			input->mDispose();
+		}
+		if (output)
+		{
+			output->mClose();
+			output->mDispose();
+		}
+		fn_00463cad( selected );
+	}
+	return true;
 }
 
 // The destructor is the compiler's own: the class declares none. The deleting destructor
