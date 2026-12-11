@@ -51,6 +51,12 @@ public:
 	int		m_10;
 };
 
+// HYPOTHESIS: five pairs of names, the second column starts at g_00844664.
+extern const char *g_00844660[];
+bool fn_004d31b2( long arg1, long arg2 );
+int fn_0046abb9();
+int fn_0046abc5();
+
 namespace tState_Namespace_CustomizeMultiplayer
 {
 
@@ -134,6 +140,7 @@ public:
 class tState_CustomizeMultiplayer : public tGameState
 {
 public:
+	void fn_004626c8();
 	virtual bool vfunction4();
 	virtual void vfunction6( int param_1 );
 	virtual char *vfunction13();
@@ -148,7 +155,10 @@ public:
 
 	// HYPOTHESIS: members not named here are not recovered; the object at 0x11c is of the class
 	// whose method 0x0046b995 tState_Skirmish also calls from this slot.
-	char				fUnknown_000c[0xc0];
+	// HYPOTHESIS: three more string values, assigned and bound by 0x004626c8.
+	tValueI<tString>	field_0x0c;
+	tValueI<tString>	field_0x4c;
+	tValueI<tString>	field_0x8c;
 	// HYPOTHESIS: a tValueI<tString> (0x00462854 assigns its string and notifies it).
 	tValueI<tString>	field_0xcc;
 	int					field_0x10c;
@@ -157,7 +167,10 @@ public:
 	fn_00462da4_Object *field_0x114;
 	const char *		field_0x118;
 	fn_0046b650_Object	field_0x11c;
-	char				fUnknown_0168[0x1c];
+	char				fUnknown_0168[0xc];
+	int					field_0x174;
+	int					field_0x178;
+	char				fUnknown_017c[8];
 	int					field_0x184;
 	char				fUnknown_0188[0x4];
 	fn_0045df74_Object	field_0x18c;
@@ -227,6 +240,27 @@ void tState_CustomizeMultiplayer::fn_004620cf( int param_1 )
 	for (i = 0; i < 5; i++)
 		if (i + 2 > field_0x10c)
 			fn_004d34e8( (long)g_00844700[i], (long)field_0x118, 1 );
+}
+
+// HYPOTHESIS: a member by the value objects it shares with fn_00462854.
+// FUNCTION: STARFLEETOP 0x004626c8
+void tState_CustomizeMultiplayer::fn_004626c8()
+{
+	for (const char **p = g_00844660; (int)p < (int)(g_00844660 + 10); p += 2)
+		fn_004d35e3( p[0], p[1], 0 );
+
+	field_0x0c = tString( "" );
+	field_0x4c = tString( "" );
+	field_0x8c = tString( "" );
+	field_0xcc = tString( "" );
+	fn_004d35ac( &field_0x0c, g_00844688[0] );
+	fn_004d35ac( &field_0x4c, g_00844688[1] );
+	fn_004d35ac( &field_0x8c, g_00844688[3] );
+	fn_004d35ac( &field_0xcc, g_00844688[4] );
+	fn_004d31b2( (long)"MapIcons", 0 );
+	fn_004d3340( "MapIcons" );
+	field_0x174 = (fn_0046abb9() - 640) / 2;
+	field_0x178 = (fn_0046abc5() - 480) / 2;
 }
 
 // HYPOTHESIS: a non-virtual member of this class (it lies among its members).
