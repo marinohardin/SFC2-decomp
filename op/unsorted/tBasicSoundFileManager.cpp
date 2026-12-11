@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tBasicSoundFileManager.cpp
-// Functions: 0x0066be10 to 0x0066be10, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "Tiger/tbasic.h"
+#include "Tiger/tsndmgr.h"
+
+// FUNCTION: STARFLEETOP 0x0066be10
+void tBasicSoundFileManager::mSetGlobalVolume( long volume )
+{
+	field_0x730 = volume * 0.01;
+	mAdjustGlobalVolume();
+}
