@@ -19,9 +19,8 @@ public:
 	virtual char *vfunction13();	// slot 12
 
 	char m_0c[0x14];
-	// HYPOTHESIS: a value object; the destructor stores tValueBase's vtable here before
-	// tNotifier's destructor, so it is a tValueBase or a class derived from it.
-	tValueBase m_20;
+	// The constructor installs the tValue<long> vtable (0x0079955c) at +0x20.
+	tValue<long> m_20;
 };
 
 }
@@ -35,6 +34,10 @@ char *tState_Namespace_Race::tState_Race::vfunction13()
 // FUNCTION: STARFLEETOP 0x004799d9
 tState_Namespace_Race::tState_Race g_00910d18;
 
-// The implicit destructor. Its scalar deleting destructor (0x00479a75) is unclaimed: the unit
-// emits it only with the vtable, which needs the constructor (0x00479a34) defined here.
+// The implicit destructor.
 // FUNCTION: STARFLEETOP 0x004799f9 ??1tState_Race@tState_Namespace_Race@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x00479a34
+tState_Namespace_Race::tState_Race::tState_Race() : tGameState()
+{
+}
