@@ -26,7 +26,7 @@ public:
 	void fn_00455058(float value);
 
 	char pad04[0xe4 - 4];
-	// HYPOTHESIS: a value object; only its slot 2 (one float) is evidenced.
+	// HYPOTHESIS: a value object; 0x00454fe1 reads the float at +0xfc and calls slots 2 and 3.
 	tMinMaxFloat fieldE4;
 };
 
@@ -46,6 +46,23 @@ int fn_00454fc9_Object::fn_00454fd5()
 	if (count < 0)
 		count = 0;
 	return count;
+}
+
+// FUNCTION: STARFLEETOP 0x00454fe1
+void fn_00454fc9_Object::fn_00454fe1()
+{
+	int level = (int)fieldE4;
+	if (level < 0)
+	{
+		level = 0;
+		fieldE4.vfunction4(0);
+	}
+	if (level > fn_00454fd5())
+	{
+		level = fn_00454fd5();
+		fieldE4.vfunction4((float)level);
+	}
+	fieldE4.vfunction3((float)level);
 }
 
 // FUNCTION: STARFLEETOP 0x00455058
