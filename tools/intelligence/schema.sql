@@ -116,3 +116,17 @@ CREATE VIEW IF NOT EXISTS recommendations AS
  WHEN EXISTS(SELECT 1 FROM includes i WHERE i.unit=p.unit AND i.file=t.file)
  THEN 'check header ownership' ELSE 'check type access' END next_step
  FROM research_queue p LEFT JOIN risk_rollup r USING(address) LEFT JOIN types t ON p.class=t.name;
+
+CREATE TABLE IF NOT EXISTS reviews23(
+ claim INTEGER,head TEXT,base TEXT,graph TEXT,digest TEXT,reference TEXT,PRIMARY KEY(claim,head));
+CREATE TABLE IF NOT EXISTS observations23(
+ claim INTEGER,head TEXT,address INTEGER,size INTEGER,unit TEXT,catalogue_class TEXT,
+ status TEXT,trials INTEGER,direct INTEGER,indirect INTEGER,receiver TEXT,category TEXT,
+ evidence TEXT,gates TEXT,PRIMARY KEY(claim,head,address));
+CREATE INDEX IF NOT EXISTS reviewed_address ON observations23(address);
+CREATE TABLE IF NOT EXISTS events23(seq INTEGER PRIMARY KEY,claim INTEGER,head TEXT,
+ event TEXT,reference TEXT,UNIQUE(claim,head,event,reference));
+CREATE TABLE IF NOT EXISTS dependencies23(
+ claim INTEGER,head TEXT,address INTEGER,site INTEGER,receiver TEXT,slot INTEGER,
+ declaration TEXT,arguments TEXT,result TEXT,confidence TEXT,reference TEXT,
+ PRIMARY KEY(claim,head,address,site));

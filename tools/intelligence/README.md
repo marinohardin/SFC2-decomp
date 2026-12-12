@@ -1,6 +1,8 @@
-# SFC2 Decomp Intelligence v2.2
+# SFC2 Decomp Intelligence v2.3
 
 For a maintainer-approved in-tree trial, use `TOOL=tools/intelligence` from the repository root in place of the standalone path below. Leave generated data outside the repository. [Example agent guidance](AGENTS.example.md) is inactive until explicitly adopted.
+
+Read [the review and planning guide](V23.md) for private upgrades, indirect call analysis, revision-specific outcomes, verification and owner decisions. The exchange format is unchanged.
 
 See [optional Git exchange](SYNC.md) for independent databases and [the adoption proposal](ADOPTION.md) for a staged trial. Run `python -B demo_exchange.py` from the package folder for a synthetic two-checkout demonstration. No GitHub credentials are needed.
 

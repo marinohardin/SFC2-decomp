@@ -22,6 +22,8 @@ def main():
     p.add_argument('--github',action='store_true',help='explicit authenticated issue reads')
     p.add_argument('--comments',action='store_true',help='explicit authenticated comment metadata reads')
     p.add_argument('--reindex',action='store_true')
+    p.add_argument('--review',action='append',type=Path,default=[],
+                   help='record a private review snapshot or owner event after refresh, in order')
     a = p.parse_args()
     folder = a.private.resolve()
     for root in (Path.cwd().resolve(),Path(__file__).resolve().parent):
@@ -54,6 +56,8 @@ def main():
     if a.reindex:
         options.append('--reindex')
     run('ledger.py',db,*options)
+    for path in a.review:
+        run('review.py',db,path)
     run('report.py',db,'--dashboard',folder/'Dashboard.md')
     run('report.py',db)
 
