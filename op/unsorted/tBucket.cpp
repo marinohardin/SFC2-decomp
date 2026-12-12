@@ -5,6 +5,7 @@
 extern unsigned int g_00884024;
 
 // 0x00698f10 initializes the upper mode bound read by 0x006994f0.
+extern int g_00c69cf8; // HYPOTHESIS: the constructor stores a 32-bit 1 here.
 extern int g_00c69d00;
 unsigned int fn_00698e70();
 void fn_00695180( void* p ) throw();
@@ -13,6 +14,7 @@ void fn_00695180( void* p ) throw();
 class tBucket
 {
 public:
+    tBucket();
     virtual ~tBucket();
     tPoint fn_00698f60();
     tPoint fn_00698fb0();
@@ -57,6 +59,15 @@ private:
     int field_40;
     bool field_44;
 };
+
+// FUNCTION: STARFLEETOP 0x00698f10
+tBucket::tBucket()
+{
+    field_44 = false;
+    g_00c69cf8 = 1;
+    g_00c69d00 = 8;
+    field_08 = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x00698f60
 tPoint tBucket::fn_00698f60()
