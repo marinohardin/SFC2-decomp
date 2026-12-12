@@ -19,6 +19,9 @@ bool fn_004d31b2( long arg1, long arg2 );
 int fn_0046abb9();
 int fn_0046abc5();
 
+#include "unsorted/tObject_0040ce21.h"
+void fn_004d3306( long arg1 );
+
 namespace tState_Namespace_IPandIPX
 {
 
@@ -27,6 +30,7 @@ namespace tState_Namespace_IPandIPX
 class tState_IPandIPX : public tGameState
 {
 public:
+	virtual bool vfunction4();
 	void fn_00474baa( tString &line, const char *text, int start, int end, bool center );
 	void fn_00474cb0();
 	void fn_00474db0( char *name, long index );
@@ -46,7 +50,7 @@ public:
 	char				fUnknown_0090[0xc8 - 0x90];
 	// HYPOTHESIS: a selectable list by the width call here and the selection in 0x00474887.
 	tListBox_Select		*field_0xc8;
-	char				fUnknown_00cc[4];
+	const char *		field_0xcc;
 	fn_0046b650_Object	field_0x0d0;
 	char				fUnknown_011c[0xc];
 	int					field_0x128;
@@ -58,6 +62,23 @@ public:
 char *tState_IPandIPX::vfunction13()
 {
 	return "IPandIPX";
+}
+
+// FUNCTION: STARFLEETOP 0x00473df7
+bool tState_IPandIPX::vfunction4()
+{
+	static tObject_0040ce21 marker("bye now");
+
+	const char **p;
+	for (p = g_00849238 + 1; (int)p < (int)(g_00849238 + 13); p += 2)
+		fn_004d35fa( *p );
+	for (p = g_00849268; (int)p < (int)(g_00849268 + 2); ++p)
+		fn_004d35bf( *p, false );
+	fn_004d32c4( field_0xcc );
+	field_0x0d0.fn_0046b731();
+	fn_004d3306( (long)"MapIcons" );
+	field_0xc8 = 0;
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x004741ef
