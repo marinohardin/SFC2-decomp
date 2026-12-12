@@ -5,12 +5,16 @@
 
 #include "unsorted/tGameState.h"
 #include "Tiger/tstring.h"
+#include "unsorted/tValueBase.h"
 #include "unsorted/fn_004D3143.h"
 
 void fn_004d3306( long arg1 );
 
 // HYPOTHESIS: a free function, as fn_0048575c of tState_SupplyDock.
 void fn_0048843b();
+
+// HYPOTHESIS: eleven name/group pairs, with group pointers from 0x0084c1e4 at stride eight.
+extern const char *g_0084c1e0[11][2];
 
 // The state's name: a pointer to the string "TutorialSelector" (exe 0x0084c270).
 extern char *g_0084c270;
@@ -37,6 +41,18 @@ char *tState_TutorialSelector::vfunction13()
 	return g_0084c270;
 }
 
+}
+
+// FUNCTION: STARFLEETOP 0x0048843b
+void fn_0048843b()
+{
+	for ( int i = 0; i < 11; i++ )
+		fn_004d35fa( g_0084c1e0[i][1] );
+
+	delete fn_004d35bf( "VersionString", false );
+	delete fn_004d35bf( "TutorialDetailsTitle", false );
+	delete fn_004d35bf( "TutorialDetails", false );
+	fn_004d35bf( "RaceLogo", false );
 }
 
 // HYPOTHESIS: __stdcall free function. The original pops its one argument and never reads
