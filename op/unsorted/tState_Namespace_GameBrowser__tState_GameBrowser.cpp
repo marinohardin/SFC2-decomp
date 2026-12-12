@@ -18,12 +18,16 @@ extern const char *g_00844c90[];
 
 #include "Tiger/tstringtag.h"
 
+#include "unsorted/tObject_0040ce21.h"
+void fn_004d3306( long arg1 );
+
 namespace tState_Namespace_GameBrowser
 {
 
 class tState_GameBrowser : public tGameState
 {
 public:
+	virtual bool vfunction4();
 	void fn_0046610d();
 	void fn_00464eb2();
 	tState_GameBrowser();
@@ -43,7 +47,7 @@ public:
 	// HYPOTHESIS: 0x00464f13 appends a pointer and a number (0x00465e59) together.
 	// 0x00488e97 erases eight-byte elements, moving the end pointer at +8.
 	std::vector< std::pair<void *, int> > field_0xc4;
-	char				fUnknown_00d4[4];
+	const char *		field_0xd4;
 	fn_0046b650_Object	field_0x0d8;
 };
 
@@ -65,6 +69,19 @@ void tState_GameBrowser::fn_00464eb2()
 	if (field_0xc0)
 		field_0xc0->vfunction51();
 	field_0xc4.clear();
+}
+
+// FUNCTION: STARFLEETOP 0x0046503a
+bool tState_GameBrowser::vfunction4()
+{
+	static tObject_0040ce21 marker("bye now");
+
+	fn_0046610d();
+	fn_004d3306( (long)"GameList" );
+	fn_004d32c4( field_0xd4 );
+	field_0x0d8.fn_0046b731();
+	fn_004d3306( (long)"MapIcons" );
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x004658e3
