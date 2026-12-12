@@ -1,11 +1,31 @@
 //	tState_Namespace_GameBrowser__tState_GameBrowser.cpp: tState_Namespace_GameBrowser::tState_GameBrowser.
 // Evidence:  class (RTTI; original file unknown)
 
+#include <vector>
+#include <utility>
+#include "unsorted/tListBox_Select.h"
 #include "Tiger/tstring.h"
 #include "unsorted/tGameState.h"
 #include "unsorted/tState_Skirmish.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_004D3143.h"
+
+#include "unsorted/tValueI.h"
+
+// HYPOTHESIS: six names at a stride of eight bytes, then two value names.
+extern const char *g_00844c64[];
+extern const char *g_00844c90[];
+
+#include "Tiger/tstringtag.h"
+
+#include "unsorted/tObject_0040ce21.h"
+void fn_004d3306( long arg1 );
+
+// HYPOTHESIS: six pairs. The second column starts at g_00844c64.
+extern const char *g_00844c60[];
+bool fn_004d31b2( long arg1, long arg2 );
+int fn_0046abb9();
+int fn_0046abc5();
 
 namespace tState_Namespace_GameBrowser
 {
@@ -13,6 +33,10 @@ namespace tState_Namespace_GameBrowser
 class tState_GameBrowser : public tGameState
 {
 public:
+	void fn_00465f9e();
+	virtual bool vfunction4();
+	void fn_0046610d();
+	void fn_00464eb2();
 	tState_GameBrowser();
 	virtual ~tState_GameBrowser();
 	virtual void vfunction6( int param_1 );
@@ -21,14 +45,57 @@ public:
 
 	// HYPOTHESIS: members not named here are not recovered; the object is of the class whose
 	// method 0x0046b995 tState_Skirmish also calls from this slot.
-	char				fUnknown_000c[0xcc];
+	char				fUnknown_000c[4];
+	// HYPOTHESIS: 0x00465f9e assigns the value and notifies it, then assigns the string.
+	tValueI<tString>	field_0x10;
+	tString				field_0x50;
+	char				fUnknown_0078[0xb4 - 0x78];
+	// HYPOTHESIS: four lists. Slot 50 clears each here and slot 54 adds text at 0x00464f13.
+	tListBox_Select *field_0xb4;
+	tListBox_Select *field_0xb8;
+	tListBox_Select *field_0xbc;
+	tListBox_Select *field_0xc0;
+	// HYPOTHESIS: 0x00464f13 appends a pointer and a number (0x00465e59) together.
+	// 0x00488e97 erases eight-byte elements, moving the end pointer at +8.
+	std::vector< std::pair<void *, int> > field_0xc4;
+	const char *		field_0xd4;
 	fn_0046b650_Object	field_0x0d8;
+	char				fUnknown_0124[0xc];
+	int					field_0x130;
+	int					field_0x134;
 };
 
 // FUNCTION: STARFLEETOP 0x00464d49
 char *tState_GameBrowser::vfunction13()
 {
 	return "GameBrowser";
+}
+
+// FUNCTION: STARFLEETOP 0x00464eb2
+void tState_GameBrowser::fn_00464eb2()
+{
+	if (field_0xb4)
+		field_0xb4->vfunction51();
+	if (field_0xb8)
+		field_0xb8->vfunction51();
+	if (field_0xbc)
+		field_0xbc->vfunction51();
+	if (field_0xc0)
+		field_0xc0->vfunction51();
+	field_0xc4.clear();
+}
+
+// FUNCTION: STARFLEETOP 0x0046503a
+bool tState_GameBrowser::vfunction4()
+{
+	static tObject_0040ce21 marker("bye now");
+
+	fn_0046610d();
+	fn_004d3306( (long)"GameList" );
+	fn_004d32c4( field_0xd4 );
+	field_0x0d8.fn_0046b731();
+	fn_004d3306( (long)"MapIcons" );
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x004658e3
@@ -51,6 +118,38 @@ void tState_GameBrowser::vfunction15(c_0046aa10_message *msg)
 	}
 }
 
+// HYPOTHESIS: 0x00464d4f passes the state. The tValueI constructors here build the two
+// allocated values, not the receiver (the screen offsets are at +0x130 and +0x134).
+// FUNCTION: STARFLEETOP 0x00465f9e
+void tState_GameBrowser::fn_00465f9e()
+{
+	for (const char **p = g_00844c60; (int)p < (int)(g_00844c60 + 12); p += 2)
+		fn_004d35e3( p[0], p[1], 0 );
+
+	field_0x10 = tString( "" );
+	field_0x50 = tString( "" );
+	fn_004d35ac( &field_0x10, g_00844c90[1] );
+	fn_004d35ac( new tValueI<tString>, "GameDetailsTitle" );
+	fn_004d35ac( new tValueI<tString>, "GameDetails" );
+	fn_004d31b2( (long)"MapIcons", 0 );
+	fn_004d3340( "MapIcons" );
+	field_0x130 = (fn_0046abb9() - 640) / 2;
+	field_0x134 = (fn_0046abc5() - 480) / 2;
+}
+
+// HYPOTHESIS: the browser releases the value objects it registered at 0x00465f9e.
+// FUNCTION: STARFLEETOP 0x0046610d
+void tState_GameBrowser::fn_0046610d()
+{
+	const char **p;
+	for (p = g_00844c64; (int)p < (int)(g_00844c64 + 12); p += 2)
+		fn_004d35fa( *p );
+	for (p = g_00844c90; (int)p < (int)(g_00844c90 + 2); ++p)
+		fn_004d35bf( *p, false );
+	delete fn_004d35bf( "GameDetailsTitle", false );
+	delete fn_004d35bf( "GameDetails", false );
+}
+
 }	// namespace tState_Namespace_GameBrowser
 
 // HYPOTHESIS: the class has no RTTI and no recovered name; its place among this unit's
@@ -60,6 +159,7 @@ void tState_GameBrowser::vfunction15(c_0046aa10_message *msg)
 class fn_004661d4_Object
 {
 public:
+	void fn_00466177( char *name, long index );
 	void fn_004661d4();
 	void fn_004661eb();
 
@@ -67,6 +167,16 @@ public:
 	tString				field_0x50;
 	bool				field_0x78;
 };
+
+// HYPOTHESIS: the same receiver, by the string and flag the call to 0x004661d4 reads.
+// FUNCTION: STARFLEETOP 0x00466177
+void fn_004661d4_Object::fn_00466177( char *name, long index )
+{
+	tStringGroupTag *tag = new tStringGroupTag( name );
+	field_0x50 = tag->mGetString( index );
+	field_0x78 = true;
+	fn_004661d4();
+}
 
 // FUNCTION: STARFLEETOP 0x004661d4
 void fn_004661d4_Object::fn_004661d4()

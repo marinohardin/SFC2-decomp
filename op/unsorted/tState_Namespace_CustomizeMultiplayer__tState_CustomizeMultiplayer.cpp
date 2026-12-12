@@ -10,7 +10,7 @@
 #include "Tiger/tstring.h"
 #include "Tiger/tstringtag.h"
 #include "unsorted/tValueI.h"
-#include "unsorted/c_00468677_source.h"
+#include "unsorted/tListBox_Select.h"
 #include "unsorted/tObject_0092deb4.h"
 
 void fn_0060d7c6();
@@ -50,6 +50,12 @@ public:
 	int		m_0c;
 	int		m_10;
 };
+
+// HYPOTHESIS: five pairs of names, the second column starts at g_00844664.
+extern const char *g_00844660[];
+bool fn_004d31b2( long arg1, long arg2 );
+int fn_0046abb9();
+int fn_0046abc5();
 
 namespace tState_Namespace_CustomizeMultiplayer
 {
@@ -134,6 +140,7 @@ public:
 class tState_CustomizeMultiplayer : public tGameState
 {
 public:
+	void fn_004626c8();
 	virtual bool vfunction4();
 	virtual void vfunction6( int param_1 );
 	virtual char *vfunction13();
@@ -148,16 +155,22 @@ public:
 
 	// HYPOTHESIS: members not named here are not recovered; the object at 0x11c is of the class
 	// whose method 0x0046b995 tState_Skirmish also calls from this slot.
-	char				fUnknown_000c[0xc0];
+	// HYPOTHESIS: three more string values, assigned and bound by 0x004626c8.
+	tValueI<tString>	field_0x0c;
+	tValueI<tString>	field_0x4c;
+	tValueI<tString>	field_0x8c;
 	// HYPOTHESIS: a tValueI<tString> (0x00462854 assigns its string and notifies it).
 	tValueI<tString>	field_0xcc;
 	int					field_0x10c;
-	// 0x004628c9 stores the control fn_004d3446 returns here.
-	c_00468677_source *	field_0x110;
+	// HYPOTHESIS: a selectable list by the index at +0x114 and the notification at +0x10c.
+	tListBox_Select *	field_0x110;
 	fn_00462da4_Object *field_0x114;
 	const char *		field_0x118;
 	fn_0046b650_Object	field_0x11c;
-	char				fUnknown_0168[0x1c];
+	char				fUnknown_0168[0xc];
+	int					field_0x174;
+	int					field_0x178;
+	char				fUnknown_017c[8];
 	int					field_0x184;
 	char				fUnknown_0188[0x4];
 	fn_0045df74_Object	field_0x18c;
@@ -229,6 +242,27 @@ void tState_CustomizeMultiplayer::fn_004620cf( int param_1 )
 			fn_004d34e8( (long)g_00844700[i], (long)field_0x118, 1 );
 }
 
+// HYPOTHESIS: a member by the value objects it shares with fn_00462854.
+// FUNCTION: STARFLEETOP 0x004626c8
+void tState_CustomizeMultiplayer::fn_004626c8()
+{
+	for (const char **p = g_00844660; (int)p < (int)(g_00844660 + 10); p += 2)
+		fn_004d35e3( p[0], p[1], 0 );
+
+	field_0x0c = tString( "" );
+	field_0x4c = tString( "" );
+	field_0x8c = tString( "" );
+	field_0xcc = tString( "" );
+	fn_004d35ac( &field_0x0c, g_00844688[0] );
+	fn_004d35ac( &field_0x4c, g_00844688[1] );
+	fn_004d35ac( &field_0x8c, g_00844688[3] );
+	fn_004d35ac( &field_0xcc, g_00844688[4] );
+	fn_004d31b2( (long)"MapIcons", 0 );
+	fn_004d3340( "MapIcons" );
+	field_0x174 = (fn_0046abb9() - 640) / 2;
+	field_0x178 = (fn_0046abc5() - 480) / 2;
+}
+
 // HYPOTHESIS: a non-virtual member of this class (it lies among its members).
 // FUNCTION: STARFLEETOP 0x00462854
 void tState_CustomizeMultiplayer::fn_00462854( char *param_1, long param_2 )
@@ -244,25 +278,24 @@ void tState_CustomizeMultiplayer::fn_00462854( char *param_1, long param_2 )
 // FUNCTION: STARFLEETOP 0x004628c9
 void tState_CustomizeMultiplayer::fn_004628c9()
 {
-	field_0x110 = fn_004d3446( 0x10001 );
+	field_0x110 = (tListBox_Select *)fn_004d3446( 0x10001 );
 	fn_0060d7c6();
 	if (field_0x110)
 	{
-		field_0x110->vfunction50();
+		field_0x110->vfunction51();
 		void *entry;
 		for (entry = fn_0060e061( gObject_0092deb4->vfunction39(), 5, 0 ); entry; entry = fn_0060e061( gObject_0092deb4->vfunction39(), 5, entry ))
 		{
 			// HYPOTHESIS: the entry's class is not known; only the std::string at +0x14 is read (the
 			// pointer at +0x18, falling back to the string at 0x0079564c, is c_str()).
 			tString text( ((const std::string *)((char *)entry + 0x14))->c_str() );
-			field_0x110->vfunction54( text, -1, 0, -1 );
+			field_0x110->vfunction55( &text, -1, 0, -1 );
 		}
 		fn_004629b7();
-		if ((unsigned int)field_0x110->vfunction44() > 0)
+		if (field_0x110->vfunction45() > 0)
 		{
-			// The original passes 0 to this slot; c_00468677_source.h declares it without arguments.
-			field_0x110->vfunction69();
-			field_0x110->vfunction67( 1, 0 );
+			field_0x110->vfunction70( 0 );
+			field_0x110->vfunction68( true, 0 );
 			fn_00462c0f( 0 );
 		}
 	}
