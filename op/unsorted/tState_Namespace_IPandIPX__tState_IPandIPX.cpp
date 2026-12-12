@@ -22,6 +22,12 @@ int fn_0046abc5();
 #include "unsorted/tObject_0040ce21.h"
 void fn_004d3306( long arg1 );
 
+// HYPOTHESIS: screen name and descriptor, as in tState_GameConnections.
+extern const char *g_0084920c;
+extern char g_00849270[];
+// Reads a global flag, declared as a free function by tState_Tactical.
+bool fn_00434584();
+
 namespace tState_Namespace_IPandIPX
 {
 
@@ -30,6 +36,7 @@ namespace tState_Namespace_IPandIPX
 class tState_IPandIPX : public tGameState
 {
 public:
+	virtual bool vfunction2();
 	virtual bool vfunction4();
 	void fn_00474baa( tString &line, const char *text, int start, int end, bool center );
 	void fn_00474cb0();
@@ -42,12 +49,18 @@ public:
 
 	// HYPOTHESIS: members not named here are not recovered; the object at 0xd0 is of the class
 	// whose method 0x0046b995 tState_Skirmish also calls from this slot.
-	char				fUnknown_000c[4];
+	int					field_0x0c;
 	// HYPOTHESIS: assigned and bound like the next value.
 	tValueI<tString>	field_0x10;
 	// HYPOTHESIS: the string at +0x68 and the notification at +0x50 identify a value.
 	tValueI<tString>	field_0x50;
-	char				fUnknown_0090[0xc8 - 0x90];
+	// HYPOTHESIS: the string assigned "" in vfunction2, followed by a gap and the timer.
+	tString				field_0x90;
+	char				fUnknown_00b8[8];
+	int					field_0xc0;
+	bool				field_0xc4;
+	bool				field_0xc5;
+	char				fUnknown_00c6[2];
 	// HYPOTHESIS: a selectable list by the width call here and the selection in 0x00474887.
 	tListBox_Select		*field_0xc8;
 	const char *		field_0xcc;
@@ -55,6 +68,9 @@ public:
 	char				fUnknown_011c[0xc];
 	int					field_0x128;
 	int					field_0x12c;
+	bool				field_0x130;
+	char				fUnknown_0131[3];
+	int					field_0x134;
 };
 
 // HYPOTHESIS: returns the state's name.
@@ -62,6 +78,35 @@ public:
 char *tState_IPandIPX::vfunction13()
 {
 	return "IPandIPX";
+}
+
+// FUNCTION: STARFLEETOP 0x00473c8a
+bool tState_IPandIPX::vfunction2()
+{
+	static tObject_0040ce21 marker("who wants play");
+
+	field_0xc4 = false;
+	fn_00474cb0();
+	field_0xc8 = 0;
+	field_0xcc = g_0084920c;
+	fn_004d31ed( g_0084920c, 1, g_00849270, 640, 480 );
+	field_0xc5 = false;
+	field_0x0c = 0;
+	field_0x130 = true;
+	field_0xc0 = 500000;
+	field_0xc8 = (tListBox_Select *)fn_004d3446( 0x10004 );
+	field_0x50 = tString( "" );
+	field_0x90 = "";
+	field_0x134 = -1;
+	fn_004d3774( 0x1000d );
+	if (fn_00434584())
+	{
+		fn_00474db0( "JoinStatus", 6 );
+		tString text( field_0x50.m18 );
+		text += "\n";
+		field_0x50 = text;
+	}
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x00473df7
