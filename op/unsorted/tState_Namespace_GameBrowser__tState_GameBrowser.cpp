@@ -10,7 +10,7 @@
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_004D3143.h"
 
-#include "unsorted/tValueBase.h"
+#include "unsorted/tValueI.h"
 
 // HYPOTHESIS: six names at a stride of eight bytes, then two value names.
 extern const char *g_00844c64[];
@@ -21,12 +21,19 @@ extern const char *g_00844c90[];
 #include "unsorted/tObject_0040ce21.h"
 void fn_004d3306( long arg1 );
 
+// HYPOTHESIS: six pairs. The second column starts at g_00844c64.
+extern const char *g_00844c60[];
+bool fn_004d31b2( long arg1, long arg2 );
+int fn_0046abb9();
+int fn_0046abc5();
+
 namespace tState_Namespace_GameBrowser
 {
 
 class tState_GameBrowser : public tGameState
 {
 public:
+	void fn_00465f9e();
 	virtual bool vfunction4();
 	void fn_0046610d();
 	void fn_00464eb2();
@@ -38,7 +45,11 @@ public:
 
 	// HYPOTHESIS: members not named here are not recovered; the object is of the class whose
 	// method 0x0046b995 tState_Skirmish also calls from this slot.
-	char				fUnknown_000c[0xb4 - 0x0c];
+	char				fUnknown_000c[4];
+	// HYPOTHESIS: 0x00465f9e assigns the value and notifies it, then assigns the string.
+	tValueI<tString>	field_0x10;
+	tString				field_0x50;
+	char				fUnknown_0078[0xb4 - 0x78];
 	// HYPOTHESIS: four lists. Slot 50 clears each here and slot 54 adds text at 0x00464f13.
 	tListBox_Select *field_0xb4;
 	tListBox_Select *field_0xb8;
@@ -49,6 +60,9 @@ public:
 	std::vector< std::pair<void *, int> > field_0xc4;
 	const char *		field_0xd4;
 	fn_0046b650_Object	field_0x0d8;
+	char				fUnknown_0124[0xc];
+	int					field_0x130;
+	int					field_0x134;
 };
 
 // FUNCTION: STARFLEETOP 0x00464d49
@@ -102,6 +116,25 @@ void tState_GameBrowser::vfunction15(c_0046aa10_message *msg)
 		msg->id = 0x102;
 		break;
 	}
+}
+
+// HYPOTHESIS: 0x00464d4f passes the state. The tValueI constructors here build the two
+// allocated values, not the receiver (the screen offsets are at +0x130 and +0x134).
+// FUNCTION: STARFLEETOP 0x00465f9e
+void tState_GameBrowser::fn_00465f9e()
+{
+	for (const char **p = g_00844c60; (int)p < (int)(g_00844c60 + 12); p += 2)
+		fn_004d35e3( p[0], p[1], 0 );
+
+	field_0x10 = tString( "" );
+	field_0x50 = tString( "" );
+	fn_004d35ac( &field_0x10, g_00844c90[1] );
+	fn_004d35ac( new tValueI<tString>, "GameDetailsTitle" );
+	fn_004d35ac( new tValueI<tString>, "GameDetails" );
+	fn_004d31b2( (long)"MapIcons", 0 );
+	fn_004d3340( "MapIcons" );
+	field_0x130 = (fn_0046abb9() - 640) / 2;
+	field_0x134 = (fn_0046abc5() - 480) / 2;
 }
 
 // HYPOTHESIS: the browser releases the value objects it registered at 0x00465f9e.
