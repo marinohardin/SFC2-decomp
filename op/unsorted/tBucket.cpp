@@ -1,4 +1,10 @@
 #include "unsorted/tVisObject.h"
+#include "Tiger/tsay.h"
+
+extern tSay g_00c693a0;
+extern unsigned char g_00c69414;
+// HYPOTHESIS: the release build folds this diagnostic into a shared ret at 0x006c9980.
+void fn_006c9980( const char *message );
 
 // 0x006947c9 reads this limit to size the array allocated at 0x006947d4.
 // 0x006995b0 uses the same limit for an unsigned index check.
@@ -266,6 +272,32 @@ tPoint tBucket::fn_00699320()
     case 6: point = fn_00699290(); break;
     }
     return point;
+}
+
+// FUNCTION: STARFLEETOP 0x006993b0
+int tBucket::fn_006993b0( int* remaining )
+{
+    if ( !field_08 )
+    {
+        if ( !g_00c69414 )
+        {
+            const char* message = "bucket was not allocated\n";
+            fn_006c9980( message );
+            g_00c693a0.mSay( message );
+        }
+        return 0;
+    }
+
+    field_04 = 0;
+    unsigned int i = 0;
+    while ( i < g_00884024 && *remaining > 0 )
+    {
+        field_08[field_04] = fn_00699320();
+        ++field_04;
+        ++i;
+        --*remaining;
+    }
+    return 2;
 }
 
 // FUNCTION: STARFLEETOP 0x00699440
