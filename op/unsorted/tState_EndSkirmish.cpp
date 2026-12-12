@@ -48,6 +48,17 @@ tState_EndSkirmish::tState_EndSkirmish()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00495fb6
+void tState_EndSkirmish::vfunction20()
+{
+	int i;
+	for ( i = 0; i < 8; i++ )
+		fn_004d35e3( g_0084eb28[i][0], g_0084eb28[i][1], 0 );
+
+	for ( i = 0; i < 8; i++ )
+		fn_004d35ac( new tValueI<tString>, g_0084eb68[i] );
+}
+
 // FUNCTION: STARFLEETOP 0x00496040
 void tState_EndSkirmish::vfunction21()
 {
