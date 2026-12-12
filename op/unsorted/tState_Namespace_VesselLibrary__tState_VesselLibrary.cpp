@@ -1,4 +1,5 @@
 #include "unsorted/tGameState.h"
+#include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tValueBase.h"
 
@@ -24,6 +25,7 @@ namespace tState_Namespace_VesselLibrary { class tState_VesselLibrary : public t
 {
 public:
 	virtual char *vfunction13();	// slot 12
+	virtual void vfunction15( c_0046aa10_message *msg );	// slot 14
 	void fn_00489946();
 	void fn_00489973();
 	int fn_004899d0( int control );
@@ -88,6 +90,20 @@ int tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_004899d0( int contr
 		return -1;
 	}
 }
+// FUNCTION: STARFLEETOP 0x0048a322
+void tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction15( c_0046aa10_message *msg )
+{
+	switch ( msg->m_04 )
+	{
+	case 0x103:
+		msg->id = 0x104;
+		break;
+	case 0x102:
+		msg->id = 0x105;
+		break;
+	}
+}
+
 // 0x0048a59c maps inputs 0 through 8 to arguments 0, 0, 1, 2, 3, 7, 6, 4, 5. The cases follow ascending target addresses.
 // FUNCTION: STARFLEETOP 0x0048a55f
 void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a55f( int value )
