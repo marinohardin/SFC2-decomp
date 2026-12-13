@@ -1,6 +1,12 @@
-# SFC2 Decomp Intelligence v2.3
+# SFC2 Decomp Intelligence v2.6
 
 For a maintainer-approved in-tree trial, use `TOOL=tools/intelligence` from the repository root in place of the standalone path below. Leave generated data outside the repository. [Example agent guidance](AGENTS.example.md) is inactive until explicitly adopted.
+
+See [direct-call declaration review](V26.md) for the optional manifest and source check.
+
+See [history and boundary review](V25.md) for optional preflight checks.
+
+See [large-function research](V24.md) for dependency maps, optional receiver hints and planner comparisons.
 
 Read [the review and planning guide](V23.md) for private upgrades, indirect call analysis, revision-specific outcomes, verification and owner decisions. The exchange format is unchanged.
 
@@ -14,7 +20,7 @@ Local research companion for [SFC2-decomp](https://github.com/marinohardin/SFC2-
 
 ## Quick start
 
-Use Python 3.10 or newer with SQLite, Git and a clean, trusted SFC2 checkout. Use an integration revision you trust because the importer runs the checkout's own Python modules. Do not run against an untrusted submission. Keep private output and standalone installations outside the source checkout. Examples use a POSIX shell with working directory set to the checkout root. On Windows use equivalent paths and python. No pip installation is required.
+Use Python 3.10 or newer with SQLite, Git and a clean, trusted SFC2 checkout. Use an integration revision you trust because the importer runs the checkout's own Python modules. Do not run against an untrusted submission. Keep both the unpacked tool folder and private output outside the source checkout. Examples use a POSIX shell with working directory set to the checkout root. On Windows use equivalent paths and python. No pip installation is required.
 
 ```sh
 TOOL=../intelligence
@@ -30,7 +36,7 @@ The first run creates a private SQLite database and Dashboard.md. The source-onl
 
 With an authenticated GitHub CLI supporting gh api --paginate --slurp, add --github to update.py to read public issue and PR metadata. The snapshot stores author, title, labels, status, timestamps and the bodies of claim or reserved issues. Each fetch creates a private snapshot. The issue timestamp in the dashboard is the snapshot file modification time, not a freshness guarantee. Refresh before choosing work and run the official tools again.
 
-For the local call graph use GNU objdump with i386 PE support (Linux or WSL is suitable) and your own installed Orion Pirates 2.5.5.2 executable. --exe reads the file only after checking its identity before decoding. No install files are copied. The graph file contains address-level call relationships and tool identity. Keep it private. A split Windows/WSL installation can run calls.py once in WSL and the other commands on Windows. Use exactly the same catalogue file including line endings.
+For the local call graph use GNU objdump with i386 PE support (Linux or WSL is suitable) and your own installed Orion Pirates 2.6.5.2 executable. --exe reads the file only after checking its identity before decoding. No install files are copied. The graph file contains address-level call relationships and tool identity. Keep it private. A split Windows/WSL installation can run calls.py once in WSL and the other commands on Windows. Use exactly the same catalogue file including line endings.
 
 ```sh
 python3 -B "$TOOL/update.py" "$DATA" --github --exe "$GAME/StarFleetOP.exe"

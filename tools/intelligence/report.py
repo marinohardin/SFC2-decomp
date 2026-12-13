@@ -193,8 +193,8 @@ def dashboard(db):
     o = overview(db)
     inv,p,c,g,h,s = (o[k] for k in ('inventory','pending','candidates','graph','history','sources'))
     snapshot = o['issue_snapshot'] or 'Unavailable. Ignore reservation-dependent figures.'
-    lines = ['---','title: SFC2 Decomp Intelligence','version: 2.3','tags: [sfc2, decomp, research]','---',
-        MARK,'# SFC2 Decomp Intelligence v2.3','',f"Source revision `{o['base']}`",
+    lines = ['---','title: SFC2 Decomp Intelligence','version: 2.6','tags: [sfc2, decomp, research]','---',
+        MARK,'# SFC2 Decomp Intelligence v2.6','',f"Source revision `{o['base']}`",
         f"Reservation snapshot saved {snapshot}",'',
         '> [!warning] Planning evidence only',
         '> Recheck the live claim list before reserving. Calls show dependencies to inspect. They cannot establish eligibility or predict matches.',
