@@ -6,6 +6,10 @@
 #include "unsorted/tShipSystemsFighter.h"
 #include "unsorted/tSensorGroupSystem.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: the types; the original loads the float at 0x007959cc and pops two dword
 // arguments it does not read.
@@ -121,6 +125,21 @@ void tShipSystemsFighter::vfunction153()
         m08 = m04;
         m04 = 0;
     }
+}
+
+// HYPOTHESIS: m6ec is the owning ship; the dword at m5c4 + 0x30 (+0x5f4) is a ship system.
+// FUNCTION: STARFLEETOP 0x004453b7
+bool tShipSystemsFighter::vfunction17()
+{
+    if ( g_008e1060.fn_004235fa( ((tEntity*)m6ec)->fID ) )
+    {
+        tIndividualShipSystem* system = ((tIndividualShipSystem**)m5c4)[12];
+        if ( system != 0 && system->vfunction56() < 1 )
+        {
+            return true;
+        }
+    }
+    return false;
 }
 
 // FUNCTION: STARFLEETOP 0x0044543a
