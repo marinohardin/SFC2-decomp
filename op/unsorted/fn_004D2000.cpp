@@ -71,9 +71,9 @@ void fn_004d216d_iter::fn_004d216d()
     }
     m00 = y;
 }
-
 #include "Common/Thread/Optex.h"
-
+// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw() (as in unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp); two lines keep the line numbers.
+inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }
 // HYPOTHESIS: the SDK's tSingleAccessWrapper<std::vector<int> > (declared only inside
 // unsorted/tClientCharacter.cpp); this is its destructor, Delete (0x0042cc05) then the optex member.
 class tSingleAccessWrapper_vector
