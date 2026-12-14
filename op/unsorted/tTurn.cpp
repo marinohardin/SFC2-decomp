@@ -34,3 +34,11 @@ void tTurn::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
 
 	*SQL << fField48 << " )";
 }
+
+// FUNCTION: STARFLEETOP 0x0054169d
+void tTurn::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
+{
+	tDatabaseObject::SQLFillUpdateStream( SQL, lastOne );
+
+	*SQL << "Turn=" << fField48;
+}
