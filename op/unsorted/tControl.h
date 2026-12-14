@@ -24,6 +24,7 @@ public:
 	// 0x004c0861: calls 0x00686060, then the members' destructors (tMachine 0x0067f490).
 	virtual ~tControl();
 	virtual int vfunction20();	// 0x004c08f9
+	virtual void vfunction21( int n );	// 0x004c08fd
 	// 0x00685c40 (ret 4): HYPOTHESIS: loads the control from its asset, as tVisObject's slot 37.
 	virtual void vfunction37( tAsset *asset );
 	// 0x004c0907: hands the control and both values to field_74 (0x0067f090); slots 12 and 13

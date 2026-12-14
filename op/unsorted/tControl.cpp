@@ -17,3 +17,9 @@ int tControl::vfunction20()
 {
 	return field_70;
 }
+
+// FUNCTION: STARFLEETOP 0x004c08fd
+void tControl::vfunction21( int n )
+{
+	field_70 = n;
+}
