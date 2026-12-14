@@ -10,11 +10,39 @@
 
 #include "unsorted/tESG2.h"
 #include "unsorted/tEntity.h"
+#include "unsorted/tAntiDroneRack.h"
+#include "unsorted/fn_0040ce21_type.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tValueBase.h"
+#include "unsorted/fn_0090bed8_type.h"
 
 extern tEntity *g_008e1090[];
+extern float g_007969c0;	// 5.0f
+extern float g_007a6da0;	// 1.5f
 
 // HYPOTHESIS: the integers at +0x470 are entity IDs, -1 when empty. Slot 17 of the entity
 // returns its kind and slot 4 removes it.
+
+// HYPOTHESIS: one float for each of the four values slot 151 returns.
+extern float g_008562f4[];
+
+// HYPOTHESIS: the ship slot 33 returns is an entity; its slot 14 returns a float.
+// FUNCTION: STARFLEETOP 0x004dc200
+float tESG2::vfunction155()
+{
+	tEntity *ship = (tEntity *)vfunction33();
+	if (ship != 0)
+	{
+		return ship->vfunction14() + g_008562f4[vfunction151()];
+	}
+	return g_008562f4[vfunction151()];
+}
+
+// FUNCTION: STARFLEETOP 0x004dc23e
+float tESG2::vfunction154()
+{
+	return g_008562f4[vfunction151()];
+}
 
 // FUNCTION: STARFLEETOP 0x004dc24e
 void tESG2::fn_004dc24e(int aIndex)
@@ -31,10 +59,79 @@ void tESG2::fn_004dc24e(int aIndex)
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004dc297
+tESG2::tESG2(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("Extra Special Guy!");
+	field_f8 = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	for (int i = 0; i < 4; i++)
+	{
+		field_480[i] = 0.0f;
+		field_490[i] = 0.0f;
+		field_4d0[i] = 0.0f;
+		field_4b0[i] = 0;
+		field_4a0[i] = 0;
+		field_470[i] = -1;
+	}
+	field_4c8 = 0;
+	field_4c0 = 0;
+	field_4cc = 0;
+	fn_004dc62d();
+	tESG2::vfunction148();
+	field_4f1 = 0;
+	field_4e8 = 0.0;
+	field_4f0 = 0;
+	field_4e0 = 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x004dc382
+// FUNCTION: STARFLEETOP 0x004dc39e
+tESG2::~tESG2()
+{
+	for (int i = 0; i < 4; i++)
+	{
+		fn_004dc24e(i);
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004dc3e2
+void tESG2::vfunction102()
+{
+	if (vfunction106() < 2)
+	{
+		field_480[1] = g_007a6da0;
+		field_4a0[1] = 0;
+		field_490[1] = 0.0f;
+	}
+	if (vfunction106() == 0)
+	{
+		field_480[0] = g_007a6da0;
+		field_4a0[0] = 0;
+		field_490[0] = 0.0f;
+	}
+	// HYPOTHESIS: field_2c is the ship's tShipSystems, as in tESG2::vfunction80; slot 131's
+	// tMinMaxFloat holds the value capped here.
+	int count = ((tShipSystems *)field_2c)->vfunction139();
+	tMinMaxFloat *value = ((tShipSystems *)field_2c)->vfunction131();
+	float limit = count * g_007969c0;
+	if (*value > limit)
+	{
+		((tShipSystems *)field_2c)->vfunction130(limit);
+	}
+}
+
 // HYPOTHESIS: the ESG weapon's counterpart of tPhaserBank's 0x004e20f4; the integer at +0x4c4
 // is one more than field_104.
 
-
+// FUNCTION: STARFLEETOP 0x004dc479
+void tESG2::vfunction63()
+{
+	field_45 = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x004dc62d
 void tESG2::fn_004dc62d()
@@ -49,6 +146,25 @@ void tESG2::fn_004dc62d()
 	field_2c->vfunction132();
 }
 
+// FUNCTION: STARFLEETOP 0x004dc6b5
+void tESG2::vfunction105(int param_1)
+{
+	tBaseWeapon::vfunction105(param_1);
+	fn_004dc62d();
+}
+
+// FUNCTION: STARFLEETOP 0x004dc6cc
+float tESG2::vfunction74(float param_1, float param_2)
+{
+	float limit = vfunction70();
+	float amount = limit < param_1 ? limit : param_1;
+	// HYPOTHESIS: field_2c is the ship's tShipSystems, as in tESG2::vfunction80.
+	((tShipSystems *)field_2c)->vfunction128(g_0090bed8.fn_00518603() * amount * param_2);
+	fn_004dd438(param_2);
+	fn_004dd269();
+	return param_1 - amount;
+}
+
 // FUNCTION: STARFLEETOP 0x004dc734
 void tESG2::fn_004dc734()
 {
@@ -61,4 +177,28 @@ void tESG2::fn_004dc734()
             field_490[i] = 0.0f;
         }
     }
+}
+
+// FUNCTION: STARFLEETOP 0x004dc759
+float tESG2::vfunction70()
+{
+	int banks = vfunction106();
+	// HYPOTHESIS: field_2c is the ship's tShipSystems, as in tESG2::vfunction102.
+	int count = ((tShipSystems *)field_2c)->vfunction139();
+	if (banks <= 1e-05)
+	{
+		return 0.0f;
+	}
+	if (*((tShipSystems *)field_2c)->vfunction131() >= count * g_007969c0)
+	{
+		return 0.0f;
+	}
+	return *((tShipSystems *)field_2c)->vfunction126() * (int)(banks * g_007969c0);
+}
+
+// HYPOTHESIS: tESG2's slot 142 holds this body too (the linker folded the two).
+// FUNCTION: STARFLEETOP 0x004dc7da
+float tAntiDroneRack::vfunction142(char, unsigned char)
+{
+	return 0.0f;
 }

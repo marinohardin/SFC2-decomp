@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0045B000.cpp
-// Functions: 0x0045b267 to 0x0045b962, 8 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/kNetMsg_CreatePhysicalEntity.h"
+
+// FUNCTION: STARFLEETOP 0x0045b267
+const tNetMsg::tMapItem *kNetMsg_CreatePhysicalEntity::mGetMap(void) const
+{
+	static tNetMsg::tMapItem map[] =
+	{
+		MAKE_NMMI(kNetMsg_CreatePhysicalEntity, field_0x4),
+		MAKE_NMMI(kNetMsg_CreatePhysicalEntity, field_0x8),
+		MAKE_NMMI(kNetMsg_CreatePhysicalEntity, field_0xc),
+		{	0, 0	}	// Terminator
+	};
+	return(map);
+}

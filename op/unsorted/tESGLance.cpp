@@ -1,6 +1,102 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tESGLance.cpp
-// Functions: 0x004ddddd to 0x004de02c, 11 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tESGLance.cpp: tESGLance's members (original file unknown).
+// Evidence:  class (functions of this class outside every evidenced unit)
+
+#include "unsorted/tESGLance.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+
+// HYPOTHESIS: the table passed with its entry count, of the same kind as tPhaserBank's tables.
+extern const float g_0085640c[];
+
+// HYPOTHESIS: two constant floats, copied into the lance by 0x004ddf45.
+extern const float g_007a7048;
+extern const float g_007a704c;
+
+// HYPOTHESIS: a third constant float after them (4.0), read by 0x004ddfec.
+extern const float g_007a7050;
+
+// HYPOTHESIS: a constant float, returned by 0x004de023.
+extern const float g_007961ac;
+
+// HYPOTHESIS: the member of the 0x148 object that 0x004d6fd4 is, declared as its unit
+// defines it.
+void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
+
+// HYPOTHESIS: declared as the symbol table has 0x0050bfaa. The original loads the 0x148 object
+// into ecx before this call, so it is probably a member of that object.
+void fn_0050bfaa(void);
+
+// FUNCTION: STARFLEETOP 0x004ddee6
+void tESGLance::vfunction148()
+{
+	// MATCH-ONLY: the cast passes the 0x148 object in ecx to the symbol the table names.
+	((void (__fastcall*)(fn_004e2895_field148_type*))fn_0050bfaa)(&field_148);
+	// MATCH-ONLY: the cast; 0x004d6fd4 is claimed as a __fastcall free function.
+	fn_004d6fd4((fn_004d77ec_type*)&field_148);
+	field_148.fn_004d6f22(g_0085640c, 2);
+}
+
+// FUNCTION: STARFLEETOP 0x004ddf0b
+int tESGLance::vfunction133()
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	if (field_f4 < 70.0f)
+		return 0;
+	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x004ddf45
+void tESGLance::vfunction65(char param_1)
+{
+	field_fc = param_1;
+	field_38 = g_007a7048;
+	field_d4 = g_007a704c;
+	vfunction124(field_e8);
+}
+
+// FUNCTION: STARFLEETOP 0x004ddfb9
+float tESGLance::vfunction143(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+	return 4.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x004ddfec
+float tESGLance::vfunction142(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+	return g_007a7050;
+}
+
+// FUNCTION: STARFLEETOP 0x004de01f
+int tESGLance::fn_004de01f()
+{
+	return 0x10;
+}
+
+// FUNCTION: STARFLEETOP 0x004de023
+float tESGLance::vfunction118(unsigned char param_1)
+{
+	return g_007961ac;
+}
+
+// FUNCTION: STARFLEETOP 0x004de02c
+float tESGLance::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+	return g_007961ac;
+}
+
+// FUNCTION: STARFLEETOP 0x004df93d
+bool tESGLance::vfunction134()
+{
+	return field_3c >= field_38 && field_10 > 0 && vfunction64();
+}
+
+// FUNCTION: STARFLEETOP 0x004eb3bf
+char tESGLance::vfunction140()
+{
+	return field_110;
+}
