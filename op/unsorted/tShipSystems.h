@@ -34,10 +34,10 @@ public:
     virtual void vfunction14() = 0;
     virtual void vfunction15() = 0;
     virtual void vfunction16() = 0;
-    virtual void vfunction17() = 0;
+    virtual bool vfunction17() = 0;
     virtual void vfunction18() = 0;
     virtual void vfunction19() = 0;
-    virtual void vfunction20() = 0;
+    virtual void vfunction20( int param_1 ) = 0;
     virtual void vfunction21() = 0;
     virtual float vfunction22( float param_1 ) = 0;
     virtual float vfunction23( float param_1 ) = 0;
@@ -138,7 +138,7 @@ public:
     virtual float vfunction118() = 0;
     virtual void vfunction119() = 0;
     virtual float vfunction120() = 0;
-    virtual void vfunction121() = 0;
+    virtual float vfunction121() = 0;
     virtual void vfunction122() = 0;
     virtual tMinMaxFloat* vfunction123() = 0;
     virtual float vfunction124() = 0;
@@ -157,14 +157,14 @@ public:
     // HYPOTHESIS: the return type; tShipSystemsExt returns a float member.
     virtual float vfunction134() = 0;
     virtual void vfunction135() = 0;
-    virtual void vfunction136() = 0;
+    virtual float vfunction136() = 0;
     virtual void vfunction137() = 0;
     virtual float vfunction138() = 0;
     virtual int vfunction139() = 0;
     virtual int vfunction140() = 0;
     virtual void vfunction141() = 0;
-    virtual void vfunction142() = 0;
-    virtual void vfunction143() = 0;
+    virtual int vfunction142() = 0;
+    virtual char vfunction143() = 0;
     virtual void vfunction144() = 0;
     virtual void vfunction145() = 0;
     virtual int vfunction146(int, int) = 0;
@@ -176,21 +176,21 @@ public:
     virtual int* vfunction152( int* param_1 ) = 0;
     virtual void vfunction153() = 0;
     virtual void vfunction154( int param_1 ) = 0;
-    virtual void vfunction155() = 0;
+    virtual int vfunction155() = 0;
     virtual void vfunction156() = 0;
     virtual int* vfunction157(int) = 0;
     virtual void vfunction158() = 0;
     virtual char vfunction159(int) = 0;
     virtual void vfunction160() = 0;
     virtual void vfunction161() = 0;
-    virtual void vfunction162() = 0;
+    virtual void vfunction162( short param_1 ) = 0;
     virtual void vfunction163() = 0;
     virtual void vfunction164() = 0;
     virtual int vfunction165() = 0;
     virtual void vfunction166( int param_1 ) = 0;
     virtual void vfunction167() = 0;
     virtual void vfunction168() = 0;
-    virtual void vfunction169() = 0;
+    virtual void vfunction169( int param_1 ) = 0;
 };
 
 #endif	// tShipSystems_h
