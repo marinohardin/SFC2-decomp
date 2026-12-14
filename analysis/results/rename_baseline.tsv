@@ -129,3 +129,5 @@ address	base symbol	new symbol
 # 0x005fb0e4: the tree destructor calls 0x005fb259, the range erase of the int-to-string tree, so it is that tree's destructor, not the int-to-vector one's.
 0x005fb0e4	??1?$_Tree@HU?$pair@$$CBHV?$vector@HV?$allocator@H@std@@@std@@@std@@U_Kfn@?$map@HV?$vector@HV?$allocator@H@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@std@@QAE@XZ	??1?$_Tree@HU?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@U_Kfn@?$map@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
 0x004f3c7d	?fn_004f3c7d@tFx_Fissure@@QAEMXZ	?vfunction14@tFx_Fissure@@UAEMXZ
+0x004dc24e	?fn_004dc24e@@YIXPADHH@Z	?fn_004dc24e@tESG2@@QAEXH@Z
+0x004dc734	?fn_004dc734@@YIXPAD@Z	?fn_004dc734@tESG2@@QAEXXZ
