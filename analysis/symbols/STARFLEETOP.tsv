@@ -12845,7 +12845,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b5a32	function	fn_005b5a32					none
 0x005b5a9e	function	fn_005b5a9e					none
 0x005b5ae0	function	fn_005b5ae0					none
-0x005b6050	function	tGFItem::GetName	tGFItem				sdk
+0x005b6050	function	tGFItem::GetName	tGFItem	?GetName@tGFItem@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	claim		sdk
 0x005b6086	function	fn_005b6086					none
 0x005b60fe	function	fn_005b60fe					none
 0x005b613a	function	fn_005b613a					none
