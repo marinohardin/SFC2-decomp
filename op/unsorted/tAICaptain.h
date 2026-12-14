@@ -98,6 +98,7 @@ class tAIShieldReinforcementOfficer : public tAIOfficer, public tExtraEnergyRequ
 {
 public:
 	tAIShieldReinforcementOfficer(int aShipID);
+	virtual ~tAIShieldReinforcementOfficer();
 	// HYPOTHESIS: slot 2 (0x0051ab80): calls 0x0051abd6 with the selector while the officer
 	// is on (+0x8), the target exists and lies within the range at +0xc.
 	virtual void vfunction2(int *param_1, int param_2);

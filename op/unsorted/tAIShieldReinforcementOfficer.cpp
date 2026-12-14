@@ -3,6 +3,20 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/tAICaptain.h"
+#include "unsorted/tState_Tactical.h"
+
+// FUNCTION: STARFLEETOP 0x0051aaea
+// FUNCTION: STARFLEETOP 0x0051ab2f
+tAIShieldReinforcementOfficer::~tAIShieldReinforcementOfficer()
+{
+	// MATCH-ONLY: a pointer member at +0x20, read by offset. The object is 0x24 bytes, but
+	// declaring the members in tAICaptain.h lowers tAICaptain's constructor's partial score
+	// (10.02% to 9.95%); declare them there once that constructor is closer to the original.
+	// HYPOTHESIS: the type, from its destructor at 0x004afa40.
+	delete *(fn_004afa40_Array **)((char *)this + 0x20);
+}
+
 // FUNCTION: STARFLEETOP 0x0051ac5b
 long __stdcall fn_0051ac5b(long facing)
 {
