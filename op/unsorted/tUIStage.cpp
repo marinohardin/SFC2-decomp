@@ -14,3 +14,9 @@ void fn_004d3dc2(char* aDest)
 {
 	fn_007364c0(aDest, g_00855798);
 }
+
+// FUNCTION: STARFLEETOP 0x004d3dd3
+void fn_004d3dd3(char* aDest)
+{
+	fn_007364c0(aDest, "./Assets/Sprites/sprites.q3");
+}
