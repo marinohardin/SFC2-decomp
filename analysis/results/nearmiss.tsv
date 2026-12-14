@@ -31,8 +31,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004158c1	tEntityShip::~tEntityShip	unsorted/tEntityShip.cpp	structural	3.855	497	0	
 0x004162b9	tEntityShip::vfunction4	unsorted/tEntityShip.cpp	structural	82.097	59	0	
 0x00416a0e	tEntityShip::vfunction26	unsorted/tEntityShip.cpp	structural	23.668	190	0	
-0x00416d75	tEntityShip::vfunction32	unsorted/tEntityShip.cpp	structural	99.944	1	0	
-0x00416db7	tEntityShip::vfunction74	unsorted/tEntityShip.cpp	structural	99.980	1	0	
 0x0041e79a	tEntity_Seeker::vfunction26	unsorted/tEntity_Seeker.cpp	order	95.969	6	0	
 0x0041ef62	tNetMsg_kCreateSeekerAtPoint::~tNetMsg_kCreateSeekerAtPoint	unsorted/tNetMsg_kCreateSeekerAtPoint.cpp	structural	94.623	11	0	
 0x0042192f	tEntityControlShip::tEntityControlShip	unsorted/tEntityControlShip.cpp	structural	11.143	262	0	
@@ -58,7 +56,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00429d06	FUN_00429d06	unsorted/tClientCharacter.cpp	reference-only	99.969	1	3	unnamed: no symbol yet at 0x006fd600
 0x00429f0d	tClientCharacter::vfunction2	unsorted/tClientCharacter.cpp	structural	1.066	421	0	
 0x0042a165	tClientCharacter::vfunction3	unsorted/tClientCharacter.cpp	structural	0.000	345	0	
-0x0042a7bf	FUN_0042a7bf	unsorted/fn_0042A000.cpp	structural	83.679	12	0	
 0x0042c6da	FUN_0042c6da	unsorted/fn_0042C000.cpp	structural	54.750	12	0	
 0x0042c72f	FUN_0042c72f	unsorted/fn_0042C000.cpp	structural	54.750	12	0	
 0x0042c75e	FUN_0042c75e	unsorted/fn_0042C000.cpp	structural	50.294	11	0	
@@ -79,6 +76,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0043f023	FUN_0043f023	unsorted/tSensorGroupSystem.cpp	structural	84.656	57	0	
 0x0044140c	tShieldGroup::vfunction89	unsorted/tShieldGroup.cpp	structural	94.855	71	0	
 0x00444046	tShipSystemsFighter::tShipSystemsFighter	unsorted/tShipSystemsFighter.cpp	structural	5.878	789	0	
+0x00445042	tShipSystemsFighter::vfunction112	unsorted/fn_00445000.cpp	structural	86.333	3	0	
 0x0044715d	FUN_0044715d	unsorted/fn_00447000.cpp	registers	99.722	3	0	
 0x004472bc	FUN_004472bc	unsorted/fn_00447000.cpp	registers	99.808	2	0	
 0x00448235	tShipSystemsExt::tShipSystemsExt	unsorted/tShipSystemsExt.cpp	structural	61.900	279	0	
@@ -86,6 +84,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0044cdbc	tShipSystemsExt::vfunction130	unsorted/fn_0044C000.cpp	structural	81.083	9	0	
 0x0044e844	tShuttleBaySystem::~tShuttleBaySystem	unsorted/tShuttleBaySystem.cpp	reference-only	99.957	1	1	unnamed: no symbol yet at 0x005f762d
 0x0044ea7e	FUN_0044ea7e	unsorted/tShuttleBaySystem.cpp	structural	79.815	44	0	
+0x00451f47	tStoresState::~tStoresState	unsorted/tStoresState.cpp	reference-only	99.875	1	1	unnamed: no symbol yet at 0x005f762d
 0x00453471	tIndividualShipSystem::~tIndividualShipSystem	unsorted/tIndividualShipSystem.cpp	structural	83.077	6	0	
 0x00454291	tIndividualShipSystemList::vfunction32	unsorted/tIndividualShipSystemList.cpp	structural	99.333	2	0	
 0x0045860b	FUN_0045860b	unsorted/fn_00458000.cpp	structural	65.870	10	0	
@@ -124,19 +123,19 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004b9a3a	tState_Namespace_Tactical::tState_Tactical::vfunction9	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	structural	3.815	477	0	
 0x004bd443	FUN_004bd443	unsorted/fn_004BD43E.cpp	structural	91.771	12	0	
 0x004befa2	tRadioGroup::tRadioGroup	unsorted/tRadioGroup.cpp	structural	6.939	96	0	
+0x004c0861	tControl::~tControl	unsorted/tControl.cpp	structural	0.000	22	0	
 0x004c71fc	tListBox_Select::vfunction44	unsorted/tListBox_Select.cpp	structural	17.276	523	0	
 0x004c7ca6	tScrollBarButton::tScrollBarButton	unsorted/fn_004C7B45.cpp	structural	89.200	3	0	
 0x004c7cf2	tPushBtn::~tPushBtn	unsorted/fn_004C7B45.cpp	structural	91.056	3	0	
 0x004c8780	tScrollBar::vfunction37	unsorted/tScrollBar.cpp	reference-only	99.971	1	1	unnamed: no symbol yet at 0x006c9980
+0x004ce6f1	t2DMapControl::~t2DMapControl	unsorted/t2DMapControl.cpp	structural	56.172	18	0	
 0x004d0ab3	FUN_004d0ab3	unsorted/tSFCPlayer.cpp	structural	22.812	48	0	
 0x004d158a	tSFCPlayer::vfunction17	unsorted/tSFCPlayer.cpp	structural	70.192	27	0	
-0x004d21a8	FUN_004d21a8	unsorted/fn_004D2000.cpp	structural	54.750	12	0	
-0x004d21d7	FUN_004d21d7	unsorted/fn_004D2000.cpp	structural	54.750	12	0	
 0x004d269b	FUN_004d269b	unsorted/fn_004D2000.cpp	structural	27.194	67	0	
 0x004d82fb	tBaseWeapon::vfunction74	unsorted/tBaseWeapon.cpp	structural	56.324	225	0	
 0x004d87e3	FUN_004d87e3	unsorted/tBaseWeapon.cpp	structural	42.482	101	0	
 0x004db152	FUN_004db152	unsorted/tDroneRack.cpp	structural	1.932	80	0	
-0x004dc62d	FUN_004dc62d	unsorted/fn_004DC200.cpp	structural	93.659	3	0	
+0x004dc8d0	tESG2::vfunction114	unsorted/tESG2.cpp	structural	63.048	51	0	
 0x004de41d	tFusionCannon::vfunction124	unsorted/tFusionCannon.cpp	order	92.857	2	0	
 0x004e0094	tHeavyPhotonTube::vfunction124	unsorted/tHeavyPhotonTube.cpp	order	92.857	2	0	
 0x004e04e2	tHeavyPhotonTube::vfunction142	unsorted/tHeavyPhotonTube.cpp	structural	63.519	12	0	
@@ -159,6 +158,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00509aaf	FUN_00509aaf	unsorted/fn_0050975F.cpp	structural	76.471	6	0	
 0x00509e09	FUN_00509e09	unsorted/fn_0050975F.cpp	structural	49.286	11	0	
 0x0050a3b0	tHUDText_Base::scalar_deleting_destructor	unsorted/tHUDText_Base.cpp	structural	5.333	17	0	
+0x0050bc96	tBasicFileCache::vfunction11	unsorted/tBasicFileCache.cpp	structural	88.864	8	0	
 0x0050bf7e	FUN_0050bf7e	unsorted/fn_0050BF7E.cpp	structural	74.600	6	0	
 0x0050cec5	FUN_0050cec5	unsorted/fn_0050CAB5.cpp	structural	55.120	15	0	
 0x0050e7f1	ParseSFCSoundTable::vfunction2	unsorted/ParseSFCSoundTable.cpp	structural	91.375	6	0	
@@ -215,7 +215,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0053a7d1	FUN_0053a7d1	unsorted/tMetaMapHex.cpp	structural	83.137	9	0	
 0x0053d944	tTeamSlot::~tTeamSlot	unsorted/tTeamSlot.cpp	structural	56.417	16	0	
 0x0054313e	FUN_0054313e	unsorted/fn_00543000.cpp	structural	60.000	2	0	
-0x00543294	FUN_00543294	unsorted/fn_00543000.cpp	structural	75.543	15	0	
 0x00543c70	tServCharacter::vfunction6_for_tAllocatedClass	unsorted/fn_00543000.cpp	structural	99.964	4	0	
 0x00544f0f	tAuctionItem::vfunction6_for_tAllocatedClass	unsorted/tAuctionItem.cpp	reference-only	99.929	2	2	unnamed: no symbol yet at 0x006fd600
 0x00545084	tAuctionItem::vfunction7_for_tAllocatedClass	unsorted/tAuctionItem.cpp	reference-only	99.930	2	2	unnamed: no symbol yet at 0x006fd600
@@ -280,10 +279,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005e8140	FUN_005e8140	unsorted/fn_005E8000.cpp	structural	17.545	31	0	
 0x005e8376	FUN_005e8376	unsorted/fn_005E8000.cpp	structural	2.336	147	0	
 0x005e89fd	FUN_005e89fd	unsorted/fn_005E8000.cpp	structural	83.571	17	0	
-0x005ea7f8	FUN_005ea7f8	unsorted/fn_005EA000.cpp	structural	54.750	12	0	
-0x005ea858	FUN_005ea858	unsorted/fn_005EA000.cpp	structural	54.750	12	0	
-0x005ea978	FUN_005ea978	unsorted/fn_005EA000.cpp	structural	50.294	11	0	
-0x005ea9a3	FUN_005ea9a3	unsorted/fn_005EA000.cpp	structural	50.294	11	0	
 0x005eb7b8	tMetaClientMapPanelCreator::vfunction3	unsorted/tMetaClientMapPanelCreator.cpp	structural	51.304	14	0	
 0x005ed86e	tMetaClientMissionPanelCreator::vfunction3	unsorted/tMetaClientMissionPanelCreator.cpp	structural	51.304	14	0	
 0x005efe60	tMissionRelayC::~tMissionRelayC	Source/MetaClient/MetaClientMission/MissionRelayC.cpp	structural	54.067	49	0	
