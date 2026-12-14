@@ -138,6 +138,7 @@ public:
 	virtual void vfunction6();
 	virtual void vfunction7();
 	virtual bool fn_005240fa(float amount);
+	virtual float vfunction6_for_tExtraEnergyRequest();
 };
 class tAIRepairOfficer : public tAIOfficer
 {

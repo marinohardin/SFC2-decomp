@@ -27,3 +27,11 @@ void tAITractorOfficer::vfunction7()
 	// MATCH-ONLY: the flag that vfunction6 sets, not declared yet (see there).
 	reinterpret_cast<char *>(this)[0x30] = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0051bc19
+float tAITractorOfficer::vfunction6_for_tExtraEnergyRequest()
+{
+	// MATCH-ONLY: a member of this class at +0x24, not declared yet (see vfunction6).
+	// HYPOTHESIS: a float, as this slot returns it.
+	return *reinterpret_cast<float *>(reinterpret_cast<char *>(this) + 0x24);
+}
