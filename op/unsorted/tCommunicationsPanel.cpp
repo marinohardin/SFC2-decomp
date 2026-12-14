@@ -8,6 +8,7 @@
 class tCommunicationsPanel : public tArea3Panel
 {
 public:
+	virtual ~tCommunicationsPanel();
 	virtual void vfunction2();
 };
 
@@ -16,4 +17,11 @@ void tCommunicationsPanel::vfunction2()
 {
 	fn_004d3331(m_psz04);
 	fn_004d3331("CommButtons");
+}
+
+// FUNCTION: STARFLEETOP 0x0048ac5e
+// FUNCTION: STARFLEETOP 0x0048ac7a
+tCommunicationsPanel::~tCommunicationsPanel()
+{
+	fn_004d3340("CommButtons");
 }
