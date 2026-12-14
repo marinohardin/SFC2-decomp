@@ -1239,8 +1239,8 @@ unsorted/fn_0050E501.cpp	0x0050e501	0x0050e524	2	page	game-release
 unsorted/ParseSFCSoundTable.cpp	0x0050e577	0x0050eafb	18	class	game-release	
 unsorted/tMilesCallBack.cpp	0x0050eb44	0x0050eb44	1	class	game-release	
 unsorted/tAILServeCallBack.cpp	0x0050eb4f	0x0050eb4f	1	class	game-release	
-unsorted/fn_0050EBA4.cpp	0x0050eba4	0x0050ed76	8	page	game-release	
-unsorted/tSndMgr_Miles.cpp	0x0050ed7a	0x0051039b	44	class	game-release	
+unsorted/fn_0050EBA4.cpp	0x0050eba4	0x0050ebc4	3	page	game-release	
+unsorted/tSndMgr_Miles.cpp	0x0050ebcf	0x0051039b	49	class	game-release	
 unsorted/fn_00510000.cpp	0x00510470	0x005105f4	2	page	game-release	
 unsorted/tBasicFileMirror.cpp	0x005105f9	0x005106e4	11	class	game-release	
 unsorted/fn_00510700.cpp	0x00510700	0x00510955	4	page	game-release	
