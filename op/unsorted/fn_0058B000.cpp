@@ -3,6 +3,20 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+// HYPOTHESIS: the slot is virtual and returns a member at +0x34; the other slots are not declared.
+class tServerWatchdog {
+public:
+	virtual char* vfunction6();
+	char field_4[0x30];
+	char field_34[1];
+};
+
+// FUNCTION: STARFLEETOP 0x0058b23f
+char* tServerWatchdog::vfunction6()
+{
+	return field_34;
+}
+
 // HYPOTHESIS: one class whose methods return the address of embedded 0x20-byte sub-objects; its name and the sub-object types are not recovered.
 class fn_0058b243_owner {
 public:

@@ -11833,7 +11833,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0058aa27	function	tMetaSpecLoader::tMetaSpecSettings::~tMetaSpecSettings	tMetaSpecLoader::tMetaSpecSettings				rtti
 0x0058ac34	function	fn_0058ac34					none
 0x0058ac45	function	fn_0058ac45					none
-0x0058b23f	function	fn_0058b23f	tServerWatchdog				vtable
+0x0058b23f	function	fn_0058b23f	tServerWatchdog	?vfunction6@tServerWatchdog@@UAEPADXZ	claim		vtable
 0x0058b243	function	fn_0058b243		?fn_0058b243@fn_0058b243_owner@@QAEPADXZ	claim		none
 0x0058b247	function	fn_0058b247		?fn_0058b247@fn_0058b243_owner@@QAEPADXZ	claim		none
 0x0058b24e	function	fn_0058b24e		?fn_0058b24e@fn_0058b243_owner@@QAEPADXZ	claim		none
