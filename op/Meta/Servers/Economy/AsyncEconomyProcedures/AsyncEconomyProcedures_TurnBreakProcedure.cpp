@@ -11,35 +11,35 @@
 #include "Common/Settings.h"
 #include "Common/Database/DatabaseID.h"
 #include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
-// Name from the exe's RTTI; destructor 0x005b67cf.
-// HYPOTHESIS: derived from tStreamable; the size follows the offsets in tTurnBreak.
-class tEmpireEconomicStatus : public nDataStore::tStreamable
-{
-public:
-	virtual ~tEmpireEconomicStatus();
-	virtual void StreamOut( nDataStore::tOutput& output ) const;
-	virtual void StreamIn( nDataStore::tInput& input );
-	// HYPOTHESIS: 0x005a768d calls this on the status and consumes an x87 result.
-	float fn_005b681f();
-	int8u field_0c[0x2c];
-};
+#include "unsorted/nStoredProcedureArguments__tEconomicStatusRequest.h"
+// tEmpireEconomicStatus is in unsorted/tEmpireEconomicStatus.h and tEconomicStatusRequest in
+// unsorted/nStoredProcedureArguments__tEconomicStatusRequest.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
 namespace nStoredProcedureArguments
 {
 
-	// Names from the exe's RTTI. Both destructors are the implicit ones, which tTurnBreak's
-	// destructor inlines.
-	class tEconomicStatusRequest
-	{
-	public:
-		class tEconomicStatusResponse : public nSwitch::tResponse
-		{
-		public:
-			virtual void StreamOut( nDataStore::tOutput& output ) const;
-			virtual void StreamIn( nDataStore::tInput& input );
 
-			tEmpireEconomicStatus field_10;
-		};
-	};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// HYPOTHESIS: the member at +0x0c is a tCurrentTime: 0x005a710e takes its address
 	// (0x0055e60f) and calls 0x0055f269 on it.

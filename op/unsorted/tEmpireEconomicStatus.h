@@ -1,0 +1,28 @@
+//	tEmpireEconomicStatus.h
+//
+//	Name from the exe's RTTI; vftable 0x007b4220, constructors 0x005b65f8, 0x005b6689 and
+//	0x005b66f7, destructor 0x005b67cf.
+//
+#if !defined( tEmpireEconomicStatus_h )
+#define tEmpireEconomicStatus_h
+
+#pragma once
+
+#include "Common/DataStore/Streamable.h"
+
+// HYPOTHESIS: derived from tStreamable. 0x2c: tEconomicStatusResponse's StreamOut 0x0054b4ea
+// writes this status at +0x10 and the response's next member at +0x3c.
+class tEmpireEconomicStatus : public nDataStore::tStreamable
+{
+public:
+	virtual ~tEmpireEconomicStatus();
+	virtual void StreamOut( nDataStore::tOutput& output ) const;
+	virtual void StreamIn( nDataStore::tInput& input );
+	// HYPOTHESIS: 0x005a768d calls this on the status and consumes an x87 result.
+	float fn_005b681f();
+	int8u field_0c[0x20];
+};
+
+typedef char tEmpireEconomicStatus_size_is_0x2c[ sizeof( tEmpireEconomicStatus ) == 0x2c ? 1 : -1 ];
+
+#endif

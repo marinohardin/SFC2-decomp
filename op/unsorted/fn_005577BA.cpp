@@ -1,40 +1,40 @@
-#include "Common/DataStore/Streamable.h"
-#include "Common/Database/DatabaseID.h"
-#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nStoredProcedureArguments__tCreateShipsRequest.h"
 
-// HYPOTHESIS: element type and container are unnamed in the exe; layout from the bytes.
-class fn_005578b0_Element
-{
-public:
-	virtual ~fn_005578b0_Element();
-	int m04[8];
-};
+// The classes are in unsorted/nStoredProcedureArguments__tCreateShipsRequest.h; empty lines keep
+// the line numbers.
 
-class fn_005578b0_Vector
-{
-public:
-	~fn_005578b0_Vector() { fn_005578b0(); }
-	void fn_005578b0();
-	int m00;
-	fn_005578b0_Element* m04;
-	fn_005578b0_Element* m08;
-	fn_005578b0_Element* m0c;
-};
 
-namespace nStoredProcedureArguments
-{
-	// HYPOTHESIS: member types and order from the destructor's calls and offsets; their names are
-	// unknown, and so is the type of the plain field before the id.
-	class tCreateShipsRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		tCreateShipsRequest();
 
-		int32u field_18;
-		nDatabase::tID field_1c;
-		fn_005578b0_Vector field_2c;
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The original declares no destructor: the one at 0x005577fe stores no vtable pointer.
 
@@ -54,27 +54,27 @@ void fn_005578b0_Vector::fn_005578b0()
 
 #include <new>
 
-// HYPOTHESIS: tMetaSpecLoader and its nested tCreateShipParams are declared here only as far as these
-// two functions need; the member names and types are unknown.
-class tMetaSpecLoader
-{
-public:
-	class tCreateShipParams : public nDataStore::tStreamable
-	{
-	public:
-		tCreateShipParams(int param_1);
+#include "unsorted/tMetaSpecLoader.h"
+// The class is in unsorted/tMetaSpecLoader.h; empty lines keep the line numbers.
 
-		virtual void StreamOut(nDataStore::tOutput& output) const;
-		virtual void StreamIn(nDataStore::tInput& input);
 
-		int32u field_0c;
-		int32u field_10;
-		int32u field_14;
-		int32u field_18;
-		int32u field_1c;
-		int32u field_20;
-	};
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library allocator's construct() instantiation for tCreateShipParams.
 // FUNCTION: STARFLEETOP 0x005578e5
