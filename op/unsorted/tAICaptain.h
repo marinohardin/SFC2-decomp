@@ -9,6 +9,7 @@
 #include <vector>
 #include "tEntity.h"
 #include "tAIOfficer.h"
+#include "tEnergyRequest.h"
 #include "tAIHelmOfficer.h"
 #include "tAIOffensiveOfficer.h"
 #include "tAIDefensiveOfficer.h"
@@ -17,10 +18,14 @@
 #include "fn_0090be9c_type.h"
 #include "tShipCommand.h"
 // HYPOTHESIS: the second base of the officers that ask for extra energy (RTTI); only its position in each officer is known, from the pointers tAICaptain's constructor hands to its power object.
-class tExtraEnergyRequest
+class tExtraEnergyRequest : public tEnergyRequest
 {
 public:
-	virtual void vfunction1();
+	// HYPOTHESIS: the return types of slots 3 to 6; only slot 6 is evidenced (0x005159ba).
+	virtual float vfunction3_for_tExtraEnergyRequest();
+	virtual float vfunction4_for_tExtraEnergyRequest();
+	virtual float vfunction5_for_tExtraEnergyRequest();
+	virtual float vfunction6_for_tExtraEnergyRequest();
 };
 class tObject_00528a11;
 #include "unsorted/tObject_005237dc.h"
@@ -108,6 +113,11 @@ public:
 	// HYPOTHESIS: slot 3 (0x0051536e): whether the ship has the system at slot 84 (0x150) of
 	// its object at 0xad4.
 	virtual bool vfunction3();
+	virtual float vfunction6_for_tExtraEnergyRequest();
+
+	// HYPOTHESIS: a float, as slot 6 (0x005159ba) returns it; the rest is not declared yet.
+	float field_0x1c;                       // +0x1c
+	char field_0x20[0x30];                  // +0x20
 };
 class tAIECCMOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
