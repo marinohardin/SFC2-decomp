@@ -4,3 +4,5 @@
 // Functions: 0x004543e9 to 0x00454c5c, 16 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tEntityShip.h"

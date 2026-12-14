@@ -24,12 +24,20 @@ public:
 	// HYPOTHESIS: releases the tractor lock; tEntityShip::vfunction39 (0x00417b92) calls it when
 	// field_144 holds the ID it is given.
 	void fn_004546e1();
+	// 0x00454851: stores what vftable slot 37 (vfunction38) returns into field_124.
+	void fn_00454851();
 
 	// tRepairableShipSystem ends at 0x7c and is aligned to 8, so this class starts at 0x80.
-	char pad80[0x144 - 0x80];
+	char pad80[0x124 - 0x80];
+	// HYPOTHESIS: an entity ID (slot 37 returns the ID of the entity slot 33 gives, or -1).
+	int field_124;
+	char pad128[0x144 - 0x128];
 	// HYPOTHESIS: the ID of the entity held by the beam (compared with an ID at 0x00417b92).
 	int field_144;
 };
+
+// HYPOTHESIS: the size; no member past field_144 is declared yet.
+typedef char tTractorSystem_size_is_0x148[ sizeof( tTractorSystem ) == 0x148 ? 1 : -1 ];
 
 // HYPOTHESIS: the record slot 34 (offset 0x88) of the object at 0xad4 returns; 0x004162b9 reads
 // three floats from it, at 0x18, 0x1c and 0x20.
