@@ -5386,7 +5386,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c08bf	function	tVisStateObject::~tVisStateObject	tVisStateObject				rtti
 0x004c08f9	function	fn_004c08f9	tControl	?vfunction20@tControl@@UAEHXZ	claim		vtable
 0x004c08fd	function	fn_004c08fd	tControl	?vfunction21@tControl@@UAEXH@Z	claim		vtable
-0x004c0907	function	fn_004c0907	tControl				vtable
+0x004c0907	function	fn_004c0907	tControl	?vfunction38@tControl@@UAEXHH@Z	claim		vtable
 0x004c091b	function	fn_004c091b	tControl				vtable
 0x004c0928	function	fn_004c0928	tControl				vtable
 0x004c0935	function	fn_004c0935	tControl				vtable

@@ -23,3 +23,10 @@ void tControl::vfunction21( int n )
 {
 	field_70 = n;
 }
+
+// FUNCTION: STARFLEETOP 0x004c0907
+void tControl::vfunction38( int param_2, int param_3 )
+{
+	// HYPOTHESIS: tMachine takes a tVisGroup; tControl does not derive from it in these headers.
+	field_74.fn_0067f090( (tVisGroup *)this, param_2, param_3 );
+}
