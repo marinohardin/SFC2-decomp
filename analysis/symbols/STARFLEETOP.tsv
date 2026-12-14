@@ -3134,7 +3134,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045acf2	function	fn_0045acf2					none
 0x0045ad95	function	fn_0045ad95					none
 0x0045ae3e	function	fn_0045ae3e					none
-0x0045b267	function	fn_0045b267	kNetMsg_CreatePhysicalEntity				vtable
+0x0045b267	function	fn_0045b267	kNetMsg_CreatePhysicalEntity	?mGetMap@kNetMsg_CreatePhysicalEntity@@UBEPBUtMapItem@tNetMsg@@XZ	claim		vtable
 0x0045b26e	function	fn_0045b26e					none
 0x0045b30b	function	tNetMsg_kReadyToStart::~tNetMsg_kReadyToStart	tNetMsg_kReadyToStart				rtti
 0x0045b6ec	function	fn_0045b6ec					none
