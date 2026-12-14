@@ -52,6 +52,7 @@ class tScrollBarButton : public tPushBtn
 public:
 	tScrollBarButton();
 	virtual void vfunction44( tPoint pt );
+	virtual void vfunction45( tPoint pt );
 
 	unsigned char field_178;	// HYPOTHESIS: set for the button that steps backwards
 	int field_17C;
@@ -130,4 +131,12 @@ void tScrollBarButton::vfunction44( tPoint pt )
 	tPushBtnBase::vfunction44( pt );
 	field_17C = fn_00672870();
 	((fn_004c7b45_Object *)this)->fn_004c7b45();	// HYPOTHESIS: 0x004c7b45 is a tScrollBarButton member
+}
+
+// FUNCTION: STARFLEETOP 0x004c80a1
+void tScrollBarButton::vfunction45( tPoint pt )
+{
+	tPushBtnBase::vfunction45( pt );
+	field_180 = 0;
+	field_17C = 0;
 }
