@@ -48,3 +48,11 @@ void tESGLance::vfunction65(char param_1)
 	field_d4 = g_007a704c;
 	vfunction124(field_e8);
 }
+
+// FUNCTION: STARFLEETOP 0x004ddfb9
+float tESGLance::vfunction143(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+	return 4.0f;
+}
