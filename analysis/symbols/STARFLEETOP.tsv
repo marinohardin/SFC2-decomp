@@ -4859,7 +4859,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004a9ebc	function	fn_004a9ebc	tShadowTarget	?vfunction26@tShadowTarget@@UAEXXZ	claim		none
 0x004a9ecb	function	fn_004a9ecb	tValueCaptureStat	?vfunction2@tValueCaptureStat@@UAEXVtCaptureStat@@@Z	claim		none
 0x004a9f1d	function	fn_004a9f1d					none
-0x004a9f83	function	tShuttleConversionBase::tShuttleConversionBase	tShuttleConversionBase				rtti
+0x004a9f83	function	tShuttleConversionBase::tShuttleConversionBase	tShuttleConversionBase	??0tShuttleConversionBase@@QAE@PAVtEntity@@J@Z	claim		rtti
 0x004a9fb1	function	fn_004a9fb1	tShuttleConversionBase				vtable
 0x004a9fb6	function	tShuttleConversionBase::scalar_deleting_destructor	tShuttleConversionBase				rtti
 0x004a9fd2	function	tShuttleConversionBase::~tShuttleConversionBase	tShuttleConversionBase	??1tShuttleConversionBase@@UAE@XZ	add		rtti

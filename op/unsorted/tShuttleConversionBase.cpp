@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tShuttleConversionBase.cpp
-// Functions: 0x004a9f83 to 0x004aa225, 11 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tShuttleConversionBase.h"
+
+// HYPOTHESIS: the conversion time (the class header records 2.0); the constructor loads it from 0x007a11d8.
+extern float g_007a11d8;
+
+// FUNCTION: STARFLEETOP 0x004a9f83
+tShuttleConversionBase::tShuttleConversionBase( tEntity *pEntity, long n )
+{
+	field_0c = pEntity->fID;
+	field_08 = n;
+	field_10 = g_007a11d8;
+	field_14 = 0;
+	field_16 = 0;
+}
