@@ -6363,7 +6363,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d6449	function	fn_004d6449	tA3WeaponButton				vtable
 0x004d6501	function	fn_004d6501	tA3WeaponButton				vtable
 0x004d67f3	function	fn_004d67f3	tA3WeaponButton				vtable
-0x004d683d	function	fn_004d683d	tA3WeaponButton				vtable
+0x004d683d	function	fn_004d683d	tA3WeaponButton	?fn_004d683d@tA3WeaponButton@@QAEXHH@Z	claim		vtable
 0x004d6863	function	fn_004d6863					none
 0x004d68ec	function	fn_004d68ec					none
 0x004d6937	function	fn_004d6937	tShieldBtn				vtable
