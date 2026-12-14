@@ -6627,7 +6627,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dc200	function	fn_004dc200	tESG2	?vfunction155@tESG2@@UAEMXZ	claim		vtable
 0x004dc23e	function	fn_004dc23e	tESG2	?vfunction154@tESG2@@UAEMXZ	claim		vtable
 0x004dc24e	function	fn_004dc24e		?fn_004dc24e@tESG2@@QAEXH@Z	claim		none
-0x004dc297	function	tESG2::tESG2	tESG2	??0tESG2@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
+0x004dc297	function	tESG2::tESG2	tESG2	??0tESG2@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		rtti
 0x004dc382	function	tESG2::scalar_deleting_destructor	tESG2	??_GtESG2@@UAEPAXI@Z	claim		rtti
 0x004dc39e	function	tESG2::~tESG2	tESG2	??1tESG2@@UAE@XZ	claim		rtti
 0x004dc3e2	function	fn_004dc3e2	tESG2				vtable

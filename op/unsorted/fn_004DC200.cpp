@@ -11,6 +11,7 @@
 #include "unsorted/tESG2.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tAntiDroneRack.h"
+#include "unsorted/fn_0040ce21_type.h"
 
 extern tEntity *g_008e1090[];
 
@@ -51,6 +52,35 @@ void tESG2::fn_004dc24e(int aIndex)
 			field_470[aIndex] = -1;
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004dc297
+tESG2::tESG2(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("Extra Special Guy!");
+	field_f8 = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	for (int i = 0; i < 4; i++)
+	{
+		field_480[i] = 0.0f;
+		field_490[i] = 0.0f;
+		field_4d0[i] = 0.0f;
+		field_4b0[i] = 0;
+		field_4a0[i] = 0;
+		field_470[i] = -1;
+	}
+	field_4c8 = 0;
+	field_4c0 = 0;
+	field_4cc = 0;
+	fn_004dc62d();
+	tESG2::vfunction148();
+	field_4f1 = 0;
+	field_4e8 = 0.0;
+	field_4f0 = 0;
+	field_4e0 = 0.0f;
 }
 
 // FUNCTION: STARFLEETOP 0x004dc382
