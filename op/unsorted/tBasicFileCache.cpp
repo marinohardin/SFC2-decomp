@@ -79,3 +79,14 @@ void *fn_0050bc1d(void *prev)
     }
     return entry;
 }
+
+// FUNCTION: STARFLEETOP 0x0050bc84
+unsigned long tBasicFileCache::mFileSize( void )
+{
+	unsigned long size = 0;
+	for ( char *block = (char *) field_0004; block; block = *(char **)( block + 0x10 ) )
+	{
+		size += *(unsigned long *)( block + 0x04 );
+	}
+	return size;
+}
