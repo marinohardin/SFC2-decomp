@@ -214,7 +214,9 @@ public:
 	virtual void vfunction4( float arg1 ) {}		// slot 3
 	virtual void vfunction5( float arg1 ) {}		// slot 4
 	virtual void vfunction6( float arg1 ) {}		// slot 5
-	unsigned char field_04[0xc];
+	// HYPOTHESIS: a float: tCamera_CenteredShip's slot 3 (0x004adfa8) adds its argument to it.
+	float field_04;
+	unsigned char field_08[8];
 };
 typedef char tCamera_size_is_0x10[ sizeof( tCamera ) == 0x10 ? 1 : -1 ];
 

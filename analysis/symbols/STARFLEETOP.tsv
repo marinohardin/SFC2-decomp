@@ -4317,7 +4317,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048c36d	function	fn_0048c36d	tFleetPanel	?fn_0048c36d@tFleetPanel@@QAEXH@Z	claim		none
 0x0048c3a6	function	fn_0048c3a6	tFleetPanel	?vfunction3@tFleetPanel@@UAEXPAH@Z	claim		none
 0x0048c3e7	function	fn_0048c3e7	tFleetPanel	?vfunction6@tFleetPanel@@QAEXMHH@Z	claim		none
-0x0048c418	function	fn_0048c418	tFleetPanel	?vfunction4@tFleetPanel@@QAEXXZ	claim		none
+0x0048c418	function	fn_0048c418	tFleetPanel	?vfunction4@tFleetPanel@@UAEXXZ	claim		none
 0x0048c52c	function	fn_0048c52c		?fn_0048c52c@tFleetPanel@@QAEXPAV?$vector@HV?$allocator@H@std@@@std@@0@Z	callers		none
 0x0048c632	function	fn_0048c632		?fn_0048c632@tFleetPanel@@QAEXPAV?$vector@HV?$allocator@H@std@@@std@@@Z	callers		none
 0x0048c689	function	tHelmPanel::tHelmPanel	tHelmPanel				rtti
@@ -4933,7 +4933,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004addff	function	fn_004addff					none
 0x004ade17	function	fn_004ade17					none
 0x004adeb9	function	fn_004adeb9	tState_Namespace_Tactical::tCamera_CenteredShip				vtable
-0x004adfa8	function	fn_004adfa8	tState_Namespace_Tactical::tCamera_CenteredShip				vtable
+0x004adfa8	function	fn_004adfa8	tState_Namespace_Tactical::tCamera_CenteredShip	?vfunction4@tCamera_CenteredShip@tState_Namespace_Tactical@@UAEXM@Z	claim		vtable
 0x004adfb5	function	fn_004adfb5	tState_Namespace_Tactical::tCamera_CenteredShip				vtable
 0x004ae014	function	fn_004ae014	tState_Namespace_Tactical::tCamera_CenteredShip				vtable
 0x004ae067	function	fn_004ae067	tState_Namespace_Tactical::tCamera_TopDownAutoZoom				vtable
