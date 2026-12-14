@@ -1542,6 +1542,7 @@ address	size	symbol	source	modes	decorated
 0x00458687	47	fn_0045849e_Object::fn_00458687(unsigned long*,char*)	unsorted/fn_00458000.cpp	vc6 guest	?fn_00458687@fn_0045849e_Object@@QAEXPAKPAD@Z
 0x004586b6	20	fn_0045849e_Object::fn_004586b6()	unsorted/fn_00458000.cpp	vc6 guest	?fn_004586b6@fn_0045849e_Object@@QAEHXZ
 0x004586d4	10	g_0090b670 (dynamic initializer)	unsorted/fn_00458000.cpp	vc6	
+0x004586de	12	g_0090b670 (atexit registration)	unsorted/fn_00458000.cpp	partial	
 0x00458736	10	g_0090bf18 (dynamic initializer)	unsorted/fn_00458736.cpp	vc6	
 0x00458780	37	fn_00458780(int)	unsorted/fn_00458736.cpp	vc6 guest	?fn_00458780@@YAPAHH@Z
 0x004587a5	24	fn_004587a5_Object::fn_004587a5_Object()	unsorted/fn_00458736.cpp	vc6	??0fn_004587a5_Object@@QAE@XZ
@@ -5282,6 +5283,7 @@ address	size	symbol	source	modes	decorated
 0x005e4468	8	tMetaMapControl::fn_005e4468()	unsorted/tMetaMapControl.cpp	vc6 guest	?fn_005e4468@tMetaMapControl@@QAEXXZ
 0x005e4470	193	tMetaMapControl::vfunction31(c_tListBox_Base_Event *)	unsorted/tMetaMapControl.cpp	vc6 guest	?vfunction31@tMetaMapControl@@UAE_NPAUc_tListBox_Base_Event@@@Z
 0x005e4531	16	tMetaMapControl::vfunction43(int)	unsorted/tMetaMapControl.cpp	vc6 guest	?vfunction43@tMetaMapControl@@QAEXH@Z
+0x005e4541	95	std::vector<c_tScrollBar_FieldA8*>::assign(size_type,const value_type &)	unsorted/tMetaMapControl.cpp	partial	
 0x005e45a0	51	std::vector<tMetaMapNormalHex>::~vector()	unsorted/tMetaMapControl.cpp	vc6	??1?$vector@VtMetaMapNormalHex@@V?$allocator@VtMetaMapNormalHex@@@std@@@std@@QAE@XZ
 0x005e45d3	51	std::vector<fn_005e381f_entry>::~vector()	unsorted/tMetaMapControl.cpp	vc6	??1?$vector@Ufn_005e381f_entry@@V?$allocator@Ufn_005e381f_entry@@@std@@@std@@QAE@XZ
 0x005e4606	50	std::vector<c_tScrollBar_FieldA8*>::erase(iterator,iterator)	unsorted/tMetaMapControl.cpp	vc6	?erase@?$vector@PAUc_tScrollBar_FieldA8@@V?$allocator@PAUc_tScrollBar_FieldA8@@@std@@@std@@QAEPAPAUc_tScrollBar_FieldA8@@PAPAU3@0@Z
@@ -5461,6 +5463,7 @@ address	size	symbol	source	modes	decorated
 0x005f6d72	53	tMetaClientSupplyDockPanelCreator::vfunction3()	unsorted/tMetaClientSupplyDockPanelCreator.cpp	partial	?vfunction3@tMetaClientSupplyDockPanelCreator@@UAEXXZ
 0x005f722e	15	g_00c399c0 (dynamic initializer)	unsorted/fn_005F722E.cpp	vc6	
 0x005f726e	22	g_00c399a8 (dynamic initializer)	unsorted/fn_005F722E.cpp	vc6	
+0x005f7284	12	g_00c399a8 (atexit registration)	unsorted/fn_005F722E.cpp	partial	
 0x005f745f	71	fn_005f745f_object::FUN_005f745f(const fn_005f74a6_entry&)	unsorted/fn_005F745F.cpp	vc6 guest	?FUN_005f745f@fn_005f745f_object@@QAEXABUfn_005f74a6_entry@@@Z
 0x005f74a6	128	fn_005f745f_object::FUN_005f74a6()	unsorted/fn_005F745F.cpp	partial	?FUN_005f74a6@fn_005f745f_object@@QAE?AUfn_005f74a6_entry@@XZ
 0x005f7526	54	fn_005f74a6_entry::fn_005f74a6_entry(const fn_005f74a6_entry&)	unsorted/fn_005F745F.cpp	vc6	??0fn_005f74a6_entry@@QAE@ABU0@@Z
@@ -5490,7 +5493,7 @@ address	size	symbol	source	modes	decorated
 0x005f7dea	272	fn_005f7a6a_object::FUN_005f7dea(unsigned int)	unsorted/fn_005F745F.cpp	vc6 guest	?FUN_005f7dea@fn_005f7a6a_object@@QAEXI@Z
 0x005fb00a	41	std::map<int, int>::operator[](const int&)	unsorted/fn_005FB000.cpp	vc6	??A?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@QAEAAHABH@Z
 0x005fb033	56	std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >::~_Tree()	unsorted/fn_005FB000.cpp	vc6	??1?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@QAE@XZ
-0x005fb0e4	56	std::_Tree<int, std::pair<const int, std::vector<int> >, std::map<int, std::vector<int> >::_Kfn, std::less<int>, std::allocator<std::vector<int> > >::~_Tree()	unsorted/fn_005FB000.cpp	vc6	??1?$_Tree@HU?$pair@$$CBHV?$vector@HV?$allocator@H@std@@@std@@@std@@U_Kfn@?$map@HV?$vector@HV?$allocator@H@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@std@@QAE@XZ
+0x005fb0e4	56	std::_Tree<int, std::pair<const int, std::string>, std::map<int, std::string>::_Kfn, std::less<int>, std::allocator<std::string> >::~_Tree()	unsorted/fn_005FB000.cpp	vc6	??1?$_Tree@HU?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@U_Kfn@?$map@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
 0x005fb124	42	std::vector<std::string>::insert(iterator,const std::string&)	unsorted/fn_005FB000.cpp	vc6	?insert@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@PAV32@ABV32@@Z
 0x005fb14e	116	std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::erase(iterator,iterator)	unsorted/fn_005FB000.cpp	vc6	?erase@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@std@@QAE?AViterator@12@V312@0@Z
 0x005fb1c2	35	std::map<int, int>::insert(const value_type&)	unsorted/fn_005FB000.cpp	vc6	?insert@?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@_N@2@ABU?$pair@$$CBHH@2@@Z
@@ -5711,7 +5714,9 @@ address	size	symbol	source	modes	decorated
 0x00609077	6	tPanelMgr::vfunction13()	unsorted/tPanelMgr.cpp	vc6 guest	?vfunction13@tPanelMgr@@UAEPADXZ
 0x0060a84f	64	auto_ptr<tSFCFileDatabaseMgr>::operator=(const auto_ptr<tSFCFileDatabaseMgr>&)	unsorted/tPanelMgr__tClearOnNextClickScene.cpp	vc6	??4?$auto_ptr@VtSFCFileDatabaseMgr@@@std@@QAEAAV01@ABV01@@Z
 0x0060b5bc	10	g_00c3a6a0 (dynamic initializer)	unsorted/fn_0060B592.cpp	vc6	
+0x0060b5c6	12	g_00c3a6a0 (atexit registration)	unsorted/fn_0060B592.cpp	partial	
 0x0060b5e6	15	g_00c3a6b0 (dynamic initializer)	unsorted/fn_0060B592.cpp	vc6	
+0x0060b5f5	12	g_00c3a6b0 (atexit registration)	unsorted/fn_0060B592.cpp	partial	
 0x0060b6d0	69	c_0060b6d0::fn_0060b6d0(int)	Source/TokenizedStrings/ResponseStrings.cpp	vc6 guest	?fn_0060b6d0@c_0060b6d0@@QAEXH@Z
 0x0060b715	223	c_0060b6d0::fn_0060b715()	Source/TokenizedStrings/ResponseStrings.cpp	vc6 guest	?fn_0060b715@c_0060b6d0@@QAEXXZ
 0x0060c159	15	g_00c3a7c0 (dynamic initializer)	unsorted/fn_0060C000.cpp	vc6	
@@ -5755,6 +5760,7 @@ address	size	symbol	source	modes	decorated
 0x0060cf03	23	fn_0060ceba_Object::~fn_0060ceba_Object()	unsorted/fn_0060CE78.cpp	vc6	??1fn_0060ceba_Object@@QAE@XZ
 0x0060cf1a	14	fn_0060ceba_Object::fn_0060cf1a(int)	unsorted/fn_0060CE78.cpp	vc6 guest	?fn_0060cf1a@fn_0060ceba_Object@@QAEXH@Z
 0x0060cf28	14	fn_0060ceba_Object::fn_0060cf28(int)	unsorted/fn_0060CE78.cpp	vc6 guest	?fn_0060cf28@fn_0060ceba_Object@@QAEXH@Z
+0x0060cfe2	132	fn_0060cfe2_Object::fn_0060cfe2_Object()	unsorted/fn_0060CE78.cpp	partial	
 0x0060d529	29	g_00c3abe8 (dynamic initializer)	unsorted/fn_0060D529.cpp	vc6	
 0x0060d577	29	g_00c3abd0 (dynamic initializer)	unsorted/fn_0060D529.cpp	vc6	
 0x0060d5c5	29	g_00c3abc0 (dynamic initializer)	unsorted/fn_0060D529.cpp	vc6	
