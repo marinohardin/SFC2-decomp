@@ -14822,10 +14822,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f1cdf	function	fn_005f1cdf					none
 0x005f1d00	function	fn_005f1d00					none
 0x005f1d27	function	fn_005f1d27					none
-0x005f1f20	function	tMetaClientShipPanel::scalar_deleting_destructor	tMetaClientShipPanel				rtti
+0x005f1f20	function	tMetaClientShipPanel::scalar_deleting_destructor	tMetaClientShipPanel	??_GtMetaClientShipPanel@@UAEPAXI@Z	claim		rtti
 0x005f1f3c	function	fn_005f1f3c		?fn_005f1f3c@@YIXPAX@Z	claim		none
 0x005f1f41	thunk	fn_005f1f41					none
-0x005f1f46	function	tMetaClientShipPanel::~tMetaClientShipPanel	tMetaClientShipPanel				rtti
+0x005f1f46	function	tMetaClientShipPanel::~tMetaClientShipPanel	tMetaClientShipPanel	??1tMetaClientShipPanel@@UAE@XZ	claim		rtti
 0x005f2068	function	fn_005f2068	tMetaClientShipPanel				vtable
 0x005f2139	function	fn_005f2139	tMetaClientShipPanel				vtable
 0x005f21ef	function	fn_005f21ef		?fn_005f21ef@@YAPAUfn_0060810e_entry@@XZ	claim		none
