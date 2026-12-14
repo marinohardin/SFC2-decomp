@@ -253,9 +253,12 @@ public:
     // HYPOTHESIS: slot 18; stores its argument in the dword at +0x20 (read by slot 15) and keeps the global
     // at 0x0090b518 above every value stored.
     virtual void vfunction19(int param_1);
-    virtual void vfunction20();
-    virtual void vfunction21();
-    virtual void vfunction22();
+    // HYPOTHESIS: slots 19 to 21 take a stream and a flag word as slots 22 and 23 do; the list's
+    // slots 27 (0x00453326) and 26 (0x00453385) call 19 and 20 with two arguments, and its
+    // slot 25 (0x004532a9) calls 21 with three. Their results are not read.
+    virtual void vfunction20(int param_1, unsigned int param_2);
+    virtual void vfunction21(int param_1, unsigned int param_2);
+    virtual void vfunction22(int param_1, unsigned int param_2, unsigned int param_3);
     // HYPOTHESIS: slots 22 and 23 take a stream, a flag word and a context and return the
     // flag word; the flags select saving (0x08, or 0x80 without 0x20) or loading (0x40).
     virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);

@@ -18,6 +18,14 @@ class tSensorGroupSystem;
 class tTractorSystem : public tRepairableShipSystem
 {
 public:
+	// vftable 0x0079e2a4 slot 0 (0x004545cf) calls the destructor at 0x004545eb.
+	virtual ~tTractorSystem();
+	// The overrides the vftable holds in this unit's range (slot = N - 1): 61 (0x004546d8),
+	// 62 (0x004547a9), 71 (0x00454864) and 94 (0x004543e9), with the base's signatures.
+	virtual void vfunction62();
+	virtual void vfunction63();
+	virtual float vfunction72();
+	virtual float vfunction95();
 	// HYPOTHESIS: a test tEntityShip::vfunction38 (0x00417b57) makes with its two arguments
 	// before handing them on.
 	bool fn_004546f0(int aID, bool aValue);
@@ -28,10 +36,22 @@ public:
 	void fn_00454851();
 
 	// tRepairableShipSystem ends at 0x7c and is aligned to 8, so this class starts at 0x80.
-	char pad80[0x124 - 0x80];
-	// HYPOTHESIS: an entity ID (slot 37 returns the ID of the entity slot 33 gives, or -1).
+	char pad80[0xdc - 0x80];
+	// HYPOTHESIS: an index; slot 71 (0x00454864) adds the signed byte at 0x008428f4 + it.
+	int field_dc;
+	char pade0[0x120 - 0xe0];
+	// HYPOTHESIS: a float; slot 71 (0x00454864) loads it into field_40.
+	float field_120;
+	// HYPOTHESIS: an entity ID (slot 37 returns the ID of the entity slot 33 gives, or -1);
+	// slot 62 (0x004547a9) stores -1 here.
 	int field_124;
-	char pad128[0x144 - 0x128];
+	// HYPOTHESIS: a flag; slot 62 (0x004547a9) tests it for 1 and clears it.
+	char field_128;
+	char pad129[0x13c - 0x129];
+	// HYPOTHESIS: a handle slot 62 (0x004547a9) hands to slot 13 of the object at 0x0084b47c
+	// with the result of slot 36, then clears.
+	int field_13c;
+	char pad140[0x144 - 0x140];
 	// HYPOTHESIS: the ID of the entity held by the beam (compared with an ID at 0x00417b92).
 	int field_144;
 };
