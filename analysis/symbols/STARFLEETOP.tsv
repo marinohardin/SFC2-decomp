@@ -9320,7 +9320,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00541499	function	fn_00541499	tTeamSlot	?fn_00541499@tTeamSlot@@QAEXPAVtServCharacter@@@Z	claim		none
 0x005415f8	function	fn_005415f8					none
 0x00541602	function	fn_00541602					none
-0x00541618	function	tTurn::tTurn	tTurn				rtti
+0x00541618	function	tTurn::tTurn	tTurn	??0tTurn@@QAE@XZ	claim		rtti
 0x00541637	function	fn_00541637	tTurn				vtable
 0x00541653	function	fn_00541653	tTurn				vtable
 0x00541670	function	fn_00541670	tTurn				vtable
