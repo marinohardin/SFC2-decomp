@@ -4201,7 +4201,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00487eb6	function	fn_00487eb6					none
 0x00487ef8	function	fn_00487ef8		?fn_00487ef8@tSupplyDockShipInfo@@QAEJXZ	claim		none
 0x00487eff	function	fn_00487eff	tSupplyDockShipInfo	?fn_00487eff@tSupplyDockShipInfo@@QAEJJ@Z	claim		none
-0x00487f68	function	fn_00487f68		?fn_00487f68@tSupplyDockShipInfo@@QAEXXZ	add		none
+0x00487f68	function	fn_00487f68		?fn_00487f68@tSupplyDockShipInfo@@QAEXXZ	claim		none
 0x00487f84	function	fn_00487f84	tSupplyDockShipInfo				vtable
 0x00487f9d	function	fn_00487f9d					none
 0x00487fc1	function	fn_00487fc1					none

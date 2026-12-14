@@ -75,3 +75,11 @@ long tSupplyDockShipInfo::fn_00487eff( long panel )
 	fn_004d3564( (const char *) m16c, (const char *) m170, m224 + 1 );
 	return m224;
 }
+
+// HYPOTHESIS: hides the shown item panel before another is shown.
+// FUNCTION: STARFLEETOP 0x00487f68
+void tSupplyDockShipInfo::fn_00487f68()
+{
+	if( m224 != -1 && m15c[m224] )
+		m15c[m224]->vfunction2();
+}
