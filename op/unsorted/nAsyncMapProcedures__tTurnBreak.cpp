@@ -32,32 +32,32 @@ namespace nStoredProcedureArguments
         virtual void StreamIn(nDataStore::tInput& input);
     };
 }
-// HYPOTHESIS: the owner of 0x005bbbcb, the object at tTurnBreak +0xb0, is not recovered.
-class fn_005bbbcb_Object
-{
-public:
-    bool fn_005bbbcb(c_004280f1* param_1);
-};
+#include "unsorted/nAsyncMapProcedures__tTurnBreak.h"
+// The class is in unsorted/nAsyncMapProcedures__tTurnBreak.h; empty lines keep the line numbers.
 
-namespace nAsyncMapProcedures { class tTurnBreak : public nSwitch::tAsyncProcedure
-{
-public:
-    void fn_005b46d2();
-    int fn_005b4775(int32u param_1);
-    void fn_005b48c5();
-    void fn_005b493a();
-    void fn_005b49ab();
 
-private:
-    // HYPOTHESIS: base and member layout inferred from constructor 0x005b4368,
-    // vtable 0x007b4144 and the 0xc4-byte object size.
-    char field_44[0x08];
-    tSmartPtr<tObject_005d3679> field_4c;
-    tPoliticalTensionMatrix field_50;
-    fn_005bbbcb_Object* field_b0;
-    // HYPOTHESIS: a turn announcement, as at +0x9c of the economy server's tTurnBreak.
-    char field_b4[0x10];
-};
+
+
+
+namespace nAsyncMapProcedures {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005b46d2
 void nAsyncMapProcedures::tTurnBreak::fn_005b46d2()

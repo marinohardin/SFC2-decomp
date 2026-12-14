@@ -41,16 +41,16 @@ namespace nStoredProcedureArguments
 
 
 
-	// HYPOTHESIS: the member at +0x0c is a tCurrentTime: 0x005a710e takes its address
-	// (0x0055e60f) and calls 0x0055f269 on it.
-	class tTurnAnnouncement : public nDataStore::tStreamable
-	{
-	public:
-		virtual void StreamOut( nDataStore::tOutput& output ) const;
-		virtual void StreamIn( nDataStore::tInput& input );
+	// tTurnAnnouncement is in unsorted/nStoredProcedureArguments__tTurnAnnouncement.h and
+	// tTurnBreak in AsyncEconomyProcedures_TurnBreakProcedure.h; empty lines keep the line numbers.
 
-		tCurrentTime field_0c;
-	};
+
+
+
+
+
+
+
 
 	// Name from the exe's RTTI. The destructor is the implicit one.
 	class tCloseBidsRequest : public nSwitch::tRequestWithResponse
@@ -127,39 +127,39 @@ public:
 };
 
 
-namespace nAsyncEconomyProcedures { class tTurnBreak : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tTurnBreak();
+#include "Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.h"
 
-		// HYPOTHESIS: fn_005a744b and fn_005a75a2 are members; both are called with the procedure
-		// in ecx.
-		void fn_005a744b();
-		void fn_005a75a2();
-		// HYPOTHESIS: takes the procedure in ecx and returns through _ftol.
-		int fn_005a768d();
-		// HYPOTHESIS: the caller passes this procedure in ecx; reads field_50 and clamps 0..5.
-		int fn_005a76a7( int param_1 );
-		// HYPOTHESIS: the caller passes this procedure; the helper returns a random-offset band.
-		int fn_005a7924( int param_1 );
-		// HYPOTHESIS: a callback for the turn announcement, shaped like the client procedures'.
-		void fn_005a710e( const nDataStore::tBuffer* buffer );
-		// HYPOTHESIS: a callback with an unused argument; the body returns with ret 4.
-		void fn_005a71c4( const nDataStore::tBuffer* buffer );
-		// HYPOTHESIS: a callback taking the ship scrapping response.
-		void fn_005a7296( const nDataStore::tBuffer* buffer );
 
-	protected:
-		// HYPOTHESIS: the relay the procedure belongs to.
-		tEconomyRelayS* field_44;
-		tSmartPtr<tObject_005d3679> field_48;
-		tSmartPtr<tObject_005d3679> field_4c;
-		int32 field_50;
-		nStoredProcedureArguments::tEconomicStatusRequest::tEconomicStatusResponse field_54;
-		nStoredProcedureArguments::tTurnAnnouncement field_9c;
-	};
 
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 using namespace nAsyncEconomyProcedures;
 
