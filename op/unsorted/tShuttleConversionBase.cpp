@@ -18,3 +18,9 @@ unsigned short tShuttleConversionBase::vfunction9()
 {
 	return field_16;
 }
+
+// FUNCTION: STARFLEETOP 0x004a9fb6
+// FUNCTION: STARFLEETOP 0x004a9fd2
+tShuttleConversionBase::~tShuttleConversionBase()
+{
+}
