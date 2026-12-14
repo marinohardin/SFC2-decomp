@@ -101,6 +101,8 @@ class tEntity_DriftingSeeker : public tEntity_Seeker
 {
 public:
 	tEntity_DriftingSeeker();
+	// HYPOTHESIS: the entity kind, as in tEntity_Seeker; the drifting seeker answers 0xe.
+	virtual int vfunction18();
 
 	char field_0x288[0x290 - 0x288];
 };
