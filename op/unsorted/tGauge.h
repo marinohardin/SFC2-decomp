@@ -18,6 +18,8 @@ public:
 	void fn_004c4162(float f);
 	// HYPOTHESIS: 0x004c3a36 sets a gauge's value through vfunction41 and refreshes it
 	// through vfunction42.
+	// Slot 20 (0x004c3e46) returns +0x94 as an int.
+	virtual int vfunction20();
 	virtual void vfunction22();
 	virtual void *vfunction23();
 	// vfunction24: tObjBase

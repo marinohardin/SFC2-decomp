@@ -5509,7 +5509,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c3da7	function	fn_004c3da7	tFleetEntry				vtable
 0x004c3dc9	function	fn_004c3dc9					none
 0x004c3dfe	function	fn_004c3dfe					none
-0x004c3e46	function	fn_004c3e46	tGauge				vtable
+0x004c3e46	function	fn_004c3e46	tGauge	?vfunction20@tGauge@@UAEHXZ	claim		vtable
 0x004c3e51	function	fn_004c3e51	tVertGauge				vtable
 0x004c3e68	function	tVertGauge::scalar_deleting_destructor	tVertGauge				rtti
 0x004c3e84	thunk	fn_004c3e84					none
