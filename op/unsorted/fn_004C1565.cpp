@@ -3,14 +3,14 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: only the size and the default constructor are known, from fn_004c16ba.
-class tDropList
-{
-public:
-	tDropList();
+#include "unsorted/tDropList.h"
 
-	char	pad00[0x1e8];
-};
+// The class is in unsorted/tDropList.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004c16ba
 tDropList *fn_004c16ba()

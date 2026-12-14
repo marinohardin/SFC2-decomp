@@ -4,3 +4,5 @@
 // Functions: 0x004c19ab to 0x004c1e05, 10 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tDropList.h"
