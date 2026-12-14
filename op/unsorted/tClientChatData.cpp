@@ -4,3 +4,5 @@
 // Functions: 0x005f733e to 0x005f73f6, 6 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tClientChatData.h"
