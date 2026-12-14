@@ -3,7 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Switch/DataHandler.h"
+#include "unsorted/tRelay.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -14,29 +14,29 @@ inline tOptex::tGuard::~tGuard()
 }
 
 // Name from the exe's RTTI.
-// HYPOTHESIS: derived from nSwitch::tDataHandler, perhaps indirectly, like tNewsRelayS:
-// 0x005c6888 is in this class's vtable and locks a guard past the base's 0xb4 bytes.
-class tClockRelayS : public nSwitch::tDataHandler
+// Base tRelay from the RTTI hierarchy; the slots are its vtable at 0x007b43e8.
+class tClockRelayS : public tRelay
 {
 public:
-	// 0x005c6888, in the place of tDataHandler's slot 3.
-	virtual bool	fn_slot3( void );
-	// HYPOTHESIS: 0x005c6888 calls a slot past the base's; the signatures of these are not recovered.
-	virtual void	fn_slot11( void );
-	virtual void	fn_slot12( void );
-	virtual void	fn_slot13( void );
 
-	// +0xb4: not recovered.
-	int32u	f_b4;
-	tOptex	m_b8;
+	virtual ~tClockRelayS();				// STARFLEETOP 0x005c664b
+	// Slot 4 (0x005c675d).
+	virtual void	fn_slot4( void );
+	// Slot 3 (0x005c6888): calls tRelay's slot 13 under the optex.
+	virtual bool	fn_slot3( void );
+
+protected:
+	// HYPOTHESIS: the class recovery sizes the class 0x168; the members are not recovered.
+	int8u	field_d0[0x168 - 0xd0];
 };
+typedef char tClockRelayS_size_is_0x168[sizeof(tClockRelayS) == 0x168 ? 1 : -1];
 
 // FUNCTION: STARFLEETOP 0x005c6888
 bool tClockRelayS::fn_slot3( void )
 {
-	tOptex::tGuard guard( &m_b8 );
+	tOptex::tGuard guard( &field_b8 );
 
-	fn_slot13();
+	fn_005d3c14();
 	guard.Leave();
 	return false;
 }
