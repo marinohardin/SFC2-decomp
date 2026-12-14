@@ -15,6 +15,8 @@
 int fn_004a9f1d( tID id, long n );
 // HYPOTHESIS: the return type; 0x004a9ff2 passes field_0c and field_08 and returns the result.
 bool fn_004aa000( tID id, long n );
+// HYPOTHESIS: the return type; 0x004aa0d1 ignores any result.
+void fn_004aa0ed( tID id, long n );
 
 class tShuttleConversionBase
 {

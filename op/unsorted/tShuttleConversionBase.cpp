@@ -39,3 +39,13 @@ bool tShuttleConversionBase::vfunction4()
 {
 	return fn_004aa000( field_0c, field_08 );
 }
+
+// FUNCTION: STARFLEETOP 0x004aa0d1
+void tShuttleConversionBase::vfunction5()
+{
+	if( !field_14 )
+	{
+		fn_004aa0ed( field_0c, field_08 );
+		field_14 = 1;
+	}
+}
