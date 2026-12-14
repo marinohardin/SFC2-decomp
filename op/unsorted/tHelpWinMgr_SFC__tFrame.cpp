@@ -6,3 +6,11 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tHelpWinMgr_SFC.h"
+
+// HYPOTHESIS: the class. The original sign-extends the four corners before the call through
+// +0x20, as for int parameters, while tObjBase's slot there takes short ones.
+// FUNCTION: STARFLEETOP 0x004c5ad6
+void tHelpWinMgr_SFC::tFrame::fn_004c5ad6( const tRect *rect )
+{
+    vfunction9( rect->left, rect->top, rect->right, rect->bottom );
+}
