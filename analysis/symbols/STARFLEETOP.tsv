@@ -6624,19 +6624,19 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dc0e6	function	fn_004dc0e6	tDroneRackMIRV_Creator	?vfunction3@tDroneRackMIRV_Creator@@UAEPADXZ	claim		none
 0x004dc0ec	function	fn_004dc0ec	tDroneRackMIRV_Creator	?vfunction2@tDroneRackMIRV_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004dc195	function	fn_004dc195					none
-0x004dc200	function	fn_004dc200	tESG2				vtable
+0x004dc200	function	fn_004dc200	tESG2	?vfunction155@tESG2@@UAEMXZ	claim		vtable
 0x004dc23e	function	fn_004dc23e	tESG2				vtable
-0x004dc24e	function	fn_004dc24e		?fn_004dc24e@@YIXPADHH@Z	claim		none
+0x004dc24e	function	fn_004dc24e		?fn_004dc24e@tESG2@@QAEXH@Z	claim		none
 0x004dc297	function	tESG2::tESG2	tESG2	??0tESG2@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004dc382	function	tESG2::scalar_deleting_destructor	tESG2				rtti
 0x004dc39e	function	tESG2::~tESG2	tESG2				rtti
 0x004dc3e2	function	fn_004dc3e2	tESG2				vtable
 0x004dc479	function	fn_004dc479	tESG2				vtable
 0x004dc47e	function	fn_004dc47e	tESG2				vtable
-0x004dc62d	function	fn_004dc62d		?fn_004dc62d@@YIXPAVtBaseWeapon@@@Z	claim		none
+0x004dc62d	function	fn_004dc62d		?fn_004dc62d@tESG2@@QAEXXZ	claim		none
 0x004dc6b5	function	fn_004dc6b5	tESG2				vtable
 0x004dc6cc	function	fn_004dc6cc	tESG2				vtable
-0x004dc734	function	fn_004dc734		?fn_004dc734@@YIXPAD@Z	claim		none
+0x004dc734	function	fn_004dc734		?fn_004dc734@tESG2@@QAEXXZ	claim		none
 0x004dc759	function	fn_004dc759	tESG2				vtable
 0x004dc7da	function	fn_004dc7da	tAntiDroneRack				vtable
 0x004dc7e3	function	fn_004dc7e3	tESG2				vtable

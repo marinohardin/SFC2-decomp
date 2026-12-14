@@ -16,6 +16,21 @@ extern tEntity *g_008e1090[];
 // HYPOTHESIS: the integers at +0x470 are entity IDs, -1 when empty. Slot 17 of the entity
 // returns its kind and slot 4 removes it.
 
+// HYPOTHESIS: one float for each of the four values slot 151 returns.
+extern float g_008562f4[];
+
+// HYPOTHESIS: the ship slot 33 returns is an entity; its slot 14 returns a float.
+// FUNCTION: STARFLEETOP 0x004dc200
+float tESG2::vfunction155()
+{
+	tEntity *ship = (tEntity *)vfunction33();
+	if (ship != 0)
+	{
+		return ship->vfunction14() + g_008562f4[vfunction151()];
+	}
+	return g_008562f4[vfunction151()];
+}
+
 // FUNCTION: STARFLEETOP 0x004dc24e
 void tESG2::fn_004dc24e(int aIndex)
 {
