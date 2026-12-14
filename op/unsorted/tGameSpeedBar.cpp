@@ -4,3 +4,5 @@
 // Functions: 0x004c025f to 0x004c0360, 3 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tGameSpeedBar.h"

@@ -129,3 +129,9 @@ address	base symbol	new symbol
 # 0x005fb0e4: the tree destructor calls 0x005fb259, the range erase of the int-to-string tree, so it is that tree's destructor, not the int-to-vector one's.
 0x005fb0e4	??1?$_Tree@HU?$pair@$$CBHV?$vector@HV?$allocator@H@std@@@std@@@std@@U_Kfn@?$map@HV?$vector@HV?$allocator@H@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@std@@QAE@XZ	??1?$_Tree@HU?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@U_Kfn@?$map@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
 0x0054ffe5	?vfunction3@tChooseMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	?vfunction3@tChooseMissionRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z
+# 0x005e36cd, 0x005e370c, 0x005e37c4, 0x005e37d8, 0x005e45d3: the map control's other records are tMetaMapNormalIcon (RTTI; the copy constructor 0x005e4cd5 stores its vtable 0x007b518c).
+0x005e36cd	?fn_005e36cd@tMetaMapControl@@QAEXPAUfn_005e381f_entry@@H@Z	?fn_005e36cd@tMetaMapControl@@QAEXPAVtMetaMapNormalIcon@@H@Z
+0x005e370c	?fn_005e370c@tMetaMapControl@@QAEXPAUfn_005e381f_entry@@H@Z	?fn_005e370c@tMetaMapControl@@QAEXPAVtMetaMapNormalIcon@@H@Z
+0x005e37c4	?fn_005e37c4@tMetaMapControl@@QAEXPAUfn_005e381f_entry@@HH@Z	?fn_005e37c4@tMetaMapControl@@QAEXPAVtMetaMapNormalIcon@@HH@Z
+0x005e37d8	?fn_005e37d8@tMetaMapControl@@QAEXPAUfn_005e381f_entry@@HH@Z	?fn_005e37d8@tMetaMapControl@@QAEXPAVtMetaMapNormalIcon@@HH@Z
+0x005e45d3	??1?$vector@Ufn_005e381f_entry@@V?$allocator@Ufn_005e381f_entry@@@std@@@std@@QAE@XZ	??1?$vector@VtMetaMapNormalIcon@@V?$allocator@VtMetaMapNormalIcon@@@std@@@std@@QAE@XZ

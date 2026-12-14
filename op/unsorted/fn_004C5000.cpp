@@ -6,26 +6,26 @@
 // HYPOTHESIS: a string copy that cannot throw; the original constructor sets up no unwinding.
 void __cdecl fn_007364c0(char* aDest, const char* aSource) throw();
 
-// HYPOTHESIS: the member names, types and the buffer size; the base holds no data.
-class tHelpWinMgr_Base
-{
-public:
-    virtual ~tHelpWinMgr_Base() {}
-};
+#include "unsorted/tHelpWinMgr_SFC.h"
+// tHelpWinMgr_Base and tHelpWinMgr_SFC are in unsorted/tHelpWinMgr_SFC.h; empty lines keep the
+// line numbers.
 
-class tHelpWinMgr_SFC : public tHelpWinMgr_Base
-{
-public:
-    tHelpWinMgr_SFC();
-    virtual ~tHelpWinMgr_SFC();
-    // HYPOTHESIS: the signature and the vtable slot; the class's other virtuals are not declared.
-    virtual void fn_004c533a();
 
-    long m04;
-    long m08;
-    char m0c;
-    char m0d[260];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004c528d
 tHelpWinMgr_SFC::tHelpWinMgr_SFC()

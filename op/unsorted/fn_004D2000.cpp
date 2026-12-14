@@ -71,9 +71,9 @@ void fn_004d216d_iter::fn_004d216d()
     }
     m00 = y;
 }
-
 #include "Common/Thread/Optex.h"
-
+// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw() (as in unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp); two lines keep the line numbers.
+inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }
 // HYPOTHESIS: the SDK's tSingleAccessWrapper<std::vector<int> > (declared only inside
 // unsorted/tClientCharacter.cpp); this is its destructor, Delete (0x0042cc05) then the optex member.
 class tSingleAccessWrapper_vector
@@ -584,10 +584,10 @@ void fn_004d2636_object::fn_004d290d()
 
 #include "unsorted/tVisObject.h"
 
-// HYPOTHESIS: RTTI names tVisStateObject (derived from tVisObject); its layout is not recovered yet.
-class tVisStateObject : public tVisObject
-{
-};
+#include "unsorted/tVisStateObject.h"
+// The class is in unsorted/tVisStateObject.h; empty lines keep the line numbers.
+
+
 
 // HYPOTHESIS: the global at 0x0092e4a0 is an object whose method 0x004d4728 finds a tVisObject
 // from the second argument; its class is not recovered yet.

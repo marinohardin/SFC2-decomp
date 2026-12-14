@@ -4,3 +4,5 @@
 // Functions: 0x004c5790 to 0x004c5b33, 8 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tHelpWinMgr_SFC.h"

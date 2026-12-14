@@ -122,8 +122,12 @@ struct tPoint
 	tPoint() {}
 
 	tPoint( short _x, short _y ) : x( _x ), y( _y ) {}
-	tPoint( const tPoint& point ) : x( point.x ), y( point.y ) {}
+	tPoint( const tPoint& point );
 };
+
+// The copy is out of line in the exe at 0x004c1d5f (a COMDAT, first emitted by tDropList's unit,
+// where 0x004c1b21 passes a tPoint by value); 0x0068c7e0 and 0x00694980 call it too.
+inline tPoint::tPoint( const tPoint& point ) : x( point.x ), y( point.y ) {}
 
 #endif	// tbasic_tPoint_h
 

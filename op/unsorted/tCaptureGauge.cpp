@@ -6,16 +6,16 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tValueBtn.h"
+#include "unsorted/tPushToggle.h"
+// tPushToggle is in unsorted/tPushToggle.h (its factory 0x004c8f19 allocates 0x184 bytes, so
+// the members to 0x184 are its own); empty lines keep the line numbers.
 
-// HYPOTHESIS: only what tCaptureGauge's constructor needs; the members from 0x17c to 0x184 may
-// belong to tPushToggle or to tMultiStateText.
-class tPushToggle : public tValueBtn
-{
-public:
-	tPushToggle();
 
-	unsigned char field_17c[ 0x184 - 0x17c ];
-};
+
+
+
+
+
 
 // HYPOTHESIS: the RTTI puts tMultiStateText between tPushToggle and tCaptureGauge. It is declared
 // only inside tFleetEntry.cpp, so tCaptureGauge is declared on tPushToggle and holds the member at

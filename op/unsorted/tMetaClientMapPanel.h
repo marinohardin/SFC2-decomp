@@ -16,7 +16,7 @@
 
 class fn_005e6642_record;
 class fn_005e78c6_object;
-class fn_005eadc8_class;
+class tMovementArrow;
 namespace nAsyncClientMapProcedures
 {
 	class tTurnBreak;
@@ -136,8 +136,8 @@ public:
 	// HYPOTHESIS: the callers in unsorted/tMetaMapControl.cpp pass these the lists and areas they
 	// hold; the classes of the arguments are not recovered.
 	void fn_005e6aeb( int param_1, std::vector<tMetaMapNormalHex>& list );
-	void fn_005e6dea( int param_1, std::vector<fn_005e381f_entry>& list );
-	void fn_005e7539( const tRect* area, fn_005eadc8_class* object );
+	void fn_005e6dea( int param_1, std::vector<tMetaMapNormalIcon>& list );
+	void fn_005e7539( const tRect* area, tMovementArrow* object );
 	void fn_005e7778( int param_1, const tRect* area );
 	void fn_005e7f60( const tPoint* point, const tRect* area );
 	void fn_005e800f( const tPoint* point, const tRect* area );

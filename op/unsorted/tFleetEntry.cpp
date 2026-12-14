@@ -401,42 +401,42 @@ bool fn_0046a9f3();
 void fn_004d3564(const char *psz1, const char *psz2, int n);
 
 
-// HYPOTHESIS: the RTTI gives these bases; 0x004c2aba casts to tGauge only.
-class tGenericRect : public tVisObject
-{
-public:
-};
+#include "unsorted/tGenericRect.h"
+#include "unsorted/tGauge.h"
+// tGenericRect and tGauge are in their headers; empty lines keep the line numbers.
 
-class tGauge : public tGenericRect, public tVisNotifiee
-{
-public:
-	// HYPOTHESIS: 0x004c2bdc sets a fleet entry's gauges with 1.0 and then 0.0 through these.
-	void fn_004c40f4(float f);
-	void fn_004c4162(float f);
-	// HYPOTHESIS: 0x004c3a36 sets a gauge's value through vfunction41 and refreshes it
-	// through vfunction42.
-	virtual void vfunction22();
-	virtual void *vfunction23();
-	// vfunction24: tObjBase
-	virtual void vfunction25();
-	virtual void vfunction26();
-	virtual void vfunction27();
-	// vfunction28: tObjBase
-	// vfunction29: tObjBase
-	virtual void vfunction30();
-	virtual bool vfunction31( c_tListBox_Base_Event *event );
-	virtual void vfunction32( const tRect *area );
-	virtual void vfunction33( tRect *area );
-	virtual tRect vfunction34( tRect r );
-	virtual void vfunction35( c_tObjBase_Field10 *target );
-	virtual bool vfunction36( int x, int y );
-	virtual void vfunction37();
-	virtual void vfunction38();
-	virtual void vfunction39();
-	virtual void vfunction40();
-	virtual void vfunction41(float f);
-	virtual void vfunction42();
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the RTTI names the class 0x004c2b66 casts to; its bases are not recovered, only
 // that it derives from tObjBase.

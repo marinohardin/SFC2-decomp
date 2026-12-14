@@ -179,9 +179,9 @@ void tMetaMapControl::fn_005e32d7( int param_1 )
 		fn_005e381f( it1, param_1 );
 	}
 
-	std::vector<fn_005e381f_entry> list2;
+	std::vector<tMetaMapNormalIcon> list2;
 	fn_00607d61()->fn_0060a54d()->fn_005e6dea( param_1, list2 );
-	std::vector<fn_005e381f_entry>::iterator it2;
+	std::vector<tMetaMapNormalIcon>::iterator it2;
 	for ( it2 = list2.begin(); it2 != list2.end(); it2++ )
 	{
 		if ( !( it2->field_4c & 0x1 ) )
@@ -210,9 +210,9 @@ void tMetaMapControl::fn_005e33f4( int param_1 )
 		fn_005e3891( it1, param_1 );
 	}
 
-	std::vector<fn_005e381f_entry> list2;
+	std::vector<tMetaMapNormalIcon> list2;
 	fn_00607d61()->fn_0060a54d()->fn_005e6dea( param_1, list2 );
-	std::vector<fn_005e381f_entry>::iterator it2;
+	std::vector<tMetaMapNormalIcon>::iterator it2;
 	for ( it2 = list2.begin(); it2 != list2.end(); it2++ )
 	{
 		if ( !( it2->field_4c & 0x1 ) )
@@ -241,9 +241,9 @@ void tMetaMapControl::fn_005e3511( int param_1 )
 		fn_005e3903( it1, param_1 );
 	}
 
-	std::vector<fn_005e381f_entry> list2;
+	std::vector<tMetaMapNormalIcon> list2;
 	fn_00607d61()->fn_0060a54d()->fn_005e6dea( param_1, list2 );
-	std::vector<fn_005e381f_entry>::iterator it2;
+	std::vector<tMetaMapNormalIcon>::iterator it2;
 	for ( it2 = list2.begin(); it2 != list2.end(); it2++ )
 	{
 		if ( !( it2->field_4c & 0x1 ) )
@@ -296,7 +296,7 @@ void tMetaMapControl::fn_005e36a3()
 }
 
 // FUNCTION: STARFLEETOP 0x005e36cd
-void tMetaMapControl::fn_005e36cd( fn_005e381f_entry *entry, int param_2 )
+void tMetaMapControl::fn_005e36cd( tMetaMapNormalIcon *entry, int param_2 )
 {
 	if ( fn_005e30ac_images( field_1a4 ).size() != 0 )
 	{
@@ -305,7 +305,7 @@ void tMetaMapControl::fn_005e36cd( fn_005e381f_entry *entry, int param_2 )
 }
 
 // FUNCTION: STARFLEETOP 0x005e370c
-void tMetaMapControl::fn_005e370c( fn_005e381f_entry *entry, int param_2 )
+void tMetaMapControl::fn_005e370c( tMetaMapNormalIcon *entry, int param_2 )
 {
 	if ( fn_005e30ac_images( field_1b4 ).size() != 0 )
 	{
@@ -334,13 +334,13 @@ void tMetaMapControl::fn_005e374b( tMetaMapSprite *entry, int param_2, c_tScroll
 }
 
 // FUNCTION: STARFLEETOP 0x005e37c4
-void tMetaMapControl::fn_005e37c4( fn_005e381f_entry *entry, int param_2, int param_3 )
+void tMetaMapControl::fn_005e37c4( tMetaMapNormalIcon *entry, int param_2, int param_3 )
 {
 	fn_005e37d8( entry, param_2, param_3 );
 }
 
 // FUNCTION: STARFLEETOP 0x005e37d8
-void tMetaMapControl::fn_005e37d8( fn_005e381f_entry *entry, int param_2, int param_3 )
+void tMetaMapControl::fn_005e37d8( tMetaMapNormalIcon *entry, int param_2, int param_3 )
 {
 	if ( fn_005e30ac_images( field_1a4 ).size() != 0 )
 	{
@@ -663,7 +663,7 @@ void tMetaMapControl::vfunction30()
 	{
 		fn_005e36a3();
 		if ( pair.fn_005eb407() )
-			field_17c = new fn_005eadc8_class( pair );
+			field_17c = new tMovementArrow( pair );
 	}
 }
 
@@ -883,7 +883,7 @@ std::vector<tMetaMapNormalHex>::~vector()
 // first), written out like the one above.
 // FUNCTION: STARFLEETOP 0x005e45d3
 template<>
-std::vector<fn_005e381f_entry>::~vector()
+std::vector<tMetaMapNormalIcon>::~vector()
 {
 	_Destroy( _First, _Last );
 	allocator.deallocate( _First, _End - _First );

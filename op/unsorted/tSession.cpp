@@ -246,11 +246,11 @@ void tHtmlParser::fn_00690400()
 	}
 }
 
-// HYPOTHESIS: tBrowser (RTTI) is a visual object; only its being polymorphic and derived from
-// tObjBase is known here, from the cast below.
-class tBrowser : public tVisObject
-{
-};
+// tBrowser (RTTI) is in unsorted/tBrowser.h; the comment lines keep the line numbers.
+#include "unsorted/tBrowser.h"
+//
+//
+//
 
 // FUNCTION: STARFLEETOP 0x00690480
 // HYPOTHESIS: finds the first browser in an object's tree, the object first, then its children

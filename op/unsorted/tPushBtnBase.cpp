@@ -3,16 +3,16 @@
 #include "unsorted/tPushBtnBase.h"
 #include "unsorted/tValueBase.h"
 
-// HYPOTHESIS: base class tControl methods (tControl sits between tVisObject and tButton in the
-// original hierarchy; tValueBtn.h declares tButton directly on tVisObject for now).
-class tControl : public tVisObject
-{
-public:
-	void fn_00685ee0( tPoint pt );
-	void fn_00685f10( tPoint pt );
-	void fn_00685f40();
-	void fn_00685f80();
-};
+#include "unsorted/tControl.h"
+// The class is in unsorted/tControl.h; empty lines keep the line numbers. tControl sits
+// between tVisObject and tButton in the original; tValueBtn.h declares tButton on tVisObject
+// for now, so the calls below cast through tVisObject.
+
+
+
+
+
+
 
 // HYPOTHESIS: 0x0067f830 is a free cdecl function called when the string at +0xe4 contains '.'.
 void fn_0067f830( tVisObject *object, const char *name, int a, int b, int c );
