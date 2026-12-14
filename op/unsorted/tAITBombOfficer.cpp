@@ -1,6 +1,10 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tAITBombOfficer.cpp
-// Functions: 0x0051b1b8 to 0x0051b5cc, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tAITBombOfficer.cpp: tAITBombOfficer, the officer that transports transporter bombs.
+// Evidence:  class (RTTI; original file unknown)
+
+#include "unsorted/tAICaptain.h"
+
+// FUNCTION: STARFLEETOP 0x0051b226
+void tAITBombOfficer::vfunction5(tObject_00525081 *param_1)
+{
+	field_0x48 = param_1;
+}

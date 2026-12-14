@@ -155,6 +155,10 @@ class tAITBombOfficer : public tAITransportOfficer, public tExtraEnergyRequest
 {
 public:
 	tAITBombOfficer(int aShipID);
+	// HYPOTHESIS: slot 5 keeps the formation, as the base slot's argument (0x0051b226).
+	virtual void vfunction5(tObject_00525081 *param_1);
+	char field_0x2c[0x1c];                  // +0x2c
+	tObject_00525081 *field_0x48;           // +0x48
 };
 class tAIHETOfficer : public tAIOfficer
 {
