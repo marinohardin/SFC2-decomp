@@ -84,17 +84,23 @@ inline tMetaMapNormalHex::~tMetaMapNormalHex()
 	( (fn_0053a6cc_map::tree*)m_50.m_tree )->~tree();
 }
 
-// HYPOTHESIS: the records 0x005e32d7 gets in a vector from 0x005e6dea; flag word at +0x4c, the
-// value 0x005e37c4 takes at +0x50; 0x005e3511 compares +0x14 with 5. 0x005e45d3, the vector's
-// destructor, calls 0x005e0d50 on each record; that code stores no vtable and destroys a tID at
-// +0x54, the tHexPoint at +0x18 and the tID at +0x4, so it is the implicit destructor too.
-struct fn_005e381f_entry : public tMetaMapSprite
+// The class named by the RTTI string .?AVtMetaMapNormalIcon@@ (vtable 0x007b518c): its copy
+// constructor 0x005e4cd5 calls tMetaMapSprite's (0x005e4d1c), copies +0x4c, +0x50 and the tID at
+// +0x54 and stores that vtable. The records 0x005e32d7 gets in a vector from 0x005e6dea; flag word
+// at +0x4c, the value 0x005e37c4 takes at +0x50; 0x005e3511 compares +0x14 with 5. 0x005e45d3,
+// the vector's destructor, calls 0x005e0d50 on each record; that code stores no vtable and
+// destroys a tID at +0x54, the tHexPoint at +0x18 and the tID at +0x4, so it is the implicit
+// destructor too. Object size 0x64.
+class tMetaMapNormalIcon : public tMetaMapSprite
 {
+public:
 	int field_4c;
 	// HYPOTHESIS: 0x005e32d7 and its siblings pass this on as the colour.
 	int field_50;
 	nDatabase::tID field_54;
 };
+
+typedef char tMetaMapNormalIcon_size_is_0x64[ sizeof( tMetaMapNormalIcon ) == 0x64 ? 1 : -1 ];
 
 // MATCH-ONLY: the library's _Construct for tMetaMapNormalHex is held out of line (0x005eaa77,
 // an explicit specialization in unsorted/fn_005EA000.cpp); declared here so that every unit that
@@ -105,7 +111,7 @@ namespace std { template<> void _Construct( tMetaMapNormalHex*, const tMetaMapNo
 // explicit specializations in unsorted/tMetaMapControl.cpp; declared here so that every unit
 // that destroys one calls them out of line.
 template<> std::vector<tMetaMapNormalHex>::~vector();
-template<> std::vector<fn_005e381f_entry>::~vector();
+template<> std::vector<tMetaMapNormalIcon>::~vector();
 
 // HYPOTHESIS: the object at +0x17c; 0x005e3148 calls 0x005eadc8 on it when it is set.
 class fn_005eadc8_class
@@ -157,8 +163,8 @@ public:
 	void fn_005e3511( int param_1 );
 	void fn_005e361d( const tRect *area );
 	void fn_005e36a3();
-	void fn_005e36cd( fn_005e381f_entry *entry, int param_2 );
-	void fn_005e370c( fn_005e381f_entry *entry, int param_2 );
+	void fn_005e36cd( tMetaMapNormalIcon *entry, int param_2 );
+	void fn_005e370c( tMetaMapNormalIcon *entry, int param_2 );
 	// HYPOTHESIS: 0x005e36cd passes the entry, its second argument, the element of the vector
 	// at +0x1a4 the entry's +0x14 selects, and three -1. It draws that image at a point (the
 	// entry's own when both are -1) in a colour (0x005e3935's when -1), red, green and blue bytes.
@@ -169,8 +175,8 @@ public:
 	void fn_005e3a37( tMetaMapSprite *entry, unsigned long *color );
 	void fn_005e3ad8();
 	void fn_005e3b6e();
-	void fn_005e37c4( fn_005e381f_entry *entry, int param_2, int param_3 );
-	void fn_005e37d8( fn_005e381f_entry *entry, int param_2, int param_3 );
+	void fn_005e37c4( tMetaMapNormalIcon *entry, int param_2, int param_3 );
+	void fn_005e37d8( tMetaMapNormalIcon *entry, int param_2, int param_3 );
 	void fn_005e381f( tMetaMapNormalHex *entry, int param_2 );
 	void fn_005e3891( tMetaMapNormalHex *entry, int param_2 );
 	void fn_005e3903( tMetaMapNormalHex *entry, int param_2 );

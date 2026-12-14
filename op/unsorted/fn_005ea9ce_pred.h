@@ -3,7 +3,10 @@
 
 #include "Common/Database/DatabaseID.h"
 
-// HYPOTHESIS: a 0x64-byte element searched by 0x005ea9ce; its type is not identified. The map
+// The copy constructor the predicate's constructor calls (0x005e4cd5) stores tMetaMapNormalIcon's
+// vtable, so this is tMetaMapNormalIcon (unsorted/tMetaMapControl.h); it stays a stand-in until
+// the units outside this header that name its m_ members are moved to that class.
+// HYPOTHESIS: a 0x64-byte element searched by 0x005ea9ce. The map
 // panel (0x005e62c4) keeps a vector of them behind a single-access wrapper at +0x15c. 0x005e66b7
 // compares two of them by the ids at +0x4 and +0x54 and the value at +0x4c, and assigns one
 // through 0x005e4942; the other bytes are not recovered.

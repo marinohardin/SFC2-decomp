@@ -546,7 +546,7 @@ void tObject_005ea7f8::fn_005ea827()
 // body as 0x005ea7f8), with 0x005ea887 as that instance's Delete.
 // HYPOTHESIS: the pointee is the vector of tMetaMapControl's other records, whose destructor
 // is 0x005e45d3.
-typedef std::vector<fn_005e381f_entry> tObject_005e45d3;
+typedef std::vector<tMetaMapNormalIcon> tObject_005e45d3;
 
 
 
