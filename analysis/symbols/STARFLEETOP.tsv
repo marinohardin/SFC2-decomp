@@ -4934,7 +4934,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ade17	function	fn_004ade17					none
 0x004adeb9	function	fn_004adeb9	tState_Namespace_Tactical::tCamera_CenteredShip				vtable
 0x004adfa8	function	fn_004adfa8	tState_Namespace_Tactical::tCamera_CenteredShip	?vfunction4@tCamera_CenteredShip@tState_Namespace_Tactical@@UAEXM@Z	claim		vtable
-0x004adfb5	function	fn_004adfb5	tState_Namespace_Tactical::tCamera_CenteredShip				vtable
+0x004adfb5	function	fn_004adfb5	tState_Namespace_Tactical::tCamera_CenteredShip	?vfunction5@tCamera_CenteredShip@tState_Namespace_Tactical@@UAEXM@Z	claim		vtable
 0x004ae014	function	fn_004ae014	tState_Namespace_Tactical::tCamera_CenteredShip				vtable
 0x004ae067	function	fn_004ae067	tState_Namespace_Tactical::tCamera_TopDownAutoZoom				vtable
 0x004ae097	function	fn_004ae097	tState_Namespace_Tactical::tCamera_TopDownAutoZoom				vtable

@@ -18,6 +18,24 @@ void tCamera_CenteredShip::vfunction4( float arg1 )
 	field_04 += arg1;
 }
 
+// FUNCTION: STARFLEETOP 0x004adfb5
+void tCamera_CenteredShip::vfunction5( float arg1 )
+{
+	float value = field_08 + arg1;
+	if( arg1 > 0.0f )
+	{
+		float limit = (float)( gObject_007a13a8 * kPi * 177.0 );
+		if( value > limit )
+			value = limit;
+	}
+	else if( arg1 < 0.0f )
+	{
+		if( value < 0.0f )
+			value = 0.0f;
+	}
+	field_08 = value;
+}
+
 // FUNCTION: STARFLEETOP 0x004af245
 tCamera_CenteredShip::tCamera_CenteredShip()
 {
