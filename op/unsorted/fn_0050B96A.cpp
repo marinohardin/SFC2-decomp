@@ -1,26 +1,26 @@
-#include "Tiger/tbasicfile.h"
+#include "unsorted/tBasicFileCache.h"
 
-class tBasicFileCache : public tBasicFile
-{
-public:
-	tBasicFileCache( void );
-	long	m04;
-	long	m08;
-	long	m0c;
-	long	m10;
-	char	m14;
-	char	m15;
-	char	m16;
-};
+// The class is in unsorted/tBasicFileCache.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0050b96a
 tBasicFileCache::tBasicFileCache( void )
 {
-	m08 = 0;
-	m04 = 0;
-	m10 = 0;
-	m0c = 0;
-	m15 = 0;
-	m16 = 0;
-	m14 = 0;
+	field_0008 = 0;
+	field_0004 = 0;
+	field_0010 = 0;
+	field_000c = 0;
+	field_0015 = 0;
+	field_0016 = 0;
+	field_0014 = 0;
 }
