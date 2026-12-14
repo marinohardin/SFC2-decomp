@@ -1318,7 +1318,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00427fb2	function	tOfficerList::tOfficerList	tOfficerList	??0tOfficerList@@QAE@ABV0@@Z	claim		claim
 0x0042801a	function	tShip::~tShip	tShip	??1tShip@@UAE@XZ	callers		rtti
 0x00428096	function	tOfficerList::~tOfficerList	tOfficerList				rtti
-0x004280d5	function	tStoresState::scalar_deleting_destructor	tStoresState				rtti
+0x004280d5	function	tStoresState::scalar_deleting_destructor	tStoresState	??_GtStoresState@@UAEPAXI@Z	claim		rtti
 0x004280f1	function	tStoresState::tMissileInfo::tMissileInfo	tStoresState::tMissileInfo				rtti
 0x00428190	function	tOfficerList::scalar_deleting_destructor	tOfficerList				rtti
 0x004281ac	function	tOfficer::tOfficer	tOfficer				rtti
@@ -2851,8 +2851,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00451123	function	tStoresState::tFighterInfo::scalar_deleting_destructor	tStoresState::tFighterInfo				rtti
 0x0045113f	function	tStoresState::tFighterInfo::~tFighterInfo	tStoresState::tFighterInfo				rtti
 0x00451176	function	tStoresState::tFighterInfo::tFighterInfo	tStoresState::tFighterInfo				rtti
-0x004511d6	function	fn_004511d6	tStoresState::tFighterInfo				vtable
-0x004511f0	function	fn_004511f0	tStoresState::tFighterInfo				vtable
+0x004511d6	function	fn_004511d6	tStoresState::tFighterInfo	?StreamOut@tFighterInfo@tStoresState@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x004511f0	function	fn_004511f0	tStoresState::tFighterInfo	?StreamIn@tFighterInfo@tStoresState@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0045120b	function	tStoresState::tItemRates::tItemRates	tStoresState::tItemRates				rtti
 0x00451276	function	tStoresState::tItemRates::scalar_deleting_destructor	tStoresState::tItemRates				fid
 0x00451292	function	tStoresState::tItemRates::~tItemRates	tStoresState::tItemRates				fid
@@ -2898,12 +2898,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00451dcd	function	fn_00451dcd		?fn_00451dcd@tMissileInfo@tStoresState@@QAEXJ@Z	callers		none
 0x00451dee	function	fn_00451dee		?fn_00451dee@tMissileInfo@tStoresState@@QAEXJ@Z	callers		none
 0x00451e1f	function	tStoresState::tStoresState	tStoresState				rtti
-0x00451f47	function	tStoresState::~tStoresState	tStoresState				rtti
+0x00451f47	function	tStoresState::~tStoresState	tStoresState	??1tStoresState@@UAE@XZ	claim		rtti
 0x00451fce	function	fn_00451fce	tStoresState				vtable
 0x004521e6	function	fn_004521e6					none
 0x00452202	function	fn_00452202	tStoresState				vtable
 0x00452381	function	fn_00452381	tStoresState				vtable
-0x004525bb	function	fn_004525bb					none
+0x004525bb	function	fn_004525bb		?fn_004525bb@tStoresState@@QAEXXZ	add		none
 0x004525e8	function	tOfficer::tOfficer	tOfficer				rtti
 0x00452637	function	fn_00452637					none
 0x0045266c	function	fn_0045266c	tOfficer				vtable
@@ -4200,8 +4200,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00487e64	function	fn_00487e64					none
 0x00487eb6	function	fn_00487eb6					none
 0x00487ef8	function	fn_00487ef8					none
-0x00487eff	function	fn_00487eff					none
-0x00487f68	function	fn_00487f68					none
+0x00487eff	function	fn_00487eff		?fn_00487eff@tSupplyDockShipInfo@@QAEJJ@Z	claim		none
+0x00487f68	function	fn_00487f68		?fn_00487f68@tSupplyDockShipInfo@@QAEXXZ	add		none
 0x00487f84	function	fn_00487f84	tSupplyDockShipInfo				vtable
 0x00487f9d	function	fn_00487f9d					none
 0x00487fc1	function	fn_00487fc1					none
@@ -4349,12 +4349,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048ddeb	function	fn_0048ddeb	t2DMapPanel				vtable
 0x0048de82	function	fn_0048de82	t2DMapPanel				vtable
 0x0048dee8	function	fn_0048dee8					none
-0x0048df23	function	tShuttleConversionPanel::tShuttleConversionPanel	tShuttleConversionPanel				rtti
+0x0048df23	function	tShuttleConversionPanel::tShuttleConversionPanel	tShuttleConversionPanel	??0tShuttleConversionPanel@@QAE@XZ	claim		rtti
 0x0048df8a	function	tShuttleConversionPanel::scalar_deleting_destructor	tShuttleConversionPanel				rtti
 0x0048dfa6	function	tShuttleConversionPanel::~tShuttleConversionPanel	tShuttleConversionPanel				rtti
 0x0048e05c	function	fn_0048e05c	tShuttleConversionPanel				vtable
 0x0048e1fa	function	fn_0048e1fa					none
-0x0048e20c	function	fn_0048e20c					none
+0x0048e20c	function	fn_0048e20c		?fn_0048e20c@tShuttleConversionPanel@@QAEXXZ	add		none
 0x0048e301	function	fn_0048e301	tShuttleConversionPanel				vtable
 0x0048e372	function	fn_0048e372					none
 0x0048e7be	function	tShuttleConversionEntry::tShuttleConversionEntry	tShuttleConversionEntry				rtti
@@ -4374,20 +4374,20 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048edb8	function	fn_0048edb8					none
 0x0048edc2	function	fn_0048edc2	tShuttleConversionPanel				vtable
 0x0048edf6	function	fn_0048edf6					none
-0x0048ef5e	function	fn_0048ef5e	tArea6Panel				vtable
+0x0048ef5e	function	fn_0048ef5e	tArea6Panel	?vfunction2@tArea6Panel@@UAE_NH@Z	claim		vtable
 0x0048efa9	function	fn_0048efa9					none
 0x0048efc1	function	fn_0048efc1					none
 0x0048f056	function	fn_0048f056					none
-0x0048f07d	function	tArea6Panel::tArea6Panel	tArea6Panel				rtti
-0x0048f094	function	tArea6Panel::scalar_deleting_destructor	tArea6Panel				rtti
-0x0048f0b0	function	tArea6Panel::~tArea6Panel	tArea6Panel	??1tArea6Panel@@UAE@XZ	callers		rtti
-0x0048f0bb	function	fn_0048f0bb	tArea6Panel				vtable
+0x0048f07d	function	tArea6Panel::tArea6Panel	tArea6Panel	??0tArea6Panel@@QAE@XZ	claim		rtti
+0x0048f094	function	tArea6Panel::scalar_deleting_destructor	tArea6Panel	??_GtArea6Panel@@UAEPAXI@Z	claim		rtti
+0x0048f0b0	function	tArea6Panel::~tArea6Panel	tArea6Panel	??1tArea6Panel@@UAE@XZ	claim		rtti
+0x0048f0bb	function	fn_0048f0bb	tArea6Panel	?vfunction3@tArea6Panel@@UAEXXZ	claim		vtable
 0x0048f0d6	function	tMultiHeavyDisruptorPanel::~tMultiHeavyDisruptorPanel	tMultiHeavyDisruptorPanel	?fn_0048f0d6@@YAXXZ	callers		rtti
 0x0048f67f	function	fn_0048f67f	tMultiplePanel				vtable
 0x0048f684	thunk	fn_0048f684					none
 0x0048f689	function	fn_0048f689		?fn_0048f689@@YAXPAVfn_004a7639_Object@@@Z	callers		none
 0x0048f7b6	function	fn_0048f7b6					none
-0x0048fb73	function	fn_0048fb73	tArea6Panel				vtable
+0x0048fb73	function	fn_0048fb73	tArea6Panel	?vfunction4@tArea6Panel@@UAEXXZ	claim		vtable
 0x0048fb8d	function	tDisruptorPanel::tDisruptorPanel	tDisruptorPanel				rtti
 0x0048fc12	function	fn_0048fc12	tDisruptorPanel	?fn_0048fc12@tDisruptorPanel@@UAEXXZ	claim		none
 0x0048fc4b	function	fn_0048fc4b	tDisruptorPanel				vtable
@@ -4858,18 +4858,18 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004a9ead	function	fn_004a9ead	tShadowTarget	?vfunction27@tShadowTarget@@UAEXXZ	claim		none
 0x004a9ebc	function	fn_004a9ebc	tShadowTarget	?vfunction26@tShadowTarget@@UAEXXZ	claim		none
 0x004a9ecb	function	fn_004a9ecb	tValueCaptureStat	?vfunction2@tValueCaptureStat@@UAEXVtCaptureStat@@@Z	claim		none
-0x004a9f1d	function	fn_004a9f1d					none
-0x004a9f83	function	tShuttleConversionBase::tShuttleConversionBase	tShuttleConversionBase				rtti
-0x004a9fb1	function	fn_004a9fb1	tShuttleConversionBase				vtable
-0x004a9fb6	function	tShuttleConversionBase::scalar_deleting_destructor	tShuttleConversionBase				rtti
-0x004a9fd2	function	tShuttleConversionBase::~tShuttleConversionBase	tShuttleConversionBase	??1tShuttleConversionBase@@UAE@XZ	add		rtti
-0x004a9fd9	function	fn_004a9fd9	tShuttleConversionBase				vtable
-0x004a9ff2	function	fn_004a9ff2	tShuttleConversionBase				vtable
-0x004aa000	function	fn_004aa000					none
-0x004aa0d1	function	fn_004aa0d1	tShuttleConversionBase				vtable
-0x004aa0ed	function	fn_004aa0ed					none
+0x004a9f1d	function	fn_004a9f1d		?fn_004a9f1d@@YAHJJ@Z	add		none
+0x004a9f83	function	tShuttleConversionBase::tShuttleConversionBase	tShuttleConversionBase	??0tShuttleConversionBase@@QAE@PAVtEntity@@J@Z	claim		rtti
+0x004a9fb1	function	fn_004a9fb1	tShuttleConversionBase	?vfunction9@tShuttleConversionBase@@UAEGXZ	claim		vtable
+0x004a9fb6	function	tShuttleConversionBase::scalar_deleting_destructor	tShuttleConversionBase	??_GtShuttleConversionBase@@UAEPAXI@Z	claim		rtti
+0x004a9fd2	function	tShuttleConversionBase::~tShuttleConversionBase	tShuttleConversionBase	??1tShuttleConversionBase@@UAE@XZ	claim		rtti
+0x004a9fd9	function	fn_004a9fd9	tShuttleConversionBase	?vfunction3@tShuttleConversionBase@@UAE_NXZ	claim		vtable
+0x004a9ff2	function	fn_004a9ff2	tShuttleConversionBase	?vfunction4@tShuttleConversionBase@@UAE_NXZ	claim		vtable
+0x004aa000	function	fn_004aa000		?fn_004aa000@@YA_NJJ@Z	add		none
+0x004aa0d1	function	fn_004aa0d1	tShuttleConversionBase	?vfunction5@tShuttleConversionBase@@UAEXXZ	claim		vtable
+0x004aa0ed	function	fn_004aa0ed		?fn_004aa0ed@@YAXJJ@Z	add		none
 0x004aa1be	function	fn_004aa1be					none
-0x004aa225	function	fn_004aa225	tShuttleConversionBase				vtable
+0x004aa225	function	fn_004aa225	tShuttleConversionBase	?vfunction6@tShuttleConversionBase@@UAEGM@Z	claim		vtable
 0x004aa2ac	function	fn_004aa2ac					none
 0x004aa3b1	function	fn_004aa3b1	tShuttleConvertToSuicide				vtable
 0x004aa3f3	function	fn_004aa3f3	tShuttleConvertToSuicide				vtable
@@ -4933,9 +4933,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004addff	function	fn_004addff					none
 0x004ade17	function	fn_004ade17					none
 0x004adeb9	function	fn_004adeb9	tState_Namespace_Tactical::tCamera_CenteredShip				vtable
-0x004adfa8	function	fn_004adfa8	tState_Namespace_Tactical::tCamera_CenteredShip				vtable
-0x004adfb5	function	fn_004adfb5	tState_Namespace_Tactical::tCamera_CenteredShip				vtable
-0x004ae014	function	fn_004ae014	tState_Namespace_Tactical::tCamera_CenteredShip				vtable
+0x004adfa8	function	fn_004adfa8	tState_Namespace_Tactical::tCamera_CenteredShip	?vfunction4@tCamera_CenteredShip@tState_Namespace_Tactical@@UAEXM@Z	claim		vtable
+0x004adfb5	function	fn_004adfb5	tState_Namespace_Tactical::tCamera_CenteredShip	?vfunction5@tCamera_CenteredShip@tState_Namespace_Tactical@@UAEXM@Z	claim		vtable
+0x004ae014	function	fn_004ae014	tState_Namespace_Tactical::tCamera_CenteredShip	?vfunction6@tCamera_CenteredShip@tState_Namespace_Tactical@@UAEXM@Z	claim		vtable
 0x004ae067	function	fn_004ae067	tState_Namespace_Tactical::tCamera_TopDownAutoZoom				vtable
 0x004ae097	function	fn_004ae097	tState_Namespace_Tactical::tCamera_TopDownAutoZoom				vtable
 0x004ae387	function	fn_004ae387	tState_Namespace_Tactical::tCamera_TopDownAutoZoom				vtable
@@ -4953,27 +4953,27 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004af1bc	function	tState_Namespace_Tactical::tCameraMgr::~tCameraMgr	tState_Namespace_Tactical::tCameraMgr				rtti
 0x004af1c3	function	fn_004af1c3					none
 0x004af1f4	function	fn_004af1f4					none
-0x004af245	function	tState_Namespace_Tactical::tCamera_CenteredShip::tCamera_CenteredShip	tState_Namespace_Tactical::tCamera_CenteredShip				rtti
-0x004af27f	function	fn_004af27f	tState_Namespace_Tactical::tCamera_CenteredShip				vtable
+0x004af245	function	tState_Namespace_Tactical::tCamera_CenteredShip::tCamera_CenteredShip	tState_Namespace_Tactical::tCamera_CenteredShip	??0tCamera_CenteredShip@tState_Namespace_Tactical@@QAE@XZ	claim		rtti
+0x004af27f	function	fn_004af27f	tState_Namespace_Tactical::tCamera_CenteredShip	?vfunction2@tCamera_CenteredShip@tState_Namespace_Tactical@@UAEXXZ	claim		vtable
 0x004af2b1	function	tState_Namespace_Tactical::tCamera_TopDownOrthographic::scalar_deleting_destructor	tState_Namespace_Tactical::tCamera_TopDownOrthographic				rtti
 0x004af2cd	function	tState_Namespace_Tactical::tCamera::~tCamera	tState_Namespace_Tactical::tCamera				rtti
 0x004af2d4	function	tState_Namespace_Tactical::tCameraMgrEx::scalar_deleting_destructor	tState_Namespace_Tactical::tCameraMgrEx				rtti
-0x004af2f0	function	fn_004af2f0	tState_Namespace_Tactical::tCameraMgrEx				vtable
-0x004af347	function	fn_004af347	tState_Namespace_Tactical::tCameraMgrEx				vtable
-0x004af354	function	fn_004af354	tState_Namespace_Tactical::tCameraMgrEx				vtable
-0x004af35b	function	fn_004af35b	tState_Namespace_Tactical::tCameraMgrEx				vtable
+0x004af2f0	function	fn_004af2f0	tState_Namespace_Tactical::tCameraMgrEx	?vfunction2@tCameraMgrEx@tState_Namespace_Tactical@@UAEXH@Z	claim		vtable
+0x004af347	function	fn_004af347	tState_Namespace_Tactical::tCameraMgrEx	?vfunction15@tCameraMgrEx@tState_Namespace_Tactical@@UAEXH@Z	claim		vtable
+0x004af354	function	fn_004af354	tState_Namespace_Tactical::tCameraMgrEx	?vfunction16@tCameraMgrEx@tState_Namespace_Tactical@@UAEHXZ	claim		vtable
+0x004af35b	function	fn_004af35b	tState_Namespace_Tactical::tCameraMgrEx	?vfunction3@tCameraMgrEx@tState_Namespace_Tactical@@UAEXHH@Z	claim		vtable
 0x004af384	function	fn_004af384	tState_Namespace_Tactical::tCameraMgrEx				vtable
 0x004af55f	function	fn_004af55f					none
 0x004af5d5	function	fn_004af5d5					none
-0x004af618	function	fn_004af618	tState_Namespace_Tactical::tCameraMgrEx				vtable
-0x004af61f	function	fn_004af61f	tState_Namespace_Tactical::tCameraMgrEx				vtable
-0x004af626	function	fn_004af626	tState_Namespace_Tactical::tCameraMgrEx				vtable
-0x004af64f	function	fn_004af64f	tState_Namespace_Tactical::tCameraMgrEx				vtable
-0x004af6b8	function	fn_004af6b8	tState_Namespace_Tactical::tCameraMgrEx				vtable
-0x004af6c9	function	fn_004af6c9	tState_Namespace_Tactical::tCameraMgrEx				vtable
-0x004af6d0	function	fn_004af6d0	tState_Namespace_Tactical::tCameraMgrEx				vtable
-0x004af6e2	function	fn_004af6e2	tState_Namespace_Tactical::tCameraMgrEx				vtable
-0x004af6f4	function	fn_004af6f4	tState_Namespace_Tactical::tCameraMgrEx				vtable
+0x004af618	function	fn_004af618	tState_Namespace_Tactical::tCameraMgrEx	?vfunction5@tCameraMgrEx@tState_Namespace_Tactical@@UAEHXZ	claim		vtable
+0x004af61f	function	fn_004af61f	tState_Namespace_Tactical::tCameraMgrEx	?vfunction6@tCameraMgrEx@tState_Namespace_Tactical@@UAEHXZ	claim		vtable
+0x004af626	function	fn_004af626	tState_Namespace_Tactical::tCameraMgrEx	?vfunction7@tCameraMgrEx@tState_Namespace_Tactical@@UAE_NPAUtPoint3@@@Z	claim		vtable
+0x004af64f	function	fn_004af64f	tState_Namespace_Tactical::tCameraMgrEx	?vfunction8@tCameraMgrEx@tState_Namespace_Tactical@@UAEXH@Z	claim		vtable
+0x004af6b8	function	fn_004af6b8	tState_Namespace_Tactical::tCameraMgrEx	?vfunction10@tCameraMgrEx@tState_Namespace_Tactical@@UAEX_N@Z	claim		vtable
+0x004af6c9	function	fn_004af6c9	tState_Namespace_Tactical::tCameraMgrEx	?vfunction11@tCameraMgrEx@tState_Namespace_Tactical@@UAE_NXZ	claim		vtable
+0x004af6d0	function	fn_004af6d0	tState_Namespace_Tactical::tCameraMgrEx	?vfunction12@tCameraMgrEx@tState_Namespace_Tactical@@UAEXH@Z	claim		vtable
+0x004af6e2	function	fn_004af6e2	tState_Namespace_Tactical::tCameraMgrEx	?vfunction13@tCameraMgrEx@tState_Namespace_Tactical@@UAEXH@Z	claim		vtable
+0x004af6f4	function	fn_004af6f4	tState_Namespace_Tactical::tCameraMgrEx	?vfunction14@tCameraMgrEx@tState_Namespace_Tactical@@UAEXH@Z	claim		vtable
 0x004af706	function	fn_004af706		?fn_004af706@@YAXABUtPoint3@@00AAVtMatrix@@@Z	claim		none
 0x004af807	function	fn_004af807	tState_Namespace_Tactical::tState_Tactical	?vfunction19@tState_Tactical@tState_Namespace_Tactical@@UAEPAXXZ	claim		none
 0x004af80d	function	fn_004af80d					none
@@ -5795,9 +5795,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c9962	function	fn_004c9962					none
 0x004c99f4	function	fn_004c99f4					none
 0x004c9a43	function	fn_004c9a43					none
-0x004c9a98	function	fn_004c9a98	tA3WpPnlBtn				vtable
+0x004c9a98	function	fn_004c9a98	tA3WpPnlBtn	?vfunction51@tA3WpPnlBtn@@UAEXH@Z	claim		vtable
 0x004c9aa4	function	fn_004c9aa4	tA3WpPnlBtn				vtable
-0x004c9b48	function	fn_004c9b48	tA3WpPnlBtn				vtable
+0x004c9b48	function	fn_004c9b48	tA3WpPnlBtn	?vfunction43@tA3WpPnlBtn@@UAEXH@Z	claim		vtable
 0x004c9b6b	function	fn_004c9b6b					none
 0x004c9bb6	function	fn_004c9bb6	tMouseOverBtn				vtable
 0x004c9bf9	function	fn_004c9bf9	tMouseOverBtn				vtable
@@ -5808,7 +5808,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c9d37	function	tFlashWeaponButton::tFlashWeaponButton	tFlashWeaponButton				rtti
 0x004c9d80	function	tFlashWeaponButton::scalar_deleting_destructor	tFlashWeaponButton				rtti
 0x004c9d9c	function	tFlasher::~tFlasher	tFlasher				rtti
-0x004c9dc5	function	tA3WeaponButton::scalar_deleting_destructor	tA3WeaponButton				rtti
+0x004c9dc5	function	tA3WeaponButton::scalar_deleting_destructor	tA3WeaponButton	??_GtA3WeaponButton@@UAEPAXI@Z	claim		rtti
 0x004c9de1	function	fn_004c9de1	tFlashWeaponButton				vtable
 0x004c9e28	function	fn_004c9e28	tFlashWeaponButton				vtable
 0x004c9e5b	function	fn_004c9e5b	tFlashWeaponButton				vtable
@@ -6336,7 +6336,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d52b3	function	fn_004d52b3	tVariableBtn				vtable
 0x004d53b7	function	fn_004d53b7	tVariableBtn				vtable
 0x004d540d	function	fn_004d540d	tVariableBtn				vtable
-0x004d542f	function	tWeaponButtonBase::tWeaponButtonBase	tWeaponButtonBase				rtti
+0x004d542f	function	tWeaponButtonBase::tWeaponButtonBase	tWeaponButtonBase	??0tWeaponButtonBase@@QAE@XZ	add		rtti
 0x004d546e	function	fn_004d546e	tWeaponButtonBase				vtable
 0x004d554e	function	fn_004d554e	tWeaponButtonBase				vtable
 0x004d56e5	function	fn_004d56e5	tWeaponButtonBase				vtable
@@ -6353,7 +6353,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d5f3f	function	fn_004d5f3f	tWeaponButton				vtable
 0x004d5f91	function	fn_004d5f91	tWeaponButton				vtable
 0x004d5ffe	function	fn_004d5ffe					none
-0x004d6033	function	tA3WeaponButton::tA3WeaponButton	tA3WeaponButton				rtti
+0x004d6033	function	tA3WeaponButton::tA3WeaponButton	tA3WeaponButton	??0tA3WeaponButton@@QAE@XZ	claim		rtti
 0x004d6078	function	tWeaponButtonBase::~tWeaponButtonBase	tWeaponButtonBase				rtti
 0x004d608d	function	fn_004d608d	tA3WeaponButton				vtable
 0x004d6120	function	fn_004d6120	tA3WeaponButton				vtable
@@ -6363,7 +6363,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d6449	function	fn_004d6449	tA3WeaponButton				vtable
 0x004d6501	function	fn_004d6501	tA3WeaponButton				vtable
 0x004d67f3	function	fn_004d67f3	tA3WeaponButton				vtable
-0x004d683d	function	fn_004d683d	tA3WeaponButton				vtable
+0x004d683d	function	fn_004d683d	tA3WeaponButton	?fn_004d683d@tA3WeaponButton@@QAEXHH@Z	claim		vtable
 0x004d6863	function	fn_004d6863					none
 0x004d68ec	function	fn_004d68ec					none
 0x004d6937	function	fn_004d6937	tShieldBtn	?vfunction43@tShieldBtn@@UAEXUtPoint@@@Z	claim		vtable
@@ -7714,7 +7714,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050a2c1	function	fn_0050a2c1					none
 0x0050a2cb	function	fn_0050a2cb					none
 0x0050a2e1	function	fn_0050a2e1		??0fn_0050a2e1_Fields@@QAE@JJPBEJ@Z	claim		none
-0x0050a321	function	tState_Namespace_HUDText::tHUDText_SFC::tHUDText_SFC	tState_Namespace_HUDText::tHUDText_SFC				rtti
+0x0050a321	function	tState_Namespace_HUDText::tHUDText_SFC::tHUDText_SFC	tState_Namespace_HUDText::tHUDText_SFC	??0tHUDText_SFC@tState_Namespace_HUDText@@QAE@XZ	claim		rtti
 0x0050a344	function	tState_Namespace_HUDText::tHUDText_SFC::scalar_deleting_destructor	tState_Namespace_HUDText::tHUDText_SFC				rtti
 0x0050a360	function	tState_Namespace_HUDText::tHUDText_SFC::~tHUDText_SFC	tState_Namespace_HUDText::tHUDText_SFC				rtti
 0x0050a3a9	function	tHUDText_Base::~tHUDText_Base	tHUDText_Base	??1tHUDText_Base@@UAE@XZ	claim		claim
@@ -7749,7 +7749,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050b334	function	fn_0050b334					none
 0x0050b34a	function	fn_0050b34a					none
 0x0050b399	function	tState_Namespace_ScrollText::tScrollText_SFC::tScrollText_SFC	tState_Namespace_ScrollText::tScrollText_SFC				rtti
-0x0050b3c8	function	fn_0050b3c8	tState_Namespace_HUDText::tHUDText_SFC				vtable
+0x0050b3c8	function	fn_0050b3c8	tState_Namespace_HUDText::tHUDText_SFC	?vfunction2@tHUDText_SFC@tState_Namespace_HUDText@@UAEXXZ	claim		vtable
 0x0050b3dc	function	fn_0050b3dc	tState_Namespace_ScrollText::tScrollText_SFC				vtable
 0x0050b3f1	function	fn_0050b3f1	tState_Namespace_ScrollText::tScrollText_SFC				vtable
 0x0050b404	function	tState_Namespace_ScrollText::tScrollText_SFC::scalar_deleting_destructor	tState_Namespace_ScrollText::tScrollText_SFC				rtti
@@ -7757,9 +7757,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050b469	function	tScrollText_Base::~tScrollText_Base	tScrollText_Base				rtti
 0x0050b470	function	tScrollText_Base::scalar_deleting_destructor	tScrollText_Base				rtti
 0x0050b48d	function	fn_0050b48d					none
-0x0050b4d9	function	fn_0050b4d9					none
+0x0050b4d9	function	fn_0050b4d9		?fn_0050b4d9@tHUDText_SFC@tState_Namespace_HUDText@@QAEXXZ	add		none
 0x0050b505	function	fn_0050b505	tState_Namespace_ScrollText::tScrollText_SFC				vtable
-0x0050b659	function	fn_0050b659	tState_Namespace_HUDText::tHUDText_SFC				vtable
+0x0050b659	function	fn_0050b659	tState_Namespace_HUDText::tHUDText_SFC	?vfunction6@tHUDText_SFC@tState_Namespace_HUDText@@UAEXJJJJ@Z	claim		vtable
 0x0050b678	function	fn_0050b678					none
 0x0050b792	function	fn_0050b792					none
 0x0050b866	function	fn_0050b866	tState_Namespace_ScrollText::tScrollText_SFC				vtable

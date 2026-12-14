@@ -2,23 +2,41 @@
 // Evidence:  RTTI names tStoresState, tStoresState::tMissileInfo and tStoresState::tItemRates;
 //            the classes were declared in Source/states/SupplyDockItem.cpp (original file
 //            unknown). tStoresState's own vtable (0x007982bc, four slots) and members, and
-//            tStoresState::tFighterInfo (vtable 0x0079e0f4, three slots), are not declared yet.
+//            tStoresState::tFighterInfo (vtable 0x0079e0f4, three slots) is defined in its own unit.
 
 #ifndef tStoresState_h
 #define tStoresState_h 1
+
+#include <string>
+#include <vector>
+
+#include "Common/DataStore/Streamable.h"
+#include "unsorted/tHexPoint.h"
 
 // HYPOTHESIS: RTTI names the class tStoresState::tMissileInfo; its constructor (0x004514fd)
 // and 0x0045154e are used in Source/states/SupplyDockItem.cpp, and the unwind frame there shows
 // a destructor. 0x0045154e is called both as m80.fn( m7c ) and m7c->fn( &m80 ), so 0x0055e60f
 // returns one too; tSupplyDockMissiles's constructor sets its bytes at +0xc and +0xd to 1.
-class tStoresState
+// tStoresState's destructor (0x00451f47) destroys a tStreamable base, the missile info at +0xc
+// (through ~tStreamable alone), a vector of tHexPoint at +0xfc and two arrays of four strings.
+class tStoresState : public nDataStore::tStreamable
 {
 public:
-	class tMissileInfo
+	class tFighterInfo;
+
+	virtual ~tStoresState();
+
+	void fn_004525bb();
+
+	// tStoresState's destructor destroys this member with ~tStreamable alone, so it derives from
+	// tStreamable and its own destructor is the implicit one.
+	class tMissileInfo : public nDataStore::tStreamable
 	{
 	public:
 		tMissileInfo();
-		~tMissileInfo();
+		// HYPOTHESIS: slots 1 and 2 (0x004515db, 0x004516b7) are the stream functions.
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void StreamIn( nDataStore::tInput& input );
 		void fn_0045154e( tMissileInfo *info );
 		long fn_004517e1();
 		void fn_0045189f( long count );
@@ -34,7 +52,6 @@ public:
 		void fn_00451904( long count );
 		void fn_00451dee( long value );
 
-		char m00[0xc];
 		bool m0c;
 		bool m0d;
 		char m0e;
@@ -55,7 +72,15 @@ public:
 
 		char m00[0x60];
 	};
+
+	tMissileInfo m0c;
+	char mf0[0xc];
+	std::vector<tHexPoint> mfc;
+	char m10c[0x80];
+	std::string m18c[4];
+	std::string m1cc[4];
 };
+typedef char tStoresState_size_is_0x20c[ sizeof( tStoresState ) == 0x20c ? 1 : -1 ];
 typedef char tMissileInfo_size_is_0xe4[ sizeof( tStoresState::tMissileInfo ) == 0xe4 ? 1 : -1 ];
 typedef char tItemRates_size_is_0x60[ sizeof( tStoresState::tItemRates ) == 0x60 ? 1 : -1 ];
 

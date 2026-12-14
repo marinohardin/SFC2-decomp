@@ -214,7 +214,11 @@ public:
 	virtual void vfunction4( float arg1 ) {}		// slot 3
 	virtual void vfunction5( float arg1 ) {}		// slot 4
 	virtual void vfunction6( float arg1 ) {}		// slot 5
-	unsigned char field_04[0xc];
+	// HYPOTHESIS: a float: tCamera_CenteredShip's slot 3 (0x004adfa8) adds its argument to it.
+	float field_04;
+	// HYPOTHESIS: two floats: tCamera_CenteredShip's constructor (0x004af245) stores them.
+	float field_08;
+	float field_0c;
 };
 typedef char tCamera_size_is_0x10[ sizeof( tCamera ) == 0x10 ? 1 : -1 ];
 
@@ -235,18 +239,25 @@ public:
 	virtual void vfunction4() = 0;							// slot 3
 	virtual int vfunction5() = 0;							// slot 4
 	virtual int vfunction6() = 0;							// slot 5
-	virtual int vfunction7( int *arg1 ) = 0;				// slot 6
+	virtual bool vfunction7( tPoint3 *arg1 ) = 0;			// slot 6
 	virtual void vfunction8( int arg1 ) = 0;				// slot 7
 	virtual int vfunction9() = 0;							// slot 8
 	virtual void vfunction10( bool arg1 ) = 0;				// slot 9
 	virtual bool vfunction11() = 0;							// slot 10
-	virtual void vfunction12() = 0;							// slot 11
-	virtual void vfunction13() = 0;							// slot 12
-	virtual void vfunction14() = 0;							// slot 13
+	virtual void vfunction12( int arg1 ) = 0;				// slot 11
+	virtual void vfunction13( int arg1 ) = 0;				// slot 12
+	virtual void vfunction14( int arg1 ) = 0;				// slot 13
 	virtual void vfunction15( int arg1 ) = 0;				// slot 14
 	virtual int vfunction16() = 0;							// slot 15
 	virtual void vfunction17( int arg1 ) = 0;				// slot 16
-	unsigned char field_04[0x50 - 0x04];
+	unsigned char field_04[0x2c - 0x04];
+	// HYPOTHESIS: the active camera: slot 7 (0x004af64f) copies it from field_30.
+	tCamera *field_2c;
+	// HYPOTHESIS: the cameras: tCameraMgrEx's slot 1 (0x004af2f0) calls slot 1 of each non-null one.
+	tCamera *field_30[6];
+	// HYPOTHESIS: the index of the active camera (0x004af64f).
+	int field_48;
+	unsigned char field_4c[0x50 - 0x4c];
 };
 typedef char tCameraMgr_size_is_0x50[ sizeof( tCameraMgr ) == 0x50 ? 1 : -1 ];
 
@@ -261,6 +272,7 @@ inline tCameraMgr::~tCameraMgr()
 class tCamera_CenteredShip : public tCamera
 {
 public:
+	tCamera_CenteredShip();
 	virtual ~tCamera_CenteredShip();
 	virtual void vfunction2();						// 0x004af27f
 	virtual void vfunction3( int arg1 );			// 0x004adeb9
@@ -336,6 +348,32 @@ inline tCamera_TopDownOrthographic::~tCamera_TopDownOrthographic()
 {
 }
 
+// HYPOTHESIS: the class of the camera manager's member at +0x16c; its name, layout and argument
+// type are not recovered. Slot 11 (0x004af6d0) calls 0x004adde5 on it. Slot 7 (0x004af64f)
+// resets the listed members inline; the reset's name is this project's own.
+class fn_004adde5_Object
+{
+public:
+	void fn_004adde5( int arg1 );
+	void Reset();
+	float field_00;
+	float field_04;
+	unsigned char field_08[0x14 - 0x08];
+	int field_14;
+	int field_18;
+	bool field_1c;
+	unsigned char field_1d[0x20 - 0x1d];
+};
+
+inline void fn_004adde5_Object::Reset()
+{
+	field_00 = 0.0f;
+	field_14 = 0;
+	field_18 = 0;
+	field_04 = 0.0f;
+	field_1c = false;
+}
+
 // The camera manager (RTTI). Constructor 0x004aefd4, deleting destructor 0x004af2d4; one static
 // object at 0x00918890. Its destructor 0x004add41 resets five cameras at +0x50, +0x60, +0x8c,
 // +0xc8 and +0xf4. HYPOTHESIS: which kind sits at which offset follows the order of the kinds'
@@ -350,14 +388,14 @@ public:
 	virtual void vfunction4();						// 0x004af384
 	virtual int vfunction5();						// 0x004af618
 	virtual int vfunction6();						// 0x004af61f
-	virtual int vfunction7( int *arg1 );			// 0x004af626
+	virtual bool vfunction7( tPoint3 *arg1 );		// 0x004af626
 	virtual void vfunction8( int arg1 );			// 0x004af64f
 	virtual int vfunction9();						// 0x00547a1c, shared with other classes
 	virtual void vfunction10( bool arg1 );			// 0x004af6b8
 	virtual bool vfunction11();						// 0x004af6c9
-	virtual void vfunction12();						// 0x004af6d0
-	virtual void vfunction13();						// 0x004af6e2
-	virtual void vfunction14();						// 0x004af6f4
+	virtual void vfunction12( int arg1 );			// 0x004af6d0
+	virtual void vfunction13( int arg1 );			// 0x004af6e2
+	virtual void vfunction14( int arg1 );			// 0x004af6f4
 	virtual void vfunction15( int arg1 );			// 0x004af347
 	virtual int vfunction16();						// 0x004af354
 	virtual void vfunction17( int arg1 );			// 0x00548167, shared with other classes
@@ -369,9 +407,32 @@ public:
 	tCamera_ReverseOverTheShoulder field_c8;
 	unsigned char field_d8[0xf4 - 0xd8];
 	tCamera_TopDownOrthographic field_f4;
+	unsigned char field_104[0x15c - 0x104];
+	// HYPOTHESIS: a point and a flag, known only from slot 6 (0x004af626), which returns both.
+	tPoint3 field_15c;
+	bool field_168;
+	unsigned char field_169[0x16c - 0x169];
+	fn_004adde5_Object field_16c;
+	// HYPOTHESIS: a second object of the same class, known only from slot 12 (0x004af6e2).
+	fn_004adde5_Object field_18c;
+	// HYPOTHESIS: a third object of the same class, known only from slot 13 (0x004af6f4).
+	fn_004adde5_Object field_1ac;
+	// HYPOTHESIS: a flag, known only from slot 9 (0x004af6b8), which stores it.
+	bool field_1cc;
+	unsigned char field_1cd[0x1d0 - 0x1cd];
+	// HYPOTHESIS: two floats, known only from slot 2 (0x004af35b), which stores both.
+	float field_1d0;
+	float field_1d4;
+	// HYPOTHESIS: four ints, known only from slot 1 (0x004af2f0), which resets them.
+	int field_1d8;
+	int field_1dc;
+	int field_1e0;
+	int field_1e4;
+	// HYPOTHESIS: a 4-byte value of unknown type: slot 14 (0x004af347) stores its argument here.
+	int field_1e8;
 };
-// HYPOTHESIS: the declared layout ends with the last camera; the size is not confirmed.
-typedef char tCameraMgrEx_size_is_0x104[ sizeof( tCameraMgrEx ) == 0x104 ? 1 : -1 ];
+// HYPOTHESIS: the declared layout ends with the last member a slot uses; the size is not confirmed.
+typedef char tCameraMgrEx_size_is_0x1ec[ sizeof( tCameraMgrEx ) == 0x1ec ? 1 : -1 ];
 
 }	// namespace tState_Namespace_Tactical
 

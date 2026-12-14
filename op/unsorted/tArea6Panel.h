@@ -18,7 +18,7 @@ public:
 	virtual bool vfunction2( int n );					// slot 1
 	// 0x0048f0bb: hands the name to 0x004d3340 and clears both fields.
 	virtual void vfunction3();							// slot 2
-	// 0x0048fb73: hands the name to 0x004d3331, then calls slot 4.
+	// 0x0048fb73: hands the name to 0x004d3331, then calls slot 6.
 	virtual void vfunction4();							// slot 3
 	// 0x00401038 (folded): an empty body that pops one argument; tMultiplePanel's override
 	// takes a pointer.

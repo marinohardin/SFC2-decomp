@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tStoresState.cpp
-// Functions: 0x00451e1f to 0x00452381, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	Unit:      unsorted/tStoresState.cpp (original file unknown)
+#include "unsorted/tStoresState.h"
+
+// FUNCTION: STARFLEETOP 0x004280d5
+// FUNCTION: STARFLEETOP 0x00451f47
+tStoresState::~tStoresState()
+{
+	fn_004525bb();
+}
