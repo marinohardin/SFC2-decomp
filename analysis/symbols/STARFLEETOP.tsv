@@ -2198,19 +2198,19 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043c6cb	function	fn_0043c6cb					none
 0x0043c6d6	function	tNetMsg_kMoveInDirection::tNetMsg_kMoveInDirection_Constructor_or_Destructor	tNetMsg_kMoveInDirection				rtti
 0x0043c722	function	tNetMsg_kEnableShipModeChange::~tNetMsg_kEnableShipModeChange	tNetMsg_kEnableShipModeChange				rtti
-0x0043c783	function	fn_0043c783	tScienceOfficerSystem				vtable
-0x0043c798	function	fn_0043c798					none
-0x0043c79f	function	fn_0043c79f					none
+0x0043c783	function	fn_0043c783	tScienceOfficerSystem	?fn_0043c783@tScienceOfficerSystem@@UAEMXZ	claim		vtable
+0x0043c798	function	fn_0043c798		?fn_0043c798@tScienceOfficerSystem@@QAEHXZ	claim		none
+0x0043c79f	function	fn_0043c79f		?fn_0043c79f@tScienceOfficerSystem@@QAEXH@Z	claim		none
 0x0043c7ac	function	fn_0043c7ac	tScienceOfficerSystem				vtable
 0x0043c802	function	fn_0043c802	tScienceOfficerSystem				vtable
-0x0043c89e	function	fn_0043c89e					none
+0x0043c89e	function	fn_0043c89e		?fn_0043c89e@tScienceOfficerSystem@@QAEXXZ	claim		none
 0x0043c8c3	function	fn_0043c8c3	tScienceOfficerSystem				vtable
 0x0043c91c	function	fn_0043c91c					none
 0x0043c955	function	fn_0043c955					none
 0x0043c96c	function	tSecurityOfficerSystem::tSecurityOfficerSystem	tSecurityOfficerSystem				rtti
 0x0043c9a4	function	tSecurityOfficerSystem::scalar_deleting_destructor	tSecurityOfficerSystem				rtti
 0x0043c9c0	function	tSecurityOfficerSystem::~tSecurityOfficerSystem	tSecurityOfficerSystem				rtti
-0x0043ca04	function	fn_0043ca04					none
+0x0043ca04	function	fn_0043ca04		?fn_0043ca04@tSecurityOfficerSystem@@QAE_NH@Z	claim		none
 0x0043ca2b	function	fn_0043ca2b					none
 0x0043ca94	function	fn_0043ca94	tSecurityOfficerSystem				vtable
 0x0043ccf9	function	tWeaponsOfficerSystem::tWeaponsOfficerSystem	tWeaponsOfficerSystem				rtti
@@ -2218,7 +2218,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043ce16	function	tWeaponsOfficerSystem::~tWeaponsOfficerSystem	tWeaponsOfficerSystem				rtti
 0x0043ce89	function	fn_0043ce89					none
 0x0043d007	function	fn_0043d007	tWeaponsOfficerSystem				vtable
-0x0043d046	function	fn_0043d046					none
+0x0043d046	function	fn_0043d046		?fn_0043d046@tWeaponsOfficerSystem@@QAEXXZ	claim		none
 0x0043d064	function	fn_0043d064	tWeaponsOfficerSystem				vtable
 0x0043d192	function	fn_0043d192					none
 0x0043d1b6	function	fn_0043d1b6					none
@@ -3245,7 +3245,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045e70f	function	fn_0045e70f	tState_Namespace_CampaignSelector::tState_CampaignSelector				vtable
 0x0045e9a4	function	fn_0045e9a4	tState_Namespace_CampaignSelector::tState_CampaignSelector				vtable
 0x0045f1e4	function	fn_0045f1e4	tState_Namespace_CampaignSelector::tState_CampaignSelector				vtable
-0x0045f25e	function	fn_0045f25e	tState_Namespace_CampaignSelector::tState_CampaignSelector				vtable
+0x0045f25e	function	fn_0045f25e	tState_Namespace_CampaignSelector::tState_CampaignSelector	?vfunction13@tState_CampaignSelector@tState_Namespace_CampaignSelector@@UAEPADXZ	claim		vtable
 0x0045f264	function	tValueI<tString>::tValueI<tString>_Constructor_or_Destructor	tValueI<tString>				rtti
 0x0045f368	function	fn_0045f368					none
 0x0045f3d2	function	fn_0045f3d2					none
@@ -3768,7 +3768,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00477c6e	function	fn_00477c6e	tState_Namespace_Race::tState_PersonalCampaignSetup				vtable
 0x00477e40	function	fn_00477e40	tState_Namespace_Race::tState_PersonalCampaignSetup				vtable
 0x00478301	function	fn_00478301	tState_Namespace_Race::tState_PersonalCampaignSetup				vtable
-0x00478359	function	fn_00478359	tState_Namespace_Race::tState_PersonalCampaignSetup				vtable
+0x00478359	function	fn_00478359	tState_Namespace_Race::tState_PersonalCampaignSetup	?vfunction13@tState_PersonalCampaignSetup@tState_Namespace_Race@@UAEPADXZ	claim		vtable
 0x0047835f	function	fn_0047835f	tState_Namespace_CampaignSelector::tState_CampaignSelector				vtable
 0x00478375	function	tValueI<tString>::tValueI<tString>_Constructor_or_Destructor	tValueI<tString>				rtti
 0x00478485	function	fn_00478485					none
@@ -3815,8 +3815,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00479ba2	function	tState_RunCampaign::scalar_deleting_destructor	tState_RunCampaign				rtti
 0x00479bbe	function	tState_ContCampaign::~tState_ContCampaign	tState_ContCampaign				rtti
 0x00479c44	function	fn_00479c44					none
-0x00479c5a	function	fn_00479c5a					none
-0x00479c60	function	fn_00479c60	tState_RunCampaign				vtable
+0x00479c5a	function	fn_00479c5a		?fn_00479c5a@@YGPAXXZ	claim		none
+0x00479c60	function	fn_00479c60	tState_RunCampaign	?vfunction13@tState_RunCampaign@@UAEPADXZ	claim		vtable
 0x00479c66	function	fn_00479c66					none
 0x00479d45	function	fn_00479d45					none
 0x00479da0	function	fn_00479da0					none
@@ -3824,10 +3824,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00479f71	function	fn_00479f71					none
 0x0047a00b	function	fn_0047a00b	tState_RunCampaign				vtable
 0x0047a4c3	function	fn_0047a4c3					none
-0x0047a4f5	function	fn_0047a4f5					none
-0x0047a506	function	fn_0047a506					none
+0x0047a4f5	function	fn_0047a4f5		?fn_0047a4f5@tState_RunCampaign@@QAEXXZ	claim		none
+0x0047a506	function	fn_0047a506		?fn_0047a506@tState_RunCampaign@@QAEXXZ	claim		none
 0x0047a512	function	fn_0047a512					none
-0x0047a6de	function	fn_0047a6de					none
+0x0047a6de	function	fn_0047a6de		?fn_0047a6de@tState_RunCampaign@@QAEXXZ	add		none
 0x0047a961	function	fn_0047a961					none
 0x0047aaf4	function	fn_0047aaf4	tState_RunCampaign				vtable
 0x0047ab69	function	fn_0047ab69	tState_RunCampaign				vtable
@@ -3843,10 +3843,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047b2bc	function	fn_0047b2bc					none
 0x0047b2c6	function	fn_0047b2c6					none
 0x0047b2dc	thunk	fn_0047b2dc					none
-0x0047b2e1	function	tState_ContCampaign::tState_ContCampaign	tState_ContCampaign				rtti
+0x0047b2e1	function	tState_ContCampaign::tState_ContCampaign	tState_ContCampaign	??0tState_ContCampaign@@QAE@XZ	claim		rtti
 0x0047b2f3	function	tState_ContCampaign::scalar_deleting_destructor	tState_ContCampaign				rtti
-0x0047b30f	function	fn_0047b30f					none
-0x0047b315	function	fn_0047b315	tState_ContCampaign				vtable
+0x0047b30f	function	fn_0047b30f		?fn_0047b30f@@YGPAXXZ	claim		none
+0x0047b315	function	fn_0047b315	tState_ContCampaign	?vfunction13@tState_ContCampaign@@UAEPADXZ	claim		vtable
 0x0047b31b	function	fn_0047b31b	tState_ContCampaign				vtable
 0x0047b55d	function	fn_0047b55d	tState_ContCampaign				vtable
 0x0047b6e0	function	fn_0047b6e0	tState_ContCampaign				vtable
@@ -3856,7 +3856,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047b857	function	tState_Namespace_Setup::tState_SelectGame::tState_SelectGame	tState_Namespace_Setup::tState_SelectGame				rtti
 0x0047b8a0	function	tState_Namespace_Setup::tState_SelectGame::scalar_deleting_destructor	tState_Namespace_Setup::tState_SelectGame				fid
 0x0047b8bc	function	tState_Namespace_Setup::tState_SelectGame::~tState_SelectGame	tState_Namespace_Setup::tState_SelectGame				fid
-0x0047b8f1	function	fn_0047b8f1	tState_Namespace_Setup::tState_SelectGame				vtable
+0x0047b8f1	function	fn_0047b8f1	tState_Namespace_Setup::tState_SelectGame	?vfunction13@tState_SelectGame@tState_Namespace_Setup@@UAEPADXZ	claim		vtable
 0x0047b8f7	function	fn_0047b8f7	tState_Namespace_Setup::tState_SelectGame				vtable
 0x0047b9f4	function	fn_0047b9f4	tState_Namespace_Setup::tState_SelectGame				vtable
 0x0047ba63	function	fn_0047ba63	tState_Namespace_Setup::tState_SelectGame				vtable
@@ -3881,7 +3881,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047c3ef	function	fn_0047c3ef	tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen				vtable
 0x0047c4fb	function	fn_0047c4fb	tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen				vtable
 0x0047cb87	function	fn_0047cb87	tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen				vtable
-0x0047cc02	function	fn_0047cc02	tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen				vtable
+0x0047cc02	function	fn_0047cc02	tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen	?vfunction13@tState_SingleCampaignScreen@tState_Namespace_SingleCampaignScreen@@UAEPADXZ	claim		vtable
 0x0047cc08	function	tValueI<tString>::tValueI<tString>_Constructor_or_Destructor	tValueI<tString>				rtti
 0x0047cd54	function	fn_0047cd54					none
 0x0047cdb2	function	fn_0047cdb2					none
@@ -4077,8 +4077,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004848a2	function	tState_Namespace_Startup::tState_Startup::scalar_deleting_destructor	tState_Namespace_Startup::tState_Startup				rtti
 0x004848be	function	fn_004848be					none
 0x00484ca1	function	tState_Namespace_SupplyDock::tState_SupplyDock::tState_SupplyDock	tState_Namespace_SupplyDock::tState_SupplyDock				rtti
-0x00484cfa	function	tState_Namespace_SupplyDock::tState_SupplyDock::scalar_deleting_destructor	tState_Namespace_SupplyDock::tState_SupplyDock				rtti
-0x00484d16	function	tState_Namespace_SupplyDock::tState_SupplyDock::~tState_SupplyDock	tState_Namespace_SupplyDock::tState_SupplyDock				rtti
+0x00484cfa	function	tState_Namespace_SupplyDock::tState_SupplyDock::scalar_deleting_destructor	tState_Namespace_SupplyDock::tState_SupplyDock	??_GtState_SupplyDock@tState_Namespace_SupplyDock@@UAEPAXI@Z	claim		rtti
+0x00484d16	function	tState_Namespace_SupplyDock::tState_SupplyDock::~tState_SupplyDock	tState_Namespace_SupplyDock::tState_SupplyDock	??1tState_SupplyDock@tState_Namespace_SupplyDock@@UAE@XZ	claim		rtti
 0x00484da0	function	fn_00484da0	tState_Namespace_SupplyDock::tState_SupplyDock				vtable
 0x00484e47	function	fn_00484e47	tState_Namespace_SupplyDock::tState_SupplyDock	?vfunction4@tState_SupplyDock@tState_Namespace_SupplyDock@@UAE_NXZ	claim		none
 0x00484e77	function	fn_00484e77	tState_Namespace_SupplyDock::tState_SupplyDock				vtable

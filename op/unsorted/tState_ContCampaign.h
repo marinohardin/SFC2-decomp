@@ -1,0 +1,37 @@
+//	tState_ContCampaign.h: tState_RunCampaign and tState_ContCampaign.
+// Evidence:  class (RTTI; original file unknown)
+
+#ifndef tState_ContCampaign_h
+#define tState_ContCampaign_h 1
+
+#include "unsorted/tGameState.h"
+
+// HYPOTHESIS: derived from tGameState like the other states. Only the slot and members needed here
+// are declared; the rest are not placed yet. The constructor is at 0x00479ae3.
+class tState_RunCampaign : public tGameState
+{
+public:
+	tState_RunCampaign();
+	virtual char *vfunction13();
+	// HYPOTHESIS: a member of this class by its place in the unit; the symbol table gives none.
+	void fn_0047a4f5();
+	// HYPOTHESIS: members of this class too, by their place and the member they follow.
+	void fn_0047a506();
+	void fn_0047a6de();
+
+	char m_0c[0x11fc - 0xc];
+	bool field_11fc;
+	bool field_11fd;
+};
+
+// The constructor (0x0047b2e1) calls tState_RunCampaign's and stores its own vtable; the
+// destructor is at 0x00479bbe.
+class tState_ContCampaign : public tState_RunCampaign
+{
+public:
+	tState_ContCampaign();
+	virtual ~tState_ContCampaign();
+	virtual char *vfunction13();
+};
+
+#endif	// tState_ContCampaign_h

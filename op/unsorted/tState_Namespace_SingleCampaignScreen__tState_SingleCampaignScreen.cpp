@@ -1,6 +1,30 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tState_Namespace_SingleCampaignScreen__tState_SingleCampaignScreen.cpp
-// Functions: 0x0047c31a to 0x0047cc02, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen.
+// Evidence:  class (RTTI; original file unknown)
+
+#include "unsorted/tGameState.h"
+
+namespace tState_Namespace_SingleCampaignScreen
+{
+
+// HYPOTHESIS: derived from tGameState like the other states. Only the slot needed here is declared.
+class tState_SingleCampaignScreen : public tGameState
+{
+public:
+	virtual char *vfunction13();
+};
+
+}
+
+// HYPOTHESIS: the pointer at 0x0084a0f0 is this state's name, returned as the other states do.
+extern char *g_0084a0f0;
+
+namespace tState_Namespace_SingleCampaignScreen
+{
+
+// FUNCTION: STARFLEETOP 0x0047cc02
+char *tState_SingleCampaignScreen::vfunction13()
+{
+	return g_0084a0f0;
+}
+
+}
