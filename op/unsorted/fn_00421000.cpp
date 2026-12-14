@@ -1,12 +1,12 @@
-// HYPOTHESIS: tEntity_DirectFire has no header yet (HEADER REQUEST filed); this reduced
-// declaration only gives the factory below the size 0x268 and the constructor at 0x0041ca85.
-class tEntity_DirectFire
-{
-public:
-	tEntity_DirectFire();
+#include "unsorted/tEntity_Weapons.h"
+#include "unsorted/tEntity_Seeker.h"
+// tEntity_DirectFire and tEntity_PPDFire are in unsorted/tEntity_Weapons.h,
+// tEntity_DriftingSeeker in unsorted/tEntity_Seeker.h; empty lines keep the line numbers.
 
-	char	pad00[0x268];
-};
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00421740
 tEntity_DirectFire* fn_00421740()
@@ -14,15 +14,15 @@ tEntity_DirectFire* fn_00421740()
 	return new tEntity_DirectFire;
 }
 
-// HYPOTHESIS: tEntity_PPDFire has no header yet; this small declaration only serves the
-// factory below.
-class tEntity_PPDFire
-{
-public:
-	tEntity_PPDFire();
+// See the top of the file for tEntity_PPDFire.
 
-	char	pad00[0x2b8];
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00421775
 tEntity_PPDFire* fn_00421775()
@@ -39,15 +39,15 @@ tEntity_ESG* fn_004217aa()
 	return new tEntity_ESG;
 }
 
-// HYPOTHESIS: tEntity_DriftingSeeker has no header yet; this small declaration only serves the
-// factory below.
-class tEntity_DriftingSeeker
-{
-public:
-	tEntity_DriftingSeeker();
+// See the top of the file for tEntity_DriftingSeeker.
 
-	char	pad00[0x290];
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00421855
 tEntity_DriftingSeeker* fn_00421855()

@@ -17,16 +17,16 @@
 #include "tObject_0096eca8.h"
 #include "fn_0090be9c_type.h"
 #include "tShipCommand.h"
-// HYPOTHESIS: the second base of the officers that ask for extra energy (RTTI); only its position in each officer is known, from the pointers tAICaptain's constructor hands to its power object.
-class tExtraEnergyRequest : public tEnergyRequest
-{
-public:
-	// HYPOTHESIS: the return types of slots 3 to 6; only slot 6 is evidenced (0x005159ba).
-	virtual float vfunction3_for_tExtraEnergyRequest();
-	virtual float vfunction4_for_tExtraEnergyRequest();
-	virtual float vfunction5_for_tExtraEnergyRequest();
-	virtual float vfunction6_for_tExtraEnergyRequest();
-};
+#include "tExtraEnergyRequest.h"
+// tExtraEnergyRequest is in tExtraEnergyRequest.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
 class tObject_00528a11;
 #include "unsorted/tObject_005237dc.h"
 
@@ -93,23 +93,23 @@ public:
 	tAITransportOfficer(int aShipID);
 	char field_0x14[0x10];
 };
-class tAIShieldReinforcementOfficer : public tAIOfficer, public tExtraEnergyRequest
-{
-public:
-	tAIShieldReinforcementOfficer(int aShipID);
-	virtual ~tAIShieldReinforcementOfficer();
-	// HYPOTHESIS: slot 2 (0x0051ab80): calls 0x0051abd6 with the selector while the officer
-	// is on (+0x8), the target exists and lies within the range at +0xc.
-	virtual void vfunction2(int *param_1, int param_2);
-	// HYPOTHESIS: slot 3 (0x0051ab06): whether the ship has the system at slot 93 (0x174) of
-	// its object at 0xad4.
-	virtual bool vfunction3();
-	virtual bool fn_005240fa(float amount);
-	virtual float vfunction3_for_tExtraEnergyRequest();
-	virtual float vfunction4_for_tExtraEnergyRequest();
-	virtual float vfunction6_for_tExtraEnergyRequest();
-	void fn_0051abd6(int *param_1);
-};
+#include "tAIShieldReinforcementOfficer.h"
+// tAIShieldReinforcementOfficer is in tAIShieldReinforcementOfficer.h; empty lines keep the
+// line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 class tAIECMOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
 public:

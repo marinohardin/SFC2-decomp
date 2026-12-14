@@ -33,4 +33,28 @@ public:
 
 typedef char tEntity_ESG_size_is_0x260[ sizeof( tEntity_ESG ) == 0x260 ? 1 : -1 ];
 
+// RTTI: base tEntity_Weapon. The factory 0x00421740 allocates 0x268 bytes and calls the
+// constructor 0x0041ca85. HYPOTHESIS: only the size is known; the members are not placed.
+class tEntity_DirectFire : public tEntity_Weapon
+{
+public:
+	tEntity_DirectFire();
+
+	char field_0x248[0x268 - 0x248];
+};
+
+typedef char tEntity_DirectFire_size_is_0x268[ sizeof( tEntity_DirectFire ) == 0x268 ? 1 : -1 ];
+
+// RTTI: base tEntity_Weapon. The factory 0x00421775 allocates 0x2b8 bytes and calls the
+// constructor. HYPOTHESIS: only the size is known; the members are not placed.
+class tEntity_PPDFire : public tEntity_Weapon
+{
+public:
+	tEntity_PPDFire();
+
+	char field_0x248[0x2b8 - 0x248];
+};
+
+typedef char tEntity_PPDFire_size_is_0x2b8[ sizeof( tEntity_PPDFire ) == 0x2b8 ? 1 : -1 ];
+
 #endif	// tEntity_Weapons_h

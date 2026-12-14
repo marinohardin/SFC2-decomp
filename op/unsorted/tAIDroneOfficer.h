@@ -22,8 +22,9 @@ public:
 	// entry's object at +0x400 and returns 0x00429220's value for a result below 0.5.
 	virtual float vfunction18(int8u param_1, tObject_00429103 *param_2, tObject_005142b3_entry *param_3);
 
-	// HYPOTHESIS: one value per weapon entry, passed first to 0x00528fd1; its type is not known.
-	int field_0x400[15];            // +0x400
+	// HYPOTHESIS: one value per weapon entry, passed first to 0x00528fd1, which takes a float
+	// there; slot 18 (0x00511aaa) loads each entry as a float.
+	float field_0x400[15];          // +0x400
 	int field_0x43c;                // +0x43c
 };
 

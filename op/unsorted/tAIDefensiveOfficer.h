@@ -4,12 +4,16 @@
 #ifndef tAIDefensiveOfficer_h
 #define tAIDefensiveOfficer_h 1
 
-#include "tAIOfficer.h"
+#include "tAIShieldReinforcementOfficer.h"
 
 class tObject_00528a11;
 
+// Derives from tAIShieldReinforcementOfficer (RTTI; the constructor 0x00514ea1 calls its
+// constructor 0x0051aa59 and the destructor 0x00514ef4 its destructor), so it also has the
+// tExtraEnergyRequest base at +0x14. Size 0x68: tAICaptain holds it at 0x37a8 and its next
+// member at 0x3810.
 // HYPOTHESIS: declared only as far as tAICaptain uses it; its constructor takes the ship ID.
-class tAIDefensiveOfficer : public tAIOfficer
+class tAIDefensiveOfficer : public tAIShieldReinforcementOfficer
 {
 public:
 	tAIDefensiveOfficer(int aShipID);
@@ -25,7 +29,11 @@ public:
 	// HYPOTHESIS: fills the table at 0x3c for the selector; the byte at 0x38 then voids it.
 	void fn_0051503d(tObject_00528a11 aSelector);
 
-	char field_0x14[0x14];
+	// tAIShieldReinforcementOfficer's two members, not declared in that class yet (see there).
+	char field_0x1c[0x8];                   // +0x1c
+	// HYPOTHESIS: a flag; the constructor clears it and slot 2 (0x00514f06) sets it.
+	char field_0x24;                        // +0x24
+	char field_0x25[0x3];                   // +0x25
 	// HYPOTHESIS: the target ID; 0x0051e613 sets it to the captain's.
 	int field_0x28;                         // +0x28
 	char field_0x2c[0xc];                   // +0x2c
@@ -35,5 +43,7 @@ public:
 	float field_0x3c[2][4];                 // +0x3c
 	char field_0x5c[0xc];                   // +0x5c
 };
+
+typedef char tAIDefensiveOfficer_size_is_0x68[sizeof(tAIDefensiveOfficer) == 0x68 ? 1 : -1];
 
 #endif	// tAIDefensiveOfficer_h

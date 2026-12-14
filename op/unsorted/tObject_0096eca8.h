@@ -49,6 +49,11 @@ public:
 	// HYPOTHESIS: takes a float by reference and a selector; tAICaptain's 0x005200c8 passes 0.025
 	// and then reads a point at that float. The float returned is not used there.
 	float fn_00529485(float &aValue, const tObject_00528a11 &aSelector);
+	// HYPOTHESIS: whether a target lies in a weapon's reach. The drone officer's slot 18
+	// (0x00511aaa) calls it on the global and tests the byte it returns, passing an entry's
+	// range as a float, its ship ID, its target ID, a float and a float to fill in; the plasma
+	// officer's 0x005138bf passes 400.0 as the first argument.
+	bool fn_00528fd1(float param_1, int aID, int aTargetID, float param_4, float *param_5);
 };
 
 extern tObject_0096eca8 gObject_0096eca8;

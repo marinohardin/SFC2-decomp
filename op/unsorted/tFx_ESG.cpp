@@ -1,36 +1,36 @@
-#include "Tiger/tvectormath.h"
+#include "unsorted/tFx_Base.h"
 
-// HYPOTHESIS: only the members and virtual slots this unit's function uses are declared. The RTTI
-// base tFx_Base has no header, so its point at +0x14 is declared here; member names are offsets and
-// the parameter types are guesses from the copies.
-class tFx_ESG
+// RTTI: base tFx_Base, vftable 0x007aa128 (slot 2 0x004f0f3d and slot 12 0x004f09d3 are this
+// class's). Size 0x38 (RTTI's estimate). Member names are offsets; only the members this unit's
+// function uses are declared. HYPOTHESIS: the third argument of slot 12 is the float the base
+// declares; this override stores it whole.
+class tFx_ESG : public tFx_Base
 {
 public:
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	virtual void vfunction11();
-	virtual void vfunction12(const tPoint3 &p, int a, int b);
+	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 
-	char	pad04[0x14 - 0x04];
-	tPoint3	m14;
-	char	pad20[0x24 - 0x20];
-	tPoint3	m24;
-	int		m30;
+	char	field_20[0x24 - 0x20];
+	tPoint3	field_24;
+	float	field_30;
+	char	field_34[0x38 - 0x34];
 };
 
+typedef char tFx_ESG_size_is_0x38[sizeof(tFx_ESG) == 0x38 ? 1 : -1];
+// The class was a stand-in with its own slots; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x004f09d3
-void tFx_ESG::vfunction12(const tPoint3 &p, int a, int b)
+void tFx_ESG::vfunction12(const tPoint3 &p, const tPoint3 &p2, float a)
 {
 	vfunction5();
-	m24 = p;
-	m14 = m24;
-	m30 = b;
+	field_24 = p;
+	field_14 = field_24;
+	field_30 = a;
 }

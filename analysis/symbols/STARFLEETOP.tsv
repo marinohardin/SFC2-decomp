@@ -4541,12 +4541,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004960ba	function	tEntityConnector::tEntityConnector	tEntityConnector				rtti
 0x0049615d	function	tEntityConnector::scalar_deleting_destructor	tEntityConnector				rtti
 0x00496179	function	tEntityConnector::~tEntityConnector	tEntityConnector				rtti
-0x004961be	function	fn_004961be		?fn_004961be@fn_00496253_object@@QAE?AVtString@@J@Z	claim		none
-0x00496214	function	fn_00496214		?fn_00496214@fn_00496253_object@@QAEHVtString@@@Z	claim		none
-0x00496253	function	fn_00496253		?fn_00496253@fn_00496253_object@@QAEXXZ	claim		none
-0x0049629b	function	fn_0049629b		?fn_0049629b@fn_00496253_object@@QAEXPAVfn_00496253_record@@@Z	claim		none
+0x004961be	function	fn_004961be	tEntityConnector	?fn_004961be@fn_00496253_object@@QAE?AVtString@@J@Z	claim		none
+0x00496214	function	fn_00496214	tEntityConnector	?fn_00496214@fn_00496253_object@@QAEHVtString@@@Z	claim		none
+0x00496253	function	fn_00496253	tEntityConnector	?fn_00496253@fn_00496253_object@@QAEXXZ	claim		none
+0x0049629b	function	fn_0049629b	tEntityConnector	?fn_0049629b@fn_00496253_object@@QAEXPAVfn_00496253_record@@@Z	claim		none
 0x00496330	function	fn_00496330		??0fn_00496330_object@@QAE@XZ	claim		none
-0x0049639c	function	fn_0049639c		?fn_0049639c@fn_00496253_object@@QAEXXZ	claim		none
+0x0049639c	function	fn_0049639c	tEntityConnector	?fn_0049639c@fn_00496253_object@@QAEXXZ	claim		none
 0x0049640b	function	tReconnector::~tReconnector	tReconnector	??1fn_00496330_object@@QAE@XZ	claim		rtti
 0x00496462	function	fn_00496462		?fn_00496462@fn_00496330_object@@QAEXPAVfn_00496253_record@@@Z	claim		none
 0x0049647e	function	fn_0049647e		?fn_0049647e@fn_00496330_object@@QAEXXZ	claim		none
@@ -12134,10 +12134,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00598956	function	tAICharacterParameters::tAICharacterParameters	tAICharacterParameters				rtti
 0x005989ee	function	fn_005989ee	tAICharacterParameters				vtable
 0x00598a73	function	fn_00598a73	tAICharacterParameters				vtable
-0x00598aed	function	fn_00598aed		?fn_00598aed@fn_00598aed_owner@@QAE?AVfn_00598aed_value@@XZ	claim		none
-0x00598b08	function	fn_00598b08		?fn_00598b08@fn_00598aed_owner@@QAEJXZ	claim		none
-0x00598b0c	function	fn_00598b0c		?fn_00598b0c@fn_00598aed_owner@@QAEJXZ	claim		none
-0x00598b10	function	fn_00598b10		?fn_00598b10@fn_00598aed_owner@@QAEDXZ	claim		none
+0x00598aed	function	fn_00598aed	tAICharacterParameters	?fn_00598aed@fn_00598aed_owner@@QAE?AVfn_00598aed_value@@XZ	claim		none
+0x00598b08	function	fn_00598b08	tAICharacterParameters	?fn_00598b08@fn_00598aed_owner@@QAEJXZ	claim		none
+0x00598b0c	function	fn_00598b0c	tAICharacterParameters	?fn_00598b0c@fn_00598aed_owner@@QAEJXZ	claim		none
+0x00598b10	function	fn_00598b10	tAICharacterParameters	?fn_00598b10@fn_00598aed_owner@@QAEDXZ	claim		none
 0x00598b3f	function	fn_00598b3f					none
 0x00598b72	function	fn_00598b72					none
 0x00598b8b	function	fn_00598b8b					none

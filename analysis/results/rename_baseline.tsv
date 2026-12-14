@@ -143,3 +143,15 @@ address	base symbol	new symbol
 0x004f3c7d	?fn_004f3c7d@tFx_Fissure@@QAEMXZ	?vfunction14@tFx_Fissure@@UAEMXZ
 0x004dc24e	?fn_004dc24e@@YIXPADHH@Z	?fn_004dc24e@tESG2@@QAEXH@Z
 0x004dc734	?fn_004dc734@@YIXPAD@Z	?fn_004dc734@tESG2@@QAEXXZ
+0x00598aed	?fn_00598aed@fn_00598aed_owner@@QAE?AVfn_00598aed_value@@XZ	?fn_00598aed@tAICharacterParameters@@QAE?AVtStrength@@XZ
+0x00598b08	?fn_00598b08@fn_00598aed_owner@@QAEJXZ	?fn_00598b08@tAICharacterParameters@@QAEJXZ
+0x00598b0c	?fn_00598b0c@fn_00598aed_owner@@QAEJXZ	?fn_00598b0c@tAICharacterParameters@@QAEJXZ
+0x00598b10	?fn_00598b10@fn_00598aed_owner@@QAEDXZ	?fn_00598b10@tAICharacterParameters@@QAEDXZ
+0x004961be	?fn_004961be@fn_00496253_object@@QAE?AVtString@@J@Z	?fn_004961be@tEntityConnector@@QAE?AVtString@@J@Z
+0x00496214	?fn_00496214@fn_00496253_object@@QAEHVtString@@@Z	?fn_00496214@tEntityConnector@@QAEHVtString@@@Z
+0x0049629b	?fn_0049629b@fn_00496253_object@@QAEXPAVfn_00496253_record@@@Z	?fn_0049629b@tEntityConnector@@QAEXPAVfn_00496253_record@@@Z
+0x0049639c	?fn_0049639c@fn_00496253_object@@QAEXXZ	?fn_0049639c@tEntityConnector@@QAEXXZ
+# 0x004f09d3, 0x004f2a10, 0x004f46dc: tFx_ESG, tFx_Explosion and tFx_FusionCannon derive from tFx_Base (RTTI), so their slot-12 overrides take the base's two points and a float.
+0x004f09d3	?vfunction12@tFx_ESG@@UAEXABUtPoint3@@HH@Z	?vfunction12@tFx_ESG@@UAEXABUtPoint3@@0M@Z
+0x004f2a10	?vfunction12@tFx_Explosion@@UAEXABUtPoint3@@JJ@Z	?vfunction12@tFx_Explosion@@UAEXABUtPoint3@@0M@Z
+0x004f46dc	?vfunction12@tFx_FusionCannon@@UAEXABUtPoint3@@0J@Z	?vfunction12@tFx_FusionCannon@@UAEXABUtPoint3@@0M@Z

@@ -95,4 +95,16 @@ public:
 	virtual void vfunction5();
 };
 
+// RTTI: base tEntity_Seeker. The factory 0x00421855 allocates 0x290 bytes and calls the
+// constructor. HYPOTHESIS: only the size is known; the members are not placed.
+class tEntity_DriftingSeeker : public tEntity_Seeker
+{
+public:
+	tEntity_DriftingSeeker();
+
+	char field_0x288[0x290 - 0x288];
+};
+
+typedef char tEntity_DriftingSeeker_size_is_0x290[ sizeof( tEntity_DriftingSeeker ) == 0x290 ? 1 : -1 ];
+
 #endif	// tEntity_Seeker_h
