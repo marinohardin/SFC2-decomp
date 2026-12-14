@@ -12354,8 +12354,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a2818	function	fn_005a2818					none
 0x005a2884	function	fn_005a2884	nAsyncScoreProcedures::tTurnBreak				vtable
 0x005a28ad	function	tDataValidatorS::tDataValidatorS	tDataValidatorS				rtti
-0x005a292c	function	tDataValidatorS::scalar_deleting_destructor	tDataValidatorS				rtti
-0x005a2948	function	tDataValidatorS::~tDataValidatorS	tDataValidatorS				rtti
+0x005a292c	function	tDataValidatorS::scalar_deleting_destructor	tDataValidatorS	??_GtDataValidatorS@@UAEPAXI@Z	claim		rtti
+0x005a2948	function	tDataValidatorS::~tDataValidatorS	tDataValidatorS	??1tDataValidatorS@@UAE@XZ	claim		rtti
 0x005a29b2	function	tDataValidatorS::fn_slot3	tDataValidatorS	?fn_slot3@tDataValidatorS@@UAE_NXZ	claim		claim
 0x005a29f8	function	fn_005a29f8	tDataValidatorS				vtable
 0x005a2b23	function	fn_005a2b23		?fn_005a2b23@tEconomyRelayS@@QAEXJ@Z	add		none
