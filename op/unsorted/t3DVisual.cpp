@@ -18,3 +18,8 @@ const char *t3DVisual::vfunction5()
 {
 	return "";
 }
+
+// FUNCTION: STARFLEETOP 0x0042f2f3
+void t3DVisual::vfunction8(void *param_1, float param_2, float param_3, int param_4)
+{
+}

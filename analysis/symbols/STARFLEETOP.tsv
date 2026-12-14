@@ -1553,7 +1553,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042f2de	function	fn_0042f2de	t3DVisual	?vfunction2@t3DVisual@@UAEHXZ	claim		none
 0x0042f2e6	function	fn_0042f2e6	t3DVisual	?vfunction3@t3DVisual@@UAEHXZ	claim		none
 0x0042f2ed	function	fn_0042f2ed	t3DVisual	?vfunction5@t3DVisual@@UAEPBDXZ	claim		none
-0x0042f2f3	function	fn_0042f2f3	t3DVisual				vtable
+0x0042f2f3	function	fn_0042f2f3	t3DVisual	?vfunction8@t3DVisual@@UAEXPAXMMH@Z	claim		vtable
 0x0042f2f6	function	fn_0042f2f6	t3DVisual				vtable
 0x0042f2fb	function	fn_0042f2fb	t3DVisual				vtable
 0x0042f300	function	fn_0042f300	t3DVisual				vtable
