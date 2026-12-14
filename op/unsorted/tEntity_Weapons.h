@@ -13,6 +13,9 @@ class tEntity_ESG : public tEntity_Weapon
 public:
 	tEntity_ESG();
 
+	// Overrides tEntity_Weapon's stream archive slot (0x0041dd82).
+	virtual void vfunction11(tSFCStream &s, int32u mode);
+
 	// Overrides tEntity's slot 18; 0x0041dbf0 returns 0xb.
 	virtual int vfunction18();
 

@@ -1000,7 +1000,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041dc10	function	tEntity_ESG::~tEntity_ESG	tEntity_ESG				rtti
 0x0041dc7c	function	fn_0041dc7c	tEntity_ESG				vtable
 0x0041dccf	function	fn_0041dccf	tEntity_ESG				vtable
-0x0041dd82	function	fn_0041dd82	tEntity_ESG				vtable
+0x0041dd82	function	fn_0041dd82	tEntity_ESG	?vfunction11@tEntity_ESG@@UAEXAAVtSFCStream@@K@Z	claim		vtable
 0x0041ddbd	function	fn_0041ddbd	tEntity_ESG				vtable
 0x0041de27	function	fn_0041de27	tEntity_ESG				vtable
 0x0041dea0	function	fn_0041dea0	tEntity_ESG				vtable
