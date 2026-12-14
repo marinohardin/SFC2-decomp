@@ -6,3 +6,4 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tShipSystemsFighter.h"
+#include "unsorted/tShipSystemsExt.h"
