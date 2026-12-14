@@ -114,6 +114,23 @@ int tESG2::fn_004dc9df()
 	return result;
 }
 
+// FUNCTION: STARFLEETOP 0x004dca0e
+void tESG2::vfunction153(int param_1)
+{
+	if (param_1 >= 0 && param_1 < 4)
+	{
+		field_fc &= 0xf8;
+		if (param_1 == 0)
+			field_fc |= 1;
+		else if (param_1 == 1)
+			field_fc |= 2;
+		else if (param_1 == 2)
+			field_fc |= 4;
+		else if (param_1 == 3)
+			field_fc |= 0;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004dca50
 int tESG2::vfunction150()
 {
