@@ -4,6 +4,9 @@
 // Profile:   game-release (harness/units.json)
 
 #include <stdlib.h>
+#include <string.h>
+
+#include "Tiger/tbasic.h"
 
 #include "unsorted/tBasicFileCache.h"
 
@@ -43,6 +46,38 @@ void fn_0050baa5(void *entry)
         delete entry;
         entry = next;
     }
+}
+
+// FUNCTION: STARFLEETOP 0x0050bacb
+unsigned long tBasicFileCache::mRead( void *buffer, unsigned long size )
+{
+	char *dest = (char *) buffer;
+	unsigned long read = 0;
+	assert( dest );
+	if ( !field_0008 )
+		return 0;
+	while ( size )
+	{
+		assert( field_000c <= *(unsigned long *)( (char *) field_0008 + 0x04 ) );
+		if ( field_000c == *(unsigned long *)( (char *) field_0008 + 0x04 ) )
+		{
+			void *next = *(void **)( (char *) field_0008 + 0x10 );
+			if ( !next )
+				break;
+			field_000c = 0;
+			field_0008 = next;
+		}
+		unsigned long count = *(unsigned long *)( (char *) field_0008 + 0x04 ) - field_000c;
+		if ( size <= count )
+			count = size;
+		memcpy( dest, *(char **)( (char *) field_0008 + 0x08 ) + field_000c, count );
+		read += count;
+		field_000c += count;
+		dest += count;
+		size -= count;
+		field_0010 += count;
+	}
+	return read;
 }
 
 // HYPOTHESIS: allocates an entry with its 0x200-byte block and, given a previous entry,
