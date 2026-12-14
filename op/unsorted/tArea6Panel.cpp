@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tArea6Panel.cpp
 // Functions: 0x0048ef5e to 0x0048f0bb, 8 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tArea6Panel.h"
+
+// HYPOTHESIS: the type; the constructor clears it.
+extern int g_00917084;
+
+// FUNCTION: STARFLEETOP 0x0048f07d
+tArea6Panel::tArea6Panel()
+{
+	field_04 = 0;
+	field_08 = 0;
+	g_00917084 = 0;
+}

@@ -4378,7 +4378,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048efa9	function	fn_0048efa9					none
 0x0048efc1	function	fn_0048efc1					none
 0x0048f056	function	fn_0048f056					none
-0x0048f07d	function	tArea6Panel::tArea6Panel	tArea6Panel				rtti
+0x0048f07d	function	tArea6Panel::tArea6Panel	tArea6Panel	??0tArea6Panel@@QAE@XZ	claim		rtti
 0x0048f094	function	tArea6Panel::scalar_deleting_destructor	tArea6Panel				rtti
 0x0048f0b0	function	tArea6Panel::~tArea6Panel	tArea6Panel	??1tArea6Panel@@UAE@XZ	callers		rtti
 0x0048f0bb	function	fn_0048f0bb	tArea6Panel				vtable
