@@ -986,7 +986,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041d2ab	function	fn_0041d2ab	tEntity_DirectFire				vtable
 0x0041d396	function	fn_0041d396					none
 0x0041d3a1	function	tEntity_PPDFire::tEntity_PPDFire	tEntity_PPDFire	??0tEntity_PPDFire@@QAE@XZ	add		rtti
-0x0041d4bb	function	fn_0041d4bb	tEntity_PPDFire				vtable
+0x0041d4bb	function	fn_0041d4bb	tEntity_PPDFire	?vfunction18@tEntity_PPDFire@@UAEHXZ	claim		vtable
 0x0041d4bf	function	tEntity_PPDFire::scalar_deleting_destructor	tEntity_PPDFire				rtti
 0x0041d4db	function	tEntity_PPDFire::~tEntity_PPDFire	tEntity_PPDFire				rtti
 0x0041d5be	function	fn_0041d5be	tEntity_PPDFire				vtable

@@ -58,6 +58,9 @@ class tEntity_PPDFire : public tEntity_Weapon
 public:
 	tEntity_PPDFire();
 
+	// Overrides tEntity's slot 18; 0x0041d4bb returns 0xa.
+	virtual int vfunction18();
+
 	char field_0x248[0x2b8 - 0x248];
 };
 
