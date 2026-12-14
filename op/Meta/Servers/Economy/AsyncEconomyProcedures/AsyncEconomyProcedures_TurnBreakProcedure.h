@@ -47,6 +47,9 @@ namespace nAsyncEconomyProcedures
 		tSmartPtr<tObject_005d3679> field_4c;
 		int32 field_50;
 		nStoredProcedureArguments::tEconomicStatusRequest::tEconomicStatusResponse field_54;
+		// HYPOTHESIS: 0x005a7358 stores here what it reads from a response; 0x005a768d loads it
+		// as an integer.
+		int32 field_98;
 		nStoredProcedureArguments::tTurnAnnouncement field_9c;
 	};
 
