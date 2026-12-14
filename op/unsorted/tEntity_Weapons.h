@@ -13,6 +13,9 @@ class tEntity_ESG : public tEntity_Weapon
 public:
 	tEntity_ESG();
 
+	// Overrides tPhysicalEntity's slot with an empty body (0x0041dbed only returns).
+	virtual void vfunction26(short a1, int a2, int a3, int a4, int a5);
+
 	char field_0x248[0xc];
 	int field_0x254;
 	char field_0x258;

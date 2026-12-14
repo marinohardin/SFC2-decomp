@@ -8,3 +8,8 @@ tEntity_ESG::tEntity_ESG()
 	field_0x254 = 0;
 	field_0x258 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0041dbed
+void tEntity_ESG::vfunction26(short a1, int a2, int a3, int a4, int a5)
+{
+}
