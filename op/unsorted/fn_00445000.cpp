@@ -26,3 +26,9 @@ void tShipSystemsFighter::vfunction112( int param_1, int param_2 )
         sensors->fn_0043f71b( param_1, param_2 );
     }
 }
+
+// FUNCTION: STARFLEETOP 0x00445069
+float tShipSystemsFighter::vfunction113()
+{
+    return m18;
+}
