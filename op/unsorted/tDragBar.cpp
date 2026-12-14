@@ -1,8 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tDragBar.cpp
-// Functions: 0x004bf915 to 0x004bfd72, 9 in op/UNITS.tsv
+//	tDragBar.cpp: members of tDragBar.
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
 
 #include "unsorted/tDragBar.h"
+#include "unsorted/tValueBase.h"
+
+// FUNCTION: STARFLEETOP 0x004bf915
+void tDragBar::vfunction50()
+{
+	tMinMaxFloat *value = dynamic_cast<tMinMaxFloat *>( field_0x4 );
+	if (value)
+	{
+		vfunction56( value->get_m20() );
+		vfunction57( value->get_m1c() );
+		vfunction51( *value );
+	}
+}
