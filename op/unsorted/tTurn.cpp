@@ -42,3 +42,9 @@ void tTurn::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 
 	*SQL << "Turn=" << fField48;
 }
+
+// FUNCTION: STARFLEETOP 0x005416d6
+const char* tTurn::SQLTableName() const
+{
+	return "TurnDescription";
+}
