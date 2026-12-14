@@ -5,6 +5,31 @@
 
 #include <stdlib.h>
 
+#include "unsorted/tBasicFileCache.h"
+
+void fn_0050baa5(void *entry);
+
+// FUNCTION: STARFLEETOP 0x0050ba75
+unsigned char tBasicFileCache::mEOF( void )
+{
+	if ( field_0008 )
+	{
+		// HYPOTHESIS: the block's next link is at +0x10 and its used length at +0x04, as in the
+		// entries fn_0050bc1d allocates.
+		void *next = *(void **)( (char *) field_0008 + 0x10 );
+		if ( next )
+		{
+			fn_0050baa5( next );
+			*(void **)( (char *) field_0008 + 0x10 ) = 0;
+		}
+		*(unsigned long *)( (char *) field_0008 + 0x04 ) = field_000c;
+
+		return 1;
+	}
+
+	return 0;
+}
+
 // HYPOTHESIS: frees a singly linked list of the file cache's entries; each entry owns the
 // block at +0x08 and links to the next at +0x10. The entry's type has no known name, so the
 // two fields are read by offset.
