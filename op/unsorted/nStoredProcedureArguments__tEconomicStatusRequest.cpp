@@ -2,6 +2,7 @@
 //
 #include "unsorted/nStoredProcedureArguments__tEconomicStatusRequest.h"
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 
 namespace nStoredProcedureArguments
 {
@@ -24,6 +25,13 @@ void tEconomicStatusRequest::vfunction3( nDataStore::tInput& input )
 {
 	tRequestWithResponse::vfunction3( input );
 	input >> field_18;
+}
+
+// FUNCTION: STARFLEETOP 0x0054ee75
+void tEconomicStatusRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+	output << static_cast<int32u>( field_18 );
 }
 
 }
