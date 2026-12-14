@@ -179,6 +179,23 @@ void tESG2::fn_004dc734()
     }
 }
 
+// FUNCTION: STARFLEETOP 0x004dc759
+float tESG2::vfunction70()
+{
+	int banks = vfunction106();
+	// HYPOTHESIS: field_2c is the ship's tShipSystems, as in tESG2::vfunction102.
+	int count = ((tShipSystems *)field_2c)->vfunction139();
+	if (banks <= 1e-05)
+	{
+		return 0.0f;
+	}
+	if (*((tShipSystems *)field_2c)->vfunction131() >= count * g_007969c0)
+	{
+		return 0.0f;
+	}
+	return *((tShipSystems *)field_2c)->vfunction126() * (int)(banks * g_007969c0);
+}
+
 // HYPOTHESIS: tESG2's slot 142 holds this body too (the linker folded the two).
 // FUNCTION: STARFLEETOP 0x004dc7da
 float tAntiDroneRack::vfunction142(char, unsigned char)
