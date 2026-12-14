@@ -9560,9 +9560,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054759a	function	fn_0054759a					none
 0x005475a4	function	fn_005475a4					none
 0x005475ba	function	tNotify::tNotify	tNotify				rtti
-0x005475fa	function	tNotify::scalar_deleting_destructor	tNotify				rtti
+0x005475fa	function	tNotify::scalar_deleting_destructor	tNotify	??_GtNotify@@UAEPAXI@Z	claim		rtti
 0x00547616	function	tNotify::tNotify	tNotify				rtti
-0x00547687	function	tNotify::~tNotify	tNotify				rtti
+0x00547687	function	tNotify::~tNotify	tNotify	??1tNotify@@UAE@XZ	claim		rtti
 0x005476c9	function	fn_005476c9		?fn_005476c9@@YGDJ@Z	add		none
 0x00547712	function	fn_00547712	tNotify				vtable
 0x00547769	function	fn_00547769	tNotify				vtable
