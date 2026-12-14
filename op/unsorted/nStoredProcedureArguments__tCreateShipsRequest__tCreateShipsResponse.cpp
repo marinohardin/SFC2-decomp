@@ -1,6 +1,20 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tCreateShipsRequest__tCreateShipsResponse.cpp
-// Functions: 0x00557978 to 0x00557a79, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DateAndTime.h"
+#include "unsorted/nStoredProcedureArguments__tCreateShipsRequest.h"
+#include "unsorted/tPreparedMissions.h"
+
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x00557a4e
+void tCreateShipsRequest::tCreateShipsResponse::StreamOut( nDataStore::tOutput& output ) const
+{
+	// MATCH-ONLY: the call goes to tDateAndTime::StreamOut. HYPOTHESIS: nSwitch::tResponse derives
+	// from tDateAndTime (its m_0c is fTime); its header does not say so yet, hence the cast.
+	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
+
+	// HYPOTHESIS: field_10 has the layout of fn_0042b0fd_owner, the type 0x0053d6fe takes.
+	fn_0053d6fe( output, (const fn_0042b0fd_owner&)field_10 ) << field_20;
+}
+
+};

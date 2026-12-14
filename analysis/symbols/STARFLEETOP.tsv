@@ -10371,7 +10371,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00557978	function	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse				rtti
 0x005579c7	function	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse::scalar_deleting_destructor	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse				rtti
 0x005579e3	function	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse				rtti
-0x00557a4e	function	fn_00557a4e	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse				vtable
+0x00557a4e	function	fn_00557a4e	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse	?StreamOut@tCreateShipsResponse@tCreateShipsRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x00557a79	function	fn_00557a79	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse				vtable
 0x00557aa4	function	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsRequest	nStoredProcedureArguments::tCreateShipsRequest				rtti
 0x00557aee	function	nStoredProcedureArguments::tCreateShipsRequest::scalar_deleting_destructor	nStoredProcedureArguments::tCreateShipsRequest				rtti
