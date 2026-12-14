@@ -21,3 +21,9 @@ void tPushToggle::fn_004c8f9e()
 	control->field_68 &= ~4;
 	control->vfunction42();
 }
+
+// FUNCTION: STARFLEETOP 0x004c8fb1
+// FUNCTION: STARFLEETOP 0x004c8fcd
+tPushToggle::~tPushToggle()
+{
+}
