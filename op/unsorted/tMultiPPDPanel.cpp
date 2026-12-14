@@ -2,17 +2,17 @@
 // Evidence:  the exe's RTTI name for the class (original file unknown)
 
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/tMultiplePanel.h"
 
-// HYPOTHESIS: the class's bases and members are not established; tMultiplePanel, its likely
-// base, is declared only inside tMultiDisruptorPanel.cpp.  It belongs in a header of its own.
-class tMultiPPDPanel
+// vtable 0x007a034c: slots 4 0x00493f1a, 6, 7 0x00493e01 and 8 0x00493eb8 overridden.
+class tMultiPPDPanel : public tMultiplePanel
 {
 public:
-	virtual void fn_00493eea();
+	virtual void vfunction7();							// slot 6
 };
 
 // FUNCTION: STARFLEETOP 0x00493eea
-void tMultiPPDPanel::fn_00493eea()
+void tMultiPPDPanel::vfunction7()
 {
 	fn_004d3340( "A6_PPD_Gauge_1" );
 	fn_004d3340( "A6_PPD_Gauge_2" );

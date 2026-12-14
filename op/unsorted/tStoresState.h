@@ -24,7 +24,14 @@ class tStoresState : public nDataStore::tStreamable
 public:
 	class tFighterInfo;
 
+	// 0x00427db2, the out-of-line copy constructor (the symbol table names it).
+	tStoresState( const tStoresState& source );
 	virtual ~tStoresState();
+	// vtable 0x007982bc: slots 1 and 2 override tStreamable's pure stream functions.
+	virtual void StreamOut( nDataStore::tOutput& output ) const;	// slot 1, 0x00451fce
+	virtual void StreamIn( nDataStore::tInput& input );			// slot 2, 0x00452202
+	// HYPOTHESIS: slot 3 (0x00452381); its signature is not known.
+	virtual void vfunction4();									// slot 3
 
 	void fn_004525bb();
 
@@ -34,6 +41,9 @@ public:
 	{
 	public:
 		tMissileInfo();
+		// 0x004280f1, the out-of-line copy constructor (the symbol table names it); tStoresState's
+		// copy constructor calls it for the member at +0xc.
+		tMissileInfo( const tMissileInfo& source );
 		// HYPOTHESIS: slots 1 and 2 (0x004515db, 0x004516b7) are the stream functions.
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );

@@ -4,21 +4,21 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tBaseWeapon.h"
 
-// HYPOTHESIS: only what 0x004905bc needs is declared; the base classes (tArea6Panel among them)
-// are not established here.
-class tHellborePanel
+#include "unsorted/tArea6Panel.h"
+
+// vtable 0x007a05c4: tArea6Panel's slots 4 and 6 overridden (slot 4 0x004905f5).
+class tHellborePanel : public tArea6Panel
 {
 public:
-	virtual void fn_004905bc();
-
-	// HYPOTHESIS: the weapon at +4; the type rests on the slot at offset 0x19c returning an int.
-	tBaseWeapon* m_pWeapon;
+	virtual void vfunction7();							// slot 6
 };
 
+
+
 // FUNCTION: STARFLEETOP 0x004905bc
-void tHellborePanel::fn_004905bc()
+void tHellborePanel::vfunction7()
 {
-	switch ( m_pWeapon->vfunction104() )
+	switch ( field_04->vfunction104() )
 	{
 	case 0:
 		fn_004d3340( "hellgauge2" );

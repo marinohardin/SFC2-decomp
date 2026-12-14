@@ -25,9 +25,9 @@ public:
 	void fn_0048c36d(int n);
 	// HYPOTHESIS: the analysis names 0x0048c3a6 tFleetPanel::vfunction3.
 	void vfunction3(int *param_1);
-	// HYPOTHESIS: the analysis names 0x0048c3e7 tFleetPanel::vfunction6; it forwards a float
-	// and two further arguments to each fleet button.
-	void vfunction6(float f, int param_2, int param_3);
+	// vtable 0x007a0034 slot 5, a slot tArea3Panel (five slots) does not have: 0x0048c3e7
+	// forwards a float and two further arguments to each fleet button.
+	virtual void vfunction6(float f, int param_2, int param_3);
 	// HYPOTHESIS: the analysis names 0x0048c418 tFleetPanel::vfunction4.
 	void vfunction4();
 	// HYPOTHESIS: refreshes the list when neither the object nor its count changed.
@@ -51,5 +51,7 @@ public:
 	char m_padDC[0xc];
 	double m_dE8;
 };
+// HYPOTHESIS: 0xf0, from the last member (+0xe8, a double); no allocation has been read.
+typedef char tFleetPanel_size_is_0xf0[ sizeof( tFleetPanel ) == 0xf0 ? 1 : -1 ];
 
 #endif // tFleetPanel_h

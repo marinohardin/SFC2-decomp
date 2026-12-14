@@ -199,9 +199,9 @@ public:
 
 typedef char tState_Tactical_size_is_0x4b0[ sizeof( tState_Tactical ) == 0x4b0 ? 1 : -1 ];
 
-// A camera (RTTI); the base of the five camera kinds. Destructor 0x004af2cd.
-// HYPOTHESIS: only the vtable pointer is known; the size of 0x10 is the smallest gap between two
-// cameras in tCameraMgrEx.
+// A camera (RTTI); the base of the five camera kinds. Destructor 0x004af2cd, which only stores
+// the vtable. Only the vtable pointer is the base's: the kinds use +4 differently (a float in
+// tCamera_CenteredShip, an int mode in tCamera_TopDownAutoZoom).
 // The vtable 0x007a13fc has six slots: slots 1 and 2 are _purecall, slots 3 to 5 the shared
 // 0x00401038 (ret 4: empty, one argument). HYPOTHESIS: the argument types are the ones every
 // kind's override reads (slot 2 a 4-byte value of unknown type, slots 3 to 5 a float).
@@ -214,13 +214,8 @@ public:
 	virtual void vfunction4( float arg1 ) {}		// slot 3
 	virtual void vfunction5( float arg1 ) {}		// slot 4
 	virtual void vfunction6( float arg1 ) {}		// slot 5
-	// HYPOTHESIS: a float: tCamera_CenteredShip's slot 3 (0x004adfa8) adds its argument to it.
-	float field_04;
-	// HYPOTHESIS: two floats: tCamera_CenteredShip's constructor (0x004af245) stores them.
-	float field_08;
-	float field_0c;
 };
-typedef char tCamera_size_is_0x10[ sizeof( tCamera ) == 0x10 ? 1 : -1 ];
+typedef char tCamera_size_is_0x4[ sizeof( tCamera ) == 0x4 ? 1 : -1 ];
 
 inline tCamera::~tCamera()
 {
@@ -279,7 +274,13 @@ public:
 	virtual void vfunction4( float arg1 );			// 0x004adfa8
 	virtual void vfunction5( float arg1 );			// 0x004adfb5
 	virtual void vfunction6( float arg1 );			// 0x004ae014
+	// HYPOTHESIS: a float: slot 3 (0x004adfa8) adds its argument to it.
+	float field_04;
+	// HYPOTHESIS: two floats: the constructor (0x004af245) stores them.
+	float field_08;
+	float field_0c;
 };
+// tCameraMgrEx holds it at +0x50 and the next camera at +0x60.
 typedef char tCamera_CenteredShip_size_is_0x10[ sizeof( tCamera_CenteredShip ) == 0x10 ? 1 : -1 ];
 
 inline tCamera_CenteredShip::~tCamera_CenteredShip()
@@ -294,8 +295,32 @@ public:
 	virtual void vfunction3( int arg1 );			// 0x004ae097
 	virtual void vfunction4( float arg1 );			// 0x004ae387
 	virtual void vfunction6( float arg1 );			// 0x004ae39a
+	// The members, from slot 1 (0x004ae067, which resets them all), slot 2 (0x004ae097), slot 3
+	// (0x004ae387) and slot 5 (0x004ae39a).
+	// HYPOTHESIS: a mode, 0 to 3: slot 1 clears it, slot 2 sets 2 or 3 and steps to 0 or 1.
+	int field_04;
+	// HYPOTHESIS: the time the mode was set: slot 2 stores the clock (0x00c7c150) as a float.
+	float field_08;
+	// HYPOTHESIS: an id; slot 1 sets -1 and slot 2 compares it to a ship's +0x1c.
+	int field_0c;
+	// HYPOTHESIS: an angle: slot 3 adds its argument when field_28 is set; slot 2 takes its sine
+	// and cosine.
+	float field_10;
+	// HYPOTHESIS: the zoom: slot 1 sets 100.0, slot 5 scales and clamps it to 10.0 .. 8050.0.
+	float field_14;
+	// HYPOTHESIS: a flag: when set, slot 5 keeps the zoom at least field_1c.
+	bool field_18;
+	unsigned char field_19[3];
+	float field_1c;
+	// HYPOTHESIS: slot 2 copies field_24 into field_20; slot 1 clears both.
+	float field_20;
+	float field_24;
+	// HYPOTHESIS: a flag: slot 3 turns only while it is set.
+	bool field_28;
+	unsigned char field_29[3];
 };
-typedef char tCamera_TopDownAutoZoom_size_is_0x10[ sizeof( tCamera_TopDownAutoZoom ) == 0x10 ? 1 : -1 ];
+// tCameraMgrEx holds it at +0x60 and the next camera at +0x8c.
+typedef char tCamera_TopDownAutoZoom_size_is_0x2c[ sizeof( tCamera_TopDownAutoZoom ) == 0x2c ? 1 : -1 ];
 
 inline tCamera_TopDownAutoZoom::~tCamera_TopDownAutoZoom()
 {
@@ -309,6 +334,8 @@ public:
 	virtual void vfunction3( int arg1 );			// 0x004ae5ae
 	virtual void vfunction5( float arg1 );			// 0x004aeaf5
 	virtual void vfunction6( float arg1 );			// 0x004aeb67
+	// HYPOTHESIS: the members are not recovered; 0x10 is the size the tCamera stand-in had.
+	unsigned char field_04[0x10 - 0x04];
 };
 typedef char tCamera_OverTheShoulder_size_is_0x10[ sizeof( tCamera_OverTheShoulder ) == 0x10 ? 1 : -1 ];
 
@@ -324,6 +351,8 @@ public:
 	virtual void vfunction3( int arg1 );			// 0x004aebea
 	virtual void vfunction5( float arg1 );			// 0x004aef09
 	virtual void vfunction6( float arg1 );			// 0x004aef7b
+	// HYPOTHESIS: the members are not recovered; 0x10 is the size the tCamera stand-in had.
+	unsigned char field_04[0x10 - 0x04];
 };
 typedef char tCamera_ReverseOverTheShoulder_size_is_0x10[ sizeof( tCamera_ReverseOverTheShoulder ) == 0x10 ? 1 : -1 ];
 
@@ -341,6 +370,8 @@ public:
 	virtual void vfunction3( int arg1 );			// 0x004ae097
 	virtual void vfunction4( float arg1 );			// 0x004ae387
 	virtual void vfunction6( float arg1 );			// 0x004ae39a
+	// HYPOTHESIS: the members are not recovered; 0x10 is the size the tCamera stand-in had.
+	unsigned char field_04[0x10 - 0x04];
 };
 typedef char tCamera_TopDownOrthographic_size_is_0x10[ sizeof( tCamera_TopDownOrthographic ) == 0x10 ? 1 : -1 ];
 
@@ -401,7 +432,6 @@ public:
 	virtual void vfunction17( int arg1 );			// 0x00548167, shared with other classes
 	tCamera_CenteredShip field_50;
 	tCamera_TopDownAutoZoom field_60;
-	unsigned char field_70[0x8c - 0x70];
 	tCamera_OverTheShoulder field_8c;
 	unsigned char field_9c[0xc8 - 0x9c];
 	tCamera_ReverseOverTheShoulder field_c8;

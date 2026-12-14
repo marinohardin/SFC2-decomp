@@ -127,6 +127,8 @@ public:
 
 	void mIdentity(void);
 	void mRotZRadians(const float radians);
+	// STARFLEETOP 0x0069c370; tCamera_CenteredShip's 0x004adeb9 calls it with a float.
+	void mRotXRadians(const float radians);
 	void mTransform(tPoint3 &out, const tPoint3 &in) const;
 	inline float mGetItem(const unsigned kRow, const unsigned kCol) const	{	return(fM[kRow][kCol]);	}
 	void mRotX(const tAngle angle);
@@ -148,6 +150,8 @@ public:
 	void mTransform(tPoint4 &out, const tPoint3 &in) const;
 	void mTransform3x3(tPoint3 &p) const;
 };
+// HYPOTHESIS: 0x44, from the members (sixteen floats and two flag bytes, padded to four).
+typedef char tMatrix_size_is_0x44[ sizeof( tMatrix ) == 0x44 ? 1 : -1 ];
 
 
 
