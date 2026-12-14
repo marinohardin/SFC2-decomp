@@ -11049,8 +11049,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0056be77	function	nAsyncDatabaseProcedure::tScrapShips::~tScrapShips	nAsyncDatabaseProcedure::tScrapShips	??1tScrapShips@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
 0x0056be82	function	fn_0056be82					none
 0x0056bfa8	function	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::tAsyncDatabaseSingle	nAsyncDatabaseProcedure::tAsyncDatabaseSingle				rtti
-0x0056c127	function	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAsyncDatabaseSingle				rtti
-0x0056c143	function	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::~tAsyncDatabaseSingle	nAsyncDatabaseProcedure::tAsyncDatabaseSingle				rtti
+0x0056c127	function	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAsyncDatabaseSingle	??_GtAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
+0x0056c143	function	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::~tAsyncDatabaseSingle	nAsyncDatabaseProcedure::tAsyncDatabaseSingle	??1tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x0056c1af	function	fn_0056c1af					none
 0x0056c414	function	fn_0056c414	nAsyncDatabaseProcedure::tAsyncDatabaseSingle	?vfunction2@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXPAVtCampaignInfo@@@Z	claim		none
 0x0056c7c0	function	fn_0056c7c0	nAsyncDatabaseProcedure::tAsyncDatabaseSingle	?vfunction3@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXV?$vector@VtID@nDatabase@@V?$allocator@VtID@nDatabase@@@std@@@std@@PAV?$vector@VtServCharacter@@V?$allocator@VtServCharacter@@@std@@@4@H@Z	claim		none
