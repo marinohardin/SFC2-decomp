@@ -17,3 +17,9 @@ tMetaClientNewsPanel::~tMetaClientNewsPanel()
 	delete field_d8;
 	field_d8 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x005df479
+void tMetaClientNewsPanel::fn_slot15( void )
+{
+	field_d8->fn_005dd4bb();
+}

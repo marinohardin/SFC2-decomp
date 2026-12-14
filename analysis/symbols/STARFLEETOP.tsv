@@ -14151,7 +14151,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005df2d0	function	fn_005df2d0	tMetaClientNewsPanel				vtable
 0x005df35f	function	fn_005df35f	tMetaClientNewsPanel				vtable
 0x005df3bc	function	fn_005df3bc	tMetaClientNewsPanel				vtable
-0x005df479	function	fn_005df479	tMetaClientNewsPanel				vtable
+0x005df479	function	fn_005df479	tMetaClientNewsPanel	?fn_slot15@tMetaClientNewsPanel@@UAEXXZ	claim		vtable
 0x005df484	function	fn_005df484					none
 0x005df4ee	function	fn_005df4ee					none
 0x005df557	function	fn_005df557					none
