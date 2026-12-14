@@ -92,7 +92,5 @@ float tESGLance::vfunction114(unsigned char param_1, int param_2, int param_3)
 // FUNCTION: STARFLEETOP 0x004df93d
 bool tESGLance::vfunction134()
 {
-	if (field_3c >= field_38 && field_10 > 0 && vfunction64())
-		return true;
-	return false;
+	return field_3c >= field_38 && field_10 > 0 && vfunction64();
 }

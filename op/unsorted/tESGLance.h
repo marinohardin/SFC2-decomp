@@ -24,7 +24,7 @@ public:
 	virtual float vfunction118(unsigned char param_1);	// 0x004de023
 	virtual void vfunction124(int param_1);	// 0x004ddf73
 	virtual int vfunction133();	// 0x004ddf0b
-	// HYPOTHESIS: 0x004df93d returns a whole eax (an int), unlike the bool slot it overrides.
+	// 0x004df93d builds its bool as a whole eax: it returns the && expression directly.
 	virtual bool vfunction134();	// 0x004df93d
 	virtual int vfunction136(char param_1);	// 0x004de0fe
 	virtual char vfunction140();	// 0x004eb3bf: returns field_110
