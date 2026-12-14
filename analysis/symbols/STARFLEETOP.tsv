@@ -14072,7 +14072,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005dd34f	function	tMetaClientNewsCtlrC::~tMetaClientNewsCtlrC	tMetaClientNewsCtlrC	??1tMetaClientNewsCtlrC@@UAE@XZ	claim		claim
 0x005dd3e8	function	fn_005dd3e8					none
 0x005dd45c	function	fn_005dd45c		?fn_005dd45c@tMetaClientNewsCtlrC@@IAEXAAUfn_005717f7_vector@@@Z	callers		none
-0x005dd4bb	function	fn_005dd4bb					none
+0x005dd4bb	function	fn_005dd4bb		?fn_005dd4bb@tMetaClientNewsCtlrC@@QAEXXZ	add	void tMetaClientNewsCtlrC::fn_005dd4bb()	none
 0x005dd538	function	fn_005dd538					none
 0x005dd5a9	function	fn_005dd5a9					none
 0x005dd5f6	function	fn_005dd5f6					none

@@ -60,56 +60,56 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: the base is the class whose destructor 0x006075e2 this class's destructor ends in;
-// only its size (up to this class's first member) and the optex 0x005fec24 locks are taken from
-// these bytes.
-class tMetaClientPanel
-{
-public:
-	virtual ~tMetaClientPanel();
-	// HYPOTHESIS: declared for the offsets of the calls to 11 and 13; the order of the overrides
-	// and the destructor, and every signature but slot 4's result, are not recovered.
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual bool vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	// HYPOTHESIS: slot 11's parameter types are those 0x005fea63 passes.
-	virtual void vfunction11( int32 param_1, tCallback< nSwitch::tAsyncProcedure** >* param_2 );
-	virtual void vfunction12();
-	virtual void vfunction13();
+#include "unsorted/tMetaClientPanel.h"
+// The class tMetaClientPanel is in unsorted/tMetaClientPanel.h; empty lines keep the line numbers.
 
-protected:
-	int8u field_4[0xb8 - 0x4];
-	tOptex field_b8;
-	int8u field_cc[0xd8 - 0xcc];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 class tPlayerInfoPanel : public tMetaClientPanel
 {
 public:
 	virtual ~tPlayerInfoPanel();
-	virtual bool vfunction4();
-	virtual void vfunction5();
-	// The members vfunction5 binds its two callbacks to.
+	virtual bool fn_slot3();
+	virtual void fn_slot4();
+	// The members fn_slot4 binds its two callbacks to.
 	void fn_005ff6e1( nSwitch::tAsyncProcedure** result );
 	void fn_005ff745( nSwitch::tAsyncProcedure** result );
 	// HYPOTHESIS: eight unused argument words (the original pops 0x20 bytes); their types are not
 	// recovered.
-	virtual void fn_005fec24( long, long, long, long, long, long, long, long );
+	virtual void fn_slot14( long, long, long, long, long, long, long, long );
 	// The vtable at 0x007b5b7c holds 0x005fec24 at +0x38 and this at +0x3c.
-	virtual void fn_005fec3d();
-	// HYPOTHESIS: the slots at +0x40 to +0x4c; 0x005feaf3 passes the results of the first two as
-	// the last two arguments of fn_004d3278. The signature at +0x48 is not recovered.
-	virtual long vfunction16();
-	virtual long vfunction17();
-	virtual void vfunction18();
-	virtual void vfunction19();
+	virtual void fn_slot15();
+	// The vtable at 0x007b5b7c holds 0x005feaf3 at +0x48 (slot 18) and 0x005febd1 at +0x4c
+	// (slot 19); the first passes the results of slots 17 and 16 as the last two arguments of
+	// fn_004d3278.
+
+	virtual void fn_slot18();
+	virtual void fn_slot19();
 	// HYPOTHESIS: takes an element of field_d8 and returns the pointer kept in field_f8.
 	void* fn_005ff67b( void* param_1 );
 	// HYPOTHESIS: the members 0x005fec3d calls in turn; results, if any, are unused there.
@@ -135,30 +135,30 @@ tPlayerInfoPanel::~tPlayerInfoPanel()
 }
 
 // FUNCTION: STARFLEETOP 0x005fea19
-bool tPlayerInfoPanel::vfunction4()
+bool tPlayerInfoPanel::fn_slot3()
 {
 	tOptex::tGuard guard( &field_b8 );
-	vfunction13();
+	fn_005d3c14();
 	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x005fea63
-void tPlayerInfoPanel::vfunction5()
+void tPlayerInfoPanel::fn_slot4()
 {
 	tOptex::tGuard guard( &field_b8 );
-	vfunction11( 0, new tMemberCallback< tPlayerInfoPanel, nSwitch::tAsyncProcedure** >( this, fn_005ff6e1 ) );
-	vfunction11( 1, new tMemberCallback< tPlayerInfoPanel, nSwitch::tAsyncProcedure** >( this, fn_005ff745 ) );
+	fn_0071b620( 0, new tMemberCallback< tPlayerInfoPanel, nSwitch::tAsyncProcedure** >( this, fn_005ff6e1 ) );
+	fn_0071b620( 1, new tMemberCallback< tPlayerInfoPanel, nSwitch::tAsyncProcedure** >( this, fn_005ff745 ) );
 	guard.Leave();
 }
 
 // FUNCTION: STARFLEETOP 0x005feaf3
-void tPlayerInfoPanel::vfunction19()
+void tPlayerInfoPanel::fn_slot18()
 {
 	tOptex::tGuard guard( &field_b8 );
 	for ( std::vector< std::string >::iterator it = field_e8.begin(); it != field_e8.end(); ++it )
 	{
 		const char* name = it->c_str();
-		fn_004d3ef7_object* control = fn_004d3278( (long) name, 0, 0, 0, 0, vfunction17(), vfunction16() );
+		fn_004d3ef7_object* control = fn_004d3278( (long) name, 0, 0, 0, 0, fn_slot17(), fn_slot16() );
 		( (fn_00571a58_owner*) &field_d8 )->fn_00571a69( (int) &control );
 		fn_004d3340( it->c_str() );
 	}
@@ -171,14 +171,14 @@ void tPlayerInfoPanel::vfunction19()
 }
 
 // FUNCTION: STARFLEETOP 0x005fec24
-void tPlayerInfoPanel::fn_005fec24( long, long, long, long, long, long, long, long )
+void tPlayerInfoPanel::fn_slot14( long, long, long, long, long, long, long, long )
 {
 	field_b8.Enter();
 	field_b8.Leave();
 }
 
 // FUNCTION: STARFLEETOP 0x005fec3d
-void tPlayerInfoPanel::fn_005fec3d()
+void tPlayerInfoPanel::fn_slot15()
 {
 	tOptex::tGuard guard( &field_b8 );
 	fn_005fed98();

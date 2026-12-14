@@ -3,7 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Switch/DataHandler.h"
+#include "unsorted/tRelay.h"
 
 // The SDK's template bodies, which Common/MemberCallback.h leaves to the units that instantiate
 // them.
@@ -43,25 +43,25 @@ inline tOptex::tGuard::~tGuard()
 }
 
 // Name from the exe's RTTI.
-// HYPOTHESIS: the direct base is not recovered (nSwitch::tAsyncDataHandler, declared nowhere yet,
-// would account for the word at +0xb4 and slot 11); member and slot names are not recovered.
-class tMessengerRelayS : public nSwitch::tDataHandler
+// The base is tRelay: the vtable at 0x007b4704 keeps tRelay's slot 13 (0x005d3c14) and
+// tAsyncDataHandler's slot 11 (0x0071b620), and this slot locks tRelay's optex at +0xb8.
+class tMessengerRelayS : public tRelay
 {
 public:
 	virtual void fn_slot4();
-	// Slot 11 of the vtable at 0x007b4704.
-	virtual void fn_slot11( int32u arg, tCallback<nSwitch::tAsyncProcedure**>* callback );
-
+	// Slot 3 is 0x005eff00, a body the linker shares with tMissionRelayC.
+	virtual bool fn_slot3();
 	void fn_005cf1af( nSwitch::tAsyncProcedure** result );
 
-protected:
-	int32u	f_b4;
-	tOptex	f_b8;
+
+
+
+
 };
 
 // FUNCTION: STARFLEETOP 0x005cf148
 void tMessengerRelayS::fn_slot4()
 {
-	tOptex::tGuard guard( &f_b8 );
-	fn_slot11( 2, new tMemberCallback<tMessengerRelayS,nSwitch::tAsyncProcedure**>( this, &tMessengerRelayS::fn_005cf1af ) );
+	tOptex::tGuard guard( &field_b8 );
+	fn_0071b620( 2,new tMemberCallback<tMessengerRelayS,nSwitch::tAsyncProcedure**>( this, &tMessengerRelayS::fn_005cf1af ) );
 }

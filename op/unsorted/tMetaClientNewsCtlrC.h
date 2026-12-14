@@ -49,6 +49,11 @@ public:
 	tMetaClientNewsCtlrC( void* relay );
 	virtual ~tMetaClientNewsCtlrC();
 
+	// HYPOTHESIS: a member of this class: it lies between fn_005dd45c and fn_005dd92c, and
+	// tMetaClientNewsPanel's slot 15 (0x005df479) jumps to it with the controller at +0xd8 of
+	// the panel in ecx and no argument.
+	void fn_005dd4bb();
+
 protected:
 	void fn_005dd45c( fn_005717f7_vector& stories );
 	void fn_005dd92c();

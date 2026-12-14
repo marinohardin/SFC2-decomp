@@ -26,114 +26,114 @@ class tMetaMapDesc; class tPoliticalTensionMatrix; class tNotify; tSettings* fn_
 //
 //
 //
-class fn_0056c414_Database { public:	// HYPOTHESIS: the database held at +4; probably nDatabase::tDatabase, which is declared only inside Common/Database/FileDatabaseMgr.cpp. Its fn_ members are instances of its member templates (the exe's assertions name Database.h).
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void RemoveObjectFromDB( nDatabase::tDatabaseObject* pObject );	// HYPOTHESIS: slot 2 of the SDK's tDatabase.
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void UnLock( nDatabase::tDatabaseObject* pObject );	// HYPOTHESIS: slot 6; VC6 lists the SDK's UnLock overloads in reverse, so the pointer form comes last.
-	virtual void UpdateObject( const nDatabase::tDatabaseObjectUpdate& update, bool unlock = true );	// HYPOTHESIS: slots 3 to 6 stand for the SDK's tDatabase Store and UnLock overloads; UpdateObject is slot 7 there.
-	void fn_0056ef05( nDatabase::tQuery<tTurn>& query, std::vector<tTurn>* result, bool lock );
-	void fn_0056f05f( nDatabase::tQuery<tServCharacter>& query, std::vector<tServCharacter>* result, bool lock );
-	void fn_0056f19b( nDatabase::tQuery<tServCharacter>& query, std::vector<tServCharacter>* result );
-	void fn_0056f2a4( nDatabase::tQuery<tShip>& query, std::vector<tShip>* result, bool lock );
-	void fn_0056f3e0( nDatabase::tQuery<tShip>& query, std::vector<tShip>* result );
-	void fn_0056f4df( nDatabase::tQuery<tAuctionItem>& query, std::vector<tAuctionItem>* result, bool lock );
-	void fn_0056f61b( nDatabase::tQuery<tAuctionItem>& query, std::vector<tAuctionItem>* result );
-	void fn_0056f703( nDatabase::tQuery<tMetaMapHex>& query, std::vector<tMetaMapHex>* result, bool lock );
-	void fn_0056f83f( nDatabase::tQuery<tMetaMapHex>& query, std::vector<tMetaMapHex>* result );
-	void fn_0056f909( const nDatabase::tID& id, tMetaMapHex* hex );
-	void fn_0056f961( const nDatabase::tID& id, tShip* ship );
-	void fn_0056f9d7( nDatabase::tQuery<tMetaMapDesc>& query, std::vector<tMetaMapDesc>* result, bool lock );
-	void fn_0056fb13( nDatabase::tQuery<tMetaMapDesc>& query, std::vector<tMetaMapDesc>* result );
-	void fn_0056fbf5( nDatabase::tQuery<tPoliticalTensionMatrix>& query, std::vector<tPoliticalTensionMatrix>* result );
-	void fn_0056fcd7( nDatabase::tQuery<tCampaignInfo>& query, std::vector<tCampaignInfo>* result, bool lock );
-	void fn_0056fe13( nDatabase::tQuery<tCampaignInfo>& query, std::vector<tCampaignInfo>* result );
-	void fn_0056fefb( nDatabase::tQuery<tNotify>& query, std::vector<tNotify>* result );
-	void fn_0056ffe3( nDatabase::tQuery<tNewsStory>& query, std::vector<tNewsStory>* result );
-	void fn_0057013d( nDatabase::tQuery<tNewsStory>& query, std::vector<tNewsStory>* result, bool lock );
-	void fn_00570372( nDatabase::tQuery<tPreparedMissions>& query, std::vector<tPreparedMissions>* result, bool lock );
-	void fn_005704ae( nDatabase::tQuery<tPreparedMissions>& query, std::vector<tPreparedMissions>* result );
-	void fn_00570578( tServCharacter* character, tServCharacter* characterStore );	// HYPOTHESIS: both pointers are characters (assertion texts "character", "characterStore" at 0x0056dbe5).
-	void fn_00570618( nDatabase::tQuery<tPoliticalTensionMatrix>& query, std::vector<tPoliticalTensionMatrix>* result, bool lock );
-	void fn_00570754( tCampaignInfo* info );
-	void fn_005708ca( tServCharacter* character );
-	void fn_00570a40( tAuctionItem* item );
-	void fn_00570bb6( tPoliticalTensionMatrix* matrix );
-	void fn_00570d2c( tMetaMapHex* hex );
-	void fn_00570ea2( tMetaMapDesc* description );
-	void fn_00571018( tShip* ship );
-	void fn_0057118e( tNotify* notify );
-	void fn_00571304( tNewsStory* news );
-	void fn_0057147a( int value );	// HYPOTHESIS: one dword argument; its type is not known.
-	void fn_005715f0( const nDatabase::tID& id, nDatabase::tDatabaseObject* object );	// HYPOTHESIS: handed an update's ID and the record; what it does is not known.
-}; namespace nAsyncDatabaseProcedure { class tAsyncDatabaseSingle	// HYPOTHESIS: only the slots that rebuilt functions call or define carry signatures.
-{
-public:
-	virtual void vfunction1();
-	virtual void vfunction2( tCampaignInfo* campaignInfo );
-	virtual void vfunction3( std::vector<nDatabase::tID> ids, std::vector<tServCharacter>* characters, int lock );
-	virtual void vfunction4( std::vector<tServCharacter>* characters );
-	virtual void vfunction5( std::vector<nDatabase::tID> ids, std::vector<tServCharacter>* characters, int lock );
-	virtual void vfunction6();
-	virtual void vfunction7( std::vector<tServCharacter>* characters );
-	virtual void vfunction8( std::vector<tServCharacter>* characters, int lock );
-	virtual void vfunction9( std::vector<nDatabase::tID> ids, std::vector<tShip>* ships, int lock );
-	virtual void vfunction10();
-	virtual void vfunction11( std::vector<nDatabase::tID> ids, std::vector<tAuctionItem>* items, int lock );
-	virtual void vfunction12( std::vector<tAuctionItem>* items );
-	virtual void vfunction13( tHexPoint point, std::vector<tMetaMapHex>* hexes, int lock );
-	virtual void vfunction14( nDatabase::tID id, tServCharacter* character, int lock );
-	virtual void vfunction15( nDatabase::tID id, tMetaMapHex* hex, int lock );
-	virtual bool vfunction16( nDatabase::tID id, tShip* ship );
-	virtual void vfunction17( std::vector<tMetaMapHex>* hexes );
-	virtual void vfunction18( std::vector<tMetaMapDesc>* descs, int lock );
-	virtual void vfunction19( std::vector<tPoliticalTensionMatrix>* matrices );
-	virtual void vfunction20( std::vector<tCampaignInfo>* campaignInfos, int lock );
-	virtual void vfunction21( std::vector<tNotify>* notifies );
-	virtual void vfunction22( nDatabase::tID id, std::vector<tNewsStory>* stories );
-	virtual void vfunction23( const tNewsStory::tDetailTime& time, std::vector<tNewsStory>* stories );
-	virtual void vfunction24( nDatabase::tID id, bool byCharacterID, std::vector<tPreparedMissions>* queryResult, int lock );
-	virtual void vfunction25( tCampaignInfo* campaignInfo );
-	virtual void vfunction26( tServCharacter* character, tServCharacter* characterStore );
-	virtual void vfunction27( std::vector<tMetaMapHex>* hexes );
-	virtual void vfunction28( std::vector<tPoliticalTensionMatrix>* matrices );
-	virtual void vfunction29( tServCharacter* character );
-	virtual void vfunction30( tAuctionItem* item );
-	virtual void vfunction31( tPoliticalTensionMatrix* matrix );
-	virtual void vfunction32( tMetaMapHex* hex );
-	virtual void vfunction33( tMetaMapDesc* description );
-	virtual void vfunction34( tShip* ship );
-	virtual void vfunction35( tCampaignInfo* info );
-	virtual void vfunction36( tNotify* notify );
-	virtual void vfunction37( tNewsStory* news );
-	virtual void vfunction38( int value );
-	virtual void vfunction39();
-	virtual void vfunction40( tAuctionItem item );
-	virtual void vfunction41( nDatabase::tDatabaseObjectUpdate update );
-	virtual void vfunction42( tServCharacter character );
-	virtual void vfunction43( nDatabase::tDatabaseObjectUpdate update );
-	virtual void vfunction44( tShip ship );
-	virtual void vfunction45( nDatabase::tDatabaseObject* matrix );
-	virtual void vfunction46( nDatabase::tDatabaseObject* description );
-	virtual void vfunction47( nDatabase::tDatabaseObjectUpdate update );
-	virtual void vfunction48( tCampaignInfo* campaignInfo );
-	virtual void vfunction49( nDatabase::tDatabaseObject* object );
-	virtual void vfunction50( tAuctionItem* item );
-	virtual void vfunction51( tServCharacter* character );
-	virtual void vfunction52( tShip* ship );
-	virtual void vfunction53( long value, long offset, std::vector<nDatabase::tID>* ids );
-	virtual void vfunction54( tMetaMapHex* hex );
-	virtual void vfunction55( tNewsStory* newsStory );
-	virtual void vfunction56( nDatabase::tID id, bool byCharacterID );
-	virtual void vfunction57( tAuctionItem* item );
-	virtual void vfunction58( tServCharacter* character );
-	virtual void vfunction59( tShip* ship );	// HYPOTHESIS: a ship, by the pattern of slots 57 and 58; the assertion text decides.
-	fn_0056c414_Database* fDatabase;
-	std::string fField08;	// HYPOTHESIS: the name the database is saved under (0x0056db2a).
-	long fField18; }; };	// HYPOTHESIS: the save interval in turns (0x0056db2a).
+#include "unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseSingle.h"
+// The class and the database it holds are in unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseSingle.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x0056c414
 void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction2( tCampaignInfo* campaignInfo )
 {
@@ -671,14 +671,14 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction37( tNewsStory* new
 	validate( news );
 	fDatabase->fn_00571304( news );
 }
-#line 671
-// HYPOTHESIS: the argument is passed through unchecked; its type is not known.
+#line 675
+// HYPOTHESIS: the prepared missions (0x00567270 passes them) are passed through unchecked.
 // FUNCTION: STARFLEETOP 0x0056df9e
-void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction38( int value )
+void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction38( tPreparedMissions* missions )
 {
-	fDatabase->fn_0057147a( value );
+	fDatabase->fn_0057147a( missions );
 }
-
+#line 678
 // HYPOTHESIS: the item comes by value (ret 0xa8, the item's size) and is written back as an update.
 // FUNCTION: STARFLEETOP 0x0056dfad
 void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction40( tAuctionItem item )
