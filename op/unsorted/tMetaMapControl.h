@@ -113,12 +113,14 @@ namespace std { template<> void _Construct( tMetaMapNormalHex*, const tMetaMapNo
 template<> std::vector<tMetaMapNormalHex>::~vector();
 template<> std::vector<tMetaMapNormalIcon>::~vector();
 
-// HYPOTHESIS: the object at +0x17c; 0x005e3148 calls 0x005eadc8 on it when it is set.
-class fn_005eadc8_class
+// The class named by the RTTI string .?AVtMovementArrow@@ (constructor 0x005eac36, destructor
+// 0x005ead53, scalar deleting destructor 0x005eac1a; 0x6c bytes): the object at +0x17c;
+// 0x005e3148 calls 0x005eadc8 on it when it is set.
+class tMovementArrow
 {
 public:
 	// HYPOTHESIS: 0x005e36a3 deletes it through vtable slot 0 with 1, a virtual destructor.
-	virtual ~fn_005eadc8_class();
+	virtual ~tMovementArrow();
 	void fn_005eadc8();
 	void fn_005eadcd();
 	void fn_005eae34();
@@ -128,12 +130,13 @@ public:
 	c_tScrollBar_FieldA8 *fn_005eaddc();
 	const tPoint &fn_005eae6e();
 	bool fn_005eae11();
-	// HYPOTHESIS: the RTTI class tMovementArrow (constructor 0x005eac36, 0x6c bytes); 0x005e4089
-	// makes one from the hex pair it fills.
-	fn_005eadc8_class( const fn_005eb3c5_class &pair );
+	// 0x005e4089 makes one from the hex pair it fills.
+	tMovementArrow( const fn_005eb3c5_class &pair );
 
 	unsigned char field_4[ 0x6c - 0x4 ];
 };
+
+typedef char tMovementArrow_size_is_0x6c[ sizeof( tMovementArrow ) == 0x6c ? 1 : -1 ];
 
 struct c_tScrollBar_FieldA8;
 // MATCH-ONLY: the library vector of image pointers that the members below stand for; its
@@ -208,7 +211,7 @@ public:
 	bool vfunction31( c_tListBox_Base_Event *event );
 	void vfunction43( int param_1 );
 
-	fn_005eadc8_class *field_17c;
+	tMovementArrow *field_17c;
 	tCompassRose *field_180;
 	// HYPOTHESIS: four vectors of image pointers (an allocator byte and three pointers each); the
 	// destructor destroys them through 0x00571a7a, so they are declared as fn_005717f7_vector.

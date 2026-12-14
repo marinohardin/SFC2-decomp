@@ -663,7 +663,7 @@ void tMetaMapControl::vfunction30()
 	{
 		fn_005e36a3();
 		if ( pair.fn_005eb407() )
-			field_17c = new fn_005eadc8_class( pair );
+			field_17c = new tMovementArrow( pair );
 	}
 }
 
