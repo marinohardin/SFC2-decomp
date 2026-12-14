@@ -69,6 +69,8 @@ public:
 
 typedef char tEntity_Seeker_size_is_0x288[ sizeof( tEntity_Seeker ) == 0x288 ? 1 : -1 ];
 
+class tFx_Base;
+
 // HYPOTHESIS: the class of the 0xa0-byte entity tEntity_HellboreSeeker's slot 4 (0x004204b2)
 // creates; RTTI names it, the base is taken to be tEntity. The constructor (0x0042135f) takes
 // the seeker's target ID and the int at +0x26c.
@@ -76,6 +78,7 @@ class tEntity_HellboreBlast : public tEntity
 {
 public:
 	tEntity_HellboreBlast( tID aTarget, int aValue );
+	virtual ~tEntity_HellboreBlast();
 	virtual int vfunction18();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 
@@ -84,7 +87,9 @@ public:
 	// address.
 
 	double fBirthTime;	// +0x88, named and archived by 0x00421549
-	char field_0x90[0x4];
+	// HYPOTHESIS: the blast effect, a tFx_HellboreBlast by name; only tFx_Base's slot
+	// (offset 0x24) is called on it, by the destructor (0x004214de).
+	tFx_Base *field_0x90;
 	float fScale;	// +0x94, named and archived by 0x00421549
 	char field_0x98[0x8];
 };
