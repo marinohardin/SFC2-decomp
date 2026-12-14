@@ -245,7 +245,7 @@ public:
 	virtual void vfunction10( bool arg1 ) = 0;				// slot 9
 	virtual bool vfunction11() = 0;							// slot 10
 	virtual void vfunction12( int arg1 ) = 0;				// slot 11
-	virtual void vfunction13() = 0;							// slot 12
+	virtual void vfunction13( int arg1 ) = 0;				// slot 12
 	virtual void vfunction14() = 0;							// slot 13
 	virtual void vfunction15( int arg1 ) = 0;				// slot 14
 	virtual int vfunction16() = 0;							// slot 15
@@ -369,7 +369,7 @@ public:
 	virtual void vfunction10( bool arg1 );			// 0x004af6b8
 	virtual bool vfunction11();						// 0x004af6c9
 	virtual void vfunction12( int arg1 );			// 0x004af6d0
-	virtual void vfunction13();						// 0x004af6e2
+	virtual void vfunction13( int arg1 );			// 0x004af6e2
 	virtual void vfunction14();						// 0x004af6f4
 	virtual void vfunction15( int arg1 );			// 0x004af347
 	virtual int vfunction16();						// 0x004af354
@@ -388,7 +388,10 @@ public:
 	bool field_168;
 	unsigned char field_169[0x16c - 0x169];
 	fn_004adde5_Object field_16c;
-	unsigned char field_16d[0x1cc - 0x16d];
+	unsigned char field_16d[0x18c - 0x16d];
+	// HYPOTHESIS: a second object of the same class, known only from slot 12 (0x004af6e2).
+	fn_004adde5_Object field_18c;
+	unsigned char field_18d[0x1cc - 0x18d];
 	// HYPOTHESIS: a flag, known only from slot 9 (0x004af6b8), which stores it.
 	bool field_1cc;
 	unsigned char field_1cd[0x1d0 - 0x1cd];
