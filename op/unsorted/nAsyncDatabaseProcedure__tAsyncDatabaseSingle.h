@@ -75,14 +75,14 @@ class fn_0056c414_Database : public nDatabase::tDatabase { public:
 	void fn_005715f0( const nDatabase::tID& id, nDatabase::tDatabaseObject* object );	// HYPOTHESIS: handed an update's ID and the record; what it does is not known.
 };
 
-namespace nAsyncDatabaseProcedure
-{
+// Slots 1 to 58 carry the signatures the claimed functions of
+// Meta/MetaDatabase/AsyncDatabaseProcedures/Single/AsyncDBSingle.cpp compile to (the symbol
+// table's claim rows); slots 59 to 65 are read from their functions (0x0056e792 to
+// 0x0056edb9: the arguments from each `ret`, the types from the calls they make). The
+// namespace opens on the class's line, the form tools/manifest.py reads as qualifying it.
 
-	// Slots 1 to 58 carry the signatures the claimed functions of
-	// Meta/MetaDatabase/AsyncDatabaseProcedures/Single/AsyncDBSingle.cpp compile to (the symbol
-	// table's claim rows); slots 59 to 65 are read from their functions (0x0056e792 to
-	// 0x0056edb9: the arguments from each `ret`, the types from the calls they make).
-	class tAsyncDatabaseSingle : public tAsyncDatabase
+
+namespace nAsyncDatabaseProcedure { class tAsyncDatabaseSingle : public tAsyncDatabase
 	{
 	public:
 		tAsyncDatabaseSingle();
