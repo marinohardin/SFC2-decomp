@@ -15232,8 +15232,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ff95c	function	tPlayerInfoPanelCreator::~tPlayerInfoPanelCreator	tPlayerInfoPanelCreator	??1tPlayerInfoPanelCreator@@UAE@XZ	claim		claim
 0x005ff967	function	fn_005ff967	tPlayerInfoPanelCreator				vtable
 0x005ff9d4	function	tPlayerRelayC::tPlayerRelayC	tPlayerRelayC	??0tPlayerRelayC@@QAE@XZ	claim		rtti
-0x005ff9e6	function	tPlayerRelayC::scalar_deleting_destructor	tPlayerRelayC				rtti
-0x005ffa02	function	tPlayerRelayC::~tPlayerRelayC	tPlayerRelayC				rtti
+0x005ff9e6	function	tPlayerRelayC::scalar_deleting_destructor	tPlayerRelayC	??_GtPlayerRelayC@@UAEPAXI@Z	claim		rtti
+0x005ffa02	function	tPlayerRelayC::~tPlayerRelayC	tPlayerRelayC	??1tPlayerRelayC@@UAE@XZ	claim		rtti
 0x005ffa4b	function	fn_005ffa4b	tPlayerRelayC				vtable
 0x005ffd11	function	fn_005ffd11	tPlayerRelayC				vtable
 0x005ffe5a	function	fn_005ffe5a					none
