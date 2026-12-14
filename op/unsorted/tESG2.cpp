@@ -21,3 +21,16 @@ float tESG2::vfunction116(unsigned char param_1)
 {
 	return vfunction114(param_1, 0, 0);
 }
+
+// FUNCTION: STARFLEETOP 0x004dc9bc
+int tESG2::vfunction151()
+{
+	int result = 3;
+	if ((field_fc & 4u) > 0)
+		result = 2;
+	else if ((field_fc & 2u) > 0)
+		result = 1;
+	else if ((field_fc & 1u) > 0)
+		result = 0;
+	return result;
+}
