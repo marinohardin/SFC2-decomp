@@ -34,9 +34,9 @@
 
 
 
-
-
-// The original declares no destructor: the one at 0x005577fe stores no vtable pointer.
+// The original declares no destructor: the ones at 0x005577ba and 0x005577fe store no vtable
+// pointer.
+// FUNCTION: STARFLEETOP 0x005577ba ??1tCreateShipsResponse@tCreateShipsRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x005577fe ??1tCreateShipsRequest@nStoredProcedureArguments@@UAE@XZ
 
@@ -100,5 +100,13 @@ inline tMetaSpecLoader::tCreateShipParams::tCreateShipParams(int param_1)
 // The original's constructor at 0x00557aa4, not claimed; the class's vtable and implicit
 // destructor are compiled from here.
 nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsRequest()
+{
+}
+
+// The original's default constructor at 0x00557978, not claimed; the response's vtable and
+// implicit destructor are compiled from here.
+// HYPOTHESIS: the unused argument of tResponse's constructor is 0.
+nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse()
+	: nSwitch::tResponse( 0 )
 {
 }
