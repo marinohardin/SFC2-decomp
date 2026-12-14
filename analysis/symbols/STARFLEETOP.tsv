@@ -1081,7 +1081,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00421549	function	fn_00421549	tEntity_HellboreBlast	?vfunction11@tEntity_HellboreBlast@@UAEXAAVtSFCStream@@K@Z	claim		none
 0x004215ad	function	fn_004215ad	tEntity_HellboreBlast				vtable
 0x00421671	function	fn_00421671	tEntity_Shockwave				vtable
-0x0042167b	function	fn_0042167b	tEntity_ESG				vtable
+0x0042167b	function	fn_0042167b	tEntity_ESG	?vfunction21@tEntity_ESG@@UAEHXZ	claim		vtable
 0x0042167f	function	fn_0042167f	tEntity_HellboreBlast				vtable
 0x00421740	function	fn_00421740		?fn_00421740@@YAPAVtEntity_DirectFire@@XZ	claim		none
 0x00421775	function	fn_00421775		?fn_00421775@@YAPAVtEntity_PPDFire@@XZ	claim		none

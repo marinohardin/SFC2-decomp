@@ -35,3 +35,9 @@ void tEntity_ESG::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040e689(s);
 	fn_0040e691(s);
 }
+
+// FUNCTION: STARFLEETOP 0x0042167b
+int tEntity_ESG::vfunction21()
+{
+	return 1;
+}

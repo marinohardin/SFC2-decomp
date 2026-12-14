@@ -19,6 +19,9 @@ public:
 	// Overrides tEntity's slot 18; 0x0041dbf0 returns 0xb.
 	virtual int vfunction18();
 
+	// Overrides tEntity's slot 20 (the count); 0x0042167b returns 1.
+	virtual int vfunction21();
+
 	// Overrides tPhysicalEntity's slot with an empty body (0x0041dbed only returns).
 	virtual void vfunction26(short a1, int a2, int a3, int a4, int a5);
 
