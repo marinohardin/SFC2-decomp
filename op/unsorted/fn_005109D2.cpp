@@ -19,14 +19,14 @@ bool fn_005109d2_Value::fn_005109d2(const fn_005109d2_Value* other) const
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tApplication.h"
 
-// HYPOTHESIS: the 0xc-byte list object whose destructor is 0x005d6a72 (original class unknown).
-class fn_005d6a72_list {
-public:
-    ~fn_005d6a72_list();
-    int m00;
-    int m04;
-    int m08;
-};
+// fn_005d6a72_list is in unsorted/fn_005d6a72_list.h; empty lines keep the line numbers.
+#include "unsorted/fn_005d6a72_list.h"
+
+
+
+
+
+
 
 // HYPOTHESIS: a class derived from that list that owns a vector of pointers at +0xc.
 class fn_00510a50_object : public fn_005d6a72_list {

@@ -109,33 +109,33 @@ void fn_00424e71_map::fn_00424e71()
 	fNil = 0;
 }
 
-// HYPOTHESIS: the same tree layout as fn_00424e71_map, keyed by int with a string value; this frees it.
-struct fn_00424ea9_map
-{
-	struct node
-	{
-		node* left;
-		node* parent;
-		node* right;
-	};
-	class iterator
-	{
-	public:
-		iterator(node* n) : fNode(n) {}
-		void fn_0052e144();
-		node* fNode;
-	};
-	iterator fn_00424f9b(iterator first, iterator last);
-	void fn_00424ea9();
-	void fn_004250ee(node* n);
-	iterator fn_0060ac82(iterator it);
+// fn_00424ea9_map is in unsorted/fn_00424ea9_map.h; empty lines keep the line numbers.
+#include "unsorted/fn_00424ea9_map.h"
 
-	char fPad[4];
-	node* fHead;
-	node* fNil;
-	bool fMulti;
-	unsigned int fSize;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00424ea9
 void fn_00424ea9_map::fn_00424ea9()
