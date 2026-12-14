@@ -75,42 +75,42 @@ class tMemberCallback_fn_005c18d7;
 class tMemberCallback_fn_005c191b;
 class tMemberCallback_fn_005c195f;
 
-class tMapRelayS {
-public:
-	void fn_005c1531( tMemberCallback_tUpdateHex** out );
-	void fn_005c1574( tMemberCallback_tChangeHexAttribute** out );
-	void fn_005c15ba( tMemberCallback_tBaseTransitionVictoryPointAdjustment** out );
-	void fn_005c14b5( tMemberCallback_tGetHex** out );
-	void fn_005c14f8( tMemberCallback_tGetHexForUpdate** out );
-	void fn_005c1472( tMemberCallback_tGetStartLocation** out );
-	void fn_005c13e8( tMemberCallback_tCharacterLoggedOn** out );
-	void fn_005c13a2( tMemberCallback_tMoveAccepted** out );
-	void fn_005c1298( tMemberCallback_tRequestMapData** out );
-	void fn_005c120e( tMemberCallback_tInitialize** out );
-	void fn_005c11cb( nAsyncMapProcedures::tCreateBaseAIs** out );
-	void fn_005c1255( tMemberCallback_tRequestMapSize** out );
-	void fn_005c12db( tMemberCallback_tProcessMap** out );
-	void fn_005c131e( tMemberCallback_tRequestTerrainAtHex** out );
-	void fn_005c142b( tMemberCallback_tTurnBreak** out );
-	void fn_005c15f3( tMemberCallback_fn_005c15f3** out );
-	void fn_005c1639( tMemberCallback_tMoveAIs** out );
-	void fn_005c167f( tMemberCallback_tEconomicStatusRequest** out );
-	void fn_005c16c2( tMemberCallback_tGetPoliticalTension** out );
-	void fn_005c1705( tMemberCallback_tGetPoliticalTensionMatrix** out );
-	void fn_005c1748( tMemberCallback_tGetPoliticalTensionMatrixForUpdate** out );
-	void fn_005c1781( tMemberCallback_tUpdatePoliticalTensionMatrix** out );
-	void fn_005c17c7( tMemberCallback_fn_005c17c7** out );
-	void fn_005c180a( tMemberCallback_fn_005c180a** out );
-	void fn_005c1851( tMemberCallback_fn_005c1851** out );
-	void fn_005c1894( tMemberCallback_fn_005c1894** out );
-	void fn_005c18d7( tMemberCallback_fn_005c18d7** out );
-	void fn_005c191b( tMemberCallback_fn_005c191b** out );
-	void fn_005c195f( tMemberCallback_fn_005c195f** out );
-	void* fn_005c19a3();
+#include "unsorted/tMapRelayS.h"
+// The class tMapRelayS is in unsorted/tMapRelayS.h; empty lines keep the line numbers.
 
-	char pad00[0xd4];
-	void* m_d4;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c11cb
 void tMapRelayS::fn_005c11cb( nAsyncMapProcedures::tCreateBaseAIs** out )
