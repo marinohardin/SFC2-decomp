@@ -244,7 +244,7 @@ public:
 	virtual int vfunction9() = 0;							// slot 8
 	virtual void vfunction10( bool arg1 ) = 0;				// slot 9
 	virtual bool vfunction11() = 0;							// slot 10
-	virtual void vfunction12() = 0;							// slot 11
+	virtual void vfunction12( int arg1 ) = 0;				// slot 11
 	virtual void vfunction13() = 0;							// slot 12
 	virtual void vfunction14() = 0;							// slot 13
 	virtual void vfunction15( int arg1 ) = 0;				// slot 14
@@ -341,6 +341,14 @@ inline tCamera_TopDownOrthographic::~tCamera_TopDownOrthographic()
 {
 }
 
+// HYPOTHESIS: the class of the camera manager's member at +0x16c; its name, layout and argument
+// type are not recovered. Only slot 11 (0x004af6d0) shows it, by the call to 0x004adde5.
+class fn_004adde5_Object
+{
+public:
+	void fn_004adde5( int arg1 );
+};
+
 // The camera manager (RTTI). Constructor 0x004aefd4, deleting destructor 0x004af2d4; one static
 // object at 0x00918890. Its destructor 0x004add41 resets five cameras at +0x50, +0x60, +0x8c,
 // +0xc8 and +0xf4. HYPOTHESIS: which kind sits at which offset follows the order of the kinds'
@@ -360,7 +368,7 @@ public:
 	virtual int vfunction9();						// 0x00547a1c, shared with other classes
 	virtual void vfunction10( bool arg1 );			// 0x004af6b8
 	virtual bool vfunction11();						// 0x004af6c9
-	virtual void vfunction12();						// 0x004af6d0
+	virtual void vfunction12( int arg1 );			// 0x004af6d0
 	virtual void vfunction13();						// 0x004af6e2
 	virtual void vfunction14();						// 0x004af6f4
 	virtual void vfunction15( int arg1 );			// 0x004af347
@@ -378,7 +386,9 @@ public:
 	// HYPOTHESIS: a point and a flag, known only from slot 6 (0x004af626), which returns both.
 	tPoint3 field_15c;
 	bool field_168;
-	unsigned char field_169[0x1cc - 0x169];
+	unsigned char field_169[0x16c - 0x169];
+	fn_004adde5_Object field_16c;
+	unsigned char field_16d[0x1cc - 0x16d];
 	// HYPOTHESIS: a flag, known only from slot 9 (0x004af6b8), which stores it.
 	bool field_1cc;
 	unsigned char field_1cd[0x1d0 - 0x1cd];
