@@ -31,7 +31,7 @@ public:
 	virtual float vfunction143(char param_1, unsigned char param_2);	// 0x004ddfb9
 	virtual void vfunction148();	// 0x004ddee6
 
-	// 0x004de01f returns 0x10; the symbol table gives it no class, 0x004de035 calls it on the lance.
+	// 0x004de01f returns 0x10; 0x004de035 calls it on the lance.
 	int fn_004de01f();
 	void fn_004de035(float param_1);
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.

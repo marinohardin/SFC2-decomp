@@ -67,3 +67,9 @@ float tESGLance::vfunction142(char param_1, unsigned char param_2)
 		return 0.0f;
 	return g_007a7050;
 }
+
+// FUNCTION: STARFLEETOP 0x004de01f
+int tESGLance::fn_004de01f()
+{
+	return 0x10;
+}
