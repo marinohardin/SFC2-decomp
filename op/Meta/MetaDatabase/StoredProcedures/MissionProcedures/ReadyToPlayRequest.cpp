@@ -6,18 +6,18 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tMissionProfile.h"
 #include <vector>
-// HYPOTHESIS: the class layout below is reconstructed from the function's accesses only; the
-// second read calls the vector operator>> emitted at 0x0053d754 among tMissionProfile's code.
-class tReadyToPlayRequest : public nSwitch::tRequestWithResponse
-{
-public:
-	virtual void vfunction3( nDataStore::tInput& input );
-	int32u fA;
-	std::vector< tMissionProfile::tMissionInfo > fB;
-};
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ReadyToPlayRequest.h"
+// The class is in ReadyToPlayRequest.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005517de
-void tReadyToPlayRequest::vfunction3( nDataStore::tInput& input )
+void nStoredProcedureArguments::tReadyToPlayRequest::vfunction3( nDataStore::tInput& input )
 {
 	tRequestWithResponse::vfunction3( input );
 	int8u c = fObjectVersion;
