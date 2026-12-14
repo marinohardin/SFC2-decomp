@@ -6,6 +6,11 @@
 #include "Common/BaseTypes.h"
 #include "unsorted/tNotify.h"
 
+// FUNCTION: STARFLEETOP 0x005475ba
+tNotify::tNotify()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005475fa
 // FUNCTION: STARFLEETOP 0x00547687
 tNotify::~tNotify()

@@ -9559,7 +9559,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00547588	function	fn_00547588	tNewsStory				vtable
 0x0054759a	function	fn_0054759a					none
 0x005475a4	function	fn_005475a4					none
-0x005475ba	function	tNotify::tNotify	tNotify				rtti
+0x005475ba	function	tNotify::tNotify	tNotify	??0tNotify@@QAE@XZ	claim		rtti
 0x005475fa	function	tNotify::scalar_deleting_destructor	tNotify	??_GtNotify@@UAEPAXI@Z	claim		rtti
 0x00547616	function	tNotify::tNotify	tNotify				rtti
 0x00547687	function	tNotify::~tNotify	tNotify	??1tNotify@@UAE@XZ	claim		claim
@@ -20882,7 +20882,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00714d70	function	fn_00714d70					none
 0x00714d80	function	fn_00714d80					none
 0x00714d90	function	fn_00714d90					none
-0x00714da0	function	fn_00714da0					none
+0x00714da0	function	fn_00714da0		??0tUniqueName@nSwitch@@QAE@XZ	add		none
 0x00714f10	function	nSwitch::tUniqueName::scalar_deleting_destructor	nSwitch::tUniqueName				rtti
 0x00714f30	function	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>				rtti
 0x00715150	function	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>				rtti
