@@ -143,3 +143,24 @@ address	base symbol	new symbol
 0x004f3c7d	?fn_004f3c7d@tFx_Fissure@@QAEMXZ	?vfunction14@tFx_Fissure@@UAEMXZ
 0x004dc24e	?fn_004dc24e@@YIXPADHH@Z	?fn_004dc24e@tESG2@@QAEXH@Z
 0x004dc734	?fn_004dc734@@YIXPAD@Z	?fn_004dc734@tESG2@@QAEXXZ
+# The area 6 weapon panels' vtables (0x007a02ac to 0x007a0724) repeat tArea6Panel's slots 1 to 3, and the multiple panels' tMultiplePanel's slot 5: each derives from that base, and each claimed function sits in slot 6, an override of vfunction7.
+0x0048fde8	?fn_0048fde8@tAMDPanel@@UAEXXZ	?vfunction7@tAMDPanel@@UAEXXZ
+0x0048fc12	?fn_0048fc12@tDisruptorPanel@@UAEXXZ	?vfunction7@tDisruptorPanel@@UAEXXZ
+0x00491464	?fn_00491464@tESGLancePanel@@UAEXXZ	?vfunction7@tESGLancePanel@@UAEXXZ
+0x0049037a	?fn_0049037a@tFusionPanel@@UAEXXZ	?vfunction7@tFusionPanel@@UAEXXZ
+0x00490de1	?fn_00490de1@tHeavyDisruptorPanel@@UAEXXZ	?vfunction7@tHeavyDisruptorPanel@@UAEXXZ
+0x00490bca	?fn_00490bca@tHeavyPhotonPanel@@UAEXXZ	?vfunction7@tHeavyPhotonPanel@@UAEXXZ
+0x004905bc	?fn_004905bc@tHellborePanel@@UAEXXZ	?vfunction7@tHellborePanel@@UAEXXZ
+0x0049086e	?fn_0049086e@tMissilePanel@@UAEXXZ	?vfunction7@tMissilePanel@@UAEXXZ
+0x00491172	?fn_00491172@tPhaserAPanel@@UAEXXZ	?vfunction7@tPhaserAPanel@@UAEXXZ
+0x004912eb	?fn_004912eb@tPhaserBPanel@@UAEXXZ	?vfunction7@tPhaserBPanel@@UAEXXZ
+0x00491770	?fn_00491770@tPlasmaPanel@@UAEXXZ	?vfunction7@tPlasmaPanel@@UAEXXZ
+0x00493d01	?fn_00493d01@tMultiESGPanel@@UAEXXZ	?vfunction7@tMultiESGPanel@@UAEXXZ
+0x004941a7	?fn_004941a7@tMultiFusionPanel@@UAEXXZ	?vfunction7@tMultiFusionPanel@@UAEXXZ
+0x004949f9	?fn_004949f9@tMultiHeavyPhotonPanel@@UAEXXZ	?vfunction7@tMultiHeavyPhotonPanel@@UAEXXZ
+0x00494475	?fn_00494475@tMultiHellborePanel@@UAEXXZ	?vfunction7@tMultiHellborePanel@@UAEXXZ
+0x00493eea	?fn_00493eea@tMultiPPDPanel@@UAEXXZ	?vfunction7@tMultiPPDPanel@@UAEXXZ
+0x0049515d	?fn_0049515d@tMultiPhaserBPanel@@UAEXXZ	?vfunction7@tMultiPhaserBPanel@@UAEXXZ
+0x0049562d	?fn_0049562d@tMultiPhotonPanel@@UAEXXZ	?vfunction7@tMultiPhotonPanel@@UAEXXZ
+0x00495a39	?fn_00495a39@tMultiPlasmaPanel@@UAEXXZ	?vfunction7@tMultiPlasmaPanel@@UAEXXZ
+0x00495324	?fn_00495324@tMultiPlasmaXPanel@@UAEXXZ	?vfunction7@tMultiPlasmaXPanel@@UAEXXZ

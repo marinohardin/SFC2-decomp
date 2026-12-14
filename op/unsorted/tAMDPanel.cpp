@@ -3,20 +3,20 @@
 
 #include "unsorted/tBaseWeapon.h"
 
-// HYPOTHESIS: only what 0x0048fde8 needs is declared; the base classes (tArea6Panel among them)
-// are not established here.
-class tAMDPanel
+#include "unsorted/tArea6Panel.h"
+
+// vtable 0x007a0524: tArea6Panel's slots 4 and 6 overridden (slot 4 0x0048fdf3).
+class tAMDPanel : public tArea6Panel
 {
 public:
-	virtual void fn_0048fde8();
-
-	// HYPOTHESIS: the weapon at +4, as in the other area panels; the type rests on the slot at
-	// offset 0x19c.
-	tBaseWeapon* m_pWeapon;
+	virtual void vfunction7();							// slot 6
 };
 
+
+
+
 // FUNCTION: STARFLEETOP 0x0048fde8
-void tAMDPanel::fn_0048fde8()
+void tAMDPanel::vfunction7()
 {
-	m_pWeapon->vfunction104();
+	field_04->vfunction104();
 }

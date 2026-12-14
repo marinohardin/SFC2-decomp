@@ -4,22 +4,22 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tDroneRack.h"
 
-// HYPOTHESIS: only what 0x0049086e needs is declared; the base classes (tArea6Panel among them)
-// are not established here.
-class tMissilePanel
+#include "unsorted/tArea6Panel.h"
+
+// vtable 0x007a05e4: tArea6Panel's slots 4 and 6 overridden (slot 4 0x004908a3). The weapon
+// at +4 is a drone rack here, whose long at +0x474 is the one read.
+class tMissilePanel : public tArea6Panel
 {
 public:
-	virtual void fn_0049086e();
-
-	// HYPOTHESIS: the weapon at +4, as in the other panels; a drone rack, whose long at +0x474
-	// is the one read.
-	tDroneRack* m_pWeapon;
+	virtual void vfunction7();							// slot 6
 };
 
+
+
 // FUNCTION: STARFLEETOP 0x0049086e
-void tMissilePanel::fn_0049086e()
+void tMissilePanel::vfunction7()
 {
-	switch ( m_pWeapon->field_474 )
+	switch ( static_cast<tDroneRack *>( field_04 )->field_474 )
 	{
 	case 1:
 		fn_004d3340( "A6_Missilegauge2" );

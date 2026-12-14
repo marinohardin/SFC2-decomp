@@ -4,21 +4,21 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tBaseWeapon.h"
 
-// HYPOTHESIS: only what 0x0048fc12 needs is declared; the base classes (tArea6Panel among them)
-// are not established here.
-class tDisruptorPanel
+#include "unsorted/tArea6Panel.h"
+
+// vtable 0x007a0504: tArea6Panel's slots 4 and 6 overridden (slot 4 0x0048fc4b).
+class tDisruptorPanel : public tArea6Panel
 {
 public:
-	virtual void fn_0048fc12();
-
-	// HYPOTHESIS: the weapon at +4; the type rests on the slot at offset 0x19c returning an int.
-	tBaseWeapon* m_pWeapon;
+	virtual void vfunction7();							// slot 6
 };
 
+
+
 // FUNCTION: STARFLEETOP 0x0048fc12
-void tDisruptorPanel::fn_0048fc12()
+void tDisruptorPanel::vfunction7()
 {
-	switch ( m_pWeapon->vfunction104() )
+	switch ( field_04->vfunction104() )
 	{
 	case 0:
 		fn_004d3340( "A6_Disruptor_Gauge_2" );
