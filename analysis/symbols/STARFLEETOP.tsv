@@ -8062,7 +8062,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00515288	function	fn_00515288					none
 0x005152ae	function	fn_005152ae					none
 0x0051530c	function	tAIECCMOfficer::tAIECCMOfficer	tAIECCMOfficer				rtti
-0x0051536e	function	fn_0051536e	tAIECMOfficer				vtable
+0x0051536e	function	fn_0051536e	tAIECMOfficer	?vfunction3@tAIECMOfficer@@UAE_NXZ	claim		vtable
 0x00515397	function	fn_00515397	tAIECCMOfficer				vtable
 0x00515599	function	fn_00515599	tAIECCMOfficer				vtable
 0x005155bf	function	fn_005155bf	tAIECCMOfficer				vtable
