@@ -10,7 +10,6 @@
 #include "Tiger/tstring.h"
 #include "unsorted/tVisObject.h"
 
-// tSession.cpp still declares an empty copy of its own for its dynamic_cast (0x00690480).
 class tBrowser : public tVisObject
 {
 public:
