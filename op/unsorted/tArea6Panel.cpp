@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tArea6Panel.h"
+#include "unsorted/fn_004D3143.h"
 
 // HYPOTHESIS: the type; the constructor clears it.
 extern int g_00917084;
@@ -21,4 +22,13 @@ tArea6Panel::tArea6Panel()
 tArea6Panel::~tArea6Panel()
 {
 	vfunction3();
+}
+
+// FUNCTION: STARFLEETOP 0x0048f0bb
+void tArea6Panel::vfunction3()
+{
+	if( field_08 )
+		fn_004d3340( field_08 );
+	field_08 = 0;
+	field_04 = 0;
 }
