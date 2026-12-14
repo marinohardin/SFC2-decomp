@@ -202,12 +202,21 @@ typedef char tState_Tactical_size_is_0x4b0[ sizeof( tState_Tactical ) == 0x4b0 ?
 // A camera (RTTI); the base of the five camera kinds. Destructor 0x004af2cd.
 // HYPOTHESIS: only the vtable pointer is known; the size of 0x10 is the smallest gap between two
 // cameras in tCameraMgrEx.
+// The vtable 0x007a13fc has six slots: slots 1 and 2 are _purecall, slots 3 to 5 the shared
+// 0x00401038 (ret 4: empty, one argument). HYPOTHESIS: the argument types are the ones every
+// kind's override reads (slot 2 a 4-byte value of unknown type, slots 3 to 5 a float).
 class tCamera
 {
 public:
 	virtual ~tCamera();
+	virtual void vfunction2() = 0;					// slot 1
+	virtual void vfunction3( int arg1 ) = 0;		// slot 2
+	virtual void vfunction4( float arg1 ) {}		// slot 3
+	virtual void vfunction5( float arg1 ) {}		// slot 4
+	virtual void vfunction6( float arg1 ) {}		// slot 5
 	unsigned char field_04[0xc];
 };
+typedef char tCamera_size_is_0x10[ sizeof( tCamera ) == 0x10 ? 1 : -1 ];
 
 inline tCamera::~tCamera()
 {
@@ -215,12 +224,31 @@ inline tCamera::~tCamera()
 
 // The base of tCameraMgrEx (RTTI). Destructor 0x004af1bc.
 // HYPOTHESIS: the layout up to +0x50 is not recovered yet.
+// The vtable 0x007a13b4 has seventeen slots, 1 to 16 _purecall. HYPOTHESIS: the signatures are
+// the ones tCameraMgrEx's overrides show (vtable 0x007a144c).
 class tCameraMgr
 {
 public:
 	virtual ~tCameraMgr();
+	virtual void vfunction2( int arg1 ) = 0;				// slot 1
+	virtual void vfunction3( int arg1, int arg2 ) = 0;		// slot 2
+	virtual void vfunction4() = 0;							// slot 3
+	virtual int vfunction5() = 0;							// slot 4
+	virtual int vfunction6() = 0;							// slot 5
+	virtual int vfunction7( int *arg1 ) = 0;				// slot 6
+	virtual void vfunction8( int arg1 ) = 0;				// slot 7
+	virtual int vfunction9() = 0;							// slot 8
+	virtual void vfunction10( bool arg1 ) = 0;				// slot 9
+	virtual bool vfunction11() = 0;							// slot 10
+	virtual void vfunction12() = 0;							// slot 11
+	virtual void vfunction13() = 0;							// slot 12
+	virtual void vfunction14() = 0;							// slot 13
+	virtual void vfunction15( int arg1 ) = 0;				// slot 14
+	virtual int vfunction16() = 0;							// slot 15
+	virtual void vfunction17( int arg1 ) = 0;				// slot 16
 	unsigned char field_04[0x50 - 0x04];
 };
+typedef char tCameraMgr_size_is_0x50[ sizeof( tCameraMgr ) == 0x50 ? 1 : -1 ];
 
 inline tCameraMgr::~tCameraMgr()
 {
@@ -229,11 +257,18 @@ inline tCameraMgr::~tCameraMgr()
 // The five camera kinds (RTTI). Each derives from tCamera: the destructor 0x004add41 leaves
 // tCamera's vtable in every camera member, which needs a derived destructor inlined before it.
 // HYPOTHESIS: each derives from tCamera directly; their own members are not recovered yet.
+// All five share the deleting destructor 0x004af2b1; each overrides the slots its vtable fills.
 class tCamera_CenteredShip : public tCamera
 {
 public:
 	virtual ~tCamera_CenteredShip();
+	virtual void vfunction2();						// 0x004af27f
+	virtual void vfunction3( int arg1 );			// 0x004adeb9
+	virtual void vfunction4( float arg1 );			// 0x004adfa8
+	virtual void vfunction5( float arg1 );			// 0x004adfb5
+	virtual void vfunction6( float arg1 );			// 0x004ae014
 };
+typedef char tCamera_CenteredShip_size_is_0x10[ sizeof( tCamera_CenteredShip ) == 0x10 ? 1 : -1 ];
 
 inline tCamera_CenteredShip::~tCamera_CenteredShip()
 {
@@ -243,7 +278,12 @@ class tCamera_TopDownAutoZoom : public tCamera
 {
 public:
 	virtual ~tCamera_TopDownAutoZoom();
+	virtual void vfunction2();						// 0x004ae067
+	virtual void vfunction3( int arg1 );			// 0x004ae097
+	virtual void vfunction4( float arg1 );			// 0x004ae387
+	virtual void vfunction6( float arg1 );			// 0x004ae39a
 };
+typedef char tCamera_TopDownAutoZoom_size_is_0x10[ sizeof( tCamera_TopDownAutoZoom ) == 0x10 ? 1 : -1 ];
 
 inline tCamera_TopDownAutoZoom::~tCamera_TopDownAutoZoom()
 {
@@ -253,7 +293,12 @@ class tCamera_OverTheShoulder : public tCamera
 {
 public:
 	virtual ~tCamera_OverTheShoulder();
+	virtual void vfunction2();						// 0x004ae577
+	virtual void vfunction3( int arg1 );			// 0x004ae5ae
+	virtual void vfunction5( float arg1 );			// 0x004aeaf5
+	virtual void vfunction6( float arg1 );			// 0x004aeb67
 };
+typedef char tCamera_OverTheShoulder_size_is_0x10[ sizeof( tCamera_OverTheShoulder ) == 0x10 ? 1 : -1 ];
 
 inline tCamera_OverTheShoulder::~tCamera_OverTheShoulder()
 {
@@ -263,17 +308,29 @@ class tCamera_ReverseOverTheShoulder : public tCamera
 {
 public:
 	virtual ~tCamera_ReverseOverTheShoulder();
+	virtual void vfunction2();						// 0x004aebc0
+	virtual void vfunction3( int arg1 );			// 0x004aebea
+	virtual void vfunction5( float arg1 );			// 0x004aef09
+	virtual void vfunction6( float arg1 );			// 0x004aef7b
 };
+typedef char tCamera_ReverseOverTheShoulder_size_is_0x10[ sizeof( tCamera_ReverseOverTheShoulder ) == 0x10 ? 1 : -1 ];
 
 inline tCamera_ReverseOverTheShoulder::~tCamera_ReverseOverTheShoulder()
 {
 }
 
+// HYPOTHESIS: the vtable 0x007a14b0 holds the same five functions as tCamera_TopDownAutoZoom's,
+// so these are identical bodies the linker folded (or this kind derives from that one).
 class tCamera_TopDownOrthographic : public tCamera
 {
 public:
 	virtual ~tCamera_TopDownOrthographic();
+	virtual void vfunction2();						// 0x004ae067
+	virtual void vfunction3( int arg1 );			// 0x004ae097
+	virtual void vfunction4( float arg1 );			// 0x004ae387
+	virtual void vfunction6( float arg1 );			// 0x004ae39a
 };
+typedef char tCamera_TopDownOrthographic_size_is_0x10[ sizeof( tCamera_TopDownOrthographic ) == 0x10 ? 1 : -1 ];
 
 inline tCamera_TopDownOrthographic::~tCamera_TopDownOrthographic()
 {
@@ -288,6 +345,22 @@ class tCameraMgrEx : public tCameraMgr
 public:
 	tCameraMgrEx();
 	virtual ~tCameraMgrEx();
+	virtual void vfunction2( int arg1 );			// 0x004af2f0
+	virtual void vfunction3( int arg1, int arg2 );	// 0x004af35b
+	virtual void vfunction4();						// 0x004af384
+	virtual int vfunction5();						// 0x004af618
+	virtual int vfunction6();						// 0x004af61f
+	virtual int vfunction7( int *arg1 );			// 0x004af626
+	virtual void vfunction8( int arg1 );			// 0x004af64f
+	virtual int vfunction9();						// 0x00547a1c, shared with other classes
+	virtual void vfunction10( bool arg1 );			// 0x004af6b8
+	virtual bool vfunction11();						// 0x004af6c9
+	virtual void vfunction12();						// 0x004af6d0
+	virtual void vfunction13();						// 0x004af6e2
+	virtual void vfunction14();						// 0x004af6f4
+	virtual void vfunction15( int arg1 );			// 0x004af347
+	virtual int vfunction16();						// 0x004af354
+	virtual void vfunction17( int arg1 );			// 0x00548167, shared with other classes
 	tCamera_CenteredShip field_50;
 	tCamera_TopDownAutoZoom field_60;
 	unsigned char field_70[0x8c - 0x70];
@@ -297,6 +370,8 @@ public:
 	unsigned char field_d8[0xf4 - 0xd8];
 	tCamera_TopDownOrthographic field_f4;
 };
+// HYPOTHESIS: the declared layout ends with the last camera; the size is not confirmed.
+typedef char tCameraMgrEx_size_is_0x104[ sizeof( tCameraMgrEx ) == 0x104 ? 1 : -1 ];
 
 }	// namespace tState_Namespace_Tactical
 
