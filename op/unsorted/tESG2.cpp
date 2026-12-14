@@ -34,3 +34,14 @@ int tESG2::vfunction151()
 		result = 0;
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x004dc9df
+int tESG2::fn_004dc9df()
+{
+	int result = -1;
+	if (field_470[0] != -1 && field_4b0[0] > result)
+		result = field_4b0[0];
+	if (field_470[1] != -1 && field_4b0[1] > result)
+		result = field_4b0[1];
+	return result;
+}
