@@ -16,12 +16,15 @@
 namespace nStoredProcedureArguments
 {
 
-	// Both destructors are the implicit ones, which tTurnBreak's destructor inlines. Only the
-	// response's members are declared: the request's stream slots 0x0054ee75 and 0x0054b5e9 are
-	// shared with tGetStartLocationRequest and tRequestEmpireStatus, so it adds no members.
-	class tEconomicStatusRequest
+	// The response's destructor is the implicit one, which tTurnBreak's destructor inlines. Only
+	// the response's members are declared: the request's stream slots 0x0054ee75 and 0x0054b5e9
+	// are shared with tGetStartLocationRequest and tRequestEmpireStatus, so it adds no members.
+	// The request's base is the one its destructor 0x0054b5de ends in (0x00716400).
+	class tEconomicStatusRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		virtual ~tEconomicStatusRequest();
+
 		class tEconomicStatusResponse : public nSwitch::tResponse
 		{
 		public:
