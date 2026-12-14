@@ -32,6 +32,9 @@ public:
 	// ship it kills (0x005cba6e).
 	void fn_005cba1f( const nDatabase::tID& id );
 	void fn_005cba6e( const nDatabase::tID& id );
+	// HYPOTHESIS: the same shape as its neighbours 0x005cba1f, 0x005cba6e and 0x005cbc48, which are
+	// each 79 bytes, as it is; no rebuilt caller confirms the parameter yet (0x005692ff calls it).
+	void fn_005cbbaa( const nDatabase::tID& id );
 	// HYPOTHESIS: 0x00569c83 hands it the ID of the character whose stores it updated.
 	void fn_005cbc48( const nDatabase::tID& id );
 
