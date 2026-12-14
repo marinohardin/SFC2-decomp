@@ -84,3 +84,14 @@ float tShipSystemsFighter::vfunction120()
 {
     return m40;
 }
+
+// HYPOTHESIS: the block at m5c4 begins with ints indexed by 0x31..0x49.
+// FUNCTION: STARFLEETOP 0x00445375
+int tShipSystemsFighter::vfunction148( int param_1 )
+{
+    if ( param_1 >= 0x31 && param_1 < 0x4a )
+    {
+        return ((int*)m5c4)[param_1];
+    }
+    return 0;
+}
