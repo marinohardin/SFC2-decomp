@@ -23,3 +23,9 @@ float tShipSystemsExt::vfunction135()
 {
     return vfunction134();
 }
+
+// FUNCTION: STARFLEETOP 0x00448c16
+float tShipSystemsExt::vfunction136()
+{
+    return vfunction132();
+}
