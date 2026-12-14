@@ -65,7 +65,9 @@ namespace nStoredProcedureArguments
 		};
 
 	protected:
-		int32 field_18;
+		// HYPOTHESIS: two byte values; StreamIn (0x0054c61e) reads them one byte each.
+		int8u field_18;
+		int8u field_19;
 	};
 
 

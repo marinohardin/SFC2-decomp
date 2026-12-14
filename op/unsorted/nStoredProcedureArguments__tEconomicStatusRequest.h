@@ -16,12 +16,16 @@
 namespace nStoredProcedureArguments
 {
 
-	// Both destructors are the implicit ones, which tTurnBreak's destructor inlines. Only the
-	// response's members are declared: the request's stream slots 0x0054ee75 and 0x0054b5e9 are
-	// shared with tGetStartLocationRequest and tRequestEmpireStatus, so it adds no members.
-	class tEconomicStatusRequest
+	// The response's destructor is the implicit one, which tTurnBreak's destructor inlines.
+	// The request's stream slots 0x0054ee75 and 0x0054b5e9 are shared with
+	// tGetStartLocationRequest and tRequestEmpireStatus; its one member is at +0x18.
+	// The request's base is the one its destructor 0x0054b5de ends in (0x00716400).
+	class tEconomicStatusRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		virtual ~tEconomicStatusRequest();
+		virtual void vfunction3( nDataStore::tInput& input );
+
 		class tEconomicStatusResponse : public nSwitch::tResponse
 		{
 		public:
@@ -30,12 +34,16 @@ namespace nStoredProcedureArguments
 
 			// 0x0054b4ea streams the status at +0x10, then the dwords at +0x3c and +0x40.
 			tEmpireEconomicStatus field_10;
-			int32 field_3c;
-			int32 field_40;
+			// Unsigned: StreamOut writes both through operator<<( int32u ) (0x00535919).
+			int32u field_3c;
+			int32u field_40;
 			// HYPOTHESIS: not streamed; nAsyncEconomyProcedures::tTurnBreak puts its next member
 			// at +0x54 + 0x48, so the response is 0x48. The constructors are not yet read.
 			int32 field_44;
 		};
+
+		// HYPOTHESIS: 0x0054b5e9 reads it with operator>>( long& ) (0x00535998).
+		long field_18;
 	};
 
 }
