@@ -14,6 +14,7 @@
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/fn_0090bed8_type.h"
 
 extern tEntity *g_008e1090[];
 extern float g_007969c0;	// 5.0f
@@ -150,6 +151,18 @@ void tESG2::vfunction105(int param_1)
 {
 	tBaseWeapon::vfunction105(param_1);
 	fn_004dc62d();
+}
+
+// FUNCTION: STARFLEETOP 0x004dc6cc
+float tESG2::vfunction74(float param_1, float param_2)
+{
+	float limit = vfunction70();
+	float amount = limit < param_1 ? limit : param_1;
+	// HYPOTHESIS: field_2c is the ship's tShipSystems, as in tESG2::vfunction80.
+	((tShipSystems *)field_2c)->vfunction128(g_0090bed8.fn_00518603() * amount * param_2);
+	fn_004dd438(param_2);
+	fn_004dd269();
+	return param_1 - amount;
 }
 
 // FUNCTION: STARFLEETOP 0x004dc734

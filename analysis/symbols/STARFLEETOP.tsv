@@ -6635,7 +6635,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dc47e	function	fn_004dc47e	tESG2				vtable
 0x004dc62d	function	fn_004dc62d		?fn_004dc62d@tESG2@@QAEXXZ	claim		none
 0x004dc6b5	function	fn_004dc6b5	tESG2	?vfunction105@tESG2@@UAEXH@Z	claim		vtable
-0x004dc6cc	function	fn_004dc6cc	tESG2				vtable
+0x004dc6cc	function	fn_004dc6cc	tESG2	?vfunction74@tESG2@@UAEMMM@Z	claim		vtable
 0x004dc734	function	fn_004dc734		?fn_004dc734@tESG2@@QAEXXZ	claim		none
 0x004dc759	function	fn_004dc759	tESG2				vtable
 0x004dc7da	function	fn_004dc7da	tAntiDroneRack	?vfunction142@tAntiDroneRack@@UAEMDE@Z	claim		vtable
@@ -6656,12 +6656,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dcf2c	function	fn_004dcf2c	tESG2				vtable
 0x004dd1e5	function	fn_004dd1e5	tESG2				vtable
 0x004dd25c	function	fn_004dd25c	tDroneRack				vtable
-0x004dd269	function	fn_004dd269					none
+0x004dd269	function	fn_004dd269		?fn_004dd269@tESG2@@QAEXXZ	add		none
 0x004dd30d	function	fn_004dd30d	tESG2				vtable
 0x004dd352	function	fn_004dd352	tESG2				vtable
 0x004dd3cb	function	fn_004dd3cb					none
 0x004dd414	function	fn_004dd414		?fn_004dd414@tESG2@@QAEHXZ	callers		none
-0x004dd438	function	fn_004dd438					none
+0x004dd438	function	fn_004dd438		?fn_004dd438@tESG2@@QAEXM@Z	add		none
 0x004dd451	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect				rtti
 0x004dda6f	function	fn_004dda6f					none
 0x004dda7b	function	fn_004dda7b					none
