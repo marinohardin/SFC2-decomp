@@ -2852,7 +2852,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045113f	function	tStoresState::tFighterInfo::~tFighterInfo	tStoresState::tFighterInfo				rtti
 0x00451176	function	tStoresState::tFighterInfo::tFighterInfo	tStoresState::tFighterInfo				rtti
 0x004511d6	function	fn_004511d6	tStoresState::tFighterInfo	?StreamOut@tFighterInfo@tStoresState@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
-0x004511f0	function	fn_004511f0	tStoresState::tFighterInfo				vtable
+0x004511f0	function	fn_004511f0	tStoresState::tFighterInfo	?StreamIn@tFighterInfo@tStoresState@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0045120b	function	tStoresState::tItemRates::tItemRates	tStoresState::tItemRates				rtti
 0x00451276	function	tStoresState::tItemRates::scalar_deleting_destructor	tStoresState::tItemRates				fid
 0x00451292	function	tStoresState::tItemRates::~tItemRates	tStoresState::tItemRates				fid
