@@ -30,8 +30,9 @@ namespace nStoredProcedureArguments
 
 			// 0x0054b4ea streams the status at +0x10, then the dwords at +0x3c and +0x40.
 			tEmpireEconomicStatus field_10;
-			int32 field_3c;
-			int32 field_40;
+			// Unsigned: StreamOut writes both through operator<<( int32u ) (0x00535919).
+			int32u field_3c;
+			int32u field_40;
 			// HYPOTHESIS: not streamed; nAsyncEconomyProcedures::tTurnBreak puts its next member
 			// at +0x54 + 0x48, so the response is 0x48. The constructors are not yet read.
 			int32 field_44;
