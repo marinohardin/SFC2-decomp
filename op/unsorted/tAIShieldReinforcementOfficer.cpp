@@ -5,6 +5,18 @@
 
 #include "unsorted/tAICaptain.h"
 #include "unsorted/tState_Tactical.h"
+#include "unsorted/tEntityMgr.h"
+
+// FUNCTION: STARFLEETOP 0x0051ab06
+bool tAIShieldReinforcementOfficer::vfunction3()
+{
+	tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(fShipID);
+	if (ship && ship->field_0xad4->vfunction94())
+	{
+		return true;
+	}
+	return false;
+}
 
 // FUNCTION: STARFLEETOP 0x0051aaea
 // FUNCTION: STARFLEETOP 0x0051ab2f
