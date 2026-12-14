@@ -13421,8 +13421,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cadc7	function	fn_005cadc7					none
 0x005cadd3	function	fn_005cadd3					none
 0x005cae00	function	fn_005cae00					none
-0x005cae66	function	tChatRelayS::scalar_deleting_destructor	tChatRelayS				rtti
-0x005cae82	function	tChatRelayS::~tChatRelayS	tChatRelayS				rtti
+0x005cae66	function	tChatRelayS::scalar_deleting_destructor	tChatRelayS	??_GtChatRelayS@@UAEPAXI@Z	claim		rtti
+0x005cae82	function	tChatRelayS::~tChatRelayS	tChatRelayS	??1tChatRelayS@@UAE@XZ	claim		rtti
 0x005caf09	function	fn_005caf09	tChatRelayS				vtable
 0x005cafe2	function	fn_005cafe2	tChatRelayS				vtable
 0x005cb053	function	fn_005cb053					none
