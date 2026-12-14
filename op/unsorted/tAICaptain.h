@@ -77,6 +77,12 @@ extern const char g_0085912c[];
 // HYPOTHESIS: the officer classes below are declared only as far as tAICaptain's constructor uses
 // them: their constructors take the ship ID, and those that also ask for extra energy have that
 // base after their tAIOfficer part (0x14 bytes), or after tAITransportOfficer's (0x24 bytes).
+// The allocations in the constructor give the sizes: tAIShieldReinforcementOfficer 0x24,
+// tAIECMOfficer and tAIECCMOfficer 0x50, tAITractorOfficer 0x38, tAIRepairOfficer 0x14,
+// tAISeekingWeaponDefenseOfficer 0x1b8, tAIHitAndRunOfficer 0x3c, tAITBombOfficer 0x4c,
+// tAIHETOfficer 0x24, tAICloakOfficer 0x70, tAIFighterOfficer 0x1c, tAIPlanetKillerOfficer
+// 0x14, tAIShuttleOfficer 0x20; tExtraEnergyRequest is 0x8 (tEnergyRequest's virtual table and
+// float). Their members are not declared yet.
 class tAITransportOfficer : public tAIOfficer
 {
 public:
@@ -87,11 +93,21 @@ class tAIShieldReinforcementOfficer : public tAIOfficer, public tExtraEnergyRequ
 {
 public:
 	tAIShieldReinforcementOfficer(int aShipID);
+	// HYPOTHESIS: slot 2 (0x0051ab80): calls 0x0051abd6 with the selector while the officer
+	// is on (+0x8), the target exists and lies within the range at +0xc.
+	virtual void vfunction2(int *param_1, int param_2);
+	// HYPOTHESIS: slot 3 (0x0051ab06): whether the ship has the system at slot 93 (0x174) of
+	// its object at 0xad4.
+	virtual bool vfunction3();
+	void fn_0051abd6(int *param_1);
 };
 class tAIECMOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
 public:
 	tAIECMOfficer(int aShipID);
+	// HYPOTHESIS: slot 3 (0x0051536e): whether the ship has the system at slot 84 (0x150) of
+	// its object at 0xad4.
+	virtual bool vfunction3();
 };
 class tAIECCMOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
@@ -134,6 +150,12 @@ class tAICloakOfficer : public tAIOfficer
 {
 public:
 	tAICloakOfficer(int aShipID, tAIHelmOfficer *aHelm, tObject_005237dc *aPower);
+	// HYPOTHESIS: slot 3 (0x00514ba4): whether the ship has a cloak (slot 95, 0x17c, of its
+	// object at 0xad4) and the flag at 0x24 of the object at 0x0090b734 is clear.
+	virtual bool vfunction3();
+	// HYPOTHESIS: switches the ship's cloak on (its slot 61, 0xf4) for a non-zero argument,
+	// else off (slot 62, 0xf8).
+	void fn_00514bd7(char param_1);
 	void fn_00514bea(int aValue); // HYPOTHESIS: takes one value; tAICaptain's 0x0051f16e forwards its argument.
 };
 class tAIFighterOfficer : public tAIOfficer
