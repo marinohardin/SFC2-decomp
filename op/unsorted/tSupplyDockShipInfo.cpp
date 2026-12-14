@@ -12,6 +12,19 @@ void tSupplyDockShipInfo::fn_00487cb9()
 		m15c[m224]->vfunction4();
 }
 
+// HYPOTHESIS: a member of tSupplyDockShipInfo from the m15c use; sums slot 6 over the item panels.
+// FUNCTION: STARFLEETOP 0x00487cd1
+long tSupplyDockShipInfo::fn_00487cd1()
+{
+	long total = 0;
+	for( long i = 0; i < 4; i++ )
+	{
+		if( m15c[i] )
+			total += m15c[i]->vfunction6();
+	}
+	return total;
+}
+
 // HYPOTHESIS: shows the item panel of the given index; m16c and m170 hold names.
 // FUNCTION: STARFLEETOP 0x00487eff
 long tSupplyDockShipInfo::fn_00487eff( long panel )
