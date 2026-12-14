@@ -4195,7 +4195,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00487de4	function	fn_00487de4		?fn_00487de4@tSupplyDockShipInfo@@QAEJJ@Z	claim		none
 0x00487df0	function	fn_00487df0		?fn_00487df0@tSupplyDockShipInfo@@QAEJXZ	claim		none
 0x00487df7	function	fn_00487df7		?fn_00487df7@tSupplyDockShipInfo@@QAEXJ@Z	callers		none
-0x00487e45	function	fn_00487e45					none
+0x00487e45	function	fn_00487e45		?fn_00487e45@tSupplyDockShipInfo@@QAEJXZ	claim		none
 0x00487e4c	function	fn_00487e4c		?fn_00487e4c@tSupplyDockShipInfo@@QAEXJ@Z	callers		none
 0x00487e64	function	fn_00487e64					none
 0x00487eb6	function	fn_00487eb6					none
