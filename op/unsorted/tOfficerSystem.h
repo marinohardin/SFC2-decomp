@@ -13,7 +13,7 @@ class tOfficerSystem : public tRepairableShipSystem
 public:
     // body at 0x0043a2b3
     tOfficerSystem();
-    // body at 0x0043a4dc; it destroys field_88 and then calls tRepairableShipSystem's.
+    // body at 0x0043a4dc; inline below, as the derived destructors hold a copy of it (0x0043a830).
     virtual ~tOfficerSystem();
     // vftable slot 22 (body at 0x0043a536): tRepairableShipSystem's, then field_80 under
     // the name "fOfficerRank".
@@ -40,6 +40,10 @@ public:
     int field_84;
     tString field_88;
 };
+
+inline tOfficerSystem::~tOfficerSystem()
+{
+}
 
 // HYPOTHESIS: the size; tString is 0x28, and tEngineeringOfficerSystem's slot 38 (0x0043b534)
 // reads its own members from +0xb0 on.
