@@ -4,6 +4,14 @@
 #include "unsorted/tSupplyDockShipInfo.h"
 #include "unsorted/fn_004D3143.h"
 
+// HYPOTHESIS: a member of tSupplyDockShipInfo from the m15c/m224 uses; the symbol table names no class.
+// FUNCTION: STARFLEETOP 0x00487cb9
+void tSupplyDockShipInfo::fn_00487cb9()
+{
+	if( m224 != -1 )
+		m15c[m224]->vfunction4();
+}
+
 // HYPOTHESIS: shows the item panel of the given index; m16c and m170 hold names.
 // FUNCTION: STARFLEETOP 0x00487eff
 long tSupplyDockShipInfo::fn_00487eff( long panel )

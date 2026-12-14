@@ -23,6 +23,7 @@ public:
 	tSupplyDockShipInfo( long arg1, long arg2, long arg3, long shipIndex, long arg5, long arg6, long arg7, const char *arg8, const char *arg9, long arg10, long arg11, long arg12, long arg13 );
 
 	virtual void vfunction1();
+	void fn_00487cb9();
 	void fn_00487df7( long arg1 );
 	void fn_00487e4c( long arg1 );
 	long fn_00487eff( long panel );
