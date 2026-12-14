@@ -5,6 +5,19 @@
 
 #include "unsorted/tESG2.h"
 #include "unsorted/tShipSystems.h"
+#include "unsorted/tValueBase.h"
+
+// FUNCTION: STARFLEETOP 0x004dc7e3
+float tESG2::vfunction143(char param_1, unsigned char param_2)
+{
+	// HYPOTHESIS: field_2c is the ship's tShipSystems, as in vfunction80.
+	float amount = ((tShipSystems *)field_2c)->vfunction138();
+	tMinMaxFloat *level = ((tShipSystems *)field_2c)->vfunction131();
+	tMinMaxFloat *rate = ((tShipSystems *)field_2c)->vfunction126();
+	if (*level == level->get_m1c())
+		return 0.0f;
+	return *rate * amount;
+}
 
 // HYPOTHESIS: the object at field_2c is the ship's tShipSystems: the slots used through it
 // match that class's virtuals, and the slot at offset 0x200 takes a float there.
