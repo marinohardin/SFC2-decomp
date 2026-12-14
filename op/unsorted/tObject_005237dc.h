@@ -47,6 +47,7 @@ public:
 	void **m_0c;
 };
 
+class tEnergyRequest;
 class tExtraEnergyRequest;
 
 // HYPOTHESIS: the objects in m_dc: slot 0 takes an amount and returns whether it wants more,
@@ -93,7 +94,12 @@ public:
 	void fn_00523c41(int aMode); // HYPOTHESIS: takes a mode; 0x0051e454 passes 2 while the ship is in a formation, else 0.
 	void fn_00523ad3(); // HYPOTHESIS: 0x0051e613 calls it before it chooses a selector; nothing returned is used.
 	void fn_00523afd(tObject_00528a11 *aSelector); // HYPOTHESIS: takes the selector 0x0051e613 chose (the object at 0x35c8 of tAICaptain).
-	int fn_005238aa(void *aValue); // HYPOTHESIS: appends to the vector at +0x34cc and returns the index it got.
+	// Appends to the vector at +0x34cc and returns the index it got. Its one caller, the
+	// constructor 0x00524112 of tPriorityPowerRequest, passes itself: an energy request.
+	int fn_005238aa(tEnergyRequest *aRequest);
+	// The same address under its older parameter type, kept only while the unclaimed body in
+	// fn_00523000.cpp still defines it so; to be removed once that body takes tEnergyRequest *.
+	int fn_005238aa(void *aValue);
 	void fn_005238d7(int aColumn, float amount, bool partial, int index, int *pSelector); // HYPOTHESIS: pSelector[2] picks the row; with none, all four rows of the column.
 	float fn_00523967(); // HYPOTHESIS: sums floats the ship's systems report; 0 without the ship.
 	void fn_00523c59();
