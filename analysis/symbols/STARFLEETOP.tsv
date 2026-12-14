@@ -13074,8 +13074,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c0b91	function	fn_005c0b91		?fn_005c0b91@@YAXXZ	claim		none
 0x005c0b9d	function	fn_005c0b9d		?fn_005c0b9d@@YAXXZ	claim		none
 0x005c0ba9	function	tMapRelayS::tMapRelayS	tMapRelayS				rtti
-0x005c0c2e	function	tMapRelayS::scalar_deleting_destructor	tMapRelayS				rtti
-0x005c0c4a	function	tMapRelayS::~tMapRelayS	tMapRelayS				rtti
+0x005c0c2e	function	tMapRelayS::scalar_deleting_destructor	tMapRelayS	??_GtMapRelayS@@UAEPAXI@Z	claim		rtti
+0x005c0c4a	function	tMapRelayS::~tMapRelayS	tMapRelayS	??1tMapRelayS@@UAE@XZ	claim		rtti
 0x005c0ce3	function	fn_005c0ce3	tMapRelayS				vtable
 0x005c1185	function	fn_005c1185	tMapRelayS				vtable
 0x005c11cb	function	fn_005c11cb	tMapRelayS	?fn_005c11cb@tMapRelayS@@QAEXPAPAVtCreateBaseAIs@nAsyncMapProcedures@@@Z	claim		none
