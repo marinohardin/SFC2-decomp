@@ -7234,7 +7234,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f0944	function	fn_004f0944		?fn_004f0944@@YAMM@Z	claim		none
 0x004f094f	function	fn_004f094f		?fn_004f094f@@YAXXZ	claim		none
 0x004f0960	function	tFx_ESG::tFx_ESG	tFx_ESG				rtti
-0x004f09d3	function	fn_004f09d3	tFx_ESG	?vfunction12@tFx_ESG@@UAEXABUtPoint3@@HH@Z	claim		none
+0x004f09d3	function	fn_004f09d3	tFx_ESG	?vfunction12@tFx_ESG@@UAEXABUtPoint3@@0M@Z	claim		none
 0x004f0f3d	function	fn_004f0f3d	tFx_ESG				vtable
 0x004f1732	function	fn_004f1732					none
 0x004f1c94	function	fn_004f1c94		?fn_004f1c94@@YAXXZ	claim		none
@@ -7250,7 +7250,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f28e3	function	fn_004f28e3	tFx_ESGLance				vtable
 0x004f294c	function	fn_004f294c					none
 0x004f29e1	function	tFx_Explosion::tFx_Explosion	tFx_Explosion				rtti
-0x004f2a10	function	fn_004f2a10	tFx_Explosion	?vfunction12@tFx_Explosion@@UAEXABUtPoint3@@JJ@Z	claim		none
+0x004f2a10	function	fn_004f2a10	tFx_Explosion	?vfunction12@tFx_Explosion@@UAEXABUtPoint3@@0M@Z	claim		none
 0x004f2a4a	function	fn_004f2a4a					none
 0x004f2c50	function	fn_004f2c50	tFx_Explosion				vtable
 0x004f2cb9	function	fn_004f2cb9					none
@@ -7305,7 +7305,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f44b8	function	fn_004f44b8					none
 0x004f44cc	function	fn_004f44cc					none
 0x004f46b4	function	tFx_FusionCannon::tFx_FusionCannon	tFx_FusionCannon				rtti
-0x004f46dc	function	fn_004f46dc	tFx_FusionCannon	?vfunction12@tFx_FusionCannon@@UAEXABUtPoint3@@0J@Z	claim		none
+0x004f46dc	function	fn_004f46dc	tFx_FusionCannon	?vfunction12@tFx_FusionCannon@@UAEXABUtPoint3@@0M@Z	claim		none
 0x004f4719	function	fn_004f4719	tFx_FusionCannon				vtable
 0x004f4cbe	function	fn_004f4cbe					none
 0x004f4d5a	function	tFx_HeavyDisruptor::tFx_HeavyDisruptor	tFx_HeavyDisruptor				rtti
@@ -7522,7 +7522,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00501a52	function	fn_00501a52					none
 0x00501b0e	function	fn_00501b0e		?fn_00501b0e@@YAXXZ	claim		none
 0x00501bd3	function	tFx_Plasma::tFx_Plasma	tFx_Plasma	??0tFx_Plasma@@QAE@PAVtBmpSurf@@@Z	add		rtti
-0x00501c2e	function	fn_00501c2e	tFx_Plasma				vtable
+0x00501c2e	function	fn_00501c2e	tFx_Plasma	?vfunction11@tFx_Plasma@@UAEXXZ	claim		vtable
 0x00501c33	function	fn_00501c33	tFx_Plasma				vtable
 0x00501c37	function	tFx_Plasma::scalar_deleting_destructor	tFx_Plasma				rtti
 0x00501c53	function	tFx_Plasma::~tFx_Plasma	tFx_Plasma				rtti

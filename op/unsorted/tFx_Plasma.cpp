@@ -4,8 +4,15 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Tiger/tvectormath.h"
+#include "unsorted/tFx_Base.h"
 
 extern double g_0090bef0;
+
+// FUNCTION: STARFLEETOP 0x00501c2e
+void tFx_Plasma::vfunction11()
+{
+	field_40 = 0;
+}
 
 // HYPOTHESIS: a moving point of the plasma effect; the original class is not known. It holds a
 // start point, a velocity and the time it was launched.
