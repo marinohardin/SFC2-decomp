@@ -160,7 +160,7 @@ start,end,functions,bytes,named_before,named_after
 00569c83,0056a746,2,2723,00569c78 nAsyncDatabaseProcedure::tTransactionUpdateStores::~tTransactionUpdateStores,0056a747 nAsyncDatabaseProcedure::tUpdateShips::scalar_deleting_destructor
 005f745f,005f7f1f,30,2719,005f73f6 tClientChatData::~tClientChatData,005f7f20 std::length_error::~length_error
 00681951,006825a1,9,2696,00680710 tNotifiee::~tNotifiee,006825b0 tNotifiee::~tNotifiee
-00443430,00443e9d,6,2670,00443409 _AFX_OLESYMBOLTABLE::~_AFX_OLESYMBOLTABLE,00443e9e tNetMsg_kQUERRYREQUEST_HEALTH::~tNetMsg_kQUERRYREQUEST_HEALTH
+00443430,00443e9d,6,2670,00443409 _AFX_OLESYMBOLTABLE::~_AFX_OLESYMBOLTABLE,00443e9e tNetMsg_kQUERRYREQUEST_HEALTH::FUN_00443e9e
 005e5957,005e63b7,22,2657,005e58f6 tMetaClientMapPanel::vfunction20,005e6d7c tMetaMapNormalHex::tMetaMapNormalHex
 005d1941,005d2419,16,2635,005d1879 tInfoCtlrS::~tInfoCtlrS,005d241a tInfoRelayS::scalar_deleting_destructor
 005a710e,005a7bf6,19,2617,005a7075 nAsyncEconomyProcedures::tTurnBreak::~tTurnBreak,005a7bf7 nAsyncEconomyProcedures::tTurnBreak::vfunction5
@@ -219,7 +219,7 @@ start,end,functions,bytes,named_before,named_after
 0044c185,0044c94e,4,1993,0044b6cc tShipSystemsExt::vfunction145,0044c951 tShipSystemsExt::vfunction171
 00546027,005467d6,28,1968,00546021 tShip::vfunction9_for_tAllocatedClass,005467d7 tClassAllocator<tShip>::tClassAllocator<tShip>
 0073a484,0073acd5,21,1962,0073a450 __allmul,0073ace0 __aulldiv
-00442325,00442acc,21,1960,004422a5 tNetMsg_kClearPreviousStoresTrigger::~tNetMsg_kClearPreviousStoresTrigger,00442acd tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT::~tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT
+00442325,00442acc,21,1960,004422a5 tNetMsg_kClearPreviousStoresTrigger::~tNetMsg_kClearPreviousStoresTrigger,00442acd tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT::FUN_00442acd
 005ad503,005adca1,8,1951,005ad450 nStoredProcedureArguments::tAllMetaMapHexesStore::tAllMetaMapHexesStoreResponse::tAllMetaMapHexesStoreResponse,005adca2 nAsyncMapProcedures::tInitialize::vfunction5
 004a8b06,004a92a0,1,1947,004a8ac1 tShadowPlayer::vfunction18,004a92a1 tShadowPlayer::vfunction12
 00519895,0051a02c,10,1944,00519854 tAIOffensiveOfficer::vfunction5,0051a065 tAIOfficer::tAIOfficer

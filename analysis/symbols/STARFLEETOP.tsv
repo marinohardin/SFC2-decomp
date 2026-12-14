@@ -2384,7 +2384,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00442a2d	function	fn_00442a2d					none
 0x00442a5f	function	fn_00442a5f					none
 0x00442a96	function	fn_00442a96					none
-0x00442acd	function	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT::~tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	?fn_00442acd@tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT@@QAEXHHHH_N@Z	claim		rtti
+0x00442acd	function	fn_00442acd	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	?fn_00442acd@tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT@@QAEXHHHH_N@Z	claim		none
 0x00442b35	function	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT::mGetMap	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	?mGetMap@tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
 0x00442b3b	function	fn_00442b3b					none
 0x00442bf0	function	tShipSystemManager::tShipSystemManager	tShipSystemManager	??0tShipSystemManager@@QAE@XZ	claim		claim
@@ -2399,7 +2399,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00442eaf	function	tNetMsg_kDamageSystem::mGetMap	tNetMsg_kDamageSystem	?mGetMap@tNetMsg_kDamageSystem@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
 0x00442eb5	function	tNetMsg_kDamageORHealSystem::~tNetMsg_kDamageORHealSystem	tNetMsg_kDamageORHealSystem				rtti
 0x00442f22	function	tNetMsg_kDamageORHealSystem::mGetMap	tNetMsg_kDamageORHealSystem	?mGetMap@tNetMsg_kDamageORHealSystem@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
-0x00442f28	function	tNetMsg_kDamageORHealSystem::~tNetMsg_kDamageORHealSystem	tNetMsg_kDamageORHealSystem	?fn_00442f28@tNetMsg_kDamageORHealSystem@@QAEXHH@Z	claim		rtti
+0x00442f28	function	fn_00442f28	tNetMsg_kDamageORHealSystem	?fn_00442f28@tNetMsg_kDamageORHealSystem@@QAEXHH@Z	claim		none
 0x00442f95	function	tNetMsg_kSetPercentage::~tNetMsg_kSetPercentage	tNetMsg_kSetPercentage				rtti
 0x0044300f	function	tNetMsg_kSetPercentage::~tNetMsg_kSetPercentage	tNetMsg_kSetPercentage				rtti
 0x00443089	function	tNetMsg_kGetHealthOfSystem::~tNetMsg_kGetHealthOfSystem	tNetMsg_kGetHealthOfSystem				rtti
@@ -2420,9 +2420,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004437f8	function	fn_004437f8		?fn_004437f8@tNetMsg_kDamageORHealSystem@@QAEXHH@Z	add		none
 0x0044394c	function	fn_0044394c					none
 0x00443c73	function	fn_00443c73					none
-0x00443e9e	function	tNetMsg_kQUERRYREQUEST_HEALTH::~tNetMsg_kQUERRYREQUEST_HEALTH	tNetMsg_kQUERRYREQUEST_HEALTH	?fn_00443e9e@tNetMsg_kQUERRYREQUEST_HEALTH@@QAEXHH_N@Z	claim		rtti
+0x00443e9e	function	fn_00443e9e	tNetMsg_kQUERRYREQUEST_HEALTH	?fn_00443e9e@tNetMsg_kQUERRYREQUEST_HEALTH@@QAEXHH_N@Z	claim		none
 0x00443efa	function	tNetMsg_kQUERRYREQUEST_HEALTH::mGetMap	tNetMsg_kQUERRYREQUEST_HEALTH	?mGetMap@tNetMsg_kQUERRYREQUEST_HEALTH@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
-0x00443f00	function	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE::~tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE	?fn_00443f00@tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE@@QAEXHH@Z	claim		rtti
+0x00443f00	function	fn_00443f00	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE	?fn_00443f00@tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE@@QAEXHH@Z	claim		none
 0x00443f4c	function	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE::mGetMap	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE	?mGetMap@tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
 0x00443f52	function	fn_00443f52					none
 0x00444004	function	fn_00444004	tShipSystemsFighter	?vfunction1@tShipSystemsFighter@@UAEHXZ	claim		none
