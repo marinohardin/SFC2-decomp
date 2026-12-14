@@ -8165,7 +8165,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051aca5	function	fn_0051aca5	tAIShieldReinforcementOfficer	?vfunction4_for_tExtraEnergyRequest@tAIShieldReinforcementOfficer@@UAEMXZ	claim		vtable
 0x0051acce	function	fn_0051acce	tAIShieldReinforcementOfficer	?fn_005240fa@tAIShieldReinforcementOfficer@@UAE_NM@Z	claim		vtable
 0x0051ace0	function	fn_0051ace0	tAIShieldReinforcementOfficer				vtable
-0x0051adea	function	fn_0051adea	tAIShieldReinforcementOfficer				vtable
+0x0051adea	function	fn_0051adea	tAIShieldReinforcementOfficer	?vfunction6_for_tExtraEnergyRequest@tAIShieldReinforcementOfficer@@UAEMXZ	claim		vtable
 0x0051ae36	function	tAIShuttleOfficer::tAIShuttleOfficer	tAIShuttleOfficer				rtti
 0x0051ae87	function	fn_0051ae87	tAIShuttleOfficer				vtable
 0x0051b071	function	fn_0051b071		?fn_0051b071@@YA_NPAVfn_0051b071_Object@@H@Z	claim		none

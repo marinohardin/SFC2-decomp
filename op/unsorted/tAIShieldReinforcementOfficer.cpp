@@ -10,6 +10,8 @@
 
 // HYPOTHESIS: a float constant of the exe's; its value is not known here.
 extern float g_00795620;
+// HYPOTHESIS: the float constant 0.5 at 0x007959c8.
+extern float g_007959c8;
 
 // FUNCTION: STARFLEETOP 0x0051ab06
 bool tAIShieldReinforcementOfficer::vfunction3()
@@ -82,4 +84,15 @@ bool tAIShieldReinforcementOfficer::fn_005240fa(float amount)
 {
 	tEnergyRequest::fn_005240fa(amount);
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0051adea
+float tAIShieldReinforcementOfficer::vfunction6_for_tExtraEnergyRequest()
+{
+	// MATCH-ONLY: the member at +0x1c, read by offset, for the reason given in the destructor.
+	if (*(int *)((char *)this + 0x1c))
+	{
+		return g_007959c8;
+	}
+	return 0.0f;
 }

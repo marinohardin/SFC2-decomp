@@ -107,6 +107,7 @@ public:
 	virtual bool fn_005240fa(float amount);
 	virtual float vfunction3_for_tExtraEnergyRequest();
 	virtual float vfunction4_for_tExtraEnergyRequest();
+	virtual float vfunction6_for_tExtraEnergyRequest();
 	void fn_0051abd6(int *param_1);
 };
 class tAIECMOfficer : public tAIOfficer, public tExtraEnergyRequest
