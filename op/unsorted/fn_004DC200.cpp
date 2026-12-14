@@ -12,8 +12,12 @@
 #include "unsorted/tEntity.h"
 #include "unsorted/tAntiDroneRack.h"
 #include "unsorted/fn_0040ce21_type.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tValueBase.h"
 
 extern tEntity *g_008e1090[];
+extern float g_007969c0;	// 5.0f
+extern float g_007a6da0;	// 1.5f
 
 // HYPOTHESIS: the integers at +0x470 are entity IDs, -1 when empty. Slot 17 of the entity
 // returns its kind and slot 4 removes it.
@@ -90,6 +94,32 @@ tESG2::~tESG2()
 	for (int i = 0; i < 4; i++)
 	{
 		fn_004dc24e(i);
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004dc3e2
+void tESG2::vfunction102()
+{
+	if (vfunction106() < 2)
+	{
+		field_480[1] = g_007a6da0;
+		field_4a0[1] = 0;
+		field_490[1] = 0.0f;
+	}
+	if (vfunction106() == 0)
+	{
+		field_480[0] = g_007a6da0;
+		field_4a0[0] = 0;
+		field_490[0] = 0.0f;
+	}
+	// HYPOTHESIS: field_2c is the ship's tShipSystems, as in tESG2::vfunction80; slot 131's
+	// tMinMaxFloat holds the value capped here.
+	int count = ((tShipSystems *)field_2c)->vfunction139();
+	tMinMaxFloat *value = ((tShipSystems *)field_2c)->vfunction131();
+	float limit = count * g_007969c0;
+	if (*value > limit)
+	{
+		((tShipSystems *)field_2c)->vfunction130(limit);
 	}
 }
 
