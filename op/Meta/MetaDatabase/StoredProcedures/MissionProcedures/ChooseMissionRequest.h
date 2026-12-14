@@ -54,7 +54,7 @@ namespace nStoredProcedureArguments
 			tChooseMissionResponse( const tChooseMissionRequest* pRequest );
 			// 0x0054fdcd (ret 0x1c).
 			tChooseMissionResponse( int32u param_1, nDatabase::tID id, bool flag, const tChooseMissionRequest* pRequest );
-			virtual ~tChooseMissionResponse();
+			// No destructor is declared: 0x0054fd98 stores no vtable, as VC6's implicit one.
 
 			virtual void StreamOut( nDataStore::tOutput& output ) const;
 			virtual void StreamIn( nDataStore::tInput& input );

@@ -9962,7 +9962,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054fd15	function	fn_0054fd15	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection	?StreamIn@tMissionSelection@tChooseMissionRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0054fd38	function	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse::tChooseMissionResponse	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse				rtti
 0x0054fd7c	function	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse::scalar_deleting_destructor	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse				fid
-0x0054fd98	function	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse::~tChooseMissionResponse	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse				fid
+0x0054fd98	function	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse::~tChooseMissionResponse	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse	??1tChooseMissionResponse@tChooseMissionRequest@nStoredProcedureArguments@@UAE@XZ	claim		fid
 0x0054fdcd	function	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse::tChooseMissionResponse	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse				rtti
 0x0054fe2e	function	fn_0054fe2e	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse				vtable
 0x0054fe6f	function	fn_0054fe6f	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse				vtable
