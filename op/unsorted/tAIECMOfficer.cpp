@@ -21,3 +21,9 @@ float tAIECMOfficer::vfunction6_for_tExtraEnergyRequest()
 {
 	return field_0x1c;
 }
+
+// FUNCTION: STARFLEETOP 0x00518603
+float tAIECMOfficer::vfunction3_for_tExtraEnergyRequest()
+{
+	return field_0x20;
+}

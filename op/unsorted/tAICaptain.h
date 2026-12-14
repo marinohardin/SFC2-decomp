@@ -113,11 +113,14 @@ public:
 	// HYPOTHESIS: slot 3 (0x0051536e): whether the ship has the system at slot 84 (0x150) of
 	// its object at 0xad4.
 	virtual bool vfunction3();
+	virtual float vfunction3_for_tExtraEnergyRequest();
 	virtual float vfunction6_for_tExtraEnergyRequest();
 
 	// HYPOTHESIS: a float, as slot 6 (0x005159ba) returns it; the rest is not declared yet.
 	float field_0x1c;                       // +0x1c
-	char field_0x20[0x30];                  // +0x20
+	// HYPOTHESIS: a float, as slot 3 (0x00518603) returns it.
+	float field_0x20;                       // +0x20
+	char field_0x24[0x2c];                  // +0x24
 };
 class tAIECCMOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
