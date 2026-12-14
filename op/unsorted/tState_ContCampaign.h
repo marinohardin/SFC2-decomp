@@ -7,11 +7,13 @@
 #include "unsorted/tGameState.h"
 
 // HYPOTHESIS: derived from tGameState like the other states. Only the slot and members needed here
-// are declared; the rest are not placed yet. The constructor is at 0x00479ae3.
+// are declared; the rest are not placed yet. The constructor is at 0x00479ae3; the global
+// g_00911fc8 (fn_00479AD9.cpp) registers the destructor for exit.
 class tState_RunCampaign : public tGameState
 {
 public:
 	tState_RunCampaign();
+	virtual ~tState_RunCampaign();
 	virtual char *vfunction13();
 	// HYPOTHESIS: a member of this class by its place in the unit; the symbol table gives none.
 	void fn_0047a4f5();
