@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tStoresState__tFighterInfo.cpp
-// Functions: 0x004510de to 0x004511f0, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	Unit:      unsorted/tStoresState__tFighterInfo.cpp (original file unknown)
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/Streamable.h"
+#include "unsorted/tStoresState.h"
+
+// HYPOTHESIS: RTTI names the class; its three slots are those of nDataStore::tStreamable. The
+// member names and types come from the two stream operators StreamOut calls.
+class tStoresState::tFighterInfo : public nDataStore::tStreamable
+{
+public:
+	virtual void StreamOut( nDataStore::tOutput& output ) const;
+
+	std::string m0c;
+	int32u m1c;
+};
+
+// FUNCTION: STARFLEETOP 0x004511d6
+void tStoresState::tFighterInfo::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << m0c << m1c;
+}

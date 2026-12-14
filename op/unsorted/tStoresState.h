@@ -2,7 +2,7 @@
 // Evidence:  RTTI names tStoresState, tStoresState::tMissileInfo and tStoresState::tItemRates;
 //            the classes were declared in Source/states/SupplyDockItem.cpp (original file
 //            unknown). tStoresState's own vtable (0x007982bc, four slots) and members, and
-//            tStoresState::tFighterInfo (vtable 0x0079e0f4, three slots), are not declared yet.
+//            tStoresState::tFighterInfo (vtable 0x0079e0f4, three slots) is defined in its own unit.
 
 #ifndef tStoresState_h
 #define tStoresState_h 1
@@ -14,6 +14,8 @@
 class tStoresState
 {
 public:
+	class tFighterInfo;
+
 	class tMissileInfo
 	{
 	public:
