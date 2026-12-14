@@ -3251,7 +3251,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045f3d2	function	fn_0045f3d2					none
 0x0045f400	function	fn_0045f400					none
 0x0045f486	function	fn_0045f486					none
-0x0045f4c2	function	fn_0045f4c2	tVarButtonGroup				vtable
+0x0045f4c2	function	fn_0045f4c2	tVarButtonGroup	?fn_0045f4c2@tVisObject@@QAEXXZ	claim		vtable
 0x0045f4e6	function	fn_0045f4e6		?mIsEmpty@tRect@@QBEEXZ	callers		none
 0x0045f500	function	fn_0045f500					none
 0x0045f571	function	fn_0045f571					none

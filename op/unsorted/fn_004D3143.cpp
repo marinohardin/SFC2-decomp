@@ -571,7 +571,7 @@ public:
 	virtual void vfunction11();
 	virtual void vfunction12();
 	void fn_004b54ba();
-	void vfunction42_for_tVisGroup();
+	// HYPOTHESIS: a tVisObject through tVisGroup; 0x0045f4c2 below is the base's member.
 };
 
 // FUNCTION: STARFLEETOP 0x004d375b
@@ -580,7 +580,7 @@ void fn_004d375b( tVarButtonGroup* arg1 )
 	if ( arg1 != 0 )
 	{
 		arg1->fn_004b54ba();
-		arg1->vfunction42_for_tVisGroup();
+		( (tVisObject*) arg1 )->fn_0045f4c2();
 	}
 }
 
@@ -596,7 +596,7 @@ void fn_004d3786( tVarButtonGroup* arg1 )
 	if ( arg1 != 0 )
 	{
 		arg1->vfunction12();
-		arg1->vfunction42_for_tVisGroup();
+		( (tVisObject*) arg1 )->fn_0045f4c2();
 	}
 }
 
