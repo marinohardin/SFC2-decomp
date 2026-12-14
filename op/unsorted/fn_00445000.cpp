@@ -95,3 +95,9 @@ int tShipSystemsFighter::vfunction148( int param_1 )
     }
     return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00445391
+void tShipSystemsFighter::vfunction154( int param_1 )
+{
+    m04 += param_1;
+}
