@@ -5,6 +5,10 @@
 #if !defined( nStoredProcedureArguments__tMetaMapMoveRequest_h )
 #define nStoredProcedureArguments__tMetaMapMoveRequest_h
 
+#include <string>
+
+#include "Common/Database/DatabaseID.h"
+#include "unsorted/tHexPoint.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 
@@ -14,7 +18,8 @@ namespace nStoredProcedureArguments
 // HYPOTHESIS: RTTI names both classes; the request's base follows the other requests'.
 // nAsyncDatabaseProcedure::tMoveRequest holds a request at +0x48 with its next member at +0x90;
 // nAsyncMapProcedures::tMoveAccepted holds a response at +0x48 with its next member at +0x90.
-// The members of either are not recovered.
+// The members of the request are not recovered; the response's are the three its destructor
+// (0x0054dd83) destroys, the gaps between them are not.
 class tMetaMapMoveRequest : public nSwitch::tRequestWithResponse
 {
 public:
@@ -26,7 +31,10 @@ public:
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 
-		int8u field_10[0x38];
+		nDatabase::tID field_10;
+		tHexPoint field_20;
+		int8u field_34[0x4];
+		std::string field_38;
 	};
 
 	virtual ~tMetaMapMoveRequest();

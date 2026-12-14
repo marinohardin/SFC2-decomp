@@ -9822,7 +9822,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054dc7e	function	fn_0054dc7e					none
 0x0054dca2	function	fn_0054dca2					none
 0x0054dcf0	function	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse::tMetaMapMoveResponse	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse				rtti
-0x0054dd67	function	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse::scalar_deleting_destructor	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse				rtti
+0x0054dd67	function	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse::scalar_deleting_destructor	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse	??_GtMetaMapMoveResponse@tMetaMapMoveRequest@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
 0x0054dd83	function	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse::~tMetaMapMoveResponse	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse	??1tMetaMapMoveResponse@tMetaMapMoveRequest@nStoredProcedureArguments@@UAE@XZ	callers		rtti
 0x0054ddd5	function	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse::tMetaMapMoveResponse	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse				rtti
 0x0054de6b	function	fn_0054de6b	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse				vtable
