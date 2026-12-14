@@ -4,7 +4,11 @@
 //
 //	MATCH-ONLY: the original calls tOutput's string operator out of line (0x0042a116).
 #define DATASTORE_OUT_OF_LINE_WRITE
+//	MATCH-ONLY: likewise tInput's string operator (0x0042a397) and tInput::Get (0x0042a309).
+#define DATASTORE_OUT_OF_LINE_READ_STRING
+#define DATASTORE_OUT_OF_LINE_GET
 
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ChooseMissionRequest.h"
 
@@ -15,6 +19,12 @@ namespace nStoredProcedureArguments
 void tChooseMissionRequest::tMissionSelection::StreamOut( nDataStore::tOutput& output ) const
 {
 	output << field_0c << field_1c;
+}
+
+// FUNCTION: STARFLEETOP 0x0054fd15
+void tChooseMissionRequest::tMissionSelection::StreamIn( nDataStore::tInput& input )
+{
+	input >> field_0c >> field_1c;
 }
 
 }
