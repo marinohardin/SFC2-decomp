@@ -15327,7 +15327,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00601557	function	fn_00601557		?fn_00601557@@YGXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z	claim		none
 0x0060161d	function	fn_0060161d					none
 0x00601650	function	fn_00601650					none
-0x00601669	function	tMessengerRelayC::tMessengerRelayC	tMessengerRelayC				rtti
+0x00601669	function	tMessengerRelayC::tMessengerRelayC	tMessengerRelayC	??0tMessengerRelayC@@QAE@XZ	claim		rtti
 0x0060167b	function	tMessengerRelayC::scalar_deleting_destructor	tMessengerRelayC				rtti
 0x00601697	function	tMessengerRelayC::~tMessengerRelayC	tMessengerRelayC				rtti
 0x006016e0	function	fn_006016e0	tMessengerRelayC				vtable
