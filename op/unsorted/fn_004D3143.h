@@ -37,6 +37,7 @@ void fn_004d35fa( const char* name );
 void fn_004d3774( int id );
 
 class c_tListBox_Base_Event;
+class tAsset;
 
 // HYPOTHESIS: a reduced declaration; tVarButtonGroup is a tVisObject through tVisGroup, and
 // 0x0045f4c2 is the base's member.
@@ -59,6 +60,8 @@ public:
 	void fn_004b54ba();
 	// Slot 30 of the vftable: hands the event to tVisGroup's handler.
 	bool fn_004bec5f( c_tListBox_Base_Event *event );
+	// Slot 36 of the vftable: loads the group from its asset.
+	void fn_004bebc9( tAsset *asset );
 };
 
 #endif	// fn_004D3143_h

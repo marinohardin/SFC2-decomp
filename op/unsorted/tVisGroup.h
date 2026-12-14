@@ -11,6 +11,7 @@
 #include <list>
 
 class tVisGroup;
+class c_00678500;
 
 // HYPOTHESIS: the library's map< tString, int, less_ss > as the original's library lays it out
 // (the toolchain's xtree keeps a static nil node): an allocator byte, a comparison byte, the head
@@ -120,6 +121,9 @@ public:
 	// HYPOTHESIS: takes the group as fn_0067f090 does; tControl's slot 29 (0x004c095a) calls it
 	// on its +0x74 with itself.
 	void fn_0067f400( tVisGroup *group );
+	// HYPOTHESIS: builds the machine from the asset's description (tVarButtonGroup's slot 36,
+	// 0x004bebc9, passes the tVisGroupAsset's +0x6c).
+	void fn_0067ed50( const c_00678500 &desc );
 
 	c_tMachine_Field04	field_04;
 	int	field_54;
@@ -168,6 +172,9 @@ public:
 	virtual void vfunction47();
 	virtual void vfunction48( bool b );
 	virtual void vfunction49( bool b );
+	// HYPOTHESIS: an out-of-line member of the SDK library range next to tObjBase's (0x0067d6a0);
+	// tVarButtonGroup's slot 36 calls it with 0 once its children are made.
+	void fn_0067d6a0( int a );
 
 	int field_64;	// HYPOTHESIS: the constructor never writes it
 	// The same type sits at tButton +0x74, whose destructor runs 0x0067f490 too.
