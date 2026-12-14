@@ -2,6 +2,9 @@
 // Evidence:  class (functions of this class outside every evidenced unit)
 
 #include "unsorted/tESGLance.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: the table passed with its entry count, of the same kind as tPhaserBank's tables.
 extern const float g_0085640c[];
@@ -22,4 +25,13 @@ void tESGLance::vfunction148()
 	// MATCH-ONLY: the cast; 0x004d6fd4 is claimed as a __fastcall free function.
 	fn_004d6fd4((fn_004d77ec_type*)&field_148);
 	field_148.fn_004d6f22(g_0085640c, 2);
+}
+
+// FUNCTION: STARFLEETOP 0x004ddf0b
+int tESGLance::vfunction133()
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	if (field_f4 < 70.0f)
+		return 0;
+	return 1;
 }
