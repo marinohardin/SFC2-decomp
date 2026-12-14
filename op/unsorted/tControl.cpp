@@ -42,3 +42,9 @@ void tControl::vfunction12()
 {
 	vfunction38( 0xb, 0 );
 }
+
+// FUNCTION: STARFLEETOP 0x004c0935
+void tControl::vfunction13()
+{
+	vfunction38( 0xc, 0 );
+}

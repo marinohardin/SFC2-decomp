@@ -5389,7 +5389,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c0907	function	fn_004c0907	tControl	?vfunction38@tControl@@UAEXHH@Z	claim		vtable
 0x004c091b	function	fn_004c091b	tControl	?vfunction40@tControl@@UAEXXZ	claim		vtable
 0x004c0928	function	fn_004c0928	tControl	?vfunction12@tControl@@UAEXXZ	claim		vtable
-0x004c0935	function	fn_004c0935	tControl				vtable
+0x004c0935	function	fn_004c0935	tControl	?vfunction13@tControl@@UAEXXZ	claim		vtable
 0x004c0942	function	fn_004c0942	tControl				vtable
 0x004c095a	function	fn_004c095a	tControl				vtable
 0x004c096f	function	tControl::scalar_deleting_destructor	tControl	??_GtControl@@UAEPAXI@Z	claim		rtti
