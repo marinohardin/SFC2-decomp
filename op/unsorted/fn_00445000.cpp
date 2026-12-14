@@ -5,6 +5,7 @@
 
 #include "unsorted/tShipSystemsFighter.h"
 #include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tIndividualShipSystem.h"
 
 // HYPOTHESIS: the types; the original loads the float at 0x007959cc and pops two dword
 // arguments it does not read.
@@ -83,6 +84,14 @@ float tShipSystemsFighter::vfunction118()
 float tShipSystemsFighter::vfunction120()
 {
     return m40;
+}
+
+// HYPOTHESIS: the dword at m5c4 + 0x30 (+0x5f4) is a ship system; its slot 55 is the current
+// level. m82c scales it and 128 is taken off for each count in m820.
+// FUNCTION: STARFLEETOP 0x00445223
+int tShipSystemsFighter::vfunction142()
+{
+    return ((tIndividualShipSystem**)m5c4)[12]->vfunction56() * m82c - m820 * 128;
 }
 
 // HYPOTHESIS: the block at m5c4 begins with ints indexed by 0x31..0x49.
