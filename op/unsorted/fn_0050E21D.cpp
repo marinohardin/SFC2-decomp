@@ -27,3 +27,17 @@ char ParseTabData::vfunction8( unsigned long param_1, unsigned long param_2, cha
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0050e40a
+char ParseTabData::vfunction7( unsigned long param_1, unsigned long param_2, long *param_3 )
+{
+	assert( param_2 < field_000c && field_0008[param_2] == 2 );
+	*param_3 = 0;
+	IntNode *node = (IntNode *)fn_0050e379( param_1, param_2 );
+	if( node )
+	{
+		*param_3 = node->field_0014;
+		return 1;
+	}
+	return 0;
+}
