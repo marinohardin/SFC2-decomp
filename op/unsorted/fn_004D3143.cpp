@@ -553,27 +553,6 @@ void fn_004d3652( long arg1, long arg2, long arg3, long arg4 )
 	}
 }
 
-// HYPOTHESIS: tVarButtonGroup is not declared in a header yet; only the call below is known.
-class tVarButtonGroup
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual bool vfunction9();
-	virtual void vfunction10();
-	virtual void vfunction11();
-	virtual void vfunction12();
-	void fn_004b54ba();
-	// HYPOTHESIS: a tVisObject through tVisGroup; 0x0045f4c2 below is the base's member.
-};
-
 // FUNCTION: STARFLEETOP 0x004d375b
 void fn_004d375b( tVarButtonGroup* arg1 )
 {
