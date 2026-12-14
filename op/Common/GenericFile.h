@@ -116,10 +116,10 @@ public:
 	virtual int GetEntryCount();															// slot 16
 	virtual int GetSectionCount();															// slot 17
 	virtual bool DeleteItem( std::string name, eGFItemType type );							// slot 18
-	// Slots 19 and 20 (0x005b5221, 0x005b5270) are not named by any symbol. Slot 19 hands its
-	// name to slot 18 with type 0. HYPOTHESIS: slot 20's signature is not known.
+	// Slots 19 and 20 (0x005b5221, 0x005b5270) are not named by any symbol. They hand their
+	// name to slot 18 with type 0 and type 1.
 	virtual bool vfunction20( std::string name );
-	virtual void vfunction21();
+	virtual bool vfunction21( std::string name );
 
 	tGFSection* FindSection( std::string name );
 	tGFEntry* FindEntry( std::string name );

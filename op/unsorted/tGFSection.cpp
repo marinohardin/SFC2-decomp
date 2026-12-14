@@ -20,3 +20,10 @@ bool tGFSection::vfunction20( std::string name )
 	// 0 is what tGFEntry::GetType answers.
 	return DeleteItem( name, (eGFItemType) 0 );
 }
+
+// FUNCTION: STARFLEETOP 0x005b5270
+bool tGFSection::vfunction21( std::string name )
+{
+	// 1 is what tGFSection::GetType answers.
+	return DeleteItem( name, (eGFItemType) 1 );
+}

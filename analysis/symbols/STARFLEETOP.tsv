@@ -12835,7 +12835,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b5211	function	fn_005b5211	tGFSection	?GetFirstEntry@tGFSection@@UAEPAVtGFEntry@@XZ	claim		vtable
 0x005b5219	function	fn_005b5219	tGFSection	?GetFirstSection@tGFSection@@UAEPAV1@XZ	claim		vtable
 0x005b5221	function	fn_005b5221	tGFSection	?vfunction20@tGFSection@@UAE_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		vtable
-0x005b5270	function	fn_005b5270	tGFSection				vtable
+0x005b5270	function	fn_005b5270	tGFSection	?vfunction21@tGFSection@@UAE_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		vtable
 0x005b52bf	function	tDataFactory::scalar_deleting_destructor	tDataFactory				rtti
 0x005b52db	function	fn_005b52db					none
 0x005b52fe	function	tDataFactory::~tDataFactory	tDataFactory				rtti
