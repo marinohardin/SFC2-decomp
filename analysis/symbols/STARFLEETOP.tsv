@@ -13730,8 +13730,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d3b25	function	fn_005d3b25					none
 0x005d3b34	function	fn_005d3b34					none
 0x005d3b7c	function	tRelay::tRelay	tRelay				rtti
-0x005d3bdb	function	tRelay::scalar_deleting_destructor	tRelay				rtti
-0x005d3bf7	function	tRelay::~tRelay	tRelay				rtti
+0x005d3bdb	function	tRelay::scalar_deleting_destructor	tRelay	??_GtRelay@@UAEPAXI@Z	claim		rtti
+0x005d3bf7	function	tRelay::~tRelay	tRelay	??1tRelay@@UAE@XZ	claim		rtti
 0x005d3c14	function	fn_005d3c14	tRelay				vtable
 0x005d3c8b	function	fn_005d3c8b		??0fn_005d3c8b_Record@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N1@Z	claim		none
 0x005d3cc3	function	tMemberCallback<tServerManager,long>::tMemberCallback<tServerManager,long>	tMemberCallback<tServerManager,long>				rtti
@@ -20999,7 +20999,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0071b4b0	function	fn_0071b4b0	nSwitch::tAsyncDataHandler::tImpl				vtable
 0x0071b530	function	nSwitch::tAsyncDataHandler::tAsyncDataHandler	nSwitch::tAsyncDataHandler				rtti
 0x0071b5a0	function	nSwitch::tAsyncDataHandler::scalar_deleting_destructor	nSwitch::tAsyncDataHandler				rtti
-0x0071b5c0	function	nSwitch::tAsyncDataHandler::~tAsyncDataHandler	nSwitch::tAsyncDataHandler				rtti
+0x0071b5c0	function	nSwitch::tAsyncDataHandler::~tAsyncDataHandler	nSwitch::tAsyncDataHandler	??1tAsyncDataHandler@nSwitch@@UAE@XZ	add		rtti
 0x0071b620	function	fn_0071b620	nSwitch::tAsyncDataHandler				vtable
 0x0071b640	function	fn_0071b640	nSwitch::tAsyncDataHandler				vtable
 0x0071b660	function	fn_0071b660	nSwitch::tAsyncDataHandler				vtable
