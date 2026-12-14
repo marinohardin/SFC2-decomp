@@ -59,6 +59,7 @@ python3 tools/symbols.py check || exit 2
 PYTHONPATH="$repo" python3 -m harness.lib.standins --report --base "$base" || true
 # Written to a scratch file first, so a failed labelling never leaves a half-written summary.
 summary=analysis/results/nearmiss.tsv
+trap 'rm -f "$claim_out" "$summary.part"' EXIT
 PYTHONPATH="$repo" python3 -m harness.lib.nearmiss --tsv > "$summary.part" && mv "$summary.part" "$summary" || {
     rm -f "$summary.part"
     echo "ERROR the near-miss labels could not be written to $summary (harness/lib/nearmiss.py printed why above)" >&2
