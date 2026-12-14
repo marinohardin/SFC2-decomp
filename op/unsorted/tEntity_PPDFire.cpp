@@ -23,3 +23,9 @@ void tEntity_PPDFire::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040e689(s);
 	fn_0040e691(s);
 }
+
+// FUNCTION: STARFLEETOP 0x0041d5f9
+int tEntity_PPDFire::vfunction21()
+{
+	return 2;
+}
