@@ -12189,8 +12189,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0059a4d0	function	fn_0059a4d0					none
 0x0059a503	function	fn_0059a503					none
 0x0059a51c	function	tCharacterRelayS::tCharacterRelayS	tCharacterRelayS				rtti
-0x0059a583	function	tCharacterRelayS::scalar_deleting_destructor	tCharacterRelayS				rtti
-0x0059a59f	function	tCharacterRelayS::~tCharacterRelayS	tCharacterRelayS				rtti
+0x0059a583	function	tCharacterRelayS::scalar_deleting_destructor	tCharacterRelayS	??_GtCharacterRelayS@@UAEPAXI@Z	claim		rtti
+0x0059a59f	function	tCharacterRelayS::~tCharacterRelayS	tCharacterRelayS	??1tCharacterRelayS@@UAE@XZ	claim		rtti
 0x0059a622	function	tCharacterRelayS::fn_slot3	tCharacterRelayS	?fn_slot3@tCharacterRelayS@@UAE_NXZ	claim		claim
 0x0059a668	function	fn_0059a668	tCharacterRelayS				vtable
 0x0059a9e2	function	fn_0059a9e2					none
