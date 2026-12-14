@@ -7106,7 +7106,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004eb225	function	fn_004eb225	tPPD_Creator	?vfunction3@tPPD_Creator@@UAEPADXZ	claim		none
 0x004eb22b	function	fn_004eb22b	tPPD_Creator	?vfunction2@tPPD_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004eb2fd	function	tTRBeam::tTRBeam	tTRBeam	??0tTRBeam@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
-0x004eb3bf	function	fn_004eb3bf	tESGLance				vtable
+0x004eb3bf	function	fn_004eb3bf	tESGLance	?vfunction140@tESGLance@@UAEDXZ	claim		vtable
 0x004eb3c7	function	tTRBeam::scalar_deleting_destructor	tTRBeam				rtti
 0x004eb3e3	function	fn_004eb3e3	tTRBeam				vtable
 0x004eb428	function	fn_004eb428	tTRBeam	?vfunction148@tTRBeam@@UAEXXZ	claim		none

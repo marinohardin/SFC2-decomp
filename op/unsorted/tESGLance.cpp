@@ -94,3 +94,9 @@ bool tESGLance::vfunction134()
 {
 	return field_3c >= field_38 && field_10 > 0 && vfunction64();
 }
+
+// FUNCTION: STARFLEETOP 0x004eb3bf
+char tESGLance::vfunction140()
+{
+	return field_110;
+}
