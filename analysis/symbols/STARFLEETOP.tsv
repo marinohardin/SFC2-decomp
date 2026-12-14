@@ -4374,7 +4374,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048edb8	function	fn_0048edb8					none
 0x0048edc2	function	fn_0048edc2	tShuttleConversionPanel				vtable
 0x0048edf6	function	fn_0048edf6					none
-0x0048ef5e	function	fn_0048ef5e	tArea6Panel				vtable
+0x0048ef5e	function	fn_0048ef5e	tArea6Panel	?vfunction2@tArea6Panel@@UAE_NH@Z	claim		vtable
 0x0048efa9	function	fn_0048efa9					none
 0x0048efc1	function	fn_0048efc1					none
 0x0048f056	function	fn_0048f056					none

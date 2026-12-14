@@ -5,9 +5,24 @@
 
 #include "unsorted/tArea6Panel.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/c_0046aa10_msg.h"
+
+long fn_004d338b( long arg1 );
 
 // HYPOTHESIS: the type; the constructor clears it.
 extern int g_00917084;
+
+// FUNCTION: STARFLEETOP 0x0048ef5e
+bool tArea6Panel::vfunction2( int n )
+{
+	if( fn_004d338b( 0x1009b ) >= n )
+		return true;
+
+	c_0046aa10_message msg;
+	msg.id = n == 1 ? 0x1000f : 0x10010;
+	fn_0046aa2b( &msg );
+	return false;
+}
 
 // FUNCTION: STARFLEETOP 0x0048f07d
 tArea6Panel::tArea6Panel()
