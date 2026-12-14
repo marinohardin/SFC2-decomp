@@ -25,7 +25,20 @@ namespace nSwitch
 	class tRequestWithResponse : public nDataStore::tStreamable
 	{
 	public:
+		// Both constructors from the RTTI rows. 0x00716320 takes no argument (0x0054b556 and
+		// 0x0054c544 push none) and clears +0xc, +0x10 and +0x14. 0x00716370 takes the reply
+		// address by value and a second argument (ret 8), sets +0xc and hands both to
+		// 0x00716800, which stores the address at +0x10 and the second argument at +0x14.
+		// HYPOTHESIS: the second argument's type and meaning are not recovered.
+		tRequestWithResponse();
+		tRequestWithResponse( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 		virtual ~tRequestWithResponse();
+		// Slot 1 of the vftables (0x00716460); the derived requests' StreamOut, such as
+		// 0x0054ee75, call it first.
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		// In the original this is slot 2, tStreamable's StreamIn, which the derived requests'
+		// vfunction3 (for example 0x0054b5e9) override and call first. It keeps the name
+		// vfunction3 until every derived request is renamed with it.
 		virtual void vfunction3( nDataStore::tInput& input );
 		// HYPOTHESIS: virtual slots 8 and 9, which 0x00565464 calls statically on a local
 		// request. The first returns, held by a smart pointer, the address the response goes
@@ -39,5 +52,8 @@ namespace nSwitch
 	};
 
 };
+
+// 0x18: the constructors write up to +0x14, and the derived requests' first members are at +0x18.
+typedef char nSwitch_tRequestWithResponse_size_is_0x18[ sizeof( nSwitch::tRequestWithResponse ) == 0x18 ? 1 : -1 ];
 
 #endif
