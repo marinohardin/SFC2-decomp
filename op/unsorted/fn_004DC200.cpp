@@ -84,6 +84,13 @@ void tESG2::fn_004dc62d()
 	field_2c->vfunction132();
 }
 
+// FUNCTION: STARFLEETOP 0x004dc6b5
+void tESG2::vfunction105(int param_1)
+{
+	tBaseWeapon::vfunction105(param_1);
+	fn_004dc62d();
+}
+
 // FUNCTION: STARFLEETOP 0x004dc734
 void tESG2::fn_004dc734()
 {
