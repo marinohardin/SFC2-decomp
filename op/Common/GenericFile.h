@@ -83,6 +83,9 @@ public:
 	std::string Set( std::string value, std::string type, eGFEntryType entryType );
 	std::string Set( std::string value, eGFEntryType entryType );
 	std::string GetEntryValue( eGFEntryType* type );
+	// The game's copy 0x00548c4f takes both out-arguments (ret 0xc); the SDK library's symbol
+	// ?GetEntryValue@tGFEntry@@...PAV23@PAW4eGFEntryType@1@@Z names this overload.
+	std::string GetEntryValue( std::string* value, eGFEntryType* type );
 
 	eGFEntryType field_001c;
 	// HYPOTHESIS: the value

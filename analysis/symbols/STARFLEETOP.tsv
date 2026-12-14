@@ -9614,7 +9614,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005484a7	function	fn_005484a7					none
 0x005484bd	function	tCampaignInfo::tCampaignInfo	tCampaignInfo	??0tCampaignInfo@@QAE@XZ	callers		rtti
 0x005486ff	function	tCampaignInfo::tCampaignInfo	tCampaignInfo				rtti
-0x00548c4f	function	tGFEntry::GetEntryValue	tGFEntry				sdk
+0x00548c4f	function	tGFEntry::GetEntryValue	tGFEntry	?GetEntryValue@tGFEntry@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV23@PAW4eGFEntryType@1@@Z	claim		sdk
 0x00548cab	function	tGFSection::FindSection	tGFSection				sdk
 0x00548cf8	function	fn_00548cf8	tCampaignInfo				vtable
 0x00548e75	function	fn_00548e75	tCampaignInfo				vtable
