@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSpecialSensorSystem.cpp
-// Functions: 0x0043dabd to 0x0043db7b, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// Unit: unsorted/tSpecialSensorSystem.cpp (original file unknown).
+
+#include "unsorted/tIndividualShipSystem.h"
+
+// HYPOTHESIS: the direct base is tRepairableShipSystem (the override calls its slot 38).
+class tSpecialSensorSystem : public tRepairableShipSystem
+{
+public:
+    virtual void vfunction39(float param_1);
+};
+
+// FUNCTION: STARFLEETOP 0x0043dabd
+void tSpecialSensorSystem::vfunction39(float param_1)
+{
+    tRepairableShipSystem::vfunction39(param_1);
+}
