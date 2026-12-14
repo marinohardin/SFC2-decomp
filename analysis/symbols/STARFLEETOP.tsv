@@ -12134,10 +12134,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00598956	function	tAICharacterParameters::tAICharacterParameters	tAICharacterParameters				rtti
 0x005989ee	function	fn_005989ee	tAICharacterParameters				vtable
 0x00598a73	function	fn_00598a73	tAICharacterParameters				vtable
-0x00598aed	function	fn_00598aed		?fn_00598aed@fn_00598aed_owner@@QAE?AVfn_00598aed_value@@XZ	claim		none
-0x00598b08	function	fn_00598b08		?fn_00598b08@fn_00598aed_owner@@QAEJXZ	claim		none
-0x00598b0c	function	fn_00598b0c		?fn_00598b0c@fn_00598aed_owner@@QAEJXZ	claim		none
-0x00598b10	function	fn_00598b10		?fn_00598b10@fn_00598aed_owner@@QAEDXZ	claim		none
+0x00598aed	function	fn_00598aed	tAICharacterParameters	?fn_00598aed@fn_00598aed_owner@@QAE?AVfn_00598aed_value@@XZ	claim		none
+0x00598b08	function	fn_00598b08	tAICharacterParameters	?fn_00598b08@fn_00598aed_owner@@QAEJXZ	claim		none
+0x00598b0c	function	fn_00598b0c	tAICharacterParameters	?fn_00598b0c@fn_00598aed_owner@@QAEJXZ	claim		none
+0x00598b10	function	fn_00598b10	tAICharacterParameters	?fn_00598b10@fn_00598aed_owner@@QAEDXZ	claim		none
 0x00598b3f	function	fn_00598b3f					none
 0x00598b72	function	fn_00598b72					none
 0x00598b8b	function	fn_00598b8b					none

@@ -143,3 +143,7 @@ address	base symbol	new symbol
 0x004f3c7d	?fn_004f3c7d@tFx_Fissure@@QAEMXZ	?vfunction14@tFx_Fissure@@UAEMXZ
 0x004dc24e	?fn_004dc24e@@YIXPADHH@Z	?fn_004dc24e@tESG2@@QAEXH@Z
 0x004dc734	?fn_004dc734@@YIXPAD@Z	?fn_004dc734@tESG2@@QAEXXZ
+0x00598aed	?fn_00598aed@fn_00598aed_owner@@QAE?AVfn_00598aed_value@@XZ	?fn_00598aed@tAICharacterParameters@@QAE?AVtStrength@@XZ
+0x00598b08	?fn_00598b08@fn_00598aed_owner@@QAEJXZ	?fn_00598b08@tAICharacterParameters@@QAEJXZ
+0x00598b0c	?fn_00598b0c@fn_00598aed_owner@@QAEJXZ	?fn_00598b0c@tAICharacterParameters@@QAEJXZ
+0x00598b10	?fn_00598b10@fn_00598aed_owner@@QAEDXZ	?fn_00598b10@tAICharacterParameters@@QAEDXZ

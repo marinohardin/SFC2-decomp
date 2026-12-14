@@ -29,6 +29,14 @@ public:
 	virtual void StreamOut(nDataStore::tOutput& output) const;
 	virtual void StreamIn(nDataStore::tInput& input);
 
+	// Getters 0x00598aed..0x00598b10 return the strength at +0x2c by copy (through tStrength's
+	// copy constructor 0x00529b9e), the longs at +0x50 and +0x54 and the byte at +0x59.
+	// HYPOTHESIS: the byte getter's return type; the bytes are those of a char or a bool.
+	tStrength fn_00598aed();
+	long fn_00598b08();
+	long fn_00598b0c();
+	char fn_00598b10();
+
 	// StreamIn reads +0x0c, +0x24, +0x28, +0x50 and +0x54 as long (0x00535998), StreamOut writes
 	// them as unsigned long (0x00535919).
 	long field_0xc;
