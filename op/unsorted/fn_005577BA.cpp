@@ -54,27 +54,27 @@ void fn_005578b0_Vector::fn_005578b0()
 
 #include <new>
 
-// HYPOTHESIS: tMetaSpecLoader and its nested tCreateShipParams are declared here only as far as these
-// two functions need; the member names and types are unknown.
-class tMetaSpecLoader
-{
-public:
-	class tCreateShipParams : public nDataStore::tStreamable
-	{
-	public:
-		tCreateShipParams(int param_1);
+#include "unsorted/tMetaSpecLoader.h"
+// The class is in unsorted/tMetaSpecLoader.h; empty lines keep the line numbers.
 
-		virtual void StreamOut(nDataStore::tOutput& output) const;
-		virtual void StreamIn(nDataStore::tInput& input);
 
-		int32u field_0c;
-		int32u field_10;
-		int32u field_14;
-		int32u field_18;
-		int32u field_1c;
-		int32u field_20;
-	};
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library allocator's construct() instantiation for tCreateShipParams.
 // FUNCTION: STARFLEETOP 0x005578e5
