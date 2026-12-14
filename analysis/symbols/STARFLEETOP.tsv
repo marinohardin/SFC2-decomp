@@ -7844,11 +7844,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050e1d7	function	ParseTabData::StringNode::scalar_deleting_destructor	ParseTabData::StringNode	??_GStringNode@ParseTabData@@UAEPAXI@Z	claim		rtti
 0x0050e1f3	function	ParseTabData::StringNode::~StringNode	ParseTabData::StringNode	??1StringNode@ParseTabData@@UAE@XZ	claim		rtti
 0x0050e21d	function	fn_0050e21d	ParseTabData				vtable
-0x0050e340	function	fn_0050e340	ParseTabData				vtable
+0x0050e340	function	fn_0050e340	ParseTabData	?vfunction3@ParseTabData@@UAEDGJ@Z	claim		vtable
 0x0050e379	function	fn_0050e379					none
 0x0050e3be	function	fn_0050e3be	ParseTabData				vtable
 0x0050e40a	function	fn_0050e40a	ParseTabData				vtable
-0x0050e456	function	fn_0050e456					none
+0x0050e456	function	fn_0050e456		?fn_0050e456@ParseTabData@@QAEDK@Z	add		none
 0x0050e4b6	function	ParseTabData::OutlineNode::~OutlineNode	ParseTabData::OutlineNode				rtti
 0x0050e4e5	function	ParseTabData::OutlineNode::scalar_deleting_destructor	ParseTabData::OutlineNode				rtti
 0x0050e501	function	fn_0050e501					none

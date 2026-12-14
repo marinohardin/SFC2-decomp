@@ -85,6 +85,10 @@ public:
 	// row (0x0050ea68 passes it on to fn_0050e6b2)
 	virtual char *vfunction10( const char *param_1, char *param_2, long param_3, long param_4, long param_5 );
 
+	// Grows field_0008 to at least param_1 entries (0x0050e340 passes the key + 100).
+	// HYPOTHESIS: a member of this class that answers a byte
+	char fn_0050e456( unsigned long param_1 );
+
 	// HYPOTHESIS: the first row of the parsed table (0x0050e7f1); next row at +0x4 of a row,
 	// next node of the same row at +0x8, key at +0x10, value at +0x14
 	char *field_0004;
