@@ -1,7 +1,7 @@
 #include "Source/network/NetMsgClass.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
-
+#include "unsorted/tShipSystemManager.h"
 extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: two four-byte fields, from the 12 bytes the map at 0x00840ad4 has before the next data; names and types unknown.
