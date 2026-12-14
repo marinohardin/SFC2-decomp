@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tShipSystemsFighter.h"
+#include "unsorted/tSensorGroupSystem.h"
 
 // HYPOTHESIS: the types; the original loads the float at 0x007959cc and pops two dword
 // arguments it does not read.
@@ -11,4 +12,17 @@
 float tShipSystemsFighter::vfunction110( int, int )
 {
     return 1.0f;
+}
+
+// HYPOTHESIS: param_1 is the other ship's systems object; the slot's declared type is int.
+// HYPOTHESIS: the slot returns a value; the original zeroes eax on the null path. The shared
+// declaration says void, so the two instructions that do it are missing here.
+// FUNCTION: STARFLEETOP 0x00445042
+void tShipSystemsFighter::vfunction112( int param_1, int param_2 )
+{
+    tSensorGroupSystem* sensors = (tSensorGroupSystem*)((tShipSystems*)param_1)->vfunction85();
+    if ( sensors != 0 )
+    {
+        sensors->fn_0043f71b( param_1, param_2 );
+    }
 }
