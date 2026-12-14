@@ -2,6 +2,7 @@
 // Evidence:  class (original file unknown)
 
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tIndividualShipSystemList.h"
 
 class tBridgeGroupSystem : public tIndividualShipSystem
 {
@@ -22,6 +23,13 @@ int tBridgeGroupSystem::vfunction17()
     int value = tIndividualShipSystem::vfunction17();
     float level = field_94 * 0.03125f;
     return (int)(level * field_a4 + value);
+}
+
+// FUNCTION: STARFLEETOP 0x0043741c
+bool tIndividualShipSystemList::vfunction24()
+{
+    vfunction19();
+    return true;
 }
 
 // The original body only stores the vftable and goes on to the base destructor.
