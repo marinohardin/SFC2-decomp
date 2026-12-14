@@ -25,6 +25,15 @@ tEntity_HellboreBlast::~tEntity_HellboreBlast()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0042152b
+void tEntity_HellboreBlast::vfunction5()
+{
+	if (field_0x90)
+		field_0x90->vfunction11();
+	if (fIsAlive)
+		fIsAlive = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x00421549
 void tEntity_HellboreBlast::vfunction11(tSFCStream &s, int32u mode)
 {

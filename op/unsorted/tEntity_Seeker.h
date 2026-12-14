@@ -79,6 +79,7 @@ class tEntity_HellboreBlast : public tEntity
 public:
 	tEntity_HellboreBlast( tID aTarget, int aValue );
 	virtual ~tEntity_HellboreBlast();
+	virtual void vfunction5();
 	virtual int vfunction18();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 
@@ -88,7 +89,7 @@ public:
 
 	double fBirthTime;	// +0x88, named and archived by 0x00421549
 	// HYPOTHESIS: the blast effect, a tFx_HellboreBlast by name; only tFx_Base's slot
-	// (offset 0x24) is called on it, by the destructor (0x004214de).
+	// (offset 0x24) is called on it by the destructor (0x004214de), and offset 0x28 by 0x0042152b.
 	tFx_Base *field_0x90;
 	float fScale;	// +0x94, named and archived by 0x00421549
 	char field_0x98[0x8];
