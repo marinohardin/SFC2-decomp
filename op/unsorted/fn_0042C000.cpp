@@ -547,13 +547,13 @@ void fn_0042c69f_Iterator::fn_0042c69f()
 }
 
 // The game's out-of-line copy of the SDK's inline destructor for the wrapper whose Delete is
-// 0x0042cc05 (the member at +0xb4 of tClientCharacter). HYPOTHESIS: the wrapped type.
-// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; the SDK defines it once in the header.
+// 0x0042cc05 (the member at +0xb4 of tClientCharacter).
+// HYPOTHESIS: the wrapped type; the element type of the vector is not recovered.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; the SDK
+// defines it once in the header. The original stores no -1 state before the member's
+// ~tOptex; this build does.
 #include <vector>
 #include "Common/Thread/SingleAccessWrapper.h"
-// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw() (as in fn_00544000.cpp), packed so no line moves: without it no -1 state store before the member's ~tOptex is dropped.
-inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
-	if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }
 
 // FUNCTION: STARFLEETOP 0x0042c6da
 template<> inline tSingleAccessWrapper<std::vector<int> >::~tSingleAccessWrapper()
