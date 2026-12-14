@@ -584,10 +584,10 @@ void fn_004d2636_object::fn_004d290d()
 
 #include "unsorted/tVisObject.h"
 
-// HYPOTHESIS: RTTI names tVisStateObject (derived from tVisObject); its layout is not recovered yet.
-class tVisStateObject : public tVisObject
-{
-};
+#include "unsorted/tVisStateObject.h"
+// The class is in unsorted/tVisStateObject.h; empty lines keep the line numbers.
+
+
 
 // HYPOTHESIS: the global at 0x0092e4a0 is an object whose method 0x004d4728 finds a tVisObject
 // from the second argument; its class is not recovered yet.
