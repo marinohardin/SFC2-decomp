@@ -30,3 +30,9 @@ void tControl::vfunction38( int param_2, int param_3 )
 	// HYPOTHESIS: tMachine takes a tVisGroup; tControl does not derive from it in these headers.
 	field_74.fn_0067f090( (tVisGroup *)this, param_2, param_3 );
 }
+
+// FUNCTION: STARFLEETOP 0x004c091b
+void tControl::vfunction40()
+{
+	vfunction38( 0, 0 );
+}
