@@ -13,3 +13,10 @@ tGFSection* tGFSection::GetFirstSection()
 	// 1 is what tGFSection::GetType answers.
 	return (tGFSection*) GetFirst( (eGFItemType) 1 );
 }
+
+// FUNCTION: STARFLEETOP 0x005b5221
+bool tGFSection::vfunction20( std::string name )
+{
+	// 0 is what tGFEntry::GetType answers.
+	return DeleteItem( name, (eGFItemType) 0 );
+}
