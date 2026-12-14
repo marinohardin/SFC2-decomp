@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tGFSection.cpp
-// Functions: 0x005b5211 to 0x005b5270, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Common/GenericFile.h"
+
+// FUNCTION: STARFLEETOP 0x005b5211
+tGFEntry* tGFSection::GetFirstEntry()
+{
+	// 0 is what tGFEntry::GetType answers.
+	return (tGFEntry*) GetFirst( (eGFItemType) 0 );
+}

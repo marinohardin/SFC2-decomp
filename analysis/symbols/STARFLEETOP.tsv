@@ -12832,7 +12832,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b51fd	function	fn_005b51fd	tGFItem				vtable
 0x005b5201	function	fn_005b5201	tGFItem	?GetNextSection@tGFItem@@UAEPAVtGFSection@@XZ	claim		vtable
 0x005b5209	function	fn_005b5209	tGFItem	?GetNextEntry@tGFItem@@UAEPAVtGFEntry@@XZ	claim		vtable
-0x005b5211	function	fn_005b5211	tGFSection				vtable
+0x005b5211	function	fn_005b5211	tGFSection	?GetFirstEntry@tGFSection@@UAEPAVtGFEntry@@XZ	claim		vtable
 0x005b5219	function	fn_005b5219	tGFSection				vtable
 0x005b5221	function	fn_005b5221	tGFSection				vtable
 0x005b5270	function	fn_005b5270	tGFSection				vtable
