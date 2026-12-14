@@ -10186,7 +10186,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00553e9c	function	fn_00553e9c	nStoredProcedureArguments::tGetCharactersRequest				vtable
 0x00553ed4	function	fn_00553ed4	nStoredProcedureArguments::tGetCharactersRequest				vtable
 0x00553f02	function	fn_00553f02					none
-0x00553f6d	function	fn_00553f6d		??1tAddItem@@QAE@XZ	add		none
+0x00553f6d	function	fn_00553f6d		??1tAddItem@@QAE@XZ	claim		none
 0x00553fa5	function	fn_00553fa5					none
 0x00554004	function	fn_00554004					none
 0x005540a7	function	fn_005540a7					none
