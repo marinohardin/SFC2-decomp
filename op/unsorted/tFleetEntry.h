@@ -6,6 +6,8 @@
 
 #include "unsorted/tVisObject.h"
 #include "unsorted/tVisGroup.h"
+#include "unsorted/tNotifiee.h"
+#include "Tiger/tstring.h"
 
 class tFleetPanel;
 class tGauge;
@@ -15,17 +17,24 @@ class tValueBtn;
 class tObject_004c2669_slot;
 class tObject_00412f08;
 
-// HYPOTHESIS: a notification interface; the analysis names slot 2 of the second vftable of
-// tRadioGroup and tFleetEntry after it.
-class tVisNotifiee
+// tVisNotifiee: RTTI makes it a tNotifiee; vftable 0x007a1eec, 0x30 bytes. Its constructor is
+// inline: tValueBtn's (0x004c178f) and tRadioGroup's (0x004befa2) clear tNotifiee's +0x4, store
+// tNotifiee's vftable (0x007a0ecc), build the tString at +0x8 (0x006230d0) and store this
+// class's. The destructor is out of line at 0x00684940 (deleting form 0x004beb53); it is
+// virtual through tNotifiee's. tDragBar puts the part at +0xe4, tGauge at +0x64, tRadioGroup
+// at +0xd4 and tValueBtn at +0x110: each of their members starts 0x30 bytes later.
+class tVisNotifiee : public tNotifiee
 {
 public:
-	// HYPOTHESIS: the destructor at 0x00684940; whether it is virtual is not known here.
+	tVisNotifiee() {}
 	~tVisNotifiee();
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
+
+	// HYPOTHESIS: a name; tFleetEntry::fn_004c3703 (0x004c3703) compares a tValueBtn's with the
+	// name it looks for.
+	tString m08;
 };
+
+typedef char tVisNotifiee_size_is_0x30[ sizeof( tVisNotifiee ) == 0x30 ? 1 : -1 ];
 
 // HYPOTHESIS: tFleetEntry's base; its constructor is at 0x004befa2 (the analysis splits off
 // its first ten bytes, naming the rest tRadioGroup::tRadioGroup at 0x004befac). Its members
@@ -42,15 +51,13 @@ public:
 	// HYPOTHESIS: a tRadioGroup member next to fn_0067e790, called with the selected button.
 	void fn_0067e7b6(tVisGroup *pButton);
 	bool vfunction31_for_tVisGroup(int *param_1);
-	// HYPOTHESIS: the bytes up to +0x104 are tVisNotifiee's own (a tNotifiee base and a tString
-	// at +0xdc, as its inline construction in 0x004befa2 shows); they stay padding here until
-	// tValueBtn.h, which declares the same bytes itself, changes with tVisNotifiee.
-	char m_padD8[0x2c];
 	// HYPOTHESIS: the types; the constructor clears all three.
 	int field_104;
 	int field_108;
 	int field_10c;
 };
+
+typedef char tRadioGroup_size_is_0x110[ sizeof( tRadioGroup ) == 0x110 ? 1 : -1 ];
 
 class tFleetEntry : public tRadioGroup
 {

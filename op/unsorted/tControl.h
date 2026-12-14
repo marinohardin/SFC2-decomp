@@ -15,7 +15,7 @@ class tAsset;
 // Slot n of the vftable is vfunction(n+1); slots 1 to 36 are tObjBase's. tControl overrides 11
 // to 13 (0x004c0942, 0x004c0928, 0x004c0935), 18 (0x00686080), 20 and 21 (0x004c08f9,
 // 0x004c08fd), 30 (0x004c095a), 31 (0x00685c80) and 35 (0x006860b0); only the slots whose
-// bodies need it are declared again here (11, 12, 13, 20 and 21).
+// bodies need it, or that a derived class calls by name, are declared again here.
 class tControl : public tVisStateObject
 {
 public:
@@ -27,6 +27,12 @@ public:
 	virtual void vfunction13();	// 0x004c0935
 	virtual int vfunction20();	// 0x004c08f9
 	virtual void vfunction21( int n );	// 0x004c08fd
+	// 0x004c095a: hands the control to field_74 (0x0067f400), then runs tObjBase's slot 29
+	// (0x0067d160).
+	virtual void vfunction30();
+	// 0x00685c80: the event handler; tDropList's (0x004c1aa4) and tMetaMapControl's
+	// (0x005e4470) end by calling it directly.
+	virtual bool vfunction31( c_tListBox_Base_Event *event );
 	// 0x00685c40 (ret 4): HYPOTHESIS: loads the control from its asset, as tVisObject's slot 37.
 	virtual void vfunction37( tAsset *asset );
 	// 0x004c0907: hands the control and both values to field_74 (0x0067f090); slots 12 and 13

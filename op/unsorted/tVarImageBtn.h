@@ -1,0 +1,72 @@
+//	tVarImageBtn.h: tVarImageBtn, tSystemButton and tVariableBtn, the image buttons of the ship
+//	panels.
+// Evidence:  class (RTTI: tVariableBtn is a tSystemButton, tSystemButton a tVarImageBtn,
+// tVarImageBtn a tValueBtn; original file unknown)
+
+#ifndef tVarImageBtn_h
+#define tVarImageBtn_h 1
+
+#include "unsorted/tValueBtn.h"
+
+// tVarImageBtn: type descriptor 0x0084cb70, vftables 0x007a456c and 0x007a4560 (tVisNotifiee
+// part at +0x110). The constructor (0x004c98c6) runs tValueBtn's (0x004c178f), stores both
+// vftables, sets the byte at +0x17c and calls 0x00686080 (tControl's slot 17) on itself. The
+// destructor (0x004d6dfd) stores both vftables and runs tValueBtn's. Object size 0x180:
+// tSystemButton's constructor starts its members there.
+// HYPOTHESIS: the slots it adds past tControl's 47 are not declared until tButton derives from
+// tControl (tValueBtn.h).
+class tVarImageBtn : public tValueBtn
+{
+public:
+	tVarImageBtn();	// 0x004c98c6
+	virtual ~tVarImageBtn();	// 0x004d6dfd
+	// HYPOTHESIS: a virtual of tVarImageBtn whose slot is not placed here; only the direct call
+	// from tRepairBtn's override (0x004d69e1) is seen.
+	void fn_004d4de4( int arg );
+
+	// The constructor sets it to 1; tVariableBtn's slot 7 (0x004d5084) draws the button only
+	// while it is clear, and calls 0x00686080 instead.
+	bool field_17c;
+};
+
+typedef char tVarImageBtn_size_is_0x180[ sizeof( tVarImageBtn ) == 0x180 ? 1 : -1 ];
+
+// tSystemButton: type descriptor 0x00854ad8, vftables 0x007a5a54 and 0x007a5a48. The constructor
+// (0x004d503e) runs tVarImageBtn's, clears +0x180 and +0x184 and stores both vftables. Object
+// size 0x188: tVariableBtn's constructor starts its members there.
+class tSystemButton : public tVarImageBtn
+{
+public:
+	tSystemButton();	// 0x004d503e
+
+	int field_180;	// HYPOTHESIS: the type; tShieldBtn (0x004d6937) tests it for 0 and passes it on
+	int field_184;	// HYPOTHESIS: the type; the constructor clears it
+};
+
+typedef char tSystemButton_size_is_0x188[ sizeof( tSystemButton ) == 0x188 ? 1 : -1 ];
+
+// tVariableBtn: type descriptor 0x00854af8, vftables 0x007a5968 and 0x007a595c. The constructor
+// (0x004d5000) runs tSystemButton's, sets +0x198 to -1, clears +0x188, +0x18c and +0x190, sets
+// the byte at +0x194 and stores both vftables. Its deleting destructor (0x004d5068) calls
+// tVarImageBtn's destructor directly. Object size 0x19c (RTTI estimate, and the highest store
+// of the constructor).
+class tVariableBtn : public tSystemButton
+{
+public:
+	tVariableBtn();	// 0x004d5000
+	// 0x004d5084: tObjBase's slot 7 (0x0067d040) with the area while field_17c is clear, else
+	// 0x00686080.
+	virtual void vfunction8( const tRect *area );
+
+	int field_188;	// HYPOTHESIS: the type; the constructor clears it
+	unsigned char field_18c;	// the constructor clears it
+	int field_190;	// HYPOTHESIS: the type; the constructor clears it
+	unsigned char field_194;	// the constructor sets it to 1
+	// 0x004d540d (slot 55, one int) stores the value given here and, when it changes to -1,
+	// calls slot 48 (+0xc0) with 1. The constructor sets it to -1.
+	int field_198;
+};
+
+typedef char tVariableBtn_size_is_0x19c[ sizeof( tVariableBtn ) == 0x19c ? 1 : -1 ];
+
+#endif	// tVarImageBtn_h

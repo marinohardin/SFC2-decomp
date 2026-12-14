@@ -805,7 +805,7 @@ void fn_004d39d6( long arg1 )
 
 // HYPOTHESIS: the lookup tables are not recovered; the five lookups run in turn until one
 // yields an object of the wanted class. The casts' source types are tVisObject and
-// tVarImageBtn (RTTI 0x0084ca18, 0x0084cb70); tVarImageBtn's layout is not recovered.
+// tVarImageBtn (RTTI 0x0084ca18, 0x0084cb70; tVarImageBtn is in unsorted/tVarImageBtn.h).
 #include "unsorted/tVisObject.h"
 
 

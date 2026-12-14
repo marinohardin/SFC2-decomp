@@ -43,9 +43,6 @@ public:
 	virtual void vfunction41(float f);	// 0x004c41d0
 	virtual void vfunction42();	// 0x004c4088
 
-	// HYPOTHESIS: the rest of tVisNotifiee, which tFleetEntry.h declares with its vftable alone:
-	// the constructor clears tNotifiee's +0x4 (here +0x68) and builds a tString at +0x6c.
-	unsigned char field_68[ 0x94 - 0x68 ];
 	// The constructor clears the three floats and the byte and word after them, and sets +0xa8 to
 	// 0x80037000. HYPOTHESIS: the value and its two limits, a flag, and a colour.
 	float field_94;
