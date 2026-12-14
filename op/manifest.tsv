@@ -412,11 +412,21 @@ address	size	symbol	source	modes	decorated
 0x00410657	8	tPhysicalEntity::vfunction61()	unsorted/tPhysicalEntity.cpp	vc6 guest	?vfunction61@tPhysicalEntity@@UAEXXZ
 0x0041065f	8	tPhysicalEntity::vfunction62()	unsorted/tPhysicalEntity.cpp	vc6 guest	?vfunction62@tPhysicalEntity@@UAEXXZ
 0x00410667	8	tPhysicalEntity::vfunction64()	unsorted/tPhysicalEntity.cpp	vc6 guest	?vfunction64@tPhysicalEntity@@UAEMXZ
+0x00410696	12	tEntityAsteroid::vfunction4(tObject_00413ac3_arg *)	unsorted/tEntityAsteroid.cpp	vc6 guest	?vfunction4@tEntityAsteroid@@UAEXPAVtObject_00413ac3_arg@@@Z
 0x00410a46	6	tNetMsg_kKillEntity::mGetMap() const	unsorted/tNetMsg_kKillEntity.cpp	vc6 guest	?mGetMap@tNetMsg_kKillEntity@@UBEPBUtMapItem@tNetMsg@@XZ
 0x00410bfd	59	tEntity_Astral_Sun::tEntity_Astral_Sun()	unsorted/fn_00410BFD.cpp	vc6	??0tEntity_Astral_Sun@@QAE@XZ
 0x00410c38	4	tEntity_Astral_Sun::vfunction18()	unsorted/fn_00410BFD.cpp	vc6 guest	?vfunction18@tEntity_Astral_Sun@@UAEHXZ
+0x00411424	4	tEntity_Astral_Hypermass::vfunction18()	unsorted/tEntity_Astral_Hypermass.cpp	vc6 guest	?vfunction18@tEntity_Astral_Hypermass@@UAEHXZ
+0x0041163c	4	tEntity_Astral_WormHole::vfunction18()	unsorted/tEntity_Astral_WormHole.cpp	vc6 guest	?vfunction18@tEntity_Astral_WormHole@@UAEHXZ
 0x00411790	21	tPhysicalEntity::vfunction41(int)	unsorted/fn_00411790.cpp	vc6 guest	?vfunction41@tPhysicalEntity@@UAEXH@Z
 0x004117a5	68	tEntity_Astral_Fissure::tEntity_Astral_Fissure()	unsorted/fn_00411790.cpp	partial	??0tEntity_Astral_Fissure@@QAE@XZ
+0x004118b6	4	tEntity_Astral_Organian::vfunction18()	unsorted/tEntity_Astral_Organian.cpp	vc6 guest	?vfunction18@tEntity_Astral_Organian@@UAEHXZ
+0x004118ba	28	tEntity_Astral_Organian::`scalar deleting destructor'	unsorted/tEntity_Astral_Organian.cpp	vc6	??_GtEntity_Astral_Organian@@UAEPAXI@Z
+0x004118d6	83	tEntity_Astral_Organian::~tEntity_Astral_Organian()	unsorted/tEntity_Astral_Organian.cpp	partial	??1tEntity_Astral_Organian@@UAE@XZ
+0x00411995	4	tEntity_Astral_Pulsar::vfunction18()	unsorted/tEntity_Astral_Pulsar.cpp	vc6 guest	?vfunction18@tEntity_Astral_Pulsar@@UAEHXZ
+0x00411a0b	47	tEntity_Astral_Edge_O_Space::tEntity_Astral_Edge_O_Space()	unsorted/tEntity_Astral_Edge_O_Space.cpp	vc6	??0tEntity_Astral_Edge_O_Space@@QAE@XZ
+0x00411a3a	4	tEntity_Astral_Edge_O_Space::vfunction18()	unsorted/tEntity_Astral_Edge_O_Space.cpp	vc6 guest	?vfunction18@tEntity_Astral_Edge_O_Space@@UAEHXZ
+0x00411a3e	13	tEntity_Astral_Edge_O_Space::vfunction68(char)	unsorted/tEntity_Astral_Edge_O_Space.cpp	vc6 guest	?vfunction68@tEntity_Astral_Edge_O_Space@@UAEXD@Z
 0x00411f4f	113	tEntity_Corpses::tEntity_Corpses()	unsorted/tEntity_Corpses.cpp	vc6	??0tEntity_Corpses@@QAE@XZ
 0x00411fc0	13	tEntity_Corpses::vfunction67(long)	unsorted/tEntity_Corpses.cpp	vc6 guest	?vfunction67@tEntity_Corpses@@UAEXJ@Z
 0x00411fcd	4	tEntity_Corpses::vfunction18()	unsorted/tEntity_Corpses.cpp	vc6 guest	?vfunction18@tEntity_Corpses@@UAEHXZ
@@ -425,6 +435,11 @@ address	size	symbol	source	modes	decorated
 0x0041203a	75	tEntity_Corpses::vfunction11(tSFCStream &,int32u)	unsorted/tEntity_Corpses.cpp	vc6 guest	?vfunction11@tEntity_Corpses@@UAEXAAVtSFCStream@@K@Z
 0x00412085	100	tEntity_Corpses::vfunction5()	unsorted/tEntity_Corpses.cpp	vc6 guest	?vfunction5@tEntity_Corpses@@UAEXXZ
 0x004120ea	36	tEntity_Corpses::vfunction3()	unsorted/tEntity_Corpses.cpp	vc6 guest	?vfunction3@tEntity_Corpses@@UAEXXZ
+0x004122e8	28	tEntity_DustCloud::`scalar deleting destructor'	unsorted/tEntity_DustCloud.cpp	vc6	??_GtEntity_DustCloud@@UAEPAXI@Z
+0x00412304	11	tEntity_DustCloud::~tEntity_DustCloud()	unsorted/tEntity_DustCloud.cpp	vc6	??1tEntity_DustCloud@@UAE@XZ
+0x004127ab	28	tEntity_IonStorm::`scalar deleting destructor'	unsorted/tEntity_IonStorm.cpp	vc6	??_GtEntity_IonStorm@@UAEPAXI@Z
+0x004127c7	29	tEntity_IonStorm::vfunction3()	unsorted/tEntity_IonStorm.cpp	vc6 guest	?vfunction3@tEntity_IonStorm@@UAEXXZ
+0x004127e4	77	tEntity_IonStorm::~tEntity_IonStorm()	unsorted/tEntity_IonStorm.cpp	vc6	??1tEntity_IonStorm@@UAE@XZ
 0x004128e0	161	tEntity_Mine::tEntity_Mine()	unsorted/tEntity_Mine.cpp	vc6	??0tEntity_Mine@@QAE@XZ
 0x00412981	13	tEntity_Mine::fn_00412981(int)	unsorted/tEntity_Mine.cpp	vc6 guest	?fn_00412981@tEntity_Mine@@UAEXH@Z
 0x0041298e	7	tEntity_Mine::fn_0041298e()	unsorted/tEntity_Mine.cpp	vc6 guest	?fn_0041298e@tEntity_Mine@@UAEHXZ
@@ -565,6 +580,9 @@ address	size	symbol	source	modes	decorated
 0x0041b898	28	tEntity_ShipPiece::`scalar deleting destructor'	unsorted/tEntity_ShipPiece.cpp	vc6	??_GtEntity_ShipPiece@@UAEPAXI@Z
 0x0041b8b4	76	tEntity_ShipPiece::~tEntity_ShipPiece()	unsorted/tEntity_ShipPiece.cpp	vc6	??1tEntity_ShipPiece@@UAE@XZ
 0x0041ba0f	167	tEntity_ShipPiece::vfunction3()	unsorted/tEntity_ShipPiece.cpp	vc6 guest	?vfunction3@tEntity_ShipPiece@@UAEXXZ
+0x0041bf64	4	tEntity_Transporter::vfunction18()	unsorted/tEntity_Transporter.cpp	vc6 guest	?vfunction18@tEntity_Transporter@@UAEHXZ
+0x0041bf68	28	tEntity_Transporter::`scalar deleting destructor'	unsorted/tEntity_Transporter.cpp	vc6	??_GtEntity_Transporter@@UAEPAXI@Z
+0x0041c008	77	tEntity_Transporter::~tEntity_Transporter()	unsorted/tEntity_Transporter.cpp	vc6	??1tEntity_Transporter@@UAE@XZ
 0x0041c1ef	77	tEntity_Weapon::tEntity_Weapon()	unsorted/tEntity_Weapon.cpp	vc6	??0tEntity_Weapon@@QAE@XZ
 0x0041c23c	6	tEntity_Weapon::vfunction66(char)	unsorted/tEntity_Weapon.cpp	vc6 guest	?vfunction66@tEntity_Weapon@@UAEFD@Z
 0x0041c242	7	tEntity_Weapon::vfunction68()	unsorted/tEntity_Weapon.cpp	vc6 guest	?vfunction68@tEntity_Weapon@@UAEJXZ
@@ -590,6 +608,13 @@ address	size	symbol	source	modes	decorated
 0x00420447	76	tEntity_Seeker::vfunction22(unsigned aIndex,void *)	unsorted/tEntity_Seeker.cpp	vc6 guest	?vfunction22@tEntity_Seeker@@UAEXIPAX@Z
 0x00420493	31	tEntity_Seeker::fn_00420493()	unsorted/tEntity_Seeker.cpp	vc6 guest	?fn_00420493@tEntity_Seeker@@QAE_NXZ
 0x004204b2	191	tEntity_HellboreSeeker::vfunction5()	unsorted/tEntity_HellboreSeeker.cpp	vc6 guest	?vfunction5@tEntity_HellboreSeeker@@UAEXXZ
+0x00420ab0	4	tEntity_Shockwave::vfunction18()	unsorted/tEntity_Shockwave.cpp	vc6 guest	?vfunction18@tEntity_Shockwave@@UAEHXZ
+0x00420c3a	4	tEntity_ProximityDetonation::vfunction18()	unsorted/tEntity_ProximityDetonation.cpp	vc6 guest	?vfunction18@tEntity_ProximityDetonation@@UAEHXZ
+0x00420e46	4	tEntity_ADDBlast::vfunction18()	unsorted/tEntity_ADDBlast.cpp	vc6 guest	?vfunction18@tEntity_ADDBlast@@UAEHXZ
+0x00420e4a	28	tEntity_ADDBlast::`scalar deleting destructor'	unsorted/tEntity_ADDBlast.cpp	vc6	??_GtEntity_ADDBlast@@UAEPAXI@Z
+0x00420e66	101	tEntity_ADDBlast::~tEntity_ADDBlast()	unsorted/tEntity_ADDBlast.cpp	vc6	??1tEntity_ADDBlast@@UAE@XZ
+0x00420f49	13	tEntity_ADDBlast::vfunction25(int)	unsorted/tEntity_ADDBlast.cpp	vc6 guest	?vfunction25@tEntity_ADDBlast@@UAEXH@Z
+0x004210bc	10	tEntity_ADDBlast::vfunction14()	unsorted/tEntity_ADDBlast.cpp	vc6 guest	?vfunction14@tEntity_ADDBlast@@UAEMXZ
 0x0042114e	113	tEntity_MineBlast::tEntity_MineBlast()	unsorted/tEntity_MineBlast.cpp	vc6	??0tEntity_MineBlast@@QAE@XZ
 0x004211bf	28	tEntity_MineBlast::`scalar deleting destructor'	unsorted/tEntity_MineBlast.cpp	vc6	??_GtEntity_MineBlast@@UAEPAXI@Z
 0x004211db	77	tEntity_MineBlast::~tEntity_MineBlast()	unsorted/tEntity_MineBlast.cpp	vc6	??1tEntity_MineBlast@@UAE@XZ
@@ -624,6 +649,7 @@ address	size	symbol	source	modes	decorated
 0x00422565	40	fn_00422565(short *)	unsorted/tEntityControlShip.cpp	vc6 guest	?fn_00422565@@YAXPAF@Z
 0x0042258d	388	tEntityControlShip::fn_0042258d()	unsorted/tEntityControlShip.cpp	vc6 guest	?fn_0042258d@tEntityControlShip@@UAEXXZ
 0x00422711	38	tEntityControlShip::fn_00422711()	unsorted/tEntityControlShip.cpp	vc6 guest	?fn_00422711@tEntityControlShip@@UAEXXZ
+0x00422914	4	tTestEntity::vfunction18()	unsorted/tTestEntity.cpp	vc6 guest	?vfunction18@tTestEntity@@UAEHXZ
 0x004230b9	13	fn_004230b9(int*)	unsorted/fn_00423000.cpp	vc6	?fn_004230b9@@YIPAHPAH@Z
 0x004230c6	69	fn_004230c6_List::fn_004230c6()	unsorted/fn_00423000.cpp	vc6 guest	?fn_004230c6@fn_004230c6_List@@QAEXXZ
 0x0042310b	55	fn_0042310b_Pool::fn_0042310b(int)	unsorted/fn_00423000.cpp	vc6 guest	?fn_0042310b@fn_0042310b_Pool@@QAEPAHH@Z
@@ -675,6 +701,9 @@ address	size	symbol	source	modes	decorated
 0x00424a8f	160	tEntityMgr::mArchive(tSFCStream &,unsigned long)	unsorted/tEntityMgr.cpp	vc6 guest	?mArchive@tEntityMgr@@UAEXAAVtSFCStream@@K@Z
 0x00424b90	119	tStrMgrCore::tStrMgrCore(unsigned char)	unsorted/tStrMgrCore.cpp	vc6	??0tStrMgrCore@@QAE@E@Z
 0x00424c07	28	tStrMgrCore::`scalar deleting destructor'	unsorted/tStrMgrCore.cpp	vc6	??_GtStrMgrCore@@UAEPAXI@Z
+0x00424c81	28	tEntityNameManager::`scalar deleting destructor'	unsorted/tEntityNameManager.cpp	vc6	??_GtEntityNameManager@@UAEPAXI@Z
+0x00424c9d	71	tEntityNameManager::~tEntityNameManager()	unsorted/tEntityNameManager.cpp	vc6	??1tEntityNameManager@@UAE@XZ
+0x00424cfa	19	tEntityNameManager::fn_00424cfa()	unsorted/tEntityNameManager.cpp	vc6 guest	?fn_00424cfa@tEntityNameManager@@QAEXXZ
 0x00424d28	15	fn_00424d28_class::fn_00424d28()	unsorted/fn_00424D28.cpp	vc6 guest	?fn_00424d28@fn_00424d28_class@@QAEXXZ
 0x00424d37	15	fn_00424d28_class::fn_00424d37(const tString&)	unsorted/fn_00424D28.cpp	vc6 guest	?fn_00424d37@fn_00424d28_class@@QAEXABVtString@@@Z
 0x00424d46	228	fn_00424d28_class::fn_00424d46(const char*)	unsorted/fn_00424D28.cpp	vc6 guest	?fn_00424d46@fn_00424d28_class@@QAEPAVtString@@PBD@Z
@@ -871,6 +900,17 @@ address	size	symbol	source	modes	decorated
 0x0042dd9b	38	fn_0042dd9b(tStream_BasicFile *,tChunk_0042dd9b *)	unsorted/fn_0042DD9B.cpp	vc6 guest	?fn_0042dd9b@@YAPAVtStream_BasicFile@@PAV1@PAUtChunk_0042dd9b@@@Z
 0x0042ddc1	51	operator>>(tStream_BasicFile &,tPoint3 &)	unsorted/fn_0042DD9B.cpp	vc6 guest	??5@YAAAVtStream_BasicFile@@AAV0@AAUtPoint3@@@Z
 0x0042ddf4	64	operator>>(tStream_BasicFile &,RGBQUAD &)	unsorted/fn_0042DD9B.cpp	vc6 guest	??5@YAAAVtStream_BasicFile@@AAV0@AAUtagRGBQUAD@@@Z
+0x0042e11d	7	t3DModel::~t3DModel()	unsorted/t3DModel.cpp	vc6	??1t3DModel@@UAE@XZ
+0x0042e124	29	t3DModel::`scalar deleting destructor'	unsorted/t3DModel.cpp	partial	??_Gt3DModel@@UAEPAXI@Z
+0x0042e141	15	tModel0::fn_0042e141(unsigned int)	unsorted/tModel0.cpp	vc6 guest	?fn_0042e141@tModel0@@UAEXI@Z
+0x0042e150	5	tModel0::fn_0042e150()	unsorted/tModel0.cpp	vc6 guest	?fn_0042e150@tModel0@@UAEXXZ
+0x0042e155	12	tModel0::fn_0042e155(unsigned int)	unsorted/tModel0.cpp	vc6 guest	?fn_0042e155@tModel0@@UAE_NI@Z
+0x0042e161	4	tModel0::fn_0042e161()	unsorted/tModel0.cpp	vc6 guest	?fn_0042e161@tModel0@@UAEMXZ
+0x0042e165	4	tModel0::fn_0042e165()	unsorted/tModel0.cpp	vc6 guest	?fn_0042e165@tModel0@@UAEMXZ
+0x0042e169	28	tModel0::`scalar deleting destructor'	unsorted/tModel0.cpp	vc6	??_GtModel0@@UAEPAXI@Z
+0x0042e185	66	tModel0::~tModel0()	unsorted/tModel0.cpp	partial	??1tModel0@@UAE@XZ
+0x0042ee2c	59	fn_0042ee2c_Object::operator=(const fn_0042ee2c_Object&)	unsorted/tModel0.cpp	vc6 guest	??4fn_0042ee2c_Object@@QAEAAV0@ABV0@@Z
+0x0042ee67	19	tModel0::fn_0042ee67()	unsorted/tModel0.cpp	vc6 guest	?fn_0042ee67@tModel0@@UAEIXZ
 0x0042f2de	8	t3DVisual::vfunction2()	unsorted/t3DVisual.cpp	vc6 guest	?vfunction2@t3DVisual@@UAEHXZ
 0x0042f2e6	7	t3DVisual::vfunction3()	unsorted/t3DVisual.cpp	vc6 guest	?vfunction3@t3DVisual@@UAEHXZ
 0x0042f2ed	6	t3DVisual::vfunction5()	unsorted/t3DVisual.cpp	vc6 guest	?vfunction5@t3DVisual@@UAEPBDXZ
@@ -1077,6 +1117,12 @@ address	size	symbol	source	modes	decorated
 0x0043894d	39	tCloakSystem::vfunction72()	unsorted/tCloakSystem.cpp	vc6 guest	?vfunction72@tCloakSystem@@UAEMXZ
 0x00438974	64	tCloakSystem::vfunction76(float,int)	unsorted/tCloakSystem.cpp	vc6 guest	?vfunction76@tCloakSystem@@UAEMMH@Z
 0x00439ff6	71	tProbeSystem::vfunction72()	unsorted/fn_00439E98.cpp	vc6 guest	?vfunction72@tProbeSystem@@UAEMXZ
+0x0043c783	21	tScienceOfficerSystem::fn_0043c783()	unsorted/tScienceOfficerSystem.cpp	vc6 guest	?fn_0043c783@tScienceOfficerSystem@@UAEMXZ
+0x0043c798	7	tScienceOfficerSystem::fn_0043c798()	unsorted/tScienceOfficerSystem.cpp	vc6 guest	?fn_0043c798@tScienceOfficerSystem@@QAEHXZ
+0x0043c79f	13	tScienceOfficerSystem::fn_0043c79f(int)	unsorted/tScienceOfficerSystem.cpp	vc6 guest	?fn_0043c79f@tScienceOfficerSystem@@QAEXH@Z
+0x0043c89e	37	tScienceOfficerSystem::fn_0043c89e()	unsorted/tScienceOfficerSystem.cpp	vc6 guest	?fn_0043c89e@tScienceOfficerSystem@@QAEXXZ
+0x0043ca04	39	tSecurityOfficerSystem::fn_0043ca04(int)	unsorted/tSecurityOfficerSystem.cpp	vc6 guest	?fn_0043ca04@tSecurityOfficerSystem@@QAE_NH@Z
+0x0043d046	30	tWeaponsOfficerSystem::fn_0043d046()	unsorted/tWeaponsOfficerSystem.cpp	vc6 guest	?fn_0043d046@tWeaponsOfficerSystem@@QAEXXZ
 0x0043d9c7	65	fn_0043d9c7_Object::fn_0043d9c7(int)	unsorted/fn_0043D9C7.cpp	vc6 guest	?fn_0043d9c7@fn_0043d9c7_Object@@QAEXH@Z
 0x0043dfd4	28	tSensorGroupSystem::`scalar deleting destructor'	unsorted/tSensorGroupSystem.cpp	vc6	??_GtSensorGroupSystem@@UAEPAXI@Z
 0x0043dff0	174	tSensorGroupSystem::~tSensorGroupSystem()	unsorted/tSensorGroupSystem.cpp	vc6	??1tSensorGroupSystem@@UAE@XZ
@@ -1537,6 +1583,7 @@ address	size	symbol	source	modes	decorated
 0x0045ddf7	71	tCampaignState::~tCampaignState()	unsorted/tCampaignState.cpp	partial	??1tCampaignState@@UAE@XZ
 0x0045de5a	82	tCampaignState::tCampaignState()	unsorted/tCampaignState.cpp	vc6	??0tCampaignState@@QAE@XZ
 0x0045deac	28	tCampaignState::scalar_deleting_destructor(unsigned char)	unsorted/tCampaignState.cpp	vc6 guest	?scalar_deleting_destructor@tCampaignState@@QAEPAV1@E@Z
+0x0045f25e	6	tState_CampaignSelector::vfunction13()	unsorted/tState_Namespace_CampaignSelector__tState_CampaignSelector.cpp	vc6 guest	?vfunction13@tState_CampaignSelector@tState_Namespace_CampaignSelector@@UAEPADXZ
 0x00460175	24	fn_00460175()	unsorted/fn_00460000.cpp	vc6 guest	?fn_00460175@@YAXXZ
 0x0046018d	78	fn_0046018d_class::fn_0046018d()	unsorted/fn_00460000.cpp	vc6 guest	?fn_0046018d@fn_0046018d_class@@QAEXXZ
 0x004601db	59	fn_004601db_class::fn_004601db(const std::string &)	unsorted/fn_00460000.cpp	vc6 guest	?fn_004601db@fn_004601db_class@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z
@@ -1789,14 +1836,24 @@ address	size	symbol	source	modes	decorated
 0x00477749	128	tState_NetSetup::fn_00477749()	unsorted/tState_Namespace_NetSetup__tState_NetSetup.cpp	vc6 guest	?fn_00477749@tState_NetSetup@tState_Namespace_NetSetup@@QAEXXZ
 0x004777d3	10	g_tState_NetSetup (dynamic initializer)	unsorted/tState_Namespace_NetSetup__tState_NetSetup.cpp	vc6	
 0x004777dd	12	g_tState_NetSetup (atexit registration)	unsorted/tState_Namespace_NetSetup__tState_NetSetup.cpp	vc6	
+0x00478359	6	tState_PersonalCampaignSetup::vfunction13()	unsorted/tState_Namespace_Race__tState_PersonalCampaignSetup.cpp	vc6 guest	?vfunction13@tState_PersonalCampaignSetup@tState_Namespace_Race@@UAEPADXZ
 0x00479486	6	tState_Namespace_Race::tState_Race::vfunction13()	unsorted/tState_Namespace_Race__tState_Race.cpp	vc6 guest	?vfunction13@tState_Race@tState_Namespace_Race@@UAEPADXZ
 0x004799d9	10	g_00910d18 (dynamic initializer)	unsorted/tState_Namespace_Race__tState_Race.cpp	vc6	
 0x004799f9	59	??1tState_Race@tState_Namespace_Race@@UAE@XZ	unsorted/tState_Namespace_Race__tState_Race.cpp	vc6	??1tState_Race@tState_Namespace_Race@@UAE@XZ
 0x00479ad9	10	g_00911fc8 (dynamic initializer)	unsorted/fn_00479AD9.cpp	vc6	
+0x00479c5a	6	fn_00479c5a()	unsorted/tState_RunCampaign.cpp	vc6	?fn_00479c5a@@YGPAXXZ
+0x00479c60	6	tState_RunCampaign::vfunction13()	unsorted/tState_RunCampaign.cpp	vc6 guest	?vfunction13@tState_RunCampaign@@UAEPADXZ
+0x0047a4f5	17	tState_RunCampaign::fn_0047a4f5()	unsorted/tState_RunCampaign.cpp	vc6 guest	?fn_0047a4f5@tState_RunCampaign@@QAEXXZ
+0x0047a506	12	tState_RunCampaign::fn_0047a506()	unsorted/tState_RunCampaign.cpp	vc6 guest	?fn_0047a506@tState_RunCampaign@@QAEXXZ
+0x0047b2e1	18	tState_ContCampaign::tState_ContCampaign()	unsorted/tState_ContCampaign.cpp	vc6	??0tState_ContCampaign@@QAE@XZ
+0x0047b30f	6	fn_0047b30f()	unsorted/tState_ContCampaign.cpp	vc6	?fn_0047b30f@@YGPAXXZ
+0x0047b315	6	tState_ContCampaign::vfunction13()	unsorted/tState_ContCampaign.cpp	vc6 guest	?vfunction13@tState_ContCampaign@@UAEPADXZ
+0x0047b8f1	6	tState_SelectGame::vfunction13()	unsorted/tState_Namespace_Setup__tState_SelectGame.cpp	vc6 guest	?vfunction13@tState_SelectGame@tState_Namespace_Setup@@UAEPADXZ
 0x0047bc96	6	tState_Namespace_Setup::tState_Setup::vfunction13()	unsorted/tState_Namespace_Setup__tState_Setup.cpp	vc6 guest	?vfunction13@tState_Setup@tState_Namespace_Setup@@UAEPADXZ
 0x0047c100	10	g_009132a8 (dynamic initializer)	unsorted/tState_Namespace_Setup__tState_Setup.cpp	vc6	
 0x0047c120	53	??1tState_Setup@tState_Namespace_Setup@@UAE@XZ	unsorted/tState_Namespace_Setup__tState_Setup.cpp	vc6	??1tState_Setup@tState_Namespace_Setup@@UAE@XZ
 0x0047c155	38	??0tState_Setup@tState_Namespace_Setup@@QAE@XZ	unsorted/tState_Namespace_Setup__tState_Setup.cpp	vc6	??0tState_Setup@tState_Namespace_Setup@@QAE@XZ
+0x0047cc02	6	tState_SingleCampaignScreen::vfunction13()	unsorted/tState_Namespace_SingleCampaignScreen__tState_SingleCampaignScreen.cpp	vc6 guest	?vfunction13@tState_SingleCampaignScreen@tState_Namespace_SingleCampaignScreen@@UAEPADXZ
 0x0047ebca	1171	tState_SingleCampaignSelector::fn_0047ebca()	Source/states/SingleCampaignSelector.cpp	vc6 guest	?fn_0047ebca@tState_SingleCampaignSelector@tState_Namespace_SingleCampaignSelector@@QAEXXZ
 0x0047f05d	160	fn_0047f05d(int)	unsorted/fn_0047F000.cpp	vc6	?fn_0047f05d@@YG?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z
 0x0047f439	198	c_0047f439_Owner::fn_0047f439(int)	unsorted/fn_0047F000.cpp	partial	?fn_0047f439@c_0047f439_Owner@@QAEXH@Z
@@ -1830,6 +1887,8 @@ address	size	symbol	source	modes	decorated
 0x004840fc	6	tState_Namespace_Startup::tState_Startup::vfunction13()	unsorted/tState_Namespace_Startup__tState_Startup.cpp	vc6 guest	?vfunction13@tState_Startup@tState_Namespace_Startup@@UAEPADXZ
 0x0048415d	58	tState_Namespace_Startup::tState_Startup::fn_0048415d()	unsorted/tState_Namespace_Startup__tState_Startup.cpp	vc6 guest	?fn_0048415d@tState_Startup@tState_Namespace_Startup@@QAEXXZ
 0x004847b8	28	tState_Namespace_Startup::tState_Startup::vfunction17(int *)	unsorted/tState_Namespace_Startup__tState_Startup.cpp	vc6 guest	?vfunction17@tState_Startup@tState_Namespace_Startup@@UAEXPAH@Z
+0x00484cfa	28	tState_SupplyDock::`scalar deleting destructor'	unsorted/tState_Namespace_SupplyDock__tState_SupplyDock.cpp	vc6	??_GtState_SupplyDock@tState_Namespace_SupplyDock@@UAEPAXI@Z
+0x00484d16	138	tState_SupplyDock::~tState_SupplyDock()	unsorted/tState_Namespace_SupplyDock__tState_SupplyDock.cpp	partial	??1tState_SupplyDock@tState_Namespace_SupplyDock@@UAE@XZ
 0x00484e47	48	tState_SupplyDock::vfunction4()	unsorted/tState_Namespace_SupplyDock__tState_SupplyDock.cpp	vc6 guest	?vfunction4@tState_SupplyDock@tState_Namespace_SupplyDock@@UAE_NXZ
 0x00485658	6	tState_SupplyDock::vfunction13()	unsorted/tState_Namespace_SupplyDock__tState_SupplyDock.cpp	vc6 guest	?vfunction13@tState_SupplyDock@tState_Namespace_SupplyDock@@UAEPADXZ
 0x0048612c	126	tSupplyDockItem::tSupplyDockItem(long,long,long,long,long)	Source/states/SupplyDockItem.cpp	vc6	??0tSupplyDockItem@@QAE@JJJJJ@Z
