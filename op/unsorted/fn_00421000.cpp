@@ -23,6 +23,7 @@ tEntity_DirectFire* fn_00421740()
 
 
 
+
 // FUNCTION: STARFLEETOP 0x00421775
 tEntity_PPDFire* fn_00421775()
 {
@@ -39,6 +40,7 @@ tEntity_ESG* fn_004217aa()
 }
 
 // See the top of the file for tEntity_DriftingSeeker.
+
 
 
 
