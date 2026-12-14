@@ -4317,7 +4317,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048c36d	function	fn_0048c36d	tFleetPanel	?fn_0048c36d@tFleetPanel@@QAEXH@Z	claim		none
 0x0048c3a6	function	fn_0048c3a6	tFleetPanel	?vfunction3@tFleetPanel@@UAEXPAH@Z	claim		none
 0x0048c3e7	function	fn_0048c3e7	tFleetPanel	?vfunction6@tFleetPanel@@QAEXMHH@Z	claim		none
-0x0048c418	function	fn_0048c418	tFleetPanel	?vfunction4@tFleetPanel@@QAEXXZ	claim		none
+0x0048c418	function	fn_0048c418	tFleetPanel	?vfunction4@tFleetPanel@@UAEXXZ	claim		none
 0x0048c52c	function	fn_0048c52c		?fn_0048c52c@tFleetPanel@@QAEXPAV?$vector@HV?$allocator@H@std@@@std@@0@Z	callers		none
 0x0048c632	function	fn_0048c632		?fn_0048c632@tFleetPanel@@QAEXPAV?$vector@HV?$allocator@H@std@@@std@@@Z	callers		none
 0x0048c689	function	tHelmPanel::tHelmPanel	tHelmPanel				rtti
@@ -5390,7 +5390,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c091b	function	fn_004c091b	tControl	?vfunction40@tControl@@UAEXXZ	claim		vtable
 0x004c0928	function	fn_004c0928	tControl	?vfunction12@tControl@@UAEXXZ	claim		vtable
 0x004c0935	function	fn_004c0935	tControl	?vfunction13@tControl@@UAEXXZ	claim		vtable
-0x004c0942	function	fn_004c0942	tControl				vtable
+0x004c0942	function	fn_004c0942	tControl	?vfunction11@tControl@@UAE_NXZ	claim		vtable
 0x004c095a	function	fn_004c095a	tControl				vtable
 0x004c096f	function	tControl::scalar_deleting_destructor	tControl	??_GtControl@@UAEPAXI@Z	claim		rtti
 0x004c098b	function	fn_004c098b	tDragBar				vtable
@@ -14324,11 +14324,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e3511	function	fn_005e3511	tMetaMapControl	?fn_005e3511@tMetaMapControl@@QAEXH@Z	claim		none
 0x005e361d	function	fn_005e361d	tMetaMapControl	?fn_005e361d@tMetaMapControl@@QAEXPBUtRect@@@Z	claim		none
 0x005e36a3	function	fn_005e36a3	tMetaMapControl	?fn_005e36a3@tMetaMapControl@@QAEXXZ	claim		none
-0x005e36cd	function	fn_005e36cd	tMetaMapControl	?fn_005e36cd@tMetaMapControl@@QAEXPAUfn_005e381f_entry@@H@Z	claim		none
-0x005e370c	function	fn_005e370c	tMetaMapControl	?fn_005e370c@tMetaMapControl@@QAEXPAUfn_005e381f_entry@@H@Z	claim		none
+0x005e36cd	function	fn_005e36cd	tMetaMapControl	?fn_005e36cd@tMetaMapControl@@QAEXPAVtMetaMapNormalIcon@@H@Z	claim		none
+0x005e370c	function	fn_005e370c	tMetaMapControl	?fn_005e370c@tMetaMapControl@@QAEXPAVtMetaMapNormalIcon@@H@Z	claim		none
 0x005e374b	function	fn_005e374b	tMetaMapControl	?fn_005e374b@tMetaMapControl@@QAEXPAVtMetaMapSprite@@HPAUc_tScrollBar_FieldA8@@HHK@Z	claim		none
-0x005e37c4	function	fn_005e37c4	tMetaMapControl	?fn_005e37c4@tMetaMapControl@@QAEXPAUfn_005e381f_entry@@HH@Z	claim		none
-0x005e37d8	function	fn_005e37d8	tMetaMapControl	?fn_005e37d8@tMetaMapControl@@QAEXPAUfn_005e381f_entry@@HH@Z	claim		none
+0x005e37c4	function	fn_005e37c4	tMetaMapControl	?fn_005e37c4@tMetaMapControl@@QAEXPAVtMetaMapNormalIcon@@HH@Z	claim		none
+0x005e37d8	function	fn_005e37d8	tMetaMapControl	?fn_005e37d8@tMetaMapControl@@QAEXPAVtMetaMapNormalIcon@@HH@Z	claim		none
 0x005e381f	function	fn_005e381f	tMetaMapControl	?fn_005e381f@tMetaMapControl@@QAEXPAVtMetaMapNormalHex@@H@Z	claim		none
 0x005e3891	function	fn_005e3891	tMetaMapControl	?fn_005e3891@tMetaMapControl@@QAEXPAVtMetaMapNormalHex@@H@Z	claim		none
 0x005e3903	function	fn_005e3903	tMetaMapControl	?fn_005e3903@tMetaMapControl@@QAEXPAVtMetaMapNormalHex@@H@Z	claim		none
@@ -14366,7 +14366,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e4531	function	fn_005e4531	tMetaMapControl	?vfunction43@tMetaMapControl@@QAEXH@Z	claim		none
 0x005e4541	function	fn_005e4541		?assign@?$vector@PAUc_tScrollBar_FieldA8@@V?$allocator@PAUc_tScrollBar_FieldA8@@@std@@@std@@QAEXIABQAUc_tScrollBar_FieldA8@@@Z	callers		none
 0x005e45a0	function	fn_005e45a0		??1?$vector@VtMetaMapNormalHex@@V?$allocator@VtMetaMapNormalHex@@@std@@@std@@QAE@XZ	claim		none
-0x005e45d3	function	fn_005e45d3		??1?$vector@Ufn_005e381f_entry@@V?$allocator@Ufn_005e381f_entry@@@std@@@std@@QAE@XZ	claim		none
+0x005e45d3	function	fn_005e45d3		??1?$vector@VtMetaMapNormalIcon@@V?$allocator@VtMetaMapNormalIcon@@@std@@@std@@QAE@XZ	claim		none
 0x005e4606	function	fn_005e4606		?erase@?$vector@PAUc_tScrollBar_FieldA8@@V?$allocator@PAUc_tScrollBar_FieldA8@@@std@@@std@@QAEPAPAUc_tScrollBar_FieldA8@@PAPAU3@0@Z	claim		none
 0x005e4638	function	fn_005e4638		??1tMetaMapNormalHex@@QAE@XZ	callers		none
 0x005e469e	function	fn_005e469e	tMetaMapControl				vtable

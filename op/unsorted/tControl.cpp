@@ -48,3 +48,9 @@ void tControl::vfunction13()
 {
 	vfunction38( 0xc, 0 );
 }
+
+// FUNCTION: STARFLEETOP 0x004c0942
+bool tControl::vfunction11()
+{
+	return !vfunction14() && ( field_40 & 1 );
+}

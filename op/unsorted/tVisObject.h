@@ -226,7 +226,7 @@ public:
 	// 0x0067cc70: sets the rectangle at +0x34 and tells the parent.
 	virtual void vfunction9( short left, short top, short right, short bottom );
 	virtual int vfunction10();	// 0x0046c436
-	virtual void vfunction11();
+	virtual bool vfunction11();	// +0x28: tControl's override (0x004c0942) returns a flag
 	virtual void vfunction12();	// +0x2c
 	virtual void vfunction13(); virtual bool vfunction14();
 	virtual void vfunction15( bool a );

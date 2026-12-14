@@ -14,15 +14,15 @@ class tAsset;
 
 // Slot n of the vftable is vfunction(n+1); slots 1 to 36 are tObjBase's. tControl overrides 11
 // to 13 (0x004c0942, 0x004c0928, 0x004c0935), 18 (0x00686080), 20 and 21 (0x004c08f9,
-// 0x004c08fd), 30 (0x004c095a), 31 (0x00685c80) and 35 (0x006860b0); their tObjBase
-// declarations do not all have the return types these bodies show (11 returns a flag), so they
-// are not declared again here, except slot 20.
+// 0x004c08fd), 30 (0x004c095a), 31 (0x00685c80) and 35 (0x006860b0); only the slots whose
+// bodies need it are declared again here (11, 12, 13, 20 and 21).
 class tControl : public tVisStateObject
 {
 public:
 	tControl();	// 0x00684a70
 	// 0x004c0861: calls 0x00686060, then the members' destructors (tMachine 0x0067f490).
 	virtual ~tControl();
+	virtual bool vfunction11();	// 0x004c0942
 	virtual void vfunction12();	// 0x004c0928
 	virtual void vfunction13();	// 0x004c0935
 	virtual int vfunction20();	// 0x004c08f9
