@@ -4283,7 +4283,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048a9c1	function	fn_0048a9c1	tArea3Panel				vtable
 0x0048ab3a	function	tCommunicationsPanel::tCommunicationsPanel	tCommunicationsPanel				rtti
 0x0048ac38	function	tArea3Panel::~tArea3Panel	tArea3Panel				rtti
-0x0048ac48	function	fn_0048ac48	tCommunicationsPanel				vtable
+0x0048ac48	function	fn_0048ac48	tCommunicationsPanel	?vfunction2@tCommunicationsPanel@@UAEXXZ	claim		vtable
 0x0048ac5e	function	tCommunicationsPanel::scalar_deleting_destructor	tCommunicationsPanel				rtti
 0x0048ac7a	function	tCommunicationsPanel::~tCommunicationsPanel	tCommunicationsPanel				rtti
 0x0048acc0	function	fn_0048acc0	tCommunicationsPanel				vtable
