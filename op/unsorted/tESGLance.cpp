@@ -82,3 +82,9 @@ float tESGLance::vfunction118(unsigned char param_1)
 {
 	return g_007961ac;
 }
+
+// FUNCTION: STARFLEETOP 0x004de02c
+float tESGLance::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+	return g_007961ac;
+}
