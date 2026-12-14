@@ -4469,8 +4469,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00493855	function	fn_00493855	tMultiplePanel	?fn_00493855@tMultiplePanel@@UAEPAVtBaseWeapon@@H@Z	add		vtable
 0x00493891	function	fn_00493891	tMultiplePanel				vtable
 0x00493a24	function	fn_00493a24	tMultiDisruptorPanel				vtable
-0x00493abe	function	fn_00493abe	tMultiDisruptorPanel	?fn_00493abe@tMultiDisruptorPanel@@UAEPAVtBaseWeapon@@H@Z	claim		none
-0x00493af5	function	fn_00493af5	tMultiDisruptorPanel	?fn_00493af5@tMultiDisruptorPanel@@UAEXXZ	claim		none
+0x00493abe	function	fn_00493abe	tMultiDisruptorPanel	?vfunction9@tMultiDisruptorPanel@@UAEPAVtBaseWeapon@@H@Z	claim		none
+0x00493af5	function	fn_00493af5	tMultiDisruptorPanel	?vfunction7@tMultiDisruptorPanel@@UAEXXZ	claim		none
 0x00493b19	function	fn_00493b19	tMultiDisruptorPanel				vtable
 0x00493c58	function	fn_00493c58	tMultiESGPanel				vtable
 0x00493ccf	function	fn_00493ccf	tMultiESGPanel				vtable
@@ -6320,7 +6320,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d4cd0	function	fn_004d4cd0					none
 0x004d4d08	function	fn_004d4d08					none
 0x004d4d7c	function	fn_004d4d7c					none
-0x004d4de4	function	fn_004d4de4	tVarImageBtn				vtable
+0x004d4de4	function	fn_004d4de4	tVarImageBtn	?fn_004d4de4@tVarImageBtn@@QAEXH@Z	add		vtable
 0x004d4ea2	function	fn_004d4ea2	tSystemButton				vtable
 0x004d4f20	function	fn_004d4f20					none
 0x004d4f43	function	fn_004d4f43	tSystemButton				vtable
@@ -6371,7 +6371,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d6978	function	fn_004d6978					none
 0x004d69cd	function	fn_004d69cd	tSystemButton				vtable
 0x004d69da	function	fn_004d69da	tSystemButton				vtable
-0x004d69e1	function	fn_004d69e1	tRepairBtn				vtable
+0x004d69e1	function	fn_004d69e1	tRepairBtn	?vfunction48@tRepairBtn@@QAEXH@Z	claim		vtable
 0x004d69ed	function	fn_004d69ed	tRepairBtn				vtable
 0x004d6a4f	function	fn_004d6a4f					none
 0x004d6a84	function	tHitNRunBtn::tHitNRunBtn	tHitNRunBtn				rtti

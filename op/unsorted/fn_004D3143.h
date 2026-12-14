@@ -8,6 +8,16 @@ class tString;
 class tValueBase;
 class c_00468677_source;
 
+// HYPOTHESIS: the base classes of tVarImageBtn and its layout are not recovered.
+class tVarImageBtn
+{
+public:
+	virtual void fn_vfunction0();
+	// HYPOTHESIS: a virtual of tVarImageBtn whose slot is not placed here; only the direct call
+	// from an override is seen.
+	void fn_004d4de4( int arg );
+};
+
 // HYPOTHESIS: the parameter types are the ones the callers in tState_NetSetup and
 // tState_GameConnections pass (control names, a value object, a control id); the widths of the
 // bool parameters are the byte compares in the bodies (0x004d34c5, 0x004d35bf), and

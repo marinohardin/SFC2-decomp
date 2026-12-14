@@ -808,11 +808,10 @@ void fn_004d39d6( long arg1 )
 // tVarImageBtn (RTTI 0x0084ca18, 0x0084cb70); tVarImageBtn's layout is not recovered.
 #include "unsorted/tVisObject.h"
 
-class tVarImageBtn
-{
-public:
-	virtual void fn_vfunction0();
-};
+
+
+
+
 
 class fn_00674750_owner
 {
