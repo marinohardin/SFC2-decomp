@@ -7993,11 +7993,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00512711	function	fn_00512711	tAIHeavyPhaserOfficer				vtable
 0x00512782	function	tAIHellboreOfficer::tAIHellboreOfficer	tAIHellboreOfficer				rtti
 0x0051285f	function	fn_0051285f	tAIHellboreOfficer				vtable
-0x00512a03	function	tAIMaulerOfficer::tAIMaulerOfficer	tAIMaulerOfficer				rtti
-0x00512a28	function	fn_00512a28	tAIMaulerOfficer				vtable
-0x00512a62	function	fn_00512a62	tAIMaulerOfficer				vtable
-0x00512b2c	function	fn_00512b2c	tAIMaulerOfficer				vtable
-0x00512b45	function	fn_00512b45					none
+0x00512a03	function	tAIMaulerOfficer::tAIMaulerOfficer	tAIMaulerOfficer	??0tAIMaulerOfficer@@QAE@HH@Z	claim		rtti
+0x00512a28	function	fn_00512a28	tAIMaulerOfficer	?vfunction6_for_tAIOfficer@tAIMaulerOfficer@@QAEHPAHDH@Z	claim		vtable
+0x00512a62	function	fn_00512a62	tAIMaulerOfficer	?vfunction18@tAIMaulerOfficer@@UAEMEPAVtObject_00429103@@PAVtObject_005142b3_entry@@@Z	claim		vtable
+0x00512b2c	function	fn_00512b2c	tAIMaulerOfficer	?vfunction10_for_tAIOfficer@tAIMaulerOfficer@@QAE_NPAH@Z	claim		vtable
+0x00512b45	function	fn_00512b45		?fn_00512b45@tAIMaulerOfficer@@QAEMXZ	add		none
 0x00512bb1	function	tAIPhaserOfficer::tAIPhaserOfficer	tAIPhaserOfficer				rtti
 0x00512bfe	function	fn_00512bfe	tAIPhaserOfficer				vtable
 0x00512c58	function	fn_00512c58	tAIPhaserOfficer	?vfunction13@tAIPhaserOfficer@@UAEXPAHH@Z	claim		none
@@ -8023,7 +8023,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00513d1b	function	fn_00513d1b		?fn_00513d1b@fn_00513d1b_Layout@@QAEXXZ	claim		none
 0x00513d44	function	fn_00513d44		?fn_00513d44@fn_00513d44_Layout@@QAEPAU1@XZ	claim		none
 0x00513d5c	function	fn_00513d5c		?fn_00513d5c@fn_00513d44_Layout@@QAEPAU1@DMMED@Z	claim		none
-0x00513d82	function	fn_00513d82					none
+0x00513d82	function	fn_00513d82		??0tAIWeaponOfficer@@QAE@HHH@Z	add		none
 0x00513e90	function	tAIWeaponOfficer::scalar_deleting_destructor	tAIWeaponOfficer	??_GtAIWeaponOfficer@@UAEPAXI@Z	claim		rtti
 0x00513eac	function	tAIWeaponOfficer::tAIWeaponOfficer	tAIWeaponOfficer	??0tAIWeaponOfficer@@QAE@HHHH@Z	claim		claim
 0x00513fc2	function	tAIWeaponOfficer::~tAIWeaponOfficer	tAIWeaponOfficer	??1tAIWeaponOfficer@@UAE@XZ	claim		claim
@@ -8062,7 +8062,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00515288	function	fn_00515288					none
 0x005152ae	function	fn_005152ae					none
 0x0051530c	function	tAIECCMOfficer::tAIECCMOfficer	tAIECCMOfficer				rtti
-0x0051536e	function	fn_0051536e	tAIECMOfficer				vtable
+0x0051536e	function	fn_0051536e	tAIECMOfficer	?vfunction3@tAIECMOfficer@@UAE_NXZ	claim		vtable
 0x00515397	function	fn_00515397	tAIECCMOfficer				vtable
 0x00515599	function	fn_00515599	tAIECCMOfficer				vtable
 0x005155bf	function	fn_005155bf	tAIECCMOfficer				vtable
@@ -8070,7 +8070,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005156d8	function	fn_005156d8	tAIECMOfficer				vtable
 0x005158f0	function	fn_005158f0	tAIECMOfficer				vtable
 0x0051593b	function	fn_0051593b	tAIECMOfficer				vtable
-0x005159ba	function	fn_005159ba	tAIECMOfficer				vtable
+0x005159ba	function	fn_005159ba	tAIECMOfficer	?vfunction6_for_tExtraEnergyRequest@tAIECMOfficer@@UAEMXZ	claim		vtable
 0x005159be	function	fn_005159be					none
 0x00515a0d	function	tAIFighterOfficer::tAIFighterOfficer	tAIFighterOfficer				rtti
 0x00515a29	function	fn_00515a29	tAIFighterOfficer				vtable
@@ -8111,7 +8111,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005183e6	function	fn_005183e6	tAIHitAndRunOfficer				vtable
 0x0051840c	function	fn_0051840c	tAIHitAndRunOfficer				vtable
 0x0051842c	function	fn_0051842c	tAIHitAndRunOfficer				vtable
-0x00518603	function	fn_00518603	tAIECMOfficer				vtable
+0x00518603	function	fn_00518603	tAIECMOfficer	?vfunction3_for_tExtraEnergyRequest@tAIECMOfficer@@UAEMXZ	claim		vtable
 0x0051863f	function	fn_0051863f		??0fn_0051863f_Holder@@QAE@JMM@Z	claim		none
 0x0051872f	function	fn_0051872f		??0fn_0051872f_Holder@@QAE@XZ	claim		none
 0x00518745	function	fn_00518745					none
@@ -8155,17 +8155,17 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051a92b	function	fn_0051a92b	tEntity_Tractor				vtable
 0x0051a96a	function	fn_0051a96a		??0fn_0051a96a_Holder@@QAE@JMM@Z	claim		none
 0x0051aa59	function	tAIShieldReinforcementOfficer::tAIShieldReinforcementOfficer	tAIShieldReinforcementOfficer				rtti
-0x0051aaea	function	tAIShieldReinforcementOfficer::scalar_deleting_destructor	tAIShieldReinforcementOfficer				rtti
-0x0051ab06	function	fn_0051ab06	tAIShieldReinforcementOfficer				vtable
-0x0051ab2f	function	tAIShieldReinforcementOfficer::~tAIShieldReinforcementOfficer	tAIShieldReinforcementOfficer				rtti
+0x0051aaea	function	tAIShieldReinforcementOfficer::scalar_deleting_destructor	tAIShieldReinforcementOfficer	??_GtAIShieldReinforcementOfficer@@UAEPAXI@Z	claim		rtti
+0x0051ab06	function	fn_0051ab06	tAIShieldReinforcementOfficer	?vfunction3@tAIShieldReinforcementOfficer@@UAE_NXZ	claim		vtable
+0x0051ab2f	function	tAIShieldReinforcementOfficer::~tAIShieldReinforcementOfficer	tAIShieldReinforcementOfficer	??1tAIShieldReinforcementOfficer@@UAE@XZ	claim		rtti
 0x0051ab80	function	fn_0051ab80	tAIShieldReinforcementOfficer				vtable
 0x0051abd6	function	fn_0051abd6					none
 0x0051ac5b	function	fn_0051ac5b		?fn_0051ac5b@@YGJJ@Z	claim		none
-0x0051ac91	function	fn_0051ac91	tAIShieldReinforcementOfficer				vtable
-0x0051aca5	function	fn_0051aca5	tAIShieldReinforcementOfficer				vtable
-0x0051acce	function	fn_0051acce	tAIShieldReinforcementOfficer				vtable
+0x0051ac91	function	fn_0051ac91	tAIShieldReinforcementOfficer	?vfunction3_for_tExtraEnergyRequest@tAIShieldReinforcementOfficer@@UAEMXZ	claim		vtable
+0x0051aca5	function	fn_0051aca5	tAIShieldReinforcementOfficer	?vfunction4_for_tExtraEnergyRequest@tAIShieldReinforcementOfficer@@UAEMXZ	claim		vtable
+0x0051acce	function	fn_0051acce	tAIShieldReinforcementOfficer	?fn_005240fa@tAIShieldReinforcementOfficer@@UAE_NM@Z	claim		vtable
 0x0051ace0	function	fn_0051ace0	tAIShieldReinforcementOfficer				vtable
-0x0051adea	function	fn_0051adea	tAIShieldReinforcementOfficer				vtable
+0x0051adea	function	fn_0051adea	tAIShieldReinforcementOfficer	?vfunction6_for_tExtraEnergyRequest@tAIShieldReinforcementOfficer@@UAEMXZ	claim		vtable
 0x0051ae36	function	tAIShuttleOfficer::tAIShuttleOfficer	tAIShuttleOfficer				rtti
 0x0051ae87	function	fn_0051ae87	tAIShuttleOfficer				vtable
 0x0051b071	function	fn_0051b071		?fn_0051b071@@YA_NPAVfn_0051b071_Object@@H@Z	claim		none
@@ -8173,16 +8173,16 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051b112	function	fn_0051b112		?fn_0051b112@@YA_NPAVtObject_0042496f@@@Z	claim		none
 0x0051b152	function	fn_0051b152	tAIShuttleOfficer				vtable
 0x0051b1b8	function	tAITBombOfficer::tAITBombOfficer	tAITBombOfficer				rtti
-0x0051b226	function	fn_0051b226	tAITBombOfficer				vtable
+0x0051b226	function	fn_0051b226	tAITBombOfficer	?vfunction5@tAITBombOfficer@@UAEXPAVtObject_00525081@@@Z	claim		vtable
 0x0051b230	function	fn_0051b230	tAITBombOfficer				vtable
-0x0051b5ba	function	fn_0051b5ba	tAITractorOfficer				vtable
+0x0051b5ba	function	fn_0051b5ba	tAITractorOfficer	?fn_005240fa@tAITractorOfficer@@UAE_NM@Z	claim		vtable
 0x0051b5cc	function	fn_0051b5cc	tAITBombOfficer				vtable
 0x0051b6a2	function	tAITractorOfficer::tAITractorOfficer	tAITractorOfficer				rtti
-0x0051b70e	function	fn_0051b70e	tAITractorOfficer				vtable
-0x0051b713	function	fn_0051b713	tAITractorOfficer				vtable
+0x0051b70e	function	fn_0051b70e	tAITractorOfficer	?vfunction6@tAITractorOfficer@@UAEXXZ	claim		vtable
+0x0051b713	function	fn_0051b713	tAITractorOfficer	?vfunction7@tAITractorOfficer@@UAEXXZ	claim		vtable
 0x0051b718	function	fn_0051b718	tAITractorOfficer				vtable
 0x0051bb69	function	fn_0051bb69	tAITractorOfficer				vtable
-0x0051bc19	function	fn_0051bc19	tAITractorOfficer				vtable
+0x0051bc19	function	fn_0051bc19	tAITractorOfficer	?vfunction6_for_tExtraEnergyRequest@tAITractorOfficer@@UAEMXZ	claim		vtable
 0x0051bc55	function	tAITransportOfficer::tAITransportOfficer	tAITransportOfficer				rtti
 0x0051bc86	function	tAITBombOfficer::scalar_deleting_destructor	tAITBombOfficer				rtti
 0x0051bca2	function	fn_0051bca2	tAITransportOfficer				vtable

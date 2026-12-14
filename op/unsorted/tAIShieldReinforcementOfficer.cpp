@@ -3,6 +3,38 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/tAICaptain.h"
+#include "unsorted/tState_Tactical.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/fn_0090bed4_Object.h"
+
+// HYPOTHESIS: a float constant of the exe's; its value is not known here.
+extern float g_00795620;
+// HYPOTHESIS: the float constant 0.5 at 0x007959c8.
+extern float g_007959c8;
+
+// FUNCTION: STARFLEETOP 0x0051ab06
+bool tAIShieldReinforcementOfficer::vfunction3()
+{
+	tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(fShipID);
+	if (ship && ship->field_0xad4->vfunction94())
+	{
+		return true;
+	}
+	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x0051aaea
+// FUNCTION: STARFLEETOP 0x0051ab2f
+tAIShieldReinforcementOfficer::~tAIShieldReinforcementOfficer()
+{
+	// MATCH-ONLY: a pointer member at +0x20, read by offset. The object is 0x24 bytes, but
+	// declaring the members in tAICaptain.h lowers tAICaptain's constructor's partial score
+	// (10.02% to 9.95%); declare them there once that constructor is closer to the original.
+	// HYPOTHESIS: the type, from its destructor at 0x004afa40.
+	delete *(fn_004afa40_Array **)((char *)this + 0x20);
+}
+
 // FUNCTION: STARFLEETOP 0x0051ac5b
 long __stdcall fn_0051ac5b(long facing)
 {
@@ -22,4 +54,45 @@ long __stdcall fn_0051ac5b(long facing)
 		return 0x02;
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0051ac91
+float tAIShieldReinforcementOfficer::vfunction3_for_tExtraEnergyRequest()
+{
+	// MATCH-ONLY: the member at +0x1c, read by offset, for the reason given in the destructor.
+	// HYPOTHESIS: the type; only its test against zero is seen.
+	if (*(int *)((char *)this + 0x1c))
+	{
+		return 1.0f;
+	}
+	return 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x0051aca5
+float tAIShieldReinforcementOfficer::vfunction4_for_tExtraEnergyRequest()
+{
+	tAICaptain *captain = (tAICaptain *)g_p0090bed4->fn_005235a7(fShipID);
+	if (captain && captain->field_0x3a44)
+	{
+		return 0.0f;
+	}
+	return g_00795620;
+}
+
+// FUNCTION: STARFLEETOP 0x0051acce
+bool tAIShieldReinforcementOfficer::fn_005240fa(float amount)
+{
+	tEnergyRequest::fn_005240fa(amount);
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0051adea
+float tAIShieldReinforcementOfficer::vfunction6_for_tExtraEnergyRequest()
+{
+	// MATCH-ONLY: the member at +0x1c, read by offset, for the reason given in the destructor.
+	if (*(int *)((char *)this + 0x1c))
+	{
+		return g_007959c8;
+	}
+	return 0.0f;
 }

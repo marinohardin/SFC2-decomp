@@ -19,6 +19,9 @@ public:
 	int vfunction6_for_tAIOfficer(int *param_1, char param_2, int param_3);
 	// HYPOTHESIS: slot 10 (0x00512b2c): whether 0x00512b45 returns a non-zero value.
 	bool vfunction10_for_tAIOfficer(int *param_1);
+	// HYPOTHESIS: a member, as the code at 0x00512b45 reads through ecx; what its float
+	// means is not known.
+	float fn_00512b45();
 	virtual float vfunction18(int8u param_1, tObject_00429103 *param_2, tObject_005142b3_entry *param_3);	// 0x00512a62
 };
 

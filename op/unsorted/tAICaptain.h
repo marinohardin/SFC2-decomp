@@ -9,6 +9,7 @@
 #include <vector>
 #include "tEntity.h"
 #include "tAIOfficer.h"
+#include "tEnergyRequest.h"
 #include "tAIHelmOfficer.h"
 #include "tAIOffensiveOfficer.h"
 #include "tAIDefensiveOfficer.h"
@@ -17,14 +18,17 @@
 #include "fn_0090be9c_type.h"
 #include "tShipCommand.h"
 // HYPOTHESIS: the second base of the officers that ask for extra energy (RTTI); only its position in each officer is known, from the pointers tAICaptain's constructor hands to its power object.
-class tExtraEnergyRequest
+class tExtraEnergyRequest : public tEnergyRequest
 {
 public:
-	virtual void vfunction1();
+	// HYPOTHESIS: the return types of slots 3 to 6; only slot 6 is evidenced (0x005159ba).
+	virtual float vfunction3_for_tExtraEnergyRequest();
+	virtual float vfunction4_for_tExtraEnergyRequest();
+	virtual float vfunction5_for_tExtraEnergyRequest();
+	virtual float vfunction6_for_tExtraEnergyRequest();
 };
 class tObject_00528a11;
 #include "unsorted/tObject_005237dc.h"
-
 
 
 
@@ -93,12 +97,17 @@ class tAIShieldReinforcementOfficer : public tAIOfficer, public tExtraEnergyRequ
 {
 public:
 	tAIShieldReinforcementOfficer(int aShipID);
+	virtual ~tAIShieldReinforcementOfficer();
 	// HYPOTHESIS: slot 2 (0x0051ab80): calls 0x0051abd6 with the selector while the officer
 	// is on (+0x8), the target exists and lies within the range at +0xc.
 	virtual void vfunction2(int *param_1, int param_2);
 	// HYPOTHESIS: slot 3 (0x0051ab06): whether the ship has the system at slot 93 (0x174) of
 	// its object at 0xad4.
 	virtual bool vfunction3();
+	virtual bool fn_005240fa(float amount);
+	virtual float vfunction3_for_tExtraEnergyRequest();
+	virtual float vfunction4_for_tExtraEnergyRequest();
+	virtual float vfunction6_for_tExtraEnergyRequest();
 	void fn_0051abd6(int *param_1);
 };
 class tAIECMOfficer : public tAIOfficer, public tExtraEnergyRequest
@@ -108,6 +117,14 @@ public:
 	// HYPOTHESIS: slot 3 (0x0051536e): whether the ship has the system at slot 84 (0x150) of
 	// its object at 0xad4.
 	virtual bool vfunction3();
+	virtual float vfunction3_for_tExtraEnergyRequest();
+	virtual float vfunction6_for_tExtraEnergyRequest();
+
+	// HYPOTHESIS: a float, as slot 6 (0x005159ba) returns it; the rest is not declared yet.
+	float field_0x1c;                       // +0x1c
+	// HYPOTHESIS: a float, as slot 3 (0x00518603) returns it.
+	float field_0x20;                       // +0x20
+	char field_0x24[0x2c];                  // +0x24
 };
 class tAIECCMOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
@@ -118,6 +135,10 @@ class tAITractorOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
 public:
 	tAITractorOfficer(int aShipID);
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual bool fn_005240fa(float amount);
+	virtual float vfunction6_for_tExtraEnergyRequest();
 };
 class tAIRepairOfficer : public tAIOfficer
 {
@@ -138,6 +159,10 @@ class tAITBombOfficer : public tAITransportOfficer, public tExtraEnergyRequest
 {
 public:
 	tAITBombOfficer(int aShipID);
+	// HYPOTHESIS: slot 5 keeps the formation, as the base slot's argument (0x0051b226).
+	virtual void vfunction5(tObject_00525081 *param_1);
+	char field_0x2c[0x1c];                  // +0x2c
+	tObject_00525081 *field_0x48;           // +0x48
 };
 class tAIHETOfficer : public tAIOfficer
 {
