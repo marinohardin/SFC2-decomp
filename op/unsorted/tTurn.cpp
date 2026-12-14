@@ -48,3 +48,9 @@ const char* tTurn::SQLTableName() const
 {
 	return "TurnDescription";
 }
+
+// FUNCTION: STARFLEETOP 0x005416dc
+const char* tTurn::SQLFieldNames() const
+{
+	return " ( ID, Locked, LockID, Turn ) ";
+}
