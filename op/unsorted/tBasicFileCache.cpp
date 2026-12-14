@@ -11,7 +11,7 @@
 #include "unsorted/tBasicFileCache.h"
 
 void fn_0050baa5(void *entry);
-
+void *fn_0050bc1d(void *prev);
 // FUNCTION: STARFLEETOP 0x0050ba75
 unsigned char tBasicFileCache::mEOF( void )
 {
@@ -80,6 +80,43 @@ unsigned long tBasicFileCache::mRead( void *buffer, unsigned long size )
 	return read;
 }
 
+// FUNCTION: STARFLEETOP 0x0050bb75
+unsigned long tBasicFileCache::mWrite( const void *buffer, unsigned long size )
+{
+	const char *src = (const char *) buffer;
+	unsigned long written = 0;
+	assert( src );
+	if ( !field_0008 )
+		return 0;
+	while ( size )
+	{
+		if ( field_000c == *(unsigned long *) field_0008 )
+		{
+			field_000c = 0;
+			void *next = *(void **)( (char *) field_0008 + 0x10 );
+			if ( !next )
+			{
+				field_0008 = fn_0050bc1d( field_0008 );
+				if ( !field_0008 )
+					break;
+			}
+			else
+				field_0008 = next;
+		}
+		unsigned long count = *(unsigned long *) field_0008 - field_000c;
+		if ( size <= count )
+			count = size;
+		memcpy( *(char **)( (char *) field_0008 + 0x08 ) + field_000c, src, count );
+		written += count;
+		src += count;
+		*(unsigned long *)( (char *) field_0008 + 0x04 ) += count;
+		field_000c += count;
+		size -= count;
+		field_0010 += count;
+	}
+	return written;
+}
+
 // HYPOTHESIS: allocates an entry with its 0x200-byte block and, given a previous entry,
 // links it in directly after that one (previous at +0x0c, next at +0x10).
 // FUNCTION: STARFLEETOP 0x0050bc1d
@@ -140,15 +177,8 @@ unsigned char tBasicFileCache::mSeekSet( long position )
 		if ( !block )
 			return 0;
 	}
-
-
-
 	field_0008 = block;
 	field_000c = position;
 	field_0010 = start;
 	return 1;
-
-
-
-
 }
