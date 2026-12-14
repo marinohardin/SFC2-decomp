@@ -11,3 +11,12 @@ bool tAITractorOfficer::fn_005240fa(float amount)
 	tEnergyRequest::fn_005240fa(amount);
 	return false;
 }
+
+// FUNCTION: STARFLEETOP 0x0051b70e
+void tAITractorOfficer::vfunction6()
+{
+	// MATCH-ONLY: a flag of this class at +0x30, not declared yet: giving the class its members
+	// changes the size tAICaptain's constructor allocates, and so that function's recorded score.
+	// HYPOTHESIS: the flag is a byte; only this store of it is known.
+	reinterpret_cast<char *>(this)[0x30] = 1;
+}
