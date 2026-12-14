@@ -3,7 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "unsorted/tRelay.h"
+#include "unsorted/tMapRelayS.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -26,10 +26,25 @@ public:
 	virtual void	fn_slot4( void );
 
 protected:
-	// HYPOTHESIS: the class recovery sizes the class 0xd4; the member is not recovered.
-	int32u	field_d0;
+	// +0xd0: the destructor deletes it through slot 0 under the optex.
+	// HYPOTHESIS: a tObject. Only the virtual destructor in slot 0 is evidence.
+	tObject*	field_d0;
+	// +0xd4: the destructor ends it with the empty body at 0x005d80e0, so the class is at least
+	// 0xd8 bytes, not the 0xd4 of the class recovery.
+	// HYPOTHESIS: the class of tMapRelayS's last member, which ends with the same shared body.
+	fn_005c19a3_Object	field_d4;
 };
-typedef char tNewsRelayS_size_is_0xd4[sizeof(tNewsRelayS) == 0xd4 ? 1 : -1];
+typedef char tNewsRelayS_size_is_0xd8[sizeof(tNewsRelayS) == 0xd8 ? 1 : -1];
+
+// FUNCTION: STARFLEETOP 0x005a5deb
+// FUNCTION: STARFLEETOP 0x005a5e07
+tNewsRelayS::~tNewsRelayS()
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	delete field_d0;
+	field_d0 = NULL;
+}
 
 // FUNCTION: STARFLEETOP 0x005a5e8e
 bool tNewsRelayS::fn_slot3( void )
