@@ -6,37 +6,37 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
 
-// HYPOTHESIS: the SDK's ShipClasses.h enum; no shared header declares it yet.
-enum eClassTypes
-{
-	kNoClassType = -1,
-	kClassShuttle = 0,
-	kClassPseudoFighter,
-	kClassFreighter,
-	kClassFrigate,
-	kClassDestroyer,
-	kClassWarDestroyer,
-	kClassLightCruiser,
-	kClassHeavyCruiser,
-	kClassNewHeavyCruiser,
-	kClassHeavyBattlecruiser,
-	kClassCarrier,
-	kClassDreadnought,
-	kClassBattleship,
-	kClassFirstShip = kClassShuttle,
-	kClassLastShip = kClassBattleship,
-	kClassListeningPost,
-	kClassBaseStation,
-	kClassBattleStation,
-	kClassStarBase,
-	kClassFirstBase = kClassListeningPost,
-	kClassLastBase = kClassStarBase,
-	kClassLastVessel = kClassLastBase,
-	kClassMonster,
-	kClassPlanets,
-	kClassSpecial,
-	kMaxClasses
-};
+#include "unsorted/SharedEnums.h"
+// eClassTypes is declared in unsorted/SharedEnums.h; these comment lines keep the line numbers.
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 const int32 kMinBPV = 0;
 const int32 kMaxBPV = 32767;

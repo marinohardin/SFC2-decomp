@@ -4,15 +4,15 @@
 #include "Tiger/tbasic.h"
 #include "Common/DynamicAllocator.h"
 
-// HYPOTHESIS: the SDK's enums, with only the values this unit needs.
-enum eClassTypes
-{
-	kNoClassType = -1
-};
-enum eTeamID
-{
-	kNoTeam = -1
-};
+#include "unsorted/SharedEnums.h"
+// eClassTypes and eTeamID are declared in unsorted/SharedEnums.h; these comment lines keep
+// the line numbers.
+//
+//
+//
+//
+//
+//
 enum eShipOptions
 {
 	kNoShipOptions = 0

@@ -4,9 +4,9 @@
 #include "Tiger/tstring.h"
 #include "Source/network/NetMsgClass.h"
 
-// HYPOTHESIS: only the sizes of the SDK's two enumerations matter here; their values are not listed.
-enum iNotifyEvents {};
-enum eTeamID {};
+#include "unsorted/SharedEnums.h"
+// iNotifyEvents and eTeamID are declared in unsorted/SharedEnums.h.
+//
 
 struct tShipSystemsInfo : public tNetMsg
 {
