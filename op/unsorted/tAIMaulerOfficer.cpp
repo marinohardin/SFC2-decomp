@@ -22,3 +22,11 @@ int tAIMaulerOfficer::vfunction6_for_tAIOfficer(int *param_1, char param_2, int 
 		return 0;
 	return tAIWeaponOfficer::vfunction6_for_tAIOfficer(param_1, param_2, param_3);
 }
+
+// FUNCTION: STARFLEETOP 0x00512b2c
+bool tAIMaulerOfficer::vfunction10_for_tAIOfficer(int *param_1)
+{
+	if (fn_00512b45() != 0.0f)
+		return true;
+	return false;
+}
