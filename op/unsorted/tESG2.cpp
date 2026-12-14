@@ -45,3 +45,19 @@ int tESG2::fn_004dc9df()
 		result = field_4b0[1];
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x004dca50
+int tESG2::vfunction150()
+{
+	int result = 5;
+	// HYPOTHESIS: field_fc holds unsigned bits; the cast stops the top bit's test being widened.
+	if (((unsigned char)field_fc & 0x80u) > 0)
+		result = 4;
+	else if ((field_fc & 0x40u) > 0)
+		result = 3;
+	else if ((field_fc & 0x20u) > 0)
+		result = 2;
+	else if ((field_fc & 0x10u) > 0)
+		result = 1;
+	return result;
+}
