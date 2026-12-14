@@ -239,7 +239,7 @@ public:
 	virtual void vfunction4() = 0;							// slot 3
 	virtual int vfunction5() = 0;							// slot 4
 	virtual int vfunction6() = 0;							// slot 5
-	virtual int vfunction7( int *arg1 ) = 0;				// slot 6
+	virtual bool vfunction7( tPoint3 *arg1 ) = 0;			// slot 6
 	virtual void vfunction8( int arg1 ) = 0;				// slot 7
 	virtual int vfunction9() = 0;							// slot 8
 	virtual void vfunction10( bool arg1 ) = 0;				// slot 9
@@ -355,7 +355,7 @@ public:
 	virtual void vfunction4();						// 0x004af384
 	virtual int vfunction5();						// 0x004af618
 	virtual int vfunction6();						// 0x004af61f
-	virtual int vfunction7( int *arg1 );			// 0x004af626
+	virtual bool vfunction7( tPoint3 *arg1 );		// 0x004af626
 	virtual void vfunction8( int arg1 );			// 0x004af64f
 	virtual int vfunction9();						// 0x00547a1c, shared with other classes
 	virtual void vfunction10( bool arg1 );			// 0x004af6b8
@@ -374,7 +374,11 @@ public:
 	tCamera_ReverseOverTheShoulder field_c8;
 	unsigned char field_d8[0xf4 - 0xd8];
 	tCamera_TopDownOrthographic field_f4;
-	unsigned char field_104[0x1d0 - 0x104];
+	unsigned char field_104[0x15c - 0x104];
+	// HYPOTHESIS: a point and a flag, known only from slot 6 (0x004af626), which returns both.
+	tPoint3 field_15c;
+	bool field_168;
+	unsigned char field_169[0x1d0 - 0x169];
 	// HYPOTHESIS: two floats, known only from slot 2 (0x004af35b), which stores both.
 	float field_1d0;
 	float field_1d4;
