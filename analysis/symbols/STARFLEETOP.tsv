@@ -8162,7 +8162,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051abd6	function	fn_0051abd6					none
 0x0051ac5b	function	fn_0051ac5b		?fn_0051ac5b@@YGJJ@Z	claim		none
 0x0051ac91	function	fn_0051ac91	tAIShieldReinforcementOfficer	?vfunction3_for_tExtraEnergyRequest@tAIShieldReinforcementOfficer@@UAEMXZ	claim		vtable
-0x0051aca5	function	fn_0051aca5	tAIShieldReinforcementOfficer				vtable
+0x0051aca5	function	fn_0051aca5	tAIShieldReinforcementOfficer	?vfunction4_for_tExtraEnergyRequest@tAIShieldReinforcementOfficer@@UAEMXZ	claim		vtable
 0x0051acce	function	fn_0051acce	tAIShieldReinforcementOfficer				vtable
 0x0051ace0	function	fn_0051ace0	tAIShieldReinforcementOfficer				vtable
 0x0051adea	function	fn_0051adea	tAIShieldReinforcementOfficer				vtable

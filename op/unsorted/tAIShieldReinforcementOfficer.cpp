@@ -6,6 +6,10 @@
 #include "unsorted/tAICaptain.h"
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/fn_0090bed4_Object.h"
+
+// HYPOTHESIS: a float constant of the exe's; its value is not known here.
+extern float g_00795620;
 
 // FUNCTION: STARFLEETOP 0x0051ab06
 bool tAIShieldReinforcementOfficer::vfunction3()
@@ -60,4 +64,15 @@ float tAIShieldReinforcementOfficer::vfunction3_for_tExtraEnergyRequest()
 		return 1.0f;
 	}
 	return 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x0051aca5
+float tAIShieldReinforcementOfficer::vfunction4_for_tExtraEnergyRequest()
+{
+	tAICaptain *captain = (tAICaptain *)g_p0090bed4->fn_005235a7(fShipID);
+	if (captain && captain->field_0x3a44)
+	{
+		return 0.0f;
+	}
+	return g_00795620;
 }

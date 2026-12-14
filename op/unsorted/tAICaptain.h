@@ -106,6 +106,7 @@ public:
 	// its object at 0xad4.
 	virtual bool vfunction3();
 	virtual float vfunction3_for_tExtraEnergyRequest();
+	virtual float vfunction4_for_tExtraEnergyRequest();
 	void fn_0051abd6(int *param_1);
 };
 class tAIECMOfficer : public tAIOfficer, public tExtraEnergyRequest
