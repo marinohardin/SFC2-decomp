@@ -11,6 +11,9 @@
 
 #include "unsorted/tEntity.h"
 
+// HYPOTHESIS: the types; 0x004a9fd9 passes field_0c and field_08 and tests the result as signed.
+int fn_004a9f1d( tID id, long n );
+
 class tShuttleConversionBase
 {
 public:

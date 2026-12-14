@@ -24,3 +24,12 @@ unsigned short tShuttleConversionBase::vfunction9()
 tShuttleConversionBase::~tShuttleConversionBase()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x004a9fd9
+bool tShuttleConversionBase::vfunction3()
+{
+	// MATCH-ONLY: the two locals; passing the members directly pushes them from memory.
+	long n = field_08;
+	tID id = field_0c;
+	return fn_004a9f1d( id, n ) > 0;
+}
