@@ -1,5 +1,7 @@
 # SFC2 Decomp Intelligence v2.6
 
+[Experimental v2.7 lane evidence and paired comparison](V27.md) uses a separate private database. No change to the shared format or target eligibility.
+
 For a maintainer-approved in-tree trial, use `TOOL=tools/intelligence` from the repository root in place of the standalone path below. Leave generated data outside the repository. [Example agent guidance](AGENTS.example.md) is inactive until explicitly adopted.
 
 See [direct-call declaration review](V26.md) for the optional manifest and source check.
