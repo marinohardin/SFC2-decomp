@@ -1,0 +1,42 @@
+//	unsorted/tNotify.h: tNotify, a notification as the server's database holds it. Its functions
+//	are in unsorted/tNotify.cpp.
+
+#if !defined( tNotify_h )
+#define tNotify_h
+
+#include "Common/Database/DatabaseObject.h"
+
+// The class and its base are the exe's RTTI (tNotify, nDatabase::tQuery<tNotify>). The
+// overrides are its vtables 0x007b0cf4 (tAllocatedClass's, slots 5 to 8) and 0x007b0ce4
+// (tStreamable's, slots 1 and 2).
+class tNotify : public nDatabase::tDatabaseObject
+{
+public:
+	tNotify();												// STARFLEETOP 0x005475ba
+	// HYPOTHESIS: 0x00547616 is the copy constructor; the symbol table names a third
+	// constructor at 0x0055ed0f whose arguments are not recovered.
+	tNotify( const tNotify& copy );
+	virtual ~tNotify();										// STARFLEETOP 0x00547687
+
+	virtual	void StreamOut( nDataStore::tOutput& output ) const;	// 0x00547712
+	virtual	void StreamIn( nDataStore::tInput& input );				// 0x00547769
+
+	virtual void SQLFillInsertStream( std::stringstream* SQL, bool lastOne = false );	// 0x005477b6
+	virtual void SQLFillUpdateStream( std::stringstream* SQL, bool lastOne = false );	// 0x005478ba
+	virtual const char* SQLTableName() const;				// 0x00547a10
+	virtual const char* SQLFieldNames() const;				// 0x00547a16
+
+	// HYPOTHESIS: the members are placed only by the getters in this class's unit (0x00547a20
+	// reads the byte at +0x4c, 0x00547a24 returns the address of +0x54, 0x00547a28 reads the
+	// word at +0x84), if they are this class's; the size by the query 0x0056fefb, which steps
+	// back one element of a vector of them.
+	int8u	field_48[0x4c - 0x48];
+	int8u	field_4c;
+	int8u	field_4d[0x54 - 0x4d];
+	int8u	field_54[0x84 - 0x54];
+	int32u	field_84;
+};
+
+typedef char tNotify_size_is_0x88[sizeof(tNotify) == 0x88 ? 1 : -1];
+
+#endif
