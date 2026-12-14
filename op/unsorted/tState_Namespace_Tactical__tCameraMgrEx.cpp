@@ -35,4 +35,11 @@ int tCameraMgrEx::vfunction5()
 	return (int)&field_104[0x10c - 0x104];
 }
 
+// FUNCTION: STARFLEETOP 0x004af61f
+int tCameraMgrEx::vfunction6()
+{
+	// HYPOTHESIS: the address of a member at +0x150, type not recovered.
+	return (int)&field_104[0x150 - 0x104];
+}
+
 }	// namespace tState_Namespace_Tactical
