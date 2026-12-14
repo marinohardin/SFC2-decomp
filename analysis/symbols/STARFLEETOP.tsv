@@ -6649,7 +6649,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dca0e	function	fn_004dca0e	tESG2	?vfunction153@tESG2@@UAEXH@Z	claim		vtable
 0x004dca50	function	fn_004dca50	tESG2	?vfunction150@tESG2@@UAEHXZ	claim		vtable
 0x004dca7d	function	fn_004dca7d	tESG2	?vfunction152@tESG2@@UAEXH@Z	claim		vtable
-0x004dcaca	function	fn_004dcaca	tESG2				vtable
+0x004dcaca	function	fn_004dcaca	tESG2	?vfunction148@tESG2@@UAEXXZ	claim		vtable
 0x004dcb48	function	fn_004dcb48	tESG2				vtable
 0x004dccce	function	fn_004dccce	tESG2				vtable
 0x004dcdde	function	tNetMsg_kCreateESG::~tNetMsg_kCreateESG	tNetMsg_kCreateESG				rtti

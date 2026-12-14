@@ -165,3 +165,24 @@ void tESG2::vfunction152(int param_1)
 			field_fc |= 0;
 	}
 }
+
+// HYPOTHESIS: declared as the symbol table has them and as tPhaserB.cpp calls them.
+void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
+void fn_0050bfaa(void);
+
+// FUNCTION: STARFLEETOP 0x004dcaca
+void tESG2::vfunction148()
+{
+	// MATCH-ONLY: the cast passes the 0x148 object in ecx to the symbol the table names.
+	((void (__fastcall*)(fn_004e2895_field148_type*))fn_0050bfaa)(&field_148);
+	// MATCH-ONLY: the cast; 0x004d6fd4 is claimed as a __fastcall free function.
+	fn_004d6fd4((fn_004d77ec_type*)&field_148);
+	int mode = vfunction151();
+	for (int i = 0; i < 4; i++)
+	{
+		vfunction153(i);
+		field_4f4[i] = vfunction154();
+	}
+	vfunction153(mode);
+	field_148.fn_004d6f22(field_4f4, 4);
+}
