@@ -7767,7 +7767,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050b96a	function	tBasicFileCache::tBasicFileCache	tBasicFileCache	??0tBasicFileCache@@QAE@XZ	claim		claim
 0x0050b98a	function	fn_0050b98a	tBasicFile				vtable
 0x0050b9a2	function	fn_0050b9a2	tShuttleConversionBase				vtable
-0x0050b9a6	function	fn_0050b9a6	tBasicFileCache				vtable
+0x0050b9a6	function	fn_0050b9a6	tBasicFileCache	?mSeekCur@tBasicFileCache@@UAEEJ@Z	claim		vtable
 0x0050b9b6	function	fn_0050b9b6	tBasicFileCache				vtable
 0x0050b9ce	function	tBasicFileCache::scalar_deleting_destructor	tBasicFileCache				rtti
 0x0050b9ea	function	tBasicFileCache::~tBasicFileCache	tBasicFileCache				rtti

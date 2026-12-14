@@ -24,3 +24,9 @@ tBasicFileCache::tBasicFileCache( void )
 	field_0016 = 0;
 	field_0014 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0050b9a6
+unsigned char tBasicFileCache::mSeekCur( long offset )
+{
+	return mSeekSet( field_0010 + offset );
+}
