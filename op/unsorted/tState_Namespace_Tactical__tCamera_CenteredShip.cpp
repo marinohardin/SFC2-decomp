@@ -36,6 +36,23 @@ void tCamera_CenteredShip::vfunction5( float arg1 )
 	field_08 = value;
 }
 
+// FUNCTION: STARFLEETOP 0x004ae014
+void tCamera_CenteredShip::vfunction6( float arg1 )
+{
+	float value = field_0c + arg1;
+	if( arg1 > 0.0f )
+	{
+		if( value > 460.0f )
+			value = 460.0f;
+	}
+	else if( arg1 < 0.0f )
+	{
+		if( value < 10.0f )
+			value = 10.0f;
+	}
+	field_0c = value;
+}
+
 // FUNCTION: STARFLEETOP 0x004af245
 tCamera_CenteredShip::tCamera_CenteredShip()
 {
