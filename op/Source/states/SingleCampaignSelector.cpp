@@ -28,6 +28,7 @@ namespace tState_Namespace_SingleCampaignSelector
 class tState_SingleCampaignSelector : public tGameState
 {
 public:
+	virtual char *vfunction13();
 	void fn_0047eb5d( tListBox_Select *listBox );
 	void fn_0047ebca();
 
@@ -41,6 +42,12 @@ public:
 	fn_004d290d_object m_0x40;
 	char m_0xa4[0xb0 - 0xa4];
 };
+
+// FUNCTION: STARFLEETOP 0x0047eaa7
+char *tState_SingleCampaignSelector::vfunction13()
+{
+	return (char *)g_0084a4b0;
+}
 
 // FUNCTION: STARFLEETOP 0x0047ebca
 void tState_SingleCampaignSelector::fn_0047ebca()

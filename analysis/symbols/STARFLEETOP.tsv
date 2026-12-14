@@ -3929,7 +3929,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047e363	function	fn_0047e363	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				vtable
 0x0047e561	function	fn_0047e561	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				vtable
 0x0047ea2e	function	fn_0047ea2e	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				vtable
-0x0047eaa7	function	fn_0047eaa7	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				vtable
+0x0047eaa7	function	fn_0047eaa7	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector	?vfunction13@tState_SingleCampaignSelector@tState_Namespace_SingleCampaignSelector@@UAEPADXZ	claim		vtable
 0x0047eaad	function	fn_0047eaad					none
 0x0047eb28	function	fn_0047eb28					none
 0x0047eb5d	function	fn_0047eb5d		?fn_0047eb5d@tState_SingleCampaignSelector@tState_Namespace_SingleCampaignSelector@@QAEXPAVtListBox_Select@@@Z	callers		none
