@@ -374,7 +374,11 @@ public:
 	tCamera_ReverseOverTheShoulder field_c8;
 	unsigned char field_d8[0xf4 - 0xd8];
 	tCamera_TopDownOrthographic field_f4;
-	unsigned char field_104[0x1e8 - 0x104];
+	unsigned char field_104[0x1d0 - 0x104];
+	// HYPOTHESIS: two floats, known only from slot 2 (0x004af35b), which stores both.
+	float field_1d0;
+	float field_1d4;
+	unsigned char field_1d8[0x1e8 - 0x1d8];
 	// HYPOTHESIS: a 4-byte value of unknown type: slot 14 (0x004af347) stores its argument here.
 	int field_1e8;
 };

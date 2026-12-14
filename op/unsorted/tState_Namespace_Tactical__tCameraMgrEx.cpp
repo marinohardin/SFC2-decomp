@@ -3,6 +3,9 @@
 
 #include "unsorted/tState_Tactical.h"
 
+// HYPOTHESIS: a double global of unknown name, the divisor in slot 2.
+extern double g_00918a80;
+
 namespace tState_Namespace_Tactical
 {
 
@@ -16,6 +19,13 @@ void tCameraMgrEx::vfunction15( int arg1 )
 int tCameraMgrEx::vfunction16()
 {
 	return field_1e8;
+}
+
+// FUNCTION: STARFLEETOP 0x004af35b
+void tCameraMgrEx::vfunction3( int arg1, int arg2 )
+{
+	field_1d4 = 1.0 / g_00918a80;
+	field_1d0 = (float)arg2 / (float)arg1 * ( 1.0 / g_00918a80 );
 }
 
 }	// namespace tState_Namespace_Tactical
