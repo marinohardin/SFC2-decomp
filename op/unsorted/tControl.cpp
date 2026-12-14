@@ -54,3 +54,11 @@ bool tControl::vfunction11()
 {
 	return !vfunction14() && ( field_40 & 1 );
 }
+
+// FUNCTION: STARFLEETOP 0x004c095a
+void tControl::vfunction30()
+{
+	// HYPOTHESIS: tMachine takes a tVisGroup, as in slot 38 above.
+	field_74.fn_0067f400( (tVisGroup *)this );
+	tObjBase::vfunction30();
+}
