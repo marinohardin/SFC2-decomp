@@ -23,7 +23,16 @@ namespace nStoredProcedureArguments
 	class tEconomicStatusRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		// 0x0054b556 calls tRequestWithResponse's default constructor (0x00716320). 0x0054b584
+		// (ret 0xc) stores its first argument at +0x18 and hands the other two to
+		// tRequestWithResponse's second constructor (0x00716370).
+		// HYPOTHESIS: the first and third arguments' meanings are not recovered.
+		tEconomicStatusRequest();
+		tEconomicStatusRequest( long param_1, tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_3 );
 		virtual ~tEconomicStatusRequest();
+		// Slot 1 (0x0054ee75): tRequestWithResponse's StreamOut, then field_18 through
+		// operator<<( int32u ) (0x00535919).
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );
 
 		class tEconomicStatusResponse : public nSwitch::tResponse
@@ -37,9 +46,10 @@ namespace nStoredProcedureArguments
 			// Unsigned: StreamOut writes both through operator<<( int32u ) (0x00535919).
 			int32u field_3c;
 			int32u field_40;
-			// HYPOTHESIS: not streamed; nAsyncEconomyProcedures::tTurnBreak puts its next member
-			// at +0x54 + 0x48, so the response is 0x48. The constructors are not yet read.
-			int32 field_44;
+			// 0x44 in all: both constructors (0x0054b40e, 0x0054b4a0) end at +0x40 after the
+			// status. The dword at +0x98 of nAsyncEconomyProcedures::tTurnBreak, right after the
+			// response it holds at +0x54, is the procedure's own (0x005a7358 stores another
+			// response's value there).
 		};
 
 		// HYPOTHESIS: 0x0054b5e9 reads it with operator>>( long& ) (0x00535998).
@@ -48,6 +58,7 @@ namespace nStoredProcedureArguments
 
 }
 
-typedef char nStoredProcedureArguments_tEconomicStatusResponse_size_is_0x48[ sizeof( nStoredProcedureArguments::tEconomicStatusRequest::tEconomicStatusResponse ) == 0x48 ? 1 : -1 ];
+typedef char nStoredProcedureArguments_tEconomicStatusRequest_size_is_0x1c[ sizeof( nStoredProcedureArguments::tEconomicStatusRequest ) == 0x1c ? 1 : -1 ];
+typedef char nStoredProcedureArguments_tEconomicStatusResponse_size_is_0x44[ sizeof( nStoredProcedureArguments::tEconomicStatusRequest::tEconomicStatusResponse ) == 0x44 ? 1 : -1 ];
 
 #endif

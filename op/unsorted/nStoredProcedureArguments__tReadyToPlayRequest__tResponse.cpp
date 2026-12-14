@@ -8,19 +8,19 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tMissionCompleteResults.h"
 
-// Name from the exe's RTTI (.?AVtReadyToPlayRequest@nStoredProcedureArguments@@). The namespace
-// opens on the line of the class so that the manifest qualifies it: another unit declares a
-// tReadyToPlayRequest of its own outside the namespace.
-namespace nStoredProcedureArguments { class tReadyToPlayRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		class tResponse;
-	};
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ReadyToPlayRequest.h"
+// The request is in ReadyToPlayRequest.h; empty lines keep the line numbers.
+
+
+
+
+
+
 
 	// Name from the exe's RTTI. Not derived from nSwitch::tResponse: the constructor calls
 	// tStreamable's directly. Defined outside tReadyToPlayRequest so that the manifest reads the
-	// qualified name.
-	class tReadyToPlayRequest::tResponse : public nDataStore::tStreamable
+	// qualified name; the namespace opens on the class's line so that the manifest qualifies it.
+namespace nStoredProcedureArguments { class tReadyToPlayRequest::tResponse : public nDataStore::tStreamable
 	{
 	public:
 		tResponse();

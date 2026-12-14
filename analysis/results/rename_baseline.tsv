@@ -155,3 +155,4 @@ address	base symbol	new symbol
 0x004f09d3	?vfunction12@tFx_ESG@@UAEXABUtPoint3@@HH@Z	?vfunction12@tFx_ESG@@UAEXABUtPoint3@@0M@Z
 0x004f2a10	?vfunction12@tFx_Explosion@@UAEXABUtPoint3@@JJ@Z	?vfunction12@tFx_Explosion@@UAEXABUtPoint3@@0M@Z
 0x004f46dc	?vfunction12@tFx_FusionCannon@@UAEXABUtPoint3@@0J@Z	?vfunction12@tFx_FusionCannon@@UAEXABUtPoint3@@0M@Z
+0x005517de	?vfunction3@tReadyToPlayRequest@@UAEXAAVtInput@nDataStore@@@Z	?vfunction3@tReadyToPlayRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z
