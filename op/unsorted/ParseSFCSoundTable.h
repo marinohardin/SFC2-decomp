@@ -102,6 +102,11 @@ public:
 	char *field_0018;
 };
 
+// Inline: ~StringNode (0x0050e1f3) holds its body.
+inline ParseTabData::RowColNode::~RowColNode()
+{
+}
+
 typedef char ParseTabData_OutlineNode_size_is_0xc[ sizeof( ParseTabData::OutlineNode ) == 0xc ? 1 : -1 ];
 typedef char ParseTabData_RowColNode_size_is_0x14[ sizeof( ParseTabData::RowColNode ) == 0x14 ? 1 : -1 ];
 typedef char ParseTabData_IntNode_size_is_0x18[ sizeof( ParseTabData::IntNode ) == 0x18 ? 1 : -1 ];
