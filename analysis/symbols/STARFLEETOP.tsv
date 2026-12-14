@@ -5346,7 +5346,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bfc16	function	fn_004bfc16	tDragBar				vtable
 0x004bfc74	function	fn_004bfc74	tDragBar				vtable
 0x004bfd72	function	fn_004bfd72	tDragBar				vtable
-0x004bfde4	function	fn_004bfde4					none
+0x004bfde4	function	fn_004bfde4		?fn_004bfde4@tDragBar@@QAEXPAVtAsset@@H@Z	add		none
 0x004c000f	function	fn_004c000f	tRect	?fn_004c000f@tRect@@QAEXPBU1@@Z	claim		none
 0x004c004b	function	fn_004c004b	tRectShape				vtable
 0x004c0067	function	fn_004c0067					none
@@ -5394,7 +5394,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c095a	function	fn_004c095a	tControl				vtable
 0x004c096f	function	tControl::scalar_deleting_destructor	tControl	??_GtControl@@UAEPAXI@Z	claim		rtti
 0x004c098b	function	fn_004c098b	tDragBar	?vfunction53@tDragBar@@UAEXXZ	claim		vtable
-0x004c0993	function	fn_004c0993	tDragBar				vtable
+0x004c0993	function	fn_004c0993	tDragBar	?vfunction37@tDragBar@@UAEXPAVtAsset@@@Z	claim		vtable
 0x004c09a1	function	fn_004c09a1	tDragBar				vtable
 0x004c09ac	function	tDragBar::scalar_deleting_destructor	tDragBar				rtti
 0x004c09c8	function	tDragBar::~tDragBar	tDragBar				rtti

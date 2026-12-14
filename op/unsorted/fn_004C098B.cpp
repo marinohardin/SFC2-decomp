@@ -10,3 +10,9 @@ void tDragBar::vfunction53()
 {
 	vfunction48();
 }
+
+// FUNCTION: STARFLEETOP 0x004c0993
+void tDragBar::vfunction37( tAsset *asset )
+{
+	fn_004bfde4( asset, 0 );
+}
