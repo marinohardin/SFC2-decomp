@@ -5,26 +5,26 @@
 
 #include "unsorted/fn_005717f7_vector.h"
 
-// HYPOTHESIS: tCalculationData has one four-byte member after its vtable pointer, set from its
-// constructor's argument; their names and type are unknown.
-class tCalculationData
-{
-public:
-	tCalculationData(long param_1);
-	virtual ~tCalculationData();
+// tCalculationData and tAIDesignateTargetsCalcResult are in their headers; empty lines keep the
+// line numbers.
+#include "unsorted/tAIDesignateTargetsCalcResult.h"
 
-	long field_04;
-};
 
-// HYPOTHESIS: the two members are an array of two pointer vectors; their names are unknown.
-class tAIDesignateTargetsCalcResult : public tCalculationData
-{
-public:
-	tAIDesignateTargetsCalcResult();
-	tAIDesignateTargetsCalcResult(const std::vector<void*>* targets);
 
-	fn_005717f7_vector field_08[2];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00521c58
 tAIDesignateTargetsCalcResult::tAIDesignateTargetsCalcResult()
