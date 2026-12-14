@@ -30,3 +30,9 @@ unsigned char tBasicFileCache::mSeekCur( long offset )
 {
 	return mSeekSet( field_0010 + offset );
 }
+
+// FUNCTION: STARFLEETOP 0x0050b9b6
+unsigned char tBasicFileCache::mSeekEnd( long offset )
+{
+	return mSeekSet( mFileSize() - offset );
+}
