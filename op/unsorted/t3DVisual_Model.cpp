@@ -141,24 +141,24 @@ public:
 	virtual float vfunction14();
 };
 
-// HYPOTHESIS: the node list at +0x184; its destructor is 0x0042f467.
-class tNode_0042f467
-{
-public:
-	// HYPOTHESIS: 0x0042f421 copies the first length characters of name.
-	tNode_0042f467(const char *name, int length);
-	~tNode_0042f467();
-	// HYPOTHESIS: 0x0042f488 appends the entry's point to the array.
-	void fn_0042f488(tEntry_0042fa82 *entry);
+#include "unsorted/tNode_0042f467.h"
+// The class is in unsorted/tNode_0042f467.h; empty lines keep the line numbers.
 
-	tNode_0042f467 *mNext;
-	// HYPOTHESIS: a named array of points, as read by 0x0042fb2b.
-	char *mName;
-	tPoint3 *mPoints;
-	unsigned int mCount;
-	// HYPOTHESIS: 0x00430367 allocates 0x14 bytes per node; the last field is not read here.
-	int m10;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 class t3DVisual_Model : public t3DVisual
 {

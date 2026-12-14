@@ -8,6 +8,60 @@
 class ParseTabData
 {
 public:
+	// The nested node classes are named by RTTI (vtables 0x007aaf90, 0x007aaf88, 0x007aaf78,
+	// 0x007aaf80); each vtable has one slot, the deleting destructor.
+
+	// Size 0xc: ~OutlineNode (0x0050e4b6) deletes the chain from +0x8, linked through +0x4, and
+	// clears both; StringNode's constructor (0x0050e166) clears both first, inline.
+	class OutlineNode
+	{
+	public:
+		OutlineNode() : field_0004( 0 ), field_0008( 0 ) {}
+		virtual ~OutlineNode();
+
+		// HYPOTHESIS: the next node of the same level (0x0050e379 walks rows through it)
+		OutlineNode *field_0004;
+		// HYPOTHESIS: the first node below this one (0x0050e379 walks a row's cells through it)
+		OutlineNode *field_0008;
+	};
+
+	// Size 0x14: StringNode's constructor (0x0050e166) stores its first two arguments at +0xc and
+	// +0x10 before its own member; 0x0050e379 compares them, unsigned, with a row and a column.
+	// ~RowColNode (0x0050e1b0) only resets the vtable; ~StringNode (0x0050e1f3) inlines it.
+	class RowColNode : public OutlineNode
+	{
+	public:
+		RowColNode( unsigned long param_1, unsigned long param_2 ) : field_000c( param_1 ), field_0010( param_2 ) {}
+		virtual ~RowColNode();
+
+		// HYPOTHESIS: the row
+		unsigned long field_000c;
+		// HYPOTHESIS: the column (ParseSFCSoundTable reads it as the key, +0x10)
+		unsigned long field_0010;
+	};
+
+	// Size 0x18: the value at +0x14, read as a number by 0x0050e40a (columns of kind 2). Its
+	// deleting destructor (0x0050e1bb, which RowColNode's vtable shares) calls ~RowColNode, so it
+	// declares no destructor of its own.
+	class IntNode : public RowColNode
+	{
+	public:
+		IntNode( unsigned long param_1, unsigned long param_2, long param_3 );
+
+		long field_0014;
+	};
+
+	// Size 0x18: the constructor (0x0050e166) allocates strlen + 1 bytes and copies its third
+	// argument to +0x14; ~StringNode (0x0050e1f3) frees it and clears it.
+	class StringNode : public RowColNode
+	{
+	public:
+		StringNode( unsigned long param_1, unsigned long param_2, const char *param_3 );
+		virtual ~StringNode();
+
+		char *field_0014;
+	};
+
 	ParseTabData();
 	~ParseTabData();
 
@@ -15,13 +69,17 @@ public:
 	virtual void vfunction1( const char *param_1 );
 	virtual char vfunction2( const char *param_1 );
 	// HYPOTHESIS: takes a key and the kind of its value; ParseSFCSoundTable's constructor
-	// (0x0050e577) calls it once per key
-	virtual void vfunction3( long param_1, long param_2 );
+	// (0x0050e577) calls it once per key. 0x0050e340 reads the key as 16 bits (movzx) and answers
+	// a byte.
+	virtual char vfunction3( unsigned short param_1, long param_2 );
 	virtual void vfunction4( char param_1 );
 	virtual void vfunction5( char param_1 );
 	virtual void vfunction6( char param_1 );
-	virtual void vfunction7();
-	virtual void vfunction8();
+	// HYPOTHESIS: slots 6 and 7 (0x0050e40a, 0x0050e3be) take a row, a column and an out
+	// value; they find the node (0x0050e379), store its +0x14 and answer whether it was found.
+	// Slot 6 throws unless the column's kind is 2 (a number), slot 7 throws if it is above 1.
+	virtual char vfunction7( unsigned long param_1, unsigned long param_2, long *param_3 );
+	virtual char vfunction8( unsigned long param_1, unsigned long param_2, char **param_3 );
 	virtual void vfunction9();
 	// HYPOTHESIS: takes the key, a byte it clears for a new row, and three more values; answers a
 	// row (0x0050ea68 passes it on to fn_0050e6b2)
@@ -30,14 +88,25 @@ public:
 	// HYPOTHESIS: the first row of the parsed table (0x0050e7f1); next row at +0x4 of a row,
 	// next node of the same row at +0x8, key at +0x10, value at +0x14
 	char *field_0004;
-	char pad_0008[0x8];
+	// The kind of each key's value, field_000c entries: vfunction3 (0x0050e340) stores into it,
+	// 0x0050e456 grows it, ~ParseTabData (0x0050df7e) frees it.
+	long *field_0008;
+	unsigned long field_000c;
 	// HYPOTHESIS: two flags ParseSFCSoundTable's constructor sets
 	char field_0010;
 	char field_0011;
 	// 0x0050df70 stores the third byte flag at +0x12.
 	char field_0012;
-	char pad_0013[0x9];
+	char pad_0013[0x5];
+	// HYPOTHESIS: the row 0x0050e379 found last; it starts its search there.
+	char *field_0018;
 };
+
+typedef char ParseTabData_OutlineNode_size_is_0xc[ sizeof( ParseTabData::OutlineNode ) == 0xc ? 1 : -1 ];
+typedef char ParseTabData_RowColNode_size_is_0x14[ sizeof( ParseTabData::RowColNode ) == 0x14 ? 1 : -1 ];
+typedef char ParseTabData_IntNode_size_is_0x18[ sizeof( ParseTabData::IntNode ) == 0x18 ? 1 : -1 ];
+typedef char ParseTabData_StringNode_size_is_0x18[ sizeof( ParseTabData::StringNode ) == 0x18 ? 1 : -1 ];
+typedef char ParseTabData_size_is_0x1c[ sizeof( ParseTabData ) == 0x1c ? 1 : -1 ];
 
 // HYPOTHESIS: size 0x3c, from its place in tSndMgr_Miles (+0x1f24 up to the next member at
 // +0x1f60); most fields are not known yet. The vtable (0x007aaf98) has 21 slots. Only the
@@ -91,5 +160,7 @@ public:
 	void *field_0034;
 	void *field_0038;
 };
+
+typedef char ParseSFCSoundTable_size_is_0x3c[ sizeof( ParseSFCSoundTable ) == 0x3c ? 1 : -1 ];
 
 #endif
