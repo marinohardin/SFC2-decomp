@@ -18,3 +18,12 @@ tHUDText_SFC::tHUDText_SFC()
     field_2c = 0;
     field_28 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0050b3c8
+void tHUDText_SFC::vfunction2()
+{
+    while (field_4 != 0)
+    {
+        fn_0050b4d9();
+    }
+}

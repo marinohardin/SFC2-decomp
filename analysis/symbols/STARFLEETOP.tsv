@@ -7749,7 +7749,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050b334	function	fn_0050b334					none
 0x0050b34a	function	fn_0050b34a					none
 0x0050b399	function	tState_Namespace_ScrollText::tScrollText_SFC::tScrollText_SFC	tState_Namespace_ScrollText::tScrollText_SFC				rtti
-0x0050b3c8	function	fn_0050b3c8	tState_Namespace_HUDText::tHUDText_SFC				vtable
+0x0050b3c8	function	fn_0050b3c8	tState_Namespace_HUDText::tHUDText_SFC	?vfunction2@tHUDText_SFC@tState_Namespace_HUDText@@UAEXXZ	claim		vtable
 0x0050b3dc	function	fn_0050b3dc	tState_Namespace_ScrollText::tScrollText_SFC				vtable
 0x0050b3f1	function	fn_0050b3f1	tState_Namespace_ScrollText::tScrollText_SFC				vtable
 0x0050b404	function	tState_Namespace_ScrollText::tScrollText_SFC::scalar_deleting_destructor	tState_Namespace_ScrollText::tScrollText_SFC				rtti
@@ -7757,7 +7757,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050b469	function	tScrollText_Base::~tScrollText_Base	tScrollText_Base				rtti
 0x0050b470	function	tScrollText_Base::scalar_deleting_destructor	tScrollText_Base				rtti
 0x0050b48d	function	fn_0050b48d					none
-0x0050b4d9	function	fn_0050b4d9					none
+0x0050b4d9	function	fn_0050b4d9		?fn_0050b4d9@tHUDText_SFC@tState_Namespace_HUDText@@QAEXXZ	add		none
 0x0050b505	function	fn_0050b505	tState_Namespace_ScrollText::tScrollText_SFC				vtable
 0x0050b659	function	fn_0050b659	tState_Namespace_HUDText::tHUDText_SFC				vtable
 0x0050b678	function	fn_0050b678					none

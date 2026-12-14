@@ -11,6 +11,10 @@ class tHUDText_SFC
 public:
     tHUDText_SFC();
     virtual ~tHUDText_SFC();
+    virtual void vfunction2();
+    // HYPOTHESIS: a member of this class; the symbol table gives 0x0050b4d9 no class, but
+    // 0x0050b3c8 passes it this.
+    void fn_0050b4d9();
 
     long field_4;
     long field_8;
