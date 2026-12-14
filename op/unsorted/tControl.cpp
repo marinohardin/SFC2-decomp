@@ -11,3 +11,9 @@ tControl::~tControl()
 {
 	fn_00686060();
 }
+
+// FUNCTION: STARFLEETOP 0x004c08f9
+int tControl::vfunction20()
+{
+	return field_70;
+}
