@@ -13618,8 +13618,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d037d	function	fn_005d037d					none
 0x005d03d2	function	fn_005d03d2					none
 0x005d0426	function	fn_005d0426					none
-0x005d047a	function	tSecurityRelayS::scalar_deleting_destructor	tSecurityRelayS				rtti
-0x005d0496	function	tSecurityRelayS::~tSecurityRelayS	tSecurityRelayS				rtti
+0x005d047a	function	tSecurityRelayS::scalar_deleting_destructor	tSecurityRelayS	??_GtSecurityRelayS@@UAEPAXI@Z	claim		rtti
+0x005d0496	function	tSecurityRelayS::~tSecurityRelayS	tSecurityRelayS	??1tSecurityRelayS@@UAE@XZ	claim		rtti
 0x005d0500	function	fn_005d0500	tSecurityRelayS				vtable
 0x005d05d9	function	tSecurityRelayS::fn_slot3	tSecurityRelayS	?fn_slot3@tSecurityRelayS@@UAE_NXZ	claim		claim
 0x005d061f	function	fn_005d061f					none

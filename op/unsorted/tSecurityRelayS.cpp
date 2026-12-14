@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/Object.h"
 #include "unsorted/tRelay.h"
 
 inline tOptex::tGuard::~tGuard()
@@ -26,10 +27,20 @@ public:
 	virtual bool	fn_slot3( void );
 
 protected:
-	// HYPOTHESIS: the class recovery sizes the class 0xd4; the member is not recovered.
-	int32u	field_d0;
+	// +0xd0: the destructor deletes it through slot 0 of its vtable.
+	// HYPOTHESIS: its class is not recovered; tObject stands for "has a virtual destructor".
+	tObject*	field_d0;
 };
 typedef char tSecurityRelayS_size_is_0xd4[sizeof(tSecurityRelayS) == 0xd4 ? 1 : -1];
+
+// FUNCTION: STARFLEETOP 0x005d047a
+// FUNCTION: STARFLEETOP 0x005d0496
+tSecurityRelayS::~tSecurityRelayS()
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	delete field_d0;
+}
 
 // FUNCTION: STARFLEETOP 0x005d05d9
 bool tSecurityRelayS::fn_slot3( void )
