@@ -103,10 +103,10 @@ void fn_0042a3f3_object::FUN_0042a3f3()
 #include "unsorted/tServCharacter.h"
 
 // The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
-// copy (0x004296c8). With its body in view the compiler sets no unwind state before calling it
-// from an inlined tAccessPointer destructor, as the original does at 0x0042a8b7.
-// HYPOTHESIS: it belongs in Common/Thread/Optex.h, shared by the units, once they can move.
-inline tOptex::~tOptex()
+// copy (0x004296c8); with its body in view no unwind state is set before the call (0x0042a8b7).
+// MATCH-ONLY: the SDK declares no throw(); without it the operator delete in the body keeps an
+// unwind state store (0x0042a7bf). HYPOTHESIS: it belongs in Common/Thread/Optex.h.
+inline tOptex::~tOptex() throw()
 {
 	if (fUse != tThreadState::kIgnoreThreadObject) {
 		if (fUseCriticalSections && fpSharedInfo != NULL)
