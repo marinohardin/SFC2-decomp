@@ -5285,7 +5285,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bebc9	function	fn_004bebc9	tVarButtonGroup	?fn_004bebc9@tVarButtonGroup@@QAEXPAVtAsset@@@Z	claim		vtable
 0x004bec5f	function	fn_004bec5f	tVarButtonGroup	?fn_004bec5f@tVarButtonGroup@@QAE_NPAUc_tListBox_Base_Event@@@Z	claim		vtable
 0x004bec6b	function	fn_004bec6b					none
-0x004becea	function	fn_004becea	tVarButtonGroup				vtable
+0x004becea	function	fn_004becea	tVarButtonGroup	?fn_004becea@tVarButtonGroup@@QAEXPBD@Z	claim		vtable
 0x004bedbf	thunk	fn_004bedbf	tVarButtonGroup				vtable
 0x004bedc4	function	fn_004bedc4					none
 0x004bee05	function	tMultiSelGroup::scalar_deleting_destructor	tMultiSelGroup				rtti
@@ -17937,7 +17937,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00684890	function	std::_Construct					mangled
 0x006848e0	function	fn_006848e0					none
 0x00684900	function	fn_00684900					none
-0x00684920	function	fn_00684920					none
+0x00684920	function	fn_00684920		?fn_00684920@tVisNotifiee@@QAEXABVtString@@@Z	add		none
 0x00684940	function	tVisNotifiee::~tVisNotifiee	tVisNotifiee	??1tVisNotifiee@@QAE@XZ	callers		rtti
 0x006849d0	function	fn_006849d0		?fn_006849d0@tVisObject@@QAEXH@Z	callers		none
 0x00684a30	function	fn_00684a30	tControlAsset				vtable

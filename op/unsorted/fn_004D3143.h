@@ -62,6 +62,8 @@ public:
 	bool fn_004bec5f( c_tListBox_Base_Event *event );
 	// Slot 36 of the vftable: loads the group from its asset.
 	void fn_004bebc9( tAsset *asset );
+	// Slot 41 of the vftable: puts a prefix before the group's name and its children's.
+	void fn_004becea( const char *prefix );
 };
 
 #endif	// fn_004D3143_h

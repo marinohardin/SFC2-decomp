@@ -28,6 +28,9 @@ class tVisNotifiee : public tNotifiee
 public:
 	tVisNotifiee() {}
 	~tVisNotifiee();
+	// HYPOTHESIS: joins the notifier registered under the name; tVarButtonGroup (0x004becea)
+	// calls it with m08 after leaving the old one.
+	void fn_00684920( const tString &name );
 
 	// HYPOTHESIS: a name; tFleetEntry::fn_004c3703 (0x004c3703) compares a tValueBtn's with the
 	// name it looks for.

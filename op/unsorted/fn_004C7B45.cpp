@@ -7,6 +7,7 @@
 #include "unsorted/tSlider.h"
 #include "unsorted/tPushBtnBase.h"
 #include "unsorted/tSpriteCntl.h"
+#include "unsorted/tPushToggle.h"
 
 class fn_004c7b45_Object;
 
@@ -31,20 +32,6 @@ public:
 	tScrollBar *field_184;
 	tSlider *field_188;
 	int field_18C;	// HYPOTHESIS: the number of tries left to find the control
-};
-
-// HYPOTHESIS: tPushBtn (RTTI: derives from tPushBtnBase) fills the space up to +0x178, where the
-// members tScrollBarButton's constructor sets begin. 0x004c7cf2, which the symbol table names
-// tPushBtn::~tPushBtn, is the base constructor that constructor calls: it constructs the base and
-// the member at +0x140, stores the vftables and returns this.
-class tPushBtn : public tPushBtnBase
-{
-public:
-	tPushBtn();
-	virtual ~tPushBtn();
-
-	unsigned char field_11C[ 0x140 - 0x11c ];
-	tSpriteCntl field_140;
 };
 
 class tScrollBarButton : public tPushBtn

@@ -4,6 +4,8 @@
 #include "unsorted/tVisGroup.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tVisGroupAsset.h"
+#include "unsorted/tFleetEntry.h"
+#include "unsorted/tPushToggle.h"
 
 // HYPOTHESIS: the object at 0x00c690d0; its class is not known here. 0x00674840 takes a made
 // object, the group it goes into, two values from the asset's element and -1.
@@ -45,4 +47,24 @@ bool tVarButtonGroup::fn_004bec5f( c_tListBox_Base_Event *event )
 {
 	// HYPOTHESIS: the reduced declaration does not derive from tVisGroup yet, hence the cast.
 	return ( (tVisGroup*) this )->tVisGroup::vfunction31( event );
+}
+
+// FUNCTION: STARFLEETOP 0x004becea
+void tVarButtonGroup::fn_004becea( const char *prefix )
+{
+	// HYPOTHESIS: like tRadioGroup, the group carries a tVisNotifiee at +0xd4, after tVisGroup.
+	tVisNotifiee *self = (tVisNotifiee*) ( (char*) this + 0xd4 );
+	tString name( prefix );
+	name = name + ".";
+	self->m08 = name + self->m08;
+	for ( tVisObject *child = ( (tVisGroup*) this )->field_24; child; child = child->field_04 )
+	{
+		tVisNotifiee *notifiee = dynamic_cast< tVisNotifiee * >( (tObjBase*) child );
+		if ( notifiee && !dynamic_cast< tPushBtn * >( (tObjBase*) child ) )
+		{
+			notifiee->m08 = name + notifiee->m08;
+			notifiee->fn_004a0384();
+			notifiee->fn_00684920( notifiee->m08 );
+		}
+	}
 }

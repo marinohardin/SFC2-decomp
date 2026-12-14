@@ -7,6 +7,23 @@
 #define tPushToggle_h 1
 
 #include "unsorted/tValueBtn.h"
+#include "unsorted/tPushBtnBase.h"
+
+// HYPOTHESIS: tPushBtn (RTTI: type descriptor 0x008539b0, derives from tPushBtnBase) fills the
+// space up to +0x178, where the members tScrollBarButton's constructor sets begin. 0x004c7cf2,
+// which the symbol table names tPushBtn::~tPushBtn, is the base constructor that constructor
+// calls: it constructs the base and the member at +0x140, stores the vftables and returns this.
+// It is declared here, beside the other push button, because tVarButtonGroup (0x004becea) casts
+// to it as well as the scroll bar buttons deriving from it.
+class tPushBtn : public tPushBtnBase
+{
+public:
+	tPushBtn();
+	virtual ~tPushBtn();
+
+	unsigned char field_11C[ 0x140 - 0x11c ];
+	tSpriteCntl field_140;
+};
 
 // HYPOTHESIS: the type of the 8-byte member at +0x17c. The constructor builds it with 0x005298a6
 // (which only returns this) and the destructor destroys it with 0x004cc845; neither the exe nor
