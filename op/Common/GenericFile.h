@@ -83,6 +83,9 @@ public:
 	std::string Set( std::string value, std::string type, eGFEntryType entryType );
 	std::string Set( std::string value, eGFEntryType entryType );
 	std::string GetEntryValue( eGFEntryType* type );
+	// The game's copy 0x00548c4f takes both out-arguments (ret 0xc); the SDK library's symbol
+	// ?GetEntryValue@tGFEntry@@...PAV23@PAW4eGFEntryType@1@@Z names this overload.
+	std::string GetEntryValue( std::string* value, eGFEntryType* type );
 
 	eGFEntryType field_001c;
 	// HYPOTHESIS: the value
@@ -113,10 +116,10 @@ public:
 	virtual int GetEntryCount();															// slot 16
 	virtual int GetSectionCount();															// slot 17
 	virtual bool DeleteItem( std::string name, eGFItemType type );							// slot 18
-	// HYPOTHESIS: slots 19 and 20 (0x005b5221, 0x005b5270, 79 bytes each with an exception
-	// frame) are not named by any symbol; their signatures are not known.
-	virtual void vfunction20();
-	virtual void vfunction21();
+	// Slots 19 and 20 (0x005b5221, 0x005b5270) are not named by any symbol. They hand their
+	// name to slot 18 with type 0 and type 1.
+	virtual bool vfunction20( std::string name );
+	virtual bool vfunction21( std::string name );
 
 	tGFSection* FindSection( std::string name );
 	tGFEntry* FindEntry( std::string name );

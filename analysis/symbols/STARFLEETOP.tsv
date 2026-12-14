@@ -1553,7 +1553,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042f2de	function	fn_0042f2de	t3DVisual	?vfunction2@t3DVisual@@UAEHXZ	claim		none
 0x0042f2e6	function	fn_0042f2e6	t3DVisual	?vfunction3@t3DVisual@@UAEHXZ	claim		none
 0x0042f2ed	function	fn_0042f2ed	t3DVisual	?vfunction5@t3DVisual@@UAEPBDXZ	claim		none
-0x0042f2f3	function	fn_0042f2f3	t3DVisual				vtable
+0x0042f2f3	function	fn_0042f2f3	t3DVisual	?vfunction8@t3DVisual@@UAEXPAXMMH@Z	claim		vtable
 0x0042f2f6	function	fn_0042f2f6	t3DVisual				vtable
 0x0042f2fb	function	fn_0042f2fb	t3DVisual				vtable
 0x0042f300	function	fn_0042f300	t3DVisual				vtable
@@ -7767,20 +7767,20 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050b96a	function	tBasicFileCache::tBasicFileCache	tBasicFileCache	??0tBasicFileCache@@QAE@XZ	claim		claim
 0x0050b98a	function	fn_0050b98a	tBasicFile				vtable
 0x0050b9a2	function	fn_0050b9a2	tShuttleConversionBase				vtable
-0x0050b9a6	function	fn_0050b9a6	tBasicFileCache				vtable
-0x0050b9b6	function	fn_0050b9b6	tBasicFileCache				vtable
-0x0050b9ce	function	tBasicFileCache::scalar_deleting_destructor	tBasicFileCache				rtti
-0x0050b9ea	function	tBasicFileCache::~tBasicFileCache	tBasicFileCache				rtti
+0x0050b9a6	function	fn_0050b9a6	tBasicFileCache	?mSeekCur@tBasicFileCache@@UAEEJ@Z	claim		vtable
+0x0050b9b6	function	fn_0050b9b6	tBasicFileCache	?mSeekEnd@tBasicFileCache@@UAEEJ@Z	claim		vtable
+0x0050b9ce	function	tBasicFileCache::scalar_deleting_destructor	tBasicFileCache	??_GtBasicFileCache@@UAEPAXI@Z	claim		rtti
+0x0050b9ea	function	tBasicFileCache::~tBasicFileCache	tBasicFileCache	??1tBasicFileCache@@UAE@XZ	claim		rtti
 0x0050ba1d	function	tBasicFile::~tBasicFile	tBasicFile				rtti
 0x0050ba24	function	tBasicFile::scalar_deleting_destructor	tBasicFile				rtti
-0x0050ba41	function	fn_0050ba41	tBasicFileCache				vtable
-0x0050ba75	function	fn_0050ba75	tBasicFileCache				vtable
+0x0050ba41	function	fn_0050ba41	tBasicFileCache	?mClose@tBasicFileCache@@UAEEXZ	claim		vtable
+0x0050ba75	function	fn_0050ba75	tBasicFileCache	?mEOF@tBasicFileCache@@UAEEXZ	claim		vtable
 0x0050baa5	function	fn_0050baa5		?fn_0050baa5@@YAXPAX@Z	claim		none
-0x0050bacb	function	fn_0050bacb	tBasicFileCache				vtable
-0x0050bb75	function	fn_0050bb75	tBasicFileCache				vtable
+0x0050bacb	function	fn_0050bacb	tBasicFileCache	?mRead@tBasicFileCache@@UAEKPAXK@Z	claim		vtable
+0x0050bb75	function	fn_0050bb75	tBasicFileCache	?mWrite@tBasicFileCache@@UAEKPBXK@Z	claim		vtable
 0x0050bc1d	function	fn_0050bc1d		?fn_0050bc1d@@YAPAXPAX@Z	claim		none
-0x0050bc84	function	fn_0050bc84	tBasicFileCache				vtable
-0x0050bc96	function	fn_0050bc96	tBasicFileCache				vtable
+0x0050bc84	function	fn_0050bc84	tBasicFileCache	?mFileSize@tBasicFileCache@@UAEKXZ	claim		vtable
+0x0050bc96	function	fn_0050bc96	tBasicFileCache	?mSeekSet@tBasicFileCache@@UAEEJ@Z	claim		vtable
 0x0050bcc7	function	fn_0050bcc7					none
 0x0050bcd4	function	fn_0050bcd4					none
 0x0050bcf6	function	fn_0050bcf6					none
@@ -7838,17 +7838,17 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050df7e	function	ParseTabData::~ParseTabData	ParseTabData	??1ParseTabData@@QAE@XZ	add		rtti
 0x0050dfa3	function	fn_0050dfa3	ParseTabData				vtable
 0x0050e02d	function	fn_0050e02d	ParseTabData				vtable
-0x0050e166	function	ParseTabData::StringNode::StringNode	ParseTabData::StringNode				rtti
+0x0050e166	function	ParseTabData::StringNode::StringNode	ParseTabData::StringNode	??0StringNode@ParseTabData@@QAE@KKPBD@Z	claim		rtti
 0x0050e1b0	function	ParseTabData::RowColNode::~RowColNode	ParseTabData::RowColNode				rtti
 0x0050e1bb	function	ParseTabData::IntNode::scalar_deleting_destructor	ParseTabData::IntNode				rtti
-0x0050e1d7	function	ParseTabData::StringNode::scalar_deleting_destructor	ParseTabData::StringNode				rtti
-0x0050e1f3	function	ParseTabData::StringNode::~StringNode	ParseTabData::StringNode				rtti
+0x0050e1d7	function	ParseTabData::StringNode::scalar_deleting_destructor	ParseTabData::StringNode	??_GStringNode@ParseTabData@@UAEPAXI@Z	claim		rtti
+0x0050e1f3	function	ParseTabData::StringNode::~StringNode	ParseTabData::StringNode	??1StringNode@ParseTabData@@UAE@XZ	claim		rtti
 0x0050e21d	function	fn_0050e21d	ParseTabData				vtable
-0x0050e340	function	fn_0050e340	ParseTabData				vtable
-0x0050e379	function	fn_0050e379					none
-0x0050e3be	function	fn_0050e3be	ParseTabData				vtable
-0x0050e40a	function	fn_0050e40a	ParseTabData				vtable
-0x0050e456	function	fn_0050e456					none
+0x0050e340	function	fn_0050e340	ParseTabData	?vfunction3@ParseTabData@@UAEDGJ@Z	claim		vtable
+0x0050e379	function	fn_0050e379		?fn_0050e379@ParseTabData@@QAEPAVRowColNode@1@KK@Z	add		none
+0x0050e3be	function	fn_0050e3be	ParseTabData	?vfunction8@ParseTabData@@UAEDKKPAPAD@Z	claim		vtable
+0x0050e40a	function	fn_0050e40a	ParseTabData	?vfunction7@ParseTabData@@UAEDKKPAJ@Z	claim		vtable
+0x0050e456	function	fn_0050e456		?fn_0050e456@ParseTabData@@QAEDK@Z	add		none
 0x0050e4b6	function	ParseTabData::OutlineNode::~OutlineNode	ParseTabData::OutlineNode				rtti
 0x0050e4e5	function	ParseTabData::OutlineNode::scalar_deleting_destructor	ParseTabData::OutlineNode				rtti
 0x0050e501	function	fn_0050e501					none
@@ -9614,8 +9614,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005484a7	function	fn_005484a7					none
 0x005484bd	function	tCampaignInfo::tCampaignInfo	tCampaignInfo	??0tCampaignInfo@@QAE@XZ	callers		rtti
 0x005486ff	function	tCampaignInfo::tCampaignInfo	tCampaignInfo				rtti
-0x00548c4f	function	tGFEntry::GetEntryValue	tGFEntry				sdk
-0x00548cab	function	tGFSection::FindSection	tGFSection				sdk
+0x00548c4f	function	tGFEntry::GetEntryValue	tGFEntry	?GetEntryValue@tGFEntry@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV23@PAW4eGFEntryType@1@@Z	claim		sdk
+0x00548cab	function	tGFSection::FindSection	tGFSection	?FindSection@tGFSection@@QAEPAV1@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		sdk
 0x00548cf8	function	fn_00548cf8	tCampaignInfo				vtable
 0x00548e75	function	fn_00548e75	tCampaignInfo				vtable
 0x005492dc	function	fn_005492dc	tCampaignInfo				vtable
@@ -11376,9 +11376,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0057631b	function	tSFCFileDatabaseMgr::tSFCDatabaseInfo::tSFCDatabaseInfo	tSFCFileDatabaseMgr::tSFCDatabaseInfo				rtti
 0x00576356	function	tSFCFileDatabaseMgr::tSFCDatabaseInfo::scalar_deleting_destructor	tSFCFileDatabaseMgr::tSFCDatabaseInfo				fid
 0x00576372	function	nDatabase::tFileDatabaseMgr::tDatabaseInfo::~tDatabaseInfo	nDatabase::tFileDatabaseMgr::tDatabaseInfo	??1tDatabaseInfo@tFileDatabaseMgr@nDatabase@@UAE@XZ	add		sdk
-0x005763b8	function	tSFCFileDatabaseMgr::tSFCDatabaseInfo::~tSFCDatabaseInfo	tSFCFileDatabaseMgr::tSFCDatabaseInfo				fid
-0x005763ed	function	fn_005763ed	tSFCFileDatabaseMgr::tSFCDatabaseInfo				vtable
-0x005763f9	function	fn_005763f9	tSFCFileDatabaseMgr::tSFCDatabaseInfo				vtable
+0x005763b8	function	tSFCFileDatabaseMgr::tSFCDatabaseInfo::~tSFCDatabaseInfo	tSFCFileDatabaseMgr::tSFCDatabaseInfo	??1tSFCDatabaseInfo@tSFCFileDatabaseMgr@@UAE@XZ	claim		fid
+0x005763ed	function	fn_005763ed	tSFCFileDatabaseMgr::tSFCDatabaseInfo	?StreamOut@tSFCDatabaseInfo@tSFCFileDatabaseMgr@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x005763f9	function	fn_005763f9	tSFCFileDatabaseMgr::tSFCDatabaseInfo	?StreamIn@tSFCDatabaseInfo@tSFCFileDatabaseMgr@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00576475	function	fn_00576475		?fn_00576475@@YAPAVtSFCFileDatabaseMgr@@XZ	callers		none
 0x005764e2	function	tSFCFileDatabaseMgr::tSFCFileDatabaseMgr	tSFCFileDatabaseMgr				rtti
 0x00576573	function	tSFCFileDatabaseMgr::scalar_deleting_destructor	tSFCFileDatabaseMgr	??_GtSFCFileDatabaseMgr@@UAEPAXI@Z	claim		rtti
@@ -12830,12 +12830,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b5136	function	fn_005b5136					none
 0x005b5190	function	tDataFactory::tDataFactory	tDataFactory				rtti
 0x005b51fd	function	fn_005b51fd	tGFItem				vtable
-0x005b5201	function	fn_005b5201	tGFItem				vtable
-0x005b5209	function	fn_005b5209	tGFItem				vtable
-0x005b5211	function	fn_005b5211	tGFSection				vtable
-0x005b5219	function	fn_005b5219	tGFSection				vtable
-0x005b5221	function	fn_005b5221	tGFSection				vtable
-0x005b5270	function	fn_005b5270	tGFSection				vtable
+0x005b5201	function	fn_005b5201	tGFItem	?GetNextSection@tGFItem@@UAEPAVtGFSection@@XZ	claim		vtable
+0x005b5209	function	fn_005b5209	tGFItem	?GetNextEntry@tGFItem@@UAEPAVtGFEntry@@XZ	claim		vtable
+0x005b5211	function	fn_005b5211	tGFSection	?GetFirstEntry@tGFSection@@UAEPAVtGFEntry@@XZ	claim		vtable
+0x005b5219	function	fn_005b5219	tGFSection	?GetFirstSection@tGFSection@@UAEPAV1@XZ	claim		vtable
+0x005b5221	function	fn_005b5221	tGFSection	?vfunction20@tGFSection@@UAE_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		vtable
+0x005b5270	function	fn_005b5270	tGFSection	?vfunction21@tGFSection@@UAE_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		vtable
 0x005b52bf	function	tDataFactory::scalar_deleting_destructor	tDataFactory				rtti
 0x005b52db	function	fn_005b52db					none
 0x005b52fe	function	tDataFactory::~tDataFactory	tDataFactory				rtti
@@ -12845,7 +12845,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b5a32	function	fn_005b5a32					none
 0x005b5a9e	function	fn_005b5a9e					none
 0x005b5ae0	function	fn_005b5ae0					none
-0x005b6050	function	tGFItem::GetName	tGFItem				sdk
+0x005b6050	function	tGFItem::GetName	tGFItem	?GetName@tGFItem@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	claim		sdk
 0x005b6086	function	fn_005b6086					none
 0x005b60fe	function	fn_005b60fe					none
 0x005b613a	function	fn_005b613a					none

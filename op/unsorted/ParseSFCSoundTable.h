@@ -85,6 +85,13 @@ public:
 	// row (0x0050ea68 passes it on to fn_0050e6b2)
 	virtual char *vfunction10( const char *param_1, char *param_2, long param_3, long param_4, long param_5 );
 
+	// Grows field_0008 to at least param_1 entries (0x0050e340 passes the key + 100).
+	// HYPOTHESIS: a member of this class that answers a byte
+	char fn_0050e456( unsigned long param_1 );
+
+	// HYPOTHESIS: a member (0x0050e3be calls it with its own this); finds the node at a row and column
+	RowColNode *fn_0050e379( unsigned long param_1, unsigned long param_2 );
+
 	// HYPOTHESIS: the first row of the parsed table (0x0050e7f1); next row at +0x4 of a row,
 	// next node of the same row at +0x8, key at +0x10, value at +0x14
 	char *field_0004;
@@ -101,6 +108,11 @@ public:
 	// HYPOTHESIS: the row 0x0050e379 found last; it starts its search there.
 	char *field_0018;
 };
+
+// Inline: ~StringNode (0x0050e1f3) holds its body.
+inline ParseTabData::RowColNode::~RowColNode()
+{
+}
 
 typedef char ParseTabData_OutlineNode_size_is_0xc[ sizeof( ParseTabData::OutlineNode ) == 0xc ? 1 : -1 ];
 typedef char ParseTabData_RowColNode_size_is_0x14[ sizeof( ParseTabData::RowColNode ) == 0x14 ? 1 : -1 ];

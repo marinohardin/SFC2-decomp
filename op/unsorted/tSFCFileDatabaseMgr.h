@@ -30,15 +30,13 @@ public:
 	{
 	public:
 		tSFCDatabaseInfo();
-		// Inline (defined below the class): 0x005768f5 inlines it; the out-of-line copy is
-		// 0x005763b8.
-		virtual ~tSFCDatabaseInfo();
-
+		// No destructor is declared: the out-of-line one (0x005763b8) stores no vtable pointer,
+		// which is what VC6 generates for an implicit destructor.
 		// 0x005763ed calls tDatabaseInfo::StreamOut.
 		void StreamOut( nDataStore::tOutput& output ) const;
 		// 0x005763f9 sets the version to 1; a version 0 stream holds the date (+0x1c) and the
-		// campaign information, and sets the flag and clears the campaign's text at +0xd4; a
-		// version 1 stream is tDatabaseInfo's; any other version throws.
+		// campaign information, sets the flag and copies the campaign's text at +0xd4 to the
+		// base's string at +0xc; a version 1 stream is tDatabaseInfo's; any other version throws.
 		void StreamIn( nDataStore::tInput& input );
 
 		// HYPOTHESIS: set when the stream held the campaign information (StreamIn); 0x005768f5
@@ -81,10 +79,6 @@ public:
 	// HYPOTHESIS: set while Save (0x0057679e) runs, so that it does not enter itself again.
 	bool m_0x1dd;
 };
-
-inline tSFCFileDatabaseMgr::tSFCDatabaseInfo::~tSFCDatabaseInfo()
-{
-}
 
 typedef char tSFCDatabaseInfo_size_is_0x198[ sizeof( tSFCFileDatabaseMgr::tSFCDatabaseInfo ) == 0x198 ? 1 : -1 ];
 typedef char tDatabaseInfo_size_is_0x2c[ sizeof( nDatabase::tFileDatabaseMgr::tDatabaseInfo ) == 0x2c ? 1 : -1 ];
