@@ -5983,7 +5983,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ce4ea	function	fn_004ce4ea					none
 0x004ce58e	function	fn_004ce58e					none
 0x004ce5c3	function	t2DMapControl::~t2DMapControl	t2DMapControl				rtti
-0x004ce6bf	function	fn_004ce6bf	t2DMapControl				vtable
+0x004ce6bf	function	fn_004ce6bf	t2DMapControl	?vfunction42@t2DMapControl@@UAEXXZ	claim		vtable
 0x004ce6d5	function	t2DMapControl::scalar_deleting_destructor	t2DMapControl				rtti
 0x004ce6f1	function	t2DMapControl::~t2DMapControl	t2DMapControl				rtti
 0x004ce74e	function	fn_004ce74e	t2DMapControl				vtable
