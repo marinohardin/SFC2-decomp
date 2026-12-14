@@ -26,4 +26,12 @@ tCamera_CenteredShip::tCamera_CenteredShip()
 	field_0c = 132.0f;
 }
 
+// FUNCTION: STARFLEETOP 0x004af27f
+void tCamera_CenteredShip::vfunction2()
+{
+	field_04 = (float)( gObject_007a13a8 * kPi * 270.0 );
+	field_08 = (float)( gObject_007a13a8 * kPi * 70.0 );
+	field_0c = 132.0f;
+}
+
 }	// namespace tState_Namespace_Tactical
