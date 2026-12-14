@@ -144,3 +144,8 @@ address	base symbol	new symbol
 0x004dc24e	?fn_004dc24e@@YIXPADHH@Z	?fn_004dc24e@tESG2@@QAEXH@Z
 0x004dc734	?fn_004dc734@@YIXPAD@Z	?fn_004dc734@tESG2@@QAEXXZ
 0x0056df9e	?vfunction38@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXH@Z	?vfunction38@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXPAVtPreparedMissions@@@Z
+0x005fea19	?vfunction4@tPlayerInfoPanel@@UAE_NXZ	?fn_slot3@tPlayerInfoPanel@@UAE_NXZ
+0x005fea63	?vfunction5@tPlayerInfoPanel@@UAEXXZ	?fn_slot4@tPlayerInfoPanel@@UAEXXZ
+0x005feaf3	?vfunction19@tPlayerInfoPanel@@UAEXXZ	?fn_slot18@tPlayerInfoPanel@@UAEXXZ
+0x005fec24	?fn_005fec24@tPlayerInfoPanel@@UAEXJJJJJJJJ@Z	?fn_slot14@tPlayerInfoPanel@@UAEXJJJJJJJJ@Z
+0x005fec3d	?fn_005fec3d@tPlayerInfoPanel@@UAEXXZ	?fn_slot15@tPlayerInfoPanel@@UAEXXZ
