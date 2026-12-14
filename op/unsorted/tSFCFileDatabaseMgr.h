@@ -35,8 +35,8 @@ public:
 		// 0x005763ed calls tDatabaseInfo::StreamOut.
 		void StreamOut( nDataStore::tOutput& output ) const;
 		// 0x005763f9 sets the version to 1; a version 0 stream holds the date (+0x1c) and the
-		// campaign information, and sets the flag and clears the campaign's text at +0xd4; a
-		// version 1 stream is tDatabaseInfo's; any other version throws.
+		// campaign information, sets the flag and copies the campaign's text at +0xd4 to the
+		// base's string at +0xc; a version 1 stream is tDatabaseInfo's; any other version throws.
 		void StreamIn( nDataStore::tInput& input );
 
 		// HYPOTHESIS: set when the stream held the campaign information (StreamIn); 0x005768f5

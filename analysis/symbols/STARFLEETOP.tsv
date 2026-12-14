@@ -11378,7 +11378,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00576372	function	nDatabase::tFileDatabaseMgr::tDatabaseInfo::~tDatabaseInfo	nDatabase::tFileDatabaseMgr::tDatabaseInfo	??1tDatabaseInfo@tFileDatabaseMgr@nDatabase@@UAE@XZ	add		sdk
 0x005763b8	function	tSFCFileDatabaseMgr::tSFCDatabaseInfo::~tSFCDatabaseInfo	tSFCFileDatabaseMgr::tSFCDatabaseInfo	??1tSFCDatabaseInfo@tSFCFileDatabaseMgr@@UAE@XZ	claim		fid
 0x005763ed	function	fn_005763ed	tSFCFileDatabaseMgr::tSFCDatabaseInfo	?StreamOut@tSFCDatabaseInfo@tSFCFileDatabaseMgr@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
-0x005763f9	function	fn_005763f9	tSFCFileDatabaseMgr::tSFCDatabaseInfo				vtable
+0x005763f9	function	fn_005763f9	tSFCFileDatabaseMgr::tSFCDatabaseInfo	?StreamIn@tSFCDatabaseInfo@tSFCFileDatabaseMgr@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00576475	function	fn_00576475		?fn_00576475@@YAPAVtSFCFileDatabaseMgr@@XZ	callers		none
 0x005764e2	function	tSFCFileDatabaseMgr::tSFCFileDatabaseMgr	tSFCFileDatabaseMgr				rtti
 0x00576573	function	tSFCFileDatabaseMgr::scalar_deleting_destructor	tSFCFileDatabaseMgr	??_GtSFCFileDatabaseMgr@@UAEPAXI@Z	claim		rtti
