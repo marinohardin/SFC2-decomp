@@ -6,35 +6,35 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/tMetaMapHex.h"
 #include "unsorted/tMissionCompleteResults.h"
-class tBattles : public nDatabase::tDatabaseObject
-{
-public:
-	tBattles();
-	tBattles( const tBattles& other ); // HYPOTHESIS: its one call is to the assignment operator.
-	tBattles& operator=( const tBattles& other );
-	virtual ~tBattles();
-	virtual	void StreamOut( nDataStore::tOutput& output ) const;
-	virtual	void StreamIn( nDataStore::tInput& input );
-	virtual void SQLFillInsertStream( std::stringstream* SQL, bool lastOne = false );
-	virtual void SQLFillUpdateStream( std::stringstream* SQL, bool lastOne = false );
-	virtual const char* SQLTableName() const;
-	virtual const char* SQLFieldNames() const;
-	void fn_00548192( int32u value );
-	void fn_0054815d( int32u value );
-	void fn_00548167( int32u value );
-	void fn_00548171( nDatabase::tID value );
-	void fn_0054819c( const tMetaMapHex& value );
-	void fn_005481ab( const tMissionCompleteResults& value );
-	int32u m_48; // HYPOTHESIS: 4-byte fields at 0x48 and 0x4c; the constructor leaves them, operator= copies them.
-	int32u m_4c;
-	nDatabase::tID m_50;
-	// HYPOTHESIS: a 4-byte field at 0x60 that operator= copies; 0x64 is padding.
-	int32u m_60;
-	char fPad_64[0x4];
-	tMetaMapHex m_68;
-	tMetaMapHex m_138;
-	tMissionCompleteResults m_208;
-};
+#include "unsorted/tBattles.h"
+// The class tBattles is in unsorted/tBattles.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // HYPOTHESIS: the function really starts at 0x00547b57 (mov eax, unwind table; call __EH_prolog), so these bytes cannot match until the two addresses are one function; the rest is one for one.
 // FUNCTION: STARFLEETOP 0x00547b57
 tBattles::tBattles() : m_68( 0 ), m_138( 0 )
