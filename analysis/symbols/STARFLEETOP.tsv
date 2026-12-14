@@ -14777,8 +14777,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f0dd5	function	fn_005f0dd5					none
 0x005f0e08	function	fn_005f0e08					none
 0x005f0e21	function	tCharacterLogOnCtlrC::tCharacterLogOnCtlrC	tCharacterLogOnCtlrC				rtti
-0x005f0e9f	function	tCharacterLogOnCtlrC::scalar_deleting_destructor	tCharacterLogOnCtlrC				rtti
-0x005f0ebb	function	tCharacterLogOnCtlrC::~tCharacterLogOnCtlrC	tCharacterLogOnCtlrC				rtti
+0x005f0e9f	function	tCharacterLogOnCtlrC::scalar_deleting_destructor	tCharacterLogOnCtlrC	??_GtCharacterLogOnCtlrC@@UAEPAXI@Z	claim		rtti
+0x005f0ebb	function	tCharacterLogOnCtlrC::~tCharacterLogOnCtlrC	tCharacterLogOnCtlrC	??1tCharacterLogOnCtlrC@@UAE@XZ	claim		rtti
 0x005f0f42	function	fn_005f0f42					none
 0x005f0fcf	function	fn_005f0fcf					none
 0x005f105c	function	fn_005f105c					none

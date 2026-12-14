@@ -72,6 +72,9 @@ public:
 	tClientCharacter &fn_0042984d(const tClientCharacter &other);
 	void fn_00429d06(const tObject_00543551 *source);
 	void fn_00429f0d(tObject_00429f17 *stream);
+	// HYPOTHESIS: vtable slot 1 is 0x00429f0d, which the unit still holds as fn_00429f0d with an
+	// unrecovered stream type; declared so that the class can be a member of another.
+	void StreamOut(nDataStore::tOutput &output) const;
 	void StreamIn(nDataStore::tInput &input);
 	std::string m_0c;
 	std::string m_1c;
