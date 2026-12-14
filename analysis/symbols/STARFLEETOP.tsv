@@ -1318,7 +1318,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00427fb2	function	tOfficerList::tOfficerList	tOfficerList	??0tOfficerList@@QAE@ABV0@@Z	claim		claim
 0x0042801a	function	tShip::~tShip	tShip	??1tShip@@UAE@XZ	callers		rtti
 0x00428096	function	tOfficerList::~tOfficerList	tOfficerList				rtti
-0x004280d5	function	tStoresState::scalar_deleting_destructor	tStoresState				rtti
+0x004280d5	function	tStoresState::scalar_deleting_destructor	tStoresState	??_GtStoresState@@UAEPAXI@Z	claim		rtti
 0x004280f1	function	tStoresState::tMissileInfo::tMissileInfo	tStoresState::tMissileInfo				rtti
 0x00428190	function	tOfficerList::scalar_deleting_destructor	tOfficerList				rtti
 0x004281ac	function	tOfficer::tOfficer	tOfficer				rtti
@@ -2898,12 +2898,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00451dcd	function	fn_00451dcd		?fn_00451dcd@tMissileInfo@tStoresState@@QAEXJ@Z	callers		none
 0x00451dee	function	fn_00451dee		?fn_00451dee@tMissileInfo@tStoresState@@QAEXJ@Z	callers		none
 0x00451e1f	function	tStoresState::tStoresState	tStoresState				rtti
-0x00451f47	function	tStoresState::~tStoresState	tStoresState				rtti
+0x00451f47	function	tStoresState::~tStoresState	tStoresState	??1tStoresState@@UAE@XZ	claim		rtti
 0x00451fce	function	fn_00451fce	tStoresState				vtable
 0x004521e6	function	fn_004521e6					none
 0x00452202	function	fn_00452202	tStoresState				vtable
 0x00452381	function	fn_00452381	tStoresState				vtable
-0x004525bb	function	fn_004525bb					none
+0x004525bb	function	fn_004525bb		?fn_004525bb@tStoresState@@QAEXXZ	add		none
 0x004525e8	function	tOfficer::tOfficer	tOfficer				rtti
 0x00452637	function	fn_00452637					none
 0x0045266c	function	fn_0045266c	tOfficer				vtable
