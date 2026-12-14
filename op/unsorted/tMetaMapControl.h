@@ -23,6 +23,8 @@ public:
 	// HYPOTHESIS: 0x005e3935 calls vtable slot 0 on an entry with the control's +0x1c8 and uses
 	// the answer as an index.
 	virtual int vfunction0( int param_1 );
+	// 0x005e4777: clears field_40 and sets field_44 to 2.
+	void fn_005e4777();
 
 	nDatabase::tID field_4;
 	int field_14;
@@ -54,6 +56,8 @@ public:
 	// generate (0x005e4638); it is written out here because the member below is raw storage.
 	~tMetaMapNormalHex();
 	const tPoint &fn_005e488e();
+	// 0x005e4882 (ret 4): stores the point given at +0x4c (m_4c and m_4e) as one dword.
+	void fn_005e4882( const tPoint &point );
 
 	short m_4c;
 	short m_4e;
