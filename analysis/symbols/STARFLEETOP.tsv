@@ -5797,7 +5797,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c9a43	function	fn_004c9a43					none
 0x004c9a98	function	fn_004c9a98	tA3WpPnlBtn	?vfunction51@tA3WpPnlBtn@@UAEXH@Z	claim		vtable
 0x004c9aa4	function	fn_004c9aa4	tA3WpPnlBtn				vtable
-0x004c9b48	function	fn_004c9b48	tA3WpPnlBtn				vtable
+0x004c9b48	function	fn_004c9b48	tA3WpPnlBtn	?vfunction43@tA3WpPnlBtn@@UAEXH@Z	claim		vtable
 0x004c9b6b	function	fn_004c9b6b					none
 0x004c9bb6	function	fn_004c9bb6	tMouseOverBtn				vtable
 0x004c9bf9	function	fn_004c9bf9	tMouseOverBtn				vtable
