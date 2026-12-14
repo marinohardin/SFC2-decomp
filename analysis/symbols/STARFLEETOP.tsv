@@ -14636,9 +14636,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ecee7	function	fn_005ecee7					none
 0x005ecf1a	function	fn_005ecf1a					none
 0x005ecf43	function	tMetaClientMissionPanel::tMetaClientMissionPanel	tMetaClientMissionPanel				rtti
-0x005ed022	function	tMetaClientMissionPanel::scalar_deleting_destructor	tMetaClientMissionPanel				rtti
+0x005ed022	function	tMetaClientMissionPanel::scalar_deleting_destructor	tMetaClientMissionPanel	??_GtMetaClientMissionPanel@@UAEPAXI@Z	claim		rtti
 0x005ed03e	function	fn_005ed03e					none
-0x005ed051	function	tMetaClientMissionPanel::~tMetaClientMissionPanel	tMetaClientMissionPanel				rtti
+0x005ed051	function	tMetaClientMissionPanel::~tMetaClientMissionPanel	tMetaClientMissionPanel	??1tMetaClientMissionPanel@@UAE@XZ	claim		rtti
 0x005ed106	function	fn_005ed106	tMetaClientMissionPanel				vtable
 0x005ed188	function	fn_005ed188	tMetaClientMissionPanel				vtable
 0x005ed1b7	function	fn_005ed1b7					none
