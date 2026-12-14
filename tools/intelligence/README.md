@@ -1,4 +1,6 @@
-# SFC2 Decomp Intelligence v2.6
+# SFC2 Decomp Intelligence
+
+[Experimental v2.8 passive lane evidence](V28.md) adds optional collection to the existing refresh. The main database and exchange stay at the v2.6 baseline.
 
 [Experimental v2.7 lane evidence and paired comparison](V27.md) uses a separate private database. No change to the shared format or target eligibility.
 
