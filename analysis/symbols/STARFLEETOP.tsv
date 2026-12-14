@@ -5808,7 +5808,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c9d37	function	tFlashWeaponButton::tFlashWeaponButton	tFlashWeaponButton				rtti
 0x004c9d80	function	tFlashWeaponButton::scalar_deleting_destructor	tFlashWeaponButton				rtti
 0x004c9d9c	function	tFlasher::~tFlasher	tFlasher				rtti
-0x004c9dc5	function	tA3WeaponButton::scalar_deleting_destructor	tA3WeaponButton				rtti
+0x004c9dc5	function	tA3WeaponButton::scalar_deleting_destructor	tA3WeaponButton	??_GtA3WeaponButton@@UAEPAXI@Z	claim		rtti
 0x004c9de1	function	fn_004c9de1	tFlashWeaponButton				vtable
 0x004c9e28	function	fn_004c9e28	tFlashWeaponButton				vtable
 0x004c9e5b	function	fn_004c9e5b	tFlashWeaponButton				vtable

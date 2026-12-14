@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_004C9D02.cpp
-// Functions: 0x004c9d02 to 0x004c9dc5, 5 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/tA3WeaponButton.h"
+
+// MATCH-ONLY: the class's destructor adds no code: the scalar deleting destructor calls
+// ~tWeaponButtonBase directly. It is written out empty so that VC6 emits the deleting destructor
+// (HYPOTHESIS: the original's was implicit or empty in the class).
+// FUNCTION: STARFLEETOP 0x004c9dc5
+tA3WeaponButton::~tA3WeaponButton()
+{
+}
