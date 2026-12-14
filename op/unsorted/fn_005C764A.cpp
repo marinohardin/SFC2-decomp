@@ -92,26 +92,26 @@ void fn_005c764f_Tree::fn_005c7966(fn_005c764f_Node* node)
 	}
 }
 
-// HYPOTHESIS: an object that starts with its lock, holds two settings (50 and 60000) and clears
-// a word at +0x20; the class, its member names and the word at +0x1c are not known.
-class fn_005c799e_Object
-{
-public:
-	fn_005c799e_Object();
-	~fn_005c799e_Object();
-	void fn_005c7a0d();
-	void fn_005c7a4e();
-	void fn_005c7baf();
-	int fn_005c7bc0();
-	int fn_005c7bd8();
-	int fn_005c7bf0();
+#include "unsorted/fn_005c799e_Object.h"
+// The class fn_005c799e_Object is in unsorted/fn_005c799e_Object.h; empty lines keep the line
+// numbers.
 
-	tOptex field_00;
-	int field_14;
-	int field_18;
-	int field_1c;
-	int field_20;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c799e
 fn_005c799e_Object::fn_005c799e_Object()

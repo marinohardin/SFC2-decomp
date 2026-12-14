@@ -1,0 +1,99 @@
+//	unsorted/tMapRelayS.h
+//
+//	tMapRelayS, the server's map relay. Its functions are in unsorted/tMapRelayS.cpp and
+//	unsorted/fn_005C1000.cpp.
+//
+//	Name from the exe's RTTI (.?AVtMapRelayS@@); base tRelay from the RTTI hierarchy, the slots
+//	from its vtable at 0x007b4258.
+
+#if !defined( tMapRelayS_h )
+#define tMapRelayS_h
+
+#include "unsorted/tRelay.h"
+
+namespace nAsyncMapProcedures { class tCreateBaseAIs; }
+
+// The objects the factories build; the classes are declared in unsorted/fn_005C1000.cpp.
+class tMemberCallback_tInitialize;
+class tMemberCallback_tRequestMapSize;
+class tMemberCallback_tRequestMapData;
+class tMemberCallback_tProcessMap;
+class tMemberCallback_tRequestTerrainAtHex;
+class tMemberCallback_tMoveAccepted;
+class tMemberCallback_tCharacterLoggedOn;
+class tMemberCallback_tTurnBreak;
+class tMemberCallback_tGetStartLocation;
+class tMemberCallback_tGetHex;
+class tMemberCallback_tGetHexForUpdate;
+class tMemberCallback_tUpdateHex;
+class tMemberCallback_tChangeHexAttribute;
+class tMemberCallback_tBaseTransitionVictoryPointAdjustment;
+class tMemberCallback_fn_005c15f3;
+class tMemberCallback_tMoveAIs;
+class tMemberCallback_tEconomicStatusRequest;
+class tMemberCallback_tGetPoliticalTension;
+class tMemberCallback_tGetPoliticalTensionMatrix;
+class tMemberCallback_tGetPoliticalTensionMatrixForUpdate;
+class tMemberCallback_tUpdatePoliticalTensionMatrix;
+class tMemberCallback_fn_005c17c7;
+class tMemberCallback_fn_005c180a;
+class tMemberCallback_fn_005c1851;
+class tMemberCallback_fn_005c1894;
+class tMemberCallback_fn_005c18d7;
+class tMemberCallback_fn_005c191b;
+class tMemberCallback_fn_005c195f;
+
+class tMapRelayS : public tRelay {
+public:
+	tMapRelayS();							// STARFLEETOP 0x005c0ba9
+	virtual ~tMapRelayS();					// STARFLEETOP 0x005c0c4a
+	// Slot 3 (0x005c1185).
+	virtual bool fn_slot3( void );
+	// Slot 4 (0x005c0ce3).
+	virtual void fn_slot4( void );
+
+	void fn_005c1531( tMemberCallback_tUpdateHex** out );
+	void fn_005c1574( tMemberCallback_tChangeHexAttribute** out );
+	void fn_005c15ba( tMemberCallback_tBaseTransitionVictoryPointAdjustment** out );
+	void fn_005c14b5( tMemberCallback_tGetHex** out );
+	void fn_005c14f8( tMemberCallback_tGetHexForUpdate** out );
+	void fn_005c1472( tMemberCallback_tGetStartLocation** out );
+	void fn_005c13e8( tMemberCallback_tCharacterLoggedOn** out );
+	void fn_005c13a2( tMemberCallback_tMoveAccepted** out );
+	void fn_005c1298( tMemberCallback_tRequestMapData** out );
+	void fn_005c120e( tMemberCallback_tInitialize** out );
+	void fn_005c11cb( nAsyncMapProcedures::tCreateBaseAIs** out );
+	void fn_005c1255( tMemberCallback_tRequestMapSize** out );
+	void fn_005c12db( tMemberCallback_tProcessMap** out );
+	void fn_005c131e( tMemberCallback_tRequestTerrainAtHex** out );
+	void fn_005c142b( tMemberCallback_tTurnBreak** out );
+	void fn_005c15f3( tMemberCallback_fn_005c15f3** out );
+	void fn_005c1639( tMemberCallback_tMoveAIs** out );
+	void fn_005c167f( tMemberCallback_tEconomicStatusRequest** out );
+	void fn_005c16c2( tMemberCallback_tGetPoliticalTension** out );
+	void fn_005c1705( tMemberCallback_tGetPoliticalTensionMatrix** out );
+	void fn_005c1748( tMemberCallback_tGetPoliticalTensionMatrixForUpdate** out );
+	void fn_005c1781( tMemberCallback_tUpdatePoliticalTensionMatrix** out );
+	void fn_005c17c7( tMemberCallback_fn_005c17c7** out );
+	void fn_005c180a( tMemberCallback_fn_005c180a** out );
+	void fn_005c1851( tMemberCallback_fn_005c1851** out );
+	void fn_005c1894( tMemberCallback_fn_005c1894** out );
+	void fn_005c18d7( tMemberCallback_fn_005c18d7** out );
+	void fn_005c191b( tMemberCallback_fn_005c191b** out );
+	void fn_005c195f( tMemberCallback_fn_005c195f** out );
+	void* fn_005c19a3();
+
+	// +0xd0: not recovered.
+	int32u	field_d0;
+	// +0xd4: the pointer every factory above passes to the object it builds.
+	void*	m_d4;
+	// +0xd8: not recovered.
+	int32u	field_d8;
+	// HYPOTHESIS: fn_005c19a3 returns the address of +0xdc under the optex, so a member starts
+	// there (the class recovery's 0xdc bytes stop short of it); its type and size are not known.
+	int32u	field_dc;
+};
+
+typedef char tMapRelayS_size_is_0xe0[sizeof(tMapRelayS) == 0xe0 ? 1 : -1];
+
+#endif

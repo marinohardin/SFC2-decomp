@@ -5,33 +5,33 @@
 
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/nSwitch__tAddress.h"
-
+#include "unsorted/tRelay.h"
 class tObject_005391b0;
 
-// HYPOTHESIS: RTTI names tRelay, the base whose destructor 0x005d3bf7 this class's destructor
-// ends in. The lock at +0xb8 is placed in the base because this class does not destroy it; the
-// other members are not recovered.
-class tRelay
-{
-public:
-	virtual ~tRelay();
+// The class tRelay is in unsorted/tRelay.h; empty lines keep the line numbers.
 
-protected:
-	int8u field_4[0xb8 - 0x4];
-	tOptex field_b8;
-	int8u field_cc[0xd4 - 0xcc];
-};
+
+
+
+
+
+
+
+
+
+
+
 
 class tMissionRelayC : public tRelay
 {
 public:
 	virtual ~tMissionRelayC();
-	// HYPOTHESIS: bool return; the vtable slots before this one are not recovered, so its
-	// position here is not the original's.
+	// HYPOTHESIS: slot 3 of the vtable (0x007b546c); kept as a new virtual under its old symbol.
 	virtual bool vfunction4();
 	void fn_005f0306( int32u value );
 
 protected:
+	int32u field_d0;
 	nSwitch::tAddress field_d4;
 	int32u field_11c;
 	nSwitch::tAddress field_120;

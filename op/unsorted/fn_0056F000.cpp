@@ -996,17 +996,17 @@ void fn_0056fe13_owner::fn_0056fe13(const nDatabase::tQuery<fn_0056fe13_object> 
 	guard.Leave();
 }
 
-// HYPOTHESIS: unlocked variant of the database query for tNotify, like 0x0056f3e0; tNotify stays
-// incomplete here, so the casts stand for the original's static_casts.
-// HYPOTHESIS: tNotify is a database class; its members are not recovered.
-class tNotify : public nDatabase::tDatabaseObject {
-public:
-	// The exe's tDatabaseObject slots end with MakeReadOnly at slot 9, which the query below
-	// calls on each copy; the class adds no virtual of its own that the rebuilt code needs.
-	//
-	//
-	char fn_0056fefb_pad[0x40];
-};
+// HYPOTHESIS: unlocked variant of the database query for tNotify, like 0x0056f3e0.
+// The class tNotify is in unsorted/tNotify.h; empty lines keep the line numbers.
+#include "unsorted/tNotify.h"
+
+
+
+
+
+
+
+
 
 class fn_0056fefb_results {
 public:
