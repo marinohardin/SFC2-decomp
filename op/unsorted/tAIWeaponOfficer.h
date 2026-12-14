@@ -250,10 +250,10 @@ public:
 	// HYPOTHESIS: from 0x00514599 only: a weapon entry's index and two fields of an entry of
 	// tObject_005142b3; the meaning of the value is not known.
 	float fn_004291a7(int param_1, int param_2, int8u param_3);
-	// HYPOTHESIS: from 0x00512711 only (tAIHeavyPhaserOfficer's slot 18): the weapon of an
-	// entry at 0x38 and the two fields of a tObject_005142b3_entry; the body uses only the
-	// byte, and the result is not used there.
-	void fn_00428ce4(tObject_0042496f_weapon *param_1, int param_2, int8u param_3);
+	// HYPOTHESIS: from 0x00512711 only (tAIHeavyPhaserOfficer's slot 18): the weapon index of
+	// the officer's entry (+0x4 of an entry at 0x38) and the two fields of a
+	// tObject_005142b3_entry; the body uses only the byte, and the result is not used there.
+	void fn_00428ce4(int8u param_1, int param_2, int8u param_3);
 };
 
 // HYPOTHESIS: one 0x80-byte row of the global at 0x0096da08, filled by slot 15 for one
@@ -280,6 +280,9 @@ class tAIWeaponOfficer : public tAIOfficer, public tPriorityPowerRequest
 {
 public:
 	tAIWeaponOfficer(int aPowerParam, int aOfficerParam, int aMinType, int aMaxType);
+	// HYPOTHESIS: the second constructor, 0x00513d82 (body 0x00513d8c): one type, stored at
+	// +0x24, with -1 at +0x28 and +0x30; tAIMaulerOfficer's constructor passes 0x20.
+	tAIWeaponOfficer(int aPowerParam, int aOfficerParam, int aType);
 	virtual ~tAIWeaponOfficer();
 
 	int fMinType;                             // +0x24
