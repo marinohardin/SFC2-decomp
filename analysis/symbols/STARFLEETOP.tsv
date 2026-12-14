@@ -13729,7 +13729,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d3a78	function	fn_005d3a78		?resize@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	claim		none
 0x005d3b25	function	fn_005d3b25					none
 0x005d3b34	function	fn_005d3b34					none
-0x005d3b7c	function	tRelay::tRelay	tRelay				rtti
+0x005d3b7c	function	tRelay::tRelay	tRelay	??0tRelay@@QAE@XZ	add		rtti
 0x005d3bdb	function	tRelay::scalar_deleting_destructor	tRelay	??_GtRelay@@UAEPAXI@Z	claim		rtti
 0x005d3bf7	function	tRelay::~tRelay	tRelay	??1tRelay@@UAE@XZ	claim		rtti
 0x005d3c14	function	fn_005d3c14	tRelay				vtable
@@ -15231,7 +15231,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ff940	function	tPlayerInfoPanelCreator::scalar_deleting_destructor	tPlayerInfoPanelCreator	??_GtPlayerInfoPanelCreator@@UAEPAXI@Z	claim		rtti
 0x005ff95c	function	tPlayerInfoPanelCreator::~tPlayerInfoPanelCreator	tPlayerInfoPanelCreator	??1tPlayerInfoPanelCreator@@UAE@XZ	claim		claim
 0x005ff967	function	fn_005ff967	tPlayerInfoPanelCreator				vtable
-0x005ff9d4	function	tPlayerRelayC::tPlayerRelayC	tPlayerRelayC				rtti
+0x005ff9d4	function	tPlayerRelayC::tPlayerRelayC	tPlayerRelayC	??0tPlayerRelayC@@QAE@XZ	claim		rtti
 0x005ff9e6	function	tPlayerRelayC::scalar_deleting_destructor	tPlayerRelayC				rtti
 0x005ffa02	function	tPlayerRelayC::~tPlayerRelayC	tPlayerRelayC				rtti
 0x005ffa4b	function	fn_005ffa4b	tPlayerRelayC				vtable
