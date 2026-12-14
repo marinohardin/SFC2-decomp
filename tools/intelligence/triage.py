@@ -138,6 +138,12 @@ if __name__ == '__main__':
     db.execute('BEGIN')
     result = report(db,read_scope(args.scope),json.loads(args.history.read_bytes()) if args.history else None,
                     [json.loads(path.read_bytes()) for path in args.run],args.revision)
+    from passive import hints
+    prior = hints(args.database.parent,result['base'],[int(r['address'],16) for r in result['rows']])
+    for row in result['rows']:
+        a = int(row['address'],16)
+        if a in prior:
+            row['prior_observations'] = prior[a]
     if args.ownership:
         from ownership import attach
         attach(db,result,Path.cwd())

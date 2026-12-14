@@ -179,7 +179,7 @@ def historical(rows):
             yield 'history', f'{a}/{i}', data
 
 
-def native(state, lane, lists=None):
+def native(state, lane, lists=None, overrides=None):
     state = Path(state).absolute()
     check(state.resolve() == state and state.is_dir(), 'invalid state folder')
     lists = Path(lists or state/'lists') / lane
@@ -188,8 +188,12 @@ def native(state, lane, lists=None):
                'queue':state/'queue.json', 'selection':state/'selection.json',
                'difficult':lists/'difficult_functions.tsv', 'revisit':lists/'revisit_functions.tsv',
                'labels':lists/'nearmiss_labels.tsv'}
+    if overrides:
+        sources.update(overrides)
     manifest = {}
     for kind, path in sources.items():
+        if path is None:
+            continue
         check(not path.is_symlink(), 'linked state file')
         if not path.exists():
             continue
@@ -223,7 +227,7 @@ def native(state, lane, lists=None):
                 raw = load(path)
                 yield 'artifact', path.name, dict(address=match[1], sha256=sha256(raw).hexdigest(),
                                                   size=len(raw), role=match[2])
-    check(manifest or folder.is_dir(), 'no recognized lane state')
+    check(overrides or manifest or folder.is_dir(), 'no recognized lane state')
     yield 'inventory', 'sources', {'files':manifest, 'absent':sorted(set(sources)-set(manifest))}
 
 

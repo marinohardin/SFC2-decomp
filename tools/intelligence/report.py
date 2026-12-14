@@ -292,9 +292,13 @@ def main():
     data['coverage']=quality(db)
     if args.address is not None:
         data = address(db,args.address)
+        from passive import hints
+        base = db.execute("SELECT value FROM meta WHERE name='base'").fetchone()[0]
+        prior = hints(args.db.parent,base,[args.address])
+        if prior:
+            data['prior_observations'] = prior[args.address]
         if args.lane_records:
             from lane_records import lookup_file
-            base = db.execute("SELECT value FROM meta WHERE name='base'").fetchone()[0]
             data['private_lane_records'] = lookup_file(args.lane_records,base,f'0x{args.address:08x}')
     elif args.type:
         data = {table:query(db,'SELECT * FROM '+table+' WHERE '+field+'=?',(args.type,))

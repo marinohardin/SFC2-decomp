@@ -24,6 +24,7 @@ def main():
     p.add_argument('--reindex',action='store_true')
     p.add_argument('--review',action='append',type=Path,default=[],
                    help='record a private review snapshot or owner event after refresh, in order')
+    p.add_argument('--observe',action='store_true',help='collect existing trusted local lane outputs')
     a = p.parse_args()
     folder = a.private.resolve()
     for root in (Path.cwd().resolve(),Path(__file__).resolve().parent):
@@ -58,6 +59,8 @@ def main():
     run('ledger.py',db,*options)
     for path in a.review:
         run('review.py',db,path)
+    if a.observe:
+        run('passive.py',folder)
     run('report.py',db,'--dashboard',folder/'Dashboard.md')
     run('report.py',db)
 
