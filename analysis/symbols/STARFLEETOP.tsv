@@ -4969,7 +4969,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004af61f	function	fn_004af61f	tState_Namespace_Tactical::tCameraMgrEx	?vfunction6@tCameraMgrEx@tState_Namespace_Tactical@@UAEHXZ	claim		vtable
 0x004af626	function	fn_004af626	tState_Namespace_Tactical::tCameraMgrEx	?vfunction7@tCameraMgrEx@tState_Namespace_Tactical@@UAE_NPAUtPoint3@@@Z	claim		vtable
 0x004af64f	function	fn_004af64f	tState_Namespace_Tactical::tCameraMgrEx				vtable
-0x004af6b8	function	fn_004af6b8	tState_Namespace_Tactical::tCameraMgrEx				vtable
+0x004af6b8	function	fn_004af6b8	tState_Namespace_Tactical::tCameraMgrEx	?vfunction10@tCameraMgrEx@tState_Namespace_Tactical@@UAEX_N@Z	claim		vtable
 0x004af6c9	function	fn_004af6c9	tState_Namespace_Tactical::tCameraMgrEx				vtable
 0x004af6d0	function	fn_004af6d0	tState_Namespace_Tactical::tCameraMgrEx				vtable
 0x004af6e2	function	fn_004af6e2	tState_Namespace_Tactical::tCameraMgrEx				vtable

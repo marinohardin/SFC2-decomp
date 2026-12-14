@@ -49,4 +49,10 @@ bool tCameraMgrEx::vfunction7( tPoint3 *arg1 )
 	return field_168;
 }
 
+// FUNCTION: STARFLEETOP 0x004af6b8
+void tCameraMgrEx::vfunction10( bool arg1 )
+{
+	field_1cc = arg1 != false;
+}
+
 }	// namespace tState_Namespace_Tactical

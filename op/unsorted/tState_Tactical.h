@@ -378,7 +378,10 @@ public:
 	// HYPOTHESIS: a point and a flag, known only from slot 6 (0x004af626), which returns both.
 	tPoint3 field_15c;
 	bool field_168;
-	unsigned char field_169[0x1d0 - 0x169];
+	unsigned char field_169[0x1cc - 0x169];
+	// HYPOTHESIS: a flag, known only from slot 9 (0x004af6b8), which stores it.
+	bool field_1cc;
+	unsigned char field_1cd[0x1d0 - 0x1cd];
 	// HYPOTHESIS: two floats, known only from slot 2 (0x004af35b), which stores both.
 	float field_1d0;
 	float field_1d4;
