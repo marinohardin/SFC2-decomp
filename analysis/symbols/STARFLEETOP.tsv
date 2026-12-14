@@ -5395,7 +5395,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c096f	function	tControl::scalar_deleting_destructor	tControl	??_GtControl@@UAEPAXI@Z	claim		rtti
 0x004c098b	function	fn_004c098b	tDragBar	?vfunction53@tDragBar@@UAEXXZ	claim		vtable
 0x004c0993	function	fn_004c0993	tDragBar	?vfunction37@tDragBar@@UAEXPAVtAsset@@@Z	claim		vtable
-0x004c09a1	function	fn_004c09a1	tDragBar				vtable
+0x004c09a1	function	fn_004c09a1	tDragBar	?vfunction20@tDragBar@@UAEHXZ	claim		vtable
 0x004c09ac	function	tDragBar::scalar_deleting_destructor	tDragBar				rtti
 0x004c09c8	function	tDragBar::~tDragBar	tDragBar				rtti
 0x004c0a12	function	fn_004c0a12					none

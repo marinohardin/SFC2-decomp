@@ -20,6 +20,7 @@ public:
 
 	// Overrides of tControl's slots: 20 (0x004c09a1: returns the value at +0x114 as an integer),
 	// 37 (0x004c0993) and 43 (0x004bfaab).
+	virtual int vfunction20();	// 0x004c09a1
 	virtual void vfunction37( tAsset *asset );
 	virtual void vfunction43( tPoint pt );
 	// The slots past tControl's 47.

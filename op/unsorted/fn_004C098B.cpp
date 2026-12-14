@@ -16,3 +16,9 @@ void tDragBar::vfunction37( tAsset *asset )
 {
 	fn_004bfde4( asset, 0 );
 }
+
+// FUNCTION: STARFLEETOP 0x004c09a1
+int tDragBar::vfunction20()
+{
+	return field_114;
+}
