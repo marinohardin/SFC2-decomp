@@ -1,6 +1,8 @@
 # SFC2 Decomp Intelligence
 
-[Experimental v2.8 passive lane evidence](V28.md) adds optional collection to the existing refresh. The main database and exchange stay at the v2.6 baseline.
+**v2.8.1 · Optional contributor tool for multi-model work.** [Start with the handoff guide](V281.md). Agents at the same revision can use the maintainer's published diagnostics without another build. Keep private observations local and pass on only reviewed findings. Ordinary refresh needs no wrapper or model account.
+
+[Experimental v2.8 passive lane evidence](V28.md) adds optional collection to the existing refresh. The published index is additive. The exchange format stays unchanged.
 
 [Experimental v2.7 lane evidence and paired comparison](V27.md) uses a separate private database. No change to the shared format or target eligibility.
 

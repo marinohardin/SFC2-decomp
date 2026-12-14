@@ -1,6 +1,8 @@
 # Proposal for an optional SFC2 research ledger
 
-The decision requested is whether to trial a small set of contributor-reviewed evidence records. Existing contributor rules, compiler checks and claim authority remain unchanged. No hosted repository or permission change is needed for the demonstration.
+We recommend starting with an optional contributor tool for people who switch between models or workstations. Each person can reproduce the published evidence locally by refreshing at the same Git revision. Use [the handoff guide](V281.md) before considering a hosted exchange. The expected benefit is less repeated investigation. It still needs measurement on live work.
+
+A later decision is whether to trial a small set of contributor-reviewed evidence records. Existing contributor rules, compiler checks and claim authority remain unchanged. No hosted repository or permission change is needed for the demonstration.
 
 ## Trial
 

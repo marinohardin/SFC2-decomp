@@ -2,6 +2,10 @@
 
 Example only. The maintainer can copy this section into the root AGENTS.md after approving a trial. The placeholder paths below assume a POSIX shell. Use an absolute private directory outside all repositories. Run from the root of a clean, trusted SFC2 checkout.
 
+## When another agent takes over
+
+Use [the handoff guide](V281.md). Check the address and revision, published diagnostic, review flags and authorized private attempts. Explain what new evidence warrants repeating an approach. Use the official compiler and integration checks for any acceptance decision. Never upload private databases or agent transcripts.
+
 ## Before selecting a batch
 
 1. Read CONTRIBUTING.md and the applicable project instructions first. Use the approved upstream revision and record its SHA. Never run a contributor's unreviewed Python code on a trusted machine.
