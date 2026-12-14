@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-12-10T22:59:37Z",
+ "generated_at": "2026-12-14T04:54:01Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "00db57b4335e8ffdd6b54bff01d8db314c3ee88f59662c48bce4fe028b111b7c"
+   "sha256": "24c09f77b2c0fc9b4504167fc0a878fe6a5bb47a49bacb2947908aa4102b4934"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "469bf439c4e74efcd329c4fd25ff23d7e7a2f38fad1c00e834e6e189de0b351e"
+   "sha256": "235c6a4865e9f91491154dd0a0ea35c398988e93f852bc054764dbc394df7907"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 6917,
-     "pct_functions": 29.9814,
-     "function_bytes": 682766,
-     "funclet_bytes": 19173,
-     "bytes": 701939,
-     "pct_bytes": 20.2064,
-     "pct_text": 18.7087
+     "functions": 6972,
+     "pct_functions": 30.2198,
+     "function_bytes": 683877,
+     "funclet_bytes": 19216,
+     "bytes": 703093,
+     "pct_bytes": 20.2396,
+     "pct_text": 18.7395
     },
     "functional": {
      "functions": 0,
@@ -102,13 +102,13 @@
      "pct_text": 0.0
     },
     "partial": {
-     "functions": 520,
-     "pct_functions": 2.2539,
-     "function_bytes": 175477,
-     "funclet_bytes": 9440,
-     "bytes": 184917,
-     "pct_bytes": 5.3231,
-     "pct_text": 4.9286
+     "functions": 524,
+     "pct_functions": 2.2712,
+     "function_bytes": 175793,
+     "funclet_bytes": 9536,
+     "bytes": 185329,
+     "pct_bytes": 5.335,
+     "pct_text": 4.9396
     },
     "lifted": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 15634,
-     "pct_functions": 67.7647,
-     "function_bytes": 2448057,
-     "funclet_bytes": 138928,
-     "bytes": 2586985,
-     "pct_bytes": 74.4704,
-     "pct_text": 68.9507
+     "functions": 15575,
+     "pct_functions": 67.509,
+     "function_bytes": 2446630,
+     "funclet_bytes": 138789,
+     "bytes": 2585419,
+     "pct_bytes": 74.4254,
+     "pct_text": 68.9089
     }
    },
    "named": {
@@ -161,14 +161,14 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 1165,
-     "function_bytes": 90845,
-     "pct_functions": 5.0496
+     "functions": 1185,
+     "function_bytes": 91794,
+     "pct_functions": 5.1363
     },
     "rtti-class": {
-     "functions": 6497,
-     "function_bytes": 911252,
-     "pct_functions": 28.1609
+     "functions": 6477,
+     "function_bytes": 910303,
+     "pct_functions": 28.0742
     },
     "none": {
      "functions": 12371,
@@ -177,8 +177,8 @@
     }
    },
    "named_real_symbol": {
-    "functions": 4203,
-    "pct_functions": 18.2177
+    "functions": 4223,
+    "pct_functions": 18.3044
    },
    "named_with_class": {
     "functions": 10700,
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 6913,
-     "pct_functions": 31.1902,
-     "function_bytes": 682654,
-     "funclet_bytes": 19173,
-     "bytes": 701827,
-     "pct_bytes": 21.0708
+     "functions": 6968,
+     "pct_functions": 31.4384,
+     "function_bytes": 683765,
+     "funclet_bytes": 19216,
+     "bytes": 702981,
+     "pct_bytes": 21.1055
     },
     "functional": {
      "functions": 0,
@@ -208,12 +208,12 @@
      "pct_bytes": 0.0
     },
     "partial": {
-     "functions": 520,
-     "pct_functions": 2.3461,
-     "function_bytes": 175477,
-     "funclet_bytes": 9440,
-     "bytes": 184917,
-     "pct_bytes": 5.5517
+     "functions": 524,
+     "pct_functions": 2.3642,
+     "function_bytes": 175793,
+     "funclet_bytes": 9536,
+     "bytes": 185329,
+     "pct_bytes": 5.5641
     },
     "lifted": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 14731,
-     "pct_functions": 66.4636,
-     "function_bytes": 2313313,
-     "funclet_bytes": 130743,
-     "bytes": 2444056,
-     "pct_bytes": 73.3774
+     "functions": 14672,
+     "pct_functions": 66.1974,
+     "function_bytes": 2311886,
+     "funclet_bytes": 130604,
+     "bytes": 2442490,
+     "pct_bytes": 73.3304
     }
    },
    "named": {
@@ -264,14 +264,14 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 1165,
-     "function_bytes": 90845,
-     "pct_functions": 5.2563
+     "functions": 1185,
+     "function_bytes": 91794,
+     "pct_functions": 5.3465
     },
     "rtti-class": {
-     "functions": 6163,
-     "function_bytes": 867675,
-     "pct_functions": 27.8064
+     "functions": 6143,
+     "function_bytes": 866726,
+     "pct_functions": 27.7161
     },
     "none": {
      "functions": 12370,
@@ -280,8 +280,8 @@
     }
    },
    "named_real_symbol": {
-    "functions": 3631,
-    "pct_functions": 16.3824
+    "functions": 3651,
+    "pct_functions": 16.4727
    },
    "named_with_class": {
     "functions": 9794,
@@ -1869,6 +1869,10 @@
    "name": "tPhysicalEntity::vfunction64"
   },
   {
+   "address": "00410696",
+   "name": "tEntityAsteroid::vfunction4"
+  },
+  {
    "address": "00410a46",
    "name": "tNetMsg_kKillEntity::vfunction1"
   },
@@ -1881,8 +1885,40 @@
    "name": "tEntity_Astral_Sun::vfunction18"
   },
   {
+   "address": "00411424",
+   "name": "tEntity_Astral_Hypermass::vfunction18"
+  },
+  {
+   "address": "0041163c",
+   "name": "tEntity_Astral_WormHole::vfunction18"
+  },
+  {
    "address": "00411790",
    "name": "tPhysicalEntity::vfunction41"
+  },
+  {
+   "address": "004118b6",
+   "name": "tEntity_Astral_Organian::vfunction18"
+  },
+  {
+   "address": "004118ba",
+   "name": "tEntity_Astral_Organian::scalar_deleting_destructor"
+  },
+  {
+   "address": "00411995",
+   "name": "tEntity_Astral_Pulsar::vfunction18"
+  },
+  {
+   "address": "00411a0b",
+   "name": "tEntity_Astral_Edge_O_Space::tEntity_Astral_Edge_O_Space"
+  },
+  {
+   "address": "00411a3a",
+   "name": "tEntity_Astral_Edge_O_Space::vfunction18"
+  },
+  {
+   "address": "00411a3e",
+   "name": "tEntity_Astral_Edge_O_Space::vfunction68"
   },
   {
    "address": "00411f4f",
@@ -1915,6 +1951,26 @@
   {
    "address": "004120ea",
    "name": "tEntity_Corpses::vfunction3"
+  },
+  {
+   "address": "004122e8",
+   "name": "tEntity_DustCloud::scalar_deleting_destructor"
+  },
+  {
+   "address": "00412304",
+   "name": "tEntity_DustCloud::~tEntity_DustCloud"
+  },
+  {
+   "address": "004127ab",
+   "name": "tEntity_IonStorm::scalar_deleting_destructor"
+  },
+  {
+   "address": "004127c7",
+   "name": "tEntity_IonStorm::vfunction3"
+  },
+  {
+   "address": "004127e4",
+   "name": "tEntity_IonStorm::~tEntity_IonStorm"
   },
   {
    "address": "004128e0",
@@ -2445,6 +2501,18 @@
    "name": "tEntity_ShipPiece::vfunction3"
   },
   {
+   "address": "0041bf64",
+   "name": "tEntity_Transporter::vfunction18"
+  },
+  {
+   "address": "0041bf68",
+   "name": "tEntity_Transporter::scalar_deleting_destructor"
+  },
+  {
+   "address": "0041c008",
+   "name": "tEntity_Transporter::~tEntity_Transporter"
+  },
+  {
    "address": "0041c1ef",
    "name": "tEntity_Weapon::tEntity_Weapon"
   },
@@ -2535,6 +2603,34 @@
   {
    "address": "004204b2",
    "name": "tEntity_HellboreSeeker::vfunction5"
+  },
+  {
+   "address": "00420ab0",
+   "name": "tEntity_Shockwave::vfunction18"
+  },
+  {
+   "address": "00420c3a",
+   "name": "tEntity_ProximityDetonation::vfunction18"
+  },
+  {
+   "address": "00420e46",
+   "name": "tEntity_ADDBlast::vfunction18"
+  },
+  {
+   "address": "00420e4a",
+   "name": "tEntity_ADDBlast::scalar_deleting_destructor"
+  },
+  {
+   "address": "00420e66",
+   "name": "tEntity_ADDBlast::~tEntity_ADDBlast"
+  },
+  {
+   "address": "00420f49",
+   "name": "tEntity_ADDBlast::vfunction25"
+  },
+  {
+   "address": "004210bc",
+   "name": "tEntity_ADDBlast::vfunction14"
   },
   {
    "address": "0042114e",
@@ -2663,6 +2759,10 @@
   {
    "address": "00422711",
    "name": "tEntityControlShip::vfunction2"
+  },
+  {
+   "address": "00422914",
+   "name": "tTestEntity::vfunction18"
   },
   {
    "address": "004230b9",
@@ -2843,6 +2943,18 @@
   {
    "address": "00424c07",
    "name": "tStrMgrCore::scalar_deleting_destructor"
+  },
+  {
+   "address": "00424c81",
+   "name": "tEntityNameManager::scalar_deleting_destructor"
+  },
+  {
+   "address": "00424c9d",
+   "name": "tEntityNameManager::~tEntityNameManager"
+  },
+  {
+   "address": "00424cfa",
+   "name": "FUN_00424cfa"
   },
   {
    "address": "00424d28",
@@ -3535,6 +3647,42 @@
   {
    "address": "0042ddf4",
    "name": "FUN_0042ddf4"
+  },
+  {
+   "address": "0042e11d",
+   "name": "t3DModel::~t3DModel"
+  },
+  {
+   "address": "0042e141",
+   "name": "tModel0::vfunction9"
+  },
+  {
+   "address": "0042e150",
+   "name": "tModel0::vfunction10"
+  },
+  {
+   "address": "0042e155",
+   "name": "tModel0::vfunction12"
+  },
+  {
+   "address": "0042e161",
+   "name": "tModel0::vfunction14"
+  },
+  {
+   "address": "0042e165",
+   "name": "tModel0::vfunction15"
+  },
+  {
+   "address": "0042e169",
+   "name": "tModel0::scalar_deleting_destructor"
+  },
+  {
+   "address": "0042ee2c",
+   "name": "FUN_0042ee2c"
+  },
+  {
+   "address": "0042ee67",
+   "name": "tModel0::vfunction7"
   },
   {
    "address": "0042f2de",
@@ -4343,6 +4491,30 @@
   {
    "address": "00439ff6",
    "name": "tProbeSystem::vfunction72"
+  },
+  {
+   "address": "0043c783",
+   "name": "tScienceOfficerSystem::vfunction72"
+  },
+  {
+   "address": "0043c798",
+   "name": "FUN_0043c798"
+  },
+  {
+   "address": "0043c79f",
+   "name": "FUN_0043c79f"
+  },
+  {
+   "address": "0043c89e",
+   "name": "FUN_0043c89e"
+  },
+  {
+   "address": "0043ca04",
+   "name": "FUN_0043ca04"
+  },
+  {
+   "address": "0043d046",
+   "name": "FUN_0043d046"
   },
   {
    "address": "0043d9c7",
@@ -6113,6 +6285,10 @@
    "name": "tCampaignState::scalar_deleting_destructor"
   },
   {
+   "address": "0045f25e",
+   "name": "tState_Namespace_CampaignSelector::tState_CampaignSelector::vfunction13"
+  },
+  {
    "address": "00460175",
    "name": "FUN_00460175"
   },
@@ -7081,6 +7257,10 @@
    "name": "FUN_004777dd"
   },
   {
+   "address": "00478359",
+   "name": "tState_Namespace_Race::tState_PersonalCampaignSetup::vfunction13"
+  },
+  {
    "address": "00479486",
    "name": "tState_Namespace_Race::tState_Race::vfunction13"
   },
@@ -7097,6 +7277,38 @@
    "name": "FUN_00479ad9"
   },
   {
+   "address": "00479c5a",
+   "name": "FUN_00479c5a"
+  },
+  {
+   "address": "00479c60",
+   "name": "tState_RunCampaign::vfunction13"
+  },
+  {
+   "address": "0047a4f5",
+   "name": "FUN_0047a4f5"
+  },
+  {
+   "address": "0047a506",
+   "name": "FUN_0047a506"
+  },
+  {
+   "address": "0047b2e1",
+   "name": "tState_ContCampaign::tState_ContCampaign"
+  },
+  {
+   "address": "0047b30f",
+   "name": "FUN_0047b30f"
+  },
+  {
+   "address": "0047b315",
+   "name": "tState_ContCampaign::vfunction13"
+  },
+  {
+   "address": "0047b8f1",
+   "name": "tState_Namespace_Setup::tState_SelectGame::vfunction13"
+  },
+  {
    "address": "0047bc96",
    "name": "tState_Namespace_Setup::tState_Setup::vfunction13"
   },
@@ -7111,6 +7323,10 @@
   {
    "address": "0047c155",
    "name": "tState_Namespace_Setup::tState_Setup::tState_Setup"
+  },
+  {
+   "address": "0047cc02",
+   "name": "tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen::vfunction13"
   },
   {
    "address": "0047ebca",
@@ -7203,6 +7419,10 @@
   {
    "address": "004847b8",
    "name": "tState_Namespace_Startup::tState_Startup::vfunction17"
+  },
+  {
+   "address": "00484cfa",
+   "name": "tState_Namespace_SupplyDock::tState_SupplyDock::scalar_deleting_destructor"
   },
   {
    "address": "00484e47",
@@ -28092,6 +28312,10 @@
    "name": "FUN_004117a5"
   },
   {
+   "address": "004118d6",
+   "name": "tEntity_Astral_Organian::~tEntity_Astral_Organian"
+  },
+  {
    "address": "00413ea8",
    "name": "tPhysicalEntity::vfunction49"
   },
@@ -28254,6 +28478,14 @@
   {
    "address": "0042cfd9",
    "name": "FUN_0042cfd9"
+  },
+  {
+   "address": "0042e124",
+   "name": "t3DModel::scalar_deleting_destructor"
+  },
+  {
+   "address": "0042e185",
+   "name": "tModel0::~tModel0"
   },
   {
    "address": "0042fef9",
@@ -28422,6 +28654,10 @@
   {
    "address": "0048402c",
    "name": "tSndMgr_None::tSndMgr_None_Constructor_or_Destructor"
+  },
+  {
+   "address": "00484d16",
+   "name": "tState_Namespace_SupplyDock::tState_SupplyDock::~tState_SupplyDock"
   },
   {
    "address": "0048a55f",
