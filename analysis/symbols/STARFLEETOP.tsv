@@ -1566,7 +1566,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042f358	function	fn_0042f358	t3DVisual_Sun				vtable
 0x0042f37e	function	fn_0042f37e	t3DVisual				vtable
 0x0042f39a	function	fn_0042f39a		?fn_0042f39a@@YAPAVtObject_00413a8d_arg@@PBD@Z	add		none
-0x0042f421	function	fn_0042f421		??0tNode_0042f467@@QAE@PBDH@Z	callers		none
+0x0042f421	function	fn_0042f421		??0tNode_0042f467@@QAE@PBDH@Z	claim		none
 0x0042f467	function	fn_0042f467		??1tNode_0042f467@@QAE@XZ	callers		none
 0x0042f488	function	fn_0042f488		?fn_0042f488@tNode_0042f467@@QAEXPAUtEntry_0042fa82@@@Z	callers		none
 0x0042f51a	function	fn_0042f51a		?fn_0042f51a@@YAXH@Z	callers		none
