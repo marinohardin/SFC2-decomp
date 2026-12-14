@@ -19,6 +19,21 @@ float tESG2::vfunction143(char param_1, unsigned char param_2)
 	return *rate * amount;
 }
 
+// FUNCTION: STARFLEETOP 0x004dc834
+float tESG2::vfunction135(unsigned char param_1)
+{
+	if (((tShipSystems *)field_2c)->vfunction132() > 1.0f)
+		return field_480[param_1];
+	tMinMaxFloat *rate = ((tShipSystems *)field_2c)->vfunction126();
+	if (*rate == 0.0f)
+		return 1000.0f;
+	float r = *rate;
+	float result = (1.0f / r) * ((tShipSystems *)field_2c)->vfunction134();
+	if (result > field_480[param_1])
+		return result;
+	return field_480[param_1];
+}
+
 // HYPOTHESIS: the object at field_2c is the ship's tShipSystems: the slots used through it
 // match that class's virtuals, and the slot at offset 0x200 takes a float there.
 // FUNCTION: STARFLEETOP 0x004dc8b4

@@ -6640,7 +6640,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dc759	function	fn_004dc759	tESG2	?vfunction70@tESG2@@UAEMXZ	claim		vtable
 0x004dc7da	function	fn_004dc7da	tAntiDroneRack	?vfunction142@tAntiDroneRack@@UAEMDE@Z	claim		vtable
 0x004dc7e3	function	fn_004dc7e3	tESG2	?vfunction143@tESG2@@UAEMDE@Z	claim		vtable
-0x004dc834	function	fn_004dc834	tESG2				vtable
+0x004dc834	function	fn_004dc834	tESG2	?vfunction135@tESG2@@UAEME@Z	claim		vtable
 0x004dc8b4	function	fn_004dc8b4	tESG2	?vfunction80@tESG2@@UAEXXZ	claim		vtable
 0x004dc8d0	function	fn_004dc8d0	tESG2				vtable
 0x004dc9a9	function	fn_004dc9a9	tESG2	?vfunction116@tESG2@@UAEME@Z	claim		vtable
