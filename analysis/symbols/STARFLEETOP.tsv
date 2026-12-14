@@ -13263,8 +13263,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c6478	function	fn_005c6478					none
 0x005c648c	function	fn_005c648c					none
 0x005c64b0	function	fn_005c64b0					none
-0x005c662f	function	tClockRelayS::scalar_deleting_destructor	tClockRelayS				rtti
-0x005c664b	function	tClockRelayS::~tClockRelayS	tClockRelayS				rtti
+0x005c662f	function	tClockRelayS::scalar_deleting_destructor	tClockRelayS	??_GtClockRelayS@@UAEPAXI@Z	claim		rtti
+0x005c664b	function	tClockRelayS::~tClockRelayS	tClockRelayS	??1tClockRelayS@@UAE@XZ	claim		rtti
 0x005c675d	function	fn_005c675d	tClockRelayS				vtable
 0x005c6888	function	tClockRelayS::fn_slot3	tClockRelayS	?fn_slot3@tClockRelayS@@UAE_NXZ	claim		claim
 0x005c68ce	function	fn_005c68ce					none
