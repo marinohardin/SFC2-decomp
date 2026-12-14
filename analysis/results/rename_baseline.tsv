@@ -151,3 +151,7 @@ address	base symbol	new symbol
 0x00496214	?fn_00496214@fn_00496253_object@@QAEHVtString@@@Z	?fn_00496214@tEntityConnector@@QAEHVtString@@@Z
 0x0049629b	?fn_0049629b@fn_00496253_object@@QAEXPAVfn_00496253_record@@@Z	?fn_0049629b@tEntityConnector@@QAEXPAVfn_00496253_record@@@Z
 0x0049639c	?fn_0049639c@fn_00496253_object@@QAEXXZ	?fn_0049639c@tEntityConnector@@QAEXXZ
+# 0x004f09d3, 0x004f2a10, 0x004f46dc: tFx_ESG, tFx_Explosion and tFx_FusionCannon derive from tFx_Base (RTTI), so their slot-12 overrides take the base's two points and a float.
+0x004f09d3	?vfunction12@tFx_ESG@@UAEXABUtPoint3@@HH@Z	?vfunction12@tFx_ESG@@UAEXABUtPoint3@@0M@Z
+0x004f2a10	?vfunction12@tFx_Explosion@@UAEXABUtPoint3@@JJ@Z	?vfunction12@tFx_Explosion@@UAEXABUtPoint3@@0M@Z
+0x004f46dc	?vfunction12@tFx_FusionCannon@@UAEXABUtPoint3@@0J@Z	?vfunction12@tFx_FusionCannon@@UAEXABUtPoint3@@0M@Z

@@ -1,36 +1,36 @@
 // Unit:      unsorted/tFx_Explosion.cpp
 
-#include "Tiger/tvectormath.h"
+#include "unsorted/tFx_Base.h"
 
-// HYPOTHESIS: the RTTI base tFx_Base is declared only inside another unit, so it is left out here
-// and its members up to +0x20 are folded into this class.  Member types and names are guesses.
-class tFx_Explosion
+// RTTI: base tFx_Base, vftable 0x007aa218. Size 0x30 (RTTI's estimate). Member names are offsets.
+// HYPOTHESIS: the third argument of slot 12 is the float the base declares; this override stores
+// it whole.
+class tFx_Explosion : public tFx_Base
 {
 public:
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	virtual void vfunction11();
-	virtual void vfunction12( const tPoint3 &aPoint, long a, long b );
+	virtual void vfunction12(const tPoint3 &aPoint, const tPoint3 &anotherPoint, float a);
 
-	char m04[0x10];
-	tPoint3 m14;
-	tPoint3 m20;
-	long m2c;
+	tPoint3	field_20;
+	float	field_2c;
 };
 
+typedef char tFx_Explosion_size_is_0x30[sizeof(tFx_Explosion) == 0x30 ? 1 : -1];
+// The class was a stand-in with its own slots; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x004f2a10
-void tFx_Explosion::vfunction12( const tPoint3 &aPoint, long a, long b )
+void tFx_Explosion::vfunction12(const tPoint3 &aPoint, const tPoint3 &anotherPoint, float a)
 {
 	vfunction5();
-	m20 = aPoint;
-	m2c = b;
-	m14 = m20;
+	field_20 = aPoint;
+	field_2c = a;
+	field_14 = field_20;
 }
