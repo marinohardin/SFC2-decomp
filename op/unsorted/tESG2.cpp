@@ -146,3 +146,22 @@ int tESG2::vfunction150()
 		result = 1;
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x004dca7d
+void tESG2::vfunction152(int param_1)
+{
+	if (param_1 >= 1 && param_1 <= 5)
+	{
+		field_fc &= 0x0f;
+		if (param_1 == 1)
+			field_fc |= 0x10;
+		else if (param_1 == 2)
+			field_fc |= 0x20;
+		else if (param_1 == 3)
+			field_fc |= 0x40;
+		else if (param_1 == 4)
+			field_fc |= 0x80;
+		else if (param_1 == 5)
+			field_fc |= 0;
+	}
+}
