@@ -2,7 +2,7 @@
 // Functions: 0x005f132a to 0x005f15a5, 8 in op/UNITS.tsv
 // Evidence:  assert-path (the original's assertion strings name this file)
 // Profile:   game-release (harness/units.json)
-
+#include "unsorted/tRelay.h"
 class tCharacterLogOnRelayC;
 
 namespace nAsyncClientCharacterProcedures
@@ -19,16 +19,16 @@ namespace nAsyncClientCharacterProcedures
 	};
 }
 
-// HYPOTHESIS: only the members this function reads are declared; names and types unknown.
-class tCharacterLogOnRelayC
+// Base tRelay from the RTTI hierarchy, slots from the vtable at 0x007b552c; 0xd4 bytes by the class recovery.
+class tCharacterLogOnRelayC : public tRelay
 {
 public:
 	void fn_005f144d( nAsyncClientCharacterProcedures::tCharacterLoggedOn** out );
-
-	char	pad00[0xd0];
+	virtual ~tCharacterLogOnRelayC(); virtual void fn_slot4( void );	// 0x005f132a; slot 4 0x005f13b1
+	// HYPOTHESIS: the type of the member is not recovered.
 	void*	field_d0;
 };
-
+typedef char tCharacterLogOnRelayC_size_is_0xd4[sizeof(tCharacterLogOnRelayC) == 0xd4 ? 1 : -1];
 // FUNCTION: STARFLEETOP 0x005f144d
 void tCharacterLogOnRelayC::fn_005f144d( nAsyncClientCharacterProcedures::tCharacterLoggedOn** out )
 {
