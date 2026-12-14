@@ -1,12 +1,12 @@
-// HYPOTHESIS: the class with vtable 0x007b0208 derives from tCalculationInitData (declared
-// here only because no header holds it yet); the member at +0x8 is built by fn_0052238b.
-class tCalculationInitData
-{
-public:
-	int field_4;
-	tCalculationInitData(int a);
-	virtual ~tCalculationInitData();
-};
+// HYPOTHESIS: the class with vtable 0x007b0208 derives from tCalculationInitData (in
+// unsorted/tCalculationInitData.h); the member at +0x8 is built by fn_0052238b.
+#include "unsorted/tCalculationInitData.h"
+
+
+
+
+
+
 
 class fn_0052238b_Member
 {
