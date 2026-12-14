@@ -33,3 +33,9 @@ bool tShuttleConversionBase::vfunction3()
 	tID id = field_0c;
 	return fn_004a9f1d( id, n ) > 0;
 }
+
+// FUNCTION: STARFLEETOP 0x004a9ff2
+bool tShuttleConversionBase::vfunction4()
+{
+	return fn_004aa000( field_0c, field_08 );
+}
