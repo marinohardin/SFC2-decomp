@@ -269,6 +269,7 @@ def main():
     p.add_argument('db',type=Path)
     mode = p.add_mutually_exclusive_group()
     mode.add_argument('--address', type=lambda a:int(a,16))
+    p.add_argument('--lane-records',type=Path,help='private companion database for --address')
     mode.add_argument('--type')
     mode.add_argument('--impact',nargs='+',type=lambda a:int(a,16))
     mode.add_argument('--shortlist',type=int)
@@ -285,10 +286,16 @@ def main():
     db.execute('BEGIN')
     if db.execute('PRAGMA user_version').fetchone()[0]!=2:
         p.error('use a v2 database')
+    if args.lane_records and args.address is None:
+        p.error('--lane-records requires --address')
     data = overview(db)
     data['coverage']=quality(db)
     if args.address is not None:
         data = address(db,args.address)
+        if args.lane_records:
+            from lane_records import lookup_file
+            base = db.execute("SELECT value FROM meta WHERE name='base'").fetchone()[0]
+            data['private_lane_records'] = lookup_file(args.lane_records,base,f'0x{args.address:08x}')
     elif args.type:
         data = {table:query(db,'SELECT * FROM '+table+' WHERE '+field+'=?',(args.type,))
                 for table,field in [('types','name'),('members','class'),('rtti','name'),('slots','class')]}
