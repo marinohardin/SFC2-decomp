@@ -3,28 +3,28 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: only the constructor and destructor of the base are declared; its other virtuals are not yet known.
-class tAnimationIterator
-{
-public:
-	tAnimationIterator();
-	virtual ~tAnimationIterator();
-};
+#include "unsorted/tOscillatingAnimationIterator.h"
+// The classes are in unsorted/tOscillatingAnimationIterator.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: member types and names; the constructor only shows four zeroed dwords.
-class tOscillatingAnimationIterator : public tAnimationIterator
-{
-public:
-	tOscillatingAnimationIterator();
-	virtual ~tOscillatingAnimationIterator();
-	void fn_005e1e97(long a, long b, long c);
-	virtual void fn_005e1eb6();
 
-	long m_04;
-	long m_08;
-	long m_0c;
-	long m_10;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e1e50
 tOscillatingAnimationIterator::tOscillatingAnimationIterator()
