@@ -13,6 +13,9 @@ extern const float g_0085640c[];
 extern const float g_007a7048;
 extern const float g_007a704c;
 
+// HYPOTHESIS: a third constant float after them (4.0), read by 0x004ddfec.
+extern const float g_007a7050;
+
 // HYPOTHESIS: the member of the 0x148 object that 0x004d6fd4 is, declared as its unit
 // defines it.
 void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
@@ -55,4 +58,12 @@ float tESGLance::vfunction143(char param_1, unsigned char param_2)
 	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
 		return 0.0f;
 	return 4.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x004ddfec
+float tESGLance::vfunction142(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+	return g_007a7050;
 }
