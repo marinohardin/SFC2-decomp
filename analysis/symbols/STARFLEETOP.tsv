@@ -4953,7 +4953,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004af1bc	function	tState_Namespace_Tactical::tCameraMgr::~tCameraMgr	tState_Namespace_Tactical::tCameraMgr				rtti
 0x004af1c3	function	fn_004af1c3					none
 0x004af1f4	function	fn_004af1f4					none
-0x004af245	function	tState_Namespace_Tactical::tCamera_CenteredShip::tCamera_CenteredShip	tState_Namespace_Tactical::tCamera_CenteredShip				rtti
+0x004af245	function	tState_Namespace_Tactical::tCamera_CenteredShip::tCamera_CenteredShip	tState_Namespace_Tactical::tCamera_CenteredShip	??0tCamera_CenteredShip@tState_Namespace_Tactical@@QAE@XZ	claim		rtti
 0x004af27f	function	fn_004af27f	tState_Namespace_Tactical::tCamera_CenteredShip				vtable
 0x004af2b1	function	tState_Namespace_Tactical::tCamera_TopDownOrthographic::scalar_deleting_destructor	tState_Namespace_Tactical::tCamera_TopDownOrthographic				rtti
 0x004af2cd	function	tState_Namespace_Tactical::tCamera::~tCamera	tState_Namespace_Tactical::tCamera				rtti

@@ -216,7 +216,9 @@ public:
 	virtual void vfunction6( float arg1 ) {}		// slot 5
 	// HYPOTHESIS: a float: tCamera_CenteredShip's slot 3 (0x004adfa8) adds its argument to it.
 	float field_04;
-	unsigned char field_08[8];
+	// HYPOTHESIS: two floats: tCamera_CenteredShip's constructor (0x004af245) stores them.
+	float field_08;
+	float field_0c;
 };
 typedef char tCamera_size_is_0x10[ sizeof( tCamera ) == 0x10 ? 1 : -1 ];
 
@@ -263,6 +265,7 @@ inline tCameraMgr::~tCameraMgr()
 class tCamera_CenteredShip : public tCamera
 {
 public:
+	tCamera_CenteredShip();
 	virtual ~tCamera_CenteredShip();
 	virtual void vfunction2();						// 0x004af27f
 	virtual void vfunction3( int arg1 );			// 0x004adeb9
