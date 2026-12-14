@@ -15328,8 +15328,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060161d	function	fn_0060161d					none
 0x00601650	function	fn_00601650					none
 0x00601669	function	tMessengerRelayC::tMessengerRelayC	tMessengerRelayC	??0tMessengerRelayC@@QAE@XZ	claim		rtti
-0x0060167b	function	tMessengerRelayC::scalar_deleting_destructor	tMessengerRelayC				rtti
-0x00601697	function	tMessengerRelayC::~tMessengerRelayC	tMessengerRelayC				rtti
+0x0060167b	function	tMessengerRelayC::scalar_deleting_destructor	tMessengerRelayC	??_GtMessengerRelayC@@UAEPAXI@Z	claim		rtti
+0x00601697	function	tMessengerRelayC::~tMessengerRelayC	tMessengerRelayC	??1tMessengerRelayC@@UAE@XZ	claim		rtti
 0x006016e0	function	fn_006016e0	tMessengerRelayC				vtable
 0x00601747	function	fn_00601747		?fn_00601747@fn_00601747_class@@QAEXPAPAVtMetaClientCreator@@@Z	claim		none
 0x006017d1	function	fn_006017d1					none
