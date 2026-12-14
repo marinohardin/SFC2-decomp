@@ -36,3 +36,10 @@ unsigned char tBasicFileCache::mSeekEnd( long offset )
 {
 	return mSeekSet( mFileSize() - offset );
 }
+
+// FUNCTION: STARFLEETOP 0x0050b9ce
+// FUNCTION: STARFLEETOP 0x0050b9ea
+tBasicFileCache::~tBasicFileCache( void )
+{
+	mClose();
+}
