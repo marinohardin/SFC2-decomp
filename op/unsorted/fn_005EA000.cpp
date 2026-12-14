@@ -514,8 +514,8 @@ void tTree_005ea14b::iterator::fn_005ea7c6()
 // 0x005e45a0 (claimed in unsorted/tMetaMapControl.cpp).
 #include "unsorted/tMetaMapControl.h"
 typedef std::vector<tMetaMapNormalHex> tObject_005e45a0;
-
-
+// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw() (as in unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp); two lines keep the line numbers.
+inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }
 class tObject_005ea7f8 {
 public:
 	~tObject_005ea7f8();
