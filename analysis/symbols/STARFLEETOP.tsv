@@ -6675,7 +6675,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ddea1	function	fn_004ddea1	tESGLance				vtable
 0x004ddee6	function	fn_004ddee6	tESGLance	?vfunction148@tESGLance@@UAEXXZ	claim		vtable
 0x004ddf0b	function	fn_004ddf0b	tESGLance	?vfunction133@tESGLance@@UAEHXZ	claim		vtable
-0x004ddf45	function	fn_004ddf45	tESGLance				vtable
+0x004ddf45	function	fn_004ddf45	tESGLance	?vfunction65@tESGLance@@UAEXD@Z	claim		vtable
 0x004ddf73	function	fn_004ddf73	tESGLance				vtable
 0x004ddfb9	function	fn_004ddfb9	tESGLance				vtable
 0x004ddfec	function	fn_004ddfec	tESGLance				vtable

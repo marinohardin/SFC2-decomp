@@ -9,6 +9,10 @@ extern tEntityMgr g_008e1060;
 // HYPOTHESIS: the table passed with its entry count, of the same kind as tPhaserBank's tables.
 extern const float g_0085640c[];
 
+// HYPOTHESIS: two constant floats, copied into the lance by 0x004ddf45.
+extern const float g_007a7048;
+extern const float g_007a704c;
+
 // HYPOTHESIS: the member of the 0x148 object that 0x004d6fd4 is, declared as its unit
 // defines it.
 void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
@@ -34,4 +38,13 @@ int tESGLance::vfunction133()
 	if (field_f4 < 70.0f)
 		return 0;
 	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x004ddf45
+void tESGLance::vfunction65(char param_1)
+{
+	field_fc = param_1;
+	field_38 = g_007a7048;
+	field_d4 = g_007a704c;
+	vfunction124(field_e8);
 }
