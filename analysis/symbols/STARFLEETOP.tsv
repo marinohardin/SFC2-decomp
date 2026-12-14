@@ -2497,7 +2497,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00445303	function	fn_00445303	tShipSystemsFighter				vtable
 0x00445375	function	fn_00445375	tShipSystemsFighter	?vfunction148@tShipSystemsFighter@@UAEHH@Z	claim		vtable
 0x00445391	function	fn_00445391	tShipSystemsFighter	?vfunction154@tShipSystemsFighter@@UAEXH@Z	claim		vtable
-0x0044539b	function	fn_0044539b	tShipSystemsFighter				vtable
+0x0044539b	function	fn_0044539b	tShipSystemsFighter	?vfunction153@tShipSystemsFighter@@UAEXXZ	claim		vtable
 0x004453b7	function	fn_004453b7	tShipSystemsFighter				vtable
 0x004453f0	function	fn_004453f0	tShipSystemsFighter				vtable
 0x0044543a	function	fn_0044543a	tShipSystemsFighter				vtable

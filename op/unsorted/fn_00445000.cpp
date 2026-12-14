@@ -101,3 +101,15 @@ void tShipSystemsFighter::vfunction154( int param_1 )
 {
     m04 += param_1;
 }
+
+// FUNCTION: STARFLEETOP 0x0044539b
+void tShipSystemsFighter::vfunction153()
+{
+    if ( m10 != m14 )
+    {
+        m10 = m14;
+        m0c = m08;
+        m08 = m04;
+        m04 = 0;
+    }
+}
