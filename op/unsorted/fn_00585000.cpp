@@ -814,13 +814,13 @@ inline void tOptex::Leave() { if (fUse != tThreadState::kIgnoreThreadObject) { i
 // HYPOTHESIS: 0x005d481f returns the game's settings object; its name is not known.
 tSettings* fn_005d481f();
 
-// HYPOTHESIS: a class with a tOptex at +0x0 and a string at +0x14; its name is not known.
-class fn_00585bde_owner {
-public:
-	void fn_00585bde();
-	tOptex fAccess;
-	std::string fValue;
-};
+#include "unsorted/fn_00585bde_owner.h"
+// The class is in unsorted/fn_00585bde_owner.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585bde
 void fn_00585bde_owner::fn_00585bde()
