@@ -15,3 +15,10 @@ tArea6Panel::tArea6Panel()
 	field_08 = 0;
 	g_00917084 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0048f094
+// FUNCTION: STARFLEETOP 0x0048f0b0
+tArea6Panel::~tArea6Panel()
+{
+	vfunction3();
+}
