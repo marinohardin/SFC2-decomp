@@ -7773,7 +7773,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050b9ea	function	tBasicFileCache::~tBasicFileCache	tBasicFileCache	??1tBasicFileCache@@UAE@XZ	claim		rtti
 0x0050ba1d	function	tBasicFile::~tBasicFile	tBasicFile				rtti
 0x0050ba24	function	tBasicFile::scalar_deleting_destructor	tBasicFile				rtti
-0x0050ba41	function	fn_0050ba41	tBasicFileCache				vtable
+0x0050ba41	function	fn_0050ba41	tBasicFileCache	?mClose@tBasicFileCache@@UAEEXZ	claim		vtable
 0x0050ba75	function	fn_0050ba75	tBasicFileCache				vtable
 0x0050baa5	function	fn_0050baa5		?fn_0050baa5@@YAXPAX@Z	claim		none
 0x0050bacb	function	fn_0050bacb	tBasicFileCache				vtable
