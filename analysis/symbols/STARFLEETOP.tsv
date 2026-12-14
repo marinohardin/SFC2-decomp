@@ -6336,7 +6336,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d52b3	function	fn_004d52b3	tVariableBtn				vtable
 0x004d53b7	function	fn_004d53b7	tVariableBtn				vtable
 0x004d540d	function	fn_004d540d	tVariableBtn				vtable
-0x004d542f	function	tWeaponButtonBase::tWeaponButtonBase	tWeaponButtonBase				rtti
+0x004d542f	function	tWeaponButtonBase::tWeaponButtonBase	tWeaponButtonBase	??0tWeaponButtonBase@@QAE@XZ	add		rtti
 0x004d546e	function	fn_004d546e	tWeaponButtonBase				vtable
 0x004d554e	function	fn_004d554e	tWeaponButtonBase				vtable
 0x004d56e5	function	fn_004d56e5	tWeaponButtonBase				vtable
@@ -6353,7 +6353,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d5f3f	function	fn_004d5f3f	tWeaponButton				vtable
 0x004d5f91	function	fn_004d5f91	tWeaponButton				vtable
 0x004d5ffe	function	fn_004d5ffe					none
-0x004d6033	function	tA3WeaponButton::tA3WeaponButton	tA3WeaponButton				rtti
+0x004d6033	function	tA3WeaponButton::tA3WeaponButton	tA3WeaponButton	??0tA3WeaponButton@@QAE@XZ	claim		rtti
 0x004d6078	function	tWeaponButtonBase::~tWeaponButtonBase	tWeaponButtonBase				rtti
 0x004d608d	function	fn_004d608d	tA3WeaponButton				vtable
 0x004d6120	function	fn_004d6120	tA3WeaponButton				vtable
