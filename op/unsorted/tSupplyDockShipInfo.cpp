@@ -39,6 +39,13 @@ long tSupplyDockShipInfo::fn_00487de4( long panel )
 	return fn_00487eff( panel );
 }
 
+// HYPOTHESIS: a member of tSupplyDockShipInfo from the m1bc use; the symbol table names no class.
+// FUNCTION: STARFLEETOP 0x00487df0
+long tSupplyDockShipInfo::fn_00487df0()
+{
+	return m1bc;
+}
+
 // HYPOTHESIS: shows the item panel of the given index; m16c and m170 hold names.
 // FUNCTION: STARFLEETOP 0x00487eff
 long tSupplyDockShipInfo::fn_00487eff( long panel )
