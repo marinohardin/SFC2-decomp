@@ -140,3 +140,6 @@ address	base symbol	new symbol
 # tMultiDisruptorPanel's vtable 0x007a04b4 puts 0x00493abe in tMultiplePanel's slot 8 and 0x00493af5 in tArea6Panel's slot 6: they are overrides.
 0x00493abe	?fn_00493abe@tMultiDisruptorPanel@@UAEPAVtBaseWeapon@@H@Z	?vfunction9@tMultiDisruptorPanel@@UAEPAVtBaseWeapon@@H@Z
 0x00493af5	?fn_00493af5@tMultiDisruptorPanel@@UAEXXZ	?vfunction7@tMultiDisruptorPanel@@UAEXXZ
+0x004f3c7d	?fn_004f3c7d@tFx_Fissure@@QAEMXZ	?vfunction14@tFx_Fissure@@UAEMXZ
+0x004dc24e	?fn_004dc24e@@YIXPADHH@Z	?fn_004dc24e@tESG2@@QAEXH@Z
+0x004dc734	?fn_004dc734@@YIXPAD@Z	?fn_004dc734@tESG2@@QAEXXZ

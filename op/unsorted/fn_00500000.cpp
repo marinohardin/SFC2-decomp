@@ -2,16 +2,16 @@
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tBmpSurf.h"
 #include "Source/entity/entity_physical.h"
-
-// HYPOTHESIS: tFx_Phaser has no header yet; this is the shape the constructor call and
-// the 0x4c allocation show. It belongs in a shared header once one exists.
-class tFx_Phaser
+#include "unsorted/tFx_Base.h"
+// HYPOTHESIS: the parameter type is the caller's (the constructor 0x004ffe06 copies 12 bytes
+// from it to +0x40); members from 0x004ffe06 and 0x004ffe39, size 0x4c from the allocation.
+class tFx_Phaser : public tFx_Base
 {
 public:
 	tFx_Phaser( tBmpSurf *bmp );
-
-	char	pad00[0x4c];
+	tPoint3	field_20;	tPoint3	field_2c;	float	field_38;	float	field_3c;	tPoint3	field_40;
 };
+typedef char tFx_Phaser_size_is_0x4c[sizeof(tFx_Phaser) == 0x4c ? 1 : -1];
 
 // FUNCTION: STARFLEETOP 0x0050037b
 tFx_Phaser *fn_0050037b( tBmpSurf *arg )
@@ -81,20 +81,20 @@ void fn_00500847()
 	}
 }
 
-// HYPOTHESIS: no header declares tFx_Base or the array element yet; minimal forms so the constructor can be written.
-class tFx_Base
-{
-public:
-	tFx_Base();
-	virtual ~tFx_Base();
-	char m04[0x0a];
-	char m0e;
-	char m0f;
-	long m10;
-	char m14[0x28];
-	char m3c;
-	char m3d[3];
-};
+// HYPOTHESIS: no header declares the array element yet; a minimal form so the constructor can be written.
+// tFx_Base is in unsorted/tFx_Base.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
 
 class fn_005008f4_element
 {
@@ -108,17 +108,17 @@ class tFx_Photon : public tFx_Base
 {
 public:
 	tFx_Photon();
-	fn_005008f4_element m40[16];
+	char field_20[0x3c - 0x20]; char field_3c; char field_3d[3]; fn_005008f4_element field_40[16];
 };
-
-extern long g_007aa8d0;
+typedef char tFx_Photon_size_is_0x1c0[sizeof(tFx_Photon) == 0x1c0 ? 1 : -1];
+extern float g_007aa8d0;
 
 // FUNCTION: STARFLEETOP 0x00500872
 tFx_Photon::tFx_Photon()
 {
-	m0e = 1;
-	m3c = 1;
-	m10 = g_007aa8d0;
+	field_0e = 1;
+	field_3c = 1;
+	field_10 = g_007aa8d0;
 }
 
 float frand();

@@ -138,7 +138,9 @@ public:
     // HYPOTHESIS: swaps two floats; 0x004d871f.
     void fn_004d871f(float *param_1, float *param_2);
     void fn_004d8732(int *param_1, int *param_2);
-    virtual void vfunction71(int param_1);
+    // Slot 71 (offset 0x118) is tIndividualShipSystem's 0x00436759 in every weapon's vftable: it
+    // stores its float argument at +0x40 (field_40).
+    virtual void vfunction71(float param_1);
     virtual void vfunction72();
     virtual float vfunction73(float param_1, float param_2);
     virtual float vfunction74(float param_1, float param_2);
@@ -235,7 +237,11 @@ public:
     // HYPOTHESIS: a type id that tPhaserBank's 0x004e2aaa switches on, with values 44 to 49.
     int field_0c;
     int field_10;
-    char pad_14[0x24 - 0x14];
+    char pad_14[0x18 - 0x14];
+    // HYPOTHESIS: the id 0x00453c60 returns for a name; tESGLance's constructor 0x004ddddd stores
+    // it here.
+    int field_18;
+    char pad_1c[0x24 - 0x1c];
     // HYPOTHESIS: a list of child weapons, walked by vfunction76.
     fn_004d8219_list *field_24;
     char pad_28[4];
