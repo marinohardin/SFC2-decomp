@@ -11048,7 +11048,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0056be5b	function	nAsyncDatabaseProcedure::tScrapShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tScrapShips	??_GtScrapShips@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
 0x0056be77	function	nAsyncDatabaseProcedure::tScrapShips::~tScrapShips	nAsyncDatabaseProcedure::tScrapShips	??1tScrapShips@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
 0x0056be82	function	fn_0056be82					none
-0x0056bfa8	function	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::tAsyncDatabaseSingle	nAsyncDatabaseProcedure::tAsyncDatabaseSingle				rtti
+0x0056bfa8	function	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::tAsyncDatabaseSingle	nAsyncDatabaseProcedure::tAsyncDatabaseSingle	??0tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@QAE@XZ	add		rtti
 0x0056c127	function	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAsyncDatabaseSingle	??_GtAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
 0x0056c143	function	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::~tAsyncDatabaseSingle	nAsyncDatabaseProcedure::tAsyncDatabaseSingle	??1tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAE@XZ	claim		rtti
 0x0056c1af	function	fn_0056c1af					none
@@ -11293,7 +11293,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00574499	function	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure::tAsyncDatabaseProcedure	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure	??0tAsyncDatabaseProcedure@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	callers		rtti
 0x005744fc	function	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure				rtti
 0x00574518	function	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure::~tAsyncDatabaseProcedure	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure	??1tAsyncDatabaseProcedure@nAsyncDatabaseProcedure@@UAE@XZ	callers		rtti
-0x00574544	function	tDataBaseHandler::tDataBaseHandler	tDataBaseHandler				rtti
+0x00574544	function	tDataBaseHandler::tDataBaseHandler	tDataBaseHandler	??0tDataBaseHandler@@QAE@XZ	claim		rtti
 0x00574598	function	tDataBaseHandler::scalar_deleting_destructor	tDataBaseHandler				rtti
 0x005745b4	function	tDataBaseHandler::~tDataBaseHandler	tDataBaseHandler				rtti
 0x00574602	function	fn_00574602	tDataBaseHandler				vtable
