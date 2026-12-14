@@ -4869,7 +4869,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004aa0d1	function	fn_004aa0d1	tShuttleConversionBase	?vfunction5@tShuttleConversionBase@@UAEXXZ	claim		vtable
 0x004aa0ed	function	fn_004aa0ed		?fn_004aa0ed@@YAXJJ@Z	add		none
 0x004aa1be	function	fn_004aa1be					none
-0x004aa225	function	fn_004aa225	tShuttleConversionBase				vtable
+0x004aa225	function	fn_004aa225	tShuttleConversionBase	?vfunction6@tShuttleConversionBase@@UAEGM@Z	claim		vtable
 0x004aa2ac	function	fn_004aa2ac					none
 0x004aa3b1	function	fn_004aa3b1	tShuttleConvertToSuicide				vtable
 0x004aa3f3	function	fn_004aa3f3	tShuttleConvertToSuicide				vtable

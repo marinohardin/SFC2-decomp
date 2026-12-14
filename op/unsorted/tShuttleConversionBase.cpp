@@ -49,3 +49,25 @@ void tShuttleConversionBase::vfunction5()
 		field_14 = 1;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x004aa225
+unsigned short tShuttleConversionBase::vfunction6( float fElapsed )
+{
+	if( field_14 )
+		return 0;
+	if( field_10 <= 0.0 )
+		return 100;
+	field_10 -= fElapsed;
+	if( field_10 <= 0.0 )
+	{
+		field_10 = 0.0f;
+		// The kind here, where vfunction5 passes field_08.
+		fn_004aa0ed( field_0c, field_04 );
+		field_16 = 100;
+		return 100;
+	}
+	field_16 = (unsigned short)( ( g_007a11d8 - field_10 ) * 100.0 / g_007a11d8 );
+	if( field_16 > 98 )
+		field_16 = 98;
+	return field_16;
+}
