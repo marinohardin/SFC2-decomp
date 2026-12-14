@@ -20,6 +20,7 @@ public:
 
 	// Overrides of tControl's slots: 20 (0x004c09a1: returns the value at +0x114 as an integer),
 	// 37 (0x004c0993) and 43 (0x004bfaab).
+	virtual int vfunction20();	// 0x004c09a1
 	virtual void vfunction37( tAsset *asset );
 	virtual void vfunction43( tPoint pt );
 	// The slots past tControl's 47.
@@ -39,6 +40,9 @@ public:
 	// HYPOTHESIS: slot 0 of the second vftable (0x007a24cc): 0x004bfd72 takes this + 0xe4 and a
 	// notification code (1 to 3), as tPushBtnBase::fn_00686780 does for its own.
 	void fn_004bfd72( int code );
+	// HYPOTHESIS: a member of tDragBar (slot 37 leaves ecx as it got it and passes the asset
+	// and 0); the second argument's type and meaning are not known.
+	void fn_004bfde4( tAsset *asset, int param_3 );
 
 	// HYPOTHESIS: the rest of tVisNotifiee, which tFleetEntry.h declares with its vftable alone:
 	// the constructor clears tNotifiee's +0x4 (here +0xe8) and builds a tString at +0xec
