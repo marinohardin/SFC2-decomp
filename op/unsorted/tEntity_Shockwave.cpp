@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tEntity_Shockwave.cpp
-// Functions: 0x00420a26 to 0x00420b81, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tEntity_Shockwave.cpp: tEntity_Shockwave, a shockwave entity.
+
+#include "unsorted/tEntity.h"
+
+// HYPOTHESIS: the base is tEntity, or a class between them; only the members this unit's matched
+// functions need are declared.
+class tEntity_Shockwave : public tEntity
+{
+public:
+	virtual int vfunction18();	// HYPOTHESIS: overrides tEntity's slot 18, which returns an int
+};
+
+// FUNCTION: STARFLEETOP 0x00420ab0
+int tEntity_Shockwave::vfunction18()
+{
+	return 5;
+}

@@ -1,6 +1,36 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tEntityNameManager.cpp
-// Functions: 0x00424c81 to 0x00424d0d, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "Tiger/tgStrMgr.h"
+#include <vector>
+
+// HYPOTHESIS: the base and the vector at +0x48 are read from the destructor's calls; the 4 bytes
+// at +0x44 are not touched by it.
+class tEntityNameManager : public tStrMgrCore
+{
+public:
+	virtual ~tEntityNameManager();
+	// HYPOTHESIS: listed in this class's vtable; the slot (perhaps an override of mDone) is not confirmed.
+	virtual void fn_00424d0d();
+
+	void fn_00424cfa();
+
+	char field_44[4];
+	std::vector<tString> field_48;
+};
+
+// FUNCTION: STARFLEETOP 0x00424c81
+// FUNCTION: STARFLEETOP 0x00424c9d
+tEntityNameManager::~tEntityNameManager()
+{
+	fn_00424d0d();
+}
+
+// HYPOTHESIS: a member of this class: it sits among its functions, reads the untouched bytes at
+// +0x44 as a flag and calls vtable slot 3, mLoadStringFile's file-name form.
+// FUNCTION: STARFLEETOP 0x00424cfa
+void tEntityNameManager::fn_00424cfa()
+{
+	if (!field_44[0])
+		mLoadStringFile("assets/strings/shipnames.txt", false);
+}
