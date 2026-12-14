@@ -26,6 +26,7 @@ public:
 	void fn_00487cb9();
 	long fn_00487cd1();
 	long fn_00487ddd();
+	long fn_00487de4( long panel );
 	void fn_00487df7( long arg1 );
 	void fn_00487e4c( long arg1 );
 	long fn_00487eff( long panel );
