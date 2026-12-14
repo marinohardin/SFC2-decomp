@@ -31,6 +31,12 @@ float tESG2::vfunction155()
 	return g_008562f4[vfunction151()];
 }
 
+// FUNCTION: STARFLEETOP 0x004dc23e
+float tESG2::vfunction154()
+{
+	return g_008562f4[vfunction151()];
+}
+
 // FUNCTION: STARFLEETOP 0x004dc24e
 void tESG2::fn_004dc24e(int aIndex)
 {

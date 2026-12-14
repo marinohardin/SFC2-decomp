@@ -6625,7 +6625,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dc0ec	function	fn_004dc0ec	tDroneRackMIRV_Creator	?vfunction2@tDroneRackMIRV_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004dc195	function	fn_004dc195					none
 0x004dc200	function	fn_004dc200	tESG2	?vfunction155@tESG2@@UAEMXZ	claim		vtable
-0x004dc23e	function	fn_004dc23e	tESG2				vtable
+0x004dc23e	function	fn_004dc23e	tESG2	?vfunction154@tESG2@@UAEMXZ	claim		vtable
 0x004dc24e	function	fn_004dc24e		?fn_004dc24e@tESG2@@QAEXH@Z	claim		none
 0x004dc297	function	tESG2::tESG2	tESG2	??0tESG2@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
 0x004dc382	function	tESG2::scalar_deleting_destructor	tESG2				rtti
