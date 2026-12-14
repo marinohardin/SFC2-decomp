@@ -5407,8 +5407,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c0c15	function	tShipSpeedBar::~tShipSpeedBar	tShipSpeedBar				rtti
 0x004c0c2a	function	fn_004c0c2a					none
 0x004c0c5f	function	tGameSpeedBar::tGameSpeedBar	tGameSpeedBar				rtti
-0x004c0d28	function	tGameSpeedBar::scalar_deleting_destructor	tGameSpeedBar				rtti
-0x004c0d44	function	tGameSpeedBar::~tGameSpeedBar	tGameSpeedBar				rtti
+0x004c0d28	function	tGameSpeedBar::scalar_deleting_destructor	tGameSpeedBar	??_GtGameSpeedBar@@UAEPAXI@Z	claim		rtti
+0x004c0d44	function	tGameSpeedBar::~tGameSpeedBar	tGameSpeedBar	??1tGameSpeedBar@@UAE@XZ	claim		rtti
 0x004c0dbc	function	fn_004c0dbc					none
 0x004c0df1	function	tTurnRateBar::tTurnRateBar	tTurnRateBar				rtti
 0x004c0eb7	function	tTurnRateBar::scalar_deleting_destructor	tTurnRateBar				rtti
