@@ -15,6 +15,7 @@ class tPushToggle : public tValueBtn
 {
 public:
 	tPushToggle();	// 0x004c8f4e
+	void fn_004c8f92();
 
 	// HYPOTHESIS: an 8-byte member the constructor builds with 0x005298a6 (which only returns
 	// this); the type is not known.
