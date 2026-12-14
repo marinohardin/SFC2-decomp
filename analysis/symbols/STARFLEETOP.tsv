@@ -4387,7 +4387,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048f684	thunk	fn_0048f684					none
 0x0048f689	function	fn_0048f689		?fn_0048f689@@YAXPAVfn_004a7639_Object@@@Z	callers		none
 0x0048f7b6	function	fn_0048f7b6					none
-0x0048fb73	function	fn_0048fb73	tArea6Panel				vtable
+0x0048fb73	function	fn_0048fb73	tArea6Panel	?vfunction4@tArea6Panel@@UAEXXZ	claim		vtable
 0x0048fb8d	function	tDisruptorPanel::tDisruptorPanel	tDisruptorPanel				rtti
 0x0048fc12	function	fn_0048fc12	tDisruptorPanel	?fn_0048fc12@tDisruptorPanel@@UAEXXZ	claim		none
 0x0048fc4b	function	fn_0048fc4b	tDisruptorPanel				vtable
@@ -4469,8 +4469,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00493855	function	fn_00493855	tMultiplePanel	?fn_00493855@tMultiplePanel@@UAEPAVtBaseWeapon@@H@Z	add		vtable
 0x00493891	function	fn_00493891	tMultiplePanel				vtable
 0x00493a24	function	fn_00493a24	tMultiDisruptorPanel				vtable
-0x00493abe	function	fn_00493abe	tMultiDisruptorPanel	?fn_00493abe@tMultiDisruptorPanel@@UAEPAVtBaseWeapon@@H@Z	claim		none
-0x00493af5	function	fn_00493af5	tMultiDisruptorPanel	?fn_00493af5@tMultiDisruptorPanel@@UAEXXZ	claim		none
+0x00493abe	function	fn_00493abe	tMultiDisruptorPanel	?vfunction9@tMultiDisruptorPanel@@UAEPAVtBaseWeapon@@H@Z	claim		none
+0x00493af5	function	fn_00493af5	tMultiDisruptorPanel	?vfunction7@tMultiDisruptorPanel@@UAEXXZ	claim		none
 0x00493b19	function	fn_00493b19	tMultiDisruptorPanel				vtable
 0x00493c58	function	fn_00493c58	tMultiESGPanel				vtable
 0x00493ccf	function	fn_00493ccf	tMultiESGPanel				vtable

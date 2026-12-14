@@ -32,3 +32,13 @@ void tArea6Panel::vfunction3()
 	field_08 = 0;
 	field_04 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0048fb73
+void tArea6Panel::vfunction4()
+{
+	if( field_08 )
+	{
+		fn_004d3331( field_08 );
+		vfunction7();
+	}
+}
