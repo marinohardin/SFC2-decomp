@@ -1,12 +1,15 @@
 #ifndef UNSORTED_THUDTEXT_SFC_H
 #define UNSORTED_THUDTEXT_SFC_H
 
+#include "unsorted/tHUDText_Base.h"
+
 namespace tState_Namespace_HUDText
 {
 
-// HYPOTHESIS: member names and types come from the constructor's stores only; the base class,
-// if any (tHUDText_Base has no header yet), is not declared here.
-class tHUDText_SFC
+// HYPOTHESIS: member names and types come from the constructor's stores only.
+// The base: the destructor (0x0050a360, its body at 0x0050a36a) ends by storing tHUDText_Base's
+// vtable 0x007aae10, and the vtable 0x007aadf4 fills that base's five pure slots.
+class tHUDText_SFC : public tHUDText_Base
 {
 public:
     tHUDText_SFC();
@@ -31,6 +34,9 @@ public:
     char field_28;
     long field_2c;
 };
+// HYPOTHESIS: 0x30, from the last field the constructor stores (+0x2c); no allocation of the
+// class has been read.
+typedef char tHUDText_SFC_size_is_0x30[ sizeof( tHUDText_SFC ) == 0x30 ? 1 : -1 ];
 
 }
 
