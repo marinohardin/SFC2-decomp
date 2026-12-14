@@ -7,8 +7,15 @@ extern const float g_007aa2c0;
 
 #include "unsorted/tFx_Fissure.h"
 // The class is in unsorted/tFx_Fissure.h; empty lines keep the line numbers.
+void fn_004f3be2();		// unsorted/fn_004F36FA.cpp: loads the rift texture once
 
-
+// FUNCTION: STARFLEETOP 0x004f3c0d
+tFx_Fissure::tFx_Fissure()
+{
+	field_20.mSet(0.0f, 0.0f, 0.0f);
+	field_2c = 0.0f;
+	fn_004f3be2();
+}
 
 
 
