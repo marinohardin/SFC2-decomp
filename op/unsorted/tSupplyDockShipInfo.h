@@ -25,6 +25,8 @@ public:
 	virtual void vfunction1();
 	void fn_00487df7( long arg1 );
 	void fn_00487e4c( long arg1 );
+	long fn_00487eff( long panel );
+	void fn_00487f68();
 
 	long m04;
 	tObject_0045e574 m08;
