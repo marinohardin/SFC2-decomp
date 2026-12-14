@@ -7759,7 +7759,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050b48d	function	fn_0050b48d					none
 0x0050b4d9	function	fn_0050b4d9		?fn_0050b4d9@tHUDText_SFC@tState_Namespace_HUDText@@QAEXXZ	add		none
 0x0050b505	function	fn_0050b505	tState_Namespace_ScrollText::tScrollText_SFC				vtable
-0x0050b659	function	fn_0050b659	tState_Namespace_HUDText::tHUDText_SFC				vtable
+0x0050b659	function	fn_0050b659	tState_Namespace_HUDText::tHUDText_SFC	?vfunction6@tHUDText_SFC@tState_Namespace_HUDText@@UAEXJJJJ@Z	claim		vtable
 0x0050b678	function	fn_0050b678					none
 0x0050b792	function	fn_0050b792					none
 0x0050b866	function	fn_0050b866	tState_Namespace_ScrollText::tScrollText_SFC				vtable

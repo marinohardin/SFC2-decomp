@@ -27,3 +27,12 @@ void tHUDText_SFC::vfunction2()
         fn_0050b4d9();
     }
 }
+
+// FUNCTION: STARFLEETOP 0x0050b659
+void tHUDText_SFC::vfunction6(long param_1, long param_2, long param_3, long param_4)
+{
+    field_c = param_1;
+    field_10 = param_2;
+    field_14 = param_3;
+    field_18 = param_4;
+}

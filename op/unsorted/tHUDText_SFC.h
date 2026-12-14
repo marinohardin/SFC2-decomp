@@ -12,6 +12,11 @@ public:
     tHUDText_SFC();
     virtual ~tHUDText_SFC();
     virtual void vfunction2();
+    // HYPOTHESIS: slots 3 to 5 only hold their places; their signatures are not yet known.
+    virtual void vfunction3();
+    virtual void vfunction4();
+    virtual void vfunction5();
+    virtual void vfunction6(long param_1, long param_2, long param_3, long param_4);
     // HYPOTHESIS: a member of this class; the symbol table gives 0x0050b4d9 no class, but
     // 0x0050b3c8 passes it this.
     void fn_0050b4d9();
