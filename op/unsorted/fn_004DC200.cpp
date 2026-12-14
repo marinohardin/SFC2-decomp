@@ -52,6 +52,16 @@ void tESG2::fn_004dc24e(int aIndex)
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004dc382
+// FUNCTION: STARFLEETOP 0x004dc39e
+tESG2::~tESG2()
+{
+	for (int i = 0; i < 4; i++)
+	{
+		fn_004dc24e(i);
+	}
+}
+
 // HYPOTHESIS: the ESG weapon's counterpart of tPhaserBank's 0x004e20f4; the integer at +0x4c4
 // is one more than field_104.
 
