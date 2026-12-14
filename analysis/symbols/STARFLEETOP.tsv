@@ -6283,7 +6283,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d3dac	function	fn_004d3dac					none
 0x004d3dc2	function	fn_004d3dc2		?fn_004d3dc2@@YAXPAD@Z	claim		none
 0x004d3dd3	function	fn_004d3dd3		?fn_004d3dd3@@YAXPAD@Z	claim		none
-0x004d3de4	function	fn_004d3de4					none
+0x004d3de4	function	fn_004d3de4		?fn_004d3de4@@YAPAXXZ	claim		none
 0x004d3dea	function	fn_004d3dea	tUIStage				vtable
 0x004d3e1f	function	fn_004d3e1f	tUIStage				vtable
 0x004d3e2f	function	fn_004d3e2f	tUIStage				vtable

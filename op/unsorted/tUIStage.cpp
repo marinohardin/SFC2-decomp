@@ -20,3 +20,12 @@ void fn_004d3dd3(char* aDest)
 {
 	fn_007364c0(aDest, "./Assets/Sprites/sprites.q3");
 }
+
+// HYPOTHESIS: the object at 0x00c690d0; its class is not known here.
+extern void* g_00c690d0;
+
+// FUNCTION: STARFLEETOP 0x004d3de4
+void* fn_004d3de4()
+{
+	return g_00c690d0;
+}
