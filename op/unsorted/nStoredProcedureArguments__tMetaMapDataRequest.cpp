@@ -9,6 +9,11 @@
 namespace nStoredProcedureArguments
 {
 
+// FUNCTION: STARFLEETOP 0x0054c544
+tMetaMapDataRequest::tMetaMapDataRequest()
+{
+}
+
 // The body is empty in the original too: 0x0054c5d2 only restores the vftable and goes on to
 // the base destructor.
 // FUNCTION: STARFLEETOP 0x0054c556
