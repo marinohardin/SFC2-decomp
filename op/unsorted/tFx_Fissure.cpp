@@ -5,16 +5,16 @@
 
 extern const float g_007aa2c0;
 
-// HYPOTHESIS: a virtual in the original (the symbol table's evidence is the vtable);
-// the other slots are not declared here.
-class tFx_Fissure
-{
-public:
-    float fn_004f3c7d();
-};
+#include "unsorted/tFx_Fissure.h"
+// The class is in unsorted/tFx_Fissure.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004f3c7d
-float tFx_Fissure::fn_004f3c7d()
+float tFx_Fissure::vfunction14()
 {
     return g_007aa2c0;
 }
