@@ -72,3 +72,9 @@ void tShipSystemsFighter::vfunction117( float param_1 )
         m3c = 0.0f;
     }
 }
+
+// FUNCTION: STARFLEETOP 0x004450e4
+float tShipSystemsFighter::vfunction118()
+{
+    return m3c;
+}
