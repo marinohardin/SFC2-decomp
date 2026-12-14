@@ -135,3 +135,8 @@ address	base symbol	new symbol
 0x005e37c4	?fn_005e37c4@tMetaMapControl@@QAEXPAUfn_005e381f_entry@@HH@Z	?fn_005e37c4@tMetaMapControl@@QAEXPAVtMetaMapNormalIcon@@HH@Z
 0x005e37d8	?fn_005e37d8@tMetaMapControl@@QAEXPAUfn_005e381f_entry@@HH@Z	?fn_005e37d8@tMetaMapControl@@QAEXPAVtMetaMapNormalIcon@@HH@Z
 0x005e45d3	??1?$vector@Ufn_005e381f_entry@@V?$allocator@Ufn_005e381f_entry@@@std@@@std@@QAE@XZ	??1?$vector@VtMetaMapNormalIcon@@V?$allocator@VtMetaMapNormalIcon@@@std@@@std@@QAE@XZ
+# tArea3Panel's vtable 0x0079ffa0 slot 3 (_purecall) is tFleetPanel's slot 3 (0x0048c418), so the fleet panel's vfunction4 is virtual.
+0x0048c418	?vfunction4@tFleetPanel@@QAEXXZ	?vfunction4@tFleetPanel@@UAEXXZ
+# tMultiDisruptorPanel's vtable 0x007a04b4 puts 0x00493abe in tMultiplePanel's slot 8 and 0x00493af5 in tArea6Panel's slot 6: they are overrides.
+0x00493abe	?fn_00493abe@tMultiDisruptorPanel@@UAEPAVtBaseWeapon@@H@Z	?vfunction9@tMultiDisruptorPanel@@UAEPAVtBaseWeapon@@H@Z
+0x00493af5	?fn_00493af5@tMultiDisruptorPanel@@UAEXXZ	?vfunction7@tMultiDisruptorPanel@@UAEXXZ

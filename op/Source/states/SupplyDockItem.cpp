@@ -1,45 +1,45 @@
 #include "Common/Exceptions/Validate.h"
 class tValueBase;	class fn_004d288f_object;
-// HYPOTHESIS: the 0x64-byte member at +0x10 (+0x08 in tSupplyDockShipInfo); it has a destructor.
-class tObject_0045e574
-{
-public:
-	tObject_0045e574();
-	~tObject_0045e574();
-	void fn_004d269b( long arg1, void *a, bool b );
-	void fn_004d2797( long arg1, void *a, long arg3 );
-	void fn_004d26fb( tValueBase *value, void *a );
-	void fn_004d27fa( void *a );
-	fn_004d288f_object *fn_004d288f( const void *key );
-	char m00[0x64];
-};
-// HYPOTHESIS: layout from the constructor's stores, 0x7c bytes; "mask" is from the validate text.
-class fn_004457b7_object;
-class tSupplyDockItem
-{
-public:
-	tSupplyDockItem( long arg1, long arg2, long arg3, long mask, long arg5 );
+// The classes are in unsorted/tSupplyDockItem.h; empty lines keep the line numbers.
+#include "unsorted/tSupplyDockItem.h"
 
-	virtual long vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5( fn_004457b7_object *target );
-	virtual long vfunction6();
-	virtual void vfunction7( long *msg );
-	virtual void vfunction8( void *a, bool b );
-	virtual long vfunction9() { return 0; }
-	virtual long vfunction10() { return 0; }
-	virtual double vfunction11();
-	virtual long vfunction12() { return 0; }
 
-	long m04;
-	long m08;
-	long m0c;
-	tObject_0045e574 m10;
-	long m74;
-	long m78;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // HYPOTHESIS: a free cdecl function of seven arguments; its unit is not written yet.
 long fn_004d3278( long arg1, long arg2, long arg3, long arg4, long arg5, long arg6, long arg7 );
 // HYPOTHESIS: a free cdecl function of one argument; other units pass it a name string.
@@ -291,55 +291,55 @@ fn_00486500_value g_009157a8;
 // FUNCTION: STARFLEETOP 0x00486554
 fn_00486500_value g_00915788;
 
-// HYPOTHESIS: RTTI names the class tStoresState::tMissileInfo; its constructor (0x004514fd)
-// and 0x0045154e are used here, and the unwind frame shows a destructor. 0x0045154e is
-// called both as m80.fn( m7c ) and m7c->fn( &m80 ), so 0x0055e60f returns one too; the
-// constructor below sets its bytes at +0xc and +0xd to 1.
-class tStoresState
-{
-public:
-	class tMissileInfo
-	{
-	public:
-		tMissileInfo();
-		~tMissileInfo();
-		void fn_0045154e( tMissileInfo *info );
-		long fn_004517e1();
-		void fn_0045189f( long count );
-		long fn_00451a8b();
-		double fn_00451aa6( long arg5 );
-		double fn_00451aef( long arg5 );
-		long fn_00451c03();
-		long fn_00451c18();
-		short fn_00451c2d();
-		short fn_00451c45();
-		void fn_00451d07( bool value );
-		void fn_00451dcd( long value );
-		void fn_00451904( long count );
-		void fn_00451dee( long value );
+// The class is in unsorted/tStoresState.h; empty lines keep the line numbers.
+#include "unsorted/tStoresState.h"
 
-		char m00[0xc];
-		bool m0c;
-		bool m0d;
-		char m0e;
-		char m0f;
-		short m10;
-		char m12[2];
-		short m14;
-		// tSupplyDockMissiles is 0x164 bytes (ShipInfo's new), so this is 0xe4.
-		char m16[0xce];
-	};
 
-	// RTTI names the class; tSupplyDockShipInfo holds one at +0x1c0 (0x60 bytes).
-	class tItemRates
-	{
-	public:
-		tItemRates( long arg1 );
-		~tItemRates();
 
-		char m00[0x60];
-	};
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a view of the tObject_00447415_limits 0x00447ce4 returns, as this unit uses it.
 class fn_00447ce4_object
@@ -1076,33 +1076,33 @@ void tSupplyDockMisc::fn_00487757( long i, long count )
 
 
 
-// HYPOTHESIS: vtable 0x0079fdc0 has one slot (0x00487f84); layout from the constructor's stores.
-class tSupplyDockShipInfo
-{
-public:
-	// The validate text names the limit tSupplyDockShipInfo::kMaxDisplayableOwnedShips.
-	enum { kMaxDisplayableOwnedShips = 3 };
+// The class is in unsorted/tSupplyDockShipInfo.h; empty lines keep the line numbers.
+#include "unsorted/tSupplyDockShipInfo.h"
 
-	tSupplyDockShipInfo( long arg1, long arg2, long arg3, long shipIndex, long arg5, long arg6, long arg7, const char *arg8, const char *arg9, long arg10, long arg11, long arg12, long arg13 );
 
-	virtual void vfunction1();
-	void fn_00487df7( long arg1 );
-	void fn_00487e4c( long arg1 );
 
-	long m04;
-	tObject_0045e574 m08;
-	tShipSystemMask m6c;
-	tSupplyDockItem *m15c[4];
-	long m16c;
-	long m170;
-	long m174;
-	tValueI< tString > m178;
-	long m1b8;
-	long m1bc;
-	tStoresState::tItemRates m1c0;
-	long m220;
-	long m224;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: per-ship names and control ids indexed by the ship index; their types are not known.
 extern const char *g_0084bb1c[3];

@@ -10,14 +10,14 @@
 // HYPOTHESIS: the vtable has six slots: the destructor (0x004bc936 is its scalar deleting
 // destructor), then 0x0040c74d (tSSMan's), 0x00407d08, 0x004088da, 0x004bc976 and 0x004bc91e.
 // 0x004bc976 takes one argument (a name) and returns the object of the list at 0x0091a1e0 whose
-// name matches; 0x004bc91e calls it and then the slot after it. Types are not known.
+// name matches; 0x004bc91e calls it and then the slot after it. Slot 1 is tSSMan's own, not
+// overridden; slot 2 (0x00407d08, folded) returns the word at +4.
 class tTacticalSubStateMan : public tSSMan
 {
 public:
 	tTacticalSubStateMan();
 	virtual ~tTacticalSubStateMan();
-	virtual void vfunction2();
-	virtual void vfunction3();
+	virtual void *vfunction3();
 	virtual void vfunction4(void *);
 	virtual void *vfunction5(int);
 	virtual void vfunction6(int);

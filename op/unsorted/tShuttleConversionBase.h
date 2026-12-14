@@ -1,0 +1,88 @@
+//	tShuttleConversionBase.h: tShuttleConversionBase, the conversion of a shuttle into another
+//	kind, and the five conversions derived from it.
+// Evidence:  RTTI for all six classes; vtables 0x007a11e0 (the base), 0x007a1208 (Admin),
+//            0x007a1230 (Suicide), 0x007a1258 (ScatterPack), 0x007a1280 (SensorDecoy),
+//            0x007a12a8 (Assault); the factory 0x004aa2ac allocates 0x18 bytes for each and
+//            stores the kind (0 Admin, 1 Suicide, 2 ScatterPack, 3 SensorDecoy, 4 Assault) at +4
+//            after the base constructor (original file unknown)
+
+#ifndef tShuttleConversionBase_h
+#define tShuttleConversionBase_h 1
+
+#include "unsorted/tEntity.h"
+
+class tShuttleConversionBase
+{
+public:
+	// HYPOTHESIS: 0x004a9f83 stores pEntity->fID (+0x1c) at +0xc and the second argument at +8.
+	tShuttleConversionBase( tEntity *pEntity, long n );
+	virtual ~tShuttleConversionBase();					// slot 0
+	// Slot 1 is _purecall in the base; the derived classes fill it with folded bodies
+	// (0x00504078, 0x0042f305) that Ghidra types as returning a float.
+	virtual float vfunction2() = 0;						// slot 1, HYPOTHESIS: the type
+	// 0x004a9fd9: true when 0x004a9f1d( field_0c, field_08 ) is positive.
+	virtual bool vfunction3();							// slot 2
+	// 0x004a9ff2; the derived overrides return its result.
+	virtual bool vfunction4();							// slot 3, HYPOTHESIS: the type
+	// 0x004aa0d1: once only, guarded by field_14.
+	virtual void vfunction5();							// slot 4
+	// 0x004aa225: counts field_10 down by the argument and returns the percentage done.
+	virtual unsigned short vfunction6( float fElapsed );	// slot 5
+	virtual char vfunction7();							// slot 6, 0x0050b9a2: field_14
+	virtual long vfunction8();							// slot 7, 0x00407d08 (folded): field_04
+	virtual unsigned short vfunction9();				// slot 8, 0x004a9fb1: field_16
+
+	long field_04;				// the kind, written by the derived constructors
+	long field_08;				// the constructor's second argument
+	tID field_0c;				// the entity's ID, passed to tEntityMgr::fn_0042496f
+	float field_10;				// time left; the constructor sets 2.0
+	char field_14;				// set once vfunction5 has run
+	unsigned short field_16;	// percentage done, capped at 98 while running
+};
+typedef char tShuttleConversionBase_size_is_0x18[ sizeof( tShuttleConversionBase ) == 0x18 ? 1 : -1 ];
+
+class tShuttleConvertToAdmin : public tShuttleConversionBase
+{
+public:
+	virtual ~tShuttleConvertToAdmin();
+	virtual float vfunction2();							// 0x00504078 (folded)
+};
+
+class tShuttleConvertToSuicide : public tShuttleConversionBase
+{
+public:
+	virtual ~tShuttleConvertToSuicide();
+	virtual float vfunction2();							// 0x00504078 (folded)
+	virtual bool vfunction3();							// 0x004aa3b1
+	virtual bool vfunction4();							// 0x004aa3f3
+	virtual void vfunction5();							// 0x004aa436
+};
+
+class tShuttleConvertToScatterPack : public tShuttleConversionBase
+{
+public:
+	virtual ~tShuttleConvertToScatterPack();
+	virtual float vfunction2();							// 0x00504078 (folded)
+	virtual bool vfunction3();							// 0x004aa497
+	virtual bool vfunction4();							// 0x004aa524
+	virtual void vfunction5();							// 0x004aa60f
+};
+
+class tShuttleConvertToSensorDecoy : public tShuttleConversionBase
+{
+public:
+	virtual ~tShuttleConvertToSensorDecoy();
+	virtual float vfunction2();							// 0x0042f305 (folded)
+};
+
+class tShuttleConvertToAssault : public tShuttleConversionBase
+{
+public:
+	virtual ~tShuttleConvertToAssault();
+	virtual float vfunction2();							// 0x00504078 (folded)
+	virtual bool vfunction3();							// 0x004aa6ef
+	virtual bool vfunction4();							// 0x004aa734
+	virtual void vfunction5();							// 0x004aa78a
+};
+
+#endif // tShuttleConversionBase_h
