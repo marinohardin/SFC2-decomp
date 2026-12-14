@@ -11988,7 +11988,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005916f8	function	fn_005916f8	tSupplyDockInfo	?fn_005916f8@tSupplyDockInfo@@QAEXAAVtInput@nDataStore@@@Z	claim		none
 0x0059172e	function	fn_0059172e	tSupplyDockInfo	?fn_0059172e@tSupplyDockInfo@@QAEXAAVtInput@nDataStore@@@Z	claim		none
 0x00591764	function	fn_00591764					none
-0x00591768	function	fn_00591768	tServerWatchdog				vtable
+0x00591768	function	fn_00591768	tServerWatchdog	?vfunction7@tServerWatchdog@@UAEPADXZ	claim		vtable
 0x0059178d	function	tMemberCallback<nAsyncCharacterProcedures::tAwardMedal,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tAwardMedal,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncCharacterProcedures::tAwardMedal,nDataStore::tBuffer_const*>				rtti
 0x00591848	function	nAsyncCharacterProcedures::tAwardMedal::scalar_deleting_destructor	nAsyncCharacterProcedures::tAwardMedal				fid
 0x00591864	function	nAsyncCharacterProcedures::tAwardMedal::~tAwardMedal	nAsyncCharacterProcedures::tAwardMedal				rtti
