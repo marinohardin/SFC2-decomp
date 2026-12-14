@@ -13,10 +13,10 @@
 class tMetaMapDesc; class tPoliticalTensionMatrix; class tNotify; tSettings* fn_005d481f();	// HYPOTHESIS: fn_005d481f returns the server settings; name not known. tMetaMapDesc is declared only inside unsorted/tMetaMapDesc.cpp; RTTI names the other two through nDatabase::tQuery<tPoliticalTensionMatrix> and nDatabase::tQuery<tNotify>. Only the names are needed here.
 #include "unsorted/tNewsStory.h"
 #include "unsorted/tPreparedMissions.h"
-class tTurn { public:	// HYPOTHESIS: the record class below is read from 0x0056c414 only: tTurn is 0x4c bytes with the turn at +0x48. Its other members are not known.
-	char fPad00[0x48];
-	long fField48;
-};
+#include "unsorted/tTurn.h"
+// The class tTurn is in unsorted/tTurn.h; empty lines keep the line numbers.
+
+
 #include "unsorted/tCampaignInfo.h"
 // 0x0056c414 reads tCampaignInfo's starting date index at +0xb8 (m_b8) and its clock at +0x108
 // (m_108); 0x0056e124 builds an update from it and streams it from +8.
