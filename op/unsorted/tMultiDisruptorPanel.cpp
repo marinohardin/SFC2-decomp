@@ -3,32 +3,32 @@
 
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tBaseWeapon.h"
+#include "unsorted/tMultiplePanel.h"
 
-// HYPOTHESIS: only the slot called directly here is declared; the class's bases and members
-// are not established.  It belongs in a header of its own.
-class tMultiplePanel
-{
-public:
-	// HYPOTHESIS: returns a weapon system; the caller tests the result's slot at offset 0x30.
-	virtual tBaseWeapon* fn_00493855( int param_1 );
-};
-
+// vtable 0x007a04b4: tMultiplePanel's slots 4, 6, 7 and 8 overridden.
 class tMultiDisruptorPanel : public tMultiplePanel
 {
 public:
-	// HYPOTHESIS: overrides the slot of tMultiplePanel::fn_00493855.
-	virtual tBaseWeapon* fn_00493abe( int param_1 );
-	virtual void fn_00493af5();
+	virtual void vfunction5( int *p );					// 0x00493b19
+	virtual void vfunction7();							// 0x00493af5
+	virtual void vfunction8();							// 0x00493a24
+	virtual tBaseWeapon* vfunction9( int param_1 );	// 0x00493abe
 };
 
+
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x00493abe
-tBaseWeapon* tMultiDisruptorPanel::fn_00493abe( int param_1 )
+tBaseWeapon* tMultiDisruptorPanel::vfunction9( int param_1 )
 {
 	tBaseWeapon* weapon = 0;
 
 	while ( !weapon )
 	{
-		weapon = tMultiplePanel::fn_00493855( param_1 );
+		weapon = tMultiplePanel::vfunction9( param_1 );
 
 		if ( !weapon )
 		{
@@ -48,7 +48,7 @@ tBaseWeapon* tMultiDisruptorPanel::fn_00493abe( int param_1 )
 }
 
 // FUNCTION: STARFLEETOP 0x00493af5
-void tMultiDisruptorPanel::fn_00493af5()
+void tMultiDisruptorPanel::vfunction7()
 {
 	fn_004d3340( "A6_Disruptor_Gauge_2" );
 	fn_004d3340( "A6_Disruptor_Gauge_3" );

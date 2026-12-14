@@ -128,3 +128,8 @@ address	base symbol	new symbol
 0x0067dba0	?scalar_deleting_destructor@tVisGroup@@QAEPAV1@E@Z	??_GtVisGroup@@UAEPAXI@Z
 # 0x005fb0e4: the tree destructor calls 0x005fb259, the range erase of the int-to-string tree, so it is that tree's destructor, not the int-to-vector one's.
 0x005fb0e4	??1?$_Tree@HU?$pair@$$CBHV?$vector@HV?$allocator@H@std@@@std@@@std@@U_Kfn@?$map@HV?$vector@HV?$allocator@H@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@std@@QAE@XZ	??1?$_Tree@HU?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@U_Kfn@?$map@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
+# tArea3Panel's vtable 0x0079ffa0 slot 3 (_purecall) is tFleetPanel's slot 3 (0x0048c418), so the fleet panel's vfunction4 is virtual.
+0x0048c418	?vfunction4@tFleetPanel@@QAEXXZ	?vfunction4@tFleetPanel@@UAEXXZ
+# tMultiDisruptorPanel's vtable 0x007a04b4 puts 0x00493abe in tMultiplePanel's slot 8 and 0x00493af5 in tArea6Panel's slot 6: they are overrides.
+0x00493abe	?fn_00493abe@tMultiDisruptorPanel@@UAEPAVtBaseWeapon@@H@Z	?vfunction9@tMultiDisruptorPanel@@UAEPAVtBaseWeapon@@H@Z
+0x00493af5	?fn_00493af5@tMultiDisruptorPanel@@UAEXXZ	?vfunction7@tMultiDisruptorPanel@@UAEXXZ
