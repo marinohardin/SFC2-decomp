@@ -2630,7 +2630,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00448c06	function	fn_00448c06	tShipSystemsFighter	?vfunction122@tShipSystemsFighter@@UAEMXZ	claim		vtable
 0x00448c0e	function	fn_00448c0e	tShipSystemsExt	?vfunction135@tShipSystemsExt@@UAEMXZ	claim		vtable
 0x00448c16	function	fn_00448c16	tShipSystemsExt	?vfunction136@tShipSystemsExt@@UAEMXZ	claim		vtable
-0x00448c1e	function	fn_00448c1e	tShipSystemsExt				vtable
+0x00448c1e	function	fn_00448c1e	tShipSystemsExt	?vfunction123@tShipSystemsExt@@UAEPAVtMinMaxFloat@@XZ	claim		vtable
 0x00448c25	function	fn_00448c25	tShipSystemsExt				vtable
 0x00448c2c	function	fn_00448c2c	tShipSystemsExt				vtable
 0x00448c30	function	fn_00448c30	tShipSystemsExt				vtable
