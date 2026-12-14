@@ -35,10 +35,10 @@ template<> std::vector<int>& std::map<int, std::vector<int> >::operator[]( const
 	return ( ( *_P ).second );
 }
 
-// The game's out-of-line copy of the library's tree destructor for the map of vectors.
-// HYPOTHESIS: as for 0x005fb033.
+// The game's out-of-line copy of the library's tree destructor for the tree of 0x005fb259.
+// HYPOTHESIS: the tree's type is 0x005fb259's stand-in; the destructor calls that range erase.
 // FUNCTION: STARFLEETOP 0x005fb0e4
-template<> std::_Tree<int, std::pair<const int, std::vector<int> >, std::map<int, std::vector<int> >::_Kfn, std::less<int>, std::allocator<std::vector<int> > >::~_Tree()
+template<> std::_Tree<int, std::pair<const int, std::string>, std::map<int, std::string>::_Kfn, std::less<int>, std::allocator<std::string> >::~_Tree()
 {
 	erase( begin(), end() );
 	_Freenode( _Head );

@@ -126,3 +126,5 @@ address	base symbol	new symbol
 0x00547bc5	?scalar_deleting_destructor@tBattles@@QAEPAV1@E@Z	??_GtBattles@@UAEPAXI@Z
 0x00607faa	?scalar_deleting_destructor@tPanelMgr@@QAEPAV1@E@Z	??_GtPanelMgr@@UAEPAXI@Z
 0x0067dba0	?scalar_deleting_destructor@tVisGroup@@QAEPAV1@E@Z	??_GtVisGroup@@UAEPAXI@Z
+# 0x005fb0e4: the tree destructor calls 0x005fb259, the range erase of the int-to-string tree, so it is that tree's destructor, not the int-to-vector one's.
+0x005fb0e4	??1?$_Tree@HU?$pair@$$CBHV?$vector@HV?$allocator@H@std@@@std@@@std@@U_Kfn@?$map@HV?$vector@HV?$allocator@H@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@std@@QAE@XZ	??1?$_Tree@HU?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@U_Kfn@?$map@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
