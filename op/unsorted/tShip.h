@@ -129,16 +129,31 @@ public:
 	tArray_0x18c		field_0x1cc;
 };
 
-// HYPOTHESIS: the class named in RTTI, the element of tOfficerList's array; 0x28 bytes, copied
-// out of line (0x004281ac).
-class tOfficer
+// The class named in RTTI, the element of tOfficerList's array; 0x28 bytes, copied out of line
+// (0x004281ac). Its vftable (0x007982f4) holds the two streaming slots (0x0045266c, 0x0045269a);
+// the destructor (0x00428227) destroys a string and then calls tStreamable's.
+class tOfficer : public nDataStore::tStreamable
 {
 public:
+	// body at 0x004525e8
+	tOfficer();
 	tOfficer( const tOfficer& source );
 	virtual	~tOfficer();
 
-	int8u	field_0x4[0x24];
+	virtual	void StreamOut( nDataStore::tOutput& output ) const;
+	virtual	void StreamIn( nDataStore::tInput& input );
+
+	// StreamOut writes the string with 0x0042a116 and the three dwords with 0x00535919;
+	// StreamIn reads them back in the same order (0x0042a397, 0x00535998).
+	std::string	field_0xc;
+	// HYPOTHESIS: the dwords' signedness; the two streaming functions read and write them
+	// through folded bodies.
+	int32u		field_0x1c;
+	int32u		field_0x20;
+	int32u		field_0x24;
 };
+
+typedef char tOfficer_size_is_0x28[ sizeof( tOfficer ) == 0x28 ? 1 : -1 ];
 
 // HYPOTHESIS: the class named in RTTI (vtable 0x007982d0); 0x124 bytes: the streamable base
 // and seven officers, read from its copy constructor at 0x00427fb2.
