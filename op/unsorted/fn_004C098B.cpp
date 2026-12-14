@@ -22,3 +22,11 @@ int tDragBar::vfunction20()
 {
 	return field_114;
 }
+
+// The body is empty in the original: all of 0x004c09c8 is the compiler's own work (the two
+// vftables, then ~tVisNotifiee at 0x00684940 and ~tControl).
+// FUNCTION: STARFLEETOP 0x004c09ac
+// FUNCTION: STARFLEETOP 0x004c09c8
+tDragBar::~tDragBar()
+{
+}
