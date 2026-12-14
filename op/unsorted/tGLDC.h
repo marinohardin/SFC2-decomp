@@ -4,6 +4,7 @@
 
 #include "Tiger/tUniFont.h"
 #include "unsorted/tGLRgbQuad.h"
+#include "unsorted/tGLPixFmt.h"
 
 struct tGLRectI;
 class tGLSurface;
@@ -57,9 +58,11 @@ private:
 	tGLRgbQuad m1c;
 	char m20[8];
 	tGLSurface *m28;
-	char m2c[0x3c];    // tGLPixFmt at 0x2c, declaration pending.
+	tGLPixFmt m2c;
 	tUniFont m68;
 	char m7c[0x20];    // Requested and effective clip rectangles.
 };
+
+typedef char tGLDC_size_is_0x9c[ sizeof( tGLDC ) == 0x9c ? 1 : -1 ];
 
 #endif // tGLDC_h
