@@ -4,3 +4,5 @@
 // Functions: 0x004bf915 to 0x004bfd72, 9 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tDragBar.h"
