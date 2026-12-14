@@ -8,6 +8,8 @@
 
 // RTTI gives tFx_Base as the only base. The constructor 0x004ffaf3 zeroes the four floats at
 // +0x20 to +0x2c; the vftable 0x007aa834 replaces slots 2 and 14. Size 0x30 (RTTI's estimate).
+void fn_004ffac8();	// 0x004ffac8, defined in unsorted/fn_004FF000.cpp
+
 class tFx_Organian : public tFx_Base
 {
 public:
@@ -15,9 +17,7 @@ public:
 	virtual void vfunction2(void *a);
 	virtual float vfunction14();
 
-	float	field_20;
-	float	field_24;
-	float	field_28;
+	tPoint3	field_20;	// HYPOTHESIS: one point (the constructor's stores match an inlined mSet)
 	float	field_2c;
 };
 
