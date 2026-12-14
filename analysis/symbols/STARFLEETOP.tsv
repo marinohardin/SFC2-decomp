@@ -4191,7 +4191,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00487cf8	function	fn_00487cf8					none
 0x00487d25	function	fn_00487d25					none
 0x00487d9b	function	fn_00487d9b					none
-0x00487ddd	function	fn_00487ddd					none
+0x00487ddd	function	fn_00487ddd		?fn_00487ddd@tSupplyDockShipInfo@@QAEJXZ	claim		none
 0x00487de4	function	fn_00487de4					none
 0x00487df0	function	fn_00487df0					none
 0x00487df7	function	fn_00487df7		?fn_00487df7@tSupplyDockShipInfo@@QAEXJ@Z	callers		none

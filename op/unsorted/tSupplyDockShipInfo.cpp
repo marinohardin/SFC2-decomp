@@ -25,6 +25,13 @@ long tSupplyDockShipInfo::fn_00487cd1()
 	return total;
 }
 
+// HYPOTHESIS: a member of tSupplyDockShipInfo from the m224 use; returns the shown item panel's index.
+// FUNCTION: STARFLEETOP 0x00487ddd
+long tSupplyDockShipInfo::fn_00487ddd()
+{
+	return m224;
+}
+
 // HYPOTHESIS: shows the item panel of the given index; m16c and m170 hold names.
 // FUNCTION: STARFLEETOP 0x00487eff
 long tSupplyDockShipInfo::fn_00487eff( long panel )
