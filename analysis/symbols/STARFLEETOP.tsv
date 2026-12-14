@@ -7838,7 +7838,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050df7e	function	ParseTabData::~ParseTabData	ParseTabData	??1ParseTabData@@QAE@XZ	add		rtti
 0x0050dfa3	function	fn_0050dfa3	ParseTabData				vtable
 0x0050e02d	function	fn_0050e02d	ParseTabData				vtable
-0x0050e166	function	ParseTabData::StringNode::StringNode	ParseTabData::StringNode				rtti
+0x0050e166	function	ParseTabData::StringNode::StringNode	ParseTabData::StringNode	??0StringNode@ParseTabData@@QAE@KKPBD@Z	claim		rtti
 0x0050e1b0	function	ParseTabData::RowColNode::~RowColNode	ParseTabData::RowColNode				rtti
 0x0050e1bb	function	ParseTabData::IntNode::scalar_deleting_destructor	ParseTabData::IntNode				rtti
 0x0050e1d7	function	ParseTabData::StringNode::scalar_deleting_destructor	ParseTabData::StringNode	??_GStringNode@ParseTabData@@UAEPAXI@Z	claim		rtti
