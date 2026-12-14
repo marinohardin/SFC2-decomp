@@ -43,6 +43,9 @@ public:
 	// Overrides tEntity's slot 18; 0x0041cae2 returns 9.
 	virtual int vfunction18();
 
+	// Overrides tEntity's slot 20 (0x0041d280).
+	virtual int vfunction21();
+
 	char field_0x248[0x268 - 0x248];
 };
 

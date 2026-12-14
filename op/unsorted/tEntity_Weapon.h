@@ -40,7 +40,9 @@ public:
 	tID field_0x1c4;
 	char field_0x1c8[0x10];
 	int field_0x1d8;
-	char field_0x1dc[0xc];
+	char field_0x1dc[0x4];
+	// HYPOTHESIS: a time; 0x0041d280 subtracts it from the clock and divides by +0x1e8.
+	double field_0x1e0;
 	// HYPOTHESIS: a double; the constructor loads it from the constant at 0x00797548.
 	double field_0x1e8;
 	int field_0x1f0;
