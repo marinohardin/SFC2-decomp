@@ -20,10 +20,7 @@ public:
 	bool fn_005bbbcb( c_004280f1* param_1 );
 };
 
-namespace nAsyncMapProcedures
-{
-
-	class tTurnBreak : public nSwitch::tAsyncProcedure
+namespace nAsyncMapProcedures { class tTurnBreak : public nSwitch::tAsyncProcedure
 	{
 	public:
 		void fn_005b46d2();
@@ -42,8 +39,7 @@ namespace nAsyncMapProcedures
 		// HYPOTHESIS: a turn announcement, as at +0x9c of the economy server's tTurnBreak.
 		char field_b4[0x10];
 	};
-
-};
+}
 
 // HYPOTHESIS: 0xc4 from the constructor's member offsets only.
 typedef char nAsyncMapProcedures_tTurnBreak_size_is_0xc4[ sizeof( nAsyncMapProcedures::tTurnBreak ) == 0xc4 ? 1 : -1 ];

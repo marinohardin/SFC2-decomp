@@ -13,12 +13,9 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tMissionProfile.h"
 
-namespace nStoredProcedureArguments
-{
-
-	// HYPOTHESIS: the members are reconstructed from 0x005517de's accesses only; its second read
-	// calls the vector operator>> emitted at 0x0053d754 among tMissionProfile's code.
-	class tReadyToPlayRequest : public nSwitch::tRequestWithResponse
+// HYPOTHESIS: the members are reconstructed from 0x005517de's accesses only; its second read
+// calls the vector operator>> emitted at 0x0053d754 among tMissionProfile's code.
+namespace nStoredProcedureArguments { class tReadyToPlayRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
 		class tResponse;
@@ -28,8 +25,7 @@ namespace nStoredProcedureArguments
 		int32u fA;
 		std::vector< tMissionProfile::tMissionInfo > fB;
 	};
-
-};
+}
 
 // HYPOTHESIS: 0x18 for the base, then the two members 0x005517de reads; no allocation or frame
 // confirms the size yet.

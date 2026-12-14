@@ -15,10 +15,7 @@
 
 class tEconomyRelayS;
 
-namespace nAsyncEconomyProcedures
-{
-
-	class tTurnBreak : public nSwitch::tAsyncProcedure
+namespace nAsyncEconomyProcedures { class tTurnBreak : public nSwitch::tAsyncProcedure
 	{
 	public:
 		virtual ~tTurnBreak();
@@ -52,8 +49,7 @@ namespace nAsyncEconomyProcedures
 		int32 field_98;
 		nStoredProcedureArguments::tTurnAnnouncement field_9c;
 	};
-
-};
+}
 
 typedef char nAsyncEconomyProcedures_tTurnBreak_size_is_0xdc[ sizeof( nAsyncEconomyProcedures::tTurnBreak ) == 0xdc ? 1 : -1 ];
 
