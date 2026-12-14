@@ -13,14 +13,14 @@
 
 
 
-// HYPOTHESIS: nested member of tMetaClientPlayerListPanel (destructor 0x00603a5f); no header yet.
-class tAddItem
-{
-public:
-	~tAddItem();
+#include "unsorted/tAddItem.h"
+// The class is in unsorted/tAddItem.h; empty lines keep the line numbers.
 
-	int8u	field_00[0x10];
-};
+
+
+
+
+
 
 // HYPOTHESIS: the response of the get client character request (constructor 0x00553c24); no
 // header yet. Base tResponse (0x10 bytes) followed by a tAddItem at +0x10.
