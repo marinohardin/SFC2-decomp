@@ -288,7 +288,10 @@ public:
     virtual int vfunction37(int param_1, int param_2, int param_3, int param_4);
     // HYPOTHESIS: slot 37; returns the ID of the entity slot 33 gives, or -1.
     virtual int vfunction38();
-    virtual void vfunction39();
+    // vftable slot 38 takes a float (the elapsed time): tRepairableShipSystem's override
+    // (0x0043d696) reads it, and tCloakSystem, tSensorGroupSystem, tShuttleBaySystem and
+    // tPhaserBank override it with a float.
+    virtual void vfunction39(float param_1);
     virtual void vfunction40();
     virtual void vfunction41();
     virtual void vfunction42();
@@ -407,6 +410,10 @@ public:
     virtual ~tRepairableShipSystem() {}
     // vftable slot 22; saves or loads the repair fields (body at 0x0043d8b4).
     virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);
+    // vftable slot 38 (body at 0x0043d696): counts field_68 down by the elapsed time and keeps
+    // bit 0x10 of field_5c in step with it. Its overrides in tCloakSystem, tShuttleBaySystem,
+    // tPhaserBank and tSpecialSensorSystem (0x0043dabd) call it directly.
+    virtual void vfunction39(float param_1);
     // HYPOTHESIS: slots 84, 85 and 87..90 are declared here, in slot order, so that slot 93
     // is vfunction94; their signatures are unknown.
     virtual void vfunction85();
