@@ -89,6 +89,9 @@ public:
 	// HYPOTHESIS: a member of this class that answers a byte
 	char fn_0050e456( unsigned long param_1 );
 
+	// HYPOTHESIS: a member (0x0050e3be calls it with its own this); finds the node at a row and column
+	RowColNode *fn_0050e379( unsigned long param_1, unsigned long param_2 );
+
 	// HYPOTHESIS: the first row of the parsed table (0x0050e7f1); next row at +0x4 of a row,
 	// next node of the same row at +0x8, key at +0x10, value at +0x14
 	char *field_0004;
