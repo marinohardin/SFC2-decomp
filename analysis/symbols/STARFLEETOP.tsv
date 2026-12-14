@@ -9690,7 +9690,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054b568	function	nStoredProcedureArguments::tEconomicStatusRequest::scalar_deleting_destructor	nStoredProcedureArguments::tEconomicStatusRequest	??_GtEconomicStatusRequest@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
 0x0054b584	function	nStoredProcedureArguments::tEconomicStatusRequest::tEconomicStatusRequest	nStoredProcedureArguments::tEconomicStatusRequest				rtti
 0x0054b5de	function	nStoredProcedureArguments::tEconomicStatusRequest::~tEconomicStatusRequest	nStoredProcedureArguments::tEconomicStatusRequest	??1tEconomicStatusRequest@nStoredProcedureArguments@@UAE@XZ	claim		rtti
-0x0054b5e9	function	fn_0054b5e9	nStoredProcedureArguments::tEconomicStatusRequest				vtable
+0x0054b5e9	function	fn_0054b5e9	nStoredProcedureArguments::tEconomicStatusRequest	?vfunction3@tEconomicStatusRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0054b627	function	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse::tGetNearestBaseResponse	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse				rtti
 0x0054b663	function	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse				fid
 0x0054b67f	function	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse::~tGetNearestBaseResponse	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse				fid

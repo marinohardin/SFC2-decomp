@@ -1,6 +1,7 @@
 //	nStoredProcedureArguments__tEconomicStatusRequest.cpp
 //
 #include "unsorted/nStoredProcedureArguments__tEconomicStatusRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
 
 namespace nStoredProcedureArguments
 {
@@ -11,6 +12,13 @@ namespace nStoredProcedureArguments
 // FUNCTION: STARFLEETOP 0x0054b5de
 tEconomicStatusRequest::~tEconomicStatusRequest()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x0054b5e9
+void tEconomicStatusRequest::vfunction3( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+	input >> field_18;
 }
 
 }
