@@ -12,6 +12,12 @@ tNotify::~tNotify()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00547a10
+const char* tNotify::SQLTableName() const
+{
+	return "Notify";
+}
+
 // HYPOTHESIS: a byte getter of a class that is not identified (no vtable slot, no caller
 // recorded), so it is written as a __fastcall function taking the object; the original was
 // probably an inline member emitted out of line.
