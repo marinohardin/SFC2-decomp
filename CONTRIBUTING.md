@@ -65,7 +65,9 @@ claim is open.
 
 1. `git fetch origin && python3 tools/claims.py free` lists units with functions not yet exact
    that nobody holds, smallest first, with each unit's `range:` line. Units labelled
-   `good first unit` in the issues are a good start.
+   `good first unit` in the issues are a good start. `analysis/results/nearmiss.tsv` says, for
+   each claimed function still short of exact, why (`structural`, `stack`, `registers`, `order`
+   or `reference-only`, with what a `reference-only` one waits for), as of the last landing.
 2. Open a claim with the "Claim units" issue form: the units, their `range:` lines and, once you
    have it, your branch.
 3. Do not claim inside an open `reserved` issue. The owner posts one for each grind batch, listing
@@ -127,7 +129,8 @@ Rules:
 
 ## What never goes in
 
-- Generated files: `analysis/results/matched_set.json`, `op/manifest.tsv` and the symbol table
+- Generated files: `analysis/results/matched_set.json`, `analysis/results/nearmiss.tsv`,
+  `op/manifest.tsv` and the symbol table
   `analysis/symbols/STARFLEETOP.tsv`. The owner's landing step writes them after merging. The loop
   commits the symbol table with your source; before the pull request, put it back as it was:
   `git checkout $(git merge-base HEAD origin/develop) -- analysis/symbols/STARFLEETOP.tsv` and

@@ -60,6 +60,7 @@ def _landing(tmp_path, fail=None, said='', rc=1):
     """Runs landing.sh in a scratch checkout whose python3 only logs what it was asked to run."""
     repo = tmp_path / 'repo'
     (repo / 'harness').mkdir(parents=True)
+    (repo / 'analysis' / 'results').mkdir(parents=True, exist_ok=True)
     shutil.copy(LANDING, repo / 'harness' / 'landing.sh')
     bin_dir = tmp_path / 'bin'
     bin_dir.mkdir()
@@ -82,10 +83,30 @@ def test_landing_syncs_every_claim_and_checks_the_table_before_the_manifest(tmp_
     assert log == ['-m harness.lib.verify --land --base refs/base',
                    'tools/symbols.py claim'] + [log[2]] + [
                    'tools/symbols.py check', '-m harness.lib.standins --report --base refs/base',
-                   'tools/manifest.py']
+                   '-m harness.lib.nearmiss --tsv', 'tools/manifest.py']
     # the seed runs in keep-existing mode: no --reseed, its report in a scratch file
     assert log[2].startswith('analysis/scripts/seed_symbols.py --report ')
     assert '--reseed' not in log[2]
+
+
+def test_landing_writes_the_near_miss_labels_to_the_published_summary(tmp_path):
+    code, log = _landing(tmp_path, fail='harness.lib.nearmiss', said='address\tlabel', rc=0)
+    assert code == 0 and log[-1] == 'tools/manifest.py'
+    results = tmp_path / 'repo' / 'analysis' / 'results'
+    assert (results / 'nearmiss.tsv').read_text() == 'address\tlabel\n'
+    assert not (results / 'nearmiss.tsv.part').exists()
+
+
+def test_landing_stops_before_the_manifest_when_the_labels_cannot_be_written(tmp_path):
+    results = tmp_path / 'repo' / 'analysis' / 'results'
+    results.mkdir(parents=True)
+    (results / 'nearmiss.tsv').write_text('address\tlabel\nold\trow\n')
+    code, log = _landing(tmp_path, fail='harness.lib.nearmiss', said='half a table', rc=2)
+    assert code == 2 and 'tools/manifest.py' not in log
+    assert 'near-miss labels could not be written' in (tmp_path / 'err').read_text()
+    # the summary of the last landing is kept whole, and no scratch file is left behind
+    assert (results / 'nearmiss.tsv').read_text() == 'address\tlabel\nold\trow\n'
+    assert not (results / 'nearmiss.tsv.part').exists()
 
 
 def test_landing_stops_when_the_table_is_not_in_sync_after_the_claim_sync(tmp_path):

@@ -18,8 +18,11 @@
 #
 # 4. Prints the new stand-in classes of this tree against BASE (harness/lib/standins.py), each with
 #    the STAND-IN allowance a lane recorded for it, if any. Informational: the integrator judges.
+# 5. Writes analysis/results/nearmiss.tsv: the near-miss label of every claimed function the build
+#    of step 1 left short of exact (harness/lib/nearmiss.py; no model, no compile), so anyone who
+#    clones can see why a function sits where it does. Lanes' prompts, outputs and costs stay local.
 #
-# Commit what it changes (matched_set.json, the symbol table, op/manifest.tsv). Exit 0 landed, 1 a regression, 2 a function could not be built or scored.
+# Commit what it changes (matched_set.json, the symbol table, nearmiss.tsv, op/manifest.tsv). Exit 0 landed, 1 a regression, 2 a function could not be built or scored.
 for v in HARNESS_MATCHED_SET SFCOP_LANE; do
     if [ -n "$(printenv "$v" 2>/dev/null)" ]; then
         echo "ERROR $v is set: that is a grind lane's environment, and a landing would record into the lane's copy. Unset it; the landing records into analysis/results/matched_set.json" >&2
@@ -54,4 +57,11 @@ python3 analysis/scripts/seed_symbols.py --report "$report" || { rm -f "$report"
 rm -f "$report"
 python3 tools/symbols.py check || exit 2
 PYTHONPATH="$repo" python3 -m harness.lib.standins --report --base "$base" || true
+# Written to a scratch file first, so a failed labelling never leaves a half-written summary.
+summary=analysis/results/nearmiss.tsv
+PYTHONPATH="$repo" python3 -m harness.lib.nearmiss --tsv > "$summary.part" && mv "$summary.part" "$summary" || {
+    rm -f "$summary.part"
+    echo "ERROR the near-miss labels could not be written to $summary (harness/lib/nearmiss.py printed why above)" >&2
+    exit 2
+}
 exec python3 tools/manifest.py

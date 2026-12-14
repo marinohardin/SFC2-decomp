@@ -8,8 +8,9 @@ from everything that judges; scores only go up.
 | --- | --- |
 | `build-and-verify.sh <fn>` | The only judge. Compiles the function's unit, diffs it against the original bytes, refuses any score below `matched_set.json`. Read-only |
 | `update-matched-set.sh <fn>` | The only writer of the matched set a lane scores against. Takes no score: it verifies the function itself and records an improvement |
-| `landing.sh [base]` | The landing step: records every claim's score in the committed `matched_set.json`, then regenerates `op/manifest.tsv` |
+| `landing.sh [base]` | The landing step: records every claim's score in the committed `matched_set.json`, writes the near-miss summary `nearmiss.tsv`, then regenerates `op/manifest.tsv` |
 | `../analysis/results/matched_set.json` | Best verified score per original function, keyed by original address. Develop's copy; a lane works on its own (see "Lanes commit source only") |
+| `../analysis/results/nearmiss.tsv` | The near-miss label of every claimed function left short of exact at the last landing ("Near-miss labels", "The published summary"). Written by `landing.sh` only |
 | `../analysis/results/reloc_baseline.tsv` | Known error-class relocations of exact functions that name another symbol than the claim at their target (step 8 of `build-and-verify.sh`) |
 | `units.json` | Compile profile per unit of the rebuilt tree (flags, compiler, include order) |
 | `queue.py` | Builds and serves the work queue; claims functions; logs attempts; keeps the lane's `difficult_functions.tsv` and `revisit_functions.tsv` |
@@ -470,8 +471,8 @@ table").
 Run once on the integration branch, after the lanes are merged into it:
 
 ```sh
-harness/landing.sh origin/develop     # rebuilds every claim, records its score, syncs the symbol table, regenerates the manifest
-git add analysis/results/matched_set.json analysis/symbols/STARFLEETOP.tsv op/manifest.tsv
+harness/landing.sh origin/develop     # rebuilds every claim, records its score, syncs the symbol table, writes the near-miss summary, regenerates the manifest
+git add analysis/results/matched_set.json analysis/results/nearmiss.tsv analysis/symbols/STARFLEETOP.tsv op/manifest.tsv
 git commit -m "chore(op): land <batch>"
 python3 -m pytest tests harness/tests && sh scripts/check.sh
 ```
@@ -482,7 +483,9 @@ from the tree), then `tools/symbols.py claim` (every claimed row takes the symbo
 made), the seed in its keep-existing mode (`analysis/scripts/seed_symbols.py`, no `--reseed`:
 empty rows are filled from exact callers that agree, evidence `callers`, existing values are
 untouched) and `tools/symbols.py check`, so an integration branch ends with the table in sync,
-then `tools/manifest.py`.
+then `python3 -m harness.lib.nearmiss --tsv` into `analysis/results/nearmiss.tsv` (written to a
+scratch file and moved into place, so a failed labelling keeps the last landing's summary and stops
+with exit 2), then `tools/manifest.py`.
 
 On a merge conflict in `analysis/symbols/STARFLEETOP.tsv`, take either side for the file and run
 `harness/landing.sh`: it rewrites every claim row and refills callee rows from the build. The one
@@ -1248,6 +1251,14 @@ fixed it> (for 0x<address>)`, in source terms. `python3 -m harness.lib.nearmiss 
 every state folder under `$SFCOP_WORK/harness/`, with the attempt and the function's label when
 that attempt started, when the attempt has a `.nearmiss.tsv`. It only reads; a line without the
 arrow or the `(for 0x...)` part is ignored.
+
+**The published summary.** `landing.sh` writes the labels of every claimed function its build
+left short of exact, contributors' as well as lanes', to `analysis/results/nearmiss.tsv`, with the
+`--tsv` columns above (`address`, `name`, `unit`, `label`, `score`, `differing`, `wrong_refs`,
+`waits`), sorted by address. It is committed with the landing, so anyone who clones sees why a
+function sits where it does without a build of their own. Only the build's own comparison goes in:
+a lane's prompts, outputs, costs and attempts stay in its state folder. The lane's own
+`nearmiss_labels.tsv` is unchanged and is still what the loop routes by.
 
 ## Proof
 
