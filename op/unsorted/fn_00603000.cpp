@@ -3,7 +3,7 @@
 #include "unsorted/fn_0042a480_object.h"
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/fn_00571a58_owner.h"
-
+inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }	// The SDK's inline tOptex destructor, as in unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp. MATCH-ONLY: the SDK declares no throw(); 0x00603d8f otherwise keeps an unwind state store. One line keeps the line numbers. HYPOTHESIS: it belongs in Common/Thread/Optex.h once every unit agrees.
 // HYPOTHESIS: the 0x1c-byte element the function appends to the wrapped vector; not recovered.
 class fn_00603c9a_entry
 {
