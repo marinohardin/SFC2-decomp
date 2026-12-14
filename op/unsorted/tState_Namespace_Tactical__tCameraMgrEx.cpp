@@ -28,4 +28,11 @@ void tCameraMgrEx::vfunction3( int arg1, int arg2 )
 	field_1d0 = (float)arg2 / (float)arg1 * ( 1.0 / g_00918a80 );
 }
 
+// FUNCTION: STARFLEETOP 0x004af618
+int tCameraMgrEx::vfunction5()
+{
+	// HYPOTHESIS: the address of a member at +0x10c, type not recovered.
+	return (int)&field_104[0x10c - 0x104];
+}
+
 }	// namespace tState_Namespace_Tactical
