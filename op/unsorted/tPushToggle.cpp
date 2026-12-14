@@ -12,3 +12,12 @@ void tPushToggle::fn_004c8f92()
 	control->field_68 |= 4;
 	control->vfunction42();
 }
+
+// FUNCTION: STARFLEETOP 0x004c8f9e
+void tPushToggle::fn_004c8f9e()
+{
+	tControl *control = (tControl *)(tVisObject *)this;
+	control->field_e0 &= ~4;
+	control->field_68 &= ~4;
+	control->vfunction42();
+}
