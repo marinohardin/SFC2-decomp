@@ -2397,7 +2397,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00442ea3	function	fn_00442ea3	tNetMsg_kGetPercentAtMark_Trigger				vtable
 0x00442ea9	function	fn_00442ea9	tNetMsg_kClearPreviousTrigger				vtable
 0x00442eaf	function	tNetMsg_kDamageSystem::mGetMap	tNetMsg_kDamageSystem	?mGetMap@tNetMsg_kDamageSystem@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
-0x00442eb5	function	tNetMsg_kDamageORHealSystem::~tNetMsg_kDamageORHealSystem	tNetMsg_kDamageORHealSystem				rtti
+0x00442eb5	function	tNetMsg_kDamageORHealSystem::~tNetMsg_kDamageORHealSystem	tNetMsg_kDamageORHealSystem	?fn_00442eb5@tNetMsg_kDamageORHealSystem@@QAEXHH@Z	claim		rtti
 0x00442f22	function	tNetMsg_kDamageORHealSystem::mGetMap	tNetMsg_kDamageORHealSystem	?mGetMap@tNetMsg_kDamageORHealSystem@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
 0x00442f28	function	fn_00442f28	tNetMsg_kDamageORHealSystem	?fn_00442f28@tNetMsg_kDamageORHealSystem@@QAEXHH@Z	claim		none
 0x00442f95	function	tNetMsg_kSetPercentage::~tNetMsg_kSetPercentage	tNetMsg_kSetPercentage				rtti
@@ -2416,7 +2416,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00443409	function	_AFX_OLESYMBOLTABLE::~_AFX_OLESYMBOLTABLE	_AFX_OLESYMBOLTABLE	??1_AFX_OLESYMBOLTABLE@@QAE@XZ	mangled		mangled
 0x00443430	function	fn_00443430					none
 0x0044347d	function	fn_0044347d					none
-0x004434c3	function	fn_004434c3					none
+0x004434c3	function	fn_004434c3		?fn_004434c3@tShipSystemManager@@QAEXHH@Z	add		none
 0x004437f8	function	fn_004437f8		?fn_004437f8@tNetMsg_kDamageORHealSystem@@QAEXHH@Z	add		none
 0x0044394c	function	fn_0044394c					none
 0x00443c73	function	fn_00443c73					none
