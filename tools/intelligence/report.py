@@ -294,7 +294,9 @@ def main():
         data = address(db,args.address)
         from passive import hints
         base = db.execute("SELECT value FROM meta WHERE name='base'").fetchone()[0]
-        prior = hints(args.db.parent,base,[args.address])
+        import published
+        prior = published.combine(hints(args.db.parent,base,[args.address]),
+                                  published.read(db,base),[args.address])
         if prior:
             data['prior_observations'] = prior[args.address]
         if args.lane_records:

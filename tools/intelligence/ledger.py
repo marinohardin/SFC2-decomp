@@ -231,6 +231,15 @@ def refresh(db, args):
             meta.pop('graph',None)
             meta.pop('decoder',None)
             meta['catalog'] = digest(CAT)
+    import published
+    summary = published.refresh(db,base)
+    if summary != meta.get('published_near'):
+        updated.append('published_near')
+        if summary:
+            meta['published_near'] = summary
+        else:
+            meta.pop('published_near',None)
+            db.execute("DELETE FROM meta WHERE name='published_near'")
     for key,loader,path in [('graph',graph,args.calls),('issues',reservations,args.issues),
                             ('history',history,args.history)]:
         if path:

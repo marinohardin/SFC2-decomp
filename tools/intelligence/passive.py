@@ -61,7 +61,9 @@ def files(build):
             lr.check(type(score) in (float,int) and 0 <= score <= 100 and
                      type(row.get('exact')) is bool, 'invalid score')
         seen[addr] = dict(path=path, stamp=stamp, digest=sha(raw), unit=row['unit'],
-                          key=token, score=score, exact=row.get('exact'), failed=bool(row.get('error')))
+                          key=token, score=score, exact=row.get('exact'), failed=bool(row.get('error')),
+                          differing=row.get('diff_count'),
+                          wrong_refs=sum(r.get('status')=='mismatch' for r in row.get('relocs') or []))
     return seen
 
 
@@ -98,6 +100,8 @@ def remember(db, stream, base, rows, hashes, labels):
         db.execute('PRAGMA application_id=1397113652')
     lr.check(app in (0,1397113652),'wrong observation database')
     db.executescript(SCHEMA)
+    db.execute("""CREATE TABLE IF NOT EXISTS borrowed_labels(
+                  build INTEGER PRIMARY KEY, publication TEXT)""")
     counts = Counter()
     groups = defaultdict(set)
     with db:
@@ -134,6 +138,9 @@ def remember(db, stream, base, rows, hashes, labels):
                     (NULL,?,?,?,?,?,?,?,?,?,?,?,?)""",
                     (stream,addr,stamp,digest,base,inputs,key,row['score'],row['exact'],
                      row['failed'],label.get('label'),lr.encode(deps)))
+                if label.get('publication'):
+                    db.execute('INSERT INTO borrowed_labels VALUES(last_insert_rowid(),?)',
+                               (label['publication'],))
                 counts['new'] += 1
             if not key:
                 counts['unkeyed'] += 1
@@ -202,18 +209,21 @@ def hints(folder, base, addresses):
     result = {}
     try:
         db.execute('BEGIN')
+        borrowed = dict(db.execute('SELECT build,publication FROM borrowed_labels')) if db.execute(
+            "SELECT 1 FROM sqlite_master WHERE name='borrowed_labels'").fetchone() else {}
         for addr in addresses:
             prior = db.execute("""SELECT b.base,b.score,b.exact,b.failed,b.label,
-                b.build_key,b.inputs,c.base,c.inputs,c.build_key,c.present,
+                b.build_key,b.inputs,c.base,c.inputs,c.build_key,c.present,b.id,
                 (SELECT count(*) FROM builds x WHERE x.address=b.address AND x.stream=b.stream
                   AND x.base=b.base AND x.inputs=b.inputs AND x.build_key=b.build_key)
                 FROM builds b LEFT JOIN current_inputs c USING(stream,address)
                 WHERE b.address=? ORDER BY b.id DESC LIMIT 3""",(addr,)).fetchall()
             items = []
-            for rev,score,exact,failed,label,key,inputs,current,source,stamp,present,n in prior:
+            for rev,score,exact,failed,label,key,inputs,current,source,stamp,present,identity,n in prior:
                 stale = not present or rev!=base or (rev,inputs,key)!=(current,source,stamp)
                 items.append(dict(base=rev,score=score,exact=exact,failed=failed,label=label,
-                                  stale=stale,possible_repeat=bool(key and n>1)))
+                                  stale=stale,possible_repeat=bool(key and n>1),
+                                  label_publication=borrowed.get(identity)))
             if items:
                 result[addr] = dict(builds=items)
     finally:
@@ -287,7 +297,14 @@ def observe(folder):
     rows = files(build)
     hashes = fingerprints(root,Tree(str(root)),rows)
     wanted = [f'0x{a:08x}' for a,r in rows.items() if not r['exact'] and not r['failed']]
-    labels = {lr.address(x['address']):x for x in nearmiss.label_addresses(wanted)} if wanted else {}
+    import published
+    public = published.available(folder,base)
+    labels = {a:public[a] for a,r in rows.items()
+              if published.reusable(public.get(a),r,hashes[r['unit']][1])}
+    reused = len(labels)
+    pending = [a for a in wanted if lr.address(a) not in labels]
+    if pending:
+        labels.update({lr.address(x['address']):x for x in nearmiss.label_addresses(pending)})
     lr.check(set(labels)==set(map(lr.address,wanted)), 'incomplete diagnostic coverage')
     lr.check(base==revision() and rows==files(build) and
              hashes==fingerprints(root,Tree(str(root)),rows),'inputs changed during refresh')
@@ -300,7 +317,8 @@ def observe(folder):
     with tempfile.NamedTemporaryFile('w',encoding='utf8',dir=folder,delete=False) as f:
         f.write(draft(base,counts,groups,headers))
     os.replace(f.name,folder/'Lane-summary.md')
-    print(lr.encode(dict(observations=counts,records=local,advisory_only=True)))
+    print(lr.encode(dict(observations=counts,records=local,advisory_only=True,
+                         published_labels=reused,local_labels=len(pending))))
 
 
 if __name__=='__main__':
