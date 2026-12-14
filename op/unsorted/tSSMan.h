@@ -4,18 +4,21 @@
 #ifndef tSSMan_h
 #define tSSMan_h 1
 
-// HYPOTHESIS: the vtable has five slots: the destructor (0x004bc959 is the scalar deleting
-// destructor) and four more, all shared stubs (0x0040c74d, then 0x00737f86 three times); their
-// types are not known. The class holds nothing but the vtable pointer (4 bytes).
+// The vtable has five slots: the destructor (0x004bc959 is the scalar deleting destructor),
+// 0x0040c74d, and three _purecall (0x00737f86) slots that tTacticalSubStateMan fills. The class
+// holds nothing but the vtable pointer (4 bytes).
+// HYPOTHESIS: 0x0040c74d takes one argument and calls slots 2, 4 and 3 of this object: the
+// current sub-state (slot 2), the one the argument names (slot 4), and switching to it (slot 3),
+// as tTacticalSubStateMan::vfunction6 (0x004bc91e) calls slots 4 and 3.
 class tSSMan
 {
 public:
 	tSSMan() {}
 	virtual ~tSSMan();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4(void *);
-	virtual void *vfunction5(int);
+	virtual void vfunction2(int);
+	virtual void *vfunction3() = 0;
+	virtual void vfunction4(void *) = 0;
+	virtual void *vfunction5(int) = 0;
 };
 
 typedef char tSSMan_size_check[ sizeof( tSSMan ) == 0x4 ? 1 : -1 ];
