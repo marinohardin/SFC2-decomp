@@ -157,3 +157,13 @@ void tShipSystemsFighter::vfunction162( short param_1 )
 {
     m82c = param_1;
 }
+
+// HYPOTHESIS: m6ec is the owning ship; the class that holds the float at +0x8b8 is not declared.
+// FUNCTION: STARFLEETOP 0x00445464
+void tShipSystemsFighter::vfunction169( int param_1 )
+{
+    if ( m6ec != 0 )
+    {
+        *(float*)((char*)m6ec + 0x8b8) = param_1 * 10;
+    }
+}
