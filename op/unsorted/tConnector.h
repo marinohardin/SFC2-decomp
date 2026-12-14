@@ -1,5 +1,5 @@
-//	tConnector.h: tConnector (RTTI, vtable 0x0079fa5c); tReconnector's first member follows
-//	at +0x2c.
+//	tConnector.h: tConnector (RTTI, vtable 0x0079fa5c, 0x28 bytes); the classes derived from it
+//	start their own members at +0x28 (tSkirmConnector's destructor, 0x00482b17).
 // Evidence:  class (original file unknown)
 
 #ifndef tConnector_h
@@ -22,8 +22,7 @@ public:
 	void fn_00482c00( tValueBase *aValue, const char *aName );
 
 	char m04[0x28 - 0x04];
-	// HYPOTHESIS: the object connected; 0x00671880 compares it with its argument and stores it.
-	void *m28;
 };
+typedef char tConnector_size_is_0x28[ sizeof( tConnector ) == 0x28 ? 1 : -1 ];
 
 #endif

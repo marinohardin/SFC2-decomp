@@ -23,6 +23,8 @@ public:
 	virtual void fn_00671900( unsigned long a, long b );
 	virtual void fn_006719e0( unsigned char a );
 
+	// HYPOTHESIS: the object connected; 0x00671880 compares it with its argument and stores it.
+	void *m28;
 	fn_004832b3_object m2c;
 };
 // The constructor (0x0047f864) writes up to the byte at +0x38; the member at +0x2c is 0x10 bytes.

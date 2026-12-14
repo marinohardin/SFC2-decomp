@@ -61,7 +61,7 @@ public:
 
 	void fn_004a282c();
 
-	char field_0x2c[0x8];  // after tConnector (0x2c bytes); the first member starts at 0x34
+	char field_0x2c[0x8];  // after tPlayerShadow (0x2c bytes); the first member starts at 0x34
 	tShadowFloat field_0x34;
 	tShadowFloat field_0x40;
 	tShadowDragBar field_0x4c;

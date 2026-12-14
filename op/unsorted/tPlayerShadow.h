@@ -41,6 +41,9 @@ public:
 	virtual void vfunction24(void *aObject) = 0;
 	virtual void vfunction25(void *aObject) = 0;
 	virtual void vfunction26() = 0;
+
+	// HYPOTHESIS: the member at +0x28, first after tConnector's; tActualPlayer's members follow.
+	void *m28;
 };
 
 #endif	// tPlayerShadow_h

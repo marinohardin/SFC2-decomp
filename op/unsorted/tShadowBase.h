@@ -121,6 +121,9 @@ class tShadowShip : public tConnector
 {
 public:
 	tShadowShip() {}
+	// HYPOTHESIS: the ship's object at +0x28, first after tConnector's: tShadowTarget's members
+	// store it and read its fields (0x004a96c5).
+	void *m28;
 	virtual long vfunction4() = 0;
 	virtual long vfunction5() = 0;
 	virtual void vfunction6( long param_1 ) = 0;
