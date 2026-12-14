@@ -136,6 +136,7 @@ class tAITractorOfficer : public tAIOfficer, public tExtraEnergyRequest
 public:
 	tAITractorOfficer(int aShipID);
 	virtual void vfunction6();
+	virtual void vfunction7();
 	virtual bool fn_005240fa(float amount);
 };
 class tAIRepairOfficer : public tAIOfficer

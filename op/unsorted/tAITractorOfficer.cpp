@@ -20,3 +20,10 @@ void tAITractorOfficer::vfunction6()
 	// HYPOTHESIS: the flag is a byte; only this store of it is known.
 	reinterpret_cast<char *>(this)[0x30] = 1;
 }
+
+// FUNCTION: STARFLEETOP 0x0051b713
+void tAITractorOfficer::vfunction7()
+{
+	// MATCH-ONLY: the flag that vfunction6 sets, not declared yet (see there).
+	reinterpret_cast<char *>(this)[0x30] = 0;
+}
