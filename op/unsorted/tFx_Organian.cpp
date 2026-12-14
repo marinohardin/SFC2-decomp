@@ -1,9 +1,4 @@
-// HYPOTHESIS: the base tFx_Base has no header, so it is left out here.
-class tFx_Organian
-{
-public:
-	virtual float vfunction14();
-};
+#include "unsorted/tFx_Organian.h"
 
 // HYPOTHESIS: a float global at this address, not a literal.
 extern float g_007aa800;

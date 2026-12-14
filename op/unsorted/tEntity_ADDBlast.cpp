@@ -1,23 +1,7 @@
 //	tEntity_ADDBlast.cpp: tEntity_ADDBlast, an ADD blast entity.
 
 #include "unsorted/tEntity.h"
-
-// HYPOTHESIS: the objects at +0x90 and +0x94 are tFx_ADDBlast (a class in the exe), declared only
-// with the slots the destructor below calls; slot 10 is its release call.
-class tFx_ADDBlast
-{
-public:
-	virtual ~tFx_ADDBlast();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-};
+#include "unsorted/tFx_ADDBlast.h"
 
 // HYPOTHESIS: the base is tEntity, or a class between them; only the members this unit's matched
 // functions need are declared.

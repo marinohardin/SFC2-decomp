@@ -1,24 +1,7 @@
 //	tEntity_Astral_Organian.cpp: tEntity_Astral_Organian, an astral entity.
 
 #include "Source/entity/entity_physical.h"
-
-// HYPOTHESIS: the effect object the entity keeps is the exe's tFx_Organian; only the slots up
-// to the one called (offset 0x24) are declared, and its base, tFx_Base, is left out because it
-// is declared only inside another unit.
-class tFx_Organian
-{
-public:
-	virtual ~tFx_Organian();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-};
+#include "unsorted/tFx_Organian.h"
 
 // HYPOTHESIS: the original derives this class from tEntity_Astral, whose inline destructor
 // shows in 0x004118d6 (the second virtual table store, 0x0079609c); that class is declared only
