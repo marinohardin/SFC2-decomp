@@ -40,6 +40,9 @@ class tEntity_DirectFire : public tEntity_Weapon
 public:
 	tEntity_DirectFire();
 
+	// Overrides tEntity's slot 18; 0x0041cae2 returns 9.
+	virtual int vfunction18();
+
 	char field_0x248[0x268 - 0x248];
 };
 
