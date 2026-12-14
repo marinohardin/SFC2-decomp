@@ -5381,7 +5381,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c07d8	function	tDragBar::tDragBar	tDragBar				rtti
 0x004c0850	function	fn_004c0850	tVisStateObject				vtable
 0x004c0857	function	fn_004c0857	tVisStateObject				vtable
-0x004c0861	function	tControl::~tControl	tControl				rtti
+0x004c0861	function	tControl::~tControl	tControl	??1tControl@@UAE@XZ	claim		rtti
 0x004c086c	function	tControl::~tControl	tControl				rtti
 0x004c08bf	function	tVisStateObject::~tVisStateObject	tVisStateObject				rtti
 0x004c08f9	function	fn_004c08f9	tControl				vtable
@@ -5392,7 +5392,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c0935	function	fn_004c0935	tControl				vtable
 0x004c0942	function	fn_004c0942	tControl				vtable
 0x004c095a	function	fn_004c095a	tControl				vtable
-0x004c096f	function	tControl::scalar_deleting_destructor	tControl				rtti
+0x004c096f	function	tControl::scalar_deleting_destructor	tControl	??_GtControl@@UAEPAXI@Z	claim		rtti
 0x004c098b	function	fn_004c098b	tDragBar				vtable
 0x004c0993	function	fn_004c0993	tDragBar				vtable
 0x004c09a1	function	fn_004c09a1	tDragBar				vtable

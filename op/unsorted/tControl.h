@@ -44,6 +44,7 @@ public:
 	void fn_00685f10( tPoint pt );
 	void fn_00685f40();
 	void fn_00685f80();
+	void fn_00686060();	// HYPOTHESIS: a member of tControl; the destructor calls it first
 
 	int field_70;	// slot 20 (0x004c08f9) returns it, slot 21 (0x004c08fd) sets it; tPushBtnBase sets 1 while pressed
 	// The control's state machine (tVisGroup.h): slot 30 (0x004c095a) calls 0x0067f400 on it, slot 38
