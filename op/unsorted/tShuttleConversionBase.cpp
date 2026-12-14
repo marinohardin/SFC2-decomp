@@ -12,3 +12,9 @@ tShuttleConversionBase::tShuttleConversionBase( tEntity *pEntity, long n )
 	field_14 = 0;
 	field_16 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x004a9fb1
+unsigned short tShuttleConversionBase::vfunction9()
+{
+	return field_16;
+}
