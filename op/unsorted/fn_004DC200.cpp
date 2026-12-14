@@ -10,6 +10,7 @@
 
 #include "unsorted/tESG2.h"
 #include "unsorted/tEntity.h"
+#include "unsorted/tAntiDroneRack.h"
 
 extern tEntity *g_008e1090[];
 
@@ -103,4 +104,11 @@ void tESG2::fn_004dc734()
             field_490[i] = 0.0f;
         }
     }
+}
+
+// HYPOTHESIS: tESG2's slot 142 holds this body too (the linker folded the two).
+// FUNCTION: STARFLEETOP 0x004dc7da
+float tAntiDroneRack::vfunction142(char, unsigned char)
+{
+	return 0.0f;
 }

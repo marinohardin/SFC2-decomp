@@ -18,6 +18,7 @@ public:
 	virtual float vfunction79();
 	virtual void vfunction102();
 	virtual float vfunction118(unsigned char param_1);
+	virtual float vfunction142(char param_1, unsigned char param_2);	// 0x004dc7da
 
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x470 - 0x14c];
