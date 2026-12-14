@@ -6730,7 +6730,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004df817	function	fn_004df817	tHeavyDisruptorTube	?vfunction65@tHeavyDisruptorTube@@UAEXD@Z	claim		none
 0x004df88b	function	fn_004df88b	tHeavyDisruptorTube	?vfunction142@tHeavyDisruptorTube@@UAEMDE@Z	claim		none
 0x004df8e4	function	fn_004df8e4	tHeavyDisruptorTube	?vfunction143@tHeavyDisruptorTube@@UAEMDE@Z	claim		none
-0x004df93d	function	fn_004df93d	tESGLance				vtable
+0x004df93d	function	fn_004df93d	tESGLance	?vfunction134@tESGLance@@UAE_NXZ	claim		vtable
 0x004df961	function	fn_004df961	tHeavyDisruptorTube	?vfunction114@tHeavyDisruptorTube@@UAEMEHH@Z	claim		none
 0x004df9d6	function	fn_004df9d6	tHeavyDisruptorTube	?vfunction116@tHeavyDisruptorTube@@UAEME@Z	claim		none
 0x004dfa17	function	fn_004dfa17	tHeavyDisruptorTube	?vfunction118@tHeavyDisruptorTube@@UAEME@Z	claim		none
