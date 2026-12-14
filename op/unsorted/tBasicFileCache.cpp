@@ -90,3 +90,28 @@ unsigned long tBasicFileCache::mFileSize( void )
 	}
 	return size;
 }
+
+// FUNCTION: STARFLEETOP 0x0050bc96
+unsigned char tBasicFileCache::mSeekSet( long position )
+{
+	char *block = (char *) field_0004;
+	long start = position;
+	for ( ;; )
+	{
+		if ( !block )
+		{
+			return 0;
+		}
+		unsigned long used = *(unsigned long *)( block + 0x04 );
+		if ( (unsigned long) position <= used )
+		{
+			break;
+		}
+		block = *(char **)( block + 0x10 );
+		position -= used;
+	}
+	field_0008 = block;
+	field_000c = position;
+	field_0010 = start;
+	return 1;
+}
