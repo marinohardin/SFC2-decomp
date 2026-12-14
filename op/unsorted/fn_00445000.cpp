@@ -32,3 +32,9 @@ float tShipSystemsFighter::vfunction113()
 {
     return m18;
 }
+
+// FUNCTION: STARFLEETOP 0x0044506d
+void tShipSystemsFighter::vfunction114( float param_1 )
+{
+    m18.vfunction3( param_1 );
+}
