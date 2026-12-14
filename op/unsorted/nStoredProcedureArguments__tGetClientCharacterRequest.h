@@ -11,6 +11,7 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tAddressMgr.h"
 #include "Common/Database/DatabaseID.h"
+#include <vector>
 
 namespace nStoredProcedureArguments
 {
@@ -28,22 +29,15 @@ namespace nStoredProcedureArguments
 		virtual	void StreamIn( nDataStore::tInput& input );
 
 	protected:
-		// HYPOTHESIS: a 0x14-byte streamable member at +0x18 with destructor 0x0053d691; its
-		// type is not recovered.
-		class tMember : public nDataStore::tStreamable
-		{
-		public:
-			virtual ~tMember();
-			virtual	void StreamOut( nDataStore::tOutput& output ) const;
-			virtual	void StreamIn( nDataStore::tInput& input );
-
-		protected:
-			int8u field_0c[0x8];
-		};
-
-		tMember field_18;
+		// The default constructor 0x00553d3b clears a vector at +0x18 (the allocator byte, then
+		// three pointers), whose destructor 0x0053d691 is ~vector<tID>; StreamOut 0x00553e9c
+		// writes it with 0x0053d6fe, then pushes the byte at +0x28.
+		std::vector<nDatabase::tID> field_18;
+		bool field_28;	// HYPOTHESIS: the flag the callers pass as 0 or 1; one byte by StreamOut.
 	};
 
 };
+
+typedef char nStoredProcedureArguments_tGetClientCharacterRequest_size_is_0x2c[ sizeof( nStoredProcedureArguments::tGetClientCharacterRequest ) == 0x2c ? 1 : -1 ];
 
 #endif
