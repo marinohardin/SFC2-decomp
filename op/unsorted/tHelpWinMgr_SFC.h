@@ -1,0 +1,77 @@
+//	tHelpWinMgr_SFC.h: tHelpWinMgr_SFC, the help window manager, with its frame and browser.
+// Evidence:  class (RTTI: tHelpWinMgr_SFC is a tHelpWinMgr_Base, vftables 0x007a37f8 and
+// 0x007a3818; tHelpWinMgr_SFC::tFrame is a tObjBase, vftable 0x007a38ec;
+// tHelpWinMgr_SFC::tMyBrowser is a tBrowser, vftable 0x007a3838; original file unknown)
+
+#ifndef tHelpWinMgr_SFC_h
+#define tHelpWinMgr_SFC_h 1
+
+#include "Tiger/tstring.h"
+#include "unsorted/tVisObject.h"
+#include "unsorted/tBrowser.h"
+
+// HYPOTHESIS: the member names, types and the buffer size; the base holds no data.
+class tHelpWinMgr_Base
+{
+public:
+    virtual ~tHelpWinMgr_Base() {}
+};
+
+class tHelpWinMgr_SFC : public tHelpWinMgr_Base
+{
+public:
+    // The browser the frame holds: 0x004c56d1 allocates 0xb4 bytes, runs tBrowser's
+    // constructor and stores this class's vftable. Its destructor 0x004c578b is a jump to
+    // tBrowser's (0x0068b050); its deleting destructor is 0x004c576f.
+    class tMyBrowser : public tBrowser
+    {
+    public:
+        virtual ~tMyBrowser();
+        // 0x004c56b9: hands the four values on to tObjBase's slot 9 (0x0067cc70).
+        virtual void vfunction9( short left, short top, short right, short bottom );
+        // 0x004c5744: assigns the string to the one at +0x68.
+        virtual void vfunction24( const tString &s );
+        // HYPOTHESIS: 0x004c5615 (two arguments); tFrame's 0x004c5af7 calls it on its browser
+        // with its first argument and a rectangle 300 wide.
+        void fn_004c5615( int param_1, const tRect *rect );
+    };
+
+    // The frame the browser is shown in. Object size 0x68 (the analysis's estimate; the
+    // constructor sets +0x60 and +0x64).
+    class tFrame : public tObjBase
+    {
+    public:
+        // 0x004c56d1 (ret 4): keeps the value given at +0x64, creates the browser, keeps it at
+        // +0x60 and makes it a child (slot 5, 0x0067d4d0).
+        tFrame( int param_1 );
+        virtual ~tFrame();	// 0x004c5790; the deleting form is 0x004c5753
+        virtual void vfunction8( const tRect *area );	// 0x004c57d4
+        virtual bool vfunction31( c_tListBox_Base_Event *event );	// 0x004c5b33
+        virtual tRect vfunction34( tRect r );	// 0x004c59f9
+        // HYPOTHESIS: 0x004c5ad6 hands the rectangle's four corners to slot 9 (+0x20), which
+        // tObjBase declares with short arguments; the pushes are movsx of each word.
+        void fn_004c5ad6( const tRect *rect );
+        // HYPOTHESIS: 0x004c5af7 (three arguments): builds a rectangle from the second and
+        // third (left = second - 150, 300 wide) and calls the browser's fn_004c5615 with the
+        // first and the rectangle.
+        void fn_004c5af7( int param_1, int param_2, int param_3 );
+
+        tMyBrowser *field_60;
+        int field_64;
+    };
+
+    tHelpWinMgr_SFC();
+    virtual ~tHelpWinMgr_SFC();
+    // HYPOTHESIS: the signature and the vtable slot; the class's other virtuals are not declared.
+    virtual void fn_004c533a();
+
+    long m04;
+    long m08;
+    char m0c;
+    char m0d[260];
+};
+
+typedef char tHelpWinMgr_SFC_tFrame_size_is_0x68[ sizeof( tHelpWinMgr_SFC::tFrame ) == 0x68 ? 1 : -1 ];
+typedef char tHelpWinMgr_SFC_tMyBrowser_size_is_0xb4[ sizeof( tHelpWinMgr_SFC::tMyBrowser ) == 0xb4 ? 1 : -1 ];
+
+#endif	// tHelpWinMgr_SFC_h
