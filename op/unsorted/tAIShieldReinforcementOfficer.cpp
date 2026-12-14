@@ -49,3 +49,15 @@ long __stdcall fn_0051ac5b(long facing)
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0051ac91
+float tAIShieldReinforcementOfficer::vfunction3_for_tExtraEnergyRequest()
+{
+	// MATCH-ONLY: the member at +0x1c, read by offset, for the reason given in the destructor.
+	// HYPOTHESIS: the type; only its test against zero is seen.
+	if (*(int *)((char *)this + 0x1c))
+	{
+		return 1.0f;
+	}
+	return 0.0f;
+}
