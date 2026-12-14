@@ -3,6 +3,8 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+#include <sstream>
+
 // FUNCTION: STARFLEETOP 0x00541618
 tTurn::tTurn()
 {
@@ -23,4 +25,12 @@ void tTurn::StreamIn( nDataStore::tInput& input )
 	tDatabaseObject::StreamIn( input );
 
 	input >> (int32s&)fField48;
+}
+
+// FUNCTION: STARFLEETOP 0x00541670
+void tTurn::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
+{
+	tDatabaseObject::SQLFillInsertStream( SQL );
+
+	*SQL << fField48 << " )";
 }
