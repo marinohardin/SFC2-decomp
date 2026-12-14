@@ -5462,8 +5462,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c1ab0	function	fn_004c1ab0	tDropList				vtable
 0x004c1b21	function	fn_004c1b21					none
 0x004c1d5f	function	fn_004c1d5f		??0tPoint@@QAE@ABU0@@Z	callers		none
-0x004c1d76	function	fn_004c1d76					none
-0x004c1dcb	function	fn_004c1dcb					none
+0x004c1d76	function	fn_004c1d76		?fn_004c1d76@tDropList@@QAEXXZ	add		none
+0x004c1dcb	function	fn_004c1dcb		?fn_004c1dcb@tDropList@@QAEXH@Z	claim		none
 0x004c1e05	function	fn_004c1e05	tDropList				vtable
 0x004c1ef5	function	tDropItem::~tDropItem	tDropItem				rtti
 0x004c2095	function	fn_004c2095					none
