@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tPlayerRelayC.cpp
-// Functions: 0x005ff9d4 to 0x005ffa02, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tPlayerRelayCCreator.h"
+
+// FUNCTION: STARFLEETOP 0x005ff9d4
+tPlayerRelayC::tPlayerRelayC()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005ff9e6
+// FUNCTION: STARFLEETOP 0x005ffa02
+tPlayerRelayC::~tPlayerRelayC()
+{
+	field_b8.Enter();
+	field_b8.Leave();
+}

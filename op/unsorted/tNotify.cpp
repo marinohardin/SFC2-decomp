@@ -5,6 +5,25 @@
 
 #include "Common/BaseTypes.h"
 #include "unsorted/tNotify.h"
+
+// FUNCTION: STARFLEETOP 0x005475fa
+// FUNCTION: STARFLEETOP 0x00547687
+tNotify::~tNotify()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00547a10
+const char* tNotify::SQLTableName() const
+{
+	return "Notify";
+}
+
+// FUNCTION: STARFLEETOP 0x00547a16
+const char* tNotify::SQLFieldNames() const
+{
+	return " ( ID, Locked, LockID, Category, NotifyEvent, ExtraID, NameToNotifySize, NameToNotify, DataID ) ";
+}
+
 // HYPOTHESIS: a byte getter of a class that is not identified (no vtable slot, no caller
 // recorded), so it is written as a __fastcall function taking the object; the original was
 // probably an inline member emitted out of line.

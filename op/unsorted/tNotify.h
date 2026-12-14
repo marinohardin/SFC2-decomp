@@ -5,6 +5,7 @@
 #define tNotify_h
 
 #include "Common/Database/DatabaseObject.h"
+#include "unsorted/nSwitch__tUniqueName.h"
 
 // The class and its base are the exe's RTTI (tNotify, nDatabase::tQuery<tNotify>). The
 // overrides are its vtables 0x007b0cf4 (tAllocatedClass's, slots 5 to 8) and 0x007b0ce4
@@ -29,12 +30,12 @@ public:
 	// HYPOTHESIS: the members are placed only by the getters in this class's unit (0x00547a20
 	// reads the byte at +0x4c, 0x00547a24 returns the address of +0x54, 0x00547a28 reads the
 	// word at +0x84), if they are this class's; the size by the query 0x0056fefb, which steps
-	// back one element of a vector of them.
+	// back one element of a vector of them. The destructor 0x00547687 destroys a
+	// nSwitch::tUniqueName at +0x54, which runs to the end of the object (size 0x34).
 	int8u	field_48[0x4c - 0x48];
 	int8u	field_4c;
 	int8u	field_4d[0x54 - 0x4d];
-	int8u	field_54[0x84 - 0x54];
-	int32u	field_84;
+	nSwitch::tUniqueName	field_54;
 };
 
 typedef char tNotify_size_is_0x88[sizeof(tNotify) == 0x88 ? 1 : -1];

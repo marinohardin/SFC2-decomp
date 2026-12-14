@@ -9,6 +9,8 @@
 #if !defined( tMapRelayS_h )
 #define tMapRelayS_h
 
+#include "Common/Object.h"
+#include "Common/SmartPtr.h"
 #include "unsorted/tRelay.h"
 
 namespace nAsyncMapProcedures { class tCreateBaseAIs; }
@@ -42,6 +44,16 @@ class tMemberCallback_fn_005c1894;
 class tMemberCallback_fn_005c18d7;
 class tMemberCallback_fn_005c191b;
 class tMemberCallback_fn_005c195f;
+
+// HYPOTHESIS: the member at tMapRelayS +0xdc. Its destructor is the empty body at 0x005d80e0,
+// which the linker shares among classes, so the class is not recovered; its size is what is left
+// of tMapRelayS.
+class fn_005c19a3_Object {
+public:
+	~fn_005c19a3_Object();
+
+	int32u	field_00;
+};
 
 class tMapRelayS : public tRelay {
 public:
@@ -85,13 +97,15 @@ public:
 
 	// +0xd0: not recovered.
 	int32u	field_d0;
-	// +0xd4: the pointer every factory above passes to the object it builds.
-	void*	m_d4;
-	// +0xd8: not recovered.
-	int32u	field_d8;
-	// HYPOTHESIS: fn_005c19a3 returns the address of +0xdc under the optex, so a member starts
-	// there (the class recovery's 0xdc bytes stop short of it); its type and size are not known.
-	int32u	field_dc;
+	// +0xd4: the pointer every factory above passes to the object it builds; the destructor
+	// deletes it through slot 0 under the optex.
+	// HYPOTHESIS: a tObject. Only the virtual destructor in slot 0 is evidence.
+	tObject*	m_d4;
+	// +0xd8: the destructor releases a tRefCount at +0xc of the pointee, where
+	// nSwitch::tAddress has it. HYPOTHESIS: the pointee is an address.
+	tSmartPtr<nSwitch::tAddress>	field_d8;
+	// +0xdc: fn_005c19a3 returns its address under the optex.
+	fn_005c19a3_Object	field_dc;
 };
 
 typedef char tMapRelayS_size_is_0xe0[sizeof(tMapRelayS) == 0xe0 ? 1 : -1];
