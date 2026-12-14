@@ -156,7 +156,7 @@ public:
     virtual void vfunction133() = 0;
     // HYPOTHESIS: the return type; tShipSystemsExt returns a float member.
     virtual float vfunction134() = 0;
-    virtual void vfunction135() = 0;
+    virtual float vfunction135() = 0;
     virtual float vfunction136() = 0;
     virtual void vfunction137() = 0;
     virtual float vfunction138() = 0;

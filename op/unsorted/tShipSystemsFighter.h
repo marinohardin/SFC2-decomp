@@ -148,7 +148,7 @@ public:
     virtual float vfunction132();
     virtual void vfunction133();
     virtual float vfunction134();
-    virtual void vfunction135();
+    virtual float vfunction135();
     virtual float vfunction136();
     virtual void vfunction137();
     virtual float vfunction138();

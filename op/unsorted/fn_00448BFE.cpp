@@ -17,3 +17,9 @@ float tShipSystemsFighter::vfunction122()
 {
     return vfunction118();
 }
+
+// FUNCTION: STARFLEETOP 0x00448c0e
+float tShipSystemsExt::vfunction135()
+{
+    return vfunction134();
+}
