@@ -250,10 +250,14 @@ public:
 	virtual void vfunction15( int arg1 ) = 0;				// slot 14
 	virtual int vfunction16() = 0;							// slot 15
 	virtual void vfunction17( int arg1 ) = 0;				// slot 16
-	unsigned char field_04[0x30 - 0x04];
+	unsigned char field_04[0x2c - 0x04];
+	// HYPOTHESIS: the active camera: slot 7 (0x004af64f) copies it from field_30.
+	tCamera *field_2c;
 	// HYPOTHESIS: the cameras: tCameraMgrEx's slot 1 (0x004af2f0) calls slot 1 of each non-null one.
 	tCamera *field_30[6];
-	unsigned char field_48[0x50 - 0x48];
+	// HYPOTHESIS: the index of the active camera (0x004af64f).
+	int field_48;
+	unsigned char field_4c[0x50 - 0x4c];
 };
 typedef char tCameraMgr_size_is_0x50[ sizeof( tCameraMgr ) == 0x50 ? 1 : -1 ];
 
@@ -345,12 +349,30 @@ inline tCamera_TopDownOrthographic::~tCamera_TopDownOrthographic()
 }
 
 // HYPOTHESIS: the class of the camera manager's member at +0x16c; its name, layout and argument
-// type are not recovered. Only slot 11 (0x004af6d0) shows it, by the call to 0x004adde5.
+// type are not recovered. Slot 11 (0x004af6d0) calls 0x004adde5 on it. Slot 7 (0x004af64f)
+// resets the listed members inline; the reset's name is this project's own.
 class fn_004adde5_Object
 {
 public:
 	void fn_004adde5( int arg1 );
+	void Reset();
+	float field_00;
+	float field_04;
+	unsigned char field_08[0x14 - 0x08];
+	int field_14;
+	int field_18;
+	bool field_1c;
+	unsigned char field_1d[0x20 - 0x1d];
 };
+
+inline void fn_004adde5_Object::Reset()
+{
+	field_00 = 0.0f;
+	field_14 = 0;
+	field_18 = 0;
+	field_04 = 0.0f;
+	field_1c = false;
+}
 
 // The camera manager (RTTI). Constructor 0x004aefd4, deleting destructor 0x004af2d4; one static
 // object at 0x00918890. Its destructor 0x004add41 resets five cameras at +0x50, +0x60, +0x8c,
@@ -391,13 +413,10 @@ public:
 	bool field_168;
 	unsigned char field_169[0x16c - 0x169];
 	fn_004adde5_Object field_16c;
-	unsigned char field_16d[0x18c - 0x16d];
 	// HYPOTHESIS: a second object of the same class, known only from slot 12 (0x004af6e2).
 	fn_004adde5_Object field_18c;
-	unsigned char field_18d[0x1ac - 0x18d];
 	// HYPOTHESIS: a third object of the same class, known only from slot 13 (0x004af6f4).
 	fn_004adde5_Object field_1ac;
-	unsigned char field_1ad[0x1cc - 0x1ad];
 	// HYPOTHESIS: a flag, known only from slot 9 (0x004af6b8), which stores it.
 	bool field_1cc;
 	unsigned char field_1cd[0x1d0 - 0x1cd];

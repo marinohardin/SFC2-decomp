@@ -68,6 +68,19 @@ bool tCameraMgrEx::vfunction7( tPoint3 *arg1 )
 	return field_168;
 }
 
+// FUNCTION: STARFLEETOP 0x004af64f
+void tCameraMgrEx::vfunction8( int arg1 )
+{
+	if ( arg1 >= 0 && arg1 < 6 && arg1 != field_48 )
+	{
+		field_48 = arg1;
+		field_2c = field_30[arg1];
+		field_16c.Reset();
+		field_18c.Reset();
+		field_1ac.Reset();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004af6b8
 void tCameraMgrEx::vfunction10( bool arg1 )
 {
