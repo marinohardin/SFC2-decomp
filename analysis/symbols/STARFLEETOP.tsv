@@ -4349,12 +4349,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048ddeb	function	fn_0048ddeb	t2DMapPanel				vtable
 0x0048de82	function	fn_0048de82	t2DMapPanel				vtable
 0x0048dee8	function	fn_0048dee8					none
-0x0048df23	function	tShuttleConversionPanel::tShuttleConversionPanel	tShuttleConversionPanel				rtti
+0x0048df23	function	tShuttleConversionPanel::tShuttleConversionPanel	tShuttleConversionPanel	??0tShuttleConversionPanel@@QAE@XZ	claim		rtti
 0x0048df8a	function	tShuttleConversionPanel::scalar_deleting_destructor	tShuttleConversionPanel				rtti
 0x0048dfa6	function	tShuttleConversionPanel::~tShuttleConversionPanel	tShuttleConversionPanel				rtti
 0x0048e05c	function	fn_0048e05c	tShuttleConversionPanel				vtable
 0x0048e1fa	function	fn_0048e1fa					none
-0x0048e20c	function	fn_0048e20c					none
+0x0048e20c	function	fn_0048e20c		?fn_0048e20c@tShuttleConversionPanel@@QAEXXZ	add		none
 0x0048e301	function	fn_0048e301	tShuttleConversionPanel				vtable
 0x0048e372	function	fn_0048e372					none
 0x0048e7be	function	tShuttleConversionEntry::tShuttleConversionEntry	tShuttleConversionEntry				rtti
