@@ -4959,7 +4959,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004af2cd	function	tState_Namespace_Tactical::tCamera::~tCamera	tState_Namespace_Tactical::tCamera				rtti
 0x004af2d4	function	tState_Namespace_Tactical::tCameraMgrEx::scalar_deleting_destructor	tState_Namespace_Tactical::tCameraMgrEx				rtti
 0x004af2f0	function	fn_004af2f0	tState_Namespace_Tactical::tCameraMgrEx				vtable
-0x004af347	function	fn_004af347	tState_Namespace_Tactical::tCameraMgrEx				vtable
+0x004af347	function	fn_004af347	tState_Namespace_Tactical::tCameraMgrEx	?vfunction15@tCameraMgrEx@tState_Namespace_Tactical@@UAEXH@Z	claim		vtable
 0x004af354	function	fn_004af354	tState_Namespace_Tactical::tCameraMgrEx				vtable
 0x004af35b	function	fn_004af35b	tState_Namespace_Tactical::tCameraMgrEx				vtable
 0x004af384	function	fn_004af384	tState_Namespace_Tactical::tCameraMgrEx				vtable

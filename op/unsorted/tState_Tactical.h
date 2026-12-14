@@ -374,9 +374,12 @@ public:
 	tCamera_ReverseOverTheShoulder field_c8;
 	unsigned char field_d8[0xf4 - 0xd8];
 	tCamera_TopDownOrthographic field_f4;
+	unsigned char field_104[0x1e8 - 0x104];
+	// HYPOTHESIS: a 4-byte value of unknown type: slot 14 (0x004af347) stores its argument here.
+	int field_1e8;
 };
-// HYPOTHESIS: the declared layout ends with the last camera; the size is not confirmed.
-typedef char tCameraMgrEx_size_is_0x104[ sizeof( tCameraMgrEx ) == 0x104 ? 1 : -1 ];
+// HYPOTHESIS: the declared layout ends with the last member a slot uses; the size is not confirmed.
+typedef char tCameraMgrEx_size_is_0x1ec[ sizeof( tCameraMgrEx ) == 0x1ec ? 1 : -1 ];
 
 }	// namespace tState_Namespace_Tactical
 
