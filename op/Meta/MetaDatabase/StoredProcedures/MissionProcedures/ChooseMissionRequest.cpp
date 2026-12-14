@@ -4,27 +4,27 @@
 #include "Common/DataStore/Streamable.h"
 #include "Common/Exceptions/Validate.h"
 
-#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ChooseMissionRequest.h"
 
-#include <vector>
+// The classes are in ChooseMissionRequest.h; empty lines keep the line numbers. The elements
+// stream through the vector operator>> emitted at 0x00550150.
 
-// HYPOTHESIS: the class layout below is reconstructed from the function's accesses only.
-class tChooseMissionRequest : public nSwitch::tRequestWithResponse
-{
-public:
-	// HYPOTHESIS: the elements stream through the vector operator>> emitted at 0x00550150.
-	class tMissionSelection : public nDataStore::tStreamable
-	{
-	public:
-		virtual void StreamOut( nDataStore::tOutput& output ) const;
-		virtual void StreamIn( nDataStore::tInput& input );
-	};
+using namespace nStoredProcedureArguments;
 
-	virtual void vfunction3( nDataStore::tInput& input );
-	std::vector< tMissionSelection > fSelections;
-	int32u fValue;
-	bool fFlag;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054ffe5
 void tChooseMissionRequest::vfunction3( nDataStore::tInput& input )
