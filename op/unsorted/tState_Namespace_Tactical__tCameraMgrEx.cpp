@@ -9,6 +9,25 @@ extern double g_00918a80;
 namespace tState_Namespace_Tactical
 {
 
+// FUNCTION: STARFLEETOP 0x004af2f0
+void tCameraMgrEx::vfunction2( int arg1 )
+{
+	for ( int i = 0; i < 6; i++ )
+	{
+		if ( field_30[i] )
+		{
+			field_30[i]->vfunction2();
+		}
+	}
+	vfunction8( arg1 );
+	field_1d8 = 0;
+	field_1dc = 0;
+	field_1e0 = -1;
+	field_1e4 = -1;
+	field_1e8 = -1;
+	field_1cc = true;
+}
+
 // FUNCTION: STARFLEETOP 0x004af347
 void tCameraMgrEx::vfunction15( int arg1 )
 {

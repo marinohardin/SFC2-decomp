@@ -250,7 +250,10 @@ public:
 	virtual void vfunction15( int arg1 ) = 0;				// slot 14
 	virtual int vfunction16() = 0;							// slot 15
 	virtual void vfunction17( int arg1 ) = 0;				// slot 16
-	unsigned char field_04[0x50 - 0x04];
+	unsigned char field_04[0x30 - 0x04];
+	// HYPOTHESIS: the cameras: tCameraMgrEx's slot 1 (0x004af2f0) calls slot 1 of each non-null one.
+	tCamera *field_30[6];
+	unsigned char field_48[0x50 - 0x48];
 };
 typedef char tCameraMgr_size_is_0x50[ sizeof( tCameraMgr ) == 0x50 ? 1 : -1 ];
 
@@ -401,7 +404,11 @@ public:
 	// HYPOTHESIS: two floats, known only from slot 2 (0x004af35b), which stores both.
 	float field_1d0;
 	float field_1d4;
-	unsigned char field_1d8[0x1e8 - 0x1d8];
+	// HYPOTHESIS: four ints, known only from slot 1 (0x004af2f0), which resets them.
+	int field_1d8;
+	int field_1dc;
+	int field_1e0;
+	int field_1e4;
 	// HYPOTHESIS: a 4-byte value of unknown type: slot 14 (0x004af347) stores its argument here.
 	int field_1e8;
 };
