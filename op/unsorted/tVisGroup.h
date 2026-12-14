@@ -117,6 +117,9 @@ public:
 	// whether the machine handled it.
 	bool fn_0067f010( tVisGroup *group, int *data );
 	void fn_0067f090( tVisGroup *group, int param_2, int param_3 );
+	// HYPOTHESIS: takes the group as fn_0067f090 does; tControl's slot 29 (0x004c095a) calls it
+	// on its +0x74 with itself.
+	void fn_0067f400( tVisGroup *group );
 
 	c_tMachine_Field04	field_04;
 	int	field_54;

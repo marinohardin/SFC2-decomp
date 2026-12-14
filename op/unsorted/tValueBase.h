@@ -29,6 +29,10 @@ public:
 	// (fn_004a68e2).
 	void fn_00671410( tNotifiee *aNotifiee );
 	void fn_00671300( tNotifiee *aNotifiee );
+	// HYPOTHESIS: a member of tNotifier, next to the ones above: tGameSpeedBar's destructor
+	// (0x004c0d44) calls it, with no argument, on its tValue<long> and on a tMinMaxFloat global
+	// before unregistering the name (0x004d35bf).
+	void fn_00671520();
 
 	std::set<tNotifiee *> m04;
 };
