@@ -6642,7 +6642,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dc7e3	function	fn_004dc7e3	tESG2	?vfunction143@tESG2@@UAEMDE@Z	claim		vtable
 0x004dc834	function	fn_004dc834	tESG2	?vfunction135@tESG2@@UAEME@Z	claim		vtable
 0x004dc8b4	function	fn_004dc8b4	tESG2	?vfunction80@tESG2@@UAEXXZ	claim		vtable
-0x004dc8d0	function	fn_004dc8d0	tESG2				vtable
+0x004dc8d0	function	fn_004dc8d0	tESG2	?vfunction114@tESG2@@UAEMEHH@Z	claim		vtable
 0x004dc9a9	function	fn_004dc9a9	tESG2	?vfunction116@tESG2@@UAEME@Z	claim		vtable
 0x004dc9bc	function	fn_004dc9bc	tESG2	?vfunction151@tESG2@@UAEHXZ	claim		vtable
 0x004dc9df	function	fn_004dc9df		?fn_004dc9df@tESG2@@QAEHXZ	claim		none

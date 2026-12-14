@@ -43,6 +43,46 @@ void tESG2::vfunction80()
 	((tShipSystems *)field_2c)->vfunction129(field_38);
 }
 
+// HYPOTHESIS: a table of five bytes per row of vfunction151, indexed by a count of 2 to 5.
+extern unsigned char g_00856303[];
+
+// FUNCTION: STARFLEETOP 0x004dc8d0
+float tESG2::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+	float result = 0.0f;
+	if (param_1 <= field_4b0[0])
+	{
+		float power = ((tShipSystems *)field_2c)->vfunction132();
+		int row = vfunction151();
+		int count = vfunction106();
+		for (int i = 0; i < count; i++)
+		{
+			if (power <= 0.0f)
+				break;
+			if (field_480[i] < 1e-07f)
+			{
+				int n;
+				if (power > 5.0f)
+				{
+					power -= 5.0f;
+					n = 5;
+				}
+				else
+				{
+					float round = power + 12582912.0f;
+					n = *(short *)&round;
+					power = 0.0f;
+				}
+				if (n > 1)
+					result += g_00856303[n + row * 5];
+			}
+		}
+		if (count > 0)
+			result /= count;
+	}
+	return result;
+}
+
 // Slots 116 and 118 both hold this address in the vtable.
 // FUNCTION: STARFLEETOP 0x004dc9a9
 float tESG2::vfunction116(unsigned char param_1)
