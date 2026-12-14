@@ -135,7 +135,7 @@ public:
     virtual void vfunction119();
     virtual float vfunction120();
     virtual float vfunction121();
-    virtual void vfunction122();
+    virtual float vfunction122();
     virtual tMinMaxFloat* vfunction123();
     virtual float vfunction124();
     virtual float vfunction125();
