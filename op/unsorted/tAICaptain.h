@@ -39,7 +39,6 @@ class tObject_00528a11;
 
 
 
-
 // HYPOTHESIS: the object at 0x35c8 of tAICaptain, 0x24 bytes, called the selector where the
 // officers read it; its constructor (0x00528a11) takes nothing and it has no destructor. A
 // second constructor (0x00528a23) takes five values; 0x00514f8b copies all 0x24 bytes.
@@ -105,6 +104,7 @@ public:
 	// HYPOTHESIS: slot 3 (0x0051ab06): whether the ship has the system at slot 93 (0x174) of
 	// its object at 0xad4.
 	virtual bool vfunction3();
+	virtual bool fn_005240fa(float amount);
 	virtual float vfunction3_for_tExtraEnergyRequest();
 	virtual float vfunction4_for_tExtraEnergyRequest();
 	void fn_0051abd6(int *param_1);

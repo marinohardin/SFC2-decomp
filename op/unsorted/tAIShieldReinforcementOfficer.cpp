@@ -76,3 +76,10 @@ float tAIShieldReinforcementOfficer::vfunction4_for_tExtraEnergyRequest()
 	}
 	return g_00795620;
 }
+
+// FUNCTION: STARFLEETOP 0x0051acce
+bool tAIShieldReinforcementOfficer::fn_005240fa(float amount)
+{
+	tEnergyRequest::fn_005240fa(amount);
+	return true;
+}
