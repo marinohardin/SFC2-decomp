@@ -14,3 +14,10 @@ void tESG2::vfunction80()
 	tBaseWeapon::vfunction80();
 	((tShipSystems *)field_2c)->vfunction129(field_38);
 }
+
+// Slots 116 and 118 both hold this address in the vtable.
+// FUNCTION: STARFLEETOP 0x004dc9a9
+float tESG2::vfunction116(unsigned char param_1)
+{
+	return vfunction114(param_1, 0, 0);
+}
