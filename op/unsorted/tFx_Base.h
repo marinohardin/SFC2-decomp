@@ -26,7 +26,10 @@ public:
 	virtual bool vfunction9();			// 0x004ec3d7: field_0c == 0
 	virtual void vfunction10();			// 0x004ec3e0: field_0c = 1
 	virtual void vfunction11();
-	virtual void vfunction12(const tPoint3 &p, long a, long b);	// HYPOTHESIS: the argument types (12 bytes; the overrides differ)
+	// Two points and a value: tFx_ADDBlast's override (0x004ec3ed) reads its second argument as
+	// a point, and tEntity_IonStorm, tEntity_Corpses and tEntity_MineBlast pass two points and a
+	// float. HYPOTHESIS: the third type (a float at those calls; some overrides store it whole).
+	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 	virtual void vfunction13();
 	virtual float vfunction14();
 	virtual void vfunction15(long a, long b, long c);	// HYPOTHESIS: the argument types (an empty `ret 0xc`)
