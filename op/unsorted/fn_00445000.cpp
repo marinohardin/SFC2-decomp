@@ -113,3 +113,13 @@ void tShipSystemsFighter::vfunction153()
         m04 = 0;
     }
 }
+
+// FUNCTION: STARFLEETOP 0x0044543a
+int tShipSystemsFighter::vfunction149( int param_1 )
+{
+    if ( param_1 >= 0 && param_1 < 0x4a )
+    {
+        return ((int*)m5c4)[param_1];
+    }
+    return 0;
+}
