@@ -12,217 +12,217 @@ extern double g_0090bef0;
 extern int g_008e0cd0;
 extern double g_00c7c148;
 
-// HYPOTHESIS: the slots before the destructor are not recovered; 0x00444004 calls the
-// deleting destructor through slot 169 (+0x2a4), so it is declared after 168 others.
-class tShipSystemsFighter : public tShipSystems
-{
-public:
-    virtual int vfunction1();
-    virtual float vfunction2();
-    virtual float vfunction3();
-    virtual void vfunction4();
-    virtual void vfunction5();
-    virtual void vfunction6();
-    virtual void vfunction7();
-    virtual void vfunction8();
-    virtual void vfunction9();
-    virtual void vfunction10();
-    virtual int vfunction11( int param_1, int param_2, int param_3 );
-    virtual void vfunction12();
-    virtual void vfunction13();
-    virtual void vfunction14();
-    virtual void vfunction15();
-    virtual void vfunction16();
-    virtual void vfunction17();
-    virtual void vfunction18();
-    virtual void vfunction19();
-    virtual void vfunction20();
-    virtual void vfunction21();
-    virtual float vfunction22( float param_1 );
-    virtual float vfunction23( float param_1 );
-    virtual void vfunction24();
-    virtual void vfunction25();
-    virtual void vfunction26( float param_1 );
-    virtual tMinMaxFloat* vfunction27();
-    virtual tMinMaxFloat* vfunction28();
-    virtual tMinMaxFloat* vfunction29();
-    virtual tMinMaxFloat* vfunction30();
-    virtual tMinMaxFloat* vfunction31();
-    virtual tMinMaxFloat* vfunction32();
-    virtual tMinMaxFloat* vfunction33();
-    virtual tMinMaxFloat* vfunction34();
-    virtual tMinMaxFloat* vfunction35();
-    virtual tMinMaxFloat* vfunction36();
-    virtual tMinMaxFloat* vfunction37();
-    virtual tMinMaxFloat* vfunction38();
-    virtual void vfunction39();
-    virtual void vfunction40();
-    virtual tMinMaxFloat* vfunction41();
-    virtual tValue<float>* vfunction42();
-    virtual bool vfunction43();
-    virtual bool vfunction44();
-    virtual void vfunction45( bool param_1 );
-    virtual void vfunction46();
-    virtual void vfunction47();
-    virtual void vfunction48();
-    virtual void vfunction49();
-    virtual void vfunction50();
-    virtual float vfunction51( int param_1 );
-    virtual void vfunction52();
-    virtual tShipSystemManager* vfunction53();
-    virtual tTacticalStoresManager* vfunction54();
-    virtual void vfunction55();
-    virtual void vfunction56();
-    virtual char* vfunction57();
-    virtual char* vfunction58();
-    virtual int vfunction59();
-    virtual int vfunction60();
-    virtual int vfunction61();
-    virtual int vfunction62();
-    virtual int vfunction63();
-    virtual int vfunction64();
-    virtual int vfunction65();
-    virtual int vfunction66();
-    virtual int vfunction67();
-    virtual int vfunction68();
-    virtual int vfunction69();
-    virtual int vfunction70();
-    virtual int vfunction71();
-    virtual int vfunction72();
-    virtual int vfunction73();
-    virtual int vfunction74();
-    virtual int vfunction75();
-    virtual int vfunction76();
-    virtual int vfunction77();
-    virtual int vfunction78();
-    virtual int vfunction79();
-    virtual int vfunction80();
-    virtual int vfunction81();
-    virtual int vfunction82();
-    virtual int vfunction83();
-    virtual int vfunction84();
-    virtual int vfunction85();
-    virtual int vfunction86();
-    virtual int vfunction87();
-    virtual int vfunction88();
-    virtual int vfunction89();
-    virtual int vfunction90();
-    virtual int vfunction91();
-    virtual int vfunction92();
-    virtual int vfunction93();
-    virtual void vfunction94();
-    virtual int vfunction95();
-    virtual int vfunction96();
-    virtual int vfunction97();
-    virtual int vfunction98();
-    virtual int vfunction99();
-    virtual int vfunction100();
-    virtual int vfunction101();
-    virtual int vfunction102();
-    virtual int vfunction103();
-    virtual int vfunction104();
-    virtual int vfunction105();
-    virtual int vfunction106();
-    virtual void vfunction107( float param_1 );
-    virtual int vfunction108();
-    virtual float vfunction109( float param_1, int param_2 );
-    virtual float vfunction110( int param_1, int param_2 );
-    virtual void vfunction111( int param_1 );
-    virtual void vfunction112( int param_1, int param_2 );
-    virtual float vfunction113();
-    virtual void vfunction114( float param_1 );
-    virtual void vfunction115( float param_1 );
-    virtual void vfunction116( float param_1 );
-    virtual void vfunction117( float param_1 );
-    virtual float vfunction118();
-    virtual void vfunction119();
-    virtual float vfunction120();
-    virtual void vfunction121();
-    virtual void vfunction122();
-    virtual tMinMaxFloat* vfunction123();
-    virtual float vfunction124();
-    virtual float vfunction125();
-    virtual tMinMaxFloat* vfunction126();
-    virtual void vfunction127( float param_1 );
-    virtual void vfunction128( float param_1 );
-    virtual void vfunction129( float param_1 );
-    virtual void vfunction130( float param_1 );
-    virtual tMinMaxFloat* vfunction131();
-    virtual float vfunction132();
-    virtual void vfunction133();
-    virtual float vfunction134();
-    virtual void vfunction135();
-    virtual void vfunction136();
-    virtual void vfunction137();
-    virtual float vfunction138();
-    virtual int vfunction139();
-    virtual int vfunction140();
-    virtual void vfunction141();
-    virtual void vfunction142();
-    virtual void vfunction143();
-    virtual void vfunction144();
-    virtual void vfunction145();
-    virtual int vfunction146(int, int);
-    virtual tIndividualShipSystemList* vfunction147();
-    virtual int vfunction148( int param_1 );
-    virtual int vfunction149( int param_1 );
-    virtual void vfunction150();
-    virtual void vfunction151();
-    virtual int* vfunction152( int* param_1 );
-    virtual void vfunction153();
-    virtual void vfunction154( int param_1 );
-    virtual void vfunction155();
-    virtual void vfunction156();
-    virtual int* vfunction157( int );
-    virtual void vfunction158();
-    virtual char vfunction159(int);
-    virtual void vfunction160();
-    virtual void vfunction161();
-    virtual void vfunction162();
-    virtual void vfunction163();
-    virtual void vfunction164();
-    virtual int vfunction165();
-    virtual void vfunction166( int param_1 );
-    virtual void vfunction167();
-    virtual void vfunction168();
-    virtual void vfunction169();
-    tShipSystemsFighter( int param_1 );
-    virtual ~tShipSystemsFighter();
-    virtual void vfunction170();
-    virtual void vfunction171();
-    virtual void vfunction172( int param_1, std::string param_2 );
+#include "unsorted/tShipSystemsFighter.h"
 
-    // The layout is read from the members the constructor (0x00444046) builds.
-    int m04;
-    int m08;
-    int m0c;
-    int m10;
-    int m14;
-    tMinMaxFloat m18;
-    float m3c;
-    float m40;
-    tIndividualShipSystemList m44;
-    char m5c4[0x128];
-    int m6ec;
-    tMinMaxFloat m6f0;
-    tValue<float> m714;
-    tMinMaxFloat m730;
-    tMinMaxFloat m754;
-    tMinMaxFloat m778;
-    tMinMaxFloat m79c;
-    tMinMaxFloat m7c0;
-    tMinMaxFloat m7e4;
-    int m808;
-    int m80c;
-    int m810;
-    int m814;
-    double m818;
-    int m820;
-    char m824;
-    int m828;
-    short m82c;
-    double m830;
-};
+// The class is in unsorted/tShipSystemsFighter.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the return type; the original only clears eax after deleting the object.
 // FUNCTION: STARFLEETOP 0x00444004
