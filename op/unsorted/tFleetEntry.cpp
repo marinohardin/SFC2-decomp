@@ -970,7 +970,7 @@ tValueBtn *tFleetEntry::fn_004c3703(const char *pszName, tObjBase *pParent)
 	tObjBase *pChild = pParent ? pParent->field_24 : field_24;
 	while (pChild) {
 		tValueBtn *pButton = dynamic_cast<tValueBtn *>(pChild);
-		if (pButton && sName == pButton->m_s118) {
+		if (pButton && sName == pButton->m08) {
 			return pButton;
 		}
 		pChild = pChild->field_04;

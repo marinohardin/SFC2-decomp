@@ -44,10 +44,6 @@ public:
 	// and 0); the second argument's type and meaning are not known.
 	void fn_004bfde4( tAsset *asset, int param_3 );
 
-	// HYPOTHESIS: the rest of tVisNotifiee, which tFleetEntry.h declares with its vftable alone:
-	// the constructor clears tNotifiee's +0x4 (here +0xe8) and builds a tString at +0xec
-	// (0x006230d0), as tValueBtn.h declares the same part.
-	unsigned char field_e8[ 0x114 - 0xe8 ];
 	float field_114;	// the value; the constructor clears it
 	float field_118;	// HYPOTHESIS: the lowest value; the constructor clears it
 	float field_11c;	// HYPOTHESIS: the highest value; the constructor clears it

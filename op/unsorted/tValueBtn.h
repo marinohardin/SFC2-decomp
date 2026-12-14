@@ -50,8 +50,9 @@ public:
 typedef char tButton_size_is_0x110[ sizeof( tButton ) == 0x110 ? 1 : -1 ];
 
 // tValueBtn: type descriptor 0x00853a08, vftables 0x007a2ef8 (tButton part) and 0x007a2fb8
-// (tVisNotifiee part at +0x110). The constructor (0x004c178f) runs tButton's, builds the
-// tVisNotifiee part (clears +0x114, a tString at +0x118), the tSpriteCntl at +0x144 (0x00684bb0)
+// (tVisNotifiee part at +0x110: tNotifiee's tNotifier pointer at +0x114, the tString at
+// +0x118). The constructor (0x004c178f) runs tButton's, builds the tVisNotifiee part inline
+// (tFleetEntry.h), the tSpriteCntl at +0x144 (0x00684bb0)
 // and clears the word at +0x140. Object size 0x17c: tPushToggle's own member starts there.
 // Slot 43 is overridden by 0x00686ef0 (tPoint, ret 4): it steps the state at +0x70 (back to 0
 // past field_140), hands the control to tControl's state machine (+0x74, 0x0067f090 with 2 and
@@ -63,11 +64,6 @@ public:
 	// HYPOTHESIS: 0x004c178f, out of line.
 	tValueBtn();
 
-	// HYPOTHESIS: the rest of the tVisNotifiee part (+0x110 to +0x140), which tFleetEntry.h
-	// declares with its vftable alone: tNotifiee's tNotifier pointer at +0x114 (cleared by the
-	// constructor) and the tString at +0x118.
-	unsigned char field_114[ 0x118 - 0x114 ];
-	tString m_s118;
 	short field_140;	// the highest state: 0x00686ef0 wraps +0x70 to 0 past it
 	tSpriteCntl field_144;	// built by 0x00684bb0
 };
