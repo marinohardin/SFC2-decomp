@@ -16,6 +16,9 @@ class fn_004cc845_Member
 public:
 	fn_004cc845_Member();
 	~fn_004cc845_Member();
+	// HYPOTHESIS: draws on the surface; tPushToggle::vfunction8 (0x004c91b0) passes its own
+	// surface, the area, its rectangle and its state (tControl +0x70).
+	void fn_004cca05( tSurface *surface, const tRect *area, const tRect *rect, int state );
 
 	unsigned char field_0[ 8 ];
 };
@@ -28,6 +31,7 @@ class tPushToggle : public tValueBtn
 public:
 	tPushToggle();	// 0x004c8f4e
 	virtual ~tPushToggle();	// 0x004c8fcd
+	virtual void vfunction8( const tRect *area );	// 0x004c91b0
 	void fn_004c8f92();
 	void fn_004c8f9e();
 

@@ -27,3 +27,11 @@ void tPushToggle::fn_004c8f9e()
 tPushToggle::~tPushToggle()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x004c91b0
+void tPushToggle::vfunction8( const tRect *area )
+{
+	tValueBtn::vfunction8( area );
+	// MATCH-ONLY: the cast, as above.
+	field_17c.fn_004cca05( field_14, area, &field_34, ((tControl *)(tVisObject *)this)->field_70 );
+}
