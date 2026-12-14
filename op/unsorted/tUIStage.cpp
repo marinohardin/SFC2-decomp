@@ -1,4 +1,5 @@
 #include "Tiger/tgStrMgr.h"
+#include "unsorted/tUIStage.h"
 
 // HYPOTHESIS: a string manager global that does not throw on a failed lookup.
 // FUNCTION: STARFLEETOP 0x004d3d75
@@ -28,4 +29,11 @@ extern void* g_00c690d0;
 void* fn_004d3de4()
 {
 	return g_00c690d0;
+}
+
+// FUNCTION: STARFLEETOP 0x004d3e75
+void tUIStage::fn_004d3e75()
+{
+	fn_006749a0(0);
+	fn_00673a20();
 }

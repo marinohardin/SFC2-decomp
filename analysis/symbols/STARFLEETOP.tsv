@@ -6287,7 +6287,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d3dea	function	fn_004d3dea	tUIStage				vtable
 0x004d3e1f	function	fn_004d3e1f	tUIStage				vtable
 0x004d3e2f	function	fn_004d3e2f	tUIStage				vtable
-0x004d3e75	function	fn_004d3e75					none
+0x004d3e75	function	fn_004d3e75		?fn_004d3e75@tUIStage@@QAEXXZ	claim		none
 0x004d3e88	function	fn_004d3e88		?fn_004d3e88@@YAXXZ	callers		none
 0x004d3e92	function	fn_004d3e92	tUIStage				vtable
 0x004d3ef7	function	fn_004d3ef7		?fn_004d3ef7@tUIStage@@QAEPAVfn_004d3ef7_object@@J@Z	callers		none
@@ -17613,7 +17613,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00673950	function	tPart::mIsCommon	tPart	?mIsCommon@tPart@@UAEEPAV1@@Z	mangled		mangled
 0x00673960	function	tTigerQ3BltPart::scalar_deleting_destructor	tTigerQ3BltPart				rtti
 0x006739b0	function	fn_006739b0					none
-0x00673a20	function	fn_00673a20					none
+0x00673a20	function	fn_00673a20		?fn_00673a20@tMainStage@@QAEXXZ	add		none
 0x00673a60	function	fn_00673a60					none
 0x00673aa0	function	fn_00673aa0	tMainStage				vtable
 0x00673ae0	function	fn_00673ae0					none
@@ -17631,7 +17631,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00674800	function	fn_00674800					none
 0x00674840	function	fn_00674840					none
 0x00674980	function	fn_00674980					none
-0x006749a0	function	fn_006749a0					none
+0x006749a0	function	fn_006749a0		?fn_006749a0@tMainStage@@QAEXJ@Z	add		none
 0x006749f0	function	fn_006749f0					none
 0x00674a00	function	fn_00674a00					none
 0x00674a30	function	fn_00674a30					none
