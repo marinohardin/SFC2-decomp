@@ -9746,9 +9746,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054c48b	function	fn_0054c48b	nStoredProcedureArguments::tMetaMapDataRequest::tResponse	?fn_0054c48b@tResponse@tMetaMapDataRequest@nStoredProcedureArguments@@QAEPAVtClientHex@123@PAJ0@Z	claim		none
 0x0054c4e3	function	fn_0054c4e3	nStoredProcedureArguments::tMetaMapDataRequest::tResponse	?fn_0054c4e3@tResponse@tMetaMapDataRequest@nStoredProcedureArguments@@QAEJJJ@Z	claim		none
 0x0054c544	function	nStoredProcedureArguments::tMetaMapDataRequest::tMetaMapDataRequest	nStoredProcedureArguments::tMetaMapDataRequest				rtti
-0x0054c556	function	nStoredProcedureArguments::tMetaMapDataRequest::scalar_deleting_destructor	nStoredProcedureArguments::tMetaMapDataRequest				rtti
+0x0054c556	function	nStoredProcedureArguments::tMetaMapDataRequest::scalar_deleting_destructor	nStoredProcedureArguments::tMetaMapDataRequest	??_GtMetaMapDataRequest@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
 0x0054c572	function	nStoredProcedureArguments::tMetaMapDataRequest::tMetaMapDataRequest	nStoredProcedureArguments::tMetaMapDataRequest	??0tMetaMapDataRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@JJJ@Z	callers		rtti
-0x0054c5d2	function	nStoredProcedureArguments::tMetaMapDataRequest::~tMetaMapDataRequest	nStoredProcedureArguments::tMetaMapDataRequest	??1tMetaMapDataRequest@nStoredProcedureArguments@@UAE@XZ	callers		rtti
+0x0054c5d2	function	nStoredProcedureArguments::tMetaMapDataRequest::~tMetaMapDataRequest	nStoredProcedureArguments::tMetaMapDataRequest	??1tMetaMapDataRequest@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0054c5dd	function	fn_0054c5dd	nStoredProcedureArguments::tMetaMapDataRequest				vtable
 0x0054c61e	function	fn_0054c61e	nStoredProcedureArguments::tMetaMapDataRequest				vtable
 0x0054c645	function	fn_0054c645					none
