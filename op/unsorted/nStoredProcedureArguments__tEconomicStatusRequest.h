@@ -1,0 +1,45 @@
+//	nStoredProcedureArguments__tEconomicStatusRequest.h
+//
+//	Names from the exe's RTTI: the request (vftable 0x007b0e44, constructors 0x0054b556 and
+//	0x0054b584, destructor 0x0054b5de) and its response (vftable 0x007b0e34, constructors
+//	0x0054b40e and 0x0054b4a0, destructor 0x0054b46b).
+//
+#if !defined( nStoredProcedureArguments__tEconomicStatusRequest_h )
+#define nStoredProcedureArguments__tEconomicStatusRequest_h
+
+#pragma once
+
+#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/tEmpireEconomicStatus.h"
+
+namespace nStoredProcedureArguments
+{
+
+	// Both destructors are the implicit ones, which tTurnBreak's destructor inlines. Only the
+	// response's members are declared: the request's stream slots 0x0054ee75 and 0x0054b5e9 are
+	// shared with tGetStartLocationRequest and tRequestEmpireStatus, so it adds no members.
+	class tEconomicStatusRequest
+	{
+	public:
+		class tEconomicStatusResponse : public nSwitch::tResponse
+		{
+		public:
+			virtual void StreamOut( nDataStore::tOutput& output ) const;
+			virtual void StreamIn( nDataStore::tInput& input );
+
+			// 0x0054b4ea streams the status at +0x10, then the dwords at +0x3c and +0x40.
+			tEmpireEconomicStatus field_10;
+			int32 field_3c;
+			int32 field_40;
+			// HYPOTHESIS: not streamed; nAsyncEconomyProcedures::tTurnBreak puts its next member
+			// at +0x54 + 0x48, so the response is 0x48. The constructors are not yet read.
+			int32 field_44;
+		};
+	};
+
+}
+
+typedef char nStoredProcedureArguments_tEconomicStatusResponse_size_is_0x48[ sizeof( nStoredProcedureArguments::tEconomicStatusRequest::tEconomicStatusResponse ) == 0x48 ? 1 : -1 ];
+
+#endif
