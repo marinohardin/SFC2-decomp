@@ -7995,7 +7995,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051285f	function	fn_0051285f	tAIHellboreOfficer				vtable
 0x00512a03	function	tAIMaulerOfficer::tAIMaulerOfficer	tAIMaulerOfficer	??0tAIMaulerOfficer@@QAE@HH@Z	claim		rtti
 0x00512a28	function	fn_00512a28	tAIMaulerOfficer	?vfunction6_for_tAIOfficer@tAIMaulerOfficer@@QAEHPAHDH@Z	claim		vtable
-0x00512a62	function	fn_00512a62	tAIMaulerOfficer				vtable
+0x00512a62	function	fn_00512a62	tAIMaulerOfficer	?vfunction18@tAIMaulerOfficer@@UAEMEPAVtObject_00429103@@PAVtObject_005142b3_entry@@@Z	claim		vtable
 0x00512b2c	function	fn_00512b2c	tAIMaulerOfficer	?vfunction10_for_tAIOfficer@tAIMaulerOfficer@@QAE_NPAH@Z	claim		vtable
 0x00512b45	function	fn_00512b45		?fn_00512b45@tAIMaulerOfficer@@QAEMXZ	add		none
 0x00512bb1	function	tAIPhaserOfficer::tAIPhaserOfficer	tAIPhaserOfficer				rtti
