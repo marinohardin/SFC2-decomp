@@ -5,11 +5,11 @@
 #include <string>
 
 // HYPOTHESIS: a ship system as 0x0044715d reads it: slot 105 (offset 0x1a4) returns its name,
-// slots 100, 102 and 103 (offsets 0x190, 0x198 and 0x19c) three integers. Its class is not known.
+// slots 100, 102 and 103 (offsets 0x190, 0x198 and 0x19c) three integers. These are tOfficerSystem's slots (unsorted/tOfficerSystem.h); tEntity.h still names this view.
 class tObject_0044715d_system
 {
 public:
-	virtual void vfunction1();
+	virtual ~tObject_0044715d_system();
 	virtual void vfunction2();
 	virtual void vfunction3();
 	virtual void vfunction4();
