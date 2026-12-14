@@ -13,3 +13,9 @@
 tSFCFileDatabaseMgr::tSFCDatabaseInfo::tSFCDatabaseInfo() : field_002c(false)
 {
 }
+
+// FUNCTION: STARFLEETOP 0x005763ed
+void tSFCFileDatabaseMgr::tSFCDatabaseInfo::StreamOut( nDataStore::tOutput& output ) const
+{
+	tDatabaseInfo::StreamOut( output );
+}
