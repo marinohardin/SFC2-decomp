@@ -1,0 +1,30 @@
+//	tStrength.h: tStrength, a 0x24-byte streamable value.
+// Evidence:  class name from the exe's RTTI; original file unknown
+
+#ifndef tStrength_h
+#define tStrength_h 1
+
+#include "Common/DataStore/DataStorePre.h"
+#include "Common/DataStore/Streamable.h"
+
+// The vtable (0x007b042c) has tStreamable's three slots: the scalar deleting destructor
+// (0x00529bf7), StreamOut (0x00535756) and StreamIn (0x00535782).
+// The size, 0x24, is the distance from it to the next member in tAICharacterParameters (+0x2c to
+// +0x50) and the space its by-value argument takes in tAICharacterParameters's constructor
+// 0x00598956 (+0x28 to +0x4c). Its own members are not recovered.
+class tStrength : public nDataStore::tStreamable
+{
+public:
+	tStrength(); // 0x005355b0
+	tStrength(const tStrength &other); // 0x00529b9e
+	virtual ~tStrength(); // 0x00535701
+
+	virtual void StreamOut(nDataStore::tOutput& output) const;
+	virtual void StreamIn(nDataStore::tInput& input);
+
+	char field_0xc[0x18];
+};
+
+typedef char tStrength_size_check[ sizeof( tStrength ) == 0x24 ? 1 : -1 ];
+
+#endif // tStrength_h
