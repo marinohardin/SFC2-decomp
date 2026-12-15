@@ -653,47 +653,47 @@ inline tShip::~tShip()
 {
 }
 
-// HYPOTHESIS: the compiler's implicit memberwise copy constructor, written out. The original
-// copies the two string arrays in loops inside this function; the wrapper's copy here is
-// called out of line instead.
-// Unclaimed: 0x00427db2 is called from 0x0054606f under another declaration; claimed again once the two are one.
-tObject_00427db2::tObject_00427db2( const tObject_00427db2& source )
-	: nDataStore::tStreamable( source ),
-	  field_0xc( source.field_0xc ),
-	  field_0xf0( source.field_0xf0 ),
-	  field_0xf1( source.field_0xf1 ),
-	  field_0xf2( source.field_0xf2 ),
-	  field_0xf3( source.field_0xf3 ),
-	  field_0xf4( source.field_0xf4 ),
-	  field_0xf5( source.field_0xf5 ),
-	  field_0xf6( source.field_0xf6 ),
-	  field_0xf7( source.field_0xf7 ),
-	  field_0xf8( source.field_0xf8 ),
-	  field_0xf9( source.field_0xf9 ),
-	  field_0xfa( source.field_0xfa ),
-	  field_0xfb( source.field_0xfb ),
-	  field_0xfc( source.field_0xfc ),
-	  field_0x10c( source.field_0x10c ),
-	  field_0x10f( source.field_0x10f ),
-	  field_0x112( source.field_0x112 ),
-	  field_0x116( source.field_0x116 ),
-	  field_0x148( source.field_0x148 ),
-	  field_0x17a( source.field_0x17a ),
-	  field_0x17e( source.field_0x17e ),
-	  field_0x182( source.field_0x182 ),
-	  field_0x186( source.field_0x186 ),
-	  field_0x18c( source.field_0x18c ),
-	  field_0x1cc( source.field_0x1cc )
-{
-}
+// 0x00427db2 is tStoresState's copy constructor (unclaimed; tShip's copy calls it). The original
+// copies the members one by one: tMissileInfo out of line (0x004280f1), twelve bytes at +0xf0,
+// the vector at +0xfc out of line (0x00428259), then the arrays and the two arrays of four
+// strings in loops. tStoresState.h does not declare those members yet, so it is not written
+// here. Empty lines keep the line numbers.
 
-// HYPOTHESIS: the compiler's implicit memberwise copy constructor, written out. Left implicit,
-// VC6 builds the original's bytes (the array copied in a loop inside this function), but that
-// copy has no source line to claim; the wrapper's copy here is called out of line instead.
-// FUNCTION: STARFLEETOP 0x00427fb2
-tOfficerList::tOfficerList( const tOfficerList& source )
-	: nDataStore::tStreamable( source )
-{
-	for ( int i = 0; i < 7; i++ )
-		new ( &field_0xc[i * 0x28] ) tOfficer( ( (const tOfficer *)source.field_0xc )[i] );
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// The compiler's implicit memberwise copy constructor of tOfficerList (tShip.h): it copies
+// the seven officers in a loop with tOfficer's out-of-line copy constructor (0x004281ac).
+//
+// FUNCTION: STARFLEETOP 0x00427fb2 ??0tOfficerList@@QAE@ABV0@@Z
+
+
+
+
+
+

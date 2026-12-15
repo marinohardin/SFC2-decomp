@@ -9,12 +9,12 @@
 
 #include <new>
 
-// HYPOTHESIS: the original declares the member as seven tOfficer and builds them with the
-// compiler's vector constructor; with the raw storage in tShip.h (needed by the copy
-// constructor at 0x00427fb2) the officers are built in a loop here instead.
+// The seven officers are built by the compiler's vector constructor.
+//
+//
 // FUNCTION: STARFLEETOP 0x00445573
 tOfficerList::tOfficerList()
 {
-	for ( int i = 0; i < 7; i++ )
-		new ( &field_0xc[i * 0x28] ) tOfficer();
 }
+
+
