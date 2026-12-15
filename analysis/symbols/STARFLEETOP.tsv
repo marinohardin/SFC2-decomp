@@ -601,7 +601,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00410339	function	fn_00410339	tEntity				vtable
 0x00410391	function	fn_00410391	tEntity				vtable
 0x004103e2	function	fn_004103e2		?fn_004103e2@tEntityShip@@QAEXPAVtObject_00413ac3_arg@@@Z	add		none
-0x00410447	function	fn_00410447					none
+0x00410447	function	fn_00410447		?fn_00410447@@YAXXZ	add		none
 0x0041045f	function	fn_0041045f					none
 0x00410466	function	fn_00410466					none
 0x004104ab	function	tEntityAsteroid::tEntityAsteroid	tEntityAsteroid				rtti
@@ -770,7 +770,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041424a	function	tEntity_Placeholder::~tEntity_Placeholder	tEntity_Placeholder	??0tEntity_Placeholder@@QAE@HH@Z	callers		rtti
 0x004144f7	function	tEntity_Placeholder::scalar_deleting_destructor	tEntity_Placeholder	??_GtEntity_Placeholder@@UAEPAXI@Z	claim		rtti
 0x00414513	function	tEntity_Placeholder::~tEntity_Placeholder	tEntity_Placeholder	??1tEntity_Placeholder@@UAE@XZ	claim		rtti
-0x0041451e	function	fn_0041451e	tEntity_Placeholder				vtable
+0x0041451e	function	fn_0041451e	tEntity_Placeholder	?vfunction3@tEntity_Placeholder@@UAEXXZ	claim		vtable
 0x00414546	function	fn_00414546	tEntity				vtable
 0x00414552	function	fn_00414552	tEntity_Placeholder				vtable
 0x00414557	function	fn_00414557	tEntity_Placeholder				vtable
