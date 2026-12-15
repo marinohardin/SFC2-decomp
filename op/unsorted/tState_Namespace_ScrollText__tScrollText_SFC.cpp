@@ -14,3 +14,10 @@ void tState_Namespace_ScrollText::tScrollText_SFC::vfunction12()
 {
 	field_28 = ( 50.0 - g_008586d4 ) * field_2c;
 }
+
+// FUNCTION: STARFLEETOP 0x0050b404
+// FUNCTION: STARFLEETOP 0x0050b420
+tState_Namespace_ScrollText::tScrollText_SFC::~tScrollText_SFC()
+{
+	vfunction2();
+}
