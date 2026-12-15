@@ -18,3 +18,12 @@ tEntity_Astral_Fissure::~tEntity_Astral_Fissure()
 		field_0x1bc = 0;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0041185c
+float tEntity_Astral_Fissure::vfunction14()
+{
+	// HYPOTHESIS: forwards to the effect's slot 13 when there is one.
+	if (field_0x1bc)
+		return ((tFx_Base *)field_0x1bc)->vfunction14();
+	return 1.0f;
+}
