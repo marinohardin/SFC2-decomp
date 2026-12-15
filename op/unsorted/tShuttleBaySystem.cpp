@@ -506,3 +506,21 @@ void tShuttleBaySystem::vfunction137(int param_1)
     std::list<int>* list = (std::list<int>*)&field_4f0;
     list->push_back(param_1);
 }
+
+// FUNCTION: STARFLEETOP 0x0045094c
+int tShuttleBaySystem::vfunction138(unsigned short param_1)
+{
+    // HYPOTHESIS: the list at +0x4f0 holds ints here, as in vfunction137.
+    std::list<int>* list = (std::list<int>*)&field_4f0;
+    std::list<int>::iterator it = list->begin();
+    while (it != list->end())
+    {
+        if (param_1 == 0)
+            break;
+        ++it;
+        param_1--;
+    }
+    if (it == list->end())
+        return 0;
+    return *it;
+}
