@@ -7,28 +7,28 @@
 #include "Tiger/tstring.h"
 #include "unsorted/fn_00571a58_owner.h"
 
-// HYPOTHESIS: only the members and virtuals the constructor below needs; the base's size follows
-// from the first member tEventAction stores to.
-class tActionBase
-{
-public:
-	tActionBase();
-	virtual ~tActionBase();
+// tActionBase and tEventAction are in unsorted/tActionBase.h; empty lines keep the line numbers.
+#include "unsorted/tActionBase.h"
 
-	char m04[0x14];
-};
 
-// HYPOTHESIS: member types and names; the class name is the RTTI name of the vtable stored.
-class tEventAction : public tActionBase
-{
-public:
-	tEventAction(long param_1);
 
-	short m18;
-	long m1c;
-	long m20;
-	long m24;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: class unknown; only the members the function below needs. The map's type follows
 // from its tString key and the pointer it is assigned, the vector from the push_back it calls.
