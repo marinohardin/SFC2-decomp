@@ -1,28 +1,28 @@
 #include "unsorted/tEntity.h"
 
-// HYPOTHESIS: the effect object the entity keeps, taken to be tFx_MineBlast from the names, as
-// tEntity_Corpses keeps a tFx_Corpses; only the slots up to the last one called (offset 0x34)
-// are declared.
-class tFx_MineBlast
-{
-public:
-	virtual ~tFx_MineBlast();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	virtual void vfunction11();
-	// HYPOTHESIS: takes the entity's position twice and its scale.
-	virtual void vfunction12(const tPoint3 &aFrom, const tPoint3 &aTo, float aScale);
-	virtual void vfunction13();
-	// HYPOTHESIS: returns a float the constructor stores in fRadius.
-	virtual float vfunction14();
-};
+// The effect object the entity keeps, taken to be tFx_MineBlast from the names as tEntity_Corpses
+// keeps a tFx_Corpses, is in unsorted/tFx_MineBlast.h; empty lines keep the line numbers.
+#include "unsorted/tFx_MineBlast.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: makes the effect object from a float, taken to be its size; the types are read
 // from the constructor's use only.

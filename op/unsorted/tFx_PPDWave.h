@@ -1,0 +1,32 @@
+//	tFx_PPDWave.h: tFx_PPDWave, a wave of a PPD shot.
+// Evidence:  class (RTTI: base tFx_Base, vftable 0x007aa9b4; original file unknown)
+
+#ifndef tFx_PPDWave_h
+#define tFx_PPDWave_h 1
+
+#include "unsorted/tFx_Base.h"
+
+// 0x48 bytes (the factory 0x005032f7 allocates that much); the constructor is 0x00502b35. The
+// vftable overrides slots 1 and 11 (0x00502c54, 0x00502b9c) and adds slot 15 (0x00502eb6); slot 0
+// is the deleting destructor the effects without a destructor of their own share (0x004ed97d).
+// Slot 11 stores its points at +0x24 and +0x30 and its value at +0x3c, made positive with the
+// sign kept at +0x44.
+class tFx_PPDWave : public tFx_Base
+{
+public:
+	tFx_PPDWave();
+	virtual void vfunction2(void *a);
+	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
+	virtual void vfunction16();	// HYPOTHESIS: the signature
+
+	long	field_20;	// HYPOTHESIS: the type
+	tPoint3	field_24;
+	tPoint3	field_30;
+	float	field_3c;
+	long	field_40;	// HYPOTHESIS: the type
+	long	field_44;	// HYPOTHESIS: the type (slot 11 stores 0 or 1)
+};
+
+typedef char tFx_PPDWave_size_is_0x48[sizeof(tFx_PPDWave) == 0x48 ? 1 : -1];
+
+#endif	// tFx_PPDWave_h

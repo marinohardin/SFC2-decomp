@@ -1,13 +1,13 @@
 #include "unsorted/tObject_0040ce21.h"
 
-// HYPOTHESIS: tFx_Shockwave has no shared header yet; declared here pending a HEADER REQUEST.
-class tFx_Shockwave
-{
-public:
-	tFx_Shockwave();
+// The class is in unsorted/tFx_Shockwave.h; empty lines keep the line numbers.
+#include "unsorted/tFx_Shockwave.h"
 
-	char	pad00[0x30];
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00505d0a
 tFx_Shockwave* fn_00505d0a()
