@@ -751,3 +751,12 @@ bool tSfcApp3d::vfunction15(unsigned int param_1)
 	fn_00469ef9(param_1);
 	return true;
 }
+
+void fn_0046a2d4(unsigned int);
+
+// FUNCTION: STARFLEETOP 0x0040b5d7
+bool tSfcApp3d::vfunction16(unsigned int param_1)
+{
+	fn_0046a2d4(param_1);
+	return true;
+}

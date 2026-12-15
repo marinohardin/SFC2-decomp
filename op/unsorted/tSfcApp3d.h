@@ -42,6 +42,7 @@ public:
 	void vfunction5();
 	void vfunction6();
 	bool vfunction15(unsigned int);
+	bool vfunction16(unsigned int);
 	bool fn_0040b539();
 
 	char m_field18;    // +0x18
