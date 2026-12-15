@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSFCPushBtn.cpp
-// Functions: 0x004c9f5a to 0x004ca006, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// tSFCPushBtn: the game's push button (unsorted/tSFCPushBtn.h).
+
+#include "unsorted/tSFCPushBtn.h"
+
+// The implicit destructor is compiled here, with the vtable the constructor (0x004c9f5a,
+// unclaimed) refers to.
+tSFCPushBtn::tSFCPushBtn()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x004ca006 ??1tSFCPushBtn@@UAE@XZ
