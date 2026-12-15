@@ -95,7 +95,7 @@ public:
     // the four entries of field_3a8 and slot 120 for the 32 of field_1c8.
     virtual void vfunction120(int param_1, int param_2);
     virtual void vfunction121(int param_1, int param_2);
-    virtual void vfunction122();
+    virtual int vfunction122(int param_1);
     // HYPOTHESIS: the analysis's name; sets field_a0's value and resets the three 32-entry
     // arrays at +0x148, +0x1c8 and +0x248.
     virtual void vfunction123(long param_1);

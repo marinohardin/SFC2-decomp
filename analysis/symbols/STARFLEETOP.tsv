@@ -2807,7 +2807,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044fa4c	function	fn_0044fa4c					none
 0x0044fa68	function	fn_0044fa68	tShuttleBaySystem				vtable
 0x0044fac1	function	fn_0044fac1	tShuttleBaySystem	?vfunction121@tShuttleBaySystem@@UAEXHH@Z	claim		vtable
-0x0044fad1	function	fn_0044fad1	tShuttleBaySystem				vtable
+0x0044fad1	function	fn_0044fad1	tShuttleBaySystem	?vfunction122@tShuttleBaySystem@@UAEHH@Z	claim		vtable
 0x0044fad7	function	fn_0044fad7					none
 0x0044fae6	function	fn_0044fae6					none
 0x0044fafb	function	fn_0044fafb					none

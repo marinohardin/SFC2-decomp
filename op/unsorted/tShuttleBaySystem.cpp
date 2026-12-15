@@ -492,3 +492,9 @@ void tShuttleBaySystem::vfunction121(int param_1, int param_2)
 {
     fn_0044fd2b(param_1, param_2);
 }
+
+// FUNCTION: STARFLEETOP 0x0044fad1
+int tShuttleBaySystem::vfunction122(int param_1)
+{
+    return -1;
+}
