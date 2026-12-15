@@ -15,3 +15,20 @@ void tDragBar::vfunction50()
 		vfunction51( *value );
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x004bf971
+void tDragBar::vfunction49()
+{
+	float range = field_11c - field_118;
+	tVisObject *child = field_24;
+	if ( child != 0 && range != 0 )
+	{
+		tRect rect = child->field_04->field_34;
+		tPoint pt = child->field_3C;
+		if ( field_120 )
+			pt.x = (short)( ( field_114 - field_118 ) * rect.mWidth() / range + rect.left );
+		else
+			pt.y = (short)( rect.bottom - ( field_114 - field_118 ) * rect.mHeight() / range );
+		child->vfunction7( pt.x, pt.y );
+	}
+}

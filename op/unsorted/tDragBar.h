@@ -47,7 +47,9 @@ public:
 	float field_114;	// the value; the constructor clears it
 	float field_118;	// HYPOTHESIS: the lowest value; the constructor clears it
 	float field_11c;	// HYPOTHESIS: the highest value; the constructor clears it
-	int field_120;	// HYPOTHESIS: the constructor does not set it
+	// HYPOTHESIS: selects the horizontal axis when nonzero (slot 49, 0x004bf971, tests its byte);
+	// the constructor does not set it.
+	unsigned char field_120;
 };
 
 typedef char tDragBar_size_is_0x124[ sizeof( tDragBar ) == 0x124 ? 1 : -1 ];
