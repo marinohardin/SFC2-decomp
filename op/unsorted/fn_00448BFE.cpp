@@ -42,3 +42,9 @@ tMinMaxFloat* tShipSystemsExt::vfunction137()
 {
     return &m6f4;
 }
+
+// FUNCTION: STARFLEETOP 0x00448c2c
+tIndividualShipSystemList* tShipSystemsExt::vfunction147()
+{
+    return &m04;
+}
