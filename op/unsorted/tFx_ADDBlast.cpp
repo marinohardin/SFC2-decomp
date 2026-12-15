@@ -3,6 +3,6 @@
 // FUNCTION: STARFLEETOP 0x004ec5c3
 void tFx_ADDBlast::vfunction13()
 {
-	tPoint3 delta = m58 - m28;
-	m10 = delta.mLength() * 0.5f;
+	tPoint3 delta = field_58 - field_28;
+	field_10 = delta.mLength() * 0.5f;
 }
