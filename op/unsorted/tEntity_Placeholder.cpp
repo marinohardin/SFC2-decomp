@@ -27,3 +27,9 @@ void tEntity::vfunction4(tObject_00413ac3_arg *aObject)
 {
 	((tEntityShip *)this)->fn_004103e2(aObject);
 }
+
+// FUNCTION: STARFLEETOP 0x00414552
+void tEntity_Placeholder::vfunction5()
+{
+	fIsAlive = 0;
+}
