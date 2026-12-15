@@ -9999,7 +9999,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055089d	function	nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionRequest	nStoredProcedureArguments::tExistPreparedMissionRequest				rtti
 0x00550923	function	fn_00550923	nStoredProcedureArguments::tExistPreparedMissionRequest				vtable
 0x0055095b	function	fn_0055095b	nStoredProcedureArguments::tExistPreparedMissionRequest	?vfunction3@tExistPreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	claim		none
-0x005509e2	function	fn_005509e2	nStoredProcedureArguments::tForfeitEvent				vtable
+0x005509e2	function	fn_005509e2	nStoredProcedureArguments::tForfeitEvent	?StreamIn@tForfeitEvent@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00550a00	function	fn_00550a00	nStoredProcedureArguments::tForfeitEvent				vtable
 0x00550a1e	function	nStoredProcedureArguments::tForfeitEvent::tForfeitEvent	nStoredProcedureArguments::tForfeitEvent				rtti
 0x00550a63	function	nStoredProcedureArguments::tForfeitEvent::scalar_deleting_destructor	nStoredProcedureArguments::tForfeitEvent				rtti

@@ -12,10 +12,7 @@
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/tHexPoint.h"
 
-namespace nStoredProcedureArguments
-{
-
-	class tForfeitEvent : public nDataStore::tStreamable
+namespace nStoredProcedureArguments { class tForfeitEvent : public nDataStore::tStreamable
 	{
 	public:
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
@@ -36,8 +33,7 @@ namespace nStoredProcedureArguments
 		nDatabase::tID field_0c;
 		tHexPoint field_1c;
 	};
-
-}
+};
 
 typedef char nStoredProcedureArguments_tForfeitEvent_size_is_0x30[ sizeof( nStoredProcedureArguments::tForfeitEvent ) == 0x30 ? 1 : -1 ];
 
