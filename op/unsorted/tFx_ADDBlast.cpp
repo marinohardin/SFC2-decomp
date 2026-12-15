@@ -1,4 +1,5 @@
 #include "unsorted/tFx_ADDBlast.h"
+#include "unsorted/t3DVisual.h"
 
 // FUNCTION: STARFLEETOP 0x004ec3ce
 void tFx_Base::vfunction5()
@@ -22,6 +23,11 @@ bool tFx_Base::vfunction9()
 void tFx_Base::vfunction10()
 {
 	field_0c = 1;
+}
+
+// FUNCTION: STARFLEETOP 0x004ec3e5
+void t3DVisual::vfunction9(int param_1, int param_2, int param_3)
+{
 }
 
 // FUNCTION: STARFLEETOP 0x004ec5c3

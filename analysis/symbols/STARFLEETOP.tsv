@@ -7162,7 +7162,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ec3d3	function	fn_004ec3d3	tFx_Base	?vfunction8@tFx_Base@@UAEMXZ	claim		vtable
 0x004ec3d7	function	fn_004ec3d7	tFx_Base	?vfunction9@tFx_Base@@UAE_NXZ	claim		vtable
 0x004ec3e0	function	fn_004ec3e0	tFx_Base	?vfunction10@tFx_Base@@UAEXXZ	claim		vtable
-0x004ec3e5	function	fn_004ec3e5	t3DVisual				vtable
+0x004ec3e5	function	fn_004ec3e5	t3DVisual	?vfunction9@t3DVisual@@UAEXHHH@Z	claim		vtable
 0x004ec3e8	thunk	fn_004ec3e8					none
 0x004ec3ed	function	fn_004ec3ed	tFx_ADDBlast				vtable
 0x004ec5c3	function	fn_004ec5c3	tFx_ADDBlast	?vfunction13@tFx_ADDBlast@@UAEXXZ	claim		none
