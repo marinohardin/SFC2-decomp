@@ -8245,7 +8245,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051d90e	function	tCalculationInitData::~tCalculationInitData	tCalculationInitData				rtti
 0x0051d919	function	tAICalculation::tAICalculation	tAICalculation				rtti
 0x0051d969	function	tClientThread::~tClientThread	tClientThread	??1tClientThread@@UAE@XZ	claim		rtti
-0x0051d970	function	fn_0051d970	tClientThread				vtable
+0x0051d970	function	fn_0051d970	tClientThread	?mUnknown_04@tClientThread@@UAEXXZ	claim		vtable
 0x0051d975	function	fn_0051d975	tClientThread				vtable
 0x0051d97a	function	tClientThread::scalar_deleting_destructor	tClientThread	??_GtClientThread@@UAEPAXI@Z	claim		rtti
 0x0051d997	function	tAICalculation::scalar_deleting_destructor	tAICalculation				rtti

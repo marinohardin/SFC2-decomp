@@ -8,3 +8,10 @@
 tClientThread::~tClientThread( void )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0051d970
+void tClientThread::mUnknown_04( void )
+{
+	// HYPOTHESIS: the byte at +4 belongs to a derived class; the base declares no member for it.
+	*( (char*)this + 4 ) = 0;
+}
