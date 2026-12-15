@@ -18,6 +18,7 @@ public:
 	virtual float vfunction79();
 	virtual void vfunction100();
 	virtual void vfunction102();
+	virtual void vfunction105(int param_1);
 	virtual float vfunction118(unsigned char param_1);
 	virtual float vfunction142(char param_1, unsigned char param_2);	// 0x004dc7da
 
