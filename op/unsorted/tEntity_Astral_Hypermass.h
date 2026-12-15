@@ -1,14 +1,17 @@
 //	tEntity_Astral_Hypermass.h: tEntity_Astral_Hypermass, an astral entity.
+// Evidence:  class (RTTI: base tEntity_Astral, vftable 0x007961e4; original file unknown)
 
 #ifndef tEntity_Astral_Hypermass_h
 #define tEntity_Astral_Hypermass_h 1
 
-// HYPOTHESIS: only the members matched code needs are declared; the base classes and
-// the earlier virtual slots are not yet declared.
-class tEntity_Astral_Hypermass
+#include "unsorted/tEntity_Astral.h"
+
+// HYPOTHESIS: only the members matched code needs are declared; the later slots and the
+// members after tEntity_Astral's are not yet declared.
+class tEntity_Astral_Hypermass : public tEntity_Astral
 {
 public:
-	virtual int vfunction18();	// HYPOTHESIS: overrides tEntity's slot 18, which returns an int
+	virtual int vfunction18();
 };
 
 #endif	// tEntity_Astral_Hypermass_h
