@@ -12061,8 +12061,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005953d9	function	fn_005953d9					none
 0x005954b7	function	fn_005954b7					none
 0x00595595	function	tMemberCallback<nAsyncCharacterProcedures::tGetCharactersForUpdate,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tGetCharactersForUpdate,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncCharacterProcedures::tGetCharactersForUpdate,nDataStore::tBuffer_const*>				rtti
-0x005956a2	function	nAsyncCharacterProcedures::tGetCharactersForUpdate::scalar_deleting_destructor	nAsyncCharacterProcedures::tGetCharactersForUpdate				rtti
-0x005956be	function	nAsyncCharacterProcedures::tGetCharactersForUpdate::~tGetCharactersForUpdate	nAsyncCharacterProcedures::tGetCharactersForUpdate				rtti
+0x005956a2	function	nAsyncCharacterProcedures::tGetCharactersForUpdate::scalar_deleting_destructor	nAsyncCharacterProcedures::tGetCharactersForUpdate	??_GtGetCharactersForUpdate@nAsyncCharacterProcedures@@UAEPAXI@Z	claim		rtti
+0x005956be	function	nAsyncCharacterProcedures::tGetCharactersForUpdate::~tGetCharactersForUpdate	nAsyncCharacterProcedures::tGetCharactersForUpdate	??1tGetCharactersForUpdate@nAsyncCharacterProcedures@@UAE@XZ	claim		rtti
 0x00595724	function	fn_00595724					none
 0x005957e5	function	fn_005957e5					none
 0x005958c3	function	tMemberCallback<nAsyncCharacterProcedures::tGetCharacterShipIDs,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tGetCharacterShipIDs,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncCharacterProcedures::tGetCharacterShipIDs,nDataStore::tBuffer_const*>				rtti
