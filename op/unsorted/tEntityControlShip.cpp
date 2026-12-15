@@ -859,6 +859,23 @@ void tEntityControlShip::fn_00422cbe()
         gEntityMgr_008e1060.mMakeContectWithAnyPhysicalObject(m_04->fID);
 }
 
+// FUNCTION: STARFLEETOP 0x00422ff8
+short tEntityControlShip::fn_00422ff8()
+{
+    tObject_0042310b_entry *entry = m_50.m_00;
+    if (entry != 0) {
+        int type = entry->m_00;
+        if (type == 0)
+            return entry->m_14;
+        if (type != 1) {
+            if (type == 2 || type == 3)
+                return entry->m_14;
+        }
+        return fn_00422157(entry);
+    }
+    return m_48;
+}
+
 // FUNCTION: STARFLEETOP 0x004230ab
 int tEntityControlShip::fn_004230ab()
 {
