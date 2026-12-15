@@ -5423,8 +5423,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c11e5	function	tSoundVolBar::~tSoundVolBar	tSoundVolBar	??1tSoundVolBar@@UAE@XZ	claim		rtti
 0x004c122c	function	fn_004c122c		?fn_004c122c@@YAPAVtMusicVolBar@@XZ	claim		none
 0x004c1261	function	tMusicVolBar::tMusicVolBar	tMusicVolBar	??0tMusicVolBar@@QAE@XZ	callers		rtti
-0x004c12d5	function	tMusicVolBar::scalar_deleting_destructor	tMusicVolBar				rtti
-0x004c12f1	function	tMusicVolBar::~tMusicVolBar	tMusicVolBar				rtti
+0x004c12d5	function	tMusicVolBar::scalar_deleting_destructor	tMusicVolBar	??_GtMusicVolBar@@UAEPAXI@Z	claim		rtti
+0x004c12f1	function	tMusicVolBar::~tMusicVolBar	tMusicVolBar	??1tMusicVolBar@@UAE@XZ	claim		rtti
 0x004c1338	function	fn_004c1338		?fn_004c1338@@YAPAVtVoiceVolBar@@XZ	claim		none
 0x004c136d	function	tVoiceVolBar::tVoiceVolBar	tVoiceVolBar	??0tVoiceVolBar@@QAE@XZ	callers		rtti
 0x004c13e1	function	tVoiceVolBar::scalar_deleting_destructor	tVoiceVolBar				rtti
