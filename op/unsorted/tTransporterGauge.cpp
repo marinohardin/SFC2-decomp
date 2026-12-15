@@ -10,3 +10,11 @@ tTransporterGauge::tTransporterGauge()
 {
 	field_188 = 0;
 }
+
+// MATCH-ONLY: empty body; the 21 original bytes are only the vtable store and base destructor call, exact
+// FUNCTION: STARFLEETOP 0x004c4a3d
+// MATCH-ONLY: empty body; the 21 original bytes are only the vtable store and base destructor call, exact
+// FUNCTION: STARFLEETOP 0x004c4a59
+tTransporterGauge::~tTransporterGauge()
+{
+}
