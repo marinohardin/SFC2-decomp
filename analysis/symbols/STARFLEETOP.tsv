@@ -15486,8 +15486,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060690e	function	fn_0060690e					none
 0x006069d2	function	fn_006069d2					none
 0x00606cde	function	tSecurityRelayC::tSecurityRelayC	tSecurityRelayC				rtti
-0x00606d26	function	tSecurityRelayC::scalar_deleting_destructor	tSecurityRelayC				rtti
-0x00606d42	function	tSecurityRelayC::~tSecurityRelayC	tSecurityRelayC				rtti
+0x00606d26	function	tSecurityRelayC::scalar_deleting_destructor	tSecurityRelayC	??_GtSecurityRelayC@@UAEPAXI@Z	claim		rtti
+0x00606d42	function	tSecurityRelayC::~tSecurityRelayC	tSecurityRelayC	??1tSecurityRelayC@@UAE@XZ	claim		rtti
 0x00606e50	function	fn_00606e50	tSecurityRelayC				vtable
 0x00606e96	function	fn_00606e96	tSecurityRelayC				vtable
 0x00606efd	function	fn_00606efd	tBaseWeapon	?vfunction145@tBaseWeapon@@UAEXH@Z	claim		none
