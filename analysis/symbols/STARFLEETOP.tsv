@@ -5761,7 +5761,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c91b0	function	fn_004c91b0	tPushToggle	?vfunction8@tPushToggle@@UAEXPBUtRect@@@Z	claim		none
 0x004c91d9	function	fn_004c91d9					none
 0x004c920e	function	tFlashPToggle::tFlashPToggle	tFlashPToggle				rtti
-0x004c9257	function	tFlashPToggle::scalar_deleting_destructor	tFlashPToggle				rtti
+0x004c9257	function	tFlashPToggle::scalar_deleting_destructor	tFlashPToggle	??_GtFlashPToggle@@UAEPAXI@Z	claim		rtti
 0x004c9273	function	tFlasher::~tFlasher	tFlasher				rtti
 0x004c928c	function	fn_004c928c	tFlashPToggle				vtable
 0x004c92bf	function	fn_004c92bf	tFlashPToggle				vtable
