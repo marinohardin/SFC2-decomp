@@ -25,7 +25,6 @@ class nStoredProcedureArguments::tRequestChangeHexAttribute : public nDataStore:
 			// HYPOTHESIS: one of the three constructors takes no argument; the others'
 			// arguments are not recovered.
 			tPlayLoad();
-			tPlayLoad( const tPlayLoad& other );
 			virtual ~tPlayLoad();
 
 			// Slots 1 and 2 (0x00529b18, 0x00529b3b) are bodies the exe shares with other
@@ -51,6 +50,10 @@ class nStoredProcedureArguments::tRequestChangeHexAttribute : public nDataStore:
 		// them back. Neither calls a base.
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
+
+		// 0x0054ecce: returns a copy of the play load at +0x14 through the hidden return
+		// pointer; the copy is the implicit copy constructor, inlined.
+		tPlayLoad fn_0054ecce() const;
 
 	protected:
 		long field_0c;
