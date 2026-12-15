@@ -76,3 +76,17 @@ void tShipSystemsExt::vfunction18( bool param_1 )
         }
     }
 }
+
+// HYPOTHESIS: the dword at weapon +0xec is set on every weapon in the slots vfunction18 walks.
+// FUNCTION: STARFLEETOP 0x0044a963
+void tShipSystemsExt::vfunction20( int param_1 )
+{
+    for ( int i = 0x31; i < 0x49; i++ )
+    {
+        tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+        if ( weapon != 0 )
+        {
+            weapon->field_ec = param_1;
+        }
+    }
+}
