@@ -5403,8 +5403,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c0b03	function	tAmbientLightBar::scalar_deleting_destructor	tAmbientLightBar	??_GtAmbientLightBar@@UAEPAXI@Z	claim		rtti
 0x004c0b1f	function	tAmbientLightBar::~tAmbientLightBar	tAmbientLightBar	??1tAmbientLightBar@@UAE@XZ	claim		claim
 0x004c0bae	function	fn_004c0bae					none
-0x004c0bf9	function	tShipSpeedBar::scalar_deleting_destructor	tShipSpeedBar				rtti
-0x004c0c15	function	tShipSpeedBar::~tShipSpeedBar	tShipSpeedBar				rtti
+0x004c0bf9	function	tShipSpeedBar::scalar_deleting_destructor	tShipSpeedBar	??_GtShipSpeedBar@@UAEPAXI@Z	claim		rtti
+0x004c0c15	function	tShipSpeedBar::~tShipSpeedBar	tShipSpeedBar	??1tShipSpeedBar@@UAE@XZ	claim		rtti
 0x004c0c2a	function	fn_004c0c2a					none
 0x004c0c5f	function	tGameSpeedBar::tGameSpeedBar	tGameSpeedBar				rtti
 0x004c0d28	function	tGameSpeedBar::scalar_deleting_destructor	tGameSpeedBar	??_GtGameSpeedBar@@UAEPAXI@Z	claim		rtti
