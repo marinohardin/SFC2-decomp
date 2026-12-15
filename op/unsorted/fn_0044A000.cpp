@@ -36,3 +36,9 @@ int tShipSystemsExt::vfunction4()
 {
     return m94c;
 }
+
+// FUNCTION: STARFLEETOP 0x0044a4fe
+void tShipSystemsExt::vfunction5()
+{
+    m94c = 0;
+}
