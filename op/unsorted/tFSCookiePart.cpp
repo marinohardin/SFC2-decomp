@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tFSCookiePart.cpp
-// Functions: 0x00434d95 to 0x00434e4b, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <windows.h>
+#include "Tiger/tFSCookiePart.h"
+#include "unsorted/twIORequest.h"
+
+extern twIORequestQueueManager	*gAsynchManager;
+
+// FUNCTION: STARFLEETOP 0x00434d95
+void tFSCookiePart::mDeactivate( void )
+{
+	gAsynchManager = new twIORequestQueueManager;
+}

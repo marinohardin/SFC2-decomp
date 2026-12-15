@@ -1778,7 +1778,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00434d48	function	fn_00434d48					none
 0x00434d5c	function	tFSCookiePart::tFSCookiePart	tFSCookiePart				rtti
 0x00434d89	function	fn_00434d89	tPart				vtable
-0x00434d95	function	fn_00434d95	tFSCookiePart				vtable
+0x00434d95	function	fn_00434d95	tFSCookiePart	?mDeactivate@tFSCookiePart@@UAEXXZ	claim		vtable
 0x00434dcc	function	tQueue<twQueueName>::tQueue<twQueueName>	tQueue<twQueueName>				rtti
 0x00434e14	function	tFSCookiePart::scalar_deleting_destructor	tFSCookiePart				rtti
 0x00434e2f	function	tFSCookiePart::scalar_deleting_destructor	tFSCookiePart				fid
