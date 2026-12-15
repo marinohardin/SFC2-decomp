@@ -21,6 +21,12 @@ tChooseMissionRequest::tMissionSelection::tMissionSelection()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054fc8b
+tChooseMissionRequest::tMissionSelection::tMissionSelection( const std::string& name, bool flag )
+	: field_0c( name ), field_1c( flag )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0054fceb
 void tChooseMissionRequest::tMissionSelection::StreamOut( nDataStore::tOutput& output ) const
 {
