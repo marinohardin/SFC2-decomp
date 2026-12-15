@@ -5358,7 +5358,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c019f	function	fn_004c019f	tShipSpeedBar				vtable
 0x004c022e	function	fn_004c022e					none
 0x004c0238	function	fn_004c0238					none
-0x004c025f	function	fn_004c025f	tGameSpeedBar				vtable
+0x004c025f	function	fn_004c025f	tGameSpeedBar	?vfunction49@tGameSpeedBar@@UAEXXZ	claim		vtable
 0x004c02c1	function	fn_004c02c1	tGameSpeedBar				vtable
 0x004c0360	function	fn_004c0360	tGameSpeedBar				vtable
 0x004c0409	function	fn_004c0409	tTurnRateBar				vtable
