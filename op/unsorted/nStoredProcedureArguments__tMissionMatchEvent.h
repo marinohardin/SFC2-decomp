@@ -11,10 +11,7 @@
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseID.h"
 
-namespace nStoredProcedureArguments
-{
-
-	class tMissionMatchEvent : public nDataStore::tStreamable
+namespace nStoredProcedureArguments { class tMissionMatchEvent : public nDataStore::tStreamable
 	{
 	public:
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
@@ -34,8 +31,7 @@ namespace nStoredProcedureArguments
 		// HYPOTHESIS: signedness; read as a long, written as an int32u.
 		long field_1c;
 	};
-
-}
+};
 
 // HYPOTHESIS: the size; no use found shows a member after +0x1c.
 typedef char nStoredProcedureArguments_tMissionMatchEvent_size_is_0x20[ sizeof( nStoredProcedureArguments::tMissionMatchEvent ) == 0x20 ? 1 : -1 ];
