@@ -1,4 +1,5 @@
 #include "unsorted/tEntity_Placeholder.h"
+#include "unsorted/tEntityShip.h"
 
 // FUNCTION: STARFLEETOP 0x004144f7
 // FUNCTION: STARFLEETOP 0x00414513
@@ -18,4 +19,11 @@ void tEntity_Placeholder::vfunction3()
 	double now = g_00c7c150;
 	if (now - field_0x1c4 > 4.0)
 		vfunction5();
+}
+
+// FUNCTION: STARFLEETOP 0x00414546
+// HYPOTHESIS: the symbol table puts the callee on tEntityShip; the cast follows it.
+void tEntity::vfunction4(tObject_00413ac3_arg *aObject)
+{
+	((tEntityShip *)this)->fn_004103e2(aObject);
 }

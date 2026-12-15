@@ -771,7 +771,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004144f7	function	tEntity_Placeholder::scalar_deleting_destructor	tEntity_Placeholder	??_GtEntity_Placeholder@@UAEPAXI@Z	claim		rtti
 0x00414513	function	tEntity_Placeholder::~tEntity_Placeholder	tEntity_Placeholder	??1tEntity_Placeholder@@UAE@XZ	claim		rtti
 0x0041451e	function	fn_0041451e	tEntity_Placeholder	?vfunction3@tEntity_Placeholder@@UAEXXZ	claim		vtable
-0x00414546	function	fn_00414546	tEntity				vtable
+0x00414546	function	fn_00414546	tEntity	?vfunction4@tEntity@@UAEXPAVtObject_00413ac3_arg@@@Z	claim		vtable
 0x00414552	function	fn_00414552	tEntity_Placeholder				vtable
 0x00414557	function	fn_00414557	tEntity_Placeholder				vtable
 0x0041455b	function	fn_0041455b		?fn_0041455b@@YAXHH@Z	claim		none
