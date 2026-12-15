@@ -12,6 +12,12 @@ float tFx_Base::vfunction8()
 	return field_10;
 }
 
+// FUNCTION: STARFLEETOP 0x004ec3d7
+bool tFx_Base::vfunction9()
+{
+	return field_0c == 0;
+}
+
 // FUNCTION: STARFLEETOP 0x004ec5c3
 void tFx_ADDBlast::vfunction13()
 {
