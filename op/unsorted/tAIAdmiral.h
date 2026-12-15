@@ -5,6 +5,8 @@
 #define tAIAdmiral_h 1
 
 #include "unsorted/tEntity.h"
+#include "unsorted/fn_005d6a72_list.h"
+#include "unsorted/fn_005717f7_vector.h"
 
 // 0x118 bytes (RTTI's estimate, 280). fn_00522a09 creates one for a team with the team's ID,
 // gives it an entity ID at +0x1c and adds it with mAddEntity. The vftable overrides slots 0, 2
@@ -19,7 +21,13 @@ public:
 	void fn_0051c1e1(void *pSlot);
 	void fn_0051c76f(int param_1, int param_2);
 
-	char m_pad0088[0x118 - 0x88];
+	char m_pad0088[0x8c - 0x88];
+	// HYPOTHESIS: member types from the destructor's calls (0x005d6a72, 0x00571a7a); offsets from its this+N.
+	fn_005d6a72_list m_list8c;
+	fn_005717f7_vector m_vector98;
+	char m_pad00a8[0xb8 - 0xa8];
+	fn_005d6a72_list m_listb8;
+	char m_pad00c4[0x118 - 0xc4];
 };
 
 typedef char tAIAdmiral_size_is_0x118[sizeof(tAIAdmiral) == 0x118 ? 1 : -1];
