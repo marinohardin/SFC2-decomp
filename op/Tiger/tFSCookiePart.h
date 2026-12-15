@@ -1,0 +1,59 @@
+//	tFSCookiePart.h: tFSCookiePart, the part that holds the file system's cookie managers, and the
+//	manager template it holds.
+// Evidence:  RTTI (base tPart), vftable 0x007986e4; tgfsys.cpp binds the part.
+//
+//	HYPOTHESIS: the original's header for these classes is not recovered.
+
+#ifndef tFSCookiePart_h
+#define tFSCookiePart_h
+
+// tsay.h carries tpart.h and the part binding macros.
+#include "Tiger/tsay.h"
+#include "Tiger/tFSSession.h"
+#include "Tiger/tCountMap.h"
+
+template <class tVolumeType, class tDirType, class tPathType>
+class tFileSystemCookieManager
+{
+public:
+	tFSSession	*mResolve( tSession &session );
+	// Out of line in the exe (STARFLEETOP 0x006357d0), as twDir::mGetPathIterator calls it.
+	tPath	mMake( tPathType &path );
+
+	// HYPOTHESIS: each removal lowers the count tFileSession::tFileSession raises, then removes the
+	// cookie from its manager, as tFSSession::~tFSSession has them; these overloads are not named
+	// by the exe.
+	void mRemove( tVolume &cookie )			{ f_04--; fVolumeCookies.mRemove( cookie ); }	void mRemove( tDir &cookie )			{ f_04--; fDirCookies.mRemove( cookie ); }
+	void mRemove( tPath &cookie )			{ f_04--; fPathCookies.mRemove( cookie ); }
+	void mRemove( tVolIterator &cookie )	{ f_04--; fVolIterCookies.mRemove( cookie ); }
+	void mRemove( tDirIterator &cookie )	{ f_04--; fDirIterCookies.mRemove( cookie ); }
+	void mRemove( tSession &cookie )		{ f_04--; fSessionCookies.mRemove( cookie ); }
+	void mRemove( tPathIterator &cookie )	{ f_04--; fPathIterCookies.mRemove( cookie ); }
+
+	// HYPOTHESIS: f_04 is the count tFileSession::tFileSession raises; f_00 is not recovered. The
+	// managers follow the offsets tFSSession::~tFSSession removes through; the member names are
+	// not recovered.
+	int32u										f_00;
+	int32u										f_04;
+	tCookieManager<tVolume,tVolumeType>			fVolumeCookies;		// +0x08
+	tCookieManager<tDir,tDirType>				fDirCookies;		// +0xc10
+	tCookieManager<tPath,tPathType>				fPathCookies;		// +0x1818
+	tCookieManager<tSession,tFSSession>			fSessionCookies;	// +0x2420
+	tCookieManager<tVolIterator,tVolIterParent>	fVolIterCookies;	// +0x3028
+	tCookieManager<tDirIterator,tDirIterParent>	fDirIterCookies;	// +0x3c30
+	tCookieManager<tPathIterator,tPathIterParent>	fPathIterCookies;	// +0x4838
+};
+
+class tFSCookiePart: public tPart
+{
+public:
+	GenAbstractBinding( tFSCookiePart );
+
+	tFileSystemCookieManager<twVolume,twDir,twPath>	fFSCookies;		// +0x0c
+};
+
+// HYPOTHESIS: 0x544c bytes, from the member offsets above (seven 0xc08-byte managers after the
+// two counts, from +0x0c).
+typedef char tFSCookiePart_size_is_0x544c[ sizeof( tFSCookiePart ) == 0x544c ? 1 : -1 ];
+
+#endif	// tFSCookiePart_h
