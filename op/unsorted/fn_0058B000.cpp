@@ -3,15 +3,15 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the slots are virtual and return members at +0x34 and +0x44; the other slots are not declared.
-class tServerWatchdog {
-public:
-	virtual char* vfunction6();
-	virtual char* vfunction7();
-	char field_4[0x30];
-	char field_34[0x10];
-	char field_44[1];
-};
+#include "unsorted/tServerWatchdog.h"
+// The class is in unsorted/tServerWatchdog.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058b23f
 char* tServerWatchdog::vfunction6()

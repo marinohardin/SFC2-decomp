@@ -88,7 +88,7 @@ void nSwitch::tDataHandler::fn_0071d0a0( tSmartPtr<tAddress> address )
 	f_58 = true;
 	// HYPOTHESIS: the original inlined the smart pointer's pointer assignment here; SmartPtr.h
 	// declares it without a body, so the build calls it out of line.
-	f_ac = address.Get();
+	fMyAddress = address.Get();
 }
 
 // FUNCTION: STARFLEETOP 0x0071d170
@@ -96,18 +96,18 @@ void nSwitch::tDataHandler::fn_0071d170( void )
 {
 	f_58 = false;
 	// The original inlines the smart pointer's assignment: release if set, then clear.
-	f_ac = NULL;
+	fMyAddress = NULL;
 }
 
 // FUNCTION: STARFLEETOP 0x0071d1a0
 tSmartPtr<nSwitch::tAddress> nSwitch::tDataHandler::fn_slot7( void )
 {
 	nSwitch::tSwitch::fn_00713b20();
-	return f_ac;
+	return fMyAddress;
 }
 
 // FUNCTION: STARFLEETOP 0x0071d1f0
 tSmartPtr<nSwitch::tAddress> nSwitch::tDataHandler::fn_slot9( void )
 {
-	return f_ac.Get();
+	return fMyAddress.Get();
 }

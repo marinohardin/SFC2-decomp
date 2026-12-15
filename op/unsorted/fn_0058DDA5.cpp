@@ -27,14 +27,14 @@ namespace nAsyncShipProcedures
 		unsigned char field_44[ 0x48 - sizeof( nSwitch::tAsyncProcedure ) ];
 	};
 
-	// Name from the exe's RTTI (ctor 0x00587318). HYPOTHESIS: the parameter follows the sibling procedures of this namespace; only the size the owner allocates is known.
-	class tCreateShips : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tCreateShips( void* relay );
+};
+#include "unsorted/nAsyncShipProcedures__tCreateShips.h"
+namespace nAsyncShipProcedures
+{
+	// tCreateShips is in unsorted/nAsyncShipProcedures__tCreateShips.h; empty lines keep the line
+	// numbers.
 
-		unsigned char field_44[ 0x88 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
+
 
 	// Unit-local stand-in for the RTTI class nAsyncShipProcedures::tTradeInShip (ctor 0x00588f04); the real name is declared in another unit. HYPOTHESIS: the parameter follows the sibling procedures of this namespace; only the size the owner allocates is known.
 	class tAsyncShipProcedure_tTradeInShip : public nSwitch::tAsyncProcedure

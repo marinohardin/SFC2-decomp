@@ -3,14 +3,14 @@
 #include "unsorted/tNotifiee.h"
 #include "unsorted/tValueBtn.h"
 
-// HYPOTHESIS: the class is tMedalsPanel (neighbouring functions 0x00600e70..0x00600f61); no
-// header declares it yet, so this is a local declaration of only what this function uses.
-class tMedalsPanel
-{
-public:
-	void FUN_00600f90( fn_0042a480_object* character );
-	void FUN_00600fba( int index );
-};
+#include "unsorted/tMedalsPanel.h"
+// The class is in unsorted/tMedalsPanel.h; empty lines keep the line numbers.
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00600f8d
 void tMetaClientPanel::fn_slot14( long, long, long, long, long, long, long, long )

@@ -1,0 +1,51 @@
+//	unsorted/tScrollText_Base.h
+//
+//	tScrollText_Base, the base of the scrolling text (tState_Namespace_ScrollText::
+//	tScrollText_SFC). Its functions are in unsorted/tScrollText_Base.cpp.
+//
+//	Name from the exe's RTTI (.?AVtScrollText_Base@@, no base). Its destructor (0x0050b469) only
+//	sets the vtable, so the class has no member: 4 bytes, as the class recovery says. The slots are
+//	its vtable at 0x007aae7c, named as the class recovery counts them (from 1): slot 0 the
+//	destructor (deleting 0x0050b470), slots 1 and 6 to 11 the exe's pure-virtual stub, slots 2 to 5
+//	(0x0050b07d, 0x0050afe1, 0x0050b1a0, 0x0050b11d) and 12 (0x0050b227) its own.
+
+#if !defined( tScrollText_Base_h )
+#define tScrollText_Base_h
+
+#include "Common/BaseTypes.h"
+
+class tScrollText_Base
+{
+public:
+	virtual ~tScrollText_Base();
+
+	// The pure slots take the signatures of tScrollText_SFC's overrides.
+	// Slot 1 (0x0050b3c8 in the derived class): empties the list of lines.
+	virtual void	vfunction2() = 0;
+	// HYPOTHESIS: slots 2 to 5 only hold their places; their signatures are not recovered.
+	virtual void	vfunction3();
+	virtual void	vfunction4();
+	virtual void	vfunction5();
+	virtual void	vfunction6();
+	// Slots 6 and 7 (0x0050b8c9, 0x0050b866): add a narrow or a wide string; both copy it into
+	// a new wide string and pass it on with the second argument.
+	// HYPOTHESIS: the second argument's type.
+	virtual void	vfunction7( const char* text, long param_2 ) = 0;
+	virtual void	vfunction8( const unsigned short* text, long param_2 ) = 0;
+	// Slot 8 (0x0050b505): draws the lines on its argument, an object it calls through its vtable.
+	// HYPOTHESIS: the argument's class is not recovered.
+	virtual void	vfunction9( void* param_1 ) = 0;
+	// Slot 9 (0x0050b659): stores the four arguments at +0x0c to +0x18.
+	virtual void	vfunction10( long param_1, long param_2, long param_3, long param_4 ) = 0;
+	// Slots 10 and 11 (0x0050b3dc, 0x0050b3f1): set the scroll speed and the delay derived from it.
+	virtual void	vfunction11( float param_1 ) = 0;
+	virtual void	vfunction12() = 0;
+	// Slot 12 (0x0050b227): formats the text ("%s (%d)" when the count is not negative) and
+	// returns false when it repeats the last text within the delay, else records it.
+	// HYPOTHESIS: the argument types, from the format and the comparison.
+	virtual bool	vfunction13( float delay, const char* text, int count );
+};
+
+typedef char tScrollText_Base_size_is_0x4[sizeof(tScrollText_Base) == 0x4 ? 1 : -1];
+
+#endif

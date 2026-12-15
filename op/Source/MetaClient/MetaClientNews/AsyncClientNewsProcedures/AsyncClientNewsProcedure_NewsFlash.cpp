@@ -8,19 +8,19 @@
 #include "unsorted/nStoredProcedureArguments__tNotifyEvent.h"
 #include "unsorted/nStoredProcedureArguments__tGetNewsRequest.h"
 
-namespace nAsyncClientNewsProcedure
-{
+#include "Source/MetaClient/MetaClientNews/AsyncClientNewsProcedures/nAsyncClientNewsProcedure__tNewsFlash.h"
+// The class is in nAsyncClientNewsProcedure__tNewsFlash.h; empty lines keep the line numbers.
 
-	// Name from the exe's RTTI (.?AVtNewsFlash@nAsyncClientNewsProcedure@@).
-	class tNewsFlash : public nSwitch::tAsyncProcedure
-	{
-	public:
-		// HYPOTHESIS: the callback registered for the news flash message (the RTTI names a
-		// tMemberCallback<tNewsFlash,const nDataStore::tBuffer*>).
-		void fn_005dc8a8( const nDataStore::tBuffer* buffer );
-	};
 
-};
+
+
+
+
+
+
+
+
+
 
 using namespace nAsyncClientNewsProcedure;
 using namespace nStoredProcedureArguments;
@@ -56,7 +56,7 @@ using namespace nStoredProcedureArguments;
 
 
 // FUNCTION: STARFLEETOP 0x005dc8a8
-void tNewsFlash::fn_005dc8a8( const nDataStore::tBuffer* buffer )
+void nAsyncClientNewsProcedure::tNewsFlash::fn_005dc8a8( const nDataStore::tBuffer* buffer )
 {
 	nLog::info << "MetaClient: kNewsFlash" << nLog::report;
 

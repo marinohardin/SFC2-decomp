@@ -5,15 +5,15 @@
 
 #include "unsorted/tMetaClientSupplyDockPanelCreator.h"
 
-// The constructor at 0x005f4e14 stores the vtable ??_7tMetaClientSupplyDockPanel (0x007b57b4);
-// the 0x1cc size is the operator new argument below. The members are not recovered.
-class tMetaClientSupplyDockPanel
-{
-public:
-	tMetaClientSupplyDockPanel();
+#include "unsorted/tMetaClientSupplyDockPanel.h"
+// The class is in unsorted/tMetaClientSupplyDockPanel.h; empty lines keep the line numbers.
 
-	char	pad00[0x1cc];
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005f6cde
 tMetaClientSupplyDockPanelCreator::tMetaClientSupplyDockPanelCreator()

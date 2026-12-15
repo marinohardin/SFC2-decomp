@@ -22,8 +22,8 @@
 
 
 
-namespace nStoredProcedureArguments
-{
+
+
 
 
 
@@ -52,79 +52,79 @@ namespace nStoredProcedureArguments
 
 
 
-	// Name from the exe's RTTI. The destructor is the implicit one.
-	class tCloseBidsRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		tCloseBidsRequest( tSmartPtr<tObject_005d3679> replyAddress );
+#include "Meta/Servers/Economy/AsyncEconomyProcedures/nStoredProcedureArguments__tCloseBidsRequest.h"
+#include "Meta/Servers/Economy/AsyncEconomyProcedures/nStoredProcedureArguments__tScrapShipsRequest.h"
+#include "Meta/Servers/Economy/AsyncEconomyProcedures/nStoredProcedureArguments__tScrapShipsRequest__tScrapShipsResponse.h"
+#include "Meta/Servers/Economy/AsyncEconomyProcedures/nStoredProcedureArguments__tGetNumLoggedOnCharactersRequest.h"
+// The requests are in the headers above, each named after its class; empty lines keep the line
+// numbers.
 
-		virtual void StreamOut( nDataStore::tOutput& output ) const;
-		virtual void StreamIn( nDataStore::tInput& input );
-	};
 
-	// Name from the exe's RTTI. The destructor is the implicit one.
-	class tScrapShipsRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		// Name from the exe's RTTI. Its constructor is 0x0055769f; the destructor is the implicit
-		// one, which 0x005a7296 inlines (the vector's destructor 0x0053d691, then tResponse's).
-		class tScrapShipsResponse : public nSwitch::tResponse
-		{
-		public:
-			// HYPOTHESIS: passed on to tResponse's constructor, whose argument is not used.
-			tScrapShipsResponse( int32 param_1 );
 
-			virtual void StreamOut( nDataStore::tOutput& output ) const;
-			virtual void StreamIn( nDataStore::tInput& input );
 
-			std::vector<nDatabase::tID> field_10;
-		};
 
-		tScrapShipsRequest( tSmartPtr<tObject_005d3679> replyAddress );
 
-		virtual void StreamOut( nDataStore::tOutput& output ) const;
-		virtual void StreamIn( nDataStore::tInput& input );
 
-		// HYPOTHESIS: 0x005a71c4 stores the relay's value through the result.
-		int32& fn_0055e877();
 
-		// HYPOTHESIS: the size is the stack frame's of 0x005a71c4; member names are not recovered.
-		int32 field_18;
-		int32 field_1c;
-	};
 
-	// Name from the exe's RTTI. Constructor 0x0055526b, destructor 0x005552f7.
-	// HYPOTHESIS: the parameter types and the member follow how 0x005a7296 builds one.
-	class tGetNumLoggedOnCharactersRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		tGetNumLoggedOnCharactersRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2 );
-		virtual ~tGetNumLoggedOnCharactersRequest();
 
-		virtual void StreamOut( nDataStore::tOutput& output ) const;
-		virtual void StreamIn( nDataStore::tInput& input );
 
-		int32 field_18;
-	};
 
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: fn_005d481f returns the server settings; name not known.
 tSettings* fn_005d481f();
 
-// Name from the exe's RTTI. Only the members tTurnBreak calls are declared.
-// HYPOTHESIS: fn_005a7fee and fn_005a8000, which follow the relay's own functions, are members
-// of it; their types follow how tTurnBreak uses them.
-class tEconomyRelayS
-{
-public:
-	int32 fn_005a7fee( int32 param_1 );
-	int32 fn_005a8000();
-	// HYPOTHESIS: 0x005a71c4 passes the result on in a tScrapShipsRequest.
-	int32 fn_005a8004();
-	// HYPOTHESIS: 0x005a710e calls 0x005a2b23 on the relay with the announced turn.
-	void fn_005a2b23( int32 param_1 );
-};
+#include "Meta/Servers/Economy/AsyncEconomyProcedures/tEconomyRelayS.h"
+// The class is in tEconomyRelayS.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
 
 
 #include "Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.h"

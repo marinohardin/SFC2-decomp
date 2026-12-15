@@ -25,18 +25,18 @@ public:
 	virtual int32 vfunction8( int32 param_1 );
 };
 
-// Name from the exe's RTTI (.?AVtInitialize@nAsyncMapProcedures@@). Only the members the
-// rebuilt functions touch are declared; the destructor (0x005acd32) is not rebuilt yet.
-namespace nAsyncMapProcedures { class tInitialize : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tInitialize();
-		virtual void vfunction5();
-	protected:
-		fn_005b76c9_class* field_44;
-		fn_005adca2_class* fpMyRelay;
-	};
-}
+#include "unsorted/nAsyncMapProcedures__tInitialize.h"
+// The class is in unsorted/nAsyncMapProcedures__tInitialize.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
 
 using namespace nAsyncMapProcedures;
 

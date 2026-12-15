@@ -4,25 +4,25 @@
 #include "Common/Database/DatabaseObject.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
-class tMetaMapDesc : public nDatabase::tDatabaseObject
-{
-public:
-	tMetaMapDesc();	// HYPOTHESIS: defined at 0x00538c9b, called by the allocator's mAllocate.
-	// HYPOTHESIS: the three arguments are stored as they come; their meaning is not known.
-	tMetaMapDesc( void** param_1, int32u param_2, bool param_3 );
+#include "unsorted/tMetaMapDesc.h"
+// The class is in unsorted/tMetaMapDesc.h; empty lines keep the line numbers.
 
-	virtual	void StreamOut( nDataStore::tOutput& output ) const;
-	virtual	void StreamIn( nDataStore::tInput& input );
-// SQL Operations
-	virtual void SQLFillInsertStream( std::stringstream* SQL, bool lastOne = false );
-	virtual void SQLFillUpdateStream( std::stringstream* SQL, bool lastOne = false );
-	virtual const char* SQLTableName() const;
-	virtual const char* SQLFieldNames() const;
-	// HYPOTHESIS: streamed and written to SQL as a 32-bit number, so it may not be a pointer.
-	void** m_48;
-	int32u m_4c;
-	bool m_50;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00538cca
 tMetaMapDesc::tMetaMapDesc( void** param_1, int32u param_2, bool param_3 )

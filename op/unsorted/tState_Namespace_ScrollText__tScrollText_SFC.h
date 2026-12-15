@@ -1,0 +1,65 @@
+//	unsorted/tState_Namespace_ScrollText__tScrollText_SFC.h
+//
+//	tState_Namespace_ScrollText::tScrollText_SFC, the game's scrolling text. Its functions are in
+//	unsorted/tState_Namespace_ScrollText__tScrollText_SFC.cpp, unsorted/fn_0050B000.cpp and
+//	unsorted/fn_0050B659.cpp.
+//
+//	Name from the exe's RTTI (.?AVtScrollText_SFC@tState_Namespace_ScrollText@@, derived from
+//	tScrollText_Base). Its vtable 0x007aae38 keeps the base's slots 2 to 5 and 12 and fills the
+//	others; slots 1 (0x0050b3c8) and 9 (0x0050b659) are bodies the linker shares with
+//	tState_Namespace_HUDText::tHUDText_SFC, which reads the same offsets. The constructor is
+//	0x0050b399, the destructor 0x0050b420 (deleting 0x0050b404).
+
+#if !defined( tState_Namespace_ScrollText__tScrollText_SFC_h )
+#define tState_Namespace_ScrollText__tScrollText_SFC_h
+
+#include "Common/BaseTypes.h"
+#include "unsorted/tScrollText_Base.h"
+
+namespace tState_Namespace_ScrollText { class tScrollText_SFC : public tScrollText_Base
+	{
+	public:
+		// Clears +0x04 to +0x18, +0x20, +0x3c and +0x40 and sets +0x28 to 0.75.
+		tScrollText_SFC();
+		virtual ~tScrollText_SFC();
+
+		virtual void	vfunction2();
+		virtual void	vfunction7( const char* text, long param_2 );
+		virtual void	vfunction8( const unsigned short* text, long param_2 );
+		virtual void	vfunction9( void* param_1 );
+		virtual void	vfunction10( long param_1, long param_2, long param_3, long param_4 );
+		virtual void	vfunction11( float param_1 );
+		virtual void	vfunction12();
+
+		// HYPOTHESIS: the first line of a list; each line holds the next at +0x0, its height
+		// at +0xc and times at +0x18 and +0x20 (slot 8).
+		void*	field_04;
+		long	field_08;
+		// +0x0c to +0x18: the rectangle slot 9 stores (left, top, right, bottom in the order
+		// slot 8 reads them).
+		long	field_0c;
+		long	field_10;
+		long	field_14;
+		long	field_18;
+		long	field_1c;
+		// HYPOTHESIS: a double (the time the scrolling stopped, slot 8); held as two words so
+		// that the class keeps the 4-byte alignment its 0x44 bytes need.
+		int32u	field_20[2];
+		// Slot 11 sets it from +0x2c; the constructor to 0.75.
+		float	field_28;
+		// Slot 10 stores its argument times 0.04.
+		float	field_2c;
+		// Slot 8 stores three values its argument returns.
+		long	field_30;
+		long	field_34;
+		long	field_38;
+		long	field_3c;
+		// HYPOTHESIS: an object slot 8 calls through its vtable (slot 4 returns the line spacing).
+		void*	field_40;
+	};
+}
+
+// HYPOTHESIS: 0x44 bytes, the class recovery's estimate; the constructor's last store is +0x40.
+typedef char tState_Namespace_ScrollText_tScrollText_SFC_size_is_0x44[ sizeof( tState_Namespace_ScrollText::tScrollText_SFC ) == 0x44 ? 1 : -1 ];
+
+#endif
