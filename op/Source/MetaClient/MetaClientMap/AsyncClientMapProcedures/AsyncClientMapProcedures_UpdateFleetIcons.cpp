@@ -8,19 +8,19 @@
 #include "unsorted/nStoredProcedureArguments__tGetFleetDataRequest.h"
 #include "unsorted/fn_0042a480_object.h"
 
-namespace nAsyncClientMapProcedures
-{
+#include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tUpdateFleetIcons.h"
+// The class is in nAsyncClientMapProcedures__tUpdateFleetIcons.h beside this unit; empty lines
+// keep the line numbers.
 
-	// Name from the exe's RTTI (.?AVtUpdateFleetIcons@nAsyncClientMapProcedures@@).
-	class tUpdateFleetIcons : public nSwitch::tAsyncProcedure
-	{
-	public:
-		// HYPOTHESIS: the callback registered for the fleet icon message (the RTTI names a
-		// tMemberCallback<tUpdateFleetIcons,const nDataStore::tBuffer*>).
-		void fn_005e189d( const nDataStore::tBuffer* buffer );
-	};
 
-};
+
+
+
+
+
+
+
+
 
 using namespace nAsyncClientMapProcedures;
 using namespace nStoredProcedureArguments;

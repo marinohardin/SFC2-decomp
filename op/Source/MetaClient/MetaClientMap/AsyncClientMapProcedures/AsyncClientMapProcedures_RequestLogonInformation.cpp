@@ -7,18 +7,18 @@
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/fn_0042a480_object.h"
 
-namespace nAsyncClientMapProcedures
-{
+#include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tRequestLogonInformation.h"
+// The class is in nAsyncClientMapProcedures__tRequestLogonInformation.h beside this unit;
+// empty lines keep the line numbers.
 
-	// Name from the exe's RTTI (.?AVtRequestLogonInformation@nAsyncClientMapProcedures@@).
-	class tRequestLogonInformation : public nSwitch::tAsyncProcedure
-	{
-	public:
-		// HYPOTHESIS: the procedure's start, slot 5 as in the map initialize procedure.
-		virtual void vfunction5();
-	};
 
-};
+
+
+
+
+
+
+
 
 using namespace nAsyncClientMapProcedures;
 using namespace nStoredProcedureArguments;
