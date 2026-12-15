@@ -49,6 +49,7 @@ public:
 	bool vfunction2();
 	bool vfunction3();
 	void vfunction5(char *aDest);
+	void vfunction6(char *aDest);
 	int vfunction7();
 	int vfunction8();
 	bool vfunction24();

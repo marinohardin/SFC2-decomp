@@ -14,10 +14,18 @@ int tMyApp::vfunction8()
 
 // HYPOTHESIS: a character buffer; only its address is known.
 extern char g_0083b878[];
+// HYPOTHESIS: a character buffer; only its address is known.
+extern char g_0083b87c[];
 void __cdecl fn_007364c0(char *aDest, const char *aSource);
 
 // FUNCTION: STARFLEETOP 0x0040c338
 void tMyApp::vfunction5(char *aDest)
 {
 	fn_007364c0(aDest, g_0083b878);
+}
+
+// FUNCTION: STARFLEETOP 0x0040c34b
+void tMyApp::vfunction6(char *aDest)
+{
+	fn_007364c0(aDest, g_0083b87c);
 }
