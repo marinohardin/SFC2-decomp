@@ -28,8 +28,8 @@ class tCompressedPosition : public tHexPoint
 public:
 	tCompressedPosition( const fn_00538c23_class& compressed );
 	virtual ~tCompressedPosition();
-	// HYPOTHESIS: vtable slot 1, tStreamable's StreamOut; tHexPoint.h does not declare that
-	// base, so the slot is first declared here.
+	// HYPOTHESIS: vtable slot 1, tStreamable's StreamOut (the exe's vtable 0x007b084c shares
+	// the body 0x0054e0af with tHexPoint's).
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 };
 

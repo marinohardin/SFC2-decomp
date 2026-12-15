@@ -3,11 +3,12 @@
 
 #ifndef tHexPoint_h
 #define tHexPoint_h 1
-
-// HYPOTHESIS: tHexPoint (dtor 0x005b6a36) is 0x14 bytes; its members are not recovered. The
-// constructor at 0x005b6a12 builds a tStreamable base and stores its two arguments at +0xc and
-// +0x10.
-class tHexPoint {
+#include "Common/DataStore/Streamable.h"
+// tHexPoint is 0x14 bytes on a tStreamable base: RTTI lists nDataStore::tStreamable as its base,
+// its constructors call tStreamable's (0x006f8eb0), 0x005b6a36 jumps to ~tStreamable, and vtable
+// 0x007b4230 slots 1 and 2 (StreamOut, StreamIn) hold bodies the exe shares with other classes.
+// HYPOTHESIS: the constructor at 0x005b6a12 stores its two arguments at +0xc and +0x10.
+class tHexPoint : public nDataStore::tStreamable {
 public:
 	tHexPoint();
 	// HYPOTHESIS: the two coordinates; their types are not known.
@@ -15,8 +16,7 @@ public:
 	// HYPOTHESIS: 0x005b6973 is the copy constructor (0x005bc50f passes the source).
 	tHexPoint(const tHexPoint &other);
 	// The exe's vtable 0x007b4230 holds the scalar deleting destructor in slot 0, and the vector
-	// of these destroys each element through it (0x0053a83f), so the destructor is virtual and
-	// +0x00 is the vtable pointer.
+	// of these destroys each element through it (0x0053a83f).
 	virtual ~tHexPoint();
 	tHexPoint &operator=(const tHexPoint &other);
 	// HYPOTHESIS: 0x005b69d7, called by 0x00543a20 before it stores a new point.
@@ -30,8 +30,8 @@ public:
 	// tAsyncDatabaseSingle::vfunction13 matches against a hex; the stream takes them as long.
 	long fn_0055f269() const;
 	long fn_005e8f21() const;
-	int m_04;
-	int m_08;
+	virtual void StreamOut(nDataStore::tOutput &output) const;
+	virtual void StreamIn(nDataStore::tInput &input);
 	int m_0c;
 	int m_10;
 };
