@@ -99,3 +99,9 @@ tShipSystemsExt::~tShipSystemsExt()
     tIndividualShipSystemList* list = &m04;
     list->vfunction24();
 }
+
+// FUNCTION: STARFLEETOP 0x00448e37
+int tShipSystemsExt::vfunction165()
+{
+    return m950;
+}
