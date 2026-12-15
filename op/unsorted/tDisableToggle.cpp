@@ -1,5 +1,6 @@
 #include "unsorted/tControl.h"
 #include "unsorted/tDisableToggle.h"
+#include "unsorted/tValueBase.h"
 
 // FUNCTION: STARFLEETOP 0x004c93a4
 // FUNCTION: STARFLEETOP 0x004c93c0
@@ -23,4 +24,15 @@ void tDisableToggle::vfunction48( const tString &text )
 {
 	field_1b8 = text;
 	field_1e0 = 1;
+}
+
+// FUNCTION: STARFLEETOP 0x004c963b
+void tDisableToggle::vfunction43( tPoint pt )
+{
+	// MATCH-ONLY: the cast, as in vfunction8.
+	((tControl *)(tVisObject *)this)->field_70 = -((tControl *)(tVisObject *)this)->field_70;
+	tValueBtn::vfunction43( pt );
+	// HYPOTHESIS: the original passes this as well; tValue::vfunction2 as declared takes one argument.
+	if ( field_0x4 )
+		((tValue<long> *)field_0x4)->vfunction2( 1 );
 }

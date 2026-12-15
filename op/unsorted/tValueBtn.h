@@ -47,6 +47,8 @@ public:
 	// tButton's. tTransporterGauge's (0x004c4a59) and tMultiStateSel's (0x004c9768) destructors
 	// jump to it, and tCloakButton's (0x004ca6da) calls it.
 	virtual ~tValueBtn();
+	// 0x00686ef0 (ret 4), described above; the override of tControl's slot 43.
+	virtual void vfunction43( tPoint pt );
 
 	short field_140;	// the highest state: 0x00686ef0 wraps +0x70 to 0 past it
 	tSpriteCntl field_144;	// built by 0x00684bb0
