@@ -1977,7 +1977,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004364b6	function	tBatterySystem::tBatterySystem	tBatterySystem	??0tBatterySystem@@QAE@HHPAUfn_004364b6_param3@@H@Z	claim		claim
 0x004365cd	function	tNotifier::tNotifier	tNotifier	??0tNotifier@@QAE@XZ	callers		rtti
 0x004365f6	function	tNotifier::scalar_deleting_destructor	tNotifier				rtti
-0x00436612	function	tMinMaxFloat::tMinMaxFloat	tMinMaxFloat	??0tMinMaxFloat@@QAE@XZ	callers		rtti
+0x00436612	function	tMinMaxFloat::tMinMaxFloat	tMinMaxFloat	??0tMinMaxFloat@@QAE@XZ	claim		rtti
 0x00436633	function	tValueBase::tValueBase	tValueBase	??0tValueBase@@QAE@XZ	callers		rtti
 0x0043665c	function	fn_0043665c	tIndividualShipSystem	?vfunction11@tIndividualShipSystem@@UAEHXZ	claim		none
 0x00436663	function	fn_00436663	tETrait	?vfunction7@tETrait@@UAEXH@Z	claim		none
@@ -5361,9 +5361,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c025f	function	fn_004c025f	tGameSpeedBar	?vfunction49@tGameSpeedBar@@UAEXXZ	claim		none
 0x004c02c1	function	fn_004c02c1	tGameSpeedBar	?vfunction37@tGameSpeedBar@@UAEXPAVtAsset@@@Z	claim		none
 0x004c0360	function	fn_004c0360	tGameSpeedBar	?vfunction55@tGameSpeedBar@@UAEXM@Z	claim		none
-0x004c0409	function	fn_004c0409	tTurnRateBar				vtable
+0x004c0409	function	fn_004c0409	tTurnRateBar	?vfunction49@tTurnRateBar@@UAEXXZ	claim		vtable
 0x004c042c	function	fn_004c042c	tTurnRateBar				vtable
-0x004c04b8	function	fn_004c04b8	tChargeRateBar				vtable
+0x004c04b8	function	fn_004c04b8	tChargeRateBar	?vfunction49@tChargeRateBar@@UAEXXZ	claim		vtable
 0x004c04db	function	fn_004c04db	tChargeRateBar				vtable
 0x004c0571	function	fn_004c0571					none
 0x004c057b	function	fn_004c057b					none
@@ -5371,7 +5371,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c0602	function	fn_004c0602					none
 0x004c060c	function	fn_004c060c					none
 0x004c0633	function	fn_004c0633	tSoundVolBar				vtable
-0x004c0689	function	fn_004c0689	tAmbientLightBar				vtable
+0x004c0689	function	fn_004c0689	tAmbientLightBar	?vfunction55@tAmbientLightBar@@UAEXM@Z	claim		vtable
 0x004c06c3	function	fn_004c06c3					none
 0x004c06cd	function	fn_004c06cd					none
 0x004c06f4	function	fn_004c06f4	tVoiceVolBar				vtable
@@ -5400,8 +5400,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c09c8	function	tDragBar::~tDragBar	tDragBar	??1tDragBar@@UAE@XZ	claim		claim
 0x004c0a12	function	fn_004c0a12					none
 0x004c0a47	function	tAmbientLightBar::tAmbientLightBar	tAmbientLightBar				rtti
-0x004c0b03	function	tAmbientLightBar::scalar_deleting_destructor	tAmbientLightBar				rtti
-0x004c0b1f	function	tAmbientLightBar::~tAmbientLightBar	tAmbientLightBar				rtti
+0x004c0b03	function	tAmbientLightBar::scalar_deleting_destructor	tAmbientLightBar	??_GtAmbientLightBar@@UAEPAXI@Z	claim		rtti
+0x004c0b1f	function	tAmbientLightBar::~tAmbientLightBar	tAmbientLightBar	??1tAmbientLightBar@@UAE@XZ	claim		rtti
 0x004c0bae	function	fn_004c0bae					none
 0x004c0bf9	function	tShipSpeedBar::scalar_deleting_destructor	tShipSpeedBar				rtti
 0x004c0c15	function	tShipSpeedBar::~tShipSpeedBar	tShipSpeedBar				rtti
@@ -5411,12 +5411,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c0d44	function	tGameSpeedBar::~tGameSpeedBar	tGameSpeedBar	??1tGameSpeedBar@@UAE@XZ	claim		claim
 0x004c0dbc	function	fn_004c0dbc					none
 0x004c0df1	function	tTurnRateBar::tTurnRateBar	tTurnRateBar				rtti
-0x004c0eb7	function	tTurnRateBar::scalar_deleting_destructor	tTurnRateBar				rtti
-0x004c0ed3	function	tTurnRateBar::~tTurnRateBar	tTurnRateBar				rtti
+0x004c0eb7	function	tTurnRateBar::scalar_deleting_destructor	tTurnRateBar	??_GtTurnRateBar@@UAEPAXI@Z	claim		rtti
+0x004c0ed3	function	tTurnRateBar::~tTurnRateBar	tTurnRateBar	??1tTurnRateBar@@UAE@XZ	claim		rtti
 0x004c0f6e	function	fn_004c0f6e					none
 0x004c0fa3	function	tChargeRateBar::tChargeRateBar	tChargeRateBar				rtti
-0x004c1069	function	tChargeRateBar::scalar_deleting_destructor	tChargeRateBar				rtti
-0x004c1085	function	tChargeRateBar::~tChargeRateBar	tChargeRateBar				rtti
+0x004c1069	function	tChargeRateBar::scalar_deleting_destructor	tChargeRateBar	??_GtChargeRateBar@@UAEPAXI@Z	claim		rtti
+0x004c1085	function	tChargeRateBar::~tChargeRateBar	tChargeRateBar	??1tChargeRateBar@@UAE@XZ	claim		rtti
 0x004c1120	function	fn_004c1120					none
 0x004c1155	function	tSoundVolBar::tSoundVolBar	tSoundVolBar				rtti
 0x004c11c9	function	tSoundVolBar::scalar_deleting_destructor	tSoundVolBar				rtti
@@ -5529,10 +5529,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c447f	function	tSpeedGauge::tSpeedGauge	tSpeedGauge				rtti
 0x004c4513	function	tFlasher::~tFlasher	tFlasher				rtti
 0x004c451a	function	tFlasher::scalar_deleting_destructor	tFlasher				rtti
-0x004c4537	function	tSpeedGauge::scalar_deleting_destructor	tSpeedGauge				rtti
-0x004c4553	function	tSpeedGauge::~tSpeedGauge	tSpeedGauge				rtti
-0x004c45d3	function	fn_004c45d3	tSpeedGauge				vtable
-0x004c45e5	function	fn_004c45e5	tSpeedGauge				vtable
+0x004c4537	function	tSpeedGauge::scalar_deleting_destructor	tSpeedGauge	??_GtSpeedGauge@@UAEPAXI@Z	claim		rtti
+0x004c4553	function	tSpeedGauge::~tSpeedGauge	tSpeedGauge	??1tSpeedGauge@@UAE@XZ	claim		rtti
+0x004c45d3	function	fn_004c45d3	tSpeedGauge	?vfunction2@tSpeedGauge@@UAEX_N@Z	claim		vtable
+0x004c45e5	function	fn_004c45e5	tSpeedGauge	?vfunction42@tSpeedGauge@@UAEXXZ	claim		vtable
 0x004c4608	function	fn_004c4608	tSpeedGauge				vtable
 0x004c466a	function	fn_004c466a					none
 0x004c46df	function	fn_004c46df	tSpeedGauge				vtable
@@ -5545,13 +5545,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c4917	function	tSystemGauge::scalar_deleting_destructor	tSystemGauge				rtti
 0x004c4933	function	tSystemGauge::~tSystemGauge	tSystemGauge				rtti
 0x004c4997	function	fn_004c4997	tSystemGauge				vtable
-0x004c4a1a	function	tTransporterGauge::tTransporterGauge	tTransporterGauge				rtti
-0x004c4a3d	function	tTransporterGauge::scalar_deleting_destructor	tTransporterGauge				rtti
-0x004c4a59	function	tTransporterGauge::~tTransporterGauge	tTransporterGauge				rtti
+0x004c4a1a	function	tTransporterGauge::tTransporterGauge	tTransporterGauge	??0tTransporterGauge@@QAE@XZ	claim		rtti
+0x004c4a3d	function	tTransporterGauge::scalar_deleting_destructor	tTransporterGauge	??_GtTransporterGauge@@UAEPAXI@Z	claim		rtti
+0x004c4a59	function	tTransporterGauge::~tTransporterGauge	tTransporterGauge	??1tTransporterGauge@@UAE@XZ	claim		rtti
 0x004c4a6e	function	fn_004c4a6e	tTransporterGauge				vtable
 0x004c4b2a	function	fn_004c4b2a	tTransporterGauge				vtable
-0x004c4c07	function	fn_004c4c07	tTransporterGauge				vtable
-0x004c4c2a	function	fn_004c4c2a	tTransporterGauge				vtable
+0x004c4c07	function	fn_004c4c07	tTransporterGauge	?vfunction48@tTransporterGauge@@UAEXM@Z	claim		vtable
+0x004c4c2a	function	fn_004c4c2a	tTransporterGauge	?vfunction49@tTransporterGauge@@UAEXM@Z	claim		vtable
 0x004c4c6e	function	fn_004c4c6e	tSpeedGauge				vtable
 0x004c4c76	function	fn_004c4c76	tSpeedGauge				vtable
 0x004c4c81	function	fn_004c4c81	tPowerGauge				vtable
@@ -5718,11 +5718,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c7eaf	thunk	fn_004c7eaf					none
 0x004c7eb4	function	fn_004c7eb4	tScrollBarButton				vtable
 0x004c7f07	function	fn_004c7f07	tScrollBarButton				vtable
-0x004c803d	function	fn_004c803d	tScrollBarButton				vtable
+0x004c803d	function	fn_004c803d	tScrollBarButton	?vfunction43@tScrollBarButton@@UAEXUtPoint@@@Z	claim		vtable
 0x004c806d	function	fn_004c806d	tScrollBarButton	?vfunction44@tScrollBarButton@@UAEXUtPoint@@@Z	claim		none
 0x004c80a1	function	fn_004c80a1	tScrollBarButton	?vfunction45@tScrollBarButton@@UAEXUtPoint@@@Z	claim		none
-0x004c80d1	function	fn_004c80d1	tScrollBarButton				vtable
-0x004c80f8	function	fn_004c80f8	tScrollBarButton				vtable
+0x004c80d1	function	fn_004c80d1	tScrollBarButton	?vfunction47@tScrollBarButton@@UAEXXZ	claim		vtable
+0x004c80f8	function	fn_004c80f8	tScrollBarButton	?vfunction39@tScrollBarButton@@UAEXXZ	claim		vtable
 0x004c8109	function	tScrollBar::tScrollBar	tScrollBar	??0tScrollBar@@QAE@XZ	claim		claim
 0x004c81e5	function	tScrollBar::scalar_deleting_destructor	tScrollBar				rtti
 0x004c8201	function	tScrollBar::~tScrollBar	tScrollBar	??1tScrollBar@@UAE@XZ	claim		claim
@@ -5761,20 +5761,20 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c91b0	function	fn_004c91b0	tPushToggle	?vfunction8@tPushToggle@@UAEXPBUtRect@@@Z	claim		none
 0x004c91d9	function	fn_004c91d9					none
 0x004c920e	function	tFlashPToggle::tFlashPToggle	tFlashPToggle				rtti
-0x004c9257	function	tFlashPToggle::scalar_deleting_destructor	tFlashPToggle				rtti
+0x004c9257	function	tFlashPToggle::scalar_deleting_destructor	tFlashPToggle	??_GtFlashPToggle@@UAEPAXI@Z	claim		rtti
 0x004c9273	function	tFlasher::~tFlasher	tFlasher				rtti
-0x004c928c	function	fn_004c928c	tFlashPToggle				vtable
+0x004c928c	function	fn_004c928c	tFlashPToggle	?vfunction43@tFlashPToggle@@UAEXUtPoint@@@Z	claim		vtable
 0x004c92bf	function	fn_004c92bf	tFlashPToggle				vtable
 0x004c9306	function	fn_004c9306					none
 0x004c933b	function	tDisableToggle::~tDisableToggle	tDisableToggle				rtti
-0x004c93a4	function	tDisableToggle::scalar_deleting_destructor	tDisableToggle				rtti
-0x004c93c0	function	tDisableToggle::~tDisableToggle	tDisableToggle				rtti
+0x004c93a4	function	tDisableToggle::scalar_deleting_destructor	tDisableToggle	??_GtDisableToggle@@UAEPAXI@Z	claim		rtti
+0x004c93c0	function	tDisableToggle::~tDisableToggle	tDisableToggle	??1tDisableToggle@@UAE@XZ	claim		rtti
 0x004c9429	function	fn_004c9429	tDisableToggle				vtable
-0x004c9510	function	fn_004c9510	tDisableToggle				vtable
+0x004c9510	function	fn_004c9510	tDisableToggle	?vfunction8@tDisableToggle@@UAEXPBUtRect@@@Z	claim		vtable
 0x004c9546	function	fn_004c9546	tDisableToggle				vtable
-0x004c9592	function	fn_004c9592	tDisableToggle				vtable
+0x004c9592	function	fn_004c9592	tDisableToggle	?vfunction48@tDisableToggle@@UAEXABVtString@@@Z	claim		vtable
 0x004c95c3	function	fn_004c95c3	tDisableToggle				vtable
-0x004c963b	function	fn_004c963b	tDisableToggle				vtable
+0x004c963b	function	fn_004c963b	tDisableToggle	?vfunction43@tDisableToggle@@UAEXUtPoint@@@Z	claim		vtable
 0x004c9677	function	fn_004c9677					none
 0x004c96c2	function	fn_004c96c2	tValueBtn				vtable
 0x004c96d8	thunk	fn_004c96d8	tMultiStateText				vtable

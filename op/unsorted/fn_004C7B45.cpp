@@ -127,3 +127,23 @@ void tScrollBarButton::vfunction45( tPoint pt )
 	field_180 = 0;
 	field_17C = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x004c80d1
+void tScrollBarButton::vfunction47()
+{
+	tPushBtnBase::vfunction47();
+	if ( field_68 & 0x10 )
+	{
+		((fn_004c7b45_Object *)this)->fn_004c7b45();	// HYPOTHESIS: 0x004c7b45 is a tScrollBarButton member
+		return;
+	}
+	field_180 = 0;
+	field_17C = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004c80f8
+void tScrollBarButton::vfunction39()
+{
+	tPushBtnBase::vfunction39();
+	field_180 = 0;
+}
