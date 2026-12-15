@@ -13,10 +13,7 @@
 
 #include "Switch/AsyncProcedure.h"
 
-namespace nAsyncChatProcedures { class tCharacterLoggedOff; }
-
-// Defined by its qualified name: other namespaces declare a class of the same name.
-class nAsyncChatProcedures::tCharacterLoggedOff : public nSwitch::tAsyncProcedure
+namespace nAsyncChatProcedures { class tCharacterLoggedOff : public nSwitch::tAsyncProcedure
 	{
 	public:
 		virtual ~tCharacterLoggedOff();
@@ -25,6 +22,7 @@ class nAsyncChatProcedures::tCharacterLoggedOff : public nSwitch::tAsyncProcedur
 		// HYPOTHESIS: one word, from the class recovery's size; not recovered.
 		int32u field_44;
 	};
+}
 
 // HYPOTHESIS: 0x48 bytes, the class recovery's estimate.
 typedef char nAsyncChatProcedures_tCharacterLoggedOff_size_is_0x48[ sizeof( nAsyncChatProcedures::tCharacterLoggedOff ) == 0x48 ? 1 : -1 ];
