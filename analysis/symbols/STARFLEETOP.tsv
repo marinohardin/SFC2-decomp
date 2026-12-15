@@ -9976,7 +9976,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005500fa	function	fn_005500fa					none
 0x00550150	function	fn_00550150		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtMissionSelection@tChooseMissionRequest@@V?$allocator@VtMissionSelection@tChooseMissionRequest@@@std@@@std@@@Z	callers		none
 0x005501ee	function	fn_005501ee					none
-0x0055021b	function	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection::tMissionSelection	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection				rtti
+0x0055021b	function	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection::tMissionSelection	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection	??0tMissionSelection@tChooseMissionRequest@nStoredProcedureArguments@@QAE@ABV012@@Z	claim		rtti
 0x0055028a	function	fn_0055028a					none
 0x00550344	function	fn_00550344					none
 0x00550355	function	fn_00550355					none

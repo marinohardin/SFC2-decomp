@@ -39,4 +39,10 @@ void tChooseMissionRequest::tMissionSelection::StreamIn( nDataStore::tInput& inp
 	input >> field_0c >> field_1c;
 }
 
+// FUNCTION: STARFLEETOP 0x0055021b
+tChooseMissionRequest::tMissionSelection::tMissionSelection( const tMissionSelection& other )
+	: nDataStore::tStreamable( other ), field_0c( other.field_0c ), field_1c( other.field_1c )
+{
+}
+
 }
