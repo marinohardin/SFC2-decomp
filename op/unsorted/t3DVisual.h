@@ -21,6 +21,9 @@ public:
 	virtual void vfunction8(void *param_1, float param_2, float param_3, int param_4);	// +0x1c, 0x0042f2f3
 	// HYPOTHESIS: three dword arguments (ret 0xc), types unread.
 	virtual void vfunction9(int param_1, int param_2, int param_3);	// +0x20, 0x004ec3e5
+	// HYPOTHESIS: slot +0x64 (0x00504078); declared non-virtual until slots 10-25 are
+	// known, so the derived classes' same-named members keep their symbols. Return type unread.
+	float vfunction26();
 
 	int m04;
 };

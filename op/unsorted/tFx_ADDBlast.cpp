@@ -36,3 +36,9 @@ void tFx_ADDBlast::vfunction13()
 	tPoint3 delta = field_58 - field_28;
 	field_10 = delta.mLength() * 0.5f;
 }
+
+// FUNCTION: STARFLEETOP 0x00504078
+float t3DVisual::vfunction26()
+{
+	return 0.0f;
+}
