@@ -27,7 +27,7 @@ namespace nStoredProcedureArguments { class tGetNumLoggedOnCharactersRequest : p
 		virtual void StreamIn( nDataStore::tInput& input );
 
 		// HYPOTHESIS: StreamOut (0x00555302) writes one byte of it, so it may be a bool.
-		int32 field_18;
+		int8u field_18;
 	};
 }
 
