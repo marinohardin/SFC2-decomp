@@ -2,6 +2,7 @@
 
 // The class is in unsorted/tEntity_Astral_WormHole.h; empty lines keep the line numbers.
 #include "unsorted/tEntity_Astral_WormHole.h"
+#include "unsorted/tEntity_Astral_Hypermass.h"
 
 
 
@@ -12,4 +13,12 @@
 int tEntity_Astral_WormHole::vfunction18()
 {
 	return 0x1a;
+}
+
+// FUNCTION: STARFLEETOP 0x004116af
+void tEntity_Astral_Hypermass::vfunction3()
+{
+	// HYPOTHESIS: field_0x1bc is the effect created in the constructor, as in the Fissure.
+	if (field_0x1bc)
+		((tFx_Base *)field_0x1bc)->vfunction12(fCurrPos, fCurrPos, 1.0f);
 }
