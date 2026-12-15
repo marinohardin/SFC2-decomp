@@ -376,7 +376,9 @@ public:
     virtual float vfunction79();
     virtual void vfunction80();
     virtual void vfunction81();
-    virtual void vfunction82();
+    // Slot 81 returns an int: tRepairableShipSystem's vftable holds 0x00402fa5 (xor eax, eax)
+    // there, and the bridge, battery, lab and damage control systems 0x00438c39 (returns 2).
+    virtual int vfunction82();
     // HYPOTHESIS: slot 82; returns the byte at +0x44.
     virtual bool vfunction83();
     // HYPOTHESIS: slot 83; stores its argument in the byte at +0x44 read by slot 82.

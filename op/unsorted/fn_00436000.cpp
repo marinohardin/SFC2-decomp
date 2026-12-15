@@ -234,27 +234,27 @@ unsigned char tSafeArray<tClassTrackingInfo>::mIsThisIndexValid( unsigned long i
 	return (short)( index >> 16 ) == (short)f08[realIndex] && f04[realIndex] != NULL;
 }
 
-// HYPOTHESIS: the constructor's third argument; only the two ints at +4 and +8 are read.
-struct fn_004364b6_param3
-{
-	int field_0;
-	int field_4;
-	int field_8;
-};
+#include "unsorted/tBatterySystem.h"
+// tBatterySystem and its constructor's third argument are declared in
+// unsorted/tBatterySystem.h; empty lines keep the line numbers.
 
-// RTTI: tBatterySystem : tRepairableShipSystem (vtable 0x007993cc).
-class tBatterySystem : public tRepairableShipSystem
-{
-public:
-	// HYPOTHESIS: four parameters (ret 0x10), as tCloakSystem's; the fourth is unused here.
-	tBatterySystem( int param_1, int param_2, fn_004364b6_param3 *param_3, int param_4 );
 
-	// The base ends at +0x80 (its double at +0x48 rounds its size up to 8).
-	tValue<long> field_80;
-	tMinMaxFloat field_9c;
-	int field_c0;
-	bool field_c4;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004364b6
 tBatterySystem::tBatterySystem( int param_1, int param_2, fn_004364b6_param3 *param_3, int param_4 )
