@@ -19,7 +19,7 @@ int __cdecl fn_00453c60(const char* name, int a2, int a3);
 // Only the members 0x004e2b02 uses are declared here.
 
 #include "unsorted/tObject_0090be60.h"
-
+#include "unsorted/tIndividualShipSystem.h"
 
 
 
@@ -632,7 +632,7 @@ void tPhaserBank::vfunction39(float param_1)
 {
     // HYPOTHESIS: the per-frame update: counts every bank's recovery timer down by the
     // elapsed time, then at most once per interval checks the owning ship.
-    fn_0043d696(param_1);
+    ((tRepairableShipSystem *)this)->tRepairableShipSystem::vfunction39(param_1);
     bool& used = field_4c0;
     if (used)
         used = false;
