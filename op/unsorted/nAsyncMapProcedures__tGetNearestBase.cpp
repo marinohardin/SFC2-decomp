@@ -2,20 +2,20 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tHexPoint.h"
 
-namespace nStoredProcedureArguments
-{
-	// HYPOTHESIS: the name is the symbol table's for the procedure's request; the destructor
-	// shows only the base and a tHexPoint at +0x1c. The member at +0x18 is not recovered.
-	class tGetNearestBaseRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		virtual	void StreamOut( nDataStore::tOutput& output ) const;
-		virtual	void StreamIn( nDataStore::tInput& input );
+#include "unsorted/nStoredProcedureArguments__tGetNearestBaseRequest.h"
+// The class is in unsorted/nStoredProcedureArguments__tGetNearestBaseRequest.h; empty lines keep the line numbers.
 
-		int field_18;
-		tHexPoint field_1c;
-	};
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // Name from the exe's RTTI; only the virtual destructor and the members it destroys are
 // recovered.
