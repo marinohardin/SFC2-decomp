@@ -11,21 +11,21 @@
 #include "unsorted/tApp3dBase.h"
 #include "Tiger/tStrManagerPart.h"
 
-// HYPOTHESIS: a member object at +0x24 whose constructor is 0x005298a6; its type is unknown.
-class fn_005298a6_Member {
-public:
-	fn_005298a6_Member();
-	// HYPOTHESIS: the member has a destructor; ~tSfcApp3d (0x0040ab43) calls it.
-	~fn_005298a6_Member();
-	// HYPOTHESIS: shuts the member down; the shutdown at 0x0040ab7e calls it on &m_field24.
-	void fn_0040147b();
-	// HYPOTHESIS: starts the member up; vfunction21 passes it the result of 0x006997b0.
-	void fn_004013f0(int);
+#include "unsorted/tSfcApp3d.h"
+// tSfcApp3d and its member at +0x24 are in unsorted/tSfcApp3d.h; empty lines keep the line
+// numbers.
 
-	// HYPOTHESIS: the member sits at +0x24, not +0x21, so it holds at least one
-	// four-byte field; its contents are unknown.
-	int m_field0;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the sound system object at 0x0084b47c; the three getters return the volumes the
 // shutdown stores under "Sound" (+0x44 GlobalVolume, +0x60 MusicVolume, +0x4c VoiceVolume),
@@ -175,31 +175,31 @@ void fn_00469ed8();
 void fn_00504399();
 void fn_0060c3fa();
 
-// HYPOTHESIS: field names and types are unknown; offsets are from the constructor only.
-class tSfcApp3d : public tApp3dBase {
-public:
-	tSfcApp3d();
-	virtual ~tSfcApp3d();
-	void vfunction12();
-	void fn_0040ab7e();
-	void fn_0040acb6();
-	virtual bool vfunction21(tApplication *);
-	// HYPOTHESIS: the per-frame update; the base slot it overrides is not established.
-	bool vfunction13();
-	void vfunction9(tView3D *);
-	void vfunction8(tView3D *);
-	void vfunction1(tView3D *);
-	void vfunction3(tView3D *);
-	void vfunction2(tView3D *);
-	void vfunction4(tView3D *);
+// The class is in unsorted/tSfcApp3d.h; empty lines keep the line numbers.
 
-	char m_field18;    // +0x18
-	char m_field19;    // +0x19
-	char m_field1A;    // +0x1a
-	int m_field1C;     // +0x1c
-	char m_field20;    // +0x20
-	fn_005298a6_Member m_field24;    // +0x24
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0040aad2
 tSfcApp3d::tSfcApp3d()
