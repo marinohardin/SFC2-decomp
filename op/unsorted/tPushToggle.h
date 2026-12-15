@@ -40,15 +40,17 @@ public:
 	unsigned char field_0[ 8 ];
 };
 
-// Its overrides (vfunction8 0x004c91b0, vfunction37 0x004c90c9, vfunction39 0x004c8f9e,
-// vfunction42 0x004c9015, vfunction43 0x004c9095, vfunction47 0x004c8f92) are of slots that
-// tValueBtn.h does not declare yet (tButton is declared on tVisObject, not on tControl).
+// Its overrides: vfunction8 0x004c91b0, vfunction37 0x004c90c9, vfunction39 0x004c8f9e,
+// vfunction42 0x004c9015, vfunction43 0x004c9095, vfunction47 0x004c8f92 (tControl's slots,
+// tControl.h). HYPOTHESIS: only vfunction8 and vfunction43 are declared as overrides so far.
 class tPushToggle : public tValueBtn
 {
 public:
 	tPushToggle();	// 0x004c8f4e
 	virtual ~tPushToggle();	// 0x004c8fcd
 	virtual void vfunction8( const tRect *area );	// 0x004c91b0
+	// 0x004c9095 (ret 4); tFlashPToggle's slot 42 (0x004c928c) calls it directly.
+	virtual void vfunction43( tPoint pt );
 	void fn_004c8f92();
 	void fn_004c8f9e();
 

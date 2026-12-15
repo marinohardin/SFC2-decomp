@@ -34,8 +34,8 @@ public:
 	virtual tRect vfunction34( tRect r );
 	virtual void vfunction35( c_tObjBase_Field10 *target );
 	virtual bool vfunction36( int x, int y );
-	virtual void vfunction37();
-	virtual void vfunction38();
+	virtual void vfunction37( tAsset *asset );	// tControl's signature (tControl.h)
+	virtual void vfunction38( int param_2, int param_3 );	// tControl's signature
 	virtual void vfunction39();	// 0x00686770
 	virtual void vfunction40();
 	virtual void *vfunction41();	// 0x004c7cec; HYPOTHESIS: the type pointed to is not known
