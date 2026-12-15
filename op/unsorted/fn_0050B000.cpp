@@ -1,6 +1,26 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0050B000.cpp
 // Functions: 0x0050b2ad to 0x0050b3c8, 10 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/tState_Namespace_ScrollText__tScrollText_SFC.h"
+
+using namespace tState_Namespace_ScrollText;
+
+// FUNCTION: STARFLEETOP 0x0050b399
+tState_Namespace_ScrollText::tScrollText_SFC::tScrollText_SFC()
+{
+	field_04 = 0;
+	field_08 = 0;
+	field_0c = 0;
+	field_10 = 0;
+	field_14 = 0;
+	field_18 = 0;
+	// MATCH-ONLY: a store the compiler cannot place keeps the double's store after it, as in
+	// the original; a plain assignment lets the double's store move up to the vtable. The
+	// original may have cleared +0x40 through a member's inline function.
+	void** p = &field_40;
+	*p = 0;
+	field_20 = 0.0;
+	field_3c = false;
+	field_28 = 0.75f;
+}

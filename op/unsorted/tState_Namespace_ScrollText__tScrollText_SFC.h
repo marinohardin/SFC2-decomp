@@ -42,9 +42,9 @@ namespace tState_Namespace_ScrollText { class tScrollText_SFC : public tScrollTe
 		long	field_14;
 		long	field_18;
 		long	field_1c;
-		// HYPOTHESIS: a double (the time the scrolling stopped, slot 8); held as two words so
-		// that the class keeps the 4-byte alignment its 0x44 bytes need.
-		int32u	field_20[2];
+		// HYPOTHESIS: the time the scrolling stopped (slot 8). A double: the constructor stores
+		// it with fldz and fstp qword.
+		double	field_20;
 		// Slot 11 sets it from +0x2c; the constructor to 0.75.
 		float	field_28;
 		// Slot 10 stores its argument times 0.04.
@@ -53,13 +53,15 @@ namespace tState_Namespace_ScrollText { class tScrollText_SFC : public tScrollTe
 		long	field_30;
 		long	field_34;
 		long	field_38;
-		long	field_3c;
+		// The constructor clears it with a byte store.
+		bool	field_3c;
 		// HYPOTHESIS: an object slot 8 calls through its vtable (slot 4 returns the line spacing).
 		void*	field_40;
 	};
 }
 
-// HYPOTHESIS: 0x44 bytes, the class recovery's estimate; the constructor's last store is +0x40.
-typedef char tState_Namespace_ScrollText_tScrollText_SFC_size_is_0x44[ sizeof( tState_Namespace_ScrollText::tScrollText_SFC ) == 0x44 ? 1 : -1 ];
+// HYPOTHESIS: 0x48 bytes; the class recovery estimated 0x44, but the double at +0x20 aligns the
+// class to 8. The constructor's last store is +0x40.
+typedef char tState_Namespace_ScrollText_tScrollText_SFC_size_is_0x48[ sizeof( tState_Namespace_ScrollText::tScrollText_SFC ) == 0x48 ? 1 : -1 ];
 
 #endif
