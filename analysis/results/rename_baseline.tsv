@@ -185,3 +185,4 @@ address	base symbol	new symbol
 0x00495324	?fn_00495324@tMultiPlasmaXPanel@@UAEXXZ	?vfunction7@tMultiPlasmaXPanel@@UAEXXZ
 # tFleetPanel's vtable 0x007a0034 holds 0x0048c3e7 in slot 5, one past tArea3Panel's five slots: vfunction6 is a virtual the panel adds.
 0x0048c3e7	?vfunction6@tFleetPanel@@QAEXMHH@Z	?vfunction6@tFleetPanel@@UAEXMHH@Z
+0x0044cf83	?vfunction112@tShipSystemsExt@@UAEXHH@Z	?vfunction112@tShipSystemsExt@@UAEHHH@Z

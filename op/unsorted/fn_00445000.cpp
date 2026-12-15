@@ -20,17 +20,17 @@ float tShipSystemsFighter::vfunction110( int, int )
 }
 
 // HYPOTHESIS: param_1 is the other ship's systems object; the slot's declared type is int.
-// HYPOTHESIS: the slot returns a value; the original zeroes eax on the null path. The shared
-// declaration says void, so the two instructions that do it are missing here.
+// The slot returns the sensor group's result; the original zeroes eax on the null path.
+//
 // FUNCTION: STARFLEETOP 0x00445042
-void tShipSystemsFighter::vfunction112( int param_1, int param_2 )
+int tShipSystemsFighter::vfunction112( int param_1, int param_2 )
 {
     tSensorGroupSystem* sensors = (tSensorGroupSystem*)((tShipSystems*)param_1)->vfunction85();
     if ( sensors != 0 )
-    {
-        sensors->fn_0043f71b( param_1, param_2 );
-    }
+        return sensors->fn_0043f71b( param_1, param_2 );
+    return 0;
 }
+
 
 // FUNCTION: STARFLEETOP 0x00445069
 float tShipSystemsFighter::vfunction113()
