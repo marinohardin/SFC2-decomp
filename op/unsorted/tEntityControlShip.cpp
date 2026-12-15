@@ -876,6 +876,20 @@ short tEntityControlShip::fn_00422ff8()
     return m_48;
 }
 
+// FUNCTION: STARFLEETOP 0x0042305e
+void tEntityControlShip::fn_0042305e(tPoint3 &point, bool &valid)
+{
+    tPoint3 result(0.0f, 0.0f, 0.0f);
+    tObject_0042310b_entry *entry = m_50.m_00;
+    if (entry != 0) {
+        result = entry->m_08;
+        valid = true;
+    }
+    else
+        valid = false;
+    point = result;
+}
+
 // FUNCTION: STARFLEETOP 0x004230ab
 int tEntityControlShip::fn_004230ab()
 {
