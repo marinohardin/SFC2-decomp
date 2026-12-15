@@ -8253,7 +8253,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051d9ba	function	fn_0051d9ba					none
 0x0051d9ef	function	fn_0051d9ef		?fn_0051d9ef@fn_0051d9ef_Object@@QAEXXZ	claim		none
 0x0051d9f4	function	fn_0051d9f4		?fn_0051d9f4@fn_0051d9ef_Object@@QAE_NXZ	claim		none
-0x0051d9f8	function	fn_0051d9f8	tAICalculation				vtable
+0x0051d9f8	function	fn_0051d9f8	tAICalculation	?mUnknown_10@tAICalculation@@UAEXXZ	claim		vtable
 0x0051da3d	function	fn_0051da3d	tAICalculation	?fn_0051da3d@tShipSystemMask@@QAEXXZ	callers		vtable
 0x0051da42	function	fn_0051da42	tAICalculation				vtable
 0x0051da47	function	fn_0051da47					none

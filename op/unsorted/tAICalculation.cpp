@@ -35,3 +35,17 @@ bool fn_0051d9ef_Object::fn_0051d9f4()
 {
 	return m0e;
 }
+
+// FUNCTION: STARFLEETOP 0x0051d9f8
+void tAICalculation::mUnknown_10( void )
+{
+	try
+	{
+		vfunction6();
+		vfunction7();
+	}
+	catch ( ... )
+	{
+	}
+	field_0e = true;
+}
