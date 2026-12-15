@@ -5,19 +5,19 @@
 #include "unsorted/tRelay.h"
 class tCharacterLogOnRelayC;
 
-namespace nAsyncClientCharacterProcedures
-{
-	// HYPOTHESIS: the callee at 0x005f0baf is this class's constructor; the symbol table
-	// lists it under the member callback template whose vtable it stores. Only the size
-	// (0x4c) and the two constructor arguments are known.
-	class tCharacterLoggedOn
-	{
-	public:
-		tCharacterLoggedOn( tCharacterLogOnRelayC* relay, void* arg );
+#include "Source/MetaClient/MetaClientCharacter/nAsyncClientCharacterProcedures__tCharacterLoggedOn.h"
+// nAsyncClientCharacterProcedures::tCharacterLoggedOn is in the header above; empty lines keep
+// the line numbers.
 
-		char	pad00[0x4c];
-	};
-}
+
+
+
+
+
+
+
+
+
 
 // Base tRelay from the RTTI hierarchy, slots from the vtable at 0x007b552c; 0xd4 bytes by the class recovery.
 class tCharacterLogOnRelayC : public tRelay
