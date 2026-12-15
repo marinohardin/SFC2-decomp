@@ -27,22 +27,7 @@ namespace nStoredProcedureArguments
 	class tGetNewsRequest : public nDataStore::tStreamable
 	{
 	public:
-		// Name from the exe's RTTI (.?AVtGetNewsResponse@tGetNewsRequest@nStoredProcedureArguments@@,
-		// derived from nSwitch::tResponse). Vtable 0x007b2c60: the scalar deleting destructor
-		// 0x005734c5, StreamOut 0x0055c915 and StreamIn 0x0055c927, which pass the list at +0x10
-		// to 0x0055ca3e and 0x0055ca94. The constructor 0x00573443 calls tResponse's with 0 and
-		// makes the list empty; the destructor 0x00573490 destroys the list and then tResponse,
-		// storing no vtable, as VC6's implicit one does, so none is declared.
-		class tGetNewsResponse : public nSwitch::tResponse
-		{
-		public:
-			tGetNewsResponse();
-
-			virtual	void StreamOut( nDataStore::tOutput& output ) const;
-			virtual	void StreamIn( nDataStore::tInput& input );
-
-			std::list< tNewsStory > field_10;
-		};
+		class tGetNewsResponse;
 
 		// HYPOTHESIS: the reply address, a request kind (2 from the news flash) and the ID
 		// of the news item asked for.
@@ -54,6 +39,24 @@ namespace nStoredProcedureArguments
 
 	protected:
 		int8u field_0c[0x1c];
+	};
+
+	// Name from the exe's RTTI (.?AVtGetNewsResponse@tGetNewsRequest@nStoredProcedureArguments@@,
+	// derived from nSwitch::tResponse). Vtable 0x007b2c60: the scalar deleting destructor
+	// 0x005734c5, StreamOut 0x0055c915 and StreamIn 0x0055c927, which pass the list at +0x10
+	// to 0x0055ca3e and 0x0055ca94. The constructor 0x00573443 calls tResponse's with 0 and
+	// makes the list empty; the destructor 0x00573490 destroys the list and then tResponse,
+	// storing no vtable, as VC6's implicit one does, so none is declared.
+	// Defined by its qualified name: another namespace declares a class of the same name.
+	class tGetNewsRequest::tGetNewsResponse : public nSwitch::tResponse
+	{
+	public:
+		tGetNewsResponse();
+
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+		std::list< tNewsStory > field_10;
 	};
 
 };
