@@ -13,8 +13,7 @@
 // vftables, sets the byte at +0x17c and calls 0x00686080 (tControl's slot 17) on itself. The
 // destructor (0x004d6dfd) stores both vftables and runs tValueBtn's. Object size 0x180:
 // tSystemButton's constructor starts its members there.
-// HYPOTHESIS: the slots it adds past tControl's 47 are not declared until tButton derives from
-// tControl (tValueBtn.h).
+// HYPOTHESIS: the slots it adds past tControl's 47 are not declared yet.
 class tVarImageBtn : public tValueBtn
 {
 public:
@@ -57,6 +56,10 @@ public:
 	// 0x004d5084: tObjBase's slot 7 (0x0067d040) with the area while field_17c is clear, else
 	// 0x00686080.
 	virtual void vfunction8( const tRect *area );
+	// 0x004d5282 (ret 4): hands the control to field_74 (0x0067f090 with 2 and 0), calls slot
+	// 42, and slot 53 while field_180 is set; tFlashVarButton's slot 42 (0x004ca138) calls it
+	// directly.
+	virtual void vfunction43( tPoint pt );
 
 	int field_188;	// HYPOTHESIS: the type; the constructor clears it
 	unsigned char field_18c;	// the constructor clears it

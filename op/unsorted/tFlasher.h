@@ -5,6 +5,8 @@
 #ifndef tFlasher_h
 #define tFlasher_h 1
 
+class tSpriteCntl;
+
 // Object size 0x18. tFlashButton's constructor (0x004c9ef5) builds the part at its +0x180 inline:
 // it clears +0x8 and +0xa, stores the vftable, sets +0x9 to 1 and +0x10 to 0.0. tSpeedGauge,
 // tCloakButton, tFlashPToggle and tFlashVarButton hold the same part (RTTI).
@@ -25,6 +27,11 @@ public:
 	// object at 0x0096ed60 (0x0052c7cc). On: stores the time of 0x004c466a's object (its slot 6)
 	// plus a constant in field_10; off: sets field_a.
 	virtual void vfunction2( bool on );
+	// 0x004ca1e5: HYPOTHESIS: picks the image to show while flashing. The slot-29 overrides of
+	// tFlashButton (0x004ca19e), tFlashVarButton (0x004ca0f1) and tFlashPToggle (0x004c92bf) pass
+	// their tSpriteCntl, a local word for the image, their state (tControl +0x70) and 1, and when
+	// it returns true show that image (0x006849d0).
+	bool fn_004ca1e5( tSpriteCntl *sprites, int *image, int state, bool flag );
 
 	int field_4;	// HYPOTHESIS: no use seen; the bytes at +0x8 start past it
 	bool field_8;	// the flashing is on (0x004ca293 compares and stores it)
