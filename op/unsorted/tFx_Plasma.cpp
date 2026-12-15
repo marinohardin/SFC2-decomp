@@ -20,6 +20,12 @@ bool tFx_Plasma::vfunction9()
 	return field_40;
 }
 
+// FUNCTION: STARFLEETOP 0x00501c37
+// FUNCTION: STARFLEETOP 0x00501c53
+tFx_Plasma::~tFx_Plasma()
+{
+}
+
 // HYPOTHESIS: a moving point of the plasma effect; the original class is not known. It holds a
 // start point, a velocity and the time it was launched.
 class fn_00501dcd_Object

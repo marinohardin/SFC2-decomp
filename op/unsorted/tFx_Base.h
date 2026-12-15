@@ -53,6 +53,7 @@ class tFx_Plasma : public tFx_Base
 {
 public:
 	tFx_Plasma( tBmpSurf *bmp );
+	virtual ~tFx_Plasma();
 	virtual bool vfunction9();
 	virtual void vfunction11();
 

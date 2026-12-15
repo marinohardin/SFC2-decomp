@@ -7173,7 +7173,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ecd72	function	tFx_Base::tFx_Base	tFx_Base	??0tFx_Base@@QAE@XZ	add		rtti
 0x004ecdb2	function	fn_004ecdb2	tFx_Base				vtable
 0x004ecdba	function	tFx_Base::scalar_deleting_destructor	tFx_Base				rtti
-0x004ecdd6	function	tFx_Base::~tFx_Base	tFx_Base				rtti
+0x004ecdd6	function	tFx_Base::~tFx_Base	tFx_Base	??1tFx_Base@@UAE@XZ	add		rtti
 0x004ece00	function	fn_004ece00					none
 0x004ece80	function	fn_004ece80					none
 0x004ecee3	function	fn_004ecee3					none
@@ -7524,8 +7524,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00501bd3	function	tFx_Plasma::tFx_Plasma	tFx_Plasma	??0tFx_Plasma@@QAE@PAVtBmpSurf@@@Z	add		rtti
 0x00501c2e	function	fn_00501c2e	tFx_Plasma	?vfunction11@tFx_Plasma@@UAEXXZ	claim		vtable
 0x00501c33	function	fn_00501c33	tFx_Plasma	?vfunction9@tFx_Plasma@@UAE_NXZ	claim		vtable
-0x00501c37	function	tFx_Plasma::scalar_deleting_destructor	tFx_Plasma				rtti
-0x00501c53	function	tFx_Plasma::~tFx_Plasma	tFx_Plasma				rtti
+0x00501c37	function	tFx_Plasma::scalar_deleting_destructor	tFx_Plasma	??_GtFx_Plasma@@UAEPAXI@Z	claim		rtti
+0x00501c53	function	tFx_Plasma::~tFx_Plasma	tFx_Plasma	??1tFx_Plasma@@UAE@XZ	claim		rtti
 0x00501c5e	function	fn_00501c5e	tFx_Plasma				vtable
 0x00501dcd	function	fn_00501dcd		?fn_00501dcd@fn_00501dcd_Object@@QBE?AUtPoint3@@XZ	claim		none
 0x00501e02	function	fn_00501e02					none
