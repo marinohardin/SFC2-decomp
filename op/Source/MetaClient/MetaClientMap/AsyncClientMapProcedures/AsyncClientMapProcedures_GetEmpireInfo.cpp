@@ -33,7 +33,7 @@ using namespace nAsyncClientMapProcedures;
 
 
 // FUNCTION: STARFLEETOP 0x005df72e
-tGetEmpireInfo::tGetEmpireInfo( void* relay ) :
+nAsyncClientMapProcedures::tGetEmpireInfo::tGetEmpireInfo( void* relay ) :
 	fRelay( relay ),
 	field_48( -1 )
 {

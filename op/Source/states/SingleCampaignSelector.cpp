@@ -59,7 +59,7 @@ namespace tState_Namespace_SingleCampaignSelector
 
 
 // FUNCTION: STARFLEETOP 0x0047e24a
-tState_SingleCampaignSelector::tState_SingleCampaignSelector()
+tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::tState_SingleCampaignSelector()
 	: m_0x0c( false ), m_0x0d( false ), m_0x0e( false ),
 	  m_0x30( NULL ), m_0x34( NULL ), m_0x38( NULL ), m_0x3c( -1 ),
 	  m_0xa5( false ), m_0xa6( false ), m_0xa7( false ), m_0xa8( 600 ),
@@ -68,13 +68,13 @@ tState_SingleCampaignSelector::tState_SingleCampaignSelector()
 }
 
 // FUNCTION: STARFLEETOP 0x0047eaa7
-char *tState_SingleCampaignSelector::vfunction13()
+char *tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::vfunction13()
 {
 	return (char *)g_0084a4b0;
 }
 
 // FUNCTION: STARFLEETOP 0x0047ebca
-void tState_SingleCampaignSelector::fn_0047ebca()
+void tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::fn_0047ebca()
 {
 	tString text;
 
