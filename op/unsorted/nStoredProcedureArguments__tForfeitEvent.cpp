@@ -1,8 +1,15 @@
 #include "unsorted/nStoredProcedureArguments__tForfeitEvent.h"
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 
 // FUNCTION: STARFLEETOP 0x005509e2
 void nStoredProcedureArguments::tForfeitEvent::StreamIn( nDataStore::tInput& input )
 {
 	input >> field_0c >> field_1c;
+}
+
+// FUNCTION: STARFLEETOP 0x00550a00
+void nStoredProcedureArguments::tForfeitEvent::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << field_0c << field_1c;
 }
