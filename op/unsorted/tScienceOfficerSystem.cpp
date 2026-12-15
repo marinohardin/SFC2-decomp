@@ -3,28 +3,28 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: only what 0x0043c783, 0x0043c798, 0x0043c79f and 0x0043c89e need. The earlier slots and the base
-// classes are not declared here; the member names and types are guesses.
-class tScienceOfficerSystem
-{
-public:
-    virtual float fn_0043c783();
-    int fn_0043c798();
-    void fn_0043c79f(int value);
-    void fn_0043c89e();
+#include "unsorted/tScienceOfficerSystem.h"
+// The class is in unsorted/tScienceOfficerSystem.h; empty lines keep the line numbers.
 
-    char pad_04[0x38];
-    float field_3c;
-    float field_40;
-    char pad_44[0x6c];
-    bool field_b0;
-    char pad_b1[3];
-    float field_b4;
-    int field_b8;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0043c783
-float tScienceOfficerSystem::fn_0043c783()
+float tScienceOfficerSystem::vfunction72()
 {
     if (!field_b0)
         field_3c = 0.0f;

@@ -186,3 +186,5 @@ address	base symbol	new symbol
 # tFleetPanel's vtable 0x007a0034 holds 0x0048c3e7 in slot 5, one past tArea3Panel's five slots: vfunction6 is a virtual the panel adds.
 0x0048c3e7	?vfunction6@tFleetPanel@@QAEXMHH@Z	?vfunction6@tFleetPanel@@UAEXMHH@Z
 0x0044cf83	?vfunction112@tShipSystemsExt@@UAEXHH@Z	?vfunction112@tShipSystemsExt@@UAEHHH@Z
+# tScienceOfficerSystem vtable slot 71 holds 0x0043c783: the definition is the class's vfunction72 override.
+0x0043c783	?fn_0043c783@tScienceOfficerSystem@@UAEMXZ	?vfunction72@tScienceOfficerSystem@@UAEMXZ
