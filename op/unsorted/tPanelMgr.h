@@ -28,34 +28,42 @@
 // value per key; only its index operator (0x0060a8f0), its clear (0x0060ab15) and its iterator's
 // increment (0x0052e144) are known. The layout is that of a balanced tree: a head node at +0x04
 // whose left link is the first node; each node holds its key at +0x0c and its value at +0x10.
+// Its node and iterator are defined after it, out of the class.
 struct fn_0060a8f0_container {
-    struct node {
-        node *left;
-        node *parent;
-        node *right;
-        int first;
-        void *second;
-    };
-    class iterator {
-    public:
-        iterator(node *n) : m_node(n) {}
-        node &operator*() const { return *m_node; }
-        iterator &fn_0052e144();
-        iterator &operator++() { return fn_0052e144(); }
-        bool operator!=(const iterator &other) const { return m_node != other.m_node; }
-        node *m_node;
-    };
+    struct node;
+    class iterator;
     ~fn_0060a8f0_container();	// 0x0060a919
     void *&fn_0060a8f0(const int &key);
     void fn_0060ab15();
     // HYPOTHESIS: find(key); the same function (0x0053aa7a) serves the container at +0x204.
     iterator fn_0053aa7a(const int &key);
-    iterator begin() { return iterator(m_head->left); }
-    iterator end() { return iterator(m_head); }
+    inline iterator begin();
+    inline iterator end();
     char m_0x00[0x04];
     node *m_head;
     char m_0x08[0x08];
 };
+
+struct fn_0060a8f0_container::node {
+    node *left;
+    node *parent;
+    node *right;
+    int first;
+    void *second;
+};
+
+class fn_0060a8f0_container::iterator {
+public:
+    iterator(node *n) : m_node(n) {}
+    node &operator*() const { return *m_node; }
+    iterator &fn_0052e144();
+    iterator &operator++() { return fn_0052e144(); }
+    bool operator!=(const iterator &other) const { return m_node != other.m_node; }
+    node *m_node;
+};
+
+inline fn_0060a8f0_container::iterator fn_0060a8f0_container::begin() { return iterator(m_head->left); }
+inline fn_0060a8f0_container::iterator fn_0060a8f0_container::end() { return iterator(m_head); }
 
 // HYPOTHESIS: the 16-byte container at tPanelMgr+0x1d0 has the layout of a VC6 vector of 32-bit
 // values (an allocator byte, then first, last and end-of-storage pointers); only its append
@@ -98,26 +106,31 @@ struct fn_00425f12_vector {
 // and iterator increment (0x0052e1ab); its layout is taken to be that of the one at +0x1f0.
 struct fn_0060a951_container {
     typedef fn_0060a8f0_container::node node;
-    class iterator {
-    public:
-        iterator(node *n) : m_node(n) {}
-        node &operator*() const { return *m_node; }
-        iterator &fn_0052e1ab();
-        iterator &operator++() { return fn_0052e1ab(); }
-        bool operator!=(const iterator &other) const { return m_node != other.m_node; }
-        node *m_node;
-    };
+    class iterator;
     ~fn_0060a951_container();	// 0x0060a97a
     void *&fn_0060a951(const int &key);
     void fn_0060ac16();
     // HYPOTHESIS: find(key), the same function (0x0053aa7a) as the container at +0x1f0 uses.
     iterator fn_0053aa7a(const int &key);
-    iterator begin() { return iterator(m_head->left); }
-    iterator end() { return iterator(m_head); }
+    inline iterator begin();
+    inline iterator end();
     char m_0x00[0x04];
     node *m_head;
     char m_0x08[0x08];
 };
+
+class fn_0060a951_container::iterator {
+public:
+    iterator(node *n) : m_node(n) {}
+    node &operator*() const { return *m_node; }
+    iterator &fn_0052e1ab();
+    iterator &operator++() { return fn_0052e1ab(); }
+    bool operator!=(const iterator &other) const { return m_node != other.m_node; }
+    node *m_node;
+};
+
+inline fn_0060a951_container::iterator fn_0060a951_container::begin() { return iterator(m_head->left); }
+inline fn_0060a951_container::iterator fn_0060a951_container::end() { return iterator(m_head); }
 
 #include "unsorted/fn_004d288f_object.h"
 
