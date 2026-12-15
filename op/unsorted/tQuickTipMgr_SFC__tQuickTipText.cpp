@@ -4,5 +4,3 @@
 // Functions: 0x004c765f to 0x004c76ce, 3 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
-
-#include "unsorted/tQuickTipMgr_SFC.h"
