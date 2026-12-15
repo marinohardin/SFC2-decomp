@@ -103,10 +103,15 @@ nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsRequest()
 {
 }
 
-// The original's default constructor at 0x00557978, not claimed; the response's vtable and
-// implicit destructor are compiled from here.
+// The response's vtable and implicit destructor are compiled from here.
 // HYPOTHESIS: the unused argument of tResponse's constructor is 0.
-nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse()
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x00557978
+tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse()
 	: nSwitch::tResponse( 0 )
 {
 }
+
+};
