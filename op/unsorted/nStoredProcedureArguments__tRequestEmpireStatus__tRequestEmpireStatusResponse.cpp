@@ -1,5 +1,6 @@
 #include "unsorted/nStoredProcedureArguments__tRequestEmpireStatus__tRequestEmpireStatusResponse.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DateAndTime.h"
 
 // FUNCTION: STARFLEETOP 0x0054ed9c
@@ -24,4 +25,13 @@ void nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusRespon
 
 	// HYPOTHESIS: written through operator<<( int32u ) but read back through operator>>( long& ).
 	output << (int32u)field_10;
+}
+
+// HYPOTHESIS: the original calls nSwitch::tAssignSwitchID::vfunction3 (0x00716280) here, not
+// tDateAndTime::StreamIn; that class has no header yet (HEADER REQUEST), so the relocation differs.
+// FUNCTION: STARFLEETOP 0x0055524e
+void nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::StreamIn( nDataStore::tInput& input )
+{
+	static_cast<tDateAndTime*>( static_cast<nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamIn( input );
+	input >> field_10;
 }
