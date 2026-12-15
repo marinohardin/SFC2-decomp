@@ -8,8 +8,8 @@
 class tTigerQ3Glue
 {
 public:
-	tTigerQ3Glue();
+	tTigerQ3Glue(); ~tTigerQ3Glue();
 };
-
+// FUNCTION: STARFLEETOP 0x00469a78
 // FUNCTION: STARFLEETOP 0x00469a6e
 tTigerQ3Glue g_0090db70;

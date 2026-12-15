@@ -15,6 +15,6 @@ public:
     tQuickTipMgr_SFC();
     virtual ~tQuickTipMgr_SFC();
 };
-
+// FUNCTION: STARFLEETOP 0x004c7639
 // FUNCTION: STARFLEETOP 0x004c762f
 tQuickTipMgr_SFC g_009254a0;

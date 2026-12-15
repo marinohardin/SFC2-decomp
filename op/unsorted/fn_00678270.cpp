@@ -36,7 +36,7 @@ public:
 void fn_006785c0_StringVector::fn_006785c0()
 {
     std::pair<const tString, int>* end = field_8;
-    for (std::pair<const tString, int>* p = field_4; p != end; ++p)
+    for (std::pair<const tString, int>* p = field_4; p != end; p = (std::pair<const tString, int>*)((char*)p + 0x30))
         p->~pair();
     operator delete(field_4);
     field_C = field_8 = field_4 = 0;

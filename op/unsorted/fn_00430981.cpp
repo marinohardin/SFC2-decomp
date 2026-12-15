@@ -26,9 +26,9 @@ void* __fastcall fn_004309ad( void* object )
 class fn_00430ae7_Object
 {
 public:
-	fn_00430ae7_Object();
+	fn_00430ae7_Object(); ~fn_00430ae7_Object();
 };
-
+// FUNCTION: STARFLEETOP 0x00430a16
 // FUNCTION: STARFLEETOP 0x00430a0c
 fn_00430ae7_Object g_008f5b08;
 

@@ -1,6 +1,10 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0046D090.cpp
 // Functions: 0x0046d090 to 0x0046d09a, 2 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tState_MetaLogon.h"
+
+// FUNCTION: STARFLEETOP 0x0046d09a
+// FUNCTION: STARFLEETOP 0x0046d090
+tState_MetaLogon g_0090e250;

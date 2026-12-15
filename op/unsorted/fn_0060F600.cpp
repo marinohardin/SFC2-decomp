@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0060F600.cpp
 // Functions: 0x0060f600 to 0x0060ff40, 22 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+// HYPOTHESIS: a global at 0x00c3b478 of an unnamed class; its constructor 0x0060f950 and destructor 0x00610000 are out of line.
+class fn_0060f950_Object
+{
+public:
+	fn_0060f950_Object();
+	~fn_0060f950_Object();
+};
+// FUNCTION: STARFLEETOP 0x0060f8e0
+// FUNCTION: STARFLEETOP 0x0060f8d0
+fn_0060f950_Object g_00c3b478;
