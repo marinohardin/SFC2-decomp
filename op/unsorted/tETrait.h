@@ -17,6 +17,9 @@
 class tETrait
 {
 public:
+    // Inline: tETrait_PlasmaVent's constructor (0x005373f2) clears +0x4, +0x8 and +0xc and then
+    // stores this class's vftable. HYPOTHESIS: the order of the stores in the source.
+    tETrait() { field_4 = 0; field_8 = 0; field_c = 0; }
     virtual ~tETrait();
     virtual void vfunction2();
     virtual void vfunction3(void *a);   // HYPOTHESIS: the argument (tETrait_PlasmaVent's slot 2 reads an int *)
