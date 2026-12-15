@@ -40,7 +40,19 @@ class tEntity_DirectFire : public tEntity_Weapon
 public:
 	tEntity_DirectFire();
 
-	char field_0x248[0x268 - 0x248];
+	// Overrides tEntity_Weapon's slot 11 (0x0041cb67).
+	virtual void vfunction11(tSFCStream &s, int32u mode);
+	// Overrides tEntity's slot 18; 0x0041cae2 returns 9.
+	virtual int vfunction18();
+
+	// Overrides tEntity's slot 20 (0x0041d280).
+	virtual int vfunction21();
+	// Overrides tEntity's slot 21 (0x0041d2ab).
+	virtual void vfunction22(unsigned aIndex, void *aRecord);
+
+	// Streamed as "fHitShip" by 0x0041cb67.
+	unsigned char field_0x248;
+	char field_0x249[0x268 - 0x249];
 };
 
 typedef char tEntity_DirectFire_size_is_0x268[ sizeof( tEntity_DirectFire ) == 0x268 ? 1 : -1 ];
@@ -51,6 +63,15 @@ class tEntity_PPDFire : public tEntity_Weapon
 {
 public:
 	tEntity_PPDFire();
+
+	// Overrides tEntity_Weapon's stream archive slot (0x0041d5be).
+	virtual void vfunction11(tSFCStream &s, int32u mode);
+
+	// Overrides tEntity's slot 18; 0x0041d4bb returns 0xa.
+	virtual int vfunction18();
+
+	// Overrides tEntity's slot 20 (the count); 0x0041d5f9 returns 2.
+	virtual int vfunction21();
 
 	char field_0x248[0x2b8 - 0x248];
 };

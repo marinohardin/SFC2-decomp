@@ -1,4 +1,5 @@
 #include "unsorted/tEntity_Seeker.h"
+#include "unsorted/tFx_Base.h"
 
 void fn_0040ed22(tSFCStream &s, unsigned char mode);
 void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
@@ -11,6 +12,26 @@ void fn_0040e691(tSFCStream &s);
 int tEntity_HellboreBlast::vfunction18()
 {
 	return 8;
+}
+
+// FUNCTION: STARFLEETOP 0x004214c2
+// FUNCTION: STARFLEETOP 0x004214de
+tEntity_HellboreBlast::~tEntity_HellboreBlast()
+{
+	if (field_0x90)
+	{
+		field_0x90->vfunction10();
+		field_0x90 = 0;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0042152b
+void tEntity_HellboreBlast::vfunction5()
+{
+	if (field_0x90)
+		field_0x90->vfunction11();
+	if (fIsAlive)
+		fIsAlive = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00421549

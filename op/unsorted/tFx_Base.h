@@ -45,4 +45,23 @@ public:
 
 typedef char tFx_Base_size_is_0x20[sizeof(tFx_Base) == 0x20 ? 1 : -1];
 
+class tBmpSurf;
+
+// The size is the allocation in fn_005023f9; the byte at +0x40 is the one slot 11 (0x00501c2e)
+// clears. Only the members a matched function needs are declared.
+class tFx_Plasma : public tFx_Base
+{
+public:
+	tFx_Plasma( tBmpSurf *bmp );
+	virtual ~tFx_Plasma();
+	virtual bool vfunction9();
+	virtual void vfunction11();
+
+	char		pad_20[0x20];
+	bool		field_40;	// HYPOTHESIS: the type (slot 9 returns it as the base slot's bool)
+	char		pad_41[0x1fa0 - 0x41];
+};
+
+typedef char tFx_Plasma_size_is_0x1fa0[sizeof(tFx_Plasma) == 0x1fa0 ? 1 : -1];
+
 #endif	// tFx_Base_h

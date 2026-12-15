@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tEntity_DriftingSeeker.cpp
-// Functions: 0x004205ad to 0x004209da, 5 in op/UNITS.tsv
+//	tEntity_DriftingSeeker.cpp: tEntity_DriftingSeeker, the drifting seeker entity.
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/tEntity_Seeker.h"
+
+// FUNCTION: STARFLEETOP 0x00420572
+tEntity_DriftingSeeker::tEntity_DriftingSeeker()
+{
+	// HYPOTHESIS: a classification flag, bit 13; its meaning is not known.
+	fClassification |= 0x2000;
+}
+
+// FUNCTION: STARFLEETOP 0x00420588
+int tEntity_DriftingSeeker::vfunction18()
+{
+	return 0xe;
+}

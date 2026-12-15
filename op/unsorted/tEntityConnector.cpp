@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tEntityConnector.cpp
-// Functions: 0x004960ba to 0x00496179, 3 in op/UNITS.tsv
+//	tEntityConnector.cpp: tEntityConnector, a connector (RTTI: base tConnector).
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/tEntityConnector.h"
+
+// The body is empty in source: the compiler destroys the six values at +0x28 and calls
+// ~tConnector (0x00671710) from it.
+// FUNCTION: STARFLEETOP 0x0049615d
+// FUNCTION: STARFLEETOP 0x00496179
+tEntityConnector::~tEntityConnector()
+{
+}
