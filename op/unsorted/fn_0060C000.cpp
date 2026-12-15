@@ -340,36 +340,36 @@ public:
     C_004729a6_ship m_40[6];
 };
 
-// HYPOTHESIS: the field names follow the SDK's tTeamScriptDescription, whose order the stores
-// at 0x0060cb1b follow.
-struct tNetMsg_kTeamScriptDescription: public tNetMsg
-{
-    virtual const tNetMsg::tMapItem *mGetMap(void) const;
-    int fTeam;
-    int fRace;
-    iTruth fHumanControlled;
-    int fTeamActorID;
-    int fTeamTag;
-};
+// The classes are in unsorted/tNetMsg_kTeamScriptDescription.h,
+// unsorted/tNetMsg_kShipScriptDescription.h and unsorted/tNetMsg_kTeamReady.h; empty lines keep
+// the line numbers.
+#include "unsorted/tNetMsg_kTeamScriptDescription.h"
+#include "unsorted/tNetMsg_kShipScriptDescription.h"
+#include "unsorted/tNetMsg_kTeamReady.h"
 
-// HYPOTHESIS: the field names follow the SDK's tShipScriptDescription; the constructor is
-// 0x0045c242.
-struct tNetMsg_kShipScriptDescription: public tNetMsg
-{
-    tNetMsg_kShipScriptDescription();
-    virtual const tNetMsg::tMapItem *mGetMap(void) const;
-    int fTeamID;
-    tString fClassName;
-    int fClassType;
-    tString fCustomName;
-    int fMetaDatabaseID;
-};
 
-struct tNetMsg_kTeamReady: public tNetMsg
-{
-    virtual const tNetMsg::tMapItem *mGetMap(void) const;
-    int fTeam;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
