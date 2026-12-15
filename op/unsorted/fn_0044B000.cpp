@@ -28,3 +28,16 @@ float tShipSystemsExt::vfunction49()
         return system->vfunction72();
     return 0.0f;
 }
+
+// FUNCTION: STARFLEETOP 0x0044b0f0
+float tShipSystemsExt::vfunction51( int param_1 )
+{
+    // MATCH-ONLY: a pointer to the member, so the call goes through the list's vtable.
+    tIndividualShipSystemList* list = &m04;
+    float value = list->vfunction32(param_1);
+    if (param_1 == 1)
+        value += m7b0;
+    else if (param_1 == 4)
+        value += m7f8;
+    return value;
+}
