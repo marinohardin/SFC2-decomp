@@ -18,7 +18,8 @@ namespace nStoredProcedureArguments { class tKillCharactersRequest : public nSwi
 		// HYPOTHESIS: one of the three constructors takes no argument; the others' arguments
 		// are not recovered.
 		tKillCharactersRequest();
-		virtual ~tKillCharactersRequest();
+		// The destructor is implicit: 0x0055542e stores no vtable pointer before it destroys
+		// +0x18 and calls the base's. A unit that emits it claims it by its decorated symbol.
 
 		// 0x00558c3e: the base's StreamOut, then +0x18 through 0x0053d6fe; 0x00558c5d: the
 		// base's slot 2, then +0x18 through 0x0053d754.
