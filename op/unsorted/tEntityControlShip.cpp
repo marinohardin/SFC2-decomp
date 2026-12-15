@@ -849,3 +849,12 @@ void tEntityControlShip::fn_00422711()
     fn_00422737();
     fn_00422edb();
 }
+
+// FUNCTION: STARFLEETOP 0x004230ab
+int tEntityControlShip::fn_004230ab()
+{
+    tObject_0042310b_entry *entry = m_50.m_00;
+    if (entry != 0)
+        return entry->m_00;
+    return -1;
+}
