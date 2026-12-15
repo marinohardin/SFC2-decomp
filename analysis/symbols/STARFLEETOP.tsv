@@ -2847,7 +2847,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00450f94	function	fn_00450f94	tDamageState				vtable
 0x00450fef	function	fn_00450fef	tDamageState				vtable
 0x00451045	function	fn_00451045					none
-0x004510de	function	tStoresState::tFighterInfo::tFighterInfo	tStoresState::tFighterInfo				rtti
+0x004510de	function	tStoresState::tFighterInfo::tFighterInfo	tStoresState::tFighterInfo	??0tFighterInfo@tStoresState@@QAE@XZ	claim		rtti
 0x00451123	function	tStoresState::tFighterInfo::scalar_deleting_destructor	tStoresState::tFighterInfo				rtti
 0x0045113f	function	tStoresState::tFighterInfo::~tFighterInfo	tStoresState::tFighterInfo				rtti
 0x00451176	function	tStoresState::tFighterInfo::tFighterInfo	tStoresState::tFighterInfo				rtti

@@ -17,6 +17,11 @@
 
 
 
+// FUNCTION: STARFLEETOP 0x004510de
+tStoresState::tFighterInfo::tFighterInfo() : m1c( 0 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x004511d6
 void tStoresState::tFighterInfo::StreamOut( nDataStore::tOutput& output ) const
 {
