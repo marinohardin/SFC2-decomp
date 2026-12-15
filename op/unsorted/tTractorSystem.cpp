@@ -30,3 +30,10 @@ tTractorSystem::~tTractorSystem()
         field_13c = 0;
     }
 }
+
+// FUNCTION: STARFLEETOP 0x004546d8
+void tTractorSystem::vfunction62()
+{
+    field_45 = true;
+    fn_00454851();
+}
