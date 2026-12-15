@@ -11,11 +11,15 @@
 
 // HYPOTHESIS: RTTI names the class; its three slots are those of nDataStore::tStreamable. The
 // member names and types come from the stream operators StreamOut and StreamIn call.
-// Constructors 0x004510de, 0x00451176 and 0x00452e16 and destructor 0x0045113f (RTTI rows);
-// their arguments are not recovered, so they are not declared yet.
+// Constructors 0x004510de, 0x00451176 and 0x00452e16 (RTTI rows); their arguments are not
+// recovered, so they are not declared yet.
 class tStoresState::tFighterInfo : public nDataStore::tStreamable
 {
 public:
+	// 0x0045113f, out of line (RTTI row, with its own exception frame for the string); the
+	// deleting destructor 0x00451123 calls it.
+	virtual ~tFighterInfo();
+
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
 
