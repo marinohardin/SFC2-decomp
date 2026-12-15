@@ -46,3 +46,21 @@ void tDragBar::vfunction51( float value )
 		vfunction49();
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x004bfaab
+void tDragBar::vfunction43( tPoint pt )
+{
+	// Without a child the original passes value unset (the bytes reload the argument's slot).
+	float value;
+	float range = field_11c - field_118;
+	tVisObject *child = field_24;
+	if ( child != 0 )
+	{
+		tRect rect = child->field_04->field_34;
+		if ( field_120 )
+			value = ( pt.x - rect.left ) * range / rect.mWidth() + field_118;
+		else
+			value = ( rect.bottom - pt.y ) * range / rect.mHeight() + field_118;
+	}
+	vfunction55( value );
+}
