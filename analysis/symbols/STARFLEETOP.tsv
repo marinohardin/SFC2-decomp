@@ -5686,7 +5686,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c75cc	function	fn_004c75cc					none
 0x004c762f	function	fn_004c762f					none
 0x004c7639	function	fn_004c7639					none
-0x004c765f	function	tQuickTipMgr_SFC::tQuickTipText::tQuickTipText	tQuickTipMgr_SFC::tQuickTipText				rtti
+0x004c765f	function	tQuickTipMgr_SFC::tQuickTipText::tQuickTipText	tQuickTipMgr_SFC::tQuickTipText	??0tQuickTipText@@QAE@PAVtQuickTipMgr_SFC@@@Z	claim		rtti
 0x004c76b2	function	tQuickTipMgr_SFC::tQuickTipText::scalar_deleting_destructor	tQuickTipMgr_SFC::tQuickTipText				rtti
 0x004c76ce	function	tQuickTipMgr_SFC::tQuickTipText::~tQuickTipText	tQuickTipMgr_SFC::tQuickTipText				rtti
 0x004c7732	function	fn_004c7732					none
