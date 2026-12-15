@@ -2640,8 +2640,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00448c5e	function	fn_00448c5e	tShipSystemsExt	?vfunction156@tShipSystemsExt@@UAEHXZ	claim		vtable
 0x00448c65	function	fn_00448c65	tShipSystemsExt	?vfunction160@tShipSystemsExt@@UAEXD@Z	claim		vtable
 0x00448c72	function	fn_00448c72	tShipSystemsExt	?vfunction161@tShipSystemsExt@@UAEDXZ	claim		vtable
-0x00448c79	function	tShipSystemsExt::scalar_deleting_destructor	tShipSystemsExt				rtti
-0x00448c95	function	tShipSystemsExt::~tShipSystemsExt	tShipSystemsExt				rtti
+0x00448c79	function	tShipSystemsExt::scalar_deleting_destructor	tShipSystemsExt	??_GtShipSystemsExt@@UAEPAXI@Z	claim		rtti
+0x00448c95	function	tShipSystemsExt::~tShipSystemsExt	tShipSystemsExt	??1tShipSystemsExt@@UAE@XZ	claim		rtti
 0x00448e37	function	fn_00448e37	tShipSystemsExt				vtable
 0x00448e3e	function	fn_00448e3e	tShipSystemsExt				vtable
 0x00448e4b	function	fn_00448e4b					none

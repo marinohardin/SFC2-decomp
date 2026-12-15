@@ -91,3 +91,11 @@ char tShipSystemsExt::vfunction161()
 {
     return m9c1;
 }
+
+// FUNCTION: STARFLEETOP 0x00448c79
+// FUNCTION: STARFLEETOP 0x00448c95
+tShipSystemsExt::~tShipSystemsExt()
+{
+    tIndividualShipSystemList* list = &m04;
+    list->vfunction24();
+}
