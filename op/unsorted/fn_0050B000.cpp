@@ -18,7 +18,7 @@ tState_Namespace_ScrollText::tScrollText_SFC::tScrollText_SFC()
 	// MATCH-ONLY: a store the compiler cannot place keeps the double's store after it, as in
 	// the original; a plain assignment lets the double's store move up to the vtable. The
 	// original may have cleared +0x40 through a member's inline function.
-	void** p = &field_40;
+	tBitmapFontEx** p = &field_40;
 	*p = 0;
 	field_20 = 0.0;
 	field_3c = false;
