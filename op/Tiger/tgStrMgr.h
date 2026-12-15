@@ -67,6 +67,7 @@ class tStrMgrCore
 class tgStrManager : public tPart
 {
 	public:
+		virtual		~tgStrManager();
 		virtual		void	mDeactivate	( void );
 		virtual		void	mDone		( void );
 		virtual		unsigned char	mLoadStringFile	( const char *, bool );

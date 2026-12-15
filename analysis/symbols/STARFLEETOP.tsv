@@ -1560,7 +1560,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042f305	function	fn_0042f305	t3DVisual				vtable
 0x0042f30c	function	fn_0042f30c	t3DVisual				vtable
 0x0042f311	function	t3DVisual::scalar_deleting_destructor	t3DVisual				rtti
-0x0042f32e	function	t3DVisual_Sun::scalar_deleting_destructor	t3DVisual_Sun				rtti
+0x0042f32e	function	t3DVisual_Sun::scalar_deleting_destructor	t3DVisual_Sun	??_Gt3DVisual_Sun@@UAEPAXI@Z	claim		rtti
 0x0042f34a	function	t3DVisual::~t3DVisual	t3DVisual				rtti
 0x0042f351	function	fn_0042f351	t3DVisual_Sun				vtable
 0x0042f358	function	fn_0042f358	t3DVisual_Sun				vtable
@@ -1742,7 +1742,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00433e51	function	fn_00433e51					none
 0x00433eb7	function	fn_00433eb7					none
 0x00433f3e	function	fn_00433f3e					none
-0x00433f49	function	fn_00433f49	tNetControl				vtable
+0x00433f49	function	fn_00433f49	tNetControl	?fn_00433f49@tNetControl@@QAEXI@Z	claim		vtable
 0x00433f5c	function	fn_00433f5c					none
 0x00433fca	function	fn_00433fca					none
 0x00433fdc	function	fn_00433fdc					none
@@ -1909,8 +1909,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00435af6	function	fn_00435af6					none
 0x00435b1f	function	fn_00435b1f					none
 0x00435b29	function	fn_00435b29					none
-0x00435b3f	function	tgStrManager::~tgStrManager	tgStrManager				rtti
-0x00435b86	function	tgStrManager::scalar_deleting_destructor	tgStrManager				rtti
+0x00435b3f	function	tgStrManager::~tgStrManager	tgStrManager	??1tgStrManager@@UAE@XZ	claim		rtti
+0x00435b86	function	tgStrManager::scalar_deleting_destructor	tgStrManager	??_GtgStrManager@@UAEPAXI@Z	claim		rtti
 0x00435ba2	thunk	fn_00435ba2					none
 0x00435ba7	function	tgStrManager::tgStrManager	tgStrManager				rtti
 0x00435be6	function	tStrManagerPart::scalar_deleting_destructor	tStrManagerPart				rtti

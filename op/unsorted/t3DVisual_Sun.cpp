@@ -1,6 +1,13 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/t3DVisual_Sun.cpp
-// Functions: 0x0042f32e to 0x0042f358, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/t3DVisual_Sun.h"
+
+// MATCH-ONLY: the class has no destructor of its own in the original (the compiler's implicit
+// one, which calls t3DVisual's out-of-line destructor); this empty body only makes the compiler
+// emit the deleting destructor. Exact at 100%.
+// FUNCTION: STARFLEETOP 0x0042f32e
+t3DVisual_Sun::~t3DVisual_Sun()
+{
+}
+
+t3DVisual_Sun::t3DVisual_Sun()
+{
+}

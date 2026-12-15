@@ -1,6 +1,10 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tgStrManager.cpp
-// Functions: 0x00435b3f to 0x00435ba7, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// tgStrManager.cpp: destructor of the game's string-table manager.
+
+#include "Tiger/tgStrMgr.h"
+
+// FUNCTION: STARFLEETOP 0x00435b86
+// FUNCTION: STARFLEETOP 0x00435b3f
+tgStrManager::~tgStrManager()
+{
+	tgStrManager::mDone();
+}
