@@ -1,5 +1,5 @@
 #include "unsorted/nStoredProcedureArguments__tCreateShipsRequest.h"
-
+#include "unsorted/nSwitch__tAddress.h"
 // The classes are in unsorted/nStoredProcedureArguments__tCreateShipsRequest.h; empty lines keep
 // the line numbers.
 
@@ -133,6 +133,15 @@ tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse( const tCreateSh
 
 // FUNCTION: STARFLEETOP 0x00557aa4
 tCreateShipsRequest::tCreateShipsRequest()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00557b0a
+tCreateShipsRequest::tCreateShipsRequest( tSmartPtr<nSwitch::tAddress> address, int32 param_2, int32u param_3, fn_005578b0_Vector params, nDatabase::tID id )
+	: nSwitch::tRequestWithResponse( address, param_2 ),
+	field_18( param_3 ),
+	field_1c( id ),
+	field_2c( params )
 {
 }
 
