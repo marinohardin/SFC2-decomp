@@ -42,3 +42,9 @@ float t3DVisual::vfunction26()
 {
 	return 0.0f;
 }
+
+// FUNCTION: STARFLEETOP 0x005113b4
+void tFx_Base::vfunction7(float a)
+{
+	field_10 = a;
+}

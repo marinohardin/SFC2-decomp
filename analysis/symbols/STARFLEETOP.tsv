@@ -7970,7 +7970,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00511007	function	fn_00511007					none
 0x00511048	function	fn_00511048		?fn_00511048@@YGXPAVfn_00511048_object@@HH@Z	add		none
 0x005112d7	function	tAIDisruptorOfficer::tAIDisruptorOfficer	tAIDisruptorOfficer				rtti
-0x005113b4	function	fn_005113b4	tFx_Base				vtable
+0x005113b4	function	fn_005113b4	tFx_Base	?vfunction7@tFx_Base@@UAEXM@Z	claim		vtable
 0x005113be	thunk	fn_005113be					none
 0x005113c3	function	fn_005113c3	tAIDisruptorOfficer				vtable
 0x00511531	function	fn_00511531	tAIDisruptorOfficer				vtable
