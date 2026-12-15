@@ -853,7 +853,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00416db7	function	fn_00416db7	tEntityShip	?vfunction74@tEntityShip@@UAEMXZ	claim		none
 0x00416e4f	function	fn_00416e4f	tEntityShip				vtable
 0x00417582	function	fn_00417582					none
-0x004177c8	function	fn_004177c8	tEntityControlShip				vtable
+0x004177c8	function	fn_004177c8	tEntityControlShip	?fn_004177c8@tEntityControlShip@@UAEXHHHH@Z	claim		vtable
 0x004177cb	function	fn_004177cb					none
 0x00417b2a	function	fn_00417b2a	tEntityShip				vtable
 0x00417b57	function	fn_00417b57	tEntityShip	?vfunction38@tEntityShip@@UAEXH_N@Z	claim		none

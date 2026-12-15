@@ -280,6 +280,11 @@ extern tObject_008e0f54 g_008e0f54;
 
 
 
+// FUNCTION: STARFLEETOP 0x004177c8
+void tEntityControlShip::fn_004177c8(int param_1, int param_2, int param_3, int param_4)
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0042192f
 tEntityControlShip::tEntityControlShip(tEntity *entity)
     : tEntityControl(entity)

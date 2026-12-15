@@ -217,6 +217,9 @@ public:
     virtual void fn_00421c5b(tPoint3 param_1);
     virtual void fn_00421d0d(int param_1);
     virtual void fn_00421c99(int param_1);
+    // HYPOTHESIS: slot 27 (vfunction27) of the vtable; slots 22 to 25 are not declared yet
+    // (0x00422ff8, 0x0042305e and 0x004230ab are among them).
+    virtual void fn_004177c8(int param_1, int param_2, int param_3, int param_4);
     void fn_00421d83(int param_1);
     // HYPOTHESIS: returns the turn towards the entry's heading or point, in
     // 0x2000 units; it sets only ax, so the result is a short.
