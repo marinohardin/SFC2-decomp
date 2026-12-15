@@ -423,7 +423,7 @@ public:
     tRepairableShipSystem();
     // Inline: tSensorGroupSystem's destructor (0x0043dff0) stores this class's vftable
     // (0x00799598) and then calls tIndividualShipSystem's.
-    virtual ~tRepairableShipSystem() {}
+    virtual ~tRepairableShipSystem();
     // vftable slot 22; saves or loads the repair fields (body at 0x0043d8b4).
     virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);
     // vftable slot 38 (body at 0x0043d696): counts field_68 down by the elapsed time and keeps
@@ -487,6 +487,13 @@ inline int tIndividualShipSystem::vfunction9()
 inline int tIndividualShipSystem::vfunction10()
 {
     return (field_10 + 0x7f) >> 7;
+}
+
+// Inline (declared in the class): the derived destructors store this class's vftable
+// themselves. The original's one out-of-line copy (0x00439ce8, 11 bytes) follows
+// tHullSystem's constructor (0x00439c49), whose unwind path calls it.
+inline tRepairableShipSystem::~tRepairableShipSystem()
+{
 }
 
 #endif
