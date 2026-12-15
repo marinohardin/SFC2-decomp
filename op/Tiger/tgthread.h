@@ -16,7 +16,7 @@
 class	tClientThread
 {
 	public:
-		virtual				~tClientThread	( void ) {}
+		virtual				~tClientThread	( void );
 		virtual		void	mUnknown_04	( void );
 		virtual		void	mUnknown_08	( void );
 		virtual		void	mUnknown_0c	( void );
