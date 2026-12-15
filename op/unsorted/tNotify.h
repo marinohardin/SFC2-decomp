@@ -14,9 +14,9 @@ class tNotify : public nDatabase::tDatabaseObject
 {
 public:
 	tNotify();												// STARFLEETOP 0x005475ba
-	// HYPOTHESIS: 0x00547616 is the copy constructor; the symbol table names a third
-	// constructor at 0x0055ed0f whose arguments are not recovered.
-	tNotify( const tNotify& copy );
+	// The copy constructor: it copies the base and each member from its argument. The symbol
+	// table also names a constructor at 0x00547616, whose arguments are not recovered.
+	tNotify( const tNotify& copy );							// STARFLEETOP 0x0055ed0f
 	virtual ~tNotify();										// STARFLEETOP 0x00547687
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;	// 0x00547712
@@ -32,9 +32,11 @@ public:
 	// word at +0x84), if they are this class's; the size by the query 0x0056fefb, which steps
 	// back one element of a vector of them. The destructor 0x00547687 destroys a
 	// nSwitch::tUniqueName at +0x54, which runs to the end of the object (size 0x34).
-	int8u	field_48[0x4c - 0x48];
+	// StreamOut (0x00547712) writes +0x48 and +0x50 as int32u, +0x4c as a byte, +0x54 as a
+	// stream object and the word at +0x84 as int32u.
+	int32u	field_48;
 	int8u	field_4c;
-	int8u	field_4d[0x54 - 0x4d];
+	int32u	field_50;
 	nSwitch::tUniqueName	field_54;
 };
 

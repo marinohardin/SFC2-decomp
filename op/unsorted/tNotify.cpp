@@ -3,13 +3,43 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define DATASTORE_OUT_OF_LINE_GET
 #include "Common/BaseTypes.h"
 #include "unsorted/tNotify.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/Streamable.h"
+
+// FUNCTION: STARFLEETOP 0x005475ba
+tNotify::tNotify()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x005475fa
 // FUNCTION: STARFLEETOP 0x00547687
 tNotify::~tNotify()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00547712
+void tNotify::StreamOut( nDataStore::tOutput& output ) const
+{
+	tDatabaseObject::StreamOut( output );
+
+	// HYPOTHESIS: the word at +0x84 is a member of tNotify after a 0x30-byte tUniqueName. The
+	// shared header still gives tUniqueName 0x34 bytes, so it is read through field_54.
+	output << field_48 << field_4c << field_50 << field_54
+		<< *(const int32u*)( (const byte*)&field_54 + 0x30 );
+}
+
+// FUNCTION: STARFLEETOP 0x00547769
+void tNotify::StreamIn( nDataStore::tInput& input )
+{
+	tDatabaseObject::StreamIn( input );
+
+	// HYPOTHESIS: the int32u members are read through the long operator (0x00535998).
+	input >> (int32s&)field_48 >> field_4c >> (int32s&)field_50 >> field_54
+		>> *(int32s*)( (byte*)&field_54 + 0x30 );
 }
 
 // FUNCTION: STARFLEETOP 0x00547a10
@@ -47,4 +77,18 @@ void *__fastcall fn_00547a24(void *pObject)
 unsigned long __fastcall fn_00547a28(const void *pObject)
 {
 	return *(const unsigned long *)((const byte *)pObject + 0x84);
+}
+
+// HYPOTHESIS: the original's is probably the compiler's own copy constructor, which sets the
+// vtables after copying the word at +0x84. That needs the word declared as a member, and so a
+// 0x30-byte tUniqueName; until then it is copied in the body.
+// FUNCTION: STARFLEETOP 0x0055ed0f
+tNotify::tNotify( const tNotify& copy )
+	: tDatabaseObject( copy ),
+	  field_48( copy.field_48 ),
+	  field_4c( copy.field_4c ),
+	  field_50( copy.field_50 ),
+	  field_54( copy.field_54 )
+{
+	*(int32u*)( (byte*)&field_54 + 0x30 ) = *(const int32u*)( (const byte*)&copy.field_54 + 0x30 );
 }

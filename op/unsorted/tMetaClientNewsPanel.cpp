@@ -1,6 +1,25 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tMetaClientNewsPanel.cpp
-// Functions: 0x005df04e to 0x005df17a, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Source/MetaClient/MetaClientNews/MetaClientNewsPanel.h"
+#include "unsorted/tMetaClientNewsCtlrC.h"
+
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005df0a3
+// FUNCTION: STARFLEETOP 0x005df0bf
+tMetaClientNewsPanel::~tMetaClientNewsPanel()
+{
+	tOptex::tGuard guard( &field_b8 );
+	delete field_d8;
+	field_d8 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x005df479
+void tMetaClientNewsPanel::fn_slot15( void )
+{
+	field_d8->fn_005dd4bb();
+}

@@ -1,14 +1,11 @@
 #include "unsorted/tMetaClientMissionPanelCreator.h"
 
-// HYPOTHESIS: only the size (0x1ac, passed to operator new at 0x005ed86e) and the constructor at
-// 0x005ecf43 are known.
-class tMetaClientMissionPanel
-{
-public:
-    tMetaClientMissionPanel();
 
-    char m_0x00[0x1ac];
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005ed7da
 tMetaClientMissionPanelCreator::tMetaClientMissionPanelCreator()
