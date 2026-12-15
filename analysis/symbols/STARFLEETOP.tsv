@@ -5722,7 +5722,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c806d	function	fn_004c806d	tScrollBarButton	?vfunction44@tScrollBarButton@@UAEXUtPoint@@@Z	claim		none
 0x004c80a1	function	fn_004c80a1	tScrollBarButton	?vfunction45@tScrollBarButton@@UAEXUtPoint@@@Z	claim		none
 0x004c80d1	function	fn_004c80d1	tScrollBarButton	?vfunction47@tScrollBarButton@@UAEXXZ	claim		vtable
-0x004c80f8	function	fn_004c80f8	tScrollBarButton				vtable
+0x004c80f8	function	fn_004c80f8	tScrollBarButton	?vfunction39@tScrollBarButton@@UAEXXZ	claim		vtable
 0x004c8109	function	tScrollBar::tScrollBar	tScrollBar	??0tScrollBar@@QAE@XZ	claim		claim
 0x004c81e5	function	tScrollBar::scalar_deleting_destructor	tScrollBar				rtti
 0x004c8201	function	tScrollBar::~tScrollBar	tScrollBar	??1tScrollBar@@UAE@XZ	claim		claim

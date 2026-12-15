@@ -140,3 +140,10 @@ void tScrollBarButton::vfunction47()
 	field_180 = 0;
 	field_17C = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x004c80f8
+void tScrollBarButton::vfunction39()
+{
+	tPushBtnBase::vfunction39();
+	field_180 = 0;
+}
