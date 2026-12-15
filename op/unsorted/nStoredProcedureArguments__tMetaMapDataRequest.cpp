@@ -5,6 +5,7 @@
 #define DATASTORE_OUT_OF_LINE_GET	// MATCH-ONLY: the original calls the out-of-line copy of tInput::Get (0x0042a309)
 #include "Meta/MetaDatabase/StoredProcedures/MapProcedures/MetaMapDataRequest.h"
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 
 namespace nStoredProcedureArguments
 {
@@ -28,6 +29,14 @@ tMetaMapDataRequest::tMetaMapDataRequest( tSmartPtr<tObject_005d3679> address, i
 // FUNCTION: STARFLEETOP 0x0054c5d2
 tMetaMapDataRequest::~tMetaMapDataRequest()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x0054c5dd
+void tMetaMapDataRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+
+	output << field_18 << field_19;
 }
 
 // FUNCTION: STARFLEETOP 0x0054c61e
