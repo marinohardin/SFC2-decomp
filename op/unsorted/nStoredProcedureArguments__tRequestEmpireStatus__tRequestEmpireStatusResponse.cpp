@@ -16,6 +16,12 @@ nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::~
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054edf4
+// FUNCTION: STARFLEETOP 0x0054ee6a
+nStoredProcedureArguments::tRequestEmpireStatus::~tRequestEmpireStatus()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00555232
 void nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::StreamOut( nDataStore::tOutput& output ) const
 {

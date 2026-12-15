@@ -1,6 +1,23 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tTakeCensusRequest.cpp
-// Functions: 0x0054eeb2 to 0x0054ef9a, 7 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/nStoredProcedureArguments__tTakeCensusRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+
+// FUNCTION: STARFLEETOP 0x0054eec4
+// FUNCTION: STARFLEETOP 0x0054ef44
+nStoredProcedureArguments::tTakeCensusRequest::~tTakeCensusRequest()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0054ef4f
+void nStoredProcedureArguments::tTakeCensusRequest::StreamOut(nDataStore::tOutput& output) const
+{
+	tRequestWithResponse::StreamOut(output);
+	output << (int16u)field_18 << (int16u)field_1a;
+}
+
+// FUNCTION: STARFLEETOP 0x0054ef9a
+void nStoredProcedureArguments::tTakeCensusRequest::StreamIn(nDataStore::tInput& input)
+{
+	tRequestWithResponse::vfunction3(input);
+	input >> (int16u&)field_18 >> (int16u&)field_1a;
+}
