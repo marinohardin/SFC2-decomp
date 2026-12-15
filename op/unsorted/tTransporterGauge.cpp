@@ -28,3 +28,13 @@ void tTransporterGauge::vfunction48( float value )
 		fn_0045f4c2();
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x004c4c2a
+void tTransporterGauge::vfunction49( float value )
+{
+	if ( value != field_184 )
+	{
+		field_184 = value;
+		fn_0045f4c2();
+	}
+}

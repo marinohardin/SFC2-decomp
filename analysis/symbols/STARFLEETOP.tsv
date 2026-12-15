@@ -5551,7 +5551,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c4a6e	function	fn_004c4a6e	tTransporterGauge				vtable
 0x004c4b2a	function	fn_004c4b2a	tTransporterGauge				vtable
 0x004c4c07	function	fn_004c4c07	tTransporterGauge	?vfunction48@tTransporterGauge@@UAEXM@Z	claim		vtable
-0x004c4c2a	function	fn_004c4c2a	tTransporterGauge				vtable
+0x004c4c2a	function	fn_004c4c2a	tTransporterGauge	?vfunction49@tTransporterGauge@@UAEXM@Z	claim		vtable
 0x004c4c6e	function	fn_004c4c6e	tSpeedGauge				vtable
 0x004c4c76	function	fn_004c4c76	tSpeedGauge				vtable
 0x004c4c81	function	fn_004c4c81	tPowerGauge				vtable
