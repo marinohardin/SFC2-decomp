@@ -12,28 +12,11 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 
-namespace nStoredProcedureArguments
-{
-
-	class tRequestEmpireStatus : public nSwitch::tRequestWithResponse
+namespace nStoredProcedureArguments { class tRequestEmpireStatus : public nSwitch::tRequestWithResponse
 	{
 	public:
-		class tRequestEmpireStatusResponse : public nSwitch::tResponse
-		{
-		public:
-			tRequestEmpireStatusResponse();
-			virtual ~tRequestEmpireStatusResponse();
-
-			// 0x00555232: the dword at +0x10 through operator<<( int32u ) (0x00535919);
-			// 0x0055524e: tResponse's slot 2 (0x00716280), then the dword through
-			// operator>>( long& ) (0x00535998).
-			virtual	void StreamOut( nDataStore::tOutput& output ) const;
-			virtual	void StreamIn( nDataStore::tInput& input );
-
-		protected:
-			// HYPOTHESIS: signedness and meaning.
-			long field_10;
-		};
+		// Defined below by its qualified name, so that the manifest reads it.
+		class tRequestEmpireStatusResponse;
 
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
 		// not recovered.
@@ -48,8 +31,25 @@ namespace nStoredProcedureArguments
 	protected:
 		long field_18;
 	};
+};
 
-}
+namespace nStoredProcedureArguments { class tRequestEmpireStatus::tRequestEmpireStatusResponse : public nSwitch::tResponse
+	{
+	public:
+		tRequestEmpireStatusResponse();
+		virtual ~tRequestEmpireStatusResponse();
+
+		// 0x00555232: the dword at +0x10 through operator<<( int32u ) (0x00535919);
+		// 0x0055524e: tResponse's slot 2 (0x00716280), then the dword through
+		// operator>>( long& ) (0x00535998).
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+	protected:
+		// HYPOTHESIS: signedness and meaning.
+		long field_10;
+	};
+};
 
 typedef char nStoredProcedureArguments_tRequestEmpireStatus_size_is_0x1c[ sizeof( nStoredProcedureArguments::tRequestEmpireStatus ) == 0x1c ? 1 : -1 ];
 // HYPOTHESIS: the response's size; no member streams after +0x10.
