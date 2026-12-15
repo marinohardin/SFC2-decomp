@@ -6,211 +6,212 @@
 #include "unsorted/tEntityShip.h"
 #include <math.h>
 
-// HYPOTHESIS: the base class of every entity controller; its constructor
-// (STARFLEETOP 0x004218c2) takes the controlled entity. Declared here until
-// tEntityControl's own unit lands.
-class tEntityControl {
-public:
-    tEntityControl(tEntity *entity);
-    virtual ~tEntityControl();
-    // HYPOTHESIS: slots 1 to 5 of tEntityControlShip's vtable (0x00797f68);
-    // slots 2 to 5 hold functions of other classes, so they are taken to be
-    // inherited. Named by the addresses in that vtable; signatures unknown.
-    virtual void fn_00422711();
-    virtual void fn_004088d6();
-    virtual void fn_00436663();
-    virtual void fn_0043666d();
-    virtual void fn_00407d08();
-};
+// tEntityControl is in unsorted/tEntityControl.h, tEntityControlShip and the stand-ins it
+// uses in unsorted/tEntityControlShip.h; empty lines keep the line numbers.
+#include "unsorted/tEntityControlShip.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: returns whether the third argument lies between the first two;
 // 0x00421e76 calls it as (-22, 22, value).
 bool fn_00415450(short param_1, short param_2, short param_3);
 
-class tEntityControlShip;
 
-// HYPOTHESIS: an entry handed out by tObject_004230b9 (STARFLEETOP
-// 0x0042310b), seen only through the fields 0x00421b42 and 0x00421bbe fill in.
-class tObject_0042310b_entry {
-public:
-    int m_00;
-    float m_04;
-    // HYPOTHESIS: a point; 0x00421c5b copies it whole from a by-value
-    // argument, 0x00421bbe one component at a time.
-    tPoint3 m_08;
-    short m_14;
-    char pad_16[0x02];
-    int m_18;
-    int m_1c;
-    char m_20;
-    char pad_21[0x07];
-    double m_28;
-    double m_30;
-};
 
-// HYPOTHESIS: a 12-byte member object with a constructor at
-// STARFLEETOP 0x004230b9 and a destructor; its class is not yet known.
-class tObject_004230b9 {
-public:
-    tObject_004230b9();
-    ~tObject_004230b9();
-    tObject_0042310b_entry *fn_0042310b(tEntityControlShip *owner);
-    void fn_00423142();
-    void fn_00423165(tObject_0042310b_entry *entry);
-    void fn_00423232(tObject_0042310b_entry *entry);
-    // HYPOTHESIS: the first entry of the list; 0x00421bbe reads its m_00.
-    tObject_0042310b_entry *m_00;
-    int m_04;
-    int m_08;
-};
 
-// HYPOTHESIS: what slot 27 of the ship's object at 0xad4 returns; 0x00421ea9
-// reads only the float at 0x18 and compares it with 10.
-class tObject_00421ea9_part {
-public:
-    char pad_00[0x18];
-    float m_18;
-};
 
-// HYPOTHESIS: the object held at 0xad4 of the ship; only slot 27 (offset
-// 0x6c) is called, without arguments, returning a pointer.
-class tObject_00421ea9_member {
-public:
-    virtual void vfunction0();
-    virtual void vfunction1();
-    virtual void vfunction2();
-    virtual void vfunction3();
-    virtual void vfunction4();
-    virtual void vfunction5();
-    virtual void vfunction6();
-    virtual void vfunction7();
-    virtual void vfunction8();
-    virtual void vfunction9();
-    virtual void vfunction10();
-    virtual void vfunction11();
-    virtual void vfunction12();
-    virtual void vfunction13();
-    virtual void vfunction14();
-    virtual void vfunction15();
-    virtual void vfunction16();
-    virtual void vfunction17();
-    virtual void vfunction18();
-    virtual void vfunction19();
-    virtual void vfunction20();
-    virtual void vfunction21();
-    virtual void vfunction22();
-    virtual void vfunction23();
-    virtual void vfunction24();
-    virtual void vfunction25();
-    virtual void vfunction26();
-    virtual tObject_00421ea9_part *vfunction27();
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: returns the angle of the direction (x, y), in 0x2000 units to
 // the turn, as 0x00421ea9 masks it.
 short ArcTangent(float x, float y);
 
-// HYPOTHESIS: the controlled ship, seen only through the three shorts
-// this constructor copies.
-class tObject_00421939_ship {
-public:
-    // HYPOTHESIS: five arguments, as 0x00421d83 pushes them; their types and
-    // the return type are not yet known.
-    void fn_004102fe(int param_1, int param_2, int param_3, int param_4, int param_5);
-    // HYPOTHESIS: five arguments, as 0x00421ea9 pushes them.
-    void fn_004102d9(int param_1, int param_2, int param_3, int param_4, int param_5);
-    // HYPOTHESIS: called by 0x004222e8 with the ship still in ecx, its
-    // result tested as a bool.
-    bool fn_00419c87();
-    // HYPOTHESIS: the entity's virtuals; only slot 54 (offset 0xd8) is called,
-    // by 0x0042222a, without arguments, returning a float.
-    virtual void vfunction0();
-    virtual void vfunction1();
-    virtual void vfunction2();
-    virtual void vfunction3();
-    virtual void vfunction4();
-    virtual void vfunction5();
-    virtual void vfunction6();
-    virtual void vfunction7();
-    virtual void vfunction8();
-    virtual void vfunction9();
-    virtual void vfunction10();
-    virtual void vfunction11();
-    virtual void vfunction12();
-    virtual void vfunction13();
-    virtual void vfunction14();
-    virtual void vfunction15();
-    virtual void vfunction16();
-    virtual void vfunction17();
-    virtual void vfunction18();
-    virtual void vfunction19();
-    virtual void vfunction20();
-    virtual void vfunction21();
-    virtual void vfunction22();
-    virtual void vfunction23();
-    virtual void vfunction24();
-    virtual void vfunction25();
-    virtual void vfunction26();
-    virtual void vfunction27();
-    virtual void vfunction28();
-    virtual void vfunction29();
-    virtual void vfunction30();
-    virtual void vfunction31();
-    virtual void vfunction32();
-    virtual void vfunction33();
-    virtual void vfunction34();
-    virtual void vfunction35();
-    virtual void vfunction36();
-    virtual void vfunction37();
-    virtual void vfunction38();
-    virtual void vfunction39();
-    virtual void vfunction40();
-    virtual void vfunction41();
-    virtual void vfunction42();
-    virtual void vfunction43();
-    virtual void vfunction44();
-    virtual void vfunction45();
-    virtual void vfunction46();
-    virtual void vfunction47();
-    virtual void vfunction48();
-    virtual void vfunction49();
-    virtual void vfunction50();
-    virtual void vfunction51();
-    virtual void vfunction52();
-    virtual void vfunction53();
-    virtual float vfunction54();
-    char pad_04[0x18];
-    // HYPOTHESIS: the entity's fID; 0x00421ea9 compares it with an entity ID.
-    int fID;
-    char pad_20[0x14];
-    // HYPOTHESIS: the ship is the controlled tEntity; these are its
-    // fCurrPos and fLastPos.
-    tPoint3 fCurrPos;
-    tPoint3 fLastPos;
-    char pad_4c[0x44];
-    short m_90;
-    short m_92;
-    short m_94;
-    char pad_96[0x7de];
-    int m_874;
-    char pad_878[0x2c];
-    // HYPOTHESIS: a turn rate that 0x004222e8 reads, and the turn it sets.
-    float m_8a4;
-    float m_8a8;
-    // HYPOTHESIS: two rates that 0x0042258d sets.
-    float m_8ac;
-    float m_8b0;
-    char pad_8b4[0x10];
-    // HYPOTHESIS: a float scale that 0x0042222a multiplies into its result.
-    float m_8c4;
-    char pad_8c8[0x04];
-    tPoint3 m_8cc;
-    tPoint3 m_8d8;
-    char pad_8e4[0x15c];
-    int m_a40;
-    char pad_a44[0x90];
-    tObject_00421ea9_member *m_ad4;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a global block of four shorts and 32 floats that every new
 // ship controller resets.
@@ -225,66 +226,65 @@ public:
 
 extern tObject_008e0f54 g_008e0f54;
 
-class tEntityControlShip : public tEntityControl {
-public:
-    tEntityControlShip(tEntity *entity);
-    virtual ~tEntityControlShip();
-    // Slot 1 of the vtable at 0x00797f68.
-    virtual void fn_00422711();
-    // Virtuals in the order of the vtable at 0x00797f68, from slot 6.
-    virtual void fn_00421db6();
-    virtual void fn_0042258d();
-    virtual void fn_00422a36();
-    virtual void fn_00422cbe();
-    virtual void fn_00422187(tPoint3 &point);
-    virtual void fn_00421e76(tObject_0042310b_entry *entry);
-    virtual void fn_00421ea9(tObject_0042310b_entry *entry);
-    virtual void fn_004220d5(tObject_0042310b_entry *entry);
-    virtual float fn_0042222a(float param_1, float *param_2);
-    virtual void fn_004221f5(tObject_0042310b_entry *entry);
-    virtual void fn_004222e8(short param_1, int param_2);
-    virtual void fn_00421b42(short param_1, int param_2);
-    virtual void fn_00421bbe(tPoint3 param_1);
-    virtual void fn_00421c5b(tPoint3 param_1);
-    virtual void fn_00421d0d(int param_1);
-    virtual void fn_00421c99(int param_1);
-    void fn_00421d83(int param_1);
-    // HYPOTHESIS: returns the turn towards the entry's heading or point, in
-    // 0x2000 units; it sets only ax, so the result is a short.
-    short fn_00422157(tObject_0042310b_entry *entry);
-    // HYPOTHESIS: the turn towards a point; 0x00422157 passes the entry's m_08.
-    short fn_004221a3(tPoint3 &point);
-    int fn_00423025(tObject_0042310b_entry *entry);
-    void fn_00422214();
-    // HYPOTHESIS: members called with this by 0x00422711; signatures unknown.
-    void fn_00422737();
-    void fn_00422edb();
 
-    tObject_00421939_ship *m_04;
-    int m_08;
-    int m_0c;
-    double m_10;
-    // HYPOTHESIS: four points copied from the ship by 0x00421db6.
-    tPoint3 m_18;
-    tPoint3 m_24;
-    tPoint3 m_30;
-    tPoint3 m_3c;
-    short m_48;
-    short m_4a;
-    short m_4c;
-    short m_4e;
-    tObject_004230b9 m_50;
-    char m_5c;
-    char m_5d;
-    short m_5e;
-    double m_60;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0042192f
 tEntityControlShip::tEntityControlShip(tEntity *entity)
     : tEntityControl(entity)
 {
-    m_04 = (tObject_00421939_ship *)entity;
+    m_04 = entity;
     m_10 = -1.0;
     m_18.x = 0.0f;
     m_18.y = 0.0f;
@@ -307,9 +307,9 @@ tEntityControlShip::tEntityControlShip(tEntity *entity)
     m_5d = 0;
     m_08 = 0;
     m_0c = 0;
-    m_4a = m_04->m_92;
-    m_4c = m_04->m_90;
-    m_4e = m_04->m_94;
+    m_4a = ((tObject_00421939_ship *)m_04)->m_92;
+    m_4c = ((tObject_00421939_ship *)m_04)->m_90;
+    m_4e = ((tObject_00421939_ship *)m_04)->m_94;
     g_008e0f54.m_00 = 0xe3;
     g_008e0f54.m_02 = 0x400;
     g_008e0f54.m_04 = 0x800;
@@ -358,7 +358,7 @@ void tEntityControlShip::fn_00421b42(short param_1, int param_2)
     entry->m_20 = 0;
     entry->m_14 = param_1;
     entry->m_1c = param_2;
-    int index = m_04->m_a40 - 1;
+    int index = ((tObject_00421939_ship *)m_04)->m_a40 - 1;
     if (index < 0) {
         index = 0;
     }
@@ -386,7 +386,7 @@ void tEntityControlShip::fn_00421bbe(tPoint3 param_1)
     entry->m_18 = gObject_008e1060.fn_004239d6();
     entry->m_1c = -1;
     entry->m_20 = 0;
-    int index = m_04->m_a40 - 1;
+    int index = ((tObject_00421939_ship *)m_04)->m_a40 - 1;
     if (index < 0) {
         index = 0;
     }
@@ -420,7 +420,7 @@ void tEntityControlShip::fn_00421c99(int param_1)
     entry->m_20 = 0;
     entry->m_1c = param_1;
     entry->m_04 = 0.0f;
-    int index = m_04->m_a40 - 1;
+    int index = ((tObject_00421939_ship *)m_04)->m_a40 - 1;
     if (index < 0) {
         index = 0;
     }
@@ -439,7 +439,7 @@ void tEntityControlShip::fn_00421d0d(int param_1)
     entry->m_20 = 0;
     entry->m_1c = param_1;
     entry->m_04 = 0.0f;
-    int index = m_04->m_a40 - 1;
+    int index = ((tObject_00421939_ship *)m_04)->m_a40 - 1;
     if (index < 0) {
         index = 0;
     }
@@ -452,7 +452,7 @@ void tEntityControlShip::fn_00421d0d(int param_1)
 void tEntityControlShip::fn_00421d83(int param_1)
 {
     if (m_08 == 1 && m_50.m_00 != 0) {
-        m_04->fn_004102fe(0x1000, m_50.m_00->m_1c, 0, 0, 0);
+        ((tObject_00421939_ship *)m_04)->fn_004102fe(0x1000, m_50.m_00->m_1c, 0, 0, 0);
     }
     m_08 = param_1;
     m_0c = param_1;
@@ -461,13 +461,13 @@ void tEntityControlShip::fn_00421d83(int param_1)
 // FUNCTION: STARFLEETOP 0x00421db6
 void tEntityControlShip::fn_00421db6()
 {
-    m_18 = m_04->m_8cc;
-    m_24 = m_04->m_8d8;
-    m_30 = m_04->fCurrPos;
-    m_3c = m_04->fLastPos;
-    m_4a = m_04->m_92;
-    m_4c = m_04->m_90;
-    m_4e = m_04->m_94;
+    m_18 = ((tObject_00421939_ship *)m_04)->m_8cc;
+    m_24 = ((tObject_00421939_ship *)m_04)->m_8d8;
+    m_30 = ((tObject_00421939_ship *)m_04)->fCurrPos;
+    m_3c = ((tObject_00421939_ship *)m_04)->fLastPos;
+    m_4a = ((tObject_00421939_ship *)m_04)->m_92;
+    m_4c = ((tObject_00421939_ship *)m_04)->m_90;
+    m_4e = ((tObject_00421939_ship *)m_04)->m_94;
 }
 
 // HYPOTHESIS: the analysis puts this function at 0x00421e45, but the exe's
@@ -497,7 +497,7 @@ void tEntityControlShip::fn_00421ea9(tObject_0042310b_entry *entry)
     tEntity *target = (tEntity *)gObject_008e1060.fn_0042496f(entry->m_1c);
     if (target) {
         tPoint3 point(0.0f, 0.0f, 0.0f);
-        tObject_00421ea9_part *part = m_04->m_ad4->vfunction27();
+        tObject_00421ea9_part *part = ((tObject_00421939_ship *)m_04)->m_ad4->vfunction27();
         tPoint3 offset = m_30 - target->fCurrPos;
         offset.mNormalize();
         float range = target->vfunction14() * 0.1f + 5.0;
@@ -510,10 +510,10 @@ void tEntityControlShip::fn_00421ea9(tObject_0042310b_entry *entry)
         tPoint3 delta = point - m_30;
         float distance = delta.mLength();
         if (distance <= range) {
-            m_04->fn_004102d9(0x800, entry->m_1c, 0, 0, 0);
+            ((tObject_00421939_ship *)m_04)->fn_004102d9(0x800, entry->m_1c, 0, 0, 0);
         }
         int playerID = gObject_008e1060.fn_00525081();
-        if (distance <= 20.0 && part->m_18 >= 10.0 && playerID == m_04->fID) {
+        if (distance <= 20.0 && part->m_18 >= 10.0 && playerID == ((tObject_00421939_ship *)m_04)->fID) {
             // HYPOTHESIS: the original queues a tNetMsg_kAdjustSpeed (vftable
             // 0x007971a4) with the speed 10.0f here, through
             // gNetControl.mQueueMsg(&msg, 1, playerID, 250.0); tNetMsg is
@@ -611,8 +611,8 @@ extern float g_0083db4c[33];
 // FUNCTION: STARFLEETOP 0x0042222a
 float tEntityControlShip::fn_0042222a(float param_1, float *param_2)
 {
-    float scale = m_04->m_8c4;
-    float divisor = m_04->vfunction54();
+    float scale = ((tObject_00421939_ship *)m_04)->m_8c4;
+    float divisor = ((tObject_00421939_ship *)m_04)->vfunction54();
     if (divisor == 0.0f) {
         divisor = 1.0f;
     }
@@ -653,8 +653,8 @@ void fn_00422565(short *param_1);
 void tEntityControlShip::fn_004222e8(short param_1, int param_2)
 {
     float turn = 0.0f;
-    float rate = m_04->m_8a4;
-    int index = m_04->m_a40 - 1;
+    float rate = ((tObject_00421939_ship *)m_04)->m_8a4;
+    int index = ((tObject_00421939_ship *)m_04)->m_a40 - 1;
     float factor = rate * 0.0032258064f;
     if (index < 0) {
         index = 0;
@@ -665,7 +665,7 @@ void tEntityControlShip::fn_004222e8(short param_1, int param_2)
         if (((tEntityShip *)m_04)->fn_00419c87()) {
             limit = 0x1c7;
             factor *= 6.5f;
-        } else if (m_04->m_874 == 1) {
+        } else if (((tObject_00421939_ship *)m_04)->m_874 == 1) {
             limit = 0x1c7;
             factor *= 4.5f;
         } else {
@@ -741,7 +741,7 @@ void tEntityControlShip::fn_004222e8(short param_1, int param_2)
     } else {
         m_5e = 0;
     }
-    m_04->m_8a8 = turn;
+    ((tObject_00421939_ship *)m_04)->m_8a8 = turn;
 }
 
 // FUNCTION: STARFLEETOP 0x00422565
@@ -767,7 +767,7 @@ void tEntityControlShip::fn_0042258d()
     if (fraction < 0.0f || fraction >= 0.25) {
         fraction = 0.0f;
     }
-    int index = m_04->m_a40 - 1;
+    int index = ((tObject_00421939_ship *)m_04)->m_a40 - 1;
     if (index < 0) {
         index = 0;
     }
@@ -776,7 +776,7 @@ void tEntityControlShip::fn_0042258d()
     case 0:
         if (((tEntityShip *)m_04)->fn_00419c87()) {
             step = 9102.0f;
-        } else if (m_04->m_874 == 1) {
+        } else if (((tObject_00421939_ship *)m_04)->m_874 == 1) {
             step = 8192.0f;
         } else {
             step = 7281.0f;
@@ -804,15 +804,15 @@ void tEntityControlShip::fn_0042258d()
     if (diff != 0) {
         if (diff < 0x1000) {
             if (diff >= step * fraction) {
-                m_04->m_8b0 = -step;
+                ((tObject_00421939_ship *)m_04)->m_8b0 = -step;
             } else {
-                m_04->m_8b0 = -diff;
+                ((tObject_00421939_ship *)m_04)->m_8b0 = -diff;
             }
         } else {
             if (diff >= step * fraction) {
-                m_04->m_8b0 = step;
+                ((tObject_00421939_ship *)m_04)->m_8b0 = step;
             } else {
-                m_04->m_8b0 = diff;
+                ((tObject_00421939_ship *)m_04)->m_8b0 = diff;
             }
         }
     }
@@ -820,16 +820,16 @@ void tEntityControlShip::fn_0042258d()
     if (turn != 0) {
         if (turn < 0x1000) {
             if (turn >= step * fraction) {
-                m_04->m_8ac = -step;
+                ((tObject_00421939_ship *)m_04)->m_8ac = -step;
             } else {
-                m_04->m_8ac = -turn;
+                ((tObject_00421939_ship *)m_04)->m_8ac = -turn;
             }
         } else {
             // HYPOTHESIS: the original tests diff here, not turn.
             if (diff >= step * fraction) {
-                m_04->m_8ac = step;
+                ((tObject_00421939_ship *)m_04)->m_8ac = step;
             } else {
-                m_04->m_8ac = turn;
+                ((tObject_00421939_ship *)m_04)->m_8ac = turn;
             }
         }
     }
