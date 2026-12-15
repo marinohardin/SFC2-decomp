@@ -10,3 +10,10 @@ tEntityControl::tEntityControl(tEntity *entity)
 {
     m_04 = entity;
 }
+
+// FUNCTION: STARFLEETOP 0x004218d4
+// FUNCTION: STARFLEETOP 0x004218f0
+// MATCH-ONLY: empty body is exact; the original's 7 bytes only store the vftable
+tEntityControl::~tEntityControl()
+{
+}

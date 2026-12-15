@@ -1090,8 +1090,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00421814	function	fn_00421814					none
 0x00421855	function	fn_00421855		?fn_00421855@@YAPAVtEntity_DriftingSeeker@@XZ	claim		none
 0x004218c2	function	tEntityControl::tEntityControl	tEntityControl	??0tEntityControl@@QAE@PAVtEntity@@@Z	claim		rtti
-0x004218d4	function	tEntityControl::scalar_deleting_destructor	tEntityControl				rtti
-0x004218f0	function	tEntityControl::~tEntityControl	tEntityControl	??1tEntityControl@@UAE@XZ	callers		rtti
+0x004218d4	function	tEntityControl::scalar_deleting_destructor	tEntityControl	??_GtEntityControl@@UAEPAXI@Z	claim		rtti
+0x004218f0	function	tEntityControl::~tEntityControl	tEntityControl	??1tEntityControl@@UAE@XZ	claim		rtti
 0x0042192f	function	tEntityControlShip::tEntityControlShip	tEntityControlShip	??0tEntityControlShip@@QAE@PAVtEntity@@@Z	claim		claim
 0x00421b26	function	tEntityControlShip::scalar_deleting_destructor	tEntityControlShip				fid
 0x00421b42	function	fn_00421b42	tEntityControlShip	?fn_00421b42@tEntityControlShip@@UAEXFH@Z	claim		none
