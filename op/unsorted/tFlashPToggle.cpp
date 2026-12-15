@@ -5,3 +5,11 @@
 tFlashPToggle::~tFlashPToggle()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x004c928c
+void tFlashPToggle::vfunction43( tPoint pt )
+{
+	tFlasher &flasher = *this;
+	flasher.vfunction2( false );
+	tPushToggle::vfunction43( pt );
+}
