@@ -39,6 +39,7 @@ public:
 	void vfunction3(tView3D *);
 	void vfunction2(tView3D *);
 	void vfunction4(tView3D *);
+	void vfunction5();
 
 	char m_field18;    // +0x18
 	char m_field19;    // +0x19
