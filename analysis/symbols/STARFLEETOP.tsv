@@ -7431,7 +7431,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004fd2d0	function	fn_004fd2d0	tFx_Mauler				vtable
 0x004fd339	function	fn_004fd339					none
 0x004fd86e	function	tFx_MaulerMuzzleFlash::tFx_MaulerMuzzleFlash	tFx_MaulerMuzzleFlash				rtti
-0x004fd8e3	function	fn_004fd8e3	tFx_DisruptorMuzzleFlash				vtable
+0x004fd8e3	function	fn_004fd8e3	tFx_DisruptorMuzzleFlash	?vfunction9@tFx_DisruptorMuzzleFlash@@UAE_NXZ	claim		vtable
 0x004fd8e7	function	tFx_MaulerMuzzleFlash::scalar_deleting_destructor	tFx_MaulerMuzzleFlash				rtti
 0x004fd903	function	tFx_MaulerMuzzleFlash::~tFx_MaulerMuzzleFlash	tFx_MaulerMuzzleFlash				rtti
 0x004fd90e	function	fn_004fd90e	tFx_MaulerMuzzleFlash				vtable

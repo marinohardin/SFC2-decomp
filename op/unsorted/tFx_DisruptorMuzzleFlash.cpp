@@ -15,3 +15,9 @@ void tFx_DisruptorMuzzleFlash::vfunction11()
 tFx_DisruptorMuzzleFlash::~tFx_DisruptorMuzzleFlash()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x004fd8e3
+bool tFx_DisruptorMuzzleFlash::vfunction9()
+{
+	return field_38;
+}
