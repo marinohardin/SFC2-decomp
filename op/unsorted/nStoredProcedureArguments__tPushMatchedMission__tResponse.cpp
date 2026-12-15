@@ -26,33 +26,33 @@ inline tnPtr* tSmartPtr<tnPtr>::operator->() const
 	return fObject;
 }
 
+#include "unsorted/nStoredProcedureArguments__tPushMatchedMission.h"
+// The class is in unsorted/nStoredProcedureArguments__tPushMatchedMission.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 namespace nStoredProcedureArguments
 {
-
-	// Name from the exe's RTTI (.?AVtPushMatchedMission@nStoredProcedureArguments@@).
-	class tPushMatchedMission : public nSwitch::tRequestWithResponse
-	{
-	public:
-		// Name from the exe's RTTI. Not derived from nSwitch::tResponse: the constructor calls
-		// tStreamable's directly.
-		class tResponse : public nDataStore::tStreamable
-		{
-		public:
-			tResponse();
-			// The destructor is the compiler's own; the original's deleting destructor is
-			// written out below.
-			tResponse* scalar_deleting_destructor( unsigned char flags );
-
-			virtual	void StreamOut( nDataStore::tOutput& output ) const;
-			virtual	void StreamIn( nDataStore::tInput& input );
-
-			bool m_0c;
-			tSmartPtr<tObject_005d3679> m_10;
-			int32 m_14;
-			nDatabase::tID m_18;
-		};
-	};
-
 // FUNCTION: STARFLEETOP 0x00551189
 tPushMatchedMission::tResponse::tResponse() :
 	tStreamable( 0 )
