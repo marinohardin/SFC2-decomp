@@ -10,6 +10,8 @@
 
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/tShip.h"
+#include <vector>
 
 namespace nStoredProcedureArguments
 {
@@ -28,10 +30,10 @@ public:
 	virtual void StreamIn( nDataStore::tInput& input );
 
 protected:
-	// HYPOTHESIS: a 0x10-byte container (the size of a std::vector) that the helpers above
-	// stream; its element type is not recovered (the symbol table's lead for 0x0053e950 is a
-	// vector of tShip).
-	int8u field_18[0x10];
+	// The helpers above stream tTeamMissionCompleteResults's vector of tShip at +0x20, whose
+	// type its exact copy constructor 0x0053d27e confirms; the symbol table names 0x0053e950
+	// the operator>> of that vector.
+	std::vector<tShip> field_18;
 	// HYPOTHESIS: a 0x10-byte streamable; the type is not recovered.
 	nDatabase::tID field_28;
 };

@@ -13,6 +13,7 @@
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/tShip.h"
 #include <vector>
 
 namespace nStoredProcedureArguments
@@ -34,9 +35,9 @@ namespace nStoredProcedureArguments
 			virtual	void StreamIn( nDataStore::tInput& input );
 
 		protected:
-			// HYPOTHESIS: a 0x10-byte container (the size of a std::vector); its element type
-			// is not recovered (the symbol table's lead for 0x0053e950 is a vector of tShip).
-			int8u field_10[0x10];
+			// The helpers stream tTeamMissionCompleteResults's vector of tShip at +0x20, whose
+			// type its exact copy constructor 0x0053d27e confirms.
+			std::vector<tShip> field_10;
 		};
 
 		// HYPOTHESIS: one of the four constructors takes no argument; the others' arguments
