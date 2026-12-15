@@ -1,5 +1,11 @@
 #include "unsorted/tFx_ADDBlast.h"
 
+// FUNCTION: STARFLEETOP 0x004ec3ce
+void tFx_Base::vfunction5()
+{
+	field_0d = 1;
+}
+
 // FUNCTION: STARFLEETOP 0x004ec5c3
 void tFx_ADDBlast::vfunction13()
 {

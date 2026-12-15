@@ -7158,7 +7158,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ec28d	function	tPrimitiveSphere::scalar_deleting_destructor	tPrimitiveSphere				rtti
 0x004ec2a9	function	fn_004ec2a9					none
 0x004ec345	function	tFx_ADDBlast::tFx_ADDBlast	tFx_ADDBlast				rtti
-0x004ec3ce	function	fn_004ec3ce	tFx_Base				vtable
+0x004ec3ce	function	fn_004ec3ce	tFx_Base	?vfunction5@tFx_Base@@UAEXXZ	claim		vtable
 0x004ec3d3	function	fn_004ec3d3	tFx_Base				vtable
 0x004ec3d7	function	fn_004ec3d7	tFx_Base				vtable
 0x004ec3e0	function	fn_004ec3e0	tFx_Base				vtable
