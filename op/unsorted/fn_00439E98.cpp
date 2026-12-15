@@ -22,7 +22,7 @@
 // FUNCTION: STARFLEETOP 0x00439ff6
 float tProbeSystem::vfunction72()
 {
-	if (m_9c > 0)
+	if (m_84.m18 > 0)
 	{
 		if (m_80 == 0)
 		{
@@ -31,7 +31,7 @@ float tProbeSystem::vfunction72()
 		}
 		else
 		{
-			if (m_b8 < 1.0f)
+			if (m_a0.m18 < 1.0f)
 				return 2.0f;
 		}
 	}
