@@ -130,7 +130,8 @@ void tDragBar::vfunction48()
 		{
 			float range = rect.mHeight();
 			if ( range != 0 )
-				value = field_11c - ( field_11c - field_118 ) * ( child->field_3C.y - rect.top ) / range;
+				// The negation keeps both reads of field_11c as memory operands.
+				value = -( ( field_11c - field_118 ) * ( child->field_3C.y - rect.top ) / range ) + field_11c;
 			else
 				value = field_118;
 		}
