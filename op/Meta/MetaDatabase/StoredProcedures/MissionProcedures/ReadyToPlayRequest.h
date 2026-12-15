@@ -10,6 +10,8 @@
 #pragma once
 
 #include <vector>
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/tPreparedMissions.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tMissionProfile.h"
 
@@ -22,11 +24,20 @@ namespace nStoredProcedureArguments { class tReadyToPlayRequest : public nSwitch
 
 		tReadyToPlayRequest();
 
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );
 
 		int32u fA;
 		std::vector< nDatabase::tID > fB;
 	};
+}
+
+// FUNCTION: STARFLEETOP 0x005517b6
+inline void nStoredProcedureArguments::tReadyToPlayRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+	// HYPOTHESIS: fB has the layout of fn_0042b0fd_owner, the type 0x0053d6fe takes.
+	fn_0053d6fe( output << fA, (const fn_0042b0fd_owner&)fB );
 }
 
 // HYPOTHESIS: 0x18 for the base, then the two members 0x005517de reads; no allocation or frame
