@@ -1,6 +1,6 @@
 #include "unsorted/tControl.h"
 #include "unsorted/tDisableToggle.h"
-#include "unsorted/tValueBase.h"
+#include "unsorted/tActionBase.h"
 
 // FUNCTION: STARFLEETOP 0x004c93a4
 // FUNCTION: STARFLEETOP 0x004c93c0
@@ -24,15 +24,15 @@ void tDisableToggle::vfunction48( const tString &text )
 {
 	field_1b8 = text;
 	field_1e0 = 1;
+	field_1e4.fn_004cc96a( 0, 8, &field_1b8 );
 }
-
 // FUNCTION: STARFLEETOP 0x004c963b
 void tDisableToggle::vfunction43( tPoint pt )
 {
 	// MATCH-ONLY: the cast, as in vfunction8.
 	((tControl *)(tVisObject *)this)->field_70 = -((tControl *)(tVisObject *)this)->field_70;
 	tValueBtn::vfunction43( pt );
-	// HYPOTHESIS: the original passes (this, 1) to slot 1 of another tNotifier class (tUIActionBase's kind); tValue's slot 1 (0x00436a53) takes one argument.
+	// The notifier is a tActionBase: its slot 1 takes the sender and a code.
 	if ( field_0x4 )
-		((tValue<long> *)field_0x4)->vfunction2( 1 );
+		((tActionBase *)field_0x4)->vfunction2( this, 1 );
 }
