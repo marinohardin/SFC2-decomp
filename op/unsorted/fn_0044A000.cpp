@@ -24,3 +24,9 @@ bool tShipSystemsExt::vfunction17()
     }
     return false;
 }
+
+// FUNCTION: STARFLEETOP 0x0044a4c4
+void tShipSystemsExt::vfunction10()
+{
+    vfunction22( m840 + m7d4 + m78c + m04.get_428() - m7f8 );
+}

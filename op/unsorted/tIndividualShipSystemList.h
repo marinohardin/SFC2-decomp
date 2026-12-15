@@ -58,7 +58,12 @@ public:
     virtual void vfunction35(float param_1);
     // HYPOTHESIS: the return type; 0x00448ef5 tail-calls it on tShipSystemsExt's m04.
     void fn_00453cb7();
-    char pad04[0x498 - 4];	// HYPOTHESIS: layout unknown
+    // HYPOTHESIS: a float 0x0044a4c4 adds to its values, read through an inline call (fld then
+    // faddp, not an fadd from memory).
+    float get_428() const { return field_428; }
+    char pad04[0x428 - 4];	// HYPOTHESIS: layout unknown
+    float field_428;
+    char pad42c[0x498 - 0x42c];
     float field_498;
     char pad49c[0x4e0 - 0x49c];
     float field_4e0;
