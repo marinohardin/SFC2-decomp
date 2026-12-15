@@ -376,7 +376,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040c30f	function	tApplication::scalar_deleting_destructor	tApplication				rtti
 0x0040c32c	function	fn_0040c32c	tMyApp	?vfunction7@tMyApp@@QAEHXZ	claim		vtable
 0x0040c332	function	fn_0040c332	tMyApp	?vfunction8@tMyApp@@QAEHXZ	claim		vtable
-0x0040c338	function	fn_0040c338	tMyApp				vtable
+0x0040c338	function	fn_0040c338	tMyApp	?vfunction5@tMyApp@@QAEXPAD@Z	claim		vtable
 0x0040c34b	function	fn_0040c34b	tMyApp				vtable
 0x0040c35e	function	tMyApp::scalar_deleting_destructor	tMyApp				rtti
 0x0040c37a	function	tMyApp::~tMyApp	tMyApp				rtti

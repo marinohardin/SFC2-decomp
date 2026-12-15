@@ -48,6 +48,7 @@ class tMyApp : public tApplication {
 public:
 	bool vfunction2();
 	bool vfunction3();
+	void vfunction5(char *aDest);
 	int vfunction7();
 	int vfunction8();
 	bool vfunction24();
