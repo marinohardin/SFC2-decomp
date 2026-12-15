@@ -1977,7 +1977,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004364b6	function	tBatterySystem::tBatterySystem	tBatterySystem	??0tBatterySystem@@QAE@HHPAUfn_004364b6_param3@@H@Z	claim		claim
 0x004365cd	function	tNotifier::tNotifier	tNotifier	??0tNotifier@@QAE@XZ	callers		rtti
 0x004365f6	function	tNotifier::scalar_deleting_destructor	tNotifier				rtti
-0x00436612	function	tMinMaxFloat::tMinMaxFloat	tMinMaxFloat	??0tMinMaxFloat@@QAE@XZ	callers		rtti
+0x00436612	function	tMinMaxFloat::tMinMaxFloat	tMinMaxFloat	??0tMinMaxFloat@@QAE@XZ	claim		rtti
 0x00436633	function	tValueBase::tValueBase	tValueBase	??0tValueBase@@QAE@XZ	callers		rtti
 0x0043665c	function	fn_0043665c	tIndividualShipSystem	?vfunction11@tIndividualShipSystem@@UAEHXZ	claim		none
 0x00436663	function	fn_00436663	tETrait	?vfunction7@tETrait@@UAEXH@Z	claim		none
