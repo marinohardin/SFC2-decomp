@@ -10413,7 +10413,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00558b24	function	nStoredProcedureArguments::tGetShipsRequest::tGetShipsRequest	nStoredProcedureArguments::tGetShipsRequest				rtti
 0x00558b9c	function	nStoredProcedureArguments::tGetShipsRequest::tGetShipsRequest	nStoredProcedureArguments::tGetShipsRequest				rtti
 0x00558c03	function	nStoredProcedureArguments::tGetShipsRequest::~tGetShipsRequest	nStoredProcedureArguments::tGetShipsRequest				rtti
-0x00558c3e	function	fn_00558c3e	nStoredProcedureArguments::tKillCharactersRequest				vtable
+0x00558c3e	function	fn_00558c3e	nStoredProcedureArguments::tKillCharactersRequest	?StreamOut@tKillCharactersRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x00558c5d	function	fn_00558c5d	nStoredProcedureArguments::tKillCharactersRequest				vtable
 0x00558c9d	function	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse::tGetSupplyDockInfoResponse	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse				rtti
 0x00558cd6	function	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse				fid
