@@ -8,64 +8,10 @@
 
 #include "Tiger/tstring.h"
 
-class c_0043127f_src;	// HYPOTHESIS: defined in tNetControl.cpp, its only user
+class c_tNetControl_8D00;
 class c_0043127f_node;
 struct tNetMsg;
 struct c_tNetControl_8CC4_entry;	// HYPOTHESIS: defined in tNetControl.cpp, its only user
-
-// HYPOTHESIS: the object at tNetControl+0x8d00; only the slots tNetControl's functions call
-// are typed (fn_vtbl_38, 40, 6C, 98, 9C, A0); the others hold their places.
-class c_tNetControl_8D00
-{
-public:
-	virtual void fn_vtbl_00();
-	virtual void fn_vtbl_04();
-	virtual void fn_vtbl_08();
-	virtual void fn_vtbl_0C();
-	virtual void fn_vtbl_10();
-	virtual void fn_vtbl_14();
-	virtual void fn_vtbl_18();
-	virtual void fn_vtbl_1C();
-	virtual void fn_vtbl_20();
-	virtual void fn_vtbl_24();
-	virtual void fn_vtbl_28();
-	virtual void fn_vtbl_2C();
-	virtual void fn_vtbl_30();
-	virtual void fn_vtbl_34();
-	virtual int fn_vtbl_38( std::vector< c_0043127f_src * > *list, int a, int b );
-	virtual int fn_vtbl_3C();
-	virtual bool fn_vtbl_40();	// HYPOTHESIS: 0x00468c49 tests the result in al
-	virtual void fn_vtbl_44();
-	virtual void fn_vtbl_48();
-	virtual void fn_vtbl_4C();
-	virtual void fn_vtbl_50();
-	virtual void fn_vtbl_54();
-	virtual void fn_vtbl_58();
-	virtual void fn_vtbl_5C();
-	virtual void fn_vtbl_60();
-	virtual void fn_vtbl_64();
-	virtual void fn_vtbl_68();
-	virtual void fn_vtbl_6C( int n );
-	virtual void fn_vtbl_70();
-	virtual void fn_vtbl_74();
-	virtual void fn_vtbl_78();
-	virtual void fn_vtbl_7C();
-	virtual void fn_vtbl_80();
-	virtual void fn_vtbl_84();
-	virtual void fn_vtbl_88();
-	virtual void fn_vtbl_8C();
-	virtual void fn_vtbl_90();
-	virtual void fn_vtbl_94();
-	// HYPOTHESIS: argument types unknown; both are passed through from fn_004317ce.
-	virtual void fn_vtbl_98( int a, int b );
-	// HYPOTHESIS: argument types unknown; both are passed through from fn_004317eb.
-	virtual void fn_vtbl_9C( int a, int b );
-	// HYPOTHESIS: argument type unknown; passed through from fn_00431808.
-	virtual void fn_vtbl_A0( int a );
-};
-
-// HYPOTHESIS: no instance is allocated here; the vtable pointer alone.
-typedef char c_tNetControl_8D00_size_is_0x4[sizeof(c_tNetControl_8D00) == 0x4 ? 1 : -1];
 
 // HYPOTHESIS: an entry of the port list fn_004329af returns; 0x0060f6d0 returns its name.
 // tNetControl.cpp declares a class with the same getter only inside that unit.
