@@ -5,6 +5,7 @@
 
 #include "Common/BaseTypes.h"
 #include "unsorted/tNotify.h"
+#include "Common/DataStore/DataStoreOutput.h"
 
 // FUNCTION: STARFLEETOP 0x005475ba
 tNotify::tNotify()
@@ -15,6 +16,17 @@ tNotify::tNotify()
 // FUNCTION: STARFLEETOP 0x00547687
 tNotify::~tNotify()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00547712
+void tNotify::StreamOut( nDataStore::tOutput& output ) const
+{
+	tDatabaseObject::StreamOut( output );
+
+	// HYPOTHESIS: the word at +0x84 is a member of tNotify after a 0x30-byte tUniqueName. The
+	// shared header still gives tUniqueName 0x34 bytes, so it is read through field_54.
+	output << field_48 << field_4c << field_50 << field_54
+		<< *(const int32u*)( (const byte*)&field_54 + 0x30 );
 }
 
 // FUNCTION: STARFLEETOP 0x00547a10
