@@ -53,3 +53,10 @@ void tShipSystemsExt::vfunction7()
         shields->vfunction106();
     }
 }
+
+// FUNCTION: STARFLEETOP 0x0044a910
+void tShipSystemsExt::vfunction16()
+{
+    vfunction173();
+    vfunction177();
+}
