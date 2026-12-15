@@ -9954,7 +9954,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054fa6d	function	fn_0054fa6d	nStoredProcedureArguments::tAddPreparedMissionRequest	?vfunction3@tAddPreparedMissionRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		none
 0x0054fae2	function	fn_0054fae2					none
 0x0054fb4d	function	fn_0054fb4d					none
-0x0054fbd9	function	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection::tMissionSelection	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection				rtti
+0x0054fbd9	function	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection::tMissionSelection	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection	??0tMissionSelection@tChooseMissionRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x0054fc38	function	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection::scalar_deleting_destructor	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection				rtti
 0x0054fc54	function	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection::~tMissionSelection	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection				rtti
 0x0054fc8b	function	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection::tMissionSelection	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection				rtti

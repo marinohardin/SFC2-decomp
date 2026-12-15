@@ -15,6 +15,12 @@
 namespace nStoredProcedureArguments
 {
 
+// FUNCTION: STARFLEETOP 0x0054fbd9
+tChooseMissionRequest::tMissionSelection::tMissionSelection()
+	: field_0c( "" ), field_1c( false )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0054fceb
 void tChooseMissionRequest::tMissionSelection::StreamOut( nDataStore::tOutput& output ) const
 {
