@@ -16,3 +16,9 @@ tEntity_Tractor::~tEntity_Tractor()
 		field_0x90 = 0;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0051a92b
+float tEntity_Tractor::vfunction14()
+{
+	return 0.0f;
+}
