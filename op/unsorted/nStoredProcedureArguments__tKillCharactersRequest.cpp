@@ -1,4 +1,5 @@
 #include "unsorted/nStoredProcedureArguments__tKillCharactersRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tPreparedMissions.h"
 
@@ -13,4 +14,14 @@ void nStoredProcedureArguments::tKillCharactersRequest::StreamOut( nDataStore::t
 	tRequestWithResponse::StreamOut( output );
 	// HYPOTHESIS: field_18 has the layout of fn_0042b0fd_owner, the type 0x0053d6fe takes.
 	fn_0053d6fe( output, (const fn_0042b0fd_owner&)field_18 );
+}
+
+// HYPOTHESIS: the input twin of fn_0053d6fe, taking the same owner type as field_18's layout.
+nDataStore::tInput& fn_0053d754( nDataStore::tInput& input, fn_0042b0fd_owner& value );
+
+// FUNCTION: STARFLEETOP 0x00558c5d
+void nStoredProcedureArguments::tKillCharactersRequest::StreamIn( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+	fn_0053d754( input, (fn_0042b0fd_owner&)field_18 );
 }
