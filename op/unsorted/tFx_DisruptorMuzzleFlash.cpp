@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tFx_DisruptorMuzzleFlash.cpp
-// Functions: 0x004ee98c to 0x004eea2d, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/tFx_DisruptorMuzzleFlash.h"
+
+// FUNCTION: STARFLEETOP 0x004eea01
+void tFx_DisruptorMuzzleFlash::vfunction11()
+{
+	field_38 = false;
+}
