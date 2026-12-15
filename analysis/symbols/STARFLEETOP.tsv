@@ -9697,7 +9697,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054b6b4	function	fn_0054b6b4					none
 0x0054b6cf	function	fn_0054b6cf		?fn_0054b6cf@tMetaClientMapQueue@@QAEXJ@Z	callers		none
 0x0054b6de	function	fn_0054b6de	nStoredProcedureArguments::tGetNearestBaseRequest	?vfunction3@tGetNearestBaseRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
-0x0054b707	function	fn_0054b707	nStoredProcedureArguments::tGetNearestBaseRequest				vtable
+0x0054b707	function	fn_0054b707	nStoredProcedureArguments::tGetNearestBaseRequest	?StreamOut@tGetNearestBaseRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0054b72f	function	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseRequest	nStoredProcedureArguments::tGetNearestBaseRequest				rtti
 0x0054b766	function	nStoredProcedureArguments::tGetNearestBaseRequest::scalar_deleting_destructor	nStoredProcedureArguments::tGetNearestBaseRequest				fid
 0x0054b782	function	nStoredProcedureArguments::tGetNearestBaseRequest::~tGetNearestBaseRequest	nStoredProcedureArguments::tGetNearestBaseRequest				fid
