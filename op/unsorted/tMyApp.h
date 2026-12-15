@@ -49,6 +49,7 @@ public:
 	bool vfunction2();
 	bool vfunction3();
 	int vfunction7();
+	int vfunction8();
 	bool vfunction24();
 	bool vfunction25();
 	bool vfunction15(int param_1);
