@@ -17,7 +17,7 @@ namespace nStoredProcedureArguments { class tMetaMapDescStore : public nSwitch::
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
 		// not recovered.
 		tMetaMapDescStore();
-		virtual ~tMetaMapDescStore();
+		// The destructor is the implicit one: 0x0054cd1e stores no vtable.
 
 		// 0x0054f76c: the base's StreamOut, then the member at +0x18 through the tStreamable
 		// operator (its tStreamable base at +0x20, converted with a null check); 0x0054f794
