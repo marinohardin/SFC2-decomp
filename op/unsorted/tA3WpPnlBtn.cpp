@@ -18,7 +18,7 @@ void tA3WpPnlBtn::vfunction51( int n )
 }
 
 // FUNCTION: STARFLEETOP 0x004c9b48
-void tA3WpPnlBtn::vfunction43( int n )
+void tA3WpPnlBtn::vfunction43( tPoint pt )
 {
 	if ( field_184 && !field_17c )
 	{
