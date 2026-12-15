@@ -3,24 +3,24 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tHexPoint.h"
 
-namespace nStoredProcedureArguments
-{
+#include "unsorted/nStoredProcedureArguments__tMetaMapHexRequest.h"
+// The request at +0x70 was declared here as tRequestPlaceBase, but that class is a tStreamable
+// of 0x30 bytes (unsorted/nStoredProcedureArguments__tRequestPlaceBase.h). The destructor
+// 0x0059f93f destroys a tHexPoint at +0x88 and then a tRequestWithResponse at +0x70, the
+// layout of tMetaMapHexRequest (0x2c bytes, a tHexPoint at +0x18).
+// HYPOTHESIS: the class of the member; only that layout is known.
+// Empty lines keep the line numbers.
 
-	// Name from the exe's RTTI (.?AVtRequestPlaceBase@nStoredProcedureArguments@@).
-	// HYPOTHESIS: this is the request tPlaceBase holds, from the matching names; its destructor
-	// destroys a tHexPoint at +0x18 and then the tRequestWithResponse base. Other members are not
-	// declared.
-	class tRequestPlaceBase : public nSwitch::tRequestWithResponse
-	{
-	public:
-		virtual	void StreamOut( nDataStore::tOutput& output ) const;
-		virtual	void StreamIn( nDataStore::tInput& input );
 
-	protected:
-		tHexPoint field_18;
-	};
 
-};
+
+
+
+
+
+
+
+
 
 namespace nAsyncScoreProcedures
 {
@@ -36,7 +36,7 @@ namespace nAsyncScoreProcedures
 		nDatabase::tID field_48;
 		nDatabase::tID field_58;
 		int8u field_68[0x8];
-		nStoredProcedureArguments::tRequestPlaceBase field_70;
+		nStoredProcedureArguments::tMetaMapHexRequest field_70;
 	};
 
 };
