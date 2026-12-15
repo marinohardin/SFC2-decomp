@@ -18,6 +18,7 @@ class t3DVisual_Sun : public t3DVisual
 {
 public:
 	t3DVisual_Sun();
+	virtual ~t3DVisual_Sun();
 };
 
 typedef char t3DVisual_Sun_size_is_0x8[sizeof(t3DVisual_Sun) == 0x8 ? 1 : -1];
