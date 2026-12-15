@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tScrollBarButton.cpp
-// Functions: 0x004c7e67 to 0x004c80f8, 9 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tScrollBarButton.h"
+
+// FUNCTION: STARFLEETOP 0x004c803d
+void tScrollBarButton::vfunction43( tPoint pt )
+{
+	tPushBtnBase::vfunction43( pt );
+	field_180 = 0;
+	field_17C = 0;
+}
