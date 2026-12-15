@@ -5,10 +5,10 @@
 #include <windows.h>
 #include <stdio.h>
 
-// HYPOTHESIS: tMemoryPart is declared with its part binding (claimed at 0x004133d3) in another
-// unit; it is restated here only as far as this unit needs it. Slot 25 (offset 0x64) takes a
-// message string.
-class tMemoryPart : public tPart { public: GenAbstractBinding( tMemoryPart ); virtual void vfunction6(); virtual void vfunction7(); virtual void vfunction8(); virtual void vfunction9(); virtual void vfunction10(); virtual void vfunction11(); virtual void vfunction12(); virtual void vfunction13(); virtual void vfunction14(); virtual int vfunction15( long a, long b, char* c ); virtual int vfunction16( long a, long b, char* c ); virtual void vfunction17(); virtual int vfunction18( int handle, long size ); virtual int vfunction19( int handle ); virtual char vfunction20( int handle ); virtual void* vfunction21( int handle ); virtual char vfunction22( int handle ); virtual void vfunction23(); virtual void vfunction24(); virtual void vfunction25( const char* message ); };
+#include "Tiger/twMemoryPart.h"
+// tMemoryPart (as this unit restates it), twMemoryBlock and twMemoryPart are in that header.
+
+
 
 extern char g_00c3d5cc;
 
@@ -43,62 +43,62 @@ extern char g_00c3d5cc;
 
 
 
-// HYPOTHESIS: one entry of the block table, 0x20 bytes; the word at +0x1c is nonzero while the
-// block is allocated.
-class twMemoryPart;
-class twMemoryBlock
-{
-	friend class twMemoryPart;
-protected:
-	unsigned char	mFree	( unsigned char flag );
-	short	mCheckForBoundsError	( void );
-	void*	mAllocate	( long a, char* b, unsigned long c );
-	void*	mReallocate	( long a, unsigned long b );
-	void*	mLock	( void );
-	unsigned char	mUnlock	( void );
-public:
-	int				fPad[ 7 ];
-	int				fInUse;
-};
+// twMemoryBlock and twMemoryPart are in Tiger/twMemoryPart.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: declared only as far as the functions below need; the layout past the part header
-// is read from the accesses, and the other virtuals are not recovered.
-class twMemoryPart : public tMemoryPart
-{
-public:
-	virtual	void	mDeactivate	( void );
-	virtual	void*	mNewBlock	( long a, long b, char* c );
-	virtual	void*	mResizeBlock	( void* a, long b );
-	virtual	void*	mDuplicateBlock	( void* a );
-	virtual	unsigned char	mDelBlock	( void* a );
-	virtual	unsigned char	mCheckForBoundsErrors	( void );
-	virtual	long	mLargestBlockAvailable	( void );
-	virtual	iTruth	mCheckMemory	( void* a, void* b );
-	virtual	long	mNewHandle	( long a, long b, char* c );
-	virtual	long	mNewHandleZeroIt	( long a, long b, char* c );
-	virtual	long	mResizeHandle	( long a, long b );
-	virtual	long	mDuplicateHandle	( long a );
-	virtual	long	mResizeHandleZeroIt	( long a, long b );
-	virtual	unsigned char	mDelHandle	( long a );
-	virtual	void*	mLockHandle	( long a );
-	virtual	unsigned char	mUnlockHandle	( long a );
-	virtual	unsigned char	mRemoveAllLocksOnHandle	( long a );
 
-	tPagingMechanism	fPaging;
-	int					fBlockCount;
-	int					fAllocCount;
-	int					fPad28;
-	HGLOBAL				fHandleA;
-	HGLOBAL				fHandleB;
-	twMemoryBlock*		fMemoryBlocks;
 
-protected:
-	unsigned char	mAddMemory	( void );
-	// MATCH-ONLY: the original inlined a helper of this shape (no address, name unknown); going
-	// through it makes the size reload ahead of the handle at 0x006397f0 and 0x00639d90. Only
-	// a body in the class does that; an out-of-class inline definition leaves the order reversed.
-	void*	fn_ReallocateBlock	( long a, long b, unsigned long c ) { return fMemoryBlocks[ a - 1 ].mReallocate( b, c ); }
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00637ec0
 void	twMemoryPart::mDeactivate( void )
