@@ -1,12 +1,12 @@
 #include "unsorted/tObject_0040ce21.h"
 
-// HYPOTHESIS: tFx_Tractor is not declared in any header yet
-class tFx_Tractor
-{
-public:
-	tFx_Tractor();
-	char	pad00[0x40];
-};
+// The class is in unsorted/tFx_Tractor.h; empty lines keep the line numbers.
+#include "unsorted/tFx_Tractor.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0050786e
 tFx_Tractor* fn_0050786e()

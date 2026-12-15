@@ -158,11 +158,11 @@ class tObject_0090be5c { public: void fn_004559b7(tID aEntity, tID aTarget);
 extern tObject_0090be5c *gObject_0090be5c;
 extern int gValue_0090bf1c;
 
-// HYPOTHESIS: the 0xb8-byte tractor beam entity (constructor 0x0041bb65, from the two IDs).
-class tEntity_Tractor: public tEntity { public:
-	tEntity_Tractor(tID aEntity, tID aTarget);
-	// fn_0041089e, which places the beam at a point, is tEntity's.
-	char field_0x88[0x30]; };
+// The tractor beam entity is in Source/entity/tEntity_Tractor.h; empty lines keep the line
+// numbers. fn_0041089e, which places the beam at a point, is tEntity's.
+#include "Source/entity/tEntity_Tractor.h"
+
+
 
 
 // HYPOTHESIS: the fields, from what 0x00413541 stores into them.
