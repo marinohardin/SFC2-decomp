@@ -1,0 +1,54 @@
+//	tractor.h: the tractor clump list (tObject_00455897) and its element (tObject_0045565f),
+//	defined in Source/shipsys/tractor.cpp; tEntityShip reaches the list's items too.
+
+#ifndef tractor_h
+#define tractor_h 1
+
+// HYPOTHESIS: the list's element class; its destructor is reached through the thunk at
+// 0x004555f9.
+class tObject_0045565f
+{
+public:
+	// HYPOTHESIS: 0x004555d4 builds an item for its slot number.
+	// MATCH-ONLY: throw(); the original's new-expression has no unwind frame.
+	tObject_0045565f(int aIndex) throw();
+	~tObject_0045565f();
+	void fn_0045565f();
+
+	// HYPOTHESIS: laid out like tObject_004557ee (array, count, ...); 0x1c bytes.
+	int *field_0x0;
+	int field_0x4;
+	int field_0x8;
+	int field_0xc;
+	int field_0x10;
+	int field_0x14;
+	int field_0x18;
+};
+
+typedef char tObject_0045565f_size_is_0x1c[ sizeof( tObject_0045565f ) == 0x1c ? 1 : -1 ];
+
+// HYPOTHESIS: an owner of a list of heap objects (array, count).
+class tObject_00455897
+{
+public:
+	void fn_00455897();
+	// HYPOTHESIS: looks up the list's item for an ID (0 when absent).
+	tObject_0045565f *fn_00455a40(int aID);
+	void fn_004558e4(int aID);
+	void fn_004558fb(int aID);
+	void fn_00455942(tObject_0045565f *aItem, int aID);
+	void fn_004559b7(int aID1, int aID2);
+	// HYPOTHESIS: a member taking an entity ID (called with this and the first ID).
+	void fn_00455624(int aID);
+	void fn_00455a1a(int aID1, int aID2, int aUnused);
+	// HYPOTHESIS: makes a new list item (an entity not yet in a clump gets one).
+	tObject_0045565f *fn_00455a59();
+
+	tObject_0045565f **field_0x0;
+	int field_0x4;
+};
+
+// HYPOTHESIS: 8 bytes; only the members at 0x0 and 0x4 are known (tractor.cpp's functions).
+typedef char tObject_00455897_size_is_0x8[ sizeof( tObject_00455897 ) == 0x8 ? 1 : -1 ];
+
+#endif	// tractor_h

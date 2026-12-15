@@ -45,47 +45,47 @@ void tObject_004557ee::fn_004557ee(int aID)
 	}
 }
 
-// HYPOTHESIS: the list's element class; its destructor is reached through the thunk at
-// 0x004555f9.
-class tObject_0045565f
-{
-public:
-	// HYPOTHESIS: 0x004555d4 builds an item for its slot number.
-	// MATCH-ONLY: throw(); the original's new-expression has no unwind frame.
-	tObject_0045565f(int aIndex) throw();
-	~tObject_0045565f();
-	void fn_0045565f();
+#include "Source/shipsys/tractor.h"
+// The two list classes are in Source/shipsys/tractor.h; empty lines keep the line numbers.
 
-	// HYPOTHESIS: laid out like tObject_004557ee (array, count, ...); 0x1c bytes.
-	int *field_0x0;
-	int field_0x4;
-	int field_0x8;
-	int field_0xc;
-	int field_0x10;
-	int field_0x14;
-	int field_0x18;
-};
 
-// HYPOTHESIS: an owner of a list of heap objects (array, count).
-class tObject_00455897
-{
-public:
-	void fn_00455897();
-	// HYPOTHESIS: looks up the list's item for an ID (0 when absent).
-	tObject_0045565f *fn_00455a40(int aID);
-	void fn_004558e4(int aID);
-	void fn_004558fb(int aID);
-	void fn_00455942(tObject_0045565f *aItem, int aID);
-	void fn_004559b7(int aID1, int aID2);
-	// HYPOTHESIS: a member taking an entity ID (called with this and the first ID).
-	void fn_00455624(int aID);
-	void fn_00455a1a(int aID1, int aID2, int aUnused);
-	// HYPOTHESIS: makes a new list item (an entity not yet in a clump gets one).
-	tObject_0045565f *fn_00455a59();
 
-	tObject_0045565f **field_0x0;
-	int field_0x4;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00455897
 void tObject_00455897::fn_00455897()
