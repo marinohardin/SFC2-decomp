@@ -18,6 +18,7 @@ public:
 	{
 	public:
 		tDetailTime();
+		tDetailTime( long field0C, long field10 );
 		virtual ~tDetailTime();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
