@@ -24,8 +24,8 @@ void tDisableToggle::vfunction48( const tString &text )
 {
 	field_1b8 = text;
 	field_1e0 = 1;
+	field_1e4.fn_004cc96a( 0, 8, &field_1b8 );
 }
-
 // FUNCTION: STARFLEETOP 0x004c963b
 void tDisableToggle::vfunction43( tPoint pt )
 {

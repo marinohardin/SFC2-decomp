@@ -36,6 +36,9 @@ public:
 	// HYPOTHESIS: draws on the surface; tPushToggle::vfunction8 (0x004c91b0) passes its own
 	// surface, the area, its rectangle and its state (tControl +0x70).
 	void fn_004cca05( tSurface *surface, const tRect *area, const tRect *rect, int state );
+	// HYPOTHESIS: sets the text; tDisableToggle::vfunction48 (0x004c9592) calls it on its member
+	// at +0x1e4 with 0, 8 and its tString at +0x1b8.
+	void fn_004cc96a( int param_1, int param_2, tString *text );
 
 	unsigned char field_0[ 8 ];
 };
