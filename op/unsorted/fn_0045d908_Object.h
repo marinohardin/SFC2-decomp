@@ -1,6 +1,7 @@
 //	fn_0045d908_Object.h: the object 0x0045d908 is called on.
 // Evidence:  none for the class; 0x0045d908 is called on this by tState_Campaign's slot 1
 //            (0x0045d963), and writes +0x1128 and +0x112c.
+// unsorted/fn_0045D908.cpp still declares its own copy; it should include this header instead.
 
 #ifndef fn_0045d908_Object_h
 #define fn_0045d908_Object_h 1
