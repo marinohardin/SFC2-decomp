@@ -9905,9 +9905,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054efe0	function	fn_0054efe0					none
 0x0054efe5	function	fn_0054efe5					none
 0x0054f00b	function	nStoredProcedureArguments::tCauseTurnBreak::tCauseTurnBreak	nStoredProcedureArguments::tCauseTurnBreak	??0tCauseTurnBreak@nStoredProcedureArguments@@QAE@XZ	claim		rtti
-0x0054f01d	function	nStoredProcedureArguments::tCauseTurnBreak::scalar_deleting_destructor	nStoredProcedureArguments::tCauseTurnBreak				rtti
+0x0054f01d	function	nStoredProcedureArguments::tCauseTurnBreak::scalar_deleting_destructor	nStoredProcedureArguments::tCauseTurnBreak	??_GtCauseTurnBreak@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
 0x0054f039	function	nStoredProcedureArguments::tCauseTurnBreak::tCauseTurnBreak	nStoredProcedureArguments::tCauseTurnBreak	??0tCauseTurnBreak@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@J@Z	claim		rtti
-0x0054f08d	function	nStoredProcedureArguments::tCauseTurnBreak::~tCauseTurnBreak	nStoredProcedureArguments::tCauseTurnBreak				rtti
+0x0054f08d	function	nStoredProcedureArguments::tCauseTurnBreak::~tCauseTurnBreak	nStoredProcedureArguments::tCauseTurnBreak	??1tCauseTurnBreak@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0054f0b9	function	nStoredProcedureArguments::tRegisterForTurnBreakRequest::tRegisterForTurnBreakResponse::tRegisterForTurnBreakResponse	nStoredProcedureArguments::tRegisterForTurnBreakRequest::tRegisterForTurnBreakResponse	??0tRegisterForTurnBreakResponse@tRegisterForTurnBreakRequest@nStoredProcedureArguments@@QAE@XZ	callers		rtti
 0x0054f0f2	function	nStoredProcedureArguments::tRegisterForTurnBreakRequest::tRegisterForTurnBreakResponse::scalar_deleting_destructor	nStoredProcedureArguments::tRegisterForTurnBreakRequest::tRegisterForTurnBreakResponse				fid
 0x0054f10e	function	nStoredProcedureArguments::tRegisterForTurnBreakRequest::tRegisterForTurnBreakResponse::~tRegisterForTurnBreakResponse	nStoredProcedureArguments::tRegisterForTurnBreakRequest::tRegisterForTurnBreakResponse				fid

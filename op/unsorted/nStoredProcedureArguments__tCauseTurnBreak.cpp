@@ -15,3 +15,9 @@ nStoredProcedureArguments::tCauseTurnBreak::tCauseTurnBreak()
 nStoredProcedureArguments::tCauseTurnBreak::tCauseTurnBreak( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 ) : nSwitch::tRequestWithResponse( replyAddress, param_2 )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0054f01d
+// FUNCTION: STARFLEETOP 0x0054f08d
+nStoredProcedureArguments::tCauseTurnBreak::~tCauseTurnBreak()
+{
+}
