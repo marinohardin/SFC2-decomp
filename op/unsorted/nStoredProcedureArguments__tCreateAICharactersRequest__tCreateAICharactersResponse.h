@@ -11,6 +11,7 @@
 
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
+#include <vector>
 
 namespace nStoredProcedureArguments
 {
@@ -30,13 +31,11 @@ namespace nStoredProcedureArguments
 			virtual	void StreamIn( nDataStore::tInput& input );
 
 		protected:
-			// 0x00551d27 stores the constructor's bool at +0x10 and zeroes three words at
-			// +0x14..+0x1c (a vector's first, last and end pointers); the element type is not
-			// recovered.
-			int8u m_10;
-			int32 m_14;
-			int32 m_18;
-			int32 m_1c;
+			// 0x00551d27 copies a temporary allocator byte to +0x10 and zeroes +0x14..+0x1c:
+			// a default-constructed vector.
+			// HYPOTHESIS: the element type is the one 0x0053fece streams (fn_0054340c_owner),
+			// declared only in unsorted/fn_0053F000.cpp; int32 stands in until it has a header.
+			std::vector< int32 >	m_10;
 		};
 
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
