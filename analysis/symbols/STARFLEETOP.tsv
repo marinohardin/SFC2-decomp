@@ -2038,7 +2038,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00436f12	function	fn_00436f12	tBridgeGroupSystem	?vfunction17@tBridgeGroupSystem@@UAEHXZ	claim		none
 0x00436f3e	function	tBridgeGroupSystem::tBridgeGroupSystem	tBridgeGroupSystem				rtti
 0x00437142	function	fn_00437142	tIndividualShipSystem	?vfunction9@tIndividualShipSystem@@UAEHXZ	claim		vtable
-0x00437149	function	fn_00437149	tIndividualShipSystem				vtable
+0x00437149	function	fn_00437149	tIndividualShipSystem	?vfunction10@tIndividualShipSystem@@UAEHXZ	claim		vtable
 0x00437153	function	tIndividualShipSystemList::tIndividualShipSystemList	tIndividualShipSystemList	??0tIndividualShipSystemList@@QAE@XZ	callers		rtti
 0x004373f7	function	fn_004373f7	tIndividualShipSystemList				vtable
 0x0043741c	function	fn_0043741c	tIndividualShipSystemList	?vfunction24@tIndividualShipSystemList@@UAE_NXZ	claim		none

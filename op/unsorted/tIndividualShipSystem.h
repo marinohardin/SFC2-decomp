@@ -479,4 +479,10 @@ inline int tIndividualShipSystem::vfunction9()
     return field_10 >> 7;
 }
 
+// FUNCTION: STARFLEETOP 0x00437149
+inline int tIndividualShipSystem::vfunction10()
+{
+    return (field_10 + 0x7f) >> 7;
+}
+
 #endif
