@@ -5,6 +5,7 @@
 
 #include "unsorted/tShipSystemsExt.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tShieldGroup.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
 
@@ -41,4 +42,14 @@ int tShipSystemsExt::vfunction4()
 void tShipSystemsExt::vfunction5()
 {
     m94c = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0044a576
+void tShipSystemsExt::vfunction7()
+{
+    tShieldGroup* shields = dynamic_cast<tShieldGroup*>( ((tIndividualShipSystem**)m584)[28] );
+    if ( shields != 0 )
+    {
+        shields->vfunction106();
+    }
 }
