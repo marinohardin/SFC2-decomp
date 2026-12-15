@@ -181,7 +181,7 @@ public:
     virtual int* vfunction157(int) = 0;
     virtual void vfunction158() = 0;
     virtual char vfunction159(int) = 0;
-    virtual void vfunction160() = 0;
+    virtual void vfunction160( char param_1 ) = 0;
     virtual void vfunction161() = 0;
     virtual void vfunction162( short param_1 ) = 0;
     virtual void vfunction163() = 0;

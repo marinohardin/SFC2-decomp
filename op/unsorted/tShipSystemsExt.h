@@ -280,7 +280,7 @@ public:
     virtual int* vfunction157( int );
     virtual void vfunction158();
     virtual char vfunction159( int );
-    virtual void vfunction160();
+    virtual void vfunction160( char param_1 );
     virtual void vfunction161();
     virtual int vfunction165();
     virtual void vfunction166( int param_1 );
