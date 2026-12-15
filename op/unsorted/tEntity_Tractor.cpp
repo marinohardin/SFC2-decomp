@@ -1,6 +1,24 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tEntity_Tractor.cpp
-// Functions: 0x0041bb65 to 0x0041bc90, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Source/entity/tEntity_Tractor.h"
+
+// FUNCTION: STARFLEETOP 0x0041bbbf
+int tEntity_Tractor::vfunction18()
+{
+	return 0x10;
+}
+
+// FUNCTION: STARFLEETOP 0x0041bbc3
+// FUNCTION: STARFLEETOP 0x0041bbdf
+tEntity_Tractor::~tEntity_Tractor()
+{
+	if (field_0x90)
+	{
+		field_0x90->vfunction10();
+		field_0x90 = 0;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0051a92b
+float tEntity_Tractor::vfunction14()
+{
+	return 0.0f;
+}

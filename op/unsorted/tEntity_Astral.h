@@ -17,7 +17,7 @@ public:
 	// the work written in the Fissure constructor (unsorted/fn_00411790.cpp); written there,
 	// VC6 keeps it inline.
 	tEntity_Astral() {}
-	virtual ~tEntity_Astral();
+	virtual ~tEntity_Astral() {}
 	virtual int vfunction18() = 0;
 	virtual float vfunction63();
 	virtual float vfunction65();
