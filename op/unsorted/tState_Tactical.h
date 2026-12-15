@@ -362,10 +362,16 @@ public:
 	virtual void vfunction3( int arg1 );			// 0x004aebea
 	virtual void vfunction5( float arg1 );			// 0x004aef09
 	virtual void vfunction6( float arg1 );			// 0x004aef7b
-	// HYPOTHESIS: the members are not recovered; 0x10 is the size the tCamera stand-in had.
-	unsigned char field_04[0x10 - 0x04];
+	// The members slot 1 (0x004aebc0) resets. HYPOTHESIS: the types follow its stores. The size is
+	// at least 0x18; where the class ends before the next camera (+0xf4) is not recovered.
+	float field_04;
+	float field_08;
+	int field_0c;
+	float field_10;
+	bool field_14;
+	unsigned char field_15[3];
 };
-typedef char tCamera_ReverseOverTheShoulder_size_is_0x10[ sizeof( tCamera_ReverseOverTheShoulder ) == 0x10 ? 1 : -1 ];
+typedef char tCamera_ReverseOverTheShoulder_size_is_0x18[ sizeof( tCamera_ReverseOverTheShoulder ) == 0x18 ? 1 : -1 ];
 
 inline tCamera_ReverseOverTheShoulder::~tCamera_ReverseOverTheShoulder()
 {
@@ -445,7 +451,7 @@ public:
 	tCamera_TopDownAutoZoom field_60;
 	tCamera_OverTheShoulder field_8c;
 	tCamera_ReverseOverTheShoulder field_c8;
-	unsigned char field_d8[0xf4 - 0xd8];
+	unsigned char field_e0[0xf4 - 0xe0];
 	tCamera_TopDownOrthographic field_f4;
 	unsigned char field_104[0x15c - 0x104];
 	// HYPOTHESIS: a point and a flag, known only from slot 6 (0x004af626), which returns both.
