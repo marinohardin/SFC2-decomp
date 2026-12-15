@@ -211,14 +211,14 @@ void fn_004232aa_List::fn_004232aa(int* node)
     }
 }
 
-// HYPOTHESIS: the way point marker entity (0x1bc bytes, constructor 0x00410a4d); the class has no
-// header yet, so it is declared here with what this function uses.
-class tEntityWayPntMarker : public tEntity {
-public:
-    tEntityWayPntMarker();
-    // fn_0041089e, which places the marker at a point, is tEntity's.
-    char fPad[0x1bc - sizeof(tEntity)];
-};
+// The way point marker entity; fn_0041089e, which places it at a point, is tEntity's.
+#include "unsorted/tEntityWayPntMarker.h"
+// The class is in unsorted/tEntityWayPntMarker.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // HYPOTHESIS: the object the handler asks for the owner entity (slot 5), which carries an ID at +0x1c.
 struct fn_004232ff_owner_entity {
