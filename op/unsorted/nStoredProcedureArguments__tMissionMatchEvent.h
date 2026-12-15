@@ -17,7 +17,7 @@ namespace nStoredProcedureArguments { class tMissionMatchEvent : public nDataSto
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
 		// not recovered.
 		tMissionMatchEvent();
-		virtual ~tMissionMatchEvent();
+		// No destructor is declared: 0x00550f73 stores no vtable, as VC6's implicit one.
 
 		// 0x00551bd6 streams +0xc through the tStreamable operator, then +0x1c through
 		// operator<<( int32u ) (0x00535919); 0x00551bf2 reads them back, the second with

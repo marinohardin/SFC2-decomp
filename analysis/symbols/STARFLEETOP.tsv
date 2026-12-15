@@ -10023,7 +10023,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00550e96	function	fn_00550e96	nStoredProcedureArguments::tKillPreparedMissionRequest	?vfunction3@tKillPreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	claim		none
 0x00550f1e	function	nStoredProcedureArguments::tMissionMatchEvent::tMissionMatchEvent	nStoredProcedureArguments::tMissionMatchEvent	??0tMissionMatchEvent@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x00550f57	function	nStoredProcedureArguments::tMissionMatchEvent::scalar_deleting_destructor	nStoredProcedureArguments::tMissionMatchEvent				fid
-0x00550f73	function	nStoredProcedureArguments::tMissionMatchEvent::~tMissionMatchEvent	nStoredProcedureArguments::tMissionMatchEvent				fid
+0x00550f73	function	nStoredProcedureArguments::tMissionMatchEvent::~tMissionMatchEvent	nStoredProcedureArguments::tMissionMatchEvent	??1tMissionMatchEvent@nStoredProcedureArguments@@UAE@XZ	claim		fid
 0x00550fa8	function	nStoredProcedureArguments::tMissionMatchEvent::tMissionMatchEvent	nStoredProcedureArguments::tMissionMatchEvent				rtti
 0x00551023	function	nStoredProcedureArguments::tPushMatchedMission::tPushMatchedMission	nStoredProcedureArguments::tPushMatchedMission				rtti
 0x00551064	function	nStoredProcedureArguments::tPushMatchedMission::scalar_deleting_destructor	nStoredProcedureArguments::tPushMatchedMission				fid
