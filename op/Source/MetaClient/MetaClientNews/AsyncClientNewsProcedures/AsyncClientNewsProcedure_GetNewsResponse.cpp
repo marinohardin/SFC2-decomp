@@ -30,7 +30,7 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 using namespace nAsyncClientNewsProcedure;
 
 // FUNCTION: STARFLEETOP 0x005dc698
-tGetNewsResponse::tGetNewsResponse( tMetaClientNewsCtlrC* ctlr ) :
+nAsyncClientNewsProcedure::tGetNewsResponse::tGetNewsResponse( tMetaClientNewsCtlrC* ctlr ) :
 	fCtlr( ctlr )
 {
 	validate( ctlr );

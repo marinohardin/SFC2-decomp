@@ -31,7 +31,7 @@ using namespace nAsyncClientPlayerListProcedures;
 using namespace nStoredProcedureArguments;
 
 // FUNCTION: STARFLEETOP 0x00601983
-void tCharacterLoggedOff::fn_00601983( const nDataStore::tBuffer* buffer )
+void nAsyncClientPlayerListProcedures::tCharacterLoggedOff::fn_00601983( const nDataStore::tBuffer* buffer )
 {
 	nLog::info << "MetaClient: kCharacterLoggedOff" << nLog::report;
 

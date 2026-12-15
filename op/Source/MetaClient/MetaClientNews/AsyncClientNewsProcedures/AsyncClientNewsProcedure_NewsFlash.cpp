@@ -56,7 +56,7 @@ using namespace nStoredProcedureArguments;
 
 
 // FUNCTION: STARFLEETOP 0x005dc8a8
-void tNewsFlash::fn_005dc8a8( const nDataStore::tBuffer* buffer )
+void nAsyncClientNewsProcedure::tNewsFlash::fn_005dc8a8( const nDataStore::tBuffer* buffer )
 {
 	nLog::info << "MetaClient: kNewsFlash" << nLog::report;
 
