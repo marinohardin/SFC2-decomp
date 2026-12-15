@@ -26,9 +26,13 @@ namespace nStoredProcedureArguments
 		// then +0x1c through the tStreamable operator; 0x0054b6de reads them back after the
 		// base's slot 2, the first with operator>>( long& ) (0x00535998).
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void vfunction3( nDataStore::tInput& input );
+		// HYPOTHESIS: the original has only the one slot-2 override (vfunction3 here, because the
+		// base names it so); this declaration keeps the class instantiable until the base declares
+		// tStreamable's StreamIn.
 		virtual	void StreamIn( nDataStore::tInput& input );
 
-		int field_18;
+		long field_18;
 		tHexPoint field_1c;
 	};
 };

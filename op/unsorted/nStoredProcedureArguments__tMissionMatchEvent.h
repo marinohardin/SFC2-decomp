@@ -11,16 +11,13 @@
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseID.h"
 
-namespace nStoredProcedureArguments
-{
-
-	class tMissionMatchEvent : public nDataStore::tStreamable
+namespace nStoredProcedureArguments { class tMissionMatchEvent : public nDataStore::tStreamable
 	{
 	public:
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
 		// not recovered.
 		tMissionMatchEvent();
-		virtual ~tMissionMatchEvent();
+		// No destructor is declared: 0x00550f73 stores no vtable, as VC6's implicit one.
 
 		// 0x00551bd6 streams +0xc through the tStreamable operator, then +0x1c through
 		// operator<<( int32u ) (0x00535919); 0x00551bf2 reads them back, the second with
@@ -34,8 +31,7 @@ namespace nStoredProcedureArguments
 		// HYPOTHESIS: signedness; read as a long, written as an int32u.
 		long field_1c;
 	};
-
-}
+};
 
 // HYPOTHESIS: the size; no use found shows a member after +0x1c.
 typedef char nStoredProcedureArguments_tMissionMatchEvent_size_is_0x20[ sizeof( nStoredProcedureArguments::tMissionMatchEvent ) == 0x20 ? 1 : -1 ];

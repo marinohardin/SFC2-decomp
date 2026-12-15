@@ -1,6 +1,13 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tSetPreparedMissionsIDRequest.cpp
-// Functions: 0x00555dc8 to 0x00555f4b, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in fn_0042A000.cpp (0x0042a31c)
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/Streamable.h"
+#include "unsorted/nStoredProcedureArguments__tSetPreparedMissionsIDRequest.h"
+
+using namespace nSwitch;
+
+// FUNCTION: STARFLEETOP 0x00555f4b
+void nStoredProcedureArguments::tSetPreparedMissionsIDRequest::StreamIn( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+	m_38 = ( input >> m_18 >> m_28 ).Get() != 0;
+}

@@ -1,6 +1,27 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tKillCharactersRequest.cpp
-// Functions: 0x005553ec to 0x005554c9, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/nStoredProcedureArguments__tKillCharactersRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/tPreparedMissions.h"
+
+// FUNCTION: STARFLEETOP 0x005553ec
+nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00558c3e
+void nStoredProcedureArguments::tKillCharactersRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+	// HYPOTHESIS: field_18 has the layout of fn_0042b0fd_owner, the type 0x0053d6fe takes.
+	fn_0053d6fe( output, (const fn_0042b0fd_owner&)field_18 );
+}
+
+// HYPOTHESIS: the input twin of fn_0053d6fe, taking the same owner type as field_18's layout.
+nDataStore::tInput& fn_0053d754( nDataStore::tInput& input, fn_0042b0fd_owner& value );
+
+// FUNCTION: STARFLEETOP 0x00558c5d
+void nStoredProcedureArguments::tKillCharactersRequest::StreamIn( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+	fn_0053d754( input, (fn_0042b0fd_owner&)field_18 );
+}

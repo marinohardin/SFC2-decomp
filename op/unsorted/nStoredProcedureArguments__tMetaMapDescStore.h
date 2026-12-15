@@ -9,17 +9,15 @@
 #define nStoredProcedureArguments__tMetaMapDescStore_h
 
 #include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/tMetaMapDesc.h"
 
-namespace nStoredProcedureArguments
-{
-
-	class tMetaMapDescStore : public nSwitch::tRequestWithResponse
+namespace nStoredProcedureArguments { class tMetaMapDescStore : public nSwitch::tRequestWithResponse
 	{
 	public:
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
 		// not recovered.
 		tMetaMapDescStore();
-		virtual ~tMetaMapDescStore();
+		// The destructor is the implicit one: 0x0054cd1e stores no vtable.
 
 		// 0x0054f76c: the base's StreamOut, then the member at +0x18 through the tStreamable
 		// operator (its tStreamable base at +0x20, converted with a null check); 0x0054f794
@@ -31,8 +29,8 @@ namespace nStoredProcedureArguments
 	protected:
 		// HYPOTHESIS: a tMetaMapDesc (0x54 bytes: a nDatabase::tDatabaseObject, whose
 		// tStreamable base is at +8, then members up to +0x50), from the class's name and that
-		// layout. tMetaMapDesc has no header yet, so the member is declared by its size.
-		int8u field_18[0x54];
+		// layout. The constructor at 0x0054cccb calls tMetaMapDesc's constructor 0x00538c7e on it.
+		tMetaMapDesc field_18;
 	};
 
 }

@@ -13,10 +13,10 @@
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/tHexPoint.h"
 
-namespace nStoredProcedureArguments
-{
+namespace nStoredProcedureArguments { class tRequestChangeHexAttribute; }
 
-	class tRequestChangeHexAttribute : public nDataStore::tStreamable
+// Defined by its qualified name, so the nested class reads under its full name too.
+class nStoredProcedureArguments::tRequestChangeHexAttribute : public nDataStore::tStreamable
 	{
 	public:
 		class tPlayLoad : public nDataStore::tStreamable
@@ -25,6 +25,7 @@ namespace nStoredProcedureArguments
 			// HYPOTHESIS: one of the three constructors takes no argument; the others'
 			// arguments are not recovered.
 			tPlayLoad();
+			tPlayLoad( long a, long b, long c );
 			virtual ~tPlayLoad();
 
 			// Slots 1 and 2 (0x00529b18, 0x00529b3b) are bodies the exe shares with other
@@ -51,6 +52,10 @@ namespace nStoredProcedureArguments
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 
+		// 0x0054ecce: returns a copy of the play load at +0x14 through the hidden return
+		// pointer; the copy is the implicit copy constructor, inlined.
+		tPlayLoad fn_0054ecce() const;
+
 	protected:
 		long field_0c;
 		long field_10;
@@ -59,8 +64,6 @@ namespace nStoredProcedureArguments
 		// HYPOTHESIS: the type and so the class's size; a hex attribute change names a hex.
 		tHexPoint field_2c;
 	};
-
-}
 
 typedef char nStoredProcedureArguments_tRequestChangeHexAttribute_tPlayLoad_size_is_0x18[ sizeof( nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad ) == 0x18 ? 1 : -1 ];
 // HYPOTHESIS: the size, from the type of the member at +0x2c.

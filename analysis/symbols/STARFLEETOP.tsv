@@ -9696,11 +9696,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054b67f	function	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse::~tGetNearestBaseResponse	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse				fid
 0x0054b6b4	function	fn_0054b6b4					none
 0x0054b6cf	function	fn_0054b6cf		?fn_0054b6cf@tMetaClientMapQueue@@QAEXJ@Z	callers		none
-0x0054b6de	function	fn_0054b6de	nStoredProcedureArguments::tGetNearestBaseRequest				vtable
-0x0054b707	function	fn_0054b707	nStoredProcedureArguments::tGetNearestBaseRequest				vtable
-0x0054b72f	function	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseRequest	nStoredProcedureArguments::tGetNearestBaseRequest				rtti
+0x0054b6de	function	fn_0054b6de	nStoredProcedureArguments::tGetNearestBaseRequest	?vfunction3@tGetNearestBaseRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
+0x0054b707	function	fn_0054b707	nStoredProcedureArguments::tGetNearestBaseRequest	?StreamOut@tGetNearestBaseRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x0054b72f	function	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseRequest	nStoredProcedureArguments::tGetNearestBaseRequest	??0tGetNearestBaseRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x0054b766	function	nStoredProcedureArguments::tGetNearestBaseRequest::scalar_deleting_destructor	nStoredProcedureArguments::tGetNearestBaseRequest				fid
-0x0054b782	function	nStoredProcedureArguments::tGetNearestBaseRequest::~tGetNearestBaseRequest	nStoredProcedureArguments::tGetNearestBaseRequest				fid
+0x0054b782	function	nStoredProcedureArguments::tGetNearestBaseRequest::~tGetNearestBaseRequest	nStoredProcedureArguments::tGetNearestBaseRequest	??1tGetNearestBaseRequest@nStoredProcedureArguments@@UAE@XZ	claim		fid
 0x0054b7b7	function	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseRequest	nStoredProcedureArguments::tGetNearestBaseRequest				rtti
 0x0054b855	function	nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse::tGetPoliticalTensionResponse	nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse				rtti
 0x0054b8b0	function	nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse				rtti
@@ -9768,9 +9768,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054cc49	function	fn_0054cc49	nStoredProcedureArguments::tMetaMapDescRequest::tResponse				vtable
 0x0054cc64	function	fn_0054cc64	nStoredProcedureArguments::tMetaMapDescRequest::tResponse				vtable
 0x0054cc7f	function	fn_0054cc7f	nStoredProcedureArguments::tMetaMapDescRequest				vtable
-0x0054cccb	function	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStore	nStoredProcedureArguments::tMetaMapDescStore				rtti
+0x0054cccb	function	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStore	nStoredProcedureArguments::tMetaMapDescStore	??0tMetaMapDescStore@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x0054cd02	function	nStoredProcedureArguments::tMetaMapDescStore::scalar_deleting_destructor	nStoredProcedureArguments::tMetaMapDescStore				fid
-0x0054cd1e	function	nStoredProcedureArguments::tMetaMapDescStore::~tMetaMapDescStore	nStoredProcedureArguments::tMetaMapDescStore				fid
+0x0054cd1e	function	nStoredProcedureArguments::tMetaMapDescStore::~tMetaMapDescStore	nStoredProcedureArguments::tMetaMapDescStore	??1tMetaMapDescStore@nStoredProcedureArguments@@UAE@XZ	claim		fid
 0x0054cd53	function	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStore	nStoredProcedureArguments::tMetaMapDescStore				rtti
 0x0054cdba	function	tMetaMapDesc::tMetaMapDesc	tMetaMapDesc				rtti
 0x0054cdee	function	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStoreResponse::tMetaMapDescStoreResponse	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStoreResponse				rtti
@@ -9778,8 +9778,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054ce43	function	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStoreResponse::~tMetaMapDescStoreResponse	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStoreResponse				fid
 0x0054ce78	function	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStoreResponse::tMetaMapDescStoreResponse	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStoreResponse				rtti
 0x0054cec5	function	fn_0054cec5					none
-0x0054ceec	function	fn_0054ceec	nStoredProcedureArguments::tStoreBattleResultRequest				vtable
-0x0054cf07	function	fn_0054cf07	nStoredProcedureArguments::tStoreBattleResultRequest				vtable
+0x0054ceec	function	fn_0054ceec	nStoredProcedureArguments::tStoreBattleResultRequest	?StreamIn@tStoreBattleResultRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
+0x0054cf07	function	fn_0054cf07	nStoredProcedureArguments::tStoreBattleResultRequest	?StreamOut@tStoreBattleResultRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0054cf43	function	nStoredProcedureArguments::tMetaMapHexRequest::tMetaMapHexRequest	nStoredProcedureArguments::tMetaMapHexRequest				rtti
 0x0054cf7a	function	nStoredProcedureArguments::tMetaMapHexRequest::scalar_deleting_destructor	nStoredProcedureArguments::tMetaMapHexRequest				fid
 0x0054cf96	function	nStoredProcedureArguments::tMetaMapHexRequest::~tMetaMapHexRequest	nStoredProcedureArguments::tMetaMapHexRequest				fid
@@ -9875,18 +9875,18 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054eb26	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tRequestChangeHexAttribute	nStoredProcedureArguments::tRequestChangeHexAttribute				rtti
 0x0054eb6b	function	nStoredProcedureArguments::tRequestChangeHexAttribute::scalar_deleting_destructor	nStoredProcedureArguments::tRequestChangeHexAttribute				rtti
 0x0054eb87	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tRequestChangeHexAttribute	nStoredProcedureArguments::tRequestChangeHexAttribute				rtti
-0x0054ec04	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::scalar_deleting_destructor	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad				rtti
+0x0054ec04	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::scalar_deleting_destructor	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad	??_GtPlayLoad@tRequestChangeHexAttribute@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
 0x0054ec20	function	nStoredProcedureArguments::tRequestChangeHexAttribute::~tRequestChangeHexAttribute	nStoredProcedureArguments::tRequestChangeHexAttribute				rtti
 0x0054ec6a	function	fn_0054ec6a	nStoredProcedureArguments::tRequestChangeHexAttribute				vtable
 0x0054ec9b	function	fn_0054ec9b	nStoredProcedureArguments::tRequestChangeHexAttribute				vtable
-0x0054ecce	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad				rtti
+0x0054ecce	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad	?fn_0054ecce@tRequestChangeHexAttribute@nStoredProcedureArguments@@QBE?AVtPlayLoad@12@XZ	claim		rtti
 0x0054ed07	function	fn_0054ed07					none
-0x0054ed22	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad				rtti
-0x0054ed45	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad				rtti
-0x0054ed70	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::~tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad				rtti
-0x0054ed9c	function	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::tRequestEmpireStatusResponse	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse				rtti
-0x0054edb4	function	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::scalar_deleting_destructor	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse				rtti
-0x0054edd0	function	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::~tRequestEmpireStatusResponse	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse				rtti
+0x0054ed22	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad	??0tPlayLoad@tRequestChangeHexAttribute@nStoredProcedureArguments@@QAE@XZ	claim		rtti
+0x0054ed45	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad	??0tPlayLoad@tRequestChangeHexAttribute@nStoredProcedureArguments@@QAE@JJJ@Z	claim		rtti
+0x0054ed70	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::~tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad	??1tPlayLoad@tRequestChangeHexAttribute@nStoredProcedureArguments@@UAE@XZ	claim		rtti
+0x0054ed9c	function	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::tRequestEmpireStatusResponse	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse	??0tRequestEmpireStatusResponse@tRequestEmpireStatus@nStoredProcedureArguments@@QAE@XZ	claim		rtti
+0x0054edb4	function	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::scalar_deleting_destructor	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse	??_GtRequestEmpireStatusResponse@tRequestEmpireStatus@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
+0x0054edd0	function	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::~tRequestEmpireStatusResponse	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse	??1tRequestEmpireStatusResponse@tRequestEmpireStatus@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0054eddb	function	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatus	nStoredProcedureArguments::tRequestEmpireStatus				rtti
 0x0054edf4	function	nStoredProcedureArguments::tRequestEmpireStatus::scalar_deleting_destructor	nStoredProcedureArguments::tRequestEmpireStatus				rtti
 0x0054ee10	function	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatus	nStoredProcedureArguments::tRequestEmpireStatus				rtti
@@ -9940,8 +9940,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054f66c	function	nStoredProcedureArguments::tTurnRequest::~tTurnRequest	nStoredProcedureArguments::tTurnRequest				fid
 0x0054f6a1	function	nStoredProcedureArguments::tTurnRequest::tTurnRequest	nStoredProcedureArguments::tTurnRequest				rtti
 0x0054f705	function	nStoredProcedureArguments::tTurnRequest::tTurnRequest	nStoredProcedureArguments::tTurnRequest				rtti
-0x0054f76c	function	fn_0054f76c	nStoredProcedureArguments::tMetaMapDescStore				vtable
-0x0054f794	function	fn_0054f794	nStoredProcedureArguments::tMetaMapDescStore				vtable
+0x0054f76c	function	fn_0054f76c	nStoredProcedureArguments::tMetaMapDescStore	?StreamOut@tMetaMapDescStore@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x0054f794	function	fn_0054f794	nStoredProcedureArguments::tMetaMapDescStore	?StreamIn@tMetaMapDescStore@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0054f7dd	function	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionResponse::tAddPreparedMissionResponse	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionResponse				rtti
 0x0054f819	function	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionResponse::scalar_deleting_destructor	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionResponse				fid
 0x0054f835	function	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionResponse::~tAddPreparedMissionResponse	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionResponse				fid
@@ -9999,10 +9999,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055089d	function	nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionRequest	nStoredProcedureArguments::tExistPreparedMissionRequest				rtti
 0x00550923	function	fn_00550923	nStoredProcedureArguments::tExistPreparedMissionRequest				vtable
 0x0055095b	function	fn_0055095b	nStoredProcedureArguments::tExistPreparedMissionRequest	?vfunction3@tExistPreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	claim		none
-0x005509e2	function	fn_005509e2	nStoredProcedureArguments::tForfeitEvent				vtable
-0x00550a00	function	fn_00550a00	nStoredProcedureArguments::tForfeitEvent				vtable
+0x005509e2	function	fn_005509e2	nStoredProcedureArguments::tForfeitEvent	?StreamIn@tForfeitEvent@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
+0x00550a00	function	fn_00550a00	nStoredProcedureArguments::tForfeitEvent	?StreamOut@tForfeitEvent@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x00550a1e	function	nStoredProcedureArguments::tForfeitEvent::tForfeitEvent	nStoredProcedureArguments::tForfeitEvent				rtti
-0x00550a63	function	nStoredProcedureArguments::tForfeitEvent::scalar_deleting_destructor	nStoredProcedureArguments::tForfeitEvent				rtti
+0x00550a63	function	nStoredProcedureArguments::tForfeitEvent::scalar_deleting_destructor	nStoredProcedureArguments::tForfeitEvent	??_GtForfeitEvent@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
 0x00550a7f	function	nStoredProcedureArguments::tForfeitEvent::~tForfeitEvent	nStoredProcedureArguments::tForfeitEvent	??1tForfeitEvent@nStoredProcedureArguments@@QAE@XZ	callers		rtti
 0x00550ac3	function	nStoredProcedureArguments::tForfeitEvent::tForfeitEvent	nStoredProcedureArguments::tForfeitEvent				rtti
 0x00550b4e	function	nStoredProcedureArguments::tGetPreparedMissionRequest::tGetPreparedMissionResponse::tGetPreparedMissionResponse	nStoredProcedureArguments::tGetPreparedMissionRequest::tGetPreparedMissionResponse				rtti
@@ -10021,9 +10021,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00550e2a	function	nStoredProcedureArguments::tKillPreparedMissionRequest::~tKillPreparedMissionRequest	nStoredProcedureArguments::tKillPreparedMissionRequest				fid
 0x00550e5f	function	fn_00550e5f	nStoredProcedureArguments::tKillPreparedMissionRequest				vtable
 0x00550e96	function	fn_00550e96	nStoredProcedureArguments::tKillPreparedMissionRequest	?vfunction3@tKillPreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	claim		none
-0x00550f1e	function	nStoredProcedureArguments::tMissionMatchEvent::tMissionMatchEvent	nStoredProcedureArguments::tMissionMatchEvent				rtti
+0x00550f1e	function	nStoredProcedureArguments::tMissionMatchEvent::tMissionMatchEvent	nStoredProcedureArguments::tMissionMatchEvent	??0tMissionMatchEvent@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x00550f57	function	nStoredProcedureArguments::tMissionMatchEvent::scalar_deleting_destructor	nStoredProcedureArguments::tMissionMatchEvent				fid
-0x00550f73	function	nStoredProcedureArguments::tMissionMatchEvent::~tMissionMatchEvent	nStoredProcedureArguments::tMissionMatchEvent				fid
+0x00550f73	function	nStoredProcedureArguments::tMissionMatchEvent::~tMissionMatchEvent	nStoredProcedureArguments::tMissionMatchEvent	??1tMissionMatchEvent@nStoredProcedureArguments@@UAE@XZ	claim		fid
 0x00550fa8	function	nStoredProcedureArguments::tMissionMatchEvent::tMissionMatchEvent	nStoredProcedureArguments::tMissionMatchEvent				rtti
 0x00551023	function	nStoredProcedureArguments::tPushMatchedMission::tPushMatchedMission	nStoredProcedureArguments::tPushMatchedMission				rtti
 0x00551064	function	nStoredProcedureArguments::tPushMatchedMission::scalar_deleting_destructor	nStoredProcedureArguments::tPushMatchedMission				fid
@@ -10046,11 +10046,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00551605	function	fn_00551605	nStoredProcedureArguments::tReadyToPlayRequest::tResponse	?fn_00551605@tResponse@tReadyToPlayRequest@nStoredProcedureArguments@@QAEXXZ	claim		none
 0x00551641	function	nStoredProcedureArguments::tReadyToPlayRequest::tResponse::StreamOut	nStoredProcedureArguments::tReadyToPlayRequest::tResponse	?StreamOut@tResponse@tReadyToPlayRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0055168a	function	nStoredProcedureArguments::tReadyToPlayRequest::tResponse::StreamIn	nStoredProcedureArguments::tReadyToPlayRequest::tResponse	?StreamIn@tResponse@tReadyToPlayRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
-0x005516ca	function	nStoredProcedureArguments::tReadyToPlayRequest::tReadyToPlayRequest	nStoredProcedureArguments::tReadyToPlayRequest				rtti
+0x005516ca	function	nStoredProcedureArguments::tReadyToPlayRequest::tReadyToPlayRequest	nStoredProcedureArguments::tReadyToPlayRequest	??0tReadyToPlayRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x005516f4	function	nStoredProcedureArguments::tReadyToPlayRequest::scalar_deleting_destructor	nStoredProcedureArguments::tReadyToPlayRequest				fid
-0x00551710	function	nStoredProcedureArguments::tReadyToPlayRequest::~tReadyToPlayRequest	nStoredProcedureArguments::tReadyToPlayRequest				fid
+0x00551710	function	nStoredProcedureArguments::tReadyToPlayRequest::~tReadyToPlayRequest	nStoredProcedureArguments::tReadyToPlayRequest	??1tReadyToPlayRequest@nStoredProcedureArguments@@UAE@XZ	claim		fid
 0x00551745	function	nStoredProcedureArguments::tReadyToPlayRequest::tReadyToPlayRequest	nStoredProcedureArguments::tReadyToPlayRequest				rtti
-0x005517b6	function	fn_005517b6	nStoredProcedureArguments::tReadyToPlayRequest				vtable
+0x005517b6	function	fn_005517b6	nStoredProcedureArguments::tReadyToPlayRequest	?StreamOut@tReadyToPlayRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x005517de	function	fn_005517de	nStoredProcedureArguments::tReadyToPlayRequest	?vfunction3@tReadyToPlayRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		none
 0x00551857	function	fn_00551857					none
 0x005518c2	function	fn_005518c2		?erase@?$vector@VtObject_0053d20b@@V?$allocator@VtObject_0053d20b@@@std@@@std@@QAEPAVtObject_0053d20b@@PAV3@@Z	add		none
@@ -10065,8 +10065,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00551b3e	function	nStoredProcedureArguments::tAwardMedal::scalar_deleting_destructor	nStoredProcedureArguments::tAwardMedal				fid
 0x00551b5a	function	nStoredProcedureArguments::tAwardMedal::tAwardMedal	nStoredProcedureArguments::tAwardMedal				rtti
 0x00551b9b	function	nStoredProcedureArguments::tAwardMedal::~tAwardMedal	nStoredProcedureArguments::tAwardMedal				rtti
-0x00551bd6	function	fn_00551bd6	nStoredProcedureArguments::tMissionMatchEvent				vtable
-0x00551bf2	function	fn_00551bf2	nStoredProcedureArguments::tMissionMatchEvent				vtable
+0x00551bd6	function	fn_00551bd6	nStoredProcedureArguments::tMissionMatchEvent	?StreamOut@tMissionMatchEvent@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x00551bf2	function	fn_00551bf2	nStoredProcedureArguments::tMissionMatchEvent	?StreamIn@tMissionMatchEvent@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00551c51	function	nStoredProcedureArguments::tClearPreparedMissionsIDRequest::tClearPreparedMissionsIDResponse::tClearPreparedMissionsIDResponse	nStoredProcedureArguments::tClearPreparedMissionsIDRequest::tClearPreparedMissionsIDResponse				rtti
 0x00551c65	function	nStoredProcedureArguments::tClearPreparedMissionsIDRequest::tClearPreparedMissionsIDRequest	nStoredProcedureArguments::tClearPreparedMissionsIDRequest				rtti
 0x00551c9c	function	nStoredProcedureArguments::tClearPreparedMissionsIDRequest::scalar_deleting_destructor	nStoredProcedureArguments::tClearPreparedMissionsIDRequest				fid
@@ -10242,8 +10242,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005551d7	function	fn_005551d7		?fn_005551d7@fn_005551c9_object@@QAEDXZ	claim		none
 0x005551ff	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse::tGetNumLoggedOnCharactersRequestResponse	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse				rtti
 0x00555213	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse::tGetNumLoggedOnCharactersRequestResponse	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse				rtti
-0x00555232	function	fn_00555232	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse				vtable
-0x0055524e	function	fn_0055524e	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse				vtable
+0x00555232	function	fn_00555232	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse	?StreamOut@tRequestEmpireStatusResponse@tRequestEmpireStatus@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x0055524e	function	fn_0055524e	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse	?StreamIn@tRequestEmpireStatusResponse@tRequestEmpireStatus@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0055526b	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequest	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest	??0tGetNumLoggedOnCharactersRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@J@Z	add		rtti
 0x005552c5	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::scalar_deleting_destructor	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest				rtti
 0x005552e1	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequest	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest				rtti
@@ -10253,7 +10253,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055536f	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse::tKillCharactersResponse	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse				rtti
 0x0055539b	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse::scalar_deleting_destructor	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse				fid
 0x005553b7	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse::~tKillCharactersResponse	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse				fid
-0x005553ec	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest	nStoredProcedureArguments::tKillCharactersRequest				rtti
+0x005553ec	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest	nStoredProcedureArguments::tKillCharactersRequest	??0tKillCharactersRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x00555412	function	nStoredProcedureArguments::tKillCharactersRequest::scalar_deleting_destructor	nStoredProcedureArguments::tKillCharactersRequest				fid
 0x0055542e	function	nStoredProcedureArguments::tKillCharactersRequest::~tKillCharactersRequest	nStoredProcedureArguments::tKillCharactersRequest				fid
 0x00555463	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest	nStoredProcedureArguments::tKillCharactersRequest				rtti
@@ -10295,7 +10295,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00555e27	function	nStoredProcedureArguments::tSetPreparedMissionsIDRequest::~tSetPreparedMissionsIDRequest	nStoredProcedureArguments::tSetPreparedMissionsIDRequest				rtti
 0x00555e6b	function	nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDRequest	nStoredProcedureArguments::tSetPreparedMissionsIDRequest				rtti
 0x00555f07	function	fn_00555f07	nStoredProcedureArguments::tSetPreparedMissionsIDRequest				vtable
-0x00555f4b	function	fn_00555f4b	nStoredProcedureArguments::tSetPreparedMissionsIDRequest				vtable
+0x00555f4b	function	fn_00555f4b	nStoredProcedureArguments::tSetPreparedMissionsIDRequest	?StreamIn@tSetPreparedMissionsIDRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00555f85	function	fn_00555f85	nStoredProcedureArguments::tSetPreparedMissionsIDRequest	?fn_00555f85@tSetPreparedMissionsIDRequest@nStoredProcedureArguments@@QBE_NXZ	claim		none
 0x00555faa	function	nStoredProcedureArguments::tBidRequest::tBidResponse::tBidResponse	nStoredProcedureArguments::tBidRequest::tBidResponse				rtti
 0x00556000	function	nStoredProcedureArguments::tBidRequest::tBidResponse::scalar_deleting_destructor	nStoredProcedureArguments::tBidRequest::tBidResponse				rtti
@@ -10413,8 +10413,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00558b24	function	nStoredProcedureArguments::tGetShipsRequest::tGetShipsRequest	nStoredProcedureArguments::tGetShipsRequest				rtti
 0x00558b9c	function	nStoredProcedureArguments::tGetShipsRequest::tGetShipsRequest	nStoredProcedureArguments::tGetShipsRequest				rtti
 0x00558c03	function	nStoredProcedureArguments::tGetShipsRequest::~tGetShipsRequest	nStoredProcedureArguments::tGetShipsRequest				rtti
-0x00558c3e	function	fn_00558c3e	nStoredProcedureArguments::tKillCharactersRequest				vtable
-0x00558c5d	function	fn_00558c5d	nStoredProcedureArguments::tKillCharactersRequest				vtable
+0x00558c3e	function	fn_00558c3e	nStoredProcedureArguments::tKillCharactersRequest	?StreamOut@tKillCharactersRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x00558c5d	function	fn_00558c5d	nStoredProcedureArguments::tKillCharactersRequest	?StreamIn@tKillCharactersRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00558c9d	function	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse::tGetSupplyDockInfoResponse	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse				rtti
 0x00558cd6	function	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse				fid
 0x00558cf2	function	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse::~tGetSupplyDockInfoResponse	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse				fid
