@@ -13836,7 +13836,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d6e66	function	fn_005d6e66					none
 0x005d6e96	function	fn_005d6e96					none
 0x005d6ee6	function	tInterlockedType<WONAPI::WONStatus>::~tInterlockedType<WONAPI::WONStatus>	tInterlockedType<WONAPI::WONStatus>				rtti
-0x005d6ef4	function	fn_005d6ef4	tEntity				vtable
+0x005d6ef4	function	fn_005d6ef4	tEntity	?vfunction22@tEntity@@UAEXIPAX@Z	claim		vtable
 0x005d6ef7	function	fn_005d6ef7					none
 0x005d6f55	function	fn_005d6f55	tWONMemberCallback<tWonLogon,WONAPI::SmartPtr<WONAPI::AsyncOp>_>				vtable
 0x005d6fab	function	tInterlockedScalar<WONAPI::WONStatus>::scalar_deleting_destructor	tInterlockedScalar<WONAPI::WONStatus>				rtti
