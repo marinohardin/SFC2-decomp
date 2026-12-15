@@ -4,34 +4,34 @@
 #include "unsorted/c_00546027.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
-namespace nStoredProcedureArguments
-{
-    // Name from the exe's RTTI; 0x1c bytes in 0x005b48c5's frame.
-    class tTakeCensusRequest : public nSwitch::tRequestWithResponse
-    {
-    public:
-        // HYPOTHESIS: the parameters' meanings are not recovered.
-        tTakeCensusRequest(tSmartPtr<tObject_005d3679> replyAddress, int32 param_2, int32 param_3);
-        virtual ~tTakeCensusRequest();
+#include "unsorted/nStoredProcedureArguments__tTakeCensusRequest.h"
+// The class is in unsorted/nStoredProcedureArguments__tTakeCensusRequest.h; empty lines keep the line numbers.
 
-        virtual void StreamOut(nDataStore::tOutput& output) const;
-        virtual void StreamIn(nDataStore::tInput& input);
 
-    private:
-        int8u field_18[0x4];
-    };
 
-    // Name from the exe's RTTI; 0x18 bytes in 0x005b493a's frame.
-    class tMoveAIRequest : public nSwitch::tRequestWithResponse
-    {
-    public:
-        tMoveAIRequest(tSmartPtr<tObject_005d3679> replyAddress);
-        virtual ~tMoveAIRequest();
 
-        virtual void StreamOut(nDataStore::tOutput& output) const;
-        virtual void StreamIn(nDataStore::tInput& input);
-    };
-}
+
+
+
+
+
+
+
+
+
+
+
+#include "unsorted/nStoredProcedureArguments__tMoveAIRequest.h"
+// The class is in unsorted/nStoredProcedureArguments__tMoveAIRequest.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
 #include "unsorted/nAsyncMapProcedures__tTurnBreak.h"
 // The class is in unsorted/nAsyncMapProcedures__tTurnBreak.h; empty lines keep the line numbers.
 
