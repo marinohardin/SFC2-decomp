@@ -5400,8 +5400,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c09c8	function	tDragBar::~tDragBar	tDragBar	??1tDragBar@@UAE@XZ	claim		claim
 0x004c0a12	function	fn_004c0a12					none
 0x004c0a47	function	tAmbientLightBar::tAmbientLightBar	tAmbientLightBar				rtti
-0x004c0b03	function	tAmbientLightBar::scalar_deleting_destructor	tAmbientLightBar				rtti
-0x004c0b1f	function	tAmbientLightBar::~tAmbientLightBar	tAmbientLightBar				rtti
+0x004c0b03	function	tAmbientLightBar::scalar_deleting_destructor	tAmbientLightBar	??_GtAmbientLightBar@@UAEPAXI@Z	claim		rtti
+0x004c0b1f	function	tAmbientLightBar::~tAmbientLightBar	tAmbientLightBar	??1tAmbientLightBar@@UAE@XZ	claim		rtti
 0x004c0bae	function	fn_004c0bae					none
 0x004c0bf9	function	tShipSpeedBar::scalar_deleting_destructor	tShipSpeedBar				rtti
 0x004c0c15	function	tShipSpeedBar::~tShipSpeedBar	tShipSpeedBar				rtti
