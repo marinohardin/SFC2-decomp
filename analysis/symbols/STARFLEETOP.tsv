@@ -9768,7 +9768,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054cc49	function	fn_0054cc49	nStoredProcedureArguments::tMetaMapDescRequest::tResponse				vtable
 0x0054cc64	function	fn_0054cc64	nStoredProcedureArguments::tMetaMapDescRequest::tResponse				vtable
 0x0054cc7f	function	fn_0054cc7f	nStoredProcedureArguments::tMetaMapDescRequest				vtable
-0x0054cccb	function	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStore	nStoredProcedureArguments::tMetaMapDescStore				rtti
+0x0054cccb	function	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStore	nStoredProcedureArguments::tMetaMapDescStore	??0tMetaMapDescStore@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x0054cd02	function	nStoredProcedureArguments::tMetaMapDescStore::scalar_deleting_destructor	nStoredProcedureArguments::tMetaMapDescStore				fid
 0x0054cd1e	function	nStoredProcedureArguments::tMetaMapDescStore::~tMetaMapDescStore	nStoredProcedureArguments::tMetaMapDescStore				fid
 0x0054cd53	function	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStore	nStoredProcedureArguments::tMetaMapDescStore				rtti
