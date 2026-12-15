@@ -1,0 +1,37 @@
+//	tTaskPrepareMatchedMission.h
+//
+//	tTaskPrepareMatchedMission, the mission server's task that prepares a matched mission. Its
+//	functions are in TaskPrepareMatchedMission.cpp and unsorted/tTaskPrepareMatchedMission.cpp.
+//
+//	Name from the exe's RTTI (.?AVtTaskPrepareMatchedMission@@, no base). Its vtable 0x007b30d8
+//	holds only the scalar deleting destructor (0x00581a8c); the destructor 0x00581aa8 only sets
+//	the vtable. The constructor 0x00581a65 takes four words and stores them at +0x04 to +0x10.
+
+#if !defined( tTaskPrepareMatchedMission_h )
+#define tTaskPrepareMatchedMission_h
+
+#include "Common/BaseTypes.h"
+
+class tMetaLocationSpec;
+class tMetaMapHex;
+
+class tTaskPrepareMatchedMission
+{
+public:
+	// HYPOTHESIS: the argument types are not recovered; the constructor stores the third at
+	// +0x04, the first at +0x08, the second at +0x0c and the fourth at +0x10.
+	tTaskPrepareMatchedMission( int32 param_1, int32 param_2, int32 param_3, int32 param_4 );
+	virtual ~tTaskPrepareMatchedMission();
+
+	void fn_005822ae( tMetaLocationSpec& location, tMetaMapHex& hex );
+
+private:
+	int32 field_04;
+	int32 field_08;
+	int32 field_0c;
+	int32 field_10;
+};
+
+typedef char tTaskPrepareMatchedMission_size_is_0x14[sizeof(tTaskPrepareMatchedMission) == 0x14 ? 1 : -1];
+
+#endif

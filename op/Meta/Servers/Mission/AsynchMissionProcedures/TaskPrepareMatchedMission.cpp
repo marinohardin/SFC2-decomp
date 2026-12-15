@@ -13,18 +13,18 @@
 
 
 
-// The type and destructor slot are from vtable 0x007b30d8.
-// HYPOTHESIS: field_04 covers the four words initialized by constructor 0x00581a65.
-class tTaskPrepareMatchedMission
-{
-public:
-	virtual ~tTaskPrepareMatchedMission();
+#include "Meta/Servers/Mission/AsynchMissionProcedures/tTaskPrepareMatchedMission.h"
+// The class is in tTaskPrepareMatchedMission.h; empty lines keep the line numbers.
 
-	void fn_005822ae( tMetaLocationSpec& location, tMetaMapHex& hex );
 
-private:
-	char field_04[0x10];
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005822ae
 void tTaskPrepareMatchedMission::fn_005822ae( tMetaLocationSpec& location, tMetaMapHex& hex )
