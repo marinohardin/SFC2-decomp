@@ -39,4 +39,10 @@ public:
 
 typedef char tETrait_size_is_0x10[sizeof(tETrait) == 0x10 ? 1 : -1];
 
+// Inline: tETrait_Explosion's destructor (0x00536f95) stores this vftable itself instead of
+// calling 0x00520a35, the out-of-line copy.
+inline tETrait::~tETrait()
+{
+}
+
 #endif	// tETrait_h
