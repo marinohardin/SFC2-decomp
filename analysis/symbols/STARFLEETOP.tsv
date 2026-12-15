@@ -2298,7 +2298,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043f946	function	tShieldSystem::tShieldSystem	tShieldSystem	??0tShieldSystem@@QAE@PAVfn_owner_type@@PAVtIndividualShipSystem@@PBUtShipSystemEntry@@H@Z	claim		claim
 0x0043fa24	function	fn_0043fa24	tShieldSystem	?vfunction108@tShieldSystem@@UAE_NXZ	claim		none
 0x0043fa2b	function	fn_0043fa2b	tShieldSystem	?vfunction109@tShieldSystem@@UAE_NXZ	claim		none
-0x0043fa4a	function	fn_0043fa4a	tEntityWayPntMarker				vtable
+0x0043fa4a	function	fn_0043fa4a	tEntityWayPntMarker	?vfunction18@tEntityWayPntMarker@@UAEHXZ	claim		vtable
 0x0043fa4e	function	fn_0043fa4e	tShieldSystem	?vfunction52@tShieldSystem@@UAEXXZ	claim		none
 0x0043fa6a	function	fn_0043fa6a	tShieldSystem	?vfunction54@tShieldSystem@@UAEXH@Z	claim		none
 0x0043fa8c	function	fn_0043fa8c	tShieldSystem	?vfunction47@tShieldSystem@@UAEXH@Z	claim		none
