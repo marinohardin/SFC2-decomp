@@ -5538,8 +5538,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c46df	function	fn_004c46df	tSpeedGauge				vtable
 0x004c4727	function	fn_004c4727		?fn_004c4727@@YAPAVtPowerGauge@@XZ	claim		none
 0x004c475c	function	tPowerGauge::tPowerGauge	tPowerGauge	??0tPowerGauge@@QAE@XZ	callers		rtti
-0x004c47b8	function	tPowerGauge::scalar_deleting_destructor	tPowerGauge				rtti
-0x004c47d4	function	tPowerGauge::~tPowerGauge	tPowerGauge				rtti
+0x004c47b8	function	tPowerGauge::scalar_deleting_destructor	tPowerGauge	??_GtPowerGauge@@UAEPAXI@Z	claim		rtti
+0x004c47d4	function	tPowerGauge::~tPowerGauge	tPowerGauge	??1tPowerGauge@@UAE@XZ	claim		rtti
 0x004c4838	function	fn_004c4838	tPowerGauge				vtable
 0x004c48bb	function	tSystemGauge::tSystemGauge	tSystemGauge				rtti
 0x004c4917	function	tSystemGauge::scalar_deleting_destructor	tSystemGauge				rtti
