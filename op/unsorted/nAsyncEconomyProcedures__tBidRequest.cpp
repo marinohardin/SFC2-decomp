@@ -1,18 +1,26 @@
 #include "Switch/AsyncProcedure.h"
+#include "Common/Database/DatabaseID.h"
+#include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
 namespace nStoredProcedureArguments
 {
 
-	// Name from the exe's RTTI; destructor 0x005562cc.
-	// HYPOTHESIS: a request with a response, like the other procedures' arguments.
+	// Name from the exe's RTTI. Layout from the destructor 0x005562cc, which destroys the vector
+	// at +0x48 and the IDs at +0x28 and +0x18 before the base; it stores no vtable pointer, as
+	// only VC6's implicit destructor does, so the class declares none.
+	// HYPOTHESIS: the bytes at +0x38 are not recovered.
 	class tBidRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
-		virtual ~tBidRequest();
-
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
+
+	protected:
+		nDatabase::tID field_18;
+		nDatabase::tID field_28;
+		int8u field_38[0x10];
+		fn_005717f7_vector field_48;
 	};
 
 };
@@ -34,6 +42,9 @@ namespace nAsyncEconomyProcedures { class tBidRequest : public nSwitch::tAsyncPr
 }
 
 using namespace nAsyncEconomyProcedures;
+
+// The implicit destructor, emitted here for field_50.
+// FUNCTION: STARFLEETOP 0x005562cc ??1tBidRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x005a656a
 // FUNCTION: STARFLEETOP 0x005a6586

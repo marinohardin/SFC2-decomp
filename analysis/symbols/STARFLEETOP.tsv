@@ -10306,7 +10306,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005561f8	function	fn_005561f8	nStoredProcedureArguments::tBidRequest::tBidResponse				vtable
 0x0055624b	function	nStoredProcedureArguments::tBidRequest::tBidRequest	nStoredProcedureArguments::tBidRequest				rtti
 0x005562b0	function	nStoredProcedureArguments::tBidRequest::scalar_deleting_destructor	nStoredProcedureArguments::tBidRequest				rtti
-0x005562cc	function	nStoredProcedureArguments::tBidRequest::~tBidRequest	nStoredProcedureArguments::tBidRequest	??1tBidRequest@nStoredProcedureArguments@@UAE@XZ	callers		rtti
+0x005562cc	function	nStoredProcedureArguments::tBidRequest::~tBidRequest	nStoredProcedureArguments::tBidRequest	??1tBidRequest@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0055631c	function	nStoredProcedureArguments::tBidRequest::tBidRequest	nStoredProcedureArguments::tBidRequest				rtti
 0x005563dd	function	nStoredProcedureArguments::tBidRequest::tBidRequest	nStoredProcedureArguments::tBidRequest				rtti
 0x005564a0	function	fn_005564a0	nStoredProcedureArguments::tBidRequest				vtable
