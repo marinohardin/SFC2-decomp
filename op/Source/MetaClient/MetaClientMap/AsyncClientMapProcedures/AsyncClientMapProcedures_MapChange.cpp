@@ -67,7 +67,7 @@ using namespace nStoredProcedureArguments;
 
 
 // FUNCTION: STARFLEETOP 0x005e009a
-void tMapChange::fn_005e009a( const nDataStore::tBuffer* buffer )
+void nAsyncClientMapProcedures::tMapChange::fn_005e009a( const nDataStore::tBuffer* buffer )
 {
 	nLog::info << "MetaClient: kMapChange" << nLog::report;
 

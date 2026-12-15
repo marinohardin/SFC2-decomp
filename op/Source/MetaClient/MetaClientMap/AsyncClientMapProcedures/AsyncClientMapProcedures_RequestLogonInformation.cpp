@@ -24,7 +24,7 @@ using namespace nAsyncClientMapProcedures;
 using namespace nStoredProcedureArguments;
 
 // FUNCTION: STARFLEETOP 0x005e13d8
-void tRequestLogonInformation::vfunction5()
+void nAsyncClientMapProcedures::tRequestLogonInformation::vfunction5()
 {
 	tGetClientCharacterRequest request( fn_00719490( fn_00719580( 6 ) ), ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba(), 0 );
 

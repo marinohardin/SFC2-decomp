@@ -39,7 +39,6 @@ std::vector< tShip >::vector( const std::vector< tShip >& _X );
 
 
 
-
 // HYPOTHESIS: the compiler's implicit memberwise copy constructor, written out.
 // FUNCTION: STARFLEETOP 0x0053d27e
 tTeamMissionCompleteResults::tTeamMissionCompleteResults( const tTeamMissionCompleteResults& source )

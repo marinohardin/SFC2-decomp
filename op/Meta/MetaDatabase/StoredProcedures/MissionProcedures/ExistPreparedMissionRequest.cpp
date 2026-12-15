@@ -23,7 +23,7 @@ using namespace nStoredProcedureArguments;
 
 
 // FUNCTION: STARFLEETOP 0x0055095b
-void tExistPreparedMissionRequest::vfunction3( nDataStore::tInput& input )
+void nStoredProcedureArguments::tExistPreparedMissionRequest::vfunction3( nDataStore::tInput& input )
 {
 	tRequestWithResponse::vfunction3( input );
 	int8u c = fObjectVersion;

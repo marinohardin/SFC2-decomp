@@ -68,7 +68,7 @@ using namespace nStoredProcedureArguments;
 
 
 // FUNCTION: STARFLEETOP 0x005e189d
-void tUpdateFleetIcons::fn_005e189d( const nDataStore::tBuffer* buffer )
+void nAsyncClientMapProcedures::tUpdateFleetIcons::fn_005e189d( const nDataStore::tBuffer* buffer )
 {
 	nLog::info << "MetaClient: kUpdateFleetIcons" << nLog::report;
 

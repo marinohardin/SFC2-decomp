@@ -28,7 +28,7 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 using namespace nAsyncClientMapProcedures;
 // FUNCTION: STARFLEETOP 0x005e028e
-tMoveResponse::tMoveResponse( fn_005e5bd7_class* relay ) :
+nAsyncClientMapProcedures::tMoveResponse::tMoveResponse( fn_005e5bd7_class* relay ) :
 	field_44( relay )
 {
 	validate( relay );

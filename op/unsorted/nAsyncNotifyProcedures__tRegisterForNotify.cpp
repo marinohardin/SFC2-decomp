@@ -30,6 +30,6 @@ using namespace nAsyncNotifyProcedures;
 
 // FUNCTION: STARFLEETOP 0x005cb6b6
 // FUNCTION: STARFLEETOP 0x005cb6d2
-tRegisterForNotify::~tRegisterForNotify()
+nAsyncNotifyProcedures::tRegisterForNotify::~tRegisterForNotify()
 {
 }
