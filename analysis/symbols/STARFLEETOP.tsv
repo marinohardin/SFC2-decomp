@@ -2221,7 +2221,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043d046	function	fn_0043d046	tWeaponsOfficerSystem	?fn_0043d046@tWeaponsOfficerSystem@@QAEXXZ	claim		none
 0x0043d064	function	fn_0043d064	tWeaponsOfficerSystem				vtable
 0x0043d192	function	fn_0043d192					none
-0x0043d1b6	function	fn_0043d1b6					none
+0x0043d1b6	function	fn_0043d1b6		?fn_0043d1b6@@YIXPAVtObject_0044715d_system@@@Z	add		none
 0x0043d1da	function	tNetMsg_kLayMine::~tNetMsg_kLayMine	tNetMsg_kLayMine				rtti
 0x0043d2e8	function	fn_0043d2e8					none
 0x0043d2ef	function	tValueI<tString>::tValueI<tString>	tValueI<tString>	??0?$tValueI@VtString@@@@QAE@XZ	add		rtti
@@ -4873,7 +4873,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004aa2ac	function	fn_004aa2ac					none
 0x004aa3b1	function	fn_004aa3b1	tShuttleConvertToSuicide				vtable
 0x004aa3f3	function	fn_004aa3f3	tShuttleConvertToSuicide				vtable
-0x004aa436	function	fn_004aa436	tShuttleConvertToSuicide				vtable
+0x004aa436	function	fn_004aa436	tShuttleConvertToSuicide	?vfunction5@tShuttleConvertToSuicide@@UAEXXZ	claim		vtable
 0x004aa470	function	tShuttleConvertToSuicide::scalar_deleting_destructor	tShuttleConvertToSuicide				rtti
 0x004aa48c	function	tShuttleConvertToSuicide::~tShuttleConvertToSuicide	tShuttleConvertToSuicide				rtti
 0x004aa497	function	fn_004aa497	tShuttleConvertToScatterPack				vtable
