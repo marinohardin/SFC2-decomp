@@ -6,42 +6,42 @@
 
 #include "Tiger/tTimerResponse.h"
 
-// HYPOTHESIS: one timer slot of mSetTimer and mTimerReceiver (20 bytes); the response at 0x00,
-// the timer id at 0x04; 0x08 is unsigned (mTimerReceiver tests it with jbe); the meanings of the others are unknown.
-struct	twClockResponderDesc
-{
-	tTimerResponse	*fUnknown_00;
-	int32s	fUnknown_04;
-	int32u	fUnknown_08;
-	int32s	fUnknown_0c;
-	int32s	fUnknown_10;
-};
+#include "Tiger/twClock.h"
 
-// HYPOTHESIS: the slot count; mActivate clears 100 slots, 0x00c3cdf8 to 0x00c3d5c8.
-#define	kClockResponderMax	100
-
-class	twClock : public tClockPart
-{
-	public:
-		virtual		iTruth	mIsValid	( void );
-		virtual		iTruth	mIsReady	( void );
-		virtual		void	mActivate	( void );
-		virtual		void	mDeactivate	( void );
-		virtual		double	mGetMicroseconds	( void );
-		virtual		void	mSetTimer	( long, long, tTimerResponse *, long );
-		virtual		void	mSetTimer	( long, long, tTimerResponse * );
-		virtual		void	mForgetTimer	( tTimerResponse * );
-
-		iTruth			fHasPerformanceCounter;
-		int32u			fUnknown_10;
-		double			fPerformanceFrequency;
-
-		static	void	CALLBACK	mTimerReceiver	( UINT id, UINT msg, DWORD user, DWORD dw1, DWORD dw2 );
-
-	private:
-		static	twClockResponderDesc	fResponseList[ kClockResponderMax ];
-		static	int16s					fNumberOfRunningTimers;
-};
+// twClockResponderDesc, kClockResponderMax and twClock are declared in Tiger/twClock.h; these
+// lines keep the line numbers.
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 twClockResponderDesc	twClock::fResponseList[ kClockResponderMax ];
 int16s					twClock::fNumberOfRunningTimers;

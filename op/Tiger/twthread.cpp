@@ -223,20 +223,20 @@ void twNativeThread::mGotoThread( tNativeThread* thread )
 	}
 }
 
-class twCoopThreadPart : public tCoopThreadPart
-{
-	public:
-		virtual void mCoopRun( tNativeThread* thread );
-		// HYPOTHESIS: the tail of mCoopRun after its catch( ... ), built on its own until mCoopRun
-		// is scored as a whole; see below.
-
-	protected:
-		virtual void mDoDelThread( class tClientThread* thread );
-	private:
-		virtual tNativeThread* mNewMainThread( void );
-		virtual tNativeThread* mNewNativeThread( class tClientThread* thread, long freq );
-		virtual void mDelNativeThread( tNativeThread* thread );
-};
+#include "Tiger/twCoopThreadPart.h"
+// twCoopThreadPart is declared in Tiger/twCoopThreadPart.h; these lines keep the line numbers.
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 // FUNCTION: STARFLEETOP 0x00640db0
 void twCoopThreadPart::mCoopRun( tNativeThread* thread )
