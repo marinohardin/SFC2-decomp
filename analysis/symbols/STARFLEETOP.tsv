@@ -9688,7 +9688,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054b552	function	fn_0054b552		?fn_0054b552@@YIJPAD@Z	claim		none
 0x0054b556	function	nStoredProcedureArguments::tEconomicStatusRequest::tEconomicStatusRequest	nStoredProcedureArguments::tEconomicStatusRequest	??0tEconomicStatusRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x0054b568	function	nStoredProcedureArguments::tEconomicStatusRequest::scalar_deleting_destructor	nStoredProcedureArguments::tEconomicStatusRequest	??_GtEconomicStatusRequest@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
-0x0054b584	function	nStoredProcedureArguments::tEconomicStatusRequest::tEconomicStatusRequest	nStoredProcedureArguments::tEconomicStatusRequest				rtti
+0x0054b584	function	nStoredProcedureArguments::tEconomicStatusRequest::tEconomicStatusRequest	nStoredProcedureArguments::tEconomicStatusRequest	??0tEconomicStatusRequest@nStoredProcedureArguments@@QAE@JV?$tSmartPtr@VtAddress@nSwitch@@@@J@Z	claim		rtti
 0x0054b5de	function	nStoredProcedureArguments::tEconomicStatusRequest::~tEconomicStatusRequest	nStoredProcedureArguments::tEconomicStatusRequest	??1tEconomicStatusRequest@nStoredProcedureArguments@@UAE@XZ	claim		claim
 0x0054b5e9	function	fn_0054b5e9	nStoredProcedureArguments::tEconomicStatusRequest	?vfunction3@tEconomicStatusRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		none
 0x0054b627	function	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse::tGetNearestBaseResponse	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse				rtti
@@ -20905,7 +20905,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00716280	function	fn_00716280	nSwitch::tAssignSwitchID				vtable
 0x00716310	function	fn_00716310	tGLDC				vtable
 0x00716320	function	nSwitch::tRequestWithResponse::tRequestWithResponse	nSwitch::tRequestWithResponse	??0tRequestWithResponse@nSwitch@@QAE@XZ	add		rtti
-0x00716370	function	nSwitch::tRequestWithResponse::tRequestWithResponse	nSwitch::tRequestWithResponse				rtti
+0x00716370	function	nSwitch::tRequestWithResponse::tRequestWithResponse	nSwitch::tRequestWithResponse	??0tRequestWithResponse@nSwitch@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@J@Z	add		rtti
 0x00716400	function	nSwitch::tRequestWithResponse::~tRequestWithResponse	nSwitch::tRequestWithResponse	??1tRequestWithResponse@nSwitch@@UAE@XZ	add		rtti
 0x00716460	function	fn_00716460	nSwitch::tRequestWithResponse	?StreamOut@tRequestWithResponse@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	add		vtable
 0x00716660	function	fn_00716660	nSwitch::tRequestWithResponse				vtable

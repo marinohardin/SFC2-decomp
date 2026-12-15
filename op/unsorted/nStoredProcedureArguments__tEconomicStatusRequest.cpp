@@ -3,12 +3,20 @@
 #include "unsorted/nStoredProcedureArguments__tEconomicStatusRequest.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/nSwitch__tAddress.h"
 
 namespace nStoredProcedureArguments
 {
 
 // FUNCTION: STARFLEETOP 0x0054b556
 tEconomicStatusRequest::tEconomicStatusRequest()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0054b584
+tEconomicStatusRequest::tEconomicStatusRequest( long param_1, tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_3 )
+	: tRequestWithResponse( replyAddress, param_3 )
+	, field_18( param_1 )
 {
 }
 
