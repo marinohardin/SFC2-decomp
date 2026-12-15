@@ -64,3 +64,16 @@ void tDragBar::vfunction43( tPoint pt )
 	}
 	vfunction55( value );
 }
+
+// FUNCTION: STARFLEETOP 0x004bfb4f
+void tDragBar::vfunction55( float value )
+{
+	float old = field_114;
+	vfunction51( value );
+	if ( field_114 != old && field_0x4 )
+	{
+		tMinMaxFloat *notifier = dynamic_cast<tMinMaxFloat *>( field_0x4 );
+		if (notifier)
+			notifier->vfunction3( value );
+	}
+}
