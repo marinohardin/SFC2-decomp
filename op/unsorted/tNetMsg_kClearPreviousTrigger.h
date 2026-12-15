@@ -6,12 +6,16 @@
 
 #include "Source/network/NetMsgClass.h"
 
-// mGetMap (0x00442ea9) returns the map at 0x00840a94. HYPOTHESIS: the fields and the size are
-// not known yet; the map's (size, offset) entries decide them, so none is declared and no size
-// is checked.
+// mGetMap (0x00442ea9) returns the map at 0x00840a94, whose entries are (size, offset):
+// 4@4. What each field means is not known; the types follow the sizes.
 struct tNetMsg_kClearPreviousTrigger: public tNetMsg
 {
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+
+	int field_0x4;
 };
+
+// The map ends at 0x8; the next 4-byte boundary is the object's size.
+typedef char tNetMsg_kClearPreviousTrigger_size_is_0x8[sizeof(tNetMsg_kClearPreviousTrigger) == 0x8 ? 1 : -1];
 
 #endif	// tNetMsg_kClearPreviousTrigger_h
