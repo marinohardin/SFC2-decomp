@@ -10066,7 +10066,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00551b5a	function	nStoredProcedureArguments::tAwardMedal::tAwardMedal	nStoredProcedureArguments::tAwardMedal				rtti
 0x00551b9b	function	nStoredProcedureArguments::tAwardMedal::~tAwardMedal	nStoredProcedureArguments::tAwardMedal				rtti
 0x00551bd6	function	fn_00551bd6	nStoredProcedureArguments::tMissionMatchEvent	?StreamOut@tMissionMatchEvent@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
-0x00551bf2	function	fn_00551bf2	nStoredProcedureArguments::tMissionMatchEvent				vtable
+0x00551bf2	function	fn_00551bf2	nStoredProcedureArguments::tMissionMatchEvent	?StreamIn@tMissionMatchEvent@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00551c51	function	nStoredProcedureArguments::tClearPreparedMissionsIDRequest::tClearPreparedMissionsIDResponse::tClearPreparedMissionsIDResponse	nStoredProcedureArguments::tClearPreparedMissionsIDRequest::tClearPreparedMissionsIDResponse				rtti
 0x00551c65	function	nStoredProcedureArguments::tClearPreparedMissionsIDRequest::tClearPreparedMissionsIDRequest	nStoredProcedureArguments::tClearPreparedMissionsIDRequest				rtti
 0x00551c9c	function	nStoredProcedureArguments::tClearPreparedMissionsIDRequest::scalar_deleting_destructor	nStoredProcedureArguments::tClearPreparedMissionsIDRequest				fid
