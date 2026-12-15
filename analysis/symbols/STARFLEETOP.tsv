@@ -9941,7 +9941,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054f6a1	function	nStoredProcedureArguments::tTurnRequest::tTurnRequest	nStoredProcedureArguments::tTurnRequest				rtti
 0x0054f705	function	nStoredProcedureArguments::tTurnRequest::tTurnRequest	nStoredProcedureArguments::tTurnRequest				rtti
 0x0054f76c	function	fn_0054f76c	nStoredProcedureArguments::tMetaMapDescStore	?StreamOut@tMetaMapDescStore@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
-0x0054f794	function	fn_0054f794	nStoredProcedureArguments::tMetaMapDescStore				vtable
+0x0054f794	function	fn_0054f794	nStoredProcedureArguments::tMetaMapDescStore	?StreamIn@tMetaMapDescStore@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0054f7dd	function	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionResponse::tAddPreparedMissionResponse	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionResponse				rtti
 0x0054f819	function	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionResponse::scalar_deleting_destructor	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionResponse				fid
 0x0054f835	function	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionResponse::~tAddPreparedMissionResponse	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionResponse				fid

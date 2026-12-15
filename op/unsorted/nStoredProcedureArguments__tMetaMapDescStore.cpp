@@ -1,4 +1,5 @@
 #include "unsorted/nStoredProcedureArguments__tMetaMapDescStore.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/Streamable.h"
 
@@ -16,4 +17,11 @@ void nStoredProcedureArguments::tMetaMapDescStore::StreamOut( nDataStore::tOutpu
 {
 	tRequestWithResponse::StreamOut( output );
 	output << field_18;
+}
+
+// FUNCTION: STARFLEETOP 0x0054f794
+void nStoredProcedureArguments::tMetaMapDescStore::StreamIn( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+	input >> field_18;
 }
