@@ -123,6 +123,7 @@ public:
 	virtual void vfunction10(const char *);    // +0x24
 	virtual void vfunction11();
 	virtual void vfunction12(int);    // +0x2c
+	virtual void vfunction13(int);    // +0x30
 };
 
 extern fn_00898c24_Object *g_p00898c24;
@@ -716,7 +717,7 @@ public:
 	virtual void vfunction8();
 	virtual void vfunction9();
 	virtual void vfunction10();
-	virtual void vfunction11();
+	virtual int vfunction11();
 	virtual int vfunction12();
 };
 
@@ -727,5 +728,14 @@ void tSfcApp3d::vfunction5()
 	tGLSurfMgr *mgr = ((tSWView3D *)m_field10)->mGetSurfMgr();
 	if (mgr != 0) {
 		g_p00898c24->vfunction12(mgr->vfunction12());
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0040b50e
+void tSfcApp3d::vfunction6()
+{
+	tGLSurfMgr *mgr = ((tSWView3D *)m_field10)->mGetSurfMgr();
+	if (mgr != 0) {
+		g_p00898c24->vfunction13(mgr->vfunction11());
 	}
 }

@@ -323,7 +323,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040b4bf	function	tGLPixFmt::~tGLPixFmt	tGLPixFmt	??1tGLPixFmt@@UAE@XZ	claim		claim
 0x0040b4c6	function	tGLPixFmt::scalar_deleting_destructor	tGLPixFmt	??_GtGLPixFmt@@UAEPAXI@Z	claim		rtti
 0x0040b4e3	function	fn_0040b4e3	tSfcApp3d	?vfunction5@tSfcApp3d@@UAEXXZ	claim		vtable
-0x0040b50e	function	fn_0040b50e	tSfcApp3d				vtable
+0x0040b50e	function	fn_0040b50e	tSfcApp3d	?vfunction6@tSfcApp3d@@UAEXXZ	claim		vtable
 0x0040b539	function	fn_0040b539					none
 0x0040b5b5	function	fn_0040b5b5	tSfcApp3d				vtable
 0x0040b5d7	function	fn_0040b5d7	tSfcApp3d				vtable
