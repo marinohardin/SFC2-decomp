@@ -3,19 +3,19 @@
 
 #include "unsorted/tApp3dBase.h"
 
-// HYPOTHESIS: only the members and the virtual this unit uses; names and types follow from the
-// tView3D calls that take them. The earlier virtual slots are not declared.
-class tPrimitiveSphere
-{
-public:
-	virtual void vfunction4(tView3D *view);
+#include "unsorted/tPrimitiveSphere.h"
+// The class is in unsorted/tPrimitiveSphere.h; empty lines keep the line numbers.
 
-	tPoint3		*field_0x04;    // vertices, count in field_0x08
-	int			field_0x08;
-	int			field_0x0c;
-	void		**field_0x10;
-	int			field_0x14;     // passed by address to the view's vfunction80
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0040d58f
 void tPrimitiveSphere::vfunction4(tView3D *view)
