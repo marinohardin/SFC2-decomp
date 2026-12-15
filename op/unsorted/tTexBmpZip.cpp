@@ -4,14 +4,14 @@
 
 tBasicFile *_NewBasicFileZip( tZipInfoMgr *zipInfoMgr );
 
-// HYPOTHESIS: tTexBmpZip derives from tTexBmp and keeps the zip directory right after it.
-class tTexBmpZip : public tTexBmp
-{
-public:
-	virtual tBasicFile	*vfunction1( void );
+#include "unsorted/tTexBmpZip.h"
+// The class is in unsorted/tTexBmpZip.h; empty lines keep the line numbers.
 
-	tZipInfoMgr		*field_144;
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0040c7e7
 tBasicFile *tTexBmpZip::vfunction1( void )
