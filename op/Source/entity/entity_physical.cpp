@@ -165,16 +165,16 @@ extern int gValue_0090bf1c;
 
 
 
-// HYPOTHESIS: the fields, from what 0x00413541 stores into them.
-struct tNetMsg_kDamage: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
-	short fDirection;
-	unsigned short fAmount;
-	int fSeed;
-	unsigned char fFlags;
-	int fID;
-};
+// tNetMsg_kDamage is in Source/entity/tNetMsg_kDamage.h; empty lines keep the line numbers.
+#include "Source/entity/tNetMsg_kDamage.h"
+
+
+
+
+
+
+
+
 // HYPOTHESIS: the field, from what 0x00413541 stores into it.
 struct tNetMsg_kAIChangeTeamRelationshipToWar: public tNetMsg
 {
