@@ -18,6 +18,12 @@ bool tFx_Base::vfunction9()
 	return field_0c == 0;
 }
 
+// FUNCTION: STARFLEETOP 0x004ec3e0
+void tFx_Base::vfunction10()
+{
+	field_0c = 1;
+}
+
 // FUNCTION: STARFLEETOP 0x004ec5c3
 void tFx_ADDBlast::vfunction13()
 {
