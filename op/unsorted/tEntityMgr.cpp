@@ -295,12 +295,11 @@ public:
     virtual void vfunction23();
     virtual void vfunction24();
     virtual void vfunction25(tID aContactID);
-
-    // HYPOTHESIS: offsets 0x00423b3b adds to the entity's current and last
-    // positions before sweeping it.
-    tPoint3 fn_004130d0();
-    tPoint3 fn_004130f1();
 };
+
+
+
+
 
 extern tObject_008f5170 gObject_008f5170;
 
@@ -693,13 +692,13 @@ iTruth tEntityMgr::mDetectCollision(tEntity *pEntity1, tEntity *pEntity2, iTruth
     tPoint3 last2 = pEntity2->fLastPos;
 
     tEntity *pOwner1 = fn_004249c0(pEntity1);
-    tObject_00423a6a_entity *pObject1 = fn_00424a24(pEntity1);
+    tPhysicalEntity *pObject1 = (tPhysicalEntity *)fn_00424a24(pEntity1);
     if (pObject1 != NULL) {
         curr1 += pObject1->fn_004130d0();
         last1 += pObject1->fn_004130f1();
     }
     tEntity *pOwner2 = fn_004249c0(pEntity2);
-    tObject_00423a6a_entity *pObject2 = fn_00424a24(pEntity2);
+    tPhysicalEntity *pObject2 = (tPhysicalEntity *)fn_00424a24(pEntity2);
     if (pObject2 != NULL) {
         curr2 += pObject2->fn_004130d0();
         last2 += pObject2->fn_004130f1();
@@ -765,11 +764,14 @@ iTruth tEntityMgr::mDetectCollision(tEntity *pEntity1, tEntity *pEntity2, iTruth
     }
     float longest = length2 >= length1 ? length2 : length1;
     float stepSize = (radius1 <= radius2 ? radius1 : radius2) * 0.5f;
-    // HYPOTHESIS: the original writes the division twice (it keeps both
-    // operands on the FPU stack across it). It also stores the quotient to
-    // steps before the comparison, which this form does not reproduce.
-    float steps = longest / stepSize < 1.0f ? 1.0f : longest / stepSize;
-    float fraction = 1.0f / steps;
+    // HYPOTHESIS: the original stores the quotient to steps before the
+    // comparison and keeps both operands on the FPU stack across the
+    // division; this form gets the store but not the operands.
+    float steps;
+    longest = steps = longest / stepSize;
+    if (longest < 1.0f)
+        longest = steps = 1.0f;
+    float fraction = 1.0f / longest;
     tPoint3 step1 = path1 * (fraction * length1);
     tPoint3 step2 = path2 * (fraction * length2);
     float reach = radius2 + radius1;
@@ -827,13 +829,13 @@ iTruth tEntityMgr::mDetectProximityCollision(tEntity *pEntity1, tEntity *pEntity
     tPoint3 last2 = pEntity2->fLastPos;
 
     tEntity *pOwner1 = fn_004249c0(pEntity1);
-    tObject_00423a6a_entity *pObject1 = fn_00424a24(pEntity1);
+    tPhysicalEntity *pObject1 = (tPhysicalEntity *)fn_00424a24(pEntity1);
     if (pObject1 != NULL) {
         curr1 += pObject1->fn_004130d0();
         last1 += pObject1->fn_004130f1();
     }
     tEntity *pOwner2 = fn_004249c0(pEntity2);
-    tObject_00423a6a_entity *pObject2 = fn_00424a24(pEntity2);
+    tPhysicalEntity *pObject2 = (tPhysicalEntity *)fn_00424a24(pEntity2);
     if (pObject2 != NULL) {
         curr2 += pObject2->fn_004130d0();
         last2 += pObject2->fn_004130f1();
