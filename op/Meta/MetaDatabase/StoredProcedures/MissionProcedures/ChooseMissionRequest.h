@@ -34,6 +34,9 @@ namespace nStoredProcedureArguments
 			// 0x0054fc8b (ret 8): the string copied into +0xc, the flag into +0x1c.
 			tMissionSelection( const std::string& name, bool flag );
 			virtual ~tMissionSelection();
+			// MATCH-ONLY: the compiler's implicit copy constructor (0x0055021b, used by the
+			// selections vector), written out so that it can carry its address.
+			tMissionSelection( const tMissionSelection& other );
 
 			virtual void StreamOut( nDataStore::tOutput& output ) const;
 			virtual void StreamIn( nDataStore::tInput& input );
@@ -54,7 +57,7 @@ namespace nStoredProcedureArguments
 			tChooseMissionResponse( const tChooseMissionRequest* pRequest );
 			// 0x0054fdcd (ret 0x1c).
 			tChooseMissionResponse( int32u param_1, nDatabase::tID id, bool flag, const tChooseMissionRequest* pRequest );
-			virtual ~tChooseMissionResponse();
+			// No destructor is declared: 0x0054fd98 stores no vtable, as VC6's implicit one.
 
 			virtual void StreamOut( nDataStore::tOutput& output ) const;
 			virtual void StreamIn( nDataStore::tInput& input );

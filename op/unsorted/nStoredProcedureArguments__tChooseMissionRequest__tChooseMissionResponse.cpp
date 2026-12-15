@@ -1,6 +1,43 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tChooseMissionRequest__tChooseMissionResponse.cpp
-// Functions: 0x0054fd38 to 0x0054fe6f, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	nStoredProcedureArguments__tChooseMissionRequest__tChooseMissionResponse.cpp
+//
+//	The response to a choose mission request (original file unknown).
+//
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ChooseMissionRequest.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DateAndTime.h"
+
+using namespace nStoredProcedureArguments;
+
+// The constructor's definition is what makes this unit emit the class's vtable and implicit
+// destructor.
+// HYPOTHESIS: tResponse's argument type is not known.
+// FUNCTION: STARFLEETOP 0x0054fd38
+tChooseMissionRequest::tChooseMissionResponse::tChooseMissionResponse( const tChooseMissionRequest* pRequest )
+	: nSwitch::tResponse( (int32) pRequest ),
+	  field_10( -1 ),
+	  field_24( true )
+{
+}
+
+// The implicit destructor: the original's stores no vtable, so the class declares none.
+// FUNCTION: STARFLEETOP 0x0054fd98 ??1tChooseMissionResponse@tChooseMissionRequest@nStoredProcedureArguments@@UAE@XZ
+
+// HYPOTHESIS: the parameters' names and meanings; the last is the request answered, as above.
+// FUNCTION: STARFLEETOP 0x0054fdcd
+tChooseMissionRequest::tChooseMissionResponse::tChooseMissionResponse( int32u param_1, nDatabase::tID id, bool flag, const tChooseMissionRequest* pRequest )
+	: nSwitch::tResponse( (int32) pRequest ),
+	  field_10( param_1 ),
+	  field_14( id ),
+	  field_24( flag )
+{
+}
+
+// HYPOTHESIS: the first call is the base's stream function, which the exe holds as
+// tDateAndTime::StreamOut (identical code), as for the other responses.
+// FUNCTION: STARFLEETOP 0x0054fe2e
+void tChooseMissionRequest::tChooseMissionResponse::StreamOut( nDataStore::tOutput& output ) const
+{
+	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
+
+	output << field_10 << field_14 << field_24;
+}

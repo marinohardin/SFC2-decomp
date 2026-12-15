@@ -1,6 +1,13 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tMetaMapMoveRequest__tMetaMapMoveResponse.cpp
-// Functions: 0x0054dcf0 to 0x0054deab, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/nStoredProcedureArguments__tMetaMapMoveRequest.h"
+
+namespace nStoredProcedureArguments
+{
+
+// MATCH-ONLY: the class's implicit destructor (0x0054dd83, unclaimed: it stores no vtable
+// pointer), written out for its deleting one.
+// FUNCTION: STARFLEETOP 0x0054dd67
+tMetaMapMoveRequest::tMetaMapMoveResponse::~tMetaMapMoveResponse()
+{
+}
+
+}
