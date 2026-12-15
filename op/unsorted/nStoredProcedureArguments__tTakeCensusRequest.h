@@ -11,10 +11,8 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tAddressMgr.h"
 
-namespace nStoredProcedureArguments
-{
-    // Name from the exe's RTTI; 0x1c bytes in 0x005b48c5's frame.
-    class tTakeCensusRequest : public nSwitch::tRequestWithResponse
+// Name from the exe's RTTI; 0x1c bytes in 0x005b48c5's frame.
+namespace nStoredProcedureArguments { class tTakeCensusRequest : public nSwitch::tRequestWithResponse
     {
     public:
         // HYPOTHESIS: the parameters' meanings are not recovered.
