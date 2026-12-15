@@ -15,6 +15,14 @@
 
 
 
+// FUNCTION: STARFLEETOP 0x0050408d
+tFx_Probe::tFx_Probe()
+	: field_40(this)
+{
+	field_80 = 0;
+	field_3c = 1;
+}
+
 // FUNCTION: STARFLEETOP 0x005040b3
 bool tFx_Disruptor::vfunction9()
 {

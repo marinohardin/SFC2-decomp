@@ -23,7 +23,7 @@ public:
 class tProbeHead : public tProbeHeadBase
 {
 public:
-	tProbeHead(void* a);
+	tProbeHead(void* a) throw();	// MATCH-ONLY: without throw() the owner's constructor gets an EH frame the original lacks
 	virtual void vfunction2();
 	virtual float vfunction3();	// 0x00503ef3: returns 0.25
 	virtual float vfunction4();	// 0x00503ef3

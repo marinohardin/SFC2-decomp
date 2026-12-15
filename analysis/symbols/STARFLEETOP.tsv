@@ -640,9 +640,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00410c3c	function	tEntity_Astral_Sun::scalar_deleting_destructor	tEntity_Astral_Sun				rtti
 0x00410c58	function	tEntity_Astral::~tEntity_Astral	tEntity_Astral				rtti
 0x00410c63	function	fn_00410c63	tEntity_Astral_Sun				vtable
-0x00410c8f	function	fn_00410c8f	tEntity_Astral_Sun				vtable
-0x00410cea	function	fn_00410cea	tEntity_Astral_Hypermass				vtable
-0x00410d7e	function	fn_00410d7e	tEntity_Astral_Sun				vtable
+0x00410c8f	function	fn_00410c8f	tEntity_Astral_Sun	?vfunction11@tEntity_Astral_Sun@@UAEXAAVtSFCStream@@K@Z	claim		vtable
+0x00410cea	function	fn_00410cea	tEntity_Astral_Hypermass	?vfunction25@tEntity_Astral_Hypermass@@UAEXJ@Z	claim		vtable
+0x00410d7e	function	fn_00410d7e	tEntity_Astral_Sun	?vfunction67@tEntity_Astral_Sun@@UAEXPAVtEntity_Astral@@@Z	claim		vtable
 0x00410dc1	function	fn_00410dc1					none
 0x00410fc6	function	fn_00410fc6					none
 0x00410fda	function	fn_00410fda					none
@@ -662,7 +662,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041163c	function	fn_0041163c	tEntity_Astral_WormHole	?vfunction18@tEntity_Astral_WormHole@@UAEHXZ	claim		none
 0x00411640	function	tEntity_Astral_WormHole::scalar_deleting_destructor	tEntity_Astral_WormHole				rtti
 0x0041165c	function	tEntity_Astral_WormHole::~tEntity_Astral_WormHole	tEntity_Astral_WormHole				rtti
-0x004116af	function	fn_004116af	tEntity_Astral_Hypermass				vtable
+0x004116af	function	fn_004116af	tEntity_Astral_Hypermass	?vfunction3@tEntity_Astral_Hypermass@@UAEXXZ	claim		vtable
 0x004116cc	function	fn_004116cc	tEntity_Astral_WormHole				vtable
 0x00411790	function	fn_00411790	tPhysicalEntity	?vfunction41@tPhysicalEntity@@UAEXH@Z	claim		none
 0x004117a5	function	tEntity_Astral_Fissure::tEntity_Astral_Fissure	tEntity_Astral_Fissure	??0tEntity_Astral_Fissure@@QAE@XZ	claim		claim
@@ -679,7 +679,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00411995	function	fn_00411995	tEntity_Astral_Pulsar	?vfunction18@tEntity_Astral_Pulsar@@UAEHXZ	claim		none
 0x00411999	function	tEntity_Astral_Pulsar::scalar_deleting_destructor	tEntity_Astral_Pulsar				rtti
 0x004119b5	function	tEntity_Astral_Pulsar::~tEntity_Astral_Pulsar	tEntity_Astral_Pulsar				rtti
-0x00411a08	function	fn_00411a08	tEntity_Astral_Hypermass				vtable
+0x00411a08	function	fn_00411a08	tEntity_Astral_Hypermass	?vfunction26@tEntity_Astral_Hypermass@@UAEXFHHHH@Z	claim		vtable
 0x00411a0b	function	tEntity_Astral_Edge_O_Space::tEntity_Astral_Edge_O_Space	tEntity_Astral_Edge_O_Space	??0tEntity_Astral_Edge_O_Space@@QAE@XZ	claim		claim
 0x00411a3a	function	fn_00411a3a	tEntity_Astral_Edge_O_Space	?vfunction18@tEntity_Astral_Edge_O_Space@@UAEHXZ	claim		none
 0x00411a3e	function	fn_00411a3e	tEntity_Astral_Edge_O_Space	?vfunction68@tEntity_Astral_Edge_O_Space@@UAEXD@Z	claim		none
@@ -949,11 +949,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041b900	function	fn_0041b900	tEntity_ShipPiece				vtable
 0x0041ba0f	function	fn_0041ba0f	tEntity_ShipPiece	?vfunction3@tEntity_ShipPiece@@UAEXXZ	claim		none
 0x0041bab6	function	fn_0041bab6					none
-0x0041bb65	function	tEntity_Tractor::tEntity_Tractor	tEntity_Tractor	??0tEntity_Tractor@@QAE@JJ@Z	callers		rtti
+0x0041bb65	function	tEntity_Tractor::tEntity_Tractor	tEntity_Tractor	??0tEntity_Tractor@@QAE@JJ@Z	claim		rtti
 0x0041bbbf	function	fn_0041bbbf	tEntity_Tractor	?vfunction18@tEntity_Tractor@@UAEHXZ	claim		none
 0x0041bbc3	function	tEntity_Tractor::scalar_deleting_destructor	tEntity_Tractor	??_GtEntity_Tractor@@UAEPAXI@Z	claim		rtti
 0x0041bbdf	function	tEntity_Tractor::~tEntity_Tractor	tEntity_Tractor	??1tEntity_Tractor@@UAE@XZ	claim		claim
-0x0041bc2c	function	fn_0041bc2c	tEntity_Tractor				vtable
+0x0041bc2c	function	fn_0041bc2c	tEntity_Tractor	?vfunction11@tEntity_Tractor@@UAEXAAVtSFCStream@@K@Z	claim		vtable
 0x0041bc90	function	fn_0041bc90	tEntity_Tractor				vtable
 0x0041beee	function	tEntity_Transporter::tEntity_Transporter	tEntity_Transporter				rtti
 0x0041bf64	function	fn_0041bf64	tEntity_Transporter	?vfunction18@tEntity_Transporter@@UAEHXZ	claim		none
@@ -991,17 +991,17 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041d4db	function	tEntity_PPDFire::~tEntity_PPDFire	tEntity_PPDFire				rtti
 0x0041d5be	function	fn_0041d5be	tEntity_PPDFire	?vfunction11@tEntity_PPDFire@@UAEXAAVtSFCStream@@K@Z	claim		none
 0x0041d5f9	function	fn_0041d5f9	tEntity_PPDFire	?vfunction21@tEntity_PPDFire@@UAEHXZ	claim		none
-0x0041d5fd	function	fn_0041d5fd	tEntity_PPDFire				vtable
+0x0041d5fd	function	fn_0041d5fd	tEntity_PPDFire	?vfunction22@tEntity_PPDFire@@UAEXIPAX@Z	claim		vtable
 0x0041d6bf	function	fn_0041d6bf	tEntity_PPDFire				vtable
 0x0041dbc5	function	tEntity_ESG::tEntity_ESG	tEntity_ESG	??0tEntity_ESG@@QAE@XZ	claim		claim
 0x0041dbed	function	fn_0041dbed	tEntity_ESG	?vfunction26@tEntity_ESG@@UAEXFHHHH@Z	claim		none
 0x0041dbf0	function	fn_0041dbf0	tEntity_ESG	?vfunction18@tEntity_ESG@@UAEHXZ	claim		none
 0x0041dbf4	function	tEntity_ESG::scalar_deleting_destructor	tEntity_ESG				rtti
 0x0041dc10	function	tEntity_ESG::~tEntity_ESG	tEntity_ESG				rtti
-0x0041dc7c	function	fn_0041dc7c	tEntity_ESG				vtable
+0x0041dc7c	function	fn_0041dc7c	tEntity_ESG	?vfunction5@tEntity_ESG@@UAEXXZ	claim		vtable
 0x0041dccf	function	fn_0041dccf	tEntity_ESG				vtable
 0x0041dd82	function	fn_0041dd82	tEntity_ESG	?vfunction11@tEntity_ESG@@UAEXAAVtSFCStream@@K@Z	claim		none
-0x0041ddbd	function	fn_0041ddbd	tEntity_ESG				vtable
+0x0041ddbd	function	fn_0041ddbd	tEntity_ESG	?vfunction71@tEntity_ESG@@UAEXXZ	claim		vtable
 0x0041de27	function	fn_0041de27	tEntity_ESG				vtable
 0x0041dea0	function	fn_0041dea0	tEntity_ESG				vtable
 0x0041df7a	function	fn_0041df7a	tEntity_ESG				vtable
@@ -6408,9 +6408,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d7099	function	fn_004d7099		?fn_004d7099@fn_004d703f_Array@@QAEEM@Z	claim		none
 0x004d70ce	function	fn_004d70ce		?fn_004d70ce@fn_004d703f_Array@@QAEME@Z	claim		none
 0x004d70eb	function	tBaseWeapon::tBaseWeapon	tBaseWeapon	??0tBaseWeapon@@QAE@H@Z	callers		rtti
-0x004d7270	function	fn_004d7270	tBaseWeapon				vtable
+0x004d7270	function	fn_004d7270	tBaseWeapon	?vfunction51@tBaseWeapon@@UAEXXZ	claim		vtable
 0x004d7292	function	fn_004d7292	tBaseWeapon	?vfunction52@tBaseWeapon@@UAEXXZ	claim		none
-0x004d72b4	function	fn_004d72b4	tBaseWeapon				vtable
+0x004d72b4	function	fn_004d72b4	tBaseWeapon	?vfunction53@tBaseWeapon@@UAEXH@Z	claim		vtable
 0x004d72dc	function	fn_004d72dc	tBaseWeapon	?vfunction54@tBaseWeapon@@UAEXH@Z	claim		none
 0x004d7304	function	fn_004d7304	tBaseWeapon	?vfunction108@tBaseWeapon@@UAEHXZ	claim		none
 0x004d730c	function	fn_004d730c	tBaseWeapon	?vfunction109@tBaseWeapon@@UAEMXZ	claim		none
@@ -7570,7 +7570,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00504078	function	fn_00504078	t3DVisual	?vfunction26@t3DVisual@@QAEMXZ	claim		none
 0x0050407f	function	fn_0050407f	tProbeHead				vtable
 0x00504086	function	fn_00504086	tProbeHead				vtable
-0x0050408d	function	tFx_Probe::tFx_Probe	tFx_Probe				rtti
+0x0050408d	function	tFx_Probe::tFx_Probe	tFx_Probe	??0tFx_Probe@@QAE@XZ	claim		rtti
 0x005040b3	function	fn_005040b3	tFx_Disruptor	?vfunction9@tFx_Disruptor@@UAE_NXZ	claim		none
 0x005040b7	function	fn_005040b7	tFx_Drone	?vfunction12@tFx_Drone@@UAEXABUtPoint3@@0M@Z	claim		none
 0x005040f4	function	tFx_Probe::scalar_deleting_destructor	tFx_Probe	??_GtFx_Probe@@UAEPAXI@Z	claim		rtti

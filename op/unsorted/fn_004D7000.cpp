@@ -55,6 +55,20 @@ float fn_004d703f_Array::fn_004d70ce(unsigned char index)
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/tIndividualShipSystem.h"
 
+// FUNCTION: STARFLEETOP 0x004d7270
+void tBaseWeapon::vfunction51()
+{
+    ((tRepairableShipSystem *)this)->tRepairableShipSystem::vfunction51();
+    if (field_10 <= 0)
+    {
+        vfunction100();
+    }
+    else
+    {
+        vfunction102();
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x004d7292
 void tBaseWeapon::vfunction52()
 {
@@ -62,6 +76,20 @@ void tBaseWeapon::vfunction52()
     if (vfunction106())
     {
         vfunction62();
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x004d72b4
+void tBaseWeapon::vfunction53(int param_1)
+{
+    ((tRepairableShipSystem *)this)->tRepairableShipSystem::vfunction53(param_1);
+    if (field_10 <= 0)
+    {
+        vfunction100();
+    }
+    else
+    {
+        vfunction102();
     }
 }
 
