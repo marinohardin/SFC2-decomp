@@ -17,7 +17,8 @@ class tSFCPushBtn : public tPushBtn
 {
 public:
 	tSFCPushBtn();	// 0x004c9f5a
-	virtual ~tSFCPushBtn();	// 0x004ca006; the deleting form is 0x004c9fea
+	// No destructor is declared: the original's (0x004ca006) stores no vtable, as only VC6's
+	// implicit one does. The deleting form is 0x004c9fea.
 	// 0x004cc7d1 (ret 4): tObjBase's slot 7 (0x0067d040) with the area, then field_178 draws
 	// (0x004cca05) with the surface at +0x14, the area, the rectangle at +0x34 and the state
 	// at +0x70.

@@ -5818,7 +5818,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c9f5a	function	tSFCPushBtn::tSFCPushBtn	tSFCPushBtn				rtti
 0x004c9f9e	function	tFlashButton::~tFlashButton	tFlashButton				rtti
 0x004c9fea	function	tSFCPushBtn::scalar_deleting_destructor	tSFCPushBtn				fid
-0x004ca006	function	tSFCPushBtn::~tSFCPushBtn	tSFCPushBtn				fid
+0x004ca006	function	tSFCPushBtn::~tSFCPushBtn	tSFCPushBtn	??1tSFCPushBtn@@UAE@XZ	claim		fid
 0x004ca03e	function	fn_004ca03e		?fn_004ca03e@@YAPAVtFlashVarButton@@XZ	claim		none
 0x004ca073	function	tFlashVarButton::tFlashVarButton	tFlashVarButton	??0tFlashVarButton@@QAE@XZ	callers		rtti
 0x004ca0bc	function	tFlashVarButton::scalar_deleting_destructor	tFlashVarButton				rtti
