@@ -1742,7 +1742,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00433e51	function	fn_00433e51					none
 0x00433eb7	function	fn_00433eb7					none
 0x00433f3e	function	fn_00433f3e					none
-0x00433f49	function	fn_00433f49	tNetControl				vtable
+0x00433f49	function	fn_00433f49	tNetControl	?fn_00433f49@tNetControl@@QAEXI@Z	claim		vtable
 0x00433f5c	function	fn_00433f5c					none
 0x00433fca	function	fn_00433fca					none
 0x00433fdc	function	fn_00433fdc					none
