@@ -2037,7 +2037,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00436eaf	function	fn_00436eaf	tAuxilliaryControlSystem				vtable
 0x00436f12	function	fn_00436f12	tBridgeGroupSystem	?vfunction17@tBridgeGroupSystem@@UAEHXZ	claim		none
 0x00436f3e	function	tBridgeGroupSystem::tBridgeGroupSystem	tBridgeGroupSystem				rtti
-0x00437142	function	fn_00437142	tIndividualShipSystem				vtable
+0x00437142	function	fn_00437142	tIndividualShipSystem	?vfunction9@tIndividualShipSystem@@UAEHXZ	claim		vtable
 0x00437149	function	fn_00437149	tIndividualShipSystem				vtable
 0x00437153	function	tIndividualShipSystemList::tIndividualShipSystemList	tIndividualShipSystemList	??0tIndividualShipSystemList@@QAE@XZ	callers		rtti
 0x004373f7	function	fn_004373f7	tIndividualShipSystemList				vtable
@@ -2198,7 +2198,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043c6cb	function	fn_0043c6cb					none
 0x0043c6d6	function	tNetMsg_kMoveInDirection::tNetMsg_kMoveInDirection_Constructor_or_Destructor	tNetMsg_kMoveInDirection				rtti
 0x0043c722	function	tNetMsg_kEnableShipModeChange::~tNetMsg_kEnableShipModeChange	tNetMsg_kEnableShipModeChange				rtti
-0x0043c783	function	fn_0043c783	tScienceOfficerSystem	?fn_0043c783@tScienceOfficerSystem@@UAEMXZ	claim		none
+0x0043c783	function	fn_0043c783	tScienceOfficerSystem	?vfunction72@tScienceOfficerSystem@@UAEMXZ	claim		none
 0x0043c798	function	fn_0043c798	tScienceOfficerSystem	?fn_0043c798@tScienceOfficerSystem@@QAEHXZ	claim		none
 0x0043c79f	function	fn_0043c79f	tScienceOfficerSystem	?fn_0043c79f@tScienceOfficerSystem@@QAEXH@Z	claim		none
 0x0043c7ac	function	fn_0043c7ac	tScienceOfficerSystem				vtable
@@ -2481,7 +2481,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00444eef	function	fn_00444eef	tShipSystemsFighter				vtable
 0x00444fea	function	fn_00444fea	tShipSystemsFighter				vtable
 0x00445039	function	fn_00445039	tShipSystemsFighter	?vfunction110@tShipSystemsFighter@@UAEMHH@Z	claim		none
-0x00445042	function	fn_00445042	tShipSystemsFighter	?vfunction112@tShipSystemsFighter@@UAEXHH@Z	claim		none
+0x00445042	function	fn_00445042	tShipSystemsFighter	?vfunction112@tShipSystemsFighter@@UAEHHH@Z	claim		none
 0x00445069	function	fn_00445069	tShipSystemsFighter	?vfunction113@tShipSystemsFighter@@UAEMXZ	claim		none
 0x0044506d	function	fn_0044506d	tShipSystemsFighter	?vfunction114@tShipSystemsFighter@@UAEXM@Z	claim		none
 0x00445081	function	fn_00445081	tShipSystemsFighter	?vfunction115@tShipSystemsFighter@@UAEXM@Z	claim		none
@@ -2736,7 +2736,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044cec6	function	fn_0044cec6	tShipSystemsExt	?vfunction109@tShipSystemsExt@@UAEMMH@Z	claim		none
 0x0044cf43	function	fn_0044cf43	tShipSystemsExt	?vfunction110@tShipSystemsExt@@UAEMHH@Z	claim		none
 0x0044cf69	function	fn_0044cf69	tShipSystemsExt	?vfunction111@tShipSystemsExt@@UAEXH@Z	claim		none
-0x0044cf83	function	fn_0044cf83	tShipSystemsExt	?vfunction112@tShipSystemsExt@@UAEXHH@Z	claim		none
+0x0044cf83	function	fn_0044cf83	tShipSystemsExt	?vfunction112@tShipSystemsExt@@UAEHHH@Z	claim		none
 0x0044cfa1	function	fn_0044cfa1	tShipSystemsExt	?vfunction39@tShipSystemsExt@@UAEXXZ	claim		none
 0x0044cfc2	function	fn_0044cfc2		?FUN_0044cfc2@@YGXHHD@Z	claim		none
 0x0044d272	function	fn_0044d272					none

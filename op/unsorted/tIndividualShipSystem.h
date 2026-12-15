@@ -245,7 +245,7 @@ public:
     virtual void vfunction6(tListMember *aMember);
     virtual void vfunction7(tListMember *aMember);
     virtual void vfunction8();
-    virtual void vfunction9();
+    virtual int vfunction9();
     // HYPOTHESIS: slot 9 returns an int; tShuttleBaySystem's 0x0044edc8 tests it for > 0.
     virtual int vfunction10();
     virtual int vfunction11();
@@ -472,5 +472,11 @@ public:
     int field_74;
     int field_78;
 };
+
+// FUNCTION: STARFLEETOP 0x00437142
+inline int tIndividualShipSystem::vfunction9()
+{
+    return field_10 >> 7;
+}
 
 #endif
