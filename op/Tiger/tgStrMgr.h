@@ -3,7 +3,7 @@
 #ifndef TGSTRMGR_H
 #define TGSTRMGR_H
 
-#include "Tiger/tpart.h"
+#include "Tiger/tStrManagerPart.h"
 #include "Tiger/tstring.h"
 #include <map>
 #include <vector>
@@ -61,12 +61,13 @@ class tStrMgrCore
 		unsigned char			fn_00627200_throwOnMiss;	// HYPOTHESIS: byte flag at +0x40; set, a failed lookup throws
 };
 
-// HYPOTHESIS: tgStrManager derives from tPart, and mDone is its first own virtual (vtable
-// slot 6, the order of the class's methods in the exe's symbols). Its methods forward to an
-// embedded tStrMgrCore at offset 0xc, right after tPart; the member's name is not known.
-class tgStrManager : public tPart
+// tgStrManager derives from tStrManagerPart: its constructor stores that class's vtable
+// (0x007992e8) after tPart's constructor. Its methods forward to an embedded tStrMgrCore at
+// offset 0xc, right after tPart; the member's name is not known.
+class tgStrManager : public tStrManagerPart
 {
 	public:
+					tgStrManager();
 		virtual		~tgStrManager();
 		virtual		void	mDeactivate	( void );
 		virtual		void	mDone		( void );

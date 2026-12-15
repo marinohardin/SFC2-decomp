@@ -1,6 +1,18 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tShuttleConvertToSuicide.cpp
-// Functions: 0x004aa3b1 to 0x004aa48c, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tShuttleConversionBase.h"
+#include "unsorted/tEntityMgr.h"
+
+// FUNCTION: STARFLEETOP 0x004aa436
+void tShuttleConvertToSuicide::vfunction5()
+{
+	if( !field_14 )
+	{
+		tShuttleConversionBase::vfunction5();
+		tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f( field_0c );
+		if( ship )
+		{
+			tObject_0044715d_system *system = ship->field_0xad4->vfunction79();
+			if( system )
+				fn_0043d1b6( system );
+		}
+	}
+}

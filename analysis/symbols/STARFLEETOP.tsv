@@ -1912,7 +1912,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00435b3f	function	tgStrManager::~tgStrManager	tgStrManager	??1tgStrManager@@UAE@XZ	claim		claim
 0x00435b86	function	tgStrManager::scalar_deleting_destructor	tgStrManager	??_GtgStrManager@@UAEPAXI@Z	claim		rtti
 0x00435ba2	thunk	fn_00435ba2					none
-0x00435ba7	function	tgStrManager::tgStrManager	tgStrManager				rtti
+0x00435ba7	function	tgStrManager::tgStrManager	tgStrManager	??0tgStrManager@@QAE@XZ	claim		rtti
 0x00435be6	function	tStrManagerPart::scalar_deleting_destructor	tStrManagerPart				rtti
 0x00435c0f	function	fn_00435c0f					none
 0x00435c4c	function	tQueue<twQueueName>::~tQueue<twQueueName>	tQueue<twQueueName>				rtti
@@ -2221,7 +2221,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043d046	function	fn_0043d046	tWeaponsOfficerSystem	?fn_0043d046@tWeaponsOfficerSystem@@QAEXXZ	claim		none
 0x0043d064	function	fn_0043d064	tWeaponsOfficerSystem				vtable
 0x0043d192	function	fn_0043d192					none
-0x0043d1b6	function	fn_0043d1b6					none
+0x0043d1b6	function	fn_0043d1b6		?fn_0043d1b6@@YIXPAVtObject_0044715d_system@@@Z	add		none
 0x0043d1da	function	tNetMsg_kLayMine::~tNetMsg_kLayMine	tNetMsg_kLayMine				rtti
 0x0043d2e8	function	fn_0043d2e8					none
 0x0043d2ef	function	tValueI<tString>::tValueI<tString>	tValueI<tString>	??0?$tValueI@VtString@@@@QAE@XZ	add		rtti
@@ -2847,10 +2847,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00450f94	function	fn_00450f94	tDamageState				vtable
 0x00450fef	function	fn_00450fef	tDamageState				vtable
 0x00451045	function	fn_00451045					none
-0x004510de	function	tStoresState::tFighterInfo::tFighterInfo	tStoresState::tFighterInfo				rtti
+0x004510de	function	tStoresState::tFighterInfo::tFighterInfo	tStoresState::tFighterInfo	??0tFighterInfo@tStoresState@@QAE@XZ	claim		rtti
 0x00451123	function	tStoresState::tFighterInfo::scalar_deleting_destructor	tStoresState::tFighterInfo				rtti
-0x0045113f	function	tStoresState::tFighterInfo::~tFighterInfo	tStoresState::tFighterInfo				rtti
-0x00451176	function	tStoresState::tFighterInfo::tFighterInfo	tStoresState::tFighterInfo				rtti
+0x0045113f	function	tStoresState::tFighterInfo::~tFighterInfo	tStoresState::tFighterInfo	??1tFighterInfo@tStoresState@@UAE@XZ	claim		rtti
+0x00451176	function	tStoresState::tFighterInfo::tFighterInfo	tStoresState::tFighterInfo	??0tFighterInfo@tStoresState@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@K@Z	claim		rtti
 0x004511d6	function	tStoresState::tFighterInfo::StreamOut	tStoresState::tFighterInfo	?StreamOut@tFighterInfo@tStoresState@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x004511f0	function	tStoresState::tFighterInfo::StreamIn	tStoresState::tFighterInfo	?StreamIn@tFighterInfo@tStoresState@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x0045120b	function	tStoresState::tItemRates::tItemRates	tStoresState::tItemRates				rtti
@@ -3198,7 +3198,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045d8ca	function	fn_0045d8ca		?fn_0045d8ca@@YAPAXXZ	claim		none
 0x0045d908	function	fn_0045d908		?fn_0045d908@fn_0045d908_Object@@QAEXXZ	claim		none
 0x0045d942	function	fn_0045d942		?fn_0045d942@@YAXXZ	claim		none
-0x0045d95d	function	fn_0045d95d	tState_Campaign				vtable
+0x0045d95d	function	fn_0045d95d	tState_Campaign	?vfunction13@tState_Campaign@@UAEPADXZ	claim		vtable
 0x0045d963	function	fn_0045d963	tState_Campaign				vtable
 0x0045d9ee	function	fn_0045d9ee	tState_Campaign				vtable
 0x0045da31	function	fn_0045da31	tCampaignState	?vfunction4@tCampaignState@@UAE_NXZ	claim		none
@@ -3537,13 +3537,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046b421	function	tState_HotKeys::tState_HotKeys	tState_HotKeys	??0tState_HotKeys@@QAE@XZ	claim		claim
 0x0046b43a	function	fn_0046b43a					none
 0x0046b450	function	fn_0046b450					none
-0x0046b477	function	fn_0046b477	tState_Namespace_LoadSave::tState_Load				vtable
-0x0046b47d	function	fn_0046b47d	tState_Namespace_LoadSave::tState_Load				vtable
+0x0046b477	function	fn_0046b477	tState_Namespace_LoadSave::tState_Load	?vfunction13@tState_Load@tState_Namespace_LoadSave@@UAEPADXZ	claim		vtable
+0x0046b47d	function	fn_0046b47d	tState_Namespace_LoadSave::tState_Load	?vfunction2@tState_Load@tState_Namespace_LoadSave@@UAE_NXZ	claim		vtable
 0x0046b48b	function	fn_0046b48b	tState_Namespace_LoadSave::tState_Load				vtable
 0x0046b4d5	function	fn_0046b4d5	tState_Namespace_LoadSave::tState_Load				vtable
 0x0046b5e0	function	fn_0046b5e0					none
 0x0046b5ea	function	fn_0046b5ea					none
-0x0046b600	function	tState_Namespace_LoadSave::tState_Load::tState_Load	tState_Namespace_LoadSave::tState_Load				rtti
+0x0046b600	function	tState_Namespace_LoadSave::tState_Load::tState_Load	tState_Namespace_LoadSave::tState_Load	??0tState_Load@tState_Namespace_LoadSave@@QAE@XZ	claim		rtti
 0x0046b612	function	fn_0046b612		?fn_0046b612@@YAPAXXZ	claim		none
 0x0046b650	function	fn_0046b650		??0fn_0046b6ac_Object@@QAE@XZ	claim		none
 0x0046b6ac	function	fn_0046b6ac		??1fn_0046b6ac_Object@@QAE@XZ	claim		none
@@ -4500,7 +4500,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00494a1d	function	fn_00494a1d	tMultiHeavyPhotonPanel				vtable
 0x00494bc4	function	fn_00494bc4	tMultiHeavyDisruptorPanel				vtable
 0x00494c5e	function	fn_00494c5e	tMultiHeavyDisruptorPanel				vtable
-0x00494c90	function	fn_00494c90	tMultiHeavyDisruptorPanel				vtable
+0x00494c90	function	fn_00494c90	tMultiHeavyDisruptorPanel	?vfunction7@tMultiHeavyDisruptorPanel@@UAEXXZ	claim		vtable
 0x00494cb4	function	fn_00494cb4	tMultiHeavyDisruptorPanel				vtable
 0x00494df3	function	fn_00494df3	tMultiPhaserAPanel				vtable
 0x00494e8c	function	fn_00494e8c	tMultiPhaserAPanel				vtable
@@ -4873,7 +4873,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004aa2ac	function	fn_004aa2ac					none
 0x004aa3b1	function	fn_004aa3b1	tShuttleConvertToSuicide				vtable
 0x004aa3f3	function	fn_004aa3f3	tShuttleConvertToSuicide				vtable
-0x004aa436	function	fn_004aa436	tShuttleConvertToSuicide				vtable
+0x004aa436	function	fn_004aa436	tShuttleConvertToSuicide	?vfunction5@tShuttleConvertToSuicide@@UAEXXZ	claim		vtable
 0x004aa470	function	tShuttleConvertToSuicide::scalar_deleting_destructor	tShuttleConvertToSuicide				rtti
 0x004aa48c	function	tShuttleConvertToSuicide::~tShuttleConvertToSuicide	tShuttleConvertToSuicide				rtti
 0x004aa497	function	fn_004aa497	tShuttleConvertToScatterPack				vtable
@@ -4936,16 +4936,16 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004adfa8	function	fn_004adfa8	tState_Namespace_Tactical::tCamera_CenteredShip	?vfunction4@tCamera_CenteredShip@tState_Namespace_Tactical@@UAEXM@Z	claim		none
 0x004adfb5	function	fn_004adfb5	tState_Namespace_Tactical::tCamera_CenteredShip	?vfunction5@tCamera_CenteredShip@tState_Namespace_Tactical@@UAEXM@Z	claim		none
 0x004ae014	function	fn_004ae014	tState_Namespace_Tactical::tCamera_CenteredShip	?vfunction6@tCamera_CenteredShip@tState_Namespace_Tactical@@UAEXM@Z	claim		none
-0x004ae067	function	fn_004ae067	tState_Namespace_Tactical::tCamera_TopDownAutoZoom				vtable
+0x004ae067	function	fn_004ae067	tState_Namespace_Tactical::tCamera_TopDownAutoZoom	?vfunction2@tCamera_TopDownAutoZoom@tState_Namespace_Tactical@@UAEXXZ	claim		vtable
 0x004ae097	function	fn_004ae097	tState_Namespace_Tactical::tCamera_TopDownAutoZoom				vtable
-0x004ae387	function	fn_004ae387	tState_Namespace_Tactical::tCamera_TopDownAutoZoom				vtable
+0x004ae387	function	fn_004ae387	tState_Namespace_Tactical::tCamera_TopDownAutoZoom	?vfunction4@tCamera_TopDownAutoZoom@tState_Namespace_Tactical@@UAEXM@Z	claim		vtable
 0x004ae39a	function	fn_004ae39a	tState_Namespace_Tactical::tCamera_TopDownAutoZoom				vtable
 0x004ae497	function	fn_004ae497					none
-0x004ae577	function	fn_004ae577	tState_Namespace_Tactical::tCamera_OverTheShoulder				vtable
+0x004ae577	function	fn_004ae577	tState_Namespace_Tactical::tCamera_OverTheShoulder	?vfunction2@tCamera_OverTheShoulder@tState_Namespace_Tactical@@UAEXXZ	claim		vtable
 0x004ae5ae	function	fn_004ae5ae	tState_Namespace_Tactical::tCamera_OverTheShoulder				vtable
 0x004aeaf5	function	fn_004aeaf5	tState_Namespace_Tactical::tCamera_OverTheShoulder				vtable
 0x004aeb67	function	fn_004aeb67	tState_Namespace_Tactical::tCamera_OverTheShoulder				vtable
-0x004aebc0	function	fn_004aebc0	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder				vtable
+0x004aebc0	function	fn_004aebc0	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder	?vfunction2@tCamera_ReverseOverTheShoulder@tState_Namespace_Tactical@@UAEXXZ	claim		vtable
 0x004aebea	function	fn_004aebea	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder				vtable
 0x004aef09	function	fn_004aef09	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder				vtable
 0x004aef7b	function	fn_004aef7b	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder				vtable
@@ -5568,7 +5568,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c4d90	function	tHelpMgr_SFC::~tHelpMgr_SFC	tHelpMgr_SFC				rtti
 0x004c4de4	function	fn_004c4de4	tHelpMgr_SFC				vtable
 0x004c4f13	function	fn_004c4f13					none
-0x004c4fbb	function	fn_004c4fbb	tHelpMgr_SFC				vtable
+0x004c4fbb	function	fn_004c4fbb	tHelpMgr_SFC	?fn_004c4fbb@tHelpMgr_SFC@@UAEEXZ	claim		vtable
 0x004c500b	function	fn_004c500b	tHelpMgr_SFC				vtable
 0x004c502a	function	fn_004c502a	tHelpMgr_SFC				vtable
 0x004c5035	function	fn_004c5035	tHelpMgr_SFC				vtable
@@ -13874,7 +13874,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d802f	function	WONAPI::ConnectOp::scalar_deleting_destructor	WONAPI::ConnectOp				rtti
 0x005d804b	function	fn_005d804b	tWONInterSwitchConnection				vtable
 0x005d80ce	function	fn_005d80ce	tWONInterSwitchConnection	?fn_005d80ce@tWONInterSwitchConnection@@UAE_NXZ	claim		none
-0x005d80e0	function	fn_005d80e0	tApp3dBase				vtable
+0x005d80e0	function	fn_005d80e0	tApp3dBase	?fn_005d80e0@@YAXPAX@Z	add		vtable
 0x005d80e1	function	fn_005d80e1	tWONInterSwitchConnection				vtable
 0x005d825f	function	fn_005d825f					none
 0x005d82d1	function	WONAPI::SendBytesOp::scalar_deleting_destructor	WONAPI::SendBytesOp				rtti
