@@ -14,6 +14,14 @@ tMetaMapDataRequest::tMetaMapDataRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054c572
+tMetaMapDataRequest::tMetaMapDataRequest( tSmartPtr<tObject_005d3679> address, int32 param_2, int32 param_3, int32 param_4 )
+	: tRequestWithResponse( address, param_2 ),
+	  field_18( param_3 ),
+	  field_19( param_4 )
+{
+}
+
 // The body is empty in the original too: 0x0054c5d2 only restores the vftable and goes on to
 // the base destructor.
 // FUNCTION: STARFLEETOP 0x0054c556
