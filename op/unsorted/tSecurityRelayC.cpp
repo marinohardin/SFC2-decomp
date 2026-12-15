@@ -7,22 +7,22 @@
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/fn_0042a480_object.h"
 
-// Name from the exe's RTTI (.?AVtDisconnectAuthenticatedClient@nStoredProcedureArguments@@).
-// HYPOTHESIS: size 0x1c from the local in tSecurityRelayC's destructor, and the constructor's
-// argument is the string that destructor passes it.
-namespace nStoredProcedureArguments { class tDisconnectAuthenticatedClient : public nDataStore::tStreamable
-	{
-	public:
-		tDisconnectAuthenticatedClient( const std::string& name );
-		virtual ~tDisconnectAuthenticatedClient();
+#include "unsorted/nStoredProcedureArguments__tDisconnectAuthenticatedClient.h"
+// The class is in unsorted/nStoredProcedureArguments__tDisconnectAuthenticatedClient.h; empty lines keep the line numbers.
 
-		virtual	void StreamOut( nDataStore::tOutput& output ) const;
-		virtual	void StreamIn( nDataStore::tInput& input );
 
-	protected:
-		int8u field_0c[0x10];
-	};
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The SDK's inline destructor, which the original expands in the destructor below.
 inline tOptex::tGuard::~tGuard()
