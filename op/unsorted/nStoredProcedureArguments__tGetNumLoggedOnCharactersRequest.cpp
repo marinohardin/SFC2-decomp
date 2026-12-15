@@ -1,4 +1,5 @@
 #include "Meta/Servers/Economy/AsyncEconomyProcedures/nStoredProcedureArguments__tGetNumLoggedOnCharactersRequest.h"
+#include "Common/DataStore/DataStoreOutput.h"
 
 // FUNCTION: STARFLEETOP 0x005552e1
 nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequest()
@@ -12,4 +13,11 @@ nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnChar
 // FUNCTION: STARFLEETOP 0x005552f7
 nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::~tGetNumLoggedOnCharactersRequest()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00555302
+void nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+	output << field_18;
 }
