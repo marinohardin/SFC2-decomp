@@ -29,3 +29,12 @@ void tMyApp::vfunction6(char *aDest)
 {
 	fn_007364c0(aDest, g_0083b87c);
 }
+
+// FUNCTION: STARFLEETOP 0x0040c35e
+// FUNCTION: STARFLEETOP 0x0040c37a
+tMyApp::~tMyApp()
+{
+	if (m_4)
+		m_4->vfunction10(1);
+	m_4 = 0;
+}

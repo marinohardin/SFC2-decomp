@@ -21,7 +21,7 @@ public:
 	virtual void vfunction7();
 	virtual void vfunction8();
 	virtual void vfunction9();
-	virtual void vfunction10();
+	virtual void vfunction10(int);    // +0x24, called by ~tMyApp with 1
 	virtual void vfunction11();
 	virtual void vfunction12();    // +0x2c
 	virtual bool vfunction13();    // +0x30, called by tMyApp::vfunction24
@@ -46,6 +46,7 @@ extern bool g_00898c35;
 // The destructor at 0x0040c37a stores tApplication's vtable last, so tMyApp derives from it.
 class tMyApp : public tApplication {
 public:
+	virtual ~tMyApp();
 	bool vfunction2();
 	bool vfunction3();
 	void vfunction5(char *aDest);

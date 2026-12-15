@@ -378,8 +378,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040c332	function	fn_0040c332	tMyApp	?vfunction8@tMyApp@@QAEHXZ	claim		vtable
 0x0040c338	function	fn_0040c338	tMyApp	?vfunction5@tMyApp@@QAEXPAD@Z	claim		vtable
 0x0040c34b	function	fn_0040c34b	tMyApp	?vfunction6@tMyApp@@QAEXPAD@Z	claim		vtable
-0x0040c35e	function	tMyApp::scalar_deleting_destructor	tMyApp				rtti
-0x0040c37a	function	tMyApp::~tMyApp	tMyApp				rtti
+0x0040c35e	function	tMyApp::scalar_deleting_destructor	tMyApp	??_GtMyApp@@UAEPAXI@Z	claim		rtti
+0x0040c37a	function	tMyApp::~tMyApp	tMyApp	??1tMyApp@@UAE@XZ	claim		rtti
 0x0040c3ba	function	fn_0040c3ba	tMyApp	?vfunction2@tMyApp@@QAE_NXZ	claim		none
 0x0040c5d5	function	fn_0040c5d5					none
 0x0040c5e6	function	fn_0040c5e6	tMyApp	?vfunction3@tMyApp@@QAE_NXZ	claim		none
