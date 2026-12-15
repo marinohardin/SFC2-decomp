@@ -5,6 +5,7 @@
 #define tFx_Drone_h 1
 
 #include "unsorted/tFx_Base.h"
+#include "Source/entity/entity_physical.h"
 
 // The constructor is 0x004ef0bd and the destructor 0x004ef17c (deleting: 0x004ef160). The vftable
 // overrides slots 1, 11 and 12 (0x004efa4a, 0x005040b7, 0x004f0760), adds slot 15 (0x004efec1)
@@ -27,7 +28,10 @@ public:
 	tPoint3	field_2c;
 	float	field_38;
 	bool	field_3c;	// HYPOTHESIS: the type (slot 8 returns it as the base slot's bool)
-	char	pad_3d[0x354 - 0x3d];
+	char	pad_3d[0x350 - 0x3d];
+	// HYPOTHESIS: the model the constructor loads by name (missile.mod), of the kind
+	// fn_0042f39a returns; the destructor disposes of it through slot 1 as tPhysicalEntity's does.
+	tObject_00413a8d_arg	*field_350;
 };
 
 // HYPOTHESIS: RTTI's estimate (852 bytes); no allocation of the class has been read yet.
