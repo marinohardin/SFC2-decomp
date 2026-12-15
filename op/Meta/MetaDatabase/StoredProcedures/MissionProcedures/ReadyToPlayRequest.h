@@ -13,8 +13,8 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tMissionProfile.h"
 
-// HYPOTHESIS: the members are reconstructed from 0x005517de's accesses only; its second read
-// calls the vector operator>> emitted at 0x0053d754 among tMissionProfile's code.
+// HYPOTHESIS: the members are reconstructed from 0x005517de's accesses only. fB is a vector of
+// tIDs: the implicit destructor 0x00551710 calls ~vector<tID> (0x0053d691) on it.
 namespace nStoredProcedureArguments { class tReadyToPlayRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
@@ -25,7 +25,7 @@ namespace nStoredProcedureArguments { class tReadyToPlayRequest : public nSwitch
 		virtual void vfunction3( nDataStore::tInput& input );
 
 		int32u fA;
-		std::vector< tMissionProfile::tMissionInfo > fB;
+		std::vector< nDatabase::tID > fB;
 	};
 }
 

@@ -10048,7 +10048,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055168a	function	nStoredProcedureArguments::tReadyToPlayRequest::tResponse::StreamIn	nStoredProcedureArguments::tReadyToPlayRequest::tResponse	?StreamIn@tResponse@tReadyToPlayRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x005516ca	function	nStoredProcedureArguments::tReadyToPlayRequest::tReadyToPlayRequest	nStoredProcedureArguments::tReadyToPlayRequest	??0tReadyToPlayRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x005516f4	function	nStoredProcedureArguments::tReadyToPlayRequest::scalar_deleting_destructor	nStoredProcedureArguments::tReadyToPlayRequest				fid
-0x00551710	function	nStoredProcedureArguments::tReadyToPlayRequest::~tReadyToPlayRequest	nStoredProcedureArguments::tReadyToPlayRequest				fid
+0x00551710	function	nStoredProcedureArguments::tReadyToPlayRequest::~tReadyToPlayRequest	nStoredProcedureArguments::tReadyToPlayRequest	??1tReadyToPlayRequest@nStoredProcedureArguments@@UAE@XZ	claim		fid
 0x00551745	function	nStoredProcedureArguments::tReadyToPlayRequest::tReadyToPlayRequest	nStoredProcedureArguments::tReadyToPlayRequest				rtti
 0x005517b6	function	fn_005517b6	nStoredProcedureArguments::tReadyToPlayRequest				vtable
 0x005517de	function	fn_005517de	nStoredProcedureArguments::tReadyToPlayRequest	?vfunction3@tReadyToPlayRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		none
