@@ -41,6 +41,8 @@ public:
 	void vfunction4(tView3D *);
 	void vfunction5();
 	void vfunction6();
+	bool vfunction15(unsigned int);
+	bool fn_0040b539();
 
 	char m_field18;    // +0x18
 	char m_field19;    // +0x19

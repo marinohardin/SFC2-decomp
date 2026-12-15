@@ -739,3 +739,15 @@ void tSfcApp3d::vfunction6()
 		g_p00898c24->vfunction13(mgr->vfunction11());
 	}
 }
+
+void fn_00469ef9(unsigned int);
+
+// FUNCTION: STARFLEETOP 0x0040b5b5
+bool tSfcApp3d::vfunction15(unsigned int param_1)
+{
+	if (param_1 == 0x115 && fn_0040b539()) {
+		return true;
+	}
+	fn_00469ef9(param_1);
+	return true;
+}
