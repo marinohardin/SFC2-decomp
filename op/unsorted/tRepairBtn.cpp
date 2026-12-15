@@ -2,9 +2,9 @@
 
 #include "unsorted/fn_004D3143.h"
 
-// HYPOTHESIS: the classes between tRepairBtn and tVarImageBtn are not declared, so the class
-// sits on tVarImageBtn here; the argument's type is taken as int.
-class tRepairBtn : public tVarImageBtn
+// RTTI: tRepairBtn is a tSystemButton (unsorted/tVarImageBtn.h). HYPOTHESIS: the argument's
+// type is taken as int.
+class tRepairBtn : public tSystemButton
 {
 public:
 	void vfunction48( int arg );
