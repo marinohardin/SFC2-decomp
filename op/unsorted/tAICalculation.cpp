@@ -49,3 +49,9 @@ void tAICalculation::mUnknown_10( void )
 	}
 	field_0e = true;
 }
+
+// FUNCTION: STARFLEETOP 0x0051da42
+void tAICalculation::mUnknown_08( void )
+{
+	field_04 = true;
+}

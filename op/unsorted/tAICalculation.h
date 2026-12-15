@@ -27,8 +27,9 @@ public:
 	virtual void vfunction6() = 0;
 	virtual void vfunction7() = 0;
 
-	// HYPOTHESIS: the type; slot 2 stores 1 into it.
-	int field_04;
+	// HYPOTHESIS: a flag; slot 2 stores one byte, 1, into it.
+	bool field_04;
+	char field_05[0x08 - 0x05];
 	char field_08[0x0d - 0x08];
 	// HYPOTHESIS: two flags; 0x0051d9ef sets the first and 0x0051d9f4 returns the second (those
 	// two functions have no symbol and are taken to be this class's from their addresses).
