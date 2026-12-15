@@ -11,7 +11,13 @@ extern double g_0090bef0;
 // FUNCTION: STARFLEETOP 0x00501c2e
 void tFx_Plasma::vfunction11()
 {
-	field_40 = 0;
+	field_40 = false;
+}
+
+// FUNCTION: STARFLEETOP 0x00501c33
+bool tFx_Plasma::vfunction9()
+{
+	return field_40;
 }
 
 // HYPOTHESIS: a moving point of the plasma effect; the original class is not known. It holds a

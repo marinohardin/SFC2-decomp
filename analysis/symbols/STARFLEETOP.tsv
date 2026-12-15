@@ -7523,7 +7523,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00501b0e	function	fn_00501b0e		?fn_00501b0e@@YAXXZ	claim		none
 0x00501bd3	function	tFx_Plasma::tFx_Plasma	tFx_Plasma	??0tFx_Plasma@@QAE@PAVtBmpSurf@@@Z	add		rtti
 0x00501c2e	function	fn_00501c2e	tFx_Plasma	?vfunction11@tFx_Plasma@@UAEXXZ	claim		vtable
-0x00501c33	function	fn_00501c33	tFx_Plasma				vtable
+0x00501c33	function	fn_00501c33	tFx_Plasma	?vfunction9@tFx_Plasma@@UAE_NXZ	claim		vtable
 0x00501c37	function	tFx_Plasma::scalar_deleting_destructor	tFx_Plasma				rtti
 0x00501c53	function	tFx_Plasma::~tFx_Plasma	tFx_Plasma				rtti
 0x00501c5e	function	fn_00501c5e	tFx_Plasma				vtable

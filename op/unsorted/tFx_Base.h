@@ -53,10 +53,11 @@ class tFx_Plasma : public tFx_Base
 {
 public:
 	tFx_Plasma( tBmpSurf *bmp );
+	virtual bool vfunction9();
 	virtual void vfunction11();
 
 	char		pad_20[0x20];
-	char		field_40;
+	bool		field_40;	// HYPOTHESIS: the type (slot 9 returns it as the base slot's bool)
 	char		pad_41[0x1fa0 - 0x41];
 };
 
