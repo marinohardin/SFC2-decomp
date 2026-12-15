@@ -1,0 +1,53 @@
+//	nStoredProcedureArguments__tGetNotifies__tGetNotifiesResponse.h
+//
+//	Names from the exe's RTTI: the request (.?AVtGetNotifies@nStoredProcedureArguments@@, base
+//	nSwitch::tRequestWithResponse, vftable 0x007b1dd4, constructor 0x0055eadd, destructor
+//	0x0055eb0b) and its nested response (base nSwitch::tResponse, vftable 0x007b1dc4,
+//	constructor 0x0055ea6c, destructor 0x0055ea2c). The request is declared nowhere else, so
+//	it is declared here with its nested class.
+//
+#if !defined( nStoredProcedureArguments__tGetNotifies__tGetNotifiesResponse_h )
+#define nStoredProcedureArguments__tGetNotifies__tGetNotifiesResponse_h
+
+#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nSwitch__tResponse.h"
+
+namespace nStoredProcedureArguments
+{
+
+	// The request's stream slots are 0x0055f8b1 and 0x0055f8bd, shared with tCauseTurnBreak
+	// and tMoveAIRequest: the base's only, so it has no member of its own.
+	class tGetNotifies : public nSwitch::tRequestWithResponse
+	{
+	public:
+		class tGetNotifiesResponse : public nSwitch::tResponse
+		{
+		public:
+			tGetNotifiesResponse();
+			virtual ~tGetNotifiesResponse();
+
+			// 0x0055ea9f: the member at +0x10 through 0x0055ebb9; 0x0055eabe: tResponse's
+			// slot 2 (0x00716280), then the member through 0x0055ec2e.
+			virtual	void StreamOut( nDataStore::tOutput& output ) const;
+			virtual	void StreamIn( nDataStore::tInput& input );
+
+		protected:
+			// HYPOTHESIS: a 0x10-byte container (the size of a std::vector); its element type
+			// is not recovered.
+			int8u field_10[0x10];
+		};
+
+		tGetNotifies();
+		virtual ~tGetNotifies();
+
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+	};
+
+}
+
+typedef char nStoredProcedureArguments_tGetNotifies_size_is_0x18[ sizeof( nStoredProcedureArguments::tGetNotifies ) == 0x18 ? 1 : -1 ];
+// HYPOTHESIS: the response's size; no member streams after +0x10.
+typedef char nStoredProcedureArguments_tGetNotifiesResponse_size_is_0x20[ sizeof( nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse ) == 0x20 ? 1 : -1 ];
+
+#endif
