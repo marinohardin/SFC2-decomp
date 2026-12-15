@@ -18,3 +18,9 @@ tTeamMissionCompleteResults::tTeamMissionCompleteResults()
 	  field_0x54( 0 )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0053d342
+// FUNCTION: STARFLEETOP 0x0054128d
+tTeamMissionCompleteResults::~tTeamMissionCompleteResults()
+{
+}
