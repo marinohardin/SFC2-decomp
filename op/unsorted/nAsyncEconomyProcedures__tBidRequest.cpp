@@ -12,6 +12,7 @@ namespace nStoredProcedureArguments { class tBidRequest : public nSwitch::tReque
 	{
 	public:
 		tBidRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID param_3, nDatabase::tID param_4, int32 param_5, int32 param_6 );
+		tBidRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID param_3, nDatabase::tID param_4, int32 param_5, int32 param_6, double param_7, const fn_005717f7_vector& param_8 );
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
 
@@ -49,6 +50,14 @@ using namespace nAsyncEconomyProcedures;
 // FUNCTION: STARFLEETOP 0x0055631c
 nStoredProcedureArguments::tBidRequest::tBidRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID param_3, nDatabase::tID param_4, int32 param_5, int32 param_6 )
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( param_3 ), field_28( param_4 ), field_38( param_5 ), field_3c( param_6 ), field_40( 1.0 )
+{
+}
+
+// The original copies param_8 through the vector copy constructor 0x00571b81; its declaration
+// is not on fn_005717f7_vector yet, so this build copies the vector inline.
+// FUNCTION: STARFLEETOP 0x005563dd
+nStoredProcedureArguments::tBidRequest::tBidRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID param_3, nDatabase::tID param_4, int32 param_5, int32 param_6, double param_7, const fn_005717f7_vector& param_8 )
+	: tRequestWithResponse( replyAddress, param_2 ), field_18( param_3 ), field_28( param_4 ), field_38( param_5 ), field_3c( param_6 ), field_40( param_7 ), field_48( param_8 )
 {
 }
 
