@@ -16,11 +16,11 @@
 #include "Common/Database/DatabaseID.h"
 #include "Common/DateAndTime.h"
 
-// HYPOTHESIS: what 0x0053d60f is handed; its real type is not known. It reads the long at +0
-// and the string at +0x14.
+// HYPOTHESIS: what 0x0053d60f is handed; its real type is not known. It reads the value at +0
+// (copied with a plain move into tMissionInfo's float at +0x30) and the string at +0x14.
 struct fn_0053d60f_arg
 {
-	long field_00;
+	float field_00;
 	char field_04[0x10];
 	std::string field_14;
 };
@@ -54,7 +54,8 @@ public:
 		const fn_0053d60f_arg* field_0c;
 		std::vector< tTeamInfo > field_10;
 		std::string field_20;
-		long field_30;
+		// A float: StreamOut (0x0053d638) pushes it with fld and fstp, no conversion.
+		float field_30;
 	};
 
 	tMissionProfile();
