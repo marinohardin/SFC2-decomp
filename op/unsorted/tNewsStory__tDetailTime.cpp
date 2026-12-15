@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tNewsStory__tDetailTime.cpp
-// Functions: 0x005468f7 to 0x00546953, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tNewsStory__tDetailTime.cpp: tNewsStory::tDetailTime, the time detail of a news story.
+
+#include "unsorted/tNewsStory.h"
+
+// FUNCTION: STARFLEETOP 0x005468f7
+tNewsStory::tDetailTime::tDetailTime()
+	: nDataStore::tStreamable( 0 )
+{
+	fField0C = 0;
+	fField10 = 0;
+}

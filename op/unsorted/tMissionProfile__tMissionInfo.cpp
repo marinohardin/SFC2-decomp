@@ -1,4 +1,10 @@
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in fn_0042A000.cpp (0x0042a31c)
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: no unit defines tBuffer::Read (0x00428313) yet; a consumer keeps the original code until one does
+#define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
+#define DATASTORE_OUT_OF_LINE_GET	// MATCH-ONLY: the original calls the out-of-line copy of tInput::Get (0x0042a309)
 #include "unsorted/tMissionProfile.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
 
 // FUNCTION: STARFLEETOP 0x0053d60f
 void tMissionProfile::tMissionInfo::fn_0053d60f( const fn_0053d60f_arg& source )
@@ -6,4 +12,17 @@ void tMissionProfile::tMissionInfo::fn_0053d60f( const fn_0053d60f_arg& source )
 	field_0c = &source;
 	field_20 = source.field_14;
 	field_30 = source.field_00;
+}
+
+// FUNCTION: STARFLEETOP 0x0053d638
+void tMissionProfile::tMissionInfo::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << field_20 << (int32u)field_30<< field_10;
+}
+
+// FUNCTION: STARFLEETOP 0x0053d662
+void tMissionProfile::tMissionInfo::StreamIn( nDataStore::tInput& input )
+{
+	input >> field_20 >> field_30 >> field_10;
+	field_0c = 0;
 }

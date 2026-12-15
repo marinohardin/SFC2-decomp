@@ -1,6 +1,23 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tGetNumLoggedOnCharactersRequest.cpp
-// Functions: 0x0055526b to 0x00555302, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Meta/Servers/Economy/AsyncEconomyProcedures/nStoredProcedureArguments__tGetNumLoggedOnCharactersRequest.h"
+#include "Common/DataStore/DataStoreOutput.h"
+
+// FUNCTION: STARFLEETOP 0x005552e1
+nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequest()
+{
+	field_18 = 0;
+}
+
+// MATCH-ONLY: the original's 11 bytes are a vtable store and the base destructor call, so the body is empty; verified exact.
+// FUNCTION: STARFLEETOP 0x005552c5
+// MATCH-ONLY: same destructor, body empty in the original.
+// FUNCTION: STARFLEETOP 0x005552f7
+nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::~tGetNumLoggedOnCharactersRequest()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00555302
+void nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+	output << field_18;
+}

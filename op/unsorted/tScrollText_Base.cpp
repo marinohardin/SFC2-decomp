@@ -1,6 +1,7 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tScrollText_Base.cpp
-// Functions: 0x0050afe1 to 0x0050b227, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tScrollText_Base.h"
+
+// FUNCTION: STARFLEETOP 0x0050b470
+// FUNCTION: STARFLEETOP 0x0050b469
+tScrollText_Base::~tScrollText_Base()
+{
+}

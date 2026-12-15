@@ -17,6 +17,7 @@ public:
 	class tDetailTime : public nDataStore::tStreamable
 	{
 	public:
+		tDetailTime();
 		virtual ~tDetailTime();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;

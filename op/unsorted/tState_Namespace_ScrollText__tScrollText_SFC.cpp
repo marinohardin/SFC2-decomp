@@ -1,6 +1,23 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tState_Namespace_ScrollText__tScrollText_SFC.cpp
-// Functions: 0x0050b3dc to 0x0050b505, 9 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tState_Namespace_ScrollText__tScrollText_SFC.h"
+
+// FUNCTION: STARFLEETOP 0x0050b3dc
+void tState_Namespace_ScrollText::tScrollText_SFC::vfunction11( float param_1 )
+{
+	field_2c = param_1 * 0.04;
+	vfunction12();
+}
+
+extern float g_008586d4;
+
+// FUNCTION: STARFLEETOP 0x0050b3f1
+void tState_Namespace_ScrollText::tScrollText_SFC::vfunction12()
+{
+	field_28 = ( 50.0 - g_008586d4 ) * field_2c;
+}
+
+// FUNCTION: STARFLEETOP 0x0050b404
+// FUNCTION: STARFLEETOP 0x0050b420
+tState_Namespace_ScrollText::tScrollText_SFC::~tScrollText_SFC()
+{
+	vfunction2();
+}
