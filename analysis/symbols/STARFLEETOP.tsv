@@ -11586,8 +11586,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005819ba	function	fn_005819ba					none
 0x00581a0f	function	fn_00581a0f					none
 0x00581a65	function	tTaskPrepareMatchedMission::tTaskPrepareMatchedMission	tTaskPrepareMatchedMission	??0tTaskPrepareMatchedMission@@QAE@JJJJ@Z	claim		rtti
-0x00581a8c	function	tTaskPrepareMatchedMission::scalar_deleting_destructor	tTaskPrepareMatchedMission				rtti
-0x00581aa8	function	tTaskPrepareMatchedMission::~tTaskPrepareMatchedMission	tTaskPrepareMatchedMission				rtti
+0x00581a8c	function	tTaskPrepareMatchedMission::scalar_deleting_destructor	tTaskPrepareMatchedMission	??_GtTaskPrepareMatchedMission@@UAEPAXI@Z	claim		rtti
+0x00581aa8	function	tTaskPrepareMatchedMission::~tTaskPrepareMatchedMission	tTaskPrepareMatchedMission	??1tTaskPrepareMatchedMission@@UAE@XZ	claim		rtti
 0x00581aaf	function	fn_00581aaf					none
 0x00581ac0	function	fn_00581ac0					none
 0x00581b70	function	fn_00581b70					none
