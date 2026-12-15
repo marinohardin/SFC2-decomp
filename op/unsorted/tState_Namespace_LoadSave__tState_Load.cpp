@@ -13,3 +13,16 @@ char *tState_Namespace_LoadSave::tState_Load::vfunction13()
 {
 	return g_00846bac;
 }
+
+// HYPOTHESIS: the empty body at 0x005d80e0, which the linker shares among many functions, is here
+// a free function taking one address (the caller removes the argument).
+void fn_005d80e0(void *);
+// HYPOTHESIS: an object in the original's data whose type is not recovered.
+extern char g_0090e08c[];
+
+// FUNCTION: STARFLEETOP 0x0046b47d
+bool tState_Namespace_LoadSave::tState_Load::vfunction2()
+{
+	fn_005d80e0(g_0090e08c);
+	return true;
+}

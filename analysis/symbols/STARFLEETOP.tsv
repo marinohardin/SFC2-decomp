@@ -3538,7 +3538,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046b43a	function	fn_0046b43a					none
 0x0046b450	function	fn_0046b450					none
 0x0046b477	function	fn_0046b477	tState_Namespace_LoadSave::tState_Load	?vfunction13@tState_Load@tState_Namespace_LoadSave@@UAEPADXZ	claim		vtable
-0x0046b47d	function	fn_0046b47d	tState_Namespace_LoadSave::tState_Load				vtable
+0x0046b47d	function	fn_0046b47d	tState_Namespace_LoadSave::tState_Load	?vfunction2@tState_Load@tState_Namespace_LoadSave@@UAE_NXZ	claim		vtable
 0x0046b48b	function	fn_0046b48b	tState_Namespace_LoadSave::tState_Load				vtable
 0x0046b4d5	function	fn_0046b4d5	tState_Namespace_LoadSave::tState_Load				vtable
 0x0046b5e0	function	fn_0046b5e0					none
@@ -13874,7 +13874,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d802f	function	WONAPI::ConnectOp::scalar_deleting_destructor	WONAPI::ConnectOp				rtti
 0x005d804b	function	fn_005d804b	tWONInterSwitchConnection				vtable
 0x005d80ce	function	fn_005d80ce	tWONInterSwitchConnection	?fn_005d80ce@tWONInterSwitchConnection@@UAE_NXZ	claim		none
-0x005d80e0	function	fn_005d80e0	tApp3dBase				vtable
+0x005d80e0	function	fn_005d80e0	tApp3dBase	?fn_005d80e0@@YAXPAX@Z	add		vtable
 0x005d80e1	function	fn_005d80e1	tWONInterSwitchConnection				vtable
 0x005d825f	function	fn_005d825f					none
 0x005d82d1	function	WONAPI::SendBytesOp::scalar_deleting_destructor	WONAPI::SendBytesOp				rtti
