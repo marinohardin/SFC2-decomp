@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tFlashVarButton.cpp
-// Functions: 0x004ca073 to 0x004ca138, 5 in op/UNITS.tsv
+//	tFlashVarButton.cpp: tFlashVarButton.
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/tFlashVarButton.h"
+
+// MATCH-ONLY: see the header. This declared destructor also stores tFlashVarButton's own vftables,
+// which the original's implicit one (0x004ca0d8) does not, so that address is not claimed here.
+// FUNCTION: STARFLEETOP 0x004ca0bc
+tFlashVarButton::~tFlashVarButton()
+{
+}
