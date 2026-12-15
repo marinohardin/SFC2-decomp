@@ -5411,8 +5411,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c0d44	function	tGameSpeedBar::~tGameSpeedBar	tGameSpeedBar	??1tGameSpeedBar@@UAE@XZ	claim		claim
 0x004c0dbc	function	fn_004c0dbc					none
 0x004c0df1	function	tTurnRateBar::tTurnRateBar	tTurnRateBar				rtti
-0x004c0eb7	function	tTurnRateBar::scalar_deleting_destructor	tTurnRateBar				rtti
-0x004c0ed3	function	tTurnRateBar::~tTurnRateBar	tTurnRateBar				rtti
+0x004c0eb7	function	tTurnRateBar::scalar_deleting_destructor	tTurnRateBar	??_GtTurnRateBar@@UAEPAXI@Z	claim		rtti
+0x004c0ed3	function	tTurnRateBar::~tTurnRateBar	tTurnRateBar	??1tTurnRateBar@@UAE@XZ	claim		rtti
 0x004c0f6e	function	fn_004c0f6e					none
 0x004c0fa3	function	tChargeRateBar::tChargeRateBar	tChargeRateBar				rtti
 0x004c1069	function	tChargeRateBar::scalar_deleting_destructor	tChargeRateBar				rtti
