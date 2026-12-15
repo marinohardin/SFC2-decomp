@@ -174,7 +174,7 @@ public:
     virtual void vfunction158();
     virtual char vfunction159(int);
     virtual void vfunction160( char param_1 );
-    virtual void vfunction161();
+    virtual char vfunction161();
     virtual void vfunction162( short param_1 );
     virtual void vfunction163();
     virtual void vfunction164();

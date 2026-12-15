@@ -281,7 +281,7 @@ public:
     virtual void vfunction158();
     virtual char vfunction159( int );
     virtual void vfunction160( char param_1 );
-    virtual void vfunction161();
+    virtual char vfunction161();
     virtual int vfunction165();
     virtual void vfunction166( int param_1 );
     // HYPOTHESIS: a slot this class adds after the destructor; it returns the member list m04.

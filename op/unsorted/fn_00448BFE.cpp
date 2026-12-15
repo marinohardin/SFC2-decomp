@@ -85,3 +85,9 @@ void tShipSystemsExt::vfunction160( char param_1 )
 {
     m9c1 = param_1;
 }
+
+// FUNCTION: STARFLEETOP 0x00448c72
+char tShipSystemsExt::vfunction161()
+{
+    return m9c1;
+}

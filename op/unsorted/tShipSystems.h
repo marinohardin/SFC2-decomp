@@ -182,7 +182,7 @@ public:
     virtual void vfunction158() = 0;
     virtual char vfunction159(int) = 0;
     virtual void vfunction160( char param_1 ) = 0;
-    virtual void vfunction161() = 0;
+    virtual char vfunction161() = 0;  // HYPOTHESIS: the return type
     virtual void vfunction162( short param_1 ) = 0;
     virtual void vfunction163() = 0;
     virtual void vfunction164() = 0;
