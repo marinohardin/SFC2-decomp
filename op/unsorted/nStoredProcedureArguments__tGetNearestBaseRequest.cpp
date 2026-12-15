@@ -20,4 +20,9 @@ void tGetNearestBaseRequest::StreamOut( nDataStore::tOutput& output ) const
 	output << (unsigned long)field_18 << field_1c;
 }
 
+// FUNCTION: STARFLEETOP 0x0054b72f
+tGetNearestBaseRequest::tGetNearestBaseRequest()
+{
+}
+
 }
