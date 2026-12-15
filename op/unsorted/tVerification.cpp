@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tVerification.cpp
-// Functions: 0x005d0933 to 0x005d09e9, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// Unit: unsorted/tVerification.cpp
+//
+// Functions of tVerification (RTTI); the original file is not known.
+
+#include "unsorted/tVerification.h"
+
+// MATCH-ONLY: the class's own destructor (0x005d098d); its body is empty, the map at +0x0c and
+// the tCRC32 at +0x20 are destroyed implicitly, and it compiles to the original's 74 bytes.
+// FUNCTION: STARFLEETOP 0x0055fb62
+tVerification::~tVerification()
+{
+}

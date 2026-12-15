@@ -10753,7 +10753,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055f9e2	function	nStoredProcedureArguments::tVerifyClientRequest::scalar_deleting_destructor	nStoredProcedureArguments::tVerifyClientRequest				rtti
 0x0055f9fe	function	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequest	nStoredProcedureArguments::tVerifyClientRequest				rtti
 0x0055fae0	function	tVerification::tVerification	tVerification				rtti
-0x0055fb62	function	tVerification::scalar_deleting_destructor	tVerification				rtti
+0x0055fb62	function	tVerification::scalar_deleting_destructor	tVerification	??_GtVerification@@UAEPAXI@Z	claim		rtti
 0x0055fb7e	function	tCRC32::scalar_deleting_destructor	tCRC32				rtti
 0x0055fb9a	function	nStoredProcedureArguments::tVerifyClientRequest::~tVerifyClientRequest	nStoredProcedureArguments::tVerifyClientRequest				rtti
 0x0055fc09	function	fn_0055fc09	nStoredProcedureArguments::tVerifyClientRequest				vtable

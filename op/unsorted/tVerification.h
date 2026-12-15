@@ -13,6 +13,8 @@
 
 #include "Common/BaseTypes.h"
 #include "Common/DataStore/Streamable.h"
+#include "Common/Crypto/CRC32.h"
+#include <map>
 
 // 0x424 bytes: the distance between the two members of the client security initialize procedure
 // (nAsyncClientSecurityProcedures::tInitialize) that follow its base.
@@ -26,9 +28,11 @@ public:
 	virtual	void StreamIn( nDataStore::tInput& input );
 
 protected:
-	// HYPOTHESIS: one member of 0x418 bytes, which the two routines stream; its type is not
-	// recovered.
-	int8u field_0c[0x424 - 0xc];
+	// The constructor 0x005d0933 builds +0x0c with std::map<int, int>'s _Tree::_Init (0x0055fd14)
+	// and +0x20 with tCRC32's constructor; the destructor 0x005d098d destroys them in reverse.
+	// HYPOTHESIS: the names; no evidence gives them.
+	std::map<int, int> field_0c;
+	tCRC32 field_20;
 };
 
 typedef char tVerification_size_is_0x424[sizeof(tVerification) == 0x424 ? 1 : -1];
