@@ -40,13 +40,17 @@ class tEntity_DirectFire : public tEntity_Weapon
 public:
 	tEntity_DirectFire();
 
+	// Overrides tEntity_Weapon's slot 11 (0x0041cb67).
+	virtual void vfunction11(tSFCStream &s, int32u mode);
 	// Overrides tEntity's slot 18; 0x0041cae2 returns 9.
 	virtual int vfunction18();
 
 	// Overrides tEntity's slot 20 (0x0041d280).
 	virtual int vfunction21();
 
-	char field_0x248[0x268 - 0x248];
+	// Streamed as "fHitShip" by 0x0041cb67.
+	unsigned char field_0x248;
+	char field_0x249[0x268 - 0x249];
 };
 
 typedef char tEntity_DirectFire_size_is_0x268[ sizeof( tEntity_DirectFire ) == 0x268 ? 1 : -1 ];
