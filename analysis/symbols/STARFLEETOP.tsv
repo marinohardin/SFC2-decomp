@@ -2825,7 +2825,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045052a	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
 0x0045063f	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
 0x004507b2	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004507b2@tShuttleBaySystem@@QAEXXZ	callers		rtti
-0x0045092a	function	fn_0045092a	tShuttleBaySystem				vtable
+0x0045092a	function	fn_0045092a	tShuttleBaySystem	?vfunction137@tShuttleBaySystem@@UAEXH@Z	claim		vtable
 0x0045094c	function	fn_0045094c	tShuttleBaySystem				vtable
 0x0045097a	function	fn_0045097a	tShuttleBaySystem				vtable
 0x004509ac	function	fn_004509ac					none

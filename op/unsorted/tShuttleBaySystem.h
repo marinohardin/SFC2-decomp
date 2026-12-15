@@ -126,6 +126,7 @@ public:
     virtual int vfunction135(int param_1);
     // vftable slot 136; returns element param_1 of the array vfunction133 stores into.
     virtual int vfunction136(int param_1);
+    virtual void vfunction137(int param_1);
     // HYPOTHESIS: the per-frame update in vftable slot 38. The base declares that slot without
     // the float, so this declaration adds a slot; it sits last so it shifts no known slot.
     virtual void vfunction39(float param_1);

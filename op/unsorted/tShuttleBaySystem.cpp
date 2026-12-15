@@ -498,3 +498,11 @@ int tShuttleBaySystem::vfunction122(int param_1)
 {
     return -1;
 }
+
+// FUNCTION: STARFLEETOP 0x0045092a
+void tShuttleBaySystem::vfunction137(int param_1)
+{
+    // HYPOTHESIS: the list at +0x4f0 holds ints here; the header declares it with item pointers.
+    std::list<int>* list = (std::list<int>*)&field_4f0;
+    list->push_back(param_1);
+}
