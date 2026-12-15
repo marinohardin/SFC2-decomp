@@ -17,28 +17,28 @@
 
 
 
-	// Name from the exe's RTTI. Not derived from nSwitch::tResponse: the constructor calls
-	// tStreamable's directly. Defined outside tReadyToPlayRequest so that the manifest reads the
-	// qualified name; the namespace opens on the class's line so that the manifest qualifies it.
-namespace nStoredProcedureArguments { class tReadyToPlayRequest::tResponse : public nDataStore::tStreamable
-	{
-	public:
-		tResponse();
-		// The destructor is the compiler's own; the original's deleting destructor is written
-		// out below.
-		tResponse* scalar_deleting_destructor( unsigned char flags );
+#include "unsorted/nStoredProcedureArguments__tReadyToPlayRequest__tResponse.h"
+// The response is in nStoredProcedureArguments__tReadyToPlayRequest__tResponse.h; empty lines
+// keep the line numbers.
+namespace nStoredProcedureArguments {
 
-		virtual	void StreamOut( nDataStore::tOutput& output ) const;
-		virtual	void StreamIn( nDataStore::tInput& input );
 
-		// HYPOTHESIS: a member of tResponse, from the offsets it reads; no symbol names it.
-		void fn_00551605();
 
-		nDatabase::tID m_0c;
-		std::string m_1c;
-		bool m_2c;
-		tMissionCompleteResults m_30;
-	};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055141f
 nStoredProcedureArguments::tReadyToPlayRequest::tResponse::tResponse() :
