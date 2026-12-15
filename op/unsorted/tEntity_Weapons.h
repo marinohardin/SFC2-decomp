@@ -47,6 +47,8 @@ public:
 
 	// Overrides tEntity's slot 20 (0x0041d280).
 	virtual int vfunction21();
+	// Overrides tEntity's slot 21 (0x0041d2ab).
+	virtual void vfunction22(unsigned aIndex, void *aRecord);
 
 	// Streamed as "fHitShip" by 0x0041cb67.
 	unsigned char field_0x248;
