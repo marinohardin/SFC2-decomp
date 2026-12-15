@@ -32,7 +32,7 @@ void tDisableToggle::vfunction43( tPoint pt )
 	// MATCH-ONLY: the cast, as in vfunction8.
 	((tControl *)(tVisObject *)this)->field_70 = -((tControl *)(tVisObject *)this)->field_70;
 	tValueBtn::vfunction43( pt );
-	// HYPOTHESIS: the original passes this as well; tValue::vfunction2 as declared takes one argument.
+	// HYPOTHESIS: the original passes (this, 1) to slot 1 of another tNotifier class (tUIActionBase's kind); tValue's slot 1 (0x00436a53) takes one argument.
 	if ( field_0x4 )
 		((tValue<long> *)field_0x4)->vfunction2( 1 );
 }
