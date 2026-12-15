@@ -19,3 +19,13 @@ tChooseMissionRequest::tChooseMissionResponse::tChooseMissionResponse( const tCh
 
 // The implicit destructor: the original's stores no vtable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x0054fd98 ??1tChooseMissionResponse@tChooseMissionRequest@nStoredProcedureArguments@@UAE@XZ
+
+// HYPOTHESIS: the parameters' names and meanings; the last is the request answered, as above.
+// FUNCTION: STARFLEETOP 0x0054fdcd
+tChooseMissionRequest::tChooseMissionResponse::tChooseMissionResponse( int32u param_1, nDatabase::tID id, bool flag, const tChooseMissionRequest* pRequest )
+	: nSwitch::tResponse( (int32) pRequest ),
+	  field_10( param_1 ),
+	  field_14( id ),
+	  field_24( flag )
+{
+}
