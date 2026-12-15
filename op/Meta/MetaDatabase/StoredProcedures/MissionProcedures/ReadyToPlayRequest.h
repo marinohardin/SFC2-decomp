@@ -20,6 +20,8 @@ namespace nStoredProcedureArguments { class tReadyToPlayRequest : public nSwitch
 	public:
 		class tResponse;
 
+		tReadyToPlayRequest();
+
 		virtual void vfunction3( nDataStore::tInput& input );
 
 		int32u fA;
