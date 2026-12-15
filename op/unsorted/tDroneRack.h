@@ -22,6 +22,7 @@ public:
 
 	virtual float vfunction79();
 
+	virtual void vfunction100();
 	virtual float vfunction109();
 	virtual float vfunction110();
 	virtual float vfunction111();
