@@ -14,7 +14,10 @@
 // member callback (0x0060455c).
 // HYPOTHESIS: the members are those of nAsyncClientMapProcedures::tGetEmpireInfo, whose size
 // (76) the class recovery gives this class too; no function of this class reads them yet.
-namespace nAsyncClientHelpListProcedures { class tGetEmpireInfo : public nSwitch::tAsyncProcedure
+namespace nAsyncClientHelpListProcedures { class tGetEmpireInfo; }
+
+// Defined by its qualified name: nAsyncClientMapProcedures declares a class of the same name.
+class nAsyncClientHelpListProcedures::tGetEmpireInfo : public nSwitch::tAsyncProcedure
 	{
 	public:
 		virtual ~tGetEmpireInfo();
@@ -23,8 +26,6 @@ namespace nAsyncClientHelpListProcedures { class tGetEmpireInfo : public nSwitch
 		void* fRelay;
 		int32 field_48;
 	};
-
-};
 
 typedef char nAsyncClientHelpListProcedures_tGetEmpireInfo_size_is_0x4c[sizeof(nAsyncClientHelpListProcedures::tGetEmpireInfo) == 0x4c ? 1 : -1];
 

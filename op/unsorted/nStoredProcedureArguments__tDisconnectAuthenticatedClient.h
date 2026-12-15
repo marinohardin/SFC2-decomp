@@ -13,7 +13,10 @@
 // StreamIn 0x0055f7c4, each passing +0xc to a string reader or writer).
 // HYPOTHESIS: size 0x1c from the local in tSecurityRelayC's destructor; the member at +0xc is
 // the std::string the constructor 0x0055f71d takes.
-namespace nStoredProcedureArguments { class tDisconnectAuthenticatedClient : public nDataStore::tStreamable
+namespace nStoredProcedureArguments { class tDisconnectAuthenticatedClient; }
+
+// Defined by its qualified name: nAsyncSecurityProcedures declares a class of the same name.
+class nStoredProcedureArguments::tDisconnectAuthenticatedClient : public nDataStore::tStreamable
 	{
 	public:
 		tDisconnectAuthenticatedClient( const std::string& name );
@@ -25,7 +28,6 @@ namespace nStoredProcedureArguments { class tDisconnectAuthenticatedClient : pub
 	protected:
 		std::string field_0c;
 	};
-};
 
 typedef char tDisconnectAuthenticatedClient_size_is_0x1c[sizeof(nStoredProcedureArguments::tDisconnectAuthenticatedClient) == 0x1c ? 1 : -1];
 

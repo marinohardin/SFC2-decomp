@@ -16,24 +16,8 @@
 namespace nStoredProcedureArguments { class tPushMatchedMission : public nSwitch::tRequestWithResponse
 	{
 	public:
-		// Name from the exe's RTTI. Not derived from nSwitch::tResponse: the constructor calls
-		// tStreamable's directly.
-		class tResponse : public nDataStore::tStreamable
-		{
-		public:
-			tResponse();
-			// The destructor is the compiler's own; the original's deleting destructor is
-			// written out in the response's unit.
-			tResponse* scalar_deleting_destructor( unsigned char flags );
-
-			virtual	void StreamOut( nDataStore::tOutput& output ) const;
-			virtual	void StreamIn( nDataStore::tInput& input );
-
-			bool m_0c;
-			tSmartPtr<tObject_005d3679> m_10;
-			int32 m_14;
-			nDatabase::tID m_18;
-		};
+		// Defined below by its qualified name: many classes declare a tResponse.
+		class tResponse;
 
 		// Constructors 0x00551023, 0x005510b5 and 0x005ec09e and destructor 0x00551080 (RTTI
 		// rows); their arguments are not recovered.
@@ -49,6 +33,25 @@ namespace nStoredProcedureArguments { class tPushMatchedMission : public nSwitch
 		long field_14c;
 	};
 };
+
+// Name from the exe's RTTI. Not derived from nSwitch::tResponse: the constructor calls
+// tStreamable's directly.
+class nStoredProcedureArguments::tPushMatchedMission::tResponse : public nDataStore::tStreamable
+	{
+	public:
+		tResponse();
+		// The destructor is the compiler's own; the original's deleting destructor is
+		// written out in the response's unit.
+		tResponse* scalar_deleting_destructor( unsigned char flags );
+
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+		bool m_0c;
+		tSmartPtr<tObject_005d3679> m_10;
+		int32 m_14;
+		nDatabase::tID m_18;
+	};
 
 // HYPOTHESIS: 0x150 from 0x00551138's accesses only; no allocation or frame confirms it.
 typedef char nStoredProcedureArguments_tPushMatchedMission_size_is_0x150[ sizeof( nStoredProcedureArguments::tPushMatchedMission ) == 0x150 ? 1 : -1 ];

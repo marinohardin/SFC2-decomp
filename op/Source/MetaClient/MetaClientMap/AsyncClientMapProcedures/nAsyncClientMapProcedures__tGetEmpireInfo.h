@@ -8,7 +8,10 @@
 
 #include "Switch/AsyncProcedure.h"
 
-namespace nAsyncClientMapProcedures { class tGetEmpireInfo : public nSwitch::tAsyncProcedure
+namespace nAsyncClientMapProcedures { class tGetEmpireInfo; }
+
+// Defined by its qualified name: nAsyncClientHelpListProcedures declares a class of the same name.
+class nAsyncClientMapProcedures::tGetEmpireInfo : public nSwitch::tAsyncProcedure
 	{
 	public:
 		// The parameter name is from the validate( relay ) text; its type is not known.
@@ -22,8 +25,6 @@ namespace nAsyncClientMapProcedures { class tGetEmpireInfo : public nSwitch::tAs
 		// HYPOTHESIS: set to -1 at construction; meaning not known.
 		int32 field_48;
 	};
-
-};
 
 // 0x4c: the RTTI class recovery's 76, and the constructor's last store at +0x48.
 typedef char nAsyncClientMapProcedures_tGetEmpireInfo_size_is_0x4c[sizeof(nAsyncClientMapProcedures::tGetEmpireInfo) == 0x4c ? 1 : -1];
