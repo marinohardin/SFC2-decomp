@@ -1,14 +1,13 @@
 #include "Source/entity/tEntity_Tractor.h"
 
 tFx_Tractor* fn_0050786e();
-extern double g_00795d20;	// HYPOTHESIS: a double constant
 
 // FUNCTION: STARFLEETOP 0x0041bb65
+// The effect is created in the initializer list: the vtable store follows it.
 tEntity_Tractor::tEntity_Tractor(tID aEntity, tID aTarget)
+	: field_0x90(fn_0050786e())
 {
-	tFx_Tractor *fx = fn_0050786e();
-	field_0xb0 = g_00795d20;
-	field_0x90 = fx;
+	field_0xb0 = -1.0;
 	field_0x9c = aTarget;
 	field_0xac = aEntity;
 }
