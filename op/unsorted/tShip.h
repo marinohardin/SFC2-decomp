@@ -73,21 +73,25 @@ public:
 
 typedef char tOfficer_size_is_0x28[ sizeof( tOfficer ) == 0x28 ? 1 : -1 ];
 
-// The class named in RTTI (vtable 0x007982d0); 0x124 bytes: the streamable base and seven
-// officers. Its copy constructor (0x00427fb2) is the compiler's: it copies the array in a loop
-// with tOfficer's out-of-line copy (0x004281ac).
+// HYPOTHESIS: the class named in RTTI (vtable 0x007982d0); 0x124 bytes: the streamable base
+// and seven officers, read from its copy constructor at 0x00427fb2.
 class tOfficerList : public nDataStore::tStreamable
 {
 public:
 	// body at 0x00445573: tShipSystemMask's constructor (0x004454c1) news 0x124 bytes and
 	// calls it.
 	tOfficerList();
+	tOfficerList( const tOfficerList& source );
 	virtual	~tOfficerList();
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 
-	tOfficer	field_0xc[7];
+	// MATCH-ONLY: raw storage for seven tOfficer, copied element by element in the constructor;
+	// the original's array member has no source form that VC6 copies inline. The original's
+	// tOfficer field_0xc[7] needs the default constructor's body (0x00445573) to be empty,
+	// in a unit this header's lane does not own.
+	int8u	field_0xc[7 * 0x28];
 };
 
 typedef char tOfficerList_size_is_0x124[ sizeof( tOfficerList ) == 0x124 ? 1 : -1 ];

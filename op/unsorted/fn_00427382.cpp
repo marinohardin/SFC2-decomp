@@ -687,13 +687,13 @@ inline tShip::~tShip()
 
 
 
-// The compiler's implicit memberwise copy constructor of tOfficerList (tShip.h): it copies
-// the seven officers in a loop with tOfficer's out-of-line copy constructor (0x004281ac).
-//
-// FUNCTION: STARFLEETOP 0x00427fb2 ??0tOfficerList@@QAE@ABV0@@Z
-
-
-
-
-
-
+// HYPOTHESIS: the compiler's implicit memberwise copy constructor, written out. Left implicit,
+// VC6 builds the original's bytes (the array copied in a loop inside this function), but that
+// copy has no source line to claim; the wrapper's copy here is called out of line instead.
+// FUNCTION: STARFLEETOP 0x00427fb2
+tOfficerList::tOfficerList( const tOfficerList& source )
+	: nDataStore::tStreamable( source )
+{
+	for ( int i = 0; i < 7; i++ )
+		new ( &field_0xc[i * 0x28] ) tOfficer( ( (const tOfficer *)source.field_0xc )[i] );
+}
