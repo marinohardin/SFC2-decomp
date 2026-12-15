@@ -8,19 +8,19 @@
 #include "unsorted/nStoredProcedureArguments__tNotifyEvent.h"
 #include "Meta/MetaDatabase/StoredProcedures/MapProcedures/MetaMapDataRequest.h"
 
-namespace nAsyncClientMapProcedures
-{
+#include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tMapChange.h"
+// The class is in nAsyncClientMapProcedures__tMapChange.h beside this unit; empty lines keep
+// the line numbers.
 
-	// Name from the exe's RTTI (.?AVtMapChange@nAsyncClientMapProcedures@@).
-	class tMapChange : public nSwitch::tAsyncProcedure
-	{
-	public:
-		// HYPOTHESIS: the callback registered for the map change message (the RTTI names a
-		// tMemberCallback<tMapChange,const nDataStore::tBuffer*>).
-		void fn_005e009a( const nDataStore::tBuffer* buffer );
-	};
 
-};
+
+
+
+
+
+
+
+
 
 using namespace nAsyncClientMapProcedures;
 using namespace nStoredProcedureArguments;
@@ -67,7 +67,7 @@ using namespace nStoredProcedureArguments;
 
 
 // FUNCTION: STARFLEETOP 0x005e009a
-void tMapChange::fn_005e009a( const nDataStore::tBuffer* buffer )
+void nAsyncClientMapProcedures::tMapChange::fn_005e009a( const nDataStore::tBuffer* buffer )
 {
 	nLog::info << "MetaClient: kMapChange" << nLog::report;
 

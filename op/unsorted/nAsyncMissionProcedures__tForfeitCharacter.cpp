@@ -2,16 +2,16 @@
 
 #include "Switch/AsyncProcedure.h"
 
-// Names from the exe's RTTI. HYPOTHESIS: the event's size is the space up to the next member;
-// only its destructor (0x00550a7f) is used here.
-namespace nStoredProcedureArguments { class tForfeitEvent
-	{
-	public:
-		~tForfeitEvent();
-	protected:
-		int8u field_00[0x30];
-	};
-}
+#include "unsorted/nStoredProcedureArguments__tForfeitEvent.h"
+// The class is in unsorted/nStoredProcedureArguments__tForfeitEvent.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
 
 // Name from the exe's RTTI (.?AVtForfeitCharacter@nAsyncMissionProcedures@@).
 // HYPOTHESIS: member layout from the destructor 0x0057b021.

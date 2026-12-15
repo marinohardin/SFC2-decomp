@@ -4,32 +4,32 @@
 
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
-// HYPOTHESIS: the class layout below is reconstructed from the function's accesses only.
-class tUpdatePreparedMissionRequest : public nSwitch::tRequestWithResponse
-{
-public:
-	class tDataBase
-	{
-	public:
-		virtual void fn_base();
-		int fBase;
-	};
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tUpdatePreparedMissionRequest.h"
+// The class is in nStoredProcedureArguments__tUpdatePreparedMissionRequest.h beside this unit;
+// empty lines keep the line numbers.
+using namespace nStoredProcedureArguments;
 
-	// HYPOTHESIS: the streamed member has a leading 8-byte base before its tStreamable.
-	class tData : public tDataBase, public nDataStore::tStreamable
-	{
-	public:
-		virtual void StreamOut( nDataStore::tOutput& output ) const;
-		virtual void StreamIn( nDataStore::tInput& input );
-		char pad[4];
-	};
 
-	virtual void vfunction3( nDataStore::tInput& input );
-	tData fData;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00551a84
-void tUpdatePreparedMissionRequest::vfunction3( nDataStore::tInput& input )
+void nStoredProcedureArguments::tUpdatePreparedMissionRequest::vfunction3( nDataStore::tInput& input )
 {
 	tRequestWithResponse::vfunction3( input );
 	int8u c = fObjectVersion;

@@ -5,25 +5,25 @@
 
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
-// HYPOTHESIS: the class layout below is reconstructed from the function's accesses only.
-class tKillPreparedMissionRequest : public nSwitch::tRequestWithResponse
-{
-public:
-	class tPreparedMissionKey : public nDataStore::tStreamable
-	{
-	public:
-		virtual void StreamOut( nDataStore::tOutput& output ) const;
-		virtual void StreamIn( nDataStore::tInput& input );
-		char pad[4];
-	};
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tKillPreparedMissionRequest.h"
+// The class is in nStoredProcedureArguments__tKillPreparedMissionRequest.h beside this unit;
+// empty lines keep the line numbers.
+using namespace nStoredProcedureArguments;
 
-	virtual void vfunction3( nDataStore::tInput& input );
-	bool fFlag;
-	tPreparedMissionKey fKey;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00550e96
-void tKillPreparedMissionRequest::vfunction3( nDataStore::tInput& input )
+void nStoredProcedureArguments::tKillPreparedMissionRequest::vfunction3( nDataStore::tInput& input )
 {
 	tRequestWithResponse::vfunction3( input );
 	int8u c = fObjectVersion;

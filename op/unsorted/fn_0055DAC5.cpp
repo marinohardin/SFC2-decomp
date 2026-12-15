@@ -23,41 +23,41 @@ public:
 };
 }
 
-namespace nStoredProcedureArguments
-{
-namespace tRequestChatServerInfo
-{
+#include "unsorted/nStoredProcedureArguments__tRequestChatServerInfo__tRequestChatServerInfoResponse.h"
+// The classes are in unsorted/nStoredProcedureArguments__tRequestChatServerInfo__tRequestChatServerInfoResponse.h;
+// empty lines keep the line numbers.
+using namespace nStoredProcedureArguments;
 
-class tRequestChatServerInfoResponse : public tDateAndTime
-{
-public:
-	virtual void vfunction2( nDataStore::tOutput& output ) const;
-	virtual void vfunction3( nDataStore::tInput& input );
 
-protected:
-	// HYPOTHESIS: a streamable sub-object of 0x50 bytes; its class is not known yet.
-	char f10[0x50];
-	std::string f60;
-	std::string f70;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055dac5
-void tRequestChatServerInfoResponse::vfunction2( nDataStore::tOutput& output ) const
+void tRequestChatServerInfo::tRequestChatServerInfoResponse::vfunction2( nDataStore::tOutput& output ) const
 {
 	tDateAndTime::StreamOut( output );
 	fn_0055e09c( output << *(const nDataStore::tStreamable*)f10 << f60, &f70 );
 }
 
 // FUNCTION: STARFLEETOP 0x0055dafb
-void tRequestChatServerInfoResponse::vfunction3( nDataStore::tInput& input )
+void tRequestChatServerInfo::tRequestChatServerInfoResponse::vfunction3( nDataStore::tInput& input )
 {
 	// HYPOTHESIS: the original calls the Switch library's date reader (0x00716280), not tDateAndTime::StreamIn.
 	( (nSwitch::tAssignSwitchID*)this )->tAssignSwitchID::vfunction3( input );
 	fn_0055e108( input >> *(nDataStore::tStreamable*)f10 >> f60, &f70 );
 }
 
-}
-}
+
+
 
 // HYPOTHESIS: the sub-object at +0x10 and its owner are of unknown classes.
 class fn_0055db40_Holder

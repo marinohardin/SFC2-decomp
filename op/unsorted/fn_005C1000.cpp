@@ -1,12 +1,12 @@
 // HYPOTHESIS: the owner is tMapRelayS (the symbol table puts the preceding vtable function in
 // that class); the field at +0xd4 is passed on to the new 0x68-byte object's constructor.
-namespace nAsyncMapProcedures {
-class tCreateBaseAIs {
-public:
-	tCreateBaseAIs( void* arg );
-	char pad00[0x68];
-};
-}
+#include "unsorted/nAsyncMapProcedures__tCreateBaseAIs.h"
+// The class is in unsorted/nAsyncMapProcedures__tCreateBaseAIs.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // HYPOTHESIS: the 0x1cc-byte object is the class whose constructor is at 0x005aca6f (the symbol
 // table calls it tMemberCallback<nAsyncMapProcedures::tInitialize, nDataStore::tBuffer const*>,

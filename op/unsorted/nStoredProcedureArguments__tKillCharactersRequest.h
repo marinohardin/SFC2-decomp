@@ -1,0 +1,41 @@
+//	nStoredProcedureArguments__tKillCharactersRequest.h
+//
+//	Name from the exe's RTTI (.?AVtKillCharactersRequest@nStoredProcedureArguments@@), whose
+//	base is nSwitch::tRequestWithResponse. Vftable 0x007b18cc: the scalar deleting destructor
+//	0x00555412, StreamOut 0x00558c3e, StreamIn 0x00558c5d, then the base's slots.
+//	Constructors 0x005553ec, 0x00555463 and 0x005554c9, destructor 0x0055542e.
+//
+#if !defined( nStoredProcedureArguments__tKillCharactersRequest_h )
+#define nStoredProcedureArguments__tKillCharactersRequest_h
+
+#include "Common/Database/DatabaseID.h"
+#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include <vector>
+
+namespace nStoredProcedureArguments
+{
+
+	class tKillCharactersRequest : public nSwitch::tRequestWithResponse
+	{
+	public:
+		// HYPOTHESIS: one of the three constructors takes no argument; the others' arguments
+		// are not recovered.
+		tKillCharactersRequest();
+		virtual ~tKillCharactersRequest();
+
+		// 0x00558c3e: the base's StreamOut, then +0x18 through 0x0053d6fe; 0x00558c5d: the
+		// base's slot 2, then +0x18 through 0x0053d754.
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+	protected:
+		// HYPOTHESIS: the type, as tGetClientCharacterRequest declares the member it streams
+		// with the same helper 0x0053d6fe; the class ends after it (no other member streams).
+		std::vector<nDatabase::tID> field_18;
+	};
+
+}
+
+typedef char nStoredProcedureArguments_tKillCharactersRequest_size_is_0x28[ sizeof( nStoredProcedureArguments::tKillCharactersRequest ) == 0x28 ? 1 : -1 ];
+
+#endif

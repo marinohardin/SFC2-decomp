@@ -1,17 +1,17 @@
 #include "Switch/AsyncProcedure.h"
 
-// HYPOTHESIS: only the destructor (0x0055f3f1, its own unit) is declared; the layout and base
-// are not needed here, the member being the last one.
-namespace nStoredProcedureArguments
-{
+#include "unsorted/nStoredProcedureArguments__tRegisterForNotify.h"
+// The class is in unsorted/nStoredProcedureArguments__tRegisterForNotify.h; empty lines keep the line numbers.
 
-	class tRegisterForNotify
-	{
-	public:
-		virtual ~tRegisterForNotify();
-	};
 
-}
+
+
+
+
+
+
+
+
 
 // Name from the exe's RTTI (.?AVtRegisterForNotify@nAsyncNotifyProcedures@@).
 namespace nAsyncNotifyProcedures { class tRegisterForNotify : public nSwitch::tAsyncProcedure
@@ -30,6 +30,6 @@ using namespace nAsyncNotifyProcedures;
 
 // FUNCTION: STARFLEETOP 0x005cb6b6
 // FUNCTION: STARFLEETOP 0x005cb6d2
-tRegisterForNotify::~tRegisterForNotify()
+nAsyncNotifyProcedures::tRegisterForNotify::~tRegisterForNotify()
 {
 }

@@ -9998,7 +9998,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00550868	function	nStoredProcedureArguments::tExistPreparedMissionRequest::~tExistPreparedMissionRequest	nStoredProcedureArguments::tExistPreparedMissionRequest				fid
 0x0055089d	function	nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionRequest	nStoredProcedureArguments::tExistPreparedMissionRequest				rtti
 0x00550923	function	fn_00550923	nStoredProcedureArguments::tExistPreparedMissionRequest				vtable
-0x0055095b	function	fn_0055095b	tExistPreparedMissionRequest	?vfunction3@tExistPreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	claim		none
+0x0055095b	function	fn_0055095b	nStoredProcedureArguments::tExistPreparedMissionRequest	?vfunction3@tExistPreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	claim		none
 0x005509e2	function	fn_005509e2	nStoredProcedureArguments::tForfeitEvent				vtable
 0x00550a00	function	fn_00550a00	nStoredProcedureArguments::tForfeitEvent				vtable
 0x00550a1e	function	nStoredProcedureArguments::tForfeitEvent::tForfeitEvent	nStoredProcedureArguments::tForfeitEvent				rtti
@@ -10020,7 +10020,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00550e0e	function	nStoredProcedureArguments::tKillPreparedMissionRequest::scalar_deleting_destructor	nStoredProcedureArguments::tKillPreparedMissionRequest				fid
 0x00550e2a	function	nStoredProcedureArguments::tKillPreparedMissionRequest::~tKillPreparedMissionRequest	nStoredProcedureArguments::tKillPreparedMissionRequest				fid
 0x00550e5f	function	fn_00550e5f	nStoredProcedureArguments::tKillPreparedMissionRequest				vtable
-0x00550e96	function	fn_00550e96	tKillPreparedMissionRequest	?vfunction3@tKillPreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	claim		none
+0x00550e96	function	fn_00550e96	nStoredProcedureArguments::tKillPreparedMissionRequest	?vfunction3@tKillPreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	claim		none
 0x00550f1e	function	nStoredProcedureArguments::tMissionMatchEvent::tMissionMatchEvent	nStoredProcedureArguments::tMissionMatchEvent				rtti
 0x00550f57	function	nStoredProcedureArguments::tMissionMatchEvent::scalar_deleting_destructor	nStoredProcedureArguments::tMissionMatchEvent				fid
 0x00550f73	function	nStoredProcedureArguments::tMissionMatchEvent::~tMissionMatchEvent	nStoredProcedureArguments::tMissionMatchEvent				fid
@@ -10060,7 +10060,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005519c8	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::scalar_deleting_destructor	nStoredProcedureArguments::tUpdatePreparedMissionRequest				fid
 0x005519e4	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::~tUpdatePreparedMissionRequest	nStoredProcedureArguments::tUpdatePreparedMissionRequest				fid
 0x00551a19	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMissionRequest	nStoredProcedureArguments::tUpdatePreparedMissionRequest				rtti
-0x00551a84	function	fn_00551a84	tUpdatePreparedMissionRequest	?vfunction3@tUpdatePreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	claim		none
+0x00551a84	function	fn_00551a84	nStoredProcedureArguments::tUpdatePreparedMissionRequest	?vfunction3@tUpdatePreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	claim		none
 0x00551b05	function	nStoredProcedureArguments::tAwardMedal::tAwardMedal	nStoredProcedureArguments::tAwardMedal				rtti
 0x00551b3e	function	nStoredProcedureArguments::tAwardMedal::scalar_deleting_destructor	nStoredProcedureArguments::tAwardMedal				fid
 0x00551b5a	function	nStoredProcedureArguments::tAwardMedal::tAwardMedal	nStoredProcedureArguments::tAwardMedal				rtti

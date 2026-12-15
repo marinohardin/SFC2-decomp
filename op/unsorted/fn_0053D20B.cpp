@@ -16,28 +16,28 @@
 template<>
 std::vector< tShip >::vector( const std::vector< tShip >& _X );
 
-// HYPOTHESIS: the class named in RTTI (vtable 0x007b09f4); the layout is read from its copy
-// constructor at 0x0053d27e, and the member types of the scalars are not known.
-class tTeamMissionCompleteResults : public nDataStore::tStreamable
-{
-public:
-	tTeamMissionCompleteResults( const tTeamMissionCompleteResults& source );
-	virtual	~tTeamMissionCompleteResults();
+#include "unsorted/tTeamMissionCompleteResults.h"
+// The class is in unsorted/tTeamMissionCompleteResults.h; empty lines keep the line numbers.
 
-	virtual	void StreamOut( nDataStore::tOutput& output ) const;
-	virtual	void StreamIn( nDataStore::tInput& input );
 
-	int32u				field_0xc;
-	nDatabase::tID		field_0x10;
-	std::vector< tShip >	field_0x20;
-	int32u				field_0x30;
-	int32u				field_0x34;
-	int32u				field_0x38;
-	std::string			field_0x3c;
-	int32u				field_0x4c;
-	int32u				field_0x50;
-	int32u				field_0x54;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the compiler's implicit memberwise copy constructor, written out.
 // FUNCTION: STARFLEETOP 0x0053d27e
