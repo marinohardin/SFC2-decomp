@@ -79,3 +79,9 @@ void fn_005e49e3_Object::fn_005e4a68(int param_1)
 {
 	m_04 = param_1;
 }
+
+// FUNCTION: STARFLEETOP 0x005e4a72
+void fn_005e49e3_Object::fn_005e4a72(int param_1)
+{
+	m_08 = param_1;
+}

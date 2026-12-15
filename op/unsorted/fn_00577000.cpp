@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00577000.cpp
 // Functions: 0x00577111 to 0x00577111, 1 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include "Common/Database/FileDatabaseMgr.h"
+
+// HYPOTHESIS: the library allocator's construct() instantiation for tDatabaseInfo.
+// FUNCTION: STARFLEETOP 0x00577111
+void fn_00577111(nDatabase::tFileDatabaseMgr::tDatabaseInfo* _P, const nDatabase::tFileDatabaseMgr::tDatabaseInfo& _V)
+{
+	new ((void*)_P) nDatabase::tFileDatabaseMgr::tDatabaseInfo(_V);
+}

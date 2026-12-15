@@ -1,6 +1,19 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00412F08.cpp
 // Functions: 0x00412f08 to 0x00412f28, 3 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+// HYPOTHESIS: the float's value is not known; it is read from the global.
+extern float g_00796ab0;
+extern float g_008e0abc;
+
+// FUNCTION: STARFLEETOP 0x00412f21
+float fn_00412f21()
+{
+	return g_00796ab0;
+}
+
+// FUNCTION: STARFLEETOP 0x00412f28
+float fn_00412f28()
+{
+	return g_008e0abc;
+}
