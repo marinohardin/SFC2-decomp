@@ -524,3 +524,19 @@ int tShuttleBaySystem::vfunction138(unsigned short param_1)
         return 0;
     return *it;
 }
+
+// FUNCTION: STARFLEETOP 0x0045097a
+int tShuttleBaySystem::vfunction139(unsigned short param_1)
+{
+    std::vector<tObject_0044ec9a_item*>::iterator it = field_8c.begin();
+    while (it != field_8c.end())
+    {
+        if (param_1 == 0)
+            break;
+        ++it;
+        param_1 += 0xffff;
+    }
+    if (it == field_8c.end())
+        return 0;
+    return (int)*it;
+}

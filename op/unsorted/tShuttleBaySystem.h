@@ -129,6 +129,8 @@ public:
     virtual void vfunction137(int param_1);
     // HYPOTHESIS: returns element param_1 of the list at field_4f0, or 0 past its end.
     virtual int vfunction138(unsigned short param_1);
+    // HYPOTHESIS: returns element param_1 of the vector field_8c, or 0 past its end.
+    virtual int vfunction139(unsigned short param_1);
     // HYPOTHESIS: the per-frame update in vftable slot 38. The base declares that slot without
     // the float, so this declaration adds a slot; it sits last so it shifts no known slot.
     virtual void vfunction39(float param_1);
