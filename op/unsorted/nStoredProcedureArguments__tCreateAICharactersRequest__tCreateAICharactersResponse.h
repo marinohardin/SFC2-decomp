@@ -20,6 +20,7 @@ class fn_0054340c_owner;
 namespace nDataStore
 {
 tInput& operator>>( tInput& input, std::vector< fn_0054340c_owner >& value );
+tOutput& operator<<( tOutput& output, const std::vector< fn_0054340c_owner >& value );
 }
 
 namespace nStoredProcedureArguments
