@@ -16,7 +16,7 @@ void tFlashVarButton::vfunction43( tPoint pt )
 	// MATCH-ONLY: the original calls through the tFlasher part at +0x1a0 without the base
 	// conversion's null check; vfunction2 by name is ambiguous here, so the part is reached
 	// from its first member.
-	tFlasher *flasher = (tFlasher *)((char *)&this->tFlasher::field_4 - 8);
+	tFlasher *flasher = (tFlasher *)((char *)&this->tFlasher::field_8 - 8);
 	flasher->vfunction2( false );
 	tVariableBtn::vfunction43( pt );
 }

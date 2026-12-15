@@ -10,8 +10,8 @@ tFlashPToggle::~tFlashPToggle()
 void tFlashPToggle::vfunction43( tPoint pt )
 {
 	// MATCH-ONLY: the original reaches the tFlasher part at +0x188 without the base conversion's null check
-	// HYPOTHESIS: the compiler places the tFlasher part at +0x190 here, so the offset is reached from field_4
-	tFlasher *flasher =(tFlasher *)((char *)&this->tFlasher::field_4 - 8);
+	// HYPOTHESIS: the compiler places the tFlasher part at +0x190 here, so the offset is reached from field_8
+	tFlasher *flasher =(tFlasher *)((char *)&this->tFlasher::field_8 - 8);
 	flasher->vfunction2( false );
 	tPushToggle::vfunction43( pt );
 }

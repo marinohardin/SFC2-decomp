@@ -33,7 +33,7 @@ public:
 	// it returns true show that image (0x006849d0).
 	bool fn_004ca1e5( tSpriteCntl *sprites, int *image, int state, bool flag );
 
-	int field_4;	// HYPOTHESIS: no use seen; the bytes at +0x8 start past it
+	// The double aligns the class to 8, so the members start at +0x8, past the vftable pointer.
 	bool field_8;	// the flashing is on (0x004ca293 compares and stores it)
 	unsigned char field_9;	// HYPOTHESIS: a flag; the constructor sets it to 1
 	unsigned char field_a;	// HYPOTHESIS: a flag; 0x004ca293 sets it when the flashing stops
