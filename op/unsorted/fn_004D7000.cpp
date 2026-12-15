@@ -79,6 +79,20 @@ void tBaseWeapon::vfunction52()
     }
 }
 
+// FUNCTION: STARFLEETOP 0x004d72b4
+void tBaseWeapon::vfunction53(int param_1)
+{
+    ((tRepairableShipSystem *)this)->tRepairableShipSystem::vfunction53(param_1);
+    if (field_10 <= 0)
+    {
+        vfunction100();
+    }
+    else
+    {
+        vfunction102();
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x004d72dc
 void tBaseWeapon::vfunction54(int param_1)
 {
