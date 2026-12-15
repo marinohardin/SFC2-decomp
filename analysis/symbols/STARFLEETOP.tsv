@@ -10578,13 +10578,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055c830	function	nStoredProcedureArguments::tUpdateShipsRequest::tUpdateShipsRequest	nStoredProcedureArguments::tUpdateShipsRequest				rtti
 0x0055c896	function	fn_0055c896					none
 0x0055c915	function	fn_0055c915	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse				vtable
-0x0055c927	function	fn_0055c927	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse				vtable
+0x0055c927	function	fn_0055c927	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse	?StreamIn@tGetNewsResponse@tGetNewsRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0055c939	function	nStoredProcedureArguments::tGetNewsRequest::tGetNewsRequest	nStoredProcedureArguments::tGetNewsRequest				rtti
 0x0055c970	function	nStoredProcedureArguments::tGetNewsRequest::scalar_deleting_destructor	nStoredProcedureArguments::tGetNewsRequest				fid
 0x0055c98c	function	nStoredProcedureArguments::tGetNewsRequest::tGetNewsRequest	nStoredProcedureArguments::tGetNewsRequest	??0tGetNewsRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@JABVtID@nDatabase@@@Z	callers		rtti
 0x0055ca03	function	nStoredProcedureArguments::tGetNewsRequest::~tGetNewsRequest	nStoredProcedureArguments::tGetNewsRequest	??1tGetNewsRequest@nStoredProcedureArguments@@UAE@XZ	callers		rtti
 0x0055ca3e	function	fn_0055ca3e					none
-0x0055ca94	function	fn_0055ca94					none
+0x0055ca94	function	fn_0055ca94		?fn_0055ca94@@YAAAVtInput@nDataStore@@AAV12@AAV?$list@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@@Z	add		none
 0x0055cb3e	function	fn_0055cb3e					none
 0x0055cb65	function	fn_0055cb65					none
 0x0055cb9f	function	fn_0055cb9f					none
