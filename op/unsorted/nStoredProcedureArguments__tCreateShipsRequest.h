@@ -29,9 +29,12 @@ public:
 class fn_005578b0_Vector
 {
 public:
+	// MATCH-ONLY: the default constructor of the standard vector, inlined at 0x00557aa4; its
+	// empty allocator's copy is the byte stored at +0.
+	fn_005578b0_Vector( const std::allocator<fn_005578b0_Element>& al = std::allocator<fn_005578b0_Element>() ) : m00( al ), m04( 0 ), m08( 0 ), m0c( 0 ) {}
 	~fn_005578b0_Vector() { fn_005578b0(); }
 	void fn_005578b0();
-	int m00;
+	std::allocator<fn_005578b0_Element> m00;
 	fn_005578b0_Element* m04;
 	fn_005578b0_Element* m08;
 	fn_005578b0_Element* m0c;

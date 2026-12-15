@@ -97,11 +97,11 @@ inline tMetaSpecLoader::tCreateShipParams::tCreateShipParams(int param_1)
 {
 }
 
-// The original's constructor at 0x00557aa4, not claimed; the class's vtable and implicit
-// destructor are compiled from here.
-nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsRequest()
-{
-}
+// The class's vtable and implicit destructor are compiled from its constructor, 0x00557aa4,
+// defined at the end of this file.
+
+
+
 
 // The response's vtable and implicit destructor are compiled from here.
 // HYPOTHESIS: the unused argument of tResponse's constructor is 0.
@@ -128,6 +128,11 @@ tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse( const tCreateSh
 	field_10( ids ),
 	// HYPOTHESIS: the getter is shared with tSellShipRequest (identical code folded).
 	field_20( reinterpret_cast<const tSellShipRequest*>( pRequest )->fn_0055e613() )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00557aa4
+tCreateShipsRequest::tCreateShipsRequest()
 {
 }
 
