@@ -1,0 +1,37 @@
+//	tSFCStatic.h: tSFCStatic, a static text of the game's panels.
+// Evidence:  class (RTTI: type descriptor named tSFCStatic; vftable 0x007a5180, and 0x007a5174 for
+// the tVisNotifiee part at +0x70: its destructor 0x004cc17e stores both; original file unknown)
+
+#ifndef tSFCStatic_h
+#define tSFCStatic_h 1
+
+#include "unsorted/tVisObject.h"
+#include "unsorted/tFleetEntry.h"	// tVisNotifiee
+
+// The destructor (0x004cc17e) frees the block at +0xa0 when it is set, calls slot 11 of the
+// object at +0xb0 and clears the pointer, destroys the tVisNotifiee part at +0x70, and runs
+// tVisObject's. tHKEntry's destructor (0x004ccc7d) jumps to it.
+class tSFCStatic : public tVisObject, public tVisNotifiee
+{
+public:
+	// HYPOTHESIS: vfunction24 sets the static's text, as 0x004c3a36 calls it.
+	virtual void vfunction22();
+	virtual void *vfunction23();
+	virtual void vfunction24(const tString &s);
+
+	int field_64;
+	int field_68;
+	int field_6c;
+	// +0x70: the tVisNotifiee part.
+	void *field_a0;	// HYPOTHESIS: a block the destructor frees
+	int field_a4;
+	int field_a8;
+	int field_ac;
+	tObjBase *field_b0;	// HYPOTHESIS: an object the destructor releases through slot 11
+};
+
+// HYPOTHESIS: the size; no constructor or allocation of the class has been read. tHKEntry
+// (0x004ccd50) reads a flag at +0xbc, past the members above.
+typedef char tSFCStatic_size_is_0xb4[ sizeof( tSFCStatic ) == 0xb4 ? 1 : -1 ];
+
+#endif	// tSFCStatic_h
