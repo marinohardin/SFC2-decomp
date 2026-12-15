@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tETrait_Explosion.cpp
-// Functions: 0x00536f15 to 0x00537052, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tETrait_Explosion.h"
+
+extern const char *g_0085adf0;	// HYPOTHESIS: the class name string pointer
+
+// FUNCTION: STARFLEETOP 0x00536f73
+const char *tETrait_Explosion::vfunction6()
+{
+	return g_0085adf0;
+}

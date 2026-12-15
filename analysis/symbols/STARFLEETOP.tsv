@@ -8949,7 +8949,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00536ec0	function	fn_00536ec0	tETrait_Creator_ElectricSpark				vtable
 0x00536ec6	function	fn_00536ec6	tETrait_Creator_ElectricSpark				vtable
 0x00536f15	function	tETrait_Explosion::tETrait_Explosion	tETrait_Explosion				rtti
-0x00536f73	function	fn_00536f73	tETrait_Explosion				vtable
+0x00536f73	function	fn_00536f73	tETrait_Explosion	?vfunction6@tETrait_Explosion@@UAEPBDXZ	claim		vtable
 0x00536f79	function	tETrait_Explosion::scalar_deleting_destructor	tETrait_Explosion				rtti
 0x00536f95	function	tETrait_Explosion::~tETrait_Explosion	tETrait_Explosion				rtti
 0x00536fcf	function	fn_00536fcf	tETrait_Explosion				vtable
