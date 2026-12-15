@@ -17,7 +17,7 @@ void tMissionProfile::tMissionInfo::fn_0053d60f( const fn_0053d60f_arg& source )
 // FUNCTION: STARFLEETOP 0x0053d638
 void tMissionProfile::tMissionInfo::StreamOut( nDataStore::tOutput& output ) const
 {
-	output << field_20 << (int32u)field_30<< field_10;
+	output << field_20 << field_30 << field_10;
 }
 
 // FUNCTION: STARFLEETOP 0x0053d662

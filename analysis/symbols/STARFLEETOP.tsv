@@ -8905,8 +8905,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00535877	function	fn_00535877	tShipStrength	?fn_00535877@tShipStrength@@QAEXV1@@Z	claim		none
 0x005358b0	function	tShipStrength::StreamOut	tShipStrength	?StreamOut@tShipStrength@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x00535919	function	fn_00535919		??6tOutput@nDataStore@@QAEAAV01@K@Z	add		none
+0x00535919	folded	fn_00535919	nDataStore::tOutput	??6tOutput@nDataStore@@QAEAAV01@M@Z	add		none
 0x0053593a	function	tShipStrength::StreamIn	tShipStrength	?StreamIn@tShipStrength@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x00535998	function	fn_00535998		??5tInput@nDataStore@@QAEAAV01@AAJ@Z	add		none
+0x00535998	folded	fn_00535998	nDataStore::tInput	??5tInput@nDataStore@@QAEAAV01@AAM@Z	add		none
 0x005359b6	function	fn_005359b6					none
 0x00535a23	function	fn_00535a23					none
 0x00535a47	function	fn_00535a47					none
