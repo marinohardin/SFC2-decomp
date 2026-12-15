@@ -8975,7 +8975,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00537399	function	fn_00537399		?fn_00537399@fn_0053735b_Object@@QAEXNABUtPoint3@@@Z	claim		none
 0x005373f2	function	tETrait_PlasmaVent::tETrait_PlasmaVent	tETrait_PlasmaVent				rtti
 0x005374a7	function	fn_005374a7	tETrait_PlasmaVent	?vfunction6@tETrait_PlasmaVent@@UAEPBDXZ	claim		vtable
-0x005374ad	function	tETrait_PlasmaVent::scalar_deleting_destructor	tETrait_PlasmaVent				rtti
+0x005374ad	function	tETrait_PlasmaVent::scalar_deleting_destructor	tETrait_PlasmaVent	??_GtETrait_PlasmaVent@@UAEPAXI@Z	claim		rtti
 0x005374c9	function	tETrait::~tETrait	tETrait				rtti
 0x005374d0	function	fn_005374d0	tETrait_PlasmaVent				vtable
 0x005376cc	function	fn_005376cc	tETrait_PlasmaVent				vtable
