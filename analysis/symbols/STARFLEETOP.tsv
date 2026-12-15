@@ -10359,7 +10359,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055769f	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse::tScrapShipsResponse	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse	??0tScrapShipsResponse@tScrapShipsRequest@nStoredProcedureArguments@@QAE@J@Z	add		rtti
 0x005576cb	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse::scalar_deleting_destructor	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse				fid
 0x005576e7	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse::~tScrapShipsResponse	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse				fid
-0x0055771c	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsRequest	nStoredProcedureArguments::tScrapShipsRequest				rtti
+0x0055771c	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsRequest	nStoredProcedureArguments::tScrapShipsRequest	??0tScrapShipsRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x00557735	thunk	fn_00557735					none
 0x0055773a	function	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsRequest	nStoredProcedureArguments::tScrapShipsRequest	??0tScrapShipsRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@@Z	add		rtti
 0x005577ba	function	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse::~tCreateShipsResponse	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse	??1tCreateShipsResponse@tCreateShipsRequest@nStoredProcedureArguments@@UAE@XZ	claim		claim
