@@ -9551,7 +9551,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00547448	function	fn_00547448					none
 0x0054744c	function	fn_0054744c					none
 0x00547450	function	fn_00547450					none
-0x0054745f	function	tNewsStory::tDetailTime::tDetailTime	tNewsStory::tDetailTime	?fn_0054745f@tNewsStory@@QBE?AVtDetailTime@1@XZ	callers		rtti
+0x0054745f	function	tNewsStory::tDetailTime::tDetailTime	tNewsStory::tDetailTime	?fn_0054745f@tNewsStory@@QBE?AVtDetailTime@1@XZ	claim		rtti
 0x00547492	function	tClassAllocator<tNewsStory>::tClassAllocator<tNewsStory>	tClassAllocator<tNewsStory>				rtti
 0x005474ce	function	fn_005474ce	tClassAllocator<tNewsStory>				vtable
 0x0054751a	function	fn_0054751a	tClassAllocator<tNewsStory>				vtable

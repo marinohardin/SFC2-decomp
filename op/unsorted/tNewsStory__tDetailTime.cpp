@@ -17,3 +17,9 @@ tNewsStory::tDetailTime::tDetailTime( long field0C, long field10 )
 	fField0C = field0C;
 	fField10 = field10;
 }
+
+// FUNCTION: STARFLEETOP 0x0054745f
+tNewsStory::tDetailTime tNewsStory::fn_0054745f() const
+{
+	return fDetailTime;
+}
