@@ -10,3 +10,15 @@
 tMultiStateSel::~tMultiStateSel()
 {
 }
+
+// HYPOTHESIS: the click handler (slot 43): toggles the selection and shows its state.
+// FUNCTION: STARFLEETOP 0x004c980d
+void tMultiStateSel::vfunction43( tPoint pt )
+{
+	field_17c = !field_17c;
+	field_70 = field_180;
+	if ( field_17c )
+		field_70++;
+	vfunction42();
+	fn_0045f4c2();
+}
