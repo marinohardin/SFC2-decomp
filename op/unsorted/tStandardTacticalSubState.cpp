@@ -4,25 +4,25 @@
 // Profile:   game-release (harness/units.json)
 
 // HYPOTHESIS: slots 0 to 3 are placeholders; only slot 4 (the name) is known from 0x004bc9aa.
-// HYPOTHESIS: the destructor's base class chain is not declared yet; its inlined destructor
-// calls fn_0040c79c with the object at 0x0091a1e0.
-extern int g_0091a1e0;
-void __stdcall fn_0040c79c(void *);
+#include "unsorted/tSState.h"
+#include "unsorted/tTacticalSubState.h"
+// The classes are in unsorted/tSState.h and unsorted/tTacticalSubState.h; empty lines keep the
+// line numbers.
 
-class tSState
-{
-public:
-	virtual ~tSState() {}
-};
 
-class tTacticalSubState : public tSState
-{
-public:
-	virtual ~tTacticalSubState()
-	{
-		fn_0040c79c(&g_0091a1e0);
-	}
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 class tStandardTacticalSubState : public tTacticalSubState
 {
