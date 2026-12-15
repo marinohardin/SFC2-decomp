@@ -13,6 +13,15 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include <vector>
 
+// The element class is declared in unsorted/fn_0053F000.cpp, which also defines the vector's
+// stream-in operator (0x0053ffd7).
+class fn_0054340c_owner;
+
+namespace nDataStore
+{
+tInput& operator>>( tInput& input, std::vector< fn_0054340c_owner >& value );
+}
+
 namespace nStoredProcedureArguments
 {
 
@@ -33,8 +42,10 @@ namespace nStoredProcedureArguments
 		protected:
 			// 0x00551d27 copies a temporary allocator byte to +0x10 and zeroes +0x14..+0x1c:
 			// a default-constructed vector.
-			// HYPOTHESIS: the element type is the one 0x0053fece streams (fn_0054340c_owner),
-			// declared only in unsorted/fn_0053F000.cpp; int32 stands in until it has a header.
+			// 0x00551da4 reads it through 0x0053ffd7, the stream-in operator of a vector of
+			// fn_0054340c_owner. That class is complete only inside unsorted/fn_0053F000.cpp,
+			// and the constructor needs a complete element, so int32 stands in until the
+			// element has a header.
 			std::vector< int32 >	m_10;
 		};
 
