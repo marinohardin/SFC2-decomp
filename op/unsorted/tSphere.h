@@ -12,10 +12,12 @@ class fn_0040f87f_Target;
 // transforms each 12-byte vertex of field_4 with tMatrix::mTransform (0x0069c970).
 class tSphere {
 public:
-    // HYPOTHESIS: vtable 0x00798488 slot 1 (slot 0 is the deleting destructor). The body at
-    // 0x0040f164 reads six arguments at [ebp+8]..[ebp+0x1c] as float, int, int, float, float,
-    // float, returns in al (mov al,1 / xor al,al) and ends with ret 0x18 at 0x0040f87c.
-    virtual bool vfunction2(float radius, int param_2, int param_3, float param_4, float param_5, float param_6);
+    // HYPOTHESIS: vtable 0x00798488 slot 1 (slot 0 is the deleting destructor). It returns in
+    // al (mov al,1 / xor al,al) and its shared epilogue 0x0040f86c pops seven stack words
+    // (ret 0x1c). The call in t3DVisual_Sun's constructor (0x0042f230, at 0x0042f29e) pushes
+    // float, int, int, a 12-byte value built in place by the three-float constructor at
+    // 0x0041c983, then a float: so the fourth argument is a tPoint3 by value.
+    virtual bool vfunction2(float radius, int param_2, int param_3, tPoint3 param_4, float param_5);
     // HYPOTHESIS: vtable slot 2.
     virtual void vfunction3();
     // HYPOTHESIS: vtable slot 3.
@@ -54,5 +56,12 @@ public:
 
 // HYPOTHESIS: 0x2c, the end of the last member the functions read; no allocation confirms it.
 typedef char tSphere_size_is_0x2c[sizeof(tSphere) == 0x2c ? 1 : -1];
+
+// HYPOTHESIS: the one sphere every sun draws. t3DVisual_Sun's slot 6 (0x0042f358) passes it to
+// tSphere::vfunction4 by address; its constructor (0x0042f230) builds it once, testing and then
+// setting the byte at 0x008f5888. 0x0042f20b tears it down (sets tSphere's vtable, calls
+// vfunction3) under a guard bit at 0x008f5889. Where the original defines it is not known.
+extern tSphere g_008f5890;
+extern char g_008f5888;
 
 #endif	// tSphere_h
