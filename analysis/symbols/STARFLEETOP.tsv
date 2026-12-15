@@ -5767,8 +5767,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c92bf	function	fn_004c92bf	tFlashPToggle				vtable
 0x004c9306	function	fn_004c9306					none
 0x004c933b	function	tDisableToggle::~tDisableToggle	tDisableToggle				rtti
-0x004c93a4	function	tDisableToggle::scalar_deleting_destructor	tDisableToggle				rtti
-0x004c93c0	function	tDisableToggle::~tDisableToggle	tDisableToggle				rtti
+0x004c93a4	function	tDisableToggle::scalar_deleting_destructor	tDisableToggle	??_GtDisableToggle@@UAEPAXI@Z	claim		rtti
+0x004c93c0	function	tDisableToggle::~tDisableToggle	tDisableToggle	??1tDisableToggle@@UAE@XZ	claim		rtti
 0x004c9429	function	fn_004c9429	tDisableToggle				vtable
 0x004c9510	function	fn_004c9510	tDisableToggle				vtable
 0x004c9546	function	fn_004c9546	tDisableToggle				vtable

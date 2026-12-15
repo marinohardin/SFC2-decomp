@@ -1,6 +1,7 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tDisableToggle.cpp
-// Functions: 0x004c933b to 0x004c963b, 9 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tDisableToggle.h"
+
+// FUNCTION: STARFLEETOP 0x004c93a4
+// FUNCTION: STARFLEETOP 0x004c93c0
+tDisableToggle::~tDisableToggle()
+{
+}
