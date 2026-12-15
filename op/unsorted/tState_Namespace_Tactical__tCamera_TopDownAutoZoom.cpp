@@ -18,4 +18,11 @@ void tCamera_TopDownAutoZoom::vfunction2()
 	field_24 = 0.0f;
 }
 
+// FUNCTION: STARFLEETOP 0x004ae387
+void tCamera_TopDownAutoZoom::vfunction4( float arg1 )
+{
+	if( field_28 )
+		field_10 += arg1;
+}
+
 }
