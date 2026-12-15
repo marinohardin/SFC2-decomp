@@ -13,10 +13,10 @@
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/tHexPoint.h"
 
-namespace nStoredProcedureArguments
-{
+namespace nStoredProcedureArguments { class tRequestChangeHexAttribute; }
 
-	class tRequestChangeHexAttribute : public nDataStore::tStreamable
+// Defined by its qualified name, so the nested class reads under its full name too.
+class nStoredProcedureArguments::tRequestChangeHexAttribute : public nDataStore::tStreamable
 	{
 	public:
 		class tPlayLoad : public nDataStore::tStreamable
@@ -59,8 +59,6 @@ namespace nStoredProcedureArguments
 		// HYPOTHESIS: the type and so the class's size; a hex attribute change names a hex.
 		tHexPoint field_2c;
 	};
-
-}
 
 typedef char nStoredProcedureArguments_tRequestChangeHexAttribute_tPlayLoad_size_is_0x18[ sizeof( nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad ) == 0x18 ? 1 : -1 ];
 // HYPOTHESIS: the size, from the type of the member at +0x2c.

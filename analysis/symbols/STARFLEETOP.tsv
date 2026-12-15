@@ -9875,7 +9875,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054eb26	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tRequestChangeHexAttribute	nStoredProcedureArguments::tRequestChangeHexAttribute				rtti
 0x0054eb6b	function	nStoredProcedureArguments::tRequestChangeHexAttribute::scalar_deleting_destructor	nStoredProcedureArguments::tRequestChangeHexAttribute				rtti
 0x0054eb87	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tRequestChangeHexAttribute	nStoredProcedureArguments::tRequestChangeHexAttribute				rtti
-0x0054ec04	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::scalar_deleting_destructor	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad				rtti
+0x0054ec04	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::scalar_deleting_destructor	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad	??_GtPlayLoad@tRequestChangeHexAttribute@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
 0x0054ec20	function	nStoredProcedureArguments::tRequestChangeHexAttribute::~tRequestChangeHexAttribute	nStoredProcedureArguments::tRequestChangeHexAttribute				rtti
 0x0054ec6a	function	fn_0054ec6a	nStoredProcedureArguments::tRequestChangeHexAttribute				vtable
 0x0054ec9b	function	fn_0054ec9b	nStoredProcedureArguments::tRequestChangeHexAttribute				vtable
@@ -9883,7 +9883,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054ed07	function	fn_0054ed07					none
 0x0054ed22	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad				rtti
 0x0054ed45	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad				rtti
-0x0054ed70	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::~tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad				rtti
+0x0054ed70	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::~tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad	??1tPlayLoad@tRequestChangeHexAttribute@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0054ed9c	function	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::tRequestEmpireStatusResponse	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse				rtti
 0x0054edb4	function	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::scalar_deleting_destructor	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse				rtti
 0x0054edd0	function	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::~tRequestEmpireStatusResponse	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse				rtti

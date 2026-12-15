@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tRequestChangeHexAttribute__tPlayLoad.cpp
-// Functions: 0x0054ecce to 0x0054ed70, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	nStoredProcedureArguments__tRequestChangeHexAttribute__tPlayLoad.cpp
+//
+#include "unsorted/nStoredProcedureArguments__tRequestChangeHexAttribute__tPlayLoad.h"
+
+// The original's destructor is 11 bytes: it stores the class's vftable and jumps to
+// nDataStore::tStreamable's destructor. The three members at +0xc are plain dwords, so
+// the body has nothing of its own to destroy.
+// FUNCTION: STARFLEETOP 0x0054ec04
+// FUNCTION: STARFLEETOP 0x0054ed70
+nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::~tPlayLoad()
+{
+}
