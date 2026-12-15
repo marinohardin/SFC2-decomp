@@ -7,6 +7,7 @@
 
 #include "unsorted/tTurnRateBar.h"
 #include "unsorted/tChargeRateBar.h"
+#include "unsorted/tAmbientLightBar.h"
 
 // HYPOTHESIS: slot 1 of a tValue<float> takes a float here (0x004c0409 pushes one), while
 // 0x0043e642 passes an int to the same slot; this view gives it a float.
@@ -29,6 +30,16 @@ void tChargeRateBar::vfunction49()
 {
 	tDragBar::vfunction49();
 	( (fn_004c0409_value *)&field_148 )->vfunction2( field_114 );
+}
+
+extern float g_f0083e7ac;
+
+// FUNCTION: STARFLEETOP 0x004c0689
+void tAmbientLightBar::vfunction55( float value )
+{
+	tDragBar::vfunction55( value );
+	g_f0083e7ac = value;
+	( (fn_004c0409_value *)&field_148 )->vfunction2( value );
 }
 
 // FUNCTION: STARFLEETOP 0x004c07d8

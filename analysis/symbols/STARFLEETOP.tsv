@@ -5371,7 +5371,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c0602	function	fn_004c0602					none
 0x004c060c	function	fn_004c060c					none
 0x004c0633	function	fn_004c0633	tSoundVolBar				vtable
-0x004c0689	function	fn_004c0689	tAmbientLightBar				vtable
+0x004c0689	function	fn_004c0689	tAmbientLightBar	?vfunction55@tAmbientLightBar@@UAEXM@Z	claim		vtable
 0x004c06c3	function	fn_004c06c3					none
 0x004c06cd	function	fn_004c06cd					none
 0x004c06f4	function	fn_004c06f4	tVoiceVolBar				vtable
