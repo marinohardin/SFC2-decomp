@@ -991,7 +991,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041d4db	function	tEntity_PPDFire::~tEntity_PPDFire	tEntity_PPDFire				rtti
 0x0041d5be	function	fn_0041d5be	tEntity_PPDFire	?vfunction11@tEntity_PPDFire@@UAEXAAVtSFCStream@@K@Z	claim		none
 0x0041d5f9	function	fn_0041d5f9	tEntity_PPDFire	?vfunction21@tEntity_PPDFire@@UAEHXZ	claim		none
-0x0041d5fd	function	fn_0041d5fd	tEntity_PPDFire				vtable
+0x0041d5fd	function	fn_0041d5fd	tEntity_PPDFire	?vfunction22@tEntity_PPDFire@@UAEXIPAX@Z	claim		vtable
 0x0041d6bf	function	fn_0041d6bf	tEntity_PPDFire				vtable
 0x0041dbc5	function	tEntity_ESG::tEntity_ESG	tEntity_ESG	??0tEntity_ESG@@QAE@XZ	claim		claim
 0x0041dbed	function	fn_0041dbed	tEntity_ESG	?vfunction26@tEntity_ESG@@UAEXFHHHH@Z	claim		none
