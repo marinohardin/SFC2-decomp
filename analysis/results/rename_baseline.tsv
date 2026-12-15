@@ -185,5 +185,3 @@ address	base symbol	new symbol
 0x00495324	?fn_00495324@tMultiPlasmaXPanel@@UAEXXZ	?vfunction7@tMultiPlasmaXPanel@@UAEXXZ
 # tFleetPanel's vtable 0x007a0034 holds 0x0048c3e7 in slot 5, one past tArea3Panel's five slots: vfunction6 is a virtual the panel adds.
 0x0048c3e7	?vfunction6@tFleetPanel@@QAEXMHH@Z	?vfunction6@tFleetPanel@@UAEXMHH@Z
-# 0x004c9b48: tButton derives from tControl (its constructor 0x004c1806 calls tControl's 0x00684a70), whose slot 42 takes a tPoint; tA3WpPnlBtn's 0x004c9b48 (ret 4) overrides it.
-0x004c9b48	?vfunction43@tA3WpPnlBtn@@UAEXH@Z	?vfunction43@tA3WpPnlBtn@@UAEXUtPoint@@@Z

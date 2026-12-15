@@ -13,12 +13,13 @@ class fn_004d6863_owner;
 class tA3WpPnlBtn : public tValueBtn
 {
 public:
-	// 0x004c9b48 (ret 4): overrides tControl's slot 42, which takes a tPoint.
-	virtual void vfunction43( tPoint pt );
 	virtual void vfunction48();
 	virtual void vfunction49();
 	virtual void vfunction50();
 	virtual void vfunction51( int n );
+	// HYPOTHESIS: 0x004c9b48 (ret 4) overrides tControl's slot 42, which takes a tPoint; its
+	// definition still takes an int, so it is declared last, past the slots it would move.
+	virtual void vfunction43( int n );
 
 	bool field_17c;
 	int field_180;
