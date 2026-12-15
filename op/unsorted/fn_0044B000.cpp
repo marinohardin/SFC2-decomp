@@ -11,3 +11,9 @@ float tShipSystemsExt::vfunction47()
     float factor[6] = { 3.0f, 1.5f, 1.0f, 0.5f, 0.0f, 0.0f };
     return factor[((tEntityShip*)m6ac)->field_944 - 1];
 }
+
+// FUNCTION: STARFLEETOP 0x0044b0cc
+float tShipSystemsExt::vfunction48()
+{
+    return m9b8;
+}

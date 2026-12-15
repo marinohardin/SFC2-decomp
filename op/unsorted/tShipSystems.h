@@ -66,7 +66,7 @@ public:
     virtual void vfunction45( bool param_1 ) = 0;
     virtual void vfunction46() = 0;
     virtual float vfunction47() = 0;	// 0x0044b090 returns in st(0)
-    virtual void vfunction48() = 0;
+    virtual float vfunction48() = 0;	// 0x0044b0cc returns in st(0)
     virtual void vfunction49() = 0;
     virtual void vfunction50() = 0;
     virtual float vfunction51( int param_1 ) = 0;
