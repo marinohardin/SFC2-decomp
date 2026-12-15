@@ -18,6 +18,7 @@ public:
 	virtual void vfunction43( tPoint pt );
 	virtual void vfunction44( tPoint pt );
 	virtual void vfunction45( tPoint pt );
+	virtual void vfunction47();
 
 	unsigned char field_178;	// HYPOTHESIS: set for the button that steps backwards
 	int field_17C;
