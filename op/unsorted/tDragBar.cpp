@@ -91,3 +91,17 @@ void tDragBar::vfunction56( float value )
 		vfunction49();
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x004bfc16
+void tDragBar::vfunction57( float value )
+{
+	if ( value < field_118 )
+		value = field_118;
+	if ( value != field_11c )
+	{
+		field_11c = value;
+		if ( field_114 > value )
+			vfunction51( value );
+		vfunction49();
+	}
+}

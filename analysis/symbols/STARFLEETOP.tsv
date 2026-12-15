@@ -5343,7 +5343,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bfaab	function	fn_004bfaab	tDragBar	?vfunction43@tDragBar@@UAEXUtPoint@@@Z	claim		vtable
 0x004bfb4f	function	fn_004bfb4f	tDragBar	?vfunction55@tDragBar@@UAEXM@Z	claim		vtable
 0x004bfbb8	function	fn_004bfbb8	tDragBar	?vfunction56@tDragBar@@UAEXM@Z	claim		vtable
-0x004bfc16	function	fn_004bfc16	tDragBar				vtable
+0x004bfc16	function	fn_004bfc16	tDragBar	?vfunction57@tDragBar@@UAEXM@Z	claim		vtable
 0x004bfc74	function	fn_004bfc74	tDragBar				vtable
 0x004bfd72	function	fn_004bfd72	tDragBar				vtable
 0x004bfde4	function	fn_004bfde4		?fn_004bfde4@tDragBar@@QAEXPAVtAsset@@H@Z	add		none
