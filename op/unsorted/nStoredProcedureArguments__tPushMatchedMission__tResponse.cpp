@@ -26,35 +26,35 @@ inline tnPtr* tSmartPtr<tnPtr>::operator->() const
 	return fObject;
 }
 
+#include "unsorted/nStoredProcedureArguments__tPushMatchedMission.h"
+// The class is in unsorted/nStoredProcedureArguments__tPushMatchedMission.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 namespace nStoredProcedureArguments
 {
-
-	// Name from the exe's RTTI (.?AVtPushMatchedMission@nStoredProcedureArguments@@).
-	class tPushMatchedMission : public nSwitch::tRequestWithResponse
-	{
-	public:
-		// Name from the exe's RTTI. Not derived from nSwitch::tResponse: the constructor calls
-		// tStreamable's directly.
-		class tResponse : public nDataStore::tStreamable
-		{
-		public:
-			tResponse();
-			// The destructor is the compiler's own; the original's deleting destructor is
-			// written out below.
-			tResponse* scalar_deleting_destructor( unsigned char flags );
-
-			virtual	void StreamOut( nDataStore::tOutput& output ) const;
-			virtual	void StreamIn( nDataStore::tInput& input );
-
-			bool m_0c;
-			tSmartPtr<tObject_005d3679> m_10;
-			int32 m_14;
-			nDatabase::tID m_18;
-		};
-	};
-
 // FUNCTION: STARFLEETOP 0x00551189
-tPushMatchedMission::tResponse::tResponse() :
+nStoredProcedureArguments::tPushMatchedMission::tResponse::tResponse() :
 	tStreamable( 0 )
 {
 }
@@ -64,7 +64,7 @@ tPushMatchedMission::tResponse::tResponse() :
 // it is written out as a member; tResponse declares no destructor, so the compiler's own
 // (0x005511e6, which has no source line either) is called, then the object is deleted when
 // bit 0 of the flag is set.
-tPushMatchedMission::tResponse* tPushMatchedMission::tResponse::scalar_deleting_destructor( unsigned char flags )
+tPushMatchedMission::tResponse* nStoredProcedureArguments::tPushMatchedMission::tResponse::scalar_deleting_destructor( unsigned char flags )
 {
 	this->tResponse::~tResponse();
 	if( flags & 1 )
@@ -73,7 +73,7 @@ tPushMatchedMission::tResponse* tPushMatchedMission::tResponse::scalar_deleting_
 }
 
 // FUNCTION: STARFLEETOP 0x005512c0
-void tPushMatchedMission::tResponse::StreamOut( nDataStore::tOutput& output ) const
+void nStoredProcedureArguments::tPushMatchedMission::tResponse::StreamOut( nDataStore::tOutput& output ) const
 {
 	if( m_10 && m_10->fn_00717a90() )
 	{
@@ -82,7 +82,7 @@ void tPushMatchedMission::tResponse::StreamOut( nDataStore::tOutput& output ) co
 }
 
 // FUNCTION: STARFLEETOP 0x0055131a
-void tPushMatchedMission::tResponse::StreamIn( nDataStore::tInput& input )
+void nStoredProcedureArguments::tPushMatchedMission::tResponse::StreamIn( nDataStore::tInput& input )
 {
 	nSwitch::tAddress* address = new nSwitch::tAddress;
 	m_0c = input.Get() != 0;

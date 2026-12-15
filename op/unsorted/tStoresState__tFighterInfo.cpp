@@ -5,17 +5,17 @@
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/tStoresState.h"
 
-// HYPOTHESIS: RTTI names the class; its three slots are those of nDataStore::tStreamable. The
-// member names and types come from the stream operators StreamOut and StreamIn call.
-class tStoresState::tFighterInfo : public nDataStore::tStreamable
-{
-public:
-	virtual void StreamOut( nDataStore::tOutput& output ) const;
-	virtual void StreamIn( nDataStore::tInput& input );
+#include "unsorted/tStoresState__tFighterInfo.h"
+// The class is in unsorted/tStoresState__tFighterInfo.h; empty lines keep the line numbers.
 
-	std::string m0c;
-	int32u m1c;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004511d6
 void tStoresState::tFighterInfo::StreamOut( nDataStore::tOutput& output ) const

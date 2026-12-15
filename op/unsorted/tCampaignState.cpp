@@ -39,37 +39,8 @@ void fn_004d32cf(void *p);
 
 
 
-// HYPOTHESIS: an empty allocator, copied from a default one (an uninitialized stack byte).
-struct c_0045dece_allocator {};
-// HYPOTHESIS: the object at tCampaignState+0x1114 (0x1c bytes, up to the flag at +0x1130): a
-// double-ended queue of names in blocks of 0x400 (0x0045dece pushes, 0x0045df4b pops, at the front).
-class c_0045dece
-{
-public:
-	c_0045dece(const c_0045dece_allocator &al = c_0045dece_allocator())
-		: m_00(al), m_04(0), m_08(0), m_0c(0), m_10(0) {}
-	// HYPOTHESIS: the destructor at 0x005d97a8; tCampaignState's destructor calls it.
-	~c_0045dece();
-	void fn_0045dece(const char **name);
-	void fn_0045df4b();
-
-	c_0045dece_allocator m_00;
-	// HYPOTHESIS: the block map, its size, the first entry's position and the entry count.
-	void **m_04;
-	int m_08;
-	int m_0c;
-	int m_10;
-	char m_pad_14[0x4];
-	// HYPOTHESIS: the name compared against the top of the stack (the bottom entry).
-	const char *m_18;
-};
-
-// The base of tState_Campaign: tState_Campaign's constructor (0x0045dde5) calls this class's
-// constructor (0x0045de5a) before it stores its own vtable.
-// HYPOTHESIS: the members live here, not in tState_Campaign: vfunction4 reads +0x1110 and
-// tState_Campaign's constructor constructs nothing of its own.
-// The base at offset 0 is tGameState: tCampaignState's constructor calls its constructor first
-// and its destructor calls its destructor last.
+#include "unsorted/tCampaignState.h"
+// The classes are in unsorted/tCampaignState.h; empty lines keep the line numbers.
 
 
 
@@ -77,24 +48,53 @@ public:
 
 
 
-class tCampaignState : public tGameState {
-public:
-	tCampaignState();
-	// HYPOTHESIS: the original declares no destructor. The compiler-generated one (code at
-	// 0x0045ddf7, which the analysis export splits at 0x0045de01) stores no vtable; an
-	// implicit destructor builds byte for byte, but the harness cannot claim a function with
-	// no source line, so this declared one (which stores the vtable) stands in for it.
-	virtual ~tCampaignState();
-	tCampaignState *scalar_deleting_destructor(unsigned char flags);
-	// 0x0045da31, slot 3. Slot 14 (0x0045dc2b) is this class's too: both vtables hold it.
-	virtual bool vfunction4();
-	virtual void vfunction15(c_0046aa10_message *msg);
 
-	tShipUI m_0c; int m_1110;
-	c_0045dece m_1114;
-	// HYPOTHESIS: set once the player's name has been sent.
-	bool m_1130;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0045da31
 bool tCampaignState::vfunction4()
@@ -153,20 +153,20 @@ inline c_0045dece_iterator::c_0045dece_iterator(c_0045dece *owner)
 	m_owner = owner;
 }
 
-class tState_Campaign : public tCampaignState {
-public:
-	// The constructor (0x0045dde5) is not inline: the global's initializer calls it.
-	tState_Campaign();
-	// The original declares no destructor: its implicit one (0x0045dde0) jumps to tCampaignState's.
-	virtual void vfunction3();
-	// HYPOTHESIS: the argument is not read here.
-	virtual void vfunction6(int arg);
-	// The state's name (0x0045d95d); this state overrides slots 1, 2, 3, 5 and 12 of the base.
-	virtual char *vfunction13();
+#include "unsorted/tState_Campaign.h"
+// The class is in unsorted/tState_Campaign.h; empty lines keep the line numbers.
 
-	void fn_0045dc99(int id);
-	bool fn_0045dd02();
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a cdecl function of two arguments at 0x0047559f (the analysis export places
 // it inside FUN_004752b3).

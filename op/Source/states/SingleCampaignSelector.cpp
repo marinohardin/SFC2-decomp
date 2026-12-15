@@ -21,45 +21,45 @@ tSettings* fn_0040c868();
 extern void *g_0084a4b0;
 extern void *g_0084a4bc;
 extern void *g_0084a4c0;
-
+#include "Source/states/tState_Namespace_SingleCampaignSelector__tState_SingleCampaignSelector.h"
 namespace tState_Namespace_SingleCampaignSelector
 {
 
-class tState_SingleCampaignSelector : public tGameState
-{
-public:
-	tState_SingleCampaignSelector();
-	virtual char *vfunction13();
-	void fn_0047eb5d( tListBox_Select *listBox );
-	void fn_0047ebca();
+// The class is in tState_Namespace_SingleCampaignSelector__tState_SingleCampaignSelector.h;
+// empty lines keep the line numbers.
 
-	// HYPOTHESIS: the list boxes of the saved campaigns' names, empires and dates, the selected
-	// entry, and the buttons; the flags, strings and the 600 at +0xa8 are known only from the
-	// constructor's stores.
-	bool m_0x0c;
-	bool m_0x0d;
-	bool m_0x0e;
-	std::string m_0x10;
-	std::string m_0x20;
-	tListBox_Select *m_0x30;
-	tListBox_Select *m_0x34;
-	tListBox_Select *m_0x38;
-	int m_0x3c;
-	// HYPOTHESIS: the constructor calls 0x0045e574 on this member; its header does not declare
-	// that constructor yet, so the call is missing from this build.
-	fn_004d290d_object m_0x40;
-	bool m_0xa4;
-	bool m_0xa5;
-	bool m_0xa6;
-	bool m_0xa7;
-	int m_0xa8;
-	bool m_0xac;
-	bool m_0xad;
-	bool m_0xae;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0047e24a
-tState_SingleCampaignSelector::tState_SingleCampaignSelector()
+tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::tState_SingleCampaignSelector()
 	: m_0x0c( false ), m_0x0d( false ), m_0x0e( false ),
 	  m_0x30( NULL ), m_0x34( NULL ), m_0x38( NULL ), m_0x3c( -1 ),
 	  m_0xa5( false ), m_0xa6( false ), m_0xa7( false ), m_0xa8( 600 ),
@@ -68,13 +68,13 @@ tState_SingleCampaignSelector::tState_SingleCampaignSelector()
 }
 
 // FUNCTION: STARFLEETOP 0x0047eaa7
-char *tState_SingleCampaignSelector::vfunction13()
+char *tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::vfunction13()
 {
 	return (char *)g_0084a4b0;
 }
 
 // FUNCTION: STARFLEETOP 0x0047ebca
-void tState_SingleCampaignSelector::fn_0047ebca()
+void tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::fn_0047ebca()
 {
 	tString text;
 

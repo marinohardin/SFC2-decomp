@@ -3,26 +3,26 @@
 
 #include "unsorted/tArea3Panel.h"
 
-class tShuttleConversionPanel : public tArea3Panel
-{
-public:
-	tShuttleConversionPanel();
-	virtual void vfunction2();
-	virtual void vfunction4();
-	void fn_0048e20c();
+#include "unsorted/tShuttleConversionPanel.h"
+// The class is in unsorted/tShuttleConversionPanel.h; empty lines keep the line numbers.
 
-	// HYPOTHESIS: member types; only the offsets and widths are shown by the constructor.
-	int m_08;
-	double m_10;
-	int m_18;
-	int m_1c;
-	int m_20;
-	int m_24;
-	bool m_28;
-	int m_2c[4];
-	char m_3c[0x24];
-	bool m_60;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0048df23
 tShuttleConversionPanel::tShuttleConversionPanel()

@@ -14,27 +14,27 @@ class fn_0046b6ac_Object;
 class fn_0046bb58_Object;
 class fn_00534461_entry;
 
-// HYPOTHESIS: tMapFrame is likely a tVisObject (0x64 bytes, as allocated; its unit holds
-// tObjBase's inline virtuals), but the call to slot 8 here sign-extends the four shorts to int,
-// which tObjBase::vfunction9 as declared (short parameters) does not give. Only the slots used
-// are declared, and the size is kept. Its constructor (0x0046c3ed) takes the creating object.
-class tMapDisplay {
-public:
-	class tMapFrame {
-	public:
-		tMapFrame( fn_0046b6ac_Object* owner );
-		virtual void vfunction1();
-		virtual void vfunction2();
-		virtual void vfunction3();
-		virtual ~tMapFrame();
-		virtual void vfunction5();
-		virtual void vfunction6();
-		virtual void vfunction7();
-		virtual void vfunction8();
-		virtual void vfunction9( int left, int top, int right, int bottom );
-		char pad04[0x60];
-	};
-};
+#include "unsorted/tMapDisplay__tMapFrame.h"
+// The class is in unsorted/tMapDisplay__tMapFrame.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the object at 0x00c690d0; slot 4 takes the frame, slot 5 the frame and a flag.
 // Other units declare only non-virtual members for it.
@@ -186,16 +186,16 @@ public:
 	std::string m0c;
 };
 
-// HYPOTHESIS: declared only as far as 0x0046bb9c needs it: the size it allocates and the
-// constructor it calls. The parameter types are taken from the values passed.
-class tMapObject {
-public:
-	tMapObject( int param1, int param2, int param3, bool param4, int param5, int param6, std::string param7 );
-	char pad00[0x0c];
-	int m0c;
-	char pad10[0x18];
-	bool m28;
-};
+#include "unsorted/tMapObject.h"
+// The class is in unsorted/tMapObject.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the 0x2c-byte element of the vector walked by 0x0046bb11.
 struct fn_0046bb11_Entry {
