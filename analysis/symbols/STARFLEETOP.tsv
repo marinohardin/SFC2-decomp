@@ -5419,8 +5419,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c1085	function	tChargeRateBar::~tChargeRateBar	tChargeRateBar	??1tChargeRateBar@@UAE@XZ	claim		claim
 0x004c1120	function	fn_004c1120		?fn_004c1120@@YAPAVtSoundVolBar@@XZ	claim		none
 0x004c1155	function	tSoundVolBar::tSoundVolBar	tSoundVolBar	??0tSoundVolBar@@QAE@XZ	callers		rtti
-0x004c11c9	function	tSoundVolBar::scalar_deleting_destructor	tSoundVolBar				rtti
-0x004c11e5	function	tSoundVolBar::~tSoundVolBar	tSoundVolBar				rtti
+0x004c11c9	function	tSoundVolBar::scalar_deleting_destructor	tSoundVolBar	??_GtSoundVolBar@@UAEPAXI@Z	claim		rtti
+0x004c11e5	function	tSoundVolBar::~tSoundVolBar	tSoundVolBar	??1tSoundVolBar@@UAE@XZ	claim		rtti
 0x004c122c	function	fn_004c122c		?fn_004c122c@@YAPAVtMusicVolBar@@XZ	claim		none
 0x004c1261	function	tMusicVolBar::tMusicVolBar	tMusicVolBar	??0tMusicVolBar@@QAE@XZ	callers		rtti
 0x004c12d5	function	tMusicVolBar::scalar_deleting_destructor	tMusicVolBar				rtti
