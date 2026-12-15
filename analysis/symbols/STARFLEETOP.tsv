@@ -2866,10 +2866,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004513c3	function	fn_004513c3					none
 0x004513d2	function	fn_004513d2					none
 0x0045147a	function	fn_0045147a					none
-0x004514fd	function	tStoresState::tMissileInfo::tMissileInfo	tStoresState::tMissileInfo	??0tMissileInfo@tStoresState@@QAE@XZ	callers		rtti
+0x004514fd	function	tStoresState::tMissileInfo::tMissileInfo	tStoresState::tMissileInfo	??0tMissileInfo@tStoresState@@QAE@XZ	claim		rtti
 0x0045154e	function	fn_0045154e					none
-0x004515db	function	fn_004515db	tStoresState::tMissileInfo				vtable
-0x004516b7	function	fn_004516b7	tStoresState::tMissileInfo				vtable
+0x004515db	function	fn_004515db	tStoresState::tMissileInfo	?StreamOut@tMissileInfo@tStoresState@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x004516b7	function	fn_004516b7	tStoresState::tMissileInfo	?StreamIn@tMissileInfo@tStoresState@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00451763	function	fn_00451763					none
 0x0045176e	function	fn_0045176e					none
 0x00451785	function	fn_00451785					none
@@ -3923,13 +3923,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047e20f	function	fn_0047e20f					none
 0x0047e21b	function	fn_0047e21b					none
 0x0047e227	function	fn_0047e227					none
-0x0047e24a	function	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::tState_SingleCampaignSelector	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				rtti
+0x0047e24a	function	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::tState_SingleCampaignSelector	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector	??0tState_SingleCampaignSelector@tState_Namespace_SingleCampaignSelector@@QAE@XZ	claim		rtti
 0x0047e2ed	function	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::scalar_deleting_destructor	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				rtti
 0x0047e309	function	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::~tState_SingleCampaignSelector	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				rtti
 0x0047e363	function	fn_0047e363	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				vtable
 0x0047e561	function	fn_0047e561	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				vtable
 0x0047ea2e	function	fn_0047ea2e	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				vtable
-0x0047eaa7	function	fn_0047eaa7	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				vtable
+0x0047eaa7	function	fn_0047eaa7	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector	?vfunction13@tState_SingleCampaignSelector@tState_Namespace_SingleCampaignSelector@@UAEPADXZ	claim		vtable
 0x0047eaad	function	fn_0047eaad					none
 0x0047eb28	function	fn_0047eb28					none
 0x0047eb5d	function	fn_0047eb5d		?fn_0047eb5d@tState_SingleCampaignSelector@tState_Namespace_SingleCampaignSelector@@QAEXPAVtListBox_Select@@@Z	callers		none
@@ -4186,22 +4186,22 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00487784	function	tSupplyDockShipInfo::tSupplyDockShipInfo	tSupplyDockShipInfo	??0tSupplyDockShipInfo@@QAE@JJJJJJJPBD0JJJJ@Z	claim		claim
 0x00487b7d	function	tStoresState::tItemRates::tItemRates	tStoresState::tItemRates	??0tItemRates@tStoresState@@QAE@J@Z	callers		rtti
 0x00487be4	function	tSupplyDockShipInfo::~tSupplyDockShipInfo	tSupplyDockShipInfo				rtti
-0x00487cb9	function	fn_00487cb9					none
-0x00487cd1	function	fn_00487cd1					none
+0x00487cb9	function	fn_00487cb9		?fn_00487cb9@tSupplyDockShipInfo@@QAEXXZ	claim		none
+0x00487cd1	function	fn_00487cd1		?fn_00487cd1@tSupplyDockShipInfo@@QAEJXZ	claim		none
 0x00487cf8	function	fn_00487cf8					none
 0x00487d25	function	fn_00487d25					none
 0x00487d9b	function	fn_00487d9b					none
-0x00487ddd	function	fn_00487ddd					none
-0x00487de4	function	fn_00487de4					none
-0x00487df0	function	fn_00487df0					none
+0x00487ddd	function	fn_00487ddd		?fn_00487ddd@tSupplyDockShipInfo@@QAEJXZ	claim		none
+0x00487de4	function	fn_00487de4		?fn_00487de4@tSupplyDockShipInfo@@QAEJJ@Z	claim		none
+0x00487df0	function	fn_00487df0		?fn_00487df0@tSupplyDockShipInfo@@QAEJXZ	claim		none
 0x00487df7	function	fn_00487df7		?fn_00487df7@tSupplyDockShipInfo@@QAEXJ@Z	callers		none
-0x00487e45	function	fn_00487e45					none
+0x00487e45	function	fn_00487e45		?fn_00487e45@tSupplyDockShipInfo@@QAEJXZ	claim		none
 0x00487e4c	function	fn_00487e4c		?fn_00487e4c@tSupplyDockShipInfo@@QAEXJ@Z	callers		none
 0x00487e64	function	fn_00487e64					none
 0x00487eb6	function	fn_00487eb6					none
-0x00487ef8	function	fn_00487ef8					none
+0x00487ef8	function	fn_00487ef8		?fn_00487ef8@tSupplyDockShipInfo@@QAEJXZ	claim		none
 0x00487eff	function	fn_00487eff	tSupplyDockShipInfo	?fn_00487eff@tSupplyDockShipInfo@@QAEJJ@Z	claim		none
-0x00487f68	function	fn_00487f68		?fn_00487f68@tSupplyDockShipInfo@@QAEXXZ	add		none
+0x00487f68	function	fn_00487f68		?fn_00487f68@tSupplyDockShipInfo@@QAEXXZ	claim		none
 0x00487f84	function	fn_00487f84	tSupplyDockShipInfo				vtable
 0x00487f9d	function	fn_00487f9d					none
 0x00487fc1	function	fn_00487fc1					none
@@ -4283,9 +4283,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048a9c1	function	fn_0048a9c1	tArea3Panel				vtable
 0x0048ab3a	function	tCommunicationsPanel::tCommunicationsPanel	tCommunicationsPanel				rtti
 0x0048ac38	function	tArea3Panel::~tArea3Panel	tArea3Panel				rtti
-0x0048ac48	function	fn_0048ac48	tCommunicationsPanel				vtable
-0x0048ac5e	function	tCommunicationsPanel::scalar_deleting_destructor	tCommunicationsPanel				rtti
-0x0048ac7a	function	tCommunicationsPanel::~tCommunicationsPanel	tCommunicationsPanel				rtti
+0x0048ac48	function	fn_0048ac48	tCommunicationsPanel	?vfunction2@tCommunicationsPanel@@UAEXXZ	claim		vtable
+0x0048ac5e	function	tCommunicationsPanel::scalar_deleting_destructor	tCommunicationsPanel	??_GtCommunicationsPanel@@UAEPAXI@Z	claim		rtti
+0x0048ac7a	function	tCommunicationsPanel::~tCommunicationsPanel	tCommunicationsPanel	??1tCommunicationsPanel@@UAE@XZ	claim		rtti
 0x0048acc0	function	fn_0048acc0	tCommunicationsPanel				vtable
 0x0048adfe	function	fn_0048adfe	tCommunicationsPanel				vtable
 0x0048aeac	function	tDefensePanel::tDefensePanel	tDefensePanel				rtti
@@ -4345,7 +4345,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048dbb9	function	fn_0048dbb9	tWeaponsPanel				vtable
 0x0048dce2	function	fn_0048dce2	tWeaponsPanel				vtable
 0x0048dd63	function	t2DMapPanel::t2DMapPanel	t2DMapPanel				rtti
-0x0048ddcf	function	t2DMapPanel::scalar_deleting_destructor	t2DMapPanel				rtti
+0x0048ddcf	function	t2DMapPanel::scalar_deleting_destructor	t2DMapPanel	??_Gt2DMapPanel@@UAEPAXI@Z	claim		rtti
 0x0048ddeb	function	fn_0048ddeb	t2DMapPanel				vtable
 0x0048de82	function	fn_0048de82	t2DMapPanel				vtable
 0x0048dee8	function	fn_0048dee8					none
@@ -4449,9 +4449,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00491e52	function	fn_00491e52					none
 0x00491e66	function	fn_00491e66	tShieldsPanel				vtable
 0x004926b9	function	tShuttlePanel::tShuttlePanel	tShuttlePanel				rtti
-0x0049283c	function	tShuttlePanel::scalar_deleting_destructor	tShuttlePanel				rtti
+0x0049283c	function	tShuttlePanel::scalar_deleting_destructor	tShuttlePanel	??_GtShuttlePanel@@UAEPAXI@Z	claim		rtti
 0x00492858	function	fn_00492858					none
-0x00492d04	function	tShuttlePanel::~tShuttlePanel	tShuttlePanel				rtti
+0x00492d04	function	tShuttlePanel::~tShuttlePanel	tShuttlePanel	??1tShuttlePanel@@UAE@XZ	claim		rtti
 0x00492d61	function	fn_00492d61	tShuttlePanel				vtable
 0x00492e55	function	fn_00492e55	tShuttlePanel				vtable
 0x00492f2f	function	tTractorPanel::tTractorPanel	tTractorPanel				rtti
@@ -4505,7 +4505,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00494df3	function	fn_00494df3	tMultiPhaserAPanel				vtable
 0x00494e8c	function	fn_00494e8c	tMultiPhaserAPanel				vtable
 0x00494ec8	function	fn_00494ec8	tMultiPhaserAPanel				vtable
-0x00494f96	function	fn_00494f96	tMultiPhaserAPanel				vtable
+0x00494f96	function	fn_00494f96	tMultiPhaserAPanel	?vfunction7@tMultiPhaserAPanel@@UAEXXZ	claim		vtable
 0x00494fba	function	fn_00494fba	tMultiPhaserBPanel				vtable
 0x00495053	function	fn_00495053	tMultiPhaserBPanel				vtable
 0x0049508f	function	fn_0049508f	tMultiPhaserBPanel				vtable
@@ -9899,7 +9899,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054ef4f	function	fn_0054ef4f	nStoredProcedureArguments::tTakeCensusRequest				vtable
 0x0054ef79	function	fn_0054ef79		??6tOutput@nDataStore@@QAEAAV01@G@Z	add		none
 0x0054ef9a	function	fn_0054ef9a	nStoredProcedureArguments::tTakeCensusRequest				vtable
-0x0054efc2	function	fn_0054efc2					none
+0x0054efc2	function	fn_0054efc2		??5tInput@nDataStore@@QAEAAV01@AAG@Z	add		none
 0x0054efe0	function	fn_0054efe0					none
 0x0054efe5	function	fn_0054efe5					none
 0x0054f00b	function	nStoredProcedureArguments::tCauseTurnBreak::tCauseTurnBreak	nStoredProcedureArguments::tCauseTurnBreak				rtti
