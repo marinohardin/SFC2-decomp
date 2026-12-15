@@ -42,7 +42,8 @@ public:
     virtual float vfunction22( float param_1 ) = 0;
     virtual float vfunction23( float param_1 ) = 0;
     virtual void vfunction24() = 0;
-    virtual void vfunction25() = 0;
+    // 0x004498bc takes one pointer argument (ret 4). HYPOTHESIS: its type.
+    virtual void vfunction25( char* param_1 ) = 0;
     virtual void vfunction26( float param_1 ) = 0;
     virtual tMinMaxFloat* vfunction27() = 0;
     virtual tMinMaxFloat* vfunction28() = 0;

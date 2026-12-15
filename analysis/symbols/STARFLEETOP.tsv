@@ -2657,7 +2657,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004497fa	function	tProbeSystem::scalar_deleting_destructor	tProbeSystem				rtti
 0x00449816	function	tProbeSystem::~tProbeSystem	tProbeSystem				rtti
 0x0044987a	function	fn_0044987a	tShipSystemsExt				vtable
-0x004498bc	function	fn_004498bc	tShipSystemsExt				vtable
+0x004498bc	function	fn_004498bc	tShipSystemsExt	?vfunction25@tShipSystemsExt@@UAEXPAD@Z	claim		vtable
 0x004498e2	function	fn_004498e2	tShipSystemsExt				vtable
 0x004499eb	function	fn_004499eb	tShipSystemsExt				vtable
 0x00449bfd	function	fn_00449bfd					none
@@ -2677,7 +2677,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044a5a1	function	fn_0044a5a1	tShipSystemsExt				vtable
 0x0044a6d1	function	fn_0044a6d1	tShipSystemsExt				vtable
 0x0044a756	function	fn_0044a756					none
-0x0044a833	function	fn_0044a833					none
+0x0044a833	function	fn_0044a833		?fn_0044a833@@YAXXZ	add		none
 0x0044a910	function	fn_0044a910	tShipSystemsExt				vtable
 0x0044a927	function	fn_0044a927	tShipSystemsExt				vtable
 0x0044a963	function	fn_0044a963	tShipSystemsExt				vtable

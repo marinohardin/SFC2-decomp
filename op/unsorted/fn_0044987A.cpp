@@ -6,3 +6,17 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tShipSystemsExt.h"
+
+// FUNCTION: STARFLEETOP 0x004498bc
+void tShipSystemsExt::vfunction25( char* param_1 )
+{
+    if ( param_1[6] == 1 )
+    {
+        fn_0044a833();
+        m941 = true;
+    }
+    else
+    {
+        m941 = false;
+    }
+}

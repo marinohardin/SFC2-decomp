@@ -116,6 +116,10 @@ public:
     virtual float vfunction87();
 };
 
+// HYPOTHESIS: 0x0044a833 is called with `this` still in ecx and no arguments; the symbol table
+// gives it no class, so it is declared free.
+void fn_0044a833();
+
 // RTTI: tShipSystemsExt : tShipSystems (vtable 0x0079d530, 177 slots).
 // HYPOTHESIS: the overrides are not all declared yet; the layout is read from the members the
 // constructor (0x00448235) builds and sets.
@@ -251,7 +255,7 @@ public:
     virtual float vfunction22( float param_1 );
     virtual float vfunction23( float param_1 );
     virtual void vfunction24();
-    virtual void vfunction25();
+    virtual void vfunction25( char* param_1 );
     virtual void vfunction46();
     virtual void vfunction47();
     virtual void vfunction48();
