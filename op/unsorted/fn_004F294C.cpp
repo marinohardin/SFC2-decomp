@@ -4,15 +4,15 @@
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tObject_0040ce21.h"
 
-// HYPOTHESIS: tFx_ESGLance has no header yet; this reduced declaration only gives the factory below
-// the size 0x40 and the constructor at 0x004f242a.
-class tFx_ESGLance
-{
-public:
-	tFx_ESGLance();
+#include "unsorted/tFx_ESGLance.h"
 
-	char	pad00[0x40];
-};
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a factory that builds the effect and, once, a report object.
 // FUNCTION: STARFLEETOP 0x004f294c

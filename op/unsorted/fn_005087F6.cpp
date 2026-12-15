@@ -4,15 +4,15 @@
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tObject_0040ce21.h"
 
-// HYPOTHESIS: tFx_TRBeam has no header yet; this reduced declaration only gives the factory below
-// the size 0x4c and the constructor at 0x00508115.
-class tFx_TRBeam
-{
-public:
-	tFx_TRBeam();
+#include "unsorted/tFx_TRBeam.h"
 
-	char	pad00[0x4c];
-};
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a factory that builds the effect and, once, a report object.
 // FUNCTION: STARFLEETOP 0x005087f6
