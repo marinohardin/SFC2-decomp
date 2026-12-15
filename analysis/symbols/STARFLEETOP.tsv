@@ -10376,9 +10376,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00557aa4	function	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsRequest	nStoredProcedureArguments::tCreateShipsRequest				rtti
 0x00557aee	function	nStoredProcedureArguments::tCreateShipsRequest::scalar_deleting_destructor	nStoredProcedureArguments::tCreateShipsRequest				rtti
 0x00557b0a	function	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsRequest	nStoredProcedureArguments::tCreateShipsRequest				rtti
-0x00557bac	function	fn_00557bac	nStoredProcedureArguments::tCreateShipsRequest				vtable
+0x00557bac	function	fn_00557bac	nStoredProcedureArguments::tCreateShipsRequest	?StreamOut@tCreateShipsRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x00557be0	function	fn_00557be0	nStoredProcedureArguments::tCreateShipsRequest				vtable
-0x00557c15	function	fn_00557c15					none
+0x00557c15	function	fn_00557c15		?fn_00557c15@@YAAAVtOutput@nDataStore@@AAV12@ABVfn_005578b0_Vector@@@Z	add		none
 0x00557c6e	function	fn_00557c6e					none
 0x00557d02	function	fn_00557d02					none
 0x00557dc2	function	fn_00557dc2					none

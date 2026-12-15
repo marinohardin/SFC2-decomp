@@ -37,6 +37,11 @@ public:
 	fn_005578b0_Element* m0c;
 };
 
+// 0x00557c15 (cdecl, two arguments, returns the output): writes the request's vector.
+// HYPOTHESIS: it is the operator<< of that vector; it keeps this name while the element
+// type is unnamed.
+nDataStore::tOutput& fn_00557c15( nDataStore::tOutput& output, const fn_005578b0_Vector& value );
+
 namespace nStoredProcedureArguments
 {
 	// Layout from the constructors 0x00557aa4 (default) and 0x00557b0a, and the stream
