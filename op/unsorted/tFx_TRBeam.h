@@ -20,10 +20,10 @@ public:
 	tPoint3	field_20;
 	tPoint3	field_2c;
 	float	field_38;
-	float	field_3c;
+	float	field_3c;	char	pad_40[0xc];	// the factory 0x005087f6 allocates 0x4c
 };
 
 // HYPOTHESIS: RTTI's estimate (64 bytes), which the last member the constructor sets fills.
-typedef char tFx_TRBeam_size_is_0x40[sizeof(tFx_TRBeam) == 0x40 ? 1 : -1];
+typedef char tFx_TRBeam_size_is_0x4c[sizeof(tFx_TRBeam) == 0x4c ? 1 : -1];
 
 #endif	// tFx_TRBeam_h
