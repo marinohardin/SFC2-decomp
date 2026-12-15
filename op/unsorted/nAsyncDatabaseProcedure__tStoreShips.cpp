@@ -3,20 +3,20 @@
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
-namespace nStoredProcedureArguments
-{
+#include "unsorted/nStoredProcedureArguments__tStoreShipsRequest.h"
+// The class is in unsorted/nStoredProcedureArguments__tStoreShipsRequest.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: RTTI names the class; the members are not recovered. Declared here until it has
-// a header of its own.
-class tStoreShipsRequest : public nSwitch::tRequestWithResponse
-{
-public:
-	virtual ~tStoreShipsRequest();
-	virtual void StreamOut( nDataStore::tOutput& output ) const;
-	virtual void StreamIn( nDataStore::tInput& input );
-};
 
-}
+
+
+
+
+
+
+
+
+
+
 
 namespace nAsyncDatabaseProcedure
 {
