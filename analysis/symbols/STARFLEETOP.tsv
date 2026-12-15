@@ -953,7 +953,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041bbbf	function	fn_0041bbbf	tEntity_Tractor	?vfunction18@tEntity_Tractor@@UAEHXZ	claim		none
 0x0041bbc3	function	tEntity_Tractor::scalar_deleting_destructor	tEntity_Tractor	??_GtEntity_Tractor@@UAEPAXI@Z	claim		rtti
 0x0041bbdf	function	tEntity_Tractor::~tEntity_Tractor	tEntity_Tractor	??1tEntity_Tractor@@UAE@XZ	claim		claim
-0x0041bc2c	function	fn_0041bc2c	tEntity_Tractor				vtable
+0x0041bc2c	function	fn_0041bc2c	tEntity_Tractor	?vfunction11@tEntity_Tractor@@UAEXAAVtSFCStream@@K@Z	claim		vtable
 0x0041bc90	function	fn_0041bc90	tEntity_Tractor				vtable
 0x0041beee	function	tEntity_Transporter::tEntity_Transporter	tEntity_Transporter				rtti
 0x0041bf64	function	fn_0041bf64	tEntity_Transporter	?vfunction18@tEntity_Transporter@@UAEHXZ	claim		none
