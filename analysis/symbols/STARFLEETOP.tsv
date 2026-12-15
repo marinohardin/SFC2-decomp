@@ -5691,8 +5691,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c76ce	function	tQuickTipMgr_SFC::tQuickTipText::~tQuickTipText	tQuickTipMgr_SFC::tQuickTipText				rtti
 0x004c7732	function	fn_004c7732					none
 0x004c788a	function	fn_004c788a	tSupplyDockFighters				vtable
-0x004c788f	function	fn_004c788f	tQuickTipMgr_SFC::tQuickTipText				vtable
-0x004c7943	function	fn_004c7943					none
+0x004c788f	function	fn_004c788f	tQuickTipMgr_SFC::tQuickTipText	?vfunction8@tQuickTipText@@UAEXPBUtRect@@@Z	claim		vtable
+0x004c7943	function	fn_004c7943		?fn_004c7943@@YAXPAVtSurface@@PAUtRect@@HPBU2@@Z	add		none
 0x004c79ca	function	fn_004c79ca	tQuickTipMgr_SFC				vtable
 0x004c79e6	function	fn_004c79e6					none
 0x004c79eb	function	tQuickTipMgr_SFC::tQuickTipMgr_SFC	tQuickTipMgr_SFC	??0tQuickTipMgr_SFC@@QAE@XZ	add		rtti
