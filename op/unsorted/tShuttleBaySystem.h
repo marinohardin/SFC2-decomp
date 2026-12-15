@@ -145,6 +145,7 @@ public:
     void fn_0044f071(float param_1);
     void fn_0044f17d(int param_1);
     void fn_0044f222(int param_1);
+    void fn_0044fd2b(int param_1, int param_2);
     void fn_0044ff32();
     void fn_004507b2();
 

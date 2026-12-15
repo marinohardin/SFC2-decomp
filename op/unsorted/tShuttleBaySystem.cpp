@@ -486,3 +486,9 @@ int tShuttleBaySystem::vfunction115(int param_1)
 {
     return field_1c8[param_1];
 }
+
+// FUNCTION: STARFLEETOP 0x0044fac1
+void tShuttleBaySystem::vfunction121(int param_1, int param_2)
+{
+    fn_0044fd2b(param_1, param_2);
+}
