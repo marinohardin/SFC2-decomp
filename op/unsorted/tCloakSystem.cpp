@@ -334,7 +334,7 @@ void tCloakSystem::vfunction40(float param_1)
 
 // FUNCTION: STARFLEETOP 0x004386f3
 // HYPOTHESIS: per-frame update; accumulates elapsed time in field_50 and, once per interval,
-// hands it to fn_0043d696 and steps the cloak state (field_98) one stage towards 0 or 6 each
+// hands it to tRepairableShipSystem::vfunction39 and steps the cloak state (field_98) one stage towards 0 or 6 each
 // time the stage timer field_88 runs out.
 void tCloakSystem::vfunction39(float param_1)
 {
@@ -357,7 +357,7 @@ void tCloakSystem::vfunction39(float param_1)
         field_48 = (double)source->vfunction7() / (double)source->field_20 * 100000.0 + now;
         param_1 = field_50;
         field_50 = 0.0f;
-        fn_0043d696(param_1);
+        tRepairableShipSystem::vfunction39(param_1);
         if (field_98 != 0 && field_98 != 6)
         {
             field_88 -= param_1;

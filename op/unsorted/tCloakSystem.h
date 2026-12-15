@@ -25,8 +25,6 @@ public:
     bool fn_004382cb();
     float fn_004382e3();
     void fn_00438390();
-    // HYPOTHESIS: a non-virtual member (this in ecx) taking the accumulated elapsed time.
-    void fn_0043d696(float elapsed);
     float mDetermineCloakWeaponRange(float range, int param_2);
     float mDetermineCloakSeekingWeaponDamageModifier(int param_1, int param_2);
 

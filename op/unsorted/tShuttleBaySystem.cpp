@@ -333,7 +333,7 @@ tObject_0044ec9a_item::~tObject_0044ec9a_item()
 // FUNCTION: STARFLEETOP 0x0044edc8
 void tShuttleBaySystem::vfunction39(float param_1)
 {
-    fn_0043d696(param_1);
+    tRepairableShipSystem::vfunction39(param_1);
     if (field_4d4 && vfunction10() > 0)
         fn_004507b2();
     field_50 += param_1;

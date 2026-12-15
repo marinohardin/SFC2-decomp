@@ -142,8 +142,6 @@ public:
     // HYPOTHESIS: advances two timers of each entry of field_8c by param_1; once both are full,
     // stores the entry's value into the first free slot whose name it finds, then drops it.
     void fn_0044ec9a(float param_1);
-    // HYPOTHESIS: tRepairableShipSystem's non-virtual update step, taking the elapsed time.
-    void fn_0043d696(float elapsed);
     void fn_0044f071(float param_1);
     void fn_0044f17d(int param_1);
     void fn_0044f222(int param_1);
