@@ -11,9 +11,11 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tHexPoint.h"
 
-// The destructor of nAsyncMapProcedures::tGetNearestBase (0x005ac128) destroys the base and
-// a tHexPoint at +0x1c inline, so the destructor is the implicit one.
-namespace nStoredProcedureArguments { class tGetNearestBaseRequest : public nSwitch::tRequestWithResponse
+namespace nStoredProcedureArguments
+{
+	// The destructor of nAsyncMapProcedures::tGetNearestBase (0x005ac128) destroys the base and
+	// a tHexPoint at +0x1c inline, so the destructor is the implicit one.
+	class tGetNearestBaseRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
