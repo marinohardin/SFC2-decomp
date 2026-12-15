@@ -3923,7 +3923,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047e20f	function	fn_0047e20f					none
 0x0047e21b	function	fn_0047e21b					none
 0x0047e227	function	fn_0047e227					none
-0x0047e24a	function	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::tState_SingleCampaignSelector	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				rtti
+0x0047e24a	function	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::tState_SingleCampaignSelector	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector	??0tState_SingleCampaignSelector@tState_Namespace_SingleCampaignSelector@@QAE@XZ	claim		rtti
 0x0047e2ed	function	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::scalar_deleting_destructor	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				rtti
 0x0047e309	function	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::~tState_SingleCampaignSelector	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				rtti
 0x0047e363	function	fn_0047e363	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector				vtable
