@@ -6,6 +6,7 @@
 #include "unsorted/tShipSystemsExt.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tShieldGroup.h"
+#include "unsorted/tBaseWeapon.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
 
@@ -59,4 +60,19 @@ void tShipSystemsExt::vfunction16()
 {
     vfunction173();
     vfunction177();
+}
+
+// HYPOTHESIS: the byte at +0x136 of a weapon is a flag (tMultiplePanel reads it too); slots
+// 0x31..0x48 of the table at m584 (vfunction148's range) hold the weapons.
+// FUNCTION: STARFLEETOP 0x0044a927
+void tShipSystemsExt::vfunction18( bool param_1 )
+{
+    for ( int i = 0x31; i < 0x49; i++ )
+    {
+        tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+        if ( weapon != 0 )
+        {
+            weapon->pad_136[0] = param_1;
+        }
+    }
 }

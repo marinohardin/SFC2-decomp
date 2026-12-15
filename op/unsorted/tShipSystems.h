@@ -35,7 +35,7 @@ public:
     virtual void vfunction15() = 0;
     virtual void vfunction16() = 0;
     virtual bool vfunction17() = 0;
-    virtual void vfunction18() = 0;
+    virtual void vfunction18( bool param_1 ) = 0;
     virtual void vfunction19() = 0;
     virtual void vfunction20( int param_1 ) = 0;
     virtual void vfunction21() = 0;
