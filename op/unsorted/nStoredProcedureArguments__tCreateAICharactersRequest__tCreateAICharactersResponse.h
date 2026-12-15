@@ -21,7 +21,7 @@ namespace nStoredProcedureArguments
 		class tCreateAICharactersResponse : public nSwitch::tResponse
 		{
 		public:
-			tCreateAICharactersResponse();
+			tCreateAICharactersResponse( int32 param_1 );
 			virtual ~tCreateAICharactersResponse();
 
 			// 0x00552cab: the member at +0x10 through 0x0053fece; 0x00551da4: tResponse's
@@ -30,9 +30,13 @@ namespace nStoredProcedureArguments
 			virtual	void StreamIn( nDataStore::tInput& input );
 
 		protected:
-			// HYPOTHESIS: a 0x10-byte container (the size of a std::vector); its element type
-			// is not recovered.
-			int8u field_10[0x10];
+			// 0x00551d27 stores the constructor's bool at +0x10 and zeroes three words at
+			// +0x14..+0x1c (a vector's first, last and end pointers); the element type is not
+			// recovered.
+			int8u m_10;
+			int32 m_14;
+			int32 m_18;
+			int32 m_1c;
 		};
 
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
