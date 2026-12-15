@@ -424,6 +424,8 @@ public:
     // Inline: tSensorGroupSystem's destructor (0x0043dff0) stores this class's vftable
     // (0x00799598) and then calls tIndividualShipSystem's.
     virtual ~tRepairableShipSystem();
+    // vftable slot 9 override (body at 0x0043d709).
+    virtual int vfunction9();
     // vftable slot 22; saves or loads the repair fields (body at 0x0043d8b4).
     virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);
     // vftable slot 38 (body at 0x0043d696): counts field_68 down by the elapsed time and keeps
