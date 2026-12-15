@@ -18,9 +18,9 @@ class tStoresState::tFighterInfo : public nDataStore::tStreamable
 public:
 	tFighterInfo();
 
-	// 0x0045113f, out of line (RTTI row, with its own exception frame for the string); the
+	// No destructor is declared: 0x0045113f stores no vtable, as VC6's implicit one; the
 	// deleting destructor 0x00451123 calls it.
-	virtual ~tFighterInfo();
+
 
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
