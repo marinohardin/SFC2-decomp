@@ -1,13 +1,13 @@
 #include "unsorted/tObject_0040ce21.h"
 
-// HYPOTHESIS: the effect class built here; its constructor is 0x004f81e2 and it is 0x3c bytes.
-class tFx_Hypermass
-{
-public:
-	tFx_Hypermass();
+// The effect class built here is in unsorted/tFx_Hypermass.h; empty lines keep the line numbers.
+#include "unsorted/tFx_Hypermass.h"
 
-	char	pad00[0x3c];
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004f851f
 // HYPOTHESIS: a factory that builds a hypermass effect and, once, a report object.

@@ -1,0 +1,27 @@
+//	tAIAdmiral.h: tAIAdmiral, the entity that commands a team's AI.
+// Evidence:  class (RTTI: base tEntity, vftable 0x007b0014; original file unknown)
+
+#ifndef tAIAdmiral_h
+#define tAIAdmiral_h 1
+
+#include "unsorted/tEntity.h"
+
+// 0x118 bytes (RTTI's estimate, 280). fn_00522a09 creates one for a team with the team's ID,
+// gives it an entity ID at +0x1c and adds it with mAddEntity. The vftable overrides slots 0, 2
+// and 17 (0x0051bf1e, 0x0051c5b6, 0x0051bf1a; slot 17 returns 0x12).
+class tAIAdmiral : public tEntity
+{
+public:
+	tAIAdmiral(int aTeam);
+	virtual ~tAIAdmiral();
+	virtual void vfunction3();
+	virtual int vfunction18();
+	void fn_0051c1e1(void *pSlot);
+	void fn_0051c76f(int param_1, int param_2);
+
+	char m_pad0088[0x118 - 0x88];
+};
+
+typedef char tAIAdmiral_size_is_0x118[sizeof(tAIAdmiral) == 0x118 ? 1 : -1];
+
+#endif	// tAIAdmiral_h

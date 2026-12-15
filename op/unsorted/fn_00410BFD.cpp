@@ -5,21 +5,21 @@
 
 #include "Source/entity/entity_physical.h"
 
-// HYPOTHESIS: the original derives this class from tEntity_Astral (whose destructor is
-// 0x00410c58), with an inline constructor; that class is declared only inside
-// unsorted/fn_00411790.cpp, so until it has a header the base here is tPhysicalEntity and the
-// member at 0x1bc, which is tEntity_Astral's, is repeated.
-class tEntity_Astral_Sun : public tPhysicalEntity
-{
-public:
-	tEntity_Astral_Sun();
-	virtual ~tEntity_Astral_Sun();
-	virtual int vfunction18();
+// The class, on its base tEntity_Astral (whose destructor is 0x00410c58, with an inline
+// constructor), is in unsorted/tEntity_Astral_Sun.h; empty lines keep the line numbers.
+#include "unsorted/tEntity_Astral_Sun.h"
 
-	int field_0x1bc;
-	double field_0x1c0;
-	double field_0x1c8;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00410bfd
 tEntity_Astral_Sun::tEntity_Astral_Sun()

@@ -18,13 +18,13 @@ void fn_00504316()
 	g_00967484 = 0;
 }
 
-// HYPOTHESIS: tFx_Probe is the 0x84-byte effect class built by its constructor at 0x0050408d.
-class tFx_Probe
-{
-public:
-	tFx_Probe();
-	char pad00[0x84];
-};
+// The 0x84-byte effect class is in unsorted/tFx_Probe.h; empty lines keep the line numbers.
+#include "unsorted/tFx_Probe.h"
+
+
+
+
+
 
 // HYPOTHESIS: a one-byte registration object whose constructor (0x0040ce21) takes a string.
 class fn_0040ce21_holder

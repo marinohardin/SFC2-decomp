@@ -3,15 +3,15 @@
 #include "unsorted/tBmpSurf.h"
 #include "Source/entity/entity_physical.h"
 #include "unsorted/tFx_Base.h"
-// HYPOTHESIS: the parameter type is the caller's (the constructor 0x004ffe06 copies 12 bytes
-// from it to +0x40); members from 0x004ffe06 and 0x004ffe39, size 0x4c from the allocation.
-class tFx_Phaser : public tFx_Base
-{
-public:
-	tFx_Phaser( tBmpSurf *bmp );
-	tPoint3	field_20;	tPoint3	field_2c;	float	field_38;	float	field_3c;	tPoint3	field_40;
-};
-typedef char tFx_Phaser_size_is_0x4c[sizeof(tFx_Phaser) == 0x4c ? 1 : -1];
+// The class is in unsorted/tFx_Phaser.h; empty lines keep the line numbers.
+#include "unsorted/tFx_Phaser.h"
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0050037b
 tFx_Phaser *fn_0050037b( tBmpSurf *arg )
@@ -96,21 +96,21 @@ void fn_00500847()
 
 
 
-class fn_005008f4_element
-{
-public:
-	fn_005008f4_element();
-	void fn_00500976( tObject_00413ac3_arg *renderer, float x, float y, float z );
-	char m00[0x18];
-};
+// The element and tFx_Photon are in unsorted/tFx_Photon.h; empty lines keep the line numbers.
+#include "unsorted/tFx_Photon.h"
 
-class tFx_Photon : public tFx_Base
-{
-public:
-	tFx_Photon();
-	char field_20[0x3c - 0x20]; char field_3c; char field_3d[3]; fn_005008f4_element field_40[16];
-};
-typedef char tFx_Photon_size_is_0x1c0[sizeof(tFx_Photon) == 0x1c0 ? 1 : -1];
+
+
+
+
+
+
+
+
+
+
+
+
 extern float g_007aa8d0;
 
 // FUNCTION: STARFLEETOP 0x00500872

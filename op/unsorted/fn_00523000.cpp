@@ -584,10 +584,10 @@ tObject_005237dc::~tObject_005237dc()
 }
 
 // Unclaimed: 0x005238aa calls 0x00571a69 under another name than the claim there; claimed again once the two are one.
-int tObject_005237dc::fn_005238aa(void *aValue)
+int tObject_005237dc::fn_005238aa(tEnergyRequest *aRequest)
 {
 	int index = m_34cc.size();
-	m_34cc.fn_00571a69(aValue);
+	m_34cc.fn_00571a69(*(void **)&aRequest);
 	return index;
 }
 

@@ -1,11 +1,11 @@
-// HYPOTHESIS: tFx_Pulsar has no shared header yet; declared here pending a HEADER REQUEST.
-class tFx_Pulsar
-{
-public:
-	tFx_Pulsar();
+// The class is in unsorted/tFx_Pulsar.h; empty lines keep the line numbers.
+#include "unsorted/tFx_Pulsar.h"
 
-	char	pad00[0x30];
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005053ec
 tFx_Pulsar* fn_005053ec()

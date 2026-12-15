@@ -1,12 +1,12 @@
 #include "unsorted/fn_0040ce21_type.h"
 
-// HYPOTHESIS: tFx_PPDPulse has no header yet; 0x48 bytes from the new below.
-class tFx_PPDPulse
-{
-public:
-	tFx_PPDPulse();
-	char pad00[0x48];
-};
+// The class is in unsorted/tFx_PPDPulse.h; empty lines keep the line numbers.
+#include "unsorted/tFx_PPDPulse.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00503dac
 tFx_PPDPulse* fn_00503dac()
@@ -100,34 +100,34 @@ void fn_00503fd6(char* p)
 	}
 }
 
-// HYPOTHESIS: tProbeHead has no header yet; the base is assumed to be tFxCell_Base.
-// HYPOTHESIS: the base constructor clears +8 before setting the byte at +4.
-class tProbeHeadBase
-{
-public:
-	tProbeHeadBase() { m08 = 0; m04 = 1; }
-	virtual void vfunction0();
-	char m04;
-	float m08;
-};
+// The class and its base are in unsorted/tProbeHead.h; empty lines keep the line numbers.
+#include "unsorted/tProbeHead.h"
 
-class tProbeHead : public tProbeHeadBase
-{
-public:
-	tProbeHead(void* a);
-	float m0c;
-	float m10;
-	float m14;
-	float m18;
-	float m1c;
-	float m20;
-	float m24;
-	float m28;
-	float m2c;
-	float m30;
-	char pad34[8];
-	void* m3c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00503fed
 tProbeHead::tProbeHead(void* a)

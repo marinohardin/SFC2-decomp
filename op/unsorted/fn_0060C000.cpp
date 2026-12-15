@@ -152,26 +152,26 @@ void fn_0060c41e()
     g_00c3a810 = g_00c3a80c;
 }
 
-// HYPOTHESIS: a node of a singly linked list, next at +0x04; deleting a node unlinks it, so
-// the loop below empties the list. Slot 1 returns the node's text (0x0060c51d). Name unknown.
-class C_0060c486
-{
-public:
-    virtual ~C_0060c486();
-    virtual tString &vfunction1();
-    C_0060c486 *m_04;
-    C_0060c486 *m_08;
-};
+// The list node and tStringMessage are in unsorted/tStringMessage.h; empty lines keep the line
+// numbers.
+#include "unsorted/tStringMessage.h"
 
-// HYPOTHESIS: a 0x3c-byte line of text (RTTI name); 0x0060c68a builds one with (5, entry) and
-// links it as a C_0060c486. The meaning of the constructor's arguments is unknown.
-class tStringMessage : public C_0060c486
-{
-public:
-    tStringMessage(int kind, int entry);
-    tStringMessage(int kind, tString &text);
-    char m_0c[0x30];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0060c486
 // HYPOTHESIS: a member of C_00c3a80c that does not use this; its destructor passes this in ecx.
@@ -340,36 +340,36 @@ public:
     C_004729a6_ship m_40[6];
 };
 
-// HYPOTHESIS: the field names follow the SDK's tTeamScriptDescription, whose order the stores
-// at 0x0060cb1b follow.
-struct tNetMsg_kTeamScriptDescription: public tNetMsg
-{
-    virtual const tNetMsg::tMapItem *mGetMap(void) const;
-    int fTeam;
-    int fRace;
-    iTruth fHumanControlled;
-    int fTeamActorID;
-    int fTeamTag;
-};
+// The classes are in unsorted/tNetMsg_kTeamScriptDescription.h,
+// unsorted/tNetMsg_kShipScriptDescription.h and unsorted/tNetMsg_kTeamReady.h; empty lines keep
+// the line numbers.
+#include "unsorted/tNetMsg_kTeamScriptDescription.h"
+#include "unsorted/tNetMsg_kShipScriptDescription.h"
+#include "unsorted/tNetMsg_kTeamReady.h"
 
-// HYPOTHESIS: the field names follow the SDK's tShipScriptDescription; the constructor is
-// 0x0045c242.
-struct tNetMsg_kShipScriptDescription: public tNetMsg
-{
-    tNetMsg_kShipScriptDescription();
-    virtual const tNetMsg::tMapItem *mGetMap(void) const;
-    int fTeamID;
-    tString fClassName;
-    int fClassType;
-    tString fCustomName;
-    int fMetaDatabaseID;
-};
 
-struct tNetMsg_kTeamReady: public tNetMsg
-{
-    virtual const tNetMsg::tMapItem *mGetMap(void) const;
-    int fTeam;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -132,17 +132,17 @@ public:
 	void fn_00426e1f(int param_1);
 };
 
-// HYPOTHESIS: the entity 0x00522a09 creates for a team; an entity by the ID set at +0x1c and
-// by mAddEntity, 0x118 bytes. Its header is not on this lane's list.
-class tAIAdmiral : public tEntity
-{
-public:
-	tAIAdmiral(int aTeam);
-	void fn_0051c1e1(void *pSlot);
-	void fn_0051c76f(int param_1, int param_2);
+// The entity 0x00522a09 creates for a team is in unsorted/tAIAdmiral.h; empty lines keep the
+// line numbers.
+#include "unsorted/tAIAdmiral.h"
 
-	char m_pad0088[0x118 - 0x88];
-};
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the object 0x00523574 returns for an ID.
 int __fastcall fn_004b94dc(void *self);

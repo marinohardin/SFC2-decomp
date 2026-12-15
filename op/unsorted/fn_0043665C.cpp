@@ -5,24 +5,24 @@
 #include "Source/entity/entity_physical.h"
 #include "unsorted/tIndividualShipSystemList.h"
 
-// HYPOTHESIS: layout from the accesses only; the vtable sits at +0x0 and the
-// stored dword at +0xc.
-class tETrait
-{
-public:
-    virtual void vfunction0();
-    virtual void vfunction1();
-    virtual void vfunction2();
-    virtual void vfunction3();
-    virtual void vfunction4();
-    virtual void vfunction5();
-    virtual void vfunction6();
-    virtual void vfunction7(int value);
+// The class is in unsorted/tETrait.h; empty lines keep the line numbers.
+#include "unsorted/tETrait.h"
 
-    int field_4;
-    int field_8;
-    int field_c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0043665c
 int tIndividualShipSystem::vfunction11()

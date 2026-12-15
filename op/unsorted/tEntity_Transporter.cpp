@@ -2,22 +2,22 @@
 
 #include "unsorted/tEntity.h"
 
-// HYPOTHESIS: tFx_Transporter (vtable class in the exe) is declared only with the slots the
-// destructor below calls; slot 10 is its release call.
-class tFx_Transporter
-{
-public:
-	virtual ~tFx_Transporter();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-};
+// tFx_Transporter is in unsorted/tFx_Transporter.h; empty lines keep the line numbers.
+#include "unsorted/tFx_Transporter.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the base is tEntity, or a class between them; only the members this unit's matched
 // functions need are declared.

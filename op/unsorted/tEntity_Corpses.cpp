@@ -6,25 +6,25 @@
 
 extern tEntityMgr g_008e1060;
 
-// HYPOTHESIS: only the slots up to the last one called (offset 0x2c) are declared; the base the
-// exe's RTTI gives, tFx_Base, is declared only inside another unit and is left out here.
-class tFx_Corpses
-{
-public:
-	virtual ~tFx_Corpses();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	virtual void vfunction11();
-	// HYPOTHESIS: two points and a float; 0x004120ea passes the entity's position twice and 1.0.
-	virtual void vfunction12(const tPoint3 &aPoint1, const tPoint3 &aPoint2, float aValue);
-};
+// The effect is in unsorted/tFx_Corpses.h; empty lines keep the line numbers.
+#include "unsorted/tFx_Corpses.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: only the overrides at slots 2, 4, 10 and 17, the new slot 66 and the members at 0x1bc and 0x1c0 are declared.
 class tEntity_Corpses : public tPhysicalEntity
