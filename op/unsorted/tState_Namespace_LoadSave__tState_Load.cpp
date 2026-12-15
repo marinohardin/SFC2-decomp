@@ -26,3 +26,8 @@ bool tState_Namespace_LoadSave::tState_Load::vfunction2()
 	fn_005d80e0(g_0090e08c);
 	return true;
 }
+
+// FUNCTION: STARFLEETOP 0x0046b600
+tState_Namespace_LoadSave::tState_Load::tState_Load()
+{
+}

@@ -3543,7 +3543,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046b4d5	function	fn_0046b4d5	tState_Namespace_LoadSave::tState_Load				vtable
 0x0046b5e0	function	fn_0046b5e0					none
 0x0046b5ea	function	fn_0046b5ea					none
-0x0046b600	function	tState_Namespace_LoadSave::tState_Load::tState_Load	tState_Namespace_LoadSave::tState_Load				rtti
+0x0046b600	function	tState_Namespace_LoadSave::tState_Load::tState_Load	tState_Namespace_LoadSave::tState_Load	??0tState_Load@tState_Namespace_LoadSave@@QAE@XZ	claim		rtti
 0x0046b612	function	fn_0046b612		?fn_0046b612@@YAPAXXZ	claim		none
 0x0046b650	function	fn_0046b650		??0fn_0046b6ac_Object@@QAE@XZ	claim		none
 0x0046b6ac	function	fn_0046b6ac		??1fn_0046b6ac_Object@@QAE@XZ	claim		none
