@@ -9778,7 +9778,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054ce43	function	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStoreResponse::~tMetaMapDescStoreResponse	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStoreResponse				fid
 0x0054ce78	function	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStoreResponse::tMetaMapDescStoreResponse	nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStoreResponse				rtti
 0x0054cec5	function	fn_0054cec5					none
-0x0054ceec	function	fn_0054ceec	nStoredProcedureArguments::tStoreBattleResultRequest				vtable
+0x0054ceec	function	fn_0054ceec	nStoredProcedureArguments::tStoreBattleResultRequest	?StreamIn@tStoreBattleResultRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0054cf07	function	fn_0054cf07	nStoredProcedureArguments::tStoreBattleResultRequest				vtable
 0x0054cf43	function	nStoredProcedureArguments::tMetaMapHexRequest::tMetaMapHexRequest	nStoredProcedureArguments::tMetaMapHexRequest				rtti
 0x0054cf7a	function	nStoredProcedureArguments::tMetaMapHexRequest::scalar_deleting_destructor	nStoredProcedureArguments::tMetaMapHexRequest				fid

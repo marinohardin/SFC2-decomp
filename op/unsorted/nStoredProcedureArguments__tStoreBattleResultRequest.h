@@ -10,10 +10,7 @@
 
 #include "Common/DataStore/Streamable.h"
 
-namespace nStoredProcedureArguments
-{
-
-	class tStoreBattleResultRequest : public nDataStore::tStreamable
+namespace nStoredProcedureArguments { class tStoreBattleResultRequest : public nDataStore::tStreamable
 	{
 	public:
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are

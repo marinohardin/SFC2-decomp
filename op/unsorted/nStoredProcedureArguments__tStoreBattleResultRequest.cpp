@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tStoreBattleResultRequest.cpp
-// Functions: 0x0055ff6d to 0x00560000, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/nStoredProcedureArguments__tStoreBattleResultRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/Database/DatabaseObject.h"
+
+// FUNCTION: STARFLEETOP 0x0054ceec
+void nStoredProcedureArguments::tStoreBattleResultRequest::StreamIn( nDataStore::tInput& input )
+{
+	input >> *static_cast<nDataStore::tStreamable*>( reinterpret_cast<nDatabase::tDatabaseObject*>( field_10 ) );
+}
