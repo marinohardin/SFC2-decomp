@@ -12,6 +12,8 @@ public:
 	// The constructor (0x0045dde5) is not inline: the global's initializer calls it.
 	tState_Campaign();
 	// The original declares no destructor: its implicit one (0x0045dde0) jumps to tCampaignState's.
+	// Slot 1 (0x0045d963): returns true in al, as tGameState's slot 1 does.
+	virtual bool vfunction2();
 	virtual void vfunction3();
 	// HYPOTHESIS: the argument is not read here.
 	virtual void vfunction6(int arg);
