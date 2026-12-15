@@ -35,3 +35,10 @@ tMinMaxFloat* tShipSystemsExt::vfunction123()
 {
     return &m6c8;
 }
+
+// HYPOTHESIS: the return type; the original returns the address of m6f4.
+// FUNCTION: STARFLEETOP 0x00448c25
+tMinMaxFloat* tShipSystemsExt::vfunction137()
+{
+    return &m6f4;
+}

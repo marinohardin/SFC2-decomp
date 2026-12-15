@@ -158,7 +158,7 @@ public:
     virtual float vfunction134() = 0;
     virtual float vfunction135() = 0;
     virtual float vfunction136() = 0;
-    virtual void vfunction137() = 0;
+    virtual tMinMaxFloat* vfunction137() = 0;
     virtual float vfunction138() = 0;
     virtual int vfunction139() = 0;
     virtual int vfunction140() = 0;
