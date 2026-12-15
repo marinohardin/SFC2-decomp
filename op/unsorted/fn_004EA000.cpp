@@ -1,6 +1,7 @@
 #include "unsorted/tWeaponMgr__tWeaponCreator.h"
 
 #include "unsorted/tPlasmaDRackTube.h"
+#include "unsorted/tAntiDroneRack.h"
 #include "unsorted/tNetMsg_kCreateSeeker.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
@@ -26,6 +27,12 @@ void tPlasmaDRackTube::fn_004ea379(int param_1, int param_2)
 		msg.field_12 = vfunction140();
 		gNetControl.mQueueMsg(&msg, 0xb, vfunction37(), 0.0);
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004ea472
+float tAntiDroneRack::vfunction135(int param_1)
+{
+	return field_478 ? field_488 : field_480;
 }
 
 // FUNCTION: STARFLEETOP 0x004ea4d7
