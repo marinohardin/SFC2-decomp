@@ -1,8 +1,26 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0044A000.cpp
 // Functions: 0x0044a16c to 0x0044aed3, 26 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tShipSystemsExt.h"
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+
+// HYPOTHESIS: m6ac is the owning ship; the dword at m584 + 0x30 (+0x5b4) is a ship system.
+// FUNCTION: STARFLEETOP 0x0044a1e4
+bool tShipSystemsExt::vfunction17()
+{
+    if ( g_008e1060.fn_004235fa( ((tEntity*)m6ac)->fID ) )
+    {
+        tIndividualShipSystem* system = ((tIndividualShipSystem**)m584)[12];
+        if ( system != 0 && system->vfunction56() < 1 )
+        {
+            return true;
+        }
+    }
+    return false;
+}

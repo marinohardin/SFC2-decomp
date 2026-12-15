@@ -2665,7 +2665,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00449c58	function	fn_00449c58	tShipSystemsExt				vtable
 0x00449f5f	function	fn_00449f5f	tShipSystemsExt				vtable
 0x0044a16c	function	fn_0044a16c	tShipSystemsExt				vtable
-0x0044a1e4	function	fn_0044a1e4	tShipSystemsExt				vtable
+0x0044a1e4	function	fn_0044a1e4	tShipSystemsExt	?vfunction17@tShipSystemsExt@@UAE_NXZ	claim		vtable
 0x0044a21d	function	fn_0044a21d	tShipSystemsExt				vtable
 0x0044a296	function	fn_0044a296	tShipSystemsExt				vtable
 0x0044a3e0	function	fn_0044a3e0	tShipSystemsExt				vtable
