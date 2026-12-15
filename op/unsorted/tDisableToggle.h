@@ -46,7 +46,7 @@ public:
 	tString field_17c;
 	unsigned char field_1a4[ 0x1b8 - 0x1a4 ];
 	tString field_1b8;	// the message while disabled
-	bool field_1e0;	// disabled: vfunction48 and vfunction49 set it
+	char field_1e0;	// disabled: vfunction48 and vfunction49 set it; HYPOTHESIS: a char, tested with cmp byte, 0 (not a bool)
 	unsigned char field_1e1[ 3 ];	// the destructor finds the member below at +0x1e4
 	fn_004cc845_Member field_1e4;
 };
