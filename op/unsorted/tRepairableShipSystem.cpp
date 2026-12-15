@@ -18,3 +18,10 @@ void tRepairableShipSystem::vfunction51()
     vfunction88();
     tIndividualShipSystem::vfunction51();
 }
+
+// FUNCTION: STARFLEETOP 0x0043d670
+void tRepairableShipSystem::vfunction53(int param_1)
+{
+    vfunction88();
+    tIndividualShipSystem::vfunction53(param_1);
+}

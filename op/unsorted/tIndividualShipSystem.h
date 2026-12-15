@@ -432,6 +432,8 @@ public:
     virtual void vfunction39(float param_1);
     // vftable slot 51 (body at 0x0043d657): calls slot 88, then the base's slot 51.
     virtual void vfunction51();
+    // vftable slot 53 (body at 0x0043d670): calls slot 88, then the base's slot 53.
+    virtual void vfunction53(int param_1);
     // HYPOTHESIS: slots 84, 85 and 87..90 are declared here, in slot order, so that slot 93
     // is vfunction94; their signatures are unknown.
     virtual void vfunction85();
