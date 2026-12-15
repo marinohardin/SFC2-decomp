@@ -12127,8 +12127,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005982ec	function	nAsyncCharacterProcedures::tTurnBreak::~tTurnBreak	nAsyncCharacterProcedures::tTurnBreak				rtti
 0x0059833f	function	fn_0059833f					none
 0x00598402	function	tMemberCallback<nAsyncCharacterProcedures::tUpdateCharacters,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tUpdateCharacters,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncCharacterProcedures::tUpdateCharacters,nDataStore::tBuffer_const*>				rtti
-0x0059850f	function	nAsyncCharacterProcedures::tUpdateCharacters::scalar_deleting_destructor	nAsyncCharacterProcedures::tUpdateCharacters				rtti
-0x0059852b	function	nAsyncCharacterProcedures::tUpdateCharacters::~tUpdateCharacters	nAsyncCharacterProcedures::tUpdateCharacters				rtti
+0x0059850f	function	nAsyncCharacterProcedures::tUpdateCharacters::scalar_deleting_destructor	nAsyncCharacterProcedures::tUpdateCharacters	??_GtUpdateCharacters@nAsyncCharacterProcedures@@UAEPAXI@Z	claim		rtti
+0x0059852b	function	nAsyncCharacterProcedures::tUpdateCharacters::~tUpdateCharacters	nAsyncCharacterProcedures::tUpdateCharacters	??1tUpdateCharacters@nAsyncCharacterProcedures@@UAE@XZ	claim		rtti
 0x00598591	function	fn_00598591					none
 0x00598650	function	fn_00598650					none
 0x005986fe	function	fn_005986fe					none
