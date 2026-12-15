@@ -10309,14 +10309,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005562cc	function	nStoredProcedureArguments::tBidRequest::~tBidRequest	nStoredProcedureArguments::tBidRequest	??1tBidRequest@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0055631c	function	nStoredProcedureArguments::tBidRequest::tBidRequest	nStoredProcedureArguments::tBidRequest	??0tBidRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@JVtID@nDatabase@@1JJ@Z	claim		rtti
 0x005563dd	function	nStoredProcedureArguments::tBidRequest::tBidRequest	nStoredProcedureArguments::tBidRequest	??0tBidRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@JVtID@nDatabase@@1JJNABUfn_005717f7_vector@@@Z	claim		rtti
-0x005564a0	function	fn_005564a0	nStoredProcedureArguments::tBidRequest				vtable
+0x005564a0	function	fn_005564a0	nStoredProcedureArguments::tBidRequest	?StreamOut@tBidRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x005564fa	function	fn_005564fa	nStoredProcedureArguments::tBidRequest				vtable
 0x00556552	function	nDatabase::tID::tID	nDatabase::tID				rtti
 0x0055657f	function	fn_0055657f					none
 0x00556583	function	fn_00556583					none
 0x00556587	function	fn_00556587					none
 0x0055658b	function	fn_0055658b		?fn_0055658b@tShip@@QBEABVtID@nDatabase@@XZ	callers		none
-0x0055658f	function	fn_0055658f					none
+0x0055658f	function	fn_0055658f		?fn_0055658f@@YAAAVtOutput@nDataStore@@AAV12@ABUfn_005717f7_vector@@@Z	add		none
 0x005565e9	function	fn_005565e9					none
 0x0055664e	function	fn_0055664e					none
 0x005566fc	function	nStoredProcedureArguments::tCloseBidsRequest::tCloseBidsResponse::tCloseBidsResponse	nStoredProcedureArguments::tCloseBidsRequest::tCloseBidsResponse				rtti
