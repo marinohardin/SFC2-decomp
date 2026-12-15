@@ -233,15 +233,31 @@ def stop_all(grace=5):
         _docker_kill(cname, cl)
 
 
+# A unit's build folder is named after its source file, and CL writes <base>.obj and <base>.asm
+# into it, so a long unit name appears twice in each output path. Windows programs, CL under
+# wibo included, fail past MAX_PATH (260 characters): wibo crashed with a bus error on a unit whose
+# 77-character name made the listing's path exactly 260 long. The folder name keeps only the
+# first OUT_DIR_PREFIX characters of the name; the key (a hash of the source's absolute path)
+# keeps folders apart.
+OUT_DIR_PREFIX = 24
+
+
+def unit_out_dir(build_root, unit_path):
+    """The folder compile_unit writes a unit's objects to: <build_root>/<name prefix>-<key>."""
+    key = hashlib.sha1(os.path.abspath(unit_path).encode()).hexdigest()[:12]
+    base = os.path.splitext(os.path.basename(unit_path))[0]
+    return os.path.join(build_root, f'{base[:OUT_DIR_PREFIX]}-{key}')
+
+
 def compile_unit(unit_path, profile, src_root, build_root=None, cl=None):
     """Compile one translation unit with the pinned compiler: the image's wrapper, or `cl` (the
     harness's scoring passes paths.HARNESS_CL), or reuse its last objects when its build key has
     not changed. Returns a dict with obj, listing, log, ok, secs, out_dir, and cached when the
     objects were reused."""
     build_root = build_root or paths.BUILD
-    key = hashlib.sha1(os.path.abspath(unit_path).encode()).hexdigest()[:12]
     base = os.path.splitext(os.path.basename(unit_path))[0]
-    out = os.path.join(build_root, f'{base}-{key}')
+    out = unit_out_dir(build_root, unit_path)
+    key = out.rsplit('-', 1)[1]
     cl = cl or paths.CL
     cmd = [cl] + _flags(profile, src_root) + ['/FAs', f'/Fa{out}/', f'/Fo{out}/',
                                                    os.path.basename(unit_path)]
