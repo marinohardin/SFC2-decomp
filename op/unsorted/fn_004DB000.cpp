@@ -12,6 +12,23 @@ void tDroneRack::vfunction100()
 	} while (--count);
 }
 
+// FUNCTION: STARFLEETOP 0x004db81c
+float tDroneRack::vfunction135(unsigned char param_1)
+{
+	int count = field_474;
+	float lowest = field_4b4;
+	if (count >= 0) {
+		float* p = field_484;
+		int remaining = count + 1;
+		do {
+			if (lowest > *p)
+				lowest = *p;
+			p++;
+		} while (--remaining);
+	}
+	return lowest;
+}
+
 // FUNCTION: STARFLEETOP 0x004db85d
 // FUNCTION: STARFLEETOP 0x004db853
 tDroneRackA_Creator g_DroneRackA_Creator;
