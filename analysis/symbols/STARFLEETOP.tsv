@@ -12056,8 +12056,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005950ce	function	fn_005950ce					none
 0x005951a4	function	fn_005951a4					none
 0x00595271	function	tMemberCallback<nAsyncCharacterProcedures::tGetCharacters,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tGetCharacters,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncCharacterProcedures::tGetCharacters,nDataStore::tBuffer_const*>				rtti
-0x0059536a	function	nAsyncCharacterProcedures::tGetCharacters::scalar_deleting_destructor	nAsyncCharacterProcedures::tGetCharacters				rtti
-0x00595386	function	nAsyncCharacterProcedures::tGetCharacters::~tGetCharacters	nAsyncCharacterProcedures::tGetCharacters				rtti
+0x0059536a	function	nAsyncCharacterProcedures::tGetCharacters::scalar_deleting_destructor	nAsyncCharacterProcedures::tGetCharacters	??_GtGetCharacters@nAsyncCharacterProcedures@@UAEPAXI@Z	claim		rtti
+0x00595386	function	nAsyncCharacterProcedures::tGetCharacters::~tGetCharacters	nAsyncCharacterProcedures::tGetCharacters	??1tGetCharacters@nAsyncCharacterProcedures@@UAE@XZ	claim		rtti
 0x005953d9	function	fn_005953d9					none
 0x005954b7	function	fn_005954b7					none
 0x00595595	function	tMemberCallback<nAsyncCharacterProcedures::tGetCharactersForUpdate,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tGetCharactersForUpdate,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncCharacterProcedures::tGetCharactersForUpdate,nDataStore::tBuffer_const*>				rtti

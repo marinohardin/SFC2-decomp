@@ -15,6 +15,7 @@
 
 #include "Common/BaseTypes.h"
 #include "Switch/AsyncProcedure.h"
+#include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 
 namespace nAsyncCharacterProcedures { class tGetCharacters; }
 
@@ -25,12 +26,12 @@ class nAsyncCharacterProcedures::tGetCharacters : public nSwitch::tAsyncProcedur
 		virtual ~tGetCharacters();
 
 	protected:
-		// HYPOTHESIS: not recovered; the destructor has an exception frame, so a member with a
-		// destructor lies here.
-		int8u field_44[0x50 - 0x44];
+		int8u field_44[0x4c - 0x44];
+		// The destructor 0x00595386 destroys a request here inline: a vector at the request's
+		// +0x18 (0x0053d691, ~vector<tID>), then ~tRequestWithResponse.
+		// HYPOTHESIS: the type. tGetClientCharacterRequest has this layout; the request may
+		// instead be tGetCharactersRequest, whose members are not declared yet.
+		nStoredProcedureArguments::tGetClientCharacterRequest field_4c;
 	};
-
-// HYPOTHESIS: 0x50 bytes, the class recovery's estimate (no allocation seen).
-typedef char nAsyncCharacterProcedures_tGetCharacters_size_is_0x50[ sizeof( nAsyncCharacterProcedures::tGetCharacters ) == 0x50 ? 1 : -1 ];
 
 #endif
