@@ -5378,7 +5378,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c0729	function	fn_004c0729					none
 0x004c0733	function	fn_004c0733					none
 0x004c075a	function	fn_004c075a	tScrollSpeedBar				vtable
-0x004c07d8	function	tDragBar::tDragBar	tDragBar				rtti
+0x004c07d8	function	tDragBar::tDragBar	tDragBar	??0tDragBar@@QAE@XZ	claim		rtti
 0x004c0850	function	fn_004c0850	tVisStateObject				vtable
 0x004c0857	function	fn_004c0857	tVisStateObject				vtable
 0x004c0861	function	tControl::~tControl	tControl	??1tControl@@UAE@XZ	claim		claim
@@ -17942,7 +17942,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006849d0	function	fn_006849d0		?fn_006849d0@tVisObject@@QAEXH@Z	callers		none
 0x00684a30	function	fn_00684a30	tControlAsset				vtable
 0x00684a50	function	fn_00684a50	tControlAsset				vtable
-0x00684a70	function	tControl::tControl	tControl				rtti
+0x00684a70	function	tControl::tControl	tControl	??0tControl@@QAE@XZ	add		rtti
 0x00684bb0	function	tSpriteCntl::~tSpriteCntl	tSpriteCntl				rtti
 0x00684c00	function	fn_00684c00					none
 0x00684c30	function	fn_00684c30					none
