@@ -9316,7 +9316,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054121a	function	tTeamMissionCompleteResults::tTeamMissionCompleteResults	tTeamMissionCompleteResults	??0tTeamMissionCompleteResults@@QAE@XZ	claim		rtti
 0x0054128d	function	tTeamMissionCompleteResults::~tTeamMissionCompleteResults	tTeamMissionCompleteResults	??1tTeamMissionCompleteResults@@UAE@XZ	claim		rtti
 0x005412e5	function	fn_005412e5	tTeamMissionCompleteResults	?StreamOut@tTeamMissionCompleteResults@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
-0x00541353	function	fn_00541353	tTeamMissionCompleteResults				vtable
+0x00541353	function	fn_00541353	tTeamMissionCompleteResults	?StreamIn@tTeamMissionCompleteResults@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x005413e9	function	fn_005413e9	tTeamSlot				vtable
 0x00541444	function	fn_00541444	tTeamSlot				vtable
 0x00541499	function	fn_00541499	tTeamSlot	?fn_00541499@tTeamSlot@@QAEXPAVtServCharacter@@@Z	claim		none
