@@ -89,22 +89,22 @@ public:
 // HYPOTHESIS: the analysis splits this function after its __EH_prolog call. The body
 // continues at 0x0040f164 (FUN_0040f164, 1767 bytes), its catch funclet is 0x0040f84b
 // (Catch@0040f84b, which frees a buffer, calls vtable slot 2 and resumes at 0x0040f86c) and
-// its shared epilogue is 0x0040f86c (FUN_0040f86c: xor al,al; restore fs:[0]; leave; ret 0x18),
+// its shared epilogue is 0x0040f86c (FUN_0040f86c: xor al,al; restore fs:[0]; leave; ret 0x1c),
 // so the real function is 0x0040f15a..0x0040f87f. It validates the arguments (radius and the
 // three trailing floats against the constant at 0x0079561c, param_2 >= 1, param_3 >= 3),
 // builds the sphere inside a try block and returns true, or false on a bad argument or an
 // exception. Only the 10-byte prolog is scored while the split stands, so the body is a
 // stub that reports failure; it cannot be rebuilt here without regressing the score.
 // FUNCTION: STARFLEETOP 0x0040f15a
-bool tSphere::vfunction2(float radius, int param_2, int param_3, float param_4, float param_5, float param_6)
+bool tSphere::vfunction2(float radius, int param_2, int param_3, tPoint3 param_4, float param_5)
 {
     return false;
 }
 
 // HYPOTHESIS: this is the shared epilogue of tSphere::vfunction2 (xor al,al; restore fs:[0];
 // pop edi/esi/ebx; leave; ret 0x1c), where the catch funclet resumes, not a function of its
-// own. The original bytes pop 0x1c, so the enclosing function takes seven stack arguments, not
-// the six the declaration of vfunction2 above gives it.
+// own. The original bytes pop 0x1c: the enclosing function takes seven stack words, as its
+// declaration (float, int, int, tPoint3 by value, float) gives it.
 // MATCH-ONLY: a standalone function cannot rebuild a mid-function epilogue; this stub keeps
 // what the fragment does (return false, pop seven arguments) without the frame teardown. It is
 // a tSphere member because the epilogue belongs to one: __thiscall pops its seven stack
