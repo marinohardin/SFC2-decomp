@@ -334,10 +334,21 @@ public:
 	virtual void vfunction3( int arg1 );			// 0x004ae5ae
 	virtual void vfunction5( float arg1 );			// 0x004aeaf5
 	virtual void vfunction6( float arg1 );			// 0x004aeb67
-	// HYPOTHESIS: the members are not recovered; 0x10 is the size the tCamera stand-in had.
-	unsigned char field_04[0x10 - 0x04];
+	// The members slot 1 (0x004ae577) resets. HYPOTHESIS: the types follow its stores; field_04
+	// and field_30 are integers, field_38 a flag.
+	int field_04;
+	float field_08;
+	int field_0c;
+	float field_10;
+	float field_14;
+	unsigned char field_18[0x30 - 0x18];
+	int field_30;
+	float field_34;
+	bool field_38;
+	unsigned char field_39[3];
 };
-typedef char tCamera_OverTheShoulder_size_is_0x10[ sizeof( tCamera_OverTheShoulder ) == 0x10 ? 1 : -1 ];
+// tCameraMgrEx holds it at +0x8c and the next camera at +0xc8.
+typedef char tCamera_OverTheShoulder_size_is_0x3c[ sizeof( tCamera_OverTheShoulder ) == 0x3c ? 1 : -1 ];
 
 inline tCamera_OverTheShoulder::~tCamera_OverTheShoulder()
 {
@@ -433,7 +444,6 @@ public:
 	tCamera_CenteredShip field_50;
 	tCamera_TopDownAutoZoom field_60;
 	tCamera_OverTheShoulder field_8c;
-	unsigned char field_9c[0xc8 - 0x9c];
 	tCamera_ReverseOverTheShoulder field_c8;
 	unsigned char field_d8[0xf4 - 0xd8];
 	tCamera_TopDownOrthographic field_f4;
