@@ -189,3 +189,5 @@ address	base symbol	new symbol
 0x0055095b	?vfunction3@tExistPreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	?vfunction3@tExistPreparedMissionRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z
 0x00550e96	?vfunction3@tKillPreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	?vfunction3@tKillPreparedMissionRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z
 0x00551a84	?vfunction3@tUpdatePreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	?vfunction3@tUpdatePreparedMissionRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z
+# tRequestAssignCombatDamagePrestige has nDataStore::tStreamable as its only base (RTTI) and a three-slot vftable (0x007b11a4), so 0x005555a9 in slot 2 is its StreamIn.
+0x005555a9	?vfunction3@tRequestAssignCombatDamagePrestige@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	?StreamIn@tRequestAssignCombatDamagePrestige@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z

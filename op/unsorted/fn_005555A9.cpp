@@ -2,18 +2,18 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
-// HYPOTHESIS: the class derives from tRequestWithResponse and fn_005555a9 is its override of
-// slot 3, which streams the sub-object at +0xc in through the tStreamable input operator.
-namespace nStoredProcedureArguments { class tRequestAssignCombatDamagePrestige : public nSwitch::tRequestWithResponse
-	{
-	public:
-		virtual void StreamOut( nDataStore::tOutput& output ) const;
-		virtual void vfunction3( nDataStore::tInput& input );
-	};
-}
+#include "unsorted/nStoredProcedureArguments__tRequestAssignCombatDamagePrestige.h"
+// The class is in unsorted/nStoredProcedureArguments__tRequestAssignCombatDamagePrestige.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005555a9
-void nStoredProcedureArguments::tRequestAssignCombatDamagePrestige::vfunction3( nDataStore::tInput& input )
+void nStoredProcedureArguments::tRequestAssignCombatDamagePrestige::StreamIn( nDataStore::tInput& input )
 {
 	input >> *(nDataStore::tStreamable*)((char*)this + 0xc);
 }
