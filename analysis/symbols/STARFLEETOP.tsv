@@ -367,7 +367,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040c26c	function	fn_0040c26c					none
 0x0040c276	function	fn_0040c276					none
 0x0040c28c	function	fn_0040c28c		?fn_0040c28c@@YAPAVfn_0040c28c_object@@XZ	claim		none
-0x0040c29d	function	tMyApp::tMyApp	tMyApp				rtti
+0x0040c29d	function	tMyApp::tMyApp	tMyApp	??0tMyApp@@QAE@XZ	claim		rtti
 0x0040c2ed	function	tApplication::~tApplication	tApplication	??1tApplication@@UAE@XZ	claim		claim
 0x0040c2f4	function	fn_0040c2f4	tApplication	?vfunction5@tApplication@@QAEXPAD@Z	claim		none
 0x0040c2fe	function	fn_0040c2fe	tApplication	?vfunction7@tApplication@@QAEHXZ	claim		none

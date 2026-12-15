@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tMyApp.h"
+#include "unsorted/tSfcApp3d.h"
 
 // HYPOTHESIS: the class is the one the symbol of 0x0040c28c names; unsorted/tGameState.cpp
 // declares the members its callers use.
@@ -17,4 +18,12 @@ extern fn_0040c28c_object g_00898c28;
 fn_0040c28c_object *fn_0040c28c()
 {
 	return g_00898c34 ? 0 : &g_00898c28;
+}
+
+// FUNCTION: STARFLEETOP 0x0040c29d
+tMyApp::tMyApp()
+	: m_8(false)
+{
+	// HYPOTHESIS: the object at +0x4 is the 3D application; its slots are declared as fn_0040c5e6_Owned.
+	m_4 = (fn_0040c5e6_Owned *)new tSfcApp3d;
 }
