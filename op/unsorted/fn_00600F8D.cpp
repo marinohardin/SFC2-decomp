@@ -1,4 +1,5 @@
 #include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tMetaClientPanel.h"
 #include "unsorted/tNotifiee.h"
 #include "unsorted/tValueBtn.h"
 
@@ -10,6 +11,11 @@ public:
 	void FUN_00600f90( fn_0042a480_object* character );
 	void FUN_00600fba( int index );
 };
+
+// FUNCTION: STARFLEETOP 0x00600f8d
+void tMetaClientPanel::fn_slot14( long, long, long, long, long, long, long, long )
+{
+}
 
 // FUNCTION: STARFLEETOP 0x00600f90
 void tMedalsPanel::FUN_00600f90( fn_0042a480_object* character )
