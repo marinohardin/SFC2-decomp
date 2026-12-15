@@ -850,6 +850,15 @@ void tEntityControlShip::fn_00422711()
     fn_00422edb();
 }
 
+#include "unsorted/tEntityMgr.h"
+extern tEntityMgr gEntityMgr_008e1060;
+// FUNCTION: STARFLEETOP 0x00422cbe
+void tEntityControlShip::fn_00422cbe()
+{
+    if (m_04 != 0)
+        gEntityMgr_008e1060.mMakeContectWithAnyPhysicalObject(m_04->fID);
+}
+
 // FUNCTION: STARFLEETOP 0x004230ab
 int tEntityControlShip::fn_004230ab()
 {
