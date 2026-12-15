@@ -15525,7 +15525,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006076c1	function	fn_006076c1					none
 0x006076c8	function	fn_006076c8					none
 0x006076cf	function	fn_006076cf	tMetaClientPanel				vtable
-0x006076ea	function	fn_006076ea	tMetaClientPanel				vtable
+0x006076ea	function	fn_006076ea	tMetaClientPanel	?fn_slot16@tMetaClientPanel@@UAEJXZ	claim		vtable
 0x006076f0	function	fn_006076f0	tCompassRose				vtable
 0x006076f6	function	fn_006076f6					none
 0x006078f5	function	fn_006078f5		?fn_006078f5@@YIIPBE@Z	claim		none
