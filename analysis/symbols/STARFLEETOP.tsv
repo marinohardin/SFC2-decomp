@@ -9313,7 +9313,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00540f6d	function	fn_00540f6d					none
 0x00540f7e	function	fn_00540f7e					none
 0x00540fd5	function	fn_00540fd5					none
-0x0054121a	function	tTeamMissionCompleteResults::tTeamMissionCompleteResults	tTeamMissionCompleteResults				rtti
+0x0054121a	function	tTeamMissionCompleteResults::tTeamMissionCompleteResults	tTeamMissionCompleteResults	??0tTeamMissionCompleteResults@@QAE@XZ	claim		rtti
 0x0054128d	function	tTeamMissionCompleteResults::~tTeamMissionCompleteResults	tTeamMissionCompleteResults				rtti
 0x005412e5	function	fn_005412e5	tTeamMissionCompleteResults				vtable
 0x00541353	function	fn_00541353	tTeamMissionCompleteResults				vtable
