@@ -111,3 +111,9 @@ void tShipSystemsExt::vfunction166( int param_1 )
 {
     m950 = param_1;
 }
+
+// FUNCTION: STARFLEETOP 0x00448ef5
+void tShipSystemsExt::vfunction151()
+{
+    m04.fn_00453cb7();
+}

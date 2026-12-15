@@ -56,6 +56,8 @@ public:
     virtual void vfunction34();
     // HYPOTHESIS: slot 34 (0x00453c30) passes its float to slot 76 of every member system.
     virtual void vfunction35(float param_1);
+    // HYPOTHESIS: the return type; 0x00448ef5 tail-calls it on tShipSystemsExt's m04.
+    void fn_00453cb7();
     char pad04[0x498 - 4];	// HYPOTHESIS: layout unknown
     float field_498;
     char pad49c[0x4e0 - 0x49c];
