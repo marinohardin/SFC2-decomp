@@ -11,21 +11,21 @@
 
 
 
-namespace nAsyncClientPlayerListProcedures
-{
+#include "unsorted/nAsyncClientPlayerListProcedures__tCharacterLoggedOff.h"
+// The class is in unsorted/nAsyncClientPlayerListProcedures__tCharacterLoggedOff.h; empty lines
+// keep the line numbers.
 
-	// Name from the exe's RTTI (.?AVtCharacterLoggedOff@nAsyncClientPlayerListProcedures@@).
-	class tCharacterLoggedOff : public nSwitch::tAsyncProcedure
-	{
-	public:
-		// HYPOTHESIS: the callback for the character logged off message.
-		void fn_00601983( const nDataStore::tBuffer* buffer );
 
-	protected:
-		tMetaClientPlayerListPanel* field_44;
-	};
 
-};
+
+
+
+
+
+
+
+
+
 
 using namespace nAsyncClientPlayerListProcedures;
 using namespace nStoredProcedureArguments;
