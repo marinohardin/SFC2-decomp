@@ -2646,7 +2646,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00448e3e	function	fn_00448e3e	tShipSystemsExt	?vfunction166@tShipSystemsExt@@UAEXH@Z	claim		vtable
 0x00448e4b	function	fn_00448e4b					none
 0x00448eb0	function	fn_00448eb0	tShipSystemsExt				vtable
-0x00448ef5	function	fn_00448ef5	tShipSystemsExt	?vfunction151@tShipSystemsExt@@UAEXXZ	claim		vtable
+0x00448ef5	function	fn_00448ef5	tShipSystemsExt	?vfunction151@tShipSystemsExt@@UAEHXZ	claim		vtable
 0x00448efd	function	fn_00448efd	tShipSystemsExt				vtable
 0x00448f70	function	fn_00448f70	tShipSystemsExt				vtable
 0x00449080	function	fn_00449080	tShipSystemsExt				vtable
@@ -2683,7 +2683,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044a963	function	fn_0044a963	tShipSystemsExt	?vfunction20@tShipSystemsExt@@UAEXH@Z	claim		vtable
 0x0044a99f	function	fn_0044a99f	tShipSystemsExt				vtable
 0x0044aa6e	function	fn_0044aa6e	tShipSystemsExt				vtable
-0x0044ab19	function	fn_0044ab19	tShipSystemsExt				vtable
+0x0044ab19	function	fn_0044ab19	tShipSystemsExt	?vfunction174@tShipSystemsExt@@UAEXXZ	claim		vtable
 0x0044ab2c	function	fn_0044ab2c	tShipSystemsExt				vtable
 0x0044abb8	function	fn_0044abb8	tShipSystemsExt				vtable
 0x0044ac52	function	fn_0044ac52	tShipSystemsExt				vtable

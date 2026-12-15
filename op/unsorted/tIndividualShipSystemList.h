@@ -56,8 +56,8 @@ public:
     virtual void vfunction34();
     // HYPOTHESIS: slot 34 (0x00453c30) passes its float to slot 76 of every member system.
     virtual void vfunction35(float param_1);
-    // HYPOTHESIS: the return type; 0x00448ef5 tail-calls it on tShipSystemsExt's m04.
-    void fn_00453cb7();
+    // HYPOTHESIS: int; 0x00448ef5 tail-calls it, and 0x0044ab19 stores that slot's result in m740.
+    int fn_00453cb7();
     // HYPOTHESIS: a float 0x0044a4c4 adds to its values, read through an inline call (fld then
     // faddp, not an fadd from memory).
     float get_428() const { return field_428; }

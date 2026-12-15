@@ -164,7 +164,7 @@ public:
     virtual int vfunction148( int param_1 );
     virtual int vfunction149( int param_1 );
     virtual void vfunction150();
-    virtual void vfunction151();
+    virtual int vfunction151();
     virtual int* vfunction152( int* param_1 );
     virtual void vfunction153();
     virtual void vfunction154( int param_1 );

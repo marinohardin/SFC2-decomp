@@ -90,3 +90,9 @@ void tShipSystemsExt::vfunction20( int param_1 )
         }
     }
 }
+
+// FUNCTION: STARFLEETOP 0x0044ab19
+void tShipSystemsExt::vfunction174()
+{
+    m740 = vfunction151();
+}
