@@ -10253,7 +10253,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055536f	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse::tKillCharactersResponse	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse				rtti
 0x0055539b	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse::scalar_deleting_destructor	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse				fid
 0x005553b7	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse::~tKillCharactersResponse	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse				fid
-0x005553ec	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest	nStoredProcedureArguments::tKillCharactersRequest				rtti
+0x005553ec	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest	nStoredProcedureArguments::tKillCharactersRequest	??0tKillCharactersRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x00555412	function	nStoredProcedureArguments::tKillCharactersRequest::scalar_deleting_destructor	nStoredProcedureArguments::tKillCharactersRequest				fid
 0x0055542e	function	nStoredProcedureArguments::tKillCharactersRequest::~tKillCharactersRequest	nStoredProcedureArguments::tKillCharactersRequest				fid
 0x00555463	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest	nStoredProcedureArguments::tKillCharactersRequest				rtti

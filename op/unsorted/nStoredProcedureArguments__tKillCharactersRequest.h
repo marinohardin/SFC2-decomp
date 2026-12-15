@@ -12,10 +12,7 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include <vector>
 
-namespace nStoredProcedureArguments
-{
-
-	class tKillCharactersRequest : public nSwitch::tRequestWithResponse
+namespace nStoredProcedureArguments { class tKillCharactersRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
 		// HYPOTHESIS: one of the three constructors takes no argument; the others' arguments
