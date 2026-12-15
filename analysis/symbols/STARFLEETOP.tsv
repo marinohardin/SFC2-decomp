@@ -10295,7 +10295,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00555e27	function	nStoredProcedureArguments::tSetPreparedMissionsIDRequest::~tSetPreparedMissionsIDRequest	nStoredProcedureArguments::tSetPreparedMissionsIDRequest				rtti
 0x00555e6b	function	nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDRequest	nStoredProcedureArguments::tSetPreparedMissionsIDRequest				rtti
 0x00555f07	function	fn_00555f07	nStoredProcedureArguments::tSetPreparedMissionsIDRequest				vtable
-0x00555f4b	function	fn_00555f4b	nStoredProcedureArguments::tSetPreparedMissionsIDRequest				vtable
+0x00555f4b	function	fn_00555f4b	nStoredProcedureArguments::tSetPreparedMissionsIDRequest	?StreamIn@tSetPreparedMissionsIDRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00555f85	function	fn_00555f85	nStoredProcedureArguments::tSetPreparedMissionsIDRequest	?fn_00555f85@tSetPreparedMissionsIDRequest@nStoredProcedureArguments@@QBE_NXZ	claim		none
 0x00555faa	function	nStoredProcedureArguments::tBidRequest::tBidResponse::tBidResponse	nStoredProcedureArguments::tBidRequest::tBidResponse				rtti
 0x00556000	function	nStoredProcedureArguments::tBidRequest::tBidResponse::scalar_deleting_destructor	nStoredProcedureArguments::tBidRequest::tBidResponse				rtti
