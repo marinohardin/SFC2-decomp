@@ -1912,7 +1912,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00435b3f	function	tgStrManager::~tgStrManager	tgStrManager	??1tgStrManager@@UAE@XZ	claim		claim
 0x00435b86	function	tgStrManager::scalar_deleting_destructor	tgStrManager	??_GtgStrManager@@UAEPAXI@Z	claim		rtti
 0x00435ba2	thunk	fn_00435ba2					none
-0x00435ba7	function	tgStrManager::tgStrManager	tgStrManager				rtti
+0x00435ba7	function	tgStrManager::tgStrManager	tgStrManager	??0tgStrManager@@QAE@XZ	claim		rtti
 0x00435be6	function	tStrManagerPart::scalar_deleting_destructor	tStrManagerPart				rtti
 0x00435c0f	function	fn_00435c0f					none
 0x00435c4c	function	tQueue<twQueueName>::~tQueue<twQueueName>	tQueue<twQueueName>				rtti
