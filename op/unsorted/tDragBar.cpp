@@ -77,3 +77,17 @@ void tDragBar::vfunction55( float value )
 			notifier->vfunction3( value );
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x004bfbb8
+void tDragBar::vfunction56( float value )
+{
+	if ( value > field_11c )
+		value = field_11c;
+	if ( value != field_118 )
+	{
+		field_118 = value;
+		if ( field_114 < value )
+			vfunction51( value );
+		vfunction49();
+	}
+}
