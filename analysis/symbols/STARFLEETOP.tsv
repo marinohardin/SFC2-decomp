@@ -10370,7 +10370,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00557912	function	tMetaSpecLoader::tCreateShipParams::tCreateShipParams	tMetaSpecLoader::tCreateShipParams	??0tCreateShipParams@tMetaSpecLoader@@QAE@H@Z	claim		claim
 0x00557978	function	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse	??0tCreateShipsResponse@tCreateShipsRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x005579c7	function	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse::scalar_deleting_destructor	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse				rtti
-0x005579e3	function	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse				rtti
+0x005579e3	function	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse	??0tCreateShipsResponse@tCreateShipsRequest@nStoredProcedureArguments@@QAE@PBV12@ABV?$vector@VtID@nDatabase@@V?$allocator@VtID@nDatabase@@@std@@@std@@@Z	claim		rtti
 0x00557a4e	function	fn_00557a4e	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse	?StreamOut@tCreateShipsResponse@tCreateShipsRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x00557a79	function	fn_00557a79	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsResponse				vtable
 0x00557aa4	function	nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsRequest	nStoredProcedureArguments::tCreateShipsRequest				rtti

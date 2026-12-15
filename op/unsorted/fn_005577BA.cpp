@@ -115,3 +115,20 @@ tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse()
 }
 
 };
+
+#include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
+
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x005579e3
+tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse( const tCreateShipsRequest* pRequest, const std::vector<nDatabase::tID>& ids )
+	// HYPOTHESIS: tResponse's argument, declared int32, is the request answered.
+	: nSwitch::tResponse( reinterpret_cast<int32>( pRequest ) ),
+	field_10( ids ),
+	// HYPOTHESIS: the getter is shared with tSellShipRequest (identical code folded).
+	field_20( reinterpret_cast<const tSellShipRequest*>( pRequest )->fn_0055e613() )
+{
+}
+
+};
