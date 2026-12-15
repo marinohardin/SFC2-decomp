@@ -7,6 +7,7 @@
 #include "unsorted/tSlider.h"
 #include "unsorted/tPushBtnBase.h"
 #include "unsorted/tSpriteCntl.h"
+#include "unsorted/tPushToggle.h"
 
 class fn_004c7b45_Object;
 
@@ -33,24 +34,12 @@ public:
 	int field_18C;	// HYPOTHESIS: the number of tries left to find the control
 };
 
-// HYPOTHESIS: tPushBtn (RTTI: derives from tPushBtnBase) fills the space up to +0x178, where the
-// members tScrollBarButton's constructor sets begin. 0x004c7cf2, which the symbol table names
-// tPushBtn::~tPushBtn, is the base constructor that constructor calls: it constructs the base and
-// the member at +0x140, stores the vftables and returns this.
-class tPushBtn : public tPushBtnBase
-{
-public:
-	tPushBtn();
-	virtual ~tPushBtn();
-
-	unsigned char field_11C[ 0x140 - 0x11c ];
-	tSpriteCntl field_140;
-};
-
 class tScrollBarButton : public tPushBtn
 {
 public:
 	tScrollBarButton();
+	virtual void vfunction44( tPoint pt );
+	virtual void vfunction45( tPoint pt );
 
 	unsigned char field_178;	// HYPOTHESIS: set for the button that steps backwards
 	int field_17C;
@@ -121,4 +110,20 @@ void *tPushBtnBase::vfunction41()
 // FUNCTION: STARFLEETOP 0x004c7cf2
 tPushBtn::tPushBtn() : field_140()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x004c806d
+void tScrollBarButton::vfunction44( tPoint pt )
+{
+	tPushBtnBase::vfunction44( pt );
+	field_17C = fn_00672870();
+	((fn_004c7b45_Object *)this)->fn_004c7b45();	// HYPOTHESIS: 0x004c7b45 is a tScrollBarButton member
+}
+
+// FUNCTION: STARFLEETOP 0x004c80a1
+void tScrollBarButton::vfunction45( tPoint pt )
+{
+	tPushBtnBase::vfunction45( pt );
+	field_180 = 0;
+	field_17C = 0;
 }
