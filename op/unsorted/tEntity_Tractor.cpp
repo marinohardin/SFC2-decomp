@@ -5,3 +5,14 @@ int tEntity_Tractor::vfunction18()
 {
 	return 0x10;
 }
+
+// FUNCTION: STARFLEETOP 0x0041bbc3
+// FUNCTION: STARFLEETOP 0x0041bbdf
+tEntity_Tractor::~tEntity_Tractor()
+{
+	if (field_0x90)
+	{
+		field_0x90->vfunction10();
+		field_0x90 = 0;
+	}
+}
