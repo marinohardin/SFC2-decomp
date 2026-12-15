@@ -20,6 +20,7 @@ public:
 	// 0x004db152: called by every creator after it has set field_4b4 and field_4b8.
 	void fn_004db152();
 
+	virtual void vfunction65(char param_1);
 	virtual float vfunction79();
 
 	virtual void vfunction100();

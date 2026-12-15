@@ -32,3 +32,9 @@ float tDroneRack::vfunction135(unsigned char param_1)
 // FUNCTION: STARFLEETOP 0x004db85d
 // FUNCTION: STARFLEETOP 0x004db853
 tDroneRackA_Creator g_DroneRackA_Creator;
+
+// FUNCTION: STARFLEETOP 0x004dd25c
+void tDroneRack::vfunction65(char param_1)
+{
+	field_fc = param_1;
+}
