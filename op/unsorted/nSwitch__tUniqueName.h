@@ -19,6 +19,8 @@ namespace nSwitch
 	{
 	public:
 		tUniqueName();										// STARFLEETOP 0x00714da0
+		// HYPOTHESIS: 0x00715380, which tNotify's copy constructor calls on this member.
+		tUniqueName( const tUniqueName& copy );
 		virtual ~tUniqueName();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;

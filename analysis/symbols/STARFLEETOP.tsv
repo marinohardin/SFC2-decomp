@@ -10695,7 +10695,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055ebb9	function	fn_0055ebb9					none
 0x0055ec2e	function	fn_0055ec2e					none
 0x0055ece2	function	fn_0055ece2					none
-0x0055ed0f	function	tNotify::tNotify	tNotify				rtti
+0x0055ed0f	function	tNotify::tNotify	tNotify	??0tNotify@@QAE@ABV0@@Z	claim		rtti
 0x0055ed77	function	fn_0055ed77					none
 0x0055ee52	function	fn_0055ee52					none
 0x0055ee63	function	fn_0055ee63					none
@@ -20886,7 +20886,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00714f10	function	nSwitch::tUniqueName::scalar_deleting_destructor	nSwitch::tUniqueName				rtti
 0x00714f30	function	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>				rtti
 0x00715150	function	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>				rtti
-0x00715380	function	fn_00715380					none
+0x00715380	function	fn_00715380		??0tUniqueName@nSwitch@@QAE@ABV01@@Z	add		none
 0x00715500	function	fn_00715500					none
 0x00715750	function	nSwitch::tUniqueName::~tUniqueName	nSwitch::tUniqueName	??1tUniqueName@nSwitch@@UAE@XZ	callers		rtti
 0x007158e0	function	fn_007158e0					none

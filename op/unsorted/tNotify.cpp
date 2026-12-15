@@ -78,3 +78,17 @@ unsigned long __fastcall fn_00547a28(const void *pObject)
 {
 	return *(const unsigned long *)((const byte *)pObject + 0x84);
 }
+
+// HYPOTHESIS: the original's is probably the compiler's own copy constructor, which sets the
+// vtables after copying the word at +0x84. That needs the word declared as a member, and so a
+// 0x30-byte tUniqueName; until then it is copied in the body.
+// FUNCTION: STARFLEETOP 0x0055ed0f
+tNotify::tNotify( const tNotify& copy )
+	: tDatabaseObject( copy ),
+	  field_48( copy.field_48 ),
+	  field_4c( copy.field_4c ),
+	  field_50( copy.field_50 ),
+	  field_54( copy.field_54 )
+{
+	*(int32u*)( (byte*)&field_54 + 0x30 ) = *(const int32u*)( (const byte*)&copy.field_54 + 0x30 );
+}

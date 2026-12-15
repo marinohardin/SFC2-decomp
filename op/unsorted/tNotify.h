@@ -14,9 +14,9 @@ class tNotify : public nDatabase::tDatabaseObject
 {
 public:
 	tNotify();												// STARFLEETOP 0x005475ba
-	// HYPOTHESIS: 0x00547616 is the copy constructor; the symbol table names a third
-	// constructor at 0x0055ed0f whose arguments are not recovered.
-	tNotify( const tNotify& copy );
+	// The copy constructor: it copies the base and each member from its argument. The symbol
+	// table also names a constructor at 0x00547616, whose arguments are not recovered.
+	tNotify( const tNotify& copy );							// STARFLEETOP 0x0055ed0f
 	virtual ~tNotify();										// STARFLEETOP 0x00547687
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;	// 0x00547712
