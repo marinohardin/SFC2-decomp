@@ -24,16 +24,16 @@ extern double g_0090bef0;
 extern double g_00797a18;
 extern float g_00797a58;
 
-// HYPOTHESIS: the trait FUN_0040fe6c looks up by name; only slot 4 is known.
-class tETrait_Explosion
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4(int mode, tPoint3 *point, float *scale);
-};
+// The trait FUN_0040fe6c looks up by name is in unsorted/tETrait_Explosion.h; empty lines keep
+// the line numbers.
+#include "unsorted/tETrait_Explosion.h"
+
+
+
+
+
+
+
 
 class EntitySlot18View
 {
@@ -196,7 +196,7 @@ void tEntity_Seeker::vfunction26(short a1, int a2, int a3, int a4, int a5)
 						point.x = 0.0f;
 						point.y = 0.0f;
 						point.z = 0.0f;
-						trait->vfunction4(1, &point, (float *)&a4);
+						trait->vfunction5(1, &point, (float *)&a4);
 						// HYPOTHESIS: slot 18 takes the trait here; tEntity declares it without
 						// an argument, so the call goes through a view of the vftable.
 						((EntitySlot18View *)this)->vfunction19(trait);
