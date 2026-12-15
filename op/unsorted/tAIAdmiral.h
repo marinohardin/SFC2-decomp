@@ -8,6 +8,13 @@
 #include "unsorted/fn_005d6a72_list.h"
 #include "unsorted/fn_005717f7_vector.h"
 
+// HYPOTHESIS: the object at +0x114 is of a class the symbol table does not name; only 0x005257b2 is known.
+class fn_005257b2_Object
+{
+public:
+	void fn_005257b2();
+};
+
 // 0x118 bytes (RTTI's estimate, 280). fn_00522a09 creates one for a team with the team's ID,
 // gives it an entity ID at +0x1c and adds it with mAddEntity. The vftable overrides slots 0, 2
 // and 17 (0x0051bf1e, 0x0051c5b6, 0x0051bf1a; slot 17 returns 0x12).
@@ -18,6 +25,7 @@ public:
 	virtual ~tAIAdmiral();
 	virtual void vfunction3();
 	virtual int vfunction18();
+	void fn_0051c2a0();
 	void fn_0051c1e1(void *pSlot);
 	void fn_0051c76f(int param_1, int param_2);
 
@@ -27,7 +35,8 @@ public:
 	fn_005717f7_vector m_vector98;
 	char m_pad00a8[0xb8 - 0xa8];
 	fn_005d6a72_list m_listb8;
-	char m_pad00c4[0x118 - 0xc4];
+	char m_pad00c4[0x114 - 0xc4];
+	fn_005257b2_Object *m_p114;
 };
 
 typedef char tAIAdmiral_size_is_0x118[sizeof(tAIAdmiral) == 0x118 ? 1 : -1];

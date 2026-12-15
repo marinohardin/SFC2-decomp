@@ -15,3 +15,12 @@ tAIAdmiral::~tAIAdmiral()
 {
 	// MATCH-ONLY: empty written body; the member destructors are the original's whole body.
 }
+
+// FUNCTION: STARFLEETOP 0x0051c5b6
+void tAIAdmiral::vfunction3()
+{
+	if (m_p114 != 0) {
+		m_p114->fn_005257b2();
+	}
+	fn_0051c2a0();
+}
