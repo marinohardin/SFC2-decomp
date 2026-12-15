@@ -11,3 +11,10 @@ void tRepairableShipSystem::vfunction88()
     field_5c |= 0x10;
     field_68 = 0.25f;
 }
+
+// FUNCTION: STARFLEETOP 0x0043d657
+void tRepairableShipSystem::vfunction51()
+{
+    vfunction88();
+    tIndividualShipSystem::vfunction51();
+}

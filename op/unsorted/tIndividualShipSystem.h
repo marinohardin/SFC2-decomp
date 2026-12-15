@@ -430,6 +430,8 @@ public:
     // bit 0x10 of field_5c in step with it. Its overrides in tCloakSystem, tShuttleBaySystem,
     // tPhaserBank and tSpecialSensorSystem (0x0043dabd) call it directly.
     virtual void vfunction39(float param_1);
+    // vftable slot 51 (body at 0x0043d657): calls slot 88, then the base's slot 51.
+    virtual void vfunction51();
     // HYPOTHESIS: slots 84, 85 and 87..90 are declared here, in slot order, so that slot 93
     // is vfunction94; their signatures are unknown.
     virtual void vfunction85();
