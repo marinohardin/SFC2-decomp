@@ -21,6 +21,16 @@ nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::tPlayLoad()
 {
 }
 
+// HYPOTHESIS: the three arguments initialise the three members in order.
+// FUNCTION: STARFLEETOP 0x0054ed45
+nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::tPlayLoad( long a, long b, long c )
+: nDataStore::tStreamable( 0 )
+, field_0c( a )
+, field_10( b )
+, field_14( c )
+{
+}
+
 // The original's destructor is 11 bytes: it stores the class's vftable and jumps to
 // nDataStore::tStreamable's destructor. The three members at +0xc are plain dwords, so
 // the body has nothing of its own to destroy.

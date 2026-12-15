@@ -25,6 +25,7 @@ class nStoredProcedureArguments::tRequestChangeHexAttribute : public nDataStore:
 			// HYPOTHESIS: one of the three constructors takes no argument; the others'
 			// arguments are not recovered.
 			tPlayLoad();
+			tPlayLoad( long a, long b, long c );
 			virtual ~tPlayLoad();
 
 			// Slots 1 and 2 (0x00529b18, 0x00529b3b) are bodies the exe shares with other
