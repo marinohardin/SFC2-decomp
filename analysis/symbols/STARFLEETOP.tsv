@@ -5345,7 +5345,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bfbb8	function	fn_004bfbb8	tDragBar	?vfunction56@tDragBar@@UAEXM@Z	claim		vtable
 0x004bfc16	function	fn_004bfc16	tDragBar	?vfunction57@tDragBar@@UAEXM@Z	claim		vtable
 0x004bfc74	function	fn_004bfc74	tDragBar	?vfunction48@tDragBar@@UAEXXZ	claim		vtable
-0x004bfd72	function	fn_004bfd72	tDragBar				vtable
+0x004bfd72	function	fn_004bfd72	tDragBar	?vfunction1@tDragBar@@UAEXJ@Z	claim		vtable
 0x004bfde4	function	fn_004bfde4		?fn_004bfde4@tDragBar@@QAEXPAVtAsset@@H@Z	add		none
 0x004c000f	function	fn_004c000f	tRect	?fn_004c000f@tRect@@QAEXPBU1@@Z	claim		none
 0x004c004b	function	fn_004c004b	tRectShape				vtable

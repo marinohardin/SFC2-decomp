@@ -37,9 +37,9 @@ public:
 	virtual void vfunction56( float value );	// 0x004bfbb8: compares the value with field_11c
 	virtual void vfunction57( float value );	// 0x004bfc16: compares the value with field_118
 
-	// HYPOTHESIS: slot 0 of the second vftable (0x007a24cc): 0x004bfd72 takes this + 0xe4 and a
-	// notification code (1 to 3), as tPushBtnBase::fn_00686780 does for its own.
-	void fn_004bfd72( int code );
+	// 0x004bfd72: tNotifiee's slot, slot 0 of the second vftable (0x007a24cc); the codes are
+	// 1 to 3. It hides tVisObject's vfunction1, which takes another type.
+	virtual void vfunction1( long param_1 );
 	// HYPOTHESIS: a member of tDragBar (slot 37 leaves ecx as it got it and passes the asset
 	// and 0); the second argument's type and meaning are not known.
 	void fn_004bfde4( tAsset *asset, int param_3 );

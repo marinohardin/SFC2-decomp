@@ -139,3 +139,23 @@ void tDragBar::vfunction48()
 	}
 	static tObject_0040ce21 marker("Wag the dog");
 }
+
+// FUNCTION: STARFLEETOP 0x004bfd72
+void tDragBar::vfunction1( long param_1 )
+{
+	switch ( param_1 )
+	{
+	case 3:
+		vfunction50();
+		break;
+	case 2:
+		vfunction51( 0.0f );
+		vfunction57( 0.0f );
+		vfunction15( true );
+		break;
+	case 1:
+		vfunction15( false );
+		vfunction50();
+		break;
+	}
+}
