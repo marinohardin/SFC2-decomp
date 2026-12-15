@@ -1,6 +1,13 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0042F37E.cpp
-// Functions: 0x0042f37e to 0x0042f39a, 2 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/t3DVisual.h"
+
+// FUNCTION: STARFLEETOP 0x0042f37e
+int t3DVisual::vfunction4()
+{
+	if (m04 > 0) {
+		if (--m04 != 0) {
+			return m04;
+		}
+		delete this;
+	}
+	return 0;
+}
