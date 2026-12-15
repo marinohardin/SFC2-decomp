@@ -2869,7 +2869,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004514fd	function	tStoresState::tMissileInfo::tMissileInfo	tStoresState::tMissileInfo	??0tMissileInfo@tStoresState@@QAE@XZ	claim		rtti
 0x0045154e	function	fn_0045154e					none
 0x004515db	function	fn_004515db	tStoresState::tMissileInfo	?StreamOut@tMissileInfo@tStoresState@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
-0x004516b7	function	fn_004516b7	tStoresState::tMissileInfo				vtable
+0x004516b7	function	fn_004516b7	tStoresState::tMissileInfo	?StreamIn@tMissileInfo@tStoresState@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00451763	function	fn_00451763					none
 0x0045176e	function	fn_0045176e					none
 0x00451785	function	fn_00451785					none
@@ -9899,7 +9899,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054ef4f	function	fn_0054ef4f	nStoredProcedureArguments::tTakeCensusRequest				vtable
 0x0054ef79	function	fn_0054ef79		??6tOutput@nDataStore@@QAEAAV01@G@Z	add		none
 0x0054ef9a	function	fn_0054ef9a	nStoredProcedureArguments::tTakeCensusRequest				vtable
-0x0054efc2	function	fn_0054efc2					none
+0x0054efc2	function	fn_0054efc2		??5tInput@nDataStore@@QAEAAV01@AAG@Z	add		none
 0x0054efe0	function	fn_0054efe0					none
 0x0054efe5	function	fn_0054efe5					none
 0x0054f00b	function	nStoredProcedureArguments::tCauseTurnBreak::tCauseTurnBreak	nStoredProcedureArguments::tCauseTurnBreak				rtti
