@@ -11,6 +11,7 @@
 class tBmpSurf;
 class tGLLightDesc;
 class tGLSurface;
+class tGLSurfMgr;
 class tTexInfo;
 struct tGLRectI;
 class tMatrix;
@@ -133,9 +134,9 @@ public:
 	virtual tTexInfo *vfunction84(int);
 	// +0x150 takes a texture handle and its surface (tSFCTexMgrEx::vfunction4).
 	virtual unsigned char mLoadTexture(int, tGLSurface &, unsigned char, unsigned long);    // +0x150
-	// HYPOTHESIS: tSfcApp3d::vfunction21 calls +0x154 with the two "Mouse" settings (async,
-	// hwblit) and passes its result to the mouse at 0x00898c24.
-	virtual int vfunction86(int, int);    // +0x154
+	// +0x154 takes no arguments (tSWView3D's 0x0069f480 is 7 bytes); tSfcApp3d passes its
+	// result to the mouse at 0x00898c24.
+	virtual tGLSurfMgr *mGetSurfMgr();    // +0x154
 };
 
 // HYPOTHESIS: the view settings tApp3dBase::vfunction11 reads; +0x24..+0x30 behave as a RECT.
