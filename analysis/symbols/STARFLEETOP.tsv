@@ -12310,8 +12310,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0059fe58	function	fn_0059fe58					none
 0x0059ff99	function	fn_0059ff99					none
 0x005a0129	function	tMemberCallback<nAsyncScoreProcedures::tPostMissionTeamUpdate,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncScoreProcedures::tPostMissionTeamUpdate,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncScoreProcedures::tPostMissionTeamUpdate,nDataStore::tBuffer_const*>				rtti
-0x005a02f3	function	nAsyncScoreProcedures::tPostMissionTeamUpdate::scalar_deleting_destructor	nAsyncScoreProcedures::tPostMissionTeamUpdate				rtti
-0x005a030f	function	nAsyncScoreProcedures::tPostMissionTeamUpdate::~tPostMissionTeamUpdate	nAsyncScoreProcedures::tPostMissionTeamUpdate				rtti
+0x005a02f3	function	nAsyncScoreProcedures::tPostMissionTeamUpdate::scalar_deleting_destructor	nAsyncScoreProcedures::tPostMissionTeamUpdate	??_GtPostMissionTeamUpdate@nAsyncScoreProcedures@@UAEPAXI@Z	claim		rtti
+0x005a030f	function	nAsyncScoreProcedures::tPostMissionTeamUpdate::~tPostMissionTeamUpdate	nAsyncScoreProcedures::tPostMissionTeamUpdate	??1tPostMissionTeamUpdate@nAsyncScoreProcedures@@UAE@XZ	claim		rtti
 0x005a0383	function	fn_005a0383					none
 0x005a04ef	function	fn_005a04ef					none
 0x005a05e4	function	fn_005a05e4					none
