@@ -3,6 +3,7 @@
 
 #include "unsorted/tDragBar.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tObject_0040ce21.h"
 
 // FUNCTION: STARFLEETOP 0x004bf915
 void tDragBar::vfunction50()
@@ -104,4 +105,36 @@ void tDragBar::vfunction57( float value )
 			vfunction51( value );
 		vfunction49();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004bfc74
+void tDragBar::vfunction48()
+{
+	tVisObject *child = field_24;
+	if ( child != 0 )
+	{
+		tRect rect = child->field_04->field_34;
+		float value;
+		if ( field_120 )
+		{
+			float range = rect.mWidth();
+			if ( range != 0 )
+			{
+				value = ( field_11c - field_118 ) * ( child->field_3C.x - rect.left ) / range;
+				value += field_118;
+			}
+			else
+				value = field_118;
+		}
+		else
+		{
+			float range = rect.mHeight();
+			if ( range != 0 )
+				value = field_11c - ( field_11c - field_118 ) * ( child->field_3C.y - rect.top ) / range;
+			else
+				value = field_118;
+		}
+		vfunction55( value );
+	}
+	static tObject_0040ce21 marker("Wag the dog");
 }
