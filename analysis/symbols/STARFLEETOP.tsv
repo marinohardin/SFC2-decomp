@@ -9900,7 +9900,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054ef44	function	nStoredProcedureArguments::tTakeCensusRequest::~tTakeCensusRequest	nStoredProcedureArguments::tTakeCensusRequest	??1tTakeCensusRequest@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0054ef4f	function	fn_0054ef4f	nStoredProcedureArguments::tTakeCensusRequest	?StreamOut@tTakeCensusRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0054ef79	function	fn_0054ef79		??6tOutput@nDataStore@@QAEAAV01@G@Z	add		none
-0x0054ef9a	function	fn_0054ef9a	nStoredProcedureArguments::tTakeCensusRequest				vtable
+0x0054ef9a	function	fn_0054ef9a	nStoredProcedureArguments::tTakeCensusRequest	?StreamIn@tTakeCensusRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0054efc2	function	fn_0054efc2		??5tInput@nDataStore@@QAEAAV01@AAG@Z	add		none
 0x0054efe0	function	fn_0054efe0					none
 0x0054efe5	function	fn_0054efe5					none
