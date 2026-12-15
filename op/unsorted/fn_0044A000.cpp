@@ -30,3 +30,9 @@ void tShipSystemsExt::vfunction10()
 {
     vfunction22( m840 + m7d4 + m78c + m04.get_428() - m7f8 );
 }
+
+// FUNCTION: STARFLEETOP 0x0044a4f6
+int tShipSystemsExt::vfunction4()
+{
+    return m94c;
+}

@@ -17,7 +17,7 @@ public:
     virtual int vfunction1();
     virtual float vfunction2();
     virtual float vfunction3();
-    virtual void vfunction4();
+    virtual int vfunction4();
     virtual void vfunction5();
     virtual void vfunction6();
     virtual void vfunction7();

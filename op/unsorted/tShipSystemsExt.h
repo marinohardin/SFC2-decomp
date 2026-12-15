@@ -236,7 +236,7 @@ public:
     // bodies (slot = N - 1), declared with tShipSystems's signatures, which are not all known.
     // Slots 154 (0x0044cc1a) and 112 (0x0044cf83) match exact as void.
     virtual int vfunction1();
-    virtual void vfunction4();
+    virtual int vfunction4();
     virtual void vfunction5();
     virtual void vfunction6();
     virtual void vfunction7();
