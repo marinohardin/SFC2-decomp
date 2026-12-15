@@ -1898,7 +1898,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00435998	function	tClassTrackingInfo::~tClassTrackingInfo	tClassTrackingInfo				rtti
 0x0043599f	function	fn_0043599f	tClassTrackingInfo				vtable
 0x004359a7	function	fn_004359a7	tAudioPriorityManagerPart	?vfunction15@tAudioPriorityManagerPart@@UAEXJ@Z	claim		vtable
-0x004359bf	function	fn_004359bf	tAudioPriorityManagerPart				vtable
+0x004359bf	function	fn_004359bf	tAudioPriorityManagerPart	?vfunction16@tAudioPriorityManagerPart@@UAEPAVtClassTrackingInfo@@K@Z	claim		vtable
 0x004359e9	function	tAudioPriorityManagerPart::scalar_deleting_destructor	tAudioPriorityManagerPart				rtti
 0x00435a05	function	tAudioPriorityManagerPart::~tAudioPriorityManagerPart	tAudioPriorityManagerPart				rtti
 0x00435a62	function	fn_00435a62					none

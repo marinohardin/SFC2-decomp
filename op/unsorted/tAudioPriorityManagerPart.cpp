@@ -6,3 +6,12 @@ void tAudioPriorityManagerPart::vfunction15( long arg )
 {
 	mGetAudioFileClassPtrFromHandle( mGetAudioFileClassHandleFromReference( arg ) );
 }
+
+// FUNCTION: STARFLEETOP 0x004359bf
+tClassTrackingInfo *tAudioPriorityManagerPart::vfunction16( unsigned long handle )
+{
+	tSafeArray< tClassTrackingInfo > *array = &f18;
+	if ( !array->mIsThisIndexValid( handle ) )
+		return 0;
+	return array->f04[handle & 0xffff];
+}
