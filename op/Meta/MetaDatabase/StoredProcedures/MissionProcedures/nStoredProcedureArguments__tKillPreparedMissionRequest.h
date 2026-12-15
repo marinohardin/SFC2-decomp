@@ -25,6 +25,10 @@ public:
 		char pad[4];
 	};
 
+	// RTTI .?AVtKillPreparedMissionResponse@tKillPreparedMissionRequest@nStoredProcedureArguments@@;
+	// declared in unsorted/nStoredProcedureArguments__tKillPreparedMissionRequest__tKillPreparedMissionResponse.h.
+	class tKillPreparedMissionResponse;
+
 	tKillPreparedMissionRequest();
 	virtual ~tKillPreparedMissionRequest();
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
