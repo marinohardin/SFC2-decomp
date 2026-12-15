@@ -7,16 +7,16 @@
 #include "dmp3d/common/stream_basicfile.h"
 #include "unsorted/tNetControl.h"
 
-// The header streamed in front of every queued message (RTTI .?AUtNetMsg_Header@@, vtable
-// 0x0079867c). HYPOTHESIS: field names; types are from mQueueMsg's stores.
-struct tNetMsg_Header: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+#include "Source/network/tNetMsg_Header.h"
+// The header is in Source/network/tNetMsg_Header.h; empty lines keep the line numbers.
 
-	double field_8;
-	unsigned char field_10;
-	int field_14;
-};
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the 8-byte entries at 0x008f5b48, one per player, the first used when
 // fn_004326a4 returns 8.
