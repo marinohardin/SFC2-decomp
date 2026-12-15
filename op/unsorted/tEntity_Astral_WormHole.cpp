@@ -22,3 +22,8 @@ void tEntity_Astral_Hypermass::vfunction3()
 	if (field_0x1bc)
 		((tFx_Base *)field_0x1bc)->vfunction12(fCurrPos, fCurrPos, 1.0f);
 }
+
+// FUNCTION: STARFLEETOP 0x00411a08
+void tEntity_Astral_Hypermass::vfunction26(short a1, int a2, int a3, int a4, int a5)
+{
+}
