@@ -165,7 +165,7 @@ public:
     virtual void vfunction141() = 0;
     virtual int vfunction142() = 0;
     virtual char vfunction143() = 0;
-    virtual void vfunction144() = 0;
+    virtual void vfunction144( char param_1 ) = 0;
     virtual void vfunction145() = 0;
     virtual int vfunction146(int, int) = 0;
     virtual tIndividualShipSystemList* vfunction147() = 0;

@@ -268,7 +268,7 @@ public:
     virtual void vfunction141();
     virtual int vfunction142();
     virtual char vfunction143();
-    virtual void vfunction144();
+    virtual void vfunction144( char param_1 );
     virtual void vfunction145();
     virtual int vfunction146( int, int );
     virtual tIndividualShipSystemList* vfunction147();
