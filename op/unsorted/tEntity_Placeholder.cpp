@@ -33,3 +33,9 @@ void tEntity_Placeholder::vfunction5()
 {
 	fIsAlive = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00414557
+int tEntity_Placeholder::vfunction18()
+{
+	return 0x1e;
+}
