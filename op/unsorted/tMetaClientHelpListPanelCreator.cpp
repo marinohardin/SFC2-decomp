@@ -5,16 +5,6 @@
 
 #include "unsorted/tMetaClientHelpListPanelCreator.h"
 
-// The class name is the exe's RTTI; the constructor is at 0x006052b6 and the 0x160 size is the
-// operator new argument below. The members and bases are not recovered.
-class tMetaClientHelpListPanel
-{
-public:
-	tMetaClientHelpListPanel();
-
-	char	pad00[0x160];
-};
-
 // FUNCTION: STARFLEETOP 0x00606277
 tMetaClientHelpListPanelCreator::tMetaClientHelpListPanelCreator()
 	: tMetaClientCreator("MetaClientHelpListPanel")
