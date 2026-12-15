@@ -18,3 +18,13 @@ tTransporterGauge::tTransporterGauge()
 tTransporterGauge::~tTransporterGauge()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x004c4c07
+void tTransporterGauge::vfunction48( float value )
+{
+	if ( value != field_180 )
+	{
+		field_180 = value;
+		fn_0045f4c2();
+	}
+}
