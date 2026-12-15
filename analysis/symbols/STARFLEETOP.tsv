@@ -5431,8 +5431,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c13fd	function	tVoiceVolBar::~tVoiceVolBar	tVoiceVolBar				rtti
 0x004c1444	function	fn_004c1444		?fn_004c1444@@YAPAVtScrollSpeedBar@@XZ	claim		none
 0x004c1479	function	tScrollSpeedBar::tScrollSpeedBar	tScrollSpeedBar	??0tScrollSpeedBar@@QAE@XZ	callers		rtti
-0x004c14e1	function	tScrollSpeedBar::scalar_deleting_destructor	tScrollSpeedBar				rtti
-0x004c14fd	function	tScrollSpeedBar::~tScrollSpeedBar	tScrollSpeedBar				rtti
+0x004c14e1	function	tScrollSpeedBar::scalar_deleting_destructor	tScrollSpeedBar	??_GtScrollSpeedBar@@UAEPAXI@Z	claim		rtti
+0x004c14fd	function	tScrollSpeedBar::~tScrollSpeedBar	tScrollSpeedBar	??1tScrollSpeedBar@@UAE@XZ	claim		rtti
 0x004c1565	function	fn_004c1565	tScrollSpeedBar				vtable
 0x004c1570	function	fn_004c1570	tTurnRateBar				vtable
 0x004c157b	function	fn_004c157b	tChargeRateBar				vtable
