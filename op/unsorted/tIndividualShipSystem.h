@@ -426,6 +426,8 @@ public:
     virtual ~tRepairableShipSystem();
     // vftable slot 9 override (body at 0x0043d709).
     virtual int vfunction9();
+    // vftable slot 10 override (body at 0x0043d710): tail-calls slot 85.
+    virtual int vfunction10();
     // vftable slot 22; saves or loads the repair fields (body at 0x0043d8b4).
     virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);
     // vftable slot 38 (body at 0x0043d696): counts field_68 down by the elapsed time and keeps
@@ -438,7 +440,7 @@ public:
     virtual void vfunction53(int param_1);
     // HYPOTHESIS: slots 84, 85 and 87..90 are declared here, in slot order, so that slot 93
     // is vfunction94; their signatures are unknown.
-    virtual void vfunction85();
+    virtual int vfunction85();
     virtual void vfunction86();
     // vftable slot 86
     virtual float vfunction87();

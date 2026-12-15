@@ -2238,7 +2238,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043d68a	function	fn_0043d68a	tRepairableShipSystem				vtable
 0x0043d696	function	fn_0043d696	tRepairableShipSystem				vtable
 0x0043d709	function	fn_0043d709	tRepairableShipSystem	?vfunction9@tRepairableShipSystem@@UAEHXZ	claim		vtable
-0x0043d710	function	fn_0043d710	tRepairableShipSystem				vtable
+0x0043d710	function	fn_0043d710	tRepairableShipSystem	?vfunction10@tRepairableShipSystem@@UAEHXZ	claim		vtable
 0x0043d718	function	fn_0043d718	tRepairableShipSystem				vtable
 0x0043d722	function	fn_0043d722	tRepairableShipSystem				vtable
 0x0043d8b4	function	fn_0043d8b4	tRepairableShipSystem				vtable

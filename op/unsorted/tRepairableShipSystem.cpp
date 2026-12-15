@@ -31,3 +31,9 @@ int tRepairableShipSystem::vfunction9()
 {
     return field_10 >> 7;
 }
+
+// FUNCTION: STARFLEETOP 0x0043d710
+int tRepairableShipSystem::vfunction10()
+{
+    return vfunction85();
+}
