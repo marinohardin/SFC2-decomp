@@ -32,3 +32,17 @@ void tDragBar::vfunction49()
 		child->vfunction7( pt.x, pt.y );
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x004bfa5b
+void tDragBar::vfunction51( float value )
+{
+	if ( value < field_118 )
+		value = field_118;
+	if ( value > field_11c )
+		value = field_11c;
+	if ( value != field_114 )
+	{
+		field_114 = value;
+		vfunction49();
+	}
+}
