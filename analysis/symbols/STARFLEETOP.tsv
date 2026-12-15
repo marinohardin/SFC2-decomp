@@ -8953,7 +8953,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00536f79	function	tETrait_Explosion::scalar_deleting_destructor	tETrait_Explosion	??_GtETrait_Explosion@@UAEPAXI@Z	claim		rtti
 0x00536f95	function	tETrait_Explosion::~tETrait_Explosion	tETrait_Explosion	??1tETrait_Explosion@@UAE@XZ	claim		rtti
 0x00536fcf	function	fn_00536fcf	tETrait_Explosion				vtable
-0x00537052	function	fn_00537052	tETrait_Explosion				vtable
+0x00537052	function	fn_00537052	tETrait_Explosion	?vfunction5@tETrait_Explosion@@UAEHHPAUtPoint3@@PAM@Z	claim		vtable
 0x00537087	function	fn_00537087					none
 0x00537091	function	fn_00537091					none
 0x005370a7	function	tETrait_Creator_Explosion::tETrait_Creator_Explosion	tETrait_Creator_Explosion				rtti

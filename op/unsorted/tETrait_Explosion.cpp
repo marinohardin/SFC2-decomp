@@ -33,3 +33,15 @@ tETrait_Explosion::~tETrait_Explosion()
 		((tSlot9 *)field_2c)->v9();
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00537052
+int tETrait_Explosion::vfunction5(int aMode, tPoint3 *aPoint, float *aValue)
+{
+	switch (aMode) {
+	case 1:
+		field_1c = *aValue;
+		field_20 = *aPoint;
+		break;
+	}
+	return 1;
+}
