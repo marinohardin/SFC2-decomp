@@ -15,6 +15,49 @@
 
 #include "Common/BaseTypes.h"
 #include "Switch/AsyncProcedure.h"
+#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/tClientCharacter.h"
+
+// nStoredProcedureArguments::tCharacterRequest and its tCharacterResponse are declared nowhere
+// else yet; their functions belong to unsorted/nStoredProcedureArguments__tCharacterRequest.cpp
+// and unsorted/nStoredProcedureArguments__tCharacterRequest__tCharacterResponse.cpp. Names from
+// the exe's RTTI.
+namespace nStoredProcedureArguments
+{
+
+	// HYPOTHESIS: derived from tRequestWithResponse like the other stored procedure requests;
+	// 0x120 bytes, the distance from tLogOnCharacter's request to its response.
+	class tCharacterRequest : public nSwitch::tRequestWithResponse
+	{
+	public:
+		class tCharacterResponse;
+
+		// 0x00555824; tLogOnCharacter's destructor calls it out of line.
+		virtual ~tCharacterRequest();
+
+		// HYPOTHESIS: the class's two vtable functions 0x00555b4d and 0x00555b7a are these
+		// stream slots, as in the other requests.
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+	protected:
+		int8u field_18[0x120 - 0x18];
+	};
+
+	class tCharacterRequest::tCharacterResponse : public nSwitch::tResponse
+	{
+	public:
+		// 0x005556cc
+		tCharacterResponse();
+		// The destructor is implicit: tLogOnCharacter's destructor (0x0059763d) inlines it
+		// with no vtable store, destroying the tClientCharacter at +0x10 and then calling
+		// tResponse's destructor. 0x00555724 is its out-of-line copy.
+
+		tClientCharacter	field_10;
+	};
+
+};
 
 namespace nAsyncCharacterProcedures { class tLogOnCharacter; }
 
@@ -25,9 +68,11 @@ class nAsyncCharacterProcedures::tLogOnCharacter : public nSwitch::tAsyncProcedu
 		virtual ~tLogOnCharacter();
 
 	protected:
-		// HYPOTHESIS: not recovered; the destructor has an exception frame, so a member with a
-		// destructor lies here.
-		int8u field_44[0x274 - 0x44];
+		// The destructor (0x0059763d) destroys the response at +0x164 and then the request at
+		// +0x44, in reverse order of declaration.
+		nStoredProcedureArguments::tCharacterRequest	field_44;
+		nStoredProcedureArguments::tCharacterRequest::tCharacterResponse	field_164;
+		int8u field_26c[0x274 - 0x26c];
 	};
 
 // HYPOTHESIS: 0x274 bytes, the class recovery's estimate (no allocation seen).

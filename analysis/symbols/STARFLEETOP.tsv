@@ -12109,8 +12109,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00597259	function	fn_00597259					none
 0x0059737f	function	nDataStore::tStreamable::~tStreamable	nDataStore::tStreamable				rtti
 0x005974ed	function	tMemberCallback<nAsyncCharacterProcedures::tLogOnCharacter,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tLogOnCharacter,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncCharacterProcedures::tLogOnCharacter,nDataStore::tBuffer_const*>				rtti
-0x00597621	function	nAsyncCharacterProcedures::tLogOnCharacter::scalar_deleting_destructor	nAsyncCharacterProcedures::tLogOnCharacter				rtti
-0x0059763d	function	nAsyncCharacterProcedures::tLogOnCharacter::~tLogOnCharacter	nAsyncCharacterProcedures::tLogOnCharacter				rtti
+0x00597621	function	nAsyncCharacterProcedures::tLogOnCharacter::scalar_deleting_destructor	nAsyncCharacterProcedures::tLogOnCharacter	??_GtLogOnCharacter@nAsyncCharacterProcedures@@UAEPAXI@Z	claim		rtti
+0x0059763d	function	nAsyncCharacterProcedures::tLogOnCharacter::~tLogOnCharacter	nAsyncCharacterProcedures::tLogOnCharacter	??1tLogOnCharacter@nAsyncCharacterProcedures@@UAE@XZ	claim		rtti
 0x0059769f	function	fn_0059769f					none
 0x005977b4	function	fn_005977b4					none
 0x005978d9	function	fn_005978d9					none
