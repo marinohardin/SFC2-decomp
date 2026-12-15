@@ -1,14 +1,5 @@
 #include "unsorted/tMetaClientChatPanelCreator.h"
 
-// The constructor is at 0x005fc090; the 0xfc size is the operator new argument below. The members
-// and bases are not recovered.
-class tMetaClientChatPanel
-{
-public:
-	tMetaClientChatPanel();
-
-	char	pad00[0xfc];
-};
 
 // FUNCTION: STARFLEETOP 0x005fc84e
 tMetaClientChatPanelCreator::tMetaClientChatPanelCreator()

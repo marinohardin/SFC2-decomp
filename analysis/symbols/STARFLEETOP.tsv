@@ -15117,8 +15117,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fc048	function	fn_005fc048					none
 0x005fc069	function	fn_005fc069					none
 0x005fc090	function	tMetaClientChatPanel::tMetaClientChatPanel	tMetaClientChatPanel				rtti
-0x005fc1b5	function	tMetaClientChatPanel::scalar_deleting_destructor	tMetaClientChatPanel				rtti
-0x005fc1d1	function	tMetaClientChatPanel::~tMetaClientChatPanel	tMetaClientChatPanel				rtti
+0x005fc1b5	function	tMetaClientChatPanel::scalar_deleting_destructor	tMetaClientChatPanel	??_GtMetaClientChatPanel@@UAEPAXI@Z	claim		rtti
+0x005fc1d1	function	tMetaClientChatPanel::~tMetaClientChatPanel	tMetaClientChatPanel	??1tMetaClientChatPanel@@UAE@XZ	claim		rtti
 0x005fc25a	function	fn_005fc25a	tMetaClientChatPanel				vtable
 0x005fc2a0	function	fn_005fc2a0	tMetaClientChatPanel				vtable
 0x005fc307	function	fn_005fc307	tMetaClientChatPanel				vtable
