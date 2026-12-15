@@ -4,37 +4,37 @@
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/tMetaMapHex.h"
 
-#include "Meta/Servers/Map/tMapCtlrS.h"
-// The class and its member's stand-in are in tMapCtlrS.h; empty lines keep the line numbers.
+// HYPOTHESIS: the class of the member at tMapCtlrS +0x574; its name is not recovered, only the
+// callee at 0x0054e4dc is known.
+class fn_0054e4dc_Object
+{
+public:
+	void fn_0054e4dc( unsigned long param_1 );
+};
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the functions of this unit that lock +0x18 belong to tMapCtlrS (RTTI name, named
+// after the file; its estimated size covers these offsets). Only the members used are declared.
+class tMapCtlrS
+{
+public:
+	void fn_005b9549( tMetaMapHex hex );
+	void fn_005b9980( unsigned long param_1 );
+	void fn_005b9f12( unsigned long param_1 );
+	tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b9f5c();
+	int fn_005baa25( const std::string& param_1 );
+	char m_00[0x18];
+	tOptex m_18;
+	char m_2c[0x30 - 0x18 - sizeof( tOptex )];
+	// The original reads the vector bounds at +0x34 and +0x38, then indexes 0xd0-byte hexes.
+	std::vector< tMetaMapHex > m_30;
+	long m_40;
+	char m_44[0x574 - 0x44];
+	fn_0054e4dc_Object m_574;
+	char m_575[0x5d4 - 0x574 - sizeof( fn_0054e4dc_Object )];
+	// HYPOTHESIS: the element type is not recovered; the Lock called on it (0x0042c709) is shared
+	// by several wrappers and is named for the vector of int.
+	tSingleAccessWrapper< std::vector< int > > m_5d4;
+};
 
 // MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
 // out-of-line copy (0x00429a18); the header cannot define it while that unit does.
