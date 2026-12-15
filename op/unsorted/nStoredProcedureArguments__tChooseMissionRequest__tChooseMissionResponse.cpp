@@ -3,6 +3,8 @@
 //	The response to a choose mission request (original file unknown).
 //
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ChooseMissionRequest.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DateAndTime.h"
 
 using namespace nStoredProcedureArguments;
 
@@ -28,4 +30,14 @@ tChooseMissionRequest::tChooseMissionResponse::tChooseMissionResponse( int32u pa
 	  field_14( id ),
 	  field_24( flag )
 {
+}
+
+// HYPOTHESIS: the first call is the base's stream function, which the exe holds as
+// tDateAndTime::StreamOut (identical code), as for the other responses.
+// FUNCTION: STARFLEETOP 0x0054fe2e
+void tChooseMissionRequest::tChooseMissionResponse::StreamOut( nDataStore::tOutput& output ) const
+{
+	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
+
+	output << field_10 << field_14 << field_24;
 }
