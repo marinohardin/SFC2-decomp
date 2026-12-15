@@ -2,13 +2,13 @@
 
 #include "unsorted/fn_004D3143.h"
 
-// RTTI: tRepairBtn is a tSystemButton (unsorted/tVarImageBtn.h). HYPOTHESIS: the argument's
-// type is taken as int.
-class tRepairBtn : public tSystemButton
-{
-public:
-	void vfunction48( int arg );
-};
+// The class is in unsorted/tRepairBtn.h; empty lines keep the line numbers.
+#include "unsorted/tRepairBtn.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d69e1
 void tRepairBtn::vfunction48( int arg )
