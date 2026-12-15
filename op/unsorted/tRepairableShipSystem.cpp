@@ -29,5 +29,5 @@ void tRepairableShipSystem::vfunction53(int param_1)
 // FUNCTION: STARFLEETOP 0x0043d709
 int tRepairableShipSystem::vfunction9()
 {
-    return field_0c >> 7;
+    return field_10 >> 7;
 }
