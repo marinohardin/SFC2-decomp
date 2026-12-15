@@ -3,9 +3,12 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define DATASTORE_OUT_OF_LINE_GET
 #include "Common/BaseTypes.h"
 #include "unsorted/tNotify.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/Streamable.h"
 
 // FUNCTION: STARFLEETOP 0x005475ba
 tNotify::tNotify()
@@ -27,6 +30,16 @@ void tNotify::StreamOut( nDataStore::tOutput& output ) const
 	// shared header still gives tUniqueName 0x34 bytes, so it is read through field_54.
 	output << field_48 << field_4c << field_50 << field_54
 		<< *(const int32u*)( (const byte*)&field_54 + 0x30 );
+}
+
+// FUNCTION: STARFLEETOP 0x00547769
+void tNotify::StreamIn( nDataStore::tInput& input )
+{
+	tDatabaseObject::StreamIn( input );
+
+	// HYPOTHESIS: the int32u members are read through the long operator (0x00535998).
+	input >> (int32s&)field_48 >> field_4c >> (int32s&)field_50 >> field_54
+		>> *(int32s*)( (byte*)&field_54 + 0x30 );
 }
 
 // FUNCTION: STARFLEETOP 0x00547a10

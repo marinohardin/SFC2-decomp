@@ -9565,7 +9565,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00547687	function	tNotify::~tNotify	tNotify	??1tNotify@@UAE@XZ	claim		claim
 0x005476c9	function	fn_005476c9		?fn_005476c9@@YGDJ@Z	add		none
 0x00547712	function	fn_00547712	tNotify	?StreamOut@tNotify@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
-0x00547769	function	fn_00547769	tNotify				vtable
+0x00547769	function	fn_00547769	tNotify	?StreamIn@tNotify@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x005477b6	function	fn_005477b6	tNotify				vtable
 0x005478ba	function	fn_005478ba	tNotify				vtable
 0x00547a10	function	tNotify::SQLTableName	tNotify	?SQLTableName@tNotify@@UBEPBDXZ	claim		claim
