@@ -2,6 +2,22 @@
 
 extern const char *g_0085adf0;	// HYPOTHESIS: the class name string pointer
 
+// HYPOTHESIS: the type of the object at +0x2c; only its slot 9 is used here
+class tSlot9
+{
+public:
+	virtual void v0() = 0;
+	virtual void v1() = 0;
+	virtual void v2() = 0;
+	virtual void v3() = 0;
+	virtual void v4() = 0;
+	virtual void v5() = 0;
+	virtual void v6() = 0;
+	virtual void v7() = 0;
+	virtual void v8() = 0;
+	virtual void v9() = 0;
+};
+
 // FUNCTION: STARFLEETOP 0x00536f73
 const char *tETrait_Explosion::vfunction6()
 {
@@ -14,8 +30,6 @@ tETrait_Explosion::~tETrait_Explosion()
 {
 	// HYPOTHESIS: the object at +0x2c is released through its slot 9
 	if (field_2c) {
-		typedef void (__fastcall *tSlotFn)(void *aThis, int aEdx);
-		tSlotFn *vtbl = *(tSlotFn **)field_2c;
-		vtbl[9](field_2c, 0);
+		((tSlot9 *)field_2c)->v9();
 	}
 }
