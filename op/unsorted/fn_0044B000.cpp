@@ -2,6 +2,7 @@
 
 #include "unsorted/tShipSystemsExt.h"
 #include "unsorted/tEntityShip.h"
+#include "unsorted/tIndividualShipSystem.h"
 
 // HYPOTHESIS: a factor picked by the ship's value at +0x944 (tShieldGroup reads the same
 // offset as a 1-based index); m6ac is the ship.
@@ -16,4 +17,14 @@ float tShipSystemsExt::vfunction47()
 float tShipSystemsExt::vfunction48()
 {
     return m9b8;
+}
+
+// FUNCTION: STARFLEETOP 0x0044b0d3
+float tShipSystemsExt::vfunction49()
+{
+    // HYPOTHESIS: slot 88 returns the system at +0x5b8 as an int.
+    tIndividualShipSystem* system = (tIndividualShipSystem*)vfunction88();
+    if (system != 0)
+        return system->vfunction72();
+    return 0.0f;
 }
