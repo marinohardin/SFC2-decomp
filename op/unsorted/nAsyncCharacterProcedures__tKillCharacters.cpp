@@ -1,6 +1,13 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncCharacterProcedures__tKillCharacters.cpp
-// Functions: 0x00596de9 to 0x00596e05, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	unsorted/nAsyncCharacterProcedures__tKillCharacters.cpp
+
+#include "unsorted/nAsyncCharacterProcedures__tKillCharacters.h"
+
+using namespace nAsyncCharacterProcedures;
+
+// MATCH-ONLY: the body is empty on purpose: field_4c's implicit destructor and the base's are
+// what the 83 bytes of 0x00596e05 hold. Both addresses verify exact (100.00%).
+// FUNCTION: STARFLEETOP 0x00596de9
+// FUNCTION: STARFLEETOP 0x00596e05
+tKillCharacters::~tKillCharacters()
+{
+}

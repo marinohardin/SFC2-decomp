@@ -12098,8 +12098,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00596b24	function	fn_00596b24					none
 0x00596c25	function	fn_00596c25					none
 0x00596cf0	function	tMemberCallback<nAsyncCharacterProcedures::tKillCharacters,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tKillCharacters,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncCharacterProcedures::tKillCharacters,nDataStore::tBuffer_const*>				rtti
-0x00596de9	function	nAsyncCharacterProcedures::tKillCharacters::scalar_deleting_destructor	nAsyncCharacterProcedures::tKillCharacters				rtti
-0x00596e05	function	nAsyncCharacterProcedures::tKillCharacters::~tKillCharacters	nAsyncCharacterProcedures::tKillCharacters				rtti
+0x00596de9	function	nAsyncCharacterProcedures::tKillCharacters::scalar_deleting_destructor	nAsyncCharacterProcedures::tKillCharacters	??_GtKillCharacters@nAsyncCharacterProcedures@@UAEPAXI@Z	claim		rtti
+0x00596e05	function	nAsyncCharacterProcedures::tKillCharacters::~tKillCharacters	nAsyncCharacterProcedures::tKillCharacters	??1tKillCharacters@nAsyncCharacterProcedures@@UAE@XZ	claim		rtti
 0x00596e58	function	fn_00596e58					none
 0x00596f43	function	fn_00596f43					none
 0x00596fed	function	tMemberCallback<nAsyncCharacterProcedures::tLogOffCharacter,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tLogOffCharacter,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncCharacterProcedures::tLogOffCharacter,nDataStore::tBuffer_const*>				rtti
