@@ -17,7 +17,10 @@
 class fn_005b76c9_class;
 class fn_005adca2_class;
 
-namespace nAsyncMapProcedures { class tInitialize : public nSwitch::tAsyncProcedure
+namespace nAsyncMapProcedures { class tInitialize; }
+
+// Defined by its qualified name: other namespaces declare a class of the same name.
+class nAsyncMapProcedures::tInitialize : public nSwitch::tAsyncProcedure
 	{
 	public:
 		virtual ~tInitialize();
@@ -31,7 +34,6 @@ namespace nAsyncMapProcedures { class tInitialize : public nSwitch::tAsyncProced
 		// member with a destructor lies here.
 		int8u field_4c[0x1cc - 0x4c];
 	};
-}
 
 // HYPOTHESIS: 0x1cc bytes, the allocation tMapRelayS makes for the object whose constructor is
 // 0x005aca6f (two pointer arguments; the symbol table names it after tInitialize's callback),

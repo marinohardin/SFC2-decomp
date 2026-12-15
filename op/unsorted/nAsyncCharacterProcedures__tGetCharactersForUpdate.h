@@ -16,7 +16,10 @@
 #include "Common/BaseTypes.h"
 #include "Switch/AsyncProcedure.h"
 
-namespace nAsyncCharacterProcedures { class tGetCharactersForUpdate : public nSwitch::tAsyncProcedure
+namespace nAsyncCharacterProcedures { class tGetCharactersForUpdate; }
+
+// Defined by its qualified name: other namespaces declare a class of the same name.
+class nAsyncCharacterProcedures::tGetCharactersForUpdate : public nSwitch::tAsyncProcedure
 	{
 	public:
 		virtual ~tGetCharactersForUpdate();
@@ -26,7 +29,6 @@ namespace nAsyncCharacterProcedures { class tGetCharactersForUpdate : public nSw
 		// destructor lies here.
 		int8u field_44[0x54 - 0x44];
 	};
-}
 
 // HYPOTHESIS: 0x54 bytes, the class recovery's estimate (no allocation seen).
 typedef char nAsyncCharacterProcedures_tGetCharactersForUpdate_size_is_0x54[ sizeof( nAsyncCharacterProcedures::tGetCharactersForUpdate ) == 0x54 ? 1 : -1 ];
