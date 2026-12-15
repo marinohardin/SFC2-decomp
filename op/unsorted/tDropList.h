@@ -21,25 +21,15 @@ public:
 	virtual ~tDropList();	// 0x004c19c7; the deleting form is 0x004c19ab
 
 	// Slots 1 to 36 are tObjBase's; the slot n of the vftable is vfunction(n+1). Slots 37 to 47
-	// are tControl's and tValueBtn's, declared here (as tPushBtnBase.h does) until tButton is
-	// declared on tControl.
+	// are tControl's (tControl.h); only the ones tDropList overrides are declared again.
 	virtual void vfunction8( const tRect *area );	// 0x004c1a25
 	virtual bool vfunction31( c_tListBox_Base_Event *event );	// 0x004c1aa4
 	// 0x004c15d3: HYPOTHESIS: loads the list from its asset (one argument, ret 4), as
 	// tVisObject's slot 37 does.
 	virtual void vfunction37( tAsset *asset );
-	virtual void vfunction38();
-	virtual void vfunction39();
-	virtual void vfunction40();
-	virtual void *vfunction41();	// HYPOTHESIS: the type pointed to is not known
-	virtual void vfunction42();
 	// 0x004c1ab0: posts the message field_1ac when the list is open and closes it
 	// (fn_004c1d76), else posts it, marks the list open and fills it (fn_004c1b21).
 	virtual void vfunction43( tPoint pt );
-	virtual void vfunction44( tPoint pt );
-	virtual void vfunction45( tPoint pt );
-	virtual void vfunction46();
-	virtual void vfunction47();
 
 	// 0x004c1b21: when the list is open, deletes its items and creates one tDropItem
 	// (0x1ac bytes) for each visible entry of field_1b0, passing a tPoint by value.

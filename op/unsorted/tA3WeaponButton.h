@@ -7,26 +7,19 @@ class fn_004d6863_owner;
 
 // HYPOTHESIS: RTTI puts tVarImageBtn between this class and tValueBtn; tVarImageBtn has no shared
 // declaration yet, so the members at +0x17c and +0x180 are declared here though the analysis puts
-// the byte in tVarImageBtn's part. vfunction37 to vfunction50 only hold the vftable positions up to
-// vfunction51 (slot 50, which tA3WeaponButton's 0x004d683d calls); their signatures are not known.
+// the byte in tVarImageBtn's part. Slots 1 to 47 are tControl's (tControl.h); vfunction48 to
+// vfunction50 only hold the vftable positions up to vfunction51 (slot 50, which tA3WeaponButton's
+// 0x004d683d calls); their signatures are not known.
 class tA3WpPnlBtn : public tValueBtn
 {
 public:
-	virtual void vfunction37();
-	virtual void vfunction38();
-	virtual void vfunction39();
-	virtual void vfunction40();
-	virtual void vfunction41();
-	virtual void vfunction42();
-	virtual void vfunction43( int n );
-	virtual void vfunction44();
-	virtual void vfunction45();
-	virtual void vfunction46();
-	virtual void vfunction47();
 	virtual void vfunction48();
 	virtual void vfunction49();
 	virtual void vfunction50();
 	virtual void vfunction51( int n );
+	// HYPOTHESIS: 0x004c9b48 (ret 4) overrides tControl's slot 42, which takes a tPoint; its
+	// definition still takes an int, so it is declared last, past the slots it would move.
+	virtual void vfunction43( int n );
 
 	bool field_17c;
 	int field_180;

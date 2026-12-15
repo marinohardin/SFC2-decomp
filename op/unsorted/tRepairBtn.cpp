@@ -2,13 +2,13 @@
 
 #include "unsorted/fn_004D3143.h"
 
-// HYPOTHESIS: the classes between tRepairBtn and tVarImageBtn are not declared, so the class
-// sits on tVarImageBtn here; the argument's type is taken as int.
-class tRepairBtn : public tVarImageBtn
-{
-public:
-	void vfunction48( int arg );
-};
+// The class is in unsorted/tRepairBtn.h; empty lines keep the line numbers.
+#include "unsorted/tRepairBtn.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d69e1
 void tRepairBtn::vfunction48( int arg )

@@ -1,0 +1,22 @@
+//	tRepairBtn.h: tRepairBtn, the repair button of the ship panel.
+// Evidence:  class (RTTI: tRepairBtn is a tSystemButton; type descriptor 0x0084cb90, vftables
+// 0x007a5e40 and 0x007a5e34 for the part at +0x110; original file unknown)
+
+#ifndef tRepairBtn_h
+#define tRepairBtn_h 1
+
+#include "unsorted/tVarImageBtn.h"	// tSystemButton
+
+// HYPOTHESIS: no members of its own: tHitNRunBtn's constructor (0x004d6a84) runs tSystemButton's
+// (0x004d503e) directly, so tRepairBtn's is inline and stores nothing. The argument's type is
+// taken as int.
+class tRepairBtn : public tSystemButton
+{
+public:
+	// 0x004d69e1: calls tVarImageBtn's 0x004d4de4 with the argument.
+	void vfunction48( int arg );
+};
+
+typedef char tRepairBtn_size_is_0x188[ sizeof( tRepairBtn ) == 0x188 ? 1 : -1 ];
+
+#endif	// tRepairBtn_h

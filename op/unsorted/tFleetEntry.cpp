@@ -328,14 +328,14 @@ public:
 
 
 
-// HYPOTHESIS: 0x20 bytes (from the RTTI name of its constructor at 0x0052430e); 0x004c3815
-// builds one from a tObject_00412f08, 0 and 10.
-class tCommandDestination
-{
-public:
-	tCommandDestination(tObject_00412f08 dest, bool param_2, int param_3);
-	char m_pad00[0x20];
-};
+// tCommandDestination is in unsorted/tCommandDestination.h; empty lines keep the line numbers.
+#include "unsorted/tCommandDestination.h"
+
+
+
+
+
+
 
 #include "unsorted/fn_0090bed4_Object.h"
 
@@ -445,16 +445,16 @@ class tMultiStateText : public tVisObject
 public:
 };
 
-// HYPOTHESIS: the RTTI names the class 0x004c2ba1 casts to; its bases are not recovered, only
-// that it derives from tObjBase.
-class tSFCStatic : public tVisObject
-{
-public:
-	// HYPOTHESIS: vfunction24 sets the static's text, as 0x004c3a36 calls it.
-	virtual void vfunction22();
-	virtual void *vfunction23();
-	virtual void vfunction24(const tString &s);
-};
+// tSFCStatic, the class 0x004c2ba1 casts to, is in unsorted/tSFCStatic.h; empty lines keep the
+// line numbers.
+#include "unsorted/tSFCStatic.h"
+
+
+
+
+
+
+
 
 
 // HYPOTHESIS: a 0x30-byte record tFleetEntry creates six of; its inline constructor clears
