@@ -64,7 +64,7 @@ public:
     virtual bool vfunction43() = 0;
     virtual bool vfunction44() = 0;
     virtual void vfunction45( bool param_1 ) = 0;
-    virtual void vfunction46() = 0;
+    virtual void vfunction46( int param_1 ) = 0;	// HYPOTHESIS: type of the unused argument (0x0044b6bf pops 4 bytes)
     virtual float vfunction47() = 0;	// 0x0044b090 returns in st(0)
     virtual float vfunction48() = 0;	// 0x0044b0cc returns in st(0)
     virtual float vfunction49() = 0;	// 0x0044b0d3 returns in st(0)

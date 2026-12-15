@@ -256,7 +256,7 @@ public:
     virtual float vfunction23( float param_1 );
     virtual void vfunction24();
     virtual void vfunction25( char* param_1 );
-    virtual void vfunction46();
+    virtual void vfunction46( int param_1 );
     virtual float vfunction47();
     virtual float vfunction48();
     virtual float vfunction49();

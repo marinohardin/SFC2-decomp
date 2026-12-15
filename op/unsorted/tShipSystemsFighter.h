@@ -59,7 +59,7 @@ public:
     virtual bool vfunction43();
     virtual bool vfunction44();
     virtual void vfunction45( bool param_1 );
-    virtual void vfunction46();
+    virtual void vfunction46( int param_1 );
     virtual float vfunction47();
     virtual float vfunction48();
     virtual float vfunction49();

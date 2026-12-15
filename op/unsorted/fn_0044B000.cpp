@@ -41,3 +41,9 @@ float tShipSystemsExt::vfunction51( int param_1 )
         value += m7f8;
     return value;
 }
+
+// FUNCTION: STARFLEETOP 0x0044b6bf
+void tShipSystemsExt::vfunction46( int param_1 )
+{
+    vfunction45(true);
+}
