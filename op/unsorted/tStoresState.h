@@ -67,10 +67,16 @@ public:
 		char m0e;
 		char m0f;
 		short m10;
-		char m12[2];
+		short m12;
 		short m14;
+		// 0x004514fd zeroes these and the four arrays of 25 below.
+		short m16;
+		short m18;
+		short m1a[25];
+		short m4c[25];
+		short m7e[25];
 		// tSupplyDockMissiles is 0x164 bytes (ShipInfo's new), so this is 0xe4.
-		char m16[0xce];
+		short mb0[25];
 	};
 
 	// RTTI names the class; tSupplyDockShipInfo holds one at +0x1c0 (0x60 bytes).

@@ -2866,7 +2866,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004513c3	function	fn_004513c3					none
 0x004513d2	function	fn_004513d2					none
 0x0045147a	function	fn_0045147a					none
-0x004514fd	function	tStoresState::tMissileInfo::tMissileInfo	tStoresState::tMissileInfo	??0tMissileInfo@tStoresState@@QAE@XZ	callers		rtti
+0x004514fd	function	tStoresState::tMissileInfo::tMissileInfo	tStoresState::tMissileInfo	??0tMissileInfo@tStoresState@@QAE@XZ	claim		rtti
 0x0045154e	function	fn_0045154e					none
 0x004515db	function	fn_004515db	tStoresState::tMissileInfo				vtable
 0x004516b7	function	fn_004516b7	tStoresState::tMissileInfo				vtable
