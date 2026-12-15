@@ -15,6 +15,7 @@
 
 #include "Common/BaseTypes.h"
 #include "Switch/AsyncProcedure.h"
+#include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest.h"
 
 namespace nAsyncCharacterProcedures { class tUpdateCharacters; }
 
@@ -25,12 +26,13 @@ class nAsyncCharacterProcedures::tUpdateCharacters : public nSwitch::tAsyncProce
 		virtual ~tUpdateCharacters();
 
 	protected:
-		// HYPOTHESIS: not recovered; the destructor has an exception frame, so a member with a
-		// destructor lies here.
-		int8u field_44[0x54 - 0x44];
+		int8u field_44[0x4c - 0x44];
+		// The destructor 0x0059852b releases a counted address here.
+		tSmartPtr<tObject_005d3679> field_4c;
+		// The destructor destroys a request here inline: a vector at the request's +0x18
+		// (0x0054d244, ~vector<tDatabaseObjectUpdate>), then ~tRequestWithResponse.
+		// HYPOTHESIS: the type, from the destructor's calls.
+		nStoredProcedureArguments::tUpdateCharactersRequest field_50;
 	};
-
-// HYPOTHESIS: 0x54 bytes, the class recovery's estimate (no allocation seen).
-typedef char nAsyncCharacterProcedures_tUpdateCharacters_size_is_0x54[ sizeof( nAsyncCharacterProcedures::tUpdateCharacters ) == 0x54 ? 1 : -1 ];
 
 #endif

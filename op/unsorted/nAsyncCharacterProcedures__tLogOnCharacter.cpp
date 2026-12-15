@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncCharacterProcedures__tLogOnCharacter.cpp
-// Functions: 0x00597621 to 0x0059763d, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	unsorted/nAsyncCharacterProcedures__tLogOnCharacter.cpp
+
+#include "unsorted/nAsyncCharacterProcedures__tLogOnCharacter.h"
+
+using namespace nAsyncCharacterProcedures;
+
+// MATCH-ONLY: the body is empty on purpose: the implicit destructors of field_164 and field_44
+// and the base's are what the 98 bytes of 0x0059763d hold. Both addresses verify exact (100.00%).
+
+// FUNCTION: STARFLEETOP 0x00597621
+// FUNCTION: STARFLEETOP 0x0059763d
+tLogOnCharacter::~tLogOnCharacter()
+{
+}

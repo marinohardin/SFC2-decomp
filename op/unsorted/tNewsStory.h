@@ -18,6 +18,7 @@ public:
 	{
 	public:
 		tDetailTime();
+		tDetailTime( long field0C, long field10 );
 		virtual ~tDetailTime();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
@@ -46,7 +47,10 @@ public:
 
 	// HYPOTHESIS: the record is 0x80 bytes (0x0056ffe3 steps back one element by 0x80). The
 	// members are not recovered.
-	char fPad_48[0x80 - 0x48];
+	char fPad_48[0x68 - 0x48];
+	// HYPOTHESIS: the story's time, an embedded detail time at +0x68 (0x0054745f copies it out).
+	tDetailTime fDetailTime;
+	char fPad_7c[0x80 - 0x7c];
 };
 
 // HYPOTHESIS: the text type returned by tNewsStory::fn_00547450; 0x0040651e compares two.

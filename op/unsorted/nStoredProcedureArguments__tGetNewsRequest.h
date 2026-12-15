@@ -21,10 +21,7 @@
 nDataStore::tOutput& fn_0055ca3e( nDataStore::tOutput& output, const std::list< tNewsStory >& value );
 nDataStore::tInput& fn_0055ca94( nDataStore::tInput& input, std::list< tNewsStory >& value );
 
-namespace nStoredProcedureArguments
-{
-
-	class tGetNewsRequest : public nDataStore::tStreamable
+namespace nStoredProcedureArguments { class tGetNewsRequest : public nDataStore::tStreamable
 	{
 	public:
 		class tGetNewsResponse;

@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncChatProcedures__tCharacterLoggedOff.cpp
-// Functions: 0x005c8126 to 0x005c8142, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	unsorted/nAsyncChatProcedures__tCharacterLoggedOff.cpp
+
+#include "unsorted/nAsyncChatProcedures__tCharacterLoggedOff.h"
+
+// MATCH-ONLY: the body is empty on purpose: the destructor 0x005c8142 only sets the vtable and
+// calls tAsyncProcedure's destructor, which the compiler emits implicitly. Both addresses verify exact.
+
+// FUNCTION: STARFLEETOP 0x005c8126
+// FUNCTION: STARFLEETOP 0x005c8142
+nAsyncChatProcedures::tCharacterLoggedOff::~tCharacterLoggedOff()
+{
+}
