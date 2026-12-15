@@ -36,3 +36,20 @@ int tEntity_Astral_Sun::vfunction18()
 {
 	return 0x16;
 }
+
+void fn_0040e689(tSFCStream &s);
+void fn_0040e691(tSFCStream &s);
+void fn_0040ed22(tSFCStream &s, unsigned char mode);
+void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
+void fn_0040ec4c(double *aValue, tSFCStream &s, unsigned char mode, char *aText);
+
+// FUNCTION: STARFLEETOP 0x00410c8f
+void tEntity_Astral_Sun::vfunction11(tSFCStream &s, int32u mode)
+{
+	fn_0040ed22(s, mode);
+	fn_0040ecfd("EntitySun:", s, mode);
+	fn_0040e689(s);
+	fn_0040ec4c(&field_0x1c0, s, mode, "fLastCumTime");
+	fn_0040ec4c(&field_0x1c8, s, mode, "fDamageAccumilator");
+	fn_0040e691(s);
+}
