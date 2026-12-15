@@ -210,6 +210,15 @@ public:
     virtual void vfunction5();
     virtual void vfunction6();
     virtual void vfunction7(int event, int value); // slot 6
+    virtual void vfunction8();
+    virtual void vfunction9();
+    virtual void vfunction10();
+    virtual void vfunction11();
+    virtual void vfunction12();
+    virtual void vfunction13();
+    // HYPOTHESIS: slot 13; tTractorSystem's destructor (0x004545eb) passes it its handle at +0x13c
+    // and what 0x0045371c returns.
+    virtual void vfunction14(int handle, int value);
 };
 extern fn_0084b47c_type* g_0084b47c;
 
@@ -224,6 +233,8 @@ class tIndividualShipSystem : public tListMember
 public:
     // body at 0x004533e2
     tIndividualShipSystem();
+    // HYPOTHESIS: the return type; tTractorSystem's destructor passes the result on as a value.
+    int fn_0045371c();
     // 0x00453471: stores this class's vftable (0x0079e124), as the constructor does.
     virtual ~tIndividualShipSystem();
     // vftable slots 1..45, not yet identified

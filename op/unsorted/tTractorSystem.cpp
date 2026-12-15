@@ -16,3 +16,17 @@ float tTractorSystem::vfunction95()
     field_5c = 0;
     return result;
 }
+
+// FUNCTION: STARFLEETOP 0x004545cf
+// FUNCTION: STARFLEETOP 0x004545eb
+tTractorSystem::~tTractorSystem()
+{
+    vfunction63();
+    field_108 = 0.0f;
+    fn_004552cf(1);
+    if (field_13c)
+    {
+        g_0084b47c->vfunction14(field_13c, fn_0045371c());
+        field_13c = 0;
+    }
+}

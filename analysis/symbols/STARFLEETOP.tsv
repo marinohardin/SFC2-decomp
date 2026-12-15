@@ -2990,8 +2990,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004543e9	function	fn_004543e9	tTractorSystem	?vfunction95@tTractorSystem@@UAEMXZ	claim		vtable
 0x00454403	function	tTractorSystem::tTractorSystem	tTractorSystem				rtti
 0x004545cb	function	fn_004545cb	tEntityAsteroid				vtable
-0x004545cf	function	tTractorSystem::scalar_deleting_destructor	tTractorSystem				rtti
-0x004545eb	function	tTractorSystem::~tTractorSystem	tTractorSystem				rtti
+0x004545cf	function	tTractorSystem::scalar_deleting_destructor	tTractorSystem	??_GtTractorSystem@@UAEPAXI@Z	claim		rtti
+0x004545eb	function	tTractorSystem::~tTractorSystem	tTractorSystem	??1tTractorSystem@@UAE@XZ	claim		rtti
 0x004546d3	thunk	fn_004546d3	tTractorSystem				vtable
 0x004546d8	function	fn_004546d8	tTractorSystem				vtable
 0x004546e1	function	fn_004546e1		?fn_004546e1@tTractorSystem@@QAEXXZ	add		none

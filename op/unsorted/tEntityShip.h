@@ -9,6 +9,7 @@
 #include "Source/entity/entity_physical.h"
 #include "unsorted/tShipSpecs.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tValueBase.h"
 
 class tCloakSystem;
 class tSensorGroupSystem;
@@ -35,13 +36,24 @@ public:
 	// 0x00454851: stores what vftable slot 37 (vfunction38) returns into field_124.
 	void fn_00454851();
 
+	// HYPOTHESIS: the destructor calls 0x004552cf on this with 1; the symbol table's name for the
+	// address (a tNetMsg_kTractorChangeMessage destructor) does not fit a call with an argument.
+	void fn_004552cf(int param_1);
+
 	// tRepairableShipSystem ends at 0x7c and is aligned to 8, so this class starts at 0x80.
-	char pad80[0xdc - 0x80];
-	// HYPOTHESIS: an index; slot 71 (0x00454864) adds the signed byte at 0x008428f4 + it.
-	int field_dc;
-	char pade0[0x120 - 0xe0];
-	// HYPOTHESIS: a float; slot 71 (0x00454864) loads it into field_40.
-	float field_120;
+	char pad80[0x84 - 0x80];
+	// The destructor restores tValueBase's vftable in each of the five values and calls
+	// tNotifier's destructor. HYPOTHESIS: their types, from their sizes.
+	tValue<long> field_84;
+	tMinMaxFloat field_a0;
+	// HYPOTHESIS: the value (+0xdc) is an index; slot 71 (0x00454864) adds the signed byte at
+	// 0x008428f4 + it.
+	tValue<long> field_c4;
+	char pade0[0xe4 - 0xe0];
+	tMinMaxFloat field_e4;
+	// HYPOTHESIS: slot 71 (0x00454864) loads the value (+0x120) into field_40; the destructor
+	// sets it to 0.
+	tValue<float> field_108;
 	// HYPOTHESIS: an entity ID (slot 37 returns the ID of the entity slot 33 gives, or -1);
 	// slot 62 (0x004547a9) stores -1 here.
 	int field_124;
