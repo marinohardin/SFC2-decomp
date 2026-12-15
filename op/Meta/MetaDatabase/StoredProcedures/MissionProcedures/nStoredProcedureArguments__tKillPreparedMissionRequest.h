@@ -9,21 +9,14 @@
 #if !defined( nStoredProcedureArguments__tKillPreparedMissionRequest_h )
 #define nStoredProcedureArguments__tKillPreparedMissionRequest_h
 
-#include "Common/DataStore/Streamable.h"
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tPreparedMissionKey.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
 namespace nStoredProcedureArguments { class tKillPreparedMissionRequest : public nSwitch::tRequestWithResponse
 {
 public:
-	// HYPOTHESIS: the key's class is not recovered; StreamOut 0x00550e5f writes the byte at
-	// +0x18 through 0x0042adc1, then the key through the tStreamable operator.
-	class tPreparedMissionKey : public nDataStore::tStreamable
-	{
-	public:
-		virtual void StreamOut( nDataStore::tOutput& output ) const;
-		virtual void StreamIn( nDataStore::tInput& input );
-		char pad[4];
-	};
+	// StreamOut 0x00550e5f writes the byte at +0x18 through 0x0042adc1, then the key through
+	// the tStreamable operator.
 
 	// RTTI .?AVtKillPreparedMissionResponse@tKillPreparedMissionRequest@nStoredProcedureArguments@@;
 	// declared in unsorted/nStoredProcedureArguments__tKillPreparedMissionRequest__tKillPreparedMissionResponse.h.

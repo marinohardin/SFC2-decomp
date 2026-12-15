@@ -11,10 +11,10 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tNotify.h"
 
-namespace nStoredProcedureArguments
-{
+namespace nStoredProcedureArguments { class tRegisterForNotify; }
 
-	class tRegisterForNotify : public nSwitch::tRequestWithResponse
+	// Defined by its qualified name: nAsyncNotifyProcedures declares a class of the same name.
+	class nStoredProcedureArguments::tRegisterForNotify : public nSwitch::tRequestWithResponse
 	{
 	public:
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
@@ -35,8 +35,6 @@ namespace nStoredProcedureArguments
 		// nDatabase::tDatabaseObject, as tNotify is; the class ends after it.
 		tNotify field_1c;
 	};
-
-}
 
 typedef char nStoredProcedureArguments_tRegisterForNotify_size_is_0xa4[ sizeof( nStoredProcedureArguments::tRegisterForNotify ) == 0xa4 ? 1 : -1 ];
 

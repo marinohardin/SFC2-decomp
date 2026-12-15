@@ -9,21 +9,14 @@
 #if !defined( nStoredProcedureArguments__tExistPreparedMissionRequest_h )
 #define nStoredProcedureArguments__tExistPreparedMissionRequest_h
 
-#include "Common/DataStore/Streamable.h"
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tPreparedMissionKey.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
 namespace nStoredProcedureArguments { class tExistPreparedMissionRequest : public nSwitch::tRequestWithResponse
 {
 public:
-	// HYPOTHESIS: the key's class is not recovered; StreamOut 0x00550923 writes it through the
-	// tStreamable operator, then the byte at +0x28 through 0x0042adc1.
-	class tPreparedMissionKey : public nDataStore::tStreamable
-	{
-	public:
-		virtual void StreamOut( nDataStore::tOutput& output ) const;
-		virtual void StreamIn( nDataStore::tInput& input );
-		char pad[4];
-	};
+	// StreamOut 0x00550923 writes the key through the tStreamable operator, then the byte at
+	// +0x28 through 0x0042adc1.
 
 	// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are not
 	// recovered.

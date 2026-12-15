@@ -11,11 +11,11 @@
 
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
-namespace nStoredProcedureArguments
-{
+namespace nStoredProcedureArguments { class tCauseTurnBreak; }
 
+	// Defined by its qualified name: nAsyncTimeProcedures declares a class of the same name.
 	// The stream slots stream the base only, so the request has no member of its own.
-	class tCauseTurnBreak : public nSwitch::tRequestWithResponse
+	class nStoredProcedureArguments::tCauseTurnBreak : public nSwitch::tRequestWithResponse
 	{
 	public:
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
@@ -26,8 +26,6 @@ namespace nStoredProcedureArguments
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 	};
-
-}
 
 typedef char nStoredProcedureArguments_tCauseTurnBreak_size_is_0x18[ sizeof( nStoredProcedureArguments::tCauseTurnBreak ) == 0x18 ? 1 : -1 ];
 

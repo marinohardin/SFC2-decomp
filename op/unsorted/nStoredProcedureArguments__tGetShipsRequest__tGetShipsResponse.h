@@ -22,23 +22,9 @@ namespace nStoredProcedureArguments
 	class tGetShipsRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
-		class tGetShipsResponse : public nSwitch::tResponse
-		{
-		public:
-			tGetShipsResponse();
-			virtual ~tGetShipsResponse();
-
-			// 0x00558a3e: the member at +0x10 through 0x0053e8db; 0x00558a5d: tResponse's
-			// slot 2 (0x00716280), then the member through 0x0053e950. tStoreShipsRequest
-			// streams its member at +0x18 with the same two helpers.
-			virtual	void StreamOut( nDataStore::tOutput& output ) const;
-			virtual	void StreamIn( nDataStore::tInput& input );
-
-		protected:
-			// The helpers stream tTeamMissionCompleteResults's vector of tShip at +0x20, whose
-			// type its exact copy constructor 0x0053d27e confirms.
-			std::vector<tShip> field_10;
-		};
+		// Defined below the request: nAsyncClientShipProcedures declares a class of the same
+		// name.
+		class tGetShipsResponse;
 
 		// HYPOTHESIS: one of the four constructors takes no argument; the others' arguments
 		// are not recovered.
@@ -56,6 +42,24 @@ namespace nStoredProcedureArguments
 	};
 
 }
+
+namespace nStoredProcedureArguments { class tGetShipsRequest::tGetShipsResponse : public nSwitch::tResponse
+	{
+	public:
+		tGetShipsResponse();
+		virtual ~tGetShipsResponse();
+
+		// 0x00558a3e: the member at +0x10 through 0x0053e8db; 0x00558a5d: tResponse's slot 2
+		// (0x00716280), then the member through 0x0053e950. tStoreShipsRequest streams its
+		// member at +0x18 with the same two helpers.
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+	protected:
+		// The helpers stream tTeamMissionCompleteResults's vector of tShip at +0x20, whose type
+		// its exact copy constructor 0x0053d27e confirms.
+		std::vector<tShip> field_10;
+	}; }
 
 typedef char nStoredProcedureArguments_tGetShipsRequest_size_is_0x28[ sizeof( nStoredProcedureArguments::tGetShipsRequest ) == 0x28 ? 1 : -1 ];
 // HYPOTHESIS: the response's size; no member streams after +0x10.

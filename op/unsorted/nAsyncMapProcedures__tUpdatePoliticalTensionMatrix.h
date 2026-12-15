@@ -10,11 +10,14 @@
 
 #include "Switch/AsyncProcedure.h"
 
-namespace nAsyncMapProcedures { class tUpdatePoliticalTensionMatrix : public nSwitch::tAsyncProcedure
+namespace nAsyncMapProcedures { class tUpdatePoliticalTensionMatrix; }
+
+// Defined by its qualified name: nAsyncDatabaseProcedure declares a class of the same name.
+class nAsyncMapProcedures::tUpdatePoliticalTensionMatrix : public nSwitch::tAsyncProcedure
 {
 public:
 	virtual ~tUpdatePoliticalTensionMatrix();
-}; }
+};
 
 // HYPOTHESIS: the size; no member of the procedure's own is recovered.
 typedef char nAsyncMapProcedures_tUpdatePoliticalTensionMatrix_size_is_0x44[ sizeof( nAsyncMapProcedures::tUpdatePoliticalTensionMatrix ) == 0x44 ? 1 : -1 ];
