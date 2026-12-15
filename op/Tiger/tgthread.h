@@ -11,15 +11,19 @@
 
 // HYPOTHESIS: the slot names are not recovered. mNewThread calls the second slot on the thread it
 // adds, mDoDelThread the third on the thread it removes, and twCoopThreadPart::mCoopRun the fifth.
+// The vftable (0x007b00d0, RTTI) holds the scalar deleting destructor in slot 0 (0x0051d97a, with
+// the destructor inlined: it only stores the vftable) and _purecall in slot 4.
 class	tClientThread
 {
 	public:
-		virtual		void	mUnknown_00	( void );
+		virtual				~tClientThread	( void ) {}
 		virtual		void	mUnknown_04	( void );
 		virtual		void	mUnknown_08	( void );
 		virtual		void	mUnknown_0c	( void );
-		virtual		void	mUnknown_10	( void );
+		virtual		void	mUnknown_10	( void ) = 0;
 };
+
+typedef char tClientThread_size_is_0x4[ sizeof( tClientThread ) == 0x4 ? 1 : -1 ];
 
 // The thread event log of the original (the SDK exports it as LogThreadEvent).
 void	LogThreadEvent( char* event, long value );

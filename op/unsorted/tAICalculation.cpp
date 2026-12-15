@@ -2,7 +2,7 @@
 // Functions: 0x0051d997 to 0x0051da42, 9 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#include "unsorted/tAICalculation.h"
 // HYPOTHESIS: the class of 0x0051d9ef is not known (no symbol, no vtable slot, no recorded
 // caller); only the byte at +0x0d that it sets is declared, taken to be a flag.
 // HYPOTHESIS: 0x0051d9f4, the getter that follows it, belongs to the same class and reads a
