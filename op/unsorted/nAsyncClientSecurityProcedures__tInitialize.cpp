@@ -2,20 +2,20 @@
 #include "Switch/AsyncProcedure.h"
 #include "Common/DataStore/Streamable.h"
 
-// HYPOTHESIS: the original's tVerification (name from the exe's RTTI; its destructor is
-// 0x005d098d). A tStreamable; its size, 0x424, is the distance between the two members of the
-// client security initialize procedure that follow the base.
-class tVerification : public nDataStore::tStreamable
-{
-public:
-	virtual ~tVerification();
+#include "unsorted/tVerification.h"
+// The class is in unsorted/tVerification.h; empty lines keep the line numbers.
 
-	virtual	void StreamOut( nDataStore::tOutput& output ) const;
-	virtual	void StreamIn( nDataStore::tInput& input );
 
-protected:
-	int8u field_0c[0x424 - 0xc];
-};
+
+
+
+
+
+
+
+
+
+
 
 // Name from the exe's RTTI (.?AVtInitialize@nAsyncClientSecurityProcedures@@).
 namespace nAsyncClientSecurityProcedures { class tInitialize : public nSwitch::tAsyncProcedure
