@@ -80,7 +80,7 @@ using namespace nStoredProcedureArguments;
 void tMetaClientNewsPanel::fn_005df230()
 {
 	tNotifyEvent event( 3, 0, -1 );
-	tSmartPtr<nSwitch::tAddress>& fMyAddress = f_ac; validate( fMyAddress ); // MATCH-ONLY: DataHandler.h calls it f_ac
+	validate( fMyAddress );
 	nSwitch::tAddress* address = fMyAddress;
 	nSwitch::tSwitch::fn_00713b20()->fn_00714020( address, 3, &event );
 }

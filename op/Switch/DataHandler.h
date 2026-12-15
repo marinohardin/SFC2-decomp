@@ -79,8 +79,8 @@ namespace nSwitch { class tDataHandler
 		// +0x7c: 0x30 bytes built by the routine at 0x00714da0; slot 8 returns their address.
 		// The words are not recovered; the object starts with a tStreamable.
 		int32u						f_7c[12];
-		// +0xac: the smart pointer slots 7 and 9 return.
-		tSmartPtr<tAddress>			f_ac;
+		// +0xac: the smart pointer slots 7 and 9 return; named by an assertion's text (0x005df230).
+		tSmartPtr<tAddress>			fMyAddress;
 		// +0xb0: the argument slot 0 stores; the constructor clears it.
 		// HYPOTHESIS: the destructor sets the byte it points to (0x0071c8c0), so it is a pointer.
 		bool						*f_b0;
