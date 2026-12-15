@@ -3,11 +3,15 @@
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/Streamable.h"
 
 // HYPOTHESIS: the stream operator for the vector at +0x48 (0x0055658f, cdecl); its element type
 // is not recovered.
 nDataStore::tOutput& fn_0055658f( nDataStore::tOutput& output, const fn_005717f7_vector& value );
+
+// HYPOTHESIS: the matching reader for the vector at +0x48 (0x005565e9, cdecl).
+nDataStore::tInput& fn_005565e9( nDataStore::tInput& input, fn_005717f7_vector& value );
 
 // Name from the exe's RTTI. Layout from the destructor 0x005562cc, which destroys the vector
 // at +0x48 and the IDs at +0x28 and +0x18 before the base; it stores no vtable pointer, as
@@ -25,8 +29,8 @@ namespace nStoredProcedureArguments { class tBidRequest : public nSwitch::tReque
 	protected:
 		nDatabase::tID field_18;
 		nDatabase::tID field_28;
-		int32u field_38;
-		int32u field_3c;
+		int32s field_38;
+		int32s field_3c;
 		double field_40;
 		fn_005717f7_vector field_48;
 	};
@@ -72,6 +76,13 @@ void nStoredProcedureArguments::tBidRequest::StreamOut( nDataStore::tOutput& out
 {
 	tRequestWithResponse::StreamOut( output );
 	fn_0055658f( output << field_18 << field_28 << field_38 << field_3c << field_40, field_48 );
+}
+
+// FUNCTION: STARFLEETOP 0x005564fa
+void nStoredProcedureArguments::tBidRequest::StreamIn( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+	fn_005565e9( input >> field_18 >> field_28 >> field_38 >> field_3c >> field_40, field_48 );
 }
 
 // FUNCTION: STARFLEETOP 0x005a656a
