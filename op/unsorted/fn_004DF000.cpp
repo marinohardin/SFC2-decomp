@@ -11,11 +11,12 @@ extern const float g_007a7530;
 int tFusionCannon::vfunction133()
 {
 	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	// HYPOTHESIS: an early return beside a result variable; the form closest to the exe's layout.
 	int result = 0;
 	if (field_fc == 1)
 	{
 		if (field_f4 > g_007a7530)
-			result = 1;
+			return 1;
 	}
 	else if (field_f4 > 249.9f)
 		result = 1;
