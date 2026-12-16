@@ -17,3 +17,12 @@ tDropList *fn_004c16ba()
 {
 	return new tDropList;
 }
+
+#include "unsorted/tValueBtn.h"
+
+// The analysis names it tNotifiee::~tNotifiee; the body is tValueBtn's constructor.
+// FUNCTION: STARFLEETOP 0x004c178f
+tValueBtn::tValueBtn()
+{
+	field_140 = 0;
+}
