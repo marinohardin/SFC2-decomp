@@ -1,37 +1,37 @@
 #include "Common/BaseTypes.h"
 
-// HYPOTHESIS: this is the tAIUnitData constructor (no header declares the class yet);
-// only the members this function writes are declared.
-class tAIUnitData
-{
-public:
-	int field_0;
-	int field_4;
-	float field_8;
-	float field_c;
-	float field_10;
-	float field_14;
-	float field_18;
-	int field_1c;
-	float field_20;
-	float field_24;
-	int field_28;
-	float field_2c;
-	float field_30;
-	char field_34;
-	int field_38;
-	int field_3c;
+#include "unsorted/tAIUnitData.h"
+// The unit record is tAIUnitData::Entry, in unsorted/tAIUnitData.h; empty lines keep the line
+// numbers.
 
-	tAIUnitData();
-	tAIUnitData(int a, int b, int c, float d, float e, char f);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the two scale factors are constants at fixed exe addresses.
 extern float g_007b01e0;
 extern float g_007b01e4;
 
 // FUNCTION: STARFLEETOP 0x00520ab2
-tAIUnitData::tAIUnitData(int a, int b, int c, float d, float e, char f)
+tAIUnitData::Entry::Entry(int a, int b, int c, float d, float e, char f)
 {
 	field_c = d;
 	field_10 = d;
@@ -52,8 +52,8 @@ tAIUnitData::tAIUnitData(int a, int b, int c, float d, float e, char f)
 }
 
 // FUNCTION: STARFLEETOP 0x00520b1a
-// HYPOTHESIS: the default constructor of tAIUnitData (same -1 sentinels as the other one).
-tAIUnitData::tAIUnitData()
+// HYPOTHESIS: the default constructor of the unit record (same -1 sentinels as the other one).
+tAIUnitData::Entry::Entry()
 {
 	field_0 = -1;
 	field_4 = -1;
@@ -72,72 +72,72 @@ tAIUnitData::tAIUnitData()
 	field_30 = 0;
 }
 
-// HYPOTHESIS: owner of the 0x32-entry tAIUnitData array at +8 (count at +0xc88); real class unknown.
-class tAIUnitDataList
-{
-public:
-	char pad_0[8];
-	// HYPOTHESIS: the array and its count form one member at +8 (the count is addressed from the array base).
-	struct tList
-	{
-		tAIUnitData field_0[0x32];
-		int field_c80;
+// The class with vtable 0x007b0208 is tAIUnitData (RTTI), in unsorted/tAIUnitData.h; empty
+// lines keep the line numbers.
 
-		tList();
 
-		// MATCH-ONLY: inlined append helper; the original's name is unknown.
-		void Append(const tAIUnitData& d)
-		{
-			if (field_c80 < 0x32) {
-				field_0[field_c80] = d;
-				field_c80++;
-			}
-		}
-	} field_8;
-	// HYPOTHESIS: per-index id lists (0x32 ids plus a count, 0xcc bytes each); entry count unknown.
-	struct IdList
-	{
-		int field_0[0x32];
-		int field_c8;
-	} field_c8c[2];
 
-	// HYPOTHESIS: per-index command lists (0x324 bytes each); entry count unknown.
-	struct CommandEntry
-	{
-		int field_0;
-		int field_4;
-		int field_8;
-		int field_c;
-	};
-	struct CommandList
-	{
-		CommandEntry field_0[0x32];
-		int field_320;
 
-		// MATCH-ONLY: inlined append helper; the original's name is unknown.
-		void Append(const CommandEntry& e)
-		{
-			if (field_320 < 0x32) {
-				field_0[field_320] = e;
-				field_320++;
-			}
-		}
-	} field_e24[2];
 
-	int fn_00520cba(int a, int b, float c, char d);
-	tAIUnitData* fn_00520d38(int a);
-	void fn_00520d69(int a, int b);
-	void fn_00520dad(int a, int b, int c, int d);
-	void fn_00520e30();
-	char fn_00520e5d();
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00520cba
-int tAIUnitDataList::fn_00520cba(int a, int b, float c, char d)
+int tAIUnitData::fn_00520cba(int a, int b, float c, char d)
 {
 	if (field_8.field_c80 < 0x32) {
-		tAIUnitData data(field_8.field_c80, a, b, c, c, d);
-		tAIUnitData* p = fn_00520d38(a);
+		Entry data(field_8.field_c80, a, b, c, c, d);
+		Entry* p = fn_00520d38(a);
 		if (p == 0) {
 			field_8.Append(data);
 		} else {
@@ -149,7 +149,7 @@ int tAIUnitDataList::fn_00520cba(int a, int b, float c, char d)
 }
 
 // FUNCTION: STARFLEETOP 0x00520d38
-tAIUnitData* tAIUnitDataList::fn_00520d38(int a)
+tAIUnitData::Entry* tAIUnitData::fn_00520d38(int a)
 {
 	for (int i = 0; i < field_8.field_c80; i++) {
 		if (field_8.field_0[i].field_4 == a) {
@@ -160,9 +160,9 @@ tAIUnitData* tAIUnitDataList::fn_00520d38(int a)
 }
 
 // FUNCTION: STARFLEETOP 0x00520d69
-void tAIUnitDataList::fn_00520d69(int a, int b)
+void tAIUnitData::fn_00520d69(int a, int b)
 {
-	tAIUnitData* p = fn_00520d38(a);
+	Entry* p = fn_00520d38(a);
 	if (p != 0 && p->field_0 != -1) {
 		IdList* list = &field_c8c[b];
 		if (list->field_c8 < 0x32) {
@@ -173,14 +173,14 @@ void tAIUnitDataList::fn_00520d69(int a, int b)
 }
 
 // FUNCTION: STARFLEETOP 0x00520dad
-void tAIUnitDataList::fn_00520dad(int a, int b, int c, int d)
+void tAIUnitData::fn_00520dad(int a, int b, int c, int d)
 {
 	for (int i = 0; i < field_e24[a].field_320; i++) {
 		if (field_e24[a].field_0[i].field_4 == b) {
 			return;
 		}
 	}
-	tAIUnitData* p = fn_00520d38(b);
+	Entry* p = fn_00520d38(b);
 	if (p != 0 && p->field_0 != -1) {
 		CommandEntry e;
 		e.field_0 = p->field_0;
@@ -192,7 +192,7 @@ void tAIUnitDataList::fn_00520dad(int a, int b, int c, int d)
 }
 
 // FUNCTION: STARFLEETOP 0x00520e30
-void tAIUnitDataList::fn_00520e30()
+void tAIUnitData::fn_00520e30()
 {
 	for (int i = 0; i < 2; i++) {
 		field_c8c[i].field_c8 = 0;
@@ -202,7 +202,7 @@ void tAIUnitDataList::fn_00520e30()
 }
 
 // FUNCTION: STARFLEETOP 0x00520e5d
-char tAIUnitDataList::fn_00520e5d()
+char tAIUnitData::fn_00520e5d()
 {
 	char result = 1;
 	for (int i = 0; i < 2; i++) {
@@ -216,7 +216,7 @@ char tAIUnitDataList::fn_00520e5d()
 
 // FUNCTION: STARFLEETOP 0x0052238b
 // HYPOTHESIS: the constructor of the array holder; it default-constructs the 0x32 entries and clears the count.
-tAIUnitDataList::tList::tList()
+tAIUnitData::tList::tList()
 {
 	field_c80 = 0;
 }
@@ -325,11 +325,11 @@ fn_005224d8_holder::fn_005224d8_holder()
 int __fastcall fn_00522e1b(char *self, int, int param_1);
 
 // FUNCTION: STARFLEETOP 0x00522da1
-// HYPOTHESIS: a member of the owner object; its tAIUnitDataList sits at +0x218.
+// HYPOTHESIS: a member of the owner object; its tAIUnitData sits at +0x218.
 void __fastcall fn_00522da1(char *self, int, int param_1, int param_2)
 {
 	int index = fn_00522e1b(self, 0, param_2);
 	if (index != -1) {
-		((tAIUnitDataList *)(self + 0x218))->fn_00520d69(param_1, index);
+		((tAIUnitData *)(self + 0x218))->fn_00520d69(param_1, index);
 	}
 }

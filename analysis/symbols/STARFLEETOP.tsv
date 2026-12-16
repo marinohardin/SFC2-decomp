@@ -8302,18 +8302,18 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005209e1	function	tAIData::~tAIData	tAIData	??1tAIData@@UAE@XZ	claim		claim
 0x00520a35	function	tETrait::~tETrait	tETrait				rtti
 0x00520a3c	function	tETrait::scalar_deleting_destructor	tETrait				rtti
-0x00520ab2	function	tAIUnitData::tAIUnitData	tAIUnitData	??0tAIUnitData@@QAE@HHHMMD@Z	claim		claim
-0x00520b1a	function	tAIUnitData::tAIUnitData	tAIUnitData	??0tAIUnitData@@QAE@XZ	claim		claim
-0x00520b5e	function	tAIUnitData0208::tAIUnitData0208	tAIUnitData0208	??0tAIUnitData0208@@QAE@XZ	claim		claim
+0x00520ab2	function	fn_00520ab2	tAIUnitData::Entry	??0tAIUnitData@@QAE@HHHMMD@Z	claim		vtable
+0x00520b1a	function	fn_00520b1a	tAIUnitData::Entry	??0tAIUnitData@@QAE@XZ	claim		vtable
+0x00520b5e	function	fn_00520b5e	tAIUnitData	??0tAIUnitData0208@@QAE@XZ	claim		vtable
 0x00520bc9	function	tAIUnitData::scalar_deleting_destructor	tAIUnitData				rtti
 0x00520be5	thunk	fn_00520be5					none
 0x00520bea	function	tAIUnitData::tAIUnitData	tAIUnitData				rtti
-0x00520cba	function	fn_00520cba	tAIUnitDataList	?fn_00520cba@tAIUnitDataList@@QAEHHHMD@Z	claim		none
-0x00520d38	function	fn_00520d38	tAIUnitDataList	?fn_00520d38@tAIUnitDataList@@QAEPAVtAIUnitData@@H@Z	claim		none
-0x00520d69	function	fn_00520d69	tAIUnitDataList	?fn_00520d69@tAIUnitDataList@@QAEXHH@Z	claim		none
-0x00520dad	function	fn_00520dad	tAIUnitDataList	?fn_00520dad@tAIUnitDataList@@QAEXHHHH@Z	claim		none
-0x00520e30	function	fn_00520e30	tAIUnitDataList	?fn_00520e30@tAIUnitDataList@@QAEXXZ	claim		none
-0x00520e5d	function	fn_00520e5d	tAIUnitDataList	?fn_00520e5d@tAIUnitDataList@@QAEDXZ	claim		none
+0x00520cba	function	fn_00520cba	tAIUnitData	?fn_00520cba@tAIUnitDataList@@QAEHHHMD@Z	claim		none
+0x00520d38	function	fn_00520d38	tAIUnitData	?fn_00520d38@tAIUnitDataList@@QAEPAVtAIUnitData@@H@Z	claim		none
+0x00520d69	function	fn_00520d69	tAIUnitData	?fn_00520d69@tAIUnitDataList@@QAEXHH@Z	claim		none
+0x00520dad	function	fn_00520dad	tAIUnitData	?fn_00520dad@tAIUnitDataList@@QAEXHHHH@Z	claim		none
+0x00520e30	function	fn_00520e30	tAIUnitData	?fn_00520e30@tAIUnitDataList@@QAEXXZ	claim		none
+0x00520e5d	function	fn_00520e5d	tAIUnitData	?fn_00520e5d@tAIUnitDataList@@QAEDXZ	claim		none
 0x00520e90	function	fn_00520e90	tAIUnitData				vtable
 0x00520ecf	function	fn_00520ecf	tX	?fn_00520ecf@tX@@QAEXHHUtS@@H@Z	claim		none
 0x00520f16	function	fn_00520f16	tX	?fn_00520f16@tX@@QAEXD@Z	claim		none
@@ -8349,7 +8349,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005220b1	function	fn_005220b1		?fn_005220b1@fn_00522077_list@@QAEPAUfn_00522077_node@@PAU2@0@Z	claim		none
 0x005220d5	function	fn_005220d5					none
 0x0052210d	function	fn_0052210d		?fn_0052210d@@YGXHHH@Z	add		none
-0x0052238b	function	tAIUnitDataList::tList::tList	tAIUnitDataList::tList	??0tList@tAIUnitDataList@@QAE@XZ	claim		claim
+0x0052238b	function	fn_0052238b	tAIUnitData::tList	??0tList@tAIUnitDataList@@QAE@XZ	claim		vtable
 0x005223af	function	fn_005223af		?fn_005223af@@YAXPAHH@Z	claim		none
 0x005223dc	function	fn_005223dc					none
 0x00522441	function	fn_00522441		??0fn_00522441_vector@@QAE@ABU0@@Z	claim		none
