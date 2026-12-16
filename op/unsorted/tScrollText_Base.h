@@ -46,7 +46,7 @@ public:
 	// Slots 10 and 11 (0x0050b3dc, 0x0050b3f1): set the scroll speed and the delay derived from it.
 	virtual void	vfunction11( float param_1 ) = 0;
 	virtual void	vfunction12() = 0;
-	// Slot 12 (0x0050b227): formats the text ("%s (%d)" when the count is not negative) and
+	// Slot 12 (0x0050b227): formats the text ("%s-%d" when the count is not negative) and
 	// returns false when it repeats the last text within the delay, else records it.
 	// HYPOTHESIS: the argument types, from the format and the comparison.
 	virtual bool	vfunction13( float delay, const char* text, int count );
