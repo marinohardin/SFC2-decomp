@@ -12877,13 +12877,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b68a4	function	fn_005b68a4	tEmpireEconomicStatus				vtable
 0x005b6902	function	fn_005b6902		?fn_005b6902@fn_005b6902_owner@@QBE_NABV1@@Z	claim		none
 0x005b693b	function	tHexPoint::tHexPoint	tHexPoint	??0tHexPoint@@QAE@XZ	callers		rtti
-0x005b6957	function	tHexPoint::scalar_deleting_destructor	tHexPoint				rtti
+0x005b6957	function	tHexPoint::scalar_deleting_destructor	tHexPoint	??_GtHexPoint@@UAEPAXI@Z	claim		rtti
 0x005b6973	function	tHexPoint::tHexPoint	tHexPoint	??0tHexPoint@@QAE@ABV0@@Z	add		rtti
 0x005b69b0	function	fn_005b69b0					none
 0x005b69d7	function	fn_005b69d7		??9tHexPoint@@QBE_NABV0@@Z	callers		none
 0x005b69e9	function	fn_005b69e9					none
 0x005b6a12	function	tHexPoint::tHexPoint	tHexPoint	??0tHexPoint@@QAE@HH@Z	callers		rtti
-0x005b6a36	function	tHexPoint::~tHexPoint	tHexPoint	??1tHexPoint@@UAE@XZ	add		rtti
+0x005b6a36	function	tHexPoint::~tHexPoint	tHexPoint	??1tHexPoint@@UAE@XZ	claim		rtti
 0x005b6a41	function	fn_005b6a41	tCompressedPosition				vtable
 0x005b6a5c	function	fn_005b6a5c					none
 0x005b6a8b	function	fn_005b6a8b					none
