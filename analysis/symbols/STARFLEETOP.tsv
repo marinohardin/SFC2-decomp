@@ -10508,8 +10508,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055aa3e	function	nStoredProcedureArguments::tStoreShipsRequest::scalar_deleting_destructor	nStoredProcedureArguments::tStoreShipsRequest	??_GtStoreShipsRequest@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
 0x0055aa5a	function	nStoredProcedureArguments::tStoreShipsRequest::~tStoreShipsRequest	nStoredProcedureArguments::tStoreShipsRequest	??1tStoreShipsRequest@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0055aa9e	function	nStoredProcedureArguments::tStoreShipsRequest::tStoreShipsRequest	nStoredProcedureArguments::tStoreShipsRequest				rtti
-0x0055ab3a	function	fn_0055ab3a	nStoredProcedureArguments::tStoreShipsRequest				vtable
-0x0055ab65	function	fn_0055ab65	nStoredProcedureArguments::tStoreShipsRequest				vtable
+0x0055ab3a	function	fn_0055ab3a	nStoredProcedureArguments::tStoreShipsRequest	?StreamOut@tStoreShipsRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x0055ab65	function	fn_0055ab65	nStoredProcedureArguments::tStoreShipsRequest	?StreamIn@tStoreShipsRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0055abb1	function	nStoredProcedureArguments::tTransactionUpdateStoresRequest::tTransactionUpdateStoresResponse::tTransactionUpdateStoresResponse	nStoredProcedureArguments::tTransactionUpdateStoresRequest::tTransactionUpdateStoresResponse				rtti
 0x0055abda	function	nStoredProcedureArguments::tTransactionUpdateStoresRequest::tTransactionUpdateStoresResponse::scalar_deleting_destructor	nStoredProcedureArguments::tTransactionUpdateStoresRequest::tTransactionUpdateStoresResponse				fid
 0x0055abf6	function	nStoredProcedureArguments::tTransactionUpdateStoresRequest::tTransactionUpdateStoresResponse::~tTransactionUpdateStoresResponse	nStoredProcedureArguments::tTransactionUpdateStoresRequest::tTransactionUpdateStoresResponse				fid
