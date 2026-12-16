@@ -109,6 +109,26 @@ float tShipSystemsFighter::vfunction120()
     return m40;
 }
 
+// HYPOTHESIS: the 24 system pointers at +0x688 (m5c4 + 0xc4), as in slot 119; the result sums slot 10 times
+// slot 68 over those that pass slots 64 and 27.
+// FUNCTION: STARFLEETOP 0x00445149
+float tShipSystemsFighter::vfunction124()
+{
+    float total = 0.0f;
+    for ( int i = 0; i < 24; i++ )
+    {
+        tIndividualShipSystem* system = ((tIndividualShipSystem**)(m5c4 + 0xc4))[i];
+        if ( system != 0 )
+        {
+            if ( system->vfunction64() == true && system->vfunction27() == true )
+            {
+                total += system->vfunction10() * system->vfunction68();
+            }
+        }
+    }
+    return total;
+}
+
 // HYPOTHESIS: the dword at m5c4 + 0x30 (+0x5f4) is a ship system; its slot 55 is the current
 // level. m82c scales it and 128 is taken off for each count in m820.
 // FUNCTION: STARFLEETOP 0x00445223
