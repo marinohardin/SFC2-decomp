@@ -6,6 +6,11 @@
 
 #include "Tiger/tstring.h"
 
+class tSFCStream;
+
+// Archives a string under its field name (unsorted/fn_0040D63F.cpp).
+void fn_0040eba7(tString *value, tSFCStream &buf, unsigned char flags, char *name);
+
 // HYPOTHESIS: a node of a singly linked list, next at +0x04; deleting a node unlinks it, so
 // C_00c3a80c::fn_0060c486 empties the list. Slot 1 returns the node's text (0x0060c51d). It
 // stands for tLogMessage, the base RTTI gives, which only unsorted/tLogMessage.cpp declares.
@@ -35,7 +40,8 @@ public:
     virtual ~tStringMessage();
     virtual tString &vfunction1();
     virtual void vfunction4(void *aStream, unsigned aMode);
-    char m_0c[0x30];
+    char m_0c[8];
+    tString m_14;
 };
 
 typedef char tStringMessage_size_is_0x3c[sizeof(tStringMessage) == 0x3c ? 1 : -1];

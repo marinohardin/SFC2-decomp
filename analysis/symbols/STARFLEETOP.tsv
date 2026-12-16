@@ -15705,8 +15705,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060cdbd	function	tStringMessage::tStringMessage	tStringMessage				rtti
 0x0060cdff	function	tStringMessage::scalar_deleting_destructor	tStringMessage				rtti
 0x0060ce1b	thunk	fn_0060ce1b					none
-0x0060ce20	function	fn_0060ce20	tStringMessage				vtable
-0x0060ce3c	function	fn_0060ce3c	tStringMessage				vtable
+0x0060ce20	function	fn_0060ce20	tStringMessage	?vfunction4@tStringMessage@@UAEXPAXI@Z	claim		vtable
+0x0060ce3c	function	fn_0060ce3c	tStringMessage	?vfunction1@tStringMessage@@UAEAAVtString@@XZ	claim		vtable
 0x0060ce78	function	fn_0060ce78		??0fn_0060ceba_Object@@QAE@H@Z	claim		none
 0x0060ceba	function	fn_0060ceba		??0fn_0060ceba_Object@@QAE@XZ	claim		none
 0x0060cef7	function	fn_0060cef7					none
