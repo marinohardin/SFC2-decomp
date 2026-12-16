@@ -1,4 +1,6 @@
 #include "unsorted/nStoredProcedureArguments__tRequestPlaceBase.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 
 namespace nStoredProcedureArguments
 {
@@ -7,6 +9,18 @@ namespace nStoredProcedureArguments
 	// FUNCTION: STARFLEETOP 0x0055e574
 	tRequestPlaceBase::~tRequestPlaceBase()
 	{
+	}
+
+	// FUNCTION: STARFLEETOP 0x0055e5be
+	void tRequestPlaceBase::StreamOut( nDataStore::tOutput& output ) const
+	{
+		output << field_0c << field_1c << (int32u)field_2c;
+	}
+
+	// FUNCTION: STARFLEETOP 0x0055e5e6
+	void tRequestPlaceBase::StreamIn( nDataStore::tInput& input )
+	{
+		input >> field_0c >> field_1c >> field_2c;
 	}
 
 }
