@@ -4,8 +4,14 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tNetMsg_kKillEntity.h"
+#include "unsorted/tFx_Base.h"
 
 extern tEntityMgr g_008e1060;
+extern double g_0090bef0;
+
+// HYPOTHESIS: both return a float; the first takes the byte flag of the target.
+float fn_004dda6f(unsigned char aValue);
+float fn_004dda7b();
 
 // HYPOTHESIS: the stream archive helpers; see Source/entity/entity_physical.cpp.
 void fn_0040ed22(tSFCStream &s, unsigned char mode);
@@ -74,6 +80,35 @@ void tEntity_ESG::vfunction71()
 		g_0084b47c->vfunction14(2, field_0x1c4);
 	else if (mode == 0)
 		g_0084b47c->vfunction14(3, field_0x1c4);
+}
+
+// FUNCTION: STARFLEETOP 0x0041dea0
+void tEntity_ESG::vfunction3()
+{
+	double elapsed = g_0090bef0 - field_0x1e0;
+	// HYPOTHESIS: the entity the lookup returns is a ship; the flag and the matrix are read
+	// from it as in tEntityShip.cpp and tAICaptain.cpp.
+	tObject_00423831_entity *entity = g_008e1060.fn_0042496f(field_0x1c4);
+	if (entity != NULL)
+	{
+		field_0x248 = elapsed / (fn_004dda7b() + fn_004dda6f(((vfunction33_result *)entity)->fn_0041021f()));
+		if (!field_0x258 && field_0x248 > field_0x25c)
+		{
+			field_0x258 = 1;
+			vfunction71();
+		}
+	}
+	else
+		vfunction5();
+	// HYPOTHESIS: the int at +0x1f0 is the lance's effect, a tFx_Base. The original jumps from
+	// the call of slot 5 straight to the end, so this second test of the entity is a guess.
+	if (entity != NULL && field_0x1f0 != 0)
+	{
+		tPoint3 point;
+		((tPhysicalEntity *)entity)->fn_00413b34(true)->mTransform(point, *(tPoint3 *)&field_0x1c8[0x4]);
+		((tFx_Base *)field_0x1f0)->vfunction12(point, point, field_0x248);
+		((tFx_Base *)field_0x1f0)->vfunction13();
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0042167b

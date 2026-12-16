@@ -13,6 +13,9 @@ class tEntity_ESG : public tEntity_Weapon
 public:
 	tEntity_ESG();
 
+	// Overrides tEntity's slot 3 (0x0041dea0).
+	virtual void vfunction3();
+
 	// Overrides tEntity_Weapon's stream archive slot (0x0041dd82).
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 
@@ -34,10 +37,13 @@ public:
 	virtual void vfunction71();
 	virtual void vfunction72();
 
-	char field_0x248[0xc];
+	// 0x0041dea0 stores the float at +0x248 and compares it with the float at +0x25c.
+	float field_0x248;
+	char field_0x24c[0x8];
 	int field_0x254;
 	char field_0x258;
-	char field_0x259[0x7];
+	char field_0x259[0x3];
+	float field_0x25c;
 };
 
 typedef char tEntity_ESG_size_is_0x260[ sizeof( tEntity_ESG ) == 0x260 ? 1 : -1 ];
