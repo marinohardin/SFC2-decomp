@@ -111,19 +111,22 @@ def check_manifest(run):
     return None if rc == 0 else _trim((out + err).splitlines())
 
 
-def lint_matched_set(exact):
-    """A copy of the matched set the lint reads, with each address of `exact` recorded exact,
-    written to the state folder; returns its path. The Stop hook runs before the loop records the
-    session's result (harness/update-matched-set.sh), and the lint's empty-body rule accepts `{}`
-    only for a claim recorded exact, so without this copy the hook refuses an empty body that its
-    own verify run has just scored exact. The loop's own check comes after the recording and
-    reads the matched set as it is."""
+def lint_matched_set(scores):
+    """A copy of the matched set the lint reads, with each address of `scores` ({address:
+    (score, exact)}, what the caller's own verify run measured) recorded at that score, written
+    to the state folder; returns its path. The Stop hook runs before the loop records the
+    session's result (harness/update-matched-set.sh), and the lint's empty-body rule reads the
+    recorded scores: it accepts `{}` for a claim recorded exact, and a destructor under an exact
+    deleting destructor from 50% (tools/lint_claims.py). Without this copy the hook refuses an
+    empty body its own verify run has just scored. The copy holds the measured score, never a
+    higher one. The loop's own check comes after the recording and reads the matched set as it
+    is."""
     with open(paths.MATCHED_SET) as f:
         data = json.load(f)
     functions = data.setdefault('functions', {})
-    for address in exact:
+    for address, (score, exact) in scores.items():
         entry = dict(functions.get(address) or {})
-        entry.update(score=100.0, exact=True)
+        entry.update(score=float(score), exact=bool(exact))
         functions[address] = entry
     os.makedirs(paths.STATE, exist_ok=True)
     path = os.path.join(paths.STATE, 'wholetree-lint-matched.json')
@@ -132,12 +135,12 @@ def lint_matched_set(exact):
     return path
 
 
-def check_lint(run, exact=()):
-    """exact: addresses the caller's own verify run scored exact that the matched set may not
-    record yet (the Stop hook's function and its pair partners): the lint sees them exact."""
+def check_lint(run, scores=None):
+    """scores: {address: (score, exact)} the caller's own verify run measured, which the
+    matched set may not record yet (the Stop hook's units): the lint sees those scores."""
     argv = [sys.executable, os.path.join(paths.REPO, 'tools', 'lint_claims.py')]
-    if exact:
-        rc, out, err = run(argv, {'HARNESS_MATCHED_SET': lint_matched_set(exact)})
+    if scores:
+        rc, out, err = run(argv, {'HARNESS_MATCHED_SET': lint_matched_set(scores)})
     else:
         rc, out, err = run(argv)
     lines = out.splitlines()
@@ -185,14 +188,15 @@ CHECKS = (('verify (harness/build-and-verify.sh --all)', check_verify),
           ('standins (harness/lib/standins.py)', check_standins))
 
 
-def check(run=None, environ=None, verify_done=None, told=(), scope='auto', exact=()):
+def check(run=None, environ=None, verify_done=None, told=(), scope='auto', scores=None):
     """(ok, message): message is empty when everything passes or the checks are off. `run` is
     called as run(argv, env=None, timeout=seconds_left); once HARNESS_WHOLETREE_BUDGET seconds
     are spent, the checks still to run are reported as not run. `told`: stand-in names an earlier
     refusal already named (the Stop hook passes them, so the same finding is refused once).
     scope: 'full', 'scoped', or 'auto' to ask harness/lib/fullcheck.py; HARNESS_WHOLETREE=full
-    makes any scope full. exact: addresses the caller's own verify run scored exact, which the
-    lint step treats as recorded exact (`lint_matched_set`); only the Stop hook passes them."""
+    makes any scope full. scores: {address: (score, exact)} the caller's own verify run
+    measured, which the lint step reads as recorded (`lint_matched_set`); only the Stop hook
+    passes them."""
     del STANDINS_SHOWN[:]
     del LAST_SCOPE[:]
     if not enabled(environ):
@@ -223,7 +227,7 @@ def check(run=None, environ=None, verify_done=None, told=(), scope='auto', exact
     for name, fn in CHECKS:
         lines = (fn(run, verify_done, reuse=scope == 'scoped') if fn is check_verify else
                  fn(run, told) if fn is check_standins else
-                 fn(run, exact) if fn is check_lint else fn(run))
+                 fn(run, scores) if fn is check_lint else fn(run))
         if lines:
             parts.append(f'{name} failed:\n' + '\n'.join('  ' + x for x in lines))
     if not parts:
