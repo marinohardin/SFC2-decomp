@@ -9,23 +9,27 @@ extern long g_0083bb28;
 // FUNCTION: STARFLEETOP 0x004aa497
 bool tShuttleConvertToScatterPack::vfunction3()
 {
-	if( tShuttleConversionBase::vfunction3() )
+	if( !tShuttleConversionBase::vfunction3() )
+		return false;
+	tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f( field_0c );
+	if( !ship )
+		return false;
+	short i;
+	int need;
+	short total = 0;
+	tBaseWeapon **weapons = (tBaseWeapon **)ship->field_0xad4->vfunction58();
+	for( i = 0; i < 25; i++ )
 	{
-		tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f( field_0c );
-		if( ship )
+		tDroneRack *rack = dynamic_cast<tDroneRack *>( weapons[i] );
+		if( rack )
 		{
-			short total = 0;
-			tBaseWeapon **weapons = (tBaseWeapon **)ship->field_0xad4->vfunction58();
-			for( short i = 0; i < 25; i++ )
-			{
-				tDroneRack *rack = dynamic_cast<tDroneRack *>( weapons[i] );
-				if( rack )
-				{
-					total += rack->field_480 - g_0083bb28;
-					if( total >= ( rack->field_470 == 1 ? 3 : 6 ) )
-						return true;
-				}
-			}
+			if( rack->field_470 == 1 )
+				need = 3;
+			else
+				need = 6;
+			total += rack->field_480 - g_0083bb28;
+			if( total >= need )
+				return true;
 		}
 	}
 	return false;
