@@ -18,8 +18,7 @@ public:
     tHUDText_SFC();
     virtual ~tHUDText_SFC();
     virtual void vfunction2();
-    // HYPOTHESIS: slot 2 (vfunction3) only holds its place; its signature is not yet known.
-    virtual void vfunction3();
+    virtual void vfunction3(char* param_1, long param_2);
     virtual void vfunction4(short* param_1, long param_2);
     virtual void vfunction5(tGLSurface* surface);
     virtual void vfunction6(long param_1, long param_2, long param_3, long param_4);
