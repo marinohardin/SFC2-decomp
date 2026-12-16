@@ -61,10 +61,11 @@ bool tShuttleConvertToScatterPack::vfunction4()
 				short drones = best->field_480 - g_0083bb28;
 				if( !drones )
 					break;
+				short need = best->field_470 == 1 ? 3 : 6;
 				taken++;
 				drones--;
 				best->field_480 = drones + g_0083bb28;
-				if( taken == ( best->field_470 == 1 ? 3 : 6 ) )
+				if( taken == need )
 					return tShuttleConversionBase::vfunction4();
 			}
 		}
