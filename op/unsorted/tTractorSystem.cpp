@@ -2,6 +2,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 
 #include "unsorted/tEntityShip.h"
+#include "unsorted/tEntityAsteroid.h"
 
 // The exe's double at 0x00799728, also added by tRepairableShipSystem::vfunction95.
 extern double g_00799728;
@@ -15,6 +16,12 @@ float tTractorSystem::vfunction95()
     field_58 = 0;
     field_5c = 0;
     return result;
+}
+
+// FUNCTION: STARFLEETOP 0x004545cb
+int tEntityAsteroid::vfunction18()
+{
+    return 3;
 }
 
 // FUNCTION: STARFLEETOP 0x004545cf
