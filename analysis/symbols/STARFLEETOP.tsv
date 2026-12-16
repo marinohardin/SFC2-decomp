@@ -7926,7 +7926,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00510334	function	fn_00510334	tSndMgr_Miles	?vfunction35@tSndMgr_Miles@@UAEXXZ	claim		none
 0x0051039b	function	fn_0051039b	tSndMgr_Miles	?vfunction36@tSndMgr_Miles@@UAEDXZ	claim		none
 0x00510470	function	fn_00510470					none
-0x005105f4	function	fn_005105f4	tApp3dBase				vtable
+0x005105f4	function	fn_005105f4	tApp3dBase	?vfunction15@tApp3dBase@@UAE_NH@Z	claim		vtable
 0x005105f9	function	tBasicFileMirror::mIsOpen	tBasicFileMirror	?mIsOpen@tBasicFileMirror@@UAEEXZ	claim		claim
 0x0051061d	function	tBasicFileMirror::mClose	tBasicFileMirror	?mClose@tBasicFileMirror@@UAEEXZ	claim		claim
 0x00510641	function	tBasicFileMirror::mEOF	tBasicFileMirror	?mEOF@tBasicFileMirror@@UAEEXZ	claim		claim

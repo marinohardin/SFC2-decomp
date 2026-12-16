@@ -184,7 +184,9 @@ public:
 	// HYPOTHESIS: returns bool, as tSfcApp3d's function of the same name does.
 	virtual bool vfunction13();
 	virtual void vfunction14();
-	virtual void vfunction15();
+	// HYPOTHESIS: the argument is a message code (tMyApp::vfunction15 passes one at +0x38); it is
+	// int here so that tSfcApp3d's unsigned int member of this name keeps its non-virtual symbol.
+	virtual bool vfunction15(int);    // +0x38
 	virtual void vfunction16();
 	virtual void vfunction17();
 	virtual void vfunction18();
