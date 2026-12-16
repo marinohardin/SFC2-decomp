@@ -22,11 +22,14 @@ public:
 	// The pure slots take the signatures of tScrollText_SFC's overrides.
 	// Slot 1 (0x0050b3c8 in the derived class): empties the list of lines.
 	virtual void	vfunction2() = 0;
-	// HYPOTHESIS: slots 2 to 5 only hold their places; their signatures are not recovered.
+	// HYPOTHESIS: slots 2 to 4 only hold their places; their signatures are not recovered.
 	virtual void	vfunction3();
 	virtual void	vfunction4();
 	virtual void	vfunction5();
-	virtual void	vfunction6();
+	// Slot 5 (0x0050b11d): adds the text a string tag names, after slot 12's repeat check when
+	// the delay is positive.
+	// HYPOTHESIS: the argument types, from the callees.
+	virtual void	vfunction6( char* tag, long param_2, float delay );
 	// Slots 6 and 7 (0x0050b8c9, 0x0050b866): add a narrow or a wide string; both copy it into
 	// a new wide string and pass it on with the second argument.
 	// HYPOTHESIS: the second argument's type.
