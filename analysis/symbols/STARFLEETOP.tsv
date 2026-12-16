@@ -10735,8 +10735,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055f701	function	nStoredProcedureArguments::tDisconnectAuthenticatedClient::scalar_deleting_destructor	nStoredProcedureArguments::tDisconnectAuthenticatedClient				rtti
 0x0055f71d	function	nStoredProcedureArguments::tDisconnectAuthenticatedClient::tDisconnectAuthenticatedClient	nStoredProcedureArguments::tDisconnectAuthenticatedClient	??0tDisconnectAuthenticatedClient@nStoredProcedureArguments@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	callers		rtti
 0x0055f777	function	nStoredProcedureArguments::tDisconnectAuthenticatedClient::~tDisconnectAuthenticatedClient	nStoredProcedureArguments::tDisconnectAuthenticatedClient	??1tDisconnectAuthenticatedClient@nStoredProcedureArguments@@UAE@XZ	callers		rtti
-0x0055f7b4	function	fn_0055f7b4	nStoredProcedureArguments::tDisconnectAuthenticatedClient				vtable
-0x0055f7c4	function	fn_0055f7c4	nStoredProcedureArguments::tDisconnectAuthenticatedClient				vtable
+0x0055f7b4	function	fn_0055f7b4	nStoredProcedureArguments::tDisconnectAuthenticatedClient	?StreamOut@tDisconnectAuthenticatedClient@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x0055f7c4	function	fn_0055f7c4	nStoredProcedureArguments::tDisconnectAuthenticatedClient	?StreamIn@tDisconnectAuthenticatedClient@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0055f7f5	function	fn_0055f7f5	nStoredProcedureArguments::tKillPreparedMissionRequest::tKillPreparedMissionResponse				vtable
 0x0055f801	function	fn_0055f801	nStoredProcedureArguments::tKillPreparedMissionRequest::tKillPreparedMissionResponse				vtable
 0x0055f80d	function	fn_0055f80d		?fn_0055f80d@fn_0055f80d_owner@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
