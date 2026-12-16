@@ -8,14 +8,14 @@
 
 
 
-// HYPOTHESIS: the 0x1cc-byte object is the class whose constructor is at 0x005aca6f (the symbol
-// table calls it tMemberCallback<nAsyncMapProcedures::tInitialize, nDataStore::tBuffer const*>,
-// which does not fit: this constructor takes two pointers). Real name and header unknown.
-class tMemberCallback_tInitialize {
-public:
-	tMemberCallback_tInitialize( void* a, void* b );
-	char pad00[0x1cc];
-};
+#include "unsorted/nAsyncMapProcedures__tInitialize.h"
+// The 0x1cc-byte object built at 0x005c120e is nAsyncMapProcedures::tInitialize, whose
+// constructor is 0x005aca6f (unsorted/nAsyncMapProcedures__tInitialize.h). tMapRelayS.h still
+// types the factory's out-parameter as the incomplete tMemberCallback_tInitialize, so the
+// factory casts the new object to it.
+
+
+
 
 // HYPOTHESIS: the 0x48-byte object built at 0x005b3286 (the symbol table calls it
 // tMemberCallback<nAsyncMapProcedures::tRequestMapSize, nDataStore::tBuffer const*>, which does
@@ -121,7 +121,7 @@ void tMapRelayS::fn_005c11cb( nAsyncMapProcedures::tCreateBaseAIs** out )
 // FUNCTION: STARFLEETOP 0x005c120e
 void tMapRelayS::fn_005c120e( tMemberCallback_tInitialize** out )
 {
-	*out = new tMemberCallback_tInitialize( m_d4, this );
+	*out = (tMemberCallback_tInitialize*) new nAsyncMapProcedures::tInitialize( m_d4, this );
 }
 
 // FUNCTION: STARFLEETOP 0x005c1255

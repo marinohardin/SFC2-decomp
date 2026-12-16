@@ -12649,7 +12649,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ac92b	function	nAsyncMapProcedures::tGetStartLocation::scalar_deleting_destructor	nAsyncMapProcedures::tGetStartLocation	??_GtGetStartLocation@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
 0x005ac947	function	nAsyncMapProcedures::tGetStartLocation::~tGetStartLocation	nAsyncMapProcedures::tGetStartLocation	??1tGetStartLocation@nAsyncMapProcedures@@UAE@XZ	claim		claim
 0x005ac952	function	fn_005ac952					none
-0x005aca6f	function	tMemberCallback<nAsyncMapProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tInitialize,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tInitialize,nDataStore::tBuffer_const*>	??0tMemberCallback_tInitialize@@QAE@PAX0@Z	callers		rtti
+0x005aca6f	function	fn_005aca6f	nAsyncMapProcedures::tInitialize	??0tInitialize@nAsyncMapProcedures@@QAE@PAX0@Z	add		vtable
 0x005acd16	function	nAsyncMapProcedures::tInitialize::scalar_deleting_destructor	nAsyncMapProcedures::tInitialize				rtti
 0x005acd32	function	nAsyncMapProcedures::tInitialize::~tInitialize	nAsyncMapProcedures::tInitialize				rtti
 0x005acd98	function	fn_005acd98					none
