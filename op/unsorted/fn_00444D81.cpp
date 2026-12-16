@@ -8,8 +8,28 @@
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tBaseWeapon.h"
 
 extern tEntityMgr g_008e1060;
+
+// HYPOTHESIS: m5c4 is the table of system slots (tShipSystemsExt keeps one at m584); tells
+// whether a weapon in slots 0x31..0x48 is ready, counting only those flagged at +0x136 unless
+// param_1 is set.
+// FUNCTION: STARFLEETOP 0x00444d81
+bool tShipSystemsFighter::vfunction21( bool param_1 )
+{
+    for ( int i = 0x31; i < 0x49; i++ )
+    {
+        tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m5c4)[i] );
+        if ( weapon != 0 && ( param_1 || weapon->pad_136[0] ) && weapon->vfunction134()
+             && weapon->vfunction130() && weapon->vfunction133() == 0 )
+        {
+            return true;
+        }
+    }
+    return false;
+}
 
 // HYPOTHESIS: a weapon range that the ship entity's cloak, if it has one, decides; m6ec is the
 // fighter's entity and the looked-up object is a tEntityShip.

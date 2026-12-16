@@ -38,7 +38,7 @@ public:
     virtual void vfunction18( bool param_1 ) = 0;
     virtual void vfunction19() = 0;
     virtual void vfunction20( int param_1 ) = 0;
-    virtual void vfunction21() = 0;
+    virtual bool vfunction21( bool param_1 ) = 0;	// 0x00444d81 returns in al
     virtual float vfunction22( float param_1 ) = 0;
     virtual float vfunction23( float param_1 ) = 0;
     virtual void vfunction24() = 0;
