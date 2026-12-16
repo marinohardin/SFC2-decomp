@@ -159,3 +159,31 @@ def test_the_loop_notes_a_whole_tree_failure_and_resets_the_run_at_its_start():
     assert 'python3 -m harness.lib.repeats reset' in text
     assert ('python3 -m harness.lib.repeats note "$entry" "$tag.wholetree.txt" "$model")" '
             '= stopped ]; then\n        outcome=repeated') in text
+
+
+def test_a_stopped_address_does_not_join_a_small_function_group(tmp_path):
+    (tmp_path / 'UNITS.tsv').write_text(
+        'unit\tfirst\tlast\tfunctions\tevidence\tprofile\theader\n'
+        'Tiger/tsay.cpp\t0x00401000\t0x0040101f\t2\tassert-path\tsdk-release\t\n')
+    workqueue.save_queue(str(tmp_path / 'state' / 'queue.json'),
+                         [dict(address=a, name=n, size=4, named=True, similarity=0.0)
+                          for a, n in (('0x00401018', 'B'), ('0x00401004', 'A'))], 't')
+
+    def nxt():
+        env = dict(_env(tmp_path), HARNESS_UNITS_TSV=str(tmp_path / 'UNITS.tsv'),
+                   HARNESS_PAIRS='0', HARNESS_GROUP_SMALL='4')
+        r = subprocess.run([sys.executable, os.path.join(HARNESS, 'queue.py'), 'next'],
+                           capture_output=True, text=True, env=env)
+        e = json.loads(r.stdout)
+        _queue(tmp_path, 'release', e['address'])
+        return e
+    e = nxt()
+    assert [t['address'] for t in e['targets']] == ['0x00401004', '0x00401018']
+    # 0x00401004 fails the whole-tree checks twice the same way in this run: stopped.
+    (state := tmp_path / 'state').joinpath('wholetree_failures.tsv').write_text(
+        'address\tsignature\treport\n'
+        '0x00401004\tabc\ta.wholetree.txt\n0x00401004\tabc\tb.wholetree.txt\n')
+    e = nxt()
+    assert e['address'] == '0x00401018'
+    assert [t['address'] for t in e.get('targets') or [e]] == ['0x00401018']
+    assert not os.listdir(state / 'claims')

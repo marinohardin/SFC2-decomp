@@ -255,6 +255,28 @@ def test_the_stop_hook_tells_the_tree_checks_the_scores_its_verify_run_measured(
     assert seen == [{'0x006fc690': (100.0, True)}, {'0x006fc690': (90.0, False)}]
 
 
+def test_the_stop_hook_tells_the_tree_checks_every_target_of_a_group(monkeypatch, tmp_path,
+                                                                     capsys):
+    seen = []
+
+    def whole(told=(), scores=None):
+        seen.append(dict(scores))
+        return True, ''
+    hook, claim = run_stop_hook(monkeypatch, tmp_path, 0, whole)
+    claim.write_text(json.dumps(dict(address='0x006fc690', baseline_score=80.0,
+                                     baseline_exact=False, max_blocks=3, blocks=0,
+                                     targets=['0x006fc690', '0x006fc6b0'])))
+    verify = dict(exit=0, lines=[], results=[
+        dict(address='0x006fc690', score=90.0, exact=False),
+        dict(address='0x006fc6b0', score=100.0, exact=True)])
+
+    class P:
+        stdout = json.dumps(verify)
+    monkeypatch.setattr(hook, 'subprocess', types.SimpleNamespace(run=lambda *a, **k: P))
+    hook.main()
+    assert seen == [{'0x006fc690': (90.0, False), '0x006fc6b0': (100.0, True)}]
+
+
 def test_the_scores_leave_out_what_the_run_could_not_score():
     hook = load_stop_hook()
     verify = dict(results=[
