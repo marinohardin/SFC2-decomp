@@ -6,6 +6,7 @@
 
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tBatterySystem.h"
 
 // Members from +0x80, where tRepairableShipSystem ends. The constructor (0x00449714, its
 // exception frame set up before 0x0044971e) builds a tValue<long> at +0x84 and a tMinMaxFloat
@@ -13,9 +14,9 @@
 class tProbeSystem : public tRepairableShipSystem
 {
 public:
-	// HYPOTHESIS: three arguments (0x0044908a pushes them): the first is stored at +0x2c, the
-	// second at +0x28, and the third points at two ints the constructor reads at +4 and +8.
-	tProbeSystem(int param_1, int param_2, int param_3);
+	// HYPOTHESIS: four parameters (ret 0x10), as tBatterySystem's: the first is stored at +0x2c,
+	// the second at +0x28, the third points at two ints read at +4 and +8; the fourth is unused.
+	tProbeSystem(int param_1, int param_2, fn_004364b6_param3 *param_3, int param_4);
 	// body at 0x00449816; scalar deleting destructor 0x004497fa.
 	virtual ~tProbeSystem();
 	// slot 71 (0x00439ff6)
