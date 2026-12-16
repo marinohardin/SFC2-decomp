@@ -26,6 +26,7 @@ public:
 	class tMetaMapMoveResponse : public nSwitch::tResponse
 	{
 	public:
+		tMetaMapMoveResponse();
 		virtual ~tMetaMapMoveResponse();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
@@ -33,7 +34,8 @@ public:
 
 		nDatabase::tID field_10;
 		tHexPoint field_20;
-		int8u field_34[0x4];
+		// The constructor (0x0054dcf0) stores a zero dword here.
+		int32 field_34;
 		std::string field_38;
 	};
 
