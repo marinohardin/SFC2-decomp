@@ -5,7 +5,7 @@
 
 #include "Tiger/tgStrMgr.h"
 #include "unsorted/tApplication.h"
-#include "unsorted/tHelpMgr_Base.h"
+#include "unsorted/tHelpMgr_SFC.h"
 
 // HYPOTHESIS: the two objects initialised here are of classes not recovered; each is only known
 // to have a second virtual, and the first one's returns a one-byte success flag.
@@ -26,17 +26,17 @@ public:
 extern fn_00925370_Object *g_p00925370;
 extern fn_00925498_Object *g_p00925498;
 
-// HYPOTHESIS: only the members this function touches; the bytes between are not recovered.
-class tHelpMgr_SFC : public tHelpMgr_Base
-{
-public:
-	virtual unsigned char fn_004c4fbb( void );
+// The class is in unsorted/tHelpMgr_SFC.h; empty lines keep the line numbers.
 
-	char m04[0x1c];
-	tStrMgrCore m20;
-	char m_pad[0x8c - 0x20 - sizeof( tStrMgrCore )];
-	unsigned char m8c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004c4fbb
 unsigned char tHelpMgr_SFC::fn_004c4fbb( void )
