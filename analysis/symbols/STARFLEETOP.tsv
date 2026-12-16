@@ -9548,9 +9548,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054710c	function	fn_0054710c					none
 0x0054715e	function	fn_0054715e					none
 0x0054716f	function	fn_0054716f					none
-0x00547448	function	fn_00547448					none
-0x0054744c	function	fn_0054744c					none
-0x00547450	function	fn_00547450					none
+0x00547448	function	fn_00547448		?fn_00547448@tNewsStory@@QBEDXZ	claim		none
+0x0054744c	function	fn_0054744c		?fn_0054744c@tNewsStory@@QBEDXZ	claim		none
+0x00547450	function	fn_00547450		?fn_00547450@tNewsStory@@QBEPAVfn_0040651e_type@@H@Z	claim		none
 0x0054745f	function	tNewsStory::tDetailTime::tDetailTime	tNewsStory::tDetailTime	?fn_0054745f@tNewsStory@@QBE?AVtDetailTime@1@XZ	claim		rtti
 0x00547492	function	tClassAllocator<tNewsStory>::tClassAllocator<tNewsStory>	tClassAllocator<tNewsStory>				rtti
 0x005474ce	function	fn_005474ce	tClassAllocator<tNewsStory>				vtable
@@ -9576,7 +9576,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00547a20	function	fn_00547a20		?fn_00547a20@@YIEPBX@Z	claim		none
 0x00547a24	function	fn_00547a24		?fn_00547a24@@YIPAXPAX@Z	claim		none
 0x00547a28	function	fn_00547a28		?fn_00547a28@@YIKPBX@Z	claim		none
-0x00547a2f	function	tClassAllocator<tNotify>::tClassAllocator<tNotify>	tClassAllocator<tNotify>				rtti
+0x00547a2f	function	tClassAllocator<tNotify>::tClassAllocator<tNotify>	tClassAllocator<tNotify>	??0?$tClassAllocator@VtNotify@@@@QAE@XZ	add		rtti
 0x00547a6b	function	fn_00547a6b	tClassAllocator<tNotify>				vtable
 0x00547ab7	function	fn_00547ab7	tClassAllocator<tNotify>				vtable
 0x00547b01	function	fn_00547b01					none
