@@ -15,7 +15,7 @@
 class tFx_Drone : public tFx_Base
 {
 public:
-	tFx_Drone();
+	tFx_Drone(int a);	// HYPOTHESIS: the argument type (a kind the constructor switches on)
 	virtual ~tFx_Drone();
 	virtual void vfunction2(void *a);
 	virtual bool vfunction9();
@@ -28,8 +28,13 @@ public:
 	tPoint3	field_2c;
 	float	field_38;
 	bool	field_3c;	// HYPOTHESIS: the type (slot 8 returns it as the base slot's bool)
-	char	pad_3d[0x350 - 0x3d];
-	// HYPOTHESIS: the model the constructor loads by name (missile.mod), of the kind
+	bool	field_3d;
+	char	pad_3e[0x44 - 0x3e];
+	long	field_44;	// HYPOTHESIS: the type (the constructor stores 0 to 4 by its argument)
+	char	pad_48[0x348 - 0x48];
+	long	field_348;	// HYPOTHESIS: the type (the constructor stores -1)
+	float	field_34c;	// HYPOTHESIS: the type (copies the float global at 0x0092f61c)
+	// HYPOTHESIS: the model the constructor loads by name (missile/missile.mod), of the kind
 	// fn_0042f39a returns; the destructor disposes of it through slot 1 as tPhysicalEntity's does.
 	tObject_00413a8d_arg	*field_350;
 };

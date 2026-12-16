@@ -7221,11 +7221,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004eef89	function	fn_004eef89					none
 0x004eef9d	function	fn_004eef9d					none
 0x004eefb1	function	fn_004eefb1					none
-0x004ef0bd	function	tFx_Drone::tFx_Drone	tFx_Drone				rtti
+0x004ef0bd	function	tFx_Drone::tFx_Drone	tFx_Drone	??0tFx_Drone@@QAE@H@Z	claim		rtti
 0x004ef15b	function	fn_004ef15b	tFx_Disruptor				vtable
 0x004ef160	function	tFx_Drone::scalar_deleting_destructor	tFx_Drone	??_GtFx_Drone@@UAEPAXI@Z	claim		rtti
 0x004ef17c	function	tFx_Drone::~tFx_Drone	tFx_Drone	??1tFx_Drone@@UAE@XZ	claim		claim
-0x004ef881	function	fn_004ef881					none
+0x004ef881	function	fn_004ef881		?fn_004ef881@@YAXXZ	add		none
 0x004efa4a	function	fn_004efa4a	tFx_Drone				vtable
 0x004efec1	function	fn_004efec1	tFx_Drone				vtable
 0x004f0044	function	fn_004f0044					none
