@@ -26,7 +26,7 @@ public:
 	fn_004d6863_owner *field_184;
 };
 
-// HYPOTHESIS: only the constructor and destructor are declared. The destructor at 0x004d6078 shows that
+// HYPOTHESIS: only part of the class is declared. The destructor at 0x004d6078 shows that
 // this class derives from tVarImageBtn and has a second vftable at +0x110; tVarImageBtn has no shared
 // declaration yet, so the class is declared on tValueBtn, tVarImageBtn's base, and filled to +0x1fc.
 class tWeaponButtonBase : public tValueBtn
@@ -34,8 +34,21 @@ class tWeaponButtonBase : public tValueBtn
 public:
 	tWeaponButtonBase();
 	virtual ~tWeaponButtonBase();
+	// HYPOTHESIS: vftable slots, declared virtual without the ones before them, so these do not
+	// hold their slot positions.
+	virtual void vfunction57( int index, float value );
+	virtual void vfunction59( float value );
+	virtual void vfunction60( bool state );
 
-	char field_17c_base[0x1fc - 0x17c];
+	char field_17c_base[0x1a4 - 0x17c];
+	// HYPOTHESIS: the array's length; 0x004d5706 indexes it and 0x004d5887 writes +0x1b8.
+	float field_1a4[5];
+	float field_1b8;
+	char field_1bc[0x1c4 - 0x1bc];
+	bool field_1c4;
+	char field_1c5[0x1d0 - 0x1c5];
+	int field_1d0;	// HYPOTHESIS: the type; 0x004d56e5 only tests it for 0
+	char field_1d4[0x1fc - 0x1d4];
 };
 
 class tA3WeaponButton : public tWeaponButtonBase
