@@ -13,6 +13,12 @@ tMissionProfile::tMissionInfo::tMissionInfo() :
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0053d5ab
+tMissionProfile::tMissionInfo::tMissionInfo( const fn_0053d60f_arg& source )
+{
+	fn_0053d60f( source );
+}
+
 // FUNCTION: STARFLEETOP 0x0053d60f
 void tMissionProfile::tMissionInfo::fn_0053d60f( const fn_0053d60f_arg& source )
 {
