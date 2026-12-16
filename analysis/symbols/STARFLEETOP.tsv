@@ -2477,7 +2477,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00444ce3	function	tLabSystem::scalar_deleting_destructor	tLabSystem				rtti
 0x00444cff	function	tExcessDamageSystem::tExcessDamageSystem	tExcessDamageSystem				rtti
 0x00444d81	function	fn_00444d81	tShipSystemsFighter	?vfunction21@tShipSystemsFighter@@UAE_N_N@Z	claim		vtable
-0x00444dfa	function	fn_00444dfa	tShipSystemsFighter				vtable
+0x00444dfa	function	fn_00444dfa	tShipSystemsFighter	?vfunction19@tShipSystemsFighter@@UAEXHD@Z	claim		vtable
 0x00444eef	function	fn_00444eef	tShipSystemsFighter				vtable
 0x00444fea	function	fn_00444fea	tShipSystemsFighter	?vfunction109@tShipSystemsFighter@@UAEMMH@Z	claim		vtable
 0x00445039	function	fn_00445039	tShipSystemsFighter	?vfunction110@tShipSystemsFighter@@UAEMHH@Z	claim		none

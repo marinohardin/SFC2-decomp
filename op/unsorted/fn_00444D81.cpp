@@ -10,6 +10,7 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tBaseWeapon.h"
+#include "unsorted/fn_0040ce21_type.h"
 
 extern tEntityMgr g_008e1060;
 
@@ -29,6 +30,48 @@ bool tShipSystemsFighter::vfunction21( bool param_1 )
         }
     }
     return false;
+}
+
+// HYPOTHESIS: the object the pointer at 0x0096908c names; tFleetEntry.cpp, tFleetPanel.cpp and
+// tSensorGroupSystem.cpp declare it in their own units. Slot 4 plays a named sound.
+class fn_0096908c_SoundObject
+{
+public:
+    virtual void vfunction1();
+    virtual void vfunction2();
+    virtual void vfunction3();
+    virtual void vfunction4();
+    virtual void vfunction5(const char* name, int param_2, const char* param_3, float param_4);
+};
+extern fn_0096908c_SoundObject* g_0096908c;
+extern const char g_sz0079cc70[];
+extern float g_00795bf0;
+
+// HYPOTHESIS: the object vfunction79 returns has a flag at +0x105 handed on inverted to
+// vfunction144; m6ec is the fighter's entity (slot 61 of a ship entity, fID at +0x1c). The
+// first parameter is not used; the second makes every weapon in slots 0x31..0x48 count, not
+// only those flagged at +0x136.
+// FUNCTION: STARFLEETOP 0x00444dfa
+void tShipSystemsFighter::vfunction19( int param_1, char param_2 )
+{
+    char* p = (char*)vfunction79();
+    if ( p != 0 )
+        vfunction144( p[0x105] == 0 );
+    for ( int i = 0x31; i < 0x49; i++ )
+    {
+        tBaseWeapon* weapon = ((tBaseWeapon**)m5c4)[i];
+        if ( weapon != 0 && ( param_2 || weapon->pad_136[0] ) && weapon->vfunction136( 0 ) == 0 )
+        {
+            ((tObject_0042496f*)m6ec)->vfunction61();
+            tID id = ((tEntity*)m6ec)->fID;
+            if ( gObject_008e1060.fn_00525081() == id )
+                g_0096908c->vfunction5( "WeaselWarning", 2, g_sz0079cc70, g_00795bf0 );
+            tObject_0043c0f2* object = (tObject_0043c0f2*)vfunction80();
+            if ( object != 0 )
+                object->fn_0043c0f2();
+        }
+    }
+    static fn_0040ce21_type marker( "WooshKa!" );
 }
 
 // HYPOTHESIS: a weapon range that the ship entity's cloak, if it has one, decides; m6ec is the

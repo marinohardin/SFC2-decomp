@@ -250,7 +250,7 @@ public:
     virtual void vfunction16();
     virtual bool vfunction17();
     virtual void vfunction18( bool param_1 );
-    virtual void vfunction19();
+    virtual void vfunction19( int param_1, char param_2 );
     virtual void vfunction20( int param_1 );
     virtual bool vfunction21( bool param_1 );
     virtual float vfunction22( float param_1 );
