@@ -7243,7 +7243,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f1da2	function	fn_004f1da2	tFx_ESGImpact				vtable
 0x004f1e81	function	fn_004f1e81	tFx_ESGImpact				vtable
 0x004f22ea	function	fn_004f22ea					none
-0x004f242a	function	tFx_ESGLance::tFx_ESGLance	tFx_ESGLance	??0tFx_ESGLance@@QAE@XZ	callers		rtti
+0x004f242a	function	tFx_ESGLance::tFx_ESGLance	tFx_ESGLance	??0tFx_ESGLance@@QAE@XZ	claim		rtti
 0x004f248a	function	fn_004f248a					none
 0x004f24df	function	fn_004f24df					none
 0x004f250b	function	fn_004f250b					none

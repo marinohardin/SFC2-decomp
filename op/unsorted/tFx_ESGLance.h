@@ -20,7 +20,7 @@ public:
 	tPoint3	field_20;
 	tPoint3	field_2c;
 	float	field_38;
-	float	field_3c;	// HYPOTHESIS: as tFx_Phaser's and tFx_TRBeam's (their constructors set 1.0)
+	long	field_3c;	// HYPOTHESIS: the type (the constructor stores an integer zero)
 };
 
 // HYPOTHESIS: RTTI's estimate (64 bytes); no allocation of the class has been read yet.
