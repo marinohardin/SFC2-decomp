@@ -8,6 +8,9 @@
 #include "unsorted/tTurnRateBar.h"
 #include "unsorted/tChargeRateBar.h"
 #include "unsorted/tAmbientLightBar.h"
+#include "unsorted/tNetMsg_kSetTurningAndFiringSpeed.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/fn_0090bed8_type.h"
 
 // HYPOTHESIS: slot 1 of a tValue<float> takes a float here (0x004c0409 pushes one), while
 // 0x0043e642 passes an int to the same slot; this view gives it a float.
@@ -23,6 +26,23 @@ void tTurnRateBar::vfunction49()
 {
 	tDragBar::vfunction49();
 	( (fn_004c0409_value *)&field_124 )->vfunction2( field_114 );
+}
+
+// HYPOTHESIS: the message's two fields are floats (the original copies them without __ftol)
+// and 0x00518603 is tAIECMOfficer's slot; both headers still say otherwise.
+// FUNCTION: STARFLEETOP 0x004c042c
+void tTurnRateBar::vfunction55( float value )
+{
+	float old = field_114;
+	vfunction51( value );
+	if ( field_114 != old && field_0x4 != 0 )
+	{
+		tNetMsg_kSetTurningAndFiringSpeed msg;
+		msg.field_0x4 = field_114;
+		msg.field_0x8 = g_0090bed8.fn_00518603();
+		gNetControl.mQueueMsg( &msg, 0x20, -1, 0.0 );
+		( (fn_004c0409_value *)&field_124 )->vfunction2( field_114 );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004c04b8
