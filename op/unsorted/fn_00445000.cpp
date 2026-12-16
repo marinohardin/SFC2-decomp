@@ -84,6 +84,25 @@ float tShipSystemsFighter::vfunction118()
     return m3c;
 }
 
+// HYPOTHESIS: +0x688 (m5c4 + 0xc4) holds 24 system pointers, as in tShipSystemsExt's same slot;
+// m40 becomes the sum over the active ones of slot 11 times slot 68.
+// FUNCTION: STARFLEETOP 0x004450e8
+void tShipSystemsFighter::vfunction119()
+{
+    m40 = 0.0f;
+    for ( int i = 0; i < 24; i++ )
+    {
+        tIndividualShipSystem* system = ((tIndividualShipSystem**)(m5c4 + 0xc4))[i];
+        if ( system != 0 )
+        {
+            if ( system->vfunction27() == true )
+            {
+                m40 += system->vfunction11() * system->vfunction68();
+            }
+        }
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x00445145
 float tShipSystemsFighter::vfunction120()
 {
