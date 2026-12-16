@@ -696,6 +696,38 @@ void tPhaserBank::vfunction39(float param_1)
     }
 }
 
+// FUNCTION: STARFLEETOP 0x004e3477
+bool tPhaserBank::vfunction134()
+{
+    // HYPOTHESIS: true when the bank can fire: enough charge for the type held in field_f8,
+    // and a bank whose recovery timer has run out.
+    int i = 0;
+    bool result = false;
+    if (!field_4c0 && vfunction106() > 0 && vfunction64())
+    {
+        if (field_2c->vfunction117() >= (field_f8 == 12 ? field_38 * 0.25f : field_38)
+            || field_2c->vfunction117() >= (field_f8 == 13 ? field_38 * 0.25f : field_38))
+        {
+            int n = vfunction106();
+            for (; i < n; i++)
+            {
+                if (field_f8 == 12 || field_f8 == 13)
+                {
+                    if (field_480[i * 4] < 1e-06)
+                        result = true;
+                    break;
+                }
+                if (field_470[i] < 1e-06)
+                {
+                    result = true;
+                    break;
+                }
+            }
+        }
+    }
+    return result;
+}
+
 // FUNCTION: STARFLEETOP 0x004e3572
 void tPhaserBank::vfunction65(char param_1)
 {
