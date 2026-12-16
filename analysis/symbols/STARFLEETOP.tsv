@@ -12569,8 +12569,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005aa2ee	function	fn_005aa2ee					none
 0x005aa2fa	function	fn_005aa2fa					none
 0x005aa306	function	tMemberCallback<nAsyncMapProcedures::tCharacterLoggedOn,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tCharacterLoggedOn,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tCharacterLoggedOn,nDataStore::tBuffer_const*>	??0tMemberCallback_tCharacterLoggedOn@@QAE@PAX@Z	callers		rtti
-0x005aa3d6	function	nAsyncMapProcedures::tCharacterLoggedOn::scalar_deleting_destructor	nAsyncMapProcedures::tCharacterLoggedOn				rtti
-0x005aa3f2	function	nAsyncMapProcedures::tCharacterLoggedOn::~tCharacterLoggedOn	nAsyncMapProcedures::tCharacterLoggedOn				rtti
+0x005aa3d6	function	nAsyncMapProcedures::tCharacterLoggedOn::scalar_deleting_destructor	nAsyncMapProcedures::tCharacterLoggedOn	??_GtCharacterLoggedOn@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005aa3f2	function	nAsyncMapProcedures::tCharacterLoggedOn::~tCharacterLoggedOn	nAsyncMapProcedures::tCharacterLoggedOn	??1tCharacterLoggedOn@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005aa434	function	fn_005aa434					none
 0x005aa525	function	fn_005aa525					none
 0x005aa5dd	function	tMemberCallback<nAsyncMapProcedures::tCorrectBaseAIBug,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tCorrectBaseAIBug,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tCorrectBaseAIBug,nDataStore::tBuffer_const*>	??0tMemberCallback_fn_005c195f@@QAE@PAVtMapRelayS@@PAX@Z	callers		rtti
