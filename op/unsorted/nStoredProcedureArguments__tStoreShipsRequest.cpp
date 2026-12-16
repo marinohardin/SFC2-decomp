@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tStoreShipsRequest.cpp
-// Functions: 0x0055a9f2 to 0x0055ab65, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/nStoredProcedureArguments__tStoreShipsRequest.h"
+
+namespace nStoredProcedureArguments
+{
+
+// HYPOTHESIS: the original's destructor is implicit and stores no vftable before the member
+// destructors; this explicit empty one adds that store.
+// FUNCTION: STARFLEETOP 0x0055aa3e
+// FUNCTION: STARFLEETOP 0x0055aa5a
+tStoreShipsRequest::~tStoreShipsRequest()
+{
+}
+
+}
