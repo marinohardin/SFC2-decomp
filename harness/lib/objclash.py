@@ -10,7 +10,8 @@
   clashing copies     an external function COMDAT that two objects define with different code
                       or different relocation targets, at least one of them a claimed function:
                       a linker keeps the first copy it sees, which may be the wrong one. Equal
-                      copies are fine.
+                      copies are fine. A target that is a label the compiler numbers per object
+                      (`$L9208`) is compared by where it points, not by its number.
 
   unclaimed originals an object defines a function out of line (not an inline or template
                       COMDAT) under a decorated symbol that the symbol table places at an address
@@ -148,9 +149,32 @@ def build_path_lines(objects, roots=(), allowed=()):
             if sym is None or (unit, sym) not in allowed]
 
 
+# a label the compiler numbers per object (`$L9208`, `$T58160`): two objects give the same place
+# different numbers, so such a target is compared by where it is, not by its name
+NUMBERED_LABEL = re.compile(r'^\$[A-Za-z]+\d+$')
+
+
+def _target(obj, idx, home):
+    """How a relocation against symbol `idx` is compared, from a function in section `home`: the
+    symbol's name, except a compiler-numbered static label defined in the object, which is
+    ('<label>', where, offset): where is 'this section' for a label in the function's own section
+    and otherwise the label's section name and bytes."""
+    sym = obj.symbols.get(idx)
+    if sym is None:
+        return idx
+    if (sym.storage != coff.SYM_CLASS_STATIC or sym.section <= 0
+            or not NUMBERED_LABEL.match(sym.name)):
+        return sym.name
+    if sym.section == home:
+        return ('<label>', 'this section', sym.value)
+    sec = obj.sections[sym.section]
+    return ('<label>', sec.name, bytes(sec.data), sym.value)
+
+
 def function_copies(obj):
-    """{symbol: (code bytes, [(offset, target symbol, type)], selection)} of the external
-    function symbols that `obj` defines in a COMDAT section of their own."""
+    """{symbol: (code bytes, [(offset, target, type)], selection)} of the external function
+    symbols that `obj` defines in a COMDAT section of their own. A target is the symbol's name,
+    or for a compiler-numbered label where it points (_target)."""
     out = {}
     for s in obj.symbols.values():
         if s.section <= 0 or s.storage != coff.SYM_CLASS_EXTERNAL or not s.is_function:
@@ -158,8 +182,7 @@ def function_copies(obj):
         sec = obj.sections[s.section]
         if sec.selection is None:
             continue
-        relocs = [(off, obj.symbols[idx].name if idx in obj.symbols else idx, typ)
-                  for off, idx, typ in sec.relocs]
+        relocs = [(off, _target(obj, idx, s.section), typ) for off, idx, typ in sec.relocs]
         out[s.name] = (bytes(sec.data), relocs, sec.selection)
     return out
 
