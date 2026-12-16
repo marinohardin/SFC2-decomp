@@ -109,8 +109,12 @@ public:
 	tEntity_DriftingSeeker();
 	// HYPOTHESIS: the entity kind, as in tEntity_Seeker; the drifting seeker answers 0xe.
 	virtual int vfunction18();
+	// Slot 71, the first this class adds (0x004205ad).
+	virtual void vfunction72();
 
-	char field_0x288[0x290 - 0x288];
+	// HYPOTHESIS: two floats; slot 71 scales them into the Z and Y turn angles (0x004205ad).
+	float field_0x288;
+	float field_0x28c;
 };
 
 typedef char tEntity_DriftingSeeker_size_is_0x290[ sizeof( tEntity_DriftingSeeker ) == 0x290 ? 1 : -1 ];
