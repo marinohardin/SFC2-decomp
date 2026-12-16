@@ -54,10 +54,10 @@ void tNetMsg_kClearPreviousStoresTrigger::fn_004422a5( int a, int b )
 // FUNCTION: STARFLEETOP 0x0044255f
 void fn_0044255f_Object::fn_0044255f( long a )
 {
-	// HYPOTHESIS: the original reads the delay through its address, as a reference does.
+	// HYPOTHESIS: the first statement reads the delay through a reference, the second reads the member.
 	long &delay = field_0x474;
 	field_0x480 = g_0083bb28 - delay + a;
-	field_0x47c = g_0083bb28 + delay;
+	field_0x47c = g_0083bb28 + field_0x474;
 }
 
 // FUNCTION: STARFLEETOP 0x00442a2d
