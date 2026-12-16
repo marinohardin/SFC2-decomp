@@ -8243,14 +8243,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051d8da	function	tCalculationInitData::tCalculationInitData	tCalculationInitData	??0tCalculationInitData@@QAE@H@Z	add		rtti
 0x0051d8f2	function	tCalculationInitData::scalar_deleting_destructor	tCalculationInitData				rtti
 0x0051d90e	function	tCalculationInitData::~tCalculationInitData	tCalculationInitData				rtti
-0x0051d919	function	tAICalculation::tAICalculation	tAICalculation				rtti
+0x0051d919	function	tAICalculation::tAICalculation	tAICalculation	??0tAICalculation@@QAE@DJ@Z	claim		rtti
 0x0051d969	function	tClientThread::~tClientThread	tClientThread	??1tClientThread@@UAE@XZ	claim		claim
 0x0051d970	function	tClientThread::mUnknown_04	tClientThread	?mUnknown_04@tClientThread@@UAEXXZ	claim		claim
 0x0051d975	function	tClientThread::mUnknown_08	tClientThread	?mUnknown_08@tClientThread@@UAEXXZ	claim		claim
 0x0051d97a	function	tClientThread::scalar_deleting_destructor	tClientThread	??_GtClientThread@@UAEPAXI@Z	claim		rtti
 0x0051d997	function	tAICalculation::scalar_deleting_destructor	tAICalculation	??_GtAICalculation@@UAEPAXI@Z	claim		rtti
 0x0051d9b3	function	tClientThread::~tClientThread	tClientThread	??1tAICalculation@@UAE@XZ	callers		rtti
-0x0051d9ba	function	fn_0051d9ba					none
+0x0051d9ba	function	fn_0051d9ba		?fn_0051d9ba@tAICalculation@@QAEXJ@Z	add		none
 0x0051d9ef	function	fn_0051d9ef		?fn_0051d9ef@fn_0051d9ef_Object@@QAEXXZ	claim		none
 0x0051d9f4	function	fn_0051d9f4		?fn_0051d9f4@fn_0051d9ef_Object@@QAE_NXZ	claim		none
 0x0051d9f8	function	tAICalculation::mUnknown_10	tAICalculation	?mUnknown_10@tAICalculation@@UAEXXZ	claim		claim

@@ -12,13 +12,13 @@ tClientThread::~tClientThread( void )
 // FUNCTION: STARFLEETOP 0x0051d970
 void tClientThread::mUnknown_04( void )
 {
-	// HYPOTHESIS: the byte at +4 belongs to a derived class; the base declares no member for it.
-	*( (char*)this + 4 ) = 0;
+
+	field_04 = false;
 }
 
 // FUNCTION: STARFLEETOP 0x0051d975
 void tClientThread::mUnknown_08( void )
 {
-	// HYPOTHESIS: the byte at +4 belongs to a derived class; the base declares no member for it.
-	*( (char*)this + 4 ) = 1;
+
+	field_04 = true;
 }
