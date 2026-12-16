@@ -35,6 +35,43 @@ bool tShuttleConvertToScatterPack::vfunction3()
 	return false;
 }
 
+// HYPOTHESIS: takes the drones one at a time from the fullest rack until six (or three, as
+// in vfunction3) are taken, then completes the conversion.
+// FUNCTION: STARFLEETOP 0x004aa524
+bool tShuttleConvertToScatterPack::vfunction4()
+{
+	if( vfunction3() )
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f( field_0c );
+		if( ship )
+		{
+			short taken = 0;
+			tBaseWeapon **weapons = (tBaseWeapon **)ship->field_0xad4->vfunction58();
+			for( ;; )
+			{
+				tDroneRack *best = 0;
+				for( short i = 0; i < 25; i++ )
+				{
+					tDroneRack *rack = dynamic_cast<tDroneRack *>( weapons[i] );
+					if( rack && ( !best || rack->field_480 - g_0083bb28 > best->field_480 - g_0083bb28 ) )
+						best = rack;
+				}
+				if( !best )
+					break;
+				short drones = best->field_480 - g_0083bb28;
+				if( !drones )
+					break;
+				taken++;
+				drones--;
+				best->field_480 = drones + g_0083bb28;
+				if( taken == ( best->field_470 == 1 ? 3 : 6 ) )
+					return tShuttleConversionBase::vfunction4();
+			}
+		}
+	}
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x004aa6a1
 // FUNCTION: STARFLEETOP 0x004aa6bd
 tShuttleConvertToScatterPack::~tShuttleConvertToScatterPack()
