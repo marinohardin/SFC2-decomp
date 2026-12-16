@@ -8463,8 +8463,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052473d	function	tCommandHelmMoveObject::tCommandHelmMoveObject	tCommandHelmMoveObject	??0tCommandHelmMoveObject@@QAE@HMMMH@Z	claim		claim
 0x00524772	function	fn_00524772	tCommandHelmMoveObject	?vfunction1@tCommandHelmMoveObject@@UAEHXZ	claim		none
 0x005247a9	function	tCommandHelmMoveObject::tCommandHelmMoveObject	tCommandHelmMoveObject	??0tCommandHelmMoveObject@@QAE@ABV0@@Z	claim		claim
-0x005247ee	function	tCommandHelmFireProbe::tCommandHelmFireProbe	tCommandHelmFireProbe				rtti
-0x0052480f	function	fn_0052480f	tCommandHelmFireProbe				vtable
+0x005247ee	function	tCommandHelmFireProbe::tCommandHelmFireProbe	tCommandHelmFireProbe	??0tCommandHelmFireProbe@@QAE@HH@Z	claim		rtti
+0x0052480f	function	fn_0052480f	tCommandHelmFireProbe	?vfunction1@tCommandHelmFireProbe@@UAEHXZ	claim		vtable
 0x0052486f	function	fn_0052486f		??0fn_0052486f_Owner@@QAE@XZ	claim		none
 0x00524875	function	fn_00524875		?fn_00524875@fn_0052486f_Owner@@QAE_NXZ	claim		none
 0x00524883	function	fn_00524883		?fn_00524883@fn_0052486f_Owner@@QAEXXZ	claim		none
