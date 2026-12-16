@@ -108,8 +108,6 @@ public:
 
 
 
-
-
 class tAIECMOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
 public:
@@ -152,6 +150,8 @@ class tAISeekingWeaponDefenseOfficer : public tAIOfficer, public tExtraEnergyReq
 {
 public:
 	tAISeekingWeaponDefenseOfficer(int aShipID);
+	virtual bool vfunction3();
+	virtual bool fn_005240fa(float amount);
 };
 class tAIHitAndRunOfficer : public tAITransportOfficer, public tExtraEnergyRequest
 {
