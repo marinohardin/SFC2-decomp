@@ -61,6 +61,20 @@ tDynamicAllocator* tDynamicAllocator::Instance()
   matched set, read by `harness/lib/deleting.py` for the manifest and the harness
   alike) says which annotation it is; the harness then claims the `??_G` / `??_E` that
   calls that destructor. If the unit does not emit it, the address cannot be claimed yet.
+  The destructor's own annotation stays in the stack: the body carries the original's symbol, so
+  leaving it unclaimed fails the whole-tree check. An empty destructor (`T::~T() {}`) that is not
+  exact is allowed only under an exact deleting destructor in the same stack, at 50% or more, with
+  a `// HYPOTHESIS:` line directly above the stack saying what differs
+  (`tools/lint_claims.py`, `empty-body`):
+
+  ```cpp
+  // HYPOTHESIS: the original stores no vftable before the member destructors.
+  // FUNCTION: STARFLEETOP 0x0055f602
+  // FUNCTION: STARFLEETOP 0x0055f61e
+  tMetaMessage::~tMetaMessage()
+  {
+  }
+  ```
 - An annotation may sit in a header (`.h`, `.inl`) when the original wrote the code there: on
   an `inline` out-of-class destructor definition, for the class's deleting destructor, or on a
   part binding inside a class body. A header is not a unit, so the claim is compiled in the unit

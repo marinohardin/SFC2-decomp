@@ -69,6 +69,13 @@ header). If the pair above says a partner is already exact, keep its annotation 
 pair compiling. If the compiler does not emit the deleting destructor from your definition, say
 so in your HANDOFF; do not fake it.
 
+When the real destructor's body is empty (`T::~T() {}`), the deleting destructor is exact and the
+destructor is not (VC6 adds or drops code around the empty body, a vftable store say), keep both
+annotations in the stack and write one `// HYPOTHESIS: <what differs>` line directly above it.
+The lint accepts that form when the destructor scores 50% or more. When the destructor has an
+address of its own, do not drop its annotation (the whole-tree check refuses an unclaimed body
+that carries the original's symbol) and do not put a `MATCH-ONLY` note in its place.
+
 The context pack after the rules (Ghidra's pseudo-C, the callees, the class declarations and an
 exact function nearby) and any notes from earlier attempts were gathered for you; start from
 them rather than searching for the same things again.
