@@ -5996,7 +5996,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004cebc2	function	fn_004cebc2					none
 0x004cedb0	function	fn_004cedb0					none
 0x004cf0c3	function	fn_004cf0c3	tMinMaxFloat	?vfunction5@tMinMaxFloat@@UAEXM@Z	claim		vtable
-0x004cf148	function	fn_004cf148	tMinMaxFloat				vtable
+0x004cf148	function	fn_004cf148	tMinMaxFloat	?vfunction4@tMinMaxFloat@@UAEXM@Z	claim		vtable
 0x004cf1cd	function	fn_004cf1cd	tMinMaxFloat				vtable
 0x004cf236	function	fn_004cf236	tMinMaxFloat				vtable
 0x004cf302	function	fn_004cf302	tMinMaxFloat	?vfunction7@tMinMaxFloat@@UAEXM@Z	claim		none
