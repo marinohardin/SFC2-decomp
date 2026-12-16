@@ -10258,7 +10258,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005553ec	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest	nStoredProcedureArguments::tKillCharactersRequest	??0tKillCharactersRequest@nStoredProcedureArguments@@QAE@XZ	claim		claim
 0x00555412	function	nStoredProcedureArguments::tKillCharactersRequest::scalar_deleting_destructor	nStoredProcedureArguments::tKillCharactersRequest				fid
 0x0055542e	function	nStoredProcedureArguments::tKillCharactersRequest::~tKillCharactersRequest	nStoredProcedureArguments::tKillCharactersRequest				fid
-0x00555463	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest	nStoredProcedureArguments::tKillCharactersRequest				rtti
+0x00555463	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest	nStoredProcedureArguments::tKillCharactersRequest	??0tKillCharactersRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@J@Z	claim		rtti
 0x005554c9	function	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest	nStoredProcedureArguments::tKillCharactersRequest				rtti
 0x00555541	function	fn_00555541					none
 0x00555575	function	fn_00555575					none

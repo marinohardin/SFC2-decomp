@@ -1,10 +1,17 @@
 #include "unsorted/nStoredProcedureArguments__tKillCharactersRequest.h"
+#include "unsorted/nSwitch__tAddress.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tPreparedMissions.h"
 
 // FUNCTION: STARFLEETOP 0x005553ec
 nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00555463
+nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
+	: tRequestWithResponse( replyAddress, param_2 )
 {
 }
 
