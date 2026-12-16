@@ -17,7 +17,8 @@ class tFlashButton : public tSFCPushBtn, public tFlasher
 {
 public:
 	tFlashButton();	// 0x004c9ef5
-	virtual ~tFlashButton();	// 0x004c9f9e; the deleting form is 0x004c9f3e
+	// No destructor is declared: the original's (0x004c9f9e) stores no vtable of this class, as
+	// only VC6's implicit one does. The deleting form is 0x004c9f3e.
 	// 0x004ca19e: tControl's slot 29 inline (field_74's 0x0067f400, then 0x0067d160), then
 	// tFlasher::fn_004ca1e5 with the tSpriteCntl at +0x140; shows the image it picks
 	// (0x006849d0).

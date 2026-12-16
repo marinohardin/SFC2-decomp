@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tFlashButton.cpp
-// Functions: 0x004c9ef5 to 0x004c9f3e, 2 in op/UNITS.tsv
+//	tFlashButton.cpp: tFlashButton's constructor and destructor unit.
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/tFlashButton.h"
+
+// The implicit destructor is compiled here, with the vtable the constructor (0x004c9ef5,
+// unclaimed) refers to. Its scalar deleting destructor (0x004c9f3e) is left unclaimed: there is no
+// destructor definition to stack the annotation on.
+tFlashButton::tFlashButton()
+{
+	field_40 |= 8;
+}
+
+// FUNCTION: STARFLEETOP 0x004c9f9e ??1tFlashButton@@UAE@XZ
