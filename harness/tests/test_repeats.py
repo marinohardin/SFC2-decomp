@@ -46,14 +46,14 @@ def test_the_first_error_line_is_kept_for_the_follow_up_file():
 
 def test_the_same_failure_twice_stops_the_address_and_lists_it_once(tmp_path):
     failures, listed = str(tmp_path / 'state' / 'f.tsv'), str(tmp_path / 'lists' / 'r.tsv')
-    assert repeats.note(failures, listed, ENTRY, REPORT_A, 'a.wholetree.txt', 'sonnet') == 'noted'
+    assert repeats.note(failures, listed, ENTRY, REPORT_A, 'a.wholetree.txt', 'sonnet') == []
     assert repeats.stopped(failures) == set()
     assert not os.path.exists(listed)
     # A different failure of the same address is not a repeat.
-    assert repeats.note(failures, listed, ENTRY, REPORT_B, 'b.wholetree.txt', 'opus') == 'noted'
+    assert repeats.note(failures, listed, ENTRY, REPORT_B, 'b.wholetree.txt', 'opus') == []
     assert repeats.stopped(failures) == set()
     assert repeats.note(failures, listed, ENTRY, REPORT_A_AGAIN, 'c.wholetree.txt', 'opus',
-                        now='2026-12-15T10:00:00Z') == 'stopped'
+                        now='2026-12-15T10:00:00Z') == ['0x00401020']
     assert repeats.stopped(failures) == {'0x00401020'}
     sig = repeats.signature(REPORT_A)
     assert open(listed).read() == (
@@ -63,12 +63,33 @@ def test_the_same_failure_twice_stops_the_address_and_lists_it_once(tmp_path):
         'table places it at 0x00401044, but no // FUNCTION: claim in this unit covers that '
         'address\n')
     # A third time: still stopped, still one row.
-    assert repeats.note(failures, listed, ENTRY, REPORT_A, 'd.wholetree.txt') == 'stopped'
+    assert repeats.note(failures, listed, ENTRY, REPORT_A, 'd.wholetree.txt') == ['0x00401020']
     assert len(open(listed).read().splitlines()) == 2
     # Another address with the same errors once is not stopped.
     other = {'address': '0x00402000', 'name': 'B'}
-    assert repeats.note(failures, listed, other, REPORT_A, 'e.wholetree.txt') == 'noted'
+    assert repeats.note(failures, listed, other, REPORT_A, 'e.wholetree.txt') == []
     assert repeats.stopped(failures) == {'0x00401020'}
+
+
+def test_a_group_is_noted_per_target_and_its_stopped_targets_are_logged_repeated(tmp_path):
+    state = tmp_path / 'state'
+    state.mkdir()
+    group = dict(address='0x00401000', name='A', model='sonnet',
+                 targets=[dict(address='0x00401000', name='A'), dict(address='0x00401010', name='B')],
+                 outcomes={'0x00401000': 'failed', '0x00401010': 'failed'})
+    lone = dict(address='0x00401010', name='B', model='opus')
+    entry, report = tmp_path / 'entry.json', tmp_path / 'x.wholetree.txt'
+    report.write_text(REPORT_B)
+    entry.write_text(json.dumps(lone))
+    assert _repeats(tmp_path, 'note', str(entry), str(report)).stdout == 'noted\n'
+    entry.write_text(json.dumps(group))
+    assert _repeats(tmp_path, 'note', str(entry), str(report)).stdout == 'stopped\n'
+    # B failed this way before on its own; A only now.
+    assert json.loads(entry.read_text())['outcomes'] == {'0x00401000': 'failed',
+                                                         '0x00401010': 'repeated'}
+    assert _repeats(tmp_path, 'stopped').stdout == '0x00401010\n'
+    rows = (tmp_path / 'lists' / 'lane-a' / 'wholetree_repeats.tsv').read_text().splitlines()
+    assert [r.split('\t')[:4] for r in rows[1:]] == [['0x00401010', 'B', '2', 'sonnet']]
 
 
 def _env(tmp_path):

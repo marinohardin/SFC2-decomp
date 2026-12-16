@@ -91,6 +91,24 @@ def write(entry, outcome, before, after, out, verify, when='', directory=None):
     return path
 
 
+def write_group(entry, outcome, out, verify, when='', directory=None):
+    """A note for each target of a group (harness/lib/multi.py) that did not end exact, with
+    its own outcome and scores; the session's handoff is the group's, in every note."""
+    v = entry.get('verdicts') or {}
+    base = entry.get('baselines') or {}
+    outs = entry.get('outcomes') or {}
+    got = []
+    for t in entry['targets']:
+        a = t['address']
+        o = outs.get(a, outcome)
+        if o == 'exact':
+            continue
+        x = v.get(a) or {}
+        before = x.get('before', (base.get(a) or {}).get('score', 0.0))
+        got.append(write(t, o, before, x.get('score', before), out, verify, when, directory))
+    return got
+
+
 def latest(address, directory=None, count=SHOWN, limit=SHOWN_MAX):
     """The newest `count` notes on the function, newest last, within `limit` characters (older
     ones are dropped first, then the oldest kept one is cut). '' when there are none."""
@@ -115,6 +133,11 @@ def main(argv):
             return None
     if argv[:1] == ['write'] and len(argv) >= 7:
         entry = load(argv[1])
+        if len((entry or {}).get('targets') or []) > 1:
+            for path in write_group(entry, argv[2], load(argv[5]), load(argv[6]),
+                                    argv[7] if len(argv) > 7 else ''):
+                print(path)
+            return 0
         print(write(entry, argv[2], argv[3], argv[4], load(argv[5]), load(argv[6]),
                     argv[7] if len(argv) > 7 else ''))
         return 0

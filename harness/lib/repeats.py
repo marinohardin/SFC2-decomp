@@ -12,7 +12,9 @@ retried 13 times this way. So each such failure is noted for the run (harness/RE
   (paths.WHOLETREE_FAILURES). When the address has failed before in this run with the same
   normalised errors, it is stopped: listed in the lane's wholetree_repeats.tsv beside
   difficult_functions.tsv (paths.REPEATS), with the first error, for a person to look at, and
-  `note` prints `stopped`. Otherwise it prints `noted`.
+  `note` prints `stopped`. Otherwise it prints `noted`. A group of small functions (one session,
+  several targets: harness/lib/multi.py) is noted for each target, and a stopped target's saved
+  outcome becomes `repeated`.
 - `stopped` lists the addresses stopped in this run; `queue.py next` skips them, and loop.sh logs
   the stopping round as `repeated`, which is not a counted attempt, so the address is neither
   sent to the revisit list nor given a costlier model.
@@ -31,7 +33,7 @@ import re
 import sys
 import time
 
-from harness.lib import paths, workqueue
+from harness.lib import multi, paths, workqueue
 
 FAILURE_FIELDS = ['address', 'signature', 'report']
 REPEAT_FIELDS = ['address', 'name', 'failures', 'last_model', 'listed', 'signature', 'error']
@@ -80,22 +82,27 @@ def _read(path, fields):
 
 def note(failures, repeats, entry, text, report_name='', model='', now=None):
     """Note in the run's file `failures` one whole-tree failure of `entry` (a queue entry:
-    address, name) whose report, the file `report_name`, reads `text`. Returns 'stopped' when the
-    address failed the same way before in this run (and lists it in `repeats`, once), else
-    'noted'."""
-    a = entry['address']
+    address, name; for a group of small functions, each of its targets) whose report, the file
+    `report_name`, reads `text`. Returns the addresses that failed the same way before in this
+    run, each listed in `repeats` once: stopped. An empty list: only noted."""
     sig = signature(text)
-    before = [r for r in _read(failures, FAILURE_FIELDS) if r['address'] == a]
-    workqueue.append_tsv(failures, FAILURE_FIELDS,
-                         dict(address=a, signature=sig, report=os.path.basename(report_name)))
-    if not any(r['signature'] == sig for r in before):
-        return 'noted'
-    workqueue.append_tsv_once(repeats, REPEAT_FIELDS, 'address', dict(
-        address=a, name=entry.get('name', ''),
-        failures=1 + sum(1 for r in before if r['signature'] == sig), last_model=model,
-        listed=now or time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), signature=sig,
-        error=first_error(text).replace('\t', ' ')))
-    return 'stopped'
+    seen = _read(failures, FAILURE_FIELDS)
+    names = {t['address']: t.get('name', '') for t in entry.get('targets') or []
+             if isinstance(t, dict)}
+    names.setdefault(entry['address'], entry.get('name', ''))
+    out = []
+    for a in multi.addresses(entry):
+        twice = sum(1 for r in seen if r['address'] == a and r['signature'] == sig)
+        workqueue.append_tsv(failures, FAILURE_FIELDS,
+                             dict(address=a, signature=sig, report=os.path.basename(report_name)))
+        if not twice:
+            continue
+        workqueue.append_tsv_once(repeats, REPEAT_FIELDS, 'address', dict(
+            address=a, name=names.get(a, ''), failures=1 + twice, last_model=model,
+            listed=now or time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), signature=sig,
+            error=first_error(text).replace('\t', ' ')))
+        out.append(a)
+    return out
 
 
 def stopped(failures):
@@ -133,8 +140,13 @@ def main(argv):
     except (OSError, ValueError) as e:
         print(f'ERROR {e}', file=sys.stderr)
         return 2
-    print(note(paths.WHOLETREE_FAILURES, paths.REPEATS, entry, text, args[1],
-               args[2] if len(args) > 2 else entry.get('model', '')))
+    got = note(paths.WHOLETREE_FAILURES, paths.REPEATS, entry, text, args[1],
+               args[2] if len(args) > 2 else entry.get('model', ''))
+    if got and multi.is_group(entry):
+        # A group's rows are logged from the outcomes saved in its entry (loopio outcome).
+        entry['outcomes'] = dict(entry.get('outcomes') or {}, **{a: 'repeated' for a in got})
+        multi.save(args[0], entry)
+    print('stopped' if got else 'noted')
     return 0
 
 

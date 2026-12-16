@@ -1,7 +1,7 @@
 """Keeps the symbol table current after a function session improved (harness/loop.sh), by the
 tool and never by the model. Run before the loop commits the round:
 
-    python3 -m harness.lib.symsync <build-and-verify --json output> <address>
+    python3 -m harness.lib.symsync <build-and-verify --json output> <address>...
 
 1. The claims of the units the session's run rebuilt: `tools/symbols.py claim --results`, so each
    row of a claimed function carries the symbol the unit compiled now (evidence `claim`).
@@ -149,10 +149,11 @@ def scratch_check():
 def main(argv):
     if argv == ['--scratch']:
         return scratch_check()
-    if len(argv) != 2:
+    if len(argv) < 2:
         print(__doc__)
         return 2
-    lines = sync(argv[0], argv[1])
+    # Several addresses: a group of small functions (harness/lib/multi.py), one sync each.
+    lines = [x for a in argv[1:] for x in sync(argv[0], a)]
     for line in lines:
         print(line)
     return 1 if any(x.startswith('ERROR') for x in lines) else 0
