@@ -13762,7 +13762,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d4a4f	function	tServerStats::scalar_deleting_destructor	tServerStats	??_GtServerStats@@UAEPAXI@Z	claim		rtti
 0x005d4a6b	function	tServerStats::~tServerStats	tServerStats	??1tServerStats@@UAE@XZ	claim		claim
 0x005d4a81	function	fn_005d4a81					none
-0x005d4ac6	function	tServerWatchdog::tServerWatchdog	tServerWatchdog				rtti
+0x005d4ac6	function	tServerWatchdog::tServerWatchdog	tServerWatchdog	??0tServerWatchdog@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVtUniqueName@nSwitch@@@Z	claim		rtti
 0x005d4b34	function	tServerWatchdog::scalar_deleting_destructor	tServerWatchdog	??_GtServerWatchdog@@UAEPAXI@Z	claim		rtti
 0x005d4b50	function	tServerWatchdog::~tServerWatchdog	tServerWatchdog	??1tServerWatchdog@@UAE@XZ	claim		claim
 0x005d4ba5	function	fn_005d4ba5	tServerWatchdog				vtable
@@ -21050,7 +21050,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0071d3e0	function	fn_0071d3e0					none
 0x0071d3f0	function	nSwitch::tCreateHandler::tCreateHandler	nSwitch::tCreateHandler	??0tCreateHandler@nSwitch@@QAE@XZ	add		rtti
 0x0071d410	function	nSwitch::tCreateHandler::scalar_deleting_destructor	nSwitch::tCreateHandler				rtti
-0x0071d430	function	nSwitch::tCreateHandler::tCreateHandler	nSwitch::tCreateHandler				rtti
+0x0071d430	function	nSwitch::tCreateHandler::tCreateHandler	nSwitch::tCreateHandler	??0tCreateHandler@nSwitch@@QAE@ABVtUniqueName@1@@Z	add		rtti
 0x0071d450	function	nSwitch::tCreateHandler::~tCreateHandler	nSwitch::tCreateHandler	??1tCreateHandler@nSwitch@@UAE@XZ	callers		rtti
 0x0071d460	function	fn_0071d460	nSwitch::tCreateHandler				vtable
 0x0071d510	function	fn_0071d510					none

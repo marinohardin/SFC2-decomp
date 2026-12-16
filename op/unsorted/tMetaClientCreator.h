@@ -5,12 +5,17 @@
 
 namespace nSwitch {
 
+class tUniqueName;
+
 // HYPOTHESIS: only the constructor (0x0071d3f0), the virtual destructor (0x0071d450) and the size
 // (0x34 bytes, from the offset of the string member that tMetaClientCreator's destructor destroys)
 // are known.
 class tCreateHandler {
 public:
     tCreateHandler();
+    // HYPOTHESIS: 0x0071d430, which tServerWatchdog's constructor calls with the name it also
+    // copies into its own member.
+    tCreateHandler(const tUniqueName &name);
     virtual ~tCreateHandler();
 
     char m_0x04[0x30];
