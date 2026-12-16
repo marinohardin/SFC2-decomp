@@ -9303,7 +9303,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00540bdf	function	fn_00540bdf					none
 0x00540beb	function	fn_00540beb					none
 0x00540bf7	function	fn_00540bf7	tPreparedMissions				vtable
-0x00540bff	function	tTeamInfo::tTeamInfo	tTeamInfo				rtti
+0x00540bff	function	tTeamInfo::tTeamInfo	tTeamInfo	??0tTeamInfo@@QAE@XZ	claim		rtti
 0x00540c76	function	tTeamSlot::tTeamSlot	tTeamSlot				rtti
 0x00540cc1	function	fn_00540cc1	tTeamInfo				vtable
 0x00540d38	function	fn_00540d38	tTeamInfo				vtable
