@@ -73,6 +73,34 @@ bool tShuttleConvertToScatterPack::vfunction4()
 	return false;
 }
 
+// HYPOTHESIS: undoing the conversion puts the drones (three or six, as in vfunction3) back
+// into the first drone rack.
+// FUNCTION: STARFLEETOP 0x004aa60f
+void tShuttleConvertToScatterPack::vfunction5()
+{
+	if( !field_14 )
+	{
+		tShuttleConversionBase::vfunction5();
+		tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f( field_0c );
+		if( ship )
+		{
+			tBaseWeapon **weapons = (tBaseWeapon **)ship->field_0xad4->vfunction58();
+			for( short i = 0; i < 25; i++ )
+			{
+				tDroneRack *rack = dynamic_cast<tDroneRack *>( weapons[i] );
+				if( rack )
+				{
+					short drones = rack->field_480 - g_0083bb28;
+					short need = rack->field_470 == 1 ? 3 : 6;
+					drones += need;
+					rack->field_480 = drones + g_0083bb28;
+					return;
+				}
+			}
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004aa6a1
 // FUNCTION: STARFLEETOP 0x004aa6bd
 tShuttleConvertToScatterPack::~tShuttleConvertToScatterPack()
