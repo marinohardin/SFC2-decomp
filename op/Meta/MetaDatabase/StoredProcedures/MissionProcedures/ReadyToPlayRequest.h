@@ -23,6 +23,7 @@ namespace nStoredProcedureArguments { class tReadyToPlayRequest : public nSwitch
 		class tResponse;
 
 		tReadyToPlayRequest();
+		tReadyToPlayRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, int32u a, const std::vector< nDatabase::tID >& b );
 
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );
