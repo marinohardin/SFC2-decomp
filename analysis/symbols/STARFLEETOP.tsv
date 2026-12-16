@@ -13578,7 +13578,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cf318	function	tMessengerWatchdog::~tMessengerWatchdog	tMessengerWatchdog				rtti
 0x005cf323	function	fn_005cf323	tMessengerWatchdog				vtable
 0x005cf379	function	tMetaMessage::tMetaMessage	tMetaMessage				rtti
-0x005cf3ca	function	tMetaMessage::tMetaMessage	tMetaMessage				rtti
+0x005cf3ca	function	tMetaMessage::tMetaMessage	tMetaMessage	??0tMetaMessage@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVtID@nDatabase@@JJ@Z	claim		rtti
 0x005cf44d	function	fn_005cf44d	tMetaMessage	?StreamOut@tMetaMessage@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x005cf473	function	fn_005cf473	tMetaMessage	?StreamIn@tMetaMessage@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x005cf49a	function	fn_005cf49a					none

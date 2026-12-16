@@ -21,6 +21,8 @@ class tMetaMessage : public nDataStore::tStreamable
 public:
 	tMetaMessage();
 	tMetaMessage( const tMetaMessage& other );
+	// HYPOTHESIS: the fourth argument (ret 0x10) is never read; its type is not known.
+	tMetaMessage( const std::string& text, const nDatabase::tID& id, int32 value, int32 unused );
 	virtual ~tMetaMessage();
 
 	// Both stream the string at +0x0c (the out-of-line string operators 0x0042a116 and
