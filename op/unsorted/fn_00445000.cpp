@@ -161,6 +161,14 @@ bool tShipSystemsFighter::vfunction17()
     return false;
 }
 
+// FUNCTION: STARFLEETOP 0x004453f0
+void tShipSystemsFighter::vfunction141( int param_1 )
+{
+    m7e4.vfunction4( param_1 );
+    m778.vfunction4( param_1 );
+    m44.vfunction28( param_1 );
+}
+
 // FUNCTION: STARFLEETOP 0x0044543a
 int tShipSystemsFighter::vfunction149( int param_1 )
 {

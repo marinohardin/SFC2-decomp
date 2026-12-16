@@ -269,7 +269,7 @@ public:
     virtual float vfunction135();
     virtual float vfunction136();
     virtual tMinMaxFloat* vfunction137();
-    virtual void vfunction141();
+    virtual void vfunction141( int param_1 );
     virtual int vfunction142();
     virtual char vfunction143();
     virtual void vfunction144( char param_1 );

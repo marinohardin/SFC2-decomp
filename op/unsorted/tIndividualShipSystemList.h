@@ -43,7 +43,7 @@ public:
     virtual unsigned int vfunction25(int param_1, unsigned int param_2, unsigned int param_3);
     virtual void vfunction26(int param_1, unsigned int param_2);
     virtual class tIndividualShipSystem* vfunction27(int param_1, int param_2, class tIndividualShipSystem* param_3);
-    virtual void vfunction28();
+    virtual void vfunction28(int param_1);	// +0x70; 0x004453f0 passes one int
     virtual void vfunction29();
     virtual void vfunction30();
     // HYPOTHESIS: slot 31 (0x00454291) reads one of three float members, picked by its argument.

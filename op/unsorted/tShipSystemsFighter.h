@@ -154,7 +154,7 @@ public:
     virtual float vfunction138();
     virtual int vfunction139();
     virtual int vfunction140();
-    virtual void vfunction141();
+    virtual void vfunction141( int param_1 );
     virtual int vfunction142();
     virtual char vfunction143();
     virtual void vfunction144( char param_1 );

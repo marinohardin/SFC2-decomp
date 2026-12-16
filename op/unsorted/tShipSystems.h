@@ -163,7 +163,7 @@ public:
     virtual float vfunction138() = 0;
     virtual int vfunction139() = 0;
     virtual int vfunction140() = 0;
-    virtual void vfunction141() = 0;
+    virtual void vfunction141( int param_1 ) = 0;
     virtual int vfunction142() = 0;
     virtual char vfunction143() = 0;
     virtual void vfunction144( char param_1 ) = 0;
