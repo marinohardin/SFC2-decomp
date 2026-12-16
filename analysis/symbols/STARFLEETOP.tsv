@@ -12830,7 +12830,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b50ca	function	fn_005b50ca					none
 0x005b50e0	function	fn_005b50e0					none
 0x005b5136	function	fn_005b5136					none
-0x005b5190	function	tDataFactory::tDataFactory	tDataFactory				rtti
+0x005b5190	function	tDataFactory::tDataFactory	tDataFactory	??0tDataFactory@@QAE@PBD@Z	claim		rtti
 0x005b51fd	function	fn_005b51fd	tGFItem				vtable
 0x005b5201	function	tGFItem::GetNextSection	tGFItem	?GetNextSection@tGFItem@@UAEPAVtGFSection@@XZ	claim		claim
 0x005b5209	function	tGFItem::GetNextEntry	tGFItem	?GetNextEntry@tGFItem@@UAEPAVtGFEntry@@XZ	claim		claim
@@ -12839,7 +12839,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b5221	function	fn_005b5221	tGFSection	?vfunction20@tGFSection@@UAE_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
 0x005b5270	function	fn_005b5270	tGFSection	?vfunction21@tGFSection@@UAE_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
 0x005b52bf	function	tDataFactory::scalar_deleting_destructor	tDataFactory	??_GtDataFactory@@UAEPAXI@Z	claim		rtti
-0x005b52db	function	fn_005b52db					none
+0x005b52db	function	fn_005b52db		?fn_005b52db@tDataFactory@@QAEXPBD@Z	add		none
 0x005b52fe	function	tDataFactory::~tDataFactory	tDataFactory	??1tDataFactory@@UAE@XZ	claim		claim
 0x005b5309	function	fn_005b5309	tDataFactory				vtable
 0x005b566b	function	fn_005b566b	tDataFactory				vtable
