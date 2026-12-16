@@ -6843,7 +6843,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e301e	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect	?fn_004e301e@tPhaserBank@@QAEXXZ	callers		rtti
 0x004e340e	function	fn_004e340e		?fn_004e340e@tPhaserBank@@QAEXXZ	callers		none
 0x004e3477	function	fn_004e3477	tPhaserBank				vtable
-0x004e3572	function	fn_004e3572	tPhaserBank				vtable
+0x004e3572	function	fn_004e3572	tPhaserBank	?vfunction65@tPhaserBank@@UAEXD@Z	claim		vtable
 0x004e3598	function	fn_004e3598					none
 0x004e39c1	function	fn_004e39c1		?fn_004e39c1@tPhaserBank@@QAEXXZ	callers		none
 0x004e3acd	function	fn_004e3acd	tPhaserBank				vtable

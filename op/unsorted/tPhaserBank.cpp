@@ -693,6 +693,15 @@ void tPhaserBank::vfunction39(float param_1)
     }
 }
 
+// FUNCTION: STARFLEETOP 0x004e3572
+void tPhaserBank::vfunction65(char param_1)
+{
+    if (param_1 == 13)
+        field_fc = 0;
+    else if (field_fc != 12)
+        field_fc = param_1;
+}
+
 // FUNCTION: STARFLEETOP 0x004e568c
 float tPhaserBank::vfunction70()
 {
