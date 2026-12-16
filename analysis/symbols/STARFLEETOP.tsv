@@ -5820,7 +5820,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c9fea	function	tSFCPushBtn::scalar_deleting_destructor	tSFCPushBtn				fid
 0x004ca006	function	tSFCPushBtn::~tSFCPushBtn	tSFCPushBtn	??1tSFCPushBtn@@UAE@XZ	claim		claim
 0x004ca03e	function	fn_004ca03e		?fn_004ca03e@@YAPAVtFlashVarButton@@XZ	claim		none
-0x004ca073	function	tFlashVarButton::tFlashVarButton	tFlashVarButton	??0tFlashVarButton@@QAE@XZ	callers		rtti
+0x004ca073	function	tFlashVarButton::tFlashVarButton	tFlashVarButton	??0tFlashVarButton@@QAE@XZ	claim		rtti
 0x004ca0bc	function	tFlashVarButton::scalar_deleting_destructor	tFlashVarButton	??_GtFlashVarButton@@UAEPAXI@Z	claim		rtti
 0x004ca0d8	function	tFlasher::~tFlasher	tFlasher	??1tFlashVarButton@@UAE@XZ	callers		rtti
 0x004ca0f1	function	fn_004ca0f1	tFlashVarButton				vtable
@@ -6325,7 +6325,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d4f20	function	fn_004d4f20					none
 0x004d4f43	function	fn_004d4f43	tSystemButton				vtable
 0x004d4fcb	function	fn_004d4fcb					none
-0x004d5000	function	tVariableBtn::tVariableBtn	tVariableBtn				rtti
+0x004d5000	function	tVariableBtn::tVariableBtn	tVariableBtn	??0tVariableBtn@@QAE@XZ	add		rtti
 0x004d503e	function	tSystemButton::tSystemButton	tSystemButton	??0tSystemButton@@QAE@XZ	add		rtti
 0x004d5068	function	tVariableBtn::scalar_deleting_destructor	tVariableBtn				rtti
 0x004d5084	function	fn_004d5084	tVariableBtn	?vfunction8@tVariableBtn@@UAEXPBUtRect@@@Z	claim		vtable
