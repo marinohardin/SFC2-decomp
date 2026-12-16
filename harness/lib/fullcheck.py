@@ -159,10 +159,11 @@ def decide(environ=None, files=None, units=None, readers=None):
 
 
 def registry_changed():
-    """True when harness/units.json differs from HEAD (or git cannot tell)."""
+    """True when harness/units.json differs from HEAD, or git cannot tell (it is outside the
+    repository, or git fails)."""
     rel = os.path.relpath(paths.UNITS, paths.REPO)
     if rel.startswith('..'):
-        return False
+        return True
     text = _git(['status', '--porcelain', '--', rel])
     return text is None or bool(text.strip())
 

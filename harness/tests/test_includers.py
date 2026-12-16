@@ -2,6 +2,8 @@
 round that changed headers (harness/lib/fullcheck.py `decide`). The units, headers and include
 folders are invented, in a scratch folder; nothing is compiled. Expected values are written out by
 hand."""
+import subprocess
+
 import pytest
 
 from harness.lib import fullcheck, includers, paths
@@ -175,3 +177,32 @@ def test_the_scan_is_kept_for_the_same_tree_and_done_again_for_another(tmp_path,
         assert includers.readers(['a/direct.h'], changed=['a/direct.h'], scanner=scanner) == \
             {'a/direct.h': ['a/one.cpp']}
     assert calls == [['a/direct.h'], ['a/direct.h']]
+
+
+def test_the_key_follows_head_the_changed_files_and_the_folders_outside(tmp_path, monkeypatch):
+    repo, extra = tmp_path / 'repo', tmp_path / 'extra'
+    (repo / 'op').mkdir(parents=True)
+    extra.mkdir()
+    (repo / 'op' / 'a.h').write_text('int a;\n')
+    (repo / 'units.json').write_text('{}\n')
+    (extra / 'sys.h').write_text('int s;\n')
+    monkeypatch.setattr(paths, 'UNITS', str(repo / 'units.json'))
+    for args in (['init', '-q'], ['add', '-A'],
+                 ['-c', 'user.name=T', '-c', 'user.email=t@example.invalid', 'commit', '-q',
+                  '-m', 'base']):
+        subprocess.run(['git', *args], cwd=repo, check=True, capture_output=True)
+
+    def key():
+        return includers.tree_key(['a.h'], src_root=str(repo / 'op'), environ={},
+                                  folders=[str(extra)])
+    first = key()
+    assert first and key() == first
+    (repo / 'op' / 'a.h').write_text('int a; int b;\n')
+    second = key()
+    assert second != first
+    (extra / 'new.h').write_text('')
+    third = key()
+    assert third != second
+    (extra / 'new.h').unlink()
+    assert key() == second
+    assert includers.tree_key(['a.h'], src_root=str(tmp_path), environ={}, folders=[]) is None

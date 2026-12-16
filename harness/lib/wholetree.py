@@ -214,7 +214,7 @@ def check(run=None, environ=None, verify_done=None, told=(), scope='auto', exact
     if fullcheck.mode(environ) == 'full':
         scope, why = 'full', 'HARNESS_WHOLETREE=full'
     elif verify_done:
-        scope = 'full'          # the loop's own --all, made before this call
+        scope, why = 'full', "the loop's own --all, made before this call"
     elif scope in ('auto', 'scoped'):
         # An explicit `scoped` (the loop, after `fullcheck scope`) asks again for the units to
         # score; should the answer now be full, the check is full.

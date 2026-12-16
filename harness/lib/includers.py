@@ -17,7 +17,8 @@ It cannot be trusted, and Untrusted is raised (the caller then runs the full che
     header of the source tree reached through a compiler header would be missed.
 
 The answer is kept in $HARNESS_STATE/include-scan.json under a key of HEAD, the content of every
-file the round changed under the source root, harness/units.json and the include environment, so
+file the round changed under the source root, harness/units.json, the include environment and
+the size and time of every file in the include folders outside the source root, so
 the loop's own check after the Stop hook's reads it instead of scanning again.
 
     python3 -m harness.lib.includers <header> [...]   prints each header's readers, paths
@@ -109,18 +110,53 @@ def _git(args, cwd):
     return p.stdout.strip() if p.returncode == 0 else None
 
 
-def tree_key(changed, src_root=None, environ=None):
+def outside_folders(cfg=None, src_root=None, environ=None, cl=None):
+    """The include folders outside the source root the scan may read: MSVC_EXTRA_INCLUDE, any
+    absolute /I of a profile that is not under the source root, and the compiler's own folder."""
+    cfg = cfg or source.load_units()
+    src_root = _real(src_root or paths.SRC_ROOT)
+    environ = os.environ if environ is None else environ
+    cl = cl or paths.HARNESS_CL
+    out = set()
+    for profile in cfg['profiles'].values():
+        for d in cache.include_dirs(source._flags(profile, src_root), environ):
+            if os.path.isabs(d):
+                out.add(_real(d))
+        fixed = cache.compiler_include_dir(cl, str(profile.get('compiler', '6.4')))
+        if fixed:
+            out.add(_real(fixed))
+    return sorted(d for d in out if d != src_root and not d.startswith(src_root + os.sep))
+
+
+def _stat_tree(h, folder):
+    """The path, size and modification time of every file under `folder`, into hash h: a header
+    there that changes, appears or goes changes the key without reading every file."""
+    for p in cache._tree(folder):
+        try:
+            st = os.stat(p)
+            h.update(f'{p}\0{st.st_size}\0{st.st_mtime_ns}\0'.encode())
+        except OSError:
+            h.update(f'{p}\0<missing>\0'.encode())
+
+
+def tree_key(changed, src_root=None, environ=None, folders=None):
     """A key for the tree the scan reads: HEAD, the content of every changed file (paths relative
-    to the source root), harness/units.json and the include environment. None without a HEAD."""
+    to the source root), harness/units.json, the include environment, and the size and time of
+    every file in the include folders outside the source root (`folders`, default
+    outside_folders()). None without a HEAD."""
     src_root = src_root or paths.SRC_ROOT
     environ = os.environ if environ is None else environ
     head = _git(['rev-parse', 'HEAD'], src_root)
     if not head:
         return None
     h = hashlib.sha256(f'includers {VERSION}\0{head}\0{_real(src_root)}\0'.encode())
-    for v in ('MSVC_EXTRA_INCLUDE', 'SFCOP_TOOLS', 'HARNESS_CL'):
+    for v in ('MSVC_EXTRA_INCLUDE', 'SFCOP_TOOLS', 'HARNESS_CL', 'HARNESS_COMPILER'):
         h.update(f'{v}={environ.get(v, "")}\0'.encode())
     cache._hash_files(h, [paths.UNITS] + [os.path.join(src_root, p) for p in sorted(changed)])
+    for folder in (outside_folders(src_root=src_root, environ=environ) if folders is None
+                   else folders):
+        h.update(f'folder {folder}\0'.encode())
+        _stat_tree(h, folder)
     return h.hexdigest()
 
 

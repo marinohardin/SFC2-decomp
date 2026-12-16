@@ -641,9 +641,10 @@ compiler's own include folder, whatever `#if` surrounds the line. A path the sea
 the one it finds counts as read, so a new header that would shadow another is caught. The scan
 reads about 4,400 files and takes about 6 s over all 3,626 units; its answer is kept in
 `$HARNESS_STATE/include-scan.json` under a key of HEAD, the content of every changed file under
-the source root, `harness/units.json` and the include environment, so the loop's own check reads
-what the Stop hook's found. `python3 -m harness.lib.includers <header> ...` prints a header's
-readers by hand.
+the source root, `harness/units.json`, the include environment and the size and modification
+time of every file in the include folders outside the source root (the compiler's own,
+`MSVC_EXTRA_INCLUDE`), so the loop's own check reads what the Stop hook's found.
+`python3 -m harness.lib.includers <header> ...` prints a header's readers by hand.
 
 The check is full instead when the scan cannot be trusted:
 
