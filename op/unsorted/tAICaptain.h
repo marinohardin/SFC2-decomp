@@ -209,6 +209,7 @@ class tAIShuttleOfficer : public tAIOfficer
 {
 public:
 	tAIShuttleOfficer(int aShipID);
+	virtual bool vfunction3(); // 0x0051b152
 };
 // HYPOTHESIS: layout unknown beyond the constructor; filled from the disassembly. The four arguments: a float kept at 0x3a30 and given to every officer, a value passed on to 0x0054814e, one the constructor does not use, and the ship ID.
 class tAICaptain : public tEntity
