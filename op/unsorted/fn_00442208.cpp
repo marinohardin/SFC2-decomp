@@ -1,3 +1,4 @@
+#include "unsorted/tNetMsg_kGetItemAmountFromStoresAtMark.h"
 #include "unsorted/tNetMsg_kClearPreviousStoresTrigger.h"
 #include "unsorted/tNetMsg_kSetItemInStores.h"
 #include "unsorted/tNetControl.h"
@@ -17,7 +18,24 @@ public:
 	long field_0x47c;
 	long field_0x480;
 };
-
+// FUNCTION: STARFLEETOP 0x00442208
+void tNetMsg_kGetItemAmountFromStoresAtMark::fn_00442208( int a, int b, float c, int d )
+{
+	if( field_0x4 == -1 && field_0x8 )
+		// HYPOTHESIS: field_0x8 points at an object whose ID sits at +0x1c.
+		field_0x4 = ((int *)field_0x8)[7];
+	if( g_008e1060.fn_004235fa( field_0x4 ) )
+		fn_00442b3b( a, b, (int)c, d );
+	else
+	{
+		tNetMsg_kGetItemAmountFromStoresAtMark msg;
+		msg.field_0x4 = a;
+		msg.field_0x8 = b;
+		msg.field_0xc = (unsigned char)c;
+		msg.field_0xd = (unsigned char)d;
+		gNetControl.mQueueMsg( &msg, 0x65, g_008e1060.fn_0042370f( field_0x4 ), field_0x4, -1.0 );
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x004422a5
 void tNetMsg_kClearPreviousStoresTrigger::fn_004422a5( int a, int b )

@@ -12,10 +12,16 @@
 struct tNetMsg_kGetItemAmountFromStoresAtMark: public tNetMsg
 {
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+	// HYPOTHESIS: the symbol table calls 0x00442208 the destructor, but it takes arguments;
+	// like tNetMsg_kClearPreviousStoresTrigger::fn_004422a5 it runs locally or sends the message on.
+	void fn_00442208( int a, int b, float c, int d );
+	void fn_00442b3b( int a, int b, int c, int d );
 
 	int field_0x4;
 	int field_0x8;
 	unsigned char field_0xc;
+	// HYPOTHESIS: 0x00442208 stores its fourth argument here; the map does not list it.
+	unsigned char field_0xd;
 };
 
 // The map ends at 0xd; the next 4-byte boundary is the object's size.
