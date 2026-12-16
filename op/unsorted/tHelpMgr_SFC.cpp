@@ -8,12 +8,17 @@
 #include "unsorted/tHelpMgr_SFC.h"
 
 // HYPOTHESIS: the two objects initialised here are of classes not recovered; each is only known
-// to have a second virtual, and the first one's returns a one-byte success flag.
+// by the virtuals called here, and the first one's second returns a one-byte success flag.
 class fn_00925370_Object
 {
 public:
 	virtual void vfunction1( void );
 	virtual unsigned char vfunction2( void );
+	virtual void vfunction3( void );
+	virtual void vfunction4( void );
+	virtual void vfunction5( void );
+	virtual void vfunction6( void );
+	virtual void vfunction7( void );
 };
 
 class fn_00925498_Object
@@ -33,11 +38,6 @@ extern fn_00925498_Object *g_p00925498;
 
 
 
-
-
-
-
-
 // FUNCTION: STARFLEETOP 0x004c4fbb
 unsigned char tHelpMgr_SFC::fn_004c4fbb( void )
 {
@@ -51,4 +51,22 @@ unsigned char tHelpMgr_SFC::fn_004c4fbb( void )
 
 	m8c = g_p008cc580->vfunction5( "Debug", "UIDebug", 0 );
 	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x004c502a
+void tHelpMgr_SFC::fn_004c502a( void )
+{
+	g_p00925370->vfunction4();
+}
+
+// FUNCTION: STARFLEETOP 0x004c5035
+void tHelpMgr_SFC::fn_004c5035( void )
+{
+	g_p00925370->vfunction7();
+}
+
+// FUNCTION: STARFLEETOP 0x004c5040
+unsigned char tHelpMgr_SFC::fn_004c5040( void )
+{
+	return m1c != 0;
 }
