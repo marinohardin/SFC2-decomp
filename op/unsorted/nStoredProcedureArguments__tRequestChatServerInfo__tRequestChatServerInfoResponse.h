@@ -13,7 +13,10 @@
 #include "Common/DateAndTime.h"
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/nChat__tServerInfo.h"
 
+#include <map>
 #include <string>
 
 namespace nStoredProcedureArguments
@@ -24,11 +27,10 @@ namespace nStoredProcedureArguments
 class tRequestChatServerInfo : public nSwitch::tRequestWithResponse
 {
 public:
-	// HYPOTHESIS: the base. RTTI gives nSwitch::tResponse; the response's StreamOut 0x0055dac5
-	// starts with a call to a body the exe shares with tDateAndTime::StreamOut, which the exact
-	// rebuild makes as a base call, so tDateAndTime stands in until tResponse declares its
-	// stream slots.
-	class tRequestChatServerInfoResponse : public tDateAndTime
+	// The base is nSwitch::tResponse (RTTI; the constructor calls 0x00716230). HYPOTHESIS:
+	// vfunction2 and vfunction3 are its StreamOut and StreamIn overrides; renaming them would
+	// change their recorded symbols.
+	class tRequestChatServerInfoResponse : public nSwitch::tResponse
 	{
 	public:
 		tRequestChatServerInfoResponse();
@@ -38,10 +40,11 @@ public:
 		virtual void vfunction3( nDataStore::tInput& input );
 
 	protected:
-		// HYPOTHESIS: a streamable sub-object of 0x50 bytes; its class is not known yet.
-		char f10[0x50];
+		nChat::tServerInfo f10;
 		std::string f60;
-		std::string f70;
+		// HYPOTHESIS: the key and value types; the constructor calls the _Tree::_Init the exe's
+		// map<int, int> uses (0x0055fd14).
+		std::map<int, int> f70;
 	};
 
 	// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are not
@@ -56,7 +59,7 @@ public:
 }
 
 typedef char nStoredProcedureArguments_tRequestChatServerInfo_size_is_0x18[ sizeof( nStoredProcedureArguments::tRequestChatServerInfo ) == 0x18 ? 1 : -1 ];
-// HYPOTHESIS: the response's size; no member streams after the second string.
-typedef char nStoredProcedureArguments_tRequestChatServerInfoResponse_size_is_0x80[ sizeof( nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse ) == 0x80 ? 1 : -1 ];
+// HYPOTHESIS: the response's size; no member streams after the map (0x14 bytes, op/xtree).
+typedef char nStoredProcedureArguments_tRequestChatServerInfoResponse_size_is_0x84[ sizeof( nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse ) == 0x84 ? 1 : -1 ];
 
 #endif

@@ -13355,7 +13355,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c87b4	function	nAsyncChatProcedures::tRequestServerInfo::scalar_deleting_destructor	nAsyncChatProcedures::tRequestServerInfo	??_GtRequestServerInfo@nAsyncChatProcedures@@UAEPAXI@Z	claim		rtti
 0x005c87d0	function	nAsyncChatProcedures::tRequestServerInfo::~tRequestServerInfo	nAsyncChatProcedures::tRequestServerInfo	??1tRequestServerInfo@nAsyncChatProcedures@@UAE@XZ	claim		claim
 0x005c87db	function	fn_005c87db					none
-0x005c88e8	function	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse::tRequestChatServerInfoResponse	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse				rtti
+0x005c88e8	function	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse::tRequestChatServerInfoResponse	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse	??0tRequestChatServerInfoResponse@tRequestChatServerInfo@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x005c8950	function	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse::~tRequestChatServerInfoResponse	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse				rtti
 0x005c89a2	function	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse::scalar_deleting_destructor	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse				rtti
 0x005c89be	function	nChat::tServerInfo::~tServerInfo	nChat::tServerInfo				rtti
@@ -13431,7 +13431,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cb0bd	function	fn_005cb0bd					none
 0x005cb126	function	fn_005cb126					none
 0x005cb18f	function	fn_005cb18f					none
-0x005cb219	function	nChat::tServerInfo::tServerInfo	nChat::tServerInfo				rtti
+0x005cb219	function	nChat::tServerInfo::tServerInfo	nChat::tServerInfo	??0tServerInfo@nChat@@QAE@XZ	add		rtti
 0x005cb291	function	nChat::tServerInfo::scalar_deleting_destructor	nChat::tServerInfo				rtti
 0x005cb2ad	function	fn_005cb2ad					none
 0x005cb32d	function	fn_005cb32d	nChat::tServerInfo				vtable
