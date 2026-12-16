@@ -91,7 +91,9 @@ class tAITransportOfficer : public tAIOfficer
 {
 public:
 	tAITransportOfficer(int aShipID);
-	char field_0x14[0x10];
+	virtual bool vfunction3();
+	// HYPOTHESIS: the types follow the constructor's stores; no use of them is known.
+	float field_0x14; int field_0x18; bool field_0x1c; bool field_0x1d; float field_0x20;
 };
 #include "tAIShieldReinforcementOfficer.h"
 // tAIShieldReinforcementOfficer is in tAIShieldReinforcementOfficer.h; empty lines keep the
