@@ -1,6 +1,22 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tPPDPanel.cpp
-// Functions: 0x00490100 to 0x00490194, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tPPDPanel.cpp: tPPDPanel.
+// Evidence:  the exe's RTTI name for the class (original file unknown)
+
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/tBaseWeapon.h"
+
+#include "unsorted/tPPDPanel.h"
+
+
+// FUNCTION: STARFLEETOP 0x0049152a
+void tPPDPanel::vfunction7()
+{
+	switch ( field_04->vfunction104() )
+	{
+	case 0:
+		fn_004d3340( "A6_Photon_Gauge_2" );
+	case 1:
+		fn_004d3340( "A6_Photon_Gauge_3" );
+	case 2:
+		fn_004d3340( "A6_Photon_Gauge_4" );
+	}
+}
