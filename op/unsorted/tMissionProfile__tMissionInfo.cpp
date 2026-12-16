@@ -6,6 +6,13 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
 
+// FUNCTION: STARFLEETOP 0x0053d530
+tMissionProfile::tMissionInfo::tMissionInfo() :
+	field_0c( 0 ),
+	field_30( -0.1f )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0053d60f
 void tMissionProfile::tMissionInfo::fn_0053d60f( const fn_0053d60f_arg& source )
 {
