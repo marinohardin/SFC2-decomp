@@ -14186,8 +14186,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e0242	function	fn_005e0242					none
 0x005e0275	function	fn_005e0275					none
 0x005e028e	function	nAsyncClientMapProcedures::tMoveResponse::tMoveResponse	nAsyncClientMapProcedures::tMoveResponse	??0tMoveResponse@nAsyncClientMapProcedures@@QAE@PAVfn_005e5bd7_class@@@Z	claim		claim
-0x005e0322	function	nAsyncClientMapProcedures::tMoveResponse::scalar_deleting_destructor	nAsyncClientMapProcedures::tMoveResponse				rtti
-0x005e033e	function	nAsyncClientMapProcedures::tMoveResponse::~tMoveResponse	nAsyncClientMapProcedures::tMoveResponse				rtti
+0x005e0322	function	nAsyncClientMapProcedures::tMoveResponse::scalar_deleting_destructor	nAsyncClientMapProcedures::tMoveResponse	??_GtMoveResponse@nAsyncClientMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005e033e	function	nAsyncClientMapProcedures::tMoveResponse::~tMoveResponse	nAsyncClientMapProcedures::tMoveResponse	??1tMoveResponse@nAsyncClientMapProcedures@@UAE@XZ	claim		rtti
 0x005e0349	function	fn_005e0349		?fn_005e0349@tMoveResponse@nAsyncClientMapProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	callers		none
 0x005e0403	function	fn_005e0403					none
 0x005e0436	function	fn_005e0436					none
