@@ -6,6 +6,16 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tShipSystemsExt.h"
+#include "unsorted/tObject_0040ce21.h"
+
+// HYPOTHESIS: the return type; the original only clears eax after deleting the object.
+// FUNCTION: STARFLEETOP 0x0044987a
+int tShipSystemsExt::vfunction1()
+{
+    static tObject_0040ce21 marker("Eeeekkk!");
+    delete this;
+    return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x004498bc
 void tShipSystemsExt::vfunction25( char* param_1 )
