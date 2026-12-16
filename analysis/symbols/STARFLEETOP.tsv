@@ -7201,7 +7201,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ee0d1	function	fn_004ee0d1		?fn_004ee0d1@tFx_Disruptor@@QAEXABVtMatrix@@PAVtView3D@@UtPoint3@@2@Z	add		none
 0x004ee864	function	fn_004ee864	tFx_Disruptor	?vfunction2@tFx_Disruptor@@UAEXPAX@Z	claim		vtable
 0x004ee92f	function	fn_004ee92f		?fn_004ee92f@@YAPAVtFx_Disruptor@@XZ	claim		none
-0x004ee98c	function	tFx_DisruptorMuzzleFlash::tFx_DisruptorMuzzleFlash	tFx_DisruptorMuzzleFlash				rtti
+0x004ee98c	function	tFx_DisruptorMuzzleFlash::tFx_DisruptorMuzzleFlash	tFx_DisruptorMuzzleFlash	??0tFx_DisruptorMuzzleFlash@@QAE@PAVtBmpSurf@@@Z	claim		rtti
 0x004eea01	function	fn_004eea01	tFx_DisruptorMuzzleFlash	?vfunction11@tFx_DisruptorMuzzleFlash@@UAEXXZ	claim		none
 0x004eea06	function	tFx_DisruptorMuzzleFlash::scalar_deleting_destructor	tFx_DisruptorMuzzleFlash	??_GtFx_DisruptorMuzzleFlash@@UAEPAXI@Z	claim		rtti
 0x004eea22	function	tFx_DisruptorMuzzleFlash::~tFx_DisruptorMuzzleFlash	tFx_DisruptorMuzzleFlash	??1tFx_DisruptorMuzzleFlash@@UAE@XZ	claim		claim
