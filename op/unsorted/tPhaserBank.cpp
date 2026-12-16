@@ -4,6 +4,9 @@
 #include "unsorted/fn_004e2b02_ship_type.h"
 #include "unsorted/fn_0090be9c_type.h"
 #include "unsorted/tPhaserBank.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: the stream archive helpers of the SDK's sfcstreams, called as
 // (value, stream, mode, field name); which sibling each address is has not been confirmed.
@@ -700,6 +703,37 @@ void tPhaserBank::vfunction65(char param_1)
         field_fc = 0;
     else if (field_fc != 12)
         field_fc = param_1;
+}
+
+// FUNCTION: STARFLEETOP 0x004e3acd
+int tPhaserBank::vfunction133()
+{
+    // HYPOTHESIS: returns 1 while the target is beyond the reach of the phaser type.
+    field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+    switch (field_f8)
+    {
+    default:
+        return 1;
+    case 11:
+        if (field_f4 > 1000.0f)
+            return 1;
+        break;
+    case 10:
+    case 12:
+        if (field_f4 > 150.0f)
+            return 1;
+        break;
+    case 9:
+    case 13:
+        if (field_f4 > 500.0f)
+            return 1;
+        break;
+    case 8:
+        if (field_f4 > 750.0f)
+            return 1;
+        break;
+    }
+    return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x004e568c
