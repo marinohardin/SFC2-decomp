@@ -62,9 +62,24 @@ void tTaskPrepareMatchedMission::fn_005822ae( tMetaLocationSpec& location, tMeta
 	}
 
 	location.fLocationObjectFlags = 0;
-	int32 starBase = hex.fn_0053a35c();
-	if( starBase == 1 || starBase == 2 || starBase == 4 || starBase == 8 || starBase == 16 )
-		location.fLocationObjectFlags |= 0x07c0;
+	switch( hex.fn_0053a35c() )
+	{
+		case 1:
+			location.fLocationObjectFlags |= 0x07c0;
+			break;
+		case 2:
+			location.fLocationObjectFlags |= 0x07c0;
+			break;
+		case 4:
+			location.fLocationObjectFlags |= 0x07c0;
+			break;
+		case 8:
+			location.fLocationObjectFlags |= 0x07c0;
+			break;
+		case 16:
+			location.fLocationObjectFlags |= 0x07c0;
+			break;
+	}
 
 	switch( hex.fn_0053a33c() )
 	{

@@ -13,6 +13,7 @@
 #define tServerWatchdog_h
 
 #include "unsorted/tMetaClientCreator.h"
+#include "unsorted/nSwitch__tUniqueName.h"
 
 class tServerWatchdog : public nSwitch::tCreateHandler
 {
@@ -25,25 +26,25 @@ public:
 	// returns its result; slot 3 stores that result at +0x6c.
 	virtual void*	vfunction2( void );
 	virtual void	vfunction3( void ) = 0;
-	// Slot 3 (0x005d4ba5): +0x6c = slot 1's result.
+	// Slot 3 (0x005d4ba5): +0x74 = slot 1's result.
 	virtual void	vfunction4( void );
-	// Slot 4 (0x005d4bb2): when +0x6c is set, logs "Shutting down" with the member at +0x3c,
-	// calls slot 0 of the object at +0x6c with the address of a flag, sleeps until it is set,
-	// clears +0x6c and logs "Shutdown complete".
+	// Slot 4 (0x005d4bb2): when +0x74 is set, logs "Shutting down" with the member at +0x44,
+	// calls slot 0 of the object at +0x74 with the address of a flag, sleeps until it is set,
+	// clears +0x74 and logs "Shutdown complete".
 	virtual void	vfunction5( void );
 	// Slots 5 and 6 (0x0058b23f, 0x00591768) return the addresses of +0x34 and +0x44.
 	virtual char*	vfunction6( void );
 	virtual char*	vfunction7( void );
-	// Slot 7 (0x005d4c2e): +0x6c != 0.
+	// Slot 7 (0x005d4c2e): +0x74 != 0.
 	virtual bool	vfunction8( void );
 
-	// HYPOTHESIS: the types from +0x34 to +0x6c are not recovered; +0x3c is what slot 4 logs.
-	char	field_34[0x3c - 0x34];
-	char	field_3c[0x44 - 0x3c];
-	char	field_44[0x6c - 0x44];
-	// HYPOTHESIS: an object whose slot 0 takes a pointer to a bool; slot 3 and slot 4 only.
-	void*	field_6c;
-	char	field_70[0x78 - 0x70];
+	// The destructor destroys a std::string at +0x34 and calls ~tUniqueName on +0x44. Slot 4 logs
+	// field_44.
+	// HYPOTHESIS: slot 3 and slot 4 use a pointer at +0x74 (an nSwitch::tDataHandler, whose slot 0
+	// takes a pointer to a bool). It lies inside field_44 as long as tUniqueName is declared 0x34
+	// bytes, which its header doubts.
+	std::string				field_34;
+	nSwitch::tUniqueName	field_44;
 };
 
 typedef char tServerWatchdog_size_is_0x78[sizeof(tServerWatchdog) == 0x78 ? 1 : -1];

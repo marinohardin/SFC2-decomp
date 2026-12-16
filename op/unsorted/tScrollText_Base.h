@@ -22,11 +22,17 @@ public:
 	// The pure slots take the signatures of tScrollText_SFC's overrides.
 	// Slot 1 (0x0050b3c8 in the derived class): empties the list of lines.
 	virtual void	vfunction2() = 0;
-	// HYPOTHESIS: slots 2 to 5 only hold their places; their signatures are not recovered.
+	// HYPOTHESIS: slots 2 to 4 only hold their places; their signatures are not recovered.
 	virtual void	vfunction3();
 	virtual void	vfunction4();
-	virtual void	vfunction5();
-	virtual void	vfunction6();
+	// Slot 4 (0x0050b1a0): adds element 'index' of a string group, after slot 12's repeat check
+	// when the delay is positive.
+	// HYPOTHESIS: the argument types, from the callees.
+	virtual void	vfunction5( char* group, long index, long param_3, float delay );
+	// Slot 5 (0x0050b11d): adds the text a string tag names, after slot 12's repeat check when
+	// the delay is positive.
+	// HYPOTHESIS: the argument types, from the callees.
+	virtual void	vfunction6( char* tag, long param_2, float delay );
 	// Slots 6 and 7 (0x0050b8c9, 0x0050b866): add a narrow or a wide string; both copy it into
 	// a new wide string and pass it on with the second argument.
 	// HYPOTHESIS: the second argument's type.
@@ -40,7 +46,7 @@ public:
 	// Slots 10 and 11 (0x0050b3dc, 0x0050b3f1): set the scroll speed and the delay derived from it.
 	virtual void	vfunction11( float param_1 ) = 0;
 	virtual void	vfunction12() = 0;
-	// Slot 12 (0x0050b227): formats the text ("%s (%d)" when the count is not negative) and
+	// Slot 12 (0x0050b227): formats the text ("%s-%d" when the count is not negative) and
 	// returns false when it repeats the last text within the delay, else records it.
 	// HYPOTHESIS: the argument types, from the format and the comparison.
 	virtual bool	vfunction13( float delay, const char* text, int count );

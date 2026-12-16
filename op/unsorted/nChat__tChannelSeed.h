@@ -24,15 +24,18 @@ typedef char tChannelSeed_size_is_0x14[sizeof(nChat::tChannelSeed) == 0x14 ? 1 :
 
 // Name and base from the exe's RTTI; its vtable 0x007b4530 replaces the one slot with
 // 0x005c8c3a. The constructor is 0x005c8bd4.
-// HYPOTHESIS: the constructor takes the name as the base's does, and the class adds no member;
-// neither is recovered (the class recovery's 0x18 bytes is not confirmed by any use).
+// The constructor (ret 8) passes its first string to the base and copies its second into a
+// std::string at +0x14, so the class is 0x24 bytes.
+// HYPOTHESIS: the second string is the decoration the override 0x005c8c3a adds to the name.
 namespace nChat { class tDecoratedChannelSeed : public tChannelSeed
 {
 public:
-    tDecoratedChannelSeed(const std::string& name);
+    tDecoratedChannelSeed(const std::string& name, const std::string& decoration);
     virtual std::string fn_005c8ab2();
+
+    std::string field_14;
 }; }
 
-typedef char tDecoratedChannelSeed_size_is_0x14[sizeof(nChat::tDecoratedChannelSeed) == 0x14 ? 1 : -1];
+typedef char tDecoratedChannelSeed_size_is_0x24[sizeof(nChat::tDecoratedChannelSeed) == 0x24 ? 1 : -1];
 
 #endif

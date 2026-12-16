@@ -38,6 +38,7 @@ struct fn_0053d60f_arg
 class tTeamInfo : public nDataStore::tStreamable
 {
 public:
+	tTeamInfo();
 	virtual ~tTeamInfo();
 
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
@@ -47,8 +48,9 @@ public:
 	// first.
 	bool field_0c;
 	// HYPOTHESIS: the three words' types. StreamOut writes each through 0x00535919 and StreamIn
-	// reads each through 0x00535998, the 4-byte operators.
-	int32u field_10;
+	// reads each through 0x00535998, the 4-byte operators. The constructor (0x00540bff) zeroes
+	// +0x10 with fldz/fstp, so that one is a float.
+	float field_10;
 	int32u field_14;
 	int32u field_18;
 	tStrength field_1c;

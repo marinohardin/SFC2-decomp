@@ -1,4 +1,57 @@
 #include "unsorted/tScrollText_Base.h"
+#include "Tiger/tstring.h"
+#include "Tiger/tstringtag.h"
+#include <stdio.h>
+#include <string.h>
+
+// FUNCTION: STARFLEETOP 0x0050b11d
+void tScrollText_Base::vfunction6( char* tag, long param_2, float delay )
+{
+	if ( delay > 0.0f && !vfunction13( delay, tag, -1 ) )
+		return;
+
+	tStringTag stringTag( tag );
+	tString text( stringTag.mGetString() );
+	vfunction8( text.mWideStr(), param_2 );
+}
+
+// FUNCTION: STARFLEETOP 0x0050b1a0
+void tScrollText_Base::vfunction5( char* group, long index, long param_3, float delay )
+{
+	if ( delay > 0.0f && !vfunction13( delay, group, index ) )
+		return;
+
+	tStringGroupTag groupTag( group );
+	tString text( groupTag.mGetString( index ) );
+	vfunction8( text.mWideStr(), param_3 );
+}
+
+// HYPOTHESIS: the two text buffers and the time of the last text; they have no symbols.
+extern char g_00969090[];
+extern char g_00918738[];
+extern double g_00850b68;
+extern double g_0090bef0;
+void __cdecl fn_007364c0( char *aDest, const char *aSource );
+
+// FUNCTION: STARFLEETOP 0x0050b227
+bool tScrollText_Base::vfunction13( float delay, const char* text, int count )
+{
+	bool result = true;
+	if ( count >= 0 )
+		sprintf( g_00969090, "%s-%d", text, count );
+	else
+		fn_007364c0( g_00969090, text );
+
+	double now = g_0090bef0;
+	if ( stricmp( g_00918738, g_00969090 ) != 0 || delay + g_00850b68 <= now )
+	{
+		g_00850b68 = now;
+		fn_007364c0( g_00918738, g_00969090 );
+	}
+	else
+		result = false;
+	return result;
+}
 
 // FUNCTION: STARFLEETOP 0x0050b470
 // FUNCTION: STARFLEETOP 0x0050b469

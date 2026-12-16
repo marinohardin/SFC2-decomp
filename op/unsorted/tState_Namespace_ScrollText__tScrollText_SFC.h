@@ -32,6 +32,12 @@ namespace tState_Namespace_ScrollText { class tScrollText_SFC : public tScrollTe
 		virtual void	vfunction11( float param_1 );
 		virtual void	vfunction12();
 
+		// Slot 8 hands it the length, a copy of the string it allocated and its own second
+		// argument, with this in ecx.
+		// HYPOTHESIS: the types, and that it is a member of this class (the symbol table names
+		// none).
+		void	fn_0050b792( long length, unsigned short* text, long param_3 );
+
 		// HYPOTHESIS: the first line of a list; each line holds the next at +0x0, its height
 		// at +0xc and times at +0x18 and +0x20 (slot 8).
 		void*	field_04;
@@ -63,12 +69,10 @@ namespace tState_Namespace_ScrollText { class tScrollText_SFC : public tScrollTe
 		// set.
 		tBitmapFontEx*	field_40;
 
-		// 0x0050b4d9: unlinks the first line (+0x04, and +0x08 when it was the last) and frees
+		// 0x0050b4d9 unlinks the first line (+0x04, and +0x08 when it was the last) and frees
 		// it and the text it holds at +0x08. Slot 1 (0x0050b3c8) calls it until the list is
-		// empty, slot 8 once. HYPOTHESIS: a member of this class; the body lies among this
-		// class's functions, and the linker shares it with tState_Namespace_HUDText::
-		// tHUDText_SFC, whose declaration the symbol table names today.
-		void	fn_0050b4d9();
+		// empty, slot 8 once. The linker shares it with tState_Namespace_HUDText::tHUDText_SFC,
+		// which declares it (unsorted/tHUDText_SFC.h).
 	};
 }
 

@@ -21,6 +21,7 @@
 class tVerification : public nDataStore::tStreamable
 {
 public:
+	tVerification( const tVerification& other );
 	virtual ~tVerification();
 
 	// Both hand the member at +0x0c and the stream to one routine (0x005d1101 out, 0x005d115f in).
@@ -36,5 +37,10 @@ protected:
 };
 
 typedef char tVerification_size_is_0x424[sizeof(tVerification) == 0x424 ? 1 : -1];
+
+// Stream the map out and in; defined in unsorted/fn_005D1000.cpp's range.
+// HYPOTHESIS: the parameter types, from the two calls here.
+void fn_005d1101( nDataStore::tOutput& output, const std::map<int, int>& map );
+void fn_005d115f( nDataStore::tInput& input, std::map<int, int>& map );
 
 #endif

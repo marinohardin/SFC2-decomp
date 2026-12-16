@@ -20,6 +20,9 @@ class tMetaMessage : public nDataStore::tStreamable
 {
 public:
 	tMetaMessage();
+	tMetaMessage( const tMetaMessage& other );
+	// HYPOTHESIS: the fourth argument (ret 0x10) is never read; its type is not known.
+	tMetaMessage( const std::string& text, const nDatabase::tID& id, int32 value, int32 unused );
 	virtual ~tMetaMessage();
 
 	// Both stream the string at +0x0c (the out-of-line string operators 0x0042a116 and
@@ -35,9 +38,13 @@ public:
 	nDatabase::tID	field_1c;
 	// HYPOTHESIS: written as an unsigned long and read as a long.
 	int32			field_2c;
+	// HYPOTHESIS: two words the copy constructor (0x0055f567) copies after +0x2c; the streaming
+	// functions do not use them.
+	int32			field_30;
+	int32			field_34;
 };
 
-// 0x30 bytes: the word at +0x2c is the last member the streaming functions use.
-typedef char tMetaMessage_size_is_0x30[sizeof(tMetaMessage) == 0x30 ? 1 : -1];
+// 0x38 bytes: the copy constructor's last copied word is at +0x34.
+typedef char tMetaMessage_size_is_0x38[sizeof(tMetaMessage) == 0x38 ? 1 : -1];
 
 #endif

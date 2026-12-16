@@ -1,6 +1,36 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tServerWatchdog.cpp
-// Functions: 0x005d4ac6 to 0x005d4c2e, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tServerWatchdog.h"
+#include "Common/Log/LogStream.h"
+#include "Switch/DataHandler.h"
+
+#include <windows.h>
+
+// HYPOTHESIS: 0x00716040 writes an address to a stream, like an operator<<; not recovered.
+std::ostream& __cdecl fn_00716040( std::ostream& stream, int32u* address );
+
+// FUNCTION: STARFLEETOP 0x005d4b34
+// FUNCTION: STARFLEETOP 0x005d4b50
+tServerWatchdog::~tServerWatchdog()
+{
+	vfunction5();
+}
+
+// FUNCTION: STARFLEETOP 0x005d4bb2
+void tServerWatchdog::vfunction5()
+{
+	// HYPOTHESIS: the pointer at +0x74 lies inside field_44 as the header declares it, so that
+	// layout is not settled; the handler's slot 0 stores a pointer to a flag.
+	nSwitch::tDataHandler*& handler = *(nSwitch::tDataHandler**)( (char*)this + 0x74 );
+	if( handler )
+	{
+		int32u* address = (int32u*)&field_44;
+		fn_00716040( nLog::info << "Shutting down ", address ) << nLog::report;
+		bool done = false;
+		handler->fn_slot0( (int32u)&done );
+		while( !done )
+		{
+			Sleep( 500 );
+		}
+		handler = NULL;
+		fn_00716040( nLog::info << "Shutdown complete ", address ) << nLog::report;
+	}
+}
