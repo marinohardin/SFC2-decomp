@@ -6,6 +6,9 @@
 
 #include "unsorted/tFx_Base.h"
 
+// 0x004f819c (unsorted/fn_004F819C.cpp): the constructor calls it.
+void fn_004f819c();
+
 // 0x3c bytes (the factory 0x004f851f allocates that much); the constructor is 0x004f81e2. The
 // vftable overrides slots 1 and 11 (0x004f82c6, 0x004f823d); slot 0 is the deleting destructor
 // the effects without a destructor of their own share (0x004ed97d). Slot 11 stores its points
