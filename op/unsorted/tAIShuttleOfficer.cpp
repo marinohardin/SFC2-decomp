@@ -225,13 +225,9 @@ bool fn_0051b112(tObject_0042496f *aShip)
 
 // HYPOTHESIS: says whether the ship can use the officer, by what slot 89 (offset 0x160) of its
 // 0xad4 object returns.
-// HYPOTHESIS: the original returns a full 32-bit 1 or 0 here, unlike the other officers' bool; an
-// override of tAIOfficer's slot cannot differ from it in return type only, so it stays bool.
 // FUNCTION: STARFLEETOP 0x0051b152
 bool tAIShuttleOfficer::vfunction3()
 {
 	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
-	if (ship && ship->field_0xad4 && ship->field_0xad4->vfunction89())
-		return true;
-	return false;
+	return ship && ship->field_0xad4 && ship->field_0xad4->vfunction89();
 }
