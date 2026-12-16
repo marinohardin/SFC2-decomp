@@ -14375,7 +14375,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e46a9	function	tMetaMapSprite::tMetaMapSprite	tMetaMapSprite				rtti
 0x005e46ee	function	fn_005e46ee					none
 0x005e4777	function	fn_005e4777					none
-0x005e4783	function	fn_005e4783	tMetaMapSprite				vtable
+0x005e4783	function	fn_005e4783	tMetaMapSprite	?vfunction0@tMetaMapSprite@@UAEHH@Z	claim		vtable
 0x005e4789	function	tMetaMapNormalHex::tMetaMapNormalHex	tMetaMapNormalHex				rtti
 0x005e47d0	function	tMetaMapNormalHex::tMetaMapNormalHex	tMetaMapNormalHex	??0tMetaMapNormalHex@@QAE@VtID@nDatabase@@HABVtHexPoint@@ABUtPoint@@ABUfn_0053a6cc_map@@2@Z	callers		rtti
 0x005e4882	function	fn_005e4882					none

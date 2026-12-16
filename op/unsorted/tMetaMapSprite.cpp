@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tMetaMapSprite.cpp
-// Functions: 0x005e46a9 to 0x005e4783, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tMetaMapControl.h"
+
+// HYPOTHESIS: the argument, unread here, is the control's +0x1c8 that 0x005e3935 passes.
+// FUNCTION: STARFLEETOP 0x005e4783
+int tMetaMapSprite::vfunction0( int param_1 )
+{
+	return field_48;
+}
