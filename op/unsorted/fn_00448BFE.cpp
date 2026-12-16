@@ -112,6 +112,18 @@ void tShipSystemsExt::vfunction166( int param_1 )
     m950 = param_1;
 }
 
+// FUNCTION: STARFLEETOP 0x00448eb0
+void tShipSystemsExt::vfunction150( float param_1 )
+{
+    tIndividualShipSystemList* list = &m04;
+    if( param_1 == 1.0f )
+        list->vfunction34();
+    else
+        list->vfunction35( param_1 );
+    vfunction173();
+    vfunction177();
+}
+
 // FUNCTION: STARFLEETOP 0x00448ef5
 int tShipSystemsExt::vfunction151()
 {

@@ -172,7 +172,7 @@ public:
     virtual tIndividualShipSystemList* vfunction147() = 0;
     virtual int vfunction148( int param_1 ) = 0;
     virtual int vfunction149( int param_1 ) = 0;
-    virtual void vfunction150() = 0;
+    virtual void vfunction150( float param_1 ) = 0;
     virtual int vfunction151() = 0;	// 0x0044ab19 stores its result
     virtual int* vfunction152( int* param_1 ) = 0;
     virtual void vfunction153() = 0;
