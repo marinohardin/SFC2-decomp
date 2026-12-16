@@ -660,8 +660,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00411497	function	fn_00411497	tEntity_Astral_Hypermass				vtable
 0x004115ef	function	tEntity_Astral_WormHole::tEntity_Astral_WormHole	tEntity_Astral_WormHole				rtti
 0x0041163c	function	fn_0041163c	tEntity_Astral_WormHole	?vfunction18@tEntity_Astral_WormHole@@UAEHXZ	claim		none
-0x00411640	function	tEntity_Astral_WormHole::scalar_deleting_destructor	tEntity_Astral_WormHole				rtti
-0x0041165c	function	tEntity_Astral_WormHole::~tEntity_Astral_WormHole	tEntity_Astral_WormHole				rtti
+0x00411640	function	tEntity_Astral_WormHole::scalar_deleting_destructor	tEntity_Astral_WormHole	??_GtEntity_Astral_WormHole@@UAEPAXI@Z	claim		rtti
+0x0041165c	function	tEntity_Astral_WormHole::~tEntity_Astral_WormHole	tEntity_Astral_WormHole	??1tEntity_Astral_WormHole@@UAE@XZ	claim		rtti
 0x004116af	function	fn_004116af	tEntity_Astral_Hypermass	?vfunction3@tEntity_Astral_Hypermass@@UAEXXZ	claim		none
 0x004116cc	function	fn_004116cc	tEntity_Astral_WormHole				vtable
 0x00411790	function	fn_00411790	tPhysicalEntity	?vfunction41@tPhysicalEntity@@UAEXH@Z	claim		none
