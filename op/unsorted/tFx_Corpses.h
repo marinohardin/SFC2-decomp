@@ -22,9 +22,10 @@ public:
 
 	tPoint3	field_20;
 	float	field_2c;
+	tPoint3	field_30[60];	// the constructor (0x004ed8b7) fills 60 points from +0x30
 };
 
-// HYPOTHESIS: 0x30 bytes, as the classes that share its slot 11 are; its allocation is not read yet.
-typedef char tFx_Corpses_size_is_0x30[sizeof(tFx_Corpses) == 0x30 ? 1 : -1];
+// HYPOTHESIS: 0x300 bytes, the 60 points the constructor fills; its allocation is not read yet.
+typedef char tFx_Corpses_size_is_0x300[sizeof(tFx_Corpses) == 0x300 ? 1 : -1];
 
 #endif	// tFx_Corpses_h
