@@ -17,8 +17,8 @@ namespace nStoredProcedureArguments
 	class tRequestPlaceBase : public nDataStore::tStreamable
 	{
 	public:
-		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
-		// not recovered.
+		// 0x0055e4b2 takes no argument and leaves +0x2c unset; the other constructor's
+		// arguments are not recovered.
 		tRequestPlaceBase();
 		virtual ~tRequestPlaceBase();
 
