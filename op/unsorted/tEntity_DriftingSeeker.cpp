@@ -69,3 +69,17 @@ void tEntity_DriftingSeeker::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040ec13((tPoint2 *)&field_0x288, s, mode, "fDriftVector");
 	fn_0040e691(s);
 }
+
+// FUNCTION: STARFLEETOP 0x004209da
+void tEntity_DriftingSeeker::vfunction22(unsigned aIndex, void *aRecord)
+{
+	if (aIndex < vfunction21())
+	{
+		int32 *record = (int32 *)aRecord;
+		record[0] = 5;
+		*(tPoint3 *)&record[4] = fCurrPos;
+		((float *)record)[10] = 5.0f;
+		// MATCH-ONLY: tEntity_Weapon.h does not yet declare the point at +0x220 (header request).
+		*(tPoint3 *)&record[7] = *(tPoint3 *)&field_0x1f8[0x28];
+	}
+}

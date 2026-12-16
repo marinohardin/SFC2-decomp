@@ -110,6 +110,7 @@ public:
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 	// HYPOTHESIS: the entity kind, as in tEntity_Seeker; the drifting seeker answers 0xe.
 	virtual int vfunction18();
+	virtual void vfunction22(unsigned aIndex, void *aRecord);
 	// Slot 71, the first this class adds (0x004205ad).
 	virtual void vfunction72();
 
