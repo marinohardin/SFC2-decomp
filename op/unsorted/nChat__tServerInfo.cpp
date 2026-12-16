@@ -9,6 +9,11 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+// FUNCTION: STARFLEETOP 0x005cb219
+nChat::tServerInfo::tServerInfo()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005cb32d
 void nChat::tServerInfo::StreamOut( nDataStore::tOutput& output ) const
 {

@@ -13431,7 +13431,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cb0bd	function	fn_005cb0bd					none
 0x005cb126	function	fn_005cb126					none
 0x005cb18f	function	fn_005cb18f					none
-0x005cb219	function	nChat::tServerInfo::tServerInfo	nChat::tServerInfo				rtti
+0x005cb219	function	nChat::tServerInfo::tServerInfo	nChat::tServerInfo	??0tServerInfo@nChat@@QAE@XZ	claim		rtti
 0x005cb291	function	nChat::tServerInfo::scalar_deleting_destructor	nChat::tServerInfo				rtti
 0x005cb2ad	function	fn_005cb2ad					none
 0x005cb32d	function	fn_005cb32d	nChat::tServerInfo	?StreamOut@tServerInfo@nChat@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
