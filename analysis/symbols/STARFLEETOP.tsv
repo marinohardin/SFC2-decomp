@@ -1317,10 +1317,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00427db2	function	tStoresState::tStoresState	tStoresState				rtti
 0x00427fb2	function	tOfficerList::tOfficerList	tOfficerList	??0tOfficerList@@QAE@ABV0@@Z	claim		claim
 0x0042801a	function	tShip::~tShip	tShip	??1tShip@@UAE@XZ	callers		rtti
-0x00428096	function	tOfficerList::~tOfficerList	tOfficerList				rtti
+0x00428096	function	tOfficerList::~tOfficerList	tOfficerList	??1tOfficerList@@UAE@XZ	claim		rtti
 0x004280d5	function	tStoresState::scalar_deleting_destructor	tStoresState	??_GtStoresState@@UAEPAXI@Z	claim		rtti
 0x004280f1	function	tStoresState::tMissileInfo::tMissileInfo	tStoresState::tMissileInfo				rtti
-0x00428190	function	tOfficerList::scalar_deleting_destructor	tOfficerList				rtti
+0x00428190	function	tOfficerList::scalar_deleting_destructor	tOfficerList	??_GtOfficerList@@UAEPAXI@Z	claim		rtti
 0x004281ac	function	tOfficer::tOfficer	tOfficer				rtti
 0x00428227	function	tOfficer::~tOfficer	tOfficer	??1tOfficer@@UAE@XZ	callers		rtti
 0x0042823d	function	tOfficer::scalar_deleting_destructor	tOfficer	??_GtOfficer@@UAEPAXI@Z	claim		rtti
