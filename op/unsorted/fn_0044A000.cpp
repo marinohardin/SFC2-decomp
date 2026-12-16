@@ -18,6 +18,15 @@ extern tEntityMgr g_008e1060;
 extern double g_00c7c148;
 extern float g_00799ed0;
 extern float g_00795620;
+extern float g_0079561c;
+
+// HYPOTHESIS: the engine group; only the two slots 0x0044abb8 reads are declared.
+class tEngineGroupSystem : public tIndividualShipSystem
+{
+public:
+    virtual float vfunction85();
+    virtual float vfunction86();
+};
 
 // FUNCTION: STARFLEETOP 0x0044a16c
 void tShipSystemsExt::vfunction15( tNetMsg_kUpdateInternals* msg )
@@ -259,4 +268,25 @@ void tShipSystemsExt::vfunction173()
         m9b8 = 1.0f;
     else
         m9b8 = 0.5f;
+}
+
+// FUNCTION: STARFLEETOP 0x0044abb8
+void tShipSystemsExt::vfunction177()
+{
+    tEngineGroupSystem* engines = dynamic_cast<tEngineGroupSystem*>( ((tIndividualShipSystem**)m584)[18] );
+    if ( engines != 0 )
+    {
+        float current = engines->vfunction85();
+        float full = engines->vfunction86();
+        // HYPOTHESIS: the original passes the float itself; tValue's slot 1 is declared with a long.
+        m918.vfunction2( current );
+        if ( full != g_0079561c )
+        {
+            tMinMaxFloat* value = &m8f4;
+            value->vfunction3( current / full );
+            return;
+        }
+    }
+    tMinMaxFloat* value = &m8f4;
+    value->vfunction3( g_00795620 );
 }
