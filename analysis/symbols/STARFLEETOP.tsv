@@ -1976,7 +1976,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00436449	function	fn_00436449		?mIsThisIndexValid@?$tSafeArray@VtClassTrackingInfo@@@@QAEEK@Z	claim		none
 0x004364b6	function	tBatterySystem::tBatterySystem	tBatterySystem	??0tBatterySystem@@QAE@HHPAUfn_004364b6_param3@@H@Z	claim		claim
 0x004365cd	function	tNotifier::tNotifier	tNotifier	??0tNotifier@@QAE@XZ	claim		rtti
-0x004365f6	function	tNotifier::scalar_deleting_destructor	tNotifier				rtti
+0x004365f6	function	tNotifier::scalar_deleting_destructor	tNotifier	??_GtNotifier@@UAEPAXI@Z	claim		rtti
 0x00436612	function	tMinMaxFloat::tMinMaxFloat	tMinMaxFloat	??0tMinMaxFloat@@QAE@XZ	claim		claim
 0x00436633	function	tValueBase::tValueBase	tValueBase	??0tValueBase@@QAE@XZ	callers		rtti
 0x0043665c	function	fn_0043665c	tIndividualShipSystem	?vfunction11@tIndividualShipSystem@@UAEHXZ	claim		none
@@ -17538,7 +17538,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00671110	function	_GetCharInfo		?_GetCharInfo@@YAPBUtCharInfo@@GK@Z	claim		claim
 0x00671130	function	_GetCharHeight		?_GetCharHeight@@YAKKG@Z	claim		claim
 0x006711b0	function	_GetTypefacebyName		?_GetTypefacebyName@@YA?AW4eTypeface@@ABVtString@@@Z	mangled		mangled
-0x006711c0	function	tNotifier::~tNotifier	tNotifier	??1tNotifier@@UAE@XZ	callers		rtti
+0x006711c0	function	tNotifier::~tNotifier	tNotifier	??1tNotifier@@UAE@XZ	claim		rtti
 0x006712c0	function	fn_006712c0		?fn_006712c0@tNotifier@@QAEXJJ@Z	add		none
 0x00671300	function	fn_00671300		?fn_00671300@tNotifier@@QAEXPAVtNotifiee@@@Z	callers		none
 0x00671410	function	fn_00671410		?fn_00671410@tNotifier@@QAEXPAVtNotifiee@@@Z	callers		none
