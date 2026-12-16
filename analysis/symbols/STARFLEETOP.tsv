@@ -9224,7 +9224,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053e510	function	fn_0053e510					none
 0x0053e53d	function	tCharacterScore::tCharacterScore	tCharacterScore				rtti
 0x0053e583	function	tCharacterScore::scalar_deleting_destructor	tCharacterScore				fid
-0x0053e59f	function	tCharacterScore::~tCharacterScore	tCharacterScore				fid
+0x0053e59f	function	tCharacterScore::~tCharacterScore	tCharacterScore	??1tCharacterScore@@UAE@XZ	claim		fid
 0x0053e5d4	function	tPlayingTeamInfo::tPlayingTeamInfo	tPlayingTeamInfo				rtti
 0x0053e638	function	tPlayingTeamInfo::~tPlayingTeamInfo	tPlayingTeamInfo	??1tPlayingTeamInfo@@UAE@XZ	callers		rtti
 0x0053e690	function	fn_0053e690	tPlayingTeamInfo				vtable

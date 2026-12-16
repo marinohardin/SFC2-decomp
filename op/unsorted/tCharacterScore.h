@@ -11,8 +11,8 @@
 // Layout from the copy constructor (0x0053e53d), which copies tStreamable's members, the long
 // at +0xc and the nDatabase::tID at +0x10 (its vtable stored there), and from StreamOut and
 // StreamIn (0x0053c5bf, 0x0053c5da), which stream the long and then the ID.
-// HYPOTHESIS: whether the destructor 0x0053e59f (which the deleting destructor 0x0053e583
-// calls) is declared or the compiler's own is not known; it is left undeclared.
+// The destructor 0x0053e59f (which the deleting destructor 0x0053e583 calls) stores no vtable:
+// it is the compiler's own, so the class declares none.
 class tCharacterScore : public nDataStore::tStreamable
 {
 public:
