@@ -66,6 +66,15 @@ public:
 	T m18;
 };
 
+// HYPOTHESIS: slot 1 of the value object takes a float in the gauges' vfunction42; 0x0043e642
+// passes an int to the same slot, so this view gives it a float.
+class fn_004c45e5_value
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2( float param_1 );	// slot 1
+};
+
 // RTTI: tMinMaxFloat : tValue<float> (vtable 0x00799578).
 class tMinMaxFloat : public tValue<float>
 {
@@ -77,7 +86,8 @@ public:
 	virtual void vfunction3( float param_1 );
 	virtual void vfunction4( float param_1 );
 	virtual void vfunction5( float param_1 );
-	virtual void vfunction6();
+	// HYPOTHESIS: two floats; tAmbientLightBar's constructor (0x004c0a47) passes two constants.
+	virtual void vfunction6( float param_1, float param_2 );
 	virtual void vfunction7( float param_1 );
 	// HYPOTHESIS: inline reads of the two other floats, by offset; tShadowTrans::vfunction1
 	// (0x004a6c3e) copies all three through the FPU, the shape of inline calls returning a

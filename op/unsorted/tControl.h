@@ -27,6 +27,7 @@ public:
 	virtual void vfunction13();	// 0x004c0935
 	virtual int vfunction20();	// 0x004c08f9
 	virtual void vfunction21( int n );	// 0x004c08fd
+	virtual void vfunction18();	// 0x00686080
 	// 0x004c095a: hands the control to field_74 (0x0067f400), then runs tObjBase's slot 29
 	// (0x0067d160).
 	virtual void vfunction30();

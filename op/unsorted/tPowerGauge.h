@@ -18,7 +18,7 @@ public:
 	tPowerGauge();	// 0x004c475c
 	virtual ~tPowerGauge();	// 0x004c47d4; the deleting form is 0x004c47b8
 	// 0x004c4838: tGauge's slot 41 (0x004c4088), then gives field_94 to field_ac (its slot 1);
-	// builds a function-static object at 0x0092515a once (0x0040ce25 with the string at
+	// builds a function-static object at 0x0092515a once (0x0040ce21 with the string at
 	// 0x00854024, its destructor registered with atexit).
 	virtual void vfunction42();
 
