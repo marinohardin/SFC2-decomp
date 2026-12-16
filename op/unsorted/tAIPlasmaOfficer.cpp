@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tAIPlasmaOfficer.cpp
-// Functions: 0x005132d5 to 0x005138bf, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tAIPlasmaOfficer.h"
+
+// FUNCTION: STARFLEETOP 0x00513782
+void tAIPlasmaOfficer::vfunction12(int *param_1, int param_2)
+{
+	tObject_00513d0f *obj = &field_0x188[param_1[1] * 4 + param_1[2]];
+	for (int i = 0; i < fNumEntries; i++)
+	{
+		fEntries[i].field_0xc = (int8u)fEntries[i].field_0x8;
+		obj->field_0x13[i] = fEntries[i].field_0xc;
+	}
+}
