@@ -14209,8 +14209,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e0eaa	function	fn_005e0eaa					none
 0x005e0edd	function	fn_005e0edd					none
 0x005e0f0d	function	tMemberCallback<nAsyncClientMapProcedures::tRequestLogonInformation,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMapProcedures::tRequestLogonInformation,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientMapProcedures::tRequestLogonInformation,nDataStore::tBuffer_const*>				rtti
-0x005e0faa	function	nAsyncClientMapProcedures::tRequestLogonInformation::scalar_deleting_destructor	nAsyncClientMapProcedures::tRequestLogonInformation				rtti
-0x005e0fc6	function	nAsyncClientMapProcedures::tRequestLogonInformation::~tRequestLogonInformation	nAsyncClientMapProcedures::tRequestLogonInformation				rtti
+0x005e0faa	function	nAsyncClientMapProcedures::tRequestLogonInformation::scalar_deleting_destructor	nAsyncClientMapProcedures::tRequestLogonInformation	??_GtRequestLogonInformation@nAsyncClientMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005e0fc6	function	nAsyncClientMapProcedures::tRequestLogonInformation::~tRequestLogonInformation	nAsyncClientMapProcedures::tRequestLogonInformation	??1tRequestLogonInformation@nAsyncClientMapProcedures@@UAE@XZ	claim		rtti
 0x005e100b	function	fn_005e100b					none
 0x005e10a6	function	fn_005e10a6					none
 0x005e13d8	function	fn_005e13d8	nAsyncClientMapProcedures::tRequestLogonInformation	?vfunction5@tRequestLogonInformation@nAsyncClientMapProcedures@@UAEXXZ	claim		none
