@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tVertGauge.cpp
-// Functions: 0x004c3e51 to 0x004c3e68, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tVertGauge.h"
+
+// MATCH-ONLY: The deleting destructor needs the empty tVertGauge destructor here.
+// Its separate thunk at 0x004c3e84 jumps to tGauge's destructor at 0x004c3f8e.
+// FUNCTION: STARFLEETOP 0x004c3e68
+tVertGauge::~tVertGauge()
+{
+}
