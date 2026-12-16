@@ -3,6 +3,12 @@
 #include "unsorted/tShipSystemsExt.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "Source/entity/entity_physical.h"
+#include <stdio.h>
+
+int fn_00454339(unsigned int);
+float fn_0069b0e0();
+int __fastcall fn_004b94dc(void *self);
 
 // HYPOTHESIS: a factor picked by the ship's value at +0x944 (tShieldGroup reads the same
 // offset as a 1-based index); m6ac is the ship.
@@ -74,6 +80,21 @@ void tShipSystemsExt::vfunction176( int param_1 )
     if (change != 0)
         vfunction175(change);
     m9a0 += param_1;
+}
+
+// HYPOTHESIS: a random named point of the ship's model ("A1" to "A3" style: a letter from the
+// bit index of param_1 and a number from 1 to 3); the slot returns int* in the class header.
+// FUNCTION: STARFLEETOP 0x0044b637
+int* tShipSystemsExt::vfunction157( int param_1 )
+{
+    static tPoint3 point;
+    char name[16];
+    char letter = fn_00454339(param_1) + '@';
+    sprintf(name, "%c%d", letter, (int)(fn_0069b0e0() * 3.0f + 1.0f));
+    tObject_00413a8d_arg* model = (tObject_00413a8d_arg*)fn_004b94dc((void*)m6ac);
+    if (model != 0)
+        model->vfunction10(&point, name);
+    return (int*)&point;
 }
 
 // FUNCTION: STARFLEETOP 0x0044b6bf
