@@ -5526,7 +5526,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c423c	function	fn_004c423c	tGauge				vtable
 0x004c4347	function	fn_004c4347	tGauge				vtable
 0x004c444a	function	fn_004c444a					none
-0x004c447f	function	tSpeedGauge::tSpeedGauge	tSpeedGauge				rtti
+0x004c447f	function	tSpeedGauge::tSpeedGauge	tSpeedGauge	??0tSpeedGauge@@QAE@XZ	claim		rtti
 0x004c4513	function	tFlasher::~tFlasher	tFlasher				rtti
 0x004c451a	function	tFlasher::scalar_deleting_destructor	tFlasher				rtti
 0x004c4537	function	tSpeedGauge::scalar_deleting_destructor	tSpeedGauge	??_GtSpeedGauge@@UAEPAXI@Z	claim		rtti
