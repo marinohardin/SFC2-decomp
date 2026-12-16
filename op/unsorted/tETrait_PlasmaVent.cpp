@@ -14,9 +14,10 @@ tETrait_PlasmaVent::tETrait_PlasmaVent()
 {
 }
 
-// MATCH-ONLY: the body is empty because the class's own destructor does nothing; the deleting
-// destructor then calls tETrait::~tETrait (0x005374c9, unclaimed here).
+// The class's own destructor does nothing; the inlined tETrait::~tETrait leaves only the store
+// of the base vftable (0x005374c9), which the deleting destructor (0x005374ad) calls.
 // FUNCTION: STARFLEETOP 0x005374ad
+// FUNCTION: STARFLEETOP 0x005374c9
 tETrait_PlasmaVent::~tETrait_PlasmaVent()
 {
 }
