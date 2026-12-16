@@ -5,6 +5,9 @@
 # SDK-profile units (/O2) are such, each copy compared with the copy the SDK's static libraries
 # carry for the same symbol and found identical. The vector<string> destructor rows (0x00402d42)
 # are the same kind: the /O2 copy is 96 bytes, the libraries carry that body, the exe only the 53-byte one.
+# The owner approved three more of that kind on 2026-12-16 without the library comparison: tStrMgrCore's /O2
+# map<long,long>::_Lbound (48 bytes; the exe's tStrMgrCore calls the game's 42-byte copy at 0x004793a8) and the
+# 96-byte ~tOptex of fn_00723700.cpp and fn_00725000.cpp, the copy already listed for five other units.
 unit	symbol
 Common/CommandLineArgs.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 Common/CommandLineArgs.cpp	??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
@@ -48,6 +51,7 @@ Common/Timer/HeartbeatTimer.cpp	??1tOptex@@QAE@XZ
 Common/Timer/HeartbeatTimer.cpp	?Enter@tOptex@@QAEXXZ
 Tiger/tAudioFile.cpp	?Search_tMemoryPart@tMemoryPart@@SAPAV1@XZ
 Tiger/tFile.cpp	??1tPath@@UAE@XZ
+Tiger/tStrMgrCore.cpp	?_Lbound@?$_Tree@JU?$pair@$$CBJJ@std@@U_Kfn@?$map@JJU?$less@J@std@@V?$allocator@J@2@@2@U?$less@J@2@V?$allocator@J@2@@std@@IBEPAU_Node@12@ABJ@Z
 Tiger/taudiochannel.cpp	?Search_tMemoryPart@tMemoryPart@@SAPAV1@XZ
 Tiger/tgfsys.cpp	??1tPath@@UAE@XZ
 Tiger/tpaging.cpp	?Search_tMemoryPart@tMemoryPart@@SAPAV1@XZ
@@ -60,6 +64,8 @@ unsorted/fn_00603000.cpp	?append@?$basic_string@DU?$char_traits@D@std@@V?$alloca
 unsorted/fn_0071D1F0.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
 unsorted/fn_0071D1F0.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 unsorted/fn_0071D1F0.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+unsorted/fn_00723700.cpp	??1tOptex@@QAE@XZ
+unsorted/fn_00725000.cpp	??1tOptex@@QAE@XZ
 unsorted/nSwitch__tDataHandler.cpp	??1tOptex@@QAE@XZ
 unsorted/nSwitch__tDataHandler.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
 unsorted/nSwitch__tDataHandler.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
