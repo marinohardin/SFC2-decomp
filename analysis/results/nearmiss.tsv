@@ -42,7 +42,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004232ff	FUN_004232ff	unsorted/fn_00423000.cpp	registers	98.511	12	0	
 0x004235f0	FUN_004235f0	unsorted/tEntityMgr.cpp	structural	16.264	81	0	
 0x00423b3b	FUN_00423b3b	unsorted/tEntityMgr.cpp	structural	96.546	44	0	
-0x0042402d	FUN_0042402d	unsorted/tEntityMgr.cpp	structural	93.148	63	0	
+0x0042402d	FUN_0042402d	unsorted/tEntityMgr.cpp	structural	96.598	35	0	
 0x00425501	FUN_00425501	unsorted/fn_00425000.cpp	structural	93.975	9	0	
 0x004255b5	FUN_004255b5	unsorted/fn_00425000.cpp	order	90.674	10	0	
 0x00425824	FUN_00425824	unsorted/fn_00425000.cpp	stack	99.410	21	0	
@@ -82,6 +82,8 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0044715d	FUN_0044715d	unsorted/fn_00447000.cpp	registers	99.722	3	0	
 0x004472bc	FUN_004472bc	unsorted/fn_00447000.cpp	registers	99.808	2	0	
 0x00448235	tShipSystemsExt::tShipSystemsExt	unsorted/tShipSystemsExt.cpp	structural	61.900	279	0	
+0x0044abb8	tShipSystemsExt::vfunction177	unsorted/fn_0044A000.cpp	structural	77.321	21	0	
+0x0044b637	tShipSystemsExt::vfunction157	unsorted/fn_0044B000.cpp	reference-only	99.889	1	1	evidence: the source names the table's symbol at 0x0069b0e0 and the scorer knows it elsewhere
 0x0044c35d	FUN_0044c35d	unsorted/fn_0044C000.cpp	structural	18.645	1181	0	
 0x0044cdbc	tShipSystemsExt::vfunction130	unsorted/fn_0044C000.cpp	structural	81.083	9	0	
 0x0044e844	tShuttleBaySystem::~tShuttleBaySystem	unsorted/tShuttleBaySystem.cpp	reference-only	99.957	1	1	unnamed: no symbol yet at 0x005f762d
@@ -89,6 +91,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00451f47	tStoresState::~tStoresState	unsorted/tStoresState.cpp	reference-only	99.875	1	1	unnamed: no symbol yet at 0x005f762d
 0x00453471	tIndividualShipSystem::~tIndividualShipSystem	unsorted/tIndividualShipSystem.cpp	structural	83.077	6	0	
 0x00454291	tIndividualShipSystemList::vfunction32	unsorted/tIndividualShipSystemList.cpp	structural	99.333	2	0	
+0x004547a9	tTractorSystem::vfunction63	unsorted/tTractorSystem.cpp	structural	86.630	5	0	
 0x0045860b	FUN_0045860b	unsorted/fn_00458000.cpp	structural	65.870	10	0	
 0x0045ddf7	tState_Campaign::~tState_Campaign	unsorted/tCampaignState.cpp	structural	44.038	21	0	
 0x0046034f	FUN_0046034f	unsorted/fn_00460000.cpp	structural	32.709	235	0	
@@ -125,6 +128,8 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004b65f9	tTexBmp::scalar_deleting_destructor	unsorted/tTexBmp.cpp	structural	85.833	4	0	
 0x004b9a3a	tState_Namespace_Tactical::tState_Tactical::vfunction9	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	structural	3.815	477	0	
 0x004bd443	FUN_004bd443	unsorted/fn_004BD43E.cpp	structural	91.771	12	0	
+0x004c042c	tTurnRateBar::vfunction55_for_tControl	unsorted/fn_004C0409.cpp	structural	33.304	45	0	
+0x004c04db	tChargeRateBar::vfunction55_for_tControl	unsorted/fn_004C0409.cpp	structural	44.913	46	0	
 0x004c0861	tControl::~tControl	unsorted/tControl.cpp	structural	0.000	22	0	
 0x004c5ad6	FUN_004c5ad6	unsorted/tHelpWinMgr_SFC__tFrame.cpp	structural	82.857	4	0	
 0x004c71fc	tListBox_Select::vfunction44	unsorted/tListBox_Select.cpp	structural	17.276	523	0	
@@ -141,6 +146,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004db152	FUN_004db152	unsorted/tDroneRack.cpp	structural	1.932	80	0	
 0x004dc8d0	tESG2::vfunction114	unsorted/tESG2.cpp	structural	63.048	51	0	
 0x004de41d	tFusionCannon::vfunction124	unsorted/tFusionCannon.cpp	order	92.857	2	0	
+0x004df200	tFusionCannon::vfunction133	unsorted/fn_004DF000.cpp	structural	83.875	14	0	
 0x004e0094	tHeavyPhotonTube::vfunction124	unsorted/tHeavyPhotonTube.cpp	order	92.857	2	0	
 0x004e04e2	tHeavyPhotonTube::vfunction142	unsorted/tHeavyPhotonTube.cpp	structural	63.519	12	0	
 0x004e0534	tHeavyPhotonTube::vfunction143	unsorted/tHeavyPhotonTube.cpp	structural	63.519	12	0	
@@ -151,6 +157,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004e6b9f	tPhotonTube::vfunction142	unsorted/tPhotonTube.cpp	structural	68.269	10	0	
 0x004e83ab	tPlasmaLauncher::vfunction114	unsorted/tPlasmaLauncher.cpp	structural	95.571	3	0	
 0x004e8a69	tPlasmaLauncher::vfunction65	unsorted/tPlasmaLauncher.cpp	structural	94.961	15	0	
+0x004ed8b7	tFx_Corpses::tFx_Corpses	unsorted/tFx_Corpses.cpp	reference-only	99.732	3	3	evidence: the source names the table's symbol at 0x0069b0e0 and the scorer knows it elsewhere
 0x004fa58f	FUN_004fa58f	unsorted/fn_004FA000.cpp	stack	99.662	4	0	
 0x004faa22	FUN_004faa22	unsorted/fn_004FA000.cpp	stack	99.657	4	0	
 0x004faeb6	FUN_004faeb6	unsorted/fn_004FA000.cpp	stack	99.662	4	0	
@@ -161,8 +168,9 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00506f07	FUN_00506f07	unsorted/fn_00506F07.cpp	reference-only	99.615	2	2	unnamed: no symbol yet at 0x0040ce21
 0x00509aaf	FUN_00509aaf	unsorted/fn_0050975F.cpp	structural	76.471	6	0	
 0x00509e09	FUN_00509e09	unsorted/fn_0050975F.cpp	structural	49.286	11	0	
+0x0050a360	tState_Namespace_HUDText::tHUDText_SFC::~tHUDText_SFC	unsorted/tState_Namespace_HUDText__tHUDText_SFC.cpp	structural	81.667	6	0	
 0x0050a3b0	tHUDText_Base::scalar_deleting_destructor	unsorted/tHUDText_Base.cpp	structural	5.333	17	0	
-0x0050b420	tState_Namespace_ScrollText::tScrollText_SFC::~tScrollText_SFC	unsorted/tState_Namespace_ScrollText__tScrollText_SFC.cpp	structural	26.829	34	0	
+0x0050b420	tState_Namespace_ScrollText::tScrollText_SFC::~tScrollText_SFC	unsorted/tState_Namespace_ScrollText__tScrollText_SFC.cpp	structural	81.667	6	0	
 0x0050b470	tScrollText_Base::scalar_deleting_destructor	unsorted/tScrollText_Base.cpp	structural	8.235	18	0	
 0x0050bc96	tBasicFileCache::vfunction11	unsorted/tBasicFileCache.cpp	structural	88.864	8	0	
 0x0050bf7e	FUN_0050bf7e	unsorted/fn_0050BF7E.cpp	structural	74.600	6	0	
@@ -212,6 +220,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005344a3	FUN_005344a3	unsorted/fn_0053434B.cpp	reference-only	99.865	1	1	evidence: the source names the table's symbol at 0x0053440f and the scorer knows it elsewhere
 0x00534eb9	tSetupScript::tSetupScript	unsorted/tSetupScript.cpp	structural	81.905	5	0	
 0x005358b0	tShipStrength::vfunction2	unsorted/tShipStrength.cpp	structural	41.293	41	0	
+0x00537a9c	tETrait_PlasmaVent::vfunction5	unsorted/tETrait_PlasmaVent.cpp	reference-only	99.894	1	1	evidence: the source names the table's symbol at 0x0069b0e0 and the scorer knows it elsewhere
 0x00537c73	FUN_00537c73	unsorted/fn_00537BC2.cpp	reference-only	99.844	1	1	
 0x00537cbe	FUN_00537cbe	unsorted/fn_00537BC2.cpp	structural	68.000	10	0	
 0x00537d0f	FUN_00537d0f	unsorted/fn_00537BC2.cpp	structural	89.022	14	0	
@@ -223,6 +232,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0053a2fc	FUN_0053a2fc	unsorted/tMetaMapHex.cpp	structural	87.308	3	0	
 0x0053a7d1	FUN_0053a7d1	unsorted/tMetaMapHex.cpp	structural	83.137	9	0	
 0x0053d944	tTeamSlot::~tTeamSlot	unsorted/tTeamSlot.cpp	structural	56.417	16	0	
+0x00540bff	tTeamInfo::tTeamInfo	unsorted/tTeamInfo.cpp	structural	52.909	35	0	
 0x0054313e	FUN_0054313e	unsorted/fn_00543000.cpp	structural	60.000	2	0	
 0x00543c70	tServCharacter::vfunction6_for_tAllocatedClass	unsorted/fn_00543000.cpp	structural	99.964	4	0	
 0x00544f0f	tAuctionItem::vfunction6_for_tAllocatedClass	unsorted/tAuctionItem.cpp	reference-only	99.929	2	2	unnamed: no symbol yet at 0x006fd600
@@ -230,9 +240,10 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00547e67	tBattles::vfunction6_for_tAllocatedClass	unsorted/tBattles.cpp	structural	0.000	477	0	
 0x0054b40e	nStoredProcedureArguments::tEconomicStatusRequest::tEconomicStatusResponse::tEconomicStatusResponse	unsorted/nStoredProcedureArguments__tEconomicStatusRequest__tEconomicStatusResponse.cpp	structural	35.167	23	0	
 0x00552cab	nStoredProcedureArguments::tCreateAICharactersRequest::tCreateAICharactersResponse::vfunction2	unsorted/nStoredProcedureArguments__tCreateAICharactersRequest__tCreateAICharactersResponse.cpp	reference-only	99.583	1	1	
-0x0055524e	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::vfunction3	unsorted/nStoredProcedureArguments__tRequestEmpireStatus__tRequestEmpireStatusResponse.cpp	reference-only	99.500	1	1	
 0x005563dd	nStoredProcedureArguments::tBidRequest::tBidRequest	unsorted/nAsyncEconomyProcedures__tBidRequest.cpp	structural	21.463	138	0	
 0x005585a1	FUN_005585a1	unsorted/fn_00558000.cpp	reference-only	99.643	1	1	unnamed: no symbol yet at 0x005585ce
+0x00559e7f	nStoredProcedureArguments::tSellShipRequest::tSellShipRequest	unsorted/nStoredProcedureArguments__tSellShipRequest.cpp	structural	26.503	146	0	
+0x0055aa5a	nStoredProcedureArguments::tStoreShipsRequest::~tStoreShipsRequest	unsorted/nStoredProcedureArguments__tStoreShipsRequest.cpp	structural	56.250	16	0	
 0x0055ed0f	tNotify::tNotify	unsorted/tNotify.cpp	structural	46.667	20	0	
 0x00565464	FUN_00565464	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBMapProc/AsyncDatabaseProcedure_GetMetaMapHexForUpdate.cpp	reference-only	99.957	1	1	
 0x0056571c	FUN_0056571c	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBMapProc/AsyncDatabaseProcedure_GetPoliticalTensionMatrix.cpp	reference-only	99.959	1	1	
@@ -251,13 +262,13 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0057a5be	FUN_0057a5be	unsorted/fn_0057A000.cpp	structural	57.647	20	0	
 0x0057aa2e	FUN_0057aa2e	unsorted/fn_0057A000.cpp	structural	36.213	53	0	
 0x0057e070	FUN_0057e070	Meta/Servers/Mission/AsynchMissionProcedures/AsyncMissionProcedures_MatchCharacterProcedure.cpp	structural	66.412	25	0	
-0x005822ae	FUN_005822ae	Meta/Servers/Mission/AsynchMissionProcedures/TaskPrepareMatchedMission.cpp	structural	92.068	28	0	
+0x0059f77e	nSwitch::tRequestWithResponse::scalar_deleting_destructor	unsorted/nSwitch__tRequestWithResponse.cpp	structural	74.286	4	0	
 0x005a710e	FUN_005a710e	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	reference-only	99.917	1	1	
 0x005a71c4	FUN_005a71c4	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	reference-only	99.928	1	1	
 0x005a7296	FUN_005a7296	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	reference-only	99.919	1	1	
 0x005a768d	FUN_005a768d	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	structural	21.462	12	0	
 0x005a7924	FUN_005a7924	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	structural	41.731	36	0	
-0x005a7cc9	tEconomyRelayS::~tEconomyRelayS	unsorted/tEconomyRelayS.cpp	structural	9.750	61	0	
+0x005a7cc9	tEconomyRelayS::~tEconomyRelayS	unsorted/tEconomyRelayS.cpp	structural	48.756	26	0	
 0x005b46d2	FUN_005b46d2	unsorted/nAsyncMapProcedures__tTurnBreak.cpp	structural	89.629	12	0	
 0x005b48c5	FUN_005b48c5	unsorted/nAsyncMapProcedures__tTurnBreak.cpp	reference-only	99.865	1	1	
 0x005b493a	FUN_005b493a	unsorted/nAsyncMapProcedures__tTurnBreak.cpp	reference-only	99.857	1	1	
@@ -280,6 +291,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005c7eb6	FUN_005c7eb6	unsorted/fn_005C7EAC.cpp	structural	46.077	45	0	
 0x005c7f7c	FUN_005c7f7c	unsorted/fn_005C7EAC.cpp	structural	32.949	38	0	
 0x005c7fbb	FUN_005c7fbb	unsorted/fn_005C7EAC.cpp	structural	26.667	3	0	
+0x005cfe4a	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse::~tVerifyClientRequestResponse	unsorted/nStoredProcedureArguments__tVerifyClientRequest__tVerifyClientRequestResponse.cpp	structural	80.500	8	0	
 0x005d392a	FUN_005d392a	Meta/Servers/Idiom.cpp	structural	83.421	12	0	
 0x005d41e4	tServerManager::~tServerManager	unsorted/tServerManager.cpp	structural	46.986	50	0	
 0x005d9cd3	FUN_005d9cd3	unsorted/fn_005D913F.cpp	reference-only	99.872	2	2	
