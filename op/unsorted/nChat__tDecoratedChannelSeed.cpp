@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nChat__tDecoratedChannelSeed.cpp
-// Functions: 0x005c8bd4 to 0x005c8c3a, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// The class nChat::tDecoratedChannelSeed is in unsorted/nChat__tChannelSeed.h.
+
+#include "unsorted/nChat__tChannelSeed.h"
+
+nChat::tDecoratedChannelSeed::tDecoratedChannelSeed(const std::string& name, const std::string& decoration)
+    : tChannelSeed(name), field_14(decoration)
+{
+}
+
+// The base's implicit destructor, emitted for the constructor's unwinding.
+// FUNCTION: STARFLEETOP 0x005c8c2f ??1tChannelSeed@nChat@@QAE@XZ
