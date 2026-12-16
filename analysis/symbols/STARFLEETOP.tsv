@@ -12787,8 +12787,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b354b	function	nAsyncMapProcedures::tRequestTerrainAtHex::~tRequestTerrainAtHex	nAsyncMapProcedures::tRequestTerrainAtHex	??1tRequestTerrainAtHex@nAsyncMapProcedures@@UAE@XZ	claim		claim
 0x005b3556	function	fn_005b3556					none
 0x005b3701	function	fn_005b3701		??0tMemberCallback_fn_005c15f3@@QAE@PAX@Z	add		none
-0x005b3825	function	nAsyncMapProcedures::tTakeCensus::scalar_deleting_destructor	nAsyncMapProcedures::tTakeCensus				rtti
-0x005b3841	function	nAsyncMapProcedures::tTakeCensus::~tTakeCensus	nAsyncMapProcedures::tTakeCensus				rtti
+0x005b3825	function	nAsyncMapProcedures::tTakeCensus::scalar_deleting_destructor	nAsyncMapProcedures::tTakeCensus	??_GtTakeCensus@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005b3841	function	nAsyncMapProcedures::tTakeCensus::~tTakeCensus	nAsyncMapProcedures::tTakeCensus	??1tTakeCensus@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005b38c4	function	fn_005b38c4					none
 0x005b39c1	function	fn_005b39c1					none
 0x005b3a55	function	fn_005b3a55					none

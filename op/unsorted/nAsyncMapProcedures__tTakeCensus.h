@@ -9,15 +9,35 @@
 #define nAsyncMapProcedures__tTakeCensus_h
 
 #include "Switch/AsyncProcedure.h"
+#include "Common/Database/DatabaseID.h"
+#include "unsorted/nAsyncMapProcedures__tCreateBaseAIs.h"
+#include "unsorted/nStoredProcedureArguments__tTakeCensusRequest.h"
+#include "unsorted/tHexPoint.h"
+#include "unsorted/tServCharacter.h"
+
+#include <vector>
 
 namespace nAsyncMapProcedures { class tTakeCensus : public nSwitch::tAsyncProcedure
 {
 public:
 	virtual ~tTakeCensus();
 	virtual void vfunction5();
+
+protected:
+	// HYPOTHESIS: the members are the ones the destructor (0x005b3841) destroys; the gaps are
+	// not recovered.
+	int8u field_44[0x4];
+	nStoredProcedureArguments::tTakeCensusRequest field_48;
+	std::vector<tServCharacter> field_64;
+	int8u field_74[0x4];
+	fn_005521be_vector field_78;
+	std::vector<nDatabase::tID> field_88;
+	std::vector<nDatabase::tID> field_98;
+	int8u field_a8[0x8];
+	std::vector<tHexPoint> field_b0;
 }; }
 
-// HYPOTHESIS: the size; no member of the procedure's own is recovered.
-typedef char nAsyncMapProcedures_tTakeCensus_size_is_0x44[ sizeof( nAsyncMapProcedures::tTakeCensus ) == 0x44 ? 1 : -1 ];
+// HYPOTHESIS: the size; nothing past the last vector is known.
+typedef char nAsyncMapProcedures_tTakeCensus_size_is_0xc0[ sizeof( nAsyncMapProcedures::tTakeCensus ) == 0xc0 ? 1 : -1 ];
 
 #endif
