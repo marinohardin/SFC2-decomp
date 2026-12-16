@@ -6,6 +6,12 @@
 namespace nStoredProcedureArguments
 {
 
+// FUNCTION: STARFLEETOP 0x0055f9e2
+// FUNCTION: STARFLEETOP 0x0055fb9a
+tVerifyClientRequest::~tVerifyClientRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0055fc09
 void tVerifyClientRequest::StreamOut( nDataStore::tOutput& output ) const
 {

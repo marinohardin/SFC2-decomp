@@ -10750,12 +10750,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055f911	function	fn_0055f911	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse				vtable
 0x0055f939	function	fn_0055f939	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse	?fn_0055f939@tVerifyClientRequestResponse@tVerifyClientRequest@nStoredProcedureArguments@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	claim		none
 0x0055f96f	function	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequest	nStoredProcedureArguments::tVerifyClientRequest				rtti
-0x0055f9e2	function	nStoredProcedureArguments::tVerifyClientRequest::scalar_deleting_destructor	nStoredProcedureArguments::tVerifyClientRequest				rtti
+0x0055f9e2	function	nStoredProcedureArguments::tVerifyClientRequest::scalar_deleting_destructor	nStoredProcedureArguments::tVerifyClientRequest	??_GtVerifyClientRequest@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
 0x0055f9fe	function	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequest	nStoredProcedureArguments::tVerifyClientRequest				rtti
 0x0055fae0	function	tVerification::tVerification	tVerification	??0tVerification@@QAE@ABV0@@Z	claim		claim
 0x0055fb62	function	tVerification::scalar_deleting_destructor	tVerification	??_GtVerification@@UAEPAXI@Z	claim		rtti
 0x0055fb7e	function	tCRC32::scalar_deleting_destructor	tCRC32				rtti
-0x0055fb9a	function	nStoredProcedureArguments::tVerifyClientRequest::~tVerifyClientRequest	nStoredProcedureArguments::tVerifyClientRequest				rtti
+0x0055fb9a	function	nStoredProcedureArguments::tVerifyClientRequest::~tVerifyClientRequest	nStoredProcedureArguments::tVerifyClientRequest	??1tVerifyClientRequest@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0055fc09	function	fn_0055fc09	nStoredProcedureArguments::tVerifyClientRequest	?StreamOut@tVerifyClientRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0055fc53	function	fn_0055fc53	nStoredProcedureArguments::tVerifyClientRequest				vtable
 0x0055fc9d	function	fn_0055fc9d		?fn_0055fc9d@fn_0055fc9d_Object@@QAEPAXXZ	claim		none
