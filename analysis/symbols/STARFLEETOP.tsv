@@ -8108,8 +8108,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051819f	function	fn_0051819f	tAIHETOfficer	?fn_0051819f@tAIHETOfficer@@QAE_NXZ	claim		none
 0x005181db	function	tAIHitAndRunOfficer::tAIHitAndRunOfficer	tAIHitAndRunOfficer				rtti
 0x00518231	function	fn_00518231	tAIHitAndRunOfficer				vtable
-0x005183e6	function	fn_005183e6	tAIHitAndRunOfficer				vtable
-0x0051840c	function	fn_0051840c	tAIHitAndRunOfficer				vtable
+0x005183e6	function	fn_005183e6	tAIHitAndRunOfficer	?vfunction3_for_tExtraEnergyRequest@tAIHitAndRunOfficer@@UAEMXZ	claim		vtable
+0x0051840c	function	fn_0051840c	tAIHitAndRunOfficer	?fn_005240fa@tAIHitAndRunOfficer@@UAE_NM@Z	claim		vtable
 0x0051842c	function	fn_0051842c	tAIHitAndRunOfficer				vtable
 0x00518603	function	tAIECMOfficer::vfunction3_for_tExtraEnergyRequest	tAIECMOfficer	?vfunction3_for_tExtraEnergyRequest@tAIECMOfficer@@UAEMXZ	claim		claim
 0x0051863f	function	fn_0051863f		??0fn_0051863f_Holder@@QAE@JMM@Z	claim		none

@@ -156,6 +156,14 @@ class tAIHitAndRunOfficer : public tAITransportOfficer, public tExtraEnergyReque
 {
 public:
 	tAIHitAndRunOfficer(int aShipID);
+	virtual bool fn_005240fa(float amount);
+	virtual float vfunction3_for_tExtraEnergyRequest();
+	// HYPOTHESIS: the types are those 0x005183e6 and 0x0051840c read; the gaps are not known.
+	float field_0x2c;                       // +0x2c
+	char field_0x30[0x4];                   // +0x30
+	unsigned char field_0x34;               // +0x34
+	unsigned char field_0x35;               // +0x35
+	char field_0x36[0x6];                   // +0x36
 };
 class tAITBombOfficer : public tAITransportOfficer, public tExtraEnergyRequest
 {
