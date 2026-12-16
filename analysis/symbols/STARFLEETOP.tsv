@@ -7684,7 +7684,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00508f5a	function	fn_00508f5a	tNebula_GlobalExt	?fn_00508f5a@tNebula_GlobalExt@@UAEXE@Z	claim		none
 0x00508f68	function	fn_00508f68	tHelpMgr_SFC	?fn_00508f68@tShipSystemMask@@QAEDXZ	claim		vtable
 0x00508f6c	function	fn_00508f6c	tNebula_GlobalExt	?fn_00508f6c@tNebula_GlobalExt@@UAEXH@Z	claim		none
-0x00508fa7	function	fn_00508fa7	tNebula_GlobalExt				vtable
+0x00508fa7	function	fn_00508fa7	tNebula_GlobalExt	?fn_00508fa7@tNebula_GlobalExt@@UAEXMMM@Z	claim		vtable
 0x00509057	function	fn_00509057	tNebula_GlobalExt	?fn_00509057@tNebula_GlobalExt@@UAEXPBM@Z	claim		none
 0x00509077	function	fn_00509077	tNebula_GlobalExt	?fn_00509077@tNebula_GlobalExt@@UAEXPAM@Z	claim		none
 0x005090c7	function	fn_005090c7		?fn_005090c7@@YAXPAVfn_0040ca18_viewer@@PAVtMatrix@@PAUtPoint3@@HMMMM22@Z	callers		none

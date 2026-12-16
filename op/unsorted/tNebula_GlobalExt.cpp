@@ -41,6 +41,15 @@ void tNebula_GlobalExt::fn_00508f6c( int preset )
 	fn_00508fa7( g_00967ab8[preset].x, g_00967ab8[preset].y, g_00967ab8[preset].z );
 }
 
+// FUNCTION: STARFLEETOP 0x00508fa7
+void tNebula_GlobalExt::fn_00508fa7( float r, float g, float b )
+{
+	field_10.mSet( r > 1.0f ? 1.0f : r < 0.0f ? 0.0f : r,
+				   g > 1.0f ? 1.0f : g < 0.0f ? 0.0f : g,
+				   b > 1.0f ? 1.0f : b < 0.0f ? 0.0f : b );
+	field_1c = field_10 * field_0c;
+}
+
 // FUNCTION: STARFLEETOP 0x00509057
 void tNebula_GlobalExt::fn_00509057( const float *colour )
 {
