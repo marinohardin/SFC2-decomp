@@ -7736,7 +7736,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050ae13	function	fn_0050ae13		?fn_0050ae13@@YAPADXZ	claim		none
 0x0050af7c	function	fn_0050af7c		?fn_0050af7c@@YAXPAD@Z	claim		none
 0x0050afe1	function	fn_0050afe1	tScrollText_Base	?vfunction4@tScrollText_Base@@UAEXPAVtFormatStr@@PADJM@Z	claim		vtable
-0x0050b07d	function	fn_0050b07d	tScrollText_Base				vtable
+0x0050b07d	function	fn_0050b07d	tScrollText_Base	?vfunction3@tScrollText_Base@@UAEXPAVtFormatStr@@PADJJM@Z	claim		vtable
 0x0050b11d	function	fn_0050b11d	tScrollText_Base	?vfunction6@tScrollText_Base@@UAEXPADJM@Z	claim		none
 0x0050b1a0	function	fn_0050b1a0	tScrollText_Base	?vfunction5@tScrollText_Base@@UAEXPADJJM@Z	claim		none
 0x0050b227	function	fn_0050b227	tScrollText_Base	?vfunction13@tScrollText_Base@@UAE_NMPBDH@Z	claim		none
