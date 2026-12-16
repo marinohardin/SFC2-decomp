@@ -2028,7 +2028,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00436a53	function	fn_00436a53	tValue<float>				vtable
 0x00436a66	function	fn_00436a66					none
 0x00436aee	function	tBridgeSystem::tBridgeSystem	tBridgeSystem	??0tBridgeSystem@@QAE@HHPAHH@Z	claim		rtti
-0x00436b97	function	fn_00436b97	tBridgeSystem				vtable
+0x00436b97	function	fn_00436b97	tBridgeSystem	?vfunction23@tBridgeSystem@@UAEIHIH@Z	claim		vtable
 0x00436bfa	function	tFlagBridgeSystem::tFlagBridgeSystem	tFlagBridgeSystem				rtti
 0x00436c99	function	fn_00436c99	tFlagBridgeSystem				vtable
 0x00436cfc	function	tEmergencyBridgeSystem::tEmergencyBridgeSystem	tEmergencyBridgeSystem				rtti
