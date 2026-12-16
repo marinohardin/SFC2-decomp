@@ -15434,8 +15434,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060497b	function	fn_0060497b					none
 0x00604e08	function	tLiveHelpTopic::tLiveHelpTopic	tLiveHelpTopic				rtti
 0x00604e68	function	tHelpTopic::tHelpTopic	tHelpTopic				rtti
-0x00604ee5	function	fn_00604ee5	tLiveHelpTopic				vtable
-0x00604eef	function	fn_00604eef	tLiveHelpTopic				vtable
+0x00604ee5	function	fn_00604ee5	tLiveHelpTopic	?fn_00604ee5@tLiveHelpTopic@@UAEXPAV?$tCallback@J@@@Z	claim		vtable
+0x00604eef	function	fn_00604eef	tLiveHelpTopic	?fn_00604eef@tLiveHelpTopic@@UAEXXZ	claim		vtable
 0x00604efd	function	fn_00604efd					none
 0x00604f0d	function	fn_00604f0d					none
 0x00604f1d	function	fn_00604f1d					none
