@@ -19,6 +19,9 @@ public:
 	tMetaClientNewsPanel();
 	virtual ~tMetaClientNewsPanel();
 
+	// Slot 3 (0x005df134).
+	virtual bool	fn_slot3( void );
+
 	// Slot 15 (0x005df479).
 	virtual void	fn_slot15( void );
 

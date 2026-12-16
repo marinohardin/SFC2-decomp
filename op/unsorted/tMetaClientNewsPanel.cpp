@@ -24,6 +24,15 @@ tMetaClientNewsPanel::~tMetaClientNewsPanel()
 	field_d8 = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x005df134
+bool tMetaClientNewsPanel::fn_slot3( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	fn_005d3c14();
+	guard.Leave();
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x005df479
 void tMetaClientNewsPanel::fn_slot15( void )
 {
