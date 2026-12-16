@@ -9,6 +9,12 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x005df04e
+tMetaClientNewsPanel::tMetaClientNewsPanel()
+{
+	field_d8 = new tMetaClientNewsCtlrC( this );
+}
+
 // FUNCTION: STARFLEETOP 0x005df0a3
 // FUNCTION: STARFLEETOP 0x005df0bf
 tMetaClientNewsPanel::~tMetaClientNewsPanel()

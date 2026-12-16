@@ -14143,7 +14143,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005def89	function	std::_Unguarded_partition		?_Unguarded_partition@std@@YAPAPAVtNewsStory@@PAPAV2@0PAV2@Ufn_005de222_Pred@@@Z	claim		claim
 0x005deff2	function	fn_005deff2					none
 0x005df025	function	fn_005df025					none
-0x005df04e	function	tMetaClientNewsPanel::tMetaClientNewsPanel	tMetaClientNewsPanel				rtti
+0x005df04e	function	tMetaClientNewsPanel::tMetaClientNewsPanel	tMetaClientNewsPanel	??0tMetaClientNewsPanel@@QAE@XZ	claim		rtti
 0x005df0a3	function	tMetaClientNewsPanel::scalar_deleting_destructor	tMetaClientNewsPanel	??_GtMetaClientNewsPanel@@UAEPAXI@Z	claim		rtti
 0x005df0bf	function	tMetaClientNewsPanel::~tMetaClientNewsPanel	tMetaClientNewsPanel	??1tMetaClientNewsPanel@@UAE@XZ	claim		claim
 0x005df134	function	fn_005df134	tMetaClientNewsPanel				vtable

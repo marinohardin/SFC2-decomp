@@ -16,6 +16,7 @@ class tMetaClientNewsCtlrC;
 class tMetaClientNewsPanel : public tMetaClientPanel
 {
 public:
+	tMetaClientNewsPanel();
 	virtual ~tMetaClientNewsPanel();
 
 	// Slot 15 (0x005df479).
