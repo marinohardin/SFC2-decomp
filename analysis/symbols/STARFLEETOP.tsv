@@ -13579,8 +13579,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cf323	function	fn_005cf323	tMessengerWatchdog				vtable
 0x005cf379	function	tMetaMessage::tMetaMessage	tMetaMessage				rtti
 0x005cf3ca	function	tMetaMessage::tMetaMessage	tMetaMessage				rtti
-0x005cf44d	function	fn_005cf44d	tMetaMessage				vtable
-0x005cf473	function	fn_005cf473	tMetaMessage				vtable
+0x005cf44d	function	fn_005cf44d	tMetaMessage	?StreamOut@tMetaMessage@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x005cf473	function	fn_005cf473	tMetaMessage	?StreamIn@tMetaMessage@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x005cf49a	function	fn_005cf49a					none
 0x005cf4df	function	fn_005cf4df					none
 0x005cf50a	function	tMemberCallback<nAsyncSecurityProcedures::tChallengeClient,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncSecurityProcedures::tChallengeClient,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncSecurityProcedures::tChallengeClient,nDataStore::tBuffer_const*>				rtti
