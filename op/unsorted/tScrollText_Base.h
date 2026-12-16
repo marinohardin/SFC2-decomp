@@ -25,7 +25,10 @@ public:
 	// HYPOTHESIS: slots 2 to 4 only hold their places; their signatures are not recovered.
 	virtual void	vfunction3();
 	virtual void	vfunction4();
-	virtual void	vfunction5();
+	// Slot 4 (0x0050b1a0): adds element 'index' of a string group, after slot 12's repeat check
+	// when the delay is positive.
+	// HYPOTHESIS: the argument types, from the callees.
+	virtual void	vfunction5( char* group, long index, long param_3, float delay );
 	// Slot 5 (0x0050b11d): adds the text a string tag names, after slot 12's repeat check when
 	// the delay is positive.
 	// HYPOTHESIS: the argument types, from the callees.
