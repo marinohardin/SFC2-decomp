@@ -4888,8 +4888,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004aa78a	function	fn_004aa78a	tShuttleConvertToAssault				vtable
 0x004aa7d5	function	tShuttleConvertToAssault::scalar_deleting_destructor	tShuttleConvertToAssault				rtti
 0x004aa7f1	function	tShuttleConvertToAssault::~tShuttleConvertToAssault	tShuttleConvertToAssault				rtti
-0x004aa7fc	function	tShuttleConvertToAdmin::scalar_deleting_destructor	tShuttleConvertToAdmin				rtti
-0x004aa818	function	tShuttleConvertToAdmin::~tShuttleConvertToAdmin	tShuttleConvertToAdmin				rtti
+0x004aa7fc	function	tShuttleConvertToAdmin::scalar_deleting_destructor	tShuttleConvertToAdmin	??_GtShuttleConvertToAdmin@@UAEPAXI@Z	claim		rtti
+0x004aa818	function	tShuttleConvertToAdmin::~tShuttleConvertToAdmin	tShuttleConvertToAdmin	??1tShuttleConvertToAdmin@@UAE@XZ	claim		rtti
 0x004aa865	function	fn_004aa865					none
 0x004aa875	function	fn_004aa875					none
 0x004aae0f	function	tState_Namespace_Tactical::tState_Tactical::tState_Tactical	tState_Namespace_Tactical::tState_Tactical	??0tState_Tactical@tState_Namespace_Tactical@@QAE@XZ	add		rtti
