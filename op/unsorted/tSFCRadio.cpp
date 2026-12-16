@@ -39,3 +39,30 @@ void tSFCRadio::fn_004bf1d1()
 	field_10c = 0;
 	field_108 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x004bf200
+void tSFCRadio::fn_004bf200(int n)
+{
+	if (n <= 0 || (unsigned int)n > (unsigned int)field_110)
+		return;
+
+	tVisObject *cur = field_24;
+	int count = 1;
+	while (cur->field_04 != 0)
+	{
+		cur = cur->field_04;
+		count++;
+	}
+	if (n > count)
+		return;
+
+	for (int i = 1; cur != 0 && i < n; i++)
+		cur = cur->field_08;
+	if (cur != (tVisObject *)field_104)
+	{
+		fn_004bf1d1();
+		field_104 = (int)cur;
+		((tRadioGroup *)cur)->vfunction21(1);
+		field_10c = n;
+	}
+}
