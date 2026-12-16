@@ -11,9 +11,9 @@
 // stores both vftables. No destructor of its own: its deleting destructor is tVariableBtn's
 // (0x004d5068, which calls tVarImageBtn's destructor directly). Object size 0x190 (RTTI estimate,
 // and the highest member slot 42 reads).
-// Slot n of the vftable is vfunction(n+1). tVarImageBtn declares no slot past tControl's 47, so
-// the first virtual declared here takes slot 47, which tVarImageBtn fills with 0x004d4de4
-// (tVarImageBtn::fn_004d4de4 in tVarImageBtn.h).
+// Slot n of the vftable is vfunction(n+1). tVarImageBtn declares slot 47 as vfunction48
+// (0x004d4de4, in tVarImageBtn.h), which vfunction48 below overrides, as tRepairBtn's slot 47
+// does.
 class tShuttleButton : public tVarImageBtn
 {
 public:
