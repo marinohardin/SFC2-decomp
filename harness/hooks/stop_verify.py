@@ -15,11 +15,13 @@ from harness.lib import loopio, paths, standins, stophook, wholetree  # noqa: E4
 
 
 def exact_now(claim, verify):
-    """The session's own addresses (the claimed function and its pair partners) that this hook's
+    """The session's own addresses (the claimed function, its pair partners, or its group's
+    targets) that this hook's
     verify run scored exact. The loop records them only after the session, so the whole-tree
     lint is told; without it the empty-body rule refuses an exact `{}` (harness/lib/wholetree.py,
     lint_matched_set)."""
-    own = {a.lower() for a in [claim.get('address', '')] + list(claim.get('partners') or [])}
+    own = {a.lower() for a in [claim.get('address', '')] + list(claim.get('partners') or [])
+           + list(claim.get('targets') or [])}
     return sorted(r['address'] for r in (verify or {}).get('results', [])
                   if r.get('exact') and str(r.get('address', '')).lower() in own)
 

@@ -1067,6 +1067,7 @@ harness/loop.sh --unit Tiger/tsay.cpp --brief ~/notes/tsay.md    # with a batch 
 harness/loop.sh --allow-fable    # Fable's one try for near matches (best at least 90%)
 harness/loop.sh --revisit        # also take functions on revisit_functions.tsv
 harness/loop.sh --lean ~/grind/lean-instructions.md   # see "Lean sessions"; or --no-lean
+harness/loop.sh --group-small 4  # up to 4 small functions of one unit per session; see below
 ```
 
 `--brief FILE` appends a batch brief to every session's prompt, after a `---` line: working
@@ -1116,6 +1117,66 @@ verifier. A login failure mid-run stops the loop. A usage-limit stop
 sleeps `HARNESS_LIMIT_SLEEP` (300 s) and retries the same function. Run it in its own worktree on
 a `grind/` or `feature/` branch, and from a workspace Claude Code already trusts (an untrusted
 workspace ignores the project's permission rules; the hooks and `--allowedTools` still apply).
+
+### Small-function groups
+
+Every session pays the same overhead before it writes a line: the prompt and lean
+instructions, the context pack, start-up, the unit's first build, and the checks of the round.
+For a function of a few dozen bytes (a thunk, an accessor, a small constructor) that overhead is
+most of the session. `--group-small N` (`HARNESS_GROUP_SMALL`) gives one session up to N such
+functions at once (`lib/multi.py`); it is off by default (0), and a round with one function
+behaves exactly as without the flag.
+
+`queue.py next` takes the next function as usual (the lead). If it is at most `--group-bytes`
+(`HARNESS_GROUP_BYTES`, 64) bytes of original code, it adds the next open functions in queue
+order that lie in the same row of `op/UNITS.tsv`, are each at most that size, and would get the
+same model and role on their own, until the group has N. A function with a deleting-destructor
+pair, a Fable try, or a function on another model or role (a second attempt, say) is not
+grouped: it gets its own session later. Each member's lock names the lead, so releasing the lead
+releases them all. The group's entry lists every member in `targets`, in address order.
+
+The session's prompt is `prompts/group.md` (every target, with its size, names, starting score
+and attempt number, and one `build-and-verify.sh` command for all of them) followed by the rules
+of `prompts/function.md` from its deleting-destructor section on. The pack (`pack.build_group`)
+gives each target in address order its original instructions (disassembled, or its bytes without
+capstone), its pseudo-C (an equal share of the usual cap) and its callees, then once for the
+group the class declarations and an exact function nearby. The claim lists every target, so the
+guard lets the session write each one's claim line, and the Stop hook lets it finish when the
+build is clean, no target holds a stand-in, at least one target is above its starting score and
+none is below it. The lead's starting score is scored before the session as usual; the others'
+are what the lane's matched set records, which is what `update-matched-set.sh` compares with.
+The loop's log shows the group, such as
+`INFO  group 0x00401000,0x00401010 sonnet (baseline 0.00%,0.00%)`.
+
+After the session each target is judged on its own, as one function is: exact, improved, no
+change (not claimed, or at its starting score) or failed (claimed but not scored, below its
+starting score, or holding a stand-in). One bad target does not cost the others:
+
+- When some target is kept, every target that is not gets its definition back as it was at the
+  round's start (its annotated definition, through its closing brace), or loses it when it had
+  none; `update-matched-set.sh` then runs again on the targets, and the round goes on with that
+  result. Header edits and other shared changes stay with the kept targets.
+- A definition that cannot be put back alone (claimed in a header, stacked with another claim,
+  or a claim the session moved or removed), a second run that is not clean, or a kept target that
+  scores lower in it, keeps nothing: the round is reset as for one function. A target at its
+  starting score whose definition cannot be put back is left as written when the build is clean.
+- The stand-in scan, the symbol-table sync and the whole-tree checks run once on what is kept. If
+  one of them fails, the whole group is reset; the loop does not search for the target that
+  caused it.
+
+What is kept is one commit for the group: `feat(op): match 3 small functions in <unit>` (or
+`improve`), one body line per target, and one `Harness-Score:` trailer per kept target, so the
+landing step and `tools/unlanded.py` read each address's result as they would from separate
+commits. One commit, not one per target: the targets share a unit file and often a header, so
+separate commits would mean splitting one file's change by function and building each step.
+
+Each target gets its own row in the attempt log, with its own outcome and scores, and its own
+handoff note when it did not end exact; the revisit and difficult lists settle each one under the
+usual stop rule. In a committed round a target's outcome is its verdict; in a reset round a kept
+target is logged `failed` (its gain was undone) and the others by their verdicts; a time box
+makes every target that is not exact `timeout`. The session's tokens, cost, turns and seconds are
+split evenly between the targets, the first ones taking the remainder, so the rows of a session
+add up to what it spent: a lane's spend summed from the log is the same as without groups.
 
 ### Lean sessions
 

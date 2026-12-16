@@ -105,12 +105,15 @@ def claimed_address():
 
 def claimed_addresses():
     """Every function this session may claim: its own and its pair partners' (the deleting
-    destructor and real destructor of a class are one piece of work, harness/lib/pairs.py)."""
+    destructor and real destructor of a class are one piece of work, harness/lib/pairs.py), or
+    every target of its group of small functions (harness/lib/multi.py)."""
     own = claimed_address()
     out = set() if own is None else {own}
     try:
         with open(paths.CLAIM) as f:
-            out |= {int(a, 16) for a in json.load(f).get('partners') or []}
+            c = json.load(f)
+        # A pair's partners, or a group's targets (harness/lib/multi.py).
+        out |= {int(a, 16) for a in (c.get('partners') or []) + (c.get('targets') or [])}
     except (OSError, ValueError, TypeError, AttributeError):
         pass
     return out

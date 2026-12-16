@@ -4,6 +4,7 @@
 #
 #   harness/loop.sh [--once] [--max N] [--dry-run] [--unit U]... [--address A]... [--brief FILE]
 #                   [--lean FILE | --no-lean] [--allow-fable] [--revisit]
+#                   [--group-small N] [--group-bytes B]
 #
 # Each round: claim the next function (harness/queue.py; a lock file keeps loops in other
 # worktrees off it), score it as it stands, write the claim the Stop hook checks, run claude with
@@ -59,6 +60,10 @@
 # unless --no-lean (or HARNESS_NO_LEAN=1) says to run with the repository's instructions instead.
 # Every session runs with `--strict-mcp-config` and no MCP server either way.
 #
+# --group-small N gives one session up to N small functions of one unit at once, each at most
+# --group-bytes B (64) bytes, each judged, committed and logged on its own (harness/lib/multi.py;
+# harness/README.md, "Small-function groups"). Off by default: one function per session.
+#
 # HARNESS_CLAUDE replaces the claude command (same arguments); the loop proof uses it to drive a
 # scripted stand-in agent. With the real claude, `claude auth status` must show a subscription
 # login before the first round.
@@ -73,6 +78,7 @@
 # HARNESS_TAKE_REVISIT (0), HARNESS_PACK (1), HARNESS_PACK_MAX (12000), HARNESS_NEARMISS (1; 0:
 # reference-only near misses take the tiers like any other),
 # HARNESS_PAIRS (1; 0: a deleting destructor and its real destructor are handed out alone),
+# HARNESS_GROUP_SMALL (0: one function per session), HARNESS_GROUP_BYTES (64),
 # HARNESS_LIMIT_SLEEP (300 s), HARNESS_FAIL_SLEEP (5 s), plus the paths in
 # harness/lib/paths.py.
 set -u
@@ -83,7 +89,7 @@ cd "$repo" || exit 2
 export PYTHONPATH="$repo"
 py() { python3 -m harness.lib.loopio "$@"; }
 
-usage="usage: $0 [--once] [--max N] [--dry-run] [--unit U]... [--address A]... [--brief FILE] [--lean FILE | --no-lean] [--allow-fable] [--revisit]"
+usage="usage: $0 [--once] [--max N] [--dry-run] [--unit U]... [--address A]... [--brief FILE] [--lean FILE | --no-lean] [--allow-fable] [--revisit] [--group-small N] [--group-bytes B]"
 once=0 dry=0 max=0
 selargs= brief=
 lean=${HARNESS_LEAN_INSTRUCTIONS:-} nolean=${HARNESS_NO_LEAN:-0}
@@ -105,6 +111,10 @@ while [ $# -gt 0 ]; do
         --no-lean) nolean=1 ;;
         --allow-fable) export HARNESS_ALLOW_FABLE=1 ;;
         --revisit) export HARNESS_TAKE_REVISIT=1 ;;
+        --group-small|--group-bytes)
+            case "${2:-}" in ''|*[!0-9]*) echo "ERROR $1 takes a number" >&2; exit 2 ;; esac
+            if [ "$1" = --group-small ]; then export HARNESS_GROUP_SMALL=$2; else export HARNESS_GROUP_BYTES=$2; fi
+            shift ;;
         *) echo "$usage" >&2; exit 2 ;;
     esac
     shift
@@ -294,6 +304,8 @@ while :; do
     fi
     addr=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["address"])' "$entry")
     model=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["model"])' "$entry")
+    # The round's functions: the queued one, or a small-function group's (harness/lib/multi.py).
+    targets=$(py targets "$entry")
     tag="$state/attempts/$addr-$(date +%Y%m%dT%H%M%S)"
     head0=$(git rev-parse HEAD)
     periodic=0 scope=auto
@@ -302,7 +314,8 @@ while :; do
     before=$(py claim "$entry" "$tag.before.json")
     # Its label as the round starts, from the committed source just scored: the next round's
     # routing reads it, and the RULE: collector reads it back (nearmiss.py --rules).
-    python3 -m harness.lib.nearmiss "$addr" --store --tsv > "$tag.nearmiss.tsv" 2>> "$state/nearmiss.log" \
+    # shellcheck disable=SC2086  # addresses only
+    python3 -m harness.lib.nearmiss $targets --store --tsv > "$tag.nearmiss.tsv" 2>> "$state/nearmiss.log" \
         || echo "WARN  could not label $addr (see $state/nearmiss.log)"
     # A deleting destructor and its real destructor are one piece of work (harness/lib/pairs.py):
     # the snapshot leaves out every address of the group, not only the queued one.
@@ -317,7 +330,7 @@ while :; do
         echo "ERROR could not write the prompt for $addr (see above); stopping" >&2
         exit 2
     fi
-    echo "INFO  $addr $model (baseline $before%) -> $tag.*"
+    echo "INFO  $(py label "$entry" "$model" "$before") -> $tag.*"
 
     # The session's command. Fable is time-boxed: fewer turns and a wall-clock cap.
     turns=${HARNESS_MAX_TURNS:-60} limit=${HARNESS_SESSION_TIMEOUT:-0}
@@ -398,6 +411,8 @@ while :; do
         ids=$(py ids "$entry")
         # shellcheck disable=SC2086
         harness/update-matched-set.sh $ids --json > "$tag.after.json" 2>&1
+        # A group: each target judged on its own, the ones not kept put back (harness/lib/multi.py).
+        py isolate "$entry" "$tag.after.json" "$head0" "$src"
         # STAND-IN: lines in the final message are allowances, kept in the lane state before the
         # whole-tree checks read them (harness/lib/standins.py).
         python3 -m harness.lib.standins --record "$tag.claude.json" || true
@@ -422,7 +437,8 @@ while :; do
         # checks").
         table=analysis/symbols/STARFLEETOP.tsv
         if [ "$code" = 0 ] && [ "$improved" = 1 ] && [ -f "$table" ] && [ -f tools/symbols.py ]; then
-            if python3 -m harness.lib.symsync "$tag.after.json" "$addr" > "$tag.symbols.txt" 2>&1; then
+            # shellcheck disable=SC2086  # addresses only
+            if python3 -m harness.lib.symsync "$tag.after.json" $(py kept "$entry") > "$tag.symbols.txt" 2>&1; then
                 grep -E '^(WARN|ERROR)' "$tag.symbols.txt"
             else
                 grep -v '^INFO' "$tag.symbols.txt"
@@ -455,14 +471,14 @@ while :; do
         fi
         if [ "$code" = 0 ] && [ "$improved" = 1 ]; then
             outcome=$([ "$kind" = exact ] && echo exact || echo improved)
-            name=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["name"])' "$entry")
             git add -A -- "$src"
             [ -f "$table" ] && git add -- "$table"
-            git commit -q -m "feat(op): $([ "$kind" = exact ] && echo match || echo improve) $name ($addr)" \
-                -m "build-and-verify: $before% -> $after% ($kind) with $model." \
-                -m "$(py trailer "$addr" "$after" "$kind" "$entry" "$tag.after.json")" \
+            # One Harness-Score: trailer per function kept (harness/lib/multi.py, message).
+            py message "$entry" "$tag.after.json" "$before" "$after" "$kind" "$model" > "$tag.commit.txt"
+            git commit -q -F "$tag.commit.txt" \
                 && echo "OK    $addr $outcome $before% -> $after%, committed"
-            python3 -m harness.lib.nearmiss "$addr" --store --tsv > /dev/null 2>> "$state/nearmiss.log" \
+            # shellcheck disable=SC2086  # addresses only
+            python3 -m harness.lib.nearmiss $(py kept "$entry") --store --tsv > /dev/null 2>> "$state/nearmiss.log" \
                 || echo "WARN  could not relabel $addr after the commit; its stored label is stale (see $state/nearmiss.log)"
             # A full check that passed covers this commit; a scoped one counts the committed round,
             # exact or improved, towards the next full check (HARNESS_WHOLETREE_EVERY), run once the
@@ -499,7 +515,7 @@ while :; do
     fi
     # A session stopped by its time box is logged as a timeout unless it left an exact match;
     # what it improved is still committed above, and the scores say how far it got.
-    outcome=$(py outcome "$outcome" "$rc")
+    outcome=$(py outcome "$outcome" "$rc" "$entry")
     if [ "$dry" = 0 ] && [ "$outcome" != exact ]; then
         python3 -m harness.lib.notes write "$entry" "$outcome" "$before" "$after" \
             "$tag.claude.json" "$tag.after.json" "$now" > /dev/null \

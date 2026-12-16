@@ -32,6 +32,10 @@ queue entries they cover, in address order, and writes them to $HARNESS_STATE/se
 `next` and `show` honour that file only when HARNESS_SELECTION names it (loop.sh sets it when
 given --unit or --address), so a selection left over from an earlier run restricts nothing.
 A selection with no open function is an error, not an empty batch.
+
+With HARNESS_GROUP_SMALL=N (loop.sh --group-small N), `next` adds to a small lead up to N-1
+other small open functions of its unit, in `targets` (harness/lib/multi.py); `record` then takes
+a JSON list of rows, one per target.
 """
 import json
 import os
@@ -41,7 +45,7 @@ import time
 # Replace this script's own directory with the repository root: as harness/ on sys.path, this
 # file would shadow the stdlib queue module.
 sys.path[0] = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-from harness.lib import clean, coff, funcs, matched, nearmiss, pairs, paths, source, workqueue  # noqa: E402
+from harness.lib import clean, coff, funcs, matched, multi, nearmiss, pairs, paths, source, workqueue  # noqa: E402
 
 
 def _last_commit_with(ref, rel):
@@ -134,6 +138,45 @@ def seed_lists(ref):
         print(f'OK    {name} from {at[:12]} ({ref}): '
               f'{max(len(p.stdout.splitlines()) - 1, 0)} rows -> {dest}')
     return 0
+
+
+def record_row(q, row, tiers, take_revisit):
+    """Log one attempt row and settle its function (`record`)."""
+    size = next((e['size'] for e in q if e['address'] == row['address']), None)
+    entry = {'address': row['address'], 'name': row.get('name', ''), 'size': size}
+    where = workqueue.record(paths, entry, row, tiers, take_revisit)
+    if row.get('partners'):
+        workqueue.settle_partners(paths, entry, where, row, row['partners'], tiers,
+                                  take_revisit, {e['address']: e['size'] for e in q})
+    if where in ('difficult', 'revisit'):
+        print(f'INFO  {row["address"]} listed in {where}_functions.tsv (lane {paths.LANE})')
+    elif where == 'cleared':
+        print(f'INFO  {row["address"]} taken off this lane\'s revisit_functions.tsv')
+    elif where and where.startswith('left:'):
+        print(f'INFO  {row["address"]} is exact; listed by lane {where[5:]}, left there '
+              f'(the queue skips it because it is exact)')
+
+
+def small_group(lead, q, attempts, difficult, tiers, revisit, take_revisit, labels, pair_of,
+                exact, owner, pid):
+    """The lead entry with the other small functions of its unit that share its session
+    (harness/lib/multi.py), each claimed for this loop under the lead's lock, so releasing the
+    lead releases them; the lead alone when none can join it."""
+    try:
+        unit_map = workqueue.read_unit_map(paths.UNITS_TSV)
+    except (OSError, KeyError, ValueError) as e:
+        print(f'WARN  no small-function group: {e}', file=sys.stderr)
+        return lead
+    sizes = {e['address']: e.get('size') or 0 for e in q}
+
+    def pick(accept):
+        return workqueue.next_entry(
+            q, attempts, difficult, tiers,
+            lambda a: accept(a) and workqueue.acquire(paths.CLAIMS, a, owner, pid,
+                                                      lead=lead['address']),
+            revisit, take_revisit, labels, None, pair_of, exact, None)
+    return multi.gather(lead, pick, unit_map, multi.max_targets(), multi.size_limit(), sizes,
+                        lambda e: workqueue.release(paths.CLAIMS, e['address'], owner))
 
 
 def main(argv):
@@ -247,6 +290,9 @@ def main(argv):
             workqueue.end_reference_only(paths, entry, p, rows)
             print(f'INFO  {entry["address"]} listed in difficult_functions.tsv (lane '
                   f'{paths.LANE}): a reference-only near miss gets no Fable try', file=sys.stderr)
+        if e and multi.max_targets() > 1:
+            e = small_group(e, q, attempts, difficult, tiers, revisit, take_revisit, labels,
+                            pair_of if resolver else None, exact, owner, pid)
         if e:
             if e.get('pair'):
                 e['pair']['states'], e['pair']['names'] = pair_states(e, ms)
@@ -256,20 +302,10 @@ def main(argv):
         workqueue.release_group(paths.CLAIMS, args[0], owner)
         return 0
     if cmd == 'record':
-        row = json.loads(args[0])
-        size = next((e['size'] for e in q if e['address'] == row['address']), None)
-        entry = {'address': row['address'], 'name': row.get('name', ''), 'size': size}
-        where = workqueue.record(paths, entry, row, tiers, take_revisit)
-        if row.get('partners'):
-            workqueue.settle_partners(paths, entry, where, row, row['partners'], tiers,
-                                      take_revisit, {e['address']: e['size'] for e in q})
-        if where in ('difficult', 'revisit'):
-            print(f'INFO  {row["address"]} listed in {where}_functions.tsv (lane {paths.LANE})')
-        elif where == 'cleared':
-            print(f'INFO  {row["address"]} taken off this lane\'s revisit_functions.tsv')
-        elif where and where.startswith('left:'):
-            print(f'INFO  {row["address"]} is exact; listed by lane {where[5:]}, left there '
-                  f'(the queue skips it because it is exact)')
+        got = json.loads(args[0])
+        # A group's session logs one row per target (harness/lib/multi.py).
+        for row in (got if isinstance(got, list) else [got]):
+            record_row(q, row, tiers, take_revisit)
         return 0
     if cmd == 'show':
         n = int(args[0]) if args else 20

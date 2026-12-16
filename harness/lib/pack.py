@@ -17,6 +17,9 @@ a list of wrong references first for a reference-only near miss (harness/lib/nea
    unit (op/UNITS.tsv), as it stands in the source.
 
 Every section that has nothing to show says so in one line, so the session does not look again.
+
+A group of small functions (harness/lib/multi.py) gets `build_group`: per target its original
+instructions, pseudo-C and callees, then the classes and the exact sample once.
 """
 import json
 import os
@@ -250,46 +253,37 @@ def callee_symbol(hit):
     return f': probably `{sym}` ({detail})'
 
 
-def build(entry, index, exe=None, matched_set=None, src_root=None, unit_map=(),
-          decomp=None, limit=None):
-    """The pack as Markdown."""
-    src_root = src_root or paths.SRC_ROOT
-    limit = limit or PACK_MAX
-    a = int(entry['address'], 16)
-    fn = index.by_address.get(a)
-    if fn is None:
-        return f'(no context pack: {entry["address"]} is not in functions.csv)\n'
-    parts = ['## Context pack', '',
-             'Gathered by the harness before this session so you need not look it up. Ghidra\'s '
-             'output is a reading aid with rough types and names; the original instructions '
-             'from build-and-verify.sh are what you match.', '']
+INTRO = ['## Context pack', '',
+         'Gathered by the harness before this session so you need not look it up. Ghidra\'s '
+         'output is a reading aid with rough types and names; the original instructions '
+         'from build-and-verify.sh are what you match.', '']
 
-    # A reference-only near miss (workqueue.route): its wrong references first, so the cap at
-    # the end never cuts them.
+
+def _nearmiss_section(entry):
+    """A reference-only near miss's wrong references (workqueue.route), or []."""
     if entry.get('nearmiss') == 'reference-only':
         from . import nearmiss
         section = nearmiss.pack_section(entry['address'])
         if section:
-            parts += [section.rstrip('\n'), '']
+            return [section.rstrip('\n'), '']
+    return []
 
+
+def _decomp_section(fn, decomp, limit=DECOMP_MAX, heading="### Ghidra's pseudo-C"):
     text = decompiled(fn.id, decomp)
-    parts.append("### Ghidra's pseudo-C")
-    parts.append('')
+    parts = [heading, '']
     if text is None:
         parts.append('(not exported: run ghidra/scripts/export_decomp.sh)')
     else:
-        parts += ['```c', cut(short_plate(text), DECOMP_MAX), '```']
+        parts += ['```c', cut(short_plate(text), limit), '```']
     parts.append('')
+    return parts
 
-    anns = source.scan_annotations(src_root, 'STARFLEETOP')
-    annotated = annotated_files(anns, src_root)
-    calls = callees(fn, index, exe, annotated)
-    parts.append('### Direct callees')
-    parts.append('')
+
+def _callee_section(calls, index, exe, table, rows, heading='### Direct callees'):
+    parts = [heading, '']
     if not calls:
         parts.append('(none found)' if exe is not None else '(the exe is not available)')
-    table = symtab.load_claims()
-    rows = symtab.load_table()
     for addr, proto, where in calls[:CALLEES_MAX]:
         line = f'- `{addr}` `{proto}`' + (f' (in `{where}`)' if where else '')
         line += callee_symbol(symtab.lookup(int(addr, 16), index, table, rows))
@@ -302,14 +296,16 @@ def build(entry, index, exe=None, matched_set=None, src_root=None, unit_map=(),
                   'under another class or signature) is refused by the Stop hook, even when the '
                   'bytes match. For an unclaimed callee the symbol listed is a lead.']
     parts.append('')
+    return parts
 
+
+def _class_section(names, src_root):
     wanted = []
-    for name in [fn.name] + [index.by_address[int(c[0], 16)].name for c in calls]:
+    for name in names:
         cls = class_of(name)
         if cls and cls not in wanted:
             wanted.append(cls)
-    parts.append('### Class declarations in the headers')
-    parts.append('')
+    parts = ['### Class declarations in the headers', '']
     used, shown, missing = 0, 0, []
     for cls in wanted:
         found = class_declaration(cls, src_root)
@@ -331,15 +327,97 @@ def build(entry, index, exe=None, matched_set=None, src_root=None, unit_map=(),
                      '. Search `' + os.path.relpath(src_root, paths.REPO) +
                      '/` before declaring one; declare a class once.')
     parts.append('')
+    return parts
 
+
+def _sample_section(fn, index, matched_set, src_root, unit_map, anns):
     sample = exact_sample(fn, index, matched_set or {}, src_root, list(unit_map), anns)
-    parts.append('### An exact function from the same class or unit')
-    parts.append('')
+    parts = ['### An exact function from the same class or unit', '']
     if sample:
         sa, sname, spath, stext = sample
         parts += [f'`{sa}` {sname}, in `{spath}`:', '', '```cpp', cut(stext, SAMPLE_MAX), '```']
     else:
         parts.append('(none yet)')
+    return parts
+
+
+def build(entry, index, exe=None, matched_set=None, src_root=None, unit_map=(),
+          decomp=None, limit=None):
+    """The pack as Markdown."""
+    src_root = src_root or paths.SRC_ROOT
+    limit = limit or PACK_MAX
+    a = int(entry['address'], 16)
+    fn = index.by_address.get(a)
+    if fn is None:
+        return f'(no context pack: {entry["address"]} is not in functions.csv)\n'
+    parts = list(INTRO)
+    # A reference-only near miss (workqueue.route): its wrong references first, so the cap at
+    # the end never cuts them.
+    parts += _nearmiss_section(entry)
+    parts += _decomp_section(fn, decomp)
+    anns = source.scan_annotations(src_root, 'STARFLEETOP')
+    calls = callees(fn, index, exe, annotated_files(anns, src_root))
+    parts += _callee_section(calls, index, exe, symtab.load_claims(), symtab.load_table())
+    parts += _class_section([fn.name] + [index.by_address[int(c[0], 16)].name for c in calls],
+                            src_root)
+    parts += _sample_section(fn, index, matched_set, src_root, unit_map, anns)
+    return cut('\n'.join(parts), limit, 'lines of the pack') + '\n'
+
+
+def original_listing(fn, exe):
+    """The original instructions of a function: one line per instruction (address, bytes,
+    disassembly) with capstone, else its bytes in rows of 16. None when they cannot be read."""
+    if exe is None or not fn.size:
+        return None
+    try:
+        code = exe.read(fn.address, fn.size)
+    except Exception:  # an image that cannot hand the function out: the session builds it
+        return None
+    try:
+        import capstone
+    except ImportError:
+        return '\n'.join(f'{fn.address + i:08x}  {code[i:i + 16].hex(" ")}'
+                         for i in range(0, len(code), 16))
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    return '\n'.join(f'{i.address:08x}  {i.bytes.hex(" "):<24} {i.mnemonic} {i.op_str}'.rstrip()
+                     for i in md.disasm(code, fn.address))
+
+
+def build_group(entry, index, exe=None, matched_set=None, src_root=None, unit_map=(),
+                decomp=None, limit=None):
+    """The pack of a group (harness/lib/multi.py) as Markdown: for each target in address order
+    its original instructions, Ghidra's pseudo-C and its direct callees; then once for the group
+    the class declarations of every target and callee, and one exact function from the lead's
+    class or unit. The pseudo-C of each target gets an equal share of the usual cap, so the
+    whole pack's cap cuts the shared sections before any target's."""
+    src_root = src_root or paths.SRC_ROOT
+    limit = limit or PACK_MAX
+    targets = entry['targets']
+    anns = source.scan_annotations(src_root, 'STARFLEETOP')
+    annotated = annotated_files(anns, src_root)
+    table, rows = symtab.load_claims(), symtab.load_table()
+    parts = list(INTRO)
+    names = []
+    for t in targets:
+        fn = index.by_address.get(int(t['address'], 16))
+        parts += [f'### `{t["address"]}` {t["name"]}', '']
+        if fn is None:
+            parts += ['(not in functions.csv)', '']
+            continue
+        parts += _nearmiss_section(t)
+        listing = original_listing(fn, exe)
+        parts += ['#### Original instructions', '']
+        parts += ['```', listing, '```'] if listing else ['(the exe is not available)']
+        parts.append('')
+        parts += _decomp_section(fn, decomp, DECOMP_MAX // len(targets),
+                                 "#### Ghidra's pseudo-C")
+        calls = callees(fn, index, exe, annotated)
+        parts += _callee_section(calls, index, exe, table, rows, '#### Direct callees')
+        names += [fn.name] + [index.by_address[int(c[0], 16)].name for c in calls]
+    parts += _class_section(names, src_root)
+    lead = index.by_address.get(int(entry['address'], 16))
+    if lead is not None:
+        parts += _sample_section(lead, index, matched_set, src_root, unit_map, anns)
     return cut('\n'.join(parts), limit, 'lines of the pack') + '\n'
 
 

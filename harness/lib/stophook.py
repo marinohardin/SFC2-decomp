@@ -39,7 +39,10 @@ def _down(verify, address, old):
 
 
 def decide(claim, verify, blocks):
-    """The decision of `_decide` with the pair partners' results added to the message."""
+    """The decision of `_decide` with the pair partners' results added to the message; a group
+    of small functions (harness/lib/multi.py) is judged by `decide_group`."""
+    if len(claim.get('targets') or []) > 1:
+        return decide_group(claim, verify, blocks)
     allow, message = _decide(claim, verify, blocks)
     notes = partner_note(claim, verify)
     return allow, message + ('\n' + '\n'.join(notes) if notes else '')
@@ -84,3 +87,44 @@ def _decide(claim, verify, blocks):
     return False, (f'{claim["address"]} scores {res.get("score", 0.0):.2f}%, not above the '
                    f'{base:.2f}% it had when this session started. Keep working on the '
                    f'function, or stop again to give up.\n' + lines)
+
+
+def decide_group(claim, verify, blocks):
+    """A group's session may finish when the build is clean, no target holds a stand-in, at
+    least one target is above its starting score (or newly exact) and none is below it. The
+    loop then judges and keeps each target on its own."""
+    if blocks >= claim.get('max_blocks', 3):
+        return True, 'stop allowed after repeated refusals; the attempt is recorded as failed'
+    targets = list(claim['targets'])
+    if verify is None:
+        return False, ('build-and-verify.sh did not run to completion. BUILD HAS FAILED. Fix the '
+                       'source and run harness/build-and-verify.sh ' + ' '.join(targets))
+    lines = '\n'.join(verify.get('lines', []))
+    if verify.get('exit') == 1:
+        return False, 'A previously matched function regressed. Undo that first.\n' + lines
+    if verify.get('exit') != 0:
+        return False, ('The build is not clean. Fix it, or leave a function you give up on '
+                       'unclaimed rather than broken.\n' + lines)
+    mine = [b for a in targets for b in standins(verify, a)]
+    if mine:
+        return False, ('A function calls a claimed function through a stand-in: a declaration '
+                       'that compiles to another symbol than the claim. Declare each callee as '
+                       'its claim does and remove the stand-in, even if the score drops.\n' +
+                       '\n'.join(f'- {b["function"]}: {b["target"]} is claimed as '
+                                 f'{b["claimed"]}; it names {b["symbol"]}' for b in mine))
+    olds = claim.get('target_baselines') or {}
+    up = [a for a in targets if _up(verify, a, olds.get(a) or {})]
+    down = [a for a in targets if _down(verify, a, olds.get(a) or {})]
+    states = []
+    for a in targets:
+        r = next((x for x in verify.get('results', []) if x.get('address') == a), None)
+        shown = ('not claimed' if r is None else 'exact' if r.get('exact') else
+                 '%.2f%%' % r.get('score', 0.0))
+        states.append(f'{a}: {shown} (started at {(olds.get(a) or {}).get("score", 0.0):.2f}%)')
+    if down:
+        return False, ('Below the starting score: ' + ', '.join(down) + '. Undo that function\'s '
+                       'change (or leave it as it was), then stop.\n' + '\n'.join(states))
+    if up:
+        return True, f'{len(up)} of {len(targets)} functions improved\n' + '\n'.join(states)
+    return False, ('No function scores above its starting score. Keep working on them, or stop '
+                   'again to give up.\n' + '\n'.join(states) + '\n' + lines)
