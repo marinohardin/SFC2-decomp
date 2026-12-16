@@ -11,6 +11,7 @@
 
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tAddressMgr.h"
+#include "unsorted/nSwitch__tResponse.h"
 
 namespace nStoredProcedureArguments
 {
@@ -23,6 +24,13 @@ namespace nStoredProcedureArguments
 
         virtual void StreamOut(nDataStore::tOutput& output) const;
         virtual void StreamIn(nDataStore::tInput& input);
+
+        // Name from the exe's RTTI; vftable 0x007b3f78, no member of its own.
+        class tMoveAIRequestResponse : public nSwitch::tResponse
+        {
+        public:
+            tMoveAIRequestResponse() : nSwitch::tResponse(0) {}
+        };
     };
 }
 

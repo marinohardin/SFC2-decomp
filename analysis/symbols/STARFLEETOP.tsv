@@ -12693,7 +12693,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005af00b	function	fn_005af00b					none
 0x005af139	function	fn_005af139					none
 0x005af141	function	fn_005af141					none
-0x005af179	function	fn_005af179	nAsyncMapProcedures::tMoveAIs				vtable
+0x005af179	function	fn_005af179	nAsyncMapProcedures::tMoveAIs	?vfunction5@tMoveAIs@nAsyncMapProcedures@@UAEXXZ	claim		vtable
 0x005af1ce	function	fn_005af1ce		??1?$vector@Ufn_005bb6fc_element@@V?$allocator@Ufn_005bb6fc_element@@@std@@@std@@QAE@XZ	add		none
 0x005af201	function	fn_005af201					none
 0x005af212	function	fn_005af212					none
@@ -20905,7 +20905,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00716250	function	nSwitch::tResponse::scalar_deleting_destructor	nSwitch::tResponse	??_GtResponse@nSwitch@@UAEPAXI@Z	claim		rtti
 0x00716270	function	nSwitch::tResponse::~tResponse	nSwitch::tResponse	??1tResponse@nSwitch@@UAE@XZ	claim		claim
 0x00716280	function	fn_00716280	nSwitch::tAssignSwitchID	?StreamIn@tResponse@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	add		vtable
-0x00716310	function	fn_00716310	tGLDC				vtable
+0x00716310	function	fn_00716310	tGLDC	?fn_00716310@tResponse@nSwitch@@QAEXJ@Z	add		vtable
 0x00716320	function	nSwitch::tRequestWithResponse::tRequestWithResponse	nSwitch::tRequestWithResponse	??0tRequestWithResponse@nSwitch@@QAE@XZ	add		rtti
 0x00716370	function	nSwitch::tRequestWithResponse::tRequestWithResponse	nSwitch::tRequestWithResponse	??0tRequestWithResponse@nSwitch@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@J@Z	add		rtti
 0x00716400	function	nSwitch::tRequestWithResponse::~tRequestWithResponse	nSwitch::tRequestWithResponse	??1tRequestWithResponse@nSwitch@@UAE@XZ	claim		rtti

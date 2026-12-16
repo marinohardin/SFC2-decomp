@@ -9,3 +9,14 @@
 nAsyncMapProcedures::tMoveAIs::~tMoveAIs()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x005af179
+void nAsyncMapProcedures::tMoveAIs::vfunction5()
+{
+	nStoredProcedureArguments::tMoveAIRequest::tMoveAIRequestResponse response;
+	response.fn_00716310( 0 );
+
+	// MATCH-ONLY: the original calls slot 5 through the vtable, not statically.
+	nSwitch::tRequestWithResponse* request = &field_68;
+	request->vfunction6( response );
+}
