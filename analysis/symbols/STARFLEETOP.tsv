@@ -10689,7 +10689,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055ea6c	function	nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::tGetNotifiesResponse	nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse				rtti
 0x0055ea9f	function	fn_0055ea9f	nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse				vtable
 0x0055eabe	function	fn_0055eabe	nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse				vtable
-0x0055eadd	function	nStoredProcedureArguments::tGetNotifies::tGetNotifies	nStoredProcedureArguments::tGetNotifies				rtti
+0x0055eadd	function	nStoredProcedureArguments::tGetNotifies::tGetNotifies	nStoredProcedureArguments::tGetNotifies	??0tGetNotifies@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x0055eaef	function	nStoredProcedureArguments::tGetNotifies::scalar_deleting_destructor	nStoredProcedureArguments::tGetNotifies				rtti
 0x0055eb0b	function	nStoredProcedureArguments::tGetNotifies::~tGetNotifies	nStoredProcedureArguments::tGetNotifies				rtti
 0x0055eb16	function	fn_0055eb16					none
