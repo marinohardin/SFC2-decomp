@@ -87,6 +87,29 @@ void tHUDText_SFC::vfunction5(tGLSurface* surface)
     }
 }
 
+// FUNCTION: STARFLEETOP 0x0050a60c
+void tHUDText_SFC::vfunction4(short* param_1, long param_2)
+{
+    if (param_1 != 0)
+    {
+        long length = 0;
+        for (short* p = param_1; *p != 0; p++)
+        {
+            length++;
+        }
+        short* text = new short[length + 1];
+        if (text != 0)
+        {
+            for (long i = 0; i < length; i++)
+            {
+                text[i] = param_1[i];
+            }
+            text[length] = 0;
+            fn_0050a552(length, text, param_2);
+        }
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x0050b3c8
 void tHUDText_SFC::vfunction2()
 {

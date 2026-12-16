@@ -18,9 +18,9 @@ public:
     tHUDText_SFC();
     virtual ~tHUDText_SFC();
     virtual void vfunction2();
-    // HYPOTHESIS: slots 3 to 5 only hold their places; their signatures are not yet known.
+    // HYPOTHESIS: slot 2 (vfunction3) only holds its place; its signature is not yet known.
     virtual void vfunction3();
-    virtual void vfunction4();
+    virtual void vfunction4(short* param_1, long param_2);
     virtual void vfunction5(tGLSurface* surface);
     virtual void vfunction6(long param_1, long param_2, long param_3, long param_4);
     // HYPOTHESIS: members of this class; the symbol table gives 0x0050a3cd, 0x0050a4d2 and
@@ -29,6 +29,9 @@ public:
     bool fn_0050a3cd();
     void fn_0050a4d2(tGLSurface* surface, long x, long y, long* line);
     void fn_0050b4d9();
+    // HYPOTHESIS: a member; slot 3 passes it this, the length, a new copy of its text and its
+    // second argument.
+    void fn_0050a552(long length, short* text, long param_3);
 
     long field_4;
     long field_8;

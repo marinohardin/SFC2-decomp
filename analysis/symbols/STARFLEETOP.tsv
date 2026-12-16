@@ -7722,8 +7722,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050a3cd	function	fn_0050a3cd		?fn_0050a3cd@tHUDText_SFC@tState_Namespace_HUDText@@QAE_NXZ	add		none
 0x0050a419	function	fn_0050a419	tState_Namespace_HUDText::tHUDText_SFC	?vfunction5@tHUDText_SFC@tState_Namespace_HUDText@@UAEXPAVtGLSurface@@@Z	claim		vtable
 0x0050a4d2	function	fn_0050a4d2		?fn_0050a4d2@tHUDText_SFC@tState_Namespace_HUDText@@QAEXPAVtGLSurface@@JJPAJ@Z	add		none
-0x0050a552	function	fn_0050a552					none
-0x0050a60c	function	fn_0050a60c	tState_Namespace_HUDText::tHUDText_SFC				vtable
+0x0050a552	function	fn_0050a552		?fn_0050a552@tHUDText_SFC@tState_Namespace_HUDText@@QAEXJPAFJ@Z	add		none
+0x0050a60c	function	fn_0050a60c	tState_Namespace_HUDText::tHUDText_SFC	?vfunction4@tHUDText_SFC@tState_Namespace_HUDText@@UAEXPAFJ@Z	claim		vtable
 0x0050a66f	function	fn_0050a66f	tState_Namespace_HUDText::tHUDText_SFC				vtable
 0x0050a710	function	fn_0050a710		?fn_0050a710@@YAHPAX@Z	claim		none
 0x0050a745	function	fn_0050a745		?fn_0050a745@@YGKPAX@Z	add		none
