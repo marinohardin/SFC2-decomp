@@ -1,4 +1,5 @@
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tIndividualShipSystemList.h"
 
 // FUNCTION: STARFLEETOP 0x00453263
 void tIndividualShipSystem::vfunction20(int param_1, unsigned int param_2)
@@ -21,4 +22,24 @@ void tIndividualShipSystem::vfunction21(int param_1, unsigned int param_2)
         flags = 5;
     }
     vfunction22(param_1, param_2, flags);
+}
+
+// HYPOTHESIS: param_1 is a stream whose dwords at +4 and +0x10 bound its buffer and +8, +0xc
+// its used part; members are written until more than half the buffer is used, or one only
+// when param_2 is set.
+// FUNCTION: STARFLEETOP 0x00453326
+tIndividualShipSystem* tIndividualShipSystemList::vfunction27(int param_1, int param_2, tIndividualShipSystem* param_3)
+{
+    tIndividualShipSystem* pSystem = param_3 ? param_3 : vfunction2();
+    int half = (*(int*)(param_1 + 0x10) - *(int*)(param_1 + 4)) >> 1;
+    while (pSystem) {
+        pSystem->vfunction20(param_1, param_2);
+        int used = *(int*)(param_1 + 0xc) - *(int*)(param_1 + 8);
+        pSystem = vfunction5(pSystem);
+        if (half < used)
+            return pSystem;
+        if (param_2)
+            return pSystem;
+    }
+    return 0;
 }
