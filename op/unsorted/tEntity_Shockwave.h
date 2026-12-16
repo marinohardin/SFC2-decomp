@@ -22,7 +22,8 @@ public:
 	virtual void vfunction22(unsigned aIndex, void *aRecord);
 
 	double	field_0x88;	// HYPOTHESIS: the time the shockwave started
-	char	field_0x90[0x98 - 0x90];
+	char	field_0x90[0x94 - 0x90];
+	float	field_0x94;	// HYPOTHESIS: the factor vfunction14 applies to fRadius
 };
 
 // HYPOTHESIS: RTTI's estimate (152 bytes).

@@ -15,3 +15,9 @@ int tEntity_Shockwave::vfunction18()
 {
 	return 5;
 }
+
+// FUNCTION: STARFLEETOP 0x00421671
+float tEntity_Shockwave::vfunction14()
+{
+	return field_0x94 * fRadius;
+}
