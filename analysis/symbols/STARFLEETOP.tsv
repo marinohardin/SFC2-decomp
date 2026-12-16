@@ -14180,8 +14180,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005dffc7	function	fn_005dffc7					none
 0x005dfffa	function	fn_005dfffa					none
 0x005e0013	function	tMemberCallback<nAsyncClientMapProcedures::tMapChange,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMapProcedures::tMapChange,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientMapProcedures::tMapChange,nDataStore::tBuffer_const*>				rtti
-0x005e0073	function	nAsyncClientMapProcedures::tMapChange::scalar_deleting_destructor	nAsyncClientMapProcedures::tMapChange				rtti
-0x005e008f	function	nAsyncClientMapProcedures::tMapChange::~tMapChange	nAsyncClientMapProcedures::tMapChange				rtti
+0x005e0073	function	nAsyncClientMapProcedures::tMapChange::scalar_deleting_destructor	nAsyncClientMapProcedures::tMapChange	??_GtMapChange@nAsyncClientMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005e008f	function	nAsyncClientMapProcedures::tMapChange::~tMapChange	nAsyncClientMapProcedures::tMapChange	??1tMapChange@nAsyncClientMapProcedures@@UAE@XZ	claim		rtti
 0x005e009a	function	fn_005e009a	nAsyncClientMapProcedures::tMapChange	?fn_005e009a@tMapChange@nAsyncClientMapProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x005e0242	function	fn_005e0242					none
 0x005e0275	function	fn_005e0275					none
