@@ -10758,9 +10758,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055fb9a	function	nStoredProcedureArguments::tVerifyClientRequest::~tVerifyClientRequest	nStoredProcedureArguments::tVerifyClientRequest				rtti
 0x0055fc09	function	fn_0055fc09	nStoredProcedureArguments::tVerifyClientRequest				vtable
 0x0055fc53	function	fn_0055fc53	nStoredProcedureArguments::tVerifyClientRequest				vtable
-0x0055fc9d	function	fn_0055fc9d					none
-0x0055fca4	function	fn_0055fca4					none
-0x0055fcab	function	fn_0055fcab					none
+0x0055fc9d	function	fn_0055fc9d		?fn_0055fc9d@fn_0055fc9d_Object@@QAEPAXXZ	claim		none
+0x0055fca4	function	fn_0055fca4		?fn_0055fca4@fn_0055fc9d_Object@@QAEPAXXZ	claim		none
+0x0055fcab	function	fn_0055fcab		?fn_0055fcab@fn_0055fc9d_Object@@QAEPAXXZ	claim		none
 0x0055fcb2	function	fn_0055fcb2		?_Copy@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@IAEXABV12@@Z	add		none
 0x0055fd14	function	fn_0055fd14		?_Init@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@IAEXXZ	add		none
 0x0055fd64	function	fn_0055fd64					none
