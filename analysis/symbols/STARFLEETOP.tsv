@@ -4943,7 +4943,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ae497	function	fn_004ae497					none
 0x004ae577	function	fn_004ae577	tState_Namespace_Tactical::tCamera_OverTheShoulder	?vfunction2@tCamera_OverTheShoulder@tState_Namespace_Tactical@@UAEXXZ	claim		none
 0x004ae5ae	function	fn_004ae5ae	tState_Namespace_Tactical::tCamera_OverTheShoulder				vtable
-0x004aeaf5	function	fn_004aeaf5	tState_Namespace_Tactical::tCamera_OverTheShoulder				vtable
+0x004aeaf5	function	fn_004aeaf5	tState_Namespace_Tactical::tCamera_OverTheShoulder	?vfunction5@tCamera_OverTheShoulder@tState_Namespace_Tactical@@UAEXM@Z	claim		vtable
 0x004aeb67	function	fn_004aeb67	tState_Namespace_Tactical::tCamera_OverTheShoulder				vtable
 0x004aebc0	function	fn_004aebc0	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder	?vfunction2@tCamera_ReverseOverTheShoulder@tState_Namespace_Tactical@@UAEXXZ	claim		none
 0x004aebea	function	fn_004aebea	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder				vtable
