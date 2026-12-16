@@ -231,7 +231,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00407999	function	fn_00407999					none
 0x004079c2	function	fn_004079c2					none
 0x00407a31	function	tSession::~tSession	tSession				rtti
-0x00407c12	function	fn_00407c12	tSession				vtable
+0x00407c12	function	fn_00407c12	tSession	?mInvalidate@tSession@@UAEXXZ	claim		vtable
 0x00407c17	function	tCookie::operator==	tCookie	??8tCookie@@UBEEABV0@@Z	claim		claim
 0x00407c29	function	tCookie::operator<	tCookie	??MtCookie@@UBEEABV0@@Z	claim		claim
 0x00407c3a	function	tPath::tPath	tPath	??0tPath@@QAE@ABV0@@Z	claim		claim

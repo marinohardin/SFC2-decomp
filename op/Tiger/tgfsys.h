@@ -51,8 +51,9 @@ class tSession: public tCookie
 {
 public:
 	// HYPOTHESIS: the cookie is set in these bodies, after the vtable pointer, as the original
-	// stores show.
-	tSession() { mInvalidate(); }
+	// stores show. MATCH-ONLY: qualified so the store stays inline; the out-of-line override
+	// (STARFLEETOP 0x00407c12) does the same, and a call to it costs twfsys two scores.
+	tSession() { tCookie::mInvalidate(); }
 	tSession( const tSession &other ) { *this = other; }
 	// HYPOTHESIS: declared in the class: with the compiler's implicit assignment,
 	// tFSSession::mDuplicatePath (STARFLEETOP 0x0061ca60) calls it out of line where the original
@@ -61,7 +62,7 @@ public:
 
 	// HYPOTHESIS: the session overrides the first virtual with an out-of-line copy (STARFLEETOP 0x00407c81).
 	virtual iTruth	mValid( void );
-
+	virtual void	mInvalidate( void );
 	void	mAddCookie( tVolume &volume );
 	void	mAddCookie( tDir &dir );
 	void	mAddCookie( tPath &path );
