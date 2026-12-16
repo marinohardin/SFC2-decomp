@@ -43,4 +43,18 @@ void tSellShipRequest::StreamOut( nDataStore::tOutput& output ) const
 		const_cast<std::map< std::string, float >*>( &m_64 ) );
 }
 
+// FUNCTION: STARFLEETOP 0x0055a0e1
+void tSellShipRequest::StreamIn( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+
+	fn_0055a297(
+		fn_005597df(
+			fn_005597df(
+				input >> *reinterpret_cast<int32*>( m_18 ) >> m_1c >> m_2c,
+				&m_3c ),
+			&m_50 ),
+		&m_64 );
+}
+
 };
