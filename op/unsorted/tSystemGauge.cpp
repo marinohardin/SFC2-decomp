@@ -7,6 +7,7 @@ tSystemGauge::tSystemGauge()
 	fn_004d35ac( &field_ac, "PlayerShipSystem" );
 }
 
+// FUNCTION: STARFLEETOP 0x004c4917
 // FUNCTION: STARFLEETOP 0x004c4933
 tSystemGauge::~tSystemGauge()
 {
