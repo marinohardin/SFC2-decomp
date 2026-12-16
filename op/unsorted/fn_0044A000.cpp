@@ -57,6 +57,23 @@ bool tShipSystemsExt::vfunction17()
     return false;
 }
 
+// HYPOTHESIS: true when some weapon in vfunction18's slots can fire; without param_1 only
+// weapons whose byte at +0x136 is set count.
+// FUNCTION: STARFLEETOP 0x0044a21d
+bool tShipSystemsExt::vfunction21( bool param_1 )
+{
+    for ( int i = 0x31; i < 0x49; i++ )
+    {
+        tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+        if ( weapon != 0 && ( param_1 || weapon->pad_136[0] ) && weapon->vfunction134()
+             && weapon->vfunction130() && weapon->vfunction133() == 0 )
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
 // FUNCTION: STARFLEETOP 0x0044a4c4
 void tShipSystemsExt::vfunction10()
 {
