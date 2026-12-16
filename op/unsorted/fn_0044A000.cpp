@@ -11,10 +11,12 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tNetMsg_kUpdateInternals.h"
 #include "unsorted/fn_0040ce21_type.h"
+#include "Source/entity/entity_physical.h"
 
 extern tEntityMgr g_008e1060;
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
+extern float g_00799ed0;
 
 // FUNCTION: STARFLEETOP 0x0044a16c
 void tShipSystemsExt::vfunction15( tNetMsg_kUpdateInternals* msg )
@@ -207,6 +209,22 @@ float tShipSystemsExt::vfunction22( float param_1 )
     if ( (float)m7b0 == (float)m78c && (float)m78c != param_1 )
         m6c0 = g_00c7c148;
     return m7b0.m18;
+}
+
+// FUNCTION: STARFLEETOP 0x0044aa6e
+float tShipSystemsExt::vfunction23( float param_1 )
+{
+    static fn_0040ce21_type marker( "I want to go this fast!" );
+    if ( param_1 > g_00799ed0 )
+        param_1 = g_00799ed0;
+    tMinMaxFloat* value = &m768;
+    value->vfunction3( param_1 );
+    value->vfunction3( (float)m768 );
+    float scale = ((tPhysicalEntity*)m6ac)->vfunction55();
+    if ( scale == 0.0f )
+        scale = 1;
+    vfunction22( scale * param_1 );
+    return m768.m18;
 }
 
 // FUNCTION: STARFLEETOP 0x0044ab19
