@@ -8,12 +8,12 @@ void fn_0048f689( fn_004a7639_Object *aObject );
 // RTTI gives tShieldBtn : tSystemButton : tVarImageBtn : tValueBtn : tButton : tControl.
 // HYPOTHESIS: tSystemButton's +0x180 points to the object passed on (the callee's symbol names
 // its type).
-// HYPOTHESIS: slots 48 to 52 hold the place of slot 53; their signatures are not known.
+// HYPOTHESIS: vfunction49 to vfunction52 hold the place of vfunction53; their signatures are not
+// known. vfunction48 (slot 47) is tVarImageBtn's.
 class tShieldBtn : public tSystemButton
 {
 public:
 	virtual void vfunction43( tPoint pt );
-	virtual void vfunction48();
 	virtual void vfunction49();
 	virtual void vfunction50();
 	virtual void vfunction51();

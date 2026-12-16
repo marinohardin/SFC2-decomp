@@ -13,5 +13,5 @@
 // FUNCTION: STARFLEETOP 0x004d69e1
 void tRepairBtn::vfunction48( int arg )
 {
-	fn_004d4de4( arg );
+	tVarImageBtn::vfunction48( arg );
 }
