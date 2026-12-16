@@ -1,6 +1,13 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tVerifyClientRequest__tVerifyClientRequestResponse.cpp
-// Functions: 0x005cfe09 to 0x005cfe81, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/nStoredProcedureArguments__tVerifyClientRequest.h"
+
+namespace nStoredProcedureArguments
+{
+
+// HYPOTHESIS: the original writes no vftable pointer here, so it was probably the compiler's implicit destructor
+// FUNCTION: STARFLEETOP 0x005cfe81
+// FUNCTION: STARFLEETOP 0x005cfe4a
+tVerifyClientRequest::tVerifyClientRequestResponse::~tVerifyClientRequestResponse()
+{
+}
+
+}

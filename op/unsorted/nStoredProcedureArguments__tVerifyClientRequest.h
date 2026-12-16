@@ -21,6 +21,7 @@ namespace nStoredProcedureArguments
 		class tVerifyClientRequestResponse : public tDateAndTime
 		{
 		public:
+			~tVerifyClientRequestResponse();
 			void vfunction2( nDataStore::tOutput& output ) const;
 			std::string fn_0055f939() const;
 

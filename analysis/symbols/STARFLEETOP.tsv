@@ -13605,8 +13605,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cfa62	function	fn_005cfa62					none
 0x005cfd75	function	fn_005cfd75					none
 0x005cfe09	function	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse::tVerifyClientRequestResponse	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse				rtti
-0x005cfe4a	function	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse::~tVerifyClientRequestResponse	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse				rtti
-0x005cfe81	function	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse::scalar_deleting_destructor	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse				rtti
+0x005cfe4a	function	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse::~tVerifyClientRequestResponse	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse	??1tVerifyClientRequestResponse@tVerifyClientRequest@nStoredProcedureArguments@@UAE@XZ	claim		rtti
+0x005cfe81	function	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse::scalar_deleting_destructor	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse	??_GtVerifyClientRequestResponse@tVerifyClientRequest@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
 0x005cfe9d	function	fn_005cfe9d		?fn_005cfe9d@fn_005cfe9d_owner@@QAE_NHHH@Z	claim		none
 0x005cfed3	function	fn_005cfed3					none
 0x005cff98	function	tSecurityCtlrS::scalar_deleting_destructor	tSecurityCtlrS	??_GtSecurityCtlrS@@UAEPAXI@Z	claim		rtti
