@@ -12503,7 +12503,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a7c44	function	tEconomyRelayS::tEconomyRelayS	tEconomyRelayS				rtti
 0x005a7cad	function	tEconomyRelayS::scalar_deleting_destructor	tEconomyRelayS	??_GtEconomyRelayS@@UAEPAXI@Z	claim		rtti
 0x005a7cc9	function	tEconomyRelayS::~tEconomyRelayS	tEconomyRelayS	??1tEconomyRelayS@@UAE@XZ	claim		claim
-0x005a7d33	function	fn_005a7d33	tEconomyRelayS				vtable
+0x005a7d33	function	fn_005a7d33	tEconomyRelayS	?fn_slot3@tEconomyRelayS@@UAE_NXZ	claim		vtable
 0x005a7d79	function	fn_005a7d79	tEconomyRelayS				vtable
 0x005a7e55	function	fn_005a7e55		?fn_005a7e55@fn_005a7e55_owner@@QAEXPAPAVtAsyncEconomyProcedure_tInitialize@nAsyncEconomyProcedures@@@Z	claim		none
 0x005a7eb9	function	fn_005a7eb9		?fn_005a7eb9@fn_005a7e55_owner@@QAEXPAPAVtAsyncEconomyProcedure_tTurnBreak@nAsyncEconomyProcedures@@@Z	claim		none
