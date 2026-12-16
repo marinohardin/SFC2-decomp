@@ -19,12 +19,12 @@ public:
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 	virtual void vfunction16();	// HYPOTHESIS: the signature
 
-	long	field_20;	// HYPOTHESIS: the type
+	float	field_20;	// HYPOTHESIS: the meaning (0x00502b35 stores the float at 0x0092f61c)
 	tPoint3	field_24;
 	tPoint3	field_30;
 	float	field_3c;
 	long	field_40;	// HYPOTHESIS: the type
-	long	field_44;	// HYPOTHESIS: the type (slot 11 stores 0 or 1)
+	char	field_44;	// HYPOTHESIS: the type (a byte store of 1 in 0x00502b35; slot 11 stores 0 or 1)
 };
 
 typedef char tFx_PPDWave_size_is_0x48[sizeof(tFx_PPDWave) == 0x48 ? 1 : -1];
