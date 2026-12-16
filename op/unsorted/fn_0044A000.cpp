@@ -133,6 +133,25 @@ void tShipSystemsExt::vfunction7()
     }
 }
 
+// FUNCTION: STARFLEETOP 0x0044a6d1
+void tShipSystemsExt::vfunction9()
+{
+    tShieldGroup* shields = dynamic_cast<tShieldGroup*>( ((tIndividualShipSystem**)m584)[28] );
+    if ( shields != 0 )
+    {
+        shields->vfunction106();
+    }
+    for ( int i = 0x31; i < 0x49; i++ )
+    {
+        tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+        if ( weapon != 0 && weapon->vfunction56() > 0 )
+        {
+            weapon->pad_136[0] = 0;
+            weapon->vfunction63();
+        }
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x0044a910
 void tShipSystemsExt::vfunction16()
 {
