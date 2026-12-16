@@ -5448,7 +5448,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c16ef	function	tDropList::tDropList	tDropList	??0tDropList@@QAE@XZ	add		rtti
 0x004c178f	function	tNotifiee::~tNotifiee	tNotifiee	??0tValueBtn@@QAE@XZ	callers		rtti
 0x004c1806	function	tButton::tButton	tButton				rtti
-0x004c1847	function	tButton::~tButton	tButton				rtti
+0x004c1847	function	tButton::~tButton	tButton	??1tButton@@UAE@XZ	claim		rtti
 0x004c1885	function	tButton::scalar_deleting_destructor	tButton				fid
 0x004c18a1	function	tTallyButton::~tTallyButton	tTallyButton	??1tValueBtn@@UAE@XZ	callers		rtti
 0x004c1919	function	tSpriteCntl::~tSpriteCntl	tSpriteCntl	??1tSpriteCntl@@UAE@XZ	claim		claim
