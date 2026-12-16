@@ -17,6 +17,7 @@ extern tEntityMgr g_008e1060;
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
 extern float g_00799ed0;
+extern float g_00795620;
 
 // FUNCTION: STARFLEETOP 0x0044a16c
 void tShipSystemsExt::vfunction15( tNetMsg_kUpdateInternals* msg )
@@ -231,4 +232,31 @@ float tShipSystemsExt::vfunction23( float param_1 )
 void tShipSystemsExt::vfunction174()
 {
     m740 = vfunction151();
+}
+
+// FUNCTION: STARFLEETOP 0x0044ab2c
+void tShipSystemsExt::vfunction173()
+{
+    float current = (float)vfunction151();
+    float full = (float)m740;
+    if ( full != 0.0f )
+    {
+        tMinMaxFloat* value = &m8ac;
+        value->vfunction3( current / full );
+    }
+    else
+    {
+        tMinMaxFloat* value = &m8ac;
+        value->vfunction3( g_00795620 );
+    }
+    int count = 0;
+    for ( int i = 0x31; i < 0x49; i++ )
+    {
+        if ( ((tIndividualShipSystem**)m584)[i] != 0 )
+            count++;
+    }
+    if ( count > 4 )
+        m9b8 = 1.0f;
+    else
+        m9b8 = 0.5f;
 }
