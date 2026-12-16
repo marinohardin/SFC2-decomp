@@ -24,6 +24,22 @@ bool tESG2::vfunction134()
 	return result;
 }
 
+// HYPOTHESIS: a float constant (1.0) kept at its own address next to tESG2's vftable, not a pooled literal.
+extern const float g_007a6da4;
+
+// FUNCTION: STARFLEETOP 0x004dd30d
+int tESG2::vfunction156()
+{
+	int total = 0;
+	int count = vfunction106();
+	for (int i = 0; i < count; i++)
+	{
+		if (field_490[i] > 0.0f && field_490[i] <= g_007a6da4)
+			total += field_4a0[i];
+	}
+	return total;
+}
+
 // FUNCTION: STARFLEETOP 0x004ddcb9
 // FUNCTION: STARFLEETOP 0x004ddcaf
 tESG_Creator g_ESG_Creator;
