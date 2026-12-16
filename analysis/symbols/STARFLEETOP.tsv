@@ -7075,9 +7075,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e9ecb	function	fn_004e9ecb	tPlasmaDRackTube				vtable
 0x004ea379	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004ea379@tPlasmaDRackTube@@QAEXHH@Z	claim		rtti
 0x004ea406	function	fn_004ea406	tPlasmaDRackTube	?vfunction134@tPlasmaDRackTube@@UAE_NXZ	claim		none
-0x004ea450	function	fn_004ea450	tPlasmaDRackTube				vtable
+0x004ea450	function	fn_004ea450	tPlasmaDRackTube	?vfunction100@tPlasmaDRackTube@@UAEXXZ	claim		vtable
 0x004ea472	function	fn_004ea472	tAntiDroneRack	?vfunction135@tAntiDroneRack@@UAEMH@Z	claim		none
-0x004ea48c	function	fn_004ea48c	tPlasmaDRackTube				vtable
+0x004ea48c	function	fn_004ea48c	tPlasmaDRackTube	?vfunction105@tPlasmaDRackTube@@UAEXH@Z	claim		vtable
 0x004ea4cd	function	fn_004ea4cd					none
 0x004ea4d7	function	fn_004ea4d7					none
 0x004ea4ed	function	tPlasmaDRackTube12::tPlasmaDRackTube12	tPlasmaDRackTube12	??0tPlasmaDRackTube12@@QAE@XZ	claim		claim
