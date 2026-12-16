@@ -206,4 +206,3 @@ address	base symbol	new symbol
 0x0042fc1f	?vfunction17@t3DVisual_Model@@QAEHH@Z	?vfunction17@t3DVisual_Model@@UAEHH@Z
 0x0042fc40	?vfunction18@t3DVisual_Model@@QAEXXZ	?vfunction18@t3DVisual_Model@@UAEXXZ
 0x0042fc48	?vfunction19@t3DVisual_Model@@QAEHXZ	?vfunction19@t3DVisual_Model@@UAEHXZ
-0x0040f87f	?vfunction4@tSphere@@UAEXPAVfn_0040f87f_Target@@@Z	?vfunction4@tSphere@@UAEXPAVtViewer_0042fd3f@@@Z

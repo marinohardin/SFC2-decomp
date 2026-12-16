@@ -6,7 +6,7 @@
 
 #include "Tiger/tvectormath.h"
 
-class tViewer_0042fd3f;
+class fn_0040f87f_Target;
 
 // tSphere::vfunction10 (0x0040f99d) takes a tMatrix by value (it returns with ret 0x44) and
 // transforms each 12-byte vertex of field_4 with tMatrix::mTransform (0x0069c970).
@@ -21,7 +21,7 @@ public:
     // HYPOTHESIS: vtable slot 2.
     virtual void vfunction3();
     // HYPOTHESIS: vtable slot 3.
-    virtual void vfunction4(tViewer_0042fd3f *param_1);
+    virtual void vfunction4(fn_0040f87f_Target *param_1);
     // HYPOTHESIS: a later vtable slot; its position is not yet placed.
     virtual void vfunction11();
     // HYPOTHESIS: vtable slot 4.
