@@ -14164,8 +14164,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005df6e2	function	fn_005df6e2					none
 0x005df715	function	fn_005df715					none
 0x005df72e	function	nAsyncClientMapProcedures::tGetEmpireInfo::tGetEmpireInfo	nAsyncClientMapProcedures::tGetEmpireInfo	??0tGetEmpireInfo@nAsyncClientMapProcedures@@QAE@PAX@Z	claim		claim
-0x005df7ef	function	nAsyncClientMapProcedures::tGetEmpireInfo::scalar_deleting_destructor	nAsyncClientMapProcedures::tGetEmpireInfo				rtti
-0x005df80b	function	nAsyncClientMapProcedures::tGetEmpireInfo::~tGetEmpireInfo	nAsyncClientMapProcedures::tGetEmpireInfo				rtti
+0x005df7ef	function	nAsyncClientMapProcedures::tGetEmpireInfo::scalar_deleting_destructor	nAsyncClientMapProcedures::tGetEmpireInfo	??_GtGetEmpireInfo@nAsyncClientMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005df80b	function	nAsyncClientMapProcedures::tGetEmpireInfo::~tGetEmpireInfo	nAsyncClientMapProcedures::tGetEmpireInfo	??1tGetEmpireInfo@nAsyncClientMapProcedures@@UAE@XZ	claim		rtti
 0x005df816	function	fn_005df816		?fn_005df816@tGetEmpireInfo@nAsyncClientMapProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	callers		none
 0x005df925	function	fn_005df925		?fn_005df925@tGetEmpireInfo@nAsyncClientMapProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	callers		none
 0x005df9e5	function	fn_005df9e5					none
