@@ -2,6 +2,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/nStoredProcedureArguments__tSetPreparedMissionsIDRequest.h"
+#include "unsorted/nSwitch__tAddress.h"
 
 using namespace nSwitch;
 
@@ -11,6 +12,15 @@ nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsID
 }
 
 // FUNCTION: STARFLEETOP 0x00555e27 ??1tSetPreparedMissionsIDRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x00555e6b
+nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const nDatabase::tID& param_4, bool param_5 )
+	: tRequestWithResponse( replyAddress, param_2 ),
+	m_18( param_3 ),
+	m_28( param_4 ),
+	m_38( param_5 )
+{
+}
 
 // FUNCTION: STARFLEETOP 0x00555f4b
 void nStoredProcedureArguments::tSetPreparedMissionsIDRequest::StreamIn( nDataStore::tInput& input )
