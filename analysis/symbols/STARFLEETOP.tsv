@@ -10006,7 +10006,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00550a1e	function	nStoredProcedureArguments::tForfeitEvent::tForfeitEvent	nStoredProcedureArguments::tForfeitEvent	??0tForfeitEvent@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x00550a63	function	nStoredProcedureArguments::tForfeitEvent::scalar_deleting_destructor	nStoredProcedureArguments::tForfeitEvent	??_GtForfeitEvent@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
 0x00550a7f	function	nStoredProcedureArguments::tForfeitEvent::~tForfeitEvent	nStoredProcedureArguments::tForfeitEvent	??1tForfeitEvent@nStoredProcedureArguments@@QAE@XZ	callers		rtti
-0x00550ac3	function	nStoredProcedureArguments::tForfeitEvent::tForfeitEvent	nStoredProcedureArguments::tForfeitEvent				rtti
+0x00550ac3	function	nStoredProcedureArguments::tForfeitEvent::tForfeitEvent	nStoredProcedureArguments::tForfeitEvent	??0tForfeitEvent@nStoredProcedureArguments@@QAE@VtID@nDatabase@@HH@Z	claim		rtti
 0x00550b4e	function	nStoredProcedureArguments::tGetPreparedMissionRequest::tGetPreparedMissionResponse::tGetPreparedMissionResponse	nStoredProcedureArguments::tGetPreparedMissionRequest::tGetPreparedMissionResponse				rtti
 0x00550b8a	function	nStoredProcedureArguments::tGetPreparedMissionRequest::tGetPreparedMissionResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetPreparedMissionRequest::tGetPreparedMissionResponse				fid
 0x00550ba6	function	nStoredProcedureArguments::tGetPreparedMissionRequest::tGetPreparedMissionResponse::~tGetPreparedMissionResponse	nStoredProcedureArguments::tGetPreparedMissionRequest::tGetPreparedMissionResponse				fid

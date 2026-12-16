@@ -25,3 +25,9 @@ nStoredProcedureArguments::tForfeitEvent::tForfeitEvent()
 nStoredProcedureArguments::tForfeitEvent::~tForfeitEvent()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x00550ac3
+nStoredProcedureArguments::tForfeitEvent::tForfeitEvent( nDatabase::tID id, int x, int y )
+	: field_0c( id ), field_1c( x, y )
+{
+}
