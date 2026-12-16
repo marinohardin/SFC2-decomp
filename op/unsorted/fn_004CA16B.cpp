@@ -13,3 +13,14 @@ void tFlashButton::vfunction43( tPoint pt )
 	flasher->vfunction2( false );
 	tPushBtnBase::vfunction43( pt );
 }
+
+// FUNCTION: STARFLEETOP 0x004ca19e
+void tFlashButton::vfunction30()
+{
+	int image = 0;
+	// MATCH-ONLY: tControl::vfunction30's body written out; the original calls its two callees here.
+	field_74.fn_0067f400( (tVisGroup *)this );
+	tObjBase::vfunction30();
+	if ( fn_004ca1e5( &field_140, &image, field_70, true ) )
+		fn_006849d0( image );
+}

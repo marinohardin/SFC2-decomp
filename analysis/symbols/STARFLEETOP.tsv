@@ -5826,7 +5826,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ca0f1	function	fn_004ca0f1	tFlashVarButton	?vfunction30@tFlashVarButton@@UAEXXZ	claim		vtable
 0x004ca138	function	fn_004ca138	tFlashVarButton	?vfunction43@tFlashVarButton@@UAEXUtPoint@@@Z	claim		none
 0x004ca16b	function	fn_004ca16b	tFlashButton	?vfunction43@tFlashButton@@UAEXUtPoint@@@Z	claim		vtable
-0x004ca19e	function	fn_004ca19e	tFlashButton				vtable
+0x004ca19e	function	fn_004ca19e	tFlashButton	?vfunction30@tFlashButton@@UAEXXZ	claim		vtable
 0x004ca1e5	function	fn_004ca1e5		?fn_004ca1e5@tFlasher@@QAE_NPAVtSpriteCntl@@PAHH_N@Z	add		none
 0x004ca293	function	fn_004ca293	tFlasher				vtable
 0x004ca305	function	fn_004ca305					none
