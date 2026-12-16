@@ -6,6 +6,16 @@
 
 using namespace tState_Namespace_ScrollText;
 
+// HYPOTHESIS: three global scrolling texts; the exe gives no names, so each carries its address.
+// FUNCTION: STARFLEETOP 0x0050b2d6
+tState_Namespace_ScrollText::tScrollText_SFC g_00969040;
+
+// FUNCTION: STARFLEETOP 0x0050b300
+tState_Namespace_ScrollText::tScrollText_SFC g_00968ff8;
+
+// FUNCTION: STARFLEETOP 0x0050b32a
+tState_Namespace_ScrollText::tScrollText_SFC g_00968fb0;
+
 // FUNCTION: STARFLEETOP 0x0050b399
 tState_Namespace_ScrollText::tScrollText_SFC::tScrollText_SFC()
 {
