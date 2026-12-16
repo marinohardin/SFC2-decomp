@@ -9290,8 +9290,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005400e7	function	fn_005400e7					none
 0x0054014a	function	tMissionProfile::tMissionProfile	tMissionProfile				rtti
 0x005401e6	function	fn_005401e6					none
-0x0054022d	function	tMissionProfile::tMissionInfo::tMissionInfo	tMissionProfile::tMissionInfo				rtti
-0x005402b2	function	fn_005402b2					none
+0x0054022d	function	tMissionProfile::tMissionInfo::tMissionInfo	tMissionProfile::tMissionInfo	??0tMissionInfo@tMissionProfile@@QAE@ABV01@@Z	claim		rtti
+0x005402b2	function	fn_005402b2		??0?$vector@VtTeamInfo@@V?$allocator@VtTeamInfo@@@std@@@std@@QAE@ABV01@@Z	add		none
 0x0054031d	function	fn_0054031d					none
 0x0054052b	function	fn_0054052b		?reserve@?$vector@Vfn_0053f491_elem@@V?$allocator@Vfn_0053f491_elem@@@std@@@std@@QAEXI@Z	callers		none
 0x005405eb	function	fn_005405eb		?push_back@?$vector@Vfn_0053f491_elem@@V?$allocator@Vfn_0053f491_elem@@@std@@@std@@QAEXABVfn_0053f491_elem@@@Z	callers		none

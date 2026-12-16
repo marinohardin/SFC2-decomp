@@ -39,3 +39,13 @@ void tMissionProfile::tMissionInfo::StreamIn( nDataStore::tInput& input )
 	input >> field_20 >> field_30 >> field_10;
 	field_0c = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0054022d
+tMissionProfile::tMissionInfo::tMissionInfo( const tMissionInfo& source )
+	: nDataStore::tStreamable( source ),
+	  field_0c( source.field_0c ),
+	  field_10( source.field_10 ),
+	  field_20( source.field_20 ),
+	  field_30( source.field_30 )
+{
+}
