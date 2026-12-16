@@ -7,7 +7,16 @@
 #include "unsorted/tShipSystemMask.h"
 
 // HYPOTHESIS: the six preset colours, three floats each.
-extern float g_00967ab8[6][3];
+extern tPoint3 g_00967ab8[6];
+
+// FUNCTION: STARFLEETOP 0x005089b6
+tNebula_GlobalExt::tNebula_GlobalExt()
+	: field_04( 0 ), field_08( -1 )
+{
+	field_10 = g_00967ab8[0];
+	field_0c = 0.85f;
+	field_1c = field_10 * field_0c;
+}
 
 // FUNCTION: STARFLEETOP 0x00508f5a
 void tNebula_GlobalExt::fn_00508f5a( unsigned char on )
@@ -29,7 +38,7 @@ void tNebula_GlobalExt::fn_00508f6c( int preset )
 	if (preset > 5 || preset < 0) {
 		preset = 0;
 	}
-	fn_00508fa7( g_00967ab8[preset][0], g_00967ab8[preset][1], g_00967ab8[preset][2] );
+	fn_00508fa7( g_00967ab8[preset].x, g_00967ab8[preset].y, g_00967ab8[preset].z );
 }
 
 // FUNCTION: STARFLEETOP 0x00509057
@@ -41,7 +50,7 @@ void tNebula_GlobalExt::fn_00509057( const float *colour )
 // FUNCTION: STARFLEETOP 0x00509077
 void tNebula_GlobalExt::fn_00509077( float *colour )
 {
-	colour[0] = field_10;
-	colour[1] = field_14;
-	colour[2] = field_18;
+	colour[0] = field_10.x;
+	colour[1] = field_10.y;
+	colour[2] = field_10.z;
 }
