@@ -15303,8 +15303,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00600e14	function	fn_00600e14					none
 0x00600e47	function	fn_00600e47					none
 0x00600e70	function	tMedalsPanel::tMedalsPanel	tMedalsPanel	??0tMedalsPanel@@QAE@XZ	claim		rtti
-0x00600e82	function	tMedalsPanel::scalar_deleting_destructor	tMedalsPanel				rtti
-0x00600e9e	function	tMedalsPanel::~tMedalsPanel	tMedalsPanel				rtti
+0x00600e82	function	tMedalsPanel::scalar_deleting_destructor	tMedalsPanel	??_GtMedalsPanel@@UAEPAXI@Z	claim		rtti
+0x00600e9e	function	tMedalsPanel::~tMedalsPanel	tMedalsPanel	??1tMedalsPanel@@UAE@XZ	claim		rtti
 0x00600ea9	function	fn_00600ea9	tMedalsPanel				vtable
 0x00600f61	function	fn_00600f61	tMedalsPanel	?fn_slot19@tMedalsPanel@@UAEXXZ	claim		vtable
 0x00600f8d	function	tMetaClientPanel::fn_slot14	tMetaClientPanel	?fn_slot14@tMetaClientPanel@@UAEXJJJJJJJJ@Z	claim		claim

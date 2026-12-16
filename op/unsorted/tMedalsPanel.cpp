@@ -12,6 +12,12 @@ tMedalsPanel::tMedalsPanel()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00600e82
+// FUNCTION: STARFLEETOP 0x00600e9e
+tMedalsPanel::~tMedalsPanel()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00600f61
 void tMedalsPanel::fn_slot19( void )
 {
