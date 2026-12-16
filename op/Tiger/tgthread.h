@@ -78,6 +78,9 @@ class	tCoopThreadPart : public tPart
 	public:
 		GenAbstractBinding( tCoopThreadPart );
 
+		// The original calls it out of line, at 0x004351f8.
+		tCoopThreadPart( void );
+
 		virtual		iTruth	mIsValid	( void );
 		virtual		iTruth	mIsReady	( void );
 		virtual		void	mActivate	( void );
