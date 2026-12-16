@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSFCFireButton.cpp
-// Functions: 0x004ca9e3 to 0x004cab19, 10 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tSFCFireButton.cpp: tSFCFireButton (original file unknown).
+
+#include "unsorted/tSFCFireButton.h"
+
+// FUNCTION: STARFLEETOP 0x004ca9e3
+void tSFCFireButton::vfunction43( tPoint pt )
+{
+	tPushBtnBase::vfunction43( pt );
+}
