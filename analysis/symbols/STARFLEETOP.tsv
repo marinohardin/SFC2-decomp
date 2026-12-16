@@ -4883,7 +4883,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004aa6bd	function	tShuttleConvertToScatterPack::~tShuttleConvertToScatterPack	tShuttleConvertToScatterPack	??1tShuttleConvertToScatterPack@@UAE@XZ	claim		claim
 0x004aa6c8	function	tShuttleConvertToSensorDecoy::scalar_deleting_destructor	tShuttleConvertToSensorDecoy				rtti
 0x004aa6e4	function	tShuttleConvertToSensorDecoy::~tShuttleConvertToSensorDecoy	tShuttleConvertToSensorDecoy				rtti
-0x004aa6ef	function	fn_004aa6ef	tShuttleConvertToAssault				vtable
+0x004aa6ef	function	fn_004aa6ef	tShuttleConvertToAssault	?vfunction3@tShuttleConvertToAssault@@UAE_NXZ	claim		vtable
 0x004aa734	function	fn_004aa734	tShuttleConvertToAssault				vtable
 0x004aa78a	function	fn_004aa78a	tShuttleConvertToAssault				vtable
 0x004aa7d5	function	tShuttleConvertToAssault::scalar_deleting_destructor	tShuttleConvertToAssault				rtti
