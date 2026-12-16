@@ -184,6 +184,8 @@ public:
     virtual void vfunction168();
     virtual void vfunction169( int param_1 );
     tShipSystemsFighter( int param_1 );
+    // HYPOTHESIS: 0x00444926 calls it on this with two floats and uses the float it returns.
+    float fn_004447ce( float param_1, float param_2 );
     virtual ~tShipSystemsFighter();
     virtual void vfunction170();
     virtual void vfunction171();
