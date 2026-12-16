@@ -2742,7 +2742,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044d272	function	fn_0044d272					none
 0x0044d2dd	function	fn_0044d2dd	tShipSystemsExt	?vfunction158@tShipSystemsExt@@UAEXHD@Z	claim		vtable
 0x0044d335	function	fn_0044d335	tShipSystemsExt	?vfunction159@tShipSystemsExt@@UAEDH@Z	claim		none
-0x0044d343	function	fn_0044d343	tShipSystemsExt				vtable
+0x0044d343	function	fn_0044d343	tShipSystemsExt	?vfunction172@tShipSystemsExt@@UAEXFV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		vtable
 0x0044d38c	function	fn_0044d38c					none
 0x0044d50b	function	fn_0044d50b					none
 0x0044d8fe	function	fn_0044d8fe					none

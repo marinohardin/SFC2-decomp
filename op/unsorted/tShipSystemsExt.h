@@ -4,21 +4,22 @@
 #ifndef tShipSystemsExt_h
 #define tShipSystemsExt_h 1
 
+#include <string>
+
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tValueBase.h"
 #include "unsorted/tIndividualShipSystemList.h"
 #include "unsorted/tShipSystemManager.h"
 #include "unsorted/tTacticalStoresManager.h"
 
-// HYPOTHESIS: a 0x10-byte element type; the constructor builds four of them at +0x9c4 with
-// the constructor at 0x00401fe6 and the destructor at 0x005f762d. Neither is recovered.
-class c_00401fe6
+// HYPOTHESIS: a string; 0x0044d343 assigns one to it. The constructor builds four of them at
+// +0x9c4 with the constructor at 0x00401fe6 and the destructor at 0x005f762d, the game's
+// copies of the string's. The class stays separate so those two addresses keep their own names.
+class c_00401fe6 : public std::string
 {
 public:
     c_00401fe6();
     ~c_00401fe6();
-
-    long m00[4];
 };
 
 // HYPOTHESIS: the ship's shield group (tShieldGroup, whose slot 84 at 0x00440664 returns a
@@ -291,7 +292,7 @@ public:
     // HYPOTHESIS: a slot this class adds after the destructor; it returns the member list m04.
     virtual tIndividualShipSystemList* vfunction171();
     // HYPOTHESIS: slots 172-177 take no arguments and return nothing; 0x0044cfa1 calls 173, 174 and 177.
-    virtual void vfunction172();
+    virtual void vfunction172( short param_1, std::string param_2 );
     virtual void vfunction173();
     virtual void vfunction174();
     virtual void vfunction175();
