@@ -628,7 +628,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004108c9	function	fn_004108c9	tEntityAsteroid				vtable
 0x0041095a	function	fn_0041095a	tEntityAsteroid				vtable
 0x004109c9	function	fn_004109c9	tNetMsg_kDamage				vtable
-0x004109cf	function	fn_004109cf	tEntityAsteroid				vtable
+0x004109cf	function	fn_004109cf	tEntityAsteroid	?vfunction5@tEntityAsteroid@@UAEXXZ	claim		vtable
 0x00410a46	function	tNetMsg_kKillEntity::mGetMap	tNetMsg_kKillEntity	?mGetMap@tNetMsg_kKillEntity@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
 0x00410a4d	function	tEntityWayPntMarker::tEntityWayPntMarker	tEntityWayPntMarker	??0tEntityWayPntMarker@@QAE@XZ	claim		claim
 0x00410ada	function	tEntityWayPntMarker::scalar_deleting_destructor	tEntityWayPntMarker	??_GtEntityWayPntMarker@@UAEPAXI@Z	claim		rtti
