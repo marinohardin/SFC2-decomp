@@ -634,7 +634,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00410ada	function	tEntityWayPntMarker::scalar_deleting_destructor	tEntityWayPntMarker	??_GtEntityWayPntMarker@@UAEPAXI@Z	claim		rtti
 0x00410af6	function	fn_00410af6	tEntityWayPntMarker	?vfunction4@tEntityWayPntMarker@@UAEXPAVtObject_00413ac3_arg@@@Z	claim		none
 0x00410b19	function	tEntityWayPntMarker::~tEntityWayPntMarker	tEntityWayPntMarker	??1tEntityWayPntMarker@@UAE@XZ	claim		claim
-0x00410b24	function	fn_00410b24	tEntityWayPntMarker				vtable
+0x00410b24	function	fn_00410b24	tEntityWayPntMarker	?vfunction5@tEntityWayPntMarker@@UAEXXZ	claim		vtable
 0x00410bfd	function	tEntity_Astral_Sun::tEntity_Astral_Sun	tEntity_Astral_Sun	??0tEntity_Astral_Sun@@QAE@XZ	claim		claim
 0x00410c38	function	fn_00410c38	tEntity_Astral_Sun	?vfunction18@tEntity_Astral_Sun@@UAEHXZ	claim		none
 0x00410c3c	function	tEntity_Astral_Sun::scalar_deleting_destructor	tEntity_Astral_Sun				rtti
