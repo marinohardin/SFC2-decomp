@@ -12,4 +12,10 @@ tRequestChatServerInfo::tRequestChatServerInfo()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055dbf1
+// FUNCTION: STARFLEETOP 0x0055dc61
+tRequestChatServerInfo::~tRequestChatServerInfo()
+{
+}
+
 }
