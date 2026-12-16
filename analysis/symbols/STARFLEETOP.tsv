@@ -13766,7 +13766,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d4b34	function	tServerWatchdog::scalar_deleting_destructor	tServerWatchdog	??_GtServerWatchdog@@UAEPAXI@Z	claim		rtti
 0x005d4b50	function	tServerWatchdog::~tServerWatchdog	tServerWatchdog	??1tServerWatchdog@@UAE@XZ	claim		rtti
 0x005d4ba5	function	fn_005d4ba5	tServerWatchdog				vtable
-0x005d4bb2	function	fn_005d4bb2	tServerWatchdog				vtable
+0x005d4bb2	function	fn_005d4bb2	tServerWatchdog	?vfunction5@tServerWatchdog@@UAEXXZ	claim		vtable
 0x005d4c2e	function	fn_005d4c2e	tServerWatchdog				vtable
 0x005d4c61	function	fn_005d4c61					none
 0x005d4c70	function	fn_005d4c70					none
