@@ -4371,9 +4371,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048ed0a	function	fn_0048ed0a					none
 0x0048ed47	function	tFighterRearmEntry::scalar_deleting_destructor	tFighterRearmEntry				rtti
 0x0048ed63	function	tFighterRearmEntry::~tFighterRearmEntry	tFighterRearmEntry				rtti
-0x0048edb8	function	fn_0048edb8					none
-0x0048edc2	function	fn_0048edc2	tShuttleConversionPanel				vtable
-0x0048edf6	function	fn_0048edf6					none
+0x0048edb8	function	fn_0048edb8		?fn_0048edb8@tShuttleConversionPanel@@QAEXXZ	claim		none
+0x0048edc2	function	fn_0048edc2	tShuttleConversionPanel	?vfunction2@tShuttleConversionPanel@@UAEXXZ	claim		vtable
+0x0048edf6	function	fn_0048edf6		?fn_0048edf6@tShuttleConversionPanel@@QAEXXZ	add		none
 0x0048ef5e	function	fn_0048ef5e	tArea6Panel	?vfunction2@tArea6Panel@@UAE_NH@Z	claim		none
 0x0048efa9	function	fn_0048efa9					none
 0x0048efc1	function	fn_0048efc1					none
