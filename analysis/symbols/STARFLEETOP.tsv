@@ -12588,8 +12588,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005aae96	function	fn_005aae96					none
 0x005aaea2	function	fn_005aaea2					none
 0x005aaeae	function	tMemberCallback<nAsyncMapProcedures::tCreateBaseAIs,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tCreateBaseAIs,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tCreateBaseAIs,nDataStore::tBuffer_const*>	??0tCreateBaseAIs@nAsyncMapProcedures@@QAE@PAX@Z	callers		rtti
-0x005aaf64	function	nAsyncMapProcedures::tCreateBaseAIs::scalar_deleting_destructor	nAsyncMapProcedures::tCreateBaseAIs				rtti
-0x005aaf80	function	nAsyncMapProcedures::tCreateBaseAIs::~tCreateBaseAIs	nAsyncMapProcedures::tCreateBaseAIs				rtti
+0x005aaf64	function	nAsyncMapProcedures::tCreateBaseAIs::scalar_deleting_destructor	nAsyncMapProcedures::tCreateBaseAIs	??_GtCreateBaseAIs@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005aaf80	function	nAsyncMapProcedures::tCreateBaseAIs::~tCreateBaseAIs	nAsyncMapProcedures::tCreateBaseAIs	??1tCreateBaseAIs@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005aafca	function	fn_005aafca					none
 0x005ab111	function	fn_005ab111					none
 0x005ab2df	function	fn_005ab2df					none
