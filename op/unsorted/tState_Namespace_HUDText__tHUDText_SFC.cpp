@@ -19,6 +19,22 @@ tHUDText_SFC::tHUDText_SFC()
     field_28 = 0;
 }
 
+// HYPOTHESIS: the destructor differs only in the base destructor, which the original inlined and
+// this build calls (tHUDText_Base defines it out of line, in its own unit).
+// FUNCTION: STARFLEETOP 0x0050a344
+// FUNCTION: STARFLEETOP 0x0050a360
+tHUDText_SFC::~tHUDText_SFC()
+{
+    if (field_2c)
+    {
+        field_2c->vfunction11();
+    }
+    while (field_4 != 0)
+    {
+        fn_0050b4d9();
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x0050b3c8
 void tHUDText_SFC::vfunction2()
 {

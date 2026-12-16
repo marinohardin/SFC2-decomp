@@ -5,6 +5,7 @@
 #define tState_ContCampaign_h 1
 
 #include "unsorted/tGameState.h"
+#include "unsorted/tState_Skirmish.h"	// fn_0046b650_Object
 
 // HYPOTHESIS: derived from tGameState like the other states. Only the slot and members needed here
 // are declared; the rest are not placed yet. The constructor is at 0x00479ae3; the global
@@ -14,6 +15,7 @@ class tState_RunCampaign : public tGameState
 public:
 	tState_RunCampaign();
 	virtual ~tState_RunCampaign();
+	virtual void vfunction6( int param_1 );
 	virtual char *vfunction13();
 	// HYPOTHESIS: a member of this class by its place in the unit; the symbol table gives none.
 	void fn_0047a4f5();
@@ -21,7 +23,13 @@ public:
 	void fn_0047a506();
 	void fn_0047a6de();
 
-	char m_0c[0x11fc - 0xc];
+	char m_0c[0x1128 - 0xc];
+	// HYPOTHESIS: a flag; vfunction6 calls the object's method only while it is clear.
+	bool field_1128;
+	char m_1129[0x112c - 0x1129];
+	// The class other states hold and call 0x0046b995 on from the same slot (0x4c bytes).
+	fn_0046b650_Object field_112c;
+	char m_1178[0x11fc - 0x1178];
 	bool field_11fc;
 	bool field_11fd;
 };

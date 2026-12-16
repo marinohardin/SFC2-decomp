@@ -37,6 +37,11 @@ namespace nStoredProcedureArguments
 
 			std::vector< tMetaMapHex > m_0c;
 		};
+
+		// Slots 1 and 2 of the vftable (0x0055f8b1, 0x0055f8bd). Other requests' vftables share
+		// the two bodies.
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void vfunction3( nDataStore::tInput& input );
 	};
 
 };

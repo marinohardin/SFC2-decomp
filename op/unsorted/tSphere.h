@@ -12,6 +12,8 @@ class fn_0040f87f_Target;
 // transforms each 12-byte vertex of field_4 with tMatrix::mTransform (0x0069c970).
 class tSphere {
 public:
+    // Vtable 0x00798488 slot 0; the body at 0x004ec26a sets the vtable and calls vfunction3.
+    virtual ~tSphere();
     // HYPOTHESIS: vtable 0x00798488 slot 1 (slot 0 is the deleting destructor). It returns in
     // al (mov al,1 / xor al,al) and its shared epilogue 0x0040f86c pops seven stack words
     // (ret 0x1c). The call in t3DVisual_Sun's constructor (0x0042f230, at 0x0042f29e) pushes

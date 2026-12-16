@@ -4,6 +4,9 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tState_Namespace_LoadSave__tState_Load.h"
+#include "unsorted/c_0046aa10_msg.h"
+
+void fn_0046aa58();
 
 // HYPOTHESIS: the state's name, a writable character array in the original's data.
 extern char g_00846bac[];
@@ -25,6 +28,21 @@ bool tState_Namespace_LoadSave::tState_Load::vfunction2()
 {
 	fn_005d80e0(g_0090e08c);
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0046b48b
+void tState_Namespace_LoadSave::tState_Load::vfunction3()
+{
+	c_0046aa10_message msg;
+	while (fn_0046aa10(&msg))
+	{
+		if (msg.id == 0x102)
+		{
+			fn_0046aa58();
+			return;
+		}
+	}
+	fn_00469e0c("Tactical");
 }
 
 // FUNCTION: STARFLEETOP 0x0046b600

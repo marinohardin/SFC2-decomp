@@ -2,6 +2,7 @@
 #define UNSORTED_THUDTEXT_SFC_H
 
 #include "unsorted/tHUDText_Base.h"
+#include "unsorted/tBitmapFontEx.h"
 
 namespace tState_Namespace_HUDText
 {
@@ -32,7 +33,9 @@ public:
     long field_18;
     char field_1c[0x0c];
     char field_28;
-    long field_2c;
+    // HYPOTHESIS: the font, as tScrollText_SFC::field_40: the destructor gives it up through
+    // its slot 10 (+0x28) when it is set.
+    tBitmapFontEx* field_2c;
 };
 // HYPOTHESIS: 0x30, from the last field the constructor stores (+0x2c); no allocation of the
 // class has been read.

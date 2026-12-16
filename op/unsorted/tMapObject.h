@@ -6,15 +6,18 @@
 
 #include <string>
 
-// HYPOTHESIS: declared only as far as 0x0046bb9c needs it: the size it allocates and the
-// constructor it calls (0x0052998f; the symbol gives the parameter types). The first 0xc bytes
-// hold the vtable pointer (RTTI) and two words not recovered.
+// HYPOTHESIS: declared only as far as matched code needs it: the size 0x0046bb9c allocates, the
+// constructor it calls (0x0052998f; the symbol gives the parameter types) and the destructor
+// (0x00529a1d), which destroys the string at +0x10. That is where the SDK's layout puts the
+// spec record of the object's type; the other words are not recovered.
 class tMapObject {
 public:
 	tMapObject( int param1, int param2, int param3, bool param4, int param5, int param6, std::string param7 );
-	char pad00[0x0c];
+	virtual ~tMapObject();
+	char pad04[0x08];
 	int m0c;
-	char pad10[0x18];
+	std::string m10;
+	char pad20[0x08];
 	bool m28;
 };
 
