@@ -1561,7 +1561,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042f30c	function	fn_0042f30c	t3DVisual				vtable
 0x0042f311	function	t3DVisual::scalar_deleting_destructor	t3DVisual				rtti
 0x0042f32e	function	t3DVisual_Sun::scalar_deleting_destructor	t3DVisual_Sun	??_Gt3DVisual_Sun@@UAEPAXI@Z	claim		rtti
-0x0042f34a	function	t3DVisual::~t3DVisual	t3DVisual	??1t3DVisual_Sun@@UAE@XZ	callers		rtti
+0x0042f34a	function	t3DVisual::~t3DVisual	t3DVisual	??1t3DVisual_Sun@@UAE@XZ	claim		rtti
 0x0042f351	function	fn_0042f351	t3DVisual_Sun				vtable
 0x0042f358	function	fn_0042f358	t3DVisual_Sun				vtable
 0x0042f37e	function	fn_0042f37e	t3DVisual	?vfunction4@t3DVisual@@UAEHXZ	claim		none
