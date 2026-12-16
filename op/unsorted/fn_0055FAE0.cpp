@@ -1,5 +1,19 @@
 // Unit:      unsorted/fn_0055FAE0.cpp
 // Functions of the 0x0055f000 and 0x0055fxxx pages with no unit or class evidence.
+#define DATASTORE_OUT_OF_LINE_WRITE	// MATCH-ONLY: the string write is the out-of-line copy in tClientCharacter.cpp (0x0042a116)
+#include "unsorted/nStoredProcedureArguments__tVerifyClientRequest.h"
+
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x0055fc09
+void tVerifyClientRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+	output << m18 << m43c << m44c << m544;
+}
+
+}
 
 // HYPOTHESIS: one object owns the three accessors (adjacent bodies). Its class is not known: no
 // symbol, RTTI or caller names it. The member sizes are only the gaps between the offsets.

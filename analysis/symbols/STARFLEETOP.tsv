@@ -10756,7 +10756,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055fb62	function	tVerification::scalar_deleting_destructor	tVerification	??_GtVerification@@UAEPAXI@Z	claim		rtti
 0x0055fb7e	function	tCRC32::scalar_deleting_destructor	tCRC32				rtti
 0x0055fb9a	function	nStoredProcedureArguments::tVerifyClientRequest::~tVerifyClientRequest	nStoredProcedureArguments::tVerifyClientRequest				rtti
-0x0055fc09	function	fn_0055fc09	nStoredProcedureArguments::tVerifyClientRequest				vtable
+0x0055fc09	function	fn_0055fc09	nStoredProcedureArguments::tVerifyClientRequest	?StreamOut@tVerifyClientRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0055fc53	function	fn_0055fc53	nStoredProcedureArguments::tVerifyClientRequest				vtable
 0x0055fc9d	function	fn_0055fc9d		?fn_0055fc9d@fn_0055fc9d_Object@@QAEPAXXZ	claim		none
 0x0055fca4	function	fn_0055fca4		?fn_0055fca4@fn_0055fc9d_Object@@QAEPAXXZ	claim		none
