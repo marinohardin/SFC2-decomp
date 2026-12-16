@@ -7246,8 +7246,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f242a	function	tFx_ESGLance::tFx_ESGLance	tFx_ESGLance	??0tFx_ESGLance@@QAE@XZ	claim		rtti
 0x004f248a	function	fn_004f248a					none
 0x004f24df	function	fn_004f24df					none
-0x004f250b	function	fn_004f250b					none
-0x004f28e3	function	fn_004f28e3	tFx_ESGLance				vtable
+0x004f250b	function	fn_004f250b		?fn_004f250b@tFx_ESGLance@@QAEXPAVtView3D@@@Z	add		none
+0x004f28e3	function	fn_004f28e3	tFx_ESGLance	?vfunction2@tFx_ESGLance@@UAEXPAX@Z	claim		vtable
 0x004f294c	function	fn_004f294c		?fn_004f294c@@YAPAVtFx_ESGLance@@XZ	claim		none
 0x004f29e1	function	tFx_Explosion::tFx_Explosion	tFx_Explosion				rtti
 0x004f2a10	function	fn_004f2a10	tFx_Explosion	?vfunction12@tFx_Explosion@@UAEXABUtPoint3@@0M@Z	claim		none
