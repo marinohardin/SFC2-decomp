@@ -14773,8 +14773,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f0b63	function	fn_005f0b63					none
 0x005f0b96	function	fn_005f0b96					none
 0x005f0baf	function	tMemberCallback<nAsyncClientCharacterProcedures::tCharacterLoggedOn,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientCharacterProcedures::tCharacterLoggedOn,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientCharacterProcedures::tCharacterLoggedOn,nDataStore::tBuffer_const*>	??0tCharacterLoggedOn@nAsyncClientCharacterProcedures@@QAE@PAVtCharacterLogOnRelayC@@PAX@Z	callers		rtti
-0x005f0c73	function	nAsyncClientCharacterProcedures::tCharacterLoggedOn::scalar_deleting_destructor	nAsyncClientCharacterProcedures::tCharacterLoggedOn				rtti
-0x005f0c8f	function	nAsyncClientCharacterProcedures::tCharacterLoggedOn::~tCharacterLoggedOn	nAsyncClientCharacterProcedures::tCharacterLoggedOn				rtti
+0x005f0c73	function	nAsyncClientCharacterProcedures::tCharacterLoggedOn::scalar_deleting_destructor	nAsyncClientCharacterProcedures::tCharacterLoggedOn	??_GtCharacterLoggedOn@nAsyncClientCharacterProcedures@@UAEPAXI@Z	claim		rtti
+0x005f0c8f	function	nAsyncClientCharacterProcedures::tCharacterLoggedOn::~tCharacterLoggedOn	nAsyncClientCharacterProcedures::tCharacterLoggedOn	??1tCharacterLoggedOn@nAsyncClientCharacterProcedures@@UAE@XZ	claim		rtti
 0x005f0c9a	function	fn_005f0c9a					none
 0x005f0dd5	function	fn_005f0dd5					none
 0x005f0e08	function	fn_005f0e08					none
