@@ -5859,9 +5859,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004caa09	function	fn_004caa09	tSFCFireButton	?vfunction30@tSFCFireButton@@UAEXXZ	claim		vtable
 0x004caa57	function	fn_004caa57					none
 0x004caa8c	function	tSFCFireButton::tSFCFireButton	tSFCFireButton				rtti
-0x004caac9	function	fn_004caac9	tSFCFireButton				vtable
-0x004caad6	function	fn_004caad6	tSFCFireButton				vtable
-0x004caae7	function	fn_004caae7	tSFCFireButton				vtable
+0x004caac9	function	fn_004caac9	tSFCFireButton	?vfunction48@tSFCFireButton@@UAEX_N@Z	claim		vtable
+0x004caad6	function	fn_004caad6	tSFCFireButton	?vfunction49@tSFCFireButton@@UAEX_N@Z	claim		vtable
+0x004caae7	function	fn_004caae7	tSFCFireButton	?vfunction50@tSFCFireButton@@UAE_NXZ	claim		vtable
 0x004caafd	function	tSFCFireButton::scalar_deleting_destructor	tSFCFireButton				rtti
 0x004cab19	function	tSFCFireButton::~tSFCFireButton	tSFCFireButton				rtti
 0x004cab61	function	fn_004cab61					none

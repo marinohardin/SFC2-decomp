@@ -2,6 +2,9 @@
 
 #include "unsorted/tSFCFireButton.h"
 
+// HYPOTHESIS: a global flag, the value of slot 50 while field_181 is clear.
+extern bool g_009254f6;
+
 // FUNCTION: STARFLEETOP 0x004ca9e3
 void tSFCFireButton::vfunction43( tPoint pt )
 {
@@ -22,4 +25,26 @@ void tSFCFireButton::vfunction30()
 		// directly loads it before the store to field_70, where the original loads it after.
 		fn_006849d0( (int)(*(std::vector<void*> *)&field_140.field_08)[ field_70 ] );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004caac9
+void tSFCFireButton::vfunction48( bool value )
+{
+	field_190 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x004caad6
+void tSFCFireButton::vfunction49( bool value )
+{
+	field_181 = value != 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004caae7
+bool tSFCFireButton::vfunction50()
+{
+	if( field_181 )
+	{
+		return field_190;
+	}
+	return g_009254f6;
 }
