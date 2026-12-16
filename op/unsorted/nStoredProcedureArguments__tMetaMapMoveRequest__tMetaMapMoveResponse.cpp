@@ -1,4 +1,6 @@
+#define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
 #include "unsorted/nStoredProcedureArguments__tMetaMapMoveRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
 
 namespace nStoredProcedureArguments
 {
@@ -27,6 +29,13 @@ tMetaMapMoveRequest::tMetaMapMoveResponse::tMetaMapMoveResponse( const nDatabase
 	field_34( param_3 ),
 	field_38( param_4 )
 {
+}
+
+// FUNCTION: STARFLEETOP 0x0054deab
+void tMetaMapMoveRequest::tMetaMapMoveResponse::StreamIn( nDataStore::tInput& input )
+{
+	tResponse::StreamIn( input );
+	input >> field_10 >> field_20 >> field_34 >> field_38;
 }
 
 }
