@@ -180,7 +180,7 @@ public:
     virtual int vfunction155() = 0;
     virtual int vfunction156() = 0;
     virtual int* vfunction157(int) = 0;
-    virtual void vfunction158() = 0;
+    virtual void vfunction158( int param_1, char param_2 ) = 0;
     virtual char vfunction159(int) = 0;
     virtual void vfunction160( char param_1 ) = 0;
     virtual char vfunction161() = 0;  // HYPOTHESIS: the return type

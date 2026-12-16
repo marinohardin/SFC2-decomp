@@ -171,7 +171,7 @@ public:
     virtual int vfunction155();
     virtual int vfunction156();
     virtual int* vfunction157( int );
-    virtual void vfunction158();
+    virtual void vfunction158( int param_1, char param_2 );
     virtual char vfunction159(int);
     virtual void vfunction160( char param_1 );
     virtual char vfunction161();
