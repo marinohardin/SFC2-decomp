@@ -7670,8 +7670,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00508076	function	fn_00508076					none
 0x00508115	function	tFx_TRBeam::tFx_TRBeam	tFx_TRBeam	??0tFx_TRBeam@@QAE@XZ	callers		rtti
 0x00508131	function	fn_00508131	tFx_ESGLance				vtable
-0x0050816e	function	fn_0050816e					none
-0x0050878d	function	fn_0050878d	tFx_TRBeam				vtable
+0x0050816e	function	fn_0050816e		?fn_0050816e@tFx_TRBeam@@QAEXPAVtView3D@@@Z	add		none
+0x0050878d	function	fn_0050878d	tFx_TRBeam	?vfunction2@tFx_TRBeam@@UAEXPAX@Z	claim		vtable
 0x005087f6	function	fn_005087f6		?fn_005087f6@@YAPAVtFx_TRBeam@@XZ	claim		none
 0x005088d7	function	fn_005088d7					none
 0x005088e1	function	fn_005088e1					none
