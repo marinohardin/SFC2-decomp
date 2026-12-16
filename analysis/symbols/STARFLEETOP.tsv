@@ -9527,9 +9527,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005468d7	function	fn_005468d7					none
 0x005468e1	function	fn_005468e1					none
 0x005468f7	function	tNewsStory::tDetailTime::tDetailTime	tNewsStory::tDetailTime	??0tDetailTime@tNewsStory@@QAE@XZ	claim		claim
-0x00546913	function	tNewsStory::tDetailTime::scalar_deleting_destructor	tNewsStory::tDetailTime				rtti
+0x00546913	function	tNewsStory::tDetailTime::scalar_deleting_destructor	tNewsStory::tDetailTime	??_GtDetailTime@tNewsStory@@UAEPAXI@Z	claim		rtti
 0x0054692f	function	tNewsStory::tDetailTime::tDetailTime	tNewsStory::tDetailTime	??0tDetailTime@tNewsStory@@QAE@JJ@Z	claim		claim
-0x00546953	function	tNewsStory::tDetailTime::~tDetailTime	tNewsStory::tDetailTime	??1tDetailTime@tNewsStory@@UAE@XZ	callers		rtti
+0x00546953	function	tNewsStory::tDetailTime::~tDetailTime	tNewsStory::tDetailTime	??1tDetailTime@tNewsStory@@UAE@XZ	claim		rtti
 0x0054695e	function	fn_0054695e					none
 0x00546986	function	fn_00546986					none
 0x005469a4	function	tNewsStory::tNewsStory	tNewsStory				rtti
