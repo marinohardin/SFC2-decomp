@@ -4939,7 +4939,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ae067	function	fn_004ae067	tState_Namespace_Tactical::tCamera_TopDownAutoZoom	?vfunction2@tCamera_TopDownAutoZoom@tState_Namespace_Tactical@@UAEXXZ	claim		none
 0x004ae097	function	fn_004ae097	tState_Namespace_Tactical::tCamera_TopDownAutoZoom				vtable
 0x004ae387	function	fn_004ae387	tState_Namespace_Tactical::tCamera_TopDownAutoZoom	?vfunction4@tCamera_TopDownAutoZoom@tState_Namespace_Tactical@@UAEXM@Z	claim		none
-0x004ae39a	function	fn_004ae39a	tState_Namespace_Tactical::tCamera_TopDownAutoZoom				vtable
+0x004ae39a	function	fn_004ae39a	tState_Namespace_Tactical::tCamera_TopDownAutoZoom	?vfunction6@tCamera_TopDownAutoZoom@tState_Namespace_Tactical@@UAEXM@Z	claim		vtable
 0x004ae497	function	fn_004ae497					none
 0x004ae577	function	fn_004ae577	tState_Namespace_Tactical::tCamera_OverTheShoulder	?vfunction2@tCamera_OverTheShoulder@tState_Namespace_Tactical@@UAEXXZ	claim		none
 0x004ae5ae	function	fn_004ae5ae	tState_Namespace_Tactical::tCamera_OverTheShoulder				vtable
