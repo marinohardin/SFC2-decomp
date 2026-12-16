@@ -18,6 +18,25 @@ bool tShuttleConvertToSuicide::vfunction3()
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x004aa3f3
+bool tShuttleConvertToSuicide::vfunction4()
+{
+	if( vfunction3() )
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f( field_0c );
+		if( ship )
+		{
+			tObject_0044715d_system *system = ship->field_0xad4->vfunction79();
+			if( system )
+			{
+				fn_0043d192( system );
+				return tShuttleConversionBase::vfunction4();
+			}
+		}
+	}
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x004aa436
 void tShuttleConvertToSuicide::vfunction5()
 {
