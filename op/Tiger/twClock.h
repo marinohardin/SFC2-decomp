@@ -27,8 +27,11 @@ struct	twClockResponderDesc
 class	twClock : public tClockPart
 {
 	public:
+									twClock		( void );
+
 		virtual		iTruth	mIsValid	( void );
 		virtual		iTruth	mIsReady	( void );
+		virtual		iTruth	mIsCommon	( tPart *otherPart );
 		virtual		void	mActivate	( void );
 		virtual		void	mDeactivate	( void );
 		virtual		double	mGetMicroseconds	( void );
