@@ -35,3 +35,9 @@ bool tApplication::vfunction19(int)
 {
 	return true;
 }
+
+// FUNCTION: STARFLEETOP 0x004350bb
+bool tApplication::fn_004350bb()
+{
+	return true;
+}
