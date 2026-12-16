@@ -11,6 +11,10 @@
 struct tNetMsg_kAddItemToStores: public tNetMsg
 {
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+	// HYPOTHESIS: the symbol table calls 0x00441ff0 the destructor, but it takes three arguments;
+	// like tNetMsg_kRemoveItemFromStores::fn_00441f67 it runs locally or sends the message on.
+	void fn_00441ff0( int a, int b, int c );
+	void fn_004429a1( int a, int b, int c );
 
 	int field_0x4;
 	int field_0x8;
