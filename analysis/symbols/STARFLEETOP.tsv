@@ -639,7 +639,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00410c38	function	fn_00410c38	tEntity_Astral_Sun	?vfunction18@tEntity_Astral_Sun@@UAEHXZ	claim		none
 0x00410c3c	function	tEntity_Astral_Sun::scalar_deleting_destructor	tEntity_Astral_Sun				rtti
 0x00410c58	function	tEntity_Astral::~tEntity_Astral	tEntity_Astral				rtti
-0x00410c63	function	fn_00410c63	tEntity_Astral_Sun				vtable
+0x00410c63	function	fn_00410c63	tEntity_Astral_Sun	?vfunction68@tEntity_Astral_Sun@@UAEXH@Z	claim		vtable
 0x00410c8f	function	fn_00410c8f	tEntity_Astral_Sun	?vfunction11@tEntity_Astral_Sun@@UAEXAAVtSFCStream@@K@Z	claim		none
 0x00410cea	function	fn_00410cea	tEntity_Astral_Hypermass	?vfunction25@tEntity_Astral_Hypermass@@UAEXJ@Z	claim		none
 0x00410d7e	function	fn_00410d7e	tEntity_Astral_Sun	?vfunction67@tEntity_Astral_Sun@@UAEXPAVtEntity_Astral@@@Z	claim		none
