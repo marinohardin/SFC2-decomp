@@ -8,6 +8,7 @@
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tBaseWeapon.h"
 
 extern tEntityMgr g_008e1060;
 
@@ -123,6 +124,26 @@ float tShipSystemsFighter::vfunction124()
             if ( system->vfunction64() == true && system->vfunction27() == true )
             {
                 total += system->vfunction10() * system->vfunction68();
+            }
+        }
+    }
+    return total;
+}
+
+// HYPOTHESIS: the 24 pointers at +0x688 are weapons (slot 133 is tBaseWeapon's); the sum skips
+// those for which it is true.
+// FUNCTION: STARFLEETOP 0x004451af
+float tShipSystemsFighter::vfunction125()
+{
+    float total = 0.0f;
+    for ( int i = 0; i < 24; i++ )
+    {
+        tBaseWeapon* weapon = ((tBaseWeapon**)(m5c4 + 0xc4))[i];
+        if ( weapon != 0 )
+        {
+            if ( weapon->vfunction64() == true && weapon->vfunction27() == true && weapon->vfunction134() == false )
+            {
+                total += weapon->vfunction10() * weapon->vfunction68();
             }
         }
     }
