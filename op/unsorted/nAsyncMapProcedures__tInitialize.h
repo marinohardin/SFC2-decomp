@@ -23,6 +23,11 @@ namespace nAsyncMapProcedures { class tInitialize; }
 class nAsyncMapProcedures::tInitialize : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// STARFLEETOP 0x005aca6f: builds the tAsyncProcedure base, stores the first argument at
+		// +0x44 and the second at +0x48, validates both (the second as "relay") and sets this
+		// class's vtable; tMapRelayS's factory 0x005c120e calls it with its +0xd4 and itself.
+		// HYPOTHESIS: the parameter types are not recovered.
+		tInitialize( void* p44, void* pMyRelay );
 		virtual ~tInitialize();
 		virtual void vfunction5();
 	protected:
