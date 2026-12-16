@@ -18,11 +18,12 @@
 
 namespace nSwitch
 {
-
 	class tAddress;
 	class tResponse;
+};
 
-	class tRequestWithResponse : public nDataStore::tStreamable
+// One line, so tools/manifest.py qualifies the class with its namespace.
+namespace nSwitch { class tRequestWithResponse : public nDataStore::tStreamable
 	{
 	public:
 		// Both constructors from the RTTI rows. 0x00716320 takes no argument (0x0054b556 and
@@ -40,6 +41,11 @@ namespace nSwitch
 		// vfunction3 (for example 0x0054b5e9) override and call first. It keeps the name
 		// vfunction3 until every derived request is renamed with it.
 		virtual void vfunction3( nDataStore::tInput& input );
+		// HYPOTHESIS: nAsyncMapProcedures::tMoveAIs::vfunction5 calls vftable slot 5 with a
+		// response; what slots 3 to 5 do is not recovered. Because vfunction3 takes a slot of
+		// its own here, one declaration before it puts vfunction6 in slot 5.
+		virtual void vfunction4();
+		virtual void vfunction6( nSwitch::tResponse& response );
 		// HYPOTHESIS: virtual slots 8 and 9, which 0x00565464 calls statically on a local
 		// request. The first returns, held by a smart pointer, the address the response goes
 		// to; the second returns the flags nSwitch::tSwitch::fn_00714020 sends the response
@@ -48,7 +54,10 @@ namespace nSwitch
 		int vfunction9();
 
 	protected:
-		int8u field_0c[0xc];
+		// HYPOTHESIS: the names. The destructor 0x00716400 releases the smart pointer at +0x10.
+		int32 field_0c;
+		tSmartPtr<nSwitch::tAddress> field_10;
+		int32 field_14;
 	};
 
 };

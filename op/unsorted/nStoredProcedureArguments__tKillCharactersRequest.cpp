@@ -1,4 +1,5 @@
 #include "unsorted/nStoredProcedureArguments__tKillCharactersRequest.h"
+#include "unsorted/nSwitch__tAddress.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tPreparedMissions.h"
@@ -6,6 +7,20 @@
 // FUNCTION: STARFLEETOP 0x005553ec
 nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00555463
+nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
+	: tRequestWithResponse( replyAddress, param_2 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005554c9
+nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3 )
+	: tRequestWithResponse( replyAddress, param_2 )
+{
+	// HYPOTHESIS: 0x0042add2 is the vector's push_back, named on fn_0042b0fd_owner.
+	((fn_0042b0fd_owner&)field_18).fn_0042add2( param_3 );
 }
 
 // FUNCTION: STARFLEETOP 0x00558c3e

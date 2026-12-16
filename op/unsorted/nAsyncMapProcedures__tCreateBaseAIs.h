@@ -9,6 +9,20 @@
 
 #include "Switch/AsyncProcedure.h"
 
+// HYPOTHESIS: the two 16-byte members are STL vectors of elements not yet recovered; only
+// their destructors are known (0x005aae14 and 0x005521be).
+struct fn_005aae14_vector
+{
+	~fn_005aae14_vector();
+	int8u field_00[0x10];
+};
+
+struct fn_005521be_vector
+{
+	~fn_005521be_vector();
+	int8u field_00[0x10];
+};
+
 namespace nAsyncMapProcedures { class tCreateBaseAIs : public nSwitch::tAsyncProcedure
 {
 public:
@@ -16,8 +30,10 @@ public:
 	tCreateBaseAIs( void* arg );
 	virtual ~tCreateBaseAIs();
 protected:
-	// HYPOTHESIS: members not recovered.
-	int8u field_44[0x24];
+	// HYPOTHESIS: not recovered.
+	int8u field_44[0x4];
+	fn_005aae14_vector field_48;
+	fn_005521be_vector field_58;
 }; }
 
 // 0x68: the relay allocates 0x68 bytes for it (unsorted/fn_005C1000.cpp).

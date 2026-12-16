@@ -22,6 +22,10 @@ public:
 	// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are not
 	// recovered.
 	tStoreShipsRequest();
+	// HYPOTHESIS: the names. 0x0055aa9e (ret 0x28) hands its first two arguments to the base
+	// constructor 0x00716370 and copies the vector and the tID, both passed by value, into
+	// +0x18 and +0x28; it destroys both arguments at its end.
+	tStoreShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, std::vector<tShip> param_3, nDatabase::tID param_4 );
 	virtual ~tStoreShipsRequest();
 	// 0x0055ab3a: the base's StreamOut, +0x18 through 0x0053e8db, then +0x28 through the
 	// tStreamable operator; 0x0055ab65 reads them back with 0x0053e950 and the tStreamable

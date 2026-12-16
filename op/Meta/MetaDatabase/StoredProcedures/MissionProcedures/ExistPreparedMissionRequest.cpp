@@ -3,6 +3,7 @@
 #include "Common/DataStore/Streamable.h"
 #include "Common/Exceptions/Validate.h"
 
+#include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tExistPreparedMissionRequest.h"
@@ -18,9 +19,12 @@ using namespace nStoredProcedureArguments;
 
 
 
-
-
-
+// FUNCTION: STARFLEETOP 0x0055089d
+nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID id, bool flag )
+	: tRequestWithResponse( replyAddress, param_2 ), fKey( id ), fFlag( flag )
+{
+	fObjectVersion = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0055095b
 void nStoredProcedureArguments::tExistPreparedMissionRequest::vfunction3( nDataStore::tInput& input )

@@ -16,12 +16,13 @@
 namespace nStoredProcedureArguments { class tSetPreparedMissionsIDRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
-		// HYPOTHESIS: 0x00555dc8 is the default constructor; the arguments of 0x00555e6b are
-		// not recovered.
+		// HYPOTHESIS: 0x00555dc8 is the default constructor; 0x00555e6b hands its first two
+		// arguments to the base's and copies the rest into +0x18, +0x28 and +0x38. Parameter
+		// names are not recovered.
 		tSetPreparedMissionsIDRequest();
+		tSetPreparedMissionsIDRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const nDatabase::tID& param_4, bool param_5 );
 		// The destructor is implicit: 0x00555e27 stores no vtable pointer before it destroys
-		// +0x28 and +0x18 and calls the base's. A unit that emits it claims it by its decorated
-		// symbol.
+		// +0x28 and +0x18 and calls the base's. The unit claims it by its decorated symbol.
 
 		// 0x00555f07: the base's StreamOut, the two identifiers through the tStreamable
 		// operator, then the byte at +0x38 through 0x0042adc1. 0x00555f4b reads them back

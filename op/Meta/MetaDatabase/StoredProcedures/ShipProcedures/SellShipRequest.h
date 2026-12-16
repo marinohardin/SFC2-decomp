@@ -15,6 +15,11 @@ namespace nStoredProcedureArguments
 class tSellShipRequest : public nSwitch::tRequestWithResponse
 {
 public:
+	tSellShipRequest();
+	// HYPOTHESIS: 0x00559e7f (ret 0x10) hands its first two arguments to the base constructor
+	// 0x00716370 and copies the two tIDs into +0x1c and +0x2c; names not recovered.
+	tSellShipRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const nDatabase::tID& param_4 );
+
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 
@@ -22,8 +27,21 @@ public:
 	// of the character's ships.
 	const nDatabase::tID& fn_0055e613() const;
 
-	char m_18[0x78 - 0x18];
+	// HYPOTHESIS: the constructor 0x00559d66 leaves +0x18 alone; fn_0055e613 reads the tID
+	// after it as m_18 + 4. 0x00559e7f sets it to -1 before it copies the tIDs, so it is
+	// likely a 32-bit member initialized in the list.
+	char m_18[4];
+	nDatabase::tID m_1c;
+	nDatabase::tID m_2c;
+	// HYPOTHESIS: three rate maps (0x0055a13a, 0x0055a18e and 0x0055a1e2 read them); the
+	// constructor initializes the first two through one tree helper and the third through
+	// another, so the third has other template arguments. Key and value types not recovered.
+	std::map< std::string, double > m_3c;
+	std::map< std::string, double > m_50;
+	std::map< std::string, float > m_64;
 };
+
+typedef char nStoredProcedureArguments_tSellShipRequest_size_is_0x78[ sizeof( tSellShipRequest ) == 0x78 ? 1 : -1 ];
 
 };
 

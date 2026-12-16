@@ -44,16 +44,16 @@ using namespace nStoredProcedureArguments;
 // FUNCTION: STARFLEETOP 0x0055dac5
 void tRequestChatServerInfo::tRequestChatServerInfoResponse::vfunction2( nDataStore::tOutput& output ) const
 {
-	tDateAndTime::StreamOut( output );
-	fn_0055e09c( output << *(const nDataStore::tStreamable*)f10 << f60, &f70 );
+	( (const tDateAndTime*)this )->tDateAndTime::StreamOut( output );	// MATCH-ONLY: the linker shares this body with nSwitch::tResponse::StreamOut.
+	fn_0055e09c( output << f10 << f60, (const std::string*)&f70 );	// HYPOTHESIS: 0x0055e09c's parameter type is wrong; the member is a map.
 }
 
 // FUNCTION: STARFLEETOP 0x0055dafb
 void tRequestChatServerInfo::tRequestChatServerInfoResponse::vfunction3( nDataStore::tInput& input )
 {
-	// MATCH-ONLY: the cast. The call goes to nSwitch::tResponse::StreamIn (0x00716280); the header still derives the class from tDateAndTime.
-	( (nSwitch::tResponse*)this )->tResponse::StreamIn( input );
-	fn_0055e108( input >> *(nDataStore::tStreamable*)f10 >> f60, &f70 );
+
+	tResponse::StreamIn( input );
+	fn_0055e108( input >> f10 >> f60, (std::string*)&f70 );
 }
 
 

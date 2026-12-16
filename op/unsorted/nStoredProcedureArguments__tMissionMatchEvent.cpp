@@ -10,6 +10,12 @@ nStoredProcedureArguments::tMissionMatchEvent::tMissionMatchEvent()
 // The implicit destructor: the original's stores no vtable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x00550f73 ??1tMissionMatchEvent@nStoredProcedureArguments@@UAE@XZ
 
+// FUNCTION: STARFLEETOP 0x00550fa8
+nStoredProcedureArguments::tMissionMatchEvent::tMissionMatchEvent( nDatabase::tID id, long value )
+	: field_0c( id ), field_1c( value )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00551bd6
 void nStoredProcedureArguments::tMissionMatchEvent::StreamOut( nDataStore::tOutput& output ) const
 {

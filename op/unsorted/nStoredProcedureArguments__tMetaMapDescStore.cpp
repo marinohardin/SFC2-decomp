@@ -2,6 +2,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/Streamable.h"
+#include "unsorted/nSwitch__tAddress.h"
 
 // FUNCTION: STARFLEETOP 0x0054cccb
 nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStore()
@@ -11,6 +12,13 @@ nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStore()
 // The implicit destructor: the original's stores no vtable, so the class declares none. The
 // constructor's definition above makes this unit emit it with the vtable.
 // FUNCTION: STARFLEETOP 0x0054cd1e ??1tMetaMapDescStore@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x0054cd53
+nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStore( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const tMetaMapDesc& desc )
+	: tRequestWithResponse( replyAddress, param_2 ),
+	  field_18( desc )
+{
+}
 
 // FUNCTION: STARFLEETOP 0x0054f76c
 void nStoredProcedureArguments::tMetaMapDescStore::StreamOut( nDataStore::tOutput& output ) const

@@ -1,6 +1,37 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tRequestPlaceBase.cpp
-// Functions: 0x0055e4b2 to 0x0055e5e6, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/nStoredProcedureArguments__tRequestPlaceBase.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+
+namespace nStoredProcedureArguments
+{
+
+	// FUNCTION: STARFLEETOP 0x0055e4b2
+	tRequestPlaceBase::tRequestPlaceBase()
+	{
+	}
+
+	// FUNCTION: STARFLEETOP 0x0055e513
+	tRequestPlaceBase::tRequestPlaceBase( const nDatabase::tID& first, const nDatabase::tID& second, long third )
+		: field_0c( first ), field_1c( second ), field_2c( third )
+	{
+	}
+
+	// FUNCTION: STARFLEETOP 0x0055e4f7
+	// FUNCTION: STARFLEETOP 0x0055e574
+	tRequestPlaceBase::~tRequestPlaceBase()
+	{
+	}
+
+	// FUNCTION: STARFLEETOP 0x0055e5be
+	void tRequestPlaceBase::StreamOut( nDataStore::tOutput& output ) const
+	{
+		output << field_0c << field_1c << (int32u)field_2c;
+	}
+
+	// FUNCTION: STARFLEETOP 0x0055e5e6
+	void tRequestPlaceBase::StreamIn( nDataStore::tInput& input )
+	{
+		input >> field_0c >> field_1c >> field_2c;
+	}
+
+}

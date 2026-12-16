@@ -26,6 +26,10 @@ public:
 	class tMetaMapMoveResponse : public nSwitch::tResponse
 	{
 	public:
+		tMetaMapMoveResponse();
+		// HYPOTHESIS: 0x0054ddd5 takes the four members' values in member order; the
+		// parameters' names are not known.
+		tMetaMapMoveResponse( const nDatabase::tID& param_1, const tHexPoint& param_2, int32 param_3, const std::string& param_4 );
 		virtual ~tMetaMapMoveResponse();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
@@ -33,7 +37,8 @@ public:
 
 		nDatabase::tID field_10;
 		tHexPoint field_20;
-		int8u field_34[0x4];
+		// The constructor (0x0054dcf0) stores a zero dword here.
+		int32 field_34;
 		std::string field_38;
 	};
 

@@ -15,9 +15,11 @@
 namespace nStoredProcedureArguments { class tKillCharactersRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
-		// HYPOTHESIS: one of the three constructors takes no argument; the others' arguments
-		// are not recovered.
+		// 0x005553ec takes no argument; 0x00555463 hands its two to the base's constructor.
+		// HYPOTHESIS: the parameter names; 0x005554c9 also fills +0x18.
 		tKillCharactersRequest();
+		tKillCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
+		tKillCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3 );
 		// The destructor is implicit: 0x0055542e stores no vtable pointer before it destroys
 		// +0x18 and calls the base's. A unit that emits it claims it by its decorated symbol.
 

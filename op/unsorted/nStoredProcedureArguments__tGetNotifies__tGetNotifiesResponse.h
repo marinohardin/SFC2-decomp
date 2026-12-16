@@ -12,13 +12,13 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 
-namespace nStoredProcedureArguments
-{
+// The request's stream slots are 0x0055f8b1 and 0x0055f8bd, shared with tCauseTurnBreak
+// and tMoveAIRequest: the base's only, so it has no member of its own.
 
-	// The request's stream slots are 0x0055f8b1 and 0x0055f8bd, shared with tCauseTurnBreak
-	// and tMoveAIRequest: the base's only, so it has no member of its own.
-	class tGetNotifies : public nSwitch::tRequestWithResponse
+
+namespace nStoredProcedureArguments { class tGetNotifies : public nSwitch::tRequestWithResponse
 	{
+
 	public:
 		class tGetNotifiesResponse : public nSwitch::tResponse
 		{

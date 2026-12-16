@@ -17,9 +17,10 @@ namespace nStoredProcedureArguments
 	class tRequestPlaceBase : public nDataStore::tStreamable
 	{
 	public:
-		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
-		// not recovered.
+		// 0x0055e4b2 takes no argument and leaves +0x2c unset; 0x0055e513 copies the two
+		// identifiers and sets +0x2c.
 		tRequestPlaceBase();
+		tRequestPlaceBase( const nDatabase::tID& first, const nDatabase::tID& second, long third );
 		virtual ~tRequestPlaceBase();
 
 		// 0x0055e5be streams +0xc and +0x1c through the tStreamable operators, then +0x2c

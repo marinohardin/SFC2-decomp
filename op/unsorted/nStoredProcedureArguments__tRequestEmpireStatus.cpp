@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tRequestEmpireStatus.cpp
-// Functions: 0x0054eddb to 0x0054ee6a, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/nStoredProcedureArguments__tRequestEmpireStatus__tRequestEmpireStatusResponse.h"
+
+// HYPOTHESIS: the meaning of the initial value -2 is not recovered.
+// FUNCTION: STARFLEETOP 0x0054eddb
+nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatus()
+	: field_18( -2 )
+{
+}

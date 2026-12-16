@@ -1,6 +1,13 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tRequestChatServerInfo__tRequestChatServerInfoResponse.cpp
-// Functions: 0x005c88e8 to 0x005c89a2, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	nStoredProcedureArguments__tRequestChatServerInfo__tRequestChatServerInfoResponse.cpp
+//
+//	The response to the request for the chat server's address.
+//
+#include "unsorted/nStoredProcedureArguments__tRequestChatServerInfo__tRequestChatServerInfoResponse.h"
+
+using namespace nStoredProcedureArguments;
+
+// FUNCTION: STARFLEETOP 0x005c88e8
+tRequestChatServerInfo::tRequestChatServerInfoResponse::tRequestChatServerInfoResponse()
+	: nSwitch::tResponse( 0 )
+{
+}

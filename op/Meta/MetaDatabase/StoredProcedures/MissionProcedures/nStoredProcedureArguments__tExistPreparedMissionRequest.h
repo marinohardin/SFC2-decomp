@@ -9,6 +9,7 @@
 #if !defined( nStoredProcedureArguments__tExistPreparedMissionRequest_h )
 #define nStoredProcedureArguments__tExistPreparedMissionRequest_h
 
+#include "Common/Database/DatabaseID.h"
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tPreparedMissionKey.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
@@ -21,10 +22,14 @@ public:
 	// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are not
 	// recovered.
 	tExistPreparedMissionRequest();
+	// 0x0055089d takes the key as a tID by value (destroyed through ~tID at the end, ret 0x1c)
+	// and copies it into +0x18 inline, then stores the last argument's byte at +0x28.
+	tExistPreparedMissionRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID id, bool flag );
 	virtual ~tExistPreparedMissionRequest();
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void vfunction3( nDataStore::tInput& input );
-	tPreparedMissionKey fKey;
+	// The constructor 0x0055089d copy-constructs this member from a tID argument.
+	nDatabase::tID fKey;
 	bool fFlag;
 }; }
 

@@ -9,33 +9,27 @@
 #define nStoredProcedureArguments__tStoreBattleResultRequest_h
 
 #include "Common/DataStore/Streamable.h"
+#include "unsorted/tBattles.h"
 
 namespace nStoredProcedureArguments { class tStoreBattleResultRequest : public nDataStore::tStreamable
 	{
 	public:
-		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
-		// not recovered.
 		tStoreBattleResultRequest();
+		// HYPOTHESIS: the argument's name.
+		tStoreBattleResultRequest( const tBattles& battle );
 		virtual ~tStoreBattleResultRequest();
 
-		// 0x0054cf07 streams one member through the tStreamable operator: the member at +0x10,
-		// whose tStreamable base is at +0x18 (converted with a null check), the layout of a
-		// nDatabase::tDatabaseObject; 0x0054ceec reads it back. Neither calls a base.
+		// Both stream the battle record through the tStreamable operators; neither calls a base.
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 
 	protected:
-		// HYPOTHESIS: the dword at +0xc. The member starts at +0x10, which 8-byte alignment of
-		// a member holding a double would also explain.
-		int8u field_0c[0x4];
-		// HYPOTHESIS: the member's class and size are not recovered; only its first 0x10 bytes
-		// (up to and including its tStreamable base) are certain.
-		int8u field_10[0x18];
+		// HYPOTHESIS: the member's name. Its alignment puts it at +0x10.
+		tBattles field_10;
 	};
 
 }
 
-// HYPOTHESIS: the size; only the member's start is known.
-typedef char nStoredProcedureArguments_tStoreBattleResultRequest_size_is_0x28[ sizeof( nStoredProcedureArguments::tStoreBattleResultRequest ) == 0x28 ? 1 : -1 ];
+typedef char nStoredProcedureArguments_tStoreBattleResultRequest_size_is_0x248[ sizeof( nStoredProcedureArguments::tStoreBattleResultRequest ) == 0x248 ? 1 : -1 ];
 
 #endif

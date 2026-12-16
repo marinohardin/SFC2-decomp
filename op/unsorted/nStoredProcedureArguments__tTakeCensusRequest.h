@@ -10,6 +10,7 @@
 
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tAddressMgr.h"
+#include "unsorted/nSwitch__tResponse.h"
 
 // Name from the exe's RTTI; 0x1c bytes in 0x005b48c5's frame.
 namespace nStoredProcedureArguments { class tTakeCensusRequest : public nSwitch::tRequestWithResponse
@@ -24,6 +25,13 @@ namespace nStoredProcedureArguments { class tTakeCensusRequest : public nSwitch:
         // slot 2.
         virtual void StreamOut(nDataStore::tOutput& output) const;
         virtual void StreamIn(nDataStore::tInput& input);
+
+        // Name from the exe's RTTI. HYPOTHESIS: no member of its own, as 0x005b40e8 builds it.
+        class tTakeCensusRequestResponse : public nSwitch::tResponse
+        {
+        public:
+            tTakeCensusRequestResponse() : nSwitch::tResponse(0) {}
+        };
 
     private:
         // HYPOTHESIS: signedness; probably the constructor's second and third arguments.
