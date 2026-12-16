@@ -42,3 +42,30 @@ void tEntity_DriftingSeeker::vfunction72()
 		m.mTransform(*(tPoint3 *)&field_0x248[0]);
 	}
 }
+
+#include "unsorted/sfcstreams.h"
+
+void fn_0040e689(tSFCStream &s);
+void fn_0040e691(tSFCStream &s);
+void fn_0040ed22(tSFCStream &s, unsigned char flags);
+void fn_0040ecfd(char *text, tSFCStream &s, unsigned char flags);
+void fn_0040eb35(float *value, tSFCStream &s, unsigned char flags, char *name);
+void fn_0040eb6e(tPoint3 *value, tSFCStream &s, unsigned char flags, char *name);
+void fn_0040ec13(tPoint2 *value, tSFCStream &s, unsigned char flags, char *name);
+
+// HYPOTHESIS: the two floats at +0x288 are the "fDriftVector" point; the original repeats
+// tEntity_Seeker's first four fields rather than calling its full list again.
+// FUNCTION: STARFLEETOP 0x0042093c
+void tEntity_DriftingSeeker::vfunction11(tSFCStream &s, int32u mode)
+{
+	tEntity_Seeker::vfunction11(s, mode);
+	fn_0040ed22(s, mode);
+	fn_0040ecfd("Entity Drifting seeker:", s, mode);
+	fn_0040e689(s);
+	fn_0040eb6e((tPoint3 *)&field_0x248[0], s, mode, "fDirection");
+	fn_0040eb6e((tPoint3 *)&field_0x248[0xc], s, mode, "fVelocity");
+	fn_0040eb35(&field_0x260, s, mode, "fSpeed");
+	fn_0040eb35(&field_0x264, s, mode, "fScale");
+	fn_0040ec13((tPoint2 *)&field_0x288, s, mode, "fDriftVector");
+	fn_0040e691(s);
+}
