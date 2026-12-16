@@ -9,3 +9,14 @@
 nAsyncMapProcedures::tTakeCensus::~tTakeCensus()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x005b40e8
+void nAsyncMapProcedures::tTakeCensus::vfunction5()
+{
+	nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequestResponse response;
+	response.fn_00716310( 0 );
+
+	// MATCH-ONLY: the original calls slot 5 through the vtable, not statically.
+	nSwitch::tRequestWithResponse* request = &field_48;
+	request->vfunction6( response );
+}

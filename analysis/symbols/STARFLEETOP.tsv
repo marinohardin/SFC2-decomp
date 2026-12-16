@@ -12795,7 +12795,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b3ad5	function	fn_005b3ad5					none
 0x005b3d32	function	nDataStore::tStreamable::~tStreamable	nDataStore::tStreamable				rtti
 0x005b3dd4	function	fn_005b3dd4					none
-0x005b40e8	function	fn_005b40e8	nAsyncMapProcedures::tTakeCensus				vtable
+0x005b40e8	function	fn_005b40e8	nAsyncMapProcedures::tTakeCensus	?vfunction5@tTakeCensus@nAsyncMapProcedures@@UAEXXZ	claim		vtable
 0x005b413d	thunk	fn_005b413d					none
 0x005b4142	function	fn_005b4142					none
 0x005b4194	function	fn_005b4194					none
