@@ -13763,8 +13763,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d4a6b	function	tServerStats::~tServerStats	tServerStats	??1tServerStats@@UAE@XZ	claim		claim
 0x005d4a81	function	fn_005d4a81					none
 0x005d4ac6	function	tServerWatchdog::tServerWatchdog	tServerWatchdog				rtti
-0x005d4b34	function	tServerWatchdog::scalar_deleting_destructor	tServerWatchdog				rtti
-0x005d4b50	function	tServerWatchdog::~tServerWatchdog	tServerWatchdog				rtti
+0x005d4b34	function	tServerWatchdog::scalar_deleting_destructor	tServerWatchdog	??_GtServerWatchdog@@UAEPAXI@Z	claim		rtti
+0x005d4b50	function	tServerWatchdog::~tServerWatchdog	tServerWatchdog	??1tServerWatchdog@@UAE@XZ	claim		rtti
 0x005d4ba5	function	fn_005d4ba5	tServerWatchdog				vtable
 0x005d4bb2	function	fn_005d4bb2	tServerWatchdog				vtable
 0x005d4c2e	function	fn_005d4c2e	tServerWatchdog				vtable

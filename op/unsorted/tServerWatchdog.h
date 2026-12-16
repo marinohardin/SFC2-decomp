@@ -13,6 +13,7 @@
 #define tServerWatchdog_h
 
 #include "unsorted/tMetaClientCreator.h"
+#include "unsorted/nSwitch__tUniqueName.h"
 
 class tServerWatchdog : public nSwitch::tCreateHandler
 {
@@ -37,13 +38,13 @@ public:
 	// Slot 7 (0x005d4c2e): +0x6c != 0.
 	virtual bool	vfunction8( void );
 
-	// HYPOTHESIS: the types from +0x34 to +0x6c are not recovered; +0x3c is what slot 4 logs.
-	char	field_34[0x3c - 0x34];
-	char	field_3c[0x44 - 0x3c];
-	char	field_44[0x6c - 0x44];
-	// HYPOTHESIS: an object whose slot 0 takes a pointer to a bool; slot 3 and slot 4 only.
-	void*	field_6c;
-	char	field_70[0x78 - 0x70];
+	// The destructor destroys a std::string at +0x34 and calls ~tUniqueName on +0x44. Slot 4 logs
+	// +0x3c, which is inside the string.
+	// HYPOTHESIS: slot 3 and slot 4 use a pointer at +0x6c (an object whose slot 0 takes a pointer
+	// to a bool). It lies inside field_44 as long as tUniqueName is declared 0x34 bytes, which its
+	// header doubts.
+	std::string				field_34;
+	nSwitch::tUniqueName	field_44;
 };
 
 typedef char tServerWatchdog_size_is_0x78[sizeof(tServerWatchdog) == 0x78 ? 1 : -1];

@@ -16,7 +16,7 @@
 // FUNCTION: STARFLEETOP 0x0058b23f
 char* tServerWatchdog::vfunction6()
 {
-	return field_34;
+	return (char*)&field_34;
 }
 
 // HYPOTHESIS: one class whose methods return the address of embedded 0x20-byte sub-objects; its name and the sub-object types are not recovered.
@@ -126,5 +126,5 @@ char* fn_0058b243_owner::fn_0058b29b()
 // FUNCTION: STARFLEETOP 0x00591768
 char* tServerWatchdog::vfunction7()
 {
-	return field_44;
+	return (char*)&field_44;
 }
