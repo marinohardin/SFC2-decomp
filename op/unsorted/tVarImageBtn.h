@@ -8,13 +8,16 @@
 
 #include "unsorted/tValueBtn.h"
 
+class tIndividualShipSystem;
+class tBaseWeapon;
+
 // tVarImageBtn: type descriptor 0x0084cb70, vftables 0x007a456c and 0x007a4560 (tVisNotifiee
 // part at +0x110). The constructor (0x004c98c6) runs tValueBtn's (0x004c178f), stores both
 // vftables, sets the byte at +0x17c and calls 0x00686080 (tControl's slot 17) on itself. The
 // destructor (0x004d6dfd) stores both vftables and runs tValueBtn's. Object size 0x180:
 // tSystemButton's constructor starts its members there.
 // It adds slots 47 to 49 past tControl's 47 (vftable 0x007a456c: 0x004d4de4, 0x004c9922,
-// 0x004c9942); only slot 47 is declared yet.
+// 0x004c9942); only slot 47 is declared here (tVariableBtn holds the other two).
 class tVarImageBtn : public tValueBtn
 {
 public:
@@ -39,7 +42,9 @@ class tSystemButton : public tVarImageBtn
 public:
 	tSystemButton();	// 0x004d503e
 
-	int field_180;	// HYPOTHESIS: the type; tShieldBtn (0x004d6937) tests it for 0 and passes it on
+	// tVariableBtn's slot 50 (0x004d5254) casts it from tIndividualShipSystem; tShieldBtn
+	// (0x004d6937) tests it for 0 and passes it on.
+	tIndividualShipSystem *field_180;
 	int field_184;	// HYPOTHESIS: the type; the constructor clears it
 };
 
@@ -61,8 +66,19 @@ public:
 	// 42, and slot 53 while field_180 is set; tFlashVarButton's slot 42 (0x004ca138) calls it
 	// directly.
 	virtual void vfunction43( tPoint pt );
+	// HYPOTHESIS: slots 48 and 49 are tVarImageBtn's (0x004c9922, 0x004c9942); they are declared
+	// here to hold the positions up to slot 54. Only slot 48's argument is read from a call
+	// (0x004d540d passes 1); the other signatures are not known.
+	virtual void vfunction49( bool a );
+	virtual void vfunction50();
+	// 0x004d5254: takes the button's system and keeps it also as a weapon, when it is one.
+	virtual void vfunction51( tIndividualShipSystem *system );
+	virtual void vfunction52();
+	virtual void vfunction53();
+	virtual void vfunction54();
+	virtual void vfunction55( int n );
 
-	int field_188;	// HYPOTHESIS: the type; the constructor clears it
+	tBaseWeapon *field_188;	// the system as a weapon (0x004d5254); the constructor clears it
 	unsigned char field_18c;	// the constructor clears it
 	int field_190;	// HYPOTHESIS: the type; the constructor clears it
 	unsigned char field_194;	// the constructor sets it to 1

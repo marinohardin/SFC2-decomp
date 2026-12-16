@@ -6328,14 +6328,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d5000	function	tVariableBtn::tVariableBtn	tVariableBtn				rtti
 0x004d503e	function	tSystemButton::tSystemButton	tSystemButton				rtti
 0x004d5068	function	tVariableBtn::scalar_deleting_destructor	tVariableBtn				rtti
-0x004d5084	function	fn_004d5084	tVariableBtn				vtable
+0x004d5084	function	fn_004d5084	tVariableBtn	?vfunction8@tVariableBtn@@UAEXPBUtRect@@@Z	claim		vtable
 0x004d50a0	function	fn_004d50a0	tVariableBtn				vtable
 0x004d519f	function	fn_004d519f	tVariableBtn				vtable
-0x004d5254	function	fn_004d5254	tVariableBtn				vtable
-0x004d5282	function	fn_004d5282	tVariableBtn				vtable
+0x004d5254	function	fn_004d5254	tVariableBtn	?vfunction51@tVariableBtn@@UAEXPAVtIndividualShipSystem@@@Z	claim		vtable
+0x004d5282	function	fn_004d5282	tVariableBtn	?vfunction43@tVariableBtn@@UAEXUtPoint@@@Z	claim		vtable
 0x004d52b3	function	fn_004d52b3	tVariableBtn				vtable
 0x004d53b7	function	fn_004d53b7	tVariableBtn				vtable
-0x004d540d	function	fn_004d540d	tVariableBtn				vtable
+0x004d540d	function	fn_004d540d	tVariableBtn	?vfunction55@tVariableBtn@@UAEXH@Z	claim		vtable
 0x004d542f	function	tWeaponButtonBase::tWeaponButtonBase	tWeaponButtonBase	??0tWeaponButtonBase@@QAE@XZ	add		rtti
 0x004d546e	function	fn_004d546e	tWeaponButtonBase				vtable
 0x004d554e	function	fn_004d554e	tWeaponButtonBase				vtable
@@ -6371,7 +6371,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d6978	function	fn_004d6978					none
 0x004d69cd	function	fn_004d69cd	tSystemButton				vtable
 0x004d69da	function	fn_004d69da	tSystemButton				vtable
-0x004d69e1	function	fn_004d69e1	tRepairBtn	?vfunction48@tRepairBtn@@QAEXH@Z	claim		none
+0x004d69e1	function	fn_004d69e1	tRepairBtn	?vfunction48@tRepairBtn@@UAEXH@Z	claim		none
 0x004d69ed	function	fn_004d69ed	tRepairBtn				vtable
 0x004d6a4f	function	fn_004d6a4f		?fn_004d6a4f@@YAPAVtHitNRunBtn@@XZ	claim		none
 0x004d6a84	function	tHitNRunBtn::tHitNRunBtn	tHitNRunBtn	??0tHitNRunBtn@@QAE@XZ	callers		rtti
