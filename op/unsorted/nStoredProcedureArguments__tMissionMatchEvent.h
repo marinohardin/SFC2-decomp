@@ -14,9 +14,10 @@
 namespace nStoredProcedureArguments { class tMissionMatchEvent : public nDataStore::tStreamable
 	{
 	public:
-		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
-		// not recovered.
 		tMissionMatchEvent();
+		// 0x00550fa8 takes the streamable by value (0x10 bytes, destroyed by the callee) and
+		// the value of +0x1c. HYPOTHESIS: the parameter names.
+		tMissionMatchEvent( nDatabase::tID id, long value );
 		// No destructor is declared: 0x00550f73 stores no vtable, as VC6's implicit one.
 
 		// 0x00551bd6 streams +0xc through the tStreamable operator, then +0x1c through
