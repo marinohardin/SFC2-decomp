@@ -146,6 +146,11 @@ REVISIT = env_path('HARNESS_REVISIT_LIST', os.path.join(LISTS, LANE, REVISIT_NAM
 # The near-miss label of each non-exact function of this lane (harness/lib/nearmiss.py); only
 # this lane's file is read.
 NEARMISS = env_path('HARNESS_NEARMISS_LABELS', os.path.join(LISTS, LANE, 'nearmiss_labels.tsv'))
+# Addresses stopped for a run because their sessions failed the whole-tree checks twice the same
+# way (harness/lib/repeats.py), for a person: this lane's file only. The run's own record of
+# those failures is in the lane state, emptied when loop.sh starts.
+REPEATS = env_path('HARNESS_REPEATS', os.path.join(LISTS, LANE, 'wholetree_repeats.tsv'))
+WHOLETREE_FAILURES = os.path.join(STATE, 'wholetree_failures.tsv')
 
 
 def _all_lists(own, name, overridden):
