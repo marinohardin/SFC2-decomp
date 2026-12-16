@@ -9,8 +9,9 @@
 extern tEntityMgr g_008e1060;
 extern double g_0090bef0;
 
-// HYPOTHESIS: both return a float; the first takes the byte flag of the target.
-float fn_004dda6f(unsigned char aValue);
+// HYPOTHESIS: both return a float; the first takes the byte flag of the target, which the
+// original widens with a zero extension.
+float fn_004dda6f(int aValue);
 float fn_004dda7b();
 
 // HYPOTHESIS: the stream archive helpers; see Source/entity/entity_physical.cpp.
@@ -89,20 +90,20 @@ void tEntity_ESG::vfunction3()
 	// HYPOTHESIS: the entity the lookup returns is a ship; the flag and the matrix are read
 	// from it as in tEntityShip.cpp and tAICaptain.cpp.
 	tObject_00423831_entity *entity = g_008e1060.fn_0042496f(field_0x1c4);
-	if (entity != NULL)
+	if (entity)
 	{
-		field_0x248 = elapsed / (fn_004dda7b() + fn_004dda6f(((vfunction33_result *)entity)->fn_0041021f()));
+		field_0x248 = elapsed / (fn_004dda7b() + fn_004dda6f((unsigned char)((vfunction33_result *)entity)->fn_0041021f()));
 		if (!field_0x258 && field_0x248 > field_0x25c)
 		{
 			field_0x258 = 1;
 			vfunction71();
 		}
 	}
-	else
+	// HYPOTHESIS: the int at +0x1f0 is the lance's effect, a tFx_Base. The original has no
+	// second test of the entity; this form is the one VC6 folds both tests into.
+	if (!entity)
 		vfunction5();
-	// HYPOTHESIS: the int at +0x1f0 is the lance's effect, a tFx_Base. The original jumps from
-	// the call of slot 5 straight to the end, so this second test of the entity is a guess.
-	if (entity != NULL && field_0x1f0 != 0)
+	else if (field_0x1f0)
 	{
 		tPoint3 point;
 		((tPhysicalEntity *)entity)->fn_00413b34(true)->mTransform(point, *(tPoint3 *)&field_0x1c8[0x4]);
