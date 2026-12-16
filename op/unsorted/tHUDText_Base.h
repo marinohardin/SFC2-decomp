@@ -8,6 +8,8 @@
 #ifndef tHUDText_Base_h
 #define tHUDText_Base_h 1
 
+class tGLSurface;
+
 class tHUDText_Base
 {
 public:
@@ -17,7 +19,7 @@ public:
 	// HYPOTHESIS: slots 2 to 4 only hold their places; their signatures are not yet known.
 	virtual void vfunction3() = 0;						// slot 2
 	virtual void vfunction4() = 0;						// slot 3
-	virtual void vfunction5() = 0;						// slot 4
+	virtual void vfunction5( tGLSurface *surface ) = 0;	// slot 4
 	virtual void vfunction6( long param_1, long param_2, long param_3, long param_4 ) = 0;	// slot 5
 };
 // The destructor touches the vtable pointer only.
