@@ -28,6 +28,14 @@ int tFusionCannon::vfunction133()
 	return result;
 }
 
+// FUNCTION: STARFLEETOP 0x004df37b
+bool tFusionCannon::vfunction134()
+{
+	if (field_3c < field_38 && field_dc < field_38 && field_e0 < field_38 && field_e4 < field_38)
+		return false;
+	return vfunction106() > 0 && vfunction64();
+}
+
 // FUNCTION: STARFLEETOP 0x004df3f0
 // FUNCTION: STARFLEETOP 0x004df3e6
 tStandard_Fusion_Creator g_Standard_Fusion_Creator;
