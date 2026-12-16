@@ -4947,7 +4947,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004aeb67	function	fn_004aeb67	tState_Namespace_Tactical::tCamera_OverTheShoulder	?vfunction6@tCamera_OverTheShoulder@tState_Namespace_Tactical@@UAEXM@Z	claim		vtable
 0x004aebc0	function	fn_004aebc0	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder	?vfunction2@tCamera_ReverseOverTheShoulder@tState_Namespace_Tactical@@UAEXXZ	claim		none
 0x004aebea	function	fn_004aebea	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder				vtable
-0x004aef09	function	fn_004aef09	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder				vtable
+0x004aef09	function	fn_004aef09	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder	?vfunction5@tCamera_ReverseOverTheShoulder@tState_Namespace_Tactical@@UAEXM@Z	claim		vtable
 0x004aef7b	function	fn_004aef7b	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder				vtable
 0x004aefd4	function	tState_Namespace_Tactical::tCameraMgrEx::tCameraMgrEx	tState_Namespace_Tactical::tCameraMgrEx	??0tCameraMgrEx@tState_Namespace_Tactical@@QAE@XZ	add		rtti
 0x004af1bc	function	tState_Namespace_Tactical::tCameraMgr::~tCameraMgr	tState_Namespace_Tactical::tCameraMgr				rtti
