@@ -1761,9 +1761,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043454b	function	fn_0043454b					none
 0x00434568	function	fn_00434568		?fn_00434568@tNetControl@@QAE_NXZ	claim		none
 0x0043456f	function	fn_0043456f		?fn_0043456f@tNetControl@@QAE_NXZ	claim		none
-0x00434576	function	fn_00434576					none
-0x0043457d	function	fn_0043457d		?fn_0043457d@tNetControl@@QAEAAVtString@@XZ	callers		none
-0x00434584	function	fn_00434584					none
+0x00434576	function	fn_00434576		?fn_00434576@tNetControl@@QAE_NXZ	claim		none
+0x0043457d	function	fn_0043457d		?fn_0043457d@tNetControl@@QAEAAVtString@@XZ	claim		none
+0x00434584	function	fn_00434584		?fn_00434584@@YA_NXZ	claim		none
 0x0043458a	function	fn_0043458a		??1?$vector@Uc_tNetControl_8CC4_entry@@V?$allocator@Uc_tNetControl_8CC4_entry@@@std@@@std@@QAE@XZ	callers		none
 0x004345bf	function	fn_004345bf					none
 0x00434616	function	fn_00434616					none

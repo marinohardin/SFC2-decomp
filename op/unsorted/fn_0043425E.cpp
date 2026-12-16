@@ -28,3 +28,24 @@ bool tNetControl::fn_0043456f()
 {
 	return field_8D05;
 }
+
+// HYPOTHESIS: a tNetControl member; the symbol table gives no class, the offset is field_8D06's.
+// FUNCTION: STARFLEETOP 0x00434576
+bool tNetControl::fn_00434576()
+{
+	return field_8D06;
+}
+
+// FUNCTION: STARFLEETOP 0x0043457d
+tString &tNetControl::fn_0043457d()
+{
+	return field_8D08;
+}
+
+extern bool g_008f5b91;
+
+// FUNCTION: STARFLEETOP 0x00434584
+bool fn_00434584()
+{
+	return g_008f5b91;
+}

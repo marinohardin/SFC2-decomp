@@ -91,6 +91,7 @@ public:
 	void fn_0043453c();
 	bool fn_00434568();
 	bool fn_0043456f();	// HYPOTHESIS: returns a flag (tested in al)
+	bool fn_00434576();	// HYPOTHESIS: returns a flag
 	tString &fn_0043457d();	// HYPOTHESIS: returns a string compared with ""
 	int fn_00431c7f();	// HYPOTHESIS: 0x0047685b tests the result against zero
 	int fn_00431c79();	// HYPOTHESIS: 0x0047685b passes the result as the player number
