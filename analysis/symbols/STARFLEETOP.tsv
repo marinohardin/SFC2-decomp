@@ -7554,7 +7554,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005032f7	function	fn_005032f7		?fn_005032f7@@YAPAVtFx_PPDWave@@XZ	claim		none
 0x00503354	function	fn_00503354		?fn_00503354@@YAXXZ	claim		none
 0x00503474	function	tFx_PPDPulse::tFx_PPDPulse	tFx_PPDPulse	??0tFx_PPDPulse@@QAE@XZ	claim		rtti
-0x005034d8	function	fn_005034d8	tFx_PPDPulse				vtable
+0x005034d8	function	fn_005034d8	tFx_PPDPulse	?vfunction12@tFx_PPDPulse@@UAEXABUtPoint3@@0M@Z	claim		vtable
 0x00503570	function	fn_00503570	tFx_PPDPulse				vtable
 0x005037c4	function	fn_005037c4	tFx_PPDPulse				vtable
 0x00503ad5	function	fn_00503ad5	tFx_PPDPulse				vtable
