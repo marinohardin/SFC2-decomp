@@ -19,8 +19,9 @@ def scores_now(verify):
     function, its pair partners or its group's targets, and the recorded functions of their
     units. The loop records them only after the session, so the whole-tree lint is told; without
     it the empty-body rule refuses an exact `{}`, or a destructor under an exact deleting
-    destructor that it judges by the recorded score (harness/lib/wholetree.py, lint_matched_set). A result the run could not
-    score (an error other than a relocation one) is left out."""
+    destructor that it judges by the recorded score (harness/lib/wholetree.py,
+    lint_matched_set). A result the run could not score (an error other than a relocation one)
+    is left out."""
     out = {}
     for r in (verify or {}).get('results', []):
         if r.get('error') and 'relocs' not in r:

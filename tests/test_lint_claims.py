@@ -26,8 +26,8 @@ CSV_HEADER = ('address,size,name,mangled,demangled,name_source,translation_unit,
 
 def make_repo(tmp_path, files, matched=None, functions=(), boundaries=(), baseline=None):
     """An invented repository: `files` maps paths under op/ to their text; `matched` maps
-    addresses to (size, exact) or (size, exact, score), the score 100 or 50 when not given; `functions` is [(address, size, name, tags)]; `boundaries` is
-    [(address, kind)]; `baseline` is [(check, path, address, reason)] or None for no file."""
+    addresses to (size, exact) or (size, exact, score), the score 100 or 50 when not given;
+    `functions` is [(address, size, name, tags)]; `boundaries` is [(address, kind)]; `baseline` is [(check, path, address, reason)] or None for no file."""
     for rel, text in files.items():
         p = tmp_path / 'op' / rel
         p.parent.mkdir(parents=True, exist_ok=True)

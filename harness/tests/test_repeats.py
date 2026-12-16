@@ -75,7 +75,8 @@ def test_a_group_is_noted_per_target_and_its_stopped_targets_are_logged_repeated
     state = tmp_path / 'state'
     state.mkdir()
     group = dict(address='0x00401000', name='A', model='sonnet',
-                 targets=[dict(address='0x00401000', name='A'), dict(address='0x00401010', name='B')],
+                 targets=[dict(address='0x00401000', name='A'),
+                          dict(address='0x00401010', name='B')],
                  outcomes={'0x00401000': 'failed', '0x00401010': 'failed'})
     lone = dict(address='0x00401010', name='B', model='opus')
     entry, report = tmp_path / 'entry.json', tmp_path / 'x.wholetree.txt'

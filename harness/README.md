@@ -577,7 +577,10 @@ The run's file is emptied when `loop.sh` starts, so the next run hands a stopped
 again (after the fix); the lane's list is not, and is cleared by hand. A failure with different
 errors, or the same errors at another address, does not stop anything. A session with several
 small targets (`lib/multi.py`) is noted for each target, and a target stopped this way has its
-row logged as `repeated`.
+row logged as `repeated`. The stop does not tell a rule no session can satisfy from a mistake
+the session made twice: a weaker model that repeats its own error is stopped too, rather than
+escalated, and shows up in the lane's list like any other. The run's file belongs to one loop:
+two loops sharing one `HARNESS_STATE` would clear each other's stops at start.
 
 ### Scoped round checks
 
