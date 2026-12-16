@@ -7,6 +7,34 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tStoresState.h"
 
+// FUNCTION: STARFLEETOP 0x0045120b
+tStoresState::tItemRates::tItemRates()
+{
+	// The source and destination overlap, so the first rate is carried into all four.
+	// MATCH-ONLY: a block copy of three doubles; the original copies the six words in line, which
+	// /O1 does for a structure assignment and not for a memcpy call.
+	struct tThreeRates { double value[3]; };
+	double* rate = m10;
+	*rate = 1.0;
+	*(tThreeRates*) (rate + 1) = *(tThreeRates*) rate;
+
+	for( int i = 0; i < 3; i++ )
+	{
+		switch( i )
+		{
+		case 0:
+			m30[0] = 2.0;
+			break;
+		case 1:
+			m30[1] = 4.0;
+			break;
+		case 2:
+			m30[2] = 4.0;
+			break;
+		}
+	}
+}
+
 namespace nDataStore
 {
 
