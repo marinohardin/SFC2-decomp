@@ -20,8 +20,7 @@ namespace nStoredProcedureArguments { class tSetPreparedMissionsIDRequest : publ
 		// not recovered.
 		tSetPreparedMissionsIDRequest();
 		// The destructor is implicit: 0x00555e27 stores no vtable pointer before it destroys
-		// +0x28 and +0x18 and calls the base's. A unit that emits it claims it by its decorated
-		// symbol.
+		// +0x28 and +0x18 and calls the base's. The unit claims it by its decorated symbol.
 
 		// 0x00555f07: the base's StreamOut, the two identifiers through the tStreamable
 		// operator, then the byte at +0x38 through 0x0042adc1. 0x00555f4b reads them back

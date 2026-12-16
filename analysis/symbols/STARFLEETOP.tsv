@@ -10294,7 +10294,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00555daf	function	fn_00555daf		?fn_00555daf@fn_00555daf_owner@@QAEXABUfn_00555daf_arg@@@Z	claim		none
 0x00555dc8	function	nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDRequest	nStoredProcedureArguments::tSetPreparedMissionsIDRequest	??0tSetPreparedMissionsIDRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x00555e0b	function	nStoredProcedureArguments::tSetPreparedMissionsIDRequest::scalar_deleting_destructor	nStoredProcedureArguments::tSetPreparedMissionsIDRequest				rtti
-0x00555e27	function	nStoredProcedureArguments::tSetPreparedMissionsIDRequest::~tSetPreparedMissionsIDRequest	nStoredProcedureArguments::tSetPreparedMissionsIDRequest				rtti
+0x00555e27	function	nStoredProcedureArguments::tSetPreparedMissionsIDRequest::~tSetPreparedMissionsIDRequest	nStoredProcedureArguments::tSetPreparedMissionsIDRequest	??1tSetPreparedMissionsIDRequest@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x00555e6b	function	nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDRequest	nStoredProcedureArguments::tSetPreparedMissionsIDRequest				rtti
 0x00555f07	function	fn_00555f07	nStoredProcedureArguments::tSetPreparedMissionsIDRequest				vtable
 0x00555f4b	function	nStoredProcedureArguments::tSetPreparedMissionsIDRequest::StreamIn	nStoredProcedureArguments::tSetPreparedMissionsIDRequest	?StreamIn@tSetPreparedMissionsIDRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
