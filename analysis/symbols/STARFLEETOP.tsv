@@ -14222,8 +14222,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e1782	function	fn_005e1782					none
 0x005e17b5	function	fn_005e17b5					none
 0x005e17e5	function	tMemberCallback<nAsyncClientMapProcedures::tUpdateFleetIcons,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMapProcedures::tUpdateFleetIcons,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientMapProcedures::tUpdateFleetIcons,nDataStore::tBuffer_const*>				rtti
-0x005e1876	function	nAsyncClientMapProcedures::tUpdateFleetIcons::scalar_deleting_destructor	nAsyncClientMapProcedures::tUpdateFleetIcons				rtti
-0x005e1892	function	nAsyncClientMapProcedures::tUpdateFleetIcons::~tUpdateFleetIcons	nAsyncClientMapProcedures::tUpdateFleetIcons				rtti
+0x005e1876	function	nAsyncClientMapProcedures::tUpdateFleetIcons::scalar_deleting_destructor	nAsyncClientMapProcedures::tUpdateFleetIcons	??_GtUpdateFleetIcons@nAsyncClientMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005e1892	function	nAsyncClientMapProcedures::tUpdateFleetIcons::~tUpdateFleetIcons	nAsyncClientMapProcedures::tUpdateFleetIcons	??1tUpdateFleetIcons@nAsyncClientMapProcedures@@UAE@XZ	claim		rtti
 0x005e189d	function	fn_005e189d	nAsyncClientMapProcedures::tUpdateFleetIcons	?fn_005e189d@tUpdateFleetIcons@nAsyncClientMapProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x005e19f2	function	fn_005e19f2					none
 0x005e1b24	function	fn_005e1b24					none
