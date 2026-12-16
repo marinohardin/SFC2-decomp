@@ -4,6 +4,35 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tIndividualShipSystemList.h"
+#include "unsorted/fn_0040ce21_type.h"
+
+// FUNCTION: STARFLEETOP 0x0043d3b3
+int tRepairableShipSystem::vfunction86(int param_1)
+{
+    static fn_0040ce21_type marker("Fix it NOW!!");
+    if (param_1 != 0)
+    {
+        tRepairableShipSystem* p = (tRepairableShipSystem*)vfunction44(param_1);
+        if (p != 0)
+            return p->vfunction86(0);
+    }
+    else
+    {
+        if (vfunction46() == true)
+        {
+            int total = 0;
+            // HYPOTHESIS: the members of a group are repairable systems (slot 85 is called on each).
+            for (tRepairableShipSystem* p = (tRepairableShipSystem*)field_24->vfunction2(); p != 0;
+                 p = (tRepairableShipSystem*)field_24->vfunction5(p))
+                total += p->vfunction86(0);
+            return total;
+        }
+        if (field_10 < field_14)
+            return (vfunction11() - vfunction9()) * field_78;
+    }
+    return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0043d64b
 void tRepairableShipSystem::vfunction88()

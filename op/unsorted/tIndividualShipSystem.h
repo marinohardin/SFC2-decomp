@@ -441,7 +441,9 @@ public:
     // HYPOTHESIS: slots 84, 85 and 87..90 are declared here, in slot order, so that slot 93
     // is vfunction94; their signatures are unknown.
     virtual int vfunction85();
-    virtual void vfunction86();
+    // vftable slot 85 (body at 0x0043d3b3): with 0, sums slot 85 over the member systems or
+    // scales the missing level by field_78; otherwise asks the system slot 43 finds.
+    virtual int vfunction86(int param_1);
     // vftable slot 86
     virtual float vfunction87();
     virtual void vfunction88();
