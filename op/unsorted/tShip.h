@@ -86,6 +86,8 @@ public:
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
+	// HYPOTHESIS: slot 3 (0x00452744), true when any officer's string is not empty.
+	virtual	bool vfunction4();
 
 	// MATCH-ONLY: raw storage for seven tOfficer, copied element by element in the constructor;
 	// the original's array member has no source form that VC6 copies inline. The original's

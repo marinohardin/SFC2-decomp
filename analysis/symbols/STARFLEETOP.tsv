@@ -2909,9 +2909,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045266c	function	tOfficer::StreamOut	tOfficer	?StreamOut@tOfficer@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0045269a	function	tOfficer::StreamIn	tOfficer	?StreamIn@tOfficer@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x004526cb	function	fn_004526cb					none
-0x004526fc	function	fn_004526fc	tOfficerList				vtable
-0x00452720	function	fn_00452720	tOfficerList				vtable
-0x00452744	function	fn_00452744	tOfficerList				vtable
+0x004526fc	function	fn_004526fc	tOfficerList	?StreamOut@tOfficerList@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x00452720	function	fn_00452720	tOfficerList	?StreamIn@tOfficerList@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
+0x00452744	function	fn_00452744	tOfficerList	?vfunction4@tOfficerList@@UAE_NXZ	claim		vtable
 0x0045275f	function	fn_0045275f					none
 0x00452794	function	fn_00452794		?erase@?$vector@VtHexPoint@@V?$allocator@VtHexPoint@@@std@@@std@@QAEPAVtHexPoint@@PAV3@0@Z	callers		none
 0x004527ed	function	fn_004527ed		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtHexPoint@@V?$allocator@VtHexPoint@@@std@@@std@@@Z	add		none
