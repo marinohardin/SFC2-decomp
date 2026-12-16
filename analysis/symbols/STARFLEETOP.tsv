@@ -12678,8 +12678,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ae07c	function	fn_005ae07c					none
 0x005ae2a5	function	fn_005ae2a5					none
 0x005ae434	function	tMemberCallback<nAsyncMapProcedures::tMoveAIs,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tMoveAIs,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tMoveAIs,nDataStore::tBuffer_const*>	??0tMemberCallback_tMoveAIs@@QAE@PAX@Z	callers		rtti
-0x005ae56b	function	nAsyncMapProcedures::tMoveAIs::scalar_deleting_destructor	nAsyncMapProcedures::tMoveAIs				rtti
-0x005ae587	function	nAsyncMapProcedures::tMoveAIs::~tMoveAIs	nAsyncMapProcedures::tMoveAIs				rtti
+0x005ae56b	function	nAsyncMapProcedures::tMoveAIs::scalar_deleting_destructor	nAsyncMapProcedures::tMoveAIs	??_GtMoveAIs@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005ae587	function	nAsyncMapProcedures::tMoveAIs::~tMoveAIs	nAsyncMapProcedures::tMoveAIs	??1tMoveAIs@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005ae5ec	function	fn_005ae5ec					none
 0x005ae6ac	function	fn_005ae6ac					none
 0x005ae831	function	fn_005ae831					none
@@ -12694,7 +12694,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005af139	function	fn_005af139					none
 0x005af141	function	fn_005af141					none
 0x005af179	function	fn_005af179	nAsyncMapProcedures::tMoveAIs				vtable
-0x005af1ce	function	fn_005af1ce					none
+0x005af1ce	function	fn_005af1ce		??1?$vector@Ufn_005bb6fc_element@@V?$allocator@Ufn_005bb6fc_element@@@std@@@std@@QAE@XZ	add		none
 0x005af201	function	fn_005af201					none
 0x005af212	function	fn_005af212					none
 0x005af266	function	fn_005af266					none

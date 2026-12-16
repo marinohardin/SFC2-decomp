@@ -9,16 +9,38 @@
 #define nAsyncMapProcedures__tMoveAIs_h
 
 #include "Switch/AsyncProcedure.h"
+#include "unsorted/nStoredProcedureArguments__tMoveAIRequest.h"
+#include "unsorted/tHexPoint.h"
+#include "unsorted/tServCharacter.h"
+
+#include <vector>
+
+// HYPOTHESIS: the element of the vector at +0x44, 0x20 bytes. Its destructor (0x005bb6fc) is
+// that of a struct whose one destructible member is a tHexPoint at +4; the name and the other
+// members are not recovered.
+struct fn_005bb6fc_element
+{
+	int32 field_00;
+	tHexPoint field_04;
+	int32 field_18[2];
+};
 
 namespace nAsyncMapProcedures { class tMoveAIs : public nSwitch::tAsyncProcedure
 {
 public:
 	virtual ~tMoveAIs();
 	virtual void vfunction5();
+
+protected:
+	std::vector<fn_005bb6fc_element> field_44;
+	int8u field_54[0x4];
+	std::vector<tServCharacter> field_58;
+	nStoredProcedureArguments::tMoveAIRequest field_68;
+	int8u field_80[0x4];
+	std::vector<tHexPoint> field_84;
 }; }
 
-// HYPOTHESIS: the size; no member of the procedure's own is recovered (the turn break
-// procedure sends tMoveAIRequest, which may be built here).
-typedef char nAsyncMapProcedures_tMoveAIs_size_is_0x44[ sizeof( nAsyncMapProcedures::tMoveAIs ) == 0x44 ? 1 : -1 ];
+// HYPOTHESIS: the size; the members are the ones the destructor (0x005ae587) destroys.
+typedef char nAsyncMapProcedures_tMoveAIs_size_is_0x94[ sizeof( nAsyncMapProcedures::tMoveAIs ) == 0x94 ? 1 : -1 ];
 
 #endif
