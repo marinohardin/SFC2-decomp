@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSFCRadio.cpp
-// Functions: 0x004bf086 to 0x004bf200, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tSFCRadio.h"
+
+// FUNCTION: STARFLEETOP 0x004bf1d1
+void tSFCRadio::fn_004bf1d1()
+{
+	if (field_104 != 0)
+		((tRadioGroup *)field_104)->vfunction21(0);
+	field_104 = 0;
+	field_10c = 0;
+	field_108 = 0;
+}
