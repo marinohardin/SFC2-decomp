@@ -2858,7 +2858,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00451292	function	tStoresState::tItemRates::~tItemRates	tStoresState::tItemRates				fid
 0x004512c7	function	fn_004512c7	tStoresState::tItemRates				vtable
 0x00451319	function	nDataStore::tOutput::operator<<	nDataStore::tOutput	??6tOutput@nDataStore@@QAEAAV01@N@Z	claim		claim
-0x0045133a	function	fn_0045133a	tStoresState::tItemRates				vtable
+0x0045133a	function	fn_0045133a	tStoresState::tItemRates	?vfunction3@tItemRates@tStoresState@@QAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00451380	function	fn_00451380		??5tInput@nDataStore@@QAEAAV01@AAN@Z	callers		none
 0x0045139e	function	fn_0045139e					none
 0x004513a9	function	fn_004513a9					none
@@ -2914,7 +2914,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00452744	function	fn_00452744	tOfficerList				vtable
 0x0045275f	function	fn_0045275f					none
 0x00452794	function	fn_00452794		?erase@?$vector@VtHexPoint@@V?$allocator@VtHexPoint@@@std@@@std@@QAEPAVtHexPoint@@PAV3@0@Z	callers		none
-0x004527ed	function	fn_004527ed					none
+0x004527ed	function	fn_004527ed		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtHexPoint@@V?$allocator@VtHexPoint@@@std@@@std@@@Z	add		none
 0x0045288b	function	fn_0045288b					none
 0x004528e4	function	fn_004528e4					none
 0x0045298d	function	fn_0045298d					none

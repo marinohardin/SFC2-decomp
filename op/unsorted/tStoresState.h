@@ -80,14 +80,26 @@ public:
 	};
 
 	// RTTI names the class; tSupplyDockShipInfo holds one at +0x1c0 (0x60 bytes).
+	// MATCH-ONLY: packed to 4 so the doubles do not raise tSupplyDockShipInfo's alignment, which
+	// would move its members after the vtable pointer.
+#pragma pack( push, 4 )
 	class tItemRates
 	{
 	public:
 		tItemRates( long arg1 );
 		~tItemRates();
+		void vfunction3( nDataStore::tInput& input );
 
-		char m00[0x60];
+		// vtable at +0; what lies between it and +0x10 is not known.
+		char m00[0x10];
+		double m10[4];
+		double m30[3];
+		// HYPOTHESIS: the element type; 0x0045133a reads the vector through 0x004527ed, and the
+		// vector<tHexPoint>::erase at 0x00452794 lies next to it.
+		std::vector<tHexPoint> m48;
+		char m58[8];
 	};
+#pragma pack( pop )
 
 	tMissileInfo m0c;
 	char mf0[0xc];
