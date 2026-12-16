@@ -20,3 +20,12 @@ tDataFactory::tDataFactory( const char* param_1 )
 tDataFactory::~tDataFactory()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x005b566b
+void tDataFactory::WriteStream( std::ostream* stream, std::string prefix )
+{
+	if ( stream != 0 )
+	{
+		tGFSection::WriteStream( stream, prefix );
+	}
+}

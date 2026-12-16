@@ -12842,7 +12842,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b52db	function	fn_005b52db		?fn_005b52db@tDataFactory@@QAEXPBD@Z	add		none
 0x005b52fe	function	tDataFactory::~tDataFactory	tDataFactory	??1tDataFactory@@UAE@XZ	claim		claim
 0x005b5309	function	fn_005b5309	tDataFactory				vtable
-0x005b566b	function	fn_005b566b	tDataFactory				vtable
+0x005b566b	function	fn_005b566b	tDataFactory	?WriteStream@tDataFactory@@UAEXPAV?$basic_ostream@DU?$char_traits@D@std@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z	claim		vtable
 0x005b56d5	function	fn_005b56d5					none
 0x005b5a32	function	fn_005b5a32					none
 0x005b5a9e	function	fn_005b5a9e					none
