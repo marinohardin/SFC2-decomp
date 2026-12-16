@@ -7,6 +7,14 @@
 #include "unsorted/tIndividualShipSystemList.h"
 #include "unsorted/fn_0040ce21_type.h"
 
+class tSFCStream;
+
+// unsorted/fn_0040D63F.cpp: each saves or loads one field under a name.
+void fn_0040e9df(long* value, tSFCStream& buf, unsigned char flags, char* name);
+void fn_0040ea18(unsigned long* value, tSFCStream& buf, unsigned char flags, char* name);
+void fn_0040eb35(float* value, tSFCStream& buf, unsigned char flags, char* name);
+void fn_0040ec85(int size, void* value, tSFCStream& buf, unsigned char flags, char* name);
+
 // FUNCTION: STARFLEETOP 0x0043d3b3
 int tRepairableShipSystem::vfunction86(int param_1)
 {
@@ -121,4 +129,37 @@ int tRepairableShipSystem::vfunction10()
 int tRepairableShipSystem::vfunction85()
 {
     return (field_10 + 0x40) >> 7;
+}
+
+// FUNCTION: STARFLEETOP 0x0043d8b4
+// HYPOTHESIS: the first argument is the stream, passed to this class as an int; the field
+// names are the strings the original passes.
+unsigned int tRepairableShipSystem::vfunction23(int param_1, unsigned int param_2, int param_3)
+{
+    if ((param_2 & 0x08) > 0)
+    {
+        param_2 = vfunction24(param_1, param_2, param_3);
+        fn_0040ea18((unsigned long*)&field_58, *(tSFCStream*)param_1, param_3, "fSubSystemToRepairID");
+        fn_0040eb35(&field_70, *(tSFCStream*)param_1, param_3, "fStandardRepairCostPerHealth");
+        fn_0040eb35(&field_60, *(tSFCStream*)param_1, param_3, "fExcessRepair");
+        fn_0040e9df((long*)&field_6c, *(tSFCStream*)param_1, param_3, "fStandardRepairCostPerBox");
+        fn_0040e9df((long*)&field_74, *(tSFCStream*)param_1, param_3, "fRepairToThisHealth");
+        fn_0040e9df((long*)&field_78, *(tSFCStream*)param_1, param_3, "fHowImportantAmIToRepair");
+        fn_0040ec85(4, &field_5c, *(tSFCStream*)param_1, param_3, "fRepairMode");
+    }
+    else if ((param_2 & 0x20) > 0)
+    {
+    }
+    else if ((param_2 & 0x80) > 0)
+    {
+        param_2 = vfunction24(param_1, param_2, param_3);
+        fn_0040ea18((unsigned long*)&field_58, *(tSFCStream*)param_1, param_3, "fSubSystemToRepairID");
+        fn_0040eb35(&field_70, *(tSFCStream*)param_1, param_3, "fStandardRepairCostPerHealth");
+        fn_0040eb35(&field_60, *(tSFCStream*)param_1, param_3, "fExcessRepair");
+        fn_0040e9df((long*)&field_6c, *(tSFCStream*)param_1, param_3, "fStandardRepairCostPerBox");
+        fn_0040e9df((long*)&field_74, *(tSFCStream*)param_1, param_3, "fRepairToThisHealth");
+        fn_0040e9df((long*)&field_78, *(tSFCStream*)param_1, param_3, "fHowImportantAmIToRepair");
+        fn_0040ec85(4, &field_5c, *(tSFCStream*)param_1, param_3, "fRepairMode");
+    }
+    return param_2;
 }
