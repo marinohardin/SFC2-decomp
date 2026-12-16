@@ -10727,7 +10727,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055f4d4	function	nStoredProcedureArguments::tRelayMessageRequest::tRelayMessageRequest	nStoredProcedureArguments::tRelayMessageRequest				rtti
 0x0055f50d	function	nStoredProcedureArguments::tRelayMessageRequest::scalar_deleting_destructor	nStoredProcedureArguments::tRelayMessageRequest				fid
 0x0055f529	function	nStoredProcedureArguments::tRelayMessageRequest::tRelayMessageRequest	nStoredProcedureArguments::tRelayMessageRequest				rtti
-0x0055f567	function	tMetaMessage::tMetaMessage	tMetaMessage				rtti
+0x0055f567	function	tMetaMessage::tMetaMessage	tMetaMessage	??0tMetaMessage@@QAE@ABV0@@Z	claim		rtti
 0x0055f602	function	tMetaMessage::scalar_deleting_destructor	tMetaMessage				rtti
 0x0055f61e	function	tMetaMessage::~tMetaMessage	tMetaMessage				rtti
 0x0055f664	function	nStoredProcedureArguments::tRelayMessageRequest::~tRelayMessageRequest	nStoredProcedureArguments::tRelayMessageRequest				rtti
