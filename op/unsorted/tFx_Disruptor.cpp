@@ -43,3 +43,13 @@ void tFx_Disruptor::vfunction2(void *a)
 		view->mSetCameraMtx(gMatrix_0092f5b8);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x004f6ea7
+void tFx_Disruptor::vfunction12(const tPoint3 &p, const tPoint3 &p2, float a)
+{
+	vfunction5();
+	field_20 = p;
+	field_2c = p2;
+	field_38 = a;
+	field_14 = field_20;
+}

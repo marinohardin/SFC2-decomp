@@ -7354,7 +7354,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f6b41	function	fn_004f6b41					none
 0x004f6b55	function	fn_004f6b55					none
 0x004f6e89	function	tFx_Hellbore::tFx_Hellbore	tFx_Hellbore	??0tFx_Hellbore@@QAE@XZ	callers		rtti
-0x004f6ea7	function	fn_004f6ea7	tFx_Disruptor				vtable
+0x004f6ea7	function	fn_004f6ea7	tFx_Disruptor	?vfunction12@tFx_Disruptor@@UAEXABUtPoint3@@0M@Z	claim		vtable
 0x004f6ef6	function	tFx_Hellbore::scalar_deleting_destructor	tFx_Hellbore				rtti
 0x004f6f12	function	tFx_Hellbore::~tFx_Hellbore	tFx_Hellbore				rtti
 0x004f6f1d	function	fn_004f6f1d	tFx_Hellbore				vtable
