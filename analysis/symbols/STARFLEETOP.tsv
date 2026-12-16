@@ -5939,7 +5939,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ccb97	function	fn_004ccb97	tHKButton				vtable
 0x004ccc7d	function	tHKEntry::~tHKEntry	tHKEntry	??1tHKEntry@@UAE@XZ	claim		claim
 0x004ccc9e	function	tHKEntry::scalar_deleting_destructor	tHKEntry	??_GtHKEntry@@UAEPAXI@Z	claim		rtti
-0x004cccba	function	fn_004cccba	tHKEntry				vtable
+0x004cccba	function	fn_004cccba	tHKEntry	?vfunction1@tHKEntry@@UAEXJ@Z	claim		vtable
 0x004ccd50	function	fn_004ccd50	tHKEntry				vtable
 0x004ccdc0	function	fn_004ccdc0					none
 0x004cce15	function	tScrollBarButton::scalar_deleting_destructor	tScrollBarButton				rtti

@@ -12,3 +12,23 @@ tHKEntry::~tHKEntry()
 	if( this == g_00925540 )
 		g_00925540 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x004cccba
+void tHKEntry::vfunction1( long param_1 )
+{
+	switch ( param_1 )
+	{
+	case 1:
+	case 3:
+		vfunction24( vfunction43() );
+		if ( field_bc )
+		{
+			field_bc = false;
+			fn_0045f4c2();
+		}
+		break;
+	case 2:
+		vfunction24( tString( "" ) );
+		break;
+	}
+}
