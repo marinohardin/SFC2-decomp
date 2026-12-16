@@ -81,6 +81,30 @@ void tRepairableShipSystem::vfunction53(int param_1)
     tIndividualShipSystem::vfunction53(param_1);
 }
 
+// FUNCTION: STARFLEETOP 0x0043d696
+void tRepairableShipSystem::vfunction39(float param_1)
+{
+    if (field_68 > 0.0f)
+    {
+        if (field_5c & 0x10)
+        {
+            if (g_0090be9c->fn_004105b4() > field_68 * 4.0f)
+                field_5c &= ~0x10;
+        }
+        else
+        {
+            if (g_0090be9c->fn_004105b4() < field_68 * 4.0f)
+                field_5c |= 0x10;
+        }
+        field_68 -= param_1;
+        if (field_68 <= 0.0f)
+        {
+            field_5c &= ~0x10;
+            field_68 = 0.0f;
+        }
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x0043d709
 int tRepairableShipSystem::vfunction9()
 {
