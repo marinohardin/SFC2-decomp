@@ -7,6 +7,8 @@
 
 #include "unsorted/tETrait.h"
 
+void *fn_004f2cb9();	// HYPOTHESIS: the return type (the object the constructor keeps at +0x2c)
+
 // The vftable 0x007b05dc overrides slots 3, 4 and 5 (0x00536fcf, 0x00537052, 0x00536f73). Slot 4
 // with mode 1 stores the float its third argument points to at +0x1c and the point of its second
 // at +0x20; slot 3 reads the double at +0x10 against the clock global at 0x00c7c148, keeps the
@@ -15,6 +17,7 @@
 class tETrait_Explosion : public tETrait
 {
 public:
+    tETrait_Explosion();
     virtual ~tETrait_Explosion();
     virtual void vfunction4();
     virtual int vfunction5(int aMode, tPoint3 *aPoint, float *aValue);
