@@ -16,3 +16,9 @@ void tShuttleConvertToSuicide::vfunction5()
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x004aa470
+// FUNCTION: STARFLEETOP 0x004aa48c
+tShuttleConvertToSuicide::~tShuttleConvertToSuicide()
+{
+}
