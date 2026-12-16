@@ -86,7 +86,8 @@ void tEntity_ESG::vfunction71()
 // FUNCTION: STARFLEETOP 0x0041dea0
 void tEntity_ESG::vfunction3()
 {
-	double elapsed = g_0090bef0 - field_0x1e0;
+	double elapsed = g_0090bef0;
+	elapsed -= field_0x1e0;
 	// HYPOTHESIS: the entity the lookup returns is a ship; the flag and the matrix are read
 	// from it as in tEntityShip.cpp and tAICaptain.cpp.
 	tObject_00423831_entity *entity = g_008e1060.fn_0042496f(field_0x1c4);
