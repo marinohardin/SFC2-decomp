@@ -10587,7 +10587,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055ca94	function	fn_0055ca94		?fn_0055ca94@@YAAAVtInput@nDataStore@@AAV12@AAV?$list@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@@Z	add		none
 0x0055cb3e	function	fn_0055cb3e					none
 0x0055cb65	function	fn_0055cb65					none
-0x0055cb9f	function	fn_0055cb9f					none
+0x0055cb9f	function	fn_0055cb9f		?_Buynode@?$list@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	add		none
 0x0055cbc6	function	fn_0055cbc6					none
 0x0055cc14	function	nStoredProcedureArguments::tKillNewsRequest::tKillNewsRequest	nStoredProcedureArguments::tKillNewsRequest				rtti
 0x0055cc4d	function	nStoredProcedureArguments::tKillNewsRequest::scalar_deleting_destructor	nStoredProcedureArguments::tKillNewsRequest				fid
@@ -11252,7 +11252,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005731f9	function	nAsyncDatabaseProcedure::tGetNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetNews	??_GtGetNews@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
 0x00573215	function	nAsyncDatabaseProcedure::tGetNews::~tGetNews	nAsyncDatabaseProcedure::tGetNews	??1tGetNews@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
 0x00573220	function	fn_00573220					none
-0x00573443	function	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::tGetNewsResponse	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse				rtti
+0x00573443	function	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::tGetNewsResponse	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse	??0tGetNewsResponse@tGetNewsRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x00573490	function	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::~tGetNewsResponse	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse	??1tGetNewsResponse@tGetNewsRequest@nStoredProcedureArguments@@UAE@XZ	claim		claim
 0x005734c5	function	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse				fid
 0x005734e1	function	fn_005734e1					none
