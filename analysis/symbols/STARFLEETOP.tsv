@@ -9882,7 +9882,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054ec6a	function	fn_0054ec6a	nStoredProcedureArguments::tRequestChangeHexAttribute				vtable
 0x0054ec9b	function	fn_0054ec9b	nStoredProcedureArguments::tRequestChangeHexAttribute				vtable
 0x0054ecce	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad	?fn_0054ecce@tRequestChangeHexAttribute@nStoredProcedureArguments@@QBE?AVtPlayLoad@12@XZ	claim		rtti
-0x0054ed07	function	fn_0054ed07					none
+0x0054ed07	function	fn_0054ed07		?fn_0054ed07@tRequestChangeHexAttribute@nStoredProcedureArguments@@QBE?AVtHexPoint@@XZ	claim		none
 0x0054ed22	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad	??0tPlayLoad@tRequestChangeHexAttribute@nStoredProcedureArguments@@QAE@XZ	claim		claim
 0x0054ed45	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad	??0tPlayLoad@tRequestChangeHexAttribute@nStoredProcedureArguments@@QAE@JJJ@Z	claim		claim
 0x0054ed70	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::~tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad	??1tPlayLoad@tRequestChangeHexAttribute@nStoredProcedureArguments@@UAE@XZ	claim		claim
