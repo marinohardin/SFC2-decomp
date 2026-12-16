@@ -74,6 +74,37 @@ bool tShipSystemsExt::vfunction21( bool param_1 )
     return false;
 }
 
+// FUNCTION: STARFLEETOP 0x0044a3e0
+// HYPOTHESIS: vfunction91's integer is the system in slot 24 of the table at m584; its slot 10
+// adds to the level handed to the value objects and to the member list's slot 28.
+void tShipSystemsExt::vfunction141( int param_1 )
+{
+    tIndividualShipSystem* system = (tIndividualShipSystem*)vfunction91();
+    if ( system != 0 )
+    {
+        param_1 += system->vfunction11();
+    }
+    float level = (float)param_1;
+    tMinMaxFloat* value = &m7b0;
+    value->vfunction4( level );
+    value = &m78c;
+    value->vfunction4( level );
+    value = &m7d4;
+    value->vfunction4( level );
+    value = &m840;
+    value->vfunction4( level );
+    value = &m7f8;
+    value->vfunction4( level );
+    value = &m864;
+    value->vfunction4( level );
+    value = &m888;
+    value->vfunction4( level );
+    value = &m81c;
+    value->vfunction4( level );
+    tIndividualShipSystemList* list = &m04;
+    list->vfunction28( param_1 );
+}
+
 // FUNCTION: STARFLEETOP 0x0044a4c4
 void tShipSystemsExt::vfunction10()
 {
