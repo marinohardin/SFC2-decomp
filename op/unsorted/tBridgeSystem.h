@@ -15,7 +15,7 @@ public:
 	// HYPOTHESIS: as tCloakSystem's; the body (0x00436aee, its exception frame set up before
 	// 0x00436af8) stores the first argument at +0x2c and the second at +0x28, and reads two ints
 	// at +4 and +8 of the third.
-	tBridgeSystem(int param_1, int param_2, int param_3, int param_4);
+	tBridgeSystem(int param_1, int param_2, int* param_3, int param_4);
 	// slot 22 (0x00436b97): streams field_80 after slot 23 when the flags ask for it.
 	virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);
 	// slot 81 (0x00438c39, shared with the other systems that return 2).
