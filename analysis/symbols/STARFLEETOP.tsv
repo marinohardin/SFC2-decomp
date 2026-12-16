@@ -9222,7 +9222,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053e336	function	fn_0053e336					none
 0x0053e4e3	function	fn_0053e4e3					none
 0x0053e510	function	fn_0053e510					none
-0x0053e53d	function	tCharacterScore::tCharacterScore	tCharacterScore				rtti
+0x0053e53d	function	tCharacterScore::tCharacterScore	tCharacterScore	??0tCharacterScore@@QAE@ABV0@@Z	claim		rtti
 0x0053e583	function	tCharacterScore::scalar_deleting_destructor	tCharacterScore				fid
 0x0053e59f	function	tCharacterScore::~tCharacterScore	tCharacterScore	??1tCharacterScore@@UAE@XZ	claim		claim
 0x0053e5d4	function	tPlayingTeamInfo::tPlayingTeamInfo	tPlayingTeamInfo				rtti
