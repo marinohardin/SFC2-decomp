@@ -5548,7 +5548,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c4a1a	function	tTransporterGauge::tTransporterGauge	tTransporterGauge	??0tTransporterGauge@@QAE@XZ	claim		claim
 0x004c4a3d	function	tTransporterGauge::scalar_deleting_destructor	tTransporterGauge	??_GtTransporterGauge@@UAEPAXI@Z	claim		rtti
 0x004c4a59	function	tTransporterGauge::~tTransporterGauge	tTransporterGauge	??1tTransporterGauge@@UAE@XZ	claim		claim
-0x004c4a6e	function	fn_004c4a6e	tTransporterGauge				vtable
+0x004c4a6e	function	fn_004c4a6e	tTransporterGauge	?vfunction8@tTransporterGauge@@UAEXPBUtRect@@@Z	claim		vtable
 0x004c4b2a	function	fn_004c4b2a	tTransporterGauge				vtable
 0x004c4c07	function	fn_004c4c07	tTransporterGauge	?vfunction48@tTransporterGauge@@UAEXM@Z	claim		none
 0x004c4c2a	function	fn_004c4c2a	tTransporterGauge	?vfunction49@tTransporterGauge@@UAEXM@Z	claim		none

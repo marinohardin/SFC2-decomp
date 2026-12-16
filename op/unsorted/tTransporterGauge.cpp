@@ -4,6 +4,10 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tTransporterGauge.h"
+#include "unsorted/tSurface.h"
+
+// HYPOTHESIS: a float constant in the original's read-only data; 0x004c4a6e draws no share below it.
+extern float g_007a166c;
 
 // FUNCTION: STARFLEETOP 0x004c4a1a
 tTransporterGauge::tTransporterGauge()
@@ -17,6 +21,32 @@ tTransporterGauge::tTransporterGauge()
 // FUNCTION: STARFLEETOP 0x004c4a59
 tTransporterGauge::~tTransporterGauge()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x004c4a6e
+void tTransporterGauge::vfunction8( const tRect *area )
+{
+	if ( field_70 == 0 || field_14 == 0 || area == 0 )
+		return;
+
+	tObjBase::vfunction8( area );
+
+	if ( field_188 )
+	{
+		float value = field_184;
+		tRect r( field_34 );
+		float share;
+		if ( value < g_007a166c )
+			share = 0.0f;
+		else
+		{
+			float max = field_180;
+			share = max / value;
+		}
+		r.top = r.bottom - share * field_17c;
+		r.mClip( area );
+		field_14->fn_00675280( field_188, field_3C.x, field_3C.y, &r, 0, 1 );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004c4c07
