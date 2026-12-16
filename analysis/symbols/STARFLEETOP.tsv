@@ -12333,7 +12333,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a176e	function	fn_005a176e					none
 0x005a1a01	function	fn_005a1a01					none
 0x005a1a83	function	fn_005a1a83					none
-0x005a1abb	function	fn_005a1abb					none
+0x005a1abb	function	fn_005a1abb		??1?$pair@$$CBJVtShip@@@std@@QAE@XZ	claim		none
 0x005a1ac3	function	fn_005a1ac3					none
 0x005a1ae9	function	fn_005a1ae9					none
 0x005a1b5d	function	fn_005a1b5d					none
