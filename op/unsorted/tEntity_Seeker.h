@@ -79,6 +79,7 @@ class tEntity_HellboreBlast : public tEntity
 public:
 	tEntity_HellboreBlast( tID aTarget, int aValue );
 	virtual ~tEntity_HellboreBlast();
+	virtual void vfunction3();
 	virtual void vfunction5();
 	virtual int vfunction18();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
