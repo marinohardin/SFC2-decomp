@@ -5399,7 +5399,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c09ac	function	tDragBar::scalar_deleting_destructor	tDragBar	??_GtDragBar@@UAEPAXI@Z	claim		rtti
 0x004c09c8	function	tDragBar::~tDragBar	tDragBar	??1tDragBar@@UAE@XZ	claim		claim
 0x004c0a12	function	fn_004c0a12					none
-0x004c0a47	function	tAmbientLightBar::tAmbientLightBar	tAmbientLightBar				rtti
+0x004c0a47	function	tAmbientLightBar::tAmbientLightBar	tAmbientLightBar	??0tAmbientLightBar@@QAE@XZ	claim		rtti
 0x004c0b03	function	tAmbientLightBar::scalar_deleting_destructor	tAmbientLightBar	??_GtAmbientLightBar@@UAEPAXI@Z	claim		rtti
 0x004c0b1f	function	tAmbientLightBar::~tAmbientLightBar	tAmbientLightBar	??1tAmbientLightBar@@UAE@XZ	claim		claim
 0x004c0bae	function	fn_004c0bae					none

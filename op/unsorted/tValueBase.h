@@ -86,7 +86,8 @@ public:
 	virtual void vfunction3( float param_1 );
 	virtual void vfunction4( float param_1 );
 	virtual void vfunction5( float param_1 );
-	virtual void vfunction6();
+	// HYPOTHESIS: two floats; tAmbientLightBar's constructor (0x004c0a47) passes two constants.
+	virtual void vfunction6( float param_1, float param_2 );
 	virtual void vfunction7( float param_1 );
 	// HYPOTHESIS: inline reads of the two other floats, by offset; tShadowTrans::vfunction1
 	// (0x004a6c3e) copies all three through the FPU, the shape of inline calls returning a
