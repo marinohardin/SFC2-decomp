@@ -146,6 +146,7 @@ class tAIRepairOfficer : public tAIOfficer
 {
 public:
 	tAIRepairOfficer(int aShipID);
+	virtual bool vfunction3();
 };
 class tAISeekingWeaponDefenseOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
