@@ -35,6 +35,22 @@ void tMinMaxFloat::vfunction4( float param_1 )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004cf1cd
+void tMinMaxFloat::vfunction3( float param_1 )
+{
+	if ( param_1 != m18 )
+	{
+		float old = m18;
+		m18 = param_1;
+		if ( param_1 > m1c )
+			m18 = m1c;
+		if ( m18 < m20 )
+			m18 = m20;
+		if ( old + 1e-05f <= m18 || old - 1e-05f >= m18 )
+			fn_006712c0( 3, 0 );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004cf302
 void tMinMaxFloat::vfunction7( float param_1 )
 {
