@@ -14027,8 +14027,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005dc748	function	nAsyncClientNewsProcedure::tGetNewsResponse::~tGetNewsResponse	nAsyncClientNewsProcedure::tGetNewsResponse	??1tGetNewsResponse@nAsyncClientNewsProcedure@@UAE@XZ	claim		rtti
 0x005dc753	function	fn_005dc753		?fn_005dc753@tGetNewsResponse@nAsyncClientNewsProcedure@@QAEXPBVtBuffer@nDataStore@@@Z	callers		none
 0x005dc821	function	tMemberCallback<nAsyncClientNewsProcedure::tNewsFlash,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientNewsProcedure::tNewsFlash,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientNewsProcedure::tNewsFlash,nDataStore::tBuffer_const*>				rtti
-0x005dc881	function	nAsyncClientNewsProcedure::tNewsFlash::scalar_deleting_destructor	nAsyncClientNewsProcedure::tNewsFlash				rtti
-0x005dc89d	function	nAsyncClientNewsProcedure::tNewsFlash::~tNewsFlash	nAsyncClientNewsProcedure::tNewsFlash				rtti
+0x005dc881	function	nAsyncClientNewsProcedure::tNewsFlash::scalar_deleting_destructor	nAsyncClientNewsProcedure::tNewsFlash	??_GtNewsFlash@nAsyncClientNewsProcedure@@UAEPAXI@Z	claim		rtti
+0x005dc89d	function	nAsyncClientNewsProcedure::tNewsFlash::~tNewsFlash	nAsyncClientNewsProcedure::tNewsFlash	??1tNewsFlash@nAsyncClientNewsProcedure@@UAE@XZ	claim		rtti
 0x005dc8a8	function	fn_005dc8a8	nAsyncClientNewsProcedure::tNewsFlash	?fn_005dc8a8@tNewsFlash@nAsyncClientNewsProcedure@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x005dca29	function	tMemberCallback<nAsyncClientNewsProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientNewsProcedures::tInitialize,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientNewsProcedures::tInitialize,nDataStore::tBuffer_const*>				rtti
 0x005dca97	function	nAsyncClientNewsProcedures::tInitialize::scalar_deleting_destructor	nAsyncClientNewsProcedures::tInitialize	??_GtInitialize@nAsyncClientNewsProcedures@@UAEPAXI@Z	claim		rtti
