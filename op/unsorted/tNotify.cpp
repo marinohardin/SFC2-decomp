@@ -9,6 +9,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/Streamable.h"
+#include "unsorted/tState_Tactical.h"
 
 // FUNCTION: STARFLEETOP 0x005475ba
 tNotify::tNotify()
@@ -53,6 +54,19 @@ const char* tNotify::SQLFieldNames() const
 {
 	return " ( ID, Locked, LockID, Category, NotifyEvent, ExtraID, NameToNotifySize, NameToNotify, DataID ) ";
 }
+
+// The function sits in this unit's address range and is shared with other classes' vtables;
+// the symbol table gives it to tCameraMgrEx.
+namespace tState_Namespace_Tactical
+{
+
+// FUNCTION: STARFLEETOP 0x00547a1c
+int tCameraMgrEx::vfunction9()
+{
+	return field_48;
+}
+
+}	// namespace tState_Namespace_Tactical
 
 // HYPOTHESIS: a byte getter of a class that is not identified (no vtable slot, no caller
 // recorded), so it is written as a __fastcall function taking the object; the original was

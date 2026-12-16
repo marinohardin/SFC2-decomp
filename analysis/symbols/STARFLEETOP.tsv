@@ -9572,7 +9572,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005478ba	function	fn_005478ba	tNotify				vtable
 0x00547a10	function	tNotify::SQLTableName	tNotify	?SQLTableName@tNotify@@UBEPBDXZ	claim		claim
 0x00547a16	function	tNotify::SQLFieldNames	tNotify	?SQLFieldNames@tNotify@@UBEPBDXZ	claim		claim
-0x00547a1c	function	fn_00547a1c	tState_Namespace_Tactical::tCameraMgrEx				vtable
+0x00547a1c	function	fn_00547a1c	tState_Namespace_Tactical::tCameraMgrEx	?vfunction9@tCameraMgrEx@tState_Namespace_Tactical@@UAEHXZ	claim		vtable
 0x00547a20	function	fn_00547a20		?fn_00547a20@@YIEPBX@Z	claim		none
 0x00547a24	function	fn_00547a24		?fn_00547a24@@YIPAXPAX@Z	claim		none
 0x00547a28	function	fn_00547a28		?fn_00547a28@@YIKPBX@Z	claim		none
