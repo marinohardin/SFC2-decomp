@@ -9703,7 +9703,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054b72f	function	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseRequest	nStoredProcedureArguments::tGetNearestBaseRequest	??0tGetNearestBaseRequest@nStoredProcedureArguments@@QAE@XZ	claim		claim
 0x0054b766	function	nStoredProcedureArguments::tGetNearestBaseRequest::scalar_deleting_destructor	nStoredProcedureArguments::tGetNearestBaseRequest				fid
 0x0054b782	function	nStoredProcedureArguments::tGetNearestBaseRequest::~tGetNearestBaseRequest	nStoredProcedureArguments::tGetNearestBaseRequest	??1tGetNearestBaseRequest@nStoredProcedureArguments@@UAE@XZ	claim		claim
-0x0054b7b7	function	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseRequest	nStoredProcedureArguments::tGetNearestBaseRequest				rtti
+0x0054b7b7	function	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseRequest	nStoredProcedureArguments::tGetNearestBaseRequest	??0tGetNearestBaseRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@JJVtHexPoint@@@Z	claim		rtti
 0x0054b855	function	nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse::tGetPoliticalTensionResponse	nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse				rtti
 0x0054b8b0	function	nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse				rtti
 0x0054b8cc	function	nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse::tGetPoliticalTensionResponse	nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse				rtti
