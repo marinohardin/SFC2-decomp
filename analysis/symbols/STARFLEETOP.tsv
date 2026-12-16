@@ -5716,7 +5716,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c7e4b	function	tPushBtn::scalar_deleting_destructor	tPushBtn				rtti
 0x004c7e67	function	tScrollBarButton::~tScrollBarButton	tScrollBarButton	??1tPushBtn@@UAE@XZ	callers		rtti
 0x004c7eaf	thunk	fn_004c7eaf					none
-0x004c7eb4	function	fn_004c7eb4	tScrollBarButton				vtable
+0x004c7eb4	function	fn_004c7eb4	tScrollBarButton	?vfunction30@tScrollBarButton@@UAEXXZ	claim		vtable
 0x004c7f07	function	fn_004c7f07	tScrollBarButton				vtable
 0x004c803d	function	fn_004c803d	tScrollBarButton	?vfunction43@tScrollBarButton@@UAEXUtPoint@@@Z	claim		none
 0x004c806d	function	fn_004c806d	tScrollBarButton	?vfunction44@tScrollBarButton@@UAEXUtPoint@@@Z	claim		none
