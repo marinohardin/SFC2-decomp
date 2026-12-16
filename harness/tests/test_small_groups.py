@@ -425,3 +425,17 @@ def test_the_loop_s_outcome_and_row_steps_log_each_target(tmp_path, capsys):
     assert [(r['address'], r['outcome'], r['seconds'], r['cost_usd']) for r in got] == [
         ('0x00401000', 'exact', 30, ''), ('0x00401010', 'timeout', 30, ''),
         ('0x00401020', 'timeout', 30, '')]
+
+
+def test_a_target_whose_claim_was_removed_keeps_nothing(tmp_path):
+    src = tmp_path / 'op'
+    src.mkdir()
+    (src / 'b.cpp').write_text(AFTER.replace('// FUNCTION: STARFLEETOP 0x00401010\n', ''))
+    first = dict(exit=0, results=[dict(address='0x00401000', score=100.0, exact=True)])
+    entry = _group()
+    v, verify, lines = multi.isolate(entry, first, entry['baselines'], str(src),
+                                     lambda p: None, lambda ids: None, {'0x00401000'})
+    assert {a: x['verdict'] for a, x in v.items()} == {
+        '0x00401000': 'failed', '0x00401010': 'no-change', '0x00401020': 'no-change'}
+    assert lines == ['INFO  group: nothing kept: 0x00401010 lost its claim, so its change '
+                     'cannot be undone alone']

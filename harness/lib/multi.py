@@ -281,9 +281,12 @@ def isolate(entry, verify, base, src_root, before_text, rerun, claimed):
     edits = {}
     for a in undo:
         anns = [x for x in found.get(int(a, 16), []) if x.kind == 'FUNCTION']
+        if not anns:
+            if v[a]['before'] > EPSILON or v[a]['exact']:
+                # Scored at the start, so claimed then: the session removed its claim.
+                return fail_all(f'{a} lost its claim, so its change cannot be undone alone')
+            continue
         try:
-            if not anns:
-                continue
             path = anns[0].path
             if not path.lower().endswith(SOURCE_EXTS):
                 raise Infeasible(f'{a} is claimed in a header')
