@@ -117,14 +117,18 @@ public:
 	// HYPOTHESIS: slot 3 (0x0051536e): whether the ship has the system at slot 84 (0x150) of
 	// its object at 0xad4.
 	virtual bool vfunction3();
+	virtual bool fn_005240fa(float amount);
 	virtual float vfunction3_for_tExtraEnergyRequest();
 	virtual float vfunction6_for_tExtraEnergyRequest();
-
 	// HYPOTHESIS: a float, as slot 6 (0x005159ba) returns it; the rest is not declared yet.
 	float field_0x1c;                       // +0x1c
 	// HYPOTHESIS: a float, as slot 3 (0x00518603) returns it.
 	float field_0x20;                       // +0x20
-	char field_0x24[0x2c];                  // +0x24
+	unsigned char field_0x24;               // +0x24 HYPOTHESIS: a step counter (0x005158f0)
+	unsigned char field_0x25;               // +0x25 HYPOTHESIS: the number of steps
+	char field_0x26[0x6];                   // +0x26
+	// HYPOTHESIS: the steps; 0x005158f0 copies the first two floats, the third word is unread.
+	struct { float field_0x0; float field_0x4; int field_0x8; } field_0x2c[3];  // +0x2c
 };
 class tAIECCMOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
