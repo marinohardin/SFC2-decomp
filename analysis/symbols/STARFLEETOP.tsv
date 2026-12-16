@@ -1975,7 +1975,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004363d5	function	tClassTrackingInfo::~tClassTrackingInfo	tClassTrackingInfo	?mDeleteAll@?$tSafeArray@VtClassTrackingInfo@@@@QAEXXZ	claim		rtti
 0x00436449	function	fn_00436449		?mIsThisIndexValid@?$tSafeArray@VtClassTrackingInfo@@@@QAEEK@Z	claim		none
 0x004364b6	function	tBatterySystem::tBatterySystem	tBatterySystem	??0tBatterySystem@@QAE@HHPAUfn_004364b6_param3@@H@Z	claim		claim
-0x004365cd	function	tNotifier::tNotifier	tNotifier	??0tNotifier@@QAE@XZ	callers		rtti
+0x004365cd	function	tNotifier::tNotifier	tNotifier	??0tNotifier@@QAE@XZ	claim		rtti
 0x004365f6	function	tNotifier::scalar_deleting_destructor	tNotifier				rtti
 0x00436612	function	tMinMaxFloat::tMinMaxFloat	tMinMaxFloat	??0tMinMaxFloat@@QAE@XZ	claim		claim
 0x00436633	function	tValueBase::tValueBase	tValueBase	??0tValueBase@@QAE@XZ	callers		rtti
@@ -2026,7 +2026,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004369e7	function	fn_004369e7					none
 0x004369ef	function	fn_004369ef					none
 0x00436a53	function	fn_00436a53	tValue<float>				vtable
-0x00436a66	function	fn_00436a66					none
+0x00436a66	function	fn_00436a66		?_Init@?$_Tree@PAVtNotifiee@@PAV1@U_Kfn@?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@U?$less@PAVtNotifiee@@@4@V?$allocator@PAVtNotifiee@@@4@@std@@IAEXXZ	add		none
 0x00436aee	function	tBridgeSystem::tBridgeSystem	tBridgeSystem	??0tBridgeSystem@@QAE@HHPAHH@Z	claim		claim
 0x00436b97	function	fn_00436b97	tBridgeSystem	?vfunction23@tBridgeSystem@@UAEIHIH@Z	claim		none
 0x00436bfa	function	tFlagBridgeSystem::tFlagBridgeSystem	tFlagBridgeSystem				rtti
