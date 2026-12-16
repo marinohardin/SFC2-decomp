@@ -2,7 +2,7 @@
 harness/update-matched-set.sh (the only writer of matched_set.json).
 
     verify.py <function-id> [--json] [--behavioural] [--base <file or git ref>]
-    verify.py --all [--base <file or git ref>]
+    verify.py --all [--base <file or git ref>] [--reuse [--rescore FILE]]
     verify.py --record <function-id>
     verify.py --land --base <git ref>      (harness/landing.sh)
 
@@ -516,13 +516,15 @@ def keepable(results, released=None):
 
 
 def run(ids, check_all=False, behavioural=False, record=False, now=None, base=None,
-        base_sizes=None, jobs=None, land=False, reuse=False):
+        base_sizes=None, jobs=None, land=False, reuse=False, rescore=None):
     """base: (matched set, label) to hold the run to as well, from load_base; base_sizes: the
     base's functions.csv sizes, from load_base_sizes, or None to release nothing for them.
     jobs: how many units build at once (default HARNESS_JOBS, else DEFAULT_JOBS).
     reuse (with check_all only): a unit whose unit-results key (cache.unit_key) is unchanged
     since an earlier --all takes that run's results instead of being scored again; it is still
-    compiled when its build key changed, and every tree-wide check below runs on all results."""
+    compiled when its build key changed, and every tree-wide check below runs on all results.
+    rescore (with reuse): units, relative to the source root, that are scored again
+    whatever the cache holds."""
     reuse = bool(reuse and check_all and cache.enabled())
     jobs = jobs or default_jobs()
     rep = Report()
@@ -683,7 +685,7 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
         # only a --reuse run takes it back, in place of scoring the unit's functions again.
         ukey = (cache.unit_key(build.get('out_dir'), getattr(exe, 'sha256', None),
                                unit_signature(items, table, data, index)) if check_all else None)
-        kept = cache.load_unit(ukey) if reuse else None
+        kept = cache.load_unit(ukey) if reuse and rel not in (rescore or ()) else None
         if kept is not None and (sorted(r.get('address') for r in kept) != sorted(
                 f'0x{a:08x}' for a, _ in items) or any(
                 int(r['address'], 16) not in index.by_address for r in kept)):
@@ -732,6 +734,11 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
     if reuse:
         rep.add('INFO', f'{rep.reused} of {len(by_unit)} units unchanged since a full or scoped '
                 '--all: their scores were reused, not scored again (--reuse)')
+        if rescore:
+            asked = sum(1 for p in by_unit
+                        if os.path.relpath(p, src_root).replace(os.sep, '/') in rescore)
+            rep.add('INFO', f'{asked} units scored again whatever the cache holds: the round\'s '
+                    'own and those that read a header it changed (--rescore)')
 
     by_how = {h: sum(1 for r in rep.results if r.get('found_by') == h)
               for h in ('symbol', 'line', 'annotation')}
@@ -1595,6 +1602,9 @@ def main(argv=None):
     ap.add_argument('--reuse', action='store_true',
                     help='with --all: take the scores of units unchanged since an earlier --all '
                     'from the unit-results cache (the loop\'s scoped round check)')
+    ap.add_argument('--rescore', metavar='FILE',
+                    help='with --reuse: units (paths under the source root, one per line) that '
+                    'are scored again whatever the unit-results cache holds')
     ap.add_argument('--jobs', '-j', type=int, metavar='N',
                     help=f'units to build at once (default HARNESS_JOBS, else {DEFAULT_JOBS})')
     a = ap.parse_args(argv)
@@ -1610,6 +1620,15 @@ def main(argv=None):
         ap.error('--jobs must be 1 or more')
     if a.reuse and (not a.all or a.record or a.base):
         ap.error('--reuse is for a checking --all run (no --record, --land or --base)')
+    rescore = None
+    if a.rescore is not None:
+        if not a.reuse:
+            ap.error('--rescore is for a --reuse run')
+        try:
+            with open(a.rescore, encoding='utf-8') as f:
+                rescore = {x.strip() for x in f if x.strip()}
+        except OSError as e:
+            ap.error(f'--rescore {a.rescore}: {e.strerror}')
     if a.record and a.base and not a.land:
         ap.error('--base is for checking; it cannot be combined with recording')
     os.makedirs(paths.BUILD, exist_ok=True)
@@ -1620,7 +1639,7 @@ def main(argv=None):
         base = load_base(a.base) if a.base else None
         sizes = load_base_sizes(a.base) if a.base else None
         rep = run(a.ids, check_all=a.all, behavioural=a.behavioural, record=a.record, base=base,
-                  base_sizes=sizes, jobs=a.jobs, land=a.land, reuse=a.reuse)
+                  base_sizes=sizes, jobs=a.jobs, land=a.land, reuse=a.reuse, rescore=rescore)
     except Untrusted as e:
         rep = Report()
         rep.add('ERROR', str(e))

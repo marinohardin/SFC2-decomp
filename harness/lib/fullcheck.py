@@ -5,10 +5,13 @@ HARNESS_WHOLETREE picks the mode: 0 runs no whole-tree check; full runs the full
 in the Stop hook and in the loop (the behaviour before scoped checks); anything else (the default,
 1) runs the scoped one each round and a full one every HARNESS_WHOLETREE_EVERY committed rounds,
 exact or improved (default 10; 0: only at the lane's end), at the lane's end, and in any round that changed a file
-under the source root that is not a unit's own source (a header, say).
+under the source root that is neither a unit's own source nor a header, or whose headers the
+include scan cannot follow (harness/lib/includers.py). A round that changed headers is scoped to
+the units that read them, directly or not, and its own units.
 
     python3 -m harness.lib.fullcheck mode       prints `off`, `full` or `scoped`
-    python3 -m harness.lib.fullcheck scope      prints `scoped`, or `full <why>`; `off` when off
+    python3 -m harness.lib.fullcheck scope      prints `scoped`, `scoped (<n> units include <header>)`
+                                                or `full <why>`; `off` when off
     python3 -m harness.lib.fullcheck green      HEAD passed a full check: record it, count from 0
     python3 -m harness.lib.fullcheck count      one more committed round; prints `due` when a full
                                                 check is due
@@ -24,7 +27,7 @@ import os
 import subprocess
 import sys
 
-from . import paths
+from . import includers, paths
 
 EVERY = 10
 RECORD = 'wholetree-green.json'
@@ -94,34 +97,74 @@ def changed(src_root=None):
     return out
 
 
-def scope(environ=None, files=None, units=None):
-    """('off' | 'full' | 'scoped', why). A round may be checked scoped when every file it changed
-    under the source root is a unit's own source, as op/UNITS.tsv lists it, and none was deleted:
-    a header, any other file, a new or unlisted source and a deleted unit source get the full
-    check (a deleted unit leaves no object for the reused results to stand for). `files` ({path:
-    status} or a set of modified paths) and `units` stand in for changed() and unit_sources() in
-    tests."""
+def scope(environ=None, files=None, units=None, readers=None):
+    """('off' | 'full' | 'scoped', why): decide() without the units."""
+    return decide(environ, files, units, readers)[:2]
+
+
+def decide(environ=None, files=None, units=None, readers=None):
+    """('off' | 'full' | 'scoped', why, rescore). A round may be checked scoped when every file
+    it changed under the source root is a unit's own source, as op/UNITS.tsv lists it, or a
+    header (harness/lib/includers.py `is_header`), and none was deleted; rescore is then the
+    round's own units and every unit that reads one of its headers (includers.readers), which
+    the verify step scores again whatever the unit-results cache holds, and why says how many
+    units read which headers. Any other file, a new or unlisted source, a deleted file, an
+    extensionless file no unit reads and an include scan that cannot be trusted get the full
+    check (a deleted unit leaves no object for the reused results to stand for). So does a
+    change to harness/units.json, which says how every unit is compiled. `files` ({path: status}
+    or a set of modified paths), `units` and `readers` (headers -> {header: units}) stand in for
+    changed(), unit_sources() and includers.readers in tests."""
     m = mode(environ)
     if m == 'off':
-        return 'off', 'HARNESS_WHOLETREE=0'
+        return 'off', 'HARNESS_WHOLETREE=0', set()
     if m == 'full':
-        return 'full', 'HARNESS_WHOLETREE=full'
-    files = changed() if files is None else files
+        return 'full', 'HARNESS_WHOLETREE=full', set()
     if files is None:
-        return 'full', 'git could not list the files the round changed'
+        files = changed()
+        if files is not None and registry_changed():
+            return 'full', 'the round changed harness/units.json', set()
+    if files is None:
+        return 'full', 'git could not list the files the round changed', set()
     if not isinstance(files, dict):
         files = dict.fromkeys(files, 'M')
     units = unit_sources() if units is None else units
     if units is None:
-        return 'full', 'op/UNITS.tsv could not be read'
+        return 'full', 'op/UNITS.tsv could not be read', set()
     gone = sorted(f for f, st in files.items() if st == 'D')
     if gone:
-        return 'full', f'the round deleted a file: {_shown(gone)}'
-    other = sorted(f for f in files
-                   if not (f.endswith(UNIT_SOURCES) and f.replace(os.sep, '/') in units))
+        return 'full', f'the round deleted a file: {_shown(gone)}', set()
+    own = {f.replace(os.sep, '/') for f in files}
+    own = {f for f in own if f.endswith(UNIT_SOURCES) and f in units}
+    rest = sorted(f.replace(os.sep, '/') for f in files if f.replace(os.sep, '/') not in own)
+    other = [f for f in rest if f.endswith(UNIT_SOURCES) or not includers.is_header(f)]
     if other:
-        return 'full', f'the round changed a file that is not a unit\'s own source: {_shown(other)}'
-    return 'scoped', ''
+        return ('full', 'the round changed a file that is neither a header nor a unit\'s own '
+                f'source: {_shown(other)}', set())
+    if not rest:
+        return 'scoped', '', own
+    try:
+        found = (readers(rest) if readers else
+                 includers.readers(rest, changed=sorted(files)))
+    except includers.Untrusted as e:
+        return 'full', f'the include scan cannot be trusted: {e}', set()
+    unread = [h for h in rest if not found.get(h) and not os.path.splitext(h)[1]]
+    if unread:
+        return ('full', f'the round changed a file that no unit reads and that is not named as a '
+                f'header: {_shown(unread)}', set())
+    rescore = set(own)
+    for h in rest:
+        rescore.update(found.get(h) or ())
+    n = len(rescore - own)
+    return ('scoped', f'({n} unit{"" if n == 1 else "s"} include {_shown(rest)})', rescore)
+
+
+def registry_changed():
+    """True when harness/units.json differs from HEAD (or git cannot tell)."""
+    rel = os.path.relpath(paths.UNITS, paths.REPO)
+    if rel.startswith('..'):
+        return False
+    text = _git(['status', '--porcelain', '--', rel])
+    return text is None or bool(text.strip())
 
 
 def _shown(paths_):
@@ -206,7 +249,7 @@ def main(argv=None):
         return 0
     if cmd == 'scope':
         s, why = scope()
-        print(s + (' ' + why if why and s == 'full' else ''))
+        print(s + (' ' + why if why and s in ('full', 'scoped') else ''))
         return 0
     if cmd == 'green':
         return green()

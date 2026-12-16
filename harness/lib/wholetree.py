@@ -13,9 +13,10 @@ caused a problem is told while it still has the context. Six checks, each the to
   standins  no new stand-in class in op/ against the base (harness/lib/standins.py): a text scan
 
 A scoped check (harness/README.md, "Scoped round checks") is the same six checks with the verify
-step run as `--all --reuse`: units unchanged since an earlier --all take their scores from the
-unit-results cache instead of being scored again, and every tree-wide check still reads every
-unit's results and objects. A full check scores every function, through the score cache.
+step run as `--all --reuse --rescore FILE`: the round's own units and every unit that reads a
+header the round changed are scored again, units unchanged since an earlier --all take their
+scores from the unit-results cache instead, and every tree-wide check still reads every unit's
+results and objects. A full check scores every function, through the score cache.
 harness/lib/fullcheck.py says which one a round gets.
 
 HARNESS_WHOLETREE=0 turns all of it off; HARNESS_WHOLETREE=full makes every check full (the
@@ -84,15 +85,27 @@ def _trim(lines, keep=None):
     return picked[:MAX_LINES] + ([f'... and {more} more'] if more > 0 else [])
 
 
-def check_verify(run, done=None, reuse=False):
+def rescore_file(units):
+    """The scoped check's units to score again (`--rescore`), one per line, written to the state
+    folder; returns its path."""
+    os.makedirs(paths.STATE, exist_ok=True)
+    path = os.path.join(paths.STATE, 'wholetree-rescore.txt')
+    with open(path, 'w') as f:
+        f.writelines(u + '\n' for u in sorted(units))
+    return path
+
+
+def check_verify(run, done=None, reuse=False, rescore=()):
     """done: (exit code, text) of an `--all` run already made, in place of a new one. reuse: the
-    scoped check's `--all --reuse`."""
+    scoped check's `--all --reuse`; rescore: the units it scores again whatever the unit-results
+    cache holds (the round's own and those that read a header it changed)."""
     if done:
         rc, out, err = done[0], '', done[1]
         lines = err.splitlines()
     else:
         rc, out, err = run([os.path.join(paths.HARNESS, 'build-and-verify.sh'), '--all', '--json']
-                           + (['--reuse'] if reuse else []))
+                           + (['--reuse'] if reuse else [])
+                           + (['--rescore', rescore_file(rescore)] if reuse and rescore else []))
         try:
             lines = json.loads(out).get('lines', [])
         except ValueError:
@@ -197,15 +210,18 @@ def check(run=None, environ=None, verify_done=None, told=(), scope='auto', exact
     del LAST_SCOPE[:]
     if not enabled(environ):
         return True, ''
-    why = ''
+    why, rescore = '', set()
     if fullcheck.mode(environ) == 'full':
         scope, why = 'full', 'HARNESS_WHOLETREE=full'
-    elif scope == 'auto':
-        scope, why = fullcheck.scope(environ)
-        if scope == 'off':
-            return True, ''
-    if verify_done:
+    elif verify_done:
         scope = 'full'          # the loop's own --all, made before this call
+    elif scope in ('auto', 'scoped'):
+        # An explicit `scoped` (the loop, after `fullcheck scope`) asks again for the units to
+        # score; should the answer now be full, the check is full.
+        decided, why, rescore = fullcheck.decide(environ)
+        if decided == 'off':
+            return True, ''
+        scope = decided
     LAST_SCOPE.extend([scope, why])
     run = run or run_command
     budget = int((os.environ if environ is None else environ).get('HARNESS_WHOLETREE_BUDGET',
@@ -221,7 +237,8 @@ def check(run=None, environ=None, verify_done=None, told=(), scope='auto', exact
         return inner(argv, env, timeout=left)
     parts = []
     for name, fn in CHECKS:
-        lines = (fn(run, verify_done, reuse=scope == 'scoped') if fn is check_verify else
+        lines = (fn(run, verify_done, reuse=scope == 'scoped', rescore=rescore)
+                 if fn is check_verify else
                  fn(run, told) if fn is check_standins else
                  fn(run, exact) if fn is check_lint else fn(run))
         if lines:

@@ -63,16 +63,44 @@ def test_a_round_that_changed_only_its_unit_gets_the_scoped_check_and_the_run_en
     assert [x['outcome'] for x in _attempts(state)] == ['exact']
 
 
-def test_a_header_change_gets_the_full_check_and_needs_no_second_one_at_the_end(tmp_path):
-    repo, state, env, log = _scoped_lane(tmp_path)
+def test_a_header_change_the_scan_cannot_follow_gets_the_full_check_and_no_second_one(tmp_path):
+    # The image's compiler: its own headers are not on this machine, so the scan is not trusted.
+    repo, state, env, log = _scoped_lane(tmp_path, HARNESS_COMPILER='docker')
     (tmp_path / 'agent.py').write_text(HEADER_AGENT)
     r = _run_loop(repo, env)
     assert r.returncode == 0, r.stdout + r.stderr
     assert _runs(log)[1:] == ['--scope full']
-    assert ("INFO  0x00401000: a full whole-tree check: the round changed a file that is not a "
-            "unit's own source: a.h") in r.stdout
+    assert ("INFO  0x00401000: a full whole-tree check: the include scan cannot be trusted: the "
+            "compiler's own include folder is not on this machine, so a header reached through "
+            "it cannot be followed") in r.stdout
     assert sorted(_git(repo, 'show', '--format=', '--name-only', 'HEAD').split()) == \
         ['analysis/symbols/STARFLEETOP.tsv', 'op/a.cpp', 'op/a.h']
+
+
+def test_a_header_change_gets_a_check_scoped_to_the_units_that_read_it(tmp_path):
+    tools = tmp_path / 'tools'
+    (tools / 'msvc6' / 'msvc6.4' / 'Include').mkdir(parents=True)
+    repo, state, env, log = _scoped_lane(tmp_path, HARNESS_COMPILER='native',
+                                         SFCOP_TOOLS=str(tools))
+    (repo / 'op' / 'b.cpp').write_text('#include "a.h"\n')
+    (repo / 'op' / 'c.cpp').write_text('int c;\n')
+    (repo / 'op' / 'a.h').write_text('int declared_before;\n')
+    (repo / 'harness' / 'units.json').write_text(
+        '{"module": "STARFLEETOP", "default_profile": "p", "profiles": {"p": {"compiler": "6.4", '
+        '"include_first": ["."], "flags": "/c"}}, "units": {"a.cpp": {}, "b.cpp": {}, '
+        '"c.cpp": {}}}\n')
+    (repo / 'op' / 'UNITS.tsv').write_text('unit\tfirst\tlast\na.cpp\t0x00401000\t0x00401000\n'
+                                           'b.cpp\t0x00401100\t0x00401100\n'
+                                           'c.cpp\t0x00401200\t0x00401200\n')
+    _git(repo, 'add', '-A')
+    _git(repo, '-c', 'user.name=T', '-c', 'user.email=t@example.invalid', 'commit', '-q',
+         '-m', 'b.cpp reads a.h')
+    (tmp_path / 'agent.py').write_text(HEADER_AGENT)
+    r = _run_loop(repo, env)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert _runs(log)[1:] == ['--scope scoped', '--scope full']
+    assert 'INFO  0x00401000: a scoped whole-tree check (1 unit include a.h)' in r.stdout
+    assert 'OK    the full whole-tree check at the end of the run passed' in r.stdout
 
 
 def test_forced_full_mode_checks_every_round_in_full_as_before(tmp_path):

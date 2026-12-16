@@ -3,7 +3,7 @@
 # it against the original bytes, and refuse any score below analysis/results/matched_set.json.
 #
 #   harness/build-and-verify.sh <function-id> [--behavioural] [--json]
-#   harness/build-and-verify.sh --all [--base <file or git ref>]
+#   harness/build-and-verify.sh --all [--base <file or git ref>] [--reuse [--rescore FILE]]
 #
 # Read-only: it never writes matched_set.json (harness/update-matched-set.sh does).
 # Exit 0 nothing regressed, 1 regression, 2 the claimed function could not be built or scored.

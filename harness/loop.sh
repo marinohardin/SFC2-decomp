@@ -448,13 +448,14 @@ while :; do
             fi
         fi
         # Which check the round gets (harness/lib/fullcheck.py): scoped when it changed only units'
-        # own sources, full when it changed a header or any other file under the source root, or
-        # under HARNESS_WHOLETREE=full.
+        # own sources or headers (then scoped to the units that read them), full when it changed
+        # any other file under the source root, or under HARNESS_WHOLETREE=full.
         if [ "$code" = 0 ] && [ "$improved" = 1 ]; then
             scope=$(python3 -m harness.lib.fullcheck scope) || scope="full the scope could not be decided"
             case "$scope" in
                 "full HARNESS_WHOLETREE=full") scope=full ;;
                 full\ *) echo "INFO  $addr: a full whole-tree check: ${scope#full }"; scope=full ;;
+                scoped\ *) echo "INFO  $addr: a scoped whole-tree check ${scope#scoped }"; scope=scoped ;;
                 off) scope=auto ;;
             esac
         fi

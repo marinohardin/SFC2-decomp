@@ -508,7 +508,7 @@ its own comes before the sync, against the table as committed:
 1. `build-and-verify.sh --all --json`: a regression or an `ERROR` in any unit, the relocation,
    claim-symbol and renamed-exact steps included (an exact function at the base compiling another
    symbol; below). Warm, unchanged units are neither recompiled nor rescored. In a scoped check
-   ("Scoped round checks", below) this is `--all --json --reuse`.
+   ("Scoped round checks", below) this is `--all --json --reuse --rescore FILE`.
 2. `tools/manifest.py`, written to a scratch file in the harness state: a claim on a non-function,
    a class declared twice or a declaration it cannot read. The loop never regenerates
    `op/manifest.tsv`; the landing step does.
@@ -566,7 +566,10 @@ again on every run, since only a finished comparison is cached, and waits out th
 time limit while every other unit is done in about 60 s.
 
 So each round gets a **scoped** check unless something calls for a full one. It is the same six
-steps; only step 1 differs, `build-and-verify.sh --all --json --reuse`:
+steps; only step 1 differs, `build-and-verify.sh --all --json --reuse --rescore FILE`:
+
+- The units in FILE are scored again whatever the unit-results cache holds: the round's own
+  units, and every unit that reads a header the round changed ("Headers", below).
 
 - Every unit is still compiled when its build key changed ("Caches"), so a header edit rebuilds
   and rescores every unit that reads it.
@@ -602,9 +605,11 @@ use at two addresses, a claim compiled to another symbol than its table row, a s
 A **full** check (step 1 without `--reuse`) runs:
 
 - at the lane's start, as before, on the startup `--all`; the lane must start from a green tree;
-- in a round that changed any file under the source root that is not a unit's own source as
-  `op/UNITS.tsv` lists it (a header, a new file), or deleted any file there: the loop prints `a
-  full whole-tree check:` and why (`lib/fullcheck.py` `scope`);
+- in a round that changed any file under the source root that is neither a unit's own source as
+  `op/UNITS.tsv` lists it nor a header (a new `.cpp`, `op/UNITS.tsv`, a `.tsv` or `.md`), deleted
+  any file there, changed `harness/units.json`, or changed a header the include scan cannot
+  follow ("Headers", below): the loop prints `a full whole-tree check:` and why
+  (`lib/fullcheck.py` `decide`);
 - every `HARNESS_WHOLETREE_EVERY` committed rounds, exact or improved (default 10; 0: only at
   the end), after the round that reaches the count is committed and logged;
 - at the end of a run that committed anything since the last green full check.
@@ -621,6 +626,36 @@ session still hears about a lint finding, a stand-in or a symbol clash while it 
 loop's run after the symbol-table sync remains the one that decides. `HARNESS_WHOLETREE=full`
 gives the earlier behaviour: a full check in the hook and in the loop every round, and no
 periodic or end-of-run check.
+
+#### Headers
+
+A round that changed headers under the source root (`.h`, `.hpp`, `.hh`, `.inl`, or no
+extension, as `op/xtree`) and otherwise only units' own sources gets the scoped check too, over the
+units that read one of those headers, directly or through other headers. The loop prints `a
+scoped whole-tree check (12 units include Tiger/tstring.h)`. `lib/includers.py` finds them by
+following every `#include` line of every unit in `harness/units.json` exactly as the build key does
+(`lib/cache.py` `dependencies`): through the unit's own `/I` folders, `MSVC_EXTRA_INCLUDE` and the
+compiler's own include folder, whatever `#if` surrounds the line. A path the search looks at before
+the one it finds counts as read, so a new header that would shadow another is caught. The scan
+reads about 4,400 files and takes about 6 s over all 3,626 units; its answer is kept in
+`$HARNESS_STATE/include-scan.json` under a key of HEAD, the content of every changed file under
+the source root, `harness/units.json` and the include environment, so the loop's own check reads
+what the Stop hook's found. `python3 -m harness.lib.includers <header> ...` prints a header's
+readers by hand.
+
+The check is full instead when the scan cannot be trusted:
+
+- a unit has an `#include` of a macro, which may name any header;
+- a unit has no compile profile, so its folders are unknown;
+- the compiler's own include folder is not on this machine (the image's compiler), so a header of
+  the source tree reached through a compiler header would be missed;
+- a changed file with no extension is read by no unit, so it may not be a header at all.
+
+Every reader is scored again (`--rescore`), not only those whose build key changed, so the scoped
+set does not rest on the unit-results key alone. The other units keep their results; the
+tree-wide steps of step 1 and steps 2 to 6 read every unit as before. None of those is per unit:
+the manifest, the lint, the tests, the symbol-table check and the stand-in scan each read the
+whole tree, cost about 15 s together, and run in full in every check, scoped or not.
 
 Expected, from the same measurements and not yet measured on a lane: a scoped check of a round
 that touched one unit takes about 25 to 40 s (annotations scan about 3 to 7 s, the build keys of

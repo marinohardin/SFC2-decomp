@@ -307,9 +307,23 @@ def test_keepable_reads_the_released_list():
 
 
 def test_reuse_is_refused_outside_a_checking_all_run():
-    for argv in (['0x00401000', '--reuse'], ['--all', '--reuse', '--base', 'develop']):
+    for argv in (['0x00401000', '--reuse'], ['--all', '--reuse', '--base', 'develop'],
+                 ['--all', '--rescore', 'units.txt']):
         with pytest.raises(SystemExit):
             verify.main(argv)
+
+
+def test_rescore_scores_the_units_it_names_again_whatever_the_cache_holds(tree):
+    verify.run([], check_all=True, jobs=1)
+    del tree['calls'][:]
+    rep = verify.run([], check_all=True, jobs=1, reuse=True, rescore={'caller.cpp'})
+    assert tree['calls'] == ['caller.cpp']
+    assert not rep.failed
+    assert 'INFO  1 units scored again whatever the cache holds: the round\'s own and those that ' \
+           'read a header it changed (--rescore)' in rep.lines
+    del tree['calls'][:]
+    verify.run([], check_all=True, jobs=1, reuse=True, rescore=set())
+    assert tree['calls'] == []
 
 
 def test_the_unit_key_needs_a_build_key_and_the_exe(tmp_path, monkeypatch):

@@ -11,20 +11,27 @@ from harness.lib import fullcheck, paths, standins, wholetree
 UNITS = {'unsorted/a.cpp', 'unsorted/b.cpp'}
 
 
+def no_readers(headers):
+    return {h: [] for h in headers}
+
+
 @pytest.mark.parametrize('files, want', [
     (set(), ('scoped', '')),
     ({'unsorted/a.cpp'}, ('scoped', '')),
     ({'unsorted/a.cpp', 'unsorted/b.cpp'}, ('scoped', '')),
-    ({'unsorted/a.cpp', 'unsorted/a.h'},
-     ('full', "the round changed a file that is not a unit's own source: unsorted/a.h")),
+    ({'unsorted/a.cpp', 'unsorted/a.h'}, ('scoped', '(0 units include unsorted/a.h)')),
     ({'unsorted/new.cpp'},
-     ('full', "the round changed a file that is not a unit's own source: unsorted/new.cpp")),
+     ('full', "the round changed a file that is neither a header nor a unit's own source: "
+              "unsorted/new.cpp")),
     ({'UNITS.tsv', 'a.h', 'b.h', 'c.h'},
-     ('full', "the round changed a file that is not a unit's own source: UNITS.tsv, a.h, b.h "
-              "and 1 more")),
+     ('full', "the round changed a file that is neither a header nor a unit's own source: "
+              "UNITS.tsv")),
+    ({'UNITS.tsv', 'x.tsv', 'y.md', 'z.txt'},
+     ('full', "the round changed a file that is neither a header nor a unit's own source: "
+              "UNITS.tsv, x.tsv, y.md and 1 more")),
 ])
-def test_a_header_or_any_file_but_a_units_own_source_gets_the_full_check(files, want):
-    assert fullcheck.scope({}, files=files, units=UNITS) == want
+def test_only_a_header_or_a_units_own_source_keeps_the_check_scoped(files, want):
+    assert fullcheck.scope({}, files=files, units=UNITS, readers=no_readers) == want
 
 
 def test_the_mode_comes_from_harness_wholetree():
@@ -99,7 +106,8 @@ def test_changed_asks_git_under_a_source_root_below_the_repository(repo):
     _git(repo, 'checkout', '--', 'op/unsorted/b.cpp')
     assert fullcheck.scope({}, files=fullcheck.changed(root), units=units) == ('scoped', '')
     assert fullcheck.scope({}, files=fullcheck.changed(root), units=units - {'unsorted/d.cpp'}) \
-        == ('full', "the round changed a file that is not a unit's own source: unsorted/d.cpp")
+        == ('full', "the round changed a file that is neither a header nor a unit's own "
+                "source: unsorted/d.cpp")
     assert fullcheck.changed(str(repo.parent / 'not-a-repo')) is None
 
 
@@ -148,13 +156,22 @@ def test_without_a_record_the_suspects_are_the_last_five(repo):
 
 
 def test_the_cli_prints_what_the_loop_reads(repo, capsys, monkeypatch):
-    monkeypatch.setattr(fullcheck, 'changed', lambda src_root=None: {'unsorted/a.h'})
+    monkeypatch.setattr(fullcheck, 'changed', lambda src_root=None: {'unsorted/a.txt'})
     monkeypatch.setattr(fullcheck, 'unit_sources', lambda units_tsv=None: UNITS)
+    monkeypatch.setattr(fullcheck, 'registry_changed', lambda: False)
     monkeypatch.setenv('HARNESS_WHOLETREE', '1')
     monkeypatch.setenv('HARNESS_WHOLETREE_EVERY', '1')
     assert fullcheck.main(['scope']) == 0
-    assert capsys.readouterr().out == \
-        "full the round changed a file that is not a unit's own source: unsorted/a.h\n"
+    assert capsys.readouterr().out == ("full the round changed a file that is neither a header "
+                                       "nor a unit's own source: unsorted/a.txt\n")
+    monkeypatch.setattr(fullcheck, 'changed', lambda src_root=None: {'unsorted/a.h'})
+    monkeypatch.setattr(fullcheck.includers, 'readers',
+                        lambda headers, changed=None: {'unsorted/a.h': ['unsorted/b.cpp']})
+    assert fullcheck.main(['scope']) == 0
+    assert capsys.readouterr().out == 'scoped (1 unit include unsorted/a.h)\n'
+    monkeypatch.setattr(fullcheck, 'registry_changed', lambda: True)
+    assert fullcheck.main(['scope']) == 0
+    assert capsys.readouterr().out == 'full the round changed harness/units.json\n'
     assert fullcheck.main(['mode']) == 0 and capsys.readouterr().out == 'scoped\n'
     assert fullcheck.main(['green']) == 0
     with open(paths.STATE + '/wholetree-green.json') as f:
@@ -170,8 +187,12 @@ OK_VERIFY = json.dumps(dict(exit=0, lines=[], results=[]))
 
 
 @pytest.fixture
-def commands(monkeypatch):
+def commands(monkeypatch, tmp_path):
     monkeypatch.setattr(standins, 'check_report', lambda told=(), **kw: (None, []))
+    monkeypatch.setattr(paths, 'STATE', str(tmp_path / 'state'))
+    monkeypatch.setattr(fullcheck, 'changed', lambda src_root=None: {})
+    monkeypatch.setattr(fullcheck, 'unit_sources', lambda units_tsv=None: UNITS)
+    monkeypatch.setattr(fullcheck, 'registry_changed', lambda: False)
     calls = []
 
     def run(argv, env=None, timeout=None):
@@ -196,17 +217,37 @@ def test_the_scoped_check_runs_verify_with_reuse_and_the_full_one_without(comman
     assert len(commands.calls) == 5      # the same five commands either way
 
 
-def test_auto_asks_fullcheck_and_a_header_gets_the_full_check(commands, monkeypatch):
-    monkeypatch.setattr(fullcheck, 'unit_sources', lambda units_tsv=None: UNITS)
+def test_auto_asks_fullcheck_and_a_header_is_scoped_to_the_units_that_read_it(commands,
+                                                                             monkeypatch):
     monkeypatch.setattr(fullcheck, 'changed', lambda src_root=None: {'unsorted/a.cpp'})
     wholetree.check(commands, {})
-    assert verify_argv(commands)[-1] == '--reuse'
+    rescore = paths.STATE + '/wholetree-rescore.txt'
+    assert verify_argv(commands) == ['--all', '--json', '--reuse', '--rescore', rescore]
+    with open(rescore) as f:
+        assert f.read() == 'unsorted/a.cpp\n'
     del commands.calls[:]
     monkeypatch.setattr(fullcheck, 'changed', lambda src_root=None: {'unsorted/a.h'})
-    wholetree.check(commands, {})
-    assert verify_argv(commands) == ['--all', '--json']
-    assert wholetree.LAST_SCOPE == [
-        'full', "the round changed a file that is not a unit's own source: unsorted/a.h"]
+    monkeypatch.setattr(fullcheck.includers, 'readers',
+                        lambda headers, changed=None: {'unsorted/a.h': ['unsorted/b.cpp']})
+    for scope in ('auto', 'scoped'):
+        del commands.calls[:]
+        wholetree.check(commands, {}, scope=scope)
+        assert verify_argv(commands) == ['--all', '--json', '--reuse', '--rescore', rescore]
+        with open(rescore) as f:
+            assert f.read() == 'unsorted/b.cpp\n'
+        assert wholetree.LAST_SCOPE == ['scoped', '(1 unit include unsorted/a.h)']
+
+
+def test_a_file_that_is_not_a_header_gets_the_full_check_even_when_scoped_was_asked(commands,
+                                                                                    monkeypatch):
+    monkeypatch.setattr(fullcheck, 'changed', lambda src_root=None: {'UNITS.tsv'})
+    for scope in ('auto', 'scoped'):
+        del commands.calls[:]
+        wholetree.check(commands, {}, scope=scope)
+        assert verify_argv(commands) == ['--all', '--json']
+        assert wholetree.LAST_SCOPE == [
+            'full', "the round changed a file that is neither a header nor a unit's own source: "
+                    "UNITS.tsv"]
 
 
 def test_forced_full_mode_is_the_full_check_whatever_the_caller_asks(commands, monkeypatch):
