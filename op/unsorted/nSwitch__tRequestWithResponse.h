@@ -18,11 +18,12 @@
 
 namespace nSwitch
 {
-
 	class tAddress;
 	class tResponse;
+};
 
-	class tRequestWithResponse : public nDataStore::tStreamable
+// One line, so tools/manifest.py qualifies the class with its namespace.
+namespace nSwitch { class tRequestWithResponse : public nDataStore::tStreamable
 	{
 	public:
 		// Both constructors from the RTTI rows. 0x00716320 takes no argument (0x0054b556 and
@@ -48,7 +49,10 @@ namespace nSwitch
 		int vfunction9();
 
 	protected:
-		int8u field_0c[0xc];
+		// HYPOTHESIS: the names. The destructor 0x00716400 releases the smart pointer at +0x10.
+		int32 field_0c;
+		tSmartPtr<nSwitch::tAddress> field_10;
+		int32 field_14;
 	};
 
 };

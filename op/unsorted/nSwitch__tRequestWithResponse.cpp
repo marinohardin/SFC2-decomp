@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nSwitch__tRequestWithResponse.cpp
-// Functions: 0x00716320 to 0x007168b0, 8 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nSwitch__tAddress.h"
+
+// The deleting destructor at 0x0059f77e lies in the game's address range and differs from this
+// unit's copy in how it drops the argument of operator delete: it looks like a copy that a
+// game unit emitted under the game's compile profile.
+// FUNCTION: STARFLEETOP 0x0059f77e
+// FUNCTION: STARFLEETOP 0x00716400
+nSwitch::tRequestWithResponse::~tRequestWithResponse()
+{
+}
