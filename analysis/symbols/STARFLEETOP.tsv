@@ -1787,7 +1787,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00434eb3	function	fn_00434eb3					none
 0x00434ebd	function	twClock::twClock	twClock	??0twClock@@QAE@XZ	claim		rtti
 0x00434ecf	function	fn_00434ecf	twClock	?mIsCommon@twClock@@UAEEPAVtPart@@@Z	claim		vtable
-0x00434ef2	function	twClock::scalar_deleting_destructor	twClock				rtti
+0x00434ef2	function	twClock::scalar_deleting_destructor	twClock	??_GtwClock@@UAEPAXI@Z	claim		rtti
 0x00434f0e	function	tClockPart::~tClockPart	tClockPart				rtti
 0x00434f19	function	fn_00434f19					none
 0x00434f4e	function	fn_00434f4e					none

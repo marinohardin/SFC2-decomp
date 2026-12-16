@@ -11,6 +11,8 @@ class	tClockPart : public tPart
 	public:
 		GenAbstractBinding( tClockPart );
 
+		virtual				~tClockPart			( void );
+
 		// RTTI .?AVTimerException@tClockPart@@: one catchable type, thrown as a 1-byte temporary.
 		class	TimerException {};
 
