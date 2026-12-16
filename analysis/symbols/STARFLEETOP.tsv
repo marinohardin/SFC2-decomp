@@ -5364,7 +5364,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c0409	function	fn_004c0409	tTurnRateBar	?vfunction49@tTurnRateBar@@UAEXXZ	claim		none
 0x004c042c	function	fn_004c042c	tTurnRateBar	?vfunction55@tTurnRateBar@@UAEXM@Z	claim		vtable
 0x004c04b8	function	fn_004c04b8	tChargeRateBar	?vfunction49@tChargeRateBar@@UAEXXZ	claim		none
-0x004c04db	function	fn_004c04db	tChargeRateBar				vtable
+0x004c04db	function	fn_004c04db	tChargeRateBar	?vfunction55@tChargeRateBar@@UAEXM@Z	claim		vtable
 0x004c0571	function	fn_004c0571					none
 0x004c057b	function	fn_004c057b					none
 0x004c05a2	function	fn_004c05a2	tMusicVolBar				vtable
