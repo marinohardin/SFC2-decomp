@@ -11,6 +11,8 @@
 
 #include "Common/BaseTypes.h"
 #include "unsorted/tRelay.h"
+#include "unsorted/tMapRelayS.h"
+#include "unsorted/tEconomySettings.h"
 
 class tEconomyRelayS : public tRelay
 {
@@ -33,12 +35,19 @@ public:
 	void fn_005a2b23( int32 param_1 );
 
 protected:
-	// +0xd0: returned by fn_005a8004.
+	// The members and their order are the constructor's (0x005a7c4e) and the destructor's
+	// (0x005a7cc9, last destroyed first); the size, 0x148, is what 0x005a8df5 allocates.
+	// +0xd0: returned by fn_005a8004; the constructor sets it to 0.
 	int32	field_d0;
-	// HYPOTHESIS: not recovered; the size, 0xdc, is the class recovery's estimate.
-	int8u	field_d4[0xdc - 0xd4];
+	// +0xd4: 0x005a8027 returns it under the optex at +0xb8; the constructor sets it to 1.
+	int32	field_d4;
+	// +0xd8: built with 0x005a8291 and ended with 0x005a8331.
+	tEconomySettings	field_d8;
+	// +0x144: built with 0x005cf073 and ended with the empty body at 0x005d80e0.
+	// HYPOTHESIS: the class of tMapRelayS's last member, which ends with the same shared body.
+	fn_005c19a3_Object	field_144;
 };
 
-typedef char tEconomyRelayS_size_is_0xdc[sizeof(tEconomyRelayS) == 0xdc ? 1 : -1];
+typedef char tEconomyRelayS_size_is_0x148[sizeof(tEconomyRelayS) == 0x148 ? 1 : -1];
 
 #endif
