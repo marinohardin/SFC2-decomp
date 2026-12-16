@@ -3838,7 +3838,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047b144	function	fn_0047b144					none
 0x0047b167	function	fn_0047b167					none
 0x0047b1ec	function	fn_0047b1ec					none
-0x0047b249	function	fn_0047b249	tState_RunCampaign				vtable
+0x0047b249	function	fn_0047b249	tState_RunCampaign	?vfunction6@tState_RunCampaign@@UAEXH@Z	claim		vtable
 0x0047b260	function	tNetMsg_kSetGameSpeed::~tNetMsg_kSetGameSpeed	tNetMsg_kSetGameSpeed				rtti
 0x0047b2bc	function	fn_0047b2bc					none
 0x0047b2c6	function	fn_0047b2c6					none
