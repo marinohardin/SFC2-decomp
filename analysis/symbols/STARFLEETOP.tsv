@@ -6370,7 +6370,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d6966	function	fn_004d6966	tShieldBtn	?vfunction53@tShieldBtn@@UAEXXZ	claim		none
 0x004d6978	function	fn_004d6978					none
 0x004d69cd	function	fn_004d69cd	tSystemButton				vtable
-0x004d69da	function	fn_004d69da	tSystemButton				vtable
+0x004d69da	function	fn_004d69da	tSystemButton	?vfunction52@tSystemButton@@UAEPAVtIndividualShipSystem@@XZ	claim		vtable
 0x004d69e1	function	fn_004d69e1	tRepairBtn	?vfunction48@tRepairBtn@@UAEXH@Z	claim		none
 0x004d69ed	function	fn_004d69ed	tRepairBtn				vtable
 0x004d6a4f	function	fn_004d6a4f		?fn_004d6a4f@@YAPAVtHitNRunBtn@@XZ	claim		none

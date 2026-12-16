@@ -41,6 +41,14 @@ class tSystemButton : public tVarImageBtn
 {
 public:
 	tSystemButton();	// 0x004d503e
+	// HYPOTHESIS: slots 48 to 50 are declared to hold the positions up to slot 51. Only slot 48's
+	// argument is read from a call (0x004d540d passes 1); slot 49's signature is not known.
+	virtual void vfunction49( bool a );
+	virtual void vfunction50();
+	// tVariableBtn's override (0x004d5254) takes the button's system.
+	virtual void vfunction51( tIndividualShipSystem *system );
+	// 0x004d69da (slot 51): returns field_180.
+	virtual tIndividualShipSystem *vfunction52();
 
 	// tVariableBtn's slot 50 (0x004d5254) casts it from tIndividualShipSystem; tShieldBtn
 	// (0x004d6937) tests it for 0 and passes it on.
@@ -66,14 +74,8 @@ public:
 	// 42, and slot 53 while field_180 is set; tFlashVarButton's slot 42 (0x004ca138) calls it
 	// directly.
 	virtual void vfunction43( tPoint pt );
-	// HYPOTHESIS: slots 48 and 49 are tVarImageBtn's (0x004c9922, 0x004c9942); they are declared
-	// here to hold the positions up to slot 54. Only slot 48's argument is read from a call
-	// (0x004d540d passes 1); the other signatures are not known.
-	virtual void vfunction49( bool a );
-	virtual void vfunction50();
 	// 0x004d5254: takes the button's system and keeps it also as a weapon, when it is one.
 	virtual void vfunction51( tIndividualShipSystem *system );
-	virtual void vfunction52();
 	virtual void vfunction53();
 	virtual void vfunction54();
 	virtual void vfunction55( int n );
