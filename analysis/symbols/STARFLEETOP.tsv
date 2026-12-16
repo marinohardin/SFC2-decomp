@@ -12607,8 +12607,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ab62f	function	nAsyncMapProcedures::tEconomicReport::~tEconomicReport	nAsyncMapProcedures::tEconomicReport	??1tEconomicReport@nAsyncMapProcedures@@UAE@XZ	claim		claim
 0x005ab63a	function	fn_005ab63a					none
 0x005ab671	function	tMemberCallback<nAsyncMapProcedures::tEconomicStatusRequest,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tEconomicStatusRequest,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tEconomicStatusRequest,nDataStore::tBuffer_const*>	??0tMemberCallback_tEconomicStatusRequest@@QAE@PAX@Z	callers		rtti
-0x005ab6d9	function	nAsyncMapProcedures::tEconomicStatusRequest::scalar_deleting_destructor	nAsyncMapProcedures::tEconomicStatusRequest				rtti
-0x005ab6f5	function	nAsyncMapProcedures::tEconomicStatusRequest::~tEconomicStatusRequest	nAsyncMapProcedures::tEconomicStatusRequest				rtti
+0x005ab6d9	function	nAsyncMapProcedures::tEconomicStatusRequest::scalar_deleting_destructor	nAsyncMapProcedures::tEconomicStatusRequest	??_GtEconomicStatusRequest@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005ab6f5	function	nAsyncMapProcedures::tEconomicStatusRequest::~tEconomicStatusRequest	nAsyncMapProcedures::tEconomicStatusRequest	??1tEconomicStatusRequest@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005ab700	function	fn_005ab700					none
 0x005ab93f	function	fn_005ab93f					none
 0x005ab96a	function	fn_005ab96a					none
