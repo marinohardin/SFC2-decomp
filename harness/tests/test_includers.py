@@ -126,6 +126,9 @@ def test_a_round_of_unit_sources_only_is_scoped_to_them_without_a_scan():
         raise AssertionError('no scan for a round without headers')
     assert fullcheck.decide({}, files={'a/one.cpp'}, units=UNITS, readers=readers) == (
         'scoped', '', {'a/one.cpp'})
+    # A grouped round (several targets of one unit) changes that one unit and maybe a header.
+    assert 'a/one.cpp' in fullcheck.decide({}, files={'a/one.cpp', 'a/lonely.h'}, units=UNITS,
+                                           readers=readers_of({}))[2]
 
 
 @pytest.mark.parametrize('files, why', [
