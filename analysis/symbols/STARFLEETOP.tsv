@@ -6326,7 +6326,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d4f43	function	fn_004d4f43	tSystemButton				vtable
 0x004d4fcb	function	fn_004d4fcb					none
 0x004d5000	function	tVariableBtn::tVariableBtn	tVariableBtn				rtti
-0x004d503e	function	tSystemButton::tSystemButton	tSystemButton				rtti
+0x004d503e	function	tSystemButton::tSystemButton	tSystemButton	??0tSystemButton@@QAE@XZ	add		rtti
 0x004d5068	function	tVariableBtn::scalar_deleting_destructor	tVariableBtn				rtti
 0x004d5084	function	fn_004d5084	tVariableBtn	?vfunction8@tVariableBtn@@UAEXPBUtRect@@@Z	claim		vtable
 0x004d50a0	function	fn_004d50a0	tVariableBtn				vtable
@@ -6374,7 +6374,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d69e1	function	fn_004d69e1	tRepairBtn	?vfunction48@tRepairBtn@@UAEXH@Z	claim		none
 0x004d69ed	function	fn_004d69ed	tRepairBtn				vtable
 0x004d6a4f	function	fn_004d6a4f		?fn_004d6a4f@@YAPAVtHitNRunBtn@@XZ	claim		none
-0x004d6a84	function	tHitNRunBtn::tHitNRunBtn	tHitNRunBtn	??0tHitNRunBtn@@QAE@XZ	callers		rtti
+0x004d6a84	function	tHitNRunBtn::tHitNRunBtn	tHitNRunBtn	??0tHitNRunBtn@@QAE@XZ	claim		rtti
 0x004d6aaa	function	tHitNRunBtn::scalar_deleting_destructor	tHitNRunBtn				rtti
 0x004d6ac6	function	tHitNRunBtn::~tHitNRunBtn	tHitNRunBtn				rtti
 0x004d6adb	function	fn_004d6adb	tHitNRunBtn				vtable
