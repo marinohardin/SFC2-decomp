@@ -10,8 +10,11 @@
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tNetMsg_kUpdateInternals.h"
+#include "unsorted/fn_0040ce21_type.h"
 
 extern tEntityMgr g_008e1060;
+// HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
+extern double g_00c7c148;
 
 // FUNCTION: STARFLEETOP 0x0044a16c
 void tShipSystemsExt::vfunction15( tNetMsg_kUpdateInternals* msg )
@@ -186,6 +189,24 @@ void tShipSystemsExt::vfunction20( int param_1 )
             weapon->field_ec = param_1;
         }
     }
+}
+
+// HYPOTHESIS: the request is clamped to the whole part of vfunction3's value, plus one when
+// vfunction2's whole part is higher, then handed to m7b0 and its value returned.
+// FUNCTION: STARFLEETOP 0x0044a99f
+float tShipSystemsExt::vfunction22( float param_1 )
+{
+    static fn_0040ce21_type marker( "I want it this much!" );
+    float level = (float)(int)vfunction3();
+    if ( (float)(int)vfunction2() > level )
+        level++;
+    if ( param_1 > level )
+        param_1 = level;
+    tMinMaxFloat* value = &m7b0;
+    value->vfunction3( param_1 );
+    if ( (float)m7b0 == (float)m78c && (float)m78c != param_1 )
+        m6c0 = g_00c7c148;
+    return m7b0.m18;
 }
 
 // FUNCTION: STARFLEETOP 0x0044ab19
