@@ -63,12 +63,10 @@ namespace tState_Namespace_ScrollText { class tScrollText_SFC : public tScrollTe
 		// set.
 		tBitmapFontEx*	field_40;
 
-		// 0x0050b4d9: unlinks the first line (+0x04, and +0x08 when it was the last) and frees
+		// 0x0050b4d9 unlinks the first line (+0x04, and +0x08 when it was the last) and frees
 		// it and the text it holds at +0x08. Slot 1 (0x0050b3c8) calls it until the list is
-		// empty, slot 8 once. HYPOTHESIS: a member of this class; the body lies among this
-		// class's functions, and the linker shares it with tState_Namespace_HUDText::
-		// tHUDText_SFC, whose declaration the symbol table names today.
-		void	fn_0050b4d9();
+		// empty, slot 8 once. The linker shares it with tState_Namespace_HUDText::tHUDText_SFC,
+		// which declares it (unsorted/tHUDText_SFC.h).
 	};
 }
 
