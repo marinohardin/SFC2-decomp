@@ -2933,7 +2933,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00452fdb	function	fn_00452fdb	tIndividualShipSystem				vtable
 0x00453263	function	fn_00453263	tIndividualShipSystem	?vfunction20@tIndividualShipSystem@@UAEXHI@Z	claim		none
 0x0045328b	function	fn_0045328b	tIndividualShipSystem	?vfunction21@tIndividualShipSystem@@UAEXHI@Z	claim		none
-0x004532a9	function	fn_004532a9	tIndividualShipSystemList				vtable
+0x004532a9	function	fn_004532a9	tIndividualShipSystemList	?vfunction25@tIndividualShipSystemList@@UAEIHII@Z	claim		vtable
 0x00453326	function	fn_00453326	tIndividualShipSystemList	?vfunction27@tIndividualShipSystemList@@UAEPAVtIndividualShipSystem@@HHPAV2@@Z	claim		vtable
 0x00453385	function	fn_00453385	tIndividualShipSystemList	?vfunction26@tIndividualShipSystemList@@UAEXHI@Z	claim		vtable
 0x004533e2	function	tIndividualShipSystem::tIndividualShipSystem	tIndividualShipSystem	??0tIndividualShipSystem@@QAE@XZ	claim		claim
