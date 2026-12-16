@@ -4702,7 +4702,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049f46c	function	fn_0049f46c		?fn_0049f46c@@YAPAVtActualPlayer@@XZ	claim		none
 0x0049f4b2	function	tActualPlayer::tActualPlayer	tActualPlayer	??0tActualPlayer@@QAE@XZ	add		rtti
 0x004a0355	function	fn_004a0355					none
-0x004a037a	function	fn_004a037a	tListMember				vtable
+0x004a037a	function	fn_004a037a	tListMember	?vfunction7@tListMember@@UAEXPAV1@@Z	claim		vtable
 0x004a0384	function	fn_004a0384		?fn_004a0384@tNotifiee@@QAEXXZ	add		none
 0x004a039a	function	tNotifiee::scalar_deleting_destructor	tNotifiee				rtti
 0x004a03bc	function	tShadowFloat::tShadowFloat	tShadowFloat				rtti
