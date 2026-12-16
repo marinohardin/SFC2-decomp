@@ -113,6 +113,36 @@ void tEntity_ESG::vfunction3()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0041df7a
+void tEntity_ESG::vfunction22(unsigned aIndex, void *aRecord)
+{
+	if (aIndex < vfunction21())
+	{
+		int32 *record = (int32 *)aRecord;
+		record[0] = 5;
+		// HYPOTHESIS: as in tEntity_PPDFire.cpp, the lookup returns tPhysicalEntity and slot 29
+		// transforms a point by the entity's matrix.
+		tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_0042496f(field_0x1c4);
+		if (entity != 0)
+			*(tPoint3 *)&record[4] = entity->vfunction30(tPoint3(0.0f, 0.0f, 0.0f));
+		double elapsed = g_0090bef0 - field_0x1e0;
+		float value;
+		if (elapsed >= 0.0)
+		{
+			double duration = field_0x1e8;
+			elapsed /= duration;
+			value = (1.0f - (float)elapsed) * 100.0f;
+			if (value <= 0.0f)
+				value = 0.0f;
+		}
+		else
+			value = 0.0f;
+		((float *)record)[10] = value;
+		// MATCH-ONLY: tEntity_Weapon.h does not yet declare the point at +0x220.
+		*(tPoint3 *)&record[7] = *(tPoint3 *)&field_0x1f8[0x28];
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0042167b
 int tEntity_ESG::vfunction21()
 {
