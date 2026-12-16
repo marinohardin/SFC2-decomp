@@ -14,6 +14,11 @@ void nStoredProcedureArguments::tForfeitEvent::StreamOut( nDataStore::tOutput& o
 	output << field_0c << field_1c;
 }
 
+// FUNCTION: STARFLEETOP 0x00550a1e
+nStoredProcedureArguments::tForfeitEvent::tForfeitEvent()
+{
+}
+
 // MATCH-ONLY: the class's implicit destructor (0x00550a7f, unclaimed: it stores no vtable
 // pointer), written out for its deleting one.
 // FUNCTION: STARFLEETOP 0x00550a63
