@@ -220,8 +220,9 @@ public:
     // HYPOTHESIS: slot 27 (vfunction27) of the vtable; slots 22 to 25 are not declared yet
     // (0x00422ff8, 0x0042305e and 0x004230ab are among them).
     // HYPOTHESIS: three consecutive slots before 0x004177c8; 0x004230ab is vfunction25.
-    virtual void fn_00422ff8();
-    virtual void fn_0042305e();
+    virtual short fn_00422ff8();
+    // HYPOTHESIS: returns the current entry's point, and whether there is one.
+    virtual void fn_0042305e(tPoint3 &point, bool &valid);
     virtual int fn_004230ab();
     virtual void fn_004177c8(int param_1, int param_2, int param_3, int param_4);
     void fn_00421d83(int param_1);

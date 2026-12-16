@@ -16,6 +16,9 @@ public:
 	// Overrides tEntity_Weapon's stream archive slot (0x0041dd82).
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 
+	// Overrides tEntity_Weapon's slot 5; 0x0041dc7c.
+	virtual void vfunction5();
+
 	// Overrides tEntity's slot 18; 0x0041dbf0 returns 0xb.
 	virtual int vfunction18();
 
@@ -24,6 +27,12 @@ public:
 
 	// Overrides tPhysicalEntity's slot with an empty body (0x0041dbed only returns).
 	virtual void vfunction26(short a1, int a2, int a3, int a4, int a5);
+
+	// HYPOTHESIS: slots 69 to 71 are new in this class (tEntity_Weapon has 69); 0x0041dc7c calls
+	// slot 71 (offset 0x11c).
+	virtual void vfunction70();
+	virtual void vfunction71();
+	virtual void vfunction72();
 
 	char field_0x248[0xc];
 	int field_0x254;
@@ -72,6 +81,8 @@ public:
 
 	// Overrides tEntity's slot 20 (the count); 0x0041d5f9 returns 2.
 	virtual int vfunction21();
+	// Overrides tEntity's slot 21 (0x0041d5fd).
+	virtual void vfunction22(unsigned aIndex, void *aRecord);
 
 	char field_0x248[0x2b8 - 0x248];
 };

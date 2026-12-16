@@ -20,3 +20,9 @@ void tEntityWayPntMarker::vfunction4(tObject_00413ac3_arg *aObject)
 tEntityWayPntMarker::~tEntityWayPntMarker()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0043fa4a
+int tEntityWayPntMarker::vfunction18()
+{
+	return 4;
+}

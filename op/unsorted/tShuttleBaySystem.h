@@ -95,7 +95,7 @@ public:
     // the four entries of field_3a8 and slot 120 for the 32 of field_1c8.
     virtual void vfunction120(int param_1, int param_2);
     virtual void vfunction121(int param_1, int param_2);
-    virtual void vfunction122();
+    virtual int vfunction122(int param_1);
     // HYPOTHESIS: the analysis's name; sets field_a0's value and resets the three 32-entry
     // arrays at +0x148, +0x1c8 and +0x248.
     virtual void vfunction123(long param_1);
@@ -126,6 +126,11 @@ public:
     virtual int vfunction135(int param_1);
     // vftable slot 136; returns element param_1 of the array vfunction133 stores into.
     virtual int vfunction136(int param_1);
+    virtual void vfunction137(int param_1);
+    // HYPOTHESIS: returns element param_1 of the list at field_4f0, or 0 past its end.
+    virtual int vfunction138(unsigned short param_1);
+    // HYPOTHESIS: returns element param_1 of the vector field_8c, or 0 past its end.
+    virtual int vfunction139(unsigned short param_1);
     // HYPOTHESIS: the per-frame update in vftable slot 38. The base declares that slot without
     // the float, so this declaration adds a slot; it sits last so it shifts no known slot.
     virtual void vfunction39(float param_1);
@@ -145,6 +150,7 @@ public:
     void fn_0044f071(float param_1);
     void fn_0044f17d(int param_1);
     void fn_0044f222(int param_1);
+    void fn_0044fd2b(int param_1, int param_2);
     void fn_0044ff32();
     void fn_004507b2();
 

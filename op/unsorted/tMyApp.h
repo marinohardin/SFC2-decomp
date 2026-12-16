@@ -46,6 +46,7 @@ extern bool g_00898c35;
 // The destructor at 0x0040c37a stores tApplication's vtable last, so tMyApp derives from it.
 class tMyApp : public tApplication {
 public:
+	tMyApp();
 	virtual ~tMyApp();
 	bool vfunction2();
 	bool vfunction3();

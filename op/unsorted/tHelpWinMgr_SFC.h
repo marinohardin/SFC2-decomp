@@ -26,7 +26,7 @@ public:
     class tMyBrowser : public tBrowser
     {
     public:
-        virtual ~tMyBrowser();
+        // No destructor is declared: 0x004c578b is the compiler's, a bare jump to tBrowser's.
         // 0x004c56b9: hands the four values on to tObjBase's slot 9 (0x0067cc70).
         virtual void vfunction9( short left, short top, short right, short bottom );
         // 0x004c5744: assigns the string to the one at +0x68.

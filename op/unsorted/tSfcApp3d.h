@@ -20,6 +20,9 @@ public:
 	// HYPOTHESIS: the member sits at +0x24, not +0x21, so it holds at least one
 	// four-byte field; its contents are unknown.
 	int m_field0;
+	// HYPOTHESIS: tMyApp::tMyApp allocates 0x2c bytes for tSfcApp3d, four past m_field0; the
+	// word is placed in this member.
+	int m_field4;
 };
 
 // HYPOTHESIS: field names and types are unknown; offsets are from the constructor only.

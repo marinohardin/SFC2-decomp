@@ -114,7 +114,7 @@ public:
 	virtual void vfunction1();
 	virtual void vfunction2();    // +0x04
 	virtual void vfunction3();    // +0x08
-	virtual void vfunction4(int, int, int);    // +0x0c
+	virtual void vfunction4(int, int, tGLSurfMgr *, int, int);    // +0x0c, HYPOTHESIS: the "Mouse" settings last
 	virtual void vfunction5();
 	virtual void vfunction6();
 	virtual void vfunction7(int);    // +0x18
@@ -484,9 +484,9 @@ bool tSfcApp3d::vfunction21(tApplication *param_1)
 	}
 	g_p00898c24->vfunction2();
 	tView3D *view = m_field10;
-	int mouseMode = view->vfunction86(g_p008cc580->vfunction5("Mouse", "async", 1),
-									  g_p008cc580->vfunction5("Mouse", "hwblit", 1));
-	g_p00898c24->vfunction4(param_1->fn_0069aa00(), param_1->fn_006fe8a0(), mouseMode);
+	g_p00898c24->vfunction4(param_1->fn_0069aa00(), param_1->fn_006fe8a0(), view->mGetSurfMgr(),
+							g_p008cc580->vfunction5("Mouse", "async", 1),
+							g_p008cc580->vfunction5("Mouse", "hwblit", 1));
 	g_p00898c24->vfunction7(1);
 	g_p00898c24->vfunction10("Erik");
 	g_00894b28.fn_006a0570(0);
@@ -724,8 +724,8 @@ public:
 // FUNCTION: STARFLEETOP 0x0040b4e3
 void tSfcApp3d::vfunction5()
 {
-	// HYPOTHESIS: the view is a tSWView3D here; tView3D's slot +0x154 declares two arguments.
-	tGLSurfMgr *mgr = ((tSWView3D *)m_field10)->mGetSurfMgr();
+	// The view's slot +0x154 (tSWView3D::mGetSurfMgr, 0x0069f480, in the software view).
+	tGLSurfMgr *mgr = m_field10->mGetSurfMgr();
 	if (mgr != 0) {
 		g_p00898c24->vfunction12(mgr->vfunction12());
 	}
@@ -734,7 +734,7 @@ void tSfcApp3d::vfunction5()
 // FUNCTION: STARFLEETOP 0x0040b50e
 void tSfcApp3d::vfunction6()
 {
-	tGLSurfMgr *mgr = ((tSWView3D *)m_field10)->mGetSurfMgr();
+	tGLSurfMgr *mgr = m_field10->mGetSurfMgr();
 	if (mgr != 0) {
 		g_p00898c24->vfunction13(mgr->vfunction11());
 	}

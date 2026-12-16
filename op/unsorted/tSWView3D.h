@@ -21,8 +21,8 @@ class tGLSurfMgr;
 //   vfunction8  (+0x1c) 0x0069fcf0 releases the shared instance and returns 0; tSfcApp3d tests
 //                       the slot's result as a bool.
 //   vfunction9  (+0x20) 0x0069fac0 returns a pointer to a string; tSfcApp3d calls it as a void.
-//   vfunction86 (+0x154) 0x0069f480 (mGetSurfMgr in the SDK) takes no arguments and returns
-//                       field_1f68; tSfcApp3d passes two.
+// (mGetSurfMgr, +0x154 0x0069f480, takes no arguments and returns field_1f68; tView3D
+// declares the slot and this class overrides it below.)
 // tD3DViewMgr's slots 6 to 8 (0x0069e2a0 and following) do the same as this class's
 // 0x0069fce0, 0x0069fcf0 and 0x0069fac0, so the unit that tSfcApp3d passes is probably not a
 // tView3D at those slots.
@@ -55,7 +55,7 @@ public:
 	virtual tTexInfo *vfunction83(int, void *, int, int, int);    // +0x148 0x006b2280
 	virtual tTexInfo *vfunction84(int);    // +0x14c 0x006b2500
 	virtual unsigned char mLoadTexture(int, tGLSurface &, unsigned char, unsigned long);    // +0x150 0x006b23c0
-	virtual tGLSurfMgr *mGetSurfMgr();    // HYPOTHESIS: really slot +0x154 0x0069f480; tView3D declares that slot vfunction86(int, int), so this is a stopgap slot
+	virtual tGLSurfMgr *mGetSurfMgr();    // +0x154 0x0069f480, returns field_1f68
 	virtual bool vfunction98(int, int, int, bool);    // +0x184 0x006b1050
 	virtual bool vfunction99(int);    // +0x188 0x006b1660
 	virtual bool vfunction100(int, int);    // +0x18c 0x006b1230

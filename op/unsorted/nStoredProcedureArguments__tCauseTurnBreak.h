@@ -21,6 +21,7 @@ namespace nStoredProcedureArguments { class tCauseTurnBreak; }
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
 		// not recovered.
 		tCauseTurnBreak();
+		tCauseTurnBreak( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 		virtual ~tCauseTurnBreak();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;

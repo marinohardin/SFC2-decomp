@@ -486,3 +486,57 @@ int tShuttleBaySystem::vfunction115(int param_1)
 {
     return field_1c8[param_1];
 }
+
+// FUNCTION: STARFLEETOP 0x0044fac1
+void tShuttleBaySystem::vfunction121(int param_1, int param_2)
+{
+    fn_0044fd2b(param_1, param_2);
+}
+
+// FUNCTION: STARFLEETOP 0x0044fad1
+int tShuttleBaySystem::vfunction122(int param_1)
+{
+    return -1;
+}
+
+// FUNCTION: STARFLEETOP 0x0045092a
+void tShuttleBaySystem::vfunction137(int param_1)
+{
+    // HYPOTHESIS: the list at +0x4f0 holds ints here; the header declares it with item pointers.
+    std::list<int>* list = (std::list<int>*)&field_4f0;
+    list->push_back(param_1);
+}
+
+// FUNCTION: STARFLEETOP 0x0045094c
+int tShuttleBaySystem::vfunction138(unsigned short param_1)
+{
+    // HYPOTHESIS: the list at +0x4f0 holds ints here, as in vfunction137.
+    std::list<int>* list = (std::list<int>*)&field_4f0;
+    std::list<int>::iterator it = list->begin();
+    while (it != list->end())
+    {
+        if (param_1 == 0)
+            break;
+        ++it;
+        param_1--;
+    }
+    if (it == list->end())
+        return 0;
+    return *it;
+}
+
+// FUNCTION: STARFLEETOP 0x0045097a
+int tShuttleBaySystem::vfunction139(unsigned short param_1)
+{
+    std::vector<tObject_0044ec9a_item*>::iterator it = field_8c.begin();
+    while (it != field_8c.end())
+    {
+        if (param_1 == 0)
+            break;
+        ++it;
+        param_1 += 0xffff;
+    }
+    if (it == field_8c.end())
+        return 0;
+    return (int)*it;
+}

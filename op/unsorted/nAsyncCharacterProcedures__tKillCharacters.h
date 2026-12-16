@@ -15,6 +15,7 @@
 
 #include "Common/BaseTypes.h"
 #include "Switch/AsyncProcedure.h"
+#include "unsorted/nStoredProcedureArguments__tKillCharactersRequest.h"
 
 namespace nAsyncCharacterProcedures { class tKillCharacters; }
 
@@ -25,12 +26,14 @@ class nAsyncCharacterProcedures::tKillCharacters : public nSwitch::tAsyncProcedu
 		virtual ~tKillCharacters();
 
 	protected:
-		// HYPOTHESIS: not recovered; the destructor has an exception frame, so a member with a
-		// destructor lies here.
-		int8u field_44[0x50 - 0x44];
+		int8u field_44[0x4c - 0x44];
+		// HYPOTHESIS: the destructor (0x00596e05) destroys +0x4c+0x18 and then calls
+		// tRequestWithResponse's destructor on +0x4c, which is what an inlined
+		// tKillCharactersRequest destructor does; the class would then end at 0x74.
+		nStoredProcedureArguments::tKillCharactersRequest field_4c;
 	};
 
-// HYPOTHESIS: 0x50 bytes, the class recovery's estimate (no allocation seen).
-typedef char nAsyncCharacterProcedures_tKillCharacters_size_is_0x50[ sizeof( nAsyncCharacterProcedures::tKillCharacters ) == 0x50 ? 1 : -1 ];
+// HYPOTHESIS: 0x74 bytes, the class recovery's estimate (no allocation seen).
+typedef char nAsyncCharacterProcedures_tKillCharacters_size_is_0x74[ sizeof( nAsyncCharacterProcedures::tKillCharacters ) == 0x74 ? 1 : -1 ];
 
 #endif

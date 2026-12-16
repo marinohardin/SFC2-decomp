@@ -8,14 +8,25 @@
 
 // The factory 0x004ee92f allocates 0x40 bytes and calls the constructor 0x004ee046, which takes
 // no argument: it builds the tFx_Base base, stores vftable 0x007a9930 and sets base members.
-// Only the members the claimed functions need are declared.
+// The vftable overrides slots 1 (the destructor: 0x004ee0c6 stores the vftable and calls
+// tFx_Base's, 0x004ee0aa is the deleting one), 2 (0x004ee864), 9 (0x005040b3), 11 (0x004ef15b),
+// 12 (0x004f6ea7) and 13 (0x005d80e0, an empty body; not declared yet).
+// Slot 12 calls slot 5, copies its first point to +0x20, its second to +0x2c and its value to
+// +0x38, then the point at +0x20 to tFx_Base's +0x14. Slot 11 clears the byte at +0x3c and
+// slot 9 returns it.
 class tFx_Disruptor : public tFx_Base
 {
 public:
 	tFx_Disruptor();
+	virtual ~tFx_Disruptor();
+	virtual void vfunction2(void *a);
 	virtual bool vfunction9();
+	virtual void vfunction11();
+	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 
-	char		pad_20[0x1c];
+	tPoint3		field_20;
+	tPoint3		field_2c;
+	float		field_38;	// HYPOTHESIS: the type (slot 12 stores its float argument)
 	bool		field_3c;	// HYPOTHESIS: the type (slot 9 returns it as the base slot's bool)
 };
 

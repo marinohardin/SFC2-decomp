@@ -16,8 +16,11 @@ public:
 
 	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
 	virtual float vfunction79();
+	virtual void vfunction100();
 	virtual void vfunction102();
+	virtual void vfunction105(int param_1);
 	virtual float vfunction118(unsigned char param_1);
+	virtual float vfunction135(int param_1);
 	virtual float vfunction142(char param_1, unsigned char param_2);	// 0x004dc7da
 
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
@@ -28,7 +31,8 @@ public:
 	long field_47c;
 	float field_480;
 	float field_484;
-	char pad488[0x490 - 0x488];
+	float field_488;
+	float field_48c;
 	long field_490;
 	unsigned char field_494;
 	char pad495[0x4a8 - 0x495];

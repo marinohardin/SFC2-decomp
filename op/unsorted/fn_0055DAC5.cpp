@@ -13,15 +13,15 @@ nDataStore::tInput& fn_0055e108( nDataStore::tInput& input, std::string* value )
 // HYPOTHESIS: the callee takes the stream and the second string-sized field.
 nDataStore::tOutput& fn_0055e09c( nDataStore::tOutput& output, const std::string* value );
 
-namespace nSwitch
-{
-// HYPOTHESIS: only the member this unit calls is declared; the class is not known yet.
-class tAssignSwitchID
-{
-public:
-	virtual void vfunction3( nDataStore::tInput& input );
-};
-}
+// nSwitch::tResponse is the response's base by RTTI; slot 2 of its vtable (0x007bb698) is the
+// reader at 0x00716280. Empty lines keep the line numbers.
+#include "unsorted/nSwitch__tResponse.h"
+
+
+
+
+
+
 
 #include "unsorted/nStoredProcedureArguments__tRequestChatServerInfo__tRequestChatServerInfoResponse.h"
 // The classes are in unsorted/nStoredProcedureArguments__tRequestChatServerInfo__tRequestChatServerInfoResponse.h;
@@ -51,8 +51,8 @@ void tRequestChatServerInfo::tRequestChatServerInfoResponse::vfunction2( nDataSt
 // FUNCTION: STARFLEETOP 0x0055dafb
 void tRequestChatServerInfo::tRequestChatServerInfoResponse::vfunction3( nDataStore::tInput& input )
 {
-	// HYPOTHESIS: the original calls the Switch library's date reader (0x00716280), not tDateAndTime::StreamIn.
-	( (nSwitch::tAssignSwitchID*)this )->tAssignSwitchID::vfunction3( input );
+	// MATCH-ONLY: the cast. The call goes to nSwitch::tResponse::StreamIn (0x00716280); the header still derives the class from tDateAndTime.
+	( (nSwitch::tResponse*)this )->tResponse::StreamIn( input );
 	fn_0055e108( input >> *(nDataStore::tStreamable*)f10 >> f60, &f70 );
 }
 

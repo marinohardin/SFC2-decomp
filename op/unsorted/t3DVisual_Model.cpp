@@ -165,20 +165,20 @@ class t3DVisual_Model : public t3DVisual
 public:
 	t3DVisual_Model();
 	virtual ~t3DVisual_Model();
-	int vfunction7(tViewer_0042fd3f *param_1, float param_2, int param_3);
+	virtual int vfunction7(tViewer_0042fd3f *param_1, float param_2, int param_3);
 	int vfunction8(tViewer_0042fd3f *param_1, float param_2, float param_3, int param_4);
 	void vfunction9(tViewer_0042fd3f *param_1, int param_2, int param_3);
-	// HYPOTHESIS: slot 10 of the vtable; declared non-virtual until the earlier slots are known.
-	float vfunction10();
-	bool vfunction11(tPoint3 *out, const char *name);
-	int vfunction12();
-	bool vfunction13(tPoint3 *out, const char *name, unsigned int index);
-	unsigned int vfunction14(const char *name);
-	void vfunction15(float scale);
-	float vfunction16();
-	int vfunction17(int index);
-	void vfunction18();
-	int vfunction19();
+	// Slots +0x24 to +0x48 override t3DVisual's; the later slots are declared non-virtual so far.
+	virtual float vfunction10();
+	virtual bool vfunction11(tPoint3 *out, const char *name);
+	virtual int vfunction12();
+	virtual bool vfunction13(tPoint3 *out, const char *name, unsigned int index);
+	virtual unsigned int vfunction14(const char *name);
+	virtual void vfunction15(float scale);
+	virtual float vfunction16();
+	virtual int vfunction17(int index);
+	virtual void vfunction18();
+	virtual int vfunction19();
 	int vfunction20();
 	int vfunction21();
 	bool vfunction22(int param_1, int param_2);

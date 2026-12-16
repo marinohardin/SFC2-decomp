@@ -17,6 +17,20 @@
 
 
 
+// FUNCTION: STARFLEETOP 0x004510de
+tStoresState::tFighterInfo::tFighterInfo() : m1c( 0 )
+{
+}
+
+// The implicit destructor: the original's stores no vtable, so the class declares none. Its
+// deleting destructor 0x00451123 is emitted from it but has no definition to be claimed on.
+// FUNCTION: STARFLEETOP 0x0045113f ??1tFighterInfo@tStoresState@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x00451176
+tStoresState::tFighterInfo::tFighterInfo( const std::string& name, int32u count ) : m0c( name ), m1c( count )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x004511d6
 void tStoresState::tFighterInfo::StreamOut( nDataStore::tOutput& output ) const
 {

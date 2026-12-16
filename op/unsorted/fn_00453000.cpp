@@ -1,6 +1,24 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00453000.cpp
-// Functions: 0x00453263 to 0x00453385, 5 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tIndividualShipSystem.h"
+
+// FUNCTION: STARFLEETOP 0x00453263
+void tIndividualShipSystem::vfunction20(int param_1, unsigned int param_2)
+{
+    unsigned int flags = 2;
+    param_2 |= flags;
+    if ((param_2 & 4) > 0) {
+        flags = 6;
+    }
+    if (field_46) {
+        vfunction22(param_1, param_2, flags);
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x0045328b
+void tIndividualShipSystem::vfunction21(int param_1, unsigned int param_2)
+{
+    unsigned int flags = 1;
+    if ((param_2 & 4) > 0) {
+        flags = 5;
+    }
+    vfunction22(param_1, param_2, flags);
+}

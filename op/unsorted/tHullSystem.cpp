@@ -4,3 +4,4 @@
 // Functions: 0x00439c49 to 0x00439c49, 1 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include "unsorted/tHullSystem.h"

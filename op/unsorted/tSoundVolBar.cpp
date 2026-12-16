@@ -1,6 +1,13 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSoundVolBar.cpp
-// Functions: 0x004c1155 to 0x004c11e5, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tSoundVolBar.h"
+#include "unsorted/tValueBase.h"
+
+// HYPOTHESIS: a tMinMaxFloat global (0x00925078) that the destructor tells the same step as
+// tGameSpeedBar's; its name and owner are not known.
+extern tMinMaxFloat g_00925078;
+
+// FUNCTION: STARFLEETOP 0x004c11c9
+// FUNCTION: STARFLEETOP 0x004c11e5
+tSoundVolBar::~tSoundVolBar()
+{
+	g_00925078.fn_00671520();
+}

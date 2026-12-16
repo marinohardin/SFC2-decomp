@@ -18,7 +18,9 @@
 // as nDatabase::tDatabaseObject does.
 // HYPOTHESIS: the object at +0x10 is a tMetaMapHex, the only database object of its 0xd0 bytes;
 // the one at +0xe0 is a database object of 0x60 bytes whose class is not recovered, and the
-// member at +0x140 is not recovered either, so the size is not checked.
+// member at +0x140 is a std::list (0x0054db6f writes the count at +8 of it, then walks the
+// nodes from the head at +4 and streams the tStreamable at +8 of each node) whose element class
+// is not recovered, so neither is declared and the size is not checked.
 namespace nStoredProcedureArguments { class tMetaMapHexTerrainRequest::tResponse : public nDataStore::tStreamable
 	{
 	public:

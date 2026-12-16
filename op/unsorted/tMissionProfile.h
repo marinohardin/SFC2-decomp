@@ -15,26 +15,51 @@
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseID.h"
 #include "Common/DateAndTime.h"
+#include "unsorted/tStrength.h"
+#include "unsorted/tCharacterScore.h"
+#include "unsorted/tTeamSlot.h"
 
-// HYPOTHESIS: what 0x0053d60f is handed; its real type is not known. It reads the long at +0
-// and the string at +0x14.
+// HYPOTHESIS: what 0x0053d60f is handed; its real type is not known. It reads the value at +0
+// (copied with a plain move into tMissionInfo's float at +0x30) and the string at +0x14.
 struct fn_0053d60f_arg
 {
-	long field_00;
+	float field_00;
 	char field_04[0x10];
 	std::string field_14;
 };
 
-// HYPOTHESIS: the element of tMissionInfo's vector. Its destructor (0x0053d8ea) follows the
-// vector's stream operators; the 0x9c size is the step of the vector's destructor (0x0053d6c6).
+// The element of tMissionInfo's vector (RTTI .?AVtTeamInfo@@, vtable 0x007b0a24: the scalar
+// deleting destructor 0x0053dfc1, StreamOut 0x00540cc1, StreamIn 0x00540d38). The 0x9c size is
+// the step of the vector's destructor (0x0053d6c6). The members are placed by the copy
+// constructor 0x0053dec1, which copies each in order (the four words, then tStrength's copy
+// 0x00529b9e, the vector's 0x0053e2ce, the string's assign and tTeamSlot's copy 0x0053dfdd), and
+// by the destructor 0x0053d8ea, which destroys +0x60 (tTeamSlot, 0x0053d944), +0x50 (the
+// string's _Tidy), +0x40 (0x0045275f) and +0x1c (tStrength, 0x00535701), then the base.
 class tTeamInfo : public nDataStore::tStreamable
 {
 public:
+	virtual ~tTeamInfo();
+
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
 
-	char field_0c[0x90];
+	// StreamIn sets it from tInput's byte (0x0042a309) compared with 0; StreamOut writes a byte
+	// first.
+	bool field_0c;
+	// HYPOTHESIS: the three words' types. StreamOut writes each through 0x00535919 and StreamIn
+	// reads each through 0x00535998, the 4-byte operators.
+	int32u field_10;
+	int32u field_14;
+	int32u field_18;
+	tStrength field_1c;
+	// The copy 0x0053e2ce constructs its 0x20-byte elements through 0x0053e53d, tCharacterScore's
+	// copy constructor; StreamOut (0x00540da2) counts them by a shift of 5.
+	std::vector< tCharacterScore > field_40;
+	std::string field_50;
+	tTeamSlot field_60;
 };
+
+typedef char tTeamInfo_size_is_0x9c[ sizeof( tTeamInfo ) == 0x9c ? 1 : -1 ];
 
 class tMissionProfile : public nDataStore::tStreamable
 {
@@ -54,7 +79,8 @@ public:
 		const fn_0053d60f_arg* field_0c;
 		std::vector< tTeamInfo > field_10;
 		std::string field_20;
-		long field_30;
+		// A float: StreamOut (0x0053d638) pushes it with fld and fstp, no conversion.
+		float field_30;
 	};
 
 	tMissionProfile();

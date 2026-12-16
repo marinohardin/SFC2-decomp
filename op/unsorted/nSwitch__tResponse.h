@@ -21,6 +21,13 @@ namespace nSwitch
 		tResponse( int32 );
 		virtual ~tResponse();
 
+		// tStreamable's two stream slots, as the vtable at 0x007bb698 overrides them. Slot 1 is
+		// 0x00725bf0, a body the linker shares with tDateAndTime::StreamOut (both stream the
+		// member at +0xc); slot 2 is 0x00716280, which the analysis also gives to
+		// nSwitch::tAssignSwitchID.
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void StreamIn( nDataStore::tInput& input );
+
 		// HYPOTHESIS: 0x00716310, called with 0 on a new response by 0x00565464; what it sets
 		// is not known.
 		void fn_00716310( int32 param_1 );
@@ -29,5 +36,8 @@ namespace nSwitch
 	};
 
 };
+
+// HYPOTHESIS: 0x10, the offset of the turn break response's own member; no allocation confirms it.
+typedef char nSwitch_tResponse_size_is_0x10[ sizeof( nSwitch::tResponse ) == 0x10 ? 1 : -1 ];
 
 #endif

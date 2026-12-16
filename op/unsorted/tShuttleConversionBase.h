@@ -17,6 +17,9 @@ int fn_004a9f1d( tID id, long n );
 bool fn_004aa000( tID id, long n );
 // HYPOTHESIS: the return type; 0x004aa0d1 ignores any result.
 void fn_004aa0ed( tID id, long n );
+// HYPOTHESIS: a member of the ship system class that slot 0x138 of the object at 0xad4 returns;
+// no class is recorded for 0x0043d1b6, so it is declared free, taking the object in ecx.
+void __fastcall fn_0043d1b6( tObject_0044715d_system *system );
 
 class tShuttleConversionBase
 {

@@ -13,9 +13,17 @@
 #define nAsyncScoreProcedures__tPostMissionTeamUpdate_h
 
 #include "Common/BaseTypes.h"
-#include "Switch/AsyncProcedure.h"
+#include <vector>
 
-namespace nAsyncScoreProcedures { class tPostMissionTeamUpdate : public nSwitch::tAsyncProcedure
+#include "Switch/AsyncProcedure.h"
+#include "Common/Database/DatabaseID.h"
+#include "unsorted/tCompressedPosition.h"
+#include "unsorted/tShip.h"
+
+namespace nAsyncScoreProcedures { class tPostMissionTeamUpdate; }
+
+// Defined by its qualified name: other namespaces declare a class of the same name.
+class nAsyncScoreProcedures::tPostMissionTeamUpdate : public nSwitch::tAsyncProcedure
 	{
 	public:
 		virtual ~tPostMissionTeamUpdate();
@@ -23,11 +31,19 @@ namespace nAsyncScoreProcedures { class tPostMissionTeamUpdate : public nSwitch:
 		virtual void vfunction5();
 
 	protected:
-		// HYPOTHESIS: not recovered; the destructor has an exception frame, so a member with a
-		// destructor lies here.
-		int8u field_44[0xa0 - 0x44];
+		// The destructor 0x005a030f destroys, last to first: a vector at 0x90, a vector at 0x80,
+		// a tCompressedPosition at 0x68, a vector at 0x58 and a tID at 0x44. The three vectors
+		// share one destructor body (0x0048333e).
+		// HYPOTHESIS: the element type tShip, from that body's symbol; the gaps between the
+		// members are not recovered.
+		nDatabase::tID field_44;
+		int8u field_54[0x58 - 0x54];
+		std::vector<tShip> field_58;
+		tCompressedPosition field_68;
+		int8u field_7c[0x80 - 0x7c];
+		std::vector<tShip> field_80;
+		std::vector<tShip> field_90;
 	};
-}
 
 // HYPOTHESIS: 0xa0 bytes, the class recovery's estimate (no allocation seen).
 typedef char nAsyncScoreProcedures_tPostMissionTeamUpdate_size_is_0xa0[ sizeof( nAsyncScoreProcedures::tPostMissionTeamUpdate ) == 0xa0 ? 1 : -1 ];

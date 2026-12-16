@@ -194,3 +194,15 @@ address	base symbol	new symbol
 0x00551a84	?vfunction3@tUpdatePreparedMissionRequest@@UAEXAAVtInput@nDataStore@@@Z	?vfunction3@tUpdatePreparedMissionRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z
 # tRequestAssignCombatDamagePrestige has nDataStore::tStreamable as its only base (RTTI) and a three-slot vftable (0x007b11a4), so 0x005555a9 in slot 2 is its StreamIn.
 0x005555a9	?vfunction3@tRequestAssignCombatDamagePrestige@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	?StreamIn@tRequestAssignCombatDamagePrestige@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z
+# t3DVisual's vtable 0x00798528 has _purecall in slots 6 and 9 and bodies in slots 10 to 18 whose returns and argument pops agree with t3DVisual_Model's (vtable 0x007985a4) functions in the same slots: those are overrides.
+0x0042fd3f	?vfunction7@t3DVisual_Model@@QAEHPAVtViewer_0042fd3f@@MH@Z	?vfunction7@t3DVisual_Model@@UAEHPAVtViewer_0042fd3f@@MH@Z
+0x0042fa75	?vfunction10@t3DVisual_Model@@QAEMXZ	?vfunction10@t3DVisual_Model@@UAEMXZ
+0x0042fa82	?vfunction11@t3DVisual_Model@@QAE_NPAUtPoint3@@PBD@Z	?vfunction11@t3DVisual_Model@@UAE_NPAUtPoint3@@PBD@Z
+0x0042fb24	?vfunction12@t3DVisual_Model@@QAEHXZ	?vfunction12@t3DVisual_Model@@UAEHXZ
+0x0042fb2b	?vfunction13@t3DVisual_Model@@QAE_NPAUtPoint3@@PBDI@Z	?vfunction13@t3DVisual_Model@@UAE_NPAUtPoint3@@PBDI@Z
+0x0042fb9c	?vfunction14@t3DVisual_Model@@QAEIPBD@Z	?vfunction14@t3DVisual_Model@@UAEIPBD@Z
+0x0042fbd4	?vfunction15@t3DVisual_Model@@QAEXM@Z	?vfunction15@t3DVisual_Model@@UAEXM@Z
+0x0042fc18	?vfunction16@t3DVisual_Model@@QAEMXZ	?vfunction16@t3DVisual_Model@@UAEMXZ
+0x0042fc1f	?vfunction17@t3DVisual_Model@@QAEHH@Z	?vfunction17@t3DVisual_Model@@UAEHH@Z
+0x0042fc40	?vfunction18@t3DVisual_Model@@QAEXXZ	?vfunction18@t3DVisual_Model@@UAEXXZ
+0x0042fc48	?vfunction19@t3DVisual_Model@@QAEHXZ	?vfunction19@t3DVisual_Model@@UAEHXZ

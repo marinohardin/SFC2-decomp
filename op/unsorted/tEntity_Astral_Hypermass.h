@@ -5,13 +5,17 @@
 #define tEntity_Astral_Hypermass_h 1
 
 #include "unsorted/tEntity_Astral.h"
+#include "unsorted/tFx_Base.h"
 
 // HYPOTHESIS: only the members matched code needs are declared; the later slots and the
 // members after tEntity_Astral's are not yet declared.
 class tEntity_Astral_Hypermass : public tEntity_Astral
 {
 public:
+	virtual void vfunction3();
 	virtual int vfunction18();
+	virtual void vfunction25(tID aID);
+	virtual void vfunction26(short a1, int a2, int a3, int a4, int a5);
 };
 
 #endif	// tEntity_Astral_Hypermass_h

@@ -16,6 +16,14 @@ struct fn_0051d9ef_Object
 	bool fn_0051d9f4();
 };
 
+// MATCH-ONLY: the original's destructor (0x0051d9b3) inlines tClientThread's empty destructor
+// and only stores its vftable; here that call stays out of line until Tiger/tgthread.h defines
+// it inline, so 0x0051d9b3 is not claimed yet.
+// FUNCTION: STARFLEETOP 0x0051d997
+tAICalculation::~tAICalculation()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0051d9ef
 void fn_0051d9ef_Object::fn_0051d9ef()
 {
@@ -26,4 +34,24 @@ void fn_0051d9ef_Object::fn_0051d9ef()
 bool fn_0051d9ef_Object::fn_0051d9f4()
 {
 	return m0e;
+}
+
+// FUNCTION: STARFLEETOP 0x0051d9f8
+void tAICalculation::mUnknown_10( void )
+{
+	try
+	{
+		vfunction6();
+		vfunction7();
+	}
+	catch ( ... )
+	{
+	}
+	field_0e = true;
+}
+
+// FUNCTION: STARFLEETOP 0x0051da42
+void tAICalculation::mUnknown_08( void )
+{
+	field_04 = true;
 }

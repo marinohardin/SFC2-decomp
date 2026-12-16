@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tDataFactory.cpp
 // Functions: 0x005b52bf to 0x005b566b, 5 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tDataFactory.h"
+
+// MATCH-ONLY: the body is empty on purpose; 0x005b52fe (11 bytes) only sets the vtable and calls
+// tGFSection's destructor, and both addresses score 100% exact from this definition.
+// FUNCTION: STARFLEETOP 0x005b52bf
+// MATCH-ONLY: same empty body as above, exact for its own address.
+// FUNCTION: STARFLEETOP 0x005b52fe
+tDataFactory::~tDataFactory()
+{
+}

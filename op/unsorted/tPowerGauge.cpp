@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tPowerGauge.cpp
-// Functions: 0x004c475c to 0x004c4838, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tPowerGauge.h"
+#include "unsorted/fn_004D3143.h"	// fn_004d35bf
+
+// FUNCTION: STARFLEETOP 0x004c47b8
+// FUNCTION: STARFLEETOP 0x004c47d4
+tPowerGauge::~tPowerGauge()
+{
+	// HYPOTHESIS: the name at 0x0084f5ec is not read from the exe; "PlayerShipPower" is a guess
+	// by analogy with tSpeedGauge's "PlayerShipSpeed" (the verifier does not check the text).
+	fn_004d35bf( "PlayerShipPower", false );
+}

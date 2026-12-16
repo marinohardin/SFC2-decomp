@@ -1,6 +1,28 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tState_Namespace_Tactical__tCamera_TopDownAutoZoom.cpp
-// Functions: 0x004ae067 to 0x004ae39a, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tState_Tactical.h"
+
+namespace tState_Namespace_Tactical
+{
+
+// FUNCTION: STARFLEETOP 0x004ae067
+void tCamera_TopDownAutoZoom::vfunction2()
+{
+	field_0c = -1;
+	field_08 = 0.0f;
+	field_04 = 0;
+	field_14 = 100.0f;
+	field_10 = 0.0f;
+	field_18 = false;
+	field_28 = false;
+	field_1c = 0.0f;
+	field_20 = 0.0f;
+	field_24 = 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x004ae387
+void tCamera_TopDownAutoZoom::vfunction4( float arg1 )
+{
+	if( field_28 )
+		field_10 += arg1;
+}
+
+}

@@ -8,6 +8,7 @@
 // The class, on its base tEntity_Astral (whose destructor is 0x00410c58, with an inline
 // constructor), is in unsorted/tEntity_Astral_Sun.h; empty lines keep the line numbers.
 #include "unsorted/tEntity_Astral_Sun.h"
+#include "unsorted/fn_0040ce21_type.h"
 
 
 
@@ -35,4 +36,31 @@ tEntity_Astral_Sun::tEntity_Astral_Sun()
 int tEntity_Astral_Sun::vfunction18()
 {
 	return 0x16;
+}
+
+void fn_0040e689(tSFCStream &s);
+void fn_0040e691(tSFCStream &s);
+void fn_0040ed22(tSFCStream &s, unsigned char mode);
+void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
+void fn_0040ec4c(double *aValue, tSFCStream &s, unsigned char mode, char *aText);
+
+// FUNCTION: STARFLEETOP 0x00410c8f
+void tEntity_Astral_Sun::vfunction11(tSFCStream &s, int32u mode)
+{
+	fn_0040ed22(s, mode);
+	fn_0040ecfd("EntitySun:", s, mode);
+	fn_0040e689(s);
+	fn_0040ec4c(&field_0x1c0, s, mode, "fLastCumTime");
+	fn_0040ec4c(&field_0x1c8, s, mode, "fDamageAccumilator");
+	fn_0040e691(s);
+}
+
+// FUNCTION: STARFLEETOP 0x00410d7e
+void tEntity_Astral_Sun::vfunction67(tEntity_Astral *aOther)
+{
+	if (aOther != this)
+	{
+		static fn_0040ce21_type marker("We are the givers of light, feel my pain");
+		tEntity_Astral_Sun::vfunction68((int)aOther);
+	}
 }

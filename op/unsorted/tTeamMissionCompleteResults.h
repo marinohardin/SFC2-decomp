@@ -16,6 +16,12 @@
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/tShip.h"
 
+namespace nDataStore
+{
+	// 0x0053e950
+	tInput& operator>>( tInput& input, std::vector< tShip >& ships );
+}
+
 // HYPOTHESIS: the class named in RTTI (vtable 0x007b09f4); the layout is read from its copy
 // constructor at 0x0053d27e, and the member types of the scalars are not known.
 // StreamOut 0x005412e5 agrees: +0xc through operator<<( int32u ), the identifier at +0x10, the
