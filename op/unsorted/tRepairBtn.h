@@ -13,8 +13,8 @@
 class tRepairBtn : public tSystemButton
 {
 public:
-	// 0x004d69e1: calls tVarImageBtn's 0x004d4de4 with the argument.
-	void vfunction48( int arg );
+	// 0x004d69e1 (slot 47): calls tVarImageBtn's slot 47 (0x004d4de4) with the argument.
+	virtual void vfunction48( int arg );
 };
 
 typedef char tRepairBtn_size_is_0x188[ sizeof( tRepairBtn ) == 0x188 ? 1 : -1 ];

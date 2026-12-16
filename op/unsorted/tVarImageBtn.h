@@ -13,15 +13,16 @@
 // vftables, sets the byte at +0x17c and calls 0x00686080 (tControl's slot 17) on itself. The
 // destructor (0x004d6dfd) stores both vftables and runs tValueBtn's. Object size 0x180:
 // tSystemButton's constructor starts its members there.
-// HYPOTHESIS: the slots it adds past tControl's 47 are not declared yet.
+// It adds slots 47 to 49 past tControl's 47 (vftable 0x007a456c: 0x004d4de4, 0x004c9922,
+// 0x004c9942); only slot 47 is declared yet.
 class tVarImageBtn : public tValueBtn
 {
 public:
 	tVarImageBtn();	// 0x004c98c6
 	virtual ~tVarImageBtn();	// 0x004d6dfd
-	// HYPOTHESIS: a virtual of tVarImageBtn whose slot is not placed here; only the direct call
-	// from tRepairBtn's override (0x004d69e1) is seen.
-	void fn_004d4de4( int arg );
+	// 0x004d4de4 (slot 47): tRepairBtn's (0x004d69e1) and tShuttleButton's (0x004d6c5f)
+	// overrides call it directly. HYPOTHESIS: the argument's type; both pass an int on.
+	virtual void vfunction48( int arg );
 
 	// The constructor sets it to 1; tVariableBtn's slot 7 (0x004d5084) draws the button only
 	// while it is clear, and calls 0x00686080 instead.
