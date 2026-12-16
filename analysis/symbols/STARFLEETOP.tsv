@@ -555,7 +555,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040f15a	function	fn_0040f15a	tSphere	?vfunction2@tSphere@@UAE_NMHHUtPoint3@@M@Z	claim		none
 0x0040f868	thunk	fn_0040f868					none
 0x0040f86c	function	fn_0040f86c	tSphere	?FUN_0040f86c@tSphere@@QAE_NHHHHHHH@Z	claim		none
-0x0040f87f	function	fn_0040f87f	tSphere	?vfunction4@tSphere@@UAEXPAVtViewer_0042fd3f@@@Z	claim		none
+0x0040f87f	function	fn_0040f87f	tSphere	?vfunction4@tSphere@@UAEXPAVfn_0040f87f_Target@@@Z	claim		none
 0x0040f8c6	function	fn_0040f8c6	tSphere	?vfunction3@tSphere@@UAEXXZ	claim		none
 0x0040f917	function	fn_0040f917	tSphere	?vfunction11@tSphere@@UAEXXZ	claim		none
 0x0040f935	function	fn_0040f935	tSphere	?vfunction5@tSphere@@UAEXH@Z	claim		none
