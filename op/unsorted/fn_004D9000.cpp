@@ -1,5 +1,16 @@
 #include "unsorted/tWeaponMgr__tWeaponCreator.h"
 #include "unsorted/tAntiDroneRack.h"
+#include "unsorted/tShipSystems.h"
+
+// HYPOTHESIS: the object at +0x2c is the owning ship's tShipSystems, as tESG2 casts it.
+// FUNCTION: STARFLEETOP 0x004d976a
+bool tAntiDroneRack::vfunction134()
+{
+	if (((tShipSystems *)field_2c)->vfunction4() == 0)
+		return false;
+
+	return field_478 > 0 && field_10 > 0 && vfunction106() > 0 && vfunction64() && field_488 <= 0.0f;
+}
 
 // FUNCTION: STARFLEETOP 0x004d97c2
 void tAntiDroneRack::vfunction100()
