@@ -6489,7 +6489,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d962f	function	tNetMsg_kCreateSeekerAtPoint::~tNetMsg_kCreateSeekerAtPoint	tNetMsg_kCreateSeekerAtPoint				rtti
 0x004d976a	function	fn_004d976a	tAntiDroneRack	?vfunction134@tAntiDroneRack@@UAE_NXZ	claim		none
 0x004d97c2	function	fn_004d97c2	tAntiDroneRack	?vfunction100@tAntiDroneRack@@UAEXXZ	claim		none
-0x004d97e4	function	fn_004d97e4	tTractorSystem				vtable
+0x004d97e4	function	fn_004d97e4	tTractorSystem	?vfunction74@tTractorSystem@@UAEMMM@Z	claim		vtable
 0x004d97eb	function	fn_004d97eb	tAntiDroneRack	?vfunction105@tAntiDroneRack@@UAEXH@Z	claim		none
 0x004d982c	function	fn_004d982c					none
 0x004d9836	function	fn_004d9836					none
