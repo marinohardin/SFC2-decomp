@@ -9875,10 +9875,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054eaa2	function	fn_0054eaa2	nStoredProcedureArguments::tRequestBaseTransitionVictoryPointAdjustment				vtable
 0x0054ead2	function	fn_0054ead2	nStoredProcedureArguments::tRequestBaseTransitionVictoryPointAdjustment				vtable
 0x0054eb26	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tRequestChangeHexAttribute	nStoredProcedureArguments::tRequestChangeHexAttribute				rtti
-0x0054eb6b	function	nStoredProcedureArguments::tRequestChangeHexAttribute::scalar_deleting_destructor	nStoredProcedureArguments::tRequestChangeHexAttribute				rtti
+0x0054eb6b	function	nStoredProcedureArguments::tRequestChangeHexAttribute::scalar_deleting_destructor	nStoredProcedureArguments::tRequestChangeHexAttribute	??_GtRequestChangeHexAttribute@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
 0x0054eb87	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tRequestChangeHexAttribute	nStoredProcedureArguments::tRequestChangeHexAttribute				rtti
 0x0054ec04	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::scalar_deleting_destructor	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad	??_GtPlayLoad@tRequestChangeHexAttribute@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
-0x0054ec20	function	nStoredProcedureArguments::tRequestChangeHexAttribute::~tRequestChangeHexAttribute	nStoredProcedureArguments::tRequestChangeHexAttribute				rtti
+0x0054ec20	function	nStoredProcedureArguments::tRequestChangeHexAttribute::~tRequestChangeHexAttribute	nStoredProcedureArguments::tRequestChangeHexAttribute	??1tRequestChangeHexAttribute@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0054ec6a	function	fn_0054ec6a	nStoredProcedureArguments::tRequestChangeHexAttribute				vtable
 0x0054ec9b	function	fn_0054ec9b	nStoredProcedureArguments::tRequestChangeHexAttribute				vtable
 0x0054ecce	function	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad::tPlayLoad	nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad	?fn_0054ecce@tRequestChangeHexAttribute@nStoredProcedureArguments@@QBE?AVtPlayLoad@12@XZ	claim		rtti
