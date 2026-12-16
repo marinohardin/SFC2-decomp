@@ -6,6 +6,12 @@ tGLSurface *tGLDC::mGetSurface()
 	return m28;
 }
 
+// FUNCTION: STARFLEETOP 0x006a0220
+const tGLRectI &tGLDC::mGetClipRect()
+{
+	return *(const tGLRectI *)(m7c + 0x10);
+}
+
 // FUNCTION: STARFLEETOP 0x006a0230
 tUniFont &tGLDC::mFont()
 {
