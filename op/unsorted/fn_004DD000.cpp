@@ -40,6 +40,30 @@ int tESG2::vfunction156()
 	return total;
 }
 
+// FUNCTION: STARFLEETOP 0x004dd352
+int tESG2::vfunction157(int param_1, int param_2, int* param_3)
+{
+	int count = vfunction106();
+	for (int i = 0; i < count; i++)
+	{
+		if (field_470[i] != -1 && field_4b0[i] == param_2)
+		{
+			if (param_1 <= field_4a0[i])
+			{
+				if (param_3)
+					*param_3 += param_1;
+				field_4a0[i] -= param_1;
+				return 0;
+			}
+			if (param_3)
+				*param_3 += field_4a0[i];
+			param_1 -= field_4a0[i];
+			field_4a0[i] = 0;
+		}
+	}
+	return param_1;
+}
+
 // FUNCTION: STARFLEETOP 0x004ddcb9
 // FUNCTION: STARFLEETOP 0x004ddcaf
 tESG_Creator g_ESG_Creator;
