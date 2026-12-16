@@ -9766,7 +9766,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054cb8b	function	fn_0054cb8b					none
 0x0054cbbd	function	nStoredProcedureArguments::tMetaMapDescRequest::tMetaMapDescRequest	nStoredProcedureArguments::tMetaMapDescRequest	??0tMetaMapDescRequest@nStoredProcedureArguments@@QAE@XZ	claim		claim
 0x0054cbd3	function	nStoredProcedureArguments::tScrapShipsRequest::scalar_deleting_destructor	nStoredProcedureArguments::tScrapShipsRequest				rtti
-0x0054cbef	function	nStoredProcedureArguments::tMetaMapDescRequest::tMetaMapDescRequest	nStoredProcedureArguments::tMetaMapDescRequest				rtti
+0x0054cbef	function	nStoredProcedureArguments::tMetaMapDescRequest::tMetaMapDescRequest	nStoredProcedureArguments::tMetaMapDescRequest	??0tMetaMapDescRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@J_N@Z	claim		rtti
 0x0054cc49	function	fn_0054cc49	nStoredProcedureArguments::tMetaMapDescRequest::tResponse				vtable
 0x0054cc64	function	fn_0054cc64	nStoredProcedureArguments::tMetaMapDescRequest::tResponse				vtable
 0x0054cc7f	function	nStoredProcedureArguments::tMetaMapDescRequest::StreamOut	nStoredProcedureArguments::tMetaMapDescRequest	?StreamOut@tMetaMapDescRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim

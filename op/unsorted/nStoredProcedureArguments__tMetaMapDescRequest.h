@@ -24,8 +24,10 @@ namespace nStoredProcedureArguments { class tMetaMapDescRequest : public nSwitch
 		class tResponse;
 
 		// 0x0054cbbd calls tRequestWithResponse's constructor without arguments and clears +0x18.
-		// The other constructor (0x0054cbef) is not declared: its arguments are not recovered.
 		tMetaMapDescRequest();
+		// 0x0054cbef (ret 0xc) hands the reply address and one dword to tRequestWithResponse's
+		// constructor, and stores the third argument at +0x18.
+		tMetaMapDescRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, bool flag );
 
 		// The destructor is the implicit one.
 		// Both call tRequestWithResponse's first, then write or read the byte at +0x18 (StreamIn
