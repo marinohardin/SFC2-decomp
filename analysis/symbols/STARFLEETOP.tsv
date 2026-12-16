@@ -4876,7 +4876,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004aa436	function	fn_004aa436	tShuttleConvertToSuicide	?vfunction5@tShuttleConvertToSuicide@@UAEXXZ	claim		none
 0x004aa470	function	tShuttleConvertToSuicide::scalar_deleting_destructor	tShuttleConvertToSuicide	??_GtShuttleConvertToSuicide@@UAEPAXI@Z	claim		rtti
 0x004aa48c	function	tShuttleConvertToSuicide::~tShuttleConvertToSuicide	tShuttleConvertToSuicide	??1tShuttleConvertToSuicide@@UAE@XZ	claim		rtti
-0x004aa497	function	fn_004aa497	tShuttleConvertToScatterPack				vtable
+0x004aa497	function	fn_004aa497	tShuttleConvertToScatterPack	?vfunction3@tShuttleConvertToScatterPack@@UAE_NXZ	claim		vtable
 0x004aa524	function	fn_004aa524	tShuttleConvertToScatterPack				vtable
 0x004aa60f	function	fn_004aa60f	tShuttleConvertToScatterPack				vtable
 0x004aa6a1	function	tShuttleConvertToScatterPack::scalar_deleting_destructor	tShuttleConvertToScatterPack	??_GtShuttleConvertToScatterPack@@UAEPAXI@Z	claim		rtti
