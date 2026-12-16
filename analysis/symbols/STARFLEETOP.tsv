@@ -10752,7 +10752,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055f96f	function	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequest	nStoredProcedureArguments::tVerifyClientRequest				rtti
 0x0055f9e2	function	nStoredProcedureArguments::tVerifyClientRequest::scalar_deleting_destructor	nStoredProcedureArguments::tVerifyClientRequest				rtti
 0x0055f9fe	function	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequest	nStoredProcedureArguments::tVerifyClientRequest				rtti
-0x0055fae0	function	tVerification::tVerification	tVerification				rtti
+0x0055fae0	function	tVerification::tVerification	tVerification	??0tVerification@@QAE@ABV0@@Z	claim		rtti
 0x0055fb62	function	tVerification::scalar_deleting_destructor	tVerification	??_GtVerification@@UAEPAXI@Z	claim		rtti
 0x0055fb7e	function	tCRC32::scalar_deleting_destructor	tCRC32				rtti
 0x0055fb9a	function	nStoredProcedureArguments::tVerifyClientRequest::~tVerifyClientRequest	nStoredProcedureArguments::tVerifyClientRequest				rtti
@@ -10761,7 +10761,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055fc9d	function	fn_0055fc9d					none
 0x0055fca4	function	fn_0055fca4					none
 0x0055fcab	function	fn_0055fcab					none
-0x0055fcb2	function	fn_0055fcb2					none
+0x0055fcb2	function	fn_0055fcb2		?_Copy@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@IAEXABV12@@Z	add		none
 0x0055fd14	function	fn_0055fd14		?_Init@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@IAEXXZ	add		none
 0x0055fd64	function	fn_0055fd64					none
 0x0055fde5	function	fn_0055fde5					none

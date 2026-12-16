@@ -21,6 +21,7 @@
 class tVerification : public nDataStore::tStreamable
 {
 public:
+	tVerification( const tVerification& other );
 	virtual ~tVerification();
 
 	// Both hand the member at +0x0c and the stream to one routine (0x005d1101 out, 0x005d115f in).
