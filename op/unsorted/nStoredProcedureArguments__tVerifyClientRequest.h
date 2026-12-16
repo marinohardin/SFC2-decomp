@@ -22,6 +22,7 @@ namespace nStoredProcedureArguments
 	public:
 		virtual ~tVerifyClientRequest();
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void vfunction3( nDataStore::tInput& input );
 
 	protected:
 		// HYPOTHESIS: the types of m18 and m44c, from their sizes (0x424 and 0xf8, the distances

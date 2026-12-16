@@ -1,7 +1,9 @@
 // Unit:      unsorted/fn_0055FAE0.cpp
 // Functions of the 0x0055f000 and 0x0055fxxx pages with no unit or class evidence.
 #define DATASTORE_OUT_OF_LINE_WRITE	// MATCH-ONLY: the string write is the out-of-line copy in tClientCharacter.cpp (0x0042a116)
+#define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
 #include "unsorted/nStoredProcedureArguments__tVerifyClientRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
 
 namespace nStoredProcedureArguments
 {
@@ -17,6 +19,13 @@ void tVerifyClientRequest::StreamOut( nDataStore::tOutput& output ) const
 {
 	tRequestWithResponse::StreamOut( output );
 	output << m18 << m43c << m44c << m544;
+}
+
+// FUNCTION: STARFLEETOP 0x0055fc53
+void tVerifyClientRequest::vfunction3( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+	input >> m18 >> m43c >> m44c >> m544;
 }
 
 }
