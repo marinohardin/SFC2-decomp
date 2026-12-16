@@ -300,8 +300,9 @@ public:
     virtual void vfunction172( short param_1, std::string param_2 );
     virtual void vfunction173();
     virtual void vfunction174();
-    virtual void vfunction175();
-    virtual void vfunction176();
+    // HYPOTHESIS: slots 175 and 176 take an int (0x0044b59a passes one to 175 and pops one).
+    virtual void vfunction175( int param_1 );
+    virtual void vfunction176( int param_1 );
     virtual void vfunction177();
 
     tIndividualShipSystemList m04;

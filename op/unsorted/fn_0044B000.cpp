@@ -65,6 +65,17 @@ int tShipSystemsExt::vfunction146( int param_1, int param_2 )
     return result;
 }
 
+// FUNCTION: STARFLEETOP 0x0044b59a
+void tShipSystemsExt::vfunction176( int param_1 )
+{
+    // HYPOTHESIS: the total at +0x9a0 is unsigned (it is converted as one).
+    unsigned long total = m9a0;
+    int change = (int)(-0.05f * total) - (int)(-0.05f * (total + param_1));
+    if (change != 0)
+        vfunction175(change);
+    m9a0 += param_1;
+}
+
 // FUNCTION: STARFLEETOP 0x0044b6bf
 void tShipSystemsExt::vfunction46( int param_1 )
 {
