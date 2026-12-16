@@ -15422,8 +15422,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006044e4	function	tMetaClientPlayerListPanelCreator::~tMetaClientPlayerListPanelCreator	tMetaClientPlayerListPanelCreator	??1tMetaClientPlayerListPanelCreator@@UAE@XZ	claim		claim
 0x006044ef	function	fn_006044ef	tMetaClientPlayerListPanelCreator				vtable
 0x0060455c	function	tMemberCallback<nAsyncClientHelpListProcedures::tGetEmpireInfo,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientHelpListProcedures::tGetEmpireInfo,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncClientHelpListProcedures::tGetEmpireInfo,nDataStore::tBuffer_const*>				rtti
-0x0060461d	function	nAsyncClientHelpListProcedures::tGetEmpireInfo::scalar_deleting_destructor	nAsyncClientHelpListProcedures::tGetEmpireInfo				rtti
-0x00604639	function	nAsyncClientHelpListProcedures::tGetEmpireInfo::~tGetEmpireInfo	nAsyncClientHelpListProcedures::tGetEmpireInfo				rtti
+0x0060461d	function	nAsyncClientHelpListProcedures::tGetEmpireInfo::scalar_deleting_destructor	nAsyncClientHelpListProcedures::tGetEmpireInfo	??_GtGetEmpireInfo@nAsyncClientHelpListProcedures@@UAEPAXI@Z	claim		rtti
+0x00604639	function	nAsyncClientHelpListProcedures::tGetEmpireInfo::~tGetEmpireInfo	nAsyncClientHelpListProcedures::tGetEmpireInfo	??1tGetEmpireInfo@nAsyncClientHelpListProcedures@@UAE@XZ	claim		rtti
 0x00604644	function	fn_00604644					none
 0x00604764	function	fn_00604764					none
 0x00604831	function	tHelpSettings::tHelpSettings	tHelpSettings				rtti
