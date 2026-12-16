@@ -4106,14 +4106,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048599f	function	fn_0048599f					none
 0x004859ab	function	fn_004859ab					none
 0x004859b7	thunk	fn_004859b7					none
-0x004859bc	function	fn_004859bc					none
+0x004859bc	function	fn_004859bc		??1?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@N@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@NU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@N@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@N@2@@std@@QAE@XZ	add		none
 0x004859f4	function	fn_004859f4					none
 0x00485a68	function	fn_00485a68					none
 0x00485cd3	function	fn_00485cd3					none
 0x00485d0b	function	fn_00485d0b		?_Inc@iterator@?$_Tree@U?$pair@HH@std@@U?$pair@$$CBU?$pair@HH@std@@VtHexPoint@@@2@U_Kfn@?$map@U?$pair@HH@std@@VtHexPoint@@U?$less@U?$pair@HH@std@@@2@V?$allocator@VtHexPoint@@@2@@2@U?$less@U?$pair@HH@std@@@2@V?$allocator@VtHexPoint@@@2@@std@@QAEXXZ	callers		none
 0x00485d3d	thunk	fn_00485d3d					none
 0x00485d42	thunk	fn_00485d42					none
-0x00485d47	function	fn_00485d47					none
+0x00485d47	function	fn_00485d47		??1?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@MU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@M@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@M@2@@std@@QAE@XZ	add		none
 0x00485d7f	function	fn_00485d7f					none
 0x00485df3	function	fn_00485df3					none
 0x0048605e	function	fn_0048605e					none
@@ -10480,7 +10480,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00559d31	function	nStoredProcedureArguments::tSellShipRequest::tSellShipResponse::~tSellShipResponse	nStoredProcedureArguments::tSellShipRequest::tSellShipResponse				fid
 0x00559d66	function	nStoredProcedureArguments::tSellShipRequest::tSellShipRequest	nStoredProcedureArguments::tSellShipRequest	??0tSellShipRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x00559dfb	function	nStoredProcedureArguments::tSellShipRequest::scalar_deleting_destructor	nStoredProcedureArguments::tSellShipRequest				rtti
-0x00559e17	function	nStoredProcedureArguments::tSellShipRequest::~tSellShipRequest	nStoredProcedureArguments::tSellShipRequest				rtti
+0x00559e17	function	nStoredProcedureArguments::tSellShipRequest::~tSellShipRequest	nStoredProcedureArguments::tSellShipRequest	??1tSellShipRequest@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x00559e7f	function	nStoredProcedureArguments::tSellShipRequest::tSellShipRequest	nStoredProcedureArguments::tSellShipRequest				rtti
 0x00559f6e	function	nStoredProcedureArguments::tSellShipRequest::tSellShipRequest	nStoredProcedureArguments::tSellShipRequest				rtti
 0x0055a089	function	fn_0055a089	nStoredProcedureArguments::tSellShipRequest				vtable
