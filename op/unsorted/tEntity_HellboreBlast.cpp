@@ -71,3 +71,28 @@ void tEntity_HellboreBlast::vfunction3()
 		field_0x90->vfunction12(from, to, fScale);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0042167f
+void tEntity_HellboreBlast::vfunction22(unsigned aIndex, void *aRecord)
+{
+	if (aIndex < vfunction21())
+	{
+		int32 *record = (int32 *)aRecord;
+		record[0] = 5;
+		tPhysicalEntity *target = (tPhysicalEntity *)g_008e1060.fn_0042496f(fTargetID);
+		if (target)
+			*(tPoint3 *)&record[4] = target->vfunction29(tPoint3(0.0f, 0.0f, 0.0f), false);
+		double elapsed = g_00c7c148 - fBirthTime;
+		float value;
+		if (elapsed >= 0.0)
+		{
+			value = (1.0f - (float)(elapsed / g_00797428) * 4.0f) * 100.0f;
+			if (value <= 0.0f)
+				value = 0.0f;
+		}
+		else
+			value = 0.0f;
+		((float *)record)[10] = value;
+		*(tPoint3 *)&record[7] = tPoint3(1.0f, 1.0f, 0.0f);
+	}
+}

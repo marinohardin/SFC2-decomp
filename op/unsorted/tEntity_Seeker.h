@@ -83,6 +83,7 @@ public:
 	virtual void vfunction5();
 	virtual int vfunction18();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
+	virtual void vfunction22(unsigned aIndex, void *aRecord);
 
 	// fn_0041089e, which places the entity at a point, is tEntity's: it writes only tEntity's
 	// fCurrPos and fLastPos, and the tractor beam and the way point marker call the same
