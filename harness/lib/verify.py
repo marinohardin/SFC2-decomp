@@ -523,7 +523,9 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
     reuse (with check_all only): a unit whose unit-results key (cache.unit_key) is unchanged
     since an earlier --all takes that run's results instead of being scored again; it is still
     compiled when its build key changed, and every tree-wide check below runs on all results.
-    rescore (with reuse): units, relative to the source root, that are scored again
+    With base too: the unit-results key holds each function's matched-set entry as merged with
+    the base, so a result is reused only for the same bar, and every reused result is held to it
+    again. rescore (with reuse): units, relative to the source root, that are scored again
     whatever the cache holds."""
     reuse = bool(reuse and check_all and cache.enabled())
     jobs = jobs or default_jobs()
@@ -1618,8 +1620,8 @@ def main(argv=None):
         ap.error('give a function id, or --all')
     if a.jobs is not None and a.jobs < 1:
         ap.error('--jobs must be 1 or more')
-    if a.reuse and (not a.all or a.record or a.base):
-        ap.error('--reuse is for a checking --all run (no --record, --land or --base)')
+    if a.reuse and (not a.all or a.record):
+        ap.error('--reuse is for a checking --all run (no --record or --land)')
     rescore = None
     if a.rescore is not None:
         if not a.reuse:

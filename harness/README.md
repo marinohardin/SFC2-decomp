@@ -588,7 +588,9 @@ steps; only step 1 differs, `build-and-verify.sh --all --json --reuse --rescore 
   and listing, its own rows and entries, the exe, the function index and the SDK tables. Every
   `--all` stores each unit's results under its key in `build/.unit-results/` in the harness
   state; only a `--reuse` run reads them. A unit with an error is not stored, except a released
-  function objdiff cannot finish, whose result is the same on every run.
+  function objdiff cannot finish, whose result is the same on every run. `--reuse` combines with
+  `--base`: the key holds each function's matched-set entry as merged with the base, so a result
+  is reused only for the same bar, and every reused result is held to it again.
 - Every tree-wide step of `--all` then runs on all units' results and objects, reused or not: the
   regression check against the matched set, the shared-symbol, COMDAT, object-clash and
   exe-copy checks, the claim-symbol and table breaks with `two-classes`, the claimed credits and
