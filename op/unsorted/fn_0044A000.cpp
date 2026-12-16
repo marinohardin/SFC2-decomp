@@ -9,8 +9,38 @@
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tNetMsg_kUpdateInternals.h"
 
 extern tEntityMgr g_008e1060;
+
+// FUNCTION: STARFLEETOP 0x0044a16c
+void tShipSystemsExt::vfunction15( tNetMsg_kUpdateInternals* msg )
+{
+    tSFCStream& stream = msg->fStream;
+    while ( stream.mGetReadSize() > 0 )
+    {
+        int flags = 1;
+        if ( ( msg->fField04 & 4U ) > 0 )
+        {
+            flags = 5;
+        }
+        long id = fn_00452f97( stream, msg->fField04, flags );
+        if ( id == 1 )
+        {
+            fn_00449c3a( stream, msg->fField04 );
+        }
+        else
+        {
+            tIndividualShipSystem* system = m04.vfunction33( id );
+            if ( system != 0 )
+            {
+                system->vfunction21( (int)&stream, msg->fField04 );
+            }
+        }
+    }
+    vfunction173();
+    vfunction177();
+}
 
 // HYPOTHESIS: m6ac is the owning ship; the dword at m584 + 0x30 (+0x5b4) is a ship system.
 // FUNCTION: STARFLEETOP 0x0044a1e4

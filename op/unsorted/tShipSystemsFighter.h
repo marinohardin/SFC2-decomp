@@ -28,7 +28,7 @@ public:
     virtual void vfunction12();
     virtual void vfunction13();
     virtual void vfunction14();
-    virtual void vfunction15();
+    virtual void vfunction15( tNetMsg_kUpdateInternals* msg );
     virtual void vfunction16();
     virtual bool vfunction17();
     virtual void vfunction18( bool param_1 );

@@ -9,6 +9,7 @@ template <class T> class tValue;
 class tIndividualShipSystemList;
 class tShipSystemManager;
 class tTacticalStoresManager;
+struct tNetMsg_kUpdateInternals;
 
 // An interface: tShipSystemsFighter's constructor (0x00444046) stores this vtable before it
 // builds its own members, and every slot is _purecall in the exe's vtable.
@@ -32,7 +33,7 @@ public:
     virtual void vfunction12() = 0;
     virtual void vfunction13() = 0;
     virtual void vfunction14() = 0;
-    virtual void vfunction15() = 0;
+    virtual void vfunction15( tNetMsg_kUpdateInternals* msg ) = 0;
     virtual void vfunction16() = 0;
     virtual bool vfunction17() = 0;
     virtual void vfunction18( bool param_1 ) = 0;
