@@ -7530,7 +7530,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00501dcd	function	fn_00501dcd		?fn_00501dcd@fn_00501dcd_Object@@QBE?AUtPoint3@@XZ	claim		none
 0x00501e02	function	fn_00501e02					none
 0x00501fed	function	fn_00501fed	tFx_Plasma				vtable
-0x00502326	function	fn_00502326	tFx_Plasma				vtable
+0x00502326	function	fn_00502326	tFx_Plasma	?vfunction13@tFx_Plasma@@UAEXXZ	claim		vtable
 0x005023f9	function	fn_005023f9		?fn_005023f9@@YAPAVtFx_Plasma@@PAVtBmpSurf@@@Z	claim		none
 0x005024e0	function	fn_005024e0					none
 0x005024f4	function	fn_005024f4					none
