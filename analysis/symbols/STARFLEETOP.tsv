@@ -630,7 +630,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004109c9	function	fn_004109c9	tNetMsg_kDamage				vtable
 0x004109cf	function	fn_004109cf	tEntityAsteroid				vtable
 0x00410a46	function	tNetMsg_kKillEntity::mGetMap	tNetMsg_kKillEntity	?mGetMap@tNetMsg_kKillEntity@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
-0x00410a4d	function	tEntityWayPntMarker::tEntityWayPntMarker	tEntityWayPntMarker	??0tEntityWayPntMarker@@QAE@XZ	add		rtti
+0x00410a4d	function	tEntityWayPntMarker::tEntityWayPntMarker	tEntityWayPntMarker	??0tEntityWayPntMarker@@QAE@XZ	claim		rtti
 0x00410ada	function	tEntityWayPntMarker::scalar_deleting_destructor	tEntityWayPntMarker	??_GtEntityWayPntMarker@@UAEPAXI@Z	claim		rtti
 0x00410af6	function	fn_00410af6	tEntityWayPntMarker	?vfunction4@tEntityWayPntMarker@@UAEXPAVtObject_00413ac3_arg@@@Z	claim		none
 0x00410b19	function	tEntityWayPntMarker::~tEntityWayPntMarker	tEntityWayPntMarker	??1tEntityWayPntMarker@@UAE@XZ	claim		claim

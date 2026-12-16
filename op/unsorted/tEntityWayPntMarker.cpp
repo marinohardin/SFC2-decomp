@@ -4,6 +4,23 @@
 #include "unsorted/tEntityMgr.h"
 
 extern tEntityMgr g_008e1060;
+// HYPOTHESIS: returns the object the entity draws, looked up by name, as tEntity_Mine's
+// constructor uses it.
+tObject_00413a8d_arg *fn_0042f39a(const char *aName);
+
+// FUNCTION: STARFLEETOP 0x00410a4d
+tEntityWayPntMarker::tEntityWayPntMarker()
+{
+	fProperties |= 1;
+	fClassification |= 0x100;
+	field_0x92 = 0;
+	field_0x90 = 0;
+	field_0x94 = 0;
+	field_0x1b4 = field_0x1b8 = 0xc800;
+	fn_00413a8d(fn_0042f39a("assets/models/xwp/xwp.mod"));
+	tPoint3 pos(0.0f, 0.0f, 0.0f);
+	fn_0041089e(&pos);
+}
 
 // FUNCTION: STARFLEETOP 0x00410af6
 void tEntityWayPntMarker::vfunction4(tObject_00413ac3_arg *aObject)
