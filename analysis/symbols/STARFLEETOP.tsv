@@ -10773,10 +10773,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055fed1	function	nStoredProcedureArguments::tCampaignInfoRequest::scalar_deleting_destructor	nStoredProcedureArguments::tCampaignInfoRequest				rtti
 0x0055feed	function	nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoRequest	nStoredProcedureArguments::tCampaignInfoRequest				rtti
 0x0055ff41	function	nStoredProcedureArguments::tCampaignInfoRequest::~tCampaignInfoRequest	nStoredProcedureArguments::tCampaignInfoRequest				rtti
-0x0055ff6d	function	nStoredProcedureArguments::tStoreBattleResultRequest::tStoreBattleResultRequest	nStoredProcedureArguments::tStoreBattleResultRequest				rtti
+0x0055ff6d	function	nStoredProcedureArguments::tStoreBattleResultRequest::tStoreBattleResultRequest	nStoredProcedureArguments::tStoreBattleResultRequest	??0tStoreBattleResultRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x0055ffa6	function	nStoredProcedureArguments::tStoreBattleResultRequest::scalar_deleting_destructor	nStoredProcedureArguments::tStoreBattleResultRequest				fid
-0x0055ffc2	function	nStoredProcedureArguments::tStoreBattleResultRequest::tStoreBattleResultRequest	nStoredProcedureArguments::tStoreBattleResultRequest				rtti
-0x00560000	function	nStoredProcedureArguments::tStoreBattleResultRequest::~tStoreBattleResultRequest	nStoredProcedureArguments::tStoreBattleResultRequest				rtti
+0x0055ffc2	function	nStoredProcedureArguments::tStoreBattleResultRequest::tStoreBattleResultRequest	nStoredProcedureArguments::tStoreBattleResultRequest	??0tStoreBattleResultRequest@nStoredProcedureArguments@@QAE@ABVtBattles@@@Z	claim		rtti
+0x00560000	function	nStoredProcedureArguments::tStoreBattleResultRequest::~tStoreBattleResultRequest	nStoredProcedureArguments::tStoreBattleResultRequest	??1tStoreBattleResultRequest@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0056005c	function	nAsyncDatabaseProcedure::tGetCurrentTurn::tGetCurrentTurn	nAsyncDatabaseProcedure::tGetCurrentTurn	??0tGetCurrentTurn@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	claim		claim
 0x005600ef	function	nAsyncDatabaseProcedure::tGetCurrentTurn::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetCurrentTurn				rtti
 0x0056010b	function	nAsyncDatabaseProcedure::tGetCurrentTurn::~tGetCurrentTurn	nAsyncDatabaseProcedure::tGetCurrentTurn				rtti
