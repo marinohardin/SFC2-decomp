@@ -13633,7 +13633,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d08b6	function	tSecurityWatchdog::scalar_deleting_destructor	tSecurityWatchdog				rtti
 0x005d08d2	function	tSecurityWatchdog::~tSecurityWatchdog	tSecurityWatchdog				rtti
 0x005d08dd	function	fn_005d08dd	tSecurityWatchdog				vtable
-0x005d0933	function	tVerification::tVerification	tVerification				rtti
+0x005d0933	function	tVerification::tVerification	tVerification	??0tVerification@@QAE@XZ	claim		rtti
 0x005d0988	thunk	fn_005d0988					none
 0x005d098d	function	tVerification::~tVerification	tVerification	??1tVerification@@UAE@XZ	callers		rtti
 0x005d09d7	function	tVerification::StreamOut	tVerification	?StreamOut@tVerification@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
