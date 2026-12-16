@@ -1,4 +1,9 @@
 #include "unsorted/tETrait_Explosion.h"
+#include "unsorted/tEntityMgr.h"
+#include "Source/entity/entity_physical.h"
+#include "unsorted/tFx_Base.h"
+
+extern tEntityMgr g_008e1060;
 
 extern const char *g_0085adf0;	// HYPOTHESIS: the class name string pointer
 extern double g_00c7c148;	// the clock
@@ -42,6 +47,24 @@ tETrait_Explosion::~tETrait_Explosion()
 	// HYPOTHESIS: the object at +0x2c is released through its slot 9
 	if (field_2c) {
 		((tSlot9 *)field_2c)->v9();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00536fcf
+void tETrait_Explosion::vfunction4()
+{
+	// HYPOTHESIS: slot 7 hands back the owning entity, passed on as it is
+	tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_00424a24((tEntity *)vfunction8());
+	field_18 = (g_00c7c148 - field_10) * 1e-06;
+	if (field_18 >= 1.0f) {
+		// HYPOTHESIS: the entity unlinks the trait through its slot 19
+		if (entity)
+			entity->vfunction20((tObject_00410391_link *)this);
+		delete this;
+	} else if (field_2c && entity) {
+		tPoint3 p = entity->vfunction29(field_20, false);
+		// HYPOTHESIS: the object at +0x2c is an effect (tFx_Base)
+		((tFx_Base *)field_2c)->vfunction12(p, p, field_18);
 	}
 }
 
