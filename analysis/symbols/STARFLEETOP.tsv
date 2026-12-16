@@ -1756,11 +1756,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004343a3	function	fn_004343a3					none
 0x004343b4	function	fn_004343b4					none
 0x00434439	function	fn_00434439					none
-0x0043452d	function	fn_0043452d					none
-0x0043453c	function	fn_0043453c					none
+0x0043452d	function	fn_0043452d		?fn_0043452d@tNetControl@@QAEXXZ	claim		none
+0x0043453c	function	fn_0043453c		?fn_0043453c@tNetControl@@QAEXXZ	claim		none
 0x0043454b	function	fn_0043454b					none
-0x00434568	function	fn_00434568					none
-0x0043456f	function	fn_0043456f		?fn_0043456f@tNetControl@@QAE_NXZ	callers		none
+0x00434568	function	fn_00434568		?fn_00434568@tNetControl@@QAE_NXZ	claim		none
+0x0043456f	function	fn_0043456f		?fn_0043456f@tNetControl@@QAE_NXZ	claim		none
 0x00434576	function	fn_00434576					none
 0x0043457d	function	fn_0043457d		?fn_0043457d@tNetControl@@QAEAAVtString@@XZ	callers		none
 0x00434584	function	fn_00434584					none
