@@ -14147,16 +14147,16 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005df0a3	function	tMetaClientNewsPanel::scalar_deleting_destructor	tMetaClientNewsPanel	??_GtMetaClientNewsPanel@@UAEPAXI@Z	claim		rtti
 0x005df0bf	function	tMetaClientNewsPanel::~tMetaClientNewsPanel	tMetaClientNewsPanel	??1tMetaClientNewsPanel@@UAE@XZ	claim		claim
 0x005df134	function	fn_005df134	tMetaClientNewsPanel	?fn_slot3@tMetaClientNewsPanel@@UAE_NXZ	claim		vtable
-0x005df17a	function	fn_005df17a	tMetaClientNewsPanel				vtable
+0x005df17a	function	fn_005df17a	tMetaClientNewsPanel	?fn_slot4@tMetaClientNewsPanel@@UAEXXZ	claim		vtable
 0x005df230	function	fn_005df230	tMetaClientNewsPanel	?fn_005df230@tMetaClientNewsPanel@@QAEXXZ	claim		none
 0x005df2b3	function	fn_005df2b3					none
 0x005df2d0	function	fn_005df2d0	tMetaClientNewsPanel				vtable
 0x005df35f	function	fn_005df35f	tMetaClientNewsPanel				vtable
 0x005df3bc	function	fn_005df3bc	tMetaClientNewsPanel				vtable
 0x005df479	function	tMetaClientNewsPanel::fn_slot15	tMetaClientNewsPanel	?fn_slot15@tMetaClientNewsPanel@@UAEXXZ	claim		claim
-0x005df484	function	fn_005df484					none
-0x005df4ee	function	fn_005df4ee					none
-0x005df557	function	fn_005df557					none
+0x005df484	function	fn_005df484		?fn_005df484@tMetaClientNewsPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	add		none
+0x005df4ee	function	fn_005df4ee		?fn_005df4ee@tMetaClientNewsPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	add		none
+0x005df557	function	fn_005df557		?fn_005df557@tMetaClientNewsPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	add		none
 0x005df5d7	function	tMetaClientNewsPanelCreator::tMetaClientNewsPanelCreator	tMetaClientNewsPanelCreator	??0tMetaClientNewsPanelCreator@@QAE@XZ	claim		claim
 0x005df644	function	tMetaClientNewsPanelCreator::scalar_deleting_destructor	tMetaClientNewsPanelCreator	??_GtMetaClientNewsPanelCreator@@UAEPAXI@Z	claim		rtti
 0x005df660	function	tMetaClientNewsPanelCreator::~tMetaClientNewsPanelCreator	tMetaClientNewsPanelCreator	??1tMetaClientNewsPanelCreator@@UAE@XZ	claim		claim
