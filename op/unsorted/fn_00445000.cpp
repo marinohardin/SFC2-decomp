@@ -158,6 +158,27 @@ int tShipSystemsFighter::vfunction142()
     return ((tIndividualShipSystem**)m5c4)[12]->vfunction56() * m82c - m820 * 128;
 }
 
+// HYPOTHESIS: m808 counts groups of five entries in 0x31..0x49 of m5c4; slot 99 is called on
+// the weapons past them.
+// FUNCTION: STARFLEETOP 0x00445303
+void tShipSystemsFighter::vfunction173( int param_1 )
+{
+    ((tIndividualShipSystem**)m5c4)[12]->vfunction53( param_1 * 2 );
+    m808 = ((tIndividualShipSystem**)m5c4)[12]->vfunction10();
+    for ( int i = m808 * 5 + 0x31; i < 0x4a; i++ )
+    {
+        tBaseWeapon* weapon = ((tBaseWeapon**)m5c4)[i];
+        if ( weapon != 0 )
+        {
+            weapon->vfunction100();
+        }
+    }
+    if ( m808 <= 0 )
+    {
+        ((tIndividualShipSystem**)m5c4)[12]->vfunction59( 0 );
+    }
+}
+
 // HYPOTHESIS: the block at m5c4 begins with ints indexed by 0x31..0x49.
 // FUNCTION: STARFLEETOP 0x00445375
 int tShipSystemsFighter::vfunction148( int param_1 )

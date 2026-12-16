@@ -191,6 +191,7 @@ public:
     virtual void vfunction170();
     virtual void vfunction171();
     virtual void vfunction172( int param_1, std::string param_2 );
+    virtual void vfunction173( int param_1 );
 
     // The layout is read from the members the constructor (0x00444046) builds.
     int m04;
