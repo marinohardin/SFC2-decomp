@@ -2405,8 +2405,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00443089	function	tNetMsg_kGetHealthOfSystem::~tNetMsg_kGetHealthOfSystem	tNetMsg_kGetHealthOfSystem				rtti
 0x004430f9	function	tNetMsg_kGetHealthOfSystem::~tNetMsg_kGetHealthOfSystem	tNetMsg_kGetHealthOfSystem				rtti
 0x00443169	function	tNetMsg_kGetPercentAtMark_Trigger::~tNetMsg_kGetPercentAtMark_Trigger	tNetMsg_kGetPercentAtMark_Trigger	?fn_00443169@tNetMsg_kGetPercentAtMark_Trigger@@QAEXHHE@Z	claim		rtti
-0x004431d9	function	tNetMsg_kClearPreviousTrigger::~tNetMsg_kClearPreviousTrigger	tNetMsg_kClearPreviousTrigger				rtti
-0x0044323c	function	fn_0044323c					none
+0x004431d9	function	tNetMsg_kClearPreviousTrigger::~tNetMsg_kClearPreviousTrigger	tNetMsg_kClearPreviousTrigger	?fn_004431d9@tNetMsg_kClearPreviousTrigger@@QAEXH@Z	claim		rtti
+0x0044323c	function	fn_0044323c		?fn_0044323c@tNetMsg_kClearPreviousTrigger@@QAEXH@Z	add		none
 0x00443270	function	fn_00443270					none
 0x00443299	function	fn_00443299					none
 0x004432c7	function	fn_004432c7					none

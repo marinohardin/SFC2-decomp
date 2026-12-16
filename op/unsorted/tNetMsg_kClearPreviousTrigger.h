@@ -11,6 +11,11 @@
 struct tNetMsg_kClearPreviousTrigger: public tNetMsg
 {
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+	// HYPOTHESIS: the symbol table calls 0x004431d9 the destructor, but it takes an argument;
+	// like tNetMsg_kGetPercentAtMark_Trigger::fn_00443169 it runs locally or sends the message on.
+	void fn_004431d9( int a );
+	// HYPOTHESIS: the local half takes the same argument.
+	void fn_0044323c( int a );
 
 	int field_0x4;
 };
