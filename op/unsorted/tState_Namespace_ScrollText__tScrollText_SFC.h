@@ -32,6 +32,12 @@ namespace tState_Namespace_ScrollText { class tScrollText_SFC : public tScrollTe
 		virtual void	vfunction11( float param_1 );
 		virtual void	vfunction12();
 
+		// Slot 8 hands it the length, a copy of the string it allocated and its own second
+		// argument, with this in ecx.
+		// HYPOTHESIS: the types, and that it is a member of this class (the symbol table names
+		// none).
+		void	fn_0050b792( long length, unsigned short* text, long param_3 );
+
 		// HYPOTHESIS: the first line of a list; each line holds the next at +0x0, its height
 		// at +0xc and times at +0x18 and +0x20 (slot 8).
 		void*	field_04;
