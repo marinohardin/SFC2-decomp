@@ -5920,8 +5920,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004cc0a5	function	tNotifiee::~tNotifiee	tNotifiee				rtti
 0x004cc126	function	tVisStateObject::~tVisStateObject	tVisStateObject				rtti
 0x004cc146	function	tVisStateObject::scalar_deleting_destructor	tVisStateObject				rtti
-0x004cc162	function	tSFCStatic::scalar_deleting_destructor	tSFCStatic				rtti
-0x004cc17e	function	tSFCStatic::~tSFCStatic	tSFCStatic				rtti
+0x004cc162	function	tSFCStatic::scalar_deleting_destructor	tSFCStatic	??_GtSFCStatic@@UAEPAXI@Z	claim		rtti
+0x004cc17e	function	tSFCStatic::~tSFCStatic	tSFCStatic	??1tSFCStatic@@UAE@XZ	claim		rtti
 0x004cc212	function	fn_004cc212	tSFCStatic				vtable
 0x004cc2fe	function	fn_004cc2fe	tSFCStatic				vtable
 0x004cc40c	function	fn_004cc40c	tSFCStatic				vtable

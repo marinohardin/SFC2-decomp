@@ -5,23 +5,21 @@
 #ifndef tSFCStatic_h
 #define tSFCStatic_h 1
 
-#include "unsorted/tVisObject.h"
+#include "unsorted/tVisStateObject.h"
 #include "unsorted/tFleetEntry.h"	// tVisNotifiee
 
 // The destructor (0x004cc17e) frees the block at +0xa0 when it is set, calls slot 11 of the
 // object at +0xb0 and clears the pointer, destroys the tVisNotifiee part at +0x70, and runs
-// tVisObject's. tHKEntry's destructor (0x004ccc7d) jumps to it.
-class tSFCStatic : public tVisObject, public tVisNotifiee
+// tVisObject's (tVisStateObject, its RTTI base, declares none). tHKEntry's destructor (0x004ccc7d) jumps to it.
+class tSFCStatic : public tVisStateObject, public tVisNotifiee
 {
 public:
+	virtual ~tSFCStatic();
 	// HYPOTHESIS: vfunction24 sets the static's text, as 0x004c3a36 calls it.
 	virtual void vfunction22();
 	virtual void *vfunction23();
 	virtual void vfunction24(const tString &s);
 
-	int field_64;
-	int field_68;
-	int field_6c;
 	// +0x70: the tVisNotifiee part.
 	void *field_a0;	// HYPOTHESIS: a block the destructor frees
 	int field_a4;
