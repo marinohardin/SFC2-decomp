@@ -9158,8 +9158,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053c59f	function	fn_0053c59f					none
 0x0053c5ab	function	fn_0053c5ab					none
 0x0053c5b7	function	fn_0053c5b7	tPoliticalTensionMatrix				vtable
-0x0053c5bf	function	fn_0053c5bf	tCharacterScore				vtable
-0x0053c5da	function	fn_0053c5da	tCharacterScore				vtable
+0x0053c5bf	function	fn_0053c5bf	tCharacterScore	?StreamOut@tCharacterScore@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x0053c5da	function	fn_0053c5da	tCharacterScore	?StreamIn@tCharacterScore@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0053c617	function	tMatchedMission::tMatchedMission	tMatchedMission				rtti
 0x0053c7ae	function	tMatchedMission::~tMatchedMission	tMatchedMission				rtti
 0x0053c8b4	function	fn_0053c8b4	tMatchedMission				vtable

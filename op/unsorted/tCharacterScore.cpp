@@ -1,6 +1,19 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tCharacterScore.cpp
-// Functions: 0x0053c5bf to 0x0053c5da, 2 in op/UNITS.tsv
+//	tCharacterScore.cpp: tCharacterScore's streaming.
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/tCharacterScore.h"
+
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+
+// FUNCTION: STARFLEETOP 0x0053c5bf
+void tCharacterScore::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << (int32u)m_0c << m_10;
+}
+
+// FUNCTION: STARFLEETOP 0x0053c5da
+void tCharacterScore::StreamIn( nDataStore::tInput& input )
+{
+	input >> m_0c >> m_10;
+}
