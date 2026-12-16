@@ -39,6 +39,9 @@ public:
 	// HYPOTHESIS: the destructor calls 0x004552cf on this with 1; the symbol table's name for the
 	// address (a tNetMsg_kTractorChangeMessage destructor) does not fit a call with an argument.
 	void fn_004552cf(int param_1);
+	// HYPOTHESIS: slot 62 (0x004547a9) calls 0x00454eca on this with no argument; the symbol
+	// table's name for the address is a tNetMsg_kTractorChangeMessage destructor.
+	void fn_00454eca();
 
 	// tRepairableShipSystem ends at 0x7c and is aligned to 8, so this class starts at 0x80.
 	char pad80[0x84 - 0x80];

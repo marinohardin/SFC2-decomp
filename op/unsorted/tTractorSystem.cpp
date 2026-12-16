@@ -44,3 +44,22 @@ void tTractorSystem::vfunction62()
     field_45 = true;
     fn_00454851();
 }
+
+// FUNCTION: STARFLEETOP 0x004547a9
+void tTractorSystem::vfunction63()
+{
+    if (field_128 == 1)
+    {
+        fn_00454eca();
+        field_128 = 0;
+        if (field_13c)
+        {
+            // HYPOTHESIS: the original calls vftable slot 36 virtually here; the header's
+            // four-argument signature for that slot does not allow the call.
+            g_0084b47c->vfunction14(field_13c, fn_0045371c());
+            field_13c = 0;
+        }
+    }
+    field_124 = -1;
+    field_45 = 0;
+}
