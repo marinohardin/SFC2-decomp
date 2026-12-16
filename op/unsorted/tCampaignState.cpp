@@ -135,17 +135,16 @@ void fn_0046aa58();
 bool fn_0046a62d(char *name);
 void fn_0046a713();
 
-// HYPOTHESIS: an 8-byte iterator over c_0045dece: a position and its owner. fn_005f7efa
-// is taken to return the entry before the position (the top of the stack).
-class c_0045dece_iterator
-{
-public:
-	c_0045dece_iterator(c_0045dece *owner);
-	const char **fn_005f7efa();
+// The iterator's class is in unsorted/tCampaignState.h; empty lines keep the line numbers.
 
-	int m_pos;
-	c_0045dece *m_owner;
-};
+
+
+
+
+
+
+
+
 
 inline c_0045dece_iterator::c_0045dece_iterator(c_0045dece *owner)
 {

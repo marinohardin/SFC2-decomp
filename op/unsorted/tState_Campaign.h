@@ -15,6 +15,8 @@ public:
 	// Slot 1 (0x0045d963): returns true in al, as tGameState's slot 1 does.
 	virtual bool vfunction2();
 	virtual void vfunction3();
+	// 0x0045d9ee, slot 3.
+	virtual bool vfunction4();
 	// HYPOTHESIS: the argument is not read here.
 	virtual void vfunction6(int arg);
 	// The state's name (0x0045d95d); this state overrides slots 1, 2, 3, 5 and 12 of the base.

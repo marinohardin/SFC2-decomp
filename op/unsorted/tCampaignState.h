@@ -12,6 +12,21 @@
 struct c_0045dece_allocator {};
 // HYPOTHESIS: the object at tCampaignState+0x1114 (0x1c bytes, up to the flag at +0x1130): a
 // double-ended queue of names in blocks of 0x400 (0x0045dece pushes, 0x0045df4b pops, at the front).
+class c_0045dece;
+
+// HYPOTHESIS: an 8-byte iterator over c_0045dece: a position and its owner. fn_005f7efa
+// is taken to return the entry before the position (the top of the stack).
+class c_0045dece_iterator
+{
+public:
+	c_0045dece_iterator(c_0045dece *owner);
+	c_0045dece_iterator(int pos, c_0045dece *owner) : m_pos(pos), m_owner(owner) {}
+	const char **fn_005f7efa();
+
+	int m_pos;
+	c_0045dece *m_owner;
+};
+
 class c_0045dece
 {
 public:
@@ -21,6 +36,10 @@ public:
 	~c_0045dece();
 	void fn_0045dece(const char **name);
 	void fn_0045df4b();
+	c_0045dece_iterator mBegin() { return c_0045dece_iterator(m_0c, this); }
+	c_0045dece_iterator mEnd() { return c_0045dece_iterator(m_10 + m_0c, this); }
+	// HYPOTHESIS: erases a range (0x0045df74); tState_Campaign::vfunction4 passes the whole queue.
+	c_0045dece_iterator fn_0045df74(c_0045dece_iterator first, c_0045dece_iterator last);
 
 	c_0045dece_allocator m_00;
 	// HYPOTHESIS: the block map, its size, the first entry's position and the entry count.

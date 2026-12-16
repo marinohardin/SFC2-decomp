@@ -3200,7 +3200,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045d942	function	fn_0045d942		?fn_0045d942@@YAXXZ	claim		none
 0x0045d95d	function	fn_0045d95d	tState_Campaign	?vfunction13@tState_Campaign@@UAEPADXZ	claim		none
 0x0045d963	function	fn_0045d963	tState_Campaign				vtable
-0x0045d9ee	function	fn_0045d9ee	tState_Campaign				vtable
+0x0045d9ee	function	fn_0045d9ee	tState_Campaign	?vfunction4@tState_Campaign@@UAE_NXZ	claim		vtable
 0x0045da31	function	fn_0045da31	tCampaignState	?vfunction4@tCampaignState@@UAE_NXZ	claim		none
 0x0045da40	function	fn_0045da40	tState_Campaign	?vfunction3@tState_Campaign@@UAEXXZ	claim		none
 0x0045dbda	function	fn_0045dbda	tState_Campaign	?vfunction6@tState_Campaign@@UAEXH@Z	claim		none
