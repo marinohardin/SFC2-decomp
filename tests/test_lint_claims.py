@@ -26,8 +26,8 @@ CSV_HEADER = ('address,size,name,mangled,demangled,name_source,translation_unit,
 
 def make_repo(tmp_path, files, matched=None, functions=(), boundaries=(), baseline=None):
     """An invented repository: `files` maps paths under op/ to their text; `matched` maps
-    addresses to (size, exact); `functions` is [(address, size, name, tags)]; `boundaries` is
-    [(address, kind)]; `baseline` is [(check, path, address, reason)] or None for no file."""
+    addresses to (size, exact) or (size, exact, score), the score 100 or 50 when not given;
+    `functions` is [(address, size, name, tags)]; `boundaries` is [(address, kind)]; `baseline` is [(check, path, address, reason)] or None for no file."""
     for rel, text in files.items():
         p = tmp_path / 'op' / rel
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -35,8 +35,9 @@ def make_repo(tmp_path, files, matched=None, functions=(), boundaries=(), baseli
     res = tmp_path / 'analysis' / 'results'
     res.mkdir(parents=True)
     res.joinpath('matched_set.json').write_text(json.dumps({'version': 1, 'functions': {
-        a: {'name': 'TestFn', 'size': size, 'score': 100.0 if exact else 50.0, 'exact': exact}
-        for a, (size, exact) in (matched or {}).items()}}))
+        a: {'name': 'TestFn', 'size': v[0], 'exact': v[1],
+            'score': v[2] if len(v) > 2 else (100.0 if v[1] else 50.0)}
+        for a, v in (matched or {}).items()}}))
     res.joinpath('boundary_errors.tsv').write_text(
         'address\tname\tpart_of\tkind\tnote\n'
         + ''.join(f'{a}\tFUN_x\t0x00400000\t{k}\tinvented\n' for a, k in boundaries))
@@ -127,6 +128,79 @@ tTestShip::~tTestShip()
                                 ('00401040', 7, 'tTestCaptain::~tTestCaptain', ''),
                                 ('00402020', 28, 'tTestShip::scalar_deleting_destructor', '')])
     assert run(repo, capsys) == (0, [])
+
+
+DTOR_STACK = """// FUNCTION: STARFLEETOP 0x00401020
+// FUNCTION: STARFLEETOP 0x00401040
+tTestCaptain::~tTestCaptain()
+{
+}
+"""
+DTOR_HYPOTHESIS = ('// HYPOTHESIS: the original has no vftable store before the member '
+                   'destructors.\n')
+DTOR_FUNCTIONS = [('00401020', 28, 'tTestCaptain::scalar_deleting_destructor', ''),
+                  ('00401040', 70, 'tTestCaptain::~tTestCaptain', '')]
+DEL_BREAK = ("op/unsorted/tTestCaptain.cpp:1: empty-body: FUNCTION 0x00401020 (scalar deleting "
+             "destructor) sits on an empty destructor the stack does not claim exact, and is not "
+             "itself exact under a MATCH-ONLY comment: the body may stand in for the class's real "
+             "destructor")
+DTOR_BREAK = ("op/unsorted/tTestCaptain.cpp:2: empty-body: FUNCTION 0x00401040 claims an empty "
+              "body and is not exact: an empty body is allowed only where it compiles to the "
+              "original's bytes; under an exact deleting destructor a destructor stands from 50% "
+              "with a // HYPOTHESIS: line directly above the stack saying what differs")
+
+
+def test_a_near_destructor_under_an_exact_deleting_destructor_with_a_hypothesis_passes(
+        tmp_path, capsys):
+    repo = make_repo(tmp_path, {'unsorted/tTestCaptain.cpp': DTOR_HYPOTHESIS + DTOR_STACK},
+                     matched={'0x00401020': (28, True), '0x00401040': (70, False, 65.16)},
+                     functions=DTOR_FUNCTIONS)
+    assert run(repo, capsys) == (0, [])
+
+
+def test_a_near_destructor_without_a_hypothesis_line_is_a_break(tmp_path, capsys):
+    repo = make_repo(tmp_path, {'unsorted/tTestCaptain.cpp': DTOR_STACK},
+                     matched={'0x00401020': (28, True), '0x00401040': (70, False, 65.16)},
+                     functions=DTOR_FUNCTIONS)
+    assert run(repo, capsys) == (1, [DEL_BREAK, DTOR_BREAK])
+
+
+def test_a_destructor_under_half_is_a_break_even_with_a_hypothesis(tmp_path, capsys):
+    repo = make_repo(tmp_path, {'unsorted/tTestCaptain.cpp': DTOR_HYPOTHESIS + DTOR_STACK},
+                     matched={'0x00401020': (28, True), '0x00401040': (70, False, 30.0)},
+                     functions=DTOR_FUNCTIONS)
+    assert run(repo, capsys) == (1, [DEL_BREAK.replace(':1:', ':2:'),
+                                     DTOR_BREAK.replace(':2:', ':3:')])
+
+
+def test_a_near_destructor_under_a_deleting_destructor_not_exact_is_a_break(tmp_path, capsys):
+    repo = make_repo(tmp_path, {'unsorted/tTestCaptain.cpp': DTOR_HYPOTHESIS + DTOR_STACK},
+                     matched={'0x00401020': (28, False, 92.86), '0x00401040': (70, False, 65.16)},
+                     functions=DTOR_FUNCTIONS)
+    rc, out = run(repo, capsys)
+    assert rc == 1
+    assert out == [
+        DEL_BREAK.replace(':1:', ':2:'),
+        "op/unsorted/tTestCaptain.cpp:3: empty-body: FUNCTION 0x00401040 claims an empty body "
+        "and is not exact: an empty body is allowed only where it compiles to the original's "
+        "bytes"]
+
+
+def test_a_placeholder_deleting_destructor_alone_is_still_a_break_with_a_hypothesis(
+        tmp_path, capsys):
+    src = DTOR_HYPOTHESIS + """// FUNCTION: STARFLEETOP 0x00401020
+tTestCaptain::~tTestCaptain()
+{
+}
+"""
+    repo = make_repo(tmp_path, {'unsorted/tTestCaptain.cpp': src},
+                     matched={'0x00401020': (28, False, 65.0)},
+                     functions=DTOR_FUNCTIONS[:1])
+    assert run(repo, capsys) == (1, [
+        "op/unsorted/tTestCaptain.cpp:2: empty-body: FUNCTION 0x00401020 (scalar deleting "
+        "destructor) sits on an empty destructor the stack does not claim exact, and is not "
+        "itself exact under a MATCH-ONLY comment: the body may stand in for the class's real "
+        "destructor"])
 
 
 # --- fragment-claim --------------------------------------------------------------------------

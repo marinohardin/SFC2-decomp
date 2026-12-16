@@ -215,6 +215,7 @@ if [ "$dry" = 0 ]; then
     fi
 fi
 [ -f "$state/queue.json" ] || python3 harness/queue.py build || exit 2
+python3 -m harness.lib.repeats reset  # a new run hands stopped addresses out again
 # The symbol table the stand-in check reads (harness/lib/symtab.py), written again at every
 # start, so a merge into the lane between runs is in it: one full verify, cheap once the caches
 # are warm.
@@ -308,7 +309,7 @@ while :; do
     targets=$(py targets "$entry")
     tag="$state/attempts/$addr-$(date +%Y%m%dT%H%M%S)"
     head0=$(git rev-parse HEAD)
-    periodic=0 scope=auto
+    periodic=0 scope=auto wtfail=0
     msnap="$tag.matched.before"; cp "$HARNESS_MATCHED_SET" "$msnap"
     harness/build-and-verify.sh "$addr" --json > "$tag.before.json" 2>&1
     before=$(py claim "$entry" "$tag.before.json")
@@ -517,6 +518,12 @@ while :; do
     # A session stopped by its time box is logged as a timeout unless it left an exact match;
     # what it improved is still committed above, and the scores say how far it got.
     outcome=$(py outcome "$outcome" "$rc" "$entry")
+    # The same whole-tree failure twice in this run stops the address (harness/lib/repeats.py):
+    # logged as `repeated`, not counted, so it is neither revisited nor escalated.
+    if [ "$wtfail" = 1 ] && [ "$(python3 -m harness.lib.repeats note "$entry" "$tag.wholetree.txt" "$model")" = stopped ]; then
+        outcome=repeated
+        echo "INFO  $addr: the same whole-tree failure twice; stopped for this run and listed in this lane's wholetree_repeats.tsv"
+    fi
     if [ "$dry" = 0 ] && [ "$outcome" != exact ]; then
         python3 -m harness.lib.notes write "$entry" "$outcome" "$before" "$after" \
             "$tag.claude.json" "$tag.after.json" "$now" > /dev/null \

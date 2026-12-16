@@ -4,7 +4,9 @@ import importlib.util
 import io
 import json
 import os
+import subprocess
 import sys
+import types
 
 import pytest
 
@@ -209,7 +211,7 @@ def lint_env_runner(envs):
     return run
 
 
-def test_the_lint_reads_the_callers_exact_addresses_as_recorded_exact(monkeypatch, tmp_path):
+def test_the_lint_reads_the_callers_measured_scores_as_recorded(monkeypatch, tmp_path):
     committed = {'version': 1, 'functions': {
         '0x00401000': {'name': 'FUN_00401000', 'score': 40.0, 'exact': False},
         '0x00402000': {'name': 'FUN_00402000', 'score': 100.0, 'exact': True}}}
@@ -219,16 +221,17 @@ def test_the_lint_reads_the_callers_exact_addresses_as_recorded_exact(monkeypatc
     monkeypatch.setattr(paths, 'STATE', str(tmp_path / 'state'))
     envs = []
     assert wholetree.check(lint_env_runner(envs), {},
-                           exact=['0x00401000', '0x00403000']) == (True, '')
+                           scores={'0x00401000': (100.0, True), '0x00403000': (65.16, False),
+                                   '0x00402000': (100.0, True)}) == (True, '')
     seen = json.loads(open(envs[0]['HARNESS_MATCHED_SET']).read())['functions']
     assert seen == {
         '0x00401000': {'name': 'FUN_00401000', 'score': 100.0, 'exact': True},
         '0x00402000': {'name': 'FUN_00402000', 'score': 100.0, 'exact': True},
-        '0x00403000': {'score': 100.0, 'exact': True}}
+        '0x00403000': {'score': 65.16, 'exact': False}}
     assert json.loads(matched.read_text()) == committed
 
 
-def test_without_exact_addresses_the_lint_reads_the_matched_set_as_it_is(monkeypatch, tmp_path):
+def test_without_scores_the_lint_reads_the_matched_set_as_it_is(monkeypatch, tmp_path):
     monkeypatch.setattr(paths, 'STATE', str(tmp_path / 'state'))
     envs = []
     assert wholetree.check(lint_env_runner(envs), {}) == (True, '')
@@ -236,12 +239,12 @@ def test_without_exact_addresses_the_lint_reads_the_matched_set_as_it_is(monkeyp
     assert not (tmp_path / 'state' / 'wholetree-lint-matched.json').exists()
 
 
-def test_the_stop_hook_tells_the_tree_checks_its_own_addresses_that_are_exact_now(
+def test_the_stop_hook_tells_the_tree_checks_the_scores_its_verify_run_measured(
         monkeypatch, tmp_path, capsys):
     seen = []
 
-    def whole(told=(), exact=()):
-        seen.append(list(exact))
+    def whole(told=(), scores=None):
+        seen.append(dict(scores))
         return True, ''
     hook, _ = run_stop_hook(monkeypatch, tmp_path, 0, whole,
                             result=dict(address='0x006fc690', score=100.0, exact=True))
@@ -249,7 +252,128 @@ def test_the_stop_hook_tells_the_tree_checks_its_own_addresses_that_are_exact_no
     assert 'is now exact' in json.loads(capsys.readouterr().out)['systemMessage']
     hook, _ = run_stop_hook(monkeypatch, tmp_path, 0, whole)
     hook.main()
-    assert seen == [['0x006fc690'], []]
+    assert seen == [{'0x006fc690': (100.0, True)}, {'0x006fc690': (90.0, False)}]
+
+
+def test_the_stop_hook_tells_the_tree_checks_every_target_of_a_group(monkeypatch, tmp_path,
+                                                                     capsys):
+    seen = []
+
+    def whole(told=(), scores=None):
+        seen.append(dict(scores))
+        return True, ''
+    hook, claim = run_stop_hook(monkeypatch, tmp_path, 0, whole)
+    claim.write_text(json.dumps(dict(address='0x006fc690', baseline_score=80.0,
+                                     baseline_exact=False, max_blocks=3, blocks=0,
+                                     targets=['0x006fc690', '0x006fc6b0'])))
+    verify = dict(exit=0, lines=[], results=[
+        dict(address='0x006fc690', score=90.0, exact=False),
+        dict(address='0x006fc6b0', score=100.0, exact=True)])
+
+    class P:
+        stdout = json.dumps(verify)
+    monkeypatch.setattr(hook, 'subprocess', types.SimpleNamespace(run=lambda *a, **k: P))
+    hook.main()
+    assert seen == [{'0x006fc690': (90.0, False), '0x006fc6b0': (100.0, True)}]
+
+
+def test_the_scores_leave_out_what_the_run_could_not_score():
+    hook = load_stop_hook()
+    verify = dict(results=[
+        dict(address='0x0055f602', score=100.0, exact=True),
+        dict(address='0x55f61e', score=65.16, exact=False),
+        dict(address='0x00401000', error='no symbol', score=0.0),
+        dict(address='0x00402000', error='relocation', relocs=[], score=97.5, exact=False)])
+    assert hook.scores_now(verify) == {'0x0055f602': (100.0, True),
+                                       '0x0055f61e': (65.16, False),
+                                       '0x00402000': (97.5, False)}
+    assert hook.scores_now(None) == {}
+
+
+# --- the Stop hook's whole-tree lint, end to end ---------------------------------------------
+# The hook's verify run is faked; the lint is the real tools/lint_claims.py, run on an invented
+# tree with the matched-set copy the hook's scores produce.
+
+DTOR_SOURCE = """// HYPOTHESIS: the original stores no vftable before the member destructors.
+// FUNCTION: STARFLEETOP 0x0055f602
+// FUNCTION: STARFLEETOP 0x0055f61e
+tTestMessage::~tTestMessage()
+{
+}
+"""
+
+
+def _dtor_tree(tmp_path):
+    op = tmp_path / 'tree' / 'op' / 'unsorted'
+    op.mkdir(parents=True)
+    (op / 'tTestMessage.cpp').write_text(DTOR_SOURCE)
+    res = tmp_path / 'tree' / 'analysis' / 'results'
+    res.mkdir(parents=True)
+    # The lane's matched set before the session: neither address is recorded yet.
+    (res / 'matched_set.json').write_text(json.dumps({'version': 1, 'functions': {}}))
+    (res / 'boundary_errors.tsv').write_text('address\tname\tpart_of\tkind\tnote\n')
+    (res / 'lint_baseline.tsv').write_text('check\tpath\taddress\treason\n')
+    exports = tmp_path / 'tree' / 'ghidra' / 'exports'
+    exports.mkdir(parents=True)
+    (exports / 'functions.csv').write_text(
+        'address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,headers,'
+        'is_library,library,kind,tags\n'
+        '0055f602,28,tTestMessage::scalar_deleting_destructor,,,default,,,,0,,function,\n'
+        '0055f61e,70,tTestMessage::~tTestMessage,,,default,,,,0,,function,\n')
+    return tmp_path / 'tree'
+
+
+def _hook_with_real_lint(monkeypatch, tmp_path, dtor_score):
+    tree = _dtor_tree(tmp_path)
+    monkeypatch.setattr(paths, 'MATCHED_SET', str(tree / 'analysis/results/matched_set.json'))
+    base = fake()
+
+    def run(argv, env=None, timeout=None):
+        if argv[1].endswith('lint_claims.py'):
+            argv = argv + ['--repo', str(tree), '--exe', str(tree / 'no-such.exe')]
+            return wholetree.run_command(argv, env, timeout)
+        return base(argv, env, timeout)
+    real_check = wholetree.check
+
+    def whole(told=(), scores=None):
+        return real_check(run, {}, told=told, scope='scoped', scores=scores)
+    real_run = subprocess.run
+    claim = dict(address='0x0055f602', baseline_score=0.0, baseline_exact=False, max_blocks=3,
+                 blocks=0, partners=['0x0055f61e'])
+    hook, claim_path = run_stop_hook(monkeypatch, tmp_path, 0, whole,
+                                     result=dict(address='0x0055f602', score=100.0, exact=True))
+    claim_path.write_text(json.dumps(claim))
+    verify = dict(exit=0, lines=[], results=[
+        dict(address='0x0055f602', score=100.0, exact=True),
+        dict(address='0x0055f61e', score=dtor_score, exact=False)])
+
+    class P:
+        stdout = json.dumps(verify)
+    # The hook's own verify run is faked; the lint's subprocess stays real.
+    monkeypatch.setattr(subprocess, 'run', real_run)
+    monkeypatch.setattr(hook, 'subprocess', types.SimpleNamespace(run=lambda *a, **k: P))
+    return hook
+
+
+def test_the_stop_hook_lets_a_near_destructor_under_an_exact_deleting_one_stand(
+        monkeypatch, tmp_path, capsys):
+    hook = _hook_with_real_lint(monkeypatch, tmp_path, 65.16)
+    hook.main()
+    out = json.loads(capsys.readouterr().out)
+    assert 'decision' not in out
+    assert 'is now exact' in out['systemMessage']
+
+
+def test_the_stop_hook_refuses_the_destructor_at_30_percent(monkeypatch, tmp_path, capsys):
+    hook = _hook_with_real_lint(monkeypatch, tmp_path, 30.0)
+    hook.main()
+    out = json.loads(capsys.readouterr().out)
+    assert out['decision'] == 'block'
+    assert 'lint (tools/lint_claims.py) failed:\n' in out['reason']
+    assert ('  op/unsorted/tTestMessage.cpp:2: empty-body: FUNCTION 0x0055f602 (scalar deleting '
+            'destructor) sits on an empty destructor') in out['reason']
+    assert ('  op/unsorted/tTestMessage.cpp:3: empty-body: FUNCTION 0x0055f61e claims an empty '
+            'body and is not exact') in out['reason']
 
 
 def test_the_stop_hook_does_not_run_the_tree_checks_once_refusals_are_used_up(monkeypatch,

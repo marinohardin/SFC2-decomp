@@ -555,6 +555,33 @@ out of it is a failure that names it, the ones after it reported as not run. Wit
 cache the `--all` alone is a full build (189 s here), so run the loop's start once before
 sessions.
 
+### Repeated whole-tree failures
+
+A round the whole-tree checks refuse is counted as `failed`, so the stop rule hands the address
+out again at its next tier. When the failure is one no session can fix from its own function (a
+rule that refuses every legal form), each try meets the same errors: one address was retried 13
+times this way in one wave. So `loop.sh` notes every such failure (`lib/repeats.py`, `note`):
+the report's lines, normalised (hexadecimal addresses and other numbers blanked, so another line
+number or score is the same error; lines sorted and deduplicated), are kept per address in
+`$HARNESS_STATE/wholetree_failures.tsv`. When an address fails a second time in the run with the
+same normalised errors:
+
+- it is stopped for the rest of the run: `queue.py next` skips it as it skips a difficult one;
+- the round is logged as `repeated`, which the stop rule does not count, so the address is
+  neither put on the revisit list nor given a costlier model;
+- it is listed once in the lane's `wholetree_repeats.tsv`, beside `difficult_functions.tsv`
+  (address, name, failures, last model, when, the errors' signature and the first error line),
+  for a person: the fix is in the rule or the tree, not in another session.
+
+The run's file is emptied when `loop.sh` starts, so the next run hands a stopped address out
+again (after the fix); the lane's list is not, and is cleared by hand. A failure with different
+errors, or the same errors at another address, does not stop anything. A session with several
+small targets (`lib/multi.py`) is noted for each target, and a target stopped this way has its
+row logged as `repeated`. The stop does not tell a rule no session can satisfy from a mistake
+the session made twice: a weaker model that repeats its own error is stopped too, rather than
+escalated, and shows up in the lane's list like any other. The run's file belongs to one loop:
+two loops sharing one `HARNESS_STATE` would clear each other's stops at start.
+
 ### Scoped round checks
 
 A full check rescores every claimed function. Measured over 159 committed rounds of one grind

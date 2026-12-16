@@ -27,9 +27,17 @@ empty-body
       stack that is not a deleting destructor, judged by the rule above); or the deleting
       destructor is exact and a `// MATCH-ONLY:` comment directly above the stack says why the
       empty definition is the class's (its destructor implicit, or folded with a base's:
-      CONVENTIONS §4.1, "a compiler-generated member written out"). A stack of deleting
-      destructors alone on an empty destructor with neither is a break: the body may stand in
-      for a destructor the original wrote elsewhere, with code (the case of `~tCountMap()` and
+      CONVENTIONS §4.1, "a compiler-generated member written out"); or the destructor's claim is
+      not exact but stands under an exact deleting destructor: a deleting destructor claimed in
+      the stack is exact, the destructor's own claim scores at least 50% (DTOR_MIN_SCORE), and a
+      `// HYPOTHESIS:` comment directly above the stack says what differs. The exact deleting
+      destructor calls this destructor, so the empty body is the one the original compiled from;
+      the difference is in code VC6 generates around it (a vftable store, a member's destructor),
+      and leaving the destructor unclaimed is refused by the whole-tree check, since the body
+      carries the original's symbol. Under 50%, without the comment, or with no exact deleting
+      destructor, it is a break like any other empty body that is not exact. A stack of deleting
+      destructors alone on an empty destructor with none of these is a break: the body may stand
+      in for a destructor the original wrote elsewhere, with code (the case of `~tCountMap()` and
       0x004361cb), and an exact score alone cannot tell, since a scalar deleting destructor
       calls the destructor out of line. Not exact, it is the case of the empty explicit
       specializations on 0x0057ab52 and 0x0057ab6f.
@@ -130,6 +138,9 @@ MODULE = 'STARFLEETOP'
 # a compiler-generated function claimed by name. It claims its address like any other.
 ANNOTATION = re.compile(r'^\s*//\s*(FUNCTION|STUB):\s*(\w+)\s+0x([0-9A-Fa-f]{1,8})(?:\s+([?_]\S*))?\s*$')
 MATCH_ONLY = re.compile(r'//\s*MATCH-ONLY:\s*\S')
+HYPOTHESIS = re.compile(r'//\s*HYPOTHESIS:\s*\S')
+# The least score a non-exact empty destructor needs to stand under an exact deleting destructor.
+DTOR_MIN_SCORE = 50.0
 SOURCE_EXTS = ('.cpp', '.c')
 HEADER_EXTS = ('.h', '.inl')
 ROOT_TABLES = ('UNITS.tsv', 'manifest.tsv')
@@ -167,8 +178,8 @@ class Break:
 
 class Stack:
     """The annotations stacked on one definition, and what follows them."""
-    __slots__ = ('anns', 'first_line', 'def_line', 'body', 'header', 'match_only', 'span',
-                 'generated')
+    __slots__ = ('anns', 'first_line', 'def_line', 'body', 'header', 'match_only', 'hypothesis',
+                 'span', 'generated')
 
     def __init__(self, anns, first_line):
         self.anns = anns              # [(kind, address, line)]
@@ -177,6 +188,7 @@ class Stack:
         self.body = None              # None: no body (`;`); else the body's code, comments blanked
         self.header = ''              # the definition's code before its body
         self.match_only = False       # a MATCH-ONLY: comment directly above the stack
+        self.hypothesis = False       # a HYPOTHESIS: comment directly above the stack
         self.span = None              # (offset of the body's first character, offset of its `}`)
         self.generated = None         # the decorated symbol of a symbol-form annotation
 
@@ -275,7 +287,9 @@ def read_stacks(text):
                                       and not code_lines[n - 1].strip()):
             cur = None
     for s in stacks:
-        s.match_only = any(MATCH_ONLY.search(c) for c in comment_block_above(lines, s.first_line))
+        above = comment_block_above(lines, s.first_line)
+        s.match_only = any(MATCH_ONLY.search(c) for c in above)
+        s.hypothesis = any(HYPOTHESIS.search(c) for c in above)
         if s.generated:
             continue
         last = s.anns[-1][2]
@@ -418,6 +432,13 @@ class Evidence:
     def exact(self, address):
         return bool((self.matched.get(address) or {}).get('exact'))
 
+    def score(self, address):
+        """The recorded score of `address`, or 0.0 when it has none."""
+        try:
+            return float((self.matched.get(address) or {}).get('score') or 0.0)
+        except (TypeError, ValueError):
+            return 0.0
+
     def container(self, address):
         """The functions.csv row that holds `address` strictly inside it, or None."""
         i = bisect.bisect_left(self.rows, (address, -1)) - 1
@@ -443,14 +464,25 @@ def check_empty(rel, stack, ev):
     dtor = is_destructor(stack.header)
     own = [(k, a, n) for k, a, n in stack.anns if not (dtor and ev.kind(a))]
     dels = [(k, a, n) for k, a, n in stack.anns if dtor and ev.kind(a)]
+    # A non-exact destructor under an exact deleting destructor, with its HYPOTHESIS: the docstring.
+    under_exact = (dtor and stack.hypothesis and any(ev.exact(a) for _, a, _ in dels))
+    stands = [(k, a, n) for k, a, n in own
+              if under_exact and k == 'FUNCTION' and not ev.exact(a)
+              and ev.score(a) >= DTOR_MIN_SCORE]
+    hint = ''
+    if dtor and any(ev.exact(a) for _, a, _ in dels):
+        hint = (f'; under an exact deleting destructor a destructor stands from '
+                f'{DTOR_MIN_SCORE:g}% with a // HYPOTHESIS: line directly above the stack '
+                'saying what differs')
     for kind, a, n in own:
-        if not ev.exact(a):
+        if not ev.exact(a) and (kind, a, n) not in stands:
             out.append(Break('empty-body', rel, n, hx(a),
                              f'{kind} {hx(a)} claims an empty body and is not exact: an empty '
-                             'body is allowed only where it compiles to the original\'s bytes'))
+                             'body is allowed only where it compiles to the original\'s bytes'
+                             + hint))
     if dels and not any(ev.exact(a) for _, a, _ in own):
         for kind, a, n in dels:
-            if stack.match_only and ev.exact(a):
+            if (stack.match_only or stands) and ev.exact(a):
                 continue
             out.append(Break('empty-body', rel, n, hx(a),
                              f'{kind} {hx(a)} ({ev.kind(a)} deleting destructor) sits on an empty '

@@ -45,7 +45,7 @@ import time
 # Replace this script's own directory with the repository root: as harness/ on sys.path, this
 # file would shadow the stdlib queue module.
 sys.path[0] = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-from harness.lib import clean, coff, funcs, matched, multi, nearmiss, pairs, paths, source, workqueue  # noqa: E402
+from harness.lib import clean, coff, funcs, matched, multi, nearmiss, pairs, paths, repeats, source, workqueue  # noqa: E402
 
 
 def _last_commit_with(ref, rel):
@@ -276,6 +276,10 @@ def main(argv):
                 group, 'partners') else []
             return workqueue.acquire_group(paths.CLAIMS, a, partners, owner, pid)
         exact = {f'0x{int(k, 16):08x}' for k, v in ms['functions'].items() if v.get('exact')}
+        # An address stopped for this run after the same whole-tree failure twice (repeats.py)
+        # is skipped like a difficult one, without listing it there.
+        difficult = difficult + [{'address': a}
+                                 for a in sorted(repeats.stopped(paths.WHOLETREE_FAILURES))]
         e = workqueue.next_entry(q, attempts, difficult, tiers, grant, revisit, take_revisit,
                                  labels, ended, pair_of if resolver else None, exact, parked)
         for entry, why in parked:

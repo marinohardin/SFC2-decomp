@@ -25,7 +25,8 @@ DIFFICULT_FIELDS = ['address', 'name', 'attempts', 'last_model', 'best_score', '
 # them unless told to take them (loop.sh --revisit). `listed` is when the run ended: a revisit
 # run counts only attempts after it.
 REVISIT_FIELDS = ['address', 'name', 'best_score', 'attempts', 'last_model', 'listed', 'note']
-# Outcomes that count as attempts. A usage-limit stop, a harness error or a dry run does not.
+# Outcomes that count as attempts. A usage-limit stop, a harness error, a dry run or a round
+# stopped as a repeated whole-tree failure (`repeated`, harness/lib/repeats.py) does not.
 COUNTED = {'failed', 'improved', 'exact', 'no-change', 'tampered', 'timeout'}
 LARGE_BYTES = 4096  # about 1,000 instructions; such functions go to the end of the queue
 SOLVED_SAMPLE = 200
