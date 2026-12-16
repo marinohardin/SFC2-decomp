@@ -2358,7 +2358,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00441f61	function	fn_00441f61	tNetMsg_kClearPreviousStoresTrigger				vtable
 0x00441f67	function	tNetMsg_kRemoveItemFromStores::~tNetMsg_kRemoveItemFromStores	tNetMsg_kRemoveItemFromStores	?fn_00441f67@tNetMsg_kRemoveItemFromStores@@QAEXHHH@Z	claim		rtti
 0x00441ff0	function	tNetMsg_kAddItemToStores::~tNetMsg_kAddItemToStores	tNetMsg_kAddItemToStores	?fn_00441ff0@tNetMsg_kAddItemToStores@@QAEXHHH@Z	claim		rtti
-0x00442079	function	tNetMsg_kSetItemInStores::~tNetMsg_kSetItemInStores	tNetMsg_kSetItemInStores				rtti
+0x00442079	function	tNetMsg_kSetItemInStores::~tNetMsg_kSetItemInStores	tNetMsg_kSetItemInStores	?fn_00442079@tNetMsg_kSetItemInStores@@QAEXHHH@Z	claim		rtti
 0x00442102	function	tNetMsg_kGetItemAmountFromStores::~tNetMsg_kGetItemAmountFromStores	tNetMsg_kGetItemAmountFromStores				rtti
 0x00442185	function	tNetMsg_kGetItemAmountFromStores::~tNetMsg_kGetItemAmountFromStores	tNetMsg_kGetItemAmountFromStores				rtti
 0x00442208	function	tNetMsg_kGetItemAmountFromStoresAtMark::~tNetMsg_kGetItemAmountFromStoresAtMark	tNetMsg_kGetItemAmountFromStoresAtMark				rtti
@@ -2381,7 +2381,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004428a8	function	fn_004428a8					none
 0x00442913	function	fn_00442913		?fn_00442913@tNetMsg_kRemoveItemFromStores@@QAEXHHH@Z	add		none
 0x004429a1	function	fn_004429a1		?fn_004429a1@tNetMsg_kAddItemToStores@@QAEXHHH@Z	add		none
-0x00442a2d	function	fn_00442a2d		?fn_00442a2d@fn_00442a2d_Object@@QAEXJJJ@Z	claim		none
+0x00442a2d	function	fn_00442a2d		?fn_00442a2d@tNetMsg_kSetItemInStores@@QAEXJJJ@Z	claim		none
 0x00442a5f	function	fn_00442a5f					none
 0x00442a96	function	fn_00442a96					none
 0x00442acd	function	fn_00442acd	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	?fn_00442acd@tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT@@QAEXHHHH_N@Z	claim		none

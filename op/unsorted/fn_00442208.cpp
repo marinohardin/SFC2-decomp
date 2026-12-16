@@ -1,4 +1,5 @@
 #include "unsorted/tNetMsg_kClearPreviousStoresTrigger.h"
+#include "unsorted/tNetMsg_kSetItemInStores.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
 extern tEntityMgr g_008e1060;
@@ -17,22 +18,6 @@ public:
 	long field_0x480;
 };
 
-// HYPOTHESIS: the symbol table gives 0x00442a2d and its two callees no class.
-class fn_00442a2d_Object
-{
-public:
-	// HYPOTHESIS: three ints; only the third is written here.
-	struct Data
-	{
-		long field_0x0;
-		long field_0x4;
-		long field_0x8;
-	};
-
-	void fn_0044282e( long a, long b, Data *data, int c );
-	void fn_004428a8( Data *data, int b );
-	void fn_00442a2d( long a, long b, long c );
-};
 
 // FUNCTION: STARFLEETOP 0x004422a5
 void tNetMsg_kClearPreviousStoresTrigger::fn_004422a5( int a, int b )
@@ -61,7 +46,7 @@ void fn_0044255f_Object::fn_0044255f( long a )
 }
 
 // FUNCTION: STARFLEETOP 0x00442a2d
-void fn_00442a2d_Object::fn_00442a2d( long a, long b, long c )
+void tNetMsg_kSetItemInStores::fn_00442a2d( long a, long b, long c )
 {
 	Data data;
 	fn_0044282e( a, b, &data, 0 );
