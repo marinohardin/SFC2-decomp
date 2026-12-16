@@ -10,3 +10,9 @@ tHitNRunBtn::tHitNRunBtn()
 {
 	field_184 = 4;
 }
+
+// FUNCTION: STARFLEETOP 0x004d6aaa
+// FUNCTION: STARFLEETOP 0x004d6ac6
+tHitNRunBtn::~tHitNRunBtn()
+{
+}

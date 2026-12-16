@@ -6375,8 +6375,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d69ed	function	fn_004d69ed	tRepairBtn				vtable
 0x004d6a4f	function	fn_004d6a4f		?fn_004d6a4f@@YAPAVtHitNRunBtn@@XZ	claim		none
 0x004d6a84	function	tHitNRunBtn::tHitNRunBtn	tHitNRunBtn	??0tHitNRunBtn@@QAE@XZ	claim		rtti
-0x004d6aaa	function	tHitNRunBtn::scalar_deleting_destructor	tHitNRunBtn				rtti
-0x004d6ac6	function	tHitNRunBtn::~tHitNRunBtn	tHitNRunBtn				rtti
+0x004d6aaa	function	tHitNRunBtn::scalar_deleting_destructor	tHitNRunBtn	??_GtHitNRunBtn@@UAEPAXI@Z	claim		rtti
+0x004d6ac6	function	tHitNRunBtn::~tHitNRunBtn	tHitNRunBtn	??1tHitNRunBtn@@UAE@XZ	claim		rtti
 0x004d6adb	function	fn_004d6adb	tHitNRunBtn				vtable
 0x004d6b3d	function	fn_004d6b3d	tFlashShuttle				vtable
 0x004d6b70	function	fn_004d6b70	tFlashShuttle				vtable
