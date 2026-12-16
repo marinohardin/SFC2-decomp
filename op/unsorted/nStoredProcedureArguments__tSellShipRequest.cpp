@@ -1,5 +1,8 @@
 #include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/tSupplyDockInfo.h"
 
 namespace nStoredProcedureArguments
 {
@@ -22,6 +25,22 @@ tSellShipRequest::tSellShipRequest( tSmartPtr<nSwitch::tAddress> replyAddress, i
 	// HYPOTHESIS: the original stores -1 here before it copies the tIDs, as an initializer of
 	// a 32-bit member at +0x18; the header still declares it as bytes for fn_0055e613.
 	*reinterpret_cast<int32*>( m_18 ) = -1;
+}
+
+// FUNCTION: STARFLEETOP 0x0055a089
+void tSellShipRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+
+	// HYPOTHESIS: 0x0055977b and 0x0055a236 write the maps here, though the symbol table types
+	// them on tInput; the casts only name those symbols.
+	fn_0055a236(
+		fn_0055977b(
+			fn_0055977b(
+				reinterpret_cast<nDataStore::tInput&>( output << *reinterpret_cast<const int32u*>( m_18 ) << m_1c << m_2c ),
+				const_cast<std::map< std::string, double >*>( &m_3c ) ),
+			const_cast<std::map< std::string, double >*>( &m_50 ) ),
+		const_cast<std::map< std::string, float >*>( &m_64 ) );
 }
 
 };

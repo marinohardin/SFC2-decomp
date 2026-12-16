@@ -10483,7 +10483,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00559e17	function	nStoredProcedureArguments::tSellShipRequest::~tSellShipRequest	nStoredProcedureArguments::tSellShipRequest	??1tSellShipRequest@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x00559e7f	function	nStoredProcedureArguments::tSellShipRequest::tSellShipRequest	nStoredProcedureArguments::tSellShipRequest	??0tSellShipRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@JABVtID@nDatabase@@1@Z	claim		rtti
 0x00559f6e	function	nStoredProcedureArguments::tSellShipRequest::tSellShipRequest	nStoredProcedureArguments::tSellShipRequest				rtti
-0x0055a089	function	fn_0055a089	nStoredProcedureArguments::tSellShipRequest				vtable
+0x0055a089	function	fn_0055a089	nStoredProcedureArguments::tSellShipRequest	?StreamOut@tSellShipRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0055a0e1	function	fn_0055a0e1	nStoredProcedureArguments::tSellShipRequest				vtable
 0x0055a13a	function	tTradeInRates::fGetRate	tTradeInRates	?fGetRate@tTradeInRates@@QAENABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		claim
 0x0055a18e	function	tShipRepairRates::fGetRate	tShipRepairRates	?fGetRate@tShipRepairRates@@QAENPAUfShipRepairRateNode@@@Z	claim		claim
