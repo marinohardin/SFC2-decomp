@@ -13636,8 +13636,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d0933	function	tVerification::tVerification	tVerification				rtti
 0x005d0988	thunk	fn_005d0988					none
 0x005d098d	function	tVerification::~tVerification	tVerification	??1tVerification@@UAE@XZ	callers		rtti
-0x005d09d7	function	fn_005d09d7	tVerification				vtable
-0x005d09e9	function	fn_005d09e9	tVerification				vtable
+0x005d09d7	function	fn_005d09d7	tVerification	?StreamOut@tVerification@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x005d09e9	function	fn_005d09e9	tVerification	?StreamIn@tVerification@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x005d09fb	function	fn_005d09fb					none
 0x005d0aab	function	fn_005d0aab					none
 0x005d0bac	function	fn_005d0bac					none
@@ -13649,8 +13649,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d0ed5	function	fn_005d0ed5					none
 0x005d0f7f	function	fn_005d0f7f					none
 0x005d0fb7	function	fn_005d0fb7					none
-0x005d1101	function	fn_005d1101					none
-0x005d115f	function	fn_005d115f					none
+0x005d1101	function	fn_005d1101		?fn_005d1101@@YAXAAVtOutput@nDataStore@@ABV?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@@Z	add		none
+0x005d115f	function	fn_005d115f		?fn_005d115f@@YAXAAVtInput@nDataStore@@AAV?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@@Z	add		none
 0x005d11f8	function	fn_005d11f8					none
 0x005d12bc	function	tMemberCallback<nAsyncInfoProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncInfoProcedures::tInitialize,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncInfoProcedures::tInitialize,nDataStore::tBuffer_const*>				rtti
 0x005d1353	function	nAsyncInfoProcedures::tInitialize::scalar_deleting_destructor	nAsyncInfoProcedures::tInitialize	??_GtInitialize@nAsyncInfoProcedures@@UAEPAXI@Z	claim		rtti

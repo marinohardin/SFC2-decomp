@@ -10,3 +10,15 @@
 tVerification::~tVerification()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x005d09d7
+void tVerification::StreamOut( nDataStore::tOutput& output ) const
+{
+	fn_005d1101( output, field_0c );
+}
+
+// FUNCTION: STARFLEETOP 0x005d09e9
+void tVerification::StreamIn( nDataStore::tInput& input )
+{
+	fn_005d115f( input, field_0c );
+}
