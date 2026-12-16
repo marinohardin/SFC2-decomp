@@ -6,6 +6,8 @@
 
 #include "unsorted/tFx_Base.h"
 
+class tView3D;
+
 // The factory 0x004ee92f allocates 0x40 bytes and calls the constructor 0x004ee046, which takes
 // no argument: it builds the tFx_Base base, stores vftable 0x007a9930 and sets base members.
 // The vftable overrides slots 1 (the destructor: 0x004ee0c6 stores the vftable and calls
@@ -23,6 +25,9 @@ public:
 	virtual bool vfunction9();
 	virtual void vfunction11();
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
+	// HYPOTHESIS: the types (0x004ee864 passes the matrix at 0x0092f5b8, the view and the points
+	// at +0x20 and +0x2c by value)
+	void fn_004ee0d1(const tMatrix &m, tView3D *view, tPoint3 p, tPoint3 p2);
 
 	tPoint3		field_20;
 	tPoint3		field_2c;

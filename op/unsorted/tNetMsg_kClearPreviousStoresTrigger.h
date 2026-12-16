@@ -11,6 +11,10 @@
 struct tNetMsg_kClearPreviousStoresTrigger: public tNetMsg
 {
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+	// HYPOTHESIS: the symbol table calls 0x004422a5 the destructor, but it takes two arguments;
+	// like tNetMsg_kDamageORHealSystem::fn_00442eb5 it runs locally or sends the message on.
+	void fn_004422a5( int a, int b );
+	void fn_004423ac( int a, int b );
 
 	int field_0x4;
 	int field_0x8;

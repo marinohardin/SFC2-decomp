@@ -79,9 +79,11 @@ class tEntity_HellboreBlast : public tEntity
 public:
 	tEntity_HellboreBlast( tID aTarget, int aValue );
 	virtual ~tEntity_HellboreBlast();
+	virtual void vfunction3();
 	virtual void vfunction5();
 	virtual int vfunction18();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
+	virtual void vfunction22(unsigned aIndex, void *aRecord);
 
 	// fn_0041089e, which places the entity at a point, is tEntity's: it writes only tEntity's
 	// fCurrPos and fLastPos, and the tractor beam and the way point marker call the same
@@ -107,10 +109,16 @@ class tEntity_DriftingSeeker : public tEntity_Seeker
 {
 public:
 	tEntity_DriftingSeeker();
+	virtual void vfunction11(tSFCStream &s, int32u mode);
 	// HYPOTHESIS: the entity kind, as in tEntity_Seeker; the drifting seeker answers 0xe.
 	virtual int vfunction18();
+	virtual void vfunction22(unsigned aIndex, void *aRecord);
+	// Slot 71, the first this class adds (0x004205ad).
+	virtual void vfunction72();
 
-	char field_0x288[0x290 - 0x288];
+	// HYPOTHESIS: two floats; slot 71 scales them into the Z and Y turn angles (0x004205ad).
+	float field_0x288;
+	float field_0x28c;
 };
 
 typedef char tEntity_DriftingSeeker_size_is_0x290[ sizeof( tEntity_DriftingSeeker ) == 0x290 ? 1 : -1 ];

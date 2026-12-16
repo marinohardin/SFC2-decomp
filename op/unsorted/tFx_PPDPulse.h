@@ -19,8 +19,7 @@ public:
 	virtual void vfunction16();	// HYPOTHESIS: the signature
 	virtual void vfunction17();	// HYPOTHESIS: the signature
 
-	long	field_20;	// HYPOTHESIS: the type
-	long	field_24;	// HYPOTHESIS: the type
+	double	field_20;	// HYPOTHESIS: a time (the constructor stores the clock at 0x0090bef0 here)
 	tPoint3	field_28;
 	tPoint3	field_34;
 	float	field_40;

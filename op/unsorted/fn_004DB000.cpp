@@ -1,6 +1,8 @@
 #include "unsorted/tWeaponMgr__tWeaponCreator.h"
 #include "unsorted/tDroneRack.h"
 
+extern long g_0083bb28;
+
 // FUNCTION: STARFLEETOP 0x004db65f
 void tDroneRack::vfunction100()
 {
@@ -10,6 +12,19 @@ void tDroneRack::vfunction100()
 	do {
 		*reload++ = field_4b4;
 	} while (--count);
+}
+
+// FUNCTION: STARFLEETOP 0x004db680
+void tDroneRack::vfunction102()
+{
+	if (field_47c - g_0083bb28 > vfunction106())
+	{
+		// MATCH-ONLY: the local makes the global load before it is added to the count.
+		int loaded = vfunction106();
+		field_47c = g_0083bb28 + loaded;
+	}
+	for (int i = vfunction106(); i < 4; i++)
+		field_484[i] = field_4b4;
 }
 
 // FUNCTION: STARFLEETOP 0x004db81c

@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tFx_PPDWave.cpp
-// Functions: 0x00502b35 to 0x00502eb6, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tFx_PPDWave.h"
+
+void fn_00502b0a();
+extern float g_0092f61c;
+
+// FUNCTION: STARFLEETOP 0x00502b35
+tFx_PPDWave::tFx_PPDWave()
+{
+	field_0e = 1;
+	fn_00502b0a();
+	field_20 = g_0092f61c;
+	field_24.mSet(0.0f, 0.0f, 0.0f);
+	field_30.mSet(0.0f, 0.0f, 0.0f);
+	field_3c = 0.0f;
+	field_44 = 1;
+}

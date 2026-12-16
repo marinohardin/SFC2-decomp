@@ -6,7 +6,7 @@
 extern const float g_007aa2c0;
 
 #include "unsorted/tFx_Fissure.h"
-// The class is in unsorted/tFx_Fissure.h; empty lines keep the line numbers.
+#include "unsorted/tFx_Corpses.h"
 void fn_004f3be2();		// unsorted/fn_004F36FA.cpp: loads the rift texture once
 
 // FUNCTION: STARFLEETOP 0x004f3c0d
@@ -17,7 +17,14 @@ tFx_Fissure::tFx_Fissure()
 	fn_004f3be2();
 }
 
-
+// Folded: tFx_ProximityDetonation, tFx_Pulsar, tFx_Shockwave and others share this body.
+// FUNCTION: STARFLEETOP 0x004f3c55
+void tFx_Corpses::vfunction12(const tPoint3 &aPoint1, const tPoint3 &aPoint2, float aValue)
+{
+	vfunction5();
+	field_20 = aPoint1;
+	field_2c = aValue;
+}
 
 
 // FUNCTION: STARFLEETOP 0x004f3c7d

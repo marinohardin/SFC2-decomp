@@ -11,11 +11,13 @@
 // tAIWeaponOfficer's one-type constructor (0x00513d82) and stores its two vftables; it adds no
 // member (RTTI's estimate, 1024 bytes, is tAIWeaponOfficer's). Its override of tAIOfficer's slot 5
 // (0x005123a2) takes three arguments (an int *, a byte and an int) and calls tAIWeaponOfficer's;
-// tAIOfficer declares that slot without arguments, so the override is not declared here yet.
+// tAIOfficer declares that slot without arguments, so it is declared as the base declares its own.
 class tAIESGLanceOfficer : public tAIWeaponOfficer
 {
 public:
 	tAIESGLanceOfficer(int aPowerParam, int aOfficerParam);	// HYPOTHESIS: the argument types, as the base's
+	// HYPOTHESIS: the name is the analysis's.
+	int vfunction6_for_tAIOfficer(int *param_1, char param_2, int param_3);
 };
 
 // HYPOTHESIS: RTTI's estimate, the same as tAIWeaponOfficer's.

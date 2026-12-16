@@ -901,10 +901,13 @@ iTruth tEntityMgr::mDetectProximityCollision(tEntity *pEntity1, tEntity *pEntity
     }
     float longest = length2 >= length1 ? length2 : length1;
     float stepSize = (radius1 <= radius2 ? radius1 : radius2) * 0.5f;
-    // HYPOTHESIS: as in mDetectCollision, the original stores the quotient to
-    // steps before the comparison, which this form does not reproduce.
-    float steps = longest / stepSize < 1.0f ? 1.0f : longest / stepSize;
-    float fraction = 1.0f / steps;
+    // HYPOTHESIS: as in mDetectCollision; the original keeps both operands on
+    // the FPU stack across the division, which this form does not reproduce.
+    float steps;
+    longest = steps = longest / stepSize;
+    if (longest < 1.0f)
+        longest = steps = 1.0f;
+    float fraction = 1.0f / longest;
     tPoint3 step1 = path1 * (fraction * length1);
     tPoint3 step2 = path2 * (fraction * length2);
     float reach = radius2 + radius1;

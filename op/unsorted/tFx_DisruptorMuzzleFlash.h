@@ -27,7 +27,7 @@ public:
 	tPoint3		field_20;
 	float		field_2c;
 	tBmpSurf	*field_30;	// HYPOTHESIS: the type (the constructor's argument)
-	long		field_34;	// HYPOTHESIS: the type (a global the constructor copies)
+	float		field_34;	// HYPOTHESIS: the type (copies the float global at 0x0092f61c)
 	bool		field_38;	// HYPOTHESIS: the type (slot 9 returns it as the base slot's bool)
 };
 

@@ -1,4 +1,68 @@
 #include "unsorted/tWeaponMgr__tWeaponCreator.h"
+#include "unsorted/tESG2.h"
+#include "unsorted/tShipSystems.h"
+
+// FUNCTION: STARFLEETOP 0x004dd1e5
+bool tESG2::vfunction134()
+{
+	bool result = false;
+	int i = 0;
+	if (field_4c0 == 0 && vfunction106() > 0
+		&& ((tShipSystems *)field_2c)->vfunction132() >= 0.0f
+		&& vfunction64())
+	{
+		char count = vfunction106();
+		for (; i < count; i++)
+		{
+			if (field_480[i] < 1e-06)
+			{
+				result = true;
+				break;
+			}
+		}
+	}
+	return result;
+}
+
+// HYPOTHESIS: a float constant (1.0) kept at its own address next to tESG2's vftable, not a pooled literal.
+extern const float g_007a6da4;
+
+// FUNCTION: STARFLEETOP 0x004dd30d
+int tESG2::vfunction156()
+{
+	int total = 0;
+	int count = vfunction106();
+	for (int i = 0; i < count; i++)
+	{
+		if (field_490[i] > 0.0f && field_490[i] <= g_007a6da4)
+			total += field_4a0[i];
+	}
+	return total;
+}
+
+// FUNCTION: STARFLEETOP 0x004dd352
+int tESG2::vfunction157(int param_1, int param_2, int* param_3)
+{
+	int count = vfunction106();
+	for (int i = 0; i < count; i++)
+	{
+		if (field_470[i] != -1 && field_4b0[i] == param_2)
+		{
+			if (param_1 <= field_4a0[i])
+			{
+				if (param_3)
+					*param_3 += param_1;
+				field_4a0[i] -= param_1;
+				return 0;
+			}
+			if (param_3)
+				*param_3 += field_4a0[i];
+			param_1 -= field_4a0[i];
+			field_4a0[i] = 0;
+		}
+	}
+	return param_1;
+}
 
 // FUNCTION: STARFLEETOP 0x004ddcb9
 // FUNCTION: STARFLEETOP 0x004ddcaf

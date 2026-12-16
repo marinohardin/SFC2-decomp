@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tFx_MineBlast.cpp
-// Functions: 0x004fe28d to 0x004fe513, 5 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tFx_MineBlast.h"
+
+extern float g_0092f61c;
+
+// FUNCTION: STARFLEETOP 0x004fe28d
+tFx_MineBlast::tFx_MineBlast(float aScale)
+{
+	field_0e = 1;
+	fn_004fe1f1();
+	field_60 = aScale;
+	field_64 = g_0092f61c;
+	field_68.mSet(0.0f, 0.0f, 0.0f);
+	field_74 = 0.0f;
+}

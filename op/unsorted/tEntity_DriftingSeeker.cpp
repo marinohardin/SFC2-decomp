@@ -15,3 +15,71 @@ int tEntity_DriftingSeeker::vfunction18()
 {
 	return 0xe;
 }
+
+extern double g_0090bef0;
+// HYPOTHESIS: a named constant (0.05) defined elsewhere; a literal divisor is folded into a
+// multiply, while the original divides by the stored value (0x004205ad).
+extern const double g_00797410;
+
+// FUNCTION: STARFLEETOP 0x004205ad
+void tEntity_DriftingSeeker::vfunction72()
+{
+	double elapsed = g_0090bef0 - field_0x1e0;
+	if (elapsed < g_00797410)
+	{
+		float scale = (float)(1.0 - elapsed / g_00797410);
+		tMatrix m;
+		m.mIdentity();
+		int z = (int)(scale * field_0x288);
+		int y = (int)(scale * field_0x28c);
+		if (z < 0)
+			z += 0x2000;
+		if (y < 0)
+			y += 0x2000;
+		m.mRotZ(z);
+		m.mRotY(y);
+		// The direction, archived as "fDirection" by tEntity_Seeker's slot 10.
+		m.mTransform(*(tPoint3 *)&field_0x248[0]);
+	}
+}
+
+#include "unsorted/sfcstreams.h"
+
+void fn_0040e689(tSFCStream &s);
+void fn_0040e691(tSFCStream &s);
+void fn_0040ed22(tSFCStream &s, unsigned char flags);
+void fn_0040ecfd(char *text, tSFCStream &s, unsigned char flags);
+void fn_0040eb35(float *value, tSFCStream &s, unsigned char flags, char *name);
+void fn_0040eb6e(tPoint3 *value, tSFCStream &s, unsigned char flags, char *name);
+void fn_0040ec13(tPoint2 *value, tSFCStream &s, unsigned char flags, char *name);
+
+// HYPOTHESIS: the two floats at +0x288 are the "fDriftVector" point; the original repeats
+// tEntity_Seeker's first four fields rather than calling its full list again.
+// FUNCTION: STARFLEETOP 0x0042093c
+void tEntity_DriftingSeeker::vfunction11(tSFCStream &s, int32u mode)
+{
+	tEntity_Seeker::vfunction11(s, mode);
+	fn_0040ed22(s, mode);
+	fn_0040ecfd("Entity Drifting seeker:", s, mode);
+	fn_0040e689(s);
+	fn_0040eb6e((tPoint3 *)&field_0x248[0], s, mode, "fDirection");
+	fn_0040eb6e((tPoint3 *)&field_0x248[0xc], s, mode, "fVelocity");
+	fn_0040eb35(&field_0x260, s, mode, "fSpeed");
+	fn_0040eb35(&field_0x264, s, mode, "fScale");
+	fn_0040ec13((tPoint2 *)&field_0x288, s, mode, "fDriftVector");
+	fn_0040e691(s);
+}
+
+// FUNCTION: STARFLEETOP 0x004209da
+void tEntity_DriftingSeeker::vfunction22(unsigned aIndex, void *aRecord)
+{
+	if (aIndex < vfunction21())
+	{
+		int32 *record = (int32 *)aRecord;
+		record[0] = 5;
+		*(tPoint3 *)&record[4] = fCurrPos;
+		((float *)record)[10] = 5.0f;
+		// MATCH-ONLY: tEntity_Weapon.h does not yet declare the point at +0x220 (header request).
+		*(tPoint3 *)&record[7] = *(tPoint3 *)&field_0x1f8[0x28];
+	}
+}
