@@ -9952,7 +9952,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054f8c8	function	nStoredProcedureArguments::tAddPreparedMissionRequest::~tAddPreparedMissionRequest	nStoredProcedureArguments::tAddPreparedMissionRequest				fid
 0x0054f8fd	function	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionRequest	nStoredProcedureArguments::tAddPreparedMissionRequest				rtti
 0x0054f971	function	tPreparedMissions::tPreparedMissions	tPreparedMissions				rtti
-0x0054fa29	function	fn_0054fa29	nStoredProcedureArguments::tAddPreparedMissionRequest				vtable
+0x0054fa29	function	fn_0054fa29	nStoredProcedureArguments::tAddPreparedMissionRequest	?StreamOut@tAddPreparedMissionRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0054fa6d	function	fn_0054fa6d	nStoredProcedureArguments::tAddPreparedMissionRequest	?vfunction3@tAddPreparedMissionRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		none
 0x0054fae2	function	fn_0054fae2					none
 0x0054fb4d	function	fn_0054fb4d					none
