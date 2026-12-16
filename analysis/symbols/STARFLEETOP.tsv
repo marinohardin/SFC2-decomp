@@ -5513,7 +5513,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c3e51	function	fn_004c3e51	tVertGauge				vtable
 0x004c3e68	function	tVertGauge::scalar_deleting_destructor	tVertGauge				rtti
 0x004c3e84	thunk	fn_004c3e84					none
-0x004c3e89	function	tGauge::tGauge	tGauge				rtti
+0x004c3e89	function	tGauge::tGauge	tGauge	??0tGauge@@QAE@XZ	add		rtti
 0x004c3f1c	function	tGenericRect::scalar_deleting_destructor	tGenericRect				rtti
 0x004c3f38	function	tGenericRect::~tGenericRect	tGenericRect				rtti
 0x004c3f72	function	tGauge::scalar_deleting_destructor	tGauge	??_GtGauge@@UAEPAXI@Z	claim		rtti
@@ -5537,7 +5537,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c466a	function	fn_004c466a		?Search_tClockPart@tClockPart@@SAPAV1@XZ	add		none
 0x004c46df	function	fn_004c46df	tSpeedGauge				vtable
 0x004c4727	function	fn_004c4727		?fn_004c4727@@YAPAVtPowerGauge@@XZ	claim		none
-0x004c475c	function	tPowerGauge::tPowerGauge	tPowerGauge	??0tPowerGauge@@QAE@XZ	callers		rtti
+0x004c475c	function	tPowerGauge::tPowerGauge	tPowerGauge	??0tPowerGauge@@QAE@XZ	claim		rtti
 0x004c47b8	function	tPowerGauge::scalar_deleting_destructor	tPowerGauge	??_GtPowerGauge@@UAEPAXI@Z	claim		rtti
 0x004c47d4	function	tPowerGauge::~tPowerGauge	tPowerGauge	??1tPowerGauge@@UAE@XZ	claim		claim
 0x004c4838	function	fn_004c4838	tPowerGauge				vtable
