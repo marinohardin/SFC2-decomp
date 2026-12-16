@@ -13,7 +13,12 @@
 #if !defined( tMetaClientSupplyDockPanel_h )
 #define tMetaClientSupplyDockPanel_h
 
+#include <map>
+#include <string>
+
 #include "Common/BaseTypes.h"
+#include "Common/Thread/SingleAccessWrapper.h"
+#include "unsorted/fn_004d290d_object.h"
 #include "unsorted/tMetaClientPanel.h"
 
 class tMetaClientSupplyDockPanel : public tMetaClientPanel
@@ -31,8 +36,26 @@ public:
 	virtual void	fn_slot19( void );					// 0x005f5594
 
 protected:
-	// +0xd8: the members are not recovered.
-	int8u	field_d8[0x1cc - 0xd8];
+	// +0xd8: the 0x64-byte object whose destructor is 0x004d2636 (tMetaClientShipPanel holds
+	// one at +0xe0). HYPOTHESIS: its place, which only the destructor 0x005f500e shows.
+	fn_004d290d_object	field_d8;
+	// +0x13c to +0x150: not recovered. The constructor stores at +0x144 a new block of three
+	// pointers, each set to 0.
+	int8u	field_13c[0x150 - 0x13c];
+	// +0x150: a tSingleAccessWrapper (its Delete is 0x005f6c0c, then a tOptex at +4) whose
+	// pointee is ended by 0x005580fe. Held as bytes until that class is in a header.
+	int8u	field_150[0x168 - 0x150];
+	// +0x168: not recovered.
+	int32	field_168;
+	// +0x16c, +0x184 and +0x19c: their Delete bodies 0x004858f3 (twice) and 0x00485924 end the
+	// pointee with the _Tree destructor of std::map< std::string, double > (0x004859bc) and of
+	// std::map< std::string, float > (0x00485d47), then each destroys the tOptex at its +4.
+	tSingleAccessWrapper< std::map< std::string, double > >	field_16c;
+	tSingleAccessWrapper< std::map< std::string, double > >	field_184;
+	tSingleAccessWrapper< std::map< std::string, float > >	field_19c;
+	// +0x1b4: a tSingleAccessWrapper whose Delete (0x005f6c3d) frees the pointee without a
+	// destructor; the pointee's class is not recovered.
+	int8u	field_1b4[0x1cc - 0x1b4];
 };
 
 typedef char tMetaClientSupplyDockPanel_size_is_0x1cc[sizeof(tMetaClientSupplyDockPanel) == 0x1cc ? 1 : -1];
