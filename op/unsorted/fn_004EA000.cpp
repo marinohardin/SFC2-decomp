@@ -66,8 +66,9 @@ void tPlasmaDRackTube::vfunction105(int param_1)
 	// MATCH-ONLY: tPlasmaLauncher types +0x470 as a bool and +0x494 as a float, and leaves +0x478
 	// and +0x47c unnamed; this function uses all four as ints.
 	*(int *)&field_470 = field_104 + 1;
-	*(int *)&pad471[0x478 - 0x471] = *(int *)&field_494 * *(int *)&field_470;
-	*(int *)&pad471[0x47c - 0x471] = *(int *)&pad471[0x478 - 0x471] * 2;
+	int total = *(int *)&field_494 * *(int *)&field_470;
+	*(int *)&pad471[0x47c - 0x471] = total * 2;
+	*(int *)&pad471[0x478 - 0x471] = total;
 }
 
 // FUNCTION: STARFLEETOP 0x004ea4d7
