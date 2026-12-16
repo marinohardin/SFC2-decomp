@@ -5764,7 +5764,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c9257	function	tFlashPToggle::scalar_deleting_destructor	tFlashPToggle	??_GtFlashPToggle@@UAEPAXI@Z	claim		rtti
 0x004c9273	function	tFlasher::~tFlasher	tFlasher	??1tFlashPToggle@@UAE@XZ	callers		rtti
 0x004c928c	function	fn_004c928c	tFlashPToggle	?vfunction43@tFlashPToggle@@UAEXUtPoint@@@Z	claim		none
-0x004c92bf	function	fn_004c92bf	tFlashPToggle				vtable
+0x004c92bf	function	fn_004c92bf	tFlashPToggle	?vfunction30@tFlashPToggle@@UAEXXZ	claim		vtable
 0x004c9306	function	fn_004c9306		?fn_004c9306@@YAPAVtDisableToggle@@XZ	claim		none
 0x004c933b	function	tDisableToggle::~tDisableToggle	tDisableToggle	??0tDisableToggle@@QAE@XZ	callers		rtti
 0x004c93a4	function	tDisableToggle::scalar_deleting_destructor	tDisableToggle	??_GtDisableToggle@@UAEPAXI@Z	claim		rtti
@@ -5827,7 +5827,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ca138	function	fn_004ca138	tFlashVarButton	?vfunction43@tFlashVarButton@@UAEXUtPoint@@@Z	claim		none
 0x004ca16b	function	fn_004ca16b	tFlashButton	?vfunction43@tFlashButton@@UAEXUtPoint@@@Z	claim		vtable
 0x004ca19e	function	fn_004ca19e	tFlashButton				vtable
-0x004ca1e5	function	fn_004ca1e5					none
+0x004ca1e5	function	fn_004ca1e5		?fn_004ca1e5@tFlasher@@QAE_NPAVtSpriteCntl@@PAHH_N@Z	add		none
 0x004ca293	function	fn_004ca293	tFlasher				vtable
 0x004ca305	function	fn_004ca305					none
 0x004ca357	function	tTallyButton::scalar_deleting_destructor	tTallyButton				rtti
