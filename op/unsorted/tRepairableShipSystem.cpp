@@ -34,6 +34,32 @@ int tRepairableShipSystem::vfunction86(int param_1)
     return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0043d46d
+void tRepairableShipSystem::vfunction89()
+{
+    static fn_0040ce21_type marker("Which One?");
+    if (vfunction46() == true)
+    {
+        int left = vfunction86(0);
+        fn_0090be9c_type* g = g_0090be9c;
+        left = left * (double)g->vfunction7() / (double)g->field_20;
+        for (tRepairableShipSystem* p = (tRepairableShipSystem*)field_24->vfunction2(); p != 0;
+             p = (tRepairableShipSystem*)field_24->vfunction5(p))
+        {
+            left -= p->vfunction86(0);
+            if (left < 0)
+            {
+                field_58 = p->vfunction16();
+                p->vfunction89();
+                return;
+            }
+        }
+        field_58 = 0;
+    }
+    else
+        field_58 = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0043d64b
 void tRepairableShipSystem::vfunction88()
 {
