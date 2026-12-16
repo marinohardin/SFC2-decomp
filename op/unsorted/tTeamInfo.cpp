@@ -9,6 +9,21 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+// HYPOTHESIS: the compiler's implicit memberwise copy constructor, written out.
+// FUNCTION: STARFLEETOP 0x0053dec1
+tTeamInfo::tTeamInfo( const tTeamInfo& source )
+	: nDataStore::tStreamable( source ),
+	  field_0c( source.field_0c ),
+	  field_10( source.field_10 ),
+	  field_14( source.field_14 ),
+	  field_18( source.field_18 ),
+	  field_1c( source.field_1c ),
+	  field_40( source.field_40 ),
+	  field_50( source.field_50 ),
+	  field_60( source.field_60 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00540bff
 tTeamInfo::tTeamInfo()
 {
