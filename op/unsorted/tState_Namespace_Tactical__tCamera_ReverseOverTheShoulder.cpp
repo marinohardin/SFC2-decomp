@@ -41,4 +41,22 @@ void tCamera_ReverseOverTheShoulder::vfunction5( float arg1 )
 	field_04 = angle;
 }
 
+// FUNCTION: STARFLEETOP 0x004aef7b
+void tCamera_ReverseOverTheShoulder::vfunction6( float arg1 )
+{
+	float delta = arg1 * 0.1f;
+	float distance = field_08 + delta;
+	if ( delta > 0.0f )
+	{
+		if ( distance > 1000.0f )
+			distance = 1000.0f;
+	}
+	else if ( delta < 0.0f )
+	{
+		if ( distance < 1.0f )
+			distance = 1.0f;
+	}
+	field_08 = distance;
+}
+
 }	// namespace tState_Namespace_Tactical
