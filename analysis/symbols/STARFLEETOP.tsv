@@ -9839,7 +9839,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054e0af	function	tCompressedPosition::StreamOut	tCompressedPosition	?StreamOut@tCompressedPosition@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0054e0c8	function	nStoredProcedureArguments::tMetaMapSizeRequest::tMetaMapSizeRequest	nStoredProcedureArguments::tMetaMapSizeRequest				rtti
 0x0054e0da	function	nStoredProcedureArguments::tMetaMapSizeRequest::tMetaMapSizeRequest	nStoredProcedureArguments::tMetaMapSizeRequest				rtti
-0x0054e14f	function	nStoredProcedureArguments::tMoveAIRequest::tMoveAIRequest	nStoredProcedureArguments::tMoveAIRequest				rtti
+0x0054e14f	function	nStoredProcedureArguments::tMoveAIRequest::tMoveAIRequest	nStoredProcedureArguments::tMoveAIRequest	??0tMoveAIRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x0054e161	function	nStoredProcedureArguments::tMoveAIRequest::scalar_deleting_destructor	nStoredProcedureArguments::tMoveAIRequest				rtti
 0x0054e17d	function	nStoredProcedureArguments::tMoveAIRequest::tMoveAIRequest	nStoredProcedureArguments::tMoveAIRequest	??0tMoveAIRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@@Z	add		rtti
 0x0054e1d1	function	nStoredProcedureArguments::tMoveAIRequest::~tMoveAIRequest	nStoredProcedureArguments::tMoveAIRequest	??1tMoveAIRequest@nStoredProcedureArguments@@UAE@XZ	add		rtti

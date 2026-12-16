@@ -13,12 +13,12 @@
 #include "unsorted/tAddressMgr.h"
 #include "unsorted/nSwitch__tResponse.h"
 
-namespace nStoredProcedureArguments
-{
-    // Name from the exe's RTTI; 0x18 bytes in 0x005b493a's frame: no member of its own.
-    class tMoveAIRequest : public nSwitch::tRequestWithResponse
+// Name from the exe's RTTI; 0x18 bytes in 0x005b493a's frame: no member of its own.
+// One line, so tools/manifest.py qualifies the class with its namespace.
+namespace nStoredProcedureArguments { class tMoveAIRequest : public nSwitch::tRequestWithResponse
     {
     public:
+        tMoveAIRequest();
         tMoveAIRequest(tSmartPtr<tObject_005d3679> replyAddress);
         virtual ~tMoveAIRequest();
 
@@ -32,7 +32,7 @@ namespace nStoredProcedureArguments
             tMoveAIRequestResponse() : nSwitch::tResponse(0) {}
         };
     };
-}
+};
 
 typedef char nStoredProcedureArguments_tMoveAIRequest_size_is_0x18[ sizeof( nStoredProcedureArguments::tMoveAIRequest ) == 0x18 ? 1 : -1 ];
 
