@@ -5,6 +5,7 @@
 #include "unsorted/tNetMsg_kCreateSeeker.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tShipSystems.h"
 
 extern tEntityMgr g_008e1060;
 
@@ -27,6 +28,18 @@ void tPlasmaDRackTube::fn_004ea379(int param_1, int param_2)
 		msg.field_12 = vfunction140();
 		gNetControl.mQueueMsg(&msg, 0xb, vfunction37(), 0.0);
 	}
+}
+
+// HYPOTHESIS: the object at +0x2c is the owning ship's tShipSystems, as tAntiDroneRack's
+// slot 134 casts it.
+// FUNCTION: STARFLEETOP 0x004ea406
+bool tPlasmaDRackTube::vfunction134()
+{
+	if (((tShipSystems *)field_2c)->vfunction4() == 0)
+		return false;
+
+	// MATCH-ONLY: the dword at +0x478 lies in tPlasmaLauncher's unnamed padding.
+	return *(int *)&pad14c[0x478 - 0x14c] > 0 && field_10 > 0 && vfunction64() && field_488 <= 0.0f;
 }
 
 // FUNCTION: STARFLEETOP 0x004ea472
