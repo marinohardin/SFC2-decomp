@@ -7681,12 +7681,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00508a36	function	tNebula_GlobalExt::scalar_deleting_destructor	tNebula_GlobalExt				rtti
 0x00508a52	function	fn_00508a52					none
 0x00508b54	function	fn_00508b54	tNebula_GlobalExt				vtable
-0x00508f5a	function	fn_00508f5a	tNebula_GlobalExt				vtable
+0x00508f5a	function	fn_00508f5a	tNebula_GlobalExt	?fn_00508f5a@tNebula_GlobalExt@@UAEXE@Z	claim		vtable
 0x00508f68	function	fn_00508f68	tHelpMgr_SFC	?fn_00508f68@tShipSystemMask@@QAEDXZ	callers		vtable
-0x00508f6c	function	fn_00508f6c	tNebula_GlobalExt				vtable
+0x00508f6c	function	fn_00508f6c	tNebula_GlobalExt	?fn_00508f6c@tNebula_GlobalExt@@UAEXH@Z	claim		vtable
 0x00508fa7	function	fn_00508fa7	tNebula_GlobalExt				vtable
-0x00509057	function	fn_00509057	tNebula_GlobalExt				vtable
-0x00509077	function	fn_00509077	tNebula_GlobalExt				vtable
+0x00509057	function	fn_00509057	tNebula_GlobalExt	?fn_00509057@tNebula_GlobalExt@@UAEXPBM@Z	claim		vtable
+0x00509077	function	fn_00509077	tNebula_GlobalExt	?fn_00509077@tNebula_GlobalExt@@UAEXPAM@Z	claim		vtable
 0x005090c7	function	fn_005090c7		?fn_005090c7@@YAXPAVfn_0040ca18_viewer@@PAVtMatrix@@PAUtPoint3@@HMMMM22@Z	callers		none
 0x005096a9	function	fn_005096a9					none
 0x005096fb	function	fn_005096fb		?fn_005096fb@fn_005096fb_Box@@QAEXMMMPBUtPoint3@@@Z	claim		none
