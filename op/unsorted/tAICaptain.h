@@ -131,7 +131,7 @@ class tAIECCMOfficer : public tAIOfficer, public tExtraEnergyRequest
 public:
 	tAIECCMOfficer(int aShipID);
 	virtual void vfunction2(); // 0x005155bf: overrides tEnergyRequest's slot 2.
-
+	virtual float vfunction3_for_tExtraEnergyRequest();
 };
 class tAITractorOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
