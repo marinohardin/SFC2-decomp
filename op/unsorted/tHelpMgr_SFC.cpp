@@ -38,7 +38,6 @@ extern fn_00925498_Object *g_p00925498;
 
 
 
-
 // FUNCTION: STARFLEETOP 0x004c4fbb
 unsigned char tHelpMgr_SFC::fn_004c4fbb( void )
 {
