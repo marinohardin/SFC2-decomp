@@ -77,7 +77,7 @@ public:
 	// 0x004d5254: takes the button's system and keeps it also as a weapon, when it is one.
 	virtual void vfunction51( tIndividualShipSystem *system );
 	virtual void vfunction53();
-	virtual void vfunction54();
+	virtual void vfunction54( int n );	// 0x004d53b7 (ret 4)
 	virtual void vfunction55( int n );
 
 	tBaseWeapon *field_188;	// the system as a weapon (0x004d5254); the constructor clears it

@@ -36,6 +36,28 @@ void tVariableBtn::vfunction43( tPoint pt )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004d53b7
+void tVariableBtn::vfunction54( int n )
+{
+	if ( n != field_190 || field_194 == 1 )
+	{
+		if ( field_194 )
+		{
+			field_194 = 0;
+		}
+		field_190 = n;
+		if ( n <= 6 && field_198 != -1 )
+		{
+			vfunction49( false );
+		}
+		else
+		{
+			vfunction49( true );
+		}
+		fn_0045f4c2();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004d540d
 void tVariableBtn::vfunction55( int n )
 {
