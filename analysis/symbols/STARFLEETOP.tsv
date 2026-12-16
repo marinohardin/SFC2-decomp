@@ -7575,7 +7575,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005040b7	function	fn_005040b7	tFx_Drone	?vfunction12@tFx_Drone@@UAEXABUtPoint3@@0M@Z	claim		none
 0x005040f4	function	tFx_Probe::scalar_deleting_destructor	tFx_Probe	??_GtFx_Probe@@UAEPAXI@Z	claim		rtti
 0x00504110	function	tFx_Probe::~tFx_Probe	tFx_Probe	??1tFx_Probe@@UAE@XZ	claim		claim
-0x0050413e	function	fn_0050413e	tFx_Probe				vtable
+0x0050413e	function	fn_0050413e	tFx_Probe	?vfunction2@tFx_Probe@@UAEXPAX@Z	claim		vtable
 0x00504206	function	fn_00504206	tFx_Probe				vtable
 0x00504316	function	fn_00504316		?fn_00504316@@YAXXZ	claim		none
 0x00504339	function	fn_00504339		?fn_00504339@@YAXXZ	claim		none

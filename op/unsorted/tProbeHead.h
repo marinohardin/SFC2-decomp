@@ -11,7 +11,7 @@ class tProbeHeadBase
 {
 public:
 	tProbeHeadBase() { m08 = 0; m04 = 1; }
-	virtual void vfunction0();
+	virtual void vfunction0(void *a);	// tFx_Probe::vfunction2 0x0050413e draws each cell and the head through it with the view
 	char m04;
 	float m08;
 };
