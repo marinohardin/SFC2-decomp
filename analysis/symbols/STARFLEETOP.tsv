@@ -2686,7 +2686,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044ab19	function	fn_0044ab19	tShipSystemsExt	?vfunction174@tShipSystemsExt@@UAEXXZ	claim		none
 0x0044ab2c	function	fn_0044ab2c	tShipSystemsExt	?vfunction173@tShipSystemsExt@@UAEXXZ	claim		vtable
 0x0044abb8	function	fn_0044abb8	tShipSystemsExt	?vfunction177@tShipSystemsExt@@UAEXXZ	claim		vtable
-0x0044ac52	function	fn_0044ac52	tShipSystemsExt				vtable
+0x0044ac52	function	fn_0044ac52	tShipSystemsExt	?vfunction142@tShipSystemsExt@@UAEHXZ	claim		vtable
 0x0044acb5	function	tNetMsg_kAdjustSpeed::~tNetMsg_kAdjustSpeed	tNetMsg_kAdjustSpeed				rtti
 0x0044ade9	function	fn_0044ade9					none
 0x0044aed3	function	fn_0044aed3					none

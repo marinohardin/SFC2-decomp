@@ -290,3 +290,17 @@ void tShipSystemsExt::vfunction177()
     tMinMaxFloat* value = &m8f4;
     value->vfunction3( g_00795620 );
 }
+
+// FUNCTION: STARFLEETOP 0x0044ac52
+int tShipSystemsExt::vfunction142()
+{
+    int total = 0;
+    static fn_0040ce21_type marker( "Coke, the breakfast of Champs" );
+    for ( int i = 0; i < 0x4a; i++ )
+    {
+        tIndividualShipSystem* system = ((tIndividualShipSystem**)m584)[i];
+        if ( system != 0 && (i < 0x1c || i > 0x22) )
+            total += system->vfunction56();
+    }
+    return total;
+}
