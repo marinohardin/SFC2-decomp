@@ -10659,9 +10659,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055e27c	function	fn_0055e27c					none
 0x0055e326	function	fn_0055e326					none
 0x0055e4b2	function	nStoredProcedureArguments::tRequestPlaceBase::tRequestPlaceBase	nStoredProcedureArguments::tRequestPlaceBase				rtti
-0x0055e4f7	function	nStoredProcedureArguments::tRequestPlaceBase::scalar_deleting_destructor	nStoredProcedureArguments::tRequestPlaceBase				rtti
+0x0055e4f7	function	nStoredProcedureArguments::tRequestPlaceBase::scalar_deleting_destructor	nStoredProcedureArguments::tRequestPlaceBase	??_GtRequestPlaceBase@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
 0x0055e513	function	nStoredProcedureArguments::tRequestPlaceBase::tRequestPlaceBase	nStoredProcedureArguments::tRequestPlaceBase				rtti
-0x0055e574	function	nStoredProcedureArguments::tRequestPlaceBase::~tRequestPlaceBase	nStoredProcedureArguments::tRequestPlaceBase				rtti
+0x0055e574	function	nStoredProcedureArguments::tRequestPlaceBase::~tRequestPlaceBase	nStoredProcedureArguments::tRequestPlaceBase	??1tRequestPlaceBase@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0055e5be	function	fn_0055e5be	nStoredProcedureArguments::tRequestPlaceBase				vtable
 0x0055e5e6	function	fn_0055e5e6	nStoredProcedureArguments::tRequestPlaceBase				vtable
 0x0055e60f	function	fn_0055e60f		?fn_0055e60f@c_00427db2@@QAEPAVc_004280f1@@XZ	claim		none
