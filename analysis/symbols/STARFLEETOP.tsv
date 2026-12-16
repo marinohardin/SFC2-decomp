@@ -5783,7 +5783,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c96f7	function	fn_004c96f7					none
 0x004c974c	function	tMultiStateSel::scalar_deleting_destructor	tMultiStateSel	??_GtMultiStateSel@@UAEPAXI@Z	claim		rtti
 0x004c9768	function	tMultiStateSel::~tMultiStateSel	tMultiStateSel	??1tMultiStateSel@@UAE@XZ	claim		claim
-0x004c977d	function	fn_004c977d	tMultiStateSel				vtable
+0x004c977d	function	fn_004c977d	tMultiStateSel	?vfunction1@tMultiStateSel@@UAEXJ@Z	claim		vtable
 0x004c980d	function	fn_004c980d	tMultiStateSel	?vfunction43@tMultiStateSel@@UAEXUtPoint@@@Z	claim		none
 0x004c9848	function	fn_004c9848					none
 0x004c987b	function	fn_004c987b					none

@@ -16,9 +16,10 @@ public:
 	// 0x004c980d (ret 4): flips field_17c, sets the state at +0x70 to field_180 (plus 1 when
 	// selected), calls slot 41 and 0x0045f4c2.
 	virtual void vfunction43( tPoint pt );
-	// HYPOTHESIS: 0x004c977d is the slot 1 of the tVisNotifiee part (this at +0x110): on 2 and 1
-	// it calls slot 14 with 1 or 0; on 3 it reads the value of the notifier at +0x114 (cast to
-	// the type descriptor 0x0083f9f0), stores twice it in field_180 and the state as vfunction43.
+	// 0x004c977d: the notification of the tVisNotifiee part (this at +0x110): on 2 and 1 it
+	// calls slot 14 with 1 or 0; on 1 and 3 it reads the value of the notifier at +0x114 (a
+	// tValue<long>), stores twice it in field_180 and the state as vfunction43.
+	virtual void vfunction1( long param_1 );
 
 	bool field_17c;	// selected
 	int field_180;	// the state for the value (twice the value)
