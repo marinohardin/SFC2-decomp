@@ -3,6 +3,7 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tSupplyDockInfo.h"
 #include "unsorted/tTeamMissionCompleteResults.h"
+#include "unsorted/nSwitch__tAddress.h"
 
 namespace nStoredProcedureArguments
 {
@@ -17,6 +18,14 @@ tStoreShipsRequest::tStoreShipsRequest()
 // FUNCTION: STARFLEETOP 0x0055aa3e
 // FUNCTION: STARFLEETOP 0x0055aa5a
 tStoreShipsRequest::~tStoreShipsRequest()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0055aa9e
+tStoreShipsRequest::tStoreShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, std::vector<tShip> param_3, nDatabase::tID param_4 )
+	: nSwitch::tRequestWithResponse( replyAddress, param_2 ),
+	  field_18( param_3 ),
+	  field_28( param_4 )
 {
 }
 
