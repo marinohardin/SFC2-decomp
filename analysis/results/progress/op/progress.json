@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-12-15T23:51:13Z",
+ "generated_at": "2026-12-16T16:44:35Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "038a3f570aa42519a750a977413cfae6befdea3c58ac27bdbf1a2d1a017b9979"
+   "sha256": "e049b8cc6f4f52595e934ef50a4362657c293d1d832782337d3111d091948392"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "fcdedcc6745ca584b258ba86e01650e19f8c0c5f60fdfed15fa754b28c407acd"
+   "sha256": "a8b15797dd23a282df40c952a41e044a0a7db0b15b3080c3f59071dc5212fc49"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 7972,
-     "pct_functions": 34.5542,
-     "function_bytes": 729683,
-     "funclet_bytes": 22503,
-     "bytes": 752186,
-     "pct_bytes": 21.6529,
-     "pct_text": 20.0479
+     "functions": 8216,
+     "pct_functions": 35.6118,
+     "function_bytes": 749070,
+     "funclet_bytes": 23531,
+     "bytes": 772601,
+     "pct_bytes": 22.2405,
+     "pct_text": 20.5921
     },
     "functional": {
      "functions": 0,
@@ -102,13 +102,13 @@
      "pct_text": 0.0
     },
     "partial": {
-     "functions": 533,
-     "pct_functions": 2.3103,
-     "function_bytes": 179121,
-     "funclet_bytes": 10253,
-     "bytes": 189374,
-     "pct_bytes": 5.4514,
-     "pct_text": 5.0474
+     "functions": 545,
+     "pct_functions": 2.3623,
+     "function_bytes": 180361,
+     "funclet_bytes": 10397,
+     "bytes": 190758,
+     "pct_bytes": 5.4913,
+     "pct_text": 5.0843
     },
     "lifted": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 14566,
-     "pct_functions": 63.1355,
-     "function_bytes": 2397496,
-     "funclet_bytes": 134785,
-     "bytes": 2532281,
-     "pct_bytes": 72.8957,
-     "pct_text": 67.4926
+     "functions": 14310,
+     "pct_functions": 62.0259,
+     "function_bytes": 2376869,
+     "funclet_bytes": 133613,
+     "bytes": 2510482,
+     "pct_bytes": 72.2682,
+     "pct_text": 66.9116
     }
    },
    "named": {
@@ -161,28 +161,28 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 1535,
-     "function_bytes": 111239,
-     "pct_functions": 6.6534
+     "functions": 1660,
+     "function_bytes": 119742,
+     "pct_functions": 7.1952
     },
     "rtti-class": {
-     "functions": 6131,
-     "function_bytes": 891134,
-     "pct_functions": 26.5745
+     "functions": 6007,
+     "function_bytes": 882642,
+     "pct_functions": 26.037
     },
     "none": {
-     "functions": 12367,
-     "function_bytes": 1718385,
-     "pct_functions": 53.6041
+     "functions": 12366,
+     "function_bytes": 1718374,
+     "pct_functions": 53.5998
     }
    },
    "named_real_symbol": {
-    "functions": 4573,
-    "pct_functions": 19.8214
+    "functions": 4698,
+    "pct_functions": 20.3632
    },
    "named_with_class": {
-    "functions": 10704,
-    "pct_functions": 46.3959
+    "functions": 10705,
+    "pct_functions": 46.4002
    }
   },
   "game": {
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 7968,
-     "pct_functions": 35.9502,
-     "function_bytes": 729571,
-     "funclet_bytes": 22503,
-     "bytes": 752074,
-     "pct_bytes": 22.5794
+     "functions": 8212,
+     "pct_functions": 37.0511,
+     "function_bytes": 748958,
+     "funclet_bytes": 23531,
+     "bytes": 772489,
+     "pct_bytes": 23.1923
     },
     "functional": {
      "functions": 0,
@@ -208,12 +208,12 @@
      "pct_bytes": 0.0
     },
     "partial": {
-     "functions": 533,
-     "pct_functions": 2.4048,
-     "function_bytes": 179121,
-     "funclet_bytes": 10253,
-     "bytes": 189374,
-     "pct_bytes": 5.6855
+     "functions": 545,
+     "pct_functions": 2.4589,
+     "function_bytes": 180361,
+     "funclet_bytes": 10397,
+     "bytes": 190758,
+     "pct_bytes": 5.7271
     },
     "lifted": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 13663,
-     "pct_functions": 61.645,
-     "function_bytes": 2262752,
-     "funclet_bytes": 126600,
-     "bytes": 2389352,
-     "pct_bytes": 71.7351
+     "functions": 13407,
+     "pct_functions": 60.49,
+     "function_bytes": 2242125,
+     "funclet_bytes": 125428,
+     "bytes": 2367553,
+     "pct_bytes": 71.0806
     }
    },
    "named": {
@@ -264,28 +264,28 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 1535,
-     "function_bytes": 111239,
-     "pct_functions": 6.9256
+     "functions": 1660,
+     "function_bytes": 119742,
+     "pct_functions": 7.4896
     },
     "rtti-class": {
-     "functions": 5797,
-     "function_bytes": 847557,
-     "pct_functions": 26.155
+     "functions": 5673,
+     "function_bytes": 839065,
+     "pct_functions": 25.5956
     },
     "none": {
-     "functions": 12366,
-     "function_bytes": 1718357,
-     "pct_functions": 55.7932
+     "functions": 12365,
+     "function_bytes": 1718346,
+     "pct_functions": 55.7887
     }
    },
    "named_real_symbol": {
-    "functions": 4001,
-    "pct_functions": 18.0518
+    "functions": 4126,
+    "pct_functions": 18.6158
    },
    "named_with_class": {
-    "functions": 9798,
-    "pct_functions": 44.2068
+    "functions": 9799,
+    "pct_functions": 44.2113
    }
   }
  },
@@ -1945,6 +1945,10 @@
    "name": "tNetMsg_kKillEntity::vfunction1"
   },
   {
+   "address": "00410a4d",
+   "name": "tEntityWayPntMarker::tEntityWayPntMarker"
+  },
+  {
    "address": "00410ada",
    "name": "tEntityWayPntMarker::scalar_deleting_destructor"
   },
@@ -1955,6 +1959,10 @@
   {
    "address": "00410b19",
    "name": "tEntityWayPntMarker::~tEntityWayPntMarker"
+  },
+  {
+   "address": "00410b24",
+   "name": "tEntityWayPntMarker::vfunction5"
   },
   {
    "address": "00410bfd",
@@ -2015,6 +2023,10 @@
   {
    "address": "004118ba",
    "name": "tEntity_Astral_Organian::scalar_deleting_destructor"
+  },
+  {
+   "address": "00411929",
+   "name": "tEntity_Astral_WormHole::vfunction25"
   },
   {
    "address": "00411995",
@@ -2777,6 +2789,14 @@
    "name": "tEntity_ESG::vfunction11"
   },
   {
+   "address": "0041dea0",
+   "name": "tEntity_ESG::vfunction3"
+  },
+  {
+   "address": "0041df7a",
+   "name": "tEntity_ESG::vfunction22"
+  },
+  {
    "address": "0041e042",
    "name": "tEntity_Seeker::tEntity_Seeker"
   },
@@ -2849,12 +2869,28 @@
    "name": "tEntity_DriftingSeeker::vfunction18"
   },
   {
+   "address": "004205ad",
+   "name": "tEntity_DriftingSeeker::vfunction72"
+  },
+  {
+   "address": "0042093c",
+   "name": "tEntity_DriftingSeeker::vfunction11"
+  },
+  {
+   "address": "004209da",
+   "name": "tEntity_DriftingSeeker::vfunction22"
+  },
+  {
    "address": "00420ab0",
    "name": "tEntity_Shockwave::vfunction18"
   },
   {
    "address": "00420c3a",
    "name": "tEntity_ProximityDetonation::vfunction18"
+  },
+  {
+   "address": "00420d52",
+   "name": "tEntity_Shockwave::vfunction22"
   },
   {
    "address": "00420e46",
@@ -2921,8 +2957,20 @@
    "name": "tEntity_HellboreBlast::vfunction11"
   },
   {
+   "address": "004215ad",
+   "name": "tEntity_HellboreBlast::vfunction3"
+  },
+  {
+   "address": "00421671",
+   "name": "tEntity_Shockwave::vfunction14"
+  },
+  {
    "address": "0042167b",
    "name": "tEntity_ESG::vfunction21"
+  },
+  {
+   "address": "0042167f",
+   "name": "tEntity_HellboreBlast::vfunction22"
   },
   {
    "address": "00421740",
@@ -4265,6 +4313,10 @@
    "name": "tNetControl::vfunction4"
   },
   {
+   "address": "00431eda",
+   "name": "tNetMsg_Header::vfunction1"
+  },
+  {
    "address": "004321e1",
    "name": "tNetMsg_kCueRecording::vfunction1"
   },
@@ -4299,6 +4351,10 @@
   {
    "address": "004350a9",
    "name": "twFileSystemPart::twFileSystemPart"
+  },
+  {
+   "address": "004350bb",
+   "name": "tApplication::vfunction3"
   },
   {
    "address": "004350be",
@@ -4769,6 +4825,14 @@
    "name": "tRepairableShipSystem::vfunction99"
   },
   {
+   "address": "00436aee",
+   "name": "tBridgeSystem::tBridgeSystem"
+  },
+  {
+   "address": "00436b97",
+   "name": "tBridgeSystem::vfunction23"
+  },
+  {
    "address": "00436f12",
    "name": "tBridgeGroupSystem::vfunction17"
   },
@@ -4885,6 +4949,10 @@
    "name": "tProbeSystem::vfunction72"
   },
   {
+   "address": "0043a03d",
+   "name": "tProbeSystem::vfunction76"
+  },
+  {
    "address": "0043a814",
    "name": "tCaptainOfficerSystem::scalar_deleting_destructor"
   },
@@ -4917,6 +4985,14 @@
    "name": "FUN_0043d046"
   },
   {
+   "address": "0043d3b3",
+   "name": "tRepairableShipSystem::vfunction86"
+  },
+  {
+   "address": "0043d46d",
+   "name": "tRepairableShipSystem::vfunction89"
+  },
+  {
    "address": "0043d64b",
    "name": "tRepairableShipSystem::vfunction88"
   },
@@ -4929,6 +5005,10 @@
    "name": "tRepairableShipSystem::vfunction53"
   },
   {
+   "address": "0043d696",
+   "name": "tRepairableShipSystem::vfunction39"
+  },
+  {
    "address": "0043d709",
    "name": "tRepairableShipSystem::vfunction9"
   },
@@ -4939,6 +5019,10 @@
   {
    "address": "0043d718",
    "name": "tRepairableShipSystem::vfunction85"
+  },
+  {
+   "address": "0043d8b4",
+   "name": "tRepairableShipSystem::vfunction23"
   },
   {
    "address": "0043d9c7",
@@ -5313,6 +5397,10 @@
    "name": "tTacticalStoresManager::~tTacticalStoresManager"
   },
   {
+   "address": "004422a5",
+   "name": "tNetMsg_kClearPreviousStoresTrigger::~tNetMsg_kClearPreviousStoresTrigger"
+  },
+  {
    "address": "00442acd",
    "name": "tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT::FUN_00442acd"
   },
@@ -5347,6 +5435,14 @@
   {
    "address": "00442f28",
    "name": "tNetMsg_kDamageORHealSystem::FUN_00442f28"
+  },
+  {
+   "address": "00443169",
+   "name": "tNetMsg_kGetPercentAtMark_Trigger::~tNetMsg_kGetPercentAtMark_Trigger"
+  },
+  {
+   "address": "004431d9",
+   "name": "tNetMsg_kClearPreviousTrigger::~tNetMsg_kClearPreviousTrigger"
   },
   {
    "address": "00443e9e",
@@ -5541,6 +5637,22 @@
    "name": "tShipSystemsFighter::vfunction20"
   },
   {
+   "address": "00444926",
+   "name": "tShipSystemsFighter::vfunction50"
+  },
+  {
+   "address": "00444d81",
+   "name": "tShipSystemsFighter::vfunction21"
+  },
+  {
+   "address": "00444dfa",
+   "name": "tShipSystemsFighter::vfunction19"
+  },
+  {
+   "address": "00444fea",
+   "name": "tShipSystemsFighter::vfunction109"
+  },
+  {
    "address": "00445039",
    "name": "tShipSystemsFighter::vfunction110"
   },
@@ -5573,12 +5685,28 @@
    "name": "tShipSystemsFighter::vfunction118"
   },
   {
+   "address": "004450e8",
+   "name": "tShipSystemsFighter::vfunction119"
+  },
+  {
    "address": "00445145",
    "name": "tShipSystemsFighter::vfunction120"
   },
   {
+   "address": "00445149",
+   "name": "tShipSystemsFighter::vfunction124"
+  },
+  {
+   "address": "004451af",
+   "name": "tShipSystemsFighter::vfunction125"
+  },
+  {
    "address": "00445223",
    "name": "tShipSystemsFighter::vfunction142"
+  },
+  {
+   "address": "00445303",
+   "name": "tShipSystemsFighter::vfunction173"
   },
   {
    "address": "00445375",
@@ -5595,6 +5723,10 @@
   {
    "address": "004453b7",
    "name": "tShipSystemsFighter::vfunction17"
+  },
+  {
+   "address": "004453f0",
+   "name": "tShipSystemsFighter::vfunction141"
   },
   {
    "address": "0044543a",
@@ -6113,8 +6245,16 @@
    "name": "tShipSystemsExt::vfunction166"
   },
   {
+   "address": "00448eb0",
+   "name": "tShipSystemsExt::vfunction150"
+  },
+  {
    "address": "00448ef5",
    "name": "tShipSystemsExt::vfunction151"
+  },
+  {
+   "address": "00449714",
+   "name": "tProbeSystem::tProbeSystem"
   },
   {
    "address": "004497fa",
@@ -6125,12 +6265,28 @@
    "name": "tProbeSystem::~tProbeSystem"
   },
   {
+   "address": "0044987a",
+   "name": "tShipSystemsExt::vfunction1"
+  },
+  {
    "address": "004498bc",
    "name": "tShipSystemsExt::vfunction25"
   },
   {
+   "address": "0044a16c",
+   "name": "tShipSystemsExt::vfunction15"
+  },
+  {
    "address": "0044a1e4",
    "name": "tShipSystemsExt::vfunction17"
+  },
+  {
+   "address": "0044a21d",
+   "name": "tShipSystemsExt::vfunction21"
+  },
+  {
+   "address": "0044a3e0",
+   "name": "tShipSystemsExt::vfunction141"
   },
   {
    "address": "0044a4c4",
@@ -6149,6 +6305,10 @@
    "name": "tShipSystemsExt::vfunction7"
   },
   {
+   "address": "0044a6d1",
+   "name": "tShipSystemsExt::vfunction9"
+  },
+  {
    "address": "0044a910",
    "name": "tShipSystemsExt::vfunction16"
   },
@@ -6161,8 +6321,24 @@
    "name": "tShipSystemsExt::vfunction20"
   },
   {
+   "address": "0044a99f",
+   "name": "tShipSystemsExt::vfunction22"
+  },
+  {
+   "address": "0044aa6e",
+   "name": "tShipSystemsExt::vfunction23"
+  },
+  {
    "address": "0044ab19",
    "name": "tShipSystemsExt::vfunction174"
+  },
+  {
+   "address": "0044ab2c",
+   "name": "tShipSystemsExt::vfunction173"
+  },
+  {
+   "address": "0044ac52",
+   "name": "tShipSystemsExt::vfunction142"
   },
   {
    "address": "0044b090",
@@ -6179,6 +6355,14 @@
   {
    "address": "0044b0f0",
    "name": "tShipSystemsExt::vfunction51"
+  },
+  {
+   "address": "0044b53e",
+   "name": "tShipSystemsExt::vfunction146"
+  },
+  {
+   "address": "0044b59a",
+   "name": "tShipSystemsExt::vfunction176"
   },
   {
    "address": "0044b6bf",
@@ -6329,8 +6513,16 @@
    "name": "FUN_0044cfc2"
   },
   {
+   "address": "0044d2dd",
+   "name": "tShipSystemsExt::vfunction158"
+  },
+  {
    "address": "0044d335",
    "name": "tShipSystemsExt::vfunction159"
+  },
+  {
+   "address": "0044d343",
+   "name": "tShipSystemsExt::vfunction172"
   },
   {
    "address": "0044e547",
@@ -6537,6 +6729,10 @@
    "name": "FUN_00451319"
   },
   {
+   "address": "0045133a",
+   "name": "tStoresState::tItemRates::vfunction3"
+  },
+  {
    "address": "004514fd",
    "name": "tStoresState::tMissileInfo::tMissileInfo"
   },
@@ -6561,6 +6757,10 @@
    "name": "FUN_00452ebd"
   },
   {
+   "address": "00452f40",
+   "name": "tIndividualShipSystem::vfunction24"
+  },
+  {
    "address": "00452f97",
    "name": "FUN_00452f97"
   },
@@ -6571,6 +6771,18 @@
   {
    "address": "0045328b",
    "name": "tIndividualShipSystem::vfunction21"
+  },
+  {
+   "address": "004532a9",
+   "name": "tIndividualShipSystemList::vfunction26"
+  },
+  {
+   "address": "00453326",
+   "name": "tIndividualShipSystemList::vfunction28"
+  },
+  {
+   "address": "00453385",
+   "name": "tIndividualShipSystemList::vfunction27"
   },
   {
    "address": "004533e2",
@@ -6723,6 +6935,10 @@
   {
    "address": "004543e9",
    "name": "tTractorSystem::vfunction95"
+  },
+  {
+   "address": "004545cb",
+   "name": "tEntityAsteroid::vfunction18"
   },
   {
    "address": "004545cf",
@@ -7015,6 +7231,10 @@
   {
    "address": "0045d95d",
    "name": "tState_Campaign::vfunction13"
+  },
+  {
+   "address": "0045d9ee",
+   "name": "tState_Campaign::vfunction4"
   },
   {
    "address": "0045da31",
@@ -7753,6 +7973,10 @@
    "name": "tState_Namespace_LoadSave::tState_Load::vfunction2"
   },
   {
+   "address": "0046b48b",
+   "name": "tState_Namespace_LoadSave::tState_Load::vfunction3"
+  },
+  {
    "address": "0046b600",
    "name": "tState_Namespace_LoadSave::tState_Load::tState_Load"
   },
@@ -8165,6 +8389,10 @@
    "name": "tState_Namespace_Race::tState_PersonalCampaignSetup::vfunction13"
   },
   {
+   "address": "0047835f",
+   "name": "tState_Namespace_CampaignSelector::tState_CampaignSelector::vfunction15"
+  },
+  {
    "address": "00479486",
    "name": "tState_Namespace_Race::tState_Race::vfunction13"
   },
@@ -8203,6 +8431,10 @@
   {
    "address": "0047a506",
    "name": "FUN_0047a506"
+  },
+  {
+   "address": "0047b249",
+   "name": "tState_RunCampaign::vfunction6"
   },
   {
    "address": "0047b2e1",
@@ -9501,6 +9733,14 @@
    "name": "tShuttleConvertToScatterPack::~tShuttleConvertToScatterPack"
   },
   {
+   "address": "004aa7fc",
+   "name": "tShuttleConvertToAdmin::scalar_deleting_destructor"
+  },
+  {
+   "address": "004aa818",
+   "name": "tShuttleConvertToAdmin::~tShuttleConvertToAdmin"
+  },
+  {
    "address": "004aa865",
    "name": "FUN_004aa865"
   },
@@ -10265,6 +10505,10 @@
    "name": "tDragBar::~tDragBar"
   },
   {
+   "address": "004c0a47",
+   "name": "tAmbientLightBar::tAmbientLightBar"
+  },
+  {
    "address": "004c0b03",
    "name": "tAmbientLightBar::scalar_deleting_destructor"
   },
@@ -10489,12 +10733,20 @@
    "name": "FUN_004c4727"
   },
   {
+   "address": "004c475c",
+   "name": "tPowerGauge::tPowerGauge"
+  },
+  {
    "address": "004c47b8",
    "name": "tPowerGauge::scalar_deleting_destructor"
   },
   {
    "address": "004c47d4",
    "name": "tPowerGauge::~tPowerGauge"
+  },
+  {
+   "address": "004c4838",
+   "name": "tPowerGauge::vfunction42_for_tGenericRect"
   },
   {
    "address": "004c4a1a",
@@ -10809,6 +11061,10 @@
    "name": "tPushBtnBase::vfunction41"
   },
   {
+   "address": "004c7eb4",
+   "name": "tScrollBarButton::vfunction30"
+  },
+  {
    "address": "004c803d",
    "name": "tScrollBarButton::vfunction43"
   },
@@ -10897,12 +11153,20 @@
    "name": "FUN_004c91d9"
   },
   {
+   "address": "004c920e",
+   "name": "tFlashPToggle::tFlashPToggle"
+  },
+  {
    "address": "004c9257",
    "name": "tFlashPToggle::scalar_deleting_destructor"
   },
   {
    "address": "004c928c",
    "name": "tFlashPToggle::vfunction43"
+  },
+  {
+   "address": "004c92bf",
+   "name": "tFlashPToggle::vfunction30"
   },
   {
    "address": "004c9306",
@@ -10919,6 +11183,10 @@
   {
    "address": "004c9510",
    "name": "tDisableToggle::vfunction8_for_tButton"
+  },
+  {
+   "address": "004c9546",
+   "name": "tDisableToggle::vfunction49_for_tButton"
   },
   {
    "address": "004c9592",
@@ -10957,6 +11225,10 @@
    "name": "FUN_004c9ec0"
   },
   {
+   "address": "004c9f9e",
+   "name": "tFlashButton::~tFlashButton"
+  },
+  {
    "address": "004ca006",
    "name": "tSFCPushBtn::~tSFCPushBtn"
   },
@@ -10965,20 +11237,68 @@
    "name": "FUN_004ca03e"
   },
   {
+   "address": "004ca073",
+   "name": "tFlashVarButton::tFlashVarButton"
+  },
+  {
    "address": "004ca0bc",
    "name": "tFlashVarButton::scalar_deleting_destructor"
+  },
+  {
+   "address": "004ca0f1",
+   "name": "tFlashVarButton::vfunction30"
   },
   {
    "address": "004ca138",
    "name": "tFlashVarButton::vfunction43"
   },
   {
+   "address": "004ca16b",
+   "name": "tFlashButton::vfunction43"
+  },
+  {
+   "address": "004ca19e",
+   "name": "tFlashButton::vfunction30"
+  },
+  {
    "address": "004ca3da",
    "name": "tCaptureGauge::tCaptureGauge"
   },
   {
+   "address": "004ca6ac",
+   "name": "tCloakButton::vfunction2"
+  },
+  {
+   "address": "004ca810",
+   "name": "tCloakButton::vfunction8"
+  },
+  {
+   "address": "004ca839",
+   "name": "tCloakButton::vfunction30"
+  },
+  {
    "address": "004ca9a9",
    "name": "tQuickTipRectangle::~tQuickTipRectangle"
+  },
+  {
+   "address": "004ca9e3",
+   "name": "tSFCFireButton::vfunction43"
+  },
+  {
+   "address": "004caa09",
+   "name": "tSFCFireButton::vfunction30"
+  },
+  {
+   "address": "004caac9",
+   "name": "tSFCFireButton::vfunction48"
+  },
+  {
+   "address": "004caad6",
+   "name": "tSFCFireButton::vfunction49"
+  },
+  {
+   "address": "004caae7",
+   "name": "tSFCFireButton::vfunction50"
   },
   {
    "address": "004cbd87",
@@ -10995,6 +11315,26 @@
   {
    "address": "004cbf66",
    "name": "FUN_004cbf66"
+  },
+  {
+   "address": "004cc162",
+   "name": "tSFCStatic::scalar_deleting_destructor"
+  },
+  {
+   "address": "004cc17e",
+   "name": "tSFCStatic::~tSFCStatic"
+  },
+  {
+   "address": "004cc7d1",
+   "name": "tSFCPushBtn::vfunction8"
+  },
+  {
+   "address": "004ccc7d",
+   "name": "tHKEntry::~tHKEntry"
+  },
+  {
+   "address": "004ccc9e",
+   "name": "tHKEntry::scalar_deleting_destructor"
   },
   {
    "address": "004cced5",
@@ -11091,6 +11431,10 @@
   {
    "address": "004ce6d5",
    "name": "t2DMapControl::scalar_deleting_destructor"
+  },
+  {
+   "address": "004cf302",
+   "name": "tMinMaxFloat::vfunction7"
   },
   {
    "address": "004cf692",
@@ -11973,6 +12317,38 @@
    "name": "FUN_004d3e75"
   },
   {
+   "address": "004d5084",
+   "name": "tVariableBtn::vfunction8"
+  },
+  {
+   "address": "004d5254",
+   "name": "tVariableBtn::vfunction51"
+  },
+  {
+   "address": "004d5282",
+   "name": "tVariableBtn::vfunction43"
+  },
+  {
+   "address": "004d53b7",
+   "name": "tVariableBtn::vfunction54"
+  },
+  {
+   "address": "004d540d",
+   "name": "tVariableBtn::vfunction55"
+  },
+  {
+   "address": "004d56e5",
+   "name": "tWeaponButtonBase::vfunction60"
+  },
+  {
+   "address": "004d5706",
+   "name": "tWeaponButtonBase::vfunction57"
+  },
+  {
+   "address": "004d5887",
+   "name": "tWeaponButtonBase::vfunction59"
+  },
+  {
    "address": "004d5913",
    "name": "FUN_004d5913"
   },
@@ -11997,12 +12373,28 @@
    "name": "tShieldBtn::vfunction53"
   },
   {
+   "address": "004d69da",
+   "name": "tSystemButton::vfunction52"
+  },
+  {
    "address": "004d69e1",
    "name": "tRepairBtn::vfunction48"
   },
   {
    "address": "004d6a4f",
    "name": "FUN_004d6a4f"
+  },
+  {
+   "address": "004d6a84",
+   "name": "tHitNRunBtn::tHitNRunBtn"
+  },
+  {
+   "address": "004d6aaa",
+   "name": "tHitNRunBtn::scalar_deleting_destructor"
+  },
+  {
+   "address": "004d6ac6",
+   "name": "tHitNRunBtn::~tHitNRunBtn"
   },
   {
    "address": "004d6fb5",
@@ -12265,6 +12657,10 @@
    "name": "tAntiDroneRack::vfunction79"
   },
   {
+   "address": "004d976a",
+   "name": "tAntiDroneRack::vfunction134"
+  },
+  {
    "address": "004d97c2",
    "name": "tAntiDroneRack::vfunction100"
   },
@@ -12499,6 +12895,10 @@
   {
    "address": "004db65f",
    "name": "tDroneRack::vfunction100"
+  },
+  {
+   "address": "004db680",
+   "name": "tDroneRack::vfunction102"
   },
   {
    "address": "004db81c",
@@ -12801,8 +13201,20 @@
    "name": "tESG2::vfunction148"
   },
   {
+   "address": "004dd1e5",
+   "name": "tESG2::vfunction134"
+  },
+  {
    "address": "004dd25c",
    "name": "tDroneRack::vfunction65"
+  },
+  {
+   "address": "004dd30d",
+   "name": "tESG2::vfunction156"
+  },
+  {
+   "address": "004dd352",
+   "name": "tESG2::vfunction157"
   },
   {
    "address": "004ddcaf",
@@ -12903,6 +13315,10 @@
   {
    "address": "004deed4",
    "name": "tFusionCannon::vfunction135"
+  },
+  {
+   "address": "004df37b",
+   "name": "tFusionCannon::vfunction134"
   },
   {
    "address": "004df3e6",
@@ -13251,6 +13667,18 @@
   {
    "address": "004e2b02",
    "name": "tPhaserBank::vfunction39"
+  },
+  {
+   "address": "004e3477",
+   "name": "tPhaserBank::vfunction134"
+  },
+  {
+   "address": "004e3572",
+   "name": "tPhaserBank::vfunction65"
+  },
+  {
+   "address": "004e3acd",
+   "name": "tPhaserBank::vfunction133"
   },
   {
    "address": "004e3dba",
@@ -13905,6 +14333,10 @@
    "name": "tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker"
   },
   {
+   "address": "004ea406",
+   "name": "tPlasmaDRackTube::vfunction134"
+  },
+  {
    "address": "004ea472",
    "name": "tAntiDroneRack::vfunction135"
   },
@@ -14057,6 +14489,10 @@
    "name": "tWeaponMgr::tWeaponCreator::~tWeaponCreator"
   },
   {
+   "address": "004ec26a",
+   "name": "tSphere::~tSphere"
+  },
+  {
    "address": "004ec3ce",
    "name": "tFx_Base::vfunction5"
   },
@@ -14089,8 +14525,20 @@
    "name": "FUN_004edd2f"
   },
   {
+   "address": "004ee046",
+   "name": "tFx_Disruptor::tFx_Disruptor"
+  },
+  {
+   "address": "004ee864",
+   "name": "tFx_Disruptor::vfunction2"
+  },
+  {
    "address": "004ee92f",
    "name": "FUN_004ee92f"
+  },
+  {
+   "address": "004ee98c",
+   "name": "tFx_DisruptorMuzzleFlash::tFx_DisruptorMuzzleFlash"
   },
   {
    "address": "004eea01",
@@ -14103,6 +14551,10 @@
   {
    "address": "004eea22",
    "name": "tFx_DisruptorMuzzleFlash::~tFx_DisruptorMuzzleFlash"
+  },
+  {
+   "address": "004ef0bd",
+   "name": "tFx_Drone::tFx_Drone"
   },
   {
    "address": "004ef160",
@@ -14127,6 +14579,14 @@
   {
    "address": "004f1c94",
    "name": "FUN_004f1c94"
+  },
+  {
+   "address": "004f242a",
+   "name": "tFx_ESGLance::tFx_ESGLance"
+  },
+  {
+   "address": "004f28e3",
+   "name": "tFx_ESGLance::vfunction2"
   },
   {
    "address": "004f294c",
@@ -14157,6 +14617,10 @@
    "name": "tFx_Fissure::tFx_Fissure"
   },
   {
+   "address": "004f3c55",
+   "name": "tFx_Corpses::vfunction12"
+  },
+  {
    "address": "004f3c7d",
    "name": "tFx_Fissure::vfunction14"
   },
@@ -14173,6 +14637,10 @@
    "name": "FUN_004f66d9"
   },
   {
+   "address": "004f6ea7",
+   "name": "tFx_Disruptor::vfunction12"
+  },
+  {
    "address": "004f7799",
    "name": "FUN_004f7799"
   },
@@ -14183,6 +14651,14 @@
   {
    "address": "004f819c",
    "name": "FUN_004f819c"
+  },
+  {
+   "address": "004f81e2",
+   "name": "tFx_Hypermass::tFx_Hypermass"
+  },
+  {
+   "address": "004f823d",
+   "name": "tFx_Hypermass::vfunction12"
   },
   {
    "address": "004f851f",
@@ -14269,6 +14745,10 @@
    "name": "tFx_DisruptorMuzzleFlash::vfunction9"
   },
   {
+   "address": "004fe28d",
+   "name": "tFx_MineBlast::tFx_MineBlast"
+  },
+  {
    "address": "004fed0a",
    "name": "FUN_004fed0a"
   },
@@ -14341,8 +14821,20 @@
    "name": "FUN_00502b0a"
   },
   {
+   "address": "00502b35",
+   "name": "tFx_PPDWave::tFx_PPDWave"
+  },
+  {
    "address": "005032f7",
    "name": "FUN_005032f7"
+  },
+  {
+   "address": "00503474",
+   "name": "tFx_PPDPulse::tFx_PPDPulse"
+  },
+  {
+   "address": "005034d8",
+   "name": "tFx_PPDPulse::vfunction12"
   },
   {
    "address": "00503dac",
@@ -14373,6 +14865,14 @@
    "name": "t3DVisual::vfunction26"
   },
   {
+   "address": "0050407f",
+   "name": "FUN_0050407f"
+  },
+  {
+   "address": "00504086",
+   "name": "FUN_00504086"
+  },
+  {
    "address": "0050408d",
    "name": "tFx_Probe::tFx_Probe"
   },
@@ -14391,6 +14891,10 @@
   {
    "address": "00504110",
    "name": "tFx_Probe::~tFx_Probe"
+  },
+  {
+   "address": "0050413e",
+   "name": "tFx_Probe::vfunction2"
   },
   {
    "address": "00504316",
@@ -14433,8 +14937,28 @@
    "name": "FUN_00507903"
   },
   {
+   "address": "0050878d",
+   "name": "tFx_TRBeam::vfunction2"
+  },
+  {
    "address": "005087f6",
    "name": "FUN_005087f6"
+  },
+  {
+   "address": "00508f5a",
+   "name": "tNebula_GlobalExt::vfunction3"
+  },
+  {
+   "address": "00508f6c",
+   "name": "tNebula_GlobalExt::vfunction5"
+  },
+  {
+   "address": "00509057",
+   "name": "tNebula_GlobalExt::vfunction6"
+  },
+  {
+   "address": "00509077",
+   "name": "tNebula_GlobalExt::vfunction8"
   },
   {
    "address": "005096fb",
@@ -14465,6 +14989,10 @@
    "name": "tState_Namespace_HUDText::tHUDText_SFC::tHUDText_SFC"
   },
   {
+   "address": "0050a344",
+   "name": "tState_Namespace_HUDText::tHUDText_SFC::scalar_deleting_destructor"
+  },
+  {
    "address": "0050a3a9",
    "name": "tHUDText_Base::~tHUDText_Base"
   },
@@ -14479,6 +15007,18 @@
   {
    "address": "0050af7c",
    "name": "FUN_0050af7c"
+  },
+  {
+   "address": "0050b11d",
+   "name": "tScrollText_Base::vfunction6"
+  },
+  {
+   "address": "0050b1a0",
+   "name": "tScrollText_Base::vfunction5"
+  },
+  {
+   "address": "0050b227",
+   "name": "tScrollText_Base::vfunction13"
   },
   {
    "address": "0050b399",
@@ -14509,8 +15049,20 @@
    "name": "tState_Namespace_HUDText::tHUDText_SFC::vfunction6"
   },
   {
+   "address": "0050b866",
+   "name": "tState_Namespace_ScrollText::tScrollText_SFC::vfunction8"
+  },
+  {
+   "address": "0050b8c9",
+   "name": "tState_Namespace_ScrollText::tScrollText_SFC::vfunction7"
+  },
+  {
    "address": "0050b96a",
    "name": "tBasicFileCache::tBasicFileCache"
+  },
+  {
+   "address": "0050b9a2",
+   "name": "tShuttleConversionBase::vfunction7"
   },
   {
    "address": "0050b9a6",
@@ -14937,6 +15489,10 @@
    "name": "tAIESGOfficer::vfunction13_for_tAIOfficer"
   },
   {
+   "address": "005123a2",
+   "name": "tAIESGLanceOfficer::vfunction6_for_tAIOfficer"
+  },
+  {
    "address": "00512a03",
    "name": "tAIMaulerOfficer::tAIMaulerOfficer"
   },
@@ -15055,6 +15611,10 @@
   {
    "address": "0051536e",
    "name": "tAIECMOfficer::vfunction3_for_tAIOfficer"
+  },
+  {
+   "address": "005155bf",
+   "name": "tAIECCMOfficer::vfunction2_for_tExtraEnergyRequest"
   },
   {
    "address": "005159ba",
@@ -15829,6 +16389,14 @@
    "name": "tCommandHelmMoveObject::tCommandHelmMoveObject"
   },
   {
+   "address": "005247ee",
+   "name": "tCommandHelmFireProbe::tCommandHelmFireProbe"
+  },
+  {
+   "address": "0052480f",
+   "name": "tCommandHelmFireProbe::vfunction2"
+  },
+  {
    "address": "0052486f",
    "name": "FUN_0052486f"
   },
@@ -16019,6 +16587,14 @@
   {
    "address": "00529937",
    "name": "FUN_00529937"
+  },
+  {
+   "address": "00529973",
+   "name": "tMapObject::scalar_deleting_destructor"
+  },
+  {
+   "address": "00529a1d",
+   "name": "tMapObject::~tMapObject"
   },
   {
    "address": "00529a4f",
@@ -16313,6 +16889,10 @@
    "name": "FUN_005364e7"
   },
   {
+   "address": "00536f15",
+   "name": "tETrait_Explosion::tETrait_Explosion"
+  },
+  {
    "address": "00536f73",
    "name": "tETrait_Explosion::vfunction6"
   },
@@ -16323,6 +16903,10 @@
   {
    "address": "00536f95",
    "name": "tETrait_Explosion::~tETrait_Explosion"
+  },
+  {
+   "address": "00536fcf",
+   "name": "tETrait_Explosion::vfunction4"
   },
   {
    "address": "00537052",
@@ -16347,6 +16931,10 @@
   {
    "address": "005374ad",
    "name": "tETrait_PlasmaVent::scalar_deleting_destructor"
+  },
+  {
+   "address": "005374c9",
+   "name": "tETrait::~tETrait"
   },
   {
    "address": "00537bc2",
@@ -16673,6 +17261,14 @@
    "name": "tPoliticalTensionMatrix::vfunction2_for_tStreamable"
   },
   {
+   "address": "0053c5bf",
+   "name": "tCharacterScore::vfunction2"
+  },
+  {
+   "address": "0053c5da",
+   "name": "tCharacterScore::vfunction3"
+  },
+  {
    "address": "0053ccd0",
    "name": "tMissionCompleteResults::scalar_deleting_destructor"
   },
@@ -16723,6 +17319,10 @@
   {
    "address": "0053e063",
    "name": "tTeamSlot::scalar_deleting_destructor"
+  },
+  {
+   "address": "0053e59f",
+   "name": "tCharacterScore::~tCharacterScore"
   },
   {
    "address": "0053e70e",
@@ -16895,6 +17495,10 @@
   {
    "address": "0053ffd7",
    "name": "FUN_0053ffd7"
+  },
+  {
+   "address": "00540cc1",
+   "name": "tTeamInfo::vfunction2"
   },
   {
    "address": "0054121a",
@@ -17585,6 +18189,10 @@
    "name": "tNotify::vfunction9_for_tAllocatedClass"
   },
   {
+   "address": "00547a1c",
+   "name": "tState_Namespace_Tactical::tCameraMgrEx::vfunction9"
+  },
+  {
    "address": "00547a20",
    "name": "FUN_00547a20"
   },
@@ -17785,6 +18393,10 @@
    "name": "nStoredProcedureArguments::tGetNearestBaseRequest::~tGetNearestBaseRequest"
   },
   {
+   "address": "0054b7b7",
+   "name": "nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseRequest"
+  },
+  {
    "address": "0054ba13",
    "name": "FUN_0054ba13"
   },
@@ -17893,6 +18505,10 @@
    "name": "nStoredProcedureArguments::tMetaMapDescStore::~tMetaMapDescStore"
   },
   {
+   "address": "0054cd53",
+   "name": "nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStore"
+  },
+  {
    "address": "0054ceec",
    "name": "nStoredProcedureArguments::tStoreBattleResultRequest::vfunction3"
   },
@@ -17905,8 +18521,20 @@
    "name": "FUN_0054d080"
   },
   {
+   "address": "0054dcf0",
+   "name": "nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse::tMetaMapMoveResponse"
+  },
+  {
    "address": "0054dd67",
    "name": "nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse::scalar_deleting_destructor"
+  },
+  {
+   "address": "0054ddd5",
+   "name": "nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse::tMetaMapMoveResponse"
+  },
+  {
+   "address": "0054deab",
+   "name": "nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse::vfunction3"
   },
   {
    "address": "0054deec",
@@ -17951,6 +18579,10 @@
   {
    "address": "0054edd0",
    "name": "nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::~tRequestEmpireStatusResponse"
+  },
+  {
+   "address": "0054eddb",
+   "name": "nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatus"
   },
   {
    "address": "0054edf4",
@@ -18009,6 +18641,10 @@
    "name": "nStoredProcedureArguments::tMetaMapDescStore::vfunction3"
   },
   {
+   "address": "0054fa29",
+   "name": "nStoredProcedureArguments::tAddPreparedMissionRequest::vfunction2"
+  },
+  {
    "address": "0054fa6d",
    "name": "nStoredProcedureArguments::tAddPreparedMissionRequest::vfunction3"
   },
@@ -18057,6 +18693,10 @@
    "name": "FUN_005505f1"
   },
   {
+   "address": "0055089d",
+   "name": "nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionRequest"
+  },
+  {
    "address": "0055095b",
    "name": "nStoredProcedureArguments::tExistPreparedMissionRequest::vfunction3"
   },
@@ -18069,8 +18709,16 @@
    "name": "nStoredProcedureArguments::tForfeitEvent::vfunction2"
   },
   {
+   "address": "00550a1e",
+   "name": "nStoredProcedureArguments::tForfeitEvent::tForfeitEvent"
+  },
+  {
    "address": "00550a63",
    "name": "nStoredProcedureArguments::tForfeitEvent::scalar_deleting_destructor"
+  },
+  {
+   "address": "00550ac3",
+   "name": "nStoredProcedureArguments::tForfeitEvent::tForfeitEvent"
   },
   {
    "address": "00550bdb",
@@ -18091,6 +18739,10 @@
   {
    "address": "00550f73",
    "name": "nStoredProcedureArguments::tMissionMatchEvent::~tMissionMatchEvent"
+  },
+  {
+   "address": "00550fa8",
+   "name": "nStoredProcedureArguments::tMissionMatchEvent::tMissionMatchEvent"
   },
   {
    "address": "00551189",
@@ -18135,6 +18787,10 @@
   {
    "address": "00551710",
    "name": "nStoredProcedureArguments::tReadyToPlayRequest::~tReadyToPlayRequest"
+  },
+  {
+   "address": "00551745",
+   "name": "nStoredProcedureArguments::tReadyToPlayRequest::tReadyToPlayRequest"
   },
   {
    "address": "005517b6",
@@ -18205,6 +18861,10 @@
    "name": "nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::vfunction2"
   },
   {
+   "address": "0055524e",
+   "name": "nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::vfunction3"
+  },
+  {
    "address": "005552c5",
    "name": "nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::scalar_deleting_destructor"
   },
@@ -18229,6 +18889,14 @@
    "name": "nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest"
   },
   {
+   "address": "00555463",
+   "name": "nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest"
+  },
+  {
+   "address": "005554c9",
+   "name": "nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest"
+  },
+  {
    "address": "005555a9",
    "name": "nStoredProcedureArguments::tRequestAssignCombatDamagePrestige::vfunction3"
   },
@@ -18243,6 +18911,22 @@
   {
    "address": "00555daf",
    "name": "FUN_00555daf"
+  },
+  {
+   "address": "00555dc8",
+   "name": "nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDRequest"
+  },
+  {
+   "address": "00555e27",
+   "name": "nStoredProcedureArguments::tSetPreparedMissionsIDRequest::~tSetPreparedMissionsIDRequest"
+  },
+  {
+   "address": "00555e6b",
+   "name": "nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDRequest"
+  },
+  {
+   "address": "00555f07",
+   "name": "nStoredProcedureArguments::tSetPreparedMissionsIDRequest::vfunction2"
   },
   {
    "address": "00555f4b",
@@ -18361,6 +19045,22 @@
    "name": "FUN_005596ed"
   },
   {
+   "address": "00559d66",
+   "name": "nStoredProcedureArguments::tSellShipRequest::tSellShipRequest"
+  },
+  {
+   "address": "00559e17",
+   "name": "nStoredProcedureArguments::tSellShipRequest::~tSellShipRequest"
+  },
+  {
+   "address": "0055a089",
+   "name": "nStoredProcedureArguments::tSellShipRequest::vfunction2"
+  },
+  {
+   "address": "0055a0e1",
+   "name": "nStoredProcedureArguments::tSellShipRequest::vfunction3"
+  },
+  {
    "address": "0055a13a",
    "name": "FUN_0055a13a"
   },
@@ -18371,6 +19071,26 @@
   {
    "address": "0055a1e2",
    "name": "FUN_0055a1e2"
+  },
+  {
+   "address": "0055a9f2",
+   "name": "nStoredProcedureArguments::tStoreShipsRequest::tStoreShipsRequest"
+  },
+  {
+   "address": "0055aa3e",
+   "name": "nStoredProcedureArguments::tStoreShipsRequest::scalar_deleting_destructor"
+  },
+  {
+   "address": "0055aa9e",
+   "name": "nStoredProcedureArguments::tStoreShipsRequest::tStoreShipsRequest"
+  },
+  {
+   "address": "0055ab3a",
+   "name": "nStoredProcedureArguments::tStoreShipsRequest::vfunction2"
+  },
+  {
+   "address": "0055ab65",
+   "name": "nStoredProcedureArguments::tStoreShipsRequest::vfunction3"
   },
   {
    "address": "0055b083",
@@ -18429,6 +19149,42 @@
    "name": "FUN_0055dbdb"
   },
   {
+   "address": "0055dbdf",
+   "name": "nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfo"
+  },
+  {
+   "address": "0055dbf1",
+   "name": "nStoredProcedureArguments::tRequestChatServerInfo::scalar_deleting_destructor"
+  },
+  {
+   "address": "0055dc61",
+   "name": "nStoredProcedureArguments::tRequestChatServerInfo::~tRequestChatServerInfo"
+  },
+  {
+   "address": "0055e4b2",
+   "name": "nStoredProcedureArguments::tRequestPlaceBase::tRequestPlaceBase"
+  },
+  {
+   "address": "0055e4f7",
+   "name": "nStoredProcedureArguments::tRequestPlaceBase::scalar_deleting_destructor"
+  },
+  {
+   "address": "0055e513",
+   "name": "nStoredProcedureArguments::tRequestPlaceBase::tRequestPlaceBase"
+  },
+  {
+   "address": "0055e574",
+   "name": "nStoredProcedureArguments::tRequestPlaceBase::~tRequestPlaceBase"
+  },
+  {
+   "address": "0055e5be",
+   "name": "nStoredProcedureArguments::tRequestPlaceBase::vfunction2"
+  },
+  {
+   "address": "0055e5e6",
+   "name": "nStoredProcedureArguments::tRequestPlaceBase::vfunction3"
+  },
+  {
    "address": "0055e60f",
    "name": "FUN_0055e60f"
   },
@@ -18453,8 +19209,32 @@
    "name": "FUN_0055e89a"
   },
   {
+   "address": "0055eadd",
+   "name": "nStoredProcedureArguments::tGetNotifies::tGetNotifies"
+  },
+  {
+   "address": "0055eaef",
+   "name": "nStoredProcedureArguments::tGetNotifies::scalar_deleting_destructor"
+  },
+  {
+   "address": "0055eb0b",
+   "name": "nStoredProcedureArguments::tGetNotifies::~tGetNotifies"
+  },
+  {
+   "address": "0055f567",
+   "name": "tMetaMessage::tMetaMessage"
+  },
+  {
    "address": "0055f80d",
    "name": "FUN_0055f80d"
+  },
+  {
+   "address": "0055f8b1",
+   "name": "nStoredProcedureArguments::tAllMetaMapHexesRequest::vfunction2"
+  },
+  {
+   "address": "0055f8bd",
+   "name": "nStoredProcedureArguments::tAllMetaMapHexesRequest::vfunction3"
   },
   {
    "address": "0055f8ea",
@@ -18465,8 +19245,24 @@
    "name": "FUN_0055f939"
   },
   {
+   "address": "0055fae0",
+   "name": "tVerification::tVerification"
+  },
+  {
    "address": "0055fb62",
    "name": "tVerification::scalar_deleting_destructor"
+  },
+  {
+   "address": "0055ff6d",
+   "name": "nStoredProcedureArguments::tStoreBattleResultRequest::tStoreBattleResultRequest"
+  },
+  {
+   "address": "0055ffc2",
+   "name": "nStoredProcedureArguments::tStoreBattleResultRequest::tStoreBattleResultRequest"
+  },
+  {
+   "address": "00560000",
+   "name": "nStoredProcedureArguments::tStoreBattleResultRequest::~tStoreBattleResultRequest"
   },
   {
    "address": "0056005c",
@@ -19953,6 +20749,10 @@
    "name": "tTaskPrepareMatchedMission::~tTaskPrepareMatchedMission"
   },
   {
+   "address": "005822ae",
+   "name": "FUN_005822ae"
+  },
+  {
    "address": "005856fd",
    "name": "FUN_005856fd"
   },
@@ -21129,12 +21929,28 @@
    "name": "nAsyncMapProcedures::tCorrectBaseAIBug::~tCorrectBaseAIBug"
   },
   {
+   "address": "005aaf64",
+   "name": "nAsyncMapProcedures::tCreateBaseAIs::scalar_deleting_destructor"
+  },
+  {
+   "address": "005aaf80",
+   "name": "nAsyncMapProcedures::tCreateBaseAIs::~tCreateBaseAIs"
+  },
+  {
    "address": "005ab613",
    "name": "nAsyncMapProcedures::tEconomicReport::scalar_deleting_destructor"
   },
   {
    "address": "005ab62f",
    "name": "nAsyncMapProcedures::tEconomicReport::~tEconomicReport"
+  },
+  {
+   "address": "005ab6d9",
+   "name": "nAsyncMapProcedures::tEconomicStatusRequest::scalar_deleting_destructor"
+  },
+  {
+   "address": "005ab6f5",
+   "name": "nAsyncMapProcedures::tEconomicStatusRequest::~tEconomicStatusRequest"
   },
   {
    "address": "005abaac",
@@ -21213,6 +22029,18 @@
    "name": "nAsyncMapProcedures::tMoveAccepted::~tMoveAccepted"
   },
   {
+   "address": "005ae56b",
+   "name": "nAsyncMapProcedures::tMoveAIs::scalar_deleting_destructor"
+  },
+  {
+   "address": "005ae587",
+   "name": "nAsyncMapProcedures::tMoveAIs::~tMoveAIs"
+  },
+  {
+   "address": "005af179",
+   "name": "nAsyncMapProcedures::tMoveAIs::vfunction5"
+  },
+  {
    "address": "005b0406",
    "name": "FUN_005b0406"
   },
@@ -21267,6 +22095,18 @@
   {
    "address": "005b354b",
    "name": "nAsyncMapProcedures::tRequestTerrainAtHex::~tRequestTerrainAtHex"
+  },
+  {
+   "address": "005b3825",
+   "name": "nAsyncMapProcedures::tTakeCensus::scalar_deleting_destructor"
+  },
+  {
+   "address": "005b3841",
+   "name": "nAsyncMapProcedures::tTakeCensus::~tTakeCensus"
+  },
+  {
+   "address": "005b40e8",
+   "name": "nAsyncMapProcedures::tTakeCensus::vfunction5"
   },
   {
    "address": "005b49ab",
@@ -22185,12 +23025,20 @@
    "name": "nAsyncChatProcedures::tRequestServerInfo::~tRequestServerInfo"
   },
   {
+   "address": "005c88e8",
+   "name": "nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse::tRequestChatServerInfoResponse"
+  },
+  {
    "address": "005c8a7b",
    "name": "nChat::tChannelSeed::tChannelSeed"
   },
   {
    "address": "005c8ab2",
    "name": "nChat::tChannelSeed::vfunction1"
+  },
+  {
+   "address": "005c8c2f",
+   "name": "FUN_005c8c2f"
   },
   {
    "address": "005c8da5",
@@ -22215,6 +23063,18 @@
   {
    "address": "005cae82",
    "name": "tChatRelayS::~tChatRelayS"
+  },
+  {
+   "address": "005cb219",
+   "name": "nChat::tServerInfo::tServerInfo"
+  },
+  {
+   "address": "005cb32d",
+   "name": "nChat::tServerInfo::vfunction2"
+  },
+  {
+   "address": "005cb368",
+   "name": "nChat::tServerInfo::vfunction3"
   },
   {
    "address": "005cb58e",
@@ -22297,6 +23157,18 @@
    "name": "tMessengerRelayS::vfunction5"
   },
   {
+   "address": "005cf3ca",
+   "name": "tMetaMessage::tMetaMessage"
+  },
+  {
+   "address": "005cf44d",
+   "name": "tMetaMessage::vfunction2"
+  },
+  {
+   "address": "005cf473",
+   "name": "tMetaMessage::vfunction3"
+  },
+  {
    "address": "005cf572",
    "name": "nAsyncSecurityProcedures::tChallengeClient::scalar_deleting_destructor"
   },
@@ -22333,6 +23205,10 @@
    "name": "nAsyncSecurityProcedures::tVerifyClient::~tVerifyClient"
   },
   {
+   "address": "005cfe81",
+   "name": "nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse::scalar_deleting_destructor"
+  },
+  {
    "address": "005cfe9d",
    "name": "FUN_005cfe9d"
   },
@@ -22355,6 +23231,14 @@
   {
    "address": "005d05d9",
    "name": "tSecurityRelayS::vfunction4"
+  },
+  {
+   "address": "005d09d7",
+   "name": "tVerification::vfunction2"
+  },
+  {
+   "address": "005d09e9",
+   "name": "tVerification::vfunction3"
   },
   {
    "address": "005d1353",
@@ -22475,6 +23359,18 @@
   {
    "address": "005d4a6b",
    "name": "tServerStats::~tServerStats"
+  },
+  {
+   "address": "005d4b34",
+   "name": "tServerWatchdog::scalar_deleting_destructor"
+  },
+  {
+   "address": "005d4b50",
+   "name": "tServerWatchdog::~tServerWatchdog"
+  },
+  {
+   "address": "005d4bb2",
+   "name": "tServerWatchdog::vfunction5"
   },
   {
    "address": "005d4ecf",
@@ -22631,6 +23527,22 @@
   {
    "address": "005dc698",
    "name": "tMemberCallback<nAsyncClientNewsProcedure::tGetNewsResponse,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientNewsProcedure::tGetNewsResponse,nDataStore::tBuffer_const*>"
+  },
+  {
+   "address": "005dc72c",
+   "name": "nAsyncClientNewsProcedure::tGetNewsResponse::scalar_deleting_destructor"
+  },
+  {
+   "address": "005dc748",
+   "name": "nAsyncClientNewsProcedure::tGetNewsResponse::~tGetNewsResponse"
+  },
+  {
+   "address": "005dc881",
+   "name": "nAsyncClientNewsProcedure::tNewsFlash::scalar_deleting_destructor"
+  },
+  {
+   "address": "005dc89d",
+   "name": "nAsyncClientNewsProcedure::tNewsFlash::~tNewsFlash"
   },
   {
    "address": "005dc8a8",
@@ -22997,6 +23909,14 @@
    "name": "FUN_005dfffa"
   },
   {
+   "address": "005e0073",
+   "name": "nAsyncClientMapProcedures::tMapChange::scalar_deleting_destructor"
+  },
+  {
+   "address": "005e008f",
+   "name": "nAsyncClientMapProcedures::tMapChange::~tMapChange"
+  },
+  {
    "address": "005e009a",
    "name": "FUN_005e009a"
   },
@@ -23011,6 +23931,14 @@
   {
    "address": "005e028e",
    "name": "tMemberCallback<nAsyncClientMapProcedures::tMoveResponse,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMapProcedures::tMoveResponse,nDataStore::tBuffer_const*>"
+  },
+  {
+   "address": "005e0322",
+   "name": "nAsyncClientMapProcedures::tMoveResponse::scalar_deleting_destructor"
+  },
+  {
+   "address": "005e033e",
+   "name": "nAsyncClientMapProcedures::tMoveResponse::~tMoveResponse"
   },
   {
    "address": "005e0403",
@@ -23041,12 +23969,28 @@
    "name": "FUN_005e0eaa"
   },
   {
+   "address": "005e0faa",
+   "name": "nAsyncClientMapProcedures::tRequestLogonInformation::scalar_deleting_destructor"
+  },
+  {
+   "address": "005e0fc6",
+   "name": "nAsyncClientMapProcedures::tRequestLogonInformation::~tRequestLogonInformation"
+  },
+  {
    "address": "005e1782",
    "name": "FUN_005e1782"
   },
   {
    "address": "005e17b5",
    "name": "FUN_005e17b5"
+  },
+  {
+   "address": "005e1876",
+   "name": "nAsyncClientMapProcedures::tUpdateFleetIcons::scalar_deleting_destructor"
+  },
+  {
+   "address": "005e1892",
+   "name": "nAsyncClientMapProcedures::tUpdateFleetIcons::~tUpdateFleetIcons"
   },
   {
    "address": "005e1e50",
@@ -23567,6 +24511,10 @@
   {
    "address": "005e4606",
    "name": "FUN_005e4606"
+  },
+  {
+   "address": "005e4783",
+   "name": "tMetaMapSprite::vfunction1"
   },
   {
    "address": "005e48be",
@@ -24913,6 +25861,22 @@
    "name": "FUN_00600e47"
   },
   {
+   "address": "00600e70",
+   "name": "tMedalsPanel::tMedalsPanel"
+  },
+  {
+   "address": "00600e82",
+   "name": "tMedalsPanel::scalar_deleting_destructor"
+  },
+  {
+   "address": "00600e9e",
+   "name": "tMedalsPanel::~tMedalsPanel"
+  },
+  {
+   "address": "00600f61",
+   "name": "tMedalsPanel::vfunction20"
+  },
+  {
    "address": "00600f8d",
    "name": "tMetaClientPanel::vfunction15"
   },
@@ -25495,6 +26459,14 @@
   {
    "address": "0060cd90",
    "name": "tLogMessage::~tLogMessage"
+  },
+  {
+   "address": "0060ce20",
+   "name": "tStringMessage::vfunction5"
+  },
+  {
+   "address": "0060ce3c",
+   "name": "tStringMessage::vfunction2"
   },
   {
    "address": "0060ce78",
@@ -31921,6 +32893,10 @@
    "name": "nSwitch::tResponse::~tResponse"
   },
   {
+   "address": "00716400",
+   "name": "nSwitch::tRequestWithResponse::~tRequestWithResponse"
+  },
+  {
    "address": "007186c0",
    "name": "FUN_007186c0"
   },
@@ -32540,6 +33516,14 @@
    "name": "tShipSystemsExt::tShipSystemsExt"
   },
   {
+   "address": "0044abb8",
+   "name": "tShipSystemsExt::vfunction177"
+  },
+  {
+   "address": "0044b637",
+   "name": "tShipSystemsExt::vfunction157"
+  },
+  {
    "address": "0044c35d",
    "name": "FUN_0044c35d"
   },
@@ -32566,6 +33550,10 @@
   {
    "address": "00454291",
    "name": "tIndividualShipSystemList::vfunction32"
+  },
+  {
+   "address": "004547a9",
+   "name": "tTractorSystem::vfunction63"
   },
   {
    "address": "0045860b",
@@ -32712,6 +33700,14 @@
    "name": "FUN_004bd443"
   },
   {
+   "address": "004c042c",
+   "name": "tTurnRateBar::vfunction55_for_tControl"
+  },
+  {
+   "address": "004c04db",
+   "name": "tChargeRateBar::vfunction55_for_tControl"
+  },
+  {
    "address": "004c0861",
    "name": "tControl::~tControl"
   },
@@ -32776,6 +33772,10 @@
    "name": "tFusionCannon::vfunction124"
   },
   {
+   "address": "004df200",
+   "name": "tFusionCannon::vfunction133"
+  },
+  {
    "address": "004e0094",
    "name": "tHeavyPhotonTube::vfunction124"
   },
@@ -32816,6 +33816,10 @@
    "name": "tPlasmaLauncher::vfunction65"
   },
   {
+   "address": "004ed8b7",
+   "name": "tFx_Corpses::tFx_Corpses"
+  },
+  {
    "address": "004fa58f",
    "name": "FUN_004fa58f"
   },
@@ -32854,6 +33858,10 @@
   {
    "address": "00509e09",
    "name": "FUN_00509e09"
+  },
+  {
+   "address": "0050a360",
+   "name": "tState_Namespace_HUDText::tHUDText_SFC::~tHUDText_SFC"
   },
   {
    "address": "0050a3b0",
@@ -33060,6 +34068,10 @@
    "name": "tShipStrength::vfunction2"
   },
   {
+   "address": "00537a9c",
+   "name": "tETrait_PlasmaVent::vfunction5"
+  },
+  {
    "address": "00537c73",
    "name": "FUN_00537c73"
   },
@@ -33104,6 +34116,10 @@
    "name": "tTeamSlot::~tTeamSlot"
   },
   {
+   "address": "00540bff",
+   "name": "tTeamInfo::tTeamInfo"
+  },
+  {
    "address": "0054313e",
    "name": "FUN_0054313e"
   },
@@ -33132,16 +34148,20 @@
    "name": "nStoredProcedureArguments::tCreateAICharactersRequest::tCreateAICharactersResponse::vfunction2"
   },
   {
-   "address": "0055524e",
-   "name": "nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::vfunction3"
-  },
-  {
    "address": "005563dd",
    "name": "nStoredProcedureArguments::tBidRequest::tBidRequest"
   },
   {
    "address": "005585a1",
    "name": "FUN_005585a1"
+  },
+  {
+   "address": "00559e7f",
+   "name": "nStoredProcedureArguments::tSellShipRequest::tSellShipRequest"
+  },
+  {
+   "address": "0055aa5a",
+   "name": "nStoredProcedureArguments::tStoreShipsRequest::~tStoreShipsRequest"
   },
   {
    "address": "0055ed0f",
@@ -33216,8 +34236,8 @@
    "name": "FUN_0057e070"
   },
   {
-   "address": "005822ae",
-   "name": "FUN_005822ae"
+   "address": "0059f77e",
+   "name": "nSwitch::tRequestWithResponse::scalar_deleting_destructor"
   },
   {
    "address": "005a710e",
@@ -33330,6 +34350,10 @@
   {
    "address": "005c7fbb",
    "name": "FUN_005c7fbb"
+  },
+  {
+   "address": "005cfe4a",
+   "name": "nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse::~tVerifyClientRequestResponse"
   },
   {
    "address": "005d392a",
