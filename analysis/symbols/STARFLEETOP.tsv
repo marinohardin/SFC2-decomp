@@ -1782,7 +1782,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00434dcc	function	tQueue<twQueueName>::tQueue<twQueueName>	tQueue<twQueueName>	??0twIORequestQueueManager@@QAE@XZ	callers		rtti
 0x00434e14	function	tFSCookiePart::scalar_deleting_destructor	tFSCookiePart				rtti
 0x00434e2f	function	tFSCookiePart::scalar_deleting_destructor	tFSCookiePart				fid
-0x00434e4b	function	tFSCookiePart::~tFSCookiePart	tFSCookiePart				rtti
+0x00434e4b	function	tFSCookiePart::~tFSCookiePart	tFSCookiePart	??1tFSCookiePart@@UAE@XZ	claim		rtti
 0x00434e86	function	fn_00434e86					none
 0x00434eb3	function	fn_00434eb3					none
 0x00434ebd	function	twClock::twClock	twClock				rtti
@@ -1917,7 +1917,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00435c0f	function	fn_00435c0f					none
 0x00435c4c	function	tQueue<twQueueName>::~tQueue<twQueueName>	tQueue<twQueueName>				rtti
 0x00435c66	function	tFileSystemCookieManager<twVolume,twDir,twPath>::tFileSystemCookieManager<twVolume,twDir,twPath>	tFileSystemCookieManager<twVolume,twDir,twPath>				rtti
-0x00435cf2	function	tFileSystemCookieManager<twVolume,twDir,twPath>::~tFileSystemCookieManager<twVolume,twDir,twPath>	tFileSystemCookieManager<twVolume,twDir,twPath>				rtti
+0x00435cf2	function	tFileSystemCookieManager<twVolume,twDir,twPath>::~tFileSystemCookieManager<twVolume,twDir,twPath>	tFileSystemCookieManager<twVolume,twDir,twPath>	??1?$tFileSystemCookieManager@VtwVolume@@VtwDir@@VtwPath@@@@QAE@XZ	add		rtti
 0x00435d9f	function	tQueue<twQueueName>::scalar_deleting_destructor	tQueue<twQueueName>				rtti
 0x00435dcb	function	tFileSystemCookieManager<twVolume,twDir,twPath>::scalar_deleting_destructor	tFileSystemCookieManager<twVolume,twDir,twPath>				rtti
 0x00435de7	function	tValueCountMap<tVolume,twVolume,std::less<tVolume>_>::~tValueCountMap<tVolume,twVolume,std::less<tVolume>_>	tValueCountMap<tVolume,twVolume,std::less<tVolume>_>				rtti
