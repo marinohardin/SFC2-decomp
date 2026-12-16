@@ -5843,11 +5843,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ca522	function	fn_004ca522	tCaptureGauge				vtable
 0x004ca5fb	function	fn_004ca5fb					none
 0x004ca630	function	fn_004ca630					none
-0x004ca6ac	function	fn_004ca6ac	tCloakButton				vtable
+0x004ca6ac	function	fn_004ca6ac	tCloakButton	?vfunction2@tCloakButton@@UAEX_N@Z	claim		vtable
 0x004ca6be	function	tCloakButton::scalar_deleting_destructor	tCloakButton				rtti
 0x004ca6da	function	tCloakButton::~tCloakButton	tCloakButton				rtti
 0x004ca729	function	fn_004ca729	tCloakButton				vtable
-0x004ca810	function	fn_004ca810	tCloakButton				vtable
+0x004ca810	function	fn_004ca810	tCloakButton	?vfunction8@tCloakButton@@UAEXPBUtRect@@@Z	claim		vtable
 0x004ca839	function	fn_004ca839	tCloakButton				vtable
 0x004ca899	function	fn_004ca899	tCloakButton				vtable
 0x004ca902	function	fn_004ca902					none
