@@ -18,6 +18,11 @@ namespace nStoredProcedureArguments
 	class tGetNearestBaseRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		// The nested response, by RTTI (.?AVtGetNearestBaseResponse@tGetNearestBaseRequest@
+		// nStoredProcedureArguments@@): constructor 0x0054b627, scalar deleting destructor
+		// 0x0054b663, destructor 0x0054b67f. Its layout is not recovered.
+		class tGetNearestBaseResponse;
+
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
 		// not recovered.
 		tGetNearestBaseRequest();
