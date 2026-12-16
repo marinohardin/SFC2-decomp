@@ -7450,8 +7450,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004fe128	function	fn_004fe128					none
 0x004fe132	function	fn_004fe132					none
 0x004fe159	function	fn_004fe159					none
-0x004fe1f1	function	fn_004fe1f1					none
-0x004fe28d	function	tFx_MineBlast::tFx_MineBlast	tFx_MineBlast				rtti
+0x004fe1f1	function	fn_004fe1f1		?fn_004fe1f1@@YAXXZ	add		none
+0x004fe28d	function	tFx_MineBlast::tFx_MineBlast	tFx_MineBlast	??0tFx_MineBlast@@QAE@M@Z	claim		rtti
 0x004fe2f1	function	fn_004fe2f1	tFx_MineBlast				vtable
 0x004fe32b	function	fn_004fe32b	tFx_MineBlast				vtable
 0x004fe33e	function	fn_004fe33e	tFx_MineBlast				vtable
