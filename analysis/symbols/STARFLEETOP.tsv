@@ -2123,7 +2123,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043a0db	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
 0x0043a2b3	function	tOfficerSystem::tOfficerSystem	tOfficerSystem				rtti
 0x0043a499	function	fn_0043a499	tOfficerSystem				vtable
-0x0043a4a0	function	fn_0043a4a0	tCloakSystem				vtable
+0x0043a4a0	function	fn_0043a4a0	tCloakSystem	?vfunction101@tCloakSystem@@UAEHXZ	claim		vtable
 0x0043a4a7	function	fn_0043a4a7	tOfficerSystem				vtable
 0x0043a4b9	function	fn_0043a4b9	tOfficerSystem				vtable
 0x0043a4c0	function	tOfficerSystem::scalar_deleting_destructor	tOfficerSystem				rtti
