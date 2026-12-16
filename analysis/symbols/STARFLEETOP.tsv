@@ -7715,8 +7715,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050a2cb	function	fn_0050a2cb					none
 0x0050a2e1	function	fn_0050a2e1		??0fn_0050a2e1_Fields@@QAE@JJPBEJ@Z	claim		none
 0x0050a321	function	tState_Namespace_HUDText::tHUDText_SFC::tHUDText_SFC	tState_Namespace_HUDText::tHUDText_SFC	??0tHUDText_SFC@tState_Namespace_HUDText@@QAE@XZ	claim		claim
-0x0050a344	function	tState_Namespace_HUDText::tHUDText_SFC::scalar_deleting_destructor	tState_Namespace_HUDText::tHUDText_SFC				rtti
-0x0050a360	function	tState_Namespace_HUDText::tHUDText_SFC::~tHUDText_SFC	tState_Namespace_HUDText::tHUDText_SFC				rtti
+0x0050a344	function	tState_Namespace_HUDText::tHUDText_SFC::scalar_deleting_destructor	tState_Namespace_HUDText::tHUDText_SFC	??_GtHUDText_SFC@tState_Namespace_HUDText@@UAEPAXI@Z	claim		rtti
+0x0050a360	function	tState_Namespace_HUDText::tHUDText_SFC::~tHUDText_SFC	tState_Namespace_HUDText::tHUDText_SFC	??1tHUDText_SFC@tState_Namespace_HUDText@@UAE@XZ	claim		rtti
 0x0050a3a9	function	tHUDText_Base::~tHUDText_Base	tHUDText_Base	??1tHUDText_Base@@UAE@XZ	claim		claim
 0x0050a3b0	function	tHUDText_Base::scalar_deleting_destructor	tHUDText_Base	??_GtHUDText_Base@@UAEPAXI@Z	claim		rtti
 0x0050a3cd	function	fn_0050a3cd					none
