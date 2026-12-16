@@ -38,6 +38,28 @@ tStoresState::tItemRates::tItemRates()
 namespace nDataStore
 {
 
+// MATCH-ONLY: a plain overload, so this unit calls the original's vector write (0x005500fa) instead
+// of instantiating the header's template.
+// HYPOTHESIS: 0x005500fa writes the vector<tHexPoint>.
+tOutput& operator<<( tOutput& output, const std::vector<tHexPoint>& value );
+
+}
+
+// FUNCTION: STARFLEETOP 0x004512c7
+void tStoresState::tItemRates::StreamOut( nDataStore::tOutput& output ) const
+{
+	for( int i = 0; i < 4; i++ )
+		output << m10[i];
+
+	for( int j = 0; j < 3; j++ )
+		output << m30[j];
+
+	output << m48;
+}
+
+namespace nDataStore
+{
+
 // MATCH-ONLY: operator<<( double ) is declared inline in Common/DataStore, so the compiler emits
 // its out-of-line copy (0x00451319) only for a use it cannot inline; this pointer is that use.
 tOutput& (tOutput::*gEmitOutputDouble)( double ) = &tOutput::operator<<;

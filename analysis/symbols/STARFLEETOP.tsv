@@ -2856,7 +2856,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045120b	function	tStoresState::tItemRates::tItemRates	tStoresState::tItemRates	??0tItemRates@tStoresState@@QAE@XZ	claim		rtti
 0x00451276	function	tStoresState::tItemRates::scalar_deleting_destructor	tStoresState::tItemRates				fid
 0x00451292	function	tStoresState::tItemRates::~tItemRates	tStoresState::tItemRates				fid
-0x004512c7	function	fn_004512c7	tStoresState::tItemRates				vtable
+0x004512c7	function	fn_004512c7	tStoresState::tItemRates	?StreamOut@tItemRates@tStoresState@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x00451319	function	nDataStore::tOutput::operator<<	nDataStore::tOutput	??6tOutput@nDataStore@@QAEAAV01@N@Z	claim		claim
 0x0045133a	function	fn_0045133a	tStoresState::tItemRates	?vfunction3@tItemRates@tStoresState@@QAEXAAVtInput@nDataStore@@@Z	claim		none
 0x00451380	function	fn_00451380		??5tInput@nDataStore@@QAEAAV01@AAN@Z	callers		none
@@ -9975,7 +9975,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054ffa3	function	fn_0054ffa3	nStoredProcedureArguments::tChooseMissionRequest				vtable
 0x0054ffe5	function	fn_0054ffe5	nStoredProcedureArguments::tChooseMissionRequest	?vfunction3@tChooseMissionRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		none
 0x00550092	function	fn_00550092					none
-0x005500fa	function	fn_005500fa					none
+0x005500fa	function	fn_005500fa		??6nDataStore@@YAAAVtOutput@0@AAV10@ABV?$vector@VtHexPoint@@V?$allocator@VtHexPoint@@@std@@@std@@@Z	add		none
 0x00550150	function	fn_00550150		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtMissionSelection@tChooseMissionRequest@@V?$allocator@VtMissionSelection@tChooseMissionRequest@@@std@@@std@@@Z	callers		none
 0x005501ee	function	fn_005501ee					none
 0x0055021b	function	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection::tMissionSelection	nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection	??0tMissionSelection@tChooseMissionRequest@nStoredProcedureArguments@@QAE@ABV012@@Z	claim		claim
