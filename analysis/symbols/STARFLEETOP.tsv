@@ -7374,7 +7374,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f8057	function	fn_004f8057					none
 0x004f819c	function	fn_004f819c		?fn_004f819c@@YAXXZ	claim		none
 0x004f81e2	function	tFx_Hypermass::tFx_Hypermass	tFx_Hypermass	??0tFx_Hypermass@@QAE@XZ	claim		rtti
-0x004f823d	function	fn_004f823d	tFx_Hypermass				vtable
+0x004f823d	function	fn_004f823d	tFx_Hypermass	?vfunction12@tFx_Hypermass@@UAEXABUtPoint3@@0M@Z	claim		vtable
 0x004f82c6	function	fn_004f82c6	tFx_Hypermass				vtable
 0x004f851f	function	fn_004f851f		?fn_004f851f@@YAPAVtFx_Hypermass@@XZ	claim		none
 0x004f857c	function	tHypermass<12>::tHypermass<12>	tHypermass<12>	??0?$tHypermass@$0M@@@QAE@XZ	claim		rtti
