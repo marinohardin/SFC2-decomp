@@ -19,14 +19,13 @@ void tSpeedGauge::vfunction2( bool on )
 	tFlasher::vfunction2( on );
 }
 
-// HYPOTHESIS: slot 1 of the value object takes a float here; 0x0043e642 passes an int to the
-// same slot, so this view gives it a float.
-class fn_004c45e5_value
-{
-public:
-	virtual void vfunction1();
-	virtual void vfunction2( float param_1 );	// slot 1
-};
+// fn_004c45e5_value is in unsorted/tValueBase.h.
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004c45e5
 void tSpeedGauge::vfunction42()

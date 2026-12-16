@@ -5540,7 +5540,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c475c	function	tPowerGauge::tPowerGauge	tPowerGauge	??0tPowerGauge@@QAE@XZ	claim		rtti
 0x004c47b8	function	tPowerGauge::scalar_deleting_destructor	tPowerGauge	??_GtPowerGauge@@UAEPAXI@Z	claim		rtti
 0x004c47d4	function	tPowerGauge::~tPowerGauge	tPowerGauge	??1tPowerGauge@@UAE@XZ	claim		claim
-0x004c4838	function	fn_004c4838	tPowerGauge				vtable
+0x004c4838	function	fn_004c4838	tPowerGauge	?vfunction42@tPowerGauge@@UAEXXZ	claim		vtable
 0x004c48bb	function	tSystemGauge::tSystemGauge	tSystemGauge				rtti
 0x004c4917	function	tSystemGauge::scalar_deleting_destructor	tSystemGauge				rtti
 0x004c4933	function	tSystemGauge::~tSystemGauge	tSystemGauge				rtti
