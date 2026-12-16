@@ -5773,7 +5773,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c9510	function	fn_004c9510	tDisableToggle	?vfunction8@tDisableToggle@@UAEXPBUtRect@@@Z	claim		none
 0x004c9546	function	fn_004c9546	tDisableToggle	?vfunction49@tDisableToggle@@UAEXPBD@Z	claim		none
 0x004c9592	function	fn_004c9592	tDisableToggle	?vfunction48@tDisableToggle@@UAEXABVtString@@@Z	claim		none
-0x004c95c3	function	fn_004c95c3	tDisableToggle				vtable
+0x004c95c3	function	fn_004c95c3	tDisableToggle	?vfunction42@tDisableToggle@@UAEXXZ	claim		vtable
 0x004c963b	function	fn_004c963b	tDisableToggle	?vfunction43@tDisableToggle@@UAEXUtPoint@@@Z	claim		none
 0x004c9677	function	fn_004c9677					none
 0x004c96c2	function	fn_004c96c2	tValueBtn				vtable
