@@ -40,6 +40,9 @@ tIndividualShipSystem* tIndividualShipSystemList::vfunction27(int param_1, int p
             return pSystem;
         if (param_2)
             return pSystem;
+        // MATCH-ONLY: the redundant null test gives the original's separate test before the jump back.
+        if (!pSystem)
+            break;
     }
     return 0;
 }
