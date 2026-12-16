@@ -3,6 +3,22 @@
 
 #include "unsorted/tValueBase.h"
 
+// FUNCTION: STARFLEETOP 0x004cf0c3
+void tMinMaxFloat::vfunction5( float param_1 )
+{
+	if ( m20 != param_1 )
+	{
+		float old = m20;
+		m20 = param_1;
+		if ( param_1 > m1c )
+			vfunction4( param_1 );
+		if ( m18 < m20 )
+			vfunction3( m20 );
+		if ( old + 1e-05f <= m20 || old - 1e-05f >= m20 )
+			fn_006712c0( 3, 0 );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004cf302
 void tMinMaxFloat::vfunction7( float param_1 )
 {
