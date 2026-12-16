@@ -1,6 +1,7 @@
 //	fn_00452DE1.cpp: free functions of the marker unit at 0x00452de1; original file unknown.
 
 #include "Tiger/tinifile.h"
+#include "unsorted/tIndividualShipSystem.h"
 
 class tSFCStream;
 
@@ -34,6 +35,24 @@ long __stdcall fn_00452ebd(const char* sectionName, const char* key, long def)
 			return section->mGetInt32s(key, def);
 	}
 	return def;
+}
+
+// HYPOTHESIS: a table of system type names, indexed by the type index at +0xc
+extern char* g_00841c34[];
+
+// HYPOTHESIS: the first argument is the stream; the third carries the save or load flags
+// FUNCTION: STARFLEETOP 0x00452f40
+unsigned int tIndividualShipSystem::vfunction24(int param_1, unsigned int param_2, int param_3)
+{
+	if ((param_3 & 2) && (param_2 & 2) > 0)
+	{
+		fn_0040ecfd(g_00841c34[field_0c], *(tSFCStream*)param_1, param_3);
+		fn_0040e689(*(tSFCStream*)param_1);
+		fn_0040e9df((long*)&field_20, *(tSFCStream*)param_1, param_3, "fUniqueShipSystemID");
+		fn_0040e689(*(tSFCStream*)param_1);
+		param_2 -= 2;
+	}
+	return param_2;
 }
 
 // HYPOTHESIS: the second argument is not read; its type and meaning are unknown
