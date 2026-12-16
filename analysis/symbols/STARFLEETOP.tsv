@@ -7153,7 +7153,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ec227	function	fn_004ec227					none
 0x004ec239	function	fn_004ec239					none
 0x004ec243	function	fn_004ec243					none
-0x004ec26a	function	tSphere::~tSphere	tSphere				rtti
+0x004ec26a	function	tSphere::~tSphere	tSphere	??1tSphere@@UAE@XZ	claim		rtti
 0x004ec275	function	tPrimitiveSphere::tPrimitiveSphere	tPrimitiveSphere				rtti
 0x004ec28d	function	tPrimitiveSphere::scalar_deleting_destructor	tPrimitiveSphere				rtti
 0x004ec2a9	function	fn_004ec2a9					none
