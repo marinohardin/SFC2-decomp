@@ -9,6 +9,12 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+// FUNCTION: STARFLEETOP 0x005cf379
+tMetaMessage::tMetaMessage()
+	: field_2c( 0 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005cf3ca
 tMetaMessage::tMetaMessage( const std::string& text, const nDatabase::tID& id, int32 value, int32 )
 	: field_0c( text ), field_1c( id ), field_2c( value )

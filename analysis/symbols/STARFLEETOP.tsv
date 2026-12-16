@@ -13577,7 +13577,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cf2fc	function	tMessengerWatchdog::scalar_deleting_destructor	tMessengerWatchdog				rtti
 0x005cf318	function	tMessengerWatchdog::~tMessengerWatchdog	tMessengerWatchdog				rtti
 0x005cf323	function	fn_005cf323	tMessengerWatchdog				vtable
-0x005cf379	function	tMetaMessage::tMetaMessage	tMetaMessage				rtti
+0x005cf379	function	tMetaMessage::tMetaMessage	tMetaMessage	??0tMetaMessage@@QAE@XZ	claim		rtti
 0x005cf3ca	function	tMetaMessage::tMetaMessage	tMetaMessage	??0tMetaMessage@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVtID@nDatabase@@JJ@Z	claim		claim
 0x005cf44d	function	tMetaMessage::StreamOut	tMetaMessage	?StreamOut@tMetaMessage@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x005cf473	function	tMetaMessage::StreamIn	tMetaMessage	?StreamIn@tMetaMessage@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
