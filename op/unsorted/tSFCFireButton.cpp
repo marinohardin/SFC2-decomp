@@ -1,6 +1,29 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSFCFireButton.cpp
-// Functions: 0x004ca9e3 to 0x004cab19, 10 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tSFCFireButton.cpp: tSFCFireButton, the fire button of the weapon panels.
+// Evidence:  class (RTTI: tSFCFireButton; original file unknown)
+
+#include "unsorted/tSFCFireButton.h"
+
+// HYPOTHESIS: a global flag, the value of slot 50 while field_181 is clear.
+extern bool g_009254f6;
+
+// FUNCTION: STARFLEETOP 0x004caac9
+void tSFCFireButton::vfunction48( bool value )
+{
+	field_190 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x004caad6
+void tSFCFireButton::vfunction49( bool value )
+{
+	field_181 = value != 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004caae7
+bool tSFCFireButton::vfunction50()
+{
+	if( field_181 )
+	{
+		return field_190;
+	}
+	return g_009254f6;
+}
