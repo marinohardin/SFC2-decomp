@@ -7198,8 +7198,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ee046	function	tFx_Disruptor::tFx_Disruptor	tFx_Disruptor	??0tFx_Disruptor@@QAE@XZ	claim		rtti
 0x004ee0aa	function	tFx_Disruptor::scalar_deleting_destructor	tFx_Disruptor				rtti
 0x004ee0c6	function	tFx_Disruptor::~tFx_Disruptor	tFx_Disruptor				rtti
-0x004ee0d1	function	fn_004ee0d1					none
-0x004ee864	function	fn_004ee864	tFx_Disruptor				vtable
+0x004ee0d1	function	fn_004ee0d1		?fn_004ee0d1@tFx_Disruptor@@QAEXABVtMatrix@@PAVtView3D@@UtPoint3@@2@Z	add		none
+0x004ee864	function	fn_004ee864	tFx_Disruptor	?vfunction2@tFx_Disruptor@@UAEXPAX@Z	claim		vtable
 0x004ee92f	function	fn_004ee92f		?fn_004ee92f@@YAPAVtFx_Disruptor@@XZ	claim		none
 0x004ee98c	function	tFx_DisruptorMuzzleFlash::tFx_DisruptorMuzzleFlash	tFx_DisruptorMuzzleFlash				rtti
 0x004eea01	function	fn_004eea01	tFx_DisruptorMuzzleFlash	?vfunction11@tFx_DisruptorMuzzleFlash@@UAEXXZ	claim		none
