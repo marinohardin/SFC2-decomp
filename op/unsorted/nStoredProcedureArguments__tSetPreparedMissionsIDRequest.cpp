@@ -5,6 +5,11 @@
 
 using namespace nSwitch;
 
+// FUNCTION: STARFLEETOP 0x00555dc8
+nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00555f4b
 void nStoredProcedureArguments::tSetPreparedMissionsIDRequest::StreamIn( nDataStore::tInput& input )
 {
