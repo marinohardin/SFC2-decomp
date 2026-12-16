@@ -5800,7 +5800,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c9b48	function	fn_004c9b48	tA3WpPnlBtn	?vfunction43@tA3WpPnlBtn@@UAEXH@Z	claim		none
 0x004c9b6b	function	fn_004c9b6b					none
 0x004c9bb6	function	fn_004c9bb6	tMouseOverBtn				vtable
-0x004c9bf9	function	fn_004c9bf9	tMouseOverBtn				vtable
+0x004c9bf9	function	fn_004c9bf9	tMouseOverBtn	?vfunction31@tMouseOverBtn@@UAE_NPAUc_tListBox_Base_Event@@@Z	claim		vtable
 0x004c9c86	function	fn_004c9c86					none
 0x004c9cd1	function	tMouseOverBtn::scalar_deleting_destructor	tMouseOverBtn				rtti
 0x004c9ced	function	tMouseOverBtn::~tMouseOverBtn	tMouseOverBtn				rtti
@@ -17618,7 +17618,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00673a20	function	fn_00673a20		?fn_00673a20@tMainStage@@QAEXXZ	add		none
 0x00673a60	function	fn_00673a60					none
 0x00673aa0	function	fn_00673aa0	tMainStage				vtable
-0x00673ae0	function	fn_00673ae0					none
+0x00673ae0	function	fn_00673ae0		?fn_00673ae0@c_tMouseOverBtn_00673ae0_Owner@@QAEXPAVtObjBase@@@Z	add		none
 0x00673b20	function	fn_00673b20					none
 0x00674070	function	fn_00674070					none
 0x00674090	function	fn_00674090					none
