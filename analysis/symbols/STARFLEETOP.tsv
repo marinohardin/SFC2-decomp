@@ -7568,8 +7568,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00503fd6	function	fn_00503fd6		?fn_00503fd6@@YAXPAD@Z	claim		none
 0x00503fed	function	tProbeHead::tProbeHead	tProbeHead	??0tProbeHead@@QAE@PAX@Z	claim		claim
 0x00504078	function	fn_00504078	t3DVisual	?vfunction26@t3DVisual@@QAEMXZ	claim		none
-0x0050407f	function	fn_0050407f	tProbeHead				vtable
-0x00504086	function	fn_00504086	tProbeHead				vtable
+0x0050407f	function	fn_0050407f	tProbeHead	?vfunction7@tProbeHead@@UAEMXZ	claim		vtable
+0x00504086	function	fn_00504086	tProbeHead	?vfunction8@tProbeHead@@UAEPAXXZ	claim		vtable
 0x0050408d	function	tFx_Probe::tFx_Probe	tFx_Probe	??0tFx_Probe@@QAE@XZ	claim		claim
 0x005040b3	function	fn_005040b3	tFx_Disruptor	?vfunction9@tFx_Disruptor@@UAE_NXZ	claim		none
 0x005040b7	function	fn_005040b7	tFx_Drone	?vfunction12@tFx_Drone@@UAEXABUtPoint3@@0M@Z	claim		none
