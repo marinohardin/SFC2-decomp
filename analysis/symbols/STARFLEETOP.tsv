@@ -10660,7 +10660,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055e326	function	fn_0055e326					none
 0x0055e4b2	function	nStoredProcedureArguments::tRequestPlaceBase::tRequestPlaceBase	nStoredProcedureArguments::tRequestPlaceBase	??0tRequestPlaceBase@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x0055e4f7	function	nStoredProcedureArguments::tRequestPlaceBase::scalar_deleting_destructor	nStoredProcedureArguments::tRequestPlaceBase	??_GtRequestPlaceBase@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
-0x0055e513	function	nStoredProcedureArguments::tRequestPlaceBase::tRequestPlaceBase	nStoredProcedureArguments::tRequestPlaceBase				rtti
+0x0055e513	function	nStoredProcedureArguments::tRequestPlaceBase::tRequestPlaceBase	nStoredProcedureArguments::tRequestPlaceBase	??0tRequestPlaceBase@nStoredProcedureArguments@@QAE@ABVtID@nDatabase@@0J@Z	claim		rtti
 0x0055e574	function	nStoredProcedureArguments::tRequestPlaceBase::~tRequestPlaceBase	nStoredProcedureArguments::tRequestPlaceBase	??1tRequestPlaceBase@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0055e5be	function	fn_0055e5be	nStoredProcedureArguments::tRequestPlaceBase	?StreamOut@tRequestPlaceBase@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0055e5e6	function	fn_0055e5e6	nStoredProcedureArguments::tRequestPlaceBase	?StreamIn@tRequestPlaceBase@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable

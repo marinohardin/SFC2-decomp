@@ -10,6 +10,12 @@ namespace nStoredProcedureArguments
 	{
 	}
 
+	// FUNCTION: STARFLEETOP 0x0055e513
+	tRequestPlaceBase::tRequestPlaceBase( const nDatabase::tID& first, const nDatabase::tID& second, long third )
+		: field_0c( first ), field_1c( second ), field_2c( third )
+	{
+	}
+
 	// FUNCTION: STARFLEETOP 0x0055e4f7
 	// FUNCTION: STARFLEETOP 0x0055e574
 	tRequestPlaceBase::~tRequestPlaceBase()
