@@ -42,6 +42,29 @@ float tShipSystemsExt::vfunction51( int param_1 )
     return value;
 }
 
+// FUNCTION: STARFLEETOP 0x0044b53e
+int tShipSystemsExt::vfunction146( int param_1, int param_2 )
+{
+    unsigned char result = 0xff;
+    if (param_1 < 97 && param_1 >= 0)
+    {
+        // HYPOTHESIS: a table of 97 system pointers starting at +0x584; it overlaps members the
+        // class header declares after m584 (m5cc, m6ac), which may be entries of it.
+        tIndividualShipSystem** system = (tIndividualShipSystem**)m584 + param_1;
+        if (*system != 0)
+        {
+            unsigned char left = (unsigned char)param_2;
+            while (left--)
+            {
+                (*system)->vfunction51();
+                (*system)->vfunction51();
+                result = (*system)->vfunction56();
+            }
+        }
+    }
+    return result;
+}
+
 // FUNCTION: STARFLEETOP 0x0044b6bf
 void tShipSystemsExt::vfunction46( int param_1 )
 {
