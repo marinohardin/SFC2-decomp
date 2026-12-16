@@ -16,6 +16,9 @@ class tSellShipRequest : public nSwitch::tRequestWithResponse
 {
 public:
 	tSellShipRequest();
+	// HYPOTHESIS: 0x00559e7f (ret 0x10) hands its first two arguments to the base constructor
+	// 0x00716370 and copies the two tIDs into +0x1c and +0x2c; names not recovered.
+	tSellShipRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const nDatabase::tID& param_4 );
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
@@ -25,7 +28,8 @@ public:
 	const nDatabase::tID& fn_0055e613() const;
 
 	// HYPOTHESIS: the constructor 0x00559d66 leaves +0x18 alone; fn_0055e613 reads the tID
-	// after it as m_18 + 4.
+	// after it as m_18 + 4. 0x00559e7f sets it to -1 before it copies the tIDs, so it is
+	// likely a 32-bit member initialized in the list.
 	char m_18[4];
 	nDatabase::tID m_1c;
 	nDatabase::tID m_2c;
