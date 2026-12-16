@@ -5,6 +5,10 @@
 #define tIndividualShipSystemList_h 1
 
 class tIndividualShipSystem;
+class tSFCStream;
+
+// Defined in unsorted/fn_00452DE1.cpp.
+long fn_00452f97(tSFCStream& buf, long param_2, unsigned char flags);
 
 class tIndividualShipSystemList
 {

@@ -46,3 +46,18 @@ tIndividualShipSystem* tIndividualShipSystemList::vfunction27(int param_1, int p
     }
     return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00453385
+void tIndividualShipSystemList::vfunction26(int param_1, unsigned int param_2)
+{
+    while (*(int*)(param_1 + 0xc) - *(int*)(param_1 + 8) > 0) {
+        unsigned int flags = 1;
+        if ((param_2 & 4) > 0) {
+            flags = 5;
+        }
+        long id = fn_00452f97(*(tSFCStream*)param_1, param_2, flags);
+        tIndividualShipSystem* pSystem = vfunction33(id);
+        if (pSystem)
+            pSystem->vfunction21(param_1, param_2);
+    }
+}
