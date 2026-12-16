@@ -6,3 +6,9 @@
 nStoredProcedureArguments::tGetNotifies::tGetNotifies()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0055eaef
+// FUNCTION: STARFLEETOP 0x0055eb0b
+nStoredProcedureArguments::tGetNotifies::~tGetNotifies()
+{
+}
