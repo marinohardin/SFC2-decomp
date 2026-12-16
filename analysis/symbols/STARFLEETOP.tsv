@@ -2408,7 +2408,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004431d9	function	tNetMsg_kClearPreviousTrigger::~tNetMsg_kClearPreviousTrigger	tNetMsg_kClearPreviousTrigger	?fn_004431d9@tNetMsg_kClearPreviousTrigger@@QAEXH@Z	claim		rtti
 0x0044323c	function	fn_0044323c		?fn_0044323c@tNetMsg_kClearPreviousTrigger@@QAEXH@Z	add		none
 0x00443270	function	fn_00443270					none
-0x00443299	function	fn_00443299					none
+0x00443299	function	fn_00443299		?fn_00443299@fn_00443299_Object@@QAEXH@Z	claim		none
 0x004432c7	function	fn_004432c7					none
 0x00443333	function	fn_00443333					none
 0x0044337b	function	fn_0044337b		?fn_0044337b@tNetMsg_kGetPercentAtMark_Trigger@@QAEXH@Z	add		none
