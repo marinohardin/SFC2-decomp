@@ -2133,8 +2133,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043a591	function	tScienceOfficerSystem::tScienceOfficerSystem	tScienceOfficerSystem				rtti
 0x0043a814	function	tCaptainOfficerSystem::scalar_deleting_destructor	tCaptainOfficerSystem	??_GtCaptainOfficerSystem@@UAEPAXI@Z	claim		rtti
 0x0043a830	function	tCaptainOfficerSystem::~tCaptainOfficerSystem	tCaptainOfficerSystem	??1tCaptainOfficerSystem@@UAE@XZ	claim		claim
-0x0043a874	function	tScienceOfficerSystem::scalar_deleting_destructor	tScienceOfficerSystem				rtti
-0x0043a890	function	tScienceOfficerSystem::~tScienceOfficerSystem	tScienceOfficerSystem				rtti
+0x0043a874	function	tScienceOfficerSystem::scalar_deleting_destructor	tScienceOfficerSystem	??_GtScienceOfficerSystem@@UAEPAXI@Z	claim		rtti
+0x0043a890	function	tScienceOfficerSystem::~tScienceOfficerSystem	tScienceOfficerSystem	??1tScienceOfficerSystem@@UAE@XZ	claim		rtti
 0x0043a8d4	function	tOfficerGroupSystem::scalar_deleting_destructor	tOfficerGroupSystem				rtti
 0x0043a8f0	function	tOfficerGroupSystem::~tOfficerGroupSystem	tOfficerGroupSystem				rtti
 0x0043a8fb	function	fn_0043a8fb	tOfficerGroupSystem				vtable
