@@ -13,6 +13,7 @@
 
 class tCloakSystem;
 class tSensorGroupSystem;
+class tSecurityOfficerSystem;
 
 // HYPOTHESIS: tTractorSystem (RTTI, vftable 0x0079e2a4, base tRepairableShipSystem) has no header
 // of its own yet; only the method the ship calls is declared, until one is written.
@@ -206,7 +207,10 @@ public:
 	virtual void vfunction47(); virtual void vfunction48(); virtual void vfunction49();
 	virtual void vfunction50(); virtual void vfunction51(); virtual void vfunction52();
 	virtual void vfunction53(); virtual void vfunction54(); virtual void vfunction55();
-	virtual void vfunction56();
+	// The ship's table of 0x4a system pointers: 0x00443270 returns entry [a] of the result and
+	// 0x0044337b calls slot 10 of it; tShipSystemsExt's slot 56 (0x00448868) returns the start
+	// of m584, whose entries the class's own functions read as tIndividualShipSystem pointers.
+	virtual tIndividualShipSystem **vfunction56();
 	// HYPOTHESIS: returns 25 hardpoint entries, 0 where none is mounted (0x004199f4).
 	virtual fn_00419a83_Object **vfunction57();
 	virtual void vfunction58();
@@ -220,7 +224,10 @@ public:
 	// calls 0x004546f0, in tTractorSystem's range, on it.
 	virtual tTractorSystem *vfunction75();
 	virtual void vfunction76();
-	virtual void vfunction77(); virtual void vfunction78(); virtual void vfunction79();
+	// HYPOTHESIS: the ship's security officer system or 0; tHitNRunBtn::vfunction43 (0x004d6adb)
+	// calls 0x0043ca2b, in tSecurityOfficerSystem's range, on the result (+0x134).
+	virtual tSecurityOfficerSystem *vfunction77();
+	virtual void vfunction78(); virtual void vfunction79();
 	virtual void vfunction80(); virtual void vfunction81(); virtual void vfunction82();
 	// HYPOTHESIS: returns a system or 0; 0x00416944 calls 0x00437d8d on it.
 	virtual fn_00437d8d_Object *vfunction83();
