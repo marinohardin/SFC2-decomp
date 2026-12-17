@@ -32,3 +32,9 @@ void tShuttleBaySystem::fn_0044fafb(int param_1)
 {
     field_328[param_1] = -1;
 }
+
+// FUNCTION: STARFLEETOP 0x0044fb0a
+void tShuttleBaySystem::fn_0044fb0a(int param_1)
+{
+    field_328[param_1] = field_1c8[param_1];
+}

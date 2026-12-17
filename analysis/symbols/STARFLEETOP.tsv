@@ -2811,7 +2811,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044fad7	function	fn_0044fad7		?fn_0044fad7@tShuttleBaySystem@@QAEXH@Z	claim		none
 0x0044fae6	function	fn_0044fae6		?fn_0044fae6@tShuttleBaySystem@@QAEXH@Z	claim		none
 0x0044fafb	function	fn_0044fafb		?fn_0044fafb@tShuttleBaySystem@@QAEXH@Z	claim		none
-0x0044fb0a	function	fn_0044fb0a					none
+0x0044fb0a	function	fn_0044fb0a		?fn_0044fb0a@tShuttleBaySystem@@QAEXH@Z	claim		none
 0x0044fb1f	function	fn_0044fb1f					none
 0x0044fd26	thunk	fn_0044fd26					none
 0x0044fd2b	function	fn_0044fd2b		?fn_0044fd2b@tShuttleBaySystem@@QAEXHH@Z	add		none

@@ -156,6 +156,8 @@ public:
     void fn_0044fad7(int param_1);
     void fn_0044fae6(int param_1);
     void fn_0044fafb(int param_1);
+    // HYPOTHESIS: the class as above; copies an entry of field_1c8 into field_328.
+    void fn_0044fb0a(int param_1);
     void fn_0044fd2b(int param_1, int param_2);
     void fn_0044ff32();
     void fn_004507b2();
