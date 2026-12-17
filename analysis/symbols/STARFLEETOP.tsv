@@ -1331,12 +1331,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042838f	function	nException::tOutOfBounds::tOutOfBounds	nException::tOutOfBounds	??0tOutOfBounds@nException@@QAE@ABV01@@Z	claim		claim
 0x004283d4	function	nException::tBaseException::tBaseException	nException::tBaseException				rtti
 0x004283fb	function	nException::tBaseException::scalar_deleting_destructor	nException::tBaseException				rtti
-0x00428417	function	fn_00428417	tTransporterHoldItem				vtable
+0x00428417	function	fn_00428417	tTransporterHoldItem	?fn_00428417@tTransporterHoldItem@@QAEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x00428430	function	fn_00428430		?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z	callers		none
 0x004285be	function	fn_004285be	tShip				vtable
-0x004285dd	function	fn_004285dd					none
-0x0042874c	function	fn_0042874c					none
-0x00428771	function	fn_00428771					none
+0x004285dd	function	fn_004285dd		??0fn_004285dd_Holder@@QAE@XZ	claim		none
+0x0042874c	function	fn_0042874c		??0fn_0042874c_Holder@@QAE@HMM@Z	claim		none
+0x00428771	function	fn_00428771		??0fn_00428771_Holder@@QAE@H@Z	claim		none
 0x00428791	function	fn_00428791					none
 0x004287c3	function	fn_004287c3					none
 0x004287d9	function	fn_004287d9					none
