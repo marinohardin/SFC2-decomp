@@ -13,28 +13,28 @@ nDataStore::tOutput& fn_0055658f( nDataStore::tOutput& output, const fn_005717f7
 // HYPOTHESIS: the matching reader for the vector at +0x48 (0x005565e9, cdecl).
 nDataStore::tInput& fn_005565e9( nDataStore::tInput& input, fn_005717f7_vector& value );
 
-// Name from the exe's RTTI. Layout from the destructor 0x005562cc, which destroys the vector
-// at +0x48 and the IDs at +0x28 and +0x18 before the base; it stores no vtable pointer, as
-// only VC6's implicit destructor does, so the class declares none.
-// The constructor 0x0055631c stores two dwords at +0x38 and +0x3c and the eight bytes of
-// 1.0 at +0x40. HYPOTHESIS: the meaning of those members and of its arguments.
-namespace nStoredProcedureArguments { class tBidRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		tBidRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID param_3, nDatabase::tID param_4, int32 param_5, int32 param_6 );
-		tBidRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID param_3, nDatabase::tID param_4, int32 param_5, int32 param_6, double param_7, const fn_005717f7_vector& param_8 );
-		virtual void StreamOut( nDataStore::tOutput& output ) const;
-		virtual void StreamIn( nDataStore::tInput& input );
+#include "unsorted/nStoredProcedureArguments__tBidRequest.h"
+// nStoredProcedureArguments::tBidRequest is declared there; empty lines keep the line numbers.
 
-	protected:
-		nDatabase::tID field_18;
-		nDatabase::tID field_28;
-		int32s field_38;
-		int32s field_3c;
-		double field_40;
-		fn_005717f7_vector field_48;
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Name from the exe's RTTI (.?AVtBidRequest@nAsyncEconomyProcedures@@).
 namespace nAsyncEconomyProcedures { class tBidRequest : public nSwitch::tAsyncProcedure
