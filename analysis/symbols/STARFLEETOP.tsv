@@ -12691,23 +12691,23 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005aec54	function	fn_005aec54					none
 0x005aedc3	function	fn_005aedc3					none
 0x005af00b	function	fn_005af00b					none
-0x005af139	function	fn_005af139					none
+0x005af139	function	fn_005af139		??1fn_005af139_object@@QAE@XZ	claim		none
 0x005af141	function	fn_005af141					none
 0x005af179	function	fn_005af179	nAsyncMapProcedures::tMoveAIs	?vfunction5@tMoveAIs@nAsyncMapProcedures@@UAEXXZ	claim		none
 0x005af1ce	function	fn_005af1ce		??1?$vector@Ufn_005bb6fc_element@@V?$allocator@Ufn_005bb6fc_element@@@std@@@std@@QAE@XZ	add		none
-0x005af201	function	fn_005af201					none
+0x005af201	function	fn_005af201		?push_back@fn_005af201_vector@@QAEXABUfn_005af201_element@@@Z	claim		none
 0x005af212	function	fn_005af212					none
 0x005af266	function	fn_005af266					none
 0x005af299	function	fn_005af299					none
-0x005af306	function	fn_005af306					none
+0x005af306	function	fn_005af306		?push_back@fn_005af306_vector@@QAEXABUfn_005af306_element@@@Z	claim		none
 0x005af317	function	fn_005af317					none
 0x005af56a	function	fn_005af56a					none
-0x005af5ae	function	fn_005af5ae					none
-0x005af7d1	function	fn_005af7d1					none
+0x005af5ae	function	fn_005af5ae		?insert@?$vector@Ufn_005af201_element@@V?$allocator@Ufn_005af201_element@@@std@@@std@@QAEXPAUfn_005af201_element@@IABU3@@Z	add		none
+0x005af7d1	function	fn_005af7d1		?insert@?$vector@Ufn_005af306_element@@V?$allocator@Ufn_005af306_element@@@std@@@std@@QAEXPAUfn_005af306_element@@IABU3@@Z	add		none
 0x005af9a1	function	fn_005af9a1					none
 0x005af9d9	function	fn_005af9d9					none
 0x005afa10	function	fn_005afa10					none
-0x005afa4e	function	fn_005afa4e					none
+0x005afa4e	function	fn_005afa4e		?_Construct@std@@YAXPAUfn_005aeb4d_element@@ABU2@@Z	claim		none
 0x005afa7b	function	fn_005afa7b					none
 0x005afaa6	function	fn_005afaa6					none
 0x005afac3	function	fn_005afac3					none
