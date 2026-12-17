@@ -69,6 +69,7 @@ public:
 	void fn_release();
 	int fn_006e07f0(int, int);
 	int fn_006e0900(int a1);
+	DWORD fn_006e0920();
 	int body_006e08f0(int a1);
 
 	LONG mRefCount;
@@ -218,6 +219,17 @@ void tObject_006e3000_shared::fn_006e08f0(long value)
 int fn_006e0520_owner::fn_006e0900(int a1)
 {
 	return fn_006e07f0(2, a1) == 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006e0920
+DWORD fn_006e0520_owner::fn_006e0920()
+{
+	if (m2c == 1)
+		return 0;
+	DWORD elapsed = ::GetTickCount() - m24;
+	if (elapsed >= m28)
+		return 0;
+	return m28 - elapsed;
 }
 
 // HYPOTHESIS: the class of the global object at 0x00c7ef58 is unknown; it has a
