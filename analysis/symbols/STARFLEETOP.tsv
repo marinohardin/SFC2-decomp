@@ -6329,7 +6329,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d503e	function	tSystemButton::tSystemButton	tSystemButton	??0tSystemButton@@QAE@XZ	add		rtti
 0x004d5068	function	tVariableBtn::scalar_deleting_destructor	tVariableBtn				rtti
 0x004d5084	function	fn_004d5084	tVariableBtn	?vfunction8@tVariableBtn@@UAEXPBUtRect@@@Z	claim		none
-0x004d50a0	function	fn_004d50a0	tVariableBtn				vtable
+0x004d50a0	function	fn_004d50a0	tVariableBtn	?vfunction1@tVariableBtn@@UAEXJ@Z	claim		vtable
 0x004d519f	function	fn_004d519f	tVariableBtn				vtable
 0x004d5254	function	fn_004d5254	tVariableBtn	?vfunction51@tVariableBtn@@UAEXPAVtIndividualShipSystem@@@Z	claim		none
 0x004d5282	function	fn_004d5282	tVariableBtn	?vfunction43@tVariableBtn@@UAEXUtPoint@@@Z	claim		none

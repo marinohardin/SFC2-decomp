@@ -67,6 +67,8 @@ class tVariableBtn : public tSystemButton
 {
 public:
 	tVariableBtn();	// 0x004d5000
+	// 0x004d50a0: tNotifiee's slot 0, on the part at +0x110.
+	virtual void vfunction1( long param_1 );
 	// 0x004d5084: tObjBase's slot 7 (0x0067d040) with the area while field_17c is clear, else
 	// 0x00686080.
 	virtual void vfunction8( const tRect *area );
