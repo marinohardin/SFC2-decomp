@@ -11555,7 +11555,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0057f877	function	fn_0057f877					none
 0x0057f8af	function	fn_0057f8af					none
 0x0057f8d2	function	fn_0057f8d2					none
-0x0057f946	function	fn_0057f946					none
+0x0057f946	function	fn_0057f946		?insert@?$_Tree@HU?$pair@$$CBHJ@std@@U_Kfn@?$map@HJU?$less@H@std@@V?$allocator@J@2@@2@U?$less@H@2@V?$allocator@J@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@HU?$pair@$$CBHJ@std@@U_Kfn@?$map@HJU?$less@H@std@@V?$allocator@J@2@@2@U?$less@H@2@V?$allocator@J@2@@std@@_N@2@ABU?$pair@$$CBHJ@2@@Z	add		none
 0x0057f9e1	function	fn_0057f9e1					none
 0x0057fa11	function	fn_0057fa11					none
 0x0057fa67	function	fn_0057fa67					none
@@ -12983,7 +12983,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005bbebb	function	fn_005bbebb					none
 0x005bbecc	function	fn_005bbecc					none
 0x005bbf18	function	fn_005bbf18					none
-0x005bbf50	function	fn_005bbf50					none
+0x005bbf50	function	fn_005bbf50		??A?$map@HJU?$less@H@std@@V?$allocator@J@2@@std@@QAEAAJABH@Z	claim		none
 0x005bbf79	function	fn_005bbf79					none
 0x005bbfb1	function	fn_005bbfb1					none
 0x005bbfda	function	fn_005bbfda					none

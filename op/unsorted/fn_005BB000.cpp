@@ -5,6 +5,8 @@
 
 #include "Common/Thread/Optex.h"
 
+#include <map>
+
 inline tOptex::tGuard::~tGuard()
 {
 	if( fNeedToLeave )
@@ -51,3 +53,19 @@ int *fn_005bbcab_owner::fn_005bbcab()
 
 	return &m_7e0;
 }
+
+// The game's out-of-line copy of the library's std::map operator[], for a map of two 4-byte types,
+// with the map's insert inlined into it.
+// HYPOTHESIS: key is int and value long; the insert it calls (0x0057f946) does not tell 4-byte
+// types apart.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005bbf50
+template<> long& std::map<int, long>::operator[]( const int& _Kv )
+{
+	iterator _P = insert( value_type( _Kv, long() ) ).first;
+	return ( ( *_P ).second );
+}
+
+// MATCH-ONLY: the caller of 0x005bbf50 is not written yet; VC6 emits the specialization only
+// once the class is instantiated. Drop this line when the caller lands.
+template class std::map<int, long>;
