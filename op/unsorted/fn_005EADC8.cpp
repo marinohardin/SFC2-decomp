@@ -55,3 +55,10 @@ int * fn_005eae6a_owner::fn_005eae6a()
 {
 	return &m_2c;
 }
+
+// HYPOTHESIS: the point at +0x40, inside the bytes the header does not yet name.
+// FUNCTION: STARFLEETOP 0x005eae6e
+const tPoint &tMovementArrow::fn_005eae6e()
+{
+	return *(const tPoint *)( field_4 + 0x40 - 0x4 );
+}
