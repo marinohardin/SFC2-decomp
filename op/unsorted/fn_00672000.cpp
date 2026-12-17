@@ -48,6 +48,36 @@ void fn_006728d0()
 	}
 }
 
+// HYPOTHESIS: only the default constructor and the destructor the global's startup code uses
+// are declared; the layout is not known.
+class tTigerQ3BltPart
+{
+public:
+	tTigerQ3BltPart();
+	~tTigerQ3BltPart();
+};
+
+// HYPOTHESIS: only the default constructor and the destructor the global's startup code uses
+// are declared; the layout is not known.
+class tQBoxRectListEx
+{
+public:
+	tQBoxRectListEx();
+	~tQBoxRectListEx();
+};
+
+// HYPOTHESIS: only the default constructor and the destructor the global's startup code uses
+// are declared; the layout is not known.
+class tSysMemSurf
+{
+public:
+	tSysMemSurf();
+	~tSysMemSurf();
+};
+
+// FUNCTION: STARFLEETOP 0x00672930
+tTigerQ3BltPart g_00c68c68;
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00672950 is not defined in a unit yet.
 void fn_00672950();
 
@@ -57,6 +87,9 @@ void fn_00672940()
 	atexit(fn_00672950);
 }
 
+// FUNCTION: STARFLEETOP 0x00672970
+tQBoxRectListEx g_00c68c10;
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00672990 is not defined in a unit yet.
 void fn_00672990();
 
@@ -65,6 +98,9 @@ void fn_00672980()
 {
 	atexit(fn_00672990);
 }
+
+// FUNCTION: STARFLEETOP 0x006729b0
+tSysMemSurf g_00c68ba8;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x006729d0 is not defined in a unit yet.
 void fn_006729d0();

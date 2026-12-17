@@ -17580,7 +17580,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006729b0	function	fn_006729b0					none
 0x006729c0	function	fn_006729c0		?fn_006729c0@@YAXXZ	claim		none
 0x006729e0	function	TextStreamCompress		?TextStreamCompress@@YAXPADAAVtSFCStream@@@Z	claim		claim
-0x006729f0	function	tQBoxRectListEx::tQBoxRectListEx	tQBoxRectListEx				rtti
+0x006729f0	function	tQBoxRectListEx::tQBoxRectListEx	tQBoxRectListEx	??0tQBoxRectListEx@@QAE@XZ	add		rtti
 0x00672a10	function	tBasicFileCRTNamespace::tBasicFileCRT::`scalar_deleting_destructor'	tBasicFileCRTNamespace::tBasicFileCRT				mangled
 0x00672a30	function	tBasicFileCRTNamespace::tBasicFileCRT::~tBasicFileCRT	tBasicFileCRTNamespace::tBasicFileCRT				mangled
 0x00672a60	function	fn_00672a60	tQBoxRectListEx				vtable
@@ -18337,7 +18337,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00694290	function	fn_00694290					none
 0x006942d0	function	fn_006942d0					none
 0x006942f0	function	fn_006942f0					none
-0x006943d0	function	tTigerQ3BltPart::tTigerQ3BltPart	tTigerQ3BltPart				rtti
+0x006943d0	function	tTigerQ3BltPart::tTigerQ3BltPart	tTigerQ3BltPart	??0tTigerQ3BltPart@@QAE@XZ	add		rtti
 0x00694430	function	fn_00694430	tTigerQ3BltPart				vtable
 0x00694490	function	fn_00694490	tTigerQ3BltPart				vtable
 0x00694500	function	fn_00694500	tTigerQ3BltPart				vtable
@@ -18650,7 +18650,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a24e0	function	fn_006a24e0					none
 0x006a2620	function	tGLSurface::mBltTrans	tGLSurface				sdk
 0x006a29ce	function	fn_006a29ce					none
-0x006a2a00	function	tSysMemSurf::tSysMemSurf	tSysMemSurf				sdk
+0x006a2a00	function	tSysMemSurf::tSysMemSurf	tSysMemSurf	??0tSysMemSurf@@QAE@XZ	add		sdk
 0x006a2a70	function	tGLSurface::~tGLSurface	tGLSurface				sdk
 0x006a2a80	function	tGLSurface::scalar_deleting_destructor	tGLSurface				sdk
 0x006a2aa0	function	tSysMemSurf::scalar_deleting_destructor	tSysMemSurf				sdk
