@@ -142,6 +142,10 @@ public:
     // HYPOTHESIS: drops the ids in field_80 whose ship still exists and, once it is empty,
     // checks the ships of field_3a8 and field_1c8.
     void fn_0044ea7e();
+    bool fn_0044f93c();
+    void fn_0044f98f(int param_1);
+    // HYPOTHESIS: a test 0x0044f93c makes before it goes through the four entries at +0x108.
+    bool fn_0045022a();
     // HYPOTHESIS: takes an index into field_3a8 and a state; 0x0044ea7e passes 4.
     void fn_0044fb1f(int param_1, int param_2);
     // HYPOTHESIS: advances two timers of each entry of field_8c by param_1; once both are full,
@@ -187,9 +191,8 @@ public:
     char padfc[0x104 - 0xfc];
     // Set by vfunction126.
     int field_104;
-    // HYPOTHESIS: an int array indexed by vfunction131; its length is not recovered.
-    int field_108[1];
-    char pad10c[0x118 - 0x10c];
+    // HYPOTHESIS: four ints indexed by vfunction131; 0x0044f93c loops over the four.
+    int field_108[4];
     // HYPOTHESIS: an int array indexed by vfunction132; its length is not recovered.
     int field_118[1];
     char pad11c[0x128 - 0x11c];

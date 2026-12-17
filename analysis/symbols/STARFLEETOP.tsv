@@ -2801,8 +2801,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044f88f	function	tNetMsg::~tNetMsg	tNetMsg				rtti
 0x0044f8fa	function	tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec	tNetMsg_kCreateShipFromSpec				rtti
 0x0044f936	function	fn_0044f936	tNetMsg_kCreateShipFromSpec				vtable
-0x0044f93c	function	fn_0044f93c					none
-0x0044f98f	function	fn_0044f98f					none
+0x0044f93c	function	fn_0044f93c		?fn_0044f93c@tShuttleBaySystem@@QAE_NXZ	claim		none
+0x0044f98f	function	fn_0044f98f		?fn_0044f98f@tShuttleBaySystem@@QAEXH@Z	add		none
 0x0044f9fc	function	fn_0044f9fc					none
 0x0044fa4c	function	fn_0044fa4c		?fn_0044fa4c@tShuttleBaySystem@@QAEHXZ	claim		none
 0x0044fa68	function	fn_0044fa68	tShuttleBaySystem				vtable
@@ -2819,7 +2819,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044fff4	function	fn_0044fff4					none
 0x00450021	function	fn_00450021					none
 0x0045013d	function	fn_0045013d					none
-0x0045022a	function	fn_0045022a					none
+0x0045022a	function	fn_0045022a		?fn_0045022a@tShuttleBaySystem@@QAE_NXZ	add		none
 0x00450346	function	fn_00450346					none
 0x004503ae	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
 0x0045052a	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti

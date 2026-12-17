@@ -2,6 +2,26 @@
 // Evidence:  page (functions with no unit or class evidence)
 
 #include "unsorted/tShuttleBaySystem.h"
+#include "unsorted/tEntityShip.h"
+
+// FUNCTION: STARFLEETOP 0x0044f93c
+bool tShuttleBaySystem::fn_0044f93c()
+{
+    tEntityShip* ship = (tEntityShip*)field_2c->vfunction108();
+    bool result = false;
+    if (fn_0045022a() && ship->vfunction32() != true)
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            if (field_108[i] > 0)
+            {
+                fn_0044f98f(i);
+                result = true;
+            }
+        }
+    }
+    return result;
+}
 
 // FUNCTION: STARFLEETOP 0x0044fa4c
 int tShuttleBaySystem::fn_0044fa4c()
