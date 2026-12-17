@@ -17,8 +17,8 @@
 
 
 
-// The callee 0x006c9980 is tGLSurfMgr::mDone (SDK symbol; the linker shares its empty body with
-// other classes), called directly as a destructor calls a virtual function of its base.
+// HYPOTHESIS: the callee 0x006c9980 is tGLSurfMgr::mDone (SDK symbol), the base's virtual called
+// directly; the base is not declared in a header yet, so the call is bound to a stand-in slot.
 // FUNCTION: STARFLEETOP 0x0069f350
 tD3DViewSurfMgr::~tD3DViewSurfMgr()
 {
@@ -33,5 +33,5 @@ tD3DViewSurfMgr::~tD3DViewSurfMgr()
 		field_0x14->vfunction3();
 		field_0x14 = 0;
 	}
-	tGLSurfMgr::mDone();
+	((tDynamicMemoryFreeList *)this)->tDynamicMemoryFreeList::vfunction21();
 }
