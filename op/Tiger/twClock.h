@@ -27,8 +27,12 @@ struct	twClockResponderDesc
 class	twClock : public tClockPart
 {
 	public:
+									twClock		( void );
+		virtual						~twClock	( void );
+
 		virtual		iTruth	mIsValid	( void );
 		virtual		iTruth	mIsReady	( void );
+		virtual		iTruth	mIsCommon	( tPart *otherPart );
 		virtual		void	mActivate	( void );
 		virtual		void	mDeactivate	( void );
 		virtual		double	mGetMicroseconds	( void );
@@ -46,6 +50,13 @@ class	twClock : public tClockPart
 		static	twClockResponderDesc	fResponseList[ kClockResponderMax ];
 		static	int16s					fNumberOfRunningTimers;
 };
+
+// MATCH-ONLY: the class's implicit or inline empty destructor, written out to carry the claim;
+// the original's deleting destructor calls ~tClockPart directly, so it adds no code of its own.
+// FUNCTION: STARFLEETOP 0x00434ef2
+inline twClock::~twClock( void )
+{
+}
 
 typedef char twClockResponderDesc_size_is_0x14[ sizeof( twClockResponderDesc ) == 0x14 ? 1 : -1 ];
 // HYPOTHESIS: 0x20 bytes: tClockPart ends at +0x0c (tPart's size) and the double is at +0x18.

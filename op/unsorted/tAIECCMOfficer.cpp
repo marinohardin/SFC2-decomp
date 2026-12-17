@@ -9,6 +9,18 @@
 
 extern tEntityMgr g_008e1060;
 
+// FUNCTION: STARFLEETOP 0x00515599
+float tAIECCMOfficer::vfunction3_for_tExtraEnergyRequest()
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+	// HYPOTHESIS: 0x13 is a kind of ship that asks for no power here.
+	if (ship->field_0x870 == 0x13)
+		return 0.0f;
+	// HYPOTHESIS: a float in the officer's own data, at its 0x20.
+	// MATCH-ONLY: read by offset from the amount, for the reason given in vfunction2.
+	return (&field_0x4)[2];
+}
+
 // FUNCTION: STARFLEETOP 0x005155bf
 void tAIECCMOfficer::vfunction2()
 {

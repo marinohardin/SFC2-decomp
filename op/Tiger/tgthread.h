@@ -16,14 +16,19 @@
 class	tClientThread
 {
 	public:
+		tClientThread( void ) : field_04( false ) {}
 		virtual				~tClientThread	( void );
 		virtual		void	mUnknown_04	( void );
 		virtual		void	mUnknown_08	( void );
 		virtual		void	mUnknown_0c	( void );
 		virtual		void	mUnknown_10	( void ) = 0;
+
+		// HYPOTHESIS: a flag (name not recovered). tAICalculation's constructor (0x0051d919) clears
+		// it ahead of that class's own members, which only an inline base constructor gave.
+		bool		field_04;
 };
 
-typedef char tClientThread_size_is_0x4[ sizeof( tClientThread ) == 0x4 ? 1 : -1 ];
+typedef char tClientThread_size_is_0x8[ sizeof( tClientThread ) == 0x8 ? 1 : -1 ];
 
 // The thread event log of the original (the SDK exports it as LogThreadEvent).
 void	LogThreadEvent( char* event, long value );
@@ -77,6 +82,9 @@ class	tCoopThreadPart : public tPart
 {
 	public:
 		GenAbstractBinding( tCoopThreadPart );
+
+		// The original calls it out of line, at 0x004351f8.
+		tCoopThreadPart( void );
 
 		virtual		iTruth	mIsValid	( void );
 		virtual		iTruth	mIsReady	( void );

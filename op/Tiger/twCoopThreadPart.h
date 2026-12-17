@@ -9,6 +9,8 @@
 class twCoopThreadPart : public tCoopThreadPart
 {
 	public:
+		// HYPOTHESIS: the original may have left this implicit.
+		twCoopThreadPart( void );
 		virtual void mCoopRun( tNativeThread* thread );
 		// HYPOTHESIS: the tail of mCoopRun after its catch( ... ), built on its own until mCoopRun
 		// is scored as a whole; see twthread.cpp.

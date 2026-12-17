@@ -42,10 +42,33 @@ bool tPlasmaDRackTube::vfunction134()
 	return *(int *)&pad14c[0x478 - 0x14c] > 0 && field_10 > 0 && vfunction64() && field_488 <= 0.0f;
 }
 
+// FUNCTION: STARFLEETOP 0x004ea450
+void tPlasmaDRackTube::vfunction100()
+{
+	tBaseWeapon::vfunction100();
+
+	// MATCH-ONLY: +0x480, +0x484 and +0x490 lie in tPlasmaLauncher's unnamed padding.
+	*(int *)&pad471[0x480 - 0x471] = *(int *)&pad471[0x484 - 0x471];
+	field_488 = *(float *)&pad490[0];
+}
+
 // FUNCTION: STARFLEETOP 0x004ea472
 float tAntiDroneRack::vfunction135(int param_1)
 {
 	return field_478 ? field_488 : field_480;
+}
+
+// FUNCTION: STARFLEETOP 0x004ea48c
+void tPlasmaDRackTube::vfunction105(int param_1)
+{
+	tBaseWeapon::vfunction105(param_1);
+
+	// MATCH-ONLY: tPlasmaLauncher types +0x470 as a bool and +0x494 as a float, and leaves +0x478
+	// and +0x47c unnamed; this function uses all four as ints.
+	*(int *)&field_470 = field_104 + 1;
+	int total = *(int *)&field_494 * *(int *)&field_470;
+	*(int *)&pad471[0x47c - 0x471] = total * 2;
+	*(int *)&pad471[0x478 - 0x471] = total;
 }
 
 // FUNCTION: STARFLEETOP 0x004ea4d7

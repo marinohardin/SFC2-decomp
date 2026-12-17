@@ -16,6 +16,22 @@ bool tAIECMOfficer::vfunction3()
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x005158f0
+bool tAIECMOfficer::fn_005240fa(float amount)
+{
+	tEnergyRequest::fn_005240fa(amount);
+	++field_0x24;
+	if (field_0x24 < field_0x25)
+	{
+		field_0x20 = field_0x2c[field_0x24].field_0x0;
+		field_0x1c = field_0x2c[field_0x24].field_0x4;
+		return true;
+	}
+	field_0x20 = 0.0f;
+	field_0x1c = 0.0f;
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x005159ba
 float tAIECMOfficer::vfunction6_for_tExtraEnergyRequest()
 {

@@ -49,6 +49,7 @@ class tFSCookiePart: public tPart
 public:
 	GenAbstractBinding( tFSCookiePart );
 
+	virtual ~tFSCookiePart( void );
 	virtual void mDeactivate( void );
 
 	tFileSystemCookieManager<twVolume,twDir,twPath>	fFSCookies;		// +0x0c

@@ -11,6 +11,8 @@
 class tScienceOfficerSystem : public tOfficerSystem
 {
 public:
+    // body at 0x0043a890 (unsorted/fn_0043A874.cpp)
+    virtual ~tScienceOfficerSystem();
 	// slot 22 (0x0043c8c3)
     virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);
 	// slot 38 (0x0043c802)
