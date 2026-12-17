@@ -4,6 +4,7 @@
 //
 #define DATASTORE_OUT_OF_LINE_GET
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nStoredProcedureArguments__tRegisterForNotify.h"
 
 // FUNCTION: STARFLEETOP 0x0055f35a
@@ -22,6 +23,17 @@ nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotify( const tNotify
 // FUNCTION: STARFLEETOP 0x0055f3f1
 nStoredProcedureArguments::tRegisterForNotify::~tRegisterForNotify()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x0055f42c
+void nStoredProcedureArguments::tRegisterForNotify::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << field_1c << field_18;
+
+	if( field_18 )
+	{
+		tRequestWithResponse::StreamOut( output );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0055f476
