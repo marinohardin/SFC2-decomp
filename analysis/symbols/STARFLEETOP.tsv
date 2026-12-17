@@ -10718,12 +10718,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055f2cb	function	nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotifyResponse::scalar_deleting_destructor	nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotifyResponse				fid
 0x0055f2e7	function	nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotifyResponse::~tRegisterForNotifyResponse	nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotifyResponse				fid
 0x0055f31c	function	nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotifyResponse::tRegisterForNotifyResponse	nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotifyResponse				rtti
-0x0055f35a	function	nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotify	nStoredProcedureArguments::tRegisterForNotify				rtti
+0x0055f35a	function	nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotify	nStoredProcedureArguments::tRegisterForNotify	??0tRegisterForNotify@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x0055f395	function	nStoredProcedureArguments::tRegisterForNotify::scalar_deleting_destructor	nStoredProcedureArguments::tRegisterForNotify				fid
-0x0055f3b1	function	nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotify	nStoredProcedureArguments::tRegisterForNotify				rtti
-0x0055f3f1	function	nStoredProcedureArguments::tRegisterForNotify::~tRegisterForNotify	nStoredProcedureArguments::tRegisterForNotify	??1tRegisterForNotify@nStoredProcedureArguments@@UAE@XZ	callers		rtti
+0x0055f3b1	function	nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotify	nStoredProcedureArguments::tRegisterForNotify	??0tRegisterForNotify@nStoredProcedureArguments@@QAE@ABVtNotify@@@Z	claim		rtti
+0x0055f3f1	function	nStoredProcedureArguments::tRegisterForNotify::~tRegisterForNotify	nStoredProcedureArguments::tRegisterForNotify	??1tRegisterForNotify@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0055f42c	function	fn_0055f42c	nStoredProcedureArguments::tRegisterForNotify				vtable
-0x0055f476	function	fn_0055f476	nStoredProcedureArguments::tRegisterForNotify				vtable
+0x0055f476	function	fn_0055f476	nStoredProcedureArguments::tRegisterForNotify	?StreamIn@tRegisterForNotify@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0055f4d4	function	nStoredProcedureArguments::tRelayMessageRequest::tRelayMessageRequest	nStoredProcedureArguments::tRelayMessageRequest				rtti
 0x0055f50d	function	nStoredProcedureArguments::tRelayMessageRequest::scalar_deleting_destructor	nStoredProcedureArguments::tRelayMessageRequest				fid
 0x0055f529	function	nStoredProcedureArguments::tRelayMessageRequest::tRelayMessageRequest	nStoredProcedureArguments::tRelayMessageRequest				rtti
