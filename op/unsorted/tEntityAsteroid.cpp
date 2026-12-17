@@ -10,8 +10,9 @@
 #include "unsorted/tObject_0040ce21.h"
 
 extern tEntityMgr g_008e1060;
-
-
+// FUNCTION: STARFLEETOP 0x0041066f
+// FUNCTION: STARFLEETOP 0x0041068b
+tEntityAsteroid::~tEntityAsteroid() {}
 // FUNCTION: STARFLEETOP 0x00410696
 void tEntityAsteroid::vfunction4(tObject_00413ac3_arg *aObject)
 {
