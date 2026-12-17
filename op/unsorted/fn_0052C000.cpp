@@ -9,6 +9,15 @@
 // them by offset: a count at +0x324, entries of 0x28 bytes from +0x194, and the ints at +0x188,
 // +0x18c and +0x190.
 
+// HYPOTHESIS: per team, two flag bytes from +0xbd and +0xd1 and the race as an int from +0xe8.
+// FUNCTION: STARFLEETOP 0x0052c64e
+void tObject_0096ed60::fn_0052c64e(int32 aTeam, int32 aRace)
+{
+	*((char *)this + aTeam + 0xbd) = 1;
+	*((char *)this + aTeam + 0xd1) = 0;
+	*(int32 *)((char *)this + 0xe8 + aTeam * 4) = aRace;
+}
+
 // FUNCTION: STARFLEETOP 0x0052ce1a
 int tObject_0096ed60::fn_0052ce1a()
 {

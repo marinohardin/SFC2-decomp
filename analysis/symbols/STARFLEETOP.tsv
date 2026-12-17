@@ -8705,7 +8705,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052c48f	function	fn_0052c48f					none
 0x0052c5e6	function	fn_0052c5e6					none
 0x0052c643	function	fn_0052c643					none
-0x0052c64e	function	fn_0052c64e					none
+0x0052c64e	function	fn_0052c64e		?fn_0052c64e@tObject_0096ed60@@QAEXJJ@Z	claim		none
 0x0052c670	function	fn_0052c670					none
 0x0052c692	function	fn_0052c692					none
 0x0052c69f	function	fn_0052c69f					none
