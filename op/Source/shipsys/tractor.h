@@ -1,5 +1,5 @@
 //	tractor.h: the tractor clump list (tObject_00455897) and its element (tObject_0045565f),
-//	defined in Source/shipsys/tractor.cpp; tEntityShip reaches the list's items too.
+//	defined in Source/shipsys/tractor.cpp, its only includer so far (tEntityShip's units also use the items).
 
 #ifndef tractor_h
 #define tractor_h 1
