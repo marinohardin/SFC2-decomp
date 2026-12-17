@@ -4778,7 +4778,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004a6505	function	fn_004a6505	tArea5Schematic				vtable
 0x004a65a7	function	tArea7Schematic::tArea7Schematic	tArea7Schematic				rtti
 0x004a6654	function	tArea7Schematic::scalar_deleting_destructor	tArea7Schematic				rtti
-0x004a6670	function	fn_004a6670		?fn_004a6670@@YAXPBD0@Z	add		none
+0x004a6670	function	fn_004a6670		?fn_004a6670@@YAXPBD0@Z	claim		none
 0x004a6694	function	fn_004a6694	tArea7Schematic				vtable
 0x004a66d6	function	tArea7Schematic::~tArea7Schematic	tArea7Schematic				rtti
 0x004a66e1	function	fn_004a66e1	tArea7Schematic				vtable
