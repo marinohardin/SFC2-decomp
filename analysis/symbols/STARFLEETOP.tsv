@@ -15057,11 +15057,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fa8b1	function	fn_005fa8b1					none
 0x005fa96e	function	fn_005fa96e					none
 0x005faabe	function	fn_005faabe					none
-0x005fad0d	function	fn_005fad0d					none
-0x005fad10	function	fn_005fad10					none
+0x005fad0d	function	fn_005fad0d		?fn_005fad0d@@YGXHHH@Z	claim		none
+0x005fad10	function	fn_005fad10		?fn_005fad10@@YGXHHHHHH@Z	claim		none
 0x005fad13	function	fn_005fad13					none
-0x005fae90	function	fn_005fae90					none
-0x005faea9	function	fn_005faea9					none
+0x005fae90	function	fn_005fae90		?fn_005fae90@@YAXHHHHPAVfn_005fa766_owner@@@Z	claim		none
+0x005faea9	function	fn_005faea9		?fn_005faea9@@YAXHHPAVfn_005fa8b1_owner@@@Z	claim		none
 0x005faed1	function	fn_005faed1					none
 0x005faeed	function	fn_005faeed					none
 0x005faf03	function	fn_005faf03					none

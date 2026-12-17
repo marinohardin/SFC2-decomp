@@ -52,3 +52,41 @@ int * fn_005fa6e9_owner::fn_005fa6e9()
 {
 	return &m_13c;
 }
+
+// HYPOTHESIS: three stack arguments popped by the callee; a member that ignores its object would compile the same.
+// FUNCTION: STARFLEETOP 0x005fad0d
+void __stdcall fn_005fad0d(int, int, int)
+{
+}
+
+// HYPOTHESIS: six stack arguments popped by the callee; types unknown.
+// FUNCTION: STARFLEETOP 0x005fad10
+void __stdcall fn_005fad10(int, int, int, int, int, int)
+{
+}
+
+// HYPOTHESIS: the class of the callee and all argument types are unknown.
+class fn_005fa766_owner
+{
+public:
+	void fn_005fa766(int a1, int a2, int a3, int a4);
+};
+
+// FUNCTION: STARFLEETOP 0x005fae90
+void fn_005fae90(int a1, int a2, int a3, int a4, fn_005fa766_owner * a5)
+{
+	a5->fn_005fa766(a1, a2, a3, a4);
+}
+
+// HYPOTHESIS: the class of the callee and all argument types are unknown.
+class fn_005fa8b1_owner
+{
+public:
+	void fn_005fa8b1(int a1, int a2);
+};
+
+// FUNCTION: STARFLEETOP 0x005faea9
+void fn_005faea9(int a1, int a2, fn_005fa8b1_owner * a3)
+{
+	a3->fn_005fa8b1(a1, a2);
+}
