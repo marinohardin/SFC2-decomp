@@ -51,6 +51,25 @@ void tMinMaxFloat::vfunction3( float param_1 )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004cf236
+void tMinMaxFloat::vfunction6( float param_1, float param_2 )
+{
+	if ( param_1 <= param_2 && ( m20 != param_1 || m1c != param_2 ) )
+	{
+		float oldMin = m20;
+		float oldMax = m1c;
+		m20 = param_1;
+		m1c = param_2;
+		if ( m18 < param_1 )
+			vfunction3( param_1 );
+		if ( m1c < m18 )
+			vfunction3( m1c );
+		if ( oldMin + 1e-05f <= m20 || oldMin - 1e-05f >= m20 ||
+			 oldMax + 1e-05f <= m1c || oldMax - 1e-05f >= m1c )
+			fn_006712c0( 3, 0 );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004cf302
 void tMinMaxFloat::vfunction7( float param_1 )
 {
