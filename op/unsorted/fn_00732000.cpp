@@ -3,6 +3,47 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <windows.h>
+
+// HYPOTHESIS: the type and name of this cached system page size.
+extern unsigned long g_00c7fe50;
+
+// HYPOTHESIS: __fastcall free functions; the argument arrives in ecx.
+// FUNCTION: STARFLEETOP 0x00732370
+void* __fastcall fn_00732370(unsigned long size)
+{
+	return HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, size);
+}
+
+// FUNCTION: STARFLEETOP 0x00732390
+void __fastcall fn_00732390(void* memory)
+{
+	HeapFree(GetProcessHeap(), 0, memory);
+}
+
+// FUNCTION: STARFLEETOP 0x00732710
+unsigned long fn_00732710()
+{
+	if (g_00c7fe50 == 0)
+	{
+		SYSTEM_INFO info;
+		GetSystemInfo(&info);
+		g_00c7fe50 = info.dwPageSize;
+	}
+	return g_00c7fe50;
+}
+
+// HYPOTHESIS: __fastcall, the parameter type and the int result.
+// FUNCTION: STARFLEETOP 0x00732810
+int __fastcall fn_00732810(FARPROC proc)
+{
+	if ((unsigned long)proc < 0x10000)
+	{
+		return FALSE;
+	}
+	return !IsBadCodePtr(proc);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00732f60_owner
 {
@@ -14,4 +55,26 @@ public:
 int fn_00732f60_owner::fn_00732f60(int a1, int a2)
 {
 	return 1;
+}
+
+// HYPOTHESIS: the callee returns a pointer to a record; its type is unknown.
+char* fn_00733170();
+
+// FUNCTION: STARFLEETOP 0x00732f70
+char* fn_00732f70()
+{
+	return fn_00733170() + 4;
+}
+
+// HYPOTHESIS: a __fastcall free function on the record; only ecx is evident at the call.
+void __fastcall fn_007330b0(char* record);
+
+// FUNCTION: STARFLEETOP 0x00732f80
+void fn_00732f80()
+{
+	char* record = fn_00733170();
+	if (record != NULL)
+	{
+		fn_007330b0(record);
+	}
 }

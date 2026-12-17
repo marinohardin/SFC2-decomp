@@ -45,6 +45,9 @@ public:
 protected:
 	~tD3DViewSurfMgr();    // 0x0069f350
 
+	// ~tD3DViewMgr (0x0069f2a0) destroys the manager it holds at +0x3c10.
+	friend class tD3DViewMgr;
+
 public:
 	long field_0x4;
 	long field_0x8;

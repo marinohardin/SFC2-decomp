@@ -3,6 +3,39 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <winsock2.h>
+
+// HYPOTHESIS: the digit of a base-64 value, 0 for a value out of range.
+// FUNCTION: STARFLEETOP 0x006cd070
+char fn_006cd070(unsigned char value)
+{
+	if (value < 26) {
+		return value + 'A';
+	}
+	if (value < 52) {
+		return value + 'a' - 26;
+	}
+	if (value < 62) {
+		return value + '0' - 52;
+	}
+	if (value == 62) {
+		return '+';
+	}
+	if (value == 63) {
+		return '/';
+	}
+	return 0;
+}
+
+// HYPOTHESIS: the parameter types; only the byte accesses are known.
+// FUNCTION: STARFLEETOP 0x006cd210
+void fn_006cd210(char* first, char* second)
+{
+	char temp = *first;
+	*first = *second;
+	*second = temp;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_006cdd20_owner
 {
@@ -33,4 +66,64 @@ public:
 char fn_006cdd30_owner::fn_006cdd30()
 {
 	return m_3c;
+}
+
+// HYPOTHESIS: the same counted critical-section lock as fn_006e0530_lock in
+// unsorted/fn_006E0000.cpp (same layout and release loop), likely its out-of-line
+// destructor; kept apart until that class moves to a shared header.
+class fn_006cdde0_owner
+{
+public:
+	void fn_006cdde0();
+
+	CRITICAL_SECTION* mSection;
+	unsigned int mCount;
+};
+
+// FUNCTION: STARFLEETOP 0x006cdde0
+void fn_006cdde0_owner::fn_006cdde0()
+{
+	while (mCount > 0) {
+		::LeaveCriticalSection(mSection);
+		--mCount;
+	}
+}
+
+// HYPOTHESIS: what 100001 stands for; both pending-operation errors map to it.
+// FUNCTION: STARFLEETOP 0x006cdf60
+int fn_006cdf60()
+{
+	int error = ::WSAGetLastError();
+	if (error == WSAEWOULDBLOCK || error == WSAEINPROGRESS) {
+		error = 100001;
+	}
+	return error;
+}
+
+// HYPOTHESIS: the owner is unknown; the member at 0x20 is taken to be a socket.
+class fn_006cdf80_owner
+{
+public:
+	int fn_006cdf80();
+
+	char	pad00[0x20];
+	SOCKET	m_20;
+};
+
+// FUNCTION: STARFLEETOP 0x006cdf80
+int fn_006cdf80_owner::fn_006cdf80()
+{
+	return m_20 != INVALID_SOCKET;
+}
+
+// HYPOTHESIS: the requested Winsock version is 1.1; the original ends in a jump to
+// fn_006cdf60 where this build calls it and returns.
+// FUNCTION: STARFLEETOP 0x006cdfe0
+int fn_006cdfe0()
+{
+	WSADATA data;
+	if (::WSAStartup(MAKEWORD(1, 1), &data) != 0) {
+		return fn_006cdf60();
+	}
+	return 0;
 }

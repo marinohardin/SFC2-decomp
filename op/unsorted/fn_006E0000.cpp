@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <windows.h>
+#include <string.h>
 
 // HYPOTHESIS: a scoped critical-section lock that counts how often it holds the
 // section; the destructor leaves it once per count.
@@ -58,6 +59,8 @@ public:
 	virtual ~fn_006e0520_owner();
 	virtual void fn_vfunction1();
 	virtual void fn_vfunction2();
+	void fn_006e04e0(int a1);
+	void fn_006e0500(DWORD a1);
 	void fn_006e0520();
 	void fn_006e0530(int);
 	void fn_006e05d0();
@@ -65,6 +68,8 @@ public:
 	fn_006e0520_owner* fn_addref();
 	void fn_release();
 	int fn_006e07f0(int, int);
+	int fn_006e0900(int a1);
+	DWORD fn_006e0920();
 	int body_006e08f0(int a1);
 
 	LONG mRefCount;
@@ -113,6 +118,29 @@ public:
 
 void fn_006e0f90(fn_006e0520_owner*);
 void fn_006e2760(fn_006e0520_owner*, DWORD);
+
+// HYPOTHESIS: a container's construct step for a 24-byte element (a copy guarded by
+// a null test); the element type is unknown.
+// FUNCTION: STARFLEETOP 0x006e0270
+void fn_006e0270(void* dest, const void* src)
+{
+	if (dest)
+		memcpy(dest, src, 24);
+}
+
+// FUNCTION: STARFLEETOP 0x006e04e0
+void fn_006e0520_owner::fn_006e04e0(int a1)
+{
+	if (m30 != 0x186a0)
+		m2c = a1;
+}
+
+// FUNCTION: STARFLEETOP 0x006e0500
+void fn_006e0520_owner::fn_006e0500(DWORD a1)
+{
+	if (m30 != 0x186a0)
+		m28 = a1;
+}
 
 // FUNCTION: STARFLEETOP 0x006e0520
 void fn_006e0520_owner::fn_006e0520()
@@ -185,4 +213,53 @@ inline int fn_006e0520_owner::body_006e08f0(int a1)
 void tObject_006e3000_shared::fn_006e08f0(long value)
 {
 	((fn_006e0520_owner *)this)->body_006e08f0(value);
+}
+
+// FUNCTION: STARFLEETOP 0x006e0900
+int fn_006e0520_owner::fn_006e0900(int a1)
+{
+	return fn_006e07f0(2, a1) == 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006e0920
+DWORD fn_006e0520_owner::fn_006e0920()
+{
+	if (m2c == 1)
+		return 0;
+	DWORD elapsed = ::GetTickCount() - m24;
+	if (elapsed >= m28)
+		return 0;
+	return m28 - elapsed;
+}
+
+// HYPOTHESIS: the class of the global object at 0x00c7ef58 is unknown; it has a
+// virtual destructor and takes the objects passed to 0x006e0f90 and 0x006e0fb0.
+class fn_006e0cd0_owner
+{
+public:
+	virtual ~fn_006e0cd0_owner();
+	void fn_006e0cd0(fn_006e0520_owner* object);
+	void fn_006e0de0(fn_006e0520_owner* object);
+};
+
+extern fn_006e0cd0_owner* g_00c7ef58;
+
+// FUNCTION: STARFLEETOP 0x006e0f70
+void fn_006e0f70()
+{
+	delete g_00c7ef58;
+	g_00c7ef58 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006e0f90
+void fn_006e0f90(fn_006e0520_owner* object)
+{
+	g_00c7ef58->fn_006e0cd0(object);
+}
+
+// HYPOTHESIS: the argument has the same type as in 0x006e0f90
+// FUNCTION: STARFLEETOP 0x006e0fb0
+void fn_006e0fb0(fn_006e0520_owner* object)
+{
+	g_00c7ef58->fn_006e0de0(object);
 }
