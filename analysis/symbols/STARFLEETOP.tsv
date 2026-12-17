@@ -8732,7 +8732,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052cf9c	function	fn_0052cf9c					none
 0x0052d0f5	function	fn_0052d0f5					none
 0x0052d1c2	function	fn_0052d1c2					none
-0x0052d203	function	fn_0052d203					none
+0x0052d203	function	fn_0052d203		?fn_0052d203@@YG?AVtString@@H@Z	claim		none
 0x0052d224	function	fn_0052d224					none
 0x0052d3a3	function	fn_0052d3a3					none
 0x0052d40e	function	fn_0052d40e					none
