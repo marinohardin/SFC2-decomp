@@ -9,6 +9,9 @@
 class fn_005ee1f6_owner
 {
 public:
+	bool fn_005ee15c( void* argument );
+	// HYPOTHESIS: the argument's type is not identified; 0x005ee800 is not recovered.
+	void fn_005ee800( void* argument, bool flag );
 	unsigned char fn_005ee1f6();
 	unsigned char fn_005ee289();
 	unsigned char* fn_005ee30a();
@@ -29,6 +32,46 @@ public:
 	unsigned char	f_198;
 	tOptex			f_19c;
 };
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in tClientCharacter.cpp. With the body in view the compiler knows Leave cannot throw, so
+// the guard's release sets no unwind state first.
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+				::SetEvent( fEvent );
+		}
+	}
+}
+
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005ee15c
+bool fn_005ee1f6_owner::fn_005ee15c( void* argument )
+{
+	tOptex::tGuard guard( &f_19c );
+	fn_005ee800( argument, true );
+	return true;
+}
 
 // FUNCTION: STARFLEETOP 0x005ee1f6
 unsigned char fn_005ee1f6_owner::fn_005ee1f6()
