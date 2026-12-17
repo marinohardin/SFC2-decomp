@@ -1,5 +1,7 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/nSwitch__tResponse.h"
+#include "Switch/Switch.h"
 
 // The deleting destructor at 0x0059f77e lies in the game's address range and differs from this
 // unit's copy in how it drops the argument of operator delete: it looks like a copy that a
@@ -8,4 +10,22 @@
 // FUNCTION: STARFLEETOP 0x00716400
 nSwitch::tRequestWithResponse::~tRequestWithResponse()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00716880
+void nSwitch::tRequestWithResponse::vfunction6( nSwitch::tResponse& response )
+{
+	if( field_0c )
+	{
+		tSwitch::fn_00713b20()->fn_00714020( field_10, field_14, &response );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x007168b0
+void nSwitch::tRequestWithResponse::vfunction5( nSwitch::tResponse& response )
+{
+	if( field_0c )
+	{
+		tSwitch::fn_00713b20()->fn_00714000( field_10, field_14, &response );
+	}
 }

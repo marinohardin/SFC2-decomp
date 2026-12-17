@@ -20912,8 +20912,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00716460	function	fn_00716460	nSwitch::tRequestWithResponse	?StreamOut@tRequestWithResponse@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	add		vtable
 0x00716660	function	fn_00716660	nSwitch::tRequestWithResponse				vtable
 0x00716800	function	fn_00716800	nSwitch::tRequestWithResponse				vtable
-0x00716880	function	fn_00716880	nSwitch::tRequestWithResponse				vtable
-0x007168b0	function	fn_007168b0	nSwitch::tRequestWithResponse				vtable
+0x00716880	function	fn_00716880	nSwitch::tRequestWithResponse	?vfunction6@tRequestWithResponse@nSwitch@@UAEXAAVtResponse@2@@Z	claim		vtable
+0x007168b0	function	fn_007168b0	nSwitch::tRequestWithResponse	?vfunction5@tRequestWithResponse@nSwitch@@UAEXAAVtResponse@2@@Z	claim		vtable
 0x007168e0	function	std::numpunct<char>::do_decimal_point	std::numpunct<char>	?do_decimal_point@?$numpunct@D@std@@MBEDXZ	mangled		mangled
 0x007168f0	function	fn_007168f0	nSwitch::tRequestWithResponse				vtable
 0x00716950	function	tString::mStrLen	tString	?mStrLen@tString@@QBEHXZ	callers		sdk

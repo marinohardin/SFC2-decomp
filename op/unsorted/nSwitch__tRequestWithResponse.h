@@ -42,9 +42,11 @@ namespace nSwitch { class tRequestWithResponse : public nDataStore::tStreamable
 		// vfunction3 until every derived request is renamed with it.
 		virtual void vfunction3( nDataStore::tInput& input );
 		// HYPOTHESIS: nAsyncMapProcedures::tMoveAIs::vfunction5 calls vftable slot 5 with a
-		// response; what slots 3 to 5 do is not recovered. Because vfunction3 takes a slot of
+		// response; what slot 3 does is not recovered. Because vfunction3 takes a slot of
 		// its own here, one declaration before it puts vfunction6 in slot 5.
-		virtual void vfunction4();
+		// 0x007168b0 and 0x00716880 send the response to the reply address, through
+		// tSwitch::fn_00714000 and fn_00714020, if the byte at +0xc is set.
+		virtual void vfunction5( nSwitch::tResponse& response );
 		virtual void vfunction6( nSwitch::tResponse& response );
 		// HYPOTHESIS: virtual slots 8 and 9, which 0x00565464 calls statically on a local
 		// request. The first returns, held by a smart pointer, the address the response goes
@@ -55,7 +57,8 @@ namespace nSwitch { class tRequestWithResponse : public nDataStore::tStreamable
 
 	protected:
 		// HYPOTHESIS: the names. The destructor 0x00716400 releases the smart pointer at +0x10.
-		int32 field_0c;
+		// A byte: 0x00716880 and 0x007168b0 test one byte at +0xc.
+		bool field_0c;
 		tSmartPtr<nSwitch::tAddress> field_10;
 		int32 field_14;
 	};
