@@ -639,7 +639,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00410c38	function	fn_00410c38	tEntity_Astral_Sun	?vfunction18@tEntity_Astral_Sun@@UAEHXZ	claim		none
 0x00410c3c	function	tEntity_Astral_Sun::scalar_deleting_destructor	tEntity_Astral_Sun				rtti
 0x00410c58	function	tEntity_Astral::~tEntity_Astral	tEntity_Astral				rtti
-0x00410c63	function	fn_00410c63	tEntity_Astral_Sun				vtable
+0x00410c63	function	fn_00410c63	tEntity_Astral_Sun	?vfunction68@tEntity_Astral_Sun@@UAEXH@Z	claim		vtable
 0x00410c8f	function	fn_00410c8f	tEntity_Astral_Sun	?vfunction11@tEntity_Astral_Sun@@UAEXAAVtSFCStream@@K@Z	claim		none
 0x00410cea	function	fn_00410cea	tEntity_Astral_Hypermass	?vfunction25@tEntity_Astral_Hypermass@@UAEXJ@Z	claim		none
 0x00410d7e	function	fn_00410d7e	tEntity_Astral_Sun	?vfunction67@tEntity_Astral_Sun@@UAEXPAVtEntity_Astral@@@Z	claim		none
@@ -660,8 +660,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00411497	function	fn_00411497	tEntity_Astral_Hypermass				vtable
 0x004115ef	function	tEntity_Astral_WormHole::tEntity_Astral_WormHole	tEntity_Astral_WormHole				rtti
 0x0041163c	function	fn_0041163c	tEntity_Astral_WormHole	?vfunction18@tEntity_Astral_WormHole@@UAEHXZ	claim		none
-0x00411640	function	tEntity_Astral_WormHole::scalar_deleting_destructor	tEntity_Astral_WormHole				rtti
-0x0041165c	function	tEntity_Astral_WormHole::~tEntity_Astral_WormHole	tEntity_Astral_WormHole				rtti
+0x00411640	function	tEntity_Astral_WormHole::scalar_deleting_destructor	tEntity_Astral_WormHole	??_GtEntity_Astral_WormHole@@UAEPAXI@Z	claim		rtti
+0x0041165c	function	tEntity_Astral_WormHole::~tEntity_Astral_WormHole	tEntity_Astral_WormHole	??1tEntity_Astral_WormHole@@UAE@XZ	claim		rtti
 0x004116af	function	fn_004116af	tEntity_Astral_Hypermass	?vfunction3@tEntity_Astral_Hypermass@@UAEXXZ	claim		none
 0x004116cc	function	fn_004116cc	tEntity_Astral_WormHole				vtable
 0x00411790	function	fn_00411790	tPhysicalEntity	?vfunction41@tPhysicalEntity@@UAEXH@Z	claim		none
@@ -1045,8 +1045,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004209da	function	fn_004209da	tEntity_DriftingSeeker	?vfunction22@tEntity_DriftingSeeker@@UAEXIPAX@Z	claim		none
 0x00420a26	function	tEntity_Shockwave::tEntity_Shockwave	tEntity_Shockwave				rtti
 0x00420ab0	function	fn_00420ab0	tEntity_Shockwave	?vfunction18@tEntity_Shockwave@@UAEHXZ	claim		none
-0x00420ab4	function	tEntity_Shockwave::scalar_deleting_destructor	tEntity_Shockwave				rtti
-0x00420ad0	function	tEntity_Shockwave::~tEntity_Shockwave	tEntity_Shockwave				rtti
+0x00420ab4	function	tEntity_Shockwave::scalar_deleting_destructor	tEntity_Shockwave	??_GtEntity_Shockwave@@UAEPAXI@Z	claim		rtti
+0x00420ad0	function	tEntity_Shockwave::~tEntity_Shockwave	tEntity_Shockwave	??1tEntity_Shockwave@@UAE@XZ	claim		rtti
 0x00420b1d	function	fn_00420b1d	tEntity_Shockwave				vtable
 0x00420b81	function	fn_00420b81	tEntity_Shockwave				vtable
 0x00420bc6	function	tEntity_ProximityDetonation::tEntity_ProximityDetonation	tEntity_ProximityDetonation				rtti
@@ -2356,18 +2356,18 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00441f55	function	fn_00441f55	tNetMsg_kGetItemAmountFromStores				vtable
 0x00441f5b	function	fn_00441f5b	tNetMsg_kGetItemAmountFromStoresAtMark				vtable
 0x00441f61	function	fn_00441f61	tNetMsg_kClearPreviousStoresTrigger				vtable
-0x00441f67	function	tNetMsg_kRemoveItemFromStores::~tNetMsg_kRemoveItemFromStores	tNetMsg_kRemoveItemFromStores				rtti
-0x00441ff0	function	tNetMsg_kAddItemToStores::~tNetMsg_kAddItemToStores	tNetMsg_kAddItemToStores				rtti
-0x00442079	function	tNetMsg_kSetItemInStores::~tNetMsg_kSetItemInStores	tNetMsg_kSetItemInStores				rtti
+0x00441f67	function	tNetMsg_kRemoveItemFromStores::~tNetMsg_kRemoveItemFromStores	tNetMsg_kRemoveItemFromStores	?fn_00441f67@tNetMsg_kRemoveItemFromStores@@QAEXHHH@Z	claim		rtti
+0x00441ff0	function	tNetMsg_kAddItemToStores::~tNetMsg_kAddItemToStores	tNetMsg_kAddItemToStores	?fn_00441ff0@tNetMsg_kAddItemToStores@@QAEXHHH@Z	claim		rtti
+0x00442079	function	tNetMsg_kSetItemInStores::~tNetMsg_kSetItemInStores	tNetMsg_kSetItemInStores	?fn_00442079@tNetMsg_kSetItemInStores@@QAEXHHH@Z	claim		rtti
 0x00442102	function	tNetMsg_kGetItemAmountFromStores::~tNetMsg_kGetItemAmountFromStores	tNetMsg_kGetItemAmountFromStores				rtti
 0x00442185	function	tNetMsg_kGetItemAmountFromStores::~tNetMsg_kGetItemAmountFromStores	tNetMsg_kGetItemAmountFromStores				rtti
-0x00442208	function	tNetMsg_kGetItemAmountFromStoresAtMark::~tNetMsg_kGetItemAmountFromStoresAtMark	tNetMsg_kGetItemAmountFromStoresAtMark				rtti
+0x00442208	function	tNetMsg_kGetItemAmountFromStoresAtMark::~tNetMsg_kGetItemAmountFromStoresAtMark	tNetMsg_kGetItemAmountFromStoresAtMark	?fn_00442208@tNetMsg_kGetItemAmountFromStoresAtMark@@QAEXHHMH@Z	claim		rtti
 0x004422a5	function	tNetMsg_kClearPreviousStoresTrigger::~tNetMsg_kClearPreviousStoresTrigger	tNetMsg_kClearPreviousStoresTrigger	?fn_004422a5@tNetMsg_kClearPreviousStoresTrigger@@QAEXHH@Z	claim		rtti
 0x00442325	function	fn_00442325					none
 0x004423ac	function	fn_004423ac		?fn_004423ac@tNetMsg_kClearPreviousStoresTrigger@@QAEXHH@Z	add		none
 0x004423e1	function	fn_004423e1					none
 0x0044249d	function	fn_0044249d					none
-0x0044255f	function	fn_0044255f					none
+0x0044255f	function	fn_0044255f		?fn_0044255f@fn_0044255f_Object@@QAEXJ@Z	claim		none
 0x00442588	function	fn_00442588					none
 0x004425c1	function	fn_004425c1					none
 0x00442612	function	fn_00442612					none
@@ -2379,14 +2379,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004427e4	function	fn_004427e4					none
 0x0044282e	function	fn_0044282e					none
 0x004428a8	function	fn_004428a8					none
-0x00442913	function	fn_00442913					none
-0x004429a1	function	fn_004429a1					none
-0x00442a2d	function	fn_00442a2d					none
+0x00442913	function	fn_00442913		?fn_00442913@tNetMsg_kRemoveItemFromStores@@QAEXHHH@Z	add		none
+0x004429a1	function	fn_004429a1		?fn_004429a1@tNetMsg_kAddItemToStores@@QAEXHHH@Z	add		none
+0x00442a2d	function	fn_00442a2d		?fn_00442a2d@tNetMsg_kSetItemInStores@@QAEXJJJ@Z	claim		none
 0x00442a5f	function	fn_00442a5f					none
 0x00442a96	function	fn_00442a96					none
 0x00442acd	function	fn_00442acd	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	?fn_00442acd@tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT@@QAEXHHHH_N@Z	claim		none
 0x00442b35	function	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT::mGetMap	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	?mGetMap@tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
-0x00442b3b	function	fn_00442b3b					none
+0x00442b3b	function	fn_00442b3b		?fn_00442b3b@tNetMsg_kGetItemAmountFromStoresAtMark@@QAEXHHHH@Z	add		none
 0x00442bf0	function	tShipSystemManager::tShipSystemManager	tShipSystemManager	??0tShipSystemManager@@QAE@XZ	claim		claim
 0x00442c11	function	tShipSystemManager::scalar_deleting_destructor	tShipSystemManager	??_GtShipSystemManager@@UAEPAXI@Z	claim		rtti
 0x00442c2d	function	tShipSystemManager::~tShipSystemManager	tShipSystemManager	??1tShipSystemManager@@UAE@XZ	claim		claim
@@ -2408,7 +2408,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004431d9	function	tNetMsg_kClearPreviousTrigger::~tNetMsg_kClearPreviousTrigger	tNetMsg_kClearPreviousTrigger	?fn_004431d9@tNetMsg_kClearPreviousTrigger@@QAEXH@Z	claim		rtti
 0x0044323c	function	fn_0044323c		?fn_0044323c@tNetMsg_kClearPreviousTrigger@@QAEXH@Z	add		none
 0x00443270	function	fn_00443270					none
-0x00443299	function	fn_00443299					none
+0x00443299	function	fn_00443299		?fn_00443299@fn_00443299_Object@@QAEXH@Z	claim		none
 0x004432c7	function	fn_004432c7					none
 0x00443333	function	fn_00443333					none
 0x0044337b	function	fn_0044337b		?fn_0044337b@tNetMsg_kGetPercentAtMark_Trigger@@QAEXH@Z	add		none
@@ -7530,7 +7530,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00501dcd	function	fn_00501dcd		?fn_00501dcd@fn_00501dcd_Object@@QBE?AUtPoint3@@XZ	claim		none
 0x00501e02	function	fn_00501e02					none
 0x00501fed	function	fn_00501fed	tFx_Plasma				vtable
-0x00502326	function	fn_00502326	tFx_Plasma				vtable
+0x00502326	function	fn_00502326	tFx_Plasma	?vfunction13@tFx_Plasma@@UAEXXZ	claim		vtable
 0x005023f9	function	fn_005023f9		?fn_005023f9@@YAPAVtFx_Plasma@@PAVtBmpSurf@@@Z	claim		none
 0x005024e0	function	fn_005024e0					none
 0x005024f4	function	fn_005024f4					none

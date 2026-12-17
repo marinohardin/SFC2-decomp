@@ -3,10 +3,13 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_spark_members
 #include "Tiger/tvectormath.h"
 #include "unsorted/tFx_Base.h"
+#include <math.h>
 
 extern double g_0090bef0;
+extern float g_007aa93c;	// 2.0f
 
 // FUNCTION: STARFLEETOP 0x00501c2e
 void tFx_Plasma::vfunction11()
@@ -26,18 +29,6 @@ tFx_Plasma::~tFx_Plasma()
 {
 }
 
-// HYPOTHESIS: a moving point of the plasma effect; the original class is not known. It holds a
-// start point, a velocity and the time it was launched.
-class fn_00501dcd_Object
-{
-public:
-	tPoint3 fn_00501dcd() const;
-
-	tPoint3		m_00;
-	tPoint3		m_0c;
-	double		m_18;
-};
-
 // FUNCTION: STARFLEETOP 0x00501dcd
 tPoint3 fn_00501dcd_Object::fn_00501dcd() const
 {
@@ -45,4 +36,35 @@ tPoint3 fn_00501dcd_Object::fn_00501dcd() const
 	double t = g_0090bef0;
 	t -= m_18;
 	return m_00 + m_0c * (float) t;
+}
+
+// FUNCTION: STARFLEETOP 0x00502326
+void tFx_Plasma::vfunction13()
+{
+	int count = 1;
+	int i;
+
+	field_14 = field_20;
+	for (i = 0; i < 200; i++)
+	{
+		if (field_48[i].m_20)
+		{
+			field_14 += field_48[i].fn_00501dcd();
+			count++;
+		}
+	}
+	field_14 /= (float) count;
+
+	field_10 = g_007aa93c;
+	for (i = 0; i < 200; i++)
+	{
+		if (field_48[i].m_20)
+		{
+			tPoint3 d = field_48[i].fn_00501dcd() - field_14;
+			float r = d * d;
+			if (field_10 < r)
+				field_10 = r;
+		}
+	}
+	field_10 = (float) sqrt(field_10);
 }

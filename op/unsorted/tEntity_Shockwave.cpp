@@ -1,7 +1,7 @@
 //	tEntity_Shockwave.cpp: tEntity_Shockwave, a shockwave entity.
 
 #include "unsorted/tEntity.h"
-
+#include "unsorted/tFx_Base.h"
 // The class is in unsorted/tEntity_Shockwave.h; empty lines keep the line numbers.
 #include "unsorted/tEntity_Shockwave.h"
 
@@ -14,7 +14,16 @@ int tEntity_Shockwave::vfunction18()
 {
 	return 5;
 }
-
+// FUNCTION: STARFLEETOP 0x00420ab4
+// FUNCTION: STARFLEETOP 0x00420ad0
+tEntity_Shockwave::~tEntity_Shockwave()
+{
+	if (field_0x90)
+	{
+		field_0x90->vfunction10();
+		field_0x90 = 0;
+	}
+}
 // FUNCTION: STARFLEETOP 0x00420d52
 void tEntity_Shockwave::vfunction22(unsigned aIndex, void *aRecord)
 {

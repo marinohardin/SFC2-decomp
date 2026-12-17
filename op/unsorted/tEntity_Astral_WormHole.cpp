@@ -16,6 +16,18 @@ int tEntity_Astral_WormHole::vfunction18()
 	return 0x1a;
 }
 
+// FUNCTION: STARFLEETOP 0x00411640
+// FUNCTION: STARFLEETOP 0x0041165c
+tEntity_Astral_WormHole::~tEntity_Astral_WormHole()
+{
+	// HYPOTHESIS: field_0x1bc is the effect created in the constructor, as in the Fissure.
+	if (field_0x1bc)
+	{
+		((tFx_Base *)field_0x1bc)->vfunction10();
+		field_0x1bc = 0;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004116af
 void tEntity_Astral_Hypermass::vfunction3()
 {

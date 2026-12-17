@@ -6,6 +6,8 @@
 
 #include "unsorted/tEntity.h"
 
+class tFx_Base;
+
 // The vftable overrides slots 0, 2, 10, 13, 17 and 21 (0x00420ab4, 0x00420b81, 0x00420b1d,
 // 0x00421671, 0x00420ab0, 0x00420d52) and shares slot 20 with tEntity_ESG (0x0042167b, a
 // constant count). Slot 21 fills the record with the entity's position and a strength that
@@ -22,7 +24,7 @@ public:
 	virtual void vfunction22(unsigned aIndex, void *aRecord);
 
 	double	field_0x88;	// HYPOTHESIS: the time the shockwave started
-	char	field_0x90[0x94 - 0x90];
+	tFx_Base	*field_0x90;	// HYPOTHESIS: the type (the destructor calls slot 10 through it)
 	float	field_0x94;	// HYPOTHESIS: the factor vfunction14 applies to fRadius
 };
 

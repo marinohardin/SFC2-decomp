@@ -47,6 +47,20 @@ typedef char tFx_Base_size_is_0x20[sizeof(tFx_Base) == 0x20 ? 1 : -1];
 
 class tBmpSurf;
 
+// HYPOTHESIS: a moving point of the plasma effect; the original class is not known. It holds a
+// start point, a velocity and the time it was launched; slot 13 (0x00502326) walks 200 of them
+// at +0x48 in steps of 0x28 and skips those whose byte at +0x20 is clear.
+class fn_00501dcd_Object
+{
+public:
+	tPoint3 fn_00501dcd() const;
+
+	tPoint3		m_00;
+	tPoint3		m_0c;
+	double		m_18;
+	bool		m_20;	// HYPOTHESIS: the point is in use
+};
+
 // The size is the allocation in fn_005023f9; the byte at +0x40 is the one slot 11 (0x00501c2e)
 // clears. Only the members a matched function needs are declared.
 class tFx_Plasma : public tFx_Base
@@ -56,10 +70,14 @@ public:
 	virtual ~tFx_Plasma();
 	virtual bool vfunction9();
 	virtual void vfunction11();
+	virtual void vfunction13();
 
-	char		pad_20[0x20];
+	tPoint3		field_20;	// slot 13 starts the centre from it
+	char		pad_2c[0x40 - 0x2c];
 	bool		field_40;	// HYPOTHESIS: the type (slot 9 returns it as the base slot's bool)
-	char		pad_41[0x1fa0 - 0x41];
+	char		pad_41[0x48 - 0x41];
+	fn_00501dcd_Object	field_48[200];
+	char		pad_1f88[0x1fa0 - 0x1f88];
 };
 
 typedef char tFx_Plasma_size_is_0x1fa0[sizeof(tFx_Plasma) == 0x1fa0 ? 1 : -1];
