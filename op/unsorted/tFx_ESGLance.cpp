@@ -20,6 +20,17 @@ tFx_ESGLance::tFx_ESGLance()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004f24df
+float tFx_ESGLance::fn_004f24df(float a)
+{
+	if (field_38 >= 0.165)
+	{
+		return a;
+	}
+	float t = field_38 * 6.0606060606060606;
+	return t * t * t * a;
+}
+
 // FUNCTION: STARFLEETOP 0x004f28e3
 void tFx_ESGLance::vfunction2(void *a)
 {
