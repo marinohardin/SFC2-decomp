@@ -1,6 +1,38 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tMouseOverBtn.cpp
-// Functions: 0x004c9bb6 to 0x004c9ced, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// tMouseOverBtn.cpp
+
+#include "unsorted/tMouseOverBtn.h"
+
+// HYPOTHESIS: the global object at 0x00c690d0; 0x00673ae0 takes the object the mouse is over,
+// or 0 when it leaves.
+class c_tMouseOverBtn_00673ae0_Owner
+{
+public:
+	void fn_00673ae0( tObjBase *object );
+};
+extern c_tMouseOverBtn_00673ae0_Owner *g_00c690d0;
+
+// FUNCTION: STARFLEETOP 0x004c9bf9
+bool tMouseOverBtn::vfunction31( c_tListBox_Base_Event *event )
+{
+	if ( !vfunction14() || !( field_40 & 1 ) )
+		return tControl::vfunction31( event );
+
+	int x = event->field_04;
+	int y = event->field_08;
+	bool inside = vfunction36( x, y );
+	if ( inside )
+	{
+		if ( !( field_e0 & 4 ) )
+		{
+			if ( g_00c690d0 )
+				g_00c690d0->fn_00673ae0( this );
+			field_e0 |= 4;
+			vfunction47();
+		}
+	}
+	else if ( ( field_e0 & 4 ) && g_00c690d0 )
+	{
+		g_00c690d0->fn_00673ae0( 0 );
+	}
+	return inside;
+}

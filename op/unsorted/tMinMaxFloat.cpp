@@ -3,6 +3,54 @@
 
 #include "unsorted/tValueBase.h"
 
+// FUNCTION: STARFLEETOP 0x004cf0c3
+void tMinMaxFloat::vfunction5( float param_1 )
+{
+	if ( m20 != param_1 )
+	{
+		float old = m20;
+		m20 = param_1;
+		if ( param_1 > m1c )
+			vfunction4( param_1 );
+		if ( m18 < m20 )
+			vfunction3( m20 );
+		if ( old + 1e-05f <= m20 || old - 1e-05f >= m20 )
+			fn_006712c0( 3, 0 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004cf148
+void tMinMaxFloat::vfunction4( float param_1 )
+{
+	if ( m1c != param_1 )
+	{
+		float old = m1c;
+		m1c = param_1;
+		if ( param_1 < m20 )
+			vfunction5( param_1 );
+		if ( m1c < m18 )
+			vfunction3( m1c );
+		if ( old + 1e-05f <= m1c || old - 1e-05f >= m1c )
+			fn_006712c0( 3, 0 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004cf1cd
+void tMinMaxFloat::vfunction3( float param_1 )
+{
+	if ( param_1 != m18 )
+	{
+		float old = m18;
+		m18 = param_1;
+		if ( param_1 > m1c )
+			m18 = m1c;
+		if ( m18 < m20 )
+			m18 = m20;
+		if ( old + 1e-05f <= m18 || old - 1e-05f >= m18 )
+			fn_006712c0( 3, 0 );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004cf302
 void tMinMaxFloat::vfunction7( float param_1 )
 {

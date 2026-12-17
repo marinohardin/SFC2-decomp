@@ -18,6 +18,13 @@ class tHKEntry : public tSFCStatic
 {
 public:
 	virtual ~tHKEntry();
+	// 0x004cccba: the notification of the tVisNotifiee part (this at +0x70): on 2 it clears the
+	// text; on 1 and 3 it sets the text from slot 43 and, when field_bc is set, clears it and
+	// calls 0x0045f4c2.
+	virtual void vfunction1( long param_1 );
+	// 0x004ccd50: draws the entry; when field_bc is set it first fills the part of its
+	// rectangle inside the area.
+	virtual void vfunction8( const tRect *area );
 
 	unsigned char field_b4[ 0xbc - 0xb4 ];	// HYPOTHESIS: not read by the functions seen
 	bool field_bc;	// HYPOTHESIS: a flag 0x004ccd50 tests first

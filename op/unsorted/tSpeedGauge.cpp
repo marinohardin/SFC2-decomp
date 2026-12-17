@@ -2,6 +2,13 @@
 #include "unsorted/fn_004D3143.h"	// fn_004d35bf
 #include "Tiger/tclock.h"	// aClockPart
 
+// FUNCTION: STARFLEETOP 0x004c447f
+tSpeedGauge::tSpeedGauge()
+{
+	field_40 |= 8;
+	fn_004d35ac( &field_c8, "PlayerShipSpeed" );
+}
+
 // FUNCTION: STARFLEETOP 0x004c4537
 // FUNCTION: STARFLEETOP 0x004c4553
 tSpeedGauge::~tSpeedGauge()

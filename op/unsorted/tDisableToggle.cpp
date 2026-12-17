@@ -43,6 +43,37 @@ void tDisableToggle::vfunction48( const tString &text )
 	field_1e0 = 1;
 	field_1e4.fn_004cc96a( 0, 8, &field_1b8 );
 }
+// FUNCTION: STARFLEETOP 0x004c95c3
+void tDisableToggle::vfunction42()
+{
+	tValueBtn::vfunction42();
+	// HYPOTHESIS: the vector of images, as in tSFCFireButton.
+	// HYPOTHESIS: the sprite control's vector of images, read as in tSFCFireButton.
+	int count = (*(std::vector<void*> *)&field_144.field_08).size();
+	if ( count == 0 )
+		return;
+	void *image = 0;
+	if ( field_68 & 1 )
+	{
+		if ( count >= 3 )
+			image = (*(std::vector<void*> *)&field_144.field_08)[3];
+	}
+	else if ( field_68 & 0x14 )
+	{
+		if ( count > 2 )
+			image = (*(std::vector<void*> *)&field_144.field_08)[2];
+	}
+	if ( !image )
+	{
+		if ( field_70 < count && field_70 >= 0 )
+			image = (*(std::vector<void*> *)&field_144.field_08)[field_70];
+		else
+			image = (*(std::vector<void*> *)&field_144.field_08)[0];
+	}
+	if ( image )
+		fn_006849d0( (int)image );
+}
+
 // FUNCTION: STARFLEETOP 0x004c963b
 void tDisableToggle::vfunction43( tPoint pt )
 {
