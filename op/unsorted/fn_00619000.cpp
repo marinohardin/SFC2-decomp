@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <exception>
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00619190_owner
 {
@@ -17,4 +19,16 @@ public:
 int * fn_00619190_owner::fn_00619190()
 {
 	return &m_70;
+}
+
+// HYPOTHESIS: a std::exception class with vtable 0x007b6640 and no name in the exe.
+class fn_00619af0_owner : public exception
+{
+public:
+	virtual ~fn_00619af0_owner();
+};
+
+// FUNCTION: STARFLEETOP 0x00619af0
+fn_00619af0_owner::~fn_00619af0_owner()
+{
 }

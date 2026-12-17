@@ -16017,7 +16017,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00619a30	function	fn_00619a30					none
 0x00619a50	function	fn_00619a50					none
 0x00619ab0	function	fn_00619ab0					none
-0x00619af0	function	fn_00619af0					none
+0x00619af0	function	fn_00619af0		??1fn_00619af0_owner@@UAE@XZ	claim		none
 0x00619b00	thunk	fn_00619b00	exception				vtable
 0x00619b10	function	fn_00619b10					none
 0x00619b30	function	fn_00619b30					none
