@@ -12820,8 +12820,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b4b6a	function	fn_005b4b6a					none
 0x005b4c29	function	fn_005b4c29					none
 0x005b4d87	function	tMemberCallback<nAsyncMapProcedures::tUpdatePoliticalTensionMatrix,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tUpdatePoliticalTensionMatrix,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tUpdatePoliticalTensionMatrix,nDataStore::tBuffer_const*>	??0tMemberCallback_tUpdatePoliticalTensionMatrix@@QAE@PAX@Z	callers		rtti
-0x005b4e67	function	nAsyncMapProcedures::tUpdatePoliticalTensionMatrix::scalar_deleting_destructor	nAsyncMapProcedures::tUpdatePoliticalTensionMatrix				rtti
-0x005b4e83	function	nAsyncMapProcedures::tUpdatePoliticalTensionMatrix::~tUpdatePoliticalTensionMatrix	nAsyncMapProcedures::tUpdatePoliticalTensionMatrix				rtti
+0x005b4e67	function	nAsyncMapProcedures::tUpdatePoliticalTensionMatrix::scalar_deleting_destructor	nAsyncMapProcedures::tUpdatePoliticalTensionMatrix	??_GtUpdatePoliticalTensionMatrix@nAsyncMapProcedures@@UAEPAXI@Z	claim		rtti
+0x005b4e83	function	nAsyncMapProcedures::tUpdatePoliticalTensionMatrix::~tUpdatePoliticalTensionMatrix	nAsyncMapProcedures::tUpdatePoliticalTensionMatrix	??1tUpdatePoliticalTensionMatrix@nAsyncMapProcedures@@UAE@XZ	claim		rtti
 0x005b4ed4	function	fn_005b4ed4					none
 0x005b4f99	function	fn_005b4f99					none
 0x005b5096	function	fn_005b5096					none
