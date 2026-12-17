@@ -7747,7 +7747,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050b30a	function	fn_0050b30a					none
 0x0050b32a	function	fn_0050b32a					none
 0x0050b334	function	fn_0050b334					none
-0x0050b34a	function	fn_0050b34a					none
+0x0050b34a	function	fn_0050b34a		??0fn_0050b34a_Line@@QAE@JPAGPBEJ@Z	claim		none
 0x0050b399	function	tState_Namespace_ScrollText::tScrollText_SFC::tScrollText_SFC	tState_Namespace_ScrollText::tScrollText_SFC	??0tScrollText_SFC@tState_Namespace_ScrollText@@QAE@XZ	claim		claim
 0x0050b3c8	function	fn_0050b3c8	tState_Namespace_HUDText::tHUDText_SFC	?vfunction2@tHUDText_SFC@tState_Namespace_HUDText@@UAEXXZ	claim		none
 0x0050b3dc	function	fn_0050b3dc	tState_Namespace_ScrollText::tScrollText_SFC	?vfunction11@tScrollText_SFC@tState_Namespace_ScrollText@@UAEXM@Z	claim		none
