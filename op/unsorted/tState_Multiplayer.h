@@ -51,6 +51,13 @@ public:
 	// HYPOTHESIS: 0x00472e88 makes an object (stored through the first argument) and returns its index.
 	int fn_00472e88( char **param_1, int param_2 );
 	void fn_00472356();
+	// 0x00472136 copies 10 bytes from +0xe0 of the record 0x00432cea returns to +0x14, then
+	// calls fn_00472356.
+	void fn_00472136();
+	// 0x00472ce4 passes its argument to fn_00473194 and calls fn_00472deb on each 0x5c-byte
+	// entry it returns; its caller tests +0x1f80 and +0x1f84 of this class first.
+	void fn_00472ce4( tState_Multiplayer *param_1 );
+	void fn_00472deb( char *entry, unsigned int i );
 	// HYPOTHESIS: a method that ignores this; 0x0047339f loads this into ecx before calling it.
 	int FUN_0047316a( tState_Multiplayer *param_1 );
 	void fn_0047328b();
