@@ -601,7 +601,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00410339	function	fn_00410339	tEntity				vtable
 0x00410391	function	fn_00410391	tEntity				vtable
 0x004103e2	function	fn_004103e2		?fn_004103e2@tEntityShip@@QAEXPAVtObject_00413ac3_arg@@@Z	add		none
-0x00410447	function	fn_00410447		?fn_00410447@@YAXXZ	add		none
+0x00410447	function	fn_00410447	tEntity	?fn_00410447@tEntity@@QAEXXZ	add		none
 0x0041045f	function	fn_0041045f					none
 0x00410466	function	fn_00410466					none
 0x004104ab	function	tEntityAsteroid::tEntityAsteroid	tEntityAsteroid				rtti
@@ -10173,7 +10173,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00553aa5	function	nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersRequest	nStoredProcedureArguments::tUpdateCharactersRequest				rtti
 0x00553b0b	function	nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersRequest	nStoredProcedureArguments::tUpdateCharactersRequest				rtti
 0x00553ba5	function	fn_00553ba5					none
-0x00553c24	function	nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse::tGetClientCharacterResponse	nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse	??0tGetClientCharacterResponse@@QAE@XZ	callers		rtti
+0x00553c24	function	nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse::tGetClientCharacterResponse	nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse	??0tGetClientCharacterResponse@tGetClientCharacterRequest@nStoredProcedureArguments@@QAE@XZ	add		rtti
 0x00553c4d	function	nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse				fid
 0x00553c69	function	nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse::~tGetClientCharacterResponse	nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse				fid
 0x00553c9e	function	nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse::tGetClientCharacterResponse	nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse				rtti
@@ -11872,7 +11872,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0058be95	function	fn_0058be95					none
 0x0058c202	function	fn_0058c202					none
 0x0058c2e1	function	fn_0058c2e1		?fn_0058c2e1@tMetaClientMapQueue@@QAEABVtHexPoint@@XZ	callers		none
-0x0058c2e1	folded	fn_0058c2e1	tGetClientCharacterResponse	?fn_0058c2e1@tGetClientCharacterResponse@@QAEJXZ	add		none
+0x0058c2e1	folded	fn_0058c2e1	nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse	?fn_0058c2e1@tGetClientCharacterResponse@tGetClientCharacterRequest@nStoredProcedureArguments@@QAEJXZ	add		none
 0x0058c2e5	function	fn_0058c2e5					none
 0x0058c9d1	function	fn_0058c9d1					none
 0x0058caac	function	fn_0058caac		?push_back@?$vector@PAVfn_0058caac_elem@@V?$allocator@PAVfn_0058caac_elem@@@std@@@std@@QAEXABQAVfn_0058caac_elem@@@Z	claim		none
