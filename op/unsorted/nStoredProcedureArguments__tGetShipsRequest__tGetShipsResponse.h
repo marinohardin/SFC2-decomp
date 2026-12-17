@@ -16,10 +16,11 @@
 #include "unsorted/tShip.h"
 #include <vector>
 
-namespace nStoredProcedureArguments
-{
 
-	class tGetShipsRequest : public nSwitch::tRequestWithResponse
+
+
+// The namespace opens on the class's line, the form tools/manifest.py reads.
+namespace nStoredProcedureArguments { class tGetShipsRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
 		// Defined below the request: nAsyncClientShipProcedures declares a class of the same
@@ -39,9 +40,9 @@ namespace nStoredProcedureArguments
 	protected:
 		// HYPOTHESIS: the type, as tKillCharactersRequest declares it.
 		std::vector<nDatabase::tID> field_18;
-	};
+	}; }
 
-}
+
 
 namespace nStoredProcedureArguments { class tGetShipsRequest::tGetShipsResponse : public nSwitch::tResponse
 	{
