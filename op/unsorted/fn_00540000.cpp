@@ -46,11 +46,25 @@ template<> void std::vector< tServCharacter >::push_back( const tServCharacter& 
 	insert(end(), _X);
 }
 
-// MATCH-ONLY: the callers of the two push_back copies are in other units; taking their
+// The game's out-of-line copy of the library's vector::push_back (<vector>) for character scores;
+// insert( end(), _X ) is inlined down to the call of insert( _P, 1, _X ) (0x00540fd5).
+// HYPOTHESIS: the element type, from the reader of vector< tCharacterScore > (0x00540df8) before
+// it, whose template pushes back each element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x0042cb45.
+// FUNCTION: STARFLEETOP 0x00540f6d
+template<> void std::vector< tCharacterScore >::push_back( const tCharacterScore& _X )
+{
+	insert(end(), _X);
+}
+
+// MATCH-ONLY: the callers of the three push_back copies are in other units; taking their
 // addresses keeps the specializations above out of line in this unit.
 void fn_005406d7_user( std::vector< tMissionProfile >* profiles, const tMissionProfile& profile,
-	std::vector< tServCharacter >* characters, const tServCharacter& character )
+	std::vector< tServCharacter >* characters, const tServCharacter& character,
+	std::vector< tCharacterScore >* scores, const tCharacterScore& score )
 {
+	void (std::vector< tCharacterScore >::*addScore)( const tCharacterScore& ) = &std::vector< tCharacterScore >::push_back;
+	(scores->*addScore)( score );
 	void (std::vector< tMissionProfile >::*addProfile)( const tMissionProfile& ) = &std::vector< tMissionProfile >::push_back;
 	(profiles->*addProfile)( profile );
 	void (std::vector< tServCharacter >::*addCharacter)( const tServCharacter& ) = &std::vector< tServCharacter >::push_back;

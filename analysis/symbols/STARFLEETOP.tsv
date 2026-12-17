@@ -9310,9 +9310,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00540da2	function	fn_00540da2		??6nDataStore@@YAAAVtOutput@0@AAV10@ABV?$vector@VtCharacterScore@@V?$allocator@VtCharacterScore@@@std@@@std@@@Z	add		none
 0x00540df8	function	fn_00540df8		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtCharacterScore@@V?$allocator@VtCharacterScore@@@std@@@std@@@Z	add		none
 0x00540eb3	function	fn_00540eb3					none
-0x00540f6d	function	fn_00540f6d					none
+0x00540f6d	function	fn_00540f6d		?push_back@?$vector@VtCharacterScore@@V?$allocator@VtCharacterScore@@@std@@@std@@QAEXABVtCharacterScore@@@Z	claim		none
 0x00540f7e	function	fn_00540f7e					none
-0x00540fd5	function	fn_00540fd5					none
+0x00540fd5	function	fn_00540fd5		?insert@?$vector@VtCharacterScore@@V?$allocator@VtCharacterScore@@@std@@@std@@QAEXPAVtCharacterScore@@IABV3@@Z	add		none
 0x0054121a	function	tTeamMissionCompleteResults::tTeamMissionCompleteResults	tTeamMissionCompleteResults	??0tTeamMissionCompleteResults@@QAE@XZ	claim		claim
 0x0054128d	function	tTeamMissionCompleteResults::~tTeamMissionCompleteResults	tTeamMissionCompleteResults	??1tTeamMissionCompleteResults@@UAE@XZ	claim		claim
 0x005412e5	function	tTeamMissionCompleteResults::StreamOut	tTeamMissionCompleteResults	?StreamOut@tTeamMissionCompleteResults@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
