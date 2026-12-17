@@ -15066,8 +15066,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005faeed	function	fn_005faeed		?fn_005faeed@@YAXHHHH@Z	claim		none
 0x005faf03	function	fn_005faf03		?fn_005faf03@@YAXHHHHHHH@Z	claim		none
 0x005faf22	function	fn_005faf22		?fn_005faf22@@YAXPAV?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_NPAVtBattles@@@Z	claim		none
-0x005faf34	function	fn_005faf34					none
-0x005faf4d	function	fn_005faf4d					none
+0x005faf34	function	fn_005faf34		?fn_005faf34@@YAXHHHHPAVtEntityControlShip@@@Z	claim		none
+0x005faf4d	function	fn_005faf4d		?fn_005faf4d@@YAXHHHPAVfn_005fad13_owner@@@Z	claim		none
 0x005faf63	function	fn_005faf63					none
 0x005fafd2	function	fn_005fafd2					none
 0x005fb00a	function	fn_005fb00a		??A?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@QAEAAHABH@Z	claim		none

@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 #include <string>
 #include "unsorted/tBattles.h"
+#include "unsorted/tEntityControlShip.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005fa6c4_owner
@@ -124,4 +125,23 @@ void fn_005faf03(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 void fn_005faf22(std::stringstream * a1, bool a2, tBattles * a3)
 {
 	a3->tBattles::SQLFillUpdateStream(a1, a2);
+}
+
+// FUNCTION: STARFLEETOP 0x005faf34
+void fn_005faf34(int a1, int a2, int a3, int a4, tEntityControlShip * a5)
+{
+	a5->tEntityControlShip::fn_004177c8(a1, a2, a3, a4);
+}
+
+// HYPOTHESIS: the class of the callee and all argument types are unknown.
+class fn_005fad13_owner
+{
+public:
+	void fn_005fad13(int a1, int a2, int a3);
+};
+
+// FUNCTION: STARFLEETOP 0x005faf4d
+void fn_005faf4d(int a1, int a2, int a3, fn_005fad13_owner * a4)
+{
+	a4->fn_005fad13(a1, a2, a3);
 }
