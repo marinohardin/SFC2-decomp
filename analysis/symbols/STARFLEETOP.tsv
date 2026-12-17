@@ -19678,8 +19678,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006de8e0	function	fn_006de8e0	WONAPI::AsyncOpWithTracker				vtable
 0x006de8f0	function	WONAPI::ServerOp::scalar_deleting_destructor	WONAPI::ServerOp				rtti
 0x006de910	function	fn_006de910		?fn_006de910@fn_006de910_owner@@QAEXHHH@Z	claim		none
-0x006de940	function	fn_006de940					none
-0x006de970	function	fn_006de970					none
+0x006de940	function	fn_006de940		?fn_006de940@fn_006de910_owner@@QAEIXZ	claim		none
+0x006de970	function	fn_006de970		?fn_006de970@fn_006de910_owner@@QAEIXZ	claim		none
 0x006de9a0	function	fn_006de9a0					none
 0x006de9d0	function	fn_006de9d0					none
 0x006dea00	function	fn_006dea00					none
