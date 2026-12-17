@@ -14089,13 +14089,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ddbac	function	fn_005ddbac					none
 0x005ddc0c	function	fn_005ddc0c					none
 0x005ddcb5	function	fn_005ddcb5		?fn_005ddcb5@fn_005ddcb5_owner@@QAEHXZ	claim		none
-0x005ddcbb	function	fn_005ddcbb					none
+0x005ddcbb	function	fn_005ddcbb		?fn_005ddcbb@@YGXH@Z	claim		none
 0x005ddcde	function	fn_005ddcde					none
-0x005ddd1d	function	fn_005ddd1d					none
+0x005ddd1d	function	fn_005ddd1d		?fn_005ddd1d@@YGXH@Z	claim		none
 0x005ddd3f	function	fn_005ddd3f					none
-0x005ddd7e	function	fn_005ddd7e					none
+0x005ddd7e	function	fn_005ddd7e		?fn_005ddd7e@@YGXH@Z	claim		none
 0x005ddda0	function	fn_005ddda0					none
-0x005dddd1	function	fn_005dddd1					none
+0x005dddd1	function	fn_005dddd1		?fn_005dddd1@@YAXXZ	claim		none
 0x005dddf4	function	fn_005dddf4					none
 0x005dde77	function	fn_005dde77					none
 0x005ddf18	function	fn_005ddf18					none

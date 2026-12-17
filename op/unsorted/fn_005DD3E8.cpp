@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <string>
+#include "unsorted/fn_004cf594_class.h"
 #include "unsorted/fn_0060a54d_class.h"
 #include "unsorted/tMetaMapControl.h"
 
@@ -70,4 +71,40 @@ void fn_005dda1c_owner::fn_005dda1c()
 int fn_005ddcb5_owner::fn_005ddcb5()
 {
 	return g_0091f8b8;
+}
+
+// HYPOTHESIS: the four functions below act on three objects 0x2c apart at the address 0x005e488e
+// returns (identical code folded, as at 0x005dda1c); the owners and the unused argument are unnamed.
+// FUNCTION: STARFLEETOP 0x005ddcbb
+void __stdcall fn_005ddcbb(int)
+{
+	char* views = (char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
+	((fn_004cf594_class*)(views + 0x2c))->fn_004c2288();
+	((fn_004cf594_class*)(views + 0x58))->fn_004c2288();
+}
+
+// FUNCTION: STARFLEETOP 0x005ddd1d
+void __stdcall fn_005ddd1d(int)
+{
+	char* views = (char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
+	((fn_004cf594_class*)views)->fn_004c2288();
+	((fn_004cf594_class*)(views + 0x58))->fn_004c2288();
+}
+
+// FUNCTION: STARFLEETOP 0x005ddd7e
+void __stdcall fn_005ddd7e(int)
+{
+	char* views = (char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
+	((fn_004cf594_class*)views)->fn_004c2288();
+	((fn_004cf594_class*)(views + 0x2c))->fn_004c2288();
+}
+
+// FUNCTION: STARFLEETOP 0x005dddd1
+void fn_005dddd1()
+{
+	char* views = (char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
+	for (int i = 0; i < 3; i++)
+	{
+		((fn_004cf594_class*)(views + i * 0x2c))->fn_004c2288();
+	}
 }
