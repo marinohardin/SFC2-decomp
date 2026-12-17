@@ -3,19 +3,22 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-extern char g_00c388e8;
-extern int g_00c388ec;
+#include <memory>
+
+// HYPOTHESIS: the owner and the element are unknown. The atexit destructor of 0x00c388e8 runs once behind a
+// guard bit, the shape VC6 gives a static data member, so the auto_ptr is one here.
+class fn_005d3b25_elem
+{
+public:
+	virtual ~fn_005d3b25_elem();
+};
 
 class fn_005d3b25_owner
 {
 public:
-	void fn_005d3b25();
+	static std::auto_ptr<fn_005d3b25_elem> g_00c388e8;
 };
 
+// FUNCTION: STARFLEETOP 0x005d3b34
 // FUNCTION: STARFLEETOP 0x005d3b25
-void fn_005d3b25_owner::fn_005d3b25()
-{
-	g_00c388e8 = 0;
-	g_00c388ec = 0;
-}
+std::auto_ptr<fn_005d3b25_elem> fn_005d3b25_owner::g_00c388e8;

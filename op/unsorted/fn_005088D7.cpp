@@ -3,13 +3,9 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-extern "C" int atexit(void (*func)(void));
+#include "unsorted/tNebula_GlobalExt.h"
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005088ed is not defined in a unit yet.
-void fn_005088ed();
-
+// HYPOTHESIS: the nebula backdrop at 0x00967af8; its name is not known.
 // FUNCTION: STARFLEETOP 0x005088e1
-void fn_005088e1()
-{
-	atexit(fn_005088ed);
-}
+// FUNCTION: STARFLEETOP 0x005088d7
+tNebula_GlobalExt g_00967af8;

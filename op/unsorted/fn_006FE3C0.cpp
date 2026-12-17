@@ -5,16 +5,16 @@
 
 #include "Common/Log/LogStream.h"
 
-extern "C" int atexit(void (*func)(void));
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x006fe3e0 is not defined in a unit yet.
-void fn_006fe3e0();
-
 // FUNCTION: STARFLEETOP 0x006fe3d0
-void fn_006fe3d0()
-{
-	atexit(fn_006fe3e0);
-}
+// FUNCTION: STARFLEETOP 0x006fe3c0
+nLog::tLogStream nLog::warning = nLog::tLog::kWarningEvent;
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006fe420
 // FUNCTION: STARFLEETOP 0x006fe410

@@ -4,17 +4,17 @@
 // Profile:   game-release (harness/units.json)
 
 #include <vector>
+#include "unsorted/tMetaMapHex.h"
 
-extern "C" int atexit(void (*func)(void));
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005390bc is not defined in a unit yet.
-void fn_005390bc();
-
+// HYPOTHESIS: the allocator of tMetaMapHex at 0x00c38498; its name is not known.
 // FUNCTION: STARFLEETOP 0x005390b0
-void fn_005390b0()
-{
-	atexit(fn_005390bc);
-}
+// FUNCTION: STARFLEETOP 0x005390a6
+tClassAllocator< tMetaMapHex > g_00c38498;
+
+
+
+
+
 
 // HYPOTHESIS: the values read once from the HexValues settings by tMetaMapHex::tMetaMapHex; their names are not known.
 // FUNCTION: STARFLEETOP 0x005390ed

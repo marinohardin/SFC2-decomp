@@ -3,13 +3,9 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-extern "C" int atexit(void (*func)(void));
+#include <vector>
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004e72f3 is not defined in a unit yet.
-void fn_004e72f3();
-
+// HYPOTHESIS: a vector of pointers at 0x0092f100; its name and element type are not known.
 // FUNCTION: STARFLEETOP 0x004e72e7
-void fn_004e72e7()
-{
-	atexit(fn_004e72f3);
-}
+// FUNCTION: STARFLEETOP 0x004e72ca
+std::vector<void*> g_0092f100;

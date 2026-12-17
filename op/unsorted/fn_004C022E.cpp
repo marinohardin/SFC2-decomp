@@ -1,15 +1,8 @@
-// Unit:      unsorted/fn_004C022E.cpp
-// Functions: 0x004c022e to 0x004c0238, 2 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
 
-extern "C" int atexit(void (*func)(void));
+#include "unsorted/tValueBase.h"
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004c0244 is not defined in a unit yet.
-void fn_004c0244();
-
+// HYPOTHESIS: the game speed at 0x009250a0, which tGameSpeedBar shows; its name is not known. Its atexit
+// destructor (0x004c0244) tests a guard bit first, so the original is probably a static data member.
 // FUNCTION: STARFLEETOP 0x004c0238
-void fn_004c0238()
-{
-	atexit(fn_004c0244);
-}
+// FUNCTION: STARFLEETOP 0x004c022e
+tMinMaxFloat g_009250a0;
