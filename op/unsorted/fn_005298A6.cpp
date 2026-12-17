@@ -5,20 +5,20 @@
 
 #include <xstring>
 
-// HYPOTHESIS: the class of the object this constructor builds is unnamed; only the two words it
-// sets and the string at +0xc are known.
-class fn_005298b0_Object
-{
-public:
-	fn_005298b0_Object();
-	fn_005298b0_Object(int field0, int field4, int field8, std::basic_string<char, std::char_traits<char>, std::allocator<char> > fieldC);
-	bool fn_00529937(const fn_005298b0_Object& other) const;
-	int m_field0;
-	int m_field4;
-	// HYPOTHESIS: a word the constructor leaves unset.
-	int m_field8;
-	std::basic_string<char, std::char_traits<char>, std::allocator<char> > m_fieldC;
-};
+#include "unsorted/fn_005298A6.h"
+// The classes are declared there; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005298b0
 fn_005298b0_Object::fn_005298b0_Object()
