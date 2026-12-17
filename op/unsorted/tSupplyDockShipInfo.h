@@ -20,7 +20,7 @@ public:
 	// The validate text names the limit tSupplyDockShipInfo::kMaxDisplayableOwnedShips.
 	enum { kMaxDisplayableOwnedShips = 3 };
 
-	tSupplyDockShipInfo( long arg1, long arg2, long arg3, long shipIndex, long arg5, long arg6, long arg7, const char *arg8, const char *arg9, long arg10, long arg11, long arg12, long arg13 );
+	tSupplyDockShipInfo( long arg1, long arg2, long arg3, long shipIndex, long arg5, long arg6, long arg7, const char *arg8, const char *arg9, long arg10, const tStoresState::tItemRates& arg11, long arg12, long arg13 );
 
 	virtual void vfunction1();
 	void fn_00487cb9();
@@ -46,6 +46,9 @@ public:
 	long m1b8;
 	long m1bc;
 	tStoresState::tItemRates m1c0;
+	// HYPOTHESIS: the constructor leaves these two words alone; the item rates end at +0x218.
+	long m218;
+	long m21c;
 	long m220;
 	long m224;
 };

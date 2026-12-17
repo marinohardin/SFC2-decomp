@@ -4184,7 +4184,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048771a	function	fn_0048771a	tSupplyDockMisc	?fn_0048771a@tSupplyDockMisc@@QAE_NJJ@Z	claim		none
 0x00487757	function	fn_00487757	tSupplyDockMisc	?fn_00487757@tSupplyDockMisc@@QAEXJJ@Z	claim		none
 0x00487784	function	tSupplyDockShipInfo::tSupplyDockShipInfo	tSupplyDockShipInfo	??0tSupplyDockShipInfo@@QAE@JJJJJJJPBD0JJJJ@Z	claim		claim
-0x00487b7d	function	tStoresState::tItemRates::tItemRates	tStoresState::tItemRates	??0tItemRates@tStoresState@@QAE@J@Z	callers		rtti
+0x00487b7d	function	tStoresState::tItemRates::tItemRates	tStoresState::tItemRates	??0tItemRates@tStoresState@@QAE@ABV01@@Z	add		rtti
 0x00487be4	function	tSupplyDockShipInfo::~tSupplyDockShipInfo	tSupplyDockShipInfo				rtti
 0x00487cb9	function	fn_00487cb9	tSupplyDockShipInfo	?fn_00487cb9@tSupplyDockShipInfo@@QAEXXZ	claim		none
 0x00487cd1	function	fn_00487cd1	tSupplyDockShipInfo	?fn_00487cd1@tSupplyDockShipInfo@@QAEJXZ	claim		none

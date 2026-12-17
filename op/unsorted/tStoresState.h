@@ -79,7 +79,9 @@ public:
 		short mb0[25];
 	};
 
-	// RTTI names the class; tSupplyDockShipInfo holds one at +0x1c0 (0x60 bytes).
+	// RTTI names the class; tSupplyDockShipInfo holds one at +0x1c0. 0x58 bytes: 0x0054606f takes
+	// one by value after two doubles and returns with ret 0x68, and the copy constructor copies
+	// nothing past the vector at +0x48.
 	// MATCH-ONLY: packed to 4 so the doubles do not raise tSupplyDockShipInfo's alignment, which
 	// would move its members after the vtable pointer.
 #pragma pack( push, 4 )
@@ -88,7 +90,10 @@ public:
 	public:
 		// 0x0045120b calls tStreamable's constructor and stores its own vtable (0x0079e10c).
 		tItemRates();
-		tItemRates( long arg1 );
+		// 0x00487b7d (the symbol table names it a constructor; 0x00487784 passes it its argument
+		// as the source): copies tStreamable's members, the doubles at +0x10 and +0x30 as blocks
+		// of 8 and 6 words and the vector at +0x48 (0x00487fc1), not the padding at +0xc.
+		tItemRates( const tItemRates& source );
 		~tItemRates();
 		// HYPOTHESIS: slots 1 and 2 are the stream functions; slot 2 is 0x0045133a, which keeps
 		// the name vfunction3 below.
@@ -103,7 +108,6 @@ public:
 		// HYPOTHESIS: the element type; 0x0045133a reads the vector through 0x004527ed, and the
 		// vector<tHexPoint>::erase at 0x00452794 lies next to it.
 		std::vector<tHexPoint> m48;
-		char m58[8];
 	};
 #pragma pack( pop )
 
@@ -116,6 +120,6 @@ public:
 };
 typedef char tStoresState_size_is_0x20c[ sizeof( tStoresState ) == 0x20c ? 1 : -1 ];
 typedef char tMissileInfo_size_is_0xe4[ sizeof( tStoresState::tMissileInfo ) == 0xe4 ? 1 : -1 ];
-typedef char tItemRates_size_is_0x60[ sizeof( tStoresState::tItemRates ) == 0x60 ? 1 : -1 ];
+typedef char tItemRates_size_is_0x58[ sizeof( tStoresState::tItemRates ) == 0x58 ? 1 : -1 ];
 
 #endif // tStoresState_h

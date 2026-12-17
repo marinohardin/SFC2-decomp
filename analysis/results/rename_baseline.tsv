@@ -216,3 +216,4 @@ address	base symbol	new symbol
 0x00520e30	?fn_00520e30@tAIUnitDataList@@QAEXXZ	?fn_00520e30@tAIUnitData@@QAEXXZ
 0x00520e5d	?fn_00520e5d@tAIUnitDataList@@QAEDXZ	?fn_00520e5d@tAIUnitData@@QAEDXZ
 0x0052238b	??0tList@tAIUnitDataList@@QAE@XZ	??0tList@tAIUnitData@@QAE@XZ
+0x00487784	??0tSupplyDockShipInfo@@QAE@JJJJJJJPBD0JJJJ@Z	??0tSupplyDockShipInfo@@QAE@JJJJJJJPBD0JABVtItemRates@tStoresState@@JJ@Z
