@@ -47,6 +47,24 @@ void tScienceOfficerSystem::fn_0043c79f(int value)
     field_b8 = value;
 }
 
+// FUNCTION: STARFLEETOP 0x0043c7ac
+float tScienceOfficerSystem::vfunction76(float param_1, float param_2)
+{
+    if (param_1 < field_3c)
+    {
+        field_3c = param_1;
+        return 0.0f;
+    }
+    param_1 -= field_3c;
+    if (field_b0 && field_3c < 3.0)
+    {
+        field_3c += param_2 * 4.0;
+        if (field_3c > 3.0)
+            field_3c = 3.0f;
+    }
+    return param_1;
+}
+
 // HYPOTHESIS: the symbol table gives this address no class. It sits among functions of
 // tScienceOfficerSystem and uses a member between two of that class's, so it is placed here.
 // FUNCTION: STARFLEETOP 0x0043c89e
