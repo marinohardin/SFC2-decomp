@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <windows.h>
+#include <string.h>
 
 // HYPOTHESIS: a scoped critical-section lock that counts how often it holds the
 // section; the destructor leaves it once per count.
@@ -58,6 +59,7 @@ public:
 	virtual ~fn_006e0520_owner();
 	virtual void fn_vfunction1();
 	virtual void fn_vfunction2();
+	void fn_006e04e0(int a1);
 	void fn_006e0520();
 	void fn_006e0530(int);
 	void fn_006e05d0();
@@ -113,6 +115,22 @@ public:
 
 void fn_006e0f90(fn_006e0520_owner*);
 void fn_006e2760(fn_006e0520_owner*, DWORD);
+
+// HYPOTHESIS: a container's construct step for a 24-byte element (a copy guarded by
+// a null test); the element type is unknown.
+// FUNCTION: STARFLEETOP 0x006e0270
+void fn_006e0270(void* dest, const void* src)
+{
+	if (dest)
+		memcpy(dest, src, 24);
+}
+
+// FUNCTION: STARFLEETOP 0x006e04e0
+void fn_006e0520_owner::fn_006e04e0(int a1)
+{
+	if (m30 != 0x186a0)
+		m2c = a1;
+}
 
 // FUNCTION: STARFLEETOP 0x006e0520
 void fn_006e0520_owner::fn_006e0520()
