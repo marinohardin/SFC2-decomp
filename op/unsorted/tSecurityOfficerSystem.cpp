@@ -3,17 +3,17 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: only what 0x0043ca04 needs. The virtuals and the base classes are not declared
-// here; the member names and types are guesses.
-class tSecurityOfficerSystem
-{
-public:
-    bool fn_0043ca04(int value);
+#include "unsorted/tSecurityOfficerSystem.h"
 
-    char pad_00[0xb0];
-    int field_b0[8];
-    int field_d0;
-};
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the symbol table gives this address no class. It sits among functions of
 // tSecurityOfficerSystem, so it is placed here.
