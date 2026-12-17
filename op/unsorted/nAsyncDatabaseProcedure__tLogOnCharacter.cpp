@@ -1,14 +1,14 @@
-#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+#include "unsorted/nAsyncDatabaseProcedure__tLogOnCharacter.h"
 
 namespace nAsyncDatabaseProcedure
 {
 
-// HYPOTHESIS: the class is named by RTTI; its members are unknown.
-class tLogOnCharacter : public tAsyncDatabaseProcedure
-{
-public:
-	virtual ~tLogOnCharacter();
-};
+// tLogOnCharacter is in unsorted/nAsyncDatabaseProcedure__tLogOnCharacter.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // the original's body is empty (vtable store, jump to the base destructor); this definition scores 100% exact.
 // FUNCTION: STARFLEETOP 0x0056432f

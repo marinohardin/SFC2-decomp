@@ -1,14 +1,14 @@
-#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+#include "unsorted/nAsyncDatabaseProcedure__tStoreMetaMapDesc.h"
 
 namespace nAsyncDatabaseProcedure
 {
 
-// HYPOTHESIS: the class is named by RTTI; its members are unknown.
-class tStoreMetaMapDesc : public tAsyncDatabaseProcedure
-{
-public:
-	virtual ~tStoreMetaMapDesc();
-};
+// tStoreMetaMapDesc is in unsorted/nAsyncDatabaseProcedure__tStoreMetaMapDesc.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00566b68
 // FUNCTION: STARFLEETOP 0x00566b84

@@ -22,3 +22,27 @@ void fn_00574300()
 {
 	atexit(fn_004bd431);
 }
+
+#include "unsorted/nAsyncDatabaseProcedure__tStoreBattleResult.h"
+#include "Common/MemberCallback.h"
+
+// The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
+// units that instantiate them.
+template< typename tnResult >
+tCallback<tnResult>::~tCallback()
+{}
+
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+using namespace nAsyncDatabaseProcedure;
+
+// FUNCTION: STARFLEETOP 0x0057430c
+tStoreBattleResult::tStoreBattleResult( tAsyncDatabase* pDB ) : tAsyncDatabaseProcedure( pDB )
+{
+	fn_00718f10( 0x41, new tMemberCallback<tStoreBattleResult,const nDataStore::tBuffer*>( this, fn_00574398 ) );
+	fn_00719050();
+}

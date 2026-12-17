@@ -1,14 +1,14 @@
-#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+#include "unsorted/nAsyncDatabaseProcedure__tGetLoggedOnAICharactersAnyForUpdate.h"
 
 namespace nAsyncDatabaseProcedure
 {
 
-// HYPOTHESIS: RTTI names the class; only the destructor is known here.
-class tGetLoggedOnAICharactersAnyForUpdate : public tAsyncDatabaseProcedure
-{
-public:
-	virtual ~tGetLoggedOnAICharactersAnyForUpdate();
-};
+// tGetLoggedOnAICharactersAnyForUpdate is in unsorted/nAsyncDatabaseProcedure__tGetLoggedOnAICharactersAnyForUpdate.h; empty lines keep the line numbers.
+
+
+
+
+
 
 }
 

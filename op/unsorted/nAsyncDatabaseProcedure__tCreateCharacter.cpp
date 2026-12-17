@@ -1,14 +1,14 @@
-#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+#include "unsorted/nAsyncDatabaseProcedure__tCreateCharacter.h"
 
 namespace nAsyncDatabaseProcedure
 {
 
-// HYPOTHESIS: RTTI names the class; only the destructor is declared so far.
-class tCreateCharacter : public tAsyncDatabaseProcedure
-{
-public:
-	virtual ~tCreateCharacter();
-};
+// tCreateCharacter is in unsorted/nAsyncDatabaseProcedure__tCreateCharacter.h; empty lines keep the line numbers.
+
+
+
+
+
 
 }
 

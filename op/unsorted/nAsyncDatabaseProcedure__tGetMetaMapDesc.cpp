@@ -1,14 +1,14 @@
-#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+#include "unsorted/nAsyncDatabaseProcedure__tGetMetaMapDesc.h"
 
 namespace nAsyncDatabaseProcedure
 {
 
-// HYPOTHESIS: the class is named by RTTI; its members are unknown.
-class tGetMetaMapDesc : public tAsyncDatabaseProcedure
-{
-public:
-	virtual ~tGetMetaMapDesc();
-};
+// tGetMetaMapDesc is in unsorted/nAsyncDatabaseProcedure__tGetMetaMapDesc.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // the original's body is empty; the bytes are the vtable store and the jump to the
 // base destructor, and this definition scores 100% exact.

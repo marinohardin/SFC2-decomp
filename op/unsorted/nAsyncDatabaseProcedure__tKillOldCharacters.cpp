@@ -1,14 +1,14 @@
-#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+#include "unsorted/nAsyncDatabaseProcedure__tKillOldCharacters.h"
 
 namespace nAsyncDatabaseProcedure
 {
 
-// HYPOTHESIS: the class is named by RTTI; its members are unknown.
-class tKillOldCharacters : public tAsyncDatabaseProcedure
-{
-public:
-	virtual ~tKillOldCharacters();
-};
+// tKillOldCharacters is in unsorted/nAsyncDatabaseProcedure__tKillOldCharacters.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // the original's body is empty; the bytes are the vtable store and the jump to the
 // base destructor, and this definition scores 100% exact.

@@ -1,14 +1,14 @@
-#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+#include "unsorted/nAsyncDatabaseProcedure__tMoveCharacters.h"
 
 namespace nAsyncDatabaseProcedure
 {
 
-// HYPOTHESIS: the class is named by RTTI; its members are unknown.
-class tMoveCharacters : public tAsyncDatabaseProcedure
-{
-public:
-	virtual ~tMoveCharacters();
-};
+// tMoveCharacters is in unsorted/nAsyncDatabaseProcedure__tMoveCharacters.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // the original's body is empty; the bytes are the vtable store and the jump to the
 // base destructor.

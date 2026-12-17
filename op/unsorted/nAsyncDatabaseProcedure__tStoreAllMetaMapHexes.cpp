@@ -1,14 +1,14 @@
-#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+#include "unsorted/nAsyncDatabaseProcedure__tStoreAllMetaMapHexes.h"
 
 namespace nAsyncDatabaseProcedure
 {
 
-// HYPOTHESIS: the class is named by RTTI; its members are unknown.
-class tStoreAllMetaMapHexes : public tAsyncDatabaseProcedure
-{
-public:
-	virtual ~tStoreAllMetaMapHexes();
-};
+// tStoreAllMetaMapHexes is in unsorted/nAsyncDatabaseProcedure__tStoreAllMetaMapHexes.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005669c0
 // FUNCTION: STARFLEETOP 0x005669dc

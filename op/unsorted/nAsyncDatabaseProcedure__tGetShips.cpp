@@ -1,14 +1,14 @@
-#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+#include "unsorted/nAsyncDatabaseProcedure__tGetShips.h"
 
 namespace nAsyncDatabaseProcedure
 {
 
-// HYPOTHESIS: the class is named by RTTI; its members are unknown.
-class tGetShips : public tAsyncDatabaseProcedure
-{
-public:
-	virtual ~tGetShips();
-};
+// tGetShips is in unsorted/nAsyncDatabaseProcedure__tGetShips.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // the original's body is empty; the bytes are the vtable store and the jump to the
 // base destructor.

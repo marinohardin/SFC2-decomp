@@ -1,14 +1,14 @@
-#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+#include "unsorted/nAsyncDatabaseProcedure__tSetMustPlay.h"
 
 namespace nAsyncDatabaseProcedure
 {
 
-// HYPOTHESIS: the class is named by RTTI; its members are unknown.
-class tSetMustPlay : public tAsyncDatabaseProcedure
-{
-public:
-	virtual ~tSetMustPlay();
-};
+// tSetMustPlay is in unsorted/nAsyncDatabaseProcedure__tSetMustPlay.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // the original's body is empty (vtable store, jump to the base destructor); this definition scores 100% exact.
 // FUNCTION: STARFLEETOP 0x00564849

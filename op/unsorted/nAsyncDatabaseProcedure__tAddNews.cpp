@@ -1,14 +1,14 @@
-#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+#include "unsorted/nAsyncDatabaseProcedure__tAddNews.h"
 
 namespace nAsyncDatabaseProcedure
 {
 
-// HYPOTHESIS: the class is named by RTTI; its members are unknown.
-class tAddNews : public tAsyncDatabaseProcedure
-{
-public:
-	virtual ~tAddNews();
-};
+// tAddNews is in unsorted/nAsyncDatabaseProcedure__tAddNews.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00572fe4
 // FUNCTION: STARFLEETOP 0x00573000
