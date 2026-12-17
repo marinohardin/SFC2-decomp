@@ -6659,12 +6659,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dd269	function	fn_004dd269		?fn_004dd269@tESG2@@QAEXXZ	add		none
 0x004dd30d	function	fn_004dd30d	tESG2	?vfunction156@tESG2@@UAEHXZ	claim		none
 0x004dd352	function	fn_004dd352	tESG2	?vfunction157@tESG2@@UAEHHHPAH@Z	claim		none
-0x004dd3cb	function	fn_004dd3cb					none
+0x004dd3cb	function	fn_004dd3cb		?fn_004dd3cb@tESG2@@QAEXH@Z	add		none
 0x004dd414	function	fn_004dd414		?fn_004dd414@tESG2@@QAEHXZ	claim		none
-0x004dd438	function	fn_004dd438		?fn_004dd438@tESG2@@QAEXM@Z	add		none
+0x004dd438	function	fn_004dd438		?fn_004dd438@tESG2@@QAEXM@Z	claim		none
 0x004dd451	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect				rtti
-0x004dda6f	function	fn_004dda6f		?fn_004dda6f@@YAMH@Z	add		none
-0x004dda7b	function	fn_004dda7b		?fn_004dda7b@@YAMXZ	add		none
+0x004dda6f	function	fn_004dda6f		?fn_004dda6f@@YAMH@Z	claim		none
+0x004dda7b	function	fn_004dda7b		?fn_004dda7b@@YAMXZ	claim		none
 0x004dda82	function	fn_004dda82					none
 0x004ddcaf	function	fn_004ddcaf					none
 0x004ddcb9	function	fn_004ddcb9					none

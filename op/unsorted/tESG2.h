@@ -58,6 +58,7 @@ public:
     int fn_004dc9df();
     void fn_004dcdde(int param_1, int param_2);
     void fn_004dd269();
+    void fn_004dd3cb(int aIndex);
     // HYPOTHESIS: a count 0x0044cb6f sums over the ship's ESGs.
     int fn_004dd414();
     void fn_004dd438(float param_1);
