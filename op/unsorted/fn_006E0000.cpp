@@ -219,3 +219,35 @@ int fn_006e0520_owner::fn_006e0900(int a1)
 {
 	return fn_006e07f0(2, a1) == 0;
 }
+
+// HYPOTHESIS: the class of the global object at 0x00c7ef58 is unknown; it has a
+// virtual destructor and takes the objects passed to 0x006e0f90 and 0x006e0fb0.
+class fn_006e0cd0_owner
+{
+public:
+	virtual ~fn_006e0cd0_owner();
+	void fn_006e0cd0(fn_006e0520_owner* object);
+	void fn_006e0de0(fn_006e0520_owner* object);
+};
+
+extern fn_006e0cd0_owner* g_00c7ef58;
+
+// FUNCTION: STARFLEETOP 0x006e0f70
+void fn_006e0f70()
+{
+	delete g_00c7ef58;
+	g_00c7ef58 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006e0f90
+void fn_006e0f90(fn_006e0520_owner* object)
+{
+	g_00c7ef58->fn_006e0cd0(object);
+}
+
+// HYPOTHESIS: the argument has the same type as in 0x006e0f90
+// FUNCTION: STARFLEETOP 0x006e0fb0
+void fn_006e0fb0(fn_006e0520_owner* object)
+{
+	g_00c7ef58->fn_006e0de0(object);
+}

@@ -19741,9 +19741,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006e0cd0	function	fn_006e0cd0					none
 0x006e0de0	function	fn_006e0de0					none
 0x006e0f00	function	fn_006e0f00					none
-0x006e0f70	function	fn_006e0f70					none
-0x006e0f90	function	fn_006e0f90		?fn_006e0f90@@YAXPAVfn_006e0520_owner@@@Z	callers		none
-0x006e0fb0	function	fn_006e0fb0					none
+0x006e0f70	function	fn_006e0f70		?fn_006e0f70@@YAXXZ	claim		none
+0x006e0f90	function	fn_006e0f90		?fn_006e0f90@@YAXPAVfn_006e0520_owner@@@Z	claim		none
+0x006e0fb0	function	fn_006e0fb0		?fn_006e0fb0@@YAXPAVfn_006e0520_owner@@@Z	claim		none
 0x006e0fd0	function	fn_006e0fd0					none
 0x006e1160	function	fn_006e1160					none
 0x006e1280	function	fn_006e1280					none
