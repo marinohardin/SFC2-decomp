@@ -24,12 +24,12 @@ public:
 	struct iterator
 	{
 		// HYPOTHESIS: a declared constructor, so the value returns through a hidden pointer.
-		iterator();
+		iterator(node* q) : p(q) {}
 
 		node*	p;
 	};
 
-	iterator fn_0045cb86(node* first, node* last);
+	iterator fn_0045cb86(iterator first, iterator last);
 	void fn_0045cbfa();
 
 	char	pad00[0x4];
@@ -70,7 +70,7 @@ int fn_0045cb75_owner::fn_0045cb75(int a1)
 // FUNCTION: STARFLEETOP 0x0045cbfa
 void fn_0045cbfa_list::fn_0045cbfa()
 {
-	fn_0045cb86(m_4->next, m_4);
+	fn_0045cb86(iterator(m_4->next), iterator(m_4));
 }
 
 // FUNCTION: STARFLEETOP 0x0045cf63
