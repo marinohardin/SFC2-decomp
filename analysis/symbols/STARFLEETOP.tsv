@@ -9194,8 +9194,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053d60f	function	fn_0053d60f	tMissionProfile::tMissionInfo	?fn_0053d60f@tMissionInfo@tMissionProfile@@QAEXABUfn_0053d60f_arg@@@Z	claim		none
 0x0053d638	function	tMissionProfile::tMissionInfo::StreamOut	tMissionProfile::tMissionInfo	?StreamOut@tMissionInfo@tMissionProfile@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0053d662	function	tMissionProfile::tMissionInfo::StreamIn	tMissionProfile::tMissionInfo	?StreamIn@tMissionInfo@tMissionProfile@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
-0x0053d691	function	fn_0053d691		??1?$vector@VtID@nDatabase@@V?$allocator@VtID@nDatabase@@@std@@@std@@QAE@XZ	callers		none
-0x0053d6c6	function	fn_0053d6c6					none
+0x0053d691	function	fn_0053d691		??1?$vector@VtID@nDatabase@@V?$allocator@VtID@nDatabase@@@std@@@std@@QAE@XZ	claim		none
+0x0053d6c6	function	fn_0053d6c6		??1?$vector@VtTeamInfo@@V?$allocator@VtTeamInfo@@@std@@@std@@QAE@XZ	claim		none
 0x0053d6fe	function	fn_0053d6fe		?fn_0053d6fe@@YAAAVtOutput@nDataStore@@AAV12@ABVfn_0042b0fd_owner@@@Z	add		none
 0x0053d754	function	fn_0053d754		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtMissionInfo@tMissionProfile@@V?$allocator@VtMissionInfo@tMissionProfile@@@std@@@std@@@Z	callers		none
 0x0053d7e8	function	fn_0053d7e8		??6nDataStore@@YAAAVtOutput@0@AAV10@ABV?$vector@VtTeamInfo@@V?$allocator@VtTeamInfo@@@std@@@std@@@Z	callers		none
@@ -9204,10 +9204,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053d944	function	tTeamSlot::~tTeamSlot	tTeamSlot	??1tTeamSlot@@UAE@XZ	claim		claim
 0x0053d988	function	fn_0053d988					none
 0x0053da42	function	fn_0053da42					none
-0x0053db1d	function	fn_0053db1d					none
+0x0053db1d	function	fn_0053db1d		?push_back@?$vector@VtTeamInfo@@V?$allocator@VtTeamInfo@@@std@@@std@@QAEXABVtTeamInfo@@@Z	claim		none
 0x0053db2e	function	fn_0053db2e					none
-0x0053db91	function	fn_0053db91					none
-0x0053de08	function	fn_0053de08					none
+0x0053db91	function	fn_0053db91		?insert@?$vector@VtTeamInfo@@V?$allocator@VtTeamInfo@@@std@@@std@@QAEXPAVtTeamInfo@@IABV3@@Z	add		none
+0x0053de08	function	fn_0053de08		?_Construct@std@@YAXPAVtTeamInfo@@ABV2@@Z	claim		none
 0x0053de56	function	fn_0053de56					none
 0x0053dec1	function	tTeamInfo::tTeamInfo	tTeamInfo	??0tTeamInfo@@QAE@ABV0@@Z	claim		claim
 0x0053df72	function	fn_0053df72					none
