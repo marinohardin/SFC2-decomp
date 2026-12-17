@@ -17795,14 +17795,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0067c460	function	fn_0067c460		?fn_0067c460@@YAXPAUentry@fn_006791d0_vector@@0@Z	callers		none
 0x0067c4d0	function	std::_Construct					mangled
 0x0067c520	function	std::_Construct					sdk
-0x0067c580	function	fn_0067c580					none
+0x0067c580	function	fn_0067c580		?fn_0067c580@fn_0067c580_Record@@QAEAAU1@ABU1@@Z	claim		none
 0x0067c5b0	function	fn_0067c5b0					none
 0x0067c690	function	fn_0067c690					none
 0x0067c710	function	std::vector<nDatabase::tStreamDatabaseStorage::tBlock,std::allocator<nDatabase::tStreamDatabaseStorage::tBlock>_>::size	std::vector<nDatabase::tStreamDatabaseStorage::tBlock,std::allocator<nDatabase::tStreamDatabaseStorage::tBlock>_>				mangled
 0x0067c740	function	fn_0067c740					none
 0x0067c780	function	fn_0067c780					none
 0x0067ca90	function	tGroupCell::tGroupCell	tGroupCell				rtti
-0x0067caf0	function	fn_0067caf0					none
+0x0067caf0	function	fn_0067caf0		?fn_0067caf0@fn_0067caf0_Object@@QAEAAU1@ABU1@@Z	claim		none
 0x0067cb30	function	fn_0067cb30					none
 0x0067cb40	function	fn_0067cb40		?fn_0067cb40@@YAXXZ	claim		none
 0x0067cb70	function	tObjBase::tObjBase	tObjBase	??0tObjBase@@QAE@XZ	claim		claim
