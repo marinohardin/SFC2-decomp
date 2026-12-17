@@ -11256,7 +11256,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00573490	function	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::~tGetNewsResponse	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse	??1tGetNewsResponse@tGetNewsRequest@nStoredProcedureArguments@@UAE@XZ	claim		claim
 0x005734c5	function	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse				fid
 0x005734e1	function	fn_005734e1					none
-0x005735f4	function	fn_005735f4					none
+0x005735f4	function	fn_005735f4		??1?$vector@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@QAE@XZ	claim		none
 0x0057362c	function	fn_0057362c					none
 0x005736ab	function	fn_005736ab					none
 0x00573710	function	nAsyncDatabaseProcedure::tKillNews::scalar_deleting_destructor	nAsyncDatabaseProcedure::tKillNews	??_GtKillNews@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
