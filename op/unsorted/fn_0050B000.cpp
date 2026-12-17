@@ -6,6 +6,22 @@
 
 using namespace tState_Namespace_ScrollText;
 
+// The scroll speed, read by tScrollText_SFC's slot 11 (vfunction12).
+extern float g_008586d4;
+
+// HYPOTHESIS: two of the scrolling texts, by their slot at +0x2c; the exe gives no names.
+extern tScrollText_Base* g_0096908c;
+extern tScrollText_Base* g_00969088;
+
+// Sets the scroll speed and has both texts recompute from it.
+// FUNCTION: STARFLEETOP 0x0050b2ad
+void fn_0050b2ad( float speed )
+{
+	g_008586d4 = speed;
+	g_0096908c->vfunction12();
+	g_00969088->vfunction12();
+}
+
 // HYPOTHESIS: three global scrolling texts; the exe gives no names, so each carries its address.
 // FUNCTION: STARFLEETOP 0x0050b2d6
 tState_Namespace_ScrollText::tScrollText_SFC g_00969040;

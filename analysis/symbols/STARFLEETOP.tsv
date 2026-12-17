@@ -7740,7 +7740,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050b11d	function	fn_0050b11d	tScrollText_Base	?vfunction6@tScrollText_Base@@UAEXPADJM@Z	claim		none
 0x0050b1a0	function	fn_0050b1a0	tScrollText_Base	?vfunction5@tScrollText_Base@@UAEXPADJJM@Z	claim		none
 0x0050b227	function	fn_0050b227	tScrollText_Base	?vfunction13@tScrollText_Base@@UAE_NMPBDH@Z	claim		none
-0x0050b2ad	function	fn_0050b2ad					none
+0x0050b2ad	function	fn_0050b2ad		?fn_0050b2ad@@YAXM@Z	claim		none
 0x0050b2d6	function	fn_0050b2d6					none
 0x0050b2e0	function	fn_0050b2e0					none
 0x0050b300	function	fn_0050b300					none
