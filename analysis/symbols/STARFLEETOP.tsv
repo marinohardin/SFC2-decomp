@@ -6378,10 +6378,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d6aaa	function	tHitNRunBtn::scalar_deleting_destructor	tHitNRunBtn	??_GtHitNRunBtn@@UAEPAXI@Z	claim		rtti
 0x004d6ac6	function	tHitNRunBtn::~tHitNRunBtn	tHitNRunBtn	??1tHitNRunBtn@@UAE@XZ	claim		claim
 0x004d6adb	function	fn_004d6adb	tHitNRunBtn				vtable
-0x004d6b3d	function	fn_004d6b3d	tFlashShuttle				vtable
+0x004d6b3d	function	fn_004d6b3d	tFlashShuttle	?vfunction43@tFlashShuttle@@UAEXUtPoint@@@Z	claim		vtable
 0x004d6b70	function	fn_004d6b70	tFlashShuttle				vtable
-0x004d6bb7	function	fn_004d6bb7					none
-0x004d6bec	function	tFlashShuttle::tFlashShuttle	tFlashShuttle				rtti
+0x004d6bb7	function	fn_004d6bb7		?fn_004d6bb7@@YAPAVtFlashShuttle@@XZ	claim		none
+0x004d6bec	function	tFlashShuttle::tFlashShuttle	tFlashShuttle	??0tFlashShuttle@@QAE@XZ	add		rtti
 0x004d6c35	function	tShuttleButton::tShuttleButton	tShuttleButton				rtti
 0x004d6c5f	function	fn_004d6c5f	tShuttleButton				vtable
 0x004d6c76	function	tFlashShuttle::scalar_deleting_destructor	tFlashShuttle				rtti

@@ -30,4 +30,7 @@ public:
 
 typedef char tFlashShuttle_size_is_0x1a8[ sizeof( tFlashShuttle ) == 0x1a8 ? 1 : -1 ];
 
+// 0x004d6bb7: makes a tFlashShuttle with new.
+tFlashShuttle *fn_004d6bb7();
+
 #endif	// tFlashShuttle_h
