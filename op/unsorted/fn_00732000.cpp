@@ -56,3 +56,12 @@ int fn_00732f60_owner::fn_00732f60(int a1, int a2)
 {
 	return 1;
 }
+
+// HYPOTHESIS: the callee returns a pointer to a record; its type is unknown.
+char* fn_00733170();
+
+// FUNCTION: STARFLEETOP 0x00732f70
+char* fn_00732f70()
+{
+	return fn_00733170() + 4;
+}
