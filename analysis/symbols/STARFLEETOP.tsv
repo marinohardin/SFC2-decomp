@@ -12332,15 +12332,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a16d9	function	fn_005a16d9	nAsyncScoreProcedures::tPostMissionTeamUpdate				vtable
 0x005a176e	function	fn_005a176e					none
 0x005a1a01	function	fn_005a1a01					none
-0x005a1a83	function	fn_005a1a83					none
+0x005a1a83	function	fn_005a1a83		??1?$_Tree@JU?$pair@$$CBJVtShip@@@std@@U_Kfn@?$map@JVtShip@@U?$less@J@std@@V?$allocator@VtShip@@@3@@2@U?$less@J@2@V?$allocator@VtShip@@@2@@std@@QAE@XZ	claim		none
 0x005a1abb	function	fn_005a1abb		??1?$pair@$$CBJVtShip@@@std@@QAE@XZ	claim		none
-0x005a1ac3	function	fn_005a1ac3					none
-0x005a1ae9	function	fn_005a1ae9					none
-0x005a1b5d	function	fn_005a1b5d					none
+0x005a1ac3	function	fn_005a1ac3		??0?$_Tree@JU?$pair@$$CBJVtShip@@@std@@U_Kfn@?$map@JVtShip@@U?$less@J@std@@V?$allocator@VtShip@@@3@@2@U?$less@J@2@V?$allocator@VtShip@@@2@@std@@QAE@ABU?$less@J@1@_NABV?$allocator@VtShip@@@1@@Z	claim		none
+0x005a1ae9	function	fn_005a1ae9		?erase@?$_Tree@JU?$pair@$$CBJVtShip@@@std@@U_Kfn@?$map@JVtShip@@U?$less@J@std@@V?$allocator@VtShip@@@3@@2@U?$less@J@2@V?$allocator@VtShip@@@2@@std@@QAE?AViterator@12@V312@0@Z	add		none
+0x005a1b5d	function	fn_005a1b5d		?_Inc@iterator@?$_Tree@JU?$pair@$$CBJVtShip@@@std@@U_Kfn@?$map@JVtShip@@U?$less@J@std@@V?$allocator@VtShip@@@3@@2@U?$less@J@2@V?$allocator@VtShip@@@2@@std@@QAEXXZ	claim		none
 0x005a1b95	function	fn_005a1b95					none
 0x005a1c30	function	fn_005a1c30					none
-0x005a1f12	function	fn_005a1f12					none
-0x005a1f4a	function	fn_005a1f4a					none
+0x005a1f12	function	fn_005a1f12		?_Erase@?$_Tree@JU?$pair@$$CBJVtShip@@@std@@U_Kfn@?$map@JVtShip@@U?$less@J@std@@V?$allocator@VtShip@@@3@@2@U?$less@J@2@V?$allocator@VtShip@@@2@@std@@IAEXPAU_Node@12@@Z	claim		none
+0x005a1f4a	function	fn_005a1f4a		?_Init@?$_Tree@JU?$pair@$$CBJVtShip@@@std@@U_Kfn@?$map@JVtShip@@U?$less@J@std@@V?$allocator@VtShip@@@3@@2@U?$less@J@2@V?$allocator@VtShip@@@2@@std@@IAEXXZ	add		none
 0x005a1fac	function	fn_005a1fac					none
 0x005a211e	function	fn_005a211e		?fn_005a211e@fn_005a211e_Iterator@@QAEXXZ	claim		none
 0x005a2162	function	fn_005a2162		?fn_005a2162@@YAXPAUfn_005a2162_value@@ABU1@@Z	claim		none
