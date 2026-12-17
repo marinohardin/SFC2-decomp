@@ -34,6 +34,13 @@ public:
 	virtual void v10();
 	virtual void v11();
 	virtual void v12(int, int);
+	virtual void v13();
+	virtual void v14();
+	virtual void v15();
+	virtual void v16();
+	virtual void v17();
+	virtual void v18(int);
+	virtual void v19(int);
 };
 
 // HYPOTHESIS: an owner whose first member points at that interface; the class is unknown.
@@ -45,6 +52,8 @@ public:
 	void fn_0053108f(int a1, int a2, int a3, int a4);
 	void fn_005310a9(int a1);
 	void fn_00531322(int a1, int a2);
+	void fn_00531334(int a1);
+	void fn_00531342(int a1);
 
 	fn_00531079_target*	m_0;
 };
@@ -128,6 +137,18 @@ bool fn_00531306_owner::fn_00531306(fn_00529e49_owner *a1)
 void fn_00531079_owner::fn_00531322(int a1, int a2)
 {
 	m_0->v12(a1, a2);
+}
+
+// FUNCTION: STARFLEETOP 0x00531334
+void fn_00531079_owner::fn_00531334(int a1)
+{
+	m_0->v18(a1);
+}
+
+// FUNCTION: STARFLEETOP 0x00531342
+void fn_00531079_owner::fn_00531342(int a1)
+{
+	m_0->v19(a1);
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.

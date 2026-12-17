@@ -8808,8 +8808,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005310b7	function	fn_005310b7					none
 0x00531306	function	fn_00531306		?fn_00531306@fn_00531306_owner@@QAE_NPAVfn_00529e49_owner@@@Z	claim		none
 0x00531322	function	fn_00531322		?fn_00531322@fn_00531079_owner@@QAEXHH@Z	claim		none
-0x00531334	function	fn_00531334					none
-0x00531342	function	fn_00531342					none
+0x00531334	function	fn_00531334		?fn_00531334@fn_00531079_owner@@QAEXH@Z	claim		none
+0x00531342	function	fn_00531342		?fn_00531342@fn_00531079_owner@@QAEXH@Z	claim		none
 0x00531350	function	fn_00531350					none
 0x005315bd	function	fn_005315bd		?fn_005315bd@fn_005315bd_owner@@QAEHH@Z	claim		none
 0x005315ce	function	fn_005315ce					none
