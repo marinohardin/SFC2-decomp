@@ -5,7 +5,11 @@
 
 #include "Common/Thread/Optex.h"
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+// HYPOTHESIS: free function on the object at +0x04, as in unsorted/tPresence.cpp.
+void fn_006b9e20( void* object );
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence. The optex
+// at +0x3c and the object at +0x04 match tPresence's layout.
 class fn_005da821_owner
 {
 public:
@@ -13,8 +17,11 @@ public:
 	bool fn_005da7cd();
 	bool fn_005da7f7();
 	char fn_005da821();
+	void fn_005da96b();
 
-	char	pad00[0x3c];
+	char	pad00[0x04];
+	char	m_04[8];
+	char	pad0c[0x30];
 	tOptex	m_3c;
 	bool	m_50;
 	bool	m_51;
@@ -57,4 +64,10 @@ bool fn_005da821_owner::fn_005da7f7()
 char fn_005da821_owner::fn_005da821()
 {
 	return m_53;
+}
+
+// FUNCTION: STARFLEETOP 0x005da96b
+void fn_005da821_owner::fn_005da96b()
+{
+	fn_006b9e20( m_04 );
 }
