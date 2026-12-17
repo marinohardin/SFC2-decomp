@@ -23,6 +23,17 @@ bool tShuttleBaySystem::fn_0044f93c()
     return result;
 }
 
+// FUNCTION: STARFLEETOP 0x0044f9fc
+bool tShuttleBaySystem::fn_0044f9fc(int param_1)
+{
+    field_248[param_1] = field_148[param_1];
+    fn_0044f559(param_1, 1, 0);
+    field_148[param_1] = 0;
+    if (vfunction35())
+        g_0084b47c->vfunction7(0x3d, -1);
+    return true;
+}
+
 // FUNCTION: STARFLEETOP 0x0044fa4c
 int tShuttleBaySystem::fn_0044fa4c()
 {

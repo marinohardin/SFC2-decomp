@@ -2796,14 +2796,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044f2c7	function	fn_0044f2c7					none
 0x0044f39b	function	fn_0044f39b					none
 0x0044f412	function	fn_0044f412					none
-0x0044f559	function	fn_0044f559					none
+0x0044f559	function	fn_0044f559		?fn_0044f559@tShuttleBaySystem@@QAEXHHH@Z	add		none
 0x0044f58f	function	tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec	tNetMsg_kCreateShipFromSpec				rtti
 0x0044f88f	function	tNetMsg::~tNetMsg	tNetMsg				rtti
 0x0044f8fa	function	tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec	tNetMsg_kCreateShipFromSpec				rtti
 0x0044f936	function	fn_0044f936	tNetMsg_kCreateShipFromSpec				vtable
 0x0044f93c	function	fn_0044f93c		?fn_0044f93c@tShuttleBaySystem@@QAE_NXZ	claim		none
 0x0044f98f	function	fn_0044f98f		?fn_0044f98f@tShuttleBaySystem@@QAEXH@Z	add		none
-0x0044f9fc	function	fn_0044f9fc					none
+0x0044f9fc	function	fn_0044f9fc		?fn_0044f9fc@tShuttleBaySystem@@QAE_NH@Z	claim		none
 0x0044fa4c	function	fn_0044fa4c		?fn_0044fa4c@tShuttleBaySystem@@QAEHXZ	claim		none
 0x0044fa68	function	fn_0044fa68	tShuttleBaySystem				vtable
 0x0044fac1	function	fn_0044fac1	tShuttleBaySystem	?vfunction121@tShuttleBaySystem@@UAEXHH@Z	claim		none
