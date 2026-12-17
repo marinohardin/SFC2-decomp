@@ -9995,7 +9995,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005507a9	function	nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionResponse::tExistPreparedMissionResponse	nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionResponse				rtti
 0x005507c5	function	fn_005507c5	nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionResponse				vtable
 0x005507f0	function	fn_005507f0	nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionResponse				vtable
-0x00550811	function	nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionRequest	nStoredProcedureArguments::tExistPreparedMissionRequest				rtti
+0x00550811	function	nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionRequest	nStoredProcedureArguments::tExistPreparedMissionRequest	??0tExistPreparedMissionRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x0055084c	function	nStoredProcedureArguments::tExistPreparedMissionRequest::scalar_deleting_destructor	nStoredProcedureArguments::tExistPreparedMissionRequest				fid
 0x00550868	function	nStoredProcedureArguments::tExistPreparedMissionRequest::~tExistPreparedMissionRequest	nStoredProcedureArguments::tExistPreparedMissionRequest				fid
 0x0055089d	function	nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionRequest	nStoredProcedureArguments::tExistPreparedMissionRequest	??0tExistPreparedMissionRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@JVtID@nDatabase@@_N@Z	claim		claim

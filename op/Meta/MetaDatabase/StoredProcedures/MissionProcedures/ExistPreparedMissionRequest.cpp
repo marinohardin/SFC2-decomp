@@ -11,12 +11,11 @@
 // empty lines keep the line numbers.
 using namespace nStoredProcedureArguments;
 
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x00550811
+nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionRequest()
+{
+	fObjectVersion = 0;
+}
 
 
 // FUNCTION: STARFLEETOP 0x0055089d
