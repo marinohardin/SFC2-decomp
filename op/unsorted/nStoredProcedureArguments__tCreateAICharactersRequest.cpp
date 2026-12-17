@@ -1,6 +1,30 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tCreateAICharactersRequest.cpp
-// Functions: 0x00551dd2 to 0x00551f26, 8 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/nStoredProcedureArguments__tCreateAICharactersRequest__tCreateAICharactersResponse.h"
+#include "Common/DataStore/DataStoreOutput.h"
+
+namespace nDataStore
+{
+tOutput& operator<<( tOutput& output, const std::vector< tAICharacterParameters >& value );
+}
+
+using namespace nStoredProcedureArguments;
+
+// FUNCTION: STARFLEETOP 0x00551dd2
+tCreateAICharactersRequest::tCreateAICharactersRequest()
+{
+}
+
+// The implicit destructor: the original's stores no vftable, so the class declares none.
+// FUNCTION: STARFLEETOP 0x00551e14 ??1tCreateAICharactersRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x00551ef4
+void tCreateAICharactersRequest::fn_00551ef4( const tAICharacterParameters* first, const tAICharacterParameters* last )
+{
+	field_18.assign( first, last );
+}
+
+// FUNCTION: STARFLEETOP 0x00551f07
+void tCreateAICharactersRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+	output << field_18;
+}
