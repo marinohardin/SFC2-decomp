@@ -13,6 +13,8 @@ class tSFCAppConnector : public tConnectEvent
 public:
 	tSFCAppConnector();
 	virtual ~tSFCAppConnector();
+	// HYPOTHESIS: called on this by the destructor (0x004cae98) and on the global 0x009254f8.
+	void fn_004cb12a();
 
 	// HYPOTHESIS: the class's own members are not recovered. Both the constructor and the
 	// destructor set up an exception frame, so it may hold a member with a destructor; the

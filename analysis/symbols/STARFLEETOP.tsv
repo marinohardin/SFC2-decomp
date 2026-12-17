@@ -5890,9 +5890,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004cae26	function	tConnectEvent::~tConnectEvent	tConnectEvent				rtti
 0x004cae31	function	tConnectEvent::scalar_deleting_destructor	tConnectEvent				rtti
 0x004cae4d	function	fn_004cae4d					none
-0x004cae77	function	tSFCAppConnector::scalar_deleting_destructor	tSFCAppConnector				rtti
+0x004cae77	function	tSFCAppConnector::scalar_deleting_destructor	tSFCAppConnector	??_GtSFCAppConnector@@UAEPAXI@Z	claim		rtti
 0x004cae93	thunk	fn_004cae93					none
-0x004cae98	function	tSFCAppConnector::~tSFCAppConnector	tSFCAppConnector				rtti
+0x004cae98	function	tSFCAppConnector::~tSFCAppConnector	tSFCAppConnector	??1tSFCAppConnector@@UAE@XZ	claim		rtti
 0x004caf1b	function	fn_004caf1b					none
 0x004caf40	function	fn_004caf40					none
 0x004cb0ab	function	fn_004cb0ab					none
