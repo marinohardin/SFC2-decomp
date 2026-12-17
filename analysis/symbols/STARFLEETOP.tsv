@@ -14712,7 +14712,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005eecb6	function	fn_005eecb6		?fn_005eecb6@fn_005ee1f6_owner@@QAEEXZ	claim		none
 0x005eecbd	function	fn_005eecbd					none
 0x005eed93	function	fn_005eed93		?fn_005eed93@fn_005ee1f6_owner@@QAEXXZ	claim		none
-0x005eeda7	function	fn_005eeda7					none
+0x005eeda7	function	fn_005eeda7		?fn_005eeda7@fn_005ee1f6_owner@@QAEXXZ	claim		none
 0x005eee39	function	fn_005eee39					none
 0x005eeee1	function	fn_005eeee1					none
 0x005eef89	function	fn_005eef89					none

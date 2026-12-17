@@ -3,9 +3,14 @@
 #include "Common/Log/LogStream.h"
 #include "Common/Thread/Optex.h"
 #include "unsorted/tCurrentTime.h"
+#include "Tiger/tstring.h"
+#include "unsorted/tVisObject.h"
 
 void fn_0060d7c6();
 bool fn_0046a62d( char* name );
+void fn_004d353e( long arg1, long arg2 );
+extern std::string g_00c394d0; // HYPOTHESIS: the control group name, defined in fn_005ED8E5.cpp
+extern std::string g_00c394c0; // HYPOTHESIS: the control name, defined in fn_005ED8E5.cpp
 
 // HYPOTHESIS: the class of the sub-object at +0x18 is not identified; 0x0045bd12 copies another one
 // into it or reads one, going by its single pointer argument.
@@ -48,6 +53,7 @@ public:
 	void fn_005eeca9( unsigned char value );
 	unsigned char fn_005eecb6();
 	void fn_005eed93();
+	void fn_005eeda7();
 
 	unsigned char	f_00[ 0x04 ];
 	unsigned char	f_04;
@@ -229,4 +235,16 @@ unsigned char fn_005ee1f6_owner::fn_005eecb6()
 void fn_005ee1f6_owner::fn_005eed93()
 {
 	f_14c.erase();
+}
+
+// FUNCTION: STARFLEETOP 0x005eeda7
+void fn_005ee1f6_owner::fn_005eeda7()
+{
+	tOptex::tGuard guard( &f_19c );
+	// MATCH-ONLY: the claim at 0x004d353e is declared void; its result is reached through a cast.
+	tVisObject* object = ( (tVisObject* (*)( long, long )) fn_004d353e )( (long) g_00c394d0.c_str(), (long) g_00c394c0.c_str() );
+	if ( object )
+	{
+		object->vfunction24( tString( f_14c ) );
+	}
 }
