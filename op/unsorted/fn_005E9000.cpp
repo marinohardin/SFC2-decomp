@@ -26,3 +26,25 @@ void fn_005e907e_object::fn_005e907e( long arg )
 {
 	((fn_005e907e_owner *)this)->body_005e907e(arg);
 }
+
+// HYPOTHESIS: a queue like those of unsorted/fn_005F745F.cpp: the destructor pops while the
+// count at +0x10 is not zero (0x005e9b49), then frees the block map (0x005d97c1, a body the
+// queues share).
+class fn_005e95b8_object
+{
+public:
+	~fn_005e95b8_object();
+	void fn_005e9b49();
+	void fn_005d97c1();
+
+	char	m_00[0x10];
+	unsigned int	m_10;
+};
+
+// FUNCTION: STARFLEETOP 0x005e95b8
+fn_005e95b8_object::~fn_005e95b8_object()
+{
+	while (m_10 != 0)
+		fn_005e9b49();
+	fn_005d97c1();
+}

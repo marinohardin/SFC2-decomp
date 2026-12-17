@@ -14498,7 +14498,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e9425	function	fn_005e9425					none
 0x005e9499	function	fn_005e9499		?fn_005e9499@tMetaClientMapSub@@QAEXXZ	callers		none
 0x005e94ef	function	fn_005e94ef		?fn_005e94ef@tMetaClientMapSub@@QAEXJ@Z	callers		none
-0x005e95b8	function	fn_005e95b8					none
+0x005e95b8	function	fn_005e95b8		??1fn_005e95b8_object@@QAE@XZ	claim		none
 0x005e95d1	function	fn_005e95d1					none
 0x005e9627	function	std::out_of_range::~out_of_range	std::out_of_range				rtti
 0x005e9680	function	fn_005e9680					none
