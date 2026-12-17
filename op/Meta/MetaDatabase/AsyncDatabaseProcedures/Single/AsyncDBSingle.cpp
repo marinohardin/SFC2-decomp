@@ -10,12 +10,12 @@
 #include "unsorted/tMetaMapHex.h"
 #include "unsorted/tMissionCompleteResults.h"
 #include <sstream>
-class tMetaMapDesc; class tPoliticalTensionMatrix; class tNotify; tSettings* fn_005d481f();	// HYPOTHESIS: fn_005d481f returns the server settings; name not known. tMetaMapDesc is declared only inside unsorted/tMetaMapDesc.cpp; RTTI names the other two through nDatabase::tQuery<tPoliticalTensionMatrix> and nDatabase::tQuery<tNotify>. Only the names are needed here.
+class tPoliticalTensionMatrix; class tNotify; tSettings* fn_005d481f();	// HYPOTHESIS: fn_005d481f returns the server settings; name not known. RTTI names tPoliticalTensionMatrix and tNotify through nDatabase::tQuery<tPoliticalTensionMatrix> and nDatabase::tQuery<tNotify>. Only the names are needed here.
 #include "unsorted/tNewsStory.h"
 #include "unsorted/tPreparedMissions.h"
 #include "unsorted/tTurn.h"
 // The class tTurn is in unsorted/tTurn.h; empty lines keep the line numbers.
-
+#include "unsorted/tMetaMapDesc.h"
 
 #include "unsorted/tCampaignInfo.h"
 // 0x0056c414 reads tCampaignInfo's starting date index at +0xb8 (m_b8) and its clock at +0x108
