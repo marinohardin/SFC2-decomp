@@ -45,6 +45,13 @@ void tTractorSystem::vfunction62()
     fn_00454851();
 }
 
+// FUNCTION: STARFLEETOP 0x004546e1
+void tTractorSystem::fn_004546e1()
+{
+    field_144 = -1;
+    field_148 = -1;
+}
+
 // FUNCTION: STARFLEETOP 0x004547a9
 void tTractorSystem::vfunction63()
 {
