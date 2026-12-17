@@ -15618,8 +15618,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060aa8d	function	fn_0060aa8d		?clear@?$_Tree@KU?$pair@$$CBKH@std@@U_Kfn@?$map@KHU?$less@K@std@@V?$allocator@H@2@@2@U?$less@K@2@V?$allocator@H@2@@std@@QAEXXZ	claim		none
 0x0060aaa1	function	fn_0060aaa1		?erase@?$_Tree@HU?$pair@$$CBHK@std@@U_Kfn@?$map@HKU?$less@H@std@@V?$allocator@K@2@@2@U?$less@H@2@V?$allocator@K@2@@std@@QAE?AViterator@12@V312@0@Z	add		none
 0x0060ab15	function	fn_0060ab15		?clear@?$_Tree@HU?$pair@$$CBHK@std@@U_Kfn@?$map@HKU?$less@H@std@@V?$allocator@K@2@@2@U?$less@H@2@V?$allocator@K@2@@std@@QAEXXZ	claim		none
-0x0060ab29	function	fn_0060ab29					none
-0x0060ab9d	function	fn_0060ab9d					none
+0x0060ab29	function	fn_0060ab29		?erase@?$_Tree@KU?$pair@$$CBKJ@std@@U_Kfn@?$map@KJU?$less@K@std@@V?$allocator@J@2@@2@U?$less@K@2@V?$allocator@J@2@@std@@QAE?AViterator@12@V312@0@Z	add		none
+0x0060ab9d	function	fn_0060ab9d		?clear@?$_Tree@KU?$pair@$$CBKJ@std@@U_Kfn@?$map@KJU?$less@K@std@@V?$allocator@J@2@@2@U?$less@K@2@V?$allocator@J@2@@std@@QAEXXZ	claim		none
 0x0060abb1	function	fn_0060abb1					none
 0x0060ac22	function	fn_0060ac22					none
 0x0060ac52	function	fn_0060ac52					none

@@ -78,8 +78,18 @@ template<> void std::_Tree<int, std::pair<const int, unsigned long>, std::map<in
 	erase( begin(), end() );
 }
 
-// MATCH-ONLY: the callers of 0x0060a9f6, 0x0060aa8d and 0x0060ab15 are not written yet; VC6 emits the
-// specializations only once the class is instantiated. Drop these lines when the callers land.
+// The game's out-of-line copy of the library's tree clear for a third tree; 0x0060ab29 is its range erase.
+// HYPOTHESIS: the tree's type is not known; a map of unsigned long to long stands in.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x0060a9f6.
+// FUNCTION: STARFLEETOP 0x0060ab9d
+template<> void std::_Tree<unsigned long, std::pair<const unsigned long, long>, std::map<unsigned long, long>::_Kfn, std::less<unsigned long>, std::allocator<long> >::clear()
+{
+	erase( begin(), end() );
+}
+
+// MATCH-ONLY: the callers of 0x0060a9f6, 0x0060aa8d, 0x0060ab15 and 0x0060ab9d are not written yet; VC6
+// emits the specializations only once the class is instantiated. Drop these lines when the callers land.
 template class std::map<unsigned long, unsigned long>;
 template class std::map<unsigned long, int>;
 template class std::map<int, unsigned long>;
+template class std::map<unsigned long, long>;
