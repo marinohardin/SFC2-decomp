@@ -3,6 +3,27 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <string>
+
+#include "unsorted/tMetaMapControl.h"
+#include "unsorted/fn_004D3143.h"
+
+// HYPOTHESIS: a std::string at 0x00c391e8 holding the name of the arrow's control; 0x005eae34
+// and 0x005eae4a pass it on.
+extern std::string g_00c391e8;
+
+// FUNCTION: STARFLEETOP 0x005eae34
+void tMovementArrow::fn_005eae34()
+{
+	fn_004d3331( g_00c391e8.c_str() );
+}
+
+// FUNCTION: STARFLEETOP 0x005eae4a
+void tMovementArrow::fn_005eae4a()
+{
+	fn_004d3340( g_00c391e8.c_str() );
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005eae60_owner
 {

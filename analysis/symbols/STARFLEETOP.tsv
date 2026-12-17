@@ -14556,8 +14556,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005eadcd	function	fn_005eadcd		?fn_005eadcd@tMovementArrow@@QAEXXZ	callers		none
 0x005eaddc	function	fn_005eaddc		?fn_005eaddc@tMovementArrow@@QAEPAUc_tScrollBar_FieldA8@@XZ	callers		none
 0x005eae11	function	fn_005eae11		?fn_005eae11@tMovementArrow@@QAE_NXZ	callers		none
-0x005eae34	function	fn_005eae34		?fn_005eae34@tMovementArrow@@QAEXXZ	callers		none
-0x005eae4a	function	fn_005eae4a		?fn_005eae4a@tMovementArrow@@QAEXXZ	callers		none
+0x005eae34	function	fn_005eae34		?fn_005eae34@tMovementArrow@@QAEXXZ	claim		none
+0x005eae4a	function	fn_005eae4a		?fn_005eae4a@tMovementArrow@@QAEXXZ	claim		none
 0x005eae60	function	fn_005eae60		?fn_005eae60@fn_005eae60_owner@@QAEXH@Z	claim		none
 0x005eae6a	function	fn_005eae6a		?fn_005eae6a@fn_005eae6a_owner@@QAEPAHXZ	claim		none
 0x005eae6e	function	fn_005eae6e		?fn_005eae6e@tMovementArrow@@QAEABUtPoint@@XZ	callers		none
