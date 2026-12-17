@@ -18,6 +18,20 @@ void tObject_0096ed60::fn_0052c64e(int32 aTeam, int32 aRace)
 	*(int32 *)((char *)this + 0xe8 + aTeam * 4) = aRace;
 }
 
+// HYPOTHESIS: a dword at 0x0090b670 compared with 2; a guard on the object at +0x48, and the
+// record pointer is at +0x54.
+extern int32 gValue_0090b670;
+
+// FUNCTION: STARFLEETOP 0x0052ccf9
+C_0052ccf9 *tObject_0096ed60::fn_0052ccf9()
+{
+	if (gValue_0090b670 != 2 && *(int32 *)((char *)this + 0x48))
+	{
+		return *(C_0052ccf9 **)((char *)this + 0x54);
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0052ce1a
 int tObject_0096ed60::fn_0052ce1a()
 {

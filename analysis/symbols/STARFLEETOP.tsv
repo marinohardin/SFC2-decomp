@@ -8719,7 +8719,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052c995	function	fn_0052c995					none
 0x0052ca48	function	fn_0052ca48					none
 0x0052ca57	function	fn_0052ca57					none
-0x0052ccf9	function	fn_0052ccf9					none
+0x0052ccf9	function	fn_0052ccf9		?fn_0052ccf9@tObject_0096ed60@@QAEPAVC_0052ccf9@@XZ	claim		none
 0x0052cd0f	function	fn_0052cd0f					none
 0x0052cd2f	function	fn_0052cd2f					none
 0x0052ce1a	function	fn_0052ce1a		?fn_0052ce1a@tObject_0096ed60@@QAEHXZ	claim		none
