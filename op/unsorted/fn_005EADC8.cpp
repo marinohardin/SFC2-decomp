@@ -7,6 +7,8 @@
 
 #include "unsorted/tMetaMapControl.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/tGauge.h"
+#include "unsorted/tVisObject.h"
 
 // HYPOTHESIS: a std::string at 0x00c391e8 holding the name of the arrow's control; 0x005eae34
 // and 0x005eae4a pass it on.
@@ -61,4 +63,28 @@ int * fn_005eae6a_owner::fn_005eae6a()
 const tPoint &tMovementArrow::fn_005eae6e()
 {
 	return *(const tPoint *)( field_4 + 0x40 - 0x4 );
+}
+
+// HYPOTHESIS: the owner is unnamed; the object at +0x58 has a child list whose first tGauge is
+// returned.
+class fn_005eaf58_owner
+{
+public:
+	tGauge *fn_005eaf58();
+
+	char		pad00[0x58];
+	tObjBase	*field_58;
+};
+
+// FUNCTION: STARFLEETOP 0x005eaf58
+tGauge *fn_005eaf58_owner::fn_005eaf58()
+{
+	tObjBase *pParent = field_58;
+	tGauge *pGauge = 0;
+	tObjBase *pChild = pParent->field_24;
+	while (pChild && !pGauge) {
+		pGauge = dynamic_cast<tGauge *>(pChild);
+		pChild = pChild->field_04;
+	}
+	return pGauge;
 }

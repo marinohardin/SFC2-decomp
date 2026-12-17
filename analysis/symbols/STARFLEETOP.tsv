@@ -14564,7 +14564,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005eae72	function	fn_005eae72					none
 0x005eae7e	function	fn_005eae7e					none
 0x005eaefb	function	fn_005eaefb					none
-0x005eaf58	function	fn_005eaf58					none
+0x005eaf58	function	fn_005eaf58		?fn_005eaf58@fn_005eaf58_owner@@QAEPAVtGauge@@XZ	claim		none
 0x005eaf85	function	fn_005eaf85					none
 0x005eb34a	function	fn_005eb34a					none
 0x005eb37e	function	fn_005eb37e					none
