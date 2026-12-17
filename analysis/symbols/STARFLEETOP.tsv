@@ -10724,13 +10724,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055f3f1	function	nStoredProcedureArguments::tRegisterForNotify::~tRegisterForNotify	nStoredProcedureArguments::tRegisterForNotify	??1tRegisterForNotify@nStoredProcedureArguments@@UAE@XZ	callers		rtti
 0x0055f42c	function	fn_0055f42c	nStoredProcedureArguments::tRegisterForNotify				vtable
 0x0055f476	function	fn_0055f476	nStoredProcedureArguments::tRegisterForNotify				vtable
-0x0055f4d4	function	nStoredProcedureArguments::tRelayMessageRequest::tRelayMessageRequest	nStoredProcedureArguments::tRelayMessageRequest				rtti
+0x0055f4d4	function	nStoredProcedureArguments::tRelayMessageRequest::tRelayMessageRequest	nStoredProcedureArguments::tRelayMessageRequest	??0tRelayMessageRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x0055f50d	function	nStoredProcedureArguments::tRelayMessageRequest::scalar_deleting_destructor	nStoredProcedureArguments::tRelayMessageRequest				fid
-0x0055f529	function	nStoredProcedureArguments::tRelayMessageRequest::tRelayMessageRequest	nStoredProcedureArguments::tRelayMessageRequest				rtti
+0x0055f529	function	nStoredProcedureArguments::tRelayMessageRequest::tRelayMessageRequest	nStoredProcedureArguments::tRelayMessageRequest	??0tRelayMessageRequest@nStoredProcedureArguments@@QAE@ABVtMetaMessage@@@Z	claim		rtti
 0x0055f567	function	tMetaMessage::tMetaMessage	tMetaMessage	??0tMetaMessage@@QAE@ABV0@@Z	claim		claim
 0x0055f602	function	tMetaMessage::scalar_deleting_destructor	tMetaMessage				rtti
-0x0055f61e	function	tMetaMessage::~tMetaMessage	tMetaMessage				rtti
-0x0055f664	function	nStoredProcedureArguments::tRelayMessageRequest::~tRelayMessageRequest	nStoredProcedureArguments::tRelayMessageRequest				rtti
+0x0055f61e	function	tMetaMessage::~tMetaMessage	tMetaMessage	??1tMetaMessage@@UAE@XZ	add		rtti
+0x0055f664	function	nStoredProcedureArguments::tRelayMessageRequest::~tRelayMessageRequest	nStoredProcedureArguments::tRelayMessageRequest	??1tRelayMessageRequest@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x0055f6c0	function	nStoredProcedureArguments::tDisconnectAuthenticatedClient::tDisconnectAuthenticatedClient	nStoredProcedureArguments::tDisconnectAuthenticatedClient				rtti
 0x0055f701	function	nStoredProcedureArguments::tDisconnectAuthenticatedClient::scalar_deleting_destructor	nStoredProcedureArguments::tDisconnectAuthenticatedClient				rtti
 0x0055f71d	function	nStoredProcedureArguments::tDisconnectAuthenticatedClient::tDisconnectAuthenticatedClient	nStoredProcedureArguments::tDisconnectAuthenticatedClient	??0tDisconnectAuthenticatedClient@nStoredProcedureArguments@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	callers		rtti
