@@ -697,3 +697,14 @@ tOfficerList::tOfficerList( const tOfficerList& source )
 	for ( int i = 0; i < 7; i++ )
 		new ( &field_0xc[i * 0x28] ) tOfficer( ( (const tOfficer *)source.field_0xc )[i] );
 }
+
+// HYPOTHESIS: the original's member is seven tOfficer, destroyed by the compiler's vector
+// destructor iterator under an EH frame; with the raw storage in tShip.h they are destroyed in
+// a loop here instead.
+// FUNCTION: STARFLEETOP 0x00428190
+// FUNCTION: STARFLEETOP 0x00428096
+tOfficerList::~tOfficerList()
+{
+	for ( int i = 7; i-- > 0; )
+		( (tOfficer *)&field_0xc[i * 0x28] )->tOfficer::~tOfficer();
+}

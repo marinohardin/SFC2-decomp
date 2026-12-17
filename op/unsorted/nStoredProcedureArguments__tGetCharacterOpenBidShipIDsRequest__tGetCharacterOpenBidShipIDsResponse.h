@@ -15,33 +15,18 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include <vector>
 
-namespace nStoredProcedureArguments
-{
-
-	class tGetCharacterOpenBidShipIDsRequest : public nSwitch::tRequestWithResponse
+// One line each, so tools/manifest.py qualifies the classes with their namespace.
+namespace nStoredProcedureArguments { class tGetCharacterOpenBidShipIDsRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
-		class tGetCharacterOpenBidShipIDsResponse : public nSwitch::tResponse
-		{
-		public:
-			tGetCharacterOpenBidShipIDsResponse();
-			virtual ~tGetCharacterOpenBidShipIDsResponse();
+		class tGetCharacterOpenBidShipIDsResponse;
 
-			// 0x0055921a: the member at +0x10 through 0x0053d6fe; 0x00559239: tResponse's
-			// slot 2 (0x00716280), then the member through 0x0053d754.
-			virtual	void StreamOut( nDataStore::tOutput& output ) const;
-			virtual	void StreamIn( nDataStore::tInput& input );
-
-		protected:
-			// HYPOTHESIS: the ship identifiers, as tGetClientCharacterRequest declares the
-			// member it streams with 0x0053d6fe.
-			std::vector<nDatabase::tID> field_10;
-		};
-
-		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
-		// not recovered.
+		// HYPOTHESIS: the second constructor's parameter names; its types are those of
+		// 0x00552fae.
 		tGetCharacterOpenBidShipIDsRequest();
-		virtual ~tGetCharacterOpenBidShipIDsRequest();
+		tGetCharacterOpenBidShipIDsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& id );
+		// The destructor is the implicit one. 0x00552f79 destroys field_18 and the base
+		// without storing the vftable, which a written empty destructor does here.
 
 		// Slots 1 and 2 are 0x0054d061 and 0x0054d042, shared with tMetaMapHexRequest: the
 		// base's stream slot, then the streamable at +0x18.
@@ -51,6 +36,25 @@ namespace nStoredProcedureArguments
 	protected:
 		// HYPOTHESIS: the character's identifier, and so the class's size.
 		nDatabase::tID field_18;
+	};
+
+}
+
+namespace nStoredProcedureArguments { class tGetCharacterOpenBidShipIDsRequest::tGetCharacterOpenBidShipIDsResponse : public nSwitch::tResponse
+	{
+	public:
+		tGetCharacterOpenBidShipIDsResponse();
+		virtual ~tGetCharacterOpenBidShipIDsResponse();
+
+		// 0x0055921a: the member at +0x10 through 0x0053d6fe; 0x00559239: tResponse's
+		// slot 2 (0x00716280), then the member through 0x0053d754.
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+	protected:
+		// HYPOTHESIS: the ship identifiers, as tGetClientCharacterRequest declares the
+		// member it streams with 0x0053d6fe.
+		std::vector<nDatabase::tID> field_10;
 	};
 
 }

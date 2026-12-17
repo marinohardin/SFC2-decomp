@@ -14,7 +14,9 @@ class tAICalculation : public tClientThread
 {
 public:
 	// body at 0x0051d919
-	tAICalculation();
+	tAICalculation( char param_1, long param_2 );
+	// HYPOTHESIS: called by the constructor with 2; name and parameter meaning not recovered.
+	void fn_0051d9ba( long param_1 );
 	// scalar deleting destructor 0x0051d997
 	virtual ~tAICalculation();
 	// slot 1 (0x0051da3d): a body the linker folded with others (tShipSystemMask::fn_0051da3d).
@@ -27,15 +29,16 @@ public:
 	virtual void vfunction6() = 0;
 	virtual void vfunction7() = 0;
 
-	// HYPOTHESIS: a flag; slot 2 stores one byte, 1, into it.
-	bool field_04;
-	char field_05[0x08 - 0x05];
-	char field_08[0x0d - 0x08];
+	// HYPOTHESIS: the two constructor arguments.
+	long field_08;
+	char field_0c;
 	// HYPOTHESIS: two flags; 0x0051d9ef sets the first and 0x0051d9f4 returns the second (those
 	// two functions have no symbol and are taken to be this class's from their addresses).
 	bool field_0d;
 	bool field_0e;
-	char field_0f[0x20 - 0x0f];
+	char field_0f[0x18 - 0x0f];
+	// HYPOTHESIS: the constructor stores 0.0 into it.
+	double field_18;
 };
 
 typedef char tAICalculation_size_is_0x20[ sizeof( tAICalculation ) == 0x20 ? 1 : -1 ];

@@ -1,6 +1,22 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00442000.cpp
-// Functions: 0x00442079 to 0x00442079, 1 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tNetMsg_kSetItemInStores.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tEntityMgr.h"
+extern tEntityMgr g_008e1060;
+
+// FUNCTION: STARFLEETOP 0x00442079
+void tNetMsg_kSetItemInStores::fn_00442079( int a, int b, int c )
+{
+	if( field_0x4 == -1 && field_0x8 )
+		// HYPOTHESIS: field_0x8 points at an object whose ID sits at +0x1c.
+		field_0x4 = ((int *)field_0x8)[7];
+	if( g_008e1060.fn_004235fa( field_0x4 ) )
+		fn_00442a2d( a, b, c );
+	else
+	{
+		tNetMsg_kSetItemInStores msg;
+		msg.field_0x4 = a;
+		msg.field_0x8 = b;
+		msg.field_0xc = c;
+		gNetControl.mQueueMsg( &msg, 0x61, g_008e1060.fn_0042370f( field_0x4 ), field_0x4, -1.0 );
+	}
+}

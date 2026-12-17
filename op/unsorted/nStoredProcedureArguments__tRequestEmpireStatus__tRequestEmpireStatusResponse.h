@@ -18,9 +18,10 @@ namespace nStoredProcedureArguments { class tRequestEmpireStatus : public nSwitc
 		// Defined below by its qualified name, so that the manifest reads it.
 		class tRequestEmpireStatusResponse;
 
-		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
-		// not recovered.
+		// 0x0054eddb takes no argument; 0x0054ee10 (ret 0xc) takes the base's two and the
+		// dword at +0x18. HYPOTHESIS: the names and the last argument's type.
 		tRequestEmpireStatus();
+		tRequestEmpireStatus( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, long param_3 );
 		virtual ~tRequestEmpireStatus();
 
 		// Slots 1 and 2 are 0x0054ee75 and 0x0054b5e9, shared with tEconomicStatusRequest:

@@ -1,6 +1,20 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00614210.cpp
 // Functions: 0x00614210 to 0x00614f10, 31 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_00614510_owner
+{
+public:
+	void fn_00614510(char a1);
+
+	char	pad00[0x4];
+	char	m_4;
+};
+
+// FUNCTION: STARFLEETOP 0x00614510
+void fn_00614510_owner::fn_00614510(char a1)
+{
+	m_4 = a1;
+}

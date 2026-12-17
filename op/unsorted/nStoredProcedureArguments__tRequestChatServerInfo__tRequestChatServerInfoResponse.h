@@ -47,9 +47,9 @@ public:
 		std::map<int, int> f70;
 	};
 
-	// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are not
-	// recovered.
+	// 0x0055dbdf and 0x0055dc0d; the second hands both arguments to the base.
 	tRequestChatServerInfo();
+	tRequestChatServerInfo( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 	virtual ~tRequestChatServerInfo();
 
 	virtual void StreamOut( nDataStore::tOutput& output ) const;

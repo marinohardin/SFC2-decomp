@@ -44,6 +44,17 @@ void fn_0040ed22(tSFCStream &s, unsigned char mode);
 void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
 void fn_0040ec4c(double *aValue, tSFCStream &s, unsigned char mode, char *aText);
 
+void fn_007364c0(char *aDest, const char *aSource);
+tObject_00413a8d_arg *fn_0042f39a(const char *aName);
+
+// FUNCTION: STARFLEETOP 0x00410c63
+void tEntity_Astral_Sun::vfunction68(int a)
+{
+	fn_007364c0((char *)&field_0x11c, "STAR");
+	// HYPOTHESIS: the argument is the model's name; vfunction67 passes its own argument through.
+	fn_00413a8d(fn_0042f39a((const char *)a));
+}
+
 // FUNCTION: STARFLEETOP 0x00410c8f
 void tEntity_Astral_Sun::vfunction11(tSFCStream &s, int32u mode)
 {

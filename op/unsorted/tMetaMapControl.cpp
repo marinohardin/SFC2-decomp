@@ -53,17 +53,17 @@ tMetaMapControl::~tMetaMapControl()
 //
 //
 
-// HYPOTHESIS: the object fn_005e488e returns; 0x005e326c hands it the map view state.
-class fn_004cf594_class
-{
-public:
-	void fn_004cf594( int param_1 );
-	void fn_004c2288();
+#include "unsorted/fn_004cf594_class.h"
+// The declaration that stood here is in fn_004cf594_class.h, shared with the unit that
+// defines its function; the blank lines keep this unit's line numbers.
 
-	char pad_00[ 0x18 ];
-	// HYPOTHESIS: the view state 0x005e4426 passes on to fn_005e4315.
-	int field_18;
-};
+
+
+
+
+
+
+
 
 class fn_0060a54d_class
 {

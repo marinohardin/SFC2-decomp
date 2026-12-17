@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tNotifier.cpp
-// Functions: 0x004365cd to 0x004365f6, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tValueBase.h"
+#include "unsorted/tNotifiee.h"
+
+// FUNCTION: STARFLEETOP 0x004365cd
+tNotifier::tNotifier()
+{
+}
+
+// HYPOTHESIS: the original's destructor (0x006711c0) is library code (/O2), where this body is
+// exact; it is defined here because the deleting destructor (0x004365f6) is game code (/O1).
+// FUNCTION: STARFLEETOP 0x004365f6
+// FUNCTION: STARFLEETOP 0x006711c0
+tNotifier::~tNotifier()
+{
+	fn_006712c0( 2, 0 );
+	for ( std::set<tNotifiee *>::iterator it = m04.begin(); it != m04.end(); it++ )
+	{
+		tNotifiee *notifiee = *it;
+		notifiee->field_0x4 = 0;
+	}
+}

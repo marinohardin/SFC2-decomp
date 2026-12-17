@@ -36,15 +36,26 @@ public:
 	virtual ~tWeaponButtonBase();
 	// HYPOTHESIS: vftable slots, declared virtual without the ones before them, so these do not
 	// hold their slot positions.
+	// HYPOTHESIS: slots 47 and 48 (0x004d572f calls +0xc0 with a bool), declared as tA3WpPnlBtn
+	// declares them; the class that introduces them is not known.
+	virtual void vfunction48();
+	virtual void vfunction49( bool state );
 	virtual void vfunction57( int index, float value );
+	virtual void vfunction58( float value );
 	virtual void vfunction59( float value );
 	virtual void vfunction60( bool state );
 
-	char field_17c_base[0x1a4 - 0x17c];
+	bool field_17c;	// HYPOTHESIS: tVarImageBtn's byte; 0x004d572f tests it
+	char field_17d[0x184 - 0x17d];
+	int field_184;	// 0x004d572f acts only when it is 1
+	char field_188[0x190 - 0x188];
+	int field_190;	// 0x004d572f stores 0xd or 0 after slot 48
+	char field_194[0x1a4 - 0x194];
 	// HYPOTHESIS: the array's length; 0x004d5706 indexes it and 0x004d5887 writes +0x1b8.
 	float field_1a4[5];
 	float field_1b8;
-	char field_1bc[0x1c4 - 0x1bc];
+	float field_1bc;	// 0x004d572f's level
+	char field_1c0[0x1c4 - 0x1c0];
 	bool field_1c4;
 	char field_1c5[0x1d0 - 0x1c5];
 	int field_1d0;	// HYPOTHESIS: the type; 0x004d56e5 only tests it for 0

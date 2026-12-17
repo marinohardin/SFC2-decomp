@@ -1,6 +1,27 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tOfficerList.cpp
-// Functions: 0x004526fc to 0x00452744, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+// The streaming slots and the third virtual of tOfficerList.
+#include "unsorted/tShip.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+
+// FUNCTION: STARFLEETOP 0x004526fc
+void tOfficerList::StreamOut( nDataStore::tOutput& output ) const
+{
+	for ( int i = 7; i-- > 0; )
+		output << *(const tOfficer *)&field_0xc[i * 0x28];
+}
+
+// FUNCTION: STARFLEETOP 0x00452720
+void tOfficerList::StreamIn( nDataStore::tInput& input )
+{
+	for ( int i = 7; i-- > 0; )
+		input >> *(tOfficer *)&field_0xc[i * 0x28];
+}
+
+// FUNCTION: STARFLEETOP 0x00452744
+bool tOfficerList::vfunction4()
+{
+	int total = 0;
+	for ( int i = 7; i-- > 0; )
+		total += ( (const tOfficer *)&field_0xc[i * 0x28] )->field_0xc.size();
+	return total ? true : false;
+}

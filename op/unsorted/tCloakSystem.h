@@ -18,6 +18,7 @@ public:
     virtual void vfunction62();
     virtual void vfunction63();
     virtual void vfunction100(int param_1);
+    virtual int vfunction101();
     virtual int vfunction102(bool* param_1);
     virtual void vfunction103(int param_1);
     virtual float vfunction72();

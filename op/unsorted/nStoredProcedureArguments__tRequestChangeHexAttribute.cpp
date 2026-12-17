@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tRequestChangeHexAttribute.cpp
-// Functions: 0x0054eb26 to 0x0054ec9b, 7 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	nStoredProcedureArguments__tRequestChangeHexAttribute.cpp
+//
+#include "unsorted/nStoredProcedureArguments__tRequestChangeHexAttribute__tPlayLoad.h"
+
+// FUNCTION: STARFLEETOP 0x0054eb6b
+// FUNCTION: STARFLEETOP 0x0054ec20
+nStoredProcedureArguments::tRequestChangeHexAttribute::~tRequestChangeHexAttribute()
+{
+}

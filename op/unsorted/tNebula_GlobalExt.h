@@ -4,6 +4,7 @@
 #ifndef tNebula_GlobalExt_h
 #define tNebula_GlobalExt_h 1
 
+#include "Tiger/tvectormath.h"
 #include "unsorted/tNebula_Global.h"
 
 // Derives from tNebula_Global (RTTI; the deleting destructor 0x00508a36 calls ~tNebula_Global
@@ -26,14 +27,9 @@ public:
 
 	unsigned char	field_04;		// +0x04 the on switch (slots 1 to 3)
 	int				field_08;		// +0x08 a texture handle, loaded by slot 1 while negative
-	// HYPOTHESIS: slot 6 hands this word to 0x0069b270 to derive field_1c; its type is not known.
-	int				field_0c;		// +0x0c
-	float			field_10;		// +0x10 the colour (slots 6 and 7)
-	float			field_14;		// +0x14
-	float			field_18;		// +0x18
-	float			field_1c;		// +0x1c the derived colour slot 1 draws with
-	float			field_20;		// +0x20
-	float			field_24;		// +0x24
+	float			field_0c;		// +0x0c the factor that derives field_1c from field_10
+	tPoint3			field_10;		// +0x10 the colour (slots 6 and 7)
+	tPoint3			field_1c;		// +0x1c the derived colour slot 1 draws with
 };
 
 typedef char tNebula_GlobalExt_size_is_0x28[sizeof(tNebula_GlobalExt) == 0x28 ? 1 : -1];

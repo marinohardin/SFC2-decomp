@@ -1,6 +1,177 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0052A000.cpp
 // Functions: 0x0052a11f to 0x0052af73, 35 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <set>
+#include <vector>
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0052a2a7_owner
+{
+public:
+	int fn_0052a2a7();
+
+	char	pad00[0x128];
+	int	m_128;
+};
+
+// FUNCTION: STARFLEETOP 0x0052a2a7
+int fn_0052a2a7_owner::fn_0052a2a7()
+{
+	return m_128;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0052a2ae_owner
+{
+public:
+	int fn_0052a2ae();
+
+	char	pad00[0x12c];
+	int	m_12c;
+};
+
+// FUNCTION: STARFLEETOP 0x0052a2ae
+int fn_0052a2ae_owner::fn_0052a2ae()
+{
+	return m_12c;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0052a2b5_owner
+{
+public:
+	int body_0052a2b5(int a1);
+
+	char	pad00[0xd8];
+	int	m_d8[1];
+	char	paddc[0x128 - 0xdc];
+	int	m_128;
+};
+
+inline int fn_0052a2b5_owner::body_0052a2b5(int a1)
+{
+	return a1 >= m_128 ? m_d8[0] : m_d8[a1];
+}
+
+#include "unsorted/C_0060e11e.h"
+
+// FUNCTION: STARFLEETOP 0x0052a2b5
+C_0052a2b5 *C_0060e11e::fn_0052a2b5(int team)
+{
+	return (C_0052a2b5 *)((fn_0052a2b5_owner *)this)->body_0052a2b5(team);
+}
+
+// HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x0052a574 is its range erase).
+class fn_0052a2d3_elem
+{
+public:
+	int	m_0;
+	bool operator<( const fn_0052a2d3_elem & other ) const { return m_0 < other.m_0; }
+};
+
+// FUNCTION: STARFLEETOP 0x0052a2d3
+template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::~_Tree()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+// HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x0052a64a is its range erase).
+class fn_0052a30b_elem
+{
+public:
+	int	m_0;
+	bool operator<( const fn_0052a30b_elem & other ) const { return m_0 < other.m_0; }
+};
+
+// FUNCTION: STARFLEETOP 0x0052a30b
+template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::~_Tree()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+// HYPOTHESIS: the element type is not known; a stand-in of 0x2c bytes with an out-of-line destructor (0x0052ad19) stands for it.
+class fn_0052a343_elem
+{
+public:
+	fn_0052a343_elem( const fn_0052a343_elem & other );
+	~fn_0052a343_elem();
+	fn_0052a343_elem & operator=( const fn_0052a343_elem & other );
+	bool operator<( const fn_0052a343_elem & other ) const;
+	bool operator==( const fn_0052a343_elem & other ) const;
+
+	char	pad00[0x2c];
+};
+
+// FUNCTION: STARFLEETOP 0x0052a343
+template<> std::vector<fn_0052a343_elem>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0052a376
+template<> std::vector<fn_0052a343_elem> & std::vector<fn_0052a343_elem>::operator=( const std::vector<fn_0052a343_elem> & _X )
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		iterator _S = copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const_iterator _S = _X.begin() + size();
+		copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = allocator.allocate( _X.size(), (void *)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
+}
+
+template class std::vector<fn_0052a343_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
+
+template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
+template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0052a550_owner
+{
+public:
+	int fn_0052a550(int a1, int a2);
+	int fn_0052a93d(int, int);
+	int fn_0052a720(int, int, int);
+
+	char	pad00[0x4];
+	int	m_4;
+	int	m_8;
+};
+
+// FUNCTION: STARFLEETOP 0x0052a550
+int fn_0052a550_owner::fn_0052a550(int a1, int a2)
+{
+	fn_0052a93d(m_4, m_8);
+	return fn_0052a720(m_4, a1, a2);
+}

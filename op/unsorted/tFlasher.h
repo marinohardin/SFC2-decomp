@@ -15,9 +15,9 @@ class tFlasher
 public:
 	tFlasher()
 	{
+		field_9 = 1;
 		field_8 = 0;
 		field_a = 0;
-		field_9 = 1;
 		field_10 = 0.0;
 	}
 	// 0x004c4513 is an out-of-line copy; the derived destructors (0x004c9f9e) store the vftable

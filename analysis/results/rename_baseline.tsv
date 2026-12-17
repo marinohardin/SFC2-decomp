@@ -207,3 +207,12 @@ address	base symbol	new symbol
 0x0042fc40	?vfunction18@t3DVisual_Model@@QAEXXZ	?vfunction18@t3DVisual_Model@@UAEXXZ
 0x0042fc48	?vfunction19@t3DVisual_Model@@QAEHXZ	?vfunction19@t3DVisual_Model@@UAEHXZ
 0x004d69e1	?vfunction48@tRepairBtn@@QAEXH@Z	?vfunction48@tRepairBtn@@UAEXH@Z
+0x00520ab2	??0tAIUnitData@@QAE@HHHMMD@Z	??0Entry@tAIUnitData@@QAE@HHHMMD@Z
+0x00520b1a	??0tAIUnitData@@QAE@XZ	??0Entry@tAIUnitData@@QAE@XZ
+0x00520cba	?fn_00520cba@tAIUnitDataList@@QAEHHHMD@Z	?fn_00520cba@tAIUnitData@@QAEHHHMD@Z
+0x00520d38	?fn_00520d38@tAIUnitDataList@@QAEPAVtAIUnitData@@H@Z	?fn_00520d38@tAIUnitData@@QAEPAVEntry@1@H@Z
+0x00520d69	?fn_00520d69@tAIUnitDataList@@QAEXHH@Z	?fn_00520d69@tAIUnitData@@QAEXHH@Z
+0x00520dad	?fn_00520dad@tAIUnitDataList@@QAEXHHHH@Z	?fn_00520dad@tAIUnitData@@QAEXHHHH@Z
+0x00520e30	?fn_00520e30@tAIUnitDataList@@QAEXXZ	?fn_00520e30@tAIUnitData@@QAEXXZ
+0x00520e5d	?fn_00520e5d@tAIUnitDataList@@QAEDXZ	?fn_00520e5d@tAIUnitData@@QAEDXZ
+0x0052238b	??0tList@tAIUnitDataList@@QAE@XZ	??0tList@tAIUnitData@@QAE@XZ

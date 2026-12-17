@@ -7,8 +7,9 @@ void nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::StreamIn( nDa
 	fn_0055ca94( input, field_10 );
 }
 
-// 0x00573443. Its definition is what makes this unit emit the class's vtable and implicit
+// The constructor's definition is what makes this unit emit the class's vtable and implicit
 // destructor.
+// FUNCTION: STARFLEETOP 0x00573443
 nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::tGetNewsResponse()
 	: nSwitch::tResponse( 0 )
 {

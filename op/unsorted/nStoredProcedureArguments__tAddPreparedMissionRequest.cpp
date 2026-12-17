@@ -4,6 +4,13 @@
 
 using namespace nStoredProcedureArguments;
 
+// FUNCTION: STARFLEETOP 0x0054f86a
+tAddPreparedMissionRequest::tAddPreparedMissionRequest() :
+	fFlag( false )
+{
+	fObjectVersion = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0054fa29
 void tAddPreparedMissionRequest::StreamOut( nDataStore::tOutput& output ) const
 {

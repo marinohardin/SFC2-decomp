@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004A0000.cpp
-// Functions: 0x004a0355 to 0x004a039a, 4 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	fn_004A0000.cpp: functions of page 0x004a0000 with no unit or class evidence.
+// Evidence:  page (original file unknown)
+
+#include "unsorted/tListMember.h"
+
+// The body is shared through COMDAT folding with other classes' setters of the word at +8.
+// FUNCTION: STARFLEETOP 0x004a037a
+void tListMember::vfunction7(tListMember *aMember)
+{
+    mNext = aMember;
+}

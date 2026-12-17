@@ -67,11 +67,11 @@ public:
     char m_00[0x184];
     int m_184;
 };
-class C_0060e11e
-{
-public:
-    C_0052a2b5 *fn_0052a2b5(int team);
-};
+#include "unsorted/C_0060e11e.h"
+// The declaration that stood here is in C_0060e11e.h, shared with the unit that
+// defines its function; the blank lines keep this unit's line numbers.
+
+
 C_0060e11e *fn_0060e11e();
 
 #include "unsorted/fn_004D3143.h"

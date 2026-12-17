@@ -20,6 +20,8 @@ void fn_004aa0ed( tID id, long n );
 // HYPOTHESIS: a member of the ship system class that slot 0x138 of the object at 0xad4 returns;
 // no class is recorded for 0x0043d1b6, so it is declared free, taking the object in ecx.
 void __fastcall fn_0043d1b6( tObject_0044715d_system *system );
+// HYPOTHESIS: declared like 0x0043d1b6; 0x004aa3f3 passes the same object in ecx and uses no result.
+void __fastcall fn_0043d192( tObject_0044715d_system *system );
 
 class tShuttleConversionBase
 {

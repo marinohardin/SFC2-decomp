@@ -132,13 +132,16 @@ class tClassTrackingInfo
 		// HYPOTHESIS: returns a count, from mRemoveHandle (0x00662dc0) subtracting it.
 		virtual		long	vfunction2	( void );
 		virtual		void	mSetAvailable	( void );
-		// HYPOTHESIS: a truth value, from mAreWeAllowedToPlay (0x00661fa0) comparing it with 1.
-		virtual		unsigned char	vfunction4	( void );
+		// HYPOTHESIS: a truth value, from mAreWeAllowedToPlay (0x00661fa0) comparing it with 1;
+		// bool, from the bare sete of 0x0043599f.
+		virtual		bool	vfunction4	( void );
 		virtual		long	mFadeToStop	( void );
 		virtual		unsigned char	mAreWeValid	( void );
 
 		// HYPOTHESIS: inline, from mClose (0x00662540) storing the vtable before operator delete.
 		~tClassTrackingInfo( void ) {}
+
+		tClassTrackingInfo( void );
 
 		unsigned long	f04;
 		unsigned long	f08;

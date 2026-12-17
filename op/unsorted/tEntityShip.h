@@ -42,6 +42,8 @@ public:
 	// HYPOTHESIS: slot 62 (0x004547a9) calls 0x00454eca on this with no argument; the symbol
 	// table's name for the address is a tNetMsg_kTractorChangeMessage destructor.
 	void fn_00454eca();
+	// Slot 73's override (0x004d97e4): returns its first float (fld [esp+4]; ret 8).
+	virtual float vfunction74(float param_1, float param_2);
 
 	// tRepairableShipSystem ends at 0x7c and is aligned to 8, so this class starts at 0x80.
 	char pad80[0x84 - 0x80];

@@ -1,8 +1,33 @@
 #include "unsorted/tScrollText_Base.h"
 #include "Tiger/tstring.h"
 #include "Tiger/tstringtag.h"
+#include "Tiger/tFormatStr.h"
 #include <stdio.h>
 #include <string.h>
+
+// FUNCTION: STARFLEETOP 0x0050afe1
+void tScrollText_Base::vfunction4( tFormatStr* format, char* tag, long param_3, float delay )
+{
+	if ( delay > 0.0f && !vfunction13( delay, tag, -1 ) )
+		return;
+
+	tString text;
+	tStringTag stringTag( tag );
+	format->mGenFormattedStr( text, stringTag.mGetString() );
+	vfunction8( text.mWideStr(), param_3 );
+}
+
+// FUNCTION: STARFLEETOP 0x0050b07d
+void tScrollText_Base::vfunction3( tFormatStr* format, char* group, long index, long param_4, float delay )
+{
+	if ( delay > 0.0f && !vfunction13( delay, group, index ) )
+		return;
+
+	tString text;
+	tStringGroupTag groupTag( group );
+	format->mGenFormattedStr( text, groupTag.mGetString( index ) );
+	vfunction8( text.mWideStr(), param_4 );
+}
 
 // FUNCTION: STARFLEETOP 0x0050b11d
 void tScrollText_Base::vfunction6( char* tag, long param_2, float delay )

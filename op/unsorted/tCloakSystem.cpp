@@ -469,3 +469,9 @@ float tCloakSystem::vfunction76(float param_1, int param_2)
     }
     return param_1;
 }
+
+// FUNCTION: STARFLEETOP 0x0043a4a0
+int tCloakSystem::vfunction101()
+{
+    return field_84;
+}

@@ -11,6 +11,20 @@
 struct tNetMsg_kSetItemInStores: public tNetMsg
 {
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+	// HYPOTHESIS: the symbol table calls 0x00442079 the destructor, but it takes three arguments;
+	// like tNetMsg_kAddItemToStores::fn_00441ff0 it runs locally or sends the message on.
+	void fn_00442079( int a, int b, int c );
+	// HYPOTHESIS: three ints; only the third is written by fn_00442a2d.
+	struct Data
+	{
+		long field_0x0;
+		long field_0x4;
+		long field_0x8;
+	};
+	void fn_0044282e( long a, long b, Data *data, int c );
+	void fn_004428a8( Data *data, int b );
+	// HYPOTHESIS: the local path of fn_00442079, as fn_004429a1 is of tNetMsg_kAddItemToStores::fn_00441ff0.
+	void fn_00442a2d( long a, long b, long c );
 
 	int field_0x4;
 	int field_0x8;

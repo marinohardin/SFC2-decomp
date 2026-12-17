@@ -6,8 +6,11 @@
 #include "unsorted/tEntity.h"
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/tDroneRack.h"
+#include "unsorted/tAICaptain.h"
+#include "unsorted/tEntityMgr.h"
 
 extern long g_0083bb28;
+extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: what fn_0051b071_Object returns by index; only slot 8 (offset 0x1c), which returns
 // the value compared, is known.
@@ -218,4 +221,13 @@ bool fn_0051b112(tObject_0042496f *aShip)
 			return true;
 	}
 	return false;
+}
+
+// HYPOTHESIS: says whether the ship can use the officer, by what slot 89 (offset 0x160) of its
+// 0xad4 object returns.
+// FUNCTION: STARFLEETOP 0x0051b152
+bool tAIShuttleOfficer::vfunction3()
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+	return ship && ship->field_0xad4 && ship->field_0xad4->vfunction89();
 }

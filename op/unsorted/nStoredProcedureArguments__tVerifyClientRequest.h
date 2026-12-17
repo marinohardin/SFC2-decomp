@@ -1,9 +1,8 @@
 //	nStoredProcedureArguments__tVerifyClientRequest.h
 //
 //	The verify client request (RTTI; vftable 0x007b1e9c) and its response (vftable
-//	0x007b4834). Only the response's members are declared: the request's constructors
-//	0x0055f96f and 0x0055f9fe are not yet read, and its StreamOut 0x0055fc09 and StreamIn
-//	0x0055fc53 show members at +0x14, +0x260, +0x270 and +0x368 whose types are not known.
+//	0x007b4834). The request's constructors 0x0055f96f and 0x0055f9fe are not yet read; its
+//	members are declared from its StreamOut 0x0055fc09.
 //
 #if !defined( nStoredProcedureArguments__tVerifyClientRequest_h )
 #define nStoredProcedureArguments__tVerifyClientRequest_h
@@ -12,11 +11,27 @@
 
 #include "Common/DateAndTime.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/tVerification.h"
+#include "unsorted/tClientCharacter.h"
 
 namespace nStoredProcedureArguments
 {
-	class tVerifyClientRequest
+	class tVerifyClientRequest : public nSwitch::tRequestWithResponse
 	{
+	public:
+		virtual ~tVerifyClientRequest();
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void vfunction3( nDataStore::tInput& input );
+
+	protected:
+		// HYPOTHESIS: the types of m18 and m44c, from their sizes (0x424 and 0xf8, the distances
+		// between the members StreamOut 0x0055fc09 streams); the names are not recovered.
+		tVerification m18;
+		std::string m43c;
+		tClientCharacter m44c;
+		std::string m544;
+
 	public:
 		class tVerifyClientRequestResponse : public tDateAndTime
 		{

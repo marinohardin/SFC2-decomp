@@ -25,4 +25,35 @@ void tCamera_TopDownAutoZoom::vfunction4( float arg1 )
 		field_10 += arg1;
 }
 
+// FUNCTION: STARFLEETOP 0x004ae39a
+void tCamera_TopDownAutoZoom::vfunction6( float arg1 )
+{
+	if( field_04 == 1 )
+		return;
+
+	if( field_14 >= 50.0f && field_14 < 100.0f )
+		arg1 *= 2.0f;
+	else if( field_14 >= 100.0f && field_14 < 300.0f )
+		arg1 *= 4.0f;
+	else if( field_14 >= 300.0f && field_14 < 600.0f )
+		arg1 *= 8.0f;
+	if( field_14 >= 600.0f )
+		arg1 *= 16.0f;
+
+	float zoom = field_14 + arg1;
+	if( arg1 > 0.0f )
+	{
+		if( zoom > 8050.0f )
+			zoom = 8050.0f;
+	}
+	else if( arg1 < 0.0f )
+	{
+		if( zoom < 10.0f )
+			zoom = 10.0f;
+		if( field_18 && zoom < field_1c )
+			zoom = field_1c;
+	}
+	field_14 = zoom;
+}
+
 }

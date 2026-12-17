@@ -18,8 +18,12 @@
 class tDataFactory : public tGFSection
 {
 public:
-	tDataFactory();
+	// HYPOTHESIS: the parameter's type; the constructor only hands its 4 bytes to 0x005b52db.
+	tDataFactory( const char* param_1 );
 	virtual ~tDataFactory();
+
+	// HYPOTHESIS: a member (called on this), not named by any symbol.
+	void fn_005b52db( const char* param_1 );
 
 	virtual void ReadStream( std::istream* stream );									// slot 4
 	virtual void WriteStream( std::ostream* stream, std::string prefix );				// slot 5

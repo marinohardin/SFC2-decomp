@@ -56,6 +56,11 @@ class nStoredProcedureArguments::tRequestChangeHexAttribute : public nDataStore:
 		// pointer; the copy is the implicit copy constructor, inlined.
 		tPlayLoad fn_0054ecce() const;
 
+		// 0x0054ed07: the same for the hex point at +0x2c, through tHexPoint's copy
+		// constructor (0x005b6973).
+		// HYPOTHESIS: a member of the request, from its use of +0x2c.
+		tHexPoint fn_0054ed07() const;
+
 	protected:
 		long field_0c;
 		long field_10;

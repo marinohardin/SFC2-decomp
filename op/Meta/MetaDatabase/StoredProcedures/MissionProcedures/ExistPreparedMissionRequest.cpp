@@ -1,5 +1,6 @@
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in fn_0042A000.cpp (0x0042a31c)
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Exceptions/Validate.h"
 
@@ -11,19 +12,25 @@
 // empty lines keep the line numbers.
 using namespace nStoredProcedureArguments;
 
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x00550811
+nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionRequest()
+{
+	fObjectVersion = 0;
+}
+// FUNCTION: STARFLEETOP 0x00550868 ??1tExistPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0055089d
 nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID id, bool flag )
 	: tRequestWithResponse( replyAddress, param_2 ), fKey( id ), fFlag( flag )
 {
 	fObjectVersion = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00550923
+void nStoredProcedureArguments::tExistPreparedMissionRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+	output << fKey << fFlag;
 }
 
 // FUNCTION: STARFLEETOP 0x0055095b

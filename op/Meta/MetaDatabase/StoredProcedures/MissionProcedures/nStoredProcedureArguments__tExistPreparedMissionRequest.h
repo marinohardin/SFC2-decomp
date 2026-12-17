@@ -25,7 +25,7 @@ public:
 	// 0x0055089d takes the key as a tID by value (destroyed through ~tID at the end, ret 0x1c)
 	// and copies it into +0x18 inline, then stores the last argument's byte at +0x28.
 	tExistPreparedMissionRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID id, bool flag );
-	virtual ~tExistPreparedMissionRequest();
+	// No destructor is declared: 0x00550868 stores no vftable, so it is the implicit one.
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void vfunction3( nDataStore::tInput& input );
 	// The constructor 0x0055089d copy-constructs this member from a tID argument.

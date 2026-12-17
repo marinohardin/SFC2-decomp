@@ -1,19 +1,19 @@
 //	tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen.
 // Evidence:  class (RTTI; original file unknown)
 
-#include "unsorted/tGameState.h"
+#include "unsorted/tState_SingleCampaignScreen.h"
 
-namespace tState_Namespace_SingleCampaignScreen
-{
+// The class is declared in tState_SingleCampaignScreen.h, which unsorted/fn_0047D000.cpp also
+// includes to define the state's global. The lines below are kept blank so that the
+// functions of this unit keep their line numbers.
 
-// HYPOTHESIS: derived from tGameState like the other states. Only the slot needed here is declared.
-class tState_SingleCampaignScreen : public tGameState
-{
-public:
-	virtual char *vfunction13();
-};
 
-}
+
+
+
+
+
+
 
 // HYPOTHESIS: the pointer at 0x0084a0f0 is this state's name, returned as the other states do.
 extern char *g_0084a0f0;

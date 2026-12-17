@@ -1,6 +1,19 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tAddPreparedMissionRequest__tAddPreparedMissionResponse.cpp
-// Functions: 0x0054f7dd to 0x0054f835, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	nStoredProcedureArguments__tAddPreparedMissionRequest__tAddPreparedMissionResponse.cpp
+//
+//	The response to the request that adds a character's prepared missions.
+//
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/AddPreparedMissionRequest.h"
+
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x0054f7dd
+tAddPreparedMissionRequest::tAddPreparedMissionResponse::tAddPreparedMissionResponse( int32 param_1 ) :
+	nSwitch::tResponse( param_1 )
+{
+}
+
+// 0x0054f835 is the class's implicit destructor: the original stores no vtable in it, so the
+// original declares none and it has no source line of its own.
+
+};

@@ -7,6 +7,16 @@
 // HYPOTHESIS: 0x00716040 writes an address to a stream, like an operator<<; not recovered.
 std::ostream& __cdecl fn_00716040( std::ostream& stream, int32u* address );
 
+// FUNCTION: STARFLEETOP 0x005d4ac6
+tServerWatchdog::tServerWatchdog( const std::string& text, const nSwitch::tUniqueName& name )
+	: nSwitch::tCreateHandler( name ),
+	  field_34( text ),
+	  field_44( name )
+{
+	// HYPOTHESIS: the same pointer at +0x74 that vfunction5 reads.
+	*(nSwitch::tDataHandler**)( (char*)this + 0x74 ) = NULL;
+}
+
 // FUNCTION: STARFLEETOP 0x005d4b34
 // FUNCTION: STARFLEETOP 0x005d4b50
 tServerWatchdog::~tServerWatchdog()

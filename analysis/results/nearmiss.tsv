@@ -54,6 +54,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00426d48	FUN_00426d48	unsorted/fn_00426000.cpp	structural	95.000	3	0	
 0x00427145	FUN_00427145	unsorted/fn_00427000.cpp	structural	78.182	4	0	
 0x00427fb2	tOfficerList::tOfficerList	unsorted/fn_00427382.cpp	structural	56.514	31	0	
+0x00428096	tOfficerList::~tOfficerList	unsorted/fn_00427382.cpp	structural	24.977	42	0	
 0x004282c7	tTransporterHoldItem::tTransporterHoldItem	unsorted/tTransporterHoldItem.cpp	structural	70.118	10	0	
 0x00429d06	FUN_00429d06	unsorted/tClientCharacter.cpp	reference-only	99.969	1	3	unnamed: no symbol yet at 0x006fd600
 0x00429f0d	tClientCharacter::vfunction2	unsorted/tClientCharacter.cpp	structural	1.066	421	0	
@@ -88,6 +89,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0044cdbc	tShipSystemsExt::vfunction130	unsorted/fn_0044C000.cpp	structural	81.083	9	0	
 0x0044e844	tShuttleBaySystem::~tShuttleBaySystem	unsorted/tShuttleBaySystem.cpp	reference-only	99.957	1	1	unnamed: no symbol yet at 0x005f762d
 0x0044ea7e	FUN_0044ea7e	unsorted/tShuttleBaySystem.cpp	structural	79.815	44	0	
+0x0045120b	tStoresState::tItemRates::tItemRates	unsorted/tStoresState__tItemRates.cpp	order	95.833	2	0	
 0x00451f47	tStoresState::~tStoresState	unsorted/tStoresState.cpp	reference-only	99.875	1	1	unnamed: no symbol yet at 0x005f762d
 0x00453471	tIndividualShipSystem::~tIndividualShipSystem	unsorted/tIndividualShipSystem.cpp	structural	83.077	6	0	
 0x00454291	tIndividualShipSystemList::vfunction32	unsorted/tIndividualShipSystemList.cpp	structural	99.333	2	0	
@@ -122,6 +124,8 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004a836b	FUN_004a836b	unsorted/tShadowBase.cpp	structural	53.273	81	0	
 0x004a884c	tShadowPlayer::vfunction28	unsorted/tShadowBase.cpp	registers	99.444	4	0	
 0x004a943b	tShadowTarget::tShadowTarget	unsorted/tShadowBase.cpp	structural	65.015	65	0	
+0x004aa524	tShuttleConvertToScatterPack::vfunction4	unsorted/tShuttleConvertToScatterPack.cpp	structural	84.026	16	0	
+0x004aa60f	tShuttleConvertToScatterPack::vfunction5	unsorted/tShuttleConvertToScatterPack.cpp	structural	62.981	33	0	
 0x004ab70a	tState_Namespace_Tactical::tState_Tactical::vfunction4	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	structural	21.696	468	0	
 0x004b0e1b	FUN_004b0e1b	unsorted/tMyHud3D.cpp	structural	73.915	111	0	
 0x004b2fe6	FUN_004b2fe6	unsorted/fn_004B2000.cpp	structural	23.065	65	0	
@@ -190,7 +194,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00520966	tAIData::tAIData	unsorted/fn_00520000.cpp	structural	22.857	12	0	
 0x005209bf	tAIData::vfunction3	unsorted/tAIData.cpp	structural	50.909	7	0	
 0x005209e1	tAIData::~tAIData	unsorted/fn_00520000.cpp	structural	1.301	75	0	
-0x00520b5e	FUN_00520b5e	unsorted/tAIUnitData.cpp	structural	96.364	2	0	
 0x00520ecf	FUN_00520ecf	unsorted/fn_00520ECF.cpp	structural	76.276	16	0	
 0x00521450	FUN_00521450	unsorted/fn_00521000.cpp	structural	70.060	58	0	
 0x00521bc8	FUN_00521bc8	unsorted/fn_00521000.cpp	structural	78.873	32	0	
@@ -207,7 +210,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00522a09	FUN_00522a09	unsorted/fn_00522679.cpp	order	92.462	8	0	
 0x00522da1	FUN_00522da1	unsorted/fn_00520AB2.cpp	structural	49.091	8	0	
 0x00522dc6	FUN_00522dc6	unsorted/fn_00522679.cpp	structural	93.714	3	0	
-0x00522e1b	FUN_00522e1b	unsorted/fn_00522679.cpp	structural	84.633	6	0	
 0x00522e86	FUN_00522e86	unsorted/fn_00522679.cpp	registers	98.922	10	0	
 0x0052315a	FUN_0052315a	unsorted/fn_00523000.cpp	structural	91.250	4	0	
 0x0052327e	FUN_0052327e	unsorted/fn_00523000.cpp	structural	48.702	69	0	
@@ -241,6 +243,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0054b40e	nStoredProcedureArguments::tEconomicStatusRequest::tEconomicStatusResponse::tEconomicStatusResponse	unsorted/nStoredProcedureArguments__tEconomicStatusRequest__tEconomicStatusResponse.cpp	structural	35.167	23	0	
 0x00552cab	nStoredProcedureArguments::tCreateAICharactersRequest::tCreateAICharactersResponse::vfunction2	unsorted/nStoredProcedureArguments__tCreateAICharactersRequest__tCreateAICharactersResponse.cpp	reference-only	99.583	1	1	
 0x005563dd	nStoredProcedureArguments::tBidRequest::tBidRequest	unsorted/nAsyncEconomyProcedures__tBidRequest.cpp	structural	21.463	138	0	
+0x0055773a	nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsRequest	unsorted/nStoredProcedureArguments__tScrapShipsRequest.cpp	structural	82.172	9	0	
 0x005585a1	FUN_005585a1	unsorted/fn_00558000.cpp	reference-only	99.643	1	1	unnamed: no symbol yet at 0x005585ce
 0x00559e7f	nStoredProcedureArguments::tSellShipRequest::tSellShipRequest	unsorted/nStoredProcedureArguments__tSellShipRequest.cpp	structural	26.503	146	0	
 0x0055aa5a	nStoredProcedureArguments::tStoreShipsRequest::~tStoreShipsRequest	unsorted/nStoredProcedureArguments__tStoreShipsRequest.cpp	structural	56.250	16	0	
@@ -460,6 +463,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00668970	tBasicSoundFileManager::mParseAllSoundsFile	Tiger/tsndmgr.cpp	structural	1.943	2499	0	
 0x0066c9b0	tSndZipInfoMgr::mInit	Tiger/tbasicsoundfilezip.cpp	structural	84.562	101	0	
 0x0066e6c0	tSoundMemoryBlockManager::mTestBlockIntegrity	Tiger/tSndMemMgr.cpp	registers	99.526	9	0	
+0x006711c0	tNotifier::~tNotifier	unsorted/tNotifier.cpp	structural	2.251	222	0	
 0x006757f0	FUN_006757f0	unsorted/tSurface.cpp	structural	90.251	68	0	
 0x00675fe0	FUN_00675fe0	unsorted/tCastMgr.cpp	structural	48.054	179	0	
 0x00676a30	FUN_00676a30	unsorted/tCastMgr.cpp	structural	14.963	1038	0	

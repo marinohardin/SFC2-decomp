@@ -15,6 +15,21 @@ void nStoredProcedureArguments::tTakeCensusRequest::StreamOut(nDataStore::tOutpu
 	output << (int16u)field_18 << (int16u)field_1a;
 }
 
+namespace nDataStore
+{
+
+// MATCH-ONLY: the SDK's header declares this operator inline; it is defined here so that the
+// original's out-of-line copy is emitted beside this caller.
+// FUNCTION: STARFLEETOP 0x0054ef79
+tOutput& tOutput::operator<<(int16u value)
+{
+	Write((const byte*)&value, sizeof(value));
+
+	return *this;
+}
+
+}
+
 // FUNCTION: STARFLEETOP 0x0054ef9a
 void nStoredProcedureArguments::tTakeCensusRequest::StreamIn(nDataStore::tInput& input)
 {

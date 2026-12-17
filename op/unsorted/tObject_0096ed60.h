@@ -47,6 +47,8 @@ public:
 	int fn_0052ce39();
 	int fn_0052ce40();
 	int fn_0052ce67(int entry);
+	// HYPOTHESIS: 0x00522e1b loads this object into ecx before the call; the code returns ret 8.
+	int fn_0052dab9(int param_1, int param_2);
 };
 
 extern tObject_0096ed60 gObject_0096ed60;

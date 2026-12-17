@@ -10,6 +10,12 @@ nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad nStoredProcedur
 	return field_14;
 }
 
+// FUNCTION: STARFLEETOP 0x0054ed07
+tHexPoint nStoredProcedureArguments::tRequestChangeHexAttribute::fn_0054ed07() const
+{
+	return field_2c;
+}
+
 // HYPOTHESIS: the constructor takes no argument and starts the stream version at 0; the
 // last member's initial value -2 is read from the bytes.
 // FUNCTION: STARFLEETOP 0x0054ed22

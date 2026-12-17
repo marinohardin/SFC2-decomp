@@ -9,6 +9,21 @@
 #define nAsyncMapProcedures__tUpdatePoliticalTensionMatrix_h
 
 #include "Switch/AsyncProcedure.h"
+#include "unsorted/nSwitch__tRequestWithResponse.h"
+
+namespace nStoredProcedureArguments
+{
+	// Name from the exe's RTTI. Only the destructor the procedure calls (0x0054e3fa) is declared.
+	// HYPOTHESIS: the base, as the other requests with a nested response have it.
+	class tUpdatePoliticalTensionMatrixRequest : public nSwitch::tRequestWithResponse
+	{
+	public:
+		virtual ~tUpdatePoliticalTensionMatrixRequest();
+
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+	};
+};
 
 namespace nAsyncMapProcedures { class tUpdatePoliticalTensionMatrix; }
 
@@ -17,9 +32,12 @@ class nAsyncMapProcedures::tUpdatePoliticalTensionMatrix : public nSwitch::tAsyn
 {
 public:
 	virtual ~tUpdatePoliticalTensionMatrix();
-};
 
-// HYPOTHESIS: the size; no member of the procedure's own is recovered.
-typedef char nAsyncMapProcedures_tUpdatePoliticalTensionMatrix_size_is_0x44[ sizeof( nAsyncMapProcedures::tUpdatePoliticalTensionMatrix ) == 0x44 ? 1 : -1 ];
+protected:
+	// HYPOTHESIS: member names are not recovered; the smart pointer's type follows the other
+	// procedures' (its tRefCount sits at +0xc).
+	tSmartPtr<tObject_005d3679> field_44;
+	nStoredProcedureArguments::tUpdatePoliticalTensionMatrixRequest field_48;
+};
 
 #endif

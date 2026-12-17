@@ -2,7 +2,7 @@
 #define T3DVISUAL_H
 
 struct tPoint3;
-// HYPOTHESIS: the viewer class 0x0042fd3f is given, declared in unsorted/t3DVisual_Model.cpp.
+// HYPOTHESIS: the viewer class 0x0042fd3f is given, declared in unsorted/tViewer_0042fd3f.h.
 class tViewer_0042fd3f;
 
 // RTTI names t3DVisual (vtable 0x00798528, 27 slots). Slots +0x00 to +0x48 are declared;

@@ -6,6 +6,7 @@
 #pragma once
 
 #include "Common/Database/DatabaseObject.h"
+#include "unsorted/tIdiom.h"
 
 // The class and its base are the exe's RTTI (tNewsStory, nDatabase::tQuery<tNewsStory>,
 // nDatabase::tMemberEval<tNewsStory,nDatabase::tID const&,...>). Its own members are not known yet.
@@ -46,8 +47,13 @@ public:
 	class fn_0040651e_type* fn_00547450( int ascii ) const;
 
 	// HYPOTHESIS: the record is 0x80 bytes (0x0056ffe3 steps back one element by 0x80). The
-	// members are not recovered.
-	char fPad_48[0x68 - 0x48];
+	// other members are not recovered.
+	char fPad_48;
+	// HYPOTHESIS: the two bytes 0x00547448 and 0x0054744c return.
+	char fField49;
+	char fField4a;
+	// The text 0x00547450 selects a language from (it calls tIdiom's selector on +0x4c).
+	tIdiom fIdiom;
 	// HYPOTHESIS: the story's time, an embedded detail time at +0x68 (0x0054745f copies it out).
 	tDetailTime fDetailTime;
 	char fPad_7c[0x80 - 0x7c];

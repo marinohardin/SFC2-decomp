@@ -30,3 +30,57 @@ void tGetChatChannelsRequest::tResponse::StreamIn( nDataStore::tInput& input )
 }
 
 };
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0055d28d_objm10
+{
+public:
+	int fn_0055d344(int);
+};
+
+class fn_0055d28d_owner
+{
+public:
+	int fn_0055d28d(int a1);
+
+	char	pad00[0x10];
+	fn_0055d28d_objm10	m_10;
+};
+
+// FUNCTION: STARFLEETOP 0x0055d28d
+int fn_0055d28d_owner::fn_0055d28d(int a1)
+{
+	return m_10.fn_0055d344(a1);
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0055d29c_owner
+{
+public:
+	void fn_0055d29c(const std::string & a1);
+
+	char	pad00[0x20];
+	std::string	m_20;
+};
+
+// FUNCTION: STARFLEETOP 0x0055d29c
+void fn_0055d29c_owner::fn_0055d29c(const std::string & a1)
+{
+	m_20 = a1;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0055d2b3_owner
+{
+public:
+	int * fn_0055d2b3();
+
+	char	pad00[0x20];
+	int	m_20;
+};
+
+// FUNCTION: STARFLEETOP 0x0055d2b3
+int * fn_0055d2b3_owner::fn_0055d2b3()
+{
+	return &m_20;
+}

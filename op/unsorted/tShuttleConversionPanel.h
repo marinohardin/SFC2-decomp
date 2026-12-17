@@ -14,6 +14,8 @@ public:
 	virtual void vfunction2();
 	virtual void vfunction4();
 	void fn_0048e20c();
+	void fn_0048edb8();
+	void fn_0048edf6();
 
 	// HYPOTHESIS: member types; only the offsets and widths are shown by the constructor.
 	int m_08;

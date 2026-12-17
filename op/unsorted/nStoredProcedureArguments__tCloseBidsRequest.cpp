@@ -1,6 +1,10 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tCloseBidsRequest.cpp
-// Functions: 0x00556710 to 0x00556722, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	nStoredProcedureArguments__tCloseBidsRequest.cpp
+//
+//	Unit of nStoredProcedureArguments::tCloseBidsRequest; the original file is not known.
+
+#include "Meta/Servers/Economy/AsyncEconomyProcedures/nStoredProcedureArguments__tCloseBidsRequest.h"
+
+// FUNCTION: STARFLEETOP 0x00556710
+nStoredProcedureArguments::tCloseBidsRequest::tCloseBidsRequest()
+{
+}

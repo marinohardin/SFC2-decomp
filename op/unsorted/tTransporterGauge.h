@@ -25,8 +25,9 @@ public:
 	float field_17c;	// HYPOTHESIS: a scale; 0x004c4a6e multiplies by it
 	float field_180;	// HYPOTHESIS: the maximum
 	float field_184;	// HYPOTHESIS: the value
-	// HYPOTHESIS: the image drawn; the constructor clears it and 0x004c4a6e passes it on.
-	int field_188;
+	// HYPOTHESIS: the image drawn; the constructor clears it and 0x004c4a6e passes it to
+	// tSurface::fn_00675280 as its image.
+	c_tScrollBar_FieldA8 *field_188;
 };
 
 typedef char tTransporterGauge_size_is_0x18c[ sizeof( tTransporterGauge ) == 0x18c ? 1 : -1 ];

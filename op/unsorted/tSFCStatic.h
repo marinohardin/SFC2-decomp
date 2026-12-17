@@ -15,10 +15,22 @@ class tSFCStatic : public tVisStateObject, public tVisNotifiee
 {
 public:
 	virtual ~tSFCStatic();
+	// 0x004cc212: tObjBase's slot 7, the draw inside the area given.
+	virtual void vfunction8( const tRect *area );
 	// HYPOTHESIS: vfunction24 sets the static's text, as 0x004c3a36 calls it.
 	virtual void vfunction22();
 	virtual void *vfunction23();
 	virtual void vfunction24(const tString &s);
+	// HYPOTHESIS: slots 37 to 42 (+0x90 to +0xa4); declared so that slot 43 (+0xa8) has its place.
+	// tVisObject declares vfunction37 non-virtual; its vftable holds it at slot 37.
+	virtual void vfunction37( tAsset *asset );
+	virtual void vfunction38();
+	virtual void vfunction39();
+	virtual void vfunction40();
+	virtual void vfunction41();
+	virtual void vfunction42();
+	// HYPOTHESIS: returns the static's text: tHKEntry's notification (0x004cccba) hands it to slot 24.
+	virtual tString vfunction43();
 
 	// +0x70: the tVisNotifiee part.
 	void *field_a0;	// HYPOTHESIS: a block the destructor frees

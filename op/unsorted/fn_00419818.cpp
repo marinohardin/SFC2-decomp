@@ -91,3 +91,19 @@ void fn_00419a83_Object::fn_00419a83(tPoint3 aPoint)
 {
 	field_137 = aPoint;
 }
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_00419be0_owner
+{
+public:
+	int fn_00419be0();
+
+	char	pad00[0xa08];
+	int	m_a08;
+};
+
+// FUNCTION: STARFLEETOP 0x00419be0
+int fn_00419be0_owner::fn_00419be0()
+{
+	return m_a08;
+}

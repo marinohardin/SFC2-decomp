@@ -1,6 +1,125 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00483000.cpp
 // Functions: 0x0048301f to 0x00483dd4, 21 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <set>
+#include <vector>
+#include "unsorted/tShip.h"
+#include <map>
+#include "Tiger/tstring.h"
+#include "unsorted/tActionBase.h"
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_004832a6_owner
+{
+public:
+	void fn_004832a6(char a1);
+
+	char	pad00[0x1944];
+	char	m_1944;
+};
+
+// FUNCTION: STARFLEETOP 0x004832a6
+void fn_004832a6_owner::fn_004832a6(char a1)
+{
+	m_1944 = a1;
+}
+
+// HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x00450b29 is its range erase).
+class fn_004832b3_elem
+{
+public:
+	int	m_0;
+	bool operator<( const fn_004832b3_elem & other ) const { return m_0 < other.m_0; }
+};
+
+// FUNCTION: STARFLEETOP 0x004832b3
+template<> std::_Tree<fn_004832b3_elem, fn_004832b3_elem, std::set<fn_004832b3_elem>::_Kfn, std::less<fn_004832b3_elem>, std::allocator<fn_004832b3_elem> >::~_Tree()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+template class std::set<fn_004832b3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
+// FUNCTION: STARFLEETOP 0x004832eb
+template<> tEventAction * & std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::operator[]( const tString & _Kv )
+{
+	iterator _P = insert( value_type( _Kv, (tEventAction *)0 ) ).first;
+	return ( *_P ).second;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+tEventAction * fn_004832eb_use( std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > > * actions, const tString & name )
+{
+	return ( *actions )[ name ];
+}
+
+// FUNCTION: STARFLEETOP 0x0048333e
+template<> std::vector<tShip>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+void fn_0048333e_use( std::vector<tShip> * ships )
+{
+	ships->~vector();
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_00483376_owner
+{
+public:
+	int fn_00483376(int a1);
+	int fn_0048350d(int, int, int);
+
+	char	pad00[0x8];
+	int	m_8;
+};
+
+// FUNCTION: STARFLEETOP 0x00483376
+int fn_00483376_owner::fn_00483376(int a1)
+{
+	return fn_0048350d(m_8, 1, a1);
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_00483387_owner
+{
+public:
+	int fn_00483387(int a1);
+	int fn_00483784(int, int, int);
+
+	char	pad00[0x8];
+	int	m_8;
+};
+
+// FUNCTION: STARFLEETOP 0x00483387
+int fn_00483387_owner::fn_00483387(int a1)
+{
+	return fn_00483784(m_8, 1, a1);
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_00483398_owner
+{
+public:
+	int fn_00483398(int a1);
+	int fn_004839ba(int, int, int);
+
+	char	pad00[0x8];
+	int	m_8;
+};
+
+// FUNCTION: STARFLEETOP 0x00483398
+int fn_00483398_owner::fn_00483398(int a1)
+{
+	return fn_004839ba(m_8, 1, a1);
+}

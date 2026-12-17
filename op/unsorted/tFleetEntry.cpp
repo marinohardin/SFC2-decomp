@@ -275,25 +275,25 @@ public:
 
 
 
-// HYPOTHESIS: the object fn_004274f4 of the object at 0x0090be60 returns for a fleet ID; the
-// fleet entry's buttons are forwarded to it.
-class tObject_004274f4
-{
-public:
-	void fn_005250f1(int param_1, int param_2);
-	void fn_005251af(int param_1, int param_2);
-	void fn_00525205(int param_1, int param_2);
-	// HYPOTHESIS: the number of the fleet's entries, as 0x004c2f74 places the entry by it.
-	unsigned short fn_00524fa9();
-	int fn_0052518f(int param_1);
-	int fn_005251e5(int param_1);
-	unsigned char fn_00525228(int param_1);
-	int fn_00525270(int param_1);
-	bool fn_005252a2(int param_1);
-	bool fn_00525236(int param_1);
-	void fn_0052524a(int param_1, int param_2);
-	void fn_00525290(int param_1, int param_2);
-};
+#include "unsorted/tObject_004274f4.h"
+// The declaration that stood here is in tObject_004274f4.h, shared with the unit that
+// defines its function; the blank lines keep this unit's line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/tObject_0090be60.h"
 
