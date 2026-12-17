@@ -19,6 +19,8 @@ public:
 	tMetaMapDesc( void** param_1, int32u param_2, bool param_3 );
 	// HYPOTHESIS: the member-wise copy at 0x0054cdba; written out so a unit can claim it.
 	tMetaMapDesc( const tMetaMapDesc& copy );
+	// 0x0054cec5: tDatabaseObject's assignment (0x006fa870), then m_48, m_4c and m_50.
+	tMetaMapDesc& operator=( const tMetaMapDesc& other );
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
