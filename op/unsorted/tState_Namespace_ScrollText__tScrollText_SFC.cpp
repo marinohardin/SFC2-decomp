@@ -38,20 +38,32 @@ bool tState_Namespace_ScrollText::tScrollText_SFC::fn_0050b48d()
 	if( !field_3c )
 	{
 		if( field_40 )
-			return true;
-		field_40 = fn_005380e3( "Arial8" );
-		if( !field_40 )
 		{
-			field_40 = fn_005380dd();
+			return true;
+		}
+		else
+		{
+			field_40 = fn_005380e3( "Arial8" );
+			if( !field_40 )
+			{
+				field_40 = fn_005380dd();
+				if( field_40 )
+					field_40->vfunction10();
+			}
 			if( field_40 )
-				field_40->vfunction10();
+			{
+				field_3c = false;
+				return true;
+			}
+			else
+			{
+				field_3c = true;
+				return false;
+			}
 		}
-		if( field_40 )
-		{
-			field_3c = false;
-			return true;
-		}
-		field_3c = true;
 	}
-	return false;
+	else
+	{
+		return false;
+	}
 }

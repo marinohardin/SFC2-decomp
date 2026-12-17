@@ -9003,7 +9003,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00538093	function	fn_00538093	tBitmapFontEx	?vfunction12@tBitmapFontEx@@UAEXXZ	claim		none
 0x00538098	function	fn_00538098		?fn_00538098@@YAPAVtBitmapFontEx@@PBD@Z	claim		none
 0x005380dd	function	fn_005380dd		?fn_005380dd@@YAPAVtBitmapFontEx@@XZ	add		none
-0x005380e3	function	fn_005380e3					none
+0x005380e3	function	fn_005380e3		?fn_005380e3@@YAPAVtBitmapFontEx@@PBD@Z	add		none
 0x005381a3	function	fn_005381a3		?fn_005381a3@@YAXHPAVtObjBase@@HHHHHHPAGHPAUtagRECT@@HH@Z	callers		none
 0x0053860e	function	fn_0053860e		?fn_0053860e@@YADH@Z	claim		none
 0x00538621	function	fn_00538621					none
