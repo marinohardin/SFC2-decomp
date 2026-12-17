@@ -10031,7 +10031,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00551064	function	nStoredProcedureArguments::tPushMatchedMission::scalar_deleting_destructor	nStoredProcedureArguments::tPushMatchedMission				fid
 0x00551080	function	nStoredProcedureArguments::tPushMatchedMission::~tPushMatchedMission	nStoredProcedureArguments::tPushMatchedMission				fid
 0x005510b5	function	nStoredProcedureArguments::tPushMatchedMission::tPushMatchedMission	nStoredProcedureArguments::tPushMatchedMission				rtti
-0x00551138	function	fn_00551138	nStoredProcedureArguments::tPushMatchedMission				vtable
+0x00551138	function	fn_00551138	nStoredProcedureArguments::tPushMatchedMission	?vfunction3@tPushMatchedMission@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00551189	function	nStoredProcedureArguments::tPushMatchedMission::tResponse::tResponse	nStoredProcedureArguments::tPushMatchedMission::tResponse	??0tResponse@tPushMatchedMission@nStoredProcedureArguments@@QAE@XZ	claim		claim
 0x005511ca	function	nStoredProcedureArguments::tPushMatchedMission::tResponse::scalar_deleting_destructor	nStoredProcedureArguments::tPushMatchedMission::tResponse	?scalar_deleting_destructor@tResponse@tPushMatchedMission@nStoredProcedureArguments@@QAEPAV123@E@Z	claim		claim
 0x005511e6	function	nStoredProcedureArguments::tPushMatchedMission::tResponse::~tResponse	nStoredProcedureArguments::tPushMatchedMission::tResponse	??1tResponse@tPushMatchedMission@nStoredProcedureArguments@@UAE@XZ	callers		rtti
