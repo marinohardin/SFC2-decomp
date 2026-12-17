@@ -13,6 +13,7 @@
 
 class tCloakSystem;
 class tSensorGroupSystem;
+class tSecurityOfficerSystem;
 
 // HYPOTHESIS: tTractorSystem (RTTI, vftable 0x0079e2a4, base tRepairableShipSystem) has no header
 // of its own yet; only the method the ship calls is declared, until one is written.
@@ -223,7 +224,10 @@ public:
 	// calls 0x004546f0, in tTractorSystem's range, on it.
 	virtual tTractorSystem *vfunction75();
 	virtual void vfunction76();
-	virtual void vfunction77(); virtual void vfunction78(); virtual void vfunction79();
+	// HYPOTHESIS: the ship's security officer system or 0; tHitNRunBtn::vfunction43 (0x004d6adb)
+	// calls 0x0043ca2b, in tSecurityOfficerSystem's range, on the result (+0x134).
+	virtual tSecurityOfficerSystem *vfunction77();
+	virtual void vfunction78(); virtual void vfunction79();
 	virtual void vfunction80(); virtual void vfunction81(); virtual void vfunction82();
 	// HYPOTHESIS: returns a system or 0; 0x00416944 calls 0x00437d8d on it.
 	virtual fn_00437d8d_Object *vfunction83();
