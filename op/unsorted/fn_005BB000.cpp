@@ -66,6 +66,23 @@ template<> long& std::map<int, long>::operator[]( const int& _Kv )
 	return ( ( *_P ).second );
 }
 
+// HYPOTHESIS: the owner is unknown; it is a map of 4-byte types, or holds one at +0x0, and this
+// member has the body of the map's operator[] with the insert left out of line.
+class fn_005bbfb1_owner
+{
+public:
+	long& fn_005bbfb1( const int& key );
+
+	std::map<int, long>	m_00;
+};
+
+// FUNCTION: STARFLEETOP 0x005bbfb1
+long& fn_005bbfb1_owner::fn_005bbfb1( const int& key )
+{
+	std::map<int, long>::iterator p = m_00.insert( std::map<int, long>::value_type( key, long() ) ).first;
+	return ( ( *p ).second );
+}
+
 // MATCH-ONLY: the caller of 0x005bbf50 is not written yet; VC6 emits the specialization only
 // once the class is instantiated. Drop this line when the caller lands.
 template class std::map<int, long>;

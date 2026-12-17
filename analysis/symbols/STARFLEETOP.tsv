@@ -12985,7 +12985,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005bbf18	function	fn_005bbf18					none
 0x005bbf50	function	fn_005bbf50		??A?$map@HJU?$less@H@std@@V?$allocator@J@2@@std@@QAEAAJABH@Z	claim		none
 0x005bbf79	function	fn_005bbf79					none
-0x005bbfb1	function	fn_005bbfb1					none
+0x005bbfb1	function	fn_005bbfb1		?fn_005bbfb1@fn_005bbfb1_owner@@QAEAAJABH@Z	claim		none
 0x005bbfda	function	fn_005bbfda					none
 0x005bc012	function	fn_005bc012		?FUN_005bc012@@YIHPAH@Z	claim		none
 0x005bc018	function	fn_005bc018		?FUN_005bc018@fn_005bc018_vector@@QAEXXZ	claim		none
