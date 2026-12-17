@@ -5135,7 +5135,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bb2e3	function	fn_004bb2e3		?fn_004bb2e3@@YAXXZ	claim		none
 0x004bb317	function	fn_004bb317		?fn_004bb317@@YAXXZ	claim		none
 0x004bb34b	function	fn_004bb34b		?fn_004bb34b@@YAXXZ	claim		none
-0x004bb37f	function	fn_004bb37f					none
+0x004bb37f	function	fn_004bb37f		?fn_004bb37f@@YAXXZ	claim		none
 0x004bb3b3	function	tNetMsg_kSetTurningAndFiringSpeed::~tNetMsg_kSetTurningAndFiringSpeed	tNetMsg_kSetTurningAndFiringSpeed				rtti
 0x004bb44b	function	fn_004bb44b					none
 0x004bb497	function	fn_004bb497					none
@@ -5143,7 +5143,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bb553	function	fn_004bb553					none
 0x004bb583	function	tNetMsg_kHoldPosition::tNetMsg_kHoldPosition_Constructor_or_Destructor	tNetMsg_kHoldPosition				rtti
 0x004bb5d6	function	tNetMsg_kOrbit::tNetMsg_kOrbit_Constructor_or_Destructor	tNetMsg_kOrbit				rtti
-0x004bb629	function	fn_004bb629					none
+0x004bb629	function	fn_004bb629		?fn_004bb629@@YAXXZ	claim		none
 0x004bb664	function	fn_004bb664					none
 0x004bb696	function	fn_004bb696					none
 0x004bb719	function	fn_004bb719					none
