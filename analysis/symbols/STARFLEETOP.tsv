@@ -14077,13 +14077,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005dd4bb	function	fn_005dd4bb		?fn_005dd4bb@tMetaClientNewsCtlrC@@QAEXXZ	add	void tMetaClientNewsCtlrC::fn_005dd4bb()	none
 0x005dd538	function	fn_005dd538					none
 0x005dd5a9	function	fn_005dd5a9					none
-0x005dd5f6	function	fn_005dd5f6					none
-0x005dd60a	function	fn_005dd60a					none
+0x005dd5f6	function	fn_005dd5f6		?fn_005dd5f6@@YAABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	claim		none
+0x005dd60a	function	fn_005dd60a		?fn_005dd60a@@YAABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	claim		none
 0x005dd61e	function	fn_005dd61e					none
 0x005dd92c	function	fn_005dd92c		?fn_005dd92c@tMetaClientNewsCtlrC@@IAEXXZ	callers		none
-0x005dd986	function	fn_005dd986					none
+0x005dd986	function	fn_005dd986		??1fn_005dd986_owner@@QAE@XZ	claim		none
 0x005dd991	function	fn_005dd991					none
-0x005dda1c	function	fn_005dda1c					none
+0x005dda1c	function	fn_005dda1c		?fn_005dda1c@fn_005dda1c_owner@@QAEXXZ	claim		none
 0x005dda37	function	fn_005dda37					none
 0x005ddb4f	function	fn_005ddb4f					none
 0x005ddbac	function	fn_005ddbac					none
