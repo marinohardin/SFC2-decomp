@@ -6,6 +6,24 @@
 #include <new>
 #include "Common/Thread/Optex.h"
 
+// MATCH-ONLY: the destructor restated with throw(), which Optex.h does not declare: the original's
+// ~fn_0059a25d_Object stores no try state before calling it. Its body is the one at 0x004296c8.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
 // HYPOTHESIS: the class is not named by the exe; only its first member, an unsigned value, is known.
 class fn_0059a172_Object
 {
@@ -33,7 +51,6 @@ bool fn_0059a172_Object::fn_0059a172(unsigned long value) const
 	return below;
 }
 
-// HYPOTHESIS: the original stores no try state before ~tOptex, so it saw that destructor as throw().
 // FUNCTION: STARFLEETOP 0x0059a25d
 fn_0059a25d_Object::~fn_0059a25d_Object()
 {
