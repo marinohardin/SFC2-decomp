@@ -2904,7 +2904,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00452202	function	fn_00452202	tStoresState				vtable
 0x00452381	function	fn_00452381	tStoresState				vtable
 0x004525bb	function	fn_004525bb		?fn_004525bb@tStoresState@@QAEXXZ	add		none
-0x004525e8	function	tOfficer::tOfficer	tOfficer				rtti
+0x004525e8	function	tOfficer::tOfficer	tOfficer	??0tOfficer@@QAE@XZ	claim		rtti
 0x00452637	function	fn_00452637		??4tOfficer@@QAEAAV0@ABV0@@Z	claim		none
 0x0045266c	function	tOfficer::StreamOut	tOfficer	?StreamOut@tOfficer@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0045269a	function	tOfficer::StreamIn	tOfficer	?StreamIn@tOfficer@@UAEXAAVtInput@nDataStore@@@Z	claim		claim

@@ -4,6 +4,11 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/tShip.h"
 
+// FUNCTION: STARFLEETOP 0x004525e8
+tOfficer::tOfficer() : field_0x1c( 1 ), field_0x20( 0 ), field_0x24( 0 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00452637
 tOfficer& tOfficer::operator=( const tOfficer& source )
 {
