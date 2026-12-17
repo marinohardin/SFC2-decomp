@@ -23,6 +23,7 @@ namespace nStoredProcedureArguments
 		public:
 			tFleetIconInfo();
 			virtual ~tFleetIconInfo();
+			tFleetIconInfo& operator=( const tFleetIconInfo& other );
 
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;
 			virtual	void StreamIn( nDataStore::tInput& input );
@@ -63,6 +64,22 @@ namespace nStoredProcedureArguments
 	void tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo::StreamIn( nDataStore::tInput& input )
 	{
 		input >> field_0c >> field_1c >> field_2c >> field_40 >> field_44 >> field_4c;
+	}
+
+	// HYPOTHESIS: the class's implicit assignment operator, out of line; written memberwise as
+	// the compiler generates it. The layout (two tIDs, the hex point, +0x40 to +0x4c) picks the class.
+	// FUNCTION: STARFLEETOP 0x00554ce4
+	tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo& tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo::operator=( const tFleetIconInfo& other )
+	{
+		(nDataStore::tStreamable&)*this = other;
+		field_0c = other.field_0c;
+		field_1c = other.field_1c;
+		field_2c = other.field_2c;
+		field_40 = other.field_40;
+		field_44 = other.field_44;
+		field_48 = other.field_48;
+		field_4c = other.field_4c;
+		return *this;
 	}
 
 };

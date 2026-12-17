@@ -10218,7 +10218,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005549e5	function	fn_005549e5					none
 0x00554a3c	function	fn_00554a3c					none
 0x00554c96	function	fn_00554c96					none
-0x00554ce4	function	fn_00554ce4					none
+0x00554ce4	function	fn_00554ce4		??4tFleetIconInfo@tGetFleetDataResponse@tGetFleetDataRequest@nStoredProcedureArguments@@QAEAAV0123@ABV0123@@Z	claim		none
 0x00554d47	function	nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo::tFleetIconInfo	nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo				rtti
 0x00554de8	function	nStoredProcedureArguments::tGetLoggedOnCharacterIDsRequest::tGetLoggedOnCharacterIDsRequestResponse::tGetLoggedOnCharacterIDsRequestResponse	nStoredProcedureArguments::tGetLoggedOnCharacterIDsRequest::tGetLoggedOnCharacterIDsRequestResponse				rtti
 0x00554e11	function	nStoredProcedureArguments::tGetLoggedOnCharacterIDsRequest::tGetLoggedOnCharacterIDsRequestResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetLoggedOnCharacterIDsRequest::tGetLoggedOnCharacterIDsRequestResponse				fid
