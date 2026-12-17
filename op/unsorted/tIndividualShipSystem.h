@@ -219,6 +219,9 @@ public:
     // HYPOTHESIS: slot 13; tTractorSystem's destructor (0x004545eb) passes it its handle at +0x13c
     // and what 0x0045371c returns.
     virtual void vfunction14(int handle, int value);
+    // Slot 14 (offset 0x38); 0x0041ddbd calls it with 3 and an ID and keeps the result at +0x254.
+    // HYPOTHESIS: the argument names.
+    virtual int vfunction15(int kind, int handle);
 };
 extern fn_0084b47c_type* g_0084b47c;
 
