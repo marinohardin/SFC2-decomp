@@ -147,7 +147,7 @@ template<> tInput& operator>>( tInput& input, std::vector< tAICharacterParameter
 // The library's std::_Construct instantiation for tAICharacterParameters (allocator::construct calls it).
 namespace std {
 // FUNCTION: STARFLEETOP 0x00552793
-template<> void _Construct( tAICharacterParameters * _P, const tAICharacterParameters & _V )
+template<> inline void _Construct( tAICharacterParameters * _P, const tAICharacterParameters & _V )
 {
 	new ( (void *)_P ) tAICharacterParameters( _V );
 }
