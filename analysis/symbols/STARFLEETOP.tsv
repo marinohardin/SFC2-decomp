@@ -19075,7 +19075,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006bee50	function	fn_006bee50					none
 0x006bf490	function	fn_006bf490					none
 0x006bf540	thunk	fn_006bf540		_GetTickCount@0	callers		none
-0x006bf550	function	fn_006bf550					none
+0x006bf550	function	fn_006bf550		?fn_006bf550@@YAXH@Z	add		none
 0x006bf560	function	fn_006bf560		?fn_006bf560@@YAXXZ	callers		none
 0x006bf580	thunk	fn_006bf580		_WSACleanup@0	callers		none
 0x006bf590	function	fn_006bf590					none
@@ -19269,7 +19269,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006cadf0	function	fn_006cadf0					none
 0x006cb080	function	fn_006cb080					none
 0x006cb1f0	function	fn_006cb1f0					none
-0x006cb2f0	function	fn_006cb2f0					none
+0x006cb2f0	function	fn_006cb2f0		?fn_006cb2f0@@YAHPAD@Z	claim		none
 0x006cb320	function	fn_006cb320					none
 0x006cb380	function	fn_006cb380					none
 0x006cb410	function	fn_006cb410					none
@@ -19280,13 +19280,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006cb690	function	fn_006cb690					none
 0x006cb740	function	fn_006cb740					none
 0x006cb8e0	function	fn_006cb8e0		?fn_006cb8e0@@YAXPAUfn_006cc070_owner@@H@Z	callers		none
-0x006cb900	function	fn_006cb900					none
+0x006cb900	function	fn_006cb900		?fn_006cb900@@YAXPAH@Z	claim		none
 0x006cb930	function	fn_006cb930					none
 0x006cb9a0	function	fn_006cb9a0					none
 0x006cb9f0	function	fn_006cb9f0					none
 0x006cba70	function	fn_006cba70					none
 0x006cbad0	function	fn_006cbad0					none
-0x006cbb10	function	fn_006cbb10					none
+0x006cbb10	function	fn_006cbb10		?fn_006cbb10@@YAXPAH@Z	add		none
 0x006cbb60	function	fn_006cbb60					none
 0x006cbc60	function	fn_006cbc60					none
 0x006cbea0	function	fn_006cbea0					none
