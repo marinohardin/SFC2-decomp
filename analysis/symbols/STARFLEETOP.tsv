@@ -2368,12 +2368,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004423e1	function	fn_004423e1					none
 0x0044249d	function	fn_0044249d					none
 0x0044255f	function	fn_0044255f		?fn_0044255f@fn_0044255f_Object@@QAEXJ@Z	claim		none
-0x00442588	function	fn_00442588					none
+0x00442588	function	fn_00442588		?fn_00442588@fn_00442588_Object@@QAEXPAH@Z	claim		none
 0x004425c1	function	fn_004425c1					none
 0x00442612	function	fn_00442612					none
 0x00442663	function	fn_00442663					none
 0x004426b5	function	fn_004426b5					none
-0x004426ff	function	fn_004426ff					none
+0x004426ff	function	fn_004426ff		?fn_004426ff@fn_00442588_Object@@QAEXPAH_N@Z	claim		none
 0x0044273d	function	fn_0044273d					none
 0x00442794	function	fn_00442794					none
 0x004427e4	function	fn_004427e4					none
