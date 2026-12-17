@@ -39,7 +39,8 @@ namespace nStoredProcedureArguments { class tGetCharacterOpenBidShipIDsRequest :
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
 		// not recovered.
 		tGetCharacterOpenBidShipIDsRequest();
-		virtual ~tGetCharacterOpenBidShipIDsRequest();
+		// The destructor is the implicit one. 0x00552f79 destroys field_18 and the base
+		// without storing the vftable, which a written empty destructor does here.
 
 		// Slots 1 and 2 are 0x0054d061 and 0x0054d042, shared with tMetaMapHexRequest: the
 		// base's stream slot, then the streamable at +0x18.
