@@ -10,6 +10,7 @@ class fn_005ee1f6_owner
 {
 public:
 	bool fn_005ee15c( void* argument );
+	bool fn_005ee1a9( void* argument );
 	// HYPOTHESIS: the argument's type is not identified; 0x005ee800 is not recovered.
 	void fn_005ee800( void* argument, bool flag );
 	unsigned char fn_005ee1f6();
@@ -70,6 +71,14 @@ bool fn_005ee1f6_owner::fn_005ee15c( void* argument )
 {
 	tOptex::tGuard guard( &f_19c );
 	fn_005ee800( argument, true );
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x005ee1a9
+bool fn_005ee1f6_owner::fn_005ee1a9( void* argument )
+{
+	tOptex::tGuard guard( &f_19c );
+	fn_005ee800( argument, false );
 	return true;
 }
 
