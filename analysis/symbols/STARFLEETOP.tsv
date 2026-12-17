@@ -19148,7 +19148,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006c1fd0	function	fn_006c1fd0		?fn_006c1fd0@@YAPADPADPBD@Z	claim		none
 0x006c20e0	function	fn_006c20e0		?fn_006c20e0@@YAXPADH@Z	callers		none
 0x006c2120	function	fn_006c2120		?fn_006c2120@@YAHPADGPAUsockaddr_in@@PAPAUhostent@@@Z	callers		none
-0x006c21d0	function	fn_006c21d0		?fn_006c21d0@@YAXPAUfn_006c1a90_Entry@@PAH@Z	callers		none
+0x006c21d0	function	fn_006c21d0		?fn_006c21d0@@YAPAHPAH0@Z	claim		none
 0x006c2200	function	fn_006c2200					none
 0x006c2320	function	fn_006c2320					none
 0x006c23c0	function	fn_006c23c0					none
