@@ -18551,10 +18551,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069f180	function	fn_0069f180	tD3DViewSurfMgr				vtable
 0x0069f190	function	tView3DExt::mLightingEnabled	tView3DExt	?mLightingEnabled@tView3DExt@@UAEEXZ	claim		claim
 0x0069f1a0	function	tD3DViewSurfMgr::mEnumDispModes	tD3DViewSurfMgr	?mEnumDispModes@tD3DViewSurfMgr@@UAEEP6AEHHHPAX@Z0@Z	claim		sdk
-0x0069f1b0	function	tD3DViewSurfMgr::mInitFullScreenBitBlt	tD3DViewSurfMgr				sdk
-0x0069f1c0	function	tD3DViewSurfMgr::mInitWindowed	tD3DViewSurfMgr				sdk
+0x0069f1b0	function	tD3DViewSurfMgr::mInitFullScreenBitBlt	tD3DViewSurfMgr	?mInitFullScreenBitBlt@tD3DViewSurfMgr@@UAEEIIIIIPAX0@Z	claim		sdk
+0x0069f1c0	function	tD3DViewSurfMgr::mInitWindowed	tD3DViewSurfMgr	?mInitWindowed@tD3DViewSurfMgr@@UAEEIIIPAX0@Z	claim		sdk
 0x0069f1d0	function	tD3DViewSurfMgr::mDone	tD3DViewSurfMgr				sdk
-0x0069f210	function	tSequencePart::mGetSeed	tSequencePart				sdk
+0x0069f210	function	tSequencePart::mGetSeed	tSequencePart	?mGetFrontBuffer@tD3DViewSurfMgr@@UAEPAVtGLSurface@@XZ	claim		sdk
 0x0069f220	function	tD3DViewSurfMgr::mSwapBuffers	tD3DViewSurfMgr				sdk
 0x0069f230	function	tD3DViewSurfMgr::mCopyToFront	tD3DViewSurfMgr				sdk
 0x0069f240	function	fn_0069f240	tD3DViewSurfMgr				vtable

@@ -134,3 +134,25 @@ unsigned char tD3DViewSurfMgr::mEnumDispModes(unsigned char (*)(int, int, int, v
 	field_0x4 = 6;
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0069f1b0
+unsigned char tD3DViewSurfMgr::mInitFullScreenBitBlt(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void *, void *)
+{
+	field_0x4 = 6;
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0069f1c0
+unsigned char tD3DViewSurfMgr::mInitWindowed(unsigned int, unsigned int, unsigned int, void *, void *)
+{
+	field_0x4 = 6;
+	return 0;
+}
+
+// The linker shares this body with tSequencePart::mGetSeed, the symbol table's name for it.
+// HYPOTHESIS: +0x10 holds the front buffer surface; the member's declared type is a stand-in.
+// FUNCTION: STARFLEETOP 0x0069f210
+tGLSurface *tD3DViewSurfMgr::mGetFrontBuffer()
+{
+	return (tGLSurface *)field_0x10;
+}
