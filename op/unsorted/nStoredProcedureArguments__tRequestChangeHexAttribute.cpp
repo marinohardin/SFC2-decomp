@@ -9,6 +9,15 @@ nStoredProcedureArguments::tRequestChangeHexAttribute::tRequestChangeHexAttribut
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054eb87
+nStoredProcedureArguments::tRequestChangeHexAttribute::tRequestChangeHexAttribute( long a, long b, const tPlayLoad& playLoad, const tHexPoint& hex )
+: field_0c( a )
+, field_10( b )
+, field_14( playLoad )
+, field_2c( hex )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0054eb6b
 // FUNCTION: STARFLEETOP 0x0054ec20
 nStoredProcedureArguments::tRequestChangeHexAttribute::~tRequestChangeHexAttribute()
