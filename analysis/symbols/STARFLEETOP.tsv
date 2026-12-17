@@ -14724,17 +14724,17 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ef71a	function	fn_005ef71a					none
 0x005ef78c	function	fn_005ef78c					none
 0x005ef7c1	function	fn_005ef7c1					none
-0x005ef80b	function	fn_005ef80b					none
+0x005ef80b	function	fn_005ef80b		?fn_005ef80b@fn_005ef80b_holder@@QAEXXZ	claim		none
 0x005ef828	function	fn_005ef828					none
 0x005ef891	function	fn_005ef891		?fn_005ef891@@YAXXZ	claim		none
 0x005ef89d	function	fn_005ef89d		?fn_005ef89d@@YAXXZ	claim		none
 0x005ef8a9	function	fn_005ef8a9		?fn_005ef8a9@@YAXXZ	claim		none
 0x005ef8cc	function	fn_005ef8cc					none
-0x005ef938	function	fn_005ef938					none
-0x005ef958	function	fn_005ef958					none
+0x005ef938	function	fn_005ef938		?fn_005ef938@fn_005ef938_object@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z	claim		none
+0x005ef958	function	fn_005ef958		?fn_005ef958@fn_005ef938_object@@QAEXAA_NH@Z	claim		none
 0x005ef969	function	fn_005ef969					none
 0x005ef99f	function	fn_005ef99f					none
-0x005efa59	function	fn_005efa59					none
+0x005efa59	function	fn_005efa59		?fn_005efa59@fn_005ef938_object@@QAE_NXZ	claim		none
 0x005efa6e	function	fn_005efa6e					none
 0x005efaf1	function	fn_005efaf1					none
 0x005efb0d	function	fn_005efb0d					none
