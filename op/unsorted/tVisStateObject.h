@@ -15,6 +15,7 @@
 class tVisStateObject : public tVisObject
 {
 public:
+	tVisStateObject();	// 0x004cc126
 	int field_64;	// HYPOTHESIS: not read by any function written so far
 	int field_68;	// the state flags
 	int field_6c;	// HYPOTHESIS: not read by any function written so far
