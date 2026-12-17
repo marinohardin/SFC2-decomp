@@ -51,14 +51,32 @@ fn_00619a00_owner &fn_00619a00_owner::operator=( const fn_00619a00_owner &other 
 	return *this;
 }
 
+// HYPOTHESIS: the context argument of the thrown types; declared in unsorted/fn_00616000.cpp.
+class fn_00619a20_Context;
+
 // HYPOTHESIS: a std::exception class with vtable 0x007b6640 and no name in the exe.
 class fn_00619af0_owner : public exception
 {
 public:
+	// HYPOTHESIS: 0x00619a50; the argument types come from its callers' throw sites.
+	fn_00619af0_owner( const char* pName, const fn_00619a20_Context& context );
 	virtual ~fn_00619af0_owner();
 };
 
 // FUNCTION: STARFLEETOP 0x00619af0
 fn_00619af0_owner::~fn_00619af0_owner()
+{
+}
+
+// HYPOTHESIS: a sibling error class with vtable 0x007b6618; its thrower is unknown.
+class fn_00619b30_Error : public fn_00619af0_owner
+{
+public:
+	fn_00619b30_Error( const char* pName, const fn_00619a20_Context& context );
+};
+
+// FUNCTION: STARFLEETOP 0x00619b30
+fn_00619b30_Error::fn_00619b30_Error( const char* pName, const fn_00619a20_Context& context )
+	: fn_00619af0_owner( pName, context )
 {
 }
