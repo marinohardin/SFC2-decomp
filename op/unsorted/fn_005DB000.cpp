@@ -67,15 +67,31 @@ void fn_005db50b( int a1, int a2, fn_005db409_owner* a3, int a4, int a5 )
 struct fn_006cc530_record;
 unsigned long fn_006cc900( fn_006cc530_record* record );
 
-// HYPOTHESIS: a wrapper whose first member is a server entry; only that member is recovered.
-// It may be the class of the argument of 0x0046062e, which calls 0x005db919 beside this.
+#include "unsorted/tCampaignInfo.h"
+
+// HYPOTHESIS: a wrapper whose first member is a server entry, followed by a campaign info
+// (0x005db873 constructs the member at +4, 0x005db882 destroys it). It may be the class of
+// the argument of 0x0046062e, which calls 0x005db919 beside this.
 class fn_005db910_owner
 {
 public:
+	fn_005db910_owner();
+	~fn_005db910_owner();
 	unsigned long fn_005db910();
 
 	fn_006cc530_record*	m_00;
+	tCampaignInfo	m_04;
 };
+
+// FUNCTION: STARFLEETOP 0x005db873
+fn_005db910_owner::fn_005db910_owner()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005db882
+fn_005db910_owner::~fn_005db910_owner()
+{
+}
 
 // HYPOTHESIS: returns the entry's address.
 // FUNCTION: STARFLEETOP 0x005db910

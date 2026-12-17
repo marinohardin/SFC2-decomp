@@ -13995,8 +13995,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005db4f2	function	fn_005db4f2		?fn_005db4f2@@YAXHHPAVfn_005db409_owner@@HH@Z	claim		none
 0x005db50b	function	fn_005db50b		?fn_005db50b@@YAXHHPAVfn_005db409_owner@@HH@Z	claim		none
 0x005db524	function	fn_005db524					none
-0x005db873	function	fn_005db873					none
-0x005db882	function	fn_005db882					none
+0x005db873	function	fn_005db873		??0fn_005db910_owner@@QAE@XZ	claim		none
+0x005db882	function	fn_005db882		??1fn_005db910_owner@@QAE@XZ	claim		none
 0x005db88a	function	fn_005db88a					none
 0x005db8d3	function	fn_005db8d3					none
 0x005db910	function	fn_005db910		?fn_005db910@fn_005db910_owner@@QAEKXZ	claim		none
