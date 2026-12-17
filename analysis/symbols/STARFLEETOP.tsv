@@ -8803,11 +8803,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053106a	function	fn_0053106a		?fn_0053106a@fn_0053106a_owner@@QAEXABVtString@@@Z	claim		none
 0x00531079	function	fn_00531079		?fn_00531079@fn_00531079_owner@@QAEXXZ	claim		none
 0x00531088	function	fn_00531088		?fn_00531088@fn_00531079_owner@@QAEXXZ	claim		none
-0x0053108f	function	fn_0053108f					none
-0x005310a9	function	fn_005310a9					none
+0x0053108f	function	fn_0053108f		?fn_0053108f@fn_00531079_owner@@QAEXHHHH@Z	claim		none
+0x005310a9	function	fn_005310a9		?fn_005310a9@fn_00531079_owner@@QAEXH@Z	claim		none
 0x005310b7	function	fn_005310b7					none
-0x00531306	function	fn_00531306					none
-0x00531322	function	fn_00531322					none
+0x00531306	function	fn_00531306		?fn_00531306@fn_00531306_owner@@QAE_NPAVfn_00529e49_owner@@@Z	claim		none
+0x00531322	function	fn_00531322		?fn_00531322@fn_00531079_owner@@QAEXHH@Z	claim		none
 0x00531334	function	fn_00531334					none
 0x00531342	function	fn_00531342					none
 0x00531350	function	fn_00531350					none
