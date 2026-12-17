@@ -21,6 +21,36 @@ int * fn_00619190_owner::fn_00619190()
 	return &m_70;
 }
 
+// HYPOTHESIS: 0x0060f790 is Integer::operator= (library lead); only its 12-byte size is known.
+namespace CryptoPP
+{
+class Integer
+{
+public:
+	Integer &operator=( const Integer &t );
+
+	char	pad00[0xc];
+};
+}
+
+// HYPOTHESIS: an unnamed class holding an Integer and a flag; 0x00619a00 is its assignment.
+class fn_00619a00_owner
+{
+public:
+	fn_00619a00_owner &operator=( const fn_00619a00_owner &other );
+
+	CryptoPP::Integer	m00;
+	bool	m0c;
+};
+
+// FUNCTION: STARFLEETOP 0x00619a00
+fn_00619a00_owner &fn_00619a00_owner::operator=( const fn_00619a00_owner &other )
+{
+	m00 = other.m00;
+	m0c = other.m0c;
+	return *this;
+}
+
 // HYPOTHESIS: a std::exception class with vtable 0x007b6640 and no name in the exe.
 class fn_00619af0_owner : public exception
 {

@@ -15797,7 +15797,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060f6e0	function	fn_0060f6e0					none
 0x0060f6f0	function	fn_0060f6f0					none
 0x0060f770	function	fn_0060f770					none
-0x0060f790	function	CryptoPP::Integer::operator=	CryptoPP::Integer				sdk
+0x0060f790	function	CryptoPP::Integer::operator=	CryptoPP::Integer	??4Integer@CryptoPP@@QAEAAV01@ABV01@@Z	add		sdk
 0x0060f810	function	fn_0060f810					none
 0x0060f880	function	fn_0060f880		?fn_0060f880@@YAPAVc_tNetControl_8D00@@H@Z	claim		none
 0x0060f8d0	function	fn_0060f8d0					none
@@ -16012,7 +16012,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006191a0	function	fn_006191a0					none
 0x00619470	function	std::vector<CryptoPP::Integer,std::allocator<CryptoPP::Integer>_>::insert	std::vector<CryptoPP::Integer,std::allocator<CryptoPP::Integer>_>	?insert@?$vector@VInteger@CryptoPP@@V?$allocator@VInteger@CryptoPP@@@std@@@std@@QAEXPAVInteger@CryptoPP@@IABV34@@Z	mangled		mangled
 0x00619750	function	fn_00619750					none
-0x00619a00	function	fn_00619a00					none
+0x00619a00	function	fn_00619a00		??4fn_00619a00_owner@@QAEAAV0@ABV0@@Z	claim		none
 0x00619a20	function	fn_00619a20					none
 0x00619a30	function	fn_00619a30					none
 0x00619a50	function	fn_00619a50					none
