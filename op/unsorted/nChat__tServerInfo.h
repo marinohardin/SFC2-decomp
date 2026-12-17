@@ -18,7 +18,7 @@ namespace nChat { class tServerInfo : public nDataStore::tStreamable
 	{
 	public:
 		tServerInfo();
-		virtual ~tServerInfo();
+		// The destructor is the compiler's: 0x005c89be stores no vtable, which a written one does.
 
 		// Both stream the members in order: the string at +0x0c (the out-of-line string
 		// operators 0x0042a116 and 0x0042a397), the word at +0x1c (0x00535919, 0x00535998), then

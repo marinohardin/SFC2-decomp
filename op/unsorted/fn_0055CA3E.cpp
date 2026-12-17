@@ -1,6 +1,59 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0055CA3E.cpp
 // Functions: 0x0055ca3e to 0x0055cbc6, 6 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <list>
+#include <new>
+
+#include "unsorted/tNewsStory.h"
+
+// MATCH-ONLY: the library's members of the news story list, written out as specializations with
+// the headers' bodies so that they have source lines in this unit.
+
+namespace std
+{
+
+// FUNCTION: STARFLEETOP 0x0055cb3e
+template<> void list<tNewsStory>::clear()
+{
+	erase( begin(), end() );
+}
+
+template<> list<tNewsStory>::_Nodeptr list<tNewsStory>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
+template<> void _Construct( tNewsStory* _P, const tNewsStory& _V );
+
+// FUNCTION: STARFLEETOP 0x0055cb65
+template<> list<tNewsStory>::iterator list<tNewsStory>::insert( iterator _P, const tNewsStory& _X )
+{
+	_Nodeptr _S = _P._Mynode();
+	_Acc::_Prev( _S ) = _Buynode( _S, _Acc::_Prev( _S ) );
+	_S = _Acc::_Prev( _S );
+	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+	allocator.construct( &_Acc::_Value( _S ), _X );
+	++_Size;
+	return ( iterator( _S ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0055cb9f
+template<> list<tNewsStory>::_Nodeptr list<tNewsStory>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
+{
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+	_Acc::_Next( _S ) = _Narg != 0 ? _Narg : _S;
+	_Acc::_Prev( _S ) = _Parg != 0 ? _Parg : _S;
+	return ( _S );
+}
+
+// FUNCTION: STARFLEETOP 0x0055cbc6
+template<> void _Construct( tNewsStory* _P, const tNewsStory& _V )
+{
+	new ( (void*)_P ) tNewsStory( _V );
+}
+
+// MATCH-ONLY: emits the specialized members, which the unit's stream operators use once written.
+}
+
+// MATCH-ONLY: pointers to the two public members, so that they are emitted until the unit's
+// stream operators, which use them, are written.
+void (std::list<tNewsStory>::*g_fn_0055cb3e)() = &std::list<tNewsStory>::clear;
+std::list<tNewsStory>::iterator (std::list<tNewsStory>::*g_fn_0055cb65)( std::list<tNewsStory>::iterator, const tNewsStory& ) = &std::list<tNewsStory>::insert;

@@ -2,8 +2,27 @@
 // Functions with no unit or class evidence on the 4 KB page 0x00547000; original file unknown.
 
 #include "Common/DynamicAllocator.h"
+#include "Common/DateAndTime.h"
 #include "unsorted/tNewsStory.h"
 #include "unsorted/tNotify.h"
+
+// HYPOTHESIS: a member of this class, since it hands its own this to 0x0054715e; it stamps the
+// detail time with the current date and the performance counter's low word.
+// FUNCTION: STARFLEETOP 0x0054710c
+void tNewsStory::fn_0054710c()
+{
+	tDateAndTime now;
+	LARGE_INTEGER counter;
+	QueryPerformanceCounter( &counter );
+	fn_0054715e( now.GetTime(), counter.LowPart );
+}
+
+// FUNCTION: STARFLEETOP 0x0054715e
+void tNewsStory::fn_0054715e( long field0C, long field10 )
+{
+	fDetailTime.fField0C = field0C;
+	fDetailTime.fField10 = field10;
+}
 
 // FUNCTION: STARFLEETOP 0x00547448
 char tNewsStory::fn_00547448() const

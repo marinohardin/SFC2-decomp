@@ -27,3 +27,43 @@ tState_Namespace_ScrollText::tScrollText_SFC::~tScrollText_SFC()
 		// list at +0x4 and +0x8); the call names the one the symbol table has.
 		( (tState_Namespace_HUDText::tHUDText_SFC*) this )->fn_0050b4d9();
 }
+
+// HYPOTHESIS: 0x005380e3 finds or makes the font of this name.
+tBitmapFontEx* fn_005380e3( const char* name );
+tBitmapFontEx* fn_005380dd();
+
+// FUNCTION: STARFLEETOP 0x0050b48d
+bool tState_Namespace_ScrollText::tScrollText_SFC::fn_0050b48d()
+{
+	if( !field_3c )
+	{
+		if( field_40 )
+		{
+			return true;
+		}
+		else
+		{
+			field_40 = fn_005380e3( "Arial8" );
+			if( !field_40 )
+			{
+				field_40 = fn_005380dd();
+				if( field_40 )
+					field_40->vfunction10();
+			}
+			if( field_40 )
+			{
+				field_3c = false;
+				return true;
+			}
+			else
+			{
+				field_3c = true;
+				return false;
+			}
+		}
+	}
+	else
+	{
+		return false;
+	}
+}
