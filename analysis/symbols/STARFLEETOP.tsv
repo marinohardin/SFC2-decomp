@@ -12965,7 +12965,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005bb2f7	function	fn_005bb2f7					none
 0x005bb6fc	function	fn_005bb6fc					none
 0x005bb704	function	fn_005bb704					none
-0x005bb7d9	function	fn_005bb7d9					none
+0x005bb7d9	function	fn_005bb7d9		?fn_005bb7d9@fn_005bbcab_owner@@QAEHK@Z	claim		none
 0x005bb802	function	fn_005bb802					none
 0x005bb86e	function	fn_005bb86e					none
 0x005bb8c4	function	fn_005bb8c4					none

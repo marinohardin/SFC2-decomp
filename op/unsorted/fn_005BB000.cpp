@@ -17,6 +17,8 @@ inline tOptex::tGuard::~tGuard()
 class fn_005bbcab_owner
 {
 public:
+	// HYPOTHESIS: 0x005bb7d9 is taken to be this class's: it locks the same optex at +0x18.
+	int fn_005bb7d9( unsigned long mask );
 	int *fn_005bbcab();
 
 	char	pad00[0x18];
@@ -24,6 +26,23 @@ public:
 	char	pad2c[0x7b4];
 	int	m_7e0;
 };
+
+// FUNCTION: STARFLEETOP 0x005bb7d9
+int fn_005bbcab_owner::fn_005bb7d9( unsigned long mask )
+{
+	m_18.Enter();
+
+	// Counts the shifts it takes to move every set bit out of the mask.
+	int count = 0;
+	for( ; mask != 0; mask <<= 1 )
+	{
+		count++;
+	}
+
+	m_18.Leave();
+
+	return count;
+}
 
 // FUNCTION: STARFLEETOP 0x005bbcab
 int *fn_005bbcab_owner::fn_005bbcab()
