@@ -33,6 +33,8 @@ namespace nSwitch { class tRequestWithResponse : public nDataStore::tStreamable
 		// HYPOTHESIS: the second argument's type and meaning are not recovered.
 		tRequestWithResponse();
 		tRequestWithResponse( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
+		// Out of line at 0x0059f71d; 0x0059f653 calls it.
+		tRequestWithResponse( const tRequestWithResponse& copy );
 		virtual ~tRequestWithResponse();
 		// Out of line at 0x0059f6eb.
 		tRequestWithResponse& operator=( const tRequestWithResponse& copy );

@@ -12294,9 +12294,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0059f59e	function	fn_0059f59e					none
 0x0059f5cb	function	std::_Construct					mangled
 0x0059f5fc	function	fn_0059f5fc					none
-0x0059f653	function	fn_0059f653					none
+0x0059f653	function	fn_0059f653		??0tRequestPostMissionTeamUpdate@nStoredProcedureArguments@@QAE@ABV01@@Z	claim		none
 0x0059f6eb	function	fn_0059f6eb		??4tRequestWithResponse@nSwitch@@QAEAAV01@ABV01@@Z	claim		none
-0x0059f71d	function	nSwitch::tRequestWithResponse::tRequestWithResponse	nSwitch::tRequestWithResponse				rtti
+0x0059f71d	function	nSwitch::tRequestWithResponse::tRequestWithResponse	nSwitch::tRequestWithResponse	??0tRequestWithResponse@nSwitch@@QAE@ABV01@@Z	add		rtti
 0x0059f77e	function	nSwitch::tRequestWithResponse::scalar_deleting_destructor	nSwitch::tRequestWithResponse	??_GtRequestWithResponse@nSwitch@@UAEPAXI@Z	claim		rtti
 0x0059f7d8	function	fn_0059f7d8					none
 0x0059f7e4	function	fn_0059f7e4					none
