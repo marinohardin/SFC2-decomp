@@ -18558,8 +18558,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069f220	function	tD3DViewSurfMgr::mSwapBuffers	tD3DViewSurfMgr	?mSwapBuffers@tD3DViewSurfMgr@@UAEEE@Z	claim		sdk
 0x0069f230	function	tD3DViewSurfMgr::mCopyToFront	tD3DViewSurfMgr	?mCopyToFront@tD3DViewSurfMgr@@UAEEABUtGLRectI@@0PAVtGLSurface@@E@Z	claim		sdk
 0x0069f240	function	fn_0069f240	tD3DViewSurfMgr	?mIsSwapComplete@tD3DViewSurfMgr@@UAEEXZ	claim		vtable
-0x0069f280	function	tD3DViewMgr::scalar_deleting_destructor	tD3DViewMgr				sdk
-0x0069f2a0	function	tD3DViewMgr::~tD3DViewMgr	tD3DViewMgr				sdk
+0x0069f280	function	tD3DViewMgr::scalar_deleting_destructor	tD3DViewMgr	??_GtD3DViewMgr@@UAEPAXI@Z	claim		sdk
+0x0069f2a0	function	tD3DViewMgr::~tD3DViewMgr	tD3DViewMgr	??1tD3DViewMgr@@UAE@XZ	claim		sdk
 0x0069f350	function	tD3DViewSurfMgr::~tD3DViewSurfMgr	tD3DViewSurfMgr	??1tD3DViewSurfMgr@@IAE@XZ	claim		claim
 0x0069f3b0	function	tSWView3D::tSWView3D	tSWView3D	??0tSWView3D@@QAE@XZ	claim		claim
 0x0069f470	function	fn_0069f470	tAsset				vtable

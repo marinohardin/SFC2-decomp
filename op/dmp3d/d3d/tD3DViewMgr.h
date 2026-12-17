@@ -5,6 +5,7 @@
 #define tD3DViewMgr_h 1
 
 #include "unsorted/tView3DExt.h"
+#include "unsorted/tD3DViewSurfMgr.h"
 
 // The texture types the texture unit (dmp3d/d3d/d3dViewMgr_Tex.cpp) declares for itself.
 struct tDDraw;
@@ -87,7 +88,8 @@ protected:
 
 public:
 	tD3DViewMgr_Sub	field_1f4c;    // mSetPolygonMode flushes it first
-	char		field_3c00[0x3c28 - 0x3c00];
+	char		field_3c00[0x3c10 - 0x3c00];
+	tD3DViewSurfMgr	field_3c10;    // the destructor (0x0069f2a0) destroys it (vtable 0x007b8ee4)
 	unsigned char	field_3c28;    // mDone (0x0069e270) clears it
 	char		field_3c29[0x3c34 - 0x3c29];
 	unsigned int	field_3c34;    // the polygon mode mSetPolygonMode returns and sets

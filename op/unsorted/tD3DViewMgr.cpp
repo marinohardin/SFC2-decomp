@@ -178,3 +178,16 @@ unsigned char tD3DViewSurfMgr::mIsSwapComplete()
 	field_0x4 = 6;
 	return 0;
 }
+
+// HYPOTHESIS: the original had ~tD3DViewSurfMgr inline and expanded it here for field_3c10.
+// FUNCTION: STARFLEETOP 0x0069f280
+// FUNCTION: STARFLEETOP 0x0069f2a0
+tD3DViewMgr::~tD3DViewMgr()
+{
+	// mDone()'s body (0x0069e270), which the original inlined here.
+	field_3c28 = 0;
+	mDoneTextures();
+	mDoneD3D();
+	tView3DExt::mDone();
+	mResetDataMembers();
+}
