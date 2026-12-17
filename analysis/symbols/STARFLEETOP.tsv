@@ -4098,7 +4098,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004857c8	function	fn_004857c8		?_Init@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@N@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@NU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@N@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@N@2@@std@@IAEXXZ	add		none
 0x00485818	function	fn_00485818		?_Init@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@MU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@M@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@M@2@@std@@IAEXXZ	add		none
 0x0048586d	function	fn_0048586d					none
-0x0048589c	function	fn_0048589c					none
+0x0048589c	function	fn_0048589c		??0fn_0048589c_Lock@@QAE@XZ	claim		none
 0x004858c4	function	fn_004858c4					none
 0x004858f3	function	fn_004858f3					none
 0x00485924	function	fn_00485924					none
