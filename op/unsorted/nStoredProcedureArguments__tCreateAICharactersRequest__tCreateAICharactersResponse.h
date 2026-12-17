@@ -12,10 +12,11 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tAICharacterParameters.h"
+#include "unsorted/tServCharacter.h"
 #include <vector>
 
-// The element class is declared in unsorted/fn_0053F000.cpp, which also defines the vector's
-// stream-in operator (0x0053ffd7).
+// The element class of the stream operators (0x0053fece, 0x0053ffd7) is declared in
+// unsorted/fn_0053F000.cpp under this name; it is tServCharacter.
 class fn_0054340c_owner;
 
 namespace nDataStore
@@ -34,7 +35,7 @@ namespace nStoredProcedureArguments
 		{
 		public:
 			tCreateAICharactersResponse( int32 param_1 );
-			virtual ~tCreateAICharactersResponse();
+			// The destructor is the implicit one: 0x00551d6f stores no vftable.
 
 			// 0x00552cab: the member at +0x10 through 0x0053fece; 0x00551da4: tResponse's
 			// slot 2 (0x00716280), then the member through 0x0053ffd7.
@@ -43,12 +44,9 @@ namespace nStoredProcedureArguments
 
 		protected:
 			// 0x00551d27 copies a temporary allocator byte to +0x10 and zeroes +0x14..+0x1c:
-			// a default-constructed vector.
-			// 0x00551da4 reads it through 0x0053ffd7, the stream-in operator of a vector of
-			// fn_0054340c_owner. That class is complete only inside unsorted/fn_0053F000.cpp,
-			// and the constructor needs a complete element, so int32 stands in until the
-			// element has a header.
-			std::vector< int32 >	m_10;
+			// a default-constructed vector. 0x00551d6f destroys it through 0x0053f4ea, the
+			// destructor of a vector of tServCharacter.
+			std::vector< tServCharacter >	m_10;
 		};
 
 		// 0x00551e49 takes the base's two arguments and the vector by value (ret 0x18).
@@ -60,6 +58,10 @@ namespace nStoredProcedureArguments
 		// base's slot 2, then +0x18 through 0x005526ff.
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
+
+		// HYPOTHESIS: the class and meaning; 0x00551ec0 takes the vector by value and passes it
+		// to 0x005521f3 (taken as the vector's operator=) on the member at +0x18.
+		void fn_00551ec0( std::vector< tAICharacterParameters > value );
 
 		// HYPOTHESIS: the name and meaning; 0x00551ef4 forwards both arguments to the vector's
 		// assign.

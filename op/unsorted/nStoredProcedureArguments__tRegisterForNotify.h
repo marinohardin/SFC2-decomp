@@ -17,9 +17,9 @@ namespace nStoredProcedureArguments { class tRegisterForNotify; }
 	class nStoredProcedureArguments::tRegisterForNotify : public nSwitch::tRequestWithResponse
 	{
 	public:
-		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
-		// not recovered.
 		tRegisterForNotify();
+		// 0x0055f3b1 (ret 4) hands its argument to tNotify's copy constructor for +0x1c.
+		tRegisterForNotify( const tNotify& notify );
 		virtual ~tRegisterForNotify();
 
 		// 0x0055f42c streams the member at +0x1c through the tStreamable operator (its

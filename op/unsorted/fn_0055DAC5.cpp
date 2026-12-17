@@ -59,13 +59,9 @@ void tRequestChatServerInfo::tRequestChatServerInfoResponse::vfunction3( nDataSt
 
 
 
-// HYPOTHESIS: the sub-object at +0x10 and its owner are of unknown classes.
-class fn_0055db40_Holder
-{
-public:
-	void fn_0055db40( int param_1 );
-};
-
+// HYPOTHESIS: the owner is tRequestChatServerInfo::tRequestChatServerInfoResponse (its
+// nChat::tServerInfo at +0x10) and the argument a const nChat::tServerInfo&; the recorded
+// symbol keeps this name and signature until the rename lands.
 class fn_0055db31_Owner
 {
 public:
@@ -73,14 +69,17 @@ public:
 
 protected:
 	char f00[0x10];
-	fn_0055db40_Holder f10;
+	nChat::tServerInfo f10;
 };
 
 // FUNCTION: STARFLEETOP 0x0055db31
 void fn_0055db31_Owner::fn_0055db31( int param_1 )
 {
-	f10.fn_0055db40( param_1 );
+	f10 = *(const nChat::tServerInfo*)param_1;
 }
+
+// The implicit assignment operator of nChat::tServerInfo (0x0055db31 calls it).
+// FUNCTION: STARFLEETOP 0x0055db40 ??4tServerInfo@nChat@@QAEAAV01@ABV01@@Z
 
 // HYPOTHESIS: a class holding a string; the class is not known yet.
 class fn_0055dbb1_Owner

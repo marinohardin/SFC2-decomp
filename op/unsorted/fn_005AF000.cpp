@@ -1,23 +1,83 @@
+#include <algorithm>
 #include <vector>
 #include <new>
 
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/nAsyncMapProcedures__tMoveAIs.h"
+#include "unsorted/tHexPoint.h"
 
-// HYPOTHESIS: an 8-byte head of unidentified type, then a vector of database IDs
-// (~vector<tID> is 0x0053d691); the owning class is not identified.
+// HYPOTHESIS: a member of unidentified type, assigned through 0x0053e0e7.
+class fn_0053e0e7_object
+{
+public:
+	void fn_0053e0e7( const fn_0053e0e7_object &other );
+};
+
+// HYPOTHESIS: two nested pairs ending in a vector of database IDs (~vector<tID> is 0x0053d691);
+// the implicit pair assignment and copy give the original's code. The owning class is not identified.
 class fn_005af139_object
 {
 public:
 	~fn_005af139_object();
 
-	int field_00[2];
-	std::vector< nDatabase::tID > field_08;
+	std::pair< int, std::pair< int, std::vector< nDatabase::tID > > > field_00;
 };
 
 // FUNCTION: STARFLEETOP 0x005af139
 fn_005af139_object::~fn_005af139_object()
 {
+}
+
+// HYPOTHESIS: a 0x14-byte element with a test taking one word (0x005b69e9); not identified.
+class fn_005b69e9_element
+{
+public:
+	bool fn_005b69e9( int value );
+
+	int field_00[5];
+};
+
+// HYPOTHESIS: the owner of a vector of those at +0x84; the class is not identified.
+class fn_005af141_object
+{
+public:
+	bool fn_005af141( int value );
+
+	int field_00[0x21];
+	std::vector< fn_005b69e9_element > field_84;
+};
+
+// MATCH-ONLY: the search as an inlined helper, so that the end is read before the start.
+inline fn_005b69e9_element* fn_005af141_find(fn_005b69e9_element* first, fn_005b69e9_element* last, int value )
+{
+	for ( ; first != last; ++first )
+	{
+		if ( first->fn_005b69e9( value ) )
+			break;
+	}
+	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x005af141
+bool fn_005af141_object::fn_005af141( int value )
+{
+	fn_005b69e9_element* found = fn_005af141_find( field_84.begin(), field_84.end(), value );
+	bool result = found != field_84.end();
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x005af1ce
+template<> std::vector<fn_005bb6fc_element>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+void fn_005af1ce_use( std::vector<fn_005bb6fc_element> * elements )
+{
+	elements->~vector();
 }
 
 // HYPOTHESIS: the library's vector::push_back for two element types that are not identified
@@ -52,11 +112,108 @@ void fn_005af201_vector::push_back( const fn_005af201_element& _X )
 	insert( end(), 1, _X );
 }
 
+// The library's vector::erase( iterator ) for the element of 0x005af1ce.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005af212
+template<> fn_005bb6fc_element* std::vector<fn_005bb6fc_element>::erase( fn_005bb6fc_element* _P )
+{
+	copy( _P + 1, end(), _P );
+	_Destroy( _Last - 1, _Last );
+	--_Last;
+	return (_P);
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the erase above out of line.
+void fn_005af212_use( std::vector<fn_005bb6fc_element> * elements )
+{
+	elements->erase( elements->begin() );
+}
+
+// FUNCTION: STARFLEETOP 0x005af266
+template<> std::vector<fn_005af139_object>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+void fn_005af266_use( std::vector<fn_005af139_object> * objects )
+{
+	objects->~vector();
+}
+
+// The range erase of the same class, defined at its address below; the resize calls it.
+template<> fn_005af139_object* std::vector<fn_005af139_object>::erase( fn_005af139_object* _F, fn_005af139_object* _L );
+
+// The library's vector::resize for the same class.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005af299
+template<> void std::vector<fn_005af139_object>::resize( size_type _N, const fn_005af139_object& _X )
+{
+	if (size() < _N)
+		insert( end(), _N - size(), _X );
+	else if (_N < size())
+		erase( begin() + _N, end() );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the resize above out of line.
+void fn_005af299_use( std::vector<fn_005af139_object> * objects, const fn_005af139_object& value )
+{
+	objects->resize( 0, value );
+}
+
 // FUNCTION: STARFLEETOP 0x005af306
 void fn_005af306_vector::push_back( const fn_005af306_element& _X )
 {
 	insert( end(), 1, _X );
 }
+
+// The library's copy for the same class, defined at its address below; the erase calls it.
+namespace std
+{
+template<> fn_005af139_object* copy( fn_005af139_object* _F, fn_005af139_object* _L, fn_005af139_object* _X );
+}
+
+// The library's vector::erase( iterator, iterator ) for the class of 0x005af139.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005af56a
+template<> fn_005af139_object* std::vector<fn_005af139_object>::erase( fn_005af139_object* _F, fn_005af139_object* _L )
+{
+	fn_005af139_object* _S = copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return (_F);
+}
+
+// The library's copy_backward (<xutility>) for the class of 0x005af139.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x005af9a1
+template<> fn_005af139_object* copy_backward( fn_005af139_object* _F, fn_005af139_object* _L, fn_005af139_object* _X )
+{
+	while (_F != _L)
+		*--_X = *--_L;
+	return (_X);
+}
+
+// The library's copy (<xutility>) for the same class.
+// FUNCTION: STARFLEETOP 0x005af9d9
+template<> fn_005af139_object* copy( fn_005af139_object* _F, fn_005af139_object* _L, fn_005af139_object* _X )
+{
+	for (; _F != _L; ++_X, ++_F)
+		*_X = *_F;
+	return (_X);
+}
+
+// The library's _Construct (<xmemory>) for the same class.
+// FUNCTION: STARFLEETOP 0x005afa10
+template<> void _Construct( fn_005af139_object* _P, const fn_005af139_object& _V )
+{
+	new ((void*)_P) fn_005af139_object(_V);
+}
+};
 
 // HYPOTHESIS: the element type whose copy constructor is 0x005aeb4d; not identified.
 struct fn_005aeb4d_element
@@ -85,14 +242,7 @@ fn_005bb6fc_element &fn_005bb6fc_element::operator=( const fn_005bb6fc_element &
 	return *this;
 }
 
-// HYPOTHESIS: a member of unidentified type, assigned through 0x0053e0e7.
-class fn_0053e0e7_object
-{
-public:
-	void fn_0053e0e7( const fn_0053e0e7_object &other );
-};
-
-// HYPOTHESIS: a word and that member; the class is not identified.
+// HYPOTHESIS: a word and the member assigned through 0x0053e0e7; the class is not identified.
 class fn_005afaa6_object
 {
 public:
@@ -109,3 +259,81 @@ fn_005afaa6_object &fn_005afaa6_object::operator=( const fn_005afaa6_object &oth
 	field_04.fn_0053e0e7( other.field_04 );
 	return *this;
 }
+
+// HYPOTHESIS: the library's sort with a predicate (<algorithm>) over points; the element is the
+// class whose copy constructor is 0x005b6973, the predicate's type is taken to be a function
+// pointer, and the three helpers are 0x005afedf, 0x005afc2d and 0x005afd17.
+typedef bool (*fn_005afac3_predicate)( const tHexPoint&, const tHexPoint& );
+
+namespace std
+{
+template<> void _Insertion_sort_1( tHexPoint* _F, tHexPoint* _L, fn_005afac3_predicate _P, tHexPoint* );
+template<> void _Sort( tHexPoint* _F, tHexPoint* _L, fn_005afac3_predicate _P, tHexPoint* );
+template<> void _Unguarded_insert( tHexPoint* _L, tHexPoint _V, fn_005afac3_predicate _P );
+
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005afac3
+template<> void _Sort_0( tHexPoint* _F, tHexPoint* _L, fn_005afac3_predicate _P, tHexPoint* )
+{
+	if (_L - _F <= _SORT_MAX)
+		_Insertion_sort(_F, _L, _P);
+	else
+	{
+		_Sort(_F, _L, _P, (tHexPoint*)0);
+		_Insertion_sort(_F, _F + _SORT_MAX, _P);
+		for (tHexPoint* _M = _F + _SORT_MAX; _M != _L; ++_M)
+			_Unguarded_insert(_M, tHexPoint(*_M), _P);
+	}
+}
+};
+
+// The library's random_shuffle helper (<algorithm>) over the 0x20-byte elements.
+// HYPOTHESIS: the element is the one of 0x005af1ce; its swap (0x005b00af) is not identified.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+namespace std
+{
+template<> void _Iter_swap( fn_005bb6fc_element* _X, fn_005bb6fc_element* _Y, fn_005bb6fc_element* );
+
+// FUNCTION: STARFLEETOP 0x005afb2f
+template<> void _Random_shuffle( fn_005bb6fc_element* _F, fn_005bb6fc_element* _L, int* )
+{
+	const int _RBITS = 15;
+	const int _RMAX = (1U << _RBITS) - 1;
+	fn_005bb6fc_element* _Next = _F;
+	for (unsigned long _X = 2; ++_Next != _L; ++_X)
+	{
+		unsigned long _Rm = _RMAX;
+		unsigned long _Rn = rand() & _RMAX;
+		for (; _Rm < _X && _Rm != ~0UL; _Rm = _Rm << _RBITS | _RMAX)
+			_Rn = _Rn << _RBITS | _RMAX;
+		iter_swap(_Next, _F + int(_Rn % _X));
+	}
+}
+};
+
+// HYPOTHESIS: the library's sort with a predicate (<algorithm>) over characters; the predicate's
+// type is taken to be a function pointer, and the three helpers are 0x005b00fa, 0x005afd6f and
+// 0x005afe7e.
+typedef bool (*fn_005afb95_predicate)( const tServCharacter&, const tServCharacter& );
+
+namespace std
+{
+template<> void _Insertion_sort_1( tServCharacter* _F, tServCharacter* _L, fn_005afb95_predicate _P, tServCharacter* );
+template<> void _Sort( tServCharacter* _F, tServCharacter* _L, fn_005afb95_predicate _P, tServCharacter* );
+template<> void _Unguarded_insert( tServCharacter* _L, tServCharacter _V, fn_005afb95_predicate _P );
+
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005afb95
+template<> void _Sort_0( tServCharacter* _F, tServCharacter* _L, fn_005afb95_predicate _P, tServCharacter* )
+{
+	if (_L - _F <= _SORT_MAX)
+		_Insertion_sort(_F, _L, _P);
+	else
+	{
+		_Sort(_F, _L, _P, (tServCharacter*)0);
+		_Insertion_sort(_F, _F + _SORT_MAX, _P);
+		for (tServCharacter* _M = _F + _SORT_MAX; _M != _L; ++_M)
+			_Unguarded_insert(_M, tServCharacter(*_M), _P);
+	}
+}
+};

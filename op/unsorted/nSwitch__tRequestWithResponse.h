@@ -33,7 +33,11 @@ namespace nSwitch { class tRequestWithResponse : public nDataStore::tStreamable
 		// HYPOTHESIS: the second argument's type and meaning are not recovered.
 		tRequestWithResponse();
 		tRequestWithResponse( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
+		// Out of line at 0x0059f71d; 0x0059f653 calls it.
+		tRequestWithResponse( const tRequestWithResponse& copy );
 		virtual ~tRequestWithResponse();
+		// Out of line at 0x0059f6eb.
+		tRequestWithResponse& operator=( const tRequestWithResponse& copy );
 		// Slot 1 of the vftables (0x00716460); the derived requests' StreamOut, such as
 		// 0x0054ee75, call it first.
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
@@ -48,12 +52,18 @@ namespace nSwitch { class tRequestWithResponse : public nDataStore::tStreamable
 		// tSwitch::fn_00714000 and fn_00714020, if the byte at +0xc is set.
 		virtual void vfunction5( nSwitch::tResponse& response );
 		virtual void vfunction6( nSwitch::tResponse& response );
-		// HYPOTHESIS: virtual slots 8 and 9, which 0x00565464 calls statically on a local
-		// request. The first returns, held by a smart pointer, the address the response goes
-		// to; the second returns the flags nSwitch::tSwitch::fn_00714020 sends the response
-		// with.
-		tSmartPtr<nSwitch::tAddress> vfunction8();
-		int vfunction9();
+		// HYPOTHESIS: slot 6 is not recovered; it is declared so that the next two land at
+		// vftable offsets 0x1c and 0x20.
+		virtual void vfunction7();
+		// Virtual: 0x00569356 calls them through the vftable (0x00565464 binds them statically
+		// on a local request). The first returns, held by a smart pointer, the address the
+		// response goes to; the second returns the flags nSwitch::tSwitch::fn_00714020 sends
+		// the response with.
+		virtual tSmartPtr<nSwitch::tAddress> vfunction8();
+		virtual int vfunction9();
+		// HYPOTHESIS: 0x00716800 stores the reply address at +0x10 and the second argument at
+		// +0x14; the constructor 0x00716370 calls it directly.
+		void fn_00716800( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 
 	protected:
 		// HYPOTHESIS: the names. The destructor 0x00716400 releases the smart pointer at +0x10.

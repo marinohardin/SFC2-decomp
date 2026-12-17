@@ -17,16 +17,20 @@
 
 #include <vector>
 
+class fn_005bbbcb_Object;
+
 namespace nAsyncMapProcedures { class tTakeCensus : public nSwitch::tAsyncProcedure
 {
 public:
 	virtual ~tTakeCensus();
 	virtual void vfunction5();
+	void fn_005b4142();
 
 protected:
 	// HYPOTHESIS: the members are the ones the destructor (0x005b3841) destroys; the gaps are
 	// not recovered.
-	int8u field_44[0x4];
+	// HYPOTHESIS: the object 0x005b4142 calls 0x005bb86e on; class as at tTurnBreak +0xb0.
+	fn_005bbbcb_Object* field_44;
 	nStoredProcedureArguments::tTakeCensusRequest field_48;
 	std::vector<tServCharacter> field_64;
 	int8u field_74[0x4];

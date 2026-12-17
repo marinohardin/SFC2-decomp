@@ -41,9 +41,9 @@ class nStoredProcedureArguments::tRequestChangeHexAttribute : public nDataStore:
 			long field_14;
 		};
 
-		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
-		// not recovered.
 		tRequestChangeHexAttribute();
+		// HYPOTHESIS: the two longs' meaning; 0x0054eb87 copies the play load and the hex.
+		tRequestChangeHexAttribute( long a, long b, const tPlayLoad& playLoad, const tHexPoint& hex );
 		virtual ~tRequestChangeHexAttribute();
 
 		// 0x0054ec6a: the dwords at +0xc and +0x10 through operator<<( int32u ), then the

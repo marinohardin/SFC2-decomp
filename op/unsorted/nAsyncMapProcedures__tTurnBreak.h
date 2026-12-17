@@ -18,6 +18,9 @@ class fn_005bbbcb_Object
 {
 public:
 	bool fn_005bbbcb( c_004280f1* param_1 );
+	// HYPOTHESIS: the same owner as 0x005bbbcb (its neighbour in the code), called through
+	// tTakeCensus +0x44 with that procedure's vector of IDs.
+	void fn_005bb86e( std::vector<nDatabase::tID>* param_1 );
 };
 
 namespace nAsyncMapProcedures { class tTurnBreak : public nSwitch::tAsyncProcedure
