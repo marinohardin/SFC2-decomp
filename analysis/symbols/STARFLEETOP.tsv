@@ -14936,7 +14936,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f6693	function	fn_005f6693					none
 0x005f6799	function	fn_005f6799					none
 0x005f6a3f	function	fn_005f6a3f					none
-0x005f6a75	function	fn_005f6a75					none
+0x005f6a75	function	fn_005f6a75		?fn_005f6a75@@YIHPAH@Z	claim		none
 0x005f6a7b	function	fn_005f6a7b					none
 0x005f6ab1	function	fn_005f6ab1					none
 0x005f6ad7	function	fn_005f6ad7					none
