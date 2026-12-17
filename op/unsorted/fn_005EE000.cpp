@@ -1,7 +1,11 @@
 #include <string>
 
+#include "Common/Log/LogStream.h"
 #include "Common/Thread/Optex.h"
 #include "unsorted/tCurrentTime.h"
+
+void fn_0060d7c6();
+bool fn_0046a62d( char* name );
 
 // HYPOTHESIS: the class of the members below is not identified (no name or vftable is tied
 // to them). It may be tMatchedMission, whose 0x005ee5d4 (hypothesised) follows in this page.
@@ -19,6 +23,7 @@ public:
 	unsigned char fn_005ee289();
 	long fn_005ee2ab();
 	unsigned char* fn_005ee30a();
+	void fn_005ee757();
 	unsigned char fn_005ee872();
 	void fn_005eeca9( unsigned char value );
 	unsigned char fn_005eecb6();
@@ -145,6 +150,17 @@ void __stdcall fn_005ee4bf( unsigned char* object, bool clear )
 	{
 		object[ 0x33 ] = 0;
 	}
+}
+
+// HYPOTHESIS: the log text names tMissionCtrlC::StartMultiplayerGame(), so this may be that
+// member and the class here tMissionCtrlC.
+// FUNCTION: STARFLEETOP 0x005ee757
+void fn_005ee1f6_owner::fn_005ee757()
+{
+	tOptex::tGuard guard( &f_19c );
+	fn_0060d7c6();
+	nLog::info << "MNE: tMissionCtrlC::StartMultiplayerGame() -> To Briefing Screen" << nLog::report;
+	fn_0046a62d( "RunCampaign" );
 }
 
 // FUNCTION: STARFLEETOP 0x005ee872
