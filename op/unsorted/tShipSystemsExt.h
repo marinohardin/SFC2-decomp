@@ -123,6 +123,9 @@ void fn_0044a833();
 
 class tSFCStream;
 
+// Defined in unsorted/fn_0040D63F.cpp.
+void fn_0040d924( int* p, tSFCStream& buf );
+
 // RTTI: tShipSystemsExt : tShipSystems (vtable 0x0079d530, 177 slots).
 // HYPOTHESIS: the overrides are not all declared yet; the layout is read from the members the
 // constructor (0x00448235) builds and sets.
@@ -249,6 +252,9 @@ public:
     virtual int vfunction11( int param_1, int param_2, int param_3 );
     // HYPOTHESIS: the argument is the internals update message: flags at +4, stream at +8.
     virtual void vfunction15( tNetMsg_kUpdateInternals* msg );
+    // HYPOTHESIS: the class and the argument types; 0x00449bfd writes the record that 0x00449c3a
+    // reads (system ID 1, then this object's slot 10).
+    void fn_00449bfd( tSFCStream& buf, int param_2 );
     // 0x00449c3a: called for the record whose system ID is 1.
     void fn_00449c3a( tSFCStream& buf, int param_2 );
     // Also slot 39: the vftable holds this body (0x0044a910) twice.

@@ -30,3 +30,27 @@ void tShipSystemsExt::vfunction25( char* param_1 )
         m941 = false;
     }
 }
+
+// FUNCTION: STARFLEETOP 0x00449bfd
+void tShipSystemsExt::fn_00449bfd( tSFCStream& buf, int param_2 )
+{
+    int flags = 2;
+    if ( ( param_2 & 4U ) > 0 )
+    {
+        flags = 6;
+    }
+    int id = 1;
+    fn_0040d924( &id, buf );
+    vfunction11( (int)&buf, param_2, flags );
+}
+
+// FUNCTION: STARFLEETOP 0x00449c3a
+void tShipSystemsExt::fn_00449c3a( tSFCStream& buf, int param_2 )
+{
+    int flags = 1;
+    if ( ( param_2 & 4U ) > 0 )
+    {
+        flags = 5;
+    }
+    vfunction11( (int)&buf, param_2, flags );
+}

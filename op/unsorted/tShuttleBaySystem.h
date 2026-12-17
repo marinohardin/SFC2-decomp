@@ -142,6 +142,14 @@ public:
     // HYPOTHESIS: drops the ids in field_80 whose ship still exists and, once it is empty,
     // checks the ships of field_3a8 and field_1c8.
     void fn_0044ea7e();
+    // HYPOTHESIS: the class of 0x0044f559 and the types of its last two arguments.
+    void fn_0044f559(int param_1, int param_2, int param_3);
+    bool fn_0044f93c();
+    // HYPOTHESIS: the class, as 0x0044fa4c: it uses field_148 and field_248.
+    bool fn_0044f9fc(int param_1);
+    void fn_0044f98f(int param_1);
+    // HYPOTHESIS: a test 0x0044f93c makes before it goes through the four entries at +0x108.
+    bool fn_0045022a();
     // HYPOTHESIS: takes an index into field_3a8 and a state; 0x0044ea7e passes 4.
     void fn_0044fb1f(int param_1, int param_2);
     // HYPOTHESIS: advances two timers of each entry of field_8c by param_1; once both are full,
@@ -150,6 +158,14 @@ public:
     void fn_0044f071(float param_1);
     void fn_0044f17d(int param_1);
     void fn_0044f222(int param_1);
+    // HYPOTHESIS: 0x0044fa4c to 0x0044fafb have no class in the symbol table; their offsets
+    // are this class's arrays.
+    int fn_0044fa4c();
+    void fn_0044fad7(int param_1);
+    void fn_0044fae6(int param_1);
+    void fn_0044fafb(int param_1);
+    // HYPOTHESIS: the class as above; copies an entry of field_1c8 into field_328.
+    void fn_0044fb0a(int param_1);
     void fn_0044fd2b(int param_1, int param_2);
     void fn_0044ff32();
     void fn_004507b2();
@@ -179,9 +195,8 @@ public:
     char padfc[0x104 - 0xfc];
     // Set by vfunction126.
     int field_104;
-    // HYPOTHESIS: an int array indexed by vfunction131; its length is not recovered.
-    int field_108[1];
-    char pad10c[0x118 - 0x10c];
+    // HYPOTHESIS: four ints indexed by vfunction131; 0x0044f93c loops over the four.
+    int field_108[4];
     // HYPOTHESIS: an int array indexed by vfunction132; its length is not recovered.
     int field_118[1];
     char pad11c[0x128 - 0x11c];
@@ -195,15 +210,17 @@ public:
     int field_148[32];
     // HYPOTHESIS: 32 entity IDs; the destructor passes 0 to slot 68 of the ship of each.
     int field_1c8[32];
-    // HYPOTHESIS: an int array indexed by vfunction117; its length is not recovered.
-    int field_248[1];
-    char pad24c[0x2c8 - 0x24c];
+    // HYPOTHESIS: 32 ints indexed by vfunction117; 0x0044fa4c adds up the positive ones.
+    int field_248[32];
     // HYPOTHESIS: an int array indexed by vfunction110; its length is not recovered.
     int field_2c8[1];
     char pad2cc[0x2d8 - 0x2cc];
     // A std::string array indexed by vfunction112; the destructor destroys four.
     std::string field_2d8[4];
-    char pad318[0x3a8 - 0x318];
+    // HYPOTHESIS: parallel to field_3a8; 0x0044fae6 copies an entry from it, 0x0044fad7 sets -1.
+    int field_318[4];
+    // HYPOTHESIS: parallel to field_1c8; 0x0044fafb sets an entry to -1.
+    int field_328[32];
     // HYPOTHESIS: 4 entity IDs, treated by the destructor as field_1c8.
     int field_3a8[4];
     // HYPOTHESIS: four 0x24-byte value objects whose destructors store tValueBase's vtable;

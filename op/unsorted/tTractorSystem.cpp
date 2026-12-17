@@ -45,6 +45,13 @@ void tTractorSystem::vfunction62()
     fn_00454851();
 }
 
+// FUNCTION: STARFLEETOP 0x004546e1
+void tTractorSystem::fn_004546e1()
+{
+    field_144 = -1;
+    field_148 = -1;
+}
+
 // FUNCTION: STARFLEETOP 0x004547a9
 void tTractorSystem::vfunction63()
 {
@@ -62,4 +69,24 @@ void tTractorSystem::vfunction63()
     }
     field_124 = -1;
     field_45 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00454803
+void tTractorSystem::fn_00454803(int param_1)
+{
+    if (((tEntityShip *)vfunction33())->vfunction32() && param_1 == 0)
+    {
+        return;
+    }
+    if (param_1 != field_138)
+    {
+        bool flag = field_45;
+        vfunction63();
+        if (flag)
+        {
+            field_45 = true;
+            field_3c = 0;
+        }
+    }
+    field_138 = param_1;
 }

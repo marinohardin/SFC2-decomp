@@ -18,6 +18,9 @@ public:
 	virtual void vfunction39(float param_1);
 	// slot 81 (0x00438c39, shared with the other systems that return 2).
 	virtual int vfunction82();
+	// HYPOTHESIS: a member of this class (it lies between its destructor and slot 38, and the symbol
+	// table gives no class): grades the value of slot 10 from 0 to 10.
+	int fn_00438c64();
 
 	// HYPOTHESIS: the system the group updates (slot 38 of it takes the elapsed time); seen in
 	// slot 38 only.

@@ -1,6 +1,47 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00558D27.cpp
-// Functions: 0x00558d27 to 0x00558df5, 8 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	fn_00558D27.cpp
+// Evidence:  page (original file unknown)
+
+#include "unsorted/tSupplyDockInfo.h"
+#include "unsorted/tShip.h"
+
+// HYPOTHESIS: the destructor stores no vftable pointer in the original, so it may be the compiler's implicit one.
+// FUNCTION: STARFLEETOP 0x00558d83
+// FUNCTION: STARFLEETOP 0x00558d27
+tSupplyDockInfo::~tSupplyDockInfo()
+{
+}
+
+#include "unsorted/c_00546027.h"
+#include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
+#include "unsorted/tServerWatchdog.h"
+
+// HYPOTHESIS: the class of these accessors is not known. Each passes the member at +0x10 to an
+// accessor that the symbol table knows under another class, so the bodies are probably folded.
+class fn_00558ddd_Object
+{
+	public:
+		c_004280f1* fn_00558ddd();
+		const nDatabase::tID& fn_00558de5() const;
+		char* fn_00558df5();
+
+		char m_00[0x10];
+		char m_10[4];
+};
+
+// FUNCTION: STARFLEETOP 0x00558ddd
+c_004280f1* fn_00558ddd_Object::fn_00558ddd()
+{
+	return reinterpret_cast<c_00427db2*>(m_10)->fn_0055e60f();
+}
+
+// FUNCTION: STARFLEETOP 0x00558de5
+const nDatabase::tID& fn_00558ddd_Object::fn_00558de5() const
+{
+	return reinterpret_cast<const nStoredProcedureArguments::tSellShipRequest*>(m_10)->fn_0055e613();
+}
+
+// FUNCTION: STARFLEETOP 0x00558df5
+char* fn_00558ddd_Object::fn_00558df5()
+{
+	return reinterpret_cast<tServerWatchdog*>(m_10)->tServerWatchdog::vfunction7();
+}

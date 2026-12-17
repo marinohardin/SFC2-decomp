@@ -1,6 +1,10 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSFCAppConnector.cpp
-// Functions: 0x004cae77 to 0x004cae98, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tSFCAppConnector.h"
+
+// HYPOTHESIS: partial body; the original also walks and clears the container at +0x4, clears
+// the bytes at +0x40 and +0x41 and destroys a member at +0x2c, whose classes are not declared.
+// FUNCTION: STARFLEETOP 0x004cae77
+// FUNCTION: STARFLEETOP 0x004cae98
+tSFCAppConnector::~tSFCAppConnector()
+{
+	fn_004cb12a();
+}

@@ -7,7 +7,14 @@
 
 #include "Tiger/tgthread.h"
 
-// HYPOTHESIS: 0x20 bytes, the RTTI class estimate (tAIDesignateTargetsCalc's is 0x2c).
+// HYPOTHESIS: the four constants at 0x007b0088 (2.0, 1.0, 0.5, 0.1) that 0x0051d9ba selects by
+// its argument; names not recovered.
+extern const float g_007b0088;
+extern const float g_007b008c;
+extern const float g_007b0090;
+extern const float g_007b0094;
+
+// HYPOTHESIS: 0x28 bytes: 0x0051d9ba stores into +0x20, past the RTTI class estimate of 0x20.
 // Its vftable overrides tClientThread's slots 1, 2 and 4 (slot 3 stays tClientThread's
 // 0x0050ed76) and adds slots 5 and 6, which hold _purecall.
 class tAICalculation : public tClientThread
@@ -36,11 +43,15 @@ public:
 	// two functions have no symbol and are taken to be this class's from their addresses).
 	bool field_0d;
 	bool field_0e;
-	char field_0f[0x18 - 0x0f];
+	char field_0f;
+	// HYPOTHESIS: the value 0x0051d9ba picks for its argument.
+	float field_10;
 	// HYPOTHESIS: the constructor stores 0.0 into it.
 	double field_18;
+	// HYPOTHESIS: the argument of 0x0051d9ba.
+	long field_20;
 };
 
-typedef char tAICalculation_size_is_0x20[ sizeof( tAICalculation ) == 0x20 ? 1 : -1 ];
+typedef char tAICalculation_size_is_0x28[ sizeof( tAICalculation ) == 0x28 ? 1 : -1 ];
 
 #endif	// tAICalculation_h
