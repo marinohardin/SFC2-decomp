@@ -21,9 +21,10 @@ namespace nStoredProcedureArguments { class tGetCharacterOpenBidShipIDsRequest :
 	public:
 		class tGetCharacterOpenBidShipIDsResponse;
 
-		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
-		// not recovered.
+		// HYPOTHESIS: the second constructor's parameter names; its types are those of
+		// 0x00552fae.
 		tGetCharacterOpenBidShipIDsRequest();
+		tGetCharacterOpenBidShipIDsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& id );
 		// The destructor is the implicit one. 0x00552f79 destroys field_18 and the base
 		// without storing the vftable, which a written empty destructor does here.
 
