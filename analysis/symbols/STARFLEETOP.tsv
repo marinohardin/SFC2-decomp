@@ -13978,10 +13978,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005da825	function	fn_005da825					none
 0x005da96b	function	fn_005da96b		?fn_005da96b@fn_005da821_owner@@QAEXXZ	claim		none
 0x005da976	function	fn_005da976					none
-0x005dabfa	function	fn_005dabfa					none
+0x005dabfa	function	fn_005dabfa		?fn_005dabfa@fn_005da821_owner@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
 0x005dac19	function	fn_005dac19					none
 0x005dac76	function	fn_005dac76					none
-0x005dad2e	function	fn_005dad2e					none
+0x005dad2e	function	fn_005dad2e		?fn_005dad2e@fn_005da821_owner@@QAEXPAXPBJ@Z	claim		none
 0x005dad5f	function	fn_005dad5f					none
 0x005dad90	function	fn_005dad90					none
 0x005daf4f	function	fn_005daf4f					none

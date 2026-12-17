@@ -5,6 +5,8 @@
 
 #include "Common/Thread/Optex.h"
 
+#include <string>
+
 // HYPOTHESIS: free function on the object at +0x04, as in unsorted/tPresence.cpp.
 void fn_006b9e20( void* object );
 
@@ -18,6 +20,8 @@ public:
 	bool fn_005da7f7();
 	char fn_005da821();
 	void fn_005da96b();
+	void fn_005dabfa( const std::string& value );
+	void fn_005dad2e( void* unused, const long* value );
 
 	char	pad00[0x04];
 	char	m_04[8];
@@ -27,6 +31,7 @@ public:
 	bool	m_51;
 	bool	m_52;
 	char	m_53;
+	std::string	m_54;
 };
 
 // FUNCTION: STARFLEETOP 0x005da7ae
@@ -70,4 +75,25 @@ char fn_005da821_owner::fn_005da821()
 void fn_005da821_owner::fn_005da96b()
 {
 	fn_006b9e20( m_04 );
+}
+
+// FUNCTION: STARFLEETOP 0x005dabfa
+void fn_005da821_owner::fn_005dabfa( const std::string& value )
+{
+	m_50 = true;
+	m_53 = 1;
+	m_54 = value;
+}
+
+// HYPOTHESIS: the first argument is unread and the second one's type is unknown.
+// FUNCTION: STARFLEETOP 0x005dad2e
+void fn_005da821_owner::fn_005dad2e( void* unused, const long* value )
+{
+	m_3c.Enter();
+	m_50 = true;
+	if (*value == 0)
+		m_52 = true;
+	else
+		m_52 = false;
+	m_3c.Leave();
 }
