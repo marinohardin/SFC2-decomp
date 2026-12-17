@@ -11,6 +11,14 @@ void tSFCFireButton::vfunction43( tPoint pt )
 	tPushBtnBase::vfunction43( pt );
 }
 
+// FUNCTION: STARFLEETOP 0x004ca9ff
+void fn_004ca9ff( int param_1 )
+{
+	// MATCH-ONLY: the callers pass an int and the low byte is stored as it is; a plain assignment
+	// to the bool would normalise it.
+	*(char *)&g_009254f6 = (char)param_1;
+}
+
 // FUNCTION: STARFLEETOP 0x004caa09
 void tSFCFireButton::vfunction30()
 {
@@ -25,6 +33,12 @@ void tSFCFireButton::vfunction30()
 		// directly loads it before the store to field_70, where the original loads it after.
 		fn_006849d0( (int)(*(std::vector<void*> *)&field_140.field_08)[ field_70 ] );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004caa57
+tSFCFireButton *fn_004caa57()
+{
+	return new tSFCFireButton;
 }
 
 // FUNCTION: STARFLEETOP 0x004caac9

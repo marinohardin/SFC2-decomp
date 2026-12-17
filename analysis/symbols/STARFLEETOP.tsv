@@ -5855,10 +5855,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ca98d	function	tQuickTipRectangle::scalar_deleting_destructor	tQuickTipRectangle				rtti
 0x004ca9a9	function	tQuickTipRectangle::~tQuickTipRectangle	tQuickTipRectangle	??1tQuickTipRectangle@@UAE@XZ	claim		claim
 0x004ca9e3	function	fn_004ca9e3	tSFCFireButton	?vfunction43@tSFCFireButton@@UAEXUtPoint@@@Z	claim		none
-0x004ca9ff	function	fn_004ca9ff		?fn_004ca9ff@@YAXH@Z	callers		none
+0x004ca9ff	function	fn_004ca9ff		?fn_004ca9ff@@YAXH@Z	claim		none
 0x004caa09	function	fn_004caa09	tSFCFireButton	?vfunction30@tSFCFireButton@@UAEXXZ	claim		none
-0x004caa57	function	fn_004caa57					none
-0x004caa8c	function	tSFCFireButton::tSFCFireButton	tSFCFireButton				rtti
+0x004caa57	function	fn_004caa57		?fn_004caa57@@YAPAVtSFCFireButton@@XZ	claim		none
+0x004caa8c	function	tSFCFireButton::tSFCFireButton	tSFCFireButton	??0tSFCFireButton@@QAE@XZ	add		rtti
 0x004caac9	function	fn_004caac9	tSFCFireButton	?vfunction48@tSFCFireButton@@UAEX_N@Z	claim		none
 0x004caad6	function	fn_004caad6	tSFCFireButton	?vfunction49@tSFCFireButton@@UAEX_N@Z	claim		none
 0x004caae7	function	fn_004caae7	tSFCFireButton	?vfunction50@tSFCFireButton@@UAE_NXZ	claim		none
