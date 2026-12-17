@@ -2165,17 +2165,17 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043b86a	function	fn_0043b86a					none
 0x0043b8c3	function	fn_0043b8c3					none
 0x0043b959	function	tHelmOfficerSystem::tHelmOfficerSystem	tHelmOfficerSystem				rtti
-0x0043bad6	function	fn_0043bad6	tHelmOfficerSystem				vtable
+0x0043bad6	function	fn_0043bad6	tHelmOfficerSystem	?vfunction100@tHelmOfficerSystem@@UAEXJ@Z	claim		vtable
 0x0043baee	function	tHelmOfficerSystem::scalar_deleting_destructor	tHelmOfficerSystem				rtti
 0x0043bb0a	function	tHelmOfficerSystem::~tHelmOfficerSystem	tHelmOfficerSystem				rtti
 0x0043bb7d	function	fn_0043bb7d		?fn_0043bb7d@fn_0043bb7d_owner@@QAEXH@Z	claim		none
 0x0043bb8a	function	fn_0043bb8a		?fn_0043bb8a@fn_0043bb8a_owner@@QAEHXZ	claim		none
-0x0043bb91	function	fn_0043bb91					none
+0x0043bb91	function	fn_0043bb91		?fn_0043bb91@tHelmOfficerSystem@@QAEXH@Z	claim		none
 0x0043bbb7	function	fn_0043bbb7	tHelmOfficerSystem				vtable
 0x0043bdb6	function	fn_0043bdb6					none
 0x0043beed	function	fn_0043beed					none
 0x0043bf5e	function	fn_0043bf5e					none
-0x0043bfc1	function	fn_0043bfc1					none
+0x0043bfc1	function	fn_0043bfc1		?fn_0043bfc1@tHelmOfficerSystem@@QAEHXZ	claim		none
 0x0043bfd7	function	fn_0043bfd7					none
 0x0043bff8	function	fn_0043bff8					none
 0x0043c019	function	fn_0043c019		?fn_0043c019@fn_owner_slot79_result@@QAEDXZ	callers		none
