@@ -1,11 +1,40 @@
 #include "unsorted/tControl.h"
 #include "unsorted/tDisableToggle.h"
 #include "unsorted/tActionBase.h"
+#include "unsorted/tButtonAsset.h"
 
 // FUNCTION: STARFLEETOP 0x004c93a4
 // FUNCTION: STARFLEETOP 0x004c93c0
 tDisableToggle::~tDisableToggle()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x004c9429
+void tDisableToggle::vfunction37( tAsset *asset )
+{
+	tValueBtnAsset *btn = dynamic_cast< tValueBtnAsset * >( asset );
+	if ( btn == 0 )
+		return;
+
+	tString text;
+	// HYPOTHESIS: tButtonAsset holds a tString at +0xb0, a word at +0xd8 and a short at +0xdc;
+	// its header declares that space as bytes only.
+	tString &name = *(tString *)&btn->field_B0[ 0 ];
+	// The text is taken out of the asset while tValueBtn loads it, and put back after.
+	if ( name.mStrLen() )
+	{
+		text = name;
+		name = "";
+	}
+	tValueBtn::vfunction37( btn );
+	if ( text.mStrLen() )
+	{
+		// HYPOTHESIS: the sprite control's vector of images, read as in vfunction42.
+		int count = (*(std::vector<void*> *)&btn->field_11C.field_08).size();
+		unsigned short id = *(unsigned short *)&btn->field_B0[ 0xdc - 0xb0 ];
+		field_1e4.fn_004cc85e( id, *(int *)&btn->field_B0[ 0xd8 - 0xb0 ], text.mCharStr(), count );
+		name = text;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004c9510

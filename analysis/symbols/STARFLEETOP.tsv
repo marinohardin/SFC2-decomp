@@ -5769,7 +5769,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c933b	function	tDisableToggle::~tDisableToggle	tDisableToggle	??0tDisableToggle@@QAE@XZ	callers		rtti
 0x004c93a4	function	tDisableToggle::scalar_deleting_destructor	tDisableToggle	??_GtDisableToggle@@UAEPAXI@Z	claim		rtti
 0x004c93c0	function	tDisableToggle::~tDisableToggle	tDisableToggle	??1tDisableToggle@@UAE@XZ	claim		claim
-0x004c9429	function	fn_004c9429	tDisableToggle				vtable
+0x004c9429	function	fn_004c9429	tDisableToggle	?vfunction37@tDisableToggle@@UAEXPAVtAsset@@@Z	claim		vtable
 0x004c9510	function	fn_004c9510	tDisableToggle	?vfunction8@tDisableToggle@@UAEXPBUtRect@@@Z	claim		none
 0x004c9546	function	fn_004c9546	tDisableToggle	?vfunction49@tDisableToggle@@UAEXPBD@Z	claim		none
 0x004c9592	function	fn_004c9592	tDisableToggle	?vfunction48@tDisableToggle@@UAEXABVtString@@@Z	claim		none

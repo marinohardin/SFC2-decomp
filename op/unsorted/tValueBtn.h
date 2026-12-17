@@ -47,6 +47,8 @@ public:
 	// tButton's. tTransporterGauge's (0x004c4a59) and tMultiStateSel's (0x004c9768) destructors
 	// jump to it, and tCloakButton's (0x004ca6da) calls it.
 	virtual ~tValueBtn();
+	// 0x00686c60 (ret 4): the override of tControl's slot 37.
+	virtual void vfunction37( tAsset *asset );
 	// 0x004c1989: the override of tControl's slot 41.
 	virtual void *vfunction41();
 	// 0x004c96c2: tControl's slot 42, then 0x00685fc0 on field_144.

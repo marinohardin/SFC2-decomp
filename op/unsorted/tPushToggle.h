@@ -40,6 +40,10 @@ public:
 	// HYPOTHESIS: sets the text; tDisableToggle::vfunction48 (0x004c9592) calls it on its member
 	// at +0x1e4 with 0, 8 and its tString at +0x1b8.
 	void fn_004cc96a( int param_1, int param_2, tString *text );
+	// HYPOTHESIS: sets the member up from a text; tDisableToggle::vfunction37 (0x004c9429) passes
+	// the asset's short at +0xdc (zero-extended) and word at +0xd8, the text and the count of its
+	// images.
+	void fn_004cc85e( int param_1, int param_2, char *text, int count );
 
 	unsigned char field_0[ 8 ];
 };
