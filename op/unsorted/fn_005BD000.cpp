@@ -8,14 +8,34 @@
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/tChatChannel.h"
 
+// The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
+// copy (0x004296c8). With its body in view the compiler sets no unwind state before the
+// member's destructor call, as the original does (as in unsorted/fn_00544000.cpp).
+// MATCH-ONLY: the SDK declares no throw(); the operator delete in the body would otherwise keep
+// the unwind state store.
+// HYPOTHESIS: it belongs in Common/Thread/Optex.h, shared by the units, once they can move.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
 // HYPOTHESIS: the wrapped type is std::vector< tChatChannel >; the pointee's destructor
 // 0x005bd3db steps by 0x2c.
 template<> void tSingleAccessWrapper<std::vector<tChatChannel> >::Delete();
 
 // The game's out-of-line copy of the SDK's inline destructor.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// HYPOTHESIS: the rebuilt body stores a -1 unwind state the original does not; the original's
-// copy is of the inline destructor, which this unit has no use of yet.
 // FUNCTION: STARFLEETOP 0x005bd25d
 template<> tSingleAccessWrapper<std::vector<tChatChannel> >::~tSingleAccessWrapper()
 {
