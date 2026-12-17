@@ -10082,13 +10082,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00551dd2	function	nStoredProcedureArguments::tCreateAICharactersRequest::tCreateAICharactersRequest	nStoredProcedureArguments::tCreateAICharactersRequest	??0tCreateAICharactersRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x00551df8	function	nStoredProcedureArguments::tCreateAICharactersRequest::scalar_deleting_destructor	nStoredProcedureArguments::tCreateAICharactersRequest				fid
 0x00551e14	function	nStoredProcedureArguments::tCreateAICharactersRequest::~tCreateAICharactersRequest	nStoredProcedureArguments::tCreateAICharactersRequest	??1tCreateAICharactersRequest@nStoredProcedureArguments@@UAE@XZ	claim		fid
-0x00551e49	function	nStoredProcedureArguments::tCreateAICharactersRequest::tCreateAICharactersRequest	nStoredProcedureArguments::tCreateAICharactersRequest				rtti
+0x00551e49	function	nStoredProcedureArguments::tCreateAICharactersRequest::tCreateAICharactersRequest	nStoredProcedureArguments::tCreateAICharactersRequest	??0tCreateAICharactersRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@JV?$vector@VtAICharacterParameters@@V?$allocator@VtAICharacterParameters@@@std@@@std@@@Z	claim		rtti
 0x00551ec0	function	fn_00551ec0					none
 0x00551ef4	function	fn_00551ef4		?fn_00551ef4@tCreateAICharactersRequest@nStoredProcedureArguments@@QAEXPBVtAICharacterParameters@@0@Z	claim		none
 0x00551f07	function	fn_00551f07	nStoredProcedureArguments::tCreateAICharactersRequest	?StreamOut@tCreateAICharactersRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x00551f26	function	fn_00551f26	nStoredProcedureArguments::tCreateAICharactersRequest	?StreamIn@tCreateAICharactersRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00551f45	function	fn_00551f45		??4?$vector@VtServCharacter@@V?$allocator@VtServCharacter@@@std@@@std@@QAEAAV01@ABV01@@Z	callers		none
-0x00552153	function	fn_00552153					none
+0x00552153	function	fn_00552153		??0?$vector@VtAICharacterParameters@@V?$allocator@VtAICharacterParameters@@@std@@@std@@QAE@ABV01@@Z	add		none
 0x005521be	function	fn_005521be		??1?$vector@VtAICharacterParameters@@V?$allocator@VtAICharacterParameters@@@std@@@std@@QAE@XZ	add		none
 0x005521f3	function	fn_005521f3					none
 0x005523cb	function	fn_005523cb		?assign@?$vector@VtAICharacterParameters@@V?$allocator@VtAICharacterParameters@@@std@@@std@@QAEXPBVtAICharacterParameters@@0@Z	add		none

@@ -51,9 +51,9 @@ namespace nStoredProcedureArguments
 			std::vector< int32 >	m_10;
 		};
 
-		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
-		// not recovered.
+		// 0x00551e49 takes the base's two arguments and the vector by value (ret 0x18).
 		tCreateAICharactersRequest();
+		tCreateAICharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, std::vector< tAICharacterParameters > param_3 );
 		// The destructor is the implicit one: 0x00551e14 stores no vftable.
 
 		// 0x00551f07: the base's StreamOut, then +0x18 through 0x005526a6; 0x00551f26: the
