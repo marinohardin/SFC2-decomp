@@ -1,6 +1,31 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00547000.cpp
-// Functions: 0x0054710c to 0x005475a4, 16 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+// Functions with no unit or class evidence on the 4 KB page 0x00547000; original file unknown.
+
+#include "Common/DynamicAllocator.h"
+#include "unsorted/tNewsStory.h"
+#include "unsorted/tNotify.h"
+
+// FUNCTION: STARFLEETOP 0x00547448
+char tNewsStory::fn_00547448() const
+{
+	return fField49;
+}
+
+// FUNCTION: STARFLEETOP 0x0054744c
+char tNewsStory::fn_0054744c() const
+{
+	return fField4a;
+}
+
+// HYPOTHESIS: the selector returns a const std::string&; the type the header declares here is
+// the stand-in the sorting predicates compare through.
+// FUNCTION: STARFLEETOP 0x00547450
+fn_0040651e_type* tNewsStory::fn_00547450( int ascii ) const
+{
+	return (fn_0040651e_type*)&fIdiom.fn_005d392a( ascii );
+}
+
+// HYPOTHESIS: the SDK's allocator idiom for the notify class; the global sits at 0x00c384e0
+// and its constructor is 0x00547a2f.
+// FUNCTION: STARFLEETOP 0x0054759a
+tClassAllocator<tNotify> g_00c384e0;

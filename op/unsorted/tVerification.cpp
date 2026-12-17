@@ -19,6 +19,11 @@ tVerification::~tVerification()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x005d0933
+tVerification::tVerification()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005d09d7
 void tVerification::StreamOut( nDataStore::tOutput& output ) const
 {

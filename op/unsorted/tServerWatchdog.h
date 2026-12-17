@@ -18,7 +18,9 @@
 class tServerWatchdog : public nSwitch::tCreateHandler
 {
 public:
-	tServerWatchdog();							// STARFLEETOP 0x005d4ac6
+	// HYPOTHESIS: the parameter names; the constructor copies `name` into field_44 and hands it to
+	// tCreateHandler, and copies `text` into field_34.
+	tServerWatchdog( const std::string& text, const nSwitch::tUniqueName& name );	// STARFLEETOP 0x005d4ac6
 	virtual ~tServerWatchdog();					// STARFLEETOP 0x005d4b50
 
 	// Slots 1 and 2 are tCreateHandler's, declared here because its header does not declare them

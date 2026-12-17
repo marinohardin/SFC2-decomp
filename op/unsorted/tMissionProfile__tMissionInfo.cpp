@@ -6,6 +6,19 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
 
+// FUNCTION: STARFLEETOP 0x0053d530
+tMissionProfile::tMissionInfo::tMissionInfo() :
+	field_0c( 0 ),
+	field_30( -0.1f )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0053d5ab
+tMissionProfile::tMissionInfo::tMissionInfo( const fn_0053d60f_arg& source )
+{
+	fn_0053d60f( source );
+}
+
 // FUNCTION: STARFLEETOP 0x0053d60f
 void tMissionProfile::tMissionInfo::fn_0053d60f( const fn_0053d60f_arg& source )
 {
@@ -25,4 +38,14 @@ void tMissionProfile::tMissionInfo::StreamIn( nDataStore::tInput& input )
 {
 	input >> field_20 >> field_30 >> field_10;
 	field_0c = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0054022d
+tMissionProfile::tMissionInfo::tMissionInfo( const tMissionInfo& source )
+	: nDataStore::tStreamable( source ),
+	  field_0c( source.field_0c ),
+	  field_10( source.field_10 ),
+	  field_20( source.field_20 ),
+	  field_30( source.field_30 )
+{
 }

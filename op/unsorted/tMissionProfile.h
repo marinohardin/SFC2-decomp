@@ -39,6 +39,7 @@ class tTeamInfo : public nDataStore::tStreamable
 {
 public:
 	tTeamInfo();
+	tTeamInfo( const tTeamInfo& source );
 	virtual ~tTeamInfo();
 
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
@@ -70,6 +71,8 @@ public:
 	{
 	public:
 		tMissionInfo();
+		tMissionInfo( const fn_0053d60f_arg& source );
+		tMissionInfo( const tMissionInfo& source );
 
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );

@@ -14,6 +14,8 @@
 
 #include "Common/BaseTypes.h"
 
+class tFormatStr;
+
 class tScrollText_Base
 {
 public:
@@ -22,9 +24,14 @@ public:
 	// The pure slots take the signatures of tScrollText_SFC's overrides.
 	// Slot 1 (0x0050b3c8 in the derived class): empties the list of lines.
 	virtual void	vfunction2() = 0;
-	// HYPOTHESIS: slots 2 to 4 only hold their places; their signatures are not recovered.
-	virtual void	vfunction3();
-	virtual void	vfunction4();
+	// Slot 2 (0x0050b07d): formats element 'index' of a string group and adds it, after slot
+	// 12's repeat check when the delay is positive.
+	// HYPOTHESIS: the argument types and order, from the callees.
+	virtual void	vfunction3( tFormatStr* format, char* group, long index, long param_4, float delay );
+	// Slot 3 (0x0050afe1): formats the text a string tag names and adds it, after slot 12's
+	// repeat check when the delay is positive.
+	// HYPOTHESIS: the argument types and order, from the callees.
+	virtual void	vfunction4( tFormatStr* format, char* tag, long param_3, float delay );
 	// Slot 4 (0x0050b1a0): adds element 'index' of a string group, after slot 12's repeat check
 	// when the delay is positive.
 	// HYPOTHESIS: the argument types, from the callees.

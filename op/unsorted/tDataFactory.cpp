@@ -5,6 +5,13 @@
 
 #include "unsorted/tDataFactory.h"
 
+// FUNCTION: STARFLEETOP 0x005b5190
+tDataFactory::tDataFactory( const char* param_1 )
+	: tGFSection( "" )
+{
+	fn_005b52db( param_1 );
+}
+
 // MATCH-ONLY: the body is empty on purpose; 0x005b52fe (11 bytes) only sets the vtable and calls
 // tGFSection's destructor, and both addresses score 100% exact from this definition.
 // FUNCTION: STARFLEETOP 0x005b52bf
@@ -12,4 +19,13 @@
 // FUNCTION: STARFLEETOP 0x005b52fe
 tDataFactory::~tDataFactory()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x005b566b
+void tDataFactory::WriteStream( std::ostream* stream, std::string prefix )
+{
+	if ( stream != 0 )
+	{
+		tGFSection::WriteStream( stream, prefix );
+	}
 }

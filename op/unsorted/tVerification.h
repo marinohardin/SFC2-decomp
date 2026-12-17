@@ -21,6 +21,7 @@
 class tVerification : public nDataStore::tStreamable
 {
 public:
+	tVerification();
 	tVerification( const tVerification& other );
 	virtual ~tVerification();
 

@@ -16,12 +16,26 @@ class tMetaClientNewsCtlrC;
 class tMetaClientNewsPanel : public tMetaClientPanel
 {
 public:
+	tMetaClientNewsPanel();
 	virtual ~tMetaClientNewsPanel();
+
+	// Slot 3 (0x005df134).
+	virtual bool	fn_slot3( void );
+
+	// Slot 4 (0x005df17a): registers the three members below as callbacks 0, 2 and 3.
+	virtual void	fn_slot4( void );
 
 	// Slot 15 (0x005df479).
 	virtual void	fn_slot15( void );
 
 	void fn_005df230();
+
+	// The callbacks slot 4 registers (0x005df484, 0x005df4ee, 0x005df557).
+	// HYPOTHESIS: their argument is the tAsyncProcedure** tMemberCallback hands on, as in
+	// tPlayerInfoPanel's slot 4.
+	void fn_005df484( nSwitch::tAsyncProcedure** result );
+	void fn_005df4ee( nSwitch::tAsyncProcedure** result );
+	void fn_005df557( nSwitch::tAsyncProcedure** result );
 
 protected:
 	// +0xd8: deleted by the destructor; slot 15 passes it to tMetaClientNewsCtlrC's fn_005dd4bb.
