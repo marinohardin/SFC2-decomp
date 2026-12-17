@@ -20,6 +20,42 @@ fn_005af139_object::~fn_005af139_object()
 {
 }
 
+// HYPOTHESIS: a 0x14-byte element with a test taking one word (0x005b69e9); not identified.
+class fn_005b69e9_element
+{
+public:
+	bool fn_005b69e9( int value );
+
+	int field_00[5];
+};
+
+// HYPOTHESIS: the owner of a vector of those at +0x84; the class is not identified.
+class fn_005af141_object
+{
+public:
+	bool fn_005af141( int value );
+
+	int field_00[0x21];
+	std::vector< fn_005b69e9_element > field_84;
+};
+
+// MATCH-ONLY: the search as an inlined helper, so that the end is read before the start.
+inline fn_005b69e9_element* fn_005af141_find(fn_005b69e9_element* first, fn_005b69e9_element* last, int value )
+{
+	for ( ; first != last; ++first )
+	{
+		if ( first->fn_005b69e9( value ) )
+			break;
+	}
+	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x005af141
+bool fn_005af141_object::fn_005af141( int value )
+{
+	return fn_005af141_find( field_84.begin(), field_84.end(), value ) != field_84.end();
+}
+
 // HYPOTHESIS: the library's vector::push_back for two element types that are not identified
 // (their insert( iterator, size_type, const T& ) is 0x005af5ae and 0x005af7d1).
 struct fn_005af201_element
@@ -57,6 +93,19 @@ void fn_005af306_vector::push_back( const fn_005af306_element& _X )
 {
 	insert( end(), 1, _X );
 }
+
+// The library's copy_backward (<xutility>) for the class of 0x005af139.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x005af9a1
+template<> fn_005af139_object* copy_backward( fn_005af139_object* _F, fn_005af139_object* _L, fn_005af139_object* _X )
+{
+	while (_F != _L)
+		*--_X = *--_L;
+	return (_X);
+}
+};
 
 // HYPOTHESIS: the element type whose copy constructor is 0x005aeb4d; not identified.
 struct fn_005aeb4d_element
