@@ -17,7 +17,7 @@ public:
 	virtual void vfunction3( void );
 	virtual void vfunction4( void );
 	virtual void vfunction5( void );
-	virtual void vfunction6( void );
+	virtual void vfunction6( int, int, int );
 	virtual void vfunction7( void );
 };
 
@@ -115,4 +115,19 @@ void tHelpMgr_SFC::fn_004c5091( unsigned char enable )
 		m10 = 0;
 		m14 = 0;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004c50b0
+void tHelpMgr_SFC::fn_004c50b0( int a, int b, int c )
+{
+	fn_004c5049();
+	g_p00925370->vfunction6( a, b, c );
+}
+
+// FUNCTION: STARFLEETOP 0x004c51fb
+void tHelpMgr_SFC::fn_004c51fb( const char *text )
+{
+	if ( m90 != text && m1c != 0 )
+		fn_004c5049();
+	m90 = text;
 }
