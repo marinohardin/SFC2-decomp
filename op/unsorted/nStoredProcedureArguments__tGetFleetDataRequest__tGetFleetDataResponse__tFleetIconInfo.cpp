@@ -22,6 +22,7 @@ namespace nStoredProcedureArguments
 		{
 		public:
 			tFleetIconInfo();
+			tFleetIconInfo( const tFleetIconInfo& other );
 			virtual ~tFleetIconInfo();
 			tFleetIconInfo& operator=( const tFleetIconInfo& other );
 
@@ -80,6 +81,19 @@ namespace nStoredProcedureArguments
 		field_48 = other.field_48;
 		field_4c = other.field_4c;
 		return *this;
+	}
+
+	// FUNCTION: STARFLEETOP 0x00554d47
+	tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo::tFleetIconInfo( const tFleetIconInfo& other )
+		: nDataStore::tStreamable( other ),
+		  field_0c( other.field_0c ),
+		  field_1c( other.field_1c ),
+		  field_2c( other.field_2c ),
+		  field_40( other.field_40 ),
+		  field_44( other.field_44 ),
+		  field_48( other.field_48 ),
+		  field_4c( other.field_4c )
+	{
 	}
 
 };
