@@ -28,3 +28,21 @@ void fn_0068ff60_Root::fn_006926e0( tDir dir )
 {
 	((fn_006926e0_owner *)this)->body_006926e0(((int *)&dir)[0], ((int *)&dir)[1], ((int *)&dir)[2], ((int *)&dir)[3]);
 }
+
+// HYPOTHESIS: the name of the argument; the body only shows that its top byte is cleared.
+// FUNCTION: STARFLEETOP 0x00692e40
+unsigned int fn_00692e40( unsigned int value )
+{
+	return value & 0xffffff;
+}
+
+#include "Tiger/tstring.h"
+
+// HYPOTHESIS: unclaimed callee; the parameter types follow what is passed to it here.
+void fn_00693020( char *a, char *b, int c );
+
+// FUNCTION: STARFLEETOP 0x00692ff0
+void fn_00692ff0( tString &a, tString &b, int c )
+{
+	fn_00693020( a.mOSString(), b.mOSString(), c );
+}

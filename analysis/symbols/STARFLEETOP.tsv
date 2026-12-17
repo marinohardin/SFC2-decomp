@@ -18295,15 +18295,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00692b40	function	fn_00692b40					none
 0x00692d40	function	fn_00692d40					none
 0x00692dc0	function	fn_00692dc0					none
-0x00692e40	function	fn_00692e40					none
+0x00692e40	function	fn_00692e40		?fn_00692e40@@YAII@Z	claim		none
 0x00692e50	function	fn_00692e50					none
 0x00692e79	function	fn_00692e79					none
 0x00692ed0	function	fn_00692ed0					none
 0x00692ee0	function	fn_00692ee0					none
 0x00692f00	function	fn_00692f00					none
 0x00692f60	function	fn_00692f60					none
-0x00692ff0	function	fn_00692ff0					none
-0x00693020	function	fn_00693020					none
+0x00692ff0	function	fn_00692ff0		?fn_00692ff0@@YAXAAVtString@@0H@Z	claim		none
+0x00693020	function	fn_00693020		?fn_00693020@@YAXPAD0H@Z	add		none
 0x006930d0	function	tEvtMgr::tEvtMgr_Constructor_or_Destructor	tEvtMgr				rtti
 0x006930f0	function	fn_006930f0					none
 0x00693100	function	tEvtMgr::tEvtMgr_Constructor_or_Destructor	tEvtMgr				rtti
