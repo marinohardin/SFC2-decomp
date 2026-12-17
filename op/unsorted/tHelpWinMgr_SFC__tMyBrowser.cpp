@@ -10,3 +10,9 @@ void tHelpWinMgr_SFC::tMyBrowser::vfunction9( short left, short top, short right
 {
     tObjBase::vfunction9( left, top, right, bottom );
 }
+
+// FUNCTION: STARFLEETOP 0x004c5744
+void tBrowser::vfunction24( const tString &s )
+{
+    field_68 = s;
+}
