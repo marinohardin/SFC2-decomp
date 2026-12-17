@@ -2,8 +2,11 @@
 #ifndef tMissionMap_h
 #define tMissionMap_h
 
+#include "Tiger/tbasic.h"
+
 struct tPoint3;
 class tMapObjectType;
+class tMapInfo;
 
 struct tMapPoint
 {
@@ -30,10 +33,17 @@ public:
 
 	const tMapObjectType& mGetMapData(long x, long y);
 
+	// tAICloakOfficer::vfunction3 (0x00514ba4) tests the byte at +0x24.
+	iTruth mIsThisABlackHoleMap(void) { return fBlackHoleMap; }
 	// returns map width and height
 	static tMapPoint mGetMapDimension(void) { return fMapSize; }
 
 protected:
+	// +0x04: the SDK's const tMapObjectType fOffMapEdge, 0x1c bytes with its std::string. Held
+	// as bytes until unsorted/MapObject.h declares the string.
+	char fOffMapEdge[0x1c];
+	tMapInfo *fInfo;		// +0x20
+	iTruth fBlackHoleMap;	// +0x24
 	// HYPOTHESIS: at 0x00c3ac8c; tAICaptain's 0x0051feca reads the map size there.
 	static tMapPoint fMapSize;
 };
