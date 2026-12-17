@@ -26,7 +26,11 @@ class fn_00925498_Object
 public:
 	virtual void vfunction1( void );
 	virtual void vfunction2( void );
+	virtual void vfunction3( void );
+	virtual void vfunction4( void );
 };
+
+extern "C" __declspec( dllimport ) unsigned long __stdcall timeGetTime( void );
 
 extern fn_00925370_Object *g_p00925370;
 extern fn_00925498_Object *g_p00925498;
@@ -53,6 +57,16 @@ unsigned char tHelpMgr_SFC::fn_004c4fbb( void )
 	return 1;
 }
 
+// FUNCTION: STARFLEETOP 0x004c500b
+void tHelpMgr_SFC::fn_004c500b( void )
+{
+	tStrMgrCore *strings = &m20;
+	strings->mDone();
+
+	g_p00925498->vfunction3();
+	g_p00925370->vfunction3();
+}
+
 // FUNCTION: STARFLEETOP 0x004c502a
 void tHelpMgr_SFC::fn_004c502a( void )
 {
@@ -69,4 +83,36 @@ void tHelpMgr_SFC::fn_004c5035( void )
 unsigned char tHelpMgr_SFC::fn_004c5040( void )
 {
 	return m1c != 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004c5049
+void tHelpMgr_SFC::fn_004c5049( void )
+{
+	if ( m1c != 0 )
+	{
+		m1c = 0;
+		m90 = "";
+		m10 = timeGetTime();
+		m18 = 0;
+		g_p00925498->vfunction4();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004c5080
+void tHelpMgr_SFC::fn_004c5080( void )
+{
+	fn_004c5049();
+	fn_004c5035();
+}
+
+// FUNCTION: STARFLEETOP 0x004c5091
+void tHelpMgr_SFC::fn_004c5091( unsigned char enable )
+{
+	m04 = enable;
+	if ( !enable )
+	{
+		fn_004c5049();
+		m10 = 0;
+		m14 = 0;
+	}
 }
