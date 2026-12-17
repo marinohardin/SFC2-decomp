@@ -9537,7 +9537,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00546a0c	function	tNewsStory::~tNewsStory	tNewsStory				rtti
 0x00546a50	function	tNewsStory::tNewsStory	tNewsStory				rtti
 0x00546ac8	function	tNewsStory::tNewsStory	tNewsStory				rtti
-0x00546b40	function	tNewsStory::tNewsStory	tNewsStory				rtti
+0x00546b40	function	tNewsStory::tNewsStory	tNewsStory	??0tNewsStory@@QAE@ABV0@@Z	add		rtti
 0x00546b9c	function	fn_00546b9c					none
 0x00546bf9	function	fn_00546bf9	tNewsStory				vtable
 0x00546c77	function	fn_00546c77	tNewsStory				vtable
@@ -10585,10 +10585,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055ca03	function	nStoredProcedureArguments::tGetNewsRequest::~tGetNewsRequest	nStoredProcedureArguments::tGetNewsRequest	??1tGetNewsRequest@nStoredProcedureArguments@@UAE@XZ	callers		rtti
 0x0055ca3e	function	fn_0055ca3e					none
 0x0055ca94	function	fn_0055ca94		?fn_0055ca94@@YAAAVtInput@nDataStore@@AAV12@AAV?$list@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@@Z	add		none
-0x0055cb3e	function	fn_0055cb3e					none
-0x0055cb65	function	fn_0055cb65					none
-0x0055cb9f	function	fn_0055cb9f		?_Buynode@?$list@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	add		none
-0x0055cbc6	function	fn_0055cbc6					none
+0x0055cb3e	function	fn_0055cb3e		?clear@?$list@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@QAEXXZ	claim		none
+0x0055cb65	function	fn_0055cb65		?insert@?$list@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@QAE?AViterator@12@V312@ABVtNewsStory@@@Z	claim		none
+0x0055cb9f	function	fn_0055cb9f		?_Buynode@?$list@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	claim		none
+0x0055cbc6	function	fn_0055cbc6		?_Construct@std@@YAXPAVtNewsStory@@ABV2@@Z	claim		none
 0x0055cc14	function	nStoredProcedureArguments::tKillNewsRequest::tKillNewsRequest	nStoredProcedureArguments::tKillNewsRequest				rtti
 0x0055cc4d	function	nStoredProcedureArguments::tKillNewsRequest::scalar_deleting_destructor	nStoredProcedureArguments::tKillNewsRequest				fid
 0x0055cc69	function	nStoredProcedureArguments::tKillNewsRequest::tKillNewsRequest	nStoredProcedureArguments::tKillNewsRequest				rtti
@@ -11624,7 +11624,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00583292	function	fn_00583292					none
 0x005832b9	function	fn_005832b9					none
 0x005832eb	function	fn_005832eb					none
-0x00583342	function	fn_00583342					none
+0x00583342	function	fn_00583342		?erase@?$list@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@QAE?AViterator@12@V312@@Z	add		none
 0x0058337c	function	fn_0058337c					none
 0x005835f2	function	fn_005835f2					none
 0x00583828	function	fn_00583828					none
