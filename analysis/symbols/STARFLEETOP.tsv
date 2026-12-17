@@ -17999,7 +17999,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006870b0	function	tVisObject::tVisObject	tVisObject				rtti
 0x006870d0	function	tVisSprite::scalar_deleting_destructor	tVisSprite				rtti
 0x006870f0	function	fn_006870f0					none
-0x00687140	function	tPushRect::scalar_deleting_destructor	tPushRect				rtti
+0x00687140	function	tPushRect::scalar_deleting_destructor	tPushRect	??_GtPushRect@@UAEPAXI@Z	claim		rtti
 0x00687160	function	tPushBtnBase::~tPushBtnBase	tPushBtnBase				rtti
 0x00687220	function	tTextButton::scalar_deleting_destructor	tTextButton				rtti
 0x00687240	function	tTextButton::~tTextButton	tTextButton				rtti
