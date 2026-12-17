@@ -5,6 +5,8 @@
 
 #include "Common/Thread/Optex.h"
 
+#include <map>
+
 inline tOptex::tGuard::~tGuard()
 {
 	if( fNeedToLeave )
@@ -17,6 +19,8 @@ inline tOptex::tGuard::~tGuard()
 class fn_005bbcab_owner
 {
 public:
+	// HYPOTHESIS: 0x005bb7d9 is taken to be this class's: it locks the same optex at +0x18.
+	int fn_005bb7d9( unsigned long mask );
 	int *fn_005bbcab();
 
 	char	pad00[0x18];
@@ -25,6 +29,23 @@ public:
 	int	m_7e0;
 };
 
+// FUNCTION: STARFLEETOP 0x005bb7d9
+int fn_005bbcab_owner::fn_005bb7d9( unsigned long mask )
+{
+	m_18.Enter();
+
+	// Counts the shifts it takes to move every set bit out of the mask.
+	int count = 0;
+	for( ; mask != 0; mask <<= 1 )
+	{
+		count++;
+	}
+
+	m_18.Leave();
+
+	return count;
+}
+
 // FUNCTION: STARFLEETOP 0x005bbcab
 int *fn_005bbcab_owner::fn_005bbcab()
 {
@@ -32,3 +53,36 @@ int *fn_005bbcab_owner::fn_005bbcab()
 
 	return &m_7e0;
 }
+
+// The game's out-of-line copy of the library's std::map operator[], for a map of two 4-byte types,
+// with the map's insert inlined into it.
+// HYPOTHESIS: key is int and value long; the insert it calls (0x0057f946) does not tell 4-byte
+// types apart.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005bbf50
+template<> long& std::map<int, long>::operator[]( const int& _Kv )
+{
+	iterator _P = insert( value_type( _Kv, long() ) ).first;
+	return ( ( *_P ).second );
+}
+
+// HYPOTHESIS: the owner is unknown; it is a map of 4-byte types, or holds one at +0x0, and this
+// member has the body of the map's operator[] with the insert left out of line.
+class fn_005bbfb1_owner
+{
+public:
+	long& fn_005bbfb1( const int& key );
+
+	std::map<int, long>	m_00;
+};
+
+// FUNCTION: STARFLEETOP 0x005bbfb1
+long& fn_005bbfb1_owner::fn_005bbfb1( const int& key )
+{
+	std::map<int, long>::iterator p = m_00.insert( std::map<int, long>::value_type( key, long() ) ).first;
+	return ( ( *p ).second );
+}
+
+// MATCH-ONLY: the caller of 0x005bbf50 is not written yet; VC6 emits the specialization only
+// once the class is instantiated. Drop this line when the caller lands.
+template class std::map<int, long>;
