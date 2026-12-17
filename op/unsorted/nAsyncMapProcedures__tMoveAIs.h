@@ -20,6 +20,10 @@
 // members are not recovered.
 struct fn_005bb6fc_element
 {
+	// HYPOTHESIS: the assignment at 0x005afa7b is taken to be this element's: the same head and
+	// tHexPoint at +4, and two words that end at 0x20.
+	fn_005bb6fc_element &operator=( const fn_005bb6fc_element &other );
+
 	int32 field_00;
 	tHexPoint field_04;
 	int32 field_18[2];

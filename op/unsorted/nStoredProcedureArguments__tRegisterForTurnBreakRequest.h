@@ -11,6 +11,7 @@
 #include "unsorted/nSwitch__tUniqueName.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tAddressMgr.h"
+#include "unsorted/tCurrentTime.h"
 
 namespace nStoredProcedureArguments
 {
@@ -30,22 +31,14 @@ namespace nStoredProcedureArguments
 		{
 		public:
 			tRegisterForTurnBreakResponse();
+			tRegisterForTurnBreakResponse( const tCurrentTime& time );
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;
 			virtual	void StreamIn( nDataStore::tInput& input );
 
 		protected:
-			// HYPOTHESIS: a streamable member at +0x10 (size 0x30); its type is not recovered.
-			class tMember : public nDataStore::tStreamable
-			{
-			public:
-				virtual	void StreamOut( nDataStore::tOutput& output ) const;
-				virtual	void StreamIn( nDataStore::tInput& input );
-
-			protected:
-				int8u field_0c[0x24];
-			};
-
-			tMember field_10;
+			// The member at +0x10: the constructors build it through tCurrentTime's (0x005c7d70 and
+			// the copy 0x0042739e).
+			tCurrentTime field_10;
 		};
 
 	protected:

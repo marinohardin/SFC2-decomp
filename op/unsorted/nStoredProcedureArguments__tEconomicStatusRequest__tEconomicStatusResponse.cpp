@@ -2,6 +2,7 @@
 //
 #include "unsorted/nStoredProcedureArguments__tEconomicStatusRequest.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DateAndTime.h"
 
 namespace nStoredProcedureArguments
@@ -24,6 +25,14 @@ void tEconomicStatusRequest::tEconomicStatusResponse::StreamOut( nDataStore::tOu
 	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
 
 	output << field_10 << field_3c << field_40;
+}
+
+// FUNCTION: STARFLEETOP 0x0054b51d
+void tEconomicStatusRequest::tEconomicStatusResponse::StreamIn( nDataStore::tInput& input )
+{
+	tResponse::StreamIn( input );
+	// HYPOTHESIS: written through operator<<( int32u ) but read back through operator>>( long& ).
+	input >> field_10 >> reinterpret_cast<long&>( field_3c ) >> reinterpret_cast<long&>( field_40 );
 }
 
 };
