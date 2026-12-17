@@ -38,6 +38,10 @@ namespace tState_Namespace_ScrollText { class tScrollText_SFC : public tScrollTe
 		// none).
 		void	fn_0050b792( long length, unsigned short* text, long param_3 );
 
+		// Loads the font into field_40 on first use; false when none can be had.
+		// HYPOTHESIS: a member of this class and the return type (the symbol table names none).
+		bool	fn_0050b48d();
+
 		// HYPOTHESIS: the first line of a list; each line holds the next at +0x0, its height
 		// at +0xc and times at +0x18 and +0x20 (slot 8).
 		void*	field_04;

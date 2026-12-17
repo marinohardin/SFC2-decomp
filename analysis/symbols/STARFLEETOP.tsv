@@ -7756,7 +7756,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050b420	function	tState_Namespace_ScrollText::tScrollText_SFC::~tScrollText_SFC	tState_Namespace_ScrollText::tScrollText_SFC	??1tScrollText_SFC@tState_Namespace_ScrollText@@UAE@XZ	claim		claim
 0x0050b469	function	tScrollText_Base::~tScrollText_Base	tScrollText_Base	??1tScrollText_Base@@UAE@XZ	claim		claim
 0x0050b470	function	tScrollText_Base::scalar_deleting_destructor	tScrollText_Base	??_GtScrollText_Base@@UAEPAXI@Z	claim		rtti
-0x0050b48d	function	fn_0050b48d					none
+0x0050b48d	function	fn_0050b48d		?fn_0050b48d@tScrollText_SFC@tState_Namespace_ScrollText@@QAE_NXZ	claim		none
 0x0050b4d9	function	fn_0050b4d9		?fn_0050b4d9@tHUDText_SFC@tState_Namespace_HUDText@@QAEXXZ	add		none
 0x0050b505	function	fn_0050b505	tState_Namespace_ScrollText::tScrollText_SFC				vtable
 0x0050b659	function	fn_0050b659	tState_Namespace_HUDText::tHUDText_SFC	?vfunction6@tHUDText_SFC@tState_Namespace_HUDText@@UAEXJJJJ@Z	claim		none
