@@ -74,6 +74,7 @@ class tSupplyDockInfo : public nDataStore::tStreamable
 {
 	public:
 		tSupplyDockInfo();
+		virtual ~tSupplyDockInfo();
 		// HYPOTHESIS: vtable slots 1 and 2 of the base; the bodies in this unit are still declared
 		// under their address names below.
 		virtual void StreamOut(nDataStore::tOutput& output) const;

@@ -10420,8 +10420,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00558c9d	function	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse::tGetSupplyDockInfoResponse	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse				rtti
 0x00558cd6	function	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse				fid
 0x00558cf2	function	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse::~tGetSupplyDockInfoResponse	nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse				fid
-0x00558d27	function	tSupplyDockInfo::~tSupplyDockInfo	tSupplyDockInfo				rtti
-0x00558d83	function	tSupplyDockInfo::scalar_deleting_destructor	tSupplyDockInfo				rtti
+0x00558d27	function	tSupplyDockInfo::~tSupplyDockInfo	tSupplyDockInfo	??1tSupplyDockInfo@@UAE@XZ	claim		rtti
+0x00558d83	function	tSupplyDockInfo::scalar_deleting_destructor	tSupplyDockInfo	??_GtSupplyDockInfo@@UAEPAXI@Z	claim		rtti
 0x00558d9f	function	fn_00558d9f	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse				vtable
 0x00558dbe	function	fn_00558dbe	nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse				vtable
 0x00558ddd	function	fn_00558ddd					none
