@@ -1152,6 +1152,7 @@ address	size	symbol	source	modes	decorated
 0x004351a7	28	tThreadPart::`scalar deleting destructor'	unsorted/tThreadPart.cpp	vc6	??_GtThreadPart@@UAEPAXI@Z
 0x004351c3	7	tCoopThreadPart::vfunction31()	unsorted/tCoopThreadPart.cpp	vc6 guest	?vfunction31@tCoopThreadPart@@UAEJXZ
 0x004351e6	18	twCoopThreadPart::twCoopThreadPart()	unsorted/fn_004351E6.cpp	vc6	??0twCoopThreadPart@@QAE@XZ
+0x004351f8	109	tCoopThreadPart::tCoopThreadPart()	unsorted/fn_004351E6.cpp	vc6	??0tCoopThreadPart@@QAE@XZ
 0x00435265	54	tCoopThread::fn_00435265()	unsorted/tCoopThread.cpp	vc6 guest	?fn_00435265@tCoopThread@@UAEXXZ
 0x004352f7	12	fn_004352f7()	unsorted/fn_0043529B.cpp	vc6 guest	?fn_004352f7@@YAXXZ
 0x00435391	13	tDynamicMemoryFreeListViaHandles::vfunction2()	unsorted/tDynamicMemoryFreeListViaHandles.cpp	vc6 guest	?vfunction2@tDynamicMemoryFreeListViaHandles@@UAEXXZ
@@ -4862,6 +4863,7 @@ address	size	symbol	source	modes	decorated
 0x0053fece	117	operator<<(tOutput&,const std::vector< fn_0054340c_owner >&)	unsorted/fn_0053F000.cpp	vc6	??6nDataStore@@YAAAVtOutput@0@AAV10@ABV?$vector@Vfn_0054340c_owner@@V?$allocator@Vfn_0054340c_owner@@@std@@@std@@@Z
 0x0053ff43	148	operator>>(tInput&,std::vector< fn_0053f491_elem >&)	unsorted/fn_0053F000.cpp	vc6	??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@Vfn_0053f491_elem@@V?$allocator@Vfn_0053f491_elem@@@std@@@std@@@Z
 0x0053ffd7	182	operator>>(tInput&,std::vector< fn_0054340c_owner >&)	unsorted/fn_0053F000.cpp	vc6	??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@Vfn_0054340c_owner@@V?$allocator@Vfn_0054340c_owner@@@std@@@std@@@Z
+0x0054014a	156	tMissionProfile::tMissionProfile(const tMissionProfile&)	unsorted/tMissionProfile.cpp	vc6	??0tMissionProfile@@QAE@ABV0@@Z
 0x0054022d	133	tMissionProfile::tMissionInfo::tMissionInfo(const tMissionInfo&)	unsorted/tMissionProfile__tMissionInfo.cpp	vc6	??0tMissionInfo@tMissionProfile@@QAE@ABV01@@Z
 0x00540bff	119	tTeamInfo::tTeamInfo()	unsorted/tTeamInfo.cpp	partial	??0tTeamInfo@@QAE@XZ
 0x00540cc1	119	tTeamInfo::StreamOut(nDataStore::tOutput&) const	unsorted/tTeamInfo.cpp	vc6 guest	?StreamOut@tTeamInfo@@UBEXAAVtOutput@nDataStore@@@Z
@@ -5208,6 +5210,7 @@ address	size	symbol	source	modes	decorated
 0x0054f794	40	nStoredProcedureArguments::tMetaMapDescStore::StreamIn(nDataStore::tInput&)	unsorted/nStoredProcedureArguments__tMetaMapDescStore.cpp	vc6 guest	?StreamIn@tMetaMapDescStore@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z
 0x0054f7dd	60	tAddPreparedMissionRequest::tAddPreparedMissionResponse::tAddPreparedMissionResponse(int32)	unsorted/nStoredProcedureArguments__tAddPreparedMissionRequest__tAddPreparedMissionResponse.cpp	vc6	??0tAddPreparedMissionResponse@tAddPreparedMissionRequest@nStoredProcedureArguments@@QAE@J@Z
 0x0054f86a	66	tAddPreparedMissionRequest::tAddPreparedMissionRequest()	unsorted/nStoredProcedureArguments__tAddPreparedMissionRequest.cpp	vc6	??0tAddPreparedMissionRequest@nStoredProcedureArguments@@QAE@XZ
+0x0054f8c8	53	??1tAddPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBMissionProc/AsyncDatabaseProcedure_AddPreparedMission.cpp	vc6	??1tAddPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ
 0x0054fa29	68	tAddPreparedMissionRequest::StreamOut(nDataStore::tOutput&) const	unsorted/nStoredProcedureArguments__tAddPreparedMissionRequest.cpp	vc6 guest	?StreamOut@tAddPreparedMissionRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z
 0x0054fa6d	117	tAddPreparedMissionRequest::vfunction3(nDataStore::tInput&)	Meta/MetaDatabase/StoredProcedures/MissionProcedures/AddPreparedMissionRequest.cpp	vc6 guest	?vfunction3@tAddPreparedMissionRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z
 0x0054fbd9	95	tChooseMissionRequest::tMissionSelection::tMissionSelection()	unsorted/nStoredProcedureArguments__tChooseMissionRequest__tMissionSelection.cpp	vc6	??0tMissionSelection@tChooseMissionRequest@nStoredProcedureArguments@@QAE@XZ
@@ -6158,7 +6161,7 @@ address	size	symbol	source	modes	decorated
 0x005a76a7	48	nAsyncEconomyProcedures::tTurnBreak::fn_005a76a7(int)	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	vc6 guest	?fn_005a76a7@tTurnBreak@nAsyncEconomyProcedures@@QAEHH@Z
 0x005a7924	86	nAsyncEconomyProcedures::tTurnBreak::fn_005a7924(int)	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	partial	?fn_005a7924@tTurnBreak@nAsyncEconomyProcedures@@QAEHH@Z
 0x005a7cad	28	tEconomyRelayS::`scalar deleting destructor'	unsorted/tEconomyRelayS.cpp	vc6	??_GtEconomyRelayS@@UAEPAXI@Z
-0x005a7cc9	106	tEconomyRelayS::~tEconomyRelayS()	unsorted/tEconomyRelayS.cpp	partial	??1tEconomyRelayS@@UAE@XZ
+0x005a7cc9	106	tEconomyRelayS::~tEconomyRelayS()	unsorted/tEconomyRelayS.cpp	vc6	??1tEconomyRelayS@@UAE@XZ
 0x005a7d33	70	tEconomyRelayS::fn_slot3()	unsorted/tEconomyRelayS.cpp	vc6 guest	?fn_slot3@tEconomyRelayS@@UAE_NXZ
 0x005a7e55	100	fn_005a7e55_owner::fn_005a7e55(nAsyncEconomyProcedures::tAsyncEconomyProcedure_tInitialize**)	unsorted/fn_005A7E55.cpp	vc6 guest	?fn_005a7e55@fn_005a7e55_owner@@QAEXPAPAVtAsyncEconomyProcedure_tInitialize@nAsyncEconomyProcedures@@@Z
 0x005a7eb9	103	fn_005a7e55_owner::fn_005a7eb9(nAsyncEconomyProcedures::tAsyncEconomyProcedure_tTurnBreak**)	unsorted/fn_005A7E55.cpp	vc6 guest	?fn_005a7eb9@fn_005a7e55_owner@@QAEXPAPAVtAsyncEconomyProcedure_tTurnBreak@nAsyncEconomyProcedures@@@Z

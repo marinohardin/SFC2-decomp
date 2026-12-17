@@ -10360,6 +10360,15 @@
    "exact": true,
    "recorded": "2026-12-16"
   },
+  "0x004351f8": {
+   "name": "tCoopThreadPart::tCoopThreadPart",
+   "symbol": "??0tCoopThreadPart@@QAE@XZ",
+   "unit": "unsorted/fn_004351E6.cpp",
+   "size": 109,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-17"
+  },
   "0x00435265": {
    "name": "tCoopThread::vfunction1",
    "symbol": "?fn_00435265@tCoopThread@@UAEXXZ",
@@ -43741,6 +43750,15 @@
    "exact": true,
    "recorded": "2026-11-17"
   },
+  "0x0054014a": {
+   "name": "tMissionProfile::tMissionProfile",
+   "symbol": "??0tMissionProfile@@QAE@ABV0@@Z",
+   "unit": "unsorted/tMissionProfile.cpp",
+   "size": 156,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-17"
+  },
   "0x0054022d": {
    "name": "tMissionProfile::tMissionInfo::tMissionInfo",
    "symbol": "??0tMissionInfo@tMissionProfile@@QAE@ABV01@@Z",
@@ -46845,6 +46863,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-16"
+  },
+  "0x0054f8c8": {
+   "name": "nStoredProcedureArguments::tAddPreparedMissionRequest::~tAddPreparedMissionRequest",
+   "symbol": "??1tAddPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ",
+   "unit": "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBMissionProc/AsyncDatabaseProcedure_AddPreparedMission.cpp",
+   "size": 53,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-17"
   },
   "0x0054fa29": {
    "name": "nStoredProcedureArguments::tAddPreparedMissionRequest::vfunction2",
@@ -55401,9 +55428,9 @@
    "symbol": "??1tEconomyRelayS@@UAE@XZ",
    "unit": "unsorted/tEconomyRelayS.cpp",
    "size": 106,
-   "score": 48.756,
-   "exact": false,
-   "recorded": "2026-12-16"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-17"
   },
   "0x005a7d33": {
    "name": "tEconomyRelayS::vfunction4",

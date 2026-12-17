@@ -1815,7 +1815,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004351c3	function	fn_004351c3	tCoopThreadPart	?vfunction31@tCoopThreadPart@@UAEJXZ	claim		none
 0x004351ca	function	tCoopThreadPart::scalar_deleting_destructor	tCoopThreadPart				rtti
 0x004351e6	function	twCoopThreadPart::twCoopThreadPart	twCoopThreadPart	??0twCoopThreadPart@@QAE@XZ	claim		claim
-0x004351f8	function	tCoopThreadPart::tCoopThreadPart	tCoopThreadPart	??0tCoopThreadPart@@QAE@XZ	add		rtti
+0x004351f8	function	tCoopThreadPart::tCoopThreadPart	tCoopThreadPart	??0tCoopThreadPart@@QAE@XZ	claim		rtti
 0x00435265	function	fn_00435265	tCoopThread	?fn_00435265@tCoopThread@@UAEXXZ	claim		none
 0x0043529b	function	twCoopThreadPart::scalar_deleting_destructor	twCoopThreadPart				rtti
 0x004352ed	function	fn_004352ed					none
@@ -9288,7 +9288,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054008d	function	fn_0054008d		?_Construct@std@@YAXPAVfn_0053f491_elem@@ABV2@@Z	callers		none
 0x005400ba	function	fn_005400ba		?_Construct@std@@YAXPAVfn_0054340c_owner@@ABV2@@Z	callers		none
 0x005400e7	function	fn_005400e7					none
-0x0054014a	function	tMissionProfile::tMissionProfile	tMissionProfile				rtti
+0x0054014a	function	tMissionProfile::tMissionProfile	tMissionProfile	??0tMissionProfile@@QAE@ABV0@@Z	claim		rtti
 0x005401e6	function	fn_005401e6					none
 0x0054022d	function	tMissionProfile::tMissionInfo::tMissionInfo	tMissionProfile::tMissionInfo	??0tMissionInfo@tMissionProfile@@QAE@ABV01@@Z	claim		claim
 0x005402b2	function	fn_005402b2		??0?$vector@VtTeamInfo@@V?$allocator@VtTeamInfo@@@std@@@std@@QAE@ABV01@@Z	add		none
@@ -9949,7 +9949,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054f835	function	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionResponse::~tAddPreparedMissionResponse	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionResponse				fid
 0x0054f86a	function	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionRequest	nStoredProcedureArguments::tAddPreparedMissionRequest	??0tAddPreparedMissionRequest@nStoredProcedureArguments@@QAE@XZ	claim		claim
 0x0054f8ac	function	nStoredProcedureArguments::tAddPreparedMissionRequest::scalar_deleting_destructor	nStoredProcedureArguments::tAddPreparedMissionRequest				fid
-0x0054f8c8	function	nStoredProcedureArguments::tAddPreparedMissionRequest::~tAddPreparedMissionRequest	nStoredProcedureArguments::tAddPreparedMissionRequest				fid
+0x0054f8c8	function	nStoredProcedureArguments::tAddPreparedMissionRequest::~tAddPreparedMissionRequest	nStoredProcedureArguments::tAddPreparedMissionRequest	??1tAddPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ	claim		fid
 0x0054f8fd	function	nStoredProcedureArguments::tAddPreparedMissionRequest::tAddPreparedMissionRequest	nStoredProcedureArguments::tAddPreparedMissionRequest				rtti
 0x0054f971	function	tPreparedMissions::tPreparedMissions	tPreparedMissions				rtti
 0x0054fa29	function	nStoredProcedureArguments::tAddPreparedMissionRequest::StreamOut	nStoredProcedureArguments::tAddPreparedMissionRequest	?StreamOut@tAddPreparedMissionRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
