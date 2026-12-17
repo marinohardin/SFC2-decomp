@@ -55,6 +55,15 @@ template<> void tSingleAccessWrapper<std::vector<tChatChannel> >::Delete()
 	fPointerOptex.Leave();
 }
 
+// HYPOTHESIS: the library's _Construct for an 8-byte element copied as two dwords; the element type
+// and its caller are not identified.
+// FUNCTION: STARFLEETOP 0x005bd317
+void fn_005bd317(void* dest, const void* src)
+{
+	struct tValue { int m00; int m04; };
+	new (dest) tValue(*(const tValue*)src);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 int fn_005bd808(int, int, int);
 
