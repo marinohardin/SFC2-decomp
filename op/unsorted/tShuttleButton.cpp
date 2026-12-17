@@ -1,6 +1,10 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tShuttleButton.cpp
-// Functions: 0x004d6c35 to 0x004d6cbb, 5 in op/UNITS.tsv
+//	tShuttleButton.cpp
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tShuttleButton.h"
+
+// FUNCTION: STARFLEETOP 0x004d6c35
+tShuttleButton::tShuttleButton()
+{
+	field_18c = 0;
+	field_184 = 0;
+}
