@@ -3,7 +3,40 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <windows.h>
+#include <mmsystem.h>
+
+#include "unsorted/tScrollBar.h"	// fn_00672870
+
 extern "C" int atexit(void (*func)(void));
+
+extern unsigned long g_00c68b9c;
+extern unsigned long g_00c68ba0;
+extern unsigned long g_00c68ba4;
+
+// HYPOTHESIS: the _Min of a tree: a node starts with its left pointer and has its nil flag at
+// +0x11; the node's value type is not known.
+// FUNCTION: STARFLEETOP 0x00672510
+char **fn_00672510(char **node)
+{
+	while (!(*node)[0x11])
+		node = (char **)*node;
+	return node;
+}
+
+// HYPOTHESIS: notes the time and the value given; the type of the value is not known.
+// FUNCTION: STARFLEETOP 0x006728a0
+void fn_006728a0(unsigned long value)
+{
+	g_00c68ba0 = timeGetTime();
+	g_00c68b9c = value;
+}
+
+// FUNCTION: STARFLEETOP 0x006728c0
+void fn_006728c0()
+{
+	g_00c68ba4 = fn_00672870();
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00672950 is not defined in a unit yet.
 void fn_00672950();

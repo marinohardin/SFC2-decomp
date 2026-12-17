@@ -17562,7 +17562,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006721f0	function	fn_006721f0					none
 0x006722c0	function	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>::insert	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>				mangled
 0x006724f0	function	std::pair<std::_Tree<char,std::pair<char_const_,long>,std::map<char,long,std::less<char>,std::allocator<long>_>::_Kfn,std::less<char>,std::allocator<long>_>::iterator,bool>::pair<std::_Tree<char,std::pair<char_const_,long>,std::map<char,long,std::less<char>,std::allocator<long>_>::_Kfn,std::less<char>,std::allocator<long>_>::iterator,bool>	std::pair<std::_Tree<char,std::pair<char_const_,long>,std::map<char,long,std::less<char>,std::allocator<long>_>::_Kfn,std::less<char>,std::allocator<long>_>::iterator,bool>	??0?$pair@Viterator@?$_Tree@VtID@nDatabase@@U?$pair@$$CBVtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@@std@@U_Kfn@?$map@VtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@6@@4@U?$less@VtID@nDatabase@@@4@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@4@@std@@_N@std@@QAE@ABViterator@?$_Tree@VtID@nDatabase@@U?$pair@$$CBVtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@@std@@U_Kfn@?$map@VtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@6@@4@U?$less@VtID@nDatabase@@@4@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@4@@1@AB_N@Z	mangled		mangled
-0x00672510	function	fn_00672510					none
+0x00672510	function	fn_00672510		?fn_00672510@@YAPAPADPAPAD@Z	claim		none
 0x00672530	function	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>::_Insert	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>				mangled
 0x00672780	function	fn_00672780					none
 0x006727b0	function	fn_006727b0					none
@@ -17570,8 +17570,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00672800	function	std::_Construct					mangled
 0x00672850	function	fn_00672850					none
 0x00672870	function	fn_00672870		?fn_00672870@@YAKXZ	callers		none
-0x006728a0	function	fn_006728a0					none
-0x006728c0	function	fn_006728c0					none
+0x006728a0	function	fn_006728a0		?fn_006728a0@@YAXK@Z	claim		none
+0x006728c0	function	fn_006728c0		?fn_006728c0@@YAXXZ	claim		none
 0x006728d0	function	fn_006728d0					none
 0x00672930	function	fn_00672930					none
 0x00672940	function	fn_00672940		?fn_00672940@@YAXXZ	claim		none
