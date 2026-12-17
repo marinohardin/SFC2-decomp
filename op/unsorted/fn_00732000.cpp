@@ -33,6 +33,17 @@ unsigned long fn_00732710()
 	return g_00c7fe50;
 }
 
+// HYPOTHESIS: __fastcall, the parameter type and the int result.
+// FUNCTION: STARFLEETOP 0x00732810
+int __fastcall fn_00732810(FARPROC proc)
+{
+	if ((unsigned long)proc < 0x10000)
+	{
+		return FALSE;
+	}
+	return !IsBadCodePtr(proc);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00732f60_owner
 {
