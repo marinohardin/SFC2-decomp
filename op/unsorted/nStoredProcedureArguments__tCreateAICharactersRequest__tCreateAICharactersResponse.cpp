@@ -10,11 +10,14 @@ tCreateAICharactersRequest::tCreateAICharactersResponse::tCreateAICharactersResp
 {
 }
 
+// The implicit destructor: the original's stores no vftable, so the class declares none.
+// FUNCTION: STARFLEETOP 0x00551d6f ??1tCreateAICharactersResponse@tCreateAICharactersRequest@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00551da4
 void tCreateAICharactersRequest::tCreateAICharactersResponse::StreamIn( nDataStore::tInput& input )
 {
 	tResponse::StreamIn( input );
-	// MATCH-ONLY: the cast; the member is declared with a stand-in element type (see the header).
+	// MATCH-ONLY: the cast; the stream operator is declared over a stand-in element type (see the header).
 	input >> (std::vector< fn_0054340c_owner >&)m_10;
 }
 
@@ -22,6 +25,6 @@ void tCreateAICharactersRequest::tCreateAICharactersResponse::StreamIn( nDataSto
 void tCreateAICharactersRequest::tCreateAICharactersResponse::StreamOut( nDataStore::tOutput& output ) const
 {
 	tResponse::StreamOut( output );
-	// MATCH-ONLY: the cast; the member is declared with a stand-in element type (see the header).
-	output << (const std::vector< fn_0054340c_owner >&)m_10;
+	// MATCH-ONLY: the cast; the stream operator is declared over a stand-in element type (see the header).
+	output<< (const std::vector< fn_0054340c_owner >&)m_10;
 }
