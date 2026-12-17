@@ -61,6 +61,9 @@ namespace nSwitch { class tRequestWithResponse : public nDataStore::tStreamable
 		// the response with.
 		virtual tSmartPtr<nSwitch::tAddress> vfunction8();
 		virtual int vfunction9();
+		// HYPOTHESIS: 0x00716800 stores the reply address at +0x10 and the second argument at
+		// +0x14; the constructor 0x00716370 calls it directly.
+		void fn_00716800( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 
 	protected:
 		// HYPOTHESIS: the names. The destructor 0x00716400 releases the smart pointer at +0x10.

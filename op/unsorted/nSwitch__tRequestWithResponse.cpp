@@ -16,6 +16,13 @@ nSwitch::tRequestWithResponse::tRequestWithResponse()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00716370
+nSwitch::tRequestWithResponse::tRequestWithResponse( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
+	: field_0c( true ), field_10( NULL )
+{
+	fn_00716800( replyAddress, param_2 );
+}
+
 // The deleting destructor at 0x0059f77e lies in the game's address range and differs from this
 // unit's copy in how it drops the argument of operator delete: it looks like a copy that a
 // game unit emitted under the game's compile profile.
