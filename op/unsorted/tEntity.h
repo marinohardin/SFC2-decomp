@@ -13,6 +13,7 @@
 typedef int32 tID;
 
 class tSFCStream;
+class tEntity;
 class tPhysicalEntity;
 class tObject_00413ac3_arg;
 class tObject_008e1060_slot;
@@ -38,13 +39,32 @@ public:
 class tObject_0040ffc9_owned { public: virtual ~tObject_0040ffc9_owned(); };
 // HYPOTHESIS: the object at +0x68, linked through +0x4 and +0x8; vfunction20 (0x00410391)
 // checks that its slot 8 returns the entity and unlinks it before the destructor deletes it.
-class tObject_00410391_link { public: virtual ~tObject_00410391_link(); };
+// vfunction20 (0x00410391) asks slot 7 for the owning entity, unlinks it through +0x4 and
+// +0x8 (moving the entity's list head at +0x10 past it) and calls slot 6 with 0.
+// vfunctionN is slot N-1.
+class tObject_00410391_link
+{
+public:
+	virtual ~tObject_00410391_link();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7(int aValue);
+	virtual tEntity *vfunction8();
+	tObject_00410391_link *fNext;	// +0x04
+	tObject_00410391_link *fPrev;	// +0x08
+};
 // HYPOTHESIS: a list at +0x10, linked through +0x4; the destructor calls slot 2 of each.
 class tObject_0040ffc9_node
 {
 public:
 	virtual void vfunction1();
 	virtual void vfunction2();
+	virtual void vfunction3();
+	// fn_00410447 calls slot 3 on each node of the list.
+	virtual void vfunction4();
 	tObject_0040ffc9_node *fNext;	// +0x04
 };
 
@@ -133,6 +153,11 @@ public:
 	iTruth fField86;             // +0x86
 
 	float fn_00410168();	// HYPOTHESIS: returns float; the callee's result is left in place
+	// 0x00410447 calls slot 3 of each node of the list at +0x10.
+	void fn_00410447();
+	// 0x0041045f and 0x00410466 read and write fField86.
+	iTruth fn_0041045f();
+	void fn_00410466(iTruth aValue);
 	void fn_0041089e(tPoint3 *aPos);	// copies the point to fCurrPos and fLastPos
 	// HYPOTHESIS: 0x00423b3b calls these on an entity with a point: 0x00413112 on the result
 	// of 0x004249c0, 0x00417d3f on the colliding entity with its swept position.
@@ -158,6 +183,10 @@ public:
 	iTruth fn_0043c01d();
 	// HYPOTHESIS: returns a float 0x00523967 adds to its total while 0x0043bfc1 holds.
 	float fn_0043beed();
+	// 0x004bb553 calls 0x0043c722, 0x004bb664 calls 0x0043c56c with 1, both on the result of
+	// slot 80. HYPOTHESIS: the argument's type.
+	void fn_0043c722();
+	void fn_0043c56c(int param_1);
 };
 
 // HYPOTHESIS: an object returned by slot 89 of the object at 0xad4 of a ship; 0x00515db1
@@ -165,6 +194,9 @@ public:
 class tObject_00515db1
 {
 public:
+	// 0x004bbb17 calls 0x0045063f and 0x004bbb3f calls 0x004503ae on the result of slot 89.
+	void fn_0045063f();
+	void fn_004503ae();
 	char field_0x0[0x4cc];
 	int field_0x4cc;
 };

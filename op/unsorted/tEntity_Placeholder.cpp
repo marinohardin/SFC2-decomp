@@ -8,14 +8,14 @@ tEntity_Placeholder::~tEntity_Placeholder()
 {
 }
 
-// The symbol table gives 0x00410447 no class, and the call site loads no this pointer.
-void fn_00410447();
+// 0x00410447 is a tEntity member; the call keeps this in ecx.
+
 extern double g_00c7c150;
 
 // FUNCTION: STARFLEETOP 0x0041451e
 void tEntity_Placeholder::vfunction3()
 {
-	fn_00410447();
+	this->fn_00410447();
 	double now = g_00c7c150;
 	if (now - field_0x1c4 > 4.0)
 		vfunction5();
