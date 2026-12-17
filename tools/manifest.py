@@ -139,7 +139,8 @@ CLASS = re.compile(r'^\s*(?:class|struct)\s+(\w+(?:::\w+)*)\s*(?::(?!:)\s*(.*?))
 # `}; namespace nName { class tName`. The namespace qualifies the class.
 NAMESPACE_CLASS = re.compile(r'^\s*((?:\}\s*;?\s*)*)namespace\s+(\w+)\s*\{\s*((?:class|struct)\s.*)$')
 # A base, `[access] [virtual] Name[< args >]`; a template base is recorded by its template's name.
-BASE = re.compile(r'^(?:(?:public|protected|private)\s+)?(?:virtual\s+)?([\w:]+)\s*(?:<.*>)?$')
+# a base: `[access] [virtual] Name[<args>][::Nested...]`, read as its name without the arguments
+BASE = re.compile(r'^(?:(?:public|protected|private)\s+)?(?:virtual\s+)?([\w:]+)\s*(?:<.*>)?\s*((?:::\w+)*)$')
 IDENT = re.compile(r'[A-Za-z_]\w*$')
 CONVENTIONS = ('__stdcall', '__fastcall', '__pascal')
 # A global object's definition: `[static] Type[<...>][*&] Name[[N]] [= value];`, no parameter list.
@@ -430,7 +431,7 @@ def scan_file(path, rel, functions, classes):
                 bm = BASE.match(b)
                 if not bm:
                     raise ManifestError('%s:%d: cannot read base %r' % (rel, i + 1, b))
-                record['bases'].append(bm.group(1))
+                record['bases'].append(bm.group(1) + bm.group(2))
             if pending_vtable:
                 record['vtable'] = pending_vtable[0]
                 pending_vtable = None
