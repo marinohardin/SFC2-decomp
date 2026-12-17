@@ -34,6 +34,8 @@ namespace nSwitch { class tRequestWithResponse : public nDataStore::tStreamable
 		tRequestWithResponse();
 		tRequestWithResponse( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 		virtual ~tRequestWithResponse();
+		// Out of line at 0x0059f6eb.
+		tRequestWithResponse& operator=( const tRequestWithResponse& copy );
 		// Slot 1 of the vftables (0x00716460); the derived requests' StreamOut, such as
 		// 0x0054ee75, call it first.
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
