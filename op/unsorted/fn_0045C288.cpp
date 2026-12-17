@@ -3,6 +3,53 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+// HYPOTHESIS: a byte-sized flag; only the read is known.
+extern char g_0090bf20;
+
+// FUNCTION: STARFLEETOP 0x0045c701
+char fn_0045c701()
+{
+	return g_0090bf20;
+}
+
+// HYPOTHESIS: a list; the head node's first word is the first element and erase() takes a range.
+class fn_0045cbfa_list
+{
+public:
+	struct node
+	{
+		node*	next;
+	};
+
+	struct iterator
+	{
+		// HYPOTHESIS: a declared constructor, so the value returns through a hidden pointer.
+		iterator(node* q) : p(q) {}
+
+		node*	p;
+	};
+
+	iterator fn_0045cb86(iterator first, iterator last);
+	void fn_0045cbfa();
+
+	char	pad00[0x4];
+	node*	m_4;
+};
+
+// HYPOTHESIS: an assignment operator; the word at +0 is not copied.
+class fn_0045cf63_owner
+{
+public:
+	fn_0045cf63_owner& fn_0045cf63(const fn_0045cf63_owner& other);
+
+	long	m_0;
+	long	m_4;
+	char	m_8;
+	long	m_c;
+	long	m_10;
+	long	m_14;
+};
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0045cb75_owner
 {
@@ -18,4 +65,21 @@ public:
 int fn_0045cb75_owner::fn_0045cb75(int a1)
 {
 	return fn_0045cca4(m_8, 1, a1);
+}
+
+// FUNCTION: STARFLEETOP 0x0045cbfa
+void fn_0045cbfa_list::fn_0045cbfa()
+{
+	fn_0045cb86(iterator(m_4->next), iterator(m_4));
+}
+
+// FUNCTION: STARFLEETOP 0x0045cf63
+fn_0045cf63_owner& fn_0045cf63_owner::fn_0045cf63(const fn_0045cf63_owner& other)
+{
+	m_4 = other.m_4;
+	m_8 = other.m_8;
+	m_c = other.m_c;
+	m_10 = other.m_10;
+	m_14 = other.m_14;
+	return *this;
 }

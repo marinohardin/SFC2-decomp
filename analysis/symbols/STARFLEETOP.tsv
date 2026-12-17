@@ -1331,19 +1331,19 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042838f	function	nException::tOutOfBounds::tOutOfBounds	nException::tOutOfBounds	??0tOutOfBounds@nException@@QAE@ABV01@@Z	claim		claim
 0x004283d4	function	nException::tBaseException::tBaseException	nException::tBaseException				rtti
 0x004283fb	function	nException::tBaseException::scalar_deleting_destructor	nException::tBaseException				rtti
-0x00428417	function	fn_00428417	tTransporterHoldItem				vtable
+0x00428417	function	fn_00428417	tTransporterHoldItem	?fn_00428417@tTransporterHoldItem@@QAEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x00428430	function	fn_00428430		?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z	callers		none
 0x004285be	function	fn_004285be	tShip				vtable
-0x004285dd	function	fn_004285dd					none
-0x0042874c	function	fn_0042874c					none
-0x00428771	function	fn_00428771					none
+0x004285dd	function	fn_004285dd		??0fn_004285dd_Holder@@QAE@XZ	claim		none
+0x0042874c	function	fn_0042874c		??0fn_0042874c_Holder@@QAE@HMM@Z	claim		none
+0x00428771	function	fn_00428771		??0fn_00428771_Holder@@QAE@H@Z	claim		none
 0x00428791	function	fn_00428791					none
-0x004287c3	function	fn_004287c3					none
+0x004287c3	function	fn_004287c3		??0fn_004287c3_Holder@@QAE@XZ	claim		none
 0x004287d9	function	fn_004287d9					none
 0x00428888	function	fn_00428888					none
 0x004288d1	function	fn_004288d1					none
 0x00428b63	function	fn_00428b63					none
-0x00428bcc	function	fn_00428bcc					none
+0x00428bcc	function	fn_00428bcc		?fn_00428bcc@@YGPAFH@Z	claim		none
 0x00428bda	function	fn_00428bda					none
 0x00428bf7	function	fn_00428bf7					none
 0x00428c10	function	fn_00428c10					none
@@ -2165,22 +2165,22 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043b86a	function	fn_0043b86a					none
 0x0043b8c3	function	fn_0043b8c3					none
 0x0043b959	function	tHelmOfficerSystem::tHelmOfficerSystem	tHelmOfficerSystem				rtti
-0x0043bad6	function	fn_0043bad6	tHelmOfficerSystem				vtable
+0x0043bad6	function	fn_0043bad6	tHelmOfficerSystem	?vfunction100@tHelmOfficerSystem@@UAEXJ@Z	claim		vtable
 0x0043baee	function	tHelmOfficerSystem::scalar_deleting_destructor	tHelmOfficerSystem				rtti
 0x0043bb0a	function	tHelmOfficerSystem::~tHelmOfficerSystem	tHelmOfficerSystem				rtti
 0x0043bb7d	function	fn_0043bb7d		?fn_0043bb7d@fn_0043bb7d_owner@@QAEXH@Z	claim		none
 0x0043bb8a	function	fn_0043bb8a		?fn_0043bb8a@fn_0043bb8a_owner@@QAEHXZ	claim		none
-0x0043bb91	function	fn_0043bb91					none
+0x0043bb91	function	fn_0043bb91		?fn_0043bb91@tHelmOfficerSystem@@QAEXH@Z	claim		none
 0x0043bbb7	function	fn_0043bbb7	tHelmOfficerSystem				vtable
 0x0043bdb6	function	fn_0043bdb6					none
 0x0043beed	function	fn_0043beed					none
 0x0043bf5e	function	fn_0043bf5e					none
-0x0043bfc1	function	fn_0043bfc1					none
+0x0043bfc1	function	fn_0043bfc1		?fn_0043bfc1@tHelmOfficerSystem@@QAEHXZ	claim		none
 0x0043bfd7	function	fn_0043bfd7					none
-0x0043bff8	function	fn_0043bff8					none
+0x0043bff8	function	fn_0043bff8		?fn_0043bff8@tHelmOfficerSystem@@QAEXXZ	claim		none
 0x0043c019	function	fn_0043c019		?fn_0043c019@fn_owner_slot79_result@@QAEDXZ	callers		none
-0x0043c020	function	fn_0043c020					none
-0x0043c057	function	fn_0043c057	tHelmOfficerSystem				vtable
+0x0043c020	function	fn_0043c020		?fn_0043c020@tHelmOfficerSystem@@QAEXXZ	add		none
+0x0043c057	function	fn_0043c057	tHelmOfficerSystem	?vfunction72@tHelmOfficerSystem@@UAEMXZ	claim		vtable
 0x0043c076	function	fn_0043c076	tHelmOfficerSystem				vtable
 0x0043c0f2	function	fn_0043c0f2					none
 0x0043c108	function	fn_0043c108					none
@@ -3156,7 +3156,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045c2be	function	fn_0045c2be					none
 0x0045c2f3	function	tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec	tNetMsg_kCreateShipFromSpec				rtti
 0x0045c65f	function	fn_0045c65f					none
-0x0045c701	function	fn_0045c701					none
+0x0045c701	function	fn_0045c701		?fn_0045c701@@YADXZ	claim		none
 0x0045c707	function	fn_0045c707					none
 0x0045c8e3	function	fn_0045c8e3					none
 0x0045cabb	function	fn_0045cabb					none
@@ -3164,12 +3164,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045cb3f	function	fn_0045cb3f					none
 0x0045cb75	function	fn_0045cb75		?fn_0045cb75@fn_0045cb75_owner@@QAEHH@Z	claim		none
 0x0045cb86	function	fn_0045cb86					none
-0x0045cbfa	function	fn_0045cbfa					none
+0x0045cbfa	function	fn_0045cbfa		?fn_0045cbfa@fn_0045cbfa_list@@QAEXXZ	claim		none
 0x0045cc0e	function	fn_0045cc0e					none
 0x0045cc74	function	fn_0045cc74					none
 0x0045cca4	function	fn_0045cca4					none
 0x0045cf36	function	fn_0045cf36					none
-0x0045cf63	function	fn_0045cf63					none
+0x0045cf63	function	fn_0045cf63		?fn_0045cf63@fn_0045cf63_owner@@QAEAAV1@ABV1@@Z	claim		none
 0x0045cf8a	function	fn_0045cf8a					none
 0x0045d001	function	fn_0045d001					none
 0x0045d230	function	fn_0045d230					none
@@ -4098,7 +4098,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004857c8	function	fn_004857c8		?_Init@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@N@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@NU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@N@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@N@2@@std@@IAEXXZ	add		none
 0x00485818	function	fn_00485818		?_Init@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@MU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@M@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@M@2@@std@@IAEXXZ	add		none
 0x0048586d	function	fn_0048586d					none
-0x0048589c	function	fn_0048589c					none
+0x0048589c	function	fn_0048589c		??0fn_0048589c_Lock@@QAE@XZ	claim		none
 0x004858c4	function	fn_004858c4					none
 0x004858f3	function	fn_004858f3					none
 0x00485924	function	fn_00485924					none
@@ -8664,7 +8664,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052ac58	function	fn_0052ac58					none
 0x0052acc5	function	fn_0052acc5		??_Gfn_0052a343_elem@@QAEPAXI@Z	callers		none
 0x0052ace1	function	fn_0052ace1					none
-0x0052ad19	function	fn_0052ad19					none
+0x0052ad19	function	fn_0052ad19		??1fn_0052a343_elem@@QAE@XZ	claim		none
 0x0052ad30	function	fn_0052ad30					none
 0x0052ad9b	function	fn_0052ad9b					none
 0x0052af73	function	fn_0052af73					none
@@ -8705,7 +8705,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052c48f	function	fn_0052c48f					none
 0x0052c5e6	function	fn_0052c5e6					none
 0x0052c643	function	fn_0052c643					none
-0x0052c64e	function	fn_0052c64e					none
+0x0052c64e	function	fn_0052c64e		?fn_0052c64e@tObject_0096ed60@@QAEXJJ@Z	claim		none
 0x0052c670	function	fn_0052c670					none
 0x0052c692	function	fn_0052c692					none
 0x0052c69f	function	fn_0052c69f					none
@@ -8719,20 +8719,20 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052c995	function	fn_0052c995					none
 0x0052ca48	function	fn_0052ca48					none
 0x0052ca57	function	fn_0052ca57					none
-0x0052ccf9	function	fn_0052ccf9					none
-0x0052cd0f	function	fn_0052cd0f					none
+0x0052ccf9	function	fn_0052ccf9		?fn_0052ccf9@tObject_0096ed60@@QAEPAVC_0052ccf9@@XZ	claim		none
+0x0052cd0f	function	fn_0052cd0f		?fn_0052cd0f@fn_0052cd0f_owner@@QAEHH@Z	claim		none
 0x0052cd2f	function	fn_0052cd2f					none
 0x0052ce1a	function	fn_0052ce1a		?fn_0052ce1a@tObject_0096ed60@@QAEHXZ	claim		none
 0x0052ce21	function	fn_0052ce21		?fn_0052ce21@tObject_0096ed60@@QAEHH@Z	claim		none
 0x0052ce32	function	fn_0052ce32		?fn_0052ce32@tObject_0096ed60@@QAEHXZ	claim		none
 0x0052ce39	function	fn_0052ce39		?fn_0052ce39@tObject_0096ed60@@QAEHXZ	claim		none
 0x0052ce40	function	fn_0052ce40		?fn_0052ce40@tObject_0096ed60@@QAEHXZ	claim		none
-0x0052ce47	function	fn_0052ce47					none
+0x0052ce47	function	fn_0052ce47		?fn_0052ce47@fn_0052cd0f_owner@@QAE_NH@Z	claim		none
 0x0052ce67	function	fn_0052ce67					none
 0x0052cf9c	function	fn_0052cf9c					none
 0x0052d0f5	function	fn_0052d0f5					none
 0x0052d1c2	function	fn_0052d1c2					none
-0x0052d203	function	fn_0052d203					none
+0x0052d203	function	fn_0052d203		?fn_0052d203@@YG?AVtString@@H@Z	claim		none
 0x0052d224	function	fn_0052d224					none
 0x0052d3a3	function	fn_0052d3a3					none
 0x0052d40e	function	fn_0052d40e					none
@@ -8798,18 +8798,18 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00530b76	function	fn_00530b76					none
 0x00530bed	function	fn_00530bed					none
 0x00530c03	function	fn_00530c03					none
-0x00531003	function	fn_00531003					none
+0x00531003	function	fn_00531003		?fn_00531003@@YAHH@Z	claim		none
 0x00531022	function	fn_00531022					none
-0x0053106a	function	fn_0053106a					none
-0x00531079	function	fn_00531079					none
-0x00531088	function	fn_00531088					none
-0x0053108f	function	fn_0053108f					none
-0x005310a9	function	fn_005310a9					none
+0x0053106a	function	fn_0053106a		?fn_0053106a@fn_0053106a_owner@@QAEXABVtString@@@Z	claim		none
+0x00531079	function	fn_00531079		?fn_00531079@fn_00531079_owner@@QAEXXZ	claim		none
+0x00531088	function	fn_00531088		?fn_00531088@fn_00531079_owner@@QAEXXZ	claim		none
+0x0053108f	function	fn_0053108f		?fn_0053108f@fn_00531079_owner@@QAEXHHHH@Z	claim		none
+0x005310a9	function	fn_005310a9		?fn_005310a9@fn_00531079_owner@@QAEXH@Z	claim		none
 0x005310b7	function	fn_005310b7					none
-0x00531306	function	fn_00531306					none
-0x00531322	function	fn_00531322					none
-0x00531334	function	fn_00531334					none
-0x00531342	function	fn_00531342					none
+0x00531306	function	fn_00531306		?fn_00531306@fn_00531306_owner@@QAE_NPAVfn_00529e49_owner@@@Z	claim		none
+0x00531322	function	fn_00531322		?fn_00531322@fn_00531079_owner@@QAEXHH@Z	claim		none
+0x00531334	function	fn_00531334		?fn_00531334@fn_00531079_owner@@QAEXH@Z	claim		none
+0x00531342	function	fn_00531342		?fn_00531342@fn_00531079_owner@@QAEXH@Z	claim		none
 0x00531350	function	fn_00531350					none
 0x005315bd	function	fn_005315bd		?fn_005315bd@fn_005315bd_owner@@QAEHH@Z	claim		none
 0x005315ce	function	fn_005315ce					none

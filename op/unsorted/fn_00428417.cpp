@@ -3,6 +3,111 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/tTransporterHoldItem.h"
+
+void __stdcall fn_005248bf(float, float);
+
+extern const float g_00798360;
+
+// FUNCTION: STARFLEETOP 0x00428417
+void tTransporterHoldItem::fn_00428417( nDataStore::tOutput& output )
+{
+	output << (int32u)m_0c << (int32u)m_10;
+}
+
+// HYPOTHESIS: a constructor of a class that nothing names.
+struct fn_004285dd_Holder
+{
+	int m_00;
+	float m_04;
+	int m_08;
+	char m_0c;
+	float m_10;
+	int m_14[25];
+	fn_004285dd_Holder();
+};
+
+// FUNCTION: STARFLEETOP 0x004285dd
+fn_004285dd_Holder::fn_004285dd_Holder()
+{
+	m_00 = 0;
+	m_04 = g_00798360;
+	m_08 = -1;
+	m_0c = -1;
+	m_10 = 0.0f;
+	for( int i = 0; i < 25; i++ )
+	{
+		m_14[i] = 0;
+	}
+}
+
+// HYPOTHESIS: a constructor of a class that nothing names.
+struct fn_0042874c_Holder
+{
+	int m_00;
+	int m_04;
+	fn_0042874c_Holder( int a, float b, float c );
+};
+
+// FUNCTION: STARFLEETOP 0x0042874c
+fn_0042874c_Holder::fn_0042874c_Holder( int a, float b, float c )
+{
+	fn_005248bf( b, c );
+	m_04 = a;
+}
+
+// HYPOTHESIS: the callee at 0x004d6eb6 is the base class's constructor; nothing names either class.
+struct fn_004d6eb6_Base
+{
+	char pad00[0x14];
+	fn_004d6eb6_Base();
+};
+
+struct fn_00428771_Holder : public fn_004d6eb6_Base
+{
+	int m_14;
+	char m_18[10];
+	fn_00428771_Holder( int a );
+};
+
+// FUNCTION: STARFLEETOP 0x00428771
+fn_00428771_Holder::fn_00428771_Holder( int a )
+{
+	m_14 = a;
+	for( int i = 0; i < 10; i++ )
+	{
+		m_18[i] = 0;
+	}
+}
+
+// HYPOTHESIS: the callee at 0x004d6ec7 is a member's constructor; nothing names either class.
+struct fn_004d6ec7_Member
+{
+	fn_004d6ec7_Member();
+};
+
+struct fn_004287c3_Holder : public fn_00428771_Holder
+{
+	fn_004d6ec7_Member m_24;
+	fn_004287c3_Holder();
+};
+
+// FUNCTION: STARFLEETOP 0x004287c3
+fn_004287c3_Holder::fn_004287c3_Holder()
+	: fn_00428771_Holder( 1 )
+{
+}
+
+// HYPOTHESIS: 8-byte entries; the element type is unknown.
+extern short g_008f5280[][4];
+
+// FUNCTION: STARFLEETOP 0x00428bcc
+short* __stdcall fn_00428bcc( int index )
+{
+	return g_008f5280[index];
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00428cb5_owner
 {

@@ -5,6 +5,9 @@
 
 #include <set>
 #include <vector>
+#include <string>
+
+#include "unsorted/tChatChannel.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052a2a7_owner
@@ -100,16 +103,22 @@ template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_e
 }
 
 // HYPOTHESIS: the element type is not known; a stand-in of 0x2c bytes with an out-of-line destructor (0x0052ad19) stands for it.
+// Its destructor destroys a string at +0x18 and, through 0x005bd3db (which steps by 0x2c, as
+// tChatChannel's vector does), a vector at +0x08; the other bytes are not known.
 class fn_0052a343_elem
 {
 public:
 	fn_0052a343_elem( const fn_0052a343_elem & other );
-	~fn_0052a343_elem();
+	// HYPOTHESIS: declared throw(); the original's destructor has no unwind frame.
+	~fn_0052a343_elem() throw();
 	fn_0052a343_elem & operator=( const fn_0052a343_elem & other );
 	bool operator<( const fn_0052a343_elem & other ) const;
 	bool operator==( const fn_0052a343_elem & other ) const;
 
-	char	pad00[0x2c];
+	char	pad00[0x8];
+	std::vector< tChatChannel >	m_08;
+	std::string	m_18;
+	char	pad28[0x2c - 0x28];
 };
 
 // FUNCTION: STARFLEETOP 0x0052a343
@@ -174,4 +183,9 @@ int fn_0052a550_owner::fn_0052a550(int a1, int a2)
 {
 	fn_0052a93d(m_4, m_8);
 	return fn_0052a720(m_4, a1, a2);
+}
+
+// FUNCTION: STARFLEETOP 0x0052ad19
+fn_0052a343_elem::~fn_0052a343_elem() throw()
+{
 }

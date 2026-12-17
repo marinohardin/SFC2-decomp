@@ -3,6 +3,17 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Tiger/tstring.h"
+
+extern char* g_0083d2a0[];
+
+// HYPOTHESIS: a __stdcall free function; it could also be a member of a class that is not known, since no object is read.
+// FUNCTION: STARFLEETOP 0x0052d203
+tString __stdcall fn_0052d203(int index)
+{
+	return tString(g_0083d2a0[index]);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern int g_0096f0d4;
 
