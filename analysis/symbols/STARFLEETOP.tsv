@@ -12708,8 +12708,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005af9d9	function	fn_005af9d9					none
 0x005afa10	function	fn_005afa10					none
 0x005afa4e	function	fn_005afa4e		?_Construct@std@@YAXPAUfn_005aeb4d_element@@ABU2@@Z	claim		none
-0x005afa7b	function	fn_005afa7b					none
-0x005afaa6	function	fn_005afaa6					none
+0x005afa7b	function	fn_005afa7b		??4fn_005bb6fc_element@@QAEAAU0@ABU0@@Z	claim		none
+0x005afaa6	function	fn_005afaa6		??4fn_005afaa6_object@@QAEAAV0@ABV0@@Z	claim		none
 0x005afac3	function	fn_005afac3					none
 0x005afb2f	function	fn_005afb2f					none
 0x005afb95	function	fn_005afb95					none
@@ -12879,7 +12879,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b693b	function	tHexPoint::tHexPoint	tHexPoint	??0tHexPoint@@QAE@XZ	callers		rtti
 0x005b6957	function	tHexPoint::scalar_deleting_destructor	tHexPoint				rtti
 0x005b6973	function	tHexPoint::tHexPoint	tHexPoint	??0tHexPoint@@QAE@ABV0@@Z	add		rtti
-0x005b69b0	function	fn_005b69b0					none
+0x005b69b0	function	fn_005b69b0		??4tHexPoint@@QAEAAV0@ABV0@@Z	add		none
 0x005b69d7	function	fn_005b69d7		??9tHexPoint@@QBE_NABV0@@Z	callers		none
 0x005b69e9	function	fn_005b69e9					none
 0x005b6a12	function	tHexPoint::tHexPoint	tHexPoint	??0tHexPoint@@QAE@HH@Z	callers		rtti

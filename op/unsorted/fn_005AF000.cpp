@@ -2,6 +2,7 @@
 #include <new>
 
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/nAsyncMapProcedures__tMoveAIs.h"
 
 // HYPOTHESIS: an 8-byte head of unidentified type, then a vector of database IDs
 // (~vector<tID> is 0x0053d691); the owning class is not identified.
@@ -73,3 +74,38 @@ template<> void _Construct( fn_005aeb4d_element* _P, const fn_005aeb4d_element& 
 	new ((void*)_P) fn_005aeb4d_element(_V);
 }
 };
+
+// FUNCTION: STARFLEETOP 0x005afa7b
+fn_005bb6fc_element &fn_005bb6fc_element::operator=( const fn_005bb6fc_element &other )
+{
+	field_00 = other.field_00;
+	field_04 = other.field_04;
+	field_18[0] = other.field_18[0];
+	field_18[1] = other.field_18[1];
+	return *this;
+}
+
+// HYPOTHESIS: a member of unidentified type, assigned through 0x0053e0e7.
+class fn_0053e0e7_object
+{
+public:
+	void fn_0053e0e7( const fn_0053e0e7_object &other );
+};
+
+// HYPOTHESIS: a word and that member; the class is not identified.
+class fn_005afaa6_object
+{
+public:
+	fn_005afaa6_object &operator=( const fn_005afaa6_object &other );
+
+	int field_00;
+	fn_0053e0e7_object field_04;
+};
+
+// FUNCTION: STARFLEETOP 0x005afaa6
+fn_005afaa6_object &fn_005afaa6_object::operator=( const fn_005afaa6_object &other )
+{
+	field_00 = other.field_00;
+	field_04.fn_0053e0e7( other.field_04 );
+	return *this;
+}
