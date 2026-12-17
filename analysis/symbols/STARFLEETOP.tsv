@@ -5595,7 +5595,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c560c	function	fn_004c560c		?fn_004c560c@fn_004c560c_owner@@QAEXXZ	claim		none
 0x004c5615	function	fn_004c5615		?fn_004c5615@tMyBrowser@tHelpWinMgr_SFC@@QAEXHPBUtRect@@@Z	add		none
 0x004c56b9	function	fn_004c56b9	tHelpWinMgr_SFC::tMyBrowser	?vfunction9@tMyBrowser@tHelpWinMgr_SFC@@UAEXFFFF@Z	claim		none
-0x004c56d1	function	tHelpWinMgr_SFC::tMyBrowser::tMyBrowser	tHelpWinMgr_SFC::tMyBrowser				rtti
+0x004c56d1	function	tHelpWinMgr_SFC::tMyBrowser::tMyBrowser	tHelpWinMgr_SFC::tMyBrowser	??0tFrame@tHelpWinMgr_SFC@@QAE@PAV1@@Z	claim		rtti
 0x004c5744	function	fn_004c5744	tBrowser	?vfunction24@tBrowser@@UAEXABVtString@@@Z	claim		vtable
 0x004c5753	function	tHelpWinMgr_SFC::tFrame::scalar_deleting_destructor	tHelpWinMgr_SFC::tFrame				rtti
 0x004c576f	function	tHelpWinMgr_SFC::tMyBrowser::scalar_deleting_destructor	tHelpWinMgr_SFC::tMyBrowser				rtti
@@ -18124,7 +18124,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0068adc0	function	fn_0068adc0	tStaticText				vtable
 0x0068ae20	function	fn_0068ae20	tStaticText				vtable
 0x0068ae30	function	fn_0068ae30					none
-0x0068af90	function	tBrowser::tBrowser	tBrowser				rtti
+0x0068af90	function	tBrowser::tBrowser	tBrowser	??0tBrowser@@QAE@XZ	add		rtti
 0x0068b030	function	tBrowser::scalar_deleting_destructor	tBrowser				rtti
 0x0068b050	function	tBrowser::~tBrowser	tBrowser				rtti
 0x0068b120	function	fn_0068b120	tBrowser				vtable
