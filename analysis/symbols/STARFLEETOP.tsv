@@ -10058,7 +10058,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005518c2	function	fn_005518c2		?erase@?$vector@VtObject_0053d20b@@V?$allocator@VtObject_0053d20b@@@std@@@std@@QAEPAVtObject_0053d20b@@PAV3@@Z	add		none
 0x00551959	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMissionResponse::tUpdatePreparedMissionResponse	nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMissionResponse				rtti
 0x00551971	function	nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequestResponse::scalar_deleting_destructor	nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequestResponse				rtti
-0x0055198d	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMissionRequest	nStoredProcedureArguments::tUpdatePreparedMissionRequest				rtti
+0x0055198d	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMissionRequest	nStoredProcedureArguments::tUpdatePreparedMissionRequest	??0tUpdatePreparedMissionRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x005519c8	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::scalar_deleting_destructor	nStoredProcedureArguments::tUpdatePreparedMissionRequest				fid
 0x005519e4	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::~tUpdatePreparedMissionRequest	nStoredProcedureArguments::tUpdatePreparedMissionRequest				fid
 0x00551a19	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMissionRequest	nStoredProcedureArguments::tUpdatePreparedMissionRequest				rtti
