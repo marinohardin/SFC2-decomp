@@ -1,4 +1,5 @@
 #include <vector>
+#include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tMissionProfile.h"
 #include "unsorted/tServCharacter.h"
 
@@ -59,6 +60,34 @@ template<> void std::vector< tServCharacter >::push_back( const tServCharacter& 
 {
 	insert(end(), _X);
 }
+
+// The game's instantiation of the SDK's vector write for character scores (tTeamInfo::StreamOut,
+// 0x00540cc1).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; inline, as
+// tTeamInfo.cpp instantiates the same template, and the pointer below emits it out of line.
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x00540da2
+template<> inline tOutput& operator<<( tOutput& output, const std::vector< tCharacterScore >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< tCharacterScore >::const_iterator i = value.begin();
+		 i != value.end();
+		 i++ )
+	{
+		output << *i;
+	}
+
+	return output;
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit 0x00540da2 out of line.
+tOutput& (*g_fn_00540da2)( tOutput&, const std::vector< tCharacterScore >& ) = &operator<<;
+
+};
 
 // The game's out-of-line copy of the library's vector::push_back (<vector>) for character scores;
 // insert( end(), _X ) is inlined down to the call of insert( _P, 1, _X ) (0x00540fd5).
