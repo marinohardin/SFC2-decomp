@@ -2122,10 +2122,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043a03d	function	fn_0043a03d	tProbeSystem	?vfunction76@tProbeSystem@@UAEMMM@Z	claim		none
 0x0043a0db	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
 0x0043a2b3	function	tOfficerSystem::tOfficerSystem	tOfficerSystem				rtti
-0x0043a499	function	fn_0043a499	tOfficerSystem				vtable
+0x0043a499	function	fn_0043a499	tOfficerSystem	?vfunction101@tOfficerSystem@@UAEJXZ	claim		vtable
 0x0043a4a0	function	fn_0043a4a0	tCloakSystem	?vfunction101@tCloakSystem@@UAEHXZ	claim		none
-0x0043a4a7	function	fn_0043a4a7	tOfficerSystem				vtable
-0x0043a4b9	function	fn_0043a4b9	tOfficerSystem				vtable
+0x0043a4a7	function	fn_0043a4a7	tOfficerSystem	?vfunction105@tOfficerSystem@@UAEXABVtString@@@Z	claim		vtable
+0x0043a4b9	function	fn_0043a4b9	tOfficerSystem	?vfunction106@tOfficerSystem@@UAEPAVtString@@XZ	claim		vtable
 0x0043a4c0	function	tOfficerSystem::scalar_deleting_destructor	tOfficerSystem				rtti
 0x0043a4dc	function	tOfficerSystem::~tOfficerSystem	tOfficerSystem				rtti
 0x0043a520	function	fn_0043a520	tOfficerSystem				vtable
