@@ -3156,7 +3156,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045c2be	function	fn_0045c2be					none
 0x0045c2f3	function	tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec	tNetMsg_kCreateShipFromSpec				rtti
 0x0045c65f	function	fn_0045c65f					none
-0x0045c701	function	fn_0045c701					none
+0x0045c701	function	fn_0045c701		?fn_0045c701@@YADXZ	claim		none
 0x0045c707	function	fn_0045c707					none
 0x0045c8e3	function	fn_0045c8e3					none
 0x0045cabb	function	fn_0045cabb					none
@@ -3164,12 +3164,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045cb3f	function	fn_0045cb3f					none
 0x0045cb75	function	fn_0045cb75		?fn_0045cb75@fn_0045cb75_owner@@QAEHH@Z	claim		none
 0x0045cb86	function	fn_0045cb86					none
-0x0045cbfa	function	fn_0045cbfa					none
+0x0045cbfa	function	fn_0045cbfa		?fn_0045cbfa@fn_0045cbfa_list@@QAEXXZ	claim		none
 0x0045cc0e	function	fn_0045cc0e					none
 0x0045cc74	function	fn_0045cc74					none
 0x0045cca4	function	fn_0045cca4					none
 0x0045cf36	function	fn_0045cf36					none
-0x0045cf63	function	fn_0045cf63					none
+0x0045cf63	function	fn_0045cf63		?fn_0045cf63@fn_0045cf63_owner@@QAEAAV1@ABV1@@Z	claim		none
 0x0045cf8a	function	fn_0045cf8a					none
 0x0045d001	function	fn_0045d001					none
 0x0045d230	function	fn_0045d230					none
