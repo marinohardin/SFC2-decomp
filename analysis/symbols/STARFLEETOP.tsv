@@ -7675,7 +7675,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005087f6	function	fn_005087f6		?fn_005087f6@@YAPAVtFx_TRBeam@@XZ	claim		none
 0x005088d7	function	fn_005088d7					none
 0x005088e1	function	fn_005088e1		?fn_005088e1@@YAXXZ	claim		none
-0x005088f7	function	tNebula_Global::scalar_deleting_destructor	tNebula_Global				rtti
+0x005088f7	function	tNebula_Global::scalar_deleting_destructor	tNebula_Global	??_GtNebula_Global@@UAEPAXI@Z	claim		rtti
 0x005089b6	function	tNebula_GlobalExt::tNebula_GlobalExt	tNebula_GlobalExt	??0tNebula_GlobalExt@@QAE@XZ	claim		claim
 0x00508a2f	function	tNebula_Global::~tNebula_Global	tNebula_Global	??1tNebula_Global@@UAE@XZ	claim		claim
 0x00508a36	function	tNebula_GlobalExt::scalar_deleting_destructor	tNebula_GlobalExt				rtti
