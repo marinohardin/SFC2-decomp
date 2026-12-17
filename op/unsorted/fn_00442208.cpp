@@ -3,6 +3,8 @@
 #include "unsorted/tNetMsg_kSetItemInStores.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
+#include "Common/Object.h"
+#include <vector>
 extern tEntityMgr g_008e1060;
 extern long g_0083bb28;
 
@@ -17,6 +19,27 @@ public:
 	char m_pad478[0x47c - 0x478];
 	long field_0x47c;
 	long field_0x480;
+};
+
+// HYPOTHESIS: the symbol table gives 0x00442588 and 0x004426ff no class; both read an entity ID at +4.
+class fn_00442588_Object
+{
+public:
+	void fn_00442588( int *value );
+	void fn_004426ff( int *value, bool direct );
+
+	char m_pad0[0x4];
+	int field_0x4;
+};
+
+// HYPOTHESIS: the class of 0x0040a5f5 is unknown; it is the object slot 78 (offset 0x138) returns.
+class fn_0040a5f5_Object
+{
+public:
+	void fn_0040a5f5( int a );
+
+	char m_pad0[0xfc];
+	int field_0xfc;
 };
 // FUNCTION: STARFLEETOP 0x00442208
 void tNetMsg_kGetItemAmountFromStoresAtMark::fn_00442208( int a, int b, float c, int d )
@@ -54,6 +77,18 @@ void tNetMsg_kClearPreviousStoresTrigger::fn_004422a5( int a, int b )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004423ac
+void tNetMsg_kClearPreviousStoresTrigger::fn_004423ac( int a, int b )
+{
+	// HYPOTHESIS: the object reached here holds a vector of tObject pointers at +0xc, past the
+	// message's own 0xc bytes; each element's first word is compared with a.
+	// MATCH-ONLY: the cast is repeated at each use; bound to a local, this leaves its register.
+	for( std::vector<tObject *>::iterator it = ((std::vector<tObject *> *)((char *)this + 0xc))->begin(); it != ((std::vector<tObject *> *)((char *)this + 0xc))->end(); ++it )
+		if( *(int *)*it == a )
+			delete (int *)*it;
+	((std::vector<tObject *> *)((char *)this + 0xc))->clear();
+}
+
 // FUNCTION: STARFLEETOP 0x0044255f
 void fn_0044255f_Object::fn_0044255f( long a )
 {
@@ -61,6 +96,28 @@ void fn_0044255f_Object::fn_0044255f( long a )
 	long &delay = field_0x474;
 	field_0x480 = g_0083bb28 - delay + a;
 	field_0x47c = g_0083bb28 + field_0x474;
+}
+
+// FUNCTION: STARFLEETOP 0x00442588
+void fn_00442588_Object::fn_00442588( int *value )
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+	int *system = (int *)ship->field_0xad4->vfunction77();
+	value[1] = 0;
+	value[0] = 2;
+	if( system )
+		value[2] = system[0xb0 / 4];
+}
+
+// FUNCTION: STARFLEETOP 0x004426ff
+void fn_00442588_Object::fn_004426ff( int *value, bool direct )
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+	fn_0040a5f5_Object *system = (fn_0040a5f5_Object *)ship->field_0xad4->vfunction79();
+	if( direct )
+		system->field_0xfc = value[2];
+	else
+		system->fn_0040a5f5( value[2] );
 }
 
 // FUNCTION: STARFLEETOP 0x00442a2d

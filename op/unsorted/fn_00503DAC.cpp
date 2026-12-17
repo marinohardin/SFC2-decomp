@@ -29,6 +29,9 @@ class tProbeCell : public tFxCell_Base
 public:
 	tProbeCell(const float* a, const float* b);
 	virtual ~tProbeCell();
+	// HYPOTHESIS: slots 6 and 7 of 0x007aaa54; slots 1 to 5 (see unsorted/tProbeHead.h) are not declared.
+	virtual float fn_00503efa();
+	virtual float* fn_00503f01();
 	float m08;
 	float m0c;
 	float m10;
@@ -75,6 +78,18 @@ tProbeCell::tProbeCell(const float* a, const float* b)
 float fn_00503ef3()
 {
 	return 0.25f;
+}
+
+// FUNCTION: STARFLEETOP 0x00503efa
+float tProbeCell::fn_00503efa()
+{
+	return 2.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x00503f01
+float* tProbeCell::fn_00503f01()
+{
+	return m3c;
 }
 
 // HYPOTHESIS: a free-list allocator for 0x54-byte effect objects; the next link sits at +0x34.

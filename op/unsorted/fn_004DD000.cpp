@@ -64,6 +64,44 @@ int tESG2::vfunction157(int param_1, int param_2, int* param_3)
 	return param_1;
 }
 
+// FUNCTION: STARFLEETOP 0x004dd414
+int tESG2::fn_004dd414()
+{
+	int count = 0;
+	for (int i = 0; i < 4; i++)
+	{
+		if (field_480[i] > 1e-07f)
+			count++;
+	}
+	return count;
+}
+
+// HYPOTHESIS: the float argument is unused; the body only runs 0x004dd3cb on each of the four entries.
+// FUNCTION: STARFLEETOP 0x004dd438
+void tESG2::fn_004dd438(float param_1)
+{
+	for (int i = 0; i < 4; i++)
+		fn_004dd3cb(i);
+}
+
+// HYPOTHESIS: a float constant (0.125) at its own address, as g_007a6da4.
+extern const float g_007a6da8;
+
+// FUNCTION: STARFLEETOP 0x004dda6f
+float fn_004dda6f(int aValue)
+{
+	// HYPOTHESIS: the test of the argument is kept although both branches return the same constant.
+	if (aValue)
+		return g_007a6da8;
+	return g_007a6da8;
+}
+
+// FUNCTION: STARFLEETOP 0x004dda7b
+float fn_004dda7b()
+{
+	return g_007a6da4;
+}
+
 // FUNCTION: STARFLEETOP 0x004ddcb9
 // FUNCTION: STARFLEETOP 0x004ddcaf
 tESG_Creator g_ESG_Creator;

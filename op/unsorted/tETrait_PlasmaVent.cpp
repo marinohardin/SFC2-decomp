@@ -1,4 +1,5 @@
 #include "unsorted/tETrait_PlasmaVent.h"
+#include "unsorted/tETrait_Creator.h"
 
 float fn_0069b0e0();	// HYPOTHESIS: a random value in [0, 1)
 extern double g_00c7c150;	// HYPOTHESIS: the game clock
@@ -49,3 +50,15 @@ int tETrait_PlasmaVent::vfunction5(int aMode, tPoint3 *aPoint, float *aValue)
 	}
 	return 1;
 }
+
+// RTTI: tETrait_Creator_PlasmaVent, derived from tETrait_Creator; its constructor is 0x00537b6f
+// and slot 1 (0x00537b87) allocates a tETrait_PlasmaVent.
+class tETrait_Creator_PlasmaVent : public tETrait_Creator
+{
+public:
+	tETrait_Creator_PlasmaVent();
+};
+
+// HYPOTHESIS: the name; the one instance (0x00c32200) registers the creator at startup.
+// FUNCTION: STARFLEETOP 0x00537b4f
+tETrait_Creator_PlasmaVent g_00c32200;

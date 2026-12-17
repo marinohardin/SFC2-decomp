@@ -16,6 +16,7 @@ public:
 	tFx_ESGLance();
 	virtual void vfunction2(void *a);
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
+	float fn_004f24df(float a);	// HYPOTHESIS: the class (+0x38 of this, between its constructor and slot 2) and the types
 	void fn_004f250b(class tView3D *view);	// HYPOTHESIS: the return type (slot 2 ignores it)
 
 	tPoint3	field_20;
