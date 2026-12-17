@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include <string>
+#include "unsorted/tBattles.h"
+#include "unsorted/tEntityControlShip.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005fa6c4_owner
@@ -51,4 +53,95 @@ public:
 int * fn_005fa6e9_owner::fn_005fa6e9()
 {
 	return &m_13c;
+}
+
+// HYPOTHESIS: three stack arguments popped by the callee; a member that ignores its object would compile the same.
+// FUNCTION: STARFLEETOP 0x005fad0d
+void __stdcall fn_005fad0d(int, int, int)
+{
+}
+
+// HYPOTHESIS: six stack arguments popped by the callee; types unknown.
+// FUNCTION: STARFLEETOP 0x005fad10
+void __stdcall fn_005fad10(int, int, int, int, int, int)
+{
+}
+
+// HYPOTHESIS: the class of the callee and all argument types are unknown.
+class fn_005fa766_owner
+{
+public:
+	void fn_005fa766(int a1, int a2, int a3, int a4);
+};
+
+// FUNCTION: STARFLEETOP 0x005fae90
+void fn_005fae90(int a1, int a2, int a3, int a4, fn_005fa766_owner * a5)
+{
+	a5->fn_005fa766(a1, a2, a3, a4);
+}
+
+// HYPOTHESIS: the class of the callee and all argument types are unknown.
+class fn_005fa8b1_owner
+{
+public:
+	void fn_005fa8b1(int a1, int a2);
+};
+
+// FUNCTION: STARFLEETOP 0x005faea9
+void fn_005faea9(int a1, int a2, fn_005fa8b1_owner * a3)
+{
+	a3->fn_005fa8b1(a1, a2);
+}
+
+// HYPOTHESIS: the class of the callee and all argument types are unknown.
+class fn_005faabe_owner
+{
+public:
+	void fn_005faabe(int a1, int a2, int a3, int a4, int a5);
+};
+
+// FUNCTION: STARFLEETOP 0x005faed1
+void fn_005faed1(int a1, int a2, int a3, int a4, int a5, fn_005faabe_owner * a6)
+{
+	a6->fn_005faabe(a1, a2, a3, a4, a5);
+}
+
+// HYPOTHESIS: the original passes a4 as the object of 0x005fad0d (thiscall); that callee's class is unknown, so it is called as claimed.
+// FUNCTION: STARFLEETOP 0x005faeed
+void fn_005faeed(int a1, int a2, int a3, int a4)
+{
+	fn_005fad0d(a1, a2, a3);
+}
+
+// HYPOTHESIS: the original passes a7 as the object of 0x005fad10 (thiscall); that callee's class is unknown, so it is called as claimed.
+// FUNCTION: STARFLEETOP 0x005faf03
+void fn_005faf03(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+{
+	fn_005fad10(a1, a2, a3, a4, a5, a6);
+}
+
+// HYPOTHESIS: 0x0054814e is a three-byte body the linker shares; only its symbol and two arguments are known.
+// FUNCTION: STARFLEETOP 0x005faf22
+void fn_005faf22(std::stringstream * a1, bool a2, tBattles * a3)
+{
+	a3->tBattles::SQLFillUpdateStream(a1, a2);
+}
+
+// FUNCTION: STARFLEETOP 0x005faf34
+void fn_005faf34(int a1, int a2, int a3, int a4, tEntityControlShip * a5)
+{
+	a5->tEntityControlShip::fn_004177c8(a1, a2, a3, a4);
+}
+
+// HYPOTHESIS: the class of the callee and all argument types are unknown.
+class fn_005fad13_owner
+{
+public:
+	void fn_005fad13(int a1, int a2, int a3);
+};
+
+// FUNCTION: STARFLEETOP 0x005faf4d
+void fn_005faf4d(int a1, int a2, int a3, fn_005fad13_owner * a4)
+{
+	a4->fn_005fad13(a1, a2, a3);
 }
