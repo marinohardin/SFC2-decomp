@@ -19720,14 +19720,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006e0420	function	WONAPI::AsyncOp::scalar_deleting_destructor	WONAPI::AsyncOp				rtti
 0x006e0440	function	WONAPI::AsyncOp::~AsyncOp	WONAPI::AsyncOp				rtti
 0x006e04e0	function	fn_006e04e0		?fn_006e04e0@fn_006e0520_owner@@QAEXH@Z	claim		none
-0x006e0500	function	fn_006e0500					none
+0x006e0500	function	fn_006e0500		?fn_006e0500@fn_006e0520_owner@@QAEXK@Z	claim		none
 0x006e0520	function	fn_006e0520		?fn_006e0520@fn_006e0520_owner@@QAEXXZ	claim		none
 0x006e0530	function	fn_006e0530		?fn_006e0530@fn_006e0520_owner@@QAEXH@Z	claim		none
 0x006e05d0	function	fn_006e05d0					none
 0x006e0700	function	fn_006e0700		?fn_006e0700@fn_006e0520_owner@@QAEXXZ	claim		none
 0x006e07f0	function	fn_006e07f0		?fn_006e07f0@fn_006e0520_owner@@QAEHHH@Z	claim		none
 0x006e08f0	function	fn_006e08f0		?fn_006e08f0@tObject_006e3000_shared@@QAEXJ@Z	claim		none
-0x006e0900	function	fn_006e0900					none
+0x006e0900	function	fn_006e0900		?fn_006e0900@fn_006e0520_owner@@QAEHH@Z	claim		none
 0x006e0920	function	fn_006e0920					none
 0x006e0950	function	fn_006e0950					none
 0x006e0990	function	WONAPI::TimeoutOp::scalar_deleting_destructor	WONAPI::TimeoutOp				rtti

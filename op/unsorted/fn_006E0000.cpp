@@ -60,6 +60,7 @@ public:
 	virtual void fn_vfunction1();
 	virtual void fn_vfunction2();
 	void fn_006e04e0(int a1);
+	void fn_006e0500(DWORD a1);
 	void fn_006e0520();
 	void fn_006e0530(int);
 	void fn_006e05d0();
@@ -67,6 +68,7 @@ public:
 	fn_006e0520_owner* fn_addref();
 	void fn_release();
 	int fn_006e07f0(int, int);
+	int fn_006e0900(int a1);
 	int body_006e08f0(int a1);
 
 	LONG mRefCount;
@@ -130,6 +132,13 @@ void fn_006e0520_owner::fn_006e04e0(int a1)
 {
 	if (m30 != 0x186a0)
 		m2c = a1;
+}
+
+// FUNCTION: STARFLEETOP 0x006e0500
+void fn_006e0520_owner::fn_006e0500(DWORD a1)
+{
+	if (m30 != 0x186a0)
+		m28 = a1;
 }
 
 // FUNCTION: STARFLEETOP 0x006e0520
@@ -203,4 +212,10 @@ inline int fn_006e0520_owner::body_006e08f0(int a1)
 void tObject_006e3000_shared::fn_006e08f0(long value)
 {
 	((fn_006e0520_owner *)this)->body_006e08f0(value);
+}
+
+// FUNCTION: STARFLEETOP 0x006e0900
+int fn_006e0520_owner::fn_006e0900(int a1)
+{
+	return fn_006e07f0(2, a1) == 0;
 }
