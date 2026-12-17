@@ -16,6 +16,55 @@ class tMainStage
 public:
 	tMainStage();
 	virtual void vfunction0();
+	// HYPOTHESIS: these only hold their places. The names count from one, as the analysis does, so
+	// vfunctionN is at offset 4 * (N - 1) and there is no vfunction1. 0x004d3c62 shows the calls
+	// to 30, 42 and 44, and the one argument of 44. Return types and other parameters are not known.
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual void vfunction9();
+	virtual void vfunction10();
+	virtual void vfunction11();
+	virtual void vfunction12();
+	virtual void vfunction13();
+	virtual void vfunction14();
+	virtual void vfunction15();
+	virtual void vfunction16();
+	virtual void vfunction17();
+	virtual void vfunction18();
+	virtual void vfunction19();
+	virtual void vfunction20();
+	virtual void vfunction21();
+	virtual void vfunction22();
+	virtual void vfunction23();
+	virtual void vfunction24();
+	virtual void vfunction25();
+	virtual void vfunction26();
+	virtual void vfunction27();
+	virtual void vfunction28();
+	virtual void vfunction29();
+	virtual void vfunction30();
+	virtual void vfunction31();
+	virtual void vfunction32();
+	virtual void vfunction33();
+	virtual void vfunction34();
+	virtual void vfunction35();
+	virtual void vfunction36();
+	virtual void vfunction37();
+	virtual void vfunction38();
+	virtual void vfunction39();
+	virtual void vfunction40();
+	virtual void vfunction41();
+	virtual void vfunction42();
+	virtual void vfunction43();
+	virtual void vfunction44( long arg1 );
+	virtual void vfunction45();
+	virtual void vfunction46();
+	virtual void vfunction47();
 	void fn_006749a0( long arg1 );
 	void fn_00673a20();
 };

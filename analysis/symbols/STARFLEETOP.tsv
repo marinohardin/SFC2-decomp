@@ -6269,7 +6269,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d3b8d	function	fn_004d3b8d	tStageBase	?vfunction32@tStageBase@@QAEXJ@Z	claim		none
 0x004d3b9f	function	tMainStage::tMainStage	tMainStage	??0tMainStage@@QAE@XZ	callers		rtti
 0x004d3c51	function	fn_004d3c51	tStageBase				vtable
-0x004d3c62	function	fn_004d3c62	tMainStage				vtable
+0x004d3c62	function	fn_004d3c62	tMainStage	?vfunction47@tMainStage@@UAEXXZ	claim		vtable
 0x004d3c89	function	fn_004d3c89	tApp3dBase				vtable
 0x004d3c8e	function	tMainStage::scalar_deleting_destructor	tMainStage				rtti
 0x004d3caa	thunk	fn_004d3caa					none

@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tMainStage.cpp
-// Functions: 0x004d3b9f to 0x004d3c8e, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tMainStage.cpp
+
+#include "unsorted/tUIStage.h"
+
+// FUNCTION: STARFLEETOP 0x004d3c62
+void tMainStage::vfunction47()
+{
+	vfunction30();
+	vfunction42();
+	fn_00673a20();
+	vfunction44( 0 );
+}
