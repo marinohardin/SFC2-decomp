@@ -3,6 +3,7 @@
 //	Name from the exe's RTTI
 //	(.?AVtFleetIconInfo@tGetFleetDataResponse@tGetFleetDataRequest@nStoredProcedureArguments@@).
 
+#include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nStoredProcedureArguments__tGetFleetDataRequest.h"
 #include "unsorted/tHexPoint.h"
 
@@ -46,6 +47,12 @@ namespace nStoredProcedureArguments
 	// FUNCTION: STARFLEETOP 0x00554534
 	tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo::~tFleetIconInfo()
 	{
+	}
+
+	// FUNCTION: STARFLEETOP 0x0055458a
+	void tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo::StreamOut( nDataStore::tOutput& output ) const
+	{
+		output << field_0c << field_1c << field_2c << (int32u)field_40 << field_44 << (int32u)field_4c;
 	}
 
 };
