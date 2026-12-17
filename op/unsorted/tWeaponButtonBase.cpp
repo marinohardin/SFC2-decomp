@@ -48,6 +48,41 @@ void tWeaponButtonBase::vfunction58( float value )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004d57ba
+void tWeaponButtonBase::vfunction54( int n )
+{
+	int old = field_190;
+	if ((n != old && field_184 != 1) || field_194 == 1)
+	{
+		if (field_194)
+			field_194 = 0;
+		field_190 = n;
+		if (n > 7 || field_198 == -1)
+		{
+			vfunction49( true );
+		}
+		else
+		{
+			vfunction49( false );
+			if (field_198 >= 0x2c && field_198 <= 0x32)
+			{
+				if ((old > 6 && field_190 <= 6) || (old > 4 && field_190 <= 4))
+					vfunction61();
+			}
+			else if (field_198 >= 0xd && field_198 <= 0x11)
+			{
+				if (old > 7 || (old > 6 && field_190 <= 6))
+					vfunction61();
+			}
+			else if (old > 7)
+			{
+				vfunction61();
+			}
+		}
+	}
+	fn_0045f4c2();
+}
+
 // FUNCTION: STARFLEETOP 0x004d5887
 void tWeaponButtonBase::vfunction59( float value )
 {

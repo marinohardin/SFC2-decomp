@@ -20,6 +20,9 @@ class tPushBtn : public tPushBtnBase
 public:
 	tPushBtn();
 	virtual ~tPushBtn();
+	// 0x006863b0 (ret 4): the override of tControl's slot 37; tSFCPushBtn's (0x004cc6ea) calls it.
+	virtual void vfunction37( tAsset *asset );
+	virtual void vfunction42();	// 0x004c7e35
 
 	unsigned char field_11C[ 0x140 - 0x11c ];
 	tSpriteCntl field_140;
@@ -39,6 +42,10 @@ public:
 	// HYPOTHESIS: sets the text; tDisableToggle::vfunction48 (0x004c9592) calls it on its member
 	// at +0x1e4 with 0, 8 and its tString at +0x1b8.
 	void fn_004cc96a( int param_1, int param_2, tString *text );
+	// HYPOTHESIS: sets the member up from a text; tDisableToggle::vfunction37 (0x004c9429) passes
+	// the asset's short at +0xdc (zero-extended) and word at +0xd8, the text and the count of its
+	// images.
+	void fn_004cc85e( int param_1, int param_2, char *text, int count );
 
 	unsigned char field_0[ 8 ];
 };

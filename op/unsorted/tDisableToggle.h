@@ -24,8 +24,8 @@ public:
 	// 0x004c9510 (ret 4): tObjBase's slot 7 (0x0067d040) with the area, then field_1e4 draws
 	// (0x004cca05) with state 0 while disabled, else the state at +0x70.
 	virtual void vfunction8( const tRect *area );
-	// 0x004c9429 (ret 4): casts the asset (type descriptors 0x00853978 to 0x00853d60), runs
-	// tValueBtn's slot 36 (0x00686c60) and sets field_1e4 up from it (0x004cc85e).
+	// 0x004c9429 (ret 4): casts the asset to tValueBtnAsset, holds back its text while tValueBtn's
+	// slot 36 (0x00686c60) loads it, then sets field_1e4 up from the text (0x004cc85e).
 	virtual void vfunction37( tAsset *asset );
 	// 0x004c95c3: tControl's slot 41 (0x00685bd0), then shows the image of the state from the
 	// tSpriteCntl at +0x144 (its words at +0xc and +0x10), by the flags at +0x68 (0x006849d0).

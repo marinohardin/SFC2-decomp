@@ -7,6 +7,53 @@
 
 #include "unsorted/tHelpWinMgr_SFC.h"
 
+// HYPOTHESIS: the object at 0x00c690d0; its class is not known here. Its +0x60 holds the
+// object whose rectangle (+0x34) the help frame is kept inside.
+class fn_004c59f9_Owner
+{
+public:
+    unsigned char field_00[ 0x60 ];
+    tObjBase *field_60;
+};
+
+extern fn_004c59f9_Owner *g_00c690d0;
+
+// FUNCTION: STARFLEETOP 0x004c59f9
+tRect tHelpWinMgr_SFC::tFrame::vfunction34( tRect r )
+{
+    tRect rect( r.left - 8, r.top - 8, r.right + 8, r.bottom + 8 );
+    const tRect *bounds = &g_00c690d0->field_60->field_34;
+    if ( rect.left < bounds->left ) {
+        int d = bounds->left - rect.left;
+        rect.left += d;
+        rect.right += d;
+    }
+    else if ( rect.right > bounds->right ) {
+        // HYPOTHESIS: the original moves the left edge back and the right edge on, so the
+        // rectangle widens; the right edge's add is shared with the branch above.
+        int d = rect.right - bounds->right;
+        rect.left -= d;
+        rect.right += d;
+    }
+    if ( rect.top < bounds->top ) {
+        int d = bounds->top - rect.top;
+        rect.top += d;
+        rect.bottom += d;
+    }
+    else if ( rect.bottom > bounds->bottom ) {
+        int d = rect.bottom - bounds->bottom;
+        rect.top -= d;
+        rect.bottom -= d;
+    }
+    fn_004c5ad6( &rect );
+    tRect result;
+    result.left = rect.left + 8;
+    result.right = rect.right - 8;
+    result.top = rect.top + 8;
+    result.bottom = rect.bottom - 8;
+    return result;
+}
+
 // HYPOTHESIS: the class. The original sign-extends the four corners before the call through
 // +0x20, as for int parameters, while tObjBase's slot there takes short ones.
 // FUNCTION: STARFLEETOP 0x004c5ad6
@@ -24,4 +71,28 @@ void tHelpWinMgr_SFC::tFrame::fn_004c5af7( int param_1, int param_2, int param_3
     rect.right = rect.left + 300;
     rect.bottom = param_3;
     field_60->fn_004c5615( param_1, &rect );
+}
+
+// FUNCTION: STARFLEETOP 0x004c5b33
+bool tHelpWinMgr_SFC::tFrame::vfunction31( c_tListBox_Base_Event *event )
+{
+    // Types 1 to 7 are the mouse events (tObjBase::vfunction31).
+    // HYPOTHESIS: the grouping. The compare sequence tests 7 apart from 4 to 6, and the block
+    // order puts the default first.
+    switch ( event->field_00 ) {
+    default:
+        return false;
+    case 4:
+    case 5:
+    case 6:
+        return true;
+    case 7:
+        return true;
+    case 1:
+    case 2:
+    case 3:
+    case 8:
+        field_64->fn_004c55d9();
+        return true;
+    }
 }

@@ -15,9 +15,10 @@ class tBrowser : public tVisObject
 public:
 	tBrowser();	// 0x0068af90
 	virtual ~tBrowser();	// 0x0068b050
+	virtual void vfunction24( const tString &s );	// 0x004c5744: assigns the string to field_68
 
 	unsigned char field_64[ 0x68 - 0x64 ];
-	// HYPOTHESIS: the page's name: slot 24 of tMyBrowser (0x004c5744) assigns the string it is
+	// HYPOTHESIS: the page's name: slot 24 (0x004c5744) assigns the string it is
 	// given to it.
 	tString field_68;
 	unsigned char field_90[ 0xb4 - 0x90 ];

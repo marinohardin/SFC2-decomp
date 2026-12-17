@@ -195,8 +195,11 @@ struct fn_0046aa10_message {
 // through its virtual destructor) are otherwise unknown.
 struct c_tPanelMgr_value2c : public tValueBase { char m_18[0x14]; };
 struct c_tPanelMgr_value40 : public tValueBase { tString m_18; };
-struct c_tPanelMgr_1b4 { ~c_tPanelMgr_1b4(); char m_00[0x18]; };
+struct c_tPanelMgr_1b4 { ~c_tPanelMgr_1b4(); char m_00[0x14]; int m_14; };	// m_14: 0x00609bb2, 0x00609bce
 struct c_tPanelMgr_22c { virtual ~c_tPanelMgr_22c(); };
+
+// 0x00469d7b (unsorted/tGameState.cpp): assigns the string at 0x0090db10.
+void fn_00469d7b(const std::string &s);
 
 // HYPOTHESIS: only members the code touches or the destructor destroys are laid out.
 class tPanelMgr : public tGameState {
@@ -234,6 +237,10 @@ public:
     void fn_00609bb2();
     void fn_0060a730();
     void fn_00609bce();
+    // HYPOTHESIS: both are tPanelMgr's: they sit in its code, and 0x00609ecc writes its member
+    // at +0x218.
+    void fn_00609ecc();
+    void fn_00609ed9(const std::string &name);
     fn_005ed4ad_object *fn_0060a500();
     // HYPOTHESIS: 0x00424ee1 destroys 0x28-byte elements by a virtual destructor: strings.
     std::vector<tString> m_0x00c[4];

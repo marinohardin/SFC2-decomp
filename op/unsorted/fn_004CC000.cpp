@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004CC000.cpp
-// Functions: 0x004cc0a5 to 0x004cc146, 3 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tVisStateObject.h"
+
+// HYPOTHESIS: the symbol table calls this the destructor, but it constructs the tObjBase, stores
+// tVisStateObject's vftable and returns the object, so it is the constructor.
+// FUNCTION: STARFLEETOP 0x004cc126
+tVisStateObject::tVisStateObject()
+{
+	field_68 = 0;
+	field_64 = 0;
+	field_6c = 0;
+}
