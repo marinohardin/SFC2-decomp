@@ -10642,7 +10642,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055dbdb	function	fn_0055dbdb		?fn_0055dbdb@fn_0055dbc8_Owner@@QAEPAVfn_0055dc6c_Holder@@XZ	claim		none
 0x0055dbdf	function	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfo	nStoredProcedureArguments::tRequestChatServerInfo	??0tRequestChatServerInfo@nStoredProcedureArguments@@QAE@XZ	claim		claim
 0x0055dbf1	function	nStoredProcedureArguments::tRequestChatServerInfo::scalar_deleting_destructor	nStoredProcedureArguments::tRequestChatServerInfo	??_GtRequestChatServerInfo@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
-0x0055dc0d	function	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfo	nStoredProcedureArguments::tRequestChatServerInfo				rtti
+0x0055dc0d	function	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfo	nStoredProcedureArguments::tRequestChatServerInfo	??0tRequestChatServerInfo@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@J@Z	claim		rtti
 0x0055dc61	function	nStoredProcedureArguments::tRequestChatServerInfo::~tRequestChatServerInfo	nStoredProcedureArguments::tRequestChatServerInfo	??1tRequestChatServerInfo@nStoredProcedureArguments@@UAE@XZ	claim		claim
 0x0055dc6c	function	fn_0055dc6c					none
 0x0055dca2	function	fn_0055dca2					none
