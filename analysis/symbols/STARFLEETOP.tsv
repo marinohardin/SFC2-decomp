@@ -5846,7 +5846,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ca6ac	function	fn_004ca6ac	tCloakButton	?vfunction2@tCloakButton@@UAEX_N@Z	claim		none
 0x004ca6be	function	tCloakButton::scalar_deleting_destructor	tCloakButton				rtti
 0x004ca6da	function	tCloakButton::~tCloakButton	tCloakButton				rtti
-0x004ca729	function	fn_004ca729	tCloakButton				vtable
+0x004ca729	function	fn_004ca729	tCloakButton	?vfunction37@tCloakButton@@UAEXPAVtAsset@@@Z	claim		vtable
 0x004ca810	function	fn_004ca810	tCloakButton	?vfunction8@tCloakButton@@UAEXPBUtRect@@@Z	claim		none
 0x004ca839	function	fn_004ca839	tCloakButton	?vfunction30@tCloakButton@@UAEXXZ	claim		none
 0x004ca899	function	fn_004ca899	tCloakButton	?vfunction43@tCloakButton@@UAEXUtPoint@@@Z	claim		none

@@ -5,6 +5,7 @@
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tCloakSystem.h"
+#include "unsorted/tButtonAsset.h"
 
 // HYPOTHESIS: the object at 0x008e1060 is the entity manager.
 extern tEntityMgr g_008e1060;
@@ -17,6 +18,32 @@ void tCloakButton::vfunction2( bool on )
 {
 	g_009254f5 = on;
 	tFlasher::vfunction2( on );
+}
+
+// FUNCTION: STARFLEETOP 0x004ca729
+void tCloakButton::vfunction37( tAsset *asset )
+{
+	tValueBtnAsset *btn = dynamic_cast< tValueBtnAsset * >( asset );
+	if ( btn == 0 )
+		return;
+
+	tString text;
+	// HYPOTHESIS: the asset's text, word and short as tDisableToggle::vfunction37 reads them.
+	tString &name = *(tString *)&btn->field_B0[ 0 ];
+	// The text is taken out of the asset while tValueBtn loads it, and put back after.
+	if ( name.mStrLen() )
+	{
+		text = name;
+		name = "";
+	}
+	tValueBtn::vfunction37( btn );
+	if ( text.mStrLen() )
+	{
+		int count = (*(std::vector<void*> *)&btn->field_11C.field_08).size();
+		unsigned short id = *(unsigned short *)&btn->field_B0[ 0xdc - 0xb0 ];
+		field_198.fn_004cc85e( id, *(int *)&btn->field_B0[ 0xd8 - 0xb0 ], text.mCharStr(), count );
+		name = text;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004ca810
