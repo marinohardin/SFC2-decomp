@@ -1117,7 +1117,7 @@ extern const char *g_0084bc38;
 extern const char *g_0084bc3c;
 
 // FUNCTION: STARFLEETOP 0x00487784
-tSupplyDockShipInfo::tSupplyDockShipInfo( long arg1, long arg2, long arg3, long shipIndex, long arg5, long arg6, long arg7, const char *arg8, const char *arg9, long arg10, long arg11, long arg12, long arg13 )
+tSupplyDockShipInfo::tSupplyDockShipInfo( long arg1, long arg2, long arg3, long shipIndex, long arg5, long arg6, long arg7, const char *arg8, const char *arg9, long arg10, const tStoresState::tItemRates& arg11, long arg12, long arg13 )
 	: m6c( arg5, arg6, arg7, arg12 ), m16c( arg1 ), m170( arg3 ), m174( shipIndex ), m1b8( arg13 ), m1c0( arg11 ), m220( 0 )
 {
 	std::stringstream stream;
