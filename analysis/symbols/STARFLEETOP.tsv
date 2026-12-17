@@ -1338,12 +1338,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042874c	function	fn_0042874c		??0fn_0042874c_Holder@@QAE@HMM@Z	claim		none
 0x00428771	function	fn_00428771		??0fn_00428771_Holder@@QAE@H@Z	claim		none
 0x00428791	function	fn_00428791					none
-0x004287c3	function	fn_004287c3					none
+0x004287c3	function	fn_004287c3		??0fn_004287c3_Holder@@QAE@XZ	claim		none
 0x004287d9	function	fn_004287d9					none
 0x00428888	function	fn_00428888					none
 0x004288d1	function	fn_004288d1					none
 0x00428b63	function	fn_00428b63					none
-0x00428bcc	function	fn_00428bcc					none
+0x00428bcc	function	fn_00428bcc		?fn_00428bcc@@YGPAFH@Z	claim		none
 0x00428bda	function	fn_00428bda					none
 0x00428bf7	function	fn_00428bf7					none
 0x00428c10	function	fn_00428c10					none

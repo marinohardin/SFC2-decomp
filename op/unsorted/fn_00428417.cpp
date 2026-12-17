@@ -81,6 +81,33 @@ fn_00428771_Holder::fn_00428771_Holder( int a )
 	}
 }
 
+// HYPOTHESIS: the callee at 0x004d6ec7 is a member's constructor; nothing names either class.
+struct fn_004d6ec7_Member
+{
+	fn_004d6ec7_Member();
+};
+
+struct fn_004287c3_Holder : public fn_00428771_Holder
+{
+	fn_004d6ec7_Member m_24;
+	fn_004287c3_Holder();
+};
+
+// FUNCTION: STARFLEETOP 0x004287c3
+fn_004287c3_Holder::fn_004287c3_Holder()
+	: fn_00428771_Holder( 1 )
+{
+}
+
+// HYPOTHESIS: 8-byte entries; the element type is unknown.
+extern short g_008f5280[][4];
+
+// FUNCTION: STARFLEETOP 0x00428bcc
+short* __stdcall fn_00428bcc( int index )
+{
+	return g_008f5280[index];
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00428cb5_owner
 {
