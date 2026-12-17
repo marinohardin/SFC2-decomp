@@ -2,6 +2,7 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DateAndTime.h"
+#include "unsorted/nSwitch__tAddress.h"
 
 // FUNCTION: STARFLEETOP 0x0054ed9c
 nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::tRequestEmpireStatusResponse()
@@ -13,6 +14,13 @@ nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::t
 // FUNCTION: STARFLEETOP 0x0054edb4
 // FUNCTION: STARFLEETOP 0x0054edd0
 nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::~tRequestEmpireStatusResponse()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0054ee10
+nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatus( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, long param_3 )
+	: tRequestWithResponse( replyAddress, param_2 )
+	, field_18( param_3 )
 {
 }
 
