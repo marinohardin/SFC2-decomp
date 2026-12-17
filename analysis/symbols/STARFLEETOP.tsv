@@ -13971,9 +13971,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005da53f	function	fn_005da53f					none
 0x005da6d2	function	tPresence::scalar_deleting_destructor	tPresence	??_GtPresence@@UAEPAXI@Z	claim		rtti
 0x005da6ee	function	tPresence::~tPresence	tPresence	??1tPresence@@UAE@XZ	claim		claim
-0x005da7ae	function	fn_005da7ae					none
-0x005da7cd	function	fn_005da7cd					none
-0x005da7f7	function	fn_005da7f7					none
+0x005da7ae	function	fn_005da7ae		?fn_005da7ae@fn_005da821_owner@@QAE_NXZ	claim		none
+0x005da7cd	function	fn_005da7cd		?fn_005da7cd@fn_005da821_owner@@QAE_NXZ	claim		none
+0x005da7f7	function	fn_005da7f7		?fn_005da7f7@fn_005da821_owner@@QAE_NXZ	claim		none
 0x005da821	function	fn_005da821		?fn_005da821@fn_005da821_owner@@QAEDXZ	claim		none
 0x005da825	function	fn_005da825					none
 0x005da96b	function	fn_005da96b					none
