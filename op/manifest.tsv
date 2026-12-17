@@ -1921,6 +1921,7 @@ address	size	symbol	source	modes	decorated
 0x00455e46	84	tTransporterSystem::fn_00455e46()	unsorted/tTransporterSystem.cpp	vc6 guest	?fn_00455e46@tTransporterSystem@@QAEHXZ
 0x00455fbf	80	tTransporterSystem::vfunction76(float,int)	unsorted/tTransporterSystem.cpp	vc6 guest	?vfunction76@tTransporterSystem@@UAEMMH@Z
 0x00456213	7	fn_00456213_owner::fn_00456213()	unsorted/fn_00456000.cpp	vc6 guest	?fn_00456213@fn_00456213_owner@@QAEDXZ
+0x0045621a	92	fn_0045621a_owner::fn_0045621a(int)	unsorted/fn_00456000.cpp	vc6 guest	?fn_0045621a@fn_0045621a_owner@@QAEHH@Z
 0x00456a73	50	tNetMsg_kTransportMen::fn_00456a73(int)	unsorted/tNetMsg_kTransportMen.cpp	vc6 guest	?fn_00456a73@tNetMsg_kTransportMen@@QAEHH@Z
 0x004572d6	98	fn_004572d6_Object::fn_004572d6_Object()	unsorted/fn_004572B0.cpp	vc6	??0fn_004572d6_Object@@QAE@XZ
 0x00457841	112	fn_00457841(const char *,const char *,int)	unsorted/fn_004572B0.cpp	vc6	?fn_00457841@@YGXPBD0H@Z
@@ -2041,6 +2042,7 @@ address	size	symbol	source	modes	decorated
 0x004628c9	238	tState_CustomizeMultiplayer::fn_004628c9()	unsorted/tState_Namespace_CustomizeMultiplayer__tState_CustomizeMultiplayer.cpp	vc6 guest	?fn_004628c9@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@QAEXXZ
 0x00462da4	45	tState_CustomizeMultiplayer::fn_00462da4(int)	unsorted/tState_Namespace_CustomizeMultiplayer__tState_CustomizeMultiplayer.cpp	vc6 guest	?fn_00462da4@tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@QAEXH@Z
 0x00462fd2	6	fn_00462fd2()	unsorted/fn_00462000.cpp	vc6 guest	?fn_00462fd2@@YAPADXZ
+0x00462fd8	110	std::vector<fn_00462fd8_elem>::vector(const std::vector< fn_00462fd8_elem >&)	unsorted/fn_00462000.cpp	vc6	??0?$vector@Vfn_00462fd8_elem@@V?$allocator@Vfn_00462fd8_elem@@@std@@@std@@QAE@ABV01@@Z
 0x00463046	17	fn_00463046_owner::fn_00463046(int)	unsorted/fn_00463000.cpp	vc6 guest	?fn_00463046@fn_00463046_owner@@QAEHH@Z
 0x00463438	191	fn_00463438(fn_004635ea_Object*,fn_004635ea_Object*,fn_004635ea_Object*)	unsorted/fn_00463438.cpp	vc6 guest	?fn_00463438@@YAXPAVfn_004635ea_Object@@00@Z
 0x004634f7	126	fn_004634f7(fn_004635ea_Object,fn_004635ea_Object,fn_004635ea_Object)	unsorted/fn_00463438.cpp	vc6 guest	?fn_004634f7@@YA?AVfn_004635ea_Object@@V1@00@Z
@@ -2908,7 +2910,8 @@ address	size	symbol	source	modes	decorated
 0x004bfd72	114	tDragBar::vfunction1(long)	unsorted/tDragBar.cpp	vc6 guest	?vfunction1@tDragBar@@UAEXJ@Z
 0x004c000f	60	tRect::fn_004c000f(const tRect *)	unsorted/fn_004C0000.cpp	vc6 guest	?fn_004c000f@tRect@@QAEXPBU1@@Z
 0x004c00a8	13	tVisObject::vfunction37(tAsset *)	unsorted/tVisObject.cpp	vc6 guest	?vfunction37@tVisObject@@QAEXPAVtAsset@@@Z
-0x004c0238	12	fn_004c0238()	unsorted/fn_004C022E.cpp	vc6 guest	?fn_004c0238@@YAXXZ
+0x004c022e	10	g_009250a0 (dynamic initializer)	unsorted/fn_004C022E.cpp	vc6	
+0x004c0238	12	g_009250a0 (atexit registration)	unsorted/fn_004C022E.cpp	vc6	
 0x004c025f	98	tGameSpeedBar::vfunction49()	unsorted/tGameSpeedBar.cpp	vc6 guest	?vfunction49@tGameSpeedBar@@UAEXXZ
 0x004c02c1	158	tGameSpeedBar::vfunction37(tAsset *)	unsorted/tGameSpeedBar.cpp	vc6 guest	?vfunction37@tGameSpeedBar@@UAEXPAVtAsset@@@Z
 0x004c0360	169	tGameSpeedBar::vfunction55(float)	unsorted/tGameSpeedBar.cpp	vc6 guest	?vfunction55@tGameSpeedBar@@UAEXM@Z
@@ -3941,7 +3944,8 @@ address	size	symbol	source	modes	decorated
 0x004e7187	18	tStandard_Photon_Fighter_Creator::tStandard_Photon_Fighter_Creator()	unsorted/tStandard_Photon_Fighter_Creator.cpp	vc6	??0tStandard_Photon_Fighter_Creator@@QAE@XZ
 0x004e7199	6	tStandard_Photon_Fighter_Creator::vfunction3()	unsorted/tStandard_Photon_Fighter_Creator.cpp	vc6 guest	?vfunction3@tStandard_Photon_Fighter_Creator@@UAEPADXZ
 0x004e719f	222	tStandard_Photon_Fighter_Creator::vfunction2(int,int)	unsorted/tStandard_Photon_Fighter_Creator.cpp	vc6 guest	?vfunction2@tStandard_Photon_Fighter_Creator@@UAEPAVtBaseWeapon@@HH@Z
-0x004e72e7	12	fn_004e72e7()	unsorted/fn_004E72CA.cpp	vc6 guest	?fn_004e72e7@@YAXXZ
+0x004e72ca	29	g_0092f100 (dynamic initializer)	unsorted/fn_004E72CA.cpp	vc6	
+0x004e72e7	12	g_0092f100 (atexit registration)	unsorted/fn_004E72CA.cpp	vc6	
 0x004e770a	81	tPlasmaLauncher::fn_004e770a()	unsorted/tPlasmaLauncher.cpp	vc6 guest	?fn_004e770a@tPlasmaLauncher@@QAEHXZ
 0x004e775b	64	tPlasmaLauncher::mStreamOutSystemSpecificData(tSFCStream &,unsigned aFlags,unsigned mode)	unsorted/tPlasmaLauncher.cpp	vc6 guest	?mStreamOutSystemSpecificData@tPlasmaLauncher@@UAEIAAVtSFCStream@@II@Z
 0x004e779b	174	tPlasmaLauncher::vfunction142(char,unsigned char)	unsorted/tPlasmaLauncher.cpp	vc6 guest	?vfunction142@tPlasmaLauncher@@UAEMDE@Z
@@ -4170,7 +4174,8 @@ address	size	symbol	source	modes	decorated
 0x00508131	61	tFx_ESGLance::vfunction12(const tPoint3 &,const tPoint3 &,float)	unsorted/tFx_TRBeam.cpp	vc6 guest	?vfunction12@tFx_ESGLance@@UAEXABUtPoint3@@0M@Z
 0x0050878d	105	tFx_TRBeam::vfunction2(void *)	unsorted/tFx_TRBeam.cpp	vc6 guest	?vfunction2@tFx_TRBeam@@UAEXPAX@Z
 0x005087f6	92	fn_005087f6()	unsorted/fn_005087F6.cpp	vc6 guest	?fn_005087f6@@YAPAVtFx_TRBeam@@XZ
-0x005088e1	12	fn_005088e1()	unsorted/fn_005088D7.cpp	vc6 guest	?fn_005088e1@@YAXXZ
+0x005088d7	10	g_00967af8 (dynamic initializer)	unsorted/fn_005088D7.cpp	vc6	
+0x005088e1	12	g_00967af8 (atexit registration)	unsorted/fn_005088D7.cpp	vc6	
 0x005088f7	29	tNebula_Global::`scalar deleting destructor'	unsorted/tNebula_Global.cpp	partial	??_GtNebula_Global@@UAEPAXI@Z
 0x005089b6	121	tNebula_GlobalExt::tNebula_GlobalExt()	unsorted/tNebula_GlobalExt.cpp	vc6	??0tNebula_GlobalExt@@QAE@XZ
 0x00508a2f	7	tNebula_Global::~tNebula_Global()	unsorted/tNebula_Global.cpp	vc6	??1tNebula_Global@@UAE@XZ
@@ -4864,7 +4869,8 @@ address	size	symbol	source	modes	decorated
 0x00538fc1	73	tClassAllocator<tMetaMapDesc>::mAllocate()	unsorted/tMetaMapDesc.cpp	vc6	?mAllocate@?$tClassAllocator@VtMetaMapDesc@@@@UAEPAVtAllocatedClass@@XZ
 0x0053900a	12	tClassAllocator<tMetaMapDesc>::mAssignAllocID(iAllocatorID)	unsorted/tMetaMapDesc.cpp	vc6	?mAssignAllocID@?$tClassAllocator@VtMetaMapDesc@@@@MAEXJ@Z
 0x00539016	28	tClassAllocator<tMetaMapDesc>::scalar_deleting_destructor(unsigned char)	unsorted/tMetaMapDesc.cpp	vc6	?scalar_deleting_destructor@?$tClassAllocator@VtMetaMapDesc@@@@QAEPAV1@E@Z
-0x005390b0	12	fn_005390b0()	unsorted/fn_00539000.cpp	vc6 guest	?fn_005390b0@@YAXXZ
+0x005390a6	10	g_00c38498 (dynamic initializer)	unsorted/fn_00539000.cpp	vc6	
+0x005390b0	12	g_00c38498 (atexit registration)	unsorted/fn_00539000.cpp	vc6	
 0x005390d0	29	g_00c38488 (dynamic initializer)	unsorted/fn_00539000.cpp	vc6	
 0x005390ed	12	g_00c38488 (atexit registration)	unsorted/fn_00539000.cpp	vc6	
 0x0053911e	29	g_00c38470 (dynamic initializer)	unsorted/fn_00539000.cpp	vc6	
@@ -5312,6 +5318,7 @@ address	size	symbol	source	modes	decorated
 0x0054c5d2	11	tMetaMapDataRequest::~tMetaMapDataRequest()	unsorted/nStoredProcedureArguments__tMetaMapDataRequest.cpp	vc6	??1tMetaMapDataRequest@nStoredProcedureArguments@@UAE@XZ
 0x0054c5dd	65	tMetaMapDataRequest::StreamOut(nDataStore::tOutput&) const	unsorted/nStoredProcedureArguments__tMetaMapDataRequest.cpp	vc6 guest	?StreamOut@tMetaMapDataRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z
 0x0054c61e	39	tMetaMapDataRequest::StreamIn(nDataStore::tInput&)	unsorted/nStoredProcedureArguments__tMetaMapDataRequest.cpp	vc6 guest	?StreamIn@tMetaMapDataRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z
+0x0054cacb	192	std::vector<fn_0054cacb_elem>::reserve(size_type)	unsorted/fn_0054CACB.cpp	vc6	?reserve@?$vector@Vfn_0054cacb_elem@@V?$allocator@Vfn_0054cacb_elem@@@std@@@std@@QAEXI@Z
 0x0054cb8b	17	fn_0054cb8b_owner::fn_0054cb8b(int)	unsorted/fn_0054CACB.cpp	vc6 guest	?fn_0054cb8b@fn_0054cb8b_owner@@QAEHH@Z
 0x0054cbbd	22	nStoredProcedureArguments::tMetaMapDescRequest::tMetaMapDescRequest()	unsorted/nStoredProcedureArguments__tMetaMapDescRequest.cpp	vc6	??0tMetaMapDescRequest@nStoredProcedureArguments@@QAE@XZ
 0x0054cbef	90	nStoredProcedureArguments::tMetaMapDescRequest::tMetaMapDescRequest(tSmartPtr<nSwitch::tAddress>,int32,bool)	unsorted/nStoredProcedureArguments__tMetaMapDescRequest.cpp	vc6	??0tMetaMapDescRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@J_N@Z
@@ -5627,8 +5634,10 @@ address	size	symbol	source	modes	decorated
 0x005602ea	147	tLockCurrentTurn::tLockCurrentTurn(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBTimeProc/AsyncDatabaseProcedure_LockCurrentTurn.cpp	vc6	??0tLockCurrentTurn@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x005604f2	147	tUnlockCurrentTurn::tUnlockCurrentTurn(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBTimeProc/AsyncDatabaseProcedure_UnlockCurrentTurn.cpp	vc6	??0tUnlockCurrentTurn@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x005606ca	147	tClearPreparedMissionsID::tClearPreparedMissionsID(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBCharacterProc/AsyncDatabaseProcedure_ClearPreparedMissionsID.cpp	vc6	??0tClearPreparedMissionsID@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
+0x00560962	101	tCreateCharacter::tCreateCharacter(tAsyncDatabase*)	unsorted/fn_00560962.cpp	vc6	??0tCreateCharacter@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x005609c7	28	tCreateCharacter::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tCreateCharacter.cpp	vc6	??_GtCreateCharacter@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x005609e3	11	tCreateCharacter::~tCreateCharacter()	unsorted/nAsyncDatabaseProcedure__tCreateCharacter.cpp	vc6	??1tCreateCharacter@nAsyncDatabaseProcedure@@UAE@XZ
+0x00560eba	101	tFindCharacterByLogOn::tFindCharacterByLogOn(tAsyncDatabase*)	unsorted/fn_00560EBA.cpp	vc6	??0tFindCharacterByLogOn@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00560f1f	28	tFindCharacterByLogOn::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tFindCharacterByLogOn.cpp	vc6	??_GtFindCharacterByLogOn@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00560f3b	11	tFindCharacterByLogOn::~tFindCharacterByLogOn()	unsorted/nAsyncDatabaseProcedure__tFindCharacterByLogOn.cpp	vc6	??1tFindCharacterByLogOn@nAsyncDatabaseProcedure@@UAE@XZ
 0x0056116b	28	tGetAllHumanCharacters::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetAllHumanCharacters.cpp	vc6	??_GtGetAllHumanCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z
@@ -5640,8 +5649,10 @@ address	size	symbol	source	modes	decorated
 0x00561ebd	147	tGetCharacterRank::tGetCharacterRank(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBCharacterProc/AsyncDatabaseProcedure_GetCharacterRank.cpp	vc6	??0tGetCharacterRank@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00561f50	28	tGetCharacterRank::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetCharacterRank.cpp	vc6	??_GtGetCharacterRank@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00561f6c	11	tGetCharacterRank::~tGetCharacterRank()	unsorted/nAsyncDatabaseProcedure__tGetCharacterRank.cpp	vc6	??1tGetCharacterRank@nAsyncDatabaseProcedure@@UAE@XZ
+0x0056210d	101	tGetCharacters::tGetCharacters(tAsyncDatabase*)	unsorted/fn_00562000.cpp	vc6	??0tGetCharacters@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00562172	28	tGetCharacters::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetCharacters.cpp	vc6	??_GtGetCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x0056218e	11	tGetCharacters::~tGetCharacters()	unsorted/nAsyncDatabaseProcedure__tGetCharacters.cpp	vc6	??1tGetCharacters@nAsyncDatabaseProcedure@@UAE@XZ
+0x00562429	101	tGetCharactersForUpdate::tGetCharactersForUpdate(tAsyncDatabase*)	unsorted/fn_00562429.cpp	vc6	??0tGetCharactersForUpdate@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x0056248e	28	tGetCharactersForUpdate::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetCharactersForUpdate.cpp	vc6	??_GtGetCharactersForUpdate@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x005624aa	11	tGetCharactersForUpdate::~tGetCharactersForUpdate()	unsorted/nAsyncDatabaseProcedure__tGetCharactersForUpdate.cpp	vc6	??1tGetCharactersForUpdate@nAsyncDatabaseProcedure@@UAE@XZ
 0x00562637	147	tGetCharacterShipIDs::tGetCharacterShipIDs(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBCharacterProc/AsyncDatabaseProcedure_GetCharacterShipIDs.cpp	vc6	??0tGetCharacterShipIDs@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
@@ -5650,36 +5661,46 @@ address	size	symbol	source	modes	decorated
 0x00562910	147	tGetFleetData::tGetFleetData(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBCharacterProc/AsyncDatabaseProcedure_GetFleetData.cpp	vc6	??0tGetFleetData@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x005629a3	28	tGetFleetData::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetFleetData.cpp	vc6	??_GtGetFleetData@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x005629bf	11	tGetFleetData::~tGetFleetData()	unsorted/nAsyncDatabaseProcedure__tGetFleetData.cpp	vc6	??1tGetFleetData@nAsyncDatabaseProcedure@@UAE@XZ
+0x00562d58	101	tGetLoggedOnAICharactersAnyForUpdate::tGetLoggedOnAICharactersAnyForUpdate(tAsyncDatabase*)	unsorted/fn_00562D58.cpp	vc6	??0tGetLoggedOnAICharactersAnyForUpdate@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00562dbd	28	tGetLoggedOnAICharactersAnyForUpdate::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetLoggedOnAICharactersAnyForUpdate.cpp	vc6	??_GtGetLoggedOnAICharactersAnyForUpdate@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00562dd9	11	tGetLoggedOnAICharactersAnyForUpdate::~tGetLoggedOnAICharactersAnyForUpdate()	unsorted/nAsyncDatabaseProcedure__tGetLoggedOnAICharactersAnyForUpdate.cpp	vc6	??1tGetLoggedOnAICharactersAnyForUpdate@nAsyncDatabaseProcedure@@UAE@XZ
 0x00562f30	147	tGetLoggedOnCharacterIDs::tGetLoggedOnCharacterIDs(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBCharacterProc/AsyncDatabaseProcedure_GetLoggedOnCharacterIDs.cpp	vc6	??0tGetLoggedOnCharacterIDs@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00562fc3	28	tGetLoggedOnCharacterIDs::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetLoggedOnCharacterIDs.cpp	vc6	??_GtGetLoggedOnCharacterIDs@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00562fdf	11	tGetLoggedOnCharacterIDs::~tGetLoggedOnCharacterIDs()	unsorted/nAsyncDatabaseProcedure__tGetLoggedOnCharacterIDs.cpp	vc6	??1tGetLoggedOnCharacterIDs@nAsyncDatabaseProcedure@@UAE@XZ
+0x005630f4	101	tGetLoggedOnCharacters::tGetLoggedOnCharacters(tAsyncDatabase*)	unsorted/fn_00563000.cpp	vc6	??0tGetLoggedOnCharacters@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00563159	28	tGetLoggedOnCharacters::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetLoggedOnCharacters.cpp	vc6	??_GtGetLoggedOnCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00563175	11	tGetLoggedOnCharacters::~tGetLoggedOnCharacters()	unsorted/nAsyncDatabaseProcedure__tGetLoggedOnCharacters.cpp	vc6	??1tGetLoggedOnCharacters@nAsyncDatabaseProcedure@@UAE@XZ
+0x005632a9	101	tGetNearbyLoggedOnCharacters::tGetNearbyLoggedOnCharacters(tAsyncDatabase*)	unsorted/fn_005632A9.cpp	vc6	??0tGetNearbyLoggedOnCharacters@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x0056330e	28	tGetNearbyLoggedOnCharacters::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetNearbyLoggedOnCharacters.cpp	vc6	??_GtGetNearbyLoggedOnCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x0056332a	11	tGetNearbyLoggedOnCharacters::~tGetNearbyLoggedOnCharacters()	unsorted/nAsyncDatabaseProcedure__tGetNearbyLoggedOnCharacters.cpp	vc6	??1tGetNearbyLoggedOnCharacters@nAsyncDatabaseProcedure@@UAE@XZ
+0x0056377c	101	tGetNumLoggedOnCharacters::tGetNumLoggedOnCharacters(tAsyncDatabase*)	unsorted/fn_0056377C.cpp	vc6	??0tGetNumLoggedOnCharacters@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x005637e1	28	tGetNumLoggedOnCharacters::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetNumLoggedOnCharacters.cpp	vc6	??_GtGetNumLoggedOnCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x005637fd	11	tGetNumLoggedOnCharacters::~tGetNumLoggedOnCharacters()	unsorted/nAsyncDatabaseProcedure__tGetNumLoggedOnCharacters.cpp	vc6	??1tGetNumLoggedOnCharacters@nAsyncDatabaseProcedure@@UAE@XZ
 0x00563a34	59	tKillCharacters::~tKillCharacters()	unsorted/nAsyncDatabaseProcedure__tKillCharacters.cpp	vc6	??1tKillCharacters@nAsyncDatabaseProcedure@@UAE@XZ
+0x00563d53	101	tKillOldCharacters::tKillOldCharacters(tAsyncDatabase*)	unsorted/fn_00563D53.cpp	vc6	??0tKillOldCharacters@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00563db8	28	tKillOldCharacters::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tKillOldCharacters.cpp	vc6	??_GtKillOldCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00563dd4	11	tKillOldCharacters::~tKillOldCharacters()	unsorted/nAsyncDatabaseProcedure__tKillOldCharacters.cpp	vc6	??1tKillOldCharacters@nAsyncDatabaseProcedure@@UAE@XZ
 0x00563f83	147	tLogOffCharacter::tLogOffCharacter(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBCharacterProc/AsyncDatabaseProcedure_LogOffCharacter.cpp	vc6	??0tLogOffCharacter@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00564016	28	tLogOffCharacter::`scalar deleting destructor'	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBCharacterProc/AsyncDatabaseProcedure_LogOffCharacter.cpp	vc6	??_GtLogOffCharacter@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00564032	11	tLogOffCharacter::~tLogOffCharacter()	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBCharacterProc/AsyncDatabaseProcedure_LogOffCharacter.cpp	vc6	??1tLogOffCharacter@nAsyncDatabaseProcedure@@UAE@XZ
+0x005642ca	101	tLogOnCharacter::tLogOnCharacter(tAsyncDatabase*)	unsorted/fn_00564000.cpp	vc6	??0tLogOnCharacter@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x0056432f	28	tLogOnCharacter::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tLogOnCharacter.cpp	vc6	??_GtLogOnCharacter@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x0056434b	11	tLogOnCharacter::~tLogOnCharacter()	unsorted/nAsyncDatabaseProcedure__tLogOnCharacter.cpp	vc6	??1tLogOnCharacter@nAsyncDatabaseProcedure@@UAE@XZ
+0x005647e4	101	tSetMustPlay::tSetMustPlay(tAsyncDatabase*)	unsorted/fn_005647E4.cpp	vc6	??0tSetMustPlay@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00564849	28	tSetMustPlay::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tSetMustPlay.cpp	vc6	??_GtSetMustPlay@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00564865	11	tSetMustPlay::~tSetMustPlay()	unsorted/nAsyncDatabaseProcedure__tSetMustPlay.cpp	vc6	??1tSetMustPlay@nAsyncDatabaseProcedure@@UAE@XZ
 0x00564951	147	tSetPreparedMissionsID::tSetPreparedMissionsID(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBCharacterProc/AsyncDatabaseProcedure_SetPreparedMissionsID.cpp	vc6	??0tSetPreparedMissionsID@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x005649e4	28	tSetPreparedMissionsID::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tSetPreparedMissionsID.cpp	vc6	??_GtSetPreparedMissionsID@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00564a00	11	tSetPreparedMissionsID::~tSetPreparedMissionsID()	unsorted/nAsyncDatabaseProcedure__tSetPreparedMissionsID.cpp	vc6	??1tSetPreparedMissionsID@nAsyncDatabaseProcedure@@UAE@XZ
+0x00564c5c	101	tUpdateCharacters::tUpdateCharacters(tAsyncDatabase*)	unsorted/fn_00564C5C.cpp	vc6	??0tUpdateCharacters@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00564cc1	28	tUpdateCharacters::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tUpdateCharacters.cpp	vc6	??_GtUpdateCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00564cdd	11	tUpdateCharacters::~tUpdateCharacters()	unsorted/nAsyncDatabaseProcedure__tUpdateCharacters.cpp	vc6	??1tUpdateCharacters@nAsyncDatabaseProcedure@@UAE@XZ
+0x00564e97	101	tGetAllMetaMapHexes::tGetAllMetaMapHexes(tAsyncDatabase*)	unsorted/fn_00564E97.cpp	vc6	??0tGetAllMetaMapHexes@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00564efc	28	tGetAllMetaMapHexes::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetAllMetaMapHexes.cpp	vc6	??_GtGetAllMetaMapHexes@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00564f18	11	tGetAllMetaMapHexes::~tGetAllMetaMapHexes()	unsorted/nAsyncDatabaseProcedure__tGetAllMetaMapHexes.cpp	vc6	??1tGetAllMetaMapHexes@nAsyncDatabaseProcedure@@UAE@XZ
 0x00565053	41	tAllMetaMapHexesRequest::tResponse::tResponse()	unsorted/fn_00565000.cpp	vc6	??0tResponse@tAllMetaMapHexesRequest@nStoredProcedureArguments@@QAE@XZ
 0x005650b1	28	tAllMetaMapHexesRequest::tResponse::scalar_deleting_destructor(unsigned char)	unsorted/fn_00565000.cpp	vc6 guest	?scalar_deleting_destructor@tResponse@tAllMetaMapHexesRequest@nStoredProcedureArguments@@QAEPAV123@E@Z
+0x005650ee	101	tGetMetaMapDesc::tGetMetaMapDesc(tAsyncDatabase*)	unsorted/fn_005650EE.cpp	vc6	??0tGetMetaMapDesc@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00565153	28	tGetMetaMapDesc::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetMetaMapDesc.cpp	vc6	??_GtGetMetaMapDesc@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x0056516f	11	tGetMetaMapDesc::~tGetMetaMapDesc()	unsorted/nAsyncDatabaseProcedure__tGetMetaMapDesc.cpp	vc6	??1tGetMetaMapDesc@nAsyncDatabaseProcedure@@UAE@XZ
 0x00565464	383	tAsyncDatabaseProcedure_GetMetaMapHexForUpdate::fn_00565464(const nDataStore::tBuffer*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBMapProc/AsyncDatabaseProcedure_GetMetaMapHexForUpdate.cpp	partial	?fn_00565464@tAsyncDatabaseProcedure_GetMetaMapHexForUpdate@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z
@@ -5688,18 +5709,23 @@ address	size	symbol	source	modes	decorated
 0x0056571c	405	tAsyncDatabaseProcedure_GetPoliticalTensionMatrix::fn_0056571c(const nDataStore::tBuffer*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBMapProc/AsyncDatabaseProcedure_GetPoliticalTensionMatrix.cpp	partial	?fn_0056571c@tAsyncDatabaseProcedure_GetPoliticalTensionMatrix@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z
 0x005658b1	53	fn_005658b1_Vec::fn_005658b1()	unsorted/fn_005658B1.cpp	vc6 guest	?fn_005658b1@fn_005658b1_Vec@@QAEXXZ
 0x00565993	405	tGetPoliticalTensionMatrixForUpdate::fn_00565993(const nDataStore::tBuffer*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBMapProc/AsyncDatabaseProcedure_GetPoliticalTensionMatrixForUpdate.cpp	partial	?fn_00565993@tGetPoliticalTensionMatrixForUpdate@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z
+0x00565b49	101	tMoveCharacters::tMoveCharacters(tAsyncDatabase*)	unsorted/fn_00565B49.cpp	vc6	??0tMoveCharacters@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00565bae	28	tMoveCharacters::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tMoveCharacters.cpp	vc6	??_GtMoveCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00565bca	11	tMoveCharacters::~tMoveCharacters()	unsorted/nAsyncDatabaseProcedure__tMoveCharacters.cpp	vc6	??1tMoveCharacters@nAsyncDatabaseProcedure@@UAE@XZ
+0x00565ce5	101	tMoveCompleted::tMoveCompleted(tAsyncDatabase*)	unsorted/fn_00565CE5.cpp	vc6	??0tMoveCompleted@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00565d4a	28	tMoveCompleted::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tMoveCompleted.cpp	vc6	??_GtMoveCompleted@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00565d66	11	tMoveCompleted::~tMoveCompleted()	unsorted/nAsyncDatabaseProcedure__tMoveCompleted.cpp	vc6	??1tMoveCompleted@nAsyncDatabaseProcedure@@UAE@XZ
 0x00566283	28	tMoveRequest::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tMoveRequest.cpp	vc6	??_GtMoveRequest@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x0056629f	77	tMoveRequest::~tMoveRequest()	unsorted/nAsyncDatabaseProcedure__tMoveRequest.cpp	vc6	??1tMoveRequest@nAsyncDatabaseProcedure@@UAE@XZ
 0x0056682f	8	fn_0056682f_owner::fn_0056682f(int)	unsorted/fn_005662EC.cpp	vc6 guest	?fn_0056682f@fn_0056682f_owner@@QAEHH@Z
+0x0056695b	101	tStoreAllMetaMapHexes::tStoreAllMetaMapHexes(tAsyncDatabase*)	unsorted/fn_0056695B.cpp	vc6	??0tStoreAllMetaMapHexes@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x005669c0	28	tStoreAllMetaMapHexes::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tStoreAllMetaMapHexes.cpp	vc6	??_GtStoreAllMetaMapHexes@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x005669dc	11	tStoreAllMetaMapHexes::~tStoreAllMetaMapHexes()	unsorted/nAsyncDatabaseProcedure__tStoreAllMetaMapHexes.cpp	vc6	??1tStoreAllMetaMapHexes@nAsyncDatabaseProcedure@@UAE@XZ
+0x00566b03	101	tStoreMetaMapDesc::tStoreMetaMapDesc(tAsyncDatabase*)	unsorted/fn_00566B03.cpp	vc6	??0tStoreMetaMapDesc@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00566b68	28	tStoreMetaMapDesc::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tStoreMetaMapDesc.cpp	vc6	??_GtStoreMetaMapDesc@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00566b84	11	tStoreMetaMapDesc::~tStoreMetaMapDesc()	unsorted/nAsyncDatabaseProcedure__tStoreMetaMapDesc.cpp	vc6	??1tStoreMetaMapDesc@nAsyncDatabaseProcedure@@UAE@XZ
 0x00566d8a	390	tAsyncDatabaseProcedure_UpdateMetaMapHex::fn_00566d8a(const nDataStore::tBuffer*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBMapProc/AsyncDatabaseProcedure_UpdateMetaMapHex.cpp	partial	?fn_00566d8a@tAsyncDatabaseProcedure_UpdateMetaMapHex@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z
+0x00566fbd	101	tUpdatePoliticalTensionMatrix::tUpdatePoliticalTensionMatrix(tAsyncDatabase*)	unsorted/fn_00566FBD.cpp	vc6	??0tUpdatePoliticalTensionMatrix@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00567022	28	tUpdatePoliticalTensionMatrix::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tUpdatePoliticalTensionMatrix.cpp	vc6	??_GtUpdatePoliticalTensionMatrix@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x0056703e	11	tUpdatePoliticalTensionMatrix::~tUpdatePoliticalTensionMatrix()	unsorted/nAsyncDatabaseProcedure__tUpdatePoliticalTensionMatrix.cpp	vc6	??1tUpdatePoliticalTensionMatrix@nAsyncDatabaseProcedure@@UAE@XZ
 0x005671b6	147	tAddPreparedMission::tAddPreparedMission(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBMissionProc/AsyncDatabaseProcedure_AddPreparedMission.cpp	vc6	??0tAddPreparedMission@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
@@ -5713,8 +5739,10 @@ address	size	symbol	source	modes	decorated
 0x005676f4	423	tGetPreparedMission::fn_005676f4(const nDataStore::tBuffer*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBMissionProc/AsyncDatabaseProcedure_GetPreparedMission.cpp	partial	?fn_005676f4@tGetPreparedMission@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z
 0x005678f4	147	tKillPreparedMission::tKillPreparedMission(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBMissionProc/AsyncDatabaseProcedure_KillPreparedMission.cpp	vc6	??0tKillPreparedMission@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00567ad2	147	tUpdatePreparedMission::tUpdatePreparedMission(tAsyncDatabase*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBMissionProc/AsyncDatabaseProcedure_UpdatePreparedMission.cpp	vc6	??0tUpdatePreparedMission@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
+0x00567cbb	101	tGetShips::tGetShips(tAsyncDatabase*)	unsorted/fn_00567CBB.cpp	vc6	??0tGetShips@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00567d20	28	tGetShips::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetShips.cpp	vc6	??_GtGetShips@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00567d3c	11	tGetShips::~tGetShips()	unsorted/nAsyncDatabaseProcedure__tGetShips.cpp	vc6	??1tGetShips@nAsyncDatabaseProcedure@@UAE@XZ
+0x00567ecb	101	tGetShipsForUpdate::tGetShipsForUpdate(tAsyncDatabase*)	unsorted/fn_00567ECB.cpp	vc6	??0tGetShipsForUpdate@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00567f30	28	tGetShipsForUpdate::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetShipsForUpdate.cpp	vc6	??_GtGetShipsForUpdate@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00567f4c	11	tGetShipsForUpdate::~tGetShipsForUpdate()	unsorted/nAsyncDatabaseProcedure__tGetShipsForUpdate.cpp	vc6	??1tGetShipsForUpdate@nAsyncDatabaseProcedure@@UAE@XZ
 0x005682b2	646	tKillShips::fn_005682b2(const nDataStore::tBuffer*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBShipProc/AsyncDatabaseProcedure_KillShips.cpp	partial	?fn_005682b2@tKillShips@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z
@@ -5734,11 +5762,13 @@ address	size	symbol	source	modes	decorated
 0x00569c5c	28	tTransactionUpdateStores::`scalar deleting destructor'	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBShipProc/AsyncDatabaseProcedure_TransactionUpdateStores.cpp	vc6	??_GtTransactionUpdateStores@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00569c78	11	tTransactionUpdateStores::~tTransactionUpdateStores()	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBShipProc/AsyncDatabaseProcedure_TransactionUpdateStores.cpp	vc6	??1tTransactionUpdateStores@nAsyncDatabaseProcedure@@UAE@XZ
 0x00569c83	2622	tTransactionUpdateStores::fn_00569c83(const nDataStore::tBuffer*)	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBShipProc/AsyncDatabaseProcedure_TransactionUpdateStores.cpp	partial	?fn_00569c83@tTransactionUpdateStores@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z
+0x0056a6e2	101	tUpdateShips::tUpdateShips(tAsyncDatabase*)	unsorted/fn_0056A000.cpp	vc6	??0tUpdateShips@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x0056a747	28	tUpdateShips::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tUpdateShips.cpp	vc6	??_GtUpdateShips@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x0056a763	11	tUpdateShips::~tUpdateShips()	unsorted/nAsyncDatabaseProcedure__tUpdateShips.cpp	vc6	??1tUpdateShips@nAsyncDatabaseProcedure@@UAE@XZ
 0x0056b017	28	tMakeBid::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tMakeBid.cpp	vc6	??_GtMakeBid@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x0056b033	100	tMakeBid::~tMakeBid()	unsorted/nAsyncDatabaseProcedure__tMakeBid.cpp	vc6	??1tMakeBid@nAsyncDatabaseProcedure@@UAE@XZ
 0x0056babd	17	fn_0056babd_owner::fn_0056babd(int)	unsorted/fn_0056B000.cpp	vc6 guest	?fn_0056babd@fn_0056babd_owner@@QAEHH@Z
+0x0056bdf6	101	tScrapShips::tScrapShips(tAsyncDatabase*)	unsorted/fn_0056BDF6.cpp	vc6	??0tScrapShips@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x0056be5b	28	tScrapShips::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tScrapShips.cpp	vc6	??_GtScrapShips@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x0056be77	11	tScrapShips::~tScrapShips()	unsorted/nAsyncDatabaseProcedure__tScrapShips.cpp	vc6	??1tScrapShips@nAsyncDatabaseProcedure@@UAE@XZ
 0x0056c127	28	nAsyncDatabaseProcedure::tAsyncDatabaseSingle::`scalar deleting destructor'	unsorted/fn_0056C000.cpp	vc6	??_GtAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEPAXI@Z
@@ -5880,15 +5910,19 @@ address	size	symbol	source	modes	decorated
 0x00572a61	12	fn_00572a61()	unsorted/fn_00572000.cpp	vc6 guest	?fn_00572a61@@YAXXZ
 0x00572b95	28	tAddNotifier::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tAddNotifier.cpp	vc6	??_GtAddNotifier@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00572bb1	11	tAddNotifier::~tAddNotifier()	unsorted/nAsyncDatabaseProcedure__tAddNotifier.cpp	vc6	??1tAddNotifier@nAsyncDatabaseProcedure@@UAE@XZ
+0x00572dca	101	tGetAllNotifies::tGetAllNotifies(tAsyncDatabase*)	unsorted/fn_00572DCA.cpp	vc6	??0tGetAllNotifies@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00572e2f	28	tGetAllNotifies::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetAllNotifies.cpp	vc6	??_GtGetAllNotifies@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00572e4b	11	tGetAllNotifies::~tGetAllNotifies()	unsorted/nAsyncDatabaseProcedure__tGetAllNotifies.cpp	vc6	??1tGetAllNotifies@nAsyncDatabaseProcedure@@UAE@XZ
+0x00572f7f	101	tAddNews::tAddNews(tAsyncDatabase*)	unsorted/fn_00572F7F.cpp	vc6	??0tAddNews@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00572fe4	28	tAddNews::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tAddNews.cpp	vc6	??_GtAddNews@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00573000	11	tAddNews::~tAddNews()	unsorted/nAsyncDatabaseProcedure__tAddNews.cpp	vc6	??1tAddNews@nAsyncDatabaseProcedure@@UAE@XZ
+0x00573194	101	tGetNews::tGetNews(tAsyncDatabase*)	unsorted/fn_00573194.cpp	vc6	??0tGetNews@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x005731f9	28	tGetNews::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tGetNews.cpp	vc6	??_GtGetNews@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x00573215	11	tGetNews::~tGetNews()	unsorted/nAsyncDatabaseProcedure__tGetNews.cpp	vc6	??1tGetNews@nAsyncDatabaseProcedure@@UAE@XZ
 0x00573443	77	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::tGetNewsResponse()	unsorted/nStoredProcedureArguments__tGetNewsRequest__tGetNewsResponse.cpp	vc6	??0tGetNewsResponse@tGetNewsRequest@nStoredProcedureArguments@@QAE@XZ
 0x00573490	53	??1tGetNewsResponse@tGetNewsRequest@nStoredProcedureArguments@@UAE@XZ	unsorted/nStoredProcedureArguments__tGetNewsRequest__tGetNewsResponse.cpp	vc6	??1tGetNewsResponse@tGetNewsRequest@nStoredProcedureArguments@@UAE@XZ
 0x005735f4	56	std::vector<tNewsStory>::~vector()	unsorted/fn_00573220.cpp	vc6	??1?$vector@VtNewsStory@@V?$allocator@VtNewsStory@@@std@@@std@@QAE@XZ
+0x005736ab	101	tKillNews::tKillNews(tAsyncDatabase*)	unsorted/fn_005736AB.cpp	vc6	??0tKillNews@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00573710	28	tKillNews::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tKillNews.cpp	vc6	??_GtKillNews@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x0057372c	11	tKillNews::~tKillNews()	unsorted/nAsyncDatabaseProcedure__tKillNews.cpp	vc6	??1tKillNews@nAsyncDatabaseProcedure@@UAE@XZ
 0x00573a8a	136	fn_00573a8a_Object::fn_00573a8a(int,std::string,std::string,const nDataStore::tBuffer&,int)	unsorted/fn_0057384C.cpp	partial	?fn_00573a8a@fn_00573a8a_Object@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0ABVtBuffer@nDataStore@@H@Z
@@ -5900,6 +5934,7 @@ address	size	symbol	source	modes	decorated
 0x00573cb8	11	tGetCampaignInfo::~tGetCampaignInfo()	unsorted/nAsyncDatabaseProcedure__tGetCampaignInfo.cpp	vc6	??1tGetCampaignInfo@nAsyncDatabaseProcedure@@UAE@XZ
 0x005742f4	12	fn_005742f4()	unsorted/fn_00574000.cpp	vc6 guest	?fn_005742f4@@YAXXZ
 0x00574300	12	fn_00574300()	unsorted/fn_00574000.cpp	vc6 guest	?fn_00574300@@YAXXZ
+0x0057430c	101	tStoreBattleResult::tStoreBattleResult(tAsyncDatabase*)	unsorted/fn_00574000.cpp	vc6	??0tStoreBattleResult@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z
 0x00574371	28	tStoreBattleResult::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tStoreBattleResult.cpp	vc6	??_GtStoreBattleResult@nAsyncDatabaseProcedure@@UAEPAXI@Z
 0x0057438d	11	tStoreBattleResult::~tStoreBattleResult()	unsorted/nAsyncDatabaseProcedure__tStoreBattleResult.cpp	vc6	??1tStoreBattleResult@nAsyncDatabaseProcedure@@UAE@XZ
 0x005744fc	28	tAsyncDatabaseProcedure::`scalar deleting destructor'	unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseProcedure.cpp	vc6	??_GtAsyncDatabaseProcedure@nAsyncDatabaseProcedure@@UAEPAXI@Z
@@ -6878,7 +6913,8 @@ address	size	symbol	source	modes	decorated
 0x005d39b7	179	tIdiom::fn_005d39b7(int,const std::string&)	Meta/Servers/Idiom.cpp	vc6 guest	?fn_005d39b7@tIdiom@@QAEXHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x005d3a6a	14	tIdiom::fn_005d3a6a(const std::string&)	Meta/Servers/Idiom.cpp	vc6 guest	?fn_005d3a6a@tIdiom@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x005d3a78	97	std::vector<std::string>::resize(size_type,const std::string&)	Meta/Servers/Idiom.cpp	vc6	?resize@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z
-0x005d3b25	15	fn_005d3b25_owner::fn_005d3b25()	unsorted/fn_005D3B25.cpp	vc6 guest	?fn_005d3b25@fn_005d3b25_owner@@QAEXXZ
+0x005d3b25	15	fn_005d3b25_owner::g_00c388e8 (dynamic initializer)	unsorted/fn_005D3B25.cpp	vc6	
+0x005d3b34	12	fn_005d3b25_owner::g_00c388e8 (atexit registration)	unsorted/fn_005D3B25.cpp	vc6	
 0x005d3bdb	28	tRelay::`scalar deleting destructor'	unsorted/tRelay.cpp	vc6	??_GtRelay@@UAEPAXI@Z
 0x005d3bf7	29	tRelay::~tRelay()	unsorted/tRelay.cpp	vc6	??1tRelay@@UAE@XZ
 0x005d3c8b	56	fn_005d3c8b_Record::fn_005d3c8b_Record(const std::string&,bool,bool)	unsorted/fn_005D3C8B.cpp	vc6	??0fn_005d3c8b_Record@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N1@Z
@@ -9175,7 +9211,8 @@ address	size	symbol	source	modes	decorated
 0x0067e1a0	44	tSeqScene::vfunction44()	unsorted/tSeqScene.cpp	vc6 guest	?vfunction44@tSeqScene@@UAEXXZ
 0x0067e1d0	253	tSeqScene::fn_0067e1d0()	unsorted/tSeqScene.cpp	vc6 guest	?fn_0067e1d0@tSeqScene@@QAE_NXZ
 0x0067e2d0	102	tSeqScene::vfunction30()	unsorted/tSeqScene.cpp	vc6 guest	?vfunction30@tSeqScene@@UAEXXZ
-0x00680120	12	fn_00680120()	unsorted/fn_00680000.cpp	vc6 guest	?fn_00680120@@YAXXZ
+0x00680100	23	g_00c692d8 (dynamic initializer)	unsorted/fn_00680000.cpp	vc6	
+0x00680120	12	g_00c692d8 (atexit registration)	unsorted/fn_00680000.cpp	vc6	
 0x006824c0	226	fn_006824c0(tString &,tString &,tString &)	unsorted/tNotifiee.cpp	vc6 guest	?fn_006824c0@@YA_NAAVtString@@00@Z
 0x00686640	162	tPushBtnBase::vfunction43(tPoint)	unsorted/tPushBtnBase.cpp	vc6 guest	?vfunction43@tPushBtnBase@@UAEXUtPoint@@@Z
 0x006866f0	35	tPushBtnBase::vfunction44(tPoint)	unsorted/tPushBtnBase.cpp	vc6 guest	?vfunction44@tPushBtnBase@@UAEXUtPoint@@@Z
@@ -9423,6 +9460,7 @@ address	size	symbol	source	modes	decorated
 0x006b4460	218	tDDSurfMgr::mRestoreDisplayMode()	dmp3d/glsurface/tDDSurfMgr.cpp	vc6 guest	?mRestoreDisplayMode@tDDSurfMgr@@QAE_NXZ
 0x006b4540	1170	tDDSurfMgr::mInitBuffers(int)	dmp3d/glsurface/tDDSurfMgr.cpp	partial	?mInitBuffers@tDDSurfMgr@@QAE_NH@Z
 0x006b5fe0	6	tView3D_GetVersion()	unsorted/fn_006B5FE0.cpp	vc6 guest	?tView3D_GetVersion@@YAHXZ
+0x006b5ff0	130	CompressSprite(int,fn_006b5ff0_surface *,int,int)	unsorted/fn_006B5FE0.cpp	vc6 guest	?CompressSprite@@YAPAXHPAVfn_006b5ff0_surface@@HH@Z
 0x006c13a0	73	fn_006c13a0(unsigned char *,unsigned long *,unsigned int)	unsorted/fn_006C1000.cpp	vc6 guest	?fn_006c13a0@@YAXPAEPAKI@Z
 0x006c13f0	76	fn_006c13f0(unsigned long *,unsigned char *,unsigned int)	unsorted/fn_006C1000.cpp	vc6 guest	?fn_006c13f0@@YAXPAKPAEI@Z
 0x006c1440	31	fn_006c1440(unsigned char *,unsigned char *,unsigned int)	unsorted/fn_006C1000.cpp	vc6 guest	?fn_006c1440@@YAXPAE0I@Z
@@ -9663,7 +9701,8 @@ address	size	symbol	source	modes	decorated
 0x006fa460	16	tID::operator==(const tID&) const	Common/Database/DatabaseID.cpp	vc6 guest	??8tID@nDatabase@@QBE_NABV01@@Z
 0x006fa470	16	tID::operator!=(const tID&) const	Common/Database/DatabaseID.cpp	vc6 guest	??9tID@nDatabase@@QBE_NABV01@@Z
 0x006fa480	16	tID::operator<(const tID&) const	Common/Database/DatabaseID.cpp	vc6 guest	??MtID@nDatabase@@QBE_NABV01@@Z
-0x006fa4e0	12	fn_006fa4e0()	unsorted/fn_006FA4D0.cpp	vc6 guest	?fn_006fa4e0@@YAXXZ
+0x006fa4d0	10	g_00c7f885 (dynamic initializer)	unsorted/fn_006FA4D0.cpp	vc6	
+0x006fa4e0	12	g_00c7f885 (atexit registration)	unsorted/fn_006FA4D0.cpp	vc6	
 0x006fa510	10	g_00c7f884 (dynamic initializer)	unsorted/fn_006FA4D0.cpp	vc6	
 0x006fa520	12	g_00c7f884 (atexit registration)	unsorted/fn_006FA4D0.cpp	vc6	
 0x006fa540	364	tDatabaseObject::tDatabaseObject(iObjectVersion)	Common/Database/DatabaseObject.cpp	vc6	??0tDatabaseObject@nDatabase@@QAE@E@Z
@@ -9707,7 +9746,8 @@ address	size	symbol	source	modes	decorated
 0x006fc790	930	tDynamicAllocator::mAddToAllocList(const type_info&,tAllocator*)	Common/DynamicAllocator.cpp	vc6 guest	?mAddToAllocList@tDynamicAllocator@@QAEXABVtype_info@@PAVtAllocator@@@Z
 0x006fcb40	95	tDynamicAllocator::mAllocateClass(iAllocatorID)	Common/DynamicAllocator.cpp	vc6 guest	?mAllocateClass@tDynamicAllocator@@QAEPAVtAllocatedClass@@J@Z
 0x006fd240	65	tOutOfBounds::tOutOfBounds(const char*,int32,int32,int32,const char*,int32)	Common/Exceptions/OutOfBounds.cpp	vc6	??0tOutOfBounds@nException@@QAE@PBDJJJ0J@Z
-0x006fd2e0	12	fn_006fd2e0()	unsorted/fn_006FD2D0.cpp	vc6 guest	?fn_006fd2e0@@YAXXZ
+0x006fd2d0	10	g_00c7f89d (dynamic initializer)	unsorted/fn_006FD2D0.cpp	vc6	
+0x006fd2e0	12	g_00c7f89d (atexit registration)	unsorted/fn_006FD2D0.cpp	vc6	
 0x006fd310	10	g_00c7f89c (dynamic initializer)	unsorted/fn_006FD2D0.cpp	vc6	
 0x006fd320	12	g_00c7f89c (atexit registration)	unsorted/fn_006FD2D0.cpp	vc6	
 0x006fd340	39	tBaseException::tBaseException(const char*,const char*,int32)	Common/Exceptions/BaseException.cpp	vc6	??0tBaseException@nException@@QAE@PBD0J@Z
@@ -9741,12 +9781,14 @@ address	size	symbol	source	modes	decorated
 0x006fe0e0	13	tWinClockGlobal::fpAutoWinClockGlobalPtr (dynamic initializer)	Common/Timer/WinClock.cpp	vc6	
 0x006fe0f0	12	tWinClockGlobal::fpAutoWinClockGlobalPtr (atexit registration)	Common/Timer/WinClock.cpp	vc6	
 0x006fe140	206	tWinClockGlobal::Instance()	Common/Timer/WinClock.cpp	vc6 guest	?Instance@tWinClockGlobal@@SAPAV1@XZ
-0x006fe2b0	12	fn_006fe2b0()	unsorted/fn_006FE2A0.cpp	vc6 guest	?fn_006fe2b0@@YAXXZ
+0x006fe2a0	10	g_00c7fc41 (dynamic initializer)	unsorted/fn_006FE2A0.cpp	vc6	
+0x006fe2b0	12	g_00c7fc41 (atexit registration)	unsorted/fn_006FE2A0.cpp	vc6	
 0x006fe2e0	10	g_00c7fc40 (dynamic initializer)	unsorted/fn_006FE2A0.cpp	vc6	
 0x006fe2f0	12	g_00c7fc40 (atexit registration)	unsorted/fn_006FE2A0.cpp	vc6	
 0x006fe320	15	nLog::out (dynamic initializer)	unsorted/fn_006FE2A0.cpp	vc6	
 0x006fe330	12	nLog::out (atexit registration)	unsorted/fn_006FE2A0.cpp	vc6	
-0x006fe3d0	12	fn_006fe3d0()	unsorted/fn_006FE3C0.cpp	vc6 guest	?fn_006fe3d0@@YAXXZ
+0x006fe3c0	15	nLog::warning (dynamic initializer)	unsorted/fn_006FE3C0.cpp	vc6	
+0x006fe3d0	12	nLog::warning (atexit registration)	unsorted/fn_006FE3C0.cpp	vc6	
 0x006fe410	15	nLog::error (dynamic initializer)	unsorted/fn_006FE3C0.cpp	vc6	
 0x006fe420	12	nLog::error (atexit registration)	unsorted/fn_006FE3C0.cpp	vc6	
 0x006fe460	15	nLog::info (dynamic initializer)	unsorted/fn_006FE3C0.cpp	vc6	
@@ -9761,7 +9803,8 @@ address	size	symbol	source	modes	decorated
 0x006feda0	25	tLogStream::tStreamBuf::SetEventType(tLog::tEventType)	Common/Log/LogStream.cpp	vc6 guest	?SetEventType@tStreamBuf@tLogStream@nLog@@UAEXW4tEventType@tLog@3@@Z
 0x006fedc0	262	tLogStream::tLogStream(tLog::tEventType)	Common/Log/LogStream.cpp	vc6	??0tLogStream@nLog@@QAE@W4tEventType@tLog@1@@Z
 0x006feed0	45	tLogStream::`scalar deleting destructor'	Common/Log/LogStream.cpp	vc6	??_GtLogStream@nLog@@UAEPAXI@Z
-0x006fef70	12	fn_006fef70()	unsorted/fn_006FEF60.cpp	vc6 guest	?fn_006fef70@@YAXXZ
+0x006fef60	10	g_00c7fc45 (dynamic initializer)	unsorted/fn_006FEF60.cpp	vc6	
+0x006fef70	12	g_00c7fc45 (atexit registration)	unsorted/fn_006FEF60.cpp	vc6	
 0x006fefa0	10	g_00c7fc44 (dynamic initializer)	unsorted/fn_006FEF60.cpp	vc6	
 0x006fefb0	12	g_00c7fc44 (atexit registration)	unsorted/fn_006FEF60.cpp	vc6	
 0x006fefd0	406	tThread::tThread()	Common/Thread/Thread.cpp	vc6	??0tThread@@QAE@XZ
@@ -9774,10 +9817,12 @@ address	size	symbol	source	modes	decorated
 0x006ffaf0	12	fn_006ffaf0()	unsorted/fn_006FF000.cpp	vc6 guest	?fn_006ffaf0@@YAXXZ
 0x006ffb00	12	fn_006ffb00()	unsorted/fn_006FF000.cpp	vc6 guest	?fn_006ffb00@@YAXXZ
 0x006ffb10	12	fn_006ffb10()	unsorted/fn_006FF000.cpp	vc6 guest	?fn_006ffb10@@YAXXZ
-0x006ffc60	12	fn_006ffc60()	unsorted/fn_006FFC50.cpp	vc6 guest	?fn_006ffc60@@YAXXZ
+0x006ffc50	10	g_00c7fc4d (dynamic initializer)	unsorted/fn_006FFC50.cpp	vc6	
+0x006ffc60	12	g_00c7fc4d (atexit registration)	unsorted/fn_006FFC50.cpp	vc6	
 0x006ffc90	10	g_00c7fc4c (dynamic initializer)	unsorted/fn_006FFC50.cpp	vc6	
 0x006ffca0	12	g_00c7fc4c (atexit registration)	unsorted/fn_006FFC50.cpp	vc6	
-0x00702e10	12	fn_00702e10()	unsorted/fn_00702E00.cpp	vc6 guest	?fn_00702e10@@YAXXZ
+0x00702e00	10	g_00c7fc51 (dynamic initializer)	unsorted/fn_00702E00.cpp	vc6	
+0x00702e10	12	g_00c7fc51 (atexit registration)	unsorted/fn_00702E00.cpp	vc6	
 0x00702e40	10	g_00c7fc50 (dynamic initializer)	unsorted/fn_00702E00.cpp	vc6	
 0x00702e50	12	g_00c7fc50 (atexit registration)	unsorted/fn_00702E00.cpp	vc6	
 0x007037d0	12	fn_007037d0()	unsorted/fn_00703000.cpp	vc6 guest	?fn_007037d0@@YAXXZ
@@ -9826,7 +9871,8 @@ address	size	symbol	source	modes	decorated
 0x0070e5c0	12	fn_0070e5c0()	unsorted/fn_0070E5B0.cpp	vc6 guest	?fn_0070e5c0@@YAXXZ
 0x0070e5f0	10	g_00c7fca0 (dynamic initializer)	unsorted/fn_0070E5B0.cpp	vc6	
 0x0070e600	12	g_00c7fca0 (atexit registration)	unsorted/fn_0070E5B0.cpp	vc6	
-0x0070ee20	12	fn_0070ee20()	unsorted/fn_0070EE10.cpp	vc6 guest	?fn_0070ee20@@YAXXZ
+0x0070ee10	10	g_00c7fca5 (dynamic initializer)	unsorted/fn_0070EE10.cpp	vc6	
+0x0070ee20	12	g_00c7fca5 (atexit registration)	unsorted/fn_0070EE10.cpp	vc6	
 0x0070ee50	10	g_00c7fca4 (dynamic initializer)	unsorted/fn_0070EE10.cpp	vc6	
 0x0070ee60	12	g_00c7fca4 (atexit registration)	unsorted/fn_0070EE10.cpp	vc6	
 0x0070ee80	32	tOptex::SetSpinCount(int32u)	unsorted/fn_0070EE10.cpp	vc6 guest	?SetSpinCount@tOptex@@QAEXK@Z
@@ -9843,7 +9889,8 @@ address	size	symbol	source	modes	decorated
 0x0070f100	90	tResourceGuard::~tResourceGuard()	Common/Thread/ResourceGuard.cpp	vc6	??1tResourceGuard@@QAE@XZ
 0x0070f160	249	tResourceGuard::Guard()	Common/Thread/ResourceGuard.cpp	vc6 guest	?Guard@tResourceGuard@@AAEXXZ
 0x0070f260	103	tResourceGuard::Unguard()	Common/Thread/ResourceGuard.cpp	vc6 guest	?Unguard@tResourceGuard@@AAEXXZ
-0x0070f310	13	fn_0070f310_owner::fn_0070f310()	unsorted/fn_0070F000.cpp	vc6 guest	?fn_0070f310@fn_0070f310_owner@@QAEXXZ
+0x0070f310	13	fn_0070f310_owner::g_00c7fcb8 (dynamic initializer)	unsorted/fn_0070F000.cpp	vc6	
+0x0070f320	12	fn_0070f310_owner::g_00c7fcb8 (atexit registration)	unsorted/fn_0070F000.cpp	vc6	
 0x0070f5a0	112	tWinTimer::tWinTimer()	Common/Timer/WinTimer.cpp	vc6	??0tWinTimer@@QAE@XZ
 0x0070f610	30	tWinTimer::`scalar deleting destructor'	Common/Timer/WinTimer.cpp	vc6	??_GtWinTimer@@UAEPAXI@Z
 0x0070f630	108	tWinTimer::~tWinTimer()	Common/Timer/WinTimer.cpp	vc6	??1tWinTimer@@UAE@XZ
@@ -9854,7 +9901,8 @@ address	size	symbol	source	modes	decorated
 0x0070f900	26	tWinTimer::StopTimer()	Common/Timer/WinTimer.cpp	vc6 guest	?StopTimer@tWinTimer@@UAEXXZ
 0x0070f920	18	tWinTimer::TimePassedSinceStart()	Common/Timer/WinTimer.cpp	vc6 guest	?TimePassedSinceStart@tWinTimer@@UAEKXZ
 0x0070f940	128	tWinTimer::WinTimerCallback(unsigned int,unsigned int,int32u,int32u,int32u)	Common/Timer/WinTimer.cpp	vc6	?WinTimerCallback@tWinTimer@@KGXIIKKK@Z
-0x0070fb30	12	fn_0070fb30()	unsorted/fn_0070FB20.cpp	vc6 guest	?fn_0070fb30@@YAXXZ
+0x0070fb20	10	g_00c7fcc1 (dynamic initializer)	unsorted/fn_0070FB20.cpp	vc6	
+0x0070fb30	12	g_00c7fcc1 (atexit registration)	unsorted/fn_0070FB20.cpp	vc6	
 0x0070fb60	10	g_00c7fcc0 (dynamic initializer)	unsorted/fn_0070FB20.cpp	vc6	
 0x0070fb70	12	g_00c7fcc0 (atexit registration)	unsorted/fn_0070FB20.cpp	vc6	
 0x0070fc80	32	tTimer::tTimer()	Common/Timer/Timer.cpp	vc6	??0tTimer@@QAE@XZ
@@ -9926,7 +9974,8 @@ address	size	symbol	source	modes	decorated
 0x00718670	12	fn_00718670()	unsorted/fn_00718000.cpp	vc6 guest	?fn_00718670@@YAXXZ
 0x007186c0	27	fn_007186c0_record::fn_007186c0_record(char,short,int)	unsorted/fn_007186C0.cpp	vc6	??0fn_007186c0_record@@QAE@DFH@Z
 0x007186e0	14	fn_007186e0_holder::fn_007186e0()	unsorted/fn_007186C0.cpp	vc6 guest	?fn_007186e0@fn_007186e0_holder@@QAEXXZ
-0x00719700	12	fn_00719700()	unsorted/fn_00719000.cpp	vc6 guest	?fn_00719700@@YAXXZ
+0x007196f0	10	g_00c7fda1 (dynamic initializer)	unsorted/fn_00719000.cpp	vc6	
+0x00719700	12	g_00c7fda1 (atexit registration)	unsorted/fn_00719000.cpp	vc6	
 0x00719730	10	g_00c7fda0 (dynamic initializer)	unsorted/fn_00719000.cpp	vc6	
 0x00719740	12	g_00c7fda0 (atexit registration)	unsorted/fn_00719000.cpp	vc6	
 0x0071b6a0	12	fn_0071b6a0()	unsorted/fn_0071B690.cpp	vc6 guest	?fn_0071b6a0@@YAXXZ
@@ -9947,7 +9996,8 @@ address	size	symbol	source	modes	decorated
 0x0071d3c0	12	fn_0071d3c0()	unsorted/fn_0071D1F0.cpp	vc6 guest	?fn_0071d3c0@@YAXXZ
 0x0071d3d0	12	fn_0071d3d0()	unsorted/fn_0071D1F0.cpp	vc6 guest	?fn_0071d3d0@@YAXXZ
 0x0071d3e0	12	fn_0071d3e0()	unsorted/fn_0071D1F0.cpp	vc6 guest	?fn_0071d3e0@@YAXXZ
-0x0071d520	12	fn_0071d520()	unsorted/fn_0071D510.cpp	vc6 guest	?fn_0071d520@@YAXXZ
+0x0071d510	10	g_00c7fdad (dynamic initializer)	unsorted/fn_0071D510.cpp	vc6	
+0x0071d520	12	g_00c7fdad (atexit registration)	unsorted/fn_0071D510.cpp	vc6	
 0x0071d550	10	g_00c7fdac (dynamic initializer)	unsorted/fn_0071D510.cpp	vc6	
 0x0071d560	12	g_00c7fdac (atexit registration)	unsorted/fn_0071D510.cpp	vc6	
 0x0071e7c0	12	fn_0071e7c0()	unsorted/fn_0071E600.cpp	vc6 guest	?fn_0071e7c0@@YAXXZ
@@ -9999,7 +10049,8 @@ address	size	symbol	source	modes	decorated
 0x00725b90	12	g_00c7fdc5 (atexit registration)	unsorted/fn_00725000.cpp	vc6	
 0x00725bc0	10	g_00c7fdc4 (dynamic initializer)	unsorted/fn_00725000.cpp	vc6	
 0x00725bd0	12	g_00c7fdc4 (atexit registration)	unsorted/fn_00725000.cpp	vc6	
-0x00726100	12	fn_00726100()	unsorted/fn_00726000.cpp	vc6 guest	?fn_00726100@@YAXXZ
+0x007260f0	10	g_00c7fdc9 (dynamic initializer)	unsorted/fn_00726000.cpp	vc6	
+0x00726100	12	g_00c7fdc9 (atexit registration)	unsorted/fn_00726000.cpp	vc6	
 0x00726130	10	g_00c7fdc8 (dynamic initializer)	unsorted/fn_00726000.cpp	vc6	
 0x00726140	12	g_00c7fdc8 (atexit registration)	unsorted/fn_00726000.cpp	vc6	
 0x00726160	50	tGetConnectionIP::tResponse::tResponse()	unsorted/nSwitch__tGetConnectionIP__tResponse.cpp	vc6	??0tResponse@tGetConnectionIP@nSwitch@@QAE@XZ
@@ -10011,11 +10062,14 @@ address	size	symbol	source	modes	decorated
 0x00726c40	12	g_00c7fdd1 (atexit registration)	unsorted/fn_00726BB0.cpp	vc6	
 0x00726c70	10	g_00c7fdd0 (dynamic initializer)	unsorted/fn_00726BB0.cpp	vc6	
 0x00726c80	12	g_00c7fdd0 (atexit registration)	unsorted/fn_00726BB0.cpp	vc6	
-0x00726de0	12	fn_00726de0()	unsorted/fn_00726DD0.cpp	vc6 guest	?fn_00726de0@@YAXXZ
+0x00726dd0	10	g_00c7fdd5 (dynamic initializer)	unsorted/fn_00726DD0.cpp	vc6	
+0x00726de0	12	g_00c7fdd5 (atexit registration)	unsorted/fn_00726DD0.cpp	vc6	
 0x00726e10	10	g_00c7fdd4 (dynamic initializer)	unsorted/fn_00726DD0.cpp	vc6	
 0x00726e20	12	g_00c7fdd4 (atexit registration)	unsorted/fn_00726DD0.cpp	vc6	
-0x00726fe0	12	fn_00726fe0()	unsorted/fn_00726FD0.cpp	vc6 guest	?fn_00726fe0@@YAXXZ
-0x00727020	12	fn_00727020()	unsorted/fn_00727000.cpp	vc6 guest	?fn_00727020@@YAXXZ
+0x00726fd0	10	g_00c7fdd9 (dynamic initializer)	unsorted/fn_00726FD0.cpp	vc6	
+0x00726fe0	12	g_00c7fdd9 (atexit registration)	unsorted/fn_00726FD0.cpp	vc6	
+0x00727010	10	g_00c7fdd8 (dynamic initializer)	unsorted/fn_00727000.cpp	vc6	
+0x00727020	12	g_00c7fdd8 (atexit registration)	unsorted/fn_00727000.cpp	vc6	
 0x00727090	12	fn_00727090()	unsorted/fn_00727000.cpp	vc6 guest	?fn_00727090@@YAXXZ
 0x007270a0	12	fn_007270a0()	unsorted/fn_00727000.cpp	vc6 guest	?fn_007270a0@@YAXXZ
 0x007270b0	12	fn_007270b0()	unsorted/fn_00727000.cpp	vc6 guest	?fn_007270b0@@YAXXZ
