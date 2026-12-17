@@ -36,3 +36,11 @@ void tMissionProfile::StreamIn( nDataStore::tInput& input )
 		>> (std::vector< tMissionInfo >&)field_54
 		>> (int32s&)field_64 >> (int32s&)field_68 >> (int32s&)field_6c >> (int32s&)field_70;
 }
+
+// FUNCTION: STARFLEETOP 0x0054014a
+tMissionProfile::tMissionProfile( const tMissionProfile& source )
+	: nDataStore::tStreamable( source ), field_0c( source.field_0c ), field_40( source.field_40 ),
+	  field_50( source.field_50 ), field_54( source.field_54 ), field_64( source.field_64 ),
+	  field_68( source.field_68 ), field_6c( source.field_6c ), field_70( source.field_70 )
+{
+}

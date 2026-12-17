@@ -89,6 +89,8 @@ public:
 	};
 
 	tMissionProfile();
+	// 0x0054014a copies the base, then each member in order.
+	tMissionProfile( const tMissionProfile& source );
 
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
