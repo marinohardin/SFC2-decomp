@@ -14548,10 +14548,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005eaba8	function	fn_005eaba8					none
 0x005eabbe	function	fn_005eabbe					none
 0x005eabf1	function	fn_005eabf1					none
-0x005eac1a	function	tMovementArrow::scalar_deleting_destructor	tMovementArrow				rtti
+0x005eac1a	function	tMovementArrow::scalar_deleting_destructor	tMovementArrow	??_GtMovementArrow@@UAEPAXI@Z	claim		rtti
 0x005eac36	function	tMovementArrow::tMovementArrow	tMovementArrow	??0tMovementArrow@@QAE@ABVfn_005eb3c5_class@@@Z	callers		rtti
 0x005eacad	function	fn_005eacad					none
-0x005ead53	function	tMovementArrow::~tMovementArrow	tMovementArrow				rtti
+0x005ead53	function	tMovementArrow::~tMovementArrow	tMovementArrow	??1tMovementArrow@@UAE@XZ	claim		rtti
 0x005eadc8	thunk	fn_005eadc8		?fn_005eadc8@tMovementArrow@@QAEXXZ	callers		none
 0x005eadcd	function	fn_005eadcd		?fn_005eadcd@tMovementArrow@@QAEXXZ	callers		none
 0x005eaddc	function	fn_005eaddc		?fn_005eaddc@tMovementArrow@@QAEPAUc_tScrollBar_FieldA8@@XZ	callers		none
