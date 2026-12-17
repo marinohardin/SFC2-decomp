@@ -12701,7 +12701,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005af299	function	fn_005af299		?resize@?$vector@Vfn_005af139_object@@V?$allocator@Vfn_005af139_object@@@std@@@std@@QAEXIABVfn_005af139_object@@@Z	claim		none
 0x005af306	function	fn_005af306		?push_back@fn_005af306_vector@@QAEXABUfn_005af306_element@@@Z	claim		none
 0x005af317	function	fn_005af317		?insert@?$vector@Vfn_005af139_object@@V?$allocator@Vfn_005af139_object@@@std@@@std@@QAEXPAVfn_005af139_object@@IABV3@@Z	add		none
-0x005af56a	function	fn_005af56a		?erase@?$vector@Vfn_005af139_object@@V?$allocator@Vfn_005af139_object@@@std@@@std@@QAEPAVfn_005af139_object@@PAV3@0@Z	add		none
+0x005af56a	function	fn_005af56a		?erase@?$vector@Vfn_005af139_object@@V?$allocator@Vfn_005af139_object@@@std@@@std@@QAEPAVfn_005af139_object@@PAV3@0@Z	claim		none
 0x005af5ae	function	fn_005af5ae		?insert@?$vector@Ufn_005af201_element@@V?$allocator@Ufn_005af201_element@@@std@@@std@@QAEXPAUfn_005af201_element@@IABU3@@Z	add		none
 0x005af7d1	function	fn_005af7d1		?insert@?$vector@Ufn_005af306_element@@V?$allocator@Ufn_005af306_element@@@std@@@std@@QAEXPAUfn_005af306_element@@IABU3@@Z	add		none
 0x005af9a1	function	fn_005af9a1		?copy_backward@std@@YAPAVfn_005af139_object@@PAV2@00@Z	claim		none

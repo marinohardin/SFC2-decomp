@@ -141,6 +141,9 @@ void fn_005af266_use( std::vector<fn_005af139_object> * objects )
 	objects->~vector();
 }
 
+// The range erase of the same class, defined at its address below; the resize calls it.
+template<> fn_005af139_object* std::vector<fn_005af139_object>::erase( fn_005af139_object* _F, fn_005af139_object* _L );
+
 // The library's vector::resize for the same class.
 // MATCH-ONLY: written as a specialization so the body sits in this unit.
 // FUNCTION: STARFLEETOP 0x005af299
@@ -162,6 +165,23 @@ void fn_005af299_use( std::vector<fn_005af139_object> * objects, const fn_005af1
 void fn_005af306_vector::push_back( const fn_005af306_element& _X )
 {
 	insert( end(), 1, _X );
+}
+
+// The library's copy for the same class, defined at its address below; the erase calls it.
+namespace std
+{
+template<> fn_005af139_object* copy( fn_005af139_object* _F, fn_005af139_object* _L, fn_005af139_object* _X );
+}
+
+// The library's vector::erase( iterator, iterator ) for the class of 0x005af139.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005af56a
+template<> fn_005af139_object* std::vector<fn_005af139_object>::erase( fn_005af139_object* _F, fn_005af139_object* _L )
+{
+	fn_005af139_object* _S = copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return (_F);
 }
 
 // The library's copy_backward (<xutility>) for the class of 0x005af139.
