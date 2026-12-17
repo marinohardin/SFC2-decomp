@@ -12185,7 +12185,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0059a377	function	fn_0059a377					none
 0x0059a3a2	function	fn_0059a3a2		?fn_0059a3a2@@YAXPAUfn_0059a3cf_elem@@ABU1@@Z	claim		none
 0x0059a3cf	function	fn_0059a3cf					none
-0x0059a416	function	fn_0059a416					none
+0x0059a416	function	fn_0059a416		?fn_0059a416@fn_0059a25d_Object@@QAEXXZ	claim		none
 0x0059a468	thunk	fn_0059a468					none
 0x0059a46d	function	fn_0059a46d		?fn_0059a46d@fn_0059a46d_Tree@@QAEXXZ	claim		none
 0x0059a4d0	function	fn_0059a4d0					none
