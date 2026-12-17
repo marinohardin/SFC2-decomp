@@ -9236,7 +9236,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053eb14	function	fn_0053eb14					none
 0x0053eb2a	function	tPreparedMissions::tPreparedMissions	tPreparedMissions	??0tPreparedMissions@@QAE@XZ	callers		rtti
 0x0053ebb5	function	tPreparedMissions::scalar_deleting_destructor	tPreparedMissions				rtti
-0x0053ebd1	function	tPreparedMissions::~tPreparedMissions	tPreparedMissions				rtti
+0x0053ebd1	function	tPreparedMissions::~tPreparedMissions	tPreparedMissions	??1tPreparedMissions@@UAE@XZ	add		rtti
 0x0053ec2d	function	fn_0053ec2d		??0fn_0053ec2d_Object@@QAE@K_N@Z	claim		none
 0x0053ec3f	function	tPreparedMissions::StreamOut	tPreparedMissions	?StreamOut@tPreparedMissions@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0053ecc1	function	fn_0053ecc1	tPreparedMissions				vtable
@@ -10060,7 +10060,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00551971	function	nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequestResponse::scalar_deleting_destructor	nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequestResponse				rtti
 0x0055198d	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMissionRequest	nStoredProcedureArguments::tUpdatePreparedMissionRequest	??0tUpdatePreparedMissionRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x005519c8	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::scalar_deleting_destructor	nStoredProcedureArguments::tUpdatePreparedMissionRequest				fid
-0x005519e4	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::~tUpdatePreparedMissionRequest	nStoredProcedureArguments::tUpdatePreparedMissionRequest				fid
+0x005519e4	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::~tUpdatePreparedMissionRequest	nStoredProcedureArguments::tUpdatePreparedMissionRequest	??1tUpdatePreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ	claim		fid
 0x00551a19	function	nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMissionRequest	nStoredProcedureArguments::tUpdatePreparedMissionRequest				rtti
 0x00551a84	function	fn_00551a84	nStoredProcedureArguments::tUpdatePreparedMissionRequest	?vfunction3@tUpdatePreparedMissionRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		none
 0x00551b05	function	nStoredProcedureArguments::tAwardMedal::tAwardMedal	nStoredProcedureArguments::tAwardMedal				rtti

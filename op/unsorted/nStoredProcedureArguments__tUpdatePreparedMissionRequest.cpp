@@ -5,3 +5,6 @@ nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMission
 {
 	fObjectVersion = 0;
 }
+
+// The implicit destructor, emitted with the vftable the constructor above stores.
+// FUNCTION: STARFLEETOP 0x005519e4 ??1tUpdatePreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ

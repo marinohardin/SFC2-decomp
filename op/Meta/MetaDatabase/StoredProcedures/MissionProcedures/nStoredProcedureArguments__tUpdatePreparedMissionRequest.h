@@ -19,9 +19,8 @@ public:
 	// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are not
 	// recovered.
 	tUpdatePreparedMissionRequest();
-	// HYPOTHESIS: implicit in the original. 0x005519e4 destroys fData and the base without
+	// The destructor is the implicit one. 0x005519e4 destroys fData and the base without
 	// storing the vftable, which a written empty destructor does here.
-	virtual ~tUpdatePreparedMissionRequest();
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void vfunction3( nDataStore::tInput& input );
 	// The constructor 0x0055198d and the destructor 0x005519e4 call tPreparedMissions' own on it.
