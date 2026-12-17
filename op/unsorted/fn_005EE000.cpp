@@ -14,6 +14,7 @@ public:
 	// HYPOTHESIS: the argument's type is not identified; 0x005ee800 is not recovered.
 	void fn_005ee800( void* argument, bool flag );
 	unsigned char fn_005ee1f6();
+	std::string fn_005ee218();
 	unsigned char fn_005ee289();
 	unsigned char* fn_005ee30a();
 	unsigned char fn_005ee872();
@@ -26,7 +27,9 @@ public:
 	unsigned char	f_05;
 	unsigned char	f_06[ 0x44 - 0x06 ];
 	unsigned char	f_44;
-	unsigned char	f_45[ 0xb4 - 0x45 ];
+	unsigned char	f_45[ 0x8c - 0x45 ];
+	std::string		f_8c;
+	unsigned char	f_9c[ 0xb4 - 0x9c ];
 	unsigned char	f_b4[ 0x14c - 0xb4 ];
 	std::string		f_14c;
 	unsigned char	f_15c[ 0x198 - 0x15c ];
@@ -89,6 +92,13 @@ unsigned char fn_005ee1f6_owner::fn_005ee1f6()
 	unsigned char result = f_04;
 	f_19c.Leave();
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x005ee218
+std::string fn_005ee1f6_owner::fn_005ee218()
+{
+	tOptex::tGuard guard( &f_19c );
+	return f_8c;
 }
 
 // FUNCTION: STARFLEETOP 0x005ee289
