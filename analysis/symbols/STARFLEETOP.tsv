@@ -5935,7 +5935,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004cc96a	function	fn_004cc96a					none
 0x004cca05	function	fn_004cca05					none
 0x004ccb2d	function	fn_004ccb2d					none
-0x004ccb62	function	fn_004ccb62					none
+0x004ccb62	function	fn_004ccb62		?fn_004ccb62@@YAPAVtSFCStatic@@XZ	claim		none
 0x004ccb97	function	fn_004ccb97	tHKButton				vtable
 0x004ccc7d	function	tHKEntry::~tHKEntry	tHKEntry	??1tHKEntry@@UAE@XZ	claim		claim
 0x004ccc9e	function	tHKEntry::scalar_deleting_destructor	tHKEntry	??_GtHKEntry@@UAEPAXI@Z	claim		rtti

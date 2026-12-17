@@ -26,7 +26,6 @@ public:
 	// rectangle inside the area.
 	virtual void vfunction8( const tRect *area );
 
-	unsigned char field_b4[ 0xbc - 0xb4 ];	// HYPOTHESIS: not read by the functions seen
 	bool field_bc;	// HYPOTHESIS: a flag 0x004ccd50 tests first
 };
 

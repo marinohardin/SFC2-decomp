@@ -14,6 +14,7 @@
 class tSFCStatic : public tVisStateObject, public tVisNotifiee
 {
 public:
+	tSFCStatic();	// 0x004cc0a5
 	virtual ~tSFCStatic();
 	// 0x004cc212: tObjBase's slot 7, the draw inside the area given.
 	virtual void vfunction8( const tRect *area );
@@ -38,10 +39,11 @@ public:
 	int field_a8;
 	int field_ac;
 	tObjBase *field_b0;	// HYPOTHESIS: an object the destructor releases through slot 11
+	unsigned char field_b4[ 0xbc - 0xb4 ];	// HYPOTHESIS: not read by the functions seen
 };
 
-// HYPOTHESIS: the size; no constructor or allocation of the class has been read. tHKEntry
-// (0x004ccd50) reads a flag at +0xbc, past the members above.
-typedef char tSFCStatic_size_is_0xb4[ sizeof( tSFCStatic ) == 0xb4 ? 1 : -1 ];
+// The size: 0x004ccb62 allocates 0xbc bytes for one and runs the constructor (0x004cc0a5).
+// tHKEntry (0x004ccd50) reads a flag at +0xbc, past the members above.
+typedef char tSFCStatic_size_is_0xbc[ sizeof( tSFCStatic ) == 0xbc ? 1 : -1 ];
 
 #endif	// tSFCStatic_h
