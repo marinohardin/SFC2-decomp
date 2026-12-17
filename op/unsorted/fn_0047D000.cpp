@@ -1,6 +1,326 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0047D000.cpp
 // Functions: 0x0047d17f to 0x0047de14, 26 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0047d517_owner
+{
+public:
+	void fn_0047d517();
+
+	char	pad00[0xe1c];
+	char	m_e1c;
+};
+
+// FUNCTION: STARFLEETOP 0x0047d517
+void fn_0047d517_owner::fn_0047d517()
+{
+	m_e1c = 0;
+}
+
+#include "Common/Thread/ThreadPool.h"
+
+// HYPOTHESIS: the owner is unknown; only the floats and dwords at +0xe28 and +0xe2c are evidenced.
+class fn_0047d51f_owner
+{
+public:
+	void fn_0047d51f();
+
+	char	pad00[0xe28];
+	float	m_e28;
+	int32u	m_e2c;
+};
+
+// FUNCTION: STARFLEETOP 0x0047d51f
+void fn_0047d51f_owner::fn_0047d51f()
+{
+	m_e28 = tThreadPool::Instance()->GetDelayMultiple();
+	m_e2c = tThreadPool::Instance()->GetTimeBlockSize();
+	tThreadPool::Instance()->SetDelayMultiple( 0.0f );
+	tThreadPool::Instance()->SetTimeBlockSize( 99999999 );
+}
+
+// HYPOTHESIS: the owner is unknown; only the floats and dwords at +0xe28 and +0xe2c are evidenced.
+class fn_0047d56b_owner
+{
+public:
+	void fn_0047d56b();
+
+	char	pad00[0xe28];
+	float	m_e28;
+	int32u	m_e2c;
+};
+
+// FUNCTION: STARFLEETOP 0x0047d56b
+void fn_0047d56b_owner::fn_0047d56b()
+{
+	tThreadPool::Instance()->EmptyWorkQue( true );
+	tThreadPool::Instance()->SetDelayMultiple( m_e28 );
+	tThreadPool::Instance()->SetTimeBlockSize( m_e2c );
+}
+
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tValueBase.h"
+
+// HYPOTHESIS: slots 26 and 38 of the object at 0x0092deb4 take one argument here; tObject_0092deb4.h
+// declares them without any, so this unit calls them through its own view of the slots.
+class fn_0047da06_slots
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual void vfunction9();
+	virtual void vfunction10();
+	virtual void vfunction11();
+	virtual void vfunction12();
+	virtual void vfunction13();
+	virtual void vfunction14();
+	virtual void vfunction15();
+	virtual void vfunction16();
+	virtual void vfunction17();
+	virtual void vfunction18();
+	virtual void vfunction19();
+	virtual void vfunction20();
+	virtual void vfunction21();
+	virtual void vfunction22();
+	virtual void vfunction23();
+	virtual void vfunction24();
+	virtual void vfunction25();
+	virtual void vfunction26(int a);
+	virtual void vfunction27();
+	virtual void vfunction28();
+	virtual void vfunction29();
+	virtual void vfunction30();
+	virtual void vfunction31();
+	virtual void vfunction32();
+	virtual void vfunction33();
+	virtual void vfunction34();
+	virtual void vfunction35();
+	virtual void vfunction36();
+	virtual void vfunction37();
+	virtual void vfunction38(int a);
+};
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0047936e_map
+{
+public:
+	struct node
+	{
+		node * left;
+		node * parent;
+		node * right;
+	};
+	class iterator
+	{
+	public:
+		iterator(node * n) : m_node(n) {}
+		node * m_node;
+	};
+	iterator fn_0047936e(const int & key);
+
+	char	pad00[0x4];
+	node *	m_4;
+};
+
+class fn_0047d982_owner
+{
+public:
+	int fn_0047d982(int a1);
+	void fn_0047da06(int);
+
+	char	pad00[0xd24];
+	tValue<int>	m_d24;
+	int	m_d40;
+	char	padd44[0xd9c - 0xd44];
+	fn_0047936e_map	m_d9c;
+};
+
+// FUNCTION: STARFLEETOP 0x0047d982
+int fn_0047d982_owner::fn_0047d982(int a1)
+{
+	int n = 0x12;
+	int index = m_d24.m18;
+	int step;
+	if (a1 == 0) {
+		step = 1;
+	} else {
+		step = a1 < 0 ? -1 : 1;
+		index += step;
+	}
+	do {
+		if (index > 0x12) {
+			index = 1;
+		}
+		if (index < 1) {
+			index = 0x12;
+		}
+		int key = index - 1;
+		fn_0047936e_map::iterator it = m_d9c.fn_0047936e(key);
+		if (it.m_node == m_d9c.m_4) {
+			index += step;
+		} else {
+			fn_0047da06(index - 1);
+			break;
+		}
+	} while (--n);
+	return m_d24.m18;
+}
+
+// HYPOTHESIS: the object at 0x00898c24 (the mouse); slot 9 takes the cursor of the race chosen.
+class fn_0047da06_elem
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual void vfunction9(int a);
+};
+
+extern fn_0047da06_elem * g_00898c24;
+extern int g_0084a078[];
+void fn_004be81f(int arg);
+
+// FUNCTION: STARFLEETOP 0x0047da06
+void fn_0047d982_owner::fn_0047da06(int a1)
+{
+	m_d24 = a1 + 1;
+	int & value = m_d24.m18;
+	m_d40 = value;
+	int index = value - 1;
+	reinterpret_cast<fn_0047da06_slots *>(gObject_0092deb4)->vfunction38(index);
+	fn_004be81f(index);
+	g_00898c24->vfunction9(g_0084a078[index]);
+}
+
+#include "unsorted/tObject_0090b730.h"
+
+// HYPOTHESIS: the owner is unknown; its vftable slot 12 returns a text (slots 0 to 11 are not evidenced).
+extern const char * g_0084a0e0;
+void fn_004d3564(const char *, const char *, int);
+
+class fn_0047da92_owner
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual void vfunction9();
+	virtual void vfunction10();
+	virtual void vfunction11();
+	virtual const char * vfunction12();
+	void fn_0047da61(int a1);
+	void fn_0047da92(int a1);
+};
+
+extern const char * g_0084a0dc;
+
+// FUNCTION: STARFLEETOP 0x0047da61
+void fn_0047da92_owner::fn_0047da61(int a1)
+{
+	reinterpret_cast<fn_0047da06_slots *>(gObject_0092deb4)->vfunction26(a1);
+	fn_004d3564(vfunction12(), g_0084a0dc, a1 + 1);
+}
+
+// FUNCTION: STARFLEETOP 0x0047da92
+void fn_0047da92_owner::fn_0047da92(int a1)
+{
+	gObject_0090b730.fn_0060ca83(a1);
+	fn_004d3564(vfunction12(), g_0084a0e0, a1 + 1);
+}
+
+// HYPOTHESIS: the object at 0x0090e008; other units keep their own view of it in a .cpp.
+class fn_0047db81_elem
+{
+public:
+	void fn_005d46d3();
+};
+
+extern fn_0047db81_elem * g_0090e008;
+
+// HYPOTHESIS: the owner is unknown; only the flags at +0xe24 and +0xe26 are evidenced.
+class fn_0047db81_owner
+{
+public:
+	void fn_0047db81();
+
+	char	pad00[0xe24];
+	bool	m_e24;
+	bool	m_e25;
+	bool	m_e26;
+};
+
+// FUNCTION: STARFLEETOP 0x0047db81
+void fn_0047db81_owner::fn_0047db81()
+{
+	m_e24 = false;
+	if (g_0090e008 != 0) {
+		m_e26 = true;
+		tThreadPool::Instance()->EmptyWorkQue( true );
+		g_0090e008->fn_005d46d3();
+	}
+	gObject_0090b730.fn_0060ca42(0);
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+extern const char * g_0084a0f4;
+void fn_004d32c4(const char *);
+
+// FUNCTION: STARFLEETOP 0x0047dca6
+void fn_0047dca6()
+{
+	fn_004d32c4(g_0084a0f4);
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+extern const char * g_0084a0f8;
+void fn_004d32c4(const char *);
+
+class fn_0047dd24_owner
+{
+public:
+	void fn_0047dd24();
+
+	char	pad00[0xe14];
+	char	m_e14;
+};
+
+// FUNCTION: STARFLEETOP 0x0047dd24
+void fn_0047dd24_owner::fn_0047dd24()
+{
+	m_e14 = 0;
+	fn_004d32c4(g_0084a0f8);
+}
+
+#include "unsorted/tState_SingleCampaignScreen.h"
+
+// FUNCTION: STARFLEETOP 0x0047dd4c
+// FUNCTION: STARFLEETOP 0x0047dd42
+tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen g_00913318;
+
+// HYPOTHESIS: the owner is unknown; the function answers the address of the tState_SingleCampaignScreen global.
+// FUNCTION: STARFLEETOP 0x0047dd62
+tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen *fn_0047dd62()
+{
+	return &g_00913318;
+}

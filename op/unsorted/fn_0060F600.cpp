@@ -13,3 +13,10 @@ public:
 // FUNCTION: STARFLEETOP 0x0060f8e0
 // FUNCTION: STARFLEETOP 0x0060f8d0
 fn_0060f950_Object g_00c3b478;
+
+#include "unsorted/fn_0060f640_str.h"
+
+// HYPOTHESIS: a global at 0x00c3b468 built from the empty string.
+// The function that registers the destructor with _atexit follows, outside this claim.
+// FUNCTION: STARFLEETOP 0x0060f910
+fn_0060f640_str g_00c3b468 = "";

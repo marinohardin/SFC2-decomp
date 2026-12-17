@@ -189,14 +189,14 @@ void fn_0090bed4_Object::fn_00523222()
 	memset(m_16dc, 0xff, 100);
 }
 
-// HYPOTHESIS: the objects in the table at 0x008e1090 (likely entities): 0x005915ea returns
-// their AI data, 0x00410239 hands them a new one.
-class tObject_005915ea
-{
-public:
-	tAIData *fn_005915ea();
-	void fn_00410239(tAIData *pData);
-};
+#include "unsorted/tObject_005915ea.h"
+// The declaration that stood here is in tObject_005915ea.h, shared with the unit that
+// defines its function; the blank lines keep this unit's line numbers.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052327e
 tAIData *fn_0090bed4_Object::fn_0052327e(int param_1, char param_2)

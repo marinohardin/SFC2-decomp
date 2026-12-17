@@ -4,13 +4,13 @@
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/fn_0042a480_object.h"
 
-// HYPOTHESIS: the object 0x00607d61 returns; other units declare it locally under other names
-// and no shared header exists yet. Only the getter this function validates is declared.
-class fn_0060a59e_class
-{
-public:
-	nSwitch::tAddress* fn_0060a59e();
-};
+#include "Source/MetaClient/MetaClientPlayerList/fn_0060a59e_class.h"
+// The declaration that stood here is in fn_0060a59e_class.h, shared with the unit that
+// defines its function; the blank lines keep this unit's line numbers.
+
+
+
+
 
 fn_0060a59e_class* fn_00607d61();
 

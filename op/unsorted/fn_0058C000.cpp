@@ -1,6 +1,76 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0058C000.cpp
 // Functions: 0x0058c202 to 0x0058ce20, 9 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <vector>
+
+// The game's out-of-line copy of the library's vector::push_back (<vector>); 0x0058cba9 is the insert of
+// one value it calls. HYPOTHESIS: the element's class is not recovered, and the body does not depend
+// on it; it is written as a pointer so that 0x0058edf6's unit can name the same instance.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+class fn_0058caac_elem;
+template<> void std::vector< fn_0058caac_elem * >::insert( iterator _P, size_type _M, fn_0058caac_elem * const& _X );
+
+// FUNCTION: STARFLEETOP 0x0058caac
+template<> void std::vector< fn_0058caac_elem * >::push_back( fn_0058caac_elem * const& _X )
+{
+	insert( end(), _X );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_0058caac_use( std::vector< fn_0058caac_elem * >& v, fn_0058caac_elem * value )
+{
+	v.push_back( value );
+}
+
+// HYPOTHESIS: an element of 0x138 bytes with a virtual destructor and an out-of-line copy
+// constructor (the _Construct at 0x0058d0c4); its class and its owner are not recovered.
+class fn_0058cabd_elem
+{
+public:
+	fn_0058cabd_elem( const fn_0058cabd_elem& other );
+	virtual ~fn_0058cabd_elem();
+
+	char	pad04[0x134];
+};
+
+// The game's out-of-line copy of the library's vector::reserve (<vector>) for that element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0058cabd
+template<> void std::vector< fn_0058cabd_elem >::reserve( size_type _N )
+{
+	if (capacity() < _N)
+		{iterator _S = allocator.allocate(_N, (void *)0);
+		_Ucopy(_First, _Last, _S);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S; }
+}
+
+// MATCH-ONLY: makes the unit emit the specialization above; the caller of the original is not recovered.
+void fn_0058cabd_user( std::vector< fn_0058cabd_elem >& v, unsigned int n )
+{
+	v.reserve( n );
+}
+
+// The game's out-of-line copy of the library's vector::push_back (<vector>); 0x0058ce20 is the insert of
+// one value it calls. HYPOTHESIS: the element's class is not recovered, and the body does not depend
+// on it; it is written as a pointer so that 0x0058ee60's unit can name the same instance.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+class fn_0058cb98_elem;
+template<> void std::vector< fn_0058cb98_elem * >::insert( iterator _P, size_type _M, fn_0058cb98_elem * const& _X );
+
+// FUNCTION: STARFLEETOP 0x0058cb98
+template<> void std::vector< fn_0058cb98_elem * >::push_back( fn_0058cb98_elem * const& _X )
+{
+	insert( end(), _X );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_0058cb98_use( std::vector< fn_0058cb98_elem * >& v, fn_0058cb98_elem * value )
+{
+	v.push_back( value );
+}

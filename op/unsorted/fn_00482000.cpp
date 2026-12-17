@@ -8,3 +8,10 @@
 // FUNCTION: STARFLEETOP 0x00482a18
 // FUNCTION: STARFLEETOP 0x00482a0e
 tState_Skirmish g_00914290;
+
+// HYPOTHESIS: the owner is unknown; the function answers the address of the tState_Skirmish global.
+// FUNCTION: STARFLEETOP 0x00482a2e
+tState_Skirmish *fn_00482a2e()
+{
+	return &g_00914290;
+}

@@ -160,7 +160,7 @@ public:
 
 tThreadState *fn_005d4c97();
 fn_007134c0_Object *fn_007134c0();
-int fn_006997b0();
+#include "unsorted/fn_006997b0.h"
 void fn_0040cdb8();
 void fn_0040b14a();
 bool fn_00469e75(int, int);

@@ -186,7 +186,7 @@ public:
 extern fn_00967af4_slots *g_00967af4;
 
 void fn_00509aaf( int *view );
-void fn_0050a25d( int *view );
+#include "unsorted/fn_0050a25d.h"
 void fn_004ecfb3( int *view );
 void fn_00509e09( int *view, tPoint3 point );
 
@@ -196,7 +196,7 @@ void fn_0050c6f5();
 void fn_004adc89();
 void fn_004d3e88();
 void fn_004af94b();
-void fn_0052ea0a();
+#include "unsorted/fn_0052ea0a.h"
 bool fn_00434584();
 
 extern "C" unsigned long __stdcall timeGetTime();

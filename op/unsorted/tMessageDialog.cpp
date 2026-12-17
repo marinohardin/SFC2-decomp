@@ -39,13 +39,13 @@ void fn_006006b3()
 // by address.
 class tMessageDialog;
 
-class fn_00607d61_class
-{
-public:
-	char fn_0060a66b();
-	int fn_0060a617();
-	void fn_00609e57( int param_1 );
-};
+#include "unsorted/fn_00607d61_class.h"
+// The declaration that stood here is in fn_00607d61_class.h, shared with the unit that
+// defines its function; the blank lines keep this unit's line numbers.
+
+
+
+
 
 class fn_004bcfd3_class
 {

@@ -1,6 +1,232 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0052E000.cpp
 // Functions: 0x0052e000 to 0x0052ecf4, 24 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include <string>
+#include "Tiger/tstring.h"
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0052e645_owner
+{
+public:
+	int fn_0052e645();
+
+	char	pad00[0x194];
+	int	m_194;
+};
+
+// FUNCTION: STARFLEETOP 0x0052e645
+int fn_0052e645_owner::fn_0052e645()
+{
+	return m_194;
+}
+
+// HYPOTHESIS: the mission object 0x005edc3b returns; 0x005ee289 answers a flag.
+class fn_0052e64c_mission
+{
+public:
+	bool fn_005ee289();
+};
+
+class tMatchedMission;
+tMatchedMission *fn_005edc3b();
+
+// HYPOTHESIS: the record the owner fills with its name (+0x30) and kind (+0xa0) and hands to slot 1
+// of the object at +0x0.
+class fn_0052e64c_elem
+{
+public:
+	std::string	m_00;
+	char	pad10[0xc];
+	int	m_1c;
+	char	pad20[0x204];
+	int	m_224;
+};
+
+class fn_0052e64c_object
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1(fn_0052e64c_elem * a1);
+};
+
+class fn_0052e64c_owner
+{
+public:
+	void fn_0052e64c(fn_0052e64c_elem * a1);
+
+	fn_0052e64c_object *	m_00;
+	char	pad04[0x2c];
+	tString	m_30;
+	char	pad58[0x48];
+	int	m_a0;
+};
+
+// FUNCTION: STARFLEETOP 0x0052e64c
+void fn_0052e64c_owner::fn_0052e64c(fn_0052e64c_elem * a1)
+{
+	a1->m_00 = m_30.mCharStr();
+	int kind = m_a0;
+	a1->m_1c = kind;
+	if (kind != 5) {
+		a1->m_224 = reinterpret_cast<fn_0052e64c_mission *>(fn_005edc3b())->fn_005ee289();
+	}
+	m_00->vfunction1(a1);
+}
+
+// HYPOTHESIS: the models of the fleets' ships, by the kind of the owner; each is loaded once.
+class tObject_00413a8d_arg;
+tObject_00413a8d_arg *fn_0042f39a(const char *aName);
+
+extern tObject_00413a8d_arg *g_00c2f32c;
+extern tObject_00413a8d_arg *g_00c2f330;
+extern tObject_00413a8d_arg *g_00c2f334;
+extern tObject_00413a8d_arg *g_00c2f338;
+extern tObject_00413a8d_arg *g_00c2f33c;
+extern tObject_00413a8d_arg *g_00c2f340;
+extern tObject_00413a8d_arg *g_00c2f344;
+extern tObject_00413a8d_arg *g_00c2f348;
+extern tObject_00413a8d_arg *g_00c2f34c;
+extern tObject_00413a8d_arg *g_00c2f350;
+extern tObject_00413a8d_arg *g_00c2f354;
+extern tObject_00413a8d_arg *g_00c2f358;
+extern tObject_00413a8d_arg *g_00c2f35c;
+extern tObject_00413a8d_arg *g_00c2f360;
+extern tObject_00413a8d_arg *g_00c2f364;
+extern tObject_00413a8d_arg *g_00c2f368;
+extern tObject_00413a8d_arg *g_00c2f36c;
+extern tObject_00413a8d_arg *g_00c2f370;
+extern tObject_00413a8d_arg *g_00c2f374;
+extern tObject_00413a8d_arg *g_00c2f378;
+extern tObject_00413a8d_arg *g_00c2f37c;
+extern tObject_00413a8d_arg *g_00c2f380;
+extern tObject_00413a8d_arg *g_00c2f384;
+extern tObject_00413a8d_arg *g_00c2f388;
+extern tObject_00413a8d_arg *g_00c2f38c;
+extern tObject_00413a8d_arg *g_00c2f390;
+extern tObject_00413a8d_arg *g_00c2f394;
+extern tObject_00413a8d_arg *g_00c2f398;
+extern tObject_00413a8d_arg *g_00c2f39c;
+extern tObject_00413a8d_arg *g_00c2f3a0;
+extern tObject_00413a8d_arg *g_00c2f3a4;
+
+extern char g_00c2f3a8;
+
+// FUNCTION: STARFLEETOP 0x0052e6a0
+void fn_0052e6a0(int a1)
+{
+	if (g_00c2f3a8) {
+		switch (a1) {
+		case 0:
+			if (g_00c2f32c == 0)
+				g_00c2f32c = fn_0042f39a("assets/models/fbch/fbch.mod");
+			if (g_00c2f330 == 0)
+				g_00c2f330 = fn_0042f39a("assets/models/fca/fca.mod");
+			if (g_00c2f334 == 0)
+				g_00c2f334 = fn_0042f39a("assets/models/fcl/fcl.mod");
+			if (g_00c2f338 == 0)
+				g_00c2f338 = fn_0042f39a("assets/models/fdd/fdd.mod");
+			if (g_00c2f33c == 0)
+				g_00c2f33c = fn_0042f39a("assets/models/fff/fff.mod");
+			break;
+		case 1:
+			if (g_00c2f340 == 0)
+				g_00c2f340 = fn_0042f39a("assets/models/kca/kca.mod");
+			if (g_00c2f344 == 0)
+				g_00c2f344 = fn_0042f39a("assets/models/kcl/kcl.mod");
+			if (g_00c2f348 == 0)
+				g_00c2f348 = fn_0042f39a("assets/models/kdd/kdd.mod");
+			if (g_00c2f34c == 0)
+				g_00c2f34c = fn_0042f39a("assets/models/kff/kff.mod");
+			break;
+		case 2:
+			if (g_00c2f350 == 0)
+				g_00c2f350 = fn_0042f39a("assets/models/rca/rca.mod");
+			if (g_00c2f354 == 0)
+				g_00c2f354 = fn_0042f39a("assets/models/rcl/rcl.mod");
+			if (g_00c2f358 == 0)
+				g_00c2f358 = fn_0042f39a("assets/models/rdd/rdd.mod");
+			if (g_00c2f35c == 0)
+				g_00c2f35c = fn_0042f39a("assets/models/rde/rde.mod");
+			if (g_00c2f360 == 0)
+				g_00c2f360 = fn_0042f39a("assets/models/rdk/rdk.mod");
+			if (g_00c2f364 == 0)
+				g_00c2f364 = fn_0042f39a("assets/models/rff/rff.mod");
+			if (g_00c2f368 == 0)
+				g_00c2f368 = fn_0042f39a("assets/models/rfa/rfa.mod");
+			if (g_00c2f36c == 0)
+				g_00c2f36c = fn_0042f39a("assets/models/rln/rln.mod");
+			if (g_00c2f370 == 0)
+				g_00c2f370 = fn_0042f39a("assets/models/rfr/rfr.mod");
+			break;
+		case 3:
+			if (g_00c2f374 == 0)
+				g_00c2f374 = fn_0042f39a("assets/models/lca/lca.mod");
+			if (g_00c2f378 == 0)
+				g_00c2f378 = fn_0042f39a("assets/models/lcl/lcl.mod");
+			if (g_00c2f37c == 0)
+				g_00c2f37c = fn_0042f39a("assets/models/lff/lff.mod");
+			break;
+		case 4:
+			if (g_00c2f380 == 0)
+				g_00c2f380 = fn_0042f39a("assets/models/fca/hca.mod");
+			if (g_00c2f384 == 0)
+				g_00c2f384 = fn_0042f39a("assets/models/hcl/hcl.mod");
+			if (g_00c2f388 == 0)
+				g_00c2f388 = fn_0042f39a("assets/models/hff/hff.mod");
+			break;
+		case 5:
+			if (g_00c2f38c == 0)
+				g_00c2f38c = fn_0042f39a("assets/models/gca/gca.mod");
+			if (g_00c2f390 == 0)
+				g_00c2f390 = fn_0042f39a("assets/models/gcl/gcl.mod");
+			if (g_00c2f394 == 0)
+				g_00c2f394 = fn_0042f39a("assets/models/gff/gff.mod");
+			break;
+		case 8:
+		case 9:
+		case 10:
+		case 11:
+		case 12:
+		case 13:
+		case 14:
+		case 15:
+		case 16:
+			if (g_00c2f398 == 0)
+				g_00c2f398 = fn_0042f39a("assets/models/pff/pff.mod");
+			if (g_00c2f39c == 0)
+				g_00c2f39c = fn_0042f39a("assets/models/pca/pca.mod");
+			if (g_00c2f3a0 == 0)
+				g_00c2f3a0 = fn_0042f39a("assets/models/pdn/pdn.mod");
+			if (g_00c2f3a4 == 0)
+				g_00c2f3a4 = fn_0042f39a("assets/models/pndn/pndn.mod");
+			break;
+		}
+	}
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+extern char g_00c2f3a8;
+
+class fn_0052ea02_owner
+{
+public:
+	void fn_0052ea02();
+};
+
+// FUNCTION: STARFLEETOP 0x0052ea02
+void fn_0052ea02_owner::fn_0052ea02()
+{
+	g_00c2f3a8 = 1;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+extern char g_00c2f3a8;
+
+#include "unsorted/fn_0052ea0a.h"
+
+// FUNCTION: STARFLEETOP 0x0052ea0a
+void fn_0052ea0a()
+{
+	g_00c2f3a8 = 0;
+}

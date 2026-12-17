@@ -407,13 +407,13 @@ fn_00603d4a_node::fn_00603d4a_node( const std::string& text, int a, int b )
 {
 }
 
-// HYPOTHESIS: the vector the wrapper at +0x190 guards, seen through its member at 0x005541af;
-// the owning class is not recovered.
-class fn_005541af_vector
-{
-public:
-	void fn_005541af( int arg );
-};
+#include "unsorted/fn_005541af_vector.h"
+// The declaration that stood here is in fn_005541af_vector.h, shared with the unit that
+// defines its function; the blank lines keep this unit's line numbers.
+
+
+
+
 
 class fn_00603d8f_object
 {
