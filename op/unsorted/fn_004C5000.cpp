@@ -1,42 +1,22 @@
 // Unit:      unsorted/fn_004C5000.cpp
-// Functions: 0x004c525d to 0x004c52d1, 5 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
+// Functions: 0x004c560c to 0x004c5615, 2 in op/UNITS.tsv
+// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: a string copy that cannot throw; the original constructor sets up no unwinding.
-void __cdecl fn_007364c0(char* aDest, const char* aSource) throw();
-
-#include "unsorted/tHelpWinMgr_SFC.h"
-// tHelpWinMgr_Base and tHelpWinMgr_SFC are in unsorted/tHelpWinMgr_SFC.h; empty lines keep the
-// line numbers.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// FUNCTION: STARFLEETOP 0x004c528d
-tHelpWinMgr_SFC::tHelpWinMgr_SFC()
-    : m04(0), m08(0), m0c(0)
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_004c560c_owner
 {
-    fn_007364c0(m0d, "assets/help/");
-}
+public:
+	void fn_004c560c();
 
-// FUNCTION: STARFLEETOP 0x004c52b5
-// FUNCTION: STARFLEETOP 0x004c52d1
-tHelpWinMgr_SFC::~tHelpWinMgr_SFC()
+	char	pad00[0x8];
+	int	m_8;
+	char	m_c;
+};
+
+// FUNCTION: STARFLEETOP 0x004c560c
+void fn_004c560c_owner::fn_004c560c()
 {
-    fn_004c533a();
+	m_8 = 0;
+	m_c = 0;
 }

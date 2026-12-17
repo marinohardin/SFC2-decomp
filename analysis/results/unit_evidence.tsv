@@ -23,3 +23,5 @@ address	unit	reason
 0x0050ed59	unsorted/tSndMgr_Miles.cpp	tCallback<long>'s scalar deleting destructor, beside its destructor 0x0050ed52 (see there).
 0x0050ed76	unsorted/tSndMgr_Miles.cpp	A four-byte shared body (tClientThread's slot 4) between tCallback<long>'s deleting destructor and tSndMgr_Miles's first member (0x0050ed7a); see 0x0050ed4b.
 0x00439ce8	unsorted/tHullSystem.cpp	The out-of-line tRepairableShipSystem::~tRepairableShipSystem copy is emitted from the unwind path of the tHullSystem constructor (unsorted/tHullSystem.h), so it is compiled with that unit.
+0x004c525d	unsorted/tHelpWinMgr_SFC.cpp	No object start lies between 0x004c525d and tHelpWinMgr_SFC's last function 0x004c55d9; the run holds its constructor (0x004c528d) and destructor (0x004c52d1), and only the unit that builds the class emits tHelpWinMgr_Base's inline destructor (0x004c5304) and deleting destructor (0x004c530b).
+0x004c530b	unsorted/tHelpWinMgr_SFC.cpp	tHelpWinMgr_Base's deleting destructor, emitted by the unit that builds tHelpWinMgr_SFC (see 0x004c525d).

@@ -811,10 +811,8 @@ unsorted/tTransporterGauge.cpp	0x004c4a1a	0x004c4c2a	7	class	game-release
 unsorted/fn_004C4C6E.cpp	0x004c4c6e	0x004c4cc0	9	marker	game-release	
 unsorted/tHelpMgr_Base.cpp	0x004c4ce6	0x004c4d57	3	class	game-release	
 unsorted/tHelpMgr_SFC.cpp	0x004c4d74	0x004c51fb	16	class	game-release	
-unsorted/fn_004C5000.cpp	0x004c525d	0x004c52d1	5	marker	game-release	
-unsorted/tHelpWinMgr_Base.cpp	0x004c5304	0x004c530b	2	class	game-release	
-unsorted/tHelpWinMgr_SFC.cpp	0x004c5328	0x004c55d9	5	class	game-release	
-unsorted/fn_004C560C.cpp	0x004c560c	0x004c5615	2	page	game-release	
+unsorted/tHelpWinMgr_SFC.cpp	0x004c525d	0x004c55d9	12	class	game-release	
+unsorted/fn_004C5000.cpp	0x004c560c	0x004c5615	2	page	game-release	
 unsorted/tHelpWinMgr_SFC__tMyBrowser.cpp	0x004c56b9	0x004c576f	5	class	game-release	
 unsorted/fn_004C578B.cpp	0x004c578b	0x004c578b	1	page	game-release	
 unsorted/tHelpWinMgr_SFC__tFrame.cpp	0x004c5790	0x004c5b33	8	class	game-release	

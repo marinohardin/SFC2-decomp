@@ -1,6 +1,42 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tHelpWinMgr_SFC.cpp
-// Functions: 0x004c5328 to 0x004c55d9, 5 in op/UNITS.tsv
+// Functions: 0x004c525d to 0x004c55d9, 12 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: a string copy that cannot throw; the original constructor sets up no unwinding.
+void __cdecl fn_007364c0(char* aDest, const char* aSource) throw();
+
+#include "unsorted/tHelpWinMgr_SFC.h"
+// tHelpWinMgr_Base and tHelpWinMgr_SFC are in unsorted/tHelpWinMgr_SFC.h; empty lines keep the
+// line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x004c528d
+tHelpWinMgr_SFC::tHelpWinMgr_SFC()
+    : m04(0), m08(0), m0c(0)
+{
+    fn_007364c0(m0d, "assets/help/");
+}
+
+// FUNCTION: STARFLEETOP 0x004c52b5
+// FUNCTION: STARFLEETOP 0x004c52d1
+tHelpWinMgr_SFC::~tHelpWinMgr_SFC()
+{
+    fn_004c533a();
+}
