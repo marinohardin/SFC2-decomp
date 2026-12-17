@@ -9545,7 +9545,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00546f7b	function	fn_00546f7b	tNewsStory				vtable
 0x00547100	function	tNewsStory::SQLFieldNames	tNewsStory	?SQLFieldNames@tNewsStory@@UBEPBDXZ	claim		claim
 0x00547106	function	tNewsStory::SQLTableName	tNewsStory	?SQLTableName@tNewsStory@@UBEPBDXZ	claim		claim
-0x0054710c	function	fn_0054710c					none
+0x0054710c	function	fn_0054710c		?fn_0054710c@tNewsStory@@QAEXXZ	claim		none
 0x0054715e	function	fn_0054715e		?fn_0054715e@tNewsStory@@QAEXJJ@Z	claim		none
 0x0054716f	function	fn_0054716f					none
 0x00547448	function	fn_00547448	tNewsStory	?fn_00547448@tNewsStory@@QBEDXZ	claim		none

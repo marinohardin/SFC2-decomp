@@ -48,6 +48,8 @@ public:
 	// HYPOTHESIS: a member of this class, from its place among the class's functions and the two
 	// words it writes, which are those of fDetailTime (+0x74 and +0x78).
 	void fn_0054715e( long field0C, long field10 );
+	// HYPOTHESIS: sets the story's time from the clock and the performance counter.
+	void fn_0054710c();
 
 	// HYPOTHESIS: the record is 0x80 bytes (0x0056ffe3 steps back one element by 0x80). The
 	// other members are not recovered.
