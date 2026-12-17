@@ -2,6 +2,7 @@
 // Evidence:  page (functions with no unit or class evidence; original file unknown)
 
 #include "unsorted/tNetControl.h"
+#include <vector>
 
 // HYPOTHESIS: a tNetControl member; the symbol table gives no class, the offsets are field_8's and field_C's.
 // FUNCTION: STARFLEETOP 0x004343a3
@@ -66,3 +67,21 @@ bool fn_00434584()
 {
 	return g_008f5b91;
 }
+
+// HYPOTHESIS: the element class of this entry pointer vector is declared in unsorted/fn_0053434B.cpp.
+class fn_00534461_entry;
+
+// MATCH-ONLY: the library's single-element insert for the entry pointer vectors; the original is
+// the template in the library header. It is written out here so that it has source lines in this
+// unit: it passes a count of one to the out-of-line insert at 0x0043463f.
+// FUNCTION: STARFLEETOP 0x00434616
+template<>
+std::vector< fn_00534461_entry* >::iterator std::vector< fn_00534461_entry* >::insert( iterator _P, fn_00534461_entry* const& _X )
+{
+	size_type _O = _P - begin();
+	insert( _P, 1, _X );
+	return begin() + _O;
+}
+
+// MATCH-ONLY: nothing in this unit calls the insert above, and it is only emitted with the class.
+template class std::vector< fn_00534461_entry* >;

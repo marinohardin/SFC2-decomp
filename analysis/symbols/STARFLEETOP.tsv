@@ -1766,7 +1766,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00434584	function	fn_00434584		?fn_00434584@@YA_NXZ	claim		none
 0x0043458a	function	fn_0043458a		??1?$vector@Uc_tNetControl_8CC4_entry@@V?$allocator@Uc_tNetControl_8CC4_entry@@@std@@@std@@QAE@XZ	callers		none
 0x004345bf	function	fn_004345bf					none
-0x00434616	function	fn_00434616					none
+0x00434616	function	fn_00434616		?insert@?$vector@PAVfn_00534461_entry@@V?$allocator@PAVfn_00534461_entry@@@std@@@std@@QAEPAPAVfn_00534461_entry@@PAPAV3@ABQAV3@@Z	claim		none
 0x0043463f	function	fn_0043463f		?insert@?$vector@PAVfn_00534461_entry@@V?$allocator@PAVfn_00534461_entry@@@std@@@std@@QAEXPAPAVfn_00534461_entry@@IABQAV3@@Z	callers		none
 0x00434830	function	fn_00434830		?fn_00434830@@YAXPBD0@Z	callers		none
 0x004348f2	function	fn_004348f2					none
