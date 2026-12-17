@@ -18,7 +18,7 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberClass( pMemberClass ),
 	fpMemberFunction( pMemberFunction )
 {}
-
+// FUNCTION: STARFLEETOP 0x0054f8c8 ??1tAddPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ
 using namespace nAsyncDatabaseProcedure;
 
 // FUNCTION: STARFLEETOP 0x005671b6
