@@ -236,6 +236,8 @@ public:
     // HYPOTHESIS: members called with this by 0x00422711; signatures unknown.
     void fn_00422737();
     void fn_00422edb();
+    // HYPOTHESIS: queues a kWarpOut message for the ship; may be one of the undeclared slots.
+    void fn_00422cd3();
 
     int m_08;
     int m_0c;

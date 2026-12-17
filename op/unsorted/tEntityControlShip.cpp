@@ -1,5 +1,6 @@
 // tEntityControlShip
 
+#include "Source/network/NetMsgClass.h"
 #include "unsorted/tEntity.h"
 // HYPOTHESIS: 0x00419c87 is tEntityShip's (the symbol table places it there); the callers below
 // cast their stand-in to it.
@@ -9,7 +10,6 @@
 // tEntityControl is in unsorted/tEntityControl.h, tEntityControlShip and the stand-ins it
 // uses in unsorted/tEntityControlShip.h; empty lines keep the line numbers.
 #include "unsorted/tEntityControlShip.h"
-
 
 
 
@@ -857,6 +857,19 @@ void tEntityControlShip::fn_00422cbe()
 {
     if (m_04 != 0)
         gEntityMgr_008e1060.mMakeContectWithAnyPhysicalObject(m_04->fID);
+}
+
+#include "unsorted/tNetMsg_kWarpOut.h"
+#include "unsorted/tNetControl.h"
+// FUNCTION: STARFLEETOP 0x00422cd3
+void tEntityControlShip::fn_00422cd3()
+{
+    tEntity *ship = m_04;
+    tID id = ship->fID;
+    tNetMsg_kWarpOut msg;
+    gNetControl.mQueueMsg(&msg, 0x38, id, 0.0);
+    if (ship != 0)
+        ((tEntityShip *)ship)->fn_00419e4a(0x17);
 }
 
 // FUNCTION: STARFLEETOP 0x00422ff8
