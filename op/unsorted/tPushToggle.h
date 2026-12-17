@@ -20,6 +20,8 @@ class tPushBtn : public tPushBtnBase
 public:
 	tPushBtn();
 	virtual ~tPushBtn();
+	// 0x006863b0 (ret 4): the override of tControl's slot 37; tSFCPushBtn's (0x004cc6ea) calls it.
+	virtual void vfunction37( tAsset *asset );
 	virtual void vfunction42();	// 0x004c7e35
 
 	unsigned char field_11C[ 0x140 - 0x11c ];

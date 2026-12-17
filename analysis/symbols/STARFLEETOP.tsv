@@ -5927,7 +5927,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004cc40c	function	fn_004cc40c	tSFCStatic				vtable
 0x004cc48a	function	fn_004cc48a	tSFCStatic				vtable
 0x004cc59e	function	fn_004cc59e	tSFCStatic				vtable
-0x004cc6ea	function	fn_004cc6ea	tSFCPushBtn				vtable
+0x004cc6ea	function	fn_004cc6ea	tSFCPushBtn	?vfunction37@tSFCPushBtn@@UAEXPAVtAsset@@@Z	claim		vtable
 0x004cc7d1	function	fn_004cc7d1	tSFCPushBtn	?vfunction8@tSFCPushBtn@@UAEXPBUtRect@@@Z	claim		none
 0x004cc7fa	function	fn_004cc7fa					none
 0x004cc845	function	fn_004cc845					none
