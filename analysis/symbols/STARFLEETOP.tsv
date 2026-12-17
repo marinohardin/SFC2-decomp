@@ -18538,8 +18538,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069e2a0	function	fn_0069e2a0		?fn_0069e2a0@@YAXXZ	claim		none
 0x0069e300	function	tD3DViewMgr::mBeginScene	tD3DViewMgr				sdk
 0x0069e3d0	function	tD3DViewMgr::mEndScene	tD3DViewMgr				sdk
-0x0069e490	function	tD3DViewMgr::mSetPolygonMode	tD3DViewMgr	?fn_0069e490@tD3DViewMgr_State@@QAEHH@Z	claim		sdk
-0x0069e670	function	fn_0069e670	tD3DViewMgr_State	?fn_0069e670@tD3DViewMgr_State@@QAEDXZ	claim		none
+0x0069e490	function	tD3DViewMgr::mSetPolygonMode	tD3DViewMgr	?mSetPolygonMode@tD3DViewMgr@@UAEII@Z	claim		sdk
+0x0069e670	function	fn_0069e670	tD3DViewMgr	?mIsBlendEnabled@tD3DViewMgr@@UAEEXZ	claim		none
 0x0069e8ea	function	fn_0069e8ea					none
 0x0069e950	function	fn_0069e950		?fn_0069e950@@YAKK@Z	claim		none
 0x0069eb90	function	tD3DViewMgr::mFlip	tD3DViewMgr				sdk
@@ -18560,7 +18560,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069f240	function	fn_0069f240	tD3DViewSurfMgr				vtable
 0x0069f280	function	tD3DViewMgr::scalar_deleting_destructor	tD3DViewMgr				sdk
 0x0069f2a0	function	tD3DViewMgr::~tD3DViewMgr	tD3DViewMgr				sdk
-0x0069f350	function	tD3DViewSurfMgr::~tD3DViewSurfMgr	tD3DViewSurfMgr	??1tD3DViewSurfMgr@@UAE@XZ	claim		claim
+0x0069f350	function	tD3DViewSurfMgr::~tD3DViewSurfMgr	tD3DViewSurfMgr	??1tD3DViewSurfMgr@@IAE@XZ	claim		claim
 0x0069f3b0	function	tSWView3D::tSWView3D	tSWView3D	??0tSWView3D@@QAE@XZ	claim		claim
 0x0069f470	function	fn_0069f470	tAsset				vtable
 0x0069f480	function	tSWView3D::mGetSurfMgr	tSWView3D	?mGetSurfMgr@tSWView3D@@UAEPAVtGLSurfMgr@@XZ	claim		claim
