@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tPushBtn.cpp
-// Functions: 0x004c7e35 to 0x004c7e4b, 2 in op/UNITS.tsv
+//	tPushBtn.cpp: tPushBtn.
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/tPushToggle.h"
+
+// FUNCTION: STARFLEETOP 0x004c7e35
+void tPushBtn::vfunction42()
+{
+	tControl::vfunction42();
+	field_140.fn_00685fc0( this );
+}

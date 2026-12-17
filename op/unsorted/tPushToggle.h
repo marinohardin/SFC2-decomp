@@ -20,6 +20,7 @@ class tPushBtn : public tPushBtnBase
 public:
 	tPushBtn();
 	virtual ~tPushBtn();
+	virtual void vfunction42();	// 0x004c7e35
 
 	unsigned char field_11C[ 0x140 - 0x11c ];
 	tSpriteCntl field_140;

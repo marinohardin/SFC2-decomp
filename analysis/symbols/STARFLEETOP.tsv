@@ -5712,7 +5712,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c7db2	thunk	fn_004c7db2					none
 0x004c7db7	function	tPushBtnBase::~tPushBtnBase	tPushBtnBase				rtti
 0x004c7e19	function	tPushBtnBase::scalar_deleting_destructor	tPushBtnBase				rtti
-0x004c7e35	function	fn_004c7e35	tPushBtn				vtable
+0x004c7e35	function	fn_004c7e35	tPushBtn	?vfunction42@tPushBtn@@UAEXXZ	claim		vtable
 0x004c7e4b	function	tPushBtn::scalar_deleting_destructor	tPushBtn				rtti
 0x004c7e67	function	tScrollBarButton::~tScrollBarButton	tScrollBarButton	??1tPushBtn@@UAE@XZ	callers		rtti
 0x004c7eaf	thunk	fn_004c7eaf					none
@@ -17969,7 +17969,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00685f10	function	fn_00685f10	tControl	?fn_00685f10@tControl@@QAEXUtPoint@@@Z	callers		vtable
 0x00685f40	function	fn_00685f40	tControl	?fn_00685f40@tControl@@QAEXXZ	callers		vtable
 0x00685f80	function	fn_00685f80	tControl	?fn_00685f80@tControl@@QAEXXZ	callers		vtable
-0x00685fc0	function	fn_00685fc0					none
+0x00685fc0	function	fn_00685fc0		?fn_00685fc0@tSpriteCntl@@QAEXPAVtControl@@@Z	add		none
 0x00686060	function	fn_00686060					none
 0x00686080	function	fn_00686080	tControl				vtable
 0x006860b0	function	fn_006860b0	tControl				vtable
