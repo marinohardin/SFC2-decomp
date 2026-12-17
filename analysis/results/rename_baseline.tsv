@@ -216,3 +216,5 @@ address	base symbol	new symbol
 0x00520e30	?fn_00520e30@tAIUnitDataList@@QAEXXZ	?fn_00520e30@tAIUnitData@@QAEXXZ
 0x00520e5d	?fn_00520e5d@tAIUnitDataList@@QAEDXZ	?fn_00520e5d@tAIUnitData@@QAEDXZ
 0x0052238b	??0tList@tAIUnitDataList@@QAE@XZ	??0tList@tAIUnitData@@QAE@XZ
+0x0069e490	?fn_0069e490@tD3DViewMgr_State@@QAEHH@Z	?mSetPolygonMode@tD3DViewMgr@@UAEII@Z
+0x0069e670	?fn_0069e670@tD3DViewMgr_State@@QAEDXZ	?mIsBlendEnabled@tD3DViewMgr@@UAEEXZ
