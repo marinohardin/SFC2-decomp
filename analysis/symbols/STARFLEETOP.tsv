@@ -14703,15 +14703,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ee757	function	fn_005ee757					none
 0x005ee7b7	function	fn_005ee7b7					none
 0x005ee800	function	fn_005ee800					none
-0x005ee872	function	fn_005ee872					none
+0x005ee872	function	fn_005ee872		?fn_005ee872@fn_005ee1f6_owner@@QAEEXZ	claim		none
 0x005ee894	function	fn_005ee894					none
 0x005eea68	function	nDataStore::tStreamable::~tStreamable	nDataStore::tStreamable				rtti
 0x005eeb64	function	fn_005eeb64					none
 0x005eec60	function	nStoredProcedureArguments::tReadyToPlayRequest::tReadyToPlayRequest	nStoredProcedureArguments::tReadyToPlayRequest				rtti
-0x005eeca9	function	fn_005eeca9					none
-0x005eecb6	function	fn_005eecb6					none
+0x005eeca9	function	fn_005eeca9		?fn_005eeca9@fn_005ee1f6_owner@@QAEXE@Z	claim		none
+0x005eecb6	function	fn_005eecb6		?fn_005eecb6@fn_005ee1f6_owner@@QAEEXZ	claim		none
 0x005eecbd	function	fn_005eecbd					none
-0x005eed93	function	fn_005eed93					none
+0x005eed93	function	fn_005eed93		?fn_005eed93@fn_005ee1f6_owner@@QAEXXZ	claim		none
 0x005eeda7	function	fn_005eeda7					none
 0x005eee39	function	fn_005eee39					none
 0x005eeee1	function	fn_005eeee1					none
