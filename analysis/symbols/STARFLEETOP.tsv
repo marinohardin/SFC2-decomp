@@ -8798,11 +8798,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00530b76	function	fn_00530b76					none
 0x00530bed	function	fn_00530bed					none
 0x00530c03	function	fn_00530c03					none
-0x00531003	function	fn_00531003					none
+0x00531003	function	fn_00531003		?fn_00531003@@YAHH@Z	claim		none
 0x00531022	function	fn_00531022					none
-0x0053106a	function	fn_0053106a					none
-0x00531079	function	fn_00531079					none
-0x00531088	function	fn_00531088					none
+0x0053106a	function	fn_0053106a		?fn_0053106a@fn_0053106a_owner@@QAEXABVtString@@@Z	claim		none
+0x00531079	function	fn_00531079		?fn_00531079@fn_00531079_owner@@QAEXXZ	claim		none
+0x00531088	function	fn_00531088		?fn_00531088@fn_00531079_owner@@QAEXXZ	claim		none
 0x0053108f	function	fn_0053108f					none
 0x005310a9	function	fn_005310a9					none
 0x005310b7	function	fn_005310b7					none
