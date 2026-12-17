@@ -14506,9 +14506,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e969d	function	fn_005e969d	std::out_of_range				vtable
 0x005e96ba	function	std::out_of_range::scalar_deleting_destructor	std::out_of_range				rtti
 0x005e96d6	function	std::out_of_range::out_of_range	std::out_of_range				rtti
-0x005e96ee	function	fn_005e96ee					none
+0x005e96ee	function	fn_005e96ee		?fn_005e96ee@fn_005e907e_owner@@QAEHHH@Z	claim		none
 0x005e971b	function	fn_005e971b					none
-0x005e9771	function	fn_005e9771					none
+0x005e9771	function	fn_005e9771		??0fn_005e9771_object@@QAE@ABDD0@Z	claim		none
 0x005e9797	function	fn_005e9797					none
 0x005e980b	function	fn_005e980b		?insert@?$_Tree@HU?$pair@$$CBHVtHexPoint@@@std@@U_Kfn@?$map@HVtHexPoint@@U?$less@H@std@@V?$allocator@VtHexPoint@@@3@@2@U?$less@H@2@V?$allocator@VtHexPoint@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@HU?$pair@$$CBHVtHexPoint@@@std@@U_Kfn@?$map@HVtHexPoint@@U?$less@H@std@@V?$allocator@VtHexPoint@@@3@@2@U?$less@H@2@V?$allocator@VtHexPoint@@@2@@std@@_N@2@ABU?$pair@$$CBHVtHexPoint@@@2@@Z	add		none
 0x005e98a6	function	fn_005e98a6					none

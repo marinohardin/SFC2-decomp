@@ -9,6 +9,7 @@ class fn_005e907e_owner
 public:
 	int body_005e907e(int a1);
 	int fn_005e9f16(int, int, int);
+	int fn_005e96ee(int, int);
 
 	char	pad00[0x8];
 	int	m_8;
@@ -63,3 +64,37 @@ template<> std::map<int, long>::_Pairib std::map<int, long>::insert( const value
 // MATCH-ONLY: the caller of 0x005e9402 is not written yet; VC6 emits the specialization only
 // once the class is instantiated, as in unsorted/fn_005BB000.cpp.
 template class std::map<int, long>;
+
+// HYPOTHESIS: the library's vector insert of one element, for the vector of 100-byte elements whose
+// push_back is 0x005e907e; returns the iterator at the position inserted at.
+// FUNCTION: STARFLEETOP 0x005e96ee
+int fn_005e907e_owner::fn_005e96ee(int a1, int a2)
+{
+	typedef char entry_t[0x64];
+	entry_t* first = *(entry_t**)(pad00 + 4);
+	fn_005e9f16(a1, 1, a2);
+	return (int)(*(entry_t**)(pad00 + 4) + ((entry_t*)a1 - first));
+}
+
+// HYPOTHESIS: the library's tree constructor (compare, multi flag, allocator); the key and value
+// types are unknown. 0x005d6e96 is its initializer.
+class fn_005e9771_object
+{
+public:
+	fn_005e9771_object(const char& parg, char marg, const char& al);
+	void fn_005d6e96();
+
+	char	m_0;
+	char	m_1;
+	char	pad02[0xa];
+	char	m_c;
+};
+
+// FUNCTION: STARFLEETOP 0x005e9771
+fn_005e9771_object::fn_005e9771_object(const char& parg, char marg, const char& al)
+{
+	m_0 = al;
+	m_1 = parg;
+	m_c = marg;
+	fn_005d6e96();
+}
