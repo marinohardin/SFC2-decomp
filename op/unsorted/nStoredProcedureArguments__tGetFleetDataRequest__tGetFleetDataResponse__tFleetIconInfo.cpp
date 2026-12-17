@@ -17,6 +17,7 @@ namespace nStoredProcedureArguments
 		{
 		public:
 			tFleetIconInfo();
+			virtual ~tFleetIconInfo();
 
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;
 			virtual	void StreamIn( nDataStore::tInput& input );
@@ -38,6 +39,12 @@ namespace nStoredProcedureArguments
 		: field_40( -1 ),
 		  field_44( false ),
 		  field_4c( 0 )
+	{
+	}
+
+	// FUNCTION: STARFLEETOP 0x00554518
+	// FUNCTION: STARFLEETOP 0x00554534
+	tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo::~tFleetIconInfo()
 	{
 	}
 
