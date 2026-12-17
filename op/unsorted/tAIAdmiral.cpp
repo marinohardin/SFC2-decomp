@@ -1,4 +1,8 @@
 #include "unsorted/tAIAdmiral.h"
+#include "unsorted/tObject_0090be60.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
 
 // FUNCTION: STARFLEETOP 0x0051bf1a
 int tAIAdmiral::vfunction18()
@@ -14,6 +18,28 @@ int tAIAdmiral::vfunction18()
 tAIAdmiral::~tAIAdmiral()
 {
 	// MATCH-ONLY: empty written body; the member destructors are the original's whole body.
+}
+
+// FUNCTION: STARFLEETOP 0x0051bf99
+bool tAIAdmiral::fn_0051bf99(int aTeam, int aValue)
+{
+	if (gObject_0090be60->fn_00427581(field_88, aTeam) == 6) {
+		field_c4[aTeam] = aValue;
+		return true;
+	}
+	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x0051bfce
+int tAIAdmiral::fn_0051bfce(int aTeam)
+{
+	return field_c4[aTeam];
+}
+
+// FUNCTION: STARFLEETOP 0x0051c1f3
+void tAIAdmiral::fn_0051c1f3(long aID)
+{
+	fn_0051c210(g_008e1060.fn_0042496f(aID));
 }
 
 // FUNCTION: STARFLEETOP 0x0051c5b6

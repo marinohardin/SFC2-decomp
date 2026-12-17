@@ -8191,13 +8191,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051bf1a	function	fn_0051bf1a	tAIAdmiral	?vfunction18@tAIAdmiral@@UAEHXZ	claim		none
 0x0051bf1e	function	tAIAdmiral::scalar_deleting_destructor	tAIAdmiral	??_GtAIAdmiral@@UAEPAXI@Z	claim		rtti
 0x0051bf3a	function	tAIAdmiral::~tAIAdmiral	tAIAdmiral	??1tAIAdmiral@@UAE@XZ	claim		claim
-0x0051bf99	function	fn_0051bf99					none
-0x0051bfce	function	fn_0051bfce					none
+0x0051bf99	function	fn_0051bf99		?fn_0051bf99@tAIAdmiral@@QAE_NHH@Z	claim		none
+0x0051bfce	function	fn_0051bfce		?fn_0051bfce@tAIAdmiral@@QAEHH@Z	claim		none
 0x0051bfdc	function	fn_0051bfdc					none
 0x0051c18a	function	fn_0051c18a					none
 0x0051c1e1	function	fn_0051c1e1		?fn_0051c1e1@tAIAdmiral@@QAEXPAX@Z	add		none
-0x0051c1f3	function	fn_0051c1f3					none
-0x0051c210	function	fn_0051c210					none
+0x0051c1f3	function	fn_0051c1f3		?fn_0051c1f3@tAIAdmiral@@QAEXJ@Z	claim		none
+0x0051c210	function	fn_0051c210		?fn_0051c210@tAIAdmiral@@QAEXPAVtObject_00423831_entity@@@Z	add		none
 0x0051c257	function	fn_0051c257					none
 0x0051c280	function	fn_0051c280					none
 0x0051c2a0	function	fn_0051c2a0		?fn_0051c2a0@tAIAdmiral@@QAEXXZ	add		none
