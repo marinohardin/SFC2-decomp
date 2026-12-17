@@ -3,6 +3,19 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include "Switch/Switch.h"
 
+// MATCH-ONLY: defined here because SmartPtr.h only declares it; the original inlines it.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( tnPtr* pObject ) :
+	tConstSmartPtr<tnPtr>( pObject )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00716320
+nSwitch::tRequestWithResponse::tRequestWithResponse()
+	: field_0c( false ), field_10( NULL ), field_14( 0 )
+{
+}
+
 // The deleting destructor at 0x0059f77e lies in the game's address range and differs from this
 // unit's copy in how it drops the argument of operator delete: it looks like a copy that a
 // game unit emitted under the game's compile profile.
