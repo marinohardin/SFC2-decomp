@@ -5255,14 +5255,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bdf97	function	fn_004bdf97					none
 0x004bdfce	function	fn_004bdfce	tListBox_BigChat_Session	?vfunction66@tListBox_BigChat_Session@@UAEXXZ	claim		none
 0x004bdffc	function	fn_004bdffc	tListBox_BigChat_Session				vtable
-0x004be0d0	function	fn_004be0d0					none
+0x004be0d0	function	fn_004be0d0		?fn_004be0d0@@YAXXZ	add		none
 0x004be16f	function	fn_004be16f					none
 0x004be1d4	function	fn_004be1d4					none
 0x004be23f	function	fn_004be23f	tListBox_Base	?fn_004be23f@tListBox_Base@@QAEHXZ	claim		none
 0x004be24a	function	fn_004be24a	tListBox_Base	?fn_004be24a@tListBox_Base@@QAEHPAVtString@@@Z	claim		none
 0x004be274	function	fn_004be274					none
 0x004be365	function	fn_004be365					none
-0x004be3e3	function	fn_004be3e3					none
+0x004be3e3	function	fn_004be3e3		?fn_004be3e3@@YAXXZ	add		none
 0x004be461	function	fn_004be461					none
 0x004be4df	function	fn_004be4df		?fn_004be4df@@YAHXZ	callers		none
 0x004be55e	function	fn_004be55e		?fn_004be55e@@YAHPAVtString@@@Z	callers		none
@@ -15124,8 +15124,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005fc25a	function	fn_005fc25a	tMetaClientChatPanel				vtable
 0x005fc2a0	function	fn_005fc2a0	tMetaClientChatPanel				vtable
 0x005fc307	function	fn_005fc307	tMetaClientChatPanel				vtable
-0x005fc416	function	fn_005fc416					none
-0x005fc430	function	fn_005fc430					none
+0x005fc416	function	fn_005fc416		?fn_005fc416@@YAXXZ	claim		none
+0x005fc430	function	fn_005fc430		?fn_005fc430@@YAXXZ	claim		none
 0x005fc46f	function	fn_005fc46f	tMetaClientChatPanel				vtable
 0x005fc4d3	function	fn_005fc4d3	tMetaClientChatPanel				vtable
 0x005fc618	function	fn_005fc618	tMetaClientChatPanel				vtable
