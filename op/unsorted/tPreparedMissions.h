@@ -31,6 +31,8 @@ class tPreparedMissions : public nDatabase::tDatabaseObject
 public:
 	// HYPOTHESIS: its allocator news 0x98 bytes and constructs it out of line.
 	tPreparedMissions();
+	// 0x0054f971 (RTTI names it a constructor); 0x0054f8fd calls it to copy its member at +0x18.
+	tPreparedMissions( const tPreparedMissions& other );
 	// 0x00567270 calls the destructor out of line (0x0053ebd1).
 	virtual ~tPreparedMissions();
 	virtual void StreamOut( nDataStore::tOutput& output ) const;

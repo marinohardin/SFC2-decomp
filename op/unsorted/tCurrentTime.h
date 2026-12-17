@@ -13,6 +13,8 @@
 class tCurrentTime : public nDataStore::tStreamable
 {
 public:
+	// 0x005c7d70 (RTTI names it a constructor); 0x0054f0b9 builds its member at +0x10 with it.
+	tCurrentTime();
 	tCurrentTime( long turn, long turnsPerYear, long milliSecondsPerTurn, long baseYear, long startingDate0, long startingDate1, long startingDate2, long startingDate3 );
 	// HYPOTHESIS: 0x0042739e is the compiler's memberwise copy, out of line: five scalars
 	// copied one by one, then the 16 bytes at +0x20 copied as a block.

@@ -53,6 +53,18 @@ public:
 	// tMetaClientNewsPanel's slot 15 (0x005df479) jumps to it with the controller at +0xd8 of
 	// the panel in ecx and no argument.
 	void fn_005dd4bb();
+	// tMetaClientNewsPanel's slot 14 (0x005df3bc) calls each with the controller in ecx and one
+	// pointer. HYPOTHESIS: the pointer's type.
+	void fn_005ddcbb( long* param_1 );
+	void fn_005ddcde( long* param_1 );
+	void fn_005ddd1d( long* param_1 );
+	void fn_005ddd3f( long* param_1 );
+	void fn_005ddd7e( long* param_1 );
+	void fn_005ddda0( long* param_1 );
+
+	// tMetaClientNewsPanel's slot 19 (0x005df35f) calls the protected fn_005dd92c on its
+	// controller at +0xd8.
+	friend class tMetaClientNewsPanel;
 
 protected:
 	void fn_005dd45c( fn_005717f7_vector& stories );

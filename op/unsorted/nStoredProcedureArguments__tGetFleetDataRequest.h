@@ -18,6 +18,10 @@ namespace nStoredProcedureArguments
 	class tGetFleetDataRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		// The response, and its tFleetIconInfo, from RTTI
+		// (.?AVtFleetIconInfo@tGetFleetDataResponse@tGetFleetDataRequest@nStoredProcedureArguments@@).
+		class tGetFleetDataResponse;
+
 		// HYPOTHESIS: the reply address and a database identifier, as
 		// tGetClientCharacterRequest takes them.
 		tGetFleetDataRequest( tSmartPtr<tObject_005d3679> replyAddress, const nDatabase::tID& characterID );
