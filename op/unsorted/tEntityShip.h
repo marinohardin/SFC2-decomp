@@ -206,7 +206,10 @@ public:
 	virtual void vfunction47(); virtual void vfunction48(); virtual void vfunction49();
 	virtual void vfunction50(); virtual void vfunction51(); virtual void vfunction52();
 	virtual void vfunction53(); virtual void vfunction54(); virtual void vfunction55();
-	virtual void vfunction56();
+	// The ship's table of 0x4a system pointers: 0x00443270 returns entry [a] of the result and
+	// 0x0044337b calls slot 10 of it; tShipSystemsExt's slot 56 (0x00448868) returns the start
+	// of m584, whose entries the class's own functions read as tIndividualShipSystem pointers.
+	virtual tIndividualShipSystem **vfunction56();
 	// HYPOTHESIS: returns 25 hardpoint entries, 0 where none is mounted (0x004199f4).
 	virtual fn_00419a83_Object **vfunction57();
 	virtual void vfunction58();
