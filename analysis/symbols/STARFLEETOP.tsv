@@ -12711,7 +12711,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005afa7b	function	fn_005afa7b		??4fn_005bb6fc_element@@QAEAAU0@ABU0@@Z	claim		none
 0x005afaa6	function	fn_005afaa6		??4fn_005afaa6_object@@QAEAAV0@ABV0@@Z	claim		none
 0x005afac3	function	fn_005afac3		?_Sort_0@std@@YAXPAVtHexPoint@@0P6A_NABV2@1@Z0@Z	claim		none
-0x005afb2f	function	fn_005afb2f					none
+0x005afb2f	function	fn_005afb2f		?_Random_shuffle@std@@YAXPAUfn_005bb6fc_element@@0PAH@Z	claim		none
 0x005afb95	function	fn_005afb95					none
 0x005afc2d	function	fn_005afc2d		?_Sort@std@@YAXPAVtHexPoint@@0P6A_NABV2@1@Z0@Z	add		none
 0x005afd17	function	fn_005afd17		?_Unguarded_insert@std@@YAXPAVtHexPoint@@V2@P6A_NABV2@2@Z@Z	add		none
@@ -12720,7 +12720,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005afedf	function	fn_005afedf		?_Insertion_sort_1@std@@YAXPAVtHexPoint@@0P6A_NABV2@1@Z0@Z	add		none
 0x005aff7a	function	fn_005aff7a					none
 0x005b004c	function	fn_005b004c					none
-0x005b00af	function	fn_005b00af					none
+0x005b00af	function	fn_005b00af		?_Iter_swap@std@@YAXPAUfn_005bb6fc_element@@00@Z	add		none
 0x005b00fa	function	fn_005b00fa					none
 0x005b01cd	function	fn_005b01cd					none
 0x005b02c6	function	fn_005b02c6					none

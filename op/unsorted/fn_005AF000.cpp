@@ -286,3 +286,27 @@ template<> void _Sort_0( tHexPoint* _F, tHexPoint* _L, fn_005afac3_predicate _P,
 	}
 }
 };
+
+// The library's random_shuffle helper (<algorithm>) over the 0x20-byte elements.
+// HYPOTHESIS: the element is the one of 0x005af1ce; its swap (0x005b00af) is not identified.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+namespace std
+{
+template<> void _Iter_swap( fn_005bb6fc_element* _X, fn_005bb6fc_element* _Y, fn_005bb6fc_element* );
+
+// FUNCTION: STARFLEETOP 0x005afb2f
+template<> void _Random_shuffle( fn_005bb6fc_element* _F, fn_005bb6fc_element* _L, int* )
+{
+	const int _RBITS = 15;
+	const int _RMAX = (1U << _RBITS) - 1;
+	fn_005bb6fc_element* _Next = _F;
+	for (unsigned long _X = 2; ++_Next != _L; ++_X)
+	{
+		unsigned long _Rm = _RMAX;
+		unsigned long _Rn = rand() & _RMAX;
+		for (; _Rm < _X && _Rm != ~0UL; _Rm = _Rm << _RBITS | _RMAX)
+			_Rn = _Rn << _RBITS | _RMAX;
+		iter_swap(_Next, _F + int(_Rn % _X));
+	}
+}
+};
