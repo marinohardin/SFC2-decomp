@@ -10764,8 +10764,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055fcb2	function	fn_0055fcb2		?_Copy@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@IAEXABV12@@Z	add		none
 0x0055fd14	function	fn_0055fd14		?_Init@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@IAEXXZ	add		none
 0x0055fd64	function	fn_0055fd64					none
-0x0055fde5	function	fn_0055fde5					none
-0x0055fe12	function	fn_0055fe12					none
+0x0055fde5	function	fn_0055fde5		?fn_0055fde5@@YAXPAUfn_0055fe12_value@@ABU1@@Z	claim		none
+0x0055fe12	function	fn_0055fe12		??0fn_0055fe12_value@@QAE@ABU0@@Z	claim		none
 0x0055fe63	function	nStoredProcedureArguments::tServerInfoRequest::tServerInfoRequest	nStoredProcedureArguments::tServerInfoRequest				rtti
 0x0055fe77	function	nStoredProcedureArguments::tServerInfoRequest::scalar_deleting_destructor	nStoredProcedureArguments::tServerInfoRequest				rtti
 0x0055fe93	function	nStoredProcedureArguments::tServerInfoRequest::~tServerInfoRequest	nStoredProcedureArguments::tServerInfoRequest				rtti

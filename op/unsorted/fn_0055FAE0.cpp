@@ -4,6 +4,7 @@
 #define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
 #include "unsorted/nStoredProcedureArguments__tVerifyClientRequest.h"
 #include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/fn_0055fe12_value.h"
 
 namespace nStoredProcedureArguments
 {
@@ -62,4 +63,18 @@ void* fn_0055fc9d_Object::fn_0055fca4()
 void* fn_0055fc9d_Object::fn_0055fcab()
 {
 	return m544;
+}
+
+// HYPOTHESIS: an out-of-line copy of the library's _Construct for the queued value.
+// FUNCTION: STARFLEETOP 0x0055fde5
+void fn_0055fde5( fn_0055fe12_value* _P, const fn_0055fe12_value& _V )
+{
+	new ((void*)_P) fn_0055fe12_value( _V );
+}
+
+// FUNCTION: STARFLEETOP 0x0055fe12
+fn_0055fe12_value::fn_0055fe12_value( const fn_0055fe12_value& other )
+	: field_00( other.field_00 )
+	, field_10( other.field_10 )
+{
 }
