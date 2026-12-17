@@ -263,6 +263,15 @@ def test_a_template_base_is_read_by_its_template_name(tmp_path):
     assert classes['tTestEval']['bases'] == ['std::unary_function']
 
 
+def test_a_base_nested_in_a_template_is_read_without_the_arguments(tmp_path):
+    header = HEADER + ('\nstruct tTestTreeAccess : std::map< int, int >::_Imp\n'
+                       '{\n\tint32 fValue;\n};\n')
+    game, csv = make_tree(tmp_path, header=header)
+    assert run(tmp_path, game, csv) == 0
+    _, classes = manifest.scan(str(game))
+    assert classes['tTestTreeAccess']['bases'] == ['std::map::_Imp']
+
+
 def test_a_nested_struct_defined_outside_its_class_is_its_own_class(tmp_path):
     header = HEADER + ('\nclass tTestTree\n{\npublic:\n\tstruct tNode;\n\tint32 fSize;\n};\n'
                        'struct tTestTree::tNode\n{\n\tint32 fKey;\n};\n')

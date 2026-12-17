@@ -849,18 +849,18 @@ void fn_005bc1d5_tree::FUN_005bc8e8()
 	_Size = 0;
 }
 
-// HYPOTHESIS: a 32-byte element of another STL vector; 0x005aae47 is its
-// destructor and 0x005ab4d9 its assignment.
-struct fn_005bc938_elem
-{
-	char m00[0x20];
+// The 32-byte element and its _Construct are declared in a header shared with
+// fn_005AB000.cpp, which defines 0x005ab4ac, 0x005ab4d9 and 0x005ab527.
+#include "unsorted/fn_005bc938_elem.h"
 
-	void FUN_005aae47();
-	fn_005bc938_elem &FUN_005ab4d9(const fn_005bc938_elem &_X);
-};
 
-// HYPOTHESIS: the library's _Construct(_P, _V) for this element.
-void FUN_005ab4ac(fn_005bc938_elem *_P, const fn_005bc938_elem &_V);
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an STL vector of 32-byte elements laid out like
 // fn_005bc018_vector.

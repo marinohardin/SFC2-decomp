@@ -1,10 +1,5 @@
-// HYPOTHESIS: the global at 0x00c3a6a0 is of an unnamed class; its constructor 0x0074d8ad and destructor 0x0074da2e (atexit) are out of line.
-class fn_0074d8ad_Object
-{
-public:
-	fn_0074d8ad_Object();
-	~fn_0074d8ad_Object();
-};
+#include "unsorted/fn_0074d8ad_Object.h"
+
 // FUNCTION: STARFLEETOP 0x0060b5c6
 // FUNCTION: STARFLEETOP 0x0060b5bc
 fn_0074d8ad_Object g_00c3a6a0;

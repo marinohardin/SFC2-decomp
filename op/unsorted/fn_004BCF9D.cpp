@@ -4,5 +4,6 @@
 class fn_004bcfd3_class;
 
 // HYPOTHESIS: an owning pointer; the initializer clears a byte flag and then a pointer.
+// FUNCTION: STARFLEETOP 0x004bcfac
 // FUNCTION: STARFLEETOP 0x004bcf9d
 std::auto_ptr<fn_004bcfd3_class> g_0091a288;

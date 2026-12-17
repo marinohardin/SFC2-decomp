@@ -44,3 +44,32 @@ std::string __stdcall fn_00573b22(const unsigned char* param_1, int param_2)
 
 	return result;
 }
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x00573c0d
+void fn_00573c0d()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x00573c19
+void fn_00573c19()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x00573c25
+void fn_00573c25()
+{
+	atexit(fn_004bd431);
+}

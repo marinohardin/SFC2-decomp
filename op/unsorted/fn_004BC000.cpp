@@ -22,3 +22,14 @@ void __fastcall fn_004bc256(void *self)
         p->field_08 = 0;
     }
 }
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bc550 is not defined in a unit yet.
+void fn_004bc550();
+
+// FUNCTION: STARFLEETOP 0x004bc544
+void fn_004bc544()
+{
+	atexit(fn_004bc550);
+}

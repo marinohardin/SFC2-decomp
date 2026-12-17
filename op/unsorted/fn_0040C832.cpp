@@ -15,3 +15,14 @@ inline fn_0040c832_Object::fn_0040c832_Object()
 
 // FUNCTION: STARFLEETOP 0x0040c832
 fn_0040c832_Object g_00898c40;
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0040c84d is not defined in a unit yet.
+void fn_0040c84d();
+
+// FUNCTION: STARFLEETOP 0x0040c841
+void fn_0040c841()
+{
+	atexit(fn_0040c84d);
+}

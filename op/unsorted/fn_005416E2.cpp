@@ -1,6 +1,42 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_005416E2.cpp
 // Functions: 0x005416e2 to 0x005417e9, 8 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "Common/DynamicAllocator.h"
+
+class tServCharacter;
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005417b1
+void fn_005417b1()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005417bd
+void fn_005417bd()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005417c9
+void fn_005417c9()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the allocator of tServCharacter at 0x00c384c8; its name is not known.
+// FUNCTION: STARFLEETOP 0x005417e9
+// FUNCTION: STARFLEETOP 0x005417df
+tClassAllocator<tServCharacter> g_00c384c8;

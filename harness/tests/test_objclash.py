@@ -355,3 +355,42 @@ def test_an_unreadable_table_is_an_error_and_the_check_goes_on(tmp_path, monkeyp
     verify.report_object_clashes(rep, str(tmp_path / 'none.tsv'))
     assert rep.failed and rep.lines == [
         ('ERROR', 'unclaimed originals not checked: bad table')]
+
+
+def labelled(label, where, offset=3, label_data=b'\xcc\xcc\xcc\xcc', code=b'\x55\x8b\xec\xc3\x90'):
+    """A parsed object whose COMDAT function GET (section 1) refers at offset 1 to the static
+    label `label` at `offset` in section 1 (where='own') or in a data section 2 holding
+    `label_data` (where='other')."""
+    obj = coff.CoffObject.__new__(coff.CoffObject)
+    text = coff.Section(1, '.text', code, [(1, 2, coff.REL_DIR32)], CODE)
+    text.selection = 2
+    xdata = coff.Section(2, '.xdata$x', label_data, [], DATA)
+    xdata.selection = 2
+    obj.sections = {1: text, 2: xdata}
+    obj.symbols = {
+        1: coff.Symbol(1, GET, 0, 1, 0x20, coff.SYM_CLASS_EXTERNAL, 0),
+        2: coff.Symbol(2, label, offset, 1 if where == 'own' else 2, 0, coff.SYM_CLASS_STATIC, 0)}
+    return obj
+
+
+def test_a_numbered_label_is_compared_by_where_it_points():
+    objs = {'a.cpp': labelled('$L9208', 'own'), 'b.cpp': labelled('$L58159', 'own')}
+    assert objclash.copy_findings(objs, {GET}) == []
+    objs = {'a.cpp': labelled('$T9210', 'other'), 'b.cpp': labelled('$T58161', 'other')}
+    assert objclash.copy_findings(objs, {GET}) == []
+
+
+def test_a_numbered_label_at_another_place_is_still_a_clash():
+    objs = {'a.cpp': labelled('$L9208', 'own', offset=3),
+            'b.cpp': labelled('$L58159', 'own', offset=4)}
+    assert len(objclash.copy_findings(objs, {GET})) == 1
+    objs = {'a.cpp': labelled('$L9208', 'own'), 'b.cpp': labelled('$L58159', 'other')}
+    assert len(objclash.copy_findings(objs, {GET})) == 1
+    objs = {'a.cpp': labelled('$T9210', 'other', label_data=b'\x01\0\0\0'),
+            'b.cpp': labelled('$T58161', 'other', label_data=b'\x02\0\0\0')}
+    assert len(objclash.copy_findings(objs, {GET})) == 1
+
+
+def test_other_static_symbols_are_still_compared_by_name():
+    objs = {'a.cpp': labelled('_s_table', 'own'), 'b.cpp': labelled('_s_other', 'own')}
+    assert len(objclash.copy_findings(objs, {GET})) == 1

@@ -51,3 +51,14 @@ tCRandomSequence g_0090bea0 = kBitSize_0090bea0;
 // FUNCTION: STARFLEETOP 0x0045880c
 // FUNCTION: STARFLEETOP 0x004587fd
 tCRandomSequence g_0090be68;
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00458842 is not defined in a unit yet.
+void fn_00458842();
+
+// FUNCTION: STARFLEETOP 0x00458836
+void fn_00458836()
+{
+	atexit(fn_00458842);
+}

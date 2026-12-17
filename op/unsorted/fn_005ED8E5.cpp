@@ -57,3 +57,14 @@ public:
 
 // FUNCTION: STARFLEETOP 0x005edc05
 fn_005edc05_Object g_00c39478;
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005edc20 is not defined in a unit yet.
+void fn_005edc20();
+
+// FUNCTION: STARFLEETOP 0x005edc14
+void fn_005edc14()
+{
+	atexit(fn_005edc20);
+}

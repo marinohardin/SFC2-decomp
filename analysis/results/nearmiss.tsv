@@ -526,6 +526,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x007090b0	nDatabase::tFileDatabaseMgr::New	Common/Database/FileDatabaseMgr.cpp	structural	43.685	178	0	
 0x00709270	nDatabase::tFileDatabaseMgr::Load	Common/Database/FileDatabaseMgr.cpp	structural	99.996	1	0	
 0x0070de80	FUN_0070de80	Common/DataStore/DataStoreBuffer.cpp	order	99.935	2	0	
+0x00712ce0	FUN_00712ce0	Common/Stats/Stats.cpp	structural	24.300	42	0	
 0x0071c8c0	nSwitch::tDataHandler::~tDataHandler	unsorted/nSwitch__tDataHandler.cpp	structural	0.000	283	0	
 0x0071d0a0	FUN_0071d0a0	unsorted/nSwitch__tDataHandler.cpp	structural	21.900	88	0	
 0x0071d170	FUN_0071d170	unsorted/nSwitch__tDataHandler.cpp	structural	58.571	7	0	

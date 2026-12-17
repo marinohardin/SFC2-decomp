@@ -335,12 +335,12 @@ int tObject_00522e1b::fn_00522e1b(int param_1)
 	return -1;
 }
 
-// HYPOTHESIS: the container at +0x1b90 of fn_0090bed4_Object; the member returns a pointer
-// to the slot for a key.
-class tObject_00479331 {
-public:
-	int *fn_00479331(char *key);
-};
+// The container at +0x1b90 is declared in a header shared with fn_00479000.cpp, which
+// defines 0x00479331.
+#include "unsorted/tObject_00479331.h"
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00522e6d
 // HYPOTHESIS: a member of fn_0090bed4_Object, a fastcall like its neighbours.

@@ -7,3 +7,14 @@
 
 // FUNCTION: STARFLEETOP 0x0040f102
 tZipInfoMgr g_008e0678;
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0040f118 is not defined in a unit yet.
+void fn_0040f118();
+
+// FUNCTION: STARFLEETOP 0x0040f10c
+void fn_0040f10c()
+{
+	atexit(fn_0040f118);
+}
