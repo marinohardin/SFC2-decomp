@@ -32,29 +32,29 @@ fn_0055809f_Record& fn_0055809f_Record::fn_0055809f(const fn_0055809f_Record* ot
 	return *this;
 }
 
-// HYPOTHESIS: owning class unknown; a container holding two heap blocks
-struct fn_005580fe_Node
-{
-	fn_005580fe_Node* next;
-};
+#include "unsorted/fn_005580fe_Container.h"
+// The container, its node and its iterator are declared there; empty lines keep the line numbers.
 
-struct fn_005580fe_Iterator
-{
-	fn_005580fe_Node* ptr;
-};
 
-class fn_005580fe_Container
-{
-public:
-	int field_00;
-	fn_005580fe_Node* field_04;
-	int* field_08;
-	int field_0c;
-	int field_10;
-	void fn_005580fe();
-	void fn_00558136(fn_005580fe_Iterator* result, fn_005580fe_Iterator first, fn_005580fe_Iterator last);
-	void fn_005586d9();
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005580fe
 void fn_005580fe_Container::fn_005580fe()
