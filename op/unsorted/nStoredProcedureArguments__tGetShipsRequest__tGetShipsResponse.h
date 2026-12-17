@@ -31,6 +31,7 @@ namespace nStoredProcedureArguments { class tGetShipsRequest : public nSwitch::t
 		// are not recovered.
 		tGetShipsRequest();
 		tGetShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
+		tGetShipsRequest( const nDatabase::tID& param_1, tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 		virtual ~tGetShipsRequest();
 
 		// Slots 1 and 2 are 0x00558c3e and 0x00558c5d, shared with tKillCharactersRequest:

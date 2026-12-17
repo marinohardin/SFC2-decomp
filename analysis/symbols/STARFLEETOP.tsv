@@ -10412,7 +10412,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00558a7c	function	nStoredProcedureArguments::tGetShipsRequest::tGetShipsRequest	nStoredProcedureArguments::tGetShipsRequest	??0tGetShipsRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x00558aa2	function	nStoredProcedureArguments::tGetShipsRequest::scalar_deleting_destructor	nStoredProcedureArguments::tGetShipsRequest				fid
 0x00558abe	function	nStoredProcedureArguments::tGetShipsRequest::tGetShipsRequest	nStoredProcedureArguments::tGetShipsRequest	??0tGetShipsRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@J@Z	claim		rtti
-0x00558b24	function	nStoredProcedureArguments::tGetShipsRequest::tGetShipsRequest	nStoredProcedureArguments::tGetShipsRequest				rtti
+0x00558b24	function	nStoredProcedureArguments::tGetShipsRequest::tGetShipsRequest	nStoredProcedureArguments::tGetShipsRequest	??0tGetShipsRequest@nStoredProcedureArguments@@QAE@ABVtID@nDatabase@@V?$tSmartPtr@VtAddress@nSwitch@@@@J@Z	claim		rtti
 0x00558b9c	function	nStoredProcedureArguments::tGetShipsRequest::tGetShipsRequest	nStoredProcedureArguments::tGetShipsRequest				rtti
 0x00558c03	function	nStoredProcedureArguments::tGetShipsRequest::~tGetShipsRequest	nStoredProcedureArguments::tGetShipsRequest	??1tGetShipsRequest@nStoredProcedureArguments@@UAE@XZ	claim		rtti
 0x00558c3e	function	nStoredProcedureArguments::tKillCharactersRequest::StreamOut	nStoredProcedureArguments::tKillCharactersRequest	?StreamOut@tKillCharactersRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
