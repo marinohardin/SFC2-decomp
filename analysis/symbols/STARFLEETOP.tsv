@@ -13988,12 +13988,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005db0a9	function	fn_005db0a9					none
 0x005db155	function	fn_005db155					none
 0x005db1d5	function	fn_005db1d5					none
-0x005db2da	function	fn_005db2da					none
+0x005db2da	function	fn_005db2da		?fn_005db2da@fn_005db2da_owner@@QAE_NXZ	claim		none
 0x005db300	function	fn_005db300					none
 0x005db409	function	fn_005db409					none
-0x005db4c7	function	fn_005db4c7					none
-0x005db4f2	function	fn_005db4f2					none
-0x005db50b	function	fn_005db50b					none
+0x005db4c7	function	fn_005db4c7		?fn_005db4c7@fn_005db2da_owner@@QAEXPAX@Z	claim		none
+0x005db4f2	function	fn_005db4f2		?fn_005db4f2@@YAXHHPAVfn_005db409_owner@@HH@Z	claim		none
+0x005db50b	function	fn_005db50b		?fn_005db50b@@YAXHHPAVfn_005db409_owner@@HH@Z	claim		none
 0x005db524	function	fn_005db524					none
 0x005db873	function	fn_005db873					none
 0x005db882	function	fn_005db882					none
@@ -19286,7 +19286,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006cb9f0	function	fn_006cb9f0					none
 0x006cba70	function	fn_006cba70					none
 0x006cbad0	function	fn_006cbad0					none
-0x006cbb10	function	fn_006cbb10					none
+0x006cbb10	function	fn_006cbb10		?fn_006cbb10@@YAXPAX@Z	add		none
 0x006cbb60	function	fn_006cbb60					none
 0x006cbc60	function	fn_006cbc60					none
 0x006cbea0	function	fn_006cbea0					none
