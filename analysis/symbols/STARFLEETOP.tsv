@@ -15799,7 +15799,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060f770	function	fn_0060f770					none
 0x0060f790	function	CryptoPP::Integer::operator=	CryptoPP::Integer				sdk
 0x0060f810	function	fn_0060f810					none
-0x0060f880	function	fn_0060f880		?fn_0060f880@@YAPAVc_tNetControl_8D00@@H@Z	callers		none
+0x0060f880	function	fn_0060f880		?fn_0060f880@@YAPAVc_tNetControl_8D00@@H@Z	claim		none
 0x0060f8d0	function	fn_0060f8d0					none
 0x0060f8e0	function	fn_0060f8e0					none
 0x0060f910	function	fn_0060f910					none
