@@ -310,3 +310,30 @@ template<> void _Random_shuffle( fn_005bb6fc_element* _F, fn_005bb6fc_element* _
 	}
 }
 };
+
+// HYPOTHESIS: the library's sort with a predicate (<algorithm>) over characters; the predicate's
+// type is taken to be a function pointer, and the three helpers are 0x005b00fa, 0x005afd6f and
+// 0x005afe7e.
+typedef bool (*fn_005afb95_predicate)( const tServCharacter&, const tServCharacter& );
+
+namespace std
+{
+template<> void _Insertion_sort_1( tServCharacter* _F, tServCharacter* _L, fn_005afb95_predicate _P, tServCharacter* );
+template<> void _Sort( tServCharacter* _F, tServCharacter* _L, fn_005afb95_predicate _P, tServCharacter* );
+template<> void _Unguarded_insert( tServCharacter* _L, tServCharacter _V, fn_005afb95_predicate _P );
+
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005afb95
+template<> void _Sort_0( tServCharacter* _F, tServCharacter* _L, fn_005afb95_predicate _P, tServCharacter* )
+{
+	if (_L - _F <= _SORT_MAX)
+		_Insertion_sort(_F, _L, _P);
+	else
+	{
+		_Sort(_F, _L, _P, (tServCharacter*)0);
+		_Insertion_sort(_F, _F + _SORT_MAX, _P);
+		for (tServCharacter* _M = _F + _SORT_MAX; _M != _L; ++_M)
+			_Unguarded_insert(_M, tServCharacter(*_M), _P);
+	}
+}
+};
