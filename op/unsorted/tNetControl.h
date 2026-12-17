@@ -127,6 +127,13 @@ public:
 	// HYPOTHESIS: the string is passed by reference, then an optional second string (0x00468c49
 	// passes the modem address, 0x0046860d none); returns a flag (stored from al).
 	bool fn_004326aa( const tString &s, const tString *t );
+	// 0x00472a84 calls it with gNetControl in ecx and tests al. It clears the byte at 0x008f5b89
+	// under the lock at 0x008fe8d8 and says whether it was set; it never reads this.
+	bool fn_00432470();
+	// 0x00472136 calls it with gNetControl in ecx; it reads field_8D00 and returns the static
+	// record at 0x008f59c8. HYPOTHESIS: the record's type; 0x0043244f reads a short at +0xde and
+	// 0x00472136 ten bytes at +0xe0.
+	char *fn_00432cea();
 	// HYPOTHESIS: (name, value, then three strings); all passed by reference after the first.
 	void fn_004327a7( const char *name, const tString &a, const tString &b, const tString &c, const tString &d );
 	void fn_0043289d();
