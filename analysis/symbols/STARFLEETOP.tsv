@@ -17572,7 +17572,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00672870	function	fn_00672870		?fn_00672870@@YAKXZ	callers		none
 0x006728a0	function	fn_006728a0		?fn_006728a0@@YAXK@Z	claim		none
 0x006728c0	function	fn_006728c0		?fn_006728c0@@YAXXZ	claim		none
-0x006728d0	function	fn_006728d0					none
+0x006728d0	function	fn_006728d0		?fn_006728d0@@YAXXZ	claim		none
 0x00672930	function	fn_00672930					none
 0x00672940	function	fn_00672940		?fn_00672940@@YAXXZ	claim		none
 0x00672970	function	fn_00672970					none

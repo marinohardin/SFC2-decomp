@@ -38,6 +38,16 @@ void fn_006728c0()
 	g_00c68ba4 = fn_00672870();
 }
 
+// FUNCTION: STARFLEETOP 0x006728d0
+void fn_006728d0()
+{
+	if (g_00c68ba4)
+	{
+		fn_006728a0(g_00c68ba4);
+		g_00c68ba4 = 0;
+	}
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00672950 is not defined in a unit yet.
 void fn_00672950();
 
