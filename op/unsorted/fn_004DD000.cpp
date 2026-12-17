@@ -64,6 +64,18 @@ int tESG2::vfunction157(int param_1, int param_2, int* param_3)
 	return param_1;
 }
 
+// FUNCTION: STARFLEETOP 0x004dd414
+int tESG2::fn_004dd414()
+{
+	int count = 0;
+	for (int i = 0; i < 4; i++)
+	{
+		if (field_480[i] > 1e-07f)
+			count++;
+	}
+	return count;
+}
+
 // FUNCTION: STARFLEETOP 0x004ddcb9
 // FUNCTION: STARFLEETOP 0x004ddcaf
 tESG_Creator g_ESG_Creator;
