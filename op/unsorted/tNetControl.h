@@ -150,6 +150,8 @@ public:
 	int fn_00432cce( bool *ready, int n );
 	void fn_0043290e( const tString &s );	// HYPOTHESIS: the string is passed by reference
 	// HYPOTHESIS: each sets its own flag and then field_8D04; names are unknown.
+	float fn_004343a3();	// HYPOTHESIS: returns field_C when field_8 is set, else zero
+	void fn_0043454b( const tString &s );	// HYPOTHESIS: sets field_8D08 and then field_8D04
 	void fn_0043452d();
 	void fn_0043453c();
 	bool fn_00434568();

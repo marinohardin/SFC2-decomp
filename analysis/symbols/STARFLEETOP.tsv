@@ -1753,12 +1753,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00434289	function	fn_00434289	tNetControl				vtable
 0x004342ad	function	fn_004342ad	tNetControl				vtable
 0x004342eb	function	fn_004342eb					none
-0x004343a3	function	fn_004343a3					none
+0x004343a3	function	fn_004343a3		?fn_004343a3@tNetControl@@QAEMXZ	claim		none
 0x004343b4	function	fn_004343b4					none
 0x00434439	function	fn_00434439					none
 0x0043452d	function	fn_0043452d	tNetControl	?fn_0043452d@tNetControl@@QAEXXZ	claim		none
 0x0043453c	function	fn_0043453c	tNetControl	?fn_0043453c@tNetControl@@QAEXXZ	claim		none
-0x0043454b	function	fn_0043454b					none
+0x0043454b	function	fn_0043454b		?fn_0043454b@tNetControl@@QAEXABVtString@@@Z	claim		none
 0x00434568	function	fn_00434568	tNetControl	?fn_00434568@tNetControl@@QAE_NXZ	claim		none
 0x0043456f	function	fn_0043456f	tNetControl	?fn_0043456f@tNetControl@@QAE_NXZ	claim		none
 0x00434576	function	fn_00434576	tNetControl	?fn_00434576@tNetControl@@QAE_NXZ	claim		none

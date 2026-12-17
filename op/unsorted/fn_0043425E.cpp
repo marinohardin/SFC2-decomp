@@ -3,6 +3,15 @@
 
 #include "unsorted/tNetControl.h"
 
+// HYPOTHESIS: a tNetControl member; the symbol table gives no class, the offsets are field_8's and field_C's.
+// FUNCTION: STARFLEETOP 0x004343a3
+float tNetControl::fn_004343a3()
+{
+	if( !field_8 )
+		return 0.0f;
+	return field_C;
+}
+
 // FUNCTION: STARFLEETOP 0x0043452d
 void tNetControl::fn_0043452d()
 {
@@ -14,6 +23,14 @@ void tNetControl::fn_0043452d()
 void tNetControl::fn_0043453c()
 {
 	field_8D06 = true;
+	field_8D04 = true;
+}
+
+// HYPOTHESIS: a tNetControl member; the symbol table gives no class, the offsets are field_8D04's and field_8D08's.
+// FUNCTION: STARFLEETOP 0x0043454b
+void tNetControl::fn_0043454b( const tString &s )
+{
+	field_8D08 = s;
 	field_8D04 = true;
 }
 
