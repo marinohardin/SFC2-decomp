@@ -12798,9 +12798,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b40e8	function	fn_005b40e8	nAsyncMapProcedures::tTakeCensus	?vfunction5@tTakeCensus@nAsyncMapProcedures@@UAEXXZ	claim		none
 0x005b413d	thunk	fn_005b413d					none
 0x005b4142	function	fn_005b4142		?fn_005b4142@tTakeCensus@nAsyncMapProcedures@@QAEXXZ	claim		none
-0x005b4194	function	fn_005b4194					none
+0x005b4194	function	fn_005b4194		?_Random_shuffle@std@@YAXPAVtAICharacterParameters@@0PAH@Z	claim		none
 0x005b41fa	function	fn_005b41fa					none
-0x005b4281	function	fn_005b4281					none
+0x005b4281	function	fn_005b4281		?_Iter_swap@std@@YAXPAVtAICharacterParameters@@00@Z	add		none
 0x005b42cc	function	fn_005b42cc					none
 0x005b431c	function	tMemberCallback<nAsyncMapProcedures::tTurnBreak,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tTurnBreak,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncMapProcedures::tTurnBreak,nDataStore::tBuffer_const*>	??0tMemberCallback_tTurnBreak@@QAE@PAVtMapRelayS@@PAX@Z	callers		rtti
 0x005b446b	function	nAsyncMapProcedures::tTurnBreak::scalar_deleting_destructor	nAsyncMapProcedures::tTurnBreak				rtti
