@@ -1,3 +1,23 @@
+#include "dmp3d/d3d/tD3DViewMgr.h"
+#include "unsorted/tD3DViewSurfMgr.h"
+
+// FUNCTION: STARFLEETOP 0x0069e150
+unsigned char tD3DViewMgr::mEnumDispModes(fn_0069f510_Callback, void *)
+{
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0069e270
+unsigned char tD3DViewMgr::mDone()
+{
+	field_3c28 = 0;
+	mDoneTextures();
+	mDoneD3D();
+	tView3DExt::mDone();
+	mResetDataMembers();
+	return 1;
+}
+
 // HYPOTHESIS: a counter bumped by the 3D view manager; type taken from the add.
 extern long g_00c7c0b0;
 
@@ -7,7 +27,6 @@ void fn_0069e2a0()
 	g_00c7c0b0++;
 }
 
-#include "dmp3d/d3d/tD3DViewMgr.h"
 
 // The class is in dmp3d/d3d/tD3DViewMgr.h; empty lines keep the line numbers.
 //
@@ -107,4 +126,11 @@ unsigned long fn_0069e950(unsigned long flags)
 	if (flags & 0x400)
 		result |= 0x400;
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0069f1a0
+unsigned char tD3DViewSurfMgr::mEnumDispModes(unsigned char (*)(int, int, int, void *), void *)
+{
+	field_0x4 = 6;
+	return 0;
 }

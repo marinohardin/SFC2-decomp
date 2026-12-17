@@ -18524,17 +18524,17 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069cda0	function	fn_0069cda0					none
 0x0069cfaa	function	fn_0069cfaa					none
 0x0069d080	function	tD3DViewSurfMgr::mCreateSurface	tD3DViewSurfMgr				sdk
-0x0069d2b0	function	tD3DViewMgr::mResetDataMembers	tD3DViewMgr				sdk
+0x0069d2b0	function	tD3DViewMgr::mResetDataMembers	tD3DViewMgr	?mResetDataMembers@tD3DViewMgr@@IAEXXZ	add		sdk
 0x0069d3e0	function	fn_0069d3e0					none
 0x0069d3f0	function	tD3DViewMgr::mInitD3D	tD3DViewMgr				sdk
 0x0069d6f8	function	fn_0069d6f8					none
 0x0069d6fb	function	fn_0069d6fb					none
 0x0069df50	function	tD3DViewMgr::mInitView3D	tD3DViewMgr				sdk
-0x0069e040	function	tD3DViewMgr::mDoneD3D	tD3DViewMgr				sdk
-0x0069e150	function	fn_0069e150	tD3DViewMgr				vtable
+0x0069e040	function	tD3DViewMgr::mDoneD3D	tD3DViewMgr	?mDoneD3D@tD3DViewMgr@@IAEXXZ	add		sdk
+0x0069e150	function	fn_0069e150	tD3DViewMgr	?mEnumDispModes@tD3DViewMgr@@UAEEP6AEHHPAX@Z0@Z	claim		vtable
 0x0069e160	function	tD3DViewMgr::mInitFullscreen	tD3DViewMgr				sdk
 0x0069e200	function	tD3DViewMgr::mInitWindowed	tD3DViewMgr				sdk
-0x0069e270	function	tD3DViewMgr::mDone	tD3DViewMgr				sdk
+0x0069e270	function	tD3DViewMgr::mDone	tD3DViewMgr	?mDone@tD3DViewMgr@@UAEEXZ	claim		sdk
 0x0069e2a0	function	fn_0069e2a0		?fn_0069e2a0@@YAXXZ	claim		none
 0x0069e300	function	tD3DViewMgr::mBeginScene	tD3DViewMgr				sdk
 0x0069e3d0	function	tD3DViewMgr::mEndScene	tD3DViewMgr				sdk
@@ -18550,7 +18550,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069f170	function	tGLSurfMgr::mAddRef	tGLSurfMgr				sdk
 0x0069f180	function	fn_0069f180	tD3DViewSurfMgr				vtable
 0x0069f190	function	tView3DExt::mLightingEnabled	tView3DExt	?mLightingEnabled@tView3DExt@@UAEEXZ	claim		claim
-0x0069f1a0	function	tD3DViewSurfMgr::mEnumDispModes	tD3DViewSurfMgr				sdk
+0x0069f1a0	function	tD3DViewSurfMgr::mEnumDispModes	tD3DViewSurfMgr	?mEnumDispModes@tD3DViewSurfMgr@@UAEEP6AEHHHPAX@Z0@Z	claim		sdk
 0x0069f1b0	function	tD3DViewSurfMgr::mInitFullScreenBitBlt	tD3DViewSurfMgr				sdk
 0x0069f1c0	function	tD3DViewSurfMgr::mInitWindowed	tD3DViewSurfMgr				sdk
 0x0069f1d0	function	tD3DViewSurfMgr::mDone	tD3DViewSurfMgr				sdk
@@ -18761,7 +18761,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a85f0	function	tD3DViewMgr::mEnumTexFmtsCallback	tD3DViewMgr				sdk
 0x006a8730	function	tGLPixFmt::~tGLPixFmt	tGLPixFmt				rtti
 0x006a8770	function	tD3DViewMgr::mInitTextures	tD3DViewMgr				sdk
-0x006a87a0	function	tD3DViewMgr::mDoneTextures	tD3DViewMgr				sdk
+0x006a87a0	function	tD3DViewMgr::mDoneTextures	tD3DViewMgr	?mDoneTextures@tD3DViewMgr@@IAEXXZ	add		sdk
 0x006a8860	function	tD3DViewMgr::mSetCurrentTexture	tD3DViewMgr				sdk
 0x006a8930	function	tD3DViewMgr::mCreateTexture	tD3DViewMgr	?fn_006a8930@tD3DViewMgr@@QAEPAVtTexFace@@HPAUtTexFormat@@HHPAE@Z	claim		sdk
 0x006a8e50	function	tD3DViewMgr::mLoadTexture	tD3DViewMgr				sdk

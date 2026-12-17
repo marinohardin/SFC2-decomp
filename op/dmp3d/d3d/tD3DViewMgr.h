@@ -87,7 +87,9 @@ protected:
 
 public:
 	tD3DViewMgr_Sub	field_1f4c;    // mSetPolygonMode flushes it first
-	char		field_3c00[0x3c34 - 0x3c00];
+	char		field_3c00[0x3c28 - 0x3c00];
+	unsigned char	field_3c28;    // mDone (0x0069e270) clears it
+	char		field_3c29[0x3c34 - 0x3c29];
 	unsigned int	field_3c34;    // the polygon mode mSetPolygonMode returns and sets
 	char		field_3c38[0x3cdc - 0x3c38];
 	unsigned long	flags;    // bit 7 asks for alpha in palettes (0x006a8930)
