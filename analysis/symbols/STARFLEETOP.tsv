@@ -6388,7 +6388,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d6c92	function	fn_004d6c92					none
 0x004d6cbb	function	fn_004d6cbb	tShuttleButton				vtable
 0x004d6da8	function	fn_004d6da8					none
-0x004d6dfd	function	tVarImageBtn::~tVarImageBtn	tVarImageBtn	??1tVarImageBtn@@UAE@XZ	callers		rtti
+0x004d6dfd	function	tVarImageBtn::~tVarImageBtn	tVarImageBtn	??1tVarImageBtn@@UAE@XZ	claim		rtti
 0x004d6e12	function	fn_004d6e12	tTransporterButton				vtable
 0x004d6e73	function	fn_004d6e73	tFlashShuttle				vtable
 0x004d6e7e	function	fn_004d6e7e	tFlashShuttle				vtable
