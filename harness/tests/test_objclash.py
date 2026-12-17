@@ -357,9 +357,10 @@ def test_an_unreadable_table_is_an_error_and_the_check_goes_on(tmp_path, monkeyp
         ('ERROR', 'unclaimed originals not checked: bad table')]
 
 
-def labelled(label, where, offset=3, label_data=b'\xcc\xcc\xcc\xcc', code=b'\x55\x8b\xec\xc3\x90'):
+def labelled(label, where, offset=3, label_data=b'\xcc\xcc\xcc\xcc', code=b'\x55\x8b\xec\xc3\x90',
+             storage=coff.SYM_CLASS_STATIC):
     """A parsed object whose COMDAT function GET (section 1) refers at offset 1 to the static
-    label `label` at `offset` in section 1 (where='own') or in a data section 2 holding
+    label `label` (storage class `storage`) at `offset` in section 1 (where='own') or in a data section 2 holding
     `label_data` (where='other')."""
     obj = coff.CoffObject.__new__(coff.CoffObject)
     text = coff.Section(1, '.text', code, [(1, 2, coff.REL_DIR32)], CODE)
@@ -369,7 +370,7 @@ def labelled(label, where, offset=3, label_data=b'\xcc\xcc\xcc\xcc', code=b'\x55
     obj.sections = {1: text, 2: xdata}
     obj.symbols = {
         1: coff.Symbol(1, GET, 0, 1, 0x20, coff.SYM_CLASS_EXTERNAL, 0),
-        2: coff.Symbol(2, label, offset, 1 if where == 'own' else 2, 0, coff.SYM_CLASS_STATIC, 0)}
+        2: coff.Symbol(2, label, offset, 1 if where == 'own' else 2, 0, storage, 0)}
     return obj
 
 
@@ -377,6 +378,14 @@ def test_a_numbered_label_is_compared_by_where_it_points():
     objs = {'a.cpp': labelled('$L9208', 'own'), 'b.cpp': labelled('$L58159', 'own')}
     assert objclash.copy_findings(objs, {GET}) == []
     objs = {'a.cpp': labelled('$T9210', 'other'), 'b.cpp': labelled('$T58161', 'other')}
+    assert objclash.copy_findings(objs, {GET}) == []
+
+
+def test_a_code_label_is_compared_by_where_it_points():
+    # VC6 writes the handler-table label an EH prolog loads (`mov eax, $L9208`) with storage class
+    # LABEL, in the function's .text$x section
+    objs = {'a.cpp': labelled('$L9208', 'other', offset=8, storage=coff.SYM_CLASS_LABEL),
+            'b.cpp': labelled('$L58159', 'other', offset=8, storage=coff.SYM_CLASS_LABEL)}
     assert objclash.copy_findings(objs, {GET}) == []
 
 

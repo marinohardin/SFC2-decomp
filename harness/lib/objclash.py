@@ -152,17 +152,20 @@ def build_path_lines(objects, roots=(), allowed=()):
 # a label the compiler numbers per object (`$L9208`, `$T58160`): two objects give the same place
 # different numbers, so such a target is compared by where it is, not by its name
 NUMBERED_LABEL = re.compile(r'^\$[A-Za-z]+\d+$')
+# VC6 writes a code label (`$L9208`, the handler table a function's EH prolog loads) with storage
+# class LABEL, and a data label (`$T58160`) with STATIC
+LABEL_CLASSES = (coff.SYM_CLASS_STATIC, coff.SYM_CLASS_LABEL)
 
 
 def _target(obj, idx, home):
     """How a relocation against symbol `idx` is compared, from a function in section `home`: the
-    symbol's name, except a compiler-numbered static label defined in the object, which is
+    symbol's name, except a compiler-numbered label (static or code) defined in the object, which is
     ('<label>', where, offset): where is 'this section' for a label in the function's own section
     and otherwise the label's section name and bytes."""
     sym = obj.symbols.get(idx)
     if sym is None:
         return idx
-    if (sym.storage != coff.SYM_CLASS_STATIC or sym.section <= 0
+    if (sym.storage not in LABEL_CLASSES or sym.section <= 0
             or not NUMBERED_LABEL.match(sym.name)):
         return sym.name
     if sym.section == home:
