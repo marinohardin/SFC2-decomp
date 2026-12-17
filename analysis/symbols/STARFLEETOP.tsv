@@ -19343,7 +19343,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006cdd20	function	fn_006cdd20		?fn_006cdd20@fn_006cdd20_owner@@QAEXD@Z	claim		none
 0x006cdd30	function	fn_006cdd30		?fn_006cdd30@fn_006cdd30_owner@@QAEDXZ	claim		none
 0x006cdd40	function	fn_006cdd40					none
-0x006cdde0	function	fn_006cdde0					none
+0x006cdde0	function	fn_006cdde0		?fn_006cdde0@fn_006cdde0_owner@@QAEXXZ	claim		none
 0x006cde10	function	fn_006cde10					none
 0x006cdeb0	function	fn_006cdeb0					none
 0x006cdf60	function	fn_006cdf60		?fn_006cdf60@@YAHXZ	claim		none

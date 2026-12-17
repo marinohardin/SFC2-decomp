@@ -68,6 +68,27 @@ char fn_006cdd30_owner::fn_006cdd30()
 	return m_3c;
 }
 
+// HYPOTHESIS: the same counted critical-section lock as fn_006e0530_lock in
+// unsorted/fn_006E0000.cpp (same layout and release loop), likely its out-of-line
+// destructor; kept apart until that class moves to a shared header.
+class fn_006cdde0_owner
+{
+public:
+	void fn_006cdde0();
+
+	CRITICAL_SECTION* mSection;
+	unsigned int mCount;
+};
+
+// FUNCTION: STARFLEETOP 0x006cdde0
+void fn_006cdde0_owner::fn_006cdde0()
+{
+	while (mCount > 0) {
+		::LeaveCriticalSection(mSection);
+		--mCount;
+	}
+}
+
 // HYPOTHESIS: what 100001 stands for; both pending-operation errors map to it.
 // FUNCTION: STARFLEETOP 0x006cdf60
 int fn_006cdf60()
