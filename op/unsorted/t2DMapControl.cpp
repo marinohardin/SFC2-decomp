@@ -5,13 +5,13 @@
 #include "unsorted/tControl.h"
 #include "unsorted/tSpriteCntl.h"
 
-// HYPOTHESIS: the class of the member at +0x114 has no name in the exe; 0x00685fc0 is called on it
-// with the control, and the control's type as the parameter is a guess.
-class fn_00685fc0_Object
-{
-public:
-	void fn_00685fc0( tControl *control );
-};
+
+
+
+
+
+
+
 
 extern int g_00916f74;	// HYPOTHESIS: the type; the destructor clears it
 
@@ -34,8 +34,8 @@ public:
 void t2DMapControl::vfunction42()
 {
 	tControl::vfunction42();
-	// MATCH-ONLY: the cast; 0x00685fc0 is not declared on tSpriteCntl yet.
-	((fn_00685fc0_Object *)&field_114)->fn_00685fc0( this );
+
+	field_114.fn_00685fc0( this );
 }
 
 // FUNCTION: STARFLEETOP 0x004ce6d5
