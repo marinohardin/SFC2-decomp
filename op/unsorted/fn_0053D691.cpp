@@ -4,6 +4,9 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tMissionProfile.h"
+#include "unsorted/fn_0042b0fd_owner.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/Streamable.h"
 #include <vector>
 #include <new>
 
@@ -21,6 +24,24 @@ template<> std::vector< tTeamInfo >::~vector()
 	_Destroy( _First, _Last );
 	allocator.deallocate( _First, _End - _First );
 	_First = 0, _Last = 0, _End = 0;
+}
+
+// HYPOTHESIS: the SDK's template stream operator for vectors, instanced for the vector of tIDs
+// that fn_0042b0fd_owner stands for; the body is the template's.
+// FUNCTION: STARFLEETOP 0x0053d6fe
+nDataStore::tOutput &fn_0053d6fe( nDataStore::tOutput &output, const fn_0042b0fd_owner &value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( const nDatabase::tID *i = value.m_04;
+		 i != value.m_08;
+		 i++ )
+	{
+		output << *i;
+	}
+
+	return output;
 }
 
 // FUNCTION: STARFLEETOP 0x0053db1d

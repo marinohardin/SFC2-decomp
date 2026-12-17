@@ -9196,7 +9196,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053d662	function	tMissionProfile::tMissionInfo::StreamIn	tMissionProfile::tMissionInfo	?StreamIn@tMissionInfo@tMissionProfile@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x0053d691	function	fn_0053d691		??1?$vector@VtID@nDatabase@@V?$allocator@VtID@nDatabase@@@std@@@std@@QAE@XZ	claim		none
 0x0053d6c6	function	fn_0053d6c6		??1?$vector@VtTeamInfo@@V?$allocator@VtTeamInfo@@@std@@@std@@QAE@XZ	claim		none
-0x0053d6fe	function	fn_0053d6fe		?fn_0053d6fe@@YAAAVtOutput@nDataStore@@AAV12@ABVfn_0042b0fd_owner@@@Z	add		none
+0x0053d6fe	function	fn_0053d6fe		?fn_0053d6fe@@YAAAVtOutput@nDataStore@@AAV12@ABVfn_0042b0fd_owner@@@Z	claim		none
 0x0053d754	function	fn_0053d754		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtMissionInfo@tMissionProfile@@V?$allocator@VtMissionInfo@tMissionProfile@@@std@@@std@@@Z	callers		none
 0x0053d7e8	function	fn_0053d7e8		??6nDataStore@@YAAAVtOutput@0@AAV10@ABV?$vector@VtTeamInfo@@V?$allocator@VtTeamInfo@@@std@@@std@@@Z	callers		none
 0x0053d847	function	fn_0053d847		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtTeamInfo@@V?$allocator@VtTeamInfo@@@std@@@std@@@Z	add		none
