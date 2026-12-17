@@ -5607,7 +5607,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c59f9	function	fn_004c59f9	tHelpWinMgr_SFC::tFrame				vtable
 0x004c5ad6	function	fn_004c5ad6	tHelpWinMgr_SFC::tFrame	?fn_004c5ad6@tFrame@tHelpWinMgr_SFC@@QAEXPBUtRect@@@Z	claim		none
 0x004c5af7	function	fn_004c5af7	tHelpWinMgr_SFC::tFrame	?fn_004c5af7@tFrame@tHelpWinMgr_SFC@@QAEXHHH@Z	claim		none
-0x004c5b33	function	fn_004c5b33	tHelpWinMgr_SFC::tFrame				vtable
+0x004c5b33	function	fn_004c5b33	tHelpWinMgr_SFC::tFrame	?vfunction31@tFrame@tHelpWinMgr_SFC@@UAE_NPAUc_tListBox_Base_Event@@@Z	claim		vtable
 0x004c5b85	function	fn_004c5b85	Object_004c5b85	?fn_004c5b85@Object_004c5b85@@QAEPAV1@XZ	claim		none
 0x004c5b95	function	fn_004c5b95		?fn_004c5b95@@YIXPAX@Z	claim		none
 0x004c5bdd	function	fn_004c5bdd	Object_004c5b85	?fn_004c5bdd@Object_004c5b85@@QAEXXZ	claim		none

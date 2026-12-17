@@ -25,3 +25,27 @@ void tHelpWinMgr_SFC::tFrame::fn_004c5af7( int param_1, int param_2, int param_3
     rect.bottom = param_3;
     field_60->fn_004c5615( param_1, &rect );
 }
+
+// FUNCTION: STARFLEETOP 0x004c5b33
+bool tHelpWinMgr_SFC::tFrame::vfunction31( c_tListBox_Base_Event *event )
+{
+    // Types 1 to 7 are the mouse events (tObjBase::vfunction31).
+    // HYPOTHESIS: the grouping. The compare sequence tests 7 apart from 4 to 6, and the block
+    // order puts the default first.
+    switch ( event->field_00 ) {
+    default:
+        return false;
+    case 4:
+    case 5:
+    case 6:
+        return true;
+    case 7:
+        return true;
+    case 1:
+    case 2:
+    case 3:
+    case 8:
+        field_64->fn_004c55d9();
+        return true;
+    }
+}
