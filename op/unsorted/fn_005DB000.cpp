@@ -64,6 +64,26 @@ void fn_005db50b( int a1, int a2, fn_005db409_owner* a3, int a4, int a5 )
 	a3->fn_005db409( a1, a2, a4, a5 );
 }
 
+struct fn_006cc530_record;
+unsigned long fn_006cc900( fn_006cc530_record* record );
+
+// HYPOTHESIS: a wrapper whose first member is a server entry; only that member is recovered.
+// It may be the class of the argument of 0x0046062e, which calls 0x005db919 beside this.
+class fn_005db910_owner
+{
+public:
+	unsigned long fn_005db910();
+
+	fn_006cc530_record*	m_00;
+};
+
+// HYPOTHESIS: returns the entry's address.
+// FUNCTION: STARFLEETOP 0x005db910
+unsigned long fn_005db910_owner::fn_005db910()
+{
+	return fn_006cc900( m_00 );
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005dbd01_owner
 {
