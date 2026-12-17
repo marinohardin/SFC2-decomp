@@ -78,7 +78,7 @@ class	tCoopThread
 		double			fUnknown_40;
 };
 
-class	tCoopThreadPart : public tPart
+class	tCoopThreadPart : public tThreadPart
 {
 	public:
 		GenAbstractBinding( tCoopThreadPart );

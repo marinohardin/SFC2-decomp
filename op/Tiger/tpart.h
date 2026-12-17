@@ -74,6 +74,17 @@ class	tPart
 		static		tPart	**fStaticPartCachedPtrList[ kPartCachedPtrCountMax ];
 };
 
+// HYPOTHESIS: a part between tPart and tCoopThreadPart (RTTI names tThreadPart; its destructor
+// is 0x0043519c). tCoopThreadPart's constructor (0x004351f8) stores its vtable (0x00798908)
+// right after tPart's constructor and calls nothing of its own, so its constructor is inline.
+// Its virtuals are not declared yet.
+class	tThreadPart : public tPart
+{
+	public:
+		tThreadPart( void ) {}
+		virtual ~tThreadPart( void );
+};
+
 #define	GenAbstractBinding(classx)								\
 		static classx *Search_##classx ( void )					\
 		{														\

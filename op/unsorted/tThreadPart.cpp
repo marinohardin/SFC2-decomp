@@ -2,18 +2,18 @@
 
 #include "Tiger/tpart.h"
 
-// HYPOTHESIS: tThreadPart derives from tPart; only its destructor is known here.
-class tThreadPart : public tPart
-{
-	public:
-		tThreadPart();
-		virtual ~tThreadPart();
-};
+// tThreadPart is declared in Tiger/tpart.h; empty lines keep the line numbers.
 
-// MATCH-ONLY: the constructor is not a function of its own in the exe; it is needed so the compiler emits the destructor.
-tThreadPart::tThreadPart()
-{
-}
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the original's destructor body is empty; the destructor and the deleting destructor are exact with it.
 // FUNCTION: STARFLEETOP 0x004351a7

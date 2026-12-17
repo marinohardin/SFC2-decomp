@@ -9,3 +9,8 @@
 twCoopThreadPart::twCoopThreadPart( void )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x004351f8
+tCoopThreadPart::tCoopThreadPart( void )
+{
+}
