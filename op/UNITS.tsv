@@ -299,8 +299,7 @@ unsorted/tAPRSystem.cpp	0x004392a4	0x004392a4	1	class	game-release
 unsorted/tEngineGroupSystem.cpp	0x0043933f	0x00439a0b	12	class	game-release	
 unsorted/fn_00439AFA.cpp	0x00439afa	0x00439afa	1	marker	game-release	
 unsorted/tCargoSystem.cpp	0x00439bb1	0x00439bb1	1	class	game-release	
-unsorted/tHullSystem.cpp	0x00439c49	0x00439c49	1	class	game-release	
-unsorted/fn_00439CE8.cpp	0x00439ce8	0x00439ce8	1	page	game-release	
+unsorted/tHullSystem.cpp	0x00439c49	0x00439ce8	2	class	game-release	
 unsorted/tHullGroupSystem.cpp	0x00439cf3	0x00439e55	3	class	game-release	
 unsorted/fn_00439E98.cpp	0x00439e98	0x00439ff6	3	marker	game-release	
 unsorted/fn_0043A000.cpp	0x0043a03d	0x0043a0db	2	page	game-release	
