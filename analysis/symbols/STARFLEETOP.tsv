@@ -19385,11 +19385,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006cf410	function	fn_006cf410					none
 0x006cf490	function	fn_006cf490					none
 0x006cf5a0	function	fn_006cf5a0					none
-0x006cf5d0	function	fn_006cf5d0					none
+0x006cf5d0	function	fn_006cf5d0		?fn_006cf5d0@fn_006cf290_object@@QAEXPBX@Z	claim		none
 0x006cf600	function	fn_006cf600					none
 0x006cf6a0	function	fn_006cf6a0					none
 0x006cf770	function	fn_006cf770		?fn_006cf770@fn_006cf770_owner@@QAEDXZ	claim		none
-0x006cf780	function	fn_006cf780					none
+0x006cf780	function	fn_006cf780		?fn_006cf780@fn_006cf780_object@@QBE_NABV1@@Z	claim		none
 0x006cf7c0	function	fn_006cf7c0					none
 0x006cf7d0	function	fn_006cf7d0					none
 0x006cf800	function	fn_006cf800					none
