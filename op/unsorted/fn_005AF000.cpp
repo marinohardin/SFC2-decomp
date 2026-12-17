@@ -1,8 +1,10 @@
+#include <algorithm>
 #include <vector>
 #include <new>
 
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/nAsyncMapProcedures__tMoveAIs.h"
+#include "unsorted/tHexPoint.h"
 
 // HYPOTHESIS: a member of unidentified type, assigned through 0x0053e0e7.
 class fn_0053e0e7_object
@@ -257,3 +259,30 @@ fn_005afaa6_object &fn_005afaa6_object::operator=( const fn_005afaa6_object &oth
 	field_04.fn_0053e0e7( other.field_04 );
 	return *this;
 }
+
+// HYPOTHESIS: the library's sort with a predicate (<algorithm>) over points; the element is the
+// class whose copy constructor is 0x005b6973, the predicate's type is taken to be a function
+// pointer, and the three helpers are 0x005afedf, 0x005afc2d and 0x005afd17.
+typedef bool (*fn_005afac3_predicate)( const tHexPoint&, const tHexPoint& );
+
+namespace std
+{
+template<> void _Insertion_sort_1( tHexPoint* _F, tHexPoint* _L, fn_005afac3_predicate _P, tHexPoint* );
+template<> void _Sort( tHexPoint* _F, tHexPoint* _L, fn_005afac3_predicate _P, tHexPoint* );
+template<> void _Unguarded_insert( tHexPoint* _L, tHexPoint _V, fn_005afac3_predicate _P );
+
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005afac3
+template<> void _Sort_0( tHexPoint* _F, tHexPoint* _L, fn_005afac3_predicate _P, tHexPoint* )
+{
+	if (_L - _F <= _SORT_MAX)
+		_Insertion_sort(_F, _L, _P);
+	else
+	{
+		_Sort(_F, _L, _P, (tHexPoint*)0);
+		_Insertion_sort(_F, _F + _SORT_MAX, _P);
+		for (tHexPoint* _M = _F + _SORT_MAX; _M != _L; ++_M)
+			_Unguarded_insert(_M, tHexPoint(*_M), _P);
+	}
+}
+};
