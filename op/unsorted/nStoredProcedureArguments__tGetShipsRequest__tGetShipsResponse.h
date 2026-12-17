@@ -27,11 +27,12 @@ namespace nStoredProcedureArguments { class tGetShipsRequest : public nSwitch::t
 		// name.
 		class tGetShipsResponse;
 
-		// HYPOTHESIS: one of the four constructors takes no argument; the others' arguments
-		// are not recovered.
+		// HYPOTHESIS: the arguments of the constructors that take any are read from their code;
+		// their names and meanings are not recovered.
 		tGetShipsRequest();
 		tGetShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 		tGetShipsRequest( const nDatabase::tID& param_1, tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
+		tGetShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::vector<nDatabase::tID>& param_3 );
 		virtual ~tGetShipsRequest();
 
 		// Slots 1 and 2 are 0x00558c3e and 0x00558c5d, shared with tKillCharactersRequest:
