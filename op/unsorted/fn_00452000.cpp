@@ -4,6 +4,16 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/tShip.h"
 
+// FUNCTION: STARFLEETOP 0x00452637
+tOfficer& tOfficer::operator=( const tOfficer& source )
+{
+	field_0xc = source.field_0xc;
+	field_0x1c = source.field_0x1c;
+	field_0x20 = source.field_0x20;
+	field_0x24 = source.field_0x24;
+	return *this;
+}
+
 // FUNCTION: STARFLEETOP 0x0045266c
 void tOfficer::StreamOut( nDataStore::tOutput& output ) const
 {

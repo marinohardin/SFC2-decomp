@@ -58,6 +58,9 @@ public:
 	tOfficer( const tOfficer& source );
 	virtual	~tOfficer();
 
+	// 0x00452637: copies the string and the three dwords, not tStreamable's members.
+	tOfficer& operator=( const tOfficer& source );
+
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 
