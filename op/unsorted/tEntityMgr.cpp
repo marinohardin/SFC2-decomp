@@ -340,10 +340,10 @@ void tEntityMgr::mAddAstralEntity(tEntity_Astral *pNew, int index)
 // HYPOTHESIS: the object 0x005edc3b returns is the tMatchedMission record
 // (see the netcode notes); it is told about the entity 0x004249c0 maps the
 // removed one to.
-class tMatchedMission {
-public:
-    void fn_005ee5d4(tEntity *pEntity);
-};
+#include "unsorted/tMatchedMission.h"
+// The class is in unsorted/tMatchedMission.h; empty lines keep the line numbers.
+
+
 
 tMatchedMission *fn_005edc3b();
 
