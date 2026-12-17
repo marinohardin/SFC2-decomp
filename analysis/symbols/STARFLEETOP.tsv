@@ -18483,7 +18483,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069aa30	function	fn_0069aa30		?fn_0069aa30@tMyApp@@QAEX_N@Z	callers		none
 0x0069ab80	function	tDMPEvt::mGetLocalMousePos	tDMPEvt	?fn_0069ab80@@YAXPAH0HH@Z	callers		sdk
 0x0069ac10	function	fn_0069ac10		?fn_0069ac10@@YA_NXZ	claim		none
-0x0069ac30	function	fn_0069ac30		?fn_0069ac30@@YA_NXZ	callers		none
+0x0069ac30	function	fn_0069ac30		?fn_0069ac30@@YA_NXZ	claim		none
 0x0069ac50	function	fn_0069ac50		?fn_0069ac50@@YADI@Z	callers		none
 0x0069adc2	function	fn_0069adc2					none
 0x0069afc0	function	ArcTangent		?fn_0069afc0@@YAFMM@Z	callers		sdk

@@ -28,3 +28,9 @@ bool fn_0069ac10()
 {
 	return GetKeyState(VK_CONTROL) < 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0069ac30
+bool fn_0069ac30()
+{
+	return GetKeyState(VK_SHIFT) < 0;
+}
