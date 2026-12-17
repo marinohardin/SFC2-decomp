@@ -1,9 +1,11 @@
 #include "unsorted/nStoredProcedureArguments__tCreateAICharactersRequest__tCreateAICharactersResponse.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
 namespace nDataStore
 {
 tOutput& operator<<( tOutput& output, const std::vector< tAICharacterParameters >& value );
+tInput& operator>>( tInput& input, std::vector< tAICharacterParameters >& value );
 }
 
 using namespace nStoredProcedureArguments;
@@ -27,4 +29,11 @@ void tCreateAICharactersRequest::StreamOut( nDataStore::tOutput& output ) const
 {
 	tRequestWithResponse::StreamOut( output );
 	output << field_18;
+}
+
+// FUNCTION: STARFLEETOP 0x00551f26
+void tCreateAICharactersRequest::StreamIn( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+	input >> field_18;
 }

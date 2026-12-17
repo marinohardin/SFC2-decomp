@@ -10086,7 +10086,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00551ec0	function	fn_00551ec0					none
 0x00551ef4	function	fn_00551ef4		?fn_00551ef4@tCreateAICharactersRequest@nStoredProcedureArguments@@QAEXPBVtAICharacterParameters@@0@Z	claim		none
 0x00551f07	function	fn_00551f07	nStoredProcedureArguments::tCreateAICharactersRequest	?StreamOut@tCreateAICharactersRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
-0x00551f26	function	fn_00551f26	nStoredProcedureArguments::tCreateAICharactersRequest				vtable
+0x00551f26	function	fn_00551f26	nStoredProcedureArguments::tCreateAICharactersRequest	?StreamIn@tCreateAICharactersRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00551f45	function	fn_00551f45		??4?$vector@VtServCharacter@@V?$allocator@VtServCharacter@@@std@@@std@@QAEAAV01@ABV01@@Z	callers		none
 0x00552153	function	fn_00552153					none
 0x005521be	function	fn_005521be		??1?$vector@VtAICharacterParameters@@V?$allocator@VtAICharacterParameters@@@std@@@std@@QAE@XZ	add		none
@@ -10095,7 +10095,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005523ef	function	fn_005523ef					none
 0x0055264f	function	fn_0055264f					none
 0x005526a6	function	fn_005526a6		??6nDataStore@@YAAAVtOutput@0@AAV10@ABV?$vector@VtAICharacterParameters@@V?$allocator@VtAICharacterParameters@@@std@@@std@@@Z	add		none
-0x005526ff	function	fn_005526ff					none
+0x005526ff	function	fn_005526ff		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtAICharacterParameters@@V?$allocator@VtAICharacterParameters@@@std@@@std@@@Z	add		none
 0x00552793	function	fn_00552793					none
 0x005527c0	function	tAICharacterParameters::~tAICharacterParameters	tAICharacterParameters				rtti
 0x00552804	function	fn_00552804					none
