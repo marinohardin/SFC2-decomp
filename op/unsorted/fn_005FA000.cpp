@@ -105,6 +105,20 @@ void fn_005faed1(int a1, int a2, int a3, int a4, int a5, fn_005faabe_owner * a6)
 	a6->fn_005faabe(a1, a2, a3, a4, a5);
 }
 
+// HYPOTHESIS: the original passes a4 as the object of 0x005fad0d (thiscall); that callee's class is unknown, so it is called as claimed.
+// FUNCTION: STARFLEETOP 0x005faeed
+void fn_005faeed(int a1, int a2, int a3, int a4)
+{
+	fn_005fad0d(a1, a2, a3);
+}
+
+// HYPOTHESIS: the original passes a7 as the object of 0x005fad10 (thiscall); that callee's class is unknown, so it is called as claimed.
+// FUNCTION: STARFLEETOP 0x005faf03
+void fn_005faf03(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+{
+	fn_005fad10(a1, a2, a3, a4, a5, a6);
+}
+
 // HYPOTHESIS: 0x0054814e is a three-byte body the linker shares; only its symbol and two arguments are known.
 // FUNCTION: STARFLEETOP 0x005faf22
 void fn_005faf22(std::stringstream * a1, bool a2, tBattles * a3)
