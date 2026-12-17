@@ -5414,7 +5414,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c0eb7	function	tTurnRateBar::scalar_deleting_destructor	tTurnRateBar	??_GtTurnRateBar@@UAEPAXI@Z	claim		rtti
 0x004c0ed3	function	tTurnRateBar::~tTurnRateBar	tTurnRateBar	??1tTurnRateBar@@UAE@XZ	claim		claim
 0x004c0f6e	function	fn_004c0f6e		?fn_004c0f6e@@YAPAVtChargeRateBar@@XZ	claim		none
-0x004c0fa3	function	tChargeRateBar::tChargeRateBar	tChargeRateBar	??0tChargeRateBar@@QAE@XZ	callers		rtti
+0x004c0fa3	function	tChargeRateBar::tChargeRateBar	tChargeRateBar	??0tChargeRateBar@@QAE@XZ	claim		rtti
 0x004c1069	function	tChargeRateBar::scalar_deleting_destructor	tChargeRateBar	??_GtChargeRateBar@@UAEPAXI@Z	claim		rtti
 0x004c1085	function	tChargeRateBar::~tChargeRateBar	tChargeRateBar	??1tChargeRateBar@@UAE@XZ	claim		claim
 0x004c1120	function	fn_004c1120		?fn_004c1120@@YAPAVtSoundVolBar@@XZ	claim		none
