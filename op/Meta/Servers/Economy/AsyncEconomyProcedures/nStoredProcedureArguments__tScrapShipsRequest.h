@@ -22,6 +22,9 @@ namespace nStoredProcedureArguments { class tScrapShipsRequest : public nSwitch:
 		// 0x0055771c calls tRequestWithResponse's constructor without arguments and sets +0x1c to 1.
 		tScrapShipsRequest();
 		tScrapShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress );
+		// 0x0055773a returns with ret 8 and passes its second argument on to
+		// tRequestWithResponse( tSmartPtr<nSwitch::tAddress>, long ) (0x00716370).
+		tScrapShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 
 		// The destructor is the implicit one; its deleting destructor (0x0054cbd3) is a body the
 		// linker shares with other requests.
