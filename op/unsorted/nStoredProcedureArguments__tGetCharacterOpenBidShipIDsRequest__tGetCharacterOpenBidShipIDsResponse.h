@@ -15,26 +15,11 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include <vector>
 
-// One line, so tools/manifest.py qualifies the class with its namespace.
+// One line each, so tools/manifest.py qualifies the classes with their namespace.
 namespace nStoredProcedureArguments { class tGetCharacterOpenBidShipIDsRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
-		class tGetCharacterOpenBidShipIDsResponse : public nSwitch::tResponse
-		{
-		public:
-			tGetCharacterOpenBidShipIDsResponse();
-			virtual ~tGetCharacterOpenBidShipIDsResponse();
-
-			// 0x0055921a: the member at +0x10 through 0x0053d6fe; 0x00559239: tResponse's
-			// slot 2 (0x00716280), then the member through 0x0053d754.
-			virtual	void StreamOut( nDataStore::tOutput& output ) const;
-			virtual	void StreamIn( nDataStore::tInput& input );
-
-		protected:
-			// HYPOTHESIS: the ship identifiers, as tGetClientCharacterRequest declares the
-			// member it streams with 0x0053d6fe.
-			std::vector<nDatabase::tID> field_10;
-		};
+		class tGetCharacterOpenBidShipIDsResponse;
 
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
 		// not recovered.
@@ -50,6 +35,25 @@ namespace nStoredProcedureArguments { class tGetCharacterOpenBidShipIDsRequest :
 	protected:
 		// HYPOTHESIS: the character's identifier, and so the class's size.
 		nDatabase::tID field_18;
+	};
+
+}
+
+namespace nStoredProcedureArguments { class tGetCharacterOpenBidShipIDsRequest::tGetCharacterOpenBidShipIDsResponse : public nSwitch::tResponse
+	{
+	public:
+		tGetCharacterOpenBidShipIDsResponse();
+		virtual ~tGetCharacterOpenBidShipIDsResponse();
+
+		// 0x0055921a: the member at +0x10 through 0x0053d6fe; 0x00559239: tResponse's
+		// slot 2 (0x00716280), then the member through 0x0053d754.
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+	protected:
+		// HYPOTHESIS: the ship identifiers, as tGetClientCharacterRequest declares the
+		// member it streams with 0x0053d6fe.
+		std::vector<nDatabase::tID> field_10;
 	};
 
 }

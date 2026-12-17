@@ -10442,8 +10442,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055919d	function	nStoredProcedureArguments::tKillShipsRequest::tKillShipsResponse::tKillShipsResponse	nStoredProcedureArguments::tKillShipsRequest::tKillShipsResponse				rtti
 0x005591c9	function	nStoredProcedureArguments::tKillShipsRequest::tKillShipsResponse::scalar_deleting_destructor	nStoredProcedureArguments::tKillShipsRequest::tKillShipsResponse				fid
 0x005591e5	function	nStoredProcedureArguments::tKillShipsRequest::tKillShipsResponse::~tKillShipsResponse	nStoredProcedureArguments::tKillShipsRequest::tKillShipsResponse				fid
-0x0055921a	function	fn_0055921a	nStoredProcedureArguments::tGetCharacterOpenBidShipIDsRequest::tGetCharacterOpenBidShipIDsResponse				vtable
-0x00559239	function	fn_00559239	nStoredProcedureArguments::tGetCharacterOpenBidShipIDsRequest::tGetCharacterOpenBidShipIDsResponse				vtable
+0x0055921a	function	fn_0055921a	nStoredProcedureArguments::tGetCharacterOpenBidShipIDsRequest::tGetCharacterOpenBidShipIDsResponse	?StreamOut@tGetCharacterOpenBidShipIDsResponse@tGetCharacterOpenBidShipIDsRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
+0x00559239	function	fn_00559239	nStoredProcedureArguments::tGetCharacterOpenBidShipIDsRequest::tGetCharacterOpenBidShipIDsResponse	?StreamIn@tGetCharacterOpenBidShipIDsResponse@tGetCharacterOpenBidShipIDsRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x00559258	function	nStoredProcedureArguments::tKillShipsRequest::tKillShipsRequest	nStoredProcedureArguments::tKillShipsRequest				rtti
 0x005592a2	function	nStoredProcedureArguments::tKillShipsRequest::scalar_deleting_destructor	nStoredProcedureArguments::tKillShipsRequest				rtti
 0x005592be	function	nStoredProcedureArguments::tKillShipsRequest::~tKillShipsRequest	nStoredProcedureArguments::tKillShipsRequest				rtti
