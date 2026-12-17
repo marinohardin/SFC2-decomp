@@ -2077,7 +2077,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00438877	function	fn_00438877	tCloakSystem	?vfunction23@tCloakSystem@@UAEIHIH@Z	claim		none
 0x0043894d	function	fn_0043894d	tCloakSystem	?vfunction72@tCloakSystem@@UAEMXZ	claim		none
 0x00438974	function	fn_00438974	tCloakSystem	?vfunction76@tCloakSystem@@UAEMMH@Z	claim		none
-0x004389ec	function	tDamageControlSystem::tDamageControlSystem	tDamageControlSystem				rtti
+0x004389ec	function	tDamageControlSystem::tDamageControlSystem	tDamageControlSystem	??0tDamageControlSystem@@QAE@HHPAHH@Z	claim		rtti
 0x00438a95	function	tInternalRepairSystem::tInternalRepairSystem	tInternalRepairSystem				rtti
 0x00438b2a	function	tDamageControlGroupSystem::tDamageControlGroupSystem	tDamageControlGroupSystem				rtti
 0x00438c32	function	fn_00438c32	tIndividualShipSystem	?vfunction23@tIndividualShipSystem@@UAEIHIH@Z	claim		none
