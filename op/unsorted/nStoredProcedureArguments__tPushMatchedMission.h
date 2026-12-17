@@ -12,6 +12,7 @@
 #include "Common/SmartPtr.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/tAddressMgr.h"
+#include "unsorted/tMatchedMission.h"
 
 namespace nStoredProcedureArguments { class tPushMatchedMission : public nSwitch::tRequestWithResponse
 	{
@@ -24,12 +25,12 @@ namespace nStoredProcedureArguments { class tPushMatchedMission : public nSwitch
 		virtual ~tPushMatchedMission();
 
 		// Slot 2 (0x00551138), the StreamIn slot that nSwitch::tRequestWithResponse still calls
-		// vfunction3: it streams the member at +0x18 in through the tStreamable operator>>, then,
-		// at object version 1, the long at +0x14c, which version 0 sets to 30000.
+		// vfunction3: it streams m_18 in through the tStreamable operator>>, then, at object
+		// version 1, the long at +0x14c, which version 0 sets to 30000.
 		virtual void vfunction3( nDataStore::tInput& input );
 
-		// HYPOTHESIS: a tStreamable of a class not recovered yet (0x00551138 only).
-		int8u field_18[0x14c - 0x18];
+		// HYPOTHESIS: a tMatchedMission, from its size alone.
+		tMatchedMission m_18;
 		long field_14c;
 	};
 };

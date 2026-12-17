@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tMovementArrow.cpp
-// Functions: 0x005eac1a to 0x005ead53, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <string>
+
+#include "unsorted/tMetaMapControl.h"
+
+void fn_004d3306( long arg1 );
+
+// Defined in unsorted/fn_005EA000.cpp.
+extern std::string g_00c391e8;
+
+// FUNCTION: STARFLEETOP 0x005eac1a
+// FUNCTION: STARFLEETOP 0x005ead53
+tMovementArrow::~tMovementArrow()
+{
+	fn_004d3306( (long) g_00c391e8.c_str() );
+	delete field_54;
+	field_54 = 0;
+}

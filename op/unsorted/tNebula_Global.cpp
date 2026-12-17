@@ -6,11 +6,10 @@
 #include "unsorted/tNebula_Global.h"
 
 
-// The deleting destructor (0x005088f7) is not claimed: the original inlines this destructor
-// into it, while this out-of-class definition is called from it.
-// HYPOTHESIS: the original defined the destructor inline; the unit that emitted the class's
-// vtable is not known.
+// HYPOTHESIS: the original defined the destructor inline and inlined it into the deleting
+// destructor (0x005088f7); this unit does not emit the class's vtable, so here it is called.
 
+// FUNCTION: STARFLEETOP 0x005088f7
 // FUNCTION: STARFLEETOP 0x00508a2f
 tNebula_Global::~tNebula_Global()
 {

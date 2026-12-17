@@ -1,6 +1,24 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tPushMatchedMission.cpp
-// Functions: 0x00551023 to 0x00551138, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	nStoredProcedureArguments__tPushMatchedMission.cpp
+//
+//	Original file unknown.
+//
+#include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/nStoredProcedureArguments__tPushMatchedMission.h"
+
+// FUNCTION: STARFLEETOP 0x00551138
+void nStoredProcedureArguments::tPushMatchedMission::vfunction3( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+
+	switch( fObjectVersion )
+	{
+	case 0:
+		input >> m_18;
+		field_14c = 30000;
+		break;
+
+	case 1:
+		input >> m_18 >> field_14c;
+		break;
+	}
+}

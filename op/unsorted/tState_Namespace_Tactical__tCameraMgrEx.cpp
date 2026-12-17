@@ -9,6 +9,25 @@ extern double g_00918a80;
 namespace tState_Namespace_Tactical
 {
 
+// HYPOTHESIS: the class of 0x004af1c3 is not named by the exe or the SDK; it holds two points at
+// +0 and +0xc, and 0x004af1f4, called on it after they are set, is another of its members.
+class fn_004af1c3_Object
+{
+public:
+	void fn_004af1c3( const tPoint3 &arg1, const tPoint3 &arg2 );
+	void fn_004af1f4();
+	tPoint3 field_00;
+	tPoint3 field_0c;
+};
+
+// FUNCTION: STARFLEETOP 0x004af1c3
+void fn_004af1c3_Object::fn_004af1c3( const tPoint3 &arg1, const tPoint3 &arg2 )
+{
+	field_00 = arg1;
+	field_0c = arg2;
+	fn_004af1f4();
+}
+
 // FUNCTION: STARFLEETOP 0x004af2f0
 void tCameraMgrEx::vfunction2( int arg1 )
 {

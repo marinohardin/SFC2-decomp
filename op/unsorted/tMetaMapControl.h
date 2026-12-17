@@ -8,6 +8,8 @@
 #include "unsorted/tMetaMapHex.h"
 #include "unsorted/fn_005717f7_vector.h"
 #include "Common/Database/DatabaseID.h"
+#include "Common/Database/DatabaseObjectUpdate.h"
+#include "Common/Object.h"
 
 class tCompassRose;
 class fn_005eb3c5_class;
@@ -20,6 +22,10 @@ struct c_tListBox_Base_Event;
 class tMetaMapSprite
 {
 public:
+	tMetaMapSprite();
+	// HYPOTHESIS: 0x005e46ee, the constructor the record classes pass their tID on to; the types
+	// follow tMetaMapNormalHex's constructor.
+	tMetaMapSprite( nDatabase::tID id, int type, const tHexPoint &position, const tPoint &point, const tPoint &offset );
 	// HYPOTHESIS: 0x005e3935 calls vtable slot 0 on an entry with the control's +0x1c8 and uses
 	// the answer as an index.
 	virtual int vfunction0( int param_1 );
@@ -94,6 +100,8 @@ inline tMetaMapNormalHex::~tMetaMapNormalHex()
 class tMetaMapNormalIcon : public tMetaMapSprite
 {
 public:
+	// HYPOTHESIS: the parameter names; the first is the flag word, the rest go to the base.
+	tMetaMapNormalIcon( int flags, nDatabase::tID id, int type, const tHexPoint &position, const tPoint &point, const tPoint &offset );
 	int field_4c;
 	// HYPOTHESIS: 0x005e32d7 and its siblings pass this on as the colour.
 	int field_50;
@@ -133,7 +141,16 @@ public:
 	// 0x005e4089 makes one from the hex pair it fills.
 	tMovementArrow( const fn_005eb3c5_class &pair );
 
-	unsigned char field_4[ 0x6c - 0x4 ];
+	// HYPOTHESIS: the element type follows the destructor the exe's destructor calls (0x0054d244),
+	// which may be a folded copy of another vector's.
+	std::vector<nDatabase::tDatabaseObjectUpdate> field_4;
+	unsigned char field_14[ 0x18 - 0x14 ];
+	tHexPoint field_18;
+	tHexPoint field_2c;
+	unsigned char field_40[ 0x54 - 0x40 ];
+	// HYPOTHESIS: the class is not known; the destructor deletes it through vtable slot 0.
+	tObject *field_54;
+	unsigned char field_58[ 0x6c - 0x58 ];
 };
 
 typedef char tMovementArrow_size_is_0x6c[ sizeof( tMovementArrow ) == 0x6c ? 1 : -1 ];
