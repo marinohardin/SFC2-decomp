@@ -639,12 +639,12 @@ void tPhysicalEntity::vfunction39(int aID)
 
 
 
-// HYPOTHESIS: the code at 0x00413dd6 (its exception-frame setup and body) is rebuilt as
-// tPhysicalEntity::~tPhysicalEntity, which claims 0x00413dd6. This empty definition is not the original; it stays
-// until that code moves here, because a caller or a vtable needs it.
-tEntity_Weapon::~tEntity_Weapon()
-{
-}
+
+
+
+
+
+
 // HYPOTHESIS: the body after the frame setup at 0x00413dd6: disposes of the objects at 0x88
 // and 0x8c, then frees the threat IDs (0x180, archived as "fNumberOfThreats" and
 // "fMaxNumberOfThreats" at 0x184 and 0x188) and the IDs tractored (0x100, 0x10c, 0x114).

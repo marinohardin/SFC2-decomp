@@ -16,7 +16,6 @@ class tEntity_Weapon : public tPhysicalEntity
 {
 public:
 	tEntity_Weapon();
-	~tEntity_Weapon();
 
 	virtual void vfunction5();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
@@ -26,16 +25,20 @@ public:
 	virtual float vfunction65();
 	// HYPOTHESIS: takes one stack argument and returns a short; this class returns 0.
 	virtual short vfunction66( char aValue );
-	// HYPOTHESIS: takes at least eight stack arguments (0x0041c271 reads up to +0x24 of its
-	// frame) and stores two of them at +0x1c and +0x28.
-	virtual void vfunction67();
+	// HYPOTHESIS: 0x0041c271 takes eight stack arguments (it reads up to +0x24 of its frame) and
+	// stores two of them at +0x1c and +0x28; 0x0041dccf calls it directly with these types and
+	// returns its char result.
+	virtual char vfunction67( int, int, int, int, char, int *, char, float );
 	// HYPOTHESIS: returns the ID at +0x1c4.
 	virtual tID vfunction68();
 	// HYPOTHESIS: returns the 4-byte member at +0x1f0.
 	virtual int vfunction69();
 
 	// The constructor sets bit 0 of the properties at +0x20 and bit 2 of the flags at +0x18.
-	char field_0x1bc[0x8];
+	char field_0x1bc[0x4];
+	// The mode: 0x0041ddbd tests it against 1, 2, 4 and 0.
+	char field_0x1c0;
+	char field_0x1c1[0x3];
 	// HYPOTHESIS: an ID; the constructor sets it to -1, and slot 67 returns it.
 	tID field_0x1c4;
 	char field_0x1c8[0x10];
