@@ -1,4 +1,21 @@
 #include "unsorted/tAIPlasmaOfficer.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tShipSystems.h"
+#include "Source/entity/entity_physical.h"
+
+extern tEntityMgr g_008e1060;
+
+// FUNCTION: STARFLEETOP 0x00513712
+void tAIPlasmaOfficer::vfunction2_for_tAIOfficer(int *param_1, int param_2)
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+	tPhysicalEntity *target = (tPhysicalEntity *)g_008e1060.fn_0042496f(fShipID);
+	if (ship && !((tShipSystems *)ship->field_0xad4)->vfunction143() && target && target->vfunction59() <= -1)
+	{
+		float power = fn_00524109();
+		vfunction3_for_tPriorityPowerRequest(param_1, param_2, power);
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00513782
 void tAIPlasmaOfficer::vfunction12(int *param_1, int param_2)
