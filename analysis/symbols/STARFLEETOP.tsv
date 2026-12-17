@@ -13022,15 +13022,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005bd0a6	function	fn_005bd0a6					none
 0x005bd1f0	function	fn_005bd1f0					none
 0x005bd22b	function	fn_005bd22b					none
-0x005bd25d	function	fn_005bd25d					none
-0x005bd28c	function	fn_005bd28c					none
+0x005bd25d	function	fn_005bd25d		??1?$tSingleAccessWrapper@V?$vector@VtChatChannel@@V?$allocator@VtChatChannel@@@std@@@std@@@@QAE@XZ	claim		none
+0x005bd28c	function	fn_005bd28c		?Delete@?$tSingleAccessWrapper@V?$vector@VtChatChannel@@V?$allocator@VtChatChannel@@@std@@@std@@@@QAEXXZ	claim		none
 0x005bd2bd	function	fn_005bd2bd					none
 0x005bd2ea	function	fn_005bd2ea					none
 0x005bd317	function	fn_005bd317					none
 0x005bd32e	function	fn_005bd32e					none
 0x005bd366	function	nDatabase::tID::tID	nDatabase::tID				rtti
 0x005bd3b9	function	fn_005bd3b9					none
-0x005bd3db	function	fn_005bd3db					none
+0x005bd3db	function	fn_005bd3db		??1?$vector@VtChatChannel@@V?$allocator@VtChatChannel@@@std@@@std@@QAE@XZ	add		none
 0x005bd410	function	fn_005bd410					none
 0x005bd4c4	function	fn_005bd4c4					none
 0x005bd4d0	function	fn_005bd4d0					none
