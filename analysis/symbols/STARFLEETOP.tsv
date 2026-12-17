@@ -19165,14 +19165,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006c2a20	function	fn_006c2a20					none
 0x006c2ac0	function	fn_006c2ac0					none
 0x006c2b20	function	fn_006c2b20					none
-0x006c2b60	function	fn_006c2b60					none
+0x006c2b60	function	fn_006c2b60		?fn_006c2b60@@YAXPAPAD@Z	claim		none
 0x006c2b70	function	fn_006c2b70					none
 0x006c2c50	function	fn_006c2c50					none
-0x006c2d30	function	fn_006c2d30					none
-0x006c2d50	function	fn_006c2d50					none
-0x006c2dd0	function	fn_006c2dd0					none
+0x006c2d30	function	fn_006c2d30		?fn_006c2d30@@YAXPAH@Z	claim		none
+0x006c2d50	function	fn_006c2d50		?fn_006c2d50@@YAXPAH@Z	add		none
+0x006c2dd0	function	fn_006c2dd0		?fn_006c2dd0@@YAXPAHH@Z	claim		none
 0x006c2e00	function	fn_006c2e00					none
-0x006c2f60	function	fn_006c2f60					none
+0x006c2f60	function	fn_006c2f60		?fn_006c2f60@@YAXPAH@Z	add		none
 0x006c2fe0	function	fn_006c2fe0					none
 0x006c3040	function	fn_006c3040					none
 0x006c30f0	function	fn_006c30f0					none
