@@ -5578,7 +5578,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c5091	function	fn_004c5091	tHelpMgr_SFC	?fn_004c5091@tHelpMgr_SFC@@UAEXE@Z	claim		vtable
 0x004c50b0	function	fn_004c50b0	tHelpMgr_SFC	?fn_004c50b0@tHelpMgr_SFC@@UAEXHHH@Z	claim		vtable
 0x004c50cf	function	fn_004c50cf	tHelpMgr_SFC				vtable
-0x004c51d6	function	fn_004c51d6					none
+0x004c51d6	function	fn_004c51d6		?fn_004c51d6@tHelpMgr_SFC@@QAEPAXXZ	claim		none
 0x004c51fb	function	fn_004c51fb	tHelpMgr_SFC	?fn_004c51fb@tHelpMgr_SFC@@UAEXPBD@Z	claim		vtable
 0x004c525d	function	fn_004c525d					none
 0x004c5267	function	fn_004c5267					none

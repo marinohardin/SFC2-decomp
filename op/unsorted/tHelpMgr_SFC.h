@@ -32,8 +32,12 @@ public:
 	virtual void fn_004c50b0( int, int, int );				// slot 12
 	virtual void fn_004c51fb( const char * );				// slot 13
 
+	void *fn_004c51d6( void );
+
 	unsigned char m04;
-	char m05[0xb];
+	char m05[3];
+	int m08;												// HYPOTHESIS: type; from 0x004c51d6 only
+	int m0c;												// HYPOTHESIS: type; from 0x004c51d6 only
 	unsigned long m10;										// HYPOTHESIS: type; a timeGetTime value
 	int m14;												// HYPOTHESIS: type
 	int m18;												// HYPOTHESIS: type

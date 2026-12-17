@@ -34,11 +34,14 @@ extern "C" __declspec( dllimport ) unsigned long __stdcall timeGetTime( void );
 
 extern fn_00925370_Object *g_p00925370;
 extern fn_00925498_Object *g_p00925498;
-
-// The class is in unsorted/tHelpMgr_SFC.h; empty lines keep the line numbers.
-
-
-
+// HYPOTHESIS: the object at 0x00c690d0; 0x0067d660 returns the next object for two ids.
+class fn_0067d660_Object
+{
+public:
+	fn_0067d660_Object *fn_0067d660( int, int );
+};
+extern fn_0067d660_Object *g_00c690d0;
+// The class is in unsorted/tHelpMgr_SFC.h.
 
 
 
@@ -122,6 +125,16 @@ void tHelpMgr_SFC::fn_004c50b0( int a, int b, int c )
 {
 	fn_004c5049();
 	g_p00925370->vfunction6( a, b, c );
+}
+
+// HYPOTHESIS: a tHelpMgr_SFC member by its place in the unit; the symbol table gives no class.
+// FUNCTION: STARFLEETOP 0x004c51d6
+void *tHelpMgr_SFC::fn_004c51d6( void )
+{
+	fn_0067d660_Object *last = 0;
+	for ( fn_0067d660_Object *p = g_00c690d0; p != 0; p = p->fn_0067d660( m08, m0c ) )
+		last = p;
+	return last;
 }
 
 // FUNCTION: STARFLEETOP 0x004c51fb
