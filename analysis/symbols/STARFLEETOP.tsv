@@ -15577,9 +15577,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00609dcb	function	fn_00609dcb					none
 0x00609e57	function	fn_00609e57					none
 0x00609ea3	function	fn_00609ea3		?fn_00609ea3@@YAXXZ	claim		none
-0x00609ecc	function	fn_00609ecc					none
+0x00609ecc	function	fn_00609ecc		?fn_00609ecc@tPanelMgr@@QAEXXZ	claim		none
 0x00609ed4	thunk	fn_00609ed4					none
-0x00609ed9	function	fn_00609ed9					none
+0x00609ed9	function	fn_00609ed9		?fn_00609ed9@tPanelMgr@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
 0x00609ef7	function	fn_00609ef7					none
 0x00609f3f	function	fn_00609f3f					none
 0x0060a077	function	fn_0060a077					none

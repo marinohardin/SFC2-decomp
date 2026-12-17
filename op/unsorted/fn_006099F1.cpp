@@ -39,3 +39,16 @@ void fn_00609ea3()
 	msg.id = 0x10035;
 	fn_0046aa2b(&msg);
 }
+
+// FUNCTION: STARFLEETOP 0x00609ecc
+void tPanelMgr::fn_00609ecc()
+{
+	m_0x218 = -1;
+}
+
+// FUNCTION: STARFLEETOP 0x00609ed9
+void tPanelMgr::fn_00609ed9(const std::string &name)
+{
+	fn_00469d7b(name);
+	fn_00469e0c("VesselLibrary");
+}
