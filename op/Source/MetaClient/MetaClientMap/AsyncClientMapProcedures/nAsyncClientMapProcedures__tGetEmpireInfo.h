@@ -16,6 +16,7 @@ class nAsyncClientMapProcedures::tGetEmpireInfo : public nSwitch::tAsyncProcedur
 	public:
 		// The parameter name is from the validate( relay ) text; its type is not known.
 		tGetEmpireInfo( void* relay );
+		virtual ~tGetEmpireInfo();
 
 		void fn_005df816( const nDataStore::tBuffer* buffer );
 		void fn_005df925( const nDataStore::tBuffer* buffer );

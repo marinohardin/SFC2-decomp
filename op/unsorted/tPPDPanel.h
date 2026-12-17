@@ -10,11 +10,10 @@
 // Size 12 (RTTI class recovery): tArea6Panel's, no member of its own. Slot 0 is the deleting
 // destructor the linker shares with tMultiPhaserAPanel (0x0049370a); slot 5 keeps tArea6Panel's
 // empty body.
-// HYPOTHESIS: the constructor (0x00490100) takes the weapon, as the other area 6 panels' do;
-// its arguments are not recovered, so it is not declared yet.
 class tPPDPanel : public tArea6Panel
 {
 public:
+	tPPDPanel( tBaseWeapon *weapon );					// 0x00490100
 	virtual void vfunction5( int *p );					// slot 4, 0x00490194
 	// Slot 6 (0x0049152a): the A6_Photon_Gauge items for the weapon's mode (its slot at +0x19c).
 	virtual void vfunction7();

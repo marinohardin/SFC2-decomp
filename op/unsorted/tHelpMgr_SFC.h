@@ -12,7 +12,7 @@
 // function the linker shares with other classes (tNebula_GlobalExt's slot 3): it returns the
 // byte at +4.
 // HYPOTHESIS: the members between are not recovered; +0x20 and +0x8c from 0x004c4fbb only, +4
-// from 0x00508f68 only.
+// from 0x00508f68 only, +0x1c from 0x004c5040 only.
 class tHelpMgr_SFC : public tHelpMgr_Base
 {
 public:
@@ -32,7 +32,8 @@ public:
 	virtual void fn_004c51fb( const char * );				// slot 13
 
 	unsigned char m04;
-	char m05[0x1b];
+	char m05[0x17];
+	int m1c;												// HYPOTHESIS: type; tested against 0
 	tStrMgrCore m20;
 	char m_pad[0x8c - 0x20 - sizeof( tStrMgrCore )];
 	unsigned char m8c;

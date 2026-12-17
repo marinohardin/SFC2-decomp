@@ -18,8 +18,8 @@ void tCharacterScore::StreamIn( nDataStore::tInput& input )
 	input >> m_0c >> m_10;
 }
 
-// The copy constructor 0x0053e53d (not yet scored); defining it here emits the vtable and with
-// it the implicit destructor below.
+// Defining the copy constructor here emits the vtable and with it the implicit destructor below.
+// FUNCTION: STARFLEETOP 0x0053e53d
 tCharacterScore::tCharacterScore( const tCharacterScore& other )
 	: nDataStore::tStreamable( other ),
 	  m_0c( other.m_0c ),

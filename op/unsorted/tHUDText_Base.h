@@ -8,16 +8,17 @@
 #ifndef tHUDText_Base_h
 #define tHUDText_Base_h 1
 
+class tGLSurface;
+
 class tHUDText_Base
 {
 public:
 	virtual ~tHUDText_Base();							// slot 0, 0x0050a3a9
 	// The names and signatures are tHUDText_SFC's overrides (vtable 0x007aadf4).
 	virtual void vfunction2() = 0;						// slot 1
-	// HYPOTHESIS: slots 2 to 4 only hold their places; their signatures are not yet known.
-	virtual void vfunction3() = 0;						// slot 2
-	virtual void vfunction4() = 0;						// slot 3
-	virtual void vfunction5() = 0;						// slot 4
+	virtual void vfunction3( char *param_1, long param_2 ) = 0;						// slot 2
+	virtual void vfunction4( short *param_1, long param_2 ) = 0;						// slot 3
+	virtual void vfunction5( tGLSurface *surface ) = 0;	// slot 4
 	virtual void vfunction6( long param_1, long param_2, long param_3, long param_4 ) = 0;	// slot 5
 };
 // The destructor touches the vtable pointer only.

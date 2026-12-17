@@ -22,4 +22,41 @@ void tCamera_ReverseOverTheShoulder::vfunction2()
 	field_10 = 0.0f;
 }
 
+// FUNCTION: STARFLEETOP 0x004aef09
+void tCamera_ReverseOverTheShoulder::vfunction5( float arg1 )
+{
+	float angle = field_04 + arg1;
+	if ( arg1 > 0.0f )
+	{
+		float limit = (float)( gObject_007a13a8 * kPi * 86.0 );
+		if ( angle > limit )
+			angle = limit;
+	}
+	else if ( arg1 < 0.0f )
+	{
+		float limit = (float)( gObject_007a13a8 * kPi * 75.0 );
+		if ( angle < limit )
+			angle = limit;
+	}
+	field_04 = angle;
+}
+
+// FUNCTION: STARFLEETOP 0x004aef7b
+void tCamera_ReverseOverTheShoulder::vfunction6( float arg1 )
+{
+	float delta = arg1 * 0.1f;
+	float distance = field_08 + delta;
+	if ( delta > 0.0f )
+	{
+		if ( distance > 1000.0f )
+			distance = 1000.0f;
+	}
+	else if ( delta < 0.0f )
+	{
+		if ( distance < 1.0f )
+			distance = 1.0f;
+	}
+	field_08 = distance;
+}
+
 }	// namespace tState_Namespace_Tactical

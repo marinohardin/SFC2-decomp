@@ -86,7 +86,12 @@ public:
 	// HYPOTHESIS: sets the flag when a result is ready; returns nonzero on success.
 	int fn_00432cce( bool *ready, int n );
 	void fn_0043290e( const tString &s );	// HYPOTHESIS: the string is passed by reference
+	// HYPOTHESIS: each sets its own flag and then field_8D04; names are unknown.
+	void fn_0043452d();
+	void fn_0043453c();
+	bool fn_00434568();
 	bool fn_0043456f();	// HYPOTHESIS: returns a flag (tested in al)
+	bool fn_00434576();	// HYPOTHESIS: returns a flag
 	tString &fn_0043457d();	// HYPOTHESIS: returns a string compared with ""
 	int fn_00431c7f();	// HYPOTHESIS: 0x0047685b tests the result against zero
 	int fn_00431c79();	// HYPOTHESIS: 0x0047685b passes the result as the player number
@@ -117,9 +122,9 @@ public:
 	float field_8CEC;
 	fn_005717f7_vector field_8CF0;	// HYPOTHESIS: a vector of pointers: destroyed through 0x00571a7a
 	c_tNetControl_8D00 *field_8D00;
-	unsigned char field_8D04;
-	unsigned char field_8D05;
-	unsigned char field_8D06;
+	bool field_8D04;
+	bool field_8D05;
+	bool field_8D06;
 	tString field_8D08;
 	unsigned char field_8D30;
 	double field_8D38;

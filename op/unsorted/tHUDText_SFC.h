@@ -4,6 +4,8 @@
 #include "unsorted/tHUDText_Base.h"
 #include "unsorted/tBitmapFontEx.h"
 
+class tGLSurface;
+
 namespace tState_Namespace_HUDText
 {
 
@@ -16,14 +18,19 @@ public:
     tHUDText_SFC();
     virtual ~tHUDText_SFC();
     virtual void vfunction2();
-    // HYPOTHESIS: slots 3 to 5 only hold their places; their signatures are not yet known.
-    virtual void vfunction3();
-    virtual void vfunction4();
-    virtual void vfunction5();
+    virtual void vfunction3(char* param_1, long param_2);
+    virtual void vfunction4(short* param_1, long param_2);
+    virtual void vfunction5(tGLSurface* surface);
     virtual void vfunction6(long param_1, long param_2, long param_3, long param_4);
-    // HYPOTHESIS: a member of this class; the symbol table gives 0x0050b4d9 no class, but
-    // 0x0050b3c8 passes it this.
+    // HYPOTHESIS: members of this class; the symbol table gives 0x0050a3cd, 0x0050a4d2 and
+    // 0x0050b4d9 no class, but 0x0050a419 and 0x0050b3c8 pass them this. 0x0050a4d2 draws
+    // one line: slot 5 hands it the surface, +0xc, the line's top and the line.
+    bool fn_0050a3cd();
+    void fn_0050a4d2(tGLSurface* surface, long x, long y, long* line);
     void fn_0050b4d9();
+    // HYPOTHESIS: a member; slot 3 passes it this, the length, a new copy of its text and its
+    // second argument.
+    void fn_0050a552(long length, short* text, long param_3);
 
     long field_4;
     long field_8;
@@ -31,7 +38,10 @@ public:
     long field_10;
     long field_14;
     long field_18;
-    char field_1c[0x0c];
+    // Slot 5 stores the locked surface's pixel format +0x38, pitch and bits here.
+    unsigned long field_1c;
+    long field_20;
+    void* field_24;
     char field_28;
     // HYPOTHESIS: the font, as tScrollText_SFC::field_40: the destructor gives it up through
     // its slot 10 (+0x28) when it is set.

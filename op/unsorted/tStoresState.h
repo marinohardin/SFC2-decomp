@@ -83,15 +83,21 @@ public:
 	// MATCH-ONLY: packed to 4 so the doubles do not raise tSupplyDockShipInfo's alignment, which
 	// would move its members after the vtable pointer.
 #pragma pack( push, 4 )
-	class tItemRates
+	class tItemRates : public nDataStore::tStreamable
 	{
 	public:
+		// 0x0045120b calls tStreamable's constructor and stores its own vtable (0x0079e10c).
+		tItemRates();
 		tItemRates( long arg1 );
 		~tItemRates();
+		// HYPOTHESIS: slots 1 and 2 are the stream functions; slot 2 is 0x0045133a, which keeps
+		// the name vfunction3 below.
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void StreamIn( nDataStore::tInput& input );
 		void vfunction3( nDataStore::tInput& input );
 
-		// vtable at +0; what lies between it and +0x10 is not known.
-		char m00[0x10];
+		// Padding up to the doubles at +0x10.
+		char m0c[4];
 		double m10[4];
 		double m30[3];
 		// HYPOTHESIS: the element type; 0x0045133a reads the vector through 0x004527ed, and the

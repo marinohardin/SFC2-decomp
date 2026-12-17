@@ -1,6 +1,24 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tDisconnectAuthenticatedClient.cpp
-// Functions: 0x0055f6c0 to 0x0055f7c4, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	nStoredProcedureArguments__tDisconnectAuthenticatedClient.cpp: the arguments of the
+//	DisconnectAuthenticatedClient stored procedure.
+// Evidence:  class (RTTI; original file unknown)
+
+// MATCH-ONLY: the original calls the out-of-line copies of both string operators
+// (0x0042a116, 0x0042a397), so their inline definitions are left out here.
+#define DATASTORE_OUT_OF_LINE_WRITE
+#define DATASTORE_OUT_OF_LINE_READ_STRING
+
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/nStoredProcedureArguments__tDisconnectAuthenticatedClient.h"
+
+// FUNCTION: STARFLEETOP 0x0055f7b4
+void nStoredProcedureArguments::tDisconnectAuthenticatedClient::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << field_0c;
+}
+
+// FUNCTION: STARFLEETOP 0x0055f7c4
+void nStoredProcedureArguments::tDisconnectAuthenticatedClient::StreamIn( nDataStore::tInput& input )
+{
+	input >> field_0c;
+}
