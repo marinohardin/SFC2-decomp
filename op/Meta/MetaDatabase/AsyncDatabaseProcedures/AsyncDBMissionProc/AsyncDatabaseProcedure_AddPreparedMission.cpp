@@ -6,7 +6,7 @@
 #include "unsorted/nAsyncDatabaseProcedure__tAsyncDatabase.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "Switch/Switch.h"
-
+using namespace nAsyncDatabaseProcedure;
 // The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
 // units that instantiate them.
 template< typename tnResult >
@@ -18,7 +18,7 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberClass( pMemberClass ),
 	fpMemberFunction( pMemberFunction )
 {}
-using namespace nAsyncDatabaseProcedure;	// the claim below is tAddPreparedMissionRequest's implicit destructor, claimed by its symbol (no body)
+// tAddPreparedMissionRequest's implicit destructor, which the compiler emits in this unit: a claim by symbol, with no body (harness/SRC_LAYOUT.md, "Claiming a function").
 // FUNCTION: STARFLEETOP 0x0054f8c8 ??1tAddPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x005671b6
