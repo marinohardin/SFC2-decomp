@@ -39,7 +39,7 @@ public:
 	// The mode: 0x0041ddbd tests it against 1, 2, 4 and 0.
 	char field_0x1c0;
 	char field_0x1c1[0x3];
-	// HYPOTHESIS: an ID; the constructor sets it to -1, and slot 67 returns it.
+	// HYPOTHESIS: an ID; the constructor sets it to -1, and slot 67 (vfunction68 above) returns it.
 	tID field_0x1c4;
 	char field_0x1c8[0x10];
 	int field_0x1d8;
