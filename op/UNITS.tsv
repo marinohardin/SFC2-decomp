@@ -704,12 +704,8 @@ unsorted/tState_Namespace_Tactical__tCamera_TopDownAutoZoom.cpp	0x004ae067	0x004
 unsorted/fn_004AE000.cpp	0x004ae497	0x004ae497	1	page	game-release	
 unsorted/tState_Namespace_Tactical__tCamera_OverTheShoulder.cpp	0x004ae577	0x004aeb67	4	class	game-release	
 unsorted/tState_Namespace_Tactical__tCamera_ReverseOverTheShoulder.cpp	0x004aebc0	0x004aef7b	4	class	game-release	
-unsorted/fn_004AEFD4.cpp	0x004aefd4	0x004aefd4	1	page	game-release	
-unsorted/fn_004AF000.cpp	0x004af1bc	0x004af27f	5	page	game-release	
-unsorted/tState_Namespace_Tactical__tCamera_TopDownOrthographic.cpp	0x004af2b1	0x004af2b1	1	class	game-release	
-unsorted/fn_004AF2CD.cpp	0x004af2cd	0x004af2cd	1	page	game-release	
-unsorted/tState_Namespace_Tactical__tCameraMgrEx.cpp	0x004af2d4	0x004af6f4	17	class	game-release	
-unsorted/fn_004AF706.cpp	0x004af706	0x004aff50	19	page	game-release	
+unsorted/tState_Namespace_Tactical__tCameraMgrEx.cpp	0x004aefd4	0x004af6f4	25	class	game-release	
+unsorted/fn_004AF000.cpp	0x004af706	0x004aff50	19	page	game-release	
 unsorted/fn_004B0000.cpp	0x004b0016	0x004b05f8	7	marker	game-release	
 unsorted/fn_004B09A2.cpp	0x004b09a2	0x004b09f9	4	marker	game-release	
 unsorted/tHud3D.cpp	0x004b0a15	0x004b0a1c	2	class	game-release	

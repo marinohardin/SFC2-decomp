@@ -16,9 +16,9 @@ first_function	reason
 0x004364b6	splits unsorted/fn_00436000.cpp, whose file holds claims after this start; held until they move
 0x004964d1	splits unsorted/fn_00496000.cpp, whose file holds claims after this start; held until they move
 0x004add21	splits unsorted/fn_004AD000.cpp, whose file holds claims after this start; held until they move
-0x004af807	splits unsorted/fn_004AF706.cpp, whose file holds claims after this start; held until they move
-0x004afa1c	splits unsorted/fn_004AF706.cpp, whose file holds claims after this start; held until they move
-0x004afd4d	splits unsorted/fn_004AF706.cpp, whose file holds claims after this start; held until they move
+0x004af807	splits unsorted/fn_004AF000.cpp, whose file holds claims after this start; held until they move
+0x004afa1c	splits unsorted/fn_004AF000.cpp, whose file holds claims after this start; held until they move
+0x004afd4d	splits unsorted/fn_004AF000.cpp, whose file holds claims after this start; held until they move
 0x004b2f6c	splits unsorted/fn_004B2000.cpp, whose file holds claims after this start; held until they move
 0x004b3f79	splits unsorted/fn_004B3000.cpp, whose file holds claims after this start; held until they move
 0x004b97cc	splits unsorted/fn_004B9000.cpp, whose file holds claims after this start; held until they move
