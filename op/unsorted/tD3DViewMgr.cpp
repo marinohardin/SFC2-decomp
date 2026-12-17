@@ -156,3 +156,25 @@ tGLSurface *tD3DViewSurfMgr::mGetFrontBuffer()
 {
 	return (tGLSurface *)field_0x10;
 }
+
+// FUNCTION: STARFLEETOP 0x0069f220
+unsigned char tD3DViewSurfMgr::mSwapBuffers(unsigned char)
+{
+	field_0x4 = 6;
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0069f230
+unsigned char tD3DViewSurfMgr::mCopyToFront(const tGLRectI &, const tGLRectI &, tGLSurface *, unsigned char)
+{
+	field_0x4 = 6;
+	return 0;
+}
+
+// The linker shares this body with mIsCopyComplete.
+// FUNCTION: STARFLEETOP 0x0069f240
+unsigned char tD3DViewSurfMgr::mIsSwapComplete()
+{
+	field_0x4 = 6;
+	return 0;
+}
