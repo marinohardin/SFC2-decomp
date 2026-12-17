@@ -14839,8 +14839,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f2736	function	fn_005f2736	tMetaClientShipPanel				vtable
 0x005f27ad	function	fn_005f27ad	tMetaClientShipPanel				vtable
 0x005f289f	function	fn_005f289f	tMetaClientShipPanel				vtable
-0x005f294e	function	fn_005f294e					none
-0x005f2a58	function	fn_005f2a58					none
+0x005f294e	function	fn_005f294e		?fn_005f294e@tMetaClientShipPanel@@IAEXXZ	add		none
+0x005f2a58	function	fn_005f2a58		?fn_005f2a58@tMetaClientShipPanel@@QAEXJ@Z	claim		none
 0x005f2a9e	function	fn_005f2a9e					none
 0x005f2c39	function	fn_005f2c39					none
 0x005f2ea0	function	fn_005f2ea0					none

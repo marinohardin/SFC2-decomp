@@ -19,8 +19,12 @@ class tMetaClientShipPanel : public tMetaClientPanel
 public:
     tMetaClientShipPanel();
     virtual ~tMetaClientShipPanel();
+    // HYPOTHESIS: the argument is never read; only the four bytes it pops show it.
+    void fn_005f2a58(long unused);
 
 protected:
+    void fn_005f294e();
+
     // HYPOTHESIS: the pointees; only their tRefCount at +0xc is seen.
     tSmartPtr<nSwitch::tAddress> field_d8;
     tSmartPtr<nSwitch::tAddress> field_dc;
