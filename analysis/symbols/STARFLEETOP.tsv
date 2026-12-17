@@ -13358,7 +13358,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005c88e8	function	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse::tRequestChatServerInfoResponse	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse	??0tRequestChatServerInfoResponse@tRequestChatServerInfo@nStoredProcedureArguments@@QAE@XZ	claim		claim
 0x005c8950	function	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse::~tRequestChatServerInfoResponse	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse				rtti
 0x005c89a2	function	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse::scalar_deleting_destructor	nStoredProcedureArguments::tRequestChatServerInfo::tRequestChatServerInfoResponse				rtti
-0x005c89be	function	nChat::tServerInfo::~tServerInfo	nChat::tServerInfo				rtti
+0x005c89be	function	nChat::tServerInfo::~tServerInfo	nChat::tServerInfo	??1tServerInfo@nChat@@UAE@XZ	claim		rtti
 0x005c8a22	function	fn_005c8a22		??1?$_Tree@KU?$pair@$$CBKK@std@@U_Kfn@?$map@KKU?$less@K@std@@V?$allocator@K@2@@2@U?$less@K@2@V?$allocator@K@2@@std@@QAE@XZ	claim		none
 0x005c8a7b	function	nChat::tChannelSeed::tChannelSeed	nChat::tChannelSeed	??0tChannelSeed@nChat@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		claim
 0x005c8ab2	function	fn_005c8ab2	nChat::tChannelSeed	?fn_005c8ab2@tChannelSeed@nChat@@UAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	claim		none
