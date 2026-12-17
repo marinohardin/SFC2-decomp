@@ -32,13 +32,13 @@ public:
 	virtual ~tUIActionBase();
 };
 
-// HYPOTHESIS: tNotifier has slot 1 (not yet declared in shared tValueBase.h), called with
-// (this + 0x110, 1). Declared via a local subclass to avoid editing the shared header.
-class c_tPushBtnBase_Notifier : public tNotifier
-{
-public:
-	virtual void vfunction2( void *sender, int code );
-};
+#include "unsorted/tActionBase.h"
+// The notifier the button follows is called through tActionBase's slot 1.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00686640
 void tPushBtnBase::vfunction43( tPoint pt )
@@ -67,7 +67,7 @@ void tPushBtnBase::vfunction43( tPoint pt )
 		tNotifier *target = *(tNotifier **)( sub + 4 );
 		if ( target != 0 )
 		{
-			( (c_tPushBtnBase_Notifier *)target )->vfunction2( sub, 1 );
+			( (tActionBase *)target )->vfunction2( sub, 1 );
 		}
 	}
 }

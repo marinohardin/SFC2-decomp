@@ -2704,22 +2704,22 @@ address	size	symbol	source	modes	decorated
 0x004af6d0	18	tCameraMgrEx::vfunction12(int)	unsorted/tState_Namespace_Tactical__tCameraMgrEx.cpp	vc6 guest	?vfunction12@tCameraMgrEx@tState_Namespace_Tactical@@UAEXH@Z
 0x004af6e2	18	tCameraMgrEx::vfunction13(int)	unsorted/tState_Namespace_Tactical__tCameraMgrEx.cpp	vc6 guest	?vfunction13@tCameraMgrEx@tState_Namespace_Tactical@@UAEXH@Z
 0x004af6f4	18	tCameraMgrEx::vfunction14(int)	unsorted/tState_Namespace_Tactical__tCameraMgrEx.cpp	vc6 guest	?vfunction14@tCameraMgrEx@tState_Namespace_Tactical@@UAEXH@Z
-0x004af706	201	fn_004af706(const tPoint3 &,const tPoint3 &,const tPoint3 &,tMatrix &)	unsorted/fn_004AF706.cpp	vc6 guest	?fn_004af706@@YAXABUtPoint3@@00AAVtMatrix@@@Z
+0x004af706	201	fn_004af706(const tPoint3 &,const tPoint3 &,const tPoint3 &,tMatrix &)	unsorted/fn_004AF000.cpp	vc6 guest	?fn_004af706@@YAXABUtPoint3@@00AAVtMatrix@@@Z
 0x004af807	6	tState_Tactical::vfunction19()	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	vc6 guest	?vfunction19@tState_Tactical@tState_Namespace_Tactical@@UAEPAXXZ
-0x004af94b	153	fn_004af94b()	unsorted/fn_004AF706.cpp	vc6 guest	?fn_004af94b@@YAXXZ
-0x004afa1c	36	fn_004afa1c(void *,int,unsigned capacity)	unsorted/fn_004AF706.cpp	vc6	?fn_004afa1c@@YIPAXPAXHI@Z
-0x004afa40	14	fn_004afa40(void *)	unsorted/fn_004AF706.cpp	vc6	?fn_004afa40@@YIXPAX@Z
-0x004afa4e	123	fn_004afa4e(void *,int,const tPoint4 *,int,int,int)	unsorted/fn_004AF706.cpp	vc6	?fn_004afa4e@@YIXPAXHPBUtPoint4@@HHH@Z
-0x004afac9	122	fn_004afac9(void *,int,const tPoint4 *,int)	unsorted/fn_004AF706.cpp	vc6	?fn_004afac9@@YIXPAXHPBUtPoint4@@H@Z
-0x004afb43	36	fn_004afb43(void *,int,unsigned capacity)	unsorted/fn_004AF706.cpp	vc6	?fn_004afb43@@YIPAXPAXHI@Z
-0x004afb67	93	fn_004afb67(void *,int,int)	unsorted/fn_004AF706.cpp	vc6	?fn_004afb67@@YIXPAXHH@Z
-0x004afbc4	39	fn_004afbc4(void *,int,unsigned capacity)	unsorted/fn_004AF706.cpp	vc6	?fn_004afbc4@@YIPAXPAXHI@Z
-0x004afbeb	120	fn_004afbeb(void *,int,int,const tPoint4 *)	unsorted/fn_004AF706.cpp	vc6	?fn_004afbeb@@YIXPAXHHPBUtPoint4@@@Z
-0x004afc63	36	fn_004afc63(void *,int,unsigned capacity)	unsorted/fn_004AF706.cpp	vc6	?fn_004afc63@@YIPAXPAXHI@Z
-0x004afc87	106	fn_004afc87(void *,int,int,int)	unsorted/fn_004AF706.cpp	vc6	?fn_004afc87@@YIXPAXHHH@Z
-0x004afcf1	21	fn_004afcf1(void *)	unsorted/fn_004AF706.cpp	vc6	?fn_004afcf1@@YIXPAX@Z
-0x004afd4d	105	fn_004afd4d(void *)	unsorted/fn_004AF706.cpp	vc6	?fn_004afd4d@@YIPAXPAX@Z
-0x004aff50	142	fn_004aff50(void *,int,const tPoint3 &,float)	unsorted/fn_004AF706.cpp	vc6	?fn_004aff50@@YI_NPAXHABUtPoint3@@M@Z
+0x004af94b	153	fn_004af94b()	unsorted/fn_004AF000.cpp	vc6 guest	?fn_004af94b@@YAXXZ
+0x004afa1c	36	fn_004afa1c(void *,int,unsigned capacity)	unsorted/fn_004AF000.cpp	vc6	?fn_004afa1c@@YIPAXPAXHI@Z
+0x004afa40	14	fn_004afa40(void *)	unsorted/fn_004AF000.cpp	vc6	?fn_004afa40@@YIXPAX@Z
+0x004afa4e	123	fn_004afa4e(void *,int,const tPoint4 *,int,int,int)	unsorted/fn_004AF000.cpp	vc6	?fn_004afa4e@@YIXPAXHPBUtPoint4@@HHH@Z
+0x004afac9	122	fn_004afac9(void *,int,const tPoint4 *,int)	unsorted/fn_004AF000.cpp	vc6	?fn_004afac9@@YIXPAXHPBUtPoint4@@H@Z
+0x004afb43	36	fn_004afb43(void *,int,unsigned capacity)	unsorted/fn_004AF000.cpp	vc6	?fn_004afb43@@YIPAXPAXHI@Z
+0x004afb67	93	fn_004afb67(void *,int,int)	unsorted/fn_004AF000.cpp	vc6	?fn_004afb67@@YIXPAXHH@Z
+0x004afbc4	39	fn_004afbc4(void *,int,unsigned capacity)	unsorted/fn_004AF000.cpp	vc6	?fn_004afbc4@@YIPAXPAXHI@Z
+0x004afbeb	120	fn_004afbeb(void *,int,int,const tPoint4 *)	unsorted/fn_004AF000.cpp	vc6	?fn_004afbeb@@YIXPAXHHPBUtPoint4@@@Z
+0x004afc63	36	fn_004afc63(void *,int,unsigned capacity)	unsorted/fn_004AF000.cpp	vc6	?fn_004afc63@@YIPAXPAXHI@Z
+0x004afc87	106	fn_004afc87(void *,int,int,int)	unsorted/fn_004AF000.cpp	vc6	?fn_004afc87@@YIXPAXHHH@Z
+0x004afcf1	21	fn_004afcf1(void *)	unsorted/fn_004AF000.cpp	vc6	?fn_004afcf1@@YIXPAX@Z
+0x004afd4d	105	fn_004afd4d(void *)	unsorted/fn_004AF000.cpp	vc6	?fn_004afd4d@@YIPAXPAX@Z
+0x004aff50	142	fn_004aff50(void *,int,const tPoint3 &,float)	unsorted/fn_004AF000.cpp	vc6	?fn_004aff50@@YI_NPAXHABUtPoint3@@M@Z
 0x004b09ac	12	fn_004b09ac()	unsorted/fn_004B09A2.cpp	vc6 guest	?fn_004b09ac@@YAXXZ
 0x004b0a39	994	tMyHud3D::vfunction2(tObject_004b0a39_entity *,tObject_00413ac3_arg *)	unsorted/tMyHud3D.cpp	vc6 guest	?vfunction2@tMyHud3D@@UAEXPAVtObject_004b0a39_entity@@PAVtObject_00413ac3_arg@@@Z
 0x004b0e1b	1372	fn_004b0e1b(tObject_00413ac3_arg *,int,tObject_00852448 *,int,float,bool)	unsorted/tMyHud3D.cpp	partial	?fn_004b0e1b@@YAXPAVtObject_00413ac3_arg@@HPAUtObject_00852448@@HM_N@Z
@@ -2952,10 +2952,10 @@ address	size	symbol	source	modes	decorated
 0x004c502a	11	tHelpMgr_SFC::fn_004c502a()	unsorted/tHelpMgr_SFC.cpp	vc6 guest	?fn_004c502a@tHelpMgr_SFC@@UAEXXZ
 0x004c5035	11	tHelpMgr_SFC::fn_004c5035()	unsorted/tHelpMgr_SFC.cpp	vc6 guest	?fn_004c5035@tHelpMgr_SFC@@UAEXXZ
 0x004c5040	9	tHelpMgr_SFC::fn_004c5040()	unsorted/tHelpMgr_SFC.cpp	vc6 guest	?fn_004c5040@tHelpMgr_SFC@@UAEEXZ
-0x004c528d	40	tHelpWinMgr_SFC::tHelpWinMgr_SFC()	unsorted/fn_004C5000.cpp	vc6	??0tHelpWinMgr_SFC@@QAE@XZ
-0x004c52b5	28	tHelpWinMgr_SFC::`scalar deleting destructor'	unsorted/fn_004C5000.cpp	vc6	??_GtHelpWinMgr_SFC@@UAEPAXI@Z
-0x004c52d1	51	tHelpWinMgr_SFC::~tHelpWinMgr_SFC()	unsorted/fn_004C5000.cpp	vc6	??1tHelpWinMgr_SFC@@UAE@XZ
-0x004c560c	9	fn_004c560c_owner::fn_004c560c()	unsorted/fn_004C560C.cpp	vc6 guest	?fn_004c560c@fn_004c560c_owner@@QAEXXZ
+0x004c528d	40	tHelpWinMgr_SFC::tHelpWinMgr_SFC()	unsorted/tHelpWinMgr_SFC.cpp	vc6	??0tHelpWinMgr_SFC@@QAE@XZ
+0x004c52b5	28	tHelpWinMgr_SFC::`scalar deleting destructor'	unsorted/tHelpWinMgr_SFC.cpp	vc6	??_GtHelpWinMgr_SFC@@UAEPAXI@Z
+0x004c52d1	51	tHelpWinMgr_SFC::~tHelpWinMgr_SFC()	unsorted/tHelpWinMgr_SFC.cpp	vc6	??1tHelpWinMgr_SFC@@UAE@XZ
+0x004c560c	9	fn_004c560c_owner::fn_004c560c()	unsorted/fn_004C5000.cpp	vc6 guest	?fn_004c560c@fn_004c560c_owner@@QAEXXZ
 0x004c56b9	24	tHelpWinMgr_SFC::tMyBrowser::vfunction9(short,short,short,short)	unsorted/tHelpWinMgr_SFC__tMyBrowser.cpp	vc6 guest	?vfunction9@tMyBrowser@tHelpWinMgr_SFC@@UAEXFFFF@Z
 0x004c5ad6	33	tHelpWinMgr_SFC::tFrame::fn_004c5ad6(const tRect *)	unsorted/tHelpWinMgr_SFC__tFrame.cpp	partial	?fn_004c5ad6@tFrame@tHelpWinMgr_SFC@@QAEXPBUtRect@@@Z
 0x004c5af7	60	tHelpWinMgr_SFC::tFrame::fn_004c5af7(int,int,int)	unsorted/tHelpWinMgr_SFC__tFrame.cpp	vc6 guest	?fn_004c5af7@tFrame@tHelpWinMgr_SFC@@QAEXHHH@Z
