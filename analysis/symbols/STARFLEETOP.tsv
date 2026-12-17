@@ -14909,8 +14909,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f500e	function	tMetaClientSupplyDockPanel::~tMetaClientSupplyDockPanel	tMetaClientSupplyDockPanel				rtti
 0x005f5155	function	fn_005f5155	tMetaClientSupplyDockPanel				vtable
 0x005f5222	function	fn_005f5222	tMetaClientSupplyDockPanel				vtable
-0x005f52fb	function	fn_005f52fb		?fn_005f52fb@@YAPAUfn_0060810e_entry@@XZ	callers		none
-0x005f5316	function	fn_005f5316		?fn_005f5316@@YAHXZ	callers		none
+0x005f52fb	function	fn_005f52fb		?fn_005f52fb@@YAPAUfn_0060810e_entry@@XZ	claim		none
+0x005f5316	function	fn_005f5316		?fn_005f5316@@YAHXZ	claim		none
 0x005f5336	function	fn_005f5336					none
 0x005f539a	function	fn_005f539a					none
 0x005f53fe	function	fn_005f53fe					none
