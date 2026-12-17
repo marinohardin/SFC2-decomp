@@ -2829,11 +2829,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045094c	function	fn_0045094c	tShuttleBaySystem	?vfunction138@tShuttleBaySystem@@UAEHG@Z	claim		none
 0x0045097a	function	fn_0045097a	tShuttleBaySystem	?vfunction139@tShuttleBaySystem@@UAEHG@Z	claim		none
 0x004509ac	function	fn_004509ac					none
-0x00450ae5	function	fn_00450ae5					none
+0x00450ae5	function	fn_00450ae5		?fn_00450ae5@fn_00450ae5_Object@@QAEHH@Z	claim		none
 0x00450af3	function	fn_00450af3					none
 0x00450b29	function	fn_00450b29		?erase@?$_Tree@Vfn_004832b3_elem@@V1@U_Kfn@?$set@Vfn_004832b3_elem@@U?$less@Vfn_004832b3_elem@@@std@@V?$allocator@Vfn_004832b3_elem@@@3@@std@@U?$less@Vfn_004832b3_elem@@@4@V?$allocator@Vfn_004832b3_elem@@@4@@std@@QAE?AViterator@12@V312@0@Z	callers		none
 0x00450b9d	function	fn_00450b9d					none
-0x00450bff	function	fn_00450bff					none
+0x00450bff	function	fn_00450bff		?erase@?$list@HV?$allocator@H@std@@@std@@QAE?AViterator@12@V312@0@Z	claim		none
 0x00450c37	function	fn_00450c37					none
 0x00450cb5	function	fn_00450cb5					none
 0x00450ce5	function	fn_00450ce5		?fn_00450ce5@tListIterator_004cf9b3@@QAEXXZ	callers		none
