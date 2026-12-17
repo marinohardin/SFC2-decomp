@@ -65,18 +65,18 @@ tMetaMapControl::~tMetaMapControl()
 
 
 
-class fn_0060a54d_class
-{
-public:
-	tMetaClientMapPanel *fn_0060a54d();
-	fn_004cf594_class *fn_005e488e();
-	// HYPOTHESIS: a list of view labels; 0x005e3ad8 clears it (erase 0x0042500f over its +0x4 and
-	// +0x8) and pushes "Empires View" and "Cartels View" (push_back 0x00424f16).
-	std::vector<tString> *fn_0055e60f();
-	void fn_0060a672();
-};
+#include "unsorted/fn_0060a54d_class.h"
+// The class and fn_00607d61 are declared there; empty lines keep the line numbers.
 
-fn_0060a54d_class *fn_00607d61();
+
+
+
+
+
+
+
+
+
 // HYPOTHESIS: makes the drawing colour from red, green and blue (0x005e374b passes the bytes of
 // a 0x00rrggbb value unmasked).
 int fn_00607906( int red, int green, int blue );
