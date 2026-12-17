@@ -14373,7 +14373,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e4638	function	fn_005e4638		??1tMetaMapNormalHex@@QAE@XZ	callers		none
 0x005e469e	function	fn_005e469e	tMetaMapControl				vtable
 0x005e46a9	function	tMetaMapSprite::tMetaMapSprite	tMetaMapSprite	??0tMetaMapSprite@@QAE@XZ	claim		rtti
-0x005e46ee	function	fn_005e46ee					none
+0x005e46ee	function	fn_005e46ee		??0tMetaMapSprite@@QAE@VtID@nDatabase@@HABVtHexPoint@@ABUtPoint@@2@Z	add		none
 0x005e4777	function	fn_005e4777		?fn_005e4777@tMetaMapSprite@@QAEXXZ	add		none
 0x005e4783	function	fn_005e4783	tMetaMapSprite	?vfunction0@tMetaMapSprite@@UAEHH@Z	claim		none
 0x005e4789	function	tMetaMapNormalHex::tMetaMapNormalHex	tMetaMapNormalHex				rtti
@@ -14382,7 +14382,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e488e	function	fn_005e488e	tMetaMapNormalHex	?fn_005e488e@tMetaMapNormalHex@@QAEABUtPoint@@XZ	claim		none
 0x005e4892	function	fn_005e4892	tMetaMapNormalHex				vtable
 0x005e48be	function	fn_005e48be		?fn_005e48be@fn_005e48be_owner@@QAEXHH@Z	claim		none
-0x005e48d4	function	tMetaMapNormalIcon::tMetaMapNormalIcon	tMetaMapNormalIcon				rtti
+0x005e48d4	function	tMetaMapNormalIcon::tMetaMapNormalIcon	tMetaMapNormalIcon	??0tMetaMapNormalIcon@@QAE@HVtID@nDatabase@@HABVtHexPoint@@ABUtPoint@@2@Z	claim		rtti
 0x005e4942	function	fn_005e4942					none
 0x005e49e3	function	fn_005e49e3		??0fn_005e49e3_Object@@QAE@XZ	claim		none
 0x005e4a01	function	fn_005e4a01		?fn_005e4a01@fn_005e49e3_Object@@QAEXHJHHJ@Z	claim		none

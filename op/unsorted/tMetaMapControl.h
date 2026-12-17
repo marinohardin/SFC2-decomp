@@ -21,6 +21,9 @@ class tMetaMapSprite
 {
 public:
 	tMetaMapSprite();
+	// HYPOTHESIS: 0x005e46ee, the constructor the record classes pass their tID on to; the types
+	// follow tMetaMapNormalHex's constructor.
+	tMetaMapSprite( nDatabase::tID id, int type, const tHexPoint &position, const tPoint &point, const tPoint &offset );
 	// HYPOTHESIS: 0x005e3935 calls vtable slot 0 on an entry with the control's +0x1c8 and uses
 	// the answer as an index.
 	virtual int vfunction0( int param_1 );
@@ -95,6 +98,8 @@ inline tMetaMapNormalHex::~tMetaMapNormalHex()
 class tMetaMapNormalIcon : public tMetaMapSprite
 {
 public:
+	// HYPOTHESIS: the parameter names; the first is the flag word, the rest go to the base.
+	tMetaMapNormalIcon( int flags, nDatabase::tID id, int type, const tHexPoint &position, const tPoint &point, const tPoint &offset );
 	int field_4c;
 	// HYPOTHESIS: 0x005e32d7 and its siblings pass this on as the colour.
 	int field_50;

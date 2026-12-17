@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tMetaMapNormalIcon.cpp
-// Functions: 0x005e48d4 to 0x005e48d4, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tMetaMapControl.h"
+
+// FUNCTION: STARFLEETOP 0x005e48d4
+tMetaMapNormalIcon::tMetaMapNormalIcon( int flags, nDatabase::tID id, int type, const tHexPoint &position, const tPoint &point, const tPoint &offset )
+	: tMetaMapSprite( id, type, position, point, offset ),
+	  field_4c( flags )
+{
+}
