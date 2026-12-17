@@ -18,8 +18,8 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberClass( pMemberClass ),
 	fpMemberFunction( pMemberFunction )
 {}
+using namespace nAsyncDatabaseProcedure;	// the claim below is tAddPreparedMissionRequest's implicit destructor, claimed by its symbol (no body)
 // FUNCTION: STARFLEETOP 0x0054f8c8 ??1tAddPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ
-using namespace nAsyncDatabaseProcedure;	// the claim above has no body: it is tAddPreparedMissionRequest's implicit destructor, which the compiler emits in this unit
 
 // FUNCTION: STARFLEETOP 0x005671b6
 tAddPreparedMission::tAddPreparedMission( tAsyncDatabase* pDB ) : tAsyncDatabaseProcedure( pDB )
