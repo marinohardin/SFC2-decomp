@@ -9215,7 +9215,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053dfdd	function	tTeamSlot::tTeamSlot	tTeamSlot	??0tTeamSlot@@QAE@ABV0@@Z	add		rtti
 0x0053e063	function	tTeamSlot::scalar_deleting_destructor	tTeamSlot	??_GtTeamSlot@@UAEPAXI@Z	claim		rtti
 0x0053e07f	function	fn_0053e07f		??0?$vector@VtID@nDatabase@@V?$allocator@VtID@nDatabase@@@std@@@std@@QAE@ABV01@@Z	callers		none
-0x0053e0e7	function	fn_0053e0e7					none
+0x0053e0e7	function	fn_0053e0e7		??4?$vector@VtID@nDatabase@@V?$allocator@VtID@nDatabase@@@std@@@std@@QAEAAV01@ABV01@@Z	add		none
 0x0053e29e	function	tDateAndTime::operator=	tDateAndTime				sdk
 0x0053e2b9	function	nDataStore::tStreamable::operator=	nDataStore::tStreamable	??4tStreamable@nDataStore@@QAEAAV01@ABV01@@Z	mangled		mangled
 0x0053e2ce	function	fn_0053e2ce		??0?$vector@VtCharacterScore@@V?$allocator@VtCharacterScore@@@std@@@std@@QAE@ABV01@@Z	add		none
@@ -12705,8 +12705,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005af5ae	function	fn_005af5ae		?insert@?$vector@Ufn_005af201_element@@V?$allocator@Ufn_005af201_element@@@std@@@std@@QAEXPAUfn_005af201_element@@IABU3@@Z	add		none
 0x005af7d1	function	fn_005af7d1		?insert@?$vector@Ufn_005af306_element@@V?$allocator@Ufn_005af306_element@@@std@@@std@@QAEXPAUfn_005af306_element@@IABU3@@Z	add		none
 0x005af9a1	function	fn_005af9a1		?copy_backward@std@@YAPAVfn_005af139_object@@PAV2@00@Z	claim		none
-0x005af9d9	function	fn_005af9d9					none
-0x005afa10	function	fn_005afa10					none
+0x005af9d9	function	fn_005af9d9		?copy@std@@YAPAVfn_005af139_object@@PAV2@00@Z	claim		none
+0x005afa10	function	fn_005afa10		?_Construct@std@@YAXPAVfn_005af139_object@@ABV2@@Z	claim		none
 0x005afa4e	function	std::_Construct		?_Construct@std@@YAXPAUfn_005aeb4d_element@@ABU2@@Z	claim		claim
 0x005afa7b	function	fn_005afa7b		??4fn_005bb6fc_element@@QAEAAU0@ABU0@@Z	claim		none
 0x005afaa6	function	fn_005afaa6		??4fn_005afaa6_object@@QAEAAV0@ABV0@@Z	claim		none

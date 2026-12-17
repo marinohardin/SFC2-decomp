@@ -4,15 +4,21 @@
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/nAsyncMapProcedures__tMoveAIs.h"
 
-// HYPOTHESIS: an 8-byte head of unidentified type, then a vector of database IDs
-// (~vector<tID> is 0x0053d691); the owning class is not identified.
+// HYPOTHESIS: a member of unidentified type, assigned through 0x0053e0e7.
+class fn_0053e0e7_object
+{
+public:
+	void fn_0053e0e7( const fn_0053e0e7_object &other );
+};
+
+// HYPOTHESIS: two nested pairs ending in a vector of database IDs (~vector<tID> is 0x0053d691);
+// the implicit pair assignment and copy give the original's code. The owning class is not identified.
 class fn_005af139_object
 {
 public:
 	~fn_005af139_object();
 
-	int field_00[2];
-	std::vector< nDatabase::tID > field_08;
+	std::pair< int, std::pair< int, std::vector< nDatabase::tID > > > field_00;
 };
 
 // FUNCTION: STARFLEETOP 0x005af139
@@ -53,7 +59,9 @@ inline fn_005b69e9_element* fn_005af141_find(fn_005b69e9_element* first, fn_005b
 // FUNCTION: STARFLEETOP 0x005af141
 bool fn_005af141_object::fn_005af141( int value )
 {
-	return fn_005af141_find( field_84.begin(), field_84.end(), value ) != field_84.end();
+	fn_005b69e9_element* found = fn_005af141_find( field_84.begin(), field_84.end(), value );
+	bool result = found != field_84.end();
+	return result;
 }
 
 // FUNCTION: STARFLEETOP 0x005af1ce
@@ -133,6 +141,22 @@ template<> fn_005af139_object* copy_backward( fn_005af139_object* _F, fn_005af13
 		*--_X = *--_L;
 	return (_X);
 }
+
+// The library's copy (<xutility>) for the same class.
+// FUNCTION: STARFLEETOP 0x005af9d9
+template<> fn_005af139_object* copy( fn_005af139_object* _F, fn_005af139_object* _L, fn_005af139_object* _X )
+{
+	for (; _F != _L; ++_X, ++_F)
+		*_X = *_F;
+	return (_X);
+}
+
+// The library's _Construct (<xmemory>) for the same class.
+// FUNCTION: STARFLEETOP 0x005afa10
+template<> void _Construct( fn_005af139_object* _P, const fn_005af139_object& _V )
+{
+	new ((void*)_P) fn_005af139_object(_V);
+}
 };
 
 // HYPOTHESIS: the element type whose copy constructor is 0x005aeb4d; not identified.
@@ -162,14 +186,7 @@ fn_005bb6fc_element &fn_005bb6fc_element::operator=( const fn_005bb6fc_element &
 	return *this;
 }
 
-// HYPOTHESIS: a member of unidentified type, assigned through 0x0053e0e7.
-class fn_0053e0e7_object
-{
-public:
-	void fn_0053e0e7( const fn_0053e0e7_object &other );
-};
-
-// HYPOTHESIS: a word and that member; the class is not identified.
+// HYPOTHESIS: a word and the member assigned through 0x0053e0e7; the class is not identified.
 class fn_005afaa6_object
 {
 public:
