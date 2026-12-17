@@ -5131,10 +5131,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004baeb1	function	fn_004baeb1		?fn_004baeb1@@YAMM@Z	add		none
 0x004baef4	function	tNetMsg_kAdjustSpeed::~tNetMsg_kAdjustSpeed	tNetMsg_kAdjustSpeed				rtti
 0x004baf7a	function	tNetMsg_kSetGameSpeed::~tNetMsg_kSetGameSpeed	tNetMsg_kSetGameSpeed				rtti
-0x004bb2af	function	fn_004bb2af					none
-0x004bb2e3	function	fn_004bb2e3					none
-0x004bb317	function	fn_004bb317					none
-0x004bb34b	function	fn_004bb34b					none
+0x004bb2af	function	fn_004bb2af		?fn_004bb2af@@YAXXZ	claim		none
+0x004bb2e3	function	fn_004bb2e3		?fn_004bb2e3@@YAXXZ	claim		none
+0x004bb317	function	fn_004bb317		?fn_004bb317@@YAXXZ	claim		none
+0x004bb34b	function	fn_004bb34b		?fn_004bb34b@@YAXXZ	claim		none
 0x004bb37f	function	fn_004bb37f					none
 0x004bb3b3	function	tNetMsg_kSetTurningAndFiringSpeed::~tNetMsg_kSetTurningAndFiringSpeed	tNetMsg_kSetTurningAndFiringSpeed				rtti
 0x004bb44b	function	fn_004bb44b					none
