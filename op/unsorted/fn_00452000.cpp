@@ -27,3 +27,11 @@ void tOfficer::StreamIn( nDataStore::tInput& input )
 	// the folded body of the unsigned one.
 	input >> field_0xc >> (int32s&)field_0x1c >> (int32s&)field_0x20 >> (int32s&)field_0x24;
 }
+
+// FUNCTION: STARFLEETOP 0x004526cb
+tOfficerList& tOfficerList::operator=( const tOfficerList& source )
+{
+	for ( int i = 7; i-- > 0; )
+		*(tOfficer *)&field_0xc[i * 0x28] = *(const tOfficer *)&source.field_0xc[i * 0x28];
+	return *this;
+}

@@ -87,6 +87,9 @@ public:
 	tOfficerList( const tOfficerList& source );
 	virtual	~tOfficerList();
 
+	// 0x004526cb: copies the seven officers, not tStreamable's members.
+	tOfficerList& operator=( const tOfficerList& source );
+
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 	// HYPOTHESIS: slot 3 (0x00452744), true when any officer's string is not empty.

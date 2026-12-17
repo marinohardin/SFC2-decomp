@@ -2908,7 +2908,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00452637	function	fn_00452637		??4tOfficer@@QAEAAV0@ABV0@@Z	claim		none
 0x0045266c	function	tOfficer::StreamOut	tOfficer	?StreamOut@tOfficer@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0045269a	function	tOfficer::StreamIn	tOfficer	?StreamIn@tOfficer@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
-0x004526cb	function	fn_004526cb					none
+0x004526cb	function	fn_004526cb		??4tOfficerList@@QAEAAV0@ABV0@@Z	claim		none
 0x004526fc	function	tOfficerList::StreamOut	tOfficerList	?StreamOut@tOfficerList@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x00452720	function	tOfficerList::StreamIn	tOfficerList	?StreamIn@tOfficerList@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x00452744	function	fn_00452744	tOfficerList	?vfunction4@tOfficerList@@UAE_NXZ	claim		none
