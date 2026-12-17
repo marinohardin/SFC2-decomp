@@ -2804,13 +2804,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044f93c	function	fn_0044f93c					none
 0x0044f98f	function	fn_0044f98f					none
 0x0044f9fc	function	fn_0044f9fc					none
-0x0044fa4c	function	fn_0044fa4c					none
+0x0044fa4c	function	fn_0044fa4c		?fn_0044fa4c@tShuttleBaySystem@@QAEHXZ	claim		none
 0x0044fa68	function	fn_0044fa68	tShuttleBaySystem				vtable
 0x0044fac1	function	fn_0044fac1	tShuttleBaySystem	?vfunction121@tShuttleBaySystem@@UAEXHH@Z	claim		none
 0x0044fad1	function	fn_0044fad1	tShuttleBaySystem	?vfunction122@tShuttleBaySystem@@UAEHH@Z	claim		none
-0x0044fad7	function	fn_0044fad7					none
-0x0044fae6	function	fn_0044fae6					none
-0x0044fafb	function	fn_0044fafb					none
+0x0044fad7	function	fn_0044fad7		?fn_0044fad7@tShuttleBaySystem@@QAEXH@Z	claim		none
+0x0044fae6	function	fn_0044fae6		?fn_0044fae6@tShuttleBaySystem@@QAEXH@Z	claim		none
+0x0044fafb	function	fn_0044fafb		?fn_0044fafb@tShuttleBaySystem@@QAEXH@Z	claim		none
 0x0044fb0a	function	fn_0044fb0a					none
 0x0044fb1f	function	fn_0044fb1f					none
 0x0044fd26	thunk	fn_0044fd26					none

@@ -150,6 +150,12 @@ public:
     void fn_0044f071(float param_1);
     void fn_0044f17d(int param_1);
     void fn_0044f222(int param_1);
+    // HYPOTHESIS: 0x0044fa4c to 0x0044fafb have no class in the symbol table; their offsets
+    // are this class's arrays.
+    int fn_0044fa4c();
+    void fn_0044fad7(int param_1);
+    void fn_0044fae6(int param_1);
+    void fn_0044fafb(int param_1);
     void fn_0044fd2b(int param_1, int param_2);
     void fn_0044ff32();
     void fn_004507b2();
@@ -195,15 +201,17 @@ public:
     int field_148[32];
     // HYPOTHESIS: 32 entity IDs; the destructor passes 0 to slot 68 of the ship of each.
     int field_1c8[32];
-    // HYPOTHESIS: an int array indexed by vfunction117; its length is not recovered.
-    int field_248[1];
-    char pad24c[0x2c8 - 0x24c];
+    // HYPOTHESIS: 32 ints indexed by vfunction117; 0x0044fa4c adds up the positive ones.
+    int field_248[32];
     // HYPOTHESIS: an int array indexed by vfunction110; its length is not recovered.
     int field_2c8[1];
     char pad2cc[0x2d8 - 0x2cc];
     // A std::string array indexed by vfunction112; the destructor destroys four.
     std::string field_2d8[4];
-    char pad318[0x3a8 - 0x318];
+    // HYPOTHESIS: parallel to field_3a8; 0x0044fae6 copies an entry from it, 0x0044fad7 sets -1.
+    int field_318[4];
+    // HYPOTHESIS: parallel to field_1c8; 0x0044fafb sets an entry to -1.
+    int field_328[32];
     // HYPOTHESIS: 4 entity IDs, treated by the destructor as field_1c8.
     int field_3a8[4];
     // HYPOTHESIS: four 0x24-byte value objects whose destructors store tValueBase's vtable;
