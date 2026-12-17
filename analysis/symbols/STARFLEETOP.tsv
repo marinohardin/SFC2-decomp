@@ -19347,9 +19347,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006cde10	function	fn_006cde10					none
 0x006cdeb0	function	fn_006cdeb0					none
 0x006cdf60	function	fn_006cdf60		?fn_006cdf60@@YAHXZ	claim		none
-0x006cdf80	function	fn_006cdf80					none
+0x006cdf80	function	fn_006cdf80		?fn_006cdf80@fn_006cdf80_owner@@QAEHXZ	claim		none
 0x006cdf90	function	fn_006cdf90					none
-0x006cdfe0	function	fn_006cdfe0					none
+0x006cdfe0	function	fn_006cdfe0		?fn_006cdfe0@@YAHXZ	claim		none
 0x006ce010	function	fn_006ce010					none
 0x006ce030	function	fn_006ce030					none
 0x006ce1e0	function	fn_006ce1e0					none

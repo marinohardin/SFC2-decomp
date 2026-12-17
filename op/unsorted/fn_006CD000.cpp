@@ -99,3 +99,31 @@ int fn_006cdf60()
 	}
 	return error;
 }
+
+// HYPOTHESIS: the owner is unknown; the member at 0x20 is taken to be a socket.
+class fn_006cdf80_owner
+{
+public:
+	int fn_006cdf80();
+
+	char	pad00[0x20];
+	SOCKET	m_20;
+};
+
+// FUNCTION: STARFLEETOP 0x006cdf80
+int fn_006cdf80_owner::fn_006cdf80()
+{
+	return m_20 != INVALID_SOCKET;
+}
+
+// HYPOTHESIS: the requested Winsock version is 1.1; the original ends in a jump to
+// fn_006cdf60 where this build calls it and returns.
+// FUNCTION: STARFLEETOP 0x006cdfe0
+int fn_006cdfe0()
+{
+	WSADATA data;
+	if (::WSAStartup(MAKEWORD(1, 1), &data) != 0) {
+		return fn_006cdf60();
+	}
+	return 0;
+}
