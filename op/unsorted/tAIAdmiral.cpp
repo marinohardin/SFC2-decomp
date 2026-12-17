@@ -3,6 +3,7 @@
 #include "unsorted/tEntityMgr.h"
 
 extern tEntityMgr g_008e1060;
+extern tEntity *g_008e1090[];
 
 // FUNCTION: STARFLEETOP 0x0051bf1a
 int tAIAdmiral::vfunction18()
@@ -40,6 +41,13 @@ int tAIAdmiral::fn_0051bfce(int aTeam)
 void tAIAdmiral::fn_0051c1f3(long aID)
 {
 	fn_0051c210(g_008e1060.fn_0042496f(aID));
+}
+
+// FUNCTION: STARFLEETOP 0x0051c257
+tEntity *tAIAdmiral::fn_0051c257(long aID)
+{
+	tEntity *entity = (aID < 0 || aID >= 0x4000) ? 0 : g_008e1090[aID];
+	return (entity != 0 && (entity->fClassification & 0x1000)) ? entity : 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0051c5b6

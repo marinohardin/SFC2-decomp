@@ -28,6 +28,9 @@ public:
 	virtual void vfunction3();
 	virtual int vfunction18();
 	void fn_0051c2a0();
+	// HYPOTHESIS: a member of this class (it does not use this); returns the entity with the ID
+	// when its classification has bit 0x1000.
+	tEntity *fn_0051c257(long aID);
 	void fn_0051c1e1(void *pSlot);
 	void fn_0051c76f(int param_1, int param_2);
 	bool fn_0051bf99(int aTeam, int aValue);
