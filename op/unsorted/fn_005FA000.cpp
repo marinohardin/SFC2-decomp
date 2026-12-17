@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include <string>
+#include "unsorted/tBattles.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005fa6c4_owner
@@ -89,4 +90,24 @@ public:
 void fn_005faea9(int a1, int a2, fn_005fa8b1_owner * a3)
 {
 	a3->fn_005fa8b1(a1, a2);
+}
+
+// HYPOTHESIS: the class of the callee and all argument types are unknown.
+class fn_005faabe_owner
+{
+public:
+	void fn_005faabe(int a1, int a2, int a3, int a4, int a5);
+};
+
+// FUNCTION: STARFLEETOP 0x005faed1
+void fn_005faed1(int a1, int a2, int a3, int a4, int a5, fn_005faabe_owner * a6)
+{
+	a6->fn_005faabe(a1, a2, a3, a4, a5);
+}
+
+// HYPOTHESIS: 0x0054814e is a three-byte body the linker shares; only its symbol and two arguments are known.
+// FUNCTION: STARFLEETOP 0x005faf22
+void fn_005faf22(std::stringstream * a1, bool a2, tBattles * a3)
+{
+	a3->tBattles::SQLFillUpdateStream(a1, a2);
 }
