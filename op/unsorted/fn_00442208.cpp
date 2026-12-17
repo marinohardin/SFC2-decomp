@@ -3,6 +3,8 @@
 #include "unsorted/tNetMsg_kSetItemInStores.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
+#include "Common/Object.h"
+#include <vector>
 extern tEntityMgr g_008e1060;
 extern long g_0083bb28;
 
@@ -73,6 +75,18 @@ void tNetMsg_kClearPreviousStoresTrigger::fn_004422a5( int a, int b )
 		msg.field_0x8 = b;
 		gNetControl.mQueueMsg( &msg, 0x66, g_008e1060.fn_0042370f( field_0x4 ), field_0x4, -1.0 );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004423ac
+void tNetMsg_kClearPreviousStoresTrigger::fn_004423ac( int a, int b )
+{
+	// HYPOTHESIS: the object reached here holds a vector of tObject pointers at +0xc, past the
+	// message's own 0xc bytes; each element's first word is compared with a.
+	// MATCH-ONLY: the cast is repeated at each use; bound to a local, this leaves its register.
+	for( std::vector<tObject *>::iterator it = ((std::vector<tObject *> *)((char *)this + 0xc))->begin(); it != ((std::vector<tObject *> *)((char *)this + 0xc))->end(); ++it )
+		if( *(int *)*it == a )
+			delete (int *)*it;
+	((std::vector<tObject *> *)((char *)this + 0xc))->clear();
 }
 
 // FUNCTION: STARFLEETOP 0x0044255f

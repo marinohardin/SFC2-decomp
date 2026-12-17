@@ -2364,7 +2364,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00442208	function	tNetMsg_kGetItemAmountFromStoresAtMark::~tNetMsg_kGetItemAmountFromStoresAtMark	tNetMsg_kGetItemAmountFromStoresAtMark	?fn_00442208@tNetMsg_kGetItemAmountFromStoresAtMark@@QAEXHHMH@Z	claim		rtti
 0x004422a5	function	tNetMsg_kClearPreviousStoresTrigger::~tNetMsg_kClearPreviousStoresTrigger	tNetMsg_kClearPreviousStoresTrigger	?fn_004422a5@tNetMsg_kClearPreviousStoresTrigger@@QAEXHH@Z	claim		rtti
 0x00442325	function	fn_00442325					none
-0x004423ac	function	fn_004423ac		?fn_004423ac@tNetMsg_kClearPreviousStoresTrigger@@QAEXHH@Z	add		none
+0x004423ac	function	fn_004423ac		?fn_004423ac@tNetMsg_kClearPreviousStoresTrigger@@QAEXHH@Z	claim		none
 0x004423e1	function	fn_004423e1					none
 0x0044249d	function	fn_0044249d					none
 0x0044255f	function	fn_0044255f		?fn_0044255f@fn_0044255f_Object@@QAEXJ@Z	claim		none
