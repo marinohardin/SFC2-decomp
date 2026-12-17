@@ -4,6 +4,11 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+// FUNCTION: STARFLEETOP 0x0054eb26
+nStoredProcedureArguments::tRequestChangeHexAttribute::tRequestChangeHexAttribute()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0054eb6b
 // FUNCTION: STARFLEETOP 0x0054ec20
 nStoredProcedureArguments::tRequestChangeHexAttribute::~tRequestChangeHexAttribute()
