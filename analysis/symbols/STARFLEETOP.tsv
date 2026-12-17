@@ -13403,7 +13403,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ca294	function	fn_005ca294					none
 0x005ca342	function	fn_005ca342					none
 0x005ca48e	function	fn_005ca48e					none
-0x005ca563	function	fn_005ca563					none
+0x005ca563	function	fn_005ca563		?fn_005ca563@@YAXHHHHHPAVfn_005ca342_owner@@@Z	claim		none
 0x005ca57f	function	fn_005ca57f					none
 0x005ca5da	function	fn_005ca5da					none
 0x005ca6a6	function	fn_005ca6a6					none
@@ -13414,7 +13414,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ca8ad	function	fn_005ca8ad					none
 0x005cab18	function	fn_005cab18					none
 0x005cab50	function	fn_005cab50					none
-0x005cac94	function	fn_005cac94					none
+0x005cac94	function	fn_005cac94		??1?$tSingleAccessWrapper@H@@QAE@XZ	claim		none
 0x005cacc3	function	fn_005cacc3					none
 0x005cacee	function	fn_005cacee					none
 0x005cad11	function	fn_005cad11					none
