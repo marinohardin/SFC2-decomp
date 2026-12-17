@@ -19377,10 +19377,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006cf1c0	function	WONAPI::RecvCRMsgOp::~RecvCRMsgOp	WONAPI::RecvCRMsgOp				rtti
 0x006cf260	function	fn_006cf260	WONAPI::ConnectOp				vtable
 0x006cf270	function	fn_006cf270	WONAPI::ConnectOp				vtable
-0x006cf290	function	fn_006cf290					none
-0x006cf2b0	function	fn_006cf2b0					none
+0x006cf290	function	fn_006cf290		??0fn_006cf290_object@@QAE@XZ	claim		none
+0x006cf2b0	function	fn_006cf2b0		??0fn_006cf290_object@@QAE@PBX@Z	claim		none
 0x006cf2d0	function	fn_006cf2d0					none
-0x006cf2f0	function	fn_006cf2f0					none
+0x006cf2f0	function	fn_006cf2f0		??0fn_006cf290_object@@QAE@PBD@Z	claim		none
 0x006cf310	function	fn_006cf310					none
 0x006cf410	function	fn_006cf410					none
 0x006cf490	function	fn_006cf490					none
