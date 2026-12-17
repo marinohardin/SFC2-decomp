@@ -7190,7 +7190,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ed414	function	fn_004ed414					none
 0x004ed88c	function	fn_004ed88c		?fn_004ed88c@@YAXXZ	claim		none
 0x004ed8b7	function	tFx_Corpses::tFx_Corpses	tFx_Corpses	??0tFx_Corpses@@QAE@XZ	claim		claim
-0x004ed970	function	fn_004ed970	tFx_Corpses				vtable
+0x004ed970	function	fn_004ed970	tFx_Corpses	?vfunction14@tFx_Corpses@@UAEMXZ	claim		vtable
 0x004ed97d	function	tFx_TRBeam::scalar_deleting_destructor	tFx_TRBeam				rtti
 0x004ed999	function	fn_004ed999	tFx_Corpses				vtable
 0x004edc1e	function	fn_004edc1e		?fn_004edc1e@@YAPAVtFx_Corpses@@XZ	add		none

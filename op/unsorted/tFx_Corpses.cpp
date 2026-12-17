@@ -22,3 +22,9 @@ tFx_Corpses::tFx_Corpses()
 	}
 	fn_004ed88c();
 }
+
+// FUNCTION: STARFLEETOP 0x004ed970
+float tFx_Corpses::vfunction14()
+{
+	return g_007a98c4 * 0.25f;
+}
