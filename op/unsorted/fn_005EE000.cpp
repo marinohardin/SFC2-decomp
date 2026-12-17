@@ -1,6 +1,7 @@
 #include <string>
 
 #include "Common/Thread/Optex.h"
+#include "unsorted/tCurrentTime.h"
 
 // HYPOTHESIS: the class of the members below is not identified (no name or vftable is tied
 // to them). It may be tMatchedMission, whose 0x005ee5d4 (hypothesised) follows in this page.
@@ -16,6 +17,7 @@ public:
 	unsigned char fn_005ee1f6();
 	std::string fn_005ee218();
 	unsigned char fn_005ee289();
+	long fn_005ee2ab();
 	unsigned char* fn_005ee30a();
 	unsigned char fn_005ee872();
 	void fn_005eeca9( unsigned char value );
@@ -27,7 +29,8 @@ public:
 	unsigned char	f_05;
 	unsigned char	f_06[ 0x44 - 0x06 ];
 	unsigned char	f_44;
-	unsigned char	f_45[ 0x8c - 0x45 ];
+	unsigned char	f_45[ 0x78 - 0x45 ];
+	unsigned char	f_78[ 0x8c - 0x78 ];
 	std::string		f_8c;
 	unsigned char	f_9c[ 0xb4 - 0x9c ];
 	unsigned char	f_b4[ 0x14c - 0xb4 ];
@@ -108,6 +111,16 @@ unsigned char fn_005ee1f6_owner::fn_005ee289()
 	unsigned char result = f_44;
 	f_19c.Leave();
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x005ee2ab
+long fn_005ee1f6_owner::fn_005ee2ab()
+{
+	tOptex::tGuard guard( &f_19c );
+	// HYPOTHESIS: the type at +0x78 is not identified; the symbol table names its accessor
+	// 0x0055f269 under tCurrentTime.
+	tCurrentTime* time = reinterpret_cast<tCurrentTime*>( f_78 );
+	return ( time->fn_0055f269() * time->fn_0055f269() ) % 5;
 }
 
 // FUNCTION: STARFLEETOP 0x005ee30a
