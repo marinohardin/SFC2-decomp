@@ -8984,7 +8984,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00537a9c	function	fn_00537a9c	tETrait_PlasmaVent	?vfunction5@tETrait_PlasmaVent@@UAEHHPAUtPoint3@@PAM@Z	claim		none
 0x00537b4f	function	fn_00537b4f					none
 0x00537b59	function	fn_00537b59					none
-0x00537b6f	function	tETrait_Creator_PlasmaVent::tETrait_Creator_PlasmaVent	tETrait_Creator_PlasmaVent				rtti
+0x00537b6f	function	tETrait_Creator_PlasmaVent::tETrait_Creator_PlasmaVent	tETrait_Creator_PlasmaVent	??0tETrait_Creator_PlasmaVent@@QAE@XZ	add		rtti
 0x00537b81	function	fn_00537b81	tETrait_Creator_PlasmaVent				vtable
 0x00537b87	function	fn_00537b87	tETrait_Creator_PlasmaVent				vtable
 0x00537bc2	function	fn_00537bc2		?fn_00537bc2@@YIPAHPAH@Z	claim		none
