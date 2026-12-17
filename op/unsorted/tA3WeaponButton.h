@@ -1,7 +1,7 @@
 #ifndef UNSORTED_TA3WEAPONBUTTON_H
 #define UNSORTED_TA3WEAPONBUTTON_H
 
-#include "unsorted/tValueBtn.h"
+#include "unsorted/tVarImageBtn.h"
 
 class fn_004d6863_owner;
 
@@ -26,31 +26,28 @@ public:
 	fn_004d6863_owner *field_184;
 };
 
-// HYPOTHESIS: only part of the class is declared. The destructor at 0x004d6078 shows that
-// this class derives from tVarImageBtn and has a second vftable at +0x110; tVarImageBtn has no shared
-// declaration yet, so the class is declared on tValueBtn, tVarImageBtn's base, and filled to +0x1fc.
-class tWeaponButtonBase : public tValueBtn
+// HYPOTHESIS: only part of the class is declared. 0x004d57ba overrides tVariableBtn's slot 53
+// and reads tSystemButton's +0x184 and tVariableBtn's +0x190 to +0x198, so the class is declared
+// on tVariableBtn (the destructor at 0x004d6078 shows a second vftable at +0x110) and filled to
+// +0x1fc. 0x004d572f's slot 48 (+0xc0) is tSystemButton's vfunction49.
+class tWeaponButtonBase : public tVariableBtn
 {
 public:
 	tWeaponButtonBase();
 	virtual ~tWeaponButtonBase();
-	// HYPOTHESIS: vftable slots, declared virtual without the ones before them, so these do not
-	// hold their slot positions.
-	// HYPOTHESIS: slots 47 and 48 (0x004d572f calls +0xc0 with a bool), declared as tA3WpPnlBtn
-	// declares them; the class that introduces them is not known.
-	virtual void vfunction48();
-	virtual void vfunction49( bool state );
+	// 0x004d57ba (ret 4): the override of tVariableBtn's slot 53.
+	virtual void vfunction54( int n );
+	// HYPOTHESIS: slot 55; its signature is not known. Declared to hold the positions of the
+	// slots after it.
+	virtual void vfunction56();
 	virtual void vfunction57( int index, float value );
 	virtual void vfunction58( float value );
 	virtual void vfunction59( float value );
 	virtual void vfunction60( bool state );
+	// HYPOTHESIS: slot 60; 0x004d57ba calls it with no argument.
+	virtual void vfunction61();
 
-	bool field_17c;	// HYPOTHESIS: tVarImageBtn's byte; 0x004d572f tests it
-	char field_17d[0x184 - 0x17d];
-	int field_184;	// 0x004d572f acts only when it is 1
-	char field_188[0x190 - 0x188];
-	int field_190;	// 0x004d572f stores 0xd or 0 after slot 48
-	char field_194[0x1a4 - 0x194];
+	char field_19c[0x1a4 - 0x19c];
 	// HYPOTHESIS: the array's length; 0x004d5706 indexes it and 0x004d5887 writes +0x1b8.
 	float field_1a4[5];
 	float field_1b8;

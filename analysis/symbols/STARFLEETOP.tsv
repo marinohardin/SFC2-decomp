@@ -6342,7 +6342,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d56e5	function	fn_004d56e5	tWeaponButtonBase	?vfunction60@tWeaponButtonBase@@UAEX_N@Z	claim		none
 0x004d5706	function	fn_004d5706	tWeaponButtonBase	?vfunction57@tWeaponButtonBase@@UAEXHM@Z	claim		none
 0x004d572f	function	fn_004d572f	tWeaponButtonBase	?vfunction58@tWeaponButtonBase@@UAEXM@Z	claim		none
-0x004d57ba	function	fn_004d57ba	tWeaponButtonBase				vtable
+0x004d57ba	function	fn_004d57ba	tWeaponButtonBase	?vfunction54@tWeaponButtonBase@@UAEXH@Z	claim		vtable
 0x004d5887	function	fn_004d5887	tWeaponButtonBase	?vfunction59@tWeaponButtonBase@@UAEXM@Z	claim		none
 0x004d58aa	function	fn_004d58aa	tWeaponButtonBase				vtable
 0x004d5913	function	fn_004d5913		?fn_004d5913@@YAPAVtWeaponButton@@XZ	claim		none
