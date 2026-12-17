@@ -32,6 +32,50 @@ nSwitch::tRequestWithResponse::~tRequestWithResponse()
 {
 }
 
+// MATCH-ONLY: the SDK's smart pointer assignments, defined here because SmartPtr.h only
+// declares them; the original inlines them.
+template< typename tnPtr >
+inline tnPtr* tConstSmartPtr<tnPtr>::operator=( const tnPtr* pPtrCopy )
+{
+	if( fObject != pPtrCopy )
+	{
+		if( fObject != NULL )
+		{
+			fObject->Release();
+		}
+
+		if( pPtrCopy )
+		{
+			fObject = const_cast<tnPtr*>( pPtrCopy );
+			fObject->AddRef();
+		}
+		else
+		{
+			fObject = NULL;
+		}
+	}
+
+	return fObject;
+}
+
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>& tSmartPtr<tnPtr>::operator=( const tSmartPtr<tnPtr>& copy )
+{
+	tConstSmartPtr<tnPtr>::operator=( copy.Get() );
+	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x00716800
+void nSwitch::tRequestWithResponse::fn_00716800( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
+{
+	field_0c = true;
+	if( replyAddress )
+	{
+		field_10 = replyAddress;
+	}
+	field_14 = param_2;
+}
+
 // FUNCTION: STARFLEETOP 0x00716880
 void nSwitch::tRequestWithResponse::vfunction6( nSwitch::tResponse& response )
 {
