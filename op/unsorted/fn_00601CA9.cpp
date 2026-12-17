@@ -3,7 +3,7 @@
 #include "unsorted/nSwitch__tResponse.h"
 
 #include "unsorted/tMetaClientPlayerListPanel.h"
-
+#include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 
 
 
@@ -22,20 +22,20 @@
 
 
 
-// HYPOTHESIS: the response of the get client character request (constructor 0x00553c24); no
-// header yet. Base tResponse (0x10 bytes) followed by a tAddItem at +0x10.
-class tGetClientCharacterResponse : public nSwitch::tResponse
-{
-public:
-	tGetClientCharacterResponse();
+// tGetClientCharacterResponse is declared in its request's header; empty lines keep the line numbers.
 
-	virtual	void StreamOut( nDataStore::tOutput& output ) const;
-	virtual	void StreamIn( nDataStore::tInput& input );
 
-	int32 fn_0058c2e1();
 
-	tAddItem	field_10;
-};
+
+
+
+
+
+
+
+
+
+
 
 class tCharacterInfoProcedure : public nSwitch::tAsyncProcedure
 {
@@ -51,7 +51,7 @@ protected:
 void tCharacterInfoProcedure::fn_00601ca9( const nDataStore::tBuffer* buffer )
 {
 	nDataStore::tInput input( buffer );
-	tGetClientCharacterResponse response;
+	nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse response;
 	input >> response;
 
 	fn_00719050();

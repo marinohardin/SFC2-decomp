@@ -9,6 +9,8 @@
 #define nStoredProcedureArguments__tGetClientCharacterRequest_h
 
 #include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/tAddItem.h"
 #include "unsorted/tAddressMgr.h"
 #include "Common/Database/DatabaseID.h"
 #include <vector>
@@ -24,6 +26,22 @@ namespace nStoredProcedureArguments
 		// the identifier, read here as a third argument; the constructor's ret 0x10 says it
 		// takes four, so its declaration in that unit may have been an older one.
 		tGetClientCharacterRequest( tSmartPtr<tObject_005d3679> replyAddress, const nDatabase::tID& characterID, int32 unknown );
+
+		// The response (RTTI .?AVtGetClientCharacterResponse@tGetClientCharacterRequest@
+		// nStoredProcedureArguments@@), constructor 0x00553c24: the tResponse base (0x10 bytes)
+		// followed by a tAddItem at +0x10.
+		class tGetClientCharacterResponse : public nSwitch::tResponse
+		{
+		public:
+			tGetClientCharacterResponse();
+
+			virtual	void StreamOut( nDataStore::tOutput& output ) const;
+			virtual	void StreamIn( nDataStore::tInput& input );
+
+			int32 fn_0058c2e1();
+
+			tAddItem	field_10;
+		};
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
