@@ -30,6 +30,7 @@ namespace nStoredProcedureArguments { class tGetShipsRequest : public nSwitch::t
 		// HYPOTHESIS: one of the four constructors takes no argument; the others' arguments
 		// are not recovered.
 		tGetShipsRequest();
+		tGetShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 		virtual ~tGetShipsRequest();
 
 		// Slots 1 and 2 are 0x00558c3e and 0x00558c5d, shared with tKillCharactersRequest:
