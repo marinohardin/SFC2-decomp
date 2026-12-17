@@ -195,7 +195,7 @@ struct fn_0046aa10_message {
 // through its virtual destructor) are otherwise unknown.
 struct c_tPanelMgr_value2c : public tValueBase { char m_18[0x14]; };
 struct c_tPanelMgr_value40 : public tValueBase { tString m_18; };
-struct c_tPanelMgr_1b4 { ~c_tPanelMgr_1b4(); char m_00[0x18]; };
+struct c_tPanelMgr_1b4 { ~c_tPanelMgr_1b4(); char m_00[0x14]; int m_14; };	// m_14: 0x00609bb2, 0x00609bce
 struct c_tPanelMgr_22c { virtual ~c_tPanelMgr_22c(); };
 
 // HYPOTHESIS: only members the code touches or the destructor destroys are laid out.

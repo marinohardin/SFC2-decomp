@@ -15566,17 +15566,17 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006091ef	function	fn_006091ef					none
 0x006093aa	function	fn_006093aa					none
 0x006094a3	function	fn_006094a3		?fn_006094a3@tPanelMgr@@QAEXXZ	callers		none
-0x006094c7	function	fn_006094c7					none
+0x006094c7	function	fn_006094c7		?fn_006094c7@tPanelMgr@@QAEXXZ	add		none
 0x006099f1	function	fn_006099f1					none
-0x00609bb2	function	fn_00609bb2					none
-0x00609bce	function	fn_00609bce					none
-0x00609bf3	function	fn_00609bf3	tPanelMgr				vtable
+0x00609bb2	function	fn_00609bb2		?fn_00609bb2@tPanelMgr@@QAEXXZ	claim		none
+0x00609bce	function	fn_00609bce		?fn_00609bce@tPanelMgr@@QAEXXZ	claim		none
+0x00609bf3	function	fn_00609bf3	tPanelMgr	?vfunction15@tPanelMgr@@UAEXPAUc_0046aa10_message@@@Z	claim		vtable
 0x00609c09	function	fn_00609c09	tPanelMgr				vtable
 0x00609ca5	function	fn_00609ca5	tPanelMgr				vtable
 0x00609cfc	function	fn_00609cfc					none
 0x00609dcb	function	fn_00609dcb					none
 0x00609e57	function	fn_00609e57					none
-0x00609ea3	function	fn_00609ea3					none
+0x00609ea3	function	fn_00609ea3		?fn_00609ea3@@YAXXZ	claim		none
 0x00609ecc	function	fn_00609ecc					none
 0x00609ed4	thunk	fn_00609ed4					none
 0x00609ed9	function	fn_00609ed9					none
