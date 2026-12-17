@@ -25,6 +25,12 @@ tCreateAICharactersRequest::tCreateAICharactersRequest( tSmartPtr<nSwitch::tAddr
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00551ec0
+void tCreateAICharactersRequest::fn_00551ec0( std::vector< tAICharacterParameters > value )
+{
+	field_18 = value;
+}
+
 // FUNCTION: STARFLEETOP 0x00551ef4
 void tCreateAICharactersRequest::fn_00551ef4( const tAICharacterParameters* first, const tAICharacterParameters* last )
 {

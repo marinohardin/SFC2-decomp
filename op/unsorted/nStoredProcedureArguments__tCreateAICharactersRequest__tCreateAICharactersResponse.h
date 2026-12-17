@@ -59,6 +59,10 @@ namespace nStoredProcedureArguments
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 
+		// HYPOTHESIS: the class and meaning; 0x00551ec0 takes the vector by value and passes it
+		// to 0x005521f3 (taken as the vector's operator=) on the member at +0x18.
+		void fn_00551ec0( std::vector< tAICharacterParameters > value );
+
 		// HYPOTHESIS: the name and meaning; 0x00551ef4 forwards both arguments to the vector's
 		// assign.
 		void fn_00551ef4( const tAICharacterParameters* first, const tAICharacterParameters* last );
