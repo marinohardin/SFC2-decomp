@@ -26,6 +26,20 @@ template<> inline void _Construct( tServCharacter* _P, const tServCharacter& _V 
 }
 };
 
+// The member-by-member assignment of a mission entry: the base, then each member in order.
+// MATCH-ONLY: written out so that it has a definition to carry its address; the original's was
+// presumably the compiler's implicit one.
+// FUNCTION: STARFLEETOP 0x005401e6
+tMissionProfile::tMissionInfo& tMissionProfile::tMissionInfo::operator=( const tMissionInfo& source )
+{
+	(nDataStore::tStreamable&)*this = source;
+	field_0c = source.field_0c;
+	field_10 = source.field_10;
+	field_20 = source.field_20;
+	field_30 = source.field_30;
+	return *this;
+}
+
 // The game's out-of-line copy of the library's vector::push_back (<vector>) for mission profiles;
 // insert( end(), _X ) is inlined down to the call of insert( _P, 1, _X ) (0x005406e8).
 // HYPOTHESIS: the element type, from the _Construct at 0x0054008d beside it.
