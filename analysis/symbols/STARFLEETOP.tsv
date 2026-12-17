@@ -21516,9 +21516,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00732ef0	function	fn_00732ef0					none
 0x00732f60	function	fn_00732f60		?fn_00732f60@fn_00732f60_owner@@QAEHHH@Z	claim		none
 0x00732f70	function	fn_00732f70		?fn_00732f70@@YAPADXZ	claim		none
-0x00732f80	function	fn_00732f80					none
+0x00732f80	function	fn_00732f80		?fn_00732f80@@YAXXZ	claim		none
 0x00732fa0	function	fn_00732fa0					none
-0x007330b0	function	fn_007330b0					none
+0x007330b0	function	fn_007330b0		?fn_007330b0@@YIXPAD@Z	add		none
 0x00733170	function	fn_00733170		?fn_00733170@@YAPADXZ	add		none
 0x00733190	function	fn_00733190					none
 0x007331d0	function	fn_007331d0					none

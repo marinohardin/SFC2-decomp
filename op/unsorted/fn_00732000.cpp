@@ -65,3 +65,16 @@ char* fn_00732f70()
 {
 	return fn_00733170() + 4;
 }
+
+// HYPOTHESIS: a __fastcall free function on the record; only ecx is evident at the call.
+void __fastcall fn_007330b0(char* record);
+
+// FUNCTION: STARFLEETOP 0x00732f80
+void fn_00732f80()
+{
+	char* record = fn_00733170();
+	if (record != NULL)
+	{
+		fn_007330b0(record);
+	}
+}
