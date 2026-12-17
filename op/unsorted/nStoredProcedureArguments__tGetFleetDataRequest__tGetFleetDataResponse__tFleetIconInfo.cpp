@@ -1,6 +1,44 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nStoredProcedureArguments__tGetFleetDataRequest__tGetFleetDataResponse__tFleetIconInfo.cpp
-// Functions: 0x005544bb to 0x005545e8, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	nStoredProcedureArguments__tGetFleetDataRequest__tGetFleetDataResponse__tFleetIconInfo.cpp
+//
+//	Name from the exe's RTTI
+//	(.?AVtFleetIconInfo@tGetFleetDataResponse@tGetFleetDataRequest@nStoredProcedureArguments@@).
+
+#include "unsorted/nStoredProcedureArguments__tGetFleetDataRequest.h"
+#include "unsorted/tHexPoint.h"
+
+namespace nStoredProcedureArguments
+{
+
+	// HYPOTHESIS: the response declares only what this unit needs.
+	class tGetFleetDataRequest::tGetFleetDataResponse
+	{
+	public:
+		class tFleetIconInfo : public nDataStore::tStreamable
+		{
+		public:
+			tFleetIconInfo();
+
+			virtual	void StreamOut( nDataStore::tOutput& output ) const;
+			virtual	void StreamIn( nDataStore::tInput& input );
+
+		protected:
+			// HYPOTHESIS: the types of the plain fields; the constructor leaves +0x48 alone.
+			nDatabase::tID field_0c;
+			nDatabase::tID field_1c;
+			tHexPoint field_2c;
+			int field_40;
+			bool field_44;
+			int field_48;
+			int field_4c;
+		};
+	};
+
+	// FUNCTION: STARFLEETOP 0x005544bb
+	tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo::tFleetIconInfo()
+		: field_40( -1 ),
+		  field_44( false ),
+		  field_4c( 0 )
+	{
+	}
+
+};

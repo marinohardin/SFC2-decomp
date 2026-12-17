@@ -10196,7 +10196,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005541af	function	fn_005541af		?fn_005541af@fn_005541af_vector@@QAEXH@Z	claim		none
 0x005541c0	function	fn_005541c0					none
 0x00554223	function	fn_00554223					none
-0x005544bb	function	nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo::tFleetIconInfo	nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo				rtti
+0x005544bb	function	nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo::tFleetIconInfo	nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo	??0tFleetIconInfo@tGetFleetDataResponse@tGetFleetDataRequest@nStoredProcedureArguments@@QAE@XZ	claim		rtti
 0x00554518	function	nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo::scalar_deleting_destructor	nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo				rtti
 0x00554534	function	nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo::~tFleetIconInfo	nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo				rtti
 0x0055458a	function	fn_0055458a	nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo				vtable
