@@ -5405,12 +5405,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c0bae	function	fn_004c0bae					none
 0x004c0bf9	function	tShipSpeedBar::scalar_deleting_destructor	tShipSpeedBar	??_GtShipSpeedBar@@UAEPAXI@Z	claim		rtti
 0x004c0c15	function	tShipSpeedBar::~tShipSpeedBar	tShipSpeedBar	??1tShipSpeedBar@@UAE@XZ	claim		claim
-0x004c0c2a	function	fn_004c0c2a					none
-0x004c0c5f	function	tGameSpeedBar::tGameSpeedBar	tGameSpeedBar				rtti
+0x004c0c2a	function	fn_004c0c2a		?fn_004c0c2a@@YAPAVtGameSpeedBar@@XZ	claim		none
+0x004c0c5f	function	tGameSpeedBar::tGameSpeedBar	tGameSpeedBar	??0tGameSpeedBar@@QAE@XZ	add		rtti
 0x004c0d28	function	tGameSpeedBar::scalar_deleting_destructor	tGameSpeedBar	??_GtGameSpeedBar@@UAEPAXI@Z	claim		rtti
 0x004c0d44	function	tGameSpeedBar::~tGameSpeedBar	tGameSpeedBar	??1tGameSpeedBar@@UAE@XZ	claim		claim
-0x004c0dbc	function	fn_004c0dbc					none
-0x004c0df1	function	tTurnRateBar::tTurnRateBar	tTurnRateBar				rtti
+0x004c0dbc	function	fn_004c0dbc		?fn_004c0dbc@@YAPAVtTurnRateBar@@XZ	claim		none
+0x004c0df1	function	tTurnRateBar::tTurnRateBar	tTurnRateBar	??0tTurnRateBar@@QAE@XZ	add		rtti
 0x004c0eb7	function	tTurnRateBar::scalar_deleting_destructor	tTurnRateBar	??_GtTurnRateBar@@UAEPAXI@Z	claim		rtti
 0x004c0ed3	function	tTurnRateBar::~tTurnRateBar	tTurnRateBar	??1tTurnRateBar@@UAE@XZ	claim		claim
 0x004c0f6e	function	fn_004c0f6e		?fn_004c0f6e@@YAPAVtChargeRateBar@@XZ	claim		none
