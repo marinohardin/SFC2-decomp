@@ -14701,7 +14701,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ee4d5	function	fn_005ee4d5					none
 0x005ee5d4	function	fn_005ee5d4		?fn_005ee5d4@tMatchedMission@@QAEXPAVtEntity@@@Z	callers		none
 0x005ee757	function	fn_005ee757		?fn_005ee757@fn_005ee1f6_owner@@QAEXXZ	claim		none
-0x005ee7b7	function	fn_005ee7b7					none
+0x005ee7b7	function	fn_005ee7b7		?fn_005ee7b7@fn_005ee1f6_owner@@QAEXXZ	claim		none
 0x005ee800	function	fn_005ee800					none
 0x005ee872	function	fn_005ee872		?fn_005ee872@fn_005ee1f6_owner@@QAEEXZ	claim		none
 0x005ee894	function	fn_005ee894					none

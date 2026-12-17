@@ -24,6 +24,7 @@ public:
 	long fn_005ee2ab();
 	unsigned char* fn_005ee30a();
 	void fn_005ee757();
+	void fn_005ee7b7();
 	unsigned char fn_005ee872();
 	void fn_005eeca9( unsigned char value );
 	unsigned char fn_005eecb6();
@@ -160,6 +161,14 @@ void fn_005ee1f6_owner::fn_005ee757()
 	tOptex::tGuard guard( &f_19c );
 	fn_0060d7c6();
 	nLog::info << "MNE: tMissionCtrlC::StartMultiplayerGame() -> To Briefing Screen" << nLog::report;
+	fn_0046a62d( "RunCampaign" );
+}
+
+// FUNCTION: STARFLEETOP 0x005ee7b7
+void fn_005ee1f6_owner::fn_005ee7b7()
+{
+	tOptex::tGuard guard( &f_19c );
+	fn_0060d7c6();
 	fn_0046a62d( "RunCampaign" );
 }
 
