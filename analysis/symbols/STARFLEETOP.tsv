@@ -2084,7 +2084,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00438c39	function	fn_00438c39	tBridgeSystem	?vfunction82@tBridgeSystem@@UAEHXZ	claim		none
 0x00438c3d	function	tDamageControlGroupSystem::scalar_deleting_destructor	tDamageControlGroupSystem	??_GtDamageControlGroupSystem@@UAEPAXI@Z	claim		rtti
 0x00438c59	function	tDamageControlGroupSystem::~tDamageControlGroupSystem	tDamageControlGroupSystem	??1tDamageControlGroupSystem@@UAE@XZ	claim		claim
-0x00438c64	function	fn_00438c64					none
+0x00438c64	function	fn_00438c64		?fn_00438c64@tDamageControlGroupSystem@@QAEHXZ	claim		none
 0x00438cd0	function	fn_00438cd0	tDamageControlGroupSystem	?vfunction39@tDamageControlGroupSystem@@UAEXM@Z	claim		none
 0x00438cea	function	fn_00438cea					none
 0x00438de6	function	fn_00438de6	tDamageControlSystem				vtable
