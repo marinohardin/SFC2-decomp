@@ -7,6 +7,23 @@
 void fn_0060d7c6();
 bool fn_0046a62d( char* name );
 
+// HYPOTHESIS: the class of the sub-object at +0x18 is not identified; 0x0045bd12 copies another one
+// into it or reads one, going by its single pointer argument.
+class fn_0045bd12_owner
+{
+public:
+	void fn_0045bd12( const fn_0045bd12_owner* other );
+};
+
+// HYPOTHESIS: the class and name of the global at 0x00c2f468 are not known.
+class fn_00534f60_owner
+{
+public:
+	void fn_00534f60();
+};
+
+extern fn_00534f60_owner g_00c2f468;
+
 // HYPOTHESIS: the class of the members below is not identified (no name or vftable is tied
 // to them). It may be tMatchedMission, whose 0x005ee5d4 (hypothesised) follows in this page.
 // Only the offsets they use are laid out; member names and types are not recovered. That the
@@ -16,8 +33,10 @@ class fn_005ee1f6_owner
 public:
 	bool fn_005ee15c( void* argument );
 	bool fn_005ee1a9( void* argument );
-	// HYPOTHESIS: the argument's type is not identified; 0x005ee800 is not recovered.
+	// HYPOTHESIS: the argument's type is not identified; only its sub-object at +0x18 is used.
 	void fn_005ee800( void* argument, bool flag );
+	void fn_005ee894();
+	void fn_005ef111( int state );
 	unsigned char fn_005ee1f6();
 	std::string fn_005ee218();
 	unsigned char fn_005ee289();
@@ -170,6 +189,19 @@ void fn_005ee1f6_owner::fn_005ee7b7()
 	tOptex::tGuard guard( &f_19c );
 	fn_0060d7c6();
 	fn_0046a62d( "RunCampaign" );
+}
+
+// FUNCTION: STARFLEETOP 0x005ee800
+void fn_005ee1f6_owner::fn_005ee800( void* argument, bool flag )
+{
+	tOptex::tGuard guard( &f_19c );
+	f_04 = 1;
+	reinterpret_cast<fn_0045bd12_owner*>( &f_06[ 0x18 - 0x06 ] )->fn_0045bd12(
+		reinterpret_cast<fn_0045bd12_owner*>( static_cast<unsigned char*>( argument ) + 0x18 ) );
+	g_00c2f468.fn_00534f60();
+	f_05 = flag;
+	fn_005ee894();
+	fn_005ef111( 2 );
 }
 
 // FUNCTION: STARFLEETOP 0x005ee872
