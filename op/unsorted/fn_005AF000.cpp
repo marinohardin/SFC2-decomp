@@ -56,6 +56,20 @@ bool fn_005af141_object::fn_005af141( int value )
 	return fn_005af141_find( field_84.begin(), field_84.end(), value ) != field_84.end();
 }
 
+// FUNCTION: STARFLEETOP 0x005af1ce
+template<> std::vector<fn_005bb6fc_element>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+void fn_005af1ce_use( std::vector<fn_005bb6fc_element> * elements )
+{
+	elements->~vector();
+}
+
 // HYPOTHESIS: the library's vector::push_back for two element types that are not identified
 // (their insert( iterator, size_type, const T& ) is 0x005af5ae and 0x005af7d1).
 struct fn_005af201_element
@@ -86,6 +100,20 @@ public:
 void fn_005af201_vector::push_back( const fn_005af201_element& _X )
 {
 	insert( end(), 1, _X );
+}
+
+// FUNCTION: STARFLEETOP 0x005af266
+template<> std::vector<fn_005af139_object>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+void fn_005af266_use( std::vector<fn_005af139_object> * objects )
+{
+	objects->~vector();
 }
 
 // FUNCTION: STARFLEETOP 0x005af306
