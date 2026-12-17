@@ -7,7 +7,7 @@ struct tS {
 	char d;
 };
 
-// HYPOTHESIS: constructor of tAIUnitData (no header yet); members and tS are guessed from the stores
+// HYPOTHESIS: the constructor of a class the exe does not name (RTTI's tAIUnitData is the class in tAIUnitData.h); members and tS are guessed from the stores
 class tX {
 public:
 	tS f0;
