@@ -48,3 +48,18 @@ fn_005e95b8_object::~fn_005e95b8_object()
 		fn_005e9b49();
 	fn_005d97c1();
 }
+
+// The game's out-of-line copy of the library's std::map insert, for a map of two 4-byte types; it
+// calls the tree's insert (0x0057f946).
+// HYPOTHESIS: key is int and value long, as for 0x005bbf50.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005e9402
+template<> std::map<int, long>::_Pairib std::map<int, long>::insert( const value_type& _X )
+{
+	_Imp::_Pairib _Ans = _Tr.insert( _X );
+	return ( _Pairib( _Ans.first, _Ans.second ) );
+}
+
+// MATCH-ONLY: the caller of 0x005e9402 is not written yet; VC6 emits the specialization only
+// once the class is instantiated, as in unsorted/fn_005BB000.cpp.
+template class std::map<int, long>;

@@ -14494,7 +14494,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005e9343	function	fn_005e9343					none
 0x005e93c2	function	fn_005e93c2					none
 0x005e93fa	function	fn_005e93fa		??1tValue@tTree_005ea14b@@QAE@XZ	callers		none
-0x005e9402	function	fn_005e9402					none
+0x005e9402	function	fn_005e9402		?insert@?$map@HJU?$less@H@std@@V?$allocator@J@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@HU?$pair@$$CBHJ@std@@U_Kfn@?$map@HJU?$less@H@std@@V?$allocator@J@2@@2@U?$less@H@2@V?$allocator@J@2@@std@@_N@2@ABU?$pair@$$CBHJ@2@@Z	claim		none
 0x005e9425	function	fn_005e9425					none
 0x005e9499	function	fn_005e9499		?fn_005e9499@tMetaClientMapSub@@QAEXXZ	callers		none
 0x005e94ef	function	fn_005e94ef		?fn_005e94ef@tMetaClientMapSub@@QAEXJ@Z	callers		none
