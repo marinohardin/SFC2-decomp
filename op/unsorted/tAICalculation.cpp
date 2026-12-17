@@ -24,6 +24,27 @@ tAICalculation::~tAICalculation()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0051d9ba
+void tAICalculation::fn_0051d9ba( long param_1 )
+{
+	field_20 = param_1;
+	switch ( param_1 )
+	{
+		case 0:
+			field_10 = g_007b0088;
+			break;
+		case 1:
+			field_10 = g_007b008c;
+			break;
+		case 2:
+			field_10 = g_007b0090;
+			break;
+		case 3:
+			field_10 = g_007b0094;
+			break;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0051d9ef
 void fn_0051d9ef_Object::fn_0051d9ef()
 {
