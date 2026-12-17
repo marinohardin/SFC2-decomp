@@ -15,10 +15,8 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include <vector>
 
-namespace nStoredProcedureArguments
-{
-
-	class tGetCharacterOpenBidShipIDsRequest : public nSwitch::tRequestWithResponse
+// One line, so tools/manifest.py qualifies the class with its namespace.
+namespace nStoredProcedureArguments { class tGetCharacterOpenBidShipIDsRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
 		class tGetCharacterOpenBidShipIDsResponse : public nSwitch::tResponse
