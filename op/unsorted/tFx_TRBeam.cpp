@@ -2,7 +2,24 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 
 #include "unsorted/tFx_TRBeam.h"
+#include "unsorted/tFx_ESGLance.h"
 #include "unsorted/tApp3dBase.h"
+
+// FUNCTION: STARFLEETOP 0x00508115
+tFx_TRBeam::tFx_TRBeam()
+{
+	field_38 = 0.0f;
+	field_3c = 1.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x00508131
+void tFx_ESGLance::vfunction12(const tPoint3 &p, const tPoint3 &p2, float a)
+{
+	vfunction5();
+	field_20 = p;
+	field_2c = p2;
+	field_38 = a;
+}
 
 // FUNCTION: STARFLEETOP 0x0050878d
 void tFx_TRBeam::vfunction2(void *a)
