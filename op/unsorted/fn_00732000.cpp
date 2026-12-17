@@ -3,6 +3,36 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <windows.h>
+
+// HYPOTHESIS: the type and name of this cached system page size.
+extern unsigned long g_00c7fe50;
+
+// HYPOTHESIS: __fastcall free functions; the argument arrives in ecx.
+// FUNCTION: STARFLEETOP 0x00732370
+void* __fastcall fn_00732370(unsigned long size)
+{
+	return HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, size);
+}
+
+// FUNCTION: STARFLEETOP 0x00732390
+void __fastcall fn_00732390(void* memory)
+{
+	HeapFree(GetProcessHeap(), 0, memory);
+}
+
+// FUNCTION: STARFLEETOP 0x00732710
+unsigned long fn_00732710()
+{
+	if (g_00c7fe50 == 0)
+	{
+		SYSTEM_INFO info;
+		GetSystemInfo(&info);
+		g_00c7fe50 = info.dwPageSize;
+	}
+	return g_00c7fe50;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00732f60_owner
 {

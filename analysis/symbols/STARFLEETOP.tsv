@@ -21493,14 +21493,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00732110	function	fn_00732110					none
 0x00732150	function	fn_00732150					none
 0x00732355	function	fn_00732355					none
-0x00732370	function	fn_00732370					none
-0x00732390	function	fn_00732390					none
+0x00732370	function	fn_00732370		?fn_00732370@@YIPAXK@Z	claim		none
+0x00732390	function	fn_00732390		?fn_00732390@@YIXPAX@Z	claim		none
 0x007323b0	function	fn_007323b0					none
 0x00732500	function	fn_00732500					none
 0x00732530	function	fn_00732530					none
 0x007325c0	function	fn_007325c0					none
 0x00732650	function	fn_00732650					none
-0x00732710	function	fn_00732710					none
+0x00732710	function	fn_00732710		?fn_00732710@@YAKXZ	claim		none
 0x00732740	function	fn_00732740					none
 0x007327db	function	fn_007327db					none
 0x007327e1	function	fn_007327e1					none
