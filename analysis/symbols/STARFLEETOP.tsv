@@ -1734,8 +1734,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00433b7d	function	tNetMsg_kSessionChat::mGetMap	tNetMsg_kSessionChat	?mGetMap@tNetMsg_kSessionChat@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
 0x00433b83	function	fn_00433b83					none
 0x00433b8b	function	fn_00433b8b					none
-0x00433c46	function	fn_00433c46		?fn_00433c46@tNetControl@@QAEXXZ	callers		none
-0x00433c7e	function	fn_00433c7e					none
+0x00433c46	function	fn_00433c46		?fn_00433c46@tNetControl@@QAEXXZ	claim		none
+0x00433c7e	function	fn_00433c7e		?fn_00433c7e@tNetControl@@QAEXHH@Z	claim		none
 0x00433ca0	function	fn_00433ca0					none
 0x00433d8a	function	fn_00433d8a					none
 0x00433dde	function	fn_00433dde					none
@@ -1744,7 +1744,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00433f3e	function	fn_00433f3e					none
 0x00433f49	function	fn_00433f49	tNetControl	?fn_00433f49@tNetControl@@QAEXI@Z	claim		none
 0x00433f5c	function	fn_00433f5c					none
-0x00433fca	function	fn_00433fca					none
+0x00433fca	function	fn_00433fca		?fn_00433fca@tNetControl@@QAEXH@Z	claim		none
 0x00433fdc	function	fn_00433fdc					none
 0x00434042	function	fn_00434042					none
 0x0043405f	function	tNetControl::mQueueMsg	tNetControl	?mQueueMsg@tNetControl@@QAEXPAUtNetMsg@@HHN@Z	claim		claim
