@@ -11014,7 +11014,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00569087	function	nAsyncDatabaseProcedure::tStoreShips::~tStoreShips	nAsyncDatabaseProcedure::tStoreShips	??1tStoreShips@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
 0x005690e4	function	fn_005690e4					none
 0x005692ff	function	fn_005692ff					none
-0x00569356	function	fn_00569356	nAsyncDatabaseProcedure::tStoreShips				vtable
+0x00569356	function	fn_00569356	nAsyncDatabaseProcedure::tStoreShips	?vfunction5@tStoreShips@nAsyncDatabaseProcedure@@UAEXXZ	claim		vtable
 0x005693f4	function	fn_005693f4					none
 0x005694e8	function	nAsyncDatabaseProcedure::tTradeInShip::scalar_deleting_destructor	nAsyncDatabaseProcedure::tTradeInShip				rtti
 0x00569504	function	nAsyncDatabaseProcedure::tTradeInShip::~tTradeInShip	nAsyncDatabaseProcedure::tTradeInShip				rtti
