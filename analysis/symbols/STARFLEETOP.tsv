@@ -12696,7 +12696,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005af179	function	fn_005af179	nAsyncMapProcedures::tMoveAIs	?vfunction5@tMoveAIs@nAsyncMapProcedures@@UAEXXZ	claim		none
 0x005af1ce	function	fn_005af1ce		??1?$vector@Ufn_005bb6fc_element@@V?$allocator@Ufn_005bb6fc_element@@@std@@@std@@QAE@XZ	claim		none
 0x005af201	function	fn_005af201		?push_back@fn_005af201_vector@@QAEXABUfn_005af201_element@@@Z	claim		none
-0x005af212	function	fn_005af212					none
+0x005af212	function	fn_005af212		?erase@?$vector@Ufn_005bb6fc_element@@V?$allocator@Ufn_005bb6fc_element@@@std@@@std@@QAEPAUfn_005bb6fc_element@@PAU3@@Z	claim		none
 0x005af266	function	fn_005af266		??1?$vector@Vfn_005af139_object@@V?$allocator@Vfn_005af139_object@@@std@@@std@@QAE@XZ	claim		none
 0x005af299	function	fn_005af299					none
 0x005af306	function	fn_005af306		?push_back@fn_005af306_vector@@QAEXABUfn_005af306_element@@@Z	claim		none

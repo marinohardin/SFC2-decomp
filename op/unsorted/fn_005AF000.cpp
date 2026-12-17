@@ -110,6 +110,23 @@ void fn_005af201_vector::push_back( const fn_005af201_element& _X )
 	insert( end(), 1, _X );
 }
 
+// The library's vector::erase( iterator ) for the element of 0x005af1ce.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005af212
+template<> fn_005bb6fc_element* std::vector<fn_005bb6fc_element>::erase( fn_005bb6fc_element* _P )
+{
+	copy( _P + 1, end(), _P );
+	_Destroy( _Last - 1, _Last );
+	--_Last;
+	return (_P);
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the erase above out of line.
+void fn_005af212_use( std::vector<fn_005bb6fc_element> * elements )
+{
+	elements->erase( elements->begin() );
+}
+
 // FUNCTION: STARFLEETOP 0x005af266
 template<> std::vector<fn_005af139_object>::~vector()
 {
