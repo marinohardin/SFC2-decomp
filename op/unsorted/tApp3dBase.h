@@ -188,7 +188,9 @@ public:
 	// int here so that tSfcApp3d's unsigned int member of this name keeps its non-virtual symbol.
 	virtual bool vfunction15(int);    // +0x38
 	virtual void vfunction16();
-	virtual void vfunction17();
+	// +0x40: the base's body 0x004d3c89 is xor al,al; ret 0x10, and tSfcApp3d's vtable
+	// (0x00795970) holds its four-argument bool member 0x0040b5e6 in the same slot.
+	virtual bool vfunction17(int, int, int, int);
 	virtual void vfunction18();
 	virtual void vfunction19();
 	virtual bool vfunction20();
