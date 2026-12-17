@@ -16021,7 +16021,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00619b00	thunk	fn_00619b00	exception				vtable
 0x00619b10	function	fn_00619b10					none
 0x00619b30	function	fn_00619b30		??0fn_00619b30_Error@@QAE@PBDABVfn_00619a20_Context@@@Z	claim		none
-0x00619b50	function	fn_00619b50					none
+0x00619b50	function	fn_00619b50		??0fn_00619b50_Error@@QAE@PBDABVfn_00619a20_Context@@@Z	claim		none
 0x00619b70	function	std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::_Eos	std::basic_string<char,std::char_traits<char>,std::allocator<char>_>	?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z	mangled		mangled
 0x00619bc0	function	fn_00619bc0					none
 0x0061a550	function	fn_0061a550					none
