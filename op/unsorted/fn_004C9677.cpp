@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004C9677.cpp
-// Functions: 0x004c9677 to 0x004c96dd, 4 in op/UNITS.tsv
+//	fn_004C9677.cpp: functions of the 0x004c9000 page.
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/tValueBtn.h"
+
+// FUNCTION: STARFLEETOP 0x004c96c2
+void tValueBtn::vfunction42()
+{
+	tControl::vfunction42();
+	field_144.fn_00685fc0( this );
+}

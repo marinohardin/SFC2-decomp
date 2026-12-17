@@ -49,6 +49,8 @@ public:
 	virtual ~tValueBtn();
 	// 0x004c1989: the override of tControl's slot 41.
 	virtual void *vfunction41();
+	// 0x004c96c2: tControl's slot 42, then 0x00685fc0 on field_144.
+	virtual void vfunction42();
 	// 0x00686ef0 (ret 4), described above; the override of tControl's slot 43.
 	virtual void vfunction43( tPoint pt );
 
