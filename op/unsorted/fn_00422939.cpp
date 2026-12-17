@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00422939.cpp
-// Functions: 0x00422939 to 0x00422ff8, 9 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	Free and unattributed functions of the 4 KB page at 0x00422000 whose unit is not known.
+// Evidence:  page (op/UNITS.tsv); original file unknown.
+
+#include "unsorted/tEntity.h"
+
+// HYPOTHESIS: the ship's current position; +0x34 is tEntity's fCurrPos.
+// MATCH-ONLY: tObject_0042496f declares no members, so the offset is written out.
+// FUNCTION: STARFLEETOP 0x00422cba
+tPoint3 &tObject_0042496f::fn_00422cba()
+{
+	return *(tPoint3 *)((char *)this + 0x34);
+}

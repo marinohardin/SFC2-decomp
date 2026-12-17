@@ -1121,7 +1121,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042291d	function	tTestEntity::scalar_deleting_destructor	tTestEntity				rtti
 0x00422939	function	fn_00422939					none
 0x00422a36	function	fn_00422a36	tEntityControlShip				vtable
-0x00422cba	function	fn_00422cba					none
+0x00422cba	function	fn_00422cba		?fn_00422cba@tObject_0042496f@@QAEAAUtPoint3@@XZ	claim		none
 0x00422cbe	function	fn_00422cbe	tEntityControlShip	?fn_00422cbe@tEntityControlShip@@UAEXXZ	claim		none
 0x00422cd3	function	tNetMsg_kWarpOut::~tNetMsg_kWarpOut	tNetMsg_kWarpOut				rtti
 0x00422d13	function	fn_00422d13					none
