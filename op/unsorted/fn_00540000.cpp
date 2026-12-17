@@ -1,6 +1,58 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00540000.cpp
-// Functions: 0x0054008d to 0x00540fd5, 28 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <vector>
+#include "unsorted/tMissionProfile.h"
+#include "unsorted/tServCharacter.h"
+
+// The game's out-of-line copy of the library's inline _Construct (<xmemory>) for a mission
+// profile, which vector< tMissionProfile > uses to copy an element into place.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x0042c91b.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x0054008d
+template<> inline void _Construct( tMissionProfile* _P, const tMissionProfile& _V )
+{
+	new ((void*)_P) tMissionProfile(_V);
+}
+};
+
+// The game's out-of-line copy of the library's inline _Construct (<xmemory>) for a character,
+// through tServCharacter's implicit copy constructor (0x00541e73).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x0042c91b.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x005400ba
+template<> inline void _Construct( tServCharacter* _P, const tServCharacter& _V )
+{
+	new ((void*)_P) tServCharacter(_V);
+}
+};
+
+// The game's out-of-line copy of the library's vector::push_back (<vector>) for mission profiles;
+// insert( end(), _X ) is inlined down to the call of insert( _P, 1, _X ) (0x005406e8).
+// HYPOTHESIS: the element type, from the _Construct at 0x0054008d beside it.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x0042cb45.
+// FUNCTION: STARFLEETOP 0x005405eb
+template<> void std::vector< tMissionProfile >::push_back( const tMissionProfile& _X )
+{
+	insert(end(), _X);
+}
+
+// The game's out-of-line copy of the library's vector::push_back (<vector>) for characters;
+// insert( end(), _X ) is inlined down to the call of insert( _P, 1, _X ) (0x0054091e).
+// HYPOTHESIS: the element type, from the _Construct at 0x005400ba.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x0042cb45.
+// FUNCTION: STARFLEETOP 0x005406d7
+template<> void std::vector< tServCharacter >::push_back( const tServCharacter& _X )
+{
+	insert(end(), _X);
+}
+
+// MATCH-ONLY: the callers of the two push_back copies are in other units; taking their
+// addresses keeps the specializations above out of line in this unit.
+void fn_005406d7_user( std::vector< tMissionProfile >* profiles, const tMissionProfile& profile,
+	std::vector< tServCharacter >* characters, const tServCharacter& character )
+{
+	void (std::vector< tMissionProfile >::*addProfile)( const tMissionProfile& ) = &std::vector< tMissionProfile >::push_back;
+	(profiles->*addProfile)( profile );
+	void (std::vector< tServCharacter >::*addCharacter)( const tServCharacter& ) = &std::vector< tServCharacter >::push_back;
+	(characters->*addCharacter)( character );
+}

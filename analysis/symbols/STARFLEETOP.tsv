@@ -9285,8 +9285,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053fece	function	nDataStore::operator<<		??6nDataStore@@YAAAVtOutput@0@AAV10@ABV?$vector@Vfn_0054340c_owner@@V?$allocator@Vfn_0054340c_owner@@@std@@@std@@@Z	claim		claim
 0x0053ff43	function	nDataStore::operator>>		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@Vfn_0053f491_elem@@V?$allocator@Vfn_0053f491_elem@@@std@@@std@@@Z	claim		claim
 0x0053ffd7	function	nDataStore::operator>>		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@Vfn_0054340c_owner@@V?$allocator@Vfn_0054340c_owner@@@std@@@std@@@Z	claim		claim
-0x0054008d	function	fn_0054008d		?_Construct@std@@YAXPAVfn_0053f491_elem@@ABV2@@Z	callers		none
-0x005400ba	function	fn_005400ba		?_Construct@std@@YAXPAVfn_0054340c_owner@@ABV2@@Z	callers		none
+0x0054008d	function	fn_0054008d		?_Construct@std@@YAXPAVtMissionProfile@@ABV2@@Z	claim		none
+0x005400ba	function	fn_005400ba		?_Construct@std@@YAXPAVtServCharacter@@ABV2@@Z	claim		none
 0x005400e7	function	fn_005400e7					none
 0x0054014a	function	tMissionProfile::tMissionProfile	tMissionProfile	??0tMissionProfile@@QAE@ABV0@@Z	claim		rtti
 0x005401e6	function	fn_005401e6					none
@@ -9294,11 +9294,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005402b2	function	fn_005402b2		??0?$vector@VtTeamInfo@@V?$allocator@VtTeamInfo@@@std@@@std@@QAE@ABV01@@Z	add		none
 0x0054031d	function	fn_0054031d					none
 0x0054052b	function	fn_0054052b		?reserve@?$vector@Vfn_0053f491_elem@@V?$allocator@Vfn_0053f491_elem@@@std@@@std@@QAEXI@Z	callers		none
-0x005405eb	function	fn_005405eb		?push_back@?$vector@Vfn_0053f491_elem@@V?$allocator@Vfn_0053f491_elem@@@std@@@std@@QAEXABVfn_0053f491_elem@@@Z	callers		none
+0x005405eb	function	fn_005405eb		?push_back@?$vector@VtMissionProfile@@V?$allocator@VtMissionProfile@@@std@@@std@@QAEXABVtMissionProfile@@@Z	claim		none
 0x005405fc	function	fn_005405fc		?reserve@?$vector@Vfn_0054340c_owner@@V?$allocator@Vfn_0054340c_owner@@@std@@@std@@QAEXI@Z	callers		none
-0x005406d7	function	fn_005406d7					none
-0x005406e8	function	fn_005406e8					none
-0x0054091e	function	fn_0054091e					none
+0x005406d7	function	fn_005406d7		?push_back@?$vector@VtServCharacter@@V?$allocator@VtServCharacter@@@std@@@std@@QAEXABVtServCharacter@@@Z	claim		none
+0x005406e8	function	fn_005406e8		?insert@?$vector@VtMissionProfile@@V?$allocator@VtMissionProfile@@@std@@@std@@QAEXPAVtMissionProfile@@IABV3@@Z	add		none
+0x0054091e	function	fn_0054091e		?insert@?$vector@VtServCharacter@@V?$allocator@VtServCharacter@@@std@@@std@@QAEXPAVtServCharacter@@IABV3@@Z	add		none
 0x00540bd3	function	fn_00540bd3					none
 0x00540bdf	function	fn_00540bdf					none
 0x00540beb	function	fn_00540beb					none
@@ -9349,7 +9349,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00541a72	function	fn_00541a72					none
 0x00541d33	function	tServCharacter::scalar_deleting_destructor	tServCharacter				rtti
 0x00541d4f	function	tServCharacter::~tServCharacter	tServCharacter				rtti
-0x00541e73	function	tServCharacter::tServCharacter	tServCharacter				rtti
+0x00541e73	function	tServCharacter::tServCharacter	tServCharacter	??0tServCharacter@@QAE@ABV0@@Z	add		rtti
 0x00541f81	function	fn_00541f81					none
 0x0054231a	function	fn_0054231a	tServCharacter				vtable
 0x0054258b	function	fn_0054258b	tServCharacter				vtable
