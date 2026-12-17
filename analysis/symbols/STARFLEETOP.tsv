@@ -19322,9 +19322,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006ccf00	function	fn_006ccf00		?fn_006ccf00@@YAHIPADH@Z	claim		none
 0x006ccf20	function	fn_006ccf20		?fn_006ccf20@@YAHPADHPAUsockaddr_in@@PAPAUhostent@@@Z	claim		none
 0x006ccfc0	function	fn_006ccfc0		?fn_006ccfc0@@YAXPAEHPAD@Z	claim		none
-0x006cd070	function	fn_006cd070		?fn_006cd070@@YADE@Z	callers		none
+0x006cd070	function	fn_006cd070		?fn_006cd070@@YADE@Z	claim		none
 0x006cd0a0	function	fn_006cd0a0					none
-0x006cd210	function	fn_006cd210					none
+0x006cd210	function	fn_006cd210		?fn_006cd210@@YAXPAD0@Z	claim		none
 0x006cd230	function	fn_006cd230					none
 0x006cd490	function	fn_006cd490					none
 0x006cd590	function	fn_006cd590					none
@@ -19346,7 +19346,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006cdde0	function	fn_006cdde0					none
 0x006cde10	function	fn_006cde10					none
 0x006cdeb0	function	fn_006cdeb0					none
-0x006cdf60	function	fn_006cdf60					none
+0x006cdf60	function	fn_006cdf60		?fn_006cdf60@@YAHXZ	claim		none
 0x006cdf80	function	fn_006cdf80					none
 0x006cdf90	function	fn_006cdf90					none
 0x006cdfe0	function	fn_006cdfe0					none
