@@ -141,6 +141,23 @@ void fn_005af266_use( std::vector<fn_005af139_object> * objects )
 	objects->~vector();
 }
 
+// The library's vector::resize for the same class.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005af299
+template<> void std::vector<fn_005af139_object>::resize( size_type _N, const fn_005af139_object& _X )
+{
+	if (size() < _N)
+		insert( end(), _N - size(), _X );
+	else if (_N < size())
+		erase( begin() + _N, end() );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the resize above out of line.
+void fn_005af299_use( std::vector<fn_005af139_object> * objects, const fn_005af139_object& value )
+{
+	objects->resize( 0, value );
+}
+
 // FUNCTION: STARFLEETOP 0x005af306
 void fn_005af306_vector::push_back( const fn_005af306_element& _X )
 {
