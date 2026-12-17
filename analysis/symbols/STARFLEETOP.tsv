@@ -8664,7 +8664,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052ac58	function	fn_0052ac58					none
 0x0052acc5	function	fn_0052acc5		??_Gfn_0052a343_elem@@QAEPAXI@Z	callers		none
 0x0052ace1	function	fn_0052ace1					none
-0x0052ad19	function	fn_0052ad19					none
+0x0052ad19	function	fn_0052ad19		??1fn_0052a343_elem@@QAE@XZ	claim		none
 0x0052ad30	function	fn_0052ad30					none
 0x0052ad9b	function	fn_0052ad9b					none
 0x0052af73	function	fn_0052af73					none
@@ -13030,7 +13030,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005bd32e	function	fn_005bd32e					none
 0x005bd366	function	nDatabase::tID::tID	nDatabase::tID				rtti
 0x005bd3b9	function	fn_005bd3b9					none
-0x005bd3db	function	fn_005bd3db					none
+0x005bd3db	function	fn_005bd3db		??1?$vector@VtChatChannel@@V?$allocator@VtChatChannel@@@std@@@std@@QAE@XZ	add		none
 0x005bd410	function	fn_005bd410					none
 0x005bd4c4	function	fn_005bd4c4					none
 0x005bd4d0	function	fn_005bd4d0					none
