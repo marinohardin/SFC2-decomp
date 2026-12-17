@@ -45,6 +45,9 @@ public:
 	char fn_00547448() const;
 	char fn_0054744c() const;
 	class fn_0040651e_type* fn_00547450( int ascii ) const;
+	// HYPOTHESIS: a member of this class, from its place among the class's functions and the two
+	// words it writes, which are those of fDetailTime (+0x74 and +0x78).
+	void fn_0054715e( long field0C, long field10 );
 
 	// HYPOTHESIS: the record is 0x80 bytes (0x0056ffe3 steps back one element by 0x80). The
 	// other members are not recovered.

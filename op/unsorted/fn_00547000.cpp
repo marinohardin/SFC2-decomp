@@ -5,6 +5,13 @@
 #include "unsorted/tNewsStory.h"
 #include "unsorted/tNotify.h"
 
+// FUNCTION: STARFLEETOP 0x0054715e
+void tNewsStory::fn_0054715e( long field0C, long field10 )
+{
+	fDetailTime.fField0C = field0C;
+	fDetailTime.fField10 = field10;
+}
+
 // FUNCTION: STARFLEETOP 0x00547448
 char tNewsStory::fn_00547448() const
 {
