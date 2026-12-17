@@ -130,18 +130,18 @@ struct tTexNode
 	tTexNode	*next;			// +0x5c
 };
 
-class tD3DViewMgr
-{
-public:
-	tDDraw		*fn_0069d6df( void );
-	tTexFace	*fn_006a8930( int index, tTexFormat *fmt, int width, int height, unsigned char *palette );
+#include "dmp3d/d3d/tD3DViewMgr.h"
 
-	char		field_0[0x3cdc];
-	unsigned long	flags;
-	char		field_3ce0[0x3f60 - 0x3ce0];
-	tTexSlot	*slots[0x1000];
-	tTexNode	*formats;
-};
+// The class is in dmp3d/d3d/tD3DViewMgr.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
 
 void fn_006a4470( long hr, const char *file, int line );
 
