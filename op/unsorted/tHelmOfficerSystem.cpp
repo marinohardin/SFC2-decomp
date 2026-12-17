@@ -14,10 +14,15 @@ public:
 	virtual void vfunction100(long param_1);
 	void fn_0043bb91(int param_1);
 	int fn_0043bfc1();
+	void fn_0043bff8();
+	void fn_0043c020();
+	virtual float vfunction72();
 
 	char field_b0;
 	char field_b1;
-	char pad_b2[6];
+	char field_b2;
+	char pad_b3;
+	float field_b4;
 	char field_b8;
 	char pad_b9[3];
 	float field_bc;
@@ -76,4 +81,22 @@ void tHelmOfficerSystem::fn_0043bb91(int param_1)
 int tHelmOfficerSystem::fn_0043bfc1()
 {
 	return field_ec || field_ed;
+}
+
+// FUNCTION: STARFLEETOP 0x0043bff8
+void tHelmOfficerSystem::fn_0043bff8()
+{
+	field_b1 = 0;
+	field_b2 = 1;
+	field_3c = 0.0f;
+	field_40 = 0.0f;
+	field_b4 = 1.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x0043c057
+float tHelmOfficerSystem::vfunction72()
+{
+	if (field_40 <= 0.0f)
+		fn_0043c020();
+	return tIndividualShipSystem::vfunction72();
 }
