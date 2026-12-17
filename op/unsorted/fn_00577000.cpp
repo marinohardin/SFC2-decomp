@@ -10,6 +10,3 @@ void fn_00577111(nDatabase::tFileDatabaseMgr::tDatabaseInfo* _P, const nDatabase
 {
 	new ((void*)_P) nDatabase::tFileDatabaseMgr::tDatabaseInfo(_V);
 }
-
-// The implicit destructor, emitted with the copy constructor above.
-// FUNCTION: STARFLEETOP 0x00576372 ??1tDatabaseInfo@tFileDatabaseMgr@nDatabase@@UAE@XZ
