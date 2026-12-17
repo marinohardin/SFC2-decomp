@@ -36,6 +36,8 @@ public:
 	void fn_004546e1();
 	// 0x00454851: stores what vftable slot 37 (vfunction38) returns into field_124.
 	void fn_00454851();
+	// HYPOTHESIS: the argument is an entity ID compared with the one at +0x138 (0x00454803).
+	void fn_00454803(int param_1);
 
 	// HYPOTHESIS: the destructor calls 0x004552cf on this with 1; the symbol table's name for the
 	// address (a tNetMsg_kTractorChangeMessage destructor) does not fit a call with an argument.
@@ -65,7 +67,9 @@ public:
 	int field_124;
 	// HYPOTHESIS: a flag; slot 62 (0x004547a9) tests it for 1 and clears it.
 	char field_128;
-	char pad129[0x13c - 0x129];
+	char pad129[0x138 - 0x129];
+	// HYPOTHESIS: an entity ID; 0x00454803 releases the beam when it changes.
+	int field_138;
 	// HYPOTHESIS: a handle slot 62 (0x004547a9) hands to slot 13 of the object at 0x0084b47c
 	// with the result of slot 36, then clears.
 	int field_13c;
