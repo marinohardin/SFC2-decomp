@@ -40,9 +40,18 @@ void tEntityAsteroid::vfunction11(tSFCStream &s, int32u mode)
 // FUNCTION: STARFLEETOP 0x00410711
 void tEntityAsteroid::vfunction6(float aValue)
 {
-	field_0x90 = (int)(fSpinY * aValue + field_0x90) & 0x1fff;
-	field_0x92 = (int)(fSpinX * aValue + field_0x92) & 0x1fff;
-	field_0x94 = (int)(fSpinZ * aValue + field_0x94) & 0x1fff;
+	{
+		float spin = fSpinY * aValue;
+		field_0x90 = (int)(field_0x90 + spin) & 0x1fff;
+	}
+	{
+		float spin = fSpinX * aValue;
+		field_0x92 = (int)(field_0x92 + spin) & 0x1fff;
+	}
+	{
+		float spin = fSpinZ * aValue;
+		field_0x94 = (int)(field_0x94 + spin) & 0x1fff;
+	}
 }
 
 tObject_00413a8d_arg *fn_0042f39a(const char *aName);
