@@ -73,6 +73,13 @@ void tSupplyDockShipInfo::fn_00487e4c( long arg1 )
 	fn_00487e64( arg1, fn_00487e45() );
 }
 
+// HYPOTHESIS: 0x00487eb6 constructs the string result from the value at +0x190.
+// FUNCTION: STARFLEETOP 0x00487eb6
+std::string tSupplyDockShipInfo::fn_00487eb6()
+{
+	return std::string( m178.m18.mCharStr() );
+}
+
 // HYPOTHESIS: a member of tSupplyDockShipInfo from the m1b8 use and its place in the class's address range; the symbol table names no class.
 // FUNCTION: STARFLEETOP 0x00487ef8
 long tSupplyDockShipInfo::fn_00487ef8()

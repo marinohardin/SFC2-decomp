@@ -7,6 +7,7 @@
 #ifndef tSupplyDockShipInfo_h
 #define tSupplyDockShipInfo_h 1
 
+#include <string>
 #include "Tiger/tstring.h"
 #include "unsorted/tShipSystemMask.h"
 #include "unsorted/tStoresState.h"
@@ -35,6 +36,7 @@ public:
 	void fn_00487e4c( long arg1 );
 	// HYPOTHESIS: 0x00487e4c passes arg1 and the value of m220.
 	void fn_00487e64( long arg1, long arg2 );
+	std::string fn_00487eb6();
 	long fn_00487ef8();
 	long fn_00487eff( long panel );
 	void fn_00487f68();
