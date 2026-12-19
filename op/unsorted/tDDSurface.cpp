@@ -13,9 +13,8 @@ unsigned char tDDSurface::mLock()
     DDSURFACEDESC2 desc;
     memset(&desc, 0, sizeof(desc));
     desc.dwSize = sizeof(desc);
-    int retry = 0;
     HRESULT result;
-    do
+    for ( int retry = 0; retry < 2; ++retry )
     {
         result = field_58->Lock(0, (DDSURFACEDESC*)&desc, 0x801, 0);
         if ( result == DD_OK )
@@ -24,7 +23,7 @@ unsigned char tDDSurface::mLock()
             break;
         if ( field_58->Restore() != DD_OK )
             return 0;
-    } while ( ++retry < 2 );
+    }
     if ( result != DD_OK )
         return 0;
     ++field_60;
@@ -41,19 +40,16 @@ unsigned char tDDSurface::mUnlock()
     if ( --field_60 == 0 )
     {
         HRESULT result;
-        int retry = 0;
-        do
+        for ( int retry = 0; retry < 2; ++retry )
         {
             result = field_58->Unlock(0);
             if ( result == DD_OK )
-                return 1;
+                break;
             if ( result != DDERR_SURFACELOST )
                 break;
             if ( field_58->Restore() != DD_OK )
                 return 0;
-            if ( ++retry >= 2 )
-                return 0;
-        } while ( true );
+        }
         if ( result != DD_OK )
             return 0;
     }
