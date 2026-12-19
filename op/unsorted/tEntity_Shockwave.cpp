@@ -24,6 +24,16 @@ tEntity_Shockwave::~tEntity_Shockwave()
 		field_0x90 = 0;
 	}
 }
+// FUNCTION: STARFLEETOP 0x00420b81
+void tEntity_Shockwave::vfunction3()
+{
+	field_0x94 = g_0090bef0 - field_0x88;
+	if (field_0x94 >= 1.0f)
+		vfunction5();
+	if (field_0x90)
+		field_0x90->vfunction12(fCurrPos, fCurrPos, field_0x94);
+}
+
 // FUNCTION: STARFLEETOP 0x00420d52
 void tEntity_Shockwave::vfunction22(unsigned aIndex, void *aRecord)
 {
