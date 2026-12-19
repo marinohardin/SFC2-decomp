@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-12-19T01:19:14Z",
+ "generated_at": "2026-12-19T09:22:31Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "6296bc0fee1700eab48a9f071913567b967673efcf28731c4a14a0f7cd30f313"
+   "sha256": "58f75b20c5160455fc09e77279396755e97bca32a3a276355366beb26701def5"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "52d03d3fba64f398bc4ab895ffca412e65b00ef8d2eae32d67e6bba86cb6a3bc"
+   "sha256": "41e477e895a04d3f042bdb4e5733bd702ae39d2b4c72c0f6cf91f41b8da2fa96"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 9661,
-     "pct_functions": 41.8751,
-     "function_bytes": 804405,
-     "funclet_bytes": 25954,
-     "bytes": 830359,
-     "pct_bytes": 23.9032,
-     "pct_text": 22.1315
+     "functions": 9685,
+     "pct_functions": 41.9791,
+     "function_bytes": 808092,
+     "funclet_bytes": 26006,
+     "bytes": 834098,
+     "pct_bytes": 24.0108,
+     "pct_text": 22.2311
     },
     "functional": {
      "functions": 0,
@@ -102,13 +102,13 @@
      "pct_text": 0.0
     },
     "partial": {
-     "functions": 565,
-     "pct_functions": 2.449,
-     "function_bytes": 182073,
+     "functions": 564,
+     "pct_functions": 2.4446,
+     "function_bytes": 181597,
      "funclet_bytes": 10489,
-     "bytes": 192562,
-     "pct_bytes": 5.5432,
-     "pct_text": 5.1323
+     "bytes": 192086,
+     "pct_bytes": 5.5295,
+     "pct_text": 5.1197
     },
     "lifted": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 12845,
-     "pct_functions": 55.676,
-     "function_bytes": 2319822,
-     "funclet_bytes": 131098,
-     "bytes": 2450920,
-     "pct_bytes": 70.5536,
-     "pct_text": 65.3241
+     "functions": 12822,
+     "pct_functions": 55.5763,
+     "function_bytes": 2316611,
+     "funclet_bytes": 131046,
+     "bytes": 2447657,
+     "pct_bytes": 70.4597,
+     "pct_text": 65.2372
     }
    },
    "named": {
@@ -161,14 +161,14 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 1907,
-     "function_bytes": 137068,
-     "pct_functions": 8.2658
+     "functions": 1917,
+     "function_bytes": 138067,
+     "pct_functions": 8.3091
     },
     "rtti-class": {
-     "functions": 5845,
-     "function_bytes": 872684,
-     "pct_functions": 25.3348
+     "functions": 5835,
+     "function_bytes": 871685,
+     "pct_functions": 25.2915
     },
     "none": {
      "functions": 12281,
@@ -177,8 +177,8 @@
     }
    },
    "named_real_symbol": {
-    "functions": 4945,
-    "pct_functions": 21.4338
+    "functions": 4955,
+    "pct_functions": 21.4772
    },
    "named_with_class": {
     "functions": 10790,
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 9656,
-     "pct_functions": 43.5661,
-     "function_bytes": 804251,
-     "funclet_bytes": 25954,
-     "bytes": 830205,
-     "pct_bytes": 24.9251
+     "functions": 9679,
+     "pct_functions": 43.6699,
+     "function_bytes": 807773,
+     "funclet_bytes": 26006,
+     "bytes": 833779,
+     "pct_bytes": 25.0324
     },
     "functional": {
      "functions": 0,
@@ -208,12 +208,12 @@
      "pct_bytes": 0.0
     },
     "partial": {
-     "functions": 565,
-     "pct_functions": 2.5492,
-     "function_bytes": 182073,
+     "functions": 564,
+     "pct_functions": 2.5447,
+     "function_bytes": 181597,
      "funclet_bytes": 10489,
-     "bytes": 192562,
-     "pct_bytes": 5.7813
+     "bytes": 192086,
+     "pct_bytes": 5.767
     },
     "lifted": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 11943,
-     "pct_functions": 53.8847,
-     "function_bytes": 2185120,
-     "funclet_bytes": 122913,
-     "bytes": 2308033,
-     "pct_bytes": 69.2937
+     "functions": 11921,
+     "pct_functions": 53.7854,
+     "function_bytes": 2182074,
+     "funclet_bytes": 122861,
+     "bytes": 2304935,
+     "pct_bytes": 69.2006
     }
    },
    "named": {
@@ -264,14 +264,14 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 1907,
-     "function_bytes": 137068,
-     "pct_functions": 8.604
+     "functions": 1917,
+     "function_bytes": 138067,
+     "pct_functions": 8.6492
     },
     "rtti-class": {
-     "functions": 5511,
-     "function_bytes": 829107,
-     "pct_functions": 24.8646
+     "functions": 5501,
+     "function_bytes": 828108,
+     "pct_functions": 24.8195
     },
     "none": {
      "functions": 12280,
@@ -280,8 +280,8 @@
     }
    },
    "named_real_symbol": {
-    "functions": 4373,
-    "pct_functions": 19.7302
+    "functions": 4383,
+    "pct_functions": 19.7753
    },
    "named_with_class": {
     "functions": 9884,
@@ -11401,6 +11401,30 @@
    "name": "tRadioGroup::vfunction21_for_tVisGroup"
   },
   {
+   "address": "004bf0e0",
+   "name": "tSFCRadio::vfunction31_for_tVisGroup"
+  },
+  {
+   "address": "004bf1d1",
+   "name": "FUN_004bf1d1"
+  },
+  {
+   "address": "004bf200",
+   "name": "tSFCRadio::vfunction41_for_tVisGroup"
+  },
+  {
+   "address": "004bf2f8",
+   "name": "tTallyGroup::tTallyGroup"
+  },
+  {
+   "address": "004bf341",
+   "name": "tTallyGroup::~tTallyGroup"
+  },
+  {
+   "address": "004bf478",
+   "name": "tMarineGroup::vfunction31"
+  },
+  {
    "address": "004bf53c",
    "name": "FUN_004bf53c"
   },
@@ -11805,6 +11829,10 @@
    "name": "tGauge::vfunction20_for_tGenericRect"
   },
   {
+   "address": "004c3e68",
+   "name": "tVertGauge::scalar_deleting_destructor"
+  },
+  {
    "address": "004c3f72",
    "name": "tGauge::scalar_deleting_destructor"
   },
@@ -11859,6 +11887,22 @@
   {
    "address": "004c4838",
    "name": "tPowerGauge::vfunction42_for_tGenericRect"
+  },
+  {
+   "address": "004c48bb",
+   "name": "tSystemGauge::tSystemGauge"
+  },
+  {
+   "address": "004c4917",
+   "name": "tSystemGauge::scalar_deleting_destructor"
+  },
+  {
+   "address": "004c4933",
+   "name": "tSystemGauge::~tSystemGauge"
+  },
+  {
+   "address": "004c4997",
+   "name": "tSystemGauge::vfunction42_for_tGenericRect"
   },
   {
    "address": "004c4a1a",
@@ -17029,6 +17073,22 @@
    "name": "tFx_Base::vfunction7"
   },
   {
+   "address": "005115b9",
+   "name": "tAIDroneOfficer::tAIDroneOfficer"
+  },
+  {
+   "address": "00511881",
+   "name": "tAIDroneOfficer::vfunction2_for_tAIOfficer"
+  },
+  {
+   "address": "00511aaa",
+   "name": "tAIDroneOfficer::vfunction18_for_tAIOfficer"
+  },
+  {
+   "address": "00511b7c",
+   "name": "taiTRBeamOfficer::scalar_deleting_destructor"
+  },
+  {
    "address": "0051208a",
    "name": "tAIESGOfficer::vfunction13_for_tAIOfficer"
   },
@@ -17055,6 +17115,26 @@
   {
    "address": "00512c58",
    "name": "tAIPhaserOfficer::vfunction13_for_tAIOfficer"
+  },
+  {
+   "address": "005135af",
+   "name": "tAIPlasmaOfficer::vfunction6_for_tAIOfficer"
+  },
+  {
+   "address": "00513712",
+   "name": "tAIPlasmaOfficer::vfunction2_for_tAIOfficer"
+  },
+  {
+   "address": "00513782",
+   "name": "tAIPlasmaOfficer::vfunction12_for_tAIOfficer"
+  },
+  {
+   "address": "005137c5",
+   "name": "tAIPlasmaOfficer::vfunction3_for_tPriorityPowerRequest"
+  },
+  {
+   "address": "005138bf",
+   "name": "tAIPlasmaOfficer::vfunction18_for_tAIOfficer"
   },
   {
    "address": "00513d1b",
@@ -24475,6 +24555,10 @@
   {
    "address": "0059a622",
    "name": "tCharacterRelayS::vfunction4"
+  },
+  {
+   "address": "0059b570",
+   "name": "tCharacterSettings::tCharacterSettings"
   },
   {
    "address": "0059b747",
@@ -35873,6 +35957,10 @@
    "name": "tGLDC::vfunction3"
   },
   {
+   "address": "006a0220",
+   "name": "tGLDC::vfunction7"
+  },
+  {
    "address": "006a0230",
    "name": "tGLDC::vfunction8"
   },
@@ -37751,6 +37839,14 @@
   {
    "address": "0070de70",
    "name": "FUN_0070de70"
+  },
+  {
+   "address": "0070de80",
+   "name": "FUN_0070de80"
+  },
+  {
+   "address": "0070e060",
+   "name": "nDataStore::operator<<"
   },
   {
    "address": "0070e240",
@@ -41142,10 +41238,6 @@
   {
    "address": "00709270",
    "name": "nDatabase::tFileDatabaseMgr::Load"
-  },
-  {
-   "address": "0070de80",
-   "name": "FUN_0070de80"
   },
   {
    "address": "00712ce0",
