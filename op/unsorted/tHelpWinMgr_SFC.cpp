@@ -40,3 +40,12 @@ tHelpWinMgr_SFC::~tHelpWinMgr_SFC()
 {
     fn_004c533a();
 }
+
+#include "Tiger/tbasicfile.h"
+
+// FUNCTION: STARFLEETOP 0x004c5328
+unsigned char tHelpWinMgr_SFC::fn_004c5328()
+{
+    m04 = tBasicFile::mNewBasicFile();
+    return m04 ? 1 : 0;
+}

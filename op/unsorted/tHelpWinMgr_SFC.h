@@ -17,6 +17,8 @@ public:
     virtual ~tHelpWinMgr_Base() {}
 };
 
+class tBasicFile;
+
 class tHelpWinMgr_SFC : public tHelpWinMgr_Base
 {
 public:
@@ -63,14 +65,15 @@ public:
     virtual ~tHelpWinMgr_SFC();
     // The slots follow vftable 0x007a37f8 (seven, the destructor first). HYPOTHESIS: the
     // signatures; 0x004c5b33 shows only that slot 6 takes no arguments.
-    virtual void fn_004c5328();
+    virtual unsigned char fn_004c5328();
     virtual void fn_004c533a();
     virtual void fn_0054f395();
     virtual void fn_004c5366();
     virtual void fn_004c54b5();
     virtual void fn_004c55d9();
 
-    long m04;
+    // 0x004c5328 stores the result of tBasicFile::mNewBasicFile here.
+    tBasicFile *m04;
     long m08;
     char m0c;
     char m0d[260];
