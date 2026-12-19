@@ -33,6 +33,8 @@ public:
     virtual unsigned char mIsLost();
     virtual unsigned char mRestore();
     virtual const tGLRgbQuad* mGetPalette();
+    virtual unsigned char mSetPaletteEntries(unsigned long start, unsigned long count, const tGLRgbQuad* entries);
+    virtual unsigned char mGetPaletteEntries(unsigned long start, unsigned long count, tGLRgbQuad* entries);
 
     char field_04[0x3c];
     int field_40;
