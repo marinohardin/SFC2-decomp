@@ -43,7 +43,9 @@ public:
     LPDIRECTDRAWSURFACE field_58;
     char field_5c[4];
     int field_60;
-    char field_64[0xc];
+    void* field_64;
+    long field_68;
+    char field_6c[4];
     const tGLRgbQuad* field_70;
 };
 
