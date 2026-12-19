@@ -10,6 +10,10 @@ namespace nSwitch { class tObject_007197c0
 	public:
 		tObject_007197c0( int32u arg, int16 id, tConstSmartPtr<tRefCount> object );
 
+		int16 fn_0071a460();
+		void fn_00719f30();
+		void fn_00719ca0();
+
 		tOptex field_00;
 		int8u field_14[0x64];
 	};
@@ -21,6 +25,7 @@ namespace nSwitch { class tObject_007197c0
 	{
 	public:
 		typedef tSingleAccessWrapper< std::vector<tObject_007197c0*> > tProcedures;
+		void fn_0071afa0( nSwitch::tObject_007197c0* procedure );
 		int16 fn_0071b150( int32u arg, tConstSmartPtr<tRefCount> object );
 
 		int8u field_00[0x20];
@@ -28,6 +33,19 @@ namespace nSwitch { class tObject_007197c0
 		tSingleAccessWrapper< std::vector<int16> > field_38;
 		int8u field_50[4];
 	};
+}
+
+// FUNCTION: STARFLEETOP 0x0071afa0
+void nSwitch::tAsyncDataHandler::tImpl::fn_0071afa0( nSwitch::tObject_007197c0* procedure )
+{
+	int16 id = procedure->fn_0071a460();
+	if ( id != 0 )
+	{
+		procedure->field_00.Leave();
+		procedure->fn_00719f30();
+		procedure->fn_00719ca0();
+		field_38.Lock()->push_back( id );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0071b150
