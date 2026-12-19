@@ -4,6 +4,8 @@
 #include "unsorted/tSupplyDockShipInfo.h"
 #include "unsorted/fn_004D3143.h"
 
+long fn_004d33a8( long arg1, long arg2 );
+
 // HYPOTHESIS: a member of tSupplyDockShipInfo from the m15c/m224 uses; the symbol table names no class.
 // FUNCTION: STARFLEETOP 0x00487cb9
 void tSupplyDockShipInfo::fn_00487cb9()
@@ -23,6 +25,18 @@ long tSupplyDockShipInfo::fn_00487cd1()
 			total += m15c[i]->vfunction6();
 	}
 	return total;
+}
+
+// HYPOTHESIS: m174 and m224 identify the class. Only the low byte of the argument is used.
+// FUNCTION: STARFLEETOP 0x00487d9b
+void tSupplyDockShipInfo::fn_00487d9b( unsigned char arg1 )
+{
+	fn_004d33a8( m174 + 0x11004, arg1 );
+	if( !arg1 && m224 != -1 )
+	{
+		fn_00487f68();
+		m224 = -1;
+	}
 }
 
 // HYPOTHESIS: a member of tSupplyDockShipInfo from the m224 use; returns the shown item panel's index.
