@@ -6494,6 +6494,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d982c	function	fn_004d982c					none
 0x004d9836	function	fn_004d9836					none
 0x004d984c	thunk	fn_004d984c		??1tTRBeamHeavy_Creator@@UAE@XZ	callers		none
+0x004d984c	folded	fn_004d984c	tPhG2_Creator	??1tPhG2_Creator@@UAE@XZ	add		none
 0x004d9851	function	tAntiDroneRack6::tAntiDroneRack6	tAntiDroneRack6	??0tAntiDroneRack6@@QAE@XZ	claim		claim
 0x004d9863	function	fn_004d9863	tAntiDroneRack6	?vfunction3@tAntiDroneRack6@@UAEPADXZ	claim		none
 0x004d9869	function	fn_004d9869	tAntiDroneRack6	?vfunction2@tAntiDroneRack6@@UAEPAVtBaseWeapon@@HH@Z	claim		none
