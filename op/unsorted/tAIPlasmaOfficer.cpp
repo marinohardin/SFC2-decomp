@@ -105,13 +105,13 @@ float tAIPlasmaOfficer::vfunction18(int8u param_1, tObject_00429103 *param_2, tO
 		return 0.0f;
 
 	float result = 0.0f;
-	tObject_005142b3_entry *entry = param_3;
-	if (gObject_0096eca8.fn_00528fd1(400.0f, fShipID, field_0x30, entry->field_0x10, (float *)&param_3))
+	float val;
+	if (gObject_0096eca8.fn_00528fd1(400.0f, fShipID, field_0x30, param_3->field_0x10, &val))
 	{
 		result = param_2->fn_00429220(
-			fEntries[param_1].fIndex, entry->field_0x0, *(float *)&param_3);
-		if (result / ((float *)((char *)this + 0x400))[param_1] < 0.5f)
-			return 0.0f;
+			fEntries[param_1].fIndex, param_3->field_0x0, val);
+		if (result / ((float *)((char *)this + 0x400))[param_1] < 0.2f)
+			result = 0.0f;
 	}
 	return result;
 }

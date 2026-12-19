@@ -2,8 +2,8 @@
 
 // FUNCTION: STARFLEETOP 0x004bf2f8
 tTallyGroup::tTallyGroup()
+	: field_114(0)
 {
-	field_114 = 0;
 	field_110 = 99999;
 }
 

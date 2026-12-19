@@ -59,7 +59,7 @@ void tAIDroneOfficer::vfunction2_for_tAIOfficer(int *param_1, int param_2)
 			target && ((tPhysicalEntity *)target)->vfunction59() <= -1)
 		{
 			float dist = gObject_0096eca8.fn_00528fbc(fShipID, param_2);
-			if (dist <= 300.0)
+			if (dist <= 150.0)
 			{
 				c_00511881_ShuttleBay *bay = (c_00511881_ShuttleBay *)((tShipSystems *)ship->field_0xad4)->vfunction89();
 				if (bay)
@@ -81,7 +81,8 @@ void tAIDroneOfficer::vfunction2_for_tAIOfficer(int *param_1, int param_2)
 							tAIData *data = g_p0090bed4->fn_0052327e(param_2, 0);
 							if (data && !data->field_1c && count >= 6)
 							{
-								if (gObject_0096eca8.fn_00528fd1(field_0x43c, fShipID, param_2, 0.0f, (float *)&param_2))
+								float val;
+								if (gObject_0096eca8.fn_00528fd1(field_0x43c, fShipID, param_2, 0.0f, &val))
 								{
 									*(int *)((char *)bay + 0x4c8) = 3;
 									if (bay->fn_00450021())
@@ -94,11 +95,14 @@ void tAIDroneOfficer::vfunction2_for_tAIOfficer(int *param_1, int param_2)
 					{
 						if (!field_0x3fc)
 						{
-							if (bay->vfunction109() > 0 &&
-								gObject_0096eca8.fn_00528fd1(field_0x43c, fShipID, param_2, 0.0f, (float *)&param_2))
+							if (bay->vfunction109() > 0)
 							{
-								*(int *)((char *)bay + 0x4c8) = 1;
-								bay->fn_00450021();
+								float val;
+								if (gObject_0096eca8.fn_00528fd1(field_0x43c, fShipID, param_2, 0.0f, &val))
+								{
+									*(int *)((char *)bay + 0x4c8) = 1;
+									bay->fn_00450021();
+								}
 							}
 						}
 					}
