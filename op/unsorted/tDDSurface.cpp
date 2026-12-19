@@ -6,3 +6,9 @@ const tGLRgbQuad* tDDSurface::mGetPalette()
 {
     return field_70;
 }
+
+// FUNCTION: STARFLEETOP 0x006a7910
+unsigned char tDDSurface::mIsVideoMemory()
+{
+    return field_44;
+}
