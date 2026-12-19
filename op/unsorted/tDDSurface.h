@@ -36,7 +36,8 @@ public:
     virtual unsigned char mSetPaletteEntries(unsigned long start, unsigned long count, const tGLRgbQuad* entries);
     virtual unsigned char mGetPaletteEntries(unsigned long start, unsigned long count, tGLRgbQuad* entries);
 
-    char field_04[0x3c];
+    char field_04[0x38];
+    int field_3c;
     int field_40;
     unsigned char field_44;
     char field_45[0x13];
@@ -46,7 +47,7 @@ public:
     void* field_64;
     long field_68;
     char field_6c[4];
-    const tGLRgbQuad* field_70;
+    tGLRgbQuad* field_70;
 };
 
 #endif
