@@ -3,20 +3,22 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-#include "unsorted/t3DListenerProfile.h"
+#include "Tiger/tgSound.h"
+
+// Slot 4, and slots 2 and 3 (one shared body), of the vtable of t3DSoundProfile (0x007b6fe8).
 
 // FUNCTION: STARFLEETOP 0x00646200
-void t3DListenerProfile::mSet3DPosition(tPoint3 *aPoint)
+void t3DSoundProfile::mSet3DSoundPosition(tPoint3* aPoint)
 {
-	f3DPosition.x = aPoint->x;
-	f3DPosition.y = aPoint->y;
-	f3DPosition.z = aPoint->z;
+	f3DSoundPosition.x = aPoint->x;
+	f3DSoundPosition.y = aPoint->y;
+	f3DSoundPosition.z = aPoint->z;
 }
 
 // FUNCTION: STARFLEETOP 0x00646220
-void t3DListenerProfile::mSet3DPosition(float aX, float aY, float aZ)
+void t3DSoundProfile::mSet3DSoundPosition(float aX, float aY, float aZ)
 {
-	f3DPosition.x = aX;
-	f3DPosition.y = aY;
-	f3DPosition.z = aZ;
+	f3DSoundPosition.x = aX;
+	f3DSoundPosition.y = aY;
+	f3DSoundPosition.z = aZ;
 }

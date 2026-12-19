@@ -3,10 +3,12 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-#include "unsorted/t3DListenerProfile.h"
+#include "Tiger/taudiopriority.h"
+
+// Slot 12 of the vtable of tAudioFileClass (0x007b759c).
 
 // FUNCTION: STARFLEETOP 0x006636b0
-double t3DListenerProfile::mGetUnitScaleInMeters()
+double tAudioFileClass::mGetEarliestNextStartTime( void )
 {
-	return fUnitScaleInMeters;
+	return f38;
 }
