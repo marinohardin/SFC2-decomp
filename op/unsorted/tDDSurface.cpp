@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tDDSurface.cpp
-// Functions: 0x006a6eb0 to 0x006a7910, 15 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include <windows.h>
+#include "unsorted/tDDSurface.h"
+
+// FUNCTION: STARFLEETOP 0x006a7080
+const tGLRgbQuad* tDDSurface::mGetPalette()
+{
+    return field_70;
+}
