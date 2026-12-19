@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/taiTRBeamOfficer.cpp
-// Functions: 0x00511b7c to 0x00511b7c, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/taiTRBeamOfficer.h"
+
+// MATCH-ONLY: spell out the implicit destructor to emit the deleting destructor.
+// The class adds no members. Its destructor at 0x005113be jumps directly to
+// tAIWeaponOfficer::~tAIWeaponOfficer (0x00513fc2).
+// FUNCTION: STARFLEETOP 0x00511b7c
+taiTRBeamOfficer::~taiTRBeamOfficer()
+{
+}
