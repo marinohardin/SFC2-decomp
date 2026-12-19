@@ -1153,23 +1153,25 @@ def startup_breaks():
 def classify_break(b, unit, defined, evidence):
     """(class, detail) of a claim_symbol_breaks row: how the consumer that links the exact
     objects resolves the call, which names the symbol S, to the target T (harness/README.md,
-    step 8). An object defining S wins (the consumer binds by name), then the exe's evidence
+    step 8). A folded row of the symbol table naming S at T wins: the bodies are one, so whose
+    copy a consumer binds does not matter (VC6 emits an implicit destructor in every object that
+    uses it). Then an object defining S (the consumer binds by name), then the exe's evidence
     names (functions.csv and the SDK tables), then the address in the caller's original bytes.
     `unit` is the caller's; `defined` is defined_symbols; `evidence` has `known` (name ->
     addresses), `names_at` (address -> names) and `folded` (address -> the symbol table's
     folded names), like funcs.FunctionIndex."""
     sym, target = b['symbol'], int(b['target'], 16)
+    known, names_at = getattr(evidence, 'known', {}), getattr(evidence, 'names_at', {})
+    folded = getattr(evidence, 'folded', {}).get(target, set())
+    if sym in folded:
+        return 'folded', ', '.join(sorted(names_at.get(target, set()) | folded))
     other = sorted(defined.get(sym, set()) - {unit})
     if other:
         return 'other-object', other[0]
-    known, names_at = getattr(evidence, 'known', {}), getattr(evidence, 'names_at', {})
     elsewhere = sorted(a for a in known.get(sym, ()) if a != target)
     if elsewhere:
         return 'other-address', f'0x{elsewhere[0]:08x}'
     names = names_at.get(target, set())
-    folded = getattr(evidence, 'folded', {}).get(target, set())
-    if sym in folded:
-        return 'folded', ', '.join(sorted(names | folded))
     if names - {sym}:
         if sym in names:
             return 'folded', ', '.join(sorted(names))

@@ -177,6 +177,16 @@ def test_a_folded_row_naming_the_relocations_symbol_makes_the_break_folded(tmp_p
     assert not rep.failed and errors(rep) == []
 
 
+def test_a_folded_row_wins_over_a_copy_in_another_object(tmp_path, monkeypatch):
+    # an implicit destructor is emitted in every object that uses it, so another unit has a copy
+    monkeypatch.setattr(verify, 'defined_symbols', lambda objects: {OTHER_REAL: {'b.cpp'}})
+    rep = run(OTHER_REAL, evidence=folded_index(tmp_path, OTHER_REAL))
+    assert [b['class'] for b in rep.table_breaks] == ['folded']
+    assert not rep.failed and errors(rep) == []
+    rep = run(OTHER_REAL, evidence=folded_index(tmp_path))
+    assert [b['class'] for b in rep.table_breaks] == ['other-object'] and rep.failed
+
+
 def test_a_folded_row_naming_another_symbol_changes_nothing(tmp_path):
     for evidence in (folded_index(tmp_path, '?fn_00401200@tTestBig@@QAEXXZ'), folded_index(tmp_path)):
         rep = run(OTHER_REAL, evidence=evidence)
