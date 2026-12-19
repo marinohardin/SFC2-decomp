@@ -28,3 +28,21 @@ bool tSecurityOfficerSystem::fn_0043ca04(int value)
         field_b0[count++] = value;
     return result;
 }
+
+// FUNCTION: STARFLEETOP 0x0043ca2b
+bool tSecurityOfficerSystem::fn_0043ca2b(int value)
+{
+    bool found = false;
+    for (int i = 0; i < field_d0; ++i)
+    {
+        if (field_b0[i] == value)
+        {
+            found = true;
+            for (; i < field_d0 - 1; ++i)
+                field_b0[i] = field_b0[i + 1];
+            field_b0[--field_d0] = 0;
+            i = field_d0;
+        }
+    }
+    return found;
+}
