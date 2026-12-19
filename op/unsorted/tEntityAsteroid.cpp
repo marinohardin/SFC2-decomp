@@ -37,6 +37,29 @@ void tEntityAsteroid::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040e691(s);
 }
 
+#include "Source/entity/tNetMsg_kDamage.h"
+
+// FUNCTION: STARFLEETOP 0x0041095a
+void tEntityAsteroid::vfunction7(tObject_0041018e_arg *param_1, int param_2)
+{
+	switch (param_1->fType)
+	{
+	case tNetMsg::kDamage:
+		{
+			tNetMsg_kDamage msg;
+			msg.mStreamFrom((const unsigned char *)param_2);
+			vfunction26(msg.fDirection, msg.fAmount, msg.fSeed, msg.fFlags, msg.fID);
+		}
+		break;
+	case 0x15:
+		if (!g_008e1060.fn_004235fa(fID))
+			vfunction5();
+		break;
+	default:
+		tPhysicalEntity::vfunction7(param_1, param_2);
+	}
+}
+
 // HYPOTHESIS: sends kKillEntity once while alive; afterwards builds a one-time marker object.
 // FUNCTION: STARFLEETOP 0x004109cf
 void tEntityAsteroid::vfunction5()
