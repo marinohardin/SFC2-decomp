@@ -125,6 +125,18 @@ void tEntityShip::vfunction17()
 	tEntity::vfunction17();
 }
 
+// HYPOTHESIS: a range of angles. The three arguments are compared as signed words,
+// and the callers pop them (0x00417261 and 0x00421e8a).
+// FUNCTION: STARFLEETOP 0x00415450
+int fn_00415450(short first, short last, short angle)
+{
+	if (first > last)
+		last += 0x2000;
+	if (first <= angle && last >= angle)
+		return 1;
+	return 0;
+}
+
 // HYPOTHESIS: returns the entity's position, or the AI captain's helm target while the flag at
 // 0x5c is set.
 // FUNCTION: STARFLEETOP 0x00415479
