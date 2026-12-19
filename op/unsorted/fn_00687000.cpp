@@ -3,8 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-#include "unsorted/tNotifiee.h"
-#include "Tiger/tstring.h"
+#define TACTIONUSER_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: this unit holds the out-of-line copy
+#include "unsorted/tActionUser.h"
 #include "unsorted/tPushBtnBase.h"
 
 // HYPOTHESIS: tPushRect (RTTI) adds nothing its destructor has to release. Its own unit,
@@ -15,21 +15,9 @@ public:
 	virtual ~tPushRect();
 };
 
-// HYPOTHESIS: tActionUser (RTTI) derives from tNotifiee and holds a tString at +8; it has no
-// shared header yet, so the declaration is local until one exists.
-class tActionUser : public tNotifiee
-{
-public:
-	tActionUser();
-	virtual ~tActionUser();
-
-	tString field_0x8;
-};
-
-// HYPOTHESIS: the symbol table names this tNotifiee::~tNotifiee, but the body is a
-// constructor of tActionUser with the tNotifiee base constructor inlined.
+// It stores tActionUser's vftable (0x007a3ee0), with the base constructors inlined.
 // FUNCTION: STARFLEETOP 0x00687060
-tActionUser::tActionUser() : field_0x8()
+tActionUser::tActionUser()
 {
 }
 

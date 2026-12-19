@@ -83,9 +83,7 @@ void fn_004c7b45_Object::fn_004c7b45()
 	}
 }
 
-// The original also stores a second vftable (0x007a3c7c) at +0x110, for the tActionUser part;
-// tPushBtnBase.h does not yet declare that base, so the store is missing here. The members set
-// here are at the offsets 0x004c7b45 uses.
+// The members set here are at the offsets 0x004c7b45 uses.
 // FUNCTION: STARFLEETOP 0x004c7ca6
 tScrollBarButton::tScrollBarButton()
 {
@@ -103,8 +101,8 @@ void *tPushBtnBase::vfunction41()
 	return &g_00c6933c;
 }
 
-// HYPOTHESIS: a constructor, although the symbol table names it a destructor. The original also
-// stores tPushBtn's second vftable (0x007a3d48) at +0x110; see the note on tScrollBarButton's.
+// HYPOTHESIS: a constructor, although the symbol table names it a destructor. It stores
+// the second vftable (0x007a3d48) at +0x110.
 // FUNCTION: STARFLEETOP 0x004c7cf2
 tPushBtn::tPushBtn() : field_140()
 {

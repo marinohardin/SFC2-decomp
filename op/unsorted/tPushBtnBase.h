@@ -1,19 +1,18 @@
 //	tPushBtnBase.h: tPushBtnBase, the base of the push buttons.
 // Evidence:  class (RTTI: tPushBtnBase type descriptor 0x00854808; vftable 0x007a3e20, 47 slots,
 // and a second one, 0x007a3e14, for the object at +0x110; its derived classes tPushBtn,
-// tPushRect and tTextButton). Object size 0x11c.
+// tPushRect and tTextButton). Object size 0x140.
 
 #ifndef tPushBtnBase_h
 #define tPushBtnBase_h 1
 
+#include "unsorted/tActionUser.h"
 #include "unsorted/tValueBtn.h"	// tButton
 
-// HYPOTHESIS: the original's chain is tPushBtnBase : tButton, tActionUser, with tControl and
-// tVisStateObject between tVisObject and tButton; tValueBtn.h declares tButton on tVisObject,
-// filled to 0x110, which gives the same layout. tActionUser has no declaration yet (HEADER
-// REQUEST in the lane notes), so its 12 bytes at +0x110 are a placeholder: vftable 0x007a3e14
-// (2 slots: 0x00686780, 0x004c8e6b), then two words the constructor 0x00687060 sets.
-class tPushBtnBase : public tButton
+// HYPOTHESIS: the original has tControl and tVisStateObject between tVisObject and tButton;
+// tValueBtn.h declares tButton on tVisObject, filled to 0x110, which gives the same layout. The
+// tActionUser part at +0x110 has the second vftable (0x007a3e14, 2 slots: 0x00686780, 0x004c8e6b).
+class tPushBtnBase : public tButton, public tActionUser
 {
 public:
 	tPushBtnBase();
@@ -50,10 +49,8 @@ public:
 	// argument, and calls vfunction15 of the whole object (+0x38) with 0 when 1 or 3 is passed
 	// and the word at +4 of the sub-object has its short at +0x18 clear.
 	void fn_00686780( int a );
-
-	unsigned char field_110[ 0x11c - 0x110 ];	// HYPOTHESIS: the tActionUser part
 };
 
-typedef char tPushBtnBase_size_is_0x11c[ sizeof( tPushBtnBase ) == 0x11c ? 1 : -1 ];
+typedef char tPushBtnBase_size_is_0x140[ sizeof( tPushBtnBase ) == 0x140 ? 1 : -1 ];
 
 #endif	// tPushBtnBase_h
