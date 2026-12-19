@@ -22,6 +22,7 @@ public:
     int fn_00680570();
 
     iTruth fn_00681aa0( int op, tString *right, tString *left );
+    void fn_00681d60( int op );
 
 private:
     char field_04[0xff0 - 4];
@@ -74,6 +75,76 @@ iTruth tInterpreter::fn_00681aa0( int op, tString *right, tString *left )
         delete right;
     }
     return 1;
+}
+
+#include <stdio.h>
+#include <stdlib.h>
+
+// FUNCTION: STARFLEETOP 0x00681d60
+void tInterpreter::fn_00681d60( int op )
+{
+    switch ( op ) {
+        case 1: {
+            char text[20];
+            sprintf( text, "%d", fn_00680570() );
+            fn_00680550( (int)new tString( text ) );
+            break;
+        }
+        case 3: {
+            tString *s = (tString *)fn_00680570();
+            if ( s ) {
+                fn_00680550( atoi( s->mCharStr() ) );
+                delete s;
+            }
+            else {
+                fn_00680550( 0 );
+            }
+            break;
+        }
+        case 5: {
+            tString *s = (tString *)fn_00680570();
+            if ( s ) {
+                fn_00680550( s->mStrLen() );
+                delete s;
+            }
+            else {
+                fn_00680550( 0 );
+            }
+            break;
+        }
+        case 2:
+            fn_00680550( abs( fn_00680570() ) );
+            break;
+        case 4: {
+            fn_00680480();
+            int length = fn_00680570();
+            int start = fn_00680570();
+            tString *s = (tString *)fn_00680570();
+            tString *part;
+            if ( s ) {
+                part = new tString( s->substr( start, length ) );
+                delete s;
+            }
+            else {
+                part = new tString;
+            }
+            fn_00680550( (int)part );
+            break;
+        }
+        case 6: {
+            int found = -1;
+            int start = fn_00680570();
+            tString *needle = (tString *)fn_00680570();
+            tString *s = (tString *)fn_00680570();
+            if ( needle && s ) {
+                found = s->find( *needle, start );
+            }
+            fn_00680550( found );
+            delete needle;
+            delete s;
+            break;
+        }
+    }
 }
 
 // FUNCTION: STARFLEETOP 0x006824c0
