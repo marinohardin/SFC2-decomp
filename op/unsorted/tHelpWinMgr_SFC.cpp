@@ -49,3 +49,17 @@ unsigned char tHelpWinMgr_SFC::fn_004c5328()
     m04 = tBasicFile::mNewBasicFile();
     return m04 ? 1 : 0;
 }
+
+// FUNCTION: STARFLEETOP 0x004c533a
+void tHelpWinMgr_SFC::fn_004c533a()
+{
+    fn_004c55d9();
+    if ( m08 ) {
+        delete m08;
+        m08 = 0;
+    }
+    if ( m04 ) {
+        m04->mDispose();
+        m04 = 0;
+    }
+}

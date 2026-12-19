@@ -74,7 +74,8 @@ public:
 
     // 0x004c5328 stores the result of tBasicFile::mNewBasicFile here.
     tBasicFile *m04;
-    long m08;
+    // 0x004c5366 constructs the frame at 0x004c56d1 and stores it here.
+    tFrame *m08;
     char m0c;
     char m0d[260];
 };
