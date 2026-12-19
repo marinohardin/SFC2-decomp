@@ -29,6 +29,13 @@ void fn_004c5960( tSurface *surface, const tRect *rect, int color, const tRect *
     surface->fn_006757f0( color, rect->left, rect->top, rect->left, rect->bottom - 2, 1, clip );
 }
 
+// FUNCTION: STARFLEETOP 0x004c59ab
+void fn_004c59ab( tSurface *surface, const tRect *rect, int color, const tRect *clip )
+{
+    surface->fn_006757f0( color, rect->left, rect->bottom - 1, rect->right - 1, rect->bottom - 1, 1, clip );
+    surface->fn_006757f0( color, rect->right - 1, rect->top + 1, rect->right - 1, rect->bottom - 1, 1, clip );
+}
+
 // FUNCTION: STARFLEETOP 0x004c59f9
 tRect tHelpWinMgr_SFC::tFrame::vfunction34( tRect r )
 {
