@@ -157,7 +157,8 @@ public:
 	virtual float vfunction135(int param_1);
 	// HYPOTHESIS: slot 136 (offset 0x21c) takes an integer and returns a test as an int.
 	virtual int vfunction136(int param_1);
-	virtual void vfunction137();
+	// HYPOTHESIS: slot 137 (offset 0x220) is a test as an int, from 0x005135af.
+	virtual int vfunction137();
 	// HYPOTHESIS: slot 138 (offset 0x224) is another test returning a bool.
 	virtual bool vfunction138();
 
@@ -254,6 +255,9 @@ public:
 	// the officer's entry (+0x4 of an entry at 0x38) and the two fields of a
 	// tObject_005142b3_entry; the body uses only the byte, and the result is not used there.
 	void fn_00428ce4(int8u param_1, int param_2, int8u param_3);
+	// HYPOTHESIS: from 0x00511aaa and 0x005138bf: the weapon index, the first field of a
+	// tObject_005142b3_entry and the distance to the target.
+	float fn_00429220(int param_1, int param_2, float param_3);
 };
 
 // HYPOTHESIS: one 0x80-byte row of the global at 0x0096da08, filled by slot 15 for one
