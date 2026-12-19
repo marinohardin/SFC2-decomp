@@ -8,11 +8,11 @@
 #include "unsorted/fn_005298A6.h"
 // The classes are declared there; empty lines keep the line numbers.
 
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x005298a6
+fn_005298a6_Object::fn_005298a6_Object()
+	: m_field0(0), m_field4(0)
+{
+}
 
 
 

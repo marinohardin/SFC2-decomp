@@ -4,3 +4,29 @@
 // Functions: 0x005c5e5a to 0x005c5e5a, 1 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "Switch/AsyncProcedure.h"
+
+// HYPOTHESIS: the object the procedure works for; only the members called here are known.
+class fn_005c5e5a_target
+{
+public:
+	void fn_005c6f12();
+};
+
+// HYPOTHESIS: a callback of a procedure derived from tAsyncProcedure; its class is not recovered and
+// the argument is not read.
+class fn_005c5e5a_owner : public nSwitch::tAsyncProcedure
+{
+public:
+	void fn_005c5e5a( int param_1 );
+
+	fn_005c5e5a_target	*m_44;
+};
+
+// FUNCTION: STARFLEETOP 0x005c5e5a
+void fn_005c5e5a_owner::fn_005c5e5a( int param_1 )
+{
+	fn_00719050();
+	m_44->fn_005c6f12();
+}

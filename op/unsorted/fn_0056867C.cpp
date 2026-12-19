@@ -3,6 +3,27 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+// HYPOTHESIS: a constructor of an unnamed class, with one more word than the one below.
+class fn_0056867c_owner
+{
+public:
+	fn_0056867c_owner( int param_1, int param_2, bool param_3 );
+
+	int m_00;
+	int m_04;
+	bool m_08;
+	int m_0c;
+};
+
+// FUNCTION: STARFLEETOP 0x0056867c
+fn_0056867c_owner::fn_0056867c_owner( int param_1, int param_2, bool param_3 )
+{
+	m_00 = 0;
+	m_04 = param_2;
+	m_08 = param_3;
+	m_0c = param_1;
+}
+
 // HYPOTHESIS: the class of 0x00568699 is not known; it returns its object, so it reads as a
 // constructor. Member types follow the stores it makes.
 class fn_00568699_owner
