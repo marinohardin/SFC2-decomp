@@ -138,8 +138,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004c5ad6	FUN_004c5ad6	unsorted/tHelpWinMgr_SFC__tFrame.cpp	structural	82.857	4	0	
 0x004c71fc	tListBox_Select::vfunction44	unsorted/tListBox_Select.cpp	structural	17.276	523	0	
 0x004c788f	tQuickTipMgr_SFC::tQuickTipText::vfunction8	unsorted/tQuickTipMgr_SFC__tQuickTipText.cpp	structural	61.714	35	0	
-0x004c7ca6	tScrollBarButton::tScrollBarButton	unsorted/fn_004C7B45.cpp	structural	89.200	3	0	
-0x004c7cf2	tPushBtn::~tPushBtn	unsorted/fn_004C7B45.cpp	structural	91.056	3	0	
 0x004c8780	tScrollBar::vfunction37	unsorted/tScrollBar.cpp	reference-only	99.971	1	1	unnamed: no symbol yet at 0x006c9980
 0x004cae98	tSFCAppConnector::~tSFCAppConnector	unsorted/tSFCAppConnector.cpp	structural	8.473	91	0	
 0x004ce6f1	t2DMapControl::~t2DMapControl	unsorted/t2DMapControl.cpp	structural	56.172	18	0	
@@ -163,6 +161,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004e83ab	tPlasmaLauncher::vfunction114	unsorted/tPlasmaLauncher.cpp	structural	95.571	3	0	
 0x004e8a69	tPlasmaLauncher::vfunction65	unsorted/tPlasmaLauncher.cpp	structural	94.961	15	0	
 0x004ed8b7	tFx_Corpses::tFx_Corpses	unsorted/tFx_Corpses.cpp	reference-only	99.732	3	3	evidence: the source names the table's symbol at 0x0069b0e0 and the scorer knows it elsewhere
+0x004efec1	tFx_Drone::vfunction16	unsorted/tFx_Drone.cpp	structural	98.031	12	0	
 0x004fa58f	FUN_004fa58f	unsorted/fn_004FA000.cpp	stack	99.662	4	0	
 0x004faa22	FUN_004faa22	unsorted/fn_004FA000.cpp	stack	99.657	4	0	
 0x004faeb6	FUN_004faeb6	unsorted/fn_004FA000.cpp	stack	99.662	4	0	
