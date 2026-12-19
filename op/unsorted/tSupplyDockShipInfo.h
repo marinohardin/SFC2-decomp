@@ -22,7 +22,8 @@ public:
 
 	tSupplyDockShipInfo( long arg1, long arg2, long arg3, long shipIndex, long arg5, long arg6, long arg7, const char *arg8, const char *arg9, long arg10, const tStoresState::tItemRates& arg11, long arg12, long arg13 );
 
-	virtual void vfunction1();
+	// Arguments follow the call to m08.fn_004d269b at 0x00487f84.
+	virtual void vfunction1( void *a, bool b );
 	void fn_00487cb9();
 	long fn_00487cd1();
 	long fn_00487ddd();

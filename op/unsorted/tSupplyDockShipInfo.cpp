@@ -89,3 +89,9 @@ void tSupplyDockShipInfo::fn_00487f68()
 	if( m224 != -1 && m15c[m224] )
 		m15c[m224]->vfunction2();
 }
+
+// FUNCTION: STARFLEETOP 0x00487f84
+void tSupplyDockShipInfo::vfunction1( void *a, bool b )
+{
+	m08.fn_004d269b( m16c, a, b );
+}
