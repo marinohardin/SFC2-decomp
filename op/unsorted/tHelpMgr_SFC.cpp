@@ -15,7 +15,8 @@ public:
 	virtual void vfunction1( void );
 	virtual unsigned char vfunction2( void );
 	virtual void vfunction3( void );
-	virtual void vfunction4( void );
+	// 0x004c510c tests the return in AL.
+	virtual unsigned char vfunction4( void );
 	virtual void vfunction5( void );
 	virtual void vfunction6( int, int, int );
 	virtual void vfunction7( void );
@@ -125,6 +126,74 @@ void tHelpMgr_SFC::fn_004c50b0( int a, int b, int c )
 {
 	fn_004c5049();
 	g_p00925370->vfunction6( a, b, c );
+}
+
+// FUNCTION: STARFLEETOP 0x004c50cf
+unsigned char tHelpMgr_SFC::fn_004c50cf( int *event )
+{
+	unsigned char changed;
+	if ( event[0] >= 1 && event[0] <= 7 )
+	{
+		if ( event[0] == 7 && m08 == event[1] && m0c == event[2] )
+			return 0;
+		m08 = event[1];
+		m0c = event[2];
+		changed = 1;
+	}
+	else
+		changed = 0;
+	if ( g_p00925370->vfunction4() || !changed )
+		return 0;
+	switch ( event[0] )
+	{
+	case 7:
+		{
+			void *target = fn_004c51d6();
+			if ( m1c )
+			{
+				if ( m1c == (int)target )
+					return 0;
+				fn_004c5049();
+			}
+			if ( !m04 )
+				return 0;
+			if ( target )
+			{
+				m14 = timeGetTime();
+				if ( m10 )
+					m10 = m14;
+			}
+			else if ( m10 )
+			{
+				if ( timeGetTime() - m10 > 100 )
+					m10 = 0;
+			}
+			else
+				m14 = 0;
+		}
+		break;
+	case 3:
+		if ( fn_004c51d6() )
+		{
+			fn_004c5049();
+			m10 = 0;
+			m14 = 0;
+			return 1;
+		}
+		break;
+	case 1:
+	case 2:
+	case 4:
+	case 5:
+	case 6:
+		if ( m1c )
+		{
+			fn_004c5049();
+			m10 = 0;
+		}
+		break;
+	}
+	return 0;
 }
 
 // HYPOTHESIS: a tHelpMgr_SFC member by its place in the unit; the symbol table gives no class.
