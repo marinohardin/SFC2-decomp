@@ -1,6 +1,7 @@
 // Unit:      unsorted/tFx_Drone.cpp
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 
+#define tvectormath_spark_members
 #include "unsorted/tFx_Drone.h"
 
 tObject_00413a8d_arg *fn_0042f39a(const char *aName);
@@ -46,6 +47,58 @@ tFx_Drone::~tFx_Drone()
 {
 	if (field_350)
 		field_350->vfunction1();
+}
+
+extern float g_009339a4;
+extern const float g_007a99bc;
+extern void (*g_p008ac574)(float, float *);
+
+// FUNCTION: STARFLEETOP 0x004f0760
+void tFx_Drone::vfunction13()
+{
+	float now = g_0092f61c;
+	if (!field_3c)
+	{
+		field_40 = now - field_34c;
+		if (field_40 >= g_009339a4)
+			field_3d = false;
+		else
+			field_40 = 1.0f - field_40 / g_009339a4;
+		return;
+	}
+
+	field_40 = 1.0f;
+	if (field_348 < 0)
+	{
+		for (int i = 0; i < 64; ++i)
+			field_48[i] = field_20;
+		field_34c = now;
+		field_348 = 0;
+	}
+	else
+	{
+		while (now - field_34c > g_007a99bc)
+		{
+			field_48[field_348++] = field_20;
+			field_348 &= 63;
+			field_34c += g_007a99bc;
+		}
+	}
+
+	field_14.mSet(0.0f, 0.0f, 0.0f);
+	for (int j = 0; j < 64; ++j)
+		field_14 += field_48[j];
+	field_14 /= 64.0f;
+
+	field_10 = 0.0f;
+	for (int k = 0; k < 64; ++k)
+	{
+		tPoint3 offset = field_48[k] - field_14;
+		float d = offset * offset;
+		if (d > field_10)
+			field_10 = d;
+	}
+	g_p008ac574(field_10, &field_10);
 }
 
 // FUNCTION: STARFLEETOP 0x005040b7

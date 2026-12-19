@@ -29,9 +29,10 @@ public:
 	float	field_38;
 	bool	field_3c;	// HYPOTHESIS: the type (slot 8 returns it as the base slot's bool)
 	bool	field_3d;
-	char	pad_3e[0x44 - 0x3e];
+	char	pad_3e[2];
+	float	field_40;
 	long	field_44;	// HYPOTHESIS: the type (the constructor stores 0 to 4 by its argument)
-	char	pad_48[0x348 - 0x48];
+	tPoint3	field_48[64];	// 0x004f0760 writes 64 points, with the index masked to 63
 	long	field_348;	// HYPOTHESIS: the type (the constructor stores -1)
 	float	field_34c;	// HYPOTHESIS: the type (copies the float global at 0x0092f61c)
 	// HYPOTHESIS: the model the constructor loads by name (missile/missile.mod), of the kind
