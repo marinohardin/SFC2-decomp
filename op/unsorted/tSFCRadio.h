@@ -8,11 +8,15 @@
 #include "unsorted/tFleetEntry.h"	// tRadioGroup
 
 // The destructor (0x004bf0a2) stores no vftable: it only destroys the tVisNotifiee part at +0xd4
-// and the tVisGroup part, as an implicit one does, so none is declared. No constructor of its
-// own has been seen: tTallyGroup's (0x004bf2f8) calls tRadioGroup's directly.
+// and the tVisGroup part, as an implicit one does, so none is declared. Its constructor
+// is only seen inlined, in tTallyGroup's (0x004bf2f8), which calls tRadioGroup's directly.
 class tSFCRadio : public tRadioGroup
 {
 public:
+	// HYPOTHESIS: inline in tTallyGroup's constructor (0x004bf2f8), which stores field_110 before
+	// the vftables, as a base constructor's member initializer does.
+	tSFCRadio( int aMax ) : field_110( aMax ) {}
+
 	// 0x004bf0e0, in the vftable: on a press (message type 9) of another button than the one at
 	// +0x104 it calls fn_004bf1d1; on a press of that one it asks the button's tFlasher part (a
 	// dynamic_cast from tValueBtn) to stop; then it calls tRadioGroup's (0x0067e7d0).
