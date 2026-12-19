@@ -15,6 +15,27 @@ inline tOptex::tGuard::~tGuard()
 }
 
 
+#include "Common/MemberCallback.h"
+
+// The callback constructor is inlined at all four registrations in slot 4.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>(
+	tnMemberClass* pMemberClass, iMemberFunction pMemberFunction )
+	: fpMemberClass( pMemberClass ), fpMemberFunction( pMemberFunction )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005f5222
+void tMetaClientSupplyDockPanel::fn_slot4( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	fn_0071b620( 2, new tMemberCallback< tMetaClientSupplyDockPanel, nSwitch::tAsyncProcedure** >( this, fn_005f5336 ) );
+	fn_0071b620( 3, new tMemberCallback< tMetaClientSupplyDockPanel, nSwitch::tAsyncProcedure** >( this, fn_005f539a ) );
+	fn_0071b620( 4, new tMemberCallback< tMetaClientSupplyDockPanel, nSwitch::tAsyncProcedure** >( this, fn_005f53fe ) );
+	fn_0071b620( 5, new tMemberCallback< tMetaClientSupplyDockPanel, nSwitch::tAsyncProcedure** >( this, fn_005f5462 ) );
+	guard.Leave();
+}
+
 struct fn_0060810e_entry;
 
 // HYPOTHESIS: the global optex of unsorted/fn_005F49D4.cpp guards the table below and its byte

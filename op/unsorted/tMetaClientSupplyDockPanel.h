@@ -35,6 +35,13 @@ public:
 	virtual void	fn_slot18( void );					// 0x005f54c6
 	virtual void	fn_slot19( void );					// 0x005f5594
 
+	// 0x005f5222 stores these four member pointers in callbacks. RTTI at
+	// vftable 0x007b580c gives tMetaClientSupplyDockPanel and tAsyncProcedure**.
+	void fn_005f5336( nSwitch::tAsyncProcedure** procedure );
+	void fn_005f539a( nSwitch::tAsyncProcedure** procedure );
+	void fn_005f53fe( nSwitch::tAsyncProcedure** procedure );
+	void fn_005f5462( nSwitch::tAsyncProcedure** procedure );
+
 protected:
 	// +0xd8: the 0x64-byte object whose destructor is 0x004d2636 (tMetaClientShipPanel holds
 	// one at +0xe0). HYPOTHESIS: its place, which only the destructor 0x005f500e shows.
