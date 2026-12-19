@@ -71,6 +71,23 @@ template<> std::map<unsigned long, unsigned long>::_Pairib std::map<unsigned lon
 	return ( _Pairib( _Ans.first, _Ans.second ) );
 }
 
+// HYPOTHESIS: the tree of 0x0060aa8d, which calls this on its full range.
+// MATCH-ONLY: specialization for the out-of-line copy, as for 0x005fb1e5.
+// FUNCTION: STARFLEETOP 0x0060aa19
+template<> std::_Tree<unsigned long, std::pair<const unsigned long, int>, std::map<unsigned long, int>::_Kfn, std::less<unsigned long>, std::allocator<int> >::iterator std::_Tree<unsigned long, std::pair<const unsigned long, int>, std::map<unsigned long, int>::_Kfn, std::less<unsigned long>, std::allocator<int> >::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	_Erase( _Root() );
+	_Root() = _Nil, _Size = 0;
+	_Lmost() = _Head, _Rmost() = _Head;
+	return ( begin() );
+}
+
 // The game's out-of-line copy of the library's tree clear; 0x0060aa19 is its range erase.
 // HYPOTHESIS: the tree's type is not known; a map of unsigned long to int stands in.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x0060a9f6.
