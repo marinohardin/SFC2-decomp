@@ -53,6 +53,12 @@ long tSupplyDockShipInfo::fn_00487e45()
 	return m220;
 }
 
+// FUNCTION: STARFLEETOP 0x00487e4c
+void tSupplyDockShipInfo::fn_00487e4c( long arg1 )
+{
+	fn_00487e64( arg1, fn_00487e45() );
+}
+
 // HYPOTHESIS: a member of tSupplyDockShipInfo from the m1b8 use and its place in the class's address range; the symbol table names no class.
 // FUNCTION: STARFLEETOP 0x00487ef8
 long tSupplyDockShipInfo::fn_00487ef8()
