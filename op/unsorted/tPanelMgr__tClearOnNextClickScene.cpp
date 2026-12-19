@@ -98,6 +98,20 @@ template<> void std::_Tree<unsigned long, std::pair<const unsigned long, long>, 
 	erase( begin(), end() );
 }
 
+// HYPOTHESIS: the tree of 0x0060aa8d, by its range erase at 0x0060aa19.
+// MATCH-ONLY: the original library kept the nil pointer per tree at +8, as in 0x005fb3af.
+// FUNCTION: STARFLEETOP 0x0060ac22
+template<> void std::_Tree<unsigned long, std::pair<const unsigned long, int>, std::map<unsigned long, int>::_Kfn, std::less<unsigned long>, std::allocator<int> >::_Erase( _Nodeptr _X )
+{
+	for ( _Nodeptr _Y = _X; _Y != *(_Nodeptr*)( (char*)this + 8 ); _X = _Y )
+	{
+		_Erase( _Right( _Y ) );
+		_Y = _Left( _Y );
+		_Destval( &_Value( _X ) );
+		_Freenode( _X );
+	}
+}
+
 // MATCH-ONLY: the callers of 0x0060a9f6, 0x0060aa8d, 0x0060ab15 and 0x0060ab9d are not written yet; VC6
 // emits the specializations only once the class is instantiated. Drop these lines when the callers land.
 template class std::map<unsigned long, unsigned long>;
