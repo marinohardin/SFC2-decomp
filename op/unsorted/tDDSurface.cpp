@@ -2,6 +2,33 @@
 #include "unsorted/tGLRgbQuad.h"
 #include "unsorted/tDDSurface.h"
 
+// FUNCTION: STARFLEETOP 0x006a6fe0
+unsigned char tDDSurface::mUnlock()
+{
+    if ( field_60 <= 0 )
+        return 0;
+    if ( --field_60 == 0 )
+    {
+        HRESULT result;
+        int retry = 0;
+        do
+        {
+            result = field_58->Unlock(0);
+            if ( result == DD_OK )
+                return 1;
+            if ( result != DDERR_SURFACELOST )
+                break;
+            if ( field_58->Restore() != DD_OK )
+                return 0;
+            if ( ++retry >= 2 )
+                return 0;
+        } while ( true );
+        if ( result != DD_OK )
+            return 0;
+    }
+    return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x006a7040
 unsigned char tDDSurface::mIsLost()
 {
