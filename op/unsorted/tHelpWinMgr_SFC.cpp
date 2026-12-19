@@ -63,3 +63,20 @@ void tHelpWinMgr_SFC::fn_004c533a()
         m04 = 0;
     }
 }
+
+// HYPOTHESIS: view the global through its tObjBase interface. The manager adds
+// the frame through slot 4 in 0x004c5366 and removes it through slot 5 here.
+extern tObjBase *g_00c690d0;
+
+// FUNCTION: STARFLEETOP 0x004c55d9
+void tHelpWinMgr_SFC::fn_004c55d9()
+{
+    if ( m0c ) {
+        m0c = 0;
+        tObjBase *owner;
+        if ( m08 && ( owner = g_00c690d0 ) != 0 ) {
+            m08->vfunction18();
+            owner->vfunction6( m08, 1 );
+        }
+    }
+}
