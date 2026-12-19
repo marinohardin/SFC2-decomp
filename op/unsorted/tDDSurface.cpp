@@ -125,9 +125,17 @@ unsigned char tDDSurface::mGetPaletteEntries(unsigned long start, unsigned long 
     if ( !field_70 || start + count > 256 )
         return 0;
     unsigned long end = start + count;
-    while ( start < end )
-        *entries++ = field_70[start++];
+    for ( unsigned long i = start; i < end; ++i, ++entries )
+        *entries = field_70[i];
     return 1;
+}
+
+static inline void setRect(long* r, long left, long top, long right, long bottom)
+{
+    r[0] = left;
+    r[1] = top;
+    r[2] = right;
+    r[3] = bottom;
 }
 
 // FUNCTION: STARFLEETOP 0x006a7760
@@ -139,11 +147,7 @@ void tDDSurface::fn_006a7760(LPDIRECTDRAWSURFACE surface, DDSURFACEDESC2* desc, 
 
     field_04.mSetFormat(desc->ddpfPixelFormat);
     field_44 = (desc->ddsCaps.dwCaps & DDSCAPS_VIDEOMEMORY) != 0;
-    long height = desc->dwHeight;
-    long width = desc->dwWidth;
-    field_48[0] = field_48[1] = 0;
-    field_48[2] = width;
-    field_48[3] = height;
+    setRect(field_48, 0, 0, desc->dwWidth, desc->dwHeight);
     if ( field_58 && field_5c )
         field_58->Release();
     field_58 = surface;
