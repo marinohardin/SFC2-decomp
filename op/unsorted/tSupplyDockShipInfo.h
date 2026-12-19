@@ -27,6 +27,7 @@ public:
 	virtual void vfunction1( void *a, bool b );
 	void fn_00487cb9();
 	long fn_00487cd1();
+	long fn_00487d25( long panel );
 	void fn_00487d9b( unsigned char arg1 );
 	long fn_00487ddd();
 	long fn_00487de4( long panel );

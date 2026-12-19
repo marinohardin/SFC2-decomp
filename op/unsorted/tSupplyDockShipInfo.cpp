@@ -27,6 +27,24 @@ long tSupplyDockShipInfo::fn_00487cd1()
 	return total;
 }
 
+// HYPOTHESIS: each pointer is the first argument to the panel's slot 0.
+extern void *g_0084bc40[4];
+
+// FUNCTION: STARFLEETOP 0x00487d25
+long tSupplyDockShipInfo::fn_00487d25( long panel )
+{
+	long shown = -1;
+	for( long i = 0; i < 4; ++i )
+	{
+		if( m15c[i] && ( i == panel || shown == -1 ) )
+			shown = i;
+		vfunction1( g_0084bc40[i], m15c[i] != 0 );
+	}
+	fn_00487eff( shown );
+	fn_00487d9b( 1 );
+	return m224;
+}
+
 // HYPOTHESIS: m174 and m224 identify the class. Only the low byte of the argument is used.
 // FUNCTION: STARFLEETOP 0x00487d9b
 void tSupplyDockShipInfo::fn_00487d9b( unsigned char arg1 )
