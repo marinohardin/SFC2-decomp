@@ -12,11 +12,18 @@ public:
 	void fn_0054e4dc( unsigned long param_1 );
 };
 
+#include "unsorted/fn_005430ad_owner.h"
+
 // HYPOTHESIS: the functions of this unit that lock +0x18 belong to tMapCtlrS (RTTI name, named
 // after the file; its estimated size covers these offsets). Only the members used are declared.
 class tMapCtlrS
 {
 public:
+	// HYPOTHESIS: 0x005b8e01 uses the same object for the point, ID and move calls.
+	void fn_005b8e01( fn_005430ad_owner& character );
+	// HYPOTHESIS: both helpers take the ID and write a tHexPoint, returning a flag in AL.
+	bool fn_005b919c( int id, tHexPoint& point );
+	bool fn_005b8f68( int id, tHexPoint& point );
 	void fn_005b9549( tMetaMapHex hex );
 	void fn_005b9980( unsigned long param_1 );
 	void fn_005b9f12( unsigned long param_1 );
@@ -43,6 +50,42 @@ inline tOptex::tGuard::~tGuard()
 	if (fNeedToLeave) {
 		fOptex->Leave();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x005b8e01
+void tMapCtlrS::fn_005b8e01( fn_005430ad_owner& character )
+{
+	tOptex::tGuard guard( &m_18 );
+	{
+		tHexPoint location = character.fn_005434b1();
+		if ( !( location != tHexPoint( -1, -1 ) ) ) {
+			nException::tValidationFailed failed(
+				"location != tHexPoint( -1, -1 )",
+				"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Map\\MapCtlrS.cpp", 970 );
+			failed.ReportException();
+		}
+
+		tMetaMapHex& hex = m_30[location.fn_005e8f21() * m_40 + location.fn_0055f269()];
+		std::map< int32, float >::iterator it = hex.fn_0053a2fc().begin();
+		bool found = false;
+		for ( ; it != hex.fn_0053a2fc().end(); ++it ) {
+			// HYPOTHESIS: the value is the integer word of fn_0053a6cc_map::node
+			// at +0x10. As in TaskPrepareMatchedMission, the accessor exposes a
+			// float, but 0x005b8edc compares the stored word without conversion.
+			if ( *(const int32u*)&it->second == (int32u)character.fn_005434a3() ) {
+				found = true;
+				break;
+			}
+		}
+		if ( !found ) {
+			tHexPoint point( 0, 0 );
+			if ( fn_005b919c( character.fn_005434a3(), point ) ||
+				 fn_005b8f68( character.fn_005434a3(), point ) ) {
+				character.fn_00543a20( point );
+			}
+		}
+	}
+	guard.Leave();
 }
 
 // FUNCTION: STARFLEETOP 0x005b9549
