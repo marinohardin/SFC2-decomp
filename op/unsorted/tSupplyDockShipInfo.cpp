@@ -4,6 +4,8 @@
 #include "unsorted/tSupplyDockShipInfo.h"
 #include "unsorted/fn_004D3143.h"
 
+long fn_004d33a8( long arg1, long arg2 );
+
 // HYPOTHESIS: a member of tSupplyDockShipInfo from the m15c/m224 uses; the symbol table names no class.
 // FUNCTION: STARFLEETOP 0x00487cb9
 void tSupplyDockShipInfo::fn_00487cb9()
@@ -23,6 +25,36 @@ long tSupplyDockShipInfo::fn_00487cd1()
 			total += m15c[i]->vfunction6();
 	}
 	return total;
+}
+
+// HYPOTHESIS: each pointer is the first argument to the panel's slot 0.
+extern void *g_0084bc40[4];
+
+// FUNCTION: STARFLEETOP 0x00487d25
+long tSupplyDockShipInfo::fn_00487d25( long panel )
+{
+	long shown = -1;
+	for( long i = 0; i < 4; ++i )
+	{
+		if( m15c[i] && ( i == panel || shown == -1 ) )
+			shown = i;
+		vfunction1( g_0084bc40[i], m15c[i] != 0 );
+	}
+	fn_00487eff( shown );
+	fn_00487d9b( 1 );
+	return m224;
+}
+
+// HYPOTHESIS: m174 and m224 identify the class. Only the low byte of the argument is used.
+// FUNCTION: STARFLEETOP 0x00487d9b
+void tSupplyDockShipInfo::fn_00487d9b( unsigned char arg1 )
+{
+	fn_004d33a8( m174 + 0x11004, arg1 );
+	if( !arg1 && m224 != -1 )
+	{
+		fn_00487f68();
+		m224 = -1;
+	}
 }
 
 // HYPOTHESIS: a member of tSupplyDockShipInfo from the m224 use; returns the shown item panel's index.
@@ -51,6 +83,19 @@ long tSupplyDockShipInfo::fn_00487df0()
 long tSupplyDockShipInfo::fn_00487e45()
 {
 	return m220;
+}
+
+// FUNCTION: STARFLEETOP 0x00487e4c
+void tSupplyDockShipInfo::fn_00487e4c( long arg1 )
+{
+	fn_00487e64( arg1, fn_00487e45() );
+}
+
+// HYPOTHESIS: 0x00487eb6 constructs the string result from the value at +0x190.
+// FUNCTION: STARFLEETOP 0x00487eb6
+std::string tSupplyDockShipInfo::fn_00487eb6()
+{
+	return std::string( m178.m18.mCharStr() );
 }
 
 // HYPOTHESIS: a member of tSupplyDockShipInfo from the m1b8 use and its place in the class's address range; the symbol table names no class.
@@ -82,4 +127,10 @@ void tSupplyDockShipInfo::fn_00487f68()
 {
 	if( m224 != -1 && m15c[m224] )
 		m15c[m224]->vfunction2();
+}
+
+// FUNCTION: STARFLEETOP 0x00487f84
+void tSupplyDockShipInfo::vfunction1( void *a, bool b )
+{
+	m08.fn_004d269b( m16c, a, b );
 }

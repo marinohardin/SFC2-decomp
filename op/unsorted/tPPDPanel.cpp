@@ -30,6 +30,50 @@ tPPDPanel::tPPDPanel( tBaseWeapon *weapon )
 	fn_004d3564( "A6_PPD", "PPDRadio", mode + 1 );
 }
 
+#include "unsorted/tObject_0040ce21.h"
+
+long fn_004d3551( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x00490194
+void tPPDPanel::vfunction5( int *p )
+{
+	if( *p != 0x100a9 )
+		return;
+	switch( fn_004d3551( (long)"A6_PPD", (long)"PPDRadio" ) )
+	{
+	case 1:
+	{
+		field_04->vfunction63();
+		static tObject_0040ce21 marker( "A6 PPD offline" );
+		break;
+	}
+	case 2:
+	{
+		vfunction2( 2 );
+		field_04->vfunction62();
+		field_04->vfunction65( 0 );
+		static tObject_0040ce21 marker( "A6 PPD online" );
+		break;
+	}
+	case 3:
+	{
+		vfunction2( 2 );
+		field_04->vfunction62();
+		field_04->vfunction65( 1 );
+		static tObject_0040ce21 marker( "A6 PPD overload" );
+		break;
+	}
+	case 4:
+	{
+		vfunction2( 2 );
+		field_04->vfunction62();
+		field_04->vfunction65( 2 );
+		static tObject_0040ce21 marker( "A6 PPD Underload" );
+		break;
+	}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0049152a
 void tPPDPanel::vfunction7()
 {

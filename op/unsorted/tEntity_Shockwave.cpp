@@ -24,6 +24,35 @@ tEntity_Shockwave::~tEntity_Shockwave()
 		field_0x90 = 0;
 	}
 }
+void fn_0040ed22(tSFCStream &s, unsigned char mode);
+void fn_0040ecfd(char *, tSFCStream &s, unsigned char mode);
+void fn_0040e689(tSFCStream &s);
+void fn_0040ec85(int, void *, tSFCStream &s, unsigned char mode, char *);
+void fn_0040eb35(float *, tSFCStream &s, unsigned char mode, char *);
+void fn_0040e691(tSFCStream &s);
+
+// FUNCTION: STARFLEETOP 0x00420b1d
+void tEntity_Shockwave::vfunction11(tSFCStream &s, int32u mode)
+{
+	tEntity::vfunction11(s, mode);
+	fn_0040ed22(s, mode);
+	fn_0040ecfd("Entity shockwave:", s, mode);
+	fn_0040e689(s);
+	fn_0040ec85(8, &field_0x88, s, mode, "fBirthTime");
+	fn_0040eb35(&field_0x94, s, mode, "fScale");
+	fn_0040e691(s);
+}
+
+// FUNCTION: STARFLEETOP 0x00420b81
+void tEntity_Shockwave::vfunction3()
+{
+	field_0x94 = g_0090bef0 - field_0x88;
+	if (field_0x94 >= 1.0f)
+		vfunction5();
+	if (field_0x90)
+		field_0x90->vfunction12(fCurrPos, fCurrPos, field_0x94);
+}
+
 // FUNCTION: STARFLEETOP 0x00420d52
 void tEntity_Shockwave::vfunction22(unsigned aIndex, void *aRecord)
 {

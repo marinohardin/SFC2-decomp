@@ -10,6 +10,16 @@ extern tEntityMgr g_008e1060;
 
 
 
+tObject_00413a8d_arg *fn_0042f39a(const char *aName);
+
+// FUNCTION: STARFLEETOP 0x004115ef
+tEntity_Astral_WormHole::tEntity_Astral_WormHole()
+{
+	field_0x1bc = 0;
+	fProperties |= 3;
+	fn_00413a8d(fn_0042f39a("assets/models/Wormhole/Wormhole.mod"));
+}
+
 // FUNCTION: STARFLEETOP 0x0041163c
 int tEntity_Astral_WormHole::vfunction18()
 {

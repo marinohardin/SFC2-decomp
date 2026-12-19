@@ -1,3 +1,4 @@
+#include <windows.h>
 #include "dmp3d/d3d/tD3DViewMgr.h"
 #include "unsorted/tD3DViewSurfMgr.h"
 
@@ -5,6 +6,37 @@
 unsigned char tD3DViewMgr::mEnumDispModes(fn_0069f510_Callback, void *)
 {
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0069e160
+unsigned char tD3DViewMgr::mInitFullscreen(void *window, void *, int width, int height,
+	const tGLRectI *rect, unsigned char flags)
+{
+	_GUID *driver, *device;
+	_DDSURFACEDESC2 *mode;
+	mDone();
+	ShowWindow((HWND)window, SW_HIDE);
+	unsigned char chosen = mChooseFullscreen((HWND__ *)window, &driver, &device, &mode, width, height, 16);
+	ShowWindow((HWND)window, SW_RESTORE);
+	if (!chosen)
+		return 0;
+	if (!mInitD3D((HWND__ *)window, driver, device, mode, 0, flags))
+		return 0;
+	mInitView3D(rect);
+	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x0069e200
+unsigned char tD3DViewMgr::mInitWindowed(void *window, void *, const tGLRectI *rect, unsigned char flags)
+{
+	_GUID *driver, *device;
+	mDone();
+	if (!mChooseWindowed((HWND__ *)window, &driver, &device))
+		return 0;
+	if (!mInitD3D((HWND__ *)window, driver, device, 0, 1, flags))
+		return 0;
+	mInitView3D(rect);
+	return 1;
 }
 
 // FUNCTION: STARFLEETOP 0x0069e270
@@ -29,38 +61,6 @@ void fn_0069e2a0()
 
 
 // The class is in dmp3d/d3d/tD3DViewMgr.h; empty lines keep the line numbers.
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 //
 //
 //

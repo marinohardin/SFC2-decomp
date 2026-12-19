@@ -41,6 +41,16 @@ tSFCFireButton *fn_004caa57()
 	return new tSFCFireButton;
 }
 
+// FUNCTION: STARFLEETOP 0x004caa8c
+tSFCFireButton::tSFCFireButton()
+{
+	field_40 |= 8;
+	field_181 = false;
+	field_190 = false;
+	field_180 = 1;
+	field_188 = 0.0;
+}
+
 // FUNCTION: STARFLEETOP 0x004caac9
 void tSFCFireButton::vfunction48( bool value )
 {

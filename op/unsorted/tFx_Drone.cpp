@@ -1,6 +1,7 @@
 // Unit:      unsorted/tFx_Drone.cpp
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 
+#define tvectormath_spark_members
 #include "unsorted/tFx_Drone.h"
 
 tObject_00413a8d_arg *fn_0042f39a(const char *aName);
@@ -46,6 +47,101 @@ tFx_Drone::~tFx_Drone()
 {
 	if (field_350)
 		field_350->vfunction1();
+}
+
+#include "unsorted/tApp3dBase.h"
+
+extern tMatrix gMatrix_0092f5b8;
+extern tMatrix gMatrix_009339b0;
+extern long g_0092f5fc;
+extern float g_009339ac;
+
+// HYPOTHESIS: each call passes the view, two points by value, two widths, two
+// brightnesses and a texture index. The caller tests the low byte of the result.
+unsigned char fn_004f0044(tView3D *view, tPoint3 a, tPoint3 b, float ra, float rb,
+	float alphaA, float alphaB, int kind);
+
+// FUNCTION: STARFLEETOP 0x004efec1
+void tFx_Drone::vfunction16(void *a)
+{
+	if (!field_3d)
+		return;
+	tView3D *view = (tView3D *)a;
+	view->mSetCameraMtx(gMatrix_0092f5b8);
+	view->mSetModelMtx(gMatrix_009339b0);
+	unsigned char blend = view->mEnableGlobalBlend(1);
+	unsigned int cull = view->mSetCullMode(1);
+	unsigned int shade = view->mSetShadeMode(5);
+	view->mPrimitiveTexID(g_0092f5fc);
+	view->mBeginPrimitive((ePrimitiveType)7);
+	float width = g_009339ac;
+	for (int i = 0; i < 63; ++i)
+	{
+		float start = i * field_40 / 64.0f;
+		float end = (i + 1) * field_40 / 64.0f;
+		int pos = (field_348 + i) & 63;
+		int next = (pos + 1) & 63;
+		float w = i + 1 < 54 ? g_009339ac : (1.001f - (i - 53) * 0.1f) * g_009339ac;
+		if (fn_004f0044(view, field_48[pos], field_48[next], width, w, start, end, field_44) == 1)
+			width = w;
+	}
+	view->mEndPrimitive();
+	view->mSetShadeMode(shade);
+	view->mSetCullMode(cull);
+	view->mEnableGlobalBlend(blend);
+	view->mSetCameraMtx(gMatrix_0092f5b8);
+}
+
+extern float g_009339a4;
+extern const float g_007a99bc;
+extern void (*g_p008ac574)(float, float *);
+
+// FUNCTION: STARFLEETOP 0x004f0760
+void tFx_Drone::vfunction13()
+{
+	float now = g_0092f61c;
+	if (!field_3c)
+	{
+		field_40 = now - field_34c;
+		if (field_40 >= g_009339a4)
+			field_3d = false;
+		else
+			field_40 = 1.0f - field_40 / g_009339a4;
+		return;
+	}
+
+	field_40 = 1.0f;
+	if (field_348 < 0)
+	{
+		for (int i = 0; i < 64; ++i)
+			field_48[i] = field_20;
+		field_34c = now;
+		field_348 = 0;
+	}
+	else
+	{
+		while (now - field_34c > g_007a99bc)
+		{
+			field_48[field_348++] = field_20;
+			field_348 &= 63;
+			field_34c += g_007a99bc;
+		}
+	}
+
+	field_14.mSet(0.0f, 0.0f, 0.0f);
+	for (int j = 0; j < 64; ++j)
+		field_14 += field_48[j];
+	field_14 /= 64.0f;
+
+	field_10 = 0.0f;
+	for (int k = 0; k < 64; ++k)
+	{
+		tPoint3 offset = field_48[k] - field_14;
+		float d = offset * offset;
+		if (d > field_10)
+			field_10 = d;
+	}
+	g_p008ac574(field_10, &field_10);
 }
 
 // FUNCTION: STARFLEETOP 0x005040b7

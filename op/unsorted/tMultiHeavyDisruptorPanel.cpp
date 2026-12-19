@@ -36,10 +36,73 @@ void tMultiHeavyDisruptorPanel::vfunction8()
 	fn_004d3564( "A6_DISRUPTORH", "DisruptHRadio", mode );
 }
 
+// FUNCTION: STARFLEETOP 0x00494c5e
+tBaseWeapon *tMultiHeavyDisruptorPanel::vfunction9( int n )
+{
+	tBaseWeapon *pWeapon = 0;
+	while ( !pWeapon )
+	{
+		pWeapon = tMultiplePanel::vfunction9( n );
+		if ( !pWeapon )
+			return 0;
+		if ( pWeapon->vfunction13() != 8 )
+			pWeapon = 0;
+	}
+	return pWeapon;
+}
+
 // FUNCTION: STARFLEETOP 0x00494c90
 void tMultiHeavyDisruptorPanel::vfunction7()
 {
 	fn_004d3340( "A6_DisruptorH_Gauge_2" );
 	fn_004d3340( "A6_DisruptorH_Gauge_3" );
 	fn_004d3340( "A6_DisruptorH_Gauge_4" );
+}
+
+#include "unsorted/tObject_0040ce21.h"
+
+long fn_004d3551( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x00494cb4
+void tMultiHeavyDisruptorPanel::vfunction5( int *p )
+{
+	if( *p != 0x100af )
+		return;
+	switch( fn_004d3551( (long)"A6_DISRUPTORH", (long)"DisruptHRadio" ) )
+	{
+	case 1:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction63();
+		}
+		static tObject_0040ce21 marker( "A6 multi disruptorH offline" );
+		break;
+	}
+	case 2:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction62();
+			vfunction2( 2 );
+			weapon->vfunction65( 0 );
+		}
+		static tObject_0040ce21 marker( "A6 multi disruptorH online" );
+		break;
+	}
+	case 3:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction62();
+			vfunction2( 2 );
+			weapon->vfunction65( 1 );
+		}
+		static tObject_0040ce21 marker( "A6 disruptorH overload" );
+		break;
+	}
+	}
 }

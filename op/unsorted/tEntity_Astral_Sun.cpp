@@ -25,3 +25,25 @@ void tEntity_Astral_Hypermass::vfunction25(tID aID)
 		entity->vfunction27(id, g_008e1060.fn_004245e1(entity, this), 10000, seed, 0xc);
 	}
 }
+
+#include "unsorted/fn_008cc620_object.h"
+
+// HYPOTHESIS: the Sun textures, loaded once by the call at 0x00411171.
+extern bool g_008e0958;
+extern long g_0083c024;
+extern long g_0083c028;
+extern long g_0083c02c;
+extern long g_0083c030;
+
+// FUNCTION: STARFLEETOP 0x004110ee
+void fn_004110ee()
+{
+	if( !g_008e0958 )
+	{
+		g_0083c024 = g_008cc620->vfunction2( "assets/textures/Sun 1A.bmp", 1, 0, 0 );
+		g_0083c028 = g_008cc620->vfunction2( "assets/textures/Sun 1B.bmp", 1, 0, 0 );
+		g_0083c02c = g_008cc620->vfunction2( "assets/textures/Sun 1C.bmp", 1, 0, 0 );
+		g_0083c030 = g_008cc620->vfunction2( "assets/textures/Sun 1D.bmp", 1, 0, 0 );
+	}
+	g_008e0958 = true;
+}

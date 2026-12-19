@@ -12,3 +12,9 @@ t3DVisual_Sun::~t3DVisual_Sun()
 t3DVisual_Sun::t3DVisual_Sun()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0042f351
+float t3DVisual_Sun::vfunction10()
+{
+	return 60.0f;
+}

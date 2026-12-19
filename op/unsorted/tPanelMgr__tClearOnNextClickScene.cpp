@@ -50,6 +50,17 @@ int fn_0060a9e5_owner::fn_0060a9e5(int a1)
 
 #include <map>
 
+// HYPOTHESIS: the four-byte pair types of the tree cleared at 0x0060aa8d.
+// The index and destructor at 0x0060a88f and 0x0060a8b8 are adjacent, as for
+// the next two maps, and the destructor calls that tree's range erase.
+// MATCH-ONLY: the existing map instantiation emits the specialization here.
+// FUNCTION: STARFLEETOP 0x0060a88f
+template<> int& std::map<unsigned long, int>::operator[]( const unsigned long& _Kv )
+{
+	iterator _P = insert( value_type( _Kv, int() ) ).first;
+	return ( ( *_P ).second );
+}
+
 // The game's out-of-line copy of the library's std::map insert, for a map of two 4-byte types.
 // HYPOTHESIS: key and value are unsigned long; 0x0057f946, the tree insert, does not tell 4-byte types apart.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb1c2.
@@ -58,6 +69,23 @@ template<> std::map<unsigned long, unsigned long>::_Pairib std::map<unsigned lon
 {
 	_Imp::_Pairib _Ans = _Tr.insert( _X );
 	return ( _Pairib( _Ans.first, _Ans.second ) );
+}
+
+// HYPOTHESIS: the tree of 0x0060aa8d, which calls this on its full range.
+// MATCH-ONLY: specialization for the out-of-line copy, as for 0x005fb1e5.
+// FUNCTION: STARFLEETOP 0x0060aa19
+template<> std::_Tree<unsigned long, std::pair<const unsigned long, int>, std::map<unsigned long, int>::_Kfn, std::less<unsigned long>, std::allocator<int> >::iterator std::_Tree<unsigned long, std::pair<const unsigned long, int>, std::map<unsigned long, int>::_Kfn, std::less<unsigned long>, std::allocator<int> >::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	_Erase( _Root() );
+	_Root() = _Nil, _Size = 0;
+	_Lmost() = _Head, _Rmost() = _Head;
+	return ( begin() );
 }
 
 // The game's out-of-line copy of the library's tree clear; 0x0060aa19 is its range erase.
@@ -69,6 +97,23 @@ template<> void std::_Tree<unsigned long, std::pair<const unsigned long, int>, s
 	erase( begin(), end() );
 }
 
+// HYPOTHESIS: the tree of 0x0060ab15, which calls this on its full range.
+// MATCH-ONLY: specialization for the out-of-line copy, as for 0x005fb1e5.
+// FUNCTION: STARFLEETOP 0x0060aaa1
+template<> std::_Tree<int, std::pair<const int, unsigned long>, std::map<int, unsigned long>::_Kfn, std::less<int>, std::allocator<unsigned long> >::iterator std::_Tree<int, std::pair<const int, unsigned long>, std::map<int, unsigned long>::_Kfn, std::less<int>, std::allocator<unsigned long> >::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	_Erase( _Root() );
+	_Root() = _Nil, _Size = 0;
+	_Lmost() = _Head, _Rmost() = _Head;
+	return ( begin() );
+}
+
 // The game's out-of-line copy of the library's tree clear for a second tree; 0x0060aaa1 is its range erase.
 // HYPOTHESIS: the tree's type is not known; a map of int to unsigned long stands in.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x0060a9f6.
@@ -78,6 +123,23 @@ template<> void std::_Tree<int, std::pair<const int, unsigned long>, std::map<in
 	erase( begin(), end() );
 }
 
+// HYPOTHESIS: the tree of 0x0060ab9d, which calls this on its full range.
+// MATCH-ONLY: specialization for the out-of-line copy, as for 0x005fb1e5.
+// FUNCTION: STARFLEETOP 0x0060ab29
+template<> std::_Tree<unsigned long, std::pair<const unsigned long, long>, std::map<unsigned long, long>::_Kfn, std::less<unsigned long>, std::allocator<long> >::iterator std::_Tree<unsigned long, std::pair<const unsigned long, long>, std::map<unsigned long, long>::_Kfn, std::less<unsigned long>, std::allocator<long> >::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	_Erase( _Root() );
+	_Root() = _Nil, _Size = 0;
+	_Lmost() = _Head, _Rmost() = _Head;
+	return ( begin() );
+}
+
 // The game's out-of-line copy of the library's tree clear for a third tree; 0x0060ab29 is its range erase.
 // HYPOTHESIS: the tree's type is not known; a map of unsigned long to long stands in.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x0060a9f6.
@@ -85,6 +147,48 @@ template<> void std::_Tree<int, std::pair<const int, unsigned long>, std::map<in
 template<> void std::_Tree<unsigned long, std::pair<const unsigned long, long>, std::map<unsigned long, long>::_Kfn, std::less<unsigned long>, std::allocator<long> >::clear()
 {
 	erase( begin(), end() );
+}
+
+// HYPOTHESIS: the tree of 0x0060aa8d, by its range erase at 0x0060aa19.
+// MATCH-ONLY: the original library kept the nil pointer per tree at +8, as in 0x005fb3af.
+// FUNCTION: STARFLEETOP 0x0060ac22
+template<> void std::_Tree<unsigned long, std::pair<const unsigned long, int>, std::map<unsigned long, int>::_Kfn, std::less<unsigned long>, std::allocator<int> >::_Erase( _Nodeptr _X )
+{
+	for ( _Nodeptr _Y = _X; _Y != *(_Nodeptr*)( (char*)this + 8 ); _X = _Y )
+	{
+		_Erase( _Right( _Y ) );
+		_Y = _Left( _Y );
+		_Destval( &_Value( _X ) );
+		_Freenode( _X );
+	}
+}
+
+// HYPOTHESIS: the tree of 0x0060ab15, by its range erase at 0x0060aaa1.
+// MATCH-ONLY: the original library kept the nil pointer per tree at +8, as in 0x005fb3af.
+// FUNCTION: STARFLEETOP 0x0060ac52
+template<> void std::_Tree<int, std::pair<const int, unsigned long>, std::map<int, unsigned long>::_Kfn, std::less<int>, std::allocator<unsigned long> >::_Erase( _Nodeptr _X )
+{
+	for ( _Nodeptr _Y = _X; _Y != *(_Nodeptr*)( (char*)this + 8 ); _X = _Y )
+	{
+		_Erase( _Right( _Y ) );
+		_Y = _Left( _Y );
+		_Destval( &_Value( _X ) );
+		_Freenode( _X );
+	}
+}
+
+// HYPOTHESIS: the tree of 0x0060ab9d, by its range erase at 0x0060ab29.
+// MATCH-ONLY: the original library kept the nil pointer per tree at +8, as in 0x005fb3af.
+// FUNCTION: STARFLEETOP 0x0060aee2
+template<> void std::_Tree<unsigned long, std::pair<const unsigned long, long>, std::map<unsigned long, long>::_Kfn, std::less<unsigned long>, std::allocator<long> >::_Erase( _Nodeptr _X )
+{
+	for ( _Nodeptr _Y = _X; _Y != *(_Nodeptr*)( (char*)this + 8 ); _X = _Y )
+	{
+		_Erase( _Right( _Y ) );
+		_Y = _Left( _Y );
+		_Destval( &_Value( _X ) );
+		_Freenode( _X );
+	}
 }
 
 // MATCH-ONLY: the callers of 0x0060a9f6, 0x0060aa8d, 0x0060ab15 and 0x0060ab9d are not written yet; VC6

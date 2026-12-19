@@ -8,6 +8,9 @@
 #include "unsorted/tD3DViewSurfMgr.h"
 
 // The texture types the texture unit (dmp3d/d3d/d3dViewMgr_Tex.cpp) declares for itself.
+struct HWND__;
+struct _GUID;
+struct _DDSURFACEDESC2;
 struct tDDraw;
 class tTexFace;
 struct tTexFormat;
@@ -81,6 +84,10 @@ public:
 protected:
 	// Members the virtuals call (SDK symbols, protected and not virtual).
 	void mResetDataMembers();    // 0x0069d2b0
+	unsigned char mChooseFullscreen(HWND__ *, _GUID **, _GUID **, _DDSURFACEDESC2 **, unsigned long, unsigned long, unsigned long);    // 0x006aae20
+	unsigned char mChooseWindowed(HWND__ *, _GUID **, _GUID **);    // 0x006aa7a0
+	unsigned char mInitD3D(HWND__ *, _GUID *, _GUID *, _DDSURFACEDESC2 *, unsigned char, unsigned char);    // 0x0069d3f0
+	void mInitView3D(const tGLRectI *);    // 0x0069df50
 	void mDoneD3D();    // 0x0069e040
 	unsigned char mInitTextures();    // 0x006a8770
 	void mDoneTextures();    // 0x006a87a0

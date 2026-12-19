@@ -1,6 +1,6 @@
 //	tSupplyDockItem.h: tSupplyDockItem, the base of the four item panels of the supply dock
 //	(shuttles, missiles, fighters, misc), and the 0x64-byte member it holds at +0x10.
-// Evidence:  RTTI and vtable 0x0079fc7c (fourteen slots; the first twelve are declared); the layout from the constructor's
+// Evidence:  RTTI and vtable 0x0079fc7c (fourteen slots; the first thirteen are declared); the layout from the constructor's
 //            stores (0x0048612c); the classes were declared in Source/states/SupplyDockItem.cpp
 //            (original file unknown)
 
@@ -44,6 +44,7 @@ public:
 	virtual long vfunction10() { return 0; }
 	virtual double vfunction11();
 	virtual long vfunction12() { return 0; }
+	virtual bool vfunction13( long delta );
 
 	long m04;
 	long m08;
