@@ -1,6 +1,14 @@
 #include <windows.h>
 #include "unsorted/tDDSurface.h"
 
+// FUNCTION: STARFLEETOP 0x006a7060
+unsigned char tDDSurface::mRestore()
+{
+    if ( !field_58 )
+        return 1;
+    return field_58->Restore() == DD_OK;
+}
+
 // FUNCTION: STARFLEETOP 0x006a7080
 const tGLRgbQuad* tDDSurface::mGetPalette()
 {

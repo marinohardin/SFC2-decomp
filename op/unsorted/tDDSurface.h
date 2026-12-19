@@ -37,7 +37,9 @@ public:
     char field_04[0x3c];
     int field_40;
     unsigned char field_44;
-    char field_45[0x2b];
+    char field_45[0x13];
+    LPDIRECTDRAWSURFACE field_58;
+    char field_5c[0x14];
     const tGLRgbQuad* field_70;
 };
 
