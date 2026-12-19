@@ -181,10 +181,10 @@ void nAsyncEconomyProcedures::tTurnBreak::fn_005a710e( const nDataStore::tBuffer
 	// under other classes; they return the announcement's clock and its turn.
 	field_44->fn_005a2b23( reinterpret_cast<tCurrentTime*>( reinterpret_cast<c_00427db2*>( &field_9c )->fn_0055e60f() )->fn_0055f269() );
 
-	// HYPOTHESIS: written with AsyncProcedure.h's declarations, as the client procedures do. The
-	// symbol table has 0x00719490 as tThreadPool::GetThreadCount, a getter without arguments, so
-	// fn_00719580's result is likely a second argument of the request's constructor instead.
-	nStoredProcedureArguments::tCloseBidsRequest request( fn_00719490( fn_00719580( 2 ) ) );
+	// The reply address is constructed from the raw pointer returned by
+	// 0x00719490. The result of 0x00719580 stays on the stack for the
+	// request constructor.
+	nStoredProcedureArguments::tCloseBidsRequest request( fn_00719490(), fn_00719580( 2 ) );
 	field_1c->fn_00714020( field_4c.Get(), 0x39, &request );
 }
 
@@ -193,8 +193,8 @@ void nAsyncEconomyProcedures::tTurnBreak::fn_005a71c4( const nDataStore::tBuffer
 {
 	fn_00719050();
 
-	// HYPOTHESIS: written with AsyncProcedure.h's declarations, as 0x005a710e is.
-	nStoredProcedureArguments::tScrapShipsRequest request( fn_00719490( fn_00719580( 3 ) ) );
+
+	nStoredProcedureArguments::tScrapShipsRequest request( fn_00719490(), fn_00719580( 3 ) );
 	request.fn_0055e877() = field_44->fn_005a8004();
 
 	{
@@ -216,10 +216,10 @@ void nAsyncEconomyProcedures::tTurnBreak::fn_005a7296( const nDataStore::tBuffer
 
 	fn_00719050();
 
-	// HYPOTHESIS: written with AsyncProcedure.h's declarations, as 0x005a710e is. If 0x00719490
-	// takes no argument, as its symbol (tThreadPool::GetThreadCount) says, fn_00719580's result
-	// is the request's second argument and the 1 its third.
-	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest request( fn_00719490( fn_00719580( 4 ) ), 1 );
+
+
+
+	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest request( fn_00719490(), fn_00719580( 4 ), 1 );
 	field_1c->fn_00714020( field_4c.Get(), 0x1a, &request );
 }
 

@@ -100,9 +100,9 @@ void nAsyncMapProcedures::tTurnBreak::fn_005b48c5()
 {
     fn_00719050();
 
-    // HYPOTHESIS: written with AsyncProcedure.h's declarations, as the other procedures are; the
-    // symbol table has 0x00719490 as tThreadPool::GetThreadCount, a getter without arguments.
-    nStoredProcedureArguments::tTakeCensusRequest request(fn_00719490(fn_00719580(4)), -1, -1);
+    // 0x00719490 takes no arguments. Both requests pass the result of
+    // 0x00719580 after the reply address.
+    nStoredProcedureArguments::tTakeCensusRequest request(fn_00719490(), fn_00719580(4), -1, -1);
     field_1c->fn_00714020(field_4c.Get(), 0xf, &request);
 }
 
@@ -111,8 +111,8 @@ void nAsyncMapProcedures::tTurnBreak::fn_005b493a()
 {
     fn_00719050();
 
-    // HYPOTHESIS: written with AsyncProcedure.h's declarations, as in 0x005b48c5.
-    nStoredProcedureArguments::tMoveAIRequest request(fn_00719490(fn_00719580(5)));
+
+    nStoredProcedureArguments::tMoveAIRequest request(fn_00719490(), fn_00719580(5));
     field_1c->fn_00714020(field_4c.Get(), 0x10, &request);
 }
 

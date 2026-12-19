@@ -24,7 +24,7 @@ namespace nStoredProcedureArguments
 
 		// HYPOTHESIS: the reply address and a database identifier, as
 		// tGetClientCharacterRequest takes them.
-		tGetFleetDataRequest( tSmartPtr<tObject_005d3679> replyAddress, const nDatabase::tID& characterID );
+		tGetFleetDataRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2, const nDatabase::tID& characterID );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

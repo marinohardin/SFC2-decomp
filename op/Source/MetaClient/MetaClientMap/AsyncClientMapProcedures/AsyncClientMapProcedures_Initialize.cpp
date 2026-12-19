@@ -73,7 +73,7 @@ void tInitialize::fn_005dfb86( const nDataStore::tBuffer* buffer )
 {
 	nLog::info << "MetaClient: kInitialize (Map)" << nLog::report;
 
-	tMetaMapSizeRequest request( fn_00719490( fn_00719580( 1 ) ) );
+	tMetaMapSizeRequest request( fn_00719490(), fn_00719580( 1 ) );
 
 	fn_00719050();
 
@@ -105,7 +105,7 @@ void tInitialize::fn_005dfc37( const nDataStore::tBuffer* buffer )
 	fpMyRelay->fn_005e5bfe( response.field_10 );
 	fpMyRelay->fn_005e5ef4();
 
-	tRegisterForTurnBreakRequest request( fn_00719490( fn_00719580( 2 ) ), fpMyRelay->vfunction8( 1 ) );
+	tRegisterForTurnBreakRequest request( fn_00719490(), fn_00719580( 2 ), fpMyRelay->vfunction8(), 1 );
 
 	validate( tAddressMgr::Instance()->GetClockRelayAddress() );
 	field_1c->fn_00714020( tAddressMgr::Instance()->GetClockRelayAddress(), 2, &request );
@@ -165,9 +165,9 @@ void tInitialize::vfunction5()
 
 
 	tNotifierAgent agent;
-	agent.fn_005cc6db( fpMyRelay->vfunction8( 3 ) );
+	agent.fn_005cc6db( fpMyRelay->vfunction8(), 3 );
 
 	validate( newAddress );
 	field_1c->fn_00714000( newAddress, 6, NULL );
-	agent.fn_005cc674( fpMyRelay->vfunction8( 6 ) );
+	agent.fn_005cc674( fpMyRelay->vfunction8(), 6 );
 }

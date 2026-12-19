@@ -19,7 +19,7 @@ namespace nStoredProcedureArguments { class tMoveAIRequest : public nSwitch::tRe
     {
     public:
         tMoveAIRequest();
-        tMoveAIRequest(tSmartPtr<tObject_005d3679> replyAddress);
+        tMoveAIRequest(tSmartPtr<tObject_005d3679> replyAddress, int32 param_2);
         virtual ~tMoveAIRequest();
 
         virtual void StreamOut(nDataStore::tOutput& output) const;

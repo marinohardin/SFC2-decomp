@@ -34,10 +34,10 @@ namespace nSwitch
 		// news procedures.
 		void fn_00718f10( int32 param_1, tCallback<const nDataStore::tBuffer*>* param_2 );
 		void fn_00719050();
-		// HYPOTHESIS: the map initialize procedure passes fn_00719580( 1 ) to fn_00719490 and
-		// builds a reply address from the result; return types are not recovered.
+		// 0x00719490 returns the address at +0x3c with a plain ret. The value from
+		// 0x00719580 is the next argument of the request constructor.
 		int32 fn_00719580( int32 param_1 );
-		const tSmartPtr<tObject_005d3679>& fn_00719490( int32 param_1 );
+		tAddress* fn_00719490();
 
 	protected:
 		int8u field_04[0x18];

@@ -53,7 +53,7 @@ void tMetaClientPlayerListPanel::fn_00602e18( fn_00602e18_message* message )
 		{
 		case 2:
 		{
-			tGetClientCharacterRequest request( field_ac, message->field_08.FUN_0042a9ba(), 1 );
+			tGetClientCharacterRequest request( field_ac, 4, message->field_08.FUN_0042a9ba(), 1 );
 			field_cc->fn_00714020( fn_00607d61()->fn_0060a59e(), 8, &request );
 		}
 		}
