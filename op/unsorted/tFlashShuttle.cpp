@@ -28,3 +28,9 @@ tFlashShuttle *fn_004d6bb7()
 {
 	return new tFlashShuttle;
 }
+
+// FUNCTION: STARFLEETOP 0x004d6bec
+tFlashShuttle::tFlashShuttle()
+{
+	field_40 |= 8;
+}
