@@ -34,7 +34,8 @@ public:
     virtual unsigned char mRestore();
     virtual const tGLRgbQuad* mGetPalette();
 
-    char field_04[0x40];
+    char field_04[0x3c];
+    int field_40;
     unsigned char field_44;
     char field_45[0x2b];
     const tGLRgbQuad* field_70;
