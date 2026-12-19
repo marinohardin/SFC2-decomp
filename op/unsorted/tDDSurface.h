@@ -4,7 +4,15 @@
 #include <ddraw.h>
 #include "dmp3d/dx6/ddraw6.h"
 
-class tGLPixFmt;
+#include "unsorted/tGLPixFmt.h"
+
+// The surface constructor at 0x006a6de0 builds tGLPixFmt at +4, then installs
+// the vtable at 0x007b92f4. The SDK names its second slot (0x006a6cb0).
+class tDDPixFmt : public tGLPixFmt
+{
+public:
+    virtual unsigned char mSetFormat(const DDPIXELFORMAT& format);
+};
 struct tGLRectI;
 struct tGLRgbQuad;
 
@@ -36,17 +44,18 @@ public:
     virtual unsigned char mSetPaletteEntries(unsigned long start, unsigned long count, const tGLRgbQuad* entries);
     virtual unsigned char mGetPaletteEntries(unsigned long start, unsigned long count, tGLRgbQuad* entries);
 
-    char field_04[0x38];
-    int field_3c;
+    tDDPixFmt field_04;
     int field_40;
     unsigned char field_44;
-    char field_45[0x13];
+    char field_45[3];
+    long field_48[4];    // bounds returned by 0x006a7900
     LPDIRECTDRAWSURFACE field_58;
-    char field_5c[4];
+    unsigned char field_5c;
+    char field_5d[3];
     int field_60;
     void* field_64;
     long field_68;
-    char field_6c[4];
+    int field_6c;
     tGLRgbQuad* field_70;
 };
 

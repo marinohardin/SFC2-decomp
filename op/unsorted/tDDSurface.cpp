@@ -92,7 +92,7 @@ unsigned char tDDSurface::mSetPaletteEntries(unsigned long start, unsigned long 
     LPDIRECTDRAWPALETTE palette = 0;
     unsigned char usePalette = 0;
     unsigned char alpha = 0;
-    if ( field_58->GetPalette(&palette) == DD_OK && palette && field_3c == 8 )
+    if ( field_58->GetPalette(&palette) == DD_OK && palette && field_04.field_0038 == 8 )
     {
         usePalette = 1;
         DWORD caps;
@@ -128,6 +128,61 @@ unsigned char tDDSurface::mGetPaletteEntries(unsigned long start, unsigned long 
     while ( start < end )
         *entries++ = field_70[start++];
     return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x006a7760
+void tDDSurface::fn_006a7760(LPDIRECTDRAWSURFACE surface, DDSURFACEDESC2* desc, int a3)
+{
+    int locks = field_60;
+    while ( field_60 > 0 )
+        mUnlock();
+
+    field_04.mSetFormat(desc->ddpfPixelFormat);
+    field_44 = (desc->ddsCaps.dwCaps & DDSCAPS_VIDEOMEMORY) != 0;
+    long height = desc->dwHeight;
+    long width = desc->dwWidth;
+    field_48[0] = field_48[1] = 0;
+    field_48[2] = width;
+    field_48[3] = height;
+    if ( field_58 && field_5c )
+        field_58->Release();
+    field_58 = surface;
+    field_5c = (unsigned char)a3;
+    field_64 = 0;
+    field_68 = 0;
+    field_6c = (int)(desc->dwHeight * desc->dwWidth) / 32;
+    for ( int i = 0; i < locks; ++i )
+        mLock();
+
+    if ( field_04.field_0034 == 1 )
+    {
+        if ( !field_70 )
+            field_70 = new tGLRgbQuad[256];
+        if ( field_70 && surface )
+        {
+            LPDIRECTDRAWPALETTE palette = 0;
+            if ( surface->GetPalette(&palette) == DD_OK && palette && field_04.field_0038 == 8 )
+            {
+                PALETTEENTRY colors[256];
+                if ( palette->GetEntries(0, 0, 256, colors) == DD_OK )
+                {
+                    for ( int i = 0; i < 256; ++i )
+                    {
+                        field_70[i].field_0x02 = colors[i].peRed;
+                        field_70[i].field_0x01 = colors[i].peGreen;
+                        field_70[i].field_0x00 = colors[i].peBlue;
+                        field_70[i].field_0x03 = 255;
+                    }
+                }
+                palette->Release();
+            }
+        }
+    }
+    else if ( field_70 )
+    {
+        delete [] field_70;
+        field_70 = 0;
+    }
 }
 
 // FUNCTION: STARFLEETOP 0x006a78f0
