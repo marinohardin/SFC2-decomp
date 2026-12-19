@@ -1,6 +1,20 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tMarineGroup.cpp
-// Functions: 0x004bf41e to 0x004bf478, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tMarineGroup.h"
+#include "unsorted/c_0046aa10_msg.h"
+
+// FUNCTION: STARFLEETOP 0x004bf478
+bool tMarineGroup::vfunction31_for_tVisGroup(int *param_1)
+{
+	bool ret = tRadioGroup::vfunction31_for_tVisGroup(param_1);
+	if (ret && param_1[0] == 9)
+	{
+		c_0046aa10_message msg;
+		msg.id = 0x1007b;
+		fn_0046aa2b(&msg);
+		if (field_104 != 0)
+			((tRadioGroup *)field_104)->vfunction21(0);
+		field_104 = 0;
+		field_10c = 0;
+		field_108 = 0;
+	}
+	return ret;
+}

@@ -1,6 +1,10 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tTallyGroup.cpp
-// Functions: 0x004bf2f8 to 0x004bf341, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tTallyGroup.h"
+
+// FUNCTION: STARFLEETOP 0x004bf2f8
+tTallyGroup::tTallyGroup()
+{
+	field_114 = 0;
+	field_110 = 99999;
+}
+
+// FUNCTION: STARFLEETOP 0x004bf341 ??1tTallyGroup@@UAE@XZ

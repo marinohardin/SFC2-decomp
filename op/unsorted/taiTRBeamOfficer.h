@@ -13,6 +13,7 @@
 class taiTRBeamOfficer : public tAIWeaponOfficer
 {
 public:
+	virtual ~taiTRBeamOfficer();
 	taiTRBeamOfficer(int aPowerParam, int aOfficerParam);	// HYPOTHESIS: the argument types, as the base's
 };
 

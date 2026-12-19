@@ -25,7 +25,7 @@ public:
 	// HYPOTHESIS: one value per weapon entry, passed first to 0x00528fd1, which takes a float
 	// there; slot 18 (0x00511aaa) loads each entry as a float.
 	float field_0x400[15];          // +0x400
-	int field_0x43c;                // +0x43c
+	float field_0x43c;                // +0x43c
 };
 
 typedef char tAIDroneOfficer_size_check[ sizeof( tAIDroneOfficer ) == 0x440 ? 1 : -1 ];

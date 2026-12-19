@@ -1,6 +1,24 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSystemGauge.cpp
-// Functions: 0x004c48bb to 0x004c4997, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tSystemGauge.h"
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/tObject_0040ce21.h"
+
+// FUNCTION: STARFLEETOP 0x004c48bb
+tSystemGauge::tSystemGauge()
+{
+	fn_004d35ac( &field_ac, "PlayerShipSystem" );
+}
+
+// FUNCTION: STARFLEETOP 0x004c4917
+// FUNCTION: STARFLEETOP 0x004c4933
+tSystemGauge::~tSystemGauge()
+{
+	fn_004d35bf( "PlayerShipSystem", false );
+}
+
+// FUNCTION: STARFLEETOP 0x004c4997
+void tSystemGauge::vfunction42()
+{
+	tGauge::vfunction42();
+	( (fn_004c45e5_value *)&field_ac )->vfunction2( field_94 );
+	static tObject_0040ce21 marker( "coca cola" );
+}
