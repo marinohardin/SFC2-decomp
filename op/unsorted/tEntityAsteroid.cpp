@@ -45,6 +45,51 @@ void tEntityAsteroid::vfunction6(float aValue)
 	field_0x94 = (int)(fSpinZ * aValue + field_0x94) & 0x1fff;
 }
 
+tObject_00413a8d_arg *fn_0042f39a(const char *aName);
+
+// HYPOTHESIS: the six models and the physical entity field at +0x17c identify the class.
+// FUNCTION: STARFLEETOP 0x004107a4
+void tEntityAsteroid::fn_004107a4(int type)
+{
+	const char *model = 0;
+	switch (type)
+	{
+	case 0:
+		field_0x17c = 50.0f;
+		model = "assets/models/asteroids/RockS.mod";
+		break;
+	case 1:
+		field_0x17c = 500.0f;
+		model = "assets/models/asteroids/RockM.mod";
+		break;
+	case 2:
+		field_0x17c = 5000.0f;
+		model = "assets/models/asteroids/RockL.mod";
+		break;
+	case 3:
+		field_0x17c = 10.0f;
+		model = "assets/models/asteroids/IceS.mod";
+		break;
+	case 4:
+		field_0x17c = 100.0f;
+		model = "assets/models/asteroids/IceM.mod";
+		break;
+	case 5:
+		field_0x17c = 1000.0f;
+		model = "assets/models/asteroids/IceL.mod";
+		break;
+	default:
+		{
+			static tObject_0040ce21 marker("This is bad....very bad");
+		}
+	}
+	if (model)
+		fn_00413a8d(fn_0042f39a(model));
+	fRadius *= 0.75f;
+	tPoint3 zero(0, 0, 0);
+	fn_0041089e(&zero);
+}
+
 #include "unsorted/tIndividualShipSystem.h"
 #include "Tiger/tcrandsequence.h"
 
