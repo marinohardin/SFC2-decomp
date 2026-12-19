@@ -37,6 +37,24 @@ void tEntityAsteroid::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040e691(s);
 }
 
+#include "unsorted/tIndividualShipSystem.h"
+#include "Tiger/tcrandsequence.h"
+
+extern tCRandomSequence g_0090be68;
+
+// FUNCTION: STARFLEETOP 0x004108c9
+void tEntityAsteroid::vfunction25(tID aID)
+{
+	tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_00424a24(g_008e1060.mFindID(aID));
+	if (entity)
+	{
+		g_0084b47c->vfunction7(0x4c, fID);
+		unsigned seed = ((g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet()) & 0x7fffffff;
+		tID id = fID;
+		entity->vfunction27(id, g_008e1060.fn_004245e1(entity, this), 100, seed, 0xc);
+	}
+}
+
 #include "Source/entity/tNetMsg_kDamage.h"
 
 // FUNCTION: STARFLEETOP 0x0041095a
