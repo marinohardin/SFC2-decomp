@@ -42,3 +42,9 @@ void fn_00504339()
 	tFx_Probe* probe = 0;
 	probe = new tFx_Probe;
 }
+
+// FUNCTION: STARFLEETOP 0x00504399
+void fn_00504399()
+{
+	fn_00504316();
+}

@@ -19,3 +19,14 @@ void fn_006fdb20_owner::fn_006fdb20()
 	g_00c7f8b8 = 0;
 	g_00c7f8bc = 0;
 }
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the function it registers (0x006fdb40) is not defined in a unit yet.
+void fn_006fdb40();
+
+// FUNCTION: STARFLEETOP 0x006fdb30
+void fn_006fdb30()
+{
+	atexit(fn_006fdb40);
+}
