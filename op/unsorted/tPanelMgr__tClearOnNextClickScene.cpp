@@ -50,6 +50,17 @@ int fn_0060a9e5_owner::fn_0060a9e5(int a1)
 
 #include <map>
 
+// HYPOTHESIS: the four-byte pair types of the tree cleared at 0x0060aa8d.
+// The index and destructor at 0x0060a88f and 0x0060a8b8 are adjacent, as for
+// the next two maps, and the destructor calls that tree's range erase.
+// MATCH-ONLY: the existing map instantiation emits the specialization here.
+// FUNCTION: STARFLEETOP 0x0060a88f
+template<> int& std::map<unsigned long, int>::operator[]( const unsigned long& _Kv )
+{
+	iterator _P = insert( value_type( _Kv, int() ) ).first;
+	return ( ( *_P ).second );
+}
+
 // The game's out-of-line copy of the library's std::map insert, for a map of two 4-byte types.
 // HYPOTHESIS: key and value are unsigned long; 0x0057f946, the tree insert, does not tell 4-byte types apart.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb1c2.
