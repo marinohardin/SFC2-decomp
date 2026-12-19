@@ -22,7 +22,7 @@ public:
 	virtual void vfunction11();
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 	virtual void vfunction13();
-	virtual void vfunction16();	// HYPOTHESIS: the signature
+	virtual void vfunction16(void *a);	// 0x004efec1 receives a view and returns with ret 4
 
 	tPoint3	field_20;
 	tPoint3	field_2c;

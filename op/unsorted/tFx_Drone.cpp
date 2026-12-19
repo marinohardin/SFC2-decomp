@@ -49,6 +49,49 @@ tFx_Drone::~tFx_Drone()
 		field_350->vfunction1();
 }
 
+#include "unsorted/tApp3dBase.h"
+
+extern tMatrix gMatrix_0092f5b8;
+extern tMatrix gMatrix_009339b0;
+extern long g_0092f5fc;
+extern float g_009339ac;
+
+// HYPOTHESIS: each call passes the view, two points by value, two widths, two
+// brightnesses and a texture index. The caller tests the low byte of the result.
+unsigned char fn_004f0044(tView3D *view, tPoint3 a, tPoint3 b, float ra, float rb,
+	float alphaA, float alphaB, int kind);
+
+// FUNCTION: STARFLEETOP 0x004efec1
+void tFx_Drone::vfunction16(void *a)
+{
+	if (!field_3d)
+		return;
+	tView3D *view = (tView3D *)a;
+	view->mSetCameraMtx(gMatrix_0092f5b8);
+	view->mSetModelMtx(gMatrix_009339b0);
+	unsigned char blend = view->mEnableGlobalBlend(1);
+	unsigned int cull = view->mSetCullMode(1);
+	unsigned int shade = view->mSetShadeMode(5);
+	view->mPrimitiveTexID(g_0092f5fc);
+	view->mBeginPrimitive((ePrimitiveType)7);
+	float width = g_009339ac;
+	for (int i = 0; i < 63; ++i)
+	{
+		float start = i * field_40 / 64.0f;
+		float end = (i + 1) * field_40 / 64.0f;
+		int pos = (field_348 + i) & 63;
+		int next = (pos + 1) & 63;
+		float w = i + 1 < 54 ? g_009339ac : (1.001f - (i - 53) * 0.1f) * g_009339ac;
+		if (fn_004f0044(view, field_48[pos], field_48[next], width, w, start, end, field_44) == 1)
+			width = w;
+	}
+	view->mEndPrimitive();
+	view->mSetShadeMode(shade);
+	view->mSetCullMode(cull);
+	view->mEnableGlobalBlend(blend);
+	view->mSetCameraMtx(gMatrix_0092f5b8);
+}
+
 extern float g_009339a4;
 extern const float g_007a99bc;
 extern void (*g_p008ac574)(float, float *);
