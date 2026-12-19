@@ -30,3 +30,11 @@ int tDragBar::vfunction20()
 tDragBar::~tDragBar()
 {
 }
+
+#include "unsorted/tAmbientLightBar.h"
+
+// FUNCTION: STARFLEETOP 0x004c0a12
+tAmbientLightBar *fn_004c0a12()
+{
+	return new tAmbientLightBar;
+}
