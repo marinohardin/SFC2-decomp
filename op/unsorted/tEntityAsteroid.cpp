@@ -19,6 +19,24 @@ void tEntityAsteroid::vfunction4(tObject_00413ac3_arg *aObject)
 	tPhysicalEntity::vfunction4(aObject);
 }
 
+void fn_0040ed22(tSFCStream &s, unsigned char mode);
+void fn_0040ecfd(char *, tSFCStream &s, unsigned char mode);
+void fn_0040e689(tSFCStream &s);
+void fn_0040ea51(short *, tSFCStream &s, unsigned char mode, char *);
+void fn_0040e691(tSFCStream &s);
+
+// FUNCTION: STARFLEETOP 0x004106a2
+void tEntityAsteroid::vfunction11(tSFCStream &s, int32u mode)
+{
+	fn_0040ed22(s, mode);
+	fn_0040ecfd("EntityAsteroid:", s, mode);
+	fn_0040e689(s);
+	fn_0040ea51(&fSpinX, s, mode, "fSpinX");
+	fn_0040ea51(&fSpinY, s, mode, "fSpinY");
+	fn_0040ea51(&fSpinZ, s, mode, "fSpinZ");
+	fn_0040e691(s);
+}
+
 // HYPOTHESIS: sends kKillEntity once while alive; afterwards builds a one-time marker object.
 // FUNCTION: STARFLEETOP 0x004109cf
 void tEntityAsteroid::vfunction5()

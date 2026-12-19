@@ -33,9 +33,10 @@ public:
 	// slot 65: 0x0041c23c (xor ax, ax), folded with tEntity_Weapon::vfunction66.
 	virtual short vfunction66(char aValue);
 
-	// HYPOTHESIS: two dwords past tPhysicalEntity's 0x1bc bytes; their types are not known.
-	int field_1bc;
-	int field_1c0;
+	// The stream labels at 0x004106a2 and signed loads at 0x00410711.
+	short fSpinX;
+	short fSpinY;
+	short fSpinZ;
 };
 
 // HYPOTHESIS: 0x1c4 bytes, the RTTI class estimate.
