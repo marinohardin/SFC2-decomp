@@ -7,6 +7,19 @@ unsigned char tD3DViewMgr::mEnumDispModes(fn_0069f510_Callback, void *)
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0069e200
+unsigned char tD3DViewMgr::mInitWindowed(void *window, void *, const tGLRectI *rect, unsigned char flags)
+{
+	_GUID *driver, *device;
+	mDone();
+	if (!mChooseWindowed((HWND__ *)window, &driver, &device))
+		return 0;
+	if (!mInitD3D((HWND__ *)window, driver, device, 0, 1, flags))
+		return 0;
+	mInitView3D(rect);
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x0069e270
 unsigned char tD3DViewMgr::mDone()
 {
@@ -29,19 +42,6 @@ void fn_0069e2a0()
 
 
 // The class is in dmp3d/d3d/tD3DViewMgr.h; empty lines keep the line numbers.
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 //
 //
 //
