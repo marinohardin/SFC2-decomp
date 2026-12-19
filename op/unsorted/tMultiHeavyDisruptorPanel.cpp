@@ -36,6 +36,21 @@ void tMultiHeavyDisruptorPanel::vfunction8()
 	fn_004d3564( "A6_DISRUPTORH", "DisruptHRadio", mode );
 }
 
+// FUNCTION: STARFLEETOP 0x00494c5e
+tBaseWeapon *tMultiHeavyDisruptorPanel::vfunction9( int n )
+{
+	tBaseWeapon *pWeapon = 0;
+	while ( !pWeapon )
+	{
+		pWeapon = tMultiplePanel::vfunction9( n );
+		if ( !pWeapon )
+			return 0;
+		if ( pWeapon->vfunction13() != 8 )
+			pWeapon = 0;
+	}
+	return pWeapon;
+}
+
 // FUNCTION: STARFLEETOP 0x00494c90
 void tMultiHeavyDisruptorPanel::vfunction7()
 {
