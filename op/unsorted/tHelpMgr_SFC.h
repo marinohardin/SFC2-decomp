@@ -13,7 +13,7 @@
 // byte at +4.
 // HYPOTHESIS: the members between are not recovered; +0x20 and +0x8c from 0x004c4fbb only, +4
 // from 0x00508f68 and 0x004c5091, +0x10 and +0x18 from 0x004c5049, +0x14 from 0x004c5091,
-// +0x1c from 0x004c5040 and 0x004c5049, +0x90 from 0x004c5049 only.
+// +0x1c from 0x004c5040 and 0x004c5049, +0x90 from 0x004c5049.
 class tHelpMgr_SFC : public tHelpMgr_Base
 {
 public:
@@ -43,7 +43,7 @@ public:
 	int m18;												// HYPOTHESIS: type
 	int m1c;												// HYPOTHESIS: type; tested against 0
 	tStrMgrCore m20;
-	char m_pad[0x8c - 0x20 - sizeof( tStrMgrCore )];
+	tString m64;	// 0x004c4d90 destroys the strings at +0x90 and +0x64 before m20.
 	unsigned char m8c;
 	tString m90;
 };
