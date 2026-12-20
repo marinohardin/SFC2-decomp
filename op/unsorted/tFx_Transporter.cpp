@@ -1,4 +1,10 @@
 #include "unsorted/tFx_Transporter.h"
+#include "unsorted/tApp3dBase.h"
+
+extern float g_0092f61c;
+extern tMatrix gMatrix_0092f5b8;
+extern const float g_007aac90; // 0.25f
+tPoint3 fn_00507f5d(tPoint3 color);
 
 // The lower bound is read at 0x007aac94 (1.0f), beside the transporter's vftable.
 extern const float g_007aac94;
@@ -16,6 +22,64 @@ void tFx_Transporter::vfunction12(const tPoint3 &p, const tPoint3 &p2, float a)
 	field_14 = (field_988 + field_994) * 0.5f;
 	if (g_007aac94 > field_10)
 		field_10 = g_007aac94;
+}
+
+// FUNCTION: STARFLEETOP 0x00507aea
+void tFx_Transporter::vfunction16(tView3D *view, int index)
+{
+	float t = (g_0092f61c - field_984) / field_980;
+	if (t > 1.0f)
+		return;
+
+	float weight;
+	float fraction = index * 0.01f;
+	float peak = t * 100.0f;
+	if (index > peak)
+		weight = 1.0f - (index - peak) / (100.0f - peak + 0.001f);
+	else
+		weight = index / (peak + 0.001f);
+
+	tPoint3 delta = field_994 - field_988;
+	tPoint3 point = delta * fraction + field_988 + field_20[index].offset;
+	point.z += Sine((tAngle)(fraction * 4096.0f)) * (field_9a0 * 0.1f + g_007aac94);
+	gMatrix_0092f5b8.mTransform(point);
+
+	tPoint3 color;
+	if (t > 0.5f)
+		color = field_20[index].color * (1.0f - t) * weight;
+	else
+		color = field_20[index].color * t * weight;
+	// The first call's return value is discarded at 0x00507aea.
+	fn_00507f5d(color);
+	tPoint3 center = fn_00507f5d(color * 1.5f);
+	tPoint3 edge = color * 0.5f;
+	view->mBeginPrimitive((ePrimitiveType)4);
+
+	view->mVtxColor(center.x, center.y, center.z);
+	view->mVtxCoord(point.x, point.y, point.z);
+	view->mVtxColor(edge.x, edge.y, edge.z);
+	view->mVtxCoord(point.x - g_007aac90, point.y, point.z);
+	view->mVtxCoord(point.x, point.y - g_007aac90, point.z);
+
+	view->mVtxColor(center.x, center.y, center.z);
+	view->mVtxCoord(point.x, point.y, point.z);
+	view->mVtxColor(edge.x, edge.y, edge.z);
+	view->mVtxCoord(point.x + g_007aac90, point.y, point.z);
+	view->mVtxCoord(point.x, point.y - g_007aac90, point.z);
+
+	view->mVtxColor(center.x, center.y, center.z);
+	view->mVtxCoord(point.x, point.y, point.z);
+	view->mVtxColor(edge.x, edge.y, edge.z);
+	view->mVtxCoord(point.x - g_007aac90, point.y, point.z);
+	view->mVtxCoord(point.x, point.y + g_007aac90, point.z);
+
+	view->mVtxColor(center.x, center.y, center.z);
+	view->mVtxCoord(point.x, point.y, point.z);
+	view->mVtxColor(edge.x, edge.y, edge.z);
+	view->mVtxCoord(point.x + g_007aac90, point.y, point.z);
+	view->mVtxCoord(point.x, point.y + g_007aac90, point.z);
+
+	view->mEndPrimitive();
 }
 
 // FUNCTION: STARFLEETOP 0x00507f5d

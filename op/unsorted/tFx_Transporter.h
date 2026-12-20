@@ -11,14 +11,24 @@
 // (0x004ed97d). Slot 11 stores its points at +0x988 and +0x994, their distance at +0x9a0 and its
 // value at +0x9a4, the last member: 0x9a8 bytes, RTTI's estimate (2472). tEntity_Transporter's
 // destructor releases it through slot 9 (vfunction10).
+class tView3D;
+
 class tFx_Transporter : public tFx_Base
 {
 public:
 	virtual void vfunction2(void *a);
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
-	virtual void vfunction16();	// HYPOTHESIS: the signature
+	virtual void vfunction16(tView3D *view, int index);
 
-	char	pad_20[0x988 - 0x20];
+	// HYPOTHESIS: 0x00507aea indexes 100 pairs of points with a stride of 0x18.
+	struct Particle
+	{
+		tPoint3 offset;
+		tPoint3 color;
+	};
+	Particle field_20[100];
+	float field_980;
+	float field_984;
 	tPoint3	field_988;
 	tPoint3	field_994;
 	float	field_9a0;
