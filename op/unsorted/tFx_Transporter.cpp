@@ -3,6 +3,7 @@
 
 extern float g_0092f61c;
 extern tMatrix gMatrix_0092f5b8;
+extern tMatrix g_00967a00;
 extern const float g_007aac90; // 0.25f
 tPoint3 fn_00507f5d(tPoint3 color);
 
@@ -93,4 +94,30 @@ tPoint3 fn_00507f5d(tPoint3 color)
 	if (color.z > 1.0f)
 		color.z = 1.0f;
 	return color;
+}
+
+// FUNCTION: STARFLEETOP 0x00507fab
+void tFx_Transporter::vfunction2(void *a)
+{
+	if (vfunction6())
+	{
+		// HYPOTHESIS: the matrix setters and primitive calls identify a tView3D.
+		tView3D *view = (tView3D *)a;
+		view->mSetCameraMtx(g_00967a00);
+		view->mSetModelMtx(g_00967a00);
+		unsigned char blend = view->mEnableGlobalBlend(1);
+		unsigned int shade = view->mSetShadeMode(5);
+		unsigned int cull = view->mSetCullMode(0);
+		unsigned char lighting = view->mEnableLighting(1);
+		view->mPrimitiveTexID(0);
+
+		for (int i = 0; i < 100; ++i)
+			vfunction16(view, i);
+
+		view->mEnableLighting(lighting);
+		view->mEnableGlobalBlend(blend);
+		view->mSetCullMode(cull);
+		view->mSetShadeMode(shade);
+		view->mSetCameraMtx(gMatrix_0092f5b8);
+	}
 }
