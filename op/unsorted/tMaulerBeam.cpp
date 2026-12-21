@@ -4,6 +4,25 @@
 extern const float g_007a7d2c;
 extern const float g_007a7d30;
 
+int __cdecl fn_00453c60(const char* name, int a2, int a3);
+
+// FUNCTION: STARFLEETOP 0x004e1591
+tMaulerBeam::tMaulerBeam(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("To be, or not to be?");
+	field_f8 = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	vfunction65(0);
+	field_e8 = 0;
+	field_18 = fn_00453c60("Mauler", 39067, 0);
+	vfunction148();
+	field_474 = 0;
+	field_470 = 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x004e1652
 unsigned tMaulerBeam::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
 {

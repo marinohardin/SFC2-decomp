@@ -33,7 +33,7 @@ public:
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x470 - 0x14c];
 	float field_470;
-	char pad474[0x478 - 0x474];
+	int field_474;
 };
 
 typedef char tMaulerBeam_size_is_0x478[ sizeof( tMaulerBeam ) == 0x478 ? 1 : -1 ];
