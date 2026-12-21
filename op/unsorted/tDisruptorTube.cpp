@@ -28,6 +28,17 @@ extern unsigned char g_00855e64[][9];
 
 extern float g_0079bc20;
 
+// FUNCTION: STARFLEETOP 0x004d9c60
+void tDisruptorTube::vfunction124(int param_1)
+{
+	float& level = field_d4;
+	float rest = (4 - param_1) * level;
+	field_e8 = param_1;
+	// MATCH-ONLY: retain the separate load through the level reference.
+	vfunction71(param_1 * (float)(level * 1.0f));
+	field_34 = rest;
+}
+
 // FUNCTION: STARFLEETOP 0x004d9ca6
 float tDisruptorTube::vfunction114(unsigned char param_1, int, int param_3)
 {
