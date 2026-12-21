@@ -11,6 +11,7 @@
 class tHellbore : public tBaseWeapon
 {
 public:
+	virtual void vfunction148();
 	// 0x004e0a4f: (owner, a four-integer value), as tPlasmaLauncher's.
 	tHellbore(int param_1, fn_004e1e99_arg* param_2);
 

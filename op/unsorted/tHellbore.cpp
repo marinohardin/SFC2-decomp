@@ -125,6 +125,17 @@ float tHellbore::vfunction118(unsigned char param_1)
 extern const float g_007a7cdc;
 extern const float g_007a7ce0;
 
+// HYPOTHESIS: table consumed by the object at offset 0x148.
+extern unsigned char g_00856890[];
+
+// FUNCTION: STARFLEETOP 0x004e0cef
+void tHellbore::vfunction148()
+{
+	field_148.fn_0050bfaa();
+	field_148.fn_004d6fd4();
+	field_148.fn_004d6f22(g_00856890, 7);
+}
+
 // FUNCTION: STARFLEETOP 0x004e0e24
 void tHellbore::vfunction65(char param_1)
 {
