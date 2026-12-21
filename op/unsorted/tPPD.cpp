@@ -39,6 +39,20 @@ int tPPD::vfunction133()
 	return 1;
 }
 
+// FUNCTION: STARFLEETOP 0x004ea91f
+void tPPD::vfunction124(int param_1)
+{
+	float rest = (4 - param_1) * field_d4;
+	field_e8 = param_1;
+	if (field_fc == 0)
+		vfunction71((float)(param_1 * 2));
+	else if (field_fc == 1)
+		vfunction71((float)(param_1 * 5));
+	else
+		vfunction71((float)param_1);
+	field_34 = rest;
+}
+
 // FUNCTION: STARFLEETOP 0x004ea993
 float tPPD::vfunction114(unsigned char param_1, int param_2, int param_3)
 {

@@ -11,6 +11,7 @@
 class tPPD : public tBaseWeapon
 {
 public:
+	virtual void vfunction124(int param_1);
 	virtual int vfunction133();
 	// 0x004ea61c: (owner, a four-integer value), as tPlasmaLauncher's.
 	tPPD(int param_1, fn_004e1e99_arg* param_2);
