@@ -12,6 +12,17 @@ unsigned tMaulerBeam::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlag
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+// HYPOTHESIS: table consumed by the object at offset 0x148.
+extern unsigned char g_0092eeb4[];
+
+// FUNCTION: STARFLEETOP 0x004e16bb
+void tMaulerBeam::vfunction148()
+{
+	field_148.fn_0050bfaa();
+	field_148.fn_004d6fd4();
+	field_148.fn_004d6f22(g_0092eeb4, 3);
+}
+
 // FUNCTION: STARFLEETOP 0x004e173e
 void tMaulerBeam::vfunction65(char)
 {
