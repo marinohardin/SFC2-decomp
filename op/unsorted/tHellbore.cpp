@@ -12,6 +12,25 @@ unsigned tHellbore::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags,
 extern const float g_00797558;
 extern const float g_00798018;
 
+int __cdecl fn_00453c60(const char* name, int a2, int a3);
+
+// FUNCTION: STARFLEETOP 0x004e0a4f
+tHellbore::tHellbore(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("My hand is linked to the trigger!");
+	field_f8 = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	field_3c = 0.0f;
+	vfunction65(0);
+	vfunction124(0);
+	field_18 = fn_00453c60("HellBore", 114450, 0);
+	field_110 = 2;
+	vfunction148();
+}
+
 // FUNCTION: STARFLEETOP 0x004e0b10
 void tHellbore::vfunction124(int param_1)
 {
