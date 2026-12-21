@@ -11,6 +11,9 @@
 class tPPD : public tBaseWeapon
 {
 public:
+	virtual int vfunction136(char param_1);
+	// HYPOTHESIS: called on this with the float returned by fn_004d786e.
+	void fn_004eafa6(float param_1);
 	virtual void vfunction124(int param_1);
 	virtual int vfunction133();
 	// 0x004ea61c: (owner, a four-integer value), as tPlasmaLauncher's.
