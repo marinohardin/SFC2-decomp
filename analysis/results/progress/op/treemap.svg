@@ -13,7 +13,7 @@
 <rect x="1.0" y="405.1" width="49.4" height="43.2" fill="#3d8c3d"><title>unsorted/tShadowBase.cpp: 96.2% of 9,925 bytes</title></rect>
 <rect x="1.0" y="448.3" width="49.4" height="38.5" fill="#3c8a3c"><title>unsorted/tSFCPlayer.cpp: 94.2% of 8,850 bytes</title></rect>
 <rect x="1.0" y="486.8" width="49.4" height="37.9" fill="#333733"><title>unsorted/fn_005C2000.cpp: 0.6% of 8,704 bytes</title></rect>
-<rect x="1.0" y="524.7" width="49.4" height="37.6" fill="#333833"><title>unsorted/tNotifiee.cpp: 2.8% of 8,638 bytes</title></rect>
+<rect x="1.0" y="524.7" width="49.4" height="37.6" fill="#343c34"><title>unsorted/tNotifiee.cpp: 6.4% of 8,638 bytes</title></rect>
 <rect x="1.0" y="562.2" width="49.4" height="36.8" fill="#3c873c"><title>unsorted/tMyHud3D.cpp: 91.5% of 8,450 bytes</title></rect>
 <rect x="50.4" y="1.0" width="39.0" height="43.7" fill="#333633"><title>unsorted/fn_006C3000.cpp: 0.0% of 7,932 bytes</title></rect>
 <rect x="50.4" y="44.7" width="39.0" height="43.2" fill="#333633"><title>unsorted/fn_006BB000.cpp: 0.0% of 7,842 bytes</title></rect>
@@ -234,7 +234,7 @@
 <rect x="360.0" y="519.0" width="26.4" height="26.7" fill="#333633"><title>unsorted/fn_004CB000.cpp: 0.0% of 3,282 bytes</title></rect>
 <rect x="360.0" y="545.8" width="26.4" height="26.6" fill="#333633"><title>unsorted/fn_005F3000.cpp: 0.0% of 3,270 bytes</title></rect>
 <rect x="360.0" y="572.4" width="26.4" height="26.6" fill="#333633"><title>unsorted/fn_006DD000.cpp: 0.0% of 3,261 bytes</title></rect>
-<rect x="386.4" y="1.0" width="26.3" height="26.7" fill="#333633"><title>unsorted/tRomulanRedicle.cpp: 0.0% of 3,259 bytes</title></rect>
+<rect x="386.4" y="1.0" width="26.3" height="26.7" fill="#333933"><title>unsorted/tRomulanRedicle.cpp: 2.9% of 3,259 bytes</title></rect>
 <rect x="386.4" y="27.7" width="26.3" height="26.6" fill="#333633"><title>unsorted/nSwitch__tInterSwitchConnection.cpp: 0.0% of 3,247 bytes</title></rect>
 <rect x="386.4" y="54.3" width="26.3" height="26.5" fill="#333633"><title>unsorted/fn_00445A14.cpp: 0.0% of 3,238 bytes</title></rect>
 <rect x="386.4" y="80.8" width="26.3" height="26.5" fill="#00d000"><title>unsorted/fn_005A4000.cpp: 100.0% of 3,233 bytes</title></rect>
@@ -358,7 +358,7 @@
 <rect x="575.9" y="51.3" width="23.0" height="22.1" fill="#344034"><title>unsorted/tFx_PPDPulse.cpp: 11.0% of 2,368 bytes</title></rect>
 <rect x="598.9" y="51.3" width="23.0" height="22.1" fill="#333633"><title>unsorted/fn_0073D000.cpp: 0.0% of 2,367 bytes</title></rect>
 <rect x="621.9" y="51.3" width="23.0" height="22.1" fill="#343b34"><title>unsorted/tMetaClientMapPanel.cpp: 5.5% of 2,366 bytes</title></rect>
-<rect x="644.9" y="51.3" width="22.9" height="22.1" fill="#333833"><title>unsorted/tMetaClientSupplyDockPanel.cpp: 2.5% of 2,358 bytes</title></rect>
+<rect x="644.9" y="51.3" width="22.9" height="22.1" fill="#354535"><title>unsorted/tMetaClientSupplyDockPanel.cpp: 16.5% of 2,358 bytes</title></rect>
 <rect x="667.8" y="51.3" width="22.9" height="22.1" fill="#333633"><title>unsorted/fn_00706000.cpp: 0.0% of 2,355 bytes</title></rect>
 <rect x="690.7" y="51.3" width="22.9" height="22.1" fill="#00d000"><title>unsorted/fn_00585000.cpp: 100.0% of 2,354 bytes</title></rect>
 <rect x="713.6" y="51.3" width="22.8" height="22.1" fill="#333633"><title>unsorted/tKlingonRedicle.cpp: 0.0% of 2,347 bytes</title></rect>
@@ -465,7 +465,7 @@
 <rect x="481.8" y="461.4" width="20.7" height="19.9" fill="#354735"><title>unsorted/tEntity_Weapon.cpp: 18.6% of 1,913 bytes</title></rect>
 <rect x="481.8" y="481.3" width="20.7" height="19.8" fill="#333633"><title>unsorted/fn_00519000.cpp: 0.0% of 1,908 bytes</title></rect>
 <rect x="481.8" y="501.1" width="20.7" height="19.8" fill="#333633"><title>unsorted/fn_005D5000.cpp: 0.5% of 1,907 bytes</title></rect>
-<rect x="481.8" y="520.9" width="20.7" height="19.6" fill="#333633"><title>unsorted/tFx_Transporter.cpp: 0.0% of 1,887 bytes</title></rect>
+<rect x="481.8" y="520.9" width="20.7" height="19.6" fill="#3c823c"><title>unsorted/tFx_Transporter.cpp: 85.6% of 1,887 bytes</title></rect>
 <rect x="481.8" y="540.5" width="20.7" height="19.5" fill="#333633"><title>unsorted/fn_0068B000.cpp: 0.0% of 1,882 bytes</title></rect>
 <rect x="481.8" y="560.0" width="20.7" height="19.5" fill="#333633"><title>unsorted/fn_005D3000.cpp: 0.0% of 1,881 bytes</title></rect>
 <rect x="481.8" y="579.5" width="20.7" height="19.5" fill="#333633"><title>unsorted/fn_005D09FB.cpp: 0.0% of 1,876 bytes</title></rect>
@@ -680,7 +680,7 @@
 <rect x="575.2" y="437.8" width="16.5" height="16.2" fill="#333633"><title>unsorted/fn_006B29C0.cpp: 0.0% of 1,246 bytes</title></rect>
 <rect x="575.2" y="454.1" width="16.5" height="16.2" fill="#333633"><title>unsorted/fn_00565D71.cpp: 0.0% of 1,245 bytes</title></rect>
 <rect x="575.2" y="470.3" width="16.5" height="16.2" fill="#396939"><title>unsorted/tListBox_Select.cpp: 57.7% of 1,245 bytes</title></rect>
-<rect x="575.2" y="486.5" width="16.5" height="16.2" fill="#386338"><title>unsorted/tHelpMgr_SFC.cpp: 50.7% of 1,244 bytes</title></rect>
+<rect x="575.2" y="486.5" width="16.5" height="16.2" fill="#396c39"><title>unsorted/tHelpMgr_SFC.cpp: 60.3% of 1,244 bytes</title></rect>
 <rect x="575.2" y="502.8" width="16.5" height="16.2" fill="#343e34"><title>unsorted/tState_Namespace_Setup__tState_Setup.cpp: 9.3% of 1,239 bytes</title></rect>
 <rect x="575.2" y="518.9" width="16.5" height="16.1" fill="#343d34"><title>unsorted/tTransporterPanel.cpp: 7.9% of 1,235 bytes</title></rect>
 <rect x="575.2" y="535.0" width="16.5" height="16.1" fill="#354535"><title>unsorted/fn_00573220.cpp: 16.4% of 1,232 bytes</title></rect>
@@ -816,18 +816,18 @@
 <rect x="622.1" y="280.7" width="14.5" height="14.7" fill="#354835"><title>unsorted/tMetaClientMissionPanel.cpp: 20.6% of 991 bytes</title></rect>
 <rect x="622.1" y="295.4" width="14.5" height="14.7" fill="#364d36"><title>unsorted/tPoliticalTensionMatrix.cpp: 26.2% of 991 bytes</title></rect>
 <rect x="622.1" y="310.0" width="14.5" height="14.6" fill="#333833"><title>unsorted/fn_005EB000.cpp: 1.7% of 989 bytes</title></rect>
-<rect x="622.1" y="324.7" width="14.5" height="14.6" fill="#375637"><title>unsorted/tHelpWinMgr_SFC__tFrame.cpp: 36.2% of 988 bytes</title></rect>
+<rect x="622.1" y="324.7" width="14.5" height="14.6" fill="#386438"><title>unsorted/tHelpWinMgr_SFC__tFrame.cpp: 51.7% of 988 bytes</title></rect>
 <rect x="622.1" y="339.3" width="14.5" height="14.6" fill="#333833"><title>unsorted/fn_00463000.cpp: 1.7% of 986 bytes</title></rect>
 <rect x="622.1" y="353.9" width="14.5" height="14.6" fill="#333633"><title>unsorted/nSwitch__tGetConnectionIP.cpp: 0.0% of 985 bytes</title></rect>
 <rect x="622.1" y="368.5" width="14.5" height="14.6" fill="#333633"><title>unsorted/tButtonAsset.cpp: 0.0% of 983 bytes</title></rect>
 <rect x="622.1" y="383.1" width="14.5" height="14.5" fill="#333733"><title>unsorted/tState_Namespace_Setup__tState_SelectGame.cpp: 0.6% of 981 bytes</title></rect>
 <rect x="622.1" y="397.6" width="14.5" height="14.5" fill="#333633"><title>unsorted/fn_00723000.cpp: 0.0% of 980 bytes</title></rect>
 <rect x="622.1" y="412.1" width="14.5" height="14.5" fill="#354935"><title>unsorted/tPhaserA.cpp: 21.3% of 980 bytes</title></rect>
-<rect x="622.1" y="426.6" width="14.5" height="14.5" fill="#365036"><title>unsorted/nAsyncDatabaseProcedure__tStoreShips.cpp: 29.0% of 979 bytes</title></rect>
+<rect x="622.1" y="426.6" width="14.5" height="14.5" fill="#375837"><title>unsorted/nAsyncDatabaseProcedure__tStoreShips.cpp: 38.7% of 979 bytes</title></rect>
 <rect x="622.1" y="441.1" width="14.5" height="14.5" fill="#333633"><title>unsorted/fn_00712F20.cpp: 0.0% of 978 bytes</title></rect>
 <rect x="622.1" y="455.6" width="14.5" height="14.4" fill="#344034"><title>unsorted/tShipRelayS.cpp: 11.6% of 975 bytes</title></rect>
 <rect x="622.1" y="470.1" width="14.5" height="14.4" fill="#333633"><title>unsorted/fn_0056A9D5.cpp: 0.0% of 972 bytes</title></rect>
-<rect x="622.1" y="484.4" width="14.5" height="14.4" fill="#344234"><title>unsorted/tHelpWinMgr_SFC.cpp: 13.1% of 972 bytes</title></rect>
+<rect x="622.1" y="484.4" width="14.5" height="14.4" fill="#354b35"><title>unsorted/tHelpWinMgr_SFC.cpp: 23.3% of 972 bytes</title></rect>
 <rect x="622.1" y="498.8" width="14.5" height="14.4" fill="#3c883c"><title>unsorted/tSoundChannel.cpp: 92.3% of 971 bytes</title></rect>
 <rect x="622.1" y="513.2" width="14.5" height="14.3" fill="#333733"><title>unsorted/tFx_IonStorm.cpp: 0.7% of 967 bytes</title></rect>
 <rect x="622.1" y="527.5" width="14.5" height="14.3" fill="#386438"><title>unsorted/tVariableBtn.cpp: 51.5% of 967 bytes</title></rect>
@@ -1195,7 +1195,7 @@
 <rect x="709.6" y="334.2" width="10.4" height="10.3" fill="#333633"><title>unsorted/fn_00724000.cpp: 0.0% of 500 bytes</title></rect>
 <rect x="709.6" y="344.6" width="10.4" height="10.3" fill="#333633"><title>unsorted/fn_00422000.cpp: 0.0% of 499 bytes</title></rect>
 <rect x="709.6" y="354.9" width="10.4" height="10.3" fill="#333633"><title>unsorted/fn_0043F000.cpp: 0.0% of 499 bytes</title></rect>
-<rect x="709.6" y="365.2" width="10.4" height="10.3" fill="#3d8c3d"><title>unsorted/fn_005A7E55.cpp: 96.4% of 499 bytes</title></rect>
+<rect x="709.6" y="365.2" width="10.4" height="10.3" fill="#00d000"><title>unsorted/fn_005A7E55.cpp: 100.0% of 499 bytes</title></rect>
 <rect x="709.6" y="375.5" width="10.4" height="10.3" fill="#386638"><title>unsorted/tNewsRelayS.cpp: 54.3% of 499 bytes</title></rect>
 <rect x="709.6" y="385.8" width="10.4" height="10.3" fill="#333633"><title>unsorted/tPushRectAsset.cpp: 0.0% of 498 bytes</title></rect>
 <rect x="709.6" y="396.1" width="10.4" height="10.3" fill="#333633"><title>unsorted/nStoredProcedureArguments__tGetPoliticalTensionRequest__tGetPoliticalTensionResponse.cpp: 0.0% of 497 bytes</title></rect>
@@ -1246,7 +1246,7 @@
 <rect x="974.7" y="334.2" width="10.0" height="10.1" fill="#333633"><title>unsorted/nSwitch__tAssignSwitchID.cpp: 0.0% of 468 bytes</title></rect>
 <rect x="720.0" y="344.3" width="10.1" height="9.9" fill="#00d000"><title>unsorted/tINIMgr.cpp: 100.0% of 467 bytes</title></rect>
 <rect x="720.0" y="354.3" width="10.1" height="9.9" fill="#333633"><title>unsorted/fn_005ABEEB.cpp: 0.0% of 466 bytes</title></rect>
-<rect x="720.0" y="364.2" width="10.1" height="9.9" fill="#333733"><title>unsorted/tEntity_Astral_Hypermass.cpp: 0.9% of 466 bytes</title></rect>
+<rect x="720.0" y="364.2" width="10.1" height="9.9" fill="#364d36"><title>unsorted/tEntity_Astral_Hypermass.cpp: 26.4% of 466 bytes</title></rect>
 <rect x="720.0" y="374.1" width="10.1" height="9.9" fill="#3b7a3b"><title>unsorted/fn_005577BA.cpp: 76.3% of 465 bytes</title></rect>
 <rect x="720.0" y="384.0" width="10.1" height="9.9" fill="#333633"><title>unsorted/tSystemButton.cpp: 0.0% of 464 bytes</title></rect>
 <rect x="720.0" y="393.9" width="10.1" height="9.9" fill="#333633"><title>unsorted/tReconnector.cpp: 0.0% of 463 bytes</title></rect>
@@ -1365,7 +1365,7 @@
 <rect x="891.9" y="354.1" width="9.3" height="9.2" fill="#333633"><title>unsorted/fn_005DAF4F.cpp: 0.0% of 400 bytes</title></rect>
 <rect x="901.2" y="354.1" width="9.3" height="9.2" fill="#00d000"><title>unsorted/fn_00600BE5.cpp: 100.0% of 400 bytes</title></rect>
 <rect x="910.6" y="354.1" width="9.3" height="9.2" fill="#333633"><title>unsorted/tGDISurface.cpp: 0.0% of 400 bytes</title></rect>
-<rect x="919.9" y="354.1" width="9.3" height="9.2" fill="#3a773a"><title>unsorted/tSFCFireButton.cpp: 73.0% of 400 bytes</title></rect>
+<rect x="919.9" y="354.1" width="9.3" height="9.2" fill="#00d000"><title>unsorted/tSFCFireButton.cpp: 100.0% of 400 bytes</title></rect>
 <rect x="929.2" y="354.1" width="9.3" height="9.2" fill="#333633"><title>unsorted/nStoredProcedureArguments__tUpdateCharactersRequest.cpp: 0.0% of 398 bytes</title></rect>
 <rect x="938.5" y="354.1" width="9.3" height="9.2" fill="#343c34"><title>unsorted/t2DMapPanel.cpp: 7.1% of 397 bytes</title></rect>
 <rect x="947.8" y="354.1" width="9.2" height="9.2" fill="#3b7b3b"><title>unsorted/nStoredProcedureArguments__tForfeitEvent.cpp: 78.0% of 396 bytes</title></rect>
@@ -1468,7 +1468,7 @@
 <rect x="907.4" y="372.5" width="8.6" height="8.6" fill="#333633"><title>unsorted/fn_006AB000.cpp: 0.0% of 344 bytes</title></rect>
 <rect x="916.0" y="372.5" width="8.6" height="8.6" fill="#333633"><title>unsorted/tGenericBmpAsset.cpp: 0.0% of 344 bytes</title></rect>
 <rect x="924.7" y="372.5" width="8.6" height="8.6" fill="#333933"><title>unsorted/fn_00713000.cpp: 3.8% of 343 bytes</title></rect>
-<rect x="933.3" y="372.5" width="8.6" height="8.6" fill="#375b37"><title>unsorted/tMouseOverBtn.cpp: 41.2% of 342 bytes</title></rect>
+<rect x="933.3" y="372.5" width="8.6" height="8.6" fill="#396739"><title>unsorted/tMouseOverBtn.cpp: 55.6% of 342 bytes</title></rect>
 <rect x="941.9" y="372.5" width="8.6" height="8.6" fill="#333633"><title>unsorted/fn_00412F67.cpp: 0.0% of 341 bytes</title></rect>
 <rect x="950.4" y="372.5" width="8.6" height="8.6" fill="#333833"><title>unsorted/fn_0045DEC8.cpp: 1.8% of 341 bytes</title></rect>
 <rect x="959.0" y="372.5" width="8.6" height="8.6" fill="#00d000"><title>unsorted/nStoredProcedureArguments__tRegisterForNotify.cpp: 100.0% of 341 bytes</title></rect>
@@ -1868,7 +1868,7 @@
 <rect x="820.6" y="566.5" width="6.7" height="6.5" fill="#333633"><title>unsorted/fn_00566000.cpp: 0.0% of 204 bytes</title></rect>
 <rect x="820.6" y="573.0" width="6.7" height="6.5" fill="#365136"><title>unsorted/fn_005EB95B.cpp: 30.9% of 204 bytes</title></rect>
 <rect x="820.6" y="579.5" width="6.7" height="6.5" fill="#333633"><title>unsorted/nStoredProcedureArguments__tGetAuctionShipsRequest__tGetAuctionShipsResponse.cpp: 0.0% of 204 bytes</title></rect>
-<rect x="820.6" y="586.0" width="6.7" height="6.5" fill="#333633"><title>unsorted/nStoredProcedureArguments__tNotifyEvent.cpp: 0.0% of 204 bytes</title></rect>
+<rect x="820.6" y="586.0" width="6.7" height="6.5" fill="#00d000"><title>unsorted/nStoredProcedureArguments__tNotifyEvent.cpp: 100.0% of 204 bytes</title></rect>
 <rect x="820.6" y="592.5" width="6.7" height="6.5" fill="#333633"><title>unsorted/tVisStateObject.cpp: 0.0% of 204 bytes</title></rect>
 <rect x="827.4" y="441.6" width="6.6" height="6.6" fill="#00d000"><title>unsorted/tDroneRackA_Creator.cpp: 100.0% of 203 bytes</title></rect>
 <rect x="834.0" y="441.6" width="6.6" height="6.6" fill="#00d000"><title>unsorted/tDroneRackB_Creator.cpp: 100.0% of 203 bytes</title></rect>
@@ -1887,7 +1887,7 @@
 <rect x="919.8" y="441.6" width="6.5" height="6.6" fill="#333633"><title>unsorted/fn_0076B000.cpp: 0.0% of 200 bytes</title></rect>
 <rect x="926.3" y="441.6" width="6.5" height="6.6" fill="#333633"><title>unsorted/fn_0076C000.cpp: 0.0% of 200 bytes</title></rect>
 <rect x="932.9" y="441.6" width="6.5" height="6.6" fill="#386638"><title>unsorted/tServerManager.cpp: 54.4% of 200 bytes</title></rect>
-<rect x="939.4" y="441.6" width="6.5" height="6.6" fill="#333633"><title>unsorted/fn_00486000.cpp: 0.0% of 199 bytes</title></rect>
+<rect x="939.4" y="441.6" width="6.5" height="6.6" fill="#00d000"><title>unsorted/fn_00486000.cpp: 100.0% of 199 bytes</title></rect>
 <rect x="945.9" y="441.6" width="6.5" height="6.6" fill="#333633"><title>unsorted/fn_005ABDC0.cpp: 0.0% of 199 bytes</title></rect>
 <rect x="952.4" y="441.6" width="6.5" height="6.6" fill="#333633"><title>unsorted/fn_005AC60B.cpp: 0.0% of 199 bytes</title></rect>
 <rect x="958.9" y="441.6" width="6.5" height="6.6" fill="#00d000"><title>unsorted/nAsyncScoreProcedures__tPostMissionTeamUpdate.cpp: 100.0% of 199 bytes</title></rect>
@@ -1952,7 +1952,7 @@
 <rect x="891.0" y="448.2" width="6.3" height="6.3" fill="#00d000"><title>unsorted/tPlasmaR_Creator.cpp: 100.0% of 187 bytes</title></rect>
 <rect x="897.3" y="448.2" width="6.3" height="6.3" fill="#333633"><title>unsorted/nStoredProcedureArguments__tGetPoliticalTensionMatrixRequest__tGetPoliticalTensionMatrixResponse.cpp: 0.0% of 186 bytes</title></rect>
 <rect x="903.6" y="448.2" width="6.3" height="6.3" fill="#333633"><title>unsorted/nStoredProcedureArguments__tUpdatePoliticalTensionMatrixRequest__tUpdatePoliticalTensionMatrixResponse.cpp: 0.0% of 186 bytes</title></rect>
-<rect x="909.9" y="448.2" width="6.3" height="6.3" fill="#333633"><title>unsorted/tMessageDialogGlobal.cpp: 0.0% of 186 bytes</title></rect>
+<rect x="909.9" y="448.2" width="6.3" height="6.3" fill="#354935"><title>unsorted/tMessageDialogGlobal.cpp: 21.0% of 186 bytes</title></rect>
 <rect x="916.2" y="448.2" width="6.3" height="6.3" fill="#333633"><title>unsorted/fn_004013F0.cpp: 0.0% of 185 bytes</title></rect>
 <rect x="922.5" y="448.2" width="6.3" height="6.3" fill="#386038"><title>unsorted/tHitNRunBtn.cpp: 47.0% of 185 bytes</title></rect>
 <rect x="928.8" y="448.2" width="6.2" height="6.3" fill="#333633"><title>unsorted/fn_00679000.cpp: 0.0% of 184 bytes</title></rect>
@@ -1974,7 +1974,7 @@
 <rect x="840.2" y="499.2" width="6.1" height="6.3" fill="#00d000"><title>unsorted/fn_005298A6.cpp: 100.0% of 180 bytes</title></rect>
 <rect x="840.2" y="505.5" width="6.1" height="6.3" fill="#333633"><title>unsorted/fn_00514F8B.cpp: 0.0% of 178 bytes</title></rect>
 <rect x="840.2" y="511.8" width="6.1" height="6.3" fill="#333633"><title>unsorted/fn_0059833F.cpp: 0.0% of 178 bytes</title></rect>
-<rect x="840.2" y="518.0" width="6.1" height="6.3" fill="#333633"><title>unsorted/tHullSystem.cpp: 0.0% of 178 bytes</title></rect>
+<rect x="840.2" y="518.0" width="6.1" height="6.3" fill="#3c8a3c"><title>unsorted/tHullSystem.cpp: 93.8% of 178 bytes</title></rect>
 <rect x="840.2" y="524.3" width="6.1" height="6.3" fill="#00d000"><title>unsorted/tMetaLocationSpec.cpp: 100.0% of 178 bytes</title></rect>
 <rect x="840.2" y="530.6" width="6.1" height="6.3" fill="#354a35"><title>unsorted/tSFCAppConnector.cpp: 22.9% of 178 bytes</title></rect>
 <rect x="840.2" y="536.8" width="6.1" height="6.3" fill="#00d000"><title>unsorted/tXtraHeavyPhaser_Creator.cpp: 100.0% of 178 bytes</title></rect>
@@ -2264,7 +2264,7 @@
 <rect x="930.0" y="488.9" width="5.0" height="5.1" fill="#333633"><title>unsorted/fn_005DCA29.cpp: 0.0% of 118 bytes</title></rect>
 <rect x="935.0" y="488.9" width="5.0" height="5.1" fill="#333633"><title>unsorted/fn_0067C130.cpp: 0.0% of 118 bytes</title></rect>
 <rect x="940.0" y="488.9" width="5.0" height="5.1" fill="#3b7a3b"><title>unsorted/tAITransportOfficer.cpp: 76.3% of 118 bytes</title></rect>
-<rect x="945.0" y="488.9" width="5.0" height="5.1" fill="#354b35"><title>unsorted/fn_0042F37E.cpp: 23.9% of 117 bytes</title></rect>
+<rect x="945.0" y="488.9" width="5.0" height="5.1" fill="#00d000"><title>unsorted/fn_0042F37E.cpp: 100.0% of 117 bytes</title></rect>
 <rect x="950.0" y="488.9" width="5.0" height="5.1" fill="#333633"><title>unsorted/fn_005A5D88.cpp: 0.0% of 117 bytes</title></rect>
 <rect x="955.0" y="488.9" width="5.0" height="5.1" fill="#333633"><title>unsorted/fn_005CE1C5.cpp: 0.0% of 117 bytes</title></rect>
 <rect x="959.9" y="488.9" width="5.0" height="5.1" fill="#00d000"><title>unsorted/nAsyncSecurityProcedures__tVerifyClient.cpp: 100.0% of 117 bytes</title></rect>
@@ -2280,7 +2280,7 @@
 <rect x="879.5" y="519.6" width="4.9" height="5.1" fill="#333633"><title>unsorted/fn_0071E000.cpp: 0.0% of 115 bytes</title></rect>
 <rect x="879.5" y="524.7" width="4.9" height="5.0" fill="#333633"><title>unsorted/fn_00407C92.cpp: 0.0% of 113 bytes</title></rect>
 <rect x="879.5" y="529.7" width="4.9" height="5.0" fill="#333633"><title>unsorted/fn_00401000.cpp: 0.0% of 112 bytes</title></rect>
-<rect x="879.5" y="534.6" width="4.9" height="5.0" fill="#333633"><title>unsorted/fn_00508000.cpp: 0.0% of 112 bytes</title></rect>
+<rect x="879.5" y="534.6" width="4.9" height="5.0" fill="#00d000"><title>unsorted/fn_00508000.cpp: 100.0% of 112 bytes</title></rect>
 <rect x="879.5" y="539.6" width="4.9" height="5.0" fill="#333633"><title>unsorted/fn_005AB671.cpp: 0.0% of 112 bytes</title></rect>
 <rect x="879.5" y="544.5" width="4.9" height="5.0" fill="#333633"><title>unsorted/fn_005ABBD9.cpp: 0.0% of 112 bytes</title></rect>
 <rect x="879.5" y="549.5" width="4.9" height="5.0" fill="#333633"><title>unsorted/fn_005AC452.cpp: 0.0% of 112 bytes</title></rect>
@@ -2311,10 +2311,10 @@
 <rect x="956.2" y="494.0" width="4.8" height="5.0" fill="#344034"><title>unsorted/tRepairBtn.cpp: 10.9% of 110 bytes</title></rect>
 <rect x="961.0" y="494.0" width="4.7" height="5.0" fill="#333633"><title>unsorted/fn_0041E000.cpp: 0.0% of 109 bytes</title></rect>
 <rect x="965.8" y="494.0" width="4.7" height="5.0" fill="#333633"><title>unsorted/fn_004EECAD.cpp: 0.0% of 109 bytes</title></rect>
-<rect x="970.5" y="494.0" width="4.7" height="5.0" fill="#333633"><title>unsorted/fn_004F2000.cpp: 0.0% of 109 bytes</title></rect>
+<rect x="970.5" y="494.0" width="4.7" height="5.0" fill="#00d000"><title>unsorted/fn_004F2000.cpp: 100.0% of 109 bytes</title></rect>
 <rect x="975.2" y="494.0" width="4.7" height="5.0" fill="#333633"><title>unsorted/fn_004F4CBE.cpp: 0.0% of 109 bytes</title></rect>
 <rect x="980.0" y="494.0" width="4.7" height="5.0" fill="#333633"><title>unsorted/fn_004FDB8E.cpp: 0.0% of 109 bytes</title></rect>
-<rect x="884.4" y="498.9" width="4.9" height="4.8" fill="#333633"><title>unsorted/fn_004FE786.cpp: 0.0% of 109 bytes</title></rect>
+<rect x="884.4" y="498.9" width="4.9" height="4.8" fill="#00d000"><title>unsorted/fn_004FE786.cpp: 100.0% of 109 bytes</title></rect>
 <rect x="884.4" y="503.7" width="4.9" height="4.8" fill="#00d000"><title>unsorted/fn_00560962.cpp: 100.0% of 109 bytes</title></rect>
 <rect x="884.4" y="508.5" width="4.9" height="4.8" fill="#00d000"><title>unsorted/fn_00560EBA.cpp: 100.0% of 109 bytes</title></rect>
 <rect x="884.4" y="513.2" width="4.9" height="4.8" fill="#00d000"><title>unsorted/fn_00562000.cpp: 100.0% of 109 bytes</title></rect>
@@ -2347,7 +2347,7 @@
 <rect x="932.5" y="498.9" width="4.8" height="4.9" fill="#00d000"><title>unsorted/fn_00573194.cpp: 100.0% of 109 bytes</title></rect>
 <rect x="937.3" y="498.9" width="4.8" height="4.9" fill="#00d000"><title>unsorted/fn_005736AB.cpp: 100.0% of 109 bytes</title></rect>
 <rect x="942.1" y="498.9" width="4.8" height="4.9" fill="#00d000"><title>unsorted/fn_0050A297.cpp: 100.0% of 108 bytes</title></rect>
-<rect x="946.9" y="498.9" width="4.8" height="4.9" fill="#333633"><title>unsorted/fn_00555759.cpp: 0.0% of 108 bytes</title></rect>
+<rect x="946.9" y="498.9" width="4.8" height="4.9" fill="#00d000"><title>unsorted/fn_00555759.cpp: 100.0% of 108 bytes</title></rect>
 <rect x="951.6" y="498.9" width="4.8" height="4.9" fill="#00d000"><title>unsorted/fn_00574FC1.cpp: 100.0% of 108 bytes</title></rect>
 <rect x="956.4" y="498.9" width="4.8" height="4.9" fill="#00d000"><title>unsorted/fn_006FE3C0.cpp: 100.0% of 108 bytes</title></rect>
 <rect x="961.2" y="498.9" width="4.7" height="4.9" fill="#354835"><title>unsorted/fn_004C9677.cpp: 20.6% of 107 bytes</title></rect>
@@ -2395,7 +2395,7 @@
 <rect x="975.2" y="503.8" width="4.7" height="4.6" fill="#333633"><title>unsorted/fn_00553BA5.cpp: 0.0% of 102 bytes</title></rect>
 <rect x="979.9" y="503.8" width="4.7" height="4.6" fill="#333633"><title>unsorted/fn_0055C896.cpp: 0.0% of 102 bytes</title></rect>
 <rect x="894.0" y="508.4" width="4.5" height="4.8" fill="#375a37"><title>unsorted/fn_00565000.cpp: 40.2% of 102 bytes</title></rect>
-<rect x="894.0" y="513.2" width="4.5" height="4.8" fill="#333633"><title>unsorted/fn_005D0426.cpp: 0.0% of 102 bytes</title></rect>
+<rect x="894.0" y="513.2" width="4.5" height="4.8" fill="#00d000"><title>unsorted/fn_005D0426.cpp: 100.0% of 102 bytes</title></rect>
 <rect x="894.0" y="518.1" width="4.5" height="4.8" fill="#00d000"><title>unsorted/nAsyncMapProcedures__tCharacterLoggedOn.cpp: 100.0% of 102 bytes</title></rect>
 <rect x="894.0" y="522.9" width="4.5" height="4.8" fill="#00d000"><title>unsorted/nAsyncMissionProcedures__tInitialize.cpp: 100.0% of 102 bytes</title></rect>
 <rect x="894.0" y="527.7" width="4.5" height="4.8" fill="#00d000"><title>unsorted/nAsyncTimeProcedures__tInitialize.cpp: 100.0% of 102 bytes</title></rect>
@@ -2425,17 +2425,17 @@
 <rect x="939.6" y="508.4" width="4.5" height="4.6" fill="#3c893c"><title>unsorted/fn_0069FDD0.cpp: 93.8% of 96 bytes</title></rect>
 <rect x="944.1" y="508.4" width="4.5" height="4.6" fill="#333633"><title>unsorted/nAsyncTimeProcedures__tTurnBreak.cpp: 0.0% of 96 bytes</title></rect>
 <rect x="948.7" y="508.4" width="4.5" height="4.6" fill="#00d000"><title>unsorted/tCommandAttackTillDead.cpp: 100.0% of 96 bytes</title></rect>
-<rect x="953.2" y="508.4" width="4.5" height="4.6" fill="#333633"><title>unsorted/tCommandDisengage.cpp: 0.0% of 96 bytes</title></rect>
+<rect x="953.2" y="508.4" width="4.5" height="4.6" fill="#00d000"><title>unsorted/tCommandDisengage.cpp: 100.0% of 96 bytes</title></rect>
 <rect x="957.7" y="508.4" width="4.5" height="4.6" fill="#00d000"><title>unsorted/tCommandHelmFireProbe.cpp: 100.0% of 96 bytes</title></rect>
 <rect x="962.2" y="508.4" width="4.5" height="4.6" fill="#00d000"><title>unsorted/tCommandHelmFollowEntity.cpp: 100.0% of 96 bytes</title></rect>
 <rect x="966.7" y="508.4" width="4.5" height="4.6" fill="#00d000"><title>unsorted/tCommandTacticOverrun.cpp: 100.0% of 96 bytes</title></rect>
 <rect x="971.2" y="508.4" width="4.5" height="4.6" fill="#00d000"><title>unsorted/tCommandTacticSnipe.cpp: 100.0% of 96 bytes</title></rect>
 <rect x="975.7" y="508.4" width="4.5" height="4.6" fill="#00d000"><title>unsorted/tWeaponMgr__tWeaponCreator.cpp: 100.0% of 96 bytes</title></rect>
 <rect x="980.2" y="508.4" width="4.5" height="4.6" fill="#333633"><title>unsorted/fn_004C96F7.cpp: 0.0% of 95 bytes</title></rect>
-<rect x="898.6" y="513.0" width="4.4" height="4.6" fill="#333633"><title>unsorted/fn_0054F4D9.cpp: 0.0% of 95 bytes</title></rect>
+<rect x="898.6" y="513.0" width="4.4" height="4.6" fill="#00d000"><title>unsorted/fn_0054F4D9.cpp: 100.0% of 95 bytes</title></rect>
 <rect x="898.6" y="517.6" width="4.4" height="4.6" fill="#333633"><title>unsorted/fn_00672AA0.cpp: 0.0% of 95 bytes</title></rect>
 <rect x="898.6" y="522.3" width="4.4" height="4.6" fill="#333633"><title>unsorted/fn_006C8000.cpp: 0.0% of 95 bytes</title></rect>
-<rect x="898.6" y="526.9" width="4.4" height="4.6" fill="#333633"><title>unsorted/tCommandClearCurrentOrders.cpp: 0.0% of 94 bytes</title></rect>
+<rect x="898.6" y="526.9" width="4.4" height="4.6" fill="#00d000"><title>unsorted/tCommandClearCurrentOrders.cpp: 100.0% of 94 bytes</title></rect>
 <rect x="898.6" y="531.5" width="4.4" height="4.6" fill="#354a35"><title>unsorted/tConnectManager.cpp: 22.3% of 94 bytes</title></rect>
 <rect x="898.6" y="536.1" width="4.4" height="4.6" fill="#333633"><title>unsorted/tGenericRect.cpp: 0.0% of 94 bytes</title></rect>
 <rect x="898.6" y="540.6" width="4.4" height="4.5" fill="#344134"><title>unsorted/fn_00538C59.cpp: 12.9% of 93 bytes</title></rect>
@@ -2473,7 +2473,7 @@
 <rect x="903.0" y="517.4" width="4.2" height="4.4" fill="#333633"><title>unsorted/nLog__tLogStream.cpp: 0.0% of 86 bytes</title></rect>
 <rect x="903.0" y="521.8" width="4.2" height="4.4" fill="#00d000"><title>unsorted/fn_0045D908.cpp: 100.0% of 85 bytes</title></rect>
 <rect x="903.0" y="526.2" width="4.2" height="4.4" fill="#333633"><title>unsorted/fn_004C8EA3.cpp: 0.0% of 85 bytes</title></rect>
-<rect x="903.0" y="530.5" width="4.2" height="4.4" fill="#333633"><title>unsorted/fn_004C9B6B.cpp: 0.0% of 85 bytes</title></rect>
+<rect x="903.0" y="530.5" width="4.2" height="4.4" fill="#00d000"><title>unsorted/fn_004C9B6B.cpp: 100.0% of 85 bytes</title></rect>
 <rect x="903.0" y="534.9" width="4.2" height="4.4" fill="#00d000"><title>unsorted/fn_0050E501.cpp: 100.0% of 85 bytes</title></rect>
 <rect x="903.0" y="539.3" width="4.2" height="4.4" fill="#333633"><title>unsorted/tDateAndTime.cpp: 0.0% of 85 bytes</title></rect>
 <rect x="903.0" y="543.6" width="4.2" height="4.3" fill="#00d000"><title>unsorted/fn_004665EE.cpp: 100.0% of 84 bytes</title></rect>
@@ -2484,10 +2484,10 @@
 <rect x="903.0" y="565.2" width="4.2" height="4.3" fill="#333633"><title>unsorted/tETrait_Creator_Explosion_Debris.cpp: 0.0% of 84 bytes</title></rect>
 <rect x="903.0" y="569.5" width="4.2" height="4.3" fill="#3b7f3b"><title>unsorted/tSoundMemoryBlock.cpp: 82.1% of 84 bytes</title></rect>
 <rect x="903.0" y="573.8" width="4.2" height="4.3" fill="#365036"><title>unsorted/fn_00434F19.cpp: 28.9% of 83 bytes</title></rect>
-<rect x="903.0" y="578.0" width="4.2" height="4.2" fill="#354835"><title>unsorted/fn_006078F5.cpp: 20.7% of 82 bytes</title></rect>
+<rect x="903.0" y="578.0" width="4.2" height="4.2" fill="#00d000"><title>unsorted/fn_006078F5.cpp: 100.0% of 82 bytes</title></rect>
 <rect x="903.0" y="582.2" width="4.2" height="4.2" fill="#00d000"><title>unsorted/nChat__tChannelSeed.cpp: 100.0% of 82 bytes</title></rect>
 <rect x="903.0" y="586.4" width="4.2" height="4.2" fill="#00d000"><title>unsorted/tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE.cpp: 100.0% of 82 bytes</title></rect>
-<rect x="903.0" y="590.6" width="4.2" height="4.2" fill="#333633"><title>unsorted/twQueueName.cpp: 0.0% of 82 bytes</title></rect>
+<rect x="903.0" y="590.6" width="4.2" height="4.2" fill="#00d000"><title>unsorted/twQueueName.cpp: 100.0% of 82 bytes</title></rect>
 <rect x="903.0" y="594.8" width="4.2" height="4.2" fill="#00d000"><title>unsorted/fn_004C8F07.cpp: 100.0% of 81 bytes</title></rect>
 <rect x="907.2" y="517.4" width="4.1" height="4.2" fill="#00d000"><title>unsorted/fn_00505000.cpp: 100.0% of 81 bytes</title></rect>
 <rect x="911.3" y="517.4" width="4.1" height="4.2" fill="#333633"><title>unsorted/fn_006A3000.cpp: 0.0% of 81 bytes</title></rect>
@@ -2506,7 +2506,7 @@
 <rect x="964.4" y="517.4" width="4.1" height="4.2" fill="#365136"><title>unsorted/t3DVisual.cpp: 30.0% of 80 bytes</title></rect>
 <rect x="968.5" y="517.4" width="4.1" height="4.2" fill="#386538"><title>unsorted/t3DVisual_Sun.cpp: 52.5% of 80 bytes</title></rect>
 <rect x="972.6" y="517.4" width="4.1" height="4.2" fill="#333633"><title>unsorted/tDirtyRectList.cpp: 0.0% of 80 bytes</title></rect>
-<rect x="976.6" y="517.4" width="4.0" height="4.2" fill="#333633"><title>unsorted/fn_004CA902.cpp: 0.0% of 79 bytes</title></rect>
+<rect x="976.6" y="517.4" width="4.0" height="4.2" fill="#00d000"><title>unsorted/fn_004CA902.cpp: 100.0% of 79 bytes</title></rect>
 <rect x="980.7" y="517.4" width="4.0" height="4.2" fill="#00d000"><title>unsorted/fn_00555541.cpp: 100.0% of 79 bytes</title></rect>
 <rect x="907.2" y="521.6" width="4.1" height="4.2" fill="#333633"><title>unsorted/fn_006635B0.cpp: 0.0% of 79 bytes</title></rect>
 <rect x="907.2" y="525.8" width="4.1" height="4.2" fill="#354535"><title>unsorted/fn_006F5730.cpp: 16.5% of 79 bytes</title></rect>
@@ -2523,8 +2523,8 @@
 <rect x="907.2" y="571.0" width="4.1" height="4.0" fill="#333633"><title>unsorted/fn_00411872.cpp: 0.0% of 76 bytes</title></rect>
 <rect x="907.2" y="575.0" width="4.1" height="4.0" fill="#00d000"><title>unsorted/tAIOfficer.cpp: 100.0% of 76 bytes</title></rect>
 <rect x="907.2" y="579.0" width="4.1" height="4.0" fill="#3b7e3b"><title>unsorted/tTransporterHoldItem.cpp: 80.7% of 76 bytes</title></rect>
-<rect x="907.2" y="583.1" width="4.1" height="4.0" fill="#333633"><title>unsorted/twIORequest.cpp: 0.0% of 76 bytes</title></rect>
-<rect x="907.2" y="587.1" width="4.1" height="4.0" fill="#333633"><title>unsorted/ParseTabData__OutlineNode.cpp: 0.0% of 75 bytes</title></rect>
+<rect x="907.2" y="583.1" width="4.1" height="4.0" fill="#00d000"><title>unsorted/twIORequest.cpp: 100.0% of 76 bytes</title></rect>
+<rect x="907.2" y="587.1" width="4.1" height="4.0" fill="#00d000"><title>unsorted/ParseTabData__OutlineNode.cpp: 100.0% of 75 bytes</title></rect>
 <rect x="907.2" y="591.1" width="4.1" height="4.0" fill="#333633"><title>unsorted/fn_0045C000.cpp: 0.0% of 75 bytes</title></rect>
 <rect x="907.2" y="595.0" width="4.1" height="4.0" fill="#3b813b"><title>unsorted/fn_00484000.cpp: 84.0% of 75 bytes</title></rect>
 <rect x="911.2" y="521.6" width="4.0" height="4.0" fill="#333633"><title>unsorted/fn_004BEDBF.cpp: 0.0% of 75 bytes</title></rect>
@@ -2591,8 +2591,8 @@
 <rect x="934.1" y="529.4" width="3.7" height="3.8" fill="#00d000"><title>unsorted/tShieldBtn.cpp: 100.0% of 65 bytes</title></rect>
 <rect x="937.8" y="529.4" width="3.7" height="3.8" fill="#396939"><title>unsorted/tTacticalSubStateMan.cpp: 56.9% of 65 bytes</title></rect>
 <rect x="941.5" y="529.4" width="3.6" height="3.8" fill="#365536"><title>unsorted/fn_0040AA23.cpp: 34.4% of 64 bytes</title></rect>
-<rect x="945.1" y="529.4" width="3.6" height="3.8" fill="#333633"><title>unsorted/fn_00628000.cpp: 0.0% of 64 bytes</title></rect>
-<rect x="948.7" y="529.4" width="3.6" height="3.8" fill="#333633"><title>unsorted/fn_00628540.cpp: 0.0% of 64 bytes</title></rect>
+<rect x="945.1" y="529.4" width="3.6" height="3.8" fill="#00d000"><title>unsorted/fn_00628000.cpp: 100.0% of 64 bytes</title></rect>
+<rect x="948.7" y="529.4" width="3.6" height="3.8" fill="#00d000"><title>unsorted/fn_00628540.cpp: 100.0% of 64 bytes</title></rect>
 <rect x="952.4" y="529.4" width="3.6" height="3.8" fill="#333633"><title>unsorted/tRefCount.cpp: 0.0% of 64 bytes</title></rect>
 <rect x="956.0" y="529.4" width="3.6" height="3.8" fill="#333633"><title>unsorted/tTransporterButton.cpp: 0.0% of 64 bytes</title></rect>
 <rect x="959.6" y="529.4" width="3.6" height="3.8" fill="#00d000"><title>unsorted/fn_004C0F6E.cpp: 100.0% of 63 bytes</title></rect>
@@ -2610,7 +2610,7 @@
 <rect x="915.1" y="551.5" width="3.7" height="3.7" fill="#00d000"><title>unsorted/fn_004D5FFE.cpp: 100.0% of 63 bytes</title></rect>
 <rect x="915.1" y="555.1" width="3.7" height="3.7" fill="#00d000"><title>unsorted/fn_004D6A4F.cpp: 100.0% of 63 bytes</title></rect>
 <rect x="915.1" y="558.8" width="3.7" height="3.7" fill="#00d000"><title>unsorted/fn_004FCBC6.cpp: 100.0% of 63 bytes</title></rect>
-<rect x="915.1" y="562.4" width="3.7" height="3.7" fill="#333633"><title>unsorted/fn_0055F000.cpp: 0.0% of 63 bytes</title></rect>
+<rect x="915.1" y="562.4" width="3.7" height="3.7" fill="#00d000"><title>unsorted/fn_0055F000.cpp: 100.0% of 63 bytes</title></rect>
 <rect x="915.1" y="566.1" width="3.7" height="3.7" fill="#00d000"><title>unsorted/fn_0057FA67.cpp: 100.0% of 63 bytes</title></rect>
 <rect x="915.1" y="569.7" width="3.7" height="3.7" fill="#00d000"><title>unsorted/fn_00591C4D.cpp: 100.0% of 63 bytes</title></rect>
 <rect x="915.1" y="573.4" width="3.7" height="3.7" fill="#00d000"><title>unsorted/fn_00598B3F.cpp: 100.0% of 63 bytes</title></rect>
@@ -2650,7 +2650,7 @@
 <rect x="955.7" y="533.2" width="3.7" height="3.5" fill="#333633"><title>unsorted/fn_00782000.cpp: 0.0% of 60 bytes</title></rect>
 <rect x="959.3" y="533.2" width="3.7" height="3.5" fill="#00d000"><title>unsorted/tShipInGame.cpp: 100.0% of 60 bytes</title></rect>
 <rect x="963.0" y="533.2" width="3.7" height="3.5" fill="#396739"><title>unsorted/tSystemCreationInfo.cpp: 55.4% of 60 bytes</title></rect>
-<rect x="966.7" y="533.2" width="3.6" height="3.5" fill="#333633"><title>unsorted/fn_0048D000.cpp: 0.0% of 59 bytes</title></rect>
+<rect x="966.7" y="533.2" width="3.6" height="3.5" fill="#00d000"><title>unsorted/fn_0048D000.cpp: 100.0% of 59 bytes</title></rect>
 <rect x="970.3" y="533.2" width="3.6" height="3.5" fill="#333633"><title>unsorted/fn_0053D000.cpp: 0.0% of 59 bytes</title></rect>
 <rect x="973.9" y="533.2" width="3.6" height="3.5" fill="#00d000"><title>unsorted/fn_0054B000.cpp: 100.0% of 59 bytes</title></rect>
 <rect x="977.5" y="533.2" width="3.6" height="3.5" fill="#00d000"><title>unsorted/fn_00577000.cpp: 100.0% of 59 bytes</title></rect>
@@ -2671,9 +2671,9 @@
 <rect x="967.7" y="536.7" width="3.4" height="3.6" fill="#354a35"><title>unsorted/fn_00713620.cpp: 22.8% of 57 bytes</title></rect>
 <rect x="971.1" y="536.7" width="3.4" height="3.6" fill="#00d000"><title>unsorted/nStoredProcedureArguments__tGetNotifies.cpp: 100.0% of 57 bytes</title></rect>
 <rect x="974.6" y="536.7" width="3.4" height="3.6" fill="#00d000"><title>unsorted/fn_0054B3B5.cpp: 100.0% of 56 bytes</title></rect>
-<rect x="977.9" y="536.7" width="3.4" height="3.6" fill="#333633"><title>unsorted/fn_0056789B.cpp: 0.0% of 56 bytes</title></rect>
+<rect x="977.9" y="536.7" width="3.4" height="3.6" fill="#00d000"><title>unsorted/fn_0056789B.cpp: 100.0% of 56 bytes</title></rect>
 <rect x="981.3" y="536.7" width="3.4" height="3.6" fill="#00d000"><title>unsorted/fn_0059A468.cpp: 100.0% of 56 bytes</title></rect>
-<rect x="922.5" y="540.3" width="3.4" height="3.6" fill="#333633"><title>unsorted/fn_0067B000.cpp: 0.0% of 56 bytes</title></rect>
+<rect x="922.5" y="540.3" width="3.4" height="3.6" fill="#00d000"><title>unsorted/fn_0067B000.cpp: 100.0% of 56 bytes</title></rect>
 <rect x="922.5" y="543.8" width="3.4" height="3.6" fill="#333633"><title>unsorted/fn_0067BFC0.cpp: 0.0% of 56 bytes</title></rect>
 <rect x="922.5" y="547.4" width="3.4" height="3.5" fill="#00d000"><title>unsorted/tCharacterScore.cpp: 100.0% of 55 bytes</title></rect>
 <rect x="922.5" y="551.0" width="3.4" height="3.5" fill="#333633"><title>unsorted/tgPath.cpp: 0.0% of 55 bytes</title></rect>
@@ -2689,7 +2689,7 @@
 <rect x="922.5" y="585.5" width="3.4" height="3.4" fill="#00d000"><title>unsorted/tCalculationData.cpp: 100.0% of 53 bytes</title></rect>
 <rect x="922.5" y="588.9" width="3.4" height="3.4" fill="#00d000"><title>unsorted/tCompassRose.cpp: 100.0% of 53 bytes</title></rect>
 <rect x="922.5" y="592.3" width="3.4" height="3.4" fill="#00d000"><title>unsorted/tEntityControl.cpp: 100.0% of 53 bytes</title></rect>
-<rect x="922.5" y="595.7" width="3.4" height="3.3" fill="#333633"><title>unsorted/fn_0040FE6C.cpp: 0.0% of 52 bytes</title></rect>
+<rect x="922.5" y="595.7" width="3.4" height="3.3" fill="#00d000"><title>unsorted/fn_0040FE6C.cpp: 100.0% of 52 bytes</title></rect>
 <rect x="925.8" y="540.3" width="3.4" height="3.3" fill="#333633"><title>unsorted/fn_004BC976.cpp: 0.0% of 52 bytes</title></rect>
 <rect x="925.8" y="543.6" width="3.4" height="3.3" fill="#333633"><title>unsorted/fn_00512000.cpp: 0.0% of 52 bytes</title></rect>
 <rect x="925.8" y="546.9" width="3.4" height="3.3" fill="#00d000"><title>unsorted/fn_0054CDBA.cpp: 100.0% of 52 bytes</title></rect>
@@ -2925,7 +2925,7 @@
 <rect x="960.2" y="560.8" width="2.7" height="2.8" fill="#333633"><title>unsorted/tFlasher.cpp: 0.0% of 36 bytes</title></rect>
 <rect x="962.9" y="560.8" width="2.7" height="2.8" fill="#364e36"><title>unsorted/tGLPixFmt.cpp: 27.0% of 36 bytes</title></rect>
 <rect x="965.6" y="560.8" width="2.7" height="2.8" fill="#354b35"><title>unsorted/tHUDText_Base.cpp: 23.7% of 36 bytes</title></rect>
-<rect x="968.4" y="560.8" width="2.7" height="2.8" fill="#333633"><title>unsorted/tHud3D.cpp: 0.0% of 36 bytes</title></rect>
+<rect x="968.4" y="560.8" width="2.7" height="2.8" fill="#354735"><title>unsorted/tHud3D.cpp: 19.4% of 36 bytes</title></rect>
 <rect x="971.1" y="560.8" width="2.7" height="2.8" fill="#00d000"><title>unsorted/tMouseMgr_Base.cpp: 100.0% of 36 bytes</title></rect>
 <rect x="973.8" y="560.8" width="2.7" height="2.8" fill="#333633"><title>unsorted/tNetCallback.cpp: 0.0% of 36 bytes</title></rect>
 <rect x="976.5" y="560.8" width="2.7" height="2.8" fill="#00d000"><title>unsorted/tPriorityPowerRequest.cpp: 100.0% of 36 bytes</title></rect>
@@ -2940,7 +2940,7 @@
 <rect x="946.6" y="580.4" width="2.7" height="2.7" fill="#00d000"><title>unsorted/fn_004350E5.cpp: 100.0% of 34 bytes</title></rect>
 <rect x="946.6" y="583.1" width="2.7" height="2.7" fill="#354635"><title>unsorted/fn_004C1989.cpp: 17.6% of 34 bytes</title></rect>
 <rect x="946.6" y="585.7" width="2.7" height="2.7" fill="#333633"><title>unsorted/fn_005F8000.cpp: 0.0% of 34 bytes</title></rect>
-<rect x="946.6" y="588.4" width="2.7" height="2.7" fill="#333633"><title>unsorted/tPagingMechanism.cpp: 0.0% of 34 bytes</title></rect>
+<rect x="946.6" y="588.4" width="2.7" height="2.7" fill="#3c823c"><title>unsorted/tPagingMechanism.cpp: 85.8% of 34 bytes</title></rect>
 <rect x="946.6" y="591.1" width="2.7" height="2.7" fill="#333633"><title>unsorted/tTexMgrBmp.cpp: 0.0% of 34 bytes</title></rect>
 <rect x="946.6" y="593.8" width="2.7" height="2.6" fill="#00d000"><title>unsorted/fn_00436612.cpp: 100.0% of 33 bytes</title></rect>
 <rect x="946.6" y="596.4" width="2.7" height="2.6" fill="#375637"><title>unsorted/fn_0050EBA4.cpp: 36.4% of 33 bytes</title></rect>
@@ -3346,7 +3346,7 @@
 </g>
 <g><title>Meta/Servers</title>
 <rect x="986.7" y="319.6" width="44.2" height="43.3" fill="#333633"><title>Meta/Servers/Mission/AsynchMissionProcedures/AsyncMissionProcedures_ChooseMissionProcedure.cpp: 0.0% of 9,101 bytes</title></rect>
-<rect x="1030.8" y="319.6" width="40.8" height="43.3" fill="#344134"><title>Meta/Servers/Map/MapCtlrS.cpp: 12.1% of 8,404 bytes</title></rect>
+<rect x="1030.8" y="319.6" width="40.8" height="43.3" fill="#354535"><title>Meta/Servers/Map/MapCtlrS.cpp: 16.8% of 8,404 bytes</title></rect>
 <rect x="1071.6" y="319.6" width="39.1" height="43.3" fill="#333833"><title>Meta/Servers/Score/AsyncScoreProcedures/AsyncScoreProcedures_MissionComplete.cpp: 2.1% of 8,055 bytes</title></rect>
 <rect x="986.7" y="362.8" width="35.3" height="44.5" fill="#333733"><title>Meta/Servers/Mission/AsynchMissionProcedures/AsyncMissionProcedures_MatchCharacterProcedure.cpp: 0.9% of 7,501 bytes</title></rect>
 <rect x="986.7" y="407.4" width="35.3" height="32.6" fill="#333633"><title>Meta/Servers/Character/AsyncCharacterProcedures/AsyncCharacterProcedures_CreateAICharacter.cpp: 0.0% of 5,488 bytes</title></rect>
@@ -3368,7 +3368,7 @@
 <rect x="1044.7" y="452.3" width="17.2" height="13.7" fill="#333633"><title>Meta/Servers/ServerManager.cpp: 0.0% of 1,122 bytes</title></rect>
 <rect x="1061.9" y="406.2" width="15.3" height="14.3" fill="#333633"><title>Meta/Servers/Ship/AsyncShipProcedures/AsyncShipProcedures_GetSupplyDockInfo.cpp: 0.0% of 1,042 bytes</title></rect>
 <rect x="1077.2" y="406.2" width="11.8" height="14.3" fill="#3d8c3d"><title>Meta/Servers/Idiom.cpp: 97.1% of 801 bytes</title></rect>
-<rect x="1088.9" y="406.2" width="11.2" height="14.3" fill="#333633"><title>Meta/Servers/Notify/NotifyCtrlS.cpp: 0.0% of 764 bytes</title></rect>
+<rect x="1088.9" y="406.2" width="11.2" height="14.3" fill="#343e34"><title>Meta/Servers/Notify/NotifyCtrlS.cpp: 9.3% of 764 bytes</title></rect>
 <rect x="1100.2" y="406.2" width="10.5" height="14.3" fill="#333633"><title>Meta/Servers/Map/AsyncMapProcedures/AsyncMapProcedures_Initialize.cpp: 0.0% of 717 bytes</title></rect>
 <rect x="1061.9" y="420.5" width="9.1" height="10.4" fill="#333633"><title>Meta/Servers/Character/CharacterCtlrS.cpp: 0.0% of 448 bytes</title></rect>
 <rect x="1061.9" y="430.8" width="9.1" height="9.4" fill="#333633"><title>Meta/Servers/Chat/AsyncChatProcedures/AsyncChatProcedures_CharacterLoggedOff.cpp: 0.0% of 407 bytes</title></rect>
@@ -3542,7 +3542,7 @@
 <rect x="1081.9" y="581.8" width="6.6" height="4.8" fill="#00d000"><title>Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBTimeProc/AsyncDatabaseProcedure_UnlockCurrentTurn.cpp: 100.0% of 155 bytes</title></rect>
 <rect x="1088.5" y="581.8" width="5.1" height="4.8" fill="#00d000"><title>Meta/MetaDatabase/StoredProcedures/MissionProcedures/ReadyToPlayRequest.cpp: 100.0% of 121 bytes</title></rect>
 <rect x="1081.9" y="586.7" width="4.2" height="5.7" fill="#00d000"><title>Meta/MetaDatabase/StoredProcedures/MissionProcedures/AddPreparedMissionRequest.cpp: 100.0% of 117 bytes</title></rect>
-<rect x="1086.1" y="586.7" width="3.8" height="5.7" fill="#333633"><title>Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.cpp: 0.0% of 107 bytes</title></rect>
+<rect x="1086.1" y="586.7" width="3.8" height="5.7" fill="#00d000"><title>Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.cpp: 100.0% of 107 bytes</title></rect>
 <rect x="1089.9" y="586.7" width="3.7" height="5.7" fill="#00d000"><title>Meta/MetaDatabase/StoredProcedures/MissionProcedures/KillPreparedMissionRequest.cpp: 100.0% of 103 bytes</title></rect>
 <rect x="1081.9" y="592.4" width="6.3" height="3.3" fill="#00d000"><title>Meta/MetaDatabase/StoredProcedures/MissionProcedures/ExistPreparedMissionRequest.cpp: 100.0% of 102 bytes</title></rect>
 <rect x="1081.9" y="595.7" width="6.3" height="3.3" fill="#00d000"><title>Meta/MetaDatabase/StoredProcedures/MissionProcedures/GetPreparedMissionRequest.cpp: 100.0% of 102 bytes</title></rect>
@@ -3553,14 +3553,14 @@
 <rect x="1095.6" y="468.0" width="33.9" height="56.8" fill="#333633"><title>Switch/ObjectDirectory.cpp: 0.0% of 9,407 bytes</title></rect>
 <rect x="1129.5" y="468.0" width="38.5" height="38.2" fill="#343b34"><title>Switch/SwitchDirectory.cpp: 5.8% of 7,181 bytes</title></rect>
 <rect x="1129.5" y="506.2" width="38.5" height="18.6" fill="#333633"><title>Switch/AsyncProcedure.cpp: 0.0% of 3,502 bytes</title></rect>
-<rect x="1168.0" y="468.0" width="31.0" height="18.0" fill="#333633"><title>Switch/AsyncDataHandler.cpp: 0.0% of 2,718 bytes</title></rect>
+<rect x="1168.0" y="468.0" width="31.0" height="18.0" fill="#333a33"><title>Switch/AsyncDataHandler.cpp: 4.7% of 2,718 bytes</title></rect>
 <rect x="1168.0" y="486.0" width="31.0" height="15.3" fill="#333633"><title>Switch/SwitchAddress.cpp: 0.0% of 2,315 bytes</title></rect>
 <rect x="1168.0" y="501.3" width="13.6" height="23.5" fill="#333633"><title>Switch/DataHandler.cpp: 0.0% of 1,563 bytes</title></rect>
 <rect x="1181.6" y="501.3" width="17.4" height="9.7" fill="#333633"><title>Switch/CentralObjectDirectory.cpp: 0.0% of 823 bytes</title></rect>
 <rect x="1181.6" y="511.0" width="9.9" height="13.8" fill="#333633"><title>Switch/Switch.cpp: 0.0% of 667 bytes</title></rect>
 <rect x="1191.5" y="511.0" width="7.5" height="6.7" fill="#333633"><title>Switch/InterSwitchServer.cpp: 0.0% of 244 bytes</title></rect>
 <rect x="1191.5" y="517.7" width="5.6" height="3.7" fill="#333633"><title>Switch/InterSwitchConnection.cpp: 0.0% of 101 bytes</title></rect>
-<rect x="1191.5" y="521.3" width="5.6" height="3.5" fill="#333633"><title>Switch/RequestWithResponse.cpp: 0.0% of 95 bytes</title></rect>
+<rect x="1191.5" y="521.3" width="5.6" height="3.5" fill="#00d000"><title>Switch/RequestWithResponse.cpp: 100.0% of 95 bytes</title></rect>
 <rect x="1197.1" y="517.7" width="1.9" height="7.2" fill="#333633"><title>Switch/SwitchThreadState.cpp: 0.0% of 66 bytes</title></rect>
 </g>
 <g><title>dmp3d</title>
