@@ -147,6 +147,17 @@ float tDisruptorTube::vfunction118(unsigned char param_1)
 	return 0.0f;
 }
 
+// HYPOTHESIS: table consumed by the object at offset 0x148.
+extern unsigned char g_00855e9c[];
+
+// FUNCTION: STARFLEETOP 0x004da095
+void tDisruptorTube::vfunction148()
+{
+	field_148.fn_0050bfaa();
+	field_148.fn_004d6fd4();
+	field_148.fn_004d6f22(g_00855e9c, 9);
+}
+
 // FUNCTION: STARFLEETOP 0x004da0ba
 float tDisruptorTube::vfunction119()
 {
