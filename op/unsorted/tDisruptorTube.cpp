@@ -9,6 +9,27 @@ unsigned tDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aF
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+int __cdecl fn_00453c60(const char* name, int a2, int a3);
+
+extern const float g_007a6798;
+
+// FUNCTION: STARFLEETOP 0x004d9b1e
+tDisruptorTube::tDisruptorTube(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("Pack Fack!");
+	field_471 = 0;
+	field_f8 = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	vfunction65(0);
+	vfunction124(0);
+	field_18 = fn_00453c60("Disruptor", 39067, 0);
+	vfunction148();
+	field_470 = (unsigned char)field_148.fn_004d7099(g_007a6798);
+}
+
 // FUNCTION: STARFLEETOP 0x004d9bf4
 int tDisruptorTube::vfunction146()
 {

@@ -42,7 +42,8 @@ public:
 	char pad14c[0x470 - 0x14c];
 	// HYPOTHESIS: exclusive upper bound for vfunction120's argument.
 	unsigned char field_470;
-	char pad471[0x478 - 0x471];
+	char field_471;
+	char pad472[0x478 - 0x472];
 };
 
 typedef char tDisruptorTube_size_is_0x478[ sizeof( tDisruptorTube ) == 0x478 ? 1 : -1 ];
