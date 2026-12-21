@@ -16,12 +16,14 @@ int t3DVisual::vfunction4()
 #include "unsorted/t3DVisual_Sun.h"
 
 class tObject_00413a8d_arg;
-int fn_004304e4( int param_1 );
+// HYPOTHESIS: 0x004304e4 passes on the visual 0x0042f51a returns in EAX, and 0x0042f39a returns
+// it; its exact definition is declared void, so this path writes no return statement.
+void fn_004304e4( int param_1 );
 
 // FUNCTION: STARFLEETOP 0x0042f39a
 tObject_00413a8d_arg *fn_0042f39a( const char *aName )
 {
 	if ( stricmp( aName, "yellowsun" ) == 0 )
 		return (tObject_00413a8d_arg *)new t3DVisual_Sun;
-	return (tObject_00413a8d_arg *)fn_004304e4( (int)aName );
+	fn_004304e4( (int)aName );
 }

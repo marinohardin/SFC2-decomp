@@ -784,14 +784,13 @@ int t3DVisual_Model::vfunction29(int param_1)
 	return 0;
 }
 
-// HYPOTHESIS: 0x0042f51a takes the one value 0x004304e4 passes on, and its result in EAX is
-// passed back: 0x0042f39a returns it.
-int fn_0042f51a(int param_1);
+// HYPOTHESIS: 0x0042f51a takes the one value 0x004304e4 passes on.
+void fn_0042f51a(int param_1);
 
 // FUNCTION: STARFLEETOP 0x004304e4
-int fn_004304e4(int param_1)
+void fn_004304e4(int param_1)
 {
-	return fn_0042f51a(param_1);
+	fn_0042f51a(param_1);
 }
 
 // FUNCTION: STARFLEETOP 0x004304ef
