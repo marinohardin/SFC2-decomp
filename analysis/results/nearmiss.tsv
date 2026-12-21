@@ -70,6 +70,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0042e185	tModel0::~tModel0	unsorted/tModel0.cpp	structural	3.871	31	0	
 0x0042fef9	FUN_0042fef9	unsorted/t3DVisual_Model.cpp	structural	86.275	28	0	
 0x00434195	tNetMsg_Header::~tNetMsg_Header	Source/network/netcon.cpp	structural	70.690	17	0	
+0x00434fbe	tPagingMechanism::scalar_deleting_destructor	unsorted/tPagingMechanism.cpp	structural	85.833	4	0	
 0x0043577d	tgSoundPart::vfunction123	unsorted/tgSoundPart.cpp	structural	70.000	1	0	
 0x004363b3	tSafeArray<tClassTrackingInfo>::scalar_deleting_destructor	unsorted/fn_00436000.cpp	structural	85.833	4	0	
 0x0043e09e	FUN_0043e09e	unsorted/tSensorGroupSystem.cpp	structural	93.857	4	0	
@@ -135,6 +136,8 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004c042c	tTurnRateBar::vfunction55_for_tControl	unsorted/fn_004C0409.cpp	structural	33.304	45	0	
 0x004c04db	tChargeRateBar::vfunction55_for_tControl	unsorted/fn_004C0409.cpp	structural	44.913	46	0	
 0x004c0861	tControl::~tControl	unsorted/tControl.cpp	structural	0.000	22	0	
+0x004c4d90	tHelpMgr_SFC::~tHelpMgr_SFC	unsorted/tHelpMgr_SFC.cpp	structural	80.000	6	0	
+0x004c5328	tHelpWinMgr_SFC::vfunction2	unsorted/tHelpWinMgr_SFC.cpp	structural	24.375	7	0	
 0x004c5ad6	FUN_004c5ad6	unsorted/tHelpWinMgr_SFC__tFrame.cpp	structural	82.857	4	0	
 0x004c71fc	tListBox_Select::vfunction44	unsorted/tListBox_Select.cpp	structural	17.276	523	0	
 0x004c788f	tQuickTipMgr_SFC::tQuickTipText::vfunction8	unsorted/tQuickTipMgr_SFC__tQuickTipText.cpp	structural	61.714	35	0	
@@ -279,6 +282,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005b46d2	FUN_005b46d2	unsorted/nAsyncMapProcedures__tTurnBreak.cpp	structural	89.629	12	0	
 0x005b48c5	FUN_005b48c5	unsorted/nAsyncMapProcedures__tTurnBreak.cpp	reference-only	99.865	1	1	
 0x005b493a	FUN_005b493a	unsorted/nAsyncMapProcedures__tTurnBreak.cpp	reference-only	99.857	1	1	
+0x005b8e01	FUN_005b8e01	Meta/Servers/Map/MapCtlrS.cpp	stack	99.868	15	0	
 0x005b9549	FUN_005b9549	Meta/Servers/Map/MapCtlrS.cpp	structural	93.594	6	0	
 0x005c19a3	FUN_005c19a3	unsorted/fn_005C1000.cpp	structural	87.308	3	0	
 0x005c2394	FUN_005c2394	unsorted/fn_005C4000.cpp	structural	67.833	13	0	
@@ -482,6 +486,8 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0067cd70	FUN_0067cd70	unsorted/tObjBase.cpp	structural	81.661	43	0	
 0x0067cf10	tObjBase::vfunction36	unsorted/tObjBase.cpp	structural	80.921	9	0	
 0x0067da80	tVisGroup::tVisGroup	unsorted/tVisGroup.cpp	reference-only	99.943	1	1	
+0x00681aa0	FUN_00681aa0	unsorted/tNotifiee.cpp	structural	65.489	82	0	
+0x00681d60	FUN_00681d60	unsorted/tNotifiee.cpp	structural	10.401	395	0	
 0x00687ea0	tSlider::vfunction49_for_tControl	unsorted/tSlider.cpp	structural	75.973	41	0	
 0x006880c0	tSlider::vfunction50_for_tControl	unsorted/tSlider.cpp	structural	74.474	39	0	
 0x0068ff60	tSession::~tSession	unsorted/tSession.cpp	structural	85.041	31	0	
@@ -544,6 +550,9 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x007090b0	nDatabase::tFileDatabaseMgr::New	Common/Database/FileDatabaseMgr.cpp	structural	43.685	178	0	
 0x00709270	nDatabase::tFileDatabaseMgr::Load	Common/Database/FileDatabaseMgr.cpp	structural	99.996	1	0	
 0x00712ce0	FUN_00712ce0	Common/Stats/Stats.cpp	structural	24.300	42	0	
+0x0071afa0	FUN_0071afa0	Switch/AsyncDataHandler.cpp	structural	5.648	312	0	
+0x0071b150	FUN_0071b150	Switch/AsyncDataHandler.cpp	structural	22.350	221	0	
+0x0071b2e0	FUN_0071b2e0	Switch/AsyncDataHandler.cpp	structural	0.806	394	0	
 0x0071c8c0	nSwitch::tDataHandler::~tDataHandler	unsorted/nSwitch__tDataHandler.cpp	structural	0.000	283	0	
 0x0071d0a0	FUN_0071d0a0	unsorted/nSwitch__tDataHandler.cpp	structural	21.900	88	0	
 0x0071d170	FUN_0071d170	unsorted/nSwitch__tDataHandler.cpp	structural	58.571	7	0	

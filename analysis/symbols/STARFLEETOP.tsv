@@ -570,7 +570,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040fde0	function	tControlMgr::tEntityControlCreator::tEntityControlCreator	tControlMgr::tEntityControlCreator				rtti
 0x0040fdf7	function	tControlMgr::tEntityControlCreator::scalar_deleting_destructor	tControlMgr::tEntityControlCreator				rtti
 0x0040fe13	function	tControlMgr::tEntityControlCreator::~tEntityControlCreator	tControlMgr::tEntityControlCreator				rtti
-0x0040fe6c	function	fn_0040fe6c					none
+0x0040fe6c	function	fn_0040fe6c		?fn_0040fe6c@@YAHPBD@Z	claim		none
 0x0040fea0	function	tETrait_Creator::tETrait_Creator	tETrait_Creator	??0tETrait_Creator@@QAE@XZ	claim		claim
 0x0040feb7	function	tETrait_Creator::scalar_deleting_destructor	tETrait_Creator	??_GtETrait_Creator@@UAEPAXI@Z	claim		rtti
 0x0040fed3	function	tETrait_Creator::~tETrait_Creator	tETrait_Creator	??1tETrait_Creator@@UAE@XZ	claim		claim
@@ -655,8 +655,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00411166	function	fn_00411166	tEntity_Astral_Sun				vtable
 0x004113d5	function	fn_004113d5					none
 0x00411424	function	fn_00411424	tEntity_Astral_Hypermass	?vfunction18@tEntity_Astral_Hypermass@@UAEHXZ	claim		none
-0x00411428	function	tEntity_Astral_Hypermass::scalar_deleting_destructor	tEntity_Astral_Hypermass				rtti
-0x00411444	function	tEntity_Astral_Hypermass::~tEntity_Astral_Hypermass	tEntity_Astral_Hypermass				rtti
+0x00411428	function	tEntity_Astral_Hypermass::scalar_deleting_destructor	tEntity_Astral_Hypermass	??_GtEntity_Astral_Hypermass@@UAEPAXI@Z	claim		rtti
+0x00411444	function	tEntity_Astral_Hypermass::~tEntity_Astral_Hypermass	tEntity_Astral_Hypermass	??1tEntity_Astral_Hypermass@@UAE@XZ	claim		claim
 0x00411497	function	fn_00411497	tEntity_Astral_Hypermass				vtable
 0x004115ef	function	tEntity_Astral_WormHole::tEntity_Astral_WormHole	tEntity_Astral_WormHole	??0tEntity_Astral_WormHole@@QAE@XZ	claim		claim
 0x0041163c	function	fn_0041163c	tEntity_Astral_WormHole	?vfunction18@tEntity_Astral_WormHole@@UAEHXZ	claim		none
@@ -1549,7 +1549,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042f1dd	function	tSphere::scalar_deleting_destructor	tSphere				rtti
 0x0042f1ff	function	fn_0042f1ff					none
 0x0042f20b	function	tSphere::tSphere_Constructor_or_Destructor	tSphere				rtti
-0x0042f230	function	t3DVisual_Sun::t3DVisual_Sun	t3DVisual_Sun				rtti
+0x0042f230	function	t3DVisual_Sun::t3DVisual_Sun	t3DVisual_Sun	??0t3DVisual_Sun@@QAE@XZ	callers		rtti
 0x0042f2de	function	fn_0042f2de	t3DVisual	?vfunction2@t3DVisual@@UAEHXZ	claim		none
 0x0042f2e6	function	fn_0042f2e6	t3DVisual	?vfunction3@t3DVisual@@UAEHXZ	claim		none
 0x0042f2ed	function	fn_0042f2ed	t3DVisual	?vfunction5@t3DVisual@@UAEPBDXZ	claim		none
@@ -1565,7 +1565,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042f351	function	fn_0042f351	t3DVisual_Sun	?vfunction10@t3DVisual_Sun@@UAEMXZ	claim		none
 0x0042f358	function	fn_0042f358	t3DVisual_Sun				vtable
 0x0042f37e	function	fn_0042f37e	t3DVisual	?vfunction4@t3DVisual@@UAEHXZ	claim		none
-0x0042f39a	function	fn_0042f39a		?fn_0042f39a@@YAPAVtObject_00413a8d_arg@@PBD@Z	add		none
+0x0042f39a	function	fn_0042f39a		?fn_0042f39a@@YAPAVtObject_00413a8d_arg@@PBD@Z	claim		none
 0x0042f421	function	tNode_0042f467::tNode_0042f467	tNode_0042f467	??0tNode_0042f467@@QAE@PBDH@Z	claim		claim
 0x0042f467	function	fn_0042f467		??1tNode_0042f467@@QAE@XZ	callers		none
 0x0042f488	function	fn_0042f488		?fn_0042f488@tNode_0042f467@@QAEXPAUtEntry_0042fa82@@@Z	callers		none
@@ -1794,7 +1794,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00434f58	function	fn_00434f58		?fn_00434f58@@YAXXZ	claim		none
 0x00434f8d	function	fn_00434f8d					none
 0x00434f97	function	twMemoryPart::twMemoryPart	twMemoryPart				rtti
-0x00434fbe	function	tPagingMechanism::scalar_deleting_destructor	tPagingMechanism				rtti
+0x00434fbe	function	tPagingMechanism::scalar_deleting_destructor	tPagingMechanism	??_GtPagingMechanism@@UAEPAXI@Z	claim		rtti
 0x00434fe0	function	twMemoryPart::scalar_deleting_destructor	twMemoryPart				rtti
 0x00434ffc	function	twMemoryPart::~twMemoryPart	twMemoryPart				rtti
 0x00435043	function	tMemoryPart::~tMemoryPart	tMemoryPart				rtti
@@ -2111,7 +2111,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00439a0b	function	fn_00439a0b	tEngineGroupSystem				vtable
 0x00439afa	function	fn_00439afa					none
 0x00439bb1	function	tCargoSystem::tCargoSystem	tCargoSystem				rtti
-0x00439c49	function	tHullSystem::tHullSystem	tHullSystem				rtti
+0x00439c49	function	tHullSystem::tHullSystem	tHullSystem	??0tHullSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	claim		claim
 0x00439ce8	function	tRepairableShipSystem::~tRepairableShipSystem	tRepairableShipSystem				rtti
 0x00439cf3	function	tHullGroupSystem::tHullGroupSystem	tHullGroupSystem				rtti
 0x00439e39	function	tHullGroupSystem::scalar_deleting_destructor	tHullGroupSystem				rtti
@@ -4116,9 +4116,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00485d47	function	fn_00485d47		??1?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@MU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@M@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@M@2@@std@@QAE@XZ	add		none
 0x00485d7f	function	fn_00485d7f					none
 0x00485df3	function	fn_00485df3					none
-0x0048605e	function	fn_0048605e					none
-0x00486096	function	fn_00486096					none
-0x004860c8	function	fn_004860c8					none
+0x0048605e	function	fn_0048605e		?_Erase@?$_Tree@VtID@nDatabase@@U?$pair@$$CBVtID@nDatabase@@Vfn_00486000_value@@@std@@U_Kfn@?$map@VtID@nDatabase@@Vfn_00486000_value@@U?$less@VtID@nDatabase@@@std@@V?$allocator@Vfn_00486000_value@@@5@@4@U?$less@VtID@nDatabase@@@4@V?$allocator@Vfn_00486000_value@@@4@@std@@IAEXPAU_Node@12@@Z	claim		none
+0x00486096	function	fn_00486096		?_Inc@iterator@?$_Tree@VtID@nDatabase@@U?$pair@$$CBVtID@nDatabase@@Vfn_00486000_value@@@std@@U_Kfn@?$map@VtID@nDatabase@@Vfn_00486000_value@@U?$less@VtID@nDatabase@@@std@@V?$allocator@Vfn_00486000_value@@@5@@4@U?$less@VtID@nDatabase@@@4@V?$allocator@Vfn_00486000_value@@@4@@std@@QAEXXZ	claim		none
+0x004860c8	function	fn_004860c8		??1?$pair@$$CBVtID@nDatabase@@Vfn_00486000_value@@@std@@QAE@XZ	claim		none
 0x0048612c	function	tSupplyDockItem::tSupplyDockItem	tSupplyDockItem	??0tSupplyDockItem@@QAE@JJJJJ@Z	claim		claim
 0x004861aa	function	fn_004861aa	tSupplyDockItem	?vfunction1@tSupplyDockItem@@UAEJXZ	claim		none
 0x004861e0	function	fn_004861e0	tSupplyDockItem	?vfunction2@tSupplyDockItem@@UAEXXZ	claim		none
@@ -4348,7 +4348,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048ddcf	function	t2DMapPanel::scalar_deleting_destructor	t2DMapPanel	??_Gt2DMapPanel@@UAEPAXI@Z	claim		rtti
 0x0048ddeb	function	fn_0048ddeb	t2DMapPanel				vtable
 0x0048de82	function	fn_0048de82	t2DMapPanel				vtable
-0x0048dee8	function	fn_0048dee8					none
+0x0048dee8	function	fn_0048dee8		?fn_0048dee8@@YAPAVtGenericRect@@HPAVtObjBase@@@Z	claim		none
 0x0048df23	function	tShuttleConversionPanel::tShuttleConversionPanel	tShuttleConversionPanel	??0tShuttleConversionPanel@@QAE@XZ	claim		claim
 0x0048df8a	function	tShuttleConversionPanel::scalar_deleting_destructor	tShuttleConversionPanel				rtti
 0x0048dfa6	function	tShuttleConversionPanel::~tShuttleConversionPanel	tShuttleConversionPanel				rtti
@@ -4754,7 +4754,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004a479b	function	fn_004a479b					none
 0x004a47f9	thunk	fn_004a47f9					none
 0x004a47fe	function	tRomulanRedicle::tRomulanRedicle_Constructor_or_Destructor	tRomulanRedicle				rtti
-0x004a482a	function	fn_004a482a					none
+0x004a482a	function	fn_004a482a		?fn_004a482a@@YAXXZ	claim		none
 0x004a4889	function	fn_004a4889	tRomulanRedicle				vtable
 0x004a54c9	thunk	fn_004a54c9					none
 0x004a54ce	function	tRomulanOutlinedRedicle::tRomulanOutlinedRedicle_Constructor_or_Destructor	tRomulanOutlinedRedicle				rtti
@@ -5004,7 +5004,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004b09ac	function	fn_004b09ac		?fn_004b09ac@@YAXXZ	claim		none
 0x004b09d2	function	tMyHud3D::tMyHud3D	tMyHud3D				rtti
 0x004b09f9	function	tMyHud3D::scalar_deleting_destructor	tMyHud3D				rtti
-0x004b0a15	function	tHud3D::~tHud3D	tHud3D				rtti
+0x004b0a15	function	tHud3D::~tHud3D	tHud3D	??1tHud3D@@UAE@XZ	claim		claim
 0x004b0a1c	function	tHud3D::scalar_deleting_destructor	tHud3D				rtti
 0x004b0a39	function	fn_004b0a39	tMyHud3D	?vfunction2@tMyHud3D@@UAEXPAVtObject_004b0a39_entity@@PAVtObject_00413ac3_arg@@@Z	claim		none
 0x004b0e1b	function	fn_004b0e1b		?fn_004b0e1b@@YAXPAVtObject_00413ac3_arg@@HPAUtObject_00852448@@HM_N@Z	claim		none
@@ -5564,8 +5564,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c4ce6	function	tHelpMgr_Base::~tHelpMgr_Base	tHelpMgr_Base				rtti
 0x004c4d50	function	tHelpMgr_Base::~tHelpMgr_Base	tHelpMgr_Base	??1tHelpMgr_Base@@UAE@XZ	claim		claim
 0x004c4d57	function	tHelpMgr_Base::scalar_deleting_destructor	tHelpMgr_Base				rtti
-0x004c4d74	function	tHelpMgr_SFC::scalar_deleting_destructor	tHelpMgr_SFC				rtti
-0x004c4d90	function	tHelpMgr_SFC::~tHelpMgr_SFC	tHelpMgr_SFC				rtti
+0x004c4d74	function	tHelpMgr_SFC::scalar_deleting_destructor	tHelpMgr_SFC	??_GtHelpMgr_SFC@@UAEPAXI@Z	claim		rtti
+0x004c4d90	function	tHelpMgr_SFC::~tHelpMgr_SFC	tHelpMgr_SFC	??1tHelpMgr_SFC@@UAE@XZ	claim		claim
 0x004c4de4	function	fn_004c4de4	tHelpMgr_SFC				vtable
 0x004c4f13	function	fn_004c4f13					none
 0x004c4fbb	function	fn_004c4fbb	tHelpMgr_SFC	?fn_004c4fbb@tHelpMgr_SFC@@UAEEXZ	claim		none
@@ -5587,11 +5587,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c52d1	function	tHelpWinMgr_SFC::~tHelpWinMgr_SFC	tHelpWinMgr_SFC	??1tHelpWinMgr_SFC@@UAE@XZ	claim		claim
 0x004c5304	function	tHelpWinMgr_Base::~tHelpWinMgr_Base	tHelpWinMgr_Base				rtti
 0x004c530b	function	tHelpWinMgr_Base::scalar_deleting_destructor	tHelpWinMgr_Base				rtti
-0x004c5328	function	fn_004c5328	tHelpWinMgr_SFC				vtable
-0x004c533a	function	fn_004c533a	tHelpWinMgr_SFC	?fn_004c533a@tHelpWinMgr_SFC@@UAEXXZ	callers		vtable
+0x004c5328	function	fn_004c5328	tHelpWinMgr_SFC	?fn_004c5328@tHelpWinMgr_SFC@@UAEEXZ	claim		none
+0x004c533a	function	fn_004c533a	tHelpWinMgr_SFC	?fn_004c533a@tHelpWinMgr_SFC@@UAEXXZ	claim		none
 0x004c5366	function	fn_004c5366	tHelpWinMgr_SFC				vtable
 0x004c54b5	function	fn_004c54b5	tHelpWinMgr_SFC				vtable
-0x004c55d9	function	fn_004c55d9	tHelpWinMgr_SFC				vtable
+0x004c55d9	function	fn_004c55d9	tHelpWinMgr_SFC	?fn_004c55d9@tHelpWinMgr_SFC@@UAEXXZ	claim		none
 0x004c560c	function	fn_004c560c		?fn_004c560c@fn_004c560c_owner@@QAEXXZ	claim		none
 0x004c5615	function	fn_004c5615		?fn_004c5615@tMyBrowser@tHelpWinMgr_SFC@@QAEXHPBUtRect@@@Z	add		none
 0x004c56b9	function	fn_004c56b9	tHelpWinMgr_SFC::tMyBrowser	?vfunction9@tMyBrowser@tHelpWinMgr_SFC@@UAEXFFFF@Z	claim		none
@@ -5602,8 +5602,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c578b	thunk	fn_004c578b					none
 0x004c5790	function	tHelpWinMgr_SFC::tFrame::~tFrame	tHelpWinMgr_SFC::tFrame				rtti
 0x004c57d4	function	fn_004c57d4	tHelpWinMgr_SFC::tFrame				vtable
-0x004c5960	function	fn_004c5960					none
-0x004c59ab	function	fn_004c59ab					none
+0x004c5960	function	fn_004c5960		?fn_004c5960@@YAXPAVtSurface@@PBUtRect@@H1@Z	claim		none
+0x004c59ab	function	fn_004c59ab		?fn_004c59ab@@YAXPAVtSurface@@PBUtRect@@H1@Z	claim		none
 0x004c59f9	function	fn_004c59f9	tHelpWinMgr_SFC::tFrame	?vfunction34@tFrame@tHelpWinMgr_SFC@@UAE?AUtRect@@U3@@Z	claim		none
 0x004c5ad6	function	fn_004c5ad6	tHelpWinMgr_SFC::tFrame	?fn_004c5ad6@tFrame@tHelpWinMgr_SFC@@QAEXPBUtRect@@@Z	claim		none
 0x004c5af7	function	fn_004c5af7	tHelpWinMgr_SFC::tFrame	?fn_004c5af7@tFrame@tHelpWinMgr_SFC@@QAEXHHH@Z	claim		none
@@ -5798,12 +5798,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c9a98	function	fn_004c9a98	tA3WpPnlBtn	?vfunction51@tA3WpPnlBtn@@UAEXH@Z	claim		none
 0x004c9aa4	function	fn_004c9aa4	tA3WpPnlBtn				vtable
 0x004c9b48	function	fn_004c9b48	tA3WpPnlBtn	?vfunction43@tA3WpPnlBtn@@UAEXH@Z	claim		none
-0x004c9b6b	function	fn_004c9b6b					none
+0x004c9b6b	function	fn_004c9b6b		?fn_004c9b6b@@YAPAVfn_004c9b6b_object@@XZ	claim		none
 0x004c9bb6	function	fn_004c9bb6	tMouseOverBtn				vtable
 0x004c9bf9	function	fn_004c9bf9	tMouseOverBtn	?vfunction31@tMouseOverBtn@@UAE_NPAUc_tListBox_Base_Event@@@Z	claim		none
 0x004c9c86	function	fn_004c9c86					none
-0x004c9cd1	function	tMouseOverBtn::scalar_deleting_destructor	tMouseOverBtn				rtti
-0x004c9ced	function	tMouseOverBtn::~tMouseOverBtn	tMouseOverBtn				rtti
+0x004c9cd1	function	tMouseOverBtn::scalar_deleting_destructor	tMouseOverBtn	??_GtMouseOverBtn@@UAEPAXI@Z	claim		rtti
+0x004c9ced	function	tMouseOverBtn::~tMouseOverBtn	tMouseOverBtn	??1tMouseOverBtn@@UAE@XZ	claim		claim
 0x004c9d02	function	fn_004c9d02		?fn_004c9d02@@YAPAVtFlashWeaponButton@@XZ	claim		none
 0x004c9d37	function	tFlashWeaponButton::tFlashWeaponButton	tFlashWeaponButton	??0tFlashWeaponButton@@QAE@XZ	add		rtti
 0x004c9d80	function	tFlashWeaponButton::scalar_deleting_destructor	tFlashWeaponButton				rtti
@@ -5850,7 +5850,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ca810	function	fn_004ca810	tCloakButton	?vfunction8@tCloakButton@@UAEXPBUtRect@@@Z	claim		none
 0x004ca839	function	fn_004ca839	tCloakButton	?vfunction30@tCloakButton@@UAEXXZ	claim		none
 0x004ca899	function	fn_004ca899	tCloakButton	?vfunction43@tCloakButton@@UAEXUtPoint@@@Z	claim		none
-0x004ca902	function	fn_004ca902					none
+0x004ca902	function	fn_004ca902		?fn_004ca902@@YAPAVtVisObject@@XZ	claim		none
 0x004ca947	function	fn_004ca947	tQuickTipRectangle				vtable
 0x004ca98d	function	tQuickTipRectangle::scalar_deleting_destructor	tQuickTipRectangle				rtti
 0x004ca9a9	function	tQuickTipRectangle::~tQuickTipRectangle	tQuickTipRectangle	??1tQuickTipRectangle@@UAE@XZ	claim		claim
@@ -5862,8 +5862,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004caac9	function	fn_004caac9	tSFCFireButton	?vfunction48@tSFCFireButton@@UAEX_N@Z	claim		none
 0x004caad6	function	fn_004caad6	tSFCFireButton	?vfunction49@tSFCFireButton@@UAEX_N@Z	claim		none
 0x004caae7	function	fn_004caae7	tSFCFireButton	?vfunction50@tSFCFireButton@@UAE_NXZ	claim		none
-0x004caafd	function	tSFCFireButton::scalar_deleting_destructor	tSFCFireButton				rtti
-0x004cab19	function	tSFCFireButton::~tSFCFireButton	tSFCFireButton				rtti
+0x004caafd	function	tSFCFireButton::scalar_deleting_destructor	tSFCFireButton	??_GtSFCFireButton@@UAEPAXI@Z	claim		rtti
+0x004cab19	function	tSFCFireButton::~tSFCFireButton	tSFCFireButton	??1tSFCFireButton@@UAE@XZ	claim		claim
 0x004cab61	function	fn_004cab61					none
 0x004cacaf	function	fn_004cacaf	tVarImageBtn				vtable
 0x004cacba	function	fn_004cacba	tMultiStateSel				vtable
@@ -7243,7 +7243,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f1d6c	function	tFx_ESGImpact::tFx_ESGImpact	tFx_ESGImpact				rtti
 0x004f1da2	function	fn_004f1da2	tFx_ESGImpact				vtable
 0x004f1e81	function	fn_004f1e81	tFx_ESGImpact				vtable
-0x004f22ea	function	fn_004f22ea					none
+0x004f22ea	function	fn_004f22ea		?fn_004f22ea@@YAPAVfn_004f22ea_object@@M@Z	claim		none
 0x004f242a	function	tFx_ESGLance::tFx_ESGLance	tFx_ESGLance	??0tFx_ESGLance@@QAE@XZ	claim		claim
 0x004f248a	function	fn_004f248a					none
 0x004f24df	function	fn_004f24df	tFx_ESGLance	?fn_004f24df@tFx_ESGLance@@QAEMM@Z	claim		none
@@ -7457,7 +7457,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004fe32b	function	fn_004fe32b	tFx_MineBlast				vtable
 0x004fe33e	function	fn_004fe33e	tFx_MineBlast				vtable
 0x004fe513	function	fn_004fe513	tFx_MineBlast				vtable
-0x004fe786	function	fn_004fe786		?fn_004fe786@@YAPAVtFx_MineBlast@@M@Z	add		none
+0x004fe786	function	fn_004fe786		?fn_004fe786@@YAPAVtFx_MineBlast@@M@Z	claim		none
 0x004fe832	function	fn_004fe832					none
 0x004fe846	function	fn_004fe846					none
 0x004fe85a	function	fn_004fe85a					none
@@ -7664,11 +7664,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00507903	function	fn_00507903		?fn_00507903@@YAXXZ	claim		none
 0x0050790b	function	fn_0050790b					none
 0x00507917	function	tFx_Transporter::tFx_Transporter	tFx_Transporter				rtti
-0x00507a26	function	fn_00507a26	tFx_Transporter				vtable
-0x00507aea	function	fn_00507aea	tFx_Transporter				vtable
-0x00507f5d	function	fn_00507f5d					none
-0x00507fab	function	fn_00507fab	tFx_Transporter				vtable
-0x00508076	function	fn_00508076					none
+0x00507a26	function	fn_00507a26	tFx_Transporter	?vfunction12@tFx_Transporter@@UAEXABUtPoint3@@0M@Z	claim		none
+0x00507aea	function	fn_00507aea	tFx_Transporter	?vfunction16@tFx_Transporter@@UAEXPAVtView3D@@H@Z	claim		none
+0x00507f5d	function	fn_00507f5d		?fn_00507f5d@@YA?AUtPoint3@@U1@@Z	claim		none
+0x00507fab	function	fn_00507fab	tFx_Transporter	?vfunction2@tFx_Transporter@@UAEXPAX@Z	claim		none
+0x00508076	function	fn_00508076		?fn_00508076@@YAPAVfn_00508076_object@@M@Z	claim		none
 0x00508115	function	tFx_TRBeam::tFx_TRBeam	tFx_TRBeam	??0tFx_TRBeam@@QAE@XZ	claim		claim
 0x00508131	function	fn_00508131	tFx_ESGLance	?vfunction12@tFx_ESGLance@@UAEXABUtPoint3@@0M@Z	claim		none
 0x0050816e	function	fn_0050816e		?fn_0050816e@tFx_TRBeam@@QAEXPAVtView3D@@@Z	add		none
@@ -7850,8 +7850,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050e3be	function	fn_0050e3be	ParseTabData	?vfunction8@ParseTabData@@UAEDKKPAPAD@Z	claim		none
 0x0050e40a	function	fn_0050e40a	ParseTabData	?vfunction7@ParseTabData@@UAEDKKPAJ@Z	claim		none
 0x0050e456	function	fn_0050e456		?fn_0050e456@ParseTabData@@QAEDK@Z	add		none
-0x0050e4b6	function	ParseTabData::OutlineNode::~OutlineNode	ParseTabData::OutlineNode	??1OutlineNode@ParseTabData@@UAE@XZ	callers		rtti
-0x0050e4e5	function	ParseTabData::OutlineNode::scalar_deleting_destructor	ParseTabData::OutlineNode				rtti
+0x0050e4b6	function	ParseTabData::OutlineNode::~OutlineNode	ParseTabData::OutlineNode	??1OutlineNode@ParseTabData@@UAE@XZ	claim		claim
+0x0050e4e5	function	ParseTabData::OutlineNode::scalar_deleting_destructor	ParseTabData::OutlineNode	??_GOutlineNode@ParseTabData@@UAEPAXI@Z	claim		rtti
 0x0050e501	function	fn_0050e501		?fn_0050e501@fn_0050e501_owner@@QAEXXZ	claim		none
 0x0050e524	function	fn_0050e524		?fn_0050e524@@YGXPAVfn_0050e501_owner@@PAVfn_0050e501_node@@_N@Z	claim		none
 0x0050e577	function	ParseSFCSoundTable::ParseSFCSoundTable	ParseSFCSoundTable	??0ParseSFCSoundTable@@QAE@XZ	claim		claim
@@ -8445,16 +8445,16 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052430e	function	tCommandDestination::tCommandDestination	tCommandDestination	??0tCommandDestination@@QAE@VtObject_00412f08@@_NH@Z	callers		rtti
 0x00524343	function	fn_00524343	tCommandDestination				vtable
 0x0052437a	function	tCommandDestination::tCommandDestination	tCommandDestination				rtti
-0x005243bf	function	tCommandDisengage::tCommandDisengage	tCommandDisengage	??0tCommandDisengage@@QAE@HH@Z	callers		rtti
-0x005243e0	function	fn_005243e0	tCommandDisengage				vtable
+0x005243bf	function	tCommandDisengage::tCommandDisengage	tCommandDisengage	??0tCommandDisengage@@QAE@HH@Z	claim		claim
+0x005243e0	function	fn_005243e0	tCommandDisengage	?vfunction1@tCommandDisengage@@UAEHXZ	claim		none
 0x0052441f	function	tCommandHelmFollowEntity::tCommandHelmFollowEntity	tCommandHelmFollowEntity	??0tCommandHelmFollowEntity@@QAE@HH@Z	claim		claim
 0x00524440	function	fn_00524440	tCommandHelmFollowEntity	?vfunction1@tCommandHelmFollowEntity@@UAEHXZ	claim		none
 0x0052447f	function	tCommandCombatStyleCapture::tCommandCombatStyleCapture	tCommandCombatStyleCapture	??0tCommandCombatStyleCapture@@QAE@H@Z	claim		claim
 0x00524499	function	fn_00524499	tCommandCombatStyleCapture	?vfunction1@tCommandCombatStyleCapture@@UAEHXZ	claim		none
 0x005244cc	function	tCommandCombatStyleKill::tCommandCombatStyleKill	tCommandCombatStyleKill	??0tCommandCombatStyleKill@@QAE@H@Z	claim		claim
 0x005244e6	function	fn_005244e6	tCommandCombatStyleKill	?vfunction1@tCommandCombatStyleKill@@UAEHXZ	claim		none
-0x00524519	function	tCommandClearCurrentOrders::tCommandClearCurrentOrders	tCommandClearCurrentOrders	??0tCommandClearCurrentOrders@@QAE@H@Z	callers		rtti
-0x00524538	function	fn_00524538	tCommandClearCurrentOrders				vtable
+0x00524519	function	tCommandClearCurrentOrders::tCommandClearCurrentOrders	tCommandClearCurrentOrders	??0tCommandClearCurrentOrders@@QAE@H@Z	claim		claim
+0x00524538	function	fn_00524538	tCommandClearCurrentOrders	?vfunction1@tCommandClearCurrentOrders@@UAEHXZ	claim		none
 0x00524577	function	tCommandHelmPatrol::tCommandHelmPatrol	tCommandHelmPatrol	??0tCommandHelmPatrol@@QAE@HHEPBUtPoint3@@@Z	claim		claim
 0x005245d9	function	fn_005245d9	tCommandHelmPatrol	?vfunction1@tCommandHelmPatrol@@UAEHXZ	claim		none
 0x00524613	function	tCommandHelmPatrol::tCommandHelmPatrol	tCommandHelmPatrol	??0tCommandHelmPatrol@@QAE@ABV0@@Z	claim		claim
@@ -9933,7 +9933,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054f444	function	nStoredProcedureArguments::tTurnAnnouncement::scalar_deleting_destructor	nStoredProcedureArguments::tTurnAnnouncement				fid
 0x0054f460	function	nStoredProcedureArguments::tTurnAnnouncement::~tTurnAnnouncement	nStoredProcedureArguments::tTurnAnnouncement				fid
 0x0054f495	function	nStoredProcedureArguments::tTurnAnnouncement::tTurnAnnouncement	nStoredProcedureArguments::tTurnAnnouncement				rtti
-0x0054f4d9	function	fn_0054f4d9					none
+0x0054f4d9	function	fn_0054f4d9		?fn_0054f4d9@fn_0054f4d9_owner@@QAEXXZ	claim		none
 0x0054f551	function	nStoredProcedureArguments::tTurnRequest::tTurnResponse::tTurnResponse	nStoredProcedureArguments::tTurnRequest::tTurnResponse				rtti
 0x0054f58a	function	nStoredProcedureArguments::tTurnRequest::tTurnResponse::scalar_deleting_destructor	nStoredProcedureArguments::tTurnRequest::tTurnResponse				fid
 0x0054f5a6	function	nStoredProcedureArguments::tTurnRequest::tTurnResponse::~tTurnResponse	nStoredProcedureArguments::tTurnRequest::tTurnResponse				fid
@@ -10272,8 +10272,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005556cc	function	nStoredProcedureArguments::tCharacterRequest::tCharacterResponse::tCharacterResponse	nStoredProcedureArguments::tCharacterRequest::tCharacterResponse				rtti
 0x00555708	function	nStoredProcedureArguments::tCharacterRequest::tCharacterResponse::scalar_deleting_destructor	nStoredProcedureArguments::tCharacterRequest::tCharacterResponse				fid
 0x00555724	function	nStoredProcedureArguments::tCharacterRequest::tCharacterResponse::~tCharacterResponse	nStoredProcedureArguments::tCharacterRequest::tCharacterResponse				fid
-0x00555759	function	fn_00555759					none
-0x005557ab	function	fn_005557ab					none
+0x00555759	function	fn_00555759		?fn_00555759@fn_00555759_owner@@QAEXPBVtObject_00543551@@@Z	claim		none
+0x005557ab	function	fn_005557ab		?fn_005557ab@fn_00555759_owner@@QAEXABVtClientCharacter@@@Z	claim		none
 0x005557ba	function	nStoredProcedureArguments::tCharacterRequest::tCharacterRequest	nStoredProcedureArguments::tCharacterRequest				rtti
 0x00555808	function	nStoredProcedureArguments::tCharacterRequest::scalar_deleting_destructor	nStoredProcedureArguments::tCharacterRequest				rtti
 0x00555824	function	nStoredProcedureArguments::tCharacterRequest::~tCharacterRequest	nStoredProcedureArguments::tCharacterRequest	??1tCharacterRequest@nStoredProcedureArguments@@UAE@XZ	callers		rtti
@@ -10703,13 +10703,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055ee52	function	fn_0055ee52		?fn_0055ee52@fn_0055ee52_owner@@QAEHH@Z	claim		none
 0x0055ee63	function	fn_0055ee63					none
 0x0055eec6	function	fn_0055eec6					none
-0x0055f15e	function	fn_0055f15e					none
-0x0055f19d	function	nStoredProcedureArguments::tNotifyEvent::tNotifyEvent	nStoredProcedureArguments::tNotifyEvent	??0tNotifyEvent@nStoredProcedureArguments@@QAE@XZ	callers		rtti
-0x0055f1b1	function	nStoredProcedureArguments::tNotifyEvent::scalar_deleting_destructor	nStoredProcedureArguments::tNotifyEvent				rtti
-0x0055f1cd	function	nStoredProcedureArguments::tNotifyEvent::tNotifyEvent	nStoredProcedureArguments::tNotifyEvent	??0tNotifyEvent@nStoredProcedureArguments@@QAE@JJJ@Z	callers		rtti
-0x0055f1f8	function	nStoredProcedureArguments::tNotifyEvent::~tNotifyEvent	nStoredProcedureArguments::tNotifyEvent	??1tNotifyEvent@nStoredProcedureArguments@@UAE@XZ	callers		rtti
-0x0055f203	function	fn_0055f203	nStoredProcedureArguments::tNotifyEvent				vtable
-0x0055f23c	function	fn_0055f23c	nStoredProcedureArguments::tNotifyEvent				vtable
+0x0055f15e	function	fn_0055f15e		?fn_0055f15e@fn_0055f15e_owner@@QAEAAV1@ABV1@@Z	claim		none
+0x0055f19d	function	nStoredProcedureArguments::tNotifyEvent::tNotifyEvent	nStoredProcedureArguments::tNotifyEvent	??0tNotifyEvent@nStoredProcedureArguments@@QAE@XZ	claim		claim
+0x0055f1b1	function	nStoredProcedureArguments::tNotifyEvent::scalar_deleting_destructor	nStoredProcedureArguments::tNotifyEvent	??_GtNotifyEvent@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
+0x0055f1cd	function	nStoredProcedureArguments::tNotifyEvent::tNotifyEvent	nStoredProcedureArguments::tNotifyEvent	??0tNotifyEvent@nStoredProcedureArguments@@QAE@JJJ@Z	claim		claim
+0x0055f1f8	function	nStoredProcedureArguments::tNotifyEvent::~tNotifyEvent	nStoredProcedureArguments::tNotifyEvent	??1tNotifyEvent@nStoredProcedureArguments@@UAE@XZ	claim		claim
+0x0055f203	function	nStoredProcedureArguments::tNotifyEvent::StreamOut	nStoredProcedureArguments::tNotifyEvent	?StreamOut@tNotifyEvent@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
+0x0055f23c	function	nStoredProcedureArguments::tNotifyEvent::StreamIn	nStoredProcedureArguments::tNotifyEvent	?StreamIn@tNotifyEvent@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x0055f269	function	fn_0055f269	tLogMessage	?fn_0055f269@tCurrentTime@@QAEJXZ	add		vtable
 0x0055f269	folded	fn_0055f269	tEntityMgr	?fn_0055f269@tEntityMgr@@QAEPAVtEntity@@XZ	add		none
 0x0055f269	folded	fn_0055f269	tHexPoint	?fn_0055f269@tHexPoint@@QBEJXZ	add		none
@@ -10975,7 +10975,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005676cd	function	nAsyncDatabaseProcedure::tGetPreparedMission::scalar_deleting_destructor	nAsyncDatabaseProcedure::tGetPreparedMission	??_GtGetPreparedMission@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
 0x005676e9	function	nAsyncDatabaseProcedure::tGetPreparedMission::~tGetPreparedMission	nAsyncDatabaseProcedure::tGetPreparedMission	??1tGetPreparedMission@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
 0x005676f4	function	fn_005676f4	nAsyncDatabaseProcedure::tGetPreparedMission	?fn_005676f4@tGetPreparedMission@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	claim		none
-0x0056789b	function	fn_0056789b		??1?$vector@VtPreparedMissions@@V?$allocator@VtPreparedMissions@@@std@@@std@@QAE@XZ	callers		none
+0x0056789b	function	fn_0056789b		??1?$vector@VtPreparedMissions@@V?$allocator@VtPreparedMissions@@@std@@@std@@QAE@XZ	claim		none
 0x005678f4	function	nAsyncDatabaseProcedure::tKillPreparedMission::tKillPreparedMission	nAsyncDatabaseProcedure::tKillPreparedMission	??0tKillPreparedMission@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	claim		claim
 0x00567987	function	nAsyncDatabaseProcedure::tKillPreparedMission::scalar_deleting_destructor	nAsyncDatabaseProcedure::tKillPreparedMission	??_GtKillPreparedMission@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
 0x005679a3	function	nAsyncDatabaseProcedure::tKillPreparedMission::~tKillPreparedMission	nAsyncDatabaseProcedure::tKillPreparedMission	??1tKillPreparedMission@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
@@ -11014,7 +11014,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0056906b	function	nAsyncDatabaseProcedure::tStoreShips::scalar_deleting_destructor	nAsyncDatabaseProcedure::tStoreShips	??_GtStoreShips@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
 0x00569087	function	nAsyncDatabaseProcedure::tStoreShips::~tStoreShips	nAsyncDatabaseProcedure::tStoreShips	??1tStoreShips@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
 0x005690e4	function	fn_005690e4					none
-0x005692ff	function	fn_005692ff					none
+0x005692ff	function	fn_005692ff	nAsyncDatabaseProcedure::tStoreShips	?fn_005692ff@tStoreShips@nAsyncDatabaseProcedure@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x00569356	function	fn_00569356	nAsyncDatabaseProcedure::tStoreShips	?vfunction5@tStoreShips@nAsyncDatabaseProcedure@@UAEXXZ	claim		none
 0x005693f4	function	fn_005693f4					none
 0x005694e8	function	nAsyncDatabaseProcedure::tTradeInShip::scalar_deleting_destructor	nAsyncDatabaseProcedure::tTradeInShip				rtti
@@ -11293,7 +11293,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0057444c	function	nAsyncDatabaseProcedure::tAsyncDatabase::tAsyncDatabase	nAsyncDatabaseProcedure::tAsyncDatabase	??0tAsyncDatabase@nAsyncDatabaseProcedure@@QAE@XZ	claim		claim
 0x00574455	function	nAsyncDatabaseProcedure::tAsyncDatabase::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAsyncDatabase	??_GtAsyncDatabase@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
 0x00574471	function	nAsyncDatabaseProcedure::tAsyncDatabase::~tAsyncDatabase	nAsyncDatabaseProcedure::tAsyncDatabase	??1tAsyncDatabase@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
-0x00574499	function	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure::tAsyncDatabaseProcedure	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure	??0tAsyncDatabaseProcedure@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	callers		rtti
+0x00574499	function	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure::tAsyncDatabaseProcedure	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure	??0tAsyncDatabaseProcedure@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	claim		claim
 0x005744fc	function	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure::scalar_deleting_destructor	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure	??_GtAsyncDatabaseProcedure@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
 0x00574518	function	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure::~tAsyncDatabaseProcedure	nAsyncDatabaseProcedure::tAsyncDatabaseProcedure	??1tAsyncDatabaseProcedure@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
 0x00574544	function	tDataBaseHandler::tDataBaseHandler	tDataBaseHandler	??0tDataBaseHandler@@QAE@XZ	claim		claim
@@ -12510,7 +12510,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a7eb9	function	fn_005a7eb9		?fn_005a7eb9@fn_005a7e55_owner@@QAEXPAPAVtAsyncEconomyProcedure_tTurnBreak@nAsyncEconomyProcedures@@@Z	claim		none
 0x005a7f20	function	fn_005a7f20		?fn_005a7f20@fn_005a7e55_owner@@QAEXPAPAVtGetAuctionShips@nAsyncEconomyProcedures@@@Z	claim		none
 0x005a7f87	function	fn_005a7f87		?fn_005a7f87@fn_005a7e55_owner@@QAEXPAPAVtAsyncEconomyProcedure_tBidRequest@nAsyncEconomyProcedures@@@Z	claim		none
-0x005a7fee	function	fn_005a7fee		?fn_005a7fee@tEconomyRelayS@@QAEJJ@Z	add		none
+0x005a7fee	function	fn_005a7fee	tEconomyRelayS	?fn_005a7fee@tEconomyRelayS@@QAEJJ@Z	claim		none
 0x005a8000	function	fn_005a8000		?fn_005a8000@tEconomyRelayS@@QAEJXZ	add		none
 0x005a8004	function	fn_005a8004		?fn_005a8004@tEconomyRelayS@@QAEJXZ	add		none
 0x005a8027	function	fn_005a8027		?fn_005a8027@fn_005a8027_owner@@QAEHXZ	claim		none
@@ -12938,7 +12938,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b89d8	function	fn_005b89d8					none
 0x005b8a41	function	fn_005b8a41					none
 0x005b8bb0	function	fn_005b8bb0					none
-0x005b8e01	function	fn_005b8e01					none
+0x005b8e01	function	fn_005b8e01	tMapCtlrS	?fn_005b8e01@tMapCtlrS@@QAEXAAVfn_005430ad_owner@@@Z	claim		none
 0x005b8f68	function	fn_005b8f68					none
 0x005b90b4	function	fn_005b90b4					none
 0x005b919c	function	fn_005b919c					none
@@ -13461,7 +13461,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cbabd	function	fn_005cbabd					none
 0x005cbb0c	function	fn_005cbb0c					none
 0x005cbb5b	function	fn_005cbb5b					none
-0x005cbbaa	function	fn_005cbbaa					none
+0x005cbbaa	function	fn_005cbbaa		?fn_005cbbaa@tNotifierAgent@@QAEXABVtID@nDatabase@@@Z	callers		none
 0x005cbbf9	function	fn_005cbbf9					none
 0x005cbc48	function	fn_005cbc48					none
 0x005cbc97	function	fn_005cbc97					none
@@ -13502,7 +13502,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005cc90b	function	tNotifyCtrlS::scalar_deleting_destructor	tNotifyCtrlS	??_GtNotifyCtrlS@@UAEPAXI@Z	claim		rtti
 0x005cc927	function	tNotifyCtrlS::~tNotifyCtrlS	tNotifyCtrlS	??1tNotifyCtrlS@@UAE@XZ	claim		claim
 0x005cc942	function	fn_005cc942					none
-0x005ccab3	function	fn_005ccab3					none
+0x005ccab3	function	fn_005ccab3		??1fn_005ccab3_entry@@QAE@XZ	claim		none
 0x005ccaf2	function	fn_005ccaf2					none
 0x005ccc03	function	fn_005ccc03					none
 0x005ccd56	thunk	fn_005ccd56					none
@@ -13620,7 +13620,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005d0314	function	fn_005d0314					none
 0x005d037d	function	fn_005d037d					none
 0x005d03d2	function	fn_005d03d2					none
-0x005d0426	function	fn_005d0426					none
+0x005d0426	function	fn_005d0426		??0fn_005d0426_owner@@QAE@XZ	claim		none
 0x005d047a	function	tSecurityRelayS::scalar_deleting_destructor	tSecurityRelayS	??_GtSecurityRelayS@@UAEPAXI@Z	claim		rtti
 0x005d0496	function	tSecurityRelayS::~tSecurityRelayS	tSecurityRelayS	??1tSecurityRelayS@@UAE@XZ	claim		claim
 0x005d0500	function	fn_005d0500	tSecurityRelayS				vtable
@@ -14909,15 +14909,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f4ff2	function	tMetaClientSupplyDockPanel::scalar_deleting_destructor	tMetaClientSupplyDockPanel				rtti
 0x005f500e	function	tMetaClientSupplyDockPanel::~tMetaClientSupplyDockPanel	tMetaClientSupplyDockPanel				rtti
 0x005f5155	function	fn_005f5155	tMetaClientSupplyDockPanel				vtable
-0x005f5222	function	fn_005f5222	tMetaClientSupplyDockPanel				vtable
+0x005f5222	function	tMetaClientSupplyDockPanel::fn_slot4	tMetaClientSupplyDockPanel	?fn_slot4@tMetaClientSupplyDockPanel@@UAEXXZ	claim		claim
 0x005f52fb	function	fn_005f52fb		?fn_005f52fb@@YAPAUfn_0060810e_entry@@XZ	claim		none
 0x005f5316	function	fn_005f5316		?fn_005f5316@@YAHXZ	claim		none
-0x005f5336	function	fn_005f5336					none
-0x005f539a	function	fn_005f539a					none
-0x005f53fe	function	fn_005f53fe					none
-0x005f5462	function	fn_005f5462					none
+0x005f5336	function	fn_005f5336		?fn_005f5336@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	callers		none
+0x005f539a	function	fn_005f539a		?fn_005f539a@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	callers		none
+0x005f53fe	function	fn_005f53fe		?fn_005f53fe@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	callers		none
+0x005f5462	function	fn_005f5462		?fn_005f5462@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	callers		none
 0x005f54c6	function	fn_005f54c6	tMetaClientSupplyDockPanel				vtable
-0x005f5594	function	fn_005f5594	tMetaClientSupplyDockPanel				vtable
+0x005f5594	function	tMetaClientSupplyDockPanel::fn_slot19	tMetaClientSupplyDockPanel	?fn_slot19@tMetaClientSupplyDockPanel@@UAEXXZ	claim		claim
 0x005f55f4	function	fn_005f55f4	tMetaClientSupplyDockPanel				vtable
 0x005f5848	function	fn_005f5848	tMetaClientSupplyDockPanel				vtable
 0x005f58f4	function	fn_005f58f4					none
@@ -15287,10 +15287,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00600a82	function	fn_00600a82					none
 0x00600a91	function	fn_00600a91					none
 0x00600ab8	function	fn_00600ab8		?fn_00600ab8@@YGPAVfn_00600b4a_class@@HHH@Z	add		none
-0x00600b2e	function	tMessageDialogGlobal::scalar_deleting_destructor	tMessageDialogGlobal				rtti
+0x00600b2e	function	tMessageDialogGlobal::scalar_deleting_destructor	tMessageDialogGlobal	??_GtMessageDialogGlobal@@UAEPAXI@Z	claim		rtti
 0x00600b4a	function	fn_00600b4a					none
 0x00600bd5	thunk	fn_00600bd5					none
-0x00600bda	function	tMessageDialogGlobal::~tMessageDialogGlobal	tMessageDialogGlobal				rtti
+0x00600bda	function	tMessageDialogGlobal::~tMessageDialogGlobal	tMessageDialogGlobal	??1tMessageDialogGlobal@@UAE@XZ	claim		claim
 0x00600be5	function	fn_00600be5		?fn_00600be5@fn_00600be5_holder@@QAEAAU1@AAU1@@Z	claim		none
 0x00600c26	function	fn_00600c26		??1fn_00600be5_holder@@QAE@XZ	claim		none
 0x00600c7c	function	fn_00600c7c					none
@@ -15532,7 +15532,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006076f0	function	fn_006076f0	tCompassRose				vtable
 0x006076f6	function	fn_006076f6					none
 0x006078f5	function	fn_006078f5		?fn_006078f5@@YIIPBE@Z	claim		none
-0x00607906	function	fn_00607906		?fn_00607906@@YAHHHH@Z	callers		none
+0x00607906	function	fn_00607906		?fn_00607906@@YAHHHH@Z	claim		none
 0x00607b42	function	fn_00607b42					none
 0x00607b75	function	fn_00607b75					none
 0x00607b98	function	fn_00607b98					none
@@ -16339,9 +16339,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00627f50	function	tZipInfoMgr::tZipInfoMgr	tZipInfoMgr	??0tZipInfoMgr@@QAE@XZ	claim		claim
 0x00627f60	function	tZipInfoMgr::mDone	tZipInfoMgr	?mDone@tZipInfoMgr@@QAEXXZ	claim		claim
 0x00627fa0	function	tZipInfoMgr::mInit	tZipInfoMgr	?mInit@tZipInfoMgr@@QAEEPBD@Z	claim		claim
-0x00628480	function	fn_00628480					none
+0x00628480	function	fn_00628480		?fn_00628480@@YAHPAPBE0@Z	claim		none
 0x006284c0	function	tZipInfoMgr::mFindEntry	tZipInfoMgr	?mFindEntry@tZipInfoMgr@@QBEPBVtZipEntry@1@PBD@Z	mangled		mangled
-0x00628540	function	fn_00628540					none
+0x00628540	function	fn_00628540		?fn_00628540@@YAHPBDPAPBD@Z	claim		none
 0x00628590	function	tBasicFileZipNamespace::tBasicFileZip::scalar_deleting_destructor	tBasicFileZipNamespace::tBasicFileZip				rtti
 0x006285b0	function	tBasicSoundFileZip::~tBasicSoundFileZip	tBasicSoundFileZip	??1tBasicSoundFileZip@@MAE@XZ	mangled		mangled
 0x00628610	function	tBasicFileZipNamespace::tBasicFileZip::mOpenForRead	tBasicFileZipNamespace::tBasicFileZip	?mOpenForRead@tBasicFileZip@tBasicFileZipNamespace@@UAEEPBD@Z	claim		claim
@@ -16564,8 +16564,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00635110	function	twPath::twPath	twPath	??0twPath@@QAE@ABVtString@@VtDir@@@Z	mangled		mangled
 0x006351e0	function	tgPath::tgPath	tgPath	??0tgPath@@QAE@ABVtString@@VtDir@@@Z	mangled		mangled
 0x00635290	function	tQueue<twIORequest>::tQueue<twIORequest>_Constructor_or_Destructor	tQueue<twIORequest>				sdk
-0x006352c0	function	twIORequest::twIORequest	twIORequest	??0twIORequest@@QAE@W4twIORequestType@@VtPath@@PAXKKPAVtPathCallback@@@Z	mangled		mangled
-0x00635310	function	twQueueName::twQueueName	twQueueName	??0twQueueName@@QAE@ABV0@@Z	mangled		mangled
+0x006352c0	function	twIORequest::twIORequest	twIORequest	??0twIORequest@@QAE@W4twIORequestType@@VtPath@@PAXKKPAVtPathCallback@@@Z	claim		claim
+0x00635310	function	twQueueName::twQueueName	twQueueName	??0twQueueName@@QAE@ABV0@@Z	claim		claim
 0x00635360	function	std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::operator[]	std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>	??A?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@std@@QAEAAPAVtwIORequestQueue@@ABVtwQueueName@@@Z	mangled		mangled
 0x006353f0	function	fn_006353f0					none
 0x006354c0	function	tFileSystemCookieManager<twVolume,twDir,twPath>::mMake	tFileSystemCookieManager<twVolume,twDir,twPath>	?mMake@?$tFileSystemCookieManager@VtwVolume@@VtwDir@@VtwPath@@@@QAE?AVtVolume@@AAVtwVolume@@@Z	mangled		mangled
@@ -17758,7 +17758,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0067acf0	function	tVisGroupAsset::tVisGroupAsset	tVisGroupAsset				rtti
 0x0067add0	function	tVisGroupAsset::~tVisGroupAsset	tVisGroupAsset				rtti
 0x0067aef0	function	tVisGroupAsset::scalar_deleting_destructor	tVisGroupAsset				rtti
-0x0067b0b0	function	fn_0067b0b0					none
+0x0067b0b0	function	fn_0067b0b0		?fn_0067b0b0@fn_0067b0b0_owner@@QAEAAV1@AAK@Z	claim		none
 0x0067b0f0	function	fn_0067b0f0	tGroupCell				vtable
 0x0067b1e0	function	fn_0067b1e0	tGroupCell				vtable
 0x0067b2b0	function	fn_0067b2b0	tVisGroupAsset	?vfunction5@tVisGroupAsset@@UAEAAVtStream@@AAV2@@Z	claim		none
@@ -17902,9 +17902,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00680650	function	fn_00680650					none
 0x00680710	function	tNotifiee::~tNotifiee	tNotifiee				rtti
 0x00681951	function	fn_00681951					none
-0x00681aa0	function	fn_00681aa0					none
+0x00681aa0	function	fn_00681aa0	tInterpreter	?fn_00681aa0@tInterpreter@@QAEEHPAVtString@@0@Z	claim		none
 0x00681c20	function	fn_00681c20					none
-0x00681d60	function	fn_00681d60					none
+0x00681d60	function	fn_00681d60	tInterpreter	?fn_00681d60@tInterpreter@@QAEXH@Z	claim		none
 0x00681fa0	function	fn_00681fa0					none
 0x00682296	function	fn_00682296					none
 0x006822c0	function	fn_006822c0					none
@@ -20916,7 +20916,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00716880	function	fn_00716880	nSwitch::tRequestWithResponse	?vfunction6@tRequestWithResponse@nSwitch@@UAEXAAVtResponse@2@@Z	claim		none
 0x007168b0	function	fn_007168b0	nSwitch::tRequestWithResponse	?vfunction5@tRequestWithResponse@nSwitch@@UAEXAAVtResponse@2@@Z	claim		none
 0x007168e0	function	std::numpunct<char>::do_decimal_point	std::numpunct<char>	?do_decimal_point@?$numpunct@D@std@@MBEDXZ	mangled		mangled
-0x007168f0	function	fn_007168f0	nSwitch::tRequestWithResponse				vtable
+0x007168f0	function	fn_007168f0	nSwitch::tRequestWithResponse	?vfunction8@tRequestWithResponse@nSwitch@@UAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@XZ	claim		none
 0x00716950	function	tString::mStrLen	tString	?mStrLen@tString@@QBEHXZ	callers		sdk
 0x007169a0	function	fn_007169a0					none
 0x007169b0	function	fn_007169b0		?fn_007169b0@@YAXXZ	claim		none
@@ -20996,9 +20996,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0071aee4	function	fn_0071aee4					none
 0x0071aeea	function	fn_0071aeea					none
 0x0071af70	function	nException::tBaseException::tBaseException	nException::tBaseException				mangled
-0x0071afa0	function	fn_0071afa0					none
-0x0071b150	function	fn_0071b150					none
-0x0071b2e0	function	fn_0071b2e0					none
+0x0071afa0	function	fn_0071afa0	nSwitch::tAsyncDataHandler::tImpl	?fn_0071afa0@tImpl@tAsyncDataHandler@nSwitch@@QAEXPAVtObject_007197c0@3@@Z	claim		none
+0x0071b150	function	fn_0071b150	nSwitch::tAsyncDataHandler::tImpl	?fn_0071b150@tImpl@tAsyncDataHandler@nSwitch@@QAEFKV?$tConstSmartPtr@VtRefCount@@@@@Z	claim		none
+0x0071b2e0	function	fn_0071b2e0	nSwitch::tAsyncDataHandler::tImpl	?fn_0071b2e0@tImpl@tAsyncDataHandler@nSwitch@@QAEPAVtObject_007197c0@3@F@Z	claim		none
 0x0071b4b0	function	fn_0071b4b0	nSwitch::tAsyncDataHandler::tImpl				vtable
 0x0071b530	function	nSwitch::tAsyncDataHandler::tAsyncDataHandler	nSwitch::tAsyncDataHandler				rtti
 0x0071b5a0	function	nSwitch::tAsyncDataHandler::scalar_deleting_destructor	nSwitch::tAsyncDataHandler				rtti
