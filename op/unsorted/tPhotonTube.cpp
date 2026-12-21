@@ -224,6 +224,56 @@ float tPhotonTube::vfunction120(unsigned char param_1)
 }
 
 // MATCH-ONLY: 0x004e6aff spells the mode-3 branch polarity to preserve VC6's jump layout.
+
+// FUNCTION: STARFLEETOP 0x004e69e4
+int tPhotonTube::vfunction136(char param_1)
+{
+	bool fired = false;
+	int result;
+	int count = 0;
+	while ((result = fn_004d87e3(0)) == 0x200)
+	{
+		if (field_3c < field_38 || vfunction106() <= 0)
+		{
+			result = 8;
+			break;
+		}
+		if (field_ec == -1 || vfunction140() == 5)
+		{
+			result = 0x40;
+			break;
+		}
+		if (!vfunction132(0))
+		{
+			result = 4;
+			break;
+		}
+		if (!vfunction64())
+		{
+			result = 0x20;
+			break;
+		}
+		int status = vfunction133();
+		if (status != 0)
+		{
+			result = (status >= 0) + 1;
+			break;
+		}
+		float value = fn_004d786e();
+		vfunction103();
+		fn_004e6dc6(value);
+		fired = true;
+		vfunction65(field_fc);
+		vfunction147();
+		++count;
+		if (!param_1 || count >= 5)
+			break;
+	}
+	if (fired)
+		result = 0;
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x004e6aff
 void tPhotonTube::vfunction65(char param_1)
 {
