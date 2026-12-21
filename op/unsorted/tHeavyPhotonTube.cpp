@@ -128,6 +128,29 @@ float tHeavyPhotonTube::vfunction118(unsigned char param_1)
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004e02aa
+void tHeavyPhotonTube::vfunction148()
+{
+	field_148.fn_0050bfaa();
+	field_148.fn_004d6fd4();
+	if (field_f8 == 17)
+	{
+		unsigned char mode = field_fc;
+		switch (mode)
+		{
+		case 0:
+			field_148.fn_004d6f22(&g_008567c8, 7);
+			break;
+		case 1:
+			field_148.fn_004d6f22(&g_008567c8, 7);
+			break;
+		case 3:
+			field_148.fn_004d6f22(&g_008567c8, 7);
+			break;
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004e02ef
 float tHeavyPhotonTube::vfunction119()
 {

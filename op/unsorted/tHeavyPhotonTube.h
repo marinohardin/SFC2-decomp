@@ -11,6 +11,7 @@
 class tHeavyPhotonTube : public tBaseWeapon
 {
 public:
+	virtual void vfunction148();
 	// 0x004dffc4: (owner, a four-integer value), as tPlasmaLauncher's.
 	tHeavyPhotonTube(int param_1, fn_004e1e99_arg* param_2);
 
