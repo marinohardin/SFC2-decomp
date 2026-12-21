@@ -12,6 +12,18 @@ unsigned tHellbore::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags,
 extern const float g_00797558;
 extern const float g_00798018;
 
+// FUNCTION: STARFLEETOP 0x004e0b10
+void tHellbore::vfunction124(int param_1)
+{
+	float rest = (4 - param_1) * field_d4;
+	field_e8 = param_1;
+	if (field_fc == 0)
+		vfunction71((float)(param_1 * 2.5));
+	else
+		vfunction71((float)(param_1 * 4.5));
+	field_34 = rest;
+}
+
 // FUNCTION: STARFLEETOP 0x004e0b67
 float tHellbore::vfunction142(char param_1, unsigned char param_2)
 {
