@@ -121,3 +121,17 @@ void fn_005a7e55_owner::fn_005a7f87( nAsyncEconomyProcedures::tAsyncEconomyProce
 	tOptex::tGuard guard( &fAccess );
 	*out = new nAsyncEconomyProcedures::tAsyncEconomyProcedure_tBidRequest( this );
 }
+
+#include "Meta/Servers/Economy/AsyncEconomyProcedures/tEconomyRelayS.h"
+
+// HYPOTHESIS: steps a counter and wraps it to the value fn_005a8000 gives (-1) once it reaches 16.
+// FUNCTION: STARFLEETOP 0x005a7fee
+int32 tEconomyRelayS::fn_005a7fee( int32 param_1 )
+{
+	int32 next = param_1 + 1;
+	if ( next >= 16 )
+	{
+		next = fn_005a8000();
+	}
+	return next;
+}
