@@ -35,6 +35,16 @@ extern float g_007961a8;
 extern float g_007959c8;
 extern float g_007977c0;
 
+// FUNCTION: STARFLEETOP 0x004df7d1
+void tHeavyDisruptorTube::vfunction124(int param_1)
+{
+	float& level = field_d4;
+	float rest = (4 - param_1) * level;
+	field_e8 = param_1;
+	vfunction71((float)(level * 1.0f) * param_1);
+	field_34 = rest;
+}
+
 // FUNCTION: STARFLEETOP 0x004df817
 void tHeavyDisruptorTube::vfunction65(char param_1)
 {
