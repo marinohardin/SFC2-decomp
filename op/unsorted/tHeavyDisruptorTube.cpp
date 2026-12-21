@@ -12,6 +12,17 @@ unsigned tHeavyDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &s, unsign
 // The original loads the separate 20.0f constant at 0x007a7560.
 extern const float g_007a7560;
 
+// HYPOTHESIS: table consumed by the object at offset 0x148.
+extern unsigned char g_00856684[];
+
+// FUNCTION: STARFLEETOP 0x004df7a5
+void tHeavyDisruptorTube::vfunction148()
+{
+	field_148.fn_0050bfaa();
+	field_148.fn_004d6fd4();
+	field_148.fn_004d6f22(g_00856684, 9);
+}
+
 // FUNCTION: STARFLEETOP 0x004df7ca
 float tHeavyDisruptorTube::vfunction119()
 {
