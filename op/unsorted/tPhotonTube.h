@@ -12,6 +12,10 @@
 class tPhotonTube : public tBaseWeapon
 {
 public:
+	virtual int vfunction136(char param_1);
+	// HYPOTHESIS: called on this with the float returned by fn_004d786e.
+	void fn_004e6dc6(float param_1);
+	virtual void vfunction148();
 	// 0x004e65ea: (owner, a four-integer value), as tPlasmaLauncher's.
 	tPhotonTube(int param_1, fn_004e1e99_arg* param_2);
 

@@ -11,6 +11,12 @@
 class tMaulerBeam : public tBaseWeapon
 {
 public:
+	virtual void vfunction39(float param_1);
+	virtual bool vfunction134();
+	// HYPOTHESIS: called on this with no arguments and a floating-point result.
+	float fn_004e171a();
+	virtual int vfunction133();
+	virtual void vfunction148();
 	// 0x004e1591: (owner, a four-integer value), as tPlasmaLauncher's.
 	tMaulerBeam(int param_1, fn_004e1e99_arg* param_2);
 
@@ -27,7 +33,7 @@ public:
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x470 - 0x14c];
 	float field_470;
-	char pad474[0x478 - 0x474];
+	int field_474;
 };
 
 typedef char tMaulerBeam_size_is_0x478[ sizeof( tMaulerBeam ) == 0x478 ? 1 : -1 ];

@@ -12,6 +12,102 @@ unsigned tPPD::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsi
 // HYPOTHESIS: a byte table of seven entries, indexed by vfunction114's and vfunction116's first argument.
 extern unsigned char g_00857508[];
 
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+extern const float g_00798378;
+extern const float g_007a94ac;
+extern const float g_00857510[];
+
+int __cdecl fn_00453c60(const char* name, int a2, int a3);
+
+// FUNCTION: STARFLEETOP 0x004ea61c
+tPPD::tPPD(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("Plasmatic Pulsar Monkeys");
+	field_f8 = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	vfunction65(0);
+	vfunction124(0);
+	field_18 = fn_00453c60("Disruptor", 39067, 0);
+	vfunction148();
+	field_110 = 16;
+	for (int i = 0; i < 6; ++i)
+	{
+		field_471[i] = 0;
+		field_478[i] = 0.0;
+		flags.field_498[i] = 0;
+		values.field_49c[i] = 0;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004ea775
+int tPPD::vfunction133()
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	if (field_fc == 1)
+	{
+		if (field_f4 >= g_00798378)
+			return 1;
+		if (field_f4 > g_007a94ac)
+			return 0;
+		return -1;
+	}
+	if (field_f4 < g_00857510[0])
+		return -1;
+	if (field_f4 < g_00857510[6])
+		return 0;
+	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x004ea7e3
+float tPPD::vfunction74(float param_1, float param_2)
+{
+	float old0 = field_3c;
+	float old1 = field_dc;
+	float old2 = field_e0;
+	float old3 = field_e4;
+	int count = vfunction106();
+
+	field_3c = field_471[0] ? field_38 : field_3c;
+	if (count > 1)
+		field_dc = field_471[1] ? field_38 : field_dc;
+	if (count > 2)
+		field_e0 = field_471[2] ? field_38 : field_e0;
+	if (count > 3)
+		field_e4 = field_471[3] ? field_38 : field_e4;
+
+	float result = tBaseWeapon::vfunction74(param_1, param_2);
+
+	field_3c = field_471[0] ? old0 : field_3c;
+	if (count > 1)
+		field_dc = field_471[1] ? old1 : field_dc;
+	if (count > 2)
+		field_e0 = field_471[2] ? old2 : field_e0;
+	if (count > 3)
+		field_e4 = field_471[3] ? old3 : field_e4;
+	fn_004eb095();
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x004ea91f
+void tPPD::vfunction124(int param_1)
+{
+	float rest = (4 - param_1) * field_d4;
+	field_e8 = param_1;
+	if (field_fc == 0)
+		vfunction71((float)(param_1 * 2));
+	else if (field_fc == 1)
+		vfunction71((float)(param_1 * 5));
+	else
+		vfunction71((float)param_1);
+	field_34 = rest;
+}
+
 // FUNCTION: STARFLEETOP 0x004ea993
 float tPPD::vfunction114(unsigned char param_1, int param_2, int param_3)
 {
@@ -38,7 +134,6 @@ float tPPD::vfunction118(unsigned char param_1)
 
 // HYPOTHESIS: the table handed to fn_004d6f22 with its entry count; its element type is not
 // known.
-extern const float g_00857510[];
 
 // HYPOTHESIS: the member of the 0x148 object that 0x004d6fd4 is, declared as its unit
 // defines it.
@@ -63,6 +158,55 @@ extern const float g_007a94b0;
 extern const float g_007a94b4;
 
 // MATCH-ONLY: 0x004eab22 keeps modes 2, 1 and 0 in the original VC6 case layout.
+
+// FUNCTION: STARFLEETOP 0x004eaa2a
+int tPPD::vfunction136(char param_1)
+{
+	bool fired = false;
+	int result;
+	int count = 0;
+	while ((result = fn_004d87e3(0)) == 0x200)
+	{
+		if (field_3c < field_38 || vfunction106() <= 0)
+		{
+			result = 8;
+			break;
+		}
+		if (field_ec == -1)
+		{
+			result = 0x40;
+			break;
+		}
+		if (!vfunction132(0))
+		{
+			result = 4;
+			break;
+		}
+		if (!vfunction64())
+		{
+			result = 0x20;
+			break;
+		}
+		int status = vfunction133();
+		if (status != 0)
+		{
+			result = (status >= 0) + 1;
+			break;
+		}
+		fn_004eafa6(fn_004d786e());
+		fired = true;
+		vfunction103();
+		vfunction65(field_fc);
+		vfunction147();
+		++count;
+		if (!param_1 || count >= 5)
+			break;
+	}
+	if (fired)
+		result = 0;
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x004eab22
 void tPPD::vfunction65(char param_1)
 {

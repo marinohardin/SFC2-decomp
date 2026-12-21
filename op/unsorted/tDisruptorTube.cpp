@@ -9,6 +9,27 @@ unsigned tDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aF
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+int __cdecl fn_00453c60(const char* name, int a2, int a3);
+
+extern const float g_007a6798;
+
+// FUNCTION: STARFLEETOP 0x004d9b1e
+tDisruptorTube::tDisruptorTube(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("Pack Fack!");
+	field_471 = 0;
+	field_f8 = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	vfunction65(0);
+	vfunction124(0);
+	field_18 = fn_00453c60("Disruptor", 39067, 0);
+	vfunction148();
+	field_470 = (unsigned char)field_148.fn_004d7099(g_007a6798);
+}
+
 // FUNCTION: STARFLEETOP 0x004d9bf4
 int tDisruptorTube::vfunction146()
 {
@@ -27,6 +48,44 @@ extern unsigned char g_00855e2c[][9];
 extern unsigned char g_00855e64[][9];
 
 extern float g_0079bc20;
+
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+extern const float g_00855e54[];
+extern const float g_00855ea8;
+extern const float g_00855eac;
+
+// FUNCTION: STARFLEETOP 0x004d9bfd
+int tDisruptorTube::vfunction133()
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	if (field_f8 == 27)
+	{
+		if (field_f4 >= g_00855ea8)
+			return 1;
+	}
+	else if (field_fc == 1)
+	{
+		if (field_f4 > g_00855eac)
+			return 1;
+	}
+	else if (field_f4 > g_00855e54[field_f8])
+		return 1;
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004d9c60
+void tDisruptorTube::vfunction124(int param_1)
+{
+	float& level = field_d4;
+	float rest = (4 - param_1) * level;
+	field_e8 = param_1;
+	// MATCH-ONLY: retain the separate load through the level reference.
+	vfunction71(param_1 * (float)(level * 1.0f));
+	field_34 = rest;
+}
 
 // FUNCTION: STARFLEETOP 0x004d9ca6
 float tDisruptorTube::vfunction114(unsigned char param_1, int, int param_3)
@@ -147,6 +206,17 @@ float tDisruptorTube::vfunction118(unsigned char param_1)
 	return 0.0f;
 }
 
+// HYPOTHESIS: table consumed by the object at offset 0x148.
+extern unsigned char g_00855e9c[];
+
+// FUNCTION: STARFLEETOP 0x004da095
+void tDisruptorTube::vfunction148()
+{
+	field_148.fn_0050bfaa();
+	field_148.fn_004d6fd4();
+	field_148.fn_004d6f22(g_00855e9c, 9);
+}
+
 // FUNCTION: STARFLEETOP 0x004da0ba
 float tDisruptorTube::vfunction119()
 {
@@ -174,6 +244,55 @@ float tDisruptorTube::vfunction120(unsigned char param_1)
 		}
 	}
 	return 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x004da0fe
+int tDisruptorTube::vfunction136(char param_1)
+{
+	bool fired = false;
+	int result;
+	int count = 0;
+	while ((result = fn_004d87e3(0)) == 0x200)
+	{
+		if (field_3c < field_38 || vfunction106() <= 0)
+		{
+			result = 8;
+			break;
+		}
+		if (field_ec == -1)
+		{
+			result = 0x40;
+			break;
+		}
+		if (!vfunction132(0))
+		{
+			result = 4;
+			break;
+		}
+		if (!vfunction64())
+		{
+			result = 0x20;
+			break;
+		}
+		int status = vfunction133();
+		if (status != 0)
+		{
+			result = (status >= 0) + 1;
+			break;
+		}
+		float value = fn_004d786e();
+		vfunction103();
+		fn_004da4b6(value);
+		fired = true;
+		vfunction65(field_fc);
+		vfunction147();
+		++count;
+		if (!param_1 || count >= 5)
+			break;
+	}
+	if (fired)
+		result = 0;
+	return result;
 }
 
 // FUNCTION: STARFLEETOP 0x004da20b

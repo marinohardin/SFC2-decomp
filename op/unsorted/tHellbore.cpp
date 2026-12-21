@@ -12,6 +12,37 @@ unsigned tHellbore::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags,
 extern const float g_00797558;
 extern const float g_00798018;
 
+int __cdecl fn_00453c60(const char* name, int a2, int a3);
+
+// FUNCTION: STARFLEETOP 0x004e0a4f
+tHellbore::tHellbore(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("My hand is linked to the trigger!");
+	field_f8 = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	field_3c = 0.0f;
+	vfunction65(0);
+	vfunction124(0);
+	field_18 = fn_00453c60("HellBore", 114450, 0);
+	field_110 = 2;
+	vfunction148();
+}
+
+// FUNCTION: STARFLEETOP 0x004e0b10
+void tHellbore::vfunction124(int param_1)
+{
+	float rest = (4 - param_1) * field_d4;
+	field_e8 = param_1;
+	if (field_fc == 0)
+		vfunction71((float)(param_1 * 2.5));
+	else
+		vfunction71((float)(param_1 * 4.5));
+	field_34 = rest;
+}
+
 // FUNCTION: STARFLEETOP 0x004e0b67
 float tHellbore::vfunction142(char param_1, unsigned char param_2)
 {
@@ -125,6 +156,66 @@ float tHellbore::vfunction118(unsigned char param_1)
 extern const float g_007a7cdc;
 extern const float g_007a7ce0;
 
+// HYPOTHESIS: table consumed by the object at offset 0x148.
+extern unsigned char g_00856890[];
+
+// FUNCTION: STARFLEETOP 0x004e0cef
+void tHellbore::vfunction148()
+{
+	field_148.fn_0050bfaa();
+	field_148.fn_004d6fd4();
+	field_148.fn_004d6f22(g_00856890, 7);
+}
+
+// FUNCTION: STARFLEETOP 0x004e0d14
+int tHellbore::vfunction136(char param_1)
+{
+	bool fired = false;
+	int result;
+	int count = 0;
+	while ((result = fn_004d87e3(0)) == 0x200)
+	{
+		if (!vfunction134())
+		{
+			result = 8;
+			break;
+		}
+		if (field_ec == -1 || vfunction140() == 5)
+		{
+			result = 0x40;
+			break;
+		}
+		if (!vfunction132(0))
+		{
+			result = 4;
+			break;
+		}
+		if (!vfunction64())
+		{
+			result = 0x20;
+			break;
+		}
+		int status = vfunction133();
+		if (status != 0)
+		{
+			result = (status >= 0) + 1;
+			break;
+		}
+		float value = fn_004d786e();
+		vfunction103();
+		fn_004e1098(value);
+		fired = true;
+		vfunction65(field_fc);
+		vfunction147();
+		++count;
+		if (!param_1 || count >= 5)
+			break;
+	}
+	if (fired)
+		result = 0;
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x004e0e24
 void tHellbore::vfunction65(char param_1)
 {
@@ -148,4 +239,25 @@ void tHellbore::vfunction65(char param_1)
 	}
 	vfunction126(multiplier);
 	vfunction124(field_e8);
+}
+
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+extern const float g_007a7530;
+extern const float g_007a7ce4;
+extern const float g_0085689c;
+
+// FUNCTION: STARFLEETOP 0x004e102c
+int tHellbore::vfunction133()
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	if (field_fc == 1)
+		return field_f4 > g_007a7530;
+	if (field_f4 > g_007a7ce4)
+		return 1;
+	if (field_f8 == 22 && field_f4 >= g_0085689c)
+		return 1;
+	return 0;
 }

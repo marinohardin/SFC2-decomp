@@ -11,6 +11,12 @@
 class tDisruptorTube : public tBaseWeapon
 {
 public:
+	virtual int vfunction136(char param_1);
+	// HYPOTHESIS: called on this with the float returned by fn_004d786e.
+	void fn_004da4b6(float param_1);
+	virtual int vfunction133();
+	virtual void vfunction124(int param_1);
+	virtual void vfunction148();
 	// 0x004d9b1e: (owner, a four-integer value), as tPlasmaLauncher's.
 	tDisruptorTube(int param_1, fn_004e1e99_arg* param_2);
 
@@ -39,7 +45,8 @@ public:
 	char pad14c[0x470 - 0x14c];
 	// HYPOTHESIS: exclusive upper bound for vfunction120's argument.
 	unsigned char field_470;
-	char pad471[0x478 - 0x471];
+	char field_471;
+	char pad472[0x478 - 0x472];
 };
 
 typedef char tDisruptorTube_size_is_0x478[ sizeof( tDisruptorTube ) == 0x478 ? 1 : -1 ];

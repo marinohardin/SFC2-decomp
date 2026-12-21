@@ -25,6 +25,24 @@ unsigned tHeavyPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned 
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+int __cdecl fn_00453c60(const char* name, int a2, int a3);
+
+// FUNCTION: STARFLEETOP 0x004dffc4
+tHeavyPhotonTube::tHeavyPhotonTube(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("My Cannons to the right of me!");
+	field_f8 = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	vfunction65(0);
+	field_18 = fn_00453c60("PhotonTube", 46270, 0);
+	vfunction124(0);
+	vfunction148();
+	field_470 = (unsigned char)field_148.fn_004d7099(g_007a77d8);
+}
+
 // FUNCTION: STARFLEETOP 0x004e0094
 void tHeavyPhotonTube::vfunction124(int param_1)
 {
@@ -107,6 +125,28 @@ float tHeavyPhotonTube::vfunction114(unsigned char param_1, int param_2, int par
 }
 
 // MATCH-ONLY: 0x004e0248 shares the leading zero return to preserve VC6's case order.
+
+// FUNCTION: STARFLEETOP 0x004e01e6
+float tHeavyPhotonTube::vfunction116(unsigned char param_1)
+{
+	unsigned char mode;
+	if (field_f8 != 17)
+		goto L_zero;
+	mode = field_fc;
+	switch (mode)
+	{
+	default:
+	L_zero:
+		return 0.0f;
+	case 3:
+		return g_00856770[35 + param_1];
+	case 1:
+		return g_0085679c[35 + param_1];
+	case 0:
+		return g_00856744[35 + param_1];
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004e0248
 float tHeavyPhotonTube::vfunction118(unsigned char param_1)
 {
@@ -125,6 +165,29 @@ float tHeavyPhotonTube::vfunction118(unsigned char param_1)
 		return g_0085679c[param_1];
 	case 0:
 		return g_00856744[param_1];
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004e02aa
+void tHeavyPhotonTube::vfunction148()
+{
+	field_148.fn_0050bfaa();
+	field_148.fn_004d6fd4();
+	if (field_f8 == 17)
+	{
+		unsigned char mode = field_fc;
+		switch (mode)
+		{
+		case 0:
+			field_148.fn_004d6f22(&g_008567c8, 7);
+			break;
+		case 1:
+			field_148.fn_004d6f22(&g_008567c8, 7);
+			break;
+		case 3:
+			field_148.fn_004d6f22(&g_008567c8, 7);
+			break;
+		}
 	}
 }
 
@@ -148,6 +211,56 @@ float tHeavyPhotonTube::vfunction120(unsigned char param_1)
 }
 
 // MATCH-ONLY: 0x004e0442 spells the mode-3 branch polarity to preserve VC6's jump layout.
+
+// FUNCTION: STARFLEETOP 0x004e0327
+int tHeavyPhotonTube::vfunction136(char param_1)
+{
+	bool fired = false;
+	int result;
+	int count = 0;
+	while ((result = fn_004d87e3(0)) == 0x200)
+	{
+		if (field_3c < field_38 || vfunction106() <= 0)
+		{
+			result = 8;
+			break;
+		}
+		if (field_ec == -1 || vfunction140() == 5)
+		{
+			result = 0x40;
+			break;
+		}
+		if (!vfunction132(0))
+		{
+			result = 4;
+			break;
+		}
+		if (!vfunction64())
+		{
+			result = 0x20;
+			break;
+		}
+		int status = vfunction133();
+		if (status != 0)
+		{
+			result = (status >= 0) + 1;
+			break;
+		}
+		float value = fn_004d786e();
+		vfunction103();
+		fn_004e06cc(value);
+		fired = true;
+		vfunction65(field_fc);
+		vfunction147();
+		++count;
+		if (!param_1 || count >= 5)
+			break;
+	}
+	if (fired)
+		result = 0;
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x004e0442
 void tHeavyPhotonTube::vfunction65(char param_1)
 {
