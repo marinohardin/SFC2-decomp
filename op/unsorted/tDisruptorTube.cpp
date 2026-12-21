@@ -28,6 +28,33 @@ extern unsigned char g_00855e64[][9];
 
 extern float g_0079bc20;
 
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+extern const float g_00855e54[];
+extern const float g_00855ea8;
+extern const float g_00855eac;
+
+// FUNCTION: STARFLEETOP 0x004d9bfd
+int tDisruptorTube::vfunction133()
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	if (field_f8 == 27)
+	{
+		if (field_f4 >= g_00855ea8)
+			return 1;
+	}
+	else if (field_fc == 1)
+	{
+		if (field_f4 > g_00855eac)
+			return 1;
+	}
+	else if (field_f4 > g_00855e54[field_f8])
+		return 1;
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x004d9c60
 void tDisruptorTube::vfunction124(int param_1)
 {
