@@ -25,6 +25,24 @@ unsigned tHeavyPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned 
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+int __cdecl fn_00453c60(const char* name, int a2, int a3);
+
+// FUNCTION: STARFLEETOP 0x004dffc4
+tHeavyPhotonTube::tHeavyPhotonTube(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("My Cannons to the right of me!");
+	field_f8 = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	vfunction65(0);
+	field_18 = fn_00453c60("PhotonTube", 46270, 0);
+	vfunction124(0);
+	vfunction148();
+	field_470 = (unsigned char)field_148.fn_004d7099(g_007a77d8);
+}
+
 // FUNCTION: STARFLEETOP 0x004e0094
 void tHeavyPhotonTube::vfunction124(int param_1)
 {
