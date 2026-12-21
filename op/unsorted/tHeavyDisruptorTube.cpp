@@ -15,6 +15,22 @@ extern const float g_007a7560;
 // HYPOTHESIS: table consumed by the object at offset 0x148.
 extern unsigned char g_00856684[];
 
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+extern const float g_00856694;
+extern const float g_008566a4;
+
+// FUNCTION: STARFLEETOP 0x004df75a
+int tHeavyDisruptorTube::vfunction133()
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	if (field_fc == 1)
+		return field_f4 > g_00856694;
+	return field_f4 > g_008566a4;
+}
+
 // FUNCTION: STARFLEETOP 0x004df7a5
 void tHeavyDisruptorTube::vfunction148()
 {

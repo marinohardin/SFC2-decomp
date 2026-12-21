@@ -11,6 +11,7 @@
 class tHeavyDisruptorTube : public tBaseWeapon
 {
 public:
+	virtual int vfunction133();
 	virtual void vfunction124(int param_1);
 	virtual void vfunction148();
 	// 0x004df63f: (owner, a four-integer value), as tPlasmaLauncher's.
