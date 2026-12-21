@@ -3653,12 +3653,17 @@ address	size	symbol	source	modes	decorated
 0x004d9a0e	6	tAntiDroneRack30::vfunction3()	unsorted/tAntiDroneRack30.cpp	vc6 guest	?vfunction3@tAntiDroneRack30@@UAEPADXZ
 0x004d9a14	141	tAntiDroneRack30::vfunction2(int,int)	unsorted/tAntiDroneRack30.cpp	vc6 guest	?vfunction2@tAntiDroneRack30@@UAEPAVtBaseWeapon@@HH@Z
 0x004d9ad9	68	tDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &,unsigned aFlags,unsigned mode)	unsorted/tDisruptorTube.cpp	vc6 guest	?mStreamOutSystemSpecificData@tDisruptorTube@@UAEIAAVtSFCStream@@II@Z
+0x004d9b1e	213	tDisruptorTube::tDisruptorTube(int,fn_004e1e99_arg*)	unsorted/tDisruptorTube.cpp	vc6	??0tDisruptorTube@@QAE@HPAUfn_004e1e99_arg@@@Z
 0x004d9bf4	9	tDisruptorTube::vfunction146()	unsorted/tDisruptorTube.cpp	vc6 guest	?vfunction146@tDisruptorTube@@UAEHXZ
+0x004d9bfd	99	tDisruptorTube::vfunction133()	unsorted/tDisruptorTube.cpp	partial	?vfunction133@tDisruptorTube@@UAEHXZ
+0x004d9c60	70	tDisruptorTube::vfunction124(int)	unsorted/tDisruptorTube.cpp	partial	?vfunction124@tDisruptorTube@@UAEXH@Z
 0x004d9ca6	417	tDisruptorTube::vfunction114(unsigned char,int,int)	unsorted/tDisruptorTube.cpp	vc6 guest	?vfunction114@tDisruptorTube@@UAEMEHH@Z
 0x004d9e47	295	tDisruptorTube::vfunction116(unsigned char)	unsorted/tDisruptorTube.cpp	vc6 guest	?vfunction116@tDisruptorTube@@UAEME@Z
 0x004d9f6e	295	tDisruptorTube::vfunction118(unsigned char)	unsorted/tDisruptorTube.cpp	vc6 guest	?vfunction118@tDisruptorTube@@UAEME@Z
+0x004da095	37	tDisruptorTube::vfunction148()	unsorted/tDisruptorTube.cpp	vc6 guest	?vfunction148@tDisruptorTube@@UAEXXZ
 0x004da0ba	7	tDisruptorTube::vfunction119()	unsorted/tDisruptorTube.cpp	vc6 guest	?vfunction119@tDisruptorTube@@UAEMXZ
 0x004da0c1	61	tDisruptorTube::vfunction120(unsigned char)	unsorted/tDisruptorTube.cpp	vc6 guest	?vfunction120@tDisruptorTube@@UAEME@Z
+0x004da0fe	269	tDisruptorTube::vfunction136(char)	unsorted/tDisruptorTube.cpp	vc6 guest	?vfunction136@tDisruptorTube@@UAEHD@Z
 0x004da20b	116	tDisruptorTube::vfunction65(char)	unsorted/tDisruptorTube.cpp	vc6 guest	?vfunction65@tDisruptorTube@@UAEXD@Z
 0x004da27f	89	tDisruptorTube::vfunction142(char,unsigned char)	unsorted/tDisruptorTube.cpp	vc6 guest	?vfunction142@tDisruptorTube@@UAEMDE@Z
 0x004da2d8	89	tDisruptorTube::vfunction143(char,unsigned char)	unsorted/tDisruptorTube.cpp	vc6 guest	?vfunction143@tDisruptorTube@@UAEMDE@Z
@@ -3821,8 +3826,12 @@ address	size	symbol	source	modes	decorated
 0x004df518	6	tStandard_Fusion_Fighter_Creator::vfunction3()	unsorted/tStandard_Fusion_Fighter_Creator.cpp	vc6 guest	?vfunction3@tStandard_Fusion_Fighter_Creator@@UAEPADXZ
 0x004df51e	222	tStandard_Fusion_Fighter_Creator::vfunction2(int,int)	unsorted/tStandard_Fusion_Fighter_Creator.cpp	vc6 guest	?vfunction2@tStandard_Fusion_Fighter_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004df5fc	11	fn_004df5fc()	unsorted/fn_004DF5FC.cpp	vc6 guest	?fn_004df5fc@@YAHXZ
+0x004df63f	213	tHeavyDisruptorTube::tHeavyDisruptorTube(int,fn_004e1e99_arg*)	unsorted/tHeavyDisruptorTube.cpp	vc6	??0tHeavyDisruptorTube@@QAE@HPAUfn_004e1e99_arg@@@Z
 0x004df715	68	tHeavyDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &,unsigned aFlags,unsigned mode)	unsorted/tHeavyDisruptorTube.cpp	vc6 guest	?mStreamOutSystemSpecificData@tHeavyDisruptorTube@@UAEIAAVtSFCStream@@II@Z
+0x004df75a	75	tHeavyDisruptorTube::vfunction133()	unsorted/tHeavyDisruptorTube.cpp	vc6 guest	?vfunction133@tHeavyDisruptorTube@@UAEHXZ
+0x004df7a5	37	tHeavyDisruptorTube::vfunction148()	unsorted/tHeavyDisruptorTube.cpp	vc6 guest	?vfunction148@tHeavyDisruptorTube@@UAEXXZ
 0x004df7ca	7	tHeavyDisruptorTube::vfunction119()	unsorted/tHeavyDisruptorTube.cpp	vc6 guest	?vfunction119@tHeavyDisruptorTube@@UAEMXZ
+0x004df7d1	70	tHeavyDisruptorTube::vfunction124(int)	unsorted/tHeavyDisruptorTube.cpp	partial	?vfunction124@tHeavyDisruptorTube@@UAEXH@Z
 0x004df817	116	tHeavyDisruptorTube::vfunction65(char)	unsorted/tHeavyDisruptorTube.cpp	vc6 guest	?vfunction65@tHeavyDisruptorTube@@UAEXD@Z
 0x004df88b	89	tHeavyDisruptorTube::vfunction142(char,unsigned char)	unsorted/tHeavyDisruptorTube.cpp	vc6 guest	?vfunction142@tHeavyDisruptorTube@@UAEMDE@Z
 0x004df8e4	89	tHeavyDisruptorTube::vfunction143(char,unsigned char)	unsorted/tHeavyDisruptorTube.cpp	vc6 guest	?vfunction143@tHeavyDisruptorTube@@UAEMDE@Z
@@ -3838,12 +3847,16 @@ address	size	symbol	source	modes	decorated
 0x004dfea7	154	tHeavyDisruptor_Creator::vfunction2(int,int)	unsorted/tHeavyDisruptor_Creator.cpp	vc6 guest	?vfunction2@tHeavyDisruptor_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004dff41	6	fn_004dff41()	unsorted/fn_004DFF41.cpp	vc6 guest	?fn_004dff41@@YAPAXXZ
 0x004dff7f	68	tHeavyPhotonTube::mStreamOutSystemSpecificData(tSFCStream &,unsigned aFlags,unsigned mode)	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?mStreamOutSystemSpecificData@tHeavyPhotonTube@@UAEIAAVtSFCStream@@II@Z
+0x004dffc4	207	tHeavyPhotonTube::tHeavyPhotonTube(int,fn_004e1e99_arg*)	unsorted/tHeavyPhotonTube.cpp	vc6	??0tHeavyPhotonTube@@QAE@HPAUfn_004e1e99_arg@@@Z
 0x004e0094	74	tHeavyPhotonTube::vfunction124(int)	unsorted/tHeavyPhotonTube.cpp	partial	?vfunction124@tHeavyPhotonTube@@UAEXH@Z
 0x004e00de	125	tHeavyPhotonTube::vfunction133()	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction133@tHeavyPhotonTube@@UAEHXZ
 0x004e015b	139	tHeavyPhotonTube::vfunction114(unsigned char,int,int)	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction114@tHeavyPhotonTube@@UAEMEHH@Z
+0x004e01e6	98	tHeavyPhotonTube::vfunction116(unsigned char)	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction116@tHeavyPhotonTube@@UAEME@Z
 0x004e0248	98	tHeavyPhotonTube::vfunction118(unsigned char)	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction118@tHeavyPhotonTube@@UAEME@Z
+0x004e02aa	69	tHeavyPhotonTube::vfunction148()	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction148@tHeavyPhotonTube@@UAEXXZ
 0x004e02ef	7	tHeavyPhotonTube::vfunction119()	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction119@tHeavyPhotonTube@@UAEMXZ
 0x004e02f6	49	tHeavyPhotonTube::vfunction120(unsigned char)	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction120@tHeavyPhotonTube@@UAEME@Z
+0x004e0327	283	tHeavyPhotonTube::vfunction136(char)	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction136@tHeavyPhotonTube@@UAEHD@Z
 0x004e0442	160	tHeavyPhotonTube::vfunction65(char)	unsorted/tHeavyPhotonTube.cpp	vc6 guest	?vfunction65@tHeavyPhotonTube@@UAEXD@Z
 0x004e04e2	82	tHeavyPhotonTube::vfunction142(char,unsigned char)	unsorted/tHeavyPhotonTube.cpp	partial	?vfunction142@tHeavyPhotonTube@@UAEMDE@Z
 0x004e0534	82	tHeavyPhotonTube::vfunction143(char,unsigned char)	unsorted/tHeavyPhotonTube.cpp	partial	?vfunction143@tHeavyPhotonTube@@UAEMDE@Z
@@ -3855,11 +3868,16 @@ address	size	symbol	source	modes	decorated
 0x004e09c4	6	fn_004e09c4()	unsorted/fn_004E09C4.cpp	vc6 guest	?fn_004e09c4@@YAPAXXZ
 0x004e0a02	8	tFusionCannon::vfunction146()	unsorted/fn_004E0A02.cpp	vc6 guest	?vfunction146@tFusionCannon@@UAEHXZ
 0x004e0a0a	68	tHellbore::mStreamOutSystemSpecificData(tSFCStream &,unsigned aFlags,unsigned mode)	unsorted/tHellbore.cpp	vc6 guest	?mStreamOutSystemSpecificData@tHellbore@@UAEIAAVtSFCStream@@II@Z
+0x004e0a4f	192	tHellbore::tHellbore(int,fn_004e1e99_arg*)	unsorted/tHellbore.cpp	vc6	??0tHellbore@@QAE@HPAUfn_004e1e99_arg@@@Z
+0x004e0b10	87	tHellbore::vfunction124(int)	unsorted/tHellbore.cpp	vc6 guest	?vfunction124@tHellbore@@UAEXH@Z
 0x004e0b67	78	tHellbore::vfunction142(char,unsigned char)	unsorted/tHellbore.cpp	vc6 guest	?vfunction142@tHellbore@@UAEMDE@Z
 0x004e0bb5	78	tHellbore::vfunction143(char,unsigned char)	unsorted/tHellbore.cpp	vc6 guest	?vfunction143@tHellbore@@UAEMDE@Z
 0x004e0c03	135	tHellbore::vfunction114(unsigned char,int,int)	unsorted/tHellbore.cpp	partial	?vfunction114@tHellbore@@UAEMEHH@Z
 0x004e0c8a	101	tHellbore::vfunction118(unsigned char)	unsorted/tHellbore.cpp	vc6 guest	?vfunction118@tHellbore@@UAEME@Z
+0x004e0cef	37	tHellbore::vfunction148()	unsorted/tHellbore.cpp	vc6 guest	?vfunction148@tHellbore@@UAEXXZ
+0x004e0d14	272	tHellbore::vfunction136(char)	unsorted/tHellbore.cpp	vc6 guest	?vfunction136@tHellbore@@UAEHD@Z
 0x004e0e24	129	tHellbore::vfunction65(char)	unsorted/tHellbore.cpp	vc6 guest	?vfunction65@tHellbore@@UAEXD@Z
+0x004e102c	108	tHellbore::vfunction133()	unsorted/tHellbore.cpp	vc6 guest	?vfunction133@tHellbore@@UAEHXZ
 0x004e1343	10	g_Standard_Hellbore_Creator (dynamic initializer)	unsorted/fn_004E1000.cpp	vc6	
 0x004e134d	12	g_Standard_Hellbore_Creator (atexit registration)	unsorted/fn_004E1000.cpp	vc6	
 0x004e1363	18	tStandard_Hellbore_Creator::tStandard_Hellbore_Creator()	unsorted/tStandard_Hellbore_Creator.cpp	vc6	??0tStandard_Hellbore_Creator@@QAE@XZ
@@ -3870,10 +3888,15 @@ address	size	symbol	source	modes	decorated
 0x004e1463	18	tStandard_Hellbore_Fighter_Creator::tStandard_Hellbore_Fighter_Creator()	unsorted/tStandard_Hellbore_Fighter_Creator.cpp	vc6	??0tStandard_Hellbore_Fighter_Creator@@QAE@XZ
 0x004e1475	6	tStandard_Hellbore_Fighter_Creator::vfunction3()	unsorted/tStandard_Hellbore_Fighter_Creator.cpp	vc6 guest	?vfunction3@tStandard_Hellbore_Fighter_Creator@@UAEPADXZ
 0x004e147b	222	tStandard_Hellbore_Fighter_Creator::vfunction2(int,int)	unsorted/tStandard_Hellbore_Fighter_Creator.cpp	vc6 guest	?vfunction2@tStandard_Hellbore_Fighter_Creator@@UAEPAVtBaseWeapon@@HH@Z
+0x004e1591	192	tMaulerBeam::tMaulerBeam(int,fn_004e1e99_arg*)	unsorted/tMaulerBeam.cpp	vc6	??0tMaulerBeam@@QAE@HPAUfn_004e1e99_arg@@@Z
 0x004e1652	68	tMaulerBeam::mStreamOutSystemSpecificData(tSFCStream &,unsigned aFlags,unsigned mode)	unsorted/tMaulerBeam.cpp	vc6 guest	?mStreamOutSystemSpecificData@tMaulerBeam@@UAEIAAVtSFCStream@@II@Z
+0x004e16bb	37	tMaulerBeam::vfunction148()	unsorted/tMaulerBeam.cpp	vc6 guest	?vfunction148@tMaulerBeam@@UAEXXZ
+0x004e16e0	58	tMaulerBeam::vfunction133()	unsorted/tMaulerBeam.cpp	vc6 guest	?vfunction133@tMaulerBeam@@UAEHXZ
 0x004e173e	19	tMaulerBeam::vfunction65(char)	unsorted/tMaulerBeam.cpp	vc6 guest	?vfunction65@tMaulerBeam@@UAEXD@Z
 0x004e1751	9	tMaulerBeam::vfunction143(char,unsigned char)	unsorted/tMaulerBeam.cpp	vc6 guest	?vfunction143@tMaulerBeam@@UAEMDE@Z
 0x004e175a	9	tMaulerBeam::vfunction142(char,unsigned char)	unsorted/tMaulerBeam.cpp	vc6 guest	?vfunction142@tMaulerBeam@@UAEMDE@Z
+0x004e1763	114	tMaulerBeam::vfunction39(float)	unsorted/tMaulerBeam.cpp	vc6 guest	?vfunction39@tMaulerBeam@@UAEXM@Z
+0x004e17d5	65	tMaulerBeam::vfunction134()	unsorted/tMaulerBeam.cpp	vc6 guest	?vfunction134@tMaulerBeam@@UAE_NXZ
 0x004e1816	9	tMaulerBeam::vfunction135(unsigned char)	unsorted/tMaulerBeam.cpp	vc6 guest	?vfunction135@tMaulerBeam@@UAEME@Z
 0x004e1d8c	10	g_Mauler_Creator (dynamic initializer)	unsorted/fn_004E1A60.cpp	vc6	
 0x004e1d96	12	g_Mauler_Creator (atexit registration)	unsorted/fn_004E1A60.cpp	vc6	
@@ -4010,8 +4033,10 @@ address	size	symbol	source	modes	decorated
 0x004e6751	194	tPhotonTube::vfunction114(unsigned char,int,int)	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction114@tPhotonTube@@UAEMEHH@Z
 0x004e6813	147	tPhotonTube::vfunction116(unsigned char)	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction116@tPhotonTube@@UAEME@Z
 0x004e68a6	147	tPhotonTube::vfunction118(unsigned char)	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction118@tPhotonTube@@UAEME@Z
+0x004e6939	103	tPhotonTube::vfunction148()	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction148@tPhotonTube@@UAEXXZ
 0x004e69a0	7	tPhotonTube::vfunction119()	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction119@tPhotonTube@@UAEMXZ
 0x004e69a7	61	tPhotonTube::vfunction120(unsigned char)	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction120@tPhotonTube@@UAEME@Z
+0x004e69e4	283	tPhotonTube::vfunction136(char)	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction136@tPhotonTube@@UAEHD@Z
 0x004e6aff	160	tPhotonTube::vfunction65(char)	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction65@tPhotonTube@@UAEXD@Z
 0x004e6b9f	78	tPhotonTube::vfunction142(char,unsigned char)	unsorted/tPhotonTube.cpp	partial	?vfunction142@tPhotonTube@@UAEMDE@Z
 0x004e6bed	82	tPhotonTube::vfunction143(char,unsigned char)	unsorted/tPhotonTube.cpp	vc6 guest	?vfunction143@tPhotonTube@@UAEMDE@Z
@@ -4090,10 +4115,15 @@ address	size	symbol	source	modes	decorated
 0x004ea4ff	6	tPlasmaDRackTube12::vfunction3()	unsorted/tPlasmaDRackTube12.cpp	vc6 guest	?vfunction3@tPlasmaDRackTube12@@UAEPADXZ
 0x004ea505	154	tPlasmaDRackTube12::vfunction2(int,int)	unsorted/tPlasmaDRackTube12.cpp	vc6 guest	?vfunction2@tPlasmaDRackTube12@@UAEPAVtBaseWeapon@@HH@Z
 0x004ea5d7	68	tPPD::mStreamOutSystemSpecificData(tSFCStream &,unsigned aFlags,unsigned mode)	unsorted/tPPD.cpp	vc6 guest	?mStreamOutSystemSpecificData@tPPD@@UAEIAAVtSFCStream@@II@Z
+0x004ea61c	245	tPPD::tPPD(int,fn_004e1e99_arg*)	unsorted/tPPD.cpp	vc6	??0tPPD@@QAE@HPAUfn_004e1e99_arg@@@Z
+0x004ea775	110	tPPD::vfunction133()	unsorted/tPPD.cpp	partial	?vfunction133@tPPD@@UAEHXZ
+0x004ea7e3	316	tPPD::vfunction74(float,float)	unsorted/tPPD.cpp	vc6 guest	?vfunction74@tPPD@@UAEMMM@Z
+0x004ea91f	116	tPPD::vfunction124(int)	unsorted/tPPD.cpp	vc6 guest	?vfunction124@tPPD@@UAEXH@Z
 0x004ea993	38	tPPD::vfunction114(unsigned char,int,int)	unsorted/tPPD.cpp	vc6 guest	?vfunction114@tPPD@@UAEMEHH@Z
 0x004ea9b9	38	tPPD::vfunction116(unsigned char)	unsorted/tPPD.cpp	vc6 guest	?vfunction116@tPPD@@UAEME@Z
 0x004ea9df	38	tPPD::vfunction118(unsigned char)	unsorted/tPPD.cpp	vc6 guest	?vfunction118@tPPD@@UAEME@Z
 0x004eaa05	37	tPPD::vfunction148()	unsorted/tPPD.cpp	vc6 guest	?vfunction148@tPPD@@UAEXXZ
+0x004eaa2a	248	tPPD::vfunction136(char)	unsorted/tPPD.cpp	vc6 guest	?vfunction136@tPPD@@UAEHD@Z
 0x004eab22	212	tPPD::vfunction65(char)	unsorted/tPPD.cpp	vc6 guest	?vfunction65@tPPD@@UAEXD@Z
 0x004eabf6	87	tPPD::vfunction142(char,unsigned char)	unsorted/tPPD.cpp	vc6 guest	?vfunction142@tPPD@@UAEMDE@Z
 0x004eac4d	91	tPPD::vfunction143(char,unsigned char)	unsorted/tPPD.cpp	vc6 guest	?vfunction143@tPPD@@UAEMDE@Z
@@ -9598,6 +9628,7 @@ address	size	symbol	source	modes	decorated
 0x006a5c80	709	tTexBmp::mReadBMP(tBasicFile *)	dmp3d/common/texBmp.cpp	vc6 guest	?mReadBMP@tTexBmp@@MAEXPAVtBasicFile@@@Z
 0x006a5f50	913	tTexBmp::mReadPCX(tBasicFile *)	dmp3d/common/texBmp.cpp	vc6 guest	?mReadPCX@tTexBmp@@MAEXPAVtBasicFile@@@Z
 0x006a62f0	436	tTexBmp::mLock()	dmp3d/common/texBmp.cpp	partial	?mLock@tTexBmp@@QAE_NXZ
+0x006a6cb0	264	tDDPixFmt::mSetFormat(const DDPIXELFORMAT&)	unsorted/tDDPixFmt.cpp	vc6 guest	?mSetFormat@tDDPixFmt@@UAEEABU_DDPIXELFORMAT@@@Z
 0x006a6f40	151	tDDSurface::mLock()	unsorted/tDDSurface.cpp	vc6 guest	?mLock@tDDSurface@@UAEEXZ
 0x006a6fe0	89	tDDSurface::mUnlock()	unsorted/tDDSurface.cpp	vc6 guest	?mUnlock@tDDSurface@@UAEEXZ
 0x006a7040	23	tDDSurface::mIsLost()	unsorted/tDDSurface.cpp	vc6 guest	?mIsLost@tDDSurface@@UAEEXZ

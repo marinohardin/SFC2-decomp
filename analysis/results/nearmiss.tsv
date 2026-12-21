@@ -149,10 +149,13 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004d269b	FUN_004d269b	unsorted/fn_004D2000.cpp	structural	27.194	67	0	
 0x004d82fb	tBaseWeapon::vfunction74	unsorted/tBaseWeapon.cpp	structural	56.324	225	0	
 0x004d87e3	FUN_004d87e3	unsorted/tBaseWeapon.cpp	structural	42.482	101	0	
+0x004d9bfd	tDisruptorTube::vfunction133	unsorted/tDisruptorTube.cpp	structural	37.262	30	0	
+0x004d9c60	tDisruptorTube::vfunction124	unsorted/tDisruptorTube.cpp	structural	80.000	6	0	
 0x004db152	FUN_004db152	unsorted/tDroneRack.cpp	structural	1.932	80	0	
 0x004dc8d0	tESG2::vfunction114	unsorted/tESG2.cpp	structural	63.048	51	0	
 0x004de41d	tFusionCannon::vfunction124	unsorted/tFusionCannon.cpp	order	92.857	2	0	
 0x004df200	tFusionCannon::vfunction133	unsorted/fn_004DF000.cpp	structural	83.875	14	0	
+0x004df7d1	tHeavyDisruptorTube::vfunction124	unsorted/tHeavyDisruptorTube.cpp	structural	80.000	6	0	
 0x004e0094	tHeavyPhotonTube::vfunction124	unsorted/tHeavyPhotonTube.cpp	order	92.857	2	0	
 0x004e04e2	tHeavyPhotonTube::vfunction142	unsorted/tHeavyPhotonTube.cpp	structural	63.519	12	0	
 0x004e0534	tHeavyPhotonTube::vfunction143	unsorted/tHeavyPhotonTube.cpp	structural	63.519	12	0	
@@ -163,6 +166,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004e6b9f	tPhotonTube::vfunction142	unsorted/tPhotonTube.cpp	structural	68.269	10	0	
 0x004e83ab	tPlasmaLauncher::vfunction114	unsorted/tPlasmaLauncher.cpp	structural	95.571	3	0	
 0x004e8a69	tPlasmaLauncher::vfunction65	unsorted/tPlasmaLauncher.cpp	structural	94.961	15	0	
+0x004ea775	tPPD::vfunction133	unsorted/tPPD.cpp	structural	25.814	35	0	
 0x004ed8b7	tFx_Corpses::tFx_Corpses	unsorted/tFx_Corpses.cpp	reference-only	99.732	3	3	evidence: the source names the table's symbol at 0x0069b0e0 and the scorer knows it elsewhere
 0x004efec1	tFx_Drone::vfunction16	unsorted/tFx_Drone.cpp	structural	98.031	12	0	
 0x004fa58f	FUN_004fa58f	unsorted/fn_004FA000.cpp	stack	99.662	4	0	
