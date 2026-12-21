@@ -172,3 +172,24 @@ void tHellbore::vfunction65(char param_1)
 	vfunction126(multiplier);
 	vfunction124(field_e8);
 }
+
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+extern const float g_007a7530;
+extern const float g_007a7ce4;
+extern const float g_0085689c;
+
+// FUNCTION: STARFLEETOP 0x004e102c
+int tHellbore::vfunction133()
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	if (field_fc == 1)
+		return field_f4 > g_007a7530;
+	if (field_f4 > g_007a7ce4)
+		return 1;
+	if (field_f8 == 22 && field_f4 >= g_0085689c)
+		return 1;
+	return 0;
+}
