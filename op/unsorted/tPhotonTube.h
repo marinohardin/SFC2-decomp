@@ -12,6 +12,7 @@
 class tPhotonTube : public tBaseWeapon
 {
 public:
+	virtual void vfunction148();
 	// 0x004e65ea: (owner, a four-integer value), as tPlasmaLauncher's.
 	tPhotonTube(int param_1, fn_004e1e99_arg* param_2);
 

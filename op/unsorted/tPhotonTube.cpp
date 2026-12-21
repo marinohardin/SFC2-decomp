@@ -159,6 +159,47 @@ extern float g_007a8a28;
 extern const float g_007a8a2c;
 extern const float g_007a8a30;
 
+extern const float g_00857108;
+
+// FUNCTION: STARFLEETOP 0x004e6939
+void tPhotonTube::vfunction148()
+{
+	field_148.fn_0050bfaa();
+	field_148.fn_004d6fd4();
+	if (field_f8 == 15)
+	{
+		unsigned char mode = field_fc;
+		switch (mode)
+		{
+		case 0:
+			field_148.fn_004d6f22(&g_00857108, 7);
+			break;
+		case 1:
+			field_148.fn_004d6f22(&g_00857108, 7);
+			break;
+		case 3:
+			field_148.fn_004d6f22(&g_00857108, 7);
+			break;
+		}
+	}
+	else if (field_f8 == 16)
+	{
+		unsigned char mode = field_fc;
+		switch (mode)
+		{
+		case 0:
+			field_148.fn_004d6f22(&g_00857108, 3);
+			break;
+		case 1:
+			field_148.fn_004d6f22(&g_00857108, 0);
+			break;
+		case 3:
+			field_148.fn_004d6f22(&g_00857108, 0);
+			break;
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004e69a0
 float tPhotonTube::vfunction119()
 {
