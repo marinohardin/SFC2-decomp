@@ -20,6 +20,31 @@ extern const float g_00798378;
 extern const float g_007a94ac;
 extern const float g_00857510[];
 
+int __cdecl fn_00453c60(const char* name, int a2, int a3);
+
+// FUNCTION: STARFLEETOP 0x004ea61c
+tPPD::tPPD(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("Plasmatic Pulsar Monkeys");
+	field_f8 = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	vfunction65(0);
+	vfunction124(0);
+	field_18 = fn_00453c60("Disruptor", 39067, 0);
+	vfunction148();
+	field_110 = 16;
+	for (int i = 0; i < 6; ++i)
+	{
+		field_471[i] = 0;
+		field_478[i] = 0.0;
+		flags.field_498[i] = 0;
+		values.field_49c[i] = 0;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004ea775
 int tPPD::vfunction133()
 {

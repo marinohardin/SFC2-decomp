@@ -26,7 +26,18 @@ public:
 	virtual void vfunction148();
 
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x4c0 - 0x14c];
+	// HYPOTHESIS: 0x004ea6e2 initializes six entries at each of four offsets.
+	// The last two double stores overlap the byte and integer stores.
+	char pad14c[0x471 - 0x14c];
+	char field_471[6];
+	char pad477;
+	union
+	{
+		double field_478[6];
+		struct { char pad478[0x20]; char field_498[6]; } flags;
+		struct { char pad478[0x24]; int field_49c[6]; } values;
+	};
+	char pad4b8[0x4c0 - 0x4b8];
 };
 
 typedef char tPPD_size_is_0x4c0[ sizeof( tPPD ) == 0x4c0 ? 1 : -1 ];
