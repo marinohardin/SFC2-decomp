@@ -11,6 +11,7 @@
 class tMaulerBeam : public tBaseWeapon
 {
 public:
+	virtual void vfunction39(float param_1);
 	virtual bool vfunction134();
 	// HYPOTHESIS: called on this with no arguments and a floating-point result.
 	float fn_004e171a();

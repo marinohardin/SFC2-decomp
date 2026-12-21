@@ -57,6 +57,21 @@ float tMaulerBeam::vfunction142(char, unsigned char)
 	return g_007a7d30;
 }
 
+// FUNCTION: STARFLEETOP 0x004e1763
+void tMaulerBeam::vfunction39(float param_1)
+{
+	// HYPOTHESIS: the same base update as tPhaserBank at 0x004e2b02.
+	((tRepairableShipSystem*)this)->tRepairableShipSystem::vfunction39(param_1);
+	if (field_470 > 0.0f)
+	{
+		field_470 -= param_1;
+		if (field_470 < 0.0f)
+			field_470 = 0.0f;
+	}
+	if (field_470 == 0.0f && field_3c != field_38 && fn_004e171a() > 0.0f)
+		field_3c = field_38;
+}
+
 // FUNCTION: STARFLEETOP 0x004e17d5
 bool tMaulerBeam::vfunction134()
 {
