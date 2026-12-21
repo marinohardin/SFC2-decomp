@@ -36,3 +36,10 @@ bool tMouseOverBtn::vfunction31( c_tListBox_Base_Event *event )
 	}
 	return inside;
 }
+
+// MATCH-ONLY: Only the two vftable stores and the base destructor remain.
+// FUNCTION: STARFLEETOP 0x004c9cd1
+// FUNCTION: STARFLEETOP 0x004c9ced
+tMouseOverBtn::~tMouseOverBtn()
+{
+}

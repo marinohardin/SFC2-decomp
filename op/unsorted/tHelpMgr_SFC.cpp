@@ -46,6 +46,13 @@ extern fn_0067d660_Object *g_00c690d0;
 
 
 
+// HYPOTHESIS: the original inlined the base destructor, leaving only its vftable store.
+// FUNCTION: STARFLEETOP 0x004c4d74
+// FUNCTION: STARFLEETOP 0x004c4d90
+tHelpMgr_SFC::~tHelpMgr_SFC()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x004c4fbb
 unsigned char tHelpMgr_SFC::fn_004c4fbb( void )
 {

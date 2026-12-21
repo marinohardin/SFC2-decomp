@@ -12,6 +12,7 @@
 class tEntity_Astral_Hypermass : public tEntity_Astral
 {
 public:
+	virtual ~tEntity_Astral_Hypermass();
 	virtual void vfunction3();
 	virtual int vfunction18();
 	virtual void vfunction25(tID aID);

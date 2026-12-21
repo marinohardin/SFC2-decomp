@@ -72,3 +72,10 @@ bool tSFCFireButton::vfunction50()
 	}
 	return g_009254f6;
 }
+
+// MATCH-ONLY: Only the vftable stores and destruction of the base subobjects remain.
+// FUNCTION: STARFLEETOP 0x004caafd
+// FUNCTION: STARFLEETOP 0x004cab19
+tSFCFireButton::~tSFCFireButton()
+{
+}

@@ -16,7 +16,7 @@ public:
 	// the second at +0x28, reads ints at +4, +8 and +0xc of the third, and the fourth is not
 	// read. Its unwind path is the one that calls ~tRepairableShipSystem out of line
 	// (0x00439ce8, emitted just after it).
-	tHullSystem(int param_1, int param_2, int param_3, int param_4);
+	tHullSystem(fn_owner_type *param_1, int param_2, int *param_3, int param_4);
 };
 
 // HYPOTHESIS: no member past the base (the constructor's stores); no allocation seen.
