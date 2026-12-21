@@ -64,6 +64,36 @@ int tPPD::vfunction133()
 	return 1;
 }
 
+// FUNCTION: STARFLEETOP 0x004ea7e3
+float tPPD::vfunction74(float param_1, float param_2)
+{
+	float old0 = field_3c;
+	float old1 = field_dc;
+	float old2 = field_e0;
+	float old3 = field_e4;
+	int count = vfunction106();
+
+	field_3c = field_471[0] ? field_38 : field_3c;
+	if (count > 1)
+		field_dc = field_471[1] ? field_38 : field_dc;
+	if (count > 2)
+		field_e0 = field_471[2] ? field_38 : field_e0;
+	if (count > 3)
+		field_e4 = field_471[3] ? field_38 : field_e4;
+
+	float result = tBaseWeapon::vfunction74(param_1, param_2);
+
+	field_3c = field_471[0] ? old0 : field_3c;
+	if (count > 1)
+		field_dc = field_471[1] ? old1 : field_dc;
+	if (count > 2)
+		field_e0 = field_471[2] ? old2 : field_e0;
+	if (count > 3)
+		field_e4 = field_471[3] ? old3 : field_e4;
+	fn_004eb095();
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x004ea91f
 void tPPD::vfunction124(int param_1)
 {

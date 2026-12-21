@@ -11,6 +11,9 @@
 class tPPD : public tBaseWeapon
 {
 public:
+	virtual float vfunction74(float param_1, float param_2);
+	// HYPOTHESIS: 0x004eb095 examines the per-entry state on this object.
+	void fn_004eb095();
 	virtual int vfunction136(char param_1);
 	// HYPOTHESIS: called on this with the float returned by fn_004d786e.
 	void fn_004eafa6(float param_1);
