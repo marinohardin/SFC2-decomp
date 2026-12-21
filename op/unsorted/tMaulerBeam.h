@@ -11,6 +11,7 @@
 class tMaulerBeam : public tBaseWeapon
 {
 public:
+	virtual int vfunction133();
 	virtual void vfunction148();
 	// 0x004e1591: (owner, a four-integer value), as tPlasmaLauncher's.
 	tMaulerBeam(int param_1, fn_004e1e99_arg* param_2);

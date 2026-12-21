@@ -23,6 +23,21 @@ void tMaulerBeam::vfunction148()
 	field_148.fn_004d6f22(g_0092eeb4, 3);
 }
 
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+extern const float g_007a7d1c;
+
+// FUNCTION: STARFLEETOP 0x004e16e0
+int tMaulerBeam::vfunction133()
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	if (field_f4 < g_007a7d1c)
+		return 0;
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x004e173e
 void tMaulerBeam::vfunction65(char)
 {
