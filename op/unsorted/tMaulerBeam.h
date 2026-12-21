@@ -11,6 +11,9 @@
 class tMaulerBeam : public tBaseWeapon
 {
 public:
+	virtual bool vfunction134();
+	// HYPOTHESIS: called on this with no arguments and a floating-point result.
+	float fn_004e171a();
 	virtual int vfunction133();
 	virtual void vfunction148();
 	// 0x004e1591: (owner, a four-integer value), as tPlasmaLauncher's.

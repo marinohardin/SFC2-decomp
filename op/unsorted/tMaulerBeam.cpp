@@ -57,6 +57,12 @@ float tMaulerBeam::vfunction142(char, unsigned char)
 	return g_007a7d30;
 }
 
+// FUNCTION: STARFLEETOP 0x004e17d5
+bool tMaulerBeam::vfunction134()
+{
+	return field_470 == 0.0f && field_10 > 0 && fn_004e171a() > 0.0f && vfunction64();
+}
+
 // FUNCTION: STARFLEETOP 0x004e1816
 float tMaulerBeam::vfunction135(unsigned char)
 {
