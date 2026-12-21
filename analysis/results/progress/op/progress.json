@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-12-21T04:24:50Z",
+ "generated_at": "2026-12-21T18:55:27Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "a9a007f676cdd7b93559d388df6a7ecd5b3476e7f87f1052bb4433bf1f370fac"
+   "sha256": "854f090f49f9a1945692905e942012a6db57f02b3dffd50fa41584d5fb9c76a9"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "16c2074fa1a5decbeeb3e0984fd6749046f1d1ebaf583f163bd5d74fde21c4a8"
+   "sha256": "bd7c98fab20173bd58935ed89f1debda282100ce1eac3445d386532378f17dd3"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 9875,
-     "pct_functions": 42.8027,
-     "function_bytes": 820861,
-     "funclet_bytes": 26257,
-     "bytes": 847118,
-     "pct_bytes": 24.3856,
-     "pct_text": 22.5782
+     "functions": 9902,
+     "pct_functions": 42.9197,
+     "function_bytes": 825099,
+     "funclet_bytes": 26305,
+     "bytes": 851404,
+     "pct_bytes": 24.509,
+     "pct_text": 22.6924
     },
     "functional": {
      "functions": 0,
@@ -102,13 +102,13 @@
      "pct_text": 0.0
     },
     "partial": {
-     "functions": 572,
-     "pct_functions": 2.4793,
-     "function_bytes": 184535,
+     "functions": 576,
+     "pct_functions": 2.4966,
+     "function_bytes": 184884,
      "funclet_bytes": 10694,
-     "bytes": 195229,
-     "pct_bytes": 5.62,
-     "pct_text": 5.2034
+     "bytes": 195578,
+     "pct_bytes": 5.63,
+     "pct_text": 5.2127
     },
     "lifted": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 12624,
-     "pct_functions": 54.718,
-     "function_bytes": 2300904,
-     "funclet_bytes": 130590,
-     "bytes": 2431494,
-     "pct_bytes": 69.9944,
-     "pct_text": 64.8064
+     "functions": 12593,
+     "pct_functions": 54.5837,
+     "function_bytes": 2296317,
+     "funclet_bytes": 130542,
+     "bytes": 2426859,
+     "pct_bytes": 69.861,
+     "pct_text": 64.6828
     }
    },
    "named": {
@@ -161,14 +161,14 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 2006,
-     "function_bytes": 141000,
-     "pct_functions": 8.6949
+     "functions": 2012,
+     "function_bytes": 142262,
+     "pct_functions": 8.7209
     },
     "rtti-class": {
-     "functions": 5755,
-     "function_bytes": 869371,
-     "pct_functions": 24.9447
+     "functions": 5749,
+     "function_bytes": 868109,
+     "pct_functions": 24.9187
     },
     "none": {
      "functions": 12272,
@@ -177,8 +177,8 @@
     }
    },
    "named_real_symbol": {
-    "functions": 5044,
-    "pct_functions": 21.8629
+    "functions": 5050,
+    "pct_functions": 21.889
    },
    "named_with_class": {
     "functions": 10799,
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 9869,
-     "pct_functions": 44.5272,
-     "function_bytes": 820542,
-     "funclet_bytes": 26257,
-     "bytes": 846799,
-     "pct_bytes": 25.4233
+     "functions": 9896,
+     "pct_functions": 44.649,
+     "function_bytes": 824780,
+     "funclet_bytes": 26305,
+     "bytes": 851085,
+     "pct_bytes": 25.552
     },
     "functional": {
      "functions": 0,
@@ -208,12 +208,12 @@
      "pct_bytes": 0.0
     },
     "partial": {
-     "functions": 572,
-     "pct_functions": 2.5808,
-     "function_bytes": 184535,
+     "functions": 576,
+     "pct_functions": 2.5988,
+     "function_bytes": 184884,
      "funclet_bytes": 10694,
-     "bytes": 195229,
-     "pct_bytes": 5.8613
+     "bytes": 195578,
+     "pct_bytes": 5.8718
     },
     "lifted": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 11723,
-     "pct_functions": 52.8921,
-     "function_bytes": 2166367,
-     "funclet_bytes": 122405,
-     "bytes": 2288772,
-     "pct_bytes": 68.7154
+     "functions": 11692,
+     "pct_functions": 52.7522,
+     "function_bytes": 2161780,
+     "funclet_bytes": 122357,
+     "bytes": 2284137,
+     "pct_bytes": 68.5762
     }
    },
    "named": {
@@ -264,14 +264,14 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 2006,
-     "function_bytes": 141000,
-     "pct_functions": 9.0507
+     "functions": 2012,
+     "function_bytes": 142262,
+     "pct_functions": 9.0778
     },
     "rtti-class": {
-     "functions": 5421,
-     "function_bytes": 825794,
-     "pct_functions": 24.4586
+     "functions": 5415,
+     "function_bytes": 824532,
+     "pct_functions": 24.4315
     },
     "none": {
      "functions": 12271,
@@ -280,8 +280,8 @@
     }
    },
    "named_real_symbol": {
-    "functions": 4472,
-    "pct_functions": 20.1769
+    "functions": 4478,
+    "pct_functions": 20.2039
    },
    "named_with_class": {
     "functions": 9893,
@@ -14333,6 +14333,10 @@
    "name": "tDisruptorTube::vfunction23"
   },
   {
+   "address": "004d9b1e",
+   "name": "tDisruptorTube::tDisruptorTube"
+  },
+  {
    "address": "004d9bf4",
    "name": "tDisruptorTube::vfunction146"
   },
@@ -14349,12 +14353,20 @@
    "name": "tDisruptorTube::vfunction118"
   },
   {
+   "address": "004da095",
+   "name": "tDisruptorTube::vfunction148"
+  },
+  {
    "address": "004da0ba",
    "name": "tDisruptorTube::vfunction119"
   },
   {
    "address": "004da0c1",
    "name": "tDisruptorTube::vfunction120"
+  },
+  {
+   "address": "004da0fe",
+   "name": "tDisruptorTube::vfunction136"
   },
   {
    "address": "004da20b",
@@ -14989,8 +15001,20 @@
    "name": "FUN_004df5fc"
   },
   {
+   "address": "004df63f",
+   "name": "tHeavyDisruptorTube::tHeavyDisruptorTube"
+  },
+  {
    "address": "004df715",
    "name": "tHeavyDisruptorTube::vfunction23"
+  },
+  {
+   "address": "004df75a",
+   "name": "tHeavyDisruptorTube::vfunction133"
+  },
+  {
+   "address": "004df7a5",
+   "name": "tHeavyDisruptorTube::vfunction148"
   },
   {
    "address": "004df7ca",
@@ -15057,6 +15081,10 @@
    "name": "tHeavyPhotonTube::vfunction23"
   },
   {
+   "address": "004dffc4",
+   "name": "tHeavyPhotonTube::tHeavyPhotonTube"
+  },
+  {
    "address": "004e00de",
    "name": "tHeavyPhotonTube::vfunction133"
   },
@@ -15065,8 +15093,16 @@
    "name": "tHeavyPhotonTube::vfunction114"
   },
   {
+   "address": "004e01e6",
+   "name": "tHeavyPhotonTube::vfunction116"
+  },
+  {
    "address": "004e0248",
    "name": "tHeavyPhotonTube::vfunction118"
+  },
+  {
+   "address": "004e02aa",
+   "name": "tHeavyPhotonTube::vfunction148"
   },
   {
    "address": "004e02ef",
@@ -15075,6 +15111,10 @@
   {
    "address": "004e02f6",
    "name": "tHeavyPhotonTube::vfunction120"
+  },
+  {
+   "address": "004e0327",
+   "name": "tHeavyPhotonTube::vfunction136"
   },
   {
    "address": "004e0442",
@@ -15113,6 +15153,14 @@
    "name": "tHellbore::vfunction23"
   },
   {
+   "address": "004e0a4f",
+   "name": "tHellbore::tHellbore"
+  },
+  {
+   "address": "004e0b10",
+   "name": "tHellbore::vfunction124"
+  },
+  {
    "address": "004e0b67",
    "name": "tHellbore::vfunction142"
   },
@@ -15125,8 +15173,20 @@
    "name": "tHellbore::vfunction118"
   },
   {
+   "address": "004e0cef",
+   "name": "tHellbore::vfunction148"
+  },
+  {
+   "address": "004e0d14",
+   "name": "tHellbore::vfunction136"
+  },
+  {
    "address": "004e0e24",
    "name": "tHellbore::vfunction65"
+  },
+  {
+   "address": "004e102c",
+   "name": "tHellbore::vfunction133"
   },
   {
    "address": "004e1343",
@@ -15169,8 +15229,20 @@
    "name": "tStandard_Hellbore_Fighter_Creator::vfunction2"
   },
   {
+   "address": "004e1591",
+   "name": "tMaulerBeam::tMaulerBeam"
+  },
+  {
    "address": "004e1652",
    "name": "tMaulerBeam::vfunction23"
+  },
+  {
+   "address": "004e16bb",
+   "name": "tMaulerBeam::vfunction148"
+  },
+  {
+   "address": "004e16e0",
+   "name": "tMaulerBeam::vfunction133"
   },
   {
    "address": "004e173e",
@@ -15183,6 +15255,14 @@
   {
    "address": "004e175a",
    "name": "tMaulerBeam::vfunction142"
+  },
+  {
+   "address": "004e1763",
+   "name": "tMaulerBeam::vfunction39"
+  },
+  {
+   "address": "004e17d5",
+   "name": "tMaulerBeam::vfunction134"
   },
   {
    "address": "004e1816",
@@ -15717,12 +15797,20 @@
    "name": "tPhotonTube::vfunction118"
   },
   {
+   "address": "004e6939",
+   "name": "tPhotonTube::vfunction148"
+  },
+  {
    "address": "004e69a0",
    "name": "tPhotonTube::vfunction119"
   },
   {
    "address": "004e69a7",
    "name": "tPhotonTube::vfunction120"
+  },
+  {
+   "address": "004e69e4",
+   "name": "tPhotonTube::vfunction136"
   },
   {
    "address": "004e6aff",
@@ -16025,6 +16113,18 @@
    "name": "tPPD::vfunction23"
   },
   {
+   "address": "004ea61c",
+   "name": "tPPD::tPPD"
+  },
+  {
+   "address": "004ea7e3",
+   "name": "tPPD::vfunction74"
+  },
+  {
+   "address": "004ea91f",
+   "name": "tPPD::vfunction124"
+  },
+  {
    "address": "004ea993",
    "name": "tPPD::vfunction114"
   },
@@ -16039,6 +16139,10 @@
   {
    "address": "004eaa05",
    "name": "tPPD::vfunction148"
+  },
+  {
+   "address": "004eaa2a",
+   "name": "tPPD::vfunction136"
   },
   {
    "address": "004eab22",
@@ -36685,6 +36789,10 @@
    "name": "tTexBmp::vfunction5"
   },
   {
+   "address": "006a6cb0",
+   "name": "tDDPixFmt::vfunction2"
+  },
+  {
    "address": "006a6f40",
    "name": "tDDSurface::vfunction8"
   },
@@ -40420,6 +40528,14 @@
    "name": "FUN_004d87e3"
   },
   {
+   "address": "004d9bfd",
+   "name": "tDisruptorTube::vfunction133"
+  },
+  {
+   "address": "004d9c60",
+   "name": "tDisruptorTube::vfunction124"
+  },
+  {
    "address": "004db152",
    "name": "FUN_004db152"
   },
@@ -40434,6 +40550,10 @@
   {
    "address": "004df200",
    "name": "tFusionCannon::vfunction133"
+  },
+  {
+   "address": "004df7d1",
+   "name": "tHeavyDisruptorTube::vfunction124"
   },
   {
    "address": "004e0094",
@@ -40474,6 +40594,10 @@
   {
    "address": "004e8a69",
    "name": "tPlasmaLauncher::vfunction65"
+  },
+  {
+   "address": "004ea775",
+   "name": "tPPD::vfunction133"
   },
   {
    "address": "004ed8b7",
