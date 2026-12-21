@@ -12,6 +12,33 @@ unsigned tPPD::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsi
 // HYPOTHESIS: a byte table of seven entries, indexed by vfunction114's and vfunction116's first argument.
 extern unsigned char g_00857508[];
 
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+extern const float g_00798378;
+extern const float g_007a94ac;
+extern const float g_00857510[];
+
+// FUNCTION: STARFLEETOP 0x004ea775
+int tPPD::vfunction133()
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	if (field_fc == 1)
+	{
+		if (field_f4 >= g_00798378)
+			return 1;
+		if (field_f4 > g_007a94ac)
+			return 0;
+		return -1;
+	}
+	if (field_f4 < g_00857510[0])
+		return -1;
+	if (field_f4 < g_00857510[6])
+		return 0;
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x004ea993
 float tPPD::vfunction114(unsigned char param_1, int param_2, int param_3)
 {
@@ -38,7 +65,6 @@ float tPPD::vfunction118(unsigned char param_1)
 
 // HYPOTHESIS: the table handed to fn_004d6f22 with its entry count; its element type is not
 // known.
-extern const float g_00857510[];
 
 // HYPOTHESIS: the member of the 0x148 object that 0x004d6fd4 is, declared as its unit
 // defines it.
