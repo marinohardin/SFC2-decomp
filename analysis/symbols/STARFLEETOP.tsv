@@ -18624,7 +18624,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a0740	function	fn_006a0740					none
 0x006a0760	function	tTexBmp::~tTexBmp	tTexBmp				rtti
 0x006a0770	function	tTexMgr::mDone	tTexMgr	?mDone@tTexMgr@@QAEXXZ	add		sdk
-0x006a07d0	function	tTexMgr::mNewTexBmp	tTexMgr	?mNewTexBmp@tTexMgr@@QAEHPBD@Z	callers		sdk
+0x006a07d0	function	tTexMgr::mNewTexBmp	tTexMgr	?mNewTexBmp@tTexMgr@@QAEHPBD@Z	claim		sdk
 0x006a08e0	function	tTexMgr::mDeleteTexBmp	tTexMgr	?mDeleteTexBmp@tTexMgr@@QAEXH@Z	claim		sdk
 0x006a0920	function	tTexMgr::mIDToTexBmp	tTexMgr	?mIDToTexBmp@tTexMgr@@QAEPAVtTexBmp@@H@Z	claim		sdk
 0x006a09d0	function	tFrameTimer::mPause	tFrameTimer	?mPause@tFrameTimer@@QAEXE@Z	add		sdk

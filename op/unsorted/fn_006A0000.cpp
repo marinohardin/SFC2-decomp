@@ -1,3 +1,4 @@
+#include <ctype.h>
 #include <string.h>
 
 #include "unsorted/tSFCTexMgr.h"
@@ -11,6 +12,51 @@ tTexMgr::tTexMgr(int param_1)
     fList = this;
     memset(m0000, 0, sizeof(m0000));
     m4008 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006a07d0
+int tTexMgr::mNewTexBmp(const char *name)
+{
+    if (name && *name)
+    {
+        int i;
+        for (i = 0; i < 0x1000; i++)
+        {
+            tTexMgrBmp* bmp = m0000[i];
+            if (bmp)
+            {
+                const unsigned char* b = (const unsigned char*)name;
+                const unsigned char* a = (const unsigned char*)bmp->field_08;
+                int ca;
+                int cb;
+                do
+                {
+                    ca = tolower(*a++);
+                    cb = tolower(*b++);
+                } while (ca && ca == cb);
+                int diff = ca - cb;
+                if (diff == 0)
+                {
+                    bmp->field_144++;
+                    return i + 1;
+                }
+            }
+        }
+        for (i = 0; i < 0x1000; i++)
+        {
+            tTexMgrBmp* bmp = m0000[i];
+            if (bmp && bmp->field_144 == 0)
+            {
+                if (bmp->mInit(name))
+                {
+                    bmp->field_144++;
+                    return i + 1;
+                }
+                return 0;
+            }
+        }
+    }
+    return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x006a08e0
