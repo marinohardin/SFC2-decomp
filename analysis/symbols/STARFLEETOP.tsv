@@ -18886,8 +18886,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b1c30	function	tClut::mNew	tClut	?mNew@tClut@@SAPAV1@PBUtGLRgbQuad@@@Z	add		sdk
 0x006b1d00	function	tClut::mBuildRamps	tClut	?mBuildRamps@tClut@@IAEXXZ	add		sdk
 0x006b1ee0	function	tClut::mSetPixelFormat	tClut	?mSetPixelFormat@tClut@@SAXABVtGLPixFmt@@@Z	add		sdk
-0x006b1f60	function	tTexInfo::scalar_deleting_destructor	tTexInfo				sdk
-0x006b1f80	function	tTexInfo::~tTexInfo	tTexInfo	??1tTexInfo@@UAE@XZ	add		sdk
+0x006b1f60	function	tTexInfo::scalar_deleting_destructor	tTexInfo	??_GtTexInfo@@UAEPAXI@Z	claim		sdk
+0x006b1f80	function	tTexInfo::~tTexInfo	tTexInfo	??1tTexInfo@@UAE@XZ	claim		sdk
 0x006b2010	function	tTexInfo::mSetPaletteEntries	tTexInfo	?mSetPaletteEntries@tTexInfo@@UAEEKKPBUtGLRgbQuad@@@Z	add		sdk
 0x006b20c0	function	tTexInfo::mSetSurfaceDesc	tTexInfo				sdk
 0x006b20d0	function	tTexInfo::mSetProperties	tTexInfo	?mSetProperties@tTexInfo@@IAEEHHPBUtGLRgbQuad@@@Z	add		sdk
