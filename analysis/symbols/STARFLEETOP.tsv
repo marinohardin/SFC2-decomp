@@ -905,7 +905,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00419d82	function	fn_00419d82					none
 0x00419dd2	function	fn_00419dd2	tEntityShip				vtable
 0x00419e4a	function	fn_00419e4a		?fn_00419e4a@tEntityShip@@QAEXH@Z	add		none
-0x00419e84	function	tNetMsg_kSendVoice::~tNetMsg_kSendVoice	tNetMsg_kSendVoice				rtti
+0x00419e84	function	tNetMsg_kSendVoice::~tNetMsg_kSendVoice	tNetMsg_kSendVoice	?fn_00419e84@tEntityShip@@QAEXH@Z	claim		rtti
 0x0041a061	function	fn_0041a061					none
 0x0041a0d4	function	fn_0041a0d4					none
 0x0041a164	function	fn_0041a164					none
