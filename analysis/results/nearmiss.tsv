@@ -22,6 +22,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0040f86c	FUN_0040f86c	unsorted/tSphere.cpp	structural	25.000	6	0	
 0x004117a5	FUN_004117a5	unsorted/fn_00411790.cpp	structural	7.692	38	0	
 0x004118d6	tEntity_Astral_Organian::~tEntity_Astral_Organian	unsorted/tEntity_Astral_Organian.cpp	structural	93.615	4	0	
+0x00411a72	tEntity_Astral_Edge_O_Space::vfunction67	unsorted/fn_00411A67.cpp	structural	76.683	35	0	
 0x00413ea8	tPhysicalEntity::vfunction49	Source/entity/entity_physical.cpp	registers	99.769	3	0	
 0x00414602	FUN_00414602	unsorted/fn_00414000.cpp	structural	7.500	89	0	
 0x00414bfa	FUN_00414bfa	unsorted/tEntityShip.cpp	structural	30.849	82	0	
@@ -169,6 +170,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0050e7f1	ParseSFCSoundTable::vfunction2	unsorted/ParseSFCSoundTable.cpp	structural	91.375	6	0	
 0x005102ab	tSndMgr_Miles::vfunction33	unsorted/tSndMgr_Miles.cpp	structural	77.241	7	0	
 0x00510b46	FUN_00510b46	unsorted/fn_005109D2.cpp	structural	46.667	4	0	
+0x00512172	FUN_00512172	unsorted/tAIESGOfficer.cpp	structural	60.741	34	0	
 0x00512711	tAIHeavyPhaserOfficer::vfunction18_for_tAIOfficer	unsorted/tAIHeavyPhaserOfficer.cpp	structural	44.091	23	0	
 0x0051460b	tAIWeaponOfficer::vfunction16_for_tAIOfficer	unsorted/tAIWeaponOfficer.cpp	structural	95.926	8	0	
 0x00514f4b	tAIDefensiveOfficer::vfunction6_for_tAIOfficer	unsorted/tAIDefensiveOfficer.cpp	structural	58.292	22	0	
