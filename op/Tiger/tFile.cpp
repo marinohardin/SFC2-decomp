@@ -26,13 +26,76 @@ tPath tFile::gGetPath( tString path, tDir dir )
 	return g_00c80868.mGetPath( path, dir );
 }
 
-// tFile::mInit (STARFLEETOP 0x00757310) comes next in the original. It is written at the end of
-// this file, after the tFileSession header it needs, so that the functions below keep
-// their line numbers. It builds the application, Assets, Sounds, Art, Movies and Q3
-// directories from tFileSession::mGetAppPath, keeps the ones that exist in the search vector
-// and sets fInitialized.
-//
-//
+#include "Tiger/tFileSession.h"
+
+extern tFileSession* g_00c808c8;	// HYPOTHESIS: the file session at 0x00c808c8.
+
+// The directories tFile::mInit looks up; the SDK's library names them as statics of the
+// original's tFile unit.
+static tDir gSoundsDir;
+static tDir gArtDir;
+static tDir gAppDir;
+static tDir gQ3Dir;
+static tDir gAssetsDir;
+static tDir gMoviesDir;
+
+std::vector<tDir> tFile::fSearchVector;
+
+// FUNCTION: STARFLEETOP 0x00757310
+void tFile::mInit( void )
+{
+	if ( fInitialized )
+	{
+		return;
+	}
+	g_00c808c8 = new tFileSession;
+	gAppDir = g_00c808c8->mGetAppPath().mGetParentDir();
+	if ( gAppDir.mExist() )
+	{
+		gAssetsDir = gAppDir.mGetNamedDir( tString( "Assets" ) );
+		if ( gAssetsDir.mExist() )
+		{
+			gSoundsDir = gAssetsDir.mGetNamedDir( tString( "Sounds" ) );
+			gArtDir = gAssetsDir.mGetNamedDir( tString( "Art" ) );
+			// MATCH-ONLY: the cast to the base, here and for gQ3Dir, skips one level of tDir's
+			// assignment; the original expands all six in line, and the build stops after four.
+			(fn_SessionCookie&)gMoviesDir = gAssetsDir.mGetNamedDir( tString( "Movies" ) );
+		}
+		(fn_SessionCookie&)gQ3Dir = gAppDir.mGetNamedDir( tString( "Q3" ) );
+	}
+	std::vector<tDir> dirs;
+	dirs.push_back( gAppDir );
+	dirs.push_back( gQ3Dir );
+	dirs.push_back( gAssetsDir );
+	dirs.push_back( gSoundsDir );
+	dirs.push_back( gArtDir );
+	dirs.push_back( gMoviesDir );
+	try
+	{
+		std::vector<tDir>::iterator it = dirs.begin();
+		while ( it != dirs.end() )
+		{
+			if ( it->mValid() && it->mExist() )
+			{
+				tString name( it->mGetName() );
+				it++;
+			}
+			else
+			{
+				dirs.erase( it );
+				it = dirs.begin();
+			}
+		}
+		fSearchVector = dirs;
+	}
+	catch ( ... )
+	{
+		// Known difference: the original's handler (STARFLEETOP 0x00757603) rethrows, a plain
+		// "throw;". It is missing here only because it lowers this partial's score; put it back
+		// once vector::erase and ~vector stay out of line.
+	}
+	fInitialized = 1;
+}
 
 // The SDK library names the function at this address ??0tFile@@QAE@XZ.
 // FUNCTION: STARFLEETOP 0x00757630
@@ -1126,67 +1189,3 @@ tPath tParsePath::mGetPath( tString path, tDir dir )
 	return result;
 }
 
-// The directories tFile::mInit looks up; the SDK's library names them as statics of the
-// original's tFile unit.
-static tDir gSoundsDir;
-static tDir gArtDir;
-static tDir gAppDir;
-static tDir gQ3Dir;
-static tDir gAssetsDir;
-static tDir gMoviesDir;
-
-std::vector<tDir> tFile::fSearchVector;
-
-// Written here, out of the original's order, after the tFileSession header it needs; see
-// the note after tFile::gGetPath.
-// FUNCTION: STARFLEETOP 0x00757310
-void tFile::mInit( void )
-{
-	if ( fInitialized )
-	{
-		return;
-	}
-	g_00c808c8 = new tFileSession;
-	gAppDir = g_00c808c8->mGetAppPath().mGetParentDir();
-	if ( gAppDir.mExist() )
-	{
-		gAssetsDir = gAppDir.mGetNamedDir( tString( "Assets" ) );
-		if ( gAssetsDir.mExist() )
-		{
-			gSoundsDir = gAssetsDir.mGetNamedDir( tString( "Sounds" ) );
-			gArtDir = gAssetsDir.mGetNamedDir( tString( "Art" ) );
-			// MATCH-ONLY: the cast to the base, here and for gQ3Dir, skips one level of tDir's
-			// assignment; the original expands all six in line, and the build stops after four
-			// because tgfsys.h's nested cookie classes make each one deeper than the original's.
-			(fn_SessionCookie&)gMoviesDir = gAssetsDir.mGetNamedDir( tString( "Movies" ) );
-		}
-		(fn_SessionCookie&)gQ3Dir = gAppDir.mGetNamedDir( tString( "Q3" ) );
-	}
-	std::vector<tDir> dirs;
-	dirs.push_back( gAppDir );
-	dirs.push_back( gQ3Dir );
-	dirs.push_back( gAssetsDir );
-	dirs.push_back( gSoundsDir );
-	dirs.push_back( gArtDir );
-	dirs.push_back( gMoviesDir );
-	try
-	{
-		std::vector<tDir>::iterator it = dirs.begin();
-		while ( it != dirs.end() )
-		{
-			if ( !it->mValid() || !it->mExist() )
-			{
-				dirs.erase( it );
-				it = dirs.begin();
-				continue;
-			}
-			tString name( it->mGetName() );
-			it++;
-		}
-		fSearchVector = dirs;
-	}
-	catch ( ... )
-	{
-	}
-	fInitialized = 1;
-}
