@@ -69,6 +69,9 @@ class tA3WeaponButton : public tWeaponButtonBase
 public:
 	tA3WeaponButton();
 	virtual ~tA3WeaponButton();
+	// HYPOTHESIS: slot 61 (+0xf4); 0x0048d8f6 passes a schematic's prefix ("PlayerSchem") and the
+	// name of a weapon's place in it ("Weapon1" on).
+	virtual void vfunction62( const char *prefix, const char *name );
 	void fn_004d683d(int param_1, int param_2);
 
 	int field_1fc;
