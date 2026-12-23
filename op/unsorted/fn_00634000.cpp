@@ -1,6 +1,7 @@
 //	Functions of the page at 0x00634000 with no unit evidence.
 
 #include "Tiger/tFSCookiePart.h"
+#include "Tiger/tFSSession.h"
 #include "unsorted/tQueue.h"
 
 // FUNCTION: STARFLEETOP 0x00634ea0
@@ -52,4 +53,11 @@ tQueueList<tPath>::~tQueueList()
 		fHead = node->fNext;
 		delete node;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00634f80
+twDir::twDir( const tString &name, tVolume volume, tDir parent ): tgDir( name, volume, parent )
+{
+	mMakeFullPath();
+	f_64 = f_24 + f_8c;
 }

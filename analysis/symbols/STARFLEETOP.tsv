@@ -16559,7 +16559,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00634ef0	function	tQueueList<tVolume>::~tQueueList<tVolume>	tQueueList<tVolume>	??1?$tQueueList@VtVolume@@@@UAE@XZ	claim		mangled
 0x00634f20	function	tQueueList<tDir>::~tQueueList<tDir>	tQueueList<tDir>	??1?$tQueueList@VtDir@@@@UAE@XZ	claim		mangled
 0x00634f50	function	tQueueList<tPath>::~tQueueList<tPath>	tQueueList<tPath>	??1?$tQueueList@VtPath@@@@UAE@XZ	claim		mangled
-0x00634f80	function	twDir::twDir	twDir	??0twDir@@QAE@ABVtString@@VtVolume@@VtDir@@@Z	mangled		mangled
+0x00634f80	function	twDir::twDir	twDir	??0twDir@@QAE@ABVtString@@VtVolume@@VtDir@@@Z	claim		mangled
 0x00635050	function	tgDir::tgDir	tgDir	??0tgDir@@QAE@ABVtString@@VtVolume@@VtDir@@@Z	mangled		mangled
 0x00635110	function	twPath::twPath	twPath	??0twPath@@QAE@ABVtString@@VtDir@@@Z	mangled		mangled
 0x006351e0	function	tgPath::tgPath	tgPath	??0tgPath@@QAE@ABVtString@@VtDir@@@Z	mangled		mangled

@@ -256,6 +256,8 @@ public:
 	// HYPOTHESIS: inline, as twDir's copy constructor (STARFLEETOP 0x00622870) has it expanded;
 	// the volume cookie is built with the base's stores only, as in tgVolume::tgVolume.
 	tgDir();
+	// Named by the exe's symbol, STARFLEETOP 0x00635050.
+	tgDir( const tString &name, tVolume volume, tDir parent );
 
 	// HYPOTHESIS: the first virtual, as tDir::mGetName (STARFLEETOP 0x0061dbf0) calls it through
 	// the vtable's first slot on the resolved directory.
