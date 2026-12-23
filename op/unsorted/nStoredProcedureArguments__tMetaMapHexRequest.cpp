@@ -5,7 +5,9 @@
 
 #include "unsorted/nStoredProcedureArguments__tMetaMapHexRequest.h"
 
+using namespace nStoredProcedureArguments;
+
 // FUNCTION: STARFLEETOP 0x0054cf43
-nStoredProcedureArguments::tMetaMapHexRequest::tMetaMapHexRequest()
+tMetaMapHexRequest::tMetaMapHexRequest()
 {
 }

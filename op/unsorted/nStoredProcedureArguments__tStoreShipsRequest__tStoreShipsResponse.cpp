@@ -26,7 +26,7 @@ namespace nStoredProcedureArguments { class tStoreShipsRequest::tStoreShipsRespo
 using namespace nStoredProcedureArguments;
 
 // FUNCTION: STARFLEETOP 0x0055a99c
-void tStoreShipsRequest::tStoreShipsResponse::fn_0055a99c( nDataStore::tOutput& output ) const
+void nStoredProcedureArguments::tStoreShipsRequest::tStoreShipsResponse::fn_0055a99c( nDataStore::tOutput& output ) const
 {
 	// MATCH-ONLY: the call goes to tDateAndTime::StreamOut, as in 0x00557a4e.
 	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
@@ -36,7 +36,7 @@ void tStoreShipsRequest::tStoreShipsResponse::fn_0055a99c( nDataStore::tOutput& 
 }
 
 // FUNCTION: STARFLEETOP 0x0055a9c7
-void tStoreShipsRequest::tStoreShipsResponse::fn_0055a9c7( nDataStore::tInput& input )
+void nStoredProcedureArguments::tStoreShipsRequest::tStoreShipsResponse::fn_0055a9c7( nDataStore::tInput& input )
 {
 	tResponse::StreamIn( input );
 	nDataStore::operator>>( input, *(std::vector<tShip>*)field_10 ) >> field_20;

@@ -35,7 +35,7 @@ namespace nStoredProcedureArguments { class tUpdateCharactersRequest::tUpdateCha
 using namespace nStoredProcedureArguments;
 
 // FUNCTION: STARFLEETOP 0x005539d8
-void tUpdateCharactersRequest::tUpdateCharactersResponse::fn_005539d8( nDataStore::tOutput& output ) const
+void nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersResponse::fn_005539d8( nDataStore::tOutput& output ) const
 {
 	// MATCH-ONLY: the call goes to tDateAndTime::StreamOut, as in 0x00557a4e.
 	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
@@ -44,7 +44,7 @@ void tUpdateCharactersRequest::tUpdateCharactersResponse::fn_005539d8( nDataStor
 }
 
 // FUNCTION: STARFLEETOP 0x00553a03
-void tUpdateCharactersRequest::tUpdateCharactersResponse::fn_00553a03( nDataStore::tInput& input )
+void nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersResponse::fn_00553a03( nDataStore::tInput& input )
 {
 	tResponse::StreamIn( input );
 	fn_0053d754( input, (fn_0042b0fd_owner&)field_10 ) >> (std::vector< fn_0054340c_owner >&)field_20;

@@ -6,7 +6,9 @@
 #include "unsorted/nStoredProcedureArguments__tMetaMapSizeRequest.h"
 #include "unsorted/nSwitch__tAddress.h"
 
+using namespace nStoredProcedureArguments;
+
 // FUNCTION: STARFLEETOP 0x0054e0da
-nStoredProcedureArguments::tMetaMapSizeRequest::tMetaMapSizeRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 ) : nSwitch::tRequestWithResponse( replyAddress, param_2 )
+tMetaMapSizeRequest::tMetaMapSizeRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2 ) : nSwitch::tRequestWithResponse( replyAddress, param_2 )
 {
 }

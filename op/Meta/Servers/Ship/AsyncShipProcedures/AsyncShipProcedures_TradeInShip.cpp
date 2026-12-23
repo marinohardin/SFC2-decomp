@@ -6,12 +6,12 @@
 #include "Switch/AsyncProcedure.h"
 #include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
 
+
+
 // Name from the exe's RTTI.
-namespace nAsyncShipProcedures
+namespace nAsyncShipProcedures { class tTradeInShip : public nSwitch::tAsyncProcedure
 {
 
-class tTradeInShip : public nSwitch::tAsyncProcedure
-{
 public:
 	virtual ~tTradeInShip();
 
@@ -29,6 +29,6 @@ using namespace nAsyncShipProcedures;
 // MATCH-ONLY: the body is empty on purpose; the bytes are the compiler's own member and base
 // destruction, as in 0x00589a43.
 // FUNCTION: STARFLEETOP 0x00589048
-tTradeInShip::~tTradeInShip()
+nAsyncShipProcedures::tTradeInShip::~tTradeInShip()
 {
 }

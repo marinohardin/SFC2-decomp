@@ -14,7 +14,7 @@ nStoredProcedureArguments::tGetNewsRequest::tGetNewsRequest()
 }
 
 // FUNCTION: STARFLEETOP 0x0055c98c
-nStoredProcedureArguments::tGetNewsRequest::tGetNewsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& id )
+nStoredProcedureArguments::tGetNewsRequest::tGetNewsRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2, const nDatabase::tID& id )
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( id )
 {
 }

@@ -2,8 +2,10 @@
 
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/GetPreparedMissionRequest.h"
 
+using namespace nStoredProcedureArguments;
+
 // FUNCTION: STARFLEETOP 0x00550b4e
-nStoredProcedureArguments::tGetPreparedMissionRequest::tGetPreparedMissionResponse::tGetPreparedMissionResponse( int32 param_1 )
+tGetPreparedMissionRequest::tGetPreparedMissionResponse::tGetPreparedMissionResponse( int32 param_1 )
 	: tResponse( param_1 )
 {
 }

@@ -5,8 +5,10 @@
 
 #include "unsorted/nStoredProcedureArguments__tTurnAnnouncement.h"
 
+using namespace nStoredProcedureArguments;
+
 // FUNCTION: STARFLEETOP 0x0054f40b
-nStoredProcedureArguments::tTurnAnnouncement::tTurnAnnouncement()
+tTurnAnnouncement::tTurnAnnouncement()
 {
 }
 

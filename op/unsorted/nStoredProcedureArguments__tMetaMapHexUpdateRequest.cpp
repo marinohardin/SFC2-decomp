@@ -5,8 +5,10 @@
 
 #include "unsorted/nStoredProcedureArguments__tMetaMapHexUpdateRequest.h"
 
+using namespace nStoredProcedureArguments;
+
 // FUNCTION: STARFLEETOP 0x0054d106
-nStoredProcedureArguments::tMetaMapHexUpdateRequest::tMetaMapHexUpdateRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
+tMetaMapHexUpdateRequest::tMetaMapHexUpdateRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
 	: tRequestWithResponse( replyAddress, param_2 )
 {
 }

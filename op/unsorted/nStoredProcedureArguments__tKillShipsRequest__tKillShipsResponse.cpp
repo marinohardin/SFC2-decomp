@@ -8,9 +8,11 @@
 // MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
 template<> std::vector<nDatabase::tID>::~vector();
 
+using namespace nStoredProcedureArguments;
+
 // MATCH-ONLY: the cast; the original hands the argument's word to tResponse's constructor.
 // FUNCTION: STARFLEETOP 0x0055919d
-nStoredProcedureArguments::tKillShipsRequest::tKillShipsResponse::tKillShipsResponse( const tKillShipsRequest* pRequest )
+tKillShipsRequest::tKillShipsResponse::tKillShipsResponse( const tKillShipsRequest* pRequest )
 	: tResponse( (int32)pRequest )
 {
 }

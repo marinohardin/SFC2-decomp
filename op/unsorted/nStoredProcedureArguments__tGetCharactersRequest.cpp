@@ -10,8 +10,10 @@
 // MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
 template<> std::vector<nDatabase::tID>::~vector();
 
+using namespace nStoredProcedureArguments;
+
 // FUNCTION: STARFLEETOP 0x00553757
-nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersRequest()
+tGetCharactersRequest::tGetCharactersRequest()
 	: field_28( false )
 {
 }

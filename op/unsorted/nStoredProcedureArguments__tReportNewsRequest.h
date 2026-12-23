@@ -17,12 +17,15 @@ namespace nStoredProcedureArguments { class tReportNewsRequest : public nSwitch:
 		// Declared so that the class is not abstract: tStreamable's StreamIn is pure.
 		virtual void StreamIn( nDataStore::tInput& input );
 
-		class tReportNewsRequestResponse : public nSwitch::tResponse
-		{
-		public:
-			tReportNewsRequestResponse();
-			tNewsStory field_10;
-		};
+		class tReportNewsRequestResponse;
+	};
+}
+
+namespace nStoredProcedureArguments { class tReportNewsRequest::tReportNewsRequestResponse : public nSwitch::tResponse
+	{
+	public:
+		tReportNewsRequestResponse();
+		tNewsStory field_10;
 	};
 }
 

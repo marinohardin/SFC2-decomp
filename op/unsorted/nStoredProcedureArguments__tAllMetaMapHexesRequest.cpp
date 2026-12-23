@@ -6,7 +6,9 @@
 #include "unsorted/nStoredProcedureArguments__tAllMetaMapHexesRequest.h"
 #include "unsorted/nSwitch__tAddress.h"
 
+using namespace nStoredProcedureArguments;
+
 // FUNCTION: STARFLEETOP 0x0054acea
-nStoredProcedureArguments::tAllMetaMapHexesRequest::tAllMetaMapHexesRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 ) : nSwitch::tRequestWithResponse( replyAddress, param_2 )
+tAllMetaMapHexesRequest::tAllMetaMapHexesRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 ) : nSwitch::tRequestWithResponse( replyAddress, param_2 )
 {
 }

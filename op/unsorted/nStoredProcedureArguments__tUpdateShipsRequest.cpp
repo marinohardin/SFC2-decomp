@@ -30,8 +30,10 @@ namespace nStoredProcedureArguments
 // MATCH-ONLY: declared only, so that the destructor is called out of line (0x0054d244).
 template<> std::vector<nDatabase::tDatabaseObjectUpdate>::~vector();
 
+using namespace nStoredProcedureArguments;
+
 // FUNCTION: STARFLEETOP 0x0055c741
-nStoredProcedureArguments::tUpdateShipsRequest::tUpdateShipsRequest()
+tUpdateShipsRequest::tUpdateShipsRequest()
 {
 }
 

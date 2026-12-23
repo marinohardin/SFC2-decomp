@@ -26,8 +26,10 @@ namespace nStoredProcedureArguments
 
 };
 
+using namespace nStoredProcedureArguments;
+
 // FUNCTION: STARFLEETOP 0x0054b311
-nStoredProcedureArguments::tAllMetaMapHexesStore::tAllMetaMapHexesStore( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
+tAllMetaMapHexesStore::tAllMetaMapHexesStore( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
 	: tRequestWithResponse( replyAddress, param_2 )
 {
 }

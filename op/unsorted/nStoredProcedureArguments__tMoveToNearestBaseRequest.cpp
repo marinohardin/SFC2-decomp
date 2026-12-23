@@ -5,8 +5,10 @@
 
 #include "unsorted/nStoredProcedureArguments__tMoveToNearestBaseRequest.h"
 
+using namespace nStoredProcedureArguments;
+
 // FUNCTION: STARFLEETOP 0x005555cd
-nStoredProcedureArguments::tMoveToNearestBaseRequest::tMoveToNearestBaseRequest()
+tMoveToNearestBaseRequest::tMoveToNearestBaseRequest()
 {
 }
 

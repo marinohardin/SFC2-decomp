@@ -5,7 +5,9 @@
 
 #include "unsorted/nStoredProcedureArguments__tRegisterForTurnBreakRequest.h"
 
+using namespace nStoredProcedureArguments;
+
 // FUNCTION: STARFLEETOP 0x0054f19c
-nStoredProcedureArguments::tRegisterForTurnBreakRequest::tRegisterForTurnBreakRequest()
+tRegisterForTurnBreakRequest::tRegisterForTurnBreakRequest()
 {
 }

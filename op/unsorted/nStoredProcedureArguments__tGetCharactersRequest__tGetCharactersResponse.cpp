@@ -2,8 +2,10 @@
 
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 
+using namespace nStoredProcedureArguments;
+
 // FUNCTION: STARFLEETOP 0x005536da
-nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse::tGetCharactersResponse( int32 param_1 )
+tGetCharactersRequest::tGetCharactersResponse::tGetCharactersResponse( int32 param_1 )
 	: tResponse( param_1 )
 {
 }

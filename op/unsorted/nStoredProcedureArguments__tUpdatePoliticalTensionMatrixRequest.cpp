@@ -5,7 +5,9 @@
 
 #include "unsorted/nAsyncMapProcedures__tUpdatePoliticalTensionMatrix.h"
 
+using namespace nStoredProcedureArguments;
+
 // FUNCTION: STARFLEETOP 0x0054e3a7
-nStoredProcedureArguments::tUpdatePoliticalTensionMatrixRequest::tUpdatePoliticalTensionMatrixRequest()
+tUpdatePoliticalTensionMatrixRequest::tUpdatePoliticalTensionMatrixRequest()
 {
 }

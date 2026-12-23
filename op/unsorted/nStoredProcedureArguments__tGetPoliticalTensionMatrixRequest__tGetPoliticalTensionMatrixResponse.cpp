@@ -5,8 +5,10 @@
 
 #include "unsorted/nStoredProcedureArguments__tGetPoliticalTensionMatrixRequest.h"
 
+using namespace nStoredProcedureArguments;
+
 // FUNCTION: STARFLEETOP 0x0054e1fd
-nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse::tGetPoliticalTensionMatrixResponse()
+tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse::tGetPoliticalTensionMatrixResponse()
 	: tResponse( 0 )
 {
 }
