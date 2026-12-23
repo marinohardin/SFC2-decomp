@@ -16553,7 +16553,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00634810	function	twIORequestQueue::mAdd	twIORequestQueue	?mAdd@twIORequestQueue@@QAEXVtwIORequest@@@Z	claim		claim
 0x00634940	function	twIORequestQueueManager::~twIORequestQueueManager	twIORequestQueueManager	??1twIORequestQueueManager@@QAE@XZ	claim		claim
 0x00634b50	function	twIORequestQueueManager::mRequest	twIORequestQueueManager	?mRequest@twIORequestQueueManager@@QAEXVtwIORequest@@@Z	claim		claim
-0x00634dd0	function	tgVolume::tgVolume	tgVolume	??0tgVolume@@QAE@ABVtString@@@Z	mangled		mangled
+0x00634dd0	function	tgVolume::tgVolume	tgVolume	??0tgVolume@@QAE@ABVtString@@@Z	claim		mangled
 0x00634e50	function	tgVolume::mCookie	tgVolume	?mCookie@tgVolume@@QAE?AVtVolume@@AAV2@@Z	mangled		mangled
 0x00634ea0	function	tgPath::mCookie	tgPath	?mCookie@tgPath@@QAE?AVtPath@@AAV2@@Z	mangled		mangled
 0x00634ef0	function	tQueueList<tVolume>::~tQueueList<tVolume>	tQueueList<tVolume>	??1?$tQueueList@VtVolume@@@@UAE@XZ	mangled		mangled

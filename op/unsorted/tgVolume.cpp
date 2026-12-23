@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tgVolume.cpp
-// Functions: 0x00634dd0 to 0x00634e50, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include <windows.h>
+#include "Tiger/tsay.h"
+#include "Tiger/tFSSession.h"
+
+// HYPOTHESIS: the build stores f_34's session cookie once more after the tVolume vtable pointer
+// (tVolume's inline constructor in Tiger/tgfsys.h); the original does not.
+// FUNCTION: STARFLEETOP 0x00634dd0
+tgVolume::tgVolume( const tString &name )
+{
+	f_04 = name;
+}
