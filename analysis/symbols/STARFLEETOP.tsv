@@ -4398,7 +4398,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048ff3c	function	tESGPanel::tESGPanel	tESGPanel	??0tESGPanel@@QAE@PAVtBaseWeapon@@@Z	claim		rtti
 0x0048ffc9	function	fn_0048ffc9		?fn_0048ffc9@@YAPAXPAX@Z	claim		none
 0x0048ffce	function	fn_0048ffce	tESGPanel				vtable
-0x0049003b	function	fn_0049003b	tESGPanel				vtable
+0x0049003b	function	fn_0049003b	tESGPanel	?vfunction5@tESGPanel@@UAEXPAH@Z	claim		vtable
 0x00490100	function	tPPDPanel::tPPDPanel	tPPDPanel	??0tPPDPanel@@QAE@PAVtBaseWeapon@@@Z	claim		claim
 0x00490194	function	fn_00490194	tPPDPanel	?vfunction5@tPPDPanel@@UAEXPAH@Z	claim		none
 0x004902ed	function	tFusionPanel::tFusionPanel	tFusionPanel	??0tFusionPanel@@QAE@PAVtBaseWeapon@@@Z	claim		claim

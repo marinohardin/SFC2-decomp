@@ -7,6 +7,9 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tESG2.h"
 #include "unsorted/tPlayerShadow.h"
+#include "unsorted/tObject_0040ce21.h"
+
+long fn_004d3551( long arg1, long arg2 );
 
 // The panel's name.
 extern const char *g_0084d170;
@@ -25,6 +28,7 @@ class tESGPanel : public tArea6Panel
 {
 public:
 	tESGPanel( tBaseWeapon *weapon );					// 0x0048ff3c
+	virtual void vfunction5( int *p );					// slot 4, 0x0049003b
 };
 
 // HYPOTHESIS: the weapon is an ESG (tESG2, for its slots past tBaseWeapon's last).
@@ -48,4 +52,27 @@ tESGPanel::tESGPanel( tBaseWeapon *weapon )
 void* fn_0048ffc9(void* p)
 {
     return p;
+}
+
+// FUNCTION: STARFLEETOP 0x0049003b
+void tESGPanel::vfunction5( int *p )
+{
+	if( *p != 0x1009f )
+		return;
+	tESG2 *esg = (tESG2 *)field_04;
+	int mode = fn_004d3551( (long)"A6_ESG", (long)"ESGRadius" ) - 1;
+	if( mode == 4 )
+	{
+		static tObject_0040ce21 marker( "Blast" );
+		esg->vfunction63();
+	}
+	else
+	{
+		vfunction2( 2 );
+		// HYPOTHESIS: the slot answers a byte; the shared headers type it int.
+		if( (char)esg->vfunction64() != true )
+			esg->vfunction62();
+		esg->vfunction153( mode );
+	}
+	static tObject_0040ce21 marker( "A6 ESG Radius Radio" );
 }
