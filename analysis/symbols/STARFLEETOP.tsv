@@ -1073,7 +1073,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00421228	function	fn_00421228	tEntity_MineBlast	?vfunction11@tEntity_MineBlast@@UAEXAAVtSFCStream@@K@Z	claim		none
 0x0042128c	function	fn_0042128c	tEntity_MineBlast	?vfunction3@tEntity_MineBlast@@UAEXXZ	claim		none
 0x004212d7	function	fn_004212d7	tEntity_MineBlast	?vfunction22@tEntity_MineBlast@@UAEXIPAX@Z	claim		none
-0x0042135f	function	tEntity_HellboreBlast::tEntity_HellboreBlast	tEntity_HellboreBlast	??0tEntity_HellboreBlast@@QAE@JH@Z	add		rtti
+0x0042135f	function	tEntity_HellboreBlast::tEntity_HellboreBlast	tEntity_HellboreBlast	??0tEntity_HellboreBlast@@QAE@JH@Z	claim		rtti
 0x004214be	function	fn_004214be	tEntity_HellboreBlast	?vfunction18@tEntity_HellboreBlast@@UAEHXZ	claim		none
 0x004214c2	function	tEntity_HellboreBlast::scalar_deleting_destructor	tEntity_HellboreBlast	??_GtEntity_HellboreBlast@@UAEPAXI@Z	claim		rtti
 0x004214de	function	tEntity_HellboreBlast::~tEntity_HellboreBlast	tEntity_HellboreBlast	??1tEntity_HellboreBlast@@UAE@XZ	claim		claim
@@ -7368,7 +7368,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f7b83	function	fn_004f7b83					none
 0x004f7d32	function	fn_004f7d32	tFx_HellboreBlast				vtable
 0x004f7fee	function	fn_004f7fee		?fn_004f7fee@@YAXPAM@Z	claim		none
-0x004f8057	function	fn_004f8057					none
+0x004f8057	function	fn_004f8057		?fn_004f8057@@YAPAVtFx_Base@@MJUtPoint3@@M@Z	add		none
 0x004f819c	function	fn_004f819c		?fn_004f819c@@YAXXZ	claim		none
 0x004f81e2	function	tFx_Hypermass::tFx_Hypermass	tFx_Hypermass	??0tFx_Hypermass@@QAE@XZ	claim		claim
 0x004f823d	function	fn_004f823d	tFx_Hypermass	?vfunction12@tFx_Hypermass@@UAEXABUtPoint3@@0M@Z	claim		none
