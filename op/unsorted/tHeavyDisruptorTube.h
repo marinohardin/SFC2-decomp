@@ -33,6 +33,11 @@ public:
 	// 0x004dfbf9, vftable offset 0x1dc.
 	virtual float vfunction120(unsigned char param_1);
 
+	// 0x004dfd58, vftable offset 0x21c.
+	virtual int vfunction136(char param_1);
+	// HYPOTHESIS: called on this with the float returned by fn_004d786e.
+	void fn_004dfc16(float param_1);
+
 	// 0x004df88b, vftable offset 0x234.
 	virtual float vfunction142(char param_1, unsigned char param_2);
 	// 0x004df8e4, vftable offset 0x238.
