@@ -18762,7 +18762,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a85f0	function	tD3DViewMgr::mEnumTexFmtsCallback	tD3DViewMgr				sdk
 0x006a8730	function	tGLPixFmt::~tGLPixFmt	tGLPixFmt				rtti
 0x006a8770	function	tD3DViewMgr::mInitTextures	tD3DViewMgr				sdk
-0x006a87a0	function	tD3DViewMgr::mDoneTextures	tD3DViewMgr	?mDoneTextures@tD3DViewMgr@@IAEXXZ	add		sdk
+0x006a87a0	function	tD3DViewMgr::mDoneTextures	tD3DViewMgr	?mDoneTextures@tD3DViewMgr@@IAEXXZ	claim		sdk
 0x006a8860	function	tD3DViewMgr::mSetCurrentTexture	tD3DViewMgr				sdk
 0x006a8930	function	tD3DViewMgr::mCreateTexture	tD3DViewMgr	?fn_006a8930@tD3DViewMgr@@QAEPAVtTexFace@@HPAUtTexFormat@@HHPAE@Z	claim		sdk
 0x006a8e50	function	tD3DViewMgr::mLoadTexture	tD3DViewMgr				sdk
