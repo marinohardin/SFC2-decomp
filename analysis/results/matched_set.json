@@ -88183,6 +88183,15 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x006a0ee0": {
+   "name": "tGLPixFmt::tGLPixFmt",
+   "symbol": "??0tGLPixFmt@@QAE@W4ePixFmtID@0@@Z",
+   "unit": "unsorted/fn_006A0000.cpp",
+   "size": 176,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x006a0f90": {
    "name": "FUN_006a0f90",
    "symbol": "?mSetFormatRGB@tGLPixFmt@@QAEEKKKKK@Z",

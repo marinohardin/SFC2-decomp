@@ -9801,6 +9801,7 @@ address	size	symbol	source	modes	decorated
 0x006a0bb0	410	tFrameTimer::mNewFrame()	unsorted/fn_006A0000.cpp	vc6 guest	?mNewFrame@tFrameTimer@@QAEXXZ
 0x006a0d50	313	tFrameTimer::mGetTick()	unsorted/fn_006A0000.cpp	vc6 guest	?mGetTick@tFrameTimer@@QAENXZ
 0x006a0e90	71	tGLPixFmt::tComponent::mSetMask(unsigned long)	unsorted/fn_006A0000.cpp	vc6 guest	?mSetMask@tComponent@tGLPixFmt@@QAEXK@Z
+0x006a0ee0	170	tGLPixFmt::tGLPixFmt(ePixFmtID)	unsorted/fn_006A0000.cpp	vc6	??0tGLPixFmt@@QAE@W4ePixFmtID@0@@Z
 0x006a0f90	451	tGLPixFmt::mSetFormatRGB(unsigned long,unsigned long,unsigned long,unsigned long,unsigned long)	unsorted/fn_006A0000.cpp	vc6 guest	?mSetFormatRGB@tGLPixFmt@@QAEEKKKKK@Z
 0x006a1160	56	tGLPixFmt::mSetFormatPAL8()	unsorted/fn_006A1000.cpp	vc6 guest	?mSetFormatPAL8@tGLPixFmt@@QAEEXZ
 0x006a11a0	71	tGLPixFmt::operator!=(const tGLPixFmt&) const	unsorted/fn_006A1000.cpp	vc6 guest	??9tGLPixFmt@@QBEEABV0@@Z
