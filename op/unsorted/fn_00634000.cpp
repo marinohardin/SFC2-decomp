@@ -18,3 +18,17 @@ tQueueList<tVolume>::~tQueueList()
 		delete node;
 	}
 }
+
+// HYPOTHESIS: as for the volume list, the original also had this definition inline somewhere, as
+// its deleting destructor (at 0x00620900, not claimed) has the body expanded.
+// FUNCTION: STARFLEETOP 0x00634f20
+tQueueList<tDir>::~tQueueList()
+{
+	while ( fHead )
+	{
+		tQueueListObj	*node = fHead;
+
+		fHead = node->fNext;
+		delete node;
+	}
+}
