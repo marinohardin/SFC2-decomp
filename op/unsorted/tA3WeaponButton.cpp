@@ -1,4 +1,5 @@
 #include "unsorted/tA3WeaponButton.h"
+#include "unsorted/tShadowBase.h"
 #include "unsorted/tSurface.h"
 #include <string.h>
 
@@ -95,6 +96,41 @@ void tA3WeaponButton::vfunction8( const tRect *area )
 	else if (field_17c == 1)
 	{
 		tControl::vfunction18();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004d6341
+void tA3WeaponButton::vfunction1( long param_1 )
+{
+	switch (param_1)
+	{
+	case 1:
+		vfunction15(false);
+		break;
+	case 2:
+		vfunction15(true);
+		return;
+	case 3:
+		break;
+	default:
+		return;
+	}
+	tValueWeaponStat *stat = dynamic_cast<tValueWeaponStat *>(field_0x4);
+	if (stat)
+	{
+		// HYPOTHESIS: as in tVariableBtn's (0x004d50a0), the second value is read from a copy of
+		// the whole stat.
+		vfunction54(stat->m18.m04);
+		vfunction21(((tWeaponStat)*stat).m0c);
+		vfunction57(0, stat->m18.get_m10(0));
+		vfunction58(stat->m18.get_m2c());
+		vfunction59(stat->m18.get_m24());
+		vfunction56(stat->m18.m28);
+		vfunction63(stat->m18.m30);
+		for (int i = 0; i < 10; i++)
+		{
+			vfunction64(i, stat->m18.m38[i]);
+		}
 	}
 }
 

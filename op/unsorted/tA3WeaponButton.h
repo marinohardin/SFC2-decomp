@@ -39,9 +39,8 @@ public:
 	virtual void vfunction48( int arg );
 	// 0x004d57ba (ret 4): the override of tVariableBtn's slot 53.
 	virtual void vfunction54( int n );
-	// HYPOTHESIS: slot 55; its signature is not known. Declared to hold the positions of the
-	// slots after it.
-	virtual void vfunction56();
+	// HYPOTHESIS: slot 55; 0x004d6341 passes it one integer of the weapon's stat.
+	virtual void vfunction56( int n );
 	virtual void vfunction57( int index, float value );
 	virtual void vfunction58( float value );
 	virtual void vfunction59( float value );
@@ -69,12 +68,19 @@ class tA3WeaponButton : public tWeaponButtonBase
 public:
 	tA3WeaponButton();
 	virtual ~tA3WeaponButton();
+	// 0x004d6341: tNotifiee's slot 0, on the part at +0x110.
+	virtual void vfunction1( long param_1 );
 	virtual void vfunction8( const tRect *area );
 	// 0x004d608d (ret 4): the override of tVarImageBtn's slot 47.
 	virtual void vfunction48( int arg );
 	virtual void vfunction54( int n );
 	// HYPOTHESIS: slot 61, the first after tWeaponButtonBase's.
 	virtual void vfunction62( const char *first, const char *second );
+	// HYPOTHESIS: slot 62; the argument is the one 0x004d6341 passes.
+	virtual void vfunction63( int n );
+	// HYPOTHESIS: slot 63, which 0x004d6341 calls for each of the stat's ten values, is
+	// 0x004d683d, declared below as a plain member; the two declarations should become this one.
+	virtual void vfunction64( int index, int n );
 	void fn_004d683d(int param_1, int param_2);
 
 	int field_1fc;
