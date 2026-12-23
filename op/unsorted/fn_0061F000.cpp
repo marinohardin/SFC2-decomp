@@ -15,6 +15,21 @@ tQueue<tVolume>::~tQueue()
 		pop();
 }
 
+// HYPOTHESIS: the original's push is the template's; it is specialised here like the destructor.
+// FUNCTION: STARFLEETOP 0x0061fcf0
+void tQueue<tVolume>::push( tVolume &item )
+{
+	fn_QueueNode	*node = new fn_QueueNode( item );
+
+	if ( f_04 )
+	{
+		f_08->fNext = node;
+		f_08 = node;
+	}
+	else
+		f_04 = f_08 = node;
+}
+
 // HYPOTHESIS: as above, the deleting destructor (at 0x00620440, not claimed) has this body
 // expanded in the original.
 // FUNCTION: STARFLEETOP 0x0061fdc0
