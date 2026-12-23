@@ -23,6 +23,7 @@ public:
 	virtual float vfunction118(unsigned char param_1);
 	virtual bool vfunction134();
 	virtual float vfunction135(int param_1);
+	virtual int vfunction136(char param_1);
 	virtual float vfunction142(char param_1, unsigned char param_2);	// 0x004dc7da
 	virtual void vfunction148();
 

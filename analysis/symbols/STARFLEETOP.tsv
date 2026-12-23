@@ -6483,7 +6483,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d8f50	function	fn_004d8f50	tBaseWeapon				vtable
 0x004d8f59	function	fn_004d8f59	tAntiDroneRack	?vfunction118@tAntiDroneRack@@UAEME@Z	claim		none
 0x004d8f7f	function	fn_004d8f7f	tAntiDroneRack	?vfunction148@tAntiDroneRack@@UAEXXZ	claim		vtable
-0x004d8fa4	function	fn_004d8fa4	tAntiDroneRack				vtable
+0x004d8fa4	function	fn_004d8fa4	tAntiDroneRack	?vfunction136@tAntiDroneRack@@UAEHD@Z	claim		vtable
 0x004d90b9	function	fn_004d90b9	tAntiDroneRack	?vfunction79@tAntiDroneRack@@UAEMXZ	claim		none
 0x004d91b5	function	fn_004d91b5	tAntiDroneRack				vtable
 0x004d962f	function	tNetMsg_kCreateSeekerAtPoint::~tNetMsg_kCreateSeekerAtPoint	tNetMsg_kCreateSeekerAtPoint				rtti

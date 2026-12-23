@@ -3,6 +3,9 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tEntity_Weapon.h"
+#include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/fn_004e2b02_ship_type.h"
 
 void fn_0040e9df(long *value, tSFCStream &s, unsigned char mode, char *name);
 void fn_0040eac3(unsigned char *value, tSFCStream &s, unsigned char mode, char *name);
@@ -116,6 +119,45 @@ void tAntiDroneRack::vfunction148()
 	// MATCH-ONLY: the cast; 0x004d6fd4 is claimed as a __fastcall free function.
 	fn_004d6fd4((fn_004d77ec_type*)&field_148);
 	field_148.fn_004d6f22(g_00855aec, 4);
+}
+
+// HYPOTHESIS: the answers are the status codes of 0x004d87e3; 1 is too near and 2 too far.
+// FUNCTION: STARFLEETOP 0x004d8fa4
+int tAntiDroneRack::vfunction136(char param_1)
+{
+	fn_004e2b02_ship_type *owner = vfunction33();
+	int status = fn_004d87e3(0);
+	if (status != 0x200)
+		return status;
+	if (!vfunction134())
+		return 8;
+
+	// HYPOTHESIS: the object at 0x2c is the owner's tShipSystems, whose slot 85 is the sensors.
+	tSensorGroupSystem *sensors = (tSensorGroupSystem *)((tShipSystems *)field_2c)->vfunction85();
+	if ((!sensors || sensors->field_18c) && fTarget != -1)
+	{
+		if (owner && owner->vfunction32())
+			return 0x100;
+
+		float distance = g_008e1060.mGetDistanceFromEntities((const tEntity *)vfunction33(), vfunction34());
+		if (distance < 10.0f)
+			return 1;
+		if (distance > 40.0f)
+			return 2;
+
+		tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(vfunction34()->fID);
+		tEntity *target = vfunction34();
+		if (target && (target->fClassification & 4))
+		{
+			// HYPOTHESIS: the field is read as an int, as in 0x004d8eda.
+			int type = *(int *)((tEntity_Weapon *)target)->field_0x1bc;
+			if (type >= 37 && type <= 46 && type != 40)
+				return 0;
+		}
+		if (ship && ship->fn_00419c87())
+			return 0;
+	}
+	return 0x40;
 }
 
 // FUNCTION: STARFLEETOP 0x004d90b9
