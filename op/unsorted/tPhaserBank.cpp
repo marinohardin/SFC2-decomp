@@ -1,3 +1,4 @@
+#include "unsorted/tNetMsg_kCreateDirect.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/fn_004e20f4_field2c_type.h"
 #include "unsorted/fn_004e2895_field148_type.h"
@@ -692,6 +693,111 @@ void tPhaserBank::vfunction39(float param_1)
             if (id > 0)
                 fn_004e2cfb(id);
             fn_004e301e();
+        }
+    }
+}
+
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tEntity_Weapon.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tObject_00426ca8.h"
+
+// HYPOTHESIS: a float constant (80.0) that follows the recovery times at 0x007a7fa8 to
+// 0x007a7fbc in the original's read-only data, so a named one like them, not a literal.
+extern const float g_007a7fc0;
+
+// HYPOTHESIS: point defence: walks the param_1 entries of the team's target list (an entity ID
+// and what is left to do to it), and fires the first ready bank at the first live target in
+// range. The shot's damage comes off the entry, and a finished entry leaves the list. The symbol
+// table lists the address under the message's destructor, but it only has a local of that type.
+// FUNCTION: STARFLEETOP 0x004e2cfb
+void tPhaserBank::fn_004e2cfb(int param_1)
+{
+    fn_004e2b02_ship_type* owner = (fn_004e2b02_ship_type*)vfunction33();
+    int team = owner->field_60;
+    tObject_00426ca8_entry* targets = (tObject_00426ca8_entry*)gObject_0090be60->fn_0042750f(team);
+    for (int n = 0; n < param_1; n++)
+    {
+        tEntity* entity = g_008e1060.mFindID(targets[n].field_0x0);
+        if (entity == 0 || !entity->fIsAlive)
+            continue;
+        float range = g_008e1060.mGetDistanceFromEntities((tEntity*)owner, entity);
+        if (range < g_007a7fc0)
+            field_4d8 = true;
+        // HYPOTHESIS: the int at +0x1bc is a weapon entity's type, 0 to 5 the plasma torpedoes;
+        // tEntity_Weapon declares it as four chars.
+        int type = *(int*)((tEntity_Weapon*)entity)->field_0x1bc;
+        if (range < fn_004e2aaa(targets[n].field_0x4,
+                type == 0 || type == 1 || type == 2 || type == 3 || type == 4 || type == 5))
+        {
+            tEntityShip* ship = (tEntityShip*)g_008e1060.fn_0042496f(targets[n].field_0x0);
+            if (vfunction132((int)entity)
+                && (((entity->fClassification & 4) && entity->fIsAlive == true)
+                    || (ship != 0 && ship->fn_00419c87() == true && ship->fIsAlive == true)))
+            {
+                int kind = *(int*)((tEntity_Weapon*)entity)->field_0x1bc;
+                if ((kind != 15 && kind != 16 && kind != 21 && kind != 22 && kind != 18 && kind != 40 && kind != 5)
+                    || (ship != 0 && ship->fn_00419c87()))
+                {
+                    if (fn_004e3d9a())
+                    {
+                        int i = 0;
+                        int count = vfunction106();
+                        for (; i < count; i++)
+                        {
+                            // HYPOTHESIS: the original clears entry i but tests bank i's first
+                            // entry, i * 4.
+                            if (field_480[i] < 1e-07f)
+                                field_480[i] = 0.0f;
+                            if (field_480[i * 4] == 0.0f)
+                            {
+                                field_4c8 = i;
+                                int damage = fn_004e3598(targets[n].field_0x0, 1);
+                                tNetMsg_kCreateDirect msg;
+                                msg.field_0x4 = targets[n].field_0x0;
+                                msg.field_0x8 = g_008e1060.mGetNextPlayerID();
+                                msg.field_0xd = field_c4;
+                                msg.field_0xc = (unsigned char)fWeaponType;
+                                msg.field_0xe = field_fc;
+                                msg.field_0x10 = damage;
+                                msg.field_0x14 = (unsigned char)vfunction140();
+                                gNetControl.mQueueMsg(&msg, 6, vfunction37(), 0.0);
+                                targets[n].field_0x4 -= damage;
+                                if (targets[n].field_0x4 <= 0)
+                                    gObject_0090be60->fn_00427648(targets[n].field_0x0, team);
+                                return;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        int i = 0;
+                        int count = vfunction106();
+                        for (; i < count; i++)
+                        {
+                            if (field_470[i] < 1e-07f)
+                            {
+                                field_470[i] = 0.0f;
+                                field_4c8 = i;
+                                int damage = fn_004e3598(targets[n].field_0x0, 1);
+                                tNetMsg_kCreateDirect msg;
+                                msg.field_0x4 = targets[n].field_0x0;
+                                msg.field_0x8 = g_008e1060.mGetNextPlayerID();
+                                msg.field_0xd = field_c4;
+                                msg.field_0xc = (unsigned char)fWeaponType;
+                                msg.field_0xe = field_fc;
+                                msg.field_0x10 = damage;
+                                msg.field_0x14 = (unsigned char)vfunction140();
+                                gNetControl.mQueueMsg(&msg, 6, vfunction37(), 0.0);
+                                targets[n].field_0x4 -= damage;
+                                if (targets[n].field_0x4 <= 0)
+                                    gObject_0090be60->fn_00427648(targets[n].field_0x0, team);
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

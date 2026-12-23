@@ -24,6 +24,9 @@ public:
     void fn_004e340e();
     void fn_004e2cfb(int param_1);
     void fn_004e301e();
+    // HYPOTHESIS: the damage of a shot at the entity with the ID param_1, which 0x004e2cfb puts
+    // in the create message; it passes 1 as param_2, whose type and meaning are not known.
+    int fn_004e3598(int param_1, int param_2);
     virtual float vfunction79();
     virtual float vfunction109();
     virtual float vfunction110();
