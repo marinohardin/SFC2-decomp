@@ -2,7 +2,7 @@
 import struct
 
 from conftest import FakeIndex, make_pe
-from harness.lib import coff, target
+from harness.lib import coff, funcs, target
 
 FN = 0x401000          # function address in the fake exe
 CALLEE = 0x401200      # where the exe's call goes
@@ -236,3 +236,59 @@ def test_a_relocation_ending_on_the_last_real_byte_is_kept():
     assert [(r.offset, r.status) for r in t['relocs']] == [(1, 'unverified')]
     assert reloc_names(t) == [(1, '?k@@3HA')]
     assert t['target'] == bytes.fromhex('b800000000' 'cccc')
+
+
+# A function with a catch handler: functions.csv holds the body and the handler's first bytes as
+# separate rows, and the return path after the handler has no row.
+
+PARENT_ROWS = ('address,size,name,kind\n'
+               '00401000,4,TestTry,function\n'
+               '00401004,2,Catch@00401004,eh-funclet\n'
+               '00401006,2,Catch@00401006,eh-funclet\n'
+               '00401010,3,TestNext,function\n')
+TRY_CODE = bytes.fromhex('33c0ebfe' 'b001' 'b002' '5f5ec3')    # body, two funclets, return path
+
+
+def funclet_index(tmp_path, parents):
+    (tmp_path / 'functions.csv').write_text(PARENT_ROWS)
+    (tmp_path / 'parents.tsv').write_text('# invented\nfunclet\tparent\n' + parents)
+    return funcs.FunctionIndex(str(tmp_path / 'functions.csv'), (), str(tmp_path / 'parents.tsv'))
+
+
+def build_try(index, base, original=TRY_CODE):
+    obj = coff.CoffObject(coff.write_object(base, '?f@@YAXXZ', []))
+    exe = coff.PeImage(make_pe(original.ljust(16, b'\x90') + b'\xc3' * 16))
+    return target.build(FN, 4, obj, '?f@@YAXXZ', exe, index)
+
+
+OWN = '00401004\t00401000\n00401006\t00401000\n'
+
+
+def test_a_functions_own_catch_funclets_and_return_path_are_compared(tmp_path):
+    t = build_try(funclet_index(tmp_path, OWN), TRY_CODE)
+    assert t['target'] == TRY_CODE
+    assert t['strict'] is True
+
+
+def test_a_difference_in_the_catch_funclet_or_the_return_path_is_seen(tmp_path):
+    index = funclet_index(tmp_path, OWN)
+    assert build_try(index, bytes.fromhex('33c0ebfe' 'b001' 'b003' '5f5ec3'))['first_diff'] == 7
+    assert build_try(index, bytes.fromhex('33c0ebfe' 'b001' 'b002' '5f5bc3'))['first_diff'] == 9
+
+
+def test_a_rebuild_that_stops_inside_the_funclets_is_held_to_all_of_them(tmp_path):
+    t = build_try(funclet_index(tmp_path, OWN), TRY_CODE[:6])
+    assert t['target'] == TRY_CODE[:8]
+    assert t['strict'] is False
+
+
+def test_a_funclet_of_another_function_still_ends_the_compared_range(tmp_path):
+    t = build_try(funclet_index(tmp_path, '00401004\t00401000\n00401006\t00401010\n'), TRY_CODE)
+    assert t['target'] == TRY_CODE[:6]
+    assert t['strict'] is False
+
+
+def test_the_compared_range_never_enters_the_function_after_the_funclets(tmp_path):
+    t = build_try(funclet_index(tmp_path, OWN), TRY_CODE.ljust(16, b'\x90') + b'\xc3')
+    assert len(t['target']) == 16
+    assert t['strict'] is False

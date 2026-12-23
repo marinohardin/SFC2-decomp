@@ -530,7 +530,7 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
     reuse = bool(reuse and check_all and cache.enabled())
     jobs = jobs or default_jobs()
     rep = Report()
-    index = funcs.FunctionIndex(paths.FUNCTIONS_CSV, paths.SYMBOL_TSVS)
+    index = funcs.FunctionIndex(paths.FUNCTIONS_CSV, paths.SYMBOL_TSVS, paths.FUNCLET_PARENTS)
     cfg = source.load_units()
     data = matched.load(paths.MATCHED_SET)
     released_list = matched.load_released(paths.RELEASED)

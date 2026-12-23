@@ -55,12 +55,16 @@ class Reloc:
                     status=self.status, detail=self.detail, file_local=self.file_local)
 
 
-def target_length(fn_address, fn_size, base_size, exe, next_start):
+def target_length(fn_address, fn_size, base_size, exe, next_start, own_end=None):
     """How many original bytes to compare: the function's size in functions.csv, extended to the
     rebuilt size when that is larger (an analyzer may stop short of an inline jump table) but
-    never into the next function, and trimmed of trailing int3/nop padding."""
+    never into the next function, and trimmed of trailing int3/nop padding. `own_end` is the end
+    of the catch funclets that lie inside the function (funcs.FunctionIndex.extent): a rebuilt
+    function that goes past the size in functions.csv is held to all of them."""
     n = fn_size or base_size
     if base_size > n:
+        if own_end:
+            n = max(n, own_end - fn_address)
         limit = (next_start - fn_address) if next_start else base_size
         n = max(n, min(base_size, limit))
     data = exe.read(fn_address, n)
@@ -85,7 +89,8 @@ def build(fn_address, fn_size, obj, symbol, exe, index):
     them), see coff.py; `relocs` and `strict` keep the real types and are the judge."""
     sec, off, bsize = obj.function(symbol)
     base = sec.data[off:off + bsize]
-    target = bytearray(target_length(fn_address, fn_size, bsize, exe, index.next_start(fn_address)))
+    own_end, next_start = index.extent(fn_address)
+    target = bytearray(target_length(fn_address, fn_size, bsize, exe, next_start, own_end))
     end = real_end(target)
     seen = {}
     relocs, out_relocs, locals_ = [], [], []

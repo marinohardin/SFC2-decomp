@@ -51,6 +51,10 @@ FUNCTIONS_CSV = env_path('HARNESS_FUNCTIONS', os.path.join(REPO, 'ghidra', 'expo
 # Extra name -> address evidence for relocation checks (SDK library matches).
 SYMBOL_TSVS = [os.path.join(REPO, 'analysis', 'results', n) for n in
                ('StarFleetOP_2552_sdklib_fuzzy.tsv', 'StarFleetOP_2552_sdklib_fuzzy_data.tsv')]
+# The parent function of each EH funclet, from the original's EH tables (scripts/progress.py
+# --build-funclet-map): which funclet rows of functions.csv are part of a function's own bytes.
+FUNCLET_PARENTS = os.path.join(REPO, 'analysis', 'results', 'progress', 'op',
+                               'eh_funclet_parents.tsv')
 CL_DOCKER = os.path.join(REPO, 'toolchain', 'bin', 'cl')
 CL_NATIVE = os.path.join(REPO, 'toolchain', 'bin', 'cl-native')
 

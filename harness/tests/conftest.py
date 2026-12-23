@@ -63,3 +63,6 @@ class FakeIndex:
     def next_start(self, address):
         later = [s for s in self.starts if s > address]
         return later[0] if later else None
+
+    def extent(self, address):
+        return None, self.next_start(address)
