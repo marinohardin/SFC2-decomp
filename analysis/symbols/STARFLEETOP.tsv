@@ -18949,7 +18949,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b5ca0	function	fn_006b5ca0	twDLLMgrBase	?mDone@twDLLMgrBase@@UAEXXZ	add		vtable
 0x006b5d30	function	twDLLMgrBase::mEnumerate	twDLLMgrBase	?mEnumerate@twDLLMgrBase@@UAEEPBDP6AEPAVtDLLInfo@1@PAX@Z20H@Z	add		sdk
 0x006b5ee0	function	twDLLMgrBase::mCreateInterface	twDLLMgrBase	?mCreateInterface@twDLLMgrBase@@UAEPAXPBDH@Z	add		sdk
-0x006b5fa0	function	twDLLMgrBase::mFreeInterface	twDLLMgrBase	?mFreeInterface@twDLLMgrBase@@UAEXPAVtDLLInfo@1@@Z	add		sdk
+0x006b5fa0	function	twDLLMgrBase::mFreeInterface	twDLLMgrBase	?mFreeInterface@twDLLMgrBase@@UAEXPAVtDLLInfo@1@@Z	claim		sdk
 0x006b5fe0	function	tView3D_GetVersion		?tView3D_GetVersion@@YAHXZ	claim		claim
 0x006b5ff0	function	CompressSprite		?CompressSprite@@YAPAXHPAVfn_006b5ff0_surface@@HH@Z	claim		claim
 0x006b6080	function	fn_006b6080		?fn_006b6080@@YAHPAXHPAVfn_006b5ff0_surface@@HH@Z	callers		none
