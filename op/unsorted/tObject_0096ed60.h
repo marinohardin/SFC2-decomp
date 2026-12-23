@@ -7,6 +7,7 @@
 #include "Common/BaseTypes.h"
 
 class tString;
+struct tShipSystemsInfo;
 
 // HYPOTHESIS: the record 0x0052ccf9 returns; only the members 0x0060c1c7 reads are placed.
 // m_1c is a kind (0, 1 and 2 are handled); m_3c0 is passed to slot 49 of the object at
@@ -37,6 +38,13 @@ public:
 	int32 fn_0052ca48(char *aText);
 	// HYPOTHESIS: takes a team and its race (0x0060cb1b); the result is not used there.
 	void fn_0052c64e(int32 aTeam, int32 aRace);
+	// HYPOTHESIS: builds a ship-system event and sends it; the symbol table calls 0x0052c6cf
+	// tNetMsg::~tNetMsg (from the message's vtable), but it takes 13 arguments.
+	void fn_0052c6cf(int32 aTeam, int32 aShipID, int32 aAction, int32 aInt0, int32 aInt1,
+		int32 aInt2, int32 aInt3, int32 aInt4, float aFloat0, float aFloat1, float aFloat2,
+		float aFloat3, float aFloat4);
+	// HYPOTHESIS: hands the event to this machine's own mission script.
+	void fn_0052c8c8(tShipSystemsInfo *aInfo);
 	C_0052ccf9 *fn_0052ccf9();
 	// HYPOTHESIS: the mission title; 0x0060c51d copies it into a tString.
 	tString &fn_0052cd2f();
