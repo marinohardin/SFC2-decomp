@@ -7355,7 +7355,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f6ef6	function	tFx_Hellbore::scalar_deleting_destructor	tFx_Hellbore				rtti
 0x004f6f12	function	tFx_Hellbore::~tFx_Hellbore	tFx_Hellbore				rtti
 0x004f6f1d	function	fn_004f6f1d	tFx_Hellbore				vtable
-0x004f6fe9	function	fn_004f6fe9					none
+0x004f6fe9	function	fn_004f6fe9		?fn_004f6fe9@@YAXABVtMatrix@@PAVtView3D@@UtPoint3@@2@Z	add		none
 0x004f7799	function	fn_004f7799		?fn_004f7799@@YAPAVtFx_Hellbore@@XZ	claim		none
 0x004f77f6	function	fn_004f77f6		?fn_004f77f6@@YAXXZ	claim		none
 0x004f77fe	function	tFx_HellboreBlast::tFx_HellboreBlast	tFx_HellboreBlast				rtti
@@ -7364,7 +7364,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f78ca	function	tFx_HellboreBlast::scalar_deleting_destructor	tFx_HellboreBlast				rtti
 0x004f78e6	function	tFx_HellboreBlast::~tFx_HellboreBlast	tFx_HellboreBlast				rtti
 0x004f7925	function	fn_004f7925	tFx_HellboreBlast				vtable
-0x004f798e	function	fn_004f798e					none
+0x004f798e	function	fn_004f798e		?fn_004f798e@tFx_HellboreBlast@@QAEXPAVtView3D@@MM@Z	claim		none
 0x004f7b83	function	fn_004f7b83					none
 0x004f7d32	function	fn_004f7d32	tFx_HellboreBlast				vtable
 0x004f7fee	function	fn_004f7fee		?fn_004f7fee@@YAXPAM@Z	claim		none
