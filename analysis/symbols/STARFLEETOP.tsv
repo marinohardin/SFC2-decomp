@@ -16340,7 +16340,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00627f60	function	tZipInfoMgr::mDone	tZipInfoMgr	?mDone@tZipInfoMgr@@QAEXXZ	claim		claim
 0x00627fa0	function	tZipInfoMgr::mInit	tZipInfoMgr	?mInit@tZipInfoMgr@@QAEEPBD@Z	claim		claim
 0x00628480	function	fn_00628480		?fn_00628480@@YAHPAPBE0@Z	claim		none
-0x006284c0	function	tZipInfoMgr::mFindEntry	tZipInfoMgr	?mFindEntry@tZipInfoMgr@@QBEPBVtZipEntry@1@PBD@Z	mangled		mangled
+0x006284c0	function	tZipInfoMgr::mFindEntry	tZipInfoMgr	?mFindEntry@tZipInfoMgr@@QBEPBVtZipEntry@1@PBD@Z	claim		mangled
 0x00628540	function	fn_00628540		?fn_00628540@@YAHPBDPAPBD@Z	claim		none
 0x00628590	function	tBasicFileZipNamespace::tBasicFileZip::scalar_deleting_destructor	tBasicFileZipNamespace::tBasicFileZip				rtti
 0x006285b0	function	tBasicSoundFileZip::~tBasicSoundFileZip	tBasicSoundFileZip	??1tBasicSoundFileZip@@MAE@XZ	mangled		mangled
@@ -21802,7 +21802,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073a3cd	function	fn_0073a3cd					none
 0x0073a3f1	function	fn_0073a3f1		_vsprintf	callers		none
 0x0073a450	function	__allmul					fid
-0x0073a484	function	fn_0073a484					none
+0x0073a484	function	fn_0073a484		_bsearch	add		none
 0x0073a510	function	fn_0073a510					none
 0x0073a644	function	fn_0073a644					none
 0x0073a671	function	fn_0073a671					none
