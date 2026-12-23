@@ -177,6 +177,8 @@ class tString
 				iterator(int32 index, tString *s, fn_eInlineTwin);
 				iBasicStringElement&	fn_Deref(fn_eInlineTwin);
 				void					fn_PostIncrement(fn_eInlineTwin);
+				// MATCH-ONLY: the inline twin of operator+ (0x00625430), which find inlines.
+				iterator				fn_Add(int32 n, fn_eInlineTwin);
 
 				iBasicStringElement&	operator*();
 				iterator				operator+(int32 n);

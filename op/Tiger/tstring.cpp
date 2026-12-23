@@ -449,8 +449,8 @@ int32 tString::find(const char *s, int32 startPos)
 	return find(str, startPos);
 }
 
-// MATCH-ONLY: the original (/Ob2) inlines end() into find, rfind and mStrICmp and keeps
-// its out-of-line copy after begin(); under /Ob1 its body is written out at those uses.
+// MATCH-ONLY: the original (/Ob2) inlines end() into rfind and mStrICmp and keeps its
+// out-of-line copy after begin(); under /Ob1 its body is written out at those uses.
 
 
 // FUNCTION: STARFLEETOP 0x00625400
@@ -461,60 +461,85 @@ iBasicStringElement& tString::iterator::operator*()
 	return fString->fInstanceControl.fMemSpace[fIndex];
 }
 
+// MATCH-ONLY: the inline twin of iterator(const iterator &) (0x00625380); see the header.
+inline tString::iterator::iterator(const iterator &i, fn_eInlineTwin)
+{
+	fIndex = i.fIndex;
+	fString = i.fString;
+}
+
+// MATCH-ONLY: the inline twin of operator* (0x00625400); see the header.
+inline iBasicStringElement& tString::iterator::fn_Deref(fn_eInlineTwin)
+{
+	if (!fString)
+		throw "Access to uninitialized iterator";
+	return fString->fInstanceControl.fMemSpace[fIndex];
+}
+
+// MATCH-ONLY: stands for operator++(int) (0x006254f0) where the original (/Ob2) inlines it; there
+// the copy it returns stays a call.
 inline tString::iterator tString::iterator::operator++()
 {
-	iterator old = *this;
 	if (fIndex + 1 > fString->fInstanceControl.fDataCount)
 		throw "Access past bounds of tString";
+	iterator old(*this, fn_kInlineTwin);
 	fIndex++;
 	return old;
+}
+
+// MATCH-ONLY: the inline twin of operator+ (0x00625430); see the header. The copy it returns stays a call.
+inline tString::iterator tString::iterator::fn_Add(int32 n, fn_eInlineTwin)
+{
+	if (!fString)
+		throw "Access to uninitialized iterator";
+	if (fIndex + n < 0 || fIndex + n > fString->fInstanceControl.fDataCount)
+		throw "Access past bounds of tString";
+	iterator temp(*this, fn_kInlineTwin);
+	temp.fIndex += n;
+	return temp;
+}
+
+// MATCH-ONLY: these stand for begin() (0x00625b80) and end() (0x00625bd0) where the original (/Ob2)
+// inlines them; there iterator(int32, tString *) stays a call.
+inline tString::iterator fn_BeginInline(tString &s)
+{
+	tString::iterator i(0, &s);
+	return tString::iterator(i, fn_kInlineTwin);
+}
+
+inline tString::iterator fn_EndInline(tString &s)
+{
+	tString::iterator i(s.size(), &s);
+	return tString::iterator(i, fn_kInlineTwin);
 }
 
 // FUNCTION: STARFLEETOP 0x00624020
 int32 tString::find(tString &s, int32 startPos)
 {
-	int32 &pos = startPos;
-	if (pos < 0)
-		pos = 0;
+	if (startPos < 0)
+		startPos = 0;
+	int32 pos = startPos;
 	int32 count = size() - s.size() - pos + 1;
 	if (count <= 0)
 		return -1;
+	iterator base = fn_BeginInline(*this).fn_Add(pos, fn_kInlineTwin);
+	for (;;)
 	{
-		// MATCH-ONLY: the original (/Ob2) inlines begin() here and keeps its out-of-line copy.
-		iterator b = iterator(0, this);
-		// MATCH-ONLY: the original (/Ob2) inlines iterator::operator+ (begin() + pos) here.
-		if (!b.fString)
-			throw "Access to uninitialized iterator";
-		iterator t(b);
-		t.fIndex = b.fIndex + pos;
-		if (t.fIndex < 0 || t.fIndex > b.fString->fInstanceControl.fDataCount)
-			throw "Access past bounds of tString";
-		iterator i(t);
-		for (;;)
+		iTruth match = true;
+		iterator i(base, fn_kInlineTwin);
+		iterator j = fn_BeginInline(s);
+		while (match && j != fn_EndInline(s))
 		{
-			iterator a = i;
-			iterator j = iterator(0, &s);
-			iTruth match;
-			do
-			{
-				iterator e(s.fInstanceControl.fDataCount, &s);
-				if (!(j != e))
-					return pos;
-				// MATCH-ONLY: the original (/Ob2) inlines iterator::operator* here and keeps its
-				// out-of-line copy; under /Ob1 its body is written out.
-				if (!a.fString)
-					throw "Access to uninitialized iterator";
-				if (!j.fString)
-					throw "Access to uninitialized iterator";
-				match = (a.fString->fInstanceControl.fMemSpace[a.fIndex] == j.fString->fInstanceControl.fMemSpace[j.fIndex]);
-				++j;
-				++a;
-			} while (match);
-			pos++;
-			if (--count == 0)
-				break;
-			i++;
+			match = (i.fn_Deref(fn_kInlineTwin) == j.fn_Deref(fn_kInlineTwin));
+			++j;
+			++i;
 		}
+		if (match)
+			return pos;
+		pos++;
+		if (--count == 0)
+			break;
+		base++;
 	}
 	return -1;
 }
@@ -734,13 +759,6 @@ tString::iterator::iterator(const iterator &i)
 	fString = i.fString;
 }
 
-// MATCH-ONLY: the inline twin of iterator(const iterator &) (0x00625380); see the header.
-inline tString::iterator::iterator(const iterator &i, fn_eInlineTwin)
-{
-	fIndex = i.fIndex;
-	fString = i.fString;
-}
-
 // FUNCTION: STARFLEETOP 0x006253a0
 tString::iterator::iterator(int32 index, tString *s)
 {
@@ -831,13 +849,6 @@ inline tString::iterator::iterator(int32 index, tString *s, fn_eInlineTwin)
 		throw "Access to uninitialized iterator";
 	if (fIndex < 0 || fIndex > fString->fInstanceControl.fDataCount)
 		throw "Access past bounds of tString";
-}
-
-inline iBasicStringElement& tString::iterator::fn_Deref(fn_eInlineTwin)
-{
-	if (!fString)
-		throw "Access to uninitialized iterator";
-	return fString->fInstanceControl.fMemSpace[fIndex];
 }
 
 inline void tString::iterator::fn_PostIncrement(fn_eInlineTwin)
