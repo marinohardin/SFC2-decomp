@@ -6,14 +6,23 @@
 
 #include <windows.h>
 #include <ddraw.h>
+#include <stddef.h>
 
-#include "unsorted/tGLSurfMgr.h"
 #include "unsorted/tDDSurface.h"
+
+class tGLPixFmt;
+class tGLSurfMgr;
+class tGLSurface;
+struct tGLRectI;
 
 // The vtable is 0x007b9820 (18 slots: tGLSurfMgr's 17 and the destructor). Names and signatures
 // are the SDK library's symbols at the addresses below. HYPOTHESIS: layout from the offsets the
 // functions use; only what they touch is named.
-class tDDSurfMgr : public tGLSurfMgr
+// The class derives from tGLSurfMgr (RTTI). The base is not declared here, because
+// unsorted/tSfcApp3d.cpp holds the tree's one declaration of it (a stand-in with placeholder
+// slots); until that moves to a header, the base's slots 1 to 4 and its two words are written out
+// below, the slots under the base's own names.
+class tDDSurfMgr
 {
 protected:
 	virtual void mTrueRelease();    // +0x00 0x006b4fc0
@@ -21,13 +30,17 @@ protected:
 public:
 	// The creator (0x006b4fe0) holds the constructor's stores, the call of mResetDataMembers and
 	// the store of fMaster, which the destructor clears.
-	tDDSurfMgr() { mResetDataMembers(); fMaster = this; }
+	tDDSurfMgr() : field_0004( 3 ), field_0008( 0 ) { mResetDataMembers(); fMaster = this; }
 
+	virtual int mAddRef();    // +0x04 0x0069f170
+	virtual tGLSurfMgr *mDispose();    // +0x08 0x0069f180
+	virtual int mRelease();    // +0x0c 0x006a7b00, calls mTrueRelease when the count reaches 0
+	virtual int mGetErrorCode();    // +0x10 0x006454b0, returns field_0004 (an enum of tGLSurfMgr's)
 	virtual unsigned char mEnumDispModes( unsigned char (*)( int, int, int, void * ), void * );    // +0x14 0x006b35c0
 	virtual unsigned char mInitFullScreenFlipping( unsigned int, unsigned int, unsigned int, void *, void *, unsigned int );    // +0x18 0x006b36d0
 	virtual unsigned char mInitFullScreenBitBlt( unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void *, void * );    // +0x1c 0x006b3700
 	virtual unsigned char mInitWindowed( unsigned int, unsigned int, unsigned int, void *, void * );    // +0x20 0x006b3740
-	virtual void mDone();    // +0x24 0x006b37b0, calls tGLSurfMgr::mDone
+	virtual void mDone();    // +0x24 0x006b37b0, calls tGLSurfMgr::mDone (0x006c9980)
 	virtual tGLSurface *mGetFrontBuffer();    // +0x28 0x006b5040
 	virtual tGLSurface *mGetBackBuffer();    // +0x2c 0x006b5050
 	virtual unsigned char mSwapBuffers( unsigned char );    // +0x30 0x006b38c0
@@ -59,6 +72,12 @@ protected:
 	static WNDPROC fOldWndProc;    // 0x00c7c610
 
 public:
+	// tGLSurfMgr's two words. The error code: 0 when the manager is ready, 3 from the constructor,
+	// 4 when an allocation fails.
+	int field_0004;
+	// The reference count.
+	int field_0008;
+
 	char m00c[0x200];
 	char m20c[0x200];
 	char m40c[0x60c - 0x40c];
