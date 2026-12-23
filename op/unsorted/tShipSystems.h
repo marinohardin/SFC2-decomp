@@ -4,6 +4,8 @@
 #ifndef tShipSystems_h
 #define tShipSystems_h 1
 
+class tBaseWeapon;
+class tIndividualShipSystem;
 class tMinMaxFloat;
 template <class T> class tValue;
 class tIndividualShipSystemList;
@@ -74,8 +76,10 @@ public:
     virtual void vfunction52() = 0;
     virtual tShipSystemManager* vfunction53() = 0;
     virtual tTacticalStoresManager* vfunction54() = 0;
-    virtual void vfunction55() = 0;
-    virtual void vfunction56() = 0;
+    // Create the system or the weapon of a kind and add it to the list: the fighter's bodies are
+    // 0x004449dc and 0x00444eef ("tShipSystemsFighter::mNewWeapon"), which pop 4 and 6 arguments.
+    virtual tIndividualShipSystem* vfunction55( int param_1, int param_2, int* param_3, int param_4 ) = 0;
+    virtual tBaseWeapon* vfunction56( int param_1, int param_2, int param_3, int param_4, int param_5, int param_6 ) = 0;
     virtual char* vfunction57() = 0;
     virtual char* vfunction58() = 0;
     virtual int vfunction59() = 0;

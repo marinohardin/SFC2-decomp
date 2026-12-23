@@ -69,8 +69,8 @@ public:
     virtual void vfunction52();
     virtual tShipSystemManager* vfunction53();
     virtual tTacticalStoresManager* vfunction54();
-    virtual void vfunction55();
-    virtual void vfunction56();
+    virtual tIndividualShipSystem* vfunction55( int param_1, int param_2, int* param_3, int param_4 );
+    virtual tBaseWeapon* vfunction56( int param_1, int param_2, int param_3, int param_4, int param_5, int param_6 );
     virtual char* vfunction57();
     virtual char* vfunction58();
     virtual int vfunction59();
