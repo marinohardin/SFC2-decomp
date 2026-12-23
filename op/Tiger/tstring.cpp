@@ -58,19 +58,26 @@ tString::tString(const char *s)
 	mIncorporateCharList(s);
 }
 
+// MATCH-ONLY: the length loop is its own inline level behind the NULL test below, as in the char
+// form above; written in one body, VC6 swaps two registers in the single-character constructor.
+// HYPOTHESIS: the original's name for this helper is unknown.
+inline int32 fn_CharListLength(const iBasicStringElement *s)
+{
+	int32 length = 0;
+	while (*s != 0)
+	{
+		s++;
+		length++;
+	}
+	return length;
+}
+
 // MATCH-ONLY: the original inlines this single-argument form (built with /Ob2).
 inline iTruth tString::mIncorporateCharList(const iBasicStringElement *s)
 {
 	int32 length = 0;
 	if (s != NULL)
-	{
-		const iBasicStringElement *p = s;
-		while (*p != 0)
-		{
-			p++;
-			length++;
-		}
-	}
+		length = fn_CharListLength(s);
 	return mIncorporateCharList(s, length);
 }
 
