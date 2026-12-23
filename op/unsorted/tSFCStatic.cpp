@@ -8,6 +8,8 @@
 #include "unsorted/tSFCStatic.h"
 #include "unsorted/tListBox_Base.h"	// fn_005381a3, c_00c68c24_Object
 #include "unsorted/tAsset.h"
+#include "unsorted/tValueI.h"
+#include "unsorted/c_00692f60_Error.h"	// g_0083b344
 #include "Tiger/tgStrMgr.h"
 #include "Tiger/tsay.h"
 
@@ -162,4 +164,37 @@ void tSFCStatic::vfunction37( tAsset *asset )
 			}
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004cc59e
+tString tSFCStatic::vfunction43()
+{
+	if ( field_0x4 )
+	{
+		tValueI<tString> *string = dynamic_cast< tValueI<tString> * >( field_0x4 );
+		if ( string )
+			return string->m18;
+
+		tValue<long> *integer = dynamic_cast< tValue<long> * >( field_0x4 );
+		if ( integer )
+		{
+			tString text;
+			text.mAppendInt32s( (long)*integer, 1 );
+			return text;
+		}
+
+		tValue<float> *real = dynamic_cast< tValue<float> * >( field_0x4 );
+		if ( real )
+		{
+			tString text;
+			float number = *real;
+			long whole = (long)number;
+			text.mAppendInt32s( whole, 1 );
+			number = ( number - whole ) * 100.0f;
+			text += (iBasicStringElement)'.';
+			text.mAppendInt32s( (long)number, 1 );
+			return text;
+		}
+	}
+	return g_0083b344;
 }
