@@ -25,6 +25,25 @@ unsigned char tGLPixFmt::mSetFormatPAL8()
 	return 1;
 }
 
+// MATCH-ONLY: the original expands operator== in place inside operator!= (the result is made
+// and then negated), though operator== follows it; the profile inlines only what is marked so.
+static inline unsigned char IsSameFormat( const tGLPixFmt& a, const tGLPixFmt& b )
+{
+	if ( a.field_0034 == b.field_0034 )
+	{
+		if ( a.field_0034 != 10 || memcmp( &a.field_0004, &b.field_0004, 4 * sizeof( tGLPixFmt::tComponent ) ) == 0 )
+			return 1;
+	}
+
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006a11a0
+unsigned char tGLPixFmt::operator!=( const tGLPixFmt& other ) const
+{
+	return !IsSameFormat( *this, other );
+}
+
 // FUNCTION: STARFLEETOP 0x006a11f0
 unsigned char tGLPixFmt::operator==( const tGLPixFmt& other ) const
 {
