@@ -4414,7 +4414,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049099e	function	fn_0049099e	tPhaserPanel	?vfunction5@tPhaserPanel@@UAEXPAH@Z	claim		none
 0x00490a40	function	tPhaserXPanel::tPhaserXPanel	tPhaserXPanel				rtti
 0x00490ac5	function	fn_00490ac5	tPhaserXPanel				vtable
-0x00490b3d	function	tHeavyPhotonPanel::tHeavyPhotonPanel	tHeavyPhotonPanel				rtti
+0x00490b3d	function	tHeavyPhotonPanel::tHeavyPhotonPanel	tHeavyPhotonPanel	??0tHeavyPhotonPanel@@QAE@PAVtBaseWeapon@@@Z	claim		rtti
 0x00490bca	function	fn_00490bca	tHeavyPhotonPanel	?vfunction7@tHeavyPhotonPanel@@UAEXXZ	claim		none
 0x00490c03	function	fn_00490c03	tHeavyPhotonPanel				vtable
 0x00490d5c	function	tHeavyDisruptorPanel::tHeavyDisruptorPanel	tHeavyDisruptorPanel				rtti
