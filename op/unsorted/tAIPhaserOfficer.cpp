@@ -2,6 +2,12 @@
 // Evidence:  class (RTTI; original file unknown)
 
 #include "unsorted/tAIWeaponOfficer.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tShipSystems.h"
+
+extern tEntityMgr g_008e1060;
+extern double g_0090bef0;
 
 // HYPOTHESIS: the base is inferred from the offsets 0x00512c58 and 0x00512c83 read only.
 class tAIPhaserOfficer : public tAIWeaponOfficer
@@ -13,7 +19,7 @@ public:
 	float fn_00512d7e();
 
 	float field_0x400;              // +0x400
-	char field_0x404[4];            // +0x404
+	float field_0x404;              // +0x404
 	float field_0x408[4];           // +0x408
 	float field_0x418;              // +0x418
 	float field_0x41c;              // +0x41c
@@ -66,4 +72,27 @@ float tAIPhaserOfficer::vfunction3_for_tPriorityPowerRequest(int *param_1, int p
 	for (int i = 0; i < fNumEntries; i++)
 		obj->field_0x24[i] = share;
 	return left;
+}
+
+// FUNCTION: STARFLEETOP 0x00512d7e
+// HYPOTHESIS: the meaning. Once per time step, raises the value at 0x400 towards the share the
+// two slots of the ship's systems give.
+float tAIPhaserOfficer::fn_00512d7e()
+{
+	if (field_0x404 != (float)g_0090bef0)
+	{
+		field_0x404 = (float)g_0090bef0;
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+		field_0x418 = ((tShipSystems *)ship->field_0xad4)->vfunction120();
+		float share = 1.0 - ((tShipSystems *)ship->field_0xad4)->vfunction118() / field_0x418;
+		if (share == 0.0f)
+		{
+			if (field_0x400 != 0.0f)
+				field_0x400 = 0.0f;
+		}
+		else if (share > field_0x400)
+			field_0x400 = share;
+		field_0x41c = field_0x418 * field_0x400;
+	}
+	return field_0x400;
 }
