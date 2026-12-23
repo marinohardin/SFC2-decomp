@@ -16586,9 +16586,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006361a0	function	std::_Tree<twQueueName,std::pair<twQueueName_const_,twIORequestQueue*>,std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::_Kfn,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::erase	std::_Tree<twQueueName,std::pair<twQueueName_const_,twIORequestQueue*>,std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::_Kfn,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>	?erase@?$_Tree@VtwQueueName@@U?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@std@@U_Kfn@?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@3@U?$less@VtwQueueName@@@3@V?$allocator@PAVtwIORequestQueue@@@3@@std@@QAE?AViterator@12@V312@0@Z	mangled		mangled
 0x00636250	function	tCookieManager<tVolume,twVolume>::mMake	tCookieManager<tVolume,twVolume>	?mMake@?$tCookieManager@VtVolume@@VtwVolume@@@@QAE?AVtVolume@@AAVtwVolume@@@Z	mangled		mangled
 0x006364e0	function	tCookieManager<tDir,twDir>::mMake	tCookieManager<tDir,twDir>	?mMake@?$tCookieManager@VtDir@@VtwDir@@@@QAE?AVtDir@@AAVtwDir@@@Z	mangled		mangled
-0x00636770	function	twDir::operator==	twDir	??8twDir@@QAEEABV0@@Z	mangled		mangled
+0x00636770	function	twDir::operator==	twDir	??8twDir@@QAEEABV0@@Z	claim		mangled
 0x006367b0	function	tCookieManager<tPath,twPath>::mMake	tCookieManager<tPath,twPath>	?mMake@?$tCookieManager@VtPath@@VtwPath@@@@QAE?AVtPath@@AAVtwPath@@@Z	mangled		mangled
-0x00636a90	function	twPath::operator==	twPath	??8twPath@@QAEEABV0@@Z	mangled		mangled
+0x00636a90	function	twPath::operator==	twPath	??8twPath@@QAEEABV0@@Z	claim		mangled
 0x00636ad0	function	tCookieManager<tPath,twPath>::mResolve	tCookieManager<tPath,twPath>	?mResolve@?$tCookieManager@VtPath@@VtwPath@@@@QAEPAVtwPath@@AAVtPath@@@Z	mangled		mangled
 0x00636b60	function	tQueueList<tDir>::operator=	tQueueList<tDir>	??4?$tQueueList@VtDir@@@@QAEAAV0@ABV0@@Z	mangled		mangled
 0x00636b80	function	tgVolume::operator=	tgVolume	??4tgVolume@@QAEAAV0@ABV0@@Z	mangled		mangled

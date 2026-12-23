@@ -328,7 +328,7 @@ public:
 	// (STARFLEETOP 0x006313e0) passes them; the argument names are not recovered.
 	twDir( const tString &name, tVolume volume, tDir parent );
 	// Named by the exe's symbols, STARFLEETOP 0x00622870 (the copy constructor) and 0x00636770
-	// (the comparison, which returns a byte; no body is written yet).
+	// (the comparison, which returns a byte).
 	twDir( const twDir &other );
 	~twDir();
 	iTruth	operator==( const twDir &other );
@@ -411,6 +411,9 @@ public:
 	// HYPOTHESIS: inline, as twDir::mGetPathIterator (STARFLEETOP 0x00632700) has it expanded:
 	// the twPath vtable store, the call to mFree and the members' destructors.
 	~twPath() { mFree(); }
+	// Named by the exe's symbol (STARFLEETOP 0x00636a90): compares the strings at +0x54 and the
+	// words at +0x40.
+	iTruth	operator==( const twPath &other );
 
 	// HYPOTHESIS: protected, by the exe's symbol, with twIORequest::mProcessRequest (STARFLEETOP
 	// 0x006340b0) calling it as a friend.
