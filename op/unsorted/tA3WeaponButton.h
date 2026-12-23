@@ -35,6 +35,8 @@ class tWeaponButtonBase : public tVariableBtn
 public:
 	tWeaponButtonBase();
 	virtual ~tWeaponButtonBase();
+	// 0x004d546e (ret 4): the override of tVarImageBtn's slot 47.
+	virtual void vfunction48( int arg );
 	// 0x004d57ba (ret 4): the override of tVariableBtn's slot 53.
 	virtual void vfunction54( int n );
 	// HYPOTHESIS: slot 55; its signature is not known. Declared to hold the positions of the
@@ -64,6 +66,8 @@ class tA3WeaponButton : public tWeaponButtonBase
 public:
 	tA3WeaponButton();
 	virtual ~tA3WeaponButton();
+	// 0x004d608d (ret 4): the override of tVarImageBtn's slot 47.
+	virtual void vfunction48( int arg );
 	void fn_004d683d(int param_1, int param_2);
 
 	int field_1fc;
