@@ -2078,8 +2078,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043894d	function	fn_0043894d	tCloakSystem	?vfunction72@tCloakSystem@@UAEMXZ	claim		none
 0x00438974	function	fn_00438974	tCloakSystem	?vfunction76@tCloakSystem@@UAEMMH@Z	claim		none
 0x004389ec	function	tDamageControlSystem::tDamageControlSystem	tDamageControlSystem	??0tDamageControlSystem@@QAE@HHPAHH@Z	claim		claim
-0x00438a95	function	tInternalRepairSystem::tInternalRepairSystem	tInternalRepairSystem				rtti
-0x00438b2a	function	tDamageControlGroupSystem::tDamageControlGroupSystem	tDamageControlGroupSystem				rtti
+0x00438a95	function	tInternalRepairSystem::tInternalRepairSystem	tInternalRepairSystem	??0tInternalRepairSystem@@QAE@HHPAHH@Z	add		rtti
+0x00438b2a	function	tDamageControlGroupSystem::tDamageControlGroupSystem	tDamageControlGroupSystem	??0tDamageControlGroupSystem@@QAE@HHPAHH@Z	claim		rtti
 0x00438c32	function	tIndividualShipSystem::mStreamOutSystemSpecificData	tIndividualShipSystem	?mStreamOutSystemSpecificData@tIndividualShipSystem@@UAEIAAVtSFCStream@@II@Z	claim		claim
 0x00438c39	function	fn_00438c39	tBridgeSystem	?vfunction82@tBridgeSystem@@UAEHXZ	claim		none
 0x00438c3d	function	tDamageControlGroupSystem::scalar_deleting_destructor	tDamageControlGroupSystem	??_GtDamageControlGroupSystem@@UAEPAXI@Z	claim		rtti

@@ -1,4 +1,35 @@
 #include "unsorted/tDamageControlGroupSystem.h"
+#include "unsorted/tIndividualShipSystemList.h"
+
+// FUNCTION: STARFLEETOP 0x00438b2a
+tDamageControlGroupSystem::tDamageControlGroupSystem(int param_1, int param_2, int* param_3, int param_4)
+{
+	field_28 = param_2;
+	// HYPOTHESIS: param_1 is the owning ship.
+	field_2c = (fn_owner_type*)param_1;
+	field_0c = 0x5d;
+	field_1c = 0x14;
+	field_24 = new tIndividualShipSystemList;
+	field_58 = 0;
+	field_5c = 0;
+	for (int i = 0; i < param_4; i++)
+	{
+		int* entry = &param_3[i * 5];
+		tIndividualShipSystem* system;
+		switch (entry[3])
+		{
+		case 0x5e:
+			system = field_58 = new tDamageControlSystem(param_1, (int)this, entry, 1);
+			break;
+		case 0x5f:
+			system = field_5c = new tInternalRepairSystem(param_1, (int)this, entry, 1);
+			break;
+		default:
+			continue;
+		}
+		field_24->vfunction22(system);
+	}
+}
 
 // MATCH-ONLY: the original's body is empty (vftable store, then the base destructor); both addresses verify exact.
 // FUNCTION: STARFLEETOP 0x00438c3d
