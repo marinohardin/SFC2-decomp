@@ -18739,7 +18739,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a7920	function	tOneChannelInfo::mGetChannelNumber	tOneChannelInfo	?mGetChannelNumber@tOneChannelInfo@@UAEJXZ	mangled		mangled
 0x006a7930	function	tDDSurface::mGetPitch	tDDSurface	?mGetPitch@tDDSurface@@UAEJXZ	add		sdk
 0x006a7940	function	tDDSurface::mGetBitsPtr	tDDSurface	?mGetBitsPtr@tDDSurface@@UAEPAXXZ	add		sdk
-0x006a7950	function	tGLSurfMgrSurf::tGLSurfMgrSurf	tGLSurfMgrSurf	??0tGLSurfMgrSurf@@QAE@ABVtGLPixFmt@@II@Z	add		sdk
+0x006a7950	function	tGLSurfMgrSurf::tGLSurfMgrSurf	tGLSurfMgrSurf	??0tGLSurfMgrSurf@@QAE@ABVtGLPixFmt@@II@Z	claim		sdk
 0x006a7a20	function	tGLSurfMgrSurf::scalar_deleting_destructor	tGLSurfMgrSurf				sdk
 0x006a7a40	function	tGLSurfMgrSurf::~tGLSurfMgrSurf	tGLSurfMgrSurf	??1tGLSurfMgrSurf@@UAE@XZ	add		sdk
 0x006a7ab0	function	tGLSurfMgrSurf::scalar_deleting_destructor	tGLSurfMgrSurf				sdk
