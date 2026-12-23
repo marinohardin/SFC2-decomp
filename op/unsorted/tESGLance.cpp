@@ -3,8 +3,11 @@
 
 #include "unsorted/tESGLance.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/fn_0040ce21_type.h"
 
 extern tEntityMgr g_008e1060;
+
+int fn_00453c60(const char* param_1, int param_2, int param_3);
 
 // HYPOTHESIS: the table passed with its entry count, of the same kind as tPhaserBank's tables.
 extern const float g_0085640c[];
@@ -26,6 +29,31 @@ void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
 // HYPOTHESIS: declared as the symbol table has 0x0050bfaa. The original loads the 0x148 object
 // into ecx before this call, so it is probably a member of that object.
 void fn_0050bfaa(void);
+
+// FUNCTION: STARFLEETOP 0x004ddddd
+tESGLance::tESGLance(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("Insert something witty here");
+	fWeaponType = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	vfunction65(0);
+	vfunction124(0);
+	field_18 = fn_00453c60("ESGLance", 39067, 0);
+	vfunction148();
+	field_38 = g_007a7048;
+	field_110 = 13;
+}
+
+// FUNCTION: STARFLEETOP 0x004ddea1
+unsigned tESGLance::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tESGLance::mStreamOutSystemSpecificData");
+
+	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
 
 // FUNCTION: STARFLEETOP 0x004ddee6
 void tESGLance::vfunction148()
@@ -53,6 +81,15 @@ void tESGLance::vfunction65(char param_1)
 	field_38 = g_007a7048;
 	fMainWeaponPowerRequest = g_007a704c;
 	vfunction124(fHolding);
+}
+
+// FUNCTION: STARFLEETOP 0x004ddf73
+void tESGLance::vfunction124(int param_1)
+{
+	fHolding = param_1;
+	float request = (4 - param_1) * fMainWeaponPowerRequest;
+	vfunction71(param_1 * g_007a704c);
+	field_34 = request;
 }
 
 // FUNCTION: STARFLEETOP 0x004ddfb9

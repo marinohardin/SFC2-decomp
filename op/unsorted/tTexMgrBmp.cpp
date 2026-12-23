@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tTexMgrBmp.cpp
-// Functions: 0x006a0460 to 0x006a0460, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "unsorted/tTexMgrBmp.h"
+#include "Tiger/tbasicfile.h"
+#include "Tiger/tZipInfoMgr.h"
+
+tBasicFile *_NewBasicFileZip( tZipInfoMgr *zipInfoMgr );
+
+// FUNCTION: STARFLEETOP 0x006a0460
+tBasicFile *tTexMgrBmp::vfunction1( void )
+{
+	tZipInfoMgr *zip = field_148;
+	// HYPOTHESIS: field_10c of tZipInfoMgr is protected; read through its offset.
+	if ( zip == 0 || *(long *)((char *)zip + 0x10c) != 1 )
+		return tBasicFile::mNewBasicFile();
+	return _NewBasicFileZip( zip );
+}

@@ -16,6 +16,9 @@ public:
 
 	int fn_004eb5a7();
 	void fn_004eb7f9(float param_1);
+	// Slots 65 and 124, which the constructor calls with 0.
+	virtual void vfunction65(char param_1);
+	virtual void vfunction124(int param_1);
 	virtual float vfunction118(unsigned char param_1);
 	virtual int vfunction133();
 	virtual void vfunction148();

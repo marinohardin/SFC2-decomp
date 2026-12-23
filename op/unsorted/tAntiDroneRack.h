@@ -19,10 +19,13 @@ public:
 	virtual void vfunction100();
 	virtual void vfunction102();
 	virtual void vfunction105(int param_1);
+	virtual float vfunction114(unsigned char param_1, int param_2, int param_3);
 	virtual float vfunction118(unsigned char param_1);
 	virtual bool vfunction134();
 	virtual float vfunction135(int param_1);
+	virtual int vfunction136(char param_1);
 	virtual float vfunction142(char param_1, unsigned char param_2);	// 0x004dc7da
+	virtual void vfunction148();
 
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x470 - 0x14c];
@@ -36,7 +39,12 @@ public:
 	float field_48c;
 	long field_490;
 	unsigned char field_494;
-	char pad495[0x4a8 - 0x495];
+	// The constructor 0x004d8c78 clears the bytes at 0x495 and 0x4a0 and the double at 0x498.
+	unsigned char field_495;
+	char pad496[0x498 - 0x496];
+	double field_498;
+	unsigned char field_4a0;
+	char pad4a1[0x4a8 - 0x4a1];
 };
 
 typedef char tAntiDroneRack_size_is_0x4a8[ sizeof( tAntiDroneRack ) == 0x4a8 ? 1 : -1 ];

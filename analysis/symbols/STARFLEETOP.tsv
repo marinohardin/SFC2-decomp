@@ -6475,15 +6475,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d8b35	function	fn_004d8b35					none
 0x004d8bb7	function	fn_004d8bb7					none
 0x004d8c10	function	fn_004d8c10					none
-0x004d8c78	function	tAntiDroneRack::tAntiDroneRack	tAntiDroneRack	??0tAntiDroneRack@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
+0x004d8c78	function	tAntiDroneRack::tAntiDroneRack	tAntiDroneRack	??0tAntiDroneRack@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		rtti
 0x004d8da6	thunk	fn_004d8da6					none
 0x004d8dab	function	tAntiDroneRack::mStreamOutSystemSpecificData	tAntiDroneRack	?mStreamOutSystemSpecificData@tAntiDroneRack@@UAEIAAVtSFCStream@@II@Z	claim		claim
 0x004d8ea1	function	fn_004d8ea1	tAntiDroneRack	?vfunction102@tAntiDroneRack@@UAEXXZ	claim		none
-0x004d8eda	function	fn_004d8eda	tAntiDroneRack				vtable
+0x004d8eda	function	fn_004d8eda	tAntiDroneRack	?vfunction114@tAntiDroneRack@@UAEMEHH@Z	claim		vtable
 0x004d8f50	function	fn_004d8f50	tBaseWeapon				vtable
 0x004d8f59	function	fn_004d8f59	tAntiDroneRack	?vfunction118@tAntiDroneRack@@UAEME@Z	claim		none
-0x004d8f7f	function	fn_004d8f7f	tAntiDroneRack				vtable
-0x004d8fa4	function	fn_004d8fa4	tAntiDroneRack				vtable
+0x004d8f7f	function	fn_004d8f7f	tAntiDroneRack	?vfunction148@tAntiDroneRack@@UAEXXZ	claim		vtable
+0x004d8fa4	function	fn_004d8fa4	tAntiDroneRack	?vfunction136@tAntiDroneRack@@UAEHD@Z	claim		vtable
 0x004d90b9	function	fn_004d90b9	tAntiDroneRack	?vfunction79@tAntiDroneRack@@UAEMXZ	claim		none
 0x004d91b5	function	fn_004d91b5	tAntiDroneRack				vtable
 0x004d962f	function	tNetMsg_kCreateSeekerAtPoint::~tNetMsg_kCreateSeekerAtPoint	tNetMsg_kCreateSeekerAtPoint				rtti
@@ -6557,15 +6557,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dadf2	function	fn_004dadf2	tDroneRack	?vfunction109@tDroneRack@@UAEMXZ	claim		none
 0x004dadfb	function	fn_004dadfb	tDroneRack	?vfunction110@tDroneRack@@UAEMXZ	claim		none
 0x004dae04	function	fn_004dae04	tDroneRack	?vfunction111@tDroneRack@@UAEMXZ	claim		none
-0x004dae0e	function	fn_004dae0e	tDroneRack				vtable
-0x004db077	function	fn_004db077					none
-0x004db0af	function	fn_004db0af					none
+0x004dae0e	function	fn_004dae0e	tDroneRack	?mStreamOutSystemSpecificData@tDroneRack@@UAEIAAVtSFCStream@@II@Z	claim		vtable
+0x004db077	function	fn_004db077		?fn_004db077@tDroneRack@@QAEXH@Z	claim		none
+0x004db0af	function	fn_004db0af		?fn_004db0af@tDroneRack@@QAEXXZ	claim		none
 0x004db152	function	fn_004db152	tDroneRack	?fn_004db152@tDroneRack@@QAEXXZ	claim		none
-0x004db1d8	function	fn_004db1d8					none
+0x004db1d8	function	fn_004db1d8		?fn_004db1d8@tDroneRack@@QAEHXZ	claim		none
 0x004db218	function	fn_004db218	tDroneRack	?vfunction124@tDroneRack@@UAEXH@Z	claim		none
-0x004db225	function	fn_004db225	tDroneRack				vtable
-0x004db253	function	fn_004db253	tDroneRack				vtable
-0x004db264	function	fn_004db264	tDroneRack				vtable
+0x004db225	function	fn_004db225	tDroneRack	?vfunction114@tDroneRack@@UAEMEHH@Z	claim		vtable
+0x004db253	function	fn_004db253	tDroneRack	?vfunction118@tDroneRack@@UAEME@Z	claim		vtable
+0x004db264	function	fn_004db264	tDroneRack	?vfunction148@tDroneRack@@UAEXXZ	claim		vtable
 0x004db2dc	function	fn_004db2dc	tDroneRack	?vfunction149@tDroneRack@@UAEHXZ	claim		none
 0x004db2eb	function	fn_004db2eb	tDroneRack				vtable
 0x004db420	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
@@ -6672,12 +6672,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ddccf	function	tESG_Creator::tESG_Creator	tESG_Creator	??0tESG_Creator@@QAE@XZ	claim		claim
 0x004ddce1	function	fn_004ddce1	tESG_Creator	?vfunction3@tESG_Creator@@UAEPADXZ	claim		none
 0x004ddce7	function	fn_004ddce7	tESG_Creator	?vfunction2@tESG_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
-0x004ddddd	function	tESGLance::tESGLance	tESGLance	??0tESGLance@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
-0x004ddea1	function	fn_004ddea1	tESGLance				vtable
+0x004ddddd	function	tESGLance::tESGLance	tESGLance	??0tESGLance@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		rtti
+0x004ddea1	function	fn_004ddea1	tESGLance	?mStreamOutSystemSpecificData@tESGLance@@UAEIAAVtSFCStream@@II@Z	claim		vtable
 0x004ddee6	function	fn_004ddee6	tESGLance	?vfunction148@tESGLance@@UAEXXZ	claim		none
 0x004ddf0b	function	fn_004ddf0b	tESGLance	?vfunction133@tESGLance@@UAEHXZ	claim		none
 0x004ddf45	function	fn_004ddf45	tESGLance	?vfunction65@tESGLance@@UAEXD@Z	claim		none
-0x004ddf73	function	fn_004ddf73	tESGLance				vtable
+0x004ddf73	function	fn_004ddf73	tESGLance	?vfunction124@tESGLance@@UAEXH@Z	claim		vtable
 0x004ddfb9	function	fn_004ddfb9	tESGLance	?vfunction143@tESGLance@@UAEMDE@Z	claim		none
 0x004ddfec	function	fn_004ddfec	tESGLance	?vfunction142@tESGLance@@UAEMDE@Z	claim		none
 0x004de01f	function	fn_004de01f	tESGLance	?fn_004de01f@tESGLance@@QAEHXZ	claim		none
@@ -6901,15 +6901,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e44ec	function	fn_004e44ec		?fn_004e44ec@@YAHXZ	claim		none
 0x004e4552	function	fn_004e4552		??0tPhaserA@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		none
 0x004e4556	function	tPhaserA::tPhaserA	tPhaserA				rtti
-0x004e4616	function	fn_004e4616	tPhaserA				vtable
+0x004e4616	function	fn_004e4616	tPhaserA	?mStreamOutSystemSpecificData@tPhaserA@@UAEIAAVtSFCStream@@II@Z	claim		vtable
 0x004e465b	function	fn_004e465b	tPhaserA	?vfunction148@tPhaserA@@UAEXXZ	claim		none
 0x004e4680	function	fn_004e4680	tPhaserA	?vfunction65@tPhaserA@@UAEXD@Z	claim		none
-0x004e46ae	function	fn_004e46ae	tPhaserA				vtable
+0x004e46ae	function	fn_004e46ae	tPhaserA	?vfunction124@tPhaserA@@UAEXH@Z	claim		vtable
 0x004e46f4	function	fn_004e46f4	tPhaserA	?vfunction143@tPhaserA@@UAEMDE@Z	claim		none
 0x004e4727	function	fn_004e4727	tPhaserA	?vfunction142@tPhaserA@@UAEMDE@Z	claim		none
 0x004e475a	function	fn_004e475a		?fn_004e475a@tPhaserA@@QAEHXZ	add		none
 0x004e48cc	function	fn_004e48cc	tPhaserA	?vfunction118@tPhaserA@@UAEME@Z	claim		none
-0x004e48e4	function	fn_004e48e4	tPhaserA				vtable
+0x004e48e4	function	fn_004e48e4	tPhaserA	?vfunction114@tPhaserA@@UAEMEHH@Z	claim		vtable
 0x004e492c	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect	?fn_004e492c@tPhaserA@@QAEXM@Z	claim		rtti
 0x004e49f5	function	fn_004e49f5	tPhaserA				vtable
 0x004e4b0c	function	fn_004e4b0c					none
@@ -7014,7 +7014,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e7bf7	function	fn_004e7bf7	tPlasmaLauncher				vtable
 0x004e80b0	function	fn_004e80b0	tPlasmaLauncher	?vfunction125@tPlasmaLauncher@@UAEXH@Z	claim		none
 0x004e824a	function	fn_004e824a		?fn_004e824a@@YAPAVtMessageSink@@XZ	add		none
-0x004e82bf	function	fn_004e82bf	tPlasmaLauncher				vtable
+0x004e82bf	function	fn_004e82bf	tPlasmaLauncher	?vfunction134@tPlasmaLauncher@@UAE_NXZ	claim		vtable
 0x004e82f0	function	fn_004e82f0	tPlasmaLauncher				vtable
 0x004e83ab	function	fn_004e83ab	tPlasmaLauncher	?vfunction114@tPlasmaLauncher@@UAEMEHH@Z	claim		none
 0x004e83d8	function	fn_004e83d8	tPlasmaLauncher	?vfunction118@tPlasmaLauncher@@UAEME@Z	claim		none
@@ -7106,7 +7106,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004eb213	function	tPPD_Creator::tPPD_Creator	tPPD_Creator	??0tPPD_Creator@@QAE@XZ	claim		claim
 0x004eb225	function	fn_004eb225	tPPD_Creator	?vfunction3@tPPD_Creator@@UAEPADXZ	claim		none
 0x004eb22b	function	fn_004eb22b	tPPD_Creator	?vfunction2@tPPD_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
-0x004eb2fd	function	tTRBeam::tTRBeam	tTRBeam	??0tTRBeam@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
+0x004eb2fd	function	tTRBeam::tTRBeam	tTRBeam	??0tTRBeam@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		rtti
 0x004eb3bf	function	fn_004eb3bf	tESGLance	?vfunction140@tESGLance@@UAEDXZ	claim		none
 0x004eb3c7	function	tTRBeam::scalar_deleting_destructor	tTRBeam				rtti
 0x004eb3e3	function	fn_004eb3e3	tTRBeam				vtable
@@ -16311,7 +16311,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00627080	function	tDynamicMemoryFreeListViaHandles::mClearList	tDynamicMemoryFreeListViaHandles	?mClearList@tDynamicMemoryFreeListViaHandles@@UAEXXZ	claim		claim
 0x006270a0	function	tDynamicMemoryFreeListViaHandles::mDeleteListMembers	tDynamicMemoryFreeListViaHandles	?mDeleteListMembers@tDynamicMemoryFreeListViaHandles@@UAEXXZ	claim		claim
 0x006270e0	function	tDynamicMemoryFreeListViaHandles::mDumpList	tDynamicMemoryFreeListViaHandles	?mDumpList@tDynamicMemoryFreeListViaHandles@@UAEXXZ	claim		claim
-0x00627120	function	tBasicFile::mInit	tBasicFile	?mInit@tBasicFile@@SAEE@Z	mangled		mangled
+0x00627120	function	tBasicFile::mInit	tBasicFile	?mInit@tBasicFile@@SAEE@Z	claim		mangled
 0x00627130	thunk	fn_00627130		?mDone@tBasicFile@@SAXXZ	callers		none
 0x00627140	thunk	tBasicFile::mNewBasicFile	tBasicFile	?mNewBasicFile@tBasicFile@@SAPAV1@XZ	callers		sdk
 0x00627180	function	tStrMgrCore::mDone	tStrMgrCore	?mDone@tStrMgrCore@@UAEXXZ	claim		claim
@@ -16340,7 +16340,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00627f60	function	tZipInfoMgr::mDone	tZipInfoMgr	?mDone@tZipInfoMgr@@QAEXXZ	claim		claim
 0x00627fa0	function	tZipInfoMgr::mInit	tZipInfoMgr	?mInit@tZipInfoMgr@@QAEEPBD@Z	claim		claim
 0x00628480	function	fn_00628480		?fn_00628480@@YAHPAPBE0@Z	claim		none
-0x006284c0	function	tZipInfoMgr::mFindEntry	tZipInfoMgr	?mFindEntry@tZipInfoMgr@@QBEPBVtZipEntry@1@PBD@Z	mangled		mangled
+0x006284c0	function	tZipInfoMgr::mFindEntry	tZipInfoMgr	?mFindEntry@tZipInfoMgr@@QBEPBVtZipEntry@1@PBD@Z	claim		mangled
 0x00628540	function	fn_00628540		?fn_00628540@@YAHPBDPAPBD@Z	claim		none
 0x00628590	function	tBasicFileZipNamespace::tBasicFileZip::scalar_deleting_destructor	tBasicFileZipNamespace::tBasicFileZip				rtti
 0x006285b0	function	tBasicSoundFileZip::~tBasicSoundFileZip	tBasicSoundFileZip	??1tBasicSoundFileZip@@MAE@XZ	claim		mangled
@@ -16553,7 +16553,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00634810	function	twIORequestQueue::mAdd	twIORequestQueue	?mAdd@twIORequestQueue@@QAEXVtwIORequest@@@Z	claim		claim
 0x00634940	function	twIORequestQueueManager::~twIORequestQueueManager	twIORequestQueueManager	??1twIORequestQueueManager@@QAE@XZ	claim		claim
 0x00634b50	function	twIORequestQueueManager::mRequest	twIORequestQueueManager	?mRequest@twIORequestQueueManager@@QAEXVtwIORequest@@@Z	claim		claim
-0x00634dd0	function	tgVolume::tgVolume	tgVolume	??0tgVolume@@QAE@ABVtString@@@Z	mangled		mangled
+0x00634dd0	function	tgVolume::tgVolume	tgVolume	??0tgVolume@@QAE@ABVtString@@@Z	claim		mangled
 0x00634e50	function	tgVolume::mCookie	tgVolume	?mCookie@tgVolume@@QAE?AVtVolume@@AAV2@@Z	mangled		mangled
 0x00634ea0	function	tgPath::mCookie	tgPath	?mCookie@tgPath@@QAE?AVtPath@@AAV2@@Z	mangled		mangled
 0x00634ef0	function	tQueueList<tVolume>::~tQueueList<tVolume>	tQueueList<tVolume>	??1?$tQueueList@VtVolume@@@@UAE@XZ	mangled		mangled
@@ -18617,7 +18617,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a0390	function	tGLDC::mTextOut	tGLDC	?mTextOut@tGLDC@@UAEEHHPBGHH@Z	claim		claim
 0x006a03c0	function	tGLDC::mFillRect	tGLDC				sdk
 0x006a0410	function	tGLDC::mCopyBits	tGLDC				sdk
-0x006a0460	function	tTexMgrBmp::mNewBasicFile	tTexMgrBmp				sdk
+0x006a0460	function	tTexMgrBmp::mNewBasicFile	tTexMgrBmp	?vfunction1@tTexMgrBmp@@UAEPAVtBasicFile@@XZ	claim		sdk
 0x006a0490	function	tTexMgr::tTexMgr	tTexMgr	??0tTexMgr@@QAE@H@Z	claim		claim
 0x006a04d0	function	tTexMgr::~tTexMgr	tTexMgr	??1tTexMgr@@QAE@XZ	add		sdk
 0x006a0570	function	tTexMgr::mInit	tTexMgr	?mInit@tTexMgr@@QAEEPBD@Z	add		sdk
@@ -18739,10 +18739,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a7920	function	tOneChannelInfo::mGetChannelNumber	tOneChannelInfo	?mGetChannelNumber@tOneChannelInfo@@UAEJXZ	claim		claim
 0x006a7930	function	tDDSurface::mGetPitch	tDDSurface	?mGetPitch@tDDSurface@@UAEJXZ	claim		sdk
 0x006a7940	function	tDDSurface::mGetBitsPtr	tDDSurface	?mGetBitsPtr@tDDSurface@@UAEPAXXZ	claim		sdk
-0x006a7950	function	tGLSurfMgrSurf::tGLSurfMgrSurf	tGLSurfMgrSurf	??0tGLSurfMgrSurf@@QAE@ABVtGLPixFmt@@II@Z	add		sdk
-0x006a7a20	function	tGLSurfMgrSurf::scalar_deleting_destructor	tGLSurfMgrSurf				sdk
-0x006a7a40	function	tGLSurfMgrSurf::~tGLSurfMgrSurf	tGLSurfMgrSurf	??1tGLSurfMgrSurf@@UAE@XZ	add		sdk
-0x006a7ab0	function	tGLSurfMgrSurf::scalar_deleting_destructor	tGLSurfMgrSurf				sdk
+0x006a7950	function	tGLSurfMgrSurf::tGLSurfMgrSurf	tGLSurfMgrSurf	??0tGLSurfMgrSurf@@QAE@ABVtGLPixFmt@@II@Z	claim		sdk
+0x006a7a20	function	tGLSurfMgrSurf::scalar_deleting_destructor	tGLSurfMgrSurf	??_GtGLSurfMgrSurf@@UAEPAXI@Z	claim		sdk
+0x006a7a40	function	tGLSurfMgrSurf::~tGLSurfMgrSurf	tGLSurfMgrSurf	??1tGLSurfMgrSurf@@UAE@XZ	claim		sdk
+0x006a7ab0	function	tGLSurfMgrSurf::scalar_deleting_destructor	tGLSurfMgrSurf	?mSetSurfaceDesc@tGLSurfMgrSurf@@UAEEABVtGLPixFmt@@IIJPAX@Z	claim		sdk
 0x006a7b00	function	tGLSurfMgr::mRelease	tGLSurfMgr				sdk
 0x006a7b20	function	tGLSurfMgr::mCreateSurface	tGLSurfMgr				sdk
 0x006a7c20	function	CD3DFramework::CD3DFramework	CD3DFramework	??0CD3DFramework@@QAE@XZ	claim		claim
@@ -18901,10 +18901,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b2710	function	fn_006b2710	tGDISurface				vtable
 0x006b2720	function	tGDISurface::mSetPaletteEntries	tGDISurface	?mSetPaletteEntries@tGDISurface@@UAEEKKPBUtGLRgbQuad@@@Z	claim		sdk
 0x006b27c0	function	tGDISurface::mGetPaletteEntries	tGDISurface	?mGetPaletteEntries@tGDISurface@@UAEEKKPAUtGLRgbQuad@@@Z	claim		sdk
-0x006b29c0	function	tGDISurfMgr::mInitBackBuffer	tGDISurfMgr	?mInitBackBuffer@tGDISurfMgr@@IAEEIII@Z	add		sdk
+0x006b29c0	function	tGDISurfMgr::mInitBackBuffer	tGDISurfMgr	?mInitBackBuffer@tGDISurfMgr@@IAEEIII@Z	claim		sdk
 0x006b2a95	function	fn_006b2a95					none
-0x006b2ad0	function	tGDISurfMgr::mInitWindowed	tGDISurfMgr	?mInitWindowed@tGDISurfMgr@@UAEEIIIPAX0@Z	add		sdk
-0x006b2b30	function	tGDISurfMgr::mDone	tGDISurfMgr	?mDone@tGDISurfMgr@@UAEXXZ	add		sdk
+0x006b2ad0	function	tGDISurfMgr::mInitWindowed	tGDISurfMgr	?mInitWindowed@tGDISurfMgr@@UAEEIIIPAX0@Z	claim		sdk
+0x006b2b30	function	tGDISurfMgr::mDone	tGDISurfMgr	?mDone@tGDISurfMgr@@UAEXXZ	claim		sdk
 0x006b2e40	function	tGDISurfMgr::mCreateSurface	tGDISurfMgr	?mCreateSurface@tGDISurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z	add		sdk
 0x006b3196	function	fn_006b3196					none
 0x006b31c5	function	fn_006b31c5					none
@@ -19233,7 +19233,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006c6e10	function	fn_006c6e10					none
 0x006c7260	function	fn_006c7260					none
 0x006c83d0	function	fn_006c83d0					none
-0x006c9980	function	fn_006c9980	tDynamicMemoryFreeList				vtable
+0x006c9980	function	fn_006c9980	tDynamicMemoryFreeList	?mDone@tGLSurfMgr@@UAEXXZ	add		vtable
 0x006c99b0	function	fn_006c99b0					none
 0x006c9b80	function	fn_006c9b80					none
 0x006c9bf0	function	fn_006c9bf0					none
@@ -21802,7 +21802,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073a3cd	function	fn_0073a3cd					none
 0x0073a3f1	function	fn_0073a3f1		_vsprintf	callers		none
 0x0073a450	function	__allmul					fid
-0x0073a484	function	fn_0073a484					none
+0x0073a484	function	fn_0073a484		_bsearch	add		none
 0x0073a510	function	fn_0073a510					none
 0x0073a644	function	fn_0073a644					none
 0x0073a671	function	fn_0073a671					none

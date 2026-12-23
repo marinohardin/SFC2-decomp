@@ -17,9 +17,19 @@ public:
 	// 0x004dacb8: (owner, a four-integer value), as tPlasmaLauncher's constructor.
 	tDroneRack(int param_1, fn_004e1e99_arg* param_2);
 
+	// HYPOTHESIS: sets the number held in field_474; the name is not known.
+	void fn_004db077(int param_1);
+
+	// HYPOTHESIS: picks the values of field_470 and field_471; the name is not known.
+	void fn_004db0af();
+
 	// 0x004db152: called by every creator after it has set field_4b4 and field_4b8.
 	void fn_004db152();
 
+	// HYPOTHESIS: a count read against the clock at 0x0083bb28; the name is not known.
+	int fn_004db1d8();
+
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
 	virtual void vfunction65(char param_1);
 	virtual float vfunction79();
 
@@ -28,16 +38,23 @@ public:
 	virtual float vfunction109();
 	virtual float vfunction110();
 	virtual float vfunction111();
+	virtual float vfunction114(unsigned char param_1, int param_2, int param_3);
+	virtual float vfunction118(unsigned char param_1);
 	virtual float vfunction135(unsigned char param_1);
 	virtual void vfunction124(int param_1);
+	virtual void vfunction148();
 	virtual int vfunction149();
 
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x470 - 0x14c];
 	unsigned char field_470;
-	char pad471[0x474 - 0x471];
+	// HYPOTHESIS: set with field_470 by 0x004db0af.
+	unsigned char field_471;
+	char pad472[0x474 - 0x472];
 	long field_474;
-	char pad478[0x47c - 0x478];
+	// HYPOTHESIS: a flag, tested against 1 by 0x004db1d8.
+	char field_478;
+	char pad479[0x47c - 0x479];
 	long field_47c;
 	long field_480;
 	// Initialized as four consecutive floats by 0x004dacb8.
