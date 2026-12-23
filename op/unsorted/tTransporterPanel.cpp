@@ -80,23 +80,25 @@ void tTransporterPanel::fn_0049333a()
 {
 	tTransporterSystem *system = (tTransporterSystem *)field_04;
 	tString name;
+	int i;
 	tStringGroupTag *names = new tStringGroupTag( "tTransItems" );
 	if ( names )
 	{
 		names->mGetNumElements();
-		for ( int j = 0; j < 8; j++ )
+		for ( i = 0; i < 8; i++ )
 		{
-			if ( field_10[j] )
+			if ( field_10[i] )
 			{
-				field_10[j]->vfunction48( 0 );
-				field_10[j]->fn_inline_setItem( 0, 0 );
-				field_10[j]->fn_0045f4c2();
+				field_10[i]->vfunction48( 0 );
+				field_10[i]->fn_inline_setItem( 0, 0 );
+				field_10[i]->fn_0045f4c2();
 			}
 		}
 		int count = 0;
-		for ( int i = 0; i < 29; i++ )
+		for ( i = 0; i < 29; i++ )
 		{
-			if ( system->fn_00456a73( i ) > 0 )
+			int held = system->fn_00456a73( i );
+			if ( held > 0 )
 			{
 				if ( field_10[count] )
 				{
@@ -113,41 +115,45 @@ void tTransporterPanel::fn_0049333a()
 	}
 
 	tEntity *ship = g_008e1060.mGetPlayersControledEntity();
-	if ( ship )
+	if ( !ship )
 	{
-		tObject_0042496f *target = (tObject_0042496f *)g_008e1060.fn_0042496f( ship->vfunction12() );
-		tTransporterSystem *other = 0;
-		field_40 = target;
-		if ( target && target->field_0xad4 )
-			other = (tTransporterSystem *)( (tShipSystems *)target->field_0xad4 )->vfunction88();
-		for ( int j = 0; j < 4; j++ )
+		if ( names )
+			delete names;
+		return;
+	}
+	tObject_0042496f *target = (tObject_0042496f *)g_008e1060.fn_0042496f( ship->vfunction12() );
+	tTransporterSystem *other = 0;
+	field_40 = target;
+	if ( target && target->field_0xad4 )
+		other = (tTransporterSystem *)( (tShipSystems *)target->field_0xad4 )->vfunction88();
+	for ( i = 0; i < 4; i++ )
+	{
+		if ( field_30[i] )
 		{
-			if ( field_30[j] )
-			{
-				field_30[j]->vfunction48( 0 );
-				field_30[j]->fn_inline_setItem( 0, 0 );
-				field_30[j]->fn_0045f4c2();
-			}
+			field_30[i]->vfunction48( 0 );
+			field_30[i]->fn_inline_setItem( 0, 0 );
+			field_30[i]->fn_0045f4c2();
 		}
-		if ( other )
+	}
+	if ( other )
+	{
+		int count = 0;
+		for ( i = 0; i < 29; i++ )
 		{
-			int count = 0;
-			for ( int i = 0; i < 29; i++ )
+			int held = other->fn_00456a73( i );
+			if ( held > 0 && i != 3 )
 			{
-				if ( other->fn_00456a73( i ) > 0 && i != 3 )
+				if ( field_30[count] )
 				{
-					if ( field_30[count] )
-					{
-						name = names->mGetString( i );
-						field_30[count]->vfunction48( (int)name.mCharStr( 0 ) );
-						// The original hands over the panel's own system here, not the other ship's.
-						field_30[count]->fn_inline_setItem( system, i + 0x80 );
-						field_30[count]->fn_0045f4c2();
-					}
-					count++;
-					if ( count >= 4 )
-						break;
+					name = names->mGetString( i );
+					field_30[count]->vfunction48( (int)name.mCharStr( 0 ) );
+					// The original hands over the panel's own system here, not the other ship's.
+					field_30[count]->fn_inline_setItem( system, i + 0x80 );
+					field_30[count]->fn_0045f4c2();
 				}
+				count++;
+				if ( count >= 4 )
+					break;
 			}
 		}
 	}
