@@ -44,6 +44,16 @@ public:
 
 		tMapPair	&operator*();
 		iterator	operator++( int );
+		// MATCH-ONLY: operator* as tCookieManager<tVolume,twVolume>::mRemove (STARFLEETOP
+		// 0x00621680) has it expanded inline, where other callers call the out-of-line copy
+		// (STARFLEETOP 0x006220c0), which throws this string. After the caller's own test the
+		// throw is unreachable, but the register choice of the caller depends on it.
+		tMapPair	&fn_00621680_deref( void )
+		{
+			if ( fNode == 0 )
+				throw "Access to uninitialized iterator";
+			return *fNode;
+		}
 
 		tMapPair	*fNode;
 	};
@@ -54,6 +64,18 @@ public:
 
 		for ( ; it.fNode != 0; it++ )
 			if ( (*it).fKey.fCookie == key.fCookie )
+				break;
+		return it;
+	}
+
+	// MATCH-ONLY: mFind as the out-of-line tCookieManager<tVolume,twVolume>::mRemove (STARFLEETOP
+	// 0x00621680) has it expanded inline, with operator* expanded inline too.
+	iterator fn_00621680_mFind( const tKeyType &key )
+	{
+		iterator	it( fHead );
+
+		for ( ; it.fNode != 0; it++ )
+			if ( it.fn_00621680_deref().fKey.fCookie == key.fCookie )
 				break;
 		return it;
 	}
@@ -131,6 +153,40 @@ public:
 		}
 	}
 
+	// MATCH-ONLY: mRemove as the out-of-line tCookieManager<tVolume,twVolume>::mRemove (STARFLEETOP
+	// 0x00621680) has it expanded inline: the keys are compared through their virtual operator==,
+	// where tFileSession::~tFileSession (STARFLEETOP 0x0061bdd0) is exact with the cookie words
+	// compared.
+	void fn_00621680_mRemove( tKeyType &key )
+	{
+		tMapPair	*prev = 0;
+		tMapPair	*pair;
+
+		for ( pair = fHead; pair != 0; prev = pair, pair = pair->fNext )
+			if ( pair->fKey == key )
+				break;
+		if ( pair == 0 )
+			throw "Couldn't find the object to delete";
+
+		if ( --pair->fCount == 0 )
+		{
+			if ( pair == fHead )
+				fHead = fHead->fNext;
+			else if ( pair == fTail )
+			{
+				fTail = prev;
+				prev->fNext = 0;
+			}
+			else
+				prev->fNext = pair->fNext;
+
+			delete pair;
+
+			if ( fHead == 0 )
+				fTail = 0;
+		}
+	}
+
 	tMapPair	*fHead;		// +0x04
 	tMapPair	*fTail;		// +0x08
 };
@@ -170,14 +226,7 @@ public:
 
 	tCookieType	mMake( tObjectType &object );
 
-	void mRemove( tCookieType &cookie )
-	{
-		tMap::iterator it = fValues.fMaps[cookie.fCookie & 0xff].mFind( cookie );
-
-		if ( it.fNode == 0 || it.fNode->fCount == 0 )
-			throw "Use of invalid cookie to remove an item";
-		fValues.fMaps[cookie.fCookie & 0xff].mRemove( cookie );
-	}
+	void	mRemove( tCookieType &cookie );
 
 	// HYPOTHESIS: whether the cookie names a live item, as tVolume::mValid (STARFLEETOP
 	// 0x0061d200) has it expanded inline; the search compares the node's key directly, where
@@ -312,5 +361,35 @@ public:
 	int32u											f_00;
 	tValueCountMap<tCookieType,tObjectType,std::less<tCookieType> >	fValues;	// +0x04
 };
+
+// The exe holds the tVolume instance out of line; unsorted/twPath.cpp instantiates it.
+// HYPOTHESIS: the iterator is declared first and the search assigned to it, as the original frame
+// has a slot for the returned iterator that initializing from the search does not give.
+// FUNCTION: STARFLEETOP 0x00621680
+template <class tCookieType, class tObjectType>
+inline void tCookieManager<tCookieType,tObjectType>::mRemove( tCookieType &cookie )
+{
+	tMap::iterator it( 0 );
+	it = fValues.fMaps[cookie.fCookie & 0xff].fn_00621680_mFind( cookie );
+
+	if ( it.fNode == 0 || it.fn_00621680_deref().fCount == 0 )
+		throw "Use of invalid cookie to remove an item";
+	fValues.fMaps[cookie.fCookie & 0xff].fn_00621680_mRemove( cookie );
+}
+
+class tSession;
+class tFSSession;
+
+// MATCH-ONLY: the session's instance as tFileSession::~tFileSession (STARFLEETOP 0x0061bdd0) has
+// it expanded inline, with operator* out of line and the cookie words compared.
+template <>
+inline void tCookieManager<tSession,tFSSession>::mRemove( tSession &cookie )
+{
+	tMap::iterator it = fValues.fMaps[cookie.fCookie & 0xff].mFind( cookie );
+
+	if ( it.fNode == 0 || it.fNode->fCount == 0 )
+		throw "Use of invalid cookie to remove an item";
+	fValues.fMaps[cookie.fCookie & 0xff].mRemove( cookie );
+}
 
 #endif

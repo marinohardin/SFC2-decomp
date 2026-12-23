@@ -16165,7 +16165,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006214f0	function	tCookieManager<tDirIterator,tDirIterParent>::mRemove	tCookieManager<tDirIterator,tDirIterParent>	?mRemove@?$tCookieManager@VtDirIterator@@VtDirIterParent@@@@QAEXAAVtDirIterator@@@Z	mangled		mangled
 0x006215f0	function	twPath::~twPath	twPath	??1twPath@@QAE@XZ	mangled		mangled
 0x00621670	function	tPath::~tPath	tPath				sdk
-0x00621680	function	tCookieManager<tVolume,twVolume>::mRemove	tCookieManager<tVolume,twVolume>	?mRemove@?$tCookieManager@VtVolume@@VtwVolume@@@@QAEXAAVtVolume@@@Z	mangled		mangled
+0x00621680	function	tCookieManager<tVolume,twVolume>::mRemove	tCookieManager<tVolume,twVolume>	?mRemove@?$tCookieManager@VtVolume@@VtwVolume@@@@QAEXAAVtVolume@@@Z	claim		mangled
 0x006217a0	function	tFSCookiePart::Search_tFSCookiePart	tFSCookiePart	?Search_tFSCookiePart@tFSCookiePart@@SAPAV1@XZ	mangled		mangled
 0x00621820	function	tCookieManager<tDir,twDir>::mRemove	tCookieManager<tDir,twDir>	?mRemove@?$tCookieManager@VtDir@@VtwDir@@@@QAEXAAVtDir@@@Z	mangled		mangled
 0x00621940	function	tCookieManager<tPath,twPath>::mRemove	tCookieManager<tPath,twPath>	?mRemove@?$tCookieManager@VtPath@@VtwPath@@@@QAEXAAVtPath@@@Z	mangled		mangled
