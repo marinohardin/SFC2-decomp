@@ -84,3 +84,7 @@ unsorted/fn_006B29C0.cpp	??_GtGLPixFmt@@UAEPAXI@Z
 unsorted/tBmpSurf.cpp	??1tGLPixFmt@@UAE@XZ
 unsorted/tBmpSurf.cpp	??_GtGLPixFmt@@UAEPAXI@Z
 unsorted/tGDISurface.cpp	??_GtGLPixFmt@@UAEPAXI@Z
+unsorted/tSWView3D.cpp	??1tGLPixFmt@@UAE@XZ
+unsorted/tSWView3D.cpp	??_GtGLPixFmt@@UAEPAXI@Z
+unsorted/tSysMemSurf.cpp	??1tGLPixFmt@@UAE@XZ
+unsorted/tSysMemSurf.cpp	??_GtGLPixFmt@@UAEPAXI@Z
