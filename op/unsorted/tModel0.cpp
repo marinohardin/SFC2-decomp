@@ -82,23 +82,48 @@ tModel0::~tModel0()
     fn_0042e1c7();
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x0042e1c7
+void tModel0::fn_0042e1c7()
+{
+    if (field_20)
+    {
+        delete field_20;
+        field_20 = 0;
+    }
+    if (field_0c)
+    {
+        delete field_0c;
+        field_0c = 0;
+    }
+    if (field_14)
+    {
+        for (unsigned int i = 0; i < field_10; i++)
+        {
+            if (field_14[i])
+                delete field_14[i];
+        }
+        delete field_14;
+        field_14 = 0;
+    }
+    if (field_18)
+    {
+        for (unsigned int i = 0; i < field_10; i++)
+        {
+            if (field_18[i])
+            {
+                // the polygon's corners, at +0x18
+                void* corners = *(void**)((char*)field_18[i] + 0x18);
+                if (corners)
+                    delete corners;
+                delete field_18[i];
+            }
+        }
+        delete field_18;
+        field_18 = 0;
+    }
+    field_08 = 0;
+    field_10 = 0;
+}
 // FUNCTION: STARFLEETOP 0x0042ee2c
 fn_0042ee2c_Object& fn_0042ee2c_Object::operator=(const fn_0042ee2c_Object& other)
 {
