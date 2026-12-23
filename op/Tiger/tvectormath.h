@@ -58,8 +58,16 @@ public:
 	tPoint3 &operator*=(const float d);
 // MATCH-ONLY: only tElectricSpark.cpp declares these two members; declared for every unit they
 // move a register assignment in tgSound.cpp.
-#if defined( tvectormath_spark_members )
+#if defined( tvectormath_spark_members ) || defined( tvectormath_all_members )
 	tPoint3 &operator/=(const float d);
+#endif
+// MATCH-ONLY: a unit that defines tvectormath_all_members before its first include sees every
+// member known so far. It is for the units that define them (unsorted/fn_0069B000.cpp and
+// unsorted/fn_0069C000.cpp) and for a caller that needs one; the other units keep the short
+// classes, for the reason above.
+#if defined( tvectormath_all_members )
+	tPoint3 operator/(const float d) const;    // STARFLEETOP 0x0069b2e0
+	unsigned char operator!=(const tPoint3 &a) const;    // STARFLEETOP 0x0069b350
 #endif
 };
 
@@ -135,14 +143,21 @@ public:
 	void mRotY(const tAngle angle);
 	void mRotZ(const tAngle angle);
 	void mTranslate(const float x, const float y, const float z);
-#if defined( tvectormath_spark_members )
+#if defined( tvectormath_spark_members ) || defined( tvectormath_all_members )
 	void mMult(tMatrix &a, const tMatrix &b) const;
 	void mInverseTransform(tPoint3 &out, const tPoint3 &in) const;
 #endif
 // MATCH-ONLY: declared only for the units that call it, as the two members above: declared for
 // every unit it moves a register assignment in tgSound.cpp.
-#if defined( tvectormath_mult_member )
+#if defined( tvectormath_mult_member ) || defined( tvectormath_all_members )
 	void mMult(const tMatrix &b);
+#endif
+#if defined( tvectormath_all_members )
+	void mRotYRadians(const float radians);    // STARFLEETOP 0x0069c530
+	void mScale(const float x, const float y, const float z);    // STARFLEETOP 0x0069c7c0
+	void mTransform3x3(tPoint3 &out, const tPoint3 &in) const;    // STARFLEETOP 0x0069cae0
+	void mInverseTransform(tPoint3 &p) const;    // STARFLEETOP 0x0069cb40
+	void mInverseTransform3x3(tPoint3 &out, const tPoint3 &in) const;    // STARFLEETOP 0x0069cc40
 #endif
 	void mForceTranslate(const float x, const float y, const float z);
 	void mPostTranslate(const float x, const float y, const float z);
