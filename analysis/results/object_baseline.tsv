@@ -60,3 +60,4 @@ unclaimed	Common/Database/DatabaseObject.cpp	??1tDatabaseObject@nDatabase@@UAE@X
 unclaimed	Common/Log/LogStream.cpp	??1tLogStream@nLog@@UAE@XZ
 unclaimed	Common/Log/LogStream.cpp	??1tStreamBuf@tLogStream@nLog@@UAE@XZ
 copy	-	??_GtSoundTimerResponse@@UAEPAXI@Z
+copy	-	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
