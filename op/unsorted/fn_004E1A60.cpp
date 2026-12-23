@@ -1,14 +1,52 @@
 #include "unsorted/tWeaponMgr__tWeaponCreator.h"
 #include "unsorted/tMaulerBeam.h"
+#include "unsorted/tNetMsg_kCreateDirect.h"
+#include "unsorted/tNetControl.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tAIHelmOfficer.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tScrollText_Base.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/fn_004e2b02_ship_type.h"
 
 extern tEntityMgr g_008e1060;
+extern double g_00799f68;
+extern const float g_007a7d34;
 extern tScrollText_Base* g_0096908c;
 // HYPOTHESIS: the colour of the warning's text, as in tESG2.cpp.
 extern const unsigned char g_007a7d10[];
+
+// HYPOTHESIS: sends the create message of a shot, delayed by the frame time and the angle
+// 0x004d786e gives (param_1), after emptying the charge and starting the wait in field_470. The
+// symbol table lists it under the message's destructor, but it only has a local of that type.
+// FUNCTION: STARFLEETOP 0x004e1ae2
+void tMaulerBeam::fn_004e1ae2(float param_1)
+{
+	int damage = fn_004e181f();
+	// HYPOTHESIS: the entity is read as the ship type whose slot 31 (offset 0x7c) is the test.
+	fn_004e2b02_ship_type *target = (fn_004e2b02_ship_type *)g_008e1060.fn_0042496f(fTarget);
+	if (target != 0 && target->vfunction32())
+		damage = vfunction101(damage, fTarget);
+	// HYPOTHESIS: field_2c is the ship's systems; slot 90 gives one of them, or null.
+	tIndividualShipSystem *system = (tIndividualShipSystem *)((tShipSystems *)field_2c)->vfunction91();
+	if (system != 0)
+		system->vfunction80();
+	field_3c = 0.0f;
+	field_470 = g_007a7d34;
+	tNetMsg_kCreateDirect msg;
+	msg.field_0x4 = fTarget;
+	msg.field_0x8 = g_008e1060.mGetNextPlayerID();
+	msg.field_0xd = field_c4;
+	msg.field_0xc = (unsigned char)fWeaponType;
+	msg.field_0xe = field_fc;
+	msg.field_0x10 = damage;
+	msg.field_0x14 = (unsigned char)vfunction140();
+	fn_0090be9c_type *source = g_0090be9c;
+	unsigned int count = source->vfunction7();
+	unsigned int frame = (int)(count * g_00799f68 / source->field_20);
+	gNetControl.mQueueMsg(&msg, 6, vfunction37(), param_1 * 3.0f + (frame + 1) * 50);
+}
 
 // FUNCTION: STARFLEETOP 0x004e1c06
 int tMaulerBeam::vfunction136(char param_1)

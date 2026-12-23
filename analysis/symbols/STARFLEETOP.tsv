@@ -6802,11 +6802,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e1763	function	fn_004e1763	tMaulerBeam	?vfunction39@tMaulerBeam@@UAEXM@Z	claim		none
 0x004e17d5	function	fn_004e17d5	tMaulerBeam	?vfunction134@tMaulerBeam@@UAE_NXZ	claim		none
 0x004e1816	function	fn_004e1816	tMaulerBeam	?vfunction135@tMaulerBeam@@UAEME@Z	claim		none
-0x004e181f	function	fn_004e181f					none
+0x004e181f	function	fn_004e181f		?fn_004e181f@tMaulerBeam@@QAEHXZ	add		none
 0x004e1974	function	fn_004e1974	tMaulerBeam				vtable
 0x004e19ea	function	fn_004e19ea	tMaulerBeam				vtable
 0x004e1a60	function	fn_004e1a60					none
-0x004e1ae2	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect	?fn_004e1ae2@tMaulerBeam@@QAEXM@Z	callers		rtti
+0x004e1ae2	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect	?fn_004e1ae2@tMaulerBeam@@QAEXM@Z	claim		rtti
 0x004e1c06	function	fn_004e1c06	tMaulerBeam	?vfunction136@tMaulerBeam@@UAEHD@Z	claim		none
 0x004e1d8c	function	fn_004e1d8c					none
 0x004e1d96	function	fn_004e1d96					none
