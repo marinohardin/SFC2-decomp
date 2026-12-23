@@ -5,15 +5,40 @@
 #include "unsorted/tBaseWeapon.h"
 
 #include "unsorted/tArea6Panel.h"
+#include "unsorted/tPlayerShadow.h"
+#include "unsorted/tObject_0040ce21.h"
+
+// HYPOTHESIS: points at "A6_HELLBORE", the panel's name.
+extern const char *g_0084d17c;
+// HYPOTHESIS: the player object (tActualPlayer, through its base's slot 10).
+extern tPlayerShadow *g_00917cdc;
 
 // vtable 0x007a05c4: tArea6Panel's slots 4 and 6 overridden (slot 4 0x004905f5).
 class tHellborePanel : public tArea6Panel
 {
 public:
+	tHellborePanel( tBaseWeapon *weapon );
+	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 };
 
-
+// FUNCTION: STARFLEETOP 0x0049050c
+tHellborePanel::tHellborePanel( tBaseWeapon *weapon )
+{
+	field_08 = g_0084d17c;
+	g_00917cdc->vfunction8( weapon );
+	field_04 = weapon;
+	if( weapon->vfunction64() )
+	{
+		if( weapon->vfunction66() == 1 )
+			fn_004d3564( "A6_HELLBORE", "HellboreRadio", 3 );
+		else
+			fn_004d3564( "A6_HELLBORE", "HellboreRadio", 2 );
+	}
+	else
+		fn_004d3564( "A6_HELLBORE", "HellboreRadio", 1 );
+	static tObject_0040ce21 marker( "A6 hellbore" );
+}
 
 // FUNCTION: STARFLEETOP 0x004905bc
 void tHellborePanel::vfunction7()
