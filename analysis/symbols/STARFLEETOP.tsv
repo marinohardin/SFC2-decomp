@@ -68,7 +68,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00402d42	function	fn_00402d42		??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ	claim		none
 0x00402d77	function	fn_00402d77		?fn_00402d77@fn_00402d77_Obj@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
 0x00402d88	function	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>_Constructor_or_Destructor	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>	??0?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@H@Z	callers		rtti
-0x00402dfe	function	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>::~basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>				rtti
+0x00402dfe	function	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>::~basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>	??1?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UAE@XZ	add		rtti
 0x00402e5d	function	std::basic_streambuf<char,std::char_traits<char>_>::~basic_streambuf<char,std::char_traits<char>_>	std::basic_streambuf<char,std::char_traits<char>_>				rtti
 0x00402e6b	function	fn_00402e6b	std::basic_streambuf<char,std::char_traits<char>_>				vtable
 0x00402e71	function	fn_00402e71	std::basic_streambuf<char,std::char_traits<char>_>				vtable
@@ -1672,7 +1672,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00431c42	function	fn_00431c42					none
 0x00431c79	function	fn_00431c79		?fn_00431c79@tNetControl@@QAEHXZ	callers		none
 0x00431c7f	function	fn_00431c7f		?fn_00431c7f@tNetControl@@QAEHXZ	callers		none
-0x00431e04	function	fn_00431e04					none
+0x00431e04	function	fn_00431e04		?fn_00431e04@tNetControl@@QAEHPAJ@Z	add		none
 0x00431e3c	function	fn_00431e3c					none
 0x00431e6e	function	fn_00431e6e		?fn_00431e6e@tNetControl@@QAEHXZ	callers		none
 0x00431ea9	function	tNetMsg_Header::~tNetMsg_Header	tNetMsg_Header				rtti
@@ -3821,7 +3821,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00479d45	function	fn_00479d45					none
 0x00479da0	function	fn_00479da0					none
 0x00479ef6	function	fn_00479ef6					none
-0x00479f71	function	fn_00479f71					none
+0x00479f71	function	fn_00479f71		?fn_00479f71@tState_RunCampaign@@QAEXPAV?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	add		none
 0x0047a00b	function	fn_0047a00b	tState_RunCampaign				vtable
 0x0047a4c3	function	fn_0047a4c3					none
 0x0047a4f5	function	fn_0047a4f5	tState_RunCampaign	?fn_0047a4f5@tState_RunCampaign@@QAEXXZ	claim		none
@@ -3831,7 +3831,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0047a961	function	fn_0047a961					none
 0x0047aaf4	function	fn_0047aaf4	tState_RunCampaign				vtable
 0x0047ab69	function	fn_0047ab69	tState_RunCampaign				vtable
-0x0047ad51	function	tNetMsg_kSetPlayerTeam::~tNetMsg_kSetPlayerTeam	tNetMsg_kSetPlayerTeam				rtti
+0x0047ad51	function	tNetMsg_kSetPlayerTeam::~tNetMsg_kSetPlayerTeam	tNetMsg_kSetPlayerTeam	?fn_0047ad51@tState_RunCampaign@@QAEXXZ	claim		rtti
 0x0047aff7	function	fn_0047aff7					none
 0x0047b07e	function	fn_0047b07e					none
 0x0047b0db	function	fn_0047b0db					none
@@ -22334,7 +22334,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0074da2e	function	fn_0074da2e					none
 0x0074da71	function	fn_0074da71					none
 0x0074dadb	function	fn_0074dadb					none
-0x0074db3a	function	fn_0074db3a					none
+0x0074db3a	function	fn_0074db3a		?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@XZ	add		none
 0x0074db84	function	std::basic_ios<unsigned_short,std::char_traits<unsigned_short>_>::~basic_ios<unsigned_short,std::char_traits<unsigned_short>_>	std::basic_ios<unsigned_short,std::char_traits<unsigned_short>_>				rtti
 0x0074db8f	function	fn_0074db8f					none
 0x0074dbf7	function	fn_0074dbf7					none

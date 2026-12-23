@@ -4,6 +4,8 @@
 #ifndef tState_ContCampaign_h
 #define tState_ContCampaign_h 1
 
+#include <iosfwd>
+
 #include "unsorted/tGameState.h"
 #include "unsorted/tState_Skirmish.h"	// fn_0046b650_Object
 
@@ -22,6 +24,11 @@ public:
 	// HYPOTHESIS: members of this class too, by their place and the member they follow.
 	void fn_0047a506();
 	void fn_0047a6de();
+	// HYPOTHESIS: 0x0047ad51 passes its own `this` and a stream of text to 0x00479f71, which lies in
+	// this class's unit. The symbol table calls 0x0047ad51 tNetMsg_kSetPlayerTeam::~tNetMsg_kSetPlayerTeam,
+	// from the message's vtable.
+	void fn_00479f71( std::stringstream *aText );
+	void fn_0047ad51();
 
 	char m_0c[0x1128 - 0xc];
 	// HYPOTHESIS: a flag; vfunction6 calls the object's method only while it is clear.

@@ -3,21 +3,21 @@
 // HYPOTHESIS: six pairs of a key and a value.
 extern int g_00842c40[6][2];
 
-// HYPOTHESIS: a constructor (it returns `this`) of a class the exe gives no name; the types of
-// its members are guesses, and the ones not written here are padding.
-class fn_004587a5_Object
-{
-public:
-	fn_004587a5_Object();
-	~fn_004587a5_Object();
-	char m00;
-	char m01;
-	long m04;
-	char m08;
-	long m0c;
-	char m10[2];
-	char m12;
-};
+// The class is in unsorted/fn_004587a5_Object.h; empty lines keep the line numbers.
+#include "unsorted/fn_004587a5_Object.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x00458740
 // FUNCTION: STARFLEETOP 0x00458736
 fn_004587a5_Object g_0090bf18;

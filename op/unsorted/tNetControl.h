@@ -140,6 +140,8 @@ public:
 	// HYPOTHESIS: (name, value, then three strings); all passed by reference after the first.
 	void fn_004327a7( const char *name, const tString &a, const tString &b, const tString &c, const tString &d );
 	void fn_0043289d();
+	// HYPOTHESIS: like fn_00431e6e, and stores the player the event is about (0x0047ad51 streams it as a long).
+	int fn_00431e04( long *aPlayer );
 	int fn_00431e6e();	// HYPOTHESIS: returns the next connection event, 0 when none
 	// HYPOTHESIS: for a player who joined: rejects one whose address is in the list at field_8CF0,
 	// then sends it every other player's information. The symbol table calls this
