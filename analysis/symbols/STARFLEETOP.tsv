@@ -16209,7 +16209,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00623080	function	tCountMap<tPath,twPath,std::less<tPath>_>::iterator::operator++	tCountMap<tPath,twPath,std::less<tPath>_>::iterator	??Eiterator@?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@QAE?AV01@H@Z	mangled		mangled
 0x006230b0	function	tString::mInitInstanceControl	tString	?mInitInstanceControl@tString@@IAEXXZ	claim		claim
 0x006230d0	function	tString::tString	tString	??0tString@@QAE@XZ	claim		claim
-0x00623100	function	tString::`scalar_deleting_destructor'	tString	??_GtString@@UAEPAXI@Z	mangled		mangled
+0x00623100	function	tString::`scalar_deleting_destructor'	tString	??_GtString@@UAEPAXI@Z	claim		mangled
 0x00623120	function	tString::tString	tString	??0tString@@QAE@PBD@Z	claim		claim
 0x006231a0	function	tInstanceStringControl::~tInstanceStringControl	tInstanceStringControl	??1tInstanceStringControl@@QAE@XZ	claim		claim
 0x006231d0	function	tString::tString	tString	??0tString@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	mangled		mangled

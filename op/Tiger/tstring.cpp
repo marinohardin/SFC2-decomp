@@ -161,6 +161,7 @@ tString::tString(const iterator &i)
 }
 
 // MATCH-ONLY: mEndStrAt inlines the destructor of its temporary (built with /Ob2); this copy is the vtable's.
+// FUNCTION: STARFLEETOP 0x00623100
 // FUNCTION: STARFLEETOP 0x00623580
 inline tString::~tString()
 {
