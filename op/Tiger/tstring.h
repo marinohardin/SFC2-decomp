@@ -47,7 +47,7 @@ class tString
 		static void* mGetMemory(int32 size);
 		static void	mFreeMemory(void* ptr, int32 id=0);
 
-		void 	mInitInstanceControl(void);
+		void 	mInitInstanceControl(void) throw();	// MATCH-ONLY: throw(), see tstring.cpp
 		int32 	mExpansionRoom(const char *s);
 		int32 	mExpansionRoom(const iBasicStringElement *s);
 		int32 	mExpansionRoom(int32 size);

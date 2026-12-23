@@ -2,8 +2,10 @@
 #include "Tiger/tstring.h"
 #include "Tiger/tcglue.h"
 
+// MATCH-ONLY: inline and throw() stand for the original's /Ob2, where VC6 may inline this member and
+// already knows that it cannot throw; operator+ below then calls it without an unwind state of its own.
 // FUNCTION: STARFLEETOP 0x006230b0
-void tString::mInitInstanceControl(void)
+inline void tString::mInitInstanceControl(void) throw()
 {
 	fInstanceControl.fTempExternalCharRepresentation = NULL;
 	fInstanceControl.fSizeOfExternalCharAllocation = 0;
@@ -382,7 +384,7 @@ tString tString::substr(int32 start)
 // MATCH-ONLY: the inline twin of tString() (0x006230d0); see the header.
 inline tString::tString(fn_eInlineTwin)
 {
-	mInitInstanceControl(fn_kInlineTwin);
+	mInitInstanceControl();
 }
 
 // MATCH-ONLY: the inline twins of mInitInstanceControl(), operator=(const tString &) and
@@ -632,6 +634,47 @@ tString& tString::operator=(const tString &s)
 		fInstanceControl.fMemSpace = s.fInstanceControl.fMemSpace;
 	}
 	return *this;
+}
+
+// MATCH-ONLY: the last two steps of tString::mExpansionRoom. The original (/Ob2) inlines the whole member into
+// operator+ below; here the full inline copy leaves VC6 too little inlining budget for vector::size() in
+// reserve(), so the first step is written out at the call. s.size() there is part of the same balance.
+inline int32 fn_ExpansionRoomLarge(int32 size)
+{
+	if (size < 1000)
+		return size * 20 / 100;
+	return size * 5 / 100;
+}
+
+// MATCH-ONLY: the original (/Ob2) inlines tString() here; the twin stands for it.
+// FUNCTION: STARFLEETOP 0x006248b0
+tString& tString::operator+(const tString &s)
+{
+	// The original returns a null reference when the sum is too long or the memory is missing.
+	tString *result = NULL;
+	if (fInstanceControl.fDataCount + s.fInstanceControl.fDataCount < 50000)
+	{
+		if (fInstanceControl.fTempOperatorSpace)
+			delete fInstanceControl.fTempOperatorSpace;
+		fInstanceControl.fTempOperatorSpace = new tString(fn_kInlineTwin);
+		tString *temp = fInstanceControl.fTempOperatorSpace;
+		if (temp)
+		{
+			int32 newSize = fInstanceControl.fDataCount + s.fInstanceControl.fDataCount;
+			newSize += (newSize < 50) ? newSize * 2 + 1 : fn_ExpansionRoomLarge(newSize);
+			temp->fInstanceControl.fMemSpace.reserve(newSize);
+			temp->fInstanceControl.fMemLimit = newSize;
+			if (temp->mGetMemSize() != 0)
+			{
+				temp->fInstanceControl.fMemLimit = newSize;
+				temp->fInstanceControl.fDataCount = fInstanceControl.fDataCount + s.size();
+				temp->fInstanceControl.fMemSpace = fInstanceControl.fMemSpace;
+				temp->fInstanceControl.fMemSpace.insert(temp->fInstanceControl.fMemSpace.end(), s.fInstanceControl.fMemSpace.begin(), s.fInstanceControl.fMemSpace.end());
+				result = temp;
+			}
+		}
+	}
+	return *result;
 }
 
 // FUNCTION: STARFLEETOP 0x00624b60
