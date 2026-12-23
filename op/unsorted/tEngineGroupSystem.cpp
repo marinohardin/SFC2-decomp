@@ -5,11 +5,51 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tEngineGroupSystem.h"
+#include "unsorted/tIndividualShipSystemList.h"
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tValueBase.h"
 
 // HYPOTHESIS: a double global at 0x0090bef0, another clock.
 extern double g_0090bef0;
+
+// FUNCTION: STARFLEETOP 0x0043933f
+tEngineGroupSystem::tEngineGroupSystem(fn_owner_type* param_1, int param_2, int* param_3, int param_4)
+{
+    field_28 = param_2;
+    field_2c = param_1;
+    field_0c = 0x48;
+    field_1c = 0x14;
+    field_24 = new tIndividualShipSystemList;
+    field_58 = 0;
+    field_5c = 0;
+    field_60 = 0;
+    field_64 = 0;
+    field_68 = 0;
+    field_78 = false;
+
+    for (int i = 0; i < param_4; i++)
+    {
+        int* entry = &param_3[i * 5];
+        tRepairableShipSystem* engine;
+        switch (entry[3])
+        {
+        case 0x49: engine = field_58 = new tWarpEngine(param_1, this, entry, 1); break;
+        case 0x4a: engine = field_5c = new tWarpEngine(param_1, this, entry, 1); break;
+        case 0x4b: engine = field_60 = new tWarpEngine(param_1, this, entry, 1); break;
+        case 0x4c: engine = field_64 = new tImpulseEngine(param_1, this, entry, 1); break;
+        case 0x4d: engine = field_68 = new tAPRSystem(param_1, this, entry, 1); break;
+        default: continue;
+        }
+        field_24->vfunction22(engine);
+    }
+
+    if (field_2c)
+        ((tShipSystems*)field_2c)->vfunction141((int)vfunction86());
+
+    field_79 = false;
+    field_50 = 0.0f;
+    field_48 = 0.0;
+}
 
 // FUNCTION: STARFLEETOP 0x00439588
 int tEngineGroupSystem::vfunction17()

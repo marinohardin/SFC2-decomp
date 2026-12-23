@@ -2093,11 +2093,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00438f74	function	fn_00438f74					none
 0x0043901c	function	fn_0043901c					none
 0x004390fa	function	fn_004390fa	tDamageControlSystem				vtable
-0x00439160	function	tWarpEngine::tWarpEngine	tWarpEngine				rtti
-0x00439207	function	tImpulseEngine::tImpulseEngine	tImpulseEngine				rtti
+0x00439160	function	tWarpEngine::tWarpEngine	tWarpEngine	??0tWarpEngine@@QAE@PAVfn_owner_type@@PAVtIndividualShipSystem@@PAHH@Z	add		rtti
+0x00439207	function	tImpulseEngine::tImpulseEngine	tImpulseEngine	??0tImpulseEngine@@QAE@PAVfn_owner_type@@PAVtIndividualShipSystem@@PAHH@Z	add		rtti
 0x004392a0	function	fn_004392a0	t3DVisual	?vfunction19@t3DVisual@@UAEHXZ	claim		none
-0x004392a4	function	tAPRSystem::tAPRSystem	tAPRSystem				rtti
-0x0043933f	function	tEngineGroupSystem::tEngineGroupSystem	tEngineGroupSystem				rtti
+0x004392a4	function	tAPRSystem::tAPRSystem	tAPRSystem	??0tAPRSystem@@QAE@PAVfn_owner_type@@PAVtIndividualShipSystem@@PAHH@Z	add		rtti
+0x0043933f	function	tEngineGroupSystem::tEngineGroupSystem	tEngineGroupSystem	??0tEngineGroupSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	claim		rtti
 0x0043952e	function	tEngineGroupSystem::scalar_deleting_destructor	tEngineGroupSystem				rtti
 0x0043954a	function	tEngineGroupSystem::~tEngineGroupSystem	tEngineGroupSystem				rtti
 0x00439555	function	fn_00439555					none
