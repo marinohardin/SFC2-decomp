@@ -17365,10 +17365,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0066bcf0	function	tAFPlayInfo::mSetMinimumDelay	tAFPlayInfo	?mSetMinimumDelay@tAFPlayInfo@@UAEXN@Z	claim		mangled
 0x0066bd10	function	tAFPlayInfo::mGetMaximumDelay	tAFPlayInfo	?mGetMaximumDelay@tAFPlayInfo@@UAENXZ	claim		mangled
 0x0066bd20	function	tAFPlayInfo::mSetMaximumDelay	tAFPlayInfo	?mSetMaximumDelay@tAFPlayInfo@@UAEXN@Z	claim		mangled
-0x0066bd40	function	tAFPlayInfo::mAreWeDolby	tAFPlayInfo	?mAreWeDolby@tAFPlayInfo@@UAEEXZ	mangled		mangled
-0x0066bd50	function	tAFPlayInfo::mAreWe3D	tAFPlayInfo	?mAreWe3D@tAFPlayInfo@@UAEEXZ	mangled		mangled
-0x0066bd60	function	tAFPlayInfo::mIncreaseRandomCount	tAFPlayInfo	?mIncreaseRandomCount@tAFPlayInfo@@UAEXXZ	mangled		mangled
-0x0066bd70	function	tAFPlayInfo::mDecreaseRandomCount	tAFPlayInfo	?mDecreaseRandomCount@tAFPlayInfo@@UAEXXZ	mangled		mangled
+0x0066bd40	function	tAFPlayInfo::mAreWeDolby	tAFPlayInfo	?mAreWeDolby@tAFPlayInfo@@UAEEXZ	claim		mangled
+0x0066bd50	function	tAFPlayInfo::mAreWe3D	tAFPlayInfo	?mAreWe3D@tAFPlayInfo@@UAEEXZ	claim		mangled
+0x0066bd60	function	tAFPlayInfo::mIncreaseRandomCount	tAFPlayInfo	?mIncreaseRandomCount@tAFPlayInfo@@UAEXXZ	claim		mangled
+0x0066bd70	function	tAFPlayInfo::mDecreaseRandomCount	tAFPlayInfo	?mDecreaseRandomCount@tAFPlayInfo@@UAEXXZ	claim		mangled
 0x0066bd80	function	tAFPlayInfo::mGetActualAudioFileIndex	tAFPlayInfo	?mGetActualAudioFileIndex@tAFPlayInfo@@UAEKXZ	mangled		mangled
 0x0066bd90	function	tAFPlayInfo::mGetActualChannelGroupIndex	tAFPlayInfo	?mGetActualChannelGroupIndex@tAFPlayInfo@@UAEKXZ	mangled		mangled
 0x0066bda0	function	tAFPlayInfo::mSetActualAudioFileIndex	tAFPlayInfo	?mSetActualAudioFileIndex@tAFPlayInfo@@UAEXK@Z	mangled		mangled

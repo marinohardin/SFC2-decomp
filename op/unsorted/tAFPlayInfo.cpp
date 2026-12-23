@@ -26,3 +26,27 @@ void	tAFPlayInfo::mSetMaximumDelay( double delay )
 {
 	field_0xa8 = delay;
 }
+
+// FUNCTION: STARFLEETOP 0x0066bd40
+unsigned char	tAFPlayInfo::mAreWeDolby( void )
+{
+	return field_0xc0;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bd50
+unsigned char	tAFPlayInfo::mAreWe3D( void )
+{
+	return field_0xc1;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bd60
+void	tAFPlayInfo::mIncreaseRandomCount( void )
+{
+	field_0xb0++;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bd70
+void	tAFPlayInfo::mDecreaseRandomCount( void )
+{
+	field_0xb0--;
+}
