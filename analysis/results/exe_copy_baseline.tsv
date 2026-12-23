@@ -12,7 +12,7 @@
 # (16 and 32 bytes) are identical to the SDK library's, and the exe holds only the 7- and 29-byte /O1 ones.
 # The tSoundTimerResponse rows (0x004356f0), approved 2026-12-23, are the same case: both /O2 copies (32 bytes) are
 # identical, relocations included, to the SDK library's, and the exe holds only the 29-byte /O1 one.
-# The nine basic_string destructor rows (0x005f762d), approved 2026-12-23: the exe holds two bodies of it, the
+# The eleven basic_string destructor rows (0x005f762d), approved 2026-12-23: the exe holds two bodies of it, the
 # 8-byte /O1 one claimed and the 64-byte library one at 0x006f96b0; each /O2 copy is identical to the latter.
 unit	symbol
 Common/CommandLineArgs.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
@@ -105,3 +105,5 @@ Common/Exceptions/Validate.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$alloc
 Common/Log/LogStream.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
 Common/Settings.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
 Common/Thread/Thread.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+unsorted/fn_0071D1F0.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+unsorted/nSwitch__tDataHandler.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
