@@ -8,6 +8,12 @@
 // MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
 template<> std::vector<nDatabase::tID>::~vector();
 
+// FUNCTION: STARFLEETOP 0x0055769f
+nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse::tScrapShipsResponse( int32 param_1 )
+	: tResponse( param_1 )
+{
+}
+
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
 typedef nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse fn_005576e7_Response;
 

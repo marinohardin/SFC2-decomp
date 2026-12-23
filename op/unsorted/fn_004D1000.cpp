@@ -19,11 +19,23 @@ struct fn_004d1fcf_owner {
 		bool operator!=( const iterator& o ) const { return mPtr != o.mPtr; }
 		fn_004d1fcf_node* mPtr;
 	};
+	void fn_004d1b97();
 	iterator fn_004d1c60( iterator first, iterator last );
 	iterator fn_004d1d6f( iterator it );
     bool m0c;
     unsigned int mSize;
 };
+
+// FUNCTION: STARFLEETOP 0x004d1b97
+void fn_004d1fcf_owner::fn_004d1b97()
+{
+	fn_004d1c60( iterator( m04->left ), iterator( m04 ) );
+	::operator delete( m04 );
+	m04 = 0;
+	mSize = 0;
+	::operator delete( m08 );
+	m08 = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x004d1c60
 fn_004d1fcf_owner::iterator fn_004d1fcf_owner::fn_004d1c60( iterator first, iterator last )

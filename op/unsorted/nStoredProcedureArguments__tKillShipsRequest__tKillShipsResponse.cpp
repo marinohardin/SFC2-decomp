@@ -8,6 +8,13 @@
 // MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
 template<> std::vector<nDatabase::tID>::~vector();
 
+// MATCH-ONLY: the cast; the original hands the argument's word to tResponse's constructor.
+// FUNCTION: STARFLEETOP 0x0055919d
+nStoredProcedureArguments::tKillShipsRequest::tKillShipsResponse::tKillShipsResponse( const tKillShipsRequest* pRequest )
+	: tResponse( (int32)pRequest )
+{
+}
+
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
 typedef nStoredProcedureArguments::tKillShipsRequest::tKillShipsResponse fn_005591e5_Response;
 

@@ -8,6 +8,7 @@
 #include <string>
 
 #include "unsorted/tChatChannel.h"
+#include "unsorted/nChat__tChannelSeed.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052a2a7_owner
@@ -204,6 +205,8 @@ template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_e
 	}
 }
 
+template<> void std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::_Erase( _Nodeptr _X );
+
 // The game's out-of-line copy of the library's tree range erase; 0x0052aa9b is that tree's _Erase.
 // FUNCTION: STARFLEETOP 0x0052a64a
 template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::iterator std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::erase( iterator _F, iterator _L )
@@ -226,6 +229,38 @@ template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_e
 template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
 template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
+// HYPOTHESIS: the node's value, at +0xc, is destroyed as an nChat::tChannelSeed.
+struct fn_0052aa9b_node
+{
+	fn_0052aa9b_node*	left;
+	fn_0052aa9b_node*	parent;
+	fn_0052aa9b_node*	right;
+};
+
+typedef nChat::tChannelSeed fn_0052aa9b_value;
+
+// MATCH-ONLY: inlining off, so the value's implicit destructor is called out of line.
+#pragma inline_depth(0)
+// FUNCTION: STARFLEETOP 0x0052aa9b
+template<> void std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::_Erase( _Nodeptr _X )
+{
+	// MATCH-ONLY: the argument's own slot is the node pointer, as in the library's loop.
+	fn_0052aa9b_node*& node = (fn_0052aa9b_node*&)_X;
+	fn_0052aa9b_node* next = node;
+	if( node != (fn_0052aa9b_node*)_Nil )
+	{
+		do
+		{
+			_Erase( (_Nodeptr)next->right );
+			next = next->left;
+			((fn_0052aa9b_value*)( node + 1 ))->fn_0052aa9b_value::~fn_0052aa9b_value();
+			::operator delete( node );
+			node = next;
+		} while( next != (fn_0052aa9b_node*)_Nil );
+	}
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: the library's _Construct for that element.
 // FUNCTION: STARFLEETOP 0x0052ab92

@@ -26,6 +26,8 @@ typedef std::map<unsigned long, unsigned long>::_Imp fn_0055dca2_tree;
 typedef std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> > fn_0055dd78_tree;
 template<> fn_0055dd78_tree::iterator fn_0055dd78_tree::erase( iterator _P );
 
+template<> void fn_0055dca2_tree::_Erase( _Nodeptr _X );
+
 // HYPOTHESIS: the library's range erase of the tree of a map of two 4-byte types (see
 // unsorted/fn_005C89BE.cpp); 0x0055e064 is its _Erase.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

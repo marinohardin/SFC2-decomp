@@ -109,3 +109,49 @@ fn_0055b36d_tree::iterator fn_0055b36d_tree::erase( iterator first, iterator las
 		return iterator( m_head->left );
 	}
 }
+
+// HYPOTHESIS: the two trees' node values, at +0xc; only their destroying calls are known.
+struct fn_0055bf76_value
+{
+	void fn_0055bf76();
+};
+
+// MATCH-ONLY: the pair of unsorted/nDatabase__tID.cpp, declared for its destructor only.
+struct fn_0055bf8c_Pair
+{
+	~fn_0055bf8c_Pair();
+};
+
+// FUNCTION: STARFLEETOP 0x0055b7d8
+void fn_0055b247_tree::fn_0055b7d8( node* root )
+{
+	node* next = root;
+	if( root != m_nil )
+	{
+		do
+		{
+			fn_0055b7d8( next->right );
+			next = next->left;
+			((fn_0055bf76_value*)( root + 1 ))->fn_0055bf76();
+			::operator delete( root );
+			root = next;
+		} while( next != m_nil );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0055bb82
+void fn_0055b36d_tree::fn_0055bb82( node* root )
+{
+	node* next = root;
+	if( root != m_nil )
+	{
+		do
+		{
+			fn_0055bb82( next->right );
+			next = next->left;
+			((fn_0055bf8c_Pair*)( root + 1 ))->~fn_0055bf8c_Pair();
+			::operator delete( root );
+			root = next;
+		} while( next != m_nil );
+	}
+}

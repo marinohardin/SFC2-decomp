@@ -21,6 +21,7 @@ struct fn_004d4d08_tree
 		bool operator!=( const iterator& o ) const { return mPtr != o.mPtr; }
 		node* mPtr;
 	};
+	void fn_004d4cd0();
 	iterator fn_004d4d08( iterator first, iterator last );
 	iterator fn_0060ac82( iterator it );
 	void fn_004d4d7c( node* n );
@@ -31,6 +32,17 @@ struct fn_004d4d08_tree
 	bool mMulti;
 	unsigned int mSize;
 };
+
+// FUNCTION: STARFLEETOP 0x004d4cd0
+void fn_004d4d08_tree::fn_004d4cd0()
+{
+	fn_004d4d08( iterator( mHead->left ), iterator( mHead ) );
+	::operator delete( mHead );
+	mHead = 0;
+	mSize = 0;
+	::operator delete( mNil );
+	mNil = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x004d4d08
 fn_004d4d08_tree::iterator fn_004d4d08_tree::fn_004d4d08( iterator first, iterator last )

@@ -13,8 +13,17 @@ template<> std::vector<nDatabase::tID>::~vector();
 namespace nStoredProcedureArguments { class tKillCharactersRequest::tKillCharactersResponse : public nSwitch::tResponse
 	{
 	public:
+		// HYPOTHESIS: passed on to tResponse's constructor.
+		tKillCharactersResponse( int32 param_1 );
+
 		std::vector<nDatabase::tID> field_10;
 	};
+}
+
+// FUNCTION: STARFLEETOP 0x0055536f
+nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse::tKillCharactersResponse( int32 param_1 )
+	: tResponse( param_1 )
+{
 }
 
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
