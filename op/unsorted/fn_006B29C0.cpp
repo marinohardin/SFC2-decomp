@@ -40,12 +40,10 @@ unsigned char tGDISurfMgr::mInitBackBuffer( unsigned int kBitDepth, unsigned int
 	tGLPixFmt pixFmt( (tGLPixFmt::ePixFmtID)0 );
 	pixFmt.mSetFormatRGB( kBitDepth, redMask, greenMask, blueMask, 0 );
 	field_000c = mCreateSurface( pixFmt, kBackWidth, kBackHeight, 1 );
-	if ( field_000c == 0 )
-	{
-		mDone();
-		return 0;
-	}
-	return 1;
+	if ( field_000c )
+		return 1;
+	mDone();
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x006b2ad0
