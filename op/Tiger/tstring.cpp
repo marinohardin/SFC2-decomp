@@ -788,13 +788,12 @@ iTruth tString::iterator::operator<(const iterator i)
 // MATCH-ONLY: the inline twins mStrChr uses; see the header.
 inline tString::iterator::iterator(int32 index, tString *s, fn_eInlineTwin)
 {
-	// HYPOTHESIS: the checks come before the stores; the out-of-line form (0x006253a0) stores first.
-	if (!s)
-		throw "Access to uninitialized iterator";
-	if (index < 0 || index > s->fInstanceControl.fDataCount)
-		throw "Access past bounds of tString";
 	fIndex = index;
 	fString = s;
+	if (!fString)
+		throw "Access to uninitialized iterator";
+	if (fIndex < 0 || fIndex > fString->fInstanceControl.fDataCount)
+		throw "Access past bounds of tString";
 }
 
 inline iBasicStringElement& tString::iterator::fn_Deref(fn_eInlineTwin)
@@ -813,12 +812,14 @@ inline void tString::iterator::fn_PostIncrement(fn_eInlineTwin)
 
 inline tString::iterator tString::begin(fn_eInlineTwin)
 {
-	return iterator(0, this, fn_kInlineTwin);
+	iterator i(0, this, fn_kInlineTwin);
+	return iterator(i, fn_kInlineTwin);
 }
 
 inline tString::iterator tString::end(fn_eInlineTwin)
 {
-	return iterator(fInstanceControl.fDataCount, this, fn_kInlineTwin);
+	iterator i(fInstanceControl.fDataCount, this, fn_kInlineTwin);
+	return iterator(i, fn_kInlineTwin);
 }
 
 // FUNCTION: STARFLEETOP 0x00625630
