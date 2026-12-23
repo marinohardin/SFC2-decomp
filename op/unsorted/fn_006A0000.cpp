@@ -146,3 +146,17 @@ void tFrameTimer::mNewFrame()
         field_38 = 1.0f / field_3c;
     }
 }
+
+// FUNCTION: STARFLEETOP 0x006a0d50
+double tFrameTimer::mGetTick()
+{
+    if (field_00)
+        return field_08;
+    if (field_10 == 0.0)
+        field_10 = aClockPart->mGetMicroseconds();
+    double now = aClockPart->mGetMicroseconds();
+    double elapsed = now - field_10;
+    field_10 = now;
+    field_18 += elapsed;
+    return field_18;
+}
