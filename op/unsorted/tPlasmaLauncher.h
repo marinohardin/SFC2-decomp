@@ -47,11 +47,17 @@ public:
     // HYPOTHESIS: slot 149 calls it on this with the float returned by fn_004d786e and its own
     // second argument.
     void fn_004e8c69(float param_1, int param_2);
+    // HYPOTHESIS: launches one type 3 torpedo at each entity id field_474 holds.
+    void fn_004e8e88(float param_1);
+    // HYPOTHESIS: takes the number of torpedoes; 0x004e8e88 calls it before it reads field_474.
+    void fn_004e8fe4(int param_1);
 
     // Offsets 0x04 to 0x46f are tBaseWeapon's members.
     // HYPOTHESIS: a flag, cleared by the constructor.
     bool field_470;
-    char pad471[0x488 - 0x471];
+    char pad471[0x474 - 0x471];
+    // HYPOTHESIS: the target ids of up to five torpedoes, -1 for none, as 0x004e8e88 reads them.
+    int field_474[5];
     float field_488;
     float field_48c;
     char pad490[0x494 - 0x490];

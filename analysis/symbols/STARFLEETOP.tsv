@@ -7020,8 +7020,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e88c6	function	fn_004e88c6	tPlasmaLauncher	?vfunction149@tPlasmaLauncher@@UAEHDH@Z	claim		none
 0x004e8a69	function	fn_004e8a69	tPlasmaLauncher	?vfunction65@tPlasmaLauncher@@UAEXD@Z	claim		none
 0x004e8c69	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e8c69@tPlasmaLauncher@@QAEXMH@Z	claim		rtti
-0x004e8e88	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
-0x004e8fe4	function	fn_004e8fe4					none
+0x004e8e88	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e8e88@tPlasmaLauncher@@QAEXM@Z	claim		rtti
+0x004e8fe4	function	fn_004e8fe4		?fn_004e8fe4@tPlasmaLauncher@@QAEXH@Z	add		none
 0x004e917f	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
 0x004e924d	function	fn_004e924d					none
 0x004e9257	function	fn_004e9257					none

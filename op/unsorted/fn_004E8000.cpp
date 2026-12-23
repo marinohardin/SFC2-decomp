@@ -83,3 +83,56 @@ void tPlasmaLauncher::fn_004e8c69(float param_1, int param_2)
 		((tPhysicalEntity *)vfunction33())->vfunction27(vfunction37(), field_c8, damage * 0.25, seed, 0);
 	}
 }
+
+// HYPOTHESIS: launches several type 3 torpedoes at once, the number by the type loaded, one at each
+// target in field_474. The report reads the entry after the one the message carries. The symbol
+// table lists it under the message's destructor, but it only has a local of that type.
+// FUNCTION: STARFLEETOP 0x004e8e88
+void tPlasmaLauncher::fn_004e8e88(float param_1)
+{
+	int count;
+	switch (fProjectileType)
+	{
+	case 0:
+		count = 5;
+		break;
+	case 1:
+		count = 3;
+		break;
+	case 2:
+		count = 2;
+		break;
+	default:
+		count = 1;
+		break;
+	}
+	int damage = g_007a8cb4[3];
+	fn_004e8fe4(count);
+	do
+	{
+		if (field_474[count - 1] != -1)
+		{
+			if (g_0092eabd)
+			{
+				tEntity *ship = (tEntity *)vfunction33();
+				int shipID = -1;
+				if (ship)
+					shipID = ship->fID;
+				// MATCH-ONLY: the cast; 0x004d8916 is claimed with its text parameter as an int.
+				fn_004d8916(shipID, field_474[count], 0.0f, damage, (int)"PlasmaLauncher");
+			}
+			tNetMsg_kCreateSeeker msg;
+			msg.field_04 = field_474[count - 1];
+			msg.field_08 = g_008e1060.mGetNextPlayerID();
+			msg.field_0d = field_c4;
+			msg.field_0c = 3;
+			msg.field_0e = field_fc;
+			msg.field_10 = damage;
+			msg.field_12 = vfunction140();
+			int32u roll = ((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(6) + 1;
+			double delay = roll * 50 + param_1 * 4.444f;
+			gNetControl.mQueueMsg(&msg, 0xb, vfunction37(), delay);
+		}
+		count--;
+	} while (count > 0);
+}
