@@ -8,7 +8,8 @@
 
 #include <vector>
 
-// HYPOTHESIS: the element class of the vector at +0x9c; its name is not recovered.
+// HYPOTHESIS: the element class of the vector at +0x9c, as 0x0053cab7 is declared so far; the
+// copy constructor (0x00427160) points to tPlayingTeamInfo.
 class fn_0053cab7_elem;
 
 namespace nDataStore
@@ -20,26 +21,15 @@ tOutput& operator<<( tOutput& output, const std::vector< fn_0053cab7_elem >& val
 
 }
 
-// MATCH-ONLY: the header holds these members as bytes.
-inline const nDataStore::tStreamable& AsStreamable( const int8u* field )
-{
-	return *reinterpret_cast< const nDataStore::tStreamable* >( field );
-}
-
-inline const std::string& AsString( const int8u* field )
-{
-	return *reinterpret_cast< const std::string* >( field );
-}
-
 // FUNCTION: STARFLEETOP 0x0053c8b4
 void tMatchedMission::StreamOut( nDataStore::tOutput& output ) const
 {
-	output << AsStreamable( field_0c ) << AsString( field_1c ) << field_2c
-		   << AsStreamable( field_30 ) << AsStreamable( field_60 ) << AsString( field_74 )
-		   << AsString( field_fc ) << AsString( field_10c ) << AsString( field_11c )
+	output << field_0c << field_1c << field_2c
+		   << field_30 << field_60 << field_74
+		   << field_fc << field_10c << field_11c
 		   << field_12c << field_ac << field_b0
-		   << AsStreamable( field_b4 ) << AsStreamable( field_d4 )
-		   << *reinterpret_cast< const std::vector< fn_0053cab7_elem >* >( field_9c )
+		   << field_b4 << field_d4
+		   << *reinterpret_cast< const std::vector< fn_0053cab7_elem >* >( &field_9c )
 		   << field_f8 << field_f4 << field_130
-		   << AsStreamable( field_84 );
+		   << field_84;
 }

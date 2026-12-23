@@ -1277,7 +1277,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00426ef0	function	fn_00426ef0		?fn_00426ef0@fn_00426e9b_Class@@QAEXXZ	claim		none
 0x00426f1a	function	fn_00426f1a					none
 0x00427145	function	fn_00427145		?fn_00427145@fn_00427145_Owner@@QAEPAV1@PAV1@@Z	claim		none
-0x00427160	function	tMatchedMission::tMatchedMission	tMatchedMission				rtti
+0x00427160	function	tMatchedMission::tMatchedMission	tMatchedMission	??0tMatchedMission@@QAE@ABV0@@Z	claim		rtti
 0x00427366	function	nDataStore::tStreamable::scalar_deleting_destructor	nDataStore::tStreamable				rtti
 0x00427382	function	tMatchedMission::scalar_deleting_destructor	tMatchedMission				rtti
 0x0042739e	function	tCurrentTime::tCurrentTime	tCurrentTime	??0tCurrentTime@@QAE@ABV0@@Z	claim		claim
@@ -1302,7 +1302,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042772f	function	fn_0042772f		?fn_0042772f@tObject_0042772f@@QAEXABH@Z	claim		none
 0x00427740	function	fn_00427740		??0?$vector@VtPoliticalTension@tPoliticalTensionVector@tPoliticalTensionMatrix@@V?$allocator@VtPoliticalTension@tPoliticalTensionVector@tPoliticalTensionMatrix@@@std@@@std@@QAE@ABV01@@Z	claim		none
 0x004277ae	function	fn_004277ae		??1?$vector@VtPoliticalTension@tPoliticalTensionVector@tPoliticalTensionMatrix@@V?$allocator@VtPoliticalTension@tPoliticalTensionVector@tPoliticalTensionMatrix@@@std@@@std@@QAE@XZ	claim		none
-0x004277e3	function	fn_004277e3					none
+0x004277e3	function	fn_004277e3		??0?$vector@VtPlayingTeamInfo@@V?$allocator@VtPlayingTeamInfo@@@std@@@std@@QAE@ABV01@@Z	add		none
 0x0042784e	function	fn_0042784e					none
 0x00427883	function	fn_00427883					none
 0x00427a53	function	std::_Construct		?_Construct@std@@YAXPAVtPoliticalTension@tPoliticalTensionVector@tPoliticalTensionMatrix@@ABV234@@Z	claim		claim
