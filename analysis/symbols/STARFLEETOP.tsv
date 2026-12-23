@@ -6775,9 +6775,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e0cef	function	fn_004e0cef	tHellbore	?vfunction148@tHellbore@@UAEXXZ	claim		none
 0x004e0d14	function	fn_004e0d14	tHellbore	?vfunction136@tHellbore@@UAEHD@Z	claim		none
 0x004e0e24	function	fn_004e0e24	tHellbore	?vfunction65@tHellbore@@UAEXD@Z	claim		none
-0x004e0ea5	function	fn_004e0ea5					none
+0x004e0ea5	function	fn_004e0ea5		?fn_004e0ea5@tHellbore@@QAEHXZ	add		none
 0x004e102c	function	fn_004e102c	tHellbore	?vfunction133@tHellbore@@UAEHXZ	claim		none
-0x004e1098	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e1098@tHellbore@@QAEXM@Z	callers		rtti
+0x004e1098	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e1098@tHellbore@@QAEXM@Z	claim		rtti
 0x004e11e4	function	fn_004e11e4					none
 0x004e12a0	function	fn_004e12a0					none
 0x004e12f6	function	fn_004e12f6					none
