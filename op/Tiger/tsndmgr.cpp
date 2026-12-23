@@ -5,55 +5,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
-// HYPOTHESIS: fields as mInit stores them, names not recovered; virtuals in the order of the exe's vtable at 0x007b77c8, named from the SDK library.
-class tAFPlayInfo
-{
-public:
-	tAFPlayInfo( void );
-	virtual	double	mGetMinimumDelay	( void );
-	virtual	void	mSetMinimumDelay	( double delay );
-	virtual	double	mGetMaximumDelay	( void );
-	virtual	void	mSetMaximumDelay	( double delay );
-	virtual	unsigned char	mIsThisInThisThreshold	( long value );
-	virtual	unsigned char	mIsThisInThisGroup	( long value );
-	virtual	unsigned char	mAreWeDolby	( void );
-	virtual	unsigned char	mAreWe3D	( void );
-	virtual	void	mIncreaseRandomCount	( void );
-	virtual	void	mDecreaseRandomCount	( void );
-	virtual	long	mGetRandomFrequency	( void );
-	virtual	long	mGetRandomVolume	( void );
-	virtual	long	mGetAcualIndexOffsetIfRandom	( void );
-	virtual	unsigned long	mGetActualAudioFileIndex	( void );
-	virtual	unsigned long	mGetActualChannelGroupIndex	( void );
-	virtual	void	mSetActualAudioFileIndex	( unsigned long index );
-	virtual	void	mSetActualChannelGroupIndex	( unsigned long index );
-	virtual	void	mInit	( long, char *, char *, char *, long, long, long, long, double, double, unsigned long, unsigned long, unsigned char, unsigned char, long );
-	virtual	iTruth	mAddClass	( long theClass );
-	virtual	long	mGetNumberOfClasses	( void );
-	virtual	long *	mGetClasses	( void );
-	virtual	long	mGetNextInSequence	( void );
-	virtual	void	mSetNextInSequence	( long next );
-	tAFPlayInfo &	operator=	( tAFPlayInfo &other );
-	long			field_0x8;	// HYPOTHESIS: 0x4 is the alignment gap VC6 leaves after the vtable pointer for the doubles.
-	char			field_0xc[0x20];
-	char			field_0x2c[0x20];
-	char			field_0x4c[0x40];
-	long			field_0x8c;
-	long			field_0x90;
-	long			field_0x94;
-	long			field_0x98;
-	char			fUnknown_009c[0x4];
-	double			field_0xa0;
-	double			field_0xa8;
-	long			field_0xb0;
-	unsigned long	field_0xb4;
-	unsigned long	field_0xb8;
-	long			field_0xbc;
-	unsigned char	field_0xc0;
-	unsigned char	field_0xc1;
-	long			field_0xc4[4];	// HYPOTHESIS: a list of up to four classes at 0xc4 and its count at 0xd4, from mAddClass.
-	long			field_0xd4;
-};
+#include "Tiger/tsndmgr.h"
 // FUNCTION: STARFLEETOP 0x00663720
 unsigned char	mystrequivalent( char *s1, char *s2 )
 {
@@ -229,23 +181,23 @@ unsigned char	tAFPlayInfo::mIsThisInThisGroup( long value )
 	long	wanted = value;
 	long	pos = 0;
 	long	found;
-	if ( wanted == 0 || sscanf( field_0xc, "%ld", &found ) <= 0 || wanted == found || found == 0 )
+	if ( wanted == 0 || sscanf( field_0xc, "%ld", &found ) <= 0 || wanted == found )
 		return 1;
-	do
+	while ( found != 0 )
 	{
-		char	c = field_0xc[pos];
-		if ( c == 0 )
+		if ( field_0xc[pos] == 0 )
 			return 0;
-		while ( c != ',' && c != ';' && c != 0 )
-			c = field_0xc[++pos];
+		while ( field_0xc[pos] != ',' && field_0xc[pos] != ';' && field_0xc[pos] != 0 )
+			pos++;
 		if ( field_0xc[pos] != 0 )
 			pos++;
 		if ( sscanf( &field_0xc[pos], "%ld", &found ) <= 0 )
 			return 0;
-	} while ( wanted != found && found != 0 );
+		if ( wanted == found || found == 0 )
+			return 1;
+	}
 	return 1;
 }
-
 #include "Tiger/tpart.h"
 #include "Tiger/tclock.h"
 #include "unsorted/tRegisteredAudioType.h"
@@ -254,15 +206,15 @@ unsigned char	tAFPlayInfo::mIsThisInThisGroup( long value )
 #include "Tiger/tsndmgr.h"
 // MATCH-ONLY: tBasicSoundFileManager is declared in Tiger/tsndmgr.h; the blank lines below hold
 // the place of its former declaration here, so that every function after it keeps its line.
-// HYPOTHESIS: tChannelGroup is declared in Tiger/taudiochannel.cpp and tChannelGroupManagerPart in
-// Tiger/tgSound.cpp, neither in a header yet; both are restated here only as far as the functions
-// below need them. tChannelGroup's slots follow the exe's vtable at 0x007b7454, with the SDK
-// library's symbols for the entries; the declaration in Tiger/taudiochannel.cpp has another order.
-// Slot 7 of the manager part takes a group index and returns the group, as the SDK library's
+// tChannelGroup is declared in Tiger/tgSound.h.
+// HYPOTHESIS: tChannelGroupManagerPart is restated here only as far as the functions below need
+// it. Slot 7 of the manager part takes a group index and returns the group, as the SDK library's
 // mGetChannelGroup does.
-class tChannelGroup;
+
+
+
 class tChannelGroupManagerPart : public tPart { public: GenAbstractBinding(tChannelGroupManagerPart); virtual unsigned long vfunction6(); virtual tChannelGroup * mGetChannelGroup(unsigned long index); /* HYPOTHESIS: slot 8 takes the group index, by mCloseFile's call once a group has no owners */ virtual void vfunction8(unsigned long index); virtual void vfunction9(); virtual void vfunction10(); /* HYPOTHESIS: slot 11 by mDoDefaultNextAttachment's call (group, handle, file), the SDK library's mAttachFileToChannel signature */ virtual unsigned char mAttachFileToChannel(unsigned long group, unsigned long handle, long file); };
-class tChannelGroup { public: long mGetAvailableChannel(unsigned long param_1); virtual void mAddOwner(); virtual void mRemoveOwner(); virtual unsigned char mAttachSoundToChannel(unsigned long param_1, tSoundSelection *param_2, long param_3); virtual unsigned char mAttachFileToChannel(unsigned long param_1, long param_2); virtual unsigned char mAttachFileToBaseGroup(long param_1); virtual unsigned char mKillRetainedMode(); virtual unsigned char mClearAttachments(); virtual unsigned char mPlayChannel(unsigned long param_1, long param_2); virtual unsigned char mPauseChannel(unsigned long param_1, long param_2); virtual unsigned char mStopAndResetChannel(unsigned long param_1, long param_2); virtual unsigned char mStopAndClearChannel(unsigned long param_1, long param_2); virtual unsigned char mSetFrequency(unsigned long param_1, long param_2, long param_3, unsigned char param_4); virtual unsigned char mSetPan(unsigned long param_1, long param_2, long param_3, unsigned char param_4); virtual unsigned char mSetVolume(unsigned long param_1, long param_2, long param_3, unsigned char param_4); virtual unsigned char mSetPriority(unsigned long param_1, long param_2, long param_3, unsigned char param_4); virtual unsigned char mSetFinishFunction(unsigned long param_1, void (* const param_2)(unsigned long, unsigned char), long param_3, long param_4, unsigned char param_5); virtual unsigned char mSetChannelAttributes(unsigned long param_1, tChannelAttributes *param_2, long param_3, unsigned char param_4); virtual unsigned char mSet3DSoundProfile(unsigned long param_1, t3DSoundProfile *param_2, long param_3, unsigned char param_4); virtual unsigned char mSet3DSoundPosition(unsigned long param_1, tPoint3 *param_2, long param_3, unsigned char param_4); virtual unsigned char mSet3DSoundOrientation(unsigned long param_1, tPoint3 *param_2, long param_3, unsigned char param_4); virtual unsigned char mSet3DSoundVelocity(unsigned long param_1, tPoint3 *param_2, long param_3, unsigned char param_4); virtual unsigned char mSet3DSoundCones(unsigned long param_1, float param_2, long param_3, long param_4, unsigned char param_5); virtual unsigned char mSet3DSoundReferenceDistance(unsigned long param_1, double param_2, long param_3, unsigned char param_4); virtual long mGetFrequency(unsigned long param_1, long param_2); virtual long mGetPan(unsigned long param_1, long param_2); virtual long mGetVolume(unsigned long param_1, long param_2); virtual tChannelAttributes * mGetChannelAttributes(unsigned long param_1, long param_2); virtual t3DSoundProfile * mGet3DSoundProfile(unsigned long param_1, long param_2); virtual tPoint3 * mGet3DSoundPosition(unsigned long param_1, long param_2); virtual tPoint3 * mGet3DSoundOrientation(unsigned long param_1, long param_2); virtual tPoint3 * mGet3DSoundVelocity(unsigned long param_1, long param_2); virtual double mGet3DSoundReferenceDistance(unsigned long param_1, long param_2); virtual float mGet3DSoundConeAngleForNoAttenuation(unsigned long param_1, long param_2); virtual long mGet3DSoundConeAttenuationLevel(unsigned long param_1, long param_2); virtual long mGetChannelPriority(unsigned long param_1, long param_2); /* HYPOTHESIS: returns eSoundChannelStatus, not declared yet */ virtual long mGetChannelStatus(unsigned long param_1, long param_2); virtual long mTotalBytesLeftToPlay(unsigned long param_1, long param_2); virtual double mTotalNumberOfSecondsLeftToPlay(unsigned long param_1, long param_2); virtual long mNumberOfAttachmentsQueuedUp(unsigned long param_1, long param_2); virtual tSoundChannelFormat * mGetSoundChannelFormat(unsigned long param_1, long param_2); virtual unsigned char mAreWeLooping(unsigned long param_1, long param_2); virtual unsigned char mAreWeStreaming(unsigned long param_1, long param_2); virtual unsigned char mAreWe3D(unsigned long param_1, long param_2); virtual unsigned char mAreWeStatic(unsigned long param_1, long param_2); virtual unsigned char mAreWeFixedFrequency(unsigned long param_1, long param_2); virtual unsigned char mAreWeARecordingChannel(unsigned long param_1, long param_2); virtual unsigned char mTryToLocateInHardware(unsigned long param_1, long param_2); virtual unsigned char mTryToLocateInSoftware(unsigned long param_1, long param_2); virtual unsigned char mAreWeFixedPan(unsigned long param_1, long param_2); virtual unsigned char mAreWeFixedVolume(unsigned long param_1, long param_2); virtual unsigned char mAreWeAGlobalSound(unsigned long param_1, long param_2); virtual unsigned char mDoWeRetainSelections(unsigned long param_1, long param_2); /* The two mDump overloads in this order, as mDump's call through slot 53 shows. */ virtual void mDump(unsigned long param_1, long param_2); virtual void mDump(); virtual unsigned char mAddUpdateSoundPositionFunction(unsigned long param_1, void (*param_2)(unsigned long, long), long param_3, double param_4, long param_5, unsigned char param_6); virtual unsigned char mAddDelayCommand(unsigned long param_1, double param_2, long param_3, unsigned char param_4); virtual unsigned char mFadeToVolume(unsigned long param_1, long param_2, double param_3, long param_4, unsigned char param_5); virtual unsigned char mFadeToStopAndResetNow(unsigned long param_1, double param_2, long param_3); virtual unsigned char mFadeToStopAndClearNow(unsigned long param_1, double param_2, long param_3); virtual unsigned char mPlaySpecialLoop(unsigned long param_1, long param_2, long param_3, long param_4, long param_5, long param_6); virtual unsigned char mEndSpecialLoop(unsigned long param_1, long param_2); virtual unsigned char mAddGetNextAttachmentFunction(unsigned long param_1, void (*param_2)(unsigned long, long), long param_3, double param_4, long param_5); char fUnknown_0004[0x10]; long field_14; char fUnknown_0018[0xc]; /* fNumberOfOwners, per the dump text in Tiger/taudiochannel.cpp */ long field_24; };
+
 
 
 

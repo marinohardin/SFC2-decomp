@@ -1,6 +1,70 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tAFPlayInfo.cpp
-// Functions: 0x0066bce0 to 0x0066bde0, 15 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+//	tAFPlayInfo.cpp: the play information accessors.
+
+#include "Tiger/tbasic.h"
+#include "Tiger/tsndmgr.h"
+
+// FUNCTION: STARFLEETOP 0x0066bce0
+double	tAFPlayInfo::mGetMinimumDelay( void )
+{
+	return field_0xa0;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bcf0
+void	tAFPlayInfo::mSetMinimumDelay( double delay )
+{
+	field_0xa0 = delay;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bd10
+double	tAFPlayInfo::mGetMaximumDelay( void )
+{
+	return field_0xa8;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bd20
+void	tAFPlayInfo::mSetMaximumDelay( double delay )
+{
+	field_0xa8 = delay;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bd40
+unsigned char	tAFPlayInfo::mAreWeDolby( void )
+{
+	return field_0xc0;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bd50
+unsigned char	tAFPlayInfo::mAreWe3D( void )
+{
+	return field_0xc1;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bd60
+void	tAFPlayInfo::mIncreaseRandomCount( void )
+{
+	field_0xb0++;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bd70
+void	tAFPlayInfo::mDecreaseRandomCount( void )
+{
+	field_0xb0--;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bdc0
+long	tAFPlayInfo::mGetNumberOfClasses( void )
+{
+	return field_0xd4;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bdd0
+long *	tAFPlayInfo::mGetClasses( void )
+{
+	return field_0xc4;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bde0
+long	tAFPlayInfo::mGetNextInSequence( void )
+{
+	return field_0xbc;
+}

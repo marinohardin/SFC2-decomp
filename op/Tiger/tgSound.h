@@ -245,6 +245,13 @@ public:
     virtual void vfunction34(); virtual void vfunction35(); virtual void vfunction36(); virtual void vfunction37(); virtual void vfunction38(); virtual void vfunction39();
     virtual void vfunction40(); virtual void vfunction41(); virtual tSoundSelection* vfunction42();
     virtual void mDump();
+    // HYPOTHESIS: the slot of this virtual is not recovered; it is declared after mDump so that the
+    // known slots keep their places.
+    virtual unsigned char mGetSoundPartHasNoMoreUseForThis();
+    // HYPOTHESIS: slot not recovered either; it may be one of the vfunction(long) slots above.
+    virtual void mSetUserData(long userData);
+    char field_0x4[0x20]; // mSetUserData writes the long at +0x1c
+    unsigned char field_0x24;
 };
 
 // HYPOTHESIS: the vtable (0x007b713c) holds get/set pairs from slot 18 on; the names come from the
@@ -914,5 +921,94 @@ extern tgSoundPart* atgSoundPart;
 typedef char tSoundChannelFormat_size_is_0x18[sizeof(tSoundChannelFormat) == 0x18 ? 1 : -1];
 typedef char t3DSoundProfile_size_is_0x40[sizeof(t3DSoundProfile) == 0x40 ? 1 : -1];
 typedef char tChannelAttributes_size_is_0x58[sizeof(tChannelAttributes) == 0x58 ? 1 : -1];
+
+class fn_ChannelSlot;
+
+// A group of sound channels that play together. The exe's vtable (0x007b7454) gives the order of
+// the virtuals. It comes after the size checks for the reason they give.
+class tChannelGroup
+{
+public:
+    virtual void mAddOwner();
+    virtual void mRemoveOwner();
+    virtual unsigned char mAttachSoundToChannel(unsigned long param_1, tSoundSelection *param_2, long param_3);
+    virtual unsigned char mAttachFileToChannel(unsigned long param_1, long param_2);
+    virtual unsigned char mAttachFileToBaseGroup(long param_1);
+    virtual unsigned char mKillRetainedMode();
+    virtual unsigned char mClearAttachments();
+    virtual unsigned char mPlayChannel(unsigned long param_1, long param_2);
+    virtual unsigned char mPauseChannel(unsigned long param_1, long param_2);
+    virtual unsigned char mStopAndResetChannel(unsigned long param_1, long param_2);
+    virtual unsigned char mStopAndClearChannel(unsigned long param_1, long param_2);
+    virtual unsigned char mSetFrequency(unsigned long param_1, long param_2, long param_3, unsigned char param_4);
+    virtual unsigned char mSetPan(unsigned long param_1, long param_2, long param_3, unsigned char param_4);
+    virtual unsigned char mSetVolume(unsigned long param_1, long param_2, long param_3, unsigned char param_4);
+    virtual unsigned char mSetPriority(unsigned long param_1, long param_2, long param_3, unsigned char param_4);
+    virtual unsigned char mSetFinishFunction(unsigned long param_1, void (* const param_2)(unsigned long, unsigned char), long param_3, long param_4, unsigned char param_5);
+    virtual unsigned char mSetChannelAttributes(unsigned long param_1, tChannelAttributes *param_2, long param_3, unsigned char param_4);
+    virtual unsigned char mSet3DSoundProfile(unsigned long param_1, t3DSoundProfile *param_2, long param_3, unsigned char param_4);
+    virtual unsigned char mSet3DSoundPosition(unsigned long param_1, tPoint3 *param_2, long param_3, unsigned char param_4);
+    virtual unsigned char mSet3DSoundOrientation(unsigned long param_1, tPoint3 *param_2, long param_3, unsigned char param_4);
+    virtual unsigned char mSet3DSoundVelocity(unsigned long param_1, tPoint3 *param_2, long param_3, unsigned char param_4);
+    virtual unsigned char mSet3DSoundCones(unsigned long param_1, float param_2, long param_3, long param_4, unsigned char param_5);
+    virtual unsigned char mSet3DSoundReferenceDistance(unsigned long param_1, double param_2, long param_3, unsigned char param_4);
+    virtual long mGetFrequency(unsigned long param_1, long param_2);
+    virtual long mGetPan(unsigned long param_1, long param_2);
+    virtual long mGetVolume(unsigned long param_1, long param_2);
+    virtual tChannelAttributes *mGetChannelAttributes(unsigned long param_1, long param_2);
+    virtual t3DSoundProfile *mGet3DSoundProfile(unsigned long param_1, long param_2);
+    virtual tPoint3 *mGet3DSoundPosition(unsigned long param_1, long param_2);
+    virtual tPoint3 *mGet3DSoundOrientation(unsigned long param_1, long param_2);
+    virtual tPoint3 *mGet3DSoundVelocity(unsigned long param_1, long param_2);
+    virtual double mGet3DSoundReferenceDistance(unsigned long param_1, long param_2);
+    virtual float mGet3DSoundConeAngleForNoAttenuation(unsigned long param_1, long param_2);
+    virtual long mGet3DSoundConeAttenuationLevel(unsigned long param_1, long param_2);
+    virtual long mGetChannelPriority(unsigned long param_1, long param_2);
+    virtual eSoundChannelStatus mGetChannelStatus(unsigned long param_1, long param_2);
+    virtual long mTotalBytesLeftToPlay(unsigned long param_1, long param_2);
+    virtual double mTotalNumberOfSecondsLeftToPlay(unsigned long param_1, long param_2);
+    virtual long mNumberOfAttachmentsQueuedUp(unsigned long param_1, long param_2);
+    virtual tSoundChannelFormat *mGetSoundChannelFormat(unsigned long param_1, long param_2);
+    virtual unsigned char mAreWeLooping(unsigned long param_1, long param_2);
+    virtual unsigned char mAreWeStreaming(unsigned long param_1, long param_2);
+    virtual unsigned char mAreWe3D(unsigned long param_1, long param_2);
+    virtual unsigned char mAreWeStatic(unsigned long param_1, long param_2);
+    virtual unsigned char mAreWeFixedFrequency(unsigned long param_1, long param_2);
+    virtual unsigned char mAreWeARecordingChannel(unsigned long param_1, long param_2);
+    virtual unsigned char mTryToLocateInHardware(unsigned long param_1, long param_2);
+    virtual unsigned char mTryToLocateInSoftware(unsigned long param_1, long param_2);
+    virtual unsigned char mAreWeFixedPan(unsigned long param_1, long param_2);
+    virtual unsigned char mAreWeFixedVolume(unsigned long param_1, long param_2);
+    virtual unsigned char mAreWeAGlobalSound(unsigned long param_1, long param_2);
+    virtual unsigned char mDoWeRetainSelections(unsigned long param_1, long param_2);
+    // VC6 lays overloads out in reverse: mDump() is slot 52 and the other slot 53.
+    virtual void mDump(unsigned long param_1, long param_2);
+    virtual void mDump();
+    virtual unsigned char mAddUpdateSoundPositionFunction(unsigned long param_1, void (*param_2)(unsigned long, long), long param_3, double param_4, long param_5, unsigned char param_6);
+    virtual unsigned char mAddDelayCommand(unsigned long param_1, double param_2, long param_3, unsigned char param_4);
+    virtual unsigned char mFadeToVolume(unsigned long param_1, long param_2, double param_3, long param_4, unsigned char param_5);
+    virtual unsigned char mFadeToStopAndResetNow(unsigned long param_1, double param_2, long param_3);
+    virtual unsigned char mFadeToStopAndClearNow(unsigned long param_1, double param_2, long param_3);
+    virtual unsigned char mPlaySpecialLoop(unsigned long param_1, long param_2, long param_3, long param_4, long param_5, long param_6);
+    virtual unsigned char mEndSpecialLoop(unsigned long param_1, long param_2);
+    virtual unsigned char mAddGetNextAttachmentFunction(unsigned long param_1, void (*param_2)(unsigned long, long), long param_3, double param_4, long param_5);
+    inline long mGetIndex(unsigned long param_1, long param_2);
+    ~tChannelGroup(); // HYPOTHESIS: not virtual; tSafeArray's destructor inlines it with a direct mClose call
+    void mClose();
+    void mUnload(long param_1);
+    void mLoad(long param_1);
+    inline long mGetChannelNumberFromIndex(long param_1);
+    long mAddDuplicate(unsigned long param_1);
+    long mGetAvailableChannel(unsigned long param_1);
+    long pad_04;
+    long field_08; // fDepth, per the dump text; HYPOTHESIS: number of channels
+    long pad_0c;
+    long field_10; // HYPOTHESIS: duplicate count; mAddDuplicate clears it
+    long field_14; // fLinkDepth, per the dump text; HYPOTHESIS: stride between channel numbers
+    iTruth field_18; // fStopIfChannelIsNeeded, per the dump text
+    fn_ChannelSlot *field_1c; // fChannelInfos, per the dump text
+    fn_ChannelLink *field_20; // HYPOTHESIS: one entry per link
+    long field_24; // fNumberOfOwners, per the dump text
+};
 
 #endif

@@ -1,6 +1,4 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSoundSelection.cpp
-// Functions: 0x00618930 to 0x00618930, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "Tiger/tgSound.h"
+
+// FUNCTION: STARFLEETOP 0x00618930
+unsigned char tSoundSelection::mGetSoundPartHasNoMoreUseForThis() { return field_0x24; }
