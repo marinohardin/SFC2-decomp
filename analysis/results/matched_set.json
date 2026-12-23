@@ -60170,10 +60170,10 @@
    "name": "FUN_005a7924",
    "symbol": "?fn_005a7924@tTurnBreak@nAsyncEconomyProcedures@@QAEHH@Z",
    "unit": "Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp",
-   "size": 133,
-   "score": 41.731,
+   "size": 163,
+   "score": 99.463,
    "exact": false,
-   "recorded": "2026-12-06"
+   "recorded": "2026-12-23"
   },
   "0x005a7cad": {
    "name": "tEconomyRelayS::scalar_deleting_destructor",
@@ -76514,10 +76514,10 @@
    "name": "twDebugPart::mSendLine",
    "symbol": "?mSendLine@twDebugPart@@UAEXPBDK@Z",
    "unit": "Tiger/Twdebug.cpp",
-   "size": 325,
-   "score": 34.211,
-   "exact": false,
-   "recorded": "2026-11-08"
+   "size": 448,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x006298e0": {
    "name": "twDebugPart::mCreateLogFileTarget",
@@ -76955,10 +76955,10 @@
    "name": "tTagInfo::mClassifyTagTokens",
    "symbol": "?mClassifyTagTokens@tTagInfo@@IAEXCPAVtTagToken@@@Z",
    "unit": "Tiger/tFormatStr.cpp",
-   "size": 497,
-   "score": 96.894,
-   "exact": false,
-   "recorded": "2026-11-09"
+   "size": 528,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x0062d6b0": {
    "name": "tTagInfo::mSetTagName",
@@ -80294,10 +80294,10 @@
    "name": "tSoundChannelCommand::mDump",
    "symbol": "?mDump@tSoundChannelCommand@@UAEXXZ",
    "unit": "Tiger/tgSound.cpp",
-   "size": 3754,
-   "score": 97.603,
-   "exact": false,
-   "recorded": "2026-11-08"
+   "size": 3856,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x00648d50": {
    "name": "tSoundCommandList::mGetListMemberWithHandleFromHandle",
@@ -81077,10 +81077,10 @@
    "name": "tgSoundPart::mCreateCommand",
    "symbol": "?mCreateCommand@tgSoundPart@@UAEJW4eSoundChannelCommand@@PAX1@Z",
    "unit": "Tiger/tgSound.cpp",
-   "size": 1001,
-   "score": 93.103,
-   "exact": false,
-   "recorded": "2026-11-16"
+   "size": 1104,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x00651990": {
    "name": "tgSoundPart::mAttachSoundToChannel",
@@ -87688,11 +87688,29 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x0069d3f0": {
+   "name": "FUN_0069d3f0",
+   "symbol": "?mInitD3D@tD3DViewMgr@@IAEEPAUHWND__@@PAU_GUID@@1PAU_DDSURFACEDESC2@@EE@Z",
+   "unit": "unsorted/fn_0069D000.cpp",
+   "size": 776,
+   "score": 32.96,
+   "exact": false,
+   "recorded": "2026-12-23"
+  },
   "0x0069df50": {
    "name": "FUN_0069df50",
    "symbol": "?mInitView3D@tD3DViewMgr@@IAEXPBUtGLRectI@@@Z",
    "unit": "unsorted/fn_0069D000.cpp",
    "size": 240,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x0069e040": {
+   "name": "FUN_0069e040",
+   "symbol": "?mDoneD3D@tD3DViewMgr@@IAEXXZ",
+   "unit": "unsorted/fn_0069E000.cpp",
+   "size": 272,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-23"
@@ -87805,6 +87823,15 @@
    "exact": true,
    "recorded": "2026-12-17"
   },
+  "0x0069f1d0": {
+   "name": "FUN_0069f1d0",
+   "symbol": "?mDone@tD3DViewSurfMgr@@UAEXXZ",
+   "unit": "unsorted/tD3DViewMgr.cpp",
+   "size": 64,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x0069f210": {
    "name": "tChannelAttributes::vfunction8",
    "symbol": "?mGetFrontBuffer@tD3DViewSurfMgr@@UAEPAVtGLSurface@@XZ",
@@ -87854,19 +87881,19 @@
    "name": "tD3DViewMgr::~tD3DViewMgr",
    "symbol": "??1tD3DViewMgr@@UAE@XZ",
    "unit": "unsorted/tD3DViewMgr.cpp",
-   "size": 171,
-   "score": 13.654,
-   "exact": false,
-   "recorded": "2026-12-17"
+   "size": 176,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x0069f350": {
    "name": "FUN_0069f350",
    "symbol": "??1tD3DViewSurfMgr@@IAE@XZ",
-   "unit": "unsorted/fn_0069F000.cpp",
+   "unit": "unsorted/tD3DViewMgr.cpp",
    "size": 64,
-   "score": 99.75,
-   "exact": false,
-   "recorded": "2026-11-27"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x0069f3b0": {
    "name": "tSWView3D::tSWView3D",
@@ -88457,9 +88484,9 @@
    "name": "tGLSurface::vfunction21",
    "symbol": "?mBltTrans@tGLSurface@@UAEEABUtGLRectI@@PAV1@HHI@Z",
    "unit": "unsorted/tGLSurface.cpp",
-   "size": 942,
-   "score": 91.622,
-   "exact": false,
+   "size": 992,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-23"
   },
   "0x006a2a00": {
@@ -88728,8 +88755,8 @@
    "symbol": "?mSetImageData@tGLSprite@@UAEEABVtGLPixFmt@@PAVtGLSurface@@EI@Z",
    "unit": "unsorted/tGLSprite.cpp",
    "size": 304,
-   "score": 97.215,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-23"
   },
   "0x006a6950": {
@@ -88754,9 +88781,9 @@
    "name": "tGLSprite::vfunction7",
    "symbol": "?mDrawOntoSurface@tGLSprite@@UAEEPAVtGLSurface@@PBUtGLRectI@@HHHHHH@Z",
    "unit": "unsorted/tGLSprite.cpp",
-   "size": 721,
-   "score": 89.161,
-   "exact": false,
+   "size": 784,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-23"
   },
   "0x006a6cb0": {
@@ -88780,6 +88807,24 @@
   "0x006a6de0": {
    "name": "tDDSurface::tDDSurface",
    "symbol": "??0tDDSurface@@QAE@XZ",
+   "unit": "unsorted/fn_006A6DC0.cpp",
+   "size": 144,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006a6e70": {
+   "name": "tDDSurface::scalar_deleting_destructor",
+   "symbol": "??_GtDDSurface@@UAEPAXI@Z",
+   "unit": "unsorted/fn_006A6DC0.cpp",
+   "size": 32,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006a6eb0": {
+   "name": "tDDSurface::~tDDSurface",
+   "symbol": "??1tDDSurface@@UAE@XZ",
    "unit": "unsorted/fn_006A6DC0.cpp",
    "size": 144,
    "score": 100.0,
@@ -88974,6 +89019,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-09"
+  },
+  "0x006a7c50": {
+   "name": "CD3DFramework::DestroyObjects",
+   "symbol": "??1CD3DFramework@@QAE@XZ",
+   "unit": "dmp3d/dx6/d3dframe.cpp",
+   "size": 16,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x006a7c60": {
    "name": "CD3DFramework::DestroyObjects",
@@ -90086,8 +90140,8 @@
    "name": "FUN_006b29c0",
    "symbol": "?mInitBackBuffer@tGDISurfMgr@@IAEEIII@Z",
    "unit": "unsorted/fn_006B29C0.cpp",
-   "size": 213,
-   "score": 69.701,
+   "size": 272,
+   "score": 73.483,
    "exact": false,
    "recorded": "2026-12-23"
   },
@@ -90113,9 +90167,9 @@
    "name": "FUN_006b2e40",
    "symbol": "?mCreateSurface@tGDISurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z",
    "unit": "unsorted/fn_006B29C0.cpp",
-   "size": 854,
-   "score": 68.95,
-   "exact": false,
+   "size": 960,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-23"
   },
   "0x006b3200": {
@@ -90381,7 +90435,7 @@
   },
   "0x006b5ff0": {
    "name": "FUN_006b5ff0",
-   "symbol": "?CompressSprite@@YAPAXHPAVfn_006b5ff0_surface@@HH@Z",
+   "symbol": "?CompressSprite@@YAPAXABVtGLPixFmt@@PAVtGLSurface@@EI@Z",
    "unit": "unsorted/fn_006B5FE0.cpp",
    "size": 144,
    "score": 100.0,
@@ -90392,9 +90446,9 @@
    "name": "FUN_006b6960",
    "symbol": "?EmitTransparentRun@@YAKPAXKHI@Z",
    "unit": "unsorted/fn_006B6000.cpp",
-   "size": 118,
-   "score": 2.778,
-   "exact": false,
+   "size": 176,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-23"
   },
   "0x006b6a10": {
@@ -90410,9 +90464,9 @@
    "name": "FUN_006b6af0",
    "symbol": "?EmitRun@@YAKPAXKHABVtGLPixFmt@@IIPBUtGLRgbQuad@@E@Z",
    "unit": "unsorted/fn_006B6000.cpp",
-   "size": 605,
-   "score": 84.722,
-   "exact": false,
+   "size": 656,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-23"
   },
   "0x006b70d0": {
@@ -91049,10 +91103,10 @@
    "name": "FUN_006cc730",
    "symbol": "?fn_006cc730@@YAPAUfn_006cc530_record@@KGHPAUfn_006bf5f0_table@@@Z",
    "unit": "unsorted/fn_006CC000.cpp",
-   "size": 137,
-   "score": 87.5,
-   "exact": false,
-   "recorded": "2026-11-17"
+   "size": 160,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x006cc7d0": {
    "name": "FUN_006cc7d0",
@@ -97214,10 +97268,10 @@
    "name": "tFontDraw::mDrawGlyphClipped",
    "symbol": "?mDrawGlyphClipped@tFontDraw@@SAPAXABUtGLRectI@@HHIIJPAXABUtCharInfo@@@Z",
    "unit": "Tiger/tfontDraw.cpp",
-   "size": 450,
-   "score": 65.361,
+   "size": 512,
+   "score": 82.538,
    "exact": false,
-   "recorded": "2026-11-16"
+   "recorded": "2026-12-23"
   },
   "0x0075a080": {
    "name": "tFontDraw::mDrawString",

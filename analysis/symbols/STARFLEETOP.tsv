@@ -4907,10 +4907,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004aba46	function	fn_004aba46		?fn_004aba46@@YAXXZ	claim		none
 0x004aba4f	function	fn_004aba4f	tState_Namespace_Tactical::tState_Tactical	?fn_004aba4f@tState_Tactical@tState_Namespace_Tactical@@QAEXXZ	claim		none
 0x004abadd	function	fn_004abadd	tState_Namespace_Tactical::tState_Tactical				vtable
-0x004ad668	function	fn_004ad668					none
-0x004ad6c2	function	fn_004ad6c2					none
-0x004ad6e4	function	fn_004ad6e4					none
-0x004ad735	function	fn_004ad735					none
 0x004ad78d	function	fn_004ad78d					none
 0x004ad814	function	fn_004ad814					none
 0x004ad878	function	fn_004ad878	tState_Namespace_Tactical::tState_Tactical	?fn_004ad878@tState_Tactical@tState_Namespace_Tactical@@QAEPAHXZ	claim		none
@@ -8784,7 +8780,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052ec40	function	fn_0052ec40					none
 0x0052ecdf	function	fn_0052ecdf					none
 0x0052ecf4	function	fn_0052ecf4					none
-0x005306a3	function	fn_005306a3					none
 0x005306c2	function	fn_005306c2					none
 0x00530736	function	fn_00530736					none
 0x005307a0	function	fn_005307a0					none
@@ -12497,7 +12492,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005a77c5	function	fn_005a77c5					none
 0x005a7888	function	fn_005a7888					none
 0x005a7924	function	fn_005a7924	nAsyncEconomyProcedures::tTurnBreak	?fn_005a7924@tTurnBreak@nAsyncEconomyProcedures@@QAEHH@Z	claim		none
-0x005a79a9	function	fn_005a79a9					none
 0x005a79c7	function	fn_005a79c7					none
 0x005a7b9a	function	fn_005a7b9a					none
 0x005a7bf7	function	fn_005a7bf7	nAsyncEconomyProcedures::tTurnBreak				vtable
@@ -15960,10 +15954,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00617210	function	fn_00617210					none
 0x006172c0	function	fn_006172c0					none
 0x006173a0	function	fn_006173a0					none
-0x006178f1	function	fn_006178f1					none
 0x00617960	function	fn_00617960					none
-0x00617a81	function	fn_00617a81					none
-0x00617b39	function	fn_00617b39					none
 0x00617bc0	function	fn_00617bc0					none
 0x00617cd0	function	fn_00617cd0					none
 0x00617d50	function	fn_00617d50					none
@@ -16377,7 +16368,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00629180	function	twDebugPart::mGetConfiguration	twDebugPart	?mGetConfiguration@twDebugPart@@IAEXXZ	claim		claim
 0x00629660	function	ClampBaudRate		?ClampBaudRate@@YAKK@Z	claim		claim
 0x00629720	function	twDebugPart::mSendLine	twDebugPart	?mSendLine@twDebugPart@@UAEXPBDK@Z	claim		claim
-0x00629865	function	fn_00629865					none
 0x006298e0	function	twDebugPart::mCreateLogFileTarget	twDebugPart	?mCreateLogFileTarget@twDebugPart@@UAEKPBDEE@Z	claim		claim
 0x00629a10	function	twDebugPart::mCloseLogFileTarget	twDebugPart	?mCloseLogFileTarget@twDebugPart@@UAEXK@Z	claim		claim
 0x00629a60	function	twDebugPart::mCloseLogFileTarget	twDebugPart	?mCloseLogFileTarget@twDebugPart@@UAEXPBD@Z	claim		claim
@@ -16460,7 +16450,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0062d350	function	tFormatStr::mTag	tFormatStr	?mTag@tFormatStr@@QAEXPAD0@Z	claim		claim
 0x0062d3c0	function	tTagInfo::mParseTagTokenList	tTagInfo	?mParseTagTokenList@tTagInfo@@IAECPADPAVtTagToken@@@Z	claim		claim
 0x0062d4a0	function	tTagInfo::mClassifyTagTokens	tTagInfo	?mClassifyTagTokens@tTagInfo@@IAEXCPAVtTagToken@@@Z	claim		claim
-0x0062d691	function	fn_0062d691					none
 0x0062d6b0	function	tTagInfo::mSetTagName	tTagInfo	?mSetTagName@tTagInfo@@IAEXCPAVtTagToken@@@Z	claim		claim
 0x0062d720	function	tCharTag::mValidate	tCharTag	?mValidate@tCharTag@@UAEEXZ	claim		claim
 0x0062d750	function	tCharTag::mGetString	tCharTag	?mGetString@tCharTag@@UAE?AVtString@@PAVtFormatTag@@@Z	claim		claim
@@ -16917,7 +16906,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00647ca0	function	tSoundChannelFormat::mDump	tSoundChannelFormat	?mDump@tSoundChannelFormat@@UAEXXZ	claim		claim
 0x00647dc0	function	tSoundChannelCommand::tSoundChannelCommand	tSoundChannelCommand	??0tSoundChannelCommand@@QAE@XZ	claim		claim
 0x00647e40	function	tSoundChannelCommand::mDump	tSoundChannelCommand	?mDump@tSoundChannelCommand@@UAEXXZ	claim		claim
-0x00648cea	function	fn_00648cea					none
 0x00648d50	function	tSoundCommandList::mGetListMemberWithHandleFromHandle	tSoundCommandList	?mGetListMemberWithHandleFromHandle@tSoundCommandList@@UAEPAVtListMemberWithHandle@@J@Z	claim		claim
 0x00648e60	function	tSoundChannelList::mGetListMemberWithHandleFromHandle	tSoundChannelList	?mGetListMemberWithHandleFromHandle@tSoundChannelList@@UAEPAVtListMemberWithHandle@@J@Z	claim		claim
 0x00648f70	function	tSoundChannel::mAddDelayedCommand	tSoundChannel	?mAddDelayedCommand@tSoundChannel@@UAEEJ@Z	claim		claim
@@ -17009,7 +16997,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00651460	function	tgSoundPart::mStopAndClearAllChannels	tgSoundPart	?mStopAndClearAllChannels@tgSoundPart@@UAEEXZ	claim		claim
 0x006514d0	function	tgSoundPart::mPauseAllChannels	tgSoundPart	?mPauseAllChannels@tgSoundPart@@UAEEXZ	claim		claim
 0x00651540	function	tgSoundPart::mCreateCommand	tgSoundPart	?mCreateCommand@tgSoundPart@@UAEJW4eSoundChannelCommand@@PAX1@Z	claim		claim
-0x00651929	function	fn_00651929					none
 0x00651990	function	tgSoundPart::mAttachSoundToChannel	tgSoundPart	?mAttachSoundToChannel@tgSoundPart@@UAEEJPAVtSoundSelection@@@Z	claim		claim
 0x00651b40	function	tgSoundPart::mPlayChannel	tgSoundPart	?mPlayChannel@tgSoundPart@@UAEEJ@Z	claim		claim
 0x00651bf0	function	tgSoundPart::mPauseChannel	tgSoundPart	?mPauseChannel@tgSoundPart@@UAEEJ@Z	claim		claim
@@ -17601,7 +17588,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006733a0	function	fn_006733a0					none
 0x006734b0	function	fn_006734b0	tTigerQ3Glue				vtable
 0x006734e0	function	fn_006734e0					none
-0x006735ba	function	fn_006735ba					none
 0x006735e0	function	fn_006735e0					none
 0x00673840	function	fn_00673840		?fn_00673840@c_00c68c24_Object@@QAEHXZ	claim		none
 0x00673850	function	fn_00673850					none
@@ -17901,17 +17887,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006805d0	function	fn_006805d0					none
 0x00680650	function	fn_00680650					none
 0x00680710	function	tNotifiee::~tNotifiee	tNotifiee				rtti
-0x00681951	function	fn_00681951					none
 0x00681aa0	function	fn_00681aa0	tInterpreter	?fn_00681aa0@tInterpreter@@QAEEHPAVtString@@0@Z	claim		none
 0x00681c20	function	fn_00681c20					none
 0x00681d60	function	fn_00681d60	tInterpreter	?fn_00681d60@tInterpreter@@QAEXH@Z	claim		none
 0x00681fa0	function	fn_00681fa0					none
-0x00682296	function	fn_00682296					none
 0x006822c0	function	fn_006822c0					none
-0x00682499	function	fn_00682499					none
 0x006824c0	function	fn_006824c0		?fn_006824c0@@YA_NAAVtString@@00@Z	claim		none
 0x006825b0	function	tNotifiee::~tNotifiee	tNotifiee				rtti
-0x006829c2	function	fn_006829c2					none
 0x00682a40	function	fn_00682a40					none
 0x00682b30	function	fn_00682b30					none
 0x00682b80	function	std::map<char,long,std::less<char>,std::allocator<long>_>::map<char,long,std::less<char>,std::allocator<long>_>	std::map<char,long,std::less<char>,std::allocator<long>_>	??0?$map@DJU?$less@D@std@@V?$allocator@J@2@@std@@QAE@ABU?$less@D@1@ABV?$allocator@J@1@@Z	mangled		mangled
@@ -18298,7 +18280,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00692dc0	function	fn_00692dc0					none
 0x00692e40	function	fn_00692e40		?fn_00692e40@@YAII@Z	claim		none
 0x00692e50	function	fn_00692e50					none
-0x00692e79	function	fn_00692e79					none
 0x00692ed0	function	fn_00692ed0					none
 0x00692ee0	function	fn_00692ee0					none
 0x00692f00	function	fn_00692f00					none
@@ -18400,7 +18381,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006975a0	function	fn_006975a0					none
 0x00697790	function	fn_00697790					none
 0x006978b0	function	fn_006978b0					none
-0x006979a2	function	fn_006979a2					none
 0x00697a40	function	fn_00697a40					none
 0x00697b70	function	fn_00697b70	tTextEdit				vtable
 0x00697cb0	function	fn_00697cb0	tTextEdit				vtable
@@ -18486,7 +18466,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069ac10	function	fn_0069ac10		?fn_0069ac10@@YA_NXZ	claim		none
 0x0069ac30	function	fn_0069ac30		?fn_0069ac30@@YA_NXZ	claim		none
 0x0069ac50	function	fn_0069ac50		?fn_0069ac50@@YADI@Z	callers		none
-0x0069adc2	function	fn_0069adc2					none
 0x0069afc0	function	ArcTangent		?ArcTangent@@YAFMM@Z	claim		claim
 0x0069b0e0	function	frand		?frand@@YAMXZ	claim		claim
 0x0069b120	function	tPoint3::operator+	tPoint3	??HtPoint3@@QBE?AU0@ABU0@@Z	claim		claim
@@ -18523,15 +18502,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069cbc0	function	tMatrix::mInverseTransform	tMatrix	?mInverseTransform@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	claim		claim
 0x0069cc40	function	tMatrix::mInverseTransform3x3	tMatrix	?mInverseTransform3x3@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	claim		claim
 0x0069cda0	function	fn_0069cda0					none
-0x0069cfaa	function	fn_0069cfaa					none
 0x0069d080	function	tD3DViewSurfMgr::mCreateSurface	tD3DViewSurfMgr	?mCreateSurface@tD3DViewSurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z	claim		claim
 0x0069d2b0	function	tD3DViewMgr::mResetDataMembers	tD3DViewMgr	?mResetDataMembers@tD3DViewMgr@@IAEXXZ	claim		claim
 0x0069d3e0	function	fn_0069d3e0					none
-0x0069d3f0	function	tD3DViewMgr::mInitD3D	tD3DViewMgr	?mInitD3D@tD3DViewMgr@@IAEEPAUHWND__@@PAU_GUID@@1PAU_DDSURFACEDESC2@@EE@Z	callers		sdk
+0x0069d3f0	function	tD3DViewMgr::mInitD3D	tD3DViewMgr	?mInitD3D@tD3DViewMgr@@IAEEPAUHWND__@@PAU_GUID@@1PAU_DDSURFACEDESC2@@EE@Z	claim		claim
 0x0069d6f8	function	fn_0069d6f8					none
 0x0069d6fb	function	fn_0069d6fb					none
 0x0069df50	function	tD3DViewMgr::mInitView3D	tD3DViewMgr	?mInitView3D@tD3DViewMgr@@IAEXPBUtGLRectI@@@Z	claim		claim
-0x0069e040	function	tD3DViewMgr::mDoneD3D	tD3DViewMgr	?mDoneD3D@tD3DViewMgr@@IAEXXZ	add		sdk
+0x0069e040	function	tD3DViewMgr::mDoneD3D	tD3DViewMgr	?mDoneD3D@tD3DViewMgr@@IAEXXZ	claim		claim
 0x0069e150	function	tD3DViewMgr::mEnumDispModes	tD3DViewMgr	?mEnumDispModes@tD3DViewMgr@@UAEEP6AEHHPAX@Z0@Z	claim		claim
 0x0069e160	function	tD3DViewMgr::mInitFullscreen	tD3DViewMgr	?mInitFullscreen@tD3DViewMgr@@UAEEPAX0HHPBUtGLRectI@@E@Z	claim		claim
 0x0069e200	function	tD3DViewMgr::mInitWindowed	tD3DViewMgr	?mInitWindowed@tD3DViewMgr@@UAEEPAX0PBUtGLRectI@@E@Z	claim		claim
@@ -18545,7 +18523,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069e950	function	fn_0069e950		?fn_0069e950@@YAKK@Z	claim		none
 0x0069eb90	function	tD3DViewMgr::mFlip	tD3DViewMgr				sdk
 0x0069ed60	function	tD3DViewMgr::mWndProc	tD3DViewMgr				sdk
-0x0069efe1	function	fn_0069efe1					none
 0x0069f020	function	dmpGetD3DView3D		?fn_0069f020@@YAPAVtView3D@@XZ	callers		sdk
 0x0069f160	function	tGLSurfMgr::mTrueRelease	tGLSurfMgr				sdk
 0x0069f170	function	tGLSurfMgr::mAddRef	tGLSurfMgr				sdk
@@ -18554,7 +18531,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069f1a0	function	tD3DViewSurfMgr::mEnumDispModes	tD3DViewSurfMgr	?mEnumDispModes@tD3DViewSurfMgr@@UAEEP6AEHHHPAX@Z0@Z	claim		claim
 0x0069f1b0	function	tD3DViewSurfMgr::mInitFullScreenBitBlt	tD3DViewSurfMgr	?mInitFullScreenBitBlt@tD3DViewSurfMgr@@UAEEIIIIIPAX0@Z	claim		claim
 0x0069f1c0	function	tD3DViewSurfMgr::mInitWindowed	tD3DViewSurfMgr	?mInitWindowed@tD3DViewSurfMgr@@UAEEIIIPAX0@Z	claim		claim
-0x0069f1d0	function	tD3DViewSurfMgr::mDone	tD3DViewSurfMgr	?mDone@tD3DViewSurfMgr@@UAEXXZ	add		sdk
+0x0069f1d0	function	tD3DViewSurfMgr::mDone	tD3DViewSurfMgr	?mDone@tD3DViewSurfMgr@@UAEXXZ	claim		claim
 0x0069f210	function	tD3DViewSurfMgr::mGetFrontBuffer	tD3DViewSurfMgr	?mGetFrontBuffer@tD3DViewSurfMgr@@UAEPAVtGLSurface@@XZ	claim		claim
 0x0069f220	function	tD3DViewSurfMgr::mSwapBuffers	tD3DViewSurfMgr	?mSwapBuffers@tD3DViewSurfMgr@@UAEEE@Z	claim		claim
 0x0069f230	function	tD3DViewSurfMgr::mCopyToFront	tD3DViewSurfMgr	?mCopyToFront@tD3DViewSurfMgr@@UAEEABUtGLRectI@@0PAVtGLSurface@@E@Z	claim		claim
@@ -18650,7 +18627,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a23a0	function	RGB888_To_RGB565		?RGB888_To_RGB565@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		claim
 0x006a24e0	function	RGB888_To_ARGB1555		?RGB888_To_ARGB1555@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		claim
 0x006a2620	function	tGLSurface::mBltTrans	tGLSurface	?mBltTrans@tGLSurface@@UAEEABUtGLRectI@@PAV1@HHI@Z	claim		claim
-0x006a29ce	function	fn_006a29ce					none
 0x006a2a00	function	tSysMemSurf::tSysMemSurf	tSysMemSurf	??0tSysMemSurf@@QAE@XZ	claim		claim
 0x006a2a70	function	tGLSurface::~tGLSurface	tGLSurface				sdk
 0x006a2a80	function	tGLSurface::scalar_deleting_destructor	tGLSurface				sdk
@@ -18715,13 +18691,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a6950	function	tGLSprite::mSetRefPt	tGLSprite	?mSetRefPt@tGLSprite@@UAEXHH@Z	claim		claim
 0x006a6970	function	tGLSprite::mDrawOntoSurface	tGLSprite	?mDrawOntoSurface@tGLSprite@@UAEEPAVtGLSurface@@PBUtGLRectI@@HH@Z	claim		claim
 0x006a69a0	function	tGLSprite::mDrawOntoSurface	tGLSprite	?mDrawOntoSurface@tGLSprite@@UAEEPAVtGLSurface@@PBUtGLRectI@@HHHHHH@Z	claim		claim
-0x006a6c71	function	fn_006a6c71					none
 0x006a6cb0	function	tDDPixFmt::mSetFormat	tDDPixFmt	?mSetFormat@tDDPixFmt@@UAEEABU_DDPIXELFORMAT@@@Z	claim		claim
 0x006a6dc0	function	tDDSurface::mRelease	tDDSurface	?mRelease@tDDSurface@@UAEHXZ	claim		claim
 0x006a6de0	function	tDDSurface::tDDSurface	tDDSurface	??0tDDSurface@@QAE@XZ	claim		claim
-0x006a6e70	function	tDDSurface::scalar_deleting_destructor	tDDSurface				sdk
+0x006a6e70	function	tDDSurface::scalar_deleting_destructor	tDDSurface	??_GtDDSurface@@UAEPAXI@Z	claim		sdk
 0x006a6e90	function	tDDTexFmt::scalar_deleting_destructor	tDDTexFmt				rtti
-0x006a6eb0	function	tDDSurface::~tDDSurface	tDDSurface	??1tDDSurface@@UAE@XZ	add		sdk
+0x006a6eb0	function	tDDSurface::~tDDSurface	tDDSurface	??1tDDSurface@@UAE@XZ	claim		claim
 0x006a6f40	function	tDDSurface::mLock	tDDSurface	?mLock@tDDSurface@@UAEEXZ	claim		claim
 0x006a6fe0	function	tDDSurface::mUnlock	tDDSurface	?mUnlock@tDDSurface@@UAEEXZ	claim		claim
 0x006a7040	function	tDDSurface::mIsLost	tDDSurface	?mIsLost@tDDSurface@@UAEEXZ	claim		claim
@@ -18746,7 +18721,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a7b00	function	tGLSurfMgr::mRelease	tGLSurfMgr				sdk
 0x006a7b20	function	tGLSurfMgr::mCreateSurface	tGLSurfMgr	?mCreateSurface@tGLSurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z	add		sdk
 0x006a7c20	function	CD3DFramework::CD3DFramework	CD3DFramework	??0CD3DFramework@@QAE@XZ	claim		claim
-0x006a7c50	thunk	CD3DFramework::~CD3DFramework	CD3DFramework				sdk
+0x006a7c50	thunk	CD3DFramework::~CD3DFramework	CD3DFramework	??1CD3DFramework@@QAE@XZ	claim		claim
 0x006a7c60	function	CD3DFramework::DestroyObjects	CD3DFramework	?DestroyObjects@CD3DFramework@@QAEJXZ	claim		claim
 0x006a7d20	function	CD3DFramework::Initialize	CD3DFramework	?Initialize@CD3DFramework@@QAEJPAUHWND__@@PAU_GUID@@1PAU_DDSURFACEDESC2@@K@Z	claim		claim
 0x006a7d90	function	CD3DFramework::CreateEnvironment	CD3DFramework	?CreateEnvironment@CD3DFramework@@AAEJPAU_GUID@@0PAU_DDSURFACEDESC2@@K@Z	claim		claim
@@ -18766,7 +18741,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a8860	function	tD3DViewMgr::mSetCurrentTexture	tD3DViewMgr				sdk
 0x006a8930	function	tD3DViewMgr::mCreateTexture	tD3DViewMgr	?fn_006a8930@tD3DViewMgr@@QAEPAVtTexFace@@HPAUtTexFormat@@HHPAE@Z	claim		sdk
 0x006a8e50	function	tD3DViewMgr::mLoadTexture	tD3DViewMgr				sdk
-0x006a9369	function	fn_006a9369					none
 0x006a93a0	function	tD3DViewMgr::mRestoreTextures	tD3DViewMgr				sdk
 0x006a9410	function	tD3DTexInfo::~tD3DTexInfo	tD3DTexInfo	??1tD3DTexInfo@@QAE@XZ	claim		claim
 0x006a94a0	function	D3DUtil_InitSurfaceDesc		?D3DUtil_InitSurfaceDesc@@YAXAAU_DDSURFACEDESC2@@KK@Z	claim		claim
@@ -18902,13 +18876,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b2720	function	tGDISurface::mSetPaletteEntries	tGDISurface	?mSetPaletteEntries@tGDISurface@@UAEEKKPBUtGLRgbQuad@@@Z	claim		claim
 0x006b27c0	function	tGDISurface::mGetPaletteEntries	tGDISurface	?mGetPaletteEntries@tGDISurface@@UAEEKKPAUtGLRgbQuad@@@Z	claim		claim
 0x006b29c0	function	tGDISurfMgr::mInitBackBuffer	tGDISurfMgr	?mInitBackBuffer@tGDISurfMgr@@IAEEIII@Z	claim		claim
-0x006b2a95	function	fn_006b2a95					none
 0x006b2ad0	function	tGDISurfMgr::mInitWindowed	tGDISurfMgr	?mInitWindowed@tGDISurfMgr@@UAEEIIIPAX0@Z	claim		claim
 0x006b2b30	function	tGDISurfMgr::mDone	tGDISurfMgr	?mDone@tGDISurfMgr@@UAEXXZ	claim		claim
 0x006b2e40	function	tGDISurfMgr::mCreateSurface	tGDISurfMgr	?mCreateSurface@tGDISurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z	claim		claim
-0x006b3196	function	fn_006b3196					none
-0x006b31c5	function	fn_006b31c5					none
-0x006b31d9	function	fn_006b31d9					none
 0x006b3200	function	tGDISurfMgr::mTrueRelease	tGDISurfMgr	?mTrueRelease@tGDISurfMgr@@MAEXXZ	claim		claim
 0x006b3260	function	dmpCreateGDISurfMgr		?dmpCreateGDISurfMgr@@YAPAVtGLSurfMgr@@XZ	claim		claim
 0x006b32c0	function	tGLFontEx::mAddRef	tGLFontEx	?mAddRef@tGLFontEx@@UAEJXZ	claim		claim
@@ -18936,7 +18906,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b4a50	function	tDDSurfMgr::mSetupPalette	tDDSurfMgr	?mSetupPalette@tDDSurfMgr@@IAEJXZ	claim		claim
 0x006b4b10	function	tDDSurfMgr::mPause	tDDSurfMgr	?mPause@tDDSurfMgr@@IAEEE@Z	claim		claim
 0x006b4be0	function	fn_006b4be0					none
-0x006b4f7d	function	fn_006b4f7d					none
 0x006b4fc0	function	tDDSurfMgr::mTrueRelease	tDDSurfMgr	?mTrueRelease@tDDSurfMgr@@MAEXXZ	claim		claim
 0x006b4fe0	function	dmpCreateDDSurfMgr		?dmpCreateDDSurfMgr@@YAPAVtGLSurfMgr@@XZ	claim		claim
 0x006b5060	function	GetWindowWidth		?GetWindowWidth@@YAHPAX@Z	claim		claim
@@ -18951,27 +18920,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b5ee0	function	twDLLMgrBase::mCreateInterface	twDLLMgrBase	?mCreateInterface@twDLLMgrBase@@UAEPAXPBDH@Z	claim		claim
 0x006b5fa0	function	twDLLMgrBase::mFreeInterface	twDLLMgrBase	?mFreeInterface@twDLLMgrBase@@UAEXPAVtDLLInfo@1@@Z	claim		claim
 0x006b5fe0	function	tView3D_GetVersion		?tView3D_GetVersion@@YAHXZ	claim		claim
-0x006b5ff0	function	CompressSprite		?CompressSprite@@YAPAXHPAVfn_006b5ff0_surface@@HH@Z	claim		claim
+0x006b5ff0	function	CompressSprite		?CompressSprite@@YAPAXABVtGLPixFmt@@PAVtGLSurface@@EI@Z	claim		claim
 0x006b6080	function	fn_006b6080		?fn_006b6080@@YAHPAXHPAVfn_006b5ff0_surface@@HH@Z	callers		none
-0x006b67c2	function	fn_006b67c2					none
-0x006b67e9	function	fn_006b67e9					none
-0x006b6815	function	fn_006b6815					none
-0x006b6841	function	fn_006b6841					none
-0x006b686d	function	fn_006b686d					none
-0x006b689d	function	fn_006b689d					none
-0x006b68c9	function	fn_006b68c9					none
-0x006b68f9	function	fn_006b68f9					none
-0x006b6911	function	fn_006b6911					none
 0x006b6960	function	EmitTransparentRun		?EmitTransparentRun@@YAKPAXKHI@Z	claim		claim
-0x006b69d6	function	fn_006b69d6					none
 0x006b6a10	function	ConvertToNative		?ConvertToNative@@YAIABVtGLPixFmt@@IPBUtGLRgbQuad@@@Z	claim		claim
 0x006b6af0	function	EmitRun		?EmitRun@@YAKPAXKHABVtGLPixFmt@@IIPBUtGLRgbQuad@@E@Z	claim		claim
-0x006b6d4d	function	fn_006b6d4d					none
 0x006b6d80	function	fn_006b6d80		?EmitAntiRun@@YAKPAXKHABVtGLPixFmt@@IPBXPBUtGLRgbQuad@@E@Z	add		none
-0x006b703a	function	fn_006b703a					none
-0x006b7065	function	fn_006b7065					none
-0x006b7095	function	fn_006b7095					none
-0x006b70ad	function	fn_006b70ad					none
 0x006b70d0	function	Draw8BitRunLenSpriteTo8BitSurface		?Draw8BitRunLenSpriteTo8BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z	claim		claim
 0x006b72c0	function	Draw16BitRunLenSpriteTo16BitSurface		?Draw16BitRunLenSpriteTo16BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z	claim		claim
 0x006b74e0	function	Draw24BitRunLenSpriteTo24BitSurface		?Draw24BitRunLenSpriteTo24BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z	claim		claim
@@ -18995,10 +18949,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b9210	function	twDisplayMgr::mEnumDispModes	twDisplayMgr	?mEnumDispModes@twDisplayMgr@@UAEEP6AEHHHPAX@Z0@Z	claim		claim
 0x006b9270	function	tOSDisplayMgr::scalar_deleting_destructor	tOSDisplayMgr				sdk
 0x006b9290	function	D3DErrorCodeToString		?fn_006b9290@@YAPBDJ@Z	callers		sdk
-0x006b9722	function	fn_006b9722					none
-0x006b97ca	function	fn_006b97ca					none
-0x006b9942	function	fn_006b9942					none
-0x006b9aae	function	fn_006b9aae					none
 0x006b9b00	function	fn_006b9b00					none
 0x006b9b10	function	CryptoPP::CRC32::DigestSize	CryptoPP::CRC32	?DigestSize@CRC32@CryptoPP@@UBEIXZ	mangled		mangled
 0x006b9b20	function	fn_006b9b20					none
@@ -19059,7 +19009,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006bdfb0	function	fn_006bdfb0					none
 0x006be010	function	fn_006be010					none
 0x006be040	function	fn_006be040					none
-0x006be0f9	function	fn_006be0f9					none
 0x006be130	function	fn_006be130					none
 0x006be190	function	fn_006be190					none
 0x006be320	function	fn_006be320					none
@@ -19089,7 +19038,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006bf7a0	function	fn_006bf7a0					none
 0x006bf7e0	function	fn_006bf7e0					none
 0x006bf820	function	fn_006bf820					none
-0x006bf919	function	fn_006bf919					none
 0x006bf930	function	fn_006bf930					none
 0x006bf9e0	function	fn_006bf9e0					none
 0x006bfa60	function	fn_006bfa60					none
@@ -19187,7 +19135,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006c3a40	function	fn_006c3a40					none
 0x006c3a90	function	fn_006c3a90					none
 0x006c3f80	function	fn_006c3f80					none
-0x006c500d	function	fn_006c500d					none
 0x006c5090	function	fn_006c5090					none
 0x006c5330	function	fn_006c5330					none
 0x006c5410	function	fn_006c5410					none
@@ -19227,7 +19174,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006c6970	function	fn_006c6970					none
 0x006c6a40	function	fn_006c6a40					none
 0x006c6ad0	function	fn_006c6ad0					none
-0x006c6c3d	function	fn_006c6c3d					none
 0x006c6d00	function	fn_006c6d00					none
 0x006c6da0	function	fn_006c6da0					none
 0x006c6e10	function	fn_006c6e10					none
@@ -19242,7 +19188,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006c9c90	function	fn_006c9c90					none
 0x006c9da0	function	fn_006c9da0					none
 0x006c9e90	function	fn_006c9e90					none
-0x006c9f01	function	fn_006c9f01					none
 0x006c9f40	function	fn_006c9f40		?fn_006c9f40@@YAXXZ	add		none
 0x006c9f50	function	fn_006c9f50					none
 0x006ca080	function	fn_006ca080					none
@@ -19303,7 +19248,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006cc6a0	function	fn_006cc6a0		?fn_006cc6a0@@YAPADPAUfn_006cc530_record@@PAD@Z	claim		none
 0x006cc6f0	function	fn_006cc6f0		?fn_006cc6f0@@YAXPAUfn_006cc6f0_endpoint@@PAD@Z	claim		none
 0x006cc730	function	fn_006cc730		?fn_006cc730@@YAPAUfn_006cc530_record@@KGHPAUfn_006bf5f0_table@@@Z	claim		none
-0x006cc7b9	function	fn_006cc7b9					none
 0x006cc7d0	function	fn_006cc7d0		?fn_006cc7d0@@YAXPAUfn_006cc0f0_server@@PAD@Z	claim		none
 0x006cc860	function	fn_006cc860		?fn_006cc860@@YAHPAD@Z	claim		none
 0x006cc8e0	function	fn_006cc8e0		?fn_006cc8e0@@YAHPAUfn_006cc530_record@@@Z	claim		none
@@ -19778,7 +19722,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006e1c60	function	fn_006e1c60					none
 0x006e1d10	function	CryptoPP::member_ptr<CryptoPP::ByteQueue>::`default_constructor_closure'	CryptoPP::member_ptr<CryptoPP::ByteQueue>	??_F?$member_ptr@VByteQueue@CryptoPP@@@CryptoPP@@QAEXXZ	mangled		mangled
 0x006e1d20	function	fn_006e1d20					none
-0x006e1d6d	function	fn_006e1d6d					none
 0x006e1d90	function	WONAPI::RegKey::scalar_deleting_destructor	WONAPI::RegKey				rtti
 0x006e1db0	function	WONAPI::RegKey::RegKey	WONAPI::RegKey				rtti
 0x006e1e30	function	WONAPI::RegKey::~RegKey	WONAPI::RegKey				rtti
@@ -19884,7 +19827,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006e7160	function	fn_006e7160					none
 0x006e7220	function	fn_006e7220					none
 0x006e7460	function	fn_006e7460	WONAPI::HTTPGetOp				vtable
-0x006e777e	function	fn_006e777e					none
 0x006e77a0	function	fn_006e77a0					none
 0x006e7910	function	fn_006e7910					none
 0x006e7ac0	function	fn_006e7ac0					none
@@ -20604,7 +20546,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00709740	function	nDatabase::tFileDatabaseMgr::Delete	nDatabase::tFileDatabaseMgr	?Delete@tFileDatabaseMgr@nDatabase@@UAEXABVtDatabaseInfo@12@@Z	mangled		mangled
 0x007098a0	function	nDatabase::tFileDatabaseMgr::Delete	nDatabase::tFileDatabaseMgr	?Delete@tFileDatabaseMgr@nDatabase@@UAEXJ@Z	mangled		mangled
 0x007098c0	function	nDatabase::tFileDatabaseMgr::FilterName	nDatabase::tFileDatabaseMgr	?FilterName@tFileDatabaseMgr@nDatabase@@UAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	mangled		mangled
-0x0070999e	function	fn_0070999e					none
 0x00709a10	function	nDatabase::tFileDatabaseMgr::CloseCurDB	nDatabase::tFileDatabaseMgr	?CloseCurDB@tFileDatabaseMgr@nDatabase@@UAEXXZ	mangled		mangled
 0x00709a30	function	nDatabase::tFileDatabaseMgr::GetListOfDatabases	nDatabase::tFileDatabaseMgr	?GetListOfDatabases@tFileDatabaseMgr@nDatabase@@UAEABV?$vector@VtDatabaseInfo@tFileDatabaseMgr@nDatabase@@V?$allocator@VtDatabaseInfo@tFileDatabaseMgr@nDatabase@@@std@@@std@@_N@Z	mangled		mangled
 0x00709a50	function	nDatabase::tFileDatabaseMgr::DeleteDirectory	nDatabase::tFileDatabaseMgr	?DeleteDirectory@tFileDatabaseMgr@nDatabase@@MAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z	mangled		mangled
@@ -20774,7 +20715,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00710870	function	nLog::tLog::LogToConsole	nLog::tLog	?LogToConsole@tLog@nLog@@IAEXW4tEventType@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@GKPAVtBuffer@nDataStore@@@Z	mangled		mangled
 0x00710a60	function	nLog::tLog::LogToDebugOut	nLog::tLog	?LogToDebugOut@tLog@nLog@@IAEXW4tEventType@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@GKPAVtBuffer@nDataStore@@@Z	mangled		mangled
 0x00710cc0	function	nLog::tLog::GetEventTypeString	nLog::tLog	?GetEventTypeString@tLog@nLog@@IAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4tEventType@12@@Z	mangled		mangled
-0x00710f49	function	fn_00710f49					none
 0x00710f70	function	tCleanupGlobalPointer<nLog::tLog>::`scalar_deleting_destructor'	tCleanupGlobalPointer<nLog::tLog>	??_G?$tCleanupGlobalPointer@VtLog@nLog@@@@UAEPAXI@Z	mangled		mangled
 0x00710fc0	function	fn_00710fc0					none
 0x00711020	function	fn_00711020		?fn_00711020@@YAXXZ	claim		none
@@ -20875,7 +20815,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00714aa0	function	nSwitch::tPong::scalar_deleting_destructor	nSwitch::tPong				rtti
 0x00714ac0	function	nSwitch::tPong::tPong	nSwitch::tPong				rtti
 0x00714b90	function	fn_00714b90	nSwitch::tSwitch				vtable
-0x00714bee	function	fn_00714bee					none
 0x00714c10	function	fn_00714c10					none
 0x00714c40	function	fn_00714c40					none
 0x00714c50	function	fn_00714c50		?fn_00714c50@@YAXXZ	claim		none
@@ -21451,7 +21390,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0072f780	function	fn_0072f780					none
 0x0072f7b0	function	fn_0072f7b0					none
 0x0072f7c0	function	fn_0072f7c0					none
-0x0072fae9	function	fn_0072fae9					none
 0x0072fb10	function	fn_0072fb10					none
 0x0072fcb0	function	fn_0072fcb0					none
 0x0072fcd0	function	fn_0072fcd0					none
@@ -21494,7 +21432,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00732060	function	fn_00732060					none
 0x00732110	function	fn_00732110					none
 0x00732150	function	fn_00732150					none
-0x00732355	function	fn_00732355					none
 0x00732370	function	fn_00732370		?fn_00732370@@YIPAXK@Z	claim		none
 0x00732390	function	fn_00732390		?fn_00732390@@YIXPAX@Z	claim		none
 0x007323b0	function	fn_007323b0					none
@@ -22770,7 +22707,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00759e20	function	std::_Construct		?_Construct@std@@YAXPAVtDir@@ABV2@@Z	mangled		mangled
 0x00759e60	function	fn_00759e60					none
 0x00759e80	function	tFontDraw::mDrawGlyphClipped	tFontDraw	?mDrawGlyphClipped@tFontDraw@@SAPAXABUtGLRectI@@HHIIJPAXABUtCharInfo@@@Z	claim		claim
-0x0075a042	function	fn_0075a042					none
 0x0075a080	function	tFontDraw::mDrawString	tFontDraw	?mDrawString@tFontDraw@@SAXIJPAXABUtGLRectI@@HHIPBGAAVtUniFont@@PAU2@EH@Z	claim		claim
 0x0075a240	function	tFontDraw::mDrawString	tFontDraw	?mDrawString@tFontDraw@@SAXIJPAXABUtGLRectI@@HHIPBGAAVtUniFont@@HW4eFontDrawFmt@1@PAU2@EH@Z	claim		claim
 0x0075a5e0	function	tString::mOSString	tString	?mOSString@tString@@QAEPADXZ	claim		claim
