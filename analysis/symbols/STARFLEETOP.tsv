@@ -18687,10 +18687,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a4140	function	tMouseMgr_Ex::mUpdateMouse	tMouseMgr_Ex				sdk
 0x006a42c0	function	tMouseMgr_Ex::mSaveMouseImage	tMouseMgr_Ex				sdk
 0x006a43b0	function	tMouseMgr_Ex::mEraseOldSaveNew	tMouseMgr_Ex				sdk
-0x006a4690	function	tBmpSurf::tBmpSurf	tBmpSurf	??0tBmpSurf@@QAE@PAVtTexBmp@@@Z	callers		sdk
+0x006a4690	function	tBmpSurf::tBmpSurf	tBmpSurf	??0tBmpSurf@@QAE@AAVtTexBmp@@@Z	add		sdk
 0x006a46f0	function	tBmpSurf::scalar_deleting_destructor	tBmpSurf				sdk
-0x006a4710	function	tBmpSurf::~tBmpSurf	tBmpSurf	??1tBmpSurf@@QAE@XZ	callers		sdk
-0x006a4770	function	tBmpSurf::mSetSurfaceDesc	tBmpSurf				sdk
+0x006a4710	function	tBmpSurf::~tBmpSurf	tBmpSurf	??1tBmpSurf@@UAE@XZ	add		sdk
+0x006a4770	function	tBmpSurf::mSetSurfaceDesc	tBmpSurf	?mSetSurfaceDesc@tBmpSurf@@UAEEAAVtTexBmp@@@Z	add		sdk
 0x006a48c0	thunk	fn_006a48c0	tTexBmp				vtable
 0x006a48d0	function	tTexBmp::mInitAsBMP	tTexBmp	?mInitAsBMP@tTexBmp@@MAEXPAVtBasicFile@@@Z	claim		claim
 0x006a4df0	function	tTexBmp::mInitAsPCX	tTexBmp	?mInitAsPCX@tTexBmp@@MAEXPAVtBasicFile@@@Z	claim		claim
