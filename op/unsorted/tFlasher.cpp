@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tFlasher.cpp
 // Functions: 0x004c4513 to 0x004c451a, 2 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tFlasher.h"
+
+// MATCH-ONLY: a use of the class, so that the compiler emits its vtable and deleting destructor.
+tFlasher* fn_004c451a_use()
+{
+	return new tFlasher;
+}

@@ -13,10 +13,18 @@ public:
 // HYPOTHESIS: the original defined this destructor inline, because the deleting destructor at
 // 0x0042e124 has its vtable store inlined; the out-of-line copy would then come from a use in a
 // derived class (the tModel0 constructor at 0x0042def5 sits directly before this pair) that is
-// not written yet. Until then 0x0042e124 calls this copy instead of storing the vtable inline.
-// MATCH-ONLY: defined without inline so that the out-of-line copy is emitted.
+// not written yet.
 // FUNCTION: STARFLEETOP 0x0042e124
 // FUNCTION: STARFLEETOP 0x0042e11d
-t3DModel::~t3DModel()
+inline t3DModel::~t3DModel()
 {
 }
+
+// MATCH-ONLY: stands for the unwritten use; with inlining off the call makes the compiler emit
+// the out-of-line copy of the inline destructor.
+#pragma inline_depth(0)
+void fn_0042e11d_use( t3DModel* model )
+{
+	model->t3DModel::~t3DModel();
+}
+#pragma inline_depth()

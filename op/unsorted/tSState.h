@@ -8,8 +8,14 @@
 class tSState
 {
 public:
-	virtual ~tSState() {}
+	virtual ~tSState();
 };
+
+// MATCH-ONLY: the body is empty in the original: the deleting destructor built from it is exact.
+// FUNCTION: STARFLEETOP 0x004991aa
+inline tSState::~tSState()
+{
+}
 
 typedef char tSState_size_is_0x4[sizeof(tSState) == 0x4 ? 1 : -1];
 
