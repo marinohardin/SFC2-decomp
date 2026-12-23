@@ -15733,7 +15733,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060d5e2	function	fn_0060d5e2					none
 0x0060d613	function	fn_0060d613					none
 0x0060d6ac	function	fn_0060d6ac					none
-0x0060d6cc	function	fn_0060d6cc					none
+0x0060d6cc	function	fn_0060d6cc		?fn_0060d6cc@fn_0060d6cc_Object@@QAEXAAVtSFCStream@@E@Z	claim		none
 0x0060d757	function	fn_0060d757					none
 0x0060d7c1	thunk	fn_0060d7c1					none
 0x0060d7c6	function	fn_0060d7c6		?fn_0060d7c6@@YAXXZ	claim		none
@@ -21793,7 +21793,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073a170	function	fn_0073a170					none
 0x0073a184	function	fn_0073a184					none
 0x0073a18d	function	fn_0073a18d					none
-0x0073a240	function	__allshr					fid
+0x0073a240	function	__allshr		__allshr	add		fid
 0x0073a261	function	fn_0073a261					none
 0x0073a2a0	function	fn_0073a2a0					none
 0x0073a39d	function	fn_0073a39d					none
