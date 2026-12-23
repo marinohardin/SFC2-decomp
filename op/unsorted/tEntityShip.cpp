@@ -5,7 +5,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 #define tvectormath_all_members
-struct tNetMsg;
+#include "unsorted/tNetMsg_kKillEntity.h"
 #include <string.h>
 #include <stdlib.h>
 #include <fstream>
@@ -25,6 +25,8 @@ struct tNetMsg;
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tSensorGroupSystem.h"
 #include "unsorted/tBaseWeapon.h"
+#include "unsorted/tScrollText_Base.h"
+#include "Tiger/tFormatStr.h"
 
 extern float g_008e0cd4[];
 extern tString g_008e0d48;
@@ -706,6 +708,59 @@ void tEntityShip::fn_004165d4()
 {
 	field_add = false;
 	tEntityShip::vfunction5();
+}
+
+extern tScrollText_Base *g_0096908c;
+extern const char g_00796e90[];
+void fn_0041455b(int a, int b);
+
+// HYPOTHESIS: the ship dies: tells the other players, reports the loss of a ship of the player's
+// team and leaves a placeholder entity with the ship's object at 0x8c.
+// FUNCTION: STARFLEETOP 0x004165e0
+void tEntityShip::vfunction5()
+{
+	if (!fIsAlive)
+	{
+		static tObject_0040ce21 marker("He's Dead Jim");
+		return;
+	}
+
+	fIsAlive = false;
+	if (g_008e1060.fn_004235fa(fID))
+	{
+		if (field_a8c)
+			return;
+
+		tNetMsg_kKillEntity msg;
+		msg.field_0x4 = field_add;
+		gNetControl.mQueueMsg(&msg, tNetMsg::kKillEntity, fID, 0.0);
+
+		if (!fn_00419c87() && field_add == true)
+		{
+			tEntity *player = g_008e1060.mGetPlayersControledEntity();
+			if (player && fTeam == player->fTeam)
+			{
+				tFormatStr text;
+				text.mTag("Name", vfunction42());
+				g_0096908c->vfunction4(&text, "Destroyed", (long)g_00796e90, -1.0f);
+			}
+			fn_0041677d();
+		}
+	}
+
+	if (!field_a8c)
+	{
+		fn_004102d9(1, 0, 0, 0, 0);
+		tObject_00416d41_list *list = field_ad4->vfunction86();
+		if (list)
+			list->vfunction54(0);
+		if (!fn_00419c87() && field_add == true)
+		{
+			fn_0041455b((int)this, (int)field_0x8c);
+			field_0x8c = 0;
+		}
+		gObject_0090be60->fn_004276bf(fTeam, field_1c0.m_5dc, 0);
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0041687b

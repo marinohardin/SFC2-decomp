@@ -107,6 +107,23 @@ public:
 	virtual void vfunction3(); virtual void vfunction4(); virtual void vfunction5();
 	virtual void vfunction6(); virtual void vfunction7(); virtual void vfunction8();
 	virtual int vfunction9();
+	virtual void vfunction10(); virtual void vfunction11(); virtual void vfunction12();
+	virtual void vfunction13(); virtual void vfunction14(); virtual void vfunction15();
+	virtual void vfunction16(); virtual void vfunction17(); virtual void vfunction18();
+	virtual void vfunction19(); virtual void vfunction20(); virtual void vfunction21();
+	virtual void vfunction22(); virtual void vfunction23(); virtual void vfunction24();
+	virtual void vfunction25(); virtual void vfunction26(); virtual void vfunction27();
+	virtual void vfunction28(); virtual void vfunction29(); virtual void vfunction30();
+	virtual void vfunction31(); virtual void vfunction32(); virtual void vfunction33();
+	virtual void vfunction34(); virtual void vfunction35(); virtual void vfunction36();
+	virtual void vfunction37(); virtual void vfunction38(); virtual void vfunction39();
+	virtual void vfunction40(); virtual void vfunction41(); virtual void vfunction42();
+	virtual void vfunction43(); virtual void vfunction44(); virtual void vfunction45();
+	virtual void vfunction46(); virtual void vfunction47(); virtual void vfunction48();
+	virtual void vfunction49(); virtual void vfunction50(); virtual void vfunction51();
+	virtual void vfunction52(); virtual void vfunction53();
+	// HYPOTHESIS: slot 54 (offset 0xd8) takes one 4-byte argument; 0x004165e0 passes 0.
+	virtual void vfunction54(int param_1);
 };
 
 // HYPOTHESIS: the object slot 88 (offset 0x160) of the object at 0xad4 returns; 0x00416085 calls
@@ -426,6 +443,8 @@ public:
 	void fn_004160c2();
 	void fn_004165b7();
 	void fn_004165d4();
+	// HYPOTHESIS: takes no argument; 0x004165e0 calls it when the ship dies with field_add set.
+	void fn_0041677d();
 	void fn_0041687b();
 	double fn_0041689a(int param_1);
 	void fn_004168b5(double param_1, int param_2);
