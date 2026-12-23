@@ -2105,7 +2105,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00439633	function	fn_00439633	tEngineGroupSystem	?vfunction39@tEngineGroupSystem@@UAEXM@Z	claim		vtable
 0x00439718	function	fn_00439718					none
 0x00439779	function	fn_00439779					none
-0x004397ec	function	fn_004397ec		?fn_004397ec@tEngineGroupSystem@@QAEXXZ	add		none
+0x004397ec	function	fn_004397ec		?fn_004397ec@tEngineGroupSystem@@QAEXXZ	claim		none
 0x004398d1	function	fn_004398d1	tEngineGroupSystem				vtable
 0x00439988	function	fn_00439988	tEngineGroupSystem				vtable
 0x00439a0b	function	fn_00439a0b	tEngineGroupSystem				vtable

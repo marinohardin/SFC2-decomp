@@ -56,3 +56,50 @@ void tEngineGroupSystem::vfunction39(float param_1)
         }
     }
 }
+
+// FUNCTION: STARFLEETOP 0x004397ec
+void tEngineGroupSystem::fn_004397ec()
+{
+    int first = 0;
+    int second = 0;
+    int third = 0;
+    if (field_58)
+        first = field_58->vfunction10();
+    if (field_5c)
+        second = field_5c->vfunction10();
+    if (field_60)
+        third = field_60->vfunction10();
+
+    if (vfunction33()->field_944 >= 4)
+    {
+        if (first > 0 || second > 0)
+        {
+            if (first > second)
+                field_58->vfunction53(1);
+            else
+                field_5c->vfunction53(1);
+        }
+        else if (third > 0)
+        {
+            field_60->vfunction53(1);
+        }
+    }
+    else
+    {
+        if (first > 0)
+            field_58->vfunction53(1);
+        if (second > 0)
+            field_5c->vfunction53(1);
+        if (third > 0)
+            field_60->vfunction53(1);
+    }
+
+    ((tShipSystems*)field_2c)->vfunction141((int)vfunction86());
+    ((tShipSystems*)field_2c)->vfunction16();
+
+    if (vfunction35())
+    {
+        vfunction33_result* owner = vfunction33();
+        g_0084b47c->vfunction7(0x4d, owner->field_1c);
+    }
+}
