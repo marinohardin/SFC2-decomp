@@ -4480,7 +4480,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00493eb8	function	fn_00493eb8	tMultiPPDPanel				vtable
 0x00493eea	function	fn_00493eea	tMultiPPDPanel	?vfunction7@tMultiPPDPanel@@UAEXXZ	claim		none
 0x00493f1a	function	fn_00493f1a	tMultiPPDPanel				vtable
-0x004940c1	function	fn_004940c1	tMultiFusionPanel				vtable
+0x004940c1	function	fn_004940c1	tMultiFusionPanel	?vfunction8@tMultiFusionPanel@@UAEXXZ	claim		vtable
 0x00494175	function	fn_00494175	tMultiFusionPanel				vtable
 0x004941a7	function	fn_004941a7	tMultiFusionPanel	?vfunction7@tMultiFusionPanel@@UAEXXZ	claim		none
 0x004941d7	function	fn_004941d7	tMultiFusionPanel				vtable
