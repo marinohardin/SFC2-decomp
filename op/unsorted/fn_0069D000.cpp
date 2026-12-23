@@ -1,6 +1,8 @@
 #include <windows.h>
 #include <string.h>
 #include "dmp3d/d3d/tD3DViewMgr.h"
+#include "unsorted/tGLRectI.h"
+#include "unsorted/tGLSurface.h"
 
 // FUNCTION: STARFLEETOP 0x0069d2b0
 void tD3DViewMgr::mResetDataMembers()
@@ -31,4 +33,52 @@ void tD3DViewMgr::mResetDataMembers()
 	field_8009 = 0;
 	field_8008 = 1;
 	field_800c = 0;
+}
+
+// MATCH-ONLY: the original inlined tGLRectI::mWidth and mHeight (0x006a2220, 0x006a2240) here;
+// tGLRectI.h only declares them.
+inline int RectWidth(const tGLRectI &rect)
+{
+	int width = rect.right - rect.left;
+	return width < 0 ? 0 : width;
+}
+
+inline int RectHeight(const tGLRectI &rect)
+{
+	int height = rect.bottom - rect.top;
+	return height < 0 ? 0 : height;
+}
+
+// FUNCTION: STARFLEETOP 0x0069df50
+void tD3DViewMgr::mInitView3D(const tGLRectI *pViewPortRect)
+{
+	mInitExt();
+
+	int width = RectWidth(field_3c10.mGetBackBuffer()->mGetBounds());
+	int height = RectHeight(field_3c10.mGetBackBuffer()->mGetBounds());
+
+	tGLRectI view;
+	if (pViewPortRect)
+	{
+		view.left = max(pViewPortRect->left, 0);
+		view.top = max(pViewPortRect->top, 0);
+		view.right = width <= pViewPortRect->right ? width : pViewPortRect->right;
+		view.bottom = height <= pViewPortRect->bottom ? height : pViewPortRect->bottom;
+	}
+	else
+	{
+		view.left = 0;
+		view.top = 0;
+		view.right = width;
+		view.bottom = height;
+	}
+
+	mSetViewport(RectWidth(view), RectHeight(view), view.left, view.top);
+
+	field_3c30 = 0;
+	field_3c28 = 1;
+	if (--field_3c2c < 0)
+		field_3c2c = 0;
+
+	mClear(1, 1);
 }
