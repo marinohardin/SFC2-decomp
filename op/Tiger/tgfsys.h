@@ -198,6 +198,11 @@ public:
 	tVolume	mNext( tVolume volume );
 };
 
+// HYPOTHESIS: inline, as tQueue<tVolIterator>::push (STARFLEETOP 0x0061fff0) expands it; the exe's
+// out-of-line copy is one Tiger/twfsys.cpp emits.
+// FUNCTION: STARFLEETOP 0x006345b0
+inline tVolIterator::tVolIterator( const tVolIterator &other ): fn_SessionCookie( other ) { fSession = other.fSession; }
+
 // HYPOTHESIS: iterator cookies, like tSession; the cookie managers key on them as on the others.
 // Their bodies are not recovered.
 

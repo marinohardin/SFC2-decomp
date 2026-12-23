@@ -557,13 +557,13 @@ tDir twFileSystemPart::mGetSpecialDir(tSession session, eSpecialDir which)
     return dir;
 }
 
-// HYPOTHESIS: out of line in this unit, as it sits at the end of this unit's code and
-// mGetVolIterator calls it to copy its result.
-// FUNCTION: STARFLEETOP 0x006345b0
-tVolIterator::tVolIterator(const tVolIterator &other): fn_SessionCookie(other)
-{
-    fSession = other.fSession;
-}
+// MATCH-ONLY: the original's instance of tVolIterator's copy constructor (0x006345b0) is the
+// compiler's copy of the inline function in Tiger/tgfsys.h; with inline expansion off, a copy makes
+// this unit emit it. Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_tVolIterator_copy( tVolIterator &iterator )
+{ tVolIterator copy( iterator ); }
+#pragma inline_depth()
 
 #include "Tiger/tcglue.h"
 #include "unsorted/twIORequest.h"
