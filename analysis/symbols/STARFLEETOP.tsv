@@ -8013,7 +8013,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005138bf	function	fn_005138bf	tAIPlasmaOfficer	?vfunction18@tAIPlasmaOfficer@@UAEMEPAVtObject_00429103@@PAVtObject_005142b3_entry@@@Z	claim		none
 0x0051394a	function	fn_0051394a	tAIDroneOfficer				vtable
 0x00513a0b	function	tAIPPDOfficer::tAIPPDOfficer	tAIPPDOfficer				rtti
-0x00513b2c	function	fn_00513b2c	tAIPPDOfficer				vtable
+0x00513b2c	function	fn_00513b2c	tAIPPDOfficer	?vfunction12@tAIPPDOfficer@@UAEXPAHH@Z	claim		vtable
 0x00513c27	function	fn_00513c27	tAIPPDOfficer				vtable
 0x00513cb0	function	taiTRBeamOfficer::taiTRBeamOfficer	taiTRBeamOfficer	??0taiTRBeamOfficer@@QAE@HH@Z	claim		claim
 0x00513d0f	function	fn_00513d0f					none
