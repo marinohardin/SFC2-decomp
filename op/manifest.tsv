@@ -426,6 +426,7 @@ address	size	symbol	source	modes	decorated
 0x00410239	10	vfunction33_result::fn_00410239(int)	unsorted/tNetMsg_kNotifyScriptEvent.cpp	vc6 guest	?fn_00410239@vfunction33_result@@QAEXH@Z
 0x00410243	93	vfunction33_result::fn_00410243(int,int)	unsorted/tNetMsg_kNotifyScriptEvent.cpp	vc6 guest	?fn_00410243@vfunction33_result@@QAEXHH@Z
 0x004102a0	57	vfunction33_result::fn_004102a0(int)	unsorted/tNetMsg_kNotifyScriptEvent.cpp	vc6 guest	?fn_004102a0@vfunction33_result@@QAEXH@Z
+0x004104ab	265	tEntityAsteroid::tEntityAsteroid()	unsorted/tEntityAsteroid.cpp	vc6	??0tEntityAsteroid@@QAE@XZ
 0x004105dd	12	tPhysicalEntity::vfunction28(bool)	unsorted/tPhysicalEntity.cpp	vc6 guest	?vfunction28@tPhysicalEntity@@UAEPAVtMatrix@@_N@Z
 0x004105e9	7	tPhysicalEntity::vfunction40()	unsorted/tPhysicalEntity.cpp	vc6 guest	?vfunction40@tPhysicalEntity@@UAEPAHXZ
 0x004105f0	7	tPhysicalEntity::vfunction42()	unsorted/tPhysicalEntity.cpp	vc6 guest	?vfunction42@tPhysicalEntity@@UAEPADXZ
@@ -597,11 +598,13 @@ address	size	symbol	source	modes	decorated
 0x004158c1	536	tEntityShip::~tEntityShip()	unsorted/tEntityShip.cpp	partial	??1tEntityShip@@UAE@XZ
 0x00415aed	126	tEntityShip::fn_00415aed(tEntityShip *)	unsorted/tEntityShip.cpp	vc6 guest	?fn_00415aed@tEntityShip@@QAE_NPAV1@@Z
 0x00415b6b	43	tEntityShip::vfunction63()	unsorted/tEntityShip.cpp	vc6 guest	?vfunction63@tEntityShip@@UAEMXZ
+0x00415b96	717	tEntityShip::fn_00415b96()	unsorted/tEntityShip.cpp	partial	?fn_00415b96@tEntityShip@@QAEXXZ
 0x00415ff4	115	tEntityShip::vfunction71(tEntity *)	unsorted/tEntityShip.cpp	vc6 guest	?vfunction71@tEntityShip@@UAEHPAVtEntity@@@Z
 0x00416067	30	tEntityShip::vfunction13(tID)	unsorted/tEntityShip.cpp	vc6 guest	?vfunction13@tEntityShip@@UAEXJ@Z
 0x00416085	61	tEntityShip::fn_00416085()	unsorted/tEntityShip.cpp	vc6 guest	?fn_00416085@tEntityShip@@QAE_NXZ
 0x004160c2	44	tEntityShip::fn_004160c2()	unsorted/tEntityShip.cpp	vc6 guest	?fn_004160c2@tEntityShip@@QAEXXZ
 0x004160ee	80	tEntityShip::vfunction68()	unsorted/tEntityShip.cpp	vc6 guest	?vfunction68@tEntityShip@@UAE_NXZ
+0x0041613e	156	fn_0041613e(tObject_00413ac3_arg *,const tPoint3 &)	unsorted/tEntityShip.cpp	vc6 guest	?fn_0041613e@@YA?AUtPoint3@@PAVtObject_00413ac3_arg@@ABU1@@Z
 0x004162b9	765	tEntityShip::vfunction4(tObject_00413ac3_arg *)	unsorted/tEntityShip.cpp	partial	?vfunction4@tEntityShip@@UAEXPAVtObject_00413ac3_arg@@@Z
 0x004165b7	29	tEntityShip::fn_004165b7()	unsorted/tEntityShip.cpp	vc6 guest	?fn_004165b7@tEntityShip@@QAEXXZ
 0x004165d4	12	tEntityShip::fn_004165d4()	unsorted/tEntityShip.cpp	vc6 guest	?fn_004165d4@tEntityShip@@QAEXXZ
@@ -650,6 +653,7 @@ address	size	symbol	source	modes	decorated
 0x004199f4	143	tEntityShip::fn_004199f4()	unsorted/fn_00419818.cpp	vc6 guest	?fn_004199f4@tEntityShip@@QAEXXZ
 0x00419a83	29	fn_00419a83_Object::fn_00419a83(tPoint3)	unsorted/fn_00419818.cpp	vc6 guest	?fn_00419a83@fn_00419a83_Object@@QAEXUtPoint3@@@Z
 0x00419be0	7	fn_00419be0_owner::fn_00419be0()	unsorted/fn_00419818.cpp	vc6 guest	?fn_00419be0@fn_00419be0_owner@@QAEHXZ
+0x00419cc4	173	tEntityShip::vfunction25(tID)	unsorted/fn_00419818.cpp	vc6 guest	?vfunction25@tEntityShip@@UAEXJ@Z
 0x0041b33f	12	fn_0041b33f()	unsorted/fn_0041B000.cpp	vc6 guest	?fn_0041b33f@@YAXXZ
 0x0041b34b	12	fn_0041b34b()	unsorted/fn_0041B000.cpp	vc6 guest	?fn_0041b34b@@YAXXZ
 0x0041b357	12	fn_0041b357()	unsorted/fn_0041B000.cpp	vc6 guest	?fn_0041b357@@YAXXZ
@@ -1653,6 +1657,7 @@ address	size	symbol	source	modes	decorated
 0x00445464	37	tShipSystemsFighter::vfunction169(int)	unsorted/fn_00445000.cpp	vc6 guest	?vfunction169@tShipSystemsFighter@@UAEXH@Z
 0x00445573	72	tOfficerList::tOfficerList()	unsorted/fn_004454C1.cpp	partial	??0tOfficerList@@QAE@XZ
 0x004455bb	28	tShipSystemMask::`scalar deleting destructor'	unsorted/tShipSystemMask.cpp	vc6	??_GtShipSystemMask@@UAEPAXI@Z
+0x004455d7	202	tShipSystemMask::tShipSystemMask(long,long,long,long)	unsorted/tShipSystemMask.cpp	vc6	??0tShipSystemMask@@QAE@JJJJ@Z
 0x004459be	86	tShipSystemMask::~tShipSystemMask()	unsorted/tShipSystemMask.cpp	vc6	??1tShipSystemMask@@UAE@XZ
 0x0044715d	351	tShipSystemMask::fn_0044715d(tObject_0042496f *)	unsorted/fn_00447000.cpp	partial	?fn_0044715d@tShipSystemMask@@QAEXPAVtObject_0042496f@@@Z
 0x004472bc	345	tShipSystemMask::fn_004472bc(tObject_0042496f *)	unsorted/fn_00447000.cpp	partial	?fn_004472bc@tShipSystemMask@@QAEXPAVtObject_0042496f@@@Z
@@ -1784,6 +1789,7 @@ address	size	symbol	source	modes	decorated
 0x00448eb0	69	tShipSystemsExt::vfunction150(float)	unsorted/fn_00448BFE.cpp	vc6 guest	?vfunction150@tShipSystemsExt@@UAEXM@Z
 0x00448ef5	8	tShipSystemsExt::vfunction151()	unsorted/fn_00448BFE.cpp	vc6 guest	?vfunction151@tShipSystemsExt@@UAEHXZ
 0x00448f70	271	tShipSystemsExt::vfunction56(int,int,int,int,int,int)	unsorted/fn_00448BFE.cpp	vc6 guest	?vfunction56@tShipSystemsExt@@UAEPAVtBaseWeapon@@HHHHHH@Z
+0x0044957a	129	tBarracksSystem::tBarracksSystem(int,int,int*,int)	unsorted/tBarracksSystem.cpp	vc6	??0tBarracksSystem@@QAE@HHPAHH@Z
 0x004495fb	129	tSecuritySystem::tSecuritySystem(fn_owner_type*,int,const int*,int)	unsorted/tSecuritySystem.cpp	vc6	??0tSecuritySystem@@QAE@PAVfn_owner_type@@HPBHH@Z
 0x0044967c	152	tLabSystem::tLabSystem(int,int,int*,int)	unsorted/fn_0044967C.cpp	vc6	??0tLabSystem@@QAE@HHPAHH@Z
 0x00449714	230	tProbeSystem::tProbeSystem(int,int,fn_004364b6_param3 *,int)	unsorted/tProbeSystem.cpp	vc6	??0tProbeSystem@@QAE@HHPAUfn_004364b6_param3@@H@Z
@@ -2675,6 +2681,8 @@ address	size	symbol	source	modes	decorated
 0x004911ab	157	tPhaserBPanel::tPhaserBPanel(tBaseWeapon *)	unsorted/tPhaserBPanel.cpp	vc6	??0tPhaserBPanel@@QAE@PAVtBaseWeapon@@@Z
 0x00491249	160	tPhaserBPanel::vfunction5(int *)	unsorted/tPhaserBPanel.cpp	vc6 guest	?vfunction5@tPhaserBPanel@@UAEXPAH@Z
 0x004912eb	57	tPhaserBPanel::vfunction7()	unsorted/tPhaserBPanel.cpp	vc6 guest	?vfunction7@tPhaserBPanel@@UAEXXZ
+0x00491324	157	tESGLancePanel::tESGLancePanel(tBaseWeapon *)	unsorted/tESGLancePanel.cpp	vc6	??0tESGLancePanel@@QAE@PAVtBaseWeapon@@@Z
+0x004913c2	160	tESGLancePanel::vfunction5(int *)	unsorted/tESGLancePanel.cpp	vc6 guest	?vfunction5@tESGLancePanel@@UAEXPAH@Z
 0x00491464	57	tESGLancePanel::vfunction7()	unsorted/tESGLancePanel.cpp	vc6 guest	?vfunction7@tESGLancePanel@@UAEXXZ
 0x0049152a	57	tPPDPanel::vfunction7()	unsorted/tPPDPanel.cpp	vc6 guest	?vfunction7@tPPDPanel@@UAEXXZ
 0x00491770	57	tPlasmaPanel::vfunction7()	unsorted/tPlasmaPanel.cpp	vc6 guest	?vfunction7@tPlasmaPanel@@UAEXXZ
@@ -2695,6 +2703,7 @@ address	size	symbol	source	modes	decorated
 0x004941a7	48	tMultiFusionPanel::vfunction7()	unsorted/tMultiFusionPanel.cpp	vc6 guest	?vfunction7@tMultiFusionPanel@@UAEXXZ
 0x0049437e	196	tMultiHellborePanel::vfunction8()	unsorted/tMultiHellborePanel.cpp	vc6 guest	?vfunction8@tMultiHellborePanel@@UAEXXZ
 0x00494475	48	tMultiHellborePanel::vfunction7()	unsorted/tMultiHellborePanel.cpp	vc6 guest	?vfunction7@tMultiHellborePanel@@UAEXXZ
+0x00494913	180	tMultiHeavyPhotonPanel::vfunction8()	unsorted/tMultiHeavyPhotonPanel.cpp	vc6 guest	?vfunction8@tMultiHeavyPhotonPanel@@UAEXXZ
 0x004949f9	36	tMultiHeavyPhotonPanel::vfunction7()	unsorted/tMultiHeavyPhotonPanel.cpp	vc6 guest	?vfunction7@tMultiHeavyPhotonPanel@@UAEXXZ
 0x00494bc4	154	tMultiHeavyDisruptorPanel::vfunction8()	unsorted/tMultiHeavyDisruptorPanel.cpp	vc6 guest	?vfunction8@tMultiHeavyDisruptorPanel@@UAEXXZ
 0x00494c5e	50	tMultiHeavyDisruptorPanel::vfunction9(int)	unsorted/tMultiHeavyDisruptorPanel.cpp	vc6 guest	?vfunction9@tMultiHeavyDisruptorPanel@@UAEPAVtBaseWeapon@@H@Z
@@ -3044,6 +3053,7 @@ address	size	symbol	source	modes	decorated
 0x004bdf8d	10	g_004bdd0d_Object (dynamic initializer)	unsorted/fn_004BD43E.cpp	vc6	
 0x004bdf97	12	g_004bdd0d_Object (atexit registration)	unsorted/fn_004BD43E.cpp	vc6	
 0x004bdfce	46	tListBox_BigChat_Session::vfunction66()	unsorted/tListBox_BigChat_Session.cpp	vc6 guest	?vfunction66@tListBox_BigChat_Session@@UAEXXZ
+0x004bdffc	212	tListBox_BigChat_Session::vfunction44(c_tListBox_Base_DrawItem *)	unsorted/tListBox_BigChat_Session.cpp	vc6 guest	?vfunction44@tListBox_BigChat_Session@@UAE_NPAUc_tListBox_Base_DrawItem@@@Z
 0x004be23f	11	tListBox_Base::fn_004be23f()	unsorted/fn_004BE000.cpp	vc6 guest	?fn_004be23f@tListBox_Base@@QAEHXZ
 0x004be24a	42	tListBox_Base::fn_004be24a(tString *)	unsorted/fn_004BE000.cpp	vc6 guest	?fn_004be24a@tListBox_Base@@QAEHPAVtString@@@Z
 0x004be81f	42	fn_004be81f(int)	unsorted/fn_004BE773.cpp	vc6 guest	?fn_004be81f@@YAXH@Z
@@ -4388,7 +4398,7 @@ address	size	symbol	source	modes	decorated
 0x004ec3e5	3	t3DVisual::vfunction9(int,int,int)	unsorted/tFx_ADDBlast.cpp	vc6 guest	?vfunction9@t3DVisual@@UAEXHHH@Z
 0x004ec5c3	45	tFx_ADDBlast::vfunction13()	unsorted/tFx_ADDBlast.cpp	vc6 guest	?vfunction13@tFx_ADDBlast@@UAEXXZ
 0x004ed88c	43	fn_004ed88c()	unsorted/fn_004ED000.cpp	vc6 guest	?fn_004ed88c@@YAXXZ
-0x004ed8b7	185	tFx_Corpses::tFx_Corpses()	unsorted/tFx_Corpses.cpp	partial	??0tFx_Corpses@@QAE@XZ
+0x004ed8b7	185	tFx_Corpses::tFx_Corpses()	unsorted/tFx_Corpses.cpp	vc6	??0tFx_Corpses@@QAE@XZ
 0x004ed970	13	tFx_Corpses::vfunction14()	unsorted/tFx_Corpses.cpp	vc6 guest	?vfunction14@tFx_Corpses@@UAEMXZ
 0x004edd2f	11	fn_004edd2f(float)	unsorted/fn_004EDD2F.cpp	vc6 guest	?fn_004edd2f@@YAMM@Z
 0x004ee046	100	tFx_Disruptor::tFx_Disruptor()	unsorted/tFx_Disruptor.cpp	vc6	??0tFx_Disruptor@@QAE@XZ
@@ -6756,6 +6766,8 @@ address	size	symbol	source	modes	decorated
 0x005829c3	12	fn_005829c3()	unsorted/fn_00582000.cpp	vc6 guest	?fn_005829c3@@YAXXZ
 0x005829cf	12	fn_005829cf()	unsorted/fn_00582000.cpp	vc6 guest	?fn_005829cf@@YAXXZ
 0x005829db	12	fn_005829db()	unsorted/fn_00582000.cpp	vc6 guest	?fn_005829db@@YAXXZ
+0x00582aed	28	tMissionMatcherCtlrS::`scalar deleting destructor'	unsorted/tMissionMatcherCtlrS.cpp	vc6	??_GtMissionMatcherCtlrS@@UAEPAXI@Z
+0x00582b09	198	tMissionMatcherCtlrS::~tMissionMatcherCtlrS()	unsorted/tMissionMatcherCtlrS.cpp	vc6	??1tMissionMatcherCtlrS@@UAE@XZ
 0x00582bcf	20	tMissionMatcherCtlrS::fn_00582bcf()	unsorted/fn_00582BCF.cpp	vc6 guest	?fn_00582bcf@tMissionMatcherCtlrS@@QAEXXZ
 0x00583281	17	fn_00583281_owner::fn_00583281(int)	unsorted/fn_00583000.cpp	vc6 guest	?fn_00583281@fn_00583281_owner@@QAEHH@Z
 0x00583884	45	fn_00583884(fn_00529d55_elem*,const fn_00529d55_elem&)	unsorted/fn_00583000.cpp	vc6 guest	?fn_00583884@@YAXPAVfn_00529d55_elem@@ABV1@@Z
