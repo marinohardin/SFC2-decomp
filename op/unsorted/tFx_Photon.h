@@ -13,7 +13,7 @@ class fn_005008f4_element
 {
 public:
 	fn_005008f4_element();
-	void fn_00500976( tObject_00413ac3_arg *renderer, float x, float y, float z );
+	void fn_00500976( tObject_00413ac3_arg *renderer, tPoint3 pos );
 	char m00[0x18];
 };
 
