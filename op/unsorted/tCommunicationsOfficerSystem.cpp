@@ -31,6 +31,15 @@ struct fn_0043acb4_Object
 
 typedef char fn_0043acb4_Object_size_is_0x60[ sizeof( fn_0043acb4_Object ) == 0x60 ? 1 : -1 ];
 
+// HYPOTHESIS: what the vector at +0xb0 points to; its real name is not recovered. The destructor
+// (0x0043ace5) deletes each one: a tString at +0x4 is destroyed and the memory freed, with no
+// virtual call. Members after the string, if any, are not known.
+struct fn_0043ace5_Object
+{
+    long field_00;
+    tString field_04;
+};
+
 class tCommunicationsOfficerSystem : public tOfficerSystem
 {
 public:
@@ -38,8 +47,7 @@ public:
     // body at 0x0043ace5
     virtual ~tCommunicationsOfficerSystem();
 
-    // HYPOTHESIS: the element type; the constructor only makes the vector empty.
-    std::vector<int> field_b0;
+    std::vector<fn_0043ace5_Object *> field_b0;
     long field_c0;
     tValueI<tString> field_c4;
     tValueI<tString> field_104;
@@ -76,4 +84,16 @@ tCommunicationsOfficerSystem::tCommunicationsOfficerSystem(fn_owner_type *param_
         field_1ac[i].field_00 = -1;
         field_1ac[i].field_5c = 0;
     }
+}
+
+// FUNCTION: STARFLEETOP 0x0043ac5d
+// FUNCTION: STARFLEETOP 0x0043ace5
+tCommunicationsOfficerSystem::~tCommunicationsOfficerSystem()
+{
+    while (field_b0.size() != 0)
+    {
+        delete field_b0.back();
+        field_b0.pop_back();
+    }
+    field_b0.erase(field_b0.begin(), field_b0.end());
 }
