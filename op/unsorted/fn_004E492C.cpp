@@ -30,6 +30,55 @@ void tPhaserA::fn_004e492c(float param_1)
 	gNetControl.mQueueMsg(&msg, 6, vfunction37(), param_1 * 3.0f + (frame + 1) * 50);
 }
 
+// FUNCTION: STARFLEETOP 0x004e49f5
+int tPhaserA::vfunction136(char param_1)
+{
+	bool fired = false;
+	int result;
+	int count = 0;
+	while ((result = fn_004d87e3(0)) == 0x200)
+	{
+		if (field_3c < field_38 || vfunction106() <= 0)
+		{
+			result = 8;
+			break;
+		}
+		if (fTarget == -1)
+		{
+			result = 0x40;
+			break;
+		}
+		if (!vfunction132(0))
+		{
+			result = 4;
+			break;
+		}
+		if (!vfunction64())
+		{
+			result = 0x20;
+			break;
+		}
+		int status = vfunction133();
+		if (status != 0)
+		{
+			result = (status >= 0) + 1;
+			break;
+		}
+		float value = fn_004d786e();
+		vfunction103();
+		fn_004e492c(value);
+		fired = true;
+		vfunction65(field_fc);
+		vfunction147();
+		++count;
+		if (!param_1 || count >= 5)
+			break;
+	}
+	if (fired)
+		result = 0;
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x004e4b16
 // FUNCTION: STARFLEETOP 0x004e4b0c
 tPhaserA_Creator g_0092ef58;
