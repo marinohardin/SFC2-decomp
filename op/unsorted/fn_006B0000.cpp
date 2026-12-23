@@ -119,3 +119,35 @@ void Gouraud( int count, unsigned short *pixels, long r, long g, long b )
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006b0570
+void Flat( int count, unsigned short *pixels, unsigned long color )
+{
+	if (g_00c7c56c)
+	{
+		unsigned short *dst = pixels;
+		while (count-- > 0)
+		{
+			unsigned long pixel = *dst;
+			unsigned long sum = color + pixel;
+			unsigned long overflow = (sum ^ color ^ pixel) & g_00c7c54c;
+			if (overflow)
+			{
+				sum -= overflow;
+				overflow -= overflow >> 5;
+				sum |= overflow;
+			}
+			*dst = (unsigned short)sum;
+			dst++;
+		}
+	}
+	else
+	{
+		unsigned short *dst = pixels;
+		while (count-- > 0)
+		{
+			*dst = (unsigned short)color;
+			dst++;
+		}
+	}
+}

@@ -18874,7 +18874,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006afff0	function	fn_006afff0		?Flat_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z	add		none
 0x006b01c0	function	Flat_Tex_ColorKey		?Flat_Tex_ColorKey@@YAXHPAGJJJ@Z	claim		claim
 0x006b0320	function	Gouraud		?Gouraud@@YAXHPAGJJJ@Z	claim		claim
-0x006b0570	function	fn_006b0570		?Flat@@YAXHPAGK@Z	add		none
+0x006b0570	function	fn_006b0570		?Flat@@YAXHPAGK@Z	claim		none
 0x006b05f0	function	fn_006b05f0					none
 0x006b0b00	function	tGLPixFmt::operator()	tGLPixFmt	??RtGLPixFmt@@QBEKKKKK@Z	add		sdk
 0x006b0b60	function	fn_006b0b60					none
