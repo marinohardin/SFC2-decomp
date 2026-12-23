@@ -35,6 +35,8 @@ class tWeaponButtonBase : public tVariableBtn
 public:
 	tWeaponButtonBase();
 	virtual ~tWeaponButtonBase();
+	// 0x004d546e: the override of tVarImageBtn's slot 47; tWeaponButton's (0x004d5cc7) calls it.
+	virtual void vfunction48( int arg );
 	// 0x004d57ba (ret 4): the override of tVariableBtn's slot 53.
 	virtual void vfunction54( int n );
 	// HYPOTHESIS: slot 55; its signature is not known. Declared to hold the positions of the

@@ -6344,7 +6344,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d5913	function	fn_004d5913		?fn_004d5913@@YAPAVtWeaponButton@@XZ	claim		none
 0x004d5948	function	tWeaponButton::tWeaponButton	tWeaponButton	??0tWeaponButton@@QAE@XZ	callers		rtti
 0x004d59df	function	fn_004d59df	tWeaponButton				vtable
-0x004d5cc7	function	fn_004d5cc7	tWeaponButton				vtable
+0x004d5cc7	function	fn_004d5cc7	tWeaponButton	?vfunction48@tWeaponButton@@UAEXH@Z	claim		vtable
 0x004d5d9a	function	fn_004d5d9a	tWeaponButton				vtable
 0x004d5f3f	function	fn_004d5f3f	tWeaponButton				vtable
 0x004d5f91	function	fn_004d5f91	tWeaponButton				vtable
