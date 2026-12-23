@@ -17,14 +17,17 @@ public:
     tMetaClientMissionPanel();
     virtual ~tMetaClientMissionPanel();
 
+    virtual void fn_slot14( long id, long, long, long, long, long, long, long );
     virtual void fn_slot18( void );
+    void fn_005ed1b7();
 
 protected:
     // The object 0x005ed21c calls 0x005ef938 and 0x005ef958 on; its strings are at +0xdc.
     fn_005ef938_object field_d8;
-    int8u field_154[0x158 - 0x154];
+    bool field_154;
     nSwitch::tAddress field_158;
-    int8u field_1a0[0x1a8 - 0x1a0];
+    int8u field_1a0[0x1a4 - 0x1a0];
+    bool field_1a4;
     // HYPOTHESIS: the pointee; only its tRefCount at +0xc is seen.
     tSmartPtr<nSwitch::tAddress> field_1a8;
 };

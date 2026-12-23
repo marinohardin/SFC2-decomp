@@ -73,10 +73,6 @@ tAIShieldReinforcementOfficer::~tAIShieldReinforcementOfficer()
 	delete *(fn_004afa40_Array **)((char *)this + 0x20);
 }
 
-// HYPOTHESIS: 0x0051ac5b is a member of this class: the original loads the officer into ecx
-// before each call to it, which the __stdcall free function declared here does not.
-long __stdcall fn_0051ac5b(long facing);
-
 // FUNCTION: STARFLEETOP 0x0051abd6
 void tAIShieldReinforcementOfficer::fn_0051abd6(int *param_1)
 {
@@ -93,7 +89,7 @@ void tAIShieldReinforcementOfficer::fn_0051abd6(int *param_1)
 }
 
 // FUNCTION: STARFLEETOP 0x0051ac5b
-long __stdcall fn_0051ac5b(long facing)
+long tAIShieldReinforcementOfficer::fn_0051ac5b(long facing)
 {
 	switch (facing)
 	{

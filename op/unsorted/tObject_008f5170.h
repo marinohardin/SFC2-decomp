@@ -19,7 +19,7 @@ public:
 	void fn_004258de(tEntity *pEntity, int32 kind, int32 value);
 	void fn_004259bd(float x, float y, int32 *pColumn, int32 *pRow);
 	tObject_00425726_list *fn_00425726(int32 column, int32 row);
-	std::vector<tPhysicalEntity *> *fn_004255b5(tObject_00412f08 aPoint, float aRange);
+	std::vector<tPhysicalEntity *> *fn_004255b5(tPoint3 aPoint, float aRange);
 };
 
 extern tObject_008f5170 gObject_008f5170;

@@ -1,11 +1,22 @@
 #include "Source/entity/entity_physical.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tEntity_MineBlast.h"
+#include "unsorted/tEntity_Weapon.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tNetMsg_kKillEntity.h"
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tObject_008f5170.h"
+#include "unsorted/tScrollText_Base.h"
+#include "Tiger/tcrandsequence.h"
 
 extern double g_0090bef0;
 extern tEntityMgr g_008e1060;
 extern float g_008e0abc;
 extern float g_0090bee0;
+extern tScrollText_Base* g_0096908c;
+extern tCRandomSequence g_0090be68;
 // HYPOTHESIS: returns the object the entity draws, looked up by name; 0x004128e0 passes the
 // result to 0x00413a8d.
 tObject_00413a8d_arg *fn_0042f39a(const char *aName);
@@ -27,6 +38,7 @@ public:
 	tEntity_Mine();
 	virtual ~tEntity_Mine();
 	virtual void vfunction3();
+	virtual void vfunction5();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 	virtual int vfunction18();
 	virtual void vfunction26(short a1, int a2, int a3, int a4, int a5);
@@ -155,6 +167,34 @@ void tEntity_Mine::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040e691(s);
 }
 
+// FUNCTION: STARFLEETOP 0x00412abe
+void tEntity_Mine::vfunction5()
+{
+	if (!fIsAlive)
+	{
+		static tObject_0040ce21 dead("Pufft! oh it dead already.");
+		return;
+	}
+	fIsAlive = 0;
+	tEntity_MineBlast *blast = new tEntity_MineBlast;
+	if (blast)
+	{
+		static tObject_0040ce21 marker("Beautiful!");
+		blast->fID = g_008e1060.mGetNextPlayerID();
+		blast->fn_0041089e(&fCurrPos);
+		g_008e1060.mAddEntity(blast);
+	}
+	g_0084b47c->vfunction7(0x51, fID);
+	if (fn_004129a6() == 2)
+		g_0096908c->vfunction7("Nuclear Space Mine Detonated!", 0);
+	if (g_008e1060.fn_004235fa(fID))
+	{
+		tNetMsg_kKillEntity msg;
+		msg.field_0x4 = true;
+		gNetControl.mQueueMsg(&msg, 0x15, fID, 0.0);
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x00412bf4
 void tEntity_Mine::vfunction26(short a1, int a2, int a3, int a4, int a5)
 {
@@ -210,5 +250,60 @@ void tEntity_Mine::vfunction3()
 		}
 	}
 	if (g_0090bef0 > field_0x1d8)
+		vfunction5();
+}
+
+// HYPOTHESIS: sets the mine off: a ship within 10 (an armed one, by its flags and speed) triggers it,
+// and everything in range then takes its damage.
+// FUNCTION: STARFLEETOP 0x00412d0f
+void tEntity_Mine::vfunction67(char aValue)
+{
+	bool hit = false;
+	std::vector<tPhysicalEntity *> *list = gObject_008f5170.fn_004255b5(fCurrPos, 10.0f);
+	bool triggered = false;
+	for (std::vector<tPhysicalEntity *>::iterator i = list->begin(); i != list->end(); i++)
+	{
+		tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_00424a24(*i);
+		tEntityShip *ship = (tEntityShip *)g_008e1060.fn_004249c0(*i);
+		if (entity && entity != this)
+		{
+			if (!ship)
+			{
+				if (entity->fClassification & 4)
+				{
+					tEntity_Weapon *weapon = (tEntity_Weapon *)entity;
+					int type = *(int *)((char *)weapon + 0x1bc);
+					if (type >= 0x25 && type <= 0x34 && (weapon->fProperties & 2) &&
+						weapon->vfunction63() > 40.0f)
+					{
+						triggered = true;
+						break;
+					}
+				}
+			}
+			else if (entity->fProperties & 2)
+			{
+				if (!ship->vfunction32() && ship->vfunction64() > 40.0f && !ship->fn_0041584e(0))
+					triggered = true;
+				else if (ship->vfunction32() && ship->vfunction64() > 60.0f)
+					triggered = true;
+			}
+		}
+	}
+	if (triggered)
+	{
+		std::vector<tPhysicalEntity *> *victims = gObject_008f5170.fn_004255b5(fCurrPos, g_008e0abc);
+		for (std::vector<tPhysicalEntity *>::iterator i = victims->begin(); i != victims->end(); i++)
+		{
+			tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_00424a24(*i);
+			if (entity && entity != this && (entity->fProperties & 2))
+			{
+				hit = true;
+				unsigned seed = ((g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet()) & 0x7fffffff;
+				entity->vfunction27(field_0x1c8, g_008e1060.fn_004245e1(entity, this), field_0x1bc, seed, 8);
+			}
+		}
+	}
+	if (hit || !aValue)
 		vfunction5();
 }

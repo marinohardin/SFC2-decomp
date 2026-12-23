@@ -74,23 +74,23 @@ public:
 // HYPOTHESIS: a free function that draws a strip of points with two widths and two colours.
 void fn_005090c7(fn_0040ca18_viewer *param_1, tMatrix *param_2, tPoint3 *param_3, int param_4, float param_5, float param_6, float param_7, float param_8, tPoint3 *param_9, tPoint3 *param_10);
 
-class tElectricSpark
-{
-public:
-	tElectricSpark();
-	virtual ~tElectricSpark();
-	// HYPOTHESIS: a viewer, the camera matrix and the spark's world matrix.
-	virtual void vfunction2(fn_0040ca18_viewer *param_1, const tMatrix *param_2, const tMatrix &param_3);
-	// HYPOTHESIS: the spark's start and end points, passed by value.
-	virtual void vfunction3(tPoint3 param_1, tPoint3 param_2);
+#include "unsorted/tElectricSpark.h"
 
-	float m04;
-	int m08;
-	int m0c;
-	tPoint3 m10;
-	tPoint3 m1c;
-	tPoint3 m28;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0040c963
 tElectricSpark::tElectricSpark()

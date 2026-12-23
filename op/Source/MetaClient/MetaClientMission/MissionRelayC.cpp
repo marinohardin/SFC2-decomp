@@ -48,6 +48,24 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// The SDK's inline tOptex destructor, as in every unit; defined before its first use here so the
+// compiler knows it cannot throw and sets no unwind state before the call, as in the original.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005efe44
 // FUNCTION: STARFLEETOP 0x005efe60
 tMissionRelayC::~tMissionRelayC()

@@ -924,7 +924,7 @@ public:
 	std::string m00;
 };
 
-// Unclaimed: 0x0042cd23 calls 0x004021b8, 0x004033ab under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x0042cd23
 fn_0042cd23_Class::fn_0042cd23_Class()
 {
 	std::string path;

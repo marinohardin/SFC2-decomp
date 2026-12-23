@@ -3,6 +3,8 @@
 
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tEntityAsteroid.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tNetMsg_kTractorChangeMessage.h"
 
 // The exe's double at 0x00799728, also added by tRepairableShipSystem::vfunction95.
 extern double g_00799728;
@@ -50,6 +52,43 @@ void tTractorSystem::fn_004546e1()
 {
     field_144 = -1;
     field_148 = -1;
+}
+
+// HYPOTHESIS: another ship's beam takes hold when it is stronger than the present one; a weaker
+// one is told to go off.
+// FUNCTION: STARFLEETOP 0x004546f0
+bool tTractorSystem::fn_004546f0(int aID, char aValue)
+{
+    if (field_144 > -1)
+    {
+        if (aID != field_144 && aValue > field_148)
+        {
+            fn_00454f0a();
+            field_148 = aValue;
+            field_144 = aID;
+        }
+        else if (aID != field_144 && aValue <= field_148)
+        {
+            tNetMsg_kTractorChangeMessage msg;
+            msg.fID = vfunction37();
+            msg.fOn = false;
+            msg.fValue = false;
+            msg.field_0xa = true;
+            gNetControl.mQueueMsg(&msg, 0x11, aID, 0.0);
+            return false;
+        }
+        else
+        {
+            field_144 = aID;
+            field_148 = aValue;
+        }
+    }
+    else
+    {
+        field_144 = aID;
+        field_148 = aValue;
+    }
+    return true;
 }
 
 // FUNCTION: STARFLEETOP 0x004547a9

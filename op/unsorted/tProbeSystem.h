@@ -24,6 +24,11 @@ public:
 	// slot 75 (0x0043a03d): reads the two values, m_80, and calls slot 2 of m_a0 with a float.
 	virtual float vfunction76(float param_1, float param_2);
 
+	// HYPOTHESIS: launch a probe with a tNetMsg_kCreateSeeker (kind 0x12) and return whether one was
+	// launched: the first at no target, the second at the ship's target.
+	bool fn_00439ed0();
+	bool fn_0043a0db();
+
 	// MATCH-ONLY: the first test of vfunction72 and both tests of vfunction76 read m_b8 through
 	// an inline accessor, which changes where the compare is scheduled; its name is not known.
 	float fn_b8() { return m_a0.m18; }

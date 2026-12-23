@@ -182,13 +182,13 @@ struct tNetMsg_kAIChangeTeamRelationshipToWar: public tNetMsg
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
 	int fID;
 };
-// HYPOTHESIS: the target's ID and whether the beam goes on (1) or off; the map at 0x004139c4
-// lists fID only. fValue is passed on to the target (0x00413614).
-struct tNetMsg_kTractorChangeMessage: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
-	int fID; bool fOn; bool fValue;
-};
+#include "unsorted/tNetMsg_kTractorChangeMessage.h"
+
+
+
+
+
+
 // HYPOTHESIS: the fields are not yet known; the map at 0x004139ca decides them.
 struct tNetMsg_kDeepScan: public tNetMsg
 {

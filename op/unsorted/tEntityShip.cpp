@@ -7,6 +7,9 @@
 #define tvectormath_all_members
 struct tNetMsg;
 #include <string.h>
+#include <stdlib.h>
+#include <fstream>
+#include "Tiger/tstring.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tObject_00918888.h"
@@ -21,8 +24,10 @@ struct tNetMsg;
 #include "unsorted/tAICaptain.h"
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tBaseWeapon.h"
 
 extern float g_008e0cd4[];
+extern tString g_008e0d48;
 extern tEntityMgr g_008e1060;
 extern tEntity *g_008e1090[];
 
@@ -124,6 +129,51 @@ void tEntityShip::vfunction17()
 	if (fField5C == 1)
 		field_ad4->vfunction113(1.0f);
 	tEntity::vfunction17();
+}
+
+// HYPOTHESIS: the systems at the indices 0x31 to 0x49 are weapons; the dword at +0xf8 is the type.
+// FUNCTION: STARFLEETOP 0x00414d96
+void tEntityShip::fn_00414d96()
+{
+	static char line[0x100];
+	tString path = g_008e0d48;
+	path += field_87d;
+	std::ifstream in(path.mCharStr(), std::ios::in);
+	if (in.good())
+	{
+		char group = -1;
+		while (!in.eof())
+		{
+			in.getline(line, sizeof(line));
+			if (line[0] == '<')
+				group = atoi(line + 1);
+			else if (line[0] == '>')
+				group = -1;
+			else if (group >= 0 && group < 10)
+			{
+				int index = atoi(line);
+				((void **)field_a54[group])[index] = field_ad4->vfunction147(index + 0x31);
+			}
+		}
+	}
+	else
+	{
+		for (int i = 0; i < 25; i++)
+		{
+			tBaseWeapon *weapon = (tBaseWeapon *)field_ad4->vfunction147(i + 0x31);
+			if (weapon)
+			{
+				((void **)field_a54[3])[i] = weapon;
+				int type = *(int *)((char *)weapon + 0xf8);
+				if ((type < 8 || type > 0xe) && type < 0x30)
+					((void **)field_a54[2])[i] = weapon;
+				else if (type >= 8 && type <= 0xe && type != 8)
+					((void **)field_a54[1])[i] = weapon;
+				else if (type >= 0x25 && type <= 0x2f)
+					((void **)field_a54[4])[i] = weapon;
+			}
+		}
+	}
 }
 
 // HYPOTHESIS: a range of angles. The three arguments are compared as signed words,
@@ -310,22 +360,41 @@ int tEntityShip::fn_004157ee(int param_1, int param_2, int param_3)
 // FUNCTION: STARFLEETOP 0x004158c1
 tEntityShip::~tEntityShip()
 {
-	// HYPOTHESIS: only the releases at the tail of the original are written; its opening part
-	// (a loop of 0x19 steps over locals, calls through an object at -0x40) is not recovered yet.
+	tString path = g_008e0d48;
+	path += field_87d;
+	std::ofstream file(path.mCharStr(), std::ios::out | std::ios::trunc);
+	if (file.good())
+	{
+		for (long i = 0; i < 10; i++)
+		{
+			file << '<' << i << std::endl;
+			if (field_a54[i])
+			{
+				for (int j = 0; j < 25; j++)
+				{
+					if (((int *)field_a54[i])[j])
+						file << j << std::endl;
+				}
+			}
+			file << '>' << std::endl;
+		}
+	}
 	if (field_1bc)
 	{
 		delete field_1bc;
 		field_1bc = 0;
 	}
+	if (field_ad4)
+		field_ad4 = field_ad4->vfunction0();
 	if (field_a44)
 	{
 		delete field_a44;
 		field_a44 = 0;
 	}
-	for (int i = 0; i < 10; i++)
+	for (int k = 0; k < 10; k++)
 	{
-		if (field_a54[i])
-			delete field_a54[i];
+		if (field_a54[k])
+			delete field_a54[k];
 	}
 	if (field_a18)
 		delete field_a18;
@@ -748,7 +817,7 @@ void tEntityShip::vfunction26(short a1, int a2, int a3, int a4, int a5)
 		if (!fn_004274b8(a5, gObject_008e1060.fn_00525081()))
 			return;
 		tSlot73 slot73 = (tSlot73)&tObject_0092deb4::vfunction73;
-		(gObject_0092deb4->*slot73)(0, gObject_0096ed60.fn_0052ca48((char *)&field_87d), 1);
+		(gObject_0092deb4->*slot73)(0, gObject_0096ed60.fn_0052ca48(field_87d), 1);
 		return;
 	}
 

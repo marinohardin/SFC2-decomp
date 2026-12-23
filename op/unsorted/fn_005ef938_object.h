@@ -12,9 +12,12 @@
 class fn_005ef938_object
 {
 public:
+	fn_005ef938_object();	// 0x005ef8cc
 	void fn_005ef938(std::string& name, int index);
 	void fn_005ef958(bool& flag, int index);
 	bool fn_005efa59();
+	void fn_005efaf1( int index );
+	void fn_005efb0d( int index );
 
 	int m_0;
 	std::string m_names[7];

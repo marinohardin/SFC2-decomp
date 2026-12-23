@@ -11,8 +11,8 @@ class fn_004587a5_Object
 public:
 	fn_004587a5_Object();
 	~fn_004587a5_Object();
-	// HYPOTHESIS: 0x0047ad51 calls it on g_0090bf18 with 1; the argument's type is not known.
-	void fn_0045b76b( int a );
+	// HYPOTHESIS: 0x0047ad51 calls it on g_0090bf18 with 1; 0x004730ba passes a byte in a register.
+	void fn_0045b76b( unsigned char a );
 	void fn_0045b82f( const char *aName );	// HYPOTHESIS: 0x00534fc1 passes a script's name
 	char m00;
 	char m01;

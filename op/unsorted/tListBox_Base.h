@@ -116,6 +116,7 @@ struct c_tListBox_Base_DrawItem
 class tListBox_Base : public tVisObject
 {
 public:
+	tListBox_Base();
 	virtual ~tListBox_Base();
 	// Slots 12 to 41 are not called by the functions rebuilt so far.
 	virtual void vfunction13();
