@@ -16669,7 +16669,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0063e9a0	function	tPagingMechanism::mResizeHandleZeroIt	tPagingMechanism	?mResizeHandleZeroIt@tPagingMechanism@@UAEJJJ@Z	claim		claim
 0x0063e9c0	function	tPagingMechanism::mResizeBlock	tPagingMechanism	?mResizeBlock@tPagingMechanism@@UAEPAXPAXJ@Z	claim		claim
 0x0063ec10	function	tPagingMechanism::mDuplicateBlock	tPagingMechanism	?mDuplicateBlock@tPagingMechanism@@UAEPAXPAX@Z	claim		claim
-0x0063edc0	function	twMemoryPart::mCheckMemoryPassThrough	twMemoryPart	?mCheckMemoryPassThrough@twMemoryPart@@UAEPAXPAX0@Z	mangled		mangled
+0x0063edc0	function	twMemoryPart::mCheckMemoryPassThrough	twMemoryPart	?mCheckMemoryPassThrough@twMemoryPart@@UAEPAXPAX0@Z	claim		mangled
 0x0063edd0	function	tCoopThreadPart::mSetTime	tCoopThreadPart	?mSetTime@tCoopThreadPart@@UAENXZ	claim		claim
 0x0063ee80	function	tCoopThreadPart::mGetTime	tCoopThreadPart	?mGetTime@tCoopThreadPart@@UAENXZ	claim		claim
 0x0063ee90	function	tCoopThreadPart::mIsReady	tCoopThreadPart	?mIsReady@tCoopThreadPart@@UAEEXZ	claim		claim

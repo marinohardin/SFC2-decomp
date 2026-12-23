@@ -12,7 +12,7 @@
 // HYPOTHESIS: tMemoryPart is declared with its part binding (claimed at 0x004133d3) in another
 // unit; it is restated here only as far as twmemory.cpp needs it. Slot 25 (offset 0x64) takes a
 // message string. A unit that also includes unsorted/tMemoryPart.h cannot include this header.
-class tMemoryPart : public tPart { public: GenAbstractBinding( tMemoryPart ); virtual void vfunction6(); virtual void vfunction7(); virtual void vfunction8(); virtual void vfunction9(); virtual void vfunction10(); virtual void vfunction11(); virtual void vfunction12(); virtual void vfunction13(); virtual void vfunction14(); virtual int vfunction15( long a, long b, char* c ); virtual int vfunction16( long a, long b, char* c ); virtual void vfunction17(); virtual int vfunction18( int handle, long size ); virtual int vfunction19( int handle ); virtual char vfunction20( int handle ); virtual void* vfunction21( int handle ); virtual char vfunction22( int handle ); virtual void vfunction23(); virtual void vfunction24(); virtual void vfunction25( const char* message ); };
+class tMemoryPart : public tPart { public: GenAbstractBinding( tMemoryPart ); virtual void vfunction6(); virtual void vfunction7(); virtual void vfunction8(); virtual void vfunction9(); virtual void vfunction10(); virtual void* mCheckMemoryPassThrough( void* blockPtr, void* dataStart ); virtual void vfunction12(); virtual void vfunction13(); virtual void vfunction14(); virtual int vfunction15( long a, long b, char* c ); virtual int vfunction16( long a, long b, char* c ); virtual void vfunction17(); virtual int vfunction18( int handle, long size ); virtual int vfunction19( int handle ); virtual char vfunction20( int handle ); virtual void* vfunction21( int handle ); virtual char vfunction22( int handle ); virtual void vfunction23(); virtual void vfunction24(); virtual void vfunction25( const char* message ); };
 
 // HYPOTHESIS: one entry of the block table, 0x20 bytes; the word at +0x1c is nonzero while the
 // block is allocated.
@@ -71,11 +71,15 @@ protected:
 	// through it makes the size reload ahead of the handle at 0x006397f0 and 0x00639d90. Only
 	// a body in the class does that; an out-of-class inline definition leaves the order reversed.
 	void*	fn_ReallocateBlock	( long a, long b, unsigned long c ) { return fMemoryBlocks[ a - 1 ].mReallocate( b, c ); }
+
+public:
+	// HYPOTHESIS: overrides tMemoryPart's slot 11 (offset 0x2c), which the vftable 0x0079875c
+	// points here; slot 12 points to the same code.
+	virtual	void*	mCheckMemoryPassThrough	( void* blockPtr, void* dataStart );
 };
 
 // HYPOTHESIS: the members' offsets as twmemory.cpp's exact functions read them; no allocation
 // of the class is seen, so the size is the end of the last known member.
-typedef char twMemoryPart_fPad28_is_0x28[ (int)&((twMemoryPart *)0)->fPad28 == 0x28 ? 1 : -1 ];
 typedef char twMemoryPart_size_is_0x38[ sizeof( twMemoryPart ) == 0x38 ? 1 : -1 ];
 
 #endif	// twMemoryPart_h
