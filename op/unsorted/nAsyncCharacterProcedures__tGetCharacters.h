@@ -15,7 +15,7 @@
 
 #include "Common/BaseTypes.h"
 #include "Switch/AsyncProcedure.h"
-#include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 
 namespace nAsyncCharacterProcedures { class tGetCharacters; }
 
@@ -24,6 +24,9 @@ class nAsyncCharacterProcedures::tGetCharacters : public nSwitch::tAsyncProcedur
 	{
 	public:
 		virtual ~tGetCharacters();
+		// HYPOTHESIS: the callback for the request: reads it and asks the character relay for the
+		// characters.
+		void fn_005953d9( const nDataStore::tBuffer* pBuffer );
 		// HYPOTHESIS: the callback for the answer (0x005954b7).
 		void fn_005954b7( const nDataStore::tBuffer* pBuffer );
 
@@ -31,9 +34,9 @@ class nAsyncCharacterProcedures::tGetCharacters : public nSwitch::tAsyncProcedur
 		int8u field_44[0x4c - 0x44];
 		// The destructor 0x00595386 destroys a request here inline: a vector at the request's
 		// +0x18 (0x0053d691, ~vector<tID>), then ~tRequestWithResponse.
-		// HYPOTHESIS: the type. tGetClientCharacterRequest has this layout; the request may
-		// instead be tGetCharactersRequest, whose members are not declared yet.
-		nStoredProcedureArguments::tGetClientCharacterRequest field_4c;
+		// HYPOTHESIS: the type. 0x005953d9 reads it from the buffer and hands its members to
+		// the constructor of a tGetCharactersRequest, which has the same layout.
+		nStoredProcedureArguments::tGetCharactersRequest field_4c;
 	};
 
 #endif

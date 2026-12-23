@@ -25,6 +25,8 @@ public:
 	tSmartPtr<tObject_005d3679> GetMapRelayAddress();
 	tSmartPtr<tObject_005d3679> GetClockRelayAddress();
 	tSmartPtr<tObject_005d3679> GetCharacterRelayAddress();
+	// HYPOTHESIS: the same form as the ones above; 0x005953d9 sends the characters request to it.
+	tSmartPtr<tObject_005d3679> fn_005d2d7e();
 };
 
 #endif
