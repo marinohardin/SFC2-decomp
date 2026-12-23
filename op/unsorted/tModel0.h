@@ -34,6 +34,7 @@ public:
 class fn_0042ee2c_Object
 {
 public:
+    fn_0042ee2c_Object();
     fn_0042ee2c_Object& operator=(const fn_0042ee2c_Object& other);
 
     unsigned short field_00;	// zero-extended where 0x0042e6d0 uses it as an index
@@ -41,10 +42,15 @@ public:
     int field_04;
     int field_08;
     int field_0c;
-    int field_10;
-    int field_14;
+    float field_10;	// the texture coordinates, as 0x0042eb52 computes them
+    float field_14;
     int field_18;
 };
+
+// The array allocation in 0x0042eb52 keeps the counter of an empty constructor's loop.
+inline fn_0042ee2c_Object::fn_0042ee2c_Object()
+{
+}
 
 // The vftable (16 slots) fills t3DModel's and adds slot 15.
 class tModel0 : public t3DModel

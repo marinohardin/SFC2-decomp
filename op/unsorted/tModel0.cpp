@@ -14,6 +14,7 @@ tStream_BasicFile &operator>>(tStream_BasicFile &stream, tPoint3 &point);
 
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/fn_008cc620_object.h"
+#include <math.h>
 // HYPOTHESIS: three sets (ship, starbase, organic) of light, medium and heavy damage; the first
 // table has the "SI" textures. The 0x24 bytes between the two addresses fit nine handles.
 extern long g_008f57f8[3][3];
@@ -442,6 +443,67 @@ void tModel0::vfunction5(tView3D* param_1, tEntry_0042f918* param_2, unsigned in
             }
             param_1->mAlphaTestEnable(alphaTest);
             param_1->mSetWinding(winding);
+        }
+    }
+}
+
+// HYPOTHESIS: the polygon that field_14 and field_18 point at (see unsorted/tModel0.h); the exe
+// gives no name for the type.
+struct fn_0042eb52_Polygon
+{
+    int field_00;	// the number of corners
+    int field_04;	// the texture's index
+    tPoint3 field_08;	// the normal
+    int field_14;
+    fn_0042ee2c_Object* field_18;	// the corners
+};
+
+// Makes the damage overlay's polygons:copies of the model's, with texture coordinates projected
+// along the largest component of the polygon's normal.
+// HYPOTHESIS: height is the model's extent in y, from slots 13 and 14; a tall model gets a larger
+// pattern.
+// FUNCTION: STARFLEETOP 0x0042eb52
+void tModel0::vfunction16()
+{
+    float height = fn_0042e161() - fn_0042e165();
+    if (field_10 && !field_18)
+    {
+        field_18 = new void*[field_10];
+        for (unsigned int i = 0; i < field_10; i++)
+        {
+            field_18[i] = new fn_0042eb52_Polygon;
+            ((fn_0042eb52_Polygon*)field_18[i])->field_00 = ((fn_0042eb52_Polygon*)field_14[i])->field_00;
+            ((fn_0042eb52_Polygon*)field_18[i])->field_04 = 0;
+            ((fn_0042eb52_Polygon*)field_18[i])->field_08 = ((fn_0042eb52_Polygon*)field_14[i])->field_08;
+            ((fn_0042eb52_Polygon*)field_18[i])->field_14 = ((fn_0042eb52_Polygon*)field_14[i])->field_14;
+            if (((fn_0042eb52_Polygon*)field_14[i])->field_00)
+            {
+                ((fn_0042eb52_Polygon*)field_18[i])->field_18 = new fn_0042ee2c_Object[((fn_0042eb52_Polygon*)field_14[i])->field_00];
+                for (int j = 0; j < ((fn_0042eb52_Polygon*)field_14[i])->field_00; j++)
+                {
+                    ((fn_0042eb52_Polygon*)field_18[i])->field_18[j] = ((fn_0042eb52_Polygon*)field_14[i])->field_18[j];
+                    float scale = (height > 7.5f ? 0.15 : 1.0) * 0.1875;
+                    if (fabs((double)((fn_0042eb52_Polygon*)field_18[i])->field_08.x) > fabs((double)((fn_0042eb52_Polygon*)field_18[i])->field_08.y)
+                        && fabs((double)((fn_0042eb52_Polygon*)field_18[i])->field_08.x) > fabs((double)((fn_0042eb52_Polygon*)field_18[i])->field_08.z))
+                    {
+                        ((fn_0042eb52_Polygon*)field_18[i])->field_18[j].field_10 = scale * field_0c[((fn_0042eb52_Polygon*)field_18[i])->field_18[j].field_00].y + 0.5f;
+                        ((fn_0042eb52_Polygon*)field_18[i])->field_18[j].field_14 = scale * field_0c[((fn_0042eb52_Polygon*)field_18[i])->field_18[j].field_00].z + 0.5f;
+                    }
+                    else if (fabs((double)((fn_0042eb52_Polygon*)field_18[i])->field_08.y) > fabs((double)((fn_0042eb52_Polygon*)field_18[i])->field_08.x)
+                        && fabs((double)((fn_0042eb52_Polygon*)field_18[i])->field_08.y) > fabs((double)((fn_0042eb52_Polygon*)field_18[i])->field_08.z))
+                    {
+                        ((fn_0042eb52_Polygon*)field_18[i])->field_18[j].field_10 = scale * field_0c[((fn_0042eb52_Polygon*)field_18[i])->field_18[j].field_00].x + 0.5f;
+                        ((fn_0042eb52_Polygon*)field_18[i])->field_18[j].field_14 = scale * field_0c[((fn_0042eb52_Polygon*)field_18[i])->field_18[j].field_00].z + 0.5f;
+                    }
+                    else
+                    {
+                        ((fn_0042eb52_Polygon*)field_18[i])->field_18[j].field_10 = scale * field_0c[((fn_0042eb52_Polygon*)field_18[i])->field_18[j].field_00].x + 0.5f;
+                        ((fn_0042eb52_Polygon*)field_18[i])->field_18[j].field_14 = scale * field_0c[((fn_0042eb52_Polygon*)field_18[i])->field_18[j].field_00].y + 0.5f;
+                    }
+                }
+            }
+            else
+                ((fn_0042eb52_Polygon*)field_18[i])->field_18 = 0;
         }
     }
 }
