@@ -124,6 +124,24 @@ void tModel0::fn_0042e1c7()
     field_08 = 0;
     field_10 = 0;
 }
+// FUNCTION: STARFLEETOP 0x0042e650
+void tModel0::vfunction6(float param_1)
+{
+    if (field_08)
+    {
+        if (!field_20)
+        {
+            tPoint3* points = new tPoint3[field_08];
+            if (!points)
+                return;
+            field_20 = field_0c;
+            field_0c = points;
+        }
+        for (unsigned int i = 0; i < field_08; i++)
+            field_0c[i] = field_20[i] * param_1;
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x0042ee2c
 fn_0042ee2c_Object& fn_0042ee2c_Object::operator=(const fn_0042ee2c_Object& other)
 {

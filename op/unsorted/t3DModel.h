@@ -21,7 +21,7 @@ public:
     virtual void vfunction3(void* param_1, int param_2, int param_3, void* param_4) = 0;
     virtual void vfunction4(void* param_1, void* param_2, int param_3, int param_4, int param_5) = 0;
     virtual void vfunction5(void* param_1, int param_2, unsigned int param_3, void* param_4) = 0;
-    virtual void vfunction6(void* param_1) = 0;
+    virtual void vfunction6(float param_1) = 0;
     // slots 6 to 11.
     virtual unsigned int fn_0042ee67() = 0;
     virtual bool vfunction8(tPoint3* param_1, unsigned int param_2) = 0;
