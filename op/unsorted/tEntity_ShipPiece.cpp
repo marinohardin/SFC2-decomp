@@ -7,6 +7,9 @@ float frand();
 // MATCH-ONLY: the original divides 1.0 by the 30.0f at this address at run time; VC6 folds every
 // literal form tried. HYPOTHESIS: a constant of the original's whose name is not known.
 extern const float g_0079727c;
+// 12582912.0f (1.5 * 2^23). The original loads it from this address for each sum; VC6 loads a
+// literal once and shares it. HYPOTHESIS: a constant whose name is not known.
+extern const float g_00797278;
 
 // HYPOTHESIS: only the members the functions below use are declared. The destructor
 // calls ~tEntity (0x0040ffc9), so the base is tEntity.
@@ -18,6 +21,7 @@ public:
 	tEntity_ShipPiece(tObject_00413a8d_arg *aVisual, int aPiece, const tMatrix &aMatrix, int param_4);
 	virtual ~tEntity_ShipPiece();
 	virtual void vfunction3();
+	virtual void vfunction4(tObject_00413ac3_arg *aObject);
 	// HYPOTHESIS: the constructor calls each of these at random; they name the traits
 	// tETrait_ElectricSpark and tETrait_PlasmaVent.
 	void fn_0041b386();
@@ -92,6 +96,26 @@ tEntity_ShipPiece::~tEntity_ShipPiece()
 	{
 		field_0x9c = field_0x9c->vfunction1();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0041b900
+void tEntity_ShipPiece::vfunction4(tObject_00413ac3_arg *aObject)
+{
+	if (field_0x9c && (fProperties & 1))
+	{
+		// Adding 1.5 * 2^23 leaves the rounded angle in the low word of the float.
+		float angleX = g_00797278 + field_0x150.x;
+		float angleY = g_00797278 + field_0x150.y;
+		field_0xe8 = field_0xa4;
+		field_0xe8.mForceTranslate(fCurrPos.x, fCurrPos.y, fCurrPos.z);
+		field_0xe8.mTranslate(field_0x144.x, field_0x144.y, field_0x144.z);
+		field_0xe8.mRotX(*(tAngle *)&angleX);
+		field_0xe8.mRotY(*(tAngle *)&angleY);
+		field_0xe8.mTranslate(-field_0x144.x, -field_0x144.y, -field_0x144.z);
+		aObject->vfunction57(&field_0xe8);
+		field_0x9c->vfunction8(aObject, field_0xa0, field_0x15c);
+	}
+	tEntity::vfunction4(aObject);
 }
 
 // FUNCTION: STARFLEETOP 0x0041ba0f

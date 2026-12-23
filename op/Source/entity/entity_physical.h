@@ -92,7 +92,8 @@ public:
 	// HYPOTHESIS: (object, float, float, flag); 0x004162b9 passes the object, the result of
 	// tEntityShip's slot 73, 0.0 or 1.0 minus a ratio, and a flag.
 	virtual void vfunction7(tObject_00413ac3_arg *aObject, float aValue1, float aValue2, int aFlag);
-	virtual void vfunction8();
+	// HYPOTHESIS: (object, piece number, value); 0x0041b900 draws one piece of the visual with it.
+	virtual void vfunction8(tObject_00413ac3_arg *aObject, int aPiece, int param_3);
 	virtual float vfunction9();
 	// HYPOTHESIS: looks up a named point ("HardPoint%d") and returns whether it was found;
 	// 0x004199f4 passes a tPoint3 to fill and the name.
