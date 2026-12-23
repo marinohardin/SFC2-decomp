@@ -40,6 +40,8 @@ public:
 	double field_10;	// HYPOTHESIS: the time the flashing started; the constructor clears it
 };
 
+// MATCH-ONLY: the body is empty in the original: the deleting destructor built from it is exact.
+// FUNCTION: STARFLEETOP 0x004c451a
 inline tFlasher::~tFlasher()
 {
 }

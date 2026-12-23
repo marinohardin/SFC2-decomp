@@ -3,6 +3,104 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/Thread/Optex.h"
+#include <map>
+#include "Common/Thread/SingleAccessWrapper.h"
+
+// HYPOTHESIS: tObject_005391b0 is declared only inside unsorted/tClientCharacter.cpp; it is
+// forward-declared here rather than declared a second time.
+class tObject_005391b0;
+
+// The game's out-of-line copy of the library's tree insert (<xtree>), for wrapped objects by a number.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0058f068
+template<> std::pair< std::_Tree< int, std::pair<const int, tSingleAccessWrapper<tObject_005391b0> >, std::map< int, tSingleAccessWrapper<tObject_005391b0>, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > >::_Kfn, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > >::iterator, bool > std::_Tree< int, std::pair<const int, tSingleAccessWrapper<tObject_005391b0> >, std::map< int, tSingleAccessWrapper<tObject_005391b0>, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > >::_Kfn, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > >::insert( const value_type & _V )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while (_X != _Nil)
+		{_Y = _X;
+		_Ans = key_compare(_Kfn()(_V), _Key(_X));
+		_X = _Ans ? _Left(_X) : _Right(_X); }
+	if (_Multi)
+		return (_Pairib(_Insert(_X, _Y, _V), true));
+	iterator _P = iterator(_Y);
+	if (!_Ans)
+		;
+	else if (_P == begin())
+		return (_Pairib(_Insert(_X, _Y, _V), true));
+	else
+		--_P;
+	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
+		return (_Pairib(_Insert(_X, _Y, _V), true));
+	return (_Pairib(_P, false));
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_0058f068_use( std::map< int, tSingleAccessWrapper<tObject_005391b0>, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > > * tree, const std::map< int, tSingleAccessWrapper<tObject_005391b0>, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > >::value_type & value )
+{
+	tree->insert( value );
+}
+
+// The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
+// copy (0x004296c8). The original sets no unwind state before calling it.
+// MATCH-ONLY: the SDK declares no throw(); the build otherwise keeps the unwind state store
+// (as in unsorted/fn_005C8700.cpp).
+// HYPOTHESIS: it belongs in Common/Thread/Optex.h, shared by the units, once they can move.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// MATCH-ONLY: the casts below name the folded Done (0x005f4352) by its one symbol, declared as in
+// unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp.
+class tAccessPointer_0060422e
+{
+public:
+	void Done();
+};
+
+// HYPOTHESIS: an out-of-line copy of the SDK's tAccessPointer destructor, by its body (Done at
+// 0x005f4352, then the tOptex at +0); the instantiation is not identified.
+class tAccessPointer_0058f7c6
+{
+public:
+	tOptex	field_00;
+	~tAccessPointer_0058f7c6();
+};
+
+// FUNCTION: STARFLEETOP 0x0058f7c6
+tAccessPointer_0058f7c6::~tAccessPointer_0058f7c6()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// HYPOTHESIS: one more such copy, by the same body; the instantiation is not identified.
+class tAccessPointer_0058f84d
+{
+public:
+	tOptex	field_00;
+	~tAccessPointer_0058f84d();
+};
+
+// FUNCTION: STARFLEETOP 0x0058f84d
+tAccessPointer_0058f84d::~tAccessPointer_0058f84d()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.

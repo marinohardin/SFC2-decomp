@@ -1,6 +1,180 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_005D09FB.cpp
 // Functions: 0x005d09fb to 0x005d0fb7, 11 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/fn_0055fe12_value.h"
+
+void fn_0055fde5(fn_0055fe12_value* _P, const fn_0055fe12_value& _V);
+
+// HYPOTHESIS: a reduced declaration of a tree: a node's three links.
+struct fn_005d0e0c_node
+{
+	fn_005d0e0c_node* left;
+	fn_005d0e0c_node* parent;
+	fn_005d0e0c_node* right;
+};
+
+// HYPOTHESIS: the range erase of the tree whose single-node erase is 0x0055dd78.
+class fn_005d0e0c_tree
+{
+public:
+	class iterator
+	{
+	public:
+		iterator(fn_005d0e0c_node* n) : m_node(n) {}
+		void fn_0052aad3();
+		iterator operator++(int) { iterator tmp = *this; fn_0052aad3(); return tmp; }
+		bool operator!=(const iterator& other) const { return m_node != other.m_node; }
+		fn_005d0e0c_node* m_node;
+	};
+
+	iterator fn_005d0e0c(iterator first, iterator last);
+	iterator fn_0055dd78(iterator where);
+	void fn_005d0f7f(fn_005d0e0c_node* n);
+	iterator begin() { return iterator(m_head->left); }
+
+	char m_00[4];
+	fn_005d0e0c_node* m_head;
+	fn_005d0e0c_node* m_nil;
+	char m_0c[4];
+	long m_size;
+};
+
+// FUNCTION: STARFLEETOP 0x005d0e0c
+fn_005d0e0c_tree::iterator fn_005d0e0c_tree::fn_005d0e0c(iterator first, iterator last)
+{
+	if (m_size == 0 || first.m_node != m_head->left || last.m_node != m_head)
+	{
+		while (first != last)
+			fn_0055dd78(first++);
+		return first;
+	}
+	else
+	{
+		fn_005d0f7f(m_head->parent);
+		m_head->parent = m_nil;
+		m_size = 0;
+		m_head->left = m_head;
+		m_head->right = m_head;
+		return begin();
+	}
+}
+
+// HYPOTHESIS: the unique-key tree's _Insert of 0x004d2ebe, for a string key; the value is copied
+// by 0x0055fde5.
+struct fn_005d0fb7_key
+{
+	int m_0x00;
+	int fn_0040651e(const fn_005d0fb7_key& other) const;
+};
+
+struct fn_005d0fb7_node
+{
+	fn_005d0fb7_node* m_0x00;
+	fn_005d0fb7_node* m_0x04;
+	fn_005d0fb7_node* m_0x08;
+	fn_005d0fb7_key m_0x0c;
+	char m_0x10[0x10];
+	bool m_0x20;
+	bool m_0x21;
+};
+
+struct fn_005d0fb7_iterator
+{
+	fn_005d0fb7_iterator() {}
+	fn_005d0fb7_iterator(fn_005d0fb7_node* p) : m_0x00(p) {}
+	fn_005d0fb7_node* m_0x00;
+};
+
+class fn_005d0fb7_map
+{
+public:
+	fn_005d0fb7_iterator fn_005d0fb7(fn_005d0fb7_node* x, fn_005d0fb7_node* y, fn_005d0fb7_key* value);
+	char m_0x00[4];
+	fn_005d0fb7_node* m_0x04;
+	fn_005d0fb7_node* m_0x08;
+	bool m_0x0c;
+	int m_0x10;
+	void fn_00556fd0(fn_005d0fb7_node* x);
+	void fn_00558526(fn_005d0fb7_node* x);
+};
+
+// FUNCTION: STARFLEETOP 0x005d0fb7
+fn_005d0fb7_iterator fn_005d0fb7_map::fn_005d0fb7(fn_005d0fb7_node* x, fn_005d0fb7_node* y, fn_005d0fb7_key* value)
+{
+	fn_005d0fb7_node* z = new fn_005d0fb7_node;
+	z->m_0x20 = false;
+	z->m_0x21 = false;
+	z->m_0x04 = y;
+	z->m_0x00 = m_0x08;
+	z->m_0x08 = m_0x08;
+	fn_0055fde5((fn_0055fe12_value*)&z->m_0x0c, *(const fn_0055fe12_value*)value);
+	++m_0x10;
+	if (y == m_0x04 || x != m_0x08 || value->fn_0040651e(y->m_0x0c) < 0)
+	{
+		y->m_0x00 = z;
+		if (y == m_0x04)
+		{
+			m_0x04->m_0x04 = z;
+			m_0x04->m_0x08 = z;
+		}
+		else if (y == m_0x04->m_0x00)
+			m_0x04->m_0x00 = z;
+	}
+	else
+	{
+		y->m_0x08 = z;
+		if (y == m_0x04->m_0x08)
+			m_0x04->m_0x08 = z;
+	}
+	for (x = z; x != m_0x04->m_0x04 && !x->m_0x04->m_0x20; )
+	{
+		if (x->m_0x04 == x->m_0x04->m_0x04->m_0x00)
+		{
+			y = x->m_0x04->m_0x04->m_0x08;
+			if (!y->m_0x20)
+			{
+				x->m_0x04->m_0x20 = true;
+				y->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				x = x->m_0x04->m_0x04;
+			}
+			else
+			{
+				if (x == x->m_0x04->m_0x08)
+				{
+					x = x->m_0x04;
+					fn_00556fd0(x);
+				}
+				x->m_0x04->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				fn_00558526(x->m_0x04->m_0x04);
+			}
+		}
+		else
+		{
+			y = x->m_0x04->m_0x04->m_0x00;
+			if (!y->m_0x20)
+			{
+				x->m_0x04->m_0x20 = true;
+				y->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				x = x->m_0x04->m_0x04;
+			}
+			else
+			{
+				if (x == x->m_0x04->m_0x00)
+				{
+					x = x->m_0x04;
+					fn_00558526(x);
+				}
+				x->m_0x04->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				fn_00556fd0(x->m_0x04->m_0x04);
+			}
+		}
+	}
+	m_0x04->m_0x04->m_0x20 = true;
+	return fn_005d0fb7_iterator(z);
+}

@@ -10,18 +10,25 @@
 
 #include "Switch/AsyncProcedure.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/tPoliticalTensionMatrix.h"
 
 namespace nStoredProcedureArguments
 {
-	// Name from the exe's RTTI. Only the destructor the procedure calls (0x0054e3fa) is declared.
+	// Name from the exe's RTTI. The constructor (0x0054e3a7) and the destructor the
+	// procedure calls (0x0054e3fa) are declared.
 	// HYPOTHESIS: the base, as the other requests with a nested response have it.
 	class tUpdatePoliticalTensionMatrixRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		class tUpdatePoliticalTensionMatrixResponse;
+
+		tUpdatePoliticalTensionMatrixRequest();
 		virtual ~tUpdatePoliticalTensionMatrixRequest();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
+
+		tPoliticalTensionMatrix field_18;
 	};
 };
 

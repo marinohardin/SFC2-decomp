@@ -16,6 +16,15 @@
 // and tMoveAIRequest: the base's only, so it has no member of its own.
 
 
+void __fastcall fn_0055eb81( void* object );
+
+// HYPOTHESIS: a container that 0x0055eb81 destroys.
+struct fn_0055eb81_Member
+{
+	int8u field_00[0x10];
+	~fn_0055eb81_Member() { fn_0055eb81( this ); }
+};
+
 namespace nStoredProcedureArguments { class tGetNotifies : public nSwitch::tRequestWithResponse
 	{
 
@@ -24,7 +33,7 @@ namespace nStoredProcedureArguments { class tGetNotifies : public nSwitch::tRequ
 		{
 		public:
 			tGetNotifiesResponse();
-			virtual ~tGetNotifiesResponse();
+			// The destructor is implicit: 0x0055ea2c stores no vtable pointer.
 
 			// 0x0055ea9f: the member at +0x10 through 0x0055ebb9; 0x0055eabe: tResponse's
 			// slot 2 (0x00716280), then the member through 0x0055ec2e.
@@ -34,7 +43,7 @@ namespace nStoredProcedureArguments { class tGetNotifies : public nSwitch::tRequ
 		protected:
 			// HYPOTHESIS: a 0x10-byte container (the size of a std::vector); its element type
 			// is not recovered.
-			int8u field_10[0x10];
+			fn_0055eb81_Member field_10;
 		};
 
 		tGetNotifies();

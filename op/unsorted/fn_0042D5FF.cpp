@@ -3,6 +3,214 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+// HYPOTHESIS: a tree in the layout of the library's (head at +4, its own nil node at +8, size at
+// +0x10); the class is not known.
+struct fn_0042d9ec_tree
+{
+	struct node
+	{
+		node* left;
+		node* parent;
+		node* right;
+	};
+	struct iterator
+	{
+		iterator() {}
+		iterator( node* p ) : mPtr( p ) {}
+		void fn_0052aad3();
+		bool operator!=( const iterator& o ) const { return mPtr != o.mPtr; }
+		node* mPtr;
+	};
+	iterator fn_0042d9ec( iterator first, iterator last );
+	iterator fn_0055dd78( iterator it );
+	void fn_0042db44( node* n );
+
+	char pad_00[4];
+	node* mHead;
+	node* mNil;
+	bool mMulti;
+	unsigned int mSize;
+};
+
+// FUNCTION: STARFLEETOP 0x0042d9ec
+fn_0042d9ec_tree::iterator fn_0042d9ec_tree::fn_0042d9ec( iterator first, iterator last )
+{
+	if ( mSize != 0 && first.mPtr == mHead->left && last.mPtr == mHead )
+	{
+		fn_0042db44( mHead->parent );
+		mHead->parent = mNil;
+		mSize = 0;
+		mHead->left = mHead;
+		mHead->right = mHead;
+		first = iterator( mHead->left );
+	}
+	else
+	{
+		while ( first != last )
+		{
+			iterator it = first;
+			first.fn_0052aad3();
+			fn_0055dd78( it );
+		}
+	}
+	return first;
+}
+
+// HYPOTHESIS: a unique-key tree insert (std::set style) and its link-and-rebalance step; the
+// element is the one fn_0042dd36 constructs, compared as a string. Names unknown.
+struct fn_0055fe12_elem;
+void fn_0042dd36(fn_0055fe12_elem* _P, const fn_0055fe12_elem& _V);
+
+struct fn_0042da9a_key
+{
+	char m_0x00[0x14];
+	int fn_0040651e(const fn_0042da9a_key& other) const;
+};
+
+struct fn_0042da9a_node
+{
+	fn_0042da9a_node* m_0x00;
+	fn_0042da9a_node* m_0x04;
+	fn_0042da9a_node* m_0x08;
+	fn_0042da9a_key m_0x0c;
+	bool m_0x20;
+	bool m_0x21;
+};
+
+struct fn_0042da9a_iterator
+{
+	fn_0042da9a_iterator() {}
+	fn_0042da9a_iterator(fn_0042da9a_node* p) : m_0x00(p) {}
+	void fn_0042dcfb();
+	fn_0042da9a_node* m_0x00;
+};
+
+struct fn_0042da9a_result
+{
+	fn_0042da9a_result(const fn_0042da9a_iterator& a, bool b) : first(a), second(b) {}
+	fn_0042da9a_iterator first;
+	bool second;
+};
+
+class fn_0042da9a_map
+{
+public:
+	fn_0042da9a_result fn_0042da9a(const fn_0042da9a_key& value);
+	fn_0042da9a_iterator fn_0042db7c(fn_0042da9a_node* x, fn_0042da9a_node* y, const fn_0042da9a_key& value);
+	char m_0x00[4];
+	fn_0042da9a_node* m_0x04;
+	fn_0042da9a_node* m_0x08;
+	bool m_0x0c;
+	int m_0x10;
+	void fn_00556fd0(fn_0042da9a_node* x);
+	void fn_00558526(fn_0042da9a_node* x);
+};
+
+// FUNCTION: STARFLEETOP 0x0042da9a
+fn_0042da9a_result fn_0042da9a_map::fn_0042da9a(const fn_0042da9a_key& value)
+{
+	fn_0042da9a_node* x = m_0x04->m_0x04;
+	fn_0042da9a_node* y = m_0x04;
+	bool comp = true;
+	while (x != m_0x08)
+	{
+		y = x;
+		comp = value.fn_0040651e(x->m_0x0c) < 0;
+		x = comp ? x->m_0x00 : x->m_0x08;
+	}
+	if (m_0x0c)
+		return fn_0042da9a_result(fn_0042db7c(x, y, value), true);
+	fn_0042da9a_iterator j(y);
+	if (!comp)
+		;
+	else if (j.m_0x00 == m_0x04->m_0x00)
+		return fn_0042da9a_result(fn_0042db7c(x, y, value), true);
+	else
+		j.fn_0042dcfb();
+	if (j.m_0x00->m_0x0c.fn_0040651e(value) < 0)
+		return fn_0042da9a_result(fn_0042db7c(x, y, value), true);
+	return fn_0042da9a_result(j, false);
+}
+
+// FUNCTION: STARFLEETOP 0x0042db7c
+fn_0042da9a_iterator fn_0042da9a_map::fn_0042db7c(fn_0042da9a_node* x, fn_0042da9a_node* y, const fn_0042da9a_key& value)
+{
+	fn_0042da9a_node* z = new fn_0042da9a_node;
+	z->m_0x20 = false;
+	z->m_0x21 = false;
+	z->m_0x04 = y;
+	z->m_0x00 = m_0x08;
+	z->m_0x08 = m_0x08;
+	fn_0042dd36((fn_0055fe12_elem*)&z->m_0x0c, (const fn_0055fe12_elem&)value);
+	++m_0x10;
+	if (y == m_0x04 || x != m_0x08 || value.fn_0040651e(y->m_0x0c) < 0)
+	{
+		y->m_0x00 = z;
+		if (y == m_0x04)
+		{
+			m_0x04->m_0x04 = z;
+			m_0x04->m_0x08 = z;
+		}
+		else if (y == m_0x04->m_0x00)
+			m_0x04->m_0x00 = z;
+	}
+	else
+	{
+		y->m_0x08 = z;
+		if (y == m_0x04->m_0x08)
+			m_0x04->m_0x08 = z;
+	}
+	for (x = z; x != m_0x04->m_0x04 && !x->m_0x04->m_0x20; )
+	{
+		if (x->m_0x04 == x->m_0x04->m_0x04->m_0x00)
+		{
+			y = x->m_0x04->m_0x04->m_0x08;
+			if (!y->m_0x20)
+			{
+				x->m_0x04->m_0x20 = true;
+				y->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				x = x->m_0x04->m_0x04;
+			}
+			else
+			{
+				if (x == x->m_0x04->m_0x08)
+				{
+					x = x->m_0x04;
+					fn_00556fd0(x);
+				}
+				x->m_0x04->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				fn_00558526(x->m_0x04->m_0x04);
+			}
+		}
+		else
+		{
+			y = x->m_0x04->m_0x04->m_0x00;
+			if (!y->m_0x20)
+			{
+				x->m_0x04->m_0x20 = true;
+				y->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				x = x->m_0x04->m_0x04;
+			}
+			else
+			{
+				if (x == x->m_0x04->m_0x00)
+				{
+					x = x->m_0x04;
+					fn_00558526(x);
+				}
+				x->m_0x04->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				fn_00556fd0(x->m_0x04->m_0x04);
+			}
+		}
+	}
+	m_0x04->m_0x04->m_0x20 = true;
+	return fn_0042da9a_iterator(z);
+}
+
 #include <new>
 
 // HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x0055fe12.

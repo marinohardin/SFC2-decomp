@@ -9,6 +9,9 @@ tAllMetaMapHexesRequest::tResponse::tResponse() :
 {
 }
 
+// The implicit destructor of tResponse.
+// FUNCTION: STARFLEETOP 0x0056507c ??1tResponse@tAllMetaMapHexesRequest@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x005650b1
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
 // it is written out as a member; tResponse declares no destructor, so the compiler's own

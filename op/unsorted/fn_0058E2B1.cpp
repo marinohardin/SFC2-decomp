@@ -218,6 +218,13 @@ public:
 	bool operator<( const fn_0058ef73_elem & other ) const { return m_0 < other.m_0; }
 };
 
+typedef std::_Tree<fn_0058ef73_elem, fn_0058ef73_elem, std::set<fn_0058ef73_elem>::_Kfn, std::less<fn_0058ef73_elem>, std::allocator<fn_0058ef73_elem> > fn_0058ef73_tree;
+
+// MATCH-ONLY: the range erase (specialized at the end of this file) calls the increment out of
+// line, and the destructor below calls the range erase.
+template<> void fn_0058ef73_tree::iterator::_Inc();
+template<> fn_0058ef73_tree::iterator fn_0058ef73_tree::erase( iterator _F, iterator _L );
+
 // FUNCTION: STARFLEETOP 0x0058ef73
 template<> std::_Tree<fn_0058ef73_elem, fn_0058ef73_elem, std::set<fn_0058ef73_elem>::_Kfn, std::less<fn_0058ef73_elem>, std::allocator<fn_0058ef73_elem> >::~_Tree()
 {
@@ -260,4 +267,24 @@ public:
 int fn_0058efb1_owner::fn_0058efb1(int a1)
 {
 	return fn_0058f3a6(m_8, 1, a1);
+}
+
+// MATCH-ONLY: the library's range erase of the tree above, which its destructor calls; written
+// as a specialization so the copy's body sits here.
+// FUNCTION: STARFLEETOP 0x0058eff4
+template<> fn_0058ef73_tree::iterator fn_0058ef73_tree::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Erase( _Root() );
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
 }

@@ -15,6 +15,8 @@
 namespace nStoredProcedureArguments { class tKillCharactersRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		class tKillCharactersResponse;
+
 		// 0x005553ec takes no argument; 0x00555463 hands its two to the base's constructor.
 		// HYPOTHESIS: the parameter names; 0x005554c9 also fills +0x18.
 		tKillCharactersRequest();

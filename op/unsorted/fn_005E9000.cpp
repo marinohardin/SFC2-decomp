@@ -28,6 +28,84 @@ void fn_005e907e_object::fn_005e907e( long arg )
 	((fn_005e907e_owner *)this)->body_005e907e(arg);
 }
 
+// HYPOTHESIS: a reduced declaration of unsorted/fn_005EA000.cpp's tree, for its iterator's
+// increment (0x005ea7c6), which the trees below share.
+class tTree_005ea14b {
+public:
+	struct tNode {
+		tNode *m_left;
+		tNode *m_parent;
+		tNode *m_right;
+	};
+	class iterator {
+	public:
+		iterator(tNode *node) : m_node(node) {}
+		void fn_005ea7c6();
+		void fn_005ea78b();
+		iterator operator++(int) { iterator tmp = *this; fn_005ea7c6(); return tmp; }
+		bool operator!=(const iterator &other) const { return m_node != other.m_node; }
+		tNode *m_node;
+	};
+
+	iterator fn_005e9797(iterator first, iterator last);
+	iterator fn_005ea1fe(iterator p);
+	void fn_005ea469(tNode *x);
+	iterator begin() { return iterator(m_head->m_left); }
+
+	char m_00[4];
+	tNode *m_head;
+	tNode *m_nil;
+	char m_0c[4];
+	long m_size;
+};
+
+// HYPOTHESIS: the range erase of the tree whose single-node erase is 0x005e98a6 (declared
+// again below).
+class fn_005e9425_tree
+{
+public:
+	class iterator
+	{
+	public:
+		iterator(tTree_005ea14b::tNode *node) : m_node(node) {}
+		iterator operator++(int)
+			{iterator tmp = *this; ((tTree_005ea14b::iterator *)this)->fn_005ea7c6(); return tmp; }
+		bool operator!=(const iterator &other) const { return m_node != other.m_node; }
+		tTree_005ea14b::tNode *m_node;
+	};
+
+	iterator fn_005e9425(iterator first, iterator last);
+	iterator fn_005e98a6(iterator p);
+	void fn_005e9b11(tTree_005ea14b::tNode *x);
+	iterator begin() { return iterator(m_head->m_left); }
+
+	char m_00[4];
+	tTree_005ea14b::tNode *m_head;
+	tTree_005ea14b::tNode *m_nil;
+	char m_0c[4];
+	long m_size;
+};
+
+// FUNCTION: STARFLEETOP 0x005e9425
+fn_005e9425_tree::iterator fn_005e9425_tree::fn_005e9425(iterator first, iterator last)
+{
+	if (m_size == 0 || first.m_node != m_head->m_left || last.m_node != m_head)
+	{
+		while (first != last)
+			fn_005e98a6(first++);
+		return first;
+	}
+	else
+	{
+		fn_005e9b11(m_head->m_parent);
+		m_head->m_parent = m_nil;
+		m_size = 0;
+		m_head->m_left = m_head;
+		m_head->m_right = m_head;
+		return begin();
+	}
+}
+
 // HYPOTHESIS: a queue like those of unsorted/fn_005F745F.cpp: the destructor pops while the
 // count at +0x10 is not zero (0x005e9b49), then frees the block map (0x005d97c1, a body the
 // queues share).
@@ -97,4 +175,256 @@ fn_005e9771_object::fn_005e9771_object(const char& parg, char marg, const char& 
 	m_1 = parg;
 	m_c = marg;
 	fn_005d6e96();
+}
+
+#include <utility>
+
+// HYPOTHESIS: the range erase of that tree.
+// FUNCTION: STARFLEETOP 0x005e9797
+tTree_005ea14b::iterator tTree_005ea14b::fn_005e9797(iterator first, iterator last)
+{
+	if (m_size == 0 || first.m_node != m_head->m_left || last.m_node != m_head)
+	{
+		while (first != last)
+			fn_005ea1fe(first++);
+		return first;
+	}
+	else
+	{
+		fn_005ea469(m_head->m_parent);
+		m_head->m_parent = m_nil;
+		m_size = 0;
+		m_head->m_left = m_head;
+		m_head->m_right = m_head;
+		return begin();
+	}
+}
+
+#include <map>
+#include "unsorted/tHexPoint.h"
+
+// HYPOTHESIS: a reduced declaration of unsorted/fn_005EA000.cpp's second tree, for its _Insert
+// (0x005ea4a1), which the map below shares.
+class tTree_005ea4a1 {
+public:
+	struct tValue;
+	struct tNode;
+	class iterator {
+	public:
+		iterator(tNode *node) : m_node(node) {}
+		tNode *m_node;
+	};
+
+	iterator fn_005ea4a1(tNode *x, tNode *y, const tValue &v);
+};
+
+// HYPOTHESIS: the library's tree insert of std::map<int, tHexPoint>, as 0x005fb3df.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; _Insert and the
+// iterator's decrement are called by the names their addresses have.
+// FUNCTION: STARFLEETOP 0x005e980b
+template<> std::_Tree<int, std::pair<const int, tHexPoint>, std::map<int, tHexPoint>::_Kfn, std::less<int>, std::allocator<tHexPoint> >::_Pairib std::_Tree<int, std::pair<const int, tHexPoint>, std::map<int, tHexPoint>::_Kfn, std::less<int>, std::allocator<tHexPoint> >::insert( const value_type& _V )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	// MATCH-ONLY: the nil node and _Multi are read from the object (+0x8, +0xc), where the original's library kept them.
+	while ( _X != *(_Nodeptr*)( (char*)this + 8 ) )
+	{
+		_Y = _X;
+		_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
+		_X = _Ans ? _Left( _X ) : _Right( _X );
+	}
+	if ( *( (char*)this + 0xc ) )
+		return ( _Pairib( *(iterator*)&((tTree_005ea4a1*)this)->fn_005ea4a1( (tTree_005ea4a1::tNode*)_X, (tTree_005ea4a1::tNode*)_Y, *(const tTree_005ea4a1::tValue*)&_V ), true ) );
+	iterator _P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
+		return ( _Pairib( *(iterator*)&((tTree_005ea4a1*)this)->fn_005ea4a1( (tTree_005ea4a1::tNode*)_X, (tTree_005ea4a1::tNode*)_Y, *(const tTree_005ea4a1::tValue*)&_V ), true ) );
+	else
+		((tTree_005ea14b::iterator*)&_P)->fn_005ea78b();
+	if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+		return ( _Pairib( *(iterator*)&((tTree_005ea4a1*)this)->fn_005ea4a1( (tTree_005ea4a1::tNode*)_X, (tTree_005ea4a1::tNode*)_Y, *(const tTree_005ea4a1::tValue*)&_V ), true ) );
+	return ( _Pairib( _P, false ) );
+}
+
+// MATCH-ONLY: the caller of 0x005e980b is not rebuilt here; VC6 emits the specialization only
+// once the class is instantiated. Not a function of the original.
+void fn_emit_005e980b( std::map<int, tHexPoint>& m, const std::map<int, tHexPoint>::value_type& v )
+{
+	m.insert( v );
+}
+
+// HYPOTHESIS: the tree erase of 0x005ea1fe, for a tree whose 24-byte value is destroyed by
+// 0x005bb6fc.
+class fn_005e98a6_tree {
+public:
+	struct tValue {
+		void fn_005bb6fc();
+		int m_00[6];
+	};
+	struct tNode {
+		tNode *m_left;
+		tNode *m_parent;
+		tNode *m_right;
+		tValue m_value;
+		char m_color;
+		char m_isnil;
+	};
+	class iterator {
+	public:
+		iterator() {}
+		iterator(tNode *node) : m_node(node) {}
+		iterator operator++(int)
+			{iterator tmp = *this; ((tTree_005ea14b::iterator *)this)->fn_005ea7c6(); return tmp; }
+		tNode *m_node;
+	};
+
+	iterator fn_005e98a6(iterator p);
+	void fn_00556fd0(tNode *x);
+	void fn_00558526(tNode *x);
+	static tNode *Min(tNode *p)
+		{while (!p->m_left->m_isnil)
+			p = p->m_left;
+		return p; }
+	static tNode *Max(tNode *p)
+		{while (!p->m_right->m_isnil)
+			p = p->m_right;
+		return p; }
+
+	int m_00;
+	tNode *m_head;
+	tNode *m_nil;
+	bool m_multi;
+	int m_size;
+};
+
+// FUNCTION: STARFLEETOP 0x005e98a6
+fn_005e98a6_tree::iterator fn_005e98a6_tree::fn_005e98a6(iterator p)
+{
+	tNode *x;
+	tNode *y = (p++).m_node;
+	tNode *z = y;
+	if (y->m_left == m_nil)
+		x = y->m_right;
+	else if (y->m_right == m_nil)
+		x = y->m_left;
+	else
+		y = Min(y->m_right), x = y->m_right;
+	if (y != z)
+	{
+		z->m_left->m_parent = y;
+		y->m_left = z->m_left;
+		if (y == z->m_right)
+			x->m_parent = y;
+		else
+		{
+			x->m_parent = y->m_parent;
+			y->m_parent->m_left = x;
+			y->m_right = z->m_right;
+			z->m_right->m_parent = y;
+		}
+		if (m_head->m_parent == z)
+			m_head->m_parent = y;
+		else if (z->m_parent->m_left == z)
+			z->m_parent->m_left = y;
+		else
+			z->m_parent->m_right = y;
+		y->m_parent = z->m_parent;
+		std::swap(y->m_color, z->m_color);
+		y = z;
+	}
+	else
+	{
+		x->m_parent = y->m_parent;
+		if (m_head->m_parent == z)
+			m_head->m_parent = x;
+		else if (z->m_parent->m_left == z)
+			z->m_parent->m_left = x;
+		else
+			z->m_parent->m_right = x;
+		if (m_head->m_left != z)
+			;
+		else if (z->m_right == m_nil)
+			m_head->m_left = z->m_parent;
+		else
+			m_head->m_left = Min(x);
+		if (m_head->m_right != z)
+			;
+		else if (z->m_left == m_nil)
+			m_head->m_right = z->m_parent;
+		else
+			m_head->m_right = Max(x);
+	}
+	if (y->m_color == 1)
+	{
+		while (x != m_head->m_parent && x->m_color == 1)
+			if (x == x->m_parent->m_left)
+			{
+				tNode *w = x->m_parent->m_right;
+				if (w->m_color == 0)
+				{
+					w->m_color = 1;
+					x->m_parent->m_color = 0;
+					fn_00556fd0(x->m_parent);
+					w = x->m_parent->m_right;
+				}
+				if (w->m_left->m_color == 1 && w->m_right->m_color == 1)
+				{
+					w->m_color = 0;
+					x = x->m_parent;
+				}
+				else
+				{
+					if (w->m_right->m_color == 1)
+					{
+						w->m_left->m_color = 1;
+						w->m_color = 0;
+						fn_00558526(w);
+						w = x->m_parent->m_right;
+					}
+					w->m_color = x->m_parent->m_color;
+					x->m_parent->m_color = 1;
+					w->m_right->m_color = 1;
+					fn_00556fd0(x->m_parent);
+					break;
+				}
+			}
+			else
+			{
+				tNode *w = x->m_parent->m_left;
+				if (w->m_color == 0)
+				{
+					w->m_color = 1;
+					x->m_parent->m_color = 0;
+					fn_00558526(x->m_parent);
+					w = x->m_parent->m_left;
+				}
+				if (w->m_right->m_color == 1 && w->m_left->m_color == 1)
+				{
+					w->m_color = 0;
+					x = x->m_parent;
+				}
+				else
+				{
+					if (w->m_left->m_color == 1)
+					{
+						w->m_right->m_color = 1;
+						w->m_color = 0;
+						fn_00556fd0(w);
+						w = x->m_parent->m_left;
+					}
+					w->m_color = x->m_parent->m_color;
+					x->m_parent->m_color = 1;
+					w->m_left->m_color = 1;
+					fn_00558526(x->m_parent);
+					break;
+				}
+			}
+		x->m_color = 1;
+	}
+	y->m_value.fn_005bb6fc();
+	operator delete(y);
+	--m_size;
+	return p;
 }

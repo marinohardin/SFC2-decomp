@@ -14,6 +14,8 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tMetaMapHex.h"
 #include "Common/Database/DatabaseObjectUpdate.h"
+#include "Common/SmartPtr.h"
+#include "unsorted/nSwitch__tAddress.h"
 
 namespace nStoredProcedureArguments
 {
@@ -36,6 +38,8 @@ namespace nStoredProcedureArguments
 		};
 
 		tMetaMapHexUpdateRequest();
+		// HYPOTHESIS: the constructor (0x0054d106) takes the address the response goes to.
+		tMetaMapHexUpdateRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

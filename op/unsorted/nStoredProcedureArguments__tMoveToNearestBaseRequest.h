@@ -21,6 +21,8 @@ namespace nStoredProcedureArguments
 	class tMoveToNearestBaseRequest : public nDataStore::tStreamable
 	{
 	public:
+		tMoveToNearestBaseRequest();
+
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
 

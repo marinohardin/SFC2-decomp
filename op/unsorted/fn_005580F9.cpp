@@ -1,3 +1,72 @@
+#include "Common/Database/DatabaseID.h"
+
+// Declared as unsorted/fn_00558000.cpp declares them, for the calls below.
+struct fn_005584ee_Node;
+class fn_005584ee_Tree
+{
+public:
+	void fn_005584ee( fn_005584ee_Node* node );
+};
+
+struct fn_00558569_Node;
+class fn_00558569_Iterator
+{
+public:
+	fn_00558569_Node* ptr;
+	void fn_00558569();
+};
+
+// HYPOTHESIS: the range erase of a red-black tree laid out like fn_0053a73a_map's; the owning
+// class is unknown. 0x0055820c is its single-element erase, 0x005584ee its subtree erase and
+// 0x00558569 the iterator's increment.
+class fn_00558136_tree
+{
+public:
+	struct node
+	{
+		node*	left;
+		node*	parent;
+		node*	right;
+	};
+
+	class iterator : public fn_00558569_Iterator
+	{
+	public:
+		iterator( node* n ) { ptr = (fn_00558569_Node*)n; }
+		iterator operator++( int ) { iterator tmp = *this; fn_00558569(); return tmp; }
+		bool operator!=( const iterator& other ) const { return ptr != other.ptr; }
+	};
+
+	iterator erase( iterator first, iterator last );
+	iterator fn_0055820c( iterator where );
+
+	char	m_00[4];
+	node*	m_head;
+	node*	m_nil;
+	bool	m_multi;
+	unsigned int	m_size;
+};
+
+// FUNCTION: STARFLEETOP 0x00558136
+fn_00558136_tree::iterator fn_00558136_tree::erase( iterator first, iterator last )
+{
+	if( m_size == 0 || (node*)first.ptr != m_head->left || (node*)last.ptr != m_head )
+	{
+		while( first != last )
+			fn_0055820c( first++ );
+		return first;
+	}
+	else
+	{
+		((fn_005584ee_Tree*)this)->fn_005584ee( (fn_005584ee_Node*)m_head->parent );
+		m_head->parent = m_nil;
+		m_size = 0;
+		m_head->left = m_head;
+		m_head->right = m_head;
+		return iterator( m_head->left );
+	}
+}
+
 // HYPOTHESIS: an iterator of a red-black tree (node: left +0, parent +4, right +8,
 // colour +0x450, is-nil +0x451); the owning class is unknown.
 // HYPOTHESIS: the same iterator and node as fn_00558569_Iterator, fn_00558569_Node in
@@ -19,6 +88,68 @@ public:
 
 	fn_0055895c_Node* ptr;
 };
+
+// HYPOTHESIS: the tree insert(_V) of unsorted/fn_005BC000.cpp's fn_005bc5a0_tree, for another
+// instance; fn_005587e4 is its _Insert(_X, _Y, _V).
+struct fn_0055873f_tree
+{
+	struct node
+	{
+		node *_Left;
+		node *_Parent;
+		node *_Right;
+		nDatabase::tID _Value;
+	};
+	class iterator : public fn_0055895c_Iterator
+	{
+	public:
+		iterator() {}
+		iterator(node *_P) { ptr = (fn_0055895c_Node *)_P; }
+		iterator &operator--() { fn_0055895c(); return (*this); }
+		bool operator==(const iterator &_X) const { return (ptr == _X.ptr); }
+		node *_Node() const { return ((node *)ptr); }
+	};
+	struct _Pairib
+	{
+		_Pairib(const iterator &_V1, const bool &_V2) : first(_V1), second(_V2) {}
+		iterator first;
+		bool second;
+	};
+
+	char m00[0x4];
+	node *_Head;
+	node *_Nil;
+	bool _Multi;
+	unsigned int _Size;
+
+	iterator begin() { return (iterator(_Head->_Left)); }
+	iterator fn_005587e4(node *_X, node *_Y, const nDatabase::tID &_V);
+	_Pairib fn_0055873f(const nDatabase::tID &_V);
+};
+
+// FUNCTION: STARFLEETOP 0x0055873f
+fn_0055873f_tree::_Pairib fn_0055873f_tree::fn_0055873f(const nDatabase::tID &_V)
+{
+	node *_X = _Head->_Parent;
+	node *_Y = _Head;
+	bool _Ans = true;
+	while (_X != _Nil)
+		{_Y = _X;
+		_Ans = _V < _X->_Value;
+		_X = _Ans ? _X->_Left : _X->_Right; }
+	if (_Multi)
+		return (_Pairib(fn_005587e4(_X, _Y, _V), true));
+	iterator _P = iterator(_Y);
+	if (!_Ans)
+		;
+	else if (_P == begin())
+		return (_Pairib(fn_005587e4(_X, _Y, _V), true));
+	else
+		--_P;
+	if (_P._Node()->_Value < _V)
+		return (_Pairib(fn_005587e4(_X, _Y, _V), true));
+	return (_Pairib(_P, false));
+}
 
 // HYPOTHESIS: the iterator's decrement (_Dec).
 // FUNCTION: STARFLEETOP 0x0055895c

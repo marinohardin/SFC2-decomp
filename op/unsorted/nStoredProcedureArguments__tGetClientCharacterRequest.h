@@ -25,6 +25,8 @@ namespace nStoredProcedureArguments
 	class tGetClientCharacterRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		tGetClientCharacterRequest();
+
 		// The constructor pops four arguments. The second comes from
 		// 0x00719580 in the logon procedure and is 4 in the player list.
 		// The character identifier follows it, then the flag passed as

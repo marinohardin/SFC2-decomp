@@ -55,6 +55,8 @@ inline t3DVisual::t3DVisual()
 }
 
 // 0x0042f34a is the out-of-line copy; derived destructors inline it.
+// MATCH-ONLY: the body is empty in the original: the deleting destructor built from it is exact.
+// FUNCTION: STARFLEETOP 0x0042f311
 inline t3DVisual::~t3DVisual()
 {
 }

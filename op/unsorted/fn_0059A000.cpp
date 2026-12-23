@@ -65,6 +65,32 @@ fn_0059a25d_Object::~fn_0059a25d_Object()
 	fn_0059a416();
 }
 
+// HYPOTHESIS: the analysis names 0x0059a28c and 0x0059a2ec slots of
+// tMemberCallback<tCharacterCtlrS,nSwitch::tAddress::tStatusChangeInfo>;
+// fn_0057a96e_info stands in for tStatusChangeInfo.
+#include "unsorted/fn_0057a96e_info.h"
+#include "Common/MemberCallback.h"
+
+class tCharacterCtlrS {
+};
+
+// FUNCTION: STARFLEETOP 0x0059a28c
+template< typename tnMemberClass, typename tnResult >
+void tMemberCallback<tnMemberClass,tnResult>::operator()( tnResult result )
+{
+	(fpMemberClass->*fpMemberFunction)( result );
+}
+
+// HYPOTHESIS: the bodies are identical, so which of 0x0059a28c and 0x0059a2ec is operator() and which Callback is a guess from their order.
+// FUNCTION: STARFLEETOP 0x0059a2ec
+template< typename tnMemberClass, typename tnResult >
+void tMemberCallback<tnMemberClass,tnResult>::Callback( tnResult result )
+{
+	(fpMemberClass->*fpMemberFunction)( result );
+}
+
+template class tMemberCallback<tCharacterCtlrS, fn_0057a96e_info>;
+
 // HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x0059a3cf.
 struct fn_0059a3cf_elem
 {

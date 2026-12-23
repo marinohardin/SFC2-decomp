@@ -44,7 +44,7 @@ namespace nStoredProcedureArguments { class tGetCharacterOpenBidShipIDsRequest::
 	{
 	public:
 		tGetCharacterOpenBidShipIDsResponse();
-		virtual ~tGetCharacterOpenBidShipIDsResponse();
+		// The destructor is the implicit one: 0x00552ef1 stores no vftable.
 
 		// 0x0055921a: the member at +0x10 through 0x0053d6fe; 0x00559239: tResponse's
 		// slot 2 (0x00716280), then the member through 0x0053d754.

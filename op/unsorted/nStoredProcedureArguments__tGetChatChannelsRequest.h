@@ -22,6 +22,9 @@ namespace nStoredProcedureArguments
 	class tGetChatChannelsRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		tGetChatChannelsRequest();
+		tGetChatChannelsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
+
 		// Name from the exe's RTTI. The vector destructor 0x005bd3db steps by 0x2c, the size of
 		// tChatChannel, and destroys each element through its virtual destructor.
 		class tResponse : public nSwitch::tResponse

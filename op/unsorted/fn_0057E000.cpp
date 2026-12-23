@@ -66,3 +66,29 @@ int * fn_0057e167_owner::fn_0057e167()
 {
 	return &m_1ac;
 }
+
+// HYPOTHESIS: the analysis names 0x0057e517 and 0x0057e577 slots of
+// tMemberCallback<nAsyncMissionProcedures::tMatchCharacter,nSwitch::tAddress::tStatusChangeInfo>;
+// fn_0057e517_owner stands in for tMatchCharacter and fn_0057a96e_info for tStatusChangeInfo.
+#include "unsorted/fn_0057a96e_info.h"
+#include "Common/MemberCallback.h"
+
+class fn_0057e517_owner {
+};
+
+// FUNCTION: STARFLEETOP 0x0057e517
+template< typename tnMemberClass, typename tnResult >
+void tMemberCallback<tnMemberClass,tnResult>::operator()( tnResult result )
+{
+	(fpMemberClass->*fpMemberFunction)( result );
+}
+
+// HYPOTHESIS: the bodies are identical, so which of 0x0057e517 and 0x0057e577 is operator() and which Callback is a guess from their order.
+// FUNCTION: STARFLEETOP 0x0057e577
+template< typename tnMemberClass, typename tnResult >
+void tMemberCallback<tnMemberClass,tnResult>::Callback( tnResult result )
+{
+	(fpMemberClass->*fpMemberFunction)( result );
+}
+
+template class tMemberCallback<fn_0057e517_owner, fn_0057a96e_info>;

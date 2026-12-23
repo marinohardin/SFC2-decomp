@@ -3,10 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <functional>
+#include <map>
 #include <vector>
 
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/tChatChannel.h"
+#include "unsorted/fn_005717f7_vector.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -42,6 +45,239 @@ public:
 void fn_005ca563(int a1, int a2, int a3, int a4, int a5, fn_005ca342_owner* object)
 {
 	object->fn_005ca342(a1, a2, a3, a4, a5);
+}
+
+// HYPOTHESIS: a std::map from an id to a vector of pointers, and this is its operator[],
+// as 0x005719df is for the database's index.
+// MATCH-ONLY: the vector is 0x005719df's, whose copy constructor and destructor this calls; the
+// comparison is a type of its own so that the map's insert (0x005ca812) is another instantiation.
+class fn_005717f7_object;
+struct fn_005ca6ed_less : public std::less<long> {};
+typedef std::map<long, std::vector<fn_005717f7_object*>, fn_005ca6ed_less> fn_005ca6ed_index;
+struct fn_005ca6ed_map : public fn_005ca6ed_index {
+	fn_005717f7_vector& fn_005ca6ed(const long& key);
+};
+
+// FUNCTION: STARFLEETOP 0x005ca6ed
+fn_005717f7_vector& fn_005ca6ed_map::fn_005ca6ed(const long& key)
+{
+	iterator it = insert(value_type(key, std::vector<fn_005717f7_object*>())).first;
+	// MATCH-ONLY: the cast, as in 0x005719df.
+	return *(fn_005717f7_vector*)&(*it).second;
+}
+
+// HYPOTHESIS: a reduced declaration of a tree: a node's three links.
+struct fn_005ca79e_node
+{
+	fn_005ca79e_node* left;
+	fn_005ca79e_node* parent;
+	fn_005ca79e_node* right;
+};
+
+// HYPOTHESIS: the range erase of the tree whose single-node erase is 0x005ca8ad.
+class fn_005ca79e_tree
+{
+public:
+	class iterator
+	{
+	public:
+		iterator(fn_005ca79e_node* n) : m_node(n) {}
+		void fn_0052aad3();
+		iterator operator++(int) { iterator tmp = *this; fn_0052aad3(); return tmp; }
+		bool operator!=(const iterator& other) const { return m_node != other.m_node; }
+		fn_005ca79e_node* m_node;
+	};
+
+	iterator fn_005ca79e(iterator first, iterator last);
+	iterator fn_005ca8ad(iterator where);
+	void fn_005cab18(fn_005ca79e_node* n);
+	iterator begin() { return iterator(m_head->left); }
+
+	char m_00[4];
+	fn_005ca79e_node* m_head;
+	fn_005ca79e_node* m_nil;
+	char m_0c[4];
+	long m_size;
+};
+
+// FUNCTION: STARFLEETOP 0x005ca79e
+fn_005ca79e_tree::iterator fn_005ca79e_tree::fn_005ca79e(iterator first, iterator last)
+{
+	if (m_size == 0 || first.m_node != m_head->left || last.m_node != m_head)
+	{
+		while (first != last)
+			fn_005ca8ad(first++);
+		return first;
+	}
+	else
+	{
+		fn_005cab18(m_head->parent);
+		m_head->parent = m_nil;
+		m_size = 0;
+		m_head->left = m_head;
+		m_head->right = m_head;
+		return begin();
+	}
+}
+
+// MATCH-ONLY: the original's library's _Min and _Max, which stop at a node's nil flag (+0x21);
+// the toolchain's compare with a static nil node instead. Left is at +0x0, right at +0x8.
+template<class _Np> inline _Np fn_TreeMin( _Np _P )
+{
+	while ( !*( (char*)*(_Np*)_P + 0x21 ) )
+		_P = *(_Np*)_P;
+	return ( _P );
+}
+
+template<class _Np> inline _Np fn_TreeMax( _Np _P )
+{
+	while ( !*( (char*)*( (_Np*)_P + 2 ) + 0x21 ) )
+		_P = *( (_Np*)_P + 2 );
+	return ( _P );
+}
+
+// HYPOTHESIS: the value the destructor at 0x00571ade belongs to (long key, vector at +4), declared as
+// in unsorted/fn_00571000.cpp; the key and compare of its tree are not shown by the erase.
+struct fn_00571ade_pair {
+	long first;
+	fn_005717f7_vector second;
+	~fn_00571ade_pair();
+};
+
+struct fn_005ca8ad_kfn
+{
+	const long& operator()(const fn_00571ade_pair& _X) const
+		{return (_X.first); }
+};
+
+// HYPOTHESIS: the library's single-element tree erase, for the tree of that value.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005ca8ad
+template<> std::_Tree<long, fn_00571ade_pair, fn_005ca8ad_kfn, std::less<long>, std::allocator<fn_00571ade_pair> >::iterator std::_Tree<long, fn_00571ade_pair, fn_005ca8ad_kfn, std::less<long>, std::allocator<fn_00571ade_pair> >::erase( iterator _P )
+{
+	// MATCH-ONLY: the nil node is read from the object (+0x8) and a node's nil flag from +0x21,
+	// where the original's library kept them; the toolchain's xtree has neither.
+	_Nodeptr _X;
+	_Nodeptr _Y = ( _P++ )._Mynode();
+	_Nodeptr _Z = _Y;
+	if ( _Left( _Y ) == *(_Nodeptr*)( (char*)this + 8 ) )
+		_X = _Right( _Y );
+	else if ( _Right( _Y ) == *(_Nodeptr*)( (char*)this + 8 ) )
+		_X = _Left( _Y );
+	else
+		_Y = fn_TreeMin( _Right( _Y ) ), _X = _Right( _Y );
+	if ( _Y != _Z )
+	{
+		_Parent( _Left( _Z ) ) = _Y;
+		_Left( _Y ) = _Left( _Z );
+		if ( _Y == _Right( _Z ) )
+			_Parent( _X ) = _Y;
+		else
+		{
+			_Parent( _X ) = _Parent( _Y );
+			_Left( _Parent( _Y ) ) = _X;
+			_Right( _Y ) = _Right( _Z );
+			_Parent( _Right( _Z ) ) = _Y;
+		}
+		if ( _Root() == _Z )
+			_Root() = _Y;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _Y;
+		else
+			_Right( _Parent( _Z ) ) = _Y;
+		_Parent( _Y ) = _Parent( _Z );
+		std::swap( *( (char*)_Y + 0x20 ), *( (char*)_Z + 0x20 ) );
+		_Y = _Z;
+	}
+	else
+	{
+		_Parent( _X ) = _Parent( _Y );
+		if ( _Root() == _Z )
+			_Root() = _X;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _X;
+		else
+			_Right( _Parent( _Z ) ) = _X;
+		if ( _Lmost() != _Z )
+			;
+		else if ( _Right( _Z ) == *(_Nodeptr*)( (char*)this + 8 ) )
+			_Lmost() = _Parent( _Z );
+		else
+			_Lmost() = fn_TreeMin( _X );
+		if ( _Rmost() != _Z )
+			;
+		else if ( _Left( _Z ) == *(_Nodeptr*)( (char*)this + 8 ) )
+			_Rmost() = _Parent( _Z );
+		else
+			_Rmost() = fn_TreeMax( _X );
+	}
+	// MATCH-ONLY: the colour is a byte at +0x20 (red 0, black 1) and the size sits at +0x10 in the
+	// original's library.
+	if ( *( (char*)_Y + 0x20 ) == 1 )
+	{
+		for ( ; _X != _Root() && *( (char*)_X + 0x20 ) == 1; _X = _Parent( _X ) )
+			if ( _X == _Left( _Parent( _X ) ) )
+			{
+				_Nodeptr _W = _Right( _Parent( _X ) );
+				if ( *( (char*)_W + 0x20 ) == 0 )
+				{
+					*( (char*)_W + 0x20 ) = 1;
+					*( (char*)_Parent( _X ) + 0x20 ) = 0;
+					_Lrotate( _Parent( _X ) );
+					_W = _Right( _Parent( _X ) );
+				}
+				if ( *( (char*)_Left( _W ) + 0x20 ) == 1 && *( (char*)_Right( _W ) + 0x20 ) == 1 )
+				{
+					*( (char*)_W + 0x20 ) = 0;
+					continue;
+				}
+				else if ( *( (char*)_Right( _W ) + 0x20 ) == 1 )
+				{
+					*( (char*)_Left( _W ) + 0x20 ) = 1;
+					*( (char*)_W + 0x20 ) = 0;
+					_Rrotate( _W );
+					_W = _Right( _Parent( _X ) );
+				}
+				*( (char*)_W + 0x20 ) = *( (char*)_Parent( _X ) + 0x20 );
+				*( (char*)_Parent( _X ) + 0x20 ) = 1;
+				*( (char*)_Right( _W ) + 0x20 ) = 1;
+				_Lrotate( _Parent( _X ) );
+				break;
+			}
+			else
+			{
+				_Nodeptr _W = _Left( _Parent( _X ) );
+				if ( *( (char*)_W + 0x20 ) == 0 )
+				{
+					*( (char*)_W + 0x20 ) = 1;
+					*( (char*)_Parent( _X ) + 0x20 ) = 0;
+					_Rrotate( _Parent( _X ) );
+					_W = _Left( _Parent( _X ) );
+				}
+				if ( *( (char*)_Right( _W ) + 0x20 ) == 1 && *( (char*)_Left( _W ) + 0x20 ) == 1 )
+				{
+					*( (char*)_W + 0x20 ) = 0;
+					continue;
+				}
+				else if ( *( (char*)_Left( _W ) + 0x20 ) == 1 )
+				{
+					*( (char*)_Right( _W ) + 0x20 ) = 1;
+					*( (char*)_W + 0x20 ) = 0;
+					_Lrotate( _W );
+					_W = _Left( _Parent( _X ) );
+				}
+				*( (char*)_W + 0x20 ) = *( (char*)_Parent( _X ) + 0x20 );
+				*( (char*)_Parent( _X ) + 0x20 ) = 1;
+				*( (char*)_Left( _W ) + 0x20 ) = 1;
+				_Rrotate( _Parent( _X ) );
+				break;
+			}
+		*( (char*)_X + 0x20 ) = 1;
+	}
+	_Destval( &_Value( _Y ) );
+	_Freenode( _Y );
+	--*(size_type*)( (char*)this + 0x10 );
+	return ( _P );
 }
 
 // HYPOTHESIS: another instantiation of the SDK's tSingleAccessWrapper destructor, whose Delete is

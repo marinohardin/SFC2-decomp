@@ -38,6 +38,9 @@ namespace nStoredProcedureArguments
 			std::vector< tMetaMapHex > m_0c;
 		};
 
+		// HYPOTHESIS: the reply address and a second argument, as the base takes them.
+		tAllMetaMapHexesRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
+
 		// Slots 1 and 2 of the vftable (0x0055f8b1, 0x0055f8bd). Other requests' vftables share
 		// the two bodies.
 		virtual void StreamOut( nDataStore::tOutput& output ) const;

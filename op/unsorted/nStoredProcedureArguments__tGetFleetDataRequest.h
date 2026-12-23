@@ -22,6 +22,7 @@ namespace nStoredProcedureArguments
 		// (.?AVtFleetIconInfo@tGetFleetDataResponse@tGetFleetDataRequest@nStoredProcedureArguments@@).
 		class tGetFleetDataResponse;
 
+		tGetFleetDataRequest();
 		// HYPOTHESIS: the reply address and a database identifier, as
 		// tGetClientCharacterRequest takes them.
 		tGetFleetDataRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2, const nDatabase::tID& characterID );

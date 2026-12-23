@@ -16,6 +16,8 @@
 namespace nStoredProcedureArguments { class tSetPreparedMissionsIDRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		class tSetPreparedMissionsIDResponse;
+
 		// HYPOTHESIS: 0x00555dc8 is the default constructor; 0x00555e6b hands its first two
 		// arguments to the base's and copies the rest into +0x18, +0x28 and +0x38. Parameter
 		// names are not recovered.

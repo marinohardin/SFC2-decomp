@@ -86,3 +86,30 @@ long& fn_005bbfb1_owner::fn_005bbfb1( const int& key )
 // MATCH-ONLY: the caller of 0x005bbf50 is not written yet; VC6 emits the specialization only
 // once the class is instantiated. Drop this line when the caller lands.
 template class std::map<int, long>;
+
+#include <vector>
+
+#include "unsorted/fn_005bc938_elem.h"
+
+// MATCH-ONLY: the library's copy constructor of std::vector< fn_005bc938_elem > (0x20-byte
+// elements), written out as the instance's explicit specialization so that it has source lines here.
+// FUNCTION: STARFLEETOP 0x005bbe42
+template<>
+std::vector< fn_005bc938_elem >::vector( const std::vector< fn_005bc938_elem >& x )
+	: allocator( x.allocator )
+{
+	_First = allocator.allocate( x.size(), (void*)0 );
+	fn_005bc938_elem* last = x._Last;
+	fn_005bc938_elem* src = x._First;
+	fn_005bc938_elem* dst = _First;
+	for( ; src != last; ++dst, ++src )
+		FUN_005ab4ac( dst, *src );
+	_Last = dst;
+	_End = dst;
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the copy constructor above out of line.
+std::vector< fn_005bc938_elem > fn_005bbe42_use( const std::vector< fn_005bc938_elem >& x )
+{
+	return x;
+}

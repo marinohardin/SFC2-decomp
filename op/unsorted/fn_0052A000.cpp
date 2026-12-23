@@ -8,6 +8,7 @@
 #include <string>
 
 #include "unsorted/tChatChannel.h"
+#include "unsorted/nChat__tChannelSeed.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052a2a7_owner
@@ -74,6 +75,8 @@ public:
 	bool operator<( const fn_0052a2d3_elem & other ) const { return m_0 < other.m_0; }
 };
 
+template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::iterator std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::erase( iterator _F, iterator _L );
+
 // FUNCTION: STARFLEETOP 0x0052a2d3
 template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::~_Tree()
 {
@@ -91,6 +94,8 @@ public:
 	int	m_0;
 	bool operator<( const fn_0052a30b_elem & other ) const { return m_0 < other.m_0; }
 };
+
+template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::iterator std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::erase( iterator _F, iterator _L );
 
 // FUNCTION: STARFLEETOP 0x0052a30b
 template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::~_Tree()
@@ -161,10 +166,6 @@ template<> std::vector<fn_0052a343_elem> & std::vector<fn_0052a343_elem>::operat
 template class std::vector<fn_0052a343_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
 
-template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
-
-template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
-
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052a550_owner
 {
@@ -183,6 +184,115 @@ int fn_0052a550_owner::fn_0052a550(int a1, int a2)
 {
 	fn_0052a93d(m_4, m_8);
 	return fn_0052a720(m_4, a1, a2);
+}
+
+// The game's out-of-line copy of the library's tree range erase; 0x0052a9ea is that tree's _Erase.
+// FUNCTION: STARFLEETOP 0x0052a574
+template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::iterator std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Erase( _Root() );
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
+
+template<> void std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::_Erase( _Nodeptr _X );
+
+// The game's out-of-line copy of the library's tree range erase; 0x0052aa9b is that tree's _Erase.
+// FUNCTION: STARFLEETOP 0x0052a64a
+template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::iterator std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Erase( _Root() );
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
+
+template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
+template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
+// HYPOTHESIS: the node's value, at +0xc, is destroyed as an nChat::tChannelSeed.
+struct fn_0052aa9b_node
+{
+	fn_0052aa9b_node*	left;
+	fn_0052aa9b_node*	parent;
+	fn_0052aa9b_node*	right;
+};
+
+typedef nChat::tChannelSeed fn_0052aa9b_value;
+
+// MATCH-ONLY: inlining off, so the value's implicit destructor is called out of line.
+#pragma inline_depth(0)
+// FUNCTION: STARFLEETOP 0x0052aa9b
+template<> void std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::_Erase( _Nodeptr _X )
+{
+	// MATCH-ONLY: the argument's own slot is the node pointer, as in the library's loop.
+	fn_0052aa9b_node*& node = (fn_0052aa9b_node*&)_X;
+	fn_0052aa9b_node* next = node;
+	if( node != (fn_0052aa9b_node*)_Nil )
+	{
+		do
+		{
+			_Erase( (_Nodeptr)next->right );
+			next = next->left;
+			((fn_0052aa9b_value*)( node + 1 ))->fn_0052aa9b_value::~fn_0052aa9b_value();
+			::operator delete( node );
+			node = next;
+		} while( next != (fn_0052aa9b_node*)_Nil );
+	}
+}
+#pragma inline_depth()
+
+// HYPOTHESIS: the library's _Construct for that element.
+// FUNCTION: STARFLEETOP 0x0052ab92
+namespace std {
+void _Construct(fn_0052a343_elem* _P, const fn_0052a343_elem& _V)
+{
+	new ((void*)_P) fn_0052a343_elem(_V);
+}
+}
+
+// HYPOTHESIS: the library's _Construct for an element whose copy constructor is at 0x0052ace1.
+struct fn_0052ace1_elem
+{
+	fn_0052ace1_elem(const fn_0052ace1_elem&);
+};
+
+// FUNCTION: STARFLEETOP 0x0052abbf
+void fn_0052abbf(fn_0052ace1_elem* _P, const fn_0052ace1_elem& _V)
+{
+	new ((void*)_P) fn_0052ace1_elem(_V);
+}
+
+// HYPOTHESIS: the same for an element whose copy constructor is at 0x00533b23.
+struct fn_00533b23_elem
+{
+	fn_00533b23_elem(const fn_00533b23_elem&);
+};
+
+// FUNCTION: STARFLEETOP 0x0052abec
+void fn_0052abec(fn_00533b23_elem* _P, const fn_00533b23_elem& _V)
+{
+	new ((void*)_P) fn_00533b23_elem(_V);
 }
 
 // FUNCTION: STARFLEETOP 0x0052ad19

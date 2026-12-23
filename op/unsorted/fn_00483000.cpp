@@ -123,3 +123,29 @@ int fn_00483398_owner::fn_00483398(int a1)
 {
 	return fn_004839ba(m_8, 1, a1);
 }
+
+// The library's tree insert (<xtree>) for the map above.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00483463
+template<> std::pair< std::_Tree< tString, std::pair<const tString, tEventAction * >, std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::_Kfn, std::less< tString >, std::allocator< tEventAction * > >::iterator, bool > std::_Tree< tString, std::pair<const tString, tEventAction * >, std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::_Kfn, std::less< tString >, std::allocator< tEventAction * > >::insert( const value_type & _V )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while (_X != _Nil)
+		{_Y = _X;
+		_Ans = _Kfn()(_V).mStrCmp(_Key(_X)) < 0;	// MATCH-ONLY: the original inlined operator<
+		_X = _Ans ? _Left(_X) : _Right(_X); }
+	if (_Multi)
+		return (_Pairib(_Insert(_X, _Y, _V), true));
+	iterator _P = iterator(_Y);
+	if (!_Ans)
+		;
+	else if (_P == begin())
+		return (_Pairib(_Insert(_X, _Y, _V), true));
+	else
+		--_P;
+	if (_Key(_P._Mynode()).mStrCmp(_Kfn()(_V)) < 0)
+		return (_Pairib(_Insert(_X, _Y, _V), true));
+	return (_Pairib(_P, false));
+}

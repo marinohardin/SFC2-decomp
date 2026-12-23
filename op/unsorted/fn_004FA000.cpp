@@ -38,7 +38,7 @@ const float g_007aa554 = 0.2f;
 const float g_007aa558 = 0.046875f;
 const float g_007aa55c = 0.046875f;
 // 2.0, read by 0x004fa662 from the slot after the four above.
-const float g_007aa560 = 2.0f;
+extern const float g_007aa560 = 2.0f;
 
 // HYPOTHESIS: a member of the N = 12 instance, like 0x004fa526; returns cell (row, column)
 // turned by an angle from its weight and the clock.

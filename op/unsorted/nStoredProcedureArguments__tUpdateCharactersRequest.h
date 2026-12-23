@@ -24,6 +24,10 @@ namespace nStoredProcedureArguments
 	class tUpdateCharactersRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		class tUpdateCharactersResponse;
+
+		tUpdateCharactersRequest();
+
 		// HYPOTHESIS: the constructor (0x00553aa5) takes the address the response goes to.
 		tUpdateCharactersRequest( tSmartPtr<nSwitch::tAddress> address, int32 param_2 );
 

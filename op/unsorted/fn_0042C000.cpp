@@ -582,6 +582,35 @@ template<> inline tSingleAccessWrapper<tObject_005391b0>::~tSingleAccessWrapper(
 	Delete();
 }
 
+// The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
+// copy (0x004296c8). The original sets no unwind state before calling it.
+// MATCH-ONLY: the SDK declares no throw(); the build otherwise keeps the unwind state store
+// (as in unsorted/fn_005C8700.cpp).
+// HYPOTHESIS: it belongs in Common/Thread/Optex.h, shared by the units, once they can move.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// MATCH-ONLY: the casts below name the folded Done (0x005f4352) by its one symbol, declared as in
+// unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp.
+class tAccessPointer_0060422e
+{
+public:
+	void Done();
+};
+
 // The game's out-of-line copy of the SDK's inline tAccessPointer destructor.
 // HYPOTHESIS: the instantiation is the pointer 0x0042c709 returns; Done (0x005f4352) is shared
 // through identical code folding, so the call does not tell the instantiations apart.
@@ -589,7 +618,7 @@ template<> inline tSingleAccessWrapper<tObject_005391b0>::~tSingleAccessWrapper(
 // FUNCTION: STARFLEETOP 0x0042c75e
 template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
 {
-	Done();
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
 // The game's out-of-line copy of the SDK's inline tAccessPointer destructor.
@@ -599,7 +628,7 @@ template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vec
 // FUNCTION: STARFLEETOP 0x0042c789
 template<> inline tAccessPointer<tObject_005391b0, tSingleAccessWrapper<tObject_005391b0> >::~tAccessPointer()
 {
-	Done();
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
 // The game's out-of-line copy of the SDK's inline tAccessPointer destructor.
@@ -609,7 +638,7 @@ template<> inline tAccessPointer<tObject_005391b0, tSingleAccessWrapper<tObject_
 // FUNCTION: STARFLEETOP 0x0042c7b4
 template<> inline tAccessPointer<const std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
 {
-	Done();
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
 // The game's out-of-line copy of the SDK's inline tAccessPointer destructor.
@@ -619,7 +648,7 @@ template<> inline tAccessPointer<const std::vector<int>, tSingleAccessWrapper<st
 // FUNCTION: STARFLEETOP 0x0042c7df
 template<> inline tAccessPointer<const tObject_005391b0, tSingleAccessWrapper<tObject_005391b0> >::~tAccessPointer()
 {
-	Done();
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
 #include "Common/DataStore/DataStoreOutput.h"
