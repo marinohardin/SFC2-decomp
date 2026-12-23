@@ -5456,7 +5456,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c1a25	function	fn_004c1a25	tDropList				vtable
 0x004c1aa4	function	fn_004c1aa4	tDropList	?vfunction31@tDropList@@UAE_NPAUc_tListBox_Base_Event@@@Z	claim		none
 0x004c1ab0	function	fn_004c1ab0	tDropList				vtable
-0x004c1b21	function	fn_004c1b21					none
+0x004c1b21	function	fn_004c1b21		?fn_004c1b21@tDropList@@QAEXXZ	claim		none
 0x004c1d5f	function	fn_004c1d5f		??0tPoint@@QAE@ABU0@@Z	callers		none
 0x004c1d76	function	fn_004c1d76		?fn_004c1d76@tDropList@@QAEXXZ	add		none
 0x004c1dcb	function	fn_004c1dcb	tDropList	?fn_004c1dcb@tDropList@@QAEXH@Z	claim		none
@@ -7082,7 +7082,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ea505	function	fn_004ea505	tPlasmaDRackTube12	?vfunction2@tPlasmaDRackTube12@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004ea5d7	function	tPPD::mStreamOutSystemSpecificData	tPPD	?mStreamOutSystemSpecificData@tPPD@@UAEIAAVtSFCStream@@II@Z	claim		claim
 0x004ea61c	function	tPPD::tPPD	tPPD	??0tPPD@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		claim
-0x004ea712	function	fn_004ea712					none
+0x004ea712	function	fn_004ea712		?fn_004ea712@tPPD@@QAE_NPAVtPhysicalEntity@@@Z	add		none
 0x004ea775	function	fn_004ea775	tPPD	?vfunction133@tPPD@@UAEHXZ	claim		none
 0x004ea7e3	function	fn_004ea7e3	tPPD	?vfunction74@tPPD@@UAEMMM@Z	claim		none
 0x004ea91f	function	fn_004ea91f	tPPD	?vfunction124@tPPD@@UAEXH@Z	claim		none
@@ -7094,9 +7094,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004eab22	function	fn_004eab22	tPPD	?vfunction65@tPPD@@UAEXD@Z	claim		none
 0x004eabf6	function	fn_004eabf6	tPPD	?vfunction142@tPPD@@UAEMDE@Z	claim		none
 0x004eac4d	function	fn_004eac4d	tPPD	?vfunction143@tPPD@@UAEMDE@Z	claim		none
-0x004eaca8	function	fn_004eaca8					none
+0x004eaca8	function	fn_004eaca8		?fn_004eaca8@tPPD@@QAEHH@Z	add		none
 0x004eafa6	function	fn_004eafa6		?fn_004eafa6@tPPD@@QAEXM@Z	callers		none
-0x004eb095	function	tNetMsg_kCreatePPDFire::~tNetMsg_kCreatePPDFire	tNetMsg_kCreatePPDFire	?fn_004eb095@tPPD@@QAEXXZ	callers		rtti
+0x004eb095	function	tNetMsg_kCreatePPDFire::~tNetMsg_kCreatePPDFire	tNetMsg_kCreatePPDFire	?fn_004eb095@tPPD@@QAEXXZ	claim		rtti
 0x004eb1f3	function	fn_004eb1f3					none
 0x004eb1fd	function	fn_004eb1fd					none
 0x004eb213	function	tPPD_Creator::tPPD_Creator	tPPD_Creator	??0tPPD_Creator@@QAE@XZ	claim		claim
@@ -7499,9 +7499,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005008cd	function	tFx_Photon::scalar_deleting_destructor	tFx_Photon	??_GtFx_Photon@@UAEPAXI@Z	claim		rtti
 0x005008e9	function	tFx_Photon::~tFx_Photon	tFx_Photon	??1tFx_Photon@@UAE@XZ	claim		claim
 0x005008f4	function	fn_005008f4		??0fn_005008f4_element@@QAE@XZ	claim		none
-0x00500976	function	fn_00500976		?fn_00500976@fn_005008f4_element@@QAEXPAVtObject_00413ac3_arg@@MMM@Z	claim		none
+0x00500976	function	fn_00500976		?fn_00500976@fn_005008f4_element@@QAEXPAVtObject_00413ac3_arg@@UtPoint3@@@Z	claim		none
 0x00500b46	function	fn_00500b46		?fn_00500b46@@YAXPAVtMatrix@@UtPoint3@@M@Z	claim		none
-0x00500c30	function	fn_00500c30	tFx_Photon				vtable
+0x00500c30	function	fn_00500c30	tFx_Photon	?vfunction2@tFx_Photon@@UAEXPAX@Z	claim		vtable
 0x00500f26	function	fn_00500f26					none
 0x00500fe6	function	fn_00500fe6					none
 0x00500ffa	function	fn_00500ffa					none

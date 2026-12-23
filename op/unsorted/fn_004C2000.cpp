@@ -54,13 +54,7 @@ void fn_004cf594_class::fn_004c2288()
 	((fn_004c2275_owner *)this)->body_004c2288();
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004c229e_owner
-{
-public:
-	fn_004c229e_owner * fn_004c229e(int a1);
-	int fn_004ce4ea(int);
-};
+#include "unsorted/fn_004c229e_owner.h"
 
 // FUNCTION: STARFLEETOP 0x004c229e
 fn_004c229e_owner * fn_004c229e_owner::fn_004c229e(int a1)

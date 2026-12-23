@@ -150,17 +150,17 @@ extern float g_00966abc;
 
 // HYPOTHESIS: the element draws itself as a quad; its point is at 0 and the floats at 0xc, 0x10, 0x14.
 // FUNCTION: STARFLEETOP 0x00500976
-void fn_005008f4_element::fn_00500976( tObject_00413ac3_arg *renderer, float x, float y, float z )
+void fn_005008f4_element::fn_00500976( tObject_00413ac3_arg *renderer, tPoint3 pos )
 {
 	tMatrix a;
 	fn_00500b46( &a, *(tPoint3 *)&m00[0], g_0092f61c * *(float *)&m00[16] + *(float *)&m00[12] );
 	tMatrix b;
 	b.mIdentity();
-	b.mTranslate( x, y, z );
+	b.mTranslate( pos.x, pos.y, pos.z );
 	b.mMult( a );
 	renderer->vfunction57( &b );
-	float f = *(float *)&m00[20] * 0.1f;
 	float f2 = *(float *)&m00[20] * 0.1f;
+	float f = *(float *)&m00[20] * 0.1f;
 	renderer->vfunction76( 1.0f, 1.0f, 1.0f );
 	renderer->vfunction67( 7 );
 	renderer->vfunction73( g_00966ab0, g_00966ab4 );
