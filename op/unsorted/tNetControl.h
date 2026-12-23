@@ -141,6 +141,10 @@ public:
 	void fn_004327a7( const char *name, const tString &a, const tString &b, const tString &c, const tString &d );
 	void fn_0043289d();
 	int fn_00431e6e();	// HYPOTHESIS: returns the next connection event, 0 when none
+	// HYPOTHESIS: for a player who joined: rejects one whose address is in the list at field_8CF0,
+	// then sends it every other player's information. The symbol table calls this
+	// tNetMsg::~tNetMsg, from the message's vtable.
+	void fn_00433685( int aPlayer );
 	void fn_00433c46();
 	void fn_00433c7e( int a, int b );	// HYPOTHESIS: argument types unknown
 	// HYPOTHESIS: vtable slot 5, declared plain until slots 1..4 are known; keeps the larger value.

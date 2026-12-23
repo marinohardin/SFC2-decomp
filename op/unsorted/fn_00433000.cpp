@@ -1,6 +1,80 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00433000.cpp
 // Functions: 0x0043301a to 0x00433685, 9 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <string.h>
+#include "unsorted/tNetControl.h"
+#include "unsorted/c_0043127f_node.h"
+#include "unsorted/tNetMsg_kPlayerInfo.h"
+#include "unsorted/tNetMsg_kRejectPlayer.h"
+
+extern int g_008f5b84;	// HYPOTHESIS: the local player's id
+
+// MATCH-ONLY: the library vector of pointers that field_8CF0 stands for (its destructor is the
+// folded 0x00571a7a); its size, begin and end are used.
+inline std::vector< void * > &fn_00433685_addresses( fn_005717f7_vector &v )
+{
+	return *(std::vector< void * > *)&v;
+}
+
+// HYPOTHESIS: 0x32 and 0x2f are the commands kRejectPlayer and kPlayerInfo. field_95 starts with
+// the four bytes compared with each entry of field_8CF0.
+// FUNCTION: STARFLEETOP 0x00433685
+void tNetControl::fn_00433685( int aPlayer )
+{
+	if( !fn_004317c3() )
+		return;
+
+	c_0043127f_node *player = fn_004314f5( aPlayer );
+	if( !player )
+	{
+		fn_0043127f();
+		player = fn_004314f5( aPlayer );
+		if( !player )
+			return;
+	}
+
+	if( fn_00433685_addresses( field_8CF0 ).size() )
+	{
+		for( std::vector< void * >::iterator it = fn_00433685_addresses( field_8CF0 ).begin();
+			it != fn_00433685_addresses( field_8CF0 ).end(); it++ )
+		{
+			void *address = *it;
+			if( memcmp( address, player->field_95, 4 ) == 0 )
+			{
+				tNetMsg_kRejectPlayer msg;
+				if( fn_004326a4() != 2 && fn_004326a4() != 1 )
+					msg.fField4 = "GameConnections";
+				else
+					msg.fField4 = "GameBrowser";
+				mQueueMsg( &msg, 0x32, aPlayer, -1, -1.0 );
+			}
+		}
+	}
+
+	if( aPlayer != g_008f5b84 && player->field_94 )
+	{
+		for( c_0043127f_node *node = (c_0043127f_node *)field_8CB8; node; node = node->next )
+		{
+			if( node->field_68 != aPlayer )
+			{
+				tNetMsg_kPlayerInfo msg;
+				msg.fField4 = node->field_68;
+				msg.fField8 = node->field_70;
+				msg.fFieldC = node->field_74;
+				msg.fField10 = node->field_7C;
+				msg.fField1C = node->field_6C;
+				msg.fField14 = node->field_80;
+				msg.fField18 = node->field_84;
+				msg.fField20 = node->field_90;
+				msg.fField24 = node->field_9C;
+				msg.fField28 = node->field_A0;
+				msg.fField2C = node->field_A4;
+				msg.fField30 = node->field_6E;
+				msg.fField34 = 0;
+				mQueueMsg( &msg, 0x2f, aPlayer, -1, -1.0 );
+			}
+		}
+	}
+}

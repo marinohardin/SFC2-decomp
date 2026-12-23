@@ -160,30 +160,8 @@ public:
 	int field_58;
 };
 
-// HYPOTHESIS: the 0xa8-byte list node built by 0x0043127f and kept at field_8CB8.
-class c_0043127f_node
-{
-public:
-	c_0043127f_node();	// 0x004314c2
-	c_0043127f_node *next;
-	char field_4[ 0x68 - 0x4 ];
-	int field_68;
-	unsigned char field_6C;
-	unsigned char field_6D;
-	unsigned char field_6E;
-	int field_70;
-	int field_74;
-	int field_78;
-	int field_7C;
-	int field_80;
-	int field_84;
-	double field_88;
-	int field_90;
-	unsigned char field_94;
-	char field_95[ 7 ];
-	int field_9C;
-	unsigned char field_A0[ 0xa8 - 0xa0 ];
-};
+// The list node built by 0x0043127f and kept at field_8CB8.
+#include "unsorted/c_0043127f_node.h"
 
 
 
