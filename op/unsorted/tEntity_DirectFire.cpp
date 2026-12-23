@@ -1,5 +1,7 @@
 #include "unsorted/tEntity_Weapons.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tShieldGroup.h"
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/fn_0069B000.h"
@@ -78,6 +80,57 @@ tPoint3 fn_0041cc0a(tShipSystems *aSystems, tEntity *aTarget, int param_3)
 
 extern double g_0090bef0;
 extern tEntityMgr g_008e1060;
+
+int fn_00454339(unsigned int);
+// HYPOTHESIS: returns the point changed by the amount; 0x0041cd78 passes 0.5.
+tPoint3 fn_0041cbb6(const tPoint3 &aPoint, float aAmount);
+
+// HYPOTHESIS: chooses the point of the target the shot hits: with the shield facing the shooter up,
+// a point on the target's radius, up to 400 angle units either side of the shooter's direction;
+// otherwise a point 0x0041cc0a picks on the ship. The original pushes the angle unextended, so
+// 0x00454339 and 0x0041cc0a likely take a tAngle where they are declared with an int.
+// FUNCTION: STARFLEETOP 0x0041cd78
+void tEntity_DirectFire::fn_0041cd78()
+{
+	// MATCH-ONLY: the casts of +0x1f8; tEntity_Weapon.h does not yet declare the point there.
+	field_0x256 = true;
+	tEntity *shooter = (tEntity *)g_008e1060.fn_0042496f(field_0x1c4);
+	tEntity *target = (tEntity *)g_008e1060.fn_004249d3(fTargetID);
+	field_0x258 = g_008e1060.fn_004245e1(target, shooter);
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_004249c0(target);
+	if (ship)
+	{
+		tObject_00416d41_ad4 *systems = ship->field_ad4;
+		tShieldGroup *shields = (tShieldGroup *)systems->vfunction93();
+		if (shields)
+		{
+			int facing = fn_00454339(field_0x258);
+			int index = 0;
+			while (facing)
+			{
+				facing >>= 1;
+				index++;
+			}
+			if (shields->vfunction98(index - 1) > 0)
+			{
+				field_0x249 = true;
+				field_0x258 = g_0090be9c->fn_004105b4() * 800.0f - 400.0f + field_0x258;
+				*(tPoint3 *)field_0x1f8 = tPoint3(Cosine(field_0x258), 0.0f, Sine(field_0x258));
+				*(tPoint3 *)field_0x1f8 = *(tPoint3 *)field_0x1f8 * ship->vfunction14();
+			}
+			else
+			{
+				*(tPoint3 *)field_0x1f8 = fn_0041cc0a((tShipSystems *)systems, shooter, field_0x258);
+				*(tPoint3 *)field_0x1f8 = fn_0041cbb6(*(tPoint3 *)field_0x1f8, 0.5f);
+			}
+		}
+		else
+		{
+			*(tPoint3 *)field_0x1f8 = fn_0041cc0a((tShipSystems *)systems, shooter, field_0x258);
+			*(tPoint3 *)field_0x1f8 = fn_0041cbb6(*(tPoint3 *)field_0x1f8, 0.5f);
+		}
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0041d280
 int tEntity_DirectFire::vfunction21()

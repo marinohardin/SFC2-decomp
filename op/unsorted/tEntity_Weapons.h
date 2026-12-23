@@ -67,9 +67,21 @@ public:
 	// Overrides tEntity's slot 21 (0x0041d2ab).
 	virtual void vfunction22(unsigned aIndex, void *aRecord);
 
+	// HYPOTHESIS: chooses the point of the target (+0x1f8) the shot hits. The symbol table names no
+	// class for it; it writes this class's members up to +0x258.
+	void fn_0041cd78();
+
 	// Streamed as "fHitShip" by 0x0041cb67.
 	unsigned char field_0x248;
-	char field_0x249[0x268 - 0x249];
+	// HYPOTHESIS: a flag; 0x0041cd78 sets it when the shield facing the shot is up.
+	bool field_0x249;
+	char field_0x24a[0x256 - 0x24a];
+	// HYPOTHESIS: a flag 0x0041cd78 sets first.
+	bool field_0x256;
+	char field_0x257;
+	// HYPOTHESIS: the angle from the target to the firing entity (0x0041cd78).
+	tAngle field_0x258;
+	char field_0x25a[0x268 - 0x25a];
 };
 
 typedef char tEntity_DirectFire_size_is_0x268[ sizeof( tEntity_DirectFire ) == 0x268 ? 1 : -1 ];
