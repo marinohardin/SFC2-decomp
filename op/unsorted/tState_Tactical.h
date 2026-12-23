@@ -523,9 +523,11 @@ public:
 	// HYPOTHESIS: two floats, known only from slot 2 (0x004af35b), which stores both.
 	float field_1d0;
 	float field_1d4;
-	// HYPOTHESIS: four ints, known only from slot 1 (0x004af2f0), which resets them.
-	int field_1d8;
-	int field_1dc;
+	// HYPOTHESIS: the entity the camera follows and its target: tCamera_TopDownAutoZoom's slot 2
+	// (0x004ae097) reads the position of both and the target's id and radius.
+	tEntity *field_1d8;
+	tEntity *field_1dc;
+	// HYPOTHESIS: two ints, known only from slot 1 (0x004af2f0), which resets them.
 	int field_1e0;
 	int field_1e4;
 	// HYPOTHESIS: a 4-byte value of unknown type: slot 14 (0x004af347) stores its argument here.
