@@ -17,6 +17,7 @@ public:
 };
 
 class tObject_00525081;
+class tEntityShip;
 
 class tAIOfficer
 {
@@ -54,6 +55,9 @@ public:
 	// each officer it keeps. The function lies far from the officers, so it may belong to a
 	// base not yet recovered.
 	void fn_005c7fc6(float aValue);
+	// HYPOTHESIS: a member of the base, as it directly follows the base's functions; the HET
+	// officer's 0x00517f6e calls it on itself with a ship, a target and a float to fill in.
+	float fn_0051a0b1(int param_1, float aDistance, float param_3, tEntityShip *aShip, tEntityShip *aTarget, float *param_6);
 
 	int fShipID;                    // +0x04
 	bool fField08;                  // +0x08, HYPOTHESIS: a flag; the constructor sets it

@@ -1,7 +1,23 @@
 #include "unsorted/tAIAdmiral.h"
 #include "unsorted/tObject_0090be60.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/tAICaptain.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tObject_0051c280_arg.h"
+#include "unsorted/tObject_0051c81f_result.h"
+#include "unsorted/tCommandAttackTillDead.h"
+#include "unsorted/tCommandCombatStyleCapture.h"
+#include "unsorted/tCommandCombatStyleKill.h"
+#include "unsorted/tCommandHelmDefendEntity.h"
+#include "unsorted/tCommandTacticOverrun.h"
+#include <algorithm>
+#include <functional>
+#include <list>
 
+int __fastcall fn_004b94dc(void *self);
+extern float g_00795620;
 extern tEntityMgr g_008e1060;
 extern tEntity *g_008e1090[];
 
@@ -37,6 +53,52 @@ int tAIAdmiral::fn_0051bfce(int aTeam)
 	return field_c4[aTeam];
 }
 
+// HYPOTHESIS: the order the records are sorted in, highest score first.
+inline bool operator>(const fn_0051bfdc_Record &a, const fn_0051bfdc_Record &b)
+{
+	return a.field_19c > b.field_19c;
+}
+
+// HYPOTHESIS: picks one of the best records at random. Each record within a fixed distance of the
+// best score is weighted by the square of its lead over that limit.
+// FUNCTION: STARFLEETOP 0x0051bfdc
+void tAIAdmiral::fn_0051bfdc()
+{
+	if (m_pb0 && m_pb0->size())
+	{
+		field_b4 = -1;
+		std::vector<fn_0051bfdc_Record> records;
+		records.assign(m_pb0->begin(), m_pb0->end());
+		std::sort(records.begin(), records.end(), std::greater<fn_0051bfdc_Record>());
+
+		float limit = records[0].field_19c - 100.0f;
+		int total = 0;
+		unsigned int i;
+		for (i = 0; i < records.size(); i++)
+		{
+			if (records[i].field_19c >= limit)
+			{
+				int lead = (int)(records[i].field_19c - limit);
+				records[i].field_19c = lead * lead;
+				total += records[i].field_19c;
+			}
+		}
+
+		fn_0090be9c_type *source = g_0090be9c;
+		int pick = (int)((double)source->vfunction7() * total / (double)source->field_20);
+		for (i = 0; i < records.size(); i++)
+		{
+			if (pick <= records[i].field_19c)
+			{
+				field_b4 = i;
+				break;
+			}
+			pick -= records[i].field_19c;
+		}
+		fn_0051c18a();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0051c1f3
 void tAIAdmiral::fn_0051c1f3(long aID)
 {
@@ -48,6 +110,110 @@ tEntity *tAIAdmiral::fn_0051c257(long aID)
 {
 	tEntity *entity = (aID < 0 || aID >= 0x4000) ? 0 : g_008e1090[aID];
 	return (entity != 0 && (entity->fClassification & 0x1000)) ? entity : 0;
+}
+
+// HYPOTHESIS: an inline accessor of the entity's team with no address of its own, seen only inlined
+// in 0x0051c2a0, which reads the team's value again for each test there.
+inline tID fn_0051c2a0_inline(const tEntity *aEntity)
+{
+	return aEntity->fTeam;
+}
+
+// HYPOTHESIS: answers the requests the captains queued with 0x0051c280. Kind 0 asks for orders: the
+// ship gets a target to attack, or without one defends a player's ship when the team is the
+// player's. Kind 1 reports an enemy to overrun. An answered request leaves the list; one whose
+// captain is busy stays for the next call.
+// FUNCTION: STARFLEETOP 0x0051c2a0
+void tAIAdmiral::fn_0051c2a0()
+{
+	// HYPOTHESIS: the list at +0xb8 holds the requests by value.
+	std::list<tObject_0051c280_arg> &requests = *(std::list<tObject_0051c280_arg> *)&m_listb8;
+	std::list<tObject_0051c280_arg>::iterator it = requests.begin();
+	while (it != requests.end())
+	{
+		bool answered = false;
+		tAICaptain *captain = (tAICaptain *)fn_0051c257((*it).field_0x8);
+		if (!captain || captain->fn_0051f0d0() != 1)
+		{
+			switch ((*it).field_0x0)
+			{
+			case 0:
+			{
+				tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(fn_004b94dc(captain));
+				if (!ship)
+					return;
+				tObject_0051c81f_result target = fn_0051c81f((*it).field_0x8, 0, 0, ship->field_870 == 0x16);
+				if (target.field_0x0 != -1)
+				{
+					if (field_c4[target.field_0x4] == 3)
+					{
+						tCommandCombatStyleKill command(target.field_0x8);
+						fn_0051c5d1((*it).field_0x4, &command);
+					}
+					else if (field_c4[target.field_0x4] == 2)
+					{
+						tCommandCombatStyleCapture command(target.field_0x8);
+						fn_0051c5d1((*it).field_0x4, &command);
+					}
+					if (target.field_0xc)
+					{
+						tCommandAttackTillDead command(target.field_0x0, target.field_0x8);
+						fn_0051c5d1((*it).field_0x4, &command);
+					}
+					else
+					{
+						tCommandTacticOverrun command(target.field_0x0, target.field_0x8);
+						fn_0051c5d1((*it).field_0x4, &command);
+					}
+					answered = true;
+				}
+				else if (field_88 == gObject_0092deb4->vfunction33() &&
+					!((tEntityShip *)g_008e1060.fn_0042496f((*it).field_0x4))->fn_00419c87())
+				{
+					int shipID = gObject_0092deb4->vfunction13(0);
+					if (shipID == (*it).field_0x4)
+					{
+						if ((unsigned int)gObject_0092deb4->vfunction9() <= 1)
+							break;
+						shipID = gObject_0092deb4->vfunction13(1);
+					}
+					// HYPOTHESIS: the original passes the last argument as a float too; the
+					// constructor's declaration has an int there.
+					tCommandHelmDefendEntity command(1, shipID, g_00795620, g_00795620);
+					fn_0051c5d1((*it).field_0x4, &command);
+					answered = true;
+				}
+				break;
+			}
+			case 1:
+			{
+				tEntity *enemy = g_008e1060.mFindID((*it).field_0xc);
+				if (enemy)
+				{
+					if (field_c4[fn_0051c2a0_inline(enemy)] == 3)
+					{
+						tCommandCombatStyleKill command((*it).field_0x10);
+						fn_0051c5d1((*it).field_0x4, &command);
+					}
+					else if (field_c4[fn_0051c2a0_inline(enemy)] == 2)
+					{
+						tCommandCombatStyleCapture command((*it).field_0x10);
+						fn_0051c5d1((*it).field_0x4, &command);
+					}
+					tCommandTacticOverrun command((*it).field_0xc, (*it).field_0x10);
+					command.field_d = 1;
+					fn_0051c5d1((*it).field_0x4, &command);
+					answered = true;
+				}
+				break;
+			}
+			}
+		}
+		if (answered)
+			it = requests.erase(it);
+		else
+			++it;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0051c5b6

@@ -3,7 +3,7 @@
 
 #include "unsorted/tListBox_Base.h"
 #include "unsorted/tListBox_News.h"
-
+#include "unsorted/c_004bdd0d_Object.h"
 #include <memory>
 #include <string>
 
@@ -113,7 +113,6 @@ tListBox_News_Session *fn_004bd7ce( void )
 	return new tListBox_News_Session;
 }
 
-#include "unsorted/c_004bdd0d_Object.h"
 
 
 
@@ -123,24 +122,25 @@ tListBox_News_Session *fn_004bd7ce( void )
 
 
 
-// HYPOTHESIS: a class of no known name holding a string and 500 entries; its constructor
-// at 0x004bd805 is the only evidence so far.
-class c_004bd805_Object
-{
-public:
-	c_004bd805_Object();
-	~c_004bd805_Object();
-	void fn_004bdd67();
-	void fn_004bd8d4( tString *text, int value );
-	bool fn_004bda12();
 
-	tString field_0;
-	c_004bd805_Entry field_28[ 500 ];
-	int field_5618;
-	int field_561c;
-	int field_5620;
-	bool field_5624;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004bd805
 c_004bd805_Object::c_004bd805_Object()

@@ -3,15 +3,15 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tValueBase.h"
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00456213_owner
-{
-public:
-	char fn_00456213();
+#include "unsorted/fn_00456213_owner.h"
+// fn_00456213_owner is in fn_00456213_owner.h; empty lines keep the line numbers.
 
-	char	pad00[0x90];
-	char	m_90;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00456213
 char fn_00456213_owner::fn_00456213()

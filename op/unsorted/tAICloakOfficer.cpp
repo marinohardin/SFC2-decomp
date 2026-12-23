@@ -28,3 +28,64 @@ void tAICloakOfficer::fn_00514bd7(char param_1)
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00514c16
+void tAICloakOfficer::vfunction2(int *param_1, int param_2)
+{
+	bool flag;
+	tEntityShip *ship = (tEntityShip *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(fShipID);
+	if (!ship || param_2 == -1)
+		return;
+	if (!((tEntityMgr *)&gObject_008e1060)->fn_0042496f(param_2))
+		return;
+	tCloakSystem *cloak = ship->field_ad4->vfunction95();
+	if (!cloak)
+		return;
+
+	// MATCH-ONLY: the members at +0x14 to +0x2c, read by offset. The object is 0x70 bytes, but
+	// declaring them lowers the partial score of tAICaptain's constructor (see the class).
+	// HYPOTHESIS: the names of the locals; the function called on the ship is not known to be a speed.
+	int speed = (int)ship->fn_00410168();
+	if (!*(bool *)((char *)this + 0x14) && speed > 400)
+		return;
+	if (fField08 && speed <= 400)
+	{
+		int state = cloak->vfunction102(&flag);
+		if (state >= 1 && state <= 6)
+			*(bool *)((char *)this + 0x14) = true;
+		else
+			*(bool *)((char *)this + 0x14) = false;
+
+		*(float *)((char *)this + 0x1c) = ship->field_ad4->vfunction1();
+		float used = (*(tObject_005237dc **)((char *)this + 0x2c))->fn_00523967();
+		if (!*(bool *)((char *)this + 0x14))
+			used += *(float *)((char *)this + 0x20);
+		bool wanted = fn_00514d8e();
+		float spare = *(float *)((char *)this + 0x1c) - used - *(float *)((char *)this + 0x24);
+		if (wanted && spare > 0.0f)
+		{
+			if (!*(bool *)((char *)this + 0x14))
+			{
+				*(bool *)((char *)this + 0x14) = true;
+				cloak->vfunction62();
+			}
+			float limit = spare / ship->vfunction55();
+			if (limit > 31.0f)
+				limit = 31.0f;
+			else if (limit < 1.0f)
+				limit = 0.0f;
+			(*(tAIHelmOfficer **)((char *)this + 0x28))->fn_0051696c(limit);
+		}
+		else if (*(bool *)((char *)this + 0x14) == true)
+		{
+			*(bool *)((char *)this + 0x14) = false;
+			cloak->vfunction63();
+			(*(tAIHelmOfficer **)((char *)this + 0x28))->fn_0051696c(31.0f);
+		}
+	}
+	else if (*(bool *)((char *)this + 0x14))
+	{
+		*(bool *)((char *)this + 0x14) = false;
+		cloak->vfunction63();
+	}
+}

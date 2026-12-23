@@ -6,7 +6,10 @@
 #include "unsorted/tApp3dBase.h"
 
 extern long g_00934068;
+extern tPoint2 g_009340b8[4];	// HYPOTHESIS: the texture corners of the four frames (0x20 bytes, up to g_009340d8)
 extern bool g_009340d8;
+
+float fn_004baeb1(float x);
 
 // FUNCTION: STARFLEETOP 0x004f242a
 tFx_ESGLance::tFx_ESGLance()
@@ -29,6 +32,70 @@ float tFx_ESGLance::fn_004f24df(float a)
 	}
 	float t = field_38 * 6.0606060606060606;
 	return t * t * t * a;
+}
+
+// FUNCTION: STARFLEETOP 0x004f250b
+void tFx_ESGLance::fn_004f250b(tView3D *view)
+{
+	tPoint3 dir = field_2c - field_20;
+	float length = dir.mLength();
+	float reach = fn_004f24df(length);
+	if (length != 0.0f)
+	{
+		dir *= 1.0f / length;
+		static tPoint3 up(0.0f, 0.0f, 1.0f);
+		tPoint3 side = up % dir;
+
+		tMatrix matrix;
+		tMtx4x4 &m = matrix.mGetMtx4x4();
+		m[0][0] = dir.x;	m[0][1] = side.x;	m[0][2] = up.x;	m[0][3] = field_20.x;
+		m[1][0] = dir.y;	m[1][1] = side.y;	m[1][2] = up.y;	m[1][3] = field_20.y;
+		m[2][0] = dir.z;	m[2][1] = side.z;	m[2][2] = up.z;	m[2][3] = field_20.z;
+		m[3][0] = 0.0f;	m[3][1] = 0.0f;	m[3][2] = 0.0f;	m[3][3] = 1.0f;
+		view->mSetModelMtx(matrix);
+
+		if (view->mGetCaps() & 0x20)
+		{
+			view->mPrimitiveTexID(g_00934068);
+		}
+		else
+		{
+			view->mPrimitiveTexID(0);
+		}
+		if (view->mBeginPrimitive((ePrimitiveType)7))
+		{
+			float du = fn_004baeb1(64.0f);
+			float dv = fn_004baeb1(255.0f);
+			float u = g_009340b8[field_3c].u;
+			float v = g_009340b8[field_3c].v;
+
+			view->mVtxColor(1.0f, 1.0f, 1.0f);
+			view->mVtxTexCoord(u, v);
+			view->mVtxCoord(0.0f, 1.0f, 0.0f);
+			float u2 = u + du;
+			view->mVtxTexCoord(u2, v);
+			view->mVtxCoord(0.0f, -1.0f, 0.0f);
+			view->mVtxColor(1.0f, 1.0f, 1.0f);
+			float v2 = v + dv;
+			view->mVtxTexCoord(u2, v2);
+			view->mVtxCoord(reach, -1.0f, 0.0f);
+			view->mVtxTexCoord(u, v2);
+			view->mVtxCoord(reach, 1.0f, 0.0f);
+
+			view->mVtxColor(1.0f, 1.0f, 1.0f);
+			view->mVtxTexCoord(u, v);
+			view->mVtxCoord(0.0f, 0.0f, 1.0f);
+			view->mVtxTexCoord(u2, v);
+			view->mVtxCoord(0.0f, 0.0f, -1.0f);
+			view->mVtxColor(1.0f, 1.0f, 1.0f);
+			view->mVtxTexCoord(u2, v2);
+			view->mVtxCoord(reach, 0.0f, -1.0f);
+			view->mVtxTexCoord(u, v2);
+			view->mVtxCoord(reach, 0.0f, 1.0f);
+			view->mEndPrimitive();
+			fn_004f248a();
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004f28e3

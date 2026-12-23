@@ -92,7 +92,9 @@ class tAITransportOfficer : public tAIOfficer
 public:
 	tAITransportOfficer(int aShipID);
 	virtual bool vfunction3();
-	// HYPOTHESIS: the types follow the constructor's stores; no use of them is known.
+	// HYPOTHESIS: a member of this class, whose functions it follows; 0x00518231 calls it on itself with the target's ID.
+	void fn_0051bccb(int aTargetID);
+	// HYPOTHESIS: the types follow the constructor's stores and the tests in 0x00518231.
 	float field_0x14; int field_0x18; bool field_0x1c; bool field_0x1d; float field_0x20;
 };
 #include "tAIShieldReinforcementOfficer.h"
@@ -114,6 +116,7 @@ class tAIECMOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
 public:
 	tAIECMOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x005156d8
 	// HYPOTHESIS: slot 3 (0x0051536e): whether the ship has the system at slot 84 (0x150) of
 	// its object at 0xad4.
 	virtual bool vfunction3();
@@ -126,14 +129,16 @@ public:
 	float field_0x20;                       // +0x20
 	unsigned char field_0x24;               // +0x24 HYPOTHESIS: a step counter (0x005158f0)
 	unsigned char field_0x25;               // +0x25 HYPOTHESIS: the number of steps
-	char field_0x26[0x6];                   // +0x26
-	// HYPOTHESIS: the steps; 0x005158f0 copies the first two floats, the third word is unread.
-	struct { float field_0x0; float field_0x4; int field_0x8; } field_0x2c[3];  // +0x2c
+	// HYPOTHESIS: the steps, as 0x005156d8 fills them: the power up to and with the step, its own power, its priority.
+	struct { int field_0x0; float field_0x4; float field_0x8; } field_0x28[3];  // +0x28
+	bool field_0x4c;                        // +0x4c HYPOTHESIS: the step limit is the full 6
+	unsigned short field_0x4e;              // +0x4e HYPOTHESIS: a count taken from that limit
 };
 class tAIECCMOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
 public:
 	tAIECCMOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x00515397
 	virtual void vfunction2(); // 0x005155bf: overrides tEnergyRequest's slot 2.
 	virtual float vfunction3_for_tExtraEnergyRequest();
 };
@@ -143,6 +148,7 @@ public:
 	tAITractorOfficer(int aShipID);
 	virtual void vfunction6();
 	virtual void vfunction7();
+	virtual void vfunction2(); // 0x0051bb69: overrides tEnergyRequest's slot 2.
 	virtual bool fn_005240fa(float amount);
 	virtual float vfunction6_for_tExtraEnergyRequest();
 };
@@ -150,6 +156,7 @@ class tAIRepairOfficer : public tAIOfficer
 {
 public:
 	tAIRepairOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x0051a3fa
 	virtual bool vfunction3();
 };
 class tAISeekingWeaponDefenseOfficer : public tAIOfficer, public tExtraEnergyRequest
@@ -163,35 +170,50 @@ class tAIHitAndRunOfficer : public tAITransportOfficer, public tExtraEnergyReque
 {
 public:
 	tAIHitAndRunOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x00518231
 	virtual bool fn_005240fa(float amount);
+	virtual void vfunction2(); // 0x0051842c: overrides tEnergyRequest's slot 2.
 	virtual float vfunction3_for_tExtraEnergyRequest();
-	// HYPOTHESIS: the types are those 0x005183e6 and 0x0051840c read; the gaps are not known.
+	// HYPOTHESIS: the types are those 0x00518231,0x005183e6 and 0x0051840c use.
 	float field_0x2c;                       // +0x2c
-	char field_0x30[0x4];                   // +0x30
-	unsigned char field_0x34;               // +0x34
+	float field_0x30;                       // +0x30
+	unsigned char field_0x34;               // +0x34 HYPOTHESIS: the transporters to use
 	unsigned char field_0x35;               // +0x35
-	char field_0x36[0x6];                   // +0x36
+	int field_0x38;                         // +0x38 HYPOTHESIS: the target's ID
 };
 class tAITBombOfficer : public tAITransportOfficer, public tExtraEnergyRequest
 {
 public:
 	tAITBombOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x0051b230
 	// HYPOTHESIS: slot 5 keeps the formation, as the base slot's argument (0x0051b226).
 	virtual void vfunction5(tObject_00525081 *param_1);
-	char field_0x2c[0x1c];                  // +0x2c
+	virtual void vfunction2(); // 0x0051b5cc: overrides tEnergyRequest's slot 2.
+	// HYPOTHESIS: the members' meanings; 0x0051b5cc reads a float, the target's ID and a point.
+	float field_0x2c;                       // +0x2c
+	float field_0x30;                       // +0x30
+	float field_0x34;                       // +0x34 HYPOTHESIS: the number of bombs to send
+	int field_0x38;                         // +0x38
+	tPoint3 field_0x3c;                     // +0x3c
 	tObject_00525081 *field_0x48;           // +0x48
 };
 class tAIHETOfficer : public tAIOfficer
 {
 public:
 	tAIHETOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x00517f6e
 	// HYPOTHESIS: whether the officer takes over; 0x0051e613 then skips the selector search.
 	bool fn_0051819f();
+	// The members are not declared yet, as tAICloakOfficer's: declaring them lowers tAICaptain's
+	// constructor's partial score (10.02% to 9.98%). As 0x00517f6e uses them: +0x14 and +0x18
+	// float, +0x1c bool (HYPOTHESIS: the officer takes over), +0x20 float; the object is 0x24
+	// bytes.
 };
 class tAICloakOfficer : public tAIOfficer
 {
 public:
 	tAICloakOfficer(int aShipID, tAIHelmOfficer *aHelm, tObject_005237dc *aPower);
+	virtual void vfunction2(int *param_1, int param_2); // 0x00514c16
 	// HYPOTHESIS: slot 3 (0x00514ba4): whether the ship has a cloak (slot 95, 0x17c, of its
 	// object at 0xad4) and the flag at 0x24 of the object at 0x0090b734 is clear.
 	virtual bool vfunction3();
@@ -199,22 +221,34 @@ public:
 	// else off (slot 62, 0xf8).
 	void fn_00514bd7(char param_1);
 	void fn_00514bea(int aValue); // HYPOTHESIS: takes one value; tAICaptain's 0x0051f16e forwards its argument.
+	bool fn_00514d8e(); // HYPOTHESIS: whether to cloak; 0x00514c16 tests its result.
+	// The members are not declared yet: declaring them lowers tAICaptain's constructor's partial
+	// score (10.02% to 9.98%), so tAICloakOfficer.cpp reads them by offset. As 0x00514c16 uses
+	// them: +0x14 bool (HYPOTHESIS: the cloak is on), +0x1c, +0x20 and +0x24 float, +0x28
+	// tAIHelmOfficer *, +0x2c tObject_005237dc *; the object is 0x70 bytes.
 };
 class tAIFighterOfficer : public tAIOfficer
 {
 public:
 	tAIFighterOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x00515a29
+	// The members are not declared yet, as tAICloakOfficer's: declaring them lowers tAICaptain's
+	// constructor's partial score (10.02% to 9.98%). As 0x00515a29 uses them: +0x14 bool[4]
+	// (HYPOTHESIS: one flag for each of the bay's four entries, set once it has its order),
+	// +0x18 bool (HYPOTHESIS: the four flags have been cleared); the object is 0x1c bytes.
 };
 class tAIPlanetKillerOfficer : public tAIOfficer
 {
 public:
 	tAIPlanetKillerOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x0051a1ed
 	virtual bool vfunction3(); // 0x0051a361
 };
 class tAIShuttleOfficer : public tAIOfficer
 {
 public:
 	tAIShuttleOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x0051ae87
 	virtual bool vfunction3(); // 0x0051b152
 };
 // HYPOTHESIS: layout unknown beyond the constructor; filled from the disassembly. The four arguments: a float kept at 0x3a30 and given to every officer, a value passed on to 0x0054814e, one the constructor does not use, and the ship ID.

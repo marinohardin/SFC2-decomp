@@ -75,13 +75,15 @@ void tFx_Drone::vfunction16(void *a)
 	view->mPrimitiveTexID(g_0092f5fc);
 	view->mBeginPrimitive((ePrimitiveType)7);
 	float width = g_009339ac;
-	for (int i = 0; i < 63; ++i)
+	int j;
+	for (int i = 0; i < 63; i = j)
 	{
 		float start = i * field_40 / 64.0f;
-		float end = (i + 1) * field_40 / 64.0f;
 		int pos = (field_348 + i) & 63;
 		int next = (pos + 1) & 63;
-		float w = i + 1 < 54 ? g_009339ac : (1.001f - (i - 53) * 0.1f) * g_009339ac;
+		j = i + 1;
+		float end = j * field_40 / 64.0f;
+		float w = j < 54 ? g_009339ac : (1.001f - (i - 53) * 0.1f) * g_009339ac;
 		if (fn_004f0044(view, field_48[pos], field_48[next], width, w, start, end, field_44) == 1)
 			width = w;
 	}

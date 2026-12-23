@@ -9,12 +9,25 @@
 #include "unsorted/fn_005717f7_vector.h"
 
 class tObject_00423831_entity;
+class tShipCommand;
+struct tObject_0051c81f_result;
 
 // HYPOTHESIS: the object at +0x114 is of a class the symbol table does not name; only 0x005257b2 is known.
 class fn_005257b2_Object
 {
 public:
 	void fn_005257b2();
+};
+
+// HYPOTHESIS: a 0x1a0-byte record of the vectors 0x00522e86 walks: up to 50 pairs of IDs, their
+// count at +0x190, and the score 0x0051bfdc sorts and draws by.
+struct fn_0051bfdc_Record
+{
+	int field_0[100];
+	int field_190;
+	int field_194;
+	int field_198;
+	float field_19c;
 };
 
 // 0x118 bytes (RTTI's estimate, 280). fn_00522a09 creates one for a team with the team's ID,
@@ -32,9 +45,15 @@ public:
 	// when its classification has bit 0x1000.
 	tEntity *fn_0051c257(long aID);
 	void fn_0051c1e1(void *pSlot);
+	// HYPOTHESIS: hands the command to the captain of the ship with the ID (0x0051c2a0).
+	char fn_0051c5d1(int aShipID, tShipCommand *aCommand);
 	void fn_0051c76f(int param_1, int param_2);
+	// HYPOTHESIS: chooses a target for the captain with the ID and returns it, its ID first.
+	tObject_0051c81f_result fn_0051c81f(int aID, int param_3, int param_4, bool param_5);
 	bool fn_0051bf99(int aTeam, int aValue);
 	int fn_0051bfce(int aTeam);
+	void fn_0051bfdc();
+	void fn_0051c18a();
 	void fn_0051c1f3(long aID);
 	void fn_0051c210(tObject_00423831_entity *aEntity);
 
@@ -43,7 +62,11 @@ public:
 	// HYPOTHESIS: member types from the destructor's calls (0x005d6a72, 0x00571a7a); offsets from its this+N.
 	fn_005d6a72_list m_list8c;
 	fn_005717f7_vector m_vector98;
-	char m_pad00a8[0xb8 - 0xa8];
+	char m_pad00a8[0xb0 - 0xa8];
+	// HYPOTHESIS: the team's vector of target records (0x0051bfdc), one of the pair at +0x1694 of
+	// the object at 0x0090bed4, and the index of the record picked from its sorted copy, -1 for none.
+	std::vector<fn_0051bfdc_Record> *m_pb0;
+	int field_b4;
 	fn_005d6a72_list m_listb8;
 	// HYPOTHESIS: one value for each team, indexed by team (0x0051bf99, 0x0051bfce); 20 fills the gap to m_p114.
 	int field_c4[20];

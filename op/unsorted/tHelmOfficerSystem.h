@@ -24,6 +24,9 @@ public:
 	void fn_0043c020();
 	// HYPOTHESIS: returns a float 0x0043bdb6 stores in field_d0.
 	float fn_0043c50f();
+	// HYPOTHESIS: both return a float; 0x00517f6e uses the first as a fraction up to 1.
+	float fn_0043c547();
+	float fn_0043beed();
 	// HYPOTHESIS: 0x0043bdb6 calls 0x0043c6d6 on this with no argument; the symbol table's name
 	// for the address (tNetMsg_kMoveInDirection's constructor or destructor) does not fit that.
 	void fn_0043c6d6();

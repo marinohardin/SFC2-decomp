@@ -185,7 +185,7 @@ class tObject_00416d41_ad4
 public:
 	// HYPOTHESIS: releases the object; the ship's destructor stores the result back in field_ad4.
 	virtual tObject_00416d41_ad4 *vfunction0();
-	virtual void vfunction1(); virtual void vfunction2();
+	virtual float vfunction1(); virtual void vfunction2();
 	virtual void vfunction3(); virtual void vfunction4(); virtual void vfunction5();
 	virtual void vfunction6(); virtual void vfunction7(); virtual void vfunction8();
 	virtual void vfunction9(); virtual void vfunction10(); virtual void vfunction11();
@@ -309,6 +309,8 @@ class fn_004288d1_Object
 public:
 	~fn_004288d1_Object();	// 0x00428888
 	void fn_004288d1();
+	// HYPOTHESIS: takes two entity IDs and returns a kind; 0x00517f6e tests it for 0, 1, 2, 8, 9.
+	int fn_00428bda(int aID, int aTargetID);
 };
 
 // HYPOTHESIS: members are placed by the constructor's stores and the offsets the class's

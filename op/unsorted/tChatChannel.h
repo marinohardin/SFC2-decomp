@@ -12,6 +12,9 @@ class tChatChannel : public nDataStore::tStreamable
 {
 public:
 	tChatChannel();
+	// MATCH-ONLY: probably the compiler's implicit copy constructor in the original; it is
+	// written out so that it can carry its address (0x0055d699).
+	tChatChannel( const tChatChannel& other );
 	tChatChannel( const std::string& param_1, const std::string& param_2 );
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );

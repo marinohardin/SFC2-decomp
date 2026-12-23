@@ -33,6 +33,7 @@ class tScrollBarButton : public tPushBtn
 public:
 	tScrollBarButton();
 	virtual void vfunction30();
+	virtual void vfunction37( tAsset *asset );	// 0x004c7f07
 	virtual void vfunction39();
 	virtual void vfunction43( tPoint pt );
 	virtual void vfunction44( tPoint pt );
