@@ -18890,7 +18890,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b1f80	function	tTexInfo::~tTexInfo	tTexInfo	??1tTexInfo@@UAE@XZ	claim		claim
 0x006b2010	function	tTexInfo::mSetPaletteEntries	tTexInfo	?mSetPaletteEntries@tTexInfo@@UAEEKKPBUtGLRgbQuad@@@Z	claim		claim
 0x006b20c0	function	tTexInfo::mSetSurfaceDesc	tTexInfo				sdk
-0x006b20d0	function	tTexInfo::mSetProperties	tTexInfo	?mSetProperties@tTexInfo@@IAEEHHPBUtGLRgbQuad@@@Z	add		sdk
+0x006b20d0	function	tTexInfo::mSetProperties	tTexInfo	?mSetProperties@tTexInfo@@IAEEHHPBUtGLRgbQuad@@@Z	claim		sdk
 0x006b2230	function	tSWView3D::mEnumTextureFormats	tSWView3D	?mEnumTextureFormats@tSWView3D@@UAEEP6AEABVtGLPixFmt@@PAX@Z1@Z	add		sdk
 0x006b2280	function	tSWView3D::mCreateTexture	tSWView3D				sdk
 0x006b23c0	function	tSWView3D::mLoadTexture	tSWView3D	?mLoadTexture@tSWView3D@@UAEEHAAVtGLSurface@@EK@Z	claim		claim
