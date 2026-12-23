@@ -18617,7 +18617,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a0390	function	tGLDC::mTextOut	tGLDC	?mTextOut@tGLDC@@UAEEHHPBGHH@Z	claim		claim
 0x006a03c0	function	tGLDC::mFillRect	tGLDC				sdk
 0x006a0410	function	tGLDC::mCopyBits	tGLDC				sdk
-0x006a0460	function	tTexMgrBmp::mNewBasicFile	tTexMgrBmp				sdk
+0x006a0460	function	tTexMgrBmp::mNewBasicFile	tTexMgrBmp	?vfunction1@tTexMgrBmp@@UAEPAVtBasicFile@@XZ	claim		sdk
 0x006a0490	function	tTexMgr::tTexMgr	tTexMgr	??0tTexMgr@@QAE@H@Z	add		sdk
 0x006a04d0	function	tTexMgr::~tTexMgr	tTexMgr	??1tTexMgr@@QAE@XZ	add		sdk
 0x006a0570	function	tTexMgr::mInit	tTexMgr	?mInit@tTexMgr@@QAEEPBD@Z	add		sdk
