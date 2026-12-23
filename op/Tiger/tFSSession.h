@@ -90,7 +90,11 @@ public:
 	// path passed by value and returns its result, like tVolIterParent::mNext.
 	tPath	mNext( tPath path );
 
-	int32u	f_00[10];
+	// HYPOTHESIS: the paths iterated at +0x00, then the session at +0x10 and the iterator's own
+	// cookie at +0x18, as the constructor builds them. The member names are not recovered.
+	tQueueList<tPath>	fPaths;		// +0x00
+	tSession			f_10;
+	tPathIterator		f_18;
 };
 
 // HYPOTHESIS: the slots before mGetSpecialDir (vtable +0x24) are not recovered; these three are

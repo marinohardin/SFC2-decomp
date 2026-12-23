@@ -1580,7 +1580,7 @@ tPathIterator twDir::mGetPathIterator( void )
 {
 	tPathIterParent	parent;
 
-	parent.f_00[5] = f_4c.fCookie;
+	parent.f_10.fCookie = f_4c.fCookie;
 	tFSCookiePart	*part = BindPart( tFSCookiePart );
 	part->fFSCookies.f_04++;
 	tPathIterator	iter = part->fFSCookies.fPathIterCookies.mMake( parent );
