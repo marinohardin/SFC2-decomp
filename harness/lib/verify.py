@@ -428,6 +428,22 @@ def _units_for(addresses, annotations, src_root, units_tsv=None):
     return out, missing, unplaced
 
 
+def source_unit_claims(annotations, src_root, units_tsv=None):
+    """{unit: {int address}} of every FUNCTION claim in the source, scored in this run or not, by
+    the unit that compiles it: --all scores only recorded functions, so a new claim has no result."""
+    out = {}
+    for a, anns in annotations.items():
+        for ann in anns:
+            if ann.kind != 'FUNCTION':
+                continue
+            try:
+                unit = source.claim_unit(ann, src_root, units_tsv)
+            except source.SourceError:
+                continue        # a header claim no unit compiles: _units_for reports it
+            out.setdefault(os.path.relpath(unit, src_root).replace(os.sep, '/'), set()).add(a)
+    return out
+
+
 def annotations_claimed(annotations):
     """The addresses a FUNCTION annotation claims, from source.scan_annotations."""
     return {a for a, anns in annotations.items() if any(x.kind == 'FUNCTION' for x in anns)}
@@ -755,7 +771,8 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
     report_shared_symbols(rep)
     if check_all:
         report_comdat_kinds(rep)
-        report_object_clashes(rep, table=table)
+        report_object_clashes(rep, table=table, unit_claims=source_unit_claims(
+            annotations, src_root, units_tsv))
         if exe is not None:
             report_exe_copies(rep, exe, index)
         else:
@@ -913,12 +930,13 @@ def unclaimed_inputs(results, table):
     return addrs, units
 
 
-def report_object_clashes(rep, baseline_path=None, table=None):
+def report_object_clashes(rep, baseline_path=None, table=None, unit_claims=None):
     """An ERROR line, and a failed run, for each build path an object holds, each claimed
     function that two objects define differently, and each original's symbol that an object
     defines in a unit that does not claim its address (harness/lib/objclash.py), unless the
     object baseline lists it; a WARN line for each baseline row that no longer occurs. `table` is
-    symtab.load_table's result (read when not given)."""
+    symtab.load_table's result (read when not given); `unit_claims` ({unit: {int address}}) is
+    every claim in the source (source_unit_claims), which counts beside the claims scored here."""
     keys = claimed_keys()
     claimed = {r['symbol'] for r in rep.results if r.get('symbol') and r['address'] in keys}
     baseline = objclash.load_baseline(baseline_path or OBJECT_BASELINE)
@@ -930,6 +948,8 @@ def report_object_clashes(rep, baseline_path=None, table=None):
             rep.failed = True
             table = {}
     addrs, units = unclaimed_inputs(rep.results, table)
+    for unit, claims_ in (unit_claims or {}).items():
+        units.setdefault(unit, set()).update(claims_)
     errors, stale = objclash.check(rep.objects, claimed, (paths.REPO,), baseline,
                                    symbol_addresses=addrs, unit_claims=units)
     for line in errors:
