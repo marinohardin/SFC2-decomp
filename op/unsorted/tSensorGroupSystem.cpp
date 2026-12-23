@@ -530,12 +530,12 @@ public:
     virtual int vfunction101(); // slot 100
 };
 
-// HYPOTHESIS: the object the owner's slot 79 returns; only its method at 0x0043c019 is known.
-class fn_owner_slot79_result
-{
-public:
-    char fn_0043c019();
-};
+// fn_owner_slot79_result, the object the owner's slot 79 returns, is declared in
+// tIndividualShipSystem.h.
+//
+//
+//
+//
 
 // FUNCTION: STARFLEETOP 0x0043e78a
 float tSensorGroupSystem::fn_0043e78a(int param_1)

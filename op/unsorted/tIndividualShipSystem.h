@@ -60,7 +60,15 @@ public:
     virtual bool vfunction4(); // slot 3
 };
 extern fn_00967af4_type* g_00967af4;
-class fn_owner_slot78_result; class fn_owner_slot79_result;
+class fn_owner_slot78_result;
+
+// HYPOTHESIS: the object the owner's slot 79 returns; only its method at 0x0043c019 is known.
+class fn_owner_slot79_result
+{
+public:
+    char fn_0043c019();
+};
+
 // HYPOTHESIS: the owning ship; vftable slot 43 answers a yes/no question and slot 107 returns
 // an object with an id at +0x1c.
 class fn_owner_type
