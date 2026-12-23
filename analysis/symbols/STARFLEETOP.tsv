@@ -16343,7 +16343,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006284c0	function	tZipInfoMgr::mFindEntry	tZipInfoMgr	?mFindEntry@tZipInfoMgr@@QBEPBVtZipEntry@1@PBD@Z	mangled		mangled
 0x00628540	function	fn_00628540		?fn_00628540@@YAHPBDPAPBD@Z	claim		none
 0x00628590	function	tBasicFileZipNamespace::tBasicFileZip::scalar_deleting_destructor	tBasicFileZipNamespace::tBasicFileZip				rtti
-0x006285b0	function	tBasicSoundFileZip::~tBasicSoundFileZip	tBasicSoundFileZip	??1tBasicSoundFileZip@@MAE@XZ	mangled		mangled
+0x006285b0	function	tBasicSoundFileZip::~tBasicSoundFileZip	tBasicSoundFileZip	??1tBasicSoundFileZip@@MAE@XZ	claim		mangled
 0x00628610	function	tBasicFileZipNamespace::tBasicFileZip::mOpenForRead	tBasicFileZipNamespace::tBasicFileZip	?mOpenForRead@tBasicFileZip@tBasicFileZipNamespace@@UAEEPBD@Z	claim		claim
 0x006286b0	function	tBasicFileZipNamespace::tBasicFileZip::mOpenForWrite	tBasicFileZipNamespace::tBasicFileZip	?mOpenForWrite@tBasicFileZip@tBasicFileZipNamespace@@UAEEPBD@Z	claim		claim
 0x006286e0	function	tBasicFileZipNamespace::tBasicFileZip::mIsOpen	tBasicFileZipNamespace::tBasicFileZip	?mIsOpen@tBasicFileZip@tBasicFileZipNamespace@@UAEEXZ	claim		claim
