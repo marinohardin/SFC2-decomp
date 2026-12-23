@@ -77,3 +77,179 @@ fn_0042b270_tree::iterator fn_0042b270_tree::fn_0042b270( iterator first, iterat
 	}
 	return first;
 }
+
+// HYPOTHESIS: a map insert of the same shape as 0x005ea14b, keyed on std::pair<int, int>; the tree
+// keeps its head at +4, a nil node at +8 and a multi flag at +0xc, which is not this compiler's
+// std::map, so it is written as its own class. The callees are the tree's other members.
+struct fn_0042c360_Value;
+struct fn_0042c360_Node;
+struct fn_0042c360_Iterator
+{
+	fn_0042c360_Node* m00_node;
+};
+class fn_0042c360_Tree
+{
+public:
+	fn_0042c360_Iterator fn_0042c360(fn_0042c360_Node* x, fn_0042c360_Node* y, const fn_0042c360_Value& v);
+};
+class fn_0042c632_Iterator
+{
+public:
+	void fn_0042c632();
+};
+
+class fn_0042b76c_Tree
+{
+public:
+	struct tValue
+	{
+		std::pair<int, int> first;
+		char m_08[4];
+	};
+	struct tNode
+	{
+		tNode* m_left;
+		tNode* m_parent;
+		tNode* m_right;
+		tValue m_value;
+	};
+	struct iterator
+	{
+		iterator() {}
+		iterator(tNode* node) : m_node(node) {}
+		tNode* m_node;
+	};
+	struct tPairib
+	{
+		tPairib(const iterator& f, bool s) : first(f), second(s) {}
+		iterator first;
+		bool second;
+	};
+
+	tPairib fn_0042b76c(const tValue& v);
+	// MATCH-ONLY: calls the callee under its own class and types.
+	iterator Insert(tNode* x, tNode* y, const tValue& v)
+	{
+		return iterator((tNode*)((fn_0042c360_Tree*)this)->fn_0042c360((fn_0042c360_Node*)x,
+			(fn_0042c360_Node*)y, (const fn_0042c360_Value&)v).m00_node);
+	}
+
+	int m_00;
+	tNode* m_head;
+	tNode* m_nil;
+	bool m_multi;
+};
+
+// FUNCTION: STARFLEETOP 0x0042b76c
+fn_0042b76c_Tree::tPairib fn_0042b76c_Tree::fn_0042b76c(const tValue& v)
+{
+	tNode* x = m_head->m_parent;
+	tNode* y = m_head;
+	bool ans = true;
+	while (x != m_nil)
+	{
+		y = x;
+		ans = v.first < x->m_value.first;
+		x = ans ? x->m_left : x->m_right;
+	}
+	if (m_multi)
+		return tPairib(Insert(x, y, v), true);
+	iterator p(y);
+	if (!ans)
+		;
+	else if (p.m_node == m_head->m_left)
+		return tPairib(Insert(x, y, v), true);
+	else
+		((fn_0042c632_Iterator&)p).fn_0042c632();
+	if (p.m_node->m_value.first < v.first)
+		return tPairib(Insert(x, y, v), true);
+	return tPairib(p, false);
+}
+
+// HYPOTHESIS: a map insert of the same shape as 0x005ea14b, keyed on std::pair<int, int>; the tree
+// keeps its head at +4, a nil node at +8 and a multi flag at +0xc, which is not this compiler's
+// std::map, so it is written as its own class. The callees are the tree's other members.
+struct fn_0042c053_Value;
+struct fn_0042c053_Node;
+struct fn_0042c4e6_Iterator
+{
+	fn_0042c053_Node* m00_node;
+};
+class fn_0042c4e6_Tree
+{
+public:
+	fn_0042c4e6_Iterator fn_0042c4e6(fn_0042c053_Node* x, fn_0042c053_Node* y, const fn_0042c053_Value& v);
+};
+class fn_0042c69f_Iterator
+{
+public:
+	void fn_0042c69f();
+};
+
+class fn_0042bd35_Tree
+{
+public:
+	struct tValue
+	{
+		std::pair<int, int> first;
+		char m_08[20];
+	};
+	struct tNode
+	{
+		tNode* m_left;
+		tNode* m_parent;
+		tNode* m_right;
+		tValue m_value;
+	};
+	struct iterator
+	{
+		iterator() {}
+		iterator(tNode* node) : m_node(node) {}
+		tNode* m_node;
+	};
+	struct tPairib
+	{
+		tPairib(const iterator& f, bool s) : first(f), second(s) {}
+		iterator first;
+		bool second;
+	};
+
+	tPairib fn_0042bd35(const tValue& v);
+	// MATCH-ONLY: calls the callee under its own class and types.
+	iterator Insert(tNode* x, tNode* y, const tValue& v)
+	{
+		return iterator((tNode*)((fn_0042c4e6_Tree*)this)->fn_0042c4e6((fn_0042c053_Node*)x,
+			(fn_0042c053_Node*)y, (const fn_0042c053_Value&)v).m00_node);
+	}
+
+	int m_00;
+	tNode* m_head;
+	tNode* m_nil;
+	bool m_multi;
+};
+
+// FUNCTION: STARFLEETOP 0x0042bd35
+fn_0042bd35_Tree::tPairib fn_0042bd35_Tree::fn_0042bd35(const tValue& v)
+{
+	tNode* x = m_head->m_parent;
+	tNode* y = m_head;
+	bool ans = true;
+	while (x != m_nil)
+	{
+		y = x;
+		ans = v.first < x->m_value.first;
+		x = ans ? x->m_left : x->m_right;
+	}
+	if (m_multi)
+		return tPairib(Insert(x, y, v), true);
+	iterator p(y);
+	if (!ans)
+		;
+	else if (p.m_node == m_head->m_left)
+		return tPairib(Insert(x, y, v), true);
+	else
+		((fn_0042c69f_Iterator&)p).fn_0042c69f();
+	if (p.m_node->m_value.first < v.first)
+		return tPairib(Insert(x, y, v), true);
+	return tPairib(p, false);
+}
