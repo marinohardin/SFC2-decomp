@@ -16556,7 +16556,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00634dd0	function	tgVolume::tgVolume	tgVolume	??0tgVolume@@QAE@ABVtString@@@Z	mangled		mangled
 0x00634e50	function	tgVolume::mCookie	tgVolume	?mCookie@tgVolume@@QAE?AVtVolume@@AAV2@@Z	mangled		mangled
 0x00634ea0	function	tgPath::mCookie	tgPath	?mCookie@tgPath@@QAE?AVtPath@@AAV2@@Z	mangled		mangled
-0x00634ef0	function	tQueueList<tVolume>::~tQueueList<tVolume>	tQueueList<tVolume>	??1?$tQueueList@VtVolume@@@@UAE@XZ	mangled		mangled
+0x00634ef0	function	tQueueList<tVolume>::~tQueueList<tVolume>	tQueueList<tVolume>	??1?$tQueueList@VtVolume@@@@UAE@XZ	claim		mangled
 0x00634f20	function	tQueueList<tDir>::~tQueueList<tDir>	tQueueList<tDir>	??1?$tQueueList@VtDir@@@@UAE@XZ	mangled		mangled
 0x00634f50	function	tQueueList<tPath>::~tQueueList<tPath>	tQueueList<tPath>	??1?$tQueueList@VtPath@@@@UAE@XZ	mangled		mangled
 0x00634f80	function	twDir::twDir	twDir	??0twDir@@QAE@ABVtString@@VtVolume@@VtDir@@@Z	mangled		mangled
