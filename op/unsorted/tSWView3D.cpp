@@ -10,30 +10,30 @@
 class tBasicFile;
 tBasicFile *_NewBasicFileCRT();
 
-// HYPOTHESIS: field_1f68 is an object whose slot +0x2c returns an object with a slot +0x48 that
-// takes the 16-bit value at field_1f5c and the clipped rectangle.
-class fn_0069fb90_Fill {
-public:
-	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5();
-	virtual void v6();
-	virtual void v7();
-	virtual void v8();
-	virtual void v9();
-	virtual void v10();
-	virtual void v11();
-	virtual void v12();
-	virtual void v13();
-	virtual void v14();
-	virtual void v15();
-	virtual void v16();
-	virtual void v17();
-	virtual void Fill(unsigned short, int *);
-};
+// HYPOTHESIS: field_1f68 is an object whose slot +0x2c returns a tGLSurface (its slot +0x48 is
+// mFillRect, given the 16-bit value at field_1f5c and the clipped rectangle).
+#include "unsorted/tTexInfo.h"
+// The surface classes are in unsorted/tGLSurface.h and unsorted/tTexInfo.h; these lines keep the
+// line numbers.
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 class fn_0069fb90_Surface {
 public:
@@ -48,7 +48,7 @@ public:
 	virtual void v8();
 	virtual void v9();
 	virtual void v10();
-	virtual fn_0069fb90_Fill *Get();
+	virtual tGLSurface *Get();
 };
 
 // HYPOTHESIS: the device built by 0x006b3260 or 0x006b4fe0; only the slots 0x0069f510 calls are
@@ -147,11 +147,11 @@ unsigned char tSWView3D::mEnumDispModes(fn_0069f510_Callback a, void *b)
 	return result;
 }
 
-// HYPOTHESIS: the texture slots hold objects with a virtual destructor, called with the delete flag.
-class tTexInfo {
-public:
-	virtual ~tTexInfo();
-};
+// tTexInfo is in unsorted/tTexInfo.h, included above; these lines keep the line numbers.
+//
+//
+//
+//
 
 // FUNCTION: STARFLEETOP 0x0069f850
 unsigned char tSWView3D::mInitFullscreen(void *a, void *b, int c, int d, const tGLRectI *rect, unsigned char f)
@@ -214,22 +214,22 @@ unsigned char tSWView3D::mDone()
 	return true;
 }
 
-// HYPOTHESIS: the surface objects behind field_5fa8; only the slots 0x0069f990 calls are named.
-class fn_0069f990_Surface {
-public:
-	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5();
-	virtual void v6();
-	virtual bool v7();
-	virtual bool v8();
-	virtual void *v9();
-	virtual void *v10();
-	virtual unsigned char *v11();
-};
+// field_5fa8 holds a tGLSurface: 0x0069f990 calls its mLock, mGetPitch and mGetBitsPtr, and
+// 0x0069fa10 its mUnlock. These lines keep the line numbers.
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 // FUNCTION: STARFLEETOP 0x0069f990
 unsigned char tSWView3D::mBeginScene()
@@ -238,9 +238,9 @@ unsigned char tSWView3D::mBeginScene()
 	if (field_0x1edc)
 		((void (*)(void *, void *))field_0x1edc)(field_5fa8, field_0x1ee0);
 	if (field_5fa8) {
-		if (((fn_0069f990_Surface *)field_5fa8)->v7()) {
-			field_5fac = (int)((fn_0069f990_Surface *)field_5fa8)->v10();
-			field_5fb0 = ((fn_0069f990_Surface *)field_5fa8)->v11();
+		if (((tGLSurface *)field_5fa8)->mLock()) {
+			field_5fac = ((tGLSurface *)field_5fa8)->mGetPitch();
+			field_5fb0 = (unsigned char *)((tGLSurface *)field_5fa8)->mGetBitsPtr();
 		} else {
 			field_5fac = 0;
 			field_5fb0 = 0;
@@ -256,7 +256,7 @@ unsigned char tSWView3D::mEndScene()
 	if (field_0x1ee4)
 		((void (*)(void *, void *))field_0x1ee4)(surface, field_0x1ee8);
 	if (surface)
-		return ((fn_0069f990_Surface *)surface)->v8();
+		return ((tGLSurface *)surface)->mUnlock();
 	return false;
 }
 
@@ -336,8 +336,8 @@ unsigned char tSWView3D::mClear(int a, int b, int c, int d, unsigned char e, uns
 		return false;
 
 	if (e && field_1f68) {
-		fn_0069fb90_Fill *fill = ((fn_0069fb90_Surface *)field_1f68)->Get();
-		fill->Fill(field_1f5c, rect);
+		tGLSurface *surface = ((fn_0069fb90_Surface *)field_1f68)->Get();
+		surface->mFillRect(field_1f5c, (tGLRectI *)rect);
 	}
 	if (f && field_5fb4) {
 		unsigned int pitch = field_5fc0;

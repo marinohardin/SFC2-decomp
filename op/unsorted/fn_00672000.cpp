@@ -66,14 +66,14 @@ public:
 	~tQBoxRectListEx();
 };
 
-// HYPOTHESIS: only the default constructor and the destructor the global's startup code uses
-// are declared; the layout is not known.
-class tSysMemSurf
-{
-public:
-	tSysMemSurf();
-	~tSysMemSurf();
-};
+#include "unsorted/tSysMemSurf.h"
+// The class is in unsorted/tSysMemSurf.h; these lines keep the line numbers.
+//
+//
+//
+//
+//
+//
 
 // FUNCTION: STARFLEETOP 0x00672930
 tTigerQ3BltPart g_00c68c68;

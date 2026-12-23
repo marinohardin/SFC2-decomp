@@ -126,12 +126,12 @@ unsigned char tDDSurface::mGetPaletteEntries(unsigned long start, unsigned long 
     return 1;
 }
 
-static inline void setRect(long* r, long left, long top, long right, long bottom)
+static inline void setRect(tGLRectI& r, int left, int top, int right, int bottom)
 {
-    r[0] = left;
-    r[1] = top;
-    r[2] = right;
-    r[3] = bottom;
+    r.left = left;
+    r.top = top;
+    r.right = right;
+    r.bottom = bottom;
 }
 
 // FUNCTION: STARFLEETOP 0x006a7760
