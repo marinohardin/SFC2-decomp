@@ -1,6 +1,38 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_006209C0.cpp
-// Functions: 0x006209c0 to 0x00620ab0, 3 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+//	Functions of the page at 0x00620000 with no unit evidence.
+
+#include <windows.h>
+
+#include "Tiger/tsay.h"
+#include "Tiger/tstring.h"
+#include "Tiger/tgfsys.h"
+#include "Tiger/tFSSession.h"
+
+// As tDirIterParent::mNext (STARFLEETOP 0x00620ab0) has it expanded inline, the same as the
+// volume list's in unsorted/tVolume.cpp.
+// HYPOTHESIS: the original's is the template's and was in the header.
+template <class tType>
+inline tType tQueueList<tType>::next( tType &item )
+{
+	tQueueListObj	*node;
+
+	if ( *fCurrent->fItem == item )
+		node = fCurrent;
+	else
+	{
+		for ( node = fHead; node; node = node->fNext )
+			if ( *node->fItem == item )
+				break;
+	}
+	if ( node == 0 )
+		throw "Unable to find the requested object";
+	if ( node->fNext == 0 )
+		return tType( 0 );
+	fCurrent = node->fNext;
+	return *node->fNext->fItem;
+}
+
+// FUNCTION: STARFLEETOP 0x00620ab0
+tDir tDirIterParent::mNext( tDir dir )
+{
+	return fDirs.next( dir );
+}

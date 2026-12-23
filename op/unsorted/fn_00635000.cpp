@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00635000.cpp
-// Functions: 0x00635050 to 0x00635290, 4 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+//	Functions of the page at 0x00635000 with no unit evidence.
+
+#include <windows.h>
+
+#include "Tiger/tsay.h"
+#include "Tiger/tstring.h"
+#include "Tiger/tFSSession.h"
+
+// FUNCTION: STARFLEETOP 0x00635050
+tgDir::tgDir( const tString &name, tVolume volume, tDir parent )
+{
+	f_04 = volume;
+	f_14 = parent;
+	f_24 = name;
+}

@@ -352,7 +352,7 @@ inline tObjectType &tCookieManager<tCookieType,tObjectType>::fn_0061d8b0_mResolv
 			break;
 	if ( it.fNode == 0 || it.fNode->fCount == 0 )
 		throw "Use of invalid cookie to resolve an item";
-	return fValues.fMaps[cookie.fCookie & 0xff].fn_0061d8b0_index( cookie );
+	return fValues.fn_0061d8b0_index( cookie );
 }
 
 //
@@ -894,13 +894,13 @@ void tSession::mAddCookie( tPathIterator &pathIterator )
 // FUNCTION: STARFLEETOP 0x0061d200
 iTruth tVolume::mValid( void )
 {
-	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies.fn_0061d200_mValid( *this );
+	return fCookie != kInvalidCookie && BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies.fn_0061d200_mValid( *this );
 }
 
 // FUNCTION: STARFLEETOP 0x0061d2f0
 iTruth tDir::mValid( void )
 {
-	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061d200_mValid( *this );
+	return fCookie != kInvalidCookie && BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061d200_mValid( *this );
 }
 
 // FUNCTION: STARFLEETOP 0x0061d3e0
@@ -912,19 +912,19 @@ iTruth tPath::mValid( void )
 // FUNCTION: STARFLEETOP 0x0061d4d0
 iTruth tVolIterator::mValid( void )
 {
-	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fVolIterCookies.fn_0061d200_mValid( *this );
+	return fCookie != kInvalidCookie && BindPart( tFSCookiePart )->fFSCookies.fVolIterCookies.fn_0061d200_mValid( *this );
 }
 
 // FUNCTION: STARFLEETOP 0x0061d5c0
 iTruth tDirIterator::mValid( void )
 {
-	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fDirIterCookies.fn_0061d200_mValid( *this );
+	return fCookie != kInvalidCookie && BindPart( tFSCookiePart )->fFSCookies.fDirIterCookies.fn_0061d200_mValid( *this );
 }
 
 // FUNCTION: STARFLEETOP 0x0061d6b0
 iTruth tPathIterator::mValid( void )
 {
-	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fPathIterCookies.fn_0061d200_mValid( *this );
+	return fCookie != kInvalidCookie && BindPart( tFSCookiePart )->fFSCookies.fPathIterCookies.fn_0061d200_mValid( *this );
 }
 
 // MATCH-ONLY: the form of the resolve; Tiger/tCountMap.h has the reason.
@@ -1123,7 +1123,7 @@ tVolume tVolIterator::mFirst( void )
 		parent.fVolumes.fCurrent = parent.fVolumes.fHead;
 		return *parent.fVolumes.fCurrent->fItem;
 	}
-	return tVolume();
+	return tVolume( 0 );
 }
 
 // FUNCTION: STARFLEETOP 0x0061f450
@@ -1323,15 +1323,12 @@ iTruth twVolume::mIsEjectable( void )
 }
 
 
-// HYPOTHESIS: the original expands ~twDir inline here (three tString destructors, no vtable
-// store), as a destructor the compiler writes; it is declared in the class because
-// tDir::mGetNamedFile (STARFLEETOP 0x0061e3a0) calls it out of line.
 // FUNCTION: STARFLEETOP 0x006313e0
 tDir twVolume::mGetRoot( void )
 {
 	tString	name( "" );
-	fn_CookieBase	none( tDir::kInvalidCookie );
-	twDir	root( name, f_34, tDir( none, none ) );
+	tDir	parent;
+	twDir	root( name, f_34, parent );
 
 	root.f_4c = f_2c;
 	tDir	dir = BindPart( tFSCookiePart )->fFSCookies.mMake( root );
@@ -1422,9 +1419,29 @@ char *gCopyCharStr(tString &str, char *buffer)
 	return g_00c3caec;
 }
 
-// HYPOTHESIS: as in twVolume::mGetRoot, the original expands ~twDir inline and, after storing the
-// made cookie at +0x54, copies it once more through the out-of-line tCookie copy into a 16-byte
-// temporary; that tail is not recovered.
+// FUNCTION: STARFLEETOP 0x00631970
+int32u twDir::mGetSize( void )
+{
+	int32u	size = 0;
+
+	if ( mExist() )
+	{
+		tPathIterator	files = mGetPathIterator();
+		tPath	file;
+		for ( file = files.mFirst(); file.mValid(); file = files.mNext( file ) )
+		{
+			size += file.mGetSize();
+			file.mFree();
+		}
+
+		tDirIterator	dirs = mGetDirIterator();
+		tDir	dir;
+		for ( dir = dirs.mFirst(); dir.mValid(); dir = dirs.mNext( dir ) )
+			size += dir.mGetSize();
+	}
+	return size;
+}
+
 // FUNCTION: STARFLEETOP 0x00631b30
 tDir twDir::mGetNamedDir( tString &name )
 {
@@ -1432,16 +1449,12 @@ tDir twDir::mGetNamedDir( tString &name )
 		throw "You cannot get a named object without giving a valid name!";
 	twDir	dir( name, f_04, f_54 );
 
-	dir.f_4c.fCookie = f_4c.fCookie;
-	tFSCookiePart	*part = BindPart( tFSCookiePart );
-	part->fFSCookies.f_04++;
-	tDir	result = part->fFSCookies.fDirCookies.mMake( dir );
-	dir.f_54 = result;
+	dir.f_4c = f_4c;
+	tDir	result = BindPart( tFSCookiePart )->fFSCookies.mMake( dir );
+	dir.mCookie( result );
 	return result;
 }
 
-// HYPOTHESIS: the original builds a path for the name in this directory, makes its cookie and
-// returns the cookie handed back through tPath's own cookie lookup; ~twPath is expanded inline.
 // FUNCTION: STARFLEETOP 0x00631d30
 tPath twDir::mGetNamedFile( tString &name )
 {
@@ -1449,10 +1462,10 @@ tPath twDir::mGetNamedFile( tString &name )
 		throw "You cannot get a named object without giving a valid name!";
 	twPath	path( name, f_54 );
 
-	path.f_40 = f_4c.fCookie;
-	tFSCookiePart	*part = BindPart( tFSCookiePart );
-	tPath	made = part->fFSCookies.fPathCookies.mMake( path );
-	return path.mCookie( made );
+	path.f_3c = f_4c;
+	tPath	made = BindPart( tFSCookiePart )->fFSCookies.mMake( path );
+	path.mCookie( made );
+	return made;
 }
 
 // FUNCTION: STARFLEETOP 0x00631f60
@@ -1488,64 +1501,83 @@ iTruth twDir::mExist( void )
 	return exists;
 }
 
-// HYPOTHESIS: the original expands ~twDir inline in both loops, assigns the made cookie through
-// the out-of-line tDir::operator= (STARFLEETOP 0x00636080), copies +0x54 once more through the
-// out-of-line tDir copy (STARFLEETOP 0x00633e80) and copies cookies through the out-of-line
-// tCookie copy (STARFLEETOP 0x00407c5b); the header has those inline, so they are not recovered.
-// The word the directory's +0x50 is copied into is the iterator parent's +0x14.
+// MATCH-ONLY: the steps the two functions below share, as gCopyWideStr and gCopyCharStr have them.
+// These helpers' share of the inline budget leaves the cookies' copies further down out of line, as
+// in the original.
+inline iWideChar *fn_00632040_CopyWideStr( tString &str )
+{
+	str.mCopyWideStr( g_00c3cbf0, MAX_PATH );
+	return g_00c3cbf0;
+}
+
+inline char *fn_00632040_CopyCharStr( tString &str, char *buffer )
+{
+	if ( buffer )
+	{
+		str.mCopyCharStr( buffer, MAX_PATH );
+		return buffer;
+	}
+	str.mCopyCharStr( g_00c3caec, MAX_PATH );
+	return g_00c3caec;
+}
+
+inline void fn_00632040_MakePattern( tString &path )
+{
+	iWideChar	*wideName = fn_00632040_CopyWideStr( path );
+	if ( wideName && path[path.mStrLen() - 1] != '\\' )
+		path += "\\";
+	path += "*.*";
+}
+
 // FUNCTION: STARFLEETOP 0x00632040
 tDirIterator twDir::mGetDirIterator( void )
 {
 	tDirIterParent	parent;
 
-	tFSCookiePart	*part = BindPart( tFSCookiePart );
 	parent.f_10 = f_4c;
-	part->fFSCookies.f_04++;
-	tDirIterator	iter = part->fFSCookies.fDirIterCookies.mMake( parent );
+	tDirIterator	iter = BindPart( tFSCookiePart )->fFSCookies.mMake( parent );
 
 	tString	path( f_8c );
 
-	// HYPOTHESIS: the wide copy whose buffer is tested before the separator check is gCopyWideStr
-	// with no buffer, expanded inline.
-	path.mCopyWideStr( g_00c3cbf0, MAX_PATH );
-	iWideChar	*wideName = g_00c3cbf0;
-	if ( wideName && path[path.mStrLen() - 1] != '\\' )
-		path += "\\";
-	path += "*.*";
+	fn_00632040_MakePattern( path );
 
 	WIN32_FIND_DATAA	data;
 	WIN32_FIND_DATAW	wide;
 	HANDLE	find;
 
-	path.mCopyWideStr( g_00c3cbf0, MAX_PATH );
-	find = FindFirstFileW( g_00c3cbf0, &wide );
+	find = FindFirstFileW( fn_00632040_CopyWideStr( path ), &wide );
 	if ( find == INVALID_HANDLE_VALUE )
 	{
 		if ( GetLastError() == ERROR_CALL_NOT_IMPLEMENTED )
 		{
-			path.mCopyCharStr( g_00c3caec, MAX_PATH );
-			find = FindFirstFileA( g_00c3caec, &data );
-			if ( find != INVALID_HANDLE_VALUE )
+			find = FindFirstFileA( fn_00632040_CopyCharStr( path, 0 ), &data );
+			if ( find == INVALID_HANDLE_VALUE )
 			{
-				do
-				{
-					if ( data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY )
-					{
-						tString	name( data.cFileName );
-
-						if ( !( name == "." ) && !( name == ".." ) )
-						{
-							twDir	dir( name, f_04, f_54 );
-
-							dir.f_4c = f_4c;
-							tDir	made = BindPart( tFSCookiePart )->fFSCookies.mMake( dir );
-							dir.f_54 = made;
-							tDir	self( dir.f_54 );
-							iter.mAdd( self );
-						}
-					}
-				} while ( FindNextFileA( find, &data ) );
+				FindClose( find );
+				return iter;
 			}
+			do
+			{
+				if ( data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY )
+				{
+					tString	name( data.cFileName );
+
+					if ( !( name == "." ) && !( name == ".." ) )
+					{
+						twDir	dir( name, f_04, f_54 );
+
+						dir.f_4c = f_4c;
+						tDir	made = BindPart( tFSCookiePart )->fFSCookies.mMake( dir );
+						dir.mCookie( made );
+						iter.mAdd( made );
+					}
+				}
+			} while ( FindNextFileA( find, &data ) );
+		}
+		else
+		{
+			FindClose( find );
+			return iter;
 		}
 	}
 	else
@@ -1562,9 +1594,8 @@ tDirIterator twDir::mGetDirIterator( void )
 
 					dir.f_4c = f_4c;
 					tDir	made = BindPart( tFSCookiePart )->fFSCookies.mMake( dir );
-					dir.f_54 = made;
-					tDir	self( dir.f_54 );
-					iter.mAdd( self );
+					dir.mCookie( made );
+					iter.mAdd( made );
 				}
 			}
 		} while ( FindNextFileW( find, &wide ) );
@@ -1573,55 +1604,54 @@ tDirIterator twDir::mGetDirIterator( void )
 	return iter;
 }
 
-// HYPOTHESIS: as in mGetDirIterator, the original copies the directory and path cookies through
-// the out-of-line tCookie copy (STARFLEETOP 0x00407c5b) and keeps this in a stack slot; those
-// are not recovered. The word the directory's +0x50 is copied into is the iterator parent's +0x14.
+// HYPOTHESIS: the original calls ~tgPath (STARFLEETOP 0x00621670) in both loops and the tCookie copy
+// (STARFLEETOP 0x00407c5b) for every cookie passed by value; this build still expands the first and
+// one of the copies inline.
 // FUNCTION: STARFLEETOP 0x00632700
 tPathIterator twDir::mGetPathIterator( void )
 {
 	tPathIterParent	parent;
 
 	parent.f_10.fCookie = f_4c.fCookie;
-	tFSCookiePart	*part = BindPart( tFSCookiePart );
-	part->fFSCookies.f_04++;
-	tPathIterator	iter = part->fFSCookies.fPathIterCookies.mMake( parent );
+	tPathIterator	iter = BindPart( tFSCookiePart )->fFSCookies.mMake( parent );
 
 	tString	path( f_8c );
 
-	path.mCopyWideStr( g_00c3cbf0, MAX_PATH );
-	iWideChar	*wideName = g_00c3cbf0;
-	if ( wideName && path[path.mStrLen() - 1] != '\\' )
-		path += "\\";
-	path += "*.*";
+	fn_00632040_MakePattern( path );
 
 	WIN32_FIND_DATAA	data;
 	WIN32_FIND_DATAW	wide;
 	HANDLE	find;
 
-	path.mCopyWideStr( g_00c3cbf0, MAX_PATH );
-	find = FindFirstFileW( g_00c3cbf0, &wide );
+	find = FindFirstFileW( fn_00632040_CopyWideStr( path ), &wide );
 	if ( find == INVALID_HANDLE_VALUE )
 	{
 		if ( GetLastError() == ERROR_CALL_NOT_IMPLEMENTED )
 		{
-			path.mCopyCharStr( g_00c3caec, MAX_PATH );
-			find = FindFirstFileA( g_00c3caec, &data );
-			if ( find != INVALID_HANDLE_VALUE )
+			find = FindFirstFileA( fn_00632040_CopyCharStr( path, 0 ), &data );
+			if ( find == INVALID_HANDLE_VALUE )
 			{
-				do
-				{
-					if ( !( data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY ) )
-					{
-						tString	name( data.cFileName );
-						twPath	file( name, f_54 );
-
-						file.f_40 = f_4c.fCookie;
-						tPath	made = BindPart( tFSCookiePart )->fFSCookies.mMake( file );
-						tPath	cookie = file.mCookie( made );
-						iter.mAdd( cookie );
-					}
-				} while ( FindNextFileA( find, &data ) );
+				FindClose( find );
+				return iter;
 			}
+			do
+			{
+				if ( !( data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY ) )
+				{
+					tString	name( data.cFileName );
+					twPath	file( name, f_54 );
+
+					file.f_3c = f_4c;
+					tPath	made = BindPart( tFSCookiePart )->fFSCookies.mMake( file );
+					file.mCookie( made );
+					iter.mAdd( made );
+				}
+			} while ( FindNextFileA( find, &data ) );
+		}
+		else
+		{
+			FindClose( find );
+			return iter;
 		}
 	}
 	else
@@ -1633,10 +1663,10 @@ tPathIterator twDir::mGetPathIterator( void )
 				tString	name( wide.cFileName );
 				twPath	file( name, f_54 );
 
-				file.f_40 = f_4c.fCookie;
+				file.f_3c = f_4c;
 				tPath	made = BindPart( tFSCookiePart )->fFSCookies.mMake( file );
-				tPath	cookie = file.mCookie( made );
-				iter.mAdd( cookie );
+				file.mCookie( made );
+				iter.mAdd( made );
 			}
 		} while ( FindNextFileW( find, &wide ) );
 	}
@@ -1662,9 +1692,6 @@ iTruth twDir::mCreate( void )
 	return created;
 }
 
-// HYPOTHESIS: the original expands tSession's constructor inline in all four cookie
-// constructions; this build calls it out of line in three of them. With tSession declared without
-// the stand-in base fn_CookieBase this body is exact, but other functions then expand too much.
 // FUNCTION: STARFLEETOP 0x00632da0
 iTruth twDir::mDelete( void )
 {

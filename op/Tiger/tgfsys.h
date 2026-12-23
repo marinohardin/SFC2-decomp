@@ -21,34 +21,13 @@ class tDirIterator;
 class tPathIterator;
 class tPathCallback;
 
-// HYPOTHESIS: a stand-in; the exe's type descriptors give tSession and tCookie no base class. Both
-// vtables start with the same two entries (STARFLEETOP 0x00407c81, 0x00407c12), and the shared base
-// gives the original's constructor and copy code; two separate classes do not yet.
-class fn_CookieBase
+class tSession
 {
 public:
 	enum { kInvalidCookie = 0xFFFFFFFF };
 
-	fn_CookieBase() {}
-	fn_CookieBase( int32u cookie ) { fCookie = cookie; }
-
-	fn_CookieBase &operator=( const fn_CookieBase &other ) { fCookie = other.fCookie; return *this; }
-
-	virtual iTruth	mValid( void )		{ return fCookie != kInvalidCookie; }
-	virtual void	mInvalidate( void )	{ fCookie = kInvalidCookie; }
-
-	// HYPOTHESIS: the cookie value; its original name is not recovered.
-	int32u	fCookie;
-};
-
-class tSession: public fn_CookieBase
-{
-public:
-	// HYPOTHESIS: the cookie is set in these bodies, after the vtable pointer, as the original
-	// stores show. MATCH-ONLY: qualified so the store stays inline; the out-of-line override
-	// (STARFLEETOP 0x00407c12) does the same, and a call to it costs twfsys two scores.
-	tSession() { fn_CookieBase::mInvalidate(); }
-	tSession( const tSession &other ) { *this = other; }
+	tSession() { fCookie = kInvalidCookie; }
+	tSession( const tSession &other );
 	// HYPOTHESIS: declared in the class: with the compiler's implicit assignment,
 	// tFSSession::mDuplicatePath (STARFLEETOP 0x0061ca60) calls it out of line where the original
 	// copies the session cookie inline.
@@ -66,21 +45,28 @@ public:
 	void	mAddCookie( tVolIterator &volIterator );
 	void	mAddCookie( tDirIterator &dirIterator );
 	void	mAddCookie( tPathIterator &pathIterator );
+
+	// HYPOTHESIS: the cookie value; its original name is not recovered.
+	int32u	fCookie;
 };
+
+// The exe's out-of-line instance; unsorted/fn_00620000.cpp emits it.
+// FUNCTION: STARFLEETOP 0x006202e0
+inline tSession::tSession( const tSession &other ) { *this = other; }
 
 // A cookie with the session it belongs to, 16 bytes: the exe's copy (STARFLEETOP 0x00407c5b) takes
 // both cookies and stores this class's vtable (0x00795840). The original stores the cookie after
 // the session and before the tDir vtable pointer, as a base constructor body does once its own
 // vtable store is overwritten.
-class tCookie: public fn_CookieBase
+class tCookie
 {
 public:
+	enum { kInvalidCookie = 0xFFFFFFFF };
+
 	tCookie();
 	// Out of line in the exe (STARFLEETOP 0x00635770).
 	tCookie( int32u cookie );
 	tCookie( const tCookie &other );
-	// MATCH-ONLY: the base of tDir's constructor from two cookies.
-	tCookie( const fn_CookieBase &cookie, const fn_CookieBase &session ) { fCookie = cookie.fCookie; fSession.fn_CookieBase::operator=( session ); }
 	// HYPOTHESIS: the copy takes the cookie and the session, and the derived copies assign the
 	// session again: the copy tVolIterator::mFirst (STARFLEETOP 0x0061f2f0) returns stores the
 	// session cookie both before and after the tVolume vtable pointer. Argument copies elsewhere
@@ -99,13 +85,13 @@ public:
 	// difference as a truth value before testing it.
 	iTruth	operator!=( const tCookie &other ) const	{ return fCookie != other.fCookie; }
 
+	int32u		fCookie;	// +0x04
 	tSession	fSession;	// +0x08
 };
 
 // The original also holds an instance of this constructor; unsorted/twPath.cpp emits it.
-// MATCH-ONLY: qualified so the store stays inline, as in tSession's constructor.
 // FUNCTION: STARFLEETOP 0x00621e50
-inline tCookie::tCookie() { fn_CookieBase::mInvalidate(); }
+inline tCookie::tCookie() { fCookie = kInvalidCookie; }
 
 // The original also holds an instance of the copy (0x00407c5b), claimed on this definition; the
 // unit that emits it is the one UNITS.tsv gives the address (unsorted/tPath.cpp).
@@ -122,10 +108,6 @@ public:
 	// returns an empty tDir that stores the invalid session after the vtable pointer, while the
 	// default arguments of tFSSession::mFileOpenDialog and mFileSaveDialog do not.
 	tDir( int ) { fSession = tSession(); }
-	// MATCH-ONLY: a directory from its cookie and its session's, for the invalid parent
-	// twVolume::mGetRoot (STARFLEETOP 0x006313e0) passes. The original's stores are those of a copied
-	// local tDir, but with that the build leaves the session's constructor out of line there.
-	tDir( const fn_CookieBase &cookie, const fn_CookieBase &session ): tCookie( cookie, session ) { fSession.fCookie = session.fCookie; }
 	// HYPOTHESIS: the copy assigns the session in its body, as the argument copy in
 	// tFSSession::mFileOpenDialog stores the session cookie after the tDir vtable pointer.
 	tDir( const tDir &other );
@@ -187,16 +169,15 @@ inline tPath::~tPath() {}
 class tVolume: public tCookie
 {
 public:
-	// HYPOTHESIS: the body invalidates the session again, as tVolIterator::mFirst (STARFLEETOP
-	// 0x0061f2f0) stores the invalid session cookie once more after the tVolume vtable pointer.
-	tVolume() { fSession = tSession(); }
-	// MATCH-ONLY: a second default form, without that store, as tgVolume::tgVolume (STARFLEETOP
-	// 0x00622500) builds its volume cookie with the base's stores only. The argument is unused.
-	tVolume( int ) {}
+	tVolume() {}
+	// HYPOTHESIS: a constructor taking the session, like tDir's: tVolIterator::mFirst (STARFLEETOP
+	// 0x0061f2f0) returns an empty tVolume that stores the invalid session after the vtable
+	// pointer, while tgVolume::tgVolume (STARFLEETOP 0x00622500) does not.
+	tVolume( int ) { fSession = tSession(); }
 	// HYPOTHESIS: the copy assigns the session in its body, like tDir's, as the argument copy in
 	// tVolIterator::mAdd (STARFLEETOP 0x0061f1d0) stores the session cookie after the tVolume
 	// vtable pointer.
-	tVolume( const tVolume &other ): tCookie( other ) { fSession = other.fSession; }
+	tVolume( const tVolume &other );
 
 	virtual iTruth	mValid( void );
 
@@ -204,6 +185,11 @@ public:
 	tString	mGetSortName( void );
 	tDir	mGetRoot( void );
 };
+
+// HYPOTHESIS: inline, as most callers expand it; the exe's out-of-line copy comes from callers
+// that do not (twDir::mGetNamedDir, STARFLEETOP 0x00631b30), in Tiger/twfsys.cpp's range.
+// FUNCTION: STARFLEETOP 0x00633e40
+inline tVolume::tVolume( const tVolume &other ): tCookie( other ) { fSession = other.fSession; }
 
 // HYPOTHESIS: a volume iterator cookie with its session, like tVolume: tSession::mAddCookie sets
 // the session cookie at +0x0c.
@@ -254,11 +240,9 @@ class tPathIterator: public tCookie
 {
 public:
 	tPathIterator() {}
-	// MATCH-ONLY: a second copy form, which assigns the session in its body as tDirIterator's copy
-	// does, for tQueue<tPathIterator>::push (STARFLEETOP 0x006201f0), which stores the session cookie
-	// twice. As the copy constructor itself it costs twDir::mGetPathIterator its score. The second
-	// argument is unused.
-	tPathIterator( const tPathIterator &other, int ): tCookie( other ) { fSession = other.fSession; }
+	// HYPOTHESIS: the copy assigns the session in its body, like tDirIterator's, as
+	// tQueue<tPathIterator>::push (STARFLEETOP 0x006201f0) stores the session cookie twice.
+	tPathIterator( const tPathIterator &other );
 
 	virtual iTruth	mValid( void );
 
@@ -266,6 +250,8 @@ public:
 	tPath	mFirst( void );
 	tPath	mNext( tPath path );
 };
+
+inline tPathIterator::tPathIterator( const tPathIterator &other ): tCookie( other ) { fSession = other.fSession; }
 
 // HYPOTHESIS: twIORequest::mProcessRequest (STARFLEETOP 0x006340b0) calls the first virtual
 // with the path by value, a zero and the bytes transferred; the names are not recovered.

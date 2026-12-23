@@ -23,6 +23,10 @@ public:
 	// expanded inline: the count is raised, then the manager makes the cookie.
 	tDir	mMake( tDirType &dir )			{ f_04++; return fDirCookies.mMake( dir ); }
 
+	// HYPOTHESIS: the iterator parents' overloads, as the same two functions have them.
+	tDirIterator	mMake( tDirIterParent &parent )	{ f_04++; return fDirIterCookies.mMake( parent ); }
+	tPathIterator	mMake( tPathIterParent &parent )	{ f_04++; return fPathIterCookies.mMake( parent ); }
+
 	// HYPOTHESIS: each removal lowers the count tFileSession::tFileSession raises, then removes the
 	// cookie from its manager, as tFSSession::~tFSSession has them; these overloads are not named
 	// by the exe.
@@ -50,6 +54,7 @@ public:
 class tFSCookiePart: public tPart
 {
 public:
+	// FUNCTION: STARFLEETOP 0x006217a0
 	GenAbstractBinding( tFSCookiePart );
 
 	virtual ~tFSCookiePart( void );

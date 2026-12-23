@@ -262,6 +262,15 @@ public:
 	tValueType	&operator[]( tKeyType &key );
 
 	tMap	fMaps[256];		// +0x04
+	// MATCH-ONLY: fn_0061d8b0_index of the key's map, reached through forwarding calls: the
+	// functions that expand it call the destructor of the new value out of line, which the
+	// compiler does past its eight levels of inline expansion.
+	tValueType &fn_0061d8b0_index( tKeyType &key ) { return fn_0061d8b0_index2( key ); }
+	tValueType &fn_0061d8b0_index2( tKeyType &key ) { return fn_0061d8b0_index3( key ); }
+	tValueType &fn_0061d8b0_index3( tKeyType &key ) { return fn_0061d8b0_index4( key ); }
+	tValueType &fn_0061d8b0_index4( tKeyType &key ) { return fn_0061d8b0_index5( key ); }
+	tValueType &fn_0061d8b0_index5( tKeyType &key ) { return fn_0061d8b0_index6( key ); }
+	tValueType &fn_0061d8b0_index6( tKeyType &key ) { return fMaps[key.fCookie & 0xff].fn_0061d8b0_index( key ); }
 };
 
 // HYPOTHESIS: the cookie manager hashes its cookies over 256 count maps by the cookie's low byte;
@@ -281,18 +290,15 @@ public:
 	void	mRemove( tCookieType &cookie );
 
 	// HYPOTHESIS: whether the cookie names a live item, as tVolume::mValid (STARFLEETOP
-	// 0x0061d200) has it expanded inline; the search compares the node's key directly, where
-	// mResolve's goes through the iterator. Its name is not recovered. The original frame is 4
-	// bytes larger than this build's; the extra slot is not recovered.
+	// 0x0061d200) has it expanded inline; the search and the declaration of the iterator before
+	// it are those of mRemove (STARFLEETOP 0x00621680). Its name is not recovered.
 	iTruth fn_0061d200_mValid( tCookieType &cookie )
 	{
-		tMap::iterator it( fValues.fMaps[cookie.fCookie & 0xff].fHead );
-
-		for ( ; it.fNode != 0; it++ )
-			if ( it.fNode->fKey.fCookie == cookie.fCookie )
-				break;
+		tMap::iterator it( 0 );
+		it = fValues.fMaps[cookie.fCookie & 0xff].fn_00621680_mFind( cookie );
 		return it.fNode != 0 && it.fNode->fCount != 0;
 	}
+
 
 	// The search is written out here rather than through mFind: tVolume::mGetName (STARFLEETOP
 	// 0x0061d7a0) keeps the iterator in this function's scope, where an inlined mFind's local
@@ -364,6 +370,18 @@ public:
 		if ( fValues.count( cookie ) == 0 )
 			throw "Use of invalid cookie to resolve an item";
 		return fValues[cookie];
+	}
+
+	// MATCH-ONLY: mResolve as twFileSystemPart::mGetNamedVolume (STARFLEETOP 0x0062e7c0) has it:
+	// the value map's out-of-line count and mResolve, with the throw last.
+	tObjectType &fn_0062e7c0_mResolve( tCookieType &cookie )
+	{
+		if ( fValues.count( cookie ) != 0 )
+		{
+			tMap	&map = fValues.mResolve( cookie );
+			return map[cookie];
+		}
+		throw "Use of invalid cookie to resolve an item";
 	}
 
 	// MATCH-ONLY: mResolve as twFileSystemPart::mDuplicatePath (STARFLEETOP 0x0062f920) has it:

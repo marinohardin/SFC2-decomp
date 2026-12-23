@@ -3,6 +3,7 @@
 // HYPOTHESIS: the analysis puts these functions under tSession; 0x0068ff60 is a free function
 // that runs the HTML parser (RTTI tHtmlParser, tHtmlParserBase) over a file.
 
+#include <stack>
 #include <vector>
 #include "Tiger/tstring.h"
 #include "Tiger/tgfsys.h"
@@ -40,7 +41,6 @@ public:
 #include "unsorted/fn_0068ff60_Root.h"
 // The declaration that stood here is in fn_0068ff60_Root.h, shared with the unit that
 // defines its function; the blank lines keep this unit's line numbers.
-
 
 
 
@@ -158,7 +158,7 @@ public:
 	std::vector<unsigned short>	f_94;
 	std::vector<tCoopThread*>	f_a4;
 	// HYPOTHESIS: one entry per open anchor tag, 0 for a link and 1 for a named anchor (fn_00690a60).
-	std::vector<unsigned long>	f_b4;
+	std::stack<unsigned long, std::vector<unsigned long> >	f_b4;
 	short	f_c4;
 	short	f_c6;
 	short	f_c8;
@@ -504,12 +504,12 @@ void tHtmlParser::fn_00690a60()
 		f_84 = f_40->f_9c;
 		f_40->fn_0068e7b0( &f_80 );
 		f_40->fn_0068e3f0( href, browser, 0 );
-		f_b4.push_back( 0 );
+		f_b4.push( 0 );
 	}
 	else
 	{
 		f_40->fn_0068e8e0( anchor );
-		f_b4.push_back( 1 );
+		f_b4.push( 1 );
 	}
 }
 
@@ -519,14 +519,14 @@ void tHtmlParser::fn_00690de0()
 {
 	if ( !f_b4.empty() )
 	{
-		if ( f_b4.back() == 0 )
+		if ( f_b4.top() == 0 )
 		{
 			fn_00691390();
 			f_84 = f_40->f_a4;
 			f_40->fn_0068e7b0( &f_80 );
 			f_40->fn_0068e530();
 		}
-		f_b4.pop_back();
+		f_b4.pop();
 	}
 }
 

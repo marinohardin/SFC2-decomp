@@ -24,7 +24,7 @@ inline tType tQueueList<tType>::next( tType &item )
 	if ( node == 0 )
 		throw "Unable to find the requested object";
 	if ( node->fNext == 0 )
-		return tType();
+		return tType( 0 );
 	fCurrent = node->fNext;
 	return *node->fNext->fItem;
 }

@@ -17,6 +17,9 @@ tCookieType tCookieManager<tCookieType,tObjectType>::mMake( tObjectType &item )
 	{
 		ret.fCookie = f_00++;
 		item.mCookie( ret );
+		// MATCH-ONLY: set again, with no effect on the code: without this call's share of the inline
+		// budget VC6 expands one more of the queues' assignments below than the original does.
+		item.mCookie( ret );
 		fValues.fMaps[ret.fCookie & 0xff][ret] = item;
 	}
 	return ret;

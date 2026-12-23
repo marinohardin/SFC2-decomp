@@ -59,7 +59,6 @@ class tDirIterParent
 public:
 	// Out of line in the exe (STARFLEETOP 0x0061ba80, 0x00634f20).
 	tDirIterParent();
-	~tDirIterParent();
 
 	int32u	mAdd( tDir dir );
 	// HYPOTHESIS: out of line, as tDirIterator::mNext (STARFLEETOP 0x0061f7f0) calls it with the
@@ -79,7 +78,6 @@ class tPathIterParent
 public:
 	// Out of line in the exe (STARFLEETOP 0x0061bab0, 0x00634f50).
 	tPathIterParent();
-	~tPathIterParent();
 
 	int32u	mAdd( tPath path );
 	// HYPOTHESIS: out of line, as tPathIterator::mFirst (STARFLEETOP 0x0061fa60) calls it on the
@@ -102,6 +100,7 @@ public:
 class tgFileSystemPart: public tPart
 {
 public:
+	// FUNCTION: STARFLEETOP 0x00620fa0
 	GenAbstractBinding( tgFileSystemPart );
 
 	virtual tVolIterator	mGetVolIterator( tSession session ) = 0;
@@ -225,6 +224,10 @@ public:
 };
 typedef char tgVolume_size_is_0x44[ sizeof( tgVolume ) == 0x44 ? 1 : -1 ];
 
+// The exe's out-of-line instance; unsorted/twPath.cpp emits it.
+// FUNCTION: STARFLEETOP 0x00622500
+inline tgVolume::tgVolume() {}
+
 // The platform volume: 0x94 bytes, as tVolume::mValid reads the volume map pair's count at +0xa8.
 class twVolume: public tgVolume
 {
@@ -237,11 +240,6 @@ public:
 	virtual iTruth	mIsEjectable( void );
 	virtual void	fn_twVolume_slot7( void );
 	virtual tDir	mGetRoot( void );
-
-	twVolume();
-	// The destructor (STARFLEETOP 0x00620ee0) destroys the strings at +0x6c, +0x44 and +0x04. It
-	// stores no vtable, as one the compiler writes does not.
-	~twVolume();
 
 	// Not virtual: compares the sort names and the sessions (STARFLEETOP 0x00635790).
 	iTruth	operator==( const twVolume &other ) const;
@@ -305,7 +303,7 @@ public:
 	tDir		f_54;
 };
 
-inline tgDir::tgDir(): f_04( 0 ) {}
+inline tgDir::tgDir() {}
 
 
 // HYPOTHESIS: 0xb4 bytes, as tDir::mValid reads the directory map pair's count at +0xc8.
@@ -348,7 +346,6 @@ public:
 	// Named by the exe's symbols, STARFLEETOP 0x00622870 (the copy constructor) and 0x00636770
 	// (the comparison, which returns a byte).
 	twDir( const twDir &other );
-	~twDir();
 	iTruth	operator==( const twDir &other );
 
 
@@ -373,6 +370,9 @@ public:
 	// HYPOTHESIS: the first virtual, as tPath::mGetName (STARFLEETOP 0x0061e6d0) calls it through
 	// the vtable's first slot on the resolved path.
 	virtual tString	&mGetName( void );
+	tgPath() {}
+	// Named by the exe's symbol, STARFLEETOP 0x006351e0.
+	tgPath( const tString &name, tDir dir );
 	tPath	mCookie( tPath &cookie );
 	// Named by the exe's symbol, STARFLEETOP 0x00636c00.
 	tgPath	&operator=( const tgPath &other );
@@ -382,10 +382,7 @@ public:
 	// session's eight bytes only the cookie word.
 	tDir	f_04;
 	tString	f_14;
-	// HYPOTHESIS: the session's vtable pointer and cookie word, kept as two words because
-	// tgfsys.cpp stores the word at +0x40 by itself.
-	int32u	f_3c;
-	int32u	f_40;
+	tSession	f_3c;
 	tPath	f_44;
 };
 
@@ -437,7 +434,9 @@ public:
 	twPath( const tString &name, tDir dir );
 	// HYPOTHESIS: inline, as twDir::mGetPathIterator (STARFLEETOP 0x00632700) has it expanded:
 	// the twPath vtable store, the call to mFree and the members' destructors.
-	~twPath() { mFree(); }
+	~twPath();
+	// Named by the exe's symbol, STARFLEETOP 0x00622c40.
+	twPath( const twPath &other );
 	// Named by the exe's symbol (STARFLEETOP 0x00636a90): compares the strings at +0x54 and the
 	// words at +0x40.
 	iTruth	operator==( const twPath &other );
@@ -458,5 +457,9 @@ public:
 	void	*f_a4;
 	int32	f_a8;
 };
+
+// The exe's out-of-line instance; unsorted/twPath.cpp emits it.
+// FUNCTION: STARFLEETOP 0x006215f0
+inline twPath::~twPath() { mFree(); }
 
 #endif

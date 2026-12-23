@@ -36,21 +36,30 @@ tVolIterator twFileSystemPart::mGetVolIterator(tSession session)
     return tVolIterator();
 }
 
-// HYPOTHESIS: only the first test of the original's loop is written; the second (the name of the
-// volume the part's cookie manager resolves) needs tFSCookiePart and twVolume, which are declared
-// only in tgfsys.cpp and cannot be repeated here.
+// The second test compares the name with the volume's string at +0x6c, its root path.
+//
+//
 // FUNCTION: STARFLEETOP 0x0062e7c0
 tVolume twFileSystemPart::mGetNamedVolume(tSession session, tString name)
 {
-    tVolume v;
+    tVolume volume;
+    tVolume result;
     tVolIterator it = mGetVolIterator(session);
 
-    for (v = it.mFirst(); v.mValid(); v = it.mNext(v))
+    for (volume = it.mFirst(); volume.mValid(); volume = it.mNext(volume))
     {
-        if (name.mStrICmp(v.mGetName()) == 0)
-            return v;
+        if (name.mStrICmp(volume.mGetName()) == 0)
+        {
+            result = volume;
+            break;
+        }
+        if (name.mStrICmp(BindPart(tFSCookiePart)->fFSCookies.fVolumeCookies.fn_0062e7c0_mResolve(volume).f_6c) == 0)
+        {
+            result = volume;
+            break;
+        }
     }
-    return tVolume();
+    return result;
 }
 
 // FUNCTION: STARFLEETOP 0x0062e9f0
@@ -651,7 +660,7 @@ void twIORequestQueue::mAdd(twIORequest request)
         if (!ReleaseSemaphore(f_04, 1, NULL))
             throw;
     }
-    f_08.push(request);
+    fn_00634810_push(request);
     ReleaseMutex(f_18);
 }
 
@@ -703,12 +712,16 @@ void twIORequestQueueManager::mRequest(twIORequest request)
     }
 }
 
-// MATCH-ONLY: the original's instance of tDir's copy constructor (0x00633e80) comes from
-// twDir::mGetDirIterator (Tiger/tgfsys.cpp), which is not recovered far enough to call it out of
-// line; with inline expansion off, a copy makes this unit emit it. Not a function of the original.
+// MATCH-ONLY: the original's instances of tDir's and tVolume's copy constructors (0x00633e80,
+// 0x00633e40) are the compiler's copies of the inline functions in Tiger/tgfsys.h; with inline
+// expansion off, copies make this unit emit them. Not functions of the original.
 #pragma inline_depth( 0 )
 void fn_emit_tDir_copy( tDir &dir )
 {
 	tDir copy( dir );
+}
+void fn_emit_tVolume_copy( tVolume &volume )
+{
+	tVolume copy( volume );
 }
 #pragma inline_depth()

@@ -42,14 +42,6 @@ tQueue<tPathIterator>::~tQueue()
 		pop();
 }
 
-// MATCH-ONLY: the node's constructor with the path iterator's second copy form (Tiger/tgfsys.h).
-template <>
-inline tQueue<tPathIterator>::fn_QueueNode::fn_QueueNode( tPathIterator &item )
-{
-	fItem = new tPathIterator( item, 0 );
-	fNext = 0;
-}
-
 // HYPOTHESIS: specialised like tQueue<tDirIterator>'s above.
 // FUNCTION: STARFLEETOP 0x006201f0
 void tQueue<tPathIterator>::push( tPathIterator &item )
@@ -68,6 +60,15 @@ void tQueue<tPathIterator>::push( tPathIterator &item )
 // MATCH-ONLY: instantiated by name, as the call that made the original's copy (0x006202c0, claimed
 // on the template's definition in unsorted/tQueue.h) is not recovered.
 template class tQueue<tDirIterator>;
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the original's instance of tSession's
+// copy constructor (0x006202e0), claimed in Tiger/tgfsys.h. Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_tSession_copy( tSession &session )
+{
+	tSession copy( session );
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00620300
 iTruth tCookie::mValid( void )

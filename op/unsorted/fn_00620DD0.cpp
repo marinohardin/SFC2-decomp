@@ -80,3 +80,12 @@ tPath tQueueList<tPath>::next( tPath &item )
 
 // MATCH-ONLY: emits the path list's add; after next, which is specialised above.
 template class tQueueList<tPath>;
+
+// MATCH-ONLY: the array's cleanup makes this unit emit the original's instance of ~twVolume,
+// claimed below as the compiler writes it. Not a function of the original.
+void fn_emit_twVolume_dtor()
+{
+	twVolume	volumes[2];
+}
+
+// FUNCTION: STARFLEETOP 0x00620ee0 ??1twVolume@@QAE@XZ

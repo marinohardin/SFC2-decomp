@@ -90,6 +90,24 @@ public:
 	tQueueListObj	*fCurrent;	// +0x0c
 };
 
+// Inline, as twDir::mGetDirIterator (STARFLEETOP 0x00632040) and the lists' deleting destructors have
+// it expanded; the exe's out-of-line copies are the volume, directory and path lists', which
+// unsorted/fn_00634000.cpp emits.
+// FUNCTION: STARFLEETOP 0x00634ef0
+// FUNCTION: STARFLEETOP 0x00634f20
+// FUNCTION: STARFLEETOP 0x00634f50
+template <class tType>
+inline tQueueList<tType>::~tQueueList()
+{
+	while ( fHead )
+	{
+		tQueueListObj	*node = fHead;
+
+		fHead = node->fNext;
+		delete node;
+	}
+}
+
 // The original's out-of-line copy is tQueueList<tDir>'s; unsorted/fn_00636000.cpp emits it.
 // HYPOTHESIS: the original's is the compiler's implicit assignment; written memberwise as the
 // compiler generates it.

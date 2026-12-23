@@ -1,5 +1,16 @@
 #include "Tiger/tFSCookiePart.h"
 
+// MATCH-ONLY: with inline expansion off, makes this unit emit the original's instance of tCookie's
+// assignment, claimed below as the compiler writes it. Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_tCookie_assign( tCookie &cookie, const tCookie &other )
+{
+	cookie = other;
+}
+#pragma inline_depth()
+
+// FUNCTION: STARFLEETOP 0x00636080 ??4tCookie@@QAEAAV0@ABV0@@Z
+
 // FUNCTION: STARFLEETOP 0x00636770
 iTruth twDir::operator==( const twDir &other )
 {
@@ -9,7 +20,7 @@ iTruth twDir::operator==( const twDir &other )
 // FUNCTION: STARFLEETOP 0x00636a90
 iTruth twPath::operator==( const twPath &other )
 {
-	return f_54 == other.f_54 && f_40 == other.f_40;
+	return f_54 == other.f_54 && f_3c.fCookie == other.f_3c.fCookie;
 }
 
 // MATCH-ONLY: stands in for a use of the list's assignment (STARFLEETOP 0x00636b60, defined in
@@ -47,7 +58,7 @@ tgPath &tgPath::operator=( const tgPath &other )
 {
 	f_04 = other.f_04;
 	f_14 = other.f_14;
-	f_40 = other.f_40;
+	f_3c = other.f_3c;
 	f_44 = other.f_44;
 	return *this;
 }

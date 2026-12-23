@@ -11,49 +11,17 @@ tPath tgPath::mCookie( tPath &cookie )
 	return f_44;
 }
 
-// HYPOTHESIS: the original's destructor is the template's, in unsorted/tQueue.h; the volume
-// list's is specialised here like the queues' destructors.
-// HYPOTHESIS: the original also had this definition inline somewhere, as its deleting destructor
-// (at 0x00620890, not claimed) has the body expanded.
-// FUNCTION: STARFLEETOP 0x00634ef0
-tQueueList<tVolume>::~tQueueList()
+// MATCH-ONLY: with inline expansion off, makes this unit emit the original's instances of the lists'
+// destructor (0x00634ef0, 0x00634f20, 0x00634f50), claimed in unsorted/tQueue.h. Not a function of
+// the original.
+#pragma inline_depth( 0 )
+void fn_emit_tQueueList_dtors()
 {
-	while ( fHead )
-	{
-		tQueueListObj	*node = fHead;
-
-		fHead = node->fNext;
-		delete node;
-	}
+	tQueueList<tVolume>	volumes;
+	tQueueList<tDir>	dirs;
+	tQueueList<tPath>	paths;
 }
-
-// HYPOTHESIS: as for the volume list, the original also had this definition inline somewhere, as
-// its deleting destructor (at 0x00620900, not claimed) has the body expanded.
-// FUNCTION: STARFLEETOP 0x00634f20
-tQueueList<tDir>::~tQueueList()
-{
-	while ( fHead )
-	{
-		tQueueListObj	*node = fHead;
-
-		fHead = node->fNext;
-		delete node;
-	}
-}
-
-// HYPOTHESIS: as for the volume list, the original also had this definition inline somewhere, as
-// its deleting destructor (at 0x00620940, not claimed) has the body expanded.
-// FUNCTION: STARFLEETOP 0x00634f50
-tQueueList<tPath>::~tQueueList()
-{
-	while ( fHead )
-	{
-		tQueueListObj	*node = fHead;
-
-		fHead = node->fNext;
-		delete node;
-	}
-}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00634f80
 twDir::twDir( const tString &name, tVolume volume, tDir parent ): tgDir( name, volume, parent )

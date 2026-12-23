@@ -28,7 +28,11 @@ public:
 	twIORequest( twIORequestType type, tPath path, void *buffer, unsigned long offset, unsigned long size, tPathCallback *callback );
 	// HYPOTHESIS: the copy assigns in its body, as twPath::mRead's argument copy default constructs
 	// the path before it copies the members.
-	twIORequest( const twIORequest &other ) { *this = other; }
+	twIORequest( const twIORequest &other ) { fn_00634810_copy( other ); }
+	// MATCH-ONLY: one inline level more than the constructor of f_04 has, as in
+	// twIORequestQueue::mAdd (STARFLEETOP 0x00634810) the path's assignment lies past VC6's eight
+	// levels of inline expansion and the path's constructor does not.
+	void	fn_00634810_copy( const twIORequest &other ) { *this = other; }
 	~twIORequest();
 
 	void	mProcessRequest( void );
@@ -77,6 +81,9 @@ public:
 	~twIORequestQueue();
 
 	void	mAdd( twIORequest request );
+	// MATCH-ONLY: two inline levels between mAdd and the queue's push, for the same reason.
+	void	fn_00634810_push( twIORequest &request )	{ fn_00634810_pushItem( request ); }
+	void	fn_00634810_pushItem( twIORequest &request )	{ f_08.push( request ); }
 
 	// HYPOTHESIS: inline, as AsynchIOMain tests the first entry under the mutex into a byte twice.
 	bool	fn_00633fe0_IsEmpty( void );
