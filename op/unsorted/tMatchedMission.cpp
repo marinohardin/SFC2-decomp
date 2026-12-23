@@ -29,6 +29,12 @@ tMatchedMission::tMatchedMission()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00427382
+// FUNCTION: STARFLEETOP 0x0053c7ae
+tMatchedMission::~tMatchedMission()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0053c8b4
 void tMatchedMission::StreamOut( nDataStore::tOutput& output ) const
 {
