@@ -69,7 +69,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00434fbe	tPagingMechanism::scalar_deleting_destructor	unsorted/tPagingMechanism.cpp	structural	85.833	4	0	
 0x0043577d	tgSoundPart::vfunction123	unsorted/tgSoundPart.cpp	structural	70.000	1	0	
 0x004363b3	tSafeArray<tClassTrackingInfo>::scalar_deleting_destructor	unsorted/fn_00436000.cpp	structural	85.833	4	0	
-0x0043e09e	FUN_0043e09e	unsorted/tSensorGroupSystem.cpp	structural	93.857	4	0	
 0x0043e201	FUN_0043e201	unsorted/tSensorGroupSystem.cpp	structural	37.143	155	0	
 0x0043e870	FUN_0043e870	unsorted/tSensorGroupSystem.cpp	structural	85.350	8	0	
 0x0043e911	FUN_0043e911	unsorted/tSensorGroupSystem.cpp	structural	85.406	42	0	
@@ -142,13 +141,11 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004d0ab3	FUN_004d0ab3	unsorted/tSFCPlayer.cpp	structural	22.812	48	0	
 0x004d158a	tSFCPlayer::vfunction17	unsorted/tSFCPlayer.cpp	structural	70.192	27	0	
 0x004d269b	FUN_004d269b	unsorted/fn_004D2000.cpp	structural	27.194	67	0	
-0x004d87e3	FUN_004d87e3	unsorted/tBaseWeapon.cpp	structural	42.482	101	0	
 0x004d9bfd	tDisruptorTube::vfunction133	unsorted/tDisruptorTube.cpp	structural	37.262	30	0	
-0x004d9c60	tDisruptorTube::vfunction124	unsorted/tDisruptorTube.cpp	structural	80.000	6	0	
+0x004d9c60	tDisruptorTube::vfunction124	unsorted/tDisruptorTube.cpp	structural	94.286	2	0	
 0x004dc8d0	tESG2::vfunction114	unsorted/tESG2.cpp	structural	63.048	51	0	
 0x004df200	tFusionCannon::vfunction133	unsorted/fn_004DF000.cpp	structural	83.875	14	0	
-0x004df7d1	tHeavyDisruptorTube::vfunction124	unsorted/tHeavyDisruptorTube.cpp	structural	80.000	6	0	
-0x004e0094	tHeavyPhotonTube::vfunction124	unsorted/tHeavyPhotonTube.cpp	order	92.857	2	0	
+0x004df7d1	tHeavyDisruptorTube::vfunction124	unsorted/tHeavyDisruptorTube.cpp	structural	94.286	2	0	
 0x004e04e2	tHeavyPhotonTube::vfunction142	unsorted/tHeavyPhotonTube.cpp	structural	63.519	12	0	
 0x004e0534	tHeavyPhotonTube::vfunction143	unsorted/tHeavyPhotonTube.cpp	structural	63.519	12	0	
 0x004e0c03	tHellbore::vfunction114	unsorted/tHellbore.cpp	structural	26.183	82	0	
@@ -374,10 +371,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0061eb30	tPath::mGetSize	Tiger/tgfsys.cpp	stack	99.966	3	0	
 0x0061ec40	tPath::mCreate	Tiger/tgfsys.cpp	stack	99.966	3	0	
 0x0061f910	tPathIterator::mAdd	Tiger/tgfsys.cpp	structural	57.504	74	0	
-0x00624b60	tString::operator+=	Tiger/tstring.cpp	structural	22.303	330	0	
-0x006257f0	tString::mToUpper	Tiger/tstring.cpp	structural	41.706	103	0	
-0x00625970	tString::mStrICmp	Tiger/tstring.cpp	structural	13.123	457	0	
-0x00625f50	NumToString	Tiger/tstring.cpp	structural	13.070	625	0	
+0x00625970	tString::mStrICmp	Tiger/tstring.cpp	structural	63.413	83	0	
 0x00627fa0	tZipInfoMgr::mInit	Tiger/tZipInfoMgr.cpp	structural	33.224	618	0	
 0x006285b0	tBasicSoundFileZip::~tBasicSoundFileZip	unsorted/tBasicSoundFileZip.cpp	reference-only	99.821	1	1	
 0x00629c40	tWinDbg::mWndProc	Tiger/Twdebug.cpp	structural	27.639	413	0	
