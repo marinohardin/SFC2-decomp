@@ -575,13 +575,13 @@ fn_0060b3f4_Object *fn_0060b3f4();
 
 
 
-// HYPOTHESIS: a global object at 0x0096e7c8 updated through 0x0051d7cf.
-class fn_0096e7c8_Object {
-public:
-	void fn_0051d7cf();
-};
+#include "unsorted/fn_0096e7c8_Object.h"
 
-extern fn_0096e7c8_Object g_0096e7c8;
+
+
+
+
+
 
 void fn_004ecf67();
 bool fn_0046aa94();

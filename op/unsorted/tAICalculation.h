@@ -24,6 +24,9 @@ public:
 	tAICalculation( char param_1, long param_2 );
 	// HYPOTHESIS: called by the constructor with 2; name and parameter meaning not recovered.
 	void fn_0051d9ba( long param_1 );
+	// HYPOTHESIS: 0x0051da47, called on the calculation while its result is not taken; taken to be
+	// this class's from its address.
+	void fn_0051da47( void );
 	// scalar deleting destructor 0x0051d997
 	virtual ~tAICalculation();
 	// slot 1 (0x0051da3d): a body the linker folded with others (tShipSystemMask::fn_0051da3d).
