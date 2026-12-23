@@ -15,38 +15,38 @@ tFx_PPDPulse* fn_00503dac()
 	return new tFx_PPDPulse;
 }
 
-// HYPOTHESIS: tProbeCell (vftable 0x007aaa54) has no header yet; base tFxCell_Base is not declared.
-// HYPOTHESIS: the original base class sets the byte at +4 before the derived vtable store.
-class tFxCell_Base
-{
-public:
-	tFxCell_Base() { m04 = 1; }
-	char m04;
-};
+// The class is in unsorted/tProbeCell.h; empty lines keep the line numbers.
+#include "unsorted/tProbeCell.h"
 
-class tProbeCell : public tFxCell_Base
-{
-public:
-	tProbeCell(const float* a, const float* b);
-	virtual ~tProbeCell();
-	// HYPOTHESIS: slots 6 and 7 of 0x007aaa54; slots 1 to 5 (see unsorted/tProbeHead.h) are not declared.
-	virtual float fn_00503efa();
-	virtual float* fn_00503f01();
-	float m08;
-	float m0c;
-	float m10;
-	float m14;
-	float m18;
-	float m1c;
-	float m20;
-	float m24;
-	float m28;
-	float m2c;
-	float m30;
-	char pad34[8];
-	float m3c[3];
-	float m48[3];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 extern float g_0092f61c;
 float fn_004baeb1(float x);
@@ -54,7 +54,7 @@ float fn_004baeb1(float x);
 // FUNCTION: STARFLEETOP 0x00503e41
 tProbeCell::tProbeCell(const float* a, const float* b)
 {
-	m08 = 0;
+	// the base clears m08 first
 	m08 = g_0092f61c;
 	m1c = 0.5f;
 	m0c = 1.0f;
@@ -96,22 +96,22 @@ float* tProbeCell::fn_00503f01()
 extern char* g_00967484;
 
 // FUNCTION: STARFLEETOP 0x00503fba
-void* fn_00503fba()
+void* tProbeCell::operator new(size_t size)
 {
 	char* p = g_00967484;
 	if (p) {
 		g_00967484 = *(char**)(p + 0x34);
 		return p;
 	}
-	return operator new(0x54);
+	return ::operator new(0x54);
 }
 
 // FUNCTION: STARFLEETOP 0x00503fd6
-void fn_00503fd6(char* p)
+void tProbeCell::operator delete(void* p)
 {
 	if (p) {
-		*(char**)(p + 0x34) = g_00967484;
-		g_00967484 = p;
+		*(char**)((char*)p + 0x34) = g_00967484;
+		g_00967484 = (char*)p;
 	}
 }
 

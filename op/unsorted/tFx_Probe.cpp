@@ -7,11 +7,14 @@
 // RTTI: tFx_Disruptor. 0x005040b3, its slot 9, lies in this unit's range (op/UNITS.tsv).
 #include "unsorted/tFx_Disruptor.h"
 #include "unsorted/tFx_Probe.h"
+#include "unsorted/tProbeCell.h"
 #include "unsorted/tApp3dBase.h"
 
 extern tMatrix gMatrix_0092f5b8;
 extern tMatrix gMatrix_00967488;
 extern long g_0092f5fc;
+
+float frand();
 
 
 
@@ -29,16 +32,14 @@ bool tFx_Disruptor::vfunction9()
 	return field_3c;
 }
 
-void fn_00503fd6(char* p) throw();	// MATCH-ONLY: without throw() the destructor gets an EH frame the original lacks
-
 // FUNCTION: STARFLEETOP 0x005040f4
 // FUNCTION: STARFLEETOP 0x00504110
 tFx_Probe::~tFx_Probe()
 {
-	char* cell = (char*)field_80;
+	tProbeCell* cell = (tProbeCell*)field_80;
 	while (cell) {
-		char* next = *(char**)(cell + 0x34);
-		fn_00503fd6(cell);
+		tProbeCell* next = cell->m34;
+		delete cell;
 		cell = next;
 	}
 }
@@ -69,4 +70,45 @@ void tFx_Probe::vfunction2(void *a)
 		view->mEnableGlobalBlend(blend);
 		view->mSetCameraMtx(gMatrix_0092f5b8);
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00504206
+void tFx_Probe::vfunction13()
+{
+	tProbeCell* cell = (tProbeCell*)field_80;
+	while (cell)
+	{
+		tProbeCell* next = cell->m34;
+		cell->vfunction2();
+		if (!cell->m04)
+		{
+			if (cell->m38)
+				cell->m38->m34 = next;
+			else
+				field_80 = next;
+			if (next)
+				next->m38 = cell->m38;
+			delete cell;
+		}
+		cell = next;
+	}
+
+	if (field_3c)
+	{
+		if (frand() < 0.8f)
+		{
+			tProbeCell* cell = new tProbeCell((const float*)&field_20,
+				(const float*)&((tPoint3(0.0f, 0.0f, 0.0f) - field_2c) * 0.1f));
+			if (cell)
+			{
+				cell->m38 = 0;
+				if (field_80)
+					((tProbeCell*)field_80)->m38 = cell;
+				cell->m34 = (tProbeCell*)field_80;
+				field_80 = cell;
+			}
+		}
+	}
+	else if (!field_80)
+		vfunction10();
 }

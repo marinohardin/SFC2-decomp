@@ -10,6 +10,12 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tListBox_Base.h"	// HYPOTHESIS: g_00c69100 is declared there for now
 #include "unsorted/tUIStage.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tNetMsg_kMoveTo.h"
+#include "unsorted/tNetMsg_kMoveInDirection.h"
+
+char fn_0046a9f3();
+short ArcTangent( float x, float y );
 
 extern tUIStage g_0092e4a0;
 extern tEntityMgr g_008e1060;
@@ -29,6 +35,7 @@ public:
 	virtual void vfunction8( const tRect *area );
 	virtual bool vfunction31( c_tListBox_Base_Event *event );
 	virtual void vfunction42();
+	virtual void vfunction43( tPoint pt );
 
 	int field_110;
 	// 0x004c1919 destroys it: a tSpriteCntl.
@@ -47,6 +54,8 @@ public:
 	tPoint field_404[ 0x50 ];
 	int field_544[ 0x50 ];
 
+	// 0x004cea3a: turns a point of the screen into a position on the map; false when it is outside.
+	bool fn_004cea3a( tPoint *pt, tPoint3 *pos );
 	void fn_004ceb50( int n );
 };
 
@@ -148,4 +157,34 @@ bool t2DMapControl::vfunction31( c_tListBox_Base_Event *event )
 		return tControl::vfunction31( event );
 	}
 	return false;
+}
+
+// Orders the player's ship to the point clicked, or to turn towards it.
+// FUNCTION: STARFLEETOP 0x004ce947
+void t2DMapControl::vfunction43( tPoint pt )
+{
+	field_74.fn_0067f090( (tVisGroup *)this, 2, 0 );
+	if ( fn_0046a9f3() )
+	{
+		tPoint3 pos;
+		if ( fn_004cea3a( &pt, &pos ) )
+		{
+			int id = ( (tObject_00525081 *)&g_008e1060 )->fn_00525081();
+			tNetMsg_kMoveTo msg;
+			msg.field_4 = pos;
+			( (tEntityShip *)g_008e1060.fn_0042496f( id ) )->fn_00414cad( &msg );
+		}
+	}
+	else
+	{
+		tPoint3 pos;
+		if ( fn_004cea3a( &pt, &pos ) )
+		{
+			int id = ( (tObject_00525081 *)&g_008e1060 )->fn_00525081();
+			tPoint3 toPoint = pos - g_008e1060.mGetPlayersControledEntity()->fCurrPos;
+			toPoint.mNormalize();
+			tNetMsg_kMoveInDirection msg( ArcTangent( toPoint.x, toPoint.y ) & 0x1fff, 0 );
+			( (tEntityShip *)g_008e1060.fn_0042496f( id ) )->fn_00414bfa( &msg );
+		}
+	}
 }
