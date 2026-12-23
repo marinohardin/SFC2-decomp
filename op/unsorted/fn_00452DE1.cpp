@@ -132,7 +132,7 @@ unsigned int tIndividualShipSystem::vfunction22(int param_1, unsigned int param_
 	param_2 = mStreamOutSystemSpecificData(s, param_2, param_3);
 	if (field_24)
 	{
-		tIndividualShipSystem* pSystem = field_24->vfunction2();
+		tIndividualShipSystem* pSystem = (tIndividualShipSystem*)field_24->vfunction3();
 		while (pSystem)
 		{
 			pSystem->vfunction22(param_1, param_2, param_3);
