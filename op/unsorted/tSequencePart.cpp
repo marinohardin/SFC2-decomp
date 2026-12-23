@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSequencePart.cpp
-// Functions: 0x0066c220 to 0x0066c230, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+//	tSequencePart members that stand apart from tsequence.cpp; original file unknown.
+
+#include "Tiger/tsequence.h"
+
+
+// MATCH-ONLY: the SDK header defines this in the class; defined here to get the out-of-line copy.
+// FUNCTION: STARFLEETOP 0x0066c220
+void tSequencePart::mSetSeed(int32u newSeed)
+{
+	fSeed = newSeed;
+	fPreviousResult = newSeed;
+}

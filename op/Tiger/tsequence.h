@@ -44,11 +44,7 @@ public:
 		}
 	};
 
-	virtual void	mSetSeed(int32u newSeed)
-	{
-		fSeed = newSeed;
-		fPreviousResult = newSeed;
-	}
+	virtual void	mSetSeed(int32u newSeed);
 
 	virtual int32u	mGetSeed(void) { return fSeed; }
 

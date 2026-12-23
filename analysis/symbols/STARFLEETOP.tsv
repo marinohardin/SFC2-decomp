@@ -17404,7 +17404,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0066c1a0	function	tCRandomSequence::~tCRandomSequence	tCRandomSequence	??1tCRandomSequence@@UAE@XZ	claim		claim
 0x0066c1c0	function	tCRandomSequence::mSetSeed	tCRandomSequence	?mSetSeed@tCRandomSequence@@UAEXK@Z	claim		claim
 0x0066c1e0	function	tCRandomSequence::mGenerateNumber	tCRandomSequence	?mGenerateNumber@tCRandomSequence@@MAEKXZ	claim		claim
-0x0066c220	function	tSequencePart::mSetSeed	tSequencePart	?mSetSeed@tSequencePart@@UAEXK@Z	mangled		mangled
+0x0066c220	function	tSequencePart::mSetSeed	tSequencePart	?mSetSeed@tSequencePart@@UAEXK@Z	claim		mangled
 0x0066c230	function	tSequencePart::mQuickGet	tSequencePart				sdk
 0x0066c240	function	tSequencePart::`scalar_deleting_destructor'	tSequencePart	??_GtSequencePart@@UAEPAXI@Z	mangled		mangled
 0x0066c270	function	tUniFont::mSetFontID	tUniFont	?mSetFontID@tUniFont@@QAEXK@Z	claim		claim
