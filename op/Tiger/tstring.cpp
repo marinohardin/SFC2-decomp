@@ -733,13 +733,12 @@ tString::iterator tString::iterator::operator-(int32 n)
 {
 	if (!fString)
 		throw "Access to uninitialized iterator";
-	int32 index = fIndex - n;
-	if (index < 0 || index > fString->fInstanceControl.fDataCount)
+	// MATCH-ONLY: the original (/Ob2) inlines fString->mStrLen() and iterator(const iterator &) here.
+	if (fIndex - n < 0 || fIndex - n > fString->fInstanceControl.fDataCount)
 		throw "Access past bounds of tString";
-	iterator r;
-	r.fIndex = index;
-	r.fString = fString;
-	return r;
+	iterator temp(*this, fn_kInlineTwin);
+	temp.fIndex -= n;
+	return iterator(temp, fn_kInlineTwin);
 }
 
 // FUNCTION: STARFLEETOP 0x006254f0
