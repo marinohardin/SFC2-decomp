@@ -7,6 +7,191 @@
 
 #include "unsorted/twDLLMgrBase.h"
 
+// FUNCTION: STARFLEETOP 0x006b58c0
+unsigned char twDLLMgrBase::mInit( const char *path, const char *subPath, const char *pattern )
+{
+	mDone();
+
+	const UINT kOldErrorMode = SetErrorMode( SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX );
+	HINSTANCE hInst = GetModuleHandleA( 0 );
+	char fullPath[260];
+
+	int length;
+	char *pAppend;
+	int subDirMode;
+
+	// HYPOTHESIS: the endless loop and its labels. The original tests the count at the bottom and
+	// jumps back to the top, which a for loop does not give.
+	int searchMode = 0;
+	while( 1 )
+	{
+		switch( searchMode )
+		{
+			case 0:
+				if( path == 0 )
+				{
+					goto next;
+				}
+				strcpy( fullPath, path );
+				if( strlen( fullPath ) == 0 )
+				{
+					goto next;
+				}
+				break;
+			case 1:
+			{
+				if( GetModuleFileNameA( hInst, fullPath, sizeof( fullPath ) - 1 ) == 0 )
+				{
+					goto next;
+				}
+				char *slash = strrchr( fullPath, '\\' );
+				if( slash == 0 )
+				{
+					goto next;
+				}
+				*slash = 0;
+				break;
+			}
+			case 2:
+				if( GetCurrentDirectoryA( sizeof( fullPath ) - 1, fullPath ) == 0 )
+				{
+					goto next;
+				}
+				break;
+			case 3:
+			{
+				static const char *kEnvStr = "QSDRIVERS";
+				if( GetEnvironmentVariableA( kEnvStr, fullPath, sizeof( fullPath ) ) == 0 )
+				{
+					goto next;
+				}
+				length = strlen( fullPath );
+				if( length == 0 )
+				{
+					goto next;
+				}
+				if( fullPath[0] == '"' && fullPath[length - 1] == '"' )
+				{
+					length -= 2;
+					for( int i = 0; i < length; i++ )
+					{
+						fullPath[i] = fullPath[i + 1];
+					}
+					fullPath[length] = 0;
+				}
+				break;
+			}
+			default:
+				SetErrorMode( kOldErrorMode );
+				return 0;
+		}
+
+		length = strlen( fullPath );
+		if( length == 0 )
+		{
+			goto next;
+		}
+		if( fullPath[length - 1] != '\\' )
+		{
+			fullPath[length] = '\\';
+			fullPath[length + 1] = 0;
+			length++;
+		}
+		pAppend = fullPath + length;
+
+		for( subDirMode = 0; subDirMode < 4; subDirMode++ )
+		{
+			switch( subDirMode )
+			{
+				case 0:
+					if( subPath == 0 || *subPath == 0 )
+					{
+						continue;
+					}
+					strcpy( pAppend, subPath );
+					break;
+				case 1:
+					*pAppend = 0;
+					break;
+				case 2:
+					strcpy( pAppend, "DLL" );
+					break;
+				case 3:
+					strcpy( pAppend, "DRIVERS" );
+					break;
+				default:
+					continue;
+			}
+
+			length = strlen( fullPath );
+			if( fullPath[length - 1] != '\\' )
+			{
+				fullPath[length] = '\\';
+				fullPath[length + 1] = 0;
+				length++;
+			}
+			char *pName = fullPath + length;
+			strcpy( pName, pattern != 0 ? pattern : "*.dll" );
+
+			WIN32_FIND_DATAA fdata;
+			HANDLE handle = FindFirstFileA( fullPath, &fdata );
+			if( handle == INVALID_HANDLE_VALUE )
+			{
+				continue;
+			}
+			do
+			{
+				if( !( fdata.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY ) )
+				{
+					strcpy( pName, fdata.cFileName );
+					tDLLInfo *info = new tDLLInfo;
+					if( info != 0 )
+					{
+						int id = field_8;
+						info->field_000 = 0;
+						strcpy( info->field_004, fullPath );
+						info->field_108 = id;
+						info->field_10c = 0;
+						info->field_110 = 0;
+						info->field_114 = 0;
+						info->field_118 = 0;
+						for( int i = 0; i < 8; i++ )
+						{
+							info->field_11c[i] = 0;
+						}
+						info->field_000 = field_4;
+						field_4 = info;
+						field_8++;
+					}
+					else
+					{
+						FindClose( handle );
+						mDone();
+						SetErrorMode( kOldErrorMode );
+						return 0;
+					}
+				}
+			}
+			while( FindNextFileA( handle, &fdata ) );
+			FindClose( handle );
+			if( field_8 > 0 )
+			{
+				goto done;
+			}
+		}
+next:
+		searchMode++;
+		if( searchMode >= 4 )
+		{
+			break;
+		}
+	}
+
+done:
+	SetErrorMode( kOldErrorMode );
+	return field_8 > 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006b5ca0
 void twDLLMgrBase::mDone()
 {
