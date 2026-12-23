@@ -339,22 +339,22 @@
 
 // tCountMap, tValueCountMap and tCookieManager are declared in Tiger/tCountMap.h, as
 // unsorted/fn_00436000.cpp uses them too; these lines keep the line numbers.
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+
+// MATCH-ONLY: declared with its reason in Tiger/tCountMap.h.
+template <class tCookieType, class tObjectType>
+inline tObjectType &tCookieManager<tCookieType,tObjectType>::fn_0061d8b0_mResolve( tCookieType &cookie )
+{
+	int32u	index = cookie.fCookie & 0xff;
+	tMap::iterator it( fValues.fMaps[index].fHead );
+
+	for ( ; it.fNode != 0; it++ )
+		if ( !( (*it).fKey != cookie ) )
+			break;
+	if ( it.fNode == 0 || it.fNode->fCount == 0 )
+		throw "Use of invalid cookie to resolve an item";
+	return fValues.fMaps[cookie.fCookie & 0xff].fn_0061d8b0_index( cookie );
+}
+
 //
 //
 //

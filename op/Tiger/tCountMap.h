@@ -259,19 +259,10 @@ public:
 
 	// MATCH-ONLY: mResolve as tVolume::mGetSortName (STARFLEETOP 0x0061d8b0) has it, with the
 	// bucket index held in a local for the search (the original folds the index's increment into
-	// the lea), the comparison taken as a truth value and operator[] expanded inline.
-	tObjectType &fn_0061d8b0_mResolve( tCookieType &cookie )
-	{
-		int32u	index = cookie.fCookie & 0xff;
-		tMap::iterator it( fValues.fMaps[index].fHead );
-
-		for ( ; it.fNode != 0; it++ )
-			if ( !( (*it).fKey != cookie ) )
-				break;
-		if ( it.fNode == 0 || it.fNode->fCount == 0 )
-			throw "Use of invalid cookie to resolve an item";
-		return fValues.fMaps[cookie.fCookie & 0xff].fn_0061d8b0_index( cookie );
-	}
+	// the lea), the comparison taken as a truth value and operator[] expanded inline. Defined in
+	// Tiger/tgfsys.cpp, its only user: unsorted/twPath.cpp instantiates the class, and this body
+	// would need a default twPath and emit a second ~tPath there.
+	tObjectType &fn_0061d8b0_mResolve( tCookieType &cookie );
 
 	// MATCH-ONLY: mResolve as tFileSession::mGetAppPath (STARFLEETOP 0x0061c070) has it, calling
 	// the out-of-line tCountMap::find where tFileSession::mGetNamedVolume has the search expanded
@@ -362,11 +353,12 @@ public:
 	tValueCountMap<tCookieType,tObjectType,std::less<tCookieType> >	fValues;	// +0x04
 };
 
-// The exe holds the tVolume and tDir instances out of line; unsorted/twPath.cpp instantiates them.
+// The exe holds these three instances out of line; unsorted/twPath.cpp instantiates them.
 // HYPOTHESIS: the iterator is declared first and the search assigned to it, as the original frame
 // has a slot for the returned iterator that initializing from the search does not give.
 // FUNCTION: STARFLEETOP 0x00621680
 // FUNCTION: STARFLEETOP 0x00621820
+// FUNCTION: STARFLEETOP 0x00621940
 template <class tCookieType, class tObjectType>
 inline void tCookieManager<tCookieType,tObjectType>::mRemove( tCookieType &cookie )
 {

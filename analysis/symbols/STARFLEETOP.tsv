@@ -16168,7 +16168,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00621680	function	tCookieManager<tVolume,twVolume>::mRemove	tCookieManager<tVolume,twVolume>	?mRemove@?$tCookieManager@VtVolume@@VtwVolume@@@@QAEXAAVtVolume@@@Z	claim		mangled
 0x006217a0	function	tFSCookiePart::Search_tFSCookiePart	tFSCookiePart	?Search_tFSCookiePart@tFSCookiePart@@SAPAV1@XZ	mangled		mangled
 0x00621820	function	tCookieManager<tDir,twDir>::mRemove	tCookieManager<tDir,twDir>	?mRemove@?$tCookieManager@VtDir@@VtwDir@@@@QAEXAAVtDir@@@Z	claim		mangled
-0x00621940	function	tCookieManager<tPath,twPath>::mRemove	tCookieManager<tPath,twPath>	?mRemove@?$tCookieManager@VtPath@@VtwPath@@@@QAEXAAVtPath@@@Z	mangled		mangled
+0x00621940	function	tCookieManager<tPath,twPath>::mRemove	tCookieManager<tPath,twPath>	?mRemove@?$tCookieManager@VtPath@@VtwPath@@@@QAEXAAVtPath@@@Z	claim		mangled
 0x00621a60	function	tValueCountMap<tVolume,twVolume,std::less<tVolume>_>::end	tValueCountMap<tVolume,twVolume,std::less<tVolume>_>	?end@?$tValueCountMap@VtVolume@@VtwVolume@@U?$less@VtVolume@@@std@@@@QAE?AViterator@1@XZ	mangled		mangled
 0x00621aa0	function	tValueCountMap<tSession,tFSSession,std::less<tSession>_>::iterator::operator++	tValueCountMap<tSession,tFSSession,std::less<tSession>_>::iterator	??Eiterator@?$tValueCountMap@VtSession@@VtFSSession@@U?$less@VtSession@@@std@@@@QAE?AV01@H@Z	mangled		mangled
 0x00621b60	function	tCountMap<tSession,tFSSession,std::less<tSession>_>::find	tCountMap<tSession,tFSSession,std::less<tSession>_>	?find@?$tCountMap@VtSession@@VtFSSession@@U?$less@VtSession@@@std@@@@QAE?AViterator@1@AAVtSession@@@Z	mangled		mangled
