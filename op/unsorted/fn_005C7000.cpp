@@ -72,3 +72,49 @@ fn_005c72c4_tree::_Pairib fn_005c72c4_tree::fn_005c72c4(const fn_00715c00_key &_
 		return (_Pairib(fn_005c73b9(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
 }
+
+#include "Common/Thread/Optex.h"
+
+// The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
+// copy (0x004296c8). The original sets no unwind state before calling it.
+// MATCH-ONLY: the SDK declares no throw(); the build otherwise keeps the unwind state store
+// (as in unsorted/fn_005C8700.cpp).
+// HYPOTHESIS: it belongs in Common/Thread/Optex.h, shared by the units, once they can move.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// MATCH-ONLY: the cast below names the folded Done (0x005f4352) by its one symbol, declared as in
+// unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp.
+class tAccessPointer_0060422e
+{
+public:
+	void Done();
+};
+
+// HYPOTHESIS: an out-of-line copy of the SDK's tAccessPointer destructor, by its body (Done at
+// 0x005f4352, then the tOptex at +0); the instantiation is not identified.
+class tAccessPointer_005c756d
+{
+public:
+	tOptex	field_00;
+	~tAccessPointer_005c756d();
+};
+
+// FUNCTION: STARFLEETOP 0x005c756d
+tAccessPointer_005c756d::~tAccessPointer_005c756d()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}

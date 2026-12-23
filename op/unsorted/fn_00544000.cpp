@@ -135,6 +135,43 @@ template<> void tSingleAccessWrapper< std::vector< fn_00544725_elem > >::Delete(
 	fPointerOptex.Leave();
 }
 
+// MATCH-ONLY: the casts below name the folded Done (0x005f4352) by its one symbol, declared as in
+// unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp.
+class tAccessPointer_0060422e
+{
+public:
+	void Done();
+};
+
+// HYPOTHESIS: an out-of-line copy of the SDK's tAccessPointer destructor, by its body (Done at
+// 0x005f4352, then the tOptex at +0); the instantiation is not identified.
+class tAccessPointer_005448c5
+{
+public:
+	tOptex	field_00;
+	~tAccessPointer_005448c5();
+};
+
+// FUNCTION: STARFLEETOP 0x005448c5
+tAccessPointer_005448c5::~tAccessPointer_005448c5()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// HYPOTHESIS: one more such copy, by the same body; the instantiation is not identified.
+class tAccessPointer_005448f0
+{
+public:
+	tOptex	field_00;
+	~tAccessPointer_005448f0();
+};
+
+// FUNCTION: STARFLEETOP 0x005448f0
+tAccessPointer_005448f0::~tAccessPointer_005448f0()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
 #include "Common/DataStore/DataStoreOutput.h"
 
 // HYPOTHESIS: the vector writer instantiated for std::string (the size, then each string).
