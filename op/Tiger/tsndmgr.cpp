@@ -181,23 +181,23 @@ unsigned char	tAFPlayInfo::mIsThisInThisGroup( long value )
 	long	wanted = value;
 	long	pos = 0;
 	long	found;
-	if ( wanted == 0 || sscanf( field_0xc, "%ld", &found ) <= 0 || wanted == found || found == 0 )
+	if ( wanted == 0 || sscanf( field_0xc, "%ld", &found ) <= 0 )
 		return 1;
-	do
+	while ( wanted != found && found != 0 )
 	{
-		char	c = field_0xc[pos];
-		if ( c == 0 )
+		if ( field_0xc[pos] == 0 )
 			return 0;
-		while ( c != ',' && c != ';' && c != 0 )
-			c = field_0xc[++pos];
+		while ( field_0xc[pos] != ',' && field_0xc[pos] != ';' && field_0xc[pos] != 0 )
+			pos++;
 		if ( field_0xc[pos] != 0 )
 			pos++;
 		if ( sscanf( &field_0xc[pos], "%ld", &found ) <= 0 )
 			return 0;
-	} while ( wanted != found && found != 0 );
+		if ( wanted == found || found == 0 )
+			return 1;
+	}
 	return 1;
 }
-
 #include "Tiger/tpart.h"
 #include "Tiger/tclock.h"
 #include "unsorted/tRegisteredAudioType.h"
