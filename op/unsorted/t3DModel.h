@@ -24,7 +24,7 @@ public:
     virtual bool vfunction2(unsigned long end, tStream_BasicFile* stream, tEntry_0042f918* entries, char* strings) = 0;
     virtual void vfunction3(tView3D* param_1, tEntry_0042f918* param_2, float param_3, int param_4) = 0;
     virtual void vfunction4(tView3D* param_1, tEntry_0042f918* param_2, float param_3, float param_4, int param_5) = 0;
-    virtual void vfunction5(void* param_1, int param_2, unsigned int param_3, void* param_4) = 0;
+    virtual void vfunction5(tView3D* param_1, tEntry_0042f918* param_2, unsigned int param_3, int param_4) = 0;
     virtual void vfunction6(float param_1) = 0;
     // slots 6 to 11.
     virtual unsigned int fn_0042ee67() = 0;

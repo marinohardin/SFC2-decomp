@@ -1535,7 +1535,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042e4b2	function	fn_0042e4b2	tModel0	?vfunction3@tModel0@@UAEXPAVtView3D@@PAUtEntry_0042f918@@MH@Z	claim		vtable
 0x0042e650	function	fn_0042e650	tModel0	?vfunction6@tModel0@@UAEXM@Z	claim		vtable
 0x0042e6d0	function	fn_0042e6d0	tModel0	?vfunction4@tModel0@@UAEXPAVtView3D@@PAUtEntry_0042f918@@MMH@Z	claim		vtable
-0x0042e9d6	function	fn_0042e9d6	tModel0				vtable
+0x0042e9d6	function	fn_0042e9d6	tModel0	?vfunction5@tModel0@@UAEXPAVtView3D@@PAUtEntry_0042f918@@IH@Z	claim		vtable
 0x0042eb52	function	fn_0042eb52	tModel0				vtable
 0x0042ee2c	function	fn_0042ee2c		??4fn_0042ee2c_Object@@QAEAAV0@ABV0@@Z	claim		none
 0x0042ee67	function	fn_0042ee67	tModel0	?fn_0042ee67@tModel0@@UAEIXZ	claim		none
