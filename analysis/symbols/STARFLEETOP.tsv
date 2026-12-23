@@ -6572,7 +6572,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004db5fd	function	fn_004db5fd	tDroneRack				vtable
 0x004db65f	function	fn_004db65f	tDroneRack	?vfunction100@tDroneRack@@UAEXXZ	claim		none
 0x004db680	function	fn_004db680	tDroneRack	?vfunction102@tDroneRack@@UAEXXZ	claim		none
-0x004db6e7	function	fn_004db6e7	tDroneRack	?vfunction74@tDroneRack@@UAEMMM@Z	claim		vtable
+0x004db6e7	function	fn_004db6e7	tDroneRack	?vfunction74@tDroneRack@@UAEMMM@Z	claim		none
 0x004db81c	function	fn_004db81c	tDroneRack	?vfunction135@tDroneRack@@UAEME@Z	claim		none
 0x004db853	function	fn_004db853					none
 0x004db85d	function	fn_004db85d					none
@@ -6633,7 +6633,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dc39e	function	tESG2::~tESG2	tESG2	??1tESG2@@UAE@XZ	claim		claim
 0x004dc3e2	function	fn_004dc3e2	tESG2	?vfunction102@tESG2@@UAEXXZ	claim		none
 0x004dc479	function	fn_004dc479	tESG2	?vfunction63@tESG2@@UAEXXZ	claim		none
-0x004dc47e	function	fn_004dc47e	tESG2	?mStreamOutSystemSpecificData@tESG2@@UAEIAAVtSFCStream@@II@Z	claim		vtable
+0x004dc47e	function	tESG2::mStreamOutSystemSpecificData	tESG2	?mStreamOutSystemSpecificData@tESG2@@UAEIAAVtSFCStream@@II@Z	claim		claim
 0x004dc62d	function	fn_004dc62d	tESG2	?fn_004dc62d@tESG2@@QAEXXZ	claim		none
 0x004dc6b5	function	fn_004dc6b5	tESG2	?vfunction105@tESG2@@UAEXH@Z	claim		none
 0x004dc6cc	function	fn_004dc6cc	tESG2	?vfunction74@tESG2@@UAEMMM@Z	claim		none
@@ -6907,7 +6907,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e46ae	function	fn_004e46ae	tPhaserA	?vfunction124@tPhaserA@@UAEXH@Z	claim		none
 0x004e46f4	function	fn_004e46f4	tPhaserA	?vfunction143@tPhaserA@@UAEMDE@Z	claim		none
 0x004e4727	function	fn_004e4727	tPhaserA	?vfunction142@tPhaserA@@UAEMDE@Z	claim		none
-0x004e475a	function	fn_004e475a		?fn_004e475a@tPhaserA@@QAEHXZ	claim		none
+0x004e475a	function	fn_004e475a	tPhaserA	?fn_004e475a@tPhaserA@@QAEHXZ	claim		none
 0x004e48cc	function	fn_004e48cc	tPhaserA	?vfunction118@tPhaserA@@UAEME@Z	claim		none
 0x004e48e4	function	fn_004e48e4	tPhaserA	?vfunction114@tPhaserA@@UAEMEHH@Z	claim		none
 0x004e492c	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect	?fn_004e492c@tPhaserA@@QAEXM@Z	claim		rtti
@@ -7006,7 +7006,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e775b	function	tPlasmaLauncher::mStreamOutSystemSpecificData	tPlasmaLauncher	?mStreamOutSystemSpecificData@tPlasmaLauncher@@UAEIAAVtSFCStream@@II@Z	claim		claim
 0x004e779b	function	fn_004e779b	tPlasmaLauncher	?vfunction142@tPlasmaLauncher@@UAEMDE@Z	claim		none
 0x004e7869	function	fn_004e7869	tPlasmaLauncher	?vfunction143@tPlasmaLauncher@@UAEMDE@Z	claim		none
-0x004e7949	function	tPlasmaLauncher::tPlasmaLauncher	tPlasmaLauncher	??0tPlasmaLauncher@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		rtti
+0x004e7949	function	tPlasmaLauncher::tPlasmaLauncher	tPlasmaLauncher	??0tPlasmaLauncher@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		claim
 0x004e7bb8	function	fn_004e7bb8	tPlasmaLauncher	?vfunction80@tPlasmaLauncher@@UAEXXZ	claim		none
 0x004e7be1	thunk	fn_004e7be1	tBaseWeapon				vtable
 0x004e7be6	function	fn_004e7be6	tPlasmaLauncher	?vfunction105@tPlasmaLauncher@@UAEXH@Z	claim		none
@@ -7120,7 +7120,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004eb76a	function	fn_004eb76a	tTRBeam	?vfunction118@tTRBeam@@UAEME@Z	claim		none
 0x004eb79a	function	fn_004eb79a	tTRBeam				vtable
 0x004eb7f9	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect	?fn_004eb7f9@tTRBeam@@QAEXM@Z	claim		rtti
-0x004eb8c2	function	fn_004eb8c2	tTRBeam	?vfunction136@tTRBeam@@UAEHD@Z	claim		vtable
+0x004eb8c2	function	fn_004eb8c2	tTRBeam	?vfunction136@tTRBeam@@UAEHD@Z	claim		none
 0x004eb9da	function	fn_004eb9da					none
 0x004eb9e4	function	fn_004eb9e4					none
 0x004eb9fa	function	tTRBeamLight_Creator::tTRBeamLight_Creator	tTRBeamLight_Creator	??0tTRBeamLight_Creator@@QAE@XZ	claim		claim
@@ -18905,7 +18905,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b2a95	function	fn_006b2a95					none
 0x006b2ad0	function	tGDISurfMgr::mInitWindowed	tGDISurfMgr	?mInitWindowed@tGDISurfMgr@@UAEEIIIPAX0@Z	claim		claim
 0x006b2b30	function	tGDISurfMgr::mDone	tGDISurfMgr	?mDone@tGDISurfMgr@@UAEXXZ	claim		claim
-0x006b2e40	function	tGDISurfMgr::mCreateSurface	tGDISurfMgr	?mCreateSurface@tGDISurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z	claim		sdk
+0x006b2e40	function	tGDISurfMgr::mCreateSurface	tGDISurfMgr	?mCreateSurface@tGDISurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z	claim		claim
 0x006b3196	function	fn_006b3196					none
 0x006b31c5	function	fn_006b31c5					none
 0x006b31d9	function	fn_006b31d9					none
@@ -18923,7 +18923,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b3350	function	fn_006b3350	tListMemberWithHandle				vtable
 0x006b3360	function	tDDSurfMgr::mResetDataMembers	tDDSurfMgr	?mResetDataMembers@tDDSurfMgr@@IAEXXZ	claim		claim
 0x006b3440	function	fn_006b3440		??_GtDDSurfMgr@@UAEPAXI@Z	add		none
-0x006b37b0	function	tDDSurfMgr::mDone	tDDSurfMgr	?mDone@tDDSurfMgr@@UAEXXZ	claim		sdk
+0x006b37b0	function	tDDSurfMgr::mDone	tDDSurfMgr	?mDone@tDDSurfMgr@@UAEXXZ	claim		claim
 0x006b3e10	function	tDDSurfMgr::mInitInterfaces	tDDSurfMgr	?mInitInterfaces@tDDSurfMgr@@IAEEXZ	claim		claim
 0x006b3f80	function	tDDSurfMgr::mDDThrow	tDDSurfMgr	?mDDThrow@tDDSurfMgr@@IAAXJPBDH0ZZ	claim		claim
 0x006b3ffe	function	fn_006b3ffe					none
@@ -18964,8 +18964,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b6911	function	fn_006b6911					none
 0x006b6960	function	EmitTransparentRun		?EmitTransparentRun@@YAKPAXKHI@Z	claim		claim
 0x006b69d6	function	fn_006b69d6					none
-0x006b6a10	function	fn_006b6a10		?ConvertToNative@@YAIABVtGLPixFmt@@IPBUtGLRgbQuad@@@Z	claim		none
-0x006b6af0	function	fn_006b6af0		?EmitRun@@YAKPAXKHABVtGLPixFmt@@IIPBUtGLRgbQuad@@E@Z	claim		none
+0x006b6a10	function	ConvertToNative		?ConvertToNative@@YAIABVtGLPixFmt@@IPBUtGLRgbQuad@@@Z	claim		claim
+0x006b6af0	function	EmitRun		?EmitRun@@YAKPAXKHABVtGLPixFmt@@IIPBUtGLRgbQuad@@E@Z	claim		claim
 0x006b6d4d	function	fn_006b6d4d					none
 0x006b6d80	function	fn_006b6d80		?EmitAntiRun@@YAKPAXKHABVtGLPixFmt@@IPBXPBUtGLRgbQuad@@E@Z	add		none
 0x006b703a	function	fn_006b703a					none

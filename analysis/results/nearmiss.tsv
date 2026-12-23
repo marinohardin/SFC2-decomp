@@ -156,7 +156,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004e572e	tPhaserXBank::vfunction135	unsorted/tPhaserXBank.cpp	structural	94.143	5	0	
 0x004e5e83	FUN_004e5e83	unsorted/fn_004E5C2F.cpp	structural	70.000	1	0	
 0x004e6b9f	tPhotonTube::vfunction142	unsorted/tPhotonTube.cpp	structural	68.269	10	0	
-0x004e8a69	tPlasmaLauncher::vfunction65	unsorted/tPlasmaLauncher.cpp	structural	94.961	15	0	
 0x004ea775	tPPD::vfunction133	unsorted/tPPD.cpp	structural	25.814	35	0	
 0x004ed8b7	tFx_Corpses::tFx_Corpses	unsorted/tFx_Corpses.cpp	reference-only	99.732	3	3	
 0x004efec1	tFx_Drone::vfunction16	unsorted/tFx_Drone.cpp	structural	98.031	12	0	
@@ -434,7 +433,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00661220	FUN_00661220	unsorted/fn_00661000.cpp	structural	81.293	13	0	
 0x00661fa0	tAudioPriorityManagerPart::mAreWeAllowedToPlay	Tiger/taudiopriority.cpp	structural	6.709	726	0	
 0x006640a0	tBasicSoundFileManager::mUpdateTest	Tiger/tsndmgr.cpp	structural	18.302	1457	0	
-0x006683a0	tBasicSoundFileManager::mSetAFPlayInfoAtThisPosition	Tiger/tsndmgr.cpp	structural	47.662	169	0	
 0x00668970	tBasicSoundFileManager::mParseAllSoundsFile	Tiger/tsndmgr.cpp	structural	1.943	2499	0	
 0x0066c9b0	tSndZipInfoMgr::mInit	Tiger/tbasicsoundfilezip.cpp	structural	69.696	194	0	
 0x0066e6c0	tSoundMemoryBlockManager::mTestBlockIntegrity	Tiger/tSndMemMgr.cpp	registers	99.526	9	0	
@@ -477,8 +475,10 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x006ac830	FUN_006ac830	unsorted/fn_006AC000.cpp	structural	86.797	16	0	
 0x006b1050	tSWView3D::vfunction98	unsorted/fn_006B1000.cpp	structural	82.327	39	0	
 0x006b29c0	FUN_006b29c0	unsorted/fn_006B29C0.cpp	structural	69.701	58	0	
+0x006b2e40	FUN_006b2e40	unsorted/fn_006B29C0.cpp	structural	68.950	68	0	
 0x006b3f80	FUN_006b3f80	dmp3d/glsurface/tDDSurfMgr.cpp	structural	91.111	4	0	
 0x006b6960	FUN_006b6960	unsorted/fn_006B6000.cpp	structural	2.778	35	0	
+0x006b6af0	FUN_006b6af0	unsorted/fn_006B6000.cpp	structural	84.722	33	0	
 0x006c1ae0	FUN_006c1ae0	unsorted/fn_006C1000.cpp	structural	60.330	90	0	
 0x006cc730	FUN_006cc730	unsorted/fn_006CC000.cpp	structural	87.500	5	0	
 0x006ccd60	FUN_006ccd60	unsorted/fn_006CC000.cpp	structural	71.939	20	0	

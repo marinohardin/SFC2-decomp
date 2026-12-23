@@ -33544,6 +33544,15 @@
    "exact": true,
    "recorded": "2026-12-16"
   },
+  "0x004db6e7": {
+   "name": "tDroneRack::vfunction74",
+   "symbol": "?vfunction74@tDroneRack@@UAEMMM@Z",
+   "unit": "unsorted/fn_004DB000.cpp",
+   "size": 309,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004db81c": {
    "name": "tDroneRack::vfunction135",
    "symbol": "?vfunction135@tDroneRack@@UAEME@Z",
@@ -34083,6 +34092,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-14"
+  },
+  "0x004dc47e": {
+   "name": "tESG2::vfunction23",
+   "symbol": "?mStreamOutSystemSpecificData@tESG2@@UAEIAAVtSFCStream@@II@Z",
+   "unit": "unsorted/fn_004DC200.cpp",
+   "size": 430,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004dc62d": {
    "name": "FUN_004dc62d",
@@ -36136,6 +36154,15 @@
    "exact": true,
    "recorded": "2026-12-05"
   },
+  "0x004e475a": {
+   "name": "FUN_004e475a",
+   "symbol": "?fn_004e475a@tPhaserA@@QAEHXZ",
+   "unit": "unsorted/tPhaserA.cpp",
+   "size": 370,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004e48cc": {
    "name": "tPhaserA::vfunction118",
    "symbol": "?vfunction118@tPhaserA@@UAEME@Z",
@@ -36874,6 +36901,15 @@
    "exact": true,
    "recorded": "2026-11-27"
   },
+  "0x004e7949": {
+   "name": "tPlasmaLauncher::tPlasmaLauncher",
+   "symbol": "??0tPlasmaLauncher@@QAE@HPAUfn_004e1e99_arg@@@Z",
+   "unit": "unsorted/tPlasmaLauncher.cpp",
+   "size": 622,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004e7bb8": {
    "name": "tPlasmaLauncher::vfunction80",
    "symbol": "?vfunction80@tPlasmaLauncher@@UAEXXZ",
@@ -36941,10 +36977,10 @@
    "name": "tPlasmaLauncher::vfunction65",
    "symbol": "?vfunction65@tPlasmaLauncher@@UAEXD@Z",
    "unit": "unsorted/tPlasmaLauncher.cpp",
-   "size": 505,
-   "score": 94.961,
-   "exact": false,
-   "recorded": "2026-11-26"
+   "size": 512,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004e924d": {
    "name": "FUN_004e924d",
@@ -37638,6 +37674,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-27"
+  },
+  "0x004eb8c2": {
+   "name": "tTRBeam::vfunction136",
+   "symbol": "?vfunction136@tTRBeam@@UAEHD@Z",
+   "unit": "unsorted/fn_004EB7F9.cpp",
+   "size": 270,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004eb9da": {
    "name": "FUN_004eb9da",
@@ -83850,9 +83895,9 @@
    "symbol": "?mSetAFPlayInfoAtThisPosition@tBasicSoundFileManager@@UAEEJJJJPAD00JJJJNNEEJ@Z",
    "unit": "Tiger/tsndmgr.cpp",
    "size": 528,
-   "score": 47.662,
-   "exact": false,
-   "recorded": "2026-11-16"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x006685b0": {
    "name": "tBasicSoundFileManager::mCloseAllSoundsInGroup",
@@ -89965,6 +90010,15 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x006b2e40": {
+   "name": "FUN_006b2e40",
+   "symbol": "?mCreateSurface@tGDISurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z",
+   "unit": "unsorted/fn_006B29C0.cpp",
+   "size": 854,
+   "score": 68.95,
+   "exact": false,
+   "recorded": "2026-12-23"
+  },
   "0x006b3200": {
    "name": "FUN_006b3200",
    "symbol": "?mTrueRelease@tGDISurfMgr@@MAEXXZ",
@@ -90015,6 +90069,15 @@
    "symbol": "?mResetDataMembers@tDDSurfMgr@@IAEXXZ",
    "unit": "dmp3d/glsurface/tDDSurfMgr.cpp",
    "size": 224,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006b37b0": {
+   "name": "FUN_006b37b0",
+   "symbol": "?mDone@tDDSurfMgr@@UAEXXZ",
+   "unit": "dmp3d/glsurface/tDDSurfMgr.cpp",
+   "size": 272,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-23"
@@ -90232,6 +90295,24 @@
    "unit": "unsorted/fn_006B6000.cpp",
    "size": 118,
    "score": 2.778,
+   "exact": false,
+   "recorded": "2026-12-23"
+  },
+  "0x006b6a10": {
+   "name": "FUN_006b6a10",
+   "symbol": "?ConvertToNative@@YAIABVtGLPixFmt@@IPBUtGLRgbQuad@@@Z",
+   "unit": "unsorted/fn_006B6000.cpp",
+   "size": 224,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006b6af0": {
+   "name": "FUN_006b6af0",
+   "symbol": "?EmitRun@@YAKPAXKHABVtGLPixFmt@@IIPBUtGLRgbQuad@@E@Z",
+   "unit": "unsorted/fn_006B6000.cpp",
+   "size": 605,
+   "score": 84.722,
    "exact": false,
    "recorded": "2026-12-23"
   },
