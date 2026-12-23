@@ -9198,7 +9198,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053d847	function	fn_0053d847		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtTeamInfo@@V?$allocator@VtTeamInfo@@@std@@@std@@@Z	add		none
 0x0053d8ea	function	tTeamInfo::~tTeamInfo	tTeamInfo				rtti
 0x0053d944	function	tTeamSlot::~tTeamSlot	tTeamSlot	??1tTeamSlot@@UAE@XZ	claim		claim
-0x0053d988	function	fn_0053d988					none
+0x0053d988	function	fn_0053d988		?reserve@?$vector@VtID@nDatabase@@V?$allocator@VtID@nDatabase@@@std@@@std@@QAEXI@Z	claim		none
 0x0053da42	function	fn_0053da42					none
 0x0053db1d	function	fn_0053db1d		?push_back@?$vector@VtTeamInfo@@V?$allocator@VtTeamInfo@@@std@@@std@@QAEXABVtTeamInfo@@@Z	claim		none
 0x0053db2e	function	fn_0053db2e					none
