@@ -20,10 +20,14 @@ public:
 	// HYPOTHESIS: an iterator holding one node pointer, as the compiler's own tree iterators do.
 	class iterator {
 	public:
+		iterator() {}
 		iterator(void *p) : m_00(p) {}
+		void fn_0042c66d();
 		void *m_00;
 	};
 	iterator fn_0042b15f(iterator first, iterator last);
+	void fn_0042ba7f(void *node);
+	iterator fn_0042b81f(iterator it);
 	std::allocator<int> m_00;
 	std::less<int> m_01;
 	void **m_04;
