@@ -36,7 +36,7 @@ unsigned tPlasmaLauncher::mStreamOutSystemSpecificData(tSFCStream &s, unsigned a
 {
     tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
     if ((aFlags & 8) > 0 || ((aFlags & 0x20) <= 0 && (aFlags & 0x80) > 0))
-        aFlags = vfunction24(s, aFlags, mode);
+        aFlags = vfunction24((int)&s, aFlags, mode);
     return aFlags;
 }
 

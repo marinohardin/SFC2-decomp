@@ -1028,6 +1028,13 @@ struct fn_004d87e3_target
 
 #include "unsorted/tObject_008f5170.h"
 
+// The class unsorted/fn_00425000.cpp defines; the object at 0x008f5170 is one. Only the method
+// called here is declared.
+struct fn_004255b5_class
+{
+    char fn_00425a18(tEntity* a, tEntity* b, char c);
+};
+
 // MATCH-ONLY: the two comparisons of 0x004d87e3 are inline functions; written in place, the teams
 // are loaded in the other order.
 inline bool fn_004d87e3_sameOr2(int aTeam, int aOther)
@@ -1059,7 +1066,7 @@ int tBaseWeapon::fn_004d87e3(int param_1)
         return 0x100;
     if ((!(target->field_18 & 4) || target->field_1bc < 0 || target->field_1bc > 4 ||
          (fWeaponType >= 8 && fWeaponType <= 0xc)) &&
-        gObject_008f5170.fn_00425a18((tEntity *)target, (tEntity *)ship, 1))
+        ((fn_004255b5_class *)&gObject_008f5170)->fn_00425a18((tEntity *)target, (tEntity *)ship, 1))
     {
         if (fn_004d87e3_sameOr2(ship->field_60, target->field_60) ||
             fn_004d87e3_is3(ship->field_60, target->field_60))

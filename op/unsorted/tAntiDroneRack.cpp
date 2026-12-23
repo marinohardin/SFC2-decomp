@@ -66,7 +66,7 @@ unsigned tAntiDroneRack::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aF
 		return aFlags;
 
 streamFields:
-	aFlags = vfunction24(s, aFlags, mode);
+	aFlags = vfunction24((int)&s, aFlags, mode);
 	fn_0040e9df(&field_470, s, mode, "fNumberOfRacks");
 	fn_0040e9df(&field_478, s, mode, "fNumberLoaded");
 	fn_0040e9df(&field_47c, s, mode, "fReloads");

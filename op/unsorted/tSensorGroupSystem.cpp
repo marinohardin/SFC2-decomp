@@ -293,7 +293,7 @@ unsigned tSensorGroupSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigne
 {
     if ((param_2 & 0x08) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040e9df(&field_184, (int)&s, param_3, "fDesiredECM");
         fn_0040e9df(&field_188, (int)&s, param_3, "fDesiredECCM");
         fn_0040d11a(&field_d4, (int)&s, param_3, "fDesiredECMStatus");
@@ -316,7 +316,7 @@ unsigned tSensorGroupSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigne
     }
     else if ((param_2 & 0x80) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040eb35(&field_168, (int)&s, param_3, "fECM");
         fn_0040eb35(&field_16c, (int)&s, param_3, "fECCM");
         fn_0040d11a(&field_d4, (int)&s, param_3, "fDesiredECMStatus");
@@ -324,7 +324,7 @@ unsigned tSensorGroupSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigne
     }
     else if ((param_2 & 0x40) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040eb35(&field_168, (int)&s, param_3, "fECM");
         fn_0040eb35(&field_16c, (int)&s, param_3, "fECCM");
         fn_0040d372(&field_8c, (int)&s, param_3, "fECMStatus");

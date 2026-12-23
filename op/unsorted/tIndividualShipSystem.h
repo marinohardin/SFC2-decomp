@@ -286,7 +286,7 @@ public:
     // HYPOTHESIS: slots 22 and 23 take a stream, a flag word and a context and return the
     // flag word; the flags select saving (0x08, or 0x80 without 0x20) or loading (0x40).
     virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
-    virtual unsigned vfunction24(tSFCStream &s, unsigned aFlags, unsigned mode);
+    virtual unsigned int vfunction24(int param_1, unsigned int param_2, int param_3);
     // HYPOTHESIS: slot 24; says whether the type index at +0xc is in the range 0..0x1e.
     virtual bool vfunction25();
     // HYPOTHESIS: slot 25; says whether the type index at +0xc is in the range 0..0x2b.
@@ -508,6 +508,14 @@ inline int tIndividualShipSystem::vfunction9()
 inline int tIndividualShipSystem::vfunction10()
 {
     return (field_10 + 0x7f) >> 7;
+}
+
+// Inline: tBaseWeapon's constructor (0x004d70eb) has it expanded.
+// FUNCTION: STARFLEETOP 0x00436704
+inline void tIndividualShipSystem::vfunction59(int param_1)
+{
+    vfunction57(param_1);
+    vfunction55(param_1);
 }
 
 // Inline (declared in the class): the derived destructors store this class's vftable

@@ -146,7 +146,7 @@ unsigned tESG2::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, uns
 	// HYPOTHESIS: the two identical blocks are the original's two cases, written out twice.
 	if ((aFlags & 8) > 0)
 	{
-		aFlags = vfunction24(s, aFlags, mode);
+		aFlags = vfunction24((int)&s, aFlags, mode);
 		fn_0040e9df((long *)&field_4c4, s, mode, "fNumberofBanks");
 		fn_0040e9df((long *)&field_4c8, s, mode, "fCurrentBank");
 		fn_0040eafc((unsigned char *)&field_4c0, s, mode, "fBankUsedthisTimeSlice");
@@ -159,7 +159,7 @@ unsigned tESG2::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, uns
 	}
 	else if ((aFlags & 0x20) <= 0 && (aFlags & 0x80) > 0)
 	{
-		aFlags = vfunction24(s, aFlags, mode);
+		aFlags = vfunction24((int)&s, aFlags, mode);
 		fn_0040e9df((long *)&field_4c4, s, mode, "fNumberofBanks");
 		fn_0040e9df((long *)&field_4c8, s, mode, "fCurrentBank");
 		fn_0040eafc((unsigned char *)&field_4c0, s, mode, "fBankUsedthisTimeSlice");

@@ -138,7 +138,7 @@ unsigned tRepairableShipSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsi
 {
     if ((param_2 & 0x08) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040ea18((unsigned long*)&field_58, s, param_3, "fSubSystemToRepairID");
         fn_0040eb35(&field_70, s, param_3, "fStandardRepairCostPerHealth");
         fn_0040eb35(&field_60, s, param_3, "fExcessRepair");
@@ -152,7 +152,7 @@ unsigned tRepairableShipSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsi
     }
     else if ((param_2 & 0x80) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040ea18((unsigned long*)&field_58, s, param_3, "fSubSystemToRepairID");
         fn_0040eb35(&field_70, s, param_3, "fStandardRepairCostPerHealth");
         fn_0040eb35(&field_60, s, param_3, "fExcessRepair");

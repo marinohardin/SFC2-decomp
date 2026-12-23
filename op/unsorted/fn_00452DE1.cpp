@@ -42,14 +42,14 @@ extern char* g_00841c34[];
 
 // HYPOTHESIS: the first argument is the stream; the third carries the save or load flags
 // FUNCTION: STARFLEETOP 0x00452f40
-unsigned tIndividualShipSystem::vfunction24(tSFCStream &s, unsigned param_2, unsigned param_3)
+unsigned int tIndividualShipSystem::vfunction24(int param_1, unsigned int param_2, int param_3)
 {
 	if ((param_3 & 2) && (param_2 & 2) > 0)
 	{
-		fn_0040ecfd(g_00841c34[field_0c], s, param_3);
-		fn_0040e689(s);
-		fn_0040e9df((long*)&field_20, s, param_3, "fUniqueShipSystemID");
-		fn_0040e689(s);
+		fn_0040ecfd(g_00841c34[field_0c], *(tSFCStream*)param_1, param_3);
+		fn_0040e689(*(tSFCStream*)param_1);
+		fn_0040e9df((long*)&field_20, *(tSFCStream*)param_1, param_3, "fUniqueShipSystemID");
+		fn_0040e689(*(tSFCStream*)param_1);
 		param_2 -= 2;
 	}
 	return param_2;

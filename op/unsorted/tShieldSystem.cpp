@@ -160,7 +160,7 @@ unsigned tShieldSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned par
     tRepairableShipSystem::mStreamOutSystemSpecificData(s, param_2, param_3);
     if ((param_2 & 0x08) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040eb35(&field_84, (int)&s, param_3, "fSwitchingOnLineTime");
         fn_0040eb35(&field_8c, (int)&s, param_3, "fSwitchingReinforcedTime");
         fn_0040eafc(&field_81, (int)&s, param_3, "fReinforced");
@@ -172,7 +172,7 @@ unsigned tShieldSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned par
     }
     else if ((param_2 & 0x80) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040eb35(&field_84, (int)&s, param_3, "fSwitchingOnLineTime");
         fn_0040eb35(&field_8c, (int)&s, param_3, "fSwitchingReinforcedTime");
         fn_0040eafc(&field_81, (int)&s, param_3, "fReinforced");
@@ -181,7 +181,7 @@ unsigned tShieldSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned par
     }
     else if ((param_2 & 0x40) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040eafc(&field_81, (int)&s, param_3, "fReinforced");
         fn_0040eafc(&field_45, (int)&s, param_3, "fOnLine");
     }
@@ -197,7 +197,7 @@ unsigned tShieldGroup::mStreamOutSystemSpecificData(tSFCStream &s, unsigned para
 {
     if ((param_2 & 0x08) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040eb35(&field_74, (int)&s, param_3, "fReinforcementCapacitor");
         fn_0040eb35(&field_78, (int)&s, param_3, "fTotalDesiredEnergy");
         fn_0040eb35(&field_7c, (int)&s, param_3, "fRequestedChargePerTurn");
@@ -215,7 +215,7 @@ unsigned tShieldGroup::mStreamOutSystemSpecificData(tSFCStream &s, unsigned para
     }
     else if ((param_2 & 0x80) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040eb35(&field_74, (int)&s, param_3, "fReinforcementCapacitor");
         fn_0040eb35(&field_78, (int)&s, param_3, "fTotalDesiredEnergy");
         fn_0040eb35(&field_7c, (int)&s, param_3, "fRequestedChargePerTurn");
@@ -227,7 +227,7 @@ unsigned tShieldGroup::mStreamOutSystemSpecificData(tSFCStream &s, unsigned para
     }
     else if ((param_2 & 0x40) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040eb35(&field_74, (int)&s, param_3, "fReinforcementCapacitor");
         fn_0040eb35(&field_78, (int)&s, param_3, "fTotalDesiredEnergy");
         fn_0040eb35(&field_7c, (int)&s, param_3, "fRequestedChargePerTurn");

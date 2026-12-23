@@ -35,7 +35,7 @@ unsigned tBridgeSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned par
 {
     if ((param_2 & 0x08) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         // HYPOTHESIS: the first argument is the stream, passed to this class as an int.
         fn_0040eafc((unsigned char*)&field_80, s, param_3, "fIsLosttoAttacker");
     }
@@ -44,11 +44,11 @@ unsigned tBridgeSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned par
     }
     else if ((param_2 & 0x80) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
     }
     else if ((param_2 & 0x40) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040eafc((unsigned char*)&field_80, s, param_3, "fIsLosttoAttacker");
     }
     return param_2;

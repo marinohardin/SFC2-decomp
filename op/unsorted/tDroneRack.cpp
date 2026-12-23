@@ -52,7 +52,7 @@ unsigned tDroneRack::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags
 	// HYPOTHESIS: the two identical blocks are the original's two cases, written out twice.
 	if ((aFlags & 8) > 0)
 	{
-		aFlags = vfunction24(s, aFlags, mode);
+		aFlags = vfunction24((int)&s, aFlags, mode);
 		fn_0040eac3(&field_470, s, mode, "fDroneAmmoType");
 		fn_0040eac3(&field_471, s, mode, "fAmmoTypeFlags");
 		fn_0040e9df(&field_474, s, mode, "fNumberOfRacks");
@@ -73,7 +73,7 @@ unsigned tDroneRack::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags
 	}
 	else if ((aFlags & 0x20) <= 0 && (aFlags & 0x80) > 0)
 	{
-		aFlags = vfunction24(s, aFlags, mode);
+		aFlags = vfunction24((int)&s, aFlags, mode);
 		fn_0040eac3(&field_470, s, mode, "fDroneAmmoType");
 		fn_0040eac3(&field_471, s, mode, "fAmmoTypeFlags");
 		fn_0040e9df(&field_474, s, mode, "fNumberOfRacks");

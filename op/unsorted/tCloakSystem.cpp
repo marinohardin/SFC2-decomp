@@ -414,7 +414,7 @@ unsigned tCloakSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned para
 {
     if ((param_2 & 0x08) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040e9df(&field_84, (int)&s, param_3, "fCloakCost");
         fn_0040ec4c(&field_88, (int)&s, param_3, "fUpDownTimer");
         fn_0040ec4c(&field_90, (int)&s, param_3, "fTemporarilyDownTimeRemaining");
@@ -425,7 +425,7 @@ unsigned tCloakSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned para
     }
     else if ((param_2 & 0x80) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040e9df(&field_84, (int)&s, param_3, "fCloakCost");
         fn_0040ec4c(&field_88, (int)&s, param_3, "fUpDownTimer");
         fn_0040ec4c(&field_90, (int)&s, param_3, "fTemporarilyDownTimeRemaining");
@@ -433,7 +433,7 @@ unsigned tCloakSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned para
     }
     else if ((param_2 & 0x40) > 0)
     {
-        param_2 = vfunction24(s, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040e9df(&field_98, (int)&s, param_3, "fState");
         fn_0040ec4c(&field_90, (int)&s, param_3, "fTemporarilyDownTimeRemaining");
     }

@@ -106,7 +106,7 @@ unsigned tPhaserBank::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlag
     // HYPOTHESIS: the two identical blocks are the original's two cases, written out twice.
     if ((result & 8) > 0)
     {
-        result = vfunction24(s, result, mode);
+        result = vfunction24((int)&s, result, mode);
         fn_0040e9df(field_4c4, s, mode, "fNumberofBanks");
         fn_0040e9df(field_4c8, s, mode, "fCurrentBank");
         fn_0040eafc(field_4c0, s, mode, "fBankUsedthisTimeSlice");
@@ -115,7 +115,7 @@ unsigned tPhaserBank::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlag
     }
     else if ((result & 0x20) <= 0 && (result & 0x80) > 0)
     {
-        result = vfunction24(s, result, mode);
+        result = vfunction24((int)&s, result, mode);
         fn_0040e9df(field_4c4, s, mode, "fNumberofBanks");
         fn_0040e9df(field_4c8, s, mode, "fCurrentBank");
         fn_0040eafc(field_4c0, s, mode, "fBankUsedthisTimeSlice");

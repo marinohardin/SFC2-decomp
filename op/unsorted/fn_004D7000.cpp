@@ -74,14 +74,6 @@ inline tValueBase::tValueBase()
 #include "unsorted/tApplication.h"
 #include "Tiger/tvectormath.h"
 
-// MATCH-ONLY: the constructor below has slot 58 (0x00436704) expanded inline; its body is in
-// unsorted/fn_0043665C.cpp.
-inline void tIndividualShipSystem::vfunction59(int param_1)
-{
-    vfunction57(param_1);
-    vfunction55(param_1);
-}
-
 // HYPOTHESIS: whether the setting has been read, and the "Debug" setting "WriteDamageFile".
 extern bool g_0092eabc;
 extern bool g_0092eabd;

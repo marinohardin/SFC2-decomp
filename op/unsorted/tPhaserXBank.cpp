@@ -99,7 +99,7 @@ unsigned tPhaserXBank::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFla
     result = tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
     if ((result & 8) > 0)
     {
-        result = vfunction24(s, result, mode);
+        result = vfunction24((int)&s, result, mode);
         fn_0040e9df(field_484, s, mode, "fNumberofBanks");
         fn_0040e9df(field_488, s, mode, "fCurrentBank");
         fn_0040eafc(field_480, s, mode, "fBankUsedthisTimeSlice");
@@ -108,7 +108,7 @@ unsigned tPhaserXBank::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFla
     }
     else if ((result & 0x20) <= 0 && (result & 0x80) > 0)
     {
-        result = vfunction24(s, result, mode);
+        result = vfunction24((int)&s, result, mode);
         fn_0040e9df(field_484, s, mode, "fNumberofBanks");
         fn_0040e9df(field_488, s, mode, "fCurrentBank");
         fn_0040eafc(field_480, s, mode, "fBankUsedthisTimeSlice");
