@@ -231,3 +231,25 @@ void tMatrix::mTransform(tPoint3 &out, const tPoint3 &in) const
 	out.y = fM[1][0] * in.x + fM[1][1] * in.y + fM[1][2] * in.z + fM[1][3];
 	out.z = fM[2][0] * in.x + fM[2][1] * in.y + fM[2][2] * in.z + fM[2][3];
 }
+
+// HYPOTHESIS: the argument names; the exe's symbol gives only three float pointers.
+extern void (*BestTransform)(float *, float *, float *);
+
+// FUNCTION: STARFLEETOP 0x0069ca30
+void tMatrix::mTransform(tPoint4 &out, const tPoint3 &in) const
+{
+	if (!BestTransform)
+	{
+		out.x = fM[0][0] * in.x + fM[0][1] * in.y + fM[0][2] * in.z + fM[0][3];
+		out.y = fM[1][0] * in.x + fM[1][1] * in.y + fM[1][2] * in.z + fM[1][3];
+		out.z = fM[2][0] * in.x + fM[2][1] * in.y + fM[2][2] * in.z + fM[2][3];
+		if (f3x4)
+			out.w = 1.0f;
+		else
+			out.w = fM[3][0] * in.x + fM[3][1] * in.y + fM[3][2] * in.z + fM[3][3];
+	}
+	else
+	{
+		BestTransform((float *)this, (float *)&in, (float *)&out);
+	}
+}
