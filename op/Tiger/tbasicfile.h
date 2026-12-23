@@ -26,8 +26,7 @@ public:
 	virtual unsigned char	mSeekCur( long offset );					// +0x2c
 	virtual unsigned char	mSeekEnd( long offset );					// +0x30
 
-	// Inline; tETrait's slot 1 has the same body, and the linker kept one copy for both.
-	// FUNCTION: STARFLEETOP 0x00520990
+	// HYPOTHESIS: an inline wrapper; the exe keeps an out-of-line copy at 0x00520990.
 	tBasicFile				*mDispose( void )
 	{
 		delete this;
