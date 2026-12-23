@@ -5,14 +5,15 @@
 #include "unsorted/tControl.h"
 #include "unsorted/tSpriteCntl.h"
 #include "unsorted/tSurface.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
 
 
 
 
 
-
-
-
+extern tEntityMgr g_008e1060;
 extern int g_00916f74;	// HYPOTHESIS: the type; the destructor clears it
 
 // HYPOTHESIS: the base is written as tControl because tButton (tValueBtn.h) does not yet derive
@@ -22,6 +23,7 @@ class t2DMapControl : public tControl
 public:
 	virtual ~t2DMapControl();
 	virtual void vfunction8( const tRect *area );
+	virtual bool vfunction31( c_tListBox_Base_Event *event );
 	virtual void vfunction42();
 
 	// HYPOTHESIS: tButton's string; it moves to tButton once that derives from tControl.
@@ -72,4 +74,34 @@ void t2DMapControl::vfunction8( const tRect *area )
 				field_14->fn_00675280( field_2a0[ field_544[ i ] ], field_404[ i ].x, field_404[ i ].y, &rect, 0, 1 );
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004ce86b
+bool t2DMapControl::vfunction31( c_tListBox_Base_Event *event )
+{
+	if ( !vfunction14() && ( field_40 & 1 ) )
+	{
+		tPoint pt( event->field_04, event->field_08 );
+		if ( event->field_00 == 6 )
+		{
+			for ( int i = 0x4f; i >= 4; i-- )
+			{
+				if ( field_404[ i ].x > 0 && field_160[ i ] && field_2c4[ i ] > 0
+					&& field_404[ i ].x - 1 <= pt.x && field_404[ i ].x + 1 >= pt.x
+					&& field_404[ i ].y - 1 <= pt.y && field_404[ i ].y + 1 >= pt.y )
+				{
+					// MATCH-ONLY: the cast to tObject_00525081; tEntityMgr has no declaration of 0x00525081.
+					int id = ( (tObject_00525081 *)&g_008e1060 )->fn_00525081();
+					if ( id != field_2c4[ i ] )
+					{
+						tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( id );
+						ship->fn_004168ff( field_2c4[ i ] );
+						break;
+					}
+				}
+			}
+		}
+		return tControl::vfunction31( event );
+	}
+	return false;
 }

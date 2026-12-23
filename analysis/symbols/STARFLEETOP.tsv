@@ -5984,7 +5984,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ce6f1	function	t2DMapControl::~t2DMapControl	t2DMapControl	??1t2DMapControl@@UAE@XZ	claim		claim
 0x004ce74e	function	fn_004ce74e	t2DMapControl	?vfunction8@t2DMapControl@@UAEXPBUtRect@@@Z	claim		vtable
 0x004ce80a	function	fn_004ce80a	t2DMapControl				vtable
-0x004ce86b	function	fn_004ce86b	t2DMapControl				vtable
+0x004ce86b	function	fn_004ce86b	t2DMapControl	?vfunction31@t2DMapControl@@UAE_NPAUc_tListBox_Base_Event@@@Z	claim		vtable
 0x004ce947	function	fn_004ce947	t2DMapControl				vtable
 0x004cea3a	function	fn_004cea3a					none
 0x004cead2	function	fn_004cead2					none
