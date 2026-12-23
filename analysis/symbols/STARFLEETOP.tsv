@@ -6565,7 +6565,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004db218	function	fn_004db218	tDroneRack	?vfunction124@tDroneRack@@UAEXH@Z	claim		none
 0x004db225	function	fn_004db225	tDroneRack	?vfunction114@tDroneRack@@UAEMEHH@Z	claim		vtable
 0x004db253	function	fn_004db253	tDroneRack	?vfunction118@tDroneRack@@UAEME@Z	claim		vtable
-0x004db264	function	fn_004db264	tDroneRack				vtable
+0x004db264	function	fn_004db264	tDroneRack	?vfunction148@tDroneRack@@UAEXXZ	claim		vtable
 0x004db2dc	function	fn_004db2dc	tDroneRack	?vfunction149@tDroneRack@@UAEHXZ	claim		none
 0x004db2eb	function	fn_004db2eb	tDroneRack				vtable
 0x004db420	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
