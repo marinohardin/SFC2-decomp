@@ -5,6 +5,9 @@
 
 #include "unsorted/tGauge.h"
 #include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tSurface.h"
+
+extern float g_007a166c;
 
 // FUNCTION: STARFLEETOP 0x004c3e89
 tGauge::tGauge()
@@ -35,5 +38,35 @@ void tGauge::vfunction1( long param_1 )
 	case 3:
 		vfunction42();
 		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004c423c
+void tGauge::vfunction8( const tRect *area )
+{
+	tSurface *surface = field_14;
+	if ( surface && area )
+	{
+		tRect r( field_34 );
+		float range = field_9c - field_98;
+		float fraction;
+		if ( range < g_007a166c )
+			fraction = 0.0f;
+		else
+			fraction = ( field_94 - field_98 ) / range;
+
+		if ( field_a1 )
+			r.right = (short)( r.left + field_a4 * fraction );
+		else
+			r.top = (short)( r.bottom - field_a4 * fraction );
+
+		r.mClip( area );
+
+		// HYPOTHESIS: +0x4c is the image the surface draws, as in tTransporterGauge's +0x188.
+		if ( field_4C )
+			surface->fn_00675280( (c_tScrollBar_FieldA8 *)field_4C, field_3C.x, field_3C.y, &r, 0, 1 );
+		else
+			surface->fn_00675470( (unsigned short)( ( field_a8 & 0x80000000 ) ? field_a8 : ( field_a8 & 0xff ) ),
+				&r, 0, 1, 0 );
 	}
 }
