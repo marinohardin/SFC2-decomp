@@ -213,3 +213,13 @@ void tMatrix::mPostTranslate(const float x, const float y, const float z)
 	fM[2][3] += z;
 	fIdentity = kFalse;
 }
+
+// FUNCTION: STARFLEETOP 0x0069c970
+void tMatrix::mTransform(tPoint3 &p) const
+{
+	// MATCH-ONLY: y alone in a local, which gives the original's order of the three rows.
+	const float y = fM[1][0] * p.x + fM[1][1] * p.y + fM[1][2] * p.z + fM[1][3];
+	p.mSet(fM[0][0] * p.x + fM[0][1] * p.y + fM[0][2] * p.z + fM[0][3],
+		y,
+		fM[2][0] * p.x + fM[2][1] * p.y + fM[2][2] * p.z + fM[2][3]);
+}
