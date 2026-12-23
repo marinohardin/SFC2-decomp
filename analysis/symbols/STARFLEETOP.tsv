@@ -16612,7 +16612,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006375e0	function	tValueCountMap<tPath,twPath,std::less<tPath>_>::iterator::operator++	tValueCountMap<tPath,twPath,std::less<tPath>_>::iterator	??Eiterator@?$tValueCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@QAE?AV01@H@Z	mangled		mangled
 0x006376b0	function	tValueCountMap<tVolume,twVolume,std::less<tVolume>_>::iterator::operator==	tValueCountMap<tVolume,twVolume,std::less<tVolume>_>::iterator	??8iterator@?$tValueCountMap@VtVolume@@VtwVolume@@U?$less@VtVolume@@@std@@@@QAEEABV01@@Z	mangled		mangled
 0x006376e0	function	tCountMap<tPath,twPath,std::less<tPath>_>::find	tCountMap<tPath,twPath,std::less<tPath>_>	?find@?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@QAE?AViterator@1@AAVtPath@@@Z	mangled		mangled
-0x00637730	function	_D3DVECTOR::_D3DVECTOR	_D3DVECTOR	??0_D3DVECTOR@@QAE@MMM@Z	mangled		mangled
+0x00637730	function	_D3DVECTOR::_D3DVECTOR	_D3DVECTOR	??0_D3DVECTOR@@QAE@MMM@Z	claim		mangled
 0x00637750	function	std::_Construct		?_Construct@std@@YAXPAU?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@1@ABU21@@Z	mangled		mangled
 0x006377b0	function	std::_Distance		?_Distance@std@@YAXVconst_iterator@?$_Tree@VtwQueueName@@U?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@std@@U_Kfn@?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@3@U?$less@VtwQueueName@@@3@V?$allocator@PAVtwIORequestQueue@@@3@@1@0AAIUbidirectional_iterator_tag@1@@Z	mangled		mangled
 0x00637810	function	fn_00637810	tApplication				vtable
