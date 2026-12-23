@@ -4795,7 +4795,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004a6c14	function	fn_004a6c14	tShadowTrans	?fn_004a6c14@tShadowTrans@@QAEXJ@Z	claim		none
 0x004a6c3e	function	fn_004a6c3e	tShadowTrans	?vfunction1@tShadowTrans@@UAEXJ@Z	claim		none
 0x004a6cd1	function	fn_004a6cd1		?fn_004a6cd1@@YAJPAX@Z	callers		none
-0x004a6f3d	function	fn_004a6f3d		?fn_004a6f3d@@YAHPAX@Z	add		none
+0x004a6f3d	function	fn_004a6f3d		?fn_004a6f3d@@YAHPAX@Z	claim		none
 0x004a6fd8	function	fn_004a6fd8		?fn_004a6fd8@@YAPAVtShadowShip@@J@Z	claim		none
 0x004a703d	function	tShadowBase::tShadowBase	tShadowBase	??0tShadowBase@@QAE@XZ	claim		claim
 0x004a7151	function	fn_004a7151		??0tValueIntStat@@QAE@XZ	callers		none

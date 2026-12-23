@@ -7,13 +7,13 @@
 #include "Tiger/tstringtag.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tBaseWeapon.h"
 #include <stdio.h>
 #include <string.h>
 
 extern tEntityMgr g_008e1060;
 
 tAngle ArcTangent( float x, float y );
-int fn_004a6f3d( void *aObject );
 void __cdecl fn_007364c0( char *aDest, const char *aSource );
 void __cdecl fn_007364d0( char *aDest, const char *aSource );
 // HYPOTHESIS: a table of the original's names: "Shield1" to "Shield6" come first.
@@ -23,6 +23,26 @@ extern const char *g_0084fe30[18];
 extern const char *g_0084fdcc[25];
 extern const char *g_00850040[];
 extern const char *g_0084fe78[4];
+
+// The original leaves the ship unset when the weapon has no owner: it reads the variable's stack
+// slot, which VC6 shares with the parameter.
+// HYPOTHESIS: the object is a tBaseWeapon; the slots called here fit that class's.
+// FUNCTION: STARFLEETOP 0x004a6f3d
+int fn_004a6f3d( void *aObject )
+{
+	tBaseWeapon *weapon = (tBaseWeapon *)aObject;
+	vfunction33_result *ship;
+	if ( weapon && weapon->vfunction43() )
+		ship = weapon->vfunction43()->vfunction108();
+	char local = 0;
+	if ( ship )
+		local = g_008e1060.fn_004235fa( ship->field_1c );
+	if ( weapon->vfunction97() || ( local && weapon->vfunction96() ) )
+		return 2;
+	if ( weapon->vfunction134() )
+		return 0;
+	return weapon->vfunction106() > 0 ? 3 : 1;
+}
 
 // FUNCTION: STARFLEETOP 0x004a6fd8
 tShadowShip *fn_004a6fd8( long param_1 )
