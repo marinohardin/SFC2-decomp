@@ -19,6 +19,9 @@ public:
     virtual int vfunction17();
     // vftable slot 22 (body at 0x00437557).
     virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
+    // vftable slot 38 (body at 0x004376c5).
+    virtual void vfunction39(float param_1);
+    void fn_00437804();
 
     // The f names are the labels slot 22 streams the members under.
     long fNumberOfSubShips;
@@ -36,6 +39,15 @@ public:
     long fPrimaryAttacker;
     int field_a4;
     double fTurnsTillNextFight;
+    // HYPOTHESIS: four member systems; slot 38 adds up what their slot 9 returns.
+    tIndividualShipSystem* field_b0;
+    tIndividualShipSystem* field_b4;
+    tIndividualShipSystem* field_b8;
+    tIndividualShipSystem* field_bc;
+    // HYPOTHESIS: a strength total; negative until slot 38 works it out.
+    float field_c0;
+    // HYPOTHESIS: the owner's fleet ID; negative until slot 38 reads it.
+    int field_c4;
 };
 
 // FUNCTION: STARFLEETOP 0x00436f12
@@ -101,4 +113,38 @@ unsigned tBridgeGroupSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigne
         fn_0040eb35(&fUnFriendlyBParties, s, mode, "fUnFriendlyBParties");
     }
     return aFlags;
+}
+
+// FUNCTION: STARFLEETOP 0x004376c5
+// HYPOTHESIS: per-frame update; adds up the elapsed time in field_50 and, once per interval,
+// takes it off fTurnsTillNextFight and calls 0x00437804 when that runs out.
+void tBridgeGroupSystem::vfunction39(float param_1)
+{
+    field_50 += param_1;
+    double now = g_00c7c148;
+    if (now - field_48 >= 100000.0)
+    {
+        fn_0090be9c_type* source = g_0090be9c;
+        field_48 = (double)source->vfunction7() / (double)source->field_20 * 100000.0 + now;
+        param_1 = field_50;
+        field_50 = 0.0f;
+        fTurnsTillNextFight -= param_1;
+        if (fTurnsTillNextFight < 0.0)
+        {
+            fTurnsTillNextFight = 0.03125;
+            fn_00437804();
+        }
+        if (field_c4 < 0)
+        {
+            field_c4 = field_2c->vfunction108()->field_60;
+        }
+        if (field_c0 < 0.0f)
+        {
+            int first = field_b0 ? field_b0->vfunction10() : 0;
+            int second = field_b4 ? field_b4->vfunction10() : 0;
+            int third = field_b8 ? field_b8->vfunction10() : 0;
+            int fourth = field_bc ? field_bc->vfunction10() : 0;
+            field_c0 = (first + second + third + fourth) * 32.0f + fFriendlyBParties;
+        }
+    }
 }
