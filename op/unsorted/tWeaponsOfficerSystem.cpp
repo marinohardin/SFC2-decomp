@@ -6,8 +6,12 @@
 #include "unsorted/tOfficerSystem.h"
 #include "unsorted/tValueBase.h"
 #include "unsorted/tObfuscatedNumber.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tScrollText_Base.h"
+#include "Tiger/tstring.h"
 
-// HYPOTHESIS: only what 0x0043ccf9 and 0x0043d046 need. The vftable's (0x0079bdfc) overrides
+// HYPOTHESIS: only what 0x0043ccf9, 0x0043ce89 and 0x0043d046 need. The vftable's (0x0079bdfc) overrides
 // 0x0043d007 and 0x0043d064 are not declared; the member names and types are guesses.
 class tWeaponsOfficerSystem : public tOfficerSystem
 {
@@ -16,6 +20,7 @@ public:
     tWeaponsOfficerSystem(fn_owner_type* param_1, int param_2, int* param_3, int param_4);
     // body at 0x0043ce16; scalar deleting destructor 0x0043cdfa.
     virtual ~tWeaponsOfficerSystem();
+    void fn_0043ce89(bool param_1);
     void fn_0043d046();
 
     float field_b0;
@@ -51,6 +56,62 @@ tWeaponsOfficerSystem::tWeaponsOfficerSystem(fn_owner_type* param_1, int param_2
     field_fa = false;
     field_105 = true;
     field_b0 = 0.0f;
+}
+
+extern tEntityMgr g_008e1060;
+extern tScrollText_Base* g_0096908c;
+// HYPOTHESIS: data the scrolling text takes by address as its third argument; its type is not
+// known, and tScrollText_Base declares that argument as a long.
+extern const char g_0079b098[];
+extern float g_00795bf0;
+
+// HYPOTHESIS: the symbol table gives this address no class. It calls 0x0043d046 on its own object
+// and uses this class's members, so it is placed here. It asks for a mine to be laid (field_fa
+// for one kind, field_f9 for the other, which needs a supply in field_d8), or tells the player
+// why not.
+// FUNCTION: STARFLEETOP 0x0043ce89
+void tWeaponsOfficerSystem::fn_0043ce89(bool param_1)
+{
+    fn_owner_slot79_result* helm = field_2c->vfunction80();
+    // The original builds this string and never uses it.
+    tString text;
+
+    if (field_f8 == true && !helm->fn_0043c019() && !g_00967af4->vfunction4())
+    {
+        field_b0 = 0.0f;
+        if (param_1)
+            field_fa = true;
+        else if (field_d8.m18 > 0)
+            field_f9 = true;
+        fn_0043d046();
+    }
+    else if (field_d8.m18 <= 0)
+    {
+        if (field_2c)
+        {
+            int id = field_2c->vfunction108()->field_1c;
+            if (((tObject_00525081*)&g_008e1060)->fn_00525081() == id)
+                g_0096908c->vfunction5("MineStatus", 0, (long)g_0079b098, g_00795bf0);
+        }
+    }
+    else if (field_f8 != true)
+    {
+        if (field_2c)
+        {
+            int id = field_2c->vfunction108()->field_1c;
+            if (((tObject_00525081*)&g_008e1060)->fn_00525081() == id)
+                g_0096908c->vfunction5("MineStatus", 1, (long)g_0079b098, g_00795bf0);
+        }
+    }
+    else if (helm->fn_0043c019())
+    {
+        if (field_2c)
+        {
+            int id = field_2c->vfunction108()->field_1c;
+            if (((tObject_00525081*)&g_008e1060)->fn_00525081() == id)
+                g_0096908c->vfunction5("MineStatus", 2, (long)g_0079b098, g_00795bf0);
+        }
+    }
 }
 
 // HYPOTHESIS: the symbol table gives this address no class. It sits among functions of

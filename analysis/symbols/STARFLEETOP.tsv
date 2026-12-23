@@ -2216,7 +2216,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043ccf9	function	tWeaponsOfficerSystem::tWeaponsOfficerSystem	tWeaponsOfficerSystem	??0tWeaponsOfficerSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	claim		rtti
 0x0043cdfa	function	tWeaponsOfficerSystem::scalar_deleting_destructor	tWeaponsOfficerSystem				rtti
 0x0043ce16	function	tWeaponsOfficerSystem::~tWeaponsOfficerSystem	tWeaponsOfficerSystem				rtti
-0x0043ce89	function	fn_0043ce89					none
+0x0043ce89	function	fn_0043ce89		?fn_0043ce89@tWeaponsOfficerSystem@@QAEX_N@Z	claim		none
 0x0043d007	function	fn_0043d007	tWeaponsOfficerSystem				vtable
 0x0043d046	function	fn_0043d046	tWeaponsOfficerSystem	?fn_0043d046@tWeaponsOfficerSystem@@QAEXXZ	claim		none
 0x0043d064	function	fn_0043d064	tWeaponsOfficerSystem				vtable
