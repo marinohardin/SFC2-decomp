@@ -2219,7 +2219,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043ce89	function	fn_0043ce89		?fn_0043ce89@tWeaponsOfficerSystem@@QAEX_N@Z	claim		none
 0x0043d007	function	fn_0043d007	tWeaponsOfficerSystem				vtable
 0x0043d046	function	fn_0043d046	tWeaponsOfficerSystem	?fn_0043d046@tWeaponsOfficerSystem@@QAEXXZ	claim		none
-0x0043d064	function	fn_0043d064	tWeaponsOfficerSystem				vtable
+0x0043d064	function	fn_0043d064	tWeaponsOfficerSystem	?vfunction76@tWeaponsOfficerSystem@@UAEMMM@Z	claim		vtable
 0x0043d192	function	fn_0043d192		?fn_0043d192@@YIXPAVtObject_0044715d_system@@@Z	add		none
 0x0043d1b6	function	fn_0043d1b6		?fn_0043d1b6@@YIXPAVtObject_0044715d_system@@@Z	add		none
 0x0043d1da	function	tNetMsg_kLayMine::~tNetMsg_kLayMine	tNetMsg_kLayMine				rtti

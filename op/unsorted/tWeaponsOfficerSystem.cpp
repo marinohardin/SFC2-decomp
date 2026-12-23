@@ -11,8 +11,8 @@
 #include "unsorted/tScrollText_Base.h"
 #include "Tiger/tstring.h"
 
-// HYPOTHESIS: only what 0x0043ccf9, 0x0043ce89 and 0x0043d046 need. The vftable's (0x0079bdfc) overrides
-// 0x0043d007 and 0x0043d064 are not declared; the member names and types are guesses.
+// HYPOTHESIS: only what 0x0043ccf9, 0x0043ce89, 0x0043d046 and 0x0043d064 need. The vftable's (0x0079bdfc)
+// override 0x0043d007 is not declared; the member names and types are guesses.
 class tWeaponsOfficerSystem : public tOfficerSystem
 {
 public:
@@ -22,6 +22,10 @@ public:
     virtual ~tWeaponsOfficerSystem();
     void fn_0043ce89(bool param_1);
     void fn_0043d046();
+    // vftable slot 75 (body at 0x0043d064)
+    virtual float vfunction76(float param_1, float param_2);
+    // HYPOTHESIS: lays the mine; the flag says which kind (field_fa or field_f9).
+    void fn_0043d1da(bool param_1);
 
     float field_b0;
     tMinMaxFloat field_b4;
@@ -121,4 +125,44 @@ void tWeaponsOfficerSystem::fn_0043d046()
 {
     tMinMaxFloat *value = &field_b4;
     value->vfunction3(field_b0 * 2.0f);
+}
+
+// HYPOTHESIS: lays the mine asked for, counts up to the next one, and passes the owner's ID to
+// the entity manager when the supply no longer agrees with its obfuscated copy.
+// FUNCTION: STARFLEETOP 0x0043d064
+float tWeaponsOfficerSystem::vfunction76(float param_1, float param_2)
+{
+    fn_owner_slot79_result* helm = field_2c->vfunction80();
+
+    if (field_f8 == true && (field_f9 == true || field_fa == true) && !helm->fn_0043c019())
+    {
+        field_f8 = false;
+        if (field_fa)
+            fn_0043d1da(true);
+        else if (vfunction33() && !g_00967af4->vfunction4())
+        {
+            field_d8 = field_d8 - 1;
+            field_f4.m00--;
+            fn_0043d1da(false);
+        }
+        field_f9 = false;
+        field_fa = false;
+    }
+    else if (!field_f8 && (field_d8.m18 > 0 || field_104))
+    {
+        field_b0 += param_2;
+        if (field_b0 >= 0.5f)
+        {
+            tMinMaxFloat* value = &field_b4;
+            value->vfunction3(1.0f);
+            field_f8 = true;
+        }
+        else
+            fn_0043d046();
+    }
+
+    if (field_f4.m00 - g_0083bb28 != field_d8.m18)
+        g_008e1060.fn_00423598(vfunction33()->field_1c);
+
+    return param_1;
 }
