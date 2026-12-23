@@ -21,7 +21,7 @@ public:
     // stores this class's vftable. HYPOTHESIS: the order of the stores in the source.
     tETrait() { field_4 = 0; field_8 = 0; field_c = 0; }
     virtual ~tETrait();
-    virtual void vfunction2();
+    virtual int vfunction2();           // returns 0
     virtual void vfunction3(void *a);   // HYPOTHESIS: the argument (tETrait_PlasmaVent's slot 2 reads an int *)
     virtual void vfunction4();          // the per-frame update in tETrait_Explosion and tETrait_PlasmaVent
     // Set-up: with mode 1, tETrait_Explosion and tETrait_PlasmaVent read a point from the second
