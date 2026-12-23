@@ -704,12 +704,22 @@ def _from_this_file(listing_text, unit_path):
     lines may be quoted cut short (_quotes). What this cannot tell apart: a header function with
     no later line records in the unit's file, or only blank ones, since an empty quote matches
     any line. Later records listed under another file (header code inlined in the function) are
-    not compared."""
+    not compared.
+
+    Every claim of a unit asks this of the same listing, so the answer is kept while the file is
+    unchanged; callers only read it."""
     try:
         with open(unit_path, encoding='latin1') as f:
-            src = f.read().split('\n')
+            text = f.read()
     except OSError:
         return None
+    return _quoting_symbols(listing_text, text)
+
+
+@functools.lru_cache(maxsize=16)
+def _quoting_symbols(listing_text, unit_text):
+    """_from_this_file for a unit's text. Keyed on both texts, so an edited file is read anew."""
+    src = unit_text.split('\n')
     out = set()
     for sym, recs in listing_line_texts(listing_text):
         if not recs:
@@ -719,7 +729,7 @@ def _from_this_file(listing_text, unit_path):
             continue
         if all(_quotes(src, n, text) for f, n, text in recs[1:] if f == first_file):
             out.add(sym)
-    return out
+    return frozenset(out)
 
 
 def _nearest_function(listing_text, unit_path, ann_line, other_ann_lines, unit=None):

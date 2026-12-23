@@ -15,6 +15,7 @@ HARNESS_SHARED/cache/. Only a completed objdiff comparison is stored.
 HARNESS_NO_CACHE=1 turns both off: every unit is compiled and every function scored. CI runs
 that way, so no cached build or score stands in a pull request's check.
 """
+import contextlib
 import hashlib
 import json
 import os
@@ -144,6 +145,42 @@ def _includes(p, fixed):
     return _memoized(('scan', p), compute) if fixed else compute()
 
 
+_kept_paths = None
+
+
+@contextlib.contextmanager
+def paths_kept():
+    """While this is open, a path's existence and real path are asked of the disk once. The units
+    of one batch share their headers and the folders searched for them; a batch reads one state of
+    the tree. Contents are not kept: build_key hashes every file anew for each unit. Outside it,
+    every question goes to the disk, so a header that appears between two builds is seen."""
+    global _kept_paths
+    before, _kept_paths = _kept_paths, {}
+    try:
+        yield
+    finally:
+        _kept_paths = before
+
+
+def _asked(question, p):
+    # Two threads may both ask the disk for one path; the answers are the same.
+    kept = _kept_paths
+    if kept is None:
+        return question(p)
+    key = (question, p)
+    if key not in kept:
+        kept[key] = question(p)
+    return kept[key]
+
+
+def _is_file(p):
+    return _asked(os.path.isfile, p)
+
+
+def _real(p):
+    return _asked(os.path.realpath, p)
+
+
 def dependencies(unit_path, dirs, missing=None, fixed_dir=None):
     """Every file the unit reads that can be found: itself and what it includes, directly or
     through other files, following every #include line. None when an #include line names no
@@ -155,13 +192,13 @@ def dependencies(unit_path, dirs, missing=None, fixed_dir=None):
     so a header that later appears earlier on the search changes the key. `dirs` ends with the
     compiler's own folder `fixed_dir`, when it is known: the closure follows into it, so a header
     of `dirs` that a compiler header includes, or that shadows one, is found."""
-    seen, todo = set(), [(os.path.realpath(unit_path), ())]
+    seen, todo = set(), [(_real(unit_path), ())]
     while todo:
         p, parents = todo.pop()
         if p in seen:
             continue
         seen.add(p)
-        fixed = bool(fixed_dir) and p.startswith(os.path.realpath(fixed_dir) + os.sep)
+        fixed = bool(fixed_dir) and p.startswith(_real(fixed_dir) + os.sep)
         incs = _includes(p, fixed)
         if incs is None:
             return None
@@ -171,8 +208,8 @@ def dependencies(unit_path, dirs, missing=None, fixed_dir=None):
             found = None
             for d in search:
                 cand = os.path.join(d, name)
-                if os.path.isfile(cand):
-                    found = os.path.realpath(cand)
+                if _is_file(cand):
+                    found = _real(cand)
                     break
                 if missing is not None:
                     missing.append(os.path.normpath(cand))
@@ -197,7 +234,7 @@ def build_key(cmd, cwd, env, unit_path):
         return None
     if fixed:
         # compiler_id already covers the compiler's own files.
-        root = os.path.realpath(fixed) + os.sep
+        root = _real(fixed) + os.sep
         deps = [d for d in deps if not d.startswith(root)]
     h = hashlib.sha256(b'build 2\0' + comp.encode() + b'\0' + cwd.encode() + b'\0')
     h.update('\0'.join(cmd).encode() + b'\0')
