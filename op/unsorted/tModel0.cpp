@@ -319,6 +319,74 @@ void tModel0::vfunction6(float param_1)
     }
 }
 
+// Draws the model corner by corner with the global blend on, then again with a damage texture.
+// HYPOTHESIS: param_3 is the grey level of the vertex colour, param_4 the damage from 0 to 1, and
+// param_5 the texture set, as in vfunction3.
+// FUNCTION: STARFLEETOP 0x0042e6d0
+void tModel0::vfunction4(tView3D* param_1, tEntry_0042f918* param_2, float param_3, float param_4, int param_5)
+{
+    if (field_1c & 0x80000000)
+        param_1->mSetShadeMode(field_1c & 0x7fffffff);
+    else
+        param_1->mSetShadeMode(5);
+    param_1->mSetCullMode(1);
+    unsigned int winding = param_1->mSetWinding(7);
+    if (field_10)
+    {
+        unsigned char blend = param_1->mEnableGlobalBlend(true);
+        param_1->mVtxColor(param_3, param_3, param_3);
+        param_1->mSetPolygonMode(10);
+        int texture = 0;
+        param_1->mPrimitiveTexID(0);
+        for (unsigned int i = 0; i < field_10; i++)
+        {
+            // the texture's handle, at +0x14 of the 0x24-byte entry (see vfunction2)
+            int handle = *(int*)((char*)param_2 + ((int*)field_14[i])[1] * 0x24 + 0x14);
+            if (texture != handle)
+            {
+                texture = handle;
+                param_1->mPrimitiveTexID(handle);
+            }
+            param_1->mBeginPrimitive((ePrimitiveType)9);
+            for (int j = 0; j < *(int*)field_14[i]; j++)
+            {
+                param_1->mVtxNormal(*(tPoint3*)&(*(fn_0042ee2c_Object**)((char*)field_14[i] + 0x18))[j].field_04);
+                param_1->mVtxTexCoord(*(tPoint2*)&(*(fn_0042ee2c_Object**)((char*)field_14[i] + 0x18))[j].field_10);
+                param_1->mVtxCoord(field_0c[(*(fn_0042ee2c_Object**)((char*)field_14[i] + 0x18))[j].field_00]);
+            }
+            param_1->mEndPrimitive();
+        }
+        param_1->mEnableGlobalBlend(blend);
+    }
+
+    int level = (int)(param_4 * 4.0f + 0.5f) - 1;
+    if (level >= 3)
+        level = 2;
+    if (level >= 0 && field_18)
+    {
+        unsigned char blend = param_1->mEnableGlobalBlend(true);
+        param_1->mVtxColor(param_3, param_3, param_3);
+        param_1->mSetPolygonMode(10);
+        param_1->mPrimitiveTexID(g_008f581c[param_5][level]);
+        vfunction16();
+        unsigned char alphaTest = param_1->mAlphaTestEnable(true);
+        for (unsigned int i = 0; i < field_10; i++)
+        {
+            param_1->mBeginPrimitive((ePrimitiveType)9);
+            for (int j = 0; j < *(int*)field_14[i]; j++)
+            {
+                param_1->mVtxNormal(*(tPoint3*)&(*(fn_0042ee2c_Object**)((char*)field_18[i] + 0x18))[j].field_04);
+                param_1->mVtxTexCoord(*(tPoint2*)&(*(fn_0042ee2c_Object**)((char*)field_18[i] + 0x18))[j].field_10);
+                param_1->mVtxCoord(field_0c[(*(fn_0042ee2c_Object**)((char*)field_18[i] + 0x18))[j].field_00]);
+            }
+            param_1->mEndPrimitive();
+        }
+        param_1->mAlphaTestEnable(alphaTest);
+        param_1->mEnableGlobalBlend(blend);
+    }
+    param_1->mSetWinding(winding);
+}
+
 // FUNCTION: STARFLEETOP 0x0042ee2c
 fn_0042ee2c_Object& fn_0042ee2c_Object::operator=(const fn_0042ee2c_Object& other)
 {

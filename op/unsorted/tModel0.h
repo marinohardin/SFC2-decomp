@@ -36,7 +36,7 @@ class fn_0042ee2c_Object
 public:
     fn_0042ee2c_Object& operator=(const fn_0042ee2c_Object& other);
 
-    short field_00;
+    unsigned short field_00;	// zero-extended where 0x0042e6d0 uses it as an index
     short field_02;
     int field_04;
     int field_08;
@@ -58,7 +58,7 @@ public:
     // HYPOTHESIS: the argument types; each count is what the body's ret gives.
     virtual bool vfunction2(unsigned long end, tStream_BasicFile* stream, tEntry_0042f918* entries, char* strings);
     virtual void vfunction3(tView3D* param_1, tEntry_0042f918* param_2, float param_3, int param_4);
-    virtual void vfunction4(void* param_1, void* param_2, int param_3, int param_4, int param_5);
+    virtual void vfunction4(tView3D* param_1, tEntry_0042f918* param_2, float param_3, float param_4, int param_5);
     virtual void vfunction5(void* param_1, int param_2, unsigned int param_3, void* param_4);
     virtual void vfunction6(float param_1);
     // slots 6 to 11 (0x0042ee67, 0x0042ee7a, 0x0042e141, 0x0042e150, 0x0042eecf, 0x0042e155).
