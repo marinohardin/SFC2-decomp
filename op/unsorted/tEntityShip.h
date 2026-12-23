@@ -78,8 +78,11 @@ public:
 	int field_144;
 	// HYPOTHESIS: a signed byte cleared to -1 with field_144 (0x004546e1).
 	char field_148;
+	// HYPOTHESIS: a rotation; tTractorPanel's constructor (0x00492f2f) shows it plus one under the
+	// name "mTractorRotate", and field_c4's value under "mTractorPower".
+	int field_14c;
 };
-// HYPOTHESIS: the size (8-byte aligned); no member past field_148 is declared yet.
+// HYPOTHESIS: the size (8-byte aligned).
 typedef char tTractorSystem_size_is_0x150[ sizeof( tTractorSystem ) == 0x150 ? 1 : -1 ];
 
 // HYPOTHESIS: the record slot 34 (offset 0x88) of the object at 0xad4 returns; 0x004162b9 reads
