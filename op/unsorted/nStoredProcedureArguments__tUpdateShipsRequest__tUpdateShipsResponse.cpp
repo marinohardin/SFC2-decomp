@@ -1,6 +1,45 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/nStoredProcedureArguments__tUpdateShipsRequest__tUpdateShipsResponse.cpp
-// Functions: 0x0055c650 to 0x0055c716, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DateAndTime.h"
+#include "unsorted/nStoredProcedureArguments__tUpdateShipsRequest.h"
+#include "unsorted/tMissionProfile.h"
+#include "unsorted/tPreparedMissions.h"
+#include "unsorted/tSupplyDockInfo.h"
+#include "unsorted/tTeamMissionCompleteResults.h"
+
+// MATCH-ONLY: declared only, so that the destructors are called out of line (0x0053d691 and
+// 0x0048333e).
+template<> std::vector<nDatabase::tID>::~vector();
+template<> std::vector<tShip>::~vector();
+
+using namespace nStoredProcedureArguments;
+
+// FUNCTION: STARFLEETOP 0x0055c650
+tUpdateShipsRequest::tUpdateShipsResponse::tUpdateShipsResponse( int32 param_1 )
+	: tResponse( param_1 )
+{
+}
+
+// The implicit destructor, emitted with the vftable the constructor above stores.
+// FUNCTION: STARFLEETOP 0x0055c6a7 ??1tUpdateShipsResponse@tUpdateShipsRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x0055c6eb
+void tUpdateShipsRequest::tUpdateShipsResponse::StreamOut( nDataStore::tOutput& output ) const
+{
+	// MATCH-ONLY: the call goes to tDateAndTime::StreamOut, as in 0x00557a4e.
+	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
+
+	// HYPOTHESIS: 0x0053e8db is declared on the input stream; its real types are not known.
+	fn_0053e8db( (nDataStore::tInput&)fn_0053d6fe( output, (const fn_0042b0fd_owner&)field_10 ), (void*)&field_20 );
+}
+
+// FUNCTION: STARFLEETOP 0x0055c716
+void tUpdateShipsRequest::tUpdateShipsResponse::StreamIn( nDataStore::tInput& input )
+{
+	tResponse::StreamIn( input );
+	// MATCH-ONLY: the cast; the symbol table names 0x0053d754 on this element type, as in
+	// tMissionProfile::StreamIn.
+	nDataStore::operator>>( nDataStore::operator>>( input, (std::vector<tMissionProfile::tMissionInfo>&)field_10 ), field_20 );
+}
