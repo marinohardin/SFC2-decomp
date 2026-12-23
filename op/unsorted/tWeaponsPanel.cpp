@@ -23,6 +23,7 @@ extern double g_00c7c148;
 class tWeaponsPanel : public tArea3Panel
 {
 public:
+	virtual void vfunction3( int *param_1 );
 	virtual void vfunction4();
 	// HYPOTHESIS: vtable slot 5, called with no arguments after the ship changes.
 	virtual void vfunction6();
@@ -35,7 +36,9 @@ public:
 
 fn_004d3ef7_object* fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
 bool fn_004d31b2( long arg1, long arg2 );
+long fn_004d338b( long arg1 );
 long fn_004d33a8( long arg1, long arg2 );
+void fn_004d3416( long arg1 );
 void fn_0048d7e7();
 
 // Two arrays: 0x0048d7e7 steps through each of them with an index.
@@ -218,6 +221,73 @@ void tWeaponsPanel::vfunction6()
 				}
 			}
 		}
+	}
+}
+
+// HYPOTHESIS: the page to go back to when the page of every weapon is closed.
+extern int g_0084c650;
+// The names of the panel's two forms: "A3_WEAPONS" and "A3_ALLWEAPONS".
+extern const char *g_0084c654[2];
+
+// Handles a click on one of the panel's controls; the argument points at the control's id.
+// FUNCTION: STARFLEETOP 0x0048dbb9
+void tWeaponsPanel::vfunction3( int *param_1 )
+{
+	switch ( *param_1 )
+	{
+	case 0x1004b:
+		fn_004d3416( 0x1004b );
+		break;
+	case 0x1004c:
+		{
+			long state = fn_004d338b( 0x1004c );
+			// MATCH-ONLY: the cast to tObject_00525081, as in 0x0048dce2.
+			tObject_0042496f *ship = (tObject_0042496f *) g_008e1060.fn_0042496f( ( (tObject_00525081 *) &g_008e1060 )->fn_00525081() );
+			if ( ship )
+			{
+				// HYPOTHESIS: the weapons officer's flag at +0x105, as in 0x0048d8f6.
+				bool *officer = (bool *) ( (tShipSystems *) ship->field_0xad4 )->vfunction79();
+				if ( state == 0 )
+					officer[0x105] = true;
+				else
+					officer[0x105] = false;
+			}
+		}
+		break;
+	case 0x10051:
+		if ( g_0084c64c != 0x10051 )
+		{
+			g_0084c650 = g_0084c64c;
+			fn_004d3340( m_psz04 );
+			fn_004d33a8( g_0084c64c, 0 );
+			g_0084c64c = 0x10051;
+			m_psz04 = g_0084c654[1];
+			vfunction6();
+			vfunction2();
+		}
+		else
+		{
+			fn_004d3340( m_psz04 );
+			fn_004d33a8( g_0084c64c, 0 );
+			g_0084c64c = g_0084c650;
+			m_psz04 = g_0084c654[g_0084c64c == 0x10051];
+			vfunction6();
+			vfunction2();
+		}
+		break;
+	case 0x10052:
+	case 0x10053:
+		if ( g_0084c64c != *param_1 )
+		{
+			fn_004d33a8( g_0084c64c, 0 );
+			g_0084c64c = *param_1;
+			vfunction6();
+			vfunction2();
+		}
+		break;
+	default:
+		tArea3Panel::vfunction3( param_1 );
+		break;
 	}
 }
 
