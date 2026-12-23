@@ -29,7 +29,7 @@ unsorted/fn_0040A000.cpp	0x0040a5f5	0x0040a9ca	9	page	game-release
 unsorted/fn_0040AA23.cpp	0x0040aa23	0x0040aa67	4	marker	game-release	
 unsorted/fn_0040AAAF.cpp	0x0040aaaf	0x0040aabc	2	marker	game-release	
 unsorted/tSfcApp3d.cpp	0x0040aad2	0x0040b603	44	class	game-release	
-unsorted/fn_0040B633.cpp	0x0040b633	0x0040b6bc	4	marker	game-release	
+unsorted/fn_0040B000.cpp	0x0040b633	0x0040b6bc	4	marker	game-release	
 Source/app/sfcMouseMgr_Ex.cpp	0x0040b6e7	0x0040bb41	2	assert-path	game-release	
 unsorted/fn_0040BB5E.cpp	0x0040bb5e	0x0040bd1c	6	page	game-release	
 unsorted/tMouseMgr_Base.cpp	0x0040bd69	0x0040bd70	2	class	game-release	
@@ -713,7 +713,9 @@ unsorted/fn_004B4000.cpp	0x004b4018	0x004b49d6	5	page	game-release
 unsorted/fn_004B5000.cpp	0x004b52fe	0x004b5776	9	page	game-release	
 unsorted/switchD_004b5d97.cpp	0x004b5dee	0x004b5dee	1	class	game-release	
 unsorted/fn_004B6000.cpp	0x004b6248	0x004b6359	6	page	game-release	
-unsorted/fn_004B63A2.cpp	0x004b63a2	0x004b65af	8	marker	game-release	
+unsorted/fn_004B63A2.cpp	0x004b63a2	0x004b6447	5	marker	game-release	
+unsorted/tGLPixFmt.cpp	0x004b6463	0x004b6463	1	class	game-release	
+unsorted/fn_004B64B4.cpp	0x004b64b4	0x004b65af	2	page	game-release	
 unsorted/tTexBmp.cpp	0x004b65f9	0x004b6637	3	class	game-release	
 unsorted/fn_004B6642.cpp	0x004b6642	0x004b6f40	8	page	game-release	
 unsorted/fn_004B7000.cpp	0x004b70ac	0x004b7fce	10	page	game-release	

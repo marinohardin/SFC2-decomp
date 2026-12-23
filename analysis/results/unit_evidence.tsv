@@ -27,3 +27,8 @@ address	unit	reason
 0x004c530b	unsorted/tHelpWinMgr_SFC.cpp	tHelpWinMgr_Base's deleting destructor, emitted by the unit that builds tHelpWinMgr_SFC (see 0x004c525d).
 0x004aefd4	unsorted/tState_Namespace_Tactical__tCameraMgrEx.cpp	tCameraMgrEx's constructor; no object start lies between it and the class's last function 0x004af6f4, and the camera vtables it builds make this unit emit the cameras' deleting destructors and inline destructors in between (0x004af1bc to 0x004af2cd).
 0x004af2d4	unsorted/tState_Namespace_Tactical__tCameraMgrEx.cpp	tCameraMgrEx's deleting destructor; the class's run starts at its constructor 0x004aefd4 (see there).
+0x0040b3bf	unsorted/tSfcApp3d.cpp	the object file: tSfcApp3d::vfunction4 (0x0040b366) calls 0x0040b3bf, whose local tGLPixFmt makes this unit emit the class's destructor copies at 0x0040b4bf and 0x0040b4c6 right after it, before tSfcApp3d::vfunction5
+0x0040b4bf	unsorted/tSfcApp3d.cpp	the object file: tSfcApp3d::vfunction4 (0x0040b366) calls 0x0040b3bf, whose local tGLPixFmt makes this unit emit the class's destructor copies at 0x0040b4bf and 0x0040b4c6 right after it, before tSfcApp3d::vfunction5
+0x0040b4c6	unsorted/tSfcApp3d.cpp	the object file: tSfcApp3d::vfunction4 (0x0040b366) calls 0x0040b3bf, whose local tGLPixFmt makes this unit emit the class's destructor copies at 0x0040b4bf and 0x0040b4c6 right after it, before tSfcApp3d::vfunction5
+0x0040b4e3	unsorted/tSfcApp3d.cpp	tSfcApp3d::vfunction5 to vfunction22 (0x0040b4e3 to 0x0040b603) follow the unit's other functions with nothing of another class between
+0x0040b603	unsorted/tSfcApp3d.cpp	tSfcApp3d::vfunction22, the last function of that run
