@@ -422,3 +422,162 @@ void RGB888_To_ARGB1555(const tGLRectI& rect, tGLSurface& dest, tGLSurface& sour
         destBits += destPitch;
     }
 }
+
+// MATCH-ONLY: the bodies of tGLRectI::mWidth and tGLRectI::mHeight as inline functions. The
+// original inlined the members themselves in mBltTrans; this unit defines them out of line for
+// their own addresses (0x006a2220, 0x006a2240).
+static inline int InlineWidth(const tGLRectI& rect)
+{
+    int width = rect.right - rect.left;
+    return width < 0 ? 0 : width;
+}
+
+static inline bool InlineIsEmpty(const tGLRectI& rect)
+{
+    return rect.left >= rect.right || rect.top >= rect.bottom;
+}
+
+static inline int InlineHeight(const tGLRectI& rect)
+{
+    int height = rect.bottom - rect.top;
+    return height < 0 ? 0 : height;
+}
+
+// FUNCTION: STARFLEETOP 0x006a2620
+unsigned char tGLSurface::mBltTrans(const tGLRectI& rect, tGLSurface* source, int x, int y, unsigned int transparent)
+{
+    int destPitch = 0;
+    if (!source)
+        return 0;
+
+    const tGLRectI& bounds = mGetBounds();
+    tGLRectI r;
+    r.left = rect.left < bounds.left ? bounds.left : rect.left;
+    r.top = rect.top < bounds.top ? bounds.top : rect.top;
+    r.right = rect.right > bounds.right ? bounds.right : rect.right;
+    r.bottom = rect.bottom > bounds.bottom ? bounds.bottom : rect.bottom;
+
+    if (InlineIsEmpty(r))
+        return 0;
+
+    int width = InlineWidth(r);
+    int height = InlineHeight(r);
+
+    if (x < 0)
+        return 0;
+    if (y < 0)
+        return 0;
+    if (x + width > InlineWidth(source->mGetBounds()))
+        return 0;
+    if (y + height > InlineHeight(source->mGetBounds()))
+        return 0;
+
+    const tGLPixFmt& sourceFormat = source->mGetPixFmt();
+    const tGLPixFmt& destFormat = mGetPixFmt();
+    const unsigned int depth = sourceFormat.field_0038;
+    const unsigned int destDepth = destFormat.field_0038;
+    if (depth != destDepth)
+        return 0;
+
+    if (!source->mLock())
+        return 0;
+    if (!mLock())
+    {
+        source->mUnlock();
+        return 0;
+    }
+
+    const unsigned char* srcBits = (const unsigned char*) source->mGetBitsPtr();
+    unsigned char* destBits = (unsigned char*) mGetBitsPtr();
+    destPitch = mGetPitch();
+    const int srcPitch = source->mGetPitch();
+
+    if (srcBits != destBits)
+    {
+        srcBits += y * srcPitch;
+        srcBits += x * (depth >> 3);
+        destBits += r.top * destPitch;
+        destBits += r.left * (depth >> 3);
+
+        switch (depth)
+        {
+            case 8:
+            {
+                while (height-- > 0)
+                {
+                    const unsigned char* src = srcBits;
+                    for (int i = 0; i < width; i++)
+                    {
+                        if (*src != transparent)
+                            destBits[i] = *src;
+                        src++;
+                    }
+                    srcBits += srcPitch;
+                    destBits += destPitch;
+                }
+                break;
+            }
+
+            case 16:
+            {
+                while (height-- > 0)
+                {
+                    for (int i = 0; i < width; i++)
+                    {
+                        if (((const unsigned short*) srcBits)[i] != transparent)
+                            ((unsigned short*) destBits)[i] = ((const unsigned short*) srcBits)[i];
+                    }
+                    srcBits += srcPitch;
+                    destBits += destPitch;
+                }
+                break;
+            }
+
+            case 24:
+            {
+                tGLRgbQuad rgb;
+                rgb.field_0x00 = (unsigned char) transparent;
+                rgb.field_0x01 = (unsigned char) (transparent >> 8);
+                rgb.field_0x02 = (unsigned char) (transparent >> 16);
+                while (height-- > 0)
+                {
+                    const unsigned char* src = srcBits;
+                    unsigned char* dst = destBits;
+                    for (int i = 0; i < width; i++)
+                    {
+                        if (src[0] != rgb.field_0x00 || src[1] != rgb.field_0x01 || src[2] != rgb.field_0x02)
+                        {
+                            dst[0] = src[0];
+                            dst[1] = src[1];
+                            dst[2] = src[2];
+                        }
+                        src += 3;
+                        dst += 3;
+                    }
+                    srcBits += srcPitch;
+                    destBits += destPitch;
+                }
+                break;
+            }
+
+            case 32:
+            {
+                while (height-- > 0)
+                {
+                    for (int i = 0; i < width; i++)
+                    {
+                        if (((const unsigned int*) srcBits)[i] != transparent)
+                            ((unsigned int*) destBits)[i] = ((const unsigned int*) srcBits)[i];
+                    }
+                    srcBits += srcPitch;
+                    destBits += destPitch;
+                }
+                break;
+            }
+        }
+    }
+
+    mUnlock();
+    source->mUnlock();
+    return 1;
+}
