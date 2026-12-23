@@ -15,6 +15,7 @@ class tFx_Base;
 class tEntity_Shockwave : public tEntity
 {
 public:
+	tEntity_Shockwave();	// body at 0x00420a26
 	virtual ~tEntity_Shockwave();
 	virtual void vfunction3();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
