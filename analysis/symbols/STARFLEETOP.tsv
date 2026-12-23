@@ -18731,7 +18731,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a71b0	function	tDDSurface::mGetPaletteEntries	tDDSurface	?mGetPaletteEntries@tDDSurface@@UAEEKKPAUtGLRgbQuad@@@Z	claim		claim
 0x006a7200	function	tDDSurface::mFillRect	tDDSurface	?mFillRect@tDDSurface@@UAEEIPBUtGLRectI@@@Z	claim		sdk
 0x006a7370	function	tDDSurface::mCopyBits	tDDSurface	?mCopyBits@tDDSurface@@UAEEABUtGLRectI@@PAVtGLSurface@@HH@Z	claim		sdk
-0x006a7530	function	tDDSurface::mBltTrans	tDDSurface	?mBltTrans@tDDSurface@@UAEEABUtGLRectI@@PAVtGLSurface@@HHI@Z	add		sdk
+0x006a7530	function	tDDSurface::mBltTrans	tDDSurface	?mBltTrans@tDDSurface@@UAEEABUtGLRectI@@PAVtGLSurface@@HHI@Z	claim		sdk
 0x006a7760	function	fn_006a7760	tDDSurface	?fn_006a7760@tDDSurface@@QAEXPAUIDirectDrawSurface@@PAU_DDSURFACEDESC2@@H@Z	claim		none
 0x006a78f0	function	tDDSurface::mAddRef	tDDSurface	?mAddRef@tDDSurface@@UAEHXZ	claim		claim
 0x006a7900	function	CryptoPP::ECPublicKey<CryptoPP::ECP>::BasePoint	CryptoPP::ECPublicKey<CryptoPP::ECP>	?BasePoint@?$ECPublicKey@VECP@CryptoPP@@@CryptoPP@@QBEABUECPPoint@2@XZ	mangled		mangled
