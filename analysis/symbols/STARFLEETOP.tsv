@@ -9111,7 +9111,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053ad91	function	fn_0053ad91					none
 0x0053ada7	function	tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension::tPoliticalTension	tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension				rtti
 0x0053adc8	function	fn_0053adc8	tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension				vtable
-0x0053adef	function	tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTensionVector	tPoliticalTensionMatrix::tPoliticalTensionVector				rtti
+0x0053adef	function	tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTensionVector	tPoliticalTensionMatrix::tPoliticalTensionVector	??0tPoliticalTensionVector@tPoliticalTensionMatrix@@QAE@XZ	add		rtti
 0x0053ae1c	function	fn_0053ae1c	tPoliticalTensionMatrix::tPoliticalTensionVector				vtable
 0x0053ae37	function	fn_0053ae37	tPoliticalTensionMatrix::tPoliticalTensionVector				vtable
 0x0053ae53	function	tPoliticalTensionMatrix::tPoliticalTensionMatrix	tPoliticalTensionMatrix	??0tPoliticalTensionMatrix@@QAE@XZ	claim		claim
@@ -9156,7 +9156,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053c5b7	function	fn_0053c5b7	tPoliticalTensionMatrix				vtable
 0x0053c5bf	function	tCharacterScore::StreamOut	tCharacterScore	?StreamOut@tCharacterScore@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0053c5da	function	tCharacterScore::StreamIn	tCharacterScore	?StreamIn@tCharacterScore@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
-0x0053c617	function	tMatchedMission::tMatchedMission	tMatchedMission				rtti
+0x0053c617	function	tMatchedMission::tMatchedMission	tMatchedMission	??0tMatchedMission@@QAE@XZ	claim		rtti
 0x0053c7ae	function	tMatchedMission::~tMatchedMission	tMatchedMission				rtti
 0x0053c8b4	function	fn_0053c8b4	tMatchedMission	?StreamOut@tMatchedMission@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0053c9b2	function	fn_0053c9b2	tMatchedMission				vtable
