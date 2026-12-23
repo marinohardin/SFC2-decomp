@@ -82,3 +82,19 @@ unsigned char twDisplayMgr::mSetDispMode(int width, int height, int bits)
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006b9210
+unsigned char twDisplayMgr::mEnumDispModes(unsigned char (*callback)(int, int, int, void *), void *data)
+{
+	if (field_0x8 <= 0)
+		return 0;
+
+	for (unsigned int i = 0; i < field_0x8; i++) {
+		DEVMODE *mode = &field_0xc[i];
+		if (ChangeDisplaySettings(mode, CDS_TEST) == DISP_CHANGE_SUCCESSFUL) {
+			if (!callback(mode->dmPelsWidth, mode->dmPelsHeight, mode->dmBitsPerPel, data))
+				break;
+		}
+	}
+	return 1;
+}
