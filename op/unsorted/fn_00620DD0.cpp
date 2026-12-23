@@ -20,6 +20,21 @@ void tQueueList<tType>::add( tType item )
 	}
 }
 
+// HYPOTHESIS: the original's first is the template's and was in the header, like add.
+// FUNCTION: STARFLEETOP 0x00620d10
+template <class tType>
+tType tQueueList<tType>::first( void )
+{
+	if ( fHead )
+	{
+		fCurrent = fHead;
+		return *fHead->fItem;
+	}
+	tType	junk;
+
+	return junk;
+}
+
 // HYPOTHESIS: the original's next is the template's, in unsorted/tQueue.h; it is specialised here
 // like the queues' push.
 // FUNCTION: STARFLEETOP 0x00620dd0
