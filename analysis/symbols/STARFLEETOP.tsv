@@ -2507,8 +2507,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00445573	function	tOfficerList::tOfficerList	tOfficerList	??0tOfficerList@@QAE@XZ	claim		claim
 0x004455bb	function	tShipSystemMask::scalar_deleting_destructor	tShipSystemMask	??_GtShipSystemMask@@UAEPAXI@Z	claim		rtti
 0x004455d7	function	tShipSystemMask::tShipSystemMask	tShipSystemMask	??0tShipSystemMask@@QAE@JJJJ@Z	claim		claim
-0x004456a1	function	fn_004456a1					none
-0x004457b7	function	fn_004457b7					none
+0x004456a1	function	fn_004456a1		??0tShipSystemMask@@QAE@ABV0@@Z	claim		none
+0x004457b7	function	fn_004457b7		?fn_004457b7@tStoresState@@QAEXABV1@@Z	add		none
 0x004459be	function	tShipSystemMask::~tShipSystemMask	tShipSystemMask	??1tShipSystemMask@@UAE@XZ	claim		claim
 0x00445a14	function	fn_00445a14		??4tShipSystemMask@@QAEAAV0@ABV0@@Z	callers		none
 0x00445a8c	function	fn_00445a8c		?fn_00445a8c@tShipSystemMask@@QAEXPAVtObject_0042496f@@@Z	callers		none
@@ -2840,7 +2840,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00450d17	function	std::operator+		??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z	callers		sdk
 0x00450dc1	function	tDamageState::tDamageState	tDamageState	??0tDamageState@@QAE@XZ	add		rtti
 0x00450e04	function	tDamageState::tDamageState	tDamageState	??0tDamageState@@QAE@ABV0@@Z	callers		rtti
-0x00450e41	function	fn_00450e41					none
+0x00450e41	function	fn_00450e41		?fn_00450e41@tDamageState@@QAEXABV1@@Z	add		none
 0x00450e9c	function	fn_00450e9c		?fn_00450e9c@@YG_NH@Z	add		none
 0x00450eed	function	fn_00450eed		?fn_00450eed@@YGHH@Z	claim		none
 0x00450efe	function	tDamageState::StreamOut	tDamageState	?StreamOut@tDamageState@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim

@@ -27,6 +27,8 @@ public:
 	// HYPOTHESIS: tSupplyDockShipInfo holds one at +0x6c and builds it with 0x004455d7, which
 	// sits between the deleting destructor and the destructor.
 	tShipSystemMask(long arg1, long arg2, long arg3, long arg4);
+	// 0x004456a1, the copy constructor.
+	tShipSystemMask(const tShipSystemMask &other);
 	void fn_0044715d(tObject_0042496f *ship);
 	void fn_004472bc(tObject_0042496f *ship);
 	int fn_00447415(int side, int kind);
