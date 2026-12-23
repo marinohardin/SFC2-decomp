@@ -265,8 +265,8 @@ template<> void std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a
 }
 
 // HYPOTHESIS: the library's _Construct for that element.
-// FUNCTION: STARFLEETOP 0x0052ab92
 namespace std {
+// FUNCTION: STARFLEETOP 0x0052ab92
 void _Construct(fn_0052a343_elem* _P, const fn_0052a343_elem& _V)
 {
 	new ((void*)_P) fn_0052a343_elem(_V);

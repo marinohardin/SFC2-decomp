@@ -7,25 +7,33 @@
 
 #include "Common/Log/LogStream.h"
 
+// The initializers, as macros so that tools/manifest.py reads each definition as one of a global.
+#define NAME_00C388A0 { "ListeningPost" }
+#define NAME_00C38888 { "BaseStation" }
+#define NAME_00C38878 { "BattleStation" }
+#define NAME_00C38868 { "StarBase" }
+#define NAME_00C38858 { "Weapons Platform" }
+#define NAME_00C38848 { "Unknown Base Type" }
+
 // HYPOTHESIS: six global std::strings; their names are not known.
 // MATCH-ONLY: each is an array of one, so that fn_005b6f26 returns its address by its name.
 // FUNCTION: STARFLEETOP 0x005b6bd9
-std::string g_00c388a0[1] = { "ListeningPost" };
+std::string g_00c388a0[1] = NAME_00C388A0;
 
 // FUNCTION: STARFLEETOP 0x005b6c3f
-std::string g_00c38888[1] = { "BaseStation" };
+std::string g_00c38888[1] = NAME_00C38888;
 
 // FUNCTION: STARFLEETOP 0x005b6ca5
-std::string g_00c38878[1] = { "BattleStation" };
+std::string g_00c38878[1] = NAME_00C38878;
 
 // FUNCTION: STARFLEETOP 0x005b6d0b
-std::string g_00c38868[1] = { "StarBase" };
+std::string g_00c38868[1] = NAME_00C38868;
 
 // FUNCTION: STARFLEETOP 0x005b6d71
-std::string g_00c38858[1] = { "Weapons Platform" };
+std::string g_00c38858[1] = NAME_00C38858;
 
 // FUNCTION: STARFLEETOP 0x005b6dd7
-std::string g_00c38848[1] = { "Unknown Base Type" };
+std::string g_00c38848[1] = NAME_00C38848;
 
 // FUNCTION: STARFLEETOP 0x005b6edd
 // HYPOTHESIS: maps a ship class type to its bit flag; names of the types are not recovered.
