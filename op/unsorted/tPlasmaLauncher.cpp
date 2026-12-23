@@ -239,7 +239,7 @@ void tPlasmaLauncher::vfunction125(int aValue)
 // FUNCTION: STARFLEETOP 0x004e83ab
 float tPlasmaLauncher::vfunction114(unsigned char param_1, int param_2, int param_3)
 {
-    if (param_3 > 10)
+    if (param_3 >= 11)
         param_3 = 10;
     return g_007a8cb4[fProjectileType] * g_007a8cbc[param_3];
 }
