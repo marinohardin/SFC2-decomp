@@ -3,6 +3,11 @@
 
 #include "unsorted/tPlasmaDRackTube.h"
 #include "unsorted/fn_0040ce21_type.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tEntity_Astral.h"
+
+extern tEntityMgr g_008e1060;
 
 void fn_0040e9df(long *value, tSFCStream &s, unsigned char mode, char *name);
 void fn_0040eac3(unsigned char *value, tSFCStream &s, unsigned char mode, char *name);
@@ -41,6 +46,27 @@ void tPlasmaDRackTube::vfunction102()
 {
 	if (*(int *)&pad471[0x478 - 0x471] > vfunction106() * *(int *)&field_494)
 		*(int *)&pad471[0x478 - 0x471] = vfunction106() * *(int *)&field_494;
+}
+
+// HYPOTHESIS: param_2 is the target entity; 8 for an astral of kind 0x25 to 0x2e (not 0x28)
+// or for a ship that fn_00419c87 accepts.
+// FUNCTION: STARFLEETOP 0x004e9d36
+float tPlasmaDRackTube::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+	tEntity *target = (tEntity *)param_2;
+	if (!target || param_1 >= 70)
+		return 0.0f;
+
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(target->fID);
+	if (target->fClassification & 4)
+	{
+		int kind = ((tEntity_Astral *)target)->field_0x1bc;
+		if (kind >= 0x25 && kind <= 0x2e && kind != 0x28)
+			return 8.0f;
+	}
+	if (ship && ship->fn_00419c87())
+		return 8.0f;
+	return 0.0f;
 }
 
 // FUNCTION: STARFLEETOP 0x004e9d8f
