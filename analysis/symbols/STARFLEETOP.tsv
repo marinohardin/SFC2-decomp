@@ -16474,8 +16474,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0062dc40	function	tTagItemBag::`scalar_deleting_destructor'	tTagItemBag	??_GtTagItemBag@@UAEPAXI@Z	claim		mangled
 0x0062dc60	function	tTagItemBag::~tTagItemBag	tTagItemBag	??1tTagItemBag@@UAE@XZ	claim		claim
 0x0062dcd0	function	tTagInfo::scalar_deleting_destructor	tTagInfo				sdk
-0x0062dcf0	function	tCharTag::`scalar_deleting_destructor'	tCharTag	??_GtCharTag@@UAEPAXI@Z	mangled		mangled
-0x0062dd10	function	tCharTag::~tCharTag	tCharTag	??1tCharTag@@UAE@XZ	mangled		mangled
+0x0062dcf0	function	tCharTag::`scalar_deleting_destructor'	tCharTag	??_GtCharTag@@UAEPAXI@Z	claim		mangled
+0x0062dd10	function	tCharTag::~tCharTag	tCharTag	??1tCharTag@@UAE@XZ	claim		mangled
 0x0062dd60	function	tFormatTag::mGetString	tFormatTag	?mGetString@tFormatTag@@UAE?AVtString@@PAV1@@Z	mangled		mangled
 0x0062dd80	function	tIntTag::scalar_deleting_destructor	tIntTag				rtti
 0x0062dda0	function	tTagInfo::~tTagInfo	tTagInfo				sdk
