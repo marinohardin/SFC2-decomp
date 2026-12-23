@@ -27,6 +27,59 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+// HYPOTHESIS: a balanced tree laid out like fn_005bc161_tree (unsorted/fn_005BC000.cpp): a head
+// node at +0x04, the nil node at +0x08 and the size at +0x10; this is its erase(first, last).
+struct fn_0057f8d2_tree
+{
+	struct node
+	{
+		node *_Left;
+		node *_Parent;
+		node *_Right;
+	};
+	class iterator
+	{
+	public:
+		iterator() {}
+		iterator(node *_P) : _Ptr(_P) {}
+		// HYPOTHESIS: the iterator's increment.
+		iterator &fn_0052e144();
+		iterator operator++(int) { iterator _Tmp = *this; fn_0052e144(); return (_Tmp); }
+		bool operator==(const iterator &_X) const { return (_Ptr == _X._Ptr); }
+		bool operator!=(const iterator &_X) const { return (!(*this == _X)); }
+		node *_Ptr;
+	};
+
+	char m00[0x4];
+	node *_Head;
+	node *_Nil;
+	char m0c[0x4];
+	unsigned int _Size;
+
+	iterator begin() { return (iterator(_Head->_Left)); }
+	iterator end() { return (iterator(_Head)); }
+	unsigned int size() const { return (_Size); }
+	// HYPOTHESIS: erase(iterator).
+	iterator fn_0060ac82(iterator _P);
+	// HYPOTHESIS: _Erase(node).
+	void fn_0057f9e1(node *_X);
+	iterator fn_0057f8d2(iterator _F, iterator _L);
+};
+
+// FUNCTION: STARFLEETOP 0x0057f8d2
+fn_0057f8d2_tree::iterator fn_0057f8d2_tree::fn_0057f8d2(iterator _F, iterator _L)
+{
+	if (size() == 0 || _F != begin() || _L != end())
+		{while (_F != _L)
+			fn_0060ac82(_F++);
+		return (_F); }
+	else
+		{fn_0057f9e1(_Head->_Parent);
+		_Head->_Parent = _Nil, _Size = 0;
+		_Head->_Left = _Head, _Head->_Right = _Head;
+		return (begin()); }
+}
+
 // The game's out-of-line copy of the library's tree insert (<xtree>).
 // HYPOTHESIS: the original compares the keys signed, although the tree is named for
 // unsigned long keys; the casts give that comparison.
