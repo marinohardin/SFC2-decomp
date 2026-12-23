@@ -5832,10 +5832,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ca3a5	function	fn_004ca3a5					none
 0x004ca3da	function	tCaptureGauge::tCaptureGauge	tCaptureGauge	??0tCaptureGauge@@QAE@XZ	claim		claim
 0x004ca414	function	tCaptureGauge::scalar_deleting_destructor	tCaptureGauge				rtti
-0x004ca430	function	fn_004ca430	tCaptureGauge				vtable
-0x004ca4b3	function	fn_004ca4b3					none
-0x004ca4e7	function	fn_004ca4e7					none
-0x004ca4ff	function	fn_004ca4ff					none
+0x004ca430	function	fn_004ca430	tCaptureGauge	?vfunction1@tCaptureGauge@@UAEXJ@Z	claim		vtable
+0x004ca4b3	function	fn_004ca4b3		?fn_004ca4b3@tCaptureGauge@@QAEXJ@Z	add		none
+0x004ca4e7	function	fn_004ca4e7		?fn_004ca4e7@tCaptureGauge@@QAEXJ@Z	add		none
+0x004ca4ff	function	fn_004ca4ff		?fn_004ca4ff@tCaptureGauge@@QAEXM@Z	add		none
 0x004ca522	function	fn_004ca522	tCaptureGauge				vtable
 0x004ca5fb	function	fn_004ca5fb					none
 0x004ca630	function	fn_004ca630					none
