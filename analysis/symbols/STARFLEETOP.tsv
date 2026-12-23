@@ -8070,7 +8070,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005159ba	function	tAIECMOfficer::vfunction6_for_tExtraEnergyRequest	tAIECMOfficer	?vfunction6_for_tExtraEnergyRequest@tAIECMOfficer@@UAEMXZ	claim		claim
 0x005159be	function	fn_005159be		?fn_005159be@fn_005159be_owner@@QBEFXZ	claim		none
 0x00515a0d	function	tAIFighterOfficer::tAIFighterOfficer	tAIFighterOfficer				rtti
-0x00515a29	function	fn_00515a29	tAIFighterOfficer				vtable
+0x00515a29	function	fn_00515a29	tAIFighterOfficer	?vfunction2@tAIFighterOfficer@@UAEXPAHH@Z	claim		vtable
 0x00515bab	function	fn_00515bab	tAIFighterOfficer				vtable
 0x00515c3d	function	fn_00515c3d					none
 0x00515daa	function	tAIHelmOfficer::~tAIHelmOfficer	tAIHelmOfficer	??1tAIHelmOfficer@@UAE@XZ	claim		claim

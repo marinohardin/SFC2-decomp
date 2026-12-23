@@ -8,15 +8,15 @@
 
 #include "unsorted/fn_004832b3_elem.h"
 
-// HYPOTHESIS: the class is unknown (no caller or symbol names it); it holds an int array at +0x138.
-class fn_00450ae5_Object
-{
-public:
-	int fn_00450ae5( int index );
+#include "unsorted/fn_00450ae5_Object.h"
 
-	char	pad00[0x138];
-	int		m_138[1];
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00450ae5
 int fn_00450ae5_Object::fn_00450ae5( int index )
