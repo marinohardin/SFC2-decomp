@@ -85,6 +85,31 @@ float tFusionCannon::vfunction114(unsigned char param_1, int param_2, int param_
 	return sum * g_0079bc20;
 }
 
+// The table for the other weapon types this class serves.
+extern unsigned char g_00856510[][6];
+
+// FUNCTION: STARFLEETOP 0x004de50c
+float tFusionCannon::vfunction116(unsigned char param_1)
+{
+	if (fWeaponType == 0x13)
+	{
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			return g_008564a4[5][param_1];
+		case 1:
+			return g_008564c8[5][param_1];
+		case 7:
+			return g_008564ec[5][param_1];
+		}
+	}
+	else if (param_1 < 3)
+	{
+		return g_00856510[5][param_1];
+	}
+	return 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x004de8ed
 float tFusionCannon::vfunction142(char param_1, unsigned char param_2)
 {
