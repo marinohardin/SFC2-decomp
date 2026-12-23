@@ -18487,7 +18487,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069ac30	function	fn_0069ac30		?fn_0069ac30@@YA_NXZ	claim		none
 0x0069ac50	function	fn_0069ac50		?fn_0069ac50@@YADI@Z	callers		none
 0x0069adc2	function	fn_0069adc2					none
-0x0069afc0	function	ArcTangent		?fn_0069afc0@@YAFMM@Z	callers		sdk
+0x0069afc0	function	ArcTangent		?ArcTangent@@YAFMM@Z	add		sdk
 0x0069b0e0	function	frand		?fn_0069b0e0@@YAMXZ	add		sdk
 0x0069b120	function	tPoint3::operator+	tPoint3	??HtPoint3@@QBE?AU0@ABU0@@Z	callers		sdk
 0x0069b160	function	tPoint3::operator+=	tPoint3	??YtPoint3@@QAEAAU0@ABU0@@Z	callers		sdk
@@ -18706,7 +18706,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a6680	function	fn_006a6680	twView3DMgrDLL				vtable
 0x006a6690	function	fn_006a6690	twView3DMgrDLL				vtable
 0x006a6710	function	fn_006a6710	twView3DMgrDLL				vtable
-0x006a6740	function	fn_006a6740	twView3DMgrDLL				vtable
+0x006a6740	function	fn_006a6740	twView3DMgrDLL	?mFreeView3D@twView3DMgrDLL@@UAEPAVtView3D@@PAUtView3DInfo@@@Z	add		vtable
 0x006a6780	function	tGLSprite::mResetDataMembers	tGLSprite				sdk
 0x006a67b0	function	tGLSprite::mDone	tGLSprite				sdk
 0x006a6800	function	tGLSprite::mSetImageData	tGLSprite				sdk
@@ -18860,8 +18860,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006adde0	function	tEdge::mSetVtxs	tEdge	?mSetVtxs@tEdge@@SAJXZ	add		sdk
 0x006adeb0	function	tEdge::mSetVtxsRGB	tEdge	?mSetVtxsRGB@tEdge@@SAJXZ	add		sdk
 0x006adf80	function	tSWView3D::mDrawTriangle	tSWView3D				sdk
-0x006aedb0	function	fn_006aedb0					none
-0x006aee70	function	fn_006aee70					none
+0x006aedb0	function	fn_006aedb0		?NativeColor@@YAIKKK@Z	add		none
+0x006aee70	function	fn_006aee70		?Gouraud_Tex_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	add		none
 0x006af060	function	fn_006af060					none
 0x006af240	function	fn_006af240					none
 0x006af3d0	function	fn_006af3d0					none
@@ -18872,9 +18872,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006afc80	function	fn_006afc80					none
 0x006afe20	function	fn_006afe20					none
 0x006afff0	function	fn_006afff0					none
-0x006b01c0	function	fn_006b01c0					none
-0x006b0320	function	fn_006b0320					none
-0x006b0570	function	fn_006b0570					none
+0x006b01c0	function	fn_006b01c0		?Flat_Tex_ColorKey@@YAXHPAGJJJ@Z	add		none
+0x006b0320	function	fn_006b0320		?Gouraud@@YAXHPAGJJJ@Z	add		none
+0x006b0570	function	fn_006b0570		?Flat@@YAXHPAGK@Z	add		none
 0x006b05f0	function	fn_006b05f0					none
 0x006b0b00	function	tGLPixFmt::operator()	tGLPixFmt	??RtGLPixFmt@@QBEKKKKK@Z	add		sdk
 0x006b0b60	function	fn_006b0b60					none
