@@ -2981,9 +2981,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00453c77	function	fn_00453c77	tIndividualShipSystem				vtable
 0x00453cb7	function	fn_00453cb7		?fn_00453cb7@tIndividualShipSystemList@@QAEXXZ	add		none
 0x00453dc4	function	fn_00453dc4	tIndividualShipSystemList	?fn_00453dc4@tIndividualShipSystemList@@QAEXPAVtIndividualShipSystem@@M@Z	claim		none
-0x00453e85	function	fn_00453e85		?fn_00453e85@tIndividualShipSystemList@@QAEXPAVtIndividualShipSystem@@M_N@Z	claim		none
-0x00453f8a	function	fn_00453f8a	tIndividualShipSystemList	?vfunction29@tIndividualShipSystemList@@UAEMMPAMM@Z	claim		vtable
-0x0045413e	function	fn_0045413e	tIndividualShipSystemList	?vfunction30@tIndividualShipSystemList@@UAEMMPAMM_N@Z	claim		vtable
+0x00453e85	function	fn_00453e85	tIndividualShipSystemList	?fn_00453e85@tIndividualShipSystemList@@QAEXPAVtIndividualShipSystem@@M_N@Z	claim		none
+0x00453f8a	function	fn_00453f8a	tIndividualShipSystemList	?vfunction29@tIndividualShipSystemList@@UAEMMPAMM@Z	claim		none
+0x0045413e	function	fn_0045413e	tIndividualShipSystemList	?vfunction30@tIndividualShipSystemList@@UAEMMPAMM_N@Z	claim		none
 0x00454291	function	fn_00454291	tIndividualShipSystemList	?vfunction32@tIndividualShipSystemList@@UAEMH@Z	claim		none
 0x004542c4	function	fn_004542c4	tIndividualShipSystemList				vtable
 0x00454339	function	fn_00454339		?fn_00454339@@YAHI@Z	claim		none
@@ -4341,8 +4341,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048d683	function	tWeaponsPanel::tWeaponsPanel	tWeaponsPanel				rtti
 0x0048d6f8	function	fn_0048d6f8		?fn_0048d6f8@@YAXJJ@Z	claim		none
 0x0048d7e7	function	fn_0048d7e7		?fn_0048d7e7@@YAXXZ	claim		none
-0x0048d8f6	function	fn_0048d8f6	tWeaponsPanel	?vfunction6@tWeaponsPanel@@UAEXXZ	claim		vtable
-0x0048dbb9	function	fn_0048dbb9	tWeaponsPanel	?vfunction3@tWeaponsPanel@@UAEXPAH@Z	claim		vtable
+0x0048d8f6	function	fn_0048d8f6	tWeaponsPanel	?vfunction6@tWeaponsPanel@@UAEXXZ	claim		none
+0x0048dbb9	function	fn_0048dbb9	tWeaponsPanel	?vfunction3@tWeaponsPanel@@UAEXPAH@Z	claim		none
 0x0048dce2	function	fn_0048dce2	tWeaponsPanel	?vfunction4@tWeaponsPanel@@UAEXXZ	claim		none
 0x0048dd63	function	t2DMapPanel::t2DMapPanel	t2DMapPanel				rtti
 0x0048ddcf	function	t2DMapPanel::scalar_deleting_destructor	t2DMapPanel	??_Gt2DMapPanel@@UAEPAXI@Z	claim		rtti
@@ -4457,10 +4457,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00492f2f	function	tTractorPanel::tTractorPanel	tTractorPanel	??0tTractorPanel@@QAE@PAVtTractorSystem@@@Z	claim		claim
 0x0049300d	function	fn_0049300d	tTractorPanel	?vfunction6@tTractorPanel@@UAEXXZ	claim		none
 0x0049302f	function	fn_0049302f	tTractorPanel				vtable
-0x004931c2	function	tTransporterPanel::tTransporterPanel	tTransporterPanel	??0tTransporterPanel@@QAE@PAVtTransporterSystem@@@Z	claim		rtti
+0x004931c2	function	tTransporterPanel::tTransporterPanel	tTransporterPanel	??0tTransporterPanel@@QAE@PAVtTransporterSystem@@@Z	claim		claim
 0x00493318	thunk	fn_00493318	tTransporterPanel				vtable
 0x0049331e	function	tTransporterPanel::scalar_deleting_destructor	tTransporterPanel	??_GtTransporterPanel@@UAEPAXI@Z	claim		rtti
-0x0049333a	function	fn_0049333a	tTransporterPanel	?fn_0049333a@tTransporterPanel@@QAEXXZ	claim		vtable
+0x0049333a	function	fn_0049333a	tTransporterPanel	?fn_0049333a@tTransporterPanel@@QAEXXZ	claim		none
 0x00493598	function	tTransporterPanel::~tTransporterPanel	tTransporterPanel	??1tTransporterPanel@@UAE@XZ	claim		claim
 0x004935d6	function	fn_004935d6	tTransporterPanel	?vfunction5@tTransporterPanel@@UAEXPAH@Z	claim		none
 0x0049367a	function	tMultiplePanel::tMultiplePanel	tMultiplePanel				rtti
@@ -7248,7 +7248,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f294c	function	fn_004f294c		?fn_004f294c@@YAPAVtFx_ESGLance@@XZ	claim		none
 0x004f29e1	function	tFx_Explosion::tFx_Explosion	tFx_Explosion				rtti
 0x004f2a10	function	fn_004f2a10	tFx_Explosion	?vfunction12@tFx_Explosion@@UAEXABUtPoint3@@0M@Z	claim		none
-0x004f2a4a	function	fn_004f2a4a		?fn_004f2a4a@tFx_Explosion@@QAEXPAVtView3D@@@Z	claim		none
+0x004f2a4a	function	fn_004f2a4a	tFx_Explosion	?fn_004f2a4a@tFx_Explosion@@QAEXPAVtView3D@@@Z	claim		none
 0x004f2c50	function	fn_004f2c50	tFx_Explosion				vtable
 0x004f2cb9	function	fn_004f2cb9		?fn_004f2cb9@@YAPAXXZ	add		none
 0x004f2d23	function	fn_004f2d23					none
@@ -7546,7 +7546,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00502b0a	function	fn_00502b0a		?fn_00502b0a@@YAXXZ	claim		none
 0x00502b35	function	tFx_PPDWave::tFx_PPDWave	tFx_PPDWave	??0tFx_PPDWave@@QAE@XZ	claim		claim
 0x00502b9c	function	fn_00502b9c	tFx_PPDWave	?vfunction12@tFx_PPDWave@@UAEXABUtPoint3@@0M@Z	claim		none
-0x00502c54	function	fn_00502c54	tFx_PPDWave	?vfunction2@tFx_PPDWave@@UAEXPAX@Z	claim		vtable
+0x00502c54	function	fn_00502c54	tFx_PPDWave	?vfunction2@tFx_PPDWave@@UAEXPAX@Z	claim		none
 0x00502eb6	function	fn_00502eb6	tFx_PPDWave				vtable
 0x005032f7	function	fn_005032f7		?fn_005032f7@@YAPAVtFx_PPDWave@@XZ	claim		none
 0x00503354	function	fn_00503354		?fn_00503354@@YAXXZ	claim		none
@@ -8001,8 +8001,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00512c83	function	tAIPhaserOfficer::vfunction3_for_tPriorityPowerRequest	tAIPhaserOfficer	?vfunction3_for_tPriorityPowerRequest@tAIPhaserOfficer@@UAEMPAHHM@Z	claim		claim
 0x00512d7e	function	fn_00512d7e	tAIPhaserOfficer	?fn_00512d7e@tAIPhaserOfficer@@QAEMXZ	claim		none
 0x00512e34	function	fn_00512e34	tAIPhaserOfficer				vtable
-0x00512e96	function	tAIPhotonOfficer::tAIPhotonOfficer	tAIPhotonOfficer	??0tAIPhotonOfficer@@QAE@HH@Z	claim		rtti
-0x00512fdd	function	fn_00512fdd	tAIPhotonOfficer	?vfunction12@tAIPhotonOfficer@@UAEXPAHH@Z	claim		vtable
+0x00512e96	function	tAIPhotonOfficer::tAIPhotonOfficer	tAIPhotonOfficer	??0tAIPhotonOfficer@@QAE@HH@Z	claim		claim
+0x00512fdd	function	fn_00512fdd	tAIPhotonOfficer	?vfunction12@tAIPhotonOfficer@@UAEXPAHH@Z	claim		none
 0x005131d6	function	fn_005131d6		?fn_005131d6@tAIPhotonOfficer@@QAE_NH@Z	add		none
 0x00513249	function	fn_00513249	tAIPhotonOfficer				vtable
 0x005132d5	function	tAIPlasmaOfficer::tAIPlasmaOfficer	tAIPlasmaOfficer				rtti

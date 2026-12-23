@@ -18370,6 +18370,33 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x00453e85": {
+   "name": "FUN_00453e85",
+   "symbol": "?fn_00453e85@tIndividualShipSystemList@@QAEXPAVtIndividualShipSystem@@M_N@Z",
+   "unit": "unsorted/tIndividualShipSystemList.cpp",
+   "size": 261,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x00453f8a": {
+   "name": "tIndividualShipSystemList::vfunction30",
+   "symbol": "?vfunction29@tIndividualShipSystemList@@UAEMMPAMM@Z",
+   "unit": "unsorted/tIndividualShipSystemList.cpp",
+   "size": 436,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x0045413e": {
+   "name": "tIndividualShipSystemList::vfunction31",
+   "symbol": "?vfunction30@tIndividualShipSystemList@@UAEMMPAMM_N@Z",
+   "unit": "unsorted/tIndividualShipSystemList.cpp",
+   "size": 339,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x00454291": {
    "name": "tIndividualShipSystemList::vfunction32",
    "symbol": "?vfunction32@tIndividualShipSystemList@@UAEMH@Z",
@@ -24328,6 +24355,33 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x0048d7e7": {
+   "name": "FUN_0048d7e7",
+   "symbol": "?fn_0048d7e7@@YAXXZ",
+   "unit": "unsorted/tWeaponsPanel.cpp",
+   "size": 271,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x0048d8f6": {
+   "name": "tWeaponsPanel::vfunction6",
+   "symbol": "?vfunction6@tWeaponsPanel@@UAEXXZ",
+   "unit": "unsorted/tWeaponsPanel.cpp",
+   "size": 707,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x0048dbb9": {
+   "name": "tWeaponsPanel::vfunction3",
+   "symbol": "?vfunction3@tWeaponsPanel@@UAEXPAH@Z",
+   "unit": "unsorted/tWeaponsPanel.cpp",
+   "size": 297,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x0048dce2": {
    "name": "tWeaponsPanel::vfunction4",
    "symbol": "?vfunction4@tWeaponsPanel@@UAEXXZ",
@@ -24904,6 +24958,15 @@
    "exact": true,
    "recorded": "2026-12-10"
   },
+  "0x004931c2": {
+   "name": "tTransporterPanel::tTransporterPanel",
+   "symbol": "??0tTransporterPanel@@QAE@PAVtTransporterSystem@@@Z",
+   "unit": "unsorted/tTransporterPanel.cpp",
+   "size": 342,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x0049331e": {
    "name": "tTransporterPanel::scalar_deleting_destructor",
    "symbol": "??_GtTransporterPanel@@UAEPAXI@Z",
@@ -24912,6 +24975,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-05"
+  },
+  "0x0049333a": {
+   "name": "tTransporterPanel::vfunction6",
+   "symbol": "?fn_0049333a@tTransporterPanel@@QAEXXZ",
+   "unit": "unsorted/tTransporterPanel.cpp",
+   "size": 606,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x00493598": {
    "name": "tTransporterPanel::~tTransporterPanel",
@@ -40960,6 +41032,15 @@
    "exact": true,
    "recorded": "2026-12-05"
   },
+  "0x004f2a4a": {
+   "name": "FUN_004f2a4a",
+   "symbol": "?fn_004f2a4a@tFx_Explosion@@QAEXPAVtView3D@@@Z",
+   "unit": "unsorted/tFx_Explosion.cpp",
+   "size": 518,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004f2d97": {
    "name": "tFx_Explosion_Debris::vfunction12",
    "symbol": "?fn_004f2d97@tFx_Explosion_Debris@@QAEXABUtPoint3@@JM@Z",
@@ -41766,6 +41847,15 @@
    "symbol": "?vfunction12@tFx_PPDWave@@UAEXABUtPoint3@@0M@Z",
    "unit": "unsorted/tFx_PPDWave.cpp",
    "size": 184,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x00502c54": {
+   "name": "tFx_PPDWave::vfunction2",
+   "symbol": "?vfunction2@tFx_PPDWave@@UAEXPAX@Z",
+   "unit": "unsorted/tFx_PPDWave.cpp",
+   "size": 610,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-23"
@@ -43964,6 +44054,24 @@
    "size": 182,
    "score": 49.491,
    "exact": false,
+   "recorded": "2026-12-23"
+  },
+  "0x00512e96": {
+   "name": "tAIPhotonOfficer::tAIPhotonOfficer",
+   "symbol": "??0tAIPhotonOfficer@@QAE@HH@Z",
+   "unit": "unsorted/tAIPhotonOfficer.cpp",
+   "size": 327,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x00512fdd": {
+   "name": "tAIPhotonOfficer::vfunction12_for_tAIOfficer",
+   "symbol": "?vfunction12@tAIPhotonOfficer@@UAEXPAHH@Z",
+   "unit": "unsorted/tAIPhotonOfficer.cpp",
+   "size": 505,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-23"
   },
   "0x005135af": {
