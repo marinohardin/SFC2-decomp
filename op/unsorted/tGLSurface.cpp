@@ -74,9 +74,9 @@ unsigned char tGLSurface::mFillRect(unsigned int color, const tGLRectI* rect)
         case 8:
         {
             unsigned char* dest = (unsigned char*) mGetBitsPtr() + r.top * pitch + r.left;
+            const unsigned int fill = (((((color << 8) | color) << 8) | color) << 8) | color;
             const int width = r.right - r.left;
             const int add = pitch - width;
-            const unsigned int fill = (((((color << 8) | color) << 8) | color) << 8) | color;
             for (int height = r.bottom - r.top; height > 0; height--)
             {
                 int run = width;
@@ -119,8 +119,8 @@ unsigned char tGLSurface::mFillRect(unsigned int color, const tGLRectI* rect)
         case 16:
         {
             unsigned short* dest = (unsigned short*) ((unsigned char*) mGetBitsPtr() + r.top * pitch + r.left * 2);
-            const int width = r.right - r.left;
             const unsigned int fill = (color << 16) | color;
+            const int width = r.right - r.left;
             const int add = pitch - width * 2;
             for (int height = r.bottom - r.top; height > 0; height--)
             {
@@ -145,17 +145,18 @@ unsigned char tGLSurface::mFillRect(unsigned int color, const tGLRectI* rect)
         case 24:
         {
             unsigned char* dest = (unsigned char*) mGetBitsPtr() + r.top * pitch + r.left * 3;
+            const unsigned char blue = (unsigned char) color;
+            const unsigned char green = (unsigned char) (color >> 8);
+            const unsigned char red = (unsigned char) (color >> 16);
             const int width = r.right - r.left;
             const int add = pitch - width * 3;
-            const unsigned int green = color >> 8;
-            const unsigned int red = color >> 16;
             for (int height = r.bottom - r.top; height > 0; height--)
             {
                 for (int x = width; x; x--)
                 {
-                    dest[0] = (unsigned char) color;
-                    dest[1] = (unsigned char) green;
-                    dest[2] = (unsigned char) red;
+                    dest[0] = blue;
+                    dest[1] = green;
+                    dest[2] = red;
                     dest += 3;
                 }
                 dest += add;
@@ -172,9 +173,8 @@ unsigned char tGLSurface::mFillRect(unsigned int color, const tGLRectI* rect)
             {
                 if (width)
                 {
-                    unsigned int* p = dest;
-                    for (unsigned int count = (unsigned int) (width * 4) >> 2; count; count--)
-                        *p++ = color;
+                    for (unsigned int x = 0; x < (unsigned int) width; x++)
+                        dest[x] = color;
                     dest += width;
                 }
                 dest = (unsigned int*) ((unsigned char*) dest + add);
