@@ -2,7 +2,7 @@
 
 // The class is in unsorted/tFx_PPDPulse.h; empty lines keep the line numbers.
 #include "unsorted/tFx_PPDPulse.h"
-
+#include "Tiger/tvectormath.h"
 
 
 
@@ -29,6 +29,8 @@ class tProbeCell : public tFxCell_Base
 public:
 	tProbeCell(const float* a, const float* b);
 	virtual ~tProbeCell();
+	// HYPOTHESIS: an update method, a virtual of 0x007aaa54.
+	virtual void fn_00503f05();
 	// HYPOTHESIS: slots 6 and 7 of 0x007aaa54; slots 1 to 5 (see unsorted/tProbeHead.h) are not declared.
 	virtual float fn_00503efa();
 	virtual float* fn_00503f01();
@@ -44,11 +46,13 @@ public:
 	float m2c;
 	float m30;
 	char pad34[8];
-	float m3c[3];
-	float m48[3];
+	tPoint3 m3c;
+	tPoint3 m48;
 };
 
 extern float g_0092f61c;
+extern float g_0092f618;
+extern float g_0090bedc;
 float fn_004baeb1(float x);
 
 // FUNCTION: STARFLEETOP 0x00503e41
@@ -89,7 +93,25 @@ float tProbeCell::fn_00503efa()
 // FUNCTION: STARFLEETOP 0x00503f01
 float* tProbeCell::fn_00503f01()
 {
-	return m3c;
+	return &m3c.x;
+}
+
+// FUNCTION: STARFLEETOP 0x00503f05
+void tProbeCell::fn_00503f05()
+{
+	float t = (g_0092f61c - m08) * 1.3333334f;
+	if (t > 1.0f)
+	{
+		m04 = 0;
+	}
+	else
+	{
+		float step = g_0090bedc;
+		float rate = g_0092f618;
+		m3c = m3c + m48 * step * rate;
+		m48 = m48 * 0.95f;
+		m0c = m10 = m14 = 1.0f - t;
+	}
 }
 
 // HYPOTHESIS: a free-list allocator for 0x54-byte effect objects; the next link sits at +0x34.
