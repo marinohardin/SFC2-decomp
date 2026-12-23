@@ -39,9 +39,8 @@ public:
 	virtual void vfunction48( int arg );
 	// 0x004d57ba (ret 4): the override of tVariableBtn's slot 53.
 	virtual void vfunction54( int n );
-	// HYPOTHESIS: slot 55; its signature is not known. Declared to hold the positions of the
-	// slots after it.
-	virtual void vfunction56();
+	// 0x004d58aa (slot 55): tWeaponButton's 0x004d5d9a passes the last index of the stat's values.
+	virtual void vfunction56( int n );
 	virtual void vfunction57( int index, float value );
 	virtual void vfunction58( float value );
 	virtual void vfunction59( float value );

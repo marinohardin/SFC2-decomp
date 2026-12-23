@@ -4,6 +4,7 @@
 #include <math.h>
 #include "unsorted/tWeaponButton.h"
 #include "unsorted/tSurface.h"
+#include "unsorted/tShadowBase.h"
 
 // FUNCTION: STARFLEETOP 0x004d59df
 void tWeaponButton::vfunction8( const tRect *area )
@@ -102,6 +103,62 @@ void tWeaponButton::vfunction48( int arg )
 		area.right = area.left + field_204->field_00;
 		area.bottom = area.top + field_204->field_02;
 		field_34.fn_004c000f( &area );
+		fn_0045f4c2();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004d5d9a
+void tWeaponButton::vfunction1( long param_1 )
+{
+	switch (param_1)
+	{
+	case 1:
+		vfunction15( false );
+		break;
+	case 2:
+		vfunction15( true );
+		return;
+	case 3:
+		break;
+	default:
+		return;
+	}
+	tValueWeaponStat *stat = dynamic_cast<tValueWeaponStat *>( field_0x4 );
+	int level = 0xd;
+	if (stat)
+		level = stat->m18.m04;
+	if (field_184 == 1)
+	{
+		if ((stat->m18.m2c > 0.8 && !field_17c) || stat->m18.m2c == 1.0)
+		{
+			vfunction49( true );
+			level = 0xd;
+		}
+		else
+		{
+			vfunction49( false );
+			level = 0;
+		}
+	}
+	if (stat)
+	{
+		tWeaponStat *value = &stat->m18;
+		vfunction55( value->m00 );
+		vfunction62( stat->m18.m08 );
+		vfunction60( stat->m18.m09 );
+		vfunction21( ( (tWeaponStat)*stat ).m0c );
+		vfunction56( stat->m18.m28 );
+		for (int i = 0; i <= stat->m18.m28; i++)
+		{
+			float share = stat->m18.m10[i];
+			vfunction57( i, share );
+		}
+		float full = stat->m18.m2c;
+		vfunction58( full );
+		float max = stat->m18.m24;
+		vfunction59( max );
+		vfunction63( stat->m18.m34 );
+		vfunction54( level );
 		fn_0045f4c2();
 	}
 }

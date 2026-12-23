@@ -26,7 +26,7 @@ public:
 	long m00;
 	long m04;
 	char m08;
-	char m09;
+	bool m09;	// 0x004d5d9a passes it to a bool argument with no conversion
 	long m0c;
 	float m10[5];
 	float m24;
@@ -63,6 +63,8 @@ class tValue<tWeaponStat> : public tValueBase
 {
 public:
 	virtual void vfunction2( tWeaponStat param_1 );
+	// HYPOTHESIS: the inline read of tValue<T>; 0x004d5d9a copies the whole value for one field.
+	operator tWeaponStat() const { return m18; }
 
 	tWeaponStat m18;
 };
