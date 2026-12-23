@@ -1,17 +1,9 @@
-#include "unsorted/tIndividualShipSystem.h"
-
-// HYPOTHESIS: no member or override past the base (the constructor's stores).
-class tWarpEngine : public tRepairableShipSystem
-{
-public:
-    // HYPOTHESIS: the argument types, as in tHullSystem; the fourth is not read.
-    tWarpEngine(fn_owner_type* param_1, int param_2, int* param_3, int param_4);
-};
+#include "unsorted/tEngineGroupSystem.h"
 
 // FUNCTION: STARFLEETOP 0x00439160
-tWarpEngine::tWarpEngine(fn_owner_type* param_1, int param_2, int* param_3, int param_4)
+tWarpEngine::tWarpEngine(fn_owner_type* param_1, tIndividualShipSystem* param_2, int* param_3, int param_4)
 {
-    field_28 = param_2;
+    field_28 = (int)param_2;
     field_2c = param_1;
     // Both adjustments dispatch through the ship system's vftable.
     tIndividualShipSystem* system = this;

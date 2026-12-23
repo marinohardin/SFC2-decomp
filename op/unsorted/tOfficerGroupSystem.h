@@ -6,7 +6,9 @@
 
 #include "unsorted/tIndividualShipSystem.h"
 
-// HYPOTHESIS: only what 0x004449dc needs is declared: the size it allocates and the constructor.
+class tOfficerSystem;
+
+// HYPOTHESIS: only the constructor, slots 38 and 39 and the members are declared.
 class tOfficerGroupSystem : public tIndividualShipSystem
 {
 public:
@@ -14,14 +16,18 @@ public:
     // HYPOTHESIS: the argument types, as in tEngineGroupSystem.
     tOfficerGroupSystem(fn_owner_type* param_1, int param_2, int* param_3, int param_4);
 
-    // The constructor makes these from the records of param_3 and stores null where there is none.
-    tRepairableShipSystem* field_58;
-    tRepairableShipSystem* field_5c;
-    tRepairableShipSystem* field_60;
-    tRepairableShipSystem* field_64;
-    tRepairableShipSystem* field_68;
-    tRepairableShipSystem* field_6c;
-    tRepairableShipSystem* field_70;
+    virtual void vfunction39(float param_1);
+    virtual void vfunction40(float param_1);
+
+    // HYPOTHESIS: the seven officer systems; their order and roles are not known. The
+    // constructor makes them from the records of param_3 and stores null where there is none.
+    tOfficerSystem* field_58;
+    tOfficerSystem* field_5c;
+    tOfficerSystem* field_60;
+    tOfficerSystem* field_64;
+    tOfficerSystem* field_68;
+    tOfficerSystem* field_6c;
+    tOfficerSystem* field_70;
 };
 
 // 0x004449dc allocates 0x78 bytes for it.

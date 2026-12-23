@@ -1,22 +1,8 @@
 // Evidence:  class (RTTI; vftable 0x0079b5a4; original file unknown)
 
 #include "unsorted/tOfficerSystem.h"
+#include "unsorted/tOfficerGroupSystem.h"
 
-class tOfficerGroupSystem : public tIndividualShipSystem
-{
-public:
-    virtual void vfunction39(float param_1);
-    virtual void vfunction40(float param_1);
-
-    // HYPOTHESIS: the seven officer systems of the group; their order and roles are not known.
-    tOfficerSystem* field_58;
-    tOfficerSystem* field_5c;
-    tOfficerSystem* field_60;
-    tOfficerSystem* field_64;
-    tOfficerSystem* field_68;
-    tOfficerSystem* field_6c;
-    tOfficerSystem* field_70;
-};
 
 // FUNCTION: STARFLEETOP 0x0043a8fb
 // HYPOTHESIS: per-frame update; accumulates elapsed time in field_50 and, once per interval,
