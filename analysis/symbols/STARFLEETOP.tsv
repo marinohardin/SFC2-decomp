@@ -18825,7 +18825,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006aa780	function	tView3DExt::mGetTrueCountLines	tView3DExt	?mGetTrueCountLines@tView3DExt@@UAEKXZ	claim		claim
 0x006aa790	function	tView3DExt::mGetTrueCountTris	tView3DExt	?mGetTrueCountTris@tView3DExt@@UAEKXZ	claim		claim
 0x006aa7a0	function	tD3DViewMgr::mChooseWindowed	tD3DViewMgr	?mChooseWindowed@tD3DViewMgr@@IAEEPAUHWND__@@PAPAU_GUID@@1@Z	claim		sdk
-0x006aab00	function	fn_006aab00		?ChooseDriver@@YAPAUD3DEnum_DriverInfo@@PAUHWND__@@PAU1@P6AE1AAUtParams@@@Z2@Z	add		none
+0x006aab00	function	fn_006aab00		?ChooseDriver@@YAPAUD3DEnum_DriverInfo@@PAUHWND__@@PAU1@P6AE1AAUtParams@@@Z2@Z	claim		none
 0x006aae20	function	tD3DViewMgr::mChooseFullscreen	tD3DViewMgr	?mChooseFullscreen@tD3DViewMgr@@IAEEPAUHWND__@@PAPAU_GUID@@1PAPAU_DDSURFACEDESC2@@KKK@Z	callers		sdk
 0x006ab280	function	CanRenderAtModeHW		?CanRenderAtModeHW@@YAEPAUD3DEnum_DriverInfo@@AAUtParams@@@Z	claim		claim
 0x006ab2f0	function	CanRenderAtMode		?CanRenderAtMode@@YAEPAUD3DEnum_DriverInfo@@AAUtParams@@@Z	claim		claim

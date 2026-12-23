@@ -144,3 +144,83 @@ unsigned char tD3DViewMgr::mChooseWindowed( HWND__ *hWnd, _GUID **hDriverGUID, _
 	D3DEnum_FreeResources();
 	return 0;
 }
+
+int __stdcall fn_006aad20( HWND__ *hDlg, unsigned int msg, unsigned int wParam, long lParam );    // 0x006aad20
+
+// Copies a string into a dialog template as wide characters, terminated, and moves past it.
+// HYPOTHESIS: the four copies in ChooseDriver may have been written out; no body of it is in the exe.
+inline void AddString( WORD *&p, const char *text )
+{
+	int length = strlen( text );
+	length = MultiByteToWideChar( CP_ACP, 0, text, length, (LPWSTR)p, length );
+	p[length] = 0;
+	p += length + 1;
+}
+
+// FUNCTION: STARFLEETOP 0x006aab00
+D3DEnum_DriverInfo *ChooseDriver( HWND__ *hWnd, D3DEnum_DriverInfo *pFirstDriver,
+	unsigned char (*func)( D3DEnum_DriverInfo *, tParams & ), tParams &params )
+{
+	DLGTEMPLATE *dialog = (DLGTEMPLATE *)new char[900];
+	if ( !dialog )
+		return pFirstDriver;
+	memset( dialog, 0, 900 );
+
+	dialog->style = DS_MODALFRAME | DS_NOIDLEMSG |DS_SETFOREGROUND | DS_3DLOOK | DS_SETFONT | DS_CENTER | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU;
+	dialog->dwExtendedStyle = 0;
+	dialog->cdit = 0;
+	dialog->x = 0;
+	dialog->y = 0;
+	dialog->cx = 185;
+	dialog->cy = 14;
+
+	WORD *p = (WORD *)( dialog + 1 );
+	*p++ = 0;
+	*p++ = 0;
+	AddString( p, "Choose a Display" );
+	*p++ = 8;
+	AddString( p, "Arial" );
+
+	int y = 7;
+	D3DEnum_DriverInfo *pDriver = pFirstDriver;
+	for ( int i = 0; pDriver; pDriver = pDriver->field_0x368, i++ )
+	{
+		if ( func( pDriver, params ) )
+		{
+			const char *description = pDriver->field_0x014;
+			p = (WORD *)( ( (DWORD)p + 3 ) & ~3 );
+			DLGITEMTEMPLATE *item = (DLGITEMTEMPLATE *)p;
+			item->style = WS_CHILD | WS_VISIBLE | WS_TABSTOP;
+			item->dwExtendedStyle = 0;
+			item->x = 7;
+			item->y = y;
+			item->cx = 171;
+			item->cy = 14;
+			item->id = 10000 + i;
+			p = (WORD *)( item + 1 );
+			AddString( p, "BUTTON" );
+			AddString( p, description );
+			p++;    // no creation data
+
+			y += 17;
+			dialog->cy += 17;
+			dialog->cdit++;
+		}
+	}
+
+	HINSTANCE hInstance = (HINSTANCE)GetWindowLong( hWnd, GWL_HINSTANCE );
+	int result = DialogBoxIndirectParam( hInstance, dialog, NULL, (DLGPROC)fn_006aad20, 0 );
+	delete dialog;
+	GetLastError();
+
+	pDriver = NULL;
+	if ( result >= 10000 )
+	{
+		pDriver = pFirstDriver;
+		for ( int j = 10000; j < result && pDriver; j++ )
+			pDriver = pDriver->field_0x368;
+	}
+	if ( !pDriver )
+		pDriver = pFirstDriver;
+	return pDriver;
+}
