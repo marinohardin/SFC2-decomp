@@ -3,6 +3,23 @@
 #include "Tiger/tgfsys.h"
 #include "unsorted/tQueue.h"
 
+// HYPOTHESIS: the original's add is the template's and was in the header; it is defined here, where
+// it is instantiated, as no matched code calls the path list's add yet.
+// FUNCTION: STARFLEETOP 0x00620be0
+template <class tType>
+void tQueueList<tType>::add( tType item )
+{
+	tQueueListObj	*node = new tQueueListObj( item );
+
+	if ( fHead == 0 )
+		fHead = fTail = node;
+	else
+	{
+		fTail->fNext = node;
+		fTail = node;
+	}
+}
+
 // HYPOTHESIS: the original's next is the template's, in unsorted/tQueue.h; it is specialised here
 // like the queues' push.
 // FUNCTION: STARFLEETOP 0x00620dd0
@@ -33,3 +50,6 @@ tPath tQueueList<tPath>::next( tPath &item )
 	fCurrent = node->fNext;
 	return *node->fNext->fItem;
 }
+
+// MATCH-ONLY: emits the path list's add; after next, which is specialised above.
+template class tQueueList<tPath>;

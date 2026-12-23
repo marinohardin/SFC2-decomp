@@ -63,6 +63,9 @@ public:
 	class tQueueListObj
 	{
 	public:
+		// HYPOTHESIS: the node copies the item and clears the link first, as
+		// tQueueList<tPath>::add (STARFLEETOP 0x00620be0) has it expanded inline.
+		tQueueListObj( tType &item ) { fNext = 0; fItem = new tType( item ); }
 		virtual ~tQueueListObj();
 
 		tType			*fItem;		// +0x04
