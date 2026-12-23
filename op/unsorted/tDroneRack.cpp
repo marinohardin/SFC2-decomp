@@ -7,8 +7,6 @@ void fn_0040eac3(unsigned char *value, tSFCStream &s, unsigned char mode, char *
 void fn_0040eafc(unsigned char *value, tSFCStream &s, unsigned char mode, char *name);
 void fn_0040eb35(float *value, tSFCStream &s, unsigned char mode, char *name);
 
-long __fastcall fn_005c7fb3(char* param_1);
-
 // The constructor initializes this shared reload offset at 0x004dacd5.
 extern long g_0083bb28;
 extern int g_00855ff0[];
@@ -100,6 +98,8 @@ void tDroneRack::fn_004db077(int param_1)
 	vfunction55(field_474 << 7);
 	fn_004db152();
 }
+
+long __fastcall fn_005c7fb3(char* param_1);
 
 // FUNCTION: STARFLEETOP 0x004db0af
 void tDroneRack::fn_004db0af()
