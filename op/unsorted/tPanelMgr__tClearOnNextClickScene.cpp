@@ -61,13 +61,20 @@ template<> int& std::map<unsigned long, int>::operator[]( const unsigned long& _
 	return ( ( *_P ).second );
 }
 
+// MATCH-ONLY: the tree insert (0x0057f946, unsorted/fn_0057F000.cpp) as a member of a class of its
+// own: named as this tree's, VC6 would emit a copy of it here that compares the keys unsigned.
+struct fn_0057f946_owner
+{
+	std::map<unsigned long, unsigned long>::_Imp::_Pairib fn_0057f946( const std::map<unsigned long, unsigned long>::value_type& _V );
+};
+
 // The game's out-of-line copy of the library's std::map insert, for a map of two 4-byte types.
 // HYPOTHESIS: key and value are unsigned long; 0x0057f946, the tree insert, does not tell 4-byte types apart.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb1c2.
 // FUNCTION: STARFLEETOP 0x0060a9f6
 template<> std::map<unsigned long, unsigned long>::_Pairib std::map<unsigned long, unsigned long>::insert( const value_type& _X )
 {
-	_Imp::_Pairib _Ans = _Tr.insert( _X );
+	_Imp::_Pairib _Ans = ( (fn_0057f946_owner*)&_Tr )->fn_0057f946( _X );
 	return ( _Pairib( _Ans.first, _Ans.second ) );
 }
 
@@ -193,7 +200,14 @@ template<> void std::_Tree<unsigned long, std::pair<const unsigned long, long>, 
 
 // MATCH-ONLY: the callers of 0x0060a9f6, 0x0060aa8d, 0x0060ab15 and 0x0060ab9d are not written yet; VC6
 // emits the specializations only once the class is instantiated. Drop these lines when the callers land.
-template class std::map<unsigned long, unsigned long>;
+// The first is a use of its own, not the class's instantiation, which would also emit the tree
+// members that other units define (0x0055dca2, 0x0055e064).
+#pragma inline_depth(0)
+void fn_0060a9f6_use( std::map<unsigned long, unsigned long>* map, const std::map<unsigned long, unsigned long>::value_type& value )
+{
+	map->insert( value );
+}
+#pragma inline_depth()
 template class std::map<unsigned long, int>;
 template class std::map<int, unsigned long>;
 template class std::map<unsigned long, long>;

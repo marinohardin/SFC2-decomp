@@ -23,10 +23,19 @@ template<class _Np> inline _Np fn_TreeMax( _Np _P )
 }
 
 typedef std::map<unsigned long, unsigned long>::_Imp fn_0055dca2_tree;
-typedef std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> > fn_0055dd78_tree;
+
+// HYPOTHESIS: the comparison is a type of its own, so that this tree is another instantiation than
+// the string tree of unsorted/fn_005FB000.cpp, whose erase is another body of the exe.
+struct fn_0055dd78_less : public std::less<std::string> {};
+typedef std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int, fn_0055dd78_less>::_Kfn, fn_0055dd78_less, std::allocator<int> > fn_0055dd78_tree;
 template<> fn_0055dd78_tree::iterator fn_0055dd78_tree::erase( iterator _P );
 
-template<> void fn_0055dca2_tree::_Erase( _Nodeptr _X );
+// The tree's _Erase, declared as in unsorted/fn_0055E000.cpp.
+struct fn_0055e064_node;
+struct fn_0055e064_tree
+{
+	void fn_0055e064( fn_0055e064_node* node );
+};
 
 // HYPOTHESIS: the library's range erase of the tree of a map of two 4-byte types (see
 // unsorted/fn_005C89BE.cpp); 0x0055e064 is its _Erase.
@@ -44,7 +53,7 @@ template<> fn_0055dca2_tree::iterator fn_0055dca2_tree::erase( iterator _F, iter
 	}
 	else
 	{
-		_Erase( _Root() );
+		((fn_0055e064_tree*)this)->fn_0055e064( (fn_0055e064_node*)_Root() );
 		_Root() = *(_Nodeptr*)( (char*)this + 8 ), *(size_type*)( (char*)this + 0x10 ) = 0;
 		_Lmost() = _Head, _Rmost() = _Head;
 		return ( begin() );
@@ -61,7 +70,7 @@ void fn_0055dca2_use( fn_0055dca2_tree* tree )
 // a key string, so a map of string to int stands in.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0055dd78
-template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::iterator std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::erase( iterator _P )
+template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int, fn_0055dd78_less>::_Kfn, fn_0055dd78_less, std::allocator<int> >::iterator std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int, fn_0055dd78_less>::_Kfn, fn_0055dd78_less, std::allocator<int> >::erase( iterator _P )
 {
 	// MATCH-ONLY: the nil node is read from the object (+0x8) and a node's nil flag from +0x21,
 	// where the original's library kept them; the toolchain's xtree has neither.

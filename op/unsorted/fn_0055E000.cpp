@@ -4,7 +4,6 @@
 // Profile:   game-release (harness/units.json)
 
 #include <new>
-#include <map>
 
 // HYPOTHESIS: the _Erase of the tree whose range erase is 0x0055dca2; the node's value, at +0xc,
 // is destroyed by 0x005f762d.
@@ -21,36 +20,29 @@ struct fn_0055e064_node
 	fn_0055e064_node*	right;
 };
 
-// MATCH-ONLY: written as a specialization; the nil node is at +0x8 in the original's library.
-// FUNCTION: STARFLEETOP 0x0055e064
-template<> void std::_Tree<unsigned long, std::pair<const unsigned long, unsigned long>, std::map<unsigned long, unsigned long>::_Kfn, std::less<unsigned long>, std::allocator<unsigned long> >::_Erase( _Nodeptr _X )
+struct fn_0055e064_tree
 {
-	// MATCH-ONLY: the argument's own slot is the node pointer, as in the library's loop.
-	fn_0055e064_node*& node = (fn_0055e064_node*&)_X;
+	void fn_0055e064( fn_0055e064_node* node );
+
+	char pad00[0x8];
+	fn_0055e064_node* nil;
+};
+
+// FUNCTION: STARFLEETOP 0x0055e064
+void fn_0055e064_tree::fn_0055e064( fn_0055e064_node* node )
+{
 	fn_0055e064_node* next = node;
-	if( node != *(fn_0055e064_node**)( (char*)this + 8 ) )
+	if( node != nil )
 	{
 		do
 		{
-			_Erase( (_Nodeptr)next->right );
+			fn_0055e064( next->right );
 			next = next->left;
 			((fn_005f762d_object*)( node + 1 ))->~fn_005f762d_object();
 			::operator delete( node );
 			node = next;
-		} while( next != *(fn_0055e064_node**)( (char*)this + 8 ) );
+		} while( next != nil );
 	}
-}
-
-// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
-class fn_0055e064_use : public std::_Tree<unsigned long, std::pair<const unsigned long, unsigned long>, std::map<unsigned long, unsigned long>::_Kfn, std::less<unsigned long>, std::allocator<unsigned long> >
-{
-public:
-	void fn_0055e064_call();
-};
-
-void fn_0055e064_use::fn_0055e064_call()
-{
-	_Erase( 0 );
 }
 
 // HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x0055e1cd.

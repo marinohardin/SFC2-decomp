@@ -81,18 +81,18 @@ fn_0057f8d2_tree::iterator fn_0057f8d2_tree::fn_0057f8d2(iterator _F, iterator _
 }
 
 // The game's out-of-line copy of the library's tree insert (<xtree>).
-// HYPOTHESIS: the original compares the keys signed, although the tree is named for
-// unsigned long keys; the casts give that comparison.
+// HYPOTHESIS: a map of int to long, as its callers 0x005bbf50 and 0x005e9402 are written; the
+// original compares the keys signed.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0057f946
-template<> std::pair< std::_Tree< unsigned long, std::pair<const unsigned long, unsigned long >, std::map< unsigned long, unsigned long, std::less<unsigned long>, std::allocator< unsigned long > >::_Kfn, std::less<unsigned long>, std::allocator< unsigned long > >::iterator, bool > std::_Tree< unsigned long, std::pair<const unsigned long, unsigned long >, std::map< unsigned long, unsigned long, std::less<unsigned long>, std::allocator< unsigned long > >::_Kfn, std::less<unsigned long>, std::allocator< unsigned long > >::insert( const value_type & _V )
+template<> std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::_Pairib std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::insert( const value_type& _V )
 {
 	_Nodeptr _X = _Root();
 	_Nodeptr _Y = _Head;
 	bool _Ans = true;
 	while (_X != _Nil)
 		{_Y = _X;
-		_Ans = (long)_Kfn()(_V) < (long)_Key(_X);
+		_Ans = key_compare(_Kfn()(_V), _Key(_X));
 		_X = _Ans ? _Left(_X) : _Right(_X); }
 	if (_Multi)
 		return (_Pairib(_Insert(_X, _Y, _V), true));
@@ -103,13 +103,13 @@ template<> std::pair< std::_Tree< unsigned long, std::pair<const unsigned long, 
 		return (_Pairib(_Insert(_X, _Y, _V), true));
 	else
 		--_P;
-	if ((long)_Key(_P._Mynode()) < (long)_Kfn()(_V))
+	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
 		return (_Pairib(_Insert(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
 }
 
 // MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
-void fn_0057f946_use( std::map< unsigned long, unsigned long, std::less<unsigned long>, std::allocator< unsigned long > > * tree, const std::map< unsigned long, unsigned long, std::less<unsigned long>, std::allocator< unsigned long > >::value_type & value )
+void fn_0057f946_use( std::map<int, long>* tree, const std::map<int, long>::value_type& value )
 {
 	tree->insert( value );
 }
