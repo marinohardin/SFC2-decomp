@@ -24,6 +24,8 @@ public:
 	int		m_108;
 	char	m_10c[0x3c0 - 0x10c];
 	char	m_3c0[4];
+	char	m_3c4[0x14f0 - 0x3c4];
+	int		m_14f0;		// 0x0053080e stores its last argument here
 };
 
 // HYPOTHESIS: the object at 0x0096ed60; name unknown.
@@ -59,6 +61,9 @@ public:
 	int fn_0052ce39();
 	int fn_0052ce40();
 	int fn_0052ce67(int entry);
+	// HYPOTHESIS: 0x0053080e passes a tString's address and assigns a tString from the result, so
+	// the form above, used by 0x0060c1c7, is likely the same with pointers and waits for that unit.
+	tString *fn_0052ce67(tString *aText);
 	// HYPOTHESIS: 0x00522e1b loads this object into ecx before the call; the code returns ret 8.
 	int fn_0052dab9(int param_1, int param_2);
 };

@@ -8784,7 +8784,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00530736	function	fn_00530736					none
 0x005307a0	function	fn_005307a0					none
 0x005307d9	function	tNetMsg_kAdjustSpeed::~tNetMsg_kAdjustSpeed	tNetMsg_kAdjustSpeed				rtti
-0x0053080e	function	tNetMsg::~tNetMsg	tNetMsg				rtti
+0x0053080e	function	tNetMsg::~tNetMsg	tNetMsg	?fn_0053080e@@YGXHPBDHH@Z	claim		rtti
 0x005309cd	function	fn_005309cd					none
 0x00530a10	function	fn_00530a10					none
 0x00530a98	function	tNetMsg_kScriptPrimitive::~tNetMsg_kScriptPrimitive	tNetMsg_kScriptPrimitive				rtti
