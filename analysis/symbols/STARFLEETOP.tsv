@@ -1424,7 +1424,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042ac56	function	fn_0042ac56		?FUN_0042ac56@fn_0042a480_object@@QAE?AV?$map@U?$pair@HH@std@@VtHexPoint@@U?$less@U?$pair@HH@std@@@2@V?$allocator@VtHexPoint@@@2@@std@@XZ	claim		none
 0x0042ada1	function	fn_0042ada1		?FUN_0042ada1@fn_0042a480_object@@QAEHXZ	claim		none
 0x0042adc1	function	fn_0042adc1		?push_back@?$vector@EV?$allocator@E@std@@@std@@QAEXABE@Z	callers		none
-0x0042add2	function	fn_0042add2					none
+0x0042add2	function	fn_0042add2		?push_back@?$vector@VtID@nDatabase@@V?$allocator@VtID@nDatabase@@@std@@@std@@QAEXABVtID@nDatabase@@@Z	add		none
 0x0042ade3	function	fn_0042ade3		??1tObject_0042ade3@@QAE@XZ	claim		none
 0x0042ae1b	function	fn_0042ae1b		??4?$vector@HV?$allocator@H@std@@@std@@QAEAAV01@ABV01@@Z	callers		none
 0x0042aff3	function	fn_0042aff3		?push_back@?$vector@VtShipCache@tServCharacter@@V?$allocator@VtShipCache@tServCharacter@@@std@@@std@@QAEXABVtShipCache@tServCharacter@@@Z	callers		none
@@ -10872,7 +10872,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00563d53	function	nAsyncDatabaseProcedure::tKillOldCharacters::tKillOldCharacters	nAsyncDatabaseProcedure::tKillOldCharacters	??0tKillOldCharacters@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	claim		claim
 0x00563db8	function	nAsyncDatabaseProcedure::tKillOldCharacters::scalar_deleting_destructor	nAsyncDatabaseProcedure::tKillOldCharacters	??_GtKillOldCharacters@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
 0x00563dd4	function	nAsyncDatabaseProcedure::tKillOldCharacters::~tKillOldCharacters	nAsyncDatabaseProcedure::tKillOldCharacters	??1tKillOldCharacters@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
-0x00563ddf	function	fn_00563ddf		?fn_00563ddf@tKillOldCharacters@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	callers		none
+0x00563ddf	function	fn_00563ddf		?fn_00563ddf@tKillOldCharacters@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x00563f83	function	nAsyncDatabaseProcedure::tLogOffCharacter::tLogOffCharacter	nAsyncDatabaseProcedure::tLogOffCharacter	??0tLogOffCharacter@nAsyncDatabaseProcedure@@QAE@PAVtAsyncDatabase@1@@Z	claim		claim
 0x00564016	function	nAsyncDatabaseProcedure::tLogOffCharacter::scalar_deleting_destructor	nAsyncDatabaseProcedure::tLogOffCharacter	??_GtLogOffCharacter@nAsyncDatabaseProcedure@@UAEPAXI@Z	claim		rtti
 0x00564032	function	nAsyncDatabaseProcedure::tLogOffCharacter::~tLogOffCharacter	nAsyncDatabaseProcedure::tLogOffCharacter	??1tLogOffCharacter@nAsyncDatabaseProcedure@@UAE@XZ	claim		claim
@@ -21688,7 +21688,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00738dcf	function	fn_00738dcf		?fn_00738dcf@@YAHPBDPAU_stat@@@Z	add		none
 0x0073908a	function	fn_0073908a					none
 0x007390fa	function	fn_007390fa		_time	callers		none
-0x007391d6	function	fn_007391d6					none
+0x007391d6	function	fn_007391d6		_difftime	add		none
 0x007391e7	function	fn_007391e7					none
 0x00739204	function	fn_00739204		__itoa	callers		none
 0x00739231	function	fn_00739231					none
