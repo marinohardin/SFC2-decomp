@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00695000.cpp
-// Functions: 0x00695120 to 0x00695ed0, 12 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include <windows.h>
+
+void *fn_00695150( int zero, int size );
+
+// HYPOTHESIS: the first value asks for zeroed memory.
+// FUNCTION: STARFLEETOP 0x00695120
+void *fn_00695120( int zero, int size )
+{
+	return fn_00695150( zero, size );
+}
+
+// HYPOTHESIS: only the low byte of the first value is tested, so it was probably a truth value.
+// FUNCTION: STARFLEETOP 0x00695150
+void *fn_00695150( int zero, int size )
+{
+	return GlobalLock( GlobalAlloc( ( (char)zero ? GMEM_ZEROINIT : 0 ) + GMEM_MOVEABLE | GMEM_DDESHARE, size ) );
+}

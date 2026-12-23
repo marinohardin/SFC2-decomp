@@ -18367,9 +18367,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00694ff0	function	fn_00694ff0	tFader	?fn_00694ff0@tFader@@QAEHFF@Z	claim		none
 0x00695040	function	fn_00695040	tFader	?fn_00695040@tFader@@QAEXXZ	claim		none
 0x00695080	function	tFader::~tFader	tFader				rtti
-0x00695120	function	fn_00695120					none
+0x00695120	function	fn_00695120		?fn_00695120@@YAPAXHH@Z	claim		none
 0x00695140	function	fn_00695140					none
-0x00695150	function	fn_00695150		?fn_00695150@@YAPAXHH@Z	callers		none
+0x00695150	function	fn_00695150		?fn_00695150@@YAPAXHH@Z	claim		none
 0x00695180	function	fn_00695180		?fn_00695180@@YAXPAX@Z	callers		none
 0x006951e0	function	fn_006951e0		?fn_006951e0@@YAXPAUc_tScrollBar_FieldA8@@HHHHHHPAXHHEHH@Z	callers		none
 0x00695400	function	fn_00695400					none
