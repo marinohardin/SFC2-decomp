@@ -53,3 +53,37 @@ void tHellborePanel::vfunction7()
 		fn_004d3340( "hellgauge4" );
 	}
 }
+
+long fn_004d3551( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x004905f5
+void tHellborePanel::vfunction5( int *p )
+{
+	if( *p != 0x100a4 )
+		return;
+	switch( fn_004d3551( (long)"A6_HELLBORE", (long)"HellboreRadio" ) )
+	{
+	case 1:
+	{
+		field_04->vfunction63();
+		static tObject_0040ce21 marker( "A6 hellbore offline" );
+		break;
+	}
+	case 2:
+	{
+		vfunction2( 2 );
+		field_04->vfunction62();
+		field_04->vfunction65( 0 );
+		static tObject_0040ce21 marker( "A6 hellbore online" );
+		break;
+	}
+	case 3:
+	{
+		vfunction2( 2 );
+		field_04->vfunction62();
+		field_04->vfunction65( 1 );
+		static tObject_0040ce21 marker( "A6 hellbore overload" );
+		break;
+	}
+	}
+}
