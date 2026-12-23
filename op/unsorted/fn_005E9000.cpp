@@ -28,6 +28,84 @@ void fn_005e907e_object::fn_005e907e( long arg )
 	((fn_005e907e_owner *)this)->body_005e907e(arg);
 }
 
+// HYPOTHESIS: a reduced declaration of unsorted/fn_005EA000.cpp's tree, for its iterator's
+// increment (0x005ea7c6), which the trees below share.
+class tTree_005ea14b {
+public:
+	struct tNode {
+		tNode *m_left;
+		tNode *m_parent;
+		tNode *m_right;
+	};
+	class iterator {
+	public:
+		iterator(tNode *node) : m_node(node) {}
+		void fn_005ea7c6();
+		void fn_005ea78b();
+		iterator operator++(int) { iterator tmp = *this; fn_005ea7c6(); return tmp; }
+		bool operator!=(const iterator &other) const { return m_node != other.m_node; }
+		tNode *m_node;
+	};
+
+	iterator fn_005e9797(iterator first, iterator last);
+	iterator fn_005ea1fe(iterator p);
+	void fn_005ea469(tNode *x);
+	iterator begin() { return iterator(m_head->m_left); }
+
+	char m_00[4];
+	tNode *m_head;
+	tNode *m_nil;
+	char m_0c[4];
+	long m_size;
+};
+
+// HYPOTHESIS: the range erase of the tree whose single-node erase is 0x005e98a6 (declared
+// again below).
+class fn_005e9425_tree
+{
+public:
+	class iterator
+	{
+	public:
+		iterator(tTree_005ea14b::tNode *node) : m_node(node) {}
+		iterator operator++(int)
+			{iterator tmp = *this; ((tTree_005ea14b::iterator *)this)->fn_005ea7c6(); return tmp; }
+		bool operator!=(const iterator &other) const { return m_node != other.m_node; }
+		tTree_005ea14b::tNode *m_node;
+	};
+
+	iterator fn_005e9425(iterator first, iterator last);
+	iterator fn_005e98a6(iterator p);
+	void fn_005e9b11(tTree_005ea14b::tNode *x);
+	iterator begin() { return iterator(m_head->m_left); }
+
+	char m_00[4];
+	tTree_005ea14b::tNode *m_head;
+	tTree_005ea14b::tNode *m_nil;
+	char m_0c[4];
+	long m_size;
+};
+
+// FUNCTION: STARFLEETOP 0x005e9425
+fn_005e9425_tree::iterator fn_005e9425_tree::fn_005e9425(iterator first, iterator last)
+{
+	if (m_size == 0 || first.m_node != m_head->m_left || last.m_node != m_head)
+	{
+		while (first != last)
+			fn_005e98a6(first++);
+		return first;
+	}
+	else
+	{
+		fn_005e9b11(m_head->m_parent);
+		m_head->m_parent = m_nil;
+		m_size = 0;
+		m_head->m_left = m_head;
+		m_head->m_right = m_head;
+		return begin();
+	}
+}
+
 // HYPOTHESIS: a queue like those of unsorted/fn_005F745F.cpp: the destructor pops while the
 // count at +0x10 is not zero (0x005e9b49), then frees the block map (0x005d97c1, a body the
 // queues share).
@@ -101,16 +179,26 @@ fn_005e9771_object::fn_005e9771_object(const char& parg, char marg, const char& 
 
 #include <utility>
 
-// HYPOTHESIS: a reduced declaration of unsorted/fn_005EA000.cpp's tree, for its iterator's
-// increment (0x005ea7c6), which this tree shares.
-class tTree_005ea14b {
-public:
-	class iterator {
-	public:
-		void fn_005ea7c6();
-		void fn_005ea78b();
-	};
-};
+// HYPOTHESIS: the range erase of that tree.
+// FUNCTION: STARFLEETOP 0x005e9797
+tTree_005ea14b::iterator tTree_005ea14b::fn_005e9797(iterator first, iterator last)
+{
+	if (m_size == 0 || first.m_node != m_head->m_left || last.m_node != m_head)
+	{
+		while (first != last)
+			fn_005ea1fe(first++);
+		return first;
+	}
+	else
+	{
+		fn_005ea469(m_head->m_parent);
+		m_head->m_parent = m_nil;
+		m_size = 0;
+		m_head->m_left = m_head;
+		m_head->m_right = m_head;
+		return begin();
+	}
+}
 
 #include <map>
 #include "unsorted/tHexPoint.h"

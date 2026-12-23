@@ -227,6 +227,39 @@ template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the des
 
 template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
+// HYPOTHESIS: the library's _Construct for that element.
+// FUNCTION: STARFLEETOP 0x0052ab92
+namespace std {
+void _Construct(fn_0052a343_elem* _P, const fn_0052a343_elem& _V)
+{
+	new ((void*)_P) fn_0052a343_elem(_V);
+}
+}
+
+// HYPOTHESIS: the library's _Construct for an element whose copy constructor is at 0x0052ace1.
+struct fn_0052ace1_elem
+{
+	fn_0052ace1_elem(const fn_0052ace1_elem&);
+};
+
+// FUNCTION: STARFLEETOP 0x0052abbf
+void fn_0052abbf(fn_0052ace1_elem* _P, const fn_0052ace1_elem& _V)
+{
+	new ((void*)_P) fn_0052ace1_elem(_V);
+}
+
+// HYPOTHESIS: the same for an element whose copy constructor is at 0x00533b23.
+struct fn_00533b23_elem
+{
+	fn_00533b23_elem(const fn_00533b23_elem&);
+};
+
+// FUNCTION: STARFLEETOP 0x0052abec
+void fn_0052abec(fn_00533b23_elem* _P, const fn_00533b23_elem& _V)
+{
+	new ((void*)_P) fn_00533b23_elem(_V);
+}
+
 // FUNCTION: STARFLEETOP 0x0052ad19
 fn_0052a343_elem::~fn_0052a343_elem() throw()
 {

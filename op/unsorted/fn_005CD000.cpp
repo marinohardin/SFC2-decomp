@@ -84,6 +84,60 @@ public:
 	void fn_00558526(fn_005cdb52_node* x);
 };
 
+// HYPOTHESIS: a reduced declaration of a tree: a node's three links.
+struct fn_005cd4b1_node
+{
+	fn_005cd4b1_node* left;
+	fn_005cd4b1_node* parent;
+	fn_005cd4b1_node* right;
+};
+
+// HYPOTHESIS: the range erase of the tree whose single-node erase is 0x005cd8af.
+class fn_005cd4b1_tree
+{
+public:
+	class iterator
+	{
+	public:
+		iterator(fn_005cd4b1_node* n) : m_node(n) {}
+		void fn_0052aad3();
+		iterator operator++(int) { iterator tmp = *this; fn_0052aad3(); return tmp; }
+		bool operator!=(const iterator& other) const { return m_node != other.m_node; }
+		fn_005cd4b1_node* m_node;
+	};
+
+	iterator fn_005cd4b1(iterator first, iterator last);
+	iterator fn_005cd8af(iterator where);
+	void fn_005cdb1a(fn_005cd4b1_node* n);
+	iterator begin() { return iterator(m_head->left); }
+
+	char m_00[4];
+	fn_005cd4b1_node* m_head;
+	fn_005cd4b1_node* m_nil;
+	char m_0c[4];
+	long m_size;
+};
+
+// FUNCTION: STARFLEETOP 0x005cd4b1
+fn_005cd4b1_tree::iterator fn_005cd4b1_tree::fn_005cd4b1(iterator first, iterator last)
+{
+	if (m_size == 0 || first.m_node != m_head->left || last.m_node != m_head)
+	{
+		while (first != last)
+			fn_005cd8af(first++);
+		return first;
+	}
+	else
+	{
+		fn_005cdb1a(m_head->parent);
+		m_head->parent = m_nil;
+		m_size = 0;
+		m_head->left = m_head;
+		m_head->right = m_head;
+		return begin();
+	}
+}
+
 // HYPOTHESIS: the tree's single-element insert, as 0x004d2c20, for an int key.
 // FUNCTION: STARFLEETOP 0x005cd814
 fn_005cd814_result fn_005cdb52_map::fn_005cd814(fn_005cdb52_key& value)
