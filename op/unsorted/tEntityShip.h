@@ -32,7 +32,8 @@ public:
 	virtual float vfunction95();
 	// HYPOTHESIS: a test tEntityShip::vfunction38 (0x00417b57) makes with its two arguments
 	// before handing them on.
-	bool fn_004546f0(int aID, bool aValue);
+	bool fn_004546f0(int aID, char aValue);
+	void fn_00454f0a();	// HYPOTHESIS: releases the present holder; 0x004546f0 calls it with no argument
 	// HYPOTHESIS: releases the tractor lock; tEntityShip::vfunction39 (0x00417b92) calls it when
 	// field_144 holds the ID it is given.
 	void fn_004546e1();
