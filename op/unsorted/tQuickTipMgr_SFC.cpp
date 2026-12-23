@@ -3,18 +3,32 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004c79e6_owner
-{
-public:
-	void fn_004c79e6();
-
-	char	pad00[0x4];
-	int	m_4;
-};
+#include "unsorted/tQuickTipMgr_SFC.h"
+#include "unsorted/fn_0046b742_Owner.h"
 
 // FUNCTION: STARFLEETOP 0x004c79e6
-void fn_004c79e6_owner::fn_004c79e6()
+void tQuickTipMgr_SFC::fn_004c79e6()
 {
-	m_4 = 0;
+	field_4 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004c7a85
+bool tQuickTipMgr_SFC::vfunction5( tString *text, int x, int y )
+{
+	if ( text && text->mStrLen() > 0 && (*text)[ 0 ] )
+	{
+		fn_0046b742_Owner *stage = g_00c690d0;
+		if ( stage )
+		{
+			if ( !field_4 )
+				field_4 = new tQuickTipText( this );
+			if ( field_4 )
+			{
+				stage->vfunction5( field_4 );
+				field_4->fn_004c7732( text, x, y );
+				return true;
+			}
+		}
+	}
+	return false;
 }

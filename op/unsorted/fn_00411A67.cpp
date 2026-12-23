@@ -8,11 +8,6 @@
 
 extern tEntityMgr g_008e1060;
 
-// HYPOTHESIS: the empty body at 0x005d80e0, which the linker shares among many functions. The
-// original calls it here as a member function, with the object in ecx and nothing pushed; it is
-// declared as the symbol table has it.
-void fn_005d80e0(void *);
-
 // FUNCTION: STARFLEETOP 0x00411a72
 void tEntity_Astral_Edge_O_Space::vfunction67(tEntity_Astral *aOther)
 {
@@ -49,7 +44,7 @@ void tEntity_Astral_Edge_O_Space::vfunction67(tEntity_Astral *aOther)
 		if (nearest < 100.0f)
 		{
 			field_0x1bd = 2;
-			fn_005d80e0(this);
+			fn_005d80e0();
 		}
 		if (nearest < 50.0f)
 			field_0x1bd = 3;

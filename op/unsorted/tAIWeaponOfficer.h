@@ -162,6 +162,13 @@ public:
 	virtual int vfunction137();
 	// HYPOTHESIS: slot 138 (offset 0x224) is another test returning a bool.
 	virtual bool vfunction138();
+	virtual void vfunction139();
+	virtual void vfunction140();
+	virtual void vfunction141();
+	// HYPOTHESIS: slots 142 and 143 (offsets 0x234 and 0x238), from 0x00513a0b: each returns a
+	// float for -1 and the index of one of the officer's objects at 0x128.
+	virtual float vfunction142(int param_1, int param_2);
+	virtual float vfunction143(int param_1, int param_2);
 
 	char field_0x4[0xf4];
 	int field_0xf8;
@@ -186,11 +193,13 @@ public:
 	int8u field_0xc;                      // +0xc
 };
 
-// HYPOTHESIS: the six 0x10-byte objects at 0x128, constructed by 0x00513d44.
+// HYPOTHESIS: the six 0x10-byte objects at 0x128; its constructors are 0x00513d44 and 0x00513d5c.
 class tObject_00513d44
 {
 public:
 	tObject_00513d44();
+	// HYPOTHESIS: 0x00513d5c, the constructor that fills the object; 0x00513a0b assigns from it.
+	tObject_00513d44(char param_1, float param_2, float param_3, int8u param_4, char param_5);
 
 	char field_0x0;            // +0x0
 	// HYPOTHESIS: from 0x005146f0 only: a byte passed to slot 65 of a weapon.
@@ -200,7 +209,7 @@ public:
 	// none, which chains the objects; their meaning is not known.
 	float field_0x4;           // +0x4
 	float field_0x8;           // +0x8
-	char field_0xc;            // +0xc
+	int8u field_0xc;           // +0xc
 	char field_0xd[0x3];       // +0xd
 };
 

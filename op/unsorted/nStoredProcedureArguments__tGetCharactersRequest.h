@@ -10,6 +10,8 @@
 
 #include <vector>
 
+#include "Common/Database/DatabaseID.h"
+#include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tServCharacter.h"
@@ -23,6 +25,16 @@ namespace nStoredProcedureArguments
 	{
 	public:
 		tGetCharactersRequest();
+		// 0x005538bb; 0x005953d9 gives it the reply address, the value from 0x00719580, and the
+		// identifiers and the flag of the request it answers.
+		tGetCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::vector<nDatabase::tID>& characterIDs, bool param_4 );
+
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+		// The getters of the two members below; the exe shares the first with other classes.
+		const std::vector<nDatabase::tID>& fn_0055e877() const;
+		bool fn_0055e896() const;
 
 		class tGetCharactersResponse : public nSwitch::tResponse
 		{

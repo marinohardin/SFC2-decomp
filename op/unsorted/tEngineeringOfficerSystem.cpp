@@ -3,24 +3,47 @@
 #include "unsorted/tOfficerSystem.h"
 #include "unsorted/tDamageControlGroupSystem.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tApplication.h"
 
-class tEngineeringOfficerSystem : public tOfficerSystem
+// The class is in unsorted/tEngineeringOfficerSystem.h; empty lines keep the line numbers.
+#include "unsorted/tEngineeringOfficerSystem.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x0043b3b9
+tEngineeringOfficerSystem::tEngineeringOfficerSystem(fn_owner_type* pOwner, tIndividualShipSystem* pGroup, const tShipSystemEntry* pEntry, int nFlag)
+    : tOfficerSystem(pOwner, pGroup, pEntry, nFlag)
 {
-public:
-    virtual void vfunction39(float param_1);
-
-    // HYPOTHESIS: the number of repairs left; negative until slot 38 first sets it from the
-    // damage control rating. field_b4 shows it.
-    int field_b0;
-    tMinMaxFloat field_b4;
-    // HYPOTHESIS: the level of the system under repair, with its limits.
-    tMinMaxFloat field_d8;
-    // HYPOTHESIS: the repair rate; 0 while no repair is running.
-    float field_fc;
-    // HYPOTHESIS: the repair queue, the system under repair first, and its length.
-    tRepairableShipSystem* field_100[6];
-    int field_118;
-};
+    field_b0 = -1;
+    field_b4.vfunction4(8.0f);
+    field_b4.vfunction5(0.0f);
+    field_b4.vfunction3(field_b0);
+    field_d8.vfunction3(0.0f);
+    field_d8.vfunction4(1.0f);
+    field_fc = 0.0f;
+    field_118 = 0;
+    for (int i = 0; i < 6; i++)
+    {
+        field_100[i] = 0;
+    }
+    field_11c = g_p008cc580->vfunction5("Network", "AllowEngineDoubling", 1);
+}
 
 // FUNCTION: STARFLEETOP 0x0043b534
 // HYPOTHESIS: per-frame update; repairs the first system of the queue and starts the next one.

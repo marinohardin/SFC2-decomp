@@ -10,6 +10,7 @@
 class tAIDisruptorOfficer : public tAIWeaponOfficer
 {
 public:
+	tAIDisruptorOfficer(int aPowerParam, int aOfficerParam);
 	// HYPOTHESIS: slot 12 (0x005113c3): picks 0 or 1 for the byte at +0xc of each weapon entry
 	// and for the entry's byte at +0x13 of the object at 0x188 the selector picks.
 	virtual void vfunction12(int *param_1, int param_2);

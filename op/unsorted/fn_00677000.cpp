@@ -3,16 +3,7 @@
 #include "Tiger/tstring.h"
 #include "Tiger/tStream.h"
 #include <utility>
-// HYPOTHESIS: owning class unknown; this+0x170 is a vector of pointers, as tCastMgr holds there.
-class fn_00677060_Owner
-{
-public:
-    char pad[0x170];
-    std::vector<void *> field_170;
-    void* fn_00677060(unsigned int index);
-    int fn_00677380(unsigned int index);
-    void fn_006773e0(unsigned int index);
-};
+#include "unsorted/tListBox_Base.h"	// HYPOTHESIS: the class of g_00c69100 is declared there for now
 
 // HYPOTHESIS: element type unknown; 0x34 bytes per element, vector at this+0.
 struct fn_00677b60_Element
@@ -30,39 +21,39 @@ public:
 void fn_00695180( void *p ) throw();
 
 // FUNCTION: STARFLEETOP 0x00677060
-void* fn_00677060_Owner::fn_00677060(unsigned int index)
+c_00677060_Result *c_00c69100_Object::fn_00677060( int id )
 {
-    if (index != 0)
+    if (id != 0)
     {
-        if (index <= field_170.size())
-            return field_170[index - 1];
+        if ((unsigned int)id <= field_170.size())
+            return (c_00677060_Result *)field_170[id - 1];
     }
     return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00677380
-int fn_00677060_Owner::fn_00677380(unsigned int index)
+c_tScrollBar_FieldA8 *c_00c69100_Object::fn_00677380( int id )
 {
-    if (index != 0)
+    if (id != 0)
     {
-        if (index <= field_170.size())
+        if ((unsigned int)id <= field_170.size())
         {
-            tCastItem* item = dynamic_cast<tCastItem*>(static_cast<tAsset*>(field_170[index - 1]));
+            tCastItem* item = dynamic_cast<tCastItem*>(static_cast<tAsset*>(field_170[id - 1]));
             if (item)
-                return item->field_66;
+                return (c_tScrollBar_FieldA8 *)item->field_66;
         }
     }
     return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x006773e0
-void fn_00677060_Owner::fn_006773e0(unsigned int index)
+void c_00c69100_Object::fn_006773e0( int id )
 {
-    if (index != 0)
+    if (id != 0)
     {
-        if (index <= field_170.size())
+        if ((unsigned int)id <= field_170.size())
         {
-            tCastItem* item = dynamic_cast<tCastItem*>(static_cast<tAsset*>(field_170[index - 1]));
+            tCastItem* item = dynamic_cast<tCastItem*>(static_cast<tAsset*>(field_170[id - 1]));
             if (item && item->field_60 != 0 && --item->field_60 == 0 && item->field_66 != 0)
             {
                 fn_00695180((void*)item->field_66);

@@ -1,9 +1,72 @@
 // Unit:      unsorted/tShuttleBaySystem.cpp
-// Functions of tShuttleBaySystem (0x0044e554 to 0x0044f16f); original file unknown.
+// Functions of tShuttleBaySystem (0x0044e236 to 0x0044f16f); original file unknown.
 #include "unsorted/tShuttleBaySystem.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/fn_004e2b02_ship_type.h"
-#include "unsorted/fn_0096d5d8_Object.h"
+#include "unsorted/fn_00510a85_object.h"
+
+// MATCH-ONLY: as in tBatterySystem's unit, the constructor below has tValueBase's constructor
+// expanded inline and calls tNotifier's (0x004365cd) out of line; unsorted/tValueBase.h
+// declares it out of line, so it is defined inline in this unit.
+inline tValueBase::tValueBase()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0044e236
+tShuttleBaySystem::tShuttleBaySystem(int param_1, int param_2, fn_004364b6_param3* param_3, int param_4)
+{
+    field_28 = param_2;
+    // HYPOTHESIS: param_1 is the owning ship.
+    field_2c = (fn_owner_type*)param_1;
+    field_7c = 0;
+    // HYPOTHESIS: dispatched through the vftable, as in tCloakSystem's constructor.
+    tIndividualShipSystem* system = this;
+    system->vfunction49(param_3->field_8 - field_14);
+    system->vfunction47(param_3->field_4 - field_10);
+    field_0c = 0x40;
+    field_1c = 20;
+    field_78 = 12;
+    vfunction94(2, -1);
+    field_18 = fn_00453c60("ShuttleBay", 10000, 0);
+    field_a0 = 0;
+    field_c4 = 2;
+    tMinMaxFloat* value = &field_3b8;
+    value->vfunction4(1.0f);
+    value->vfunction5(0.0f);
+    value->vfunction3(0.0f);
+    value = &field_3dc;
+    value->vfunction4(1.0f);
+    value->vfunction5(0.0f);
+    value->vfunction3(0.0f);
+    value = &field_400;
+    value->vfunction4(1.0f);
+    value->vfunction5(0.0f);
+    value->vfunction3(0.0f);
+    value = &field_424;
+    value->vfunction4(1.0f);
+    value->vfunction5(0.0f);
+    value->vfunction3(0.0f);
+    field_4c8 = -1;
+    field_e8 = 0;
+    field_f4 = 0;
+    field_104 = 0;
+    field_4d8 = fn_00453c60("ScatterPack", 0, 0);
+    field_4dc = fn_00453c60("Suicide", 0, 0);
+    field_4e0 = fn_00453c60("Shuttle", 0, 0);
+    field_4e4 = fn_00453c60("WildWeasel", 0, 0);
+    field_9c = 1;
+    field_4d4 = false;
+    vfunction100();
+    for (int i = 0; i < 32; i++)
+    {
+        field_328[i] = -1;
+        field_1c8[i] = -1;
+        field_248[i] = 0;
+    }
+    field_4cc = 2;
+    field_50 = 0.0f;
+    field_48 = 0.0;
+}
 
 // FUNCTION: STARFLEETOP 0x0044e554
 tValue<long>* tShuttleBaySystem::vfunction102()

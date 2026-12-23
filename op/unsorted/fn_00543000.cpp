@@ -649,14 +649,7 @@ inline nDataStore::tBuffer::~tBuffer()
 {
 }
 
-// HYPOTHESIS: the object the SQL stream is turned into after a data store buffer is written to
-// it (0x00573882 takes the stream, the buffer and a flag; 0x00573978 finishes the write).
-class fn_00573882_result
-{
-public:
-	void fn_00573978();
-};
-fn_00573882_result *__stdcall fn_00573882( std::stringstream *SQL, nDataStore::tBuffer *buffer, int flag );
+#include "unsorted/fn_00573a8a_Object.h"
 
 // HYPOTHESIS: the data store's streaming of the two lists and of the tID container; the
 // vector operators are template specialisations in the exe (0x0054491b, 0x0042c80a).
@@ -675,7 +668,7 @@ void fn_005430ad_owner::SQLFillInsertStream( std::stringstream* SQL, bool lastOn
 	*SQL << "'" << fn_006fc200( m048 ) << "', " << m058 << ", ";
 
 	fn_0054491b( output, *m05c.Lock() );
-	fn_00573882( SQL, &buffer, 0 )->fn_00573978();
+	fn_00573882()->fn_00573978( SQL, &buffer, 0 );
 	buffer.Clear();
 
 	*SQL << "'" << fn_006fc200( m074 ) << "', '" << fn_006fc200( m084 ) << "', " << m094 << ", "
@@ -683,13 +676,13 @@ void fn_005430ad_owner::SQLFillInsertStream( std::stringstream* SQL, bool lastOn
 		<< m0ac.fn_005e8f21() << ", " << m0c0.GetObjectID() << ", ";
 
 	fn_0053d6fe( output, m0d0 );
-	fn_00573882( SQL, &buffer, 0 )->fn_00573978();
+	fn_00573882()->fn_00573978( SQL, &buffer, 0 );
 	buffer.Clear();
 
 	*SQL << "'" << fn_006fc200( m0e0 ) << "', ";
 
 	fn_0042c80a( output, *m0f0.Lock() );
-	fn_00573882( SQL, &buffer, 0 )->fn_00573978();
+	fn_00573882()->fn_00573978( SQL, &buffer, 0 );
 	buffer.Clear();
 
 	*SQL << m108 << ", " << m10c << ", " << m110 << ", " << *(long *)( (char *)&m10c + 0x8 ) << ", "

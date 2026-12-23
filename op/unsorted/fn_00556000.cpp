@@ -3,20 +3,12 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0055657f_owner
-{
-public:
-	int fn_0055657f();
-
-	char	pad00[0x38];
-	int	m_38;
-};
+#include "unsorted/tSpecEntry.h"
 
 // FUNCTION: STARFLEETOP 0x0055657f
-int fn_0055657f_owner::fn_0055657f()
+int tSpecEntry::fn_0055657f()
 {
-	return m_38;
+	return field_0x38;
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.

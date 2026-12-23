@@ -9,6 +9,7 @@
 #include "unsorted/tNetControl.h"	// tString
 
 #include <map>
+#include <vector>
 
 class tAsset;
 struct tagRECT;
@@ -80,6 +81,9 @@ public:
 	c_tScrollBar_FieldA8 *fn_006770a0( int id );
 	// HYPOTHESIS: returns the image of an id (tMetaMapControl::fn_005e3f82, 0x005e3f82).
 	c_tScrollBar_FieldA8 *fn_00677380( int id );
+
+	unsigned char field_00[ 0x170 ];
+	std::vector< void * > field_170;	// HYPOTHESIS: the assets, by id less 1, as tCastMgr holds there
 };
 
 extern c_00c69100_Object g_00c69100;

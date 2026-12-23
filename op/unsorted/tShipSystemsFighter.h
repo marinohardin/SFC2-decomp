@@ -38,7 +38,7 @@ public:
     virtual bool vfunction21( bool param_1 );
     virtual float vfunction22( float param_1 );
     virtual float vfunction23( float param_1 );
-    virtual void vfunction24();
+    virtual void vfunction24( tObject_004498e2_msg* msg );
     virtual void vfunction25( char* param_1 );
     virtual void vfunction26( float param_1 );
     virtual tMinMaxFloat* vfunction27();

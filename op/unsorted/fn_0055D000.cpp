@@ -3,6 +3,7 @@
 #include "unsorted/nStoredProcedureArguments__tGetChatChannelsRequest.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/tSpecEntry.h"
 
 // The original's stream operators for this vector (0x0055d51c, 0x0055d575) write and read each
 // channel as a streamable object, which tChatChannel.h does not declare yet; only declared here.
@@ -69,18 +70,8 @@ void fn_0055d29c_owner::fn_0055d29c(const std::string & a1)
 	m_20 = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0055d2b3_owner
-{
-public:
-	int * fn_0055d2b3();
-
-	char	pad00[0x20];
-	int	m_20;
-};
-
 // FUNCTION: STARFLEETOP 0x0055d2b3
-int * fn_0055d2b3_owner::fn_0055d2b3()
+const std::string& tSpecEntry::fn_0055d2b3()
 {
-	return &m_20;
+	return field_0x20;
 }
