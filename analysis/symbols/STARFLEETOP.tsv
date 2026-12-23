@@ -820,7 +820,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00415ad9	function	fn_00415ad9		??_D?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ	callers		none
 0x00415aed	function	fn_00415aed	tEntityShip	?fn_00415aed@tEntityShip@@QAE_NPAV1@@Z	claim		none
 0x00415b6b	function	fn_00415b6b	tEntityShip	?vfunction63@tEntityShip@@UAEMXZ	claim		none
-0x00415b96	function	fn_00415b96					none
+0x00415b96	function	fn_00415b96		?fn_00415b96@tEntityShip@@QAEXXZ	claim		none
 0x00415e63	function	fn_00415e63	tEntityShip				vtable
 0x00415ff4	function	fn_00415ff4	tEntityShip	?vfunction71@tEntityShip@@UAEHPAVtEntity@@@Z	claim		none
 0x00416067	function	fn_00416067	tEntityShip	?vfunction13@tEntityShip@@UAEXJ@Z	claim		none
