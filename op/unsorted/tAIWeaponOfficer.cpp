@@ -3,7 +3,7 @@
 #include "unsorted/tAIWeaponOfficer.h"
 #include "tEntity.h"
 #include "tObject_0096eca8.h"
-
+#include "unsorted/tEntityMgr.h"
 
 // tAIWeaponOfficer and the classes it uses are in unsorted/tAIWeaponOfficer.h; empty lines
 // keep the line numbers.
@@ -268,30 +268,30 @@
 
 extern tObject_0096da08 gObject_0096da08;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the constructor for one weapon type; the frame setup at 0x00513d82 and the
+// body the analysis records at 0x00513d8c. Collects the ship's weapons whose value at 0xf8
+// equals the type, with their index in the weapon list.
+// FUNCTION: STARFLEETOP 0x00513d82
+tAIWeaponOfficer::tAIWeaponOfficer(int aPowerParam, int aOfficerParam, int aType)
+	: tAIOfficer(aOfficerParam), tPriorityPowerRequest(aPowerParam),
+	  fMinType(aType), fMaxType(-1), field_0x30(-1), fNumEntries(0), field_0x3fc(0)
+{
+	tObject_0042496f *ship = ((tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(fShipID));
+	if (ship)
+	{
+		tObject_0042496f_weapon **weapons = ship->field_0xad4->vfunction58();
+		for (int i = 0; i < 25; i++)
+		{
+			tObject_0042496f_weapon *weapon = weapons[i];
+			if (weapon && weapon->field_0xf8 == fMinType)
+			{
+				fEntries[fNumEntries].fWeapon = weapon;
+				fEntries[fNumEntries].fIndex = i;
+				fNumEntries++;
+			}
+		}
+	}
+}
 
 
 
