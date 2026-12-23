@@ -6731,9 +6731,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004df961	function	fn_004df961	tHeavyDisruptorTube	?vfunction114@tHeavyDisruptorTube@@UAEMEHH@Z	claim		none
 0x004df9d6	function	fn_004df9d6	tHeavyDisruptorTube	?vfunction116@tHeavyDisruptorTube@@UAEME@Z	claim		none
 0x004dfa17	function	fn_004dfa17	tHeavyDisruptorTube	?vfunction118@tHeavyDisruptorTube@@UAEME@Z	claim		none
-0x004dfa58	function	fn_004dfa58					none
+0x004dfa58	function	fn_004dfa58		?fn_004dfa58@tHeavyDisruptorTube@@QAEHXZ	add		none
 0x004dfbf9	function	fn_004dfbf9	tHeavyDisruptorTube	?vfunction120@tHeavyDisruptorTube@@UAEME@Z	claim		none
-0x004dfc16	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect	?fn_004dfc16@tHeavyDisruptorTube@@QAEXM@Z	callers		rtti
+0x004dfc16	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect	?fn_004dfc16@tHeavyDisruptorTube@@QAEXM@Z	claim		rtti
 0x004dfd58	function	fn_004dfd58	tHeavyDisruptorTube	?vfunction136@tHeavyDisruptorTube@@UAEHD@Z	claim		none
 0x004dfe6f	function	fn_004dfe6f					none
 0x004dfe79	function	fn_004dfe79					none
