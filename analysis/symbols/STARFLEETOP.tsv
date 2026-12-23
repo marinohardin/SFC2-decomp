@@ -16590,7 +16590,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006367b0	function	tCookieManager<tPath,twPath>::mMake	tCookieManager<tPath,twPath>	?mMake@?$tCookieManager@VtPath@@VtwPath@@@@QAE?AVtPath@@AAVtwPath@@@Z	mangled		mangled
 0x00636a90	function	twPath::operator==	twPath	??8twPath@@QAEEABV0@@Z	claim		mangled
 0x00636ad0	function	tCookieManager<tPath,twPath>::mResolve	tCookieManager<tPath,twPath>	?mResolve@?$tCookieManager@VtPath@@VtwPath@@@@QAEPAVtwPath@@AAVtPath@@@Z	mangled		mangled
-0x00636b60	function	tQueueList<tDir>::operator=	tQueueList<tDir>	??4?$tQueueList@VtDir@@@@QAEAAV0@ABV0@@Z	mangled		mangled
+0x00636b60	function	tQueueList<tDir>::operator=	tQueueList<tDir>	??4?$tQueueList@VtDir@@@@QAEAAV0@ABV0@@Z	claim		mangled
 0x00636b80	function	tgVolume::operator=	tgVolume	??4tgVolume@@QAEAAV0@ABV0@@Z	mangled		mangled
 0x00636bb0	function	tgDir::operator=	tgDir	??4tgDir@@QAEAAV0@ABV0@@Z	mangled		mangled
 0x00636c00	function	tgPath::operator=	tgPath	??4tgPath@@QAEAAV0@ABV0@@Z	mangled		mangled

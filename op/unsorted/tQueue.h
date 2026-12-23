@@ -71,7 +71,7 @@ public:
 
 	tQueueList(): fCurrent( 0 ) { fHead = 0; }
 	virtual ~tQueueList();
-
+	tQueueList &operator=( const tQueueList &other );
 	// HYPOTHESIS: takes the item by value, as tVolIterParent::mAdd (STARFLEETOP 0x006205a0)
 	// copies its argument onto the stack for the call (0x006205e0).
 	void add( tType item );
@@ -86,5 +86,18 @@ public:
 	tQueueListObj	*fTail;		// +0x08
 	tQueueListObj	*fCurrent;	// +0x0c
 };
+
+// The original's out-of-line copy is tQueueList<tDir>'s; unsorted/fn_00636000.cpp emits it.
+// HYPOTHESIS: the original's is the compiler's implicit assignment; written memberwise as the
+// compiler generates it.
+// FUNCTION: STARFLEETOP 0x00636b60
+template <class tType>
+tQueueList<tType> &tQueueList<tType>::operator=( const tQueueList<tType> &other )
+{
+	fHead = other.fHead;
+	fTail = other.fTail;
+	fCurrent = other.fCurrent;
+	return *this;
+}
 
 #endif
