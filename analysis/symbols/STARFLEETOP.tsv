@@ -18670,7 +18670,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a2ec0	function	tErrInfo::tErrInfo	tErrInfo	??0tErrInfo@@QAA@PBDH0ZZ	claim		sdk
 0x006a2f00	function	fn_006a2f00		?_dmpMalloc@@YAPAXI@Z	claim		none
 0x006a2f10	function	fn_006a2f10		?_dmpFree@@YAXPAX@Z	claim		none
-0x006a2f20	function	tStream_Base::mByteOutput	tStream_Base	?mByteOutput@tStream_Base@@QAEEPBXK@Z	add		sdk
+0x006a2f20	function	tStream_Base::mByteOutput	tStream_Base	?mByteOutput@tStream_Base@@QAEEPBXK@Z	claim		sdk
 0x006a2f80	function	tStream_Base::mByteInput	tStream_Base	?mByteInput@tStream_Base@@QAEEPAXK@Z	add		sdk
 0x006a2fe0	function	tMouseMgr_Ex::mCopyImage	tMouseMgr_Ex				sdk
 0x006a30e0	function	tMouseMgr_Ex::mResetMembers	tMouseMgr_Ex				sdk
