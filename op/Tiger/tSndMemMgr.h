@@ -103,7 +103,7 @@ public:
     virtual long mMergeBlocks();
     virtual void mSetNumberOfBlocks(long);
     virtual void mSetNumberOfLocks(long);
-    virtual void mSetAboutToBeRemovedByManagerCallback(void (*)(long), long);
+    virtual void mSetAboutToBeRemovedByManagerCallback(void (*aboutToBeRemovedByManagerCallback)(long), long aboutToBeRemovedByManagerData);
     virtual long mGetNumberOfBlocks();
     virtual unsigned short mGetTopHalfOfHandle();
     virtual long mGetPreviousBlock();

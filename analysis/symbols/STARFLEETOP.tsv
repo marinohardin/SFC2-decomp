@@ -17479,9 +17479,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0066e910	function	tSoundMemoryBlockManager::mDump	tSoundMemoryBlockManager	?mDump@tSoundMemoryBlockManager@@UAEXXZ	claim		claim
 0x0066e9c0	function	tSoundMemoryBlockManager::mIsThisHandleValid	tSoundMemoryBlockManager	?mIsThisHandleValid@tSoundMemoryBlockManager@@UAEEK@Z	claim		claim
 0x0066ea20	function	tSoundMemoryBlockManager::mFreeLowestPriorityBlockWithNoLocks	tSoundMemoryBlockManager	?mFreeLowestPriorityBlockWithNoLocks@tSoundMemoryBlockManager@@MAEEXZ	claim		claim
-0x0066ead0	function	tSoundMemoryBlock::mSetNumberOfBlocks	tSoundMemoryBlock	?mSetNumberOfBlocks@tSoundMemoryBlock@@UAEXJ@Z	mangled		mangled
-0x0066eae0	function	tSoundSelection::mSetUserData	tSoundSelection	?mSetUserData@tSoundSelection@@UAEXJ@Z	mangled		mangled
-0x0066eaf0	function	tSoundMemoryBlock::mSetAboutToBeRemovedByManagerCallback	tSoundMemoryBlock	?mSetAboutToBeRemovedByManagerCallback@tSoundMemoryBlock@@UAEXP6AXJ@ZJ@Z	mangled		mangled
+0x0066ead0	function	tSoundMemoryBlock::mSetNumberOfBlocks	tSoundMemoryBlock	?mSetNumberOfBlocks@tSoundMemoryBlock@@UAEXJ@Z	claim		mangled
+0x0066eae0	function	tSoundSelection::mSetUserData	tSoundSelection	?mSetUserData@tSoundSelection@@UAEXJ@Z	claim		mangled
+0x0066eaf0	function	tSoundMemoryBlock::mSetAboutToBeRemovedByManagerCallback	tSoundMemoryBlock	?mSetAboutToBeRemovedByManagerCallback@tSoundMemoryBlock@@UAEXP6AXJ@ZJ@Z	claim		mangled
 0x0066eb10	function	tGFItem::GetNext	tGFItem	?GetNext@tGFItem@@UAEPAV1@XZ	mangled		mangled
 0x0066eb20	function	tSoundMemoryBlock::mGetTopHalfOfHandle	tSoundMemoryBlock	?mGetTopHalfOfHandle@tSoundMemoryBlock@@UAEGXZ	mangled		mangled
 0x0066eb30	function	tSoundMemoryBlock::mSetNextBlock	tSoundMemoryBlock	?mSetNextBlock@tSoundMemoryBlock@@UAEXJ@Z	mangled		mangled

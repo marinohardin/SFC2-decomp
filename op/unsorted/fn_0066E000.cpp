@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0066E000.cpp
-// Functions: 0x0066ead0 to 0x0066eb10, 4 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "Tiger/tSndMemMgr.h"
+#include "Tiger/tgSound.h"
+
+// FUNCTION: STARFLEETOP 0x0066ead0
+void tSoundMemoryBlock::mSetNumberOfBlocks(long num)
+{
+    fNumberOfBlocks = num;
+}
+
+// FUNCTION: STARFLEETOP 0x0066eae0
+void tSoundSelection::mSetUserData(long userData)
+{
+    *(long*)&field_0x4[0x18] = userData;
+}
+
+// FUNCTION: STARFLEETOP 0x0066eaf0
+void tSoundMemoryBlock::mSetAboutToBeRemovedByManagerCallback(void (*aboutToBeRemovedByManagerCallback)(long), long aboutToBeRemovedByManagerData)
+{
+    field_20 = aboutToBeRemovedByManagerData;
+    field_24 = aboutToBeRemovedByManagerCallback;
+}

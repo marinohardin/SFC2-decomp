@@ -248,7 +248,9 @@ public:
     // HYPOTHESIS: the slot of this virtual is not recovered; it is declared after mDump so that the
     // known slots keep their places.
     virtual unsigned char mGetSoundPartHasNoMoreUseForThis();
-    char field_0x4[0x20];
+    // HYPOTHESIS: slot not recovered either; it may be one of the vfunction(long) slots above.
+    virtual void mSetUserData(long userData);
+    char field_0x4[0x20]; // mSetUserData writes the long at +0x1c
     unsigned char field_0x24;
 };
 
