@@ -54,23 +54,23 @@ void tD3DViewMgr::mInitView3D(const tGLRectI *pViewPortRect)
 {
 	mInitExt();
 
-	int width = RectWidth(field_3c10.mGetBackBuffer()->mGetBounds());
-	int height = RectHeight(field_3c10.mGetBackBuffer()->mGetBounds());
+	tGLRectI bounds;
+	bounds.left = 0;
+	bounds.top = 0;
+	bounds.right = RectWidth(field_3c10.mGetBackBuffer()->mGetBounds());
+	bounds.bottom = RectHeight(field_3c10.mGetBackBuffer()->mGetBounds());
 
 	tGLRectI view;
 	if (pViewPortRect)
 	{
-		view.left = max(pViewPortRect->left, 0);
-		view.top = max(pViewPortRect->top, 0);
-		view.right = width <= pViewPortRect->right ? width : pViewPortRect->right;
-		view.bottom = height <= pViewPortRect->bottom ? height : pViewPortRect->bottom;
+		view.left = pViewPortRect->left > bounds.left ? pViewPortRect->left : bounds.left;
+		view.top = pViewPortRect->top > bounds.top ? pViewPortRect->top : bounds.top;
+		view.right = bounds.right <= pViewPortRect->right ? bounds.right : pViewPortRect->right;
+		view.bottom = bounds.bottom <= pViewPortRect->bottom ? bounds.bottom : pViewPortRect->bottom;
 	}
 	else
 	{
-		view.left = 0;
-		view.top = 0;
-		view.right = width;
-		view.bottom = height;
+		view = bounds;
 	}
 
 	mSetViewport(RectWidth(view), RectHeight(view), view.left, view.top);
