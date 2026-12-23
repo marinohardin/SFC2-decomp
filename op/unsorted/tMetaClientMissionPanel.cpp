@@ -5,6 +5,7 @@
 
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tMetaClientMissionPanelCreator.h"
+#include "unsorted/tPanelMgr.h"
 
 #include "Tiger/tstring.h"
 
@@ -40,6 +41,41 @@ tMetaClientMissionPanel::~tMetaClientMissionPanel()
     for ( int i = 0; i < 7; i++ )
     {
         fn_004d35fa( g_00876e44[i] );
+    }
+}
+
+// HYPOTHESIS: the IDs are the panel's buttons: 0x1001c to 0x10022 show a mission, 0x1002a to 0x10030
+// give one up, and 0x10031 redraws the list.
+// FUNCTION: STARFLEETOP 0x005ed106
+void tMetaClientMissionPanel::fn_slot14( long id, long, long, long, long, long, long, long )
+{
+    switch ( id )
+    {
+    case 0x10031:
+        fn_slot19();
+        fn_slot18();
+        break;
+    case 0x1002a:
+    case 0x1002b:
+    case 0x1002c:
+    case 0x1002d:
+    case 0x1002e:
+    case 0x1002f:
+    case 0x10030:
+        fn_005ed1b7();
+        field_d8.fn_005efb0d( id - 0x1002a );
+        break;
+    case 0x1001c:
+    case 0x1001d:
+    case 0x1001e:
+    case 0x1001f:
+    case 0x10020:
+    case 0x10021:
+    case 0x10022:
+        fn_005ed1b7();
+        field_d0->fn_00609ecc();
+        field_d8.fn_005efaf1( id - 0x1001c );
+        break;
     }
 }
 

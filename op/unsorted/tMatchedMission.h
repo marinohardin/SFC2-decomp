@@ -29,6 +29,8 @@ public:
 	// 0x005ee5d4: tEntityMgr's entity removal (0x004237b0 and its sibling) passes it the entity
 	// 0x004249c0 maps the removed one to, on the record 0x005edc3b returns.
 	void fn_005ee5d4( tEntity *pEntity );
+	// 0x005ede6f: tMetaClientMissionPanel's constructor calls it on the record 0x005edc3b returns.
+	void fn_005ede6f();
 
 	// HYPOTHESIS: the members after tStreamable's are not recovered yet.
 	int8u field_0c[0x134 - 0x0c];

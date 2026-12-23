@@ -16,6 +16,8 @@
 #include "Common/BaseTypes.h"
 #include "unsorted/tRelay.h"
 
+class tPanelMgr;
+
 class tMetaClientPanel : public tRelay
 {
 public:
@@ -45,9 +47,11 @@ public:
 	virtual void	fn_slot20( bool arg );
 
 protected:
-	// +0xd0: not recovered. tPlayerInfoPanel's first member is at +0xd8.
+	// HYPOTHESIS: the panel manager; tMetaClientMissionPanel's slot 14 (0x005ed106) calls 0x00609ecc on it.
+	tPanelMgr*	field_d0;
+	// +0xd4: not recovered. tPlayerInfoPanel's first member is at +0xd8.
 	// HYPOTHESIS: the size, from that member and the 0xdc bytes of tMetaClientNewsPanel.
-	int8u	field_d0[0xd8 - 0xd0];
+	int8u	field_d4[0xd8 - 0xd4];
 };
 
 typedef char tMetaClientPanel_size_is_0xd8[sizeof(tMetaClientPanel) == 0xd8 ? 1 : -1];

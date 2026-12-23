@@ -17,6 +17,7 @@ class tObject_005d27f1
 {
 public:
 	tSmartPtr<nSwitch::tAddress> fn_005d2f20();
+	tSmartPtr<nSwitch::tAddress> fn_005d2ff1();	// tMetaClientMissionPanel's constructor keeps the result
 	tSmartPtr<nSwitch::tAddress> fn_005d3679();
 	// HYPOTHESIS: the same form as the two above; tSecurityRelayC's destructor (0x00606d42)
 	// calls it on fn_005d27f1's object and passes the result to tSwitch::fn_00714020.
