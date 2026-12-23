@@ -1,4 +1,4 @@
-//	fn_006B29C0.cpp: tGDISurfMgr members of the 0x006b2000 page.
+//	fn_006B29C0.cpp: tGDISurfMgr members of the 0x006b2000 and 0x006b3000 pages.
 // Evidence:  page (original file unknown)
 
 #include "unsorted/tGDISurfMgr.h"
@@ -67,8 +67,9 @@ unsigned char tGDISurfMgr::mInitWindowed( unsigned int kBitDepth, unsigned int k
 	return 0;
 }
 
+// Inline: mTrueRelease (0x006b3200) holds the destructor with this body expanded in it.
 // FUNCTION: STARFLEETOP 0x006b2b30
-void tGDISurfMgr::mDone()
+inline void tGDISurfMgr::mDone()
 {
 	// HYPOTHESIS: the base call; tGDISurfMgr.h does not declare the base yet, hence the cast.
 	( (tGLSurfMgr *)this )->tGLSurfMgr::mDone();
@@ -88,4 +89,24 @@ void tGDISurfMgr::mDone()
 	}
 
 	gOSDisplayMgr.mDone();
+}
+
+// HYPOTHESIS: a file static (0x00c7c5f8), the one manager dmpCreateGDISurfMgr returns.
+static tGDISurfMgr *gSurfMgr;
+
+// FUNCTION: STARFLEETOP 0x006b3200
+void tGDISurfMgr::mTrueRelease()
+{
+	delete this;
+	gSurfMgr = NULL;
+}
+
+// FUNCTION: STARFLEETOP 0x006b3260
+tGLSurfMgr *dmpCreateGDISurfMgr()
+{
+	if (!gSurfMgr)
+		gSurfMgr = new tGDISurfMgr;
+	if (gSurfMgr)
+		gSurfMgr->mAddRef();
+	return (tGLSurfMgr *)gSurfMgr;
 }
