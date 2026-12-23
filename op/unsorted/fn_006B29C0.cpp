@@ -3,6 +3,11 @@
 
 #include "unsorted/tGDISurfMgr.h"
 #include "unsorted/tGLPixFmt.h"
+#include "unsorted/tGLSurface.h"
+#include "unsorted/tGLSurfMgr.h"
+#include "unsorted/tOSDisplayMgr.h"
+
+extern tOSDisplayMgr &gOSDisplayMgr;    // 0x00c7c680
 
 // HYPOTHESIS: the original inlines an empty ~tGLPixFmt here; the header only declares it, so
 // this build calls it on each exit.
@@ -62,4 +67,27 @@ unsigned char tGDISurfMgr::mInitWindowed( unsigned int kBitDepth, unsigned int k
 	}
 
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006b2b30
+void tGDISurfMgr::mDone()
+{
+	// HYPOTHESIS: the base call; tGDISurfMgr.h does not declare the base yet, hence the cast.
+	( (tGLSurfMgr *)this )->tGLSurfMgr::mDone();
+
+	if ( fMemDC )
+	{
+		DeleteDC( fMemDC );
+		fMemDC = 0;
+	}
+
+	field_0010 = 0;
+
+	if ( field_000c )
+	{
+		field_000c->mRelease();
+		field_000c = 0;
+	}
+
+	gOSDisplayMgr.mDone();
 }
