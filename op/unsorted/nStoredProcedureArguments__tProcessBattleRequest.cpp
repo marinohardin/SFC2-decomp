@@ -14,6 +14,7 @@
 namespace nStoredProcedureArguments { class tProcessBattleRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		tProcessBattleRequest();
 		virtual ~tProcessBattleRequest();
 
 	protected:
@@ -21,6 +22,11 @@ namespace nStoredProcedureArguments { class tProcessBattleRequest : public nSwit
 		tHexPoint field_18;
 	};
 
+}
+
+// FUNCTION: STARFLEETOP 0x0054e782
+nStoredProcedureArguments::tProcessBattleRequest::tProcessBattleRequest()
+{
 }
 
 // FUNCTION: STARFLEETOP 0x0054e7b9
