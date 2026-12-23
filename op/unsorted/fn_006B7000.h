@@ -4,7 +4,9 @@
 #ifndef fn_006B7000_h
 #define fn_006B7000_h 1
 
-#include "unsorted/tGLRectI.h"
+// Four ints: left, top, right, bottom. The class is in Tiger/tfontDraw.cpp; a unit that defines
+// or calls one of these functions needs the whole class.
+struct tGLRectI;
 
 // tGLSprite::mDrawOntoSurface (0x006a69a0) picks one by the surface's bit depth. The rectangle
 // clips the destination; `bits` and `pitch` are the destination surface, `rows` the sprite's
