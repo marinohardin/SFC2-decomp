@@ -20,6 +20,9 @@ public:
 	// HYPOTHESIS: a non-virtual member of this class; the symbol table gives no class, and only
 	// the address (between this class's functions) and the ECX use point here.
 	int fn_00455dac();
+	// HYPOTHESIS: a member of this class too: a jump to tRepairableShipSystem::vfunction10
+	// (0x0043d710), which 0x0045604d calls directly on this and subtracts from fn_00455dac.
+	int fn_00455db3();
 	// HYPOTHESIS: also a member of this class; the symbol table gives none. Its bound matches the
 	// 25 elements of m_d4, and the offset it reads is right after that array.
 	int fn_00455db8(int index);
@@ -33,6 +36,8 @@ public:
 	// HYPOTHESIS: vftable slot 75, declared as in tCloakSystem and tShuttleBaySystem (the base
 	// header still has it as void vfunction76()). The second argument is popped and never read.
 	virtual float vfunction76(float amount, int param_2);
+	// vftable slot 38 (body at 0x0045604d): the periodic update.
+	virtual void vfunction39(float param_1);
 	// HYPOTHESIS: a member of this class: it lies between this class's functions, reads +0xb0 and
 	// +0xc0 as tTransporterPanel's vfunction5 (0x004935d6) does before calling it, and calls
 	// slot 107 of the owner at +0x2c.
@@ -47,18 +52,25 @@ public:
 	// cannot. HYPOTHESIS: the names of the parameters.
 	bool fn_00456aa5( int id, tEntityShip *source, tEntityShip *target );
 	bool fn_00456c50( int id, tEntityShip *source, tEntityShip *target );
+	// HYPOTHESIS: the parameters, as fn_00456d81's: 0x0045604d passes 2 (the engineers, as in
+	// 0x00456aa5) and the engineering officer's count at +0xb0.
+	void fn_00456d49(int aID, int aCount);
 	void fn_00456d81(int aID, int aCount);
 	bool fn_00456e0d( int id, int count );
 	bool fn_00456e51( tEntityShip *source, tEntityShip *target );
 	// HYPOTHESIS: -1, 0 or 1; 1 when the target's shield facing the source, which it stores, is up.
 	int fn_00456f83( tEntityShip *source, tEntityShip *target, tShieldSystem **shield );
 
-	// HYPOTHESIS: members known mostly from the destructor; 0x84..0x93 is not identified.
+	// HYPOTHESIS: members known mostly from the destructor.
 	// HYPOTHESIS: the 0x24-byte value objects at +0xd4 are tMinMaxFloat; the destructor shows only
 	// the size and the tValueBase base (the array's element destructor is the folded copy at
 	// 0x004a719c).
 	int field_80;	// HYPOTHESIS: an id, negative for none
-	char pad84[0x94 - 0x84];
+	// The four members up to +0x90 are typed by 0x0045604d. HYPOTHESIS: the two bytes are bools.
+	bool field_84;	// set once field_88 has reached 0.25 while field_45 holds
+	float field_88;	// elapsed time, counted up
+	float field_8c;	// remaining time, counted down to zero
+	bool field_90;	// set when field_8c runs out
 	// HYPOTHESIS: a tValue<float>: 0x1c bytes, so that it ends at the int at +0xb0.
 	tValue<float> m_94;
 	// HYPOTHESIS: a mode; tTransporterPanel's vfunction5 (0x004935d6) sets 5 or 6 and 0x00456276

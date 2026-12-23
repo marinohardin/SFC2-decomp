@@ -2,6 +2,8 @@
 // Evidence:  class (RTTI .?AVtTransporterSystem@@, vtable 0x0079e448; original file unknown)
 
 #include "unsorted/tTransporterSystem.h"
+#include "unsorted/tEngineeringOfficerSystem.h"
+#include "unsorted/tShipSystems.h"
 
 void fn_0040d372(tMinMaxFloat* value, int param_1, int param_3, const char* name);
 void fn_0040e9df(long* value, tSFCStream& buf, unsigned char flags, char* name);
@@ -111,4 +113,58 @@ float tTransporterSystem::vfunction76(float amount, int param_2)
 		}
 	}
 	return amount;
+}
+
+// FUNCTION: STARFLEETOP 0x0045604d
+void tTransporterSystem::vfunction39(float param_1)
+{
+	field_50 += param_1;
+	double now = g_00c7c148;
+	if (now - field_48 >= 100000.0) {
+		fn_0090be9c_type* source = g_0090be9c;
+		field_48 = (double)source->vfunction7() / (double)source->field_20 * 100000.0 + now;
+		param_1 = field_50;
+		field_50 = 0.0f;
+		tRepairableShipSystem::vfunction39(param_1);
+		int working = fn_00455db3();
+		int damaged = fn_00455dac() - working;
+		for (int i = 0; i < 25; i++) {
+			tMinMaxFloat* value = &m_d4[i];
+			if (i < damaged) {
+				value->vfunction3(0.0f);
+				m_458[i] = 3;
+			} else if (i < fn_00455dac()) {
+				value->vfunction3(*value + param_1);
+				if (m_458[i] == 3)
+					m_458[i] = 2;
+			} else {
+				m_458[i] = 0;
+				value->vfunction3(0.0f);
+			}
+			if (value->m18 == 1.0f && m_458[i] == 2)
+				m_458[i] = 1;
+		}
+		if (field_45) {
+			if (field_88 < 0.25f) {
+				field_88 += param_1;
+			} else {
+				bool& ready = field_84;
+				if (!ready)
+					ready = true;
+			}
+		} else {
+			bool& ready = field_84;
+			if (ready)
+				ready = false;
+		}
+		if (field_8c > 0.0f) {
+			field_8c -= param_1;
+			if (field_8c <= 0.0f) {
+				field_90 = true;
+				field_8c = 0.0f;
+			}
+		}
+		tEngineeringOfficerSystem* engineer = (tEngineeringOfficerSystem*)((tShipSystems*)field_2c)->vfunction77();
+		fn_00456d49(2, engineer->field_b0);
+	}
 }

@@ -3034,7 +3034,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00455cfe	function	tTransporterSystem::scalar_deleting_destructor	tTransporterSystem	??_GtTransporterSystem@@UAEPAXI@Z	claim		rtti
 0x00455d1a	function	tTransporterSystem::~tTransporterSystem	tTransporterSystem	??1tTransporterSystem@@UAE@XZ	claim		claim
 0x00455dac	function	fn_00455dac	tTransporterSystem	?fn_00455dac@tTransporterSystem@@QAEHXZ	claim		none
-0x00455db3	thunk	fn_00455db3	tRepairableShipSystem				vtable
+0x00455db3	thunk	fn_00455db3	tRepairableShipSystem	?fn_00455db3@tTransporterSystem@@QAEHXZ	add		vtable
 0x00455db8	function	fn_00455db8	tTransporterSystem	?fn_00455db8@tTransporterSystem@@QAEHH@Z	claim		none
 0x00455dcf	function	fn_00455dcf	tTransporterSystem	?fn_00455dcf@tTransporterSystem@@QAEPAVtMinMaxFloat@@H@Z	claim		none
 0x00455de9	function	fn_00455de9	tTransporterSystem	?fn_00455de9@tTransporterSystem@@QAE_NXZ	claim		none
@@ -3042,14 +3042,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00455e9a	function	fn_00455e9a	tTransporterSystem	?mStreamOutSystemSpecificData@tTransporterSystem@@UAEIAAVtSFCStream@@II@Z	claim		vtable
 0x00455fbf	function	fn_00455fbf	tTransporterSystem	?vfunction76@tTransporterSystem@@UAEMMH@Z	claim		none
 0x0045600f	function	fn_0045600f	tTransporterSystem				vtable
-0x0045604d	function	fn_0045604d	tTransporterSystem				vtable
+0x0045604d	function	fn_0045604d	tTransporterSystem	?vfunction39@tTransporterSystem@@UAEXM@Z	claim		vtable
 0x00456213	function	fn_00456213		?fn_00456213@fn_00456213_owner@@QAEDXZ	claim		none
 0x0045621a	function	fn_0045621a	tTransporterSystem	?fn_0045621a@tTransporterSystem@@QAEHH@Z	claim		none
 0x00456276	function	tNetMsg_kTransportMen::~tNetMsg_kTransportMen	tNetMsg_kTransportMen	?fn_00456276@tTransporterSystem@@QAEXXZ	callers		rtti
 0x00456a73	function	fn_00456a73	tTransporterSystem	?fn_00456a73@tTransporterSystem@@QAEHH@Z	claim		none
 0x00456aa5	function	tNetMsg_kTransportMen::~tNetMsg_kTransportMen	tNetMsg_kTransportMen	?fn_00456aa5@tTransporterSystem@@QAE_NHPAVtEntityShip@@0@Z	claim		rtti
 0x00456c50	function	tNetMsg_kTransportMen::~tNetMsg_kTransportMen	tNetMsg_kTransportMen	?fn_00456c50@tTransporterSystem@@QAE_NHPAVtEntityShip@@0@Z	claim		rtti
-0x00456d49	function	fn_00456d49					none
+0x00456d49	function	fn_00456d49		?fn_00456d49@tTransporterSystem@@QAEXHH@Z	add		none
 0x00456d81	function	tTransporterHoldItem::tTransporterHoldItem	tTransporterHoldItem	?fn_00456d81@tTransporterSystem@@QAEXHH@Z	claim		rtti
 0x00456e0d	function	fn_00456e0d		?fn_00456e0d@tTransporterSystem@@QAE_NHH@Z	callers		none
 0x00456e51	function	fn_00456e51		?fn_00456e51@tTransporterSystem@@QAE_NPAVtEntityShip@@0@Z	callers		none
