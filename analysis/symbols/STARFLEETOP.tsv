@@ -18488,10 +18488,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069ac50	function	fn_0069ac50		?fn_0069ac50@@YADI@Z	callers		none
 0x0069adc2	function	fn_0069adc2					none
 0x0069afc0	function	ArcTangent		?ArcTangent@@YAFMM@Z	add		sdk
-0x0069b0e0	function	frand		?frand@@YAMXZ	add		sdk
-0x0069b120	function	tPoint3::operator+	tPoint3	??HtPoint3@@QBE?AU0@ABU0@@Z	callers		sdk
-0x0069b160	function	tPoint3::operator+=	tPoint3	??YtPoint3@@QAEAAU0@ABU0@@Z	callers		sdk
-0x0069b190	function	tPoint3::operator-	tPoint3	??GtPoint3@@QBE?AU0@ABU0@@Z	callers		sdk
+0x0069b0e0	function	frand		?frand@@YAMXZ	claim		sdk
+0x0069b120	function	tPoint3::operator+	tPoint3	??HtPoint3@@QBE?AU0@ABU0@@Z	claim		sdk
+0x0069b160	function	tPoint3::operator+=	tPoint3	??YtPoint3@@QAEAAU0@ABU0@@Z	claim		sdk
+0x0069b190	function	tPoint3::operator-	tPoint3	??GtPoint3@@QBE?AU0@ABU0@@Z	claim		sdk
 0x0069b1d0	function	tPoint3::operator-=	tPoint3	??ZtPoint3@@QAEAAU0@ABU0@@Z	callers		sdk
 0x0069b200	function	fn_0069b200		??LtPoint3@@QBE?AU0@ABU0@@Z	callers		none
 0x0069b250	function	fn_0069b250		??DtPoint3@@QBEMABU0@@Z	callers		none
