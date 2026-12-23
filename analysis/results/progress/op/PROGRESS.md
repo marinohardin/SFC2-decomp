@@ -1,8 +1,8 @@
 # Progress
 
-Written by `python3 scripts/progress.py --markdown`; do not edit by hand. Generated 2026-12-23T06:19:45Z.
+Written by `python3 scripts/progress.py --markdown`; do not edit by hand. Generated 2026-12-23T13:32:34Z.
 
-Progress: 22.88% exact, 0.00% functional, 5.09% partial, 0.00% lifted, 64.62% original x86 of .text (3,751,936 bytes); named: 21.97% real symbol, 46.82% with class, of 23,071 functions. Game-only: 25.76% exact, 0.00% functional, 5.74% partial of 3,330,800 bytes; 20.29% real symbol, 44.64% with class, of 22,164 functions.
+Progress: 25.47% exact, 0.00% functional, 4.38% partial, 0.00% lifted, 62.72% original x86 of .text (3,751,936 bytes); named: 22.30% real symbol, 47.09% with class, of 23,007 functions. Game-only: 28.69% exact, 0.00% functional, 4.94% partial of 3,330,249 bytes; 20.63% real symbol, 44.93% with class, of 22,100 functions.
 
 ## Code
 
@@ -10,12 +10,12 @@ One row per ordinary function; its bytes include the EH funclets its EH tables r
 
 | status | functions | bytes | of which funclets | % .text | % code | game fns | game bytes | % game code |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| exact | 9,952 | 858,281 | 26,972 | 22.88 | 24.71 | 9,946 | 857,962 | 25.76 |
+| exact | 10,421 | 955,714 | 28,483 | 25.47 | 27.52 | 10,415 | 955,395 | 28.69 |
 | functional | 0 | 0 | 0 | 0.00 | 0.00 | 0 | 0 | 0.00 |
-| partial | 561 | 191,049 | 10,189 | 5.09 | 5.50 | 561 | 191,049 | 5.74 |
+| partial | 485 | 164,488 | 9,600 | 4.38 | 4.74 | 485 | 164,488 | 4.94 |
 | lifted | 0 | 0 | 0 | 0.00 | 0.00 | 0 | 0 | 0.00 |
-| original-x86 | 12,558 | 2,424,511 | 130,380 | 64.62 | 69.79 | 11,657 | 2,281,789 | 68.51 |
-| all | 23,071 | 3,473,841 | 167,541 | 92.59 | 100.00 | 22,164 | 3,330,800 | 100.00 |
+| original-x86 | 12,101 | 2,353,088 | 129,458 | 62.72 | 67.75 | 11,200 | 2,210,366 | 66.37 |
+| all | 23,007 | 3,473,290 | 167,541 | 92.57 | 100.00 | 22,100 | 3,330,249 | 100.00 |
 
 ## Names
 
@@ -23,17 +23,17 @@ One tier per function, the first that applies in this order. "Real symbol" is ev
 
 | named by | functions | % | game fns | % game |
 | --- | ---: | ---: | ---: | ---: |
-| sdk-exact | 1,859 | 8.06 | 1,550 | 6.99 |
+| sdk-exact | 1,859 | 8.08 | 1,550 | 7.01 |
 | sdk-fid | 217 | 0.94 | 148 | 0.67 |
-| vs-fid | 265 | 1.15 | 83 | 0.37 |
+| vs-fid | 265 | 1.15 | 83 | 0.38 |
 | manual | 2 | 0.01 | 2 | 0.01 |
-| sdk-fuzzy | 695 | 3.01 | 683 | 3.08 |
+| sdk-fuzzy | 695 | 3.02 | 683 | 3.09 |
 | string | 0 | 0.00 | 0 | 0.00 |
-| claim | 2,030 | 8.80 | 2,030 | 9.16 |
-| rtti-class | 5,733 | 24.85 | 5,399 | 24.36 |
-| none | 12,270 | 53.18 | 12,269 | 55.36 |
-| real symbol | 5,068 | 21.97 | 4,496 | 20.29 |
-| with class | 10,801 | 46.82 | 9,895 | 44.64 |
+| claim | 2,093 | 9.10 | 2,093 | 9.47 |
+| rtti-class | 5,704 | 24.79 | 5,370 | 24.30 |
+| none | 12,172 | 52.91 | 12,171 | 55.07 |
+| real symbol | 5,131 | 22.30 | 4,559 | 20.63 |
+| with class | 10,835 | 47.09 | 9,929 | 44.93 |
 
 Game-only leaves out the functions flagged as library code: crt 180, cryptopp 8, stl 523, wonapi 196. The flag comes from names, so unnamed library code still counts as game code.
 
@@ -93,3 +93,4 @@ Game-only leaves out the functions flagged as library code: crt 180, cryptopp 8,
 - 2026-12-21T18:55:27Z: exact 22.69%, functional 0.00%, partial 5.21%, lifted 0.00% of .text; real symbol 21.89%, with class 46.81% of 23,071 functions; game-only exact 25.55%, functional 0.00%, partial 5.87%
 - 2026-12-23T00:03:27Z: exact 22.75%, functional 0.00%, partial 5.21%, lifted 0.00% of .text; real symbol 21.97%, with class 46.82% of 23,071 functions; game-only exact 25.62%, functional 0.00%, partial 5.87%
 - 2026-12-23T06:19:45Z: exact 22.88%, functional 0.00%, partial 5.09%, lifted 0.00% of .text; real symbol 21.97%, with class 46.82% of 23,071 functions; game-only exact 25.76%, functional 0.00%, partial 5.74%
+- 2026-12-23T13:32:34Z: exact 25.47%, functional 0.00%, partial 4.38%, lifted 0.00% of .text; real symbol 22.30%, with class 47.09% of 23,007 functions; game-only exact 28.69%, functional 0.00%, partial 4.94%
