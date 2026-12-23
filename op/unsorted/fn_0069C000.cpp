@@ -173,6 +173,29 @@ void tMatrix::mRotZRadians(const float radians)
 	fIdentity = kFalse;
 }
 
+// FUNCTION: STARFLEETOP 0x0069c870
+void tMatrix::mTranslate(const float x, const float y, const float z)
+{
+	if (fIdentity)
+	{
+		fM[0][3] = x;
+		fM[1][3] = y;
+		fM[2][3] = z;
+		fIdentity = kFalse;
+	}
+	else
+	{
+		fM[0][3] += x * fM[0][0] + y * fM[0][1] + z * fM[0][2];
+		fM[1][3] += x * fM[1][0] + y * fM[1][1] + z * fM[1][2];
+		fM[2][3] += x * fM[2][0] + y * fM[2][1] + z * fM[2][2];
+		if (!f3x4)
+		{
+			fM[3][3] += x * fM[3][0] + y * fM[3][1] + z * fM[3][2];
+		}
+		fIdentity = kFalse;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0069c920
 void tMatrix::mForceTranslate(const float x, const float y, const float z)
 {
