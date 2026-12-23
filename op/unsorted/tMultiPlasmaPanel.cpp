@@ -4,6 +4,7 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tMultiplePanel.h"
 #include "unsorted/tBaseWeapon.h"
+#include "unsorted/fn_0040ce21_type.h"
 
 // HYPOTHESIS: points at "A6_PLASMA", the panel's name.
 extern const char *g_0084d158;
@@ -16,6 +17,7 @@ void fn_004d357b( long arg1, long arg2, long arg3 );
 class tMultiPlasmaPanel : public tMultiplePanel
 {
 public:
+	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7
 
@@ -121,4 +123,123 @@ void tMultiPlasmaPanel::vfunction7()
 	fn_004d3340( "plasmagauge2" );
 	fn_004d3340( "plasmagauge3" );
 	fn_004d3340( "plasmagauge4" );
+}
+
+long fn_004d3551( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x00495a69
+void tMultiPlasmaPanel::vfunction5( int *p )
+{
+	switch( *p )
+	{
+	case 0x100ab:
+		switch( fn_004d3551( (long)"A6_PLASMA", (long)g_0084d1f4[field_14] ) )
+		{
+		case 1:
+		{
+			tBaseWeapon *weapon = 0;
+			while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+			{
+				weapon->vfunction63();
+			}
+			static fn_0040ce21_type marker( "A6 multi plasma offline" );
+			break;
+		}
+		case 2:
+		{
+			tBaseWeapon *weapon = 0;
+			while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+			{
+				weapon->vfunction62();
+				vfunction2( 2 );
+				weapon->vfunction65( 0 );
+			}
+			static fn_0040ce21_type marker( "A6 multi plasma online" );
+			break;
+		}
+		case 3:
+		{
+			tBaseWeapon *weapon = 0;
+			while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+			{
+				weapon->vfunction62();
+				vfunction2( 2 );
+				weapon->vfunction65( 8 );
+			}
+			static fn_0040ce21_type marker( "A6 multi plasma enveloping" );
+			break;
+		}
+		case 4:
+		{
+			tBaseWeapon *weapon = 0;
+			while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+			{
+				weapon->vfunction62();
+				vfunction2( 2 );
+				weapon->vfunction65( 10 );
+			}
+			static fn_0040ce21_type marker( "A6 multi plasma fake" );
+			break;
+		}
+		}
+		vfunction8();
+		break;
+	case 0x100aa:
+		switch( fn_004d3551( (long)"A6_PLASMA", (long)"PlasmaType" ) )
+		{
+		case 1:
+		{
+			tBaseWeapon *weapon = 0;
+			while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+			{
+				weapon->vfunction125( 3 );
+			}
+			static fn_0040ce21_type marker( "A6 multi plasmaF" );
+			break;
+		}
+		case 2:
+		{
+			tBaseWeapon *weapon = 0;
+			while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+			{
+				weapon->vfunction125( 2 );
+			}
+			static fn_0040ce21_type marker( "A6 multi plasmaG" );
+			break;
+		}
+		case 3:
+		{
+			tBaseWeapon *weapon = 0;
+			while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+			{
+				weapon->vfunction125( 1 );
+			}
+			static fn_0040ce21_type marker( "A6 multi plasmaS" );
+			break;
+		}
+		case 4:
+		{
+			tBaseWeapon *weapon = 0;
+			while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+			{
+				weapon->vfunction125( 0 );
+			}
+			static fn_0040ce21_type marker( "A6 multi plasmaR" );
+			break;
+		}
+		}
+		vfunction8();
+		break;
+	case 0x100ac:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			// The slot returns a pointer; the original compares it as unsigned with "> 0".
+			if( weapon->vfunction139() > 0 )
+				weapon->vfunction137();
+		}
+		break;
+	}
+	}
 }

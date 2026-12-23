@@ -4527,7 +4527,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049584e	function	fn_0049584e	tMultiPlasmaPanel	?vfunction8@tMultiPlasmaPanel@@UAEXXZ	claim		vtable
 0x00495a02	function	fn_00495a02	tMultiPlasmaPanel				vtable
 0x00495a39	function	fn_00495a39	tMultiPlasmaPanel	?vfunction7@tMultiPlasmaPanel@@UAEXXZ	claim		none
-0x00495a69	function	fn_00495a69	tMultiPlasmaPanel				vtable
+0x00495a69	function	fn_00495a69	tMultiPlasmaPanel	?vfunction5@tMultiPlasmaPanel@@UAEXPAH@Z	claim		vtable
 0x00495df1	function	fn_00495df1	tState_EndSkirmish	?vfunction13@tState_EndSkirmish@@UAEPADXZ	claim		none
 0x00495df7	function	fn_00495df7	tState_EndSkirmish				vtable
 0x00495e6d	function	fn_00495e6d	tState_EndSkirmish	?vfunction4@tState_EndSkirmish@@UAE_NXZ	claim		none
