@@ -8060,7 +8060,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005152ae	function	fn_005152ae					none
 0x0051530c	function	tAIECCMOfficer::tAIECCMOfficer	tAIECCMOfficer				rtti
 0x0051536e	function	fn_0051536e	tAIECMOfficer	?vfunction3@tAIECMOfficer@@UAE_NXZ	claim		none
-0x00515397	function	fn_00515397	tAIECCMOfficer				vtable
+0x00515397	function	fn_00515397	tAIECCMOfficer	?vfunction2@tAIECCMOfficer@@UAEXPAHH@Z	claim		vtable
 0x00515599	function	tAIECCMOfficer::vfunction3_for_tExtraEnergyRequest	tAIECCMOfficer	?vfunction3_for_tExtraEnergyRequest@tAIECCMOfficer@@UAEMXZ	claim		claim
 0x005155bf	function	fn_005155bf	tAIECCMOfficer	?vfunction2@tAIECCMOfficer@@UAEXXZ	claim		none
 0x00515676	function	tAIECMOfficer::tAIECMOfficer	tAIECMOfficer				rtti

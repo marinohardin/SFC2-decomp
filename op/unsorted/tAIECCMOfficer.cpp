@@ -6,8 +6,89 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tPriorityPowerRequest.h"
 #include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tObject_0042496f_member96.h"
 
 extern tEntityMgr g_008e1060;
+
+int fn_0043ecde(float param_1);
+int fn_0043ed12(int param_1);
+
+// MATCH-ONLY: the officer's own data, from its 0x1c, is read by offset and not declared in the
+// class, for the reason given in the second vfunction2 below.
+// HYPOTHESIS: the members' meanings: +0x1c float (the priority asked), +0x20 float (the power
+// asked), +0x24 byte (the current setting), +0x25 byte (the number of settings), +0x28 three
+// 12-byte settings (an int level, a float cost, a float priority), +0x4c bool, +0x4e a 16-bit count.
+#define ECCM_MEMBER(type, offset) (*(type *)((char *)this + (offset)))
+#define ECCM_SETTING(type, offset) (*(type *)((char *)this + ECCM_MEMBER(unsigned char, 0x25) * 12 + (offset)))
+
+// FUNCTION: STARFLEETOP 0x00515397
+void tAIECCMOfficer::vfunction2(int *param_1, int param_2)
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+	tObject_0042496f *target = (tObject_0042496f *)g_008e1060.fn_0042496f(param_2);
+	if (!fField08 || param_2 == -1 || ((tEntityShip *)ship)->fn_00419c87() || !ship || !target)
+		return;
+	tObject_0042496f_member96 *cloak = ship->field_0xad4->vfunction96();
+	bool flag;
+	if (cloak && cloak->vfunction102(&flag))
+		return;
+	ECCM_MEMBER(unsigned char, 0x24) = 0;
+	if (fField0c < 0.3)
+		return;
+	tSensorGroupSystem *sensors = (tSensorGroupSystem *)ship->field_0xad4->vfunction85();
+	if (!sensors)
+		return;
+	float limit;
+	if (ECCM_MEMBER(bool, 0x4c))
+		limit = 6.0f;
+	else
+		limit = 6 - ECCM_MEMBER(unsigned short, 0x4e);
+	ECCM_MEMBER(float, 0x20) = 0.0f;
+	ECCM_MEMBER(float, 0x1c) = 0.0f;
+	float value = sensors->fn_0043e78a(0);
+	value -= sensors->fn_0043e761();
+	if (value < 0.0f)
+	{
+		float need = -value;
+		int shift = fn_0043ecde(need);
+		if (shift > 0)
+		{
+			ECCM_MEMBER(unsigned char, 0x25) = 0;
+			float total = 0.0f;
+			for (int i = 0, level = shift; i < 3 && level > 0; i++, level--)
+			{
+				int points = need - fn_0043ed12(level) + 1.0f - total;
+				float cost = points;
+				float sum = cost + total;
+				if (sum > limit)
+					break;
+				total = sum;
+				ECCM_SETTING(int, 0x28) = sum;
+				ECCM_SETTING(float, 0x2c) = cost;
+				if (points != 0)
+					ECCM_SETTING(float, 0x30) = level * 100.0f / cost;
+				else
+				{
+					ECCM_SETTING(float, 0x30) = 1000.0f;
+					ECCM_MEMBER(unsigned char, 0x24)++;
+				}
+				ECCM_MEMBER(unsigned char, 0x25)++;
+			}
+			unsigned char current = ECCM_MEMBER(unsigned char, 0x24);
+			if (ECCM_MEMBER(unsigned char, 0x25) > current)
+			{
+				ECCM_MEMBER(float, 0x20) = *(float *)((char *)this + current * 12 + 0x2c);
+				ECCM_MEMBER(float, 0x1c) = *(float *)((char *)this + current * 12 + 0x30);
+			}
+			else
+			{
+				ECCM_MEMBER(float, 0x20) = 0.0f;
+				ECCM_MEMBER(float, 0x1c) = 0.0f;
+			}
+		}
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00515599
 float tAIECCMOfficer::vfunction3_for_tExtraEnergyRequest()
