@@ -183,6 +183,40 @@ void tFusionCannon::vfunction148()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004de833
+void tFusionCannon::vfunction65(char param_1)
+{
+	char previous = field_fc;
+	float ratio = 0.0f;
+	field_fc = param_1;
+	switch ((unsigned char)param_1)
+	{
+	case 0:
+		if (previous == 1)
+			ratio = 0.5f;
+		else if (previous == 7)
+			ratio = 2.0f / 7.0f;
+		fMainWeaponPowerRequest = field_38 = 2.0f;
+		break;
+	case 1:
+		if (previous == 0)
+			ratio = 2.0f;
+		else if (previous == 7)
+			ratio = 4.0f / 7.0f;
+		fMainWeaponPowerRequest = field_38 = 4.0f;
+		break;
+	case 7:
+		if (previous == 0)
+			ratio = 3.5f;
+		else if (previous == 1)
+			ratio = 1.75f;
+		fMainWeaponPowerRequest = field_38 = 7.0f;
+		break;
+	}
+	vfunction126(ratio);
+	vfunction124(fHolding);
+}
+
 // FUNCTION: STARFLEETOP 0x004de8ed
 float tFusionCannon::vfunction142(char param_1, unsigned char param_2)
 {
