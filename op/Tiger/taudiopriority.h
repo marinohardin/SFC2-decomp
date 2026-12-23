@@ -177,7 +177,29 @@ class tAudioPriorityManagerPart : public tPart
 		virtual		unsigned char	mIsFirstHigherPriorityThanSecond	( unsigned long, unsigned long );
 		virtual		unsigned char	mIsHigherPriority	( long, long, eAudioPreemptType );
 
-		GenAbstractBinding( tAudioPriorityManagerPart )
+		// GenAbstractBinding( tAudioPriorityManagerPart ) written out: Test_tAudioPriorityManagerPart
+		// has its own address in the exe.
+		static tAudioPriorityManagerPart *Search_tAudioPriorityManagerPart( void )
+		{
+			static	tAudioPriorityManagerPart	*partCachePtr = (tAudioPriorityManagerPart*) NULL;
+			if (partCachePtr)	return	partCachePtr;
+			else
+			{
+				for( int idx = 0; idx<tPart::fStaticPartActivateCount; idx++)
+				{
+					tAudioPriorityManagerPart	*bindResult = dynamic_cast< tAudioPriorityManagerPart *>(tPart::fStaticPartActivateList[idx] );
+					if (bindResult)
+					{
+						tPart::mAddToPartCachePtrList( (tPart**)&partCachePtr );
+						partCachePtr = bindResult;
+						return bindResult;
+					}
+				}
+				throw	tPartBindingException();
+				return (kFalse);
+			}
+		};
+		static	iTruth	Test_tAudioPriorityManagerPart	( void );
 
 		// HYPOTHESIS: a table of file classes indexed by handle and its length, from the reads in
 		// mGetAudioFileClassPtrFromHandle at 0x006617a0; names and the field at +0x10 are not known.

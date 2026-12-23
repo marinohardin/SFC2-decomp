@@ -17358,7 +17358,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0066b270	function	DefaultNextAttachmentFunction		?DefaultNextAttachmentFunction@@YAXKJ@Z	claim		claim
 0x0066b300	function	tBasicSoundFileManager::mSetNextInSequence	tBasicSoundFileManager	?mSetNextInSequence@tBasicSoundFileManager@@UAEXJJ@Z	claim		claim
 0x0066b330	function	tBasicSoundFileManager::mPlay	tBasicSoundFileManager	?mPlay@tBasicSoundFileManager@@UAEKJJNJJJJP6AXJKE@ZP6AXKJ@Z@Z	claim		claim
-0x0066bae0	function	tAudioPriorityManagerPart::Test_tAudioPriorityManagerPart	tAudioPriorityManagerPart	?Test_tAudioPriorityManagerPart@tAudioPriorityManagerPart@@SAEXZ	callers		sdk
+0x0066bae0	function	tAudioPriorityManagerPart::Test_tAudioPriorityManagerPart	tAudioPriorityManagerPart	?Test_tAudioPriorityManagerPart@tAudioPriorityManagerPart@@SAEXZ	claim		sdk
 0x0066bba0	function	tChannelGroupManagerPart::Search_tChannelGroupManagerPart	tChannelGroupManagerPart	?Search_tChannelGroupManagerPart@tChannelGroupManagerPart@@SAPAV1@XZ	mangled		mangled
 0x0066bc20	function	tChannelGroupManagerPart::Test_tChannelGroupManagerPart	tChannelGroupManagerPart	?Test_tChannelGroupManagerPart@tChannelGroupManagerPart@@SAEXZ	callers		sdk
 0x0066bce0	function	tAFPlayInfo::mGetMinimumDelay	tAFPlayInfo	?mGetMinimumDelay@tAFPlayInfo@@UAENXZ	mangled		mangled
