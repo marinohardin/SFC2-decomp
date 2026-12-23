@@ -1,4 +1,22 @@
+#include <new>
+
 #include "unsorted/tGDISurface.h"
+
+// HYPOTHESIS: tGLPixFmt's destructor is inline in the original, which stores its vtable
+// (0x007959d8) here; tGLPixFmt.h only declares it, so this body calls it.
+// FUNCTION: STARFLEETOP 0x006b26a0
+// FUNCTION: STARFLEETOP 0x006b26c0
+tGDISurface::~tGDISurface()
+{
+	if ( field_0064 != NULL )
+		delete [] field_0064;
+
+	if ( field_0060 != NULL )
+		DeleteObject( field_0060 );
+
+	if ( field_0068 != NULL )
+		DeleteDC( field_0068 );
+}
 
 // FUNCTION: STARFLEETOP 0x006b2720
 unsigned char tGDISurface::mSetPaletteEntries( unsigned long start, unsigned long count, const tGLRgbQuad *entries )

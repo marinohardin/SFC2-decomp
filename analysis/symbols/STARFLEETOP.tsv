@@ -18896,8 +18896,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b23c0	function	tSWView3D::mLoadTexture	tSWView3D	?mLoadTexture@tSWView3D@@UAEEHAAVtGLSurface@@EK@Z	claim		claim
 0x006b2500	function	tSWView3D::mGetTexture	tSWView3D				sdk
 0x006b2520	function	tGDISurface::tGDISurface	tGDISurface	??0tGDISurface@@IAE@PAUHBITMAP__@@ABVtGLPixFmt@@IIJPAX@Z	add		sdk
-0x006b26a0	function	tGDISurface::scalar_deleting_destructor	tGDISurface				sdk
-0x006b26c0	function	tGDISurface::~tGDISurface	tGDISurface	??1tGDISurface@@MAE@XZ	add		sdk
+0x006b26a0	function	tGDISurface::scalar_deleting_destructor	tGDISurface	??_GtGDISurface@@MAEPAXI@Z	claim		sdk
+0x006b26c0	function	tGDISurface::~tGDISurface	tGDISurface	??1tGDISurface@@MAE@XZ	claim		sdk
 0x006b2710	function	fn_006b2710	tGDISurface				vtable
 0x006b2720	function	tGDISurface::mSetPaletteEntries	tGDISurface	?mSetPaletteEntries@tGDISurface@@UAEEKKPBUtGLRgbQuad@@@Z	claim		sdk
 0x006b27c0	function	tGDISurface::mGetPaletteEntries	tGDISurface	?mGetPaletteEntries@tGDISurface@@UAEEKKPAUtGLRgbQuad@@@Z	claim		sdk

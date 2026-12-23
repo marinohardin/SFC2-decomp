@@ -8,16 +8,13 @@
 #include <stddef.h>
 
 #include "unsorted/tGLPixFmt.h"
-
-struct tGLRectI;
+#include "unsorted/tGLSurface.h"
 
 // The vtable is 0x007b9780 (21 slots). Names and signatures are the SDK library's symbols at the
 // addresses below.
-// The class derives from tGLSurface (RTTI; the constructor and the destructor store that class's
-// vtable, 0x007b91c0). The base is not declared here because no header declares it yet: slots 17
-// to 20 (0x006a12a0, 0x006a13c0, 0x006a1770, 0x006a2620) are the base's own functions and are left
-// out, and the destructor lacks its last store until the base is there.
-class tGDISurface
+// The base is tGLSurface (RTTI; the constructor and the destructor store that class's vtable,
+// 0x007b91c0): slots 17 to 20 (0x006a12a0, 0x006a13c0, 0x006a1770, 0x006a2620) are its own.
+class tGDISurface : public tGLSurface
 {
 protected:
 	// The bitmap, its format, width, height, pitch and pixels.
