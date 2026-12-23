@@ -975,37 +975,26 @@ tString::iterator tString::mStrRChr(iBasicStringElement c)
 	return end(fn_kInlineTwin);
 }
 
+// MATCH-ONLY: stands for end() (0x00625bd0) where the original (/Ob2) inlines it and the copy it
+// returns stays a call.
+inline tString::iterator fn_EndCopied(tString &s)
+{
+	tString::iterator i(s.size(), &s, fn_kInlineTwin);
+	return i;
+}
+
 // FUNCTION: STARFLEETOP 0x006257f0
 void tString::mToUpper(void)
 {
-	// MATCH-ONLY: the original (/Ob2) inlines begin(), end(), operator* and operator++ here.
-	if (!this)
-		throw "Access to uninitialized iterator";
-	int32 index = 0;
-	if (index < 0 || index > fInstanceControl.fDataCount)
-		throw "Access past bounds of tString";
-	iterator i;
-	i.fIndex = index;
-	i.fString = this;
-	for (;;)
+	// MATCH-ONLY: the original (/Ob2) inlines begin(), end(), operator* and operator++(int) here.
+	iterator i = begin(fn_kInlineTwin);
+	while (i != fn_EndCopied(*this))
 	{
-		iterator e;
-		e.fIndex = fInstanceControl.fDataCount;
-		e.fString = this;
-		if (e.fIndex < 0 || e.fIndex > e.fString->fInstanceControl.fDataCount)
-			throw "Access past bounds of tString";
-		if (!(i != e))
-			break;
+		if (i.fn_Deref(fn_kInlineTwin) >= 'a' && i.fn_Deref(fn_kInlineTwin) <= 'z')
+			i.fn_Deref(fn_kInlineTwin) -= 0x20;
 		if (!i.fString)
 			throw "Access to uninitialized iterator";
-		iBasicStringElement &c = i.fString->fInstanceControl.fMemSpace[i.fIndex];
-		if (c >= 'a' && c <= 'z')
-			c -= 0x20;
-		if (!i.fString)
-			throw "Access to uninitialized iterator";
-		if (i.fIndex + 1 > i.fString->fInstanceControl.fDataCount)
-			throw "Access past bounds of tString";
-		i.fIndex++;
+		i.fn_PostIncrement(fn_kInlineTwin);
 	}
 }
 
