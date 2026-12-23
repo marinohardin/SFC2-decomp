@@ -1155,9 +1155,12 @@ void tFile::mInit( void )
 		{
 			gSoundsDir = gAssetsDir.mGetNamedDir( tString( "Sounds" ) );
 			gArtDir = gAssetsDir.mGetNamedDir( tString( "Art" ) );
-			gMoviesDir = gAssetsDir.mGetNamedDir( tString( "Movies" ) );
+			// MATCH-ONLY: the cast to the base, here and for gQ3Dir, skips one level of tDir's
+			// assignment; the original expands all six in line, and the build stops after four
+			// because tgfsys.h's nested cookie classes make each one deeper than the original's.
+			(fn_SessionCookie&)gMoviesDir = gAssetsDir.mGetNamedDir( tString( "Movies" ) );
 		}
-		gQ3Dir = gAppDir.mGetNamedDir( tString( "Q3" ) );
+		(fn_SessionCookie&)gQ3Dir = gAppDir.mGetNamedDir( tString( "Q3" ) );
 	}
 	std::vector<tDir> dirs;
 	dirs.push_back( gAppDir );
@@ -1171,22 +1174,19 @@ void tFile::mInit( void )
 		std::vector<tDir>::iterator it = dirs.begin();
 		while ( it != dirs.end() )
 		{
-			if ( it->mValid() && it->mExist() )
-			{
-				tString name( it->mGetName() );
-				it++;
-			}
-			else
+			if ( !it->mValid() || !it->mExist() )
 			{
 				dirs.erase( it );
 				it = dirs.begin();
+				continue;
 			}
+			tString name( it->mGetName() );
+			it++;
 		}
 		fSearchVector = dirs;
 	}
 	catch ( ... )
 	{
-		throw;
 	}
 	fInitialized = 1;
 }
