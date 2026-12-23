@@ -18856,7 +18856,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006ada90	function	tEdge::mNewLeftRGB	tEdge	?mNewLeftRGB@tEdge@@QAEXXZ	claim		claim
 0x006adc90	function	tEdge::mStepLeft	tEdge	?mStepLeft@tEdge@@QAEEXZ	claim		sdk
 0x006add10	function	tEdge::mStepRight	tEdge	?mStepRight@tEdge@@QAEEXZ	claim		sdk
-0x006add60	function	tEdge::mStepLeftRGB	tEdge	?mStepLeftRGB@tEdge@@QAEEXZ	add		sdk
+0x006add60	function	tEdge::mStepLeftRGB	tEdge	?mStepLeftRGB@tEdge@@QAEEXZ	claim		sdk
 0x006adde0	function	tEdge::mSetVtxs	tEdge	?mSetVtxs@tEdge@@SAJXZ	add		sdk
 0x006adeb0	function	tEdge::mSetVtxsRGB	tEdge	?mSetVtxsRGB@tEdge@@SAJXZ	add		sdk
 0x006adf80	function	tSWView3D::mDrawTriangle	tSWView3D				sdk
