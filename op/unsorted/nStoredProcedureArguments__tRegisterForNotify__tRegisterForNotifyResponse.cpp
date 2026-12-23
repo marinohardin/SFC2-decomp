@@ -10,8 +10,15 @@
 namespace nStoredProcedureArguments { class tRegisterForNotify::tRegisterForNotifyResponse : public nSwitch::tResponse
 	{
 	public:
+		tRegisterForNotifyResponse();
 		tNotify field_10;
 	};
+}
+
+// FUNCTION: STARFLEETOP 0x0055f292
+nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotifyResponse::tRegisterForNotifyResponse()
+	: tResponse( 0 )
+{
 }
 
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.

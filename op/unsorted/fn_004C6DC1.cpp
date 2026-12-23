@@ -1,3 +1,7 @@
+#include "unsorted/tListBox_Base.h"
+// MATCH-ONLY: a header above defines nil; this file uses it as a member name.
+#undef nil
+
 // HYPOTHESIS: tree and node layouts are inferred; original class names are unknown.
 struct Node_004c6dc1 {
     Node_004c6dc1* left;
@@ -46,6 +50,38 @@ Tree_004c6dc1::iterator Tree_004c6dc1::fn_004c6df9( iterator first, iterator las
 		}
 	}
 	return first;
+}
+
+// The game's out-of-line copy of the library's tree insert (<xtree>), for the list box colours.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x004c6e6d
+template<> std::pair< std::_Tree< int, std::pair<const int, c_tListBox_Base_Colors >, std::map< int, c_tListBox_Base_Colors, std::less<int>, std::allocator< c_tListBox_Base_Colors > >::_Kfn, std::less<int>, std::allocator< c_tListBox_Base_Colors > >::iterator, bool > std::_Tree< int, std::pair<const int, c_tListBox_Base_Colors >, std::map< int, c_tListBox_Base_Colors, std::less<int>, std::allocator< c_tListBox_Base_Colors > >::_Kfn, std::less<int>, std::allocator< c_tListBox_Base_Colors > >::insert( const value_type & _V )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while (_X != _Nil)
+		{_Y = _X;
+		_Ans = key_compare(_Kfn()(_V), _Key(_X));
+		_X = _Ans ? _Left(_X) : _Right(_X); }
+	if (_Multi)
+		return (_Pairib(_Insert(_X, _Y, _V), true));
+	iterator _P = iterator(_Y);
+	if (!_Ans)
+		;
+	else if (_P == begin())
+		return (_Pairib(_Insert(_X, _Y, _V), true));
+	else
+		--_P;
+	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
+		return (_Pairib(_Insert(_X, _Y, _V), true));
+	return (_Pairib(_P, false));
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_004c6e6d_use( std::map< int, c_tListBox_Base_Colors, std::less<int>, std::allocator< c_tListBox_Base_Colors > > * tree, const std::map< int, c_tListBox_Base_Colors, std::less<int>, std::allocator< c_tListBox_Base_Colors > >::value_type & value )
+{
+	tree->insert( value );
 }
 
 // FUNCTION: STARFLEETOP 0x004c6f08

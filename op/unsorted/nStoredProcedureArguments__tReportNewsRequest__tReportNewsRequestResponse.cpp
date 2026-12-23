@@ -14,9 +14,16 @@ namespace nStoredProcedureArguments { class tReportNewsRequest : public nSwitch:
 		class tReportNewsRequestResponse : public nSwitch::tResponse
 		{
 		public:
+			tReportNewsRequestResponse();
 			tNewsStory field_10;
 		};
 	};
+}
+
+// FUNCTION: STARFLEETOP 0x0055cd05
+nStoredProcedureArguments::tReportNewsRequest::tReportNewsRequestResponse::tReportNewsRequestResponse()
+	: tResponse( 0 )
+{
 }
 
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.

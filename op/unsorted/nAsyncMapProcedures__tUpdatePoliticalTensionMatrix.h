@@ -18,6 +18,8 @@ namespace nStoredProcedureArguments
 	class tUpdatePoliticalTensionMatrixRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		class tUpdatePoliticalTensionMatrixResponse;
+
 		virtual ~tUpdatePoliticalTensionMatrixRequest();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;

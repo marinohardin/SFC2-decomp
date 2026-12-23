@@ -10,8 +10,15 @@
 namespace nStoredProcedureArguments { class tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDResponse : public nSwitch::tResponse
 	{
 	public:
+		tSetPreparedMissionsIDResponse();
 		nDatabase::tID field_10;
 	};
+}
+
+// FUNCTION: STARFLEETOP 0x00555d25
+nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDResponse::tSetPreparedMissionsIDResponse()
+	: tResponse( 0 )
+{
 }
 
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.

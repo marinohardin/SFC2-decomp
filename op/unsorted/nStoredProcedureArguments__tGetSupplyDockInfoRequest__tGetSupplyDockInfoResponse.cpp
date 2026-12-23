@@ -14,9 +14,16 @@ namespace nStoredProcedureArguments { class tGetSupplyDockInfoRequest : public n
 		class tGetSupplyDockInfoResponse : public nSwitch::tResponse
 		{
 		public:
+			tGetSupplyDockInfoResponse();
 			tSupplyDockInfo field_10;
 		};
 	};
+}
+
+// FUNCTION: STARFLEETOP 0x00558c9d
+nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse::tGetSupplyDockInfoResponse()
+	: tResponse( 0 )
+{
 }
 
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
