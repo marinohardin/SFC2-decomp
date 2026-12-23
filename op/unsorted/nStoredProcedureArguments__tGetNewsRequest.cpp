@@ -8,6 +8,11 @@
 #include "unsorted/nStoredProcedureArguments__tGetNewsRequest.h"
 #include "unsorted/nSwitch__tAddress.h"
 
+// FUNCTION: STARFLEETOP 0x0055c939
+nStoredProcedureArguments::tGetNewsRequest::tGetNewsRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0055c98c
 nStoredProcedureArguments::tGetNewsRequest::tGetNewsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& id )
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( id )

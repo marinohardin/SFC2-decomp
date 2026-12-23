@@ -27,6 +27,7 @@ namespace nStoredProcedureArguments { class tGetNewsRequest : public nSwitch::tR
 	public:
 		class tGetNewsResponse;
 
+		tGetNewsRequest();
 		// HYPOTHESIS: the reply address, a request kind (2 from the news flash) and the ID
 		// of the news item asked for.
 		tGetNewsRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2, const nDatabase::tID& id );

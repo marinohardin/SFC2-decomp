@@ -9,6 +9,11 @@
 
 #include "unsorted/nStoredProcedureArguments__tGetCharacterPrestigeRequest.h"
 
+// FUNCTION: STARFLEETOP 0x005532ec
+nStoredProcedureArguments::tGetCharacterPrestigeRequest::tGetCharacterPrestigeRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00553374
 nStoredProcedureArguments::tGetCharacterPrestigeRequest::tGetCharacterPrestigeRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& id )
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( id )

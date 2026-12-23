@@ -9,6 +9,11 @@
 
 #include "unsorted/nStoredProcedureArguments__tGetCharacterPositionRequest.h"
 
+// FUNCTION: STARFLEETOP 0x005531b8
+nStoredProcedureArguments::tGetCharacterPositionRequest::tGetCharacterPositionRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00553240
 nStoredProcedureArguments::tGetCharacterPositionRequest::tGetCharacterPositionRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& id )
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( id )

@@ -9,6 +9,11 @@
 
 #include "unsorted/nStoredProcedureArguments__tGetCharacterMedalsRequest.h"
 
+// FUNCTION: STARFLEETOP 0x00552d8c
+nStoredProcedureArguments::tGetCharacterMedalsRequest::tGetCharacterMedalsRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00552e14
 nStoredProcedureArguments::tGetCharacterMedalsRequest::tGetCharacterMedalsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& id )
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( id )

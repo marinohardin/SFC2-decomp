@@ -15,6 +15,7 @@
 namespace nStoredProcedureArguments { class tGetSupplyDockInfoRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		tGetSupplyDockInfoRequest();
 		// HYPOTHESIS: the parameter names, and the types, as
 		// tGetCharacterOpenBidShipIDsRequest takes them.
 		tGetSupplyDockInfoRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& id );
@@ -27,6 +28,11 @@ namespace nStoredProcedureArguments { class tGetSupplyDockInfoRequest : public n
 		nDatabase::tID field_18;
 	};
 
+}
+
+// FUNCTION: STARFLEETOP 0x00558dfd
+nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoRequest()
+{
 }
 
 // FUNCTION: STARFLEETOP 0x00558e50

@@ -13,6 +13,7 @@
 namespace nStoredProcedureArguments { class tGetCharacterRankRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		tGetCharacterRankRequest();
 		// HYPOTHESIS: the parameter names, and the types, as
 		// tGetCharacterOpenBidShipIDsRequest takes them.
 		tGetCharacterRankRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& id );

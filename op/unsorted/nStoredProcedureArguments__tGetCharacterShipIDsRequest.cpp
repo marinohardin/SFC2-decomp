@@ -9,6 +9,11 @@
 
 #include "unsorted/nStoredProcedureArguments__tGetCharacterShipIDsRequest.h"
 
+// FUNCTION: STARFLEETOP 0x005535ba
+nStoredProcedureArguments::tGetCharacterShipIDsRequest::tGetCharacterShipIDsRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00553642
 nStoredProcedureArguments::tGetCharacterShipIDsRequest::tGetCharacterShipIDsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& id )
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( id )

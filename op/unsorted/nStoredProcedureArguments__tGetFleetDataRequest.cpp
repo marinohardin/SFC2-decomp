@@ -8,6 +8,11 @@
 #include "unsorted/nStoredProcedureArguments__tGetFleetDataRequest.h"
 #include "unsorted/nSwitch__tAddress.h"
 
+// FUNCTION: STARFLEETOP 0x005546f7
+nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0055477f
 nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& id )
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( id )

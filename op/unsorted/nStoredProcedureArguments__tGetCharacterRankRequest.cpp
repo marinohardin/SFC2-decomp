@@ -9,6 +9,11 @@
 
 #include "unsorted/nStoredProcedureArguments__tGetCharacterRankRequest.h"
 
+// FUNCTION: STARFLEETOP 0x00553420
+nStoredProcedureArguments::tGetCharacterRankRequest::tGetCharacterRankRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005534a8
 nStoredProcedureArguments::tGetCharacterRankRequest::tGetCharacterRankRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& id )
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( id )
