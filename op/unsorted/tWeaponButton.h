@@ -12,9 +12,11 @@ class tWeaponButton : public tWeaponButtonBase
 {
 public:
 	tWeaponButton();
+	virtual void vfunction8( const tRect *area );
 	virtual void vfunction48( int arg );
 
-	char	field_1fc[0x204 - 0x1fc];
+	char	field_1fc[0x200 - 0x1fc];
+	c_tScrollBar_FieldA8 *field_200;	// an image 0x004d59df draws
 	// HYPOTHESIS: the type; 0x004d5cc7 reads a width, a height and an origin from it.
 	c_tObjBase_Field4C *field_204;
 };
