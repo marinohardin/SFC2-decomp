@@ -20,13 +20,13 @@ extern float g_00799ed0;
 extern float g_00795620;
 extern float g_0079561c;
 
-// HYPOTHESIS: the engine group; only the two slots 0x0044abb8 reads are declared.
-class tEngineGroupSystem : public tIndividualShipSystem
-{
-public:
-    virtual float vfunction85();
-    virtual float vfunction86();
-};
+// The class is in unsorted/tEngineGroupSystem.h; empty lines keep the line numbers.
+#include "unsorted/tEngineGroupSystem.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0044a16c
 void tShipSystemsExt::vfunction15( tNetMsg_kUpdateInternals* msg )
