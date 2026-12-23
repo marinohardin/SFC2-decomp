@@ -9,7 +9,28 @@
 class	tClockPart : public tPart
 {
 	public:
-		GenAbstractBinding( tClockPart );
+		// GenAbstractBinding( tClockPart ) written out: Test_tClockPart has its own address in the exe.
+		static tClockPart *Search_tClockPart( void )
+		{
+			static	tClockPart	*partCachePtr = (tClockPart*) NULL;
+			if (partCachePtr)	return	partCachePtr;
+			else
+			{
+				for( int idx = 0; idx<tPart::fStaticPartActivateCount; idx++)
+				{
+					tClockPart	*bindResult = dynamic_cast< tClockPart *>(tPart::fStaticPartActivateList[idx] );
+					if (bindResult)
+					{
+						tPart::mAddToPartCachePtrList( (tPart**)&partCachePtr );
+						partCachePtr = bindResult;
+						return bindResult;
+					}
+				}
+				throw	tPartBindingException();
+				return (kFalse);
+			}
+		};
+		static iTruth Test_tClockPart( void );
 
 		virtual				~tClockPart			( void );
 

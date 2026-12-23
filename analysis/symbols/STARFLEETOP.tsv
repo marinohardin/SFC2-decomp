@@ -16693,7 +16693,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0063fd10	function	tCoopThreadPart::mDoSleep	tCoopThreadPart	?mDoSleep@tCoopThreadPart@@UAEXNPAVtNativeThread@@@Z	claim		claim
 0x00640220	function	tCoopThreadPart::mDoDelThread	tCoopThreadPart	?mDoDelThread@tCoopThreadPart@@MAEXPAVtClientThread@@@Z	claim		claim
 0x006402e0	function	tCoopThreadPart::mDelThread	tCoopThreadPart	?mDelThread@tCoopThreadPart@@UAEXPAVtClientThread@@@Z	claim		claim
-0x00640580	function	tClockPart::Test_tClockPart	tClockPart	?Test_tClockPart@tClockPart@@SAEXZ	callers		sdk
+0x00640580	function	tClockPart::Test_tClockPart	tClockPart	?Test_tClockPart@tClockPart@@SAEXZ	claim		sdk
 0x00640640	function	tDebugPart::Test_tDebugPart	tDebugPart	?Test_tDebugPart@tDebugPart@@SAEXZ	callers		sdk
 0x00640700	function	DumpEventLog		?DumpEventLog@@YAXXZ	claim		claim
 0x006407b0	function	MyReleaseSemaphore		?MyReleaseSemaphore@@YAEPAX@Z	claim		claim
