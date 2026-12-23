@@ -1,6 +1,25 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tAIHellboreOfficer.cpp
-// Functions: 0x00512782 to 0x0051285f, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tAIWeaponOfficer.h"
+
+// HYPOTHESIS: the base follows from the constructor's call to 0x00513eac; the override is
+// tAIDisruptorOfficer's slot 12, at 0x0051285f here.
+class tAIHellboreOfficer : public tAIWeaponOfficer
+{
+public:
+	tAIHellboreOfficer(int aPowerParam, int aOfficerParam);
+	virtual void vfunction12(int *param_1, int param_2);
+};
+
+// FUNCTION: STARFLEETOP 0x00512782
+tAIHellboreOfficer::tAIHellboreOfficer(int aPowerParam, int aOfficerParam)
+	: tAIWeaponOfficer(aPowerParam, aOfficerParam, 0x15, 0x16)
+{
+	if (fNumEntries > 0)
+	{
+		float value1 = fEntries[0].fWeapon->vfunction143(-1, 0);
+		float value2 = fEntries[0].fWeapon->vfunction142(-1, 0);
+		field_0x128[0] = tObject_00513d44(0, value1, value2, 0xff, 0);
+		value1 = fEntries[0].fWeapon->vfunction143(-1, 1);
+		value2 = fEntries[0].fWeapon->vfunction142(-1, 1);
+		field_0x128[1] = tObject_00513d44(1, value1, value2, 0, 1);
+	}
+}

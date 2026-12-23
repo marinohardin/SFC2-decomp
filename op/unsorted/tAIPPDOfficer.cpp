@@ -5,8 +5,27 @@
 class tAIPPDOfficer : public tAIWeaponOfficer
 {
 public:
+	tAIPPDOfficer(int aPowerParam, int aOfficerParam);
 	virtual void vfunction12(int *param_1, int param_2);
 };
+
+// FUNCTION: STARFLEETOP 0x00513a0b
+tAIPPDOfficer::tAIPPDOfficer(int aPowerParam, int aOfficerParam)
+	: tAIWeaponOfficer(aPowerParam, aOfficerParam, 0x1d)
+{
+	if (fNumEntries != 0)
+	{
+		float value1 = fEntries[0].fWeapon->vfunction143(-1, 0);
+		float value2 = fEntries[0].fWeapon->vfunction142(-1, 0);
+		field_0x128[0] = tObject_00513d44(0, value1, value2, 2, 0);
+		value1 = fEntries[0].fWeapon->vfunction143(-1, 1);
+		value2 = fEntries[0].fWeapon->vfunction142(-1, 1);
+		field_0x128[1] = tObject_00513d44(1, value1, value2, 0, 1);
+		value1 = fEntries[0].fWeapon->vfunction143(-1, 2);
+		value2 = fEntries[0].fWeapon->vfunction142(-1, 2);
+		field_0x128[2] = tObject_00513d44(2, value1, value2, 0xff, 0);
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00513b2c
 void tAIPPDOfficer::vfunction12(int *param_1, int param_2)

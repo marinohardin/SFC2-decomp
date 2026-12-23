@@ -1,3 +1,5 @@
+#include "unsorted/tAIWeaponOfficer.h"
+
 // HYPOTHESIS: the owning class is unknown; the object arrives in ecx.
 struct fn_00513d1b_Layout {
     float m00;
@@ -18,36 +20,23 @@ void fn_00513d1b_Layout::fn_00513d1b()
     }
 }
 
-struct fn_00513d44_Layout {
-    char m00;
-    char m01;
-    float m04;
-    float m08;
-    unsigned char m0c;
-    fn_00513d44_Layout* fn_00513d44();
-    fn_00513d44_Layout* fn_00513d5c(char a, float b, float c, unsigned char d, char e);
-};
-
-// HYPOTHESIS: owning class unknown; the object arrives in ecx and is returned.
 // FUNCTION: STARFLEETOP 0x00513d44
-fn_00513d44_Layout* fn_00513d44_Layout::fn_00513d44()
+tObject_00513d44::tObject_00513d44()
 {
-    m00 = 0;
-    m01 = 0;
-    m04 = 0.0f;
-    m0c = 0xff;
-    m08 = 0.0f;
-    return this;
+	field_0x0 = 0;
+	field_0x1 = 0;
+	field_0x4 = 0.0f;
+	field_0xc = 0xff;
+	field_0x8 = 0.0f;
 }
 
-// HYPOTHESIS: same layout as 0x00513d44; parameter types guessed from the stores.
+// HYPOTHESIS: parameter types guessed from the stores.
 // FUNCTION: STARFLEETOP 0x00513d5c
-fn_00513d44_Layout* fn_00513d44_Layout::fn_00513d5c(char a, float b, float c, unsigned char d, char e)
+tObject_00513d44::tObject_00513d44(char param_1, float param_2, float param_3, int8u param_4, char param_5)
 {
-    m00 = e;
-    m01 = a;
-    m04 = b;
-    m08 = c;
-    m0c = d;
-    return this;
+	field_0x0 = param_5;
+	field_0x1 = param_1;
+	field_0x4 = param_2;
+	field_0x8 = param_3;
+	field_0xc = param_4;
 }

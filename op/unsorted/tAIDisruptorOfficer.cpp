@@ -5,6 +5,21 @@
 // before it, which a literal does not wait for. The name is its address.
 const float g_007af60c = 80.0f;
 
+// FUNCTION: STARFLEETOP 0x005112d7
+tAIDisruptorOfficer::tAIDisruptorOfficer(int aPowerParam, int aOfficerParam)
+	: tAIWeaponOfficer(aPowerParam, aOfficerParam, 0x17, 0x1c)
+{
+	if (fNumEntries > 0)
+	{
+		float value1 = fEntries[0].fWeapon->vfunction143(-1, 0);
+		float value2 = fEntries[0].fWeapon->vfunction142(-1, 0);
+		field_0x128[0] = tObject_00513d44(0, value1, value2, 0xff, 0);
+		value1 = fEntries[0].fWeapon->vfunction143(-1, 1);
+		value2 = fEntries[0].fWeapon->vfunction142(-1, 1);
+		field_0x128[1] = tObject_00513d44(1, value1, value2, 0, 1);
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005113c3
 void tAIDisruptorOfficer::vfunction12(int *param_1, int param_2)
 {
