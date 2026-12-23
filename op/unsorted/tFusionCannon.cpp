@@ -132,6 +132,57 @@ float tFusionCannon::vfunction118(unsigned char param_1)
 	return 0.0f;
 }
 
+// HYPOTHESIS: the member of the 0x148 object that 0x004d6fd4 is, declared as its unit
+// defines it.
+void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
+
+// HYPOTHESIS: declared as the symbol table has 0x0050bfaa. The original loads the 0x148 object
+// into ecx for it.
+void fn_0050bfaa(void);
+
+// HYPOTHESIS: the tables handed to fn_004d6f22 with their entry counts.
+extern unsigned char g_00856534[];
+extern unsigned char g_007a72c0[];
+extern unsigned char g_007a72c4[];
+
+// FUNCTION: STARFLEETOP 0x004de604
+void tFusionCannon::vfunction148()
+{
+	// MATCH-ONLY: the cast; 0x0050bfaa is claimed as a free function.
+	((void (__fastcall*)(fn_004e2895_field148_type*))fn_0050bfaa)(&field_148);
+	// MATCH-ONLY: the cast; 0x004d6fd4 is claimed as a __fastcall free function.
+	fn_004d6fd4((fn_004d77ec_type*)&field_148);
+
+	if (fWeaponType == 0x13)
+	{
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			field_148.fn_004d6f22(g_00856534, 6);
+			break;
+		case 1:
+			field_148.fn_004d6f22(g_00856534, 3);
+			field_148.fn_004d6f22(g_007a72c0, 1);
+			break;
+		case 7:
+			field_148.fn_004d6f22(g_00856534, 3);
+			field_148.fn_004d6f22(g_007a72c4, 1);
+			break;
+		}
+	}
+	else
+	{
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+		case 1:
+		case 7:
+			field_148.fn_004d6f22(g_00856534, 3);
+			break;
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004de8ed
 float tFusionCannon::vfunction142(char param_1, unsigned char param_2)
 {
