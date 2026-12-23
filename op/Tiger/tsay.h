@@ -21,7 +21,28 @@ public:
 	tDebugPart()			{	fTheDebugPart = this;	}
 	virtual	~tDebugPart()	{	};
 
-	GenAbstractBinding( tDebugPart );
+	// GenAbstractBinding( tDebugPart ) written out: Test_tDebugPart has its own address in the exe.
+	static tDebugPart *Search_tDebugPart( void )
+	{
+		static	tDebugPart	*partCachePtr = (tDebugPart*) NULL;
+		if (partCachePtr)	return	partCachePtr;
+		else
+		{
+			for( int idx = 0; idx<tPart::fStaticPartActivateCount; idx++)
+			{
+				tDebugPart	*bindResult = dynamic_cast< tDebugPart *>(tPart::fStaticPartActivateList[idx] );
+				if (bindResult)
+				{
+					tPart::mAddToPartCachePtrList( (tPart**)&partCachePtr );
+					partCachePtr = bindResult;
+					return bindResult;
+				}
+			}
+			throw	tPartBindingException();
+			return (kFalse);
+		}
+	};
+	static iTruth Test_tDebugPart( void );
 
 	enum
 	{

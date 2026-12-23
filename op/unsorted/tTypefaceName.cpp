@@ -1,6 +1,20 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tTypefaceName.cpp
-// Functions: 0x00670270 to 0x00670270, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+//	tTypefaceName.cpp: tTypefaceName, a typeface number and its name.
+
+#include "Tiger/tstring.h"
+
+// HYPOTHESIS: the layout is read from the constructor, which builds only a tString at +0x04;
+// the member names are offsets. The 56-entry table that tFontMgr::mGetTypefacebyName scans
+// (Tiger/tFontmgr.cpp) has the same shape and is probably an array of this class.
+class tTypefaceName
+{
+	public:
+		tTypefaceName();
+
+		long	field_0;
+		tString	field_4;
+};
+
+// FUNCTION: STARFLEETOP 0x00670270
+tTypefaceName::tTypefaceName()
+{
+}
