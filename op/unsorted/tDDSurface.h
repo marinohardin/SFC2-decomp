@@ -5,8 +5,8 @@
 #include "dmp3d/dx6/ddraw6.h"
 
 #include "unsorted/tGLPixFmt.h"
+#include "unsorted/tGLSurface.h"
 
-class tGLSurface;
 struct tGLRectI;
 struct tGLRgbQuad;
 
@@ -15,14 +15,14 @@ struct tGLRgbQuad;
 class tDDPixFmt : public tGLPixFmt
 {
 public:
+    tDDPixFmt() : tGLPixFmt((ePixFmtID)0) {}
     virtual unsigned char mSetFormat(const DDPIXELFORMAT& format);
 };
 
 // The name is the RTTI's. HYPOTHESIS: a wrapper around one DirectDraw surface; 0x74 bytes
 // (tDDSurfMgr::mInitBuffers allocates that much). The constructor (0x006a6de0) and destructor
-// (0x006a6eb0) store tGLSurface's vtable 0x007b91c0, so the class derives from it. The base is not
-// declared here because no header has tGLSurface yet.
-class tDDSurface
+// (0x006a6eb0) store tGLSurface's vtable 0x007b91c0, so the class derives from it.
+class tDDSurface : public tGLSurface
 {
 public:
     tDDSurface();
@@ -30,8 +30,7 @@ public:
     void fn_006a7760(LPDIRECTDRAWSURFACE surface, DDSURFACEDESC2* desc, int a3);
 
     // Slots 0 through 20 of 0x007b929c. Signatures from dmp3D_MSVCR.lib. Slot 17 is tGLSurface's own
-    // mRGBToNative and only holds its place until the base is declared. The last three call
-    // tGLSurface's own as a fallback.
+    // mRGBToNative, inherited. The last three call tGLSurface's own as a fallback.
     virtual ~tDDSurface();
     virtual int mAddRef();
     virtual int mRelease();
@@ -49,7 +48,6 @@ public:
     virtual const tGLRgbQuad* mGetPalette();
     virtual unsigned char mSetPaletteEntries(unsigned long start, unsigned long count, const tGLRgbQuad* entries);
     virtual unsigned char mGetPaletteEntries(unsigned long start, unsigned long count, tGLRgbQuad* entries);
-    virtual unsigned long mRGBToNative(const tGLRgbQuad& color);    // +0x44 0x006a12a0
     virtual unsigned char mFillRect(unsigned int color, const tGLRectI* rect);    // +0x48 0x006a7200
     virtual unsigned char mCopyBits(const tGLRectI& rect, tGLSurface* source, int x, int y);    // +0x4c 0x006a7370
     virtual unsigned char mBltTrans(const tGLRectI& rect, tGLSurface* source, int x, int y, unsigned int key);    // +0x50 0x006a7530

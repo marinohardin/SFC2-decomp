@@ -109,16 +109,43 @@ public:
 	tD3DBatch	field_1f4c;    // mSetPolygonMode flushes it first
 	tD3DViewSurfMgr	field_3c10;    // the destructor (0x0069f2a0) destroys it (vtable 0x007b8ee4)
 	unsigned char	field_3c28;    // mDone (0x0069e270) clears it
-	char		field_3c29[0x3c34 - 0x3c29];
+	int			field_3c2c;
+	int			field_3c30;
 	unsigned int	field_3c34;    // the polygon mode mSetPolygonMode returns and sets
-	char		field_3c38[0x3cdc - 0x3c38];
-	unsigned long	flags;    // bit 7 asks for alpha in palettes (0x006a8930)
-	char		field_3ce0[0x3f60 - 0x3ce0];
+	unsigned long	field_3c38;
+	unsigned int	field_3c3c;
+	unsigned char	field_3c40;
+	unsigned char	field_3c41;
+	unsigned char	field_3c42;
+	long		field_3c44[4];    // a RECT, emptied with SetRect
+	int			field_3c54;
+	// HYPOTHESIS: three D3DDEVICEDESC (0xfc bytes each); +0x84 of the first is then
+	// dpcTriCaps.dwTextureCaps.
+	union
+	{
+		char	field_3c58[0xfc];
+		struct
+		{
+			char			field_3c58_pad[0x84];
+			unsigned long	flags;    // bit 7 asks for alpha in palettes (0x006a8930)
+		};
+	};
+	char		field_3d54[0xfc];
+	char		field_3e50[0xfc];
+	int			field_3f4c;
+	int			field_3f50;
+	unsigned char	field_3f54;
+	int			field_3f58;
+	int			field_3f5c;
 	tTexSlot	*slots[0x1000];    // the texture slots, indexed from 1 (0x006a8930)
 	tTexNode	*formats;    // the texture formats, a list (0x006a8930)
 	tD3DViewMgr_Dev	*field_7f64;    // mSetPolygonMode sets render state 8 through it
-	// HYPOTHESIS: the rest up to the allocated size; no use is placed yet.
-	char		field_7f68[0x8010 - 0x7f68];
+	// HYPOTHESIS: the rest up to the allocated size; only mResetDataMembers' stores are placed.
+	char		field_7f68[0x8004 - 0x7f68];
+	int			field_8004;
+	unsigned char	field_8008;
+	unsigned char	field_8009;
+	int			field_800c;
 };
 
 typedef char tD3DViewMgr_size_is_0x8010[ sizeof( tD3DViewMgr ) == 0x8010 ? 1 : -1 ];

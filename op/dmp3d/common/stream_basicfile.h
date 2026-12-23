@@ -28,6 +28,11 @@ public:
 	virtual unsigned char	mPut( const void *buffer, unsigned long size ) = 0;
 
 	unsigned char	mByteInput( void *buffer, unsigned long size );
+#ifdef STREAM_BASE_WRITER
+	// MATCH-ONLY: only the unit that defines it sees this declaration; seen by texBmp.cpp it
+	// swaps two loads in the exact 0x006a5f50.
+	unsigned char	mByteOutput( const void *buffer, unsigned long size );
+#endif
 };
 
 // HYPOTHESIS: layout and members inferred from the error strings only.

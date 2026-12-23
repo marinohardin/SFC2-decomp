@@ -1,6 +1,29 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_006A8000.cpp
-// Functions: 0x006a85f0 to 0x006a8860, 5 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+//	fn_006A8000.cpp: texture members of tD3DViewMgr (original file unknown).
+
+#include "dmp3d/d3d/tD3DViewMgr.h"
+#include "unsorted/tD3DTexInfo.h"
+#include "unsorted/tGLPixFmt.h"
+
+// FUNCTION: STARFLEETOP 0x006a87a0
+void tD3DViewMgr::mDoneTextures()
+{
+	for ( int i = 0; i < 0x1000; i++ )
+	{
+		tD3DTexInfo *info = (tD3DTexInfo *)slots[i];
+		if ( info )
+		{
+			info->mDone();
+			delete (tD3DTexInfo *)slots[i];
+			slots[i] = 0;
+		}
+	}
+
+	// HYPOTHESIS: the nodes of the format list are tGLPixFmt (the virtual destructor) with the
+	// next node at +0x5c. tTexNode is declared only in dmp3d/d3d/d3dViewMgr_Tex.cpp.
+	while ( formats )
+	{
+		tTexNode *next = *(tTexNode **)( (char *)formats + 0x5c );
+		delete (tGLPixFmt *)formats;
+		formats = next;
+	}
+}
