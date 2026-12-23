@@ -65,6 +65,59 @@ void tIndividualShipSystemList::fn_00453e85(tIndividualShipSystem* pSystem, floa
     }
 }
 
+// Slot 29: it takes three arguments (ret 0xc), where slot 30 takes a fourth. The analysis name,
+// vfunction30, counts from one.
+// HYPOTHESIS: the local names; each system is offered the amount, plus the reserve at param_2
+// when it needs more, and returns what it left.
+// FUNCTION: STARFLEETOP 0x00453f8a
+float tIndividualShipSystemList::vfunction29( float param_1, float* param_2, float param_3 )
+{
+    (&m410)->vfunction3(0.0f);
+    tMinMaxFloat* value = &m4ec;
+    field_458 = 0.0f;
+    value->vfunction3(0.0f);
+    (&m45c)->vfunction3(0.0f);
+    (&m4a4)->vfunction3(0.0f);
+    (&m434)->vfunction3(0.0f);
+    (&m510)->vfunction3(0.0f);
+    (&m480)->vfunction3(0.0f);
+    (&m4c8)->vfunction3(0.0f);
+    for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)mGetNextListMember(pSystem)) {
+        if (!pSystem->vfunction15() && pSystem->vfunction10()) {
+            float needed = pSystem->vfunction72();
+            fn_00453dc4(pSystem, needed);
+            bool useReserve;
+            float left;
+            if (needed > param_1) {
+                useReserve = true;
+                left = pSystem->vfunction76(param_1 + *param_2, param_3);
+            }
+            else {
+                left = pSystem->vfunction76(param_1, param_3);
+                useReserve = false;
+            }
+            if (needed != 0.0f) {
+                float used;
+                if (useReserve) {
+                    float total = param_1 + *param_2;
+                    total -= left;
+                    used = total;
+                }
+                else
+                    used = param_1 - left;
+                if (used > param_1) {
+                    *param_2 -= used - param_1;
+                    param_1 = 0.0f;
+                }
+                else
+                    param_1 -= used;
+                fn_00453e85(pSystem, used, false);
+            }
+        }
+    }
+    return param_1;
+}
+
 // FUNCTION: STARFLEETOP 0x00454291
 float tIndividualShipSystemList::vfunction32(int param_1)
 {

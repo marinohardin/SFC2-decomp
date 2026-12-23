@@ -2982,7 +2982,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00453cb7	function	fn_00453cb7		?fn_00453cb7@tIndividualShipSystemList@@QAEXXZ	add		none
 0x00453dc4	function	fn_00453dc4	tIndividualShipSystemList	?fn_00453dc4@tIndividualShipSystemList@@QAEXPAVtIndividualShipSystem@@M@Z	claim		none
 0x00453e85	function	fn_00453e85		?fn_00453e85@tIndividualShipSystemList@@QAEXPAVtIndividualShipSystem@@M_N@Z	claim		none
-0x00453f8a	function	fn_00453f8a	tIndividualShipSystemList				vtable
+0x00453f8a	function	fn_00453f8a	tIndividualShipSystemList	?vfunction29@tIndividualShipSystemList@@UAEMMPAMM@Z	claim		vtable
 0x0045413e	function	fn_0045413e	tIndividualShipSystemList				vtable
 0x00454291	function	fn_00454291	tIndividualShipSystemList	?vfunction32@tIndividualShipSystemList@@UAEMH@Z	claim		none
 0x004542c4	function	fn_004542c4	tIndividualShipSystemList				vtable
