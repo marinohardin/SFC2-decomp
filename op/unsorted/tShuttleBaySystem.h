@@ -1,9 +1,10 @@
 //	tShuttleBaySystem.h: tShuttleBaySystem, the ship's shuttle bay.
-// Evidence:  class (functions 0x0044e554 to 0x0044f16f; original file unknown)
+// Evidence:  class (functions 0x0044e236 to 0x0044f16f; original file unknown)
 
 #ifndef tShuttleBaySystem_h
 #define tShuttleBaySystem_h 1
 
+#include "unsorted/tBatterySystem.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tValueBase.h"
 #include <string>
@@ -52,6 +53,8 @@ public:
 class tShuttleBaySystem : public tRepairableShipSystem
 {
 public:
+    // HYPOTHESIS: four parameters (ret 0x10), as tBatterySystem's; the fourth is unused here.
+    tShuttleBaySystem(int param_1, int param_2, fn_004364b6_param3* param_3, int param_4);
     virtual ~tShuttleBaySystem();
     // vftable slot 16; adds four products of member pairs to the base's value.
     virtual int vfunction17();
@@ -229,7 +232,9 @@ public:
     tMinMaxFloat field_3dc;
     tMinMaxFloat field_400;
     tMinMaxFloat field_424;
-    char pad448[0x4cc - 0x448];
+    char pad448[0x4c8 - 0x448];
+    // HYPOTHESIS: an index or ID; the constructor sets it to -1.
+    int field_4c8;
     // HYPOTHESIS: passed with an index to slots 119 and 120 by 0x0044ea7e.
     int field_4cc;
     char pad4d0[0x4d4 - 0x4d0];
