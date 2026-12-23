@@ -18630,12 +18630,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a2a00	function	tSysMemSurf::tSysMemSurf	tSysMemSurf	??0tSysMemSurf@@QAE@XZ	claim		claim
 0x006a2a70	function	tGLSurface::~tGLSurface	tGLSurface				sdk
 0x006a2a80	function	tGLSurface::scalar_deleting_destructor	tGLSurface				sdk
-0x006a2aa0	function	tSysMemSurf::scalar_deleting_destructor	tSysMemSurf				sdk
+0x006a2aa0	function	tSysMemSurf::scalar_deleting_destructor	tSysMemSurf	??_GtSysMemSurf@@UAEPAXI@Z	claim		sdk
 0x006a2ac0	function	tSysMemSurf::mLock	tSysMemSurf	?mLock@tSysMemSurf@@UAEEXZ	claim		claim
 0x006a2ae0	function	fn_006a2ae0	tSysMemSurf				vtable
 0x006a2b00	function	fn_006a2b00	tSysMemSurf				vtable
 0x006a2b20	function	tSysMemSurf::mSetSurfaceDesc	tSysMemSurf	?mSetSurfaceDesc@tSysMemSurf@@UAEEABVtGLPixFmt@@IIJPAXPBUtGLRgbQuad@@I@Z	claim		claim
-0x006a2c90	function	tSysMemSurf::~tSysMemSurf	tSysMemSurf	??1tSysMemSurf@@UAE@XZ	add		sdk
+0x006a2c90	function	tSysMemSurf::~tSysMemSurf	tSysMemSurf	??1tSysMemSurf@@UAE@XZ	claim		claim
 0x006a2cf0	function	tSysMemSurf::mGetPalette	tSysMemSurf				sdk
 0x006a2d00	function	tSysMemSurf::mSetPaletteEntries	tSysMemSurf	?mSetPaletteEntries@tSysMemSurf@@UAEEKKPBUtGLRgbQuad@@@Z	claim		claim
 0x006a2d50	function	tSysMemSurf::mGetPaletteEntries	tSysMemSurf	?mGetPaletteEntries@tSysMemSurf@@UAEEKKPAUtGLRgbQuad@@@Z	claim		claim
@@ -18761,7 +18761,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a9ba0	function	tView3DExt::mGetLightDescription	tView3DExt	?mGetLightDescription@tView3DExt@@UBEXKAAVtGLLightDesc@@@Z	claim		claim
 0x006a9c20	function	tView3DExt::mEnableLighting	tView3DExt	?mEnableLighting@tView3DExt@@UAEEE@Z	claim		claim
 0x006a9c40	function	tView3DExt::mEnableLight	tView3DExt	?mEnableLight@tView3DExt@@UAEEKE@Z	claim		claim
-0x006a9c60	function	tView3DExt::tView3DExt	tView3DExt				rtti
+0x006a9c60	function	tView3DExt::tView3DExt	tView3DExt	??0tView3DExt@@QAE@XZ	callers		rtti
 0x006a9e50	function	tView3D::~tView3D	tView3D				rtti
 0x006a9e60	function	tView3D::scalar_deleting_destructor	tView3D				sdk
 0x006a9e80	function	tView3DExt::scalar_deleting_destructor	tView3DExt	??_GtView3DExt@@UAEPAXI@Z	claim		sdk
@@ -18865,7 +18865,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b2010	function	tTexInfo::mSetPaletteEntries	tTexInfo	?mSetPaletteEntries@tTexInfo@@UAEEKKPBUtGLRgbQuad@@@Z	claim		claim
 0x006b20c0	function	tTexInfo::mSetSurfaceDesc	tTexInfo				sdk
 0x006b20d0	function	tTexInfo::mSetProperties	tTexInfo	?mSetProperties@tTexInfo@@IAEEHHPBUtGLRgbQuad@@@Z	claim		claim
-0x006b2230	function	tSWView3D::mEnumTextureFormats	tSWView3D	?mEnumTextureFormats@tSWView3D@@UAEEP6AEABVtGLPixFmt@@PAX@Z1@Z	add		sdk
+0x006b2230	function	tSWView3D::mEnumTextureFormats	tSWView3D	?mEnumTextureFormats@tSWView3D@@UAEEP6AEABVtGLPixFmt@@PAX@Z1@Z	claim		claim
 0x006b2280	function	tSWView3D::mCreateTexture	tSWView3D				sdk
 0x006b23c0	function	tSWView3D::mLoadTexture	tSWView3D	?mLoadTexture@tSWView3D@@UAEEHAAVtGLSurface@@EK@Z	claim		claim
 0x006b2500	function	tSWView3D::mGetTexture	tSWView3D				sdk

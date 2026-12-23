@@ -436,8 +436,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x006990a0	FUN_006990a0	unsorted/tBucket.cpp	structural	87.100	14	0	
 0x006993b0	FUN_006993b0	unsorted/tBucket.cpp	reference-only	99.902	1	1	
 0x0069d3f0	FUN_0069d3f0	unsorted/fn_0069D000.cpp	structural	32.960	670	0	
-0x0069f3b0	tSWView3D::tSWView3D	unsorted/tSWView3D.cpp	structural	7.655	171	0	
-0x0069f4b0	tSWView3D::~tSWView3D	unsorted/tSWView3D.cpp	structural	99.952	1	0	
 0x0069fb90	tSWView3D::vfunction29	unsorted/tSWView3D.cpp	structural	69.972	83	0	
 0x006a13c0	tGLSurface::vfunction19	unsorted/tGLSurface.cpp	registers	99.972	2	0	
 0x006a8930	FUN_006a8930	dmp3d/d3d/d3dViewMgr_Tex.cpp	structural	99.777	63	0	

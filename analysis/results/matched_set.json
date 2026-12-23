@@ -88421,10 +88421,10 @@
    "name": "tSWView3D::tSWView3D",
    "symbol": "??0tSWView3D@@QAE@XZ",
    "unit": "unsorted/tSWView3D.cpp",
-   "size": 189,
-   "score": 7.655,
-   "exact": false,
-   "recorded": "2026-11-27"
+   "size": 192,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x0069f480": {
    "name": "tSWView3D::vfunction86",
@@ -88449,9 +88449,9 @@
    "symbol": "??1tSWView3D@@UAE@XZ",
    "unit": "unsorted/tSWView3D.cpp",
    "size": 96,
-   "score": 99.952,
-   "exact": false,
-   "recorded": "2026-11-27"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x0069f510": {
    "name": "tSWView3D::vfunction2",
@@ -89020,6 +89020,15 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x006a2aa0": {
+   "name": "tSysMemSurf::scalar_deleting_destructor",
+   "symbol": "??_GtSysMemSurf@@UAEPAXI@Z",
+   "unit": "unsorted/tSysMemSurf.cpp",
+   "size": 32,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x006a2ac0": {
    "name": "tSysMemSurf::vfunction8",
    "symbol": "?mLock@tSysMemSurf@@UAEEXZ",
@@ -89034,6 +89043,15 @@
    "symbol": "?mSetSurfaceDesc@tSysMemSurf@@UAEEABVtGLPixFmt@@IIJPAXPBUtGLRgbQuad@@I@Z",
    "unit": "unsorted/tSysMemSurf.cpp",
    "size": 368,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006a2c90": {
+   "name": "tSysMemSurf::~tSysMemSurf",
+   "symbol": "??1tSysMemSurf@@UAE@XZ",
+   "unit": "unsorted/tSysMemSurf.cpp",
+   "size": 96,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-23"
@@ -90609,6 +90627,15 @@
    "symbol": "?mSetProperties@tTexInfo@@IAEEHHPBUtGLRgbQuad@@@Z",
    "unit": "unsorted/tTexInfo.cpp",
    "size": 352,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006b2230": {
+   "name": "tSWView3D::vfunction82",
+   "symbol": "?mEnumTextureFormats@tSWView3D@@UAEEP6AEABVtGLPixFmt@@PAX@Z1@Z",
+   "unit": "unsorted/tSWView3D.cpp",
+   "size": 80,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-23"
