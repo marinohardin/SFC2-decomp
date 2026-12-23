@@ -3,6 +3,7 @@
 
 #include "Tiger/tclock.h"
 #include "unsorted/fn_00c7c120_Object.h"
+#include "unsorted/tGLPixFmt.h"
 #include "unsorted/tSFCTexMgr.h"
 #include "unsorted/tTexMgrBmp.h"
 
@@ -159,4 +160,80 @@ double tFrameTimer::mGetTick()
     field_10 = now;
     field_18 += elapsed;
     return field_18;
+}
+
+inline void tGLPixFmt::tComponent::mSetMask( unsigned long mask )
+{
+	if ( mask != 0 )
+	{
+		field_0000 = mask;
+		field_0008 = 0;
+		while ( ( mask & 1 ) == 0 )
+		{
+			mask >>= 1;
+			field_0008++;
+		}
+		int bits = 0;
+		while ( mask & 1 )
+		{
+			mask >>= 1;
+			bits++;
+		}
+		field_0004 = 8 - bits;
+	}
+	else
+	{
+		field_0000 = 0;
+		field_0004 = 8;
+		field_0008 = 0;
+	}
+}
+
+// HYPOTHESIS: the type and member names are descriptive.
+struct tPixFmtEntry
+{
+	tGLPixFmt::ePixFmtID id;
+	unsigned long bpp;
+	unsigned long r;
+	unsigned long g;
+	unsigned long b;
+	unsigned long a;
+};
+
+extern tPixFmtEntry g_00884758[8];
+
+inline tGLPixFmt::ePixFmtID tGLPixFmt::mDeterminePixFmtID( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 )
+{
+	if ( param_2 == 0 || param_3 == 0 || param_4 == 0 || param_1 == 0 )
+		return (ePixFmtID)( param_1 == 8 );
+
+	for ( int i = 0; i < 8; i++ )
+	{
+		const tPixFmtEntry& entry = g_00884758[i];
+		if ( param_1 == entry.bpp && entry.r == param_2 && entry.g == param_3 && entry.b == param_4 && entry.a == param_5 )
+			return entry.id;
+	}
+	return (ePixFmtID)10;
+}
+
+// FUNCTION: STARFLEETOP 0x006a0f90
+unsigned char tGLPixFmt::mSetFormatRGB( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 )
+{
+	field_0034 = mDeterminePixFmtID( param_1, param_2, param_3, param_4, param_5 );
+	if ( field_0034 != 0 )
+	{
+		field_0038 = param_1;
+		field_0004.mSetMask( param_2 );
+		field_0010.mSetMask( param_3 );
+		field_001c.mSetMask( param_4 );
+		field_0028.mSetMask( param_5 );
+		return 1;
+	}
+
+	field_0038 = 0;
+	field_0004.mSetMask( 0 );
+	field_0010.mSetMask( 0 );
+	field_001c.mSetMask( 0 );
+	field_0028.mSetMask( 0 );
+	return 0;
 }
