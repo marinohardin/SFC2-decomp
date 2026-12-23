@@ -18862,16 +18862,16 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006adf80	function	tSWView3D::mDrawTriangle	tSWView3D				sdk
 0x006aedb0	function	fn_006aedb0					none
 0x006aee70	function	fn_006aee70					none
-0x006af060	function	fn_006af060					none
-0x006af240	function	fn_006af240					none
-0x006af3d0	function	fn_006af3d0					none
-0x006af580	function	fn_006af580					none
-0x006af720	function	fn_006af720					none
-0x006af870	function	fn_006af870					none
-0x006afa80	function	fn_006afa80					none
-0x006afc80	function	fn_006afc80					none
-0x006afe20	function	fn_006afe20					none
-0x006afff0	function	fn_006afff0					none
+0x006af060	function	fn_006af060		?Gouraud_Tex_ZTest@@YAXHPAG0JJJJ@Z	add		none
+0x006af240	function	fn_006af240		?Gouraud_Tex@@YAXHPAGJJJ@Z	add		none
+0x006af3d0	function	fn_006af3d0		?Flat_Tex_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	add		none
+0x006af580	function	fn_006af580		?Flat_Tex_ZTest@@YAXHPAG0JJJJ@Z	add		none
+0x006af720	function	fn_006af720		?Flat_Tex@@YAXHPAGJJJ@Z	add		none
+0x006af870	function	fn_006af870		?Gouraud_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	add		none
+0x006afa80	function	fn_006afa80		?Gouraud_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z	add		none
+0x006afc80	function	fn_006afc80		?Gouraud_Tex_ColorKey@@YAXHPAGJJJ@Z	add		none
+0x006afe20	function	fn_006afe20		?Flat_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	add		none
+0x006afff0	function	fn_006afff0		?Flat_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z	add		none
 0x006b01c0	function	fn_006b01c0					none
 0x006b0320	function	fn_006b0320					none
 0x006b0570	function	fn_006b0570					none
