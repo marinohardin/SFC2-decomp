@@ -220,3 +220,4 @@ address	base symbol	new symbol
 0x0040b5e6	?vfunction17@tSfcApp3d@@QAE_NHHHH@Z	?vfunction17@tSfcApp3d@@UAE_NHHHH@Z
 0x0069e490	?fn_0069e490@tD3DViewMgr_State@@QAEHH@Z	?mSetPolygonMode@tD3DViewMgr@@UAEII@Z
 0x0069e670	?fn_0069e670@tD3DViewMgr_State@@QAEDXZ	?mIsBlendEnabled@tD3DViewMgr@@UAEEXZ
+0x006b3e10	?fn_006b3e10@tDDSurfMgr@@QAE_NXZ	?mInitInterfaces@tDDSurfMgr@@IAEEXZ
