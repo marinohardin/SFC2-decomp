@@ -1,14 +1,14 @@
 // tImpulseEngine's constructor; original file unknown.
 
-#include "unsorted/tImpulseEngine.h"
+#include "unsorted/tEngineGroupSystem.h"
 
 // FUNCTION: STARFLEETOP 0x00439207
 // HYPOTHESIS: param_3 points at two ints (+4, +8) the system's levels are counted from, as in
 // tDamageControlSystem's constructor.
-tImpulseEngine::tImpulseEngine(int param_1, int param_2, int* param_3, int param_4)
+tImpulseEngine::tImpulseEngine(fn_owner_type* param_1, tIndividualShipSystem* param_2, int* param_3, int param_4)
 {
-    field_28 = param_2;
-    field_2c = (fn_owner_type*)param_1;
+    field_28 = (int)param_2;
+    field_2c = param_1;
     field_0c = 0x4c;
     // HYPOTHESIS: dispatched through the vftable in the original, as in
     // tDamageControlSystem's constructor.
