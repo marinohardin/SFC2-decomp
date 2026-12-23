@@ -9,6 +9,7 @@
 
 struct _DDCAPS_DX7;
 struct _D3DDeviceDesc;
+struct HMONITOR__;    // <windows.h> has HMONITOR only when WINVER asks for a later Windows
 
 // One driver, 0x36c bytes, zeroed and filled by the enumeration callback (0x006b79f0). The
 // devices and modes have no name in the evidence, so their pointers are char *. A device is
@@ -24,7 +25,7 @@ struct D3DEnum_DriverInfo
 	char				field_0x03c[40];    // the name
 	unsigned long		field_0x064[0x5f];    // the driver's caps: 0x17c, their size, is stored first
 	unsigned long		field_0x1e0[0x5f];    // the emulation layer's caps, likewise
-	HMONITOR			field_0x35c;    // HYPOTHESIS: the callback's last argument
+	HMONITOR__			*field_0x35c;    // HYPOTHESIS: the callback's last argument
 	char				*field_0x360;    // the chosen device
 	char				*field_0x364;    // the first device
 	D3DEnum_DriverInfo	*field_0x368;    // the next driver
