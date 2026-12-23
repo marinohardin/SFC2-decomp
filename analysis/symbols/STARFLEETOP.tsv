@@ -2248,7 +2248,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043da0f	function	tSensorSystem::tSensorSystem	tSensorSystem	??0tSensorSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	claim		claim
 0x0043dabd	function	fn_0043dabd	tSpecialSensorSystem	?vfunction39@tSpecialSensorSystem@@UAEXM@Z	claim		none
 0x0043dacd	function	fn_0043dacd					none
-0x0043db7b	function	tSpecialSensorSystem::tSpecialSensorSystem	tSpecialSensorSystem				rtti
+0x0043db7b	function	tSpecialSensorSystem::tSpecialSensorSystem	tSpecialSensorSystem	??0tSpecialSensorSystem@@QAE@HHPAHH@Z	claim		rtti
 0x0043dc14	function	tSensorGroupSystem::tSensorGroupSystem	tSensorGroupSystem	??0tSensorGroupSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	callers		rtti
 0x0043dfb3	function	tMinMaxInt::tMinMaxInt	tMinMaxInt				rtti
 0x0043dfd4	function	tSensorGroupSystem::scalar_deleting_destructor	tSensorGroupSystem	??_GtSensorGroupSystem@@UAEPAXI@Z	claim		rtti
