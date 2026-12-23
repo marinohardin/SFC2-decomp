@@ -17094,7 +17094,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006574b0	function	tgSoundPart::mRemoveRecordChannel	tgSoundPart	?mRemoveRecordChannel@tgSoundPart@@UAEEXZ	claim		claim
 0x00657580	function	tgSoundPart::mAttachSoundToRecordChannel	tgSoundPart	?mAttachSoundToRecordChannel@tgSoundPart@@UAEEPAVtSoundSelection@@@Z	claim		claim
 0x00657770	function	tAudioFileInfoPart::tAudioFileInfoPart	tAudioFileInfoPart	??0tAudioFileInfoPart@@QAE@XZ	claim		claim
-0x006577b0	function	tAudioFileInfoPart::`scalar_deleting_destructor'	tAudioFileInfoPart	??_GtAudioFileInfoPart@@UAEPAXI@Z	mangled		mangled
+0x006577b0	function	tAudioFileInfoPart::`scalar_deleting_destructor'	tAudioFileInfoPart	??_GtAudioFileInfoPart@@UAEPAXI@Z	claim		mangled
 0x006577d0	function	tAudioFileInfoPart::~tAudioFileInfoPart	tAudioFileInfoPart	??1tAudioFileInfoPart@@UAE@XZ	claim		claim
 0x00657970	function	tAudioFileInfoPart::mIsReady	tAudioFileInfoPart	?mIsReady@tAudioFileInfoPart@@UAEEXZ	claim		claim
 0x00657980	function	tAudioFileInfoPart::mActivate	tAudioFileInfoPart	?mActivate@tAudioFileInfoPart@@UAEXXZ	claim		claim

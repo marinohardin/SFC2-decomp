@@ -101,6 +101,7 @@ tAudioFileInfoPart::tAudioFileInfoPart()
     field_2c = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x006577b0
 // FUNCTION: STARFLEETOP 0x006577d0
 tAudioFileInfoPart::~tAudioFileInfoPart()
 {
