@@ -18937,7 +18937,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b4b10	function	tDDSurfMgr::mPause	tDDSurfMgr	?mPause@tDDSurfMgr@@IAEEE@Z	add		sdk
 0x006b4be0	function	fn_006b4be0					none
 0x006b4f7d	function	fn_006b4f7d					none
-0x006b4fc0	function	tDDSurfMgr::mTrueRelease	tDDSurfMgr	?mTrueRelease@tDDSurfMgr@@MAEXXZ	add		sdk
+0x006b4fc0	function	tDDSurfMgr::mTrueRelease	tDDSurfMgr	?mTrueRelease@tDDSurfMgr@@MAEXXZ	claim		sdk
 0x006b4fe0	function	dmpCreateDDSurfMgr		?dmpCreateDDSurfMgr@@YAPAVtGLSurfMgr@@XZ	add		sdk
 0x006b5060	function	GetWindowWidth		?GetWindowWidth@@YAHPAX@Z	add		sdk
 0x006b5090	function	GetWindowHeight		?GetWindowHeight@@YAHPAX@Z	add		sdk

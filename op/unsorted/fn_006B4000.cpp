@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_006B4000.cpp
-// Functions: 0x006b4a50 to 0x006b4fe0, 6 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "dmp3d/glsurface/tDDSurfMgr.h"
+
+// 0x00c7c614: the one manager dmpCreateDDSurfMgr (0x006b4fe0) hands out.
+static tDDSurfMgr *gDDSurfMgr;
+
+// FUNCTION: STARFLEETOP 0x006b4fc0
+void tDDSurfMgr::mTrueRelease()
+{
+	delete this;
+	gDDSurfMgr = NULL;
+}
