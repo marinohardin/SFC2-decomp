@@ -181,9 +181,9 @@ unsigned char	tAFPlayInfo::mIsThisInThisGroup( long value )
 	long	wanted = value;
 	long	pos = 0;
 	long	found;
-	if ( wanted == 0 || sscanf( field_0xc, "%ld", &found ) <= 0 )
+	if ( wanted == 0 || sscanf( field_0xc, "%ld", &found ) <= 0 || wanted == found )
 		return 1;
-	while ( wanted != found && found != 0 )
+	while ( found != 0 )
 	{
 		if ( field_0xc[pos] == 0 )
 			return 0;
