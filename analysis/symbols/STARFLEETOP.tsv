@@ -5162,7 +5162,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bc3e1	function	fn_004bc3e1					none
 0x004bc53a	function	fn_004bc53a					none
 0x004bc544	function	fn_004bc544		?fn_004bc544@@YAXXZ	claim		none
-0x004bc55a	function	fn_004bc55a		?fn_004bc55a@tState_Tactical@tState_Namespace_Tactical@@QAEXJJPAD@Z	add		none
+0x004bc55a	function	fn_004bc55a		?fn_004bc55a@tState_Tactical@tState_Namespace_Tactical@@QAE_NJJPAD@Z	add		none
 0x004bc5fc	function	tNetMsg_kMoveInDirection::tNetMsg_kMoveInDirection_Constructor_or_Destructor	tNetMsg_kMoveInDirection	?fn_004bc5fc@tState_Tactical@tState_Namespace_Tactical@@QAEXH@Z	claim		rtti
 0x004bc67e	function	fn_004bc67e					none
 0x004bc712	function	fn_004bc712					none
@@ -10670,6 +10670,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055e7a6	function	fn_0055e7a6	nStoredProcedureArguments::tRequestPostMissionTeamUpdate				vtable
 0x0055e811	function	fn_0055e811	nStoredProcedureArguments::tRequestPostMissionTeamUpdate				vtable
 0x0055e877	function	fn_0055e877		?fn_0055e877@tScrapShipsRequest@nStoredProcedureArguments@@QAEAAJXZ	add		none
+0x0055e877	folded	fn_0055e877	nStoredProcedureArguments::tGetCharactersRequest	?fn_0055e877@tGetCharactersRequest@nStoredProcedureArguments@@QBEABV?$vector@VtID@nDatabase@@V?$allocator@VtID@nDatabase@@@std@@@std@@XZ	add		none
 0x0055e87b	function	fn_0055e87b		?fn_0055e87b@fn_0055e87b_owner@@QAE?AV?$vector@VtShip@@V?$allocator@VtShip@@@std@@@std@@XZ	claim		none
 0x0055e896	function	fn_0055e896	nStoredProcedureArguments::tGetCharactersRequest	?fn_0055e896@tGetCharactersRequest@nStoredProcedureArguments@@QBE_NXZ	claim		none
 0x0055e89a	function	fn_0055e89a		?fn_0055e89a@fn_0055e87b_owner@@QAEAAJXZ	claim		none
