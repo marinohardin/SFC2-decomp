@@ -7,6 +7,21 @@
 
 #include "unsorted/tSFCStatic.h"
 #include "unsorted/tListBox_Base.h"	// fn_005381a3, c_00c68c24_Object
+#include "Tiger/tsay.h"
+
+extern tSay g_00c693a0;
+extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
+void fn_006c9980( const char *message );	// HYPOTHESIS: empty in the release build
+
+// HYPOTHESIS: what 0x004ce28c makes of a string: its text in 16-bit characters, the length, and the
+// name of the font to draw it with (empty for the default one). 0x8c bytes, from vfunction24's frame.
+struct fn_004ce28c_Text
+{
+	unsigned short *field_00;
+	int field_04;
+	char field_08[ 0x8c - 0x08 ];
+	void fn_004ce28c( const tString &s );
+};
 
 // FUNCTION: STARFLEETOP 0x004cc162
 // FUNCTION: STARFLEETOP 0x004cc17e
@@ -49,4 +64,45 @@ void tSFCStatic::vfunction8( const tRect *area )
 				field_b4, 4, field_a0, field_a4, &clip, 0, 1 );
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004cc2fe
+void tSFCStatic::vfunction24( const tString &s )
+{
+	fn_004ce28c_Text parsed;
+	parsed.fn_004ce28c( s );
+	const unsigned short *text = parsed.field_00;
+	int length = parsed.field_04;
+	const char *font = parsed.field_08[ 0 ] ? parsed.field_08 : 0;
+
+	if ( field_b0 )
+		field_b0->vfunction11();
+	field_b0 = fn_004be773( font, field_b8 );
+
+	int size = length + 1;
+	if ( size > field_a8 )
+	{
+		if ( field_a0 )
+			delete [] field_a0;
+		field_a0 = new unsigned short[ size ];
+		if ( field_a0 == 0 )
+		{
+			if ( !g_00c69414 )
+			{
+				const char *message = "Out of memory.\n";
+				fn_006c9980( message );
+				g_00c693a0.mSay( message );
+			}
+			field_a8 = 0;
+			field_a4 = 0;
+			return;
+		}
+		field_a8 = size;
+	}
+
+	field_a4 = length;
+	for ( int i = 0; i < field_a4; i++ )
+		field_a0[ i ] = text[ i ];
+	field_a0[ field_a4 ] = 0;
+	fn_0045f4c2();
 }

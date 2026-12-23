@@ -37,11 +37,11 @@ public:
 	// +0x70: the tVisNotifiee part.
 	unsigned short *field_a0;	// HYPOTHESIS: the static's text, which the destructor frees
 	int field_a4;	// HYPOTHESIS: the text's length
-	int field_a8;
+	int field_a8;	// the characters field_a0 has room for (0x004cc2fe)
 	int field_ac;	// HYPOTHESIS: the text's colour
 	tBitmapFontEx *field_b0;	// the font; the destructor releases it through slot 11
 	int field_b4;	// HYPOTHESIS: the font style
-	unsigned char field_b8[ 0xbc - 0xb8 ];	// HYPOTHESIS: not read by the functions seen
+	int field_b8;	// the font's size, which 0x004cc2fe passes to 0x004be773
 };
 
 // The size: 0x004ccb62 allocates 0xbc bytes for one and runs the constructor (0x004cc0a5).
