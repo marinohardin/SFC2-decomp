@@ -2,19 +2,19 @@
 #include "Tiger/tstring.h"
 #include "unsorted/tSurface.h"
 
-class tQuickTipMgr_SFC;
+// The class is in unsorted/tQuickTipMgr_SFC.h; empty lines keep the line numbers.
+#include "unsorted/tQuickTipMgr_SFC.h"
 
-// HYPOTHESIS: layout from the constructor (0x004c765f): a string at +0x64, a word at +0x8c
-// and the owning manager at +0x90.
-class tQuickTipText : public tVisObject
-{
-public:
-	tQuickTipText( tQuickTipMgr_SFC *owner );
-	virtual void vfunction8( const tRect *area );
-	tString field_64;
-	int field_8c;
-	tQuickTipMgr_SFC *field_90;
-};
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: 0x004c7943 follows vfunction8 in this unit and draws on the surface; its caller
 // pops its four arguments.
@@ -28,14 +28,14 @@ extern int g_0085474c;
 extern int g_00854754;
 
 // FUNCTION: STARFLEETOP 0x004c765f
-tQuickTipText::tQuickTipText( tQuickTipMgr_SFC *owner )
+tQuickTipMgr_SFC::tQuickTipText::tQuickTipText( tQuickTipMgr_SFC *owner )
 {
 	field_8c = 0;
 	field_90 = owner;
 }
 
 // FUNCTION: STARFLEETOP 0x004c788f
-void tQuickTipText::vfunction8( const tRect *area )
+void tQuickTipMgr_SFC::tQuickTipText::vfunction8( const tRect *area )
 {
 	if ( field_14 && field_8c )
 	{

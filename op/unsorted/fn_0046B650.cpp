@@ -36,19 +36,19 @@ class fn_00534461_entry;
 
 
 
-// HYPOTHESIS: the object at 0x00c690d0; slot 4 takes the frame, slot 5 the frame and a flag.
-// Other units declare only non-virtual members for it.
-class fn_0046b742_Owner {
-public:
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5( tMapDisplay::tMapFrame* frame );
-	virtual void vfunction6( tMapDisplay::tMapFrame* frame, bool flag );
-};
+// The class is in unsorted/fn_0046b742_Owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_0046b742_Owner.h"
 
-extern fn_0046b742_Owner* g_00c690d0;
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the symbol table gives no class for 0x0046b6ac, 0x0046b731 or 0x0046b742; they
 // are taken to be one class from their adjacency. The vector member at 0x1c is destroyed after
