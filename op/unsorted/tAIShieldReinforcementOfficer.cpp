@@ -26,8 +26,13 @@ class fn_00524933
 {
 public:
 	fn_00524933(fn_00524933_Entry **entries, int count);
+	long fn_005249e6(int aShipID, int *param, float *range);
+	long fn_00524a9c(float *range);
 	char field_0x0[0x48];
 };
+
+// HYPOTHESIS: a float of the exe's at 0x007afee8, the starting range.
+extern float g_007afee8;
 
 // FUNCTION: STARFLEETOP 0x0051aa59
 tAIShieldReinforcementOfficer::tAIShieldReinforcementOfficer(int aShipID)
@@ -64,6 +69,25 @@ tAIShieldReinforcementOfficer::~tAIShieldReinforcementOfficer()
 	// (10.02% to 9.95%); declare them there once that constructor is closer to the original.
 	// HYPOTHESIS: the type, from its destructor at 0x004afa40.
 	delete *(fn_004afa40_Array **)((char *)this + 0x20);
+}
+
+// HYPOTHESIS: 0x0051ac5b is a member of this class: the original loads the officer into ecx
+// before each call to it, which the __stdcall free function declared here does not.
+long __stdcall fn_0051ac5b(long facing);
+
+// FUNCTION: STARFLEETOP 0x0051abd6
+void tAIShieldReinforcementOfficer::fn_0051abd6(int *param_1)
+{
+	tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(fShipID);
+	// MATCH-ONLY: the members at +0x1c and +0x20, by offset, for the reason given in the
+	// destructor.
+	*(long *)((char *)this + 0x1c) = 0;
+	float range = g_007afee8;
+	*(long *)((char *)this + 0x1c) |= fn_0051ac5b((*(fn_00524933 **)((char *)this + 0x20))->fn_005249e6(fShipID, param_1, &range));
+	for (float total = range; total < 0.5f && ship->field_0x870 != 0x13; total += range)
+	{
+		*(long *)((char *)this + 0x1c) |= fn_0051ac5b((*(fn_00524933 **)((char *)this + 0x20))->fn_00524a9c(&range));
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0051ac5b
