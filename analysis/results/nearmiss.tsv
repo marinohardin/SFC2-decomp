@@ -62,8 +62,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0042c7b4	FUN_0042c7b4	unsorted/fn_0042C000.cpp	structural	50.294	11	0	
 0x0042c7df	FUN_0042c7df	unsorted/fn_0042C000.cpp	structural	50.294	11	0	
 0x0042cfd9	FUN_0042cfd9	unsorted/fn_0042C000.cpp	structural	33.067	68	0	
-0x0042e124	t3DModel::scalar_deleting_destructor	unsorted/t3DModel.cpp	structural	8.235	18	0	
-0x0042e185	tModel0::~tModel0	unsorted/tModel0.cpp	structural	3.871	31	0	
 0x0042fef9	FUN_0042fef9	unsorted/t3DVisual_Model.cpp	structural	96.429	8	0	
 0x00434195	tNetMsg_Header::~tNetMsg_Header	Source/network/netcon.cpp	structural	70.690	17	0	
 0x00434fbe	tPagingMechanism::scalar_deleting_destructor	unsorted/tPagingMechanism.cpp	structural	85.833	4	0	

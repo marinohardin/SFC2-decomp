@@ -1038,14 +1038,14 @@ address	size	symbol	source	modes	decorated
 0x0042ddf4	64	operator>>(tStream_BasicFile &,RGBQUAD &)	unsorted/fn_0042DD9B.cpp	vc6 guest	??5@YAAAVtStream_BasicFile@@AAV0@AAUtagRGBQUAD@@@Z
 0x0042de34	137	fn_0042de34(tStream_BasicFile *,int *)	unsorted/fn_0042DD9B.cpp	vc6 guest	?fn_0042de34@@YAPAVtStream_BasicFile@@PAV1@PAH@Z
 0x0042e11d	7	t3DModel::~t3DModel()	unsorted/t3DModel.cpp	vc6	??1t3DModel@@UAE@XZ
-0x0042e124	29	t3DModel::`scalar deleting destructor'	unsorted/t3DModel.cpp	partial	??_Gt3DModel@@UAEPAXI@Z
+0x0042e124	29	t3DModel::`scalar deleting destructor'	unsorted/t3DModel.cpp	vc6	??_Gt3DModel@@UAEPAXI@Z
 0x0042e141	15	tModel0::fn_0042e141(unsigned int)	unsorted/tModel0.cpp	vc6 guest	?fn_0042e141@tModel0@@UAEXI@Z
 0x0042e150	5	tModel0::fn_0042e150()	unsorted/tModel0.cpp	vc6 guest	?fn_0042e150@tModel0@@UAEXXZ
 0x0042e155	12	tModel0::fn_0042e155(unsigned int)	unsorted/tModel0.cpp	vc6 guest	?fn_0042e155@tModel0@@UAE_NI@Z
 0x0042e161	4	tModel0::fn_0042e161()	unsorted/tModel0.cpp	vc6 guest	?fn_0042e161@tModel0@@UAEMXZ
 0x0042e165	4	tModel0::fn_0042e165()	unsorted/tModel0.cpp	vc6 guest	?fn_0042e165@tModel0@@UAEMXZ
 0x0042e169	28	tModel0::`scalar deleting destructor'	unsorted/tModel0.cpp	vc6	??_GtModel0@@UAEPAXI@Z
-0x0042e185	66	tModel0::~tModel0()	unsorted/tModel0.cpp	partial	??1tModel0@@UAE@XZ
+0x0042e185	66	tModel0::~tModel0()	unsorted/tModel0.cpp	vc6	??1tModel0@@UAE@XZ
 0x0042ee2c	59	fn_0042ee2c_Object::operator=(const fn_0042ee2c_Object&)	unsorted/tModel0.cpp	vc6 guest	??4fn_0042ee2c_Object@@QAEAAV0@ABV0@@Z
 0x0042ee67	19	tModel0::fn_0042ee67()	unsorted/tModel0.cpp	vc6 guest	?fn_0042ee67@tModel0@@UAEIXZ
 0x0042f2de	8	t3DVisual::vfunction2()	unsorted/t3DVisual.cpp	vc6 guest	?vfunction2@t3DVisual@@UAEHXZ
@@ -6383,7 +6383,7 @@ address	size	symbol	source	modes	decorated
 0x005829c3	12	fn_005829c3()	unsorted/fn_00582000.cpp	vc6 guest	?fn_005829c3@@YAXXZ
 0x005829cf	12	fn_005829cf()	unsorted/fn_00582000.cpp	vc6 guest	?fn_005829cf@@YAXXZ
 0x005829db	12	fn_005829db()	unsorted/fn_00582000.cpp	vc6 guest	?fn_005829db@@YAXXZ
-0x00582bcf	20	fn_00582bcf_owner::fn_00582bcf()	unsorted/fn_00582BCF.cpp	vc6 guest	?fn_00582bcf@fn_00582bcf_owner@@QAEXXZ
+0x00582bcf	20	tMissionMatcherCtlrS::fn_00582bcf()	unsorted/fn_00582BCF.cpp	vc6 guest	?fn_00582bcf@tMissionMatcherCtlrS@@QAEXXZ
 0x00583281	17	fn_00583281_owner::fn_00583281(int)	unsorted/fn_00583000.cpp	vc6 guest	?fn_00583281@fn_00583281_owner@@QAEHH@Z
 0x005856fd	27	fn_005856fd_owner::fn_005856fd()	unsorted/fn_00585000.cpp	vc6 guest	?fn_005856fd@fn_005856fd_owner@@QAEJXZ
 0x00585718	27	fn_00585718_owner::fn_00585718()	unsorted/fn_00585000.cpp	vc6 guest	?fn_00585718@fn_00585718_owner@@QAEJXZ

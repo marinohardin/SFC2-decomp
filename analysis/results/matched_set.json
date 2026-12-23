@@ -9339,9 +9339,9 @@
    "symbol": "??_Gt3DModel@@UAEPAXI@Z",
    "unit": "unsorted/t3DModel.cpp",
    "size": 29,
-   "score": 8.235,
-   "exact": false,
-   "recorded": "2026-12-13"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x0042e141": {
    "name": "tModel0::vfunction9",
@@ -9402,9 +9402,9 @@
    "symbol": "??1tModel0@@UAE@XZ",
    "unit": "unsorted/tModel0.cpp",
    "size": 66,
-   "score": 3.871,
-   "exact": false,
-   "recorded": "2026-12-13"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x0042ee2c": {
    "name": "FUN_0042ee2c",
@@ -57423,7 +57423,7 @@
   },
   "0x00582bcf": {
    "name": "FUN_00582bcf",
-   "symbol": "?fn_00582bcf@fn_00582bcf_owner@@QAEXXZ",
+   "symbol": "?fn_00582bcf@tMissionMatcherCtlrS@@QAEXXZ",
    "unit": "unsorted/fn_00582BCF.cpp",
    "size": 20,
    "score": 100.0,
