@@ -16238,7 +16238,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00624340	function	tString::rfind	tString	?rfind@tString@@QAEJPBD@Z	claim		claim
 0x00624420	function	tString::rfind	tString	?rfind@tString@@QAEJAAV1@J@Z	claim		claim
 0x00624660	function	tString::operator=	tString	??4tString@@QAEXPBD@Z	claim		claim
-0x00624690	function	tString::operator=	tString	??4tString@@QAEAAV0@ABV0@@Z	mangled		mangled
+0x00624690	function	tString::operator=	tString	??4tString@@QAEAAV0@ABV0@@Z	claim		claim
 0x006248b0	function	tString::operator+	tString	??HtString@@QAEAAV0@ABV0@@Z	mangled		mangled
 0x00624b60	function	tString::operator+=	tString	??YtString@@QAEAAV0@ABV0@@Z	claim		claim
 0x00624df0	function	tString::operator+=	tString	??YtString@@QAEAAV0@ABG@Z	claim		claim
@@ -16249,10 +16249,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00625160	function	tString::operator=	tString	??4tString@@QAEXPBG@Z	claim		claim
 0x00625190	function	operator==		??8@YAEABVtString@@PBD@Z	claim		mangled
 0x00625210	function	operator!=		??9@YAEABVtString@@PBD@Z	claim		mangled
-0x00625290	function	tString::mAppendInt32s	tString	?mAppendInt32s@tString@@QAEAAV1@JJ@Z	claim		mangled
+0x00625290	function	tString::mAppendInt32s	tString	?mAppendInt32s@tString@@QAEAAV1@JJ@Z	claim		claim
 0x00625360	function	tString::mGetInt32s	tString	?mGetInt32s@tString@@QAEJXZ	claim		claim
 0x00625380	function	tString::iterator::iterator	tString::iterator	??0iterator@tString@@QAE@ABV01@@Z	claim		claim
-0x006253a0	function	tString::iterator::iterator	tString::iterator	??0iterator@tString@@QAE@JPAV1@@Z	claim		claim
+0x006253a0	function	tString::iterator::iterator	tString::iterator	??0iterator@tString@@QAE@KPAV1@@Z	claim		claim
 0x00625400	function	tString::iterator::operator*	tString::iterator	??Diterator@tString@@QAEAAGXZ	claim		claim
 0x00625430	function	tString::iterator::operator+	tString::iterator	??Hiterator@tString@@QAE?AV01@J@Z	claim		claim
 0x00625490	function	tString::iterator::operator-	tString::iterator	??Giterator@tString@@QAE?AV01@J@Z	claim		claim
@@ -16612,7 +16612,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006375e0	function	tValueCountMap<tPath,twPath,std::less<tPath>_>::iterator::operator++	tValueCountMap<tPath,twPath,std::less<tPath>_>::iterator	??Eiterator@?$tValueCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@QAE?AV01@H@Z	mangled		mangled
 0x006376b0	function	tValueCountMap<tVolume,twVolume,std::less<tVolume>_>::iterator::operator==	tValueCountMap<tVolume,twVolume,std::less<tVolume>_>::iterator	??8iterator@?$tValueCountMap@VtVolume@@VtwVolume@@U?$less@VtVolume@@@std@@@@QAEEABV01@@Z	mangled		mangled
 0x006376e0	function	tCountMap<tPath,twPath,std::less<tPath>_>::find	tCountMap<tPath,twPath,std::less<tPath>_>	?find@?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@QAE?AViterator@1@AAVtPath@@@Z	mangled		mangled
-0x00637730	function	_D3DVECTOR::_D3DVECTOR	_D3DVECTOR	??0_D3DVECTOR@@QAE@MMM@Z	claim		mangled
+0x00637730	function	_D3DVECTOR::_D3DVECTOR	_D3DVECTOR	??0_D3DVECTOR@@QAE@MMM@Z	claim		claim
 0x00637750	function	std::_Construct		?_Construct@std@@YAXPAU?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@1@ABU21@@Z	mangled		mangled
 0x006377b0	function	std::_Distance		?_Distance@std@@YAXVconst_iterator@?$_Tree@VtwQueueName@@U?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@std@@U_Kfn@?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@3@U?$less@VtwQueueName@@@3@V?$allocator@PAVtwIORequestQueue@@@3@@1@0AAIUbidirectional_iterator_tag@1@@Z	mangled		mangled
 0x00637810	function	fn_00637810	tApplication				vtable
@@ -17613,7 +17613,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00673910	function	tBltPart::~tBltPart	tBltPart				rtti
 0x00673920	function	tBltPart::scalar_deleting_destructor	tBltPart				rtti
 0x00673940	function	tSysMemSurf::mRestore	tSysMemSurf				sdk
-0x00673950	function	tPart::mIsCommon	tPart	?mIsCommon@tPart@@UAEEPAV1@@Z	claim		mangled
+0x00673950	function	tPart::mIsCommon	tPart	?mIsCommon@tPart@@UAEEPAV1@@Z	claim		claim
 0x00673960	function	tTigerQ3BltPart::scalar_deleting_destructor	tTigerQ3BltPart				rtti
 0x006739b0	function	fn_006739b0					none
 0x00673a20	function	fn_00673a20		?fn_00673a20@tMainStage@@QAEXXZ	add		none
@@ -18488,40 +18488,40 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069ac50	function	fn_0069ac50		?fn_0069ac50@@YADI@Z	callers		none
 0x0069adc2	function	fn_0069adc2					none
 0x0069afc0	function	ArcTangent		?ArcTangent@@YAFMM@Z	claim		claim
-0x0069b0e0	function	frand		?frand@@YAMXZ	claim		sdk
-0x0069b120	function	tPoint3::operator+	tPoint3	??HtPoint3@@QBE?AU0@ABU0@@Z	claim		sdk
-0x0069b160	function	tPoint3::operator+=	tPoint3	??YtPoint3@@QAEAAU0@ABU0@@Z	claim		sdk
-0x0069b190	function	tPoint3::operator-	tPoint3	??GtPoint3@@QBE?AU0@ABU0@@Z	claim		sdk
-0x0069b1d0	function	tPoint3::operator-=	tPoint3	??ZtPoint3@@QAEAAU0@ABU0@@Z	claim		sdk
-0x0069b200	function	fn_0069b200		??LtPoint3@@QBE?AU0@ABU0@@Z	claim		none
-0x0069b250	function	fn_0069b250		??DtPoint3@@QBEMABU0@@Z	claim		none
-0x0069b270	function	tPoint3::operator*	tPoint3	??DtPoint3@@QBE?AU0@M@Z	claim		sdk
-0x0069b2b0	function	tPoint3::operator*=	tPoint3	??XtPoint3@@QAEAAU0@M@Z	claim		sdk
-0x0069b2e0	function	tPoint3::operator/	tPoint3	??KtPoint3@@QBE?AU0@M@Z	add		sdk
+0x0069b0e0	function	frand		?frand@@YAMXZ	claim		claim
+0x0069b120	function	tPoint3::operator+	tPoint3	??HtPoint3@@QBE?AU0@ABU0@@Z	claim		claim
+0x0069b160	function	tPoint3::operator+=	tPoint3	??YtPoint3@@QAEAAU0@ABU0@@Z	claim		claim
+0x0069b190	function	tPoint3::operator-	tPoint3	??GtPoint3@@QBE?AU0@ABU0@@Z	claim		claim
+0x0069b1d0	function	tPoint3::operator-=	tPoint3	??ZtPoint3@@QAEAAU0@ABU0@@Z	claim		claim
+0x0069b200	function	tPoint3::operator%	tPoint3	??LtPoint3@@QBE?AU0@ABU0@@Z	claim		claim
+0x0069b250	function	tPoint3::operator*	tPoint3	??DtPoint3@@QBEMABU0@@Z	claim		claim
+0x0069b270	function	tPoint3::operator*	tPoint3	??DtPoint3@@QBE?AU0@M@Z	claim		claim
+0x0069b2b0	function	tPoint3::operator*=	tPoint3	??XtPoint3@@QAEAAU0@M@Z	claim		claim
+0x0069b2e0	function	tPoint3::operator/	tPoint3	??KtPoint3@@QBE?AU0@M@Z	claim		claim
 0x0069b320	function	fn_0069b320		??_0tPoint3@@QAEAAU0@M@Z	claim		none
-0x0069b350	function	tPoint3::operator!=	tPoint3	??9tPoint3@@QBEEABU0@@Z	add		sdk
-0x0069b390	function	tPoint3::mLength	tPoint3	?mLength@tPoint3@@QBEMXZ	claim		sdk
-0x0069b3d0	function	tPoint3::mNormalize	tPoint3	?mNormalize@tPoint3@@QAEEXZ	claim		sdk
+0x0069b350	function	tPoint3::operator!=	tPoint3	??9tPoint3@@QBEEABU0@@Z	claim		claim
+0x0069b390	function	tPoint3::mLength	tPoint3	?mLength@tPoint3@@QBEMXZ	claim		claim
+0x0069b3d0	function	tPoint3::mNormalize	tPoint3	?mNormalize@tPoint3@@QAEEXZ	claim		claim
 0x0069b450	function	tMatrix::mMult	tMatrix	?mMult@tMatrix@@QAEXABV1@@Z	add		sdk
 0x0069baf0	function	tMatrix::mMult	tMatrix	?mMult@tMatrix@@QBEXAAV1@ABV1@@Z	callers		sdk
-0x0069c250	function	tMatrix::mIdentity	tMatrix	?mIdentity@tMatrix@@QAEXXZ	claim		sdk
-0x0069c290	function	tMatrix::mRotX	tMatrix	?mRotX@tMatrix@@QAEXF@Z	claim		sdk
-0x0069c370	function	tMatrix::mRotXRadians	tMatrix	?mRotXRadians@tMatrix@@QAEXM@Z	claim		sdk
-0x0069c450	function	tMatrix::mRotY	tMatrix	?mRotY@tMatrix@@QAEXF@Z	claim		sdk
-0x0069c530	function	tMatrix::mRotYRadians	tMatrix	?mRotYRadians@tMatrix@@QAEXM@Z	claim		sdk
-0x0069c600	function	tMatrix::mRotZ	tMatrix	?mRotZ@tMatrix@@QAEXF@Z	claim		sdk
-0x0069c6e0	function	tMatrix::mRotZRadians	tMatrix	?mRotZRadians@tMatrix@@QAEXM@Z	claim		sdk
-0x0069c7c0	function	tMatrix::mScale	tMatrix	?mScale@tMatrix@@QAEXMMM@Z	add		sdk
-0x0069c870	function	tMatrix::mTranslate	tMatrix	?mTranslate@tMatrix@@QAEXMMM@Z	claim		sdk
-0x0069c920	function	tMatrix::mForceTranslate	tMatrix	?mForceTranslate@tMatrix@@QAEXMMM@Z	claim		sdk
-0x0069c940	function	tMatrix::mPostTranslate	tMatrix	?mPostTranslate@tMatrix@@QAEXMMM@Z	claim		sdk
-0x0069c970	function	tMatrix::mTransform	tMatrix	?mTransform@tMatrix@@QBEXAAUtPoint3@@@Z	claim		sdk
-0x0069c9d0	function	tMatrix::mTransform	tMatrix	?mTransform@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	claim		sdk
-0x0069ca30	function	tMatrix::mTransform	tMatrix	?mTransform@tMatrix@@QBEXAAUtPoint4@@ABUtPoint3@@@Z	claim		sdk
-0x0069cae0	function	tMatrix::mTransform3x3	tMatrix	?mTransform3x3@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	claim		sdk
-0x0069cb40	function	tMatrix::mInverseTransform	tMatrix	?mInverseTransform@tMatrix@@QBEXAAUtPoint3@@@Z	add		sdk
-0x0069cbc0	function	tMatrix::mInverseTransform	tMatrix	?mInverseTransform@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	claim		sdk
-0x0069cc40	function	tMatrix::mInverseTransform3x3	tMatrix	?mInverseTransform3x3@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	add		sdk
+0x0069c250	function	tMatrix::mIdentity	tMatrix	?mIdentity@tMatrix@@QAEXXZ	claim		claim
+0x0069c290	function	tMatrix::mRotX	tMatrix	?mRotX@tMatrix@@QAEXF@Z	claim		claim
+0x0069c370	function	tMatrix::mRotXRadians	tMatrix	?mRotXRadians@tMatrix@@QAEXM@Z	claim		claim
+0x0069c450	function	tMatrix::mRotY	tMatrix	?mRotY@tMatrix@@QAEXF@Z	claim		claim
+0x0069c530	function	tMatrix::mRotYRadians	tMatrix	?mRotYRadians@tMatrix@@QAEXM@Z	claim		claim
+0x0069c600	function	tMatrix::mRotZ	tMatrix	?mRotZ@tMatrix@@QAEXF@Z	claim		claim
+0x0069c6e0	function	tMatrix::mRotZRadians	tMatrix	?mRotZRadians@tMatrix@@QAEXM@Z	claim		claim
+0x0069c7c0	function	tMatrix::mScale	tMatrix	?mScale@tMatrix@@QAEXMMM@Z	claim		claim
+0x0069c870	function	tMatrix::mTranslate	tMatrix	?mTranslate@tMatrix@@QAEXMMM@Z	claim		claim
+0x0069c920	function	tMatrix::mForceTranslate	tMatrix	?mForceTranslate@tMatrix@@QAEXMMM@Z	claim		claim
+0x0069c940	function	tMatrix::mPostTranslate	tMatrix	?mPostTranslate@tMatrix@@QAEXMMM@Z	claim		claim
+0x0069c970	function	tMatrix::mTransform	tMatrix	?mTransform@tMatrix@@QBEXAAUtPoint3@@@Z	claim		claim
+0x0069c9d0	function	tMatrix::mTransform	tMatrix	?mTransform@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	claim		claim
+0x0069ca30	function	tMatrix::mTransform	tMatrix	?mTransform@tMatrix@@QBEXAAUtPoint4@@ABUtPoint3@@@Z	claim		claim
+0x0069cae0	function	tMatrix::mTransform3x3	tMatrix	?mTransform3x3@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	claim		claim
+0x0069cb40	function	tMatrix::mInverseTransform	tMatrix	?mInverseTransform@tMatrix@@QBEXAAUtPoint3@@@Z	claim		claim
+0x0069cbc0	function	tMatrix::mInverseTransform	tMatrix	?mInverseTransform@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	claim		claim
+0x0069cc40	function	tMatrix::mInverseTransform3x3	tMatrix	?mInverseTransform3x3@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	claim		claim
 0x0069cda0	function	fn_0069cda0					none
 0x0069cfaa	function	fn_0069cfaa					none
 0x0069d080	function	tD3DViewSurfMgr::mCreateSurface	tD3DViewSurfMgr	?mCreateSurface@tD3DViewSurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z	add		sdk
@@ -18972,27 +18972,27 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b7065	function	fn_006b7065					none
 0x006b7095	function	fn_006b7095					none
 0x006b70ad	function	fn_006b70ad					none
-0x006b70d0	function	Draw8BitRunLenSpriteTo8BitSurface		?Draw8BitRunLenSpriteTo8BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z	claim		sdk
-0x006b72c0	function	Draw16BitRunLenSpriteTo16BitSurface		?Draw16BitRunLenSpriteTo16BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z	claim		sdk
-0x006b74e0	function	Draw24BitRunLenSpriteTo24BitSurface		?Draw24BitRunLenSpriteTo24BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z	claim		sdk
-0x006b7700	function	Draw32BitRunLenSpriteTo32BitSurface		?Draw32BitRunLenSpriteTo32BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z	claim		sdk
-0x006b7900	function	D3DEnum_FreeResources		?D3DEnum_FreeResources@@YAXXZ	claim		sdk
-0x006b7980	function	D3DEnum_EnumerateDevices		?D3DEnum_EnumerateDevices@@YAJP6AJPAU_DDCAPS_DX7@@PAU_D3DDeviceDesc@@@Z@Z	claim		sdk
-0x006b79f0	function	fn_006b79f0		?DirectDrawEnumCallbackEx@@YGHPAU_GUID@@PAD1PAXPAUHMONITOR__@@@Z	claim		none
-0x006b7f20	function	D3DEnum_SelectDefaultDriver		?D3DEnum_SelectDefaultDriver@@YAJK@Z	claim		sdk
-0x006b80c0	function	fn_006b80c0		?RefreshListForDesktopCompatibility@@YAXXZ	claim		none
+0x006b70d0	function	Draw8BitRunLenSpriteTo8BitSurface		?Draw8BitRunLenSpriteTo8BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z	claim		claim
+0x006b72c0	function	Draw16BitRunLenSpriteTo16BitSurface		?Draw16BitRunLenSpriteTo16BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z	claim		claim
+0x006b74e0	function	Draw24BitRunLenSpriteTo24BitSurface		?Draw24BitRunLenSpriteTo24BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z	claim		claim
+0x006b7700	function	Draw32BitRunLenSpriteTo32BitSurface		?Draw32BitRunLenSpriteTo32BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z	claim		claim
+0x006b7900	function	D3DEnum_FreeResources		?D3DEnum_FreeResources@@YAXXZ	claim		claim
+0x006b7980	function	D3DEnum_EnumerateDevices		?D3DEnum_EnumerateDevices@@YAJP6AJPAU_DDCAPS_DX7@@PAU_D3DDeviceDesc@@@Z@Z	claim		claim
+0x006b79f0	function	DirectDrawEnumCallbackEx		?DirectDrawEnumCallbackEx@@YGHPAU_GUID@@PAD1PAXPAUHMONITOR__@@@Z	claim		claim
+0x006b7f20	function	D3DEnum_SelectDefaultDriver		?D3DEnum_SelectDefaultDriver@@YAJK@Z	claim		claim
+0x006b80c0	function	RefreshListForDesktopCompatibility		?RefreshListForDesktopCompatibility@@YAXXZ	claim		claim
 0x006b8160	function	D3DEnum_GetFirstDriver		?D3DEnum_GetFirstDriver@@YAPAUD3DEnum_DriverInfo@@XZ	add		sdk
-0x006b8190	function	tView3DExt::mClip	tView3DExt	?mClip@tView3DExt@@IAEHHI@Z	claim		sdk
+0x006b8190	function	tView3DExt::mClip	tView3DExt	?mClip@tView3DExt@@IAEHHI@Z	claim		claim
 0x006b8450	function	tView3DExt::mClipToPlane	tView3DExt	?mClipToPlane@tView3DExt@@IAEHHIIIM@Z	add		sdk
-0x006b88a0	function	tView3DExt::mClipLineToPlane	tView3DExt	?mClipLineToPlane@tView3DExt@@IAEEPAUtPolyVtx@1@0IIIM@Z	claim		sdk
-0x006b8c30	function	tView3DExt::mClipLine	tView3DExt	?mClipLine@tView3DExt@@IAEEI@Z	claim		sdk
+0x006b88a0	function	tView3DExt::mClipLineToPlane	tView3DExt	?mClipLineToPlane@tView3DExt@@IAEEPAUtPolyVtx@1@0IIIM@Z	claim		claim
+0x006b8c30	function	tView3DExt::mClipLine	tView3DExt	?mClipLine@tView3DExt@@IAEEI@Z	claim		claim
 0x006b9000	function	twDisplayMgr::twDisplayMgr	twDisplayMgr				rtti
 0x006b9020	function	twDisplayMgr::scalar_deleting_destructor	twDisplayMgr	??_GtwDisplayMgr@@UAEPAXI@Z	claim		sdk
-0x006b9040	function	twDisplayMgr::~twDisplayMgr	twDisplayMgr	??1twDisplayMgr@@UAE@XZ	claim		sdk
-0x006b90b0	function	twDisplayMgr::mInit	twDisplayMgr	?mInit@twDisplayMgr@@UAEEXZ	claim		sdk
-0x006b9170	function	twDisplayMgr::mDone	twDisplayMgr	?mDone@twDisplayMgr@@UAEXXZ	claim		sdk
-0x006b91b0	function	twDisplayMgr::mSetDispMode	twDisplayMgr	?mSetDispMode@twDisplayMgr@@UAEEHHH@Z	claim		sdk
-0x006b9210	function	twDisplayMgr::mEnumDispModes	twDisplayMgr	?mEnumDispModes@twDisplayMgr@@UAEEP6AEHHHPAX@Z0@Z	claim		sdk
+0x006b9040	function	twDisplayMgr::~twDisplayMgr	twDisplayMgr	??1twDisplayMgr@@UAE@XZ	claim		claim
+0x006b90b0	function	twDisplayMgr::mInit	twDisplayMgr	?mInit@twDisplayMgr@@UAEEXZ	claim		claim
+0x006b9170	function	twDisplayMgr::mDone	twDisplayMgr	?mDone@twDisplayMgr@@UAEXXZ	claim		claim
+0x006b91b0	function	twDisplayMgr::mSetDispMode	twDisplayMgr	?mSetDispMode@twDisplayMgr@@UAEEHHH@Z	claim		claim
+0x006b9210	function	twDisplayMgr::mEnumDispModes	twDisplayMgr	?mEnumDispModes@twDisplayMgr@@UAEEP6AEHHHPAX@Z0@Z	claim		claim
 0x006b9270	function	tOSDisplayMgr::scalar_deleting_destructor	tOSDisplayMgr				sdk
 0x006b9290	function	D3DErrorCodeToString		?fn_006b9290@@YAPBDJ@Z	callers		sdk
 0x006b9722	function	fn_006b9722					none
@@ -20918,7 +20918,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007168b0	function	fn_007168b0	nSwitch::tRequestWithResponse	?vfunction5@tRequestWithResponse@nSwitch@@UAEXAAVtResponse@2@@Z	claim		none
 0x007168e0	function	std::numpunct<char>::do_decimal_point	std::numpunct<char>	?do_decimal_point@?$numpunct@D@std@@MBEDXZ	mangled		mangled
 0x007168f0	function	fn_007168f0	nSwitch::tRequestWithResponse	?vfunction8@tRequestWithResponse@nSwitch@@UAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@XZ	claim		none
-0x00716950	function	tString::mStrLen	tString	?mStrLen@tString@@QBEHXZ	claim		sdk
+0x00716950	function	tString::mStrLen	tString	?mStrLen@tString@@QBEHXZ	claim		claim
 0x007169a0	function	fn_007169a0					none
 0x007169b0	function	fn_007169b0		?fn_007169b0@@YAXXZ	claim		none
 0x007169e0	function	fn_007169e0					none

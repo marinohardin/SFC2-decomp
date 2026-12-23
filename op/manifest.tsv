@@ -8214,6 +8214,7 @@ address	size	symbol	source	modes	decorated
 0x0060d577	29	g_00c3abd0 (dynamic initializer)	unsorted/fn_0060D529.cpp	vc6	
 0x0060d5c5	29	g_00c3abc0 (dynamic initializer)	unsorted/fn_0060D529.cpp	vc6	
 0x0060d613	153	g_00c3a8f0 (dynamic initializer)	unsorted/fn_0060D529.cpp	vc6	
+0x0060d6cc	139	fn_0060d6cc_Object::fn_0060d6cc(tSFCStream&,unsigned char)	unsorted/fn_0060D529.cpp	vc6 guest	?fn_0060d6cc@fn_0060d6cc_Object@@QAEXAAVtSFCStream@@E@Z
 0x0060d7c6	19	fn_0060d7c6()	unsorted/fn_0060D529.cpp	vc6 guest	?fn_0060d7c6@@YAXXZ
 0x0060de50	35	fn_0060de50(char,unsigned int)	unsorted/fn_0060D529.cpp	vc6 guest	?fn_0060de50@@YAIDI@Z
 0x0060de73	32	fn_0060de73(int)	unsorted/fn_0060D529.cpp	vc6 guest	?fn_0060de73@@YAXH@Z
@@ -8344,11 +8345,12 @@ address	size	symbol	source	modes	decorated
 0x00622870	258	twDir::twDir(const twDir &)	unsorted/twPath.cpp	vc6	??0twDir@@QAE@ABV0@@Z
 0x006230b0	18	tString::mInitInstanceControl()	Tiger/tstring.cpp	vc6 guest	?mInitInstanceControl@tString@@IAEXXZ
 0x006230d0	44	tString::tString()	Tiger/tstring.cpp	vc6	??0tString@@QAE@XZ
-0x00623120	128	tString::tString(const char *)	Tiger/tstring.cpp	partial	??0tString@@QAE@PBD@Z
+0x00623100	30	tString::`scalar deleting destructor'	Tiger/tstring.cpp	vc6	??_GtString@@UAEPAXI@Z
+0x00623120	128	tString::tString(const char *)	Tiger/tstring.cpp	vc6	??0tString@@QAE@PBD@Z
 0x006231a0	34	tString::tString(const char *)	Tiger/tstring.cpp	vc6	??1tInstanceStringControl@@QAE@XZ
 0x00623260	129	tString::tString(const iBasicStringElement *)	Tiger/tstring.cpp	vc6	??0tString@@QAE@PBG@Z
-0x006232f0	150	tString::tString(const iBasicStringElement)	Tiger/tstring.cpp	partial	??0tString@@QAE@G@Z
-0x00623390	364	tString::tString(const tString &)	Tiger/tstring.cpp	partial	??0tString@@QAE@ABV0@@Z
+0x006232f0	150	tString::tString(const iBasicStringElement)	Tiger/tstring.cpp	vc6	??0tString@@QAE@G@Z
+0x00623390	364	tString::tString(const tString &)	Tiger/tstring.cpp	vc6	??0tString@@QAE@ABV0@@Z
 0x00623500	121	tString::tString(const iterator &)	Tiger/tstring.cpp	vc6	??0tString@@QAE@ABViterator@0@@Z
 0x00623580	113	tString::~tString()	Tiger/tstring.cpp	vc6	??1tString@@UAE@XZ
 0x00623600	169	tString::mReserve(int32)	Tiger/tstring.cpp	vc6 guest	?mReserve@tString@@QAEXJ@Z
@@ -8362,42 +8364,44 @@ address	size	symbol	source	modes	decorated
 0x00623b80	42	tString::mEndStrAt(iterator)	Tiger/tstring.cpp	vc6 guest	?mEndStrAt@tString@@QAEXViterator@1@@Z
 0x00623bb0	371	tString::mEndStrAt(int32)	Tiger/tstring.cpp	vc6 guest	?mEndStrAt@tString@@QAEXJ@Z
 0x00623d30	38	tString::substr(int32)	Tiger/tstring.cpp	vc6 guest	?substr@tString@@QAE?AV1@J@Z
-0x00623d60	356	tString::substr(int32,int32)	Tiger/tstring.cpp	partial	?substr@tString@@QAE?AV1@JJ@Z
+0x00623d60	356	tString::substr(int32,int32)	Tiger/tstring.cpp	vc6 guest	?substr@tString@@QAE?AV1@JJ@Z
 0x00623ed0	68	tString::operator[](int32)	Tiger/tstring.cpp	vc6 guest	??AtString@@QAEAAGJ@Z
 0x00623f20	28	tString::find(char)	Tiger/tstring.cpp	vc6 guest	?find@tString@@QAEJD@Z
-0x00623f40	224	tString::find(const char *,int32)	Tiger/tstring.cpp	partial	?find@tString@@QAEJPBDJ@Z
-0x00624020	565	tString::find(tString &,int32)	Tiger/tstring.cpp	partial	?find@tString@@QAEJAAV1@J@Z
-0x00624260	224	tString::rfind(const char *,int32)	Tiger/tstring.cpp	partial	?rfind@tString@@QAEJPBDJ@Z
-0x00624340	223	tString::rfind(const char *)	Tiger/tstring.cpp	partial	?rfind@tString@@QAEJPBD@Z
-0x00624420	571	tString::rfind(tString &,int32)	Tiger/tstring.cpp	partial	?rfind@tString@@QAEJAAV1@J@Z
-0x00624660	37	tString::operator=(const char*)	Tiger/tstring.cpp	partial	??4tString@@QAEXPBD@Z
+0x00623f40	224	tString::find(const char *,int32)	Tiger/tstring.cpp	vc6 guest	?find@tString@@QAEJPBDJ@Z
+0x00624020	565	tString::find(tString &,int32)	Tiger/tstring.cpp	vc6 guest	?find@tString@@QAEJAAV1@J@Z
+0x00624260	224	tString::rfind(const char *,int32)	Tiger/tstring.cpp	vc6 guest	?rfind@tString@@QAEJPBDJ@Z
+0x00624340	223	tString::rfind(const char *)	Tiger/tstring.cpp	vc6 guest	?rfind@tString@@QAEJPBD@Z
+0x00624420	571	tString::rfind(tString &,int32)	Tiger/tstring.cpp	vc6 guest	?rfind@tString@@QAEJAAV1@J@Z
+0x00624660	37	tString::operator=(const char*)	Tiger/tstring.cpp	vc6 guest	??4tString@@QAEXPBD@Z
+0x00624690	529	tString::operator=(const tString &)	Tiger/tstring.cpp	vc6 guest	??4tString@@QAEAAV0@ABV0@@Z
 0x00624b60	647	tString::operator+=(const tString &)	Tiger/tstring.cpp	partial	??YtString@@QAEAAV0@ABV0@@Z
 0x00624df0	301	tString::operator+=(const iBasicStringElement &)	Tiger/tstring.cpp	vc6 guest	??YtString@@QAEAAV0@ABG@Z
 0x00624f20	41	operator==(const tString &,const tString &)	Tiger/tstring.cpp	vc6 guest	??8@YAEABVtString@@0@Z
 0x00624f50	68	operator<(const tString &,const tString &)	Tiger/tstring.cpp	vc6 guest	??M@YAEABVtString@@0@Z
-0x00624fa0	219	tString::operator+(const char *)	Tiger/tstring.cpp	partial	??HtString@@QAEAAV0@PBD@Z
-0x00625080	219	tString::operator+=(const char *)	Tiger/tstring.cpp	partial	??YtString@@QAEAAV0@PBD@Z
+0x00624fa0	219	tString::operator+(const char *)	Tiger/tstring.cpp	vc6 guest	??HtString@@QAEAAV0@PBD@Z
+0x00625080	219	tString::operator+=(const char *)	Tiger/tstring.cpp	vc6 guest	??YtString@@QAEAAV0@PBD@Z
 0x00625160	39	tString::operator=(const iBasicStringElement*)	Tiger/tstring.cpp	vc6 guest	??4tString@@QAEXPBG@Z
 0x00625190	125	operator==(const tString &,const char *)	Tiger/tstring.cpp	vc6 guest	??8@YAEABVtString@@PBD@Z
 0x00625210	125	operator!=(const tString &,const char *)	Tiger/tstring.cpp	vc6 guest	??9@YAEABVtString@@PBD@Z
+0x00625290	198	tString::mAppendInt32s(int32s,int32s)	Tiger/tstring.cpp	vc6 guest	?mAppendInt32s@tString@@QAEAAV1@JJ@Z
 0x00625360	17	tString::mGetInt32s()	Tiger/tstring.cpp	vc6 guest	?mGetInt32s@tString@@QAEJXZ
 0x00625380	19	tString::iterator::iterator(const iterator &)	Tiger/tstring.cpp	vc6	??0iterator@tString@@QAE@ABV01@@Z
-0x006253a0	81	tString::iterator::iterator(int32,tString *)	Tiger/tstring.cpp	vc6	??0iterator@tString@@QAE@JPAV1@@Z
+0x006253a0	81	tString::iterator::iterator(int32u,tString *)	Tiger/tstring.cpp	vc6	??0iterator@tString@@QAE@KPAV1@@Z
 0x00625400	41	tString::iterator::operator*()	Tiger/tstring.cpp	vc6 guest	??Diterator@tString@@QAEAAGXZ
-0x00625430	91	tString::iterator::operator+(int32)	Tiger/tstring.cpp	partial	??Hiterator@tString@@QAE?AV01@J@Z
-0x00625490	90	tString::iterator::operator-(int32)	Tiger/tstring.cpp	partial	??Giterator@tString@@QAE?AV01@J@Z
-0x006254f0	83	tString::iterator::operator++(int)	Tiger/tstring.cpp	partial	??Eiterator@tString@@QAE?AV01@H@Z
-0x00625550	78	tString::iterator::operator--(int)	Tiger/tstring.cpp	partial	??Fiterator@tString@@QAE?AV01@H@Z
+0x00625430	91	tString::iterator::operator+(int32)	Tiger/tstring.cpp	vc6 guest	??Hiterator@tString@@QAE?AV01@J@Z
+0x00625490	90	tString::iterator::operator-(int32)	Tiger/tstring.cpp	vc6 guest	??Giterator@tString@@QAE?AV01@J@Z
+0x006254f0	83	tString::iterator::operator++(int)	Tiger/tstring.cpp	vc6 guest	??Eiterator@tString@@QAE?AV01@H@Z
+0x00625550	78	tString::iterator::operator--(int)	Tiger/tstring.cpp	vc6 guest	??Fiterator@tString@@QAE?AV01@H@Z
 0x006255a0	34	tString::iterator::operator==(const iterator)	Tiger/tstring.cpp	vc6 guest	??8iterator@tString@@QAEEV01@@Z
 0x006255d0	34	tString::iterator::operator!=(const iterator)	Tiger/tstring.cpp	vc6 guest	??9iterator@tString@@QAEEV01@@Z
 0x00625600	34	tString::iterator::operator<(const iterator)	Tiger/tstring.cpp	vc6 guest	??Miterator@tString@@QAEEV01@@Z
-0x00625630	244	tString::mStrChr(iBasicStringElement)	Tiger/tstring.cpp	partial	?mStrChr@tString@@QAE?AViterator@1@G@Z
-0x00625730	177	tString::mStrRChr(iBasicStringElement)	Tiger/tstring.cpp	partial	?mStrRChr@tString@@QAE?AViterator@1@G@Z
+0x00625630	244	tString::mStrChr(iBasicStringElement)	Tiger/tstring.cpp	vc6 guest	?mStrChr@tString@@QAE?AViterator@1@G@Z
+0x00625730	177	tString::mStrRChr(iBasicStringElement)	Tiger/tstring.cpp	vc6 guest	?mStrRChr@tString@@QAE?AViterator@1@G@Z
 0x006257f0	303	tString::mToUpper()	Tiger/tstring.cpp	partial	?mToUpper@tString@@QAEXXZ
 0x00625920	71	tString::mStrCmp(const tString &) const	Tiger/tstring.cpp	vc6 guest	?mStrCmp@tString@@QBEJABV1@@Z
 0x00625970	517	tString::mStrICmp(const tString &) const	Tiger/tstring.cpp	partial	?mStrICmp@tString@@QBEJABV1@@Z
-0x00625b80	73	tString::begin()	Tiger/tstring.cpp	partial	?begin@tString@@QAE?AViterator@1@XZ
-0x00625bd0	69	tString::end()	Tiger/tstring.cpp	partial	?end@tString@@QAE?AViterator@1@XZ
+0x00625b80	73	tString::begin()	Tiger/tstring.cpp	vc6 guest	?begin@tString@@QAE?AViterator@1@XZ
+0x00625bd0	69	tString::end()	Tiger/tstring.cpp	vc6 guest	?end@tString@@QAE?AViterator@1@XZ
 0x00625f30	26	StrLen(const unsigned short *)	Tiger/tstring.cpp	vc6 guest	?StrLen@@YAHPBG@Z
 0x00625f50	746	NumToString(tString &,int32,int32s)	Tiger/tstring.cpp	partial	?NumToString@@YAXAAVtString@@JJ@Z
 0x00626240	25	StrLen(const char *)	unsorted/fn_00626000.cpp	vc6 guest	?StrLen@@YAHPBD@Z
@@ -8627,6 +8631,7 @@ address	size	symbol	source	modes	decorated
 0x00634dd0	117	tgVolume::tgVolume(const tString &)	unsorted/tgVolume.cpp	partial	??0tgVolume@@QAE@ABVtString@@@Z
 0x006352c0	76	twIORequest::twIORequest(twIORequestType,tPath,void *,unsigned long,unsigned long,tPathCallback *)	unsorted/twIORequest.cpp	vc6	??0twIORequest@@QAE@W4twIORequestType@@VtPath@@PAXKKPAVtPathCallback@@@Z
 0x00635310	74	twQueueName::twQueueName(const twQueueName &)	unsorted/twQueueName.cpp	vc6	??0twQueueName@@QAE@ABV0@@Z
+0x00637730	25	_D3DVECTOR::_D3DVECTOR(D3DVALUE,D3DVALUE,D3DVALUE)	unsorted/_D3DVECTOR.cpp	vc6	??0_D3DVECTOR@@QAE@MMM@Z
 0x00637820	111	twClock::mActivate()	Tiger/twclock.cpp	vc6 guest	?mActivate@twClock@@UAEXXZ
 0x00637890	85	twClock::mDeactivate()	Tiger/twclock.cpp	vc6 guest	?mDeactivate@twClock@@UAEXXZ
 0x006378f0	117	twClock::mGetMicroseconds()	Tiger/twclock.cpp	vc6 guest	?mGetMicroseconds@twClock@@UAENXZ
@@ -9079,6 +9084,7 @@ address	size	symbol	source	modes	decorated
 0x006574b0	202	tgSoundPart::mRemoveRecordChannel()	Tiger/tgSound.cpp	vc6 guest	?mRemoveRecordChannel@tgSoundPart@@UAEEXZ
 0x00657580	481	tgSoundPart::mAttachSoundToRecordChannel(tSoundSelection*)	Tiger/tgSound.cpp	vc6 guest	?mAttachSoundToRecordChannel@tgSoundPart@@UAEEPAVtSoundSelection@@@Z
 0x00657770	56	tAudioFileInfoPart::tAudioFileInfoPart()	Tiger/tAudioFile.cpp	vc6	??0tAudioFileInfoPart@@QAE@XZ
+0x006577b0	30	tAudioFileInfoPart::`scalar deleting destructor'	Tiger/tAudioFile.cpp	vc6	??_GtAudioFileInfoPart@@UAEPAXI@Z
 0x006577d0	412	tAudioFileInfoPart::~tAudioFileInfoPart()	Tiger/tAudioFile.cpp	vc6	??1tAudioFileInfoPart@@UAE@XZ
 0x00657970	11	tAudioFileInfoPart::mIsReady()	Tiger/tAudioFile.cpp	vc6 guest	?mIsReady@tAudioFileInfoPart@@UAEEXZ
 0x00657980	475	tAudioFileInfoPart::mActivate()	Tiger/tAudioFile.cpp	vc6 guest	?mActivate@tAudioFileInfoPart@@UAEXXZ
@@ -9495,6 +9501,7 @@ address	size	symbol	source	modes	decorated
 0x006729c0	12	fn_006729c0()	unsorted/fn_00672000.cpp	vc6 guest	?fn_006729c0@@YAXXZ
 0x006729e0	16	TextStreamCompress(char *,tSFCStream &)	Source/Common/sfcstreams.cpp	vc6 guest	?TextStreamCompress@@YAXPADAAVtSFCStream@@@Z
 0x00673840	6	c_00c68c24_Object::fn_00673840()	unsorted/fn_00673000.cpp	vc6 guest	?fn_00673840@c_00c68c24_Object@@QAEHXZ
+0x00673950	14	tPart::mIsCommon(tPart*)	unsorted/fn_00673940.cpp	vc6 guest	?mIsCommon@tPart@@UAEEPAV1@@Z
 0x00675060	30	tSurface::`scalar deleting destructor'	unsorted/tSurface.cpp	vc6	??_GtSurface@@UAEPAXI@Z
 0x00675080	315	tSurface::tSurface(short,short,int,int,int,unsigned char,unsigned char)	unsorted/tSurface.cpp	vc6	??0tSurface@@QAE@FFHHHEE@Z
 0x006751c0	139	tSurface::tSurface(void *,short,short,short,short,int,unsigned char,unsigned char)	unsorted/tSurface.cpp	vc6	??0tSurface@@QAE@PAXFFFFHEE@Z
@@ -9657,6 +9664,8 @@ address	size	symbol	source	modes	decorated
 0x00694f60	79	tFader::fn_00694f60(int)	unsorted/tFader.cpp	vc6 guest	?fn_00694f60@tFader@@QAEHH@Z
 0x00694ff0	70	tFader::fn_00694ff0(short,short)	unsorted/tFader.cpp	vc6 guest	?fn_00694ff0@tFader@@QAEHFF@Z
 0x00695040	62	tFader::fn_00695040()	unsorted/tFader.cpp	vc6 guest	?fn_00695040@tFader@@QAEXXZ
+0x00695120	19	fn_00695120(int,int)	unsorted/fn_00695000.cpp	vc6 guest	?fn_00695120@@YAPAXHH@Z
+0x00695150	37	fn_00695150(int,int)	unsorted/fn_00695000.cpp	vc6 guest	?fn_00695150@@YAPAXHH@Z
 0x00698e70	32	fn_00698e70()	unsorted/fn_00698E70.cpp	vc6 guest	?fn_00698e70@@YAIXZ
 0x00698e90	32	fn_00698e90()	unsorted/fn_00698E70.cpp	vc6 guest	?fn_00698e90@@YAIXZ
 0x00698eb0	36	fn_00698eb0(unsigned int)	unsorted/fn_00698E70.cpp	vc6 guest	?fn_00698eb0@@YAXI@Z
@@ -9691,6 +9700,38 @@ address	size	symbol	source	modes	decorated
 0x0069ac10	19	fn_0069ac10()	unsorted/fn_0069A000.cpp	vc6 guest	?fn_0069ac10@@YA_NXZ
 0x0069ac30	19	fn_0069ac30()	unsorted/fn_0069A000.cpp	vc6 guest	?fn_0069ac30@@YA_NXZ
 0x0069afc0	273	ArcTangent(float,float)	unsorted/fn_0069A000.cpp	vc6 guest	?ArcTangent@@YAFMM@Z
+0x0069b0e0	58	frand()	unsorted/fn_0069B000.cpp	vc6 guest	?frand@@YAMXZ
+0x0069b120	51	tPoint3::operator+(const tPoint3 &) const	unsorted/fn_0069B000.cpp	vc6 guest	??HtPoint3@@QBE?AU0@ABU0@@Z
+0x0069b160	33	tPoint3::operator+=(const tPoint3 &)	unsorted/fn_0069B000.cpp	vc6 guest	??YtPoint3@@QAEAAU0@ABU0@@Z
+0x0069b190	51	tPoint3::operator-(const tPoint3 &) const	unsorted/fn_0069B000.cpp	vc6 guest	??GtPoint3@@QBE?AU0@ABU0@@Z
+0x0069b1d0	33	tPoint3::operator-=(const tPoint3 &)	unsorted/fn_0069B000.cpp	vc6 guest	??ZtPoint3@@QAEAAU0@ABU0@@Z
+0x0069b200	73	tPoint3::operator%(const tPoint3 &) const	unsorted/fn_0069B000.cpp	vc6 guest	??LtPoint3@@QBE?AU0@ABU0@@Z
+0x0069b250	27	tPoint3::operator*(const tPoint3 &) const	unsorted/fn_0069B000.cpp	vc6 guest	??DtPoint3@@QBEMABU0@@Z
+0x0069b270	51	tPoint3::operator*(const float) const	unsorted/fn_0069B000.cpp	vc6 guest	??DtPoint3@@QBE?AU0@M@Z
+0x0069b2b0	33	tPoint3::operator*=(const float)	unsorted/fn_0069B000.cpp	vc6 guest	??XtPoint3@@QAEAAU0@M@Z
+0x0069b2e0	51	tPoint3::operator/(const float) const	unsorted/fn_0069B000.cpp	vc6 guest	??KtPoint3@@QBE?AU0@M@Z
+0x0069b320	33	tPoint3::operator/=(const float)	unsorted/fn_0069B000.cpp	vc6 guest	??_0tPoint3@@QAEAAU0@M@Z
+0x0069b350	54	tPoint3::operator!=(const tPoint3 &) const	unsorted/fn_0069B000.cpp	vc6 guest	??9tPoint3@@QBEEABU0@@Z
+0x0069b390	54	tPoint3::mLength() const	unsorted/fn_0069B000.cpp	vc6 guest	?mLength@tPoint3@@QBEMXZ
+0x0069b3d0	117	tPoint3::mNormalize()	unsorted/fn_0069B000.cpp	vc6 guest	?mNormalize@tPoint3@@QAEEXZ
+0x0069c250	59	tMatrix::mIdentity()	unsorted/fn_0069C000.cpp	vc6 guest	?mIdentity@tMatrix@@QAEXXZ
+0x0069c290	224	tMatrix::mRotX(const tAngle)	unsorted/fn_0069C000.cpp	vc6 guest	?mRotX@tMatrix@@QAEXF@Z
+0x0069c370	212	tMatrix::mRotXRadians(const float)	unsorted/fn_0069C000.cpp	vc6 guest	?mRotXRadians@tMatrix@@QAEXM@Z
+0x0069c450	221	tMatrix::mRotY(const tAngle)	unsorted/fn_0069C000.cpp	vc6 guest	?mRotY@tMatrix@@QAEXF@Z
+0x0069c530	203	tMatrix::mRotYRadians(const float)	unsorted/fn_0069C000.cpp	vc6 guest	?mRotYRadians@tMatrix@@QAEXM@Z
+0x0069c600	221	tMatrix::mRotZ(const tAngle)	unsorted/fn_0069C000.cpp	vc6 guest	?mRotZ@tMatrix@@QAEXF@Z
+0x0069c6e0	209	tMatrix::mRotZRadians(const float)	unsorted/fn_0069C000.cpp	vc6 guest	?mRotZRadians@tMatrix@@QAEXM@Z
+0x0069c7c0	164	tMatrix::mScale(const float,const float,const float)	unsorted/fn_0069C000.cpp	vc6 guest	?mScale@tMatrix@@QAEXMMM@Z
+0x0069c870	170	tMatrix::mTranslate(const float,const float,const float)	unsorted/fn_0069C000.cpp	vc6 guest	?mTranslate@tMatrix@@QAEXMMM@Z
+0x0069c920	28	tMatrix::mForceTranslate(const float,const float,const float)	unsorted/fn_0069C000.cpp	vc6 guest	?mForceTranslate@tMatrix@@QAEXMMM@Z
+0x0069c940	37	tMatrix::mPostTranslate(const float,const float,const float)	unsorted/fn_0069C000.cpp	vc6 guest	?mPostTranslate@tMatrix@@QAEXMMM@Z
+0x0069c970	94	tMatrix::mTransform(tPoint3 &) const	unsorted/fn_0069C000.cpp	vc6 guest	?mTransform@tMatrix@@QBEXAAUtPoint3@@@Z
+0x0069c9d0	90	tMatrix::mTransform(tPoint3 &,const tPoint3 &) const	unsorted/fn_0069C000.cpp	vc6 guest	?mTransform@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z
+0x0069ca30	168	tMatrix::mTransform(tPoint4 &,const tPoint3 &) const	unsorted/fn_0069C000.cpp	vc6 guest	?mTransform@tMatrix@@QBEXAAUtPoint4@@ABUtPoint3@@@Z
+0x0069cae0	81	tMatrix::mTransform3x3(tPoint3 &,const tPoint3 &) const	unsorted/fn_0069C000.cpp	vc6 guest	?mTransform3x3@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z
+0x0069cb40	120	tMatrix::mInverseTransform(tPoint3 &) const	unsorted/fn_0069C000.cpp	vc6 guest	?mInverseTransform@tMatrix@@QBEXAAUtPoint3@@@Z
+0x0069cbc0	124	tMatrix::mInverseTransform(tPoint3 &,const tPoint3 &) const	unsorted/fn_0069C000.cpp	vc6 guest	?mInverseTransform@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z
+0x0069cc40	117	tMatrix::mInverseTransform3x3(tPoint3 &,const tPoint3 &) const	unsorted/fn_0069C000.cpp	vc6 guest	?mInverseTransform3x3@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z
 0x0069d2b0	227	tD3DViewMgr::mResetDataMembers()	unsorted/fn_0069D000.cpp	vc6 guest	?mResetDataMembers@tD3DViewMgr@@IAEXXZ
 0x0069df50	230	tD3DViewMgr::mInitView3D(const tGLRectI *)	unsorted/fn_0069D000.cpp	vc6 guest	?mInitView3D@tD3DViewMgr@@IAEXPBUtGLRectI@@@Z
 0x0069e150	5	tD3DViewMgr::mEnumDispModes(fn_0069f510_Callback,void *)	unsorted/tD3DViewMgr.cpp	vc6 guest	?mEnumDispModes@tD3DViewMgr@@UAEEP6AEHHPAX@Z0@Z
@@ -9976,6 +10017,24 @@ address	size	symbol	source	modes	decorated
 0x006b5fe0	6	tView3D_GetVersion()	unsorted/fn_006B5FE0.cpp	vc6 guest	?tView3D_GetVersion@@YAHXZ
 0x006b5ff0	130	CompressSprite(int,fn_006b5ff0_surface *,int,int)	unsorted/fn_006B5FE0.cpp	vc6 guest	?CompressSprite@@YAPAXHPAVfn_006b5ff0_surface@@HH@Z
 0x006b6960	118	EmitTransparentRun(void *,unsigned long,int,unsigned int)	unsorted/fn_006B6000.cpp	partial	?EmitTransparentRun@@YAKPAXKHI@Z
+0x006b70d0	496	Draw8BitRunLenSpriteTo8BitSurface(tGLRectI,void *,long,int,int,int,int,int,int,const void *)	unsorted/fn_006B7000.cpp	vc6 guest	?Draw8BitRunLenSpriteTo8BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z
+0x006b72c0	534	Draw16BitRunLenSpriteTo16BitSurface(tGLRectI,void *,long,int,int,int,int,int,int,const void *)	unsorted/fn_006B7000.cpp	vc6 guest	?Draw16BitRunLenSpriteTo16BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z
+0x006b74e0	531	Draw24BitRunLenSpriteTo24BitSurface(tGLRectI,void *,long,int,int,int,int,int,int,const void *)	unsorted/fn_006B7000.cpp	vc6 guest	?Draw24BitRunLenSpriteTo24BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z
+0x006b7700	509	Draw32BitRunLenSpriteTo32BitSurface(tGLRectI,void *,long,int,int,int,int,int,int,const void *)	unsorted/fn_006B7000.cpp	vc6 guest	?Draw32BitRunLenSpriteTo32BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z
+0x006b7900	127	D3DEnum_FreeResources()	unsorted/fn_006B7000.cpp	vc6 guest	?D3DEnum_FreeResources@@YAXXZ
+0x006b7980	101	D3DEnum_EnumerateDevices(HRESULT (*confirm)(_DDCAPS_DX7 *, _D3DDeviceDesc *))	unsorted/fn_006B7000.cpp	vc6 guest	?D3DEnum_EnumerateDevices@@YAJP6AJPAU_DDCAPS_DX7@@PAU_D3DDeviceDesc@@@Z@Z
+0x006b79f0	386	DirectDrawEnumCallbackEx(GUID *,char *,char *,void *,HMONITOR__ *)	unsorted/fn_006B7000.cpp	vc6 guest	?DirectDrawEnumCallbackEx@@YGHPAU_GUID@@PAD1PAXPAUHMONITOR__@@@Z
+0x006b7f20	415	D3DEnum_SelectDefaultDriver(DWORD)	unsorted/fn_006B7000.cpp	vc6 guest	?D3DEnum_SelectDefaultDriver@@YAJK@Z
+0x006b80c0	150	RefreshListForDesktopCompatibility()	unsorted/fn_006B8000.cpp	vc6 guest	?RefreshListForDesktopCompatibility@@YAXXZ
+0x006b8190	689	tView3DExt::mClip(int,unsigned int)	unsorted/fn_006B8000.cpp	vc6 guest	?mClip@tView3DExt@@IAEHHI@Z
+0x006b88a0	902	tView3DExt::mClipLineToPlane(tPolyVtx *,tPolyVtx *,unsigned int,unsigned int,unsigned int,float)	unsorted/fn_006B8000.cpp	vc6 guest	?mClipLineToPlane@tView3DExt@@IAEEPAUtPolyVtx@1@0IIIM@Z
+0x006b8c30	941	tView3DExt::mClipLine(unsigned int)	unsorted/fn_006B8000.cpp	vc6 guest	?mClipLine@tView3DExt@@IAEEI@Z
+0x006b9020	30	twDisplayMgr::`scalar deleting destructor'	unsorted/twDisplayMgr.cpp	vc6	??_GtwDisplayMgr@@UAEPAXI@Z
+0x006b9040	71	twDisplayMgr::~twDisplayMgr()	unsorted/twDisplayMgr.cpp	vc6	??1twDisplayMgr@@UAE@XZ
+0x006b90b0	192	twDisplayMgr::mInit()	unsorted/twDisplayMgr.cpp	vc6 guest	?mInit@twDisplayMgr@@UAEEXZ
+0x006b9170	59	twDisplayMgr::mDone()	unsorted/twDisplayMgr.cpp	vc6 guest	?mDone@twDisplayMgr@@UAEXXZ
+0x006b91b0	92	twDisplayMgr::mSetDispMode(int,int,int)	unsorted/twDisplayMgr.cpp	vc6 guest	?mSetDispMode@twDisplayMgr@@UAEEHHH@Z
+0x006b9210	96	twDisplayMgr::mEnumDispModes(unsigned char (*callback)(int, int, int, void *),void *)	unsorted/twDisplayMgr.cpp	vc6 guest	?mEnumDispModes@twDisplayMgr@@UAEEP6AEHHHPAX@Z0@Z
 0x006c13a0	73	fn_006c13a0(unsigned char *,unsigned long *,unsigned int)	unsorted/fn_006C1000.cpp	vc6 guest	?fn_006c13a0@@YAXPAEPAKI@Z
 0x006c13f0	76	fn_006c13f0(unsigned long *,unsigned char *,unsigned int)	unsorted/fn_006C1000.cpp	vc6 guest	?fn_006c13f0@@YAXPAKPAEI@Z
 0x006c1440	31	fn_006c1440(unsigned char *,unsigned char *,unsigned int)	unsorted/fn_006C1000.cpp	vc6 guest	?fn_006c1440@@YAXPAE0I@Z
@@ -10499,6 +10558,7 @@ address	size	symbol	source	modes	decorated
 0x00716880	35	nSwitch::tRequestWithResponse::vfunction6(nSwitch::tResponse&)	unsorted/nSwitch__tRequestWithResponse.cpp	vc6 guest	?vfunction6@tRequestWithResponse@nSwitch@@UAEXAAVtResponse@2@@Z
 0x007168b0	35	nSwitch::tRequestWithResponse::vfunction5(nSwitch::tResponse&)	unsorted/nSwitch__tRequestWithResponse.cpp	vc6 guest	?vfunction5@tRequestWithResponse@nSwitch@@UAEXAAVtResponse@2@@Z
 0x007168f0	95	nSwitch::tRequestWithResponse::vfunction8()	Switch/RequestWithResponse.cpp	vc6 guest	?vfunction8@tRequestWithResponse@nSwitch@@UAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@XZ
+0x00716950	4	tString::mStrLen() const	Tiger/tstring.cpp	vc6 guest	?mStrLen@tString@@QBEHXZ
 0x007169b0	12	fn_007169b0()	unsorted/fn_00716950.cpp	vc6 guest	?fn_007169b0@@YAXXZ
 0x007169e0	10	g_00c7fd98 (dynamic initializer)	unsorted/fn_00716950.cpp	vc6	
 0x007169f0	12	g_00c7fd98 (atexit registration)	unsorted/fn_00716950.cpp	vc6	
