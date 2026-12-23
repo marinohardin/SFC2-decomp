@@ -5789,7 +5789,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c9942	function	fn_004c9942	tVarImageBtn				vtable
 0x004c9951	function	fn_004c9951		?fn_004c9951@fn_004c9951_owner@@QAEHH@Z	claim		none
 0x004c9962	function	fn_004c9962					none
-0x004c99f4	function	fn_004c99f4					none
+0x004c99f4	function	fn_004c99f4		?fn_004c99f4@tSpriteCntl@@QAEXPAV1@@Z	add		none
 0x004c9a43	function	fn_004c9a43					none
 0x004c9a98	function	fn_004c9a98	tA3WpPnlBtn	?vfunction51@tA3WpPnlBtn@@UAEXH@Z	claim		none
 0x004c9aa4	function	fn_004c9aa4	tA3WpPnlBtn				vtable
@@ -6334,7 +6334,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d540d	function	fn_004d540d	tVariableBtn	?vfunction55@tVariableBtn@@UAEXH@Z	claim		none
 0x004d542f	function	tWeaponButtonBase::tWeaponButtonBase	tWeaponButtonBase	??0tWeaponButtonBase@@QAE@XZ	add		rtti
 0x004d546e	function	fn_004d546e	tWeaponButtonBase				vtable
-0x004d554e	function	fn_004d554e	tWeaponButtonBase				vtable
+0x004d554e	function	fn_004d554e	tWeaponButtonBase	?vfunction61@tWeaponButtonBase@@UAEXXZ	claim		vtable
 0x004d56e5	function	fn_004d56e5	tWeaponButtonBase	?vfunction60@tWeaponButtonBase@@UAEX_N@Z	claim		none
 0x004d5706	function	fn_004d5706	tWeaponButtonBase	?vfunction57@tWeaponButtonBase@@UAEXHM@Z	claim		none
 0x004d572f	function	fn_004d572f	tWeaponButtonBase	?vfunction58@tWeaponButtonBase@@UAEXM@Z	claim		none
@@ -17956,7 +17956,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00686060	function	fn_00686060					none
 0x00686080	function	fn_00686080	tControl				vtable
 0x006860b0	function	fn_006860b0	tControl				vtable
-0x006860f0	function	fn_006860f0					none
+0x006860f0	function	fn_006860f0		?fn_006860f0@tSpriteCntl@@QAEXPAVtControl@@@Z	add		none
 0x006861a0	function	fn_006861a0		?fn_006861a0@tSpriteCntl@@QAEXXZ	callers		none
 0x00686220	function	fn_00686220	tButton				vtable
 0x006863b0	function	fn_006863b0	tPushBtn				vtable

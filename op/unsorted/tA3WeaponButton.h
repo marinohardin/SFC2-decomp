@@ -49,8 +49,8 @@ public:
 	// HYPOTHESIS: slot 60; 0x004d57ba calls it with no argument.
 	virtual void vfunction61();
 
-	float field_19c;	// 0x004d61cd scales the charge bar by it
-	char field_1a0[0x1a4 - 0x1a0];
+	float field_19c;	// the image's width (0x004d554e); 0x004d61cd scales the charge bar by it
+	float field_1a0;	// the image's height (0x004d554e)
 	// HYPOTHESIS: the array's length; 0x004d5706 indexes it and 0x004d5887 writes +0x1b8.
 	float field_1a4[5];
 	float field_1b8;
@@ -61,7 +61,7 @@ public:
 	c_tScrollBar_FieldA8 *field_1c8;
 	c_tScrollBar_FieldA8 *field_1cc;
 	int field_1d0;	// HYPOTHESIS: the type; 0x004d56e5 only tests it for 0
-	char field_1d4[0x1fc - 0x1d4];
+	char field_1d4[0x1fc - 0x1d4];	// HYPOTHESIS: the name of the button's asset (0x004d554e)
 };
 
 class tA3WeaponButton : public tWeaponButtonBase

@@ -3,16 +3,16 @@
 #include "Tiger/tstring.h"
 #include "Tiger/tStream.h"
 #include <utility>
-// HYPOTHESIS: owning class unknown; this+0x170 is a vector of pointers, as tCastMgr holds there.
-class fn_00677060_Owner
-{
-public:
-    char pad[0x170];
-    std::vector<void *> field_170;
-    void* fn_00677060(unsigned int index);
-    int fn_00677380(unsigned int index);
-    void fn_006773e0(unsigned int index);
-};
+#include "unsorted/fn_00677060_Owner.h"
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: element type unknown; 0x34 bytes per element, vector at this+0.
 struct fn_00677b60_Element
