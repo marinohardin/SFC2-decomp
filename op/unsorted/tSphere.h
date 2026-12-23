@@ -42,12 +42,34 @@ public:
 
     // HYPOTHESIS: field types are unknown beyond what vfunction3 shows: field_4 is a heap
     // buffer with field_8 its length, field_10 a heap array of field_c heap buffers.
-    int *field_4;
-    int field_8;
-    int field_c;
-    int **field_10;
+    // tPrimitiveSphere (0x0040d58f) hands the same five members to the view: the second name of
+    // each is the one that function uses, with the type the view takes.
+    union
+    {
+        int *field_4;
+        tPoint3 *field_0x04;    // vertices, count in field_0x08
+    };
+    union
+    {
+        int field_8;
+        int field_0x08;
+    };
+    union
+    {
+        int field_c;
+        int field_0x0c;
+    };
+    union
+    {
+        int **field_10;
+        void **field_0x10;
+    };
     // HYPOTHESIS: bit 0 of field_14 records whether field_28 is set (vfunction5).
-    int field_14;
+    union
+    {
+        int field_14;
+        int field_0x14;    // passed by address to the view's vfunction80
+    };
     int field_18;
     // HYPOTHESIS: field_1c is a float clamped to [0, 1] by vfunction9.
     float field_1c;

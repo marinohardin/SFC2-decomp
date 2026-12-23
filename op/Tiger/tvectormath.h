@@ -109,6 +109,15 @@ public:
 		kIdentity4x4    = 2
 	};
 
+// As the SDK declares it; tFx_MineBlast's 0x004fe33e passes a matrix by value through it.
+// MATCH-ONLY: under the switch, as the members below, so that the other units keep the short class.
+#if defined( tvectormath_all_members )
+	inline tMatrix(const tMatrix &b)
+	{
+		*this = b;
+	}
+#endif
+
 	inline tMatrix(eInitMode initMode = tMatrix::kIdentity3x4)
 	{
 		if (initMode != tMatrix::kUninitialized)

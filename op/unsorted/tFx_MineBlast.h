@@ -6,6 +6,8 @@
 
 #include "unsorted/tFx_Base.h"
 
+class tView3D;
+
 // HYPOTHESIS: the class and its size (0x40) come from the constructor's one use: the member at
 // +0x20 is constructed by 0x004fe159 and has no destructor.
 class fn_004fe159
@@ -32,7 +34,7 @@ public:
 	// HYPOTHESIS: tEntity_MineBlast passes the entity's position twice and its scale.
 	virtual void vfunction12(const tPoint3 &aFrom, const tPoint3 &aTo, float aScale);
 	virtual void vfunction13();
-	virtual void vfunction16();	// HYPOTHESIS: the signature
+	virtual void vfunction16(tView3D *view);
 
 	fn_004fe159	field_20;
 	float	field_60;	// HYPOTHESIS: the type (copies the constructor's argument)
