@@ -133,6 +133,7 @@ public:
 	void SetTimeBlockSize( int32u );
 	void SetPacketQueLimit( int32u );
 	int32u GetTimeBlockSize() const;
+	int32u GetThreadCount() const;	// 0x00719490, from the SDK library's symbol
 	void QueueWorkItem( tCallback<int32>* pCallback, int32 argument );
 
 private:
