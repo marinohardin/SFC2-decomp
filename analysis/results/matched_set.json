@@ -6324,9 +6324,9 @@
    "symbol": "?fn_0041ef62@tEntity_Seeker@@QAEXXZ",
    "unit": "unsorted/tNetMsg_kCreateSeekerAtPoint.cpp",
    "size": 180,
-   "score": 94.623,
-   "exact": false,
-   "recorded": "2026-11-19"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004203d5": {
    "name": "tEntity_Seeker::vfunction14",
@@ -12079,6 +12079,15 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x00436dfe": {
+   "name": "tAuxilliaryControlSystem::tAuxilliaryControlSystem",
+   "symbol": "??0tAuxilliaryControlSystem@@QAE@HHPAHH@Z",
+   "unit": "unsorted/tAuxilliaryControlSystem.cpp",
+   "size": 177,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x00436f12": {
    "name": "tBridgeGroupSystem::vfunction17",
    "symbol": "?vfunction17@tBridgeGroupSystem@@UAEHXZ",
@@ -16039,6 +16048,15 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x004495fb": {
+   "name": "tSecuritySystem::tSecuritySystem",
+   "symbol": "??0tSecuritySystem@@QAE@PAVfn_owner_type@@HPBHH@Z",
+   "unit": "unsorted/tSecuritySystem.cpp",
+   "size": 129,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x0044967c": {
    "name": "tLabSystem::tLabSystem",
    "symbol": "??0tLabSystem@@QAE@HHPAHH@Z",
@@ -17181,6 +17199,42 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-17"
+  },
+  "0x004503ae": {
+   "name": "tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker",
+   "symbol": "?fn_004503ae@tShuttleBaySystem@@QAE_NXZ",
+   "unit": "unsorted/tNetMsg_kCreateSeeker.cpp",
+   "size": 380,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x0045052a": {
+   "name": "tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker",
+   "symbol": "?fn_0045052a@tShuttleBaySystem@@QAE_NXZ",
+   "unit": "unsorted/tNetMsg_kCreateSeeker.cpp",
+   "size": 277,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x0045063f": {
+   "name": "tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker",
+   "symbol": "?fn_0045063f@tShuttleBaySystem@@QAE_NXZ",
+   "unit": "unsorted/tNetMsg_kCreateSeeker.cpp",
+   "size": 371,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x004507b2": {
+   "name": "tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker",
+   "symbol": "?fn_004507b2@tShuttleBaySystem@@QAE_NXZ",
+   "unit": "unsorted/tNetMsg_kCreateSeeker.cpp",
+   "size": 376,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x0045092a": {
    "name": "tShuttleBaySystem::vfunction137",
@@ -28495,6 +28549,15 @@
    "exact": true,
    "recorded": "2026-12-19"
   },
+  "0x004c3e89": {
+   "name": "tGauge::tGauge",
+   "symbol": "??0tGauge@@QAE@XZ",
+   "unit": "unsorted/tGauge.cpp",
+   "size": 147,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004c3f72": {
    "name": "tGauge::scalar_deleting_destructor",
    "symbol": "??_GtGauge@@UAEPAXI@Z",
@@ -28512,6 +28575,33 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-14"
+  },
+  "0x004c3ffe": {
+   "name": "tGauge::vfunction1_for_tVisNotifiee",
+   "symbol": "?vfunction1@tGauge@@UAEXJ@Z",
+   "unit": "unsorted/tGauge.cpp",
+   "size": 137,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x004c423c": {
+   "name": "tGauge::vfunction8_for_tGenericRect",
+   "symbol": "?vfunction8@tGauge@@UAEXPBUtRect@@@Z",
+   "unit": "unsorted/tGauge.cpp",
+   "size": 267,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x004c4347": {
+   "name": "tGauge::vfunction37_for_tGenericRect",
+   "symbol": "?vfunction37@tGauge@@UAEXPAVtAsset@@@Z",
+   "unit": "unsorted/tGauge.cpp",
+   "size": 259,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004c444a": {
    "name": "FUN_004c444a",
@@ -33076,6 +33166,15 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x004d4f43": {
+   "name": "tSystemButton::vfunction1",
+   "symbol": "?vfunction1@tSystemButton@@UAEXJ@Z",
+   "unit": "unsorted/tSystemButton.cpp",
+   "size": 136,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004d5084": {
    "name": "tVariableBtn::vfunction8",
    "symbol": "?vfunction8@tVariableBtn@@UAEXPBUtRect@@@Z",
@@ -33111,6 +33210,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-16"
+  },
+  "0x004d52b3": {
+   "name": "tVariableBtn::vfunction53",
+   "symbol": "?vfunction53@tVariableBtn@@UAEXXZ",
+   "unit": "unsorted/tVariableBtn.cpp",
+   "size": 260,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004d53b7": {
    "name": "tVariableBtn::vfunction54",
@@ -34021,6 +34129,15 @@
    "exact": true,
    "recorded": "2026-12-08"
   },
+  "0x004d962f": {
+   "name": "tNetMsg_kCreateSeekerAtPoint::~tNetMsg_kCreateSeekerAtPoint",
+   "symbol": "?fn_004d962f@tAntiDroneRack@@QAEXHPAVtPhysicalEntity@@H@Z",
+   "unit": "unsorted/fn_004D9000.cpp",
+   "size": 315,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004d976a": {
    "name": "tAntiDroneRack::vfunction134",
    "symbol": "?vfunction134@tAntiDroneRack@@UAE_NXZ",
@@ -34327,9 +34444,18 @@
    "exact": true,
    "recorded": "2026-12-08"
   },
+  "0x004da4b6": {
+   "name": "tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker",
+   "symbol": "?fn_004da4b6@tDisruptorTube@@QAEXM@Z",
+   "unit": "unsorted/fn_004DA000.cpp",
+   "size": 411,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004da7c5": {
    "name": "FUN_004da7c5",
-   "symbol": "_$E2",
+   "symbol": "_$E3",
    "unit": "unsorted/fn_004DA000.cpp",
    "size": 10,
    "score": 100.0,
@@ -34338,7 +34464,7 @@
   },
   "0x004da7cf": {
    "name": "FUN_004da7cf",
-   "symbol": "_$E4",
+   "symbol": "_$E5",
    "unit": "unsorted/fn_004DA000.cpp",
    "size": 12,
    "score": 100.0,
@@ -34696,6 +34822,15 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x004db420": {
+   "name": "tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker",
+   "symbol": "?fn_004db420@tDroneRack@@QAEXM@Z",
+   "unit": "unsorted/fn_004DB000.cpp",
+   "size": 477,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004db65f": {
    "name": "tDroneRack::vfunction100",
    "symbol": "?vfunction100@tDroneRack@@UAEXXZ",
@@ -34734,7 +34869,7 @@
   },
   "0x004db853": {
    "name": "FUN_004db853",
-   "symbol": "_$E2",
+   "symbol": "_$E3",
    "unit": "unsorted/fn_004DB000.cpp",
    "size": 10,
    "score": 100.0,
@@ -34743,7 +34878,7 @@
   },
   "0x004db85d": {
    "name": "FUN_004db85d",
-   "symbol": "_$E4",
+   "symbol": "_$E5",
    "unit": "unsorted/fn_004DB000.cpp",
    "size": 12,
    "score": 100.0,
@@ -35442,6 +35577,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-22"
+  },
+  "0x004dcdde": {
+   "name": "tNetMsg_kCreateESG::~tNetMsg_kCreateESG",
+   "symbol": "?fn_004dcdde@tESG2@@QAEHHH@Z",
+   "unit": "unsorted/fn_004DCDDE.cpp",
+   "size": 334,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004dcf2c": {
    "name": "tESG2::vfunction39",
@@ -36316,9 +36460,18 @@
    "exact": false,
    "recorded": "2026-12-08"
   },
+  "0x004e06cc": {
+   "name": "tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker",
+   "symbol": "?fn_004e06cc@tHeavyPhotonTube@@QAEXM@Z",
+   "unit": "unsorted/fn_004E0000.cpp",
+   "size": 333,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004e08ce": {
    "name": "FUN_004e08ce",
-   "symbol": "_$E2",
+   "symbol": "_$E3",
    "unit": "unsorted/fn_004E0000.cpp",
    "size": 10,
    "score": 100.0,
@@ -36327,7 +36480,7 @@
   },
   "0x004e08d8": {
    "name": "FUN_004e08d8",
-   "symbol": "_$E4",
+   "symbol": "_$E5",
    "unit": "unsorted/fn_004E0000.cpp",
    "size": 12,
    "score": 100.0,
@@ -36478,9 +36631,18 @@
    "exact": true,
    "recorded": "2026-12-21"
   },
+  "0x004e1098": {
+   "name": "tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker",
+   "symbol": "?fn_004e1098@tHellbore@@QAEXM@Z",
+   "unit": "unsorted/fn_004E1000.cpp",
+   "size": 332,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004e1343": {
    "name": "FUN_004e1343",
-   "symbol": "_$E2",
+   "symbol": "_$E3",
    "unit": "unsorted/fn_004E1000.cpp",
    "size": 10,
    "score": 100.0,
@@ -36489,7 +36651,7 @@
   },
   "0x004e134d": {
    "name": "FUN_004e134d",
-   "symbol": "_$E4",
+   "symbol": "_$E5",
    "unit": "unsorted/fn_004E1000.cpp",
    "size": 12,
    "score": 100.0,
@@ -38035,6 +38197,15 @@
    "exact": true,
    "recorded": "2026-12-08"
   },
+  "0x004e6dc6": {
+   "name": "tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker",
+   "symbol": "?fn_004e6dc6@tPhotonTube@@QAEXM@Z",
+   "unit": "unsorted/fn_004E6C3F.cpp",
+   "size": 416,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004e7027": {
    "name": "tDisruptorTube::vfunction134",
    "symbol": "?vfunction134@tPhotonTube@@UAE_NXZ",
@@ -38292,6 +38463,24 @@
    "symbol": "?vfunction65@tPlasmaLauncher@@UAEXD@Z",
    "unit": "unsorted/tPlasmaLauncher.cpp",
    "size": 512,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x004e8c69": {
+   "name": "tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker",
+   "symbol": "?fn_004e8c69@tPlasmaLauncher@@QAEXMH@Z",
+   "unit": "unsorted/fn_004E8000.cpp",
+   "size": 543,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x004e8e88": {
+   "name": "tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker",
+   "symbol": "?fn_004e8e88@tPlasmaLauncher@@QAEXM@Z",
+   "unit": "unsorted/fn_004E8000.cpp",
+   "size": 348,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-23"
@@ -39672,6 +39861,33 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-14"
+  },
+  "0x004f798e": {
+   "name": "FUN_004f798e",
+   "symbol": "?fn_004f798e@tFx_HellboreBlast@@QAEXPAVtView3D@@MM@Z",
+   "unit": "unsorted/tFx_HellboreBlast.cpp",
+   "size": 501,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x004f7b83": {
+   "name": "FUN_004f7b83",
+   "symbol": "?fn_004f7b83@tFx_HellboreBlast@@QAEXPAVtView3D@@MUtPoint3@@M@Z",
+   "unit": "unsorted/tFx_HellboreBlast.cpp",
+   "size": 431,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x004f7d32": {
+   "name": "tFx_HellboreBlast::vfunction2",
+   "symbol": "?vfunction2@tFx_HellboreBlast@@UAEXPAX@Z",
+   "unit": "unsorted/tFx_HellboreBlast.cpp",
+   "size": 700,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004f7fee": {
    "name": "FUN_004f7fee",
@@ -42427,6 +42643,24 @@
    "exact": true,
    "recorded": "2026-12-05"
   },
+  "0x00512c83": {
+   "name": "tAIPhaserOfficer::vfunction3_for_tPriorityPowerRequest",
+   "symbol": "?vfunction3_for_tPriorityPowerRequest@tAIPhaserOfficer@@UAEMPAHHM@Z",
+   "unit": "unsorted/tAIPhaserOfficer.cpp",
+   "size": 251,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x00512d7e": {
+   "name": "FUN_00512d7e",
+   "symbol": "?fn_00512d7e@tAIPhaserOfficer@@QAEMXZ",
+   "unit": "unsorted/tAIPhaserOfficer.cpp",
+   "size": 182,
+   "score": 49.491,
+   "exact": false,
+   "recorded": "2026-12-23"
+  },
   "0x005135af": {
    "name": "tAIPlasmaOfficer::vfunction6_for_tAIOfficer",
    "symbol": "?vfunction6_for_tAIOfficer@tAIPlasmaOfficer@@QAEHPAHDH@Z",
@@ -43156,6 +43390,15 @@
    "exact": true,
    "recorded": "2026-12-02"
   },
+  "0x0051aa59": {
+   "name": "tAIShieldReinforcementOfficer::tAIShieldReinforcementOfficer",
+   "symbol": "??0tAIShieldReinforcementOfficer@@QAE@H@Z",
+   "unit": "unsorted/tAIShieldReinforcementOfficer.cpp",
+   "size": 145,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x0051aaea": {
    "name": "tAIShieldReinforcementOfficer::scalar_deleting_destructor",
    "symbol": "??_GtAIShieldReinforcementOfficer@@UAEPAXI@Z",
@@ -43182,6 +43425,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-14"
+  },
+  "0x0051abd6": {
+   "name": "FUN_0051abd6",
+   "symbol": "?fn_0051abd6@tAIShieldReinforcementOfficer@@QAEXPAH@Z",
+   "unit": "unsorted/tAIShieldReinforcementOfficer.cpp",
+   "size": 133,
+   "score": 35.556,
+   "exact": false,
+   "recorded": "2026-12-23"
   },
   "0x0051ac5b": {
    "name": "FUN_0051ac5b",
@@ -43218,6 +43470,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-14"
+  },
+  "0x0051ace0": {
+   "name": "tAIShieldReinforcementOfficer::vfunction2_for_tExtraEnergyRequest",
+   "symbol": "?vfunction2@tAIShieldReinforcementOfficer@@UAEXXZ",
+   "unit": "unsorted/tAIShieldReinforcementOfficer.cpp",
+   "size": 266,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x0051adea": {
    "name": "tAIShieldReinforcementOfficer::vfunction6_for_tExtraEnergyRequest",
@@ -72874,6 +73135,15 @@
    "exact": true,
    "recorded": "2026-12-17"
   },
+  "0x005eacad": {
+   "name": "FUN_005eacad",
+   "symbol": "?fn_005eacad@tMovementArrow@@QAEXXZ",
+   "unit": "unsorted/tMovementArrow.cpp",
+   "size": 166,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x005ead53": {
    "name": "tMovementArrow::~tMovementArrow",
    "symbol": "??1tMovementArrow@@UAE@XZ",
@@ -73314,6 +73584,15 @@
    "score": 73.685,
    "exact": false,
    "recorded": "2026-12-14"
+  },
+  "0x005ed21c": {
+   "name": "tMetaClientMissionPanel::vfunction19",
+   "symbol": "?fn_slot18@tMetaClientMissionPanel@@UAEXXZ",
+   "unit": "unsorted/tMetaClientMissionPanel.cpp",
+   "size": 309,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x005ed4c3": {
    "name": "FUN_005ed4c3",

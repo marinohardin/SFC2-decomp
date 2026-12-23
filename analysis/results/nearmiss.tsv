@@ -30,7 +30,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00416a0e	tEntityShip::vfunction26	unsorted/tEntityShip.cpp	structural	23.668	190	0	
 0x0041ddbd	tEntity_ESG::vfunction71	unsorted/tEntity_ESG.cpp	structural	83.206	22	0	
 0x0041e79a	tEntity_Seeker::vfunction26	unsorted/tEntity_Seeker.cpp	order	95.969	6	0	
-0x0041ef62	tNetMsg_kCreateSeekerAtPoint::~tNetMsg_kCreateSeekerAtPoint	unsorted/tNetMsg_kCreateSeekerAtPoint.cpp	structural	94.623	11	0	
 0x0042192f	tEntityControlShip::tEntityControlShip	unsorted/tEntityControlShip.cpp	structural	11.143	262	0	
 0x00421ea9	tEntityControlShip::vfunction13	unsorted/tEntityControlShip.cpp	structural	17.879	372	0	
 0x00423165	FUN_00423165	unsorted/fn_00423000.cpp	structural	61.436	38	0	
@@ -170,8 +169,10 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00510b46	FUN_00510b46	unsorted/fn_005109D2.cpp	structural	46.667	4	0	
 0x00512172	FUN_00512172	unsorted/tAIESGOfficer.cpp	structural	60.741	34	0	
 0x00512711	tAIHeavyPhaserOfficer::vfunction18_for_tAIOfficer	unsorted/tAIHeavyPhaserOfficer.cpp	structural	44.091	23	0	
+0x00512d7e	FUN_00512d7e	unsorted/tAIPhaserOfficer.cpp	structural	49.491	40	0	
 0x0051460b	tAIWeaponOfficer::vfunction16_for_tAIOfficer	unsorted/tAIWeaponOfficer.cpp	structural	95.926	8	0	
 0x00514f4b	tAIDefensiveOfficer::vfunction6_for_tAIOfficer	unsorted/tAIDefensiveOfficer.cpp	structural	58.292	22	0	
+0x0051abd6	FUN_0051abd6	unsorted/tAIShieldReinforcementOfficer.cpp	structural	35.556	61	0	
 0x0051d97a	tClientThread::scalar_deleting_destructor	unsorted/tClientThread.cpp	structural	8.235	18	0	
 0x0051dae7	tAICaptain::tAICaptain	unsorted/tAICaptain.cpp	structural	10.020	1237	0	
 0x0051e454	tAICaptain::vfunction3	unsorted/tAICaptain.cpp	order	98.361	2	0	
