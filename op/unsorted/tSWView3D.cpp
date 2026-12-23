@@ -7,8 +7,15 @@
 #include "unsorted/tSWView3D.h"
 #include "Tiger/tinifile.h"
 #include "unsorted/tTexInfo.h"
+#include "unsorted/tGLPixFmt.h"
+#include "unsorted/tGLRectI.h"
+#include "unsorted/tGLSurface.h"
+#include "unsorted/tGLSurfMgr.h"
 class tBasicFile;
 tBasicFile *_NewBasicFileCRT();
+
+static unsigned long kWhiteRGBA = 0xffffffff;    // HYPOTHESIS: the type; mInit reads it as a tGLRgbQuad
+static unsigned long gNativeWhite;   // the same colour packed for the view's pixel format
 
 // HYPOTHESIS: field_1f68 is an object whose slot +0x2c returns an object with a slot +0x48 that
 // takes the colour at field_1f5c, widened to 32 bits, and the clipped rectangle.
@@ -69,12 +76,42 @@ public:
 	virtual void *v11();
 };
 
-extern char *g_008846b4;
-extern char *g_008846b8;
 extern int g_00c7c10c;
 void __stdcall fn_0069f5d0(void *, int);
 tGLSurfMgr *dmpCreateGDISurfMgr();
 tGLSurfMgr *dmpCreateDDSurfMgr();
+
+// The original expands this in mInit; the game's own copy is at 0x004b65af.
+inline unsigned long tGLPixFmt::operator()( const tGLRgbQuad& color ) const
+{
+	return ( ( color.field_0x02 >> field_0004[0].field_0004 ) << field_0004[0].field_0008 ) |
+		( ( color.field_0x01 >> field_0004[1].field_0004 ) << field_0004[1].field_0008 ) |
+		( ( color.field_0x00 >> field_0004[2].field_0004 ) << field_0004[2].field_0008 ) |
+		( ( color.field_0x03 >> field_0004[3].field_0004 ) << field_0004[3].field_0008 );
+}
+
+// Expanded in mEnumDispModes and mInit. The DirectDraw manager, unless QSDEBUG.INI asks for the
+// other one or DirectDraw fails.
+inline tGLSurfMgr *GetSurfaceManager()
+{
+	static const char *kINIFilename = "QSDEBUG.INI";
+	static const char *kStrSection = "Software3D";
+	bool debug = false;
+	tINIFile *ini = tINIFile::mNewINIFile(kINIFilename, _NewBasicFileCRT);
+	if (ini) {
+		tINISection *section = ini->mGetSection(kStrSection, 0);
+		if (section) {
+			unsigned long value = section->mGetInt32u("debug", 0xffffffff);
+			if (value != 0xffffffff && value > 0)
+				debug = true;
+		}
+		ini->mRelease();
+	}
+	tGLSurfMgr *made = 0;
+	if (!(ini && debug))
+		made = dmpCreateDDSurfMgr();
+	return made ? made : dmpCreateGDISurfMgr();
+}
 
 // FUNCTION: STARFLEETOP 0x0069f3b0
 tSWView3D::tSWView3D()
@@ -109,7 +146,7 @@ tSWView3D::~tSWView3D()
 {
 	tSWView3D::mDone();
 	// HYPOTHESIS: the inlined ~tGLPixFmt of the member at +0x5f6c resets its vtable (0x007959d8).
-	// MATCH-ONLY: stored as a raw address, the class is not in a shared header.
+	// MATCH-ONLY: stored as a raw address, see field_5f6c in the header.
 	*(unsigned long *)field_5f6c = 0x007959d8;
 }
 
@@ -119,22 +156,8 @@ unsigned char tSWView3D::mEnumDispModes(fn_0069f510_Callback a, void *b)
 	fn_0069f510_Device *device = (fn_0069f510_Device *)field_1f68;
 	bool created = false;
 	if (!device) {
-		bool debug = false;
 		created = true;
-		tINIFile *ini = tINIFile::mNewINIFile(g_008846b4, _NewBasicFileCRT);
-		if (ini) {
-			tINISection *section = ini->mGetSection(g_008846b8, 0);
-			if (section) {
-				unsigned long value = section->mGetInt32u("debug", 0xffffffff);
-				if (value != 0xffffffff && value > 0)
-					debug = true;
-			}
-			ini->mRelease();
-		}
-		void *made = 0;
-		if (!(ini && debug))
-			made = dmpCreateDDSurfMgr();
-		device = (fn_0069f510_Device *)(made ? made : dmpCreateGDISurfMgr());
+		device = (fn_0069f510_Device *)GetSurfaceManager();
 		if (!device)
 			return false;
 	}
@@ -147,16 +170,60 @@ unsigned char tSWView3D::mEnumDispModes(fn_0069f510_Callback a, void *b)
 	return result;
 }
 
-// The class of the texture slots, tTexInfo, is in unsorted/tTexInfo.h; these lines keep the line
-// numbers.
-//
-//
-//
+// FUNCTION: STARFLEETOP 0x0069f600
+unsigned char tSWView3D::mInit(void *a, void *b, int c, int d, const tGLRectI *rect, unsigned char f, unsigned char g)
+{
+	field_1f68 = GetSurfaceManager();
+	if (!field_1f68)
+		return false;
+
+	mInitExt();
+	field_1f60 = (int)a;
+	field_1f64 = (int)b;
+	field_1f5c = 0;
+
+	unsigned char ok;
+	if (g) {
+		ok = ((tGLSurfMgr *)field_1f68)->mInitFullScreenFlipping(16, c, d, a, b, 2);
+		if (!ok)
+			ok = ((tGLSurfMgr *)field_1f68)->mInitFullScreenBitBlt(16, c, d, c, d, a, b);
+	} else {
+		ok = ((tGLSurfMgr *)field_1f68)->mInitWindowed(16, c, d, a, b);
+	}
+	if (!ok) {
+		((tGLSurfMgr *)field_1f68)->mDone();
+		field_1f68 = ((tGLSurfMgr *)field_1f68)->mDispose();
+		return false;
+	}
+
+	int width = rect->right - rect->left;
+	int height = rect->bottom - rect->top;
+	mSetViewport(width < 0 ? 0 : width, height < 0 ? 0 : height, rect->left, rect->top);
+
+	if (f) {
+		field_5fb8 = c;
+		field_5fbc = d;
+		field_5fc0 = c * 2;
+		field_5fb4 = new unsigned short[c * d];
+		if (!field_5fb4) {
+			mDone();
+			return false;
+		}
+	}
+
+	mSetPixelFormat(((tGLSurfMgr *)field_1f68)->mGetBackBuffer()->mGetPixFmt());
+	gNativeWhite = (*(const tGLPixFmt *)field_5f6c)((const tGLRgbQuad &)kWhiteRGBA);
+	field_5fc4 = false;
+	field_0x1ed8 = false;
+	field_5fc5 = true;
+	field_5fc6 = true;
+	return true;
+}
 
 // FUNCTION: STARFLEETOP 0x0069f850
 unsigned char tSWView3D::mInitFullscreen(void *a, void *b, int c, int d, const tGLRectI *rect, unsigned char f)
 {
-	// HYPOTHESIS: tGLRectI is only forward-declared here, so the rectangle is four ints.
+	// HYPOTHESIS: the rectangle is a tGLRectI in the original.
 	int local[4];
 	if (!rect) {
 		rect = (const tGLRectI *)local;

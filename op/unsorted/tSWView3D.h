@@ -6,6 +6,7 @@
 
 #include "unsorted/tView3DExt.h"
 
+class tGLPixFmt;
 class tGLSurfMgr;
 
 // The layout below puts tSWView3D's first member at 0x1f4c, where tView3DExt ends (its own code
@@ -62,9 +63,9 @@ public:
 
 	// Members the virtuals above call: not virtual, read and write this class's fields.
 	void fn_006adf80(int, void *, void *, void *);    // 0x006adf80, draws a triangle: a texture slot and three vertices
-	void fn_006b11a0(void *);    // 0x006b11a0, copies a tGLPixFmt into field_5f6c
 
 private:
+	void mSetPixelFormat(const tGLPixFmt &);    // 0x006b11a0, copies a tGLPixFmt into field_5f6c
 	unsigned char mInit(void *, void *, int, int, const tGLRectI *, unsigned char, unsigned char);    // 0x0069f600, opens the view for mInitFullscreen and mInitWindowed
 
 protected:
@@ -86,8 +87,10 @@ public:
 	// The texture slots, indexed from 1 by 0x006b2280, 0x006b23c0 and 0x006b2500; the constructor
 	// clears them and 0x0069f900 deletes each one through its virtual destructor.
 	tTexInfo *field_1f6c[0x1000];
-	// HYPOTHESIS: a tGLPixFmt (0x3c bytes; constructor 0x006a0ee0, vtable 0x007959d8, copied by
-	// 0x006b11a0). Kept as bytes: its class is declared only inside its own unit. The shifts
+	// The view's tGLPixFmt, copied by 0x006b11a0: the original's constructor builds it with
+	// tGLPixFmt's (0x006a0ee0, the id 2) and ~tSWView3D unwinds it.
+	// MATCH-ONLY: kept as bytes. As a tGLPixFmt member it makes both exact, but this unit then
+	// emits copies of ~tGLPixFmt unlike the game's (0x0040b4bf, 0x0040b4c6). The shifts
 	// 0x006b1230 reads are its members at +0x5f74, +0x5f78, +0x5f80, +0x5f84, +0x5f8c,
 	// +0x5f90, +0x5f98 and +0x5f9c, and its mode is the int at +0x5fa0.
 	unsigned char field_5f6c[0x3c];
