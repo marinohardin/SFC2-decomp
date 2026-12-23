@@ -6652,7 +6652,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dca7d	function	fn_004dca7d	tESG2	?vfunction152@tESG2@@UAEXH@Z	claim		none
 0x004dcaca	function	fn_004dcaca	tESG2	?vfunction148@tESG2@@UAEXXZ	claim		none
 0x004dcb48	function	fn_004dcb48	tESG2				vtable
-0x004dccce	function	fn_004dccce	tESG2				vtable
+0x004dccce	function	fn_004dccce	tESG2	?vfunction149@tESG2@@UAEHHD@Z	claim		vtable
 0x004dcdde	function	tNetMsg_kCreateESG::~tNetMsg_kCreateESG	tNetMsg_kCreateESG				rtti
 0x004dcf2c	function	fn_004dcf2c	tESG2				vtable
 0x004dd1e5	function	fn_004dd1e5	tESG2	?vfunction134@tESG2@@UAE_NXZ	claim		none
