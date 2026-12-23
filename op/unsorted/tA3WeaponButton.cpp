@@ -1,4 +1,7 @@
 #include "unsorted/tA3WeaponButton.h"
+#include "unsorted/tSurface.h"
+
+extern float g_007a166c;
 
 // FUNCTION: STARFLEETOP 0x004d6033
 tA3WeaponButton::tA3WeaponButton()
@@ -62,6 +65,35 @@ void tA3WeaponButton::vfunction54( int n )
 			vfunction61();
 		}
 		fn_0045f4c2();
+	}
+}
+
+// MATCH-ONLY: a helper the original inlined, so the value is loaded before the division.
+inline float ArrayEntry( const float *values, int i )
+{
+	return values[i];
+}
+
+// FUNCTION: STARFLEETOP 0x004d61cd
+void tA3WeaponButton::vfunction8( const tRect *area )
+{
+	if (!field_17c && field_14 && area && (field_40 & 1))
+	{
+		tObjBase::vfunction8(area);
+		if (field_1cc)
+			field_14->fn_00675280(field_1cc, field_3C.x, field_3C.y, area, 0, 1);
+		if (field_1c8)
+		{
+			tRect r = field_34;
+			float max = field_1b8;
+			r.right = (short)((max < g_007a166c ? 0.0f : ArrayEntry(field_1a4, 0) / max) * field_19c + r.left);
+			r.mClip(area);
+			field_14->fn_00675280(field_1c8, field_3C.x, field_3C.y, &r, 0, 1);
+		}
+	}
+	else if (field_17c == 1)
+	{
+		tControl::vfunction18();
 	}
 }
 

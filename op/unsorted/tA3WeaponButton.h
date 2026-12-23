@@ -49,14 +49,17 @@ public:
 	// HYPOTHESIS: slot 60; 0x004d57ba calls it with no argument.
 	virtual void vfunction61();
 
-	char field_19c[0x1a4 - 0x19c];
+	float field_19c;	// 0x004d61cd scales the charge bar by it
+	char field_1a0[0x1a4 - 0x1a0];
 	// HYPOTHESIS: the array's length; 0x004d5706 indexes it and 0x004d5887 writes +0x1b8.
 	float field_1a4[5];
 	float field_1b8;
 	float field_1bc;	// 0x004d572f's level
 	char field_1c0[0x1c4 - 0x1c0];
 	bool field_1c4;
-	char field_1c5[0x1d0 - 0x1c5];
+	char field_1c5[0x1c8 - 0x1c5];
+	c_tScrollBar_FieldA8 *field_1c8;
+	c_tScrollBar_FieldA8 *field_1cc;
 	int field_1d0;	// HYPOTHESIS: the type; 0x004d56e5 only tests it for 0
 	char field_1d4[0x1fc - 0x1d4];
 };
@@ -66,6 +69,7 @@ class tA3WeaponButton : public tWeaponButtonBase
 public:
 	tA3WeaponButton();
 	virtual ~tA3WeaponButton();
+	virtual void vfunction8( const tRect *area );
 	// 0x004d608d (ret 4): the override of tVarImageBtn's slot 47.
 	virtual void vfunction48( int arg );
 	virtual void vfunction54( int n );

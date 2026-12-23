@@ -6353,7 +6353,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d6078	function	tWeaponButtonBase::~tWeaponButtonBase	tWeaponButtonBase	??1tA3WeaponButton@@UAE@XZ	callers		rtti
 0x004d608d	function	fn_004d608d	tA3WeaponButton	?vfunction48@tA3WeaponButton@@UAEXH@Z	claim		vtable
 0x004d6120	function	fn_004d6120	tA3WeaponButton	?vfunction54@tA3WeaponButton@@UAEXH@Z	claim		vtable
-0x004d61cd	function	fn_004d61cd	tA3WeaponButton				vtable
+0x004d61cd	function	fn_004d61cd	tA3WeaponButton	?vfunction8@tA3WeaponButton@@UAEXPBUtRect@@@Z	claim		vtable
 0x004d62c3	function	fn_004d62c3	tA3WeaponButton				vtable
 0x004d6341	function	fn_004d6341	tA3WeaponButton				vtable
 0x004d6449	function	fn_004d6449	tA3WeaponButton				vtable
