@@ -2988,7 +2988,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004542c4	function	fn_004542c4	tIndividualShipSystemList				vtable
 0x00454339	function	fn_00454339		?fn_00454339@@YAHI@Z	claim		none
 0x004543e9	function	fn_004543e9	tTractorSystem	?vfunction95@tTractorSystem@@UAEMXZ	claim		none
-0x00454403	function	tTractorSystem::tTractorSystem	tTractorSystem				rtti
+0x00454403	function	tTractorSystem::tTractorSystem	tTractorSystem	??0tTractorSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	claim		rtti
 0x004545cb	function	fn_004545cb	tEntityAsteroid	?vfunction18@tEntityAsteroid@@UAEHXZ	claim		none
 0x004545cf	function	tTractorSystem::scalar_deleting_destructor	tTractorSystem	??_GtTractorSystem@@UAEPAXI@Z	claim		rtti
 0x004545eb	function	tTractorSystem::~tTractorSystem	tTractorSystem	??1tTractorSystem@@UAE@XZ	claim		claim
