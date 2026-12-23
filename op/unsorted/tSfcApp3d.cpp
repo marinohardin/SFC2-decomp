@@ -164,7 +164,7 @@ fn_007134c0_Object *fn_007134c0();
 void fn_0040cdb8();
 void fn_0040b14a();
 bool fn_00469e75(int, int);
-void fn_004ece00();
+bool fn_004ece00();
 
 // HYPOTHESIS: settings globals vfunction21 reads from "3D" and "UI".
 extern char g_b008584a2;    // "backdrop"

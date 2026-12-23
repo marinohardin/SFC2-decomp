@@ -23,6 +23,36 @@ typedef void (*fn_005d80e0_NoArg)();
 
 extern tFx_Base *g_0092f470;
 extern long g_0092f5fc[7];
+extern float g_0092f618;
+extern float g_0092f61c;
+extern double g_00c7c148;
+
+// HYPOTHESIS: the effects' textures: a file name and the two values 0x004ece80 loads it with.
+struct fn_004ece00_Entry
+{
+	const char *m_00;
+	char m_04;
+	long m_08;
+};
+
+extern const fn_004ece00_Entry g_007a9818[7];
+
+long fn_004ece80(const char *, char, long);
+void fn_00509970();
+void fn_00509df5();
+
+// FUNCTION: STARFLEETOP 0x004ece00
+bool fn_004ece00()
+{
+	static tObject_0040ce21 report("Holy Frijoles");
+	for (int i = 0; i < 7; i++)
+		g_0092f5fc[i] = fn_004ece80(g_007a9818[i].m_00, g_007a9818[i].m_04, g_007a9818[i].m_08);
+	g_0092f618 = 0.0f;
+	g_0092f61c = g_00c7c148 * 1e-06;
+	fn_00509970();
+	fn_00509df5();
+	return true;
+}
 
 // FUNCTION: STARFLEETOP 0x004ecee3
 void fn_004ecee3()
