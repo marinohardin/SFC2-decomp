@@ -2130,7 +2130,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043a4dc	function	tOfficerSystem::~tOfficerSystem	tOfficerSystem				rtti
 0x0043a520	function	fn_0043a520	tOfficerSystem				vtable
 0x0043a536	function	fn_0043a536	tOfficerSystem				vtable
-0x0043a591	function	tScienceOfficerSystem::tScienceOfficerSystem	tScienceOfficerSystem				rtti
+0x0043a591	function	fn_0043a591	tOfficerGroupSystem				vtable
 0x0043a814	function	tCaptainOfficerSystem::scalar_deleting_destructor	tCaptainOfficerSystem	??_GtCaptainOfficerSystem@@UAEPAXI@Z	claim		rtti
 0x0043a830	function	tCaptainOfficerSystem::~tCaptainOfficerSystem	tCaptainOfficerSystem	??1tCaptainOfficerSystem@@UAE@XZ	claim		claim
 0x0043a874	function	tScienceOfficerSystem::scalar_deleting_destructor	tScienceOfficerSystem	??_GtScienceOfficerSystem@@UAEPAXI@Z	claim		rtti
