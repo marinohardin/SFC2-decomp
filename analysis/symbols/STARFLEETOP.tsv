@@ -18618,12 +18618,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a03c0	function	tGLDC::mFillRect	tGLDC				sdk
 0x006a0410	function	tGLDC::mCopyBits	tGLDC				sdk
 0x006a0460	function	tTexMgrBmp::mNewBasicFile	tTexMgrBmp				sdk
-0x006a0490	function	tTexMgr::tTexMgr	tTexMgr				sdk
-0x006a04d0	function	tTexMgr::~tTexMgr	tTexMgr				sdk
-0x006a0570	function	tTexMgr::mInit	tTexMgr				sdk
+0x006a0490	function	tTexMgr::tTexMgr	tTexMgr	??0tTexMgr@@QAE@H@Z	add		sdk
+0x006a04d0	function	tTexMgr::~tTexMgr	tTexMgr	??1tTexMgr@@QAE@XZ	add		sdk
+0x006a0570	function	tTexMgr::mInit	tTexMgr	?mInit@tTexMgr@@QAEEPBD@Z	add		sdk
 0x006a0740	function	fn_006a0740					none
 0x006a0760	function	tTexBmp::~tTexBmp	tTexBmp				rtti
-0x006a0770	function	tTexMgr::mDone	tTexMgr				sdk
+0x006a0770	function	tTexMgr::mDone	tTexMgr	?mDone@tTexMgr@@QAEXXZ	add		sdk
 0x006a07d0	function	tTexMgr::mNewTexBmp	tTexMgr	?mNewTexBmp@tTexMgr@@QAEHPBD@Z	callers		sdk
 0x006a08e0	function	tTexMgr::mDeleteTexBmp	tTexMgr	?mDeleteTexBmp@tTexMgr@@QAEXH@Z	callers		sdk
 0x006a0920	function	tTexMgr::mIDToTexBmp	tTexMgr	?mIDToTexBmp@tTexMgr@@QAEPAVtTexBmp@@H@Z	callers		sdk
@@ -18700,7 +18700,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a5c80	function	tTexBmp::mReadBMP	tTexBmp	?mReadBMP@tTexBmp@@MAEXPAVtBasicFile@@@Z	claim		claim
 0x006a5f50	function	tTexBmp::mReadPCX	tTexBmp	?mReadPCX@tTexBmp@@MAEXPAVtBasicFile@@@Z	claim		claim
 0x006a62f0	function	tTexBmp::mLock	tTexBmp	?mLock@tTexBmp@@QAE_NXZ	claim		claim
-0x006a6500	function	tTexBmp::mUnlock	tTexBmp	?fn_006a6500@tTexBmp@@QAEXXZ	callers		sdk
+0x006a6500	function	tTexBmp::mUnlock	tTexBmp	?mUnlock@tTexBmp@@QAEEXZ	add		sdk
 0x006a65b0	function	twDLLMgrBase::twDLLMgrBase_Constructor_or_Destructor	twDLLMgrBase				rtti
 0x006a65d0	function	fn_006a65d0	twView3DMgrDLL				vtable
 0x006a6680	function	fn_006a6680	twView3DMgrDLL				vtable

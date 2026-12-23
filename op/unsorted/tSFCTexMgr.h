@@ -55,19 +55,34 @@ public:
     virtual char vfunction5(int handle);
 };
 
-// HYPOTHESIS: the texture handle table built at 0x006a0490 (0x1000 slots); its own unit has not
-// landed, so it is declared here with the members used, by their SDK symbols. The list pointer is
-// a protected static member, so the managers that read it are declared friends here.
+class tTexMgrBmp;
+class tZipInfoMgr;
+
+// The texture handle table built at 0x006a0490 (0x1000 slots; a handle is the index + 1), with its
+// members by their SDK symbols. The list pointer (0x00c7c118) is a protected static member, so the
+// managers that read it are declared friends here. No vtable.
 class tTexMgr
 {
     friend class tSFCTexMgr;
     friend class tSFCTexMgrEx;
 public:
+    tTexMgr(int param_1);                     // 0x006a0490
+    ~tTexMgr();                               // 0x006a04d0
+    unsigned char mInit(const char *zipName); // 0x006a0570: the slots, and the archive when named
+    void mDone();                             // 0x006a0770
     int mNewTexBmp(const char *name);
     void mDeleteTexBmp(int handle);
     tTexBmp* mIDToTexBmp(int handle);
 protected:
+    tTexMgrBmp* m0000[0x1000];
+    tTexMgr* m4000;                           // the next table of fList
+    int m4004;                                // the constructor's argument
+    tZipInfoMgr* m4008;
+
     static tTexMgr* fList;
 };
+
+// HYPOTHESIS: nothing past +0x4008 is used by any method, and the one table is a global.
+typedef char tTexMgr_size_is_0x400c[sizeof(tTexMgr) == 0x400c ? 1 : -1];
 
 #endif

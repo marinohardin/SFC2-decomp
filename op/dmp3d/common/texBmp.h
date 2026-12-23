@@ -9,6 +9,11 @@ class tBasicFile;
 class tTexBmp
 {
 public:
+	// Inlined into the derived classes' constructors (0x004b666e, tTexMgr::mInit 0x006a0570): it
+	// calls mResetDataMembers. Defined in unsorted/tTexMgrBmp.h: a body here moves the code of
+	// mReadPCX (0x006a5f50) in this class's own unit.
+	tTexBmp( void );
+
 	virtual tBasicFile	*vfunction1( void );				// slot 0: create the file object
 protected:
 	virtual void	mInitAsBMP( tBasicFile *file );			// slot 1: read the headers
@@ -24,7 +29,8 @@ protected:
 	void			mResetDataMembers( void );				// clear the description
 public:
 	bool			mLock( void );							// read the pixels on first lock
-	// The counterpart of mLock; tSFCTexMgrEx::vfunction4 calls it after mLock.
+	// The counterpart of mLock; tSFCTexMgrEx::vfunction4 calls it after mLock. 0x006a6500: 0 when
+	// not locked, else 1; the last unlock frees field_13c and field_140.
 	unsigned char	mUnlock( void );
 
 	long			field_04;		// 1 for a Windows header, 2 for an OS/2 core header
@@ -37,7 +43,7 @@ public:
 	long			field_120;		// bytes per row, padded to 4
 	unsigned char	field_124;		// rows stored bottom-up
 	long			field_128;		// image size in bytes
-	long			field_12c;
+	long			field_12c;		// lock count (mUnlock counts it down)
 	long			field_130;		// file position of the pixel data
 	long			field_134;		// file position of the palette
 	long			field_138;		// palette entry count
