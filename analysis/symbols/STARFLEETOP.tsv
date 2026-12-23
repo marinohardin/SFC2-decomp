@@ -5351,7 +5351,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c00b5	function	tVisObject::scalar_deleting_destructor	tVisObject				rtti
 0x004c00d1	function	tVisObject::~tVisObject	tVisObject				rtti
 0x004c010b	function	fn_004c010b	tShipSpeedBar				vtable
-0x004c019f	function	fn_004c019f	tShipSpeedBar				vtable
+0x004c019f	function	fn_004c019f	tShipSpeedBar	?vfunction55@tShipSpeedBar@@UAEXM@Z	claim		vtable
 0x004c022e	function	fn_004c022e					none
 0x004c0238	function	fn_004c0238					none
 0x004c025f	function	fn_004c025f	tGameSpeedBar	?vfunction49@tGameSpeedBar@@UAEXXZ	claim		none
