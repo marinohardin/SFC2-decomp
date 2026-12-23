@@ -9,15 +9,15 @@
 
 #include "unsorted/tChatChannel.h"
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052a2a7_owner
-{
-public:
-	int fn_0052a2a7();
+#include "unsorted/fn_0052a2a7_owner.h"
+// The declaration that stood here is in that header; the blank lines keep this unit's
+// line numbers.
 
-	char	pad00[0x128];
-	int	m_128;
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052a2a7
 int fn_0052a2a7_owner::fn_0052a2a7()

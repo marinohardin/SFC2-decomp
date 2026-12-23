@@ -3142,7 +3142,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045b7ad	function	fn_0045b7ad					none
 0x0045b82f	function	fn_0045b82f					none
 0x0045b962	function	fn_0045b962					none
-0x0045b97d	function	tNetMsg_kTeamScriptDescription::~tNetMsg_kTeamScriptDescription	tNetMsg_kTeamScriptDescription				rtti
+0x0045b97d	function	tNetMsg_kTeamScriptDescription::~tNetMsg_kTeamScriptDescription	tNetMsg_kTeamScriptDescription	?fn_0045b97d@@YAXXZ	claim		rtti
 0x0045ba15	function	fn_0045ba15	tNetMsg_kTeamScriptDescription				vtable
 0x0045ba1b	function	fn_0045ba1b					none
 0x0045bd12	function	fn_0045bd12					none

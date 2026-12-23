@@ -3,6 +3,44 @@
 
 #include "unsorted/tCurrentTime.h"
 
+#include "unsorted/tNetMsg_kTeamScriptDescription.h"
+#include "unsorted/C_0052a2b5.h"
+#include "unsorted/C_0060e11e.h"
+#include "unsorted/fn_0052a2a7_owner.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tObject_0090be60.h"
+
+C_0060e11e *fn_0060e11e();
+
+// HYPOTHESIS: queues one team description per team whose record has +0x1c clear. The symbol
+// table takes it for the destructor from the vtable store of the inlined constructor, but it
+// loops and reads no this, so it is written as a free function.
+// FUNCTION: STARFLEETOP 0x0045b97d
+void fn_0045b97d()
+{
+	C_0060e11e *teams = fn_0060e11e();
+	int count = ((fn_0052a2a7_owner *)teams)->fn_0052a2a7();
+	for (int i = 0; i < count; i++)
+	{
+		C_0052a2b5 *record = teams->fn_0052a2b5(i);
+		if (record && record->m_1c == 0)
+		{
+			// HYPOTHESIS: 0x00426f1a returns the team's object; +0xe0 is its race.
+			char *team = (char *)gObject_0090be60->fn_00426f1a(i);
+			int race = -2;
+			if (team)
+				race = *(int *)(team + 0xe0);
+			tNetMsg_kTeamScriptDescription msg;
+			msg.fTeam = i;
+			msg.fRace = race;
+			msg.fHumanControlled = false;
+			msg.fTeamTag = record->m_184;
+			msg.fTeamActorID = record->m_188;
+			gNetControl.mQueueMsg(&msg, tNetMsg::kTeamScriptDescription, -1, -1.0);
+		}
+	}
+}
+
 // HYPOTHESIS: the compiler's implicit memberwise assignment, written out.
 // FUNCTION: STARFLEETOP 0x0045be62
 tCurrentTime& tCurrentTime::operator=( const tCurrentTime& other )
