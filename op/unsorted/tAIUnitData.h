@@ -101,6 +101,8 @@ public:
 	int field_146c;
 
 	tAIUnitData();
+	// HYPOTHESIS: 0x00520bea, the parameter's type is not recovered.
+	tAIUnitData(long param_1);
 
 	int fn_00520cba(int a, int b, float c, char d);
 	Entry* fn_00520d38(int a);
