@@ -176,7 +176,9 @@ public:
     void fn_0044fb0a(int param_1);
     void fn_0044fd2b(int param_1, int param_2);
     void fn_0044ff32();
-    void fn_004507b2();
+    // HYPOTHESIS: as fn_004503ae, for a seeker of kind 0x33; takes one off field_c4's value, or
+    // sets field_4d4 to try again while the ship is too fast.
+    bool fn_004507b2();
 
     int field_7c;
     // HYPOTHESIS: a list of owned objects; the destructor (0x0044e844) destroys it with the

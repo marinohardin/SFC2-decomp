@@ -143,3 +143,47 @@ bool tShuttleBaySystem::fn_0045063f()
     }
     return false;
 }
+
+// HYPOTHESIS: launches a seeker of kind 0x33 and takes one off field_c4's value. Above speed 40
+// it warns, has the helm slow the ship down and sets field_4d4, so that the update tries again.
+// MATCH-ONLY: the cast to tObject_00525081; tEntityMgr has no declaration of 0x00525081.
+// FUNCTION: STARFLEETOP 0x004507b2
+bool tShuttleBaySystem::fn_004507b2()
+{
+    tEntityShip* ship = (tEntityShip*)field_2c->vfunction108();
+    if (field_2c && field_2c->vfunction44() == true)
+    {
+        field_4d4 = false;
+        return false;
+    }
+    if (field_c4 > 0 && field_3b8 >= 1.0f && ship && fn_0045022a())
+    {
+        if (ship->vfunction63() <= 40.0f)
+        {
+            ship->vfunction62();
+            tNetMsg_kCreateSeeker msg;
+            msg.field_04 = -1;
+            msg.field_0d = 0xff;
+            msg.field_0c = 0x33;
+            msg.field_0e = 0;
+            msg.field_10 = 0;
+            msg.field_12 = 0;
+            msg.field_08 = g_008e1060.mGetNextPlayerID();
+            gNetControl.mQueueMsg(&msg, 0xb, vfunction37(), 0.0);
+            field_c4 = field_c4 - 1;
+            tMinMaxFloat* value = &field_3b8;
+            value->vfunction3(0.0f);
+            field_4d4 = false;
+            return true;
+        }
+
+        tObject_0043c0f2* helm = (tObject_0043c0f2*)((tShipSystems*)ship->field_ad4)->vfunction80();
+        tID id = ship->fID;
+        if (((tObject_00525081*)&g_008e1060)->fn_00525081() == id)
+            g_0096908c->vfunction5("WeaselWarning", 0, (long)g_0079de88, 0.25f);
+        if (helm && helm->field_0xf8)
+            helm->fn_0043c56c(1);
+        field_4d4 = true;
+    }
+    return false;
+}
