@@ -1,6 +1,41 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00412F67.cpp
-// Functions: 0x00412f67 to 0x00412f67, 1 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+// Evidence:  marker (original file unknown)
+
+#include "Source/entity/entity_physical.h"
+
+// FUNCTION: STARFLEETOP 0x00412f67
+tPhysicalEntity::tPhysicalEntity()
+{
+	fClassification |= 1;
+	field_0x88 = 0;
+	field_0x8c = 0;
+	field_0x90 = 0;
+	field_0x92 = 0;
+	field_0x94 = 0;
+	field_0xdc = -1;
+	field_0xe0 = 0;
+	field_0xe2 = 0;
+	field_0xe4 = 0;
+	field_0xe6.mSet(0.0f, 0.0f, 0.0f);
+	field_0xf2.mSet(0.0f, 0.0f, 0.0f);
+	field_0x100 = 0;
+	field_0x104 = -1;
+	field_0x108 = -1;
+	field_0x10c = 0;
+	field_0x110 = false;
+	field_0x114 = 0;
+	field_0x118 = 0;
+	*(char *)&field_0x11c = 0;
+	field_0x13c[0] = 0;
+	field_0x15c[0] = 0;
+	field_0x17c = 0.0f;
+	field_0x180 = 0;
+	field_0x184 = 0;
+	field_0x188 = 0;
+	field_0x18c = -1;
+	field_0x190 = false;
+	field_0x194 = -1;
+	field_0x198.mSet(0.0f, 0.0f, 0.0f);
+	field_0x1b4 = 0;
+	field_0x1b8 = 0;
+}

@@ -19,6 +19,67 @@ void tPhysicalEntity::vfunction47(int aID)
 	}
 }
 
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+
+// FUNCTION: STARFLEETOP 0x004140fc
+// HYPOTHESIS: one pass over the threat list from its end: drops the IDs that no longer name an
+// entity and moves the nearer entities towards the end. Each lookup is written twice, before its
+// loop and at the loop's end: only then does the compiler keep the ID limit in a register, as
+// the original does.
+void tPhysicalEntity::vfunction48()
+{
+	if (field_0x184 <= 1)
+		return;
+
+	int i = field_0x184 - 1;
+	if (i <= 0)
+		return;
+
+	tEntity *entity = g_008e1060.mFindID(field_0x180[i]);
+	while (!entity)
+	{
+		i--;
+		field_0x184 = field_0x184 - 1;
+		if (i <= 0)
+			return;
+		entity = g_008e1060.mFindID(field_0x180[i]);
+	}
+
+	float distance = g_008e1060.mGetDistanceFromEntities(this, entity);
+	while (true)
+	{
+		float d;
+		while (true)
+		{
+			i--;
+			if (i < 0)
+				return;
+			entity = g_008e1060.mFindID(field_0x180[i]);
+			while (!entity)
+			{
+				field_0x184 = field_0x184 - 1;
+				for (int j = i; j < field_0x184; j++)
+				{
+					field_0x180[j] = field_0x180[j + 1];
+				}
+				i--;
+				if (i < 0)
+					return;
+				entity = g_008e1060.mFindID(field_0x180[i]);
+			}
+			d = g_008e1060.mGetDistanceFromEntities(this, entity);
+			if (distance >= d)
+				break;
+			int temp = field_0x180[i];
+			field_0x180[i] = field_0x180[i + 1];
+			field_0x180[i + 1] = temp;
+		}
+		distance = d;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004141fe
 int tPhysicalEntity::vfunction23()
 {
