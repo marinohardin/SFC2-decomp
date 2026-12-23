@@ -25,6 +25,7 @@ extern const char g_0079b098[];
 class tHelmOfficerSystem : public tOfficerSystem
 {
 public:
+	tHelmOfficerSystem(fn_owner_type* pOwner, tIndividualShipSystem* pGroup, const tShipSystemEntry* pEntry, int nFlag);
 	virtual void vfunction39(float param_1);
 	virtual void vfunction100(long param_1);
 	void fn_0043bb91(int param_1);
@@ -43,13 +44,71 @@ public:
 	float field_bc;
 	// HYPOTHESIS: a level 0x0043bbb7 raises with time, up to 0.3333.
 	float field_c0;
-	char pad_c4[0x28];
+	// HYPOTHESIS: the captain's rank raises or lowers it by a sixth.
+	float field_c4;
+	char field_c8;
+	char pad_c9[3];
+	float field_cc;
+	float field_d0;
+	char pad_d4[0xe0 - 0xd4];
+	float field_e0;
+	float field_e4;
+	float field_e8;
 	char field_ec;
 	char field_ed;
-	char pad_ee[0xe];
+	char pad_ee[0xf8 - 0xee];
+	char field_f8;
+	char pad_f9[3];
 	// HYPOTHESIS: a pending turn, 0 to 4, or -1 for none; 0x0043bbb7 sends it as a heading.
 	int field_fc;
+	tMinMaxFloat field_100;
+	tValue<float> field_124;
+	int field_140;
+	int field_144;
 };
+
+// FUNCTION: STARFLEETOP 0x0043b959
+tHelmOfficerSystem::tHelmOfficerSystem(fn_owner_type* pOwner, tIndividualShipSystem* pGroup, const tShipSystemEntry* pEntry, int nFlag)
+	: tOfficerSystem(pOwner, pGroup, pEntry, nFlag)
+{
+	(&field_100)->vfunction5(0.0f);
+	(&field_100)->vfunction4(1.0f);
+	(&field_100)->vfunction3(0.0f);
+	// HYPOTHESIS: dispatched through the vftable, as in tShieldSystem's constructor.
+	tIndividualShipSystem *system = this;
+	system->vfunction49(0x80 - field_14);
+	system->vfunction47(0x80 - field_10);
+	field_bc = 0.6666f;
+	field_c0 = 0.3333f;
+	((fn_004c45e5_value *)&field_124)->vfunction2(0.0f);
+	field_d0 = 0.0f;
+	field_ec = 0;
+	field_ed = 0;
+	field_c8 = 0;
+	field_e0 = 0.0f;
+	field_b1 = 0;
+	field_b0 = 0;
+	field_e4 = 0.0f;
+	field_b8 = 0;
+	field_f8 = 1;
+	field_e8 = 0.0f;
+	field_c4 = 0.0f;
+	switch (field_80)
+	{
+	case 4:
+	case 5:
+		field_c4 = 0.166666f;
+		break;
+	case 1:
+		field_c4 = -0.166666f;
+		break;
+	}
+	field_fc = -1;
+	field_144 = 0;
+	field_cc = 0.0f;
+	field_b2 = 0;
+	field_b4 = 0.0f;
+}
 
 // FUNCTION: STARFLEETOP 0x0043bad6
 void tHelmOfficerSystem::vfunction100(long param_1)
