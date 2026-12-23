@@ -127,3 +127,23 @@ float tEngineGroupSystem::vfunction85()
         total = 0.0f;
     return total;
 }
+
+// FUNCTION: STARFLEETOP 0x00439988
+float tEngineGroupSystem::vfunction87()
+{
+    float total = 0.0f;
+    float scale = 1.0f;
+    if (field_78)
+        scale = 2.0f;
+
+    if (field_58)
+        total = field_58->vfunction10() * scale;
+    if (field_5c)
+        total += field_5c->vfunction10() * scale;
+    if (field_60)
+        total += field_60->vfunction10() * scale;
+
+    if (total < 0.0f)
+        total = 0.0f;
+    return total;
+}
