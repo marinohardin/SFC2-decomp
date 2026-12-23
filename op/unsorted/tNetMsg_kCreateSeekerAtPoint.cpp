@@ -9,22 +9,22 @@ extern tEntityMgr g_008e1060;
 extern int g_0085600c;
 extern int g_00856010;
 
-// HYPOTHESIS: the fields, from what 0x0041eeaf stores into them; the point at +0x15 is
-// written unaligned, so the message is packed.
-#pragma pack(push, 1)
-struct tNetMsg_kCreateSeekerAtPoint: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
-	int fField04;
-	int fField08;
-	unsigned char fField0c;
-	char fField0d;
-	char fPad0e[2];
-	int fField10;
-	char fField14;
-	tPoint3 fPoint;
-};
-#pragma pack(pop)
+// The class is in unsorted/tNetMsg_kCreateSeekerAtPoint.h; empty lines keep the line numbers.
+#include "unsorted/tNetMsg_kCreateSeekerAtPoint.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: tells every machine to create this seeker at its point, sent six times
 // 150 apart.
