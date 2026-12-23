@@ -1884,7 +1884,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004357d6	function	fn_004357d6	tgSoundPart				vtable
 0x004357e3	function	fn_004357e3	tgSoundPart				vtable
 0x0043580d	function	fn_0043580d	tgSoundPart				vtable
-0x00435814	function	fn_00435814	tgSoundPart				vtable
+0x00435814	function	fn_00435814	tgSoundPart	?mLoadingNowIsOK@tgSoundPart@@UAEXE@Z	add		vtable
 0x00435821	function	tgSoundPart::scalar_deleting_destructor	tgSoundPart				rtti
 0x0043583d	function	tDynamicMemoryFreeListViaHandles::~tDynamicMemoryFreeListViaHandles	tDynamicMemoryFreeListViaHandles				rtti
 0x00435848	function	twSoundPart::scalar_deleting_destructor	twSoundPart				rtti
@@ -16423,7 +16423,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0062b1f7	function	fn_0062b1f7					none
 0x0062b279	function	fn_0062b279					none
 0x0062b2da	function	fn_0062b2da					none
-0x0062b350	function	_CPU_CmpStrings					sdk
+0x0062b350	function	_CPU_CmpStrings		_CPU_CmpStrings	add		sdk
 0x0062b390	function	_CPU_Identify					sdk
 0x0062b550	function	tINISimpleNamespace::tINISectionSimple::mFindLine	tINISimpleNamespace::tINISectionSimple	?mFindLine@tINISectionSimple@tINISimpleNamespace@@AAEPAUtINILine@2@PBDPAPBD@Z	claim		claim
 0x0062b5f0	function	tINISimpleNamespace::tINISectionSimple::mGetInteger	tINISimpleNamespace::tINISectionSimple	?mGetInteger@tINISectionSimple@tINISimpleNamespace@@AAEKPBDKE@Z	claim		claim
@@ -18664,13 +18664,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a2d00	function	tSysMemSurf::mSetPaletteEntries	tSysMemSurf	?mSetPaletteEntries@tSysMemSurf@@UAEEKKPBUtGLRgbQuad@@@Z	add		sdk
 0x006a2d50	function	tSysMemSurf::mGetPaletteEntries	tSysMemSurf	?mGetPaletteEntries@tSysMemSurf@@UAEEKKPAUtGLRgbQuad@@@Z	add		sdk
 0x006a2da0	function	tStream_BasicFile::mGetPos	tStream_BasicFile				sdk
-0x006a2db0	function	tStream_BasicFile::mSetPos	tStream_BasicFile				sdk
+0x006a2db0	function	tStream_BasicFile::mSetPos	tStream_BasicFile	?mSetPos@tStream_BasicFile@@UAEEK@Z	add		sdk
 0x006a2dc0	function	tStream_BasicFile::mGet	tStream_BasicFile	?mGet@tStream_BasicFile@@UAEEPAXK@Z	claim		claim
 0x006a2e40	function	tStream_BasicFile::mPut	tStream_BasicFile	?mPut@tStream_BasicFile@@UAEEPBXK@Z	claim		claim
-0x006a2ec0	function	tErrInfo::tErrInfo	tErrInfo	?fn_006a2ec0@@YA?AUfn_006a2ec0_Error@@PBDH0ZZ	callers		sdk
-0x006a2f00	function	fn_006a2f00					none
-0x006a2f10	function	fn_006a2f10		??3tBaseItemBag@@SAXPAX@Z	callers		none
-0x006a2f20	function	tStream_Base::mByteOutput	tStream_Base				sdk
+0x006a2ec0	function	tErrInfo::tErrInfo	tErrInfo	??0tErrInfo@@QAA@PBDH0ZZ	add		sdk
+0x006a2f00	function	fn_006a2f00		?_dmpMalloc@@YAPAXI@Z	add		none
+0x006a2f10	function	fn_006a2f10		?_dmpFree@@YAXPAX@Z	add		none
+0x006a2f20	function	tStream_Base::mByteOutput	tStream_Base	?mByteOutput@tStream_Base@@QAEEPBXK@Z	add		sdk
 0x006a2f80	function	tStream_Base::mByteInput	tStream_Base	?mByteInput@tStream_Base@@QAEEPAXK@Z	add		sdk
 0x006a2fe0	function	tMouseMgr_Ex::mCopyImage	tMouseMgr_Ex				sdk
 0x006a30e0	function	tMouseMgr_Ex::mResetMembers	tMouseMgr_Ex				sdk
@@ -18939,11 +18939,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b4f7d	function	fn_006b4f7d					none
 0x006b4fc0	function	tDDSurfMgr::mTrueRelease	tDDSurfMgr				sdk
 0x006b4fe0	function	dmpCreateDDSurfMgr		?fn_006b4fe0@@YAPAXXZ	add		sdk
-0x006b5060	function	GetWindowWidth		?fn_006b5060@@YAHH@Z	add		sdk
-0x006b5090	function	GetWindowHeight		?fn_006b5090@@YAHH@Z	add		sdk
+0x006b5060	function	GetWindowWidth		?GetWindowWidth@@YAHPAX@Z	add		sdk
+0x006b5090	function	GetWindowHeight		?GetWindowHeight@@YAHPAX@Z	add		sdk
 0x006b50c0	function	tGLDC::_mTextOut	tGLDC	?_mTextOut@tGLDC@@IAEEKHHHPBXEH@Z	callers		sdk
-0x006b5660	function	fn_006b5660					none
-0x006b56f0	function	tGLDC::mDrawText	tGLDC				sdk
+0x006b5660	function	fn_006b5660		?ComputeBoundingWidth@@YAHAAVtUniFont@@PBXHEE@Z	add		none
+0x006b56f0	function	tGLDC::mDrawText	tGLDC	?mDrawText@tGLDC@@UAEHPBDAAUtGLRectI@@KH@Z	add		sdk
 0x006b58a0	function	twDLLMgrBase::twDLLMgrBase	twDLLMgrBase				sdk
 0x006b58c0	function	twDLLMgrBase::mInit	twDLLMgrBase				sdk
 0x006b5ca0	function	fn_006b5ca0	twDLLMgrBase				vtable
