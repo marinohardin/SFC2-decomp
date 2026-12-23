@@ -3,7 +3,6 @@
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tAIHelmOfficer.h"
-#include "unsorted/tShipSystems.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tScrollText_Base.h"
 
@@ -242,6 +241,7 @@ int tDroneRack::vfunction149()
 }
 
 // Included here: above, they change the code of mStreamOutSystemSpecificData.
+#include "unsorted/tShipSystems.h"
 #include "unsorted/tSensorGroupSystem.h"
 
 // HYPOTHESIS: data the scrolling text takes by address as its third argument; its type is not
