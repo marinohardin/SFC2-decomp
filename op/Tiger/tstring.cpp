@@ -613,9 +613,10 @@ tString& tString::operator+(const char *s)
 }
 
 // FUNCTION: STARFLEETOP 0x00625080
+// MATCH-ONLY: the original (/Ob2) inlines tString(const char *) here; the twin stands for it.
 tString& tString::operator+=(const char *s)
 {
-	return *this += tString(s);
+	return *this += tString(s, fn_kInlineTwin);
 }
 
 // FUNCTION: STARFLEETOP 0x00625160
