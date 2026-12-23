@@ -413,6 +413,8 @@ public:
 	int fn_004156b8(int param_1);
 	fn_004288d1_Object *fn_004156e3();
 	int fn_004157ee(int param_1, int param_2, int param_3);
+	// HYPOTHESIS: whether a system of type 0x15 has any charge; the largest goes to *aLargest.
+	bool fn_0041584e(int *aLargest);
 	// HYPOTHESIS: orders two ships by the ratio of slot 13 to slot 62, then by radius and ID.
 	bool fn_00415aed(tEntityShip *aOther);
 	// HYPOTHESIS: moves the ship's vertical offset (the z of the point 0x004130d0 returns) away from

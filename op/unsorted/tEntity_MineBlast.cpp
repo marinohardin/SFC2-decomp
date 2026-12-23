@@ -41,21 +41,21 @@ void fn_0040ec85(int aSize, void *aValue, tSFCStream &s, unsigned char mode, cha
 void fn_0040eb35(float *aValue, tSFCStream &s, unsigned char mode, char *aText);
 void fn_0040e691(tSFCStream &s);
 
-// HYPOTHESIS: only the members the constructor, destructor and slot 11 use are declared. The destructor
-// calls ~tEntity (0x0040ffc9), so the base is tEntity.
-class tEntity_MineBlast : public tEntity
-{
-public:
-	tEntity_MineBlast();
-	virtual ~tEntity_MineBlast();
-	virtual void vfunction3();
-	virtual void vfunction11(tSFCStream &s, int32u mode);
-	virtual void vfunction22(unsigned aIndex, void *aRecord);
+#include "unsorted/tEntity_MineBlast.h"
 
-	double field_0x88;	// HYPOTHESIS: the time of construction
-	tFx_MineBlast *field_0x90;
-	float field_0x94;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0042114e
 tEntity_MineBlast::tEntity_MineBlast()

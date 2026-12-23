@@ -13,7 +13,6 @@ struct fn_00425d5f_words;
 
 struct fn_004255b5_class
 {
-	fn_004255b5_vector* fn_004255b5(float x, float y, int unused, float r);
 	void fn_004259bd(float x, float y, unsigned int* col, unsigned int* row);
 	void fn_004256b1(unsigned int col, unsigned int row, fn_00412f08_point p, float r);
 	void fn_0042574b(int unused0, int unused1, float x, float y, float r, unsigned int* col0, unsigned int* col1, unsigned int* row0, unsigned int* row1);
