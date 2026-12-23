@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "unsorted/tValueBtn.h"
+#include "unsorted/fn_004c229e_owner.h"
 
 class tAsset;
 class tDropItem;
@@ -55,16 +56,16 @@ public:
 	int field_1a4;	// the constructor sets 0x19; HYPOTHESIS: the number of entries shown
 	int field_1a8;	// the id of the message fn_004c1dcb posts
 	int field_1ac;	// the id of the message vfunction43 (0x004c1ab0) posts
-	// HYPOTHESIS: the list's entries: 0x004c1b21 reads a vector of 0x28-byte entries at its +0x4
-	// and +0x8. The constructor clears it.
-	void *field_1b0;
+	// The list's entries. HYPOTHESIS: they are tStrings: 0x004c1b21 reads a vector of 0x28-byte
+	// entries, tString's size, and measures each. The constructor clears it.
+	std::vector< tString > *field_1b0;
 	int field_1b4;	// the constructor clears it
 	int field_1b8;	// the constructor clears it
 	unsigned char field_1bc[ 0x1cc - 0x1bc ];
-	// HYPOTHESIS: an object of 0x1c bytes whose class is not known: the constructor builds it with
-	// 0x004c2292, the destructor ends it with 0x005d80e0 and 0x004ce434, 0x004c15d3 sets it up
+	// HYPOTHESIS: an object of 0x1c bytes whose real class is not known: the constructor builds it
+	// with 0x004c2292, the destructor ends it with 0x005d80e0 and 0x004ce434, 0x004c15d3 sets it up
 	// with 0x004c22b0 and 0x004c1b21 measures an entry with 0x004c22e8.
-	unsigned char field_1cc[ 0x1e8 - 0x1cc ];
+	fn_004c229e_owner field_1cc;
 };
 
 typedef char tDropList_size_is_0x1e8[ sizeof( tDropList ) == 0x1e8 ? 1 : -1 ];

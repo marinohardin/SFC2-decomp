@@ -5,7 +5,11 @@
 #ifndef tDropListData_h
 #define tDropListData_h 1
 
+#include <vector>
+
 #include "unsorted/tValueBase.h"
+
+class tString;
 
 // HYPOTHESIS: the five words tDropList takes over when the value changes (0x004c1e05); the names
 // follow the members of tDropList they are copied to. Its out-of-line constructor (0x0060a82b)
@@ -17,7 +21,7 @@ public:
 	int field_4;	// tDropList::field_1a4
 	int field_8;	// tDropList::field_1a8
 	int field_c;	// tDropList::field_1ac
-	void *field_10;	// tDropList::field_1b0, the entries
+	std::vector< tString > *field_10;	// tDropList::field_1b0, the entries
 };
 
 // The out-of-line constructor (0x0060a82b) and slot 1 (0x004bcf52), which copies the five words in.

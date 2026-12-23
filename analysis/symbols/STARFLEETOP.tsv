@@ -5456,7 +5456,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c1a25	function	fn_004c1a25	tDropList				vtable
 0x004c1aa4	function	fn_004c1aa4	tDropList	?vfunction31@tDropList@@UAE_NPAUc_tListBox_Base_Event@@@Z	claim		none
 0x004c1ab0	function	fn_004c1ab0	tDropList				vtable
-0x004c1b21	function	fn_004c1b21					none
+0x004c1b21	function	fn_004c1b21		?fn_004c1b21@tDropList@@QAEXXZ	claim		none
 0x004c1d5f	function	fn_004c1d5f		??0tPoint@@QAE@ABU0@@Z	callers		none
 0x004c1d76	function	fn_004c1d76		?fn_004c1d76@tDropList@@QAEXXZ	add		none
 0x004c1dcb	function	fn_004c1dcb	tDropList	?fn_004c1dcb@tDropList@@QAEXH@Z	claim		none

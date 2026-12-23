@@ -4,11 +4,78 @@
 #include "unsorted/tDropList.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/tDropListData.h"
+#include "unsorted/tDropItem.h"
+
+class tObject;
+class fn_00534461_entry;
 
 // FUNCTION: STARFLEETOP 0x004c1aa4
 bool tDropList::vfunction31( c_tListBox_Base_Event *event )
 {
 	return tButton::vfunction31( event );
+}
+
+// FUNCTION: STARFLEETOP 0x004c1b21
+void tDropList::fn_004c1b21()
+{
+	if ( field_18c )
+	{
+		for ( std::vector< tDropItem * >::iterator it = field_17c.begin(); it != field_17c.end(); ++it )
+			delete *it;
+		// MATCH-ONLY: the erase and the push_back below are the copies the linker shares among the
+		// vectors of pointers, which the symbol table names for these element types.
+		( (std::vector< tObject * > &)field_17c ).clear();
+
+		int height = field_18e.bottom - field_18e.top;
+		tPoint pt;
+		pt.x = field_3C.x;
+		pt.y = field_3C.y;
+		int count = field_1a4;
+		int above = pt.y / height - 1;
+		if ( above > count / 2 )
+			above = count / 2;
+		if ( above > field_1a0 )
+			above = field_1a0;
+		field_198 = field_1a0 - above;
+		field_19c = field_198 + count - 1;
+
+		std::vector< tString > *list = field_1b0;
+		if ( list )
+		{
+			if ( field_19c >= list->size() )
+			{
+				// The original subtracts both ends, so the first entry shown always becomes 0 here.
+				int last = list->size() - 1;
+				field_198 = field_198 - field_19c - last;
+				if ( field_198 < 0 )
+					field_198 = 0;
+				field_19c = last;
+			}
+
+			int width = 0;
+			for ( int n = field_198; n <= field_19c; ++n )
+			{
+				const tString &text = (*list)[n];
+				int w = field_1cc.fn_004c22e8( text );
+				if ( w > width )
+					width = w;
+			}
+
+			for ( int i = field_198; i <= field_19c; ++i )
+			{
+				const tString *text = &(*list)[i];
+				tDropItem *item = 0;
+				pt.y = field_3C.y + ( i + 1 ) * height;
+				item = new tDropItem( pt, &field_1cc, text, i, field_144.field_08.m_first[0],
+					field_144.field_08.m_first[6], field_144.field_08.m_first[5],
+					field_144.field_08.m_first[4], this, width );
+				( (std::vector< fn_00534461_entry * > &)field_17c ).push_back( (fn_00534461_entry * const &)item );
+			}
+
+			if ( field_17c.size() == 1 )
+				fn_004c1d76();
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004c1dcb
