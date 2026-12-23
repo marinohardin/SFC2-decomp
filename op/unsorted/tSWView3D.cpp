@@ -6,12 +6,12 @@
 #include <string.h>
 #include "unsorted/tSWView3D.h"
 #include "Tiger/tinifile.h"
-
+#include "unsorted/tTexInfo.h"
 class tBasicFile;
 tBasicFile *_NewBasicFileCRT();
 
 // HYPOTHESIS: field_1f68 is an object whose slot +0x2c returns an object with a slot +0x48 that
-// takes the 16-bit value at field_1f5c and the clipped rectangle.
+// takes the colour at field_1f5c, widened to 32 bits, and the clipped rectangle.
 class fn_0069fb90_Fill {
 public:
 	virtual void v0();
@@ -32,7 +32,7 @@ public:
 	virtual void v15();
 	virtual void v16();
 	virtual void v17();
-	virtual void Fill(unsigned short, int *);
+	virtual unsigned char Fill(unsigned int, int *);
 };
 
 class fn_0069fb90_Surface {
@@ -147,11 +147,11 @@ unsigned char tSWView3D::mEnumDispModes(fn_0069f510_Callback a, void *b)
 	return result;
 }
 
-// HYPOTHESIS: the texture slots hold objects with a virtual destructor, called with the delete flag.
-class tTexInfo {
-public:
-	virtual ~tTexInfo();
-};
+// The class of the texture slots, tTexInfo, is in unsorted/tTexInfo.h; these lines keep the line
+// numbers.
+//
+//
+//
 
 // FUNCTION: STARFLEETOP 0x0069f850
 unsigned char tSWView3D::mInitFullscreen(void *a, void *b, int c, int d, const tGLRectI *rect, unsigned char f)
