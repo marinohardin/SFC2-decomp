@@ -16,6 +16,7 @@ namespace nStoredProcedureArguments { class tRequestAssignShip : public nSwitch:
 	{
 	public:
 		tRequestAssignShip();
+		virtual ~tRequestAssignShip();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
@@ -29,5 +30,10 @@ namespace nStoredProcedureArguments { class tRequestAssignShip : public nSwitch:
 
 // FUNCTION: STARFLEETOP 0x00559af2
 nStoredProcedureArguments::tRequestAssignShip::tRequestAssignShip()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00559bd4
+nStoredProcedureArguments::tRequestAssignShip::~tRequestAssignShip()
 {
 }

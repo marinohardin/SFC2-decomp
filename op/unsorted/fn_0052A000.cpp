@@ -74,6 +74,8 @@ public:
 	bool operator<( const fn_0052a2d3_elem & other ) const { return m_0 < other.m_0; }
 };
 
+template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::iterator std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::erase( iterator _F, iterator _L );
+
 // FUNCTION: STARFLEETOP 0x0052a2d3
 template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::~_Tree()
 {
@@ -91,6 +93,8 @@ public:
 	int	m_0;
 	bool operator<( const fn_0052a30b_elem & other ) const { return m_0 < other.m_0; }
 };
+
+template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::iterator std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::erase( iterator _F, iterator _L );
 
 // FUNCTION: STARFLEETOP 0x0052a30b
 template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::~_Tree()
@@ -161,10 +165,6 @@ template<> std::vector<fn_0052a343_elem> & std::vector<fn_0052a343_elem>::operat
 template class std::vector<fn_0052a343_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
 
-template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
-
-template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
-
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052a550_owner
 {
@@ -184,6 +184,48 @@ int fn_0052a550_owner::fn_0052a550(int a1, int a2)
 	fn_0052a93d(m_4, m_8);
 	return fn_0052a720(m_4, a1, a2);
 }
+
+// The game's out-of-line copy of the library's tree range erase; 0x0052a9ea is that tree's _Erase.
+// FUNCTION: STARFLEETOP 0x0052a574
+template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::iterator std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Erase( _Root() );
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
+
+// The game's out-of-line copy of the library's tree range erase; 0x0052aa9b is that tree's _Erase.
+// FUNCTION: STARFLEETOP 0x0052a64a
+template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::iterator std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Erase( _Root() );
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
+
+template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
+template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
 // FUNCTION: STARFLEETOP 0x0052ad19
 fn_0052a343_elem::~fn_0052a343_elem() throw()

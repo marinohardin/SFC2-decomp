@@ -219,9 +219,15 @@ public:
 	{
 	public:
 		iterator(node * n) : m_node(n) {}
+		void fn_0052e144();
+		iterator operator++(int) { iterator tmp = *this; fn_0052e144(); return tmp; }
+		bool operator!=(const iterator & other) const { return m_node != other.m_node; }
 		node * m_node;
 	};
 	void fn_0052db7e();
+	// HYPOTHESIS: the tree's single-node erase (0x0060ac82) and its _Erase (0x0052dd79).
+	iterator fn_0060ac82(iterator where);
+	void fn_0052dd79(node * root);
 	iterator fn_0052dc29(iterator first, iterator last);
 
 	char	pad00[0x4];
@@ -275,4 +281,24 @@ public:
 int fn_0052dbc7_owner::fn_0052dbc7()
 {
 	return fn_0052dc9d(m_4, m_8);
+}
+
+// HYPOTHESIS: a tree's range erase, in the shape of the library's.
+// FUNCTION: STARFLEETOP 0x0052dc29
+fn_0052db7e_owner::iterator fn_0052db7e_owner::fn_0052dc29(iterator first, iterator last)
+{
+	if (m_10 == 0 || first.m_node != m_4->left || last.m_node != m_4) {
+		while (first != last) {
+			fn_0060ac82(first++);
+		}
+		return first;
+	}
+	else {
+		fn_0052dd79(m_4->parent);
+		m_4->parent = m_8;
+		m_10 = 0;
+		m_4->left = m_4;
+		m_4->right = m_4;
+		return iterator(m_4->left);
+	}
 }

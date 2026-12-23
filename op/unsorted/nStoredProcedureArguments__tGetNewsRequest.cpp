@@ -18,3 +18,8 @@ nStoredProcedureArguments::tGetNewsRequest::tGetNewsRequest( tSmartPtr<nSwitch::
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( id )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0055ca03
+nStoredProcedureArguments::tGetNewsRequest::~tGetNewsRequest()
+{
+}
