@@ -18524,7 +18524,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069cc40	function	tMatrix::mInverseTransform3x3	tMatrix	?mInverseTransform3x3@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	claim		claim
 0x0069cda0	function	fn_0069cda0					none
 0x0069cfaa	function	fn_0069cfaa					none
-0x0069d080	function	tD3DViewSurfMgr::mCreateSurface	tD3DViewSurfMgr	?mCreateSurface@tD3DViewSurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z	claim		sdk
+0x0069d080	function	tD3DViewSurfMgr::mCreateSurface	tD3DViewSurfMgr	?mCreateSurface@tD3DViewSurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z	claim		claim
 0x0069d2b0	function	tD3DViewMgr::mResetDataMembers	tD3DViewMgr	?mResetDataMembers@tD3DViewMgr@@IAEXXZ	claim		claim
 0x0069d3e0	function	fn_0069d3e0					none
 0x0069d3f0	function	tD3DViewMgr::mInitD3D	tD3DViewMgr	?mInitD3D@tD3DViewMgr@@IAEEPAUHWND__@@PAU_GUID@@1PAU_DDSURFACEDESC2@@EE@Z	callers		sdk
@@ -18568,7 +18568,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069f490	function	tSWView3D::scalar_deleting_destructor	tSWView3D	??_GtSWView3D@@UAEPAXI@Z	claim		sdk
 0x0069f4b0	function	tSWView3D::~tSWView3D	tSWView3D	??1tSWView3D@@UAE@XZ	claim		claim
 0x0069f510	function	tSWView3D::mEnumDispModes	tSWView3D	?mEnumDispModes@tSWView3D@@UAEEP6AEHHPAX@Z0@Z	claim		claim
-0x0069f600	function	tSWView3D::mInit	tSWView3D	?mInit@tSWView3D@@AAEEPAX0HHPBUtGLRectI@@EE@Z	claim		sdk
+0x0069f600	function	tSWView3D::mInit	tSWView3D	?mInit@tSWView3D@@AAEEPAX0HHPBUtGLRectI@@EE@Z	claim		claim
 0x0069f850	function	tSWView3D::mInitFullscreen	tSWView3D	?mInitFullscreen@tSWView3D@@UAEEPAX0HHPBUtGLRectI@@E@Z	claim		claim
 0x0069f8a0	function	tSWView3D::mInitWindowed	tSWView3D	?mInitWindowed@tSWView3D@@UAEEPAX0PBUtGLRectI@@E@Z	claim		claim
 0x0069f900	function	tSWView3D::mDone	tSWView3D	?mDone@tSWView3D@@UAEEXZ	claim		claim
@@ -18658,7 +18658,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a2ac0	function	tSysMemSurf::mLock	tSysMemSurf	?mLock@tSysMemSurf@@UAEEXZ	claim		claim
 0x006a2ae0	function	fn_006a2ae0	tSysMemSurf				vtable
 0x006a2b00	function	fn_006a2b00	tSysMemSurf				vtable
-0x006a2b20	function	tGLSurfMgrSurf::scalar_deleting_destructor	tGLSurfMgrSurf	?mSetSurfaceDesc@tSysMemSurf@@UAEEABVtGLPixFmt@@IIJPAXPBUtGLRgbQuad@@I@Z	claim		sdk
+0x006a2b20	function	tSysMemSurf::mSetSurfaceDesc	tSysMemSurf	?mSetSurfaceDesc@tSysMemSurf@@UAEEABVtGLPixFmt@@IIJPAXPBUtGLRgbQuad@@I@Z	claim		claim
 0x006a2c90	function	tSysMemSurf::~tSysMemSurf	tSysMemSurf	??1tSysMemSurf@@UAE@XZ	add		sdk
 0x006a2cf0	function	tSysMemSurf::mGetPalette	tSysMemSurf				sdk
 0x006a2d00	function	tSysMemSurf::mSetPaletteEntries	tSysMemSurf	?mSetPaletteEntries@tSysMemSurf@@UAEEKKPBUtGLRgbQuad@@@Z	claim		claim
@@ -18729,9 +18729,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a7080	function	tDDSurface::mGetPalette	tDDSurface	?mGetPalette@tDDSurface@@UAEPBUtGLRgbQuad@@XZ	claim		claim
 0x006a7090	function	tDDSurface::mSetPaletteEntries	tDDSurface	?mSetPaletteEntries@tDDSurface@@UAEEKKPBUtGLRgbQuad@@@Z	claim		claim
 0x006a71b0	function	tDDSurface::mGetPaletteEntries	tDDSurface	?mGetPaletteEntries@tDDSurface@@UAEEKKPAUtGLRgbQuad@@@Z	claim		claim
-0x006a7200	function	tDDSurface::mFillRect	tDDSurface	?mFillRect@tDDSurface@@UAEEIPBUtGLRectI@@@Z	claim		sdk
-0x006a7370	function	tDDSurface::mCopyBits	tDDSurface	?mCopyBits@tDDSurface@@UAEEABUtGLRectI@@PAVtGLSurface@@HH@Z	claim		sdk
-0x006a7530	function	tDDSurface::mBltTrans	tDDSurface	?mBltTrans@tDDSurface@@UAEEABUtGLRectI@@PAVtGLSurface@@HHI@Z	claim		sdk
+0x006a7200	function	tDDSurface::mFillRect	tDDSurface	?mFillRect@tDDSurface@@UAEEIPBUtGLRectI@@@Z	claim		claim
+0x006a7370	function	tDDSurface::mCopyBits	tDDSurface	?mCopyBits@tDDSurface@@UAEEABUtGLRectI@@PAVtGLSurface@@HH@Z	claim		claim
+0x006a7530	function	tDDSurface::mBltTrans	tDDSurface	?mBltTrans@tDDSurface@@UAEEABUtGLRectI@@PAVtGLSurface@@HHI@Z	claim		claim
 0x006a7760	function	fn_006a7760	tDDSurface	?fn_006a7760@tDDSurface@@QAEXPAUIDirectDrawSurface@@PAU_DDSURFACEDESC2@@H@Z	claim		none
 0x006a78f0	function	tDDSurface::mAddRef	tDDSurface	?mAddRef@tDDSurface@@UAEHXZ	claim		claim
 0x006a7900	function	CryptoPP::ECPublicKey<CryptoPP::ECP>::BasePoint	CryptoPP::ECPublicKey<CryptoPP::ECP>	?BasePoint@?$ECPublicKey@VECP@CryptoPP@@@CryptoPP@@QBEABUECPPoint@2@XZ	mangled		mangled
@@ -18824,8 +18824,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006aa770	function	tView3DExt::mGetTrueCountPoints	tView3DExt	?mGetTrueCountPoints@tView3DExt@@UAEKXZ	claim		claim
 0x006aa780	function	tView3DExt::mGetTrueCountLines	tView3DExt	?mGetTrueCountLines@tView3DExt@@UAEKXZ	claim		claim
 0x006aa790	function	tView3DExt::mGetTrueCountTris	tView3DExt	?mGetTrueCountTris@tView3DExt@@UAEKXZ	claim		claim
-0x006aa7a0	function	tD3DViewMgr::mChooseWindowed	tD3DViewMgr	?mChooseWindowed@tD3DViewMgr@@IAEEPAUHWND__@@PAPAU_GUID@@1@Z	claim		sdk
-0x006aab00	function	fn_006aab00		?ChooseDriver@@YAPAUD3DEnum_DriverInfo@@PAUHWND__@@PAU1@P6AE1AAUtParams@@@Z2@Z	claim		none
+0x006aa7a0	function	tD3DViewMgr::mChooseWindowed	tD3DViewMgr	?mChooseWindowed@tD3DViewMgr@@IAEEPAUHWND__@@PAPAU_GUID@@1@Z	claim		claim
+0x006aab00	function	ChooseDriver		?ChooseDriver@@YAPAUD3DEnum_DriverInfo@@PAUHWND__@@PAU1@P6AE1AAUtParams@@@Z2@Z	claim		claim
 0x006aae20	function	tD3DViewMgr::mChooseFullscreen	tD3DViewMgr	?mChooseFullscreen@tD3DViewMgr@@IAEEPAUHWND__@@PAPAU_GUID@@1PAPAU_DDSURFACEDESC2@@KKK@Z	callers		sdk
 0x006ab280	function	CanRenderAtModeHW		?CanRenderAtModeHW@@YAEPAUD3DEnum_DriverInfo@@AAUtParams@@@Z	claim		claim
 0x006ab2f0	function	CanRenderAtMode		?CanRenderAtMode@@YAEPAUD3DEnum_DriverInfo@@AAUtParams@@@Z	claim		claim
@@ -18890,7 +18890,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b1f80	function	tTexInfo::~tTexInfo	tTexInfo	??1tTexInfo@@UAE@XZ	claim		claim
 0x006b2010	function	tTexInfo::mSetPaletteEntries	tTexInfo	?mSetPaletteEntries@tTexInfo@@UAEEKKPBUtGLRgbQuad@@@Z	claim		claim
 0x006b20c0	function	tTexInfo::mSetSurfaceDesc	tTexInfo				sdk
-0x006b20d0	function	tTexInfo::mSetProperties	tTexInfo	?mSetProperties@tTexInfo@@IAEEHHPBUtGLRgbQuad@@@Z	claim		sdk
+0x006b20d0	function	tTexInfo::mSetProperties	tTexInfo	?mSetProperties@tTexInfo@@IAEEHHPBUtGLRgbQuad@@@Z	claim		claim
 0x006b2230	function	tSWView3D::mEnumTextureFormats	tSWView3D	?mEnumTextureFormats@tSWView3D@@UAEEP6AEABVtGLPixFmt@@PAX@Z1@Z	add		sdk
 0x006b2280	function	tSWView3D::mCreateTexture	tSWView3D				sdk
 0x006b23c0	function	tSWView3D::mLoadTexture	tSWView3D	?mLoadTexture@tSWView3D@@UAEEHAAVtGLSurface@@EK@Z	claim		claim
@@ -18942,8 +18942,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b5060	function	GetWindowWidth		?GetWindowWidth@@YAHPAX@Z	claim		claim
 0x006b5090	function	GetWindowHeight		?GetWindowHeight@@YAHPAX@Z	claim		claim
 0x006b50c0	function	tGLDC::_mTextOut	tGLDC	?_mTextOut@tGLDC@@IAEEKHHHPBXEH@Z	callers		sdk
-0x006b5660	function	fn_006b5660		?ComputeBoundingWidth@@YAHAAVtUniFont@@PBXHEE@Z	claim		none
-0x006b56f0	function	tGLDC::mDrawText	tGLDC	?mDrawText@tGLDC@@UAEHPBDAAUtGLRectI@@KH@Z	claim		sdk
+0x006b5660	function	ComputeBoundingWidth		?ComputeBoundingWidth@@YAHAAVtUniFont@@PBXHEE@Z	claim		claim
+0x006b56f0	function	tGLDC::mDrawText	tGLDC	?mDrawText@tGLDC@@UAEHPBDAAUtGLRectI@@KH@Z	claim		claim
 0x006b58a0	function	twDLLMgrBase::twDLLMgrBase	twDLLMgrBase				sdk
 0x006b58c0	function	twDLLMgrBase::mInit	twDLLMgrBase	?mInit@twDLLMgrBase@@UAEEPBD00@Z	claim		claim
 0x006b5ca0	function	twDLLMgrBase::mDone	twDLLMgrBase	?mDone@twDLLMgrBase@@UAEXXZ	claim		claim

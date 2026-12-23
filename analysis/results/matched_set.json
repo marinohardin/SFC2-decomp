@@ -87562,6 +87562,15 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x0069d080": {
+   "name": "FUN_0069d080",
+   "symbol": "?mCreateSurface@tD3DViewSurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z",
+   "unit": "unsorted/fn_0069D000.cpp",
+   "size": 560,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x0069d2b0": {
    "name": "FUN_0069d2b0",
    "symbol": "?mResetDataMembers@tD3DViewMgr@@IAEXXZ",
@@ -87795,6 +87804,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-27"
+  },
+  "0x0069f600": {
+   "name": "FUN_0069f600",
+   "symbol": "?mInit@tSWView3D@@AAEEPAX0HHPBUtGLRectI@@EE@Z",
+   "unit": "unsorted/tSWView3D.cpp",
+   "size": 592,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x0069f850": {
    "name": "tSWView3D::vfunction3",
@@ -88354,6 +88372,15 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x006a2b20": {
+   "name": "tGLSurfMgrSurf::scalar_deleting_destructor",
+   "symbol": "?mSetSurfaceDesc@tSysMemSurf@@UAEEABVtGLPixFmt@@IIJPAXPBUtGLRgbQuad@@I@Z",
+   "unit": "unsorted/tSysMemSurf.cpp",
+   "size": 368,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x006a2d00": {
    "name": "tSysMemSurf::vfunction16",
    "symbol": "?mSetPaletteEntries@tSysMemSurf@@UAEEKKPBUtGLRgbQuad@@@Z",
@@ -88686,6 +88713,33 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-19"
+  },
+  "0x006a7200": {
+   "name": "tDDSurface::vfunction19",
+   "symbol": "?mFillRect@tDDSurface@@UAEEIPBUtGLRectI@@@Z",
+   "unit": "unsorted/tDDSurface.cpp",
+   "size": 368,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006a7370": {
+   "name": "tDDSurface::vfunction20",
+   "symbol": "?mCopyBits@tDDSurface@@UAEEABUtGLRectI@@PAVtGLSurface@@HH@Z",
+   "unit": "unsorted/tDDSurface.cpp",
+   "size": 448,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006a7530": {
+   "name": "tDDSurface::vfunction21",
+   "symbol": "?mBltTrans@tDDSurface@@UAEEABUtGLRectI@@PAVtGLSurface@@HHI@Z",
+   "unit": "unsorted/tDDSurface.cpp",
+   "size": 560,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x006a7760": {
    "name": "FUN_006a7760",
@@ -89344,6 +89398,24 @@
    "exact": true,
    "recorded": "2026-11-27"
   },
+  "0x006aa7a0": {
+   "name": "FUN_006aa7a0",
+   "symbol": "?mChooseWindowed@tD3DViewMgr@@IAEEPAUHWND__@@PAPAU_GUID@@1@Z",
+   "unit": "unsorted/fn_006AA000.cpp",
+   "size": 864,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006aab00": {
+   "name": "FUN_006aab00",
+   "symbol": "?ChooseDriver@@YAPAUD3DEnum_DriverInfo@@PAUHWND__@@PAU1@P6AE1AAUtParams@@@Z2@Z",
+   "unit": "unsorted/fn_006AA000.cpp",
+   "size": 544,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x006ab280": {
    "name": "FUN_006ab280",
    "symbol": "?CanRenderAtModeHW@@YAEPAUD3DEnum_DriverInfo@@AAUtParams@@@Z",
@@ -89812,6 +89884,15 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x006b20d0": {
+   "name": "FUN_006b20d0",
+   "symbol": "?mSetProperties@tTexInfo@@IAEEHHPBUtGLRgbQuad@@@Z",
+   "unit": "unsorted/tTexInfo.cpp",
+   "size": 352,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x006b23c0": {
    "name": "tSWView3D::vfunction85",
    "symbol": "?mLoadTexture@tSWView3D@@UAEEHAAVtGLSurface@@EK@Z",
@@ -90060,6 +90141,24 @@
    "symbol": "?GetWindowHeight@@YAHPAX@Z",
    "unit": "unsorted/fn_006B5000.cpp",
    "size": 48,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006b5660": {
+   "name": "FUN_006b5660",
+   "symbol": "?ComputeBoundingWidth@@YAHAAVtUniFont@@PBXHEE@Z",
+   "unit": "unsorted/fn_006B5000.cpp",
+   "size": 144,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006b56f0": {
+   "name": "tGLDC::vfunction24",
+   "symbol": "?mDrawText@tGLDC@@UAEHPBDAAUtGLRectI@@KH@Z",
+   "unit": "unsorted/fn_006B5000.cpp",
+   "size": 432,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-23"

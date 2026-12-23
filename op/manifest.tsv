@@ -9732,6 +9732,7 @@ address	size	symbol	source	modes	decorated
 0x0069cb40	120	tMatrix::mInverseTransform(tPoint3 &) const	unsorted/fn_0069C000.cpp	vc6 guest	?mInverseTransform@tMatrix@@QBEXAAUtPoint3@@@Z
 0x0069cbc0	124	tMatrix::mInverseTransform(tPoint3 &,const tPoint3 &) const	unsorted/fn_0069C000.cpp	vc6 guest	?mInverseTransform@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z
 0x0069cc40	117	tMatrix::mInverseTransform3x3(tPoint3 &,const tPoint3 &) const	unsorted/fn_0069C000.cpp	vc6 guest	?mInverseTransform3x3@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z
+0x0069d080	545	tD3DViewSurfMgr::mCreateSurface(const tGLPixFmt &,unsigned int,unsigned int,unsigned char)	unsorted/fn_0069D000.cpp	vc6 guest	?mCreateSurface@tD3DViewSurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z
 0x0069d2b0	227	tD3DViewMgr::mResetDataMembers()	unsorted/fn_0069D000.cpp	vc6 guest	?mResetDataMembers@tD3DViewMgr@@IAEXXZ
 0x0069df50	230	tD3DViewMgr::mInitView3D(const tGLRectI *)	unsorted/fn_0069D000.cpp	vc6 guest	?mInitView3D@tD3DViewMgr@@IAEXPBUtGLRectI@@@Z
 0x0069e150	5	tD3DViewMgr::mEnumDispModes(fn_0069f510_Callback,void *)	unsorted/tD3DViewMgr.cpp	vc6 guest	?mEnumDispModes@tD3DViewMgr@@UAEEP6AEHHPAX@Z0@Z
@@ -9758,6 +9759,7 @@ address	size	symbol	source	modes	decorated
 0x0069f490	30	tSWView3D::`scalar deleting destructor'	unsorted/tSWView3D.cpp	vc6	??_GtSWView3D@@UAEPAXI@Z
 0x0069f4b0	89	tSWView3D::~tSWView3D()	unsorted/tSWView3D.cpp	partial	??1tSWView3D@@UAE@XZ
 0x0069f510	190	tSWView3D::mEnumDispModes(fn_0069f510_Callback,void *)	unsorted/tSWView3D.cpp	vc6 guest	?mEnumDispModes@tSWView3D@@UAEEP6AEHHPAX@Z0@Z
+0x0069f600	582	tSWView3D::mInit(void *,void *,int,int,const tGLRectI *,unsigned char,unsigned char)	unsorted/tSWView3D.cpp	vc6 guest	?mInit@tSWView3D@@AAEEPAX0HHPBUtGLRectI@@EE@Z
 0x0069f850	76	tSWView3D::mInitFullscreen(void *,void *,int,int,const tGLRectI *,unsigned char)	unsorted/tSWView3D.cpp	vc6 guest	?mInitFullscreen@tSWView3D@@UAEEPAX0HHPBUtGLRectI@@E@Z
 0x0069f8a0	90	tSWView3D::mInitWindowed(void *,void *,const tGLRectI *,unsigned char)	unsorted/tSWView3D.cpp	vc6 guest	?mInitWindowed@tSWView3D@@UAEEPAX0PBUtGLRectI@@E@Z
 0x0069f900	144	tSWView3D::mDone()	unsorted/tSWView3D.cpp	vc6 guest	?mDone@tSWView3D@@UAEEXZ
@@ -9820,6 +9822,7 @@ address	size	symbol	source	modes	decorated
 0x006a2620	942	tGLSurface::mBltTrans(const tGLRectI&,tGLSurface*,int,int,unsigned int)	unsorted/tGLSurface.cpp	partial	?mBltTrans@tGLSurface@@UAEEABUtGLRectI@@PAV1@HHI@Z
 0x006a2a00	107	tSysMemSurf::tSysMemSurf()	unsorted/tSysMemSurf.cpp	vc6	??0tSysMemSurf@@QAE@XZ
 0x006a2ac0	20	tSysMemSurf::mLock()	unsorted/tSysMemSurf.cpp	vc6 guest	?mLock@tSysMemSurf@@UAEEXZ
+0x006a2b20	361	tSysMemSurf::mSetSurfaceDesc(const tGLPixFmt&,unsigned int,unsigned int,long,void*,const tGLRgbQuad*,unsigned int)	unsorted/tSysMemSurf.cpp	vc6 guest	?mSetSurfaceDesc@tSysMemSurf@@UAEEABVtGLPixFmt@@IIJPAXPBUtGLRgbQuad@@I@Z
 0x006a2d00	67	tSysMemSurf::mSetPaletteEntries(unsigned long,unsigned long,const tGLRgbQuad*)	unsorted/tSysMemSurf.cpp	vc6 guest	?mSetPaletteEntries@tSysMemSurf@@UAEEKKPBUtGLRgbQuad@@@Z
 0x006a2d50	67	tSysMemSurf::mGetPaletteEntries(unsigned long,unsigned long,tGLRgbQuad*)	unsorted/tSysMemSurf.cpp	vc6 guest	?mGetPaletteEntries@tSysMemSurf@@UAEEKKPAUtGLRgbQuad@@@Z
 0x006a2db0	16	tStream_BasicFile::mSetPos(unsigned long)	unsorted/fn_006A2B20.cpp	vc6 guest	?mSetPos@tStream_BasicFile@@UAEEK@Z
@@ -9857,6 +9860,9 @@ address	size	symbol	source	modes	decorated
 0x006a7080	4	tDDSurface::mGetPalette()	unsorted/tDDSurface.cpp	vc6 guest	?mGetPalette@tDDSurface@@UAEPBUtGLRgbQuad@@XZ
 0x006a7090	288	tDDSurface::mSetPaletteEntries(unsigned long,unsigned long,const tGLRgbQuad*)	unsorted/tDDSurface.cpp	vc6 guest	?mSetPaletteEntries@tDDSurface@@UAEEKKPBUtGLRgbQuad@@@Z
 0x006a71b0	67	tDDSurface::mGetPaletteEntries(unsigned long,unsigned long,tGLRgbQuad*)	unsorted/tDDSurface.cpp	vc6 guest	?mGetPaletteEntries@tDDSurface@@UAEEKKPAUtGLRgbQuad@@@Z
+0x006a7200	354	tDDSurface::mFillRect(unsigned int,const tGLRectI*)	unsorted/tDDSurface.cpp	vc6 guest	?mFillRect@tDDSurface@@UAEEIPBUtGLRectI@@@Z
+0x006a7370	435	tDDSurface::mCopyBits(const tGLRectI&,tGLSurface*,int,int)	unsorted/tDDSurface.cpp	vc6 guest	?mCopyBits@tDDSurface@@UAEEABUtGLRectI@@PAVtGLSurface@@HH@Z
+0x006a7530	545	tDDSurface::mBltTrans(const tGLRectI&,tGLSurface*,int,int,unsigned int)	unsorted/tDDSurface.cpp	vc6 guest	?mBltTrans@tDDSurface@@UAEEABUtGLRectI@@PAVtGLSurface@@HHI@Z
 0x006a7760	385	tDDSurface::fn_006a7760(LPDIRECTDRAWSURFACE,DDSURFACEDESC2*,int)	unsorted/tDDSurface.cpp	vc6 guest	?fn_006a7760@tDDSurface@@QAEXPAUIDirectDrawSurface@@PAU_DDSURFACEDESC2@@H@Z
 0x006a78f0	8	tDDSurface::mAddRef()	unsorted/tDDSurface.cpp	vc6 guest	?mAddRef@tDDSurface@@UAEHXZ
 0x006a7910	4	tDDSurface::mIsVideoMemory()	unsorted/tDDSurface.cpp	vc6 guest	?mIsVideoMemory@tDDSurface@@UAEEXZ
@@ -9930,6 +9936,8 @@ address	size	symbol	source	modes	decorated
 0x006aa770	7	tView3DExt::mGetTrueCountPoints()	unsorted/tView3DExt.cpp	vc6 guest	?mGetTrueCountPoints@tView3DExt@@UAEKXZ
 0x006aa780	7	tView3DExt::mGetTrueCountLines()	unsorted/tView3DExt.cpp	vc6 guest	?mGetTrueCountLines@tView3DExt@@UAEKXZ
 0x006aa790	7	tView3DExt::mGetTrueCountTris()	unsorted/tView3DExt.cpp	vc6 guest	?mGetTrueCountTris@tView3DExt@@UAEKXZ
+0x006aa7a0	855	tD3DViewMgr::mChooseWindowed(HWND__ *,_GUID **,_GUID **)	unsorted/fn_006AA000.cpp	vc6 guest	?mChooseWindowed@tD3DViewMgr@@IAEEPAUHWND__@@PAPAU_GUID@@1@Z
+0x006aab00	534	ChooseDriver(HWND__ *,D3DEnum_DriverInfo *,unsigned char (*func)( D3DEnum_DriverInfo *, tParams & ),tParams &)	unsorted/fn_006AA000.cpp	vc6 guest	?ChooseDriver@@YAPAUD3DEnum_DriverInfo@@PAUHWND__@@PAU1@P6AE1AAUtParams@@@Z2@Z
 0x006ab280	112	CanRenderAtModeHW(D3DEnum_DriverInfo *,tParams &)	unsorted/fn_006AB000.cpp	vc6 guest	?CanRenderAtModeHW@@YAEPAUD3DEnum_DriverInfo@@AAUtParams@@@Z
 0x006ab2f0	102	CanRenderAtMode(D3DEnum_DriverInfo *,tParams &)	unsorted/fn_006AB000.cpp	vc6 guest	?CanRenderAtMode@@YAEPAUD3DEnum_DriverInfo@@AAUtParams@@@Z
 0x006abe00	176	tView3DExt::mAssertVtxCache(int)	dmp3d/view3d/drawPoly.cpp	vc6 guest	?mAssertVtxCache@tView3DExt@@IAEXH@Z
@@ -9982,6 +9990,7 @@ address	size	symbol	source	modes	decorated
 0x006b1f60	30	tTexInfo::`scalar deleting destructor'	unsorted/tTexInfo.cpp	vc6	??_GtTexInfo@@UAEPAXI@Z
 0x006b1f80	130	tTexInfo::~tTexInfo()	unsorted/tTexInfo.cpp	vc6	??1tTexInfo@@UAE@XZ
 0x006b2010	171	tTexInfo::mSetPaletteEntries(unsigned long,unsigned long,const tGLRgbQuad*)	unsorted/tTexInfo.cpp	vc6 guest	?mSetPaletteEntries@tTexInfo@@UAEEKKPBUtGLRgbQuad@@@Z
+0x006b20d0	340	tTexInfo::mSetProperties(int,int,const tGLRgbQuad*)	unsorted/tTexInfo.cpp	vc6 guest	?mSetProperties@tTexInfo@@IAEEHHPBUtGLRgbQuad@@@Z
 0x006b23c0	315	tSWView3D::mLoadTexture(int,tGLSurface &,unsigned char,unsigned long)	unsorted/tSWView3D.cpp	vc6 guest	?mLoadTexture@tSWView3D@@UAEEHAAVtGLSurface@@EK@Z
 0x006b26a0	30	tGDISurface::`scalar deleting destructor'	unsorted/tGDISurface.cpp	vc6	??_GtGDISurface@@MAEPAXI@Z
 0x006b26c0	68	tGDISurface::~tGDISurface()	unsorted/tGDISurface.cpp	vc6	??1tGDISurface@@MAE@XZ
@@ -10010,6 +10019,8 @@ address	size	symbol	source	modes	decorated
 0x006b4fe0	91	dmpCreateDDSurfMgr()	unsorted/fn_006B4000.cpp	vc6 guest	?dmpCreateDDSurfMgr@@YAPAVtGLSurfMgr@@XZ
 0x006b5060	41	GetWindowWidth(void *)	unsorted/fn_006B5000.cpp	vc6 guest	?GetWindowWidth@@YAHPAX@Z
 0x006b5090	41	GetWindowHeight(void *)	unsorted/fn_006B5000.cpp	vc6 guest	?GetWindowHeight@@YAHPAX@Z
+0x006b5660	137	ComputeBoundingWidth(tUniFont &,const void *,int,unsigned char,unsigned char)	unsorted/fn_006B5000.cpp	vc6 guest	?ComputeBoundingWidth@@YAHAAVtUniFont@@PBXHEE@Z
+0x006b56f0	432	tGLDC::mDrawText(const char *,tGLRectI &,unsigned long,int)	unsorted/fn_006B5000.cpp	vc6 guest	?mDrawText@tGLDC@@UAEHPBDAAUtGLRectI@@KH@Z
 0x006b58c0	959	twDLLMgrBase::mInit(const char *,const char *,const char *)	unsorted/twDLLMgrBase.cpp	vc6 guest	?mInit@twDLLMgrBase@@UAEEPBD00@Z
 0x006b5ca0	136	twDLLMgrBase::mDone()	unsorted/twDLLMgrBase.cpp	vc6 guest	?mDone@twDLLMgrBase@@UAEXXZ
 0x006b5d30	427	twDLLMgrBase::mEnumerate(const char *,unsigned char (*callback)( tDLLInfo *, void * ),void *,const char *,int)	unsorted/twDLLMgrBase.cpp	vc6 guest	?mEnumerate@twDLLMgrBase@@UAEEPBDP6AEPAVtDLLInfo@1@PAX@Z20H@Z
