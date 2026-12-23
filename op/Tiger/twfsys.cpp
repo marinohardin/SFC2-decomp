@@ -497,14 +497,12 @@ tPath twFileSystemPart::mPathFromWinString(tSession session, tString name)
     return WinParsePath(session, name);
 }
 
-// HYPOTHESIS: the original expands the path cookie's resolve inline (BindPart( tFSCookiePart ),
-// the path cookie manager's out-of-line find, the count test and operator[]) and copies the
-// resolved twPath's name string at +0x7c; tFSCookiePart and twPath are declared only in
-// tgfsys.cpp and cannot be repeated here, so the name comes through tPath::mGetName.
+// The path's full name (twPath +0x7c), as in mDuplicatePath.
 // FUNCTION: STARFLEETOP 0x00630d70
 tString twFileSystemPart::mWinStringFromPath(tPath path)
 {
-    return path.mGetName();
+    twPath &source = BindPart(tFSCookiePart)->fFSCookies.fPathCookies.fn_0061c070_mResolve(path);
+    return source.f_7c;
 }
 
 // FUNCTION: STARFLEETOP 0x00630eb0
