@@ -18524,7 +18524,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069cc40	function	tMatrix::mInverseTransform3x3	tMatrix	?mInverseTransform3x3@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	add		sdk
 0x0069cda0	function	fn_0069cda0					none
 0x0069cfaa	function	fn_0069cfaa					none
-0x0069d080	function	tD3DViewSurfMgr::mCreateSurface	tD3DViewSurfMgr	?mCreateSurface@tD3DViewSurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z	add		sdk
+0x0069d080	function	tD3DViewSurfMgr::mCreateSurface	tD3DViewSurfMgr	?mCreateSurface@tD3DViewSurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z	claim		sdk
 0x0069d2b0	function	tD3DViewMgr::mResetDataMembers	tD3DViewMgr	?mResetDataMembers@tD3DViewMgr@@IAEXXZ	claim		claim
 0x0069d3e0	function	fn_0069d3e0					none
 0x0069d3f0	function	tD3DViewMgr::mInitD3D	tD3DViewMgr	?mInitD3D@tD3DViewMgr@@IAEEPAUHWND__@@PAU_GUID@@1PAU_DDSURFACEDESC2@@EE@Z	callers		sdk
@@ -18744,7 +18744,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a7a40	function	tGLSurfMgrSurf::~tGLSurfMgrSurf	tGLSurfMgrSurf	??1tGLSurfMgrSurf@@UAE@XZ	claim		claim
 0x006a7ab0	function	tGLSurfMgrSurf::mSetSurfaceDesc	tGLSurfMgrSurf	?mSetSurfaceDesc@tGLSurfMgrSurf@@UAEEABVtGLPixFmt@@IIJPAX@Z	claim		claim
 0x006a7b00	function	tGLSurfMgr::mRelease	tGLSurfMgr				sdk
-0x006a7b20	function	tGLSurfMgr::mCreateSurface	tGLSurfMgr				sdk
+0x006a7b20	function	tGLSurfMgr::mCreateSurface	tGLSurfMgr	?mCreateSurface@tGLSurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z	add		sdk
 0x006a7c20	function	CD3DFramework::CD3DFramework	CD3DFramework	??0CD3DFramework@@QAE@XZ	claim		claim
 0x006a7c50	thunk	CD3DFramework::~CD3DFramework	CD3DFramework				sdk
 0x006a7c60	function	CD3DFramework::DestroyObjects	CD3DFramework	?DestroyObjects@CD3DFramework@@QAEJXZ	claim		claim
