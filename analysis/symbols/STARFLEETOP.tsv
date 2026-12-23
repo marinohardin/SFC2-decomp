@@ -2240,7 +2240,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043d709	function	fn_0043d709	tRepairableShipSystem	?vfunction9@tRepairableShipSystem@@UAEHXZ	claim		none
 0x0043d710	function	fn_0043d710	tRepairableShipSystem	?vfunction10@tRepairableShipSystem@@UAEHXZ	claim		none
 0x0043d718	function	fn_0043d718	tRepairableShipSystem	?vfunction85@tRepairableShipSystem@@UAEHXZ	claim		none
-0x0043d722	function	fn_0043d722	tRepairableShipSystem				vtable
+0x0043d722	function	fn_0043d722	tRepairableShipSystem	?vfunction91@tRepairableShipSystem@@UAEXIH@Z	claim		vtable
 0x0043d8b4	function	tRepairableShipSystem::mStreamOutSystemSpecificData	tRepairableShipSystem	?mStreamOutSystemSpecificData@tRepairableShipSystem@@UAEIAAVtSFCStream@@II@Z	claim		claim
 0x0043d96b	function	fn_0043d96b		?fn_0043d96b@fn_0043d96b_owner@@QAEXXZ	claim		none
 0x0043d9c7	function	fn_0043d9c7		?fn_0043d9c7@fn_0043d9c7_Object@@QAEXH@Z	claim		none

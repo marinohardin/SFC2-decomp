@@ -173,6 +173,77 @@ int tRepairableShipSystem::vfunction85()
     return (field_10 + 0x40) >> 7;
 }
 
+// FUNCTION: STARFLEETOP 0x0043d722
+void tRepairableShipSystem::vfunction91(unsigned int param_1, int param_2)
+{
+    static fn_0040ce21_type marker("Starting it now.");
+    unsigned int mode = param_1;
+    if (field_5c & 0x10)
+        mode |= 0x10;
+    field_5c = mode;
+    if (param_2 != 0 && param_2 != field_20)
+    {
+        field_58 = param_2;
+        // HYPOTHESIS: the systems slots 43 and 40 give are repairable ones (slots 90 and 98 are
+        // called on them).
+        tRepairableShipSystem* p = (tRepairableShipSystem*)vfunction44(param_2);
+        if (p == 0)
+        {
+            vfunction95();
+            return;
+        }
+        p->vfunction91(param_1, 0);
+        for (p = (tRepairableShipSystem*)p->vfunction41(); p != this; p = (tRepairableShipSystem*)p->vfunction41())
+        {
+            p->vfunction99(param_1, param_2);
+            p->vfunction16();
+        }
+        while (p != 0)
+        {
+            p->vfunction99(8, param_2);
+            p->vfunction16();
+            p = (tRepairableShipSystem*)p->vfunction41();
+        }
+    }
+    else if (vfunction46() == true)
+    {
+        if (field_58 == 0)
+            vfunction89();
+        if (field_58 == 0)
+        {
+            vfunction95();
+            return;
+        }
+        tRepairableShipSystem* p = (tRepairableShipSystem*)vfunction44(field_58);
+        if (p == 0)
+        {
+            vfunction95();
+            return;
+        }
+        p->vfunction91(param_1, 0);
+        for (p = (tRepairableShipSystem*)vfunction41(); p != 0; p = (tRepairableShipSystem*)p->vfunction41())
+        {
+            int id = vfunction16();
+            p->vfunction99(8, id);
+        }
+    }
+    else
+    {
+        if (field_5c & 1)
+        {
+            field_74 = (field_10 + 0x80) & ~0x7f;
+            if (field_74 > field_14)
+                field_74 = field_14;
+        }
+        if (field_5c & 2)
+            field_74 = field_14;
+        if (field_5c & 4)
+            field_74 = field_14;
+        if (!(field_5c & 1) && !(field_5c & 2) && !(field_5c & 4))
+            field_74 = 0;
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x0043d8b4
 // HYPOTHESIS: the first argument is the stream, passed to this class as an int; the field
 // names are the strings the original passes.

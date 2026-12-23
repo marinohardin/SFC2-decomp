@@ -324,7 +324,9 @@ public:
     virtual void vfunction39(float param_1);
     // vftable slot 39 takes a float: tCloakSystem's override (0x004386bc) reads it.
     virtual void vfunction40(float param_1);
-    virtual void vfunction41();
+    // HYPOTHESIS: slot 40 returns another system, or null; tRepairableShipSystem's 0x0043d722
+    // follows it from system to system.
+    virtual tIndividualShipSystem* vfunction41();
     virtual void vfunction42();
     // HYPOTHESIS: slot 42; returns the owning ship at +0x2c.
     virtual fn_owner_type* vfunction43();
