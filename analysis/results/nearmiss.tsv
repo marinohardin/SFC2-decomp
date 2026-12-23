@@ -30,7 +30,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0041cd78	FUN_0041cd78	unsorted/tEntity_DirectFire.cpp	structural	97.612	4	0	
 0x0041cf1d	tEntity_DirectFire::vfunction3	unsorted/tEntity_DirectFire.cpp	structural	87.709	50	0	
 0x0041ddbd	tEntity_ESG::vfunction71	unsorted/tEntity_ESG.cpp	structural	83.206	22	0	
-0x0041e79a	tEntity_Seeker::vfunction26	unsorted/tEntity_Seeker.cpp	order	95.969	6	0	
+0x00420714	tEntity_DriftingSeeker::vfunction6	unsorted/tEntity_DriftingSeeker.cpp	structural	0.644	455	0	
 0x0042192f	tEntityControlShip::tEntityControlShip	unsorted/tEntityControlShip.cpp	structural	11.143	262	0	
 0x00421ea9	tEntityControlShip::vfunction13	unsorted/tEntityControlShip.cpp	structural	17.879	372	0	
 0x00423165	FUN_00423165	unsorted/fn_00423000.cpp	structural	61.436	38	0	
@@ -115,8 +115,10 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004ab70a	tState_Namespace_Tactical::tState_Tactical::vfunction4	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	structural	21.696	468	0	
 0x004b0e1b	FUN_004b0e1b	unsorted/tMyHud3D.cpp	structural	73.915	111	0	
 0x004b2fe6	FUN_004b2fe6	unsorted/fn_004B2000.cpp	structural	23.065	65	0	
+0x004b422c	tValueBase::~tValueBase	unsorted/fn_004B4000.cpp	structural	23.725	381	0	
 0x004b65f9	tTexBmp::scalar_deleting_destructor	unsorted/tTexBmp.cpp	structural	85.833	4	0	
 0x004b9a3a	tState_Namespace_Tactical::tState_Tactical::vfunction9	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	structural	3.815	477	0	
+0x004bcd87	tValueBase::~tValueBase	unsorted/fn_004BCD69.cpp	structural	10.482	119	0	
 0x004bd443	FUN_004bd443	unsorted/fn_004BD43E.cpp	structural	91.771	12	0	
 0x004c042c	tTurnRateBar::vfunction55_for_tControl	unsorted/fn_004C0409.cpp	structural	33.304	45	0	
 0x004c04db	tChargeRateBar::vfunction55_for_tControl	unsorted/fn_004C0409.cpp	structural	44.913	46	0	
@@ -290,8 +292,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005d41e4	tServerManager::~tServerManager	unsorted/tServerManager.cpp	structural	46.986	50	0	
 0x005d9cd3	FUN_005d9cd3	unsorted/fn_005D913F.cpp	reference-only	99.872	2	2	
 0x005d9f33	FUN_005d9f33	unsorted/fn_005D913F.cpp	structural	64.433	39	0	
-0x005de770	tCallback<tNewsStory*>::scalar_deleting_destructor	unsorted/fn_005DE000.cpp	structural	11.562	19	0	
-0x005de7a9	tCallback<tMetaClientNewsCtlrC::tMenuItem::eType>::scalar_deleting_destructor	unsorted/fn_005DE000.cpp	structural	8.235	18	0	
 0x005dfb86	FUN_005dfb86	Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/AsyncClientMapProcedures_Initialize.cpp	reference-only	99.907	1	1	
 0x005dfc37	nStoredProcedureArguments::tMetaMapSizeRequest::tResponse::tResponse	Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/AsyncClientMapProcedures_Initialize.cpp	reference-only	99.957	1	1	
 0x005e13d8	FUN_005e13d8	Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/AsyncClientMapProcedures_RequestLogonInformation.cpp	reference-only	99.949	1	2	
