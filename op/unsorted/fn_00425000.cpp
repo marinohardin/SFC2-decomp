@@ -377,20 +377,20 @@ struct fn_00425d5f_words
 extern void fn_004260fa();
 
 // FUNCTION: STARFLEETOP 0x004255b5
-fn_004255b5_vector* fn_004255b5_class::fn_004255b5(float x, float y, int unused, float r)
+fn_004255b5_vector* fn_004255b5_class::fn_004255b5(tPoint3 aPoint, float r)
 {
 	static fn_0040ce21_object s("Round up the usual suspects?");
 	g_008f5188.fn_00425ed6(g_008f5188.fFirst, g_008f5188.fLast);
 	unsigned int col0, row0, col1, row1;
-	float x0 = x - r;
-	float y0 = y - r;
+	float x0 = aPoint.x - r;
+	float y0 = aPoint.y - r;
 	this->fn_004259bd(x0, y0, &col0, &row0);
-	float x1 = x + r;
-	float y1 = y + r;
+	float x1 = aPoint.x + r;
+	float y1 = aPoint.y + r;
 	this->fn_004259bd(x1, y1, &col1, &row1);
 	for (unsigned int row = row0; row <= row1; row++) {
 		for (unsigned int col = col0; col <= col1; col++) {
-			this->fn_004256b1(col, row, fn_00412f08_point(&x), r);
+			this->fn_004256b1(col, row, fn_00412f08_point(&aPoint.x), r);
 		}
 	}
 	fn_00425f71(g_008f5188.fFirst, g_008f5188.fLast, 0);

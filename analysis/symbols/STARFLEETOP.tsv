@@ -597,7 +597,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00410239	function	fn_00410239	vfunction33_result	?fn_00410239@vfunction33_result@@QAEXH@Z	claim		none
 0x00410243	function	fn_00410243	vfunction33_result	?fn_00410243@vfunction33_result@@QAEXHH@Z	claim		none
 0x004102a0	function	tNetMsg_kNotifyScriptEvent::~tNetMsg_kNotifyScriptEvent	tNetMsg_kNotifyScriptEvent	?fn_004102a0@vfunction33_result@@QAEXH@Z	claim		rtti
-0x004102d9	function	fn_004102d9					none
+0x004102d9	function	fn_004102d9		?fn_004102d9@tPhysicalEntity@@QAEXHJHHH@Z	add		none
 0x00410339	function	fn_00410339	tEntity				vtable
 0x00410391	function	fn_00410391	tEntity				vtable
 0x004103e2	function	fn_004103e2		?fn_004103e2@tEntityShip@@QAEXPAVtObject_00413ac3_arg@@@Z	add		none
@@ -1221,7 +1221,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004254a7	function	fn_004254a7		?fn_004254a7@fn_004254a7_list@@QAEXHHD@Z	claim		none
 0x00425501	function	fn_00425501		?fn_00425501@fn_004254a7_list@@QAEXHH@Z	claim		none
 0x0042556b	function	fn_0042556b		??0fn_0042556b_table@@QAE@XZ	claim		none
-0x004255b5	function	fn_004255b5		?fn_004255b5@fn_004255b5_class@@QAEPAUfn_004255b5_vector@@MMHM@Z	claim		none
+0x004255b5	function	fn_004255b5		?fn_004255b5@fn_004255b5_class@@QAEPAUfn_004255b5_vector@@UtPoint3@@M@Z	claim		none
 0x004256b1	function	fn_004256b1		?fn_004256b1@fn_004255b5_class@@QAEXIIUfn_00412f08_point@@M@Z	claim		none
 0x00425726	function	fn_00425726		?fn_00425726@tObject_008f5170@@QAEPAVtObject_00425726_list@@JJ@Z	claim		none
 0x0042574b	function	fn_0042574b		?fn_0042574b@fn_004255b5_class@@QAEXHHMMMPAI000@Z	claim		none

@@ -31,14 +31,10 @@ void tAIPlanetKillerOfficer::vfunction2(int *param_1, int param_2)
 	{
 		if (g_008e1060.fn_0042496f(param_2) && ship)
 		{
-			// HYPOTHESIS: the original passes the point by value, through tPoint3's copy constructor
-			// at 0x00412f08; 0x004255b5 is declared with the point's three words apart, so they are
-			// passed one by one here. Its result is a vector of entity pointers.
-			float range = ship->vfunction14() + 9.0f;
-			tPoint3 &point = ((tObject_0042496f *)ship)->fn_00422cba();
+			// HYPOTHESIS: the result of 0x004255b5 is a vector of entity pointers.
 			std::vector<tPhysicalEntity *> *list = (std::vector<tPhysicalEntity *> *)
 				((fn_004255b5_class *)&gObject_008f5170)->fn_004255b5(
-					point.x, point.y, *(int *)&point.z, range);
+					((tObject_0042496f *)ship)->fn_00422cba(), ship->vfunction14() + 9.0f);
 			for (unsigned int i = 0; i < list->size(); i++)
 			{
 				tEntityShip *entity = (tEntityShip *)g_008e1060.fn_004249c0((*list)[i]);
