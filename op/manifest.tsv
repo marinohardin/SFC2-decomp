@@ -678,6 +678,9 @@ address	size	symbol	source	modes	decorated
 0x0041c9a7	222	tEntity_Weapon::vfunction11(tSFCStream &,int32u)	unsorted/tEntity_Weapon.cpp	vc6 guest	?vfunction11@tEntity_Weapon@@UAEXAAVtSFCStream@@K@Z
 0x0041cae2	4	tEntity_DirectFire::vfunction18()	unsorted/tEntity_DirectFire.cpp	vc6 guest	?vfunction18@tEntity_DirectFire@@UAEHXZ
 0x0041cb67	79	tEntity_DirectFire::vfunction11(tSFCStream &,int32u)	unsorted/tEntity_DirectFire.cpp	vc6 guest	?vfunction11@tEntity_DirectFire@@UAEXAAVtSFCStream@@K@Z
+0x0041cc0a	295	fn_0041cc0a(tShipSystems *,tEntity *,int)	unsorted/tEntity_DirectFire.cpp	vc6 guest	?fn_0041cc0a@@YA?AUtPoint3@@PAVtShipSystems@@PAVtEntity@@H@Z
+0x0041cd78	421	tEntity_DirectFire::fn_0041cd78()	unsorted/tEntity_DirectFire.cpp	partial	?fn_0041cd78@tEntity_DirectFire@@QAEXXZ
+0x0041cf1d	867	tEntity_DirectFire::vfunction3()	unsorted/tEntity_DirectFire.cpp	partial	?vfunction3@tEntity_DirectFire@@UAEXXZ
 0x0041d280	43	tEntity_DirectFire::vfunction21()	unsorted/tEntity_DirectFire.cpp	vc6 guest	?vfunction21@tEntity_DirectFire@@UAEHXZ
 0x0041d2ab	235	tEntity_DirectFire::vfunction22(unsigned aIndex,void *)	unsorted/tEntity_DirectFire.cpp	vc6 guest	?vfunction22@tEntity_DirectFire@@UAEXIPAX@Z
 0x0041d396	11	fn_0041d396_owner::fn_0041d396()	unsorted/fn_0041D000.cpp	vc6 guest	?fn_0041d396@fn_0041d396_owner@@QAE_NXZ
@@ -1450,6 +1453,7 @@ address	size	symbol	source	modes	decorated
 0x0043da08	7	fn_0043e366_part::fn_0043da08()	unsorted/fn_0043D9C7.cpp	vc6 guest	?fn_0043da08@fn_0043e366_part@@QAEHXZ
 0x0043da0f	174	tSensorSystem::tSensorSystem(fn_owner_type *,int,int *,int)	unsorted/fn_0043D9C7.cpp	vc6	??0tSensorSystem@@QAE@PAVfn_owner_type@@HPAHH@Z
 0x0043dabd	16	tSpecialSensorSystem::vfunction39(float)	unsorted/tSpecialSensorSystem.cpp	vc6 guest	?vfunction39@tSpecialSensorSystem@@UAEXM@Z
+0x0043db7b	153	tSpecialSensorSystem::tSpecialSensorSystem(int,int,int*,int)	unsorted/tSpecialSensorSystem.cpp	vc6	??0tSpecialSensorSystem@@QAE@HHPAHH@Z
 0x0043dfd4	28	tSensorGroupSystem::`scalar deleting destructor'	unsorted/tSensorGroupSystem.cpp	vc6	??_GtSensorGroupSystem@@UAEPAXI@Z
 0x0043dff0	174	tSensorGroupSystem::~tSensorGroupSystem()	unsorted/tSensorGroupSystem.cpp	vc6	??1tSensorGroupSystem@@UAE@XZ
 0x0043e09e	79	tSensorGroupSystem::fn_0043e09e()	unsorted/tSensorGroupSystem.cpp	vc6 guest	?fn_0043e09e@tSensorGroupSystem@@QAEXXZ
@@ -2664,6 +2668,7 @@ address	size	symbol	source	modes	decorated
 0x0048f0b0	11	tArea6Panel::~tArea6Panel()	unsorted/tArea6Panel.cpp	vc6	??1tArea6Panel@@UAE@XZ
 0x0048f0bb	27	tArea6Panel::vfunction3()	unsorted/tArea6Panel.cpp	vc6 guest	?vfunction3@tArea6Panel@@UAEXXZ
 0x0048fb73	26	tArea6Panel::vfunction4()	unsorted/tArea6Panel.cpp	vc6 guest	?vfunction4@tArea6Panel@@UAEXXZ
+0x0048fb8d	133	tDisruptorPanel::tDisruptorPanel(tBaseWeapon *)	unsorted/tDisruptorPanel.cpp	vc6	??0tDisruptorPanel@@QAE@PAVtBaseWeapon@@@Z
 0x0048fc12	57	tDisruptorPanel::vfunction7()	unsorted/tDisruptorPanel.cpp	vc6 guest	?vfunction7@tDisruptorPanel@@UAEXXZ
 0x0048fde8	11	tAMDPanel::vfunction7()	unsorted/tAMDPanel.cpp	vc6 guest	?vfunction7@tAMDPanel@@UAEXXZ
 0x0048ffc9	5	fn_0048ffc9(void*)	unsorted/tESGPanel.cpp	vc6 guest	?fn_0048ffc9@@YAPAXPAX@Z
@@ -2675,6 +2680,7 @@ address	size	symbol	source	modes	decorated
 0x0049086e	53	tMissilePanel::vfunction7()	unsorted/tMissilePanel.cpp	vc6 guest	?vfunction7@tMissilePanel@@UAEXXZ
 0x00490900	157	tPhaserPanel::tPhaserPanel(tBaseWeapon *)	unsorted/tPhaserPanel.cpp	vc6	??0tPhaserPanel@@QAE@PAVtBaseWeapon@@@Z
 0x0049099e	160	tPhaserPanel::vfunction5(int *)	unsorted/tPhaserPanel.cpp	vc6 guest	?vfunction5@tPhaserPanel@@UAEXPAH@Z
+0x00490b3d	141	tHeavyPhotonPanel::tHeavyPhotonPanel(tBaseWeapon *)	unsorted/tHeavyPhotonPanel.cpp	vc6	??0tHeavyPhotonPanel@@QAE@PAVtBaseWeapon@@@Z
 0x00490bca	57	tHeavyPhotonPanel::vfunction7()	unsorted/tHeavyPhotonPanel.cpp	vc6 guest	?vfunction7@tHeavyPhotonPanel@@UAEXXZ
 0x00490de1	57	tHeavyDisruptorPanel::vfunction7()	unsorted/tHeavyDisruptorPanel.cpp	vc6 guest	?vfunction7@tHeavyDisruptorPanel@@UAEXXZ
 0x00491172	57	tPhaserAPanel::vfunction7()	unsorted/tPhaserAPanel.cpp	vc6 guest	?vfunction7@tPhaserAPanel@@UAEXXZ
@@ -2703,6 +2709,8 @@ address	size	symbol	source	modes	decorated
 0x004941a7	48	tMultiFusionPanel::vfunction7()	unsorted/tMultiFusionPanel.cpp	vc6 guest	?vfunction7@tMultiFusionPanel@@UAEXXZ
 0x0049437e	196	tMultiHellborePanel::vfunction8()	unsorted/tMultiHellborePanel.cpp	vc6 guest	?vfunction8@tMultiHellborePanel@@UAEXXZ
 0x00494475	48	tMultiHellborePanel::vfunction7()	unsorted/tMultiHellborePanel.cpp	vc6 guest	?vfunction7@tMultiHellborePanel@@UAEXXZ
+0x004945e4	152	tMultiPhaserPanel::vfunction8()	unsorted/tMultiPhaserPanel.cpp	vc6 guest	?vfunction8@tMultiPhaserPanel@@UAEXXZ
+0x004946be	204	tMultiPhaserPanel::vfunction5(int *)	unsorted/tMultiPhaserPanel.cpp	vc6 guest	?vfunction5@tMultiPhaserPanel@@UAEXPAH@Z
 0x00494913	180	tMultiHeavyPhotonPanel::vfunction8()	unsorted/tMultiHeavyPhotonPanel.cpp	vc6 guest	?vfunction8@tMultiHeavyPhotonPanel@@UAEXXZ
 0x004949f9	36	tMultiHeavyPhotonPanel::vfunction7()	unsorted/tMultiHeavyPhotonPanel.cpp	vc6 guest	?vfunction7@tMultiHeavyPhotonPanel@@UAEXXZ
 0x00494bc4	154	tMultiHeavyDisruptorPanel::vfunction8()	unsorted/tMultiHeavyDisruptorPanel.cpp	vc6 guest	?vfunction8@tMultiHeavyDisruptorPanel@@UAEXXZ
@@ -4391,6 +4399,7 @@ address	size	symbol	source	modes	decorated
 0x004ebc62	28	tWeaponMgr::tWeaponCreator::`scalar deleting destructor'	unsorted/tWeaponMgr__tWeaponCreator.cpp	vc6	??_GtWeaponCreator@tWeaponMgr@@UAEPAXI@Z
 0x004ebc7e	45	tWeaponMgr::tWeaponCreator::~tWeaponCreator()	unsorted/tWeaponMgr__tWeaponCreator.cpp	vc6	??1tWeaponCreator@tWeaponMgr@@UAE@XZ
 0x004ec26a	11	tSphere::~tSphere()	unsorted/fn_004EC000.cpp	vc6	??1tSphere@@UAE@XZ
+0x004ec345	137	tFx_ADDBlast::tFx_ADDBlast(void *)	unsorted/tFx_ADDBlast.cpp	vc6	??0tFx_ADDBlast@@QAE@PAX@Z
 0x004ec3ce	5	tFx_Base::vfunction5()	unsorted/tFx_ADDBlast.cpp	vc6 guest	?vfunction5@tFx_Base@@UAEXXZ
 0x004ec3d3	4	tFx_Base::vfunction8()	unsorted/tFx_ADDBlast.cpp	vc6 guest	?vfunction8@tFx_Base@@UAEMXZ
 0x004ec3d7	9	tFx_Base::vfunction9()	unsorted/tFx_ADDBlast.cpp	vc6 guest	?vfunction9@tFx_Base@@UAE_NXZ
@@ -4743,6 +4752,7 @@ address	size	symbol	source	modes	decorated
 0x005120b5	189	tAIESGOfficer::vfunction3_for_tPriorityPowerRequest(int *,int,float)	unsorted/tAIESGOfficer.cpp	vc6 guest	?vfunction3_for_tPriorityPowerRequest@tAIESGOfficer@@UAEMPAHHM@Z
 0x00512172	182	tAIESGOfficer::fn_00512172()	unsorted/tAIESGOfficer.cpp	partial	?fn_00512172@tAIESGOfficer@@QAEMXZ
 0x005123a2	98	tAIESGLanceOfficer::vfunction6_for_tAIOfficer(int *,char,int)	unsorted/tAIFusionOfficer.cpp	vc6 guest	?vfunction6_for_tAIOfficer@tAIESGLanceOfficer@@QAEHPAHDH@Z
+0x0051265f	178	tAIHeavyPhaserOfficer::tAIHeavyPhaserOfficer(int,int)	unsorted/tAIHeavyPhaserOfficer.cpp	vc6	??0tAIHeavyPhaserOfficer@@QAE@HH@Z
 0x00512711	57	tAIHeavyPhaserOfficer::vfunction18(int8u,tObject_00429103 *,tObject_005142b3_entry *)	unsorted/tAIHeavyPhaserOfficer.cpp	partial	?vfunction18@tAIHeavyPhaserOfficer@@UAEMEPAVtObject_00429103@@PAVtObject_005142b3_entry@@@Z
 0x00512782	221	tAIHellboreOfficer::tAIHellboreOfficer(int,int)	unsorted/tAIHellboreOfficer.cpp	vc6	??0tAIHellboreOfficer@@QAE@HH@Z
 0x00512a03	37	tAIMaulerOfficer::tAIMaulerOfficer(int,int)	unsorted/tAIMaulerOfficer.cpp	vc6	??0tAIMaulerOfficer@@QAE@HH@Z

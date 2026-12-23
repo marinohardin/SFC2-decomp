@@ -29,6 +29,8 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00415b96	FUN_00415b96	unsorted/tEntityShip.cpp	structural	88.638	44	0	
 0x004162b9	tEntityShip::vfunction4	unsorted/tEntityShip.cpp	structural	82.097	59	0	
 0x00416a0e	tEntityShip::vfunction26	unsorted/tEntityShip.cpp	structural	23.668	190	0	
+0x0041cd78	FUN_0041cd78	unsorted/tEntity_DirectFire.cpp	structural	97.612	4	0	
+0x0041cf1d	tEntity_DirectFire::vfunction3	unsorted/tEntity_DirectFire.cpp	structural	87.709	50	0	
 0x0041ddbd	tEntity_ESG::vfunction71	unsorted/tEntity_ESG.cpp	structural	83.206	22	0	
 0x0041e79a	tEntity_Seeker::vfunction26	unsorted/tEntity_Seeker.cpp	order	95.969	6	0	
 0x0042192f	tEntityControlShip::tEntityControlShip	unsorted/tEntityControlShip.cpp	structural	11.143	262	0	
