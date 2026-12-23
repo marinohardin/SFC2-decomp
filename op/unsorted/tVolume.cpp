@@ -10,3 +10,9 @@ int32u tVolIterParent::mAdd( tVolume volume )
 	fVolumes.add( volume );
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x00620720
+tVolume tVolIterParent::mNext( tVolume volume )
+{
+	return fVolumes.next( volume );
+}
