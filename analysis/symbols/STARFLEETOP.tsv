@@ -6692,7 +6692,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004de238	function	fn_004de238	tESGLance_Creator	?vfunction2@tESGLance_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004de2c5	function	fn_004de2c5		?fn_004de2c5@@YAPAXXZ	claim		none
 0x004de303	function	tFusionCannon::mStreamOutSystemSpecificData	tFusionCannon	?mStreamOutSystemSpecificData@tFusionCannon@@UAEIAAVtSFCStream@@II@Z	claim		claim
-0x004de348	function	tFusionCannon::tFusionCannon	tFusionCannon	??0tFusionCannon@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
+0x004de348	function	tFusionCannon::tFusionCannon	tFusionCannon	??0tFusionCannon@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		rtti
 0x004de41d	function	fn_004de41d	tFusionCannon	?vfunction124@tFusionCannon@@UAEXH@Z	claim		none
 0x004de467	function	fn_004de467	tFusionCannon				vtable
 0x004de50c	function	fn_004de50c	tFusionCannon				vtable

@@ -10,6 +10,27 @@ unsigned tFusionCannon::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFl
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+int __cdecl fn_00453c60(const char* name, int a2, int a3);
+
+// FUNCTION: STARFLEETOP 0x004de348
+tFusionCannon::tFusionCannon(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("My hand is linked to the trigger!");
+	fWeaponType = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	field_470[0] = 0.0f;
+	field_470[1] = 0.0f;
+	field_470[2] = 0.0f;
+	field_470[3] = 0.0f;
+	vfunction65(0);
+	vfunction124(0);
+	field_18 = fn_00453c60("Fusion", 26000, 0);
+	vfunction148();
+}
+
 // FUNCTION: STARFLEETOP 0x004de41d
 void tFusionCannon::vfunction124(int param_1)
 {
