@@ -43,3 +43,14 @@ tGLSurfMgrSurf::tGLSurfMgrSurf( const tGLPixFmt &format, unsigned int width, uns
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006a7a20
+// FUNCTION: STARFLEETOP 0x006a7a40
+inline tGLSurfMgrSurf::~tGLSurfMgrSurf()    // HYPOTHESIS: inline, as it lies between ??_G and the inline slot 22 in the original
+{
+	if ( field_0064 )
+	{
+		delete field_0064;
+		field_0064 = 0;
+	}
+}
