@@ -84,9 +84,9 @@ unsigned int tD3DViewMgr::mSetPolygonMode(unsigned int mode)
 	default:
 		return field_3c34;
 	}
-	tD3DViewMgr_Sub *sub = &field_1f4c;
+	tD3DBatch *sub = &field_1f4c;
 	if (sub->field_1cb0 != 0)
-		sub->fn_006ab380();
+		sub->mRealFlush();
 	unsigned int old = field_3c34;
 	if (field_7f64->vtbl->SetState(field_7f64, 8, value) == 0)
 		field_3c34 = mode;
