@@ -7153,8 +7153,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ec26a	function	tSphere::~tSphere	tSphere	??1tSphere@@UAE@XZ	claim		claim
 0x004ec275	function	tPrimitiveSphere::tPrimitiveSphere	tPrimitiveSphere				rtti
 0x004ec28d	function	tPrimitiveSphere::scalar_deleting_destructor	tPrimitiveSphere				rtti
-0x004ec2a9	function	fn_004ec2a9					none
-0x004ec345	function	tFx_ADDBlast::tFx_ADDBlast	tFx_ADDBlast				rtti
+0x004ec2a9	function	fn_004ec2a9		?fn_004ec2a9@@YAXXZ	add		none
+0x004ec345	function	tFx_ADDBlast::tFx_ADDBlast	tFx_ADDBlast	??0tFx_ADDBlast@@QAE@PAX@Z	claim		rtti
 0x004ec3ce	function	fn_004ec3ce	tFx_Base	?vfunction5@tFx_Base@@UAEXXZ	claim		none
 0x004ec3d3	function	fn_004ec3d3	tFx_Base	?vfunction8@tFx_Base@@UAEMXZ	claim		none
 0x004ec3d7	function	fn_004ec3d7	tFx_Base	?vfunction9@tFx_Base@@UAE_NXZ	claim		none
