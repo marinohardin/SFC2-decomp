@@ -14,6 +14,9 @@ nStoredProcedureArguments::tGetCharacterPrestigeRequest::tGetCharacterPrestigeRe
 {
 }
 
+// The implicit destructor, emitted with the vftable the constructor above stores.
+// FUNCTION: STARFLEETOP 0x0055333f ??1tGetCharacterPrestigeRequest@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00553374
 nStoredProcedureArguments::tGetCharacterPrestigeRequest::tGetCharacterPrestigeRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& id )
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( id )

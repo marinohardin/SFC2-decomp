@@ -22,6 +22,8 @@ namespace nStoredProcedureArguments
 	class tGetCharactersRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		tGetCharactersRequest();
+
 		class tGetCharactersResponse : public nSwitch::tResponse
 		{
 		public:
@@ -36,6 +38,10 @@ namespace nStoredProcedureArguments
 
 			std::vector<tServCharacter> m_10;
 		};
+
+		// HYPOTHESIS: the type follows the destructor the implicit destructor calls (0x0053d691).
+		std::vector<nDatabase::tID> field_18;
+		bool field_28;	// HYPOTHESIS: a byte the default constructor (0x00553757) clears.
 	};
 
 };

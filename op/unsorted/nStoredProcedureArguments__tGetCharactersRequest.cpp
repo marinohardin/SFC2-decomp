@@ -1,6 +1,20 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
+//	nStoredProcedureArguments__tGetCharactersRequest.cpp
+//
 // Unit:      unsorted/nStoredProcedureArguments__tGetCharactersRequest.cpp
 // Functions: 0x00553757 to 0x005538bb, 6 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
+
+// MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
+template<> std::vector<nDatabase::tID>::~vector();
+
+// FUNCTION: STARFLEETOP 0x00553757
+nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersRequest()
+	: field_28( false )
+{
+}
+
+// The implicit destructor, emitted with the vftable the constructor above stores.
+// FUNCTION: STARFLEETOP 0x0055379c ??1tGetCharactersRequest@nStoredProcedureArguments@@UAE@XZ

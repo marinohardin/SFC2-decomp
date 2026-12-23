@@ -14,6 +14,9 @@ nStoredProcedureArguments::tGetCharacterShipIDsRequest::tGetCharacterShipIDsRequ
 {
 }
 
+// The implicit destructor, emitted with the vftable the constructor above stores.
+// FUNCTION: STARFLEETOP 0x0055360d ??1tGetCharacterShipIDsRequest@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00553642
 nStoredProcedureArguments::tGetCharacterShipIDsRequest::tGetCharacterShipIDsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& id )
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( id )
