@@ -9159,9 +9159,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0053c617	function	tMatchedMission::tMatchedMission	tMatchedMission	??0tMatchedMission@@QAE@XZ	claim		rtti
 0x0053c7ae	function	tMatchedMission::~tMatchedMission	tMatchedMission	??1tMatchedMission@@UAE@XZ	claim		rtti
 0x0053c8b4	function	fn_0053c8b4	tMatchedMission	?StreamOut@tMatchedMission@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
-0x0053c9b2	function	fn_0053c9b2	tMatchedMission				vtable
+0x0053c9b2	function	fn_0053c9b2	tMatchedMission	?StreamIn@tMatchedMission@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0053cab7	function	fn_0053cab7		??6nDataStore@@YAAAVtOutput@0@AAV10@ABV?$vector@Vfn_0053cab7_elem@@V?$allocator@Vfn_0053cab7_elem@@@std@@@std@@@Z	add		none
-0x0053cb10	function	fn_0053cb10					none
+0x0053cb10	function	fn_0053cb10		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtPlayingTeamInfo@@V?$allocator@VtPlayingTeamInfo@@@std@@@std@@@Z	add		none
 0x0053cba4	function	fn_0053cba4					none
 0x0053cc85	function	tMissionCompleteResults::tMissionCompleteResults	tMissionCompleteResults	??0tMissionCompleteResults@@QAE@XZ	callers		rtti
 0x0053ccd0	function	tMissionCompleteResults::scalar_deleting_destructor	tMissionCompleteResults	??_GtMissionCompleteResults@@UAEPAXI@Z	claim		rtti

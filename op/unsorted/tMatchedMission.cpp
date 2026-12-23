@@ -2,8 +2,10 @@
 
 // The exe calls the out-of-line copy of operator<<( const std::string& ) (0x0042a116).
 #define DATASTORE_OUT_OF_LINE_WRITE
+#define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
 
 #include "unsorted/tMatchedMission.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
 #include <vector>
@@ -18,6 +20,12 @@ namespace nDataStore
 // 0x0053cab7
 template<>
 tOutput& operator<<( tOutput& output, const std::vector< fn_0053cab7_elem >& value );
+
+// 0x0053cb10
+// MATCH-ONLY: declared, not instantiated from DataStoreInput.h's template: tPlayingTeamInfo.h
+// declares no default constructor yet.
+template<>
+tInput& operator>>( tInput& input, std::vector< tPlayingTeamInfo >& value );
 
 }
 
@@ -46,4 +54,18 @@ void tMatchedMission::StreamOut( nDataStore::tOutput& output ) const
 		   << *reinterpret_cast< const std::vector< fn_0053cab7_elem >* >( &field_9c )
 		   << field_f8 << field_f4 << field_130
 		   << field_84;
+}
+
+// FUNCTION: STARFLEETOP 0x0053c9b2
+void tMatchedMission::StreamIn( nDataStore::tInput& input )
+{
+	// HYPOTHESIS: the casts; the original calls the signed reader (0x00535998) for these words.
+	input >> field_0c >> field_1c >> (int32s&)field_2c
+		  >> field_30 >> field_60 >> field_74
+		  >> field_fc >> field_10c >> field_11c
+		  >> (int32s&)field_12c >> (int32s&)field_ac >> (int32s&)field_b0
+		  >> field_b4 >> field_d4
+		  >> field_9c
+		  >> (int32s&)field_f8 >> (int32s&)field_f4 >> (int32s&)field_130
+		  >> field_84;
 }
