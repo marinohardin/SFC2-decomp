@@ -12,6 +12,7 @@ struct tChunk_0042dd9b;
 tStream_BasicFile *fn_0042dd9b(tStream_BasicFile *stream, tChunk_0042dd9b *chunk);
 tStream_BasicFile &operator>>(tStream_BasicFile &stream, tPoint3 &point);
 
+#include "unsorted/tApp3dBase.h"
 #include "unsorted/fn_008cc620_object.h"
 // HYPOTHESIS: three sets (ship, starbase, organic) of light, medium and heavy damage; the first
 // table has the "SI" textures. The 0x24 bytes between the two addresses fit nine handles.
@@ -220,6 +221,80 @@ bool tModel0::vfunction2(unsigned long end, tStream_BasicFile* stream, tEntry_00
 failed:
     fn_0042e1c7();
     return false;
+}
+
+// Draws the model with the entries' textures, then again with a damage texture over it.
+// HYPOTHESIS: param_3 is the damage, from 0 to 1, and param_4 the texture set (ship, starbase,
+// organic), as the tables' use shows.
+// FUNCTION: STARFLEETOP 0x0042e4b2
+void tModel0::vfunction3(tView3D* param_1, tEntry_0042f918* param_2, float param_3, int param_4)
+{
+    if (field_1c & 0x80000000)
+        param_1->mSetShadeMode(field_1c & 0x7fffffff);
+    else
+        param_1->mSetShadeMode(5);
+    if (field_04 & 1)
+        param_1->mSetCullMode(0);
+    else
+        param_1->mSetCullMode(1);
+    unsigned int winding = param_1->mSetWinding(6);
+    if (field_04 & 2)
+        param_1->mEnableGlobalBlend(true);
+    else
+        param_1->mEnableGlobalBlend(false);
+    param_1->mSubmitVertices(field_08, field_0c);
+    param_1->vfunction80(param_2);
+    if (field_04 & 4)
+        param_1->mEnableZWrite(false);
+    if (field_10)
+        param_1->vfunction81(field_10, field_14, true);
+
+    int level = (int)(param_3 * 4.0f + 0.5f) - 1;
+    if (level >= 3)
+        level = 2;
+    if (level >= 0)
+    {
+        vfunction16();
+        unsigned char alphaTest = param_1->mAlphaTestEnable(true);
+        if (field_10 && field_18)
+        {
+            tGLRgbQuad white;
+            white.field_0x00 = 255;
+            white.field_0x01 = 255;
+            white.field_0x02 = 255;
+            white.field_0x03 = 255;
+            // two pairs of a texture's handle and a word that is 0 here
+            long textures[2][2] =
+            {
+                { g_008f581c[param_4][level], 0 },
+                { g_008f57f8[param_4][level], 0 }
+            };
+            // MATCH-ONLY: a tEntry_0042f918, written by offset because only
+            // unsorted/t3DVisual_Model.cpp declares its members. The test of a local array's address
+            // suggests an inlined constructor with an optional pointer to the textures. The original
+            // copies the two pairs as structures, which the word copies here do not reproduce.
+            long entry[9];
+            const long* source = textures[0];
+            float ambient = g_f0083e7ac;
+            entry[0] = 0x23;
+            *(tGLRgbQuad*)&entry[1] = white;
+            *(float*)&entry[2] = ambient;
+            *(float*)&entry[3] = 1.0f;
+            *(float*)&entry[4] = 0.0f;
+            if (source)
+            {
+                entry[5] = source[0];
+                entry[6] = source[1];
+                entry[7] = source[2];
+                entry[8] = source[3];
+            }
+            param_1->vfunction80(entry);
+            param_1->vfunction81(field_10, field_18, true);
+        }
+        param_1->mAlphaTestEnable(alphaTest);
+    }
+    param_1->mSetWinding(winding);
+    param_1->mEnableZWrite(true);
 }
 
 // FUNCTION: STARFLEETOP 0x0042e650
