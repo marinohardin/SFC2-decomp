@@ -4450,9 +4450,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00491e66	function	fn_00491e66	tShieldsPanel				vtable
 0x004926b9	function	tShuttlePanel::tShuttlePanel	tShuttlePanel				rtti
 0x0049283c	function	tShuttlePanel::scalar_deleting_destructor	tShuttlePanel	??_GtShuttlePanel@@UAEPAXI@Z	claim		rtti
-0x00492858	function	fn_00492858					none
+0x00492858	function	fn_00492858		?fn_00492858@tShuttlePanel@@QAEXXZ	add		none
 0x00492d04	function	tShuttlePanel::~tShuttlePanel	tShuttlePanel	??1tShuttlePanel@@UAE@XZ	claim		claim
-0x00492d61	function	fn_00492d61	tShuttlePanel				vtable
+0x00492d61	function	fn_00492d61	tShuttlePanel	?vfunction6@tShuttlePanel@@UAEXXZ	claim		vtable
 0x00492e55	function	fn_00492e55	tShuttlePanel				vtable
 0x00492f2f	function	tTractorPanel::tTractorPanel	tTractorPanel	??0tTractorPanel@@QAE@PAVtTractorSystem@@@Z	claim		claim
 0x0049300d	function	fn_0049300d	tTractorPanel	?vfunction6@tTractorPanel@@UAEXXZ	claim		none
