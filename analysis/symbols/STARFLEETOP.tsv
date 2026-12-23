@@ -900,7 +900,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00419c3e	function	fn_00419c3e					none
 0x00419c87	function	fn_00419c87		?fn_00419c87@tEntityShip@@QAE_NXZ	add		none
 0x00419ca5	function	fn_00419ca5					none
-0x00419cc4	function	fn_00419cc4	tEntityShip				vtable
+0x00419cc4	function	fn_00419cc4	tEntityShip	?vfunction25@tEntityShip@@UAEXJ@Z	claim		vtable
 0x00419d71	function	fn_00419d71					none
 0x00419d82	function	fn_00419d82					none
 0x00419dd2	function	fn_00419dd2	tEntityShip				vtable
