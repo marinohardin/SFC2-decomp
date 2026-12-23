@@ -146,6 +146,7 @@ class fn_tStringInline : public tString
 	public:
 		tString&	fn_AssignGrow(const fn_tStringInline &s);
 		tString&	fn_AssignSize(const fn_tStringInline &s);
+		void	fn_Append(const iBasicStringElement *first, const iBasicStringElement *last);
 };
 
 inline tString& fn_tStringInline::fn_AssignGrow(const fn_tStringInline &s)
@@ -677,21 +678,29 @@ tString& tString::operator+(const tString &s)
 	return *result;
 }
 
+// MATCH-ONLY: the insert of operator+= below, one inlining level down. The original (/Ob2) has too little
+// inlining budget left there for the first vector::size() of insert and calls it; with the insert written
+// in operator+= itself, this build expands it. The getters in operator+= are part of the same balance.
+inline void fn_tStringInline::fn_Append(const iBasicStringElement *first, const iBasicStringElement *last)
+{
+	fInstanceControl.fMemSpace.insert(fInstanceControl.fMemSpace.end(), first, last);
+}
+
 // FUNCTION: STARFLEETOP 0x00624b60
 tString& tString::operator+=(const tString &s)
 {
-	if (fInstanceControl.fDataCount + s.fInstanceControl.fDataCount < 50000)
+	if (mGetDataCount() + s.size() < 50000)
 	{
-		int32 newCount = fInstanceControl.fDataCount + s.fInstanceControl.fDataCount;
+		int32 newCount = mGetDataCount() + s.size();
 		if (newCount > fInstanceControl.fMemLimit)
 		{
 			newCount += fn_ExpansionRoomInline(newCount);
 			fInstanceControl.fMemLimit = newCount;
 			fInstanceControl.fMemSpace.reserve(newCount);
 		}
-		fInstanceControl.fDataCount += s.fInstanceControl.fDataCount;
+		fInstanceControl.fDataCount = mGetDataCount() + s.size();
 		if (mGetMemSize() != 0)
-			fInstanceControl.fMemSpace.insert(fInstanceControl.fMemSpace.end(), s.fInstanceControl.fMemSpace.begin(), s.fInstanceControl.fMemSpace.end());
+			((fn_tStringInline *)this)->fn_Append(s.fInstanceControl.fMemSpace.begin(), s.fInstanceControl.fMemSpace.end());
 	}
 	return *this;
 }
