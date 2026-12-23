@@ -18707,14 +18707,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a6690	function	fn_006a6690	twView3DMgrDLL				vtable
 0x006a6710	function	fn_006a6710	twView3DMgrDLL				vtable
 0x006a6740	function	fn_006a6740	twView3DMgrDLL				vtable
-0x006a6780	function	tGLSprite::mResetDataMembers	tGLSprite				sdk
-0x006a67b0	function	tGLSprite::mDone	tGLSprite				sdk
-0x006a6800	function	tGLSprite::mSetImageData	tGLSprite				sdk
-0x006a6930	function	fn_006a6930	tGLSprite				vtable
-0x006a6940	function	fn_006a6940	tGLSprite				vtable
-0x006a6950	function	tGLSprite::mSetRefPt	tGLSprite				sdk
-0x006a6970	function	tGLSprite::mDrawOntoSurface	tGLSprite				sdk
-0x006a69a0	function	tGLSprite::mDrawOntoSurface	tGLSprite				sdk
+0x006a6780	function	tGLSprite::mResetDataMembers	tGLSprite	?mResetDataMembers@tGLSprite@@MAEXXZ	add		sdk
+0x006a67b0	function	tGLSprite::mDone	tGLSprite	?mDone@tGLSprite@@UAEXXZ	add		sdk
+0x006a6800	function	tGLSprite::mSetImageData	tGLSprite	?mSetImageData@tGLSprite@@UAEEABVtGLPixFmt@@PAVtGLSurface@@EI@Z	add		sdk
+0x006a6930	function	fn_006a6930	tGLSprite	?mGetRefPtX@tGLSprite@@UAEHXZ	add		vtable
+0x006a6940	function	fn_006a6940	tGLSprite	?mGetRefPtY@tGLSprite@@UAEHXZ	add		vtable
+0x006a6950	function	tGLSprite::mSetRefPt	tGLSprite	?mSetRefPt@tGLSprite@@UAEXHH@Z	add		sdk
+0x006a6970	function	tGLSprite::mDrawOntoSurface	tGLSprite	?mDrawOntoSurface@tGLSprite@@UAEEPAVtGLSurface@@PBUtGLRectI@@HH@Z	add		sdk
+0x006a69a0	function	tGLSprite::mDrawOntoSurface	tGLSprite	?mDrawOntoSurface@tGLSprite@@UAEEPAVtGLSurface@@PBUtGLRectI@@HHHHHH@Z	add		sdk
 0x006a6c71	function	fn_006a6c71					none
 0x006a6cb0	function	tDDPixFmt::mSetFormat	tDDPixFmt	?mSetFormat@tDDPixFmt@@UAEEABU_DDPIXELFORMAT@@@Z	claim		claim
 0x006a6dc0	function	tDDSurface::mRelease	tDDSurface				sdk
