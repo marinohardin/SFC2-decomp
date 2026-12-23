@@ -5,7 +5,7 @@
 
 // The original built against the DirectX 6 headers; the pinned compiler's are DirectX 5: the DirectX 6 surface description and caps
 // are not vendored, so they are written here from the documented DirectX 6 layout.
-// d3dframe.cpp and d3dutil.cpp still carry their own copies.
+// d3dutil.cpp still carries its own copy.
 typedef struct _DDSCAPS2
 {
     DWORD dwCaps;

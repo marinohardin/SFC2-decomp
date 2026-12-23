@@ -13,6 +13,8 @@
 struct HWND__;
 struct _GUID;
 struct _DDSURFACEDESC2;
+struct IDirectDraw4;
+class CD3DFramework;
 struct tDDraw;
 class tTexFace;
 struct tTexFormat;
@@ -107,6 +109,9 @@ protected:
 	void mDoneTextures();    // 0x006a87a0
 	unsigned char mSetCurrentTexture(int, int);    // 0x006a8860
 
+	static long (__stdcall *fOldWndProc)(HWND__ *, unsigned int, unsigned int, long);    // 0x00c7c0b4
+	static HWND__ *fHWnd;    // 0x00c7c0b8
+
 public:
 	tD3DBatch	field_1f4c;    // mSetPolygonMode flushes it first
 	tD3DViewSurfMgr	field_3c10;    // the destructor (0x0069f2a0) destroys it (vtable 0x007b8ee4)
@@ -120,7 +125,7 @@ public:
 	unsigned char	field_3c41;
 	unsigned char	field_3c42;
 	long		field_3c44[4];    // a RECT, emptied with SetRect
-	int			field_3c54;
+	CD3DFramework	*field_3c54;    // owned; mDoneD3D deletes it
 	// HYPOTHESIS: three D3DDEVICEDESC (0xfc bytes each); +0x84 of the first is then
 	// dpcTriCaps.dwTextureCaps.
 	union
@@ -146,7 +151,7 @@ public:
 	_GUID		field_7f68;    // the chosen driver's GUID, copied by mChooseWindowed (0x006aa7a0)
 	_GUID		field_7f78;    // the chosen device's GUID, likewise
 	char		field_7f88[0x8004 - 0x7f88];
-	int			field_8004;
+	IDirectDraw4	*field_8004;    // set when mInitD3D sets the display mode itself
 	unsigned char	field_8008;
 	unsigned char	field_8009;
 	int			field_800c;
