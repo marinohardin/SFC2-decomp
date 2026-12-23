@@ -37,6 +37,34 @@ void tA3WeaponButton::vfunction48( int arg )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004d6120
+void tA3WeaponButton::vfunction54( int n )
+{
+	int old = field_190;
+	if ((old != 0 && field_184 != 1) || field_194 == 1)
+	{
+		if (field_194)
+			field_194 = 0;
+		field_190 = 0;
+		vfunction49( false );
+		if (field_198 >= 0x2c && field_198 <= 0x32)
+		{
+			if ((old > 6 && field_190 <= 6) || (old > 4 && field_190 <= 4))
+				vfunction61();
+		}
+		else if (field_198 >= 0xd && field_198 <= 0x11)
+		{
+			if (old > 7 || (old > 6 && field_190 <= 6))
+				vfunction61();
+		}
+		else if (old > 7)
+		{
+			vfunction61();
+		}
+		fn_0045f4c2();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004d683d
 void tA3WeaponButton::fn_004d683d(int param_1, int param_2)
 {

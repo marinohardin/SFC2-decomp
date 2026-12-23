@@ -68,6 +68,7 @@ public:
 	virtual ~tA3WeaponButton();
 	// 0x004d608d (ret 4): the override of tVarImageBtn's slot 47.
 	virtual void vfunction48( int arg );
+	virtual void vfunction54( int n );
 	void fn_004d683d(int param_1, int param_2);
 
 	int field_1fc;
