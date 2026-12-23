@@ -56,6 +56,18 @@ void tPhaserB::vfunction148()
     field_148.fn_004d6f22(g_00856eb4, 9);
 }
 
+extern tEntityMgr g_008e1060;
+
+// tPhaserA's vftable holds the same address.
+// FUNCTION: STARFLEETOP 0x004e4d3c
+int tPhaserB::vfunction133()
+{
+    field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+    if (field_f4 < 410.0f)
+        return 0;
+    return 1;
+}
+
 // HYPOTHESIS: tPhaserB's own constants for the two floats, as tPhaserA's 0x004e4680 reads.
 extern const float g_007a8538;
 extern const float g_007a853c;
