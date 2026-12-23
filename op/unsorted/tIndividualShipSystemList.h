@@ -25,7 +25,7 @@ public:
     virtual void vfunction22(class tIndividualShipSystem* pSystem);
     // Slot 23 (0x004373f7): removes its argument through mRemoveFromList (slot 13); when that returns 1, deletes
     // the system (its slot 0 with 1) and returns true, else false.
-    virtual bool vfunction23(class tIndividualShipSystem* pSystem);
+    virtual bool vfunction23(tIndividualShipSystem* pSystem);
     // HYPOTHESIS: slot 24 (+0x60) is called with no argument by ~tShipSystemsFighter
     // (0x00444558) before its members are destroyed; a clean-up step. Its body (0x0043741c)
     // calls mDeleteListMembers (slot 19) and returns true.

@@ -12,7 +12,9 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tShip.h"
 
-namespace nStoredProcedureArguments { class tUpdateShipsRequest : public nSwitch::tRequestWithResponse
+namespace nStoredProcedureArguments
+{
+	class tUpdateShipsRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
 		// Name from RTTI; the vftable (0x007b1c6c) and its two stream functions.

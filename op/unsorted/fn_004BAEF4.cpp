@@ -11,9 +11,12 @@
 extern double g_00c7c150;	// HYPOTHESIS: the game clock
 extern tEntityMgr g_008e1060;
 
+namespace tState_Namespace_Tactical
+{
+
 // HYPOTHESIS: sends the controlled ship a new speed, at most once every tenth of a second.
 // FUNCTION: STARFLEETOP 0x004baef4
-void tState_Namespace_Tactical::tState_Tactical::fn_004baef4(float speed)
+void tState_Tactical::fn_004baef4(float speed)
 {
 	if (gNetControl.fn_004317bd())
 	{
@@ -30,4 +33,6 @@ void tState_Namespace_Tactical::tState_Tactical::fn_004baef4(float speed)
 			}
 		}
 	}
+}
+
 }
