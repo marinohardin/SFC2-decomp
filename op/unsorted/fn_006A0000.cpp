@@ -1,6 +1,8 @@
 #include <ctype.h>
 #include <string.h>
 
+#include "Tiger/tclock.h"
+#include "unsorted/fn_00c7c120_Object.h"
 #include "unsorted/tSFCTexMgr.h"
 #include "unsorted/tTexMgrBmp.h"
 
@@ -85,4 +87,39 @@ tTexBmp* tTexMgr::mIDToTexBmp(int handle)
             return bmp;
     }
     return 0;
+}
+
+// HYPOTHESIS: an inlined helper with no address of its own; the name is descriptive. mPause's
+// second part lookup keeps its exception temporary in a stack slot of its own, which the same
+// statements written directly in mPause do not give.
+inline double UpdateRunningTime(tFrameTimer *timer)
+{
+    if (timer->field_10 == 0.0)
+        timer->field_10 = aClockPart->mGetMicroseconds();
+    double now = aClockPart->mGetMicroseconds();
+    double elapsed = now - timer->field_10;
+    timer->field_10 = now;
+    timer->field_18 += elapsed;
+    return timer->field_18;
+}
+
+// FUNCTION: STARFLEETOP 0x006a09d0
+void tFrameTimer::mPause(unsigned char param_1)
+{
+    if (param_1)
+    {
+        if (field_00 == 0)
+        {
+            field_08 = UpdateRunningTime(this);
+        }
+        field_00++;
+    }
+    else
+    {
+        if (--field_00 == 0)
+        {
+            field_10 = aClockPart->mGetMicroseconds();
+            field_18 = field_08;
+        }
+    }
 }
