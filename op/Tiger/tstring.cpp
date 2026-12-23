@@ -785,37 +785,55 @@ iTruth tString::iterator::operator<(const iterator i)
 	return fIndex < i.fIndex && fString == i.fString;
 }
 
+// MATCH-ONLY: the inline twins mStrChr uses; see the header.
+inline tString::iterator::iterator(int32 index, tString *s, fn_eInlineTwin)
+{
+	// HYPOTHESIS: the checks come before the stores; the out-of-line form (0x006253a0) stores first.
+	if (!s)
+		throw "Access to uninitialized iterator";
+	if (index < 0 || index > s->fInstanceControl.fDataCount)
+		throw "Access past bounds of tString";
+	fIndex = index;
+	fString = s;
+}
+
+inline iBasicStringElement& tString::iterator::fn_Deref(fn_eInlineTwin)
+{
+	if (!fString)
+		throw "Access to uninitialized iterator";
+	return fString->fInstanceControl.fMemSpace[fIndex];
+}
+
+inline void tString::iterator::fn_PostIncrement(fn_eInlineTwin)
+{
+	if (fIndex + 1 > fString->fInstanceControl.fDataCount)
+		throw "Access past bounds of tString";
+	fIndex++;
+}
+
+inline tString::iterator tString::begin(fn_eInlineTwin)
+{
+	return iterator(0, this, fn_kInlineTwin);
+}
+
+inline tString::iterator tString::end(fn_eInlineTwin)
+{
+	return iterator(fInstanceControl.fDataCount, this, fn_kInlineTwin);
+}
+
 // FUNCTION: STARFLEETOP 0x00625630
 tString::iterator tString::mStrChr(iBasicStringElement c)
 {
-	// MATCH-ONLY: the original (/Ob2) inlines begin(), end() and iterator::operator* here.
-	if (!this)
-		throw "Access to uninitialized iterator";
-	int32 index = 0;
-	if (index < 0 || index > fInstanceControl.fDataCount)
-		throw "Access past bounds of tString";
-	iterator i;
-	i.fIndex = index;
-	i.fString = this;
-	for (;;)
+	// MATCH-ONLY: the original (/Ob2) inlines begin(), end(), operator*, operator++ and the copy
+	// constructor here.
+	iterator i = begin(fn_kInlineTwin);
+	while (i != end(fn_kInlineTwin))
 	{
-		int32 count = fInstanceControl.fDataCount;
-		if (count < 0 || count > fInstanceControl.fDataCount)
-			throw "Access past bounds of tString";
-		iterator e;
-		e.fIndex = count;
-		e.fString = this;
-		if (!(i != e))
+		if (c == i.fn_Deref(fn_kInlineTwin))
 			break;
-		if (!i.fString)
-			throw "Access to uninitialized iterator";
-		if (c == i.fString->fInstanceControl.fMemSpace[i.fIndex])
-			break;
-		if (i.fIndex + 1 > i.fString->fInstanceControl.fDataCount)
-			throw "Access past bounds of tString";
-		i.fIndex++;
+		i.fn_PostIncrement(fn_kInlineTwin);
 	}
-	return i;
+	return iterator(i, fn_kInlineTwin);
 }
 
 // FUNCTION: STARFLEETOP 0x00625730

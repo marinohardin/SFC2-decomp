@@ -136,6 +136,9 @@ class tString
 
 		iterator				begin();
 		iterator				end();
+		// MATCH-ONLY: the inline twins of begin() (0x00625b80) and end() (0x00625bd0), which mStrChr inlines.
+		iterator				begin(fn_eInlineTwin);
+		iterator				end(fn_eInlineTwin);
 		tString 				substr(int32 start, int32 length);
 		tString 				substr(int32 start);
 		iBasicStringElement&	operator[](int32 n);
@@ -163,6 +166,11 @@ class tString
 				iterator(const iterator &i);
 				// MATCH-ONLY: the inline twin of iterator(const iterator &) (0x00625380), which operator+ inlines.
 				iterator(const iterator &i, fn_eInlineTwin);
+				// MATCH-ONLY: the inline twins of iterator(int32, tString *) (0x006253a0), operator* (0x00625400)
+				// and operator++(int) (0x006254f0), which mStrChr inlines.
+				iterator(int32 index, tString *s, fn_eInlineTwin);
+				iBasicStringElement&	fn_Deref(fn_eInlineTwin);
+				void					fn_PostIncrement(fn_eInlineTwin);
 
 				iBasicStringElement&	operator*();
 				iterator				operator+(int32 n);
