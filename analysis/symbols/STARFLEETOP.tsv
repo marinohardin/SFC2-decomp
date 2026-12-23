@@ -2108,7 +2108,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004397ec	function	fn_004397ec		?fn_004397ec@tEngineGroupSystem@@QAEXXZ	claim		none
 0x004398d1	function	fn_004398d1	tEngineGroupSystem	?vfunction85@tEngineGroupSystem@@UAEMXZ	claim		vtable
 0x00439988	function	fn_00439988	tEngineGroupSystem	?vfunction87@tEngineGroupSystem@@UAEMXZ	claim		vtable
-0x00439a0b	function	fn_00439a0b	tEngineGroupSystem				vtable
+0x00439a0b	function	fn_00439a0b	tEngineGroupSystem	?vfunction86@tEngineGroupSystem@@UAEMXZ	claim		vtable
 0x00439afa	function	fn_00439afa					none
 0x00439bb1	function	tCargoSystem::tCargoSystem	tCargoSystem				rtti
 0x00439c49	function	tHullSystem::tHullSystem	tHullSystem	??0tHullSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	claim		claim
