@@ -962,6 +962,7 @@ public:
 	virtual void vfunction21();
 	virtual void vfunction22() {}
 	virtual void vfunction23();
+	virtual void vfunction24();
 	virtual void vfunction25();
 	virtual void vfunction26();
 	virtual void vfunction27();

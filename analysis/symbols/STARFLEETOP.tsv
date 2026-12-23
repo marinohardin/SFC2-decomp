@@ -4850,7 +4850,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004a9b0d	function	fn_004a9b0d	tShadowTarget	?vfunction10@tShadowTarget@@UAEXJ@Z	claim		none
 0x004a9c41	function	fn_004a9c41	tShadowTarget	?vfunction30@tShadowTarget@@UAEXXZ	claim		none
 0x004a9d04	function	fn_004a9d04	tShadowTarget	?vfunction5@tShadowTarget@@UAEJXZ	claim		none
-0x004a9d1b	function	fn_004a9d1b	tShadowTarget				vtable
+0x004a9d1b	function	fn_004a9d1b	tShadowTarget	?vfunction24@tShadowTarget@@UAEXXZ	claim		vtable
 0x004a9e05	function	fn_004a9e05	tShadowTarget	?vfunction28@tShadowTarget@@UAEXJD@Z	claim		none
 0x004a9e80	function	fn_004a9e80	tShadowTarget	?vfunction25@tShadowTarget@@UAEXXZ	claim		none
 0x004a9e8f	function	fn_004a9e8f	tShadowTarget	?vfunction23@tShadowTarget@@UAEXXZ	claim		none
