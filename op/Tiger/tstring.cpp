@@ -146,6 +146,7 @@ class fn_tStringInline : public tString
 	public:
 		tString&	fn_AssignGrow(const fn_tStringInline &s);
 		tString&	fn_AssignSize(const fn_tStringInline &s);
+		tString&	fn_Assign(const fn_tStringInline &s);
 		void	fn_Append(const iBasicStringElement *first, const iBasicStringElement *last);
 };
 
@@ -394,10 +395,10 @@ inline tString::tString(fn_eInlineTwin)
 inline tString::tString(const tString &s, fn_eInlineTwin)
 {
 	mInitInstanceControl(fn_kInlineTwin);
-	fn_Assign(s, fn_kInlineTwin);
+	((fn_tStringInline *)this)->fn_Assign((const fn_tStringInline &)s);
 }
 
-inline tString& tString::fn_Assign(const tString &s, fn_eInlineTwin)
+inline tString& fn_tStringInline::fn_Assign(const fn_tStringInline &s)
 {
 	if (fInstanceControl.fMemLimit < s.fInstanceControl.fDataCount)
 	{
@@ -1013,44 +1014,60 @@ int32s tString::mStrCmp(const tString &s) const
 	return c;
 }
 
+// MATCH-ONLY: the inline twin of tString(const tString &) (0x00623390) whose operator= stays a call; see the header.
+// The stores written out and the assignment one level down balance VC6's inlining budget: the vector's
+// constructor stays a call, as in the original.
+inline void fn_AssignCalled(tString &to, const tString &from)
+{
+	to = from;
+}
+
+inline tString::tString(fn_eInlineTwin, const tString &s)
+{
+	fInstanceControl.fTempExternalCharRepresentation = NULL;
+	fInstanceControl.fSizeOfExternalCharAllocation = 0;
+	fInstanceControl.fTempOperatorSpace = NULL;
+	fInstanceControl.fMemLimit = 0;
+	fInstanceControl.fDataCount = 0;
+	fn_AssignCalled(*this, s);
+}
+
+// MATCH-ONLY: stands for begin() (0x00625b80) where the original (/Ob2) inlines it and both
+// iterator constructors stay calls.
+inline tString::iterator fn_BeginCopied(tString &s)
+{
+	tString::iterator i(0, &s);
+	return i;
+}
+
+// MATCH-ONLY: stands for mToUpper() (0x006257f0) where the original (/Ob2) inlines it.
+inline void fn_ToUpperInline(tString &s)
+{
+	tString::iterator i = fn_BeginCopied(s);
+	while (i != s.end())
+	{
+		if (*i >= 'a' && *i <= 'z')
+			*i -= 0x20;
+		i++;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x00625970
 int32s tString::mStrICmp(const tString &s) const
 {
-	// HYPOTHESIS: the original reads tString s1(*this), s2(s); s1.mToUpper(); s2.mToUpper();
-	// return s1.mStrCmp(s2); its /Ob2 build inlines those three one level deep only.
-	// MATCH-ONLY: the bodies are written out because this build cannot inline them.
-	tString s1;
-	((fn_tStringInline *)&s1)->fn_AssignGrow((const fn_tStringInline &)*this);
-	tString s2;
-	((fn_tStringInline *)&s2)->fn_AssignGrow((const fn_tStringInline &)s);
-	iterator i;
-	// MATCH-ONLY: begin() is written out as in find.
-	iterator b1(0, &s1);
-	// MATCH-ONLY: end() is written out as a named local, as in find.
-	for (i = b1; ; i++)
-	{
-		iterator e(s1.fInstanceControl.fDataCount, &s1);
-		if (!(i != e))
-			break;
-		if (*i >= 'a' && *i <= 'z')
-			*i -= 0x20;
-	}
-	iterator b2(0, &s2);
-	for (i = b2; ; i++)
-	{
-		iterator e(s2.fInstanceControl.fDataCount, &s2);
-		if (!(i != e))
-			break;
-		if (*i >= 'a' && *i <= 'z')
-			*i -= 0x20;
-	}
+	// MATCH-ONLY: the original (/Ob2) inlines tString(const tString &), mToUpper() and mStrCmp() here.
+	// It calls ~tString() for both copies on one exit path; this build still inlines most of them.
+	tString s1(fn_kInlineTwin, *this);
+	tString s2(fn_kInlineTwin, s);
+	fn_ToUpperInline(s1);
+	fn_ToUpperInline(s2);
 	int n = s1.fInstanceControl.fDataCount < s2.fInstanceControl.fDataCount ? s1.fInstanceControl.fDataCount : s2.fInstanceControl.fDataCount;
 	int32s c = memcmp(s1.fInstanceControl.fMemSpace.begin(), s2.fInstanceControl.fMemSpace.begin(), n * sizeof(iBasicStringElement));
 	if (c == 0)
 	{
 		if (s1.fInstanceControl.fDataCount < s2.fInstanceControl.fDataCount)
-			c = -1;
-		else if (s1.fInstanceControl.fDataCount > s2.fInstanceControl.fDataCount)
+			return -1;
+		if (s1.fInstanceControl.fDataCount > s2.fInstanceControl.fDataCount)
 			c = 1;
 	}
 	return c;
