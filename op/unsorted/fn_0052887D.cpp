@@ -1,5 +1,6 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tAIData.h"
+#include "unsorted/tAICaptain.h"
 #include "unsorted/fn_0090bed4_Object.h"
 
 // HYPOTHESIS: 0x005289e7 initialises the part of the object at +0x1a4; its class is unknown.
@@ -155,53 +156,37 @@ void __fastcall fn_005289fc(void* p)
     delete *(tRealitiveFlightPath**)((char*)p + 0xc);
 }
 
-// HYPOTHESIS: this is the constructor of an unnamed class (four dwords set to -1, 0, 0, -1); with
-// no class to name it is written as a __fastcall function returning its object.
 // FUNCTION: STARFLEETOP 0x00528a11
-void* __fastcall fn_00528a11(void* p)
+tObject_00528a11::tObject_00528a11()
 {
-    long* values = (long*)p;
-    values[0] = -1;
-    values[1] = 0;
-    values[2] = 0;
-    values[3] = -1;
-    return p;
+    field_0x0 = -1;
+    field_0x4 = 0;
+    field_0x8 = 0;
+    field_0xc = -1;
 }
 
-// HYPOTHESIS: this is the constructor of an unnamed class (four dword arguments, a cleared dword at
-// +0xc and a byte at +0x20); with no class to name it is written as a __fastcall function returning
-// its object.
-// MATCH-ONLY: the unused second parameter stands for edx, so that the five arguments are on the stack.
 // FUNCTION: STARFLEETOP 0x00528a23
-void* __fastcall fn_00528a23(void* p, int, long a, long b, long c, long d, char e)
+tObject_00528a11::tObject_00528a11(int param_1, int param_2, int param_3, int param_4, char param_5)
 {
-    long* values = (long*)p;
-    values[0] = a;
-    values[1] = b;
-    values[3] = 0;
-    values[2] = c;
-    values[4] = d;
-    ((char*)p)[0x20] = e;
-    return p;
+    field_0x0 = param_1;
+    field_0x4 = param_2;
+    field_0xc = 0;
+    field_0x8 = param_3;
+    field_0x10 = param_4;
+    field_0x20 = param_5;
 }
 
-// HYPOTHESIS: this is another constructor of the class of 0x00528a23 (three dword arguments, a
-// dword at +0xc set to 1, three dwords copied to +0x14 and a byte at +0x20); with no class to name
-// it is written as a __fastcall function returning its object.
-// MATCH-ONLY: the unused second parameter stands for edx, so that the five arguments are on the stack.
+// HYPOTHESIS: a third constructor of the class, by its fields: a position in place of the ID, and 1
+// at +0xc for it.
 // FUNCTION: STARFLEETOP 0x00528a4d
-void* __fastcall fn_00528a4d(void* p, int, long a, long b, long c, const long* d, char e)
+tObject_00528a11::tObject_00528a11(int param_1, int param_2, int param_3, const tPoint3& param_4, char param_5)
 {
-    long* values = (long*)p;
-    values[0] = a;
-    values[1] = b;
-    values[2] = c;
-    values[3] = 1;
-    values[5] = d[0];
-    values[6] = d[1];
-    values[7] = d[2];
-    ((char*)p)[0x20] = e;
-    return p;
+    field_0x0 = param_1;
+    field_0x4 = param_2;
+    field_0x8 = param_3;
+    field_0xc = 1;
+    *(tPoint3*)field_0x14 = param_4;
+    field_0x20 = param_5;
 }
 
 // HYPOTHESIS: this reads the float at +0 of an unnamed class; with no class to name it is written

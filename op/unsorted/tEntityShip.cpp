@@ -436,7 +436,6 @@ extern float g_00796eb8;
 extern float g_00796eb4;
 extern float g_00796ec0;
 extern void (*g_p008ac574)(float, float *);
-void* __fastcall fn_00528a23(void* p, int, long a, long b, long c, long d, char e);
 
 // HYPOTHESIS: ship stacking: a ship that stands still sinks back to height 0; a moving one rises
 // over each ship 0x00415aed ranks before it that comes too near on the path between the two.
@@ -472,14 +471,10 @@ void tEntityShip::fn_00415b96()
 			tEntityShip *ship = (tEntityShip *)g_008e1060.fn_004249c0(entity);
 			if (ship && ship->fID != fID && ship != this && fn_00415aed(ship))
 			{
-				// HYPOTHESIS: the original constructs a tObject_00528a11 here; its constructor is
-				// claimed as a __fastcall function, whose unused second argument (edx) the
-				// original does not load.
-				char selector[sizeof(tObject_00528a11)];
-				fn_00528a23(selector, 0, fID, 0, 4, ship->fID, 1);
+				tObject_00528a11 selector(fID, 0, 4, ship->fID, 1);
 				float time;
 				float distance;
-				gObject_0096eca8.fn_005294aa(time, distance, *(tObject_00528a11 *)selector);
+				gObject_0096eca8.fn_005294aa(time, distance, selector);
 
 				tPoint3 mine = fCurrPos;
 				tPoint3 theirs = ship->fCurrPos;

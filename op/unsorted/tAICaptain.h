@@ -47,12 +47,15 @@ class tObject_00528a11
 public:
 	tObject_00528a11();
 	tObject_00528a11(int param_1, int param_2, int param_3, int param_4, char param_5);
+	tObject_00528a11(int param_1, int param_2, int param_3, const tPoint3& param_4, char param_5);
 	int field_0x0;                          // +0x0
 	// HYPOTHESIS: the two values 0x0051e454 passes to the helm officer's 0x005169e0.
 	int field_0x4;                          // +0x4
 	int field_0x8;                          // +0x8
 	int field_0xc;                          // +0xc
 	int field_0x10;                         // +0x10
+	// HYPOTHESIS: a point, as the third constructor (0x00528a4d) stores it; a tPoint3 member
+	// changes the copies in 0x0051e613.
 	char field_0x14[0xc];                   // +0x14
 	char field_0x20;                        // +0x20
 	char field_0x21[0x3];                   // +0x21
