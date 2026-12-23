@@ -64,7 +64,7 @@ tIndividualShipSystem* tIndividualShipSystem::vfunction44(int param_1)
     }
     if (field_24)
     {
-        for (tIndividualShipSystem* pSystem = field_24->vfunction2(); pSystem; pSystem = field_24->vfunction5(pSystem))
+        for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)field_24->vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)field_24->mGetNextListMember(pSystem))
         {
             tIndividualShipSystem* pFound = pSystem->vfunction44(param_1);
             if (pFound)
@@ -297,7 +297,7 @@ float tIndividualShipSystem::vfunction70()
         return 0.0f;
     }
     float total = 0.0f;
-    for (tIndividualShipSystem* pSystem = field_24->vfunction2(); pSystem; pSystem = field_24->vfunction5(pSystem))
+    for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)field_24->vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)field_24->mGetNextListMember(pSystem))
     {
         if (pSystem->vfunction64() == true)
         {
@@ -319,7 +319,7 @@ void tIndividualShipSystem::vfunction77(float param_1)
     else
     {
         vfunction81();
-        for (tIndividualShipSystem* pSystem = field_24->vfunction2(); pSystem; pSystem = field_24->vfunction5(pSystem))
+        for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)field_24->vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)field_24->mGetNextListMember(pSystem))
         {
             pSystem->vfunction77(param_1);
         }
@@ -335,7 +335,7 @@ void tIndividualShipSystem::vfunction78()
     }
     else
     {
-        for (tIndividualShipSystem* pSystem = field_24->vfunction2(); pSystem; pSystem = field_24->vfunction5(pSystem))
+        for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)field_24->vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)field_24->mGetNextListMember(pSystem))
         {
             pSystem->vfunction78();
         }
@@ -374,7 +374,7 @@ float tIndividualShipSystem::vfunction72()
         return 0.0f;
     }
     float total = 0.0f;
-    for (tIndividualShipSystem* pSystem = field_24->vfunction2(); pSystem; pSystem = field_24->vfunction5(pSystem))
+    for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)field_24->vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)field_24->mGetNextListMember(pSystem))
     {
         if (pSystem->vfunction64() == true)
         {
@@ -390,7 +390,7 @@ float tIndividualShipSystem::vfunction73(float param_1, float param_2)
 {
     if (vfunction46() == true)
     {
-        for (tIndividualShipSystem* pSystem = field_24->vfunction2(); pSystem; pSystem = field_24->vfunction5(pSystem))
+        for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)field_24->vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)field_24->mGetNextListMember(pSystem))
         {
             pSystem->vfunction73(param_1, param_2);
         }
@@ -423,7 +423,7 @@ float tIndividualShipSystem::vfunction76(float param_1, float param_2)
 {
     if (vfunction46() == true)
     {
-        for (tIndividualShipSystem* pSystem = field_24->vfunction2(); pSystem; pSystem = field_24->vfunction5(pSystem))
+        for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)field_24->vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)field_24->mGetNextListMember(pSystem))
         {
             param_1 = pSystem->vfunction76(param_1, param_2);
         }

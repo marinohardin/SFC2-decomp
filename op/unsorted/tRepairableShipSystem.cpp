@@ -31,8 +31,8 @@ int tRepairableShipSystem::vfunction86(int param_1)
         {
             int total = 0;
             // HYPOTHESIS: the members of a group are repairable systems (slot 85 is called on each).
-            for (tRepairableShipSystem* p = (tRepairableShipSystem*)field_24->vfunction2(); p != 0;
-                 p = (tRepairableShipSystem*)field_24->vfunction5(p))
+            for (tRepairableShipSystem* p = (tRepairableShipSystem*)field_24->vfunction3(); p != 0;
+                 p = (tRepairableShipSystem*)field_24->mGetNextListMember(p))
                 total += p->vfunction86(0);
             return total;
         }
@@ -51,8 +51,8 @@ void tRepairableShipSystem::vfunction89()
         int left = vfunction86(0);
         fn_0090be9c_type* g = g_0090be9c;
         left = left * (double)g->vfunction7() / (double)g->field_20;
-        for (tRepairableShipSystem* p = (tRepairableShipSystem*)field_24->vfunction2(); p != 0;
-             p = (tRepairableShipSystem*)field_24->vfunction5(p))
+        for (tRepairableShipSystem* p = (tRepairableShipSystem*)field_24->vfunction3(); p != 0;
+             p = (tRepairableShipSystem*)field_24->mGetNextListMember(p))
         {
             left -= p->vfunction86(0);
             if (left < 0)

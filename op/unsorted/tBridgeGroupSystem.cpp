@@ -115,10 +115,49 @@ tBridgeGroupSystem::tBridgeGroupSystem(int param_1, int param_2, int* param_3, i
     field_c4 = field_2c->vfunction108()->field_60;
 }
 
+extern float g_00799ed0;
+
+// HYPOTHESIS: eight of the ten values run from 0 to 31; 0x00453dc4 adds to some of them.
+// FUNCTION: STARFLEETOP 0x00437153
+tIndividualShipSystemList::tIndividualShipSystemList()
+{
+    (&m4ec)->vfunction5(0.0f);
+    (&m4ec)->vfunction4(g_00799ed0);
+    (&m4ec)->vfunction3(0.0f);
+    tMinMaxFloat* value = &m510;
+    value->vfunction5(0.0f);
+    value->vfunction4(g_00799ed0);
+    value->vfunction3(0.0f);
+    value = &m4a4;
+    value->vfunction5(0.0f);
+    value->vfunction4(g_00799ed0);
+    value->vfunction3(0.0f);
+    value = &m4c8;
+    value->vfunction5(0.0f);
+    value->vfunction4(g_00799ed0);
+    value->vfunction3(0.0f);
+    value = &m45c;
+    value->vfunction5(0.0f);
+    value->vfunction4(g_00799ed0);
+    value->vfunction3(0.0f);
+    value = &m480;
+    value->vfunction5(0.0f);
+    value->vfunction4(g_00799ed0);
+    value->vfunction3(0.0f);
+    value = &m538;
+    value->vfunction5(0.0f);
+    value->vfunction4(g_00799ed0);
+    value->vfunction3(0.0f);
+    value = &m55c;
+    value->vfunction5(0.0f);
+    value->vfunction4(g_00799ed0);
+    value->vfunction3(0.0f);
+}
+
 // FUNCTION: STARFLEETOP 0x0043741c
 bool tIndividualShipSystemList::vfunction24()
 {
-    vfunction19();
+    mDeleteListMembers();
     return true;
 }
 

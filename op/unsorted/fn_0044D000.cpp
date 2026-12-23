@@ -8,7 +8,7 @@ void tShipSystemsExt::vfunction158( int param_1, char param_2 )
 	{
 		m9bc[param_1] = param_2;
 		tIndividualShipSystemList* list = &m04;
-		for( tIndividualShipSystem* system = list->vfunction2(); system; system = list->vfunction5( system ) )
+		for( tIndividualShipSystem* system = (tIndividualShipSystem*)list->vfunction3(); system; system = (tIndividualShipSystem*)list->mGetNextListMember( system ) )
 		{
 			if( system->vfunction82() == param_1 )
 				// HYPOTHESIS: slot 83 takes a char (the byte at +0x44 starts at 5); its shared

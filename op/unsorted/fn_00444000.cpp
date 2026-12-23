@@ -87,7 +87,7 @@ void tShipSystemsFighter::vfunction50()
         float speed = vfunction2();
         float frame = g_0090bee0;
         float rate = 0.0f;
-        ((tMinMaxFloat*)&m44.pad42c[0x434 - 0x42c])->vfunction3( 0.0f );
+        (&m44.m434)->vfunction3( 0.0f );
         speed = m44.vfunction29( speed, &rate, frame );
         speed = fn_004447ce( speed, frame );
         m44.vfunction30( speed, &rate, frame, 0 );
