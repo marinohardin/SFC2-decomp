@@ -8,6 +8,8 @@
 # The owner approved three more of that kind on 2026-12-16 without the library comparison: tStrMgrCore's /O2
 # map<long,long>::_Lbound (48 bytes; the exe's tStrMgrCore calls the game's 42-byte copy at 0x004793a8) and the
 # 96-byte ~tOptex of fn_00723700.cpp and fn_00725000.cpp, the copy already listed for five other units.
+# The tGLPixFmt destructor rows (0x0040b4bf, 0x0040b4c6), approved 2026-12-23, were compared: the /O2 copies
+# (16 and 32 bytes) are identical to the SDK library's, and the exe holds only the 7- and 29-byte /O1 ones.
 unit	symbol
 Common/CommandLineArgs.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 Common/CommandLineArgs.cpp	??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
@@ -75,3 +77,9 @@ unsorted/nSwitch__tDataHandler.cpp	??1tOptex@@QAE@XZ
 unsorted/nSwitch__tDataHandler.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
 unsorted/nSwitch__tDataHandler.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 unsorted/nSwitch__tDataHandler.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+unsorted/fn_006A6DC0.cpp	??_GtGLPixFmt@@UAEPAXI@Z
+unsorted/fn_006B29C0.cpp	??1tGLPixFmt@@UAE@XZ
+unsorted/fn_006B29C0.cpp	??_GtGLPixFmt@@UAEPAXI@Z
+unsorted/tBmpSurf.cpp	??1tGLPixFmt@@UAE@XZ
+unsorted/tBmpSurf.cpp	??_GtGLPixFmt@@UAEPAXI@Z
+unsorted/tGDISurface.cpp	??_GtGLPixFmt@@UAEPAXI@Z
