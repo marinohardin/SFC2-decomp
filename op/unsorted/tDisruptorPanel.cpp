@@ -5,6 +5,7 @@
 #include "unsorted/tBaseWeapon.h"
 
 #include "unsorted/tArea6Panel.h"
+#include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tPlayerShadow.h"
 
 // HYPOTHESIS: the panel's name, a pointer to "A6_DISRUPTOR" (as tFusionPanel's g_0084d178).
@@ -17,6 +18,7 @@ class tDisruptorPanel : public tArea6Panel
 {
 public:
 	tDisruptorPanel( tBaseWeapon *weapon );				// 0x0048fb8d
+	virtual void vfunction5( int *p );					// slot 4, 0x0048fc4b
 	virtual void vfunction7();							// slot 6
 };
 
@@ -41,5 +43,37 @@ void tDisruptorPanel::vfunction7()
 		fn_004d3340( "A6_Disruptor_Gauge_3" );
 	case 2:
 		fn_004d3340( "A6_Disruptor_Gauge_4" );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0048fc4b
+void tDisruptorPanel::vfunction5( int *p )
+{
+	if( *p != 0x1009c )
+		return;
+	switch( fn_004d3551( (long)"A6_DISRUPTOR", (long)"DisruptRadio" ) )
+	{
+	case 1:
+	{
+		field_04->vfunction63();
+		static tObject_0040ce21 marker( "A6 disruptor offline" );
+		break;
+	}
+	case 2:
+	{
+		field_04->vfunction62();
+		vfunction2( 2 );
+		field_04->vfunction65( 0 );
+		static tObject_0040ce21 marker( "A6 disruptor online" );
+		break;
+	}
+	case 3:
+	{
+		field_04->vfunction62();
+		vfunction2( 2 );
+		field_04->vfunction65( 1 );
+		static tObject_0040ce21 marker( "A6 disruptor overload" );
+		break;
+	}
 	}
 }

@@ -3,11 +3,33 @@
 
 #include "unsorted/tEntity_Weapons.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "Tiger/tcrandsequence.h"
 
 void fn_0040ed22(tSFCStream &s, unsigned char mode);
 void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
 void fn_0040e689(tSFCStream &s);
 void fn_0040e691(tSFCStream &s);
+
+// FUNCTION: STARFLEETOP 0x0041d3a1
+tEntity_PPDFire::tEntity_PPDFire()
+{
+	fClassification |= 0x40;
+	fProperties |= 5;
+	((tPoint3 *)&field_0x1f8[0x0])->mSet(0.0f, 0.0f, 0.0f);
+	field_0x248 = false;
+	field_0x24c.mIdentity();
+	// HYPOTHESIS: the object at 0x0090be9c is a tCRandomSequence, as in 0x004da4b6.
+	field_0x290 = -2 - (int)((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(-5);
+	field_0x294 = -2 - (int)((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(-5);
+	field_0x29c = 0;
+	field_0x2a0 = 0;
+	field_0x2a4 = 0;
+	field_0x2a8 = 0;
+	field_0x2ac = 0;
+	field_0x2b0 = 0;
+	field_0x2b4 = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0041d4bb
 int tEntity_PPDFire::vfunction18()

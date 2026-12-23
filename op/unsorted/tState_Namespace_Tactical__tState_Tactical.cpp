@@ -10,6 +10,15 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tValueBase.h"
 #include "unsorted/tReconnector.h"
+#include "unsorted/fn_004b550b_owner.h"
+#include "unsorted/fn_00496330_object.h"
+#include "unsorted/tObject_0096ed60.h"
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/tVisObject.h"
+#include "Common/Thread/ThreadPool.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 // HYPOTHESIS: the objects at 0x00918838 to 0x00918860 each have a slot 1 that releases the
 // object and returns the new pointer value.
@@ -59,7 +68,7 @@ public:
 	virtual void vfunction7();
 	virtual void vfunction8();
 	virtual void vfunction9();
-	virtual void vfunction10();
+	virtual void vfunction10(int aKind);
 	virtual void vfunction11(int aKind);
 	virtual void vfunction12();
 	virtual void vfunction13();
@@ -143,12 +152,12 @@ public:
 	void fn_004bc3e1( int *view );
 };
 
-// HYPOTHESIS: the object at tState_Tactical's field_0c.
-class fn_004b05f8_owner
-{
-public:
-	void fn_004b05f8( int *view, tPoint3 *point );
-};
+// fn_004b05f8_owner is declared in unsorted/tState_Tactical.h.
+
+
+
+
+
 
 extern fn_0092f478_object g_0092f478;
 extern tMatrix gMatrix_0092f5b8;
@@ -202,8 +211,108 @@ bool fn_00434584();
 extern "C" unsigned long __stdcall timeGetTime();
 extern "C" void __stdcall Sleep( unsigned long ms );
 
+extern unsigned char g_009186c0;
+extern unsigned char g_009186c1;
+extern unsigned char g_009186c2;
+extern unsigned char g_009186c3;
+extern unsigned char g_009186c4;
+extern unsigned char g_009186c5;
+extern unsigned char g_009186c6;
+extern unsigned char g_009186c7;
+extern int g_009186bc;
+
+// The tables slot 1 indexes by the player's race. HYPOTHESIS: the first three are colours; the
+// fourth holds 16-bit colour values, which 0x0067d030 stores in a global of the visual objects.
+extern tPoint3 g_009183c0[];
+extern tPoint3 g_009184c0[];
+extern tPoint3 g_009185c0[];
+extern const int g_007a12ec[];
+
+// Names slot 1 writes the screen width into, after the underscore.
+extern char g_00850b70[];	// "G_ViewportScene_XXXXXXXXXXXXXXXXX"
+extern char g_00850b94[];	// "ViewportScene_XXXXXXXXXXXXXXXXX"
+extern char g_00c38458;		// "ASCIICharacterSet"
+extern const char *g_00850bd0;	// "SelectGame"
+extern int gValue_0090b670;
+extern long g_00918734;
+
+void fn_004be81f( int arg );
+// HYPOTHESIS: stores a colour in 0x00c692d4. It lies among tObjBase's functions and takes a value
+// of the race table above, so the symbol table's tFile::gSetFileCallback is not its name.
+void fn_0067d030( int colour );
+int fn_0046abb9();
+void fn_004d32ef( long arg1, long arg2, long arg3 );
+bool fn_004d31b2( long arg1, long arg2 );
+void fn_0050c715();
+void fn_007364c0( char *dest, const char *src );
+char fn_0040503b( const std::string& param_1, char* param_2 );
+void fn_004ab4f3( float *rgb );
+void fn_004ab5c6( float *rgb );
+void __fastcall fn_004ab4c3( int *self, int unused, int *other );
+
+// MATCH-ONLY: 0x004ab4c3 is claimed as a free __fastcall function with a dummy edx argument, which
+// would load edx here; the original calls it as a member of the rectangle.
+typedef void (fn_004b7f9e_Rect::*tRectClip)( int *other );
+inline tRectClip RectClip( void (__fastcall *function)( int *, int, int * ) )
+{
+	union
+	{
+		void (__fastcall *function)( int *, int, int * );
+		tRectClip member;
+	} clip;
+	clip.function = function;
+	return clip.member;
+}
+
 namespace tState_Namespace_Tactical
 {
+
+// FUNCTION: STARFLEETOP 0x004aae0f
+tState_Tactical::tState_Tactical()
+	// MATCH-ONLY: 0x004afd4d is most likely field_360's own constructor; it is claimed as a free
+	// function, so it is called here, between the matrices and the first array.
+	: field_410( ( fn_004afd4d( field_360 ), (field_410.*fn_004afa40_Array::Constructor( fn_004afa1c ))( 40 ) ) ),
+	field_41c( (field_41c.*fn_004afa40_Array::Constructor( fn_004afa1c ))( 40 ) ),
+	field_428( (field_428.*fn_004afa40_Array::Constructor( fn_004afb43 ))( 40 ) ),
+	field_434( (field_434.*fn_004afa40_Array::Constructor( fn_004afb43 ))( 40 ) ),
+	field_440( (field_440.*fn_004afa40_Array::Constructor( fn_004afc63 ))( 40 ) ),
+	field_44c( (field_44c.*fn_004afa40_Array::Constructor( fn_004afbc4 ))( 40 ) ),
+	field_458( (field_458.*fn_004afa40_Array::Constructor( fn_004afb43 ))( 40 ) )
+{
+	field_240 = 0;
+	field_244 = 0;
+	field_248 = 0;
+	field_24c.mSet( 0.0f, 0.0f, 0.0f );
+	field_258 = 0;
+	field_274 = -1;
+	int *rect = field_25c;
+	rect[0] = 0;
+	rect[1] = 0;
+	rect[2] = 0;
+	rect[3] = 0;
+	field_290 = -1;
+	rect = field_278;
+	rect[0] = 0;
+	rect[1] = 0;
+	rect[2] = 0;
+	rect[3] = 0;
+	g_009186c6 = 0xff;
+	g_009186c5 = 0xff;
+	g_009186c4 = 0xff;
+	g_009186c7 = 0xff;
+	g_009186c2 = 0xff;
+	g_009186c1 = 0xff;
+	g_009186c0 = 0xff;
+	g_009186c3 = 0xff;
+	field_480 = 0;
+	g_009186bc = 1;
+	field_48e = 0;
+	for ( int i = 0; i < 4; i++ )
+		field_498[i] = -1;
+	field_490 = 0.0f;
+	field_494 = 0.0f;
+	field_4ac = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x004aaff9
 // FUNCTION: STARFLEETOP 0x004ab015
@@ -212,6 +321,125 @@ tState_Tactical::~tState_Tactical()
 	// HYPOTHESIS: the object at 0x00919b44 is owned by the state and deleted with it.
 	if ( g_00919b44 )
 		delete g_00919b44;
+}
+
+// FUNCTION: STARFLEETOP 0x004ab0f1
+bool tState_Tactical::vfunction2()
+{
+	tThreadPool::Instance()->SetMemoryChecking( false );
+	field_4a8 = g_p008cc580->vfunction5( "Sound", "CollisionAlert", 0 );
+	field_484 = -1;
+	(&field_478)->vfunction6( (int) "Standard" );
+	fn_004be81f( gObject_0092deb4->vfunction39() );
+	fn_004af80d();
+	c_0046aa10_message msg;
+	msg.id = 0x10129;
+	fn_004bc7d7( &msg );
+	fn_004b550b_owner *panels = new fn_004b550b_owner( this );
+	field_244 = (int) panels;
+	panels->fn_004b4482();
+	field_248 = (int) new fn_00496330_object;
+	field_1ac.fn_004bc282( 500.0f, 1000 );
+	field_0c.fn_004b0016( (float *) &g_009185c0[ gObject_0092deb4->vfunction39() ] );
+	fn_004ab4f3( (float *) &g_009184c0[ gObject_0092deb4->vfunction39() ] );
+	fn_004ab5c6( (float *) &g_009183c0[ gObject_0092deb4->vfunction39() ] );
+	fn_0067d030( g_007a12ec[ gObject_0092deb4->vfunction39() ] );
+	// The accessor hands the current view back as an integer.
+	tView3D *view = (tView3D *) fn_0046aa46();
+	if ( view )
+	{
+		int width;
+		int height;
+		int *w = &width;	// MATCH-ONLY: naming width before the call makes the sum below load it first
+		view->mGetViewport( w, &height, &field_1e0[0], &field_1e0[1] );
+		field_1e0[2] = width + field_1e0[0];
+		field_1e0[3] = height + field_1e0[1];
+		tRect r;
+		r.left = (short) field_1e0[0];
+		r.top = (short) field_1e0[1];
+		r.right = (short) field_1e0[2];
+		r.bottom = (short) field_1e0[3];
+		char name[80];
+		sprintf( name, "t%%viewport%d", fn_0046abb9() );
+		fn_004d32ef( (long) name, (long) &r, 0 );
+		fn_004b7f9e_Rect rect;
+		rect.left = r.left;
+		rect.top = r.top;
+		rect.right = r.right;
+		rect.bottom = r.bottom;
+		(rect.*RectClip( fn_004ab4c3 ))( field_1e0 );
+		fn_004b97cc( (int *) &rect );
+	}
+	( (tCameraMgr *) gObject_00918888 )->vfunction2( 2 );
+	fn_0050c715();
+	switch ( gObject_0092deb4->vfunction39() )
+	{
+	case 0:
+		g_0084b47c->vfunction10( 0x59 );
+		break;
+	case 1:
+		g_0084b47c->vfunction10( 0x5a );
+		break;
+	case 2:
+		g_0084b47c->vfunction10( 0x5b );
+		break;
+	case 3:
+		g_0084b47c->vfunction10( 0x5d );
+		break;
+	case 4:
+		g_0084b47c->vfunction10( 0x5c );
+		break;
+	case 5:
+		g_0084b47c->vfunction10( 0x5e );
+		break;
+	case 6:
+		g_0084b47c->vfunction10( 0x5f );
+		break;
+	case 7:
+		g_0084b47c->vfunction10( 0x60 );
+		break;
+	case 8:
+	case 9:
+	case 10:
+	case 11:
+	case 12:
+	case 13:
+	case 14:
+	case 15:
+		g_0084b47c->vfunction10( 0x59 );
+		break;
+	default:
+		g_0084b47c->vfunction10( 0x59 );
+		break;
+	}
+	field_474 = 0;
+	field_464 = 0.0f;
+	field_468 = g_00850bd0;
+	field_470 = 0;
+	field_480 = gValue_0090b670 == 2;
+	char *number;
+	if ( g_00c38458 )
+		number = strchr( g_00850b70, '_' );
+	else
+		number = strchr( g_00850b94, '_' );
+	if ( number )
+	{
+		char digits[32];
+		_itoa( fn_0046abb9(), digits, 10 );
+		fn_007364c0( number + 1, digits );
+		if ( g_00c38458 )
+			fn_004d31b2( (long) g_00850b70, 0 );
+		else
+			fn_004d31b2( (long) g_00850b94, 0 );
+	}
+	field_48c = 0;
+	field_48d = 0;
+	field_488 = 2;
+	g_00918734 = 0;
+	C_0052ccf9 *record = gObject_0096ed60.fn_0052ccf9();
+	if ( record && fn_0040503b( *(std::string *) record->m_1508, "Pass the Tribbles" ) )
+		g_00918734 = 1;
+	return true;
 }
 
 }	// namespace tState_Namespace_Tactical

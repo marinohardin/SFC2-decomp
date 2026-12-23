@@ -14,7 +14,6 @@
 #include "unsorted/tPriorityPowerRequest.h"
 
 extern tEntityMgr g_008e1060;
-extern long g_0083bb28;
 
 // FUNCTION: STARFLEETOP 0x00518231
 void tAIHitAndRunOfficer::vfunction2(int *param_1, int param_2)
@@ -140,7 +139,7 @@ void tAIHitAndRunOfficer::vfunction2()
 					transporter->field_b0 = 3;
 					transporter->field_b4 = i;
 					transporter->field_b8 = i;
-					transporter->field_bc = field_0x35 + g_0083bb28;
+					transporter->field_bc = field_0x35;
 					transporter->fn_00456276();
 				}
 				else

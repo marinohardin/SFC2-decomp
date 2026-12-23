@@ -39,6 +39,7 @@ public:
 	fn_004b550b_owner( tState_Namespace_Tactical::tState_Tactical *state );
 	~fn_004b550b_owner();
 	void fn_004b550b();
+	void fn_004b4482();
 	// MATCH-ONLY: the constructor needs about three small inline calls after its value objects are
 	// built for VC6 to leave the first one's constructor out of line, as the original does. Which
 	// calls the original made is not known; here the three doubles are set through this one.

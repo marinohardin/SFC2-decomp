@@ -16,6 +16,8 @@ class tObfuscatedNumber
 {
 public:
 	tObfuscatedNumber();
+	// HYPOTHESIS: the set step, the key plus the value, as tEntityMgr's 0x00423598 stores it.
+	tObfuscatedNumber &operator=( long value ) { m00 = g_0083bb28 + value; return *this; }
 
 	// HYPOTHESIS: the value plus the key; the constructor leaves it unset.
 	long m00;
