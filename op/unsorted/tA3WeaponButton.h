@@ -4,24 +4,26 @@
 #include "unsorted/tVarImageBtn.h"
 
 class fn_004d6863_owner;
+class tA3WeaponButton;
+class tArcButton;
+class tVarButtonGroup;
 
-// HYPOTHESIS: RTTI puts tVarImageBtn between this class and tValueBtn; tVarImageBtn has no shared
-// declaration yet, so the members at +0x17c and +0x180 are declared here though the analysis puts
-// the byte in tVarImageBtn's part. Slots 1 to 47 are tControl's (tControl.h); vfunction48 to
-// vfunction50 only hold the vftable positions up to vfunction51 (slot 50, which tA3WeaponButton's
-// 0x004d683d calls); their signatures are not known.
-class tA3WpPnlBtn : public tValueBtn
+// RTTI puts tVarImageBtn between this class and tValueBtn. Slots 1 to 47 are tVarImageBtn's
+// (tVarImageBtn.h); vfunction49 and vfunction50 only hold the vftable positions up to
+// vfunction51 (slot 50, which tA3WeaponButton's 0x004d683d calls); their signatures are not known.
+class tA3WpPnlBtn : public tVarImageBtn
 {
 public:
-	virtual void vfunction48();
 	virtual void vfunction49();
 	virtual void vfunction50();
 	virtual void vfunction51( int n );
+	// 0x004c9aa4 (slot 51): 0x004d6501 passes it the button's index and the weapon button it
+	// belongs to.
+	virtual void vfunction52( int index, tA3WeaponButton *button );
 	// HYPOTHESIS: 0x004c9b48 (ret 4) overrides tControl's slot 42, which takes a tPoint; its
 	// definition still takes an int, so it is declared last, past the slots it would move.
 	virtual void vfunction43( int n );
 
-	bool field_17c;
 	int field_180;
 	fn_004d6863_owner *field_184;
 };
@@ -54,7 +56,8 @@ public:
 	float field_1a4[5];
 	float field_1b8;
 	float field_1bc;	// 0x004d572f's level
-	char field_1c0[0x1c4 - 0x1c0];
+	// HYPOTHESIS: the number of weapons, 0 to 4; 0x004d6501 looks up "NO_WEAPON" to "QUAD_WEAPON" by it.
+	int field_1c0;
 	bool field_1c4;
 	char field_1c5[0x1c8 - 0x1c5];
 	c_tScrollBar_FieldA8 *field_1c8;
@@ -73,8 +76,10 @@ public:
 	virtual void vfunction8( const tRect *area );
 	// 0x004d608d (ret 4): the override of tVarImageBtn's slot 47.
 	virtual void vfunction48( int arg );
+	// 0x004d6501 (ret 4): the override of tVariableBtn's slot 50.
+	virtual void vfunction51( tIndividualShipSystem *system );
 	virtual void vfunction54( int n );
-	// HYPOTHESIS: slot 61, the first after tWeaponButtonBase's.
+	// HYPOTHESIS: slot 61,the first after tWeaponButtonBase's.
 	virtual void vfunction62( const char *first, const char *second );
 	// HYPOTHESIS: slot 62; the argument is the one 0x004d6341 passes.
 	virtual void vfunction63( int n );
@@ -83,13 +88,13 @@ public:
 	virtual void vfunction64( int index, int n );
 	void fn_004d683d(int param_1, int param_2);
 
-	int field_1fc;
-	int field_200;
+	tArcButton *field_1fc;	// the group's button for the weapon's arc (0x004d6501)
+	tA3WpPnlBtn *field_200;	// the group's "Defense" button (0x004d6501)
 	// The constructor at 0x004d6033 clears ten pointers.
 	tA3WpPnlBtn *field_204[10];
 	// HYPOTHESIS: a short name; 0x004d6449 copies three characters into it.
 	char field_22c[4];
-	int field_230;
+	tVarButtonGroup *field_230;	// the parent, when it is one (0x004d6501)
 	int field_234;
 	// HYPOTHESIS: as many entries as field_204.
 	int field_238[10];

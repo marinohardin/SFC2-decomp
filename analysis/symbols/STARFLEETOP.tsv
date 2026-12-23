@@ -5280,7 +5280,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004beb8b	function	tVarButtonGroup::~tVarButtonGroup	tVarButtonGroup				rtti
 0x004bebc9	function	fn_004bebc9	tVarButtonGroup	?fn_004bebc9@tVarButtonGroup@@QAEXPAVtAsset@@@Z	claim		none
 0x004bec5f	function	fn_004bec5f	tVarButtonGroup	?fn_004bec5f@tVarButtonGroup@@QAE_NPAUc_tListBox_Base_Event@@@Z	claim		none
-0x004bec6b	function	fn_004bec6b					none
+0x004bec6b	function	fn_004bec6b		?fn_004bec6b@tVarButtonGroup@@QAEPAVtVarImageBtn@@PBD@Z	add		none
 0x004becea	function	fn_004becea	tVarButtonGroup	?fn_004becea@tVarButtonGroup@@QAEXPBD@Z	claim		none
 0x004bedbf	thunk	fn_004bedbf	tVarButtonGroup				vtable
 0x004bedc4	function	fn_004bedc4					none
@@ -6357,7 +6357,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d62c3	function	fn_004d62c3	tA3WeaponButton				vtable
 0x004d6341	function	fn_004d6341	tA3WeaponButton	?vfunction1@tA3WeaponButton@@UAEXJ@Z	claim		vtable
 0x004d6449	function	fn_004d6449	tA3WeaponButton	?vfunction62@tA3WeaponButton@@UAEXPBD0@Z	claim		vtable
-0x004d6501	function	fn_004d6501	tA3WeaponButton				vtable
+0x004d6501	function	fn_004d6501	tA3WeaponButton	?vfunction51@tA3WeaponButton@@UAEXPAVtIndividualShipSystem@@@Z	claim		vtable
 0x004d67f3	function	fn_004d67f3	tA3WeaponButton				vtable
 0x004d683d	function	fn_004d683d	tA3WeaponButton	?fn_004d683d@tA3WeaponButton@@QAEXHH@Z	claim		none
 0x004d6863	function	fn_004d6863					none
@@ -21557,7 +21557,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007364aa	function	fn_007364aa		_atoi	callers		none
 0x007364c0	function	fn_007364c0		?fn_007364c0@@YAXPADPBD@Z	add		none
 0x007364c7	function	fn_007364c7					none
-0x007364d0	function	fn_007364d0					none
+0x007364d0	function	fn_007364d0		?fn_007364d0@@YAXPADPBD@Z	add		none
 0x007365b0	function	fn_007365b0		_memcpy	add		none
 0x00736649	function	fn_00736649					none
 0x00736689	function	fn_00736689					none

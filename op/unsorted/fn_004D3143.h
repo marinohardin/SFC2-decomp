@@ -62,6 +62,8 @@ public:
 	bool fn_004bec5f( c_tListBox_Base_Event *event );
 	// Slot 36 of the vftable: loads the group from its asset.
 	void fn_004bebc9( tAsset *asset );
+	// HYPOTHESIS: finds a button of the group by name; 0x004d6501 calls it on its group.
+	tVarImageBtn *fn_004bec6b( const char *name );
 	// Slot 41 of the vftable: puts a prefix before the group's name and its children's.
 	void fn_004becea( const char *prefix );
 };

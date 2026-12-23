@@ -1,9 +1,25 @@
 #include "unsorted/tA3WeaponButton.h"
 #include "unsorted/tShadowBase.h"
 #include "unsorted/tSurface.h"
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_004c9951_owner.h"
+#include "unsorted/tArcButton.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tButtonAsset.h"
+#include "unsorted/tScrollBar.h"
+#include "unsorted/tUIStage.h"
+#include "unsorted/fn_00677060_Owner.h"
 #include <string.h>
 
+void __cdecl fn_007364c0(char *aDest, const char *aSource);
+void __cdecl fn_007364d0(char *aDest, const char *aSource);
+
 extern float g_007a166c;
+extern tUIStage g_0092e4a0;
+// HYPOTHESIS: the cast manager; 0x00677060 looks up an asset by its id.
+extern fn_00677060_Owner g_00c69100;
+// The assets' names: "NO_WEAPON", "SINGLE_WEAPON", "DUAL_WEAPON", "TRIPLE_WEAPON", "QUAD_WEAPON".
+extern const char *g_008558c8[];
 
 // FUNCTION: STARFLEETOP 0x004d6033
 tA3WeaponButton::tA3WeaponButton()
@@ -147,6 +163,82 @@ void tA3WeaponButton::vfunction62( const char *first, const char *second )
 	name = name + second;
 	m08 = name;
 	Rejoin();
+}
+
+// FUNCTION: STARFLEETOP 0x004d6501
+void tA3WeaponButton::vfunction51( tIndividualShipSystem *system )
+{
+	if (!field_230)
+	{
+		field_230 = dynamic_cast<tVarButtonGroup *>((tObjBase *)field_0C);
+	}
+	tVariableBtn::vfunction51( system );
+
+	char name[0x40];
+	if (!field_1fc)
+	{
+		if (field_230)
+		{
+			fn_007364c0(name, "Arc");
+			fn_007364d0(name, field_22c);
+			field_1fc = dynamic_cast<tArcButton *>(field_230->fn_004bec6b(name));
+		}
+	}
+	if (field_1fc && field_188)
+	{
+		// HYPOTHESIS: 0x004c9951 is a member of tArcButton; fn_004c9951_owner.h declares it on a
+		// class of its own.
+		((fn_004c9951_owner *)field_1fc)->fn_004c9951(field_188->vfunction129());
+	}
+	if (!field_200)
+	{
+		if (field_230)
+		{
+			fn_007364c0(name, "Defense");
+			fn_007364d0(name, field_22c);
+			field_200 = dynamic_cast<tA3WpPnlBtn *>(field_230->fn_004bec6b(name));
+		}
+		if (field_200)
+			field_200->vfunction52(0, this);
+	}
+	if (!field_204[1])
+	{
+		fn_007364c0(name, "Group1Wp");
+		fn_007364d0(name, field_22c);
+		field_204[1] = dynamic_cast<tA3WpPnlBtn *>(field_230->fn_004bec6b(name));
+		if (field_204[1])
+			field_204[1]->vfunction52(1, this);
+		name[5] = '2';
+		field_204[2] = dynamic_cast<tA3WpPnlBtn *>(field_230->fn_004bec6b(name));
+		if (field_204[2])
+			field_204[2]->vfunction52(2, this);
+		name[5] = '3';
+		field_204[3] = dynamic_cast<tA3WpPnlBtn *>(field_230->fn_004bec6b(name));
+		if (field_204[3])
+			field_204[3]->vfunction52(3, this);
+		name[5] = '4';
+		field_204[4] = dynamic_cast<tA3WpPnlBtn *>(field_230->fn_004bec6b(name));
+		if (field_204[4])
+			field_204[4]->vfunction52(4, this);
+	}
+	if (field_1c0 < 0)
+		field_1c0 = 0;
+	// HYPOTHESIS: 0x004d4687 takes the name and returns the asset's id; tUIStage.h declares both
+	// with other types.
+	tValueBtnAsset *asset = (tValueBtnAsset *)g_00c69100.fn_00677060( (unsigned int)g_0092e4a0.fn_004d4687( (long)g_008558c8[field_1c0] ) );
+	// HYPOTHESIS: the sprite control's first vector holds image ids.
+	field_1cc = (c_tScrollBar_FieldA8 *)g_00c69100.fn_00677380( (unsigned int)asset->field_11C.field_08.m_first[0] );
+	if (field_1cc)
+	{
+		tRect r;
+		r.left = field_3C.x - field_1cc->field_04;
+		r.top = field_3C.y - field_1cc->field_06;
+		r.right = field_1cc->field_00 + r.left;
+		r.bottom = field_1cc->field_02 + r.top;
+		field_34.fn_004c000f( &r );
+		fn_0045f4c2();
+	}
+	vfunction1(3);
 }
 
 // FUNCTION: STARFLEETOP 0x004d683d
