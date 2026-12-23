@@ -367,9 +367,11 @@ public:
 	tValueCountMap<tCookieType,tObjectType,std::less<tCookieType> >	fValues;	// +0x04
 };
 
-// The exe holds these three instances out of line; unsorted/twPath.cpp instantiates them.
+// The exe holds these four instances out of line; unsorted/fn_006214F0.cpp instantiates the first
+// and unsorted/twPath.cpp the other three.
 // HYPOTHESIS: the iterator is declared first and the search assigned to it, as the original frame
 // has a slot for the returned iterator that initializing from the search does not give.
+// FUNCTION: STARFLEETOP 0x006214f0
 // FUNCTION: STARFLEETOP 0x00621680
 // FUNCTION: STARFLEETOP 0x00621820
 // FUNCTION: STARFLEETOP 0x00621940
