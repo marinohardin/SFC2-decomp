@@ -245,6 +245,11 @@ public:
     virtual void vfunction34(); virtual void vfunction35(); virtual void vfunction36(); virtual void vfunction37(); virtual void vfunction38(); virtual void vfunction39();
     virtual void vfunction40(); virtual void vfunction41(); virtual tSoundSelection* vfunction42();
     virtual void mDump();
+    // HYPOTHESIS: the slot of this virtual is not recovered; it is declared after mDump so that the
+    // known slots keep their places.
+    virtual unsigned char mGetSoundPartHasNoMoreUseForThis();
+    char field_0x4[0x20];
+    unsigned char field_0x24;
 };
 
 // HYPOTHESIS: the vtable (0x007b713c) holds get/set pairs from slot 18 on; the names come from the

@@ -15990,7 +15990,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006188f0	function	fn_006188f0		??1fn_00618850_owner@@UAE@XZ	claim		none
 0x00618910	function	fn_00618910		?fn_00618910@fn_00618910_owner@@QAEDXZ	claim		none
 0x00618920	function	fn_00618920		?fn_00618920@tString@@QAEPAGXZ	callers		none
-0x00618930	function	tSoundSelection::mGetSoundPartHasNoMoreUseForThis	tSoundSelection	?mGetSoundPartHasNoMoreUseForThis@tSoundSelection@@UAEEXZ	mangled		mangled
+0x00618930	function	tSoundSelection::mGetSoundPartHasNoMoreUseForThis	tSoundSelection	?mGetSoundPartHasNoMoreUseForThis@tSoundSelection@@UAEEXZ	claim		mangled
 0x00618940	function	fn_00618940	nDatabase::tDatabaseObject				vtable
 0x00618950	function	fn_00618950					none
 0x00618980	thunk	fn_00618980					none
