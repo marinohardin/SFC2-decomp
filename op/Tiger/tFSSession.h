@@ -310,22 +310,27 @@ public:
 	tString	f_8c;
 };
 
-// HYPOTHESIS: the platform-independent path twPath derives from, named by the exe's RTTI; its
-// virtuals and members are not recovered, so twPath declares the slots itself. mCookie
-// (STARFLEETOP 0x00634ea0) is named by the exe's symbol.
+// HYPOTHESIS: the platform-independent path twPath derives from, named by the exe's RTTI. mGetName
+// (STARFLEETOP 0x006214a0) returns the string at +0x14, so the vtable pointer, the directory and
+// the name are its own; its other virtuals are not recovered, so twPath declares those slots.
+// mCookie (STARFLEETOP 0x00634ea0) is named by the exe's symbol.
 class tgPath
 {
 public:
+	// HYPOTHESIS: the first virtual, as tPath::mGetName (STARFLEETOP 0x0061e6d0) calls it through
+	// the vtable's first slot on the resolved path.
+	virtual tString	&mGetName( void );
 	tPath	mCookie( tPath &cookie );
+
+	// HYPOTHESIS: the directory the path lies in at +0x04, the name at +0x14.
+	tDir	f_04;
+	tString	f_14;
 };
 
 // HYPOTHESIS: 0xac bytes, as tPath::mValid reads the path map pair's count at +0xc0.
 class twPath: public tgPath
 {
 public:
-	// HYPOTHESIS: the first virtual, as tPath::mGetName (STARFLEETOP 0x0061e6d0) calls it through
-	// the vtable's first slot on the resolved path.
-	virtual tString	&mGetName( void );
 	// The second slot, by the exe's symbol for twPath::mGetSortName (STARFLEETOP 0x00633260).
 	virtual tString	mGetSortName( void );
 	// HYPOTHESIS: the third virtual (vtable +0x08), as tPath::mGetParentDir (STARFLEETOP
@@ -381,11 +386,9 @@ protected:
 
 public:
 
-	// HYPOTHESIS: the directory the path lies in at +0x04, the name at +0x14 and the directory's
-	// word copied into +0x40; the cookie at +0x44 and the strings at +0x54 and +0x7c, the file
-	// handle at +0xa4 and its count at +0xa8 are read by the inline destructor only.
-	tDir	f_04;
-	tString	f_14;
+	// HYPOTHESIS: the directory's word copied into +0x40; the cookie at +0x44 and the strings at
+	// +0x54 and +0x7c, the file handle at +0xa4 and its count at +0xa8 are read by the inline
+	// destructor only.
 	int32u	f_3c;
 	int32u	f_40;
 	tPath	f_44;
