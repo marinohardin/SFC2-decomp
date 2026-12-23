@@ -11818,7 +11818,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0058a239	function	fn_0058a239		??1fn_0058a1f6_element@@QAE@XZ	claim		none
 0x0058a273	function	tFighterSpecEntry::~tFighterSpecEntry	tFighterSpecEntry	??1tFighterSpecEntry@@UAE@XZ	claim		claim
 0x0058a2e5	function	fn_0058a2e5	tFighterSpecEntry	?fn_0058a2e5@tFighterSpecEntry@@QAEXXZ	claim		none
-0x0058a32b	function	fn_0058a32b	tFighterSpecEntry				vtable
+0x0058a32b	function	fn_0058a32b	tFighterSpecEntry	?StreamOut@tFighterSpecEntry@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x0058a42d	function	fn_0058a42d	tFighterSpecEntry	?StreamIn@tFighterSpecEntry@@UAEXAAVtInput@nDataStore@@@Z	claim		vtable
 0x0058a522	function	fn_0058a522					none
 0x0058a544	function	fn_0058a544					none

@@ -1,6 +1,8 @@
 #define DATASTORE_OUT_OF_LINE_READ_STRING
+#define DATASTORE_OUT_OF_LINE_WRITE	// MATCH-ONLY: the string write is the out-of-line copy in tClientCharacter.cpp (0x0042a116)
 #include "Common/DataStore/Streamable.h"
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 // The class is in unsorted/tFighterSpecEntry.h.
 #include "unsorted/tFighterSpecEntry.h"
 #include "unsorted/tCurrentTime.h"
@@ -94,6 +96,32 @@ void tFighterSpecEntry::fn_0058a2e5()
     {
         field_70[i].field_00 = 0;
         field_70[i].field_24 = -1;
+    }
+}
+
+// MATCH-ONLY: defined here because StreamOut inlines the signed write but calls the unsigned one
+// (0x00535919); DATASTORE_INLINE_NUMBER_WRITE in DataStoreOutput.h makes both inline.
+inline nDataStore::tOutput& nDataStore::tOutput::operator<<( int32s value )
+{
+	Write( (const byte*)&value, sizeof( value ) );
+
+	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x0058a32b
+void tFighterSpecEntry::StreamOut(nDataStore::tOutput& output) const
+{
+    // HYPOTHESIS: the casts; the original inlines the write of field_0c and field_20 and calls the
+    // unsigned writer (0x00535919) for the others, which are signed here because StreamIn reads
+    // them through the long operator.
+    output << field_0c << field_10 << field_20 << (int32u)field_24 << (int32u)field_28
+           << (int32u)field_2c << (int32u)field_30 << (int32u)field_34 << (int32u)field_38
+           << (int32u)field_3c << (int32u)field_40 << (int32u)field_44 << (int32u)field_48
+           << (int32u)field_4c << field_50 << field_60;
+    for (int i = 0; i < 5; ++i)
+    {
+        output << (int32u)field_70[i].field_00 << field_70[i].field_04 << field_70[i].field_14
+               << (int32u)field_70[i].field_24;
     }
 }
 
