@@ -13,18 +13,18 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x08 guards the access below.
-class fn_00582bcf_owner
-{
-public:
-	void fn_00582bcf();
+// The class is in unsorted/tMissionMatcherCtlrS.h; empty lines keep the line numbers.
+#include "unsorted/tMissionMatcherCtlrS.h"
 
-	char	pad00[0x8];
-	tOptex	m_8;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00582bcf
-void fn_00582bcf_owner::fn_00582bcf()
+void tMissionMatcherCtlrS::fn_00582bcf()
 {
-	tOptex::tGuard guard( &m_8 );
+	tOptex::tGuard guard( &field_08 );
 }

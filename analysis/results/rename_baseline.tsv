@@ -234,3 +234,4 @@ address	base symbol	new symbol
 0x0043e3d6	?vfunction23@tSensorGroupSystem@@UAEIHIH@Z	?mStreamOutSystemSpecificData@tSensorGroupSystem@@UAEIAAVtSFCStream@@II@Z
 0x0043face	?vfunction23@tShieldSystem@@UAEIHIH@Z	?mStreamOutSystemSpecificData@tShieldSystem@@UAEIAAVtSFCStream@@II@Z
 0x0043fbb5	?vfunction23@tShieldGroup@@UAEIHIH@Z	?mStreamOutSystemSpecificData@tShieldGroup@@UAEIAAVtSFCStream@@II@Z
+0x00582bcf	?fn_00582bcf@fn_00582bcf_owner@@QAEXXZ	?fn_00582bcf@tMissionMatcherCtlrS@@QAEXXZ

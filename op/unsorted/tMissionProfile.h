@@ -21,12 +21,26 @@
 
 // HYPOTHESIS: what 0x0053d60f is handed; its real type is not known. It reads the value at +0
 // (copied with a plain move into tMissionInfo's float at +0x30) and the string at +0x14.
+// tMissionMatcherCtlrS keeps a vector of them, whose step gives the size (0x130).
 struct fn_0053d60f_arg
 {
+	// HYPOTHESIS: the copy constructor (0x00529d55), as the vector's insertion (0x0058388e) calls
+	// it with another element.
+	fn_0053d60f_arg( const fn_0053d60f_arg& source );
+	// body at 0x00529e92.
+	~fn_0053d60f_arg();
+
 	float field_00;
-	char field_04[0x10];
+	std::string field_04;
 	std::string field_14;
+	std::string field_24;
+	std::string field_34;
+	// HYPOTHESIS: not laid out yet: a tMetaLocationSpec at +0x4c, two sets and two vectors, an
+	// array of pointers at +0xd8 and its count at +0x128.
+	char field_44[0x130 - 0x44];
 };
+
+typedef char fn_0053d60f_arg_size_is_0x130[ sizeof( fn_0053d60f_arg ) == 0x130 ? 1 : -1 ];
 
 // The element of tMissionInfo's vector (RTTI .?AVtTeamInfo@@, vtable 0x007b0a24: the scalar
 // deleting destructor 0x0053dfc1, StreamOut 0x00540cc1, StreamIn 0x00540d38). The 0x9c size is

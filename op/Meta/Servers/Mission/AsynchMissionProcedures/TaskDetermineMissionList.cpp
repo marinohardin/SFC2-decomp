@@ -5,13 +5,13 @@
 #include "Common/Object.h"
 #include "unsorted/tMissionProfile.h"
 
-// HYPOTHESIS: the controller owns the lock at +0x08 and the vector at +0x1e4
-// used by 0x00583110 and cleaned up by its destructor at 0x00582b09.
-class tMissionMatcherCtlrS : public tObject
-{
-public:
-    void fn_00583110(std::vector<tMissionProfile::tMissionInfo>& missions);
-};
+// The class is in unsorted/tMissionMatcherCtlrS.h; empty lines keep the line numbers.
+#include "unsorted/tMissionMatcherCtlrS.h"
+
+
+
+
+
 
 // RTTI names the task. Its constructor at 0x0057fac3 gives the field offsets,
 // and its destructor at 0x0057fb11 passes the vector at +0x10 for cleanup.
