@@ -41,6 +41,160 @@ unsigned long tGLSurface::mRGBToNative(const tGLRgbQuad& rgba)
     return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x006a13c0
+unsigned char tGLSurface::mFillRect(unsigned int color, const tGLRectI* rect)
+{
+    tGLRectI r;
+    if (!rect)
+    {
+        r = mGetBounds();
+    }
+    else
+    {
+        const tGLRectI& bounds = mGetBounds();
+        r.left = bounds.left < rect->left ? rect->left : bounds.left;
+        r.top = bounds.top < rect->top ? rect->top : bounds.top;
+        r.right = bounds.right > rect->right ? rect->right : bounds.right;
+        r.bottom = bounds.bottom > rect->bottom ? rect->bottom : bounds.bottom;
+    }
+
+    if (r.left >= r.right || r.top >= r.bottom)
+        return 0;
+
+    if (!mLock())
+        return 0;
+
+    const long pitch = mGetPitch();
+
+    switch (mGetPixFmt().field_0038)
+    {
+        case 8:
+        {
+            unsigned char* dest = (unsigned char*) mGetBitsPtr() + r.left + r.top * pitch;
+            const int width = r.right - r.left;
+            const int add = pitch - width;
+            const unsigned int fill = (((((color << 8) | color) << 8) | color) << 8) | color;
+            for (int height = r.bottom - r.top; height > 0; height--)
+            {
+                int run = width;
+                if (run > 8)
+                {
+                    int count = (unsigned long) dest & 3;
+                    if (count)
+                    {
+                        run -= count;
+                        while (count--)
+                            *dest++ = (unsigned char) fill;
+                    }
+                    for (count = run >> 2; count; count--)
+                    {
+                        *(unsigned int*) dest = fill;
+                        dest += 4;
+                    }
+                    run &= 3;
+                    if (run)
+                    {
+                        while (run--)
+                            *dest++ = (unsigned char) fill;
+                    }
+                }
+                else
+                {
+                    if (run)
+                    {
+                        unsigned char* p = dest;
+                        while (run--)
+                            *p++ = (unsigned char) fill;
+                        dest += width;
+                    }
+                }
+                dest += add;
+            }
+            break;
+        }
+
+        case 16:
+        {
+            unsigned char* dest = (unsigned char*) mGetBitsPtr() + r.top * pitch + r.left * 2;
+            const int width = r.right - r.left;
+            const int add = pitch - width * 2;
+            const unsigned int fill = (color << 16) | color;
+            for (int height = r.bottom - r.top; height > 0; height--)
+            {
+                int run = width;
+                if ((unsigned long) dest & 3)
+                {
+                    *(unsigned short*) dest = (unsigned short) fill;
+                    dest += 2;
+                    run--;
+                }
+                for (int count = run >> 1; count; count--)
+                {
+                    *(unsigned int*) dest = fill;
+                    dest += 4;
+                }
+                if (run & 1)
+                {
+                    *(unsigned short*) dest = (unsigned short) fill;
+                    dest += 2;
+                }
+                dest += add;
+            }
+            break;
+        }
+
+        case 24:
+        {
+            unsigned char* dest = (unsigned char*) mGetBitsPtr() + r.top * pitch + r.left * 3;
+            const int width = r.right - r.left;
+            int height = r.bottom - r.top;
+            const int add = pitch - width * 3;
+            const unsigned char green = (unsigned char) (color >> 8);
+            const unsigned char red = (unsigned char) (color >> 16);
+            for (; height > 0; height--)
+            {
+                for (int x = width; x; x--)
+                {
+                    dest[0] = (unsigned char) color;
+                    dest[1] = green;
+                    dest[2] = red;
+                    dest += 3;
+                }
+                dest += add;
+            }
+            break;
+        }
+
+        case 32:
+        {
+            unsigned long* dest = (unsigned long*) ((unsigned char*) mGetBitsPtr() + r.top * pitch + r.left * 4);
+            const int width = r.right - r.left;
+            int height = r.bottom - r.top;
+            const int add = pitch - width * 4;
+            for (; height > 0; height--)
+            {
+                int run = width;
+                if (run)
+                {
+                    unsigned long* p = dest;
+                    while (run--)
+                        *p++ = color;
+                    dest += width;
+                }
+                dest = (unsigned long*) ((unsigned char*) dest + add);
+            }
+            break;
+        }
+
+        default:
+            mUnlock();
+            return 0;
+    }
+
+    mUnlock();
+    return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x006a2220
 int tGLRectI::mWidth() const
 {
