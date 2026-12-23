@@ -28,6 +28,10 @@ public:
 	virtual bool vfunction134();
 	virtual float vfunction135(unsigned char param_1);
 	virtual int vfunction136(char param_1);
+	// HYPOTHESIS: returns the damage of a shot, as tTRBeam's 0x004eb5a7 does.
+	int fn_004def3d();
+	// HYPOTHESIS: the damage for a step and a range, as tPhaserXBank's 0x004e5c2f.
+	int fn_004df26c(int param_1, float param_2);
 	// HYPOTHESIS: called on this with the float returned by fn_004d786e.
 	void fn_004df0c2(float param_1);
 	virtual float vfunction142(char param_1, unsigned char param_2);

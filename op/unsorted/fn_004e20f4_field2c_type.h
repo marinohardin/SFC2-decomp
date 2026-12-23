@@ -233,7 +233,10 @@ public:
     virtual void vfunction109();
     // HYPOTHESIS: returns a step adjustment tPhaserXBank's 0x004e5958 adds; called with 0.
     virtual int vfunction110(int param_1);
-    virtual void vfunction111();
+    // HYPOTHESIS: the step adjustment against one entity; tFusionCannon's 0x004def3d passes the
+    // object itself and a ship's ID and uses the result in place of slot 110's. The bodies
+    // (0x0044cf83, 0x00445042) forward both arguments to the sensor group's 0x0043f71b.
+    virtual int vfunction111(fn_004e20f4_field2c_type* param_1, int param_2);
     virtual float vfunction112();
     virtual void vfunction113();
     // HYPOTHESIS: 0x004e23b5 calls slots 114 (with a float), 117 and 123 (both returning a

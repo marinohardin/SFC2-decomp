@@ -6702,10 +6702,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ded9e	function	fn_004ded9e	tFusionCannon	?fn_004ded9e@tFusionCannon@@QAEMMM@Z	claim		none
 0x004deeca	function	fn_004deeca	tFusionCannon	?vfunction103@tFusionCannon@@UAEXXZ	claim		none
 0x004deed4	function	fn_004deed4	tFusionCannon	?vfunction135@tFusionCannon@@UAEME@Z	claim		none
-0x004def3d	function	fn_004def3d					none
+0x004def3d	function	fn_004def3d		?fn_004def3d@tFusionCannon@@QAEHXZ	claim		none
 0x004df0c2	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect	?fn_004df0c2@tFusionCannon@@QAEXM@Z	callers		rtti
 0x004df200	function	fn_004df200	tFusionCannon	?vfunction133@tFusionCannon@@UAEHXZ	claim		none
-0x004df26c	function	fn_004df26c					none
+0x004df26c	function	fn_004df26c		?fn_004df26c@tFusionCannon@@QAEHHM@Z	add		none
 0x004df37b	function	fn_004df37b	tFusionCannon	?vfunction134@tFusionCannon@@UAE_NXZ	claim		none
 0x004df3e6	function	fn_004df3e6					none
 0x004df3f0	function	fn_004df3f0					none
