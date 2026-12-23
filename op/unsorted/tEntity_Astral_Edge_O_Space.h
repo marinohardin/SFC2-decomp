@@ -22,6 +22,9 @@ public:
 	virtual void vfunction67(tEntity_Astral *aOther);
 	virtual void vfunction68(char param_1);
 
+	// HYPOTHESIS: an empty member function at 0x005d80e0, which the linker shares among many;
+	// 0x00411a72 calls it when the ship is within 100 of an edge.
+	void fn_005d80e0();
 	// HYPOTHESIS: a member function (slot 3 calls it with this in ecx and three arguments): slot
 	// 3's argument and two corners.
 	void fn_00411cf3(tObject_00413ac3_arg *aObject, tPoint3 *param_2, tPoint3 *param_3);
