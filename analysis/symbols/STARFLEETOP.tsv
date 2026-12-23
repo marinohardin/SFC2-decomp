@@ -2475,7 +2475,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004449dc	function	fn_004449dc	tShipSystemsFighter	?vfunction55@tShipSystemsFighter@@UAEPAVtIndividualShipSystem@@HHPAHH@Z	claim		none
 0x00444c4b	function	tArmorSystem::tArmorSystem	tArmorSystem	??0tArmorSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	callers		rtti
 0x00444ce3	function	tLabSystem::scalar_deleting_destructor	tLabSystem				rtti
-0x00444cff	function	tExcessDamageSystem::tExcessDamageSystem	tExcessDamageSystem	??0tExcessDamageSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	callers		rtti
+0x00444cff	function	tExcessDamageSystem::tExcessDamageSystem	tExcessDamageSystem	??0tExcessDamageSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	claim		rtti
 0x00444d81	function	fn_00444d81	tShipSystemsFighter	?vfunction21@tShipSystemsFighter@@UAE_N_N@Z	claim		none
 0x00444dfa	function	fn_00444dfa	tShipSystemsFighter	?vfunction19@tShipSystemsFighter@@UAEXHD@Z	claim		none
 0x00444eef	function	fn_00444eef	tShipSystemsFighter	?vfunction56@tShipSystemsFighter@@UAEPAVtBaseWeapon@@HHHHHH@Z	claim		none
