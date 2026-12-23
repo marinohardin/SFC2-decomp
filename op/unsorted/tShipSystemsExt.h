@@ -250,6 +250,7 @@ public:
     virtual void vfunction9();
     virtual void vfunction10();
     virtual int vfunction11( int param_1, int param_2, int param_3 );
+    virtual void vfunction13();
     // HYPOTHESIS: the argument is the internals update message: flags at +4, stream at +8.
     virtual void vfunction15( tNetMsg_kUpdateInternals* msg );
     // HYPOTHESIS: the class and the argument types; 0x00449bfd writes the record that 0x00449c3a

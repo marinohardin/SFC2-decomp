@@ -5,11 +5,22 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/tNetMsg_kUpdateInternals.h"
+#include "unsorted/tNetMsg_kUpdateCloakStatus.h"
 #include "unsorted/tShipSystemsExt.h"
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tEngineeringOfficerSystem.h"
 #include "unsorted/tHelmOfficerSystem.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tShieldGroup.h"
+#include "unsorted/tCloakSystem.h"
+
+extern tEntityMgr g_008e1060;
+extern float g_007977d0;
+extern float g_0079de34;
+
 
 // Defined in unsorted/fn_0040D63F.cpp and unsorted/fn_0040D000.cpp: each saves or loads one
 // value under a name.
@@ -187,4 +198,68 @@ void tShipSystemsExt::fn_00449c3a( tSFCStream& buf, int param_2 )
         flags = 5;
     }
     vfunction11( (int)&buf, param_2, flags );
+}
+
+// HYPOTHESIS: the machine that controls the ship sends the state of its systems to the others:
+// all of them when the time at m6b8 has come (in as many messages as they need), the shield
+// group and the cloak system whenever their changed flags are set. fn_00431808 fills the delay
+// through the pointer it is given; its header types the argument as an integer. The original has
+// ~tNetMsg_kUpdateInternals expanded here, so it was inline; this build calls it, because
+// unsorted/tNetMsg_kUpdateInternals.cpp defines it out of line (0x004197fb).
+// FUNCTION: STARFLEETOP 0x00449c58
+void tShipSystemsExt::vfunction13()
+{
+    tID id = ((tEntity*)m6ac)->fID;
+    if ( g_008e1060.fn_004235fa( id ) )
+    {
+        if ( g_00c7c148 > m6b8 )
+        {
+            unsigned long delay = 0;
+            gNetControl.fn_00431808( (int)&delay );
+            double now = g_00c7c148;
+            m6b8 = now + ( delay * g_007977d0 + 1.0f ) * g_0079de34;
+
+            tNetMsg_kUpdateInternals msg;
+            msg.fField04 = 0x40;
+            tIndividualShipSystemList* list = &m04;
+            tIndividualShipSystem* next = list->vfunction27( (int)&msg.fStream, msg.fField04, 0 );
+            int size = msg.fStream.mGetReadSize();
+            if ( size )
+                gNetControl.mQueueMsg( &msg, 0x26, id, -1.0 );
+            while ( next )
+            {
+                tNetMsg_kUpdateInternals more;
+                more.fField04 = 0x40;
+                next = list->vfunction27( (int)&more.fStream, more.fField04, next );
+                int size = more.fStream.mGetReadSize();
+                if ( size )
+                    gNetControl.mQueueMsg( &more, 0x26, id, -1.0 );
+            }
+        }
+
+        tShieldGroup* shields = (tShieldGroup*)((tEntityShip*)m6ac)->field_ad4->vfunction93();
+        if ( shields && shields->fn_004406b9() )
+        {
+            shields->vfunction81();
+            tNetMsg_kUpdateInternals msg;
+            msg.fField04 = 0x140;
+            m04.vfunction27( (int)&msg.fStream, msg.fField04, shields );
+            int size = msg.fStream.mGetReadSize();
+            if ( size )
+                gNetControl.mQueueMsg( &msg, 0x26, id, -1.0 );
+        }
+
+        tCloakSystem* cloak = ((tEntityShip*)m6ac)->field_ad4->vfunction95();
+        if ( cloak && cloak->fn_004382cb() )
+        {
+            cloak = ((tEntityShip*)m6ac)->field_ad4->vfunction95();
+            if ( cloak )
+            {
+                bool flag;
+                tNetMsg_kUpdateCloakStatus msg;
+                msg.field_0x4 = cloak->vfunction102( &flag );
+                gNetControl.mQueueMsg( &msg, 0x6b, id, -1.0 );
+            }
+        }
+    }
 }
