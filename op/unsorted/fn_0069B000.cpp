@@ -96,3 +96,20 @@ float tPoint3::mLength(void) const
 	BestSqrt(x * x + y * y + z * z, length);
 	return(length);
 }
+
+// FUNCTION: STARFLEETOP 0x0069b3d0
+iTruth tPoint3::mNormalize(void)
+{
+	float length;
+
+	BestSqrt(x * x + y * y + z * z, length);
+	if (length >= 1e-07f)
+	{
+		x /= length;
+		y /= length;
+		z /= length;
+		return(kTrue);
+	}
+	x = y = z = 0.0f;
+	return(kFalse);
+}
