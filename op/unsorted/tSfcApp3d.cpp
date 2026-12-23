@@ -122,8 +122,8 @@ public:
 	virtual void vfunction9();
 	virtual void vfunction10(const char *);    // +0x24
 	virtual void vfunction11();
-	virtual void vfunction12(int);    // +0x2c
-	virtual void vfunction13(int);    // +0x30
+	virtual void vfunction12(tGLSurface *);    // +0x2c, given the back buffer
+	virtual void vfunction13(tGLSurface *);    // +0x30, given the front buffer
 };
 
 extern fn_00898c24_Object *g_p00898c24;
@@ -704,22 +704,22 @@ void tSfcApp3d::vfunction4(tView3D *param_1)
 
 #include "unsorted/tSWView3D.h"
 
-// HYPOTHESIS: the surface manager tSWView3D::mGetSurfMgr returns; only the slot +0x2c is known.
-class tGLSurfMgr {
-public:
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	virtual int vfunction11();
-	virtual int vfunction12();
-};
+#include "unsorted/tGLSurfMgr.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0040b4e3
 void tSfcApp3d::vfunction5()
@@ -727,7 +727,7 @@ void tSfcApp3d::vfunction5()
 	// The view's slot +0x154 (tSWView3D::mGetSurfMgr, 0x0069f480, in the software view).
 	tGLSurfMgr *mgr = m_field10->mGetSurfMgr();
 	if (mgr != 0) {
-		g_p00898c24->vfunction12(mgr->vfunction12());
+		g_p00898c24->vfunction12(mgr->mGetBackBuffer());
 	}
 }
 
@@ -736,7 +736,7 @@ void tSfcApp3d::vfunction6()
 {
 	tGLSurfMgr *mgr = m_field10->mGetSurfMgr();
 	if (mgr != 0) {
-		g_p00898c24->vfunction13(mgr->vfunction11());
+		g_p00898c24->vfunction13(mgr->mGetFrontBuffer());
 	}
 }
 

@@ -12,9 +12,8 @@ struct tGLRectI;
 // The vtable is 0x007b8ee4 (17 slots). Slots 0 to 4 are the base class tGLSurfMgr's own
 // functions (SDK library symbols: mTrueRelease 0x0069f160, mAddRef 0x0069f170, mDispose
 // 0x0069f180, mRelease 0x006a7b00, mGetErrorCode 0x006454b0), so the class derives from
-// tGLSurfMgr. HYPOTHESIS: the base is not declared here, because unsorted/tSfcApp3d.cpp holds
-// the tree's one declaration of tGLSurfMgr (a stand-in with placeholder slots); until that
-// moves to a header, the base's five slots are placeholders and +0x18 is unnamed.
+// tGLSurfMgr. The base (unsorted/tGLSurfMgr.h) is not declared as one here yet: its five slots
+// are placeholders and +0x18 is unnamed.
 // The overrides and their signatures are the SDK library's symbols at those slots. Slot +0x34
 // (mIsSwapComplete) and +0x3c (mIsCopyComplete) share one body, 0x0069f240; mGetFrontBuffer
 // (0x0069f210) and mGetBackBuffer (0x0064d870) are bodies the linker shares with other classes.

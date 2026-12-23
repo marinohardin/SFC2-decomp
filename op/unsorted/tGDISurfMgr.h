@@ -14,10 +14,9 @@ struct tGLRectI;
 
 // The vtable is 0x007b97d8 (17 slots, none added to tGLSurfMgr's). Names and signatures are the
 // SDK library's symbols at the addresses below.
-// The class derives from tGLSurfMgr (RTTI). The base is not declared here, because
-// unsorted/tSfcApp3d.cpp holds the tree's one declaration of it (a stand-in with placeholder
-// slots); until that moves to a header, the base's slots 1 to 4 and its two words are written out
-// below, the slots under the base's own names.
+// The class derives from tGLSurfMgr (RTTI). The base (unsorted/tGLSurfMgr.h) is
+// not declared as one here yet: its slots 1 to 4 and its two words are written out below, the
+// slots under the base's own names.
 class tGDISurfMgr
 {
 protected:
