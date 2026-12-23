@@ -32,3 +32,12 @@ tQueue<tPath>::~tQueue()
 	while ( f_04 )
 		pop();
 }
+
+// HYPOTHESIS: as above, the deleting destructor (at 0x00620550, not claimed) has this body
+// expanded in the original.
+// FUNCTION: STARFLEETOP 0x0061ffc0
+tQueue<tVolIterator>::~tQueue()
+{
+	while ( f_04 )
+		pop();
+}
