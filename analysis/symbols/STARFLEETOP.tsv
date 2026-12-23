@@ -2980,7 +2980,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00453c60	function	fn_00453c60		?fn_00453c60@@YAHPBDHH@Z	callers		none
 0x00453c77	function	fn_00453c77	tIndividualShipSystem				vtable
 0x00453cb7	function	fn_00453cb7		?fn_00453cb7@tIndividualShipSystemList@@QAEXXZ	add		none
-0x00453dc4	function	fn_00453dc4					none
+0x00453dc4	function	fn_00453dc4		?fn_00453dc4@tIndividualShipSystemList@@QAEXPAVtIndividualShipSystem@@M@Z	claim		none
 0x00453e85	function	fn_00453e85					none
 0x00453f8a	function	fn_00453f8a	tIndividualShipSystemList				vtable
 0x0045413e	function	fn_0045413e	tIndividualShipSystemList				vtable
