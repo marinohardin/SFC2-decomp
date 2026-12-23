@@ -5,6 +5,7 @@
 #define tSensorGroupSystem_h 1
 
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tMinMaxInt.h"
 #include "unsorted/tValueBase.h"
 
 class tPhysicalEntity;
@@ -83,8 +84,9 @@ public:
     fn_0043e366_part* field_88;
     tMinMaxFloat field_8c;
     tMinMaxFloat field_b0;
-    tMinMaxFloat field_d4;
-    tMinMaxFloat field_f8;
+    // Built by tMinMaxInt's constructor (0x0043dfb3) in 0x0043dc14.
+    tMinMaxInt field_d4;
+    tMinMaxInt field_f8;
     tMinMaxFloat field_11c;
     tMinMaxFloat field_140;
     // HYPOTHESIS: the total ECM and ECCM 0x0043e642 shares between field_184 and field_188.
@@ -107,7 +109,8 @@ public:
     double field_198;
     // HYPOTHESIS: the entity the owner's slot 11 names, as 0x0043eee8 last found it.
     tPhysicalEntity* field_1a0;
-    char pad1a4[0x1d9 - 0x1a4];
+    char pad1a4[0x1d8 - 0x1a4];
+    char field_1d8;
     // HYPOTHESIS: the number of entries of field_1e0 in use (read with movsx).
     char field_1d9;
     char pad1da[0x1dc - 0x1da];

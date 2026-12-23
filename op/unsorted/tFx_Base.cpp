@@ -6,13 +6,11 @@
 #include "unsorted/tFx_Base.h"
 #include "unsorted/fn_008cc620_object.h"
 #include "unsorted/tApp3dBase.h"
+#include "unsorted/tState_Tactical.h"
 #include <math.h>
-
-class fn_0092f478_object;
 
 extern fn_0092f478_object g_0092f478;
 extern tMatrix gMatrix_0092f5b8;
-bool __fastcall fn_004aff50(void *self, int, const tPoint3 &point, float radius);
 
 void fn_00509a9a();
 void fn_00509dff();
@@ -23,6 +21,36 @@ typedef void (*fn_005d80e0_NoArg)();
 
 extern tFx_Base *g_0092f470;
 extern long g_0092f5fc[7];
+extern float g_0092f618;
+extern float g_0092f61c;
+extern double g_00c7c148;
+
+// HYPOTHESIS: the effects' textures: a file name and the two values 0x004ece80 loads it with.
+struct fn_004ece00_Entry
+{
+	const char *m_00;
+	char m_04;
+	long m_08;
+};
+
+extern const fn_004ece00_Entry g_007a9818[7];
+
+long fn_004ece80(const char *, char, long);
+void fn_00509970();
+void fn_00509df5();
+
+// FUNCTION: STARFLEETOP 0x004ece00
+bool fn_004ece00()
+{
+	static tObject_0040ce21 report("Holy Frijoles");
+	for (int i = 0; i < 7; i++)
+		g_0092f5fc[i] = fn_004ece80(g_007a9818[i].m_00, g_007a9818[i].m_04, g_007a9818[i].m_08);
+	g_0092f618 = 0.0f;
+	g_0092f61c = g_00c7c148 * 1e-06;
+	fn_00509970();
+	fn_00509df5();
+	return true;
+}
 
 // FUNCTION: STARFLEETOP 0x004ecee3
 void fn_004ecee3()
@@ -75,10 +103,8 @@ void fn_004ecfb3(tView3D *view)
 	}
 
 	for (fx = g_0092f470; fx != 0; fx = fx->field_04) {
-		// HYPOTHESIS: 0x004aff50 is a member of the object at 0x0092f478 (the original sets ecx
-		// and leaves edx alone); it is claimed as a __fastcall function, hence the 0.
 		if (!fx->field_0e || !fx->vfunction9() ||
-			fn_004aff50(&g_0092f478, 0, fx->field_14, fx->field_10)) {
+			g_0092f478.fn_004aff50(fx->field_14, fx->field_10)) {
 			fx->vfunction2(view);
 		}
 	}

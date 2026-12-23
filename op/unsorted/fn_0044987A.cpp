@@ -20,6 +20,7 @@
 extern tEntityMgr g_008e1060;
 extern float g_007977d0;
 extern float g_0079de34;
+extern float g_0079de38;
 
 
 // Defined in unsorted/fn_0040D63F.cpp and unsorted/fn_0040D000.cpp: each saves or loads one
@@ -203,9 +204,7 @@ void tShipSystemsExt::fn_00449c3a( tSFCStream& buf, int param_2 )
 // HYPOTHESIS: the machine that controls the ship sends the state of its systems to the others:
 // all of them when the time at m6b8 has come (in as many messages as they need), the shield
 // group and the cloak system whenever their changed flags are set. fn_00431808 fills the delay
-// through the pointer it is given; its header types the argument as an integer. The original has
-// ~tNetMsg_kUpdateInternals expanded here, so it was inline; this build calls it, because
-// unsorted/tNetMsg_kUpdateInternals.cpp defines it out of line (0x004197fb).
+// through the pointer it is given; its header types the argument as an integer.
 // FUNCTION: STARFLEETOP 0x00449c58
 void tShipSystemsExt::vfunction13()
 {
@@ -259,6 +258,46 @@ void tShipSystemsExt::vfunction13()
                 tNetMsg_kUpdateCloakStatus msg;
                 msg.field_0x4 = cloak->vfunction102( &flag );
                 gNetControl.mQueueMsg( &msg, 0x6b, id, -1.0 );
+            }
+        }
+    }
+}
+
+// HYPOTHESIS: as vfunction13, for the parts of the state that flag 0x20 selects, which are sent
+// when the time at m6b0 has come. A message that nothing was written to ends the sending.
+// FUNCTION: STARFLEETOP 0x00449f5f
+void tShipSystemsExt::vfunction14()
+{
+    vfunction13();
+    tID id = ((tEntity*)m6ac)->fID;
+    if ( g_008e1060.fn_004235fa( id ) )
+    {
+        if ( g_00c7c148 > m6b0 )
+        {
+            unsigned long delay = 0;
+            gNetControl.fn_00431808( (int)&delay );
+            double now = g_00c7c148;
+            m6b0 = now + ( delay * g_007977d0 + 1.0f ) * g_0079de38;
+
+            tNetMsg_kUpdateInternals msg;
+            msg.fField04 = 0x20;
+            fn_00449bfd( msg.fStream, msg.fField04 );
+            int size = msg.fStream.mGetReadSize();
+            tIndividualShipSystemList* list = &m04;
+            tIndividualShipSystem* next = list->vfunction27( (int)&msg.fStream, msg.fField04, 0 );
+            if ( msg.fStream.mGetReadSize() != size )
+            {
+                gNetControl.mQueueMsg( &msg, 0x26, id, 0.0 );
+                while ( next )
+                {
+                    tNetMsg_kUpdateInternals more;
+                    more.fField04 = 0x20;
+                    size = more.fStream.mGetReadSize();
+                    next = list->vfunction27( (int)&more.fStream, more.fField04, next );
+                    if ( more.fStream.mGetReadSize() == size )
+                        return;
+                    gNetControl.mQueueMsg( &more, 0x26, id, 0.0 );
+                }
             }
         }
     }

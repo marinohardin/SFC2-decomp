@@ -63,11 +63,11 @@ int fn_0043e366_part::fn_0043da08()
 
 
 
-class tSensorSystem : public tSubSensor
-{
-public:
-	tSensorSystem(fn_owner_type *param_1, int param_2, int *param_3, int param_4);
-};
+#include "unsorted/tSensorSystem.h"
+
+
+
+
 
 // HYPOTHESIS: the parameter types follow tHullSystem's constructor; param_4 is not read.
 // FUNCTION: STARFLEETOP 0x0043da0f

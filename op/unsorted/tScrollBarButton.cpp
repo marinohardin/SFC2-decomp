@@ -1,9 +1,12 @@
 #include "unsorted/tScrollBarButton.h"
 #include "Tiger/tsay.h"
+#include "Tiger/tgthread.h"
 
 extern tSay g_00c693a0;	// HYPOTHESIS: the tSay vfunction37 (0x004c7f07) warns through
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences that warning
-void fn_006c9980( const char *message );	// HYPOTHESIS: empty in the release build
+// HYPOTHESIS: a debug print, empty in the release build, that the linker folded with the thread
+// event log. MATCH-ONLY: the cast reaches that body (0x006c9980) under the SDK's name for it.
+typedef void (*fn_006c9980_Message)( const char *message );
 
 // FUNCTION: STARFLEETOP 0x004c7eb4
 void tScrollBarButton::vfunction30()
@@ -44,7 +47,7 @@ void tScrollBarButton::vfunction37( tAsset *asset )
 					if ( !g_00c69414 )
 					{
 						const char *message = "tScrollBarButton::mLoad(): Can't determine what type of\nbutton to be!.\nWill default to being a top/left button.\n";
-						fn_006c9980( message );
+						( (fn_006c9980_Message)LogThreadEvent )( message );
 						g_00c693a0.mSay( message );
 					}
 				}

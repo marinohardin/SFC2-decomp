@@ -23,4 +23,11 @@ inline tNetMsg_kUpdateInternals::tNetMsg_kUpdateInternals()
 {
 }
 
+// Inline: 0x00449c58 and 0x00449f5f have it expanded.
+// FUNCTION: STARFLEETOP 0x004197fb
+inline tNetMsg_kUpdateInternals::~tNetMsg_kUpdateInternals()
+{
+	fStream.fn_0040d692();
+}
+
 #endif

@@ -58,6 +58,9 @@ class fn_0092f478_object
 {
 public:
 	void fn_004afec0( tPoint3 *point, int kind, tMatrix *matrix );
+	// HYPOTHESIS: whether a sphere is in the object's view volume. 0x004ecfb3 calls it with ecx
+	// alone set to the global object, so it is a member.
+	bool fn_004aff50( const tPoint3 &point, float radius );
 	fn_0092f478_object &fn_004b9d12( fn_0092f478_object *other );
 	int field_00;
 	int field_04;
@@ -114,10 +117,11 @@ public:
 	void fn_004b3758(long *event);
 	void fn_004b3793(long *event);
 	void fn_004b37ce(long *event);
-	void fn_004bc55a(long x, long y, char *out);
+	bool fn_004bc55a(long x, long y, char *out);
 	// HYPOTHESIS: the analysis named 0x004bc5fc for the message it builds; its offsets are this
 	// class's. The argument is not read.
 	void fn_004bc5fc(int param_1);
+	void fn_004bc846(long *event);
 	void fn_004ba05b(int *param_1);
 	void fn_004ba5ea(int *param_1);
 	void fn_004ba7c7(int *param_1);

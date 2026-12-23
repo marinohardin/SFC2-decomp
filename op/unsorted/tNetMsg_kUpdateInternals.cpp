@@ -2,10 +2,12 @@
 
 extern char g_0083d160[];
 
-// FUNCTION: STARFLEETOP 0x004197fb
-tNetMsg_kUpdateInternals::~tNetMsg_kUpdateInternals()
+// MATCH-ONLY: never called; the unwind code of a local makes VC6 emit the destructor, which the
+// header defines inline and claims (0x004197fb).
+void fn_004197fb_use()
 {
-	fStream.fn_0040d692();
+	tNetMsg_kUpdateInternals msg;
+	msg.mGetMap();
 }
 
 // HYPOTHESIS: returns the address of a static descriptor of the message class

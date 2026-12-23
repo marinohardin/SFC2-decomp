@@ -296,8 +296,8 @@ unsigned tSensorGroupSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigne
         param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040e9df(&field_184, (int)&s, param_3, "fDesiredECM");
         fn_0040e9df(&field_188, (int)&s, param_3, "fDesiredECCM");
-        fn_0040d11a(&field_d4, (int)&s, param_3, "fDesiredECMStatus");
-        fn_0040d11a(&field_f8, (int)&s, param_3, "fDesiredECCMStatus");
+        fn_0040d11a((tMinMaxFloat*)&field_d4, (int)&s, param_3, "fDesiredECMStatus");
+        fn_0040d11a((tMinMaxFloat*)&field_f8, (int)&s, param_3, "fDesiredECCMStatus");
         fn_0040d372(&field_8c, (int)&s, param_3, "fECMStatus");
         fn_0040d372(&field_b0, (int)&s, param_3, "fECCMStatus");
         fn_0040d372(&field_11c, (int)&s, param_3, "fSensorEffectiveness");
@@ -319,8 +319,8 @@ unsigned tSensorGroupSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigne
         param_2 = vfunction24((int)&s, param_2, param_3);
         fn_0040eb35(&field_168, (int)&s, param_3, "fECM");
         fn_0040eb35(&field_16c, (int)&s, param_3, "fECCM");
-        fn_0040d11a(&field_d4, (int)&s, param_3, "fDesiredECMStatus");
-        fn_0040d11a(&field_f8, (int)&s, param_3, "fDesiredECCMStatus");
+        fn_0040d11a((tMinMaxFloat*)&field_d4, (int)&s, param_3, "fDesiredECMStatus");
+        fn_0040d11a((tMinMaxFloat*)&field_f8, (int)&s, param_3, "fDesiredECCMStatus");
     }
     else if ((param_2 & 0x40) > 0)
     {
@@ -331,8 +331,8 @@ unsigned tSensorGroupSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigne
         fn_0040d372(&field_b0, (int)&s, param_3, "fECCMStatus");
         fn_0040eb35(&field_180, (int)&s, param_3, "fExternalECCM");
         fn_0040eb35(&field_17c, (int)&s, param_3, "fExternalECM");
-        fn_0040d11a(&field_d4, (int)&s, param_3, "fDesiredECMStatus");
-        fn_0040d11a(&field_f8, (int)&s, param_3, "fDesiredECCMStatus");
+        fn_0040d11a((tMinMaxFloat*)&field_d4, (int)&s, param_3, "fDesiredECMStatus");
+        fn_0040d11a((tMinMaxFloat*)&field_f8, (int)&s, param_3, "fDesiredECCMStatus");
     }
     return param_2;
 }
@@ -1290,12 +1290,9 @@ void tSensorGroupSystem::vfunction39(float param_1)
 }
 
 // FUNCTION: STARFLEETOP 0x0043f2cb
-// HYPOTHESIS: the original reads the values at +0x18 of field_f8 and field_d4 as ints and
-// converts their sum with fild; field_d4 and field_f8 may hold integers (0x0043e642 passes
-// them ints), though they share tMinMaxFloat's vftable.
 float tSensorGroupSystem::vfunction70()
 {
-    return (float)(*(int*)&field_f8.m18 + *(int*)&field_d4.m18);
+    return (float)(field_f8.m18 + field_d4.m18);
 }
 
 // FUNCTION: STARFLEETOP 0x0043f2e3
@@ -1310,8 +1307,8 @@ float tSensorGroupSystem::vfunction73(float param_1, float param_2)
     tEntity* player = gObject_008e1060.mGetPlayersControledEntity();
     if ((void*)player == (void*)owner || (owner != 0 && owner->fn_0041021f()))
     {
-        fn_0043e642(*(int*)&field_d4.m18);
-        fn_0043e6ce(*(int*)&field_f8.m18);
+        fn_0043e642(field_d4.m18);
+        fn_0043e6ce(field_f8.m18);
     }
     float target = field_184 * param_1;
     if (target > field_168)

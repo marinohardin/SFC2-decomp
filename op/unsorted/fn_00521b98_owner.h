@@ -8,7 +8,15 @@
 struct fn_00521b98_payload {
 	char data0[4];
 	int field_4;
-	char data1[0x14];
+	char data1[8];
+	// HYPOTHESIS: a vector of index pairs from +0xc (its allocator byte, first, last, end).
+	struct IndexPair {
+		int field_0;
+		int field_4;
+	};
+	IndexPair* field_10;
+	IndexPair* field_14;
+	IndexPair* field_18;
 	float field_1c;
 	float field_20;
 	int field_24;

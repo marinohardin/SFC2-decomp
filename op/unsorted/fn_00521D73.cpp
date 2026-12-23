@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_0090bed4_Object.h"
+#include "unsorted/fn_00521e11_owner.h"
 
 // HYPOTHESIS: signature and calling convention of the callee are unknown.
 void fn_0051cb7d(int a, int b);
@@ -66,12 +67,6 @@ void fn_00521dd9_owner::fn_00521dd9()
 	field_8 = 0;
 }
 
-struct fn_00521e11_owner {
-	void fn_00521e11(int param_1);
-	int field_0;
-	int field_4;
-	int field_8;
-};
 
 // HYPOTHESIS: signature and calling convention of the callee are unknown.
 void __stdcall fn_0052210d(int a, int b, int c);
