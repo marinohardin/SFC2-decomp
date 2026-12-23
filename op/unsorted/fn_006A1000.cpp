@@ -17,10 +17,10 @@ unsigned char tGLPixFmt::mSetFormatPAL8()
 	field_0034 = (ePixFmtID)1;
 	field_0038 = 8;
 
-	SetComponent( field_0004, 0, 8, 0 );
-	SetComponent( field_0010, 0, 8, 0 );
-	SetComponent( field_001c, 0, 8, 0 );
-	SetComponent( field_0028, 0, 8, 0 );
+	SetComponent( field_0004[0], 0, 8, 0 );
+	SetComponent( field_0004[1], 0, 8, 0 );
+	SetComponent( field_0004[2], 0, 8, 0 );
+	SetComponent( field_0004[3], 0, 8, 0 );
 
 	return 1;
 }
@@ -31,7 +31,7 @@ static inline unsigned char IsSameFormat( const tGLPixFmt& a, const tGLPixFmt& b
 {
 	if ( a.field_0034 == b.field_0034 )
 	{
-		if ( a.field_0034 != 10 || memcmp( &a.field_0004, &b.field_0004, 4 * sizeof( tGLPixFmt::tComponent ) ) == 0 )
+		if ( a.field_0034 != 10 || memcmp( a.field_0004, b.field_0004, 4 * sizeof( tGLPixFmt::tComponent ) ) == 0 )
 			return 1;
 	}
 
@@ -49,7 +49,7 @@ unsigned char tGLPixFmt::operator==( const tGLPixFmt& other ) const
 {
 	if ( field_0034 == other.field_0034 )
 	{
-		if ( field_0034 != 10 || memcmp( &field_0004, &other.field_0004, 4 * sizeof( tComponent ) ) == 0 )
+		if ( field_0034 != 10 || memcmp( field_0004, other.field_0004, 4 * sizeof( tComponent ) ) == 0 )
 			return 1;
 	}
 

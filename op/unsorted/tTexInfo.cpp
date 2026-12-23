@@ -8,8 +8,6 @@
 #include "unsorted/tTexInfo.h"
 #include "unsorted/tClut.h"
 
-// HYPOTHESIS: the original expands ~tClut in the delete below, which unlinks the entry from
-// tClut::fMasterList. tClut.h does not declare that destructor yet, so the unlink is missing here.
 // FUNCTION: STARFLEETOP 0x006b1f60
 // FUNCTION: STARFLEETOP 0x006b1f80
 tTexInfo::~tTexInfo()
@@ -18,10 +16,27 @@ tTexInfo::~tTexInfo()
 		delete[] field_74;
 		field_74 = 0;
 	}
-	tClut* clut = field_78;
-	if (clut) {
+	if (field_78) {
+		tClut* clut = field_78;
 		if (clut->field_4404 > 0 && --clut->field_4404 <= 0)
 			delete clut;
 		field_78 = 0;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x006b2010
+unsigned char tTexInfo::mSetPaletteEntries(unsigned long start, unsigned long count, const tGLRgbQuad* entries)
+{
+	unsigned char result = tSysMemSurf::mSetPaletteEntries(start, count, entries);
+	if (result) {
+		tClut* clut = field_78;
+		if (memcmp(field_60, clut->field_4004, sizeof(clut->field_4004)) != 0) {
+			if (clut->field_4404 > 0 && --clut->field_4404 <= 0)
+				delete clut;
+			field_78 = tClut::mNew(field_60);
+			if (!field_78)
+				return 0;
+		}
+	}
+	return result;
 }

@@ -232,3 +232,85 @@ unsigned char tEdge::mStepLeftRGB()
 	field_0034 += field_001c;
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x006adde0
+long tEdge::mSetVtxs()
+{
+	long top = g_00c7c438[0][1];
+	long bottom = g_00c7c438[0][1];
+	long *highest = g_00c7c438[0];
+	g_00c7c424 = g_00c7c554 = g_00c7c438[0];
+	g_00c7c55c = g_00c7c438[2];
+
+	for ( long *v = g_00c7c438[1]; v <= g_00c7c438[2]; v += 9 )
+	{
+		if ( v[1] < top )
+		{
+			top = v[1];
+			highest = v;
+		}
+		else if ( v[1] > bottom )
+		{
+			bottom = v[1];
+			g_00c7c424 = v;
+		}
+	}
+	g_00c7c4b0 = g_00c7c564 = highest;
+
+	do
+	{
+		if ( g_00c7c4b0 == g_00c7c424 )
+			return -1;
+		g_00c7c510.mNewRight();
+	} while ( g_00c7c510.field_0000 <= 0 );
+
+	do
+	{
+		if ( g_00c7c564 == g_00c7c424 )
+			return -1;
+		g_00c7c3d0.mNewLeft();
+	} while ( g_00c7c3d0.field_0000 <= 0 );
+
+	return top;
+}
+
+// FUNCTION: STARFLEETOP 0x006adeb0
+long tEdge::mSetVtxsRGB()
+{
+	long top = g_00c7c438[0][1];
+	long bottom = g_00c7c438[0][1];
+	long *highest = g_00c7c438[0];
+	g_00c7c424 = g_00c7c554 = g_00c7c438[0];
+	g_00c7c55c = g_00c7c438[2];
+
+	for ( long *v = g_00c7c438[1]; v <= g_00c7c438[2]; v += 9 )
+	{
+		if ( v[1] < top )
+		{
+			top = v[1];
+			highest = v;
+		}
+		else if ( v[1] > bottom )
+		{
+			bottom = v[1];
+			g_00c7c424 = v;
+		}
+	}
+	g_00c7c4b0 = g_00c7c564 = highest;
+
+	do
+	{
+		if ( g_00c7c4b0 == g_00c7c424 )
+			return -1;
+		g_00c7c510.mNewRight();
+	} while ( g_00c7c510.field_0000 <= 0 );
+
+	do
+	{
+		if ( g_00c7c564 == g_00c7c424 )
+			return -1;
+		g_00c7c3d0.mNewLeftRGB();
+	} while ( g_00c7c3d0.field_0000 <= 0 );
+
+	return top;
+}

@@ -155,9 +155,9 @@ void Flat( int count, unsigned short *pixels, unsigned long color )
 // FUNCTION: STARFLEETOP 0x006b0b00
 unsigned long tGLPixFmt::operator()( unsigned long r, unsigned long g, unsigned long b, unsigned long a ) const
 {
-	unsigned long pixel = ( ( b & 0xff ) >> field_001c.field_0004 ) << field_001c.field_0008;
-	pixel |= ( ( g & 0xff ) >> field_0010.field_0004 ) << field_0010.field_0008;
-	pixel |= ( ( r & 0xff ) >> field_0004.field_0004 ) << field_0004.field_0008;
-	pixel |= ( ( a & 0xff ) >> field_0028.field_0004 ) << field_0028.field_0008;
+	unsigned long pixel = ( ( b & 0xff ) >> field_0004[2].field_0004 ) << field_0004[2].field_0008;
+	pixel |= ( ( g & 0xff ) >> field_0004[1].field_0004 ) << field_0004[1].field_0008;
+	pixel |= ( ( r & 0xff ) >> field_0004[0].field_0004 ) << field_0004[0].field_0008;
+	pixel |= ( ( a & 0xff ) >> field_0004[3].field_0004 ) << field_0004[3].field_0008;
 	return pixel;
 }

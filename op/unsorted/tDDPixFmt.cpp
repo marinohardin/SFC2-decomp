@@ -8,10 +8,10 @@ unsigned char tDDPixFmt::mSetFormat(const DDPIXELFORMAT& format)
     {
         field_0034 = (ePixFmtID)1;
         field_0038 = 8;
-        field_0004.mSetMask(0);
-        field_0010.mSetMask(0);
-        field_001c.mSetMask(0);
-        field_0028.mSetMask(0);
+        field_0004[0].mSetMask(0);
+        field_0004[1].mSetMask(0);
+        field_0004[2].mSetMask(0);
+        field_0004[3].mSetMask(0);
         return 1;
     }
     if ( format.dwFlags & DDPF_RGB )
@@ -25,17 +25,17 @@ unsigned char tDDPixFmt::mSetFormat(const DDPIXELFORMAT& format)
         if ( field_0034 != (ePixFmtID)0 )
         {
             field_0038 = bpp;
-            field_0004.mSetMask(rMask);
-            field_0010.mSetMask(gMask);
-            field_001c.mSetMask(bMask);
-            field_0028.mSetMask(aMask);
+            field_0004[0].mSetMask(rMask);
+            field_0004[1].mSetMask(gMask);
+            field_0004[2].mSetMask(bMask);
+            field_0004[3].mSetMask(aMask);
             return 1;
         }
     }
     field_0038 = 0;
-    field_0004.mSetMask(0);
-    field_0010.mSetMask(0);
-    field_001c.mSetMask(0);
-    field_0028.mSetMask(0);
+    field_0004[0].mSetMask(0);
+    field_0004[1].mSetMask(0);
+    field_0004[2].mSetMask(0);
+    field_0004[3].mSetMask(0);
     return 0;
 }

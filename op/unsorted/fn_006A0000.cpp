@@ -261,6 +261,33 @@ static inline tGLPixFmt::ePixFmtID DeterminePixFmtID( unsigned long param_1, uns
 	return (tGLPixFmt::ePixFmtID)10;
 }
 
+// FUNCTION: STARFLEETOP 0x006a0ee0
+tGLPixFmt::tGLPixFmt( ePixFmtID id )
+{
+	for ( int i = 0; i < 8; i++ )
+	{
+		const tPixFmtEntry& entry = g_00884758[i];
+		if ( entry.id == id )
+		{
+			mSetFormatRGB( entry.bpp, entry.r, entry.g, entry.b, entry.a );
+			return;
+		}
+	}
+	if ( id == 1 )
+	{
+		field_0034 = (ePixFmtID)1;
+		field_0038 = 8;
+		field_0004[0].mSetMask( 0 );
+		field_0004[1].mSetMask( 0 );
+		field_0004[2].mSetMask( 0 );
+		field_0004[3].mSetMask( 0 );
+	}
+	else
+	{
+		mSetFormatRGB( 0, 0, 0, 0, 0 );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006a0f90
 unsigned char tGLPixFmt::mSetFormatRGB( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 )
 {
@@ -268,17 +295,17 @@ unsigned char tGLPixFmt::mSetFormatRGB( unsigned long param_1, unsigned long par
 	if ( field_0034 != 0 )
 	{
 		field_0038 = param_1;
-		field_0004.mSetMask( param_2 );
-		field_0010.mSetMask( param_3 );
-		field_001c.mSetMask( param_4 );
-		field_0028.mSetMask( param_5 );
+		field_0004[0].mSetMask( param_2 );
+		field_0004[1].mSetMask( param_3 );
+		field_0004[2].mSetMask( param_4 );
+		field_0004[3].mSetMask( param_5 );
 		return 1;
 	}
 
 	field_0038 = 0;
-	field_0004.mSetMask( 0 );
-	field_0010.mSetMask( 0 );
-	field_001c.mSetMask( 0 );
-	field_0028.mSetMask( 0 );
+	field_0004[0].mSetMask( 0 );
+	field_0004[1].mSetMask( 0 );
+	field_0004[2].mSetMask( 0 );
+	field_0004[3].mSetMask( 0 );
 	return 0;
 }

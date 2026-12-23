@@ -64,6 +64,20 @@ bool tSWView3D::vfunction98(int a, int b, int c, bool d)
 // 1.5 * 2^23: adding it rounds a float and leaves the integer in the low mantissa bits.
 static const float kFloatToInt = 12582912.0f;    // 0x007b9710
 
+// FUNCTION: STARFLEETOP 0x006b1c30
+tClut *tClut::mNew( const tGLRgbQuad *param_1 )
+{
+	tClut *clut = fMasterList;
+	while ( clut && memcmp( param_1, clut->field_4004, sizeof( clut->field_4004 ) ) != 0 )
+		clut = clut->field_0000;
+	if ( clut )
+	{
+		clut->field_4404++;
+		return clut;
+	}
+	return new tClut( param_1 );
+}
+
 // FUNCTION: STARFLEETOP 0x006b1d00
 void tClut::mBuildRamps()
 {
@@ -84,10 +98,10 @@ void tClut::mBuildRamps()
 			// HYPOTHESIS: the original calls fPixFmt( red, green, blue, 0xff ). The operator's body as it is
 			// at 0x006b0b00 loads blue first when it is expanded here, so it is written out.
 			field_0004[j][i] = (unsigned short)(
-				( ( ( fb.l & 0xff ) >> fPixFmt.field_001c.field_0004 ) << fPixFmt.field_001c.field_0008 ) |
-				( ( ( fg.l & 0xff ) >> fPixFmt.field_0010.field_0004 ) << fPixFmt.field_0010.field_0008 ) |
-				( ( ( fr.l & 0xff ) >> fPixFmt.field_0004.field_0004 ) << fPixFmt.field_0004.field_0008 ) |
-				( ( 0xffUL >> fPixFmt.field_0028.field_0004 ) << fPixFmt.field_0028.field_0008 ) );
+				( ( ( fb.l & 0xff ) >> fPixFmt.field_0004[2].field_0004 ) << fPixFmt.field_0004[2].field_0008 ) |
+				( ( ( fg.l & 0xff ) >> fPixFmt.field_0004[1].field_0004 ) << fPixFmt.field_0004[1].field_0008 ) |
+				( ( ( fr.l & 0xff ) >> fPixFmt.field_0004[0].field_0004 ) << fPixFmt.field_0004[0].field_0008 ) |
+				( ( 0xffUL >> fPixFmt.field_0004[3].field_0004 ) << fPixFmt.field_0004[3].field_0008 ) );
 			r -= kRStep;
 			if (r < 0.0f)
 				r = 0.0f;
@@ -98,5 +112,16 @@ void tClut::mBuildRamps()
 			if (b < 0.0f)
 				b = 0.0f;
 		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006b1ee0
+void tClut::mSetPixelFormat( const tGLPixFmt &param_1 )
+{
+	if ( fPixFmt != param_1 )
+	{
+		fPixFmt = param_1;
+		for ( tClut *clut = fMasterList; clut; clut = clut->field_0000 )
+			clut->mBuildRamps();
 	}
 }

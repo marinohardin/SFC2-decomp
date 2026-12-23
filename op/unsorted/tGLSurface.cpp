@@ -33,10 +33,10 @@ unsigned long tGLSurface::mRGBToNative(const tGLRgbQuad& rgba)
     }
     else if (format.field_0034 >= 2 && format.field_0034 <= 10)
     {
-        return ((rgba.field_0x02 >> format.field_0004.field_0004) << format.field_0004.field_0008) |
-            ((rgba.field_0x01 >> format.field_0010.field_0004) << format.field_0010.field_0008) |
-            ((rgba.field_0x00 >> format.field_001c.field_0004) << format.field_001c.field_0008) |
-            ((rgba.field_0x03 >> format.field_0028.field_0004) << format.field_0028.field_0008);
+        return ((rgba.field_0x02 >> format.field_0004[0].field_0004) << format.field_0004[0].field_0008) |
+            ((rgba.field_0x01 >> format.field_0004[1].field_0004) << format.field_0004[1].field_0008) |
+            ((rgba.field_0x00 >> format.field_0004[2].field_0004) << format.field_0004[2].field_0008) |
+            ((rgba.field_0x03 >> format.field_0004[3].field_0004) << format.field_0004[3].field_0008);
     }
     return 0;
 }

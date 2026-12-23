@@ -24,6 +24,8 @@ public:
 	class tComponent
 	{
 	public:
+		tComponent() { field_0000 = field_0004 = field_0008 = 0; }
+
 		void mSetMask( unsigned long mask );
 
 		// HYPOTHESIS: the mask mSetMask stores
@@ -42,19 +44,15 @@ public:
 	unsigned char operator==( const tGLPixFmt& other ) const;
 	static ePixFmtID mDeterminePixFmtID( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 );
 	// 0x006b0b00 (the SDK library) and the game's copy 0x004b65af take the colour as four
-	// values or as a tGLRgbQuad: red is its byte 2 and goes through field_0004, green (byte 1)
-	// through field_0010, blue (byte 0) through field_001c, the fourth byte through field_0028.
+	// values or as a tGLRgbQuad: red is its byte 2 and goes through field_0004[0], green (byte 1)
+	// through [1], blue (byte 0) through [2], the fourth byte through [3].
 	unsigned long operator()( unsigned long r, unsigned long g, unsigned long b, unsigned long a ) const;
 	unsigned long operator()( const tGLRgbQuad& color ) const;
 
-	// HYPOTHESIS: red, green, blue and the fourth byte, in that order (operator() above).
-	// HYPOTHESIS: one array of four in the original, whose element has a constructor that clears
-	// it: the constructor (0x006a0ee0) and the assignments inlined at 0x006b11a0 and 0x006b1ee0
-	// go through the components in a loop of four, which separate members do not give.
-	tComponent field_0004;
-	tComponent field_0010;
-	tComponent field_001c;
-	tComponent field_0028;
+	// HYPOTHESIS: red, green, blue and the fourth byte, in that order (operator() above). An array:
+	// the constructor (0x006a0ee0) and the assignments expanded at 0x006b11a0 and 0x006b1ee0 go
+	// through the four in a loop.
+	tComponent field_0004[4];
 	// The id (the constructor stores 1 for the palette format)
 	ePixFmtID field_0034;
 	// HYPOTHESIS: the bits per pixel (8 for the palette format)
@@ -75,10 +73,10 @@ inline tGLPixFmt::~tGLPixFmt()
 // function's expansion orders the terms differently from the member's.
 inline unsigned long PackColor( const tGLPixFmt *format, unsigned long r, unsigned long g, unsigned long b, unsigned long a )
 {
-	unsigned long pixel = ( ( r & 0xff ) >> format->field_0004.field_0004 ) << format->field_0004.field_0008;
-	pixel |= ( ( g & 0xff ) >> format->field_0010.field_0004 ) << format->field_0010.field_0008;
-	pixel |= ( ( b & 0xff ) >> format->field_001c.field_0004 ) << format->field_001c.field_0008;
-	pixel |= ( ( a & 0xff ) >> format->field_0028.field_0004 ) << format->field_0028.field_0008;
+	unsigned long pixel = ( ( r & 0xff ) >> format->field_0004[0].field_0004 ) << format->field_0004[0].field_0008;
+	pixel |= ( ( g & 0xff ) >> format->field_0004[1].field_0004 ) << format->field_0004[1].field_0008;
+	pixel |= ( ( b & 0xff ) >> format->field_0004[2].field_0004 ) << format->field_0004[2].field_0008;
+	pixel |= ( ( a & 0xff ) >> format->field_0004[3].field_0004 ) << format->field_0004[3].field_0008;
 	return pixel;
 }
 
