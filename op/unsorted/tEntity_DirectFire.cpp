@@ -6,6 +6,9 @@
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/fn_0069B000.h"
 #include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/fn_0041d396_owner.h"
+#include "unsorted/tFx_Base.h"
+#include "Tiger/tcrandsequence.h"
 
 void fn_0040ed22(tSFCStream &s, unsigned char mode);
 void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
@@ -80,6 +83,7 @@ tPoint3 fn_0041cc0a(tShipSystems *aSystems, tEntity *aTarget, int param_3)
 
 extern double g_0090bef0;
 extern tEntityMgr g_008e1060;
+extern tCRandomSequence g_0090be68;
 
 int fn_00454339(unsigned int);
 // HYPOTHESIS: returns the point changed by the amount; 0x0041cd78 passes 0.5.
@@ -129,6 +133,85 @@ void tEntity_DirectFire::fn_0041cd78()
 			*(tPoint3 *)field_0x1f8 = fn_0041cc0a((tShipSystems *)systems, shooter, field_0x258);
 			*(tPoint3 *)field_0x1f8 = fn_0041cbb6(*(tPoint3 *)field_0x1f8, 0.5f);
 		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0041cf1d
+void tEntity_DirectFire::vfunction3()
+{
+	// MATCH-ONLY: the casts of +0x1c8, +0x1cc and +0x1f8; tEntity_Weapon.h does not yet declare the
+	// damage and the points there. The ints at +0x1f0 and +0x1f4 are the shot's effects.
+	tPhysicalEntity *shooter = (tPhysicalEntity *)g_008e1060.fn_0042496f(field_0x1c4);
+	tPhysicalEntity *target = (tPhysicalEntity *)g_008e1060.fn_004249d3(fTargetID);
+	if (!shooter || (!target && !field_0x256))
+	{
+		vfunction5();
+		return;
+	}
+	if (!field_0x256)
+		fn_0041cd78();
+	// HYPOTHESIS: the types of the three locals; the original keeps the elapsed time on the FPU
+	// stack until after the division, which none of the float and double mixes tried gives.
+	float elapsed = g_0090bef0 - field_0x1e0;
+	float duration = field_0x1e8;
+	float fraction = elapsed / duration;
+	if (fraction >= 1.0f)
+	{
+		vfunction5();
+		return;
+	}
+	if (!field_0x248 && *(float *)&field_0x1c8[0x0] > 0.0f && fraction >= 0.165)
+	{
+		field_0x248 = true;
+		if (!field_0x249)
+		{
+			tEntity *ship = g_008e1060.fn_004249c0(target);
+			if (ship)
+				fn_0041cd31(ship, *(tPoint3 *)&field_0x1f8[0x0], *(float *)&field_0x1c8[0x0], field_0x258);
+		}
+		if (g_008e1060.fn_004235fa(shooter->fID))
+		{
+			unsigned seed = (g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet() & 0x7fffffff;
+			if (target)
+				target->vfunction27(field_0x1c4, field_0x258, *(float *)&field_0x1c8[0x0], seed, field_0x1d8);
+		}
+	}
+	if (field_0x1f0)
+	{
+		tPoint3 from;
+		shooter->vfunction28(true)->mTransform(from, *(tPoint3 *)&field_0x1c8[0x4]);
+		tPoint3 to(0.0f, 0.0f, 0.0f);
+		if (target)
+		{
+			// HYPOTHESIS: 0x0041d396 is a member of this class or its base; its unit declares
+			// it on a class of its own.
+			if (((fn_0041d396_owner *)this)->fn_0041d396())
+				to = target->vfunction29(tPoint3(0.0f, 0.0f, 0.0f), false);
+			else
+				target->vfunction28(true)->mTransform(to, *(tPoint3 *)&field_0x1f8[0x0]);
+			((tFx_Base *)field_0x1f0)->vfunction12(from, to, fraction);
+			field_0x24a = to;
+			field_0x260 = g_0090bef0;
+		}
+		else
+		{
+			// The target is gone: the end of the beam moves on from where it last was.
+			tPoint3 point = field_0x24a;
+			point = point - from;
+			float scale = (g_0090bef0 - field_0x260) * 60.0 + 1.0;
+			point = point * scale;
+			point = point + from;
+			((tFx_Base *)field_0x1f0)->vfunction12(from, point, fraction);
+		}
+		((tFx_Base *)field_0x1f0)->vfunction13();
+	}
+	if (field_0x1f4)
+	{
+		float value = (g_0090bef0 - field_0x1e0) / field_0x1e8;
+		tPoint3 from;
+		shooter->vfunction28(true)->mTransform(from, *(tPoint3 *)&field_0x1c8[0x4]);
+		((tFx_Base *)field_0x1f4)->vfunction12(from, from, value);
+		((tFx_Base *)field_0x1f4)->vfunction13();
 	}
 }
 

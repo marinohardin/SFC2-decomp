@@ -57,6 +57,8 @@ class tEntity_DirectFire : public tEntity_Weapon
 public:
 	tEntity_DirectFire();
 
+	// Overrides tEntity's slot 3 (0x0041cf1d).
+	virtual void vfunction3();
 	// Overrides tEntity_Weapon's slot 11 (0x0041cb67).
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 	// Overrides tEntity's slot 18; 0x0041cae2 returns 9.
@@ -71,17 +73,24 @@ public:
 	// class for it; it writes this class's members up to +0x258.
 	void fn_0041cd78();
 
+	// HYPOTHESIS: starts the explosion trait on the ship hit; 0x0041cf1d calls it on this with the
+	// ship, the point at +0x1f8, the damage and the angle at +0x258.
+	void fn_0041cd31(tEntity *aShip, const tPoint3 &aPoint, int aDamage, tAngle aAngle);
+
 	// Streamed as "fHitShip" by 0x0041cb67.
 	unsigned char field_0x248;
 	// HYPOTHESIS: a flag; 0x0041cd78 sets it when the shield facing the shot is up.
 	bool field_0x249;
-	char field_0x24a[0x256 - 0x24a];
+	// The point of the target the effect was last drawn to (0x0041cf1d).
+	tPoint3 field_0x24a;
 	// HYPOTHESIS: a flag 0x0041cd78 sets first.
 	bool field_0x256;
 	char field_0x257;
 	// HYPOTHESIS: the angle from the target to the firing entity (0x0041cd78).
 	tAngle field_0x258;
-	char field_0x25a[0x268 - 0x25a];
+	char field_0x25a[0x260 - 0x25a];
+	// The clock when 0x0041cf1d stored the point at +0x24a.
+	double field_0x260;
 };
 
 typedef char tEntity_DirectFire_size_is_0x268[ sizeof( tEntity_DirectFire ) == 0x268 ? 1 : -1 ];
