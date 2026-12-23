@@ -4490,7 +4490,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004944a5	function	fn_004944a5	tMultiHellborePanel				vtable
 0x004945e4	function	fn_004945e4	tMultiPhaserPanel	?vfunction8@tMultiPhaserPanel@@UAEXXZ	claim		vtable
 0x0049467d	function	fn_0049467d	tMultiPhaserPanel				vtable
-0x004946be	function	fn_004946be	tMultiPhaserPanel				vtable
+0x004946be	function	fn_004946be	tMultiPhaserPanel	?vfunction5@tMultiPhaserPanel@@UAEXPAH@Z	claim		vtable
 0x0049478c	function	fn_0049478c	tMultiPhaserXPanel				vtable
 0x00494826	function	fn_00494826	tMultiPhaserXPanel				vtable
 0x00494858	function	fn_00494858	tMultiPhaserXPanel				vtable

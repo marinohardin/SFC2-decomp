@@ -12,6 +12,7 @@ extern const char *g_0084d15c;
 class tMultiPhaserPanel : public tMultiplePanel
 {
 public:
+	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction8();							// slot 7
 };
 
@@ -31,4 +32,35 @@ void tMultiPhaserPanel::vfunction8()
 	}
 	fn_004d3564( "A6_PHASER", "PhaserRadio", mode );
 	static tObject_0040ce21 marker( "A6 multi phaser" );
+}
+
+// FUNCTION: STARFLEETOP 0x004946be
+void tMultiPhaserPanel::vfunction5( int *p )
+{
+	if ( *p == 0x100a6 )
+	{
+		tBaseWeapon *pWeapon = 0;
+		// The radio's values start at 1.
+		int mode = fn_004d3551( (long)"A6_PHASER", (long)"PhaserRadio" ) - 1;
+		switch ( mode )
+		{
+		case 0:
+			while ( ( pWeapon = vfunction9( (int)pWeapon ) ) != 0 )
+				pWeapon->vfunction63();
+			{
+				static tObject_0040ce21 offline( "A6 multi phaser offline" );
+			}
+			break;
+		case 1:
+			while ( ( pWeapon = vfunction9( (int)pWeapon ) ) != 0 )
+			{
+				pWeapon->vfunction62();
+				vfunction2( 1 );
+			}
+			{
+				static tObject_0040ce21 online( "A6 multi phaser online" );
+			}
+			break;
+		}
+	}
 }
