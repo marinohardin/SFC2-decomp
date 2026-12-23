@@ -1,6 +1,8 @@
 #include "unsorted/tFusionCannon.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/fn_0090bed8_type.h"
+#include "unsorted/tAICaptain.h"
 
 // FUNCTION: STARFLEETOP 0x004de303
 unsigned tFusionCannon::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
@@ -331,6 +333,137 @@ float tFusionCannon::vfunction143(char param_1, unsigned char param_2)
 		break;
 	}
 	return result;
+}
+
+extern char g_0090b750;
+
+// FUNCTION: STARFLEETOP 0x004de9a3
+float tFusionCannon::vfunction74(float param_1, float param_2)
+{
+	if (field_45)
+	{
+		// HYPOTHESIS: 0x00518603 is tAIECMOfficer's slot, called directly with ecx = 0x0090bed8,
+		// the global taken as the officer's tExtraEnergyRequest part.
+		float avail = ((tAIECMOfficer *)((char *)&g_0090bed8 - 0x14))->tAIECMOfficer::vfunction3_for_tExtraEnergyRequest() * param_1 * param_2;
+		if (vfunction106() > 0)
+		{
+			field_d8 = ((tAIECMOfficer *)((char *)&g_0090bed8 - 0x14))->tAIECMOfficer::vfunction3_for_tExtraEnergyRequest() * param_2 * fMainWeaponPowerRequest;
+			float thresh = g_0090b750 ? field_d8 : 0.0f;
+			int banks = vfunction106();
+			float m;
+			if (avail > field_d8)
+				m = field_d8;
+			else
+				m = avail;
+			if (field_3c < field_38 && avail >= thresh && field_470[0] <= 0.0f)
+			{
+				float *p = &field_3c;
+				*p = m + *p;
+				avail = avail - m;
+				param_1 = param_1 - fMainWeaponPowerRequest;
+				fn_004d82e3(&param_1);
+				fn_004d82cd(p);
+			}
+			else if (field_3c < field_38 && avail < thresh && field_3c != 0.0f)
+			{
+				field_3c -= field_d8 * 0.5f;
+			}
+			if (banks > 1 && avail >= thresh && fSecondCharge < field_38 && field_470[1] <= 0.0f)
+			{
+				if (avail > field_d8)
+					m = field_d8;
+				else
+					m = avail;
+				float *p = &fSecondCharge;
+				*p = m + *p;
+				avail = avail - m;
+				param_1 = param_1 - fMainWeaponPowerRequest;
+				fn_004d82e3(&param_1);
+				fn_004d82cd(p);
+			}
+			else if (fSecondCharge < field_38 && banks > 1 && avail < thresh && fSecondCharge != 0.0f)
+			{
+				fSecondCharge -= field_d8 * 0.5f;
+			}
+			if (banks > 2 && avail >= thresh && fThirdCharge < field_38 && field_470[2] <= 0.0f)
+			{
+				if (avail > field_d8)
+					m = field_d8;
+				else
+					m = avail;
+				float *p = &fThirdCharge;
+				*p = m + *p;
+				avail = avail - m;
+				param_1 = param_1 - fMainWeaponPowerRequest;
+				fn_004d82e3(&param_1);
+				fn_004d82cd(p);
+			}
+			else if (fThirdCharge < field_38 && banks > 2 && avail < thresh && fThirdCharge != 0.0f)
+			{
+				fThirdCharge -= field_d8 * 0.5f;
+			}
+			if (banks > 3 && avail >= thresh && fFourthCharge < field_38 && field_470[3] <= 0.0f)
+			{
+				if (avail > field_d8)
+					m = field_d8;
+				else
+					m = avail;
+				float *p = &fFourthCharge;
+				*p = m + *p;
+				avail = avail - m;
+				param_1 = param_1 - fMainWeaponPowerRequest;
+				fn_004d82e3(&param_1);
+				fn_004d82cd(p);
+			}
+			else if (fFourthCharge < field_38 && banks > 3 && avail < thresh && fFourthCharge != 0.0f)
+			{
+				fFourthCharge -= field_d8 * 0.5f;
+			}
+			if (banks < 4)
+				fFourthCharge = 0.0f;
+			if (banks < 3)
+				fThirdCharge = 0.0f;
+			if (banks < 2)
+				fSecondCharge = 0.0f;
+			if (banks < 1)
+				field_3c = 0.0f;
+			if (fFourthCharge == field_38)
+			{
+				if ((char)fHolding != 4)
+					vfunction124(4);
+			}
+			else if (fThirdCharge == field_38)
+			{
+				if ((char)fHolding != 3)
+					vfunction124(3);
+			}
+			else if (fSecondCharge == field_38)
+			{
+				if ((char)fHolding != 2)
+					vfunction124(2);
+			}
+			else if (field_3c == field_38)
+			{
+				if ((char)fHolding != 1)
+					vfunction124(1);
+			}
+			else
+			{
+				if ((char)fHolding != 0)
+				{
+					vfunction124(0);
+					// MATCH-ONLY: the return places the call the five branches share here, as in
+					// tBaseWeapon's slot 74.
+					return param_1;
+				}
+			}
+		}
+		else
+		{
+			field_d8 = 0.0f;
+		}
+	}
+	return param_1;
 }
 
 // FUNCTION: STARFLEETOP 0x004deeca
