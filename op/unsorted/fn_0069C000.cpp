@@ -16,6 +16,32 @@ void tMatrix::mIdentity(void)
 	fIdentity = kTrue;
 }
 
+// FUNCTION: STARFLEETOP 0x0069c290
+void tMatrix::mRotX(const tAngle angle)
+{
+	const float c = Cosine(angle);
+	const float s = Sine(angle);
+
+	if (fIdentity)
+	{
+		fM[1][1] = fM[2][2] = c;
+		fM[1][2] = -s;
+		fM[2][1] = s;
+	}
+	else
+	{
+		float t;
+		t = fM[0][1];	fM[0][1] = t * c + s * fM[0][2];	fM[0][2] = c * fM[0][2] - t * s;
+		t = fM[1][1];	fM[1][1] = t * c + s * fM[1][2];	fM[1][2] = c * fM[1][2] - t * s;
+		t = fM[2][1];	fM[2][1] = t * c + s * fM[2][2];	fM[2][2] = c * fM[2][2] - t * s;
+		if (!f3x4)
+		{
+			t = fM[3][1];	fM[3][1] = t * c + s * fM[3][2];	fM[3][2] = c * fM[3][2] - t * s;
+		}
+	}
+	fIdentity = kFalse;
+}
+
 // FUNCTION: STARFLEETOP 0x0069c920
 void tMatrix::mForceTranslate(const float x, const float y, const float z)
 {
