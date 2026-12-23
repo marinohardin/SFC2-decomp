@@ -24,6 +24,34 @@ twDisplayMgr::~twDisplayMgr()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x006b90b0
+unsigned char twDisplayMgr::mInit()
+{
+	if (field_0x8 > 0)
+		return 1;
+
+	DEVMODE mode;
+
+	field_0x8 = 0;
+	while (EnumDisplaySettings(NULL, field_0x8, &mode))
+		field_0x8++;
+
+	if (field_0x8 <= 0)
+		return 0;
+
+	field_0xc = new DEVMODE[field_0x8];
+	if (!field_0xc)
+		return 0;
+
+	for (unsigned int i = 0; i < field_0x8; i++) {
+		if (!EnumDisplaySettings(NULL, i, &field_0xc[i])) {
+			field_0x8 = i;
+			break;
+		}
+	}
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x006b9170
 void twDisplayMgr::mDone()
 {

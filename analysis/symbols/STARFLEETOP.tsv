@@ -18989,7 +18989,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b9000	function	twDisplayMgr::twDisplayMgr	twDisplayMgr				rtti
 0x006b9020	function	twDisplayMgr::scalar_deleting_destructor	twDisplayMgr	??_GtwDisplayMgr@@UAEPAXI@Z	claim		sdk
 0x006b9040	function	twDisplayMgr::~twDisplayMgr	twDisplayMgr	??1twDisplayMgr@@UAE@XZ	claim		sdk
-0x006b90b0	function	twDisplayMgr::mInit	twDisplayMgr	?mInit@twDisplayMgr@@UAEEXZ	add		sdk
+0x006b90b0	function	twDisplayMgr::mInit	twDisplayMgr	?mInit@twDisplayMgr@@UAEEXZ	claim		sdk
 0x006b9170	function	twDisplayMgr::mDone	twDisplayMgr	?mDone@twDisplayMgr@@UAEXXZ	claim		sdk
 0x006b91b0	function	twDisplayMgr::mSetDispMode	twDisplayMgr	?mSetDispMode@twDisplayMgr@@UAEEHHH@Z	add		sdk
 0x006b9210	function	twDisplayMgr::mEnumDispModes	twDisplayMgr	?mEnumDispModes@twDisplayMgr@@UAEEP6AEHHHPAX@Z0@Z	add		sdk
