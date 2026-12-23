@@ -6,6 +6,7 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tShuttleBaySystem.h"
 #include "unsorted/tFlashShuttle.h"
+#include "unsorted/tSFCRadio.h"
 
 class fn_004bf152_owner;
 
@@ -13,6 +14,7 @@ extern tEntityMgr g_008e1060;
 
 void fn_004d3306( long arg1 );
 long fn_004d3551( long arg1, long arg2 );
+void fn_004d3564( const char *arg1, const char *arg2, int arg3 );
 
 // HYPOTHESIS: the type, as fn_004D3143.cpp declares it.
 extern fn_004bf152_owner *g_0092df0c;
@@ -21,11 +23,14 @@ class tShuttlePanel : public tArea6Panel
 {
 public:
 	virtual ~tShuttlePanel();							// slot 0, 0x00492d04
+	virtual void vfunction5( int *p );					// slot 4, 0x00492e55
 	virtual void vfunction6();							// slot 5, 0x00492d61
 	// HYPOTHESIS: refreshes the panel before slot 5 moves the highlight.
 	void fn_00492858();
 
-	char pad0c[0x38 - 0x0c];
+	char pad0c[0x14 - 0x0c];
+	tSFCRadio *field_14;			// HYPOTHESIS: the panel's buttons, as tTransporterPanel's
+	char pad18[0x38 - 0x18];
 	tFlashShuttle *field_38[8];		// the shuttle buttons
 	char pad58[0x98 - 0x58];
 	int field_98[8];				// HYPOTHESIS: the kind of each entry; 5 and up is another group
@@ -102,5 +107,44 @@ found:
 			else
 				((tFlasher *)((char *)&field_38[i]->tFlasher::field_8 - 8))->vfunction2( false );
 		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00492e55
+void tShuttlePanel::vfunction5( int *p )
+{
+	tShuttleBaySystem *bay = (tShuttleBaySystem *)field_04;
+	tEntity *player = g_008e1060.mGetPlayersControledEntity();
+	switch( *p )
+	{
+	case 0x100ca:
+		{
+			int n = fn_004d3551( (long)"A6_SHUTTLE", (long)"mShuttleSlots" );
+			if( n > 8 )
+			{
+				n -= 9;
+				int slot = field_b8[n];
+				int command = fn_004d3551( (long)"A6_SHUTTLE", (long)"ShuttleCommands" ) - 1;
+				if( field_98[n] >= 5 )
+					bay->vfunction120( slot, command );
+				else
+					bay->vfunction121( slot, command );
+			}
+			else
+			{
+				int command = fn_004d3551( (long)"A6_SHUTTLE", (long)"ShuttleCommands" ) - 1;
+				if( player->vfunction12() == -1 && command != 2 )
+				{
+					command = 2;
+					fn_004d3564( "A6_SHUTTLE", "ShuttleCommands", 2 );
+				}
+				bay->field_4cc = command;
+			}
+		}
+		break;
+	case 0x100c9:
+		bay->fn_00450021();
+		field_14->fn_004bf1d1();
+		break;
 	}
 }

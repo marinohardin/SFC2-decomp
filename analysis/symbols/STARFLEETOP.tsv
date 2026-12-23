@@ -2817,7 +2817,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044fd2b	function	fn_0044fd2b		?fn_0044fd2b@tShuttleBaySystem@@QAEXHH@Z	add		none
 0x0044ff32	function	fn_0044ff32		?fn_0044ff32@tShuttleBaySystem@@QAEXXZ	callers		none
 0x0044fff4	function	fn_0044fff4					none
-0x00450021	function	fn_00450021					none
+0x00450021	function	fn_00450021		?fn_00450021@tShuttleBaySystem@@QAE_NXZ	add		none
 0x0045013d	function	fn_0045013d					none
 0x0045022a	function	fn_0045022a		?fn_0045022a@tShuttleBaySystem@@QAE_NXZ	add		none
 0x00450346	function	fn_00450346		?fn_00450346@tShuttleBaySystem@@QAE_NXZ	add		none
@@ -4453,7 +4453,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00492858	function	fn_00492858		?fn_00492858@tShuttlePanel@@QAEXXZ	add		none
 0x00492d04	function	tShuttlePanel::~tShuttlePanel	tShuttlePanel	??1tShuttlePanel@@UAE@XZ	claim		claim
 0x00492d61	function	fn_00492d61	tShuttlePanel	?vfunction6@tShuttlePanel@@UAEXXZ	claim		vtable
-0x00492e55	function	fn_00492e55	tShuttlePanel				vtable
+0x00492e55	function	fn_00492e55	tShuttlePanel	?vfunction5@tShuttlePanel@@UAEXPAH@Z	claim		vtable
 0x00492f2f	function	tTractorPanel::tTractorPanel	tTractorPanel	??0tTractorPanel@@QAE@PAVtTractorSystem@@@Z	claim		claim
 0x0049300d	function	fn_0049300d	tTractorPanel	?vfunction6@tTractorPanel@@UAEXXZ	claim		none
 0x0049302f	function	fn_0049302f	tTractorPanel				vtable
