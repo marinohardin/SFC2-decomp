@@ -10622,7 +10622,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055d609	function	fn_0055d609					none
 0x0055d636	function	tChatChannel::~tChatChannel	tChatChannel	??1tChatChannel@@UAE@XZ	callers		rtti
 0x0055d656	function	fn_0055d656					none
-0x0055d699	function	tChatChannel::tChatChannel	tChatChannel				rtti
+0x0055d699	function	tChatChannel::tChatChannel	tChatChannel	??0tChatChannel@@QAE@ABV0@@Z	claim		rtti
 0x0055d72a	function	tChatChannel::scalar_deleting_destructor	tChatChannel				rtti
 0x0055d746	function	fn_0055d746					none
 0x0055d806	function	fn_0055d806		?fn_0055d806@fn_0055d806_owner@@QAEHH@Z	claim		none
