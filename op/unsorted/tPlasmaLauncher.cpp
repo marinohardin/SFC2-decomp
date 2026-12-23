@@ -236,6 +236,12 @@ void tPlasmaLauncher::vfunction125(int aValue)
     vfunction126(local_8);
 }
 
+// FUNCTION: STARFLEETOP 0x004e82bf
+bool tPlasmaLauncher::vfunction134()
+{
+    return field_38 <= field_3c && vfunction106() > 0 && vfunction64();
+}
+
 // FUNCTION: STARFLEETOP 0x004e83ab
 float tPlasmaLauncher::vfunction114(unsigned char param_1, int param_2, int param_3)
 {
