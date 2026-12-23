@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00693400.cpp
-// Functions: 0x00693400 to 0x00693490, 2 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+//	fn_00693400.cpp: functions from 0x00693400 to 0x00693490 (original file unknown).
+#include "unsorted/tEvtMgr.h"
+
+// MATCH-ONLY: never called; it makes the compiler emit tEvtMgr's vftable and with it the
+// deleting destructor, 0x00693490, whose claim is in tEvtMgr.h.
+void fn_00693490_emit()
+{
+	tEvtMgr manager;
+}
