@@ -697,6 +697,13 @@ tString::iterator::iterator(const iterator &i)
 	fString = i.fString;
 }
 
+// MATCH-ONLY: the inline twin of iterator(const iterator &) (0x00625380); see the header.
+inline tString::iterator::iterator(const iterator &i, fn_eInlineTwin)
+{
+	fIndex = i.fIndex;
+	fString = i.fString;
+}
+
 // FUNCTION: STARFLEETOP 0x006253a0
 tString::iterator::iterator(int32 index, tString *s)
 {
@@ -713,13 +720,12 @@ tString::iterator tString::iterator::operator+(int32 n)
 {
 	if (!fString)
 		throw "Access to uninitialized iterator";
-	iterator temp;
-	temp.fIndex = fIndex + n;
-	temp.fString = fString;
-	if (temp.fIndex < 0 || temp.fIndex > fString->fInstanceControl.fDataCount)
+	// MATCH-ONLY: the original (/Ob2) inlines fString->mStrLen() and iterator(const iterator &) here.
+	if (fIndex + n < 0 || fIndex + n > fString->fInstanceControl.fDataCount)
 		throw "Access past bounds of tString";
-	// HYPOTHESIS: the original (/Ob2) inlines iterator(const iterator &) into this return.
-	return temp;
+	iterator temp(*this, fn_kInlineTwin);
+	temp.fIndex += n;
+	return iterator(temp, fn_kInlineTwin);
 }
 
 // FUNCTION: STARFLEETOP 0x00625490

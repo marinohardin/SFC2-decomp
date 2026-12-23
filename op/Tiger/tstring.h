@@ -161,6 +161,8 @@ class tString
 				iterator();
 				iterator(int32 index, tString *s);
 				iterator(const iterator &i);
+				// MATCH-ONLY: the inline twin of iterator(const iterator &) (0x00625380), which operator+ inlines.
+				iterator(const iterator &i, fn_eInlineTwin);
 
 				iBasicStringElement&	operator*();
 				iterator				operator+(int32 n);
