@@ -29,6 +29,7 @@ public:
 	bool fn_00455de9();
 	// HYPOTHESIS: a member of this class too; the symbol table gives none.
 	int fn_00455e46();
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 	// HYPOTHESIS: vftable slot 75, declared as in tCloakSystem and tShuttleBaySystem (the base
 	// header still has it as void vfunction76()). The second argument is popped and never read.
 	virtual float vfunction76(float amount, int param_2);
@@ -52,8 +53,7 @@ public:
 	// HYPOTHESIS: -1, 0 or 1; 1 when the target's shield facing the source, which it stores, is up.
 	int fn_00456f83( tEntityShip *source, tEntityShip *target, tShieldSystem **shield );
 
-	// HYPOTHESIS: members known mostly from the destructor; 0x84..0x93 and 0xb4..0xbf are not
-	// identified.
+	// HYPOTHESIS: members known mostly from the destructor; 0x84..0x93 is not identified.
 	// HYPOTHESIS: the 0x24-byte value objects at +0xd4 are tMinMaxFloat; the destructor shows only
 	// the size and the tValueBase base (the array's element destructor is the folded copy at
 	// 0x004a719c).
@@ -64,7 +64,11 @@ public:
 	// HYPOTHESIS: a mode; tTransporterPanel's vfunction5 (0x004935d6) sets 5 or 6 and 0x00456276
 	// compares it with 6.
 	int field_b0;
-	char padb4[0xc0 - 0xb4];
+	// HYPOTHESIS: the three types; 0x00455e9a streams them as "fHitAndRunTargetIsWeapon" (a byte),
+	// "fHitAndRunTarget" and "fNumberOfMen" (four bytes each).
+	bool field_b4;
+	int field_b8;
+	int field_bc;
 	// HYPOTHESIS: an int; the same two functions compare it with 0x80 and with 3.
 	int field_c0;
 	// The units held; the element type is the one 0x00456d81 builds.
