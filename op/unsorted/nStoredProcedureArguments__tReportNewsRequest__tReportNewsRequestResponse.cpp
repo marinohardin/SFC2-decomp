@@ -3,22 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "unsorted/nSwitch__tRequestWithResponse.h"
-#include "unsorted/nSwitch__tResponse.h"
-#include "unsorted/tNewsStory.h"
-
-// HYPOTHESIS: only what the destructor needs is declared: the member at +0x10.
-namespace nStoredProcedureArguments { class tReportNewsRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		class tReportNewsRequestResponse : public nSwitch::tResponse
-		{
-		public:
-			tReportNewsRequestResponse();
-			tNewsStory field_10;
-		};
-	};
-}
+#include "unsorted/nStoredProcedureArguments__tReportNewsRequest.h"
 
 // FUNCTION: STARFLEETOP 0x0055cd05
 nStoredProcedureArguments::tReportNewsRequest::tReportNewsRequestResponse::tReportNewsRequestResponse()

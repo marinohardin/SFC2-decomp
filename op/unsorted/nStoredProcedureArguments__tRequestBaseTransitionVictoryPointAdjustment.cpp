@@ -11,6 +11,7 @@ namespace nStoredProcedureArguments { class tRequestBaseTransitionVictoryPointAd
 	{
 	public:
 		tRequestBaseTransitionVictoryPointAdjustment();
+		virtual ~tRequestBaseTransitionVictoryPointAdjustment();
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 
@@ -20,5 +21,10 @@ namespace nStoredProcedureArguments { class tRequestBaseTransitionVictoryPointAd
 
 // FUNCTION: STARFLEETOP 0x0054e9c2
 nStoredProcedureArguments::tRequestBaseTransitionVictoryPointAdjustment::tRequestBaseTransitionVictoryPointAdjustment()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0054ea67
+nStoredProcedureArguments::tRequestBaseTransitionVictoryPointAdjustment::~tRequestBaseTransitionVictoryPointAdjustment()
 {
 }

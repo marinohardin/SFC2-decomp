@@ -11,6 +11,7 @@ namespace nStoredProcedureArguments { class tAwardMedal : public nDataStore::tSt
 	{
 	public:
 		tAwardMedal();
+		virtual ~tAwardMedal();
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 
@@ -20,5 +21,10 @@ namespace nStoredProcedureArguments { class tAwardMedal : public nDataStore::tSt
 
 // FUNCTION: STARFLEETOP 0x00551b05
 nStoredProcedureArguments::tAwardMedal::tAwardMedal()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00551b9b
+nStoredProcedureArguments::tAwardMedal::~tAwardMedal()
 {
 }
