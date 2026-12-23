@@ -4,7 +4,10 @@
 #if !defined( tState_SingleCampaignScreen_h )
 #define tState_SingleCampaignScreen_h
 
+#include "Tiger/tstring.h"
 #include "unsorted/tGameState.h"
+#include "unsorted/tValueBase.h"
+#include "unsorted/tValueI.h"
 
 namespace tState_Namespace_SingleCampaignScreen
 {
@@ -18,6 +21,17 @@ public:
 	tState_SingleCampaignScreen();
 	virtual ~tState_SingleCampaignScreen();
 	virtual char *vfunction13();
+
+	// HYPOTHESIS: a member of this state, whose code it follows; the symbol table names it after
+	// the tValueI<tString> constructor it expands.
+	void fn_0047cc08();
+
+	char pad_00c[0xd24 - 0x00c];
+	// HYPOTHESIS: bound to "RaceLogo", as in tState_PersonalCampaignSetup.
+	tValue<long> field_d24;
+	char pad_d40[0xd44 - 0xd40];
+	// The value bound to the control "CharacterName".
+	tValueI<tString> field_d44;
 };
 
 }
