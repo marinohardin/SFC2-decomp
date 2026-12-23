@@ -55,3 +55,27 @@ unsigned char tStream_Base::mByteOutput( const void *buffer, unsigned long size 
 	}
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x006a2f80
+unsigned char tStream_Base::mByteInput( void *buffer, unsigned long size )
+{
+	unsigned char	*p = (unsigned char *)buffer;
+	int				step;
+
+	if( gTigerEndianWord )
+	{
+		p += size - 1;
+		step = -1;
+	}
+	else
+	{
+		step = 1;
+	}
+	while( size-- > 0 )
+	{
+		if( !mGet( p, 1 ) )
+			return 0;
+		p += step;
+	}
+	return 1;
+}
