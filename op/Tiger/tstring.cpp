@@ -950,17 +950,9 @@ int32s tString::mStrICmp(const tString &s) const
 // FUNCTION: STARFLEETOP 0x00625b80
 tString::iterator tString::begin()
 {
-	// MATCH-ONLY: the original (/Ob2) inlines iterator(0, this) here.
-	int32 index = 0;
-	tString *s = this;
-	if (!s)
-		throw "Access to uninitialized iterator";
-	if (index < 0 || index > s->fInstanceControl.fDataCount)
-		throw "Access past bounds of tString";
-	iterator i;
-	i.fIndex = index;
-	i.fString = s;
-	return i;
+	// MATCH-ONLY: the original (/Ob2) inlines iterator(0, this) and the copy constructor here.
+	iterator i(0, this, fn_kInlineTwin);
+	return iterator(i, fn_kInlineTwin);
 }
 
 // FUNCTION: STARFLEETOP 0x00625bd0
