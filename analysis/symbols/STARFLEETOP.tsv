@@ -16311,7 +16311,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00627080	function	tDynamicMemoryFreeListViaHandles::mClearList	tDynamicMemoryFreeListViaHandles	?mClearList@tDynamicMemoryFreeListViaHandles@@UAEXXZ	claim		claim
 0x006270a0	function	tDynamicMemoryFreeListViaHandles::mDeleteListMembers	tDynamicMemoryFreeListViaHandles	?mDeleteListMembers@tDynamicMemoryFreeListViaHandles@@UAEXXZ	claim		claim
 0x006270e0	function	tDynamicMemoryFreeListViaHandles::mDumpList	tDynamicMemoryFreeListViaHandles	?mDumpList@tDynamicMemoryFreeListViaHandles@@UAEXXZ	claim		claim
-0x00627120	function	tBasicFile::mInit	tBasicFile	?mInit@tBasicFile@@SAEE@Z	mangled		mangled
+0x00627120	function	tBasicFile::mInit	tBasicFile	?mInit@tBasicFile@@SAEE@Z	claim		mangled
 0x00627130	thunk	fn_00627130		?mDone@tBasicFile@@SAXXZ	callers		none
 0x00627140	thunk	tBasicFile::mNewBasicFile	tBasicFile	?mNewBasicFile@tBasicFile@@SAPAV1@XZ	callers		sdk
 0x00627180	function	tStrMgrCore::mDone	tStrMgrCore	?mDone@tStrMgrCore@@UAEXXZ	claim		claim
