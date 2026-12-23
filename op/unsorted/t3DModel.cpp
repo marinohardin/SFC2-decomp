@@ -2,21 +2,35 @@
 // Evidence:  class name from RTTI; original file unknown
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: only the virtual destructor is declared; the class's other virtuals and its
-// members are not needed by the functions of this unit.
-class t3DModel
-{
-public:
-    virtual ~t3DModel();
-};
+// The class is in unsorted/t3DModel.h. HYPOTHESIS: the original defined this destructor inline,
+// because the deleting destructor at 0x0042e124 has its vtable store inlined.
+#include "unsorted/t3DModel.h"
 
-// HYPOTHESIS: the original defined this destructor inline, because the deleting destructor at
-// 0x0042e124 has its vtable store inlined; the out-of-line copy would then come from a use in a
-// derived class (the tModel0 constructor at 0x0042def5 sits directly before this pair) that is
-// not written yet. Until then 0x0042e124 calls this copy instead of storing the vtable inline.
-// MATCH-ONLY: defined without inline so that the out-of-line copy is emitted.
+
+
+
+
+
+
+// The comment and empty lines above keep the line numbers.
+
+
 // FUNCTION: STARFLEETOP 0x0042e124
 // FUNCTION: STARFLEETOP 0x0042e11d
-t3DModel::~t3DModel()
+inline t3DModel::~t3DModel()
 {
+}
+
+// MATCH-ONLY: nothing in this unit uses the class, so VC6 would emit neither 0x0042e11d nor
+// 0x0042e124. The destructor of this unused derived class stores the base's vtable, which brings
+// in the deleting destructor, and its unwind code calls the base's destructor out of line, as the
+// tModel0 constructor (0x0042def5, directly before the pair) does in the original.
+void emitDestructorCallee();
+class EmitDestructor : public t3DModel
+{
+    virtual ~EmitDestructor();
+};
+EmitDestructor::~EmitDestructor()
+{
+    emitDestructorCallee();
 }
