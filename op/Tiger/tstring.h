@@ -80,6 +80,8 @@ class tString
 		// code VC6 generates for 0x004dae0e, whose unit includes this header.
 		tString(const iBasicStringElement c, fn_eInlineTwin);
 		friend int32 StringToNum(char *str);
+		// MATCH-ONLY: a second twin of tString(const char *), for NumToString, where StrLen stays a call.
+		tString(fn_eInlineTwin, const char *s);
 #endif
 
 		tString(const char *s);

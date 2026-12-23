@@ -149,6 +149,7 @@ class fn_tStringInline : public tString
 		tString&	fn_AssignSize(const fn_tStringInline &s);
 		tString&	fn_Assign(const fn_tStringInline &s);
 		void	fn_Append(const iBasicStringElement *first, const iBasicStringElement *last);
+		void	fn_AppendChars(const char *s);
 };
 
 inline tString& fn_tStringInline::fn_AssignGrow(const fn_tStringInline &s)
@@ -1169,33 +1170,56 @@ int StrLen(const unsigned short *s)
 	return n;
 }
 
+// HYPOTHESIS: no header declares it yet; it is defined with the functions of page 0x00626000.
+int StrLen(const char *s);
+
+// MATCH-ONLY: the inline twin of tString(const char *) (0x00623120) whose StrLen stays a call; see the header.
+inline tString::tString(fn_eInlineTwin, const char *s)
+{
+	mInitInstanceControl();
+	mIncorporateCharList(s, StrLen(s));
+}
+
+// MATCH-ONLY: stands for operator+=(const char *) (0x00625080) where the original (/Ob2) inlines it.
+inline void fn_tStringInline::fn_AppendChars(const char *s)
+{
+	*this += tString(fn_kInlineTwin, s);
+}
+
 // FUNCTION: STARFLEETOP 0x00625f50
 void NumToString(tString &destStr, int32 data, int32s minDigits)
 {
-	// MATCH-ONLY: the original (/Ob2) inlines destStr = "" here.
+	// MATCH-ONLY: the original (/Ob2) inlines operator=(const char *), operator+=(const char *),
+	// tString(const iBasicStringElement) and, in the loop, operator=(const tString &) here.
 	destStr.mIncorporateCharList("");
-	iTruth negative = false;
+	iTruth isNeg = false;
 	if (data < 0)
 	{
 		data = -data;
-		negative = true;
+		isNeg = true;
 	}
 	if (data == 0)
 	{
-		for (int32s i = minDigits; i > 0; i--)
-			destStr += tString("0");
+		for (int32s i = 0; i < minDigits; i++)
+			((fn_tStringInline *)&destStr)->fn_AppendChars("0");
 	}
 	else
 	{
-		for (int32s digits = 0; data > 0 || digits < minDigits; digits++)
+		int32s digits = 0;
+		while (data > 0 || digits < minDigits)
 		{
-			char c = data % 10 + '0';
-			((fn_tStringInline *)&destStr)->fn_AssignGrow((const fn_tStringInline &)(tString((iBasicStringElement)c) + destStr));
+			char digit = data % 10;
+			tString c((char)(digit + '0'), fn_kInlineTwin);
+			((fn_tStringInline *)&destStr)->fn_AssignGrow((const fn_tStringInline &)(c + destStr));
 			data /= 10;
+			digits++;
 		}
 	}
-	if (negative)
-		((fn_tStringInline *)&destStr)->fn_AssignGrow((const fn_tStringInline &)(tString((iBasicStringElement)'-') + destStr));
+	if (isNeg)
+	{
+		tString c('-', fn_kInlineTwin);
+		destStr = c + destStr;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00716950
