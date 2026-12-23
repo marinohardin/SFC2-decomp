@@ -137,3 +137,11 @@ void tFighterSpecEntry::StreamIn(nDataStore::tInput& input)
               >> field_70[i].field_24;
     }
 }
+
+// MATCH-ONLY: the library's _Construct (<xmemory>) for this class, instantiated by name so that VC6
+// emits the implicit copy constructor below.
+// HYPOTHESIS: the original gets both from a vector of these entries (0x0058d0c4 is the _Construct of
+// a 0x138-byte element), whose functions are not written for this class yet.
+template void std::_Construct( tFighterSpecEntry*, const tFighterSpecEntry& );
+
+// FUNCTION: STARFLEETOP 0x0058d1b2 ??0tFighterSpecEntry@@QAE@ABV0@@Z

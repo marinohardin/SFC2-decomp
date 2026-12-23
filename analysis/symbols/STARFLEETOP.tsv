@@ -11879,7 +11879,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0058d097	function	fn_0058d097					none
 0x0058d0c4	function	fn_0058d0c4		?_Construct@std@@YAXPAVfn_0058cabd_elem@@ABV2@@Z	callers		none
 0x0058d0f1	function	fn_0058d0f1					none
-0x0058d1b2	function	tFighterSpecEntry::tFighterSpecEntry	tFighterSpecEntry				rtti
+0x0058d1b2	function	tFighterSpecEntry::tFighterSpecEntry	tFighterSpecEntry	??0tFighterSpecEntry@@QAE@ABV0@@Z	claim		rtti
 0x0058d2dd	function	fn_0058d2dd					none
 0x0058d31e	function	fn_0058d31e					none
 0x0058d3ee	function	fn_0058d3ee		?fn_0058d3ee@@YAXXZ	claim		none
