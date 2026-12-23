@@ -18568,7 +18568,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069f490	function	tSWView3D::scalar_deleting_destructor	tSWView3D	??_GtSWView3D@@UAEPAXI@Z	claim		sdk
 0x0069f4b0	function	tSWView3D::~tSWView3D	tSWView3D	??1tSWView3D@@UAE@XZ	claim		claim
 0x0069f510	function	tSWView3D::mEnumDispModes	tSWView3D	?mEnumDispModes@tSWView3D@@UAEEP6AEHHPAX@Z0@Z	claim		claim
-0x0069f600	function	tSWView3D::mInit	tSWView3D	?mInit@tSWView3D@@AAEEPAX0HHPBUtGLRectI@@EE@Z	add		sdk
+0x0069f600	function	tSWView3D::mInit	tSWView3D	?mInit@tSWView3D@@AAEEPAX0HHPBUtGLRectI@@EE@Z	claim		sdk
 0x0069f850	function	tSWView3D::mInitFullscreen	tSWView3D	?mInitFullscreen@tSWView3D@@UAEEPAX0HHPBUtGLRectI@@E@Z	claim		claim
 0x0069f8a0	function	tSWView3D::mInitWindowed	tSWView3D	?mInitWindowed@tSWView3D@@UAEEPAX0PBUtGLRectI@@E@Z	claim		claim
 0x0069f900	function	tSWView3D::mDone	tSWView3D	?mDone@tSWView3D@@UAEEXZ	claim		claim
@@ -18879,7 +18879,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b0b00	function	tGLPixFmt::operator()	tGLPixFmt	??RtGLPixFmt@@QBEKKKKK@Z	claim		claim
 0x006b0b60	function	fn_006b0b60					none
 0x006b1050	function	fn_006b1050	tSWView3D	?vfunction98@tSWView3D@@UAE_NHHH_N@Z	claim		none
-0x006b11a0	function	tSWView3D::mSetPixelFormat	tSWView3D				sdk
+0x006b11a0	function	tSWView3D::mSetPixelFormat	tSWView3D	?mSetPixelFormat@tSWView3D@@AAEXABVtGLPixFmt@@@Z	add		sdk
 0x006b1230	function	tSWView3D::mDrawPoints	tSWView3D				sdk
 0x006b1660	function	tSWView3D::mDrawLine	tSWView3D				sdk
 0x006b1c10	function	tGLPixFmt::tGLPixFmt_Constructor_or_Destructor	tGLPixFmt				rtti
