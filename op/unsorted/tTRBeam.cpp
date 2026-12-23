@@ -21,6 +21,15 @@ void fn_0050bfaa(void);
 extern unsigned char g_008575a0[];
 extern unsigned char g_008575c4[];
 
+#include "unsorted/fn_0040ce21_type.h"
+
+// FUNCTION: STARFLEETOP 0x004eb3e3
+unsigned tTRBeam::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tTRBeam::mStreamOutSystemSpecificData");
+	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
+
 // HYPOTHESIS: clears the object at 0x148 and fills it from the beam's single table, as
 // tPhaserXBank's 0x004e558a does.
 // FUNCTION: STARFLEETOP 0x004eb428
@@ -39,6 +48,68 @@ int tTRBeam::vfunction133()
 	if (field_f4 < 250.0f)
 		return 0;
 	return 1;
+}
+
+// The beam's own constants: 6.0, 3.0 and 3.0, then 4.0, 2.0 and 2.0 for the weapon whose
+// fWeaponType is 0x21.
+extern const float g_007a94d0;
+extern const float g_007a94d4;
+extern const float g_007a94d8;
+extern const float g_007a94dc;
+extern const float g_007a94e0;
+extern const float g_007a94e4;
+
+// FUNCTION: STARFLEETOP 0x004eb487
+void tTRBeam::vfunction65(char param_1)
+{
+	field_fc = param_1;
+	if (fWeaponType != 0x21)
+	{
+		field_38 = g_007a94d0;
+		fMainWeaponPowerRequest = g_007a94d4;
+	}
+	else
+	{
+		field_38 = g_007a94dc;
+		fMainWeaponPowerRequest = g_007a94e0;
+	}
+	vfunction124(fHolding);
+}
+
+// FUNCTION: STARFLEETOP 0x004eb4cd
+void tTRBeam::vfunction124(int param_1)
+{
+	float rest = (4 - param_1) * fMainWeaponPowerRequest;
+	fHolding = param_1;
+	// MATCH-ONLY: the (float) cast keeps the member's address in a register for both reads.
+	vfunction71((float)(fMainWeaponPowerRequest * 0.5f) * param_1);
+	field_34 = rest;
+}
+
+// FUNCTION: STARFLEETOP 0x004eb517
+float tTRBeam::vfunction143(char param_1, unsigned char param_2)
+{
+	// HYPOTHESIS: param_2 (ret 8) is unused, as in tPhaserA's override.
+	if (param_1 == -1 || (param_1 < fHolding && param_1 < vfunction106()))
+	{
+		if (fWeaponType != 0x21)
+			return g_007a94d4;
+		return g_007a94e0;
+	}
+	return 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x004eb55f
+float tTRBeam::vfunction142(char param_1, unsigned char param_2)
+{
+	// HYPOTHESIS: param_2 (ret 8) is unused, as in vfunction143.
+	if (param_1 == -1 || (param_1 < fHolding && param_1 < vfunction106()))
+	{
+		if (fWeaponType != 0x21)
+			return g_007a94d8;
+		return g_007a94e4;
+	}
+	return 0.0f;
 }
 
 // The frame-time scale, as this class's 0x004eb7f9 declares it.
@@ -119,4 +190,24 @@ float tTRBeam::vfunction118(unsigned char param_1)
 	if (fWeaponType != 0x21)
 		return g_008575c4[param_1];
 	return g_008575a0[param_1];
+}
+
+// 1/6, as the other weapons' units declare it.
+extern float g_0079bc20;
+
+// FUNCTION: STARFLEETOP 0x004eb79a
+float tTRBeam::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+	// HYPOTHESIS: param_2 is unused, as in tPhaserA's override.
+	if (param_1 >= 6)
+		return 0.0f;
+	float total = 0.0f;
+	for (int i = param_3; i < 6; i++)
+	{
+		if (fWeaponType != 0x21)
+			total += g_008575c4[i * 6 + param_1];
+		else
+			total += g_008575a0[i * 6 + param_1];
+	}
+	return total * g_0079bc20;
 }
