@@ -38,6 +38,33 @@ tString g_00c3a8f0[18] = SCRIPT_NAMES_00C3A8F0;
 // HYPOTHESIS: a 32-bit flag; only the test against zero is seen.
 extern int g_00c3ac3c;
 
+class tSFCStream;
+
+void fn_0040ea18(unsigned long* value, tSFCStream& buf, unsigned char flags, char* name);
+void fn_0040ea51(short* value, tSFCStream& buf, unsigned char flags, char* name);
+
+// HYPOTHESIS: the class is not recovered; only the date and the checksum it streams are seen.
+class fn_0060d6cc_Object
+{
+public:
+	void fn_0060d6cc(tSFCStream& buf, unsigned char flags);
+
+	char unknown_000[0x130];
+	__int64 m_date;
+	short m_fileChecksum;
+};
+
+// FUNCTION: STARFLEETOP 0x0060d6cc
+void fn_0060d6cc_Object::fn_0060d6cc(tSFCStream& buf, unsigned char flags)
+{
+	unsigned long dateHi = (unsigned long)(m_date >> 32);
+	unsigned long dateLo = (unsigned long)m_date;
+	fn_0040ea18(&dateHi, buf, flags, "fDate_hi");
+	fn_0040ea18(&dateLo, buf, flags, "fDate_lo");
+	m_date = ((__int64)dateHi << 32) | dateLo;
+	fn_0040ea51(&m_fileChecksum, buf, flags, "fFileChecksum");
+}
+
 // HYPOTHESIS: a free function. The symbol table calls 0x0060d7d9 tSession::~tSession, but the
 // jump to it here loads no object.
 void fn_0060d7d9();

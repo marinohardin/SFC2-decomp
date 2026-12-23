@@ -15733,7 +15733,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060d5e2	function	fn_0060d5e2					none
 0x0060d613	function	fn_0060d613					none
 0x0060d6ac	function	fn_0060d6ac					none
-0x0060d6cc	function	fn_0060d6cc					none
+0x0060d6cc	function	fn_0060d6cc		?fn_0060d6cc@fn_0060d6cc_Object@@QAEXAAVtSFCStream@@E@Z	claim		none
 0x0060d757	function	fn_0060d757					none
 0x0060d7c1	thunk	fn_0060d7c1					none
 0x0060d7c6	function	fn_0060d7c6		?fn_0060d7c6@@YAXXZ	claim		none
@@ -16209,7 +16209,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00623080	function	tCountMap<tPath,twPath,std::less<tPath>_>::iterator::operator++	tCountMap<tPath,twPath,std::less<tPath>_>::iterator	??Eiterator@?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@QAE?AV01@H@Z	mangled		mangled
 0x006230b0	function	tString::mInitInstanceControl	tString	?mInitInstanceControl@tString@@IAEXXZ	claim		claim
 0x006230d0	function	tString::tString	tString	??0tString@@QAE@XZ	claim		claim
-0x00623100	function	tString::`scalar_deleting_destructor'	tString	??_GtString@@UAEPAXI@Z	mangled		mangled
+0x00623100	function	tString::`scalar_deleting_destructor'	tString	??_GtString@@UAEPAXI@Z	claim		mangled
 0x00623120	function	tString::tString	tString	??0tString@@QAE@PBD@Z	claim		claim
 0x006231a0	function	tInstanceStringControl::~tInstanceStringControl	tInstanceStringControl	??1tInstanceStringControl@@QAE@XZ	claim		claim
 0x006231d0	function	tString::tString	tString	??0tString@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	mangled		mangled
@@ -16249,7 +16249,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00625160	function	tString::operator=	tString	??4tString@@QAEXPBG@Z	claim		claim
 0x00625190	function	operator==		??8@YAEABVtString@@PBD@Z	claim		mangled
 0x00625210	function	operator!=		??9@YAEABVtString@@PBD@Z	claim		mangled
-0x00625290	function	tString::mAppendInt32s	tString	?mAppendInt32s@tString@@QAEAAV1@JJ@Z	mangled		mangled
+0x00625290	function	tString::mAppendInt32s	tString	?mAppendInt32s@tString@@QAEAAV1@JJ@Z	claim		mangled
 0x00625360	function	tString::mGetInt32s	tString	?mGetInt32s@tString@@QAEJXZ	claim		claim
 0x00625380	function	tString::iterator::iterator	tString::iterator	??0iterator@tString@@QAE@ABV01@@Z	claim		claim
 0x006253a0	function	tString::iterator::iterator	tString::iterator	??0iterator@tString@@QAE@JPAV1@@Z	claim		claim
@@ -16612,7 +16612,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006375e0	function	tValueCountMap<tPath,twPath,std::less<tPath>_>::iterator::operator++	tValueCountMap<tPath,twPath,std::less<tPath>_>::iterator	??Eiterator@?$tValueCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@QAE?AV01@H@Z	mangled		mangled
 0x006376b0	function	tValueCountMap<tVolume,twVolume,std::less<tVolume>_>::iterator::operator==	tValueCountMap<tVolume,twVolume,std::less<tVolume>_>::iterator	??8iterator@?$tValueCountMap@VtVolume@@VtwVolume@@U?$less@VtVolume@@@std@@@@QAEEABV01@@Z	mangled		mangled
 0x006376e0	function	tCountMap<tPath,twPath,std::less<tPath>_>::find	tCountMap<tPath,twPath,std::less<tPath>_>	?find@?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@QAE?AViterator@1@AAVtPath@@@Z	mangled		mangled
-0x00637730	function	_D3DVECTOR::_D3DVECTOR	_D3DVECTOR	??0_D3DVECTOR@@QAE@MMM@Z	mangled		mangled
+0x00637730	function	_D3DVECTOR::_D3DVECTOR	_D3DVECTOR	??0_D3DVECTOR@@QAE@MMM@Z	claim		mangled
 0x00637750	function	std::_Construct		?_Construct@std@@YAXPAU?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@1@ABU21@@Z	mangled		mangled
 0x006377b0	function	std::_Distance		?_Distance@std@@YAXVconst_iterator@?$_Tree@VtwQueueName@@U?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@std@@U_Kfn@?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@3@U?$less@VtwQueueName@@@3@V?$allocator@PAVtwIORequestQueue@@@3@@1@0AAIUbidirectional_iterator_tag@1@@Z	mangled		mangled
 0x00637810	function	fn_00637810	tApplication				vtable
@@ -17094,7 +17094,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006574b0	function	tgSoundPart::mRemoveRecordChannel	tgSoundPart	?mRemoveRecordChannel@tgSoundPart@@UAEEXZ	claim		claim
 0x00657580	function	tgSoundPart::mAttachSoundToRecordChannel	tgSoundPart	?mAttachSoundToRecordChannel@tgSoundPart@@UAEEPAVtSoundSelection@@@Z	claim		claim
 0x00657770	function	tAudioFileInfoPart::tAudioFileInfoPart	tAudioFileInfoPart	??0tAudioFileInfoPart@@QAE@XZ	claim		claim
-0x006577b0	function	tAudioFileInfoPart::`scalar_deleting_destructor'	tAudioFileInfoPart	??_GtAudioFileInfoPart@@UAEPAXI@Z	mangled		mangled
+0x006577b0	function	tAudioFileInfoPart::`scalar_deleting_destructor'	tAudioFileInfoPart	??_GtAudioFileInfoPart@@UAEPAXI@Z	claim		mangled
 0x006577d0	function	tAudioFileInfoPart::~tAudioFileInfoPart	tAudioFileInfoPart	??1tAudioFileInfoPart@@UAE@XZ	claim		claim
 0x00657970	function	tAudioFileInfoPart::mIsReady	tAudioFileInfoPart	?mIsReady@tAudioFileInfoPart@@UAEEXZ	claim		claim
 0x00657980	function	tAudioFileInfoPart::mActivate	tAudioFileInfoPart	?mActivate@tAudioFileInfoPart@@UAEXXZ	claim		claim
@@ -18367,9 +18367,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00694ff0	function	fn_00694ff0	tFader	?fn_00694ff0@tFader@@QAEHFF@Z	claim		none
 0x00695040	function	fn_00695040	tFader	?fn_00695040@tFader@@QAEXXZ	claim		none
 0x00695080	function	tFader::~tFader	tFader				rtti
-0x00695120	function	fn_00695120					none
+0x00695120	function	fn_00695120		?fn_00695120@@YAPAXHH@Z	claim		none
 0x00695140	function	fn_00695140					none
-0x00695150	function	fn_00695150		?fn_00695150@@YAPAXHH@Z	callers		none
+0x00695150	function	fn_00695150		?fn_00695150@@YAPAXHH@Z	claim		none
 0x00695180	function	fn_00695180		?fn_00695180@@YAXPAX@Z	callers		none
 0x006951e0	function	fn_006951e0		?fn_006951e0@@YAXPAUc_tScrollBar_FieldA8@@HHHHHHPAXHHEHH@Z	callers		none
 0x00695400	function	fn_00695400					none
@@ -20917,7 +20917,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007168b0	function	fn_007168b0	nSwitch::tRequestWithResponse	?vfunction5@tRequestWithResponse@nSwitch@@UAEXAAVtResponse@2@@Z	claim		none
 0x007168e0	function	std::numpunct<char>::do_decimal_point	std::numpunct<char>	?do_decimal_point@?$numpunct@D@std@@MBEDXZ	mangled		mangled
 0x007168f0	function	fn_007168f0	nSwitch::tRequestWithResponse	?vfunction8@tRequestWithResponse@nSwitch@@UAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@XZ	claim		none
-0x00716950	function	tString::mStrLen	tString	?mStrLen@tString@@QBEHXZ	callers		sdk
+0x00716950	function	tString::mStrLen	tString	?mStrLen@tString@@QBEHXZ	claim		sdk
 0x007169a0	function	fn_007169a0					none
 0x007169b0	function	fn_007169b0		?fn_007169b0@@YAXXZ	claim		none
 0x007169e0	function	fn_007169e0					none
@@ -21793,7 +21793,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073a170	function	fn_0073a170					none
 0x0073a184	function	fn_0073a184					none
 0x0073a18d	function	fn_0073a18d					none
-0x0073a240	function	__allshr					fid
+0x0073a240	function	__allshr		__allshr	add		fid
 0x0073a261	function	fn_0073a261					none
 0x0073a2a0	function	fn_0073a2a0					none
 0x0073a39d	function	fn_0073a39d					none

@@ -36,6 +36,9 @@ typedef struct
 iTruth operator== (const tString &s1,const tString &s2);
 iTruth operator<  (const tString &s1,const tString &s2);
 
+// MATCH-ONLY: selects the inline twin of tString(const char *) declared below.
+enum fn_eInlineTwin { fn_kInlineTwin };
+
 class tString
 {
 	protected:
@@ -53,6 +56,18 @@ class tString
 		iTruth 	mIncorporateCharList(const char *s, int32 lengthToCopy);
 		iTruth 	mIncorporateCharList(const char *s);
 		iBasicStringElement *mDataStr(void);
+
+		// MATCH-ONLY: the original (/Ob2) inlines tString(const char *) into find and keeps its
+		// out-of-line copy (0x00623120); this build cannot do both with one constructor.
+		tString(const char *s, fn_eInlineTwin);
+		// MATCH-ONLY: the same twin for tString() (0x006230d0), which mAppendInt32s inlines.
+		tString(fn_eInlineTwin);
+		// MATCH-ONLY: the same twin for tString(const tString &) (0x00623390), which substr inlines.
+		tString(const tString &s, fn_eInlineTwin);
+		// MATCH-ONLY: the inline twins of mInitInstanceControl() (0x006230b0) and operator=(const tString &),
+		// the levels those two constructors inline in turn.
+		void	mInitInstanceControl(fn_eInlineTwin);
+		tString&	fn_Assign(const tString &s, fn_eInlineTwin);
 
 	public:
 		class 	iterator;
@@ -127,6 +142,9 @@ class tString
 
 		iterator				begin();
 		iterator				end();
+		// MATCH-ONLY: the inline twins of begin() (0x00625b80) and end() (0x00625bd0), which mStrChr inlines.
+		iterator				begin(fn_eInlineTwin);
+		iterator				end(fn_eInlineTwin);
 		tString 				substr(int32 start, int32 length);
 		tString 				substr(int32 start);
 		iBasicStringElement&	operator[](int32 n);
@@ -152,6 +170,15 @@ class tString
 				iterator();
 				iterator(int32 index, tString *s);
 				iterator(const iterator &i);
+				// MATCH-ONLY: the inline twin of iterator(const iterator &) (0x00625380), which operator+ inlines.
+				iterator(const iterator &i, fn_eInlineTwin);
+				// MATCH-ONLY: the inline twins of iterator(int32, tString *) (0x006253a0), operator* (0x00625400)
+				// and operator++(int) (0x006254f0), which mStrChr inlines.
+				iterator(int32 index, tString *s, fn_eInlineTwin);
+				iBasicStringElement&	fn_Deref(fn_eInlineTwin);
+				void					fn_PostIncrement(fn_eInlineTwin);
+				// MATCH-ONLY: the inline twin of operator+ (0x00625430), which find inlines.
+				iterator				fn_Add(int32 n, fn_eInlineTwin);
 
 				iBasicStringElement&	operator*();
 				iterator				operator+(int32 n);
