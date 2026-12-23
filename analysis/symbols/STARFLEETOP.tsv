@@ -18962,7 +18962,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b68c9	function	fn_006b68c9					none
 0x006b68f9	function	fn_006b68f9					none
 0x006b6911	function	fn_006b6911					none
-0x006b6960	function	fn_006b6960		?EmitTransparentRun@@YAKPAXKHI@Z	add		none
+0x006b6960	function	fn_006b6960		?EmitTransparentRun@@YAKPAXKHI@Z	claim		none
 0x006b69d6	function	fn_006b69d6					none
 0x006b6a10	function	fn_006b6a10		?ConvertToNative@@YAIABVtGLPixFmt@@IPBUtGLRgbQuad@@@Z	add		none
 0x006b6af0	function	fn_006b6af0		?EmitRun@@YAKPAXKHABVtGLPixFmt@@IIPBUtGLRgbQuad@@E@Z	add		none
