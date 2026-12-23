@@ -7981,7 +7981,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00511c45	function	fn_00511c45	tAIESGOfficer				vtable
 0x0051208a	function	fn_0051208a	tAIESGOfficer	?vfunction13@tAIESGOfficer@@UAEXPAHH@Z	claim		none
 0x005120b5	function	fn_005120b5	tAIESGOfficer	?vfunction3_for_tPriorityPowerRequest@tAIESGOfficer@@UAEMPAHHM@Z	claim		vtable
-0x00512172	function	fn_00512172		?fn_00512172@tAIESGOfficer@@QAEMXZ	add		none
+0x00512172	function	fn_00512172		?fn_00512172@tAIESGOfficer@@QAEMXZ	claim		none
 0x00512228	function	fn_00512228	tAIESGOfficer				vtable
 0x0051227f	function	tAIFusionOfficer::tAIFusionOfficer	tAIFusionOfficer				rtti
 0x005123a2	function	tAIESGLanceOfficer::vfunction6_for_tAIOfficer	tAIESGLanceOfficer	?vfunction6_for_tAIOfficer@tAIESGLanceOfficer@@QAEHPAHDH@Z	claim		claim

@@ -2,6 +2,13 @@
 // Evidence:  class (RTTI; original file unknown)
 
 #include "unsorted/tAIWeaponOfficer.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tShipSystems.h"
+
+extern tEntityMgr g_008e1060;
+extern double g_0090bef0;
+
 
 // HYPOTHESIS: derives from tAIWeaponOfficer (0x005120b5 reads its entry count and its four
 // objects at 0x188). The meaning of the members from 0x400 on is not known.
@@ -14,7 +21,7 @@ public:
 	float fn_00512172();
 
 	float field_0x400;              // +0x400
-	char field_0x404[0x4];          // +0x404
+	float field_0x404;              // +0x404, HYPOTHESIS: the time of the last update
 	float field_0x408[4];           // +0x408
 	float field_0x418;              // +0x418
 	float field_0x41c;              // +0x41c
@@ -55,4 +62,29 @@ float tAIESGOfficer::vfunction3_for_tPriorityPowerRequest(int *param_1, int para
 	for (int i = 0; i < fNumEntries; i++)
 		obj->field_0x24[i] = ratio;
 	return ratio;
+}
+
+// FUNCTION: STARFLEETOP 0x00512172
+// HYPOTHESIS: the meaning. Once per time step, raises the amount at 0x400 to the ship's missing
+// fraction (slot 132 over slot 134) and clears it when nothing is missing.
+float tAIESGOfficer::fn_00512172()
+{
+	// HYPOTHESIS: the original compares the two loaded values (fcompp) and reads the time again
+	// for the store; this form gives neither.
+	if (field_0x404 != (float)g_0090bef0)
+	{
+		field_0x404 = g_0090bef0;
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+		field_0x418 = ((tShipSystems *)ship->field_0xad4)->vfunction134();
+		float missing = 1.0 - ((tShipSystems *)ship->field_0xad4)->vfunction132() / field_0x418;
+		if (missing == 0.0f)
+		{
+			if (field_0x400 != 0.0f)
+				field_0x400 = 0.0f;
+		}
+		else if (field_0x400 < missing)
+			field_0x400 = missing;
+		field_0x41c = field_0x418 * field_0x400;
+	}
+	return field_0x400;
 }
