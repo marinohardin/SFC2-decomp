@@ -8001,7 +8001,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00512c83	function	tAIPhaserOfficer::vfunction3_for_tPriorityPowerRequest	tAIPhaserOfficer	?vfunction3_for_tPriorityPowerRequest@tAIPhaserOfficer@@UAEMPAHHM@Z	claim		claim
 0x00512d7e	function	fn_00512d7e	tAIPhaserOfficer	?fn_00512d7e@tAIPhaserOfficer@@QAEMXZ	claim		none
 0x00512e34	function	fn_00512e34	tAIPhaserOfficer				vtable
-0x00512e96	function	tAIPhotonOfficer::tAIPhotonOfficer	tAIPhotonOfficer				rtti
+0x00512e96	function	tAIPhotonOfficer::tAIPhotonOfficer	tAIPhotonOfficer	??0tAIPhotonOfficer@@QAE@HH@Z	claim		rtti
 0x00512fdd	function	fn_00512fdd	tAIPhotonOfficer				vtable
 0x005131d6	function	fn_005131d6					none
 0x00513249	function	fn_00513249	tAIPhotonOfficer				vtable
