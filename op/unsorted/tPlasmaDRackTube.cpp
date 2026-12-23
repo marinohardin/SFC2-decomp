@@ -2,6 +2,36 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 
 #include "unsorted/tPlasmaDRackTube.h"
+#include "unsorted/fn_0040ce21_type.h"
+
+void fn_0040e9df(long *value, tSFCStream &s, unsigned char mode, char *name);
+void fn_0040eac3(unsigned char *value, tSFCStream &s, unsigned char mode, char *name);
+void fn_0040eb35(float *value, tSFCStream &s, unsigned char mode, char *name);
+
+// MATCH-ONLY: the fields it streams lie in tPlasmaLauncher's unnamed padding.
+// FUNCTION: STARFLEETOP 0x004e9c07
+unsigned tPlasmaDRackTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tPlasmaDRackTube::mStreamOutSystemSpecificData");
+
+	aFlags = tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+	// MATCH-ONLY: keep the two flag checks separate; VC6 folds a logical OR to one mask.
+	if ((aFlags & 8) > 0)
+		goto streamFields;
+	if ((aFlags & 0x80) <= 0)
+		return aFlags;
+
+streamFields:
+	aFlags = vfunction24(s, aFlags, mode);
+	fn_0040e9df((long *)&field_470, s, mode, "fNumberOfRacks");
+	fn_0040e9df((long *)&pad471[0x478 - 0x471], s, mode, "fNumberLoaded");
+	fn_0040e9df((long *)&pad471[0x47c - 0x471], s, mode, "fReloads");
+	fn_0040eb35((float *)&pad471[0x480 - 0x471], s, mode, "fTurnTimeLeftForReload");
+	fn_0040eb35((float *)&pad471[0x484 - 0x471], s, mode, "fDefaultTurnTimeForReload");
+	fn_0040e9df((long *)&field_494, s, mode, "fCapacity");
+	fn_0040eac3((unsigned char *)&field_498, s, mode, "fReloadMultiple");
+	return aFlags;
+}
 
 // HYPOTHESIS: caps the count at +0x478 at the bank count times the int at +0x494.
 // MATCH-ONLY: +0x478 lies in tPlasmaLauncher's unnamed padding, and +0x494 is declared there
