@@ -466,6 +466,45 @@ float tFusionCannon::vfunction74(float param_1, float param_2)
 	return param_1;
 }
 
+// FUNCTION: STARFLEETOP 0x004ded9e
+float tFusionCannon::fn_004ded9e(float param_1, float param_2)
+{
+	if (vfunction144() == 0)
+	{
+		field_3c = 0.0f;
+		return param_1;
+	}
+	float result = tFusionCannon::vfunction74(param_1, param_2);
+	vfunction106();
+	if (field_470[0] > 0.0f)
+	{
+		vfunction103();
+		field_470[0] -= param_2 * 100.0f;
+		if (field_470[0] < 0.0f)
+			field_470[0] = 0.0f;
+		fn_004d82e3(&field_470[0]);
+	}
+	if (field_470[1] > 0.0f)
+	{
+		fSecondCharge = 0.0f;
+		field_470[1] -= param_2 * 100.0f;
+		fn_004d82e3(&field_470[1]);
+	}
+	if (field_470[2] > 0.0f)
+	{
+		fThirdCharge = 0.0f;
+		field_470[2] -= param_2 * 100.0f;
+		fn_004d82e3(&field_470[2]);
+	}
+	if (field_470[3] > 0.0f)
+	{
+		fFourthCharge = 0.0f;
+		field_470[3] -= param_2 * 100.0f;
+		fn_004d82e3(&field_470[3]);
+	}
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x004deeca
 void tFusionCannon::vfunction103()
 {

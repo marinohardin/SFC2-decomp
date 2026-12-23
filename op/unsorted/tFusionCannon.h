@@ -16,6 +16,9 @@ public:
 	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
 	virtual void vfunction65(char param_1);
 	virtual float vfunction74(float param_1, float param_2);
+	// HYPOTHESIS: 0x004ded9e is the body the vftable holds in slot 74 and 0x004de9a3, claimed as
+	// vfunction74, is the plain member it calls; the two names want exchanging.
+	float fn_004ded9e(float param_1, float param_2);
 	virtual void vfunction103();
 	virtual float vfunction114(unsigned char param_1, int param_2, int param_3);
 	virtual float vfunction116(unsigned char param_1);
