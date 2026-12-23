@@ -604,7 +604,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00410447	function	fn_00410447	tEntity	?fn_00410447@tEntity@@QAEXXZ	add		none
 0x0041045f	function	fn_0041045f					none
 0x00410466	function	fn_00410466					none
-0x004104ab	function	tEntityAsteroid::tEntityAsteroid	tEntityAsteroid				rtti
+0x004104ab	function	tEntityAsteroid::tEntityAsteroid	tEntityAsteroid	??0tEntityAsteroid@@QAE@XZ	claim		rtti
 0x004105b4	function	fn_004105b4					none
 0x004105dd	function	fn_004105dd	tPhysicalEntity	?vfunction28@tPhysicalEntity@@UAEPAVtMatrix@@_N@Z	claim		none
 0x004105e9	function	fn_004105e9	tPhysicalEntity	?vfunction40@tPhysicalEntity@@UAEPAHXZ	claim		none

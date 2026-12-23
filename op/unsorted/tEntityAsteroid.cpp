@@ -10,6 +10,25 @@
 #include "unsorted/tObject_0040ce21.h"
 
 extern tEntityMgr g_008e1060;
+#include "unsorted/fn_0090be9c_type.h"
+
+void fn_007364c0(char *aDest, const char *aSource);
+
+// FUNCTION: STARFLEETOP 0x004104ab
+tEntityAsteroid::tEntityAsteroid()
+{
+	field_0x92 = g_0090be9c->fn_004105b4() * 8192.0f;
+	field_0x90 = g_0090be9c->fn_004105b4() * 8192.0f;
+	field_0x94 = g_0090be9c->fn_004105b4() * 8192.0f;
+	fSpinX = g_0090be9c->fn_004105b4() * 8192.0f;
+	fSpinY = g_0090be9c->fn_004105b4() * 8192.0f;
+	fSpinZ = g_0090be9c->fn_004105b4() * 8192.0f;
+	fProperties |= 0xb;
+	fClassification |= 0x10;
+	field_0x1b4 = field_0x1b8 = 0xc800;
+	fn_007364c0((char *)&field_0x11c, "Asteroid");
+}
+
 // FUNCTION: STARFLEETOP 0x0041066f
 // FUNCTION: STARFLEETOP 0x0041068b
 tEntityAsteroid::~tEntityAsteroid() {}

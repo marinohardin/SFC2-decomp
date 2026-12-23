@@ -11,6 +11,7 @@
 class tEntityAsteroid : public tPhysicalEntity
 {
 public:
+	tEntityAsteroid();
 	// scalar deleting destructor 0x0041066f
 	virtual ~tEntityAsteroid();
 	// slot 3 (0x00410696): calls tPhysicalEntity's.
