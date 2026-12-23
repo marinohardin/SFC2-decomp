@@ -261,33 +261,6 @@ static inline tGLPixFmt::ePixFmtID DeterminePixFmtID( unsigned long param_1, uns
 	return (tGLPixFmt::ePixFmtID)10;
 }
 
-// FUNCTION: STARFLEETOP 0x006a0ee0
-tGLPixFmt::tGLPixFmt( ePixFmtID id )
-{
-	for ( int i = 0; i < 8; i++ )
-	{
-		const tPixFmtEntry& entry = g_00884758[i];
-		if ( entry.id == id )
-		{
-			mSetFormatRGB( entry.bpp, entry.r, entry.g, entry.b, entry.a );
-			return;
-		}
-	}
-	if ( id == 1 )
-	{
-		field_0034 = (ePixFmtID)1;
-		field_0038 = 8;
-		field_0004[0].mSetMask( 0 );
-		field_0004[1].mSetMask( 0 );
-		field_0004[2].mSetMask( 0 );
-		field_0004[3].mSetMask( 0 );
-	}
-	else
-	{
-		mSetFormatRGB( 0, 0, 0, 0, 0 );
-	}
-}
-
 // FUNCTION: STARFLEETOP 0x006a0f90
 unsigned char tGLPixFmt::mSetFormatRGB( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 )
 {
