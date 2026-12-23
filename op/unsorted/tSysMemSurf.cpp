@@ -80,6 +80,15 @@ unsigned char tSysMemSurf::mSetSurfaceDesc(const tGLPixFmt& format, unsigned int
 	return 1;
 }
 
+// FUNCTION: STARFLEETOP 0x006a2aa0
+// FUNCTION: STARFLEETOP 0x006a2c90
+tSysMemSurf::~tSysMemSurf()
+{
+	if (field_60) {
+		delete[] field_60;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006a2d00
 unsigned char tSysMemSurf::mSetPaletteEntries(unsigned long start, unsigned long count, const tGLRgbQuad* entries)
 {
