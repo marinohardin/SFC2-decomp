@@ -2171,7 +2171,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043bb7d	function	fn_0043bb7d		?fn_0043bb7d@fn_0043bb7d_owner@@QAEXH@Z	claim		none
 0x0043bb8a	function	fn_0043bb8a		?fn_0043bb8a@fn_0043bb8a_owner@@QAEHXZ	claim		none
 0x0043bb91	function	fn_0043bb91	tHelmOfficerSystem	?fn_0043bb91@tHelmOfficerSystem@@QAEXH@Z	claim		none
-0x0043bbb7	function	fn_0043bbb7	tHelmOfficerSystem				vtable
+0x0043bbb7	function	fn_0043bbb7	tHelmOfficerSystem	?vfunction39@tHelmOfficerSystem@@UAEXM@Z	claim		vtable
 0x0043bdb6	function	fn_0043bdb6					none
 0x0043beed	function	fn_0043beed					none
 0x0043bf5e	function	fn_0043bf5e					none
