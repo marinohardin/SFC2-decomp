@@ -19704,6 +19704,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006dfc10	function	fn_006dfc10					none
 0x006dfc40	function	std::vector<nDatabase::tStreamDatabaseStorage::tBlock,std::allocator<nDatabase::tStreamDatabaseStorage::tBlock>_>::insert	std::vector<nDatabase::tStreamDatabaseStorage::tBlock,std::allocator<nDatabase::tStreamDatabaseStorage::tBlock>_>				mangled
 0x006dfe40	function	fn_006dfe40	tTagInfo	?_Destroy@?$vector@PAVtCoopThread@@V?$allocator@PAVtCoopThread@@@std@@@std@@IAEXPAPAVtCoopThread@@0@Z	add		vtable
+0x006dfe40	folded	fn_006dfe40		?_Destroy@?$vector@GV?$allocator@G@std@@@std@@IAEXPAG0@Z	add		none
 0x006dfe50	function	fn_006dfe50					none
 0x006dfe90	function	fn_006dfe90					none
 0x006dff00	function	fn_006dff00					none

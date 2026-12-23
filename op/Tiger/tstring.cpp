@@ -130,9 +130,23 @@ inline int32 tString::mGetDataCount(void)
 	return fInstanceControl.fDataCount;
 }
 
-// MATCH-ONLY: the original inlines this (built with /Ob2).
-// HYPOTHESIS: the growth reserve belongs to operator=; the copy constructor and mEndStrAt both inline it.
-inline tString& tString::operator=(const tString &s)
+// MATCH-ONLY: the original inlined this small member into substr and find.
+inline int32 tString::size() const
+{
+	return fInstanceControl.fDataCount;
+}
+
+// MATCH-ONLY: the inline copy of operator=(const tString &) (0x00624690) for the callers the original
+// (/Ob2) expands it in: mEndStrAt, mStrICmp and NumToString. On a class of this file only: declared in
+// tString, it changes the code VC6 generates for 0x004dae0e, whose unit includes the header.
+class fn_tStringInline : public tString
+{
+	public:
+		tString&	fn_AssignGrow(const fn_tStringInline &s);
+		tString&	fn_AssignSize(const fn_tStringInline &s);
+};
+
+inline tString& fn_tStringInline::fn_AssignGrow(const fn_tStringInline &s)
 {
 	if (fInstanceControl.fMemLimit < s.fInstanceControl.fDataCount)
 	{
@@ -148,16 +162,39 @@ inline tString& tString::operator=(const tString &s)
 	return *this;
 }
 
-// FUNCTION: STARFLEETOP 0x00623390
-tString::tString(const tString &s)
+// MATCH-ONLY: the same copy for tString(const tString &) (0x00623390): the count read through size()
+// is what leaves the vector's _Destroy a call there, as in the original.
+inline tString& fn_tStringInline::fn_AssignSize(const fn_tStringInline &s)
+{
+	if (fInstanceControl.fMemLimit < s.fInstanceControl.fDataCount)
+	{
+		int32 newSize = s.fInstanceControl.fDataCount + fn_ExpansionRoomInline(s.fInstanceControl.fDataCount);
+		fInstanceControl.fMemSpace.reserve(newSize);
+		fInstanceControl.fMemLimit = newSize;
+	}
+	if (mGetMemSize() != 0)
+	{
+		fInstanceControl.fDataCount = s.size();
+		fInstanceControl.fMemSpace = s.fInstanceControl.fMemSpace;
+	}
+	return *this;
+}
+
+// MATCH-ONLY: the inline twin of mInitInstanceControl() (0x006230b0); see the header.
+inline void tString::mInitInstanceControl(fn_eInlineTwin)
 {
 	fInstanceControl.fTempExternalCharRepresentation = NULL;
 	fInstanceControl.fSizeOfExternalCharAllocation = 0;
 	fInstanceControl.fTempOperatorSpace = NULL;
 	fInstanceControl.fMemLimit = 0;
 	fInstanceControl.fDataCount = 0;
+}
 
-	*this = s;
+// FUNCTION: STARFLEETOP 0x00623390
+tString::tString(const tString &s)
+{
+	mInitInstanceControl(fn_kInlineTwin);
+	((fn_tStringInline *)this)->fn_AssignSize((const fn_tStringInline &)s);
 }
 
 // FUNCTION: STARFLEETOP 0x00623500
@@ -332,7 +369,7 @@ void tString::mEndStrAt(int32 strPosition)
 {
 	if (strPosition < mGetDataCount())
 	{
-		*this = substr(0, strPosition);
+		((fn_tStringInline *)this)->fn_AssignGrow((const fn_tStringInline &)substr(0, strPosition));
 	}
 }
 
@@ -351,15 +388,6 @@ inline tString::tString(fn_eInlineTwin)
 // MATCH-ONLY: the inline twins of mInitInstanceControl(), operator=(const tString &) and
 // tString(const tString &) (0x00623390); see the header. Where substr inlines them, the
 // original calls mExpansionRoom out of line.
-inline void tString::mInitInstanceControl(fn_eInlineTwin)
-{
-	fInstanceControl.fTempExternalCharRepresentation = NULL;
-	fInstanceControl.fSizeOfExternalCharAllocation = 0;
-	fInstanceControl.fTempOperatorSpace = NULL;
-	fInstanceControl.fMemLimit = 0;
-	fInstanceControl.fDataCount = 0;
-}
-
 inline tString::tString(const tString &s, fn_eInlineTwin)
 {
 	mInitInstanceControl(fn_kInlineTwin);
@@ -380,12 +408,6 @@ inline tString& tString::fn_Assign(const tString &s, fn_eInlineTwin)
 		fInstanceControl.fMemSpace = s.fInstanceControl.fMemSpace;
 	}
 	return *this;
-}
-
-// MATCH-ONLY: the original inlined this small member into substr and find.
-inline int32 tString::size() const
-{
-	return fInstanceControl.fDataCount;
 }
 
 // MATCH-ONLY: the original inlines this (built with /Ob2).
@@ -500,7 +522,7 @@ inline tString::iterator tString::iterator::fn_Add(int32 n, fn_eInlineTwin)
 }
 
 // MATCH-ONLY: these stand for begin() (0x00625b80) and end() (0x00625bd0) where the original (/Ob2)
-// inlines them; there iterator(int32, tString *) stays a call.
+// inlines them; there iterator(int32u, tString *) stays a call.
 inline tString::iterator fn_BeginInline(tString &s)
 {
 	tString::iterator i(0, &s);
@@ -593,6 +615,23 @@ int32 tString::rfind(tString &s, int32 startPos)
 void tString::operator=(const char* s)
 {
 	mIncorporateCharList(s);
+}
+
+// FUNCTION: STARFLEETOP 0x00624690
+tString& tString::operator=(const tString &s)
+{
+	if (fInstanceControl.fMemLimit < s.fInstanceControl.fDataCount)
+	{
+		int32 newSize = s.fInstanceControl.fDataCount + fn_ExpansionRoomInline(s.fInstanceControl.fDataCount);
+		fInstanceControl.fMemSpace.reserve(newSize);
+		fInstanceControl.fMemLimit = newSize;
+	}
+	if (fInstanceControl.fMemSpace.capacity() != 0)
+	{
+		fInstanceControl.fDataCount = s.fInstanceControl.fDataCount;
+		fInstanceControl.fMemSpace = s.fInstanceControl.fMemSpace;
+	}
+	return *this;
 }
 
 // FUNCTION: STARFLEETOP 0x00624b60
@@ -741,7 +780,7 @@ tString::iterator::iterator(const iterator &i)
 }
 
 // FUNCTION: STARFLEETOP 0x006253a0
-tString::iterator::iterator(int32 index, tString *s)
+tString::iterator::iterator(int32u index, tString *s)
 {
 	fIndex = index;
 	fString = s;
@@ -869,7 +908,7 @@ tString::iterator tString::mStrChr(iBasicStringElement c)
 // FUNCTION: STARFLEETOP 0x00625730
 tString::iterator tString::mStrRChr(iBasicStringElement c)
 {
-	// MATCH-ONLY: the original (/Ob2) inlines iterator(int32, tString *) and end() here.
+	// MATCH-ONLY: the original (/Ob2) inlines iterator(int32u, tString *) and end() here.
 	iBasicStringElement *p = fInstanceControl.fMemSpace.begin();
 	int32 count = fInstanceControl.fDataCount;
 	int32 n = count;
@@ -940,9 +979,9 @@ int32s tString::mStrICmp(const tString &s) const
 	// return s1.mStrCmp(s2); its /Ob2 build inlines those three one level deep only.
 	// MATCH-ONLY: the bodies are written out because this build cannot inline them.
 	tString s1;
-	s1 = *this;
+	((fn_tStringInline *)&s1)->fn_AssignGrow((const fn_tStringInline &)*this);
 	tString s2;
-	s2 = s;
+	((fn_tStringInline *)&s2)->fn_AssignGrow((const fn_tStringInline &)s);
 	iterator i;
 	// MATCH-ONLY: begin() is written out as in find.
 	iterator b1(0, &s1);
@@ -1026,12 +1065,12 @@ void NumToString(tString &destStr, int32 data, int32s minDigits)
 		for (int32s digits = 0; data > 0 || digits < minDigits; digits++)
 		{
 			char c = data % 10 + '0';
-			destStr = tString((iBasicStringElement)c) + destStr;
+			((fn_tStringInline *)&destStr)->fn_AssignGrow((const fn_tStringInline &)(tString((iBasicStringElement)c) + destStr));
 			data /= 10;
 		}
 	}
 	if (negative)
-		destStr = tString((iBasicStringElement)'-') + destStr;
+		((fn_tStringInline *)&destStr)->fn_AssignGrow((const fn_tStringInline &)(tString((iBasicStringElement)'-') + destStr));
 }
 
 // FUNCTION: STARFLEETOP 0x00716950

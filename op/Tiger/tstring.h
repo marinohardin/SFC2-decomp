@@ -168,11 +168,11 @@ class tString
 
 			public:
 				iterator();
-				iterator(int32 index, tString *s);
+				iterator(int32u index, tString *s);
 				iterator(const iterator &i);
 				// MATCH-ONLY: the inline twin of iterator(const iterator &) (0x00625380), which operator+ inlines.
 				iterator(const iterator &i, fn_eInlineTwin);
-				// MATCH-ONLY: the inline twins of iterator(int32, tString *) (0x006253a0), operator* (0x00625400)
+				// MATCH-ONLY: the inline twins of iterator(int32u, tString *) (0x006253a0), operator* (0x00625400)
 				// and operator++(int) (0x006254f0), which mStrChr inlines.
 				iterator(int32 index, tString *s, fn_eInlineTwin);
 				iBasicStringElement&	fn_Deref(fn_eInlineTwin);

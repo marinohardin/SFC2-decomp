@@ -221,3 +221,5 @@ address	base symbol	new symbol
 0x0069e490	?fn_0069e490@tD3DViewMgr_State@@QAEHH@Z	?mSetPolygonMode@tD3DViewMgr@@UAEII@Z
 0x0069e670	?fn_0069e670@tD3DViewMgr_State@@QAEDXZ	?mIsBlendEnabled@tD3DViewMgr@@UAEEXZ
 0x006b3e10	?fn_006b3e10@tDDSurfMgr@@QAE_NXZ	?mInitInterfaces@tDDSurfMgr@@IAEEXZ
+# 0x006253a0: the SDK header declares the index int32u, and the SDK library's copy, identical to the original, carries that symbol; int32 was this repository's own guess.
+0x006253a0	??0iterator@tString@@QAE@JPAV1@@Z	??0iterator@tString@@QAE@KPAV1@@Z
