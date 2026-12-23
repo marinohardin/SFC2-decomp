@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tPathIterParent.cpp
-// Functions: 0x00620b70 to 0x00620d80, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+//	tPathIterParent.cpp: functions of tPathIterParent. The original file is not known.
+
+#include <windows.h>
+
+#include "Tiger/tsay.h"
+#include "Tiger/tstring.h"
+#include "Tiger/tgfsys.h"
+
+#include "Tiger/tFSSession.h"
+
+// FUNCTION: STARFLEETOP 0x00620cf0
+tPath tPathIterParent::mFirst( void )
+{
+	return fPaths.first();
+}

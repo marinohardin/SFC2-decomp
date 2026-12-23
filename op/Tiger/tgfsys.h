@@ -57,6 +57,9 @@ public:
 	// HYPOTHESIS: the session overrides the first virtual with an out-of-line copy (STARFLEETOP 0x00407c81).
 	virtual iTruth	mValid( void );
 	virtual void	mInvalidate( void );
+	// MATCH-ONLY: tCookie's inline comparison, for the session too: unsorted/fn_00621000.cpp
+	// instantiates tCookieManager<tSession,tFSSession>, whose members use it on their key.
+	iTruth	operator!=( const tSession &other ) const	{ return fCookie != other.fCookie; }
 	void	mAddCookie( tVolume &volume );
 	void	mAddCookie( tDir &dir );
 	void	mAddCookie( tPath &path );
@@ -73,12 +76,19 @@ class tCookie: public fn_CookieBase
 {
 public:
 	tCookie();
+	// Out of line in the exe (STARFLEETOP 0x00635770).
+	tCookie( int32u cookie );
 	tCookie( const tCookie &other );
+	// MATCH-ONLY: the base of tDir's constructor from two cookies.
+	tCookie( const fn_CookieBase &cookie, const fn_CookieBase &session ) { fCookie = cookie.fCookie; fSession.fn_CookieBase::operator=( session ); }
 	// HYPOTHESIS: the copy takes the cookie and the session, and the derived copies assign the
 	// session again: the copy tVolIterator::mFirst (STARFLEETOP 0x0061f2f0) returns stores the
 	// session cookie both before and after the tVolume vtable pointer. Argument copies elsewhere
 	// show the second store only.
 
+	// HYPOTHESIS: out of line here, as tSession's are; the original's may be inline.
+	virtual iTruth	mValid( void );
+	virtual void	mInvalidate( void );
 	// HYPOTHESIS: the third virtual (vtable +0x08), as tVolume::mGetSortName (STARFLEETOP
 	// 0x0061d8b0) calls it on a map pair's key with the cookie searched for, and takes a true
 	// result as a match.
@@ -93,8 +103,9 @@ public:
 };
 
 // The original also holds an instance of this constructor; unsorted/twPath.cpp emits it.
+// MATCH-ONLY: qualified so the store stays inline, as in tSession's constructor.
 // FUNCTION: STARFLEETOP 0x00621e50
-inline tCookie::tCookie() { mInvalidate(); }
+inline tCookie::tCookie() { fn_CookieBase::mInvalidate(); }
 
 // The original also holds an instance of the copy (0x00407c5b), claimed on this definition; the
 // unit that emits it is the one UNITS.tsv gives the address (unsorted/tPath.cpp).
@@ -111,6 +122,10 @@ public:
 	// returns an empty tDir that stores the invalid session after the vtable pointer, while the
 	// default arguments of tFSSession::mFileOpenDialog and mFileSaveDialog do not.
 	tDir( int ) { fSession = tSession(); }
+	// MATCH-ONLY: a directory from its cookie and its session's, for the invalid parent
+	// twVolume::mGetRoot (STARFLEETOP 0x006313e0) passes. The original's stores are those of a copied
+	// local tDir, but with that the build leaves the session's constructor out of line there.
+	tDir( const fn_CookieBase &cookie, const fn_CookieBase &session ): tCookie( cookie, session ) { fSession.fCookie = session.fCookie; }
 	// HYPOTHESIS: the copy assigns the session in its body, as the argument copy in
 	// tFSSession::mFileOpenDialog stores the session cookie after the tDir vtable pointer.
 	tDir( const tDir &other );
@@ -220,6 +235,11 @@ inline tVolIterator::tVolIterator( const tVolIterator &other ): tCookie( other )
 class tDirIterator: public tCookie
 {
 public:
+	tDirIterator() {}
+	// HYPOTHESIS: the copy assigns the session in its body, like tVolIterator's, as
+	// tQueue<tDirIterator>::push (STARFLEETOP 0x006200f0) stores the session cookie twice.
+	tDirIterator( const tDirIterator &other );
+
 	virtual iTruth	mValid( void );
 
 	int32u	mAdd( tDir dir );
@@ -227,10 +247,19 @@ public:
 	tDir	mNext( tDir dir );
 };
 
+inline tDirIterator::tDirIterator( const tDirIterator &other ): tCookie( other ) { fSession = other.fSession; }
+
 // HYPOTHESIS: a path iterator cookie with its session, like tDirIterator.
 class tPathIterator: public tCookie
 {
 public:
+	tPathIterator() {}
+	// MATCH-ONLY: a second copy form, which assigns the session in its body as tDirIterator's copy
+	// does, for tQueue<tPathIterator>::push (STARFLEETOP 0x006201f0), which stores the session cookie
+	// twice. As the copy constructor itself it costs twDir::mGetPathIterator its score. The second
+	// argument is unused.
+	tPathIterator( const tPathIterator &other, int ): tCookie( other ) { fSession = other.fSession; }
+
 	virtual iTruth	mValid( void );
 
 	int32u	mAdd( tPath path );

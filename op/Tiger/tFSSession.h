@@ -36,6 +36,9 @@ enum eVolType
 class tVolIterParent
 {
 public:
+	// Out of line in the exe (STARFLEETOP 0x0061ba50).
+	tVolIterParent();
+
 	int32u	mAdd( tVolume volume );
 	// HYPOTHESIS: out of line, as tVolIterator::mNext (STARFLEETOP 0x0061f450) calls it with the
 	// volume passed by value and returns its result.
@@ -43,10 +46,11 @@ public:
 
 	// HYPOTHESIS: the volumes iterated, a list at +0x00 holding the node last returned at +0x0c, as
 	// tVolIterator::mFirst (STARFLEETOP 0x0061f2f0) sets it to the list's head; mAdd (STARFLEETOP
-	// 0x006205a0) calls the list's add on this. The member names and the remaining words are not
-	// recovered.
+	// 0x006205a0) calls the list's add on this. Then the session at +0x10 and the iterator's own
+	// cookie at +0x18, as the constructor builds them. The member names are not recovered.
 	tQueueList<tVolume>		fVolumes;	// +0x00
-	int32u					f_10[6];
+	tSession				f_10;
+	tVolIterator			f_18;
 };
 
 // HYPOTHESIS: 0x28 bytes, as tDirIterator::mValid reads the map pair's count at +0x3c.
@@ -86,7 +90,11 @@ public:
 	// path passed by value and returns its result, like tVolIterParent::mNext.
 	tPath	mNext( tPath path );
 
-	int32u	f_00[10];
+	// HYPOTHESIS: the paths iterated at +0x00, then the session at +0x10 and the iterator's own
+	// cookie at +0x18, as the constructor builds them. The member names are not recovered.
+	tQueueList<tPath>	fPaths;		// +0x00
+	tSession			f_10;
+	tPathIterator		f_18;
 };
 
 // HYPOTHESIS: the slots before mGetSpecialDir (vtable +0x24) are not recovered; these three are
@@ -144,6 +152,15 @@ public:
 	tFSSession( const tFSSession &other );
 	virtual ~tFSSession();
 
+	// HYPOTHESIS: two sessions never compare equal, as the searches of
+	// tCookieManager<tSession,tFSSession>::mMake (STARFLEETOP 0x00621250) read each item and go on.
+	iTruth	operator==( const tFSSession & ) const	{ return 0; }
+
+	// HYPOTHESIS: sets the session's own cookie and returns it, as tgVolume::mCookie does the
+	// volume's; inline in tCookieManager<tSession,tFSSession>::mMake, which drops the result but
+	// leaves three of the queues' assignments out of line only with it.
+	tSession	mCookie( tSession &cookie )	{ f_54 = cookie; return f_54; }
+
 	tVolume	mGetNamedVolume( tString &name );
 	tPath	mGetAppPath( void );
 	tPath	mDuplicatePath( tPath path );
@@ -178,9 +195,10 @@ class tgVolume
 {
 public:
 	// The constructors (STARFLEETOP 0x00622500 and 0x00634dd0) and the assignment (0x00636b80) are
-	// named by the exe's symbols; the assignment is the compiler's, member by member.
+	// named by the exe's symbols; the assignment goes member by member.
 	tgVolume();
 	tgVolume( const tString &name );
+	tgVolume	&operator=( const tgVolume &other );
 
 	virtual tString	&mGetName( void );
 	virtual tString	mGetSortName( void ) = 0;
@@ -247,6 +265,10 @@ public:
 	// HYPOTHESIS: inline, as twDir's copy constructor (STARFLEETOP 0x00622870) has it expanded;
 	// the volume cookie is built with the base's stores only, as in tgVolume::tgVolume.
 	tgDir();
+	// Named by the exe's symbol, STARFLEETOP 0x00635050.
+	tgDir( const tString &name, tVolume volume, tDir parent );
+	// Named by the exe's symbol, STARFLEETOP 0x00636bb0.
+	tgDir	&operator=( const tgDir &other );
 
 	// HYPOTHESIS: the first virtual, as tDir::mGetName (STARFLEETOP 0x0061dbf0) calls it through
 	// the vtable's first slot on the resolved directory.
@@ -267,6 +289,10 @@ public:
 	virtual tPath	mGetNamedFile( tString &name ) = 0;
 	virtual iTruth	mCreate( void ) = 0;
 	virtual iTruth	mDelete( void ) = 0;
+
+	// HYPOTHESIS: sets the directory's own cookie and returns it, as tgVolume::mCookie and
+	// tgPath::mCookie do; inline, as twVolume::mGetRoot (STARFLEETOP 0x006313e0) has it expanded.
+	tDir	mCookie( tDir &cookie )	{ f_54 = cookie; return f_54; }
 
 	// HYPOTHESIS: the parent volume at +0x04 and the parent directory at +0x14, as
 	// twDir::mMakeFullPath (STARFLEETOP 0x006315d0) reads them; the name at +0x24; the session at
@@ -320,7 +346,7 @@ public:
 	// (STARFLEETOP 0x006313e0) passes them; the argument names are not recovered.
 	twDir( const tString &name, tVolume volume, tDir parent );
 	// Named by the exe's symbols, STARFLEETOP 0x00622870 (the copy constructor) and 0x00636770
-	// (the comparison, which returns a byte; no body is written yet).
+	// (the comparison, which returns a byte).
 	twDir( const twDir &other );
 	~twDir();
 	iTruth	operator==( const twDir &other );
@@ -348,10 +374,19 @@ public:
 	// the vtable's first slot on the resolved path.
 	virtual tString	&mGetName( void );
 	tPath	mCookie( tPath &cookie );
+	// Named by the exe's symbol, STARFLEETOP 0x00636c00.
+	tgPath	&operator=( const tgPath &other );
 
-	// HYPOTHESIS: the directory the path lies in at +0x04, the name at +0x14.
+	// HYPOTHESIS: the directory the path lies in at +0x04, the name at +0x14, the session at +0x3c
+	// and the path's own cookie at +0x44, as in tgDir: the assignment copies them, and of the
+	// session's eight bytes only the cookie word.
 	tDir	f_04;
 	tString	f_14;
+	// HYPOTHESIS: the session's vtable pointer and cookie word, kept as two words because
+	// tgfsys.cpp stores the word at +0x40 by itself.
+	int32u	f_3c;
+	int32u	f_40;
+	tPath	f_44;
 };
 
 // HYPOTHESIS: 0xac bytes, as tPath::mValid reads the path map pair's count at +0xc0.
@@ -403,6 +438,9 @@ public:
 	// HYPOTHESIS: inline, as twDir::mGetPathIterator (STARFLEETOP 0x00632700) has it expanded:
 	// the twPath vtable store, the call to mFree and the members' destructors.
 	~twPath() { mFree(); }
+	// Named by the exe's symbol (STARFLEETOP 0x00636a90): compares the strings at +0x54 and the
+	// words at +0x40.
+	iTruth	operator==( const twPath &other );
 
 	// HYPOTHESIS: protected, by the exe's symbol, with twIORequest::mProcessRequest (STARFLEETOP
 	// 0x006340b0) calling it as a friend.
@@ -413,12 +451,8 @@ protected:
 
 public:
 
-	// HYPOTHESIS: the directory's word copied into +0x40; the cookie at +0x44 and the strings at
-	// +0x54 and +0x7c, the file handle at +0xa4 and its count at +0xa8 are read by the inline
-	// destructor only.
-	int32u	f_3c;
-	int32u	f_40;
-	tPath	f_44;
+	// HYPOTHESIS: the strings at +0x54 and +0x7c, the file handle at +0xa4 and its count at +0xa8
+	// are read by the inline destructor only.
 	tString	f_54;
 	tString	f_7c;
 	void	*f_a4;

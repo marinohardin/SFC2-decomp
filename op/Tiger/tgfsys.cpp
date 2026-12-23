@@ -894,13 +894,13 @@ void tSession::mAddCookie( tPathIterator &pathIterator )
 // FUNCTION: STARFLEETOP 0x0061d200
 iTruth tVolume::mValid( void )
 {
-	return tCookie::mValid() && BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies.fn_0061d200_mValid( *this );
+	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies.fn_0061d200_mValid( *this );
 }
 
 // FUNCTION: STARFLEETOP 0x0061d2f0
 iTruth tDir::mValid( void )
 {
-	return tCookie::mValid() && BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061d200_mValid( *this );
+	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061d200_mValid( *this );
 }
 
 // FUNCTION: STARFLEETOP 0x0061d3e0
@@ -912,19 +912,19 @@ iTruth tPath::mValid( void )
 // FUNCTION: STARFLEETOP 0x0061d4d0
 iTruth tVolIterator::mValid( void )
 {
-	return tCookie::mValid() && BindPart( tFSCookiePart )->fFSCookies.fVolIterCookies.fn_0061d200_mValid( *this );
+	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fVolIterCookies.fn_0061d200_mValid( *this );
 }
 
 // FUNCTION: STARFLEETOP 0x0061d5c0
 iTruth tDirIterator::mValid( void )
 {
-	return tCookie::mValid() && BindPart( tFSCookiePart )->fFSCookies.fDirIterCookies.fn_0061d200_mValid( *this );
+	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fDirIterCookies.fn_0061d200_mValid( *this );
 }
 
 // FUNCTION: STARFLEETOP 0x0061d6b0
 iTruth tPathIterator::mValid( void )
 {
-	return tCookie::mValid() && BindPart( tFSCookiePart )->fFSCookies.fPathIterCookies.fn_0061d200_mValid( *this );
+	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fPathIterCookies.fn_0061d200_mValid( *this );
 }
 
 // The original frame is 4 bytes larger than this build's, as in tVolume::mValid: an unused slot
@@ -1322,23 +1322,21 @@ iTruth twVolume::mIsEjectable( void )
 	return 0;
 }
 
+
 // HYPOTHESIS: the original expands ~twDir inline here (three tString destructors, no vtable
-// store) and copies the made cookie into the directory at +0x34 and once more through the
-// out-of-line tCookie copy before returning it; that tail is not recovered. ~twDir stays out of
-// line because tDir::mGetNamedFile (STARFLEETOP 0x0061e3a0) calls it so.
+// store), as a destructor the compiler writes; it is declared in the class because
+// tDir::mGetNamedFile (STARFLEETOP 0x0061e3a0) calls it out of line.
 // FUNCTION: STARFLEETOP 0x006313e0
 tDir twVolume::mGetRoot( void )
 {
 	tString	name( "" );
-	tDir	parent;
-	twDir	dir( name, f_34, parent );
+	fn_CookieBase	none( tDir::kInvalidCookie );
+	twDir	root( name, f_34, tDir( none, none ) );
 
-	dir.f_4c.fCookie = f_2c.fCookie;
-	tFSCookiePart	*part = BindPart( tFSCookiePart );
-	part->fFSCookies.f_04++;
-	tDir	result = part->fFSCookies.fDirCookies.mMake( dir );
-	return result;
-	return part->fFSCookies.fDirCookies.mMake( dir );
+	root.f_4c = f_2c;
+	tDir	dir = BindPart( tFSCookiePart )->fFSCookies.mMake( root );
+	root.mCookie( dir );
+	return dir;
 }
 
 // FUNCTION: STARFLEETOP 0x006315d0
@@ -1377,6 +1375,30 @@ tString twDir::mGetSortName( void )
 iWideChar *gCopyWideStr(tString &str, iWideChar *buffer);
 char *gCopyCharStr(tString &str, char *buffer);
 
+// MATCH-ONLY: the original expands this inside twDir::mGetDate; it has no address of its own.
+// HYPOTHESIS: a free function taking the path and returning a date by value; its name too.
+inline tDate GetDate( tString &path )
+{
+	HANDLE	file;
+
+	SetLastError( 0 );
+	file = CreateFileW( gCopyWideStr( path, 0 ), 0, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING, 0, 0 );
+	if ( GetLastError() == ERROR_CALL_NOT_IMPLEMENTED )
+	{
+		if ( file )
+			CloseHandle( file );
+		file = CreateFileA( gCopyCharStr( path, 0 ), 0, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING, 0, 0 );
+	}
+	FILETIME	writeTime;
+	tDate		date;
+	if ( GetFileTime( file, 0, 0, &writeTime ) )
+		date.f_00 = ( (__int64)(long)writeTime.dwHighDateTime << 32 ) | (long)writeTime.dwLowDateTime;
+	else
+		throw "Failed to get file time";
+	CloseHandle( file );
+	return date;
+}
+
 // FUNCTION: STARFLEETOP 0x00631860
 tDate twDir::mGetDate( void )
 {
@@ -1384,27 +1406,7 @@ tDate twDir::mGetDate( void )
 
 	date.f_00 = 0;
 	if ( mExist() )
-	{
-		tString		&path = f_8c;
-		HANDLE		file;
-		FILETIME	writeTime;
-
-		SetLastError( 0 );
-		file = CreateFileW( gCopyWideStr( path, 0 ), 0, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING, 0, 0 );
-		if ( GetLastError() == ERROR_CALL_NOT_IMPLEMENTED )
-		{
-			if ( file )
-				CloseHandle( file );
-			file = CreateFileA( gCopyCharStr( path, 0 ), 0, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING, 0, 0 );
-		}
-		if ( GetFileTime( file, 0, 0, &writeTime ) )
-		{
-			date.f_00 = ( (__int64)(long)writeTime.dwHighDateTime << 32 ) | (long)writeTime.dwLowDateTime;
-			CloseHandle( file );
-		}
-		else
-			throw "Failed to get file time";
-	}
+		date = GetDate( f_8c );
 	return date;
 }
 
@@ -1450,8 +1452,7 @@ tPath twDir::mGetNamedFile( tString &name )
 	path.f_40 = f_4c.fCookie;
 	tFSCookiePart	*part = BindPart( tFSCookiePart );
 	tPath	made = part->fFSCookies.fPathCookies.mMake( path );
-	tPath	result = made;
-	return result;
+	return path.mCookie( made );
 }
 
 // FUNCTION: STARFLEETOP 0x00631f60
@@ -1580,7 +1581,7 @@ tPathIterator twDir::mGetPathIterator( void )
 {
 	tPathIterParent	parent;
 
-	parent.f_00[5] = f_4c.fCookie;
+	parent.f_10.fCookie = f_4c.fCookie;
 	tFSCookiePart	*part = BindPart( tFSCookiePart );
 	part->fFSCookies.f_04++;
 	tPathIterator	iter = part->fFSCookies.fPathIterCookies.mMake( parent );
@@ -1662,7 +1663,8 @@ iTruth twDir::mCreate( void )
 }
 
 // HYPOTHESIS: the original expands tSession's constructor inline in all four cookie
-// constructions; this build calls it out of line in three of them while both loops are present.
+// constructions; this build calls it out of line in three of them. With tSession declared without
+// the stand-in base fn_CookieBase this body is exact, but other functions then expand too much.
 // FUNCTION: STARFLEETOP 0x00632da0
 iTruth twDir::mDelete( void )
 {
@@ -1670,18 +1672,15 @@ iTruth twDir::mDelete( void )
 
 	if ( mExist() )
 	{
-		{
-			tPathIterator	files = mGetPathIterator();
-			tPath	file;
-			for ( file = files.mFirst(); file.mValid(); file = files.mNext( file ) )
-				file.mDelete();
-		}
-		{
-			tDirIterator	dirs = mGetDirIterator();
-			tDir	dir;
-			for ( dir = dirs.mFirst(); dir.mValid(); dir = dirs.mNext( dir ) )
-				dir.mDelete();
-		}
+		tPathIterator	files = mGetPathIterator();
+		tPath	file;
+		for ( file = files.mFirst(); file.mValid(); file = files.mNext( file ) )
+			file.mDelete();
+
+		tDirIterator	dirs = mGetDirIterator();
+		tDir	dir;
+		for ( dir = dirs.mFirst(); dir.mValid(); dir = dirs.mNext( dir ) )
+			dir.mDelete();
 
 		f_8c.mCopyWideStr( g_00c3cbf0, MAX_PATH );
 		deleted = RemoveDirectoryW( g_00c3cbf0 );
@@ -2167,26 +2166,10 @@ iTruth twPath::mExec( tString &args )
 unsigned long AsynchIOMain( void *data )
 {
 	twIORequestQueue	*queue = (twIORequestQueue *)data;
-	for ( ;; )
+	while ( queue->mWaitForNextRequest() != -1 )
 	{
-		if ( queue->fn_00633fe0_IsEmpty() )
-		{
-			WaitForSingleObject( queue->f_18, INFINITE );
-			queue->f_14 = 0;
-			ReleaseMutex( queue->f_18 );
-			WaitForSingleObject( queue->f_04, INFINITE );
-		}
-		WaitForSingleObject( queue->f_18, INFINITE );
-		if ( queue->f_14 == -1 )
-			break;
-		ReleaseMutex( queue->f_18 );
-		while ( !queue->fn_00633fe0_IsEmpty() )
-		{
-			queue->f_08.f_04->fItem->mProcessRequest();
-			WaitForSingleObject( queue->f_18, INFINITE );
-			queue->f_08.pop();
-			ReleaseMutex( queue->f_18 );
-		}
+		while ( queue->mProcessRequest() )
+			;
 	}
 	delete queue;
 	return 0;

@@ -13,3 +13,10 @@
 tDirIterParent::tDirIterParent()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x00620980
+int32u tDirIterParent::mAdd( tDir dir )
+{
+	fDirs.add( dir );
+	return 1;
+}
