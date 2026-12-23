@@ -1,4 +1,8 @@
 #include "unsorted/tPlasmaLauncher.h"
+#include "unsorted/fn_0040ce21_type.h"
+#include "unsorted/tValueBase.h"
+
+int __cdecl fn_00453c60(const char* name, int a2, int a3);
 
 // HYPOTHESIS: the object 0x004e824a returns has a message slot at vtable offset 0x18
 // that takes a text and a level.
@@ -145,6 +149,82 @@ float tPlasmaLauncher::vfunction143(char param_1, unsigned char param_2)
         result = 2.5f;
     }
     return result;
+}
+
+// FUNCTION: STARFLEETOP 0x004e7949
+tPlasmaLauncher::tPlasmaLauncher(int param_1, fn_004e1e99_arg* param_2)
+    : tBaseWeapon(param_1)
+{
+    static fn_0040ce21_type marker("Medic!");
+    field_470 = false;
+    fWeaponType = param_2->field_00;
+    field_100 = param_2->field_04;
+    field_104 = param_2->field_08;
+    field_108 = param_2->field_0c;
+    field_3c = 0.0f;
+    fSecondCharge = 0.0f;
+    fThirdCharge = 0.0f;
+    fFourthCharge = 0.0f;
+    field_488 = 0.0f;
+    field_498 = 0.0f;
+    field_494 = field_48c = 0.109375f;
+    switch (fWeaponType)
+    {
+    case 0:
+        field_18 = fn_00453c60("PlasmaRLauncher", 220170, 0);
+        vfunction125(0);
+        break;
+    case 1:
+        field_18 = fn_00453c60("PlasmaSLauncher", 126070, 0);
+        vfunction125(1);
+        break;
+    case 2:
+        field_18 = fn_00453c60("PlasmaGLauncher", 78380, 0);
+        vfunction125(2);
+        break;
+    case 3:
+        field_18 = fn_00453c60("PlasmaFLauncher", 46750, 0);
+        vfunction125(3);
+        break;
+    case 4:
+        field_18 = fn_00453c60("PlasmaILauncher", 46750, 0);
+        vfunction125(4);
+        break;
+    case 5:
+        field_18 = fn_00453c60("PlasmaDLauncher", 46750, 0);
+        vfunction125(5);
+        break;
+    case 6:
+        field_18 = fn_00453c60("PlasmaXLauncher", 220170, 0);
+        vfunction125(6);
+        break;
+    case 7:
+        field_18 = fn_00453c60("PlasmaELauncher", 220170, 0);
+        vfunction125(7);
+        break;
+    }
+    field_fc = 0;
+    vfunction65(0);
+    vfunction124(0);
+    // HYPOTHESIS: a tValue<long> at +0x80, a tMinMaxFloat at +0x9c and a float at +0xc0, the
+    // layout tBatterySystem has; tBaseWeapon declares these offsets as padding.
+    tValue<long>* mode = (tValue<long>*)&pad_6c[0x80 - 0x6c];
+    tMinMaxFloat* level = (tMinMaxFloat*)&pad_6c[0x9c - 0x6c];
+    level->vfunction5(0.0f);
+    level->vfunction4(1.0f);
+    if (fWeaponType == 4)
+    {
+        *mode = 0;
+        level->vfunction3(0.0f);
+    }
+    else
+    {
+        *mode = 1;
+        level->vfunction3(1.0f);
+    }
+    *(float*)&pad_6c[0xc0 - 0x6c] = 0.0f;
+    field_4a0 = 0.0;
+    vfunction148();
 }
 
 // FUNCTION: STARFLEETOP 0x004e7bb8
@@ -351,9 +431,17 @@ void tPlasmaLauncher::vfunction65(char param_1)
         vfunction141(0);
         if (param_1 != 8 && param_1 != 10)
             field_fc = 0;
-        field_38 = 5.0f;
+        if (fWeaponType == 4)
+        {
+            field_38 = 5.0f;
     L_004e8c01:
-        field_34 = 1.67f;
+            field_34 = 1.67f;
+        }
+        else
+        {
+            field_38 = 5.0f;
+            field_34 = 1.67f;
+        }
         break;
     case 7:
         field_34 = 2.5f;

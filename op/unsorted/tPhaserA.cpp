@@ -3,6 +3,12 @@
 
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tPhaserA.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/fn_004e2b02_ship_type.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: the per-type table passed with its entry count, of the same kind as
 // tPhaserBank's tables.
@@ -76,8 +82,57 @@ float tPhaserA::vfunction142(char param_1, unsigned char param_2)
     return 0.0f;
 }
 
-// HYPOTHESIS: a per-row byte table; name not known.
+// HYPOTHESIS: the damage table, one row of nine range brackets for each die step from 1 to 6;
+// name not known.
 extern const unsigned char g_00856d98[];
+
+// HYPOTHESIS: the double scale 0x004e492c also applies to the global's count.
+extern double g_00799f68;
+
+// HYPOTHESIS: the flag under which each shot is reported through 0x004d8916.
+extern bool g_0092eabd;
+void fn_004d8916(int param_1, int param_2, float param_3, int param_4, int param_5);
+
+// FUNCTION: STARFLEETOP 0x004e475a
+int tPhaserA::fn_004e475a()
+{
+    // HYPOTHESIS: rolls the damage of one shot, as tPhaserXBank's 0x004e5958 does: a die step from
+    // the global's count and total, adjusted by the conditions below, picks the table's row and
+    // the range its column.
+    fn_0090be9c_type* source = g_0090be9c;
+    int roll = (int)((double)source->vfunction7() * g_00799f68 / (double)source->field_20);
+    float range = field_2c->vfunction108(field_f4, 0);
+    int step = roll + 1 + field_2c->vfunction110(0);
+    fn_004e5958_slot78_type* slot78 = field_2c->vfunction78();
+    if (step > 1 && slot78 != 0 && slot78->vfunction100() == 5)
+        step--;
+    if (vfunction35() && !gObject_0092deb4->vfunction57() && gObject_0092deb4->vfunction27() == 0 && step > 1)
+        step--;
+    int bracket = 0;
+    while (range >= g_00856dd0[bracket])
+    {
+        bracket++;
+        if (bracket >= 9)
+            return 0;
+    }
+    if (step > 6)
+        return 0;
+    int damage = g_00856d98[(step - 1) * 9 + bracket];
+    if (g_0092eabd)
+    {
+        fn_004e2b02_ship_type* ship = vfunction33();
+        int shipID = -1;
+        if (ship != 0)
+            shipID = ship->field_1c;
+        // HYPOTHESIS: the last parameter is the weapon's name, which 0x004d8916 prints with %s; its
+        // unit declares it as an int.
+        fn_004d8916(shipID, fTarget, field_f4, damage, (int)"PhaserA");
+    }
+    fn_004e2b02_ship_type* target = (fn_004e2b02_ship_type*)g_008e1060.fn_0042496f(fTarget);
+    if (target != 0 && target->vfunction32())
+        damage = vfunction101(damage, fTarget);
+    return damage;
+}
 
 // FUNCTION: STARFLEETOP 0x004e48cc
 float tPhaserA::vfunction118(unsigned char param_1)

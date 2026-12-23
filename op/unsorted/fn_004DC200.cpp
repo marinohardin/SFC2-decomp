@@ -133,6 +133,46 @@ void tESG2::vfunction63()
 	field_45 = 0;
 }
 
+void fn_0040e9df(long *value, tSFCStream &s, unsigned char mode, char *name);
+void fn_0040eafc(unsigned char *value, tSFCStream &s, unsigned char mode, char *name);
+void fn_0040eb35(float *value, tSFCStream &s, unsigned char mode, char *name);
+
+// FUNCTION: STARFLEETOP 0x004dc47e
+unsigned tESG2::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tESG2::mStreamOutSystemSpecificData");
+
+	aFlags = tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+	// HYPOTHESIS: the two identical blocks are the original's two cases, written out twice.
+	if ((aFlags & 8) > 0)
+	{
+		aFlags = vfunction24(s, aFlags, mode);
+		fn_0040e9df((long *)&field_4c4, s, mode, "fNumberofBanks");
+		fn_0040e9df((long *)&field_4c8, s, mode, "fCurrentBank");
+		fn_0040eafc((unsigned char *)&field_4c0, s, mode, "fBankUsedthisTimeSlice");
+		for (int i = 0; i < field_4c4; i++)
+		{
+			fn_0040eb35(&field_480[i], s, mode, "fRecoverTimer[i]");
+			fn_0040eb35(&field_490[i], s, mode, "fESGDurationTimer[i]");
+			fn_0040e9df((long *)&field_4a0[i], s, mode, "fDamageRemaining[i]");
+		}
+	}
+	else if ((aFlags & 0x20) <= 0 && (aFlags & 0x80) > 0)
+	{
+		aFlags = vfunction24(s, aFlags, mode);
+		fn_0040e9df((long *)&field_4c4, s, mode, "fNumberofBanks");
+		fn_0040e9df((long *)&field_4c8, s, mode, "fCurrentBank");
+		fn_0040eafc((unsigned char *)&field_4c0, s, mode, "fBankUsedthisTimeSlice");
+		for (int i = 0; i < field_4c4; i++)
+		{
+			fn_0040eb35(&field_480[i], s, mode, "fRecoverTimer[i]");
+			fn_0040eb35(&field_490[i], s, mode, "fESGDurationTimer[i]");
+			fn_0040e9df((long *)&field_4a0[i], s, mode, "fDamageRemaining[i]");
+		}
+	}
+	return aFlags;
+}
+
 // FUNCTION: STARFLEETOP 0x004dc62d
 void tESG2::fn_004dc62d()
 {

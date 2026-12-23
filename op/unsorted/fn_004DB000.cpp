@@ -27,6 +27,49 @@ void tDroneRack::vfunction102()
 		field_484[i] = field_4b4;
 }
 
+// FUNCTION: STARFLEETOP 0x004db6e7
+float tDroneRack::vfunction74(float param_1, float param_2)
+{
+	int count = vfunction106();
+	int reloading = 0;
+	for (int i = 0; i < count; i++)
+	{
+		if (field_484[i] > 0.0f)
+		{
+			reloading++;
+			if (field_480 - g_0083bb28 >= reloading)
+			{
+				field_484[i] -= param_2;
+				if (field_484[i] <= 0.0f)
+				{
+					// MATCH-ONLY: reading the member through a reference here, but not in the
+					// increment, keeps the compiler from reusing the value it read.
+					long& loaded = field_47c;
+					if (count - (loaded - g_0083bb28) > 0)
+					{
+						field_47c++;
+						field_480--;
+					}
+					field_484[i] = 0.0f;
+				}
+			}
+		}
+	}
+	if (field_484[0] > field_484[1])
+		fn_004d871f(&field_484[0], &field_484[1]);
+	if (field_484[0] > field_484[2])
+		fn_004d871f(&field_484[0], &field_484[2]);
+	if (field_484[0] > field_484[3])
+		fn_004d871f(&field_484[0], &field_484[3]);
+	if (field_484[1] > field_484[2])
+		fn_004d871f(&field_484[1], &field_484[2]);
+	if (field_484[1] > field_484[3])
+		fn_004d871f(&field_484[1], &field_484[3]);
+	if (field_484[2] > field_484[3])
+		fn_004d871f(&field_484[2], &field_484[3]);
+	return param_1;
+}
+
 // FUNCTION: STARFLEETOP 0x004db81c
 float tDroneRack::vfunction135(unsigned char param_1)
 {
