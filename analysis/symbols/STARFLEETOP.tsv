@@ -18897,10 +18897,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b2500	function	tSWView3D::mGetTexture	tSWView3D				sdk
 0x006b2520	function	tGDISurface::tGDISurface	tGDISurface				sdk
 0x006b26a0	function	tGDISurface::scalar_deleting_destructor	tGDISurface				sdk
-0x006b26c0	function	tGDISurface::~tGDISurface	tGDISurface				sdk
+0x006b26c0	function	tGDISurface::~tGDISurface	tGDISurface	??1tGDISurface@@MAE@XZ	add		sdk
 0x006b2710	function	fn_006b2710	tGDISurface				vtable
-0x006b2720	function	tGDISurface::mSetPaletteEntries	tGDISurface				sdk
-0x006b27c0	function	tGDISurface::mGetPaletteEntries	tGDISurface				sdk
+0x006b2720	function	tGDISurface::mSetPaletteEntries	tGDISurface	?mSetPaletteEntries@tGDISurface@@UAEEKKPBUtGLRgbQuad@@@Z	add		sdk
+0x006b27c0	function	tGDISurface::mGetPaletteEntries	tGDISurface	?mGetPaletteEntries@tGDISurface@@UAEEKKPAUtGLRgbQuad@@@Z	add		sdk
 0x006b29c0	function	tGDISurfMgr::mInitBackBuffer	tGDISurfMgr				sdk
 0x006b2a95	function	fn_006b2a95					none
 0x006b2ad0	function	tGDISurfMgr::mInitWindowed	tGDISurfMgr				sdk
@@ -18909,8 +18909,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b3196	function	fn_006b3196					none
 0x006b31c5	function	fn_006b31c5					none
 0x006b31d9	function	fn_006b31d9					none
-0x006b3200	function	tGDISurfMgr::mTrueRelease	tGDISurfMgr				sdk
-0x006b3260	function	dmpCreateGDISurfMgr		?fn_006b3260@@YAPAXXZ	add		sdk
+0x006b3200	function	tGDISurfMgr::mTrueRelease	tGDISurfMgr	?mTrueRelease@tGDISurfMgr@@MAEXXZ	add		sdk
+0x006b3260	function	dmpCreateGDISurfMgr		?dmpCreateGDISurfMgr@@YAPAVtGLSurfMgr@@XZ	add		sdk
 0x006b32c0	function	tGLFontEx::mAddRef	tGLFontEx	?mAddRef@tGLFontEx@@UAEJXZ	claim		claim
 0x006b32d0	function	tChannelAttributes::mGet3DSoundProfile	tChannelAttributes	?mGet3DSoundProfile@tChannelAttributes@@UAEPAVt3DSoundProfile@@XZ	claim		claim
 0x006b32e0	function	tScriptMapData::mGetItemList	tScriptMapData	?mGetItemList@tScriptMapData@@QBEABV?$vector@VtMapObject@@V?$allocator@VtMapObject@@@std@@@std@@XZ	claim		claim
@@ -18921,10 +18921,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b3330	function	fn_006b3330	tSysMemSurf				vtable
 0x006b3340	function	fn_006b3340	tD3DViewSurfMgr				vtable
 0x006b3350	function	fn_006b3350	tListMemberWithHandle				vtable
-0x006b3360	function	tDDSurfMgr::mResetDataMembers	tDDSurfMgr				sdk
-0x006b3440	function	fn_006b3440					none
-0x006b37b0	function	tDDSurfMgr::mDone	tDDSurfMgr				sdk
-0x006b3e10	function	fn_006b3e10	tDDSurfMgr	?fn_006b3e10@tDDSurfMgr@@QAE_NXZ	claim		none
+0x006b3360	function	tDDSurfMgr::mResetDataMembers	tDDSurfMgr	?mResetDataMembers@tDDSurfMgr@@IAEXXZ	add		sdk
+0x006b3440	function	fn_006b3440	tDDSurfMgr	??_GtDDSurfMgr@@UAEPAXI@Z	add		none
+0x006b37b0	function	tDDSurfMgr::mDone	tDDSurfMgr	?mDone@tDDSurfMgr@@UAEXXZ	add		sdk
+0x006b3e10	function	fn_006b3e10	tDDSurfMgr	?mInitInterfaces@tDDSurfMgr@@IAEEXZ	claim		none
 0x006b3f80	function	tDDSurfMgr::mDDThrow	tDDSurfMgr	?mDDThrow@tDDSurfMgr@@IAAXJPBDH0ZZ	claim		claim
 0x006b3ffe	function	fn_006b3ffe					none
 0x006b4010	function	tDDSurfMgr::mDDCheck	tDDSurfMgr	?mDDCheck@tDDSurfMgr@@IAAEJPBDH0ZZ	claim		claim
@@ -18933,12 +18933,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b4360	function	tDDSurfMgr::mSetDisplayMode	tDDSurfMgr	?mSetDisplayMode@tDDSurfMgr@@QAE_NHHH@Z	claim		claim
 0x006b4460	function	tDDSurfMgr::mRestoreDisplayMode	tDDSurfMgr	?mRestoreDisplayMode@tDDSurfMgr@@QAE_NXZ	claim		claim
 0x006b4540	function	tDDSurfMgr::mInitBuffers	tDDSurfMgr	?mInitBuffers@tDDSurfMgr@@QAE_NH@Z	claim		claim
-0x006b4a50	function	tDDSurfMgr::mSetupPalette	tDDSurfMgr				sdk
-0x006b4b10	function	tDDSurfMgr::mPause	tDDSurfMgr	?fn_006b4b10@tDDSurfMgr@@QAEXH@Z	callers		sdk
+0x006b4a50	function	tDDSurfMgr::mSetupPalette	tDDSurfMgr	?mSetupPalette@tDDSurfMgr@@IAEJXZ	add		sdk
+0x006b4b10	function	tDDSurfMgr::mPause	tDDSurfMgr	?mPause@tDDSurfMgr@@IAEEE@Z	add		sdk
 0x006b4be0	function	fn_006b4be0					none
 0x006b4f7d	function	fn_006b4f7d					none
-0x006b4fc0	function	tDDSurfMgr::mTrueRelease	tDDSurfMgr				sdk
-0x006b4fe0	function	dmpCreateDDSurfMgr		?fn_006b4fe0@@YAPAXXZ	add		sdk
+0x006b4fc0	function	tDDSurfMgr::mTrueRelease	tDDSurfMgr	?mTrueRelease@tDDSurfMgr@@MAEXXZ	add		sdk
+0x006b4fe0	function	dmpCreateDDSurfMgr		?dmpCreateDDSurfMgr@@YAPAVtGLSurfMgr@@XZ	add		sdk
 0x006b5060	function	GetWindowWidth		?fn_006b5060@@YAHH@Z	add		sdk
 0x006b5090	function	GetWindowHeight		?fn_006b5090@@YAHH@Z	add		sdk
 0x006b50c0	function	tGLDC::_mTextOut	tGLDC	?_mTextOut@tGLDC@@IAEEKHHHPBXEH@Z	callers		sdk
@@ -18962,12 +18962,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b68c9	function	fn_006b68c9					none
 0x006b68f9	function	fn_006b68f9					none
 0x006b6911	function	fn_006b6911					none
-0x006b6960	function	fn_006b6960					none
+0x006b6960	function	fn_006b6960		?EmitTransparentRun@@YAKPAXKHI@Z	add		none
 0x006b69d6	function	fn_006b69d6					none
-0x006b6a10	function	fn_006b6a10					none
-0x006b6af0	function	fn_006b6af0					none
+0x006b6a10	function	fn_006b6a10		?ConvertToNative@@YAIABVtGLPixFmt@@IPBUtGLRgbQuad@@@Z	add		none
+0x006b6af0	function	fn_006b6af0		?EmitRun@@YAKPAXKHABVtGLPixFmt@@IIPBUtGLRgbQuad@@E@Z	add		none
 0x006b6d4d	function	fn_006b6d4d					none
-0x006b6d80	function	fn_006b6d80					none
+0x006b6d80	function	fn_006b6d80		?EmitAntiRun@@YAKPAXKHABVtGLPixFmt@@IPBXPBUtGLRgbQuad@@E@Z	add		none
 0x006b703a	function	fn_006b703a					none
 0x006b7065	function	fn_006b7065					none
 0x006b7095	function	fn_006b7095					none
@@ -19703,7 +19703,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006dfb90	function	fn_006dfb90					none
 0x006dfc10	function	fn_006dfc10					none
 0x006dfc40	function	std::vector<nDatabase::tStreamDatabaseStorage::tBlock,std::allocator<nDatabase::tStreamDatabaseStorage::tBlock>_>::insert	std::vector<nDatabase::tStreamDatabaseStorage::tBlock,std::allocator<nDatabase::tStreamDatabaseStorage::tBlock>_>				mangled
-0x006dfe40	function	fn_006dfe40	tTagInfo				vtable
+0x006dfe40	function	fn_006dfe40	tTagInfo	?_Destroy@?$vector@PAVtCoopThread@@V?$allocator@PAVtCoopThread@@@std@@@std@@IAEXPAPAVtCoopThread@@0@Z	add		vtable
 0x006dfe50	function	fn_006dfe50					none
 0x006dfe90	function	fn_006dfe90					none
 0x006dff00	function	fn_006dff00					none
