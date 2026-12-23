@@ -251,7 +251,6 @@ tMemberCallback< tMetaClientNewsCtlrC, tNewsStory* > CreateCallback( tMetaClient
 // one the deleting destructor and for_each's unwinding call; its body (storing the base
 // vtable) is the same as ~tCallback's, which the analysis names at this address.
 // FUNCTION: STARFLEETOP 0x005de78d
-// FUNCTION: STARFLEETOP 0x005de770
 // FUNCTION: STARFLEETOP 0x005de660
 template<>
 inline tMemberCallback< tMetaClientNewsCtlrC, tNewsStory* >::~tMemberCallback()
@@ -308,10 +307,7 @@ tMemberCallback< tMetaClientNewsCtlrC, tMetaClientNewsCtlrC::tMenuItem::eType > 
 // specialization so that its annotation names the one instance. The out-of-line copy is the
 // one the deleting destructor calls; its body (storing the base vtable) is the same as
 // ~tCallback's, which the analysis names at this address.
-// HYPOTHESIS: 0x005de7a9 is tCallback's own deleting destructor (~tCallback inlined); it sits
-// here, as 0x005de770 does above, until a template destructor in a header can claim it.
 // FUNCTION: STARFLEETOP 0x005de7c6
-// FUNCTION: STARFLEETOP 0x005de7a9
 // FUNCTION: STARFLEETOP 0x005de6c5
 template<>
 inline tMemberCallback< tMetaClientNewsCtlrC, tMetaClientNewsCtlrC::tMenuItem::eType >::~tMemberCallback()
@@ -350,6 +346,15 @@ void fn_005de731( tMetaClientNewsCtlrC::tMenuItem** range[2], const tMemberCallb
 {
 	std::for_each( range[0], range[1], callback );
 }
+
+// The deleting destructors of tCallback itself, for the three results of the member callbacks
+// above, whose destructors store its vftables. ~tCallback is expanded in them, so no source line
+// leads to them.
+// FUNCTION: STARFLEETOP 0x005de770 ??_G?$tCallback@PAVtNewsStory@@@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x005de7a9 ??_G?$tCallback@W4eType@tMenuItem@tMetaClientNewsCtlrC@@@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x005de7e2 ??_G?$tCallback@PAVtMenuItem@tMetaClientNewsCtlrC@@@@UAEPAXI@Z
 
 // MATCH-ONLY: the library's template _Sort_0 (std::sort's body), written out as this
 // instance's explicit specialization so that its annotation names the one instance; the body
