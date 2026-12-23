@@ -6930,7 +6930,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e4fc2	function	fn_004e4fc2	tPhaserB	?vfunction118@tPhaserB@@UAEME@Z	claim		none
 0x004e4fda	function	fn_004e4fda	tPhaserB	?vfunction114@tPhaserB@@UAEMEHH@Z	claim		none
 0x004e5022	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect	?fn_004e5022@tPhaserB@@QAEXM@Z	claim		rtti
-0x004e50eb	function	fn_004e50eb	tPhaserB				vtable
+0x004e50eb	function	fn_004e50eb	tPhaserB	?vfunction136@tPhaserB@@UAEHD@Z	claim		vtable
 0x004e5218	function	fn_004e5218					none
 0x004e5222	function	fn_004e5222					none
 0x004e5238	function	tPhaserB_Creator::tPhaserB_Creator	tPhaserB_Creator	??0tPhaserB_Creator@@QAE@XZ	claim		claim
