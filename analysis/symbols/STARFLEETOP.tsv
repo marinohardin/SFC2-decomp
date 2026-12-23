@@ -18965,7 +18965,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b6960	function	EmitTransparentRun		?EmitTransparentRun@@YAKPAXKHI@Z	claim		claim
 0x006b69d6	function	fn_006b69d6					none
 0x006b6a10	function	fn_006b6a10		?ConvertToNative@@YAIABVtGLPixFmt@@IPBUtGLRgbQuad@@@Z	claim		none
-0x006b6af0	function	fn_006b6af0		?EmitRun@@YAKPAXKHABVtGLPixFmt@@IIPBUtGLRgbQuad@@E@Z	add		none
+0x006b6af0	function	fn_006b6af0		?EmitRun@@YAKPAXKHABVtGLPixFmt@@IIPBUtGLRgbQuad@@E@Z	claim		none
 0x006b6d4d	function	fn_006b6d4d					none
 0x006b6d80	function	fn_006b6d80		?EmitAntiRun@@YAKPAXKHABVtGLPixFmt@@IPBXPBUtGLRgbQuad@@E@Z	add		none
 0x006b703a	function	fn_006b703a					none
