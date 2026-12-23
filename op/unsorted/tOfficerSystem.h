@@ -11,7 +11,11 @@
 class tOfficerSystem : public tRepairableShipSystem
 {
 public:
-    // body at 0x0043a2b3
+    // body at 0x0043a2b3; tWeaponsOfficerSystem's constructor (0x0043ccf9) passes its own four
+    // arguments on. HYPOTHESIS: the argument types, as in tEngineGroupSystem.
+    tOfficerSystem(fn_owner_type* param_1, int param_2, int* param_3, int param_4);
+    // MATCH-ONLY: no such constructor is known in the original; the units that construct a
+    // derived class only to get its vftable emitted (tCaptainOfficerSystem.cpp) use it.
     tOfficerSystem();
     // body at 0x0043a4dc; inline below, as the derived destructors hold a copy of it (0x0043a830).
     virtual ~tOfficerSystem();

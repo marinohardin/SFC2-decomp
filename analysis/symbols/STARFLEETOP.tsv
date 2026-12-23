@@ -2121,7 +2121,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00439ff6	function	fn_00439ff6	tProbeSystem	?vfunction72@tProbeSystem@@UAEMXZ	claim		none
 0x0043a03d	function	fn_0043a03d	tProbeSystem	?vfunction76@tProbeSystem@@UAEMMM@Z	claim		none
 0x0043a0db	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
-0x0043a2b3	function	tOfficerSystem::tOfficerSystem	tOfficerSystem				rtti
+0x0043a2b3	function	tOfficerSystem::tOfficerSystem	tOfficerSystem	??0tOfficerSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	add		rtti
 0x0043a499	function	fn_0043a499	tOfficerSystem	?vfunction101@tOfficerSystem@@UAEJXZ	claim		none
 0x0043a4a0	function	fn_0043a4a0	tCloakSystem	?vfunction101@tCloakSystem@@UAEHXZ	claim		none
 0x0043a4a7	function	fn_0043a4a7	tOfficerSystem	?vfunction105@tOfficerSystem@@UAEXABVtString@@@Z	claim		none
@@ -2213,7 +2213,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043ca04	function	fn_0043ca04	tSecurityOfficerSystem	?fn_0043ca04@tSecurityOfficerSystem@@QAE_NH@Z	claim		none
 0x0043ca2b	function	fn_0043ca2b	tSecurityOfficerSystem	?fn_0043ca2b@tSecurityOfficerSystem@@QAE_NH@Z	claim		none
 0x0043ca94	function	fn_0043ca94	tSecurityOfficerSystem				vtable
-0x0043ccf9	function	tWeaponsOfficerSystem::tWeaponsOfficerSystem	tWeaponsOfficerSystem				rtti
+0x0043ccf9	function	tWeaponsOfficerSystem::tWeaponsOfficerSystem	tWeaponsOfficerSystem	??0tWeaponsOfficerSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	claim		rtti
 0x0043cdfa	function	tWeaponsOfficerSystem::scalar_deleting_destructor	tWeaponsOfficerSystem				rtti
 0x0043ce16	function	tWeaponsOfficerSystem::~tWeaponsOfficerSystem	tWeaponsOfficerSystem				rtti
 0x0043ce89	function	fn_0043ce89					none
