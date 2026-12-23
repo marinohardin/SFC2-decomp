@@ -6672,7 +6672,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ddccf	function	tESG_Creator::tESG_Creator	tESG_Creator	??0tESG_Creator@@QAE@XZ	claim		claim
 0x004ddce1	function	fn_004ddce1	tESG_Creator	?vfunction3@tESG_Creator@@UAEPADXZ	claim		none
 0x004ddce7	function	fn_004ddce7	tESG_Creator	?vfunction2@tESG_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
-0x004ddddd	function	tESGLance::tESGLance	tESGLance	??0tESGLance@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
+0x004ddddd	function	tESGLance::tESGLance	tESGLance	??0tESGLance@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		rtti
 0x004ddea1	function	fn_004ddea1	tESGLance				vtable
 0x004ddee6	function	fn_004ddee6	tESGLance	?vfunction148@tESGLance@@UAEXXZ	claim		none
 0x004ddf0b	function	fn_004ddf0b	tESGLance	?vfunction133@tESGLance@@UAEHXZ	claim		none
