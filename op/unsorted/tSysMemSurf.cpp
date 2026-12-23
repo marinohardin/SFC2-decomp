@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSysMemSurf.cpp
-// Functions: 0x006a2a00 to 0x006a2b00, 7 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+//	tSysMemSurf.cpp: tSysMemSurf members (original file unknown).
+
+#include "unsorted/tSysMemSurf.h"
+
+// FUNCTION: STARFLEETOP 0x006a2ac0
+unsigned char tSysMemSurf::mLock()
+{
+	if (!field_58) {
+		return 0;
+	}
+
+	field_54++;
+	return 1;
+}
