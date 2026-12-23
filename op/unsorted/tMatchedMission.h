@@ -30,8 +30,28 @@ public:
 	// 0x004249c0 maps the removed one to, on the record 0x005edc3b returns.
 	void fn_005ee5d4( tEntity *pEntity );
 
-	// HYPOTHESIS: the members after tStreamable's are not recovered yet.
-	int8u field_0c[0x134 - 0x0c];
+	// The members after tStreamable's, in the sizes StreamOut (0x0053c8b4) shows. Their classes are
+	// held as bytes: the streamables' names are not recovered, and <string> and <vector> stay out of
+	// this header.
+	int8u field_0c[0x10];		// a streamable
+	int8u field_1c[0x10];		// std::string
+	int32u field_2c;
+	int8u field_30[0x30];		// a streamable
+	int8u field_60[0x14];		// a streamable
+	int8u field_74[0x10];		// std::string
+	int8u field_84[0x18];		// a streamable
+	int8u field_9c[0x10];		// std::vector
+	int32u field_ac;
+	int32u field_b0;
+	int8u field_b4[0x20];		// a streamable
+	int8u field_d4[0x20];		// a streamable
+	int32u field_f4;
+	int32u field_f8;
+	int8u field_fc[0x10];		// std::string
+	int8u field_10c[0x10];		// std::string
+	int8u field_11c[0x10];		// std::string
+	int32u field_12c;
+	int32u field_130;
 };
 
 // HYPOTHESIS: 0x134 from one use only: nStoredProcedureArguments::tPushMatchedMission streams a
