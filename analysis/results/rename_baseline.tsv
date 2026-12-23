@@ -263,3 +263,4 @@ address	base symbol	new symbol
 0x0051ac5b	?fn_0051ac5b@@YGJJ@Z	?fn_0051ac5b@tAIShieldReinforcementOfficer@@QAEJJ@Z
 0x0047378b	?FUN_0047378b@@YGHH@Z	?FUN_0047378b@tState_Multiplayer@tState_Namespace_Multiplayer@@QAEHH@Z
 0x004aff50	?fn_004aff50@@YI_NPAXHABUtPoint3@@M@Z	?fn_004aff50@fn_0092f478_object@@QAE_NABUtPoint3@@M@Z
+0x00528a4d	?fn_00528a4d@@YIPAXPAXHJJJPBJD@Z	??0tObject_00528a11@@QAE@HHHABUtPoint3@@D@Z
