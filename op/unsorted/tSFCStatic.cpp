@@ -7,8 +7,11 @@
 
 #include "unsorted/tSFCStatic.h"
 #include "unsorted/tListBox_Base.h"	// fn_005381a3, c_00c68c24_Object
+#include "unsorted/tAsset.h"
+#include "Tiger/tgStrMgr.h"
 #include "Tiger/tsay.h"
 
+extern tStrMgrCore g_0092e458;
 extern tSay g_00c693a0;
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
 void fn_006c9980( const char *message );	// HYPOTHESIS: empty in the release build
@@ -105,4 +108,58 @@ void tSFCStatic::vfunction24( const tString &s )
 		field_a0[ i ] = text[ i ];
 	field_a0[ field_a4 ] = 0;
 	fn_0045f4c2();
+}
+
+// FUNCTION: STARFLEETOP 0x004cc48a
+void tSFCStatic::vfunction37( tAsset *asset )
+{
+	tStaticTextAsset *text = dynamic_cast< tStaticTextAsset * >( asset );
+	// The original tests the asset here, not the result of the cast.
+	if ( asset )
+	{
+		field_34.mSet( 0, 0, text->field_5C, text->field_5E );
+		field_48 = asset->field_04;
+		field_ac = (unsigned short)text->field_8C;
+
+		int size = text->field_88 & 0xff;
+		switch ( text->field_88 >> 24 )
+		{
+		case 2:
+			field_b4 = 1;
+			break;
+		case 3:
+			field_b4 = 2;
+			break;
+		case 4:
+			field_b4 = 3;
+			break;
+		default:
+			field_b4 = 0;
+			break;
+		}
+		if ( field_b0 )
+			field_b0->vfunction11();
+		field_b0 = fn_004be773( 0, size );
+		field_b8 = size;
+
+		// HYPOTHESIS: a text with a '.' inside is the name of a notifier to join; any other is looked
+		// up in the string table.
+		tString &name = text->field_60;
+		int length = name.mStrLen();
+		if ( length )
+		{
+			int dot = name.find( '.' );
+			if ( dot >= 0 && dot < length )
+				fn_00684920( name );
+			else
+			{
+				int index = g_0092e458.mGetStringIndex( name );
+				if ( index > 0 )
+				{
+					const tString &string = g_0092e458.mGetString( index );
+					vfunction24( string );
+				}
+			}
+		}
+	}
 }
