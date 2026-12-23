@@ -11,3 +11,11 @@ iTruth tClockPart::Test_tClockPart( void )
 	catch (tPartBindingException)	{ return kFalse; }
 	return kTrue;
 }
+
+// FUNCTION: STARFLEETOP 0x00640640
+iTruth tDebugPart::Test_tDebugPart( void )
+{
+	try	{ tDebugPart *test = tDebugPart::Search_tDebugPart(); }
+	catch (tPartBindingException)	{ return kFalse; }
+	return kTrue;
+}
