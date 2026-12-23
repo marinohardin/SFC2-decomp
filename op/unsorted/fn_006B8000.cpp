@@ -135,3 +135,96 @@ int tView3DExt::mClip( int count, unsigned int flags )
 
 	return clippedCount;
 }
+
+// HYPOTHESIS: the exe holds these five tests four times over in 0x006b88a0, dead ones included, so
+// they were an inline function or a macro there. Its name is not known.
+static inline void fn_006b88a0_UpdateClipFlags( tView3DExt::tPolyVtx &vtx, unsigned int clipFlags )
+{
+	float w = vtx.field_0x10;
+
+	if ((clipFlags & 0x800) && vtx.field_0x08 < w * tView3DExt::fClipMin.y)
+		vtx.field_0x00 |= 0x800;
+	if ((clipFlags & 0x400) && vtx.field_0x04 > w * tView3DExt::fClipMax.x)
+		vtx.field_0x00 |= 0x400;
+	if ((clipFlags & 0x1000) && vtx.field_0x08 > w * tView3DExt::fClipMax.y)
+		vtx.field_0x00 |= 0x1000;
+	if ((clipFlags & 0x2000) && vtx.field_0x0c < -w)
+		vtx.field_0x00 |= 0x2000;
+	if ((clipFlags & 0x4000) && vtx.field_0x0c > w)
+		vtx.field_0x00 |= 0x4000;
+}
+
+// Moves the end of the line that lies outside the plane onto it. The moved end's outcode is
+// computed again for the planes still to come. Returns 0 when both ends are outside one plane.
+// FUNCTION: STARFLEETOP 0x006b88a0
+unsigned char tView3DExt::mClipLineToPlane( tPolyVtx *a, tPolyVtx *b, unsigned int flags, unsigned int bit, unsigned int axis, float plane )
+{
+	tPolyVtx *in;
+	tPolyVtx *out;
+
+	if (a->field_0x00 & bit)
+	{
+		if (b->field_0x00 & bit)
+			return 0;
+		in = b;
+		out = a;
+	}
+	else if (b->field_0x00 & bit)
+	{
+		in = a;
+		out = b;
+	}
+	else
+		return 1;
+
+	float outDist = (&out->field_0x04)[axis] - plane * out->field_0x10;
+	float inDist = (&in->field_0x04)[axis] - plane * in->field_0x10;
+	float t = outDist / (outDist - inDist);
+
+	out->field_0x04 += (in->field_0x04 - out->field_0x04) * t;
+	out->field_0x08 += (in->field_0x08 - out->field_0x08) * t;
+	out->field_0x0c += (in->field_0x0c - out->field_0x0c) * t;
+	out->field_0x10 += (in->field_0x10 - out->field_0x10) * t;
+
+	if (flags & 1)
+	{
+		out->field_0x2c += (in->field_0x2c - out->field_0x2c) * t;
+		out->field_0x30 += (in->field_0x30 - out->field_0x30) * t;
+	}
+
+	out->field_0x34 += (in->field_0x34 - out->field_0x34) * t;
+	out->field_0x38 += (in->field_0x38 - out->field_0x38) * t;
+	out->field_0x3c += (in->field_0x3c - out->field_0x3c) * t;
+
+	unsigned int clipFlags = (out->field_0x00 | in->field_0x00) & ~bit;
+	out->field_0x00 = 0;
+
+	switch (bit)
+	{
+		case 0x200:
+			clipFlags &= 0x7c00;
+			if (clipFlags)
+				fn_006b88a0_UpdateClipFlags(*out, clipFlags);
+			break;
+
+		case 0x800:
+			clipFlags &= 0x7400;
+			if (clipFlags)
+				fn_006b88a0_UpdateClipFlags(*out, clipFlags);
+			break;
+
+		case 0x400:
+			clipFlags &= 0x7000;
+			if (clipFlags)
+				fn_006b88a0_UpdateClipFlags(*out, clipFlags);
+			break;
+
+		case 0x1000:
+			clipFlags &= 0x6000;
+			if (clipFlags)
+				fn_006b88a0_UpdateClipFlags(*out, clipFlags);
+			break;
+	}
+
+	return (a->field_0x00 & b->field_0x00 & 0x7e00) ? false : true;
+}
