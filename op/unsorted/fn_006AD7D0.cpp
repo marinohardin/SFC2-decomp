@@ -190,3 +190,22 @@ unsigned char tEdge::mStepLeft()
 	field_0038 += field_0008;
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x006add10
+unsigned char tEdge::mStepRight()
+{
+	if (--field_0000 <= 0)
+	{
+		while (g_00c7c4b0 != g_00c7c424)
+		{
+			mNewRight();
+			if (field_0000 > 0)
+			{
+				return 1;
+			}
+		}
+		return 0;
+	}
+	field_0020 += field_0004;
+	return 1;
+}
