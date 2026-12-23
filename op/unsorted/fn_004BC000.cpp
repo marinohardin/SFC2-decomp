@@ -3,6 +3,9 @@
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
+#include "unsorted/tNetMsg_kMoveTo.h"
+#include "unsorted/tApplication.h"
+#include "unsorted/tAIHelmOfficer.h"
 
 extern tEntityMgr g_008e1060;
 
@@ -57,5 +60,31 @@ void tState_Tactical::fn_004bc5fc(int param_1)
 		msg.field_0x4 = heading;
 		msg.field_0x6 = 0;
 		((tEntityShip *)ship)->fn_00414bfa(&msg);
+	}
+}
+
+extern bool g_0091a1cc;
+extern double g_0091a1d0;	// HYPOTHESIS: the "OrderDelay" setting, read once
+
+// HYPOTHESIS: the analysis named it for the message it builds; it hands its argument's two longs
+// at +0x18 and +0x1c to 0x004bc55a, as 0x004b35db does.
+// FUNCTION: STARFLEETOP 0x004bc846
+void tState_Tactical::fn_004bc846(long *event)
+{
+	if (!g_0091a1cc)
+	{
+		g_0091a1d0 = (unsigned long)g_p008cc580->vfunction5("UI", "OrderDelay", 0);
+		g_0091a1cc = true;
+	}
+	if (g_008e1060.fn_004249c0(g_008e1060.mGetPlayersControledEntity()))
+	{
+		tPoint3 point;
+		if (fn_004bc55a(event[6], event[7], (char *)&point))
+		{
+			tID id = ((tObject_00525081 *)&g_008e1060)->fn_00525081();
+			tNetMsg_kMoveTo msg;
+			msg.field_4 = point;
+			((tEntityShip *)g_008e1060.fn_0042496f(id))->fn_00414cad(&msg);
+		}
 	}
 }
