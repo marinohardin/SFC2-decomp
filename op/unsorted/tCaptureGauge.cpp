@@ -10,7 +10,7 @@
 // tPushToggle is in unsorted/tPushToggle.h (its factory 0x004c8f19 allocates 0x184 bytes, so
 // the members to 0x184 are its own); empty lines keep the line numbers.
 #include "unsorted/tShadowBase.h"	// tValueCaptureStat
-
+#include "unsorted/tListBox_Base.h"	// g_00c69100, tSurface
 
 
 
@@ -25,11 +25,12 @@ class tCaptureGauge : public tPushToggle
 public:
 	tCaptureGauge();
 	virtual void vfunction1( long param_1 );
+	virtual void vfunction8( const tRect *area );
 	// HYPOTHESIS: three setters for the stat's values, not yet rebuilt.
 	void fn_004ca4b3( long param_1 );
 	void fn_004ca4e7( long param_1 );
 	void fn_004ca4ff( float param_1 );
-	int field_184;
+	c_tScrollBar_FieldA8 *field_184;
 	int field_188;
 	int field_18c;
 	float field_190;
@@ -65,5 +66,31 @@ void tCaptureGauge::vfunction1( long param_1 )
 			}
 		}
 		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004ca522
+void tCaptureGauge::vfunction8( const tRect *area )
+{
+	if ( field_14 == 0 || area == 0 )
+		return;
+
+	tObjBase::vfunction8( area );
+
+	if ( field_184 == 0 )
+	{
+		// HYPOTHESIS: the image's id is the first of the sprite control's vector at +0x14c.
+		field_184 = g_00c69100.fn_00677380( (int)(*(std::vector< void * > *)&field_144.field_08)[ 0 ] );
+		if ( field_184 == 0 )
+			return;
+	}
+
+	if ( field_190 > 0.0f )
+	{
+		tRect r( field_34 );
+		float share = field_190;
+		r.left = r.right - field_34.mWidth() * share;
+		r.mClip( area );
+		field_14->fn_00675280( field_184, field_3C.x, field_3C.y, &r, 0, 1 );
 	}
 }

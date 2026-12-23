@@ -5836,7 +5836,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ca4b3	function	fn_004ca4b3		?fn_004ca4b3@tCaptureGauge@@QAEXJ@Z	add		none
 0x004ca4e7	function	fn_004ca4e7		?fn_004ca4e7@tCaptureGauge@@QAEXJ@Z	add		none
 0x004ca4ff	function	fn_004ca4ff		?fn_004ca4ff@tCaptureGauge@@QAEXM@Z	add		none
-0x004ca522	function	fn_004ca522	tCaptureGauge				vtable
+0x004ca522	function	fn_004ca522	tCaptureGauge	?vfunction8@tCaptureGauge@@UAEXPBUtRect@@@Z	claim		vtable
 0x004ca5fb	function	fn_004ca5fb					none
 0x004ca630	function	fn_004ca630					none
 0x004ca6ac	function	fn_004ca6ac	tCloakButton	?vfunction2@tCloakButton@@UAEX_N@Z	claim		none
