@@ -1,5 +1,6 @@
 #include "dmp3d/dx6/d3denum.h"
 #include <ddraw.h>
+#include <d3d.h>
 #include "unsorted/tGLRectI.h"
 #include "unsorted/fn_006B7000.h"
 
@@ -9,6 +10,12 @@ typedef HRESULT (WINAPI *tDirectDrawEnumerateEx)(tEnumCallbackEx, void *, DWORD)
 extern HRESULT (*g_fnAppConfirmFn)(_DDCAPS_DX7 *, _D3DDeviceDesc *);    // 0x00c7c630
 extern int g_bRefRastEnumerated;    // 0x00c7c61c
 extern D3DEnum_DriverInfo *g_pFirstDriver;    // 0x00c7c624
+extern D3DEnum_DriverInfo *g_pCurrentDriver;    // 0x00c7c62c
+extern LPDIRECTDRAW2 g_pDD;    // 0x00c7c618
+EXTERN_C const GUID IID_IDirectDraw4;    // the toolchain's ddraw.h predates it
+EXTERN_C const GUID IID_IDirect3D3;    // likewise d3d.h
+
+HRESULT WINAPI Enum3DDevicesCallback(GUID *guid, char *description, char *name, _D3DDeviceDesc *halDesc, _D3DDeviceDesc *helDesc, void *context);    // 0x006b7b80
 
 BOOL WINAPI DirectDrawEnumCallbackEx(GUID *guid, char *description, char *name, void *context, HMONITOR__ *monitor);    // 0x006b79f0
 BOOL WINAPI DirectDrawEnumCallback(GUID *guid, char *description, char *name, void *context);    // 0x006b7f00
@@ -448,4 +455,69 @@ HRESULT D3DEnum_EnumerateDevices(HRESULT (*confirm)(_DDCAPS_DX7 *, _D3DDeviceDes
 		DirectDrawEnumerateA(DirectDrawEnumCallback, 0);
 
 	return D3DEnum_SelectDefaultDriver(0);
+}
+
+// Adds a driver to the list when it has at least one usable device; the primary driver, which has
+// no GUID, becomes the current one.
+// HYPOTHESIS: the original asks for the DirectX 6 interfaces, which the toolchain's headers predate;
+// the DirectX 5 ones used here have the same methods in the slots called.
+// FUNCTION: STARFLEETOP 0x006b79f0
+BOOL WINAPI DirectDrawEnumCallbackEx(GUID *guid, char *description, char *name, void *context, HMONITOR__ *monitor)
+{
+	LPDIRECTDRAW pDD;
+	if (FAILED(DirectDrawCreate(guid, &pDD, 0)))
+		return 1;
+
+	if (FAILED(pDD->QueryInterface(IID_IDirectDraw4, (void **)&g_pDD)))
+	{
+		pDD->Release();
+		return 1;
+	}
+	pDD->Release();
+
+	LPDIRECT3D2 pD3D;
+	if (FAILED(g_pDD->QueryInterface(IID_IDirect3D3, (void **)&pD3D)))
+	{
+		g_pDD->Release();
+		return 1;
+	}
+
+	D3DEnum_DriverInfo *driver = new D3DEnum_DriverInfo;
+	if (driver == 0)
+		return 0;
+
+	ZeroMemory(driver, sizeof(D3DEnum_DriverInfo));
+	if (guid != 0)
+	{
+		driver->field_0x000 = *guid;
+		driver->field_0x010 = &driver->field_0x000;
+	}
+	strncpy(driver->field_0x014, description, 39);
+	strncpy(driver->field_0x03c, name, 39);
+	driver->field_0x35c = monitor;
+
+	driver->field_0x064[0] = sizeof(driver->field_0x064);
+	driver->field_0x1e0[0] = sizeof(driver->field_0x1e0);
+	g_pDD->GetCaps((LPDDCAPS)driver->field_0x064, (LPDDCAPS)driver->field_0x1e0);
+
+	pD3D->EnumDevices(Enum3DDevicesCallback, driver);
+
+	if (driver->field_0x364 != 0)
+	{
+		D3DEnum_DriverInfo **link = &g_pFirstDriver;
+		while (*link != 0)
+			link = &(*link)->field_0x368;
+		*link = driver;
+
+		if (guid == 0)
+			g_pCurrentDriver = driver;
+	}
+	else
+	{
+		delete driver;
+	}
+
+	pD3D->Release();
+	g_pDD->Release();
+	return 1;
 }

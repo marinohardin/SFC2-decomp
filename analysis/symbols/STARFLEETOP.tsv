@@ -18978,7 +18978,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b7700	function	Draw32BitRunLenSpriteTo32BitSurface		?Draw32BitRunLenSpriteTo32BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z	claim		sdk
 0x006b7900	function	D3DEnum_FreeResources		?D3DEnum_FreeResources@@YAXXZ	claim		sdk
 0x006b7980	function	D3DEnum_EnumerateDevices		?D3DEnum_EnumerateDevices@@YAJP6AJPAU_DDCAPS_DX7@@PAU_D3DDeviceDesc@@@Z@Z	claim		sdk
-0x006b79f0	function	fn_006b79f0		?DirectDrawEnumCallbackEx@@YGHPAU_GUID@@PAD1PAXPAUHMONITOR__@@@Z	add		none
+0x006b79f0	function	fn_006b79f0		?DirectDrawEnumCallbackEx@@YGHPAU_GUID@@PAD1PAXPAUHMONITOR__@@@Z	claim		none
 0x006b7f20	function	D3DEnum_SelectDefaultDriver		?D3DEnum_SelectDefaultDriver@@YAJK@Z	add		sdk
 0x006b80c0	function	fn_006b80c0		?RefreshListForDesktopCompatibility@@YAXXZ	claim		none
 0x006b8160	function	D3DEnum_GetFirstDriver		?D3DEnum_GetFirstDriver@@YAPAUD3DEnum_DriverInfo@@XZ	add		sdk
