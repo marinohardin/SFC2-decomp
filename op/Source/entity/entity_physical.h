@@ -100,7 +100,9 @@ public:
 	virtual void vfunction11(); virtual void vfunction12();
 	virtual void vfunction13(); virtual void vfunction14(); virtual void vfunction15();
 	virtual void vfunction16(); virtual void vfunction17(); virtual void vfunction18();
-	virtual void vfunction19(); virtual void vfunction20(); virtual void vfunction21();
+	virtual void vfunction19(); virtual void vfunction20();
+	// HYPOTHESIS: (point to fill, piece number); 0x0041b657 passes a zeroed tPoint3 and an int.
+	virtual void vfunction21(tPoint3 *aPoint, int aPiece);
 	virtual void vfunction22(); virtual void vfunction23(); virtual void vfunction24();
 	// HYPOTHESIS: slots 25 and 26 return floats; 0x004160ee subtracts the second from the first.
 	virtual float vfunction25();
