@@ -241,7 +241,7 @@ float tPlasmaLauncher::vfunction114(unsigned char param_1, int param_2, int para
 {
     if (param_3 > 10)
         param_3 = 10;
-    return g_007a8cb4[field_108] * g_007a8cbc[param_3];
+    return g_007a8cb4[field_10c] * g_007a8cbc[param_3];
 }
 
 // FUNCTION: STARFLEETOP 0x004e83d8
