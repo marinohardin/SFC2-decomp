@@ -4494,7 +4494,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049478c	function	fn_0049478c	tMultiPhaserXPanel				vtable
 0x00494826	function	fn_00494826	tMultiPhaserXPanel				vtable
 0x00494858	function	fn_00494858	tMultiPhaserXPanel				vtable
-0x00494913	function	fn_00494913	tMultiHeavyPhotonPanel				vtable
+0x00494913	function	fn_00494913	tMultiHeavyPhotonPanel	?vfunction8@tMultiHeavyPhotonPanel@@UAEXXZ	claim		vtable
 0x004949c7	function	fn_004949c7	tMultiHeavyPhotonPanel				vtable
 0x004949f9	function	fn_004949f9	tMultiHeavyPhotonPanel	?vfunction7@tMultiHeavyPhotonPanel@@UAEXXZ	claim		none
 0x00494a1d	function	fn_00494a1d	tMultiHeavyPhotonPanel				vtable
