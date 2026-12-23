@@ -2,22 +2,55 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tProbeSystem.h"
-// The class is in unsorted/tProbeSystem.h; empty lines keep the line numbers.
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tObject_0090be60.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tNetMsg_kCreateSeeker.h"
+#include "unsorted/tScrollText_Base.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/fn_00510a85_object.h"
 
+extern tEntityMgr g_008e1060;
+extern tScrollText_Base* g_0096908c;
+// HYPOTHESIS: a colour (0xffff0000) the scrolling text takes by address.
+extern const char g_0079b088[];
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the casts to tObject_00525081; tEntityMgr has no declaration of 0x00525081.
+// FUNCTION: STARFLEETOP 0x00439ed0
+bool tProbeSystem::fn_00439ed0()
+{
+	// The original does not use the result.
+	field_2c->vfunction108();
+	if (m_a0.m18 >= 1.0f)
+	{
+		tNetMsg_kCreateSeeker msg;
+		tEntityShip *ship = (tEntityShip *)field_2c->vfunction108();
+		msg.field_04 = ship->vfunction12();
+		msg.field_08 = g_008e1060.mGetNextPlayerID();
+		msg.field_0d = 0xff;
+		msg.field_0e = 0;
+		msg.field_10 = 0;
+		msg.field_12 = 0;
+		msg.field_0c = 0x12;
+		gNetControl.mQueueMsg(&msg, 0xb, ship->fID, 0.0);
+		m_84 = m_84.m18 - 1;
+		tMinMaxFloat *value = &m_a0;
+		value->vfunction3(0.0f);
+		if (ship && ship->vfunction59() >= 0)
+		{
+			ship->vfunction61();
+			tID id = ship->fID;
+			if (((tObject_00525081 *)&g_008e1060)->fn_00525081() == id)
+				g_0096908c->vfunction5("WeaselWarning", 4, (long)g_0079b088, 0.25f);
+		}
+		if (vfunction35())
+			g_p0096d5d8->fn_00510a85(0xc);
+		return true;
+	}
+	return false;
+}
 
 // FUNCTION: STARFLEETOP 0x00439ff6
 float tProbeSystem::vfunction72()
@@ -63,4 +96,49 @@ float tProbeSystem::vfunction76(float param_1, float param_2)
 		}
 	}
 	return param_1;
+}
+
+// FUNCTION: STARFLEETOP 0x0043a0db
+bool tProbeSystem::fn_0043a0db()
+{
+	if (m_a0.m18 >= 1.0f)
+	{
+		tEntityShip *ship = (tEntityShip *)field_2c->vfunction108();
+		tID target = ship->vfunction12();
+		tNetMsg_kCreateSeeker msg;
+		int relation = gObject_0090be60->fn_00427669((tEntity *)g_008e1060.fn_0042496f(target), ship->fTeam);
+		if (relation != 2 && relation != 3 && relation != 1)
+		{
+			tID shipID = ship->fID;
+			float distance = g_008e1060.mGetDistanceFromEntities(shipID, target);
+			if (distance <= 60.0f && target >= 0)
+			{
+				msg.field_04 = target;
+				msg.field_08 = g_008e1060.mGetNextPlayerID();
+				msg.field_0d = 0xff;
+				msg.field_0e = 0;
+				msg.field_0c = 0x12;
+				if (ship && ship->vfunction59() >= 0)
+				{
+					ship->vfunction61();
+					tID id = ship->fID;
+					if (((tObject_00525081 *)&g_008e1060)->fn_00525081() == id)
+						g_0096908c->vfunction5("WeaselWarning", 4, (long)g_0079b088, 0.25f);
+				}
+				if (g_0090be9c->fn_004105b4() * 60.0f >= distance)
+					msg.field_10 = 8;
+				else
+					msg.field_10 = 0;
+				msg.field_12 = 9;
+				gNetControl.mQueueMsg(&msg, 0xb, ship->fID, 0.0);
+				m_84 = m_84.m18 - 1;
+				tMinMaxFloat *value = &m_a0;
+				value->vfunction3(0.0f);
+				if (vfunction35())
+					g_p0096d5d8->fn_00510a85(0xc);
+				return true;
+			}
+		}
+	}
+	return false;
 }
