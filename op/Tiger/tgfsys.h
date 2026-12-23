@@ -166,6 +166,9 @@ public:
 	// HYPOTHESIS: the body invalidates the session again, as tVolIterator::mFirst (STARFLEETOP
 	// 0x0061f2f0) stores the invalid session cookie once more after the tVolume vtable pointer.
 	tVolume() { fSession = tSession(); }
+	// MATCH-ONLY: a second default form, without that store, as tgVolume::tgVolume (STARFLEETOP
+	// 0x00622500) builds its volume cookie with the base's stores only. The argument is unused.
+	tVolume( int ) {}
 	// HYPOTHESIS: the copy assigns the session in its body, like tDir's, as the argument copy in
 	// tVolIterator::mAdd (STARFLEETOP 0x0061f1d0) stores the session cookie after the tVolume
 	// vtable pointer.
