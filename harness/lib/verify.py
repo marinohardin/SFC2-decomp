@@ -726,7 +726,9 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
                                     for r in scored])
         return sub
 
-    for sub in _in_threads(build_and_score, sorted(by_unit.items()), jobs):
+    with cache.paths_kept():
+        scored = _in_threads(build_and_score, sorted(by_unit.items()), jobs)
+    for sub in scored:
         rep.lines.extend(sub.lines)
         rep.results.extend(sub.results)
         rep.regressions.extend(sub.regressions)

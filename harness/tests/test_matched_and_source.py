@@ -799,3 +799,27 @@ def test_the_units_own_function_with_blank_and_cut_short_lines_is_still_the_unit
     # A later line that quotes other text makes it not the unit's: the rule the header case uses.
     unit.write_text(CUT_SHORT_UNIT.replace('g_Value', 'g_Other'))
     assert source.symbol_for_annotation(CUT_SHORT_LISTING, str(unit), 1, []) is None
+
+
+QUOTED_LISTING = """\
+\tTITLE\tu.cpp
+_TEXT\tSEGMENT
+_f\tPROC NEAR
+; 2    : {
+; 3    :   return 1;
+_f\tENDP
+_TEXT\tENDS
+"""
+
+
+def test_the_claims_of_a_unit_compare_its_listing_with_the_file_once(tmp_path, monkeypatch):
+    unit = tmp_path / 'u.cpp'
+    unit.write_text('int f()\n{\n  return 1;\n}\n')
+    compared, real = [], source._quotes
+    monkeypatch.setattr(source, '_quotes', lambda *a: compared.append(a) or real(*a))
+    source._quoting_symbols.cache_clear()
+    for _ in range(3):
+        assert source._from_this_file(QUOTED_LISTING, str(unit)) == {'_f'}
+    assert len(compared) == 1
+    unit.write_text('int f()\n{\n  return 2;\n}\n')
+    assert source._from_this_file(QUOTED_LISTING, str(unit)) == set()
