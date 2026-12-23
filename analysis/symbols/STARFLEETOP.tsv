@@ -1064,7 +1064,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00420f2f	function	fn_00420f2f	tEntity_ADDBlast				vtable
 0x00420f3c	function	fn_00420f3c	tEntity_ADDBlast	?fn_00420f3c@tAuctionItem@@QAEXK@Z	callers		vtable
 0x00420f49	function	fn_00420f49	tEntity_ADDBlast	?vfunction25@tEntity_ADDBlast@@UAEXH@Z	claim		none
-0x00420f56	function	fn_00420f56	tEntity_ADDBlast				vtable
+0x00420f56	function	fn_00420f56	tEntity_ADDBlast	?vfunction3@tEntity_ADDBlast@@UAEXXZ	claim		vtable
 0x004210bc	function	fn_004210bc	tEntity_ADDBlast	?vfunction14@tEntity_ADDBlast@@UAEMXZ	claim		none
 0x004210c6	function	fn_004210c6	tEntity_ADDBlast				vtable
 0x0042114e	function	tEntity_MineBlast::tEntity_MineBlast	tEntity_MineBlast	??0tEntity_MineBlast@@QAE@XZ	claim		claim
