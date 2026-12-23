@@ -784,11 +784,9 @@ void tShadowPlayer::vfunction28( long param_1, char param_2 )
 	}
 	if ( mfe0 < 2 )
 	{
-		fn_004a7639_Object **weapon = &mc18[param_1];
-		if ( (*weapon)->vfunction64() )
+		if ( mc18[param_1]->vfunction64() )
 		{
-			long kind = (*weapon)->mf8;
-			if ( kind >= 8 && kind <= 0xe )
+			if ( mc18[param_1]->isKind8ToE() )
 				mfe0 = 1;
 			else
 				mfe0 = 2;
