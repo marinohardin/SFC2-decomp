@@ -5,25 +5,25 @@
 #include "unsorted/tHUDText_SFC.h"
 #include "unsorted/tGLPixFmt.h"
 
-// HYPOTHESIS: the SDK library's surface (vftable 0x007b91c0). It has no header in op/ yet;
-// slots 3, 7, 8, 10 and 11 are named after tDDSurface's and tSysMemSurf's library symbols,
-// the others only hold their places.
-class tGLSurface
-{
-public:
-	virtual ~tGLSurface();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual const tGLPixFmt& mGetPixFmt();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual unsigned char mLock();
-	virtual unsigned char mUnlock();
-	virtual void vfunction10();
-	virtual long mGetPitch();
-	virtual void* mGetBitsPtr();
-};
+#include "unsorted/tGLSurface.h"
+// The surface, tGLSurface, is in unsorted/tGLSurface.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 using namespace tState_Namespace_HUDText;
 
