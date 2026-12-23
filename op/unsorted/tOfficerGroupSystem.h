@@ -19,15 +19,15 @@ public:
     virtual void vfunction39(float param_1);
     virtual void vfunction40(float param_1);
 
-    // HYPOTHESIS: the seven officer systems; their order and roles are not known. The
-    // constructor makes them from the records of param_3 and stores null where there is none.
-    tOfficerSystem* field_58;
-    tOfficerSystem* field_5c;
-    tOfficerSystem* field_60;
-    tOfficerSystem* field_64;
-    tOfficerSystem* field_68;
-    tOfficerSystem* field_6c;
-    tOfficerSystem* field_70;
+    // The seven officer systems. The constructor makes them from the records of param_3 and
+    // leaves null where there is none.
+    tOfficerSystem* field_58;	// tEngineeringOfficerSystem
+    tOfficerSystem* field_5c;	// tScienceOfficerSystem
+    tOfficerSystem* field_60;	// tSecurityOfficerSystem
+    tOfficerSystem* field_64;	// tWeaponsOfficerSystem
+    tOfficerSystem* field_68;	// tHelmOfficerSystem
+    tOfficerSystem* field_6c;	// tCommunicationsOfficerSystem
+    tOfficerSystem* field_70;	// tCaptainOfficerSystem
 };
 
 // 0x004449dc allocates 0x78 bytes for it.

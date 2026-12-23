@@ -12,9 +12,15 @@ class tScienceOfficerSystem : public tOfficerSystem
 {
 public:
     // body at 0x0043a890 (unsorted/fn_0043A874.cpp)
-    // Inline in 0x0043a591, which calls the base's constructor and stores this class's vftable.
+    // Inline in 0x0043a591, which calls the base's constructor, stores this class's vftable and
+    // sets three members.
     tScienceOfficerSystem(fn_owner_type* pOwner, tIndividualShipSystem* pGroup, const tShipSystemEntry* pEntry, int nFlag)
-        : tOfficerSystem(pOwner, pGroup, pEntry, nFlag) {}
+        : tOfficerSystem(pOwner, pGroup, pEntry, nFlag)
+    {
+        field_b0 = false;
+        field_bc = 0.0f;
+        field_b4 = -1.0f;
+    }
     virtual ~tScienceOfficerSystem();
 	// slot 22 (0x0043c8c3)
     virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
