@@ -1,20 +1,20 @@
 #include "Common/Database/DatabaseID.h"
 
-// Declared as unsorted/fn_00558000.cpp declares them, for the calls below.
-struct fn_005584ee_Node;
-class fn_005584ee_Tree
-{
-public:
-	void fn_005584ee( fn_005584ee_Node* node );
-};
+// The tree and the iterator called below are in unsorted/fn_005584ee_Tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_005584ee_Tree.h"
 
-struct fn_00558569_Node;
-class fn_00558569_Iterator
-{
-public:
-	fn_00558569_Node* ptr;
-	void fn_00558569();
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the range erase of a red-black tree laid out like fn_0053a73a_map's; the owning
 // class is unknown. 0x0055820c is its single-element erase, 0x005584ee its subtree erase and
@@ -70,7 +70,7 @@ fn_00558136_tree::iterator fn_00558136_tree::erase( iterator first, iterator las
 // HYPOTHESIS: an iterator of a red-black tree (node: left +0, parent +4, right +8,
 // colour +0x450, is-nil +0x451); the owning class is unknown.
 // HYPOTHESIS: the same iterator and node as fn_00558569_Iterator, fn_00558569_Node in
-// unsorted/fn_00558000.cpp (its increment); to be merged once they share a header.
+// unsorted/fn_005584ee_Tree.h (its increment); to be merged once they share a header.
 struct fn_0055895c_Node
 {
 	fn_0055895c_Node* left;

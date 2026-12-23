@@ -13,21 +13,21 @@
 
 using nDatabase::tDatabaseObject;
 
-// HYPOTHESIS: the vector of 32-bit values and the query of unsorted/fn_0056F000.cpp, declared
-// the same way here.
-struct fn_00571a7a_allocator {};
-struct fn_00571a7a_vector {
-	fn_00571a7a_vector(const fn_00571a7a_allocator &al = fn_00571a7a_allocator()) : m_allocator(al), m_first(0), m_last(0), m_end(0) {}
-	~fn_00571a7a_vector();
-	void fn_00571a69(void *const &value);
-	void **begin() { return m_first; }
-	void **end() { return m_last; }
-	unsigned int size() const { return m_first == 0 ? 0 : m_last - m_first; }
-	fn_00571a7a_allocator m_allocator;
-	void **m_first;
-	void **m_last;
-	void **m_end;
-};
+// HYPOTHESIS: the query below is declared as unsorted/fn_0056F000.cpp declares it; the vector is
+// in unsorted/fn_00571a7a_vector.h; empty lines keep the line numbers.
+#include "unsorted/fn_00571a7a_vector.h"
+
+
+
+
+
+
+
+
+
+
+
+
 
 namespace nDatabase {
 	template <class T> class tQuery {
@@ -47,11 +47,11 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: std::map<iAllocatorID, std::vector<tDatabaseObject*> >; its operator[] is out of
-// line at 0x005719df.
-struct fn_005719df_map {
-	fn_00571a7a_vector &fn_005719df(const long &key);
-};
+// fn_005719df_map is in unsorted/fn_00571a7a_vector.h; empty lines keep the line numbers.
+
+
+
+
 
 // HYPOTHESIS: the LockingQueryDB member template of 0x0056f05f, instantiated for tTurn; this
 // stand-in for tDatabase mirrors that unit's. The result's push_back is 0x00571a58.

@@ -30,12 +30,12 @@ struct fn_0055dd78_less : public std::less<std::string> {};
 typedef std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int, fn_0055dd78_less>::_Kfn, fn_0055dd78_less, std::allocator<int> > fn_0055dd78_tree;
 template<> fn_0055dd78_tree::iterator fn_0055dd78_tree::erase( iterator _P );
 
-// The tree's _Erase, declared as in unsorted/fn_0055E000.cpp.
-struct fn_0055e064_node;
-struct fn_0055e064_tree
-{
-	void fn_0055e064( fn_0055e064_node* node );
-};
+// The tree's _Erase; empty lines keep the line numbers.
+#include "unsorted/fn_0055e064_tree.h"
+
+
+
+
 
 // HYPOTHESIS: the library's range erase of the tree of a map of two 4-byte types (see
 // unsorted/fn_005C89BE.cpp); 0x0055e064 is its _Erase.

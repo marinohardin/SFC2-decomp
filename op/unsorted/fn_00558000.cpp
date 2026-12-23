@@ -91,14 +91,14 @@ struct fn_005584ee_Node
 	fn_005584ee_Value value;
 };
 
-class fn_005584ee_Tree
-{
-public:
-	int field_00;
-	int field_04;
-	fn_005584ee_Node* field_08;
-	void fn_005584ee(fn_005584ee_Node* node);
-};
+// The tree and the iterator are in unsorted/fn_005584ee_Tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_005584ee_Tree.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005584ee
 void fn_005584ee_Tree::fn_005584ee(fn_005584ee_Node* node)
@@ -115,22 +115,22 @@ void fn_005584ee_Tree::fn_005584ee(fn_005584ee_Node* node)
 	}
 }
 
-// HYPOTHESIS: owning class unknown; an in-order iterator over a red-black tree node
-struct fn_00558569_Node
-{
-	fn_00558569_Node* left;
-	fn_00558569_Node* parent;
-	fn_00558569_Node* right;
-	char pad[0x451 - 0x0c];
-	char isnil;
-};
+// fn_00558569_Node and fn_00558569_Iterator are in unsorted/fn_005584ee_Tree.h; empty lines keep the line numbers.
 
-class fn_00558569_Iterator
-{
-public:
-	fn_00558569_Node* ptr;
-	void fn_00558569();
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00558569
 void fn_00558569_Iterator::fn_00558569()

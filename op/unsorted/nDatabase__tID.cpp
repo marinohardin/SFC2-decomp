@@ -6,20 +6,14 @@
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/tStoresState.h"
 
-// HYPOTHESIS: the owning class is unknown; a (tID, tStoresState) pair, as fn_00558621_Pair.
-struct fn_0055bf8c_Pair
-{
-	nDatabase::tID first;
-	tStoresState second;
-};
+// fn_0055bf8c_Pair is in unsorted/fn_0055bf8c_Pair.h; empty lines keep the line numbers.
+#include "unsorted/fn_0055bf8c_Pair.h"
 
-// MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
-#pragma inline_depth(0)
-void fn_0055bf8c_use( fn_0055bf8c_Pair* pair )
+
+
+
+
+// FUNCTION: STARFLEETOP 0x0055bf8c
+fn_0055bf8c_Pair::~fn_0055bf8c_Pair()
 {
-	pair->fn_0055bf8c_Pair::~fn_0055bf8c_Pair();
 }
-#pragma inline_depth()
-
-// The destructor is implicit.
-// FUNCTION: STARFLEETOP 0x0055bf8c ??1fn_0055bf8c_Pair@@QAE@XZ

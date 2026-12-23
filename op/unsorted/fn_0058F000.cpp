@@ -64,13 +64,13 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
-// MATCH-ONLY: the casts below name the folded Done (0x005f4352) by its one symbol, declared as in
-// unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp.
-class tAccessPointer_0060422e
-{
-public:
-	void Done();
-};
+// MATCH-ONLY: the casts below name the folded Done (0x005f4352) by its one symbol, declared in
+// unsorted/tAccessPointer_0060422e.h; empty lines keep the line numbers.
+#include "unsorted/tAccessPointer_0060422e.h"
+
+
+
+
 
 // HYPOTHESIS: an out-of-line copy of the SDK's tAccessPointer destructor, by its body (Done at
 // 0x005f4352, then the tOptex at +0); the instantiation is not identified.

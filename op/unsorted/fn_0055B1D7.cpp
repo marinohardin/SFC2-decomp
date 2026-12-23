@@ -116,11 +116,11 @@ struct fn_0055bf76_value
 	void fn_0055bf76();
 };
 
-// MATCH-ONLY: the pair of unsorted/nDatabase__tID.cpp, declared for its destructor only.
-struct fn_0055bf8c_Pair
-{
-	~fn_0055bf8c_Pair();
-};
+// The pair of unsorted/nDatabase__tID.cpp is in unsorted/fn_0055bf8c_Pair.h; empty lines keep the line numbers.
+#include "unsorted/fn_0055bf8c_Pair.h"
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055b7d8
 void fn_0055b247_tree::fn_0055b7d8( node* root )

@@ -178,12 +178,12 @@ void fn_00424ee1_vector::fn_00424ee1()
 	fEnd = 0;
 }
 
-// HYPOTHESIS: a reduced declaration of unsorted/fn_00425000.cpp's tree, for its fn_004250ee.
-struct fn_00425066_tree
-{
-	struct node;
-	void fn_004250ee(node* n);
-};
+// The tree of unsorted/fn_00425000.cpp, for its fn_004250ee; empty lines keep the line numbers.
+#include "unsorted/fn_00425066_tree.h"
+
+
+
+
 
 // HYPOTHESIS: the range erase of the tree in fn_00424ea9_map; erasing everything empties the tree at
 // once. 0x004250ee is its _Erase, 0x0060ac82 its single-element erase.

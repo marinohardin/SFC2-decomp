@@ -137,13 +137,13 @@ template<class _Np> inline _Np fn_TreeMax( _Np _P )
 	return ( _P );
 }
 
-// HYPOTHESIS: the value the destructor at 0x00571ade belongs to (long key, vector at +4), declared as
-// in unsorted/fn_00571000.cpp; the key and compare of its tree are not shown by the erase.
-struct fn_00571ade_pair {
-	long first;
-	fn_005717f7_vector second;
-	~fn_00571ade_pair();
-};
+// HYPOTHESIS: the value the destructor at 0x00571ade belongs to (long key, vector at +4), declared
+// in unsorted/fn_00571ade_pair.h; the key and compare of its tree are not shown by the erase.
+#include "unsorted/fn_00571ade_pair.h"
+
+
+
+
 
 struct fn_005ca8ad_kfn
 {

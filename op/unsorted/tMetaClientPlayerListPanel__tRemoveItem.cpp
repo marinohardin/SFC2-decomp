@@ -79,15 +79,15 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
-// HYPOTHESIS: the SDK's tAccessPointer, whose destructor releases the lock through Done
-// (0x005f4352) and then destroys the tOptex it holds first.
-class tAccessPointer_0060422e
-{
-public:
-	tOptex	field_00;
-	~tAccessPointer_0060422e();
-	void Done();
-};
+// tAccessPointer_0060422e is in unsorted/tAccessPointer_0060422e.h; empty lines keep the line numbers.
+#include "unsorted/tAccessPointer_0060422e.h"
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0060422e
 tAccessPointer_0060422e::~tAccessPointer_0060422e()

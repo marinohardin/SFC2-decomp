@@ -7,26 +7,26 @@
 
 // HYPOTHESIS: the _Erase of the tree whose range erase is 0x0055dca2; the node's value, at +0xc,
 // is destroyed by 0x005f762d.
-class fn_005f762d_object
-{
-public:
-	~fn_005f762d_object();
-};
+#include "unsorted/fn_005f762d_object.h"
 
-struct fn_0055e064_node
-{
-	fn_0055e064_node*	left;
-	fn_0055e064_node*	parent;
-	fn_0055e064_node*	right;
-};
 
-struct fn_0055e064_tree
-{
-	void fn_0055e064( fn_0055e064_node* node );
 
-	char pad00[0x8];
-	fn_0055e064_node* nil;
-};
+
+
+// The node and the tree are in unsorted/fn_0055e064_tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_0055e064_tree.h"
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055e064
 void fn_0055e064_tree::fn_0055e064( fn_0055e064_node* node )

@@ -26,25 +26,25 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: the vector of pointers and the type index, as unsorted/fn_0056F000.cpp declares
-// them for the same member template.
-struct fn_00571a7a_allocator {};
-struct fn_00571a7a_vector {
-	fn_00571a7a_vector(const fn_00571a7a_allocator &al = fn_00571a7a_allocator()) : m_allocator(al), m_first(0), m_last(0), m_end(0) {}
-	~fn_00571a7a_vector();
-	void fn_00571a69(void *const &value);
-	void **begin() { return m_first; }
-	void **end() { return m_last; }
-	unsigned int size() const { return m_first == 0 ? 0 : m_last - m_first; }
-	fn_00571a7a_allocator m_allocator;
-	void **m_first;
-	void **m_last;
-	void **m_end;
-};
+// The vector of pointers and the type index are in unsorted/fn_00571a7a_vector.h; empty lines keep the line numbers.
+#include "unsorted/fn_00571a7a_vector.h"
 
-struct fn_005719df_map {
-	fn_00571a7a_vector &fn_005719df(const long &key);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the LockingQueryDB member template of 0x0056fcd7, instantiated for three more
 // types; this class stands in for tDatabase (fAccess at +0x4, fTypeIndex at +0x18). The result
@@ -170,32 +170,32 @@ void fn_0057013d_owner::fn_00570618(const nDatabase::tQuery<tPoliticalTensionMat
 // HYPOTHESIS: the database object these instantiations of the SDK's member template
 // tDatabase::AssignObjectToDB handle (virtual slots 0x2c SetLockID, 0x30 GetID, 0x3c AttachToDB),
 // as in unsorted/fn_00571000.cpp; each casts to its own type only to assign.
-class fn_00571018_object : public tAllocatedClass {
-public:
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	virtual void SetLockID(long lockID);
-	virtual const nDatabase::tID& GetID();
-	virtual void vfunction13();
-	virtual void vfunction14();
-	virtual void AttachToDB(const nDatabase::tID& id);
-};
+// The object and its storage are in unsorted/fn_00571018_object.h; empty lines keep the line numbers.
+#include "unsorted/fn_00571018_object.h"
 
-// HYPOTHESIS: the database's storage; slot 4 is AddToStorage.
-class fn_00571018_storage {
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual nDatabase::tID AddToStorage(fn_00571018_object* pObject);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the types of the assignments at 0x00541f81, 0x005560f7, 0x0054e4dc and 0x0054cec5.
 class fn_00541f81_owner { public: void fn_00541f81(const fn_00541f81_owner& other); };

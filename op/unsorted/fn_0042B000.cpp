@@ -80,23 +80,23 @@ fn_0042b270_tree::iterator fn_0042b270_tree::fn_0042b270( iterator first, iterat
 
 // HYPOTHESIS: a map insert of the same shape as 0x005ea14b, keyed on std::pair<int, int>; the tree
 // keeps its head at +4, a nil node at +8 and a multi flag at +0xc, which is not this compiler's
-// std::map, so it is written as its own class. The callees are the tree's other members.
-struct fn_0042c360_Value;
-struct fn_0042c360_Node;
-struct fn_0042c360_Iterator
-{
-	fn_0042c360_Node* m00_node;
-};
-class fn_0042c360_Tree
-{
-public:
-	fn_0042c360_Iterator fn_0042c360(fn_0042c360_Node* x, fn_0042c360_Node* y, const fn_0042c360_Value& v);
-};
-class fn_0042c632_Iterator
-{
-public:
-	void fn_0042c632();
-};
+// std::map, so it is written as its own class. The callees are the tree's other members,
+// in unsorted/fn_0042c360_Tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_0042c360_Tree.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 class fn_0042b76c_Tree
 {
@@ -168,23 +168,23 @@ fn_0042b76c_Tree::tPairib fn_0042b76c_Tree::fn_0042b76c(const tValue& v)
 
 // HYPOTHESIS: a map insert of the same shape as 0x005ea14b, keyed on std::pair<int, int>; the tree
 // keeps its head at +4, a nil node at +8 and a multi flag at +0xc, which is not this compiler's
-// std::map, so it is written as its own class. The callees are the tree's other members.
-struct fn_0042c053_Value;
-struct fn_0042c053_Node;
-struct fn_0042c4e6_Iterator
-{
-	fn_0042c053_Node* m00_node;
-};
-class fn_0042c4e6_Tree
-{
-public:
-	fn_0042c4e6_Iterator fn_0042c4e6(fn_0042c053_Node* x, fn_0042c053_Node* y, const fn_0042c053_Value& v);
-};
-class fn_0042c69f_Iterator
-{
-public:
-	void fn_0042c69f();
-};
+// std::map, so it is written as its own class. The callees are the tree's other members,
+// in unsorted/fn_0042c4e6_Tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_0042c4e6_Tree.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 class fn_0042bd35_Tree
 {

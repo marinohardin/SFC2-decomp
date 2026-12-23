@@ -3,22 +3,22 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "unsorted/nSwitch__tRequestWithResponse.h"
-#include "unsorted/nSwitch__tResponse.h"
-#include "unsorted/tSupplyDockInfo.h"
+// The class is in unsorted/nStoredProcedureArguments__tGetSupplyDockInfoRequest.h; empty lines keep the line numbers.
+#include "unsorted/nStoredProcedureArguments__tGetSupplyDockInfoRequest.h"
 
-// HYPOTHESIS: only what the destructor needs is declared: the member at +0x10.
-namespace nStoredProcedureArguments { class tGetSupplyDockInfoRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		class tGetSupplyDockInfoResponse : public nSwitch::tResponse
-		{
-		public:
-			tGetSupplyDockInfoResponse();
-			tSupplyDockInfo field_10;
-		};
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00558c9d
 nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoResponse::tGetSupplyDockInfoResponse()

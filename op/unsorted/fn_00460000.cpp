@@ -894,11 +894,11 @@ void fn_00460e13_class::str(const std::string &_Newstr)
 
 // HYPOTHESIS: the tree's value sits after the three links; 0x005f762d is its destructor. The
 // value type is not identified.
-class fn_005f762d_object
-{
-public:
-    ~fn_005f762d_object();
-};
+#include "unsorted/fn_005f762d_object.h"
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00460e3e
 void fn_00460acb_class::fn_00460e3e(fn_00460acb_node *x)

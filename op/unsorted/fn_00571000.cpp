@@ -18,36 +18,36 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: the database object type this instantiation of the SDK's member template
-// tDatabase::AssignObjectToDB handles (virtual slots 0x2c SetLockID, 0x30 GetID, 0x3c
-// AttachToDB); its name and members are not recovered.
-class fn_00571018_object : public tAllocatedClass {
-public:
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	virtual void SetLockID(long lockID);
-	virtual const nDatabase::tID& GetID();
-	virtual void vfunction13();
-	virtual void vfunction14();
-	virtual void AttachToDB(const nDatabase::tID& id);
-	fn_00571018_object& operator=(const fn_00571018_object& other);
-};
+// The database object and its storage are in unsorted/fn_00571018_object.h; empty lines keep the line numbers.
+#include "unsorted/fn_00571018_object.h"
 
-// HYPOTHESIS: the database's storage; slot 4 is AddToStorage.
-class fn_00571018_storage {
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual nDatabase::tID AddToStorage(fn_00571018_object* pObject);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the other three instantiations' object types, each with its own copy assignment (0x0053edc7, 0x00546b9c, 0x0055f15e).
 class fn_0057118e_object : public fn_00571018_object { public: fn_0057118e_object& operator=(const fn_0057118e_object& other); };
@@ -633,12 +633,12 @@ void fn_00571a58_owner::fn_00571acd(int arg)
 	fn_0057253a(fn_00571a58_ptr, 1, arg);
 }
 
-// HYPOTHESIS: the destructor of the map's value_type (long key, vector at +4), which destroys the vector.
-struct fn_00571ade_pair {
-	long first;
-	fn_005717f7_vector second;
-	~fn_00571ade_pair();
-};
+// The map's value_type is in unsorted/fn_00571ade_pair.h; empty lines keep the line numbers.
+#include "unsorted/fn_00571ade_pair.h"
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00571ade
 fn_00571ade_pair::~fn_00571ade_pair()

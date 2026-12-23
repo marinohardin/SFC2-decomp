@@ -28,36 +28,36 @@ void fn_005e907e_object::fn_005e907e( long arg )
 	((fn_005e907e_owner *)this)->body_005e907e(arg);
 }
 
-// HYPOTHESIS: a reduced declaration of unsorted/fn_005EA000.cpp's tree, for its iterator's
-// increment (0x005ea7c6), which the trees below share.
-class tTree_005ea14b {
-public:
-	struct tNode {
-		tNode *m_left;
-		tNode *m_parent;
-		tNode *m_right;
-	};
-	class iterator {
-	public:
-		iterator(tNode *node) : m_node(node) {}
-		void fn_005ea7c6();
-		void fn_005ea78b();
-		iterator operator++(int) { iterator tmp = *this; fn_005ea7c6(); return tmp; }
-		bool operator!=(const iterator &other) const { return m_node != other.m_node; }
-		tNode *m_node;
-	};
+// The tree of unsorted/fn_005EA000.cpp, whose iterator the trees below share, is in unsorted/tTree_005ea14b.h; empty lines keep the line numbers.
+#include "unsorted/tTree_005ea14b.h"
 
-	iterator fn_005e9797(iterator first, iterator last);
-	iterator fn_005ea1fe(iterator p);
-	void fn_005ea469(tNode *x);
-	iterator begin() { return iterator(m_head->m_left); }
 
-	char m_00[4];
-	tNode *m_head;
-	tNode *m_nil;
-	char m_0c[4];
-	long m_size;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the range erase of the tree whose single-node erase is 0x005e98a6 (declared
 // again below).
@@ -203,20 +203,20 @@ tTree_005ea14b::iterator tTree_005ea14b::fn_005e9797(iterator first, iterator la
 #include <map>
 #include "unsorted/tHexPoint.h"
 
-// HYPOTHESIS: a reduced declaration of unsorted/fn_005EA000.cpp's second tree, for its _Insert
-// (0x005ea4a1), which the map below shares.
-class tTree_005ea4a1 {
-public:
-	struct tValue;
-	struct tNode;
-	class iterator {
-	public:
-		iterator(tNode *node) : m_node(node) {}
-		tNode *m_node;
-	};
+// The second tree of unsorted/fn_005EA000.cpp, whose _Insert the map below shares, is in unsorted/tTree_005ea4a1.h; empty lines keep the line numbers.
+#include "unsorted/tTree_005ea4a1.h"
 
-	iterator fn_005ea4a1(tNode *x, tNode *y, const tValue &v);
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library's tree insert of std::map<int, tHexPoint>, as 0x005fb3df.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit; _Insert and the

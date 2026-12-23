@@ -1,14 +1,14 @@
 #include "unsorted/tEntity.h"
 
-// HYPOTHESIS: a reduced declaration of unsorted/fn_005EA000.cpp's tree, for its iterator's
-// increment (0x005ea7c6), which this tree shares.
-class tTree_005ea14b {
-public:
-	class iterator {
-	public:
-		void fn_005ea7c6();
-	};
-};
+// The tree of unsorted/fn_005EA000.cpp, whose iterator this tree shares, is in unsorted/tTree_005ea14b.h; empty lines keep the line numbers.
+#include "unsorted/tTree_005ea14b.h"
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a reduced declaration of a tree: a node's three links.
 struct fn_005d6b60_node
