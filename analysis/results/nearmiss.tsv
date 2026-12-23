@@ -107,8 +107,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00484d16	tState_Namespace_SupplyDock::tState_SupplyDock::~tState_SupplyDock	unsorted/tState_Namespace_SupplyDock__tState_SupplyDock.cpp	structural	9.000	110	0	
 0x0048a55f	FUN_0048a55f	unsorted/tState_Namespace_VesselLibrary__tState_VesselLibrary.cpp	structural	37.296	27	0	
 0x00496253	FUN_00496253	unsorted/fn_00496000.cpp	structural	71.250	10	0	
-0x004a836b	FUN_004a836b	unsorted/tShadowBase.cpp	structural	53.273	81	0	
-0x004a884c	tShadowPlayer::vfunction28	unsorted/tShadowBase.cpp	registers	99.444	4	0	
 0x004a943b	tShadowTarget::tShadowTarget	unsorted/tShadowBase.cpp	structural	65.015	65	0	
 0x004aa524	tShuttleConvertToScatterPack::vfunction4	unsorted/tShuttleConvertToScatterPack.cpp	structural	84.026	16	0	
 0x004aa60f	tShuttleConvertToScatterPack::vfunction5	unsorted/tShuttleConvertToScatterPack.cpp	structural	62.981	33	0	
@@ -154,7 +152,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004faa22	FUN_004faa22	unsorted/fn_004FA000.cpp	stack	99.657	4	0	
 0x004faeb6	FUN_004faeb6	unsorted/fn_004FA000.cpp	stack	99.662	4	0	
 0x00500872	FUN_00500872	unsorted/fn_00500000.cpp	structural	53.953	25	0	
-0x00500976	FUN_00500976	unsorted/fn_00500000.cpp	stack	99.969	5	0	
+0x00500c30	tFx_Photon::vfunction2	unsorted/tFx_Photon.cpp	structural	42.930	289	0	
 0x00503354	FUN_00503354	unsorted/fn_00503000.cpp	structural	48.044	90	0	
 0x00504339	FUN_00504339	unsorted/fn_00504316.cpp	structural	65.000	14	0	
 0x00506f07	FUN_00506f07	unsorted/fn_00506F07.cpp	reference-only	99.615	2	2	unnamed: no symbol yet at 0x0040ce21
