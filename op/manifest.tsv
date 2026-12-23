@@ -9928,7 +9928,7 @@ address	size	symbol	source	modes	decorated
 0x006a2c90	88	tSysMemSurf::~tSysMemSurf()	unsorted/tSysMemSurf.cpp	vc6	??1tSysMemSurf@@UAE@XZ
 0x006a2d00	67	tSysMemSurf::mSetPaletteEntries(unsigned long,unsigned long,const tGLRgbQuad*)	unsorted/tSysMemSurf.cpp	vc6 guest	?mSetPaletteEntries@tSysMemSurf@@UAEEKKPBUtGLRgbQuad@@@Z
 0x006a2d50	67	tSysMemSurf::mGetPaletteEntries(unsigned long,unsigned long,tGLRgbQuad*)	unsorted/tSysMemSurf.cpp	vc6 guest	?mGetPaletteEntries@tSysMemSurf@@UAEEKKPAUtGLRgbQuad@@@Z
-0x006a2db0	16	tStream_BasicFile::mSetPos(unsigned long)	unsorted/fn_006A2B20.cpp	vc6 guest	?mSetPos@tStream_BasicFile@@UAEEK@Z
+0x006a2db0	16	tStream_BasicFile::mSetPos(unsigned long)	unsorted/fn_006A2000.cpp	vc6 guest	?mSetPos@tStream_BasicFile@@UAEEK@Z
 0x006a2dc0	127	tStream_BasicFile::mGet(void *,unsigned long)	dmp3d/common/stream_basicfile.cpp	vc6 guest	?mGet@tStream_BasicFile@@UAEEPAXK@Z
 0x006a2e40	127	tStream_BasicFile::mPut(const void *,unsigned long)	dmp3d/common/stream_basicfile.cpp	vc6 guest	?mPut@tStream_BasicFile@@UAEEPBXK@Z
 0x006a2ec0	55	tErrInfo::tErrInfo(const char *,int,const char *,...)	unsorted/fn_006A2EC0.cpp	vc6	??0tErrInfo@@QAA@PBDH0ZZ
