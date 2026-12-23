@@ -94,9 +94,13 @@ void tDroneRack::fn_004db152()
 		*reload++ = field_4b4;
 	} while (--count);
 
-	field_480 = (field_474 * field_4b8 * 4) / g_00856044[field_470]
-		+ 2 * g_0083bb28 - field_47c;
-	field_480 += ((field_4bc - 1) * field_474 * field_4b8 * 2) / g_00856044[field_470];
+	// MATCH-ONLY: the original reads the members again after storing field_480, and these two
+	// references give that and its order of factors.
+	long& done = field_480;
+	long& number = field_4b8;
+	done = field_474 * number * 4 / g_00856044[field_470]
+		+ g_0083bb28 * 2 - field_47c;
+	field_480 += (field_4bc - 1) * field_474 * number * 2 / g_00856044[field_470];
 }
 
 // FUNCTION: STARFLEETOP 0x004db1d8
