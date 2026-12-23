@@ -264,3 +264,14 @@ void tMatrix::mTransform3x3(tPoint3 &out, const tPoint3 &in) const
 	out.y = fM[1][0] * x + fM[1][1] * y + fM[1][2] * z;
 	out.z = fM[2][0] * x + fM[2][1] * y + fM[2][2] * z;
 }
+
+// FUNCTION: STARFLEETOP 0x0069cbc0
+void tMatrix::mInverseTransform(tPoint3 &out, const tPoint3 &in) const
+{
+	const tPoint3 kIn(in.x - fM[0][3], in.y - fM[1][3], in.z - fM[2][3]);
+	// MATCH-ONLY: y alone in a local, which gives the original's order of the three columns.
+	const float y = fM[0][1] * kIn.x + fM[1][1] * kIn.y + fM[2][1] * kIn.z;
+	out.mSet(fM[0][0] * kIn.x + fM[1][0] * kIn.y + fM[2][0] * kIn.z,
+		y,
+		fM[0][2] * kIn.x + fM[1][2] * kIn.y + fM[2][2] * kIn.z);
+}
