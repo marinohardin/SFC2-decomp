@@ -4,6 +4,10 @@
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tIndividualShipSystemList.h"
 #include "Tiger/tvectormath.h"
+#include "unsorted/tBridgeSystem.h"
+#include "unsorted/tFlagBridgeSystem.h"
+#include "unsorted/tEmergencyBridgeSystem.h"
+#include "unsorted/tAuxilliaryControlSystem.h"
 
 // Defined in unsorted/fn_0040D63F.cpp: each saves or loads one value under a name.
 void fn_0040e9df(long* value, tSFCStream& buf, unsigned char flags, char* name);
@@ -15,6 +19,9 @@ void fn_0040ec4c(double* value, tSFCStream& buf, unsigned char flags, char* name
 class tBridgeGroupSystem : public tIndividualShipSystem
 {
 public:
+    // HYPOTHESIS: (owner, group, entries, number of entries), the owner and group as
+    // tBridgeSystem's constructor takes them; an entry is five ints, its kind the fourth.
+    tBridgeGroupSystem(int param_1, int param_2, int* param_3, int param_4);
     virtual ~tBridgeGroupSystem();
     virtual int vfunction17();
     // vftable slot 22 (body at 0x00437557).
@@ -34,7 +41,9 @@ public:
     char pad91[0x94 - 0x91];
     // Slot 16 adds fFriendlyBParties * field_a4 / 32 to the base value.
     float fFriendlyBParties;
-    char pad98[0x9c - 0x98];
+    // HYPOTHESIS: two 16-bit values; the constructor clears them.
+    short field_98;
+    short field_9a;
     float fUnFriendlyBParties;
     long fPrimaryAttacker;
     int field_a4;
@@ -56,6 +65,54 @@ int tBridgeGroupSystem::vfunction17()
     int value = tIndividualShipSystem::vfunction17();
     float level = fFriendlyBParties * 0.03125f;
     return (int)(level * field_a4 + value);
+}
+
+// FUNCTION: STARFLEETOP 0x00436f3e
+tBridgeGroupSystem::tBridgeGroupSystem(int param_1, int param_2, int* param_3, int param_4)
+{
+    field_28 = param_2;
+    // HYPOTHESIS: param_1 is the owning ship.
+    field_2c = (fn_owner_type*)param_1;
+    field_0c = 0x4f;
+    field_1c = 0x14;
+    field_24 = new tIndividualShipSystemList;
+    field_b0 = 0;
+    field_b4 = 0;
+    field_b8 = 0;
+    field_bc = 0;
+    for (int i = 0; i < param_4; i++)
+    {
+        switch (param_3[3])
+        {
+        case 0x50:
+            field_b0 = new tBridgeSystem(param_1, (int)this, param_3, 1);
+            field_24->vfunction22(field_b0);
+            break;
+        case 0x51:
+            field_b4 = new tFlagBridgeSystem(param_1, (int)this, param_3, 1);
+            field_24->vfunction22(field_b4);
+            break;
+        case 0x52:
+            field_b8 = new tEmergencyBridgeSystem(param_1, (int)this, param_3, 1);
+            field_24->vfunction22(field_b8);
+            break;
+        case 0x61:
+            field_bc = new tAuxilliaryControlSystem(param_1, (int)this, param_3, 1);
+            field_24->vfunction22(field_bc);
+            break;
+        }
+        param_3 += 5;
+    }
+    fFriendlyBParties = 0.0f;
+    fPrimaryAttacker = -1;
+    fUnFriendlyBParties = 0.0f;
+    fTurnsTillNextFight = 0.0;
+    fIsLosttoAttacker = false;
+    field_98 = 0;
+    field_9a = 0;
+    field_a4 = fn_00453c60("Marine", 1, 0);
+    field_c0 = -1.0f;
+    field_c4 = field_2c->vfunction108()->field_60;
 }
 
 // FUNCTION: STARFLEETOP 0x0043741c
