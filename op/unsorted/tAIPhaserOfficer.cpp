@@ -92,7 +92,7 @@ float tAIPhaserOfficer::fn_00512d7e()
 		}
 		else if (share > field_0x400)
 			field_0x400 = share;
-		field_0x41c = field_0x418 * field_0x400;
+		field_0x41c = field_0x400 * field_0x418;
 	}
 	return field_0x400;
 }
