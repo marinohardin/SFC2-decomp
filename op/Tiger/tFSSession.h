@@ -237,21 +237,57 @@ typedef char twVolume_size_is_0x94[ sizeof( twVolume ) == 0x94 ? 1 : -1 ];
 
 // HYPOTHESIS: the platform directory and path objects; their layouts are not recovered.
 
-// HYPOTHESIS: 0xb4 bytes, as tDir::mValid reads the directory map pair's count at +0xc8.
-class twDir
+// The platform-independent directory twDir derives from, named by the exe's symbols: it defines
+// mGetName (STARFLEETOP 0x006211c0), mGetParentVol (0x006211d0) and mGetParentDir (0x00621210),
+// and the copy constructor of twDir (0x00622870) stores its vtable once the members up to +0x54
+// are built. HYPOTHESIS: the slots it does not define are pure, as in tgVolume.
+class tgDir
 {
 public:
+	// HYPOTHESIS: inline, as twDir's copy constructor (STARFLEETOP 0x00622870) has it expanded;
+	// the volume cookie is built with the base's stores only, as in tgVolume::tgVolume.
+	tgDir();
+
 	// HYPOTHESIS: the first virtual, as tDir::mGetName (STARFLEETOP 0x0061dbf0) calls it through
 	// the vtable's first slot on the resolved directory.
 	virtual tString	&mGetName( void );
-	// HYPOTHESIS: the second virtual, as twVolume has its mGetSortName there.
-	virtual tString	mGetSortName( void );
+	virtual tString	mGetSortName( void ) = 0;
 	// HYPOTHESIS: the third virtual (vtable +0x08), as tDir::mGetParentVol (STARFLEETOP
 	// 0x0061dd00) calls it through that slot on the resolved directory.
 	virtual tVolume	mGetParentVol( void );
 	// HYPOTHESIS: the fourth virtual (vtable +0x0c), as tDir::mGetParentDir (STARFLEETOP
 	// 0x0061de20) calls it through that slot on the resolved directory.
 	virtual tDir	mGetParentDir( void );
+	virtual tDate	mGetDate( void ) = 0;
+	virtual int32u	mGetSize( void ) = 0;
+	virtual iTruth	mExist( void ) = 0;
+	virtual tDirIterator	mGetDirIterator( void ) = 0;
+	virtual tPathIterator	mGetPathIterator( void ) = 0;
+	virtual tDir	mGetNamedDir( tString &name ) = 0;
+	virtual tPath	mGetNamedFile( tString &name ) = 0;
+	virtual iTruth	mCreate( void ) = 0;
+	virtual iTruth	mDelete( void ) = 0;
+
+	// HYPOTHESIS: the parent volume at +0x04 and the parent directory at +0x14, as
+	// twDir::mMakeFullPath (STARFLEETOP 0x006315d0) reads them; the name at +0x24; the session at
+	// +0x4c, built by the constructors; and the directory's own cookie at +0x54. The member names
+	// are not recovered.
+	tVolume		f_04;
+	tDir		f_14;
+	tString		f_24;
+	tSession	f_4c;
+	tDir		f_54;
+};
+
+inline tgDir::tgDir(): f_04( 0 ) {}
+
+
+// HYPOTHESIS: 0xb4 bytes, as tDir::mValid reads the directory map pair's count at +0xc8.
+class twDir: public tgDir
+{
+public:
+	// HYPOTHESIS: the second virtual, as twVolume has its mGetSortName there.
+	virtual tString	mGetSortName( void );
 	// HYPOTHESIS: the fifth slot, by the exe's symbol for twDir::mGetDate (STARFLEETOP 0x00631860).
 	virtual tDate	mGetDate( void );
 	// HYPOTHESIS: the sixth virtual (vtable +0x14), as tDir::mGetSize (STARFLEETOP 0x0061df40)
@@ -283,8 +319,8 @@ public:
 	// HYPOTHESIS: the name, the parent volume and the parent directory, as twVolume::mGetRoot
 	// (STARFLEETOP 0x006313e0) passes them; the argument names are not recovered.
 	twDir( const tString &name, tVolume volume, tDir parent );
-	// HYPOTHESIS: named by the exe's symbols, STARFLEETOP 0x00622870 (the copy constructor) and
-	// 0x00636770 (the comparison, which returns a byte); no body is written yet.
+	// Named by the exe's symbols, STARFLEETOP 0x00622870 (the copy constructor) and 0x00636770
+	// (the comparison, which returns a byte; no body is written yet).
 	twDir( const twDir &other );
 	~twDir();
 	iTruth	operator==( const twDir &other );
@@ -294,21 +330,12 @@ protected:
 	void	mMakeFullPath( void );
 
 public:
-	// HYPOTHESIS: the parent volume at +0x04 and the parent directory at +0x14, as
-	// twDir::mMakeFullPath (STARFLEETOP 0x006315d0) reads them; the name at +0x24 and the full
-	// path built from it at +0x8c. The constructors (STARFLEETOP 0x00621100, 0x00634f80) store a
-	// session at +0x4c, its vtable pointer then its cookie word, which the two words below hold
-	// as plain values; they also build the directory at +0x54 and the string at +0x64, and size
-	// the object at 0xb4.
-	tVolume	f_04;
-	tDir	f_14;
-	tString	f_24;
-	int32u	f_4c;
-	int32u	f_50;
-	tDir	f_54;
+	// The sort name, which mGetSortName returns, and HYPOTHESIS: the full path mMakeFullPath
+	// (STARFLEETOP 0x006315d0) builds from the name.
 	tString	f_64;
 	tString	f_8c;
 };
+typedef char twDir_size_is_0xb4[ sizeof( twDir ) == 0xb4 ? 1 : -1 ];
 
 // HYPOTHESIS: the platform-independent path twPath derives from, named by the exe's RTTI. mGetName
 // (STARFLEETOP 0x006214a0) returns the string at +0x14, so the vtable pointer, the directory and

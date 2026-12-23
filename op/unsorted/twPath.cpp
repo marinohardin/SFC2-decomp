@@ -13,3 +13,20 @@ template class tCookieManager<tPath,twPath>;
 tgVolume::tgVolume(): f_34( 0 )
 {
 }
+
+// The session at +0x4c is left invalid: the original does not copy it.
+// MATCH-ONLY: the cookies are copied word by word; assigned whole, as the original probably has
+// them, VC6 stops expanding the cookies' default constructors inline.
+// FUNCTION: STARFLEETOP 0x00622870
+twDir::twDir( const twDir &other )
+{
+	f_04.fCookie = other.f_04.fCookie;
+	f_04.fSession.fCookie = other.f_04.fSession.fCookie;
+	f_14.fCookie = other.f_14.fCookie;
+	f_14.fSession.fCookie = other.f_14.fSession.fCookie;
+	f_24 = other.f_24;
+	f_54.fCookie = other.f_54.fCookie;
+	f_54.fSession.fCookie = other.f_54.fSession.fCookie;
+	f_8c = other.f_8c;
+	f_64 = other.f_64;
+}

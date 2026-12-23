@@ -16195,7 +16195,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006225d0	function	tCountMap<tDir,twDir,std::less<tDir>_>::operator[]	tCountMap<tDir,twDir,std::less<tDir>_>	??A?$tCountMap@VtDir@@VtwDir@@U?$less@VtDir@@@std@@@@QAEAAVtwDir@@AAVtDir@@@Z	mangled		mangled
 0x006227e0	function	tCountMap<tDir,twDir,std::less<tDir>_>::tMapPair::`scalar_deleting_destructor'	tCountMap<tDir,twDir,std::less<tDir>_>::tMapPair	??_GtMapPair@?$tCountMap@VtDir@@VtwDir@@U?$less@VtDir@@@std@@@@UAEPAXI@Z	mangled		mangled
 0x00622800	function	tCountMap<tDir,twDir,std::less<tDir>_>::tMapPair::~tMapPair	tCountMap<tDir,twDir,std::less<tDir>_>::tMapPair	??1tMapPair@?$tCountMap@VtDir@@VtwDir@@U?$less@VtDir@@@std@@@@UAE@XZ	mangled		mangled
-0x00622870	function	twDir::twDir	twDir	??0twDir@@QAE@ABV0@@Z	mangled		mangled
+0x00622870	function	twDir::twDir	twDir	??0twDir@@QAE@ABV0@@Z	claim		mangled
 0x00622980	function	tCountMap<tPath,twPath,std::less<tPath>_>::operator[]	tCountMap<tPath,twPath,std::less<tPath>_>	??A?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@QAEAAVtwPath@@AAVtPath@@@Z	mangled		mangled
 0x00622b90	function	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair::`scalar_deleting_destructor'	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair	??_GtMapPair@?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@UAEPAXI@Z	mangled		mangled
 0x00622bb0	function	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair::~tMapPair	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair	??1tMapPair@?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@UAE@XZ	mangled		mangled
