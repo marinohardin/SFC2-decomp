@@ -3,6 +3,41 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/tNetMsg_kLayMine.h"
+#include "unsorted/tWeaponsOfficerSystem.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/fn_00510a85_object.h"
+
+extern tEntityMgr g_008e1060;
+extern long g_0083bb28;	// what a tObfuscatedNumber adds to its value
+
+// HYPOTHESIS: lays a mine where the ship is, by telling every machine to. It first passes the
+// owner's ID to the entity manager when the supply does not agree with its obfuscated copy.
+// FUNCTION: STARFLEETOP 0x0043d1da
+void tWeaponsOfficerSystem::fn_0043d1da(bool param_1)
+{
+    tNetMsg_kLayMine msg;
+    tEntity* ship = (tEntity*)vfunction33();
+    if (ship && !g_00967af4->vfunction4())
+    {
+        if (field_f4.m00 - g_0083bb28 != field_d8.m18)
+            g_008e1060.fn_00423598(vfunction33()->field_1c);
+        static tObject_0040ce21 marker("Bthhhht!");
+        msg.field_4 = ship->fCurrPos;
+        msg.field_14 = param_1 ? 2 : 0;
+        msg.field_10 = g_008e1060.mGetNextPlayerID();
+        msg.field_15 = 0;
+        gNetControl.mQueueMsg(&msg, 0x17, vfunction37(), 0.0);
+        if (param_1)
+            field_104 = false;
+        if (vfunction35())
+            g_p0096d5d8->fn_00510a85(6);
+    }
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0043d2e8_owner
 {
