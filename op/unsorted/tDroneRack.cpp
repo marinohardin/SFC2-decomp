@@ -1,5 +1,11 @@
 #include "unsorted/tDroneRack.h"
+#include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tObject_0090b730.h"
+
+void fn_0040e9df(long *value, tSFCStream &s, unsigned char mode, char *name);
+void fn_0040eac3(unsigned char *value, tSFCStream &s, unsigned char mode, char *name);
+void fn_0040eafc(unsigned char *value, tSFCStream &s, unsigned char mode, char *name);
+void fn_0040eb35(float *value, tSFCStream &s, unsigned char mode, char *name);
 
 long __fastcall fn_005c7fb3(char* param_1);
 
@@ -32,6 +38,58 @@ float tDroneRack::vfunction110()
 float tDroneRack::vfunction111()
 {
 	return 1.0f - field_484[3];
+}
+
+// FUNCTION: STARFLEETOP 0x004dae0e
+unsigned tDroneRack::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tDroneRack::mStreamOutSystemSpecificData");
+
+	aFlags = tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+	// HYPOTHESIS: the two identical blocks are the original's two cases, written out twice.
+	if ((aFlags & 8) > 0)
+	{
+		aFlags = vfunction24(s, aFlags, mode);
+		fn_0040eac3(&field_470, s, mode, "fDroneAmmoType");
+		fn_0040eac3(&field_471, s, mode, "fAmmoTypeFlags");
+		fn_0040e9df(&field_474, s, mode, "fNumberOfRacks");
+		fn_0040eafc((unsigned char *)&field_478, s, mode, "fFireAllAtOnce");
+		long count = field_47c - g_0083bb28;
+		fn_0040e9df(&count, s, mode, "fNumberLoaded");
+		field_47c = count + g_0083bb28;
+		count = field_480 - g_0083bb28;
+		fn_0040e9df(&count, s, mode, "fReloads");
+		field_480 = count + g_0083bb28;
+		fn_0040eb35(&field_484[0], s, mode, "fTurnTimeLeftForReload0");
+		fn_0040eb35(&field_484[1], s, mode, "fTurnTimeLeftForReload1");
+		fn_0040eb35(&field_484[2], s, mode, "fTurnTimeLeftForReload2");
+		fn_0040eb35(&field_484[3], s, mode, "fTurnTimeLeftForReload3");
+		fn_0040eb35(&field_4b4, s, mode, "fDefaultTurnTimeForReload");
+		fn_0040e9df(&field_4b8, s, mode, "fCapacity");
+		fn_0040eac3(&field_4bc, s, mode, "fReloadMultiple");
+	}
+	else if ((aFlags & 0x20) <= 0 && (aFlags & 0x80) > 0)
+	{
+		aFlags = vfunction24(s, aFlags, mode);
+		fn_0040eac3(&field_470, s, mode, "fDroneAmmoType");
+		fn_0040eac3(&field_471, s, mode, "fAmmoTypeFlags");
+		fn_0040e9df(&field_474, s, mode, "fNumberOfRacks");
+		fn_0040eafc((unsigned char *)&field_478, s, mode, "fFireAllAtOnce");
+		long count = field_47c - g_0083bb28;
+		fn_0040e9df(&count, s, mode, "fNumberLoaded");
+		field_47c = count + g_0083bb28;
+		count = field_480 - g_0083bb28;
+		fn_0040e9df(&count, s, mode, "fReloads");
+		field_480 = count + g_0083bb28;
+		fn_0040eb35(&field_484[0], s, mode, "fTurnTimeLeftForReload0");
+		fn_0040eb35(&field_484[1], s, mode, "fTurnTimeLeftForReload1");
+		fn_0040eb35(&field_484[2], s, mode, "fTurnTimeLeftForReload2");
+		fn_0040eb35(&field_484[3], s, mode, "fTurnTimeLeftForReload3");
+		fn_0040eb35(&field_4b4, s, mode, "fDefaultTurnTimeForReload");
+		fn_0040e9df(&field_4b8, s, mode, "fCapacity");
+		fn_0040eac3(&field_4bc, s, mode, "fReloadMultiple");
+	}
+	return aFlags;
 }
 
 // FUNCTION: STARFLEETOP 0x004db077
