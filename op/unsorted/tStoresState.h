@@ -24,6 +24,8 @@ class tStoresState : public nDataStore::tStreamable
 public:
 	class tFighterInfo;
 
+	// 0x00451e1f; tShip's constructor (0x00545737) calls it.
+	tStoresState();
 	// 0x00427db2, the out-of-line copy constructor (the symbol table names it).
 	tStoresState( const tStoresState& source );
 	virtual ~tStoresState();

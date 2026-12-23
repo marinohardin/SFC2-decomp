@@ -2838,7 +2838,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00450cb5	function	fn_00450cb5					none
 0x00450ce5	function	fn_00450ce5		?fn_00450ce5@tListIterator_004cf9b3@@QAEXXZ	callers		none
 0x00450d17	function	std::operator+		??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z	callers		sdk
-0x00450dc1	function	tDamageState::tDamageState	tDamageState				rtti
+0x00450dc1	function	tDamageState::tDamageState	tDamageState	??0tDamageState@@QAE@XZ	add		rtti
 0x00450e04	function	tDamageState::tDamageState	tDamageState	??0tDamageState@@QAE@ABV0@@Z	callers		rtti
 0x00450e41	function	fn_00450e41					none
 0x00450e9c	function	fn_00450e9c		?fn_00450e9c@@YG_NH@Z	add		none
@@ -2897,7 +2897,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00451d07	function	fn_00451d07		?fn_00451d07@tMissileInfo@tStoresState@@QAEX_N@Z	callers		none
 0x00451dcd	function	fn_00451dcd		?fn_00451dcd@tMissileInfo@tStoresState@@QAEXJ@Z	callers		none
 0x00451dee	function	fn_00451dee		?fn_00451dee@tMissileInfo@tStoresState@@QAEXJ@Z	callers		none
-0x00451e1f	function	tStoresState::tStoresState	tStoresState				rtti
+0x00451e1f	function	tStoresState::tStoresState	tStoresState	??0tStoresState@@QAE@XZ	add		rtti
 0x00451f47	function	tStoresState::~tStoresState	tStoresState	??1tStoresState@@UAE@XZ	claim		claim
 0x00451fce	function	fn_00451fce	tStoresState				vtable
 0x004521e6	function	fn_004521e6					none
@@ -9478,7 +9478,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00545705	function	fn_00545705	tAuctionItem				vtable
 0x00545717	function	fn_00545717					none
 0x00545721	function	fn_00545721					none
-0x00545737	function	tShip::tShip	tShip	??0tShip@@QAE@XZ	callers		rtti
+0x00545737	function	tShip::tShip	tShip	??0tShip@@QAE@XZ	claim		rtti
 0x00545806	function	tShip::tShip	tShip				rtti
 0x0054595b	function	fn_0054595b	tShip				vtable
 0x00545a17	function	fn_00545a17	tShip				vtable
