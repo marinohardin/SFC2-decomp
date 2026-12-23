@@ -4390,7 +4390,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048fb73	function	fn_0048fb73	tArea6Panel	?vfunction4@tArea6Panel@@UAEXXZ	claim		none
 0x0048fb8d	function	tDisruptorPanel::tDisruptorPanel	tDisruptorPanel	??0tDisruptorPanel@@QAE@PAVtBaseWeapon@@@Z	claim		claim
 0x0048fc12	function	fn_0048fc12	tDisruptorPanel	?vfunction7@tDisruptorPanel@@UAEXXZ	claim		none
-0x0048fc4b	function	fn_0048fc4b	tDisruptorPanel				vtable
+0x0048fc4b	function	fn_0048fc4b	tDisruptorPanel	?vfunction5@tDisruptorPanel@@UAEXPAH@Z	claim		vtable
 0x0048fd4e	function	tAMDPanel::tAMDPanel	tAMDPanel				rtti
 0x0048fde8	function	fn_0048fde8	tAMDPanel	?vfunction7@tAMDPanel@@UAEXXZ	claim		none
 0x0048fdf3	function	fn_0048fdf3	tAMDPanel				vtable
