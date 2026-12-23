@@ -14,3 +14,13 @@ tQueue<tDirIterator>::~tQueue()
 	while ( f_04 )
 		pop();
 }
+
+// HYPOTHESIS: specialised like tQueue<tDirIterator>'s above; as there, the original's deleting
+// destructor has this body expanded and the rebuilt one calls it.
+// FUNCTION: STARFLEETOP 0x00620810
+// FUNCTION: STARFLEETOP 0x006201c0
+tQueue<tPathIterator>::~tQueue()
+{
+	while ( f_04 )
+		pop();
+}

@@ -16107,7 +16107,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0061fff0	function	fn_0061fff0		?push@?$tQueue@VtVolIterator@@@@QAEXAAVtVolIterator@@@Z	claim		none
 0x006200c0	function	tQueue<tDirIterator>::tQueue<tDirIterator>_Constructor_or_Destructor	tQueue<tDirIterator>	??1?$tQueue@VtDirIterator@@@@UAE@XZ	claim		sdk
 0x006200f0	function	fn_006200f0		?push@?$tQueue@VtDirIterator@@@@QAEXAAVtDirIterator@@@Z	callers		none
-0x006201c0	function	tQueue<tPathIterator>::tQueue<tPathIterator>_Constructor_or_Destructor	tQueue<tPathIterator>	??1?$tQueue@VtPathIterator@@@@UAE@XZ	callers		sdk
+0x006201c0	function	tQueue<tPathIterator>::tQueue<tPathIterator>_Constructor_or_Destructor	tQueue<tPathIterator>	??1?$tQueue@VtPathIterator@@@@UAE@XZ	claim		sdk
 0x006201f0	function	fn_006201f0		?push@?$tQueue@VtPathIterator@@@@QAEXAAVtPathIterator@@@Z	callers		none
 0x006202c0	function	tQueue<tDirIterator>::pop	tQueue<tDirIterator>	?pop@?$tQueue@VtDirIterator@@@@QAEXXZ	mangled		mangled
 0x006202e0	function	tSession::tSession	tSession	??0tSession@@QAE@ABV0@@Z	mangled		mangled
@@ -16128,7 +16128,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006206d0	function	tQueue<tDirIterator>::scalar_deleting_destructor	tQueue<tDirIterator>	??_G?$tQueue@VtDirIterator@@@@UAEPAXI@Z	claim		sdk
 0x00620720	function	tVolIterParent::mNext	tVolIterParent	?mNext@tVolIterParent@@QAE?AVtVolume@@V2@@Z	callers		sdk
 0x006207e0	function	tQueue<tDirIterator>::tQueueObj::scalar_deleting_destructor	tQueue<tDirIterator>::tQueueObj				sdk
-0x00620810	function	tQueue<tPathIterator>::scalar_deleting_destructor	tQueue<tPathIterator>				sdk
+0x00620810	function	tQueue<tPathIterator>::scalar_deleting_destructor	tQueue<tPathIterator>	??_G?$tQueue@VtPathIterator@@@@UAEPAXI@Z	claim		sdk
 0x00620860	function	tQueue<tPathIterator>::tQueueObj::scalar_deleting_destructor	tQueue<tPathIterator>::tQueueObj				sdk
 0x00620890	function	tQueueList<tVolume>::scalar_deleting_destructor	tQueueList<tVolume>				sdk
 0x006208d0	function	tQueueList<tVolume>::tQueueListObj::scalar_deleting_destructor	tQueueList<tVolume>::tQueueListObj				sdk
