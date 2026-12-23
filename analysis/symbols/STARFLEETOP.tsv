@@ -7009,7 +7009,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e7bf2	thunk	fn_004e7bf2	tPlasmaLauncher				vtable
 0x004e7bf7	function	fn_004e7bf7	tPlasmaLauncher				vtable
 0x004e80b0	function	fn_004e80b0	tPlasmaLauncher	?vfunction125@tPlasmaLauncher@@UAEXH@Z	claim		none
-0x004e824a	function	fn_004e824a		?fn_004e824a@@YAPAVtMessageSink@@XZ	add		none
+0x004e824a	function	fn_004e824a		?Search_tDebugPart@tDebugPart@@SAPAV1@XZ	claim		none
 0x004e82bf	function	fn_004e82bf	tPlasmaLauncher	?vfunction134@tPlasmaLauncher@@UAE_NXZ	claim		none
 0x004e82f0	function	fn_004e82f0	tPlasmaLauncher				vtable
 0x004e83ab	function	fn_004e83ab	tPlasmaLauncher	?vfunction114@tPlasmaLauncher@@UAEMEHH@Z	claim		none
@@ -18296,7 +18296,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00693350	function	fn_00693350					none
 0x006933d0	function	fn_006933d0	tEvtMgr				vtable
 0x00693400	function	fn_00693400					none
-0x00693490	function	tDynamicMemoryFreeListViaHandles::`scalar_deleting_destructor'	tDynamicMemoryFreeListViaHandles	??_GtDynamicMemoryFreeListViaHandles@@UAEPAXI@Z	mangled		mangled
+0x00693490	function	tDynamicMemoryFreeListViaHandles::`scalar_deleting_destructor'	tDynamicMemoryFreeListViaHandles	??_GtEvtMgr@@UAEPAXI@Z	claim		mangled
 0x006934f0	function	tStageBase::tStageBase	tStageBase				rtti
 0x00693590	function	tStageBase::scalar_deleting_destructor	tStageBase				rtti
 0x006935b0	function	tStageBase::~tStageBase	tStageBase				rtti
