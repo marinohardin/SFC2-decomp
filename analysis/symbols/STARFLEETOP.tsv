@@ -18870,7 +18870,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006af870	function	fn_006af870		?Gouraud_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	claim		none
 0x006afa80	function	fn_006afa80		?Gouraud_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z	claim		none
 0x006afc80	function	fn_006afc80		?Gouraud_Tex_ColorKey@@YAXHPAGJJJ@Z	claim		none
-0x006afe20	function	fn_006afe20		?Flat_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	add		none
+0x006afe20	function	fn_006afe20		?Flat_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	claim		none
 0x006afff0	function	fn_006afff0		?Flat_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z	add		none
 0x006b01c0	function	Flat_Tex_ColorKey		?Flat_Tex_ColorKey@@YAXHPAGJJJ@Z	claim		claim
 0x006b0320	function	Gouraud		?Gouraud@@YAXHPAGJJJ@Z	claim		claim
