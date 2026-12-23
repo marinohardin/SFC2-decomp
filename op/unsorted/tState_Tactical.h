@@ -298,7 +298,7 @@ public:
 	virtual void vfunction14( int arg1 ) = 0;				// slot 13
 	virtual void vfunction15( int arg1 ) = 0;				// slot 14
 	virtual int vfunction16() = 0;							// slot 15
-	virtual void vfunction17( int arg1 ) = 0;				// slot 16
+	virtual void vfunction17( float arg1 ) = 0;				// slot 16
 	unsigned char field_04[0x2c - 0x04];
 	// HYPOTHESIS: the active camera: slot 7 (0x004af64f) copies it from field_30.
 	tCamera *field_2c;
@@ -500,7 +500,7 @@ public:
 	virtual void vfunction14( int arg1 );			// 0x004af6f4
 	virtual void vfunction15( int arg1 );			// 0x004af347
 	virtual int vfunction16();						// 0x004af354
-	virtual void vfunction17( int arg1 );			// 0x00548167, shared with other classes
+	virtual void vfunction17( float arg1 );			// 0x00548167, shared with other classes
 	tCamera_CenteredShip field_50;
 	tCamera_TopDownAutoZoom field_60;
 	tCamera_OverTheShoulder field_8c;
