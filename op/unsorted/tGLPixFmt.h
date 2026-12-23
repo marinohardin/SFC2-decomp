@@ -37,7 +37,9 @@ public:
 
 	unsigned char mSetFormatRGB( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 );
 	unsigned char mSetFormatPAL8();
+	// 0x006a11a0 and 0x006a11f0: the ids, then for id 10 the 0x30 bytes of the components.
 	unsigned char operator!=( const tGLPixFmt& other ) const;
+	unsigned char operator==( const tGLPixFmt& other ) const;
 	static ePixFmtID mDeterminePixFmtID( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 );
 	// 0x006b0b00 (the SDK library) and the game's copy 0x004b65af take the colour as four
 	// values or as a tGLRgbQuad: red is its byte 2 and goes through field_0004, green (byte 1)
@@ -45,7 +47,10 @@ public:
 	unsigned long operator()( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4 ) const;
 	unsigned long operator()( const tGLRgbQuad& color ) const;
 
-	// HYPOTHESIS: red, green, blue and the fourth byte, in that order (operator() above)
+	// HYPOTHESIS: red, green, blue and the fourth byte, in that order (operator() above).
+	// HYPOTHESIS: one array of four in the original, whose element has a constructor that clears
+	// it: the constructor (0x006a0ee0) and the assignments inlined at 0x006b11a0 and 0x006b1ee0
+	// go through the components in a loop of four, which separate members do not give.
 	tComponent field_0004;
 	tComponent field_0010;
 	tComponent field_001c;

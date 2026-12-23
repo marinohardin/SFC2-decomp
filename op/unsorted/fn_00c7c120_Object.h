@@ -3,11 +3,30 @@
 
 // The frame timer (class and members from the SDK's symbols): the object at 0x00c7c120 is updated
 // first each frame through mNewFrame (0x006a0bb0); mGetTick (0x006a0d50) returns a time.
+// Size 0x70: the next global, 0x00c7c190, follows the object. The times are microseconds, from
+// aClockPart->mGetMicroseconds().
 class tFrameTimer {
 public:
+	// Pauses when the argument is set, else resumes; the calls nest.
+	void mPause(unsigned char param_1);    // 0x006a09d0
 	void mNewFrame();
 	double mGetTick();
+
+	long field_00;    // the pause count
+	double field_08;    // the time when it was paused, which mGetTick returns while it is
+	double field_10;    // the clock at the last update, 0 before the first
+	double field_18;    // the running time: the clock without the pauses
+	long field_20;    // frames counted
+	double field_28;    // the running time at this frame
+	double field_30;    // the same in seconds
+	float field_38;    // frames per second, 1 / field_3c
+	float field_3c;    // the mean of field_40
+	float field_40[10];    // a tenth of the last ten frames' seconds
+	long field_68;    // the next entry of field_40
 };
+
+typedef char tFrameTimer_size_is_0x70[sizeof(tFrameTimer) == 0x70 ? 1 : -1];
+typedef char tFrameTimer_field_68_is_0x68[(int)&((tFrameTimer *)0)->field_68 == 0x68 ? 1 : -1];
 
 extern tFrameTimer g_00c7c120;
 

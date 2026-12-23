@@ -4,7 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/tSWView3D.h"
-
+#include "unsorted/tClut.h"
 // HYPOTHESIS: the triangle rasterizer's per-frame state, set up here and read by 0x006adf80.
 extern int g_00c7c504;
 extern unsigned char *g_00c7c40c;
