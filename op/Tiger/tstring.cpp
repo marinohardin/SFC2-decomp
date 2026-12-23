@@ -1,4 +1,5 @@
 //	tstring.cpp: tString, Tiger's wide character string.
+#define fn_tstring_cpp	// MATCH-ONLY: see tstring.h
 #include "Tiger/tstring.h"
 #include "Tiger/tcglue.h"
 
@@ -820,9 +821,11 @@ int32s tString::mGetInt32s(void)
 	return StringToNum(mCharStr());
 }
 
-// MATCH-ONLY: the original (/Ob2) inlines the empty default constructor at every use.
+// MATCH-ONLY: the original (/Ob2) inlines the default constructor at every use.
 inline tString::iterator::iterator()
 {
+	fIndex = 0;
+	fString = NULL;
 }
 
 // FUNCTION: STARFLEETOP 0x00625380
@@ -1087,6 +1090,70 @@ tString::iterator tString::end()
 	// MATCH-ONLY: the original (/Ob2) inlines iterator(mStrLen(), this) and the copy constructor here.
 	iterator i(fInstanceControl.fDataCount, this, fn_kInlineTwin);
 	return iterator(i, fn_kInlineTwin);
+}
+
+// HYPOTHESIS: tstring.h does not declare it yet; the definition is below.
+int StrLen(const unsigned short *s);
+
+// MATCH-ONLY: the inline twin of tString(const iBasicStringElement) (0x006232f0); see the header. StrLen stays a call.
+inline tString::tString(const iBasicStringElement c, fn_eInlineTwin)
+{
+	mInitInstanceControl();
+
+	iBasicStringElement s[2];
+	s[0] = c;
+	s[1] = 0;
+	mIncorporateCharList(s, StrLen(s));
+}
+
+// MATCH-ONLY: stands for end() (0x00625bd0) where the original (/Ob2) inlines it and both
+// iterator constructors stay calls.
+inline tString::iterator fn_EndCalled(tString &s)
+{
+	tString::iterator i(s.size(), &s);
+	return i;
+}
+
+// MATCH-ONLY: the inline twin of operator++(int) (0x006254f0); see the header. Both copies stay calls.
+inline tString::iterator tString::iterator::fn_PostIncrementCopied()
+{
+	if (!fString)
+		throw "Access to uninitialized iterator";
+	if (fIndex + 1 > fString->fInstanceControl.fDataCount)
+		throw "Access past bounds of tString";
+	iterator old(*this);
+	fIndex++;
+	return old;
+}
+
+// FUNCTION: STARFLEETOP 0x00625c20
+int32 StringToNum(char *str)
+{
+	// MATCH-ONLY: the original (/Ob2) inlines tString(), tString(const iBasicStringElement),
+	// operator=(const tString &), begin(), end(), operator* and operator++(int) here.
+	int32 result = 0;
+	iTruth isNeg = false;
+	tString reversed(fn_kInlineTwin);
+	int8s start = 0;
+	if (*str == '-')
+	{
+		start = 1;
+		isNeg = true;
+	}
+	for (int32 n = start; str[n]; n++)
+	{
+		tString c(str[n], fn_kInlineTwin);
+		((fn_tStringInline *)&reversed)->fn_Assign((const fn_tStringInline &)(c + reversed));
+	}
+	int32 scale = 1;
+	tString::iterator i;
+	for (i = fn_BeginInline(reversed); i < fn_EndCalled(reversed); i.fn_PostIncrementCopied())
+	{
+		tString c(i.fn_Deref(fn_kInlineTwin));
+		result += (*c.mCharStr() - '0') * scale;
+		scale *= 10;
+	}
+	return isNeg ? -result : result;
 }
 
 // FUNCTION: STARFLEETOP 0x00625f30

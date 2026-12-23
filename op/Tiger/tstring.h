@@ -74,6 +74,13 @@ class tString
 		friend 	iterator;
 		// MATCH-ONLY: the original (/Ob2) inlines operator= and the constructors into NumToString; written out there, they need this access.
 		friend void NumToString(tString &destStr, int32 data, int32s minDigits);
+#ifdef fn_tstring_cpp
+		// MATCH-ONLY: the inline twin of tString(const iBasicStringElement) (0x006232f0), which StringToNum inlines,
+		// and its access to the twins. Only tstring.cpp sees them: one more declaration in this class changes the
+		// code VC6 generates for 0x004dae0e, whose unit includes this header.
+		tString(const iBasicStringElement c, fn_eInlineTwin);
+		friend int32 StringToNum(char *str);
+#endif
 
 		tString(const char *s);
 		tString(const char *s, int32u length);
@@ -179,6 +186,10 @@ class tString
 				void					fn_PostIncrement(fn_eInlineTwin);
 				// MATCH-ONLY: the inline twin of operator+ (0x00625430), which find inlines.
 				iterator				fn_Add(int32 n, fn_eInlineTwin);
+#ifdef fn_tstring_cpp
+				// MATCH-ONLY: the inline twin of operator++(int) (0x006254f0), which StringToNum inlines.
+				iterator				fn_PostIncrementCopied();
+#endif
 
 				iBasicStringElement&	operator*();
 				iterator				operator+(int32 n);

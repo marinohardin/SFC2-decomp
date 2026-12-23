@@ -16268,7 +16268,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00625970	function	tString::mStrICmp	tString	?mStrICmp@tString@@QBEJABV1@@Z	claim		claim
 0x00625b80	function	tString::begin	tString	?begin@tString@@QAE?AViterator@1@XZ	claim		claim
 0x00625bd0	function	tString::end	tString	?end@tString@@QAE?AViterator@1@XZ	claim		claim
-0x00625c20	function	StringToNum		?StringToNum@@YAJPAD@Z	mangled		mangled
+0x00625c20	function	StringToNum		?StringToNum@@YAJPAD@Z	claim		mangled
 0x00625f30	function	StrLen		?StrLen@@YAHPBG@Z	claim		claim
 0x00625f50	function	NumToString		?NumToString@@YAXAAVtString@@JJ@Z	claim		claim
 0x00626240	function	StrLen		?StrLen@@YAHPBD@Z	claim		claim
