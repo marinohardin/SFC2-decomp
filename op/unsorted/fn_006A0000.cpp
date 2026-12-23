@@ -123,3 +123,26 @@ void tFrameTimer::mPause(unsigned char param_1)
         }
     }
 }
+
+// Microseconds to seconds. A named constant: the original reads it from 0x007b9158 for each
+// product, where a literal would be folded with the 0.1 in mNewFrame.
+static const double g_007b9158 = 0.000001;
+
+// FUNCTION: STARFLEETOP 0x006a0bb0
+void tFrameTimer::mNewFrame()
+{
+    if (field_00 == 0)
+    {
+        double prevTick = field_28;
+        field_28 = UpdateRunningTime(this);
+        double tick = field_28;
+        field_30 = g_007b9158 * tick;
+        float tenth = (tick - prevTick) * g_007b9158 * 0.1;
+        field_3c = field_3c - field_40[field_68] + tenth;
+        field_40[field_68] = tenth;
+        if (++field_68 >= 10)
+            field_68 = 0;
+        field_20++;
+        field_38 = 1.0f / field_3c;
+    }
+}

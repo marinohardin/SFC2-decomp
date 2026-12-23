@@ -18628,7 +18628,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a08e0	function	tTexMgr::mDeleteTexBmp	tTexMgr	?mDeleteTexBmp@tTexMgr@@QAEXH@Z	claim		sdk
 0x006a0920	function	tTexMgr::mIDToTexBmp	tTexMgr	?mIDToTexBmp@tTexMgr@@QAEPAVtTexBmp@@H@Z	claim		sdk
 0x006a09d0	function	tFrameTimer::mPause	tFrameTimer	?mPause@tFrameTimer@@QAEXE@Z	claim		sdk
-0x006a0bb0	function	tFrameTimer::mNewFrame	tFrameTimer	?mNewFrame@tFrameTimer@@QAEXXZ	callers		sdk
+0x006a0bb0	function	tFrameTimer::mNewFrame	tFrameTimer	?mNewFrame@tFrameTimer@@QAEXXZ	claim		sdk
 0x006a0d50	function	tFrameTimer::mGetTick	tFrameTimer	?mGetTick@tFrameTimer@@QAENXZ	callers		sdk
 0x006a0e90	function	tGLPixFmt::tComponent::mSetMask	tGLPixFmt::tComponent	?mSetMask@tComponent@tGLPixFmt@@QAEXK@Z	callers		sdk
 0x006a0ee0	function	tGLPixFmt::tGLPixFmt	tGLPixFmt	??0tGLPixFmt@@QAE@W4ePixFmtID@0@@Z	add		sdk
