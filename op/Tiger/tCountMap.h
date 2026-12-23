@@ -349,6 +349,20 @@ public:
 		return fValues.fMaps[cookie.fCookie & 0xff][cookie];
 	}
 
+	// MATCH-ONLY: mResolve as tFileSystemCookieManager::mResolve (STARFLEETOP 0x00620320) has it
+	// expanded inline, with operator* expanded inline too.
+	tObjectType &fn_00620320_mResolve( tCookieType &cookie )
+	{
+		int32u	index = cookie.fCookie & 0xff;
+		tMap::iterator it( fValues.fMaps[index].fHead );
+		for ( ; it.fNode != 0; it++ )
+			if ( it.fn_00621680_deref().fKey.fCookie == cookie.fCookie )
+				break;
+		if ( it.fNode == 0 || it.fNode->fCount == 0 )
+			throw "Use of invalid cookie to resolve an item";
+		return fValues.fMaps[cookie.fCookie & 0xff][cookie];
+	}
+
 	int32u											f_00;
 	tValueCountMap<tCookieType,tObjectType,std::less<tCookieType> >	fValues;	// +0x04
 };

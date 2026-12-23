@@ -1,6 +1,7 @@
 //	Functions of the page at 0x00620000 with no unit evidence.
 
 #include "Tiger/tgfsys.h"
+#include "Tiger/tFSCookiePart.h"
 #include "unsorted/tQueue.h"
 
 // HYPOTHESIS: the original's destructor is the template's, in unsorted/tQueue.h; this one is
@@ -78,4 +79,10 @@ iTruth tCookie::mValid( void )
 void tCookie::mInvalidate( void )
 {
 	fCookie = kInvalidCookie;
+}
+
+// FUNCTION: STARFLEETOP 0x00620320
+tFSSession *tFileSystemCookieManager<twVolume,twDir,twPath>::mResolve( tSession &session )
+{
+	return &fSessionCookies.fn_00620320_mResolve( session );
 }

@@ -16113,7 +16113,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006202e0	function	tSession::tSession	tSession	??0tSession@@QAE@ABV0@@Z	mangled		mangled
 0x00620300	function	tCookie::mValid	tCookie	?mValid@tCookie@@UAEEXZ	claim		mangled
 0x00620310	function	tCookie::mInvalidate	tCookie	?mInvalidate@tCookie@@UAEXXZ	claim		mangled
-0x00620320	function	tFileSystemCookieManager<twVolume,twDir,twPath>::mResolve	tFileSystemCookieManager<twVolume,twDir,twPath>	?mResolve@?$tFileSystemCookieManager@VtwVolume@@VtwDir@@VtwPath@@@@QAEPAVtFSSession@@AAVtSession@@@Z	mangled		mangled
+0x00620320	function	tFileSystemCookieManager<twVolume,twDir,twPath>::mResolve	tFileSystemCookieManager<twVolume,twDir,twPath>	?mResolve@?$tFileSystemCookieManager@VtwVolume@@VtwDir@@VtwPath@@@@QAEPAVtFSSession@@AAVtSession@@@Z	claim		mangled
 0x006203b0	function	tFSSession::mSession	tFSSession	?mSession@tFSSession@@IAEXVtSession@@@Z	claim		claim
 0x006203c0	function	tQueue<tVolume>::scalar_deleting_destructor	tQueue<tVolume>				sdk
 0x00620410	function	tQueue<tVolume>::tQueueObj::scalar_deleting_destructor	tQueue<tVolume>::tQueueObj				sdk
