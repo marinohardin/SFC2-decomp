@@ -2,6 +2,7 @@
 // Evidence:  class (RTTI .?AVtTransporterSystem@@, vtable 0x0079e448; original file unknown)
 
 #include "unsorted/tTransporterSystem.h"
+#include "unsorted/tBatterySystem.h"
 #include "unsorted/tEngineeringOfficerSystem.h"
 #include "unsorted/tShipSystems.h"
 
@@ -9,6 +10,49 @@ void fn_0040d372(tMinMaxFloat* value, int param_1, int param_3, const char* name
 void fn_0040e9df(long* value, tSFCStream& buf, unsigned char flags, char* name);
 void fn_0040eafc(unsigned char* value, tSFCStream& buf, unsigned char flags, char* name);
 void fn_0040ec85(int size, void* value, tSFCStream& buf, unsigned char flags, char* name);
+
+// MATCH-ONLY: as in tShuttleBaySystem's unit, the constructor below has tValueBase's constructor
+// expanded inline and calls tNotifier's (0x004365cd) out of line; unsorted/tValueBase.h
+// declares it out of line, so it is defined inline in this unit.
+inline tValueBase::tValueBase()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00455b58
+tTransporterSystem::tTransporterSystem(int param_1, int param_2, fn_004364b6_param3* param_3, int param_4)
+{
+	field_28 = param_2;
+	// HYPOTHESIS: param_1 is the owning ship.
+	field_2c = (fn_owner_type*)param_1;
+	field_0c = 0x55;
+	field_1c = 20;
+	field_78 = 2;
+	vfunction94(3, -1);
+	// HYPOTHESIS: dispatched through the vftable, as in tCloakSystem's constructor.
+	tIndividualShipSystem* system = this;
+	system->vfunction49(param_3->field_8 - field_14);
+	system->vfunction47(param_3->field_4 - field_10);
+	field_c0 = 0;
+	field_b0 = 2;
+	field_18 = fn_00453c60("Transporters", 10000, 0);
+	for (int i = 0; i < 25; i++) {
+		tMinMaxFloat* value = &m_d4[i];
+		value->vfunction5(0.0f);
+		value->vfunction4(1.0f);
+		value->vfunction3(0.0f);
+		m_458[i] = 2;
+	}
+	field_b4 = false;
+	field_b8 = 0;
+	field_bc = 0;
+	field_84 = false;
+	field_88 = 0.0f;
+	field_80 = -1;
+	field_90 = true;
+	field_8c = 0.0f;
+	field_50 = 0.0f;
+	field_48 = 0.0;
+}
 
 // FUNCTION: STARFLEETOP 0x00455cfe
 // FUNCTION: STARFLEETOP 0x00455d1a

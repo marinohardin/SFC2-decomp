@@ -8,14 +8,18 @@
 
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tObfuscatedNumber.h"
 #include "unsorted/tTransporterHoldItem.h"
 
 class tEntityShip;
 class tShieldSystem;
+struct fn_004364b6_param3;
 
 class tTransporterSystem : public tRepairableShipSystem
 {
 public:
+	// body at 0x00455b58
+	tTransporterSystem(int param_1, int param_2, fn_004364b6_param3* param_3, int param_4);
 	virtual ~tTransporterSystem();
 	// HYPOTHESIS: a non-virtual member of this class; the symbol table gives no class, and only
 	// the address (between this class's functions) and the ECX use point here.
@@ -71,8 +75,8 @@ public:
 	float field_88;	// elapsed time, counted up
 	float field_8c;	// remaining time, counted down to zero
 	bool field_90;	// set when field_8c runs out
-	// HYPOTHESIS: a tValue<float>: 0x1c bytes, so that it ends at the int at +0xb0.
-	tValue<float> m_94;
+	// A tValue<long>: the constructor (0x00455b58) stores that class's vftable (0x0079955c).
+	tValue<long> m_94;
 	// HYPOTHESIS: a mode; tTransporterPanel's vfunction5 (0x004935d6) sets 5 or 6 and 0x00456276
 	// compares it with 6.
 	int field_b0;
@@ -80,7 +84,8 @@ public:
 	// "fHitAndRunTarget" and "fNumberOfMen" (four bytes each).
 	bool field_b4;
 	int field_b8;
-	int field_bc;
+	// The constructor (0x00455b58) expands tObfuscatedNumber's for it, then stores the bare key.
+	tObfuscatedNumber field_bc;
 	// HYPOTHESIS: an int; the same two functions compare it with 0x80 and with 3.
 	int field_c0;
 	// The units held; the element type is the one 0x00456d81 builds.

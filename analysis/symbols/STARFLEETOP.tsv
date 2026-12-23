@@ -3030,7 +3030,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00455a1a	function	fn_00455a1a		?fn_00455a1a@tObject_00455897@@QAEXHHH@Z	claim		none
 0x00455a40	function	fn_00455a40		?fn_00455a40@tObject_00455897@@QAEPAVtObject_0045565f@@H@Z	claim		none
 0x00455a59	function	fn_00455a59		?fn_00455a59@tObject_00455897@@QAEPAVtObject_0045565f@@XZ	claim		none
-0x00455b58	function	tTransporterSystem::tTransporterSystem	tTransporterSystem				rtti
+0x00455b58	function	tTransporterSystem::tTransporterSystem	tTransporterSystem	??0tTransporterSystem@@QAE@HHPAUfn_004364b6_param3@@H@Z	claim		rtti
 0x00455cfe	function	tTransporterSystem::scalar_deleting_destructor	tTransporterSystem	??_GtTransporterSystem@@UAEPAXI@Z	claim		rtti
 0x00455d1a	function	tTransporterSystem::~tTransporterSystem	tTransporterSystem	??1tTransporterSystem@@UAE@XZ	claim		claim
 0x00455dac	function	fn_00455dac	tTransporterSystem	?fn_00455dac@tTransporterSystem@@QAEHXZ	claim		none
