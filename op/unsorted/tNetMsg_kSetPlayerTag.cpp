@@ -3,15 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Source/network/NetMsgClass.h"
-
-// HYPOTHESIS: two 4-byte fields, from the map at 0x00843074; their names are not known.
-struct tNetMsg_kSetPlayerTag: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
-	int field_0x4;
-	int field_0x8;
-};
+#include "unsorted/tNetMsg_kSetPlayerTag.h"
 
 // FUNCTION: STARFLEETOP 0x00459a18
 const tNetMsg::tMapItem *tNetMsg_kSetPlayerTag::mGetMap(void) const

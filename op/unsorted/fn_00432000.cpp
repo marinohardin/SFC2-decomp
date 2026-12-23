@@ -282,11 +282,11 @@ public:
 extern std::vector< c_004329af_entry > g_008f5af8;
 
 // HYPOTHESIS: the owner is a tNetControl whose member is not in the header; tells whether a number is the player number.
-class fn_0043249c_owner
-{
-public:
-	bool fn_0043249c( int a1 );
-};
+#include "unsorted/fn_0043249c_owner.h"
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0043249c
 bool fn_0043249c_owner::fn_0043249c( int a1 )

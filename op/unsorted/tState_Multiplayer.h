@@ -60,6 +60,17 @@ public:
 	void fn_00472deb( char *entry, unsigned int i );
 	// HYPOTHESIS: a method that ignores this; 0x0047339f loads this into ecx before calling it.
 	int FUN_0047316a( tState_Multiplayer *param_1 );
+	// HYPOTHESIS: a method that ignores this; 0x004734c7 loads this into ecx before both calls.
+	int FUN_0047378b( int param_1 );
+	// HYPOTHESIS: sets a player's ready flag here and sends it to the others.
+	void fn_004730ba( int param_1, unsigned char param_2 );
+	// HYPOTHESIS: ignores this; turns a player away with the reason the game's state gives.
+	void fn_00473302( int param_1 );
+	// HYPOTHESIS: handles the connection events; true when there is nothing left to wait for.
+	bool fn_004734c7();
+	void fn_00470e13();
+	void fn_00471f15();
+	void fn_00472161();
 	void fn_0047328b();
 	void fn_0047339f();
 	void fn_00470d4c();
@@ -103,7 +114,10 @@ public:
 	fn_005717f7_vector field_1f68;
 	// +0x1f7c to +0x1f8c are ints the methods compare and store; +0x1f90, +0x1f98 and +0x1fa0 are
 	// read and written too (width not known).
-	char field_1f78[0x2c];
+	char field_1f78[0x20];
+	// HYPOTHESIS: the clock time 0x004734c7 stores when the player is let in, 2000000 later when known.
+	double field_1f98;
+	char field_1fa0[4];
 	// Six elements of 0x5c bytes, built with 0x0047292b and destroyed with 0x0047296f.
 	char field_1fa4[6 * 0x5c];
 	int field_21cc;

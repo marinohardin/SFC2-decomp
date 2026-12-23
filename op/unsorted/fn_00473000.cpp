@@ -28,6 +28,14 @@ int __stdcall FUN_0047301e(int param_1)
 
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/c_0043127f_node.h"
+#include "unsorted/fn_0043249c_owner.h"
+#include "unsorted/fn_004587a5_Object.h"
+#include "unsorted/tNetMsg_kRejectPlayer.h"
+#include "unsorted/tNetMsg_kSetPlayerReady.h"
+#include "unsorted/tNetMsg_kSetPlayerTag.h"
+#include "unsorted/tNetMsg_kSetPlayerTeam.h"
 
 using namespace tState_Namespace_Multiplayer;
 
@@ -35,6 +43,26 @@ extern const char *g_00847e78;	// HYPOTHESIS: the name of the "HostSettings" con
 void fn_004d3340( const char *pszName );
 
 char *__stdcall fn_00473194( tState_Multiplayer *param_1 );
+
+long fn_004d33a8( long arg1, long arg2 );
+
+// HYPOTHESIS: the ready buttons are the controls from 0x10008 on.
+// FUNCTION: STARFLEETOP 0x004730ba
+void tState_Multiplayer::fn_004730ba( int param_1, unsigned char param_2 )
+{
+	fn_004d33a8( param_1 + 0x10008, param_2 );
+	if ( param_1 == *(int *)&field_1f78[ 8 ] )
+		g_0090bf18.fn_0045b76b( param_2 );
+	else
+	{
+		char *entry = 0;
+		fn_00472e88( &entry, param_1 );
+		if ( entry )
+			entry[ 0x28 ] = param_2;
+		tNetMsg_kSetPlayerReady msg( ( (long *)&field_14[ 0xc ] )[ param_1 ], param_2 );
+		gNetControl.mQueueMsg( &msg, 0x29, -1, -1.0 );
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00473141
 int __stdcall FUN_00473141( tState_Multiplayer *param_1 )
@@ -87,6 +115,22 @@ void tState_Multiplayer::fn_0047328b()
 long fn_004d338b( long arg1 );
 void fn_004d34c5( int id, bool enable );
 
+// HYPOTHESIS: the texts of two reasons for turning a player away.
+extern const char *g_00847e88;
+extern const char *g_00847e94;
+
+// FUNCTION: STARFLEETOP 0x00473302
+void tState_Multiplayer::fn_00473302( int param_1 )
+{
+	gNetControl.fn_0043386b( param_1 );
+	tNetMsg_kRejectPlayer msg;
+	if ( gNetControl.fn_004326a4() != 2 && gNetControl.fn_004326a4() != 1 )
+		msg.fField4 = g_00847e88;
+	else
+		msg.fField4 = g_00847e94;
+	gNetControl.mQueueMsg( &msg, 0x32, param_1, -1, -1.0 );
+}
+
 // FUNCTION: STARFLEETOP 0x0047339f
 void tState_Multiplayer::fn_0047339f()
 {
@@ -103,8 +147,99 @@ void tState_Multiplayer::fn_0047339f()
 	fn_004d34c5( 0x10062, enable );
 }
 
+extern double g_00c7c148;	// the current time
+void fn_004be461();
+void fn_004cbd87( const char *spec, int index, tString &result );
+void fn_004cbdae( const char *spec, int index, const char *name, const tString &value, tString &result );
+
+// FUNCTION: STARFLEETOP 0x004734c7
+bool tState_Multiplayer::fn_004734c7()
+{
+	long player;
+	int event;
+	while ( ( event = gNetControl.fn_00431e04( &player ) ) != 0 )
+	{
+		switch ( event )
+		{
+		case 3:
+		{
+			char index = player - 1;
+			fn_00471f15();
+			fn_00470e13();
+			fn_00472161();
+			fn_00472356();
+			gNetControl.fn_00433685( player );
+			tNetMsg_kSetPlayerTeam team;
+			team.field_0x4 = player;
+			team.field_0x8 = FUN_0047378b( index );
+			gNetControl.mQueueMsg( &team, 0x2b, -1, -1.0 );
+			tNetMsg_kSetPlayerTag tag;
+			tag.field_0x4 = player;
+			tag.field_0x8 = index;
+			gNetControl.mQueueMsg( &tag, 0x2c, -1, -1.0 );
+			break;
+		}
+		case 2:
+		{
+			field_1f78[ 0 ] = 1;
+			c_0043127f_node *node = gNetControl.fn_004314f5( player );
+			if ( node )
+			{
+				const char *name = node->field_4;
+				tString text;
+				if ( name )
+					fn_004cbdae( "JoinStatus", 4, "playerName", name, text );
+				else
+					fn_004cbd87( "JoinStatus", 4, text );
+				fn_004be461();
+				field_938 = text;
+			}
+			if ( ( (fn_0043249c_owner *)&gNetControl )->fn_0043249c( player ) )
+			{
+				field_1f98 = g_00c7c148 + 2000000.0;
+				return false;
+			}
+			if ( player == gNetControl.fn_00431c79() )
+			{
+				field_1f98 = g_00c7c148;
+				return false;
+			}
+			fn_00471f15();
+			break;
+		}
+		case 1:
+		{
+			char index = player - 1;
+			gNetControl.fn_00433685( player );
+			tNetMsg_kSetPlayerTeam team;
+			team.field_0x4 = player;
+			team.field_0x8 = FUN_0047378b( index );
+			gNetControl.mQueueMsg( &team, 0x2b, -1, -1.0 );
+			tNetMsg_kSetPlayerTag tag;
+			tag.field_0x4 = player;
+			tag.field_0x8 = index;
+			gNetControl.mQueueMsg( &tag, 0x2c, -1, -1.0 );
+			break;
+		}
+		}
+	}
+	while ( ( event = gNetControl.fn_00431e6e() ) != 0 )
+	{
+		if ( event == 5 )
+		{
+			tString text;
+			fn_004cbd87( "ModemStatus", 5, text );
+			fn_004be461();
+			field_938 = text;
+			field_1f98 = g_00c7c148;
+			return false;
+		}
+	}
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x0047378b
-int __stdcall FUN_0047378b( int param_1 )
+int tState_Multiplayer::FUN_0047378b( int param_1 )
 {
 	return param_1;
 }
