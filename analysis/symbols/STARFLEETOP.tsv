@@ -10148,7 +10148,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005535f1	function	nStoredProcedureArguments::tGetCharacterShipIDsRequest::scalar_deleting_destructor	nStoredProcedureArguments::tGetCharacterShipIDsRequest				fid
 0x0055360d	function	nStoredProcedureArguments::tGetCharacterShipIDsRequest::~tGetCharacterShipIDsRequest	nStoredProcedureArguments::tGetCharacterShipIDsRequest				fid
 0x00553642	function	nStoredProcedureArguments::tGetCharacterShipIDsRequest::tGetCharacterShipIDsRequest	nStoredProcedureArguments::tGetCharacterShipIDsRequest				rtti
-0x005536da	function	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse::tGetCharactersResponse	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse				rtti
+0x005536da	function	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse::tGetCharactersResponse	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse	??0tGetCharactersResponse@tGetCharactersRequest@nStoredProcedureArguments@@QAE@J@Z	add		rtti
 0x00553706	function	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse				fid
 0x00553722	function	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse::~tGetCharactersResponse	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse				fid
 0x00553757	function	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersRequest	nStoredProcedureArguments::tGetCharactersRequest				rtti
@@ -12055,7 +12055,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0059536a	function	nAsyncCharacterProcedures::tGetCharacters::scalar_deleting_destructor	nAsyncCharacterProcedures::tGetCharacters	??_GtGetCharacters@nAsyncCharacterProcedures@@UAEPAXI@Z	claim		rtti
 0x00595386	function	nAsyncCharacterProcedures::tGetCharacters::~tGetCharacters	nAsyncCharacterProcedures::tGetCharacters	??1tGetCharacters@nAsyncCharacterProcedures@@UAE@XZ	claim		claim
 0x005953d9	function	fn_005953d9					none
-0x005954b7	function	fn_005954b7					none
+0x005954b7	function	fn_005954b7		?fn_005954b7@tGetCharacters@nAsyncCharacterProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x00595595	function	tMemberCallback<nAsyncCharacterProcedures::tGetCharactersForUpdate,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tGetCharactersForUpdate,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncCharacterProcedures::tGetCharactersForUpdate,nDataStore::tBuffer_const*>				rtti
 0x005956a2	function	nAsyncCharacterProcedures::tGetCharactersForUpdate::scalar_deleting_destructor	nAsyncCharacterProcedures::tGetCharactersForUpdate	??_GtGetCharactersForUpdate@nAsyncCharacterProcedures@@UAEPAXI@Z	claim		rtti
 0x005956be	function	nAsyncCharacterProcedures::tGetCharactersForUpdate::~tGetCharactersForUpdate	nAsyncCharacterProcedures::tGetCharactersForUpdate	??1tGetCharactersForUpdate@nAsyncCharacterProcedures@@UAE@XZ	claim		claim
