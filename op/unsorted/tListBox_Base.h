@@ -27,6 +27,20 @@ struct c_tListBox_Base_Colors
 	unsigned char field_11[ 0x14 - 0x11 ];
 };
 
+// MATCH-ONLY: the map's tree insert (0x004c6e6d, unsorted/fn_004C6DC1.cpp) as a member of a class of
+// its own: named as the tree's, VC6 would emit a second copy of it in every unit that indexes the map.
+struct fn_004c6e6d_owner
+{
+	std::map< int, c_tListBox_Base_Colors >::_Imp::_Pairib fn_004c6e6d( const std::map< int, c_tListBox_Base_Colors >::value_type &_V );
+};
+
+template<> inline c_tListBox_Base_Colors &std::map< int, c_tListBox_Base_Colors >::operator[]( const int &_Kv )
+{
+	_Imp::_Pairib _Ans = ( (fn_004c6e6d_owner *)&_Tr )->fn_004c6e6d( value_type( _Kv, c_tListBox_Base_Colors() ) );
+	iterator _P = _Pairib( _Ans.first, _Ans.second ).first;
+	return ( ( *_P ).second );
+}
+
 // HYPOTHESIS: draws a run of text clipped to a rectangle (0x005381a3); its arguments are not known.
 void fn_005381a3( int a, tBitmapFontEx *font, int width, int x, int y, int color, int style, int b, unsigned short *text, int length, RECT *clip, int c, int d );
 

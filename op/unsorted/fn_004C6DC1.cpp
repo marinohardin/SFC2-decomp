@@ -22,35 +22,24 @@ public:
 		bool operator!=( const iterator& o ) const { return mPtr != o.mPtr; }
 		Node_004c6dc1* mPtr;
 	};
+	void fn_004c6dc1();
 	iterator fn_004c6df9( iterator first, iterator last );
 	iterator fn_005d6c06( iterator it );
     bool multi;
     unsigned int mSize;
 };
 
-// The destructor of the list box colours' map tree; its range erase is 0x004c6df9.
-// MATCH-ONLY: written as a specialization over this unit's tree layout.
+// HYPOTHESIS: the destructor of the list box colours' map tree; its range erase is 0x004c6df9.
 // FUNCTION: STARFLEETOP 0x004c6dc1
-template<> std::_Tree< int, std::pair<const int, c_tListBox_Base_Colors >, std::map< int, c_tListBox_Base_Colors, std::less<int>, std::allocator< c_tListBox_Base_Colors > >::_Kfn, std::less<int>, std::allocator< c_tListBox_Base_Colors > >::~_Tree()
+void Tree_004c6dc1::fn_004c6dc1()
 {
-	Tree_004c6dc1* t = (Tree_004c6dc1*)this;
-	t->fn_004c6df9( Tree_004c6dc1::iterator( t->head->left ), Tree_004c6dc1::iterator( t->head ) );
-	::operator delete( t->head );
-	t->head = 0;
-	t->mSize = 0;
-	::operator delete( t->nil );
-	t->nil = 0;
+	fn_004c6df9( iterator( head->left ), iterator( head ) );
+	::operator delete( head );
+	head = 0;
+	mSize = 0;
+	::operator delete( nil );
+	nil = 0;
 }
-
-typedef std::_Tree< int, std::pair<const int, c_tListBox_Base_Colors >, std::map< int, c_tListBox_Base_Colors, std::less<int>, std::allocator< c_tListBox_Base_Colors > >::_Kfn, std::less<int>, std::allocator< c_tListBox_Base_Colors > > fn_004c6dc1_tree;
-
-// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
-#pragma inline_depth(0)
-void fn_004c6dc1_use( fn_004c6dc1_tree* tree )
-{
-	tree->fn_004c6dc1_tree::~fn_004c6dc1_tree();
-}
-#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x004c6df9
 Tree_004c6dc1::iterator Tree_004c6dc1::fn_004c6df9( iterator first, iterator last )
