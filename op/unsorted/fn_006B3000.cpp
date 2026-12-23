@@ -36,3 +36,13 @@ void tGDISurfMgr::mTrueRelease()
 	delete this;
 	gSurfMgr = NULL;
 }
+
+// FUNCTION: STARFLEETOP 0x006b3260
+tGLSurfMgr *dmpCreateGDISurfMgr()
+{
+	if (!gSurfMgr)
+		gSurfMgr = new tGDISurfMgr;
+	if (gSurfMgr)
+		gSurfMgr->mAddRef();
+	return (tGLSurfMgr *)gSurfMgr;
+}
