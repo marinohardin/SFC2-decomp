@@ -927,13 +927,13 @@ iTruth tPathIterator::mValid( void )
 	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fPathIterCookies.fn_0061d200_mValid( *this );
 }
 
-// The original frame is 4 bytes larger than this build's, as in tVolume::mValid: an unused slot
-// sits between the thrown string and operator++'s result. The slot is not recovered; the
-// instructions otherwise agree.
+// MATCH-ONLY: the form of the resolve; Tiger/tCountMap.h has the reason.
+//
+//
 // FUNCTION: STARFLEETOP 0x0061d7a0
 tString &tVolume::mGetName( void )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies.mResolve( *this ).mGetName();
+	return BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies.fn_0061ed50_mResolve( *this ).mGetName();
 }
 
 // The original frame is 4 bytes larger than this build's, as in tVolume::mGetName: the thrown
@@ -951,15 +951,15 @@ tString tVolume::mGetSortName( void )
 // FUNCTION: STARFLEETOP 0x0061dad0
 tDir tVolume::mGetRoot( void )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies.mResolve( *this ).mGetRoot();
+	return BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies.fn_0061e160_mResolve( *this ).mGetRoot();
 }
 
-// The original frame is 4 bytes larger than this build's, as in tVolume::mGetName; the extra
-// slot is not recovered. The instructions otherwise agree.
+// MATCH-ONLY: the form of the resolve; Tiger/tCountMap.h has the reason.
+//
 // FUNCTION: STARFLEETOP 0x0061dbf0
 tString &tDir::mGetName( void )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.mResolve( *this ).mGetName();
+	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061ed50_mResolve( *this ).mGetName();
 }
 
 // The original holds this in ebx and the part search's index in ebp, where this build swaps the
@@ -967,7 +967,7 @@ tString &tDir::mGetName( void )
 // FUNCTION: STARFLEETOP 0x0061dd00
 tVolume tDir::mGetParentVol( void )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.mResolve( *this ).mGetParentVol();
+	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061e160_mResolve( *this ).mGetParentVol();
 }
 
 // The original holds this in ebx and the part search's index in ebp, where this build swaps the
@@ -975,23 +975,23 @@ tVolume tDir::mGetParentVol( void )
 // FUNCTION: STARFLEETOP 0x0061de20
 tDir tDir::mGetParentDir( void )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.mResolve( *this ).mGetParentDir();
+	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061e160_mResolve( *this ).mGetParentDir();
 }
 
-// The original frame is 4 bytes larger than this build's, as in tVolume::mGetName; the extra
-// slot is not recovered. The instructions otherwise agree.
+// MATCH-ONLY: the form of the resolve; Tiger/tCountMap.h has the reason.
+//
 // FUNCTION: STARFLEETOP 0x0061df40
 int32u tDir::mGetSize( void )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.mResolve( *this ).mGetSize();
+	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061ed50_mResolve( *this ).mGetSize();
 }
 
-// The original frame is 4 bytes larger than this build's, as in tVolume::mGetName; the extra
-// slot is not recovered. The instructions otherwise agree.
+// MATCH-ONLY: the form of the resolve; Tiger/tCountMap.h has the reason.
+//
 // FUNCTION: STARFLEETOP 0x0061e050
 iTruth tDir::mExist( void )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.mResolve( *this ).mExist();
+	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061ed50_mResolve( *this ).mExist();
 }
 
 // The original holds this in ebx and the part search's index in ebp, where this build swaps the
@@ -1019,20 +1019,20 @@ tPath tDir::mGetNamedFile( tString &name )
 	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061d8b0_mResolve( *this ).mGetNamedFile( name );
 }
 
-// The original frame is 4 bytes larger than this build's, as in tVolume::mGetName; the extra
-// slot is not recovered. The instructions otherwise agree.
+// MATCH-ONLY: the form of the resolve; Tiger/tCountMap.h has the reason.
+//
 // FUNCTION: STARFLEETOP 0x0061e5c0
 iTruth tDir::mDelete( void )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.mResolve( *this ).mDelete();
+	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061ed50_mResolve( *this ).mDelete();
 }
 
-// The original frame is 4 bytes larger than this build's, as in tVolume::mGetName; the extra
-// slot is not recovered. The instructions otherwise agree.
+// MATCH-ONLY: the form of the resolve; Tiger/tCountMap.h has the reason.
+//
 // FUNCTION: STARFLEETOP 0x0061e6d0
 tString &tPath::mGetName( void )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fPathCookies.mResolve( *this ).mGetName();
+	return BindPart( tFSCookiePart )->fFSCookies.fPathCookies.fn_0061ed50_mResolve( *this ).mGetName();
 }
 
 // The resolve holds the cookie's map in a local for operator[], as tDir::mGetPathIterator
@@ -1051,28 +1051,28 @@ tDir tPath::mGetParentDir( void )
 	return BindPart( tFSCookiePart )->fFSCookies.fPathCookies.fn_0061e160_mResolve( *this ).mGetParentDir();
 }
 
-// The original frame is 4 bytes larger than this build's, as in tVolume::mGetName; the extra
-// slot is not recovered. The instructions otherwise agree.
+// MATCH-ONLY: the form of the resolve; Tiger/tCountMap.h has the reason.
+//
 // FUNCTION: STARFLEETOP 0x0061ea20
 iTruth tPath::mExist( void )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fPathCookies.mResolve( *this ).mExist();
+	return BindPart( tFSCookiePart )->fFSCookies.fPathCookies.fn_0061ed50_mResolve( *this ).mExist();
 }
 
-// The original frame is 4 bytes larger than this build's, as in tVolume::mGetName; the extra
-// slot is not recovered. The instructions otherwise agree.
+// MATCH-ONLY: the form of the resolve; Tiger/tCountMap.h has the reason.
+//
 // FUNCTION: STARFLEETOP 0x0061eb30
 int32u tPath::mGetSize( void )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fPathCookies.mResolve( *this ).mGetSize();
+	return BindPart( tFSCookiePart )->fFSCookies.fPathCookies.fn_0061ed50_mResolve( *this ).mGetSize();
 }
 
-// The original frame is 4 bytes larger than this build's, as in tVolume::mGetName; the extra
-// slot is not recovered. The instructions otherwise agree.
+// MATCH-ONLY: the form of the resolve; Tiger/tCountMap.h has the reason.
+//
 // FUNCTION: STARFLEETOP 0x0061ec40
 iTruth tPath::mCreate( void )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fPathCookies.mResolve( *this ).mCreate();
+	return BindPart( tFSCookiePart )->fFSCookies.fPathCookies.fn_0061ed50_mResolve( *this ).mCreate();
 }
 
 // The resolve tests the found iterator in a helper, which gives the original's four stack slots.
