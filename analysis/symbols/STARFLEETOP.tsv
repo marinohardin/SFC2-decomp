@@ -18658,7 +18658,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a2ac0	function	tSysMemSurf::mLock	tSysMemSurf	?mLock@tSysMemSurf@@UAEEXZ	claim		claim
 0x006a2ae0	function	fn_006a2ae0	tSysMemSurf				vtable
 0x006a2b00	function	fn_006a2b00	tSysMemSurf				vtable
-0x006a2b20	function	tGLSurfMgrSurf::scalar_deleting_destructor	tGLSurfMgrSurf	?mSetSurfaceDesc@tSysMemSurf@@UAEEABVtGLPixFmt@@IIJPAXPBUtGLRgbQuad@@I@Z	callers		sdk
+0x006a2b20	function	tGLSurfMgrSurf::scalar_deleting_destructor	tGLSurfMgrSurf	?mSetSurfaceDesc@tSysMemSurf@@UAEEABVtGLPixFmt@@IIJPAXPBUtGLRgbQuad@@I@Z	claim		sdk
 0x006a2c90	function	tSysMemSurf::~tSysMemSurf	tSysMemSurf	??1tSysMemSurf@@UAE@XZ	add		sdk
 0x006a2cf0	function	tSysMemSurf::mGetPalette	tSysMemSurf				sdk
 0x006a2d00	function	tSysMemSurf::mSetPaletteEntries	tSysMemSurf	?mSetPaletteEntries@tSysMemSurf@@UAEEKKPBUtGLRgbQuad@@@Z	claim		claim

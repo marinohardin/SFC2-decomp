@@ -1,5 +1,7 @@
 //	tSysMemSurf.cpp: tSysMemSurf members (original file unknown).
 
+#include <stdlib.h>
+
 #include "unsorted/tSysMemSurf.h"
 #include "unsorted/tGLRgbQuad.h"
 
@@ -32,6 +34,49 @@ unsigned char tSysMemSurf::mLock()
 	}
 
 	field_54++;
+	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x006a2b20
+unsigned char tSysMemSurf::mSetSurfaceDesc(const tGLPixFmt& format, unsigned int width, unsigned int height, long pitch, void* bits, const tGLRgbQuad* palette, unsigned int count)
+{
+	if (abs(pitch) < abs(((format.field_0038 * width + 8) >> 4) << 1)) {
+		return 0;
+	}
+
+	if (!bits || !pitch || !width || !height || !format.field_0034 || !format.field_0038) {
+		return 0;
+	}
+
+	field_18 = format;
+	SetRectI(field_08, 0, 0, width, height);
+	field_54 = 0;
+	field_58 = bits;
+	field_5c = pitch;
+
+	// MATCH-ONLY: reading the id through a reference keeps the stores above before it; an inlined
+	// accessor of tGLPixFmt would do the same
+	const tGLPixFmt& pixFmt = field_18;
+	if (pixFmt.field_0034 == 1) {
+		if (!field_60) {
+			field_60 = new tGLRgbQuad[256];
+		}
+
+		if (field_60 && palette) {
+			if (count > 256) {
+				count = 256;
+			}
+
+			for (int i = 0; i < (int)count; i++) {
+				field_60[i] = palette[i];
+			}
+		}
+	}
+	else if (field_60) {
+		delete[] field_60;
+		field_60 = 0;
+	}
+
 	return 1;
 }
 
