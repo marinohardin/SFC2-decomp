@@ -37,3 +37,27 @@ tPoint3 tPoint3::operator-(const tPoint3 &a) const
 	tPoint3 r(x - a.x, y - a.y, z - a.z);
 	return(r);
 }
+
+// FUNCTION: STARFLEETOP 0x0069b1d0
+tPoint3 &tPoint3::operator-=(const tPoint3 &a)
+{
+	x -= a.x;
+	y -= a.y;
+	z -= a.z;
+	return(*this);
+}
+
+// FUNCTION: STARFLEETOP 0x0069b250
+float tPoint3::operator*(const tPoint3 &a) const
+{
+	return(x * a.x + y * a.y + z * a.z);
+}
+
+// FUNCTION: STARFLEETOP 0x0069b2b0
+tPoint3 &tPoint3::operator*=(const float d)
+{
+	x *= d;
+	y *= d;
+	z *= d;
+	return(*this);
+}
