@@ -314,3 +314,39 @@ int tGLRectI::mHeight() const
     int height = bottom - top;
     return height < 0 ? 0 : height;
 }
+
+// FUNCTION: STARFLEETOP 0x006a2260
+void RGB888_To_RGB555(const tGLRectI& rect, tGLSurface& dest, tGLSurface& source, int x, int y)
+{
+    const int srcPitch = source.mGetPitch();
+    const int destPitch = dest.mGetPitch();
+    const unsigned char* srcBits = (const unsigned char*) source.mGetBitsPtr();
+    unsigned char* destBits = (unsigned char*) dest.mGetBitsPtr();
+
+    if (y)
+        srcBits += y * srcPitch;
+    if (x)
+        srcBits += x * (source.mGetPixFmt().field_0038 >> 3);
+    if (rect.top)
+        destBits += rect.top * destPitch;
+    if (rect.left)
+        destBits += rect.left * (dest.mGetPixFmt().field_0038 >> 3);
+
+    // MATCH-ONLY: mHeight and mWidth written out, as in PAL8_To_RGB565.
+    int height = rect.bottom - rect.top;
+    height = height < 0 ? 0 : height;
+    while (height-- > 0)
+    {
+        const unsigned char* src = srcBits;
+        unsigned short* dst = (unsigned short*) destBits;
+        int width = rect.right - rect.left;
+        width = width < 0 ? 0 : width;
+        while (width-- > 0)
+        {
+            *dst++ = (unsigned short) (((src[2] >> 3) << 10) | ((src[1] >> 3) << 5) | (src[0] >> 3));
+            src += 3;
+        }
+        srcBits += srcPitch;
+        destBits += destPitch;
+    }
+}
