@@ -4457,10 +4457,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00492f2f	function	tTractorPanel::tTractorPanel	tTractorPanel	??0tTractorPanel@@QAE@PAVtTractorSystem@@@Z	claim		claim
 0x0049300d	function	fn_0049300d	tTractorPanel	?vfunction6@tTractorPanel@@UAEXXZ	claim		none
 0x0049302f	function	fn_0049302f	tTractorPanel				vtable
-0x004931c2	function	tTransporterPanel::tTransporterPanel	tTransporterPanel				rtti
+0x004931c2	function	tTransporterPanel::tTransporterPanel	tTransporterPanel	??0tTransporterPanel@@QAE@PAVtTransporterSystem@@@Z	claim		rtti
 0x00493318	thunk	fn_00493318	tTransporterPanel				vtable
 0x0049331e	function	tTransporterPanel::scalar_deleting_destructor	tTransporterPanel	??_GtTransporterPanel@@UAEPAXI@Z	claim		rtti
-0x0049333a	function	fn_0049333a	tTransporterPanel				vtable
+0x0049333a	function	fn_0049333a	tTransporterPanel	?fn_0049333a@tTransporterPanel@@QAEXXZ	add		vtable
 0x00493598	function	tTransporterPanel::~tTransporterPanel	tTransporterPanel	??1tTransporterPanel@@UAE@XZ	claim		claim
 0x004935d6	function	fn_004935d6	tTransporterPanel	?vfunction5@tTransporterPanel@@UAEXPAH@Z	claim		none
 0x0049367a	function	tMultiplePanel::tMultiplePanel	tMultiplePanel				rtti
@@ -5300,7 +5300,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bf086	function	tSFCRadio::scalar_deleting_destructor	tSFCRadio				rtti
 0x004bf0a2	function	tSFCRadio::~tSFCRadio	tSFCRadio				rtti
 0x004bf0e0	function	tSFCRadio::vfunction31_for_tVisGroup	tSFCRadio	?vfunction31_for_tVisGroup@tSFCRadio@@QAE_NPAH@Z	claim		claim
-0x004bf152	function	fn_004bf152					none
+0x004bf152	function	fn_004bf152		?fn_004bf152@tSFCRadio@@QAEPAVtVarImageBtn@@J@Z	add		none
 0x004bf1d1	function	fn_004bf1d1	tSFCRadio	?fn_004bf1d1@tSFCRadio@@QAEXXZ	claim		none
 0x004bf200	function	fn_004bf200	tSFCRadio	?fn_004bf200@tSFCRadio@@QAEXH@Z	claim		none
 0x004bf26c	function	fn_004bf26c		?fn_004bf26c@fn_004bf26c_owner@@QAEXI@Z	claim		none
