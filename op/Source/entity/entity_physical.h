@@ -34,7 +34,7 @@ public:
 	// (0x004b2725) passes 0 and restores the result afterwards.
 	virtual bool vfunction46(bool aValue);
 	virtual void vfunction47();
-	virtual void vfunction48(); virtual void vfunction49(); virtual void vfunction50();
+	virtual void vfunction48(); virtual void vfunction49(int aValue); virtual void vfunction50();
 	virtual void vfunction51(); virtual void vfunction52(); virtual void vfunction53();
 	// HYPOTHESIS: sets a matrix; tMyHud3D::vfunction4 (0x004b14db) passes back a copy of
 	// the one vfunction55 returned.
