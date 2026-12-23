@@ -152,6 +152,15 @@ public:
 	tFSSession( const tFSSession &other );
 	virtual ~tFSSession();
 
+	// HYPOTHESIS: two sessions never compare equal, as the searches of
+	// tCookieManager<tSession,tFSSession>::mMake (STARFLEETOP 0x00621250) read each item and go on.
+	iTruth	operator==( const tFSSession & ) const	{ return 0; }
+
+	// HYPOTHESIS: sets the session's own cookie and returns it, as tgVolume::mCookie does the
+	// volume's; inline in tCookieManager<tSession,tFSSession>::mMake, which drops the result but
+	// leaves three of the queues' assignments out of line only with it.
+	tSession	mCookie( tSession &cookie )	{ f_54 = cookie; return f_54; }
+
 	tVolume	mGetNamedVolume( tString &name );
 	tPath	mGetAppPath( void );
 	tPath	mDuplicatePath( tPath path );

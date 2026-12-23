@@ -204,6 +204,58 @@ public:
 
 	typedef tCountMap<tKeyType,tValueType,tCompare>	tMap;
 
+	// HYPOTHESIS: a position in the maps, 12 bytes cleared by the constructor, as
+	// tCookieManager<tSession,tFSSession>::mMake (STARFLEETOP 0x00621250) builds and copies it. The
+	// class and its operators are named by the exe; the meaning of the members is not recovered.
+	class iterator
+	{
+	public:
+		iterator(): f_00( 0 ), f_04( 0 ), f_08( 0 ) {}
+
+		iTruth	operator==( const iterator &other );
+		// HYPOTHESIS: inline, as the exe holds operator== only.
+		iTruth	operator!=( const iterator &other )	{ return !( *this == other ); }
+		tCountMap<tKeyType,tValueType,tCompare>::tMapPair	&operator*();
+		iterator	operator++( int );
+
+		int32u	f_00;
+		int32u	f_04;
+		int32u	f_08;
+	};
+
+	iterator	begin( void );
+	iterator	end( void );
+
+	// HYPOTHESIS: the two searches by value tCookieManager<tSession,tFSSession>::mMake (STARFLEETOP
+	// 0x00621250) has expanded inline, each with its own iterator in the same stack slot: the count
+	// of the pair holding the value, zero without one, and one more use of that pair, giving its
+	// key. Their names are not recovered.
+	int32u fn_00621250_count( tValueType &value )
+	{
+		iterator	it;
+
+		for ( it = begin(); it != end(); it++ )
+			if ( (*it).fValue == value )
+				break;
+		return it != end() ? (*it).fCount : 0;
+	}
+
+	tKeyType &fn_00621250_addUse( tValueType &value )
+	{
+		iterator	it;
+
+		for ( it = begin(); it != end(); it++ )
+			if ( (*it).fValue == value )
+				break;
+		if ( it == end() )
+			throw "cannot dereference a non-existant item.";
+
+		tCountMap<tKeyType,tValueType,tCompare>::tMapPair	&pair = *it;
+
+		pair.fCount++;
+		return pair.fKey;
+	}
+
 	tMap	&mResolve( tKeyType &key );
 	// Out of line in the exe (STARFLEETOP 0x00636fd0 and 0x00636fb0), named by its symbols.
 	int32u		count( tKeyType &key );

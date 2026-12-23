@@ -57,6 +57,9 @@ public:
 	// HYPOTHESIS: the session overrides the first virtual with an out-of-line copy (STARFLEETOP 0x00407c81).
 	virtual iTruth	mValid( void );
 	virtual void	mInvalidate( void );
+	// MATCH-ONLY: tCookie's inline comparison, for the session too: unsorted/fn_00621000.cpp
+	// instantiates tCookieManager<tSession,tFSSession>, whose members use it on their key.
+	iTruth	operator!=( const tSession &other ) const	{ return fCookie != other.fCookie; }
 	void	mAddCookie( tVolume &volume );
 	void	mAddCookie( tDir &dir );
 	void	mAddCookie( tPath &path );
