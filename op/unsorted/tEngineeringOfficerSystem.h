@@ -19,6 +19,9 @@ public:
     void fn_0043b7d1();
     // Takes one off the count of repairs; false when there is none left.
     bool fn_004182a8();
+    // HYPOTHESIS: a member of this class: 0x0051a3fa calls it on what slot 76 returns, with the
+    // system to repair; a result, if there is one, is not read there.
+    void fn_0043b86a(tRepairableShipSystem* pSystem);
 
     // HYPOTHESIS: the number of repairs left; negative until slot 38 first sets it from the
     // damage control rating. field_b4 shows it.
