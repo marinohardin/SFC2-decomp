@@ -1,6 +1,7 @@
+#define DATASTORE_OUT_OF_LINE_READ_STRING
 #include "Common/DataStore/Streamable.h"
-
-// The class is in unsorted/tFighterSpecEntry.h; empty lines keep the line numbers.
+#include "Common/DataStore/DataStoreInput.h"
+// The class is in unsorted/tFighterSpecEntry.h.
 #include "unsorted/tFighterSpecEntry.h"
 #include "unsorted/tCurrentTime.h"
 #include "unsorted/fn_0055d2b3_owner.h"
@@ -93,5 +94,18 @@ void tFighterSpecEntry::fn_0058a2e5()
     {
         field_70[i].field_00 = 0;
         field_70[i].field_24 = -1;
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x0058a42d
+void tFighterSpecEntry::StreamIn(nDataStore::tInput& input)
+{
+    input >> field_0c >> field_10 >> field_20 >> field_24 >> field_28 >> field_2c >> field_30
+          >> field_34 >> field_38 >> field_3c >> field_40 >> field_44 >> field_48 >> field_4c
+          >> field_50 >> field_60;
+    for (int i = 0; i < 5; ++i)
+    {
+        input >> field_70[i].field_00 >> field_70[i].field_04 >> field_70[i].field_14
+              >> field_70[i].field_24;
     }
 }
