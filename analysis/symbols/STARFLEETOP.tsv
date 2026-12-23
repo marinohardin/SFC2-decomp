@@ -7873,7 +7873,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050eba4	function	fn_0050eba4					none
 0x0050ebae	function	fn_0050ebae		?fn_0050ebae@@YAXXZ	claim		none
 0x0050ebc4	function	fn_0050ebc4					none
-0x0050ebcf	function	tSndMgr_Miles::tSndMgr_Miles	tSndMgr_Miles				rtti
+0x0050ebcf	function	tSndMgr_Miles::tSndMgr_Miles	tSndMgr_Miles	??0tSndMgr_Miles@@QAE@XZ	claim		rtti
 0x0050ed4b	function	tSndMgr_Base::~tSndMgr_Base	tSndMgr_Base	??1tSndMgr_None@@UAE@XZ	callers		rtti
 0x0050ed52	function	tCallback<long>::~tCallback<long>	tCallback<long>				rtti
 0x0050ed59	function	tCallback<long>::scalar_deleting_destructor	tCallback<long>				rtti
@@ -7938,7 +7938,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00510700	function	tBasicFile::~tBasicFile	tBasicFile				rtti
 0x0051070f	function	fn_0051070f	tSndMgr_Miles				vtable
 0x00510917	function	fn_00510917					none
-0x00510955	function	fn_00510955					none
+0x00510955	function	fn_00510955		?_Buynode@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEPAU_Node@12@PAU312@0@Z	add		none
 0x005109d2	function	fn_005109d2		?fn_005109d2@fn_005109d2_Value@@QBE_NPBU1@@Z	claim		none
 0x00510a05	function	fn_00510a05					none
 0x00510a50	function	fn_00510a50		??1fn_00510a50_object@@QAE@XZ	claim		none

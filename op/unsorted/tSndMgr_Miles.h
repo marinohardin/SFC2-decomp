@@ -4,6 +4,9 @@
 #ifndef tSndMgr_Miles_h
 #define tSndMgr_Miles_h 1
 
+#include <list>
+
+#include "Common/Callback.h"
 #include "unsorted/tSndMgr_Base.h"
 #include "unsorted/ParseSFCSoundTable.h"
 #include "Common/Thread/Thread.h"
@@ -18,6 +21,8 @@ class tSndMgr_Miles;
 class fn_0050bcd4_object
 {
 public:
+	// 0x0050bcc7, called by tSndMgr_Miles's constructor (0x0050ebcf)
+	fn_0050bcd4_object();
 	~fn_0050bcd4_object();
 
 	// HYPOTHESIS: removes an id from the set; returns whether it was held (vfunction37).
@@ -36,34 +41,11 @@ public:
 	char pad_0015[0x3];
 };
 
-// HYPOTHESIS: a node of a circular list with a sentinel head: next, prev, an id and a weight
-// (vfunction33 walks it).
-struct fn_005d6a72_node
-{
-	fn_005d6a72_node *field_0;
-	fn_005d6a72_node *field_4;
-	long field_8;
-	long field_c;
-};
-
-class fn_005d6a72_object
-{
-public:
-	~fn_005d6a72_object();
-
-	char pad_0000[0x4];
-	// HYPOTHESIS: the sentinel node of a list (a list object whose head pointer sits at +0x4).
-	fn_005d6a72_node *field_4;
-	// HYPOTHESIS: the list's node count (vfunction34 lowers it after unlinking a node).
-	long field_8;
-	// HYPOTHESIS: an id handed to tSndMgr_Miles::vfunction5 and the channel index it plays on.
-	long field_c;
-	long field_10;
-};
-
 class fn_0050cb59_object
 {
 public:
+	// 0x0050cab5, called by tSndMgr_Miles's constructor (0x0050ebcf)
+	fn_0050cb59_object();
 	~fn_0050cb59_object();
 
 	// HYPOTHESIS: loads the music from a zip and its table
@@ -85,17 +67,29 @@ public:
 	char pad_0010[0x3c8 - 0x10];
 };
 
-// HYPOTHESIS: stands in for a tCallback<long>-derived class (vtable 0x007ab0c0), likely
-// tMilesCallBack or tAILServeCallBack; tCallback is declared only inside ThreadPool.cpp.
-class fn_007ab0c0_object
+// The two callbacks tSndMgr_Miles's constructor (0x0050ebcf) builds in place, with their vtables
+// (0x007ab0b4, two slots; 0x007ab0a4, three slots); RTTI names both and their base.
+class tMilesCallBack : public tCallback<long>
 {
 public:
-	virtual ~fn_007ab0c0_object() {}
+	tMilesCallBack() { field_4 = 0; }
+
+	virtual void Callback( long result );
+
+	tSndMgr_Miles *field_4;
+};
+
+class tAILServeCallBack : public tCallback<long>
+{
+public:
+	tAILServeCallBack() { field_8 = 0; field_4 = 0; }
+
 	virtual void Callback( long result );
 	// HYPOTHESIS: a third slot (+0x08) that reports whether the callback is still running.
 	virtual char vfunction3();
 
-	long field_4;
+	char field_4;
+	tSndMgr_Miles *field_8;
 };
 
 // HYPOTHESIS: one sample channel of tSndMgr_Miles (stride 0x7c from +0x10); only the Miles
@@ -166,6 +160,7 @@ struct fn_0050eea7_sample
 class tSndMgr_Miles : public tSndMgr_Base
 {
 public:
+	tSndMgr_Miles();
 	virtual ~tSndMgr_Miles();
 	virtual char vfunction2( HWND param_1 );
 	virtual void vfunction3();
@@ -226,13 +221,15 @@ public:
 	void fn_00510470( unsigned long param_1 );
 
 	char pad_0004[0x4];
-	// HYPOTHESIS: a time, which vfunction30 (0x0051070f) reads and stores.
-	double field_8;
+	// HYPOTHESIS: a time, which vfunction30 (0x0051070f) reads and stores. HYPOTHESIS: volatile, as
+	// the constructor (0x0050ebcf) moves no later store above this one.
+	volatile double field_8;
 	// HYPOTHESIS: 32 channels, the most vfunction28 allows; the shutdown clears 0xf80 bytes.
 	fn_0050eea7_sample field_10[32];
 	// HYPOTHESIS: a second bank of 32 channels, for sounds found in the voice zip.
 	fn_0050eea7_sample field_f90[32];
-	char pad_1f10[0x4];
+	// HYPOTHESIS: the constructor sets it to -1; its role is not known.
+	long field_1f10;
 	// HYPOTHESIS: music volume, 0..100 (vfunction21 scales it to Miles' 0..127)
 	long field_1f14;
 	// HYPOTHESIS: master volume, 0..100 (vfunction17 scales it to Miles' 0..127)
@@ -250,7 +247,12 @@ public:
 	HDIGDRIVER field_2418;
 	HWND field_241c;
 	fn_0050bcd4_object field_2420;
-	fn_005d6a72_object field_2438;
+	// HYPOTHESIS: pairs of a sound id and a weight (vfunction33 to vfunction36). The constructor
+	// builds the list inline (its node allocation is 0x00510955); the destructor is 0x005d6a72.
+	std::list< std::pair< long, long > > field_2438;
+	// HYPOTHESIS: an id handed to vfunction5 and the channel index it plays on.
+	long field_2444;
+	long field_2448;
 	// HYPOTHESIS: counts the sounds started; vfunction29 returns it as the play handle.
 	long field_244c;
 	fn_0050cb59_object field_2450;
@@ -263,13 +265,11 @@ public:
 	volatile char field_4231;
 	char pad_4232[2];
 	unsigned long field_4234;
-	// HYPOTHESIS: two tCallback<long>-derived members (the destructor resets both to the
-	// tCallback<long> vtable 0x007ab0c0), likely tMilesCallBack and tAILServeCallBack;
-	// tCallback is declared only inside Common/Thread/ThreadPool.cpp.
-	fn_007ab0c0_object field_4238;
-	fn_007ab0c0_object field_4240;
+	tMilesCallBack field_4238;
+	tAILServeCallBack field_4240;
 };
 
-typedef char tSndMgr_Miles_size_is_0x4248[sizeof(tSndMgr_Miles) == 0x4248 ? 1 : -1];
+// The constructor (0x0050ebcf) stores at +0x4248; the double at +0x8 rounds the size up.
+typedef char tSndMgr_Miles_size_is_0x4250[sizeof(tSndMgr_Miles) == 0x4250 ? 1 : -1];
 
 #endif	// tSndMgr_Miles_h
