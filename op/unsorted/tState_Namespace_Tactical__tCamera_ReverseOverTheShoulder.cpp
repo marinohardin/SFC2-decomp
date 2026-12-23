@@ -56,7 +56,8 @@ void tCamera_ReverseOverTheShoulder::vfunction3( int arg1 )
 	if( ship->fID != field_0c )
 	{
 		field_0c = ship->fID;
-		field_10 = ship->vfunction14() + 5.0f;
+		field_10 = ship->vfunction14();
+		field_10 += 5.0f;
 	}
 	if( !field_14 )
 	{
