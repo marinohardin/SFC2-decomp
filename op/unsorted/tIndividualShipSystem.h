@@ -41,7 +41,7 @@ struct vfunction33_result
     int field_86c;
     // HYPOTHESIS: a kind; tShieldGroup fixes its reinforcement capacitor at 100 when it is 0x13.
     int field_870;
-    int field_874; // HYPOTHESIS: tEntityShip's field_874, compared with 1 there too.
+    int field_874; // HYPOTHESIS: a kind, as tEntityShip's field_874; both compare it with 1.
     char pad878[0x944 - 0x878];
     // HYPOTHESIS: a 1-based index read by tShieldGroup to pick its minimum shield level.
     int field_944;
@@ -145,7 +145,7 @@ public:
     virtual void vfunction68();
     virtual void vfunction69();
     virtual void vfunction70();
-    virtual void vfunction71();
+    virtual class tDamageControlGroupSystem* vfunction71(); // slot 70, may be null
     virtual void vfunction72();
     virtual void vfunction73();
     virtual void vfunction74();
@@ -283,7 +283,8 @@ public:
     // slot 25 (0x004532a9) calls 21 with three. Their results are not read.
     virtual void vfunction20(int param_1, unsigned int param_2);
     virtual void vfunction21(int param_1, unsigned int param_2);
-    virtual void vfunction22(int param_1, unsigned int param_2, unsigned int param_3);
+    // Slot 21 (0x00452fdb) returns the flag word slot 22 gives it.
+    virtual unsigned int vfunction22(int param_1, unsigned int param_2, unsigned int param_3);
     // HYPOTHESIS: slots 22 and 23 take a stream, a flag word and a context and return the
     // flag word; the flags select saving (0x08, or 0x80 without 0x20) or loading (0x40).
     virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
@@ -323,7 +324,9 @@ public:
     virtual void vfunction39(float param_1);
     // vftable slot 39 takes a float: tCloakSystem's override (0x004386bc) reads it.
     virtual void vfunction40(float param_1);
-    virtual void vfunction41();
+    // HYPOTHESIS: slot 40 returns another system, or null; tRepairableShipSystem's 0x0043d722
+    // follows it from system to system.
+    virtual tIndividualShipSystem* vfunction41();
     virtual void vfunction42();
     // HYPOTHESIS: slot 42; returns the owning ship at +0x2c.
     virtual fn_owner_type* vfunction43();

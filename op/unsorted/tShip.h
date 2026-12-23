@@ -119,6 +119,11 @@ public:
 	// HYPOTHESIS: the exe holds the destructor out of line (0x0042801a); 0x0056e095 calls it.
 	virtual ~tShip();
 
+	// vtable slot 1 of the tStreamable base (0x0054595b).
+	virtual void StreamOut( nDataStore::tOutput& output ) const;
+	// vtable slot 2 (0x00545a17).
+	virtual void StreamIn( nDataStore::tInput& input );
+
 	virtual const char* SQLTableName() const;
 	virtual const char* SQLFieldNames() const;
 

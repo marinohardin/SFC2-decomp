@@ -1,13 +1,18 @@
 //	fn_00452DE1.cpp: free functions of the marker unit at 0x00452de1; original file unknown.
 
 #include "Tiger/tinifile.h"
+#include "unsorted/sfcstreams.h"
 #include "unsorted/tIndividualShipSystem.h"
-
-class tSFCStream;
+#include "unsorted/tIndividualShipSystemList.h"
 
 void fn_0040ecfd(char* text, tSFCStream& buf, unsigned char flags);
+void fn_0040ed22(tSFCStream& buf, unsigned char flags);
 void fn_0040e689(tSFCStream& buf);
+void fn_0040e691(tSFCStream& buf);
 void fn_0040e9df(long* value, tSFCStream& buf, unsigned char flags, char* name);
+void fn_0040eafc(unsigned char* value, tSFCStream& buf, unsigned char flags, char* name);
+void fn_0040eb35(float* value, tSFCStream& buf, unsigned char flags, char* name);
+void fn_0040ec85(int size, void* value, tSFCStream& buf, unsigned char flags, char* name);
 
 // HYPOTHESIS: the NEWDATA1.INI file, opened on first use; the flag records that it was tried
 extern char g_0090b511;
@@ -66,4 +71,74 @@ long fn_00452f97(tSFCStream& buf, long param_2, unsigned char flags)
 	fn_0040e9df(&id, buf, flags, "fUniqueShipSystemID");
 	fn_0040e689(buf);
 	return id;
+}
+
+// HYPOTHESIS: the first argument is the stream, passed to this class as an int; the field
+// names are the strings the original passes.
+// FUNCTION: STARFLEETOP 0x00452fdb
+unsigned int tIndividualShipSystem::vfunction22(int param_1, unsigned int param_2, unsigned int param_3)
+{
+	tSFCStream& s = *(tSFCStream*)param_1;
+	int tabNumber = s.mGetTabNumber();
+	if ((param_2 & 8) > 0)
+	{
+		field_46 = false;
+		fn_0040ed22(s, param_3);
+		param_2 = vfunction24(param_1, param_2, param_3);
+		fn_0040ec85(4, &field_0c, s, param_3, g_00841c34[field_0c]);
+		fn_0040e689(s);
+		fn_0040e9df((long*)&field_10, s, param_3, "fCurrentHealth");
+		fn_0040eb35(&field_34, s, param_3, "fPowerConsumptionRate");
+		fn_0040eb35(&field_38, s, param_3, "fMaxCharge");
+		fn_0040eb35(&field_3c, s, param_3, "fCharge");
+		fn_0040eb35(&field_40, s, param_3, "fHoldingRate");
+		fn_0040eafc((unsigned char*)&field_45, s, param_3, "fOnLine");
+		fn_0040ec85(1, &field_30, s, param_3, "fMode");
+		fn_0040e691(s);
+	}
+	else if ((param_2 & 0x20) > 0)
+	{
+		if (field_14)
+		{
+			param_2 = vfunction24(param_1, param_2, param_3);
+			fn_0040e9df((long*)&field_10, s, param_3, "fCurrentHealth");
+		}
+	}
+	else if ((param_2 & 0x80) > 0)
+	{
+		field_46 = false;
+		param_2 = vfunction24(param_1, param_2, param_3);
+		fn_0040e9df((long*)&field_10, s, param_3, "fCurrentHealth");
+		fn_0040eb35(&field_34, s, param_3, "fPowerConsumptionRate");
+		fn_0040eb35(&field_38, s, param_3, "fMaxCharge");
+		fn_0040eb35(&field_3c, s, param_3, "fCharge");
+		fn_0040eb35(&field_40, s, param_3, "fHoldingRate");
+		fn_0040eafc((unsigned char*)&field_45, s, param_3, "fOnLine");
+		fn_0040ec85(1, &field_30, s, param_3, "fMode");
+	}
+	else if ((param_2 & 0x40) > 0)
+	{
+		param_2 = vfunction24(param_1, param_2, param_3);
+		fn_0040e9df((long*)&field_10, s, param_3, "fCurrentHealth");
+		fn_0040eb35(&field_34, s, param_3, "fPowerConsumptionRate");
+		fn_0040eb35(&field_38, s, param_3, "fMaxCharge");
+		fn_0040eb35(&field_3c, s, param_3, "fCharge");
+		fn_0040eb35(&field_40, s, param_3, "fHoldingRate");
+		fn_0040eafc((unsigned char*)&field_45, s, param_3, "fOnLine");
+		fn_0040ec85(1, &field_30, s, param_3, "fMode");
+		field_46 = false;
+	}
+	fn_0040e689(s);
+	param_2 = mStreamOutSystemSpecificData(s, param_2, param_3);
+	if (field_24)
+	{
+		tIndividualShipSystem* pSystem = field_24->vfunction2();
+		while (pSystem)
+		{
+			pSystem->vfunction22(param_1, param_2, param_3);
+			pSystem = (tIndividualShipSystem*)pSystem->vfunction5();
+		}
+	}
+	s.mSetTabNumber(tabNumber);
+	return param_2;
 }

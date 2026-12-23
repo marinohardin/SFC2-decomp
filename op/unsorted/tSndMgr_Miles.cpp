@@ -262,40 +262,41 @@ void fn_0050feb2( tBasicFile *param_1, unsigned short param_2 );
 
 
 
+// The SDK's inline destructor, which Common/Callback.h leaves to the units.
+template< typename tnResult >
+inline tCallback<tnResult>::~tCallback()
+{}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x0050ebcf
+tSndMgr_Miles::tSndMgr_Miles()
+{
+	field_2414 = 0;
+	field_1f14 = 50;
+	field_8 = 0.0;
+	field_1f10 = -1;
+	field_2410 = 0;
+	field_244c = 0;
+	field_1f18 = 100;
+	field_1f20 = 100;
+	field_2418 = 0;
+	field_241c = 0;
+	field_2408 = 0;
+	field_240c = 0;
+	field_2420.field_c = 0;
+	field_2420.field_10 = 0;
+	field_2420.field_14 = 0;
+	field_4230 = 0;
+	field_4231 = 0;
+	// MATCH-ONLY: the two pointers keep the later stores behind these; probably inline setters.
+	tMilesCallBack *callback = &field_4238;
+	callback->field_4 = this;
+	tAILServeCallBack *serve = &field_4240;
+	serve->field_8 = this;
+	field_2448 = -1;
+	field_2444 = 0;
+	field_4234 = 8;
+	memset( field_10, 0, sizeof( field_10 ) );
+}
 
 // FUNCTION: STARFLEETOP 0x0050ed7a
 long tSndMgr_Miles::vfunction7( long param_1, long param_2 )
@@ -405,9 +406,9 @@ char tSndMgr_Miles::vfunction2( HWND param_1 )
 		}
 
 		field_241c = param_1;
-		// HYPOTHESIS: field_4238 is a tCallback<long>-derived member; tCallback is declared only
-		// inside Common/Thread/ThreadPool.cpp, so the stand-in type is passed through a cast.
-		field_2818.StartWork( (tCallback<int32> *)&field_4238, (int32)this );
+
+
+		field_2818.StartWork( &field_4238, (int32)this );
 		field_2818.mSetPriority( (tThread::ThreadPriority)6 );
 		return field_2414;
 	}
@@ -479,10 +480,10 @@ void tSndMgr_Miles::vfunction4()
 		long volume = 0;
 		if ( vfunction6() )
 			volume = AIL_sample_volume( field_10[0].field_0 );
-		if ( field_2438.field_c )
+		if ( field_2444 )
 		{
-			if ( vfunction5( field_2438.field_c ) )
-				AIL_set_sample_volume( field_10[field_2438.field_10].field_0, 0x7f - volume );
+			if ( vfunction5( field_2444 ) )
+				AIL_set_sample_volume( field_10[field_2448].field_0, 0x7f - volume );
 		}
 	}
 }
@@ -675,8 +676,8 @@ void tSndMgr_Miles::vfunction11( long param_1 )
 	if ( field_2414 )
 	{
 		vfunction12();
-		field_2438.field_10 = field_2438.field_c = vfunction29( param_1, -1, 1, 10 );
-		fn_0050fc33( &field_2438.field_10 );
+		field_2448 = field_2444 = vfunction29( param_1, -1, 1, 10 );
+		fn_0050fc33( &field_2448 );
 	}
 }
 
@@ -685,10 +686,10 @@ void tSndMgr_Miles::vfunction12()
 {
 	if ( field_2414 )
 	{
-		if ( field_2438.field_c )
-			vfunction8( field_2438.field_c );
-		field_2438.field_c = 0;
-		field_2438.field_10 = -1;
+		if ( field_2444 )
+			vfunction8( field_2444 );
+		field_2444 = 0;
+		field_2448 = -1;
 	}
 }
 
@@ -1211,12 +1212,12 @@ void tSndMgr_Miles::vfunction33( long param_1 )
 	if ( field_2420.field_10 >= 5 )
 		step = 100;
 	unsigned long share = step / field_2420.field_10;
-	for ( fn_005d6a72_node *node = field_2438.field_4->field_0; node != field_2438.field_4; node = node->field_0 )
+	for ( std::list< std::pair< long, long > >::iterator node = field_2438.begin(); node != field_2438.end(); node++ )
 	{
-		if ( node->field_8 == param_1 )
-			node->field_c += step;
+		if ( (*node).first == param_1 )
+			(*node).second += step;
 		else
-			node->field_c -= share;
+			(*node).second -= share;
 	}
 	field_2420.field_14 = 1;
 }
@@ -1224,15 +1225,15 @@ void tSndMgr_Miles::vfunction33( long param_1 )
 // FUNCTION: STARFLEETOP 0x005102f8
 void tSndMgr_Miles::vfunction34( long param_1 )
 {
-	fn_005d6a72_node *head = field_2438.field_4;
-	for ( fn_005d6a72_node *node = head->field_0; node != head; node = node->field_0 )
+	for ( std::list< std::pair< long, long > >::iterator node = field_2438.begin(); node != field_2438.end(); node++ )
 	{
-		if ( node->field_8 == param_1 )
+		if ( (*node).first == param_1 )
 		{
-			node->field_4->field_0 = node->field_0;
-			node->field_0->field_4 = node->field_4;
-			operator delete( node );
-			field_2438.field_8--;
+			field_2438.erase( node );
+
+
+
+
 			return;
 		}
 	}
@@ -1244,30 +1245,30 @@ void tSndMgr_Miles::vfunction35()
 	char swapped = 0;
 	if ( field_2420.field_14 )
 	{
-		fn_005d6a72_node *node = field_2438.field_4->field_0;
-		if ( node != field_2438.field_4 )
+		std::list< std::pair< long, long > >::iterator node = field_2438.begin();
+		if ( node != field_2438.end() )
 		{
-			fn_005d6a72_node *next = node->field_0;
-			while ( next != field_2438.field_4 )
+			std::list< std::pair< long, long > >::iterator next = node;
+			++next;
+			while ( next != field_2438.end() )
 			{
-				if ( node->field_c > next->field_c )
+				if ( (*node).second > (*next).second )
 				{
-					long id = node->field_8;
-					long weight = node->field_c;
-					node->field_8 = next->field_8;
-					node->field_c = next->field_c;
-					next->field_8 = id;
-					next->field_c = weight;
-					node = node->field_0->field_0;
-					if ( node == field_2438.field_4 )
+					std::pair< long, long > swap = *node;
+					*node = *next;
+					*next = swap;
+					++node;
+					++node;
+					if ( node == field_2438.end() )
 						break;
-					next = node->field_0;
+					next = node;
+					++next;
 					swapped = 1;
 				}
 				else
 				{
 					node = next;
-					next = next->field_0;
+					++next;
 				}
 			}
 			field_2420.field_14 = swapped;
@@ -1281,29 +1282,115 @@ char tSndMgr_Miles::vfunction36()
 	if ( field_2420.field_c <= 0x271000 )
 		return 1;
 	vfunction35();
-	for ( fn_005d6a72_node *node = field_2438.field_4->field_0; node != field_2438.field_4; node = node->field_0 )
+	for ( std::list< std::pair< long, long > >::iterator node = field_2438.begin(); node != field_2438.end(); node++ )
 	{
 		char found = 0;
 		for ( unsigned short i = 1; i < field_4234 && !found; i++ )
-			found = field_10[i].field_8 == node->field_8;
+			found = field_10[i].field_8 == (*node).first;
 		if ( !found )
 		{
-			long size = field_2420.fn_0050bd4a( node->field_8 );
-			if ( field_2420.fn_0050bcf6( node->field_8 ) )
+			long size = field_2420.fn_0050bd4a( (*node).first );
+			if ( field_2420.fn_0050bcf6( (*node).first ) )
 			{
-				// HYPOTHESIS: a list erase returning the next node, which the loop then steps past.
-				fn_005d6a72_node *erased = node;
-				node = node->field_0;
+				std::list< std::pair< long, long > >::iterator erased = node++;
 				field_2420.field_c -= size;
 				field_2420.field_10--;
-				erased->field_4->field_0 = erased->field_0;
-				erased->field_0->field_4 = erased->field_4;
-				operator delete( erased );
-				field_2438.field_8--;
+				field_2438.erase( erased );
 			}
 			if ( field_2420.field_c <= 0x271000 )
 				return 1;
 		}
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0051070f
+void tSndMgr_Miles::vfunction30()
+{
+	field_4231 = 1;
+	while ( !field_4230 )
+	{
+		char idle = 1;
+		if ( !field_2414 )
+			break;
+		unsigned long i;
+		for ( i = 1; i < field_4234; i++ )
+		{
+			if ( field_10[i].field_56 )
+			{
+				idle = 0;
+				vfunction37( i );
+				AIL_end_sample( field_10[i].field_0 );
+				field_10[i].field_8 = field_f90[i].field_8;
+				field_10[i].field_c = field_f90[i].field_c;
+				field_10[i].field_18 = field_f90[i].field_18;
+				field_10[i].field_2c = field_f90[i].field_2c;
+				field_10[i].field_1c = field_f90[i].field_1c;
+				field_10[i].field_68 = field_f90[i].field_68;
+				field_10[i].field_64 = field_f90[i].field_64;
+				field_10[i].field_6c = field_f90[i].field_6c;
+				field_10[i].field_70 = field_f90[i].field_70;
+				field_10[i].field_74 = field_f90[i].field_74;
+				field_10[i].field_56 = 0;
+				field_10[i].field_55 = 1;
+			}
+			if ( field_10[i].field_55 )
+			{
+				idle = 0;
+				fn_00510470( i );
+			}
+		}
+		for ( i = 0; i < field_4234; i++ )
+		{
+			if ( field_10[i].field_55 )
+			{
+				idle = 0;
+				fn_00510470( i );
+			}
+			if ( field_10[i].field_3c && !fn_0050ffb1( i ) )
+			{
+				field_10[i].field_3c = 0;
+				if ( field_10[i].field_48 )
+				{
+					field_10[i].field_48->mClose();
+					field_10[i].field_48->mDispose();
+					field_10[i].field_48 = 0;
+				}
+				if ( field_10[i].field_4c )
+				{
+					field_10[i].field_4c->mClose();
+					field_10[i].field_4c->mDispose();
+					field_10[i].field_4c = 0;
+				}
+				if ( field_10[i].field_50 )
+				{
+					field_10[i].field_50->mDispose();
+					field_10[i].field_50 = 0;
+				}
+				field_10[i].field_40 = 0;
+			}
+			if ( field_10[i].field_10 )
+			{
+				// HYPOTHESIS: 4 and 16 are the Miles states of a sample that still plays.
+				unsigned long status = AIL_sample_status( field_10[i].field_0 );
+				field_10[i].field_10 = status == 4 || status == 16;
+				if ( !field_10[i].field_10 && field_10[i].field_78 )
+				{
+					field_2450.field_8 = 0;
+					field_2450.field_c = 0;
+				}
+			}
+		}
+		double now = g_00c7c120.field_28;
+		if ( now - field_8 >= 50000.0 )
+		{
+			field_8 = now;
+			AIL_serve();
+			vfunction35();
+			vfunction36();
+		}
+		if ( idle )
+			Sleep( 20 );
+	}
+	field_4231 = 0;
 }

@@ -39,6 +39,9 @@ public:
 	float fn_00528a88();
 	// HYPOTHESIS: 0x005146f0 passes 0 and its selector; the float returned is not used there.
 	float fn_0052944d(float param_1, int *param_2);
+	// HYPOTHESIS: as 0x0052944d with a second float; 0x005113c3 passes 0, 80 and its selector
+	// and compares the result with 1000.
+	float fn_0052954f(float param_1, float param_2, int *param_3);
 	// HYPOTHESIS: the argument types; 0x00515ea9 passes an entity ID, then 0, 4 and 0.
 	tObject_00528ddb *fn_00528ddb(int aID, int param_2, int param_3, int param_4);
 	// HYPOTHESIS: takes an entity ID; 0x0051692e passes the helm officer's ship ID.
