@@ -16,6 +16,7 @@ class tPhaserPanel : public tArea6Panel
 {
 public:
 	tPhaserPanel( tBaseWeapon *weapon );
+	virtual void vfunction5( int *p );
 };
 
 // FUNCTION: STARFLEETOP 0x00490900
@@ -29,4 +30,30 @@ tPhaserPanel::tPhaserPanel( tBaseWeapon *weapon )
 	field_04 = weapon;
 	g_00917cdc->vfunction11( weapon );
 	static tObject_0040ce21 marker( "A6 phaser" );
+}
+
+long fn_004d3551( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x0049099e
+void tPhaserPanel::vfunction5( int *p )
+{
+	if( *p != 0x100a6 )
+		return;
+	// The radio's values start at 1.
+	switch( fn_004d3551( (long)"A6_PHASER", (long)"PhaserRadio" ) - 1 )
+	{
+	case 0:
+	{
+		field_04->vfunction63();
+		static tObject_0040ce21 marker( "A6 phaser offline" );
+		break;
+	}
+	case 1:
+	{
+		vfunction2( 1 );
+		field_04->vfunction62();
+		static tObject_0040ce21 marker( "A6 phaser online" );
+		break;
+	}
+	}
 }
