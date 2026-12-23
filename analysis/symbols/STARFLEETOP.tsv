@@ -18736,7 +18736,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a78f0	function	tDDSurface::mAddRef	tDDSurface	?mAddRef@tDDSurface@@UAEHXZ	claim		claim
 0x006a7900	function	CryptoPP::ECPublicKey<CryptoPP::ECP>::BasePoint	CryptoPP::ECPublicKey<CryptoPP::ECP>	?BasePoint@?$ECPublicKey@VECP@CryptoPP@@@CryptoPP@@QBEABUECPPoint@2@XZ	mangled		mangled
 0x006a7910	function	tDDSurface::mIsVideoMemory	tDDSurface	?mIsVideoMemory@tDDSurface@@UAEEXZ	claim		claim
-0x006a7920	function	tOneChannelInfo::mGetChannelNumber	tOneChannelInfo	?mGetChannelNumber@tOneChannelInfo@@UAEJXZ	mangled		mangled
+0x006a7920	function	tOneChannelInfo::mGetChannelNumber	tOneChannelInfo	?mGetChannelNumber@tOneChannelInfo@@UAEJXZ	claim		mangled
 0x006a7930	function	tDDSurface::mGetPitch	tDDSurface	?mGetPitch@tDDSurface@@UAEJXZ	add		sdk
 0x006a7940	function	tDDSurface::mGetBitsPtr	tDDSurface	?mGetBitsPtr@tDDSurface@@UAEPAXXZ	add		sdk
 0x006a7950	function	tGLSurfMgrSurf::tGLSurfMgrSurf	tGLSurfMgrSurf	??0tGLSurfMgrSurf@@QAE@ABVtGLPixFmt@@II@Z	add		sdk
