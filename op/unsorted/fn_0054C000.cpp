@@ -1,6 +1,78 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0054C000.cpp
 // Functions: 0x0054c645 to 0x0054ca35, 8 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "Meta/MetaDatabase/StoredProcedures/MapProcedures/MetaMapDataRequest.h"
+
+// The library's _Construct(_P, _V) at 0x0054ca35 is claimed on the element's stand-in of
+// unsorted/fn_0054CACB.cpp; here the same elements are tClientHex.
+class fn_0054cacb_elem;
+namespace std { void _Construct(fn_0054cacb_elem* _P, const fn_0054cacb_elem& _V); }
+
+typedef nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex fn_0054c6bb_elem;
+
+// HYPOTHESIS: an STL vector of 44-byte elements (an allocator byte, then first, last and end).
+struct fn_0054c6bb_vector
+{
+	char m00;
+	fn_0054c6bb_elem *_First;
+	fn_0054c6bb_elem *_Last;
+	fn_0054c6bb_elem *_End;
+
+	unsigned int size() const
+		{return (_First == 0 ? 0 : _Last - _First); }
+	void _Destroy(fn_0054c6bb_elem *_F, fn_0054c6bb_elem *_L)
+		{for (; _F != _L; ++_F)
+			_F->~fn_0054c6bb_elem(); }
+	fn_0054c6bb_elem *_Ucopy(const fn_0054c6bb_elem *_F, const fn_0054c6bb_elem *_L,
+		fn_0054c6bb_elem *_P)
+		{for (; _F != _L; ++_P, ++_F)
+			std::_Construct((fn_0054cacb_elem*)_P, *(const fn_0054cacb_elem*)_F);
+		return (_P); }
+	void _Ufill(fn_0054c6bb_elem *_F, unsigned int _N, const fn_0054c6bb_elem &_X)
+		{for (; 0 < _N; --_N, ++_F)
+			std::_Construct((fn_0054cacb_elem*)_F, *(const fn_0054cacb_elem*)&_X); }
+	// HYPOTHESIS: the library's allocate, fill and copy_backward, inlined.
+	fn_0054c6bb_elem *_Allocate(int _N, fn_0054c6bb_elem *)
+		{if (_N < 0)
+			_N = 0;
+		return ((fn_0054c6bb_elem *)operator new((unsigned int)_N * sizeof (fn_0054c6bb_elem))); }
+	void _Fill(fn_0054c6bb_elem *_F, fn_0054c6bb_elem *_L, const fn_0054c6bb_elem &_X)
+		{for (; _F != _L; ++_F)
+			_F->operator=(_X); }
+	fn_0054c6bb_elem *_Copy_backward(fn_0054c6bb_elem *_F, fn_0054c6bb_elem *_L,
+		fn_0054c6bb_elem *_X)
+		{while (_F != _L)
+			(--_X)->operator=(*--_L);
+		return (_X); }
+	// HYPOTHESIS: insert(_P, _M, _X).
+	void fn_0054c6bb(fn_0054c6bb_elem *_P, unsigned int _M, const fn_0054c6bb_elem &_X);
+};
+
+// HYPOTHESIS: the STL vector's insert(_P, _M, _X).
+// FUNCTION: STARFLEETOP 0x0054c6bb
+void fn_0054c6bb_vector::fn_0054c6bb(fn_0054c6bb_elem *_P, unsigned int _M, const fn_0054c6bb_elem &_X)
+{
+	if ((unsigned int)(_End - _Last) < _M)
+		{unsigned int _N = size() + (_M < size() ? size() : _M);
+		fn_0054c6bb_elem *_S = _Allocate(_N, (fn_0054c6bb_elem *)0);
+		fn_0054c6bb_elem *_Q = _Ucopy(_First, _P, _S);
+		_Ufill(_Q, _M, _X);
+		_Ucopy(_P, _Last, _Q + _M);
+		_Destroy(_First, _Last);
+		operator delete(_First);
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S; }
+	else if ((unsigned int)(_Last - _P) < _M)
+		{_Ucopy(_P, _Last, _P + _M);
+		_Ufill(_Last, _M - (_Last - _P), _X);
+		_Fill(_P, _Last, _X);
+		_Last += _M; }
+	else if (0 < _M)
+		{_Ucopy(_Last - _M, _Last, _Last);
+		_Copy_backward(_P, _Last - _M, _Last);
+		_Fill(_P, _P + _M, _X);
+		_Last += _M; }
+}
