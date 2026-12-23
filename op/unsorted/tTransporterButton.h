@@ -25,9 +25,9 @@ public:
 
 inline void tTransporterButton::fn_inline_setItem( tTransporterSystem *system, int item )
 {
-	bool empty = system == 0;
 	field_180 = system;
 	field_184 = item;
+	bool empty = system == 0;
 	field_17c = empty;
 }
 
