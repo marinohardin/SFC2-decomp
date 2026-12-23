@@ -15,6 +15,22 @@ tQueue<tDirIterator>::~tQueue()
 		pop();
 }
 
+// HYPOTHESIS: the original's push is the template's; it is specialised here like the other cookie
+// queues' in unsorted/fn_0061F000.cpp.
+// FUNCTION: STARFLEETOP 0x006200f0
+void tQueue<tDirIterator>::push( tDirIterator &item )
+{
+	fn_QueueNode	*node = new fn_QueueNode( item );
+
+	if ( f_04 )
+	{
+		f_08->fNext = node;
+		f_08 = node;
+	}
+	else
+		f_04 = f_08 = node;
+}
+
 // HYPOTHESIS: specialised like tQueue<tDirIterator>'s above; as there, the original's deleting
 // destructor has this body expanded and the rebuilt one calls it.
 // FUNCTION: STARFLEETOP 0x00620810

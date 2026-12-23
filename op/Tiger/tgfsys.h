@@ -226,12 +226,19 @@ inline tVolIterator::tVolIterator( const tVolIterator &other ): tCookie( other )
 class tDirIterator: public tCookie
 {
 public:
+	tDirIterator() {}
+	// HYPOTHESIS: the copy assigns the session in its body, like tVolIterator's, as
+	// tQueue<tDirIterator>::push (STARFLEETOP 0x006200f0) stores the session cookie twice.
+	tDirIterator( const tDirIterator &other );
+
 	virtual iTruth	mValid( void );
 
 	int32u	mAdd( tDir dir );
 	tDir	mFirst( void );
 	tDir	mNext( tDir dir );
 };
+
+inline tDirIterator::tDirIterator( const tDirIterator &other ): tCookie( other ) { fSession = other.fSession; }
 
 // HYPOTHESIS: a path iterator cookie with its session, like tDirIterator.
 class tPathIterator: public tCookie
