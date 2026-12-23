@@ -14,3 +14,12 @@ tQueue<tVolume>::~tQueue()
 	while ( f_04 )
 		pop();
 }
+
+// HYPOTHESIS: as above, the deleting destructor (at 0x00620440, not claimed) has this body
+// expanded in the original.
+// FUNCTION: STARFLEETOP 0x0061fdc0
+tQueue<tDir>::~tQueue()
+{
+	while ( f_04 )
+		pop();
+}
