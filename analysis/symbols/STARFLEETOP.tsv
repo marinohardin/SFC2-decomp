@@ -2469,7 +2469,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00444647	function	fn_00444647	tShipSystemsFighter	?vfunction166@tShipSystemsFighter@@UAEXH@Z	claim		none
 0x00444654	function	fn_00444654	tShipSystemsFighter	?vfunction22@tShipSystemsFighter@@UAEMM@Z	claim		none
 0x00444723	function	fn_00444723	tShipSystemsFighter	?vfunction23@tShipSystemsFighter@@UAEMM@Z	claim		none
-0x004447ce	function	tNetMsg_kAdjustSpeed::~tNetMsg_kAdjustSpeed	tNetMsg_kAdjustSpeed	?fn_004447ce@tShipSystemsFighter@@QAEMMM@Z	callers		rtti
+0x004447ce	function	tNetMsg_kAdjustSpeed::~tNetMsg_kAdjustSpeed	tNetMsg_kAdjustSpeed	?fn_004447ce@tShipSystemsFighter@@QAEMMM@Z	claim		rtti
 0x00444902	function	fn_00444902	tShipSystemsFighter	?vfunction20@tShipSystemsFighter@@UAEXH@Z	claim		none
 0x00444926	function	fn_00444926	tShipSystemsFighter	?vfunction50@tShipSystemsFighter@@UAEXXZ	claim		none
 0x004449dc	function	fn_004449dc	tShipSystemsFighter				vtable
