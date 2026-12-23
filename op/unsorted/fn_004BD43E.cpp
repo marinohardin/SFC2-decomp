@@ -113,15 +113,15 @@ tListBox_News_Session *fn_004bd7ce( void )
 	return new tListBox_News_Session;
 }
 
-// HYPOTHESIS: an entry of 0x2c bytes; 0x004bdd5b builds it with tString's default
-// constructor and 0x004bd853 destroys it by jumping to tString's destructor.
-struct c_004bd805_Entry
-{
-	c_004bd805_Entry();
+#include "unsorted/c_004bdd0d_Object.h"
 
-	tString text;
-	int field_28;
-};
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a class of no known name holding a string and 500 entries; its constructor
 // at 0x004bd805 is the only evidence so far.
@@ -318,24 +318,24 @@ c_auto_ptr<_Ty>::~c_auto_ptr()
 		delete _Ptr;
 }
 
-// HYPOTHESIS: a second class with the layout of c_004bd805_Object. Its constructor has the same
-// bytes as 0x004bd805, and the exe has both call 0x004bdd67 on their own object, so the two may
-// share that method through a relation not yet recovered.
-class c_004bdd0d_Object
-{
-public:
-	c_004bdd0d_Object();
-	~c_004bdd0d_Object();
-	void fn_004bde26( tString *text, int value );
-	c_004bd805_Entry *fn_004bdf64( int index );
 
-	tString field_0;
-	c_004bd805_Entry field_28[ 500 ];
-	int field_5618;
-	int field_561c;
-	int field_5620;
-	bool field_5624;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004bdd0d
 c_004bdd0d_Object::c_004bdd0d_Object()
