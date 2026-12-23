@@ -18742,7 +18742,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a7950	function	tGLSurfMgrSurf::tGLSurfMgrSurf	tGLSurfMgrSurf	??0tGLSurfMgrSurf@@QAE@ABVtGLPixFmt@@II@Z	claim		sdk
 0x006a7a20	function	tGLSurfMgrSurf::scalar_deleting_destructor	tGLSurfMgrSurf	??_GtGLSurfMgrSurf@@UAEPAXI@Z	claim		sdk
 0x006a7a40	function	tGLSurfMgrSurf::~tGLSurfMgrSurf	tGLSurfMgrSurf	??1tGLSurfMgrSurf@@UAE@XZ	claim		sdk
-0x006a7ab0	function	tGLSurfMgrSurf::scalar_deleting_destructor	tGLSurfMgrSurf				sdk
+0x006a7ab0	function	tGLSurfMgrSurf::scalar_deleting_destructor	tGLSurfMgrSurf	?mSetSurfaceDesc@tGLSurfMgrSurf@@UAEEABVtGLPixFmt@@IIJPAX@Z	claim		sdk
 0x006a7b00	function	tGLSurfMgr::mRelease	tGLSurfMgr				sdk
 0x006a7b20	function	tGLSurfMgr::mCreateSurface	tGLSurfMgr				sdk
 0x006a7c20	function	CD3DFramework::CD3DFramework	CD3DFramework	??0CD3DFramework@@QAE@XZ	claim		claim

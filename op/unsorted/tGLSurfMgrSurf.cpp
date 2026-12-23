@@ -17,17 +17,6 @@ public:
 	void *field_0064;    // the pixels this surface owns, or null
 };
 
-inline unsigned char tGLSurfMgrSurf::mSetSurfaceDesc( const tGLPixFmt &format, unsigned int width, unsigned int height, long pitch, void *bits )
-{
-	unsigned char result = tSysMemSurf::mSetSurfaceDesc( format, width, height, pitch, bits, 0, 0x100 );
-	if ( field_0064 && field_58 != field_0064 )
-	{
-		delete field_0064;
-		field_0064 = 0;
-	}
-	return result;
-}
-
 // FUNCTION: STARFLEETOP 0x006a7950
 tGLSurfMgrSurf::tGLSurfMgrSurf( const tGLPixFmt &format, unsigned int width, unsigned int height )
 {
@@ -53,4 +42,16 @@ inline tGLSurfMgrSurf::~tGLSurfMgrSurf()    // HYPOTHESIS: inline, as it lies be
 		delete field_0064;
 		field_0064 = 0;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x006a7ab0
+inline unsigned char tGLSurfMgrSurf::mSetSurfaceDesc( const tGLPixFmt &format, unsigned int width, unsigned int height, long pitch, void *bits )
+{
+	unsigned char result = tSysMemSurf::mSetSurfaceDesc( format, width, height, pitch, bits, 0, 0x100 );
+	if ( field_0064 && field_58 != field_0064 )
+	{
+		delete field_0064;
+		field_0064 = 0;
+	}
+	return result;
 }
