@@ -1043,7 +1043,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00420714	function	fn_00420714	tEntity_DriftingSeeker				vtable
 0x0042093c	function	fn_0042093c	tEntity_DriftingSeeker	?vfunction11@tEntity_DriftingSeeker@@UAEXAAVtSFCStream@@K@Z	claim		none
 0x004209da	function	fn_004209da	tEntity_DriftingSeeker	?vfunction22@tEntity_DriftingSeeker@@UAEXIPAX@Z	claim		none
-0x00420a26	function	tEntity_Shockwave::tEntity_Shockwave	tEntity_Shockwave				rtti
+0x00420a26	function	tEntity_Shockwave::tEntity_Shockwave	tEntity_Shockwave	??0tEntity_Shockwave@@QAE@XZ	claim		rtti
 0x00420ab0	function	fn_00420ab0	tEntity_Shockwave	?vfunction18@tEntity_Shockwave@@UAEHXZ	claim		none
 0x00420ab4	function	tEntity_Shockwave::scalar_deleting_destructor	tEntity_Shockwave	??_GtEntity_Shockwave@@UAEPAXI@Z	claim		rtti
 0x00420ad0	function	tEntity_Shockwave::~tEntity_Shockwave	tEntity_Shockwave	??1tEntity_Shockwave@@UAE@XZ	claim		claim
