@@ -128,6 +128,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004c788f	tQuickTipMgr_SFC::tQuickTipText::vfunction8	unsorted/tQuickTipMgr_SFC__tQuickTipText.cpp	structural	61.714	35	0	
 0x004c8780	tScrollBar::vfunction37	unsorted/tScrollBar.cpp	reference-only	99.971	1	1	
 0x004cae98	tSFCAppConnector::~tSFCAppConnector	unsorted/tSFCAppConnector.cpp	structural	8.473	91	0	
+0x004cc2fe	tSFCStatic::vfunction24_for_tVisNotifiee	unsorted/tSFCStatic.cpp	reference-only	99.939	1	1	
 0x004ce6f1	t2DMapControl::~t2DMapControl	unsorted/t2DMapControl.cpp	structural	56.172	18	0	
 0x004d0ab3	FUN_004d0ab3	unsorted/tSFCPlayer.cpp	structural	22.812	48	0	
 0x004d158a	tSFCPlayer::vfunction17	unsorted/tSFCPlayer.cpp	structural	70.192	27	0	
@@ -219,7 +220,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0053a2fc	FUN_0053a2fc	unsorted/tMetaMapHex.cpp	structural	87.308	3	0	
 0x0053a7d1	FUN_0053a7d1	unsorted/tMetaMapHex.cpp	structural	83.137	9	0	
 0x0053d944	tTeamSlot::~tTeamSlot	unsorted/tTeamSlot.cpp	structural	56.417	16	0	
-0x00540bff	tTeamInfo::tTeamInfo	unsorted/tTeamInfo.cpp	structural	52.909	35	0	
 0x0054313e	FUN_0054313e	unsorted/fn_00543000.cpp	structural	60.000	2	0	
 0x00543c70	tServCharacter::vfunction6_for_tAllocatedClass	unsorted/fn_00543000.cpp	structural	99.964	4	0	
 0x00544f0f	tAuctionItem::vfunction6_for_tAllocatedClass	unsorted/tAuctionItem.cpp	reference-only	99.929	2	2	unnamed: no symbol yet at 0x006fd600
