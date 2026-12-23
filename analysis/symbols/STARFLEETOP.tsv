@@ -2090,7 +2090,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00438de6	function	fn_00438de6	tDamageControlSystem				vtable
 0x00438f3f	function	fn_00438f3f					none
 0x00438f62	function	fn_00438f62					none
-0x00438f74	function	fn_00438f74					none
+0x00438f74	function	fn_00438f74		?fn_00438f74@tDamageControlSystem@@QAE_NXZ	add		none
 0x0043901c	function	fn_0043901c					none
 0x004390fa	function	fn_004390fa	tDamageControlSystem				vtable
 0x00439160	function	tWarpEngine::tWarpEngine	tWarpEngine				rtti
@@ -4304,7 +4304,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048b790	function	fn_0048b790	tEngineeringPanel	?vfunction2@tEngineeringPanel@@UAEXXZ	claim		none
 0x0048b7c5	function	fn_0048b7c5	tEngineeringPanel				vtable
 0x0048b84e	function	fn_0048b84e	tEngineeringPanel	?vfunction5@tEngineeringPanel@@UAEXXZ	claim		vtable
-0x0048b92a	function	fn_0048b92a	tEngineeringPanel				vtable
+0x0048b92a	function	fn_0048b92a	tEngineeringPanel	?vfunction4@tEngineeringPanel@@UAEXXZ	claim		vtable
 0x0048ba83	function	fn_0048ba83					none
 0x0048bb67	function	fn_0048bb67					none
 0x0048bbac	function	fn_0048bbac					none

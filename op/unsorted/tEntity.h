@@ -404,7 +404,7 @@ public:
 	virtual void vfunction68();
 	virtual void vfunction69();
 	virtual void vfunction70();
-	virtual void vfunction71();
+	virtual class tDamageControlSystem *vfunction71();	// HYPOTHESIS: slot 70 (offset 0x118), or null
 	virtual void vfunction72();
 	virtual void vfunction73();
 	virtual void vfunction74();

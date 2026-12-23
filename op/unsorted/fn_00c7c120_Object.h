@@ -18,6 +18,12 @@ public:
 		return field_30;
 	}
 
+	// HYPOTHESIS: the same for field_28, as 0x0048b92a reads it. The original name is not known.
+	double fn_inline_28() const
+	{
+		return field_28;
+	}
+
 	long field_00;    // the pause count
 	double field_08;    // the time when it was paused, which mGetTick returns while it is
 	double field_10;    // the clock at the last update, 0 before the first
