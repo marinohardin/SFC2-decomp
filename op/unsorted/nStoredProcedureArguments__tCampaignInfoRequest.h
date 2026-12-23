@@ -38,6 +38,7 @@ namespace nStoredProcedureArguments
 		};
 
 		tCampaignInfoRequest();
+		tCampaignInfoRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

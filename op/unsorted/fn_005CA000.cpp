@@ -47,6 +47,25 @@ void fn_005ca563(int a1, int a2, int a3, int a4, int a5, fn_005ca342_owner* obje
 	object->fn_005ca342(a1, a2, a3, a4, a5);
 }
 
+// HYPOTHESIS: a std::map from an id to a vector of pointers, and this is its operator[],
+// as 0x005719df is for the database's index.
+// MATCH-ONLY: the vector is 0x005719df's, whose copy constructor and destructor this calls; the
+// comparison is a type of its own so that the map's insert (0x005ca812) is another instantiation.
+class fn_005717f7_object;
+struct fn_005ca6ed_less : public std::less<long> {};
+typedef std::map<long, std::vector<fn_005717f7_object*>, fn_005ca6ed_less> fn_005ca6ed_index;
+struct fn_005ca6ed_map : public fn_005ca6ed_index {
+	fn_005717f7_vector& fn_005ca6ed(const long& key);
+};
+
+// FUNCTION: STARFLEETOP 0x005ca6ed
+fn_005717f7_vector& fn_005ca6ed_map::fn_005ca6ed(const long& key)
+{
+	iterator it = insert(value_type(key, std::vector<fn_005717f7_object*>())).first;
+	// MATCH-ONLY: the cast, as in 0x005719df.
+	return *(fn_005717f7_vector*)&(*it).second;
+}
+
 // MATCH-ONLY: the original's library's _Min and _Max, which stop at a node's nil flag (+0x21);
 // the toolchain's compare with a static nil node instead. Left is at +0x0, right at +0x8.
 template<class _Np> inline _Np fn_TreeMin( _Np _P )

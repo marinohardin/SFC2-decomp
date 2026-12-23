@@ -3,6 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <map>
+#include <vector>
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005ccdef_owner
 {
@@ -18,4 +21,18 @@ public:
 int fn_005ccdef_owner::fn_005ccdef(int a1)
 {
 	return fn_005cd590(m_8, 1, a1);
+}
+
+// HYPOTHESIS: a std::map from an id to a vector of pointers, and this is its operator[],
+// as 0x005719df is for the database's index.
+class fn_005ccea0_object;
+struct fn_005ccea0_map : public std::map<long, std::vector<fn_005ccea0_object*> > {
+	std::vector<fn_005ccea0_object*>& fn_005ccea0(const long& key);
+};
+
+// FUNCTION: STARFLEETOP 0x005ccea0
+std::vector<fn_005ccea0_object*>& fn_005ccea0_map::fn_005ccea0(const long& key)
+{
+	iterator it = insert(value_type(key, std::vector<fn_005ccea0_object*>())).first;
+	return (*it).second;
 }

@@ -21,6 +21,8 @@ class tStoreShipsRequest : public nSwitch::tRequestWithResponse
 public:
 	// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are not
 	// recovered.
+	class tStoreShipsResponse;
+
 	tStoreShipsRequest();
 	// HYPOTHESIS: the names. 0x0055aa9e (ret 0x28) hands its first two arguments to the base
 	// constructor 0x00716370 and copies the vector and the tID, both passed by value, into

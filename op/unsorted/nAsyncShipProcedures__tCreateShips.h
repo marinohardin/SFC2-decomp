@@ -12,6 +12,7 @@
 #define nAsyncShipProcedures__tCreateShips_h
 
 #include "Switch/AsyncProcedure.h"
+#include "unsorted/nStoredProcedureArguments__tCreateShipsRequest.h"
 
 namespace nAsyncShipProcedures { class tCreateShips : public nSwitch::tAsyncProcedure
 	{
@@ -20,9 +21,11 @@ namespace nAsyncShipProcedures { class tCreateShips : public nSwitch::tAsyncProc
 		tCreateShips( void* relay );
 		virtual ~tCreateShips();
 
-		// HYPOTHESIS: not recovered; the destructor has an exception frame, so a member with a
-		// destructor lies here.
-		unsigned char field_44[ 0x88 - sizeof( nSwitch::tAsyncProcedure ) ];
+	protected:
+		// HYPOTHESIS: the member types follow the destructor, as in tUpdateStores.
+		int32 field_44;
+		tSmartPtr<tObject_005d3679> field_48;
+		nStoredProcedureArguments::tCreateShipsRequest field_4c;
 	};
 }
 
