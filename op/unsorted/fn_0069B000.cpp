@@ -47,6 +47,13 @@ tPoint3 &tPoint3::operator-=(const tPoint3 &a)
 	return(*this);
 }
 
+// FUNCTION: STARFLEETOP 0x0069b200
+tPoint3 tPoint3::operator%(const tPoint3 &a) const
+{
+	tPoint3 r(y * a.z - a.y * z, z * a.x - x * a.z, x * a.y - y * a.x);
+	return(r);
+}
+
 // FUNCTION: STARFLEETOP 0x0069b250
 float tPoint3::operator*(const tPoint3 &a) const
 {
