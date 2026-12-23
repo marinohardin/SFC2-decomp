@@ -150,17 +150,20 @@ void tEntity_DirectFire::vfunction3()
 	}
 	if (!field_0x256)
 		fn_0041cd78();
-	// HYPOTHESIS: the types of the three locals; the original keeps the elapsed time on the FPU
-	// stack until after the division, which none of the float and double mixes tried gives.
-	float elapsed = g_0090bef0 - field_0x1e0;
-	float duration = field_0x1e8;
-	float fraction = elapsed / duration;
+	// HYPOTHESIS: the types of the three locals. The original tests a float copy of the quotient
+	// against 1.0 and the quotient itself against 0.165, so the quotient is a double.
+	double elapsed = g_0090bef0 - field_0x1e0;
+	double duration = field_0x1e8;
+	// MATCH-ONLY: the cast; the original keeps the elapsed time on the FPU stack until after the
+	// division, and without the cast the division pops it.
+	elapsed = (float)elapsed / duration;
+	float fraction = elapsed;
 	if (fraction >= 1.0f)
 	{
 		vfunction5();
 		return;
 	}
-	if (!field_0x248 && *(float *)&field_0x1c8[0x0] > 0.0f && fraction >= 0.165)
+	if (!field_0x248 && *(float *)&field_0x1c8[0x0] > 0.0f && elapsed >= 0.165)
 	{
 		field_0x248 = true;
 		if (!field_0x249)
