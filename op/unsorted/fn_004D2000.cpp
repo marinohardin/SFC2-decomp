@@ -405,7 +405,7 @@ void fn_004d2420_holder::fn_004d2573(fn_004d2238_string s)
 
 // HYPOTHESIS: a reduced stand-in for std::stringstream (keeps this unit free of <sstream>, which
 // clashes with the reduced basic_string above). Callees: constructor 0x00402d88,
-// operator<<(int) 0x0041a2f0 region, str() 0x0042d292, virtual-base destructor 0x00401fd2.
+// operator<<(long) 0x0041a2f0, str() 0x0042d292, virtual-base destructor 0x00401fd2.
 namespace std
 {
 	class ios_base
@@ -430,7 +430,7 @@ namespace std
 	{
 	public:
 		virtual ~basic_ostream() {}
-		basic_ostream<C, Tr>& operator<<(int v);
+		basic_ostream<C, Tr>& operator<<(long v);
 	};
 	template <class C, class Tr> class basic_iostream : public basic_istream<C, Tr>, public basic_ostream<C, Tr>
 	{

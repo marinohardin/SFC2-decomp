@@ -10,6 +10,7 @@
 #include "unsorted/tShipSpecs.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/fn_005717f7_vector.h"
 
 class tCloakSystem;
 class tEngineeringOfficerSystem;
@@ -181,7 +182,9 @@ public:
 class tObject_00416d41_ad4
 {
 public:
-	virtual void vfunction0(); virtual void vfunction1(); virtual void vfunction2();
+	// HYPOTHESIS: releases the object; the ship's destructor stores the result back in field_ad4.
+	virtual tObject_00416d41_ad4 *vfunction0();
+	virtual void vfunction1(); virtual void vfunction2();
 	virtual void vfunction3(); virtual void vfunction4(); virtual void vfunction5();
 	virtual void vfunction6(); virtual void vfunction7(); virtual void vfunction8();
 	virtual void vfunction9(); virtual void vfunction10(); virtual void vfunction11();
@@ -303,6 +306,7 @@ public:
 class fn_004288d1_Object
 {
 public:
+	~fn_004288d1_Object();	// 0x00428888
 	void fn_004288d1();
 };
 
@@ -395,6 +399,8 @@ public:
 	void fn_00414bfa(tNetMsg *aMsg);
 	void fn_00414cad(tNetMsg *aMsg);
 	void fn_00414cf5(tNetMsg *aMsg);
+	// HYPOTHESIS: reads the ship's weapon groups from its file, or sorts the 25 hardpoints into them.
+	void fn_00414d96();
 	void fn_00414d2f(tNetMsg *aMsg);
 	int fn_00414d69();
 	tPoint3 fn_00415479();
@@ -433,8 +439,9 @@ public:
 	int field_874;
 	int field_878;
 	bool field_87c;
-	bool field_87d;
-	char pad87e[0x8a0 - 0x87e];
+	// HYPOTHESIS: a string: the name of the ship's weapon group file (0x00414d96 and the destructor
+	// append it to "assets\WeaponGroups\").
+	char field_87d[0x8a0 - 0x87d];
 	float field_8a0;
 	float field_8a4;
 	float field_8a8;
@@ -510,11 +517,7 @@ public:
 	bool field_adc;
 	bool field_add;
 	char padade[0xae0 - 0xade];
-	char field_ae0;
-	char padae1[0xae4 - 0xae1];
-	int field_ae4;
-	int field_ae8;
-	int field_aec;
+	fn_005717f7_vector field_ae0;
 	bool field_af0;
 	char padaf1[0xaf4 - 0xaf1];
 	int field_af4;
