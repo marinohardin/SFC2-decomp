@@ -70,6 +70,9 @@ public:
 	// HYPOTHESIS: takes the item by value, as tVolIterParent::mAdd (STARFLEETOP 0x006205a0)
 	// copies its argument onto the stack for the call (0x006205e0).
 	void add( tType item );
+	// Returns the item after the given one, an empty one at the end of the list; throws when the
+	// list does not hold the item (STARFLEETOP 0x00620dd0).
+	tType next( tType &item );
 
 	tQueueListObj	*fHead;		// +0x04
 	tQueueListObj	*fTail;		// +0x08
