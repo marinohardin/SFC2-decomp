@@ -62,6 +62,12 @@ class tString
 		tString(const char *s, fn_eInlineTwin);
 		// MATCH-ONLY: the same twin for tString() (0x006230d0), which mAppendInt32s inlines.
 		tString(fn_eInlineTwin);
+		// MATCH-ONLY: the same twin for tString(const tString &) (0x00623390), which substr inlines.
+		tString(const tString &s, fn_eInlineTwin);
+		// MATCH-ONLY: the inline twins of mInitInstanceControl() (0x006230b0) and operator=(const tString &),
+		// the levels those two constructors inline in turn.
+		void	mInitInstanceControl(fn_eInlineTwin);
+		tString&	fn_Assign(const tString &s, fn_eInlineTwin);
 
 	public:
 		class 	iterator;

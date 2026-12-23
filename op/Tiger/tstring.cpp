@@ -342,20 +342,73 @@ tString tString::substr(int32 start)
 	return substr(start, mGetDataCount() - start);
 }
 
+// MATCH-ONLY: the inline twin of tString() (0x006230d0); see the header.
+inline tString::tString(fn_eInlineTwin)
+{
+	mInitInstanceControl(fn_kInlineTwin);
+}
+
+// MATCH-ONLY: the inline twins of mInitInstanceControl(), operator=(const tString &) and
+// tString(const tString &) (0x00623390); see the header. Where substr inlines them, the
+// original calls mExpansionRoom out of line.
+inline void tString::mInitInstanceControl(fn_eInlineTwin)
+{
+	fInstanceControl.fTempExternalCharRepresentation = NULL;
+	fInstanceControl.fSizeOfExternalCharAllocation = 0;
+	fInstanceControl.fTempOperatorSpace = NULL;
+	fInstanceControl.fMemLimit = 0;
+	fInstanceControl.fDataCount = 0;
+}
+
+inline tString::tString(const tString &s, fn_eInlineTwin)
+{
+	mInitInstanceControl(fn_kInlineTwin);
+	fn_Assign(s, fn_kInlineTwin);
+}
+
+inline tString& tString::fn_Assign(const tString &s, fn_eInlineTwin)
+{
+	if (fInstanceControl.fMemLimit < s.fInstanceControl.fDataCount)
+	{
+		int32 newSize = s.fInstanceControl.fDataCount + mExpansionRoom(s.fInstanceControl.fDataCount);
+		fInstanceControl.fMemSpace.reserve(newSize);
+		fInstanceControl.fMemLimit = newSize;
+	}
+	if (fInstanceControl.fMemSpace.capacity() != 0)
+	{
+		fInstanceControl.fDataCount = s.fInstanceControl.fDataCount;
+		fInstanceControl.fMemSpace = s.fInstanceControl.fMemSpace;
+	}
+	return *this;
+}
+
+// MATCH-ONLY: the original inlined this small member into substr and find.
+inline int32 tString::size() const
+{
+	return fInstanceControl.fDataCount;
+}
+
+// MATCH-ONLY: the original inlines this (built with /Ob2).
+inline iBasicStringElement *tString::mDataStr(void)
+{
+	return fInstanceControl.fMemSpace.begin();
+}
+
 // FUNCTION: STARFLEETOP 0x00623d60
 tString tString::substr(int32 start, int32 length)
 {
-	tString result;
+	// MATCH-ONLY: the original (/Ob2) inlines tString() and tString(const tString &) here; the twins stand for them.
+	tString result(fn_kInlineTwin);
 	if (length == -1)
 		length = mGetDataCount();
 	if (start < 0)
 		start = 0;
 	if (length < 0)
 		length = 0;
-	if (start + length > mGetDataCount())
-		length = mGetDataCount() - start;
-	result.mIncorporateCharList(&fInstanceControl.fMemSpace[start], length);
-	return result;
+	if (start + length > size())
+		length = size() - start;
+	result.mIncorporateCharList(mDataStr() + start, length);
+	return tString(result, fn_kInlineTwin);
 }
 
 // FUNCTION: STARFLEETOP 0x00623ed0
@@ -394,12 +447,6 @@ int32 tString::find(const char *s, int32 startPos)
 {
 	tString str(s, fn_kInlineTwin);
 	return find(str, startPos);
-}
-
-// MATCH-ONLY: the original inlined this small member into find.
-inline int32 tString::size() const
-{
-	return fInstanceControl.fDataCount;
 }
 
 // MATCH-ONLY: the original (/Ob2) inlines end() into find, rfind and mStrICmp and keeps
@@ -658,16 +705,6 @@ iTruth operator== (const tString &s1,const char *s2)
 iTruth operator!= (const tString &s1,const char *s2)
 {
 	return 0 != mCStrCompare(s1, s2);
-}
-
-// MATCH-ONLY: the inline twin of tString() (0x006230d0); see the header.
-inline tString::tString(fn_eInlineTwin)
-{
-	fInstanceControl.fTempExternalCharRepresentation = NULL;
-	fInstanceControl.fSizeOfExternalCharAllocation = 0;
-	fInstanceControl.fTempOperatorSpace = NULL;
-	fInstanceControl.fMemLimit = 0;
-	fInstanceControl.fDataCount = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00625290
