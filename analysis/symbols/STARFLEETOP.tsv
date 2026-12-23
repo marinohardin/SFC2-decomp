@@ -6684,7 +6684,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004de023	function	fn_004de023	tESGLance	?vfunction118@tESGLance@@UAEME@Z	claim		none
 0x004de02c	function	fn_004de02c	tESGLance	?vfunction114@tESGLance@@UAEMEHH@Z	claim		none
 0x004de035	function	tNetMsg_kCreateDirect::~tNetMsg_kCreateDirect	tNetMsg_kCreateDirect	?fn_004de035@tESGLance@@QAEXM@Z	claim		rtti
-0x004de0fe	function	fn_004de0fe	tESGLance				vtable
+0x004de0fe	function	fn_004de0fe	tESGLance	?vfunction136@tESGLance@@UAEHD@Z	claim		vtable
 0x004de200	function	fn_004de200					none
 0x004de20a	function	fn_004de20a					none
 0x004de220	function	tESGLance_Creator::tESGLance_Creator	tESGLance_Creator	??0tESGLance_Creator@@QAE@XZ	claim		claim
