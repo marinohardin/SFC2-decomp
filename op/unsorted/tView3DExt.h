@@ -42,7 +42,7 @@ public:
 		unsigned int	field_0x00;
 	// MATCH-ONLY: a unit that defines tView3DExt_vertex_unions before its first include sees the
 	// record as its assignment shows it (0x006b8c30): the four words at +0x04 are copied as a
-	// tPoint4 and again as an array, the four at +0x14 as a tPoint4 and again one by one. The
+	// tPoint4 and again as an array, the four at +0x14 twice, both times as a tPoint4. The
 	// other units (fn_006ABEB0.cpp, fn_006AD000.cpp) still read the same words as plain floats.
 	#if defined( tView3DExt_vertex_unions )
 		union
@@ -52,14 +52,8 @@ public:
 		};
 		union
 		{
+			tPoint4		field_0x14;    // w (+0x20): 1 / w, cached
 			tPoint4		field_0x14_point;
-			struct
-			{
-				float	field_0x14;
-				float	field_0x18;
-				float	field_0x1c;
-				float	field_0x20;    // 1 / w, cached
-			};
 		};
 		// HYPOTHESIS: two members of four bytes each; nothing shows their types
 		float			field_0x24;

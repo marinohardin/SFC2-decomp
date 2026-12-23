@@ -239,12 +239,12 @@ unsigned char tView3DExt::mClipLine( unsigned int flags )
 	const float minY = fClipMin.y;
 	const float maxX = fClipMax.x;
 	const float maxY = fClipMax.y;
-	tPolyVtx *vtx0 = &mVtxCache[field_0x14[0]];
-	tPolyVtx *vtx1 = &mVtxCache[field_0x14[1]];
+	tPolyVtx &vtx0 = mVtxCache[field_0x14[0]];
+	tPolyVtx &vtx1 = mVtxCache[field_0x14[1]];
 
 	for (int i = 0; i < 2; i++)
 	{
-		tPolyVtx &vtx = (i == 0) ? *vtx0 : *vtx1;
+		tPolyVtx &vtx = (i == 0) ? vtx0 : vtx1;
 		unsigned int clipFlags = vtx.field_0x00 & 0x7e00;
 
 		if (!(vtx.field_0x00 & 0x100))
@@ -267,29 +267,29 @@ unsigned char tView3DExt::mClipLine( unsigned int flags )
 		}
 	}
 
-	if (vtx0->field_0x00 & vtx1->field_0x00 & 0x7e00)
+	if (vtx0.field_0x00 & vtx1.field_0x00 & 0x7e00)
 		return 0;
 
 	tPolyVtx *a;
 	tPolyVtx *b;
 
-	if (vtx0->field_0x00 & 0x7e00)
+	if (vtx0.field_0x00 & 0x7e00)
 	{
 		field_0x14[0] = mVtxCacheSize;
 		a = &mVtxCacheEnd[0];
-		*a = *vtx0;
+		*a = vtx0;
 	}
 	else
-		a = vtx0;
+		a = &vtx0;
 
-	if (vtx1->field_0x00 & 0x7e00)
+	if (vtx1.field_0x00 & 0x7e00)
 	{
 		field_0x14[1] = mVtxCacheSize + 1;
 		b = &mVtxCacheEnd[1];
-		*b = *vtx1;
+		*b = vtx1;
 	}
 	else
-		b = vtx1;
+		b = &vtx1;
 
 	if (((a->field_0x00 | b->field_0x00) & 0x200) && !mClipLineToPlane(a, b, flags, 0x200, 0, minX))
 		return 0;
