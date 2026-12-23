@@ -79,8 +79,9 @@ public:
 	// 0x004d6501 (ret 4): the override of tVariableBtn's slot 50.
 	virtual void vfunction51( tIndividualShipSystem *system );
 	virtual void vfunction54( int n );
-	// HYPOTHESIS: slot 61,the first after tWeaponButtonBase's.
-	virtual void vfunction62( const char *first, const char *second );
+	// HYPOTHESIS: slot 61 (+0xf4), the first after tWeaponButtonBase's; 0x0048d8f6 passes a schematic's
+	// prefix ("PlayerSchem") and the name of a weapon's place in it ("Weapon1" on).
+	virtual void vfunction62( const char *prefix, const char *name );
 	// HYPOTHESIS: slot 62; the argument is the one 0x004d6341 passes.
 	virtual void vfunction63( int n );
 	// HYPOTHESIS: slot 63, which 0x004d6341 calls for each of the stat's ten values, is

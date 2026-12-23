@@ -1,6 +1,95 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tAIPhotonOfficer.cpp
-// Functions: 0x00512e96 to 0x00513249, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tAIPhotonOfficer.h"
+#include "unsorted/tObject_0096eca8.h"
+
+// HYPOTHESIS: named constants, not literals, as in tAIDisruptorOfficer.cpp: 0x00512fdd reads
+// them only after the byte store before them. The names are their addresses.
+const float g_007afa2c = 80.0f;
+const float g_007afa30 = 130.0f;
+
+// FUNCTION: STARFLEETOP 0x00512e96
+tAIPhotonOfficer::tAIPhotonOfficer(int aPowerParam, int aOfficerParam)
+	: tAIWeaponOfficer(aPowerParam, aOfficerParam, 0xf, 0x11)
+{
+	for (int i = 0; i < fNumEntries; i++)
+		field_0x404[i] = 0.0f;
+	if (fNumEntries > 0)
+	{
+		float value1 = fEntries[0].fWeapon->vfunction143(-1, 0);
+		float value2 = fEntries[0].fWeapon->vfunction142(-1, 0);
+		field_0x128[0] = tObject_00513d44(0, value1, value2, 0xff, 0);
+		value1 = fEntries[0].fWeapon->vfunction143(-1, 3);
+		value2 = fEntries[0].fWeapon->vfunction142(-1, 3);
+		field_0x128[1] = tObject_00513d44(3, value1, value2, 0xff, 0);
+		value1 = fEntries[0].fWeapon->vfunction143(-1, 1);
+		value2 = fEntries[0].fWeapon->vfunction142(-1, 1);
+		field_0x128[2] = tObject_00513d44(1, value1, value2, 0, 1);
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00512fdd
+void tAIPhotonOfficer::vfunction12(int *param_1, int param_2)
+{
+	if (param_2 == -1)
+		return;
+	tObject_00513d0f *obj = &field_0x188[param_1[1] * 4 + param_1[2]];
+	if ((fField10 && !fField10->fn_00525270(fShipID)) || !fField10 ||
+		fField10->fn_00525270(fShipID) == 4)
+	{
+		float range = gObject_0096eca8.fn_0052944d(0.0f, param_1);
+		for (int i = 0; i < fNumEntries; i++)
+		{
+			switch (fEntries[i].fWeapon->vfunction66())
+			{
+			case 0:
+			{
+				fEntries[i].field_0xc = 0;
+				bool test = fn_005131d6(param_2);
+				if (range > g_007afa30)
+					fEntries[i].fWeapon->vfunction65(3);
+				else if (!test && (fEntries[i].fWeapon->vfunction135(0) <= 1.8f ||
+					(range >= g_007afa2c && gObject_0096eca8.fn_0052954f(0.0f, g_007afa2c,param_1) == 1000.0f)))
+					obj->field_0x13[i] = 0;
+				else
+					obj->field_0x13[i] = 2;
+				break;
+			}
+			case 1:
+				fEntries[i].field_0xc = 2;
+				if (range > g_007afa2c && gObject_0096eca8.fn_0052954f(0.0f, g_007afa2c,param_1) == 1000.0f)
+					obj->field_0x13[i] = 0;
+				else
+					obj->field_0x13[i] = 2;
+				break;
+			case 3:
+				fEntries[i].field_0xc = 1;
+				if (range < g_007afa30 && gObject_0096eca8.fn_0052954f(0.0f, g_007afa30,param_1) == 1000.0f)
+					obj->field_0x13[i] = 0;
+				else
+					obj->field_0x13[i] = 1;
+				break;
+			}
+		}
+	}
+	else
+	{
+		int state = fField10->fn_00525270(fShipID);
+		for (int i = 0; i < fNumEntries; i++)
+		{
+			if (state == 1)
+			{
+				fEntries[i].field_0xc = 0;
+				obj->field_0x13[i] = 0;
+			}
+			else if (state == 2)
+			{
+				fEntries[i].field_0xc = 2;
+				obj->field_0x13[i] = 2;
+			}
+			else
+			{
+				fEntries[i].field_0xc = 2;
+				obj->field_0x13[i] = 1;
+			}
+		}
+	}
+}

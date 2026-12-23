@@ -41,9 +41,10 @@ public:
     virtual tIndividualShipSystem* vfunction27(int param_1, int param_2, tIndividualShipSystem* param_3);
     virtual void vfunction28(int param_1);	// +0x70; 0x004453f0 passes one int
     // HYPOTHESIS: slots 29 and 30 (+0x74, +0x78): 0x00444926 passes a float, a float's
-    // address and a float (slot 30 also a zero int) and uses the float each returns.
+    // address and a float (slot 30 also a false bool, which 0x0045413e compares with a member's
+    // slot 82) and uses the float each returns.
     virtual float vfunction29( float param_1, float* param_2, float param_3 );
-    virtual float vfunction30( float param_1, float* param_2, float param_3, int param_4 );
+    virtual float vfunction30( float param_1, float* param_2, float param_3, bool param_4 );
     // HYPOTHESIS: slot 31 (0x00454291) reads one of three float members, picked by its argument.
     // It carries the analysis name (counted from one), as do the two slots after it.
     virtual float vfunction32(int param_1);
@@ -61,18 +62,20 @@ public:
     float get_428() const { return m410.m18; }
     // Adds its float to the first value below and to one picked by the system's kind.
     void fn_00453dc4(tIndividualShipSystem* pSystem, float param_2);
+    // The same for the values before those; with param_3 it also adds to field_458 and field_534.
+    void fn_00453e85(tIndividualShipSystem* pSystem, float param_2, bool param_3);
     char pad10[0x410 - 0x10];	// HYPOTHESIS: layout unknown
     // The constructor calls tMinMaxFloat's (0x00436612) for each of the ten.
     tMinMaxFloat m410;
     tMinMaxFloat m434;
-    int field_458;	// HYPOTHESIS: a dword the constructor leaves alone
+    float field_458;	// a float sum (0x00453e85); the constructor leaves it alone
     tMinMaxFloat m45c;
     tMinMaxFloat m480;
     tMinMaxFloat m4a4;
     tMinMaxFloat m4c8;
     tMinMaxFloat m4ec;
     tMinMaxFloat m510;
-    int field_534;	// HYPOTHESIS: as field_458
+    float field_534;	// as field_458
     tMinMaxFloat m538;
     tMinMaxFloat m55c;	// ends at 0x580: tShieldGroup allocates 0x580 bytes
 };

@@ -1,0 +1,26 @@
+//	tAIPhotonOfficer.h: tAIPhotonOfficer, the AI officer that fires a ship's photon torpedoes.
+// Evidence:  class (RTTI: tAIWeaponOfficer; original file unknown). Constructor 0x00512e96.
+
+#ifndef tAIPhotonOfficer_h
+#define tAIPhotonOfficer_h 1
+
+#include "unsorted/tAIWeaponOfficer.h"
+
+class tAIPhotonOfficer : public tAIWeaponOfficer
+{
+public:
+	tAIPhotonOfficer(int aPowerParam, int aOfficerParam);
+
+	// HYPOTHESIS: slot 12 (0x00512fdd): picks the byte at +0xc of each weapon entry and the
+	// entry's byte at +0x13 of the object at 0x188 the selector picks.
+	virtual void vfunction12(int *param_1, int param_2);
+	// HYPOTHESIS: a test on slot 12's second argument, from 0x00512fdd only.
+	bool fn_005131d6(int param_1);
+
+	char field_0x400[0x4];          // +0x400, HYPOTHESIS: not touched by the constructor
+	// HYPOTHESIS: one value per weapon entry, as the constructor clears one per entry; the
+	// length is that of the entry list.
+	float field_0x404[15];          // +0x404
+};
+
+#endif	// tAIPhotonOfficer_h
