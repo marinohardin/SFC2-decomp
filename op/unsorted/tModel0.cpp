@@ -4,13 +4,13 @@
 
 // The classes are in unsorted/tModel0.h and unsorted/t3DModel.h; empty lines keep the line numbers.
 #include "unsorted/tModel0.h"
-
-
-
-
-
-
-
+#include "dmp3d/common/stream_basicfile.h"
+extern float g_f0083e7ac;	// "ambientlighting", clamped to 0..0.5
+// HYPOTHESIS: a chunk header of two 4-byte values, the tag and the data size, as in
+// unsorted/fn_0042DD9B.cpp.
+struct tChunk_0042dd9b;
+tStream_BasicFile *fn_0042dd9b(tStream_BasicFile *stream, tChunk_0042dd9b *chunk);
+tStream_BasicFile &operator>>(tStream_BasicFile &stream, tPoint3 &point);
 
 #include "unsorted/fn_008cc620_object.h"
 // HYPOTHESIS: three sets (ship, starbase, organic) of light, medium and heavy damage; the first
@@ -134,6 +134,94 @@ void tModel0::fn_0042e1c7()
     field_08 = 0;
     field_10 = 0;
 }
+
+// Reads the model's chunks from the stream up to the position end.
+// HYPOTHESIS: the parameters are those 0x0042f121 is given; the last is not used here. The success
+// path is written inside the loop because the original keeps it before the shared failure path.
+// FUNCTION: STARFLEETOP 0x0042e26b
+bool tModel0::vfunction2(unsigned long end, tStream_BasicFile* stream, tEntry_0042f918* entries, char* strings)
+{
+    stream->mByteInput(&field_08, 4);
+    stream->mByteInput(&field_10, 4);
+    field_0c = new tPoint3[field_08];
+    if (!field_0c)
+        goto failed;
+    field_14 = new void*[field_10];
+    if (!field_14)
+        goto failed;
+    unsigned int i;
+    for (i = 0; i < field_10; i++)
+        field_14[i] = 0;
+
+    unsigned int polygon;
+    polygon = 0;
+    for (;;)
+    {
+        if (stream->mGetPos() >= end)
+        {
+            // HYPOTHESIS: an entry is 0x24 bytes and has a float at +0x08; the polygon's second
+            // value is the entry's index.
+            for (i = 0; i < field_10; i++)
+                *(float*)((char*)entries + ((int*)field_14[i])[1] * 0x24 + 8) = g_f0083e7ac;
+
+            if (field_08)
+            {
+                field_24 = field_28 = field_0c[0].y;
+                for (i = 1; i < field_08; i++)
+                {
+                    if (field_0c[i].y > field_24)
+                        field_24 = field_0c[i].y;
+                    else if (field_0c[i].y < field_28)
+                        field_28 = field_0c[i].y;
+                }
+            }
+            return true;
+        }
+
+        unsigned long chunk[2];
+        fn_0042dd9b(stream, (tChunk_0042dd9b*)chunk);
+        unsigned long start = stream->mGetPos();
+        switch (chunk[0])
+        {
+        case 0x594c4f50:	// "POLY"
+            if (polygon < field_10)
+            {
+                int count;
+                stream->mByteInput(&count, 4);
+                // HYPOTHESIS: the polygon (see field_14) and its corners are one allocation.
+                int* data = (int*)new char[(count + 1) * 0x1c];
+                if (!data)
+                    goto failed;
+                field_14[polygon++] = data;
+                fn_0042ee2c_Object* corners = (fn_0042ee2c_Object*)(data + 7);
+                data[0] = count;
+                *(fn_0042ee2c_Object**)&data[6] = corners;
+                stream->mByteInput(&data[1], 4);
+                *stream >> *(tPoint3*)&data[2];
+                for (int j = 0; j < count; j++)
+                {
+                    stream->mByteInput(&corners[j].field_00, 2);
+                    stream->mByteInput(&corners[j].field_02, 2);
+                    *stream >> *(tPoint3*)&corners[j].field_04;
+                    stream->mByteInput(&corners[j].field_10, 4);
+                    stream->mByteInput(&corners[j].field_14, 4);
+                    stream->mByteInput(&corners[j].field_18, 4);
+                }
+            }
+            break;
+        case 0x53585456:	// "VTXS"
+            for (i = 0; i < field_08; i++)
+                *stream >> field_0c[i];
+            break;
+        }
+        stream->mSetPos((chunk[1] + start + 3) & ~3);
+    }
+
+failed:
+    fn_0042e1c7();
+    return false;
+}
+
 // FUNCTION: STARFLEETOP 0x0042e650
 void tModel0::vfunction6(float param_1)
 {

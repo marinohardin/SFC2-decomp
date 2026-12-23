@@ -1531,7 +1531,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042e169	function	tModel0::scalar_deleting_destructor	tModel0	??_GtModel0@@UAEPAXI@Z	claim		rtti
 0x0042e185	function	tModel0::~tModel0	tModel0	??1tModel0@@UAE@XZ	claim		claim
 0x0042e1c7	function	fn_0042e1c7		?fn_0042e1c7@tModel0@@QAEXXZ	claim		none
-0x0042e26b	function	fn_0042e26b	tModel0				vtable
+0x0042e26b	function	fn_0042e26b	tModel0	?vfunction2@tModel0@@UAE_NKPAVtStream_BasicFile@@PAUtEntry_0042f918@@PAD@Z	claim		vtable
 0x0042e4b2	function	fn_0042e4b2	tModel0				vtable
 0x0042e650	function	fn_0042e650	tModel0	?vfunction6@tModel0@@UAEXM@Z	claim		vtable
 0x0042e6d0	function	fn_0042e6d0	tModel0				vtable
