@@ -167,3 +167,26 @@ void tEdge::mNewLeftRGB()
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006adc90
+unsigned char tEdge::mStepLeft()
+{
+	if (--field_0000 <= 0)
+	{
+		while (g_00c7c564 != g_00c7c424)
+		{
+			mNewLeft();
+			if (field_0000 > 0)
+			{
+				return 1;
+			}
+		}
+		return 0;
+	}
+	field_0020 += field_0004;
+	field_0024 += field_000c;
+	field_0028 += field_0010;
+	field_002c += field_0014;
+	field_0038 += field_0008;
+	return 1;
+}
