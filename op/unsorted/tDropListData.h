@@ -20,12 +20,13 @@ public:
 	void *field_10;	// tDropList::field_1b0, the entries
 };
 
-// Only the out-of-line constructor (0x0060a82b) is declared; the other slots are not known.
+// The out-of-line constructor (0x0060a82b) and slot 1 (0x004bcf52), which copies the five words in.
 template <>
 class tValue<tListData> : public tValueBase
 {
 public:
 	tValue();
+	virtual void vfunction2( tListData param_1 );
 
 	tListData m18;
 };
@@ -35,6 +36,8 @@ class tDropListData : public tValue<tListData>
 {
 public:
 	tDropListData();	// 0x00607f98
+	// HYPOTHESIS: sets the value's first member (0x004bcf15 compares it with the argument first).
+	int fn_004cf594( int a1 );
 };
 
 #endif	// tDropListData_h

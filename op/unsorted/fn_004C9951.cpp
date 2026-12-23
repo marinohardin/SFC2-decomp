@@ -3,13 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004c9951_owner
-{
-public:
-	int fn_004c9951(int a1);
-	int fn_004c9962(int, const char *);
-};
+#include "unsorted/fn_004c9951_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004c9951
 int fn_004c9951_owner::fn_004c9951(int a1)

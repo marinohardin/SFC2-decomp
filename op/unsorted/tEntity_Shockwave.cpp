@@ -4,11 +4,43 @@
 #include "unsorted/tFx_Base.h"
 // The class is in unsorted/tEntity_Shockwave.h; empty lines keep the line numbers.
 #include "unsorted/tEntity_Shockwave.h"
+#include "unsorted/tFx_Shockwave.h"
+#include "unsorted/tFx_Shockwave2.h"
 
 // The clock, in seconds.
 extern double g_0090bef0;
 
+float frand();
+class tFx_NatExplosion;
+tFx_NatExplosion *fn_004feff3();
+tFx_Shockwave2 *fn_00506f07();
+tFx_Shockwave *fn_00505d0a();
 
+// FUNCTION: STARFLEETOP 0x00420a26
+tEntity_Shockwave::tEntity_Shockwave()
+{
+	fClassification |= 0x80;
+	switch ((int)(frand() * 3.0f) & 3)
+	{
+	// HYPOTHESIS: tFx_NatExplosion derives from tFx_Base; it has no header yet.
+	case 2:
+		field_0x90 = (tFx_Base *)fn_004feff3();
+		break;
+	default:
+		field_0x90 = (tFx_Base *)fn_004feff3();
+		break;
+	case 1:
+		field_0x90 = fn_00506f07();
+		break;
+	case 0:
+		field_0x90 = fn_00505d0a();
+		break;
+	}
+	if (field_0x90)
+		fRadius = field_0x90->vfunction14();
+	field_0x88 = g_0090bef0;
+	field_0x94 = 0.0f;
+}
 // FUNCTION: STARFLEETOP 0x00420ab0
 int tEntity_Shockwave::vfunction18()
 {

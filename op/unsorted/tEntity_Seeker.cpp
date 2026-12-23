@@ -19,7 +19,7 @@ void fn_0040eb6e(tPoint3 *value, tSFCStream &s, unsigned char flags, char *name)
 extern tEntityMgr g_008e1060;
 
 void fn_004d88e9(const char *param_1);
-void *FUN_0040fe6c(const char *name);
+int fn_0040fe6c( const char *name );
 extern double g_0090bef0;
 extern double g_00797a18;
 extern float g_00797a58;
@@ -121,8 +121,8 @@ void tEntity_Seeker::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040ed22(s, mode);
 	fn_0040ecfd("Entity seeker:", s, mode);
 	fn_0040e689(s);
-	fn_0040eb6e((tPoint3 *)&field_0x248[0], s, mode, "fDirection");
-	fn_0040eb6e((tPoint3 *)&field_0x248[0xc], s, mode, "fVelocity");
+	fn_0040eb6e(&fDirection, s, mode, "fDirection");
+	fn_0040eb6e(&fVelocity, s, mode, "fVelocity");
 	fn_0040eb35(&field_0x260, s, mode, "fSpeed");
 	fn_0040eb35(&field_0x264, s, mode, "fScale");
 	fn_0040e9df((long *)&field_0x268, s, mode, "fHealth");
@@ -169,10 +169,9 @@ void tEntity_Seeker::vfunction26(short a1, int a2, int a3, int a4, int a5)
 		}
 		if (kind == 0x15 || kind == 0x16)
 		{
-			unsigned int packed = a5;
+			field_0x26c = (unsigned int)a5 >> 16;
+			fTargetID = a5 & 0xffff;
 			field_0x268 = 0;
-			field_0x26c = packed >> 16;
-			fTargetID = packed & 0xffff;
 		}
 		if (field_0x268 <= 0)
 		{
@@ -188,15 +187,16 @@ void tEntity_Seeker::vfunction26(short a1, int a2, int a3, int a4, int a5)
 					fProperties &= ~2;
 					*(double *)&field_0x1dc[4] = now;
 					field_0x1e8 = g_00797a18;
-					tETrait_Explosion *trait = (tETrait_Explosion *)FUN_0040fe6c("tETrait_Explosion");
+					tETrait_Explosion *trait = (tETrait_Explosion *)fn_0040fe6c("tETrait_Explosion");
 					if (trait != 0)
 					{
-						*(float *)&a4 = vfunction14() * g_00797a58;
-						tPoint3 point;
-						point.x = 0.0f;
-						point.y = 0.0f;
-						point.z = 0.0f;
-						trait->vfunction5(1, &point, (float *)&a4);
+						// The compiler keeps this local in the stack slot of the fourth
+						// argument, which is dead by now: the frame has room only for the
+						// point and the text buffer. A store through a cast of the argument
+						// compiles to a later load of the trait's vftable.
+						float scale = vfunction14() * g_00797a58;
+						tPoint3 point(0.0f, 0.0f, 0.0f);
+						trait->vfunction5(1, &point, &scale);
 						// HYPOTHESIS: slot 18 takes the trait here; tEntity declares it without
 						// an argument, so the call goes through a view of the vftable.
 						((EntitySlot18View *)this)->vfunction19(trait);

@@ -39,6 +39,8 @@ public:
 	// are each the result of a call, where plain members would compare against a memory operand.
 	float get_m24() const { return m24; }
 	float get_m10( int i ) const { return m10[i]; }
+	// 0x004d6341 passes these two and m2c on as the results of calls too.
+	float get_m2c() const { return m2c; }
 };
 
 // HYPOTHESIS: the value a tValueIntStat holds, 0x10 bytes; its constructor is inline

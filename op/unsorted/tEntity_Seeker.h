@@ -20,6 +20,7 @@ public:
 	tEntity_Seeker();
 
 	virtual void vfunction5();
+	virtual void vfunction6(float aValue);
 
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 	virtual float vfunction14();
@@ -50,7 +51,8 @@ public:
 	// +0x1bc for 15 to 17 and the byte at +0x1c0 for 3.
 	bool fn_00420493();
 
-	char field_0x248[0x18];
+	tPoint3 fDirection;	// +0x248, named and archived by slot 10 (0x0041e64f)
+	tPoint3 fVelocity;	// +0x254, named and archived by slot 10 (0x0041e64f)
 	// HYPOTHESIS: a float; the constructor sets it to 0.0 and slot 62 returns it.
 	float field_0x260;
 	float field_0x264;
@@ -94,7 +96,9 @@ public:
 	// (offset 0x24) is called on it by the destructor (0x004214de), and offset 0x28 by 0x0042152b.
 	tFx_Base *field_0x90;
 	float fScale;	// +0x94, named and archived by 0x00421549
-	char field_0x98[0x8];
+	// HYPOTHESIS: the strength, the constructor's second argument (0x0042135f).
+	int field_0x98;
+	char field_0x9c[0x4];
 };
 
 class tEntity_HellboreSeeker : public tEntity_Seeker
@@ -109,6 +113,7 @@ class tEntity_DriftingSeeker : public tEntity_Seeker
 {
 public:
 	tEntity_DriftingSeeker();
+	virtual void vfunction6(float aValue);
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 	// HYPOTHESIS: the entity kind, as in tEntity_Seeker; the drifting seeker answers 0xe.
 	virtual int vfunction18();

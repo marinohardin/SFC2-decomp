@@ -115,6 +115,9 @@ public:
 	void fn_004b3793(long *event);
 	void fn_004b37ce(long *event);
 	void fn_004bc55a(long x, long y, char *out);
+	// HYPOTHESIS: the analysis named 0x004bc5fc for the message it builds; its offsets are this
+	// class's. The argument is not read.
+	void fn_004bc5fc(int param_1);
 	void fn_004ba05b(int *param_1);
 	void fn_004ba5ea(int *param_1);
 	void fn_004ba7c7(int *param_1);
@@ -148,7 +151,8 @@ public:
 	unsigned char field_241[3];
 	int field_244;
 	int field_248;
-	float field_24c[3];
+	// The point 0x004bc5fc steers the player's ship towards.
+	tPoint3 field_24c;
 	unsigned char field_258;
 	unsigned char field_259[3];
 	int field_25c[4];
