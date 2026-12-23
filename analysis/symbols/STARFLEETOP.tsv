@@ -16569,9 +16569,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00635360	function	std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::operator[]	std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>	??A?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@std@@QAEAAPAVtwIORequestQueue@@ABVtwQueueName@@@Z	mangled		mangled
 0x006353f0	function	fn_006353f0					none
 0x006354c0	function	tFileSystemCookieManager<twVolume,twDir,twPath>::mMake	tFileSystemCookieManager<twVolume,twDir,twPath>	?mMake@?$tFileSystemCookieManager@VtwVolume@@VtwDir@@VtwPath@@@@QAE?AVtVolume@@AAVtwVolume@@@Z	mangled		mangled
-0x00635770	function	tCookie::tCookie	tCookie	??0tCookie@@QAE@K@Z	mangled		mangled
-0x00635790	function	twVolume::operator==	twVolume	??8twVolume@@QBEEABV0@@Z	mangled		mangled
-0x006357d0	function	tFileSystemCookieManager<twVolume,twDir,twPath>::mMake	tFileSystemCookieManager<twVolume,twDir,twPath>	?mMake@?$tFileSystemCookieManager@VtwVolume@@VtwDir@@VtwPath@@@@QAE?AVtPath@@AAVtwPath@@@Z	mangled		mangled
+0x00635770	function	tCookie::tCookie	tCookie	??0tCookie@@QAE@K@Z	claim		mangled
+0x00635790	function	twVolume::operator==	twVolume	??8twVolume@@QBEEABV0@@Z	claim		mangled
+0x006357d0	function	tFileSystemCookieManager<twVolume,twDir,twPath>::mMake	tFileSystemCookieManager<twVolume,twDir,twPath>	?mMake@?$tFileSystemCookieManager@VtwVolume@@VtwDir@@VtwPath@@@@QAE?AVtPath@@AAVtwPath@@@Z	claim		mangled
 0x00635800	function	tQueue<twIORequest>::scalar_deleting_destructor	tQueue<twIORequest>				sdk
 0x00635850	function	tQueue<twIORequest>::tQueueObj::scalar_deleting_destructor	tQueue<twIORequest>::tQueueObj				sdk
 0x00635890	function	tQueue<twQueueName>::tQueueObj::scalar_deleting_destructor	tQueue<twQueueName>::tQueueObj				sdk

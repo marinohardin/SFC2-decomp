@@ -73,6 +73,8 @@ class tCookie: public fn_CookieBase
 {
 public:
 	tCookie();
+	// Out of line in the exe (STARFLEETOP 0x00635770).
+	tCookie( int32u cookie );
 	tCookie( const tCookie &other );
 	// HYPOTHESIS: the copy takes the cookie and the session, and the derived copies assign the
 	// session again: the copy tVolIterator::mFirst (STARFLEETOP 0x0061f2f0) returns stores the
