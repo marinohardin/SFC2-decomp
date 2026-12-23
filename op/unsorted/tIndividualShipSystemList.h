@@ -41,9 +41,10 @@ public:
     virtual tIndividualShipSystem* vfunction27(int param_1, int param_2, tIndividualShipSystem* param_3);
     virtual void vfunction28(int param_1);	// +0x70; 0x004453f0 passes one int
     // HYPOTHESIS: slots 29 and 30 (+0x74, +0x78): 0x00444926 passes a float, a float's
-    // address and a float (slot 30 also a zero int) and uses the float each returns.
+    // address and a float (slot 30 also a false bool, which 0x0045413e compares with a member's
+    // slot 82) and uses the float each returns.
     virtual float vfunction29( float param_1, float* param_2, float param_3 );
-    virtual float vfunction30( float param_1, float* param_2, float param_3, int param_4 );
+    virtual float vfunction30( float param_1, float* param_2, float param_3, bool param_4 );
     // HYPOTHESIS: slot 31 (0x00454291) reads one of three float members, picked by its argument.
     // It carries the analysis name (counted from one), as do the two slots after it.
     virtual float vfunction32(int param_1);
