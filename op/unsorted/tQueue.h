@@ -70,6 +70,9 @@ public:
 	// HYPOTHESIS: takes the item by value, as tVolIterParent::mAdd (STARFLEETOP 0x006205a0)
 	// copies its argument onto the stack for the call (0x006205e0).
 	void add( tType item );
+	// HYPOTHESIS: out of line, as tPathIterParent::mFirst (STARFLEETOP 0x00620cf0) calls it
+	// (0x00620d10).
+	tType first( void );
 	// Returns the item after the given one, an empty one at the end of the list; throws when the
 	// list does not hold the item (STARFLEETOP 0x00620dd0).
 	tType next( tType &item );
