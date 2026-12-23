@@ -51,6 +51,30 @@ void	tAFPlayInfo::mDecreaseRandomCount( void )
 	field_0xb0--;
 }
 
+// FUNCTION: STARFLEETOP 0x0066bd80
+unsigned long	tAFPlayInfo::mGetActualAudioFileIndex( void )
+{
+	return field_0xb4;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bd90
+unsigned long	tAFPlayInfo::mGetActualChannelGroupIndex( void )
+{
+	return field_0xb8;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bda0
+void	tAFPlayInfo::mSetActualAudioFileIndex( unsigned long index )
+{
+	field_0xb4 = index;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bdb0
+void	tAFPlayInfo::mSetActualChannelGroupIndex( unsigned long index )
+{
+	field_0xb8 = index;
+}
+
 // FUNCTION: STARFLEETOP 0x0066bdc0
 long	tAFPlayInfo::mGetNumberOfClasses( void )
 {

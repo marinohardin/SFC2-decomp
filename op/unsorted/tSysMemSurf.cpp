@@ -48,3 +48,17 @@ unsigned char tSysMemSurf::mSetPaletteEntries(unsigned long start, unsigned long
 
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x006a2d50
+unsigned char tSysMemSurf::mGetPaletteEntries(unsigned long start, unsigned long count, tGLRgbQuad* entries)
+{
+	if (!field_60 || start + count > 256) {
+		return 0;
+	}
+
+	for (unsigned long i = start; i < start + count; i++, entries++) {
+		*entries = field_60[i];
+	}
+
+	return 1;
+}
