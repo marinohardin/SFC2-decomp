@@ -16143,7 +16143,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00620cb0	function	tQueueList<tPath>::tQueueListObj::scalar_deleting_destructor	tQueueList<tPath>::tQueueListObj				sdk
 0x00620cf0	function	tPathIterParent::mFirst	tPathIterParent	?mFirst@tPathIterParent@@QAE?AVtPath@@XZ	claim		mangled
 0x00620d10	function	tQueueList<tPath>::first	tQueueList<tPath>	?first@?$tQueueList@VtPath@@@@QAE?AVtPath@@XZ	claim		mangled
-0x00620d80	function	tPathIterParent::mNext	tPathIterParent	?mNext@tPathIterParent@@QAE?AVtPath@@V2@@Z	mangled		mangled
+0x00620d80	function	tPathIterParent::mNext	tPathIterParent	?mNext@tPathIterParent@@QAE?AVtPath@@V2@@Z	claim		mangled
 0x00620dd0	function	tQueueList<tPath>::next	tQueueList<tPath>	?next@?$tQueueList@VtPath@@@@QAE?AVtPath@@AAV2@@Z	claim		mangled
 0x00620ee0	function	twVolume::~twVolume	twVolume	??1twVolume@@QAE@XZ	add		mangled
 0x00620f40	function	twDir::~twDir	twDir	??1twDir@@QAE@XZ	mangled		mangled
