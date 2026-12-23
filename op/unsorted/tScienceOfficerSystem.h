@@ -34,6 +34,8 @@ public:
     char pad_b1[3];
     float field_b4;
     int field_b8;
+    // HYPOTHESIS: slot 38 counts it up to 1.0 while field_b0 is set and clears it otherwise.
+    float field_bc;
 };
 
 // HYPOTHESIS: 0xc0 bytes: the members above, rounded up to the class's 8-byte alignment.

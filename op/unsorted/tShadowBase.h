@@ -342,6 +342,8 @@ public:
 	virtual int vfunction133();
 	virtual unsigned char vfunction134();
 	virtual float vfunction135( long param_1 );
+	// HYPOTHESIS: an inlined test of mf8, with no address of its own; the name is descriptive.
+	bool isKind8ToE() const { return mf8 >= 8 && mf8 <= 0xe; }
 	char m04[0x34];
 	// HYPOTHESIS: a float 0x004a7ee6 hands the stat when the weapon is not of the kinds 8 to 0xe.
 	float m38;
@@ -964,6 +966,7 @@ public:
 	virtual void vfunction21();
 	virtual void vfunction22() {}
 	virtual void vfunction23();
+	virtual void vfunction24();
 	virtual void vfunction25();
 	virtual void vfunction26();
 	virtual void vfunction27();

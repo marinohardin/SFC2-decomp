@@ -5,7 +5,7 @@
 
 #include "unsorted/tScienceOfficerSystem.h"
 // The class is in unsorted/tScienceOfficerSystem.h; empty lines keep the line numbers.
-
+#include "unsorted/tEntityShip.h"
 
 
 
@@ -63,6 +63,30 @@ float tScienceOfficerSystem::vfunction76(float param_1, float param_2)
             field_3c = 3.0f;
     }
     return param_1;
+}
+
+// FUNCTION: STARFLEETOP 0x0043c802
+void tScienceOfficerSystem::vfunction39(float param_1)
+{
+    tRepairableShipSystem::vfunction39(param_1);
+    if (field_b4 > 0.0f)
+    {
+        field_b4 -= param_1;
+        if (field_b4 <= 0.0f)
+        {
+            tEntityShip* ship = (tEntityShip*)field_2c->vfunction108();
+            if (ship)
+                ship->vfunction69(false);
+        }
+    }
+    if (!field_b0)
+        field_bc = 0.0f;
+    else if (field_bc < 1.0f)
+    {
+        field_bc += param_1;
+        if (field_bc > 1.0f)
+            field_bc = 1.0f;
+    }
 }
 
 // HYPOTHESIS: the symbol table gives this address no class. It sits among functions of

@@ -35,6 +35,8 @@ public:
 			float	field_0x14;
 		};
 
+		// 0x0053adef
+		tPoliticalTensionVector();
 		tPoliticalTensionVector( const tPoliticalTensionVector& source );
 		// The destructor is implicit: 0x0042743e stores no vtable.
 

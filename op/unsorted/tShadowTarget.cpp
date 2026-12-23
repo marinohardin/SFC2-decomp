@@ -14,6 +14,7 @@ extern const char *g_0083d300[20];
 extern const char *g_0084fdcc[25];
 extern const char *g_008501e8[];
 
+void __cdecl fn_007364c0( char *aDest, const char *aSource );
 // HYPOTHESIS: an unclaimed function of the unit at 0x004a6cd1; takes the player's ship.
 long fn_004a6cd1( void *aShip );
 
@@ -257,6 +258,53 @@ long tShadowTarget::vfunction5()
 			result = ship->field_0x86c;
 	}
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x004a9d1b
+void tShadowTarget::vfunction24()
+{
+	if ( mfd4 <= 0xb )
+	{
+		if ( !mfe7 )
+		{
+			if ( m38 )
+			{
+				for ( int i = 0; i < 6; i++ )
+				{
+					fn_004a9d1b_Object *object = m38->fn_004bec6b( g_0084fe30[i] );
+					if ( object )
+						object->vfunction49( 0 );
+					else
+					{
+						char name[80];
+						fn_007364c0( name, "OtherShip." );
+						fn_007364c0( name + 10, g_0084fe30[i] );
+						object = m38->fn_004bec6b( name );
+						if ( object )
+							object->vfunction49( 0 );
+					}
+				}
+				mfe7 = 1;
+			}
+			else
+				mfd8 = 0xd;
+		}
+		tShadowBase::vfunction24();
+		if ( mfd4 > 4 )
+		{
+			for ( int i = 0; i < 6; i++ )
+			{
+				if ( me74[i] )
+				{
+					if ( mc7c[i] >= 3 )
+						mc7c[i] = 3;
+					else
+						mc7c[i] = 0;
+				}
+			}
+		}
+		fn_004a836b( (tEntity *)m2c );
+	}
 }
 
 // The original tests mfd4 against 1, 4, 6 and 7 in turn (no switch) and leaves param_2 unused.

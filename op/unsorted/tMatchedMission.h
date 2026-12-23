@@ -7,7 +7,16 @@
 #ifndef tMatchedMission_h
 #define tMatchedMission_h 1
 
+#include <string>
+#include <vector>
+
 #include "Common/DataStore/Streamable.h"
+#include "Common/DateAndTime.h"
+#include "unsorted/tCurrentTime.h"
+#include "unsorted/tHexPoint.h"
+#include "unsorted/tMetaLocationSpec.h"
+#include "unsorted/tPlayingTeamInfo.h"
+#include "unsorted/tPoliticalTensionMatrix.h"
 
 class tEntity;
 
@@ -32,8 +41,29 @@ public:
 	// 0x005ede6f: tMetaClientMissionPanel's constructor calls it on the record 0x005edc3b returns.
 	void fn_005ede6f();
 
-	// HYPOTHESIS: the members after tStreamable's are not recovered yet.
-	int8u field_0c[0x134 - 0x0c];
+	// The members after tStreamable's, in the sizes StreamOut (0x0053c8b4) shows and with the
+	// classes whose copy constructors the copy constructor (0x00427160) calls or inlines.
+	tDateAndTime field_0c;
+	std::string field_1c;
+	int32u field_2c;
+	tCurrentTime field_30;
+	tHexPoint field_60;
+	std::string field_74;
+	tMetaLocationSpec field_84;
+	// HYPOTHESIS: the element class; the vector's copy (0x004277e3) lies among the functions that
+	// copy tPlayingTeamInfo (0x00427a8a, 0x00427ab7).
+	std::vector< tPlayingTeamInfo > field_9c;
+	int32u field_ac;
+	int32u field_b0;
+	tPoliticalTensionMatrix::tPoliticalTensionVector field_b4;
+	tPoliticalTensionMatrix::tPoliticalTensionVector field_d4;
+	int32u field_f4;
+	int32u field_f8;
+	std::string field_fc;
+	std::string field_10c;
+	std::string field_11c;
+	int32u field_12c;
+	int32u field_130;
 };
 
 // HYPOTHESIS: 0x134 from one use only: nStoredProcedureArguments::tPushMatchedMission streams a
