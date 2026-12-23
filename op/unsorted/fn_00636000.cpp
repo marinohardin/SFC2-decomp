@@ -29,6 +29,19 @@ tgVolume &tgVolume::operator=( const tgVolume &other )
 
 // MATCH-ONLY: written out, though the original's is likely the compiler's, as nothing in this unit
 // emits it yet.
+// FUNCTION: STARFLEETOP 0x00636bb0
+tgDir &tgDir::operator=( const tgDir &other )
+{
+	f_04 = other.f_04;
+	f_14 = other.f_14;
+	f_24 = other.f_24;
+	f_4c = other.f_4c;
+	f_54 = other.f_54;
+	return *this;
+}
+
+// MATCH-ONLY: written out, though the original's is likely the compiler's, as nothing in this unit
+// emits it yet.
 // FUNCTION: STARFLEETOP 0x00636c00
 tgPath &tgPath::operator=( const tgPath &other )
 {

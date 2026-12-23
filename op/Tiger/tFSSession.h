@@ -258,6 +258,8 @@ public:
 	tgDir();
 	// Named by the exe's symbol, STARFLEETOP 0x00635050.
 	tgDir( const tString &name, tVolume volume, tDir parent );
+	// Named by the exe's symbol, STARFLEETOP 0x00636bb0.
+	tgDir	&operator=( const tgDir &other );
 
 	// HYPOTHESIS: the first virtual, as tDir::mGetName (STARFLEETOP 0x0061dbf0) calls it through
 	// the vtable's first slot on the resolved directory.
