@@ -114,6 +114,7 @@ class tAIECMOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
 public:
 	tAIECMOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x005156d8
 	// HYPOTHESIS: slot 3 (0x0051536e): whether the ship has the system at slot 84 (0x150) of
 	// its object at 0xad4.
 	virtual bool vfunction3();
@@ -126,9 +127,10 @@ public:
 	float field_0x20;                       // +0x20
 	unsigned char field_0x24;               // +0x24 HYPOTHESIS: a step counter (0x005158f0)
 	unsigned char field_0x25;               // +0x25 HYPOTHESIS: the number of steps
-	char field_0x26[0x6];                   // +0x26
-	// HYPOTHESIS: the steps; 0x005158f0 copies the first two floats, the third word is unread.
-	struct { float field_0x0; float field_0x4; int field_0x8; } field_0x2c[3];  // +0x2c
+	// HYPOTHESIS: the steps, as 0x005156d8 fills them: the power up to and with the step, its own power, its priority.
+	struct { int field_0x0; float field_0x4; float field_0x8; } field_0x28[3];  // +0x28
+	bool field_0x4c;                        // +0x4c HYPOTHESIS: the step limit is the full 6
+	unsigned short field_0x4e;              // +0x4e HYPOTHESIS: a count taken from that limit
 };
 class tAIECCMOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
