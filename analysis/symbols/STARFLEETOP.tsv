@@ -1120,7 +1120,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00422918	thunk	fn_00422918					none
 0x0042291d	function	tTestEntity::scalar_deleting_destructor	tTestEntity				rtti
 0x00422939	function	fn_00422939					none
-0x00422a36	function	fn_00422a36	tEntityControlShip	?fn_00422a36@tEntityControlShip@@UAEXXZ	claim		vtable
+0x00422a36	function	fn_00422a36	tEntityControlShip	?fn_00422a36@tEntityControlShip@@UAEXXZ	claim		none
 0x00422cba	function	fn_00422cba		?fn_00422cba@tObject_0042496f@@QAEAAUtPoint3@@XZ	claim		none
 0x00422cbe	function	fn_00422cbe	tEntityControlShip	?fn_00422cbe@tEntityControlShip@@UAEXXZ	claim		none
 0x00422cd3	function	tNetMsg_kWarpOut::~tNetMsg_kWarpOut	tNetMsg_kWarpOut	?fn_00422cd3@tEntityControlShip@@QAEXXZ	claim		rtti
@@ -4395,10 +4395,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048fde8	function	fn_0048fde8	tAMDPanel	?vfunction7@tAMDPanel@@UAEXXZ	claim		none
 0x0048fdf3	function	fn_0048fdf3	tAMDPanel				vtable
 0x0048fec2	function	tEmptyPanelA6::tEmptyPanelA6	tEmptyPanelA6				rtti
-0x0048ff3c	function	tESGPanel::tESGPanel	tESGPanel	??0tESGPanel@@QAE@PAVtBaseWeapon@@@Z	claim		rtti
+0x0048ff3c	function	tESGPanel::tESGPanel	tESGPanel	??0tESGPanel@@QAE@PAVtBaseWeapon@@@Z	claim		claim
 0x0048ffc9	function	fn_0048ffc9		?fn_0048ffc9@@YAPAXPAX@Z	claim		none
 0x0048ffce	function	fn_0048ffce	tESGPanel				vtable
-0x0049003b	function	fn_0049003b	tESGPanel	?vfunction5@tESGPanel@@UAEXPAH@Z	claim		vtable
+0x0049003b	function	fn_0049003b	tESGPanel	?vfunction5@tESGPanel@@UAEXPAH@Z	claim		none
 0x00490100	function	tPPDPanel::tPPDPanel	tPPDPanel	??0tPPDPanel@@QAE@PAVtBaseWeapon@@@Z	claim		claim
 0x00490194	function	fn_00490194	tPPDPanel	?vfunction5@tPPDPanel@@UAEXPAH@Z	claim		none
 0x004902ed	function	tFusionPanel::tFusionPanel	tFusionPanel	??0tFusionPanel@@QAE@PAVtBaseWeapon@@@Z	claim		claim
@@ -4417,7 +4417,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00490b3d	function	tHeavyPhotonPanel::tHeavyPhotonPanel	tHeavyPhotonPanel	??0tHeavyPhotonPanel@@QAE@PAVtBaseWeapon@@@Z	claim		claim
 0x00490bca	function	fn_00490bca	tHeavyPhotonPanel	?vfunction7@tHeavyPhotonPanel@@UAEXXZ	claim		none
 0x00490c03	function	fn_00490c03	tHeavyPhotonPanel				vtable
-0x00490d5c	function	tHeavyDisruptorPanel::tHeavyDisruptorPanel	tHeavyDisruptorPanel	??0tHeavyDisruptorPanel@@QAE@PAVtBaseWeapon@@@Z	claim		rtti
+0x00490d5c	function	tHeavyDisruptorPanel::tHeavyDisruptorPanel	tHeavyDisruptorPanel	??0tHeavyDisruptorPanel@@QAE@PAVtBaseWeapon@@@Z	claim		claim
 0x00490de1	function	fn_00490de1	tHeavyDisruptorPanel	?vfunction7@tHeavyDisruptorPanel@@UAEXXZ	claim		none
 0x00490e1a	function	fn_00490e1a	tHeavyDisruptorPanel				vtable
 0x00490f1d	function	tMaulerPanel::tMaulerPanel	tMaulerPanel				rtti
@@ -4452,8 +4452,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049283c	function	tShuttlePanel::scalar_deleting_destructor	tShuttlePanel	??_GtShuttlePanel@@UAEPAXI@Z	claim		rtti
 0x00492858	function	fn_00492858		?fn_00492858@tShuttlePanel@@QAEXXZ	add		none
 0x00492d04	function	tShuttlePanel::~tShuttlePanel	tShuttlePanel	??1tShuttlePanel@@UAE@XZ	claim		claim
-0x00492d61	function	fn_00492d61	tShuttlePanel	?vfunction6@tShuttlePanel@@UAEXXZ	claim		vtable
-0x00492e55	function	fn_00492e55	tShuttlePanel	?vfunction5@tShuttlePanel@@UAEXPAH@Z	claim		vtable
+0x00492d61	function	fn_00492d61	tShuttlePanel	?vfunction6@tShuttlePanel@@UAEXXZ	claim		none
+0x00492e55	function	fn_00492e55	tShuttlePanel	?vfunction5@tShuttlePanel@@UAEXPAH@Z	claim		none
 0x00492f2f	function	tTractorPanel::tTractorPanel	tTractorPanel	??0tTractorPanel@@QAE@PAVtTractorSystem@@@Z	claim		claim
 0x0049300d	function	fn_0049300d	tTractorPanel	?vfunction6@tTractorPanel@@UAEXXZ	claim		none
 0x0049302f	function	fn_0049302f	tTractorPanel				vtable
@@ -4475,7 +4475,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00493c58	function	fn_00493c58	tMultiESGPanel				vtable
 0x00493ccf	function	fn_00493ccf	tMultiESGPanel				vtable
 0x00493d01	function	fn_00493d01	tMultiESGPanel	?vfunction7@tMultiESGPanel@@UAEXXZ	claim		none
-0x00493d19	function	fn_00493d19	tMultiESGPanel	?vfunction5@tMultiESGPanel@@UAEXPAH@Z	claim		vtable
+0x00493d19	function	fn_00493d19	tMultiESGPanel	?vfunction5@tMultiESGPanel@@UAEXPAH@Z	claim		none
 0x00493e01	function	fn_00493e01	tMultiPPDPanel				vtable
 0x00493eb8	function	fn_00493eb8	tMultiPPDPanel				vtable
 0x00493eea	function	fn_00493eea	tMultiPPDPanel	?vfunction7@tMultiPPDPanel@@UAEXXZ	claim		none
@@ -4506,9 +4506,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00494e8c	function	fn_00494e8c	tMultiPhaserAPanel				vtable
 0x00494ec8	function	fn_00494ec8	tMultiPhaserAPanel				vtable
 0x00494f96	function	fn_00494f96	tMultiPhaserAPanel	?vfunction7@tMultiPhaserAPanel@@UAEXXZ	claim		none
-0x00494fba	function	fn_00494fba	tMultiPhaserBPanel	?vfunction8@tMultiPhaserBPanel@@UAEXXZ	claim		vtable
+0x00494fba	function	fn_00494fba	tMultiPhaserBPanel	?vfunction8@tMultiPhaserBPanel@@UAEXXZ	claim		none
 0x00495053	function	fn_00495053	tMultiPhaserBPanel				vtable
-0x0049508f	function	fn_0049508f	tMultiPhaserBPanel	?vfunction5@tMultiPhaserBPanel@@UAEXPAH@Z	claim		vtable
+0x0049508f	function	fn_0049508f	tMultiPhaserBPanel	?vfunction5@tMultiPhaserBPanel@@UAEXPAH@Z	claim		none
 0x0049515d	function	fn_0049515d	tMultiPhaserBPanel	?vfunction7@tMultiPhaserBPanel@@UAEXXZ	claim		none
 0x00495181	function	fn_00495181	tMultiPlasmaXPanel	?vfunction8@tMultiPlasmaXPanel@@UAEXXZ	claim		none
 0x0049521a	function	fn_0049521a	tMultiPlasmaXPanel				vtable
@@ -7177,7 +7177,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ecf67	function	fn_004ecf67		?fn_004ecf67@@YAXXZ	callers		none
 0x004ecfb3	function	fn_004ecfb3		?fn_004ecfb3@@YAXPAVtView3D@@@Z	claim		none
 0x004ed0a6	function	fn_004ed0a6					none
-0x004ed256	function	fn_004ed256	tFx_Base	?vfunction3@tFx_Base@@UAEXPAX@Z	claim		vtable
+0x004ed256	function	fn_004ed256	tFx_Base	?vfunction3@tFx_Base@@UAEXPAX@Z	claim		none
 0x004ed39c	function	fn_004ed39c					none
 0x004ed3b0	function	fn_004ed3b0					none
 0x004ed3c4	function	fn_004ed3c4					none

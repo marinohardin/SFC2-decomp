@@ -31,7 +31,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0041cf1d	tEntity_DirectFire::vfunction3	unsorted/tEntity_DirectFire.cpp	structural	87.709	50	0	
 0x0041ddbd	tEntity_ESG::vfunction71	unsorted/tEntity_ESG.cpp	structural	83.206	22	0	
 0x00420714	tEntity_DriftingSeeker::vfunction6	unsorted/tEntity_DriftingSeeker.cpp	structural	0.644	455	0	
-0x0042192f	tEntityControlShip::tEntityControlShip	unsorted/tEntityControlShip.cpp	structural	11.143	262	0	
 0x00421ea9	tEntityControlShip::vfunction13	unsorted/tEntityControlShip.cpp	structural	17.879	372	0	
 0x00423165	FUN_00423165	unsorted/fn_00423000.cpp	structural	61.436	38	0	
 0x00423232	FUN_00423232	unsorted/fn_00423000.cpp	structural	56.836	49	0	
@@ -148,6 +147,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004e5e83	FUN_004e5e83	unsorted/fn_004E5C2F.cpp	structural	70.000	1	0	
 0x004e6b9f	tPhotonTube::vfunction142	unsorted/tPhotonTube.cpp	structural	68.269	10	0	
 0x004ea775	tPPD::vfunction133	unsorted/tPPD.cpp	structural	25.814	35	0	
+0x004ecfb3	FUN_004ecfb3	unsorted/tFx_Base.cpp	structural	95.745	6	0	
 0x004efec1	tFx_Drone::vfunction16	unsorted/tFx_Drone.cpp	structural	98.031	12	0	
 0x004fa58f	FUN_004fa58f	unsorted/fn_004FA000.cpp	stack	99.662	4	0	
 0x004faa22	FUN_004faa22	unsorted/fn_004FA000.cpp	stack	99.657	4	0	
