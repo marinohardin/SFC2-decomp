@@ -18977,7 +18977,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b74e0	function	Draw24BitRunLenSpriteTo24BitSurface		?Draw24BitRunLenSpriteTo24BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z	add		sdk
 0x006b7700	function	Draw32BitRunLenSpriteTo32BitSurface		?Draw32BitRunLenSpriteTo32BitSurface@@YAXUtGLRectI@@PAXJHHHHHHPBX@Z	add		sdk
 0x006b7900	function	D3DEnum_FreeResources		?D3DEnum_FreeResources@@YAXXZ	claim		sdk
-0x006b7980	function	D3DEnum_EnumerateDevices		?D3DEnum_EnumerateDevices@@YAJP6AJPAU_DDCAPS_DX7@@PAU_D3DDeviceDesc@@@Z@Z	add		sdk
+0x006b7980	function	D3DEnum_EnumerateDevices		?D3DEnum_EnumerateDevices@@YAJP6AJPAU_DDCAPS_DX7@@PAU_D3DDeviceDesc@@@Z@Z	claim		sdk
 0x006b79f0	function	fn_006b79f0		?DirectDrawEnumCallbackEx@@YGHPAU_GUID@@PAD1PAXPAUHMONITOR__@@@Z	add		none
 0x006b7f20	function	D3DEnum_SelectDefaultDriver		?D3DEnum_SelectDefaultDriver@@YAJK@Z	add		sdk
 0x006b80c0	function	fn_006b80c0		?RefreshListForDesktopCompatibility@@YAXXZ	add		none
@@ -20094,7 +20094,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006f2834	thunk	fn_006f2834		_inet_ntoa@4	callers		none
 0x006f283a	thunk	fn_006f283a		_DirectDrawCreate@12	callers		none
 0x006f2840	thunk	fn_006f2840					none
-0x006f2846	thunk	fn_006f2846					none
+0x006f2846	thunk	fn_006f2846		_DirectDrawEnumerateA@8	add		none
 0x006f284c	thunk	fn_006f284c		_DirectSoundCreate@12	callers		none
 0x006f2860	function	fn_006f2860					none
 0x006f3860	thunk	fn_006f3860					none
