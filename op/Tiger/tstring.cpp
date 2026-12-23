@@ -660,6 +660,25 @@ iTruth operator!= (const tString &s1,const char *s2)
 	return 0 != mCStrCompare(s1, s2);
 }
 
+// MATCH-ONLY: the inline twin of tString() (0x006230d0); see the header.
+inline tString::tString(fn_eInlineTwin)
+{
+	fInstanceControl.fTempExternalCharRepresentation = NULL;
+	fInstanceControl.fSizeOfExternalCharAllocation = 0;
+	fInstanceControl.fTempOperatorSpace = NULL;
+	fInstanceControl.fMemLimit = 0;
+	fInstanceControl.fDataCount = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00625290
+tString& tString::mAppendInt32s(int32s val,int32s minDigits)
+{
+	tString temp(fn_kInlineTwin);
+	NumToString(temp, val, minDigits);
+	*this += temp;
+	return *this;
+}
+
 // FUNCTION: STARFLEETOP 0x00625360
 int32s tString::mGetInt32s(void)
 {

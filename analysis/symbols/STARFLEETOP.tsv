@@ -16249,7 +16249,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00625160	function	tString::operator=	tString	??4tString@@QAEXPBG@Z	claim		claim
 0x00625190	function	operator==		??8@YAEABVtString@@PBD@Z	claim		mangled
 0x00625210	function	operator!=		??9@YAEABVtString@@PBD@Z	claim		mangled
-0x00625290	function	tString::mAppendInt32s	tString	?mAppendInt32s@tString@@QAEAAV1@JJ@Z	mangled		mangled
+0x00625290	function	tString::mAppendInt32s	tString	?mAppendInt32s@tString@@QAEAAV1@JJ@Z	claim		mangled
 0x00625360	function	tString::mGetInt32s	tString	?mGetInt32s@tString@@QAEJXZ	claim		claim
 0x00625380	function	tString::iterator::iterator	tString::iterator	??0iterator@tString@@QAE@ABV01@@Z	claim		claim
 0x006253a0	function	tString::iterator::iterator	tString::iterator	??0iterator@tString@@QAE@JPAV1@@Z	claim		claim

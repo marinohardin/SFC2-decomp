@@ -60,6 +60,8 @@ class tString
 		// MATCH-ONLY: the original (/Ob2) inlines tString(const char *) into find and keeps its
 		// out-of-line copy (0x00623120); this build cannot do both with one constructor.
 		tString(const char *s, fn_eInlineTwin);
+		// MATCH-ONLY: the same twin for tString() (0x006230d0), which mAppendInt32s inlines.
+		tString(fn_eInlineTwin);
 
 	public:
 		class 	iterator;
