@@ -14,6 +14,16 @@ tgVolume::tgVolume(): f_34( 0 )
 {
 }
 
+// MATCH-ONLY: the original's instance of tCookie's default constructor (0x00621e50) is the
+// compiler's copy of the inline function in Tiger/tgfsys.h; with inline expansion off, a definition
+// makes this unit emit it. Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_tCookie()
+{
+	tCookie cookie;
+}
+#pragma inline_depth()
+
 // The session at +0x4c is left invalid: the original does not copy it.
 // MATCH-ONLY: the cookies are copied word by word; assigned whole, as the original probably has
 // them, VC6 stops expanding the cookies' default constructors inline.

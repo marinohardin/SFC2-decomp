@@ -1110,9 +1110,9 @@ int32u tVolIterator::mAdd( tVolume volume )
 	return parent.mAdd( volume );
 }
 
-// The original stores tCookie's vtable where this build stores fn_SessionCookie's: the
-// intermediate class overrides nothing, so its vtable is taken to be folded into tCookie's at
-// link time. The instructions otherwise agree.
+// The empty volume is tVolume's default constructor, which stores the invalid session cookie once
+// more after the tVolume vtable pointer; the found one is its copy constructor, which stores the
+// session cookie twice in the same way.
 // FUNCTION: STARFLEETOP 0x0061f2f0
 tVolume tVolIterator::mFirst( void )
 {
@@ -1142,8 +1142,8 @@ int32u tDirIterator::mAdd( tDir dir )
 	return parent.mAdd( dir );
 }
 
-// As in tVolIterator::mFirst, the original stores tCookie's vtable where this build stores
-// fn_SessionCookie's. The original's empty return also stores the invalid session cookie once more
+// HYPOTHESIS: the empty return uses a constructor of its own (Tiger/tgfsys.h, tDir( int )).
+// The original's empty return stores the invalid session cookie once more
 // after the tDir vtable pointer, as tVolume's default constructor does; giving tDir that
 // constructor breaks the default tDir arguments of tFileSession::mFileOpenDialog and
 // mFileSaveDialog, so how this one is constructed is not recovered.

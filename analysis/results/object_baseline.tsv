@@ -14,7 +14,7 @@ copy	-	??0?$basic_ifstream@DU?$char_traits@D@std@@@std@@QAE@PBDH@Z
 copy	-	??0?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z
 copy	-	??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N1@Z
 copy	-	??0?$fpos@H@std@@QAE@J@Z
-copy	-	??0fn_SessionCookie@@QAE@ABV0@@Z
+copy	-	??0tCookie@@QAE@ABV0@@Z
 copy	-	??0tPath@@QAE@ABV0@@Z
 copy	-	??1?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAE@XZ
 copy	-	??1?$basic_ifstream@DU?$char_traits@D@std@@@std@@UAE@XZ
