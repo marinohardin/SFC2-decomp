@@ -18641,7 +18641,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a13c0	function	tGLSurface::mFillRect	tGLSurface	?mFillRect@tGLSurface@@UAEEIPBUtGLRectI@@@Z	claim		sdk
 0x006a1770	function	tGLSurface::mCopyBits	tGLSurface				sdk
 0x006a1cd0	function	fn_006a1cd0		?PAL8_To_RGB565@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		none
-0x006a1e40	function	fn_006a1e40		?PAL8_To_ARGB1555@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	add		none
+0x006a1e40	function	fn_006a1e40		?PAL8_To_ARGB1555@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		none
 0x006a1fc0	function	fn_006a1fc0					none
 0x006a20f0	function	fn_006a20f0		?RGB565_To_RGB888@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	add		none
 0x006a2220	function	tGLRectI::mWidth	tGLRectI	?mWidth@tGLRectI@@QBEHXZ	claim		sdk
