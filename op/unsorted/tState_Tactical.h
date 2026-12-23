@@ -12,20 +12,45 @@ class tEntity;
 
 void __fastcall fn_004afa40( void *self );
 void __fastcall fn_004bc256( void *self );
+int *__fastcall fn_004230b9( int *p );
+void *__fastcall fn_004afa1c( void *self, int, unsigned capacity );
+void *__fastcall fn_004afb43( void *self, int, unsigned capacity );
+void *__fastcall fn_004afbc4( void *self, int, unsigned capacity );
+void *__fastcall fn_004afc63( void *self, int, unsigned capacity );
+void *__fastcall fn_004afd4d( void *self );
 
 // HYPOTHESIS: the member type of the seven growable arrays: {data, count, capacity}, whose
-// destructor is the function at 0x004afa40.
+// destructor is the function at 0x004afa40. Most likely a template: the four constructors differ
+// only in the element size, and the destructor is one body for all of them.
+// MATCH-ONLY: the constructors are claimed as free __fastcall functions with a dummy edx argument
+// in unsorted/fn_004AF000.cpp, which would load edx here; the original calls them as members with
+// one stack argument. So Constructor gives such a function as a member, the owner calls it on the
+// array, and the array's own constructor takes the result and does nothing.
 class fn_004afa40_Array
 {
 public:
+	typedef fn_004afa40_Array *(fn_004afa40_Array::*tConstructor)( unsigned );
+	static tConstructor Constructor( void *(__fastcall *function)( void *, int, unsigned ) )
+	{
+		union
+		{
+			void *(__fastcall *function)( void *, int, unsigned );
+			tConstructor member;
+		} constructor;
+		constructor.function = function;
+		return constructor.member;
+	}
+	fn_004afa40_Array( fn_004afa40_Array * ) {}
 	~fn_004afa40_Array() { fn_004afa40( this ); }
 	unsigned char m_data[0xc];
 };
 
-// HYPOTHESIS: the member type of the list head at +0x1ac, whose destructor is 0x004bc256.
+// HYPOTHESIS: the member type of the list head at +0x1ac, whose constructor is 0x004230b9 and
+// whose destructor is 0x004bc256.
 class fn_004bc256_List
 {
 public:
+	fn_004bc256_List() { fn_004230b9( (int *)this ); }
 	~fn_004bc256_List() { fn_004bc256( this ); }
 	unsigned char m_data[0xc];
 };
@@ -57,7 +82,7 @@ struct fn_004b7f9e_Rect {
 class fn_0092f478_object
 {
 public:
-	void fn_004afec0( tPoint3 *point, int kind, tMatrix *matrix );
+	void fn_004afec0(tPoint3 *point, int kind, tMatrix *matrix );
 	fn_0092f478_object &fn_004b9d12( fn_0092f478_object *other );
 	int field_00;
 	int field_04;
@@ -76,6 +101,27 @@ public:
 	tPoint3 field_40[4];
 	tPoint3 field_70[4];
 	float field_a0[4];
+};
+
+// HYPOTHESIS: the object at tState_Tactical's field_0c. Its constructor is inlined in the state's
+// (0x004aae0f), which shows the seven members; the class may be larger.
+class fn_004b05f8_owner
+{
+public:
+	fn_004b05f8_owner()
+		: field_00( 30 ),
+		field_04( 10.0f ),
+		field_08( 10.0f ),
+		field_0c( 0.2f, 0.2f, 0.2f ),
+		field_18( 1.0f )
+	{
+	}
+	void fn_004b05f8( int *view, tPoint3 *point );
+	int field_00;
+	float field_04;
+	float field_08;
+	tPoint3 field_0c;
+	float field_18;
 };
 
 namespace tState_Namespace_Tactical
@@ -132,13 +178,7 @@ public:
 	// Slot 2 (0x004abadd) calls it on this with -1.
 	void fn_004baef4(float speed);
 
-	int field_0c;	// 0x1e
-	float field_10;
-	float field_14;
-	float field_18;
-	float field_1c;
-	float field_20;
-	float field_24;	// 1.0
+	fn_004b05f8_owner field_0c;
 	unsigned char field_28[0x1ac - 0x28];
 	// 3 dwords zeroed by 0x004230b9, released by 0x004bc256 (a list head).
 	fn_004bc256_List field_1ac;
@@ -161,7 +201,7 @@ public:
 	int field_278[4];
 	unsigned char field_288[8];
 	int field_290;	// -1
-	// Three matrices, identity at construction, the flag at +0x41 set to 1 on the first two.
+	// Three matrices, identity at construction, the flag at +0x41 set to 1 on all three.
 	tMatrix field_294;
 	tMatrix field_2d8;
 	tMatrix field_31c;

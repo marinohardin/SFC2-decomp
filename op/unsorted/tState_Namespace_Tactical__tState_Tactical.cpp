@@ -143,12 +143,12 @@ public:
 	void fn_004bc3e1( int *view );
 };
 
-// HYPOTHESIS: the object at tState_Tactical's field_0c.
-class fn_004b05f8_owner
-{
-public:
-	void fn_004b05f8( int *view, tPoint3 *point );
-};
+// fn_004b05f8_owner is declared in unsorted/tState_Tactical.h.
+
+
+
+
+
 
 extern fn_0092f478_object g_0092f478;
 extern tMatrix gMatrix_0092f5b8;
@@ -202,8 +202,65 @@ bool fn_00434584();
 extern "C" unsigned long __stdcall timeGetTime();
 extern "C" void __stdcall Sleep( unsigned long ms );
 
+extern unsigned char g_009186c0;
+extern unsigned char g_009186c1;
+extern unsigned char g_009186c2;
+extern unsigned char g_009186c3;
+extern unsigned char g_009186c4;
+extern unsigned char g_009186c5;
+extern unsigned char g_009186c6;
+extern unsigned char g_009186c7;
+extern int g_009186bc;
+
 namespace tState_Namespace_Tactical
 {
+
+// FUNCTION: STARFLEETOP 0x004aae0f
+tState_Tactical::tState_Tactical()
+	// MATCH-ONLY: 0x004afd4d is most likely field_360's own constructor; it is claimed as a free
+	// function, so it is called here, between the matrices and the first array.
+	: field_410( ( fn_004afd4d( field_360 ), (field_410.*fn_004afa40_Array::Constructor( fn_004afa1c ))( 40 ) ) ),
+	field_41c( (field_41c.*fn_004afa40_Array::Constructor( fn_004afa1c ))( 40 ) ),
+	field_428( (field_428.*fn_004afa40_Array::Constructor( fn_004afb43 ))( 40 ) ),
+	field_434( (field_434.*fn_004afa40_Array::Constructor( fn_004afb43 ))( 40 ) ),
+	field_440( (field_440.*fn_004afa40_Array::Constructor( fn_004afc63 ))( 40 ) ),
+	field_44c( (field_44c.*fn_004afa40_Array::Constructor( fn_004afbc4 ))( 40 ) ),
+	field_458( (field_458.*fn_004afa40_Array::Constructor( fn_004afb43 ))( 40 ) )
+{
+	field_240 = 0;
+	field_244 = 0;
+	field_248 = 0;
+	field_24c.mSet( 0.0f, 0.0f, 0.0f );
+	field_258 = 0;
+	field_274 = -1;
+	int *rect = field_25c;
+	rect[0] = 0;
+	rect[1] = 0;
+	rect[2] = 0;
+	rect[3] = 0;
+	field_290 = -1;
+	rect = field_278;
+	rect[0] = 0;
+	rect[1] = 0;
+	rect[2] = 0;
+	rect[3] = 0;
+	g_009186c6 = 0xff;
+	g_009186c5 = 0xff;
+	g_009186c4 = 0xff;
+	g_009186c7 = 0xff;
+	g_009186c2 = 0xff;
+	g_009186c1 = 0xff;
+	g_009186c0 = 0xff;
+	g_009186c3 = 0xff;
+	field_480 = 0;
+	g_009186bc = 1;
+	field_48e = 0;
+	for ( int i = 0; i < 4; i++ )
+		field_498[i] = -1;
+	field_490 = 0.0f;
+	field_494 = 0.0f;
+	field_4ac = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x004aaff9
 // FUNCTION: STARFLEETOP 0x004ab015
