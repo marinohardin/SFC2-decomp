@@ -1,5 +1,18 @@
 address	date	reason
+0x0040c3ba	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
 0x00427366	2026-11-24	Its unit defined nDataStore::tStreamable's destructor a second time, which no link accepts; the single definition stays at 0x006f8ed0.
 0x00504bff	2026-11-27	Its 11 bytes are the start of a 1,251-byte static initializer the analysis cut at its first call; a claim on them alone falls through into code that is not a function, so the claim is removed until the whole initializer is written.
+0x00568b2e	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
+0x006160a0	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
+0x00627fa0	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
+0x0062c130	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
+0x006340b0	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
+0x00634b50	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
+0x0063f5a0	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
+0x00661160	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
+0x00661220	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
+0x0066c9b0	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
 0x00676a30	2026-12-05	Its score fell from 14.97% to 14.96% because the target object no longer carries relocations over the original's trailing padding: three jump-table entries of the rebuilt function had been compared against padding and given partial credit for it. It was never exact.
 0x006e3000	2026-11-26	Its recorded score rested on the compiler's stock tree layout (a static nil node), which the original does not use; with the original's per-object nil node it scores 36.378%.
+0x006ff710	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
+0x00757310	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
