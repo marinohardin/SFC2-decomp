@@ -66,3 +66,19 @@ void twDisplayMgr::mDone()
 		ChangeDisplaySettings(NULL, 0);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006b91b0
+unsigned char twDisplayMgr::mSetDispMode(int width, int height, int bits)
+{
+	for (unsigned int i = 0; i < field_0x8; i++) {
+		DEVMODE *mode = &field_0xc[i];
+		if (mode->dmPelsWidth == width && mode->dmPelsHeight == height && mode->dmBitsPerPel == bits) {
+			if (ChangeDisplaySettings(mode, 0) == DISP_CHANGE_SUCCESSFUL) {
+				field_0x4 = 1;
+				return 1;
+			}
+			break;
+		}
+	}
+	return 0;
+}
