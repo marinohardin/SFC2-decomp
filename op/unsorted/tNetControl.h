@@ -122,6 +122,8 @@ public:
 	bool fn_0043268d();	// HYPOTHESIS: returns a flag (tested in al)
 	void fn_00432f5a();
 	void fn_00431917();
+	void fn_004319c0();	// 0x00534fc1 calls it with gNetControl in ecx and no arguments
+	void fn_00433d8a();	// 0x00534fc1 calls it with gNetControl in ecx and no arguments
 	c_0043257a_node *fn_0043257a();
 	// HYPOTHESIS: returns a vector of 0xc-byte entries, each named by a C string ("COM%d").
 	std::vector< c_004329af_entry > *fn_004329af();

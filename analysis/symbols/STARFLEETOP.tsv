@@ -1667,7 +1667,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00431808	function	fn_00431808	tNetControl	?fn_00431808@tNetControl@@QAEXH@Z	claim		none
 0x00431821	function	fn_00431821		?fn_00431821@tNetControl@@QAEXXZ	callers		none
 0x00431917	function	fn_00431917		?fn_00431917@tNetControl@@QAEXXZ	callers		none
-0x004319c0	function	fn_004319c0					none
+0x004319c0	function	fn_004319c0		?fn_004319c0@tNetControl@@QAEXXZ	add		none
 0x00431bf8	function	fn_00431bf8					none
 0x00431c42	function	fn_00431c42					none
 0x00431c79	function	fn_00431c79		?fn_00431c79@tNetControl@@QAEHXZ	callers		none
@@ -1737,7 +1737,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00433c46	function	fn_00433c46	tNetControl	?fn_00433c46@tNetControl@@QAEXXZ	claim		none
 0x00433c7e	function	fn_00433c7e	tNetControl	?fn_00433c7e@tNetControl@@QAEXHH@Z	claim		none
 0x00433ca0	function	fn_00433ca0					none
-0x00433d8a	function	fn_00433d8a					none
+0x00433d8a	function	fn_00433d8a		?fn_00433d8a@tNetControl@@QAEXXZ	add		none
 0x00433dde	function	fn_00433dde					none
 0x00433e51	function	fn_00433e51					none
 0x00433eb7	function	fn_00433eb7					none
@@ -8878,7 +8878,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00534f05	function	tSetupScript::scalar_deleting_destructor	tSetupScript	??_GtSetupScript@@UAEPAXI@Z	claim		rtti
 0x00534f21	function	tSetupScript::~tSetupScript	tSetupScript	??1tSetupScript@@UAE@XZ	claim		claim
 0x00534f60	function	fn_00534f60					none
-0x00534fc1	function	tNetMsg::~tNetMsg	tNetMsg				rtti
+0x00534fc1	function	tNetMsg::~tNetMsg	tNetMsg	?fn_00534fc1@tSetupScript@@QAEHPBD_NH@Z	claim		rtti
 0x005351c1	function	fn_005351c1					none
 0x005351f5	function	fn_005351f5					none
 0x005352b7	function	fn_005352b7					none
@@ -15742,11 +15742,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060dfab	function	fn_0060dfab					none
 0x0060e006	function	fn_0060e006					none
 0x0060e061	function	fn_0060e061		?fn_0060e061@@YAPAXHHPAX@Z	add		none
-0x0060e0cf	function	fn_0060e0cf					none
+0x0060e0cf	function	fn_0060e0cf		?fn_0060e0cf@@YAPBDF@Z	add		none
 0x0060e11e	function	fn_0060e11e		?fn_0060e11e@@YAPAVC_0060e11e@@XZ	callers		none
 0x0060e124	function	fn_0060e124					none
 0x0060e135	function	fn_0060e135		?fn_0060e135@@YAXXZ	add		none
-0x0060e173	function	fn_0060e173					none
+0x0060e173	function	fn_0060e173		?fn_0060e173@@YAPBDABVtString@@H@Z	add		none
 0x0060e219	function	fn_0060e219					none
 0x0060e2a9	function	fn_0060e2a9					none
 0x0060e2bf	function	fn_0060e2bf		?fn_0060e2bf@@YAXPAX@Z	add		none
