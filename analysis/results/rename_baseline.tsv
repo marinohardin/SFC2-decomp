@@ -264,3 +264,7 @@ address	base symbol	new symbol
 0x0047378b	?FUN_0047378b@@YGHH@Z	?FUN_0047378b@tState_Multiplayer@tState_Namespace_Multiplayer@@QAEHH@Z
 0x004aff50	?fn_004aff50@@YI_NPAXHABUtPoint3@@M@Z	?fn_004aff50@fn_0092f478_object@@QAE_NABUtPoint3@@M@Z
 0x00528a4d	?fn_00528a4d@@YIPAXPAXHJJJPBJD@Z	??0tObject_00528a11@@QAE@HHHABUtPoint3@@D@Z
+0x00432470	?fn_00432470@@YA_NXZ	?fn_00432470@tNetControl@@QAE_NXZ
+0x00513d1b	?fn_00513d1b@fn_00513d1b_Layout@@QAEXXZ	?fn_00513d1b@tObject_00513d0f@@QAEXXZ
+0x00528a11	?fn_00528a11@@YIPAXPAX@Z	??0tObject_00528a11@@QAE@XZ
+0x00528a23	?fn_00528a23@@YIPAXPAXHJJJJD@Z	??0tObject_00528a11@@QAE@HHHHD@Z
