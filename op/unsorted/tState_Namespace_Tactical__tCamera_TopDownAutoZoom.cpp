@@ -49,12 +49,13 @@ void tCamera_TopDownAutoZoom::vfunction3( int arg1 )
 	if( targetID != field_0c )
 	{
 		field_0c = targetID;
+		float last = field_24;
 		if( targetID >= 0 )
 			field_04 = 3;
 		else
 			field_04 = 2;
-		field_20 = field_24;
 		field_08 = g_00c7c150;
+		field_20 = last;
 	}
 
 	float remaining;
