@@ -195,8 +195,13 @@ class tAIHETOfficer : public tAIOfficer
 {
 public:
 	tAIHETOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x00517f6e
 	// HYPOTHESIS: whether the officer takes over; 0x0051e613 then skips the selector search.
 	bool fn_0051819f();
+	// The members are not declared yet, as tAICloakOfficer's: declaring them lowers tAICaptain's
+	// constructor's partial score (10.02% to 9.98%). As 0x00517f6e uses them: +0x14 and +0x18
+	// float, +0x1c bool (HYPOTHESIS: the officer takes over), +0x20 float; the object is 0x24
+	// bytes.
 };
 class tAICloakOfficer : public tAIOfficer
 {

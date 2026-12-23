@@ -300,6 +300,8 @@ class fn_004288d1_Object
 {
 public:
 	void fn_004288d1();
+	// HYPOTHESIS: takes two entity IDs and returns a kind; 0x00517f6e tests it for 0, 1, 2, 8, 9.
+	int fn_00428bda(int aID, int aTargetID);
 };
 
 // HYPOTHESIS: members are placed by the constructor's stores and the offsets the class's

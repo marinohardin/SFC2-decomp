@@ -2186,7 +2186,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043c108	function	fn_0043c108					none
 0x0043c4e2	function	fn_0043c4e2					none
 0x0043c50f	function	fn_0043c50f		?fn_0043c50f@tHelmOfficerSystem@@QAEMXZ	callers		none
-0x0043c547	function	fn_0043c547					none
+0x0043c547	function	fn_0043c547		?fn_0043c547@tHelmOfficerSystem@@QAEMXZ	add		none
 0x0043c56c	function	tNetMsg_kEnableShipModeChange::~tNetMsg_kEnableShipModeChange	tNetMsg_kEnableShipModeChange				rtti
 0x0043c5ca	function	fn_0043c5ca		?fn_0043c5ca@tHelmOfficerSystem@@QAEXXZ	callers		none
 0x0043c60e	function	tNetMsg_kEnableShipModeChange::~tNetMsg_kEnableShipModeChange	tNetMsg_kEnableShipModeChange				rtti
@@ -8101,7 +8101,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00517e85	function	fn_00517e85					none
 0x00517edc	function	fn_00517edc		?fn_00517edc@tAIHelmOfficer@@QAEXPAVtObject_00525081@@@Z	callers		none
 0x00517f43	function	tAIHETOfficer::tAIHETOfficer	tAIHETOfficer				rtti
-0x00517f6e	function	fn_00517f6e	tAIHETOfficer				vtable
+0x00517f6e	function	fn_00517f6e	tAIHETOfficer	?vfunction2@tAIHETOfficer@@UAEXPAHH@Z	claim		vtable
 0x0051819f	function	fn_0051819f	tAIHETOfficer	?fn_0051819f@tAIHETOfficer@@QAE_NXZ	claim		none
 0x005181db	function	tAIHitAndRunOfficer::tAIHitAndRunOfficer	tAIHitAndRunOfficer				rtti
 0x00518231	function	fn_00518231	tAIHitAndRunOfficer				vtable
