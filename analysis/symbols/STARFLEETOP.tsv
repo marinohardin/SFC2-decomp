@@ -14639,7 +14639,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ed106	function	fn_005ed106	tMetaClientMissionPanel				vtable
 0x005ed188	function	fn_005ed188	tMetaClientMissionPanel				vtable
 0x005ed1b7	function	fn_005ed1b7					none
-0x005ed21c	function	fn_005ed21c	tMetaClientMissionPanel				vtable
+0x005ed21c	function	fn_005ed21c	tMetaClientMissionPanel	?fn_slot18@tMetaClientMissionPanel@@UAEXXZ	claim		vtable
 0x005ed351	function	fn_005ed351	tMetaClientMissionPanel				vtable
 0x005ed3af	function	fn_005ed3af					none
 0x005ed469	function	fn_005ed469					none
@@ -14653,7 +14653,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ed50e	function	fn_005ed50e					none
 0x005ed6d1	function	fn_005ed6d1					none
 0x005ed715	function	fn_005ed715					none
-0x005ed7ac	function	fn_005ed7ac					none
+0x005ed7ac	function	fn_005ed7ac		?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ	add		none
 0x005ed7da	function	tMetaClientMissionPanelCreator::tMetaClientMissionPanelCreator	tMetaClientMissionPanelCreator	??0tMetaClientMissionPanelCreator@@QAE@XZ	claim		claim
 0x005ed847	function	tMetaClientMissionPanelCreator::scalar_deleting_destructor	tMetaClientMissionPanelCreator	??_GtMetaClientMissionPanelCreator@@UAEPAXI@Z	claim		rtti
 0x005ed863	function	tMetaClientMissionPanelCreator::~tMetaClientMissionPanelCreator	tMetaClientMissionPanelCreator	??1tMetaClientMissionPanelCreator@@UAE@XZ	claim		claim
