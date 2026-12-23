@@ -1,7 +1,14 @@
 //	Functions of the page at 0x00634000 with no unit evidence.
 
-#include "Tiger/tgfsys.h"
+#include "Tiger/tFSCookiePart.h"
 #include "unsorted/tQueue.h"
+
+// FUNCTION: STARFLEETOP 0x00634ea0
+tPath tgPath::mCookie( tPath &cookie )
+{
+	f_44 = cookie;
+	return f_44;
+}
 
 // HYPOTHESIS: the original's destructor is the template's, in unsorted/tQueue.h; the volume
 // list's is specialised here like the queues' destructors.
