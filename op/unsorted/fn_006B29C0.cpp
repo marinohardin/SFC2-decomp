@@ -44,3 +44,22 @@ unsigned char tGDISurfMgr::mInitBackBuffer( unsigned int kBitDepth, unsigned int
 	}
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x006b2ad0
+unsigned char tGDISurfMgr::mInitWindowed( unsigned int kBitDepth, unsigned int kBackWidth, unsigned int kBackHeight, void *pWnd, void * )
+{
+	mDone();
+
+	if ( !IsWindow( (HWND)pWnd ) )
+	{
+		field_0004 = 12;
+	}
+	else if ( mInitBackBuffer( kBitDepth, kBackWidth, kBackHeight ) )
+	{
+		field_0010 = (HWND)pWnd;
+		field_0004 = 0;
+		return 1;
+	}
+
+	return 0;
+}
