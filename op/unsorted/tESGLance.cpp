@@ -47,6 +47,14 @@ tESGLance::tESGLance(int param_1, fn_004e1e99_arg* param_2)
 	field_110 = 13;
 }
 
+// FUNCTION: STARFLEETOP 0x004ddea1
+unsigned tESGLance::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tESGLance::mStreamOutSystemSpecificData");
+
+	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
+
 // FUNCTION: STARFLEETOP 0x004ddee6
 void tESGLance::vfunction148()
 {
