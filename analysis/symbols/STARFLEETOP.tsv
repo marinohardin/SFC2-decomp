@@ -7922,7 +7922,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005102f8	function	fn_005102f8	tSndMgr_Miles	?vfunction34@tSndMgr_Miles@@UAEXJ@Z	claim		none
 0x00510334	function	fn_00510334	tSndMgr_Miles	?vfunction35@tSndMgr_Miles@@UAEXXZ	claim		none
 0x0051039b	function	fn_0051039b	tSndMgr_Miles	?vfunction36@tSndMgr_Miles@@UAEDXZ	claim		none
-0x00510470	function	fn_00510470					none
+0x00510470	function	fn_00510470		?fn_00510470@tSndMgr_Miles@@QAEXK@Z	add		none
 0x005105f4	function	fn_005105f4	tApp3dBase	?vfunction15@tApp3dBase@@UAE_NH@Z	claim		none
 0x005105f9	function	tBasicFileMirror::mIsOpen	tBasicFileMirror	?mIsOpen@tBasicFileMirror@@UAEEXZ	claim		claim
 0x0051061d	function	tBasicFileMirror::mClose	tBasicFileMirror	?mClose@tBasicFileMirror@@UAEEXZ	claim		claim
@@ -7936,7 +7936,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005106d5	function	tBasicFileMirror::mSeekEnd	tBasicFileMirror	?mSeekEnd@tBasicFileMirror@@UAEEJ@Z	claim		claim
 0x005106e4	function	tBasicFileMirror::scalar_deleting_destructor	tBasicFileMirror				rtti
 0x00510700	function	tBasicFile::~tBasicFile	tBasicFile				rtti
-0x0051070f	function	fn_0051070f	tSndMgr_Miles				vtable
+0x0051070f	function	fn_0051070f	tSndMgr_Miles	?vfunction30@tSndMgr_Miles@@UAEXXZ	claim		vtable
 0x00510917	function	fn_00510917					none
 0x00510955	function	fn_00510955		?_Buynode@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEPAU_Node@12@PAU312@0@Z	add		none
 0x005109d2	function	fn_005109d2		?fn_005109d2@fn_005109d2_Value@@QBE_NPBU1@@Z	claim		none

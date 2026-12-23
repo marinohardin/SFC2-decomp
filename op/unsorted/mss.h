@@ -36,6 +36,8 @@ __declspec( dllimport ) void		__stdcall AIL_set_sample_pan( HSAMPLE S, long pan 
 __declspec( dllimport ) void		__stdcall AIL_end_sample( HSAMPLE S );
 __declspec( dllimport ) long		__stdcall AIL_sample_buffer_ready( HSAMPLE S );
 __declspec( dllimport ) void		__stdcall AIL_load_sample_buffer( HSAMPLE S, unsigned long buff_num, void *buffer, unsigned long len );
+__declspec( dllimport ) unsigned long	__stdcall AIL_sample_status( HSAMPLE S );
+__declspec( dllimport ) void		__stdcall AIL_serve( void );
 }
 
 #define DIG_F_STEREO_16		3

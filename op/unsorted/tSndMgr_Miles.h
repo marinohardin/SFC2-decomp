@@ -102,7 +102,7 @@ struct fn_0050eea7_sample
 	// HYPOTHESIS: the sound id and the table entry vfunction29 plays.
 	long field_8;
 	long field_c;
-	char field_10;
+	volatile char field_10;	// vfunction30 rereads it after its store
 	char pad_11[3];
 	// HYPOTHESIS: three Miles locked buffers, freed with AIL_mem_free_lock.
 	void *field_14;

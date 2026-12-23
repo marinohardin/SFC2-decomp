@@ -1303,3 +1303,94 @@ char tSndMgr_Miles::vfunction36()
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0051070f
+void tSndMgr_Miles::vfunction30()
+{
+	field_4231 = 1;
+	while ( !field_4230 )
+	{
+		char idle = 1;
+		if ( !field_2414 )
+			break;
+		unsigned long i;
+		for ( i = 1; i < field_4234; i++ )
+		{
+			if ( field_10[i].field_56 )
+			{
+				idle = 0;
+				vfunction37( i );
+				AIL_end_sample( field_10[i].field_0 );
+				field_10[i].field_8 = field_f90[i].field_8;
+				field_10[i].field_c = field_f90[i].field_c;
+				field_10[i].field_18 = field_f90[i].field_18;
+				field_10[i].field_2c = field_f90[i].field_2c;
+				field_10[i].field_1c = field_f90[i].field_1c;
+				field_10[i].field_68 = field_f90[i].field_68;
+				field_10[i].field_64 = field_f90[i].field_64;
+				field_10[i].field_6c = field_f90[i].field_6c;
+				field_10[i].field_70 = field_f90[i].field_70;
+				field_10[i].field_74 = field_f90[i].field_74;
+				field_10[i].field_56 = 0;
+				field_10[i].field_55 = 1;
+			}
+			if ( field_10[i].field_55 )
+			{
+				idle = 0;
+				fn_00510470( i );
+			}
+		}
+		for ( i = 0; i < field_4234; i++ )
+		{
+			if ( field_10[i].field_55 )
+			{
+				idle = 0;
+				fn_00510470( i );
+			}
+			if ( field_10[i].field_3c && !fn_0050ffb1( i ) )
+			{
+				field_10[i].field_3c = 0;
+				if ( field_10[i].field_48 )
+				{
+					field_10[i].field_48->mClose();
+					field_10[i].field_48->mDispose();
+					field_10[i].field_48 = 0;
+				}
+				if ( field_10[i].field_4c )
+				{
+					field_10[i].field_4c->mClose();
+					field_10[i].field_4c->mDispose();
+					field_10[i].field_4c = 0;
+				}
+				if ( field_10[i].field_50 )
+				{
+					field_10[i].field_50->mDispose();
+					field_10[i].field_50 = 0;
+				}
+				field_10[i].field_40 = 0;
+			}
+			if ( field_10[i].field_10 )
+			{
+				// HYPOTHESIS: 4 and 16 are the Miles states of a sample that still plays.
+				unsigned long status = AIL_sample_status( field_10[i].field_0 );
+				field_10[i].field_10 = status == 4 || status == 16;
+				if ( !field_10[i].field_10 && field_10[i].field_78 )
+				{
+					field_2450.field_8 = 0;
+					field_2450.field_c = 0;
+				}
+			}
+		}
+		double now = g_00c7c120.field_28;
+		if ( now - field_8 >= 50000.0 )
+		{
+			field_8 = now;
+			AIL_serve();
+			vfunction35();
+			vfunction36();
+		}
+		if ( idle )
+			Sleep( 20 );
+	}
+	field_4231 = 0;
+}
