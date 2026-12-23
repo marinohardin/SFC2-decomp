@@ -68,3 +68,63 @@ void tEdge::mNewLeft()
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006ada90
+void tEdge::mNewLeftRGB()
+{
+	long *start = g_00c7c564;
+	long *end = (start < g_00c7c55c) ? start + 9 : g_00c7c554;
+	g_00c7c564 = end;
+
+	field_0000 = ((end[1] + 0x7ffff) >> 19) - ((start[1] + 0x7ffff) >> 19);
+	if (field_0000 > 0)
+	{
+		// HYPOTHESIS: unions, as in mNewLeft.
+		union {
+			double d;
+			long l;
+		} ldxdy, ldwdy, ldrdy, ldgdy, ldbdy;
+
+		double dy = 1.0 / (end[1] - start[1]);
+		ldxdy.d = (end[0] - start[0]) * dy + g_007b96e8;
+		ldwdy.d = (end[2] - start[2]) * dy + g_007b96e8;
+		ldrdy.d = (end[8] - start[8]) * dy + g_007b96e8;
+		ldgdy.d = (end[7] - start[7]) * dy + g_007b96e8;
+		ldbdy.d = (end[6] - start[6]) * dy + g_007b96e8;
+		field_0004 = ldxdy.l;
+		field_0008 = ldwdy.l;
+		field_0014 = ldrdy.l;
+		field_0018 = ldgdy.l;
+		field_001c = ldbdy.l;
+
+		// from the vertex down to the first whole line
+		long preStep = ((start[1] + 0x7ffff) & 0xfff80000) - start[1];
+		if (preStep)
+		{
+			union {
+				double d;
+				long l;
+			} ddxdy, ddwdy, ddrdy, ddgdy, ddbdy;
+
+			double step = preStep;
+			ddxdy.d = ldxdy.l * step * (1.0 / 524288.0) + g_007b96e0;
+			field_0020 = start[0] + ddxdy.l;
+			ddwdy.d = ldwdy.l * step * (1.0 / 524288.0) + g_007b96e0;
+			field_0038 = start[2] + ddwdy.l;
+			ddrdy.d = ldrdy.l * step * (1.0 / 524288.0) + g_007b96e0;
+			field_002c = start[8] + ddrdy.l;
+			ddgdy.d = ldgdy.l * step * (1.0 / 524288.0) + g_007b96e0;
+			field_0030 = start[7] + ddgdy.l;
+			ddbdy.d = ldbdy.l * step * (1.0 / 524288.0) + g_007b96e0;
+			field_0034 = start[6] + ddbdy.l;
+		}
+		else
+		{
+			field_0020 = start[0];
+			field_0038 = start[2];
+			field_002c = start[8];
+			field_0030 = start[7];
+			field_0034 = start[6];
+		}
+	}
+}

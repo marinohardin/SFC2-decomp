@@ -18853,7 +18853,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006ad410	function	GetDXVersion		?GetDXVersion@@YAXPAK0@Z	claim		claim
 0x006ad7d0	function	tEdge::mNewRight	tEdge	?mNewRight@tEdge@@QAEXXZ	add		sdk
 0x006ad890	function	tEdge::mNewLeft	tEdge	?mNewLeft@tEdge@@QAEXXZ	claim		sdk
-0x006ada90	function	tEdge::mNewLeftRGB	tEdge	?mNewLeftRGB@tEdge@@QAEXXZ	add		sdk
+0x006ada90	function	tEdge::mNewLeftRGB	tEdge	?mNewLeftRGB@tEdge@@QAEXXZ	claim		sdk
 0x006adc90	function	tEdge::mStepLeft	tEdge	?mStepLeft@tEdge@@QAEEXZ	add		sdk
 0x006add10	function	tEdge::mStepRight	tEdge	?mStepRight@tEdge@@QAEEXZ	add		sdk
 0x006add60	function	tEdge::mStepLeftRGB	tEdge	?mStepLeftRGB@tEdge@@QAEEXZ	add		sdk
