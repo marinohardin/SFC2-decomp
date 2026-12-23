@@ -18988,11 +18988,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b8c30	function	tView3DExt::mClipLine	tView3DExt	?mClipLine@tView3DExt@@IAEEI@Z	add		sdk
 0x006b9000	function	twDisplayMgr::twDisplayMgr	twDisplayMgr				rtti
 0x006b9020	function	twDisplayMgr::scalar_deleting_destructor	twDisplayMgr				sdk
-0x006b9040	function	twDisplayMgr::~twDisplayMgr	twDisplayMgr				sdk
-0x006b90b0	function	twDisplayMgr::mInit	twDisplayMgr				sdk
-0x006b9170	function	twDisplayMgr::mDone	twDisplayMgr				sdk
-0x006b91b0	function	twDisplayMgr::mSetDispMode	twDisplayMgr				sdk
-0x006b9210	function	twDisplayMgr::mEnumDispModes	twDisplayMgr				sdk
+0x006b9040	function	twDisplayMgr::~twDisplayMgr	twDisplayMgr	??1twDisplayMgr@@UAE@XZ	add		sdk
+0x006b90b0	function	twDisplayMgr::mInit	twDisplayMgr	?mInit@twDisplayMgr@@UAEEXZ	add		sdk
+0x006b9170	function	twDisplayMgr::mDone	twDisplayMgr	?mDone@twDisplayMgr@@UAEXXZ	add		sdk
+0x006b91b0	function	twDisplayMgr::mSetDispMode	twDisplayMgr	?mSetDispMode@twDisplayMgr@@UAEEHHH@Z	add		sdk
+0x006b9210	function	twDisplayMgr::mEnumDispModes	twDisplayMgr	?mEnumDispModes@twDisplayMgr@@UAEEP6AEHHHPAX@Z0@Z	add		sdk
 0x006b9270	function	tOSDisplayMgr::scalar_deleting_destructor	tOSDisplayMgr				sdk
 0x006b9290	function	D3DErrorCodeToString		?fn_006b9290@@YAPBDJ@Z	callers		sdk
 0x006b9722	function	fn_006b9722					none
