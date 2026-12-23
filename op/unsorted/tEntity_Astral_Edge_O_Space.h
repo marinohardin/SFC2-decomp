@@ -37,5 +37,8 @@ public:
 // The two corners' entities, which slot 3 stores and the constructor clears.
 extern tEntity_Astral_Edge_O_Space *g_008e090c;
 extern tEntity_Astral_Edge_O_Space *g_008e0910;
+// The two corners' positions, which slot 3 stores and slot 66 measures from.
+extern tPoint3 g_008e08a8;
+extern tPoint3 g_008e08b8;
 
 #endif	// tEntity_Astral_Edge_O_Space_h

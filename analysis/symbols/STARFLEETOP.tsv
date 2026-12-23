@@ -685,7 +685,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00411a3e	function	fn_00411a3e	tEntity_Astral_Edge_O_Space	?vfunction68@tEntity_Astral_Edge_O_Space@@UAEXD@Z	claim		none
 0x00411a4b	function	tEntity_Astral_Edge_O_Space::scalar_deleting_destructor	tEntity_Astral_Edge_O_Space				rtti
 0x00411a67	function	tEntity_Astral::~tEntity_Astral	tEntity_Astral				rtti
-0x00411a72	function	fn_00411a72	tEntity_Astral_Edge_O_Space				vtable
+0x00411a72	function	fn_00411a72	tEntity_Astral_Edge_O_Space	?vfunction67@tEntity_Astral_Edge_O_Space@@UAEXPAVtEntity_Astral@@@Z	claim		vtable
 0x00411bda	function	fn_00411bda	tEntity_Astral_Edge_O_Space				vtable
 0x00411cf3	function	fn_00411cf3					none
 0x00411f4f	function	tEntity_Corpses::tEntity_Corpses	tEntity_Corpses	??0tEntity_Corpses@@QAE@XZ	claim		claim
