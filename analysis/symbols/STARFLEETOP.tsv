@@ -16145,7 +16145,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00620d10	function	tQueueList<tPath>::first	tQueueList<tPath>	?first@?$tQueueList@VtPath@@@@QAE?AVtPath@@XZ	mangled		mangled
 0x00620d80	function	tPathIterParent::mNext	tPathIterParent	?mNext@tPathIterParent@@QAE?AVtPath@@V2@@Z	mangled		mangled
 0x00620dd0	function	tQueueList<tPath>::next	tQueueList<tPath>	?next@?$tQueueList@VtPath@@@@QAE?AVtPath@@AAV2@@Z	mangled		mangled
-0x00620ee0	function	twVolume::~twVolume	twVolume				mangled
+0x00620ee0	function	twVolume::~twVolume	twVolume	??1twVolume@@QAE@XZ	add		mangled
 0x00620f40	function	twDir::~twDir	twDir	??1twDir@@QAE@XZ	mangled		mangled
 0x00620fa0	function	tgFileSystemPart::Search_tgFileSystemPart	tgFileSystemPart	?Search_tgFileSystemPart@tgFileSystemPart@@SAPAV1@XZ	mangled		mangled
 0x00621020	function	twVolume::twVolume	twVolume	??0twVolume@@QAE@XZ	mangled		mangled
