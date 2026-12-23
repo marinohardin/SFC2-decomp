@@ -14,6 +14,8 @@ extern D3DEnum_DriverInfo *g_pCurrentDriver;    // 0x00c7c62c
 extern LPDIRECTDRAW2 g_pDD;    // 0x00c7c618
 EXTERN_C const GUID IID_IDirectDraw4;    // the toolchain's ddraw.h predates it
 EXTERN_C const GUID IID_IDirect3D3;    // likewise d3d.h
+EXTERN_C const GUID IID_IDirect3DRefDevice;    // likewise
+extern int g_bDevicesEnumerated;    // 0x00c7c620
 
 HRESULT WINAPI Enum3DDevicesCallback(GUID *guid, char *description, char *name, _D3DDeviceDesc *halDesc, _D3DDeviceDesc *helDesc, void *context);    // 0x006b7b80
 
@@ -520,4 +522,93 @@ BOOL WINAPI DirectDrawEnumCallbackEx(GUID *guid, char *description, char *name, 
 	pD3D->Release();
 	g_pDD->Release();
 	return 1;
+}
+
+// Makes a device current. Flags 4, 8, 0x10 and 0x20 ask for the RGB emulation, the reference
+// rasterizer, the first driver's hardware or another driver's; without them the search tries
+// hardware before software and windowed before full screen, where 1 skips hardware and 2 windowed.
+// HYPOTHESIS: 0x81000001, 0x81000002, 0x81000003 and 0x81000005 are error codes of this module;
+// 0x80000 is the driver's "can render windowed" capability.
+// FUNCTION: STARFLEETOP 0x006b7f20
+HRESULT D3DEnum_SelectDefaultDriver(DWORD flags)
+{
+	RefreshListForDesktopCompatibility();
+
+	D3DEnum_DriverInfo *driver;
+	char *device;
+
+	if (flags & 0x3c)
+	{
+		for (driver = g_pFirstDriver; driver != 0; driver = driver->field_0x368)
+		{
+			for (device = driver->field_0x364; device != 0; device = *(char **)(device + 0x14c))
+			{
+				BOOL found = FALSE;
+
+				if (**(GUID **)(device + 0x10) == IID_IDirect3DRGBDevice)
+				{
+					if (flags & 4)
+						found = TRUE;
+				}
+				else if (**(GUID **)(device + 0x10) == IID_IDirect3DRefDevice)
+				{
+					if (flags & 8)
+						found = TRUE;
+				}
+				else
+				{
+					if ((flags & 0x10) && driver == g_pFirstDriver)
+						found = TRUE;
+					if ((flags & 0x20) && driver != g_pFirstDriver)
+						found = TRUE;
+				}
+
+				if (found)
+				{
+					g_pCurrentDriver = driver;
+					driver->field_0x360 = device;
+					return 0;
+				}
+			}
+		}
+		return 0x81000005;
+	}
+
+	for (WORD i = 0; i < 4; i++)
+	{
+		WORD wanted = ~i;
+		BOOL hardware = wanted & 1;
+		BOOL windowed = (wanted >> 1) & 1;
+
+		if (hardware == 1 && (flags & 1))
+			continue;
+		if (windowed == 1 && (flags & 2))
+			continue;
+
+		for (driver = g_pFirstDriver; driver != 0; driver = driver->field_0x368)
+		{
+			if (windowed && !(driver->field_0x064[2] & 0x80000))
+				continue;
+
+			for (device = driver->field_0x364; device != 0; device = *(char **)(device + 0x14c))
+			{
+				if (hardware != *(BOOL *)(device + 0x138))
+					continue;
+
+				if (windowed && !*(BOOL *)(device + 0x13c))
+					continue;
+
+				*(BOOL *)(device + 0x140) = windowed;
+				g_pCurrentDriver = driver;
+				driver->field_0x360 = device;
+				return 0;
+			}
+		}
+	}
+
+	if (g_bDevicesEnumerated == 0)
+		return 0x81000001;
+	if (g_bRefRastEnumerated == 0)
+		return 0x81000002;
+	return 0x81000003;
 }
