@@ -1,7 +1,66 @@
 #include "unsorted/tWeaponMgr__tWeaponCreator.h"
 #include "unsorted/tDroneRack.h"
+#include "unsorted/tNetMsg_kCreateSeeker.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "Tiger/tcrandsequence.h"
 
 extern long g_0083bb28;
+extern int g_0085600c[];
+extern tEntityMgr g_008e1060;
+
+// HYPOTHESIS: a flag under which each shot is reported through 0x004d8916.
+extern bool g_0092eabd;
+void fn_004d8916(int param_1, int param_2, float param_3, int param_4, int param_5);
+
+// HYPOTHESIS: launches the loaded drones: one, or with field_478 set one from every rack that has
+// finished reloading. Each create message is delayed by the angle passed in and a random roll. The
+// symbol table lists it under the message's destructor, but it only has a local of that type.
+// FUNCTION: STARFLEETOP 0x004db420
+void tDroneRack::fn_004db420(float param_1)
+{
+	tNetMsg_kCreateSeeker msg;
+	msg.field_04 = fTarget;
+	msg.field_0d = field_c4;
+	msg.field_0c = fWeaponType;
+	if (fn_004db1d8())
+	{
+		msg.field_0e = field_470;
+		msg.field_10 = g_0085600c[field_470];
+		if (g_0092eabd)
+		{
+			tEntity *ship = (tEntity *)vfunction33();
+			int shipID = -1;
+			if (ship)
+				shipID = ship->fID;
+			// MATCH-ONLY: the cast; 0x004d8916 is claimed with its text parameter as an int.
+			fn_004d8916(shipID, fTarget, 0.0f, msg.field_10, (int)"Drone Launcher");
+		}
+		msg.field_12 = field_471;
+		float travel = param_1 * 4.444f;
+		// HYPOTHESIS: the object at 0x0090be9c is a tCRandomSequence, as in 0x004da4b6.
+		int32u roll =((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(6) + 1;
+		double delay = roll * 50 + travel;
+		int launched = 0;
+		for (int i = 0; i < field_474; i++)
+		{
+			if (field_478 == 0 && launched)
+				break;
+			if (field_484[i] <= 0.0f)
+			{
+				launched++;
+				field_484[i] = field_4b4;
+				msg.field_08 = g_008e1060.mGetNextPlayerID();
+				gNetControl.mQueueMsg(&msg, 0xb, vfunction37(), delay);
+				roll = ((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(6) + 1;
+				delay = roll * 50 + travel;
+			}
+		}
+		field_47c -= launched;
+		vfunction103();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x004db65f
 void tDroneRack::vfunction100()
