@@ -2,9 +2,10 @@
 #include "Tiger/tFSSession.h"
 #include "Tiger/tCountMap.h"
 
-// MATCH-ONLY: makes VC6 emit mRemove (STARFLEETOP 0x00621680), claimed on its definition in
-// Tiger/tCountMap.h, in this unit; its caller is tFSSession::~tFSSession in Tiger/tgfsys.cpp.
+// MATCH-ONLY: makes VC6 emit mRemove (STARFLEETOP 0x00621680, 0x00621820), claimed on its definition
+// in Tiger/tCountMap.h, in this unit; its caller is tFSSession::~tFSSession in Tiger/tgfsys.cpp.
 template class tCookieManager<tVolume,twVolume>;
+template class tCookieManager<tDir,twDir>;
 
 // FUNCTION: STARFLEETOP 0x00622500
 tgVolume::tgVolume(): f_34( 0 )

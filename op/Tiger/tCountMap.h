@@ -362,10 +362,11 @@ public:
 	tValueCountMap<tCookieType,tObjectType,std::less<tCookieType> >	fValues;	// +0x04
 };
 
-// The exe holds the tVolume instance out of line; unsorted/twPath.cpp instantiates it.
+// The exe holds the tVolume and tDir instances out of line; unsorted/twPath.cpp instantiates them.
 // HYPOTHESIS: the iterator is declared first and the search assigned to it, as the original frame
 // has a slot for the returned iterator that initializing from the search does not give.
 // FUNCTION: STARFLEETOP 0x00621680
+// FUNCTION: STARFLEETOP 0x00621820
 template <class tCookieType, class tObjectType>
 inline void tCookieManager<tCookieType,tObjectType>::mRemove( tCookieType &cookie )
 {
