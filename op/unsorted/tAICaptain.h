@@ -185,13 +185,14 @@ class tAITBombOfficer : public tAITransportOfficer, public tExtraEnergyRequest
 {
 public:
 	tAITBombOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x0051b230
 	// HYPOTHESIS: slot 5 keeps the formation, as the base slot's argument (0x0051b226).
 	virtual void vfunction5(tObject_00525081 *param_1);
 	virtual void vfunction2(); // 0x0051b5cc: overrides tEnergyRequest's slot 2.
 	// HYPOTHESIS: the members' meanings; 0x0051b5cc reads a float, the target's ID and a point.
-	char field_0x2c[0x4];                   // +0x2c
+	float field_0x2c;                       // +0x2c
 	float field_0x30;                       // +0x30
-	char field_0x34[0x4];                   // +0x34
+	float field_0x34;                       // +0x34 HYPOTHESIS: the number of bombs to send
 	int field_0x38;                         // +0x38
 	tPoint3 field_0x3c;                     // +0x3c
 	tObject_00525081 *field_0x48;           // +0x48

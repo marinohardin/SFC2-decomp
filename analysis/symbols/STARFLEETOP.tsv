@@ -8171,7 +8171,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051b152	function	fn_0051b152	tAIShuttleOfficer	?vfunction3@tAIShuttleOfficer@@UAE_NXZ	claim		none
 0x0051b1b8	function	tAITBombOfficer::tAITBombOfficer	tAITBombOfficer				rtti
 0x0051b226	function	fn_0051b226	tAITBombOfficer	?vfunction5@tAITBombOfficer@@UAEXPAVtObject_00525081@@@Z	claim		none
-0x0051b230	function	fn_0051b230	tAITBombOfficer				vtable
+0x0051b230	function	fn_0051b230	tAITBombOfficer	?vfunction2@tAITBombOfficer@@UAEXPAHH@Z	claim		vtable
 0x0051b5ba	function	fn_0051b5ba	tAITractorOfficer	?fn_005240fa@tAITractorOfficer@@UAE_NM@Z	claim		none
 0x0051b5cc	function	fn_0051b5cc	tAITBombOfficer	?vfunction2@tAITBombOfficer@@UAEXXZ	claim		vtable
 0x0051b6a2	function	tAITractorOfficer::tAITractorOfficer	tAITractorOfficer				rtti

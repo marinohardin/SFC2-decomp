@@ -26,7 +26,7 @@ public:
 	int fn_00525338();
 	void fn_005252b0(int aID, tPoint3 *aPoint);
 	// HYPOTHESIS: 0x0051e613 passes its ship's ID and 1 at the end of its update.
-	void fn_005253e8(int aID, int param_2);
+	bool fn_005253e8(int aID, int param_2); // 0x0051b230 tests the byte it returns.
 };
 
 // HYPOTHESIS: derives from tPriorityPowerRequest alone (RTTI), unlike the other AI officers;
