@@ -2651,7 +2651,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00448f70	function	fn_00448f70	tShipSystemsExt				vtable
 0x00449080	function	fn_00449080	tShipSystemsExt				vtable
 0x0044957a	function	tBarracksSystem::tBarracksSystem	tBarracksSystem				rtti
-0x004495fb	function	tSecuritySystem::tSecuritySystem	tSecuritySystem				rtti
+0x004495fb	function	tSecuritySystem::tSecuritySystem	tSecuritySystem	??0tSecuritySystem@@QAE@PAVfn_owner_type@@HPBHH@Z	claim		rtti
 0x0044967c	function	tLabSystem::tLabSystem	tLabSystem	??0tLabSystem@@QAE@HHPAHH@Z	claim		claim
 0x00449714	function	tProbeSystem::tProbeSystem	tProbeSystem	??0tProbeSystem@@QAE@HHPAUfn_004364b6_param3@@H@Z	claim		claim
 0x004497fa	function	tProbeSystem::scalar_deleting_destructor	tProbeSystem	??_GtProbeSystem@@UAEPAXI@Z	claim		rtti
