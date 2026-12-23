@@ -7,7 +7,7 @@
 #include <stdio.h>
 
 int fn_00454339(unsigned int);
-float fn_0069b0e0();
+float frand();
 int __fastcall fn_004b94dc(void *self);
 
 // HYPOTHESIS: a factor picked by the ship's value at +0x944 (tShieldGroup reads the same
@@ -90,7 +90,7 @@ int* tShipSystemsExt::vfunction157( int param_1 )
     static tPoint3 point;
     char name[16];
     char letter = fn_00454339(param_1) + '@';
-    sprintf(name, "%c%d", letter, (int)(fn_0069b0e0() * 3.0f + 1.0f));
+    sprintf(name, "%c%d", letter, (int)(frand() * 3.0f + 1.0f));
     tObject_00413a8d_arg* model = (tObject_00413a8d_arg*)fn_004b94dc((void*)m6ac);
     if (model != 0)
         model->vfunction10(&point, name);

@@ -3,13 +3,71 @@
 
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tMultiplePanel.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/fn_0040ce21_type.h"
+
+// HYPOTHESIS: points at "A6_PLASMAX", the panel's name.
+extern const char *g_0084d1b8;
 
 // vtable 0x007a0414: slots 4 0x00495256, 6, 7 0x00495181 and 8 0x0049521a overridden.
 class tMultiPlasmaXPanel : public tMultiplePanel
 {
 public:
+	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
+	virtual void vfunction8();							// slot 7
 };
+
+// FUNCTION: STARFLEETOP 0x00495181
+void tMultiPlasmaXPanel::vfunction8()
+{
+	int mode = 0;
+	field_08 = g_0084d1b8;
+	tBaseWeapon *pWeapon = vfunction9( 0 );
+	if ( pWeapon != 0 )
+		mode = pWeapon->vfunction64() ? 2 : 1;
+	while ( ( pWeapon = vfunction9( (int)pWeapon ) ) != 0 && mode > 0 )
+	{
+		int other = pWeapon->vfunction64() ? 2 : 1;
+		if ( mode != other )
+			mode = 0;
+	}
+	fn_004d3564( "A6_PLASMAX", "PlasmaXRadio", mode );
+	static fn_0040ce21_type marker( "A6 multi plasmaX" );
+}
+
+long fn_004d3551( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x00495256
+void tMultiPlasmaXPanel::vfunction5( int *p )
+{
+	if( *p != 0x100b3 )
+		return;
+	switch( fn_004d3551( (long)"A6_PLASMAX", (long)"PlasmaXRadio" ) - 1 )
+	{
+	case 0:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction63();
+		}
+		static fn_0040ce21_type marker( "A6 multi plasmaX offline" );
+		break;
+	}
+	case 1:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction62();
+			vfunction2( 1 );
+		}
+		static fn_0040ce21_type marker( "A6 multi plasmaX online" );
+		break;
+	}
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00495324
 void tMultiPlasmaXPanel::vfunction7()

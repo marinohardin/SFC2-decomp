@@ -2469,7 +2469,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00444647	function	fn_00444647	tShipSystemsFighter	?vfunction166@tShipSystemsFighter@@UAEXH@Z	claim		none
 0x00444654	function	fn_00444654	tShipSystemsFighter	?vfunction22@tShipSystemsFighter@@UAEMM@Z	claim		none
 0x00444723	function	fn_00444723	tShipSystemsFighter	?vfunction23@tShipSystemsFighter@@UAEMM@Z	claim		none
-0x004447ce	function	tNetMsg_kAdjustSpeed::~tNetMsg_kAdjustSpeed	tNetMsg_kAdjustSpeed	?fn_004447ce@tShipSystemsFighter@@QAEMMM@Z	callers		rtti
+0x004447ce	function	tNetMsg_kAdjustSpeed::~tNetMsg_kAdjustSpeed	tNetMsg_kAdjustSpeed	?fn_004447ce@tShipSystemsFighter@@QAEMMM@Z	claim		rtti
 0x00444902	function	fn_00444902	tShipSystemsFighter	?vfunction20@tShipSystemsFighter@@UAEXH@Z	claim		none
 0x00444926	function	fn_00444926	tShipSystemsFighter	?vfunction50@tShipSystemsFighter@@UAEXXZ	claim		none
 0x004449dc	function	fn_004449dc	tShipSystemsFighter				vtable
@@ -4410,8 +4410,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004906f8	function	tMissilePanel::tMissilePanel	tMissilePanel				rtti
 0x0049086e	function	fn_0049086e	tMissilePanel	?vfunction7@tMissilePanel@@UAEXXZ	claim		none
 0x004908a3	function	fn_004908a3	tMissilePanel				vtable
-0x00490900	function	tPhaserPanel::tPhaserPanel	tPhaserPanel				rtti
-0x0049099e	function	fn_0049099e	tPhaserPanel				vtable
+0x00490900	function	tPhaserPanel::tPhaserPanel	tPhaserPanel	??0tPhaserPanel@@QAE@PAVtBaseWeapon@@@Z	claim		rtti
+0x0049099e	function	fn_0049099e	tPhaserPanel	?vfunction5@tPhaserPanel@@UAEXPAH@Z	claim		vtable
 0x00490a40	function	tPhaserXPanel::tPhaserXPanel	tPhaserXPanel				rtti
 0x00490ac5	function	fn_00490ac5	tPhaserXPanel				vtable
 0x00490b3d	function	tHeavyPhotonPanel::tHeavyPhotonPanel	tHeavyPhotonPanel				rtti
@@ -4437,7 +4437,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004916bc	function	tPlasmaPanel::tPlasmaPanel	tPlasmaPanel				rtti
 0x00491726	function	fn_00491726	tPlasmaPanel				vtable
 0x00491770	function	fn_00491770	tPlasmaPanel	?vfunction7@tPlasmaPanel@@UAEXXZ	claim		none
-0x004917a9	function	fn_004917a9					none
+0x004917a9	function	fn_004917a9		?fn_004917a9@tPlasmaPanel@@QAEXXZ	claim		none
 0x0049189e	function	fn_0049189e	tPlasmaPanel				vtable
 0x00491b76	function	tSensorPanel::tSensorPanel	tSensorPanel				rtti
 0x00491be7	function	fn_00491be7	tSensorPanel	?fn_00491be7@tSensorPanel@@UAEXXZ	claim		none
@@ -4484,7 +4484,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00494175	function	fn_00494175	tMultiFusionPanel				vtable
 0x004941a7	function	fn_004941a7	tMultiFusionPanel	?vfunction7@tMultiFusionPanel@@UAEXXZ	claim		none
 0x004941d7	function	fn_004941d7	tMultiFusionPanel				vtable
-0x0049437e	function	fn_0049437e	tMultiHellborePanel				vtable
+0x0049437e	function	fn_0049437e	tMultiHellborePanel	?vfunction8@tMultiHellborePanel@@UAEXXZ	claim		vtable
 0x00494443	function	fn_00494443	tMultiHellborePanel				vtable
 0x00494475	function	fn_00494475	tMultiHellborePanel	?vfunction7@tMultiHellborePanel@@UAEXXZ	claim		none
 0x004944a5	function	fn_004944a5	tMultiHellborePanel				vtable
@@ -4510,9 +4510,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00495053	function	fn_00495053	tMultiPhaserBPanel				vtable
 0x0049508f	function	fn_0049508f	tMultiPhaserBPanel				vtable
 0x0049515d	function	fn_0049515d	tMultiPhaserBPanel	?vfunction7@tMultiPhaserBPanel@@UAEXXZ	claim		none
-0x00495181	function	fn_00495181	tMultiPlasmaXPanel				vtable
+0x00495181	function	fn_00495181	tMultiPlasmaXPanel	?vfunction8@tMultiPlasmaXPanel@@UAEXXZ	claim		vtable
 0x0049521a	function	fn_0049521a	tMultiPlasmaXPanel				vtable
-0x00495256	function	fn_00495256	tMultiPlasmaXPanel				vtable
+0x00495256	function	fn_00495256	tMultiPlasmaXPanel	?vfunction5@tMultiPlasmaXPanel@@UAEXPAH@Z	claim		vtable
 0x00495324	function	fn_00495324	tMultiPlasmaXPanel	?vfunction7@tMultiPlasmaXPanel@@UAEXXZ	claim		none
 0x00495348	function	fn_00495348	tMultiMaulerPanel	?vfunction8@tMultiMaulerPanel@@UAEXXZ	claim		none
 0x004953b6	function	fn_004953b6	tMultiMaulerPanel	?vfunction5@tMultiMaulerPanel@@UAEXPAH@Z	claim		none
