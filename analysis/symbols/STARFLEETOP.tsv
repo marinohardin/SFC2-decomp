@@ -2113,7 +2113,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00439bb1	function	tCargoSystem::tCargoSystem	tCargoSystem				rtti
 0x00439c49	function	tHullSystem::tHullSystem	tHullSystem	??0tHullSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	claim		claim
 0x00439ce8	function	tRepairableShipSystem::~tRepairableShipSystem	tRepairableShipSystem				rtti
-0x00439cf3	function	tHullGroupSystem::tHullGroupSystem	tHullGroupSystem	??0tHullGroupSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	callers		rtti
+0x00439cf3	function	tHullGroupSystem::tHullGroupSystem	tHullGroupSystem	??0tHullGroupSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	claim		rtti
 0x00439e39	function	tHullGroupSystem::scalar_deleting_destructor	tHullGroupSystem				rtti
 0x00439e55	function	tHullGroupSystem::~tHullGroupSystem	tHullGroupSystem				rtti
 0x00439e98	function	fn_00439e98					none
