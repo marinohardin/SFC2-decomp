@@ -2506,7 +2506,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004454c1	function	fn_004454c1		??0tShipSystemMask@@QAE@XZ	callers		none
 0x00445573	function	tOfficerList::tOfficerList	tOfficerList	??0tOfficerList@@QAE@XZ	claim		claim
 0x004455bb	function	tShipSystemMask::scalar_deleting_destructor	tShipSystemMask	??_GtShipSystemMask@@UAEPAXI@Z	claim		rtti
-0x004455d7	function	fn_004455d7		??0tShipSystemMask@@QAE@JJJJ@Z	callers		none
+0x004455d7	function	fn_004455d7		??0tShipSystemMask@@QAE@JJJJ@Z	claim		none
 0x004456a1	function	fn_004456a1					none
 0x004457b7	function	fn_004457b7					none
 0x004459be	function	tShipSystemMask::~tShipSystemMask	tShipSystemMask	??1tShipSystemMask@@UAE@XZ	claim		claim
@@ -2838,7 +2838,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00450cb5	function	fn_00450cb5		?_Erase@?$_Tree@Vfn_004832b3_elem@@V1@U_Kfn@?$set@Vfn_004832b3_elem@@U?$less@Vfn_004832b3_elem@@@std@@V?$allocator@Vfn_004832b3_elem@@@3@@std@@U?$less@Vfn_004832b3_elem@@@4@V?$allocator@Vfn_004832b3_elem@@@4@@std@@IAEXPAU_Node@12@@Z	callers		none
 0x00450ce5	function	fn_00450ce5		?fn_00450ce5@tListIterator_004cf9b3@@QAEXXZ	callers		none
 0x00450d17	function	std::operator+		??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z	callers		sdk
-0x00450dc1	function	tDamageState::tDamageState	tDamageState				rtti
+0x00450dc1	function	tDamageState::tDamageState	tDamageState	??0tDamageState@@QAE@XZ	add		rtti
 0x00450e04	function	tDamageState::tDamageState	tDamageState	??0tDamageState@@QAE@ABV0@@Z	callers		rtti
 0x00450e41	function	fn_00450e41					none
 0x00450e9c	function	fn_00450e9c		?fn_00450e9c@@YG_NH@Z	add		none
@@ -2897,7 +2897,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00451d07	function	fn_00451d07		?fn_00451d07@tMissileInfo@tStoresState@@QAEX_N@Z	callers		none
 0x00451dcd	function	fn_00451dcd		?fn_00451dcd@tMissileInfo@tStoresState@@QAEXJ@Z	callers		none
 0x00451dee	function	fn_00451dee		?fn_00451dee@tMissileInfo@tStoresState@@QAEXJ@Z	callers		none
-0x00451e1f	function	tStoresState::tStoresState	tStoresState				rtti
+0x00451e1f	function	tStoresState::tStoresState	tStoresState	??0tStoresState@@QAE@XZ	add		rtti
 0x00451f47	function	tStoresState::~tStoresState	tStoresState	??1tStoresState@@UAE@XZ	claim		claim
 0x00451fce	function	fn_00451fce	tStoresState				vtable
 0x004521e6	function	fn_004521e6					none

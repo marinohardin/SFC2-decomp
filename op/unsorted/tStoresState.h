@@ -26,6 +26,8 @@ public:
 
 	// 0x00427db2, the out-of-line copy constructor (the symbol table names it).
 	tStoresState( const tStoresState& source );
+	// 0x00451e1f: tShipSystemMask's constructor (0x004455d7) builds one.
+	tStoresState();
 	virtual ~tStoresState();
 	// vtable 0x007982bc: slots 1 and 2 override tStreamable's pure stream functions.
 	virtual void StreamOut( nDataStore::tOutput& output ) const;	// slot 1, 0x00451fce
