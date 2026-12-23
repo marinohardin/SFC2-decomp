@@ -248,6 +248,10 @@ public:
     void fn_00422edb();
     // HYPOTHESIS: queues a kWarpOut message for the ship; may be one of the undeclared slots.
     void fn_00422cd3();
+    // HYPOTHESIS: 0x00422a36 passes the map object's subtype for asteroids and dust, and 5
+    // in an ion storm.
+    void fn_00422d13(int param_1);
+    void fn_00422e11(int param_1);
 
     int m_08;
     int m_0c;

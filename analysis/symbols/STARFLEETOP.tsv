@@ -597,13 +597,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00410239	function	fn_00410239	vfunction33_result	?fn_00410239@vfunction33_result@@QAEXH@Z	claim		none
 0x00410243	function	fn_00410243	vfunction33_result	?fn_00410243@vfunction33_result@@QAEXHH@Z	claim		none
 0x004102a0	function	tNetMsg_kNotifyScriptEvent::~tNetMsg_kNotifyScriptEvent	tNetMsg_kNotifyScriptEvent	?fn_004102a0@vfunction33_result@@QAEXH@Z	claim		rtti
-0x004102d9	function	fn_004102d9					none
+0x004102d9	function	fn_004102d9		?fn_004102d9@tPhysicalEntity@@QAEXHJHHH@Z	add		none
 0x00410339	function	fn_00410339	tEntity				vtable
 0x00410391	function	fn_00410391	tEntity				vtable
 0x004103e2	function	fn_004103e2		?fn_004103e2@tEntityShip@@QAEXPAVtObject_00413ac3_arg@@@Z	add		none
 0x00410447	function	fn_00410447	tEntity	?fn_00410447@tEntity@@QAEXXZ	add		none
 0x0041045f	function	fn_0041045f					none
-0x00410466	function	fn_00410466					none
+0x00410466	function	fn_00410466		?fn_00410466@tEntity@@QAEXE@Z	add		none
 0x004104ab	function	tEntityAsteroid::tEntityAsteroid	tEntityAsteroid	??0tEntityAsteroid@@QAE@XZ	claim		claim
 0x004105b4	function	fn_004105b4					none
 0x004105dd	function	fn_004105dd	tPhysicalEntity	?vfunction28@tPhysicalEntity@@UAEPAVtMatrix@@_N@Z	claim		none
@@ -1120,12 +1120,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00422918	thunk	fn_00422918					none
 0x0042291d	function	tTestEntity::scalar_deleting_destructor	tTestEntity				rtti
 0x00422939	function	fn_00422939					none
-0x00422a36	function	fn_00422a36	tEntityControlShip				vtable
+0x00422a36	function	fn_00422a36	tEntityControlShip	?fn_00422a36@tEntityControlShip@@UAEXXZ	claim		vtable
 0x00422cba	function	fn_00422cba		?fn_00422cba@tObject_0042496f@@QAEAAUtPoint3@@XZ	claim		none
 0x00422cbe	function	fn_00422cbe	tEntityControlShip	?fn_00422cbe@tEntityControlShip@@UAEXXZ	claim		none
 0x00422cd3	function	tNetMsg_kWarpOut::~tNetMsg_kWarpOut	tNetMsg_kWarpOut	?fn_00422cd3@tEntityControlShip@@QAEXXZ	claim		rtti
-0x00422d13	function	fn_00422d13					none
-0x00422e11	function	fn_00422e11					none
+0x00422d13	function	fn_00422d13		?fn_00422d13@tEntityControlShip@@QAEXH@Z	add		none
+0x00422e11	function	fn_00422e11		?fn_00422e11@tEntityControlShip@@QAEXH@Z	add		none
 0x00422edb	function	tNetMsg_kCorrectPos::~tNetMsg_kCorrectPos	tNetMsg_kCorrectPos	?fn_00422edb@tEntityControlShip@@QAEXXZ	callers		rtti
 0x00422ff8	function	fn_00422ff8	tEntityControlShip	?fn_00422ff8@tEntityControlShip@@UAEFXZ	claim		none
 0x00423025	function	fn_00423025					none
@@ -15759,7 +15759,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060e7d9	function	fn_0060e7d9		?mGetMapData@tMissionMap@@QAEABVtMapObjectType@@JJ@Z	callers		none
 0x0060e817	function	fn_0060e817					none
 0x0060e904	function	fn_0060e904					none
-0x0060e9bc	function	fn_0060e9bc					none
+0x0060e9bc	function	fn_0060e9bc		?mGetMapData@tMissionMap@@QAEABVtMapObjectType@@UtPoint3@@@Z	add		none
 0x0060e9fa	function	kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity	kNetMsg_CreatePhysicalEntity				rtti
 0x0060ea62	function	kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity	kNetMsg_CreatePhysicalEntity				rtti
 0x0060eaca	function	kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity	kNetMsg_CreatePhysicalEntity				rtti

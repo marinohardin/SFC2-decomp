@@ -845,6 +845,100 @@ void tEntityControlShip::fn_00422711()
 
 #include "unsorted/tEntityMgr.h"
 extern tEntityMgr gEntityMgr_008e1060;
+#include "Tiger/tstring.h"
+#include "unsorted/MapObject.h"
+#include "unsorted/tMissionMap.h"
+#include "unsorted/tScrollText_Base.h"
+#include "unsorted/tShipCommand.h"
+#include "unsorted/tAICaptain.h"
+#include "unsorted/fn_0090bed4_Object.h"
+extern tScrollText_Base* g_0096908c;
+// HYPOTHESIS: data the scrolling text takes by address as its second argument, perhaps a colour
+// (its bytes are 00 00 ff ff); tScrollText_Base declares that argument as a long.
+extern const char g_00797f60[];
+// HYPOTHESIS: the kind of map object the last ship checked was in, and the time before which
+// no further terrain warning is shown.
+extern int g_008e1034;
+extern double g_008e1038;
+void fn_004cbd87(const char* spec, int index, tString& result);
+
+// HYPOTHESIS: applies the terrain of the ship's map cell: asteroids and dust, the map's edge
+// and ion storms.
+// FUNCTION: STARFLEETOP 0x00422a36
+void tEntityControlShip::fn_00422a36()
+{
+    tEntity *ship = m_04;
+    if (!gEntityMgr_008e1060.fn_004235fa(ship->fID))
+        return;
+    const tMapObjectType &object = g_0090b734->mGetMapData(((tObject_0042496f *)ship)->fn_00422cba());
+    switch (object.fObjectType) {
+    // MATCH-ONLY: the original tests these three kinds one by one and does nothing for them, so
+    // each case held code of its own that the compiler dropped; what it said is not known.
+    case kObjectEmptySpace: {
+        long subType = object.fSubType;
+        break;
+    }
+    case kObjectSun: {
+        long subType = object.fSubType;
+        break;
+    }
+    case kObjectPlanet: {
+        long subType = object.fSubType;
+        break;
+    }
+    case kObjectAsteroid:
+    case kObjectDustCloud: {
+        double now = g_0090bef0;
+        if (g_008e1034 != kObjectDustCloud && g_008e1038 < now) {
+            tID id = ship->fID;
+            if (((tObject_00525081 *)&gEntityMgr_008e1060)->fn_00525081() == id) {
+                g_008e1038 = now + 1.0;
+                g_0096908c->vfunction7("...", (long)g_00797f60);
+                tString text;
+                fn_004cbd87("DustCldWarning", 0, text);
+                g_0096908c->vfunction8(text.mWideStr(), (long)g_00797f60);
+            }
+        }
+        fn_00422d13(object.fSubType);
+        break;
+    }
+    case kObjectOffMapEdge:
+        if (((vfunction33_result *)ship)->fn_0041021f()) {
+            tAICaptain *captain = (tAICaptain *)g_p0090bed4->fn_005235c8((fn_004e2b02_ship_type *)ship);
+            if (captain) {
+                tShipCommand *command = (tShipCommand *)captain->fn_0051e32e();
+                if (command && command->field_4 == 0xb) {
+                    ((tEntityShip *)ship)->fn_004102d9(4, 0, 0, 0, 0);
+                    fn_00422cd3();
+                }
+            }
+        } else {
+            ((tEntityShip *)ship)->fn_004102d9(4, 0, 0, 0, 0);
+            fn_00422cd3();
+            ship->fn_00410466(kTrue);
+        }
+        break;
+    case kObjectIonStorm: {
+        double now = g_0090bef0;
+        // The original compares with the dust cloud here too, not with the ion storm.
+        if (g_008e1034 != kObjectDustCloud && g_008e1038 < now) {
+            tID id = ship->fID;
+            if (((tObject_00525081 *)&gEntityMgr_008e1060)->fn_00525081() == id) {
+                g_008e1038 = now + 1.0;
+                g_0096908c->vfunction7("...", (long)g_00797f60);
+                tString text;
+                fn_004cbd87("IonStormWarning", 0, text);
+                g_0096908c->vfunction8(text.mWideStr(), (long)g_00797f60);
+            }
+        }
+        fn_00422e11(5);
+        break;
+    }
+    }
+    g_008e1034 = object.fObjectType;
+    fn_00422cbe();
+}
+
 // FUNCTION: STARFLEETOP 0x00422cbe
 void tEntityControlShip::fn_00422cbe()
 {
