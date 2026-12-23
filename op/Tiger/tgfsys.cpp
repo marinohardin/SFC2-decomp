@@ -1663,7 +1663,8 @@ iTruth twDir::mCreate( void )
 }
 
 // HYPOTHESIS: the original expands tSession's constructor inline in all four cookie
-// constructions; this build calls it out of line in three of them while both loops are present.
+// constructions; this build calls it out of line in three of them. With tSession declared without
+// the stand-in base fn_CookieBase this body is exact, but other functions then expand too much.
 // FUNCTION: STARFLEETOP 0x00632da0
 iTruth twDir::mDelete( void )
 {
@@ -1671,18 +1672,15 @@ iTruth twDir::mDelete( void )
 
 	if ( mExist() )
 	{
-		{
-			tPathIterator	files = mGetPathIterator();
-			tPath	file;
-			for ( file = files.mFirst(); file.mValid(); file = files.mNext( file ) )
-				file.mDelete();
-		}
-		{
-			tDirIterator	dirs = mGetDirIterator();
-			tDir	dir;
-			for ( dir = dirs.mFirst(); dir.mValid(); dir = dirs.mNext( dir ) )
-				dir.mDelete();
-		}
+		tPathIterator	files = mGetPathIterator();
+		tPath	file;
+		for ( file = files.mFirst(); file.mValid(); file = files.mNext( file ) )
+			file.mDelete();
+
+		tDirIterator	dirs = mGetDirIterator();
+		tDir	dir;
+		for ( dir = dirs.mFirst(); dir.mValid(); dir = dirs.mNext( dir ) )
+			dir.mDelete();
 
 		f_8c.mCopyWideStr( g_00c3cbf0, MAX_PATH );
 		deleted = RemoveDirectoryW( g_00c3cbf0 );
