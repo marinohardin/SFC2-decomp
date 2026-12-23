@@ -21,6 +21,7 @@ public:
 class tListBox_News_Session : public tListBox_News
 {
 public:
+	virtual bool vfunction44( c_tListBox_Base_DrawItem *draw );
 };
 
 #endif	// tListBox_News_h
