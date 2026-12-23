@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/nStoredProcedureArguments__tGetCharactersRequest__tGetCharactersResponse.cpp
-// Functions: 0x005536da to 0x00553722, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
+
+// FUNCTION: STARFLEETOP 0x005536da
+nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse::tGetCharactersResponse( int32 param_1 )
+	: tResponse( param_1 )
+{
+}
+
+// The implicit destructor: the original's stores no vftable, so the class declares none.
+// FUNCTION: STARFLEETOP 0x00553722 ??1tGetCharactersResponse@tGetCharactersRequest@nStoredProcedureArguments@@UAE@XZ

@@ -122,6 +122,9 @@ tMetaMapDataRequest::tResponse* tMetaMapDataRequest::tResponse::scalar_deleting_
 	return this;
 }
 
+// The implicit destructor, which the constructors above make the compiler emit.
+// FUNCTION: STARFLEETOP 0x0054c1b7 ??1tResponse@tMetaMapDataRequest@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x0054c1ec
 tMetaMapDataRequest::tResponse::tResponse( bool param_1 ) :
 	nSwitch::tResponse( 0 ),

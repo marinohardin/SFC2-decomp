@@ -1,6 +1,35 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/nStoredProcedureArguments__tGetStartLocationRequest__tGetStartLocationResponse.cpp
-// Functions: 0x0054bb59 to 0x0054bbe3, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/tHexPoint.h"
+
+// HYPOTHESIS: the request is declared nowhere else; only its nested response is needed.
+namespace nStoredProcedureArguments { class tGetStartLocationRequest : public nSwitch::tRequestWithResponse
+	{
+	public:
+		class tGetStartLocationResponse;
+	};
+
+}
+
+namespace nStoredProcedureArguments { class tGetStartLocationRequest::tGetStartLocationResponse : public nSwitch::tResponse
+	{
+	public:
+		tGetStartLocationResponse();
+		// The destructor is the implicit one: 0x0054bbae stores no vftable.
+
+	protected:
+		tHexPoint m_10;
+	};
+
+}
+
+// FUNCTION: STARFLEETOP 0x0054bb59
+nStoredProcedureArguments::tGetStartLocationRequest::tGetStartLocationResponse::tGetStartLocationResponse()
+	: tResponse( 0 )
+{
+}
+
+// The implicit destructor: the original's stores no vftable, so the class declares none.
+// FUNCTION: STARFLEETOP 0x0054bbae ??1tGetStartLocationResponse@tGetStartLocationRequest@nStoredProcedureArguments@@UAE@XZ

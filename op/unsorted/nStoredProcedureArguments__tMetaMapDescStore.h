@@ -14,6 +14,8 @@
 namespace nStoredProcedureArguments { class tMetaMapDescStore : public nSwitch::tRequestWithResponse
 	{
 	public:
+		class tMetaMapDescStoreResponse;
+
 		tMetaMapDescStore();
 		// HYPOTHESIS: the parameters' names. 0x0054cd53 passes the first two on to the base and
 		// copies the description into the member.

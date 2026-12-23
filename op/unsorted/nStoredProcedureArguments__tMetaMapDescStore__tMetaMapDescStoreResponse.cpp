@@ -1,6 +1,26 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/nStoredProcedureArguments__tMetaMapDescStore__tMetaMapDescStoreResponse.cpp
-// Functions: 0x0054cdee to 0x0054ce78, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/nStoredProcedureArguments__tMetaMapDescStore.h"
+#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/tMetaMapDesc.h"
+
+namespace nStoredProcedureArguments { class tMetaMapDescStore::tMetaMapDescStoreResponse : public nSwitch::tResponse
+	{
+	public:
+		tMetaMapDescStoreResponse();
+		// The destructor is the implicit one: 0x0054ce43 stores no vftable.
+
+	protected:
+		tMetaMapDesc m_10;
+	};
+
+}
+
+// FUNCTION: STARFLEETOP 0x0054cdee
+nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStoreResponse::tMetaMapDescStoreResponse()
+	: tResponse( 0 )
+{
+}
+
+// The implicit destructor: the original's stores no vftable, so the class declares none.
+// FUNCTION: STARFLEETOP 0x0054ce43 ??1tMetaMapDescStoreResponse@tMetaMapDescStore@nStoredProcedureArguments@@UAE@XZ
