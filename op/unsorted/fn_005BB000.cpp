@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include "unsorted/fn_005bc161_tree.h"
+#include "unsorted/fn_005bc1d5_tree.h"
 
 #include <map>
 
@@ -112,4 +114,55 @@ std::vector< fn_005bc938_elem >::vector( const std::vector< fn_005bc938_elem >& 
 std::vector< fn_005bc938_elem > fn_005bbe42_use( const std::vector< fn_005bc938_elem >& x )
 {
 	return x;
+}
+
+// HYPOTHESIS: the library tree's destructor, five times over.
+// FUNCTION: STARFLEETOP 0x005bbccb
+void fn_005bc161_tree::FUN_005bbccb()
+{
+	FUN_005bc161(begin(), end());
+	::operator delete(_Head);
+	_Head = 0, _Size = 0;
+	::operator delete(_Nil);
+	_Nil = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x005bbf18
+void fn_005bc161_tree::FUN_005bbf18()
+{
+	FUN_005bc347(begin(), end());
+	::operator delete(_Head);
+	_Head = 0, _Size = 0;
+	::operator delete(_Nil);
+	_Nil = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x005bbf79
+void fn_005bc161_tree::FUN_005bbf79()
+{
+	FUN_005bc404(begin(), end());
+	::operator delete(_Head);
+	_Head = 0, _Size = 0;
+	::operator delete(_Nil);
+	_Nil = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x005bbfda
+void fn_005bc161_tree::FUN_005bbfda()
+{
+	FUN_005bc49b(begin(), end());
+	::operator delete(_Head);
+	_Head = 0, _Size = 0;
+	::operator delete(_Nil);
+	_Nil = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x005bbe0a
+void fn_005bc1d5_tree::FUN_005bbe0a()
+{
+	FUN_005bc1d5(begin(), end());
+	::operator delete(_Head);
+	_Head = 0, _Size = 0;
+	::operator delete(_Nil);
+	_Nil = 0;
 }
