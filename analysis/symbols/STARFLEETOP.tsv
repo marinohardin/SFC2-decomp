@@ -2101,7 +2101,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043952e	function	tEngineGroupSystem::scalar_deleting_destructor	tEngineGroupSystem				rtti
 0x0043954a	function	tEngineGroupSystem::~tEngineGroupSystem	tEngineGroupSystem				rtti
 0x00439555	function	fn_00439555					none
-0x00439588	function	fn_00439588	tEngineGroupSystem				vtable
+0x00439588	function	fn_00439588	tEngineGroupSystem	?vfunction17@tEngineGroupSystem@@UAEHXZ	claim		vtable
 0x00439633	function	fn_00439633	tEngineGroupSystem				vtable
 0x00439718	function	fn_00439718					none
 0x00439779	function	fn_00439779					none
