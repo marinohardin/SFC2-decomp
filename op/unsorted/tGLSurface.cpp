@@ -168,15 +168,12 @@ unsigned char tGLSurface::mFillRect(unsigned int color, const tGLRectI* rect)
         {
             unsigned int* dest = (unsigned int*) ((unsigned char*) mGetBitsPtr() + r.top * pitch + r.left * 4);
             const int width = r.right - r.left;
-            const int add = pitch - width * 4;
+            // The shift, not a multiply by 4, is what the fill count below is taken from.
+            const int add = pitch - (width << 2);
             for (int height = r.bottom - r.top; height > 0; height--)
             {
-                if (width)
-                {
-                    for (unsigned int x = 0; x < (unsigned int) width; x++)
-                        dest[x] = color;
-                    dest += width;
-                }
+                for (int x = width; x; x--)
+                    *dest++ = color;
                 dest = (unsigned int*) ((unsigned char*) dest + add);
             }
             break;
