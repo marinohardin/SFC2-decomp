@@ -5185,7 +5185,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bcaa7	function	fn_004bcaa7					none
 0x004bcb55	function	tDropListData::tDropListData	tDropListData				rtti
 0x004bcd69	function	fn_004bcd69		??0fn_004bcd69_class@@QAE@XZ	claim		none
-0x004bcd87	function	tValueBase::~tValueBase	tValueBase				rtti
+0x004bcd87	function	tValueBase::~tValueBase	tValueBase	??1fn_004bcf06_owner@@QAE@XZ	claim		rtti
 0x004bce26	function	fn_004bce26					none
 0x004bcf06	function	fn_004bcf06		?fn_004bcf06@fn_004bcf06_owner@@QAEHH@Z	claim		none
 0x004bcf15	function	fn_004bcf15					none
