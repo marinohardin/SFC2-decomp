@@ -1,6 +1,22 @@
 #include "unsorted/tFx_ADDBlast.h"
 #include "unsorted/t3DVisual.h"
 
+extern float g_0092f61c;
+
+// FUNCTION: STARFLEETOP 0x004ec345
+tFx_ADDBlast::tFx_ADDBlast(void *a)
+{
+	field_0e = 1;
+	fn_004ec2a9();
+	field_20 = a;
+	field_24 = g_0092f61c;
+	field_28.mSet(0.0f, 0.0f, 0.0f);
+	field_34.mSet(0.0f, 0.0f, 0.0f);
+	field_40.mSet(0.0f, 0.0f, 0.0f);
+	field_4c.mSet(0.0f, 0.0f, 0.0f);
+	field_64 = 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x004ec3ce
 void tFx_Base::vfunction5()
 {

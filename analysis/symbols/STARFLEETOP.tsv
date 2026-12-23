@@ -977,11 +977,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041cae6	function	tEntity_DirectFire::scalar_deleting_destructor	tEntity_DirectFire				rtti
 0x0041cb02	function	tEntity_DirectFire::~tEntity_DirectFire	tEntity_DirectFire				rtti
 0x0041cb67	function	fn_0041cb67	tEntity_DirectFire	?vfunction11@tEntity_DirectFire@@UAEXAAVtSFCStream@@K@Z	claim		none
-0x0041cbb6	function	fn_0041cbb6					none
-0x0041cc0a	function	fn_0041cc0a					none
+0x0041cbb6	function	fn_0041cbb6		?fn_0041cbb6@@YA?AUtPoint3@@ABU1@M@Z	add		none
+0x0041cc0a	function	fn_0041cc0a		?fn_0041cc0a@@YA?AUtPoint3@@PAVtShipSystems@@PAVtEntity@@H@Z	claim		none
 0x0041cd31	function	fn_0041cd31					none
-0x0041cd78	function	fn_0041cd78					none
-0x0041cf1d	function	fn_0041cf1d	tEntity_DirectFire				vtable
+0x0041cd78	function	fn_0041cd78		?fn_0041cd78@tEntity_DirectFire@@QAEXXZ	claim		none
+0x0041cf1d	function	fn_0041cf1d	tEntity_DirectFire	?vfunction3@tEntity_DirectFire@@UAEXXZ	claim		vtable
 0x0041d280	function	fn_0041d280	tEntity_DirectFire	?vfunction21@tEntity_DirectFire@@UAEHXZ	claim		none
 0x0041d2ab	function	fn_0041d2ab	tEntity_DirectFire	?vfunction22@tEntity_DirectFire@@UAEXIPAX@Z	claim		none
 0x0041d396	function	fn_0041d396		?fn_0041d396@fn_0041d396_owner@@QAE_NXZ	claim		none
@@ -2248,7 +2248,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043da0f	function	tSensorSystem::tSensorSystem	tSensorSystem	??0tSensorSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	claim		claim
 0x0043dabd	function	fn_0043dabd	tSpecialSensorSystem	?vfunction39@tSpecialSensorSystem@@UAEXM@Z	claim		none
 0x0043dacd	function	fn_0043dacd					none
-0x0043db7b	function	tSpecialSensorSystem::tSpecialSensorSystem	tSpecialSensorSystem				rtti
+0x0043db7b	function	tSpecialSensorSystem::tSpecialSensorSystem	tSpecialSensorSystem	??0tSpecialSensorSystem@@QAE@HHPAHH@Z	claim		rtti
 0x0043dc14	function	tSensorGroupSystem::tSensorGroupSystem	tSensorGroupSystem	??0tSensorGroupSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	callers		rtti
 0x0043dfb3	function	tMinMaxInt::tMinMaxInt	tMinMaxInt				rtti
 0x0043dfd4	function	tSensorGroupSystem::scalar_deleting_destructor	tSensorGroupSystem	??_GtSensorGroupSystem@@UAEPAXI@Z	claim		rtti
@@ -4388,7 +4388,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048f689	function	fn_0048f689		?fn_0048f689@@YAXPAVfn_004a7639_Object@@@Z	callers		none
 0x0048f7b6	function	fn_0048f7b6					none
 0x0048fb73	function	fn_0048fb73	tArea6Panel	?vfunction4@tArea6Panel@@UAEXXZ	claim		none
-0x0048fb8d	function	tDisruptorPanel::tDisruptorPanel	tDisruptorPanel				rtti
+0x0048fb8d	function	tDisruptorPanel::tDisruptorPanel	tDisruptorPanel	??0tDisruptorPanel@@QAE@PAVtBaseWeapon@@@Z	claim		rtti
 0x0048fc12	function	fn_0048fc12	tDisruptorPanel	?vfunction7@tDisruptorPanel@@UAEXXZ	claim		none
 0x0048fc4b	function	fn_0048fc4b	tDisruptorPanel				vtable
 0x0048fd4e	function	tAMDPanel::tAMDPanel	tAMDPanel				rtti
@@ -4414,7 +4414,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049099e	function	fn_0049099e	tPhaserPanel	?vfunction5@tPhaserPanel@@UAEXPAH@Z	claim		none
 0x00490a40	function	tPhaserXPanel::tPhaserXPanel	tPhaserXPanel				rtti
 0x00490ac5	function	fn_00490ac5	tPhaserXPanel				vtable
-0x00490b3d	function	tHeavyPhotonPanel::tHeavyPhotonPanel	tHeavyPhotonPanel				rtti
+0x00490b3d	function	tHeavyPhotonPanel::tHeavyPhotonPanel	tHeavyPhotonPanel	??0tHeavyPhotonPanel@@QAE@PAVtBaseWeapon@@@Z	claim		rtti
 0x00490bca	function	fn_00490bca	tHeavyPhotonPanel	?vfunction7@tHeavyPhotonPanel@@UAEXXZ	claim		none
 0x00490c03	function	fn_00490c03	tHeavyPhotonPanel				vtable
 0x00490d5c	function	tHeavyDisruptorPanel::tHeavyDisruptorPanel	tHeavyDisruptorPanel				rtti
@@ -4488,9 +4488,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00494443	function	fn_00494443	tMultiHellborePanel				vtable
 0x00494475	function	fn_00494475	tMultiHellborePanel	?vfunction7@tMultiHellborePanel@@UAEXXZ	claim		none
 0x004944a5	function	fn_004944a5	tMultiHellborePanel				vtable
-0x004945e4	function	fn_004945e4	tMultiPhaserPanel				vtable
+0x004945e4	function	fn_004945e4	tMultiPhaserPanel	?vfunction8@tMultiPhaserPanel@@UAEXXZ	claim		vtable
 0x0049467d	function	fn_0049467d	tMultiPhaserPanel				vtable
-0x004946be	function	fn_004946be	tMultiPhaserPanel				vtable
+0x004946be	function	fn_004946be	tMultiPhaserPanel	?vfunction5@tMultiPhaserPanel@@UAEXPAH@Z	claim		vtable
 0x0049478c	function	fn_0049478c	tMultiPhaserXPanel				vtable
 0x00494826	function	fn_00494826	tMultiPhaserXPanel				vtable
 0x00494858	function	fn_00494858	tMultiPhaserXPanel				vtable
@@ -7153,8 +7153,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ec26a	function	tSphere::~tSphere	tSphere	??1tSphere@@UAE@XZ	claim		claim
 0x004ec275	function	tPrimitiveSphere::tPrimitiveSphere	tPrimitiveSphere				rtti
 0x004ec28d	function	tPrimitiveSphere::scalar_deleting_destructor	tPrimitiveSphere				rtti
-0x004ec2a9	function	fn_004ec2a9					none
-0x004ec345	function	tFx_ADDBlast::tFx_ADDBlast	tFx_ADDBlast				rtti
+0x004ec2a9	function	fn_004ec2a9		?fn_004ec2a9@@YAXXZ	add		none
+0x004ec345	function	tFx_ADDBlast::tFx_ADDBlast	tFx_ADDBlast	??0tFx_ADDBlast@@QAE@PAX@Z	claim		rtti
 0x004ec3ce	function	fn_004ec3ce	tFx_Base	?vfunction5@tFx_Base@@UAEXXZ	claim		none
 0x004ec3d3	function	fn_004ec3d3	tFx_Base	?vfunction8@tFx_Base@@UAEMXZ	claim		none
 0x004ec3d7	function	fn_004ec3d7	tFx_Base	?vfunction9@tFx_Base@@UAE_NXZ	claim		none
@@ -7986,7 +7986,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051227f	function	tAIFusionOfficer::tAIFusionOfficer	tAIFusionOfficer				rtti
 0x005123a2	function	tAIESGLanceOfficer::vfunction6_for_tAIOfficer	tAIESGLanceOfficer	?vfunction6_for_tAIOfficer@tAIESGLanceOfficer@@QAEHPAHDH@Z	claim		claim
 0x00512404	function	fn_00512404	tAIFusionOfficer				vtable
-0x0051265f	function	tAIHeavyPhaserOfficer::tAIHeavyPhaserOfficer	tAIHeavyPhaserOfficer				rtti
+0x0051265f	function	tAIHeavyPhaserOfficer::tAIHeavyPhaserOfficer	tAIHeavyPhaserOfficer	??0tAIHeavyPhaserOfficer@@QAE@HH@Z	claim		rtti
 0x00512711	function	fn_00512711	tAIHeavyPhaserOfficer	?vfunction18@tAIHeavyPhaserOfficer@@UAEMEPAVtObject_00429103@@PAVtObject_005142b3_entry@@@Z	claim		none
 0x00512782	function	tAIHellboreOfficer::tAIHellboreOfficer	tAIHellboreOfficer	??0tAIHellboreOfficer@@QAE@HH@Z	claim		claim
 0x0051285f	function	fn_0051285f	tAIHellboreOfficer				vtable

@@ -28,6 +28,8 @@ void fn_004d34c5( int id, bool enable );
 // HYPOTHESIS: the same for the control with the given name in the given group.
 void fn_004d34e8( long name, long group, char enable );
 void fn_004d3564( const char* psz1, const char* psz2, int n );
+// Reads the value of a named radio in a group.
+long fn_004d3551( long arg1, long arg2 );
 // HYPOTHESIS: binds a value object to a control name; registers a control name; unregisters
 // one; and unbinds a value object from a name, returning it (deleted first when asked).
 void fn_004d35ac( tValueBase* value, const char* name );

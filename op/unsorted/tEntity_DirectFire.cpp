@@ -1,5 +1,14 @@
 #include "unsorted/tEntity_Weapons.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tShieldGroup.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/fn_0069B000.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/fn_0041d396_owner.h"
+#include "unsorted/tFx_Base.h"
+#include "Tiger/tcrandsequence.h"
 
 void fn_0040ed22(tSFCStream &s, unsigned char mode);
 void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
@@ -24,8 +33,190 @@ void tEntity_DirectFire::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040e691(s);
 }
 
+// HYPOTHESIS: picks a point on a ship: the hardpoint (+0x137) of a random weapon that bears on the
+// target, or the zero point. The more weapons bear, the likelier the call to the systems' slot 156,
+// which returns the address of a named point of the model; the original drops that result.
+// FUNCTION: STARFLEETOP 0x0041cc0a
+tPoint3 fn_0041cc0a(tShipSystems *aSystems, tEntity *aTarget, int param_3)
+{
+	tPoint3 point(0.0f, 0.0f, 0.0f);
+	bool bears[25];
+	tBaseWeapon **weapons = (tBaseWeapon **)aSystems->vfunction58();
+	int count = 0;
+	for (int i = 0; i < 25; i++)
+	{
+		if (weapons[i] != 0 && weapons[i]->vfunction132((int)aTarget))
+		{
+			count++;
+			bears[i] = true;
+		}
+		else
+			bears[i] = false;
+	}
+	float chance;
+	if (count > 0)
+		chance = (float)count / ((float)count + 3.0f);
+	else
+		chance = 0.0f;
+	if (frand() > chance)
+	{
+		fn_0090be9c_type *source = g_0090be9c;
+		int pick = (double)source->vfunction7() * count / (double)source->field_20;
+		for (int j = 0; j < 25; j++)
+		{
+			if (weapons[j] != 0 && bears[j] == true)
+			{
+				if (--pick <= 0)
+				{
+					// HYPOTHESIS: the original copies the point through a temporary, as an inlined
+					// accessor that returns it by value would.
+					point = tPoint3(*(tPoint3 *)&weapons[j]->pad_136[0x137 - 0x136]);
+					break;
+				}
+			}
+		}
+	}
+	else
+		aSystems->vfunction157(param_3);
+	return point;
+}
+
 extern double g_0090bef0;
 extern tEntityMgr g_008e1060;
+extern tCRandomSequence g_0090be68;
+
+int fn_00454339(unsigned int);
+// HYPOTHESIS: returns the point changed by the amount; 0x0041cd78 passes 0.5.
+tPoint3 fn_0041cbb6(const tPoint3 &aPoint, float aAmount);
+
+// HYPOTHESIS: chooses the point of the target the shot hits: with the shield facing the shooter up,
+// a point on the target's radius, up to 400 angle units either side of the shooter's direction;
+// otherwise a point 0x0041cc0a picks on the ship. The original pushes the angle unextended, so
+// 0x00454339 and 0x0041cc0a likely take a tAngle where they are declared with an int.
+// FUNCTION: STARFLEETOP 0x0041cd78
+void tEntity_DirectFire::fn_0041cd78()
+{
+	// MATCH-ONLY: the casts of +0x1f8; tEntity_Weapon.h does not yet declare the point there.
+	field_0x256 = true;
+	tEntity *shooter = (tEntity *)g_008e1060.fn_0042496f(field_0x1c4);
+	tEntity *target = (tEntity *)g_008e1060.fn_004249d3(fTargetID);
+	field_0x258 = g_008e1060.fn_004245e1(target, shooter);
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_004249c0(target);
+	if (ship)
+	{
+		tObject_00416d41_ad4 *systems = ship->field_ad4;
+		tShieldGroup *shields = (tShieldGroup *)systems->vfunction93();
+		if (shields)
+		{
+			int facing = fn_00454339(field_0x258);
+			int index = 0;
+			while (facing)
+			{
+				facing >>= 1;
+				index++;
+			}
+			if (shields->vfunction98(index - 1) > 0)
+			{
+				field_0x249 = true;
+				field_0x258 = g_0090be9c->fn_004105b4() * 800.0f - 400.0f + field_0x258;
+				*(tPoint3 *)field_0x1f8 = tPoint3(Cosine(field_0x258), 0.0f, Sine(field_0x258));
+				*(tPoint3 *)field_0x1f8 = *(tPoint3 *)field_0x1f8 * ship->vfunction14();
+			}
+			else
+			{
+				*(tPoint3 *)field_0x1f8 = fn_0041cc0a((tShipSystems *)systems, shooter, field_0x258);
+				*(tPoint3 *)field_0x1f8 = fn_0041cbb6(*(tPoint3 *)field_0x1f8, 0.5f);
+			}
+		}
+		else
+		{
+			*(tPoint3 *)field_0x1f8 = fn_0041cc0a((tShipSystems *)systems, shooter, field_0x258);
+			*(tPoint3 *)field_0x1f8 = fn_0041cbb6(*(tPoint3 *)field_0x1f8, 0.5f);
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0041cf1d
+void tEntity_DirectFire::vfunction3()
+{
+	// MATCH-ONLY: the casts of +0x1c8, +0x1cc and +0x1f8; tEntity_Weapon.h does not yet declare the
+	// damage and the points there. The ints at +0x1f0 and +0x1f4 are the shot's effects.
+	tPhysicalEntity *shooter = (tPhysicalEntity *)g_008e1060.fn_0042496f(field_0x1c4);
+	tPhysicalEntity *target = (tPhysicalEntity *)g_008e1060.fn_004249d3(fTargetID);
+	if (!shooter || (!target && !field_0x256))
+	{
+		vfunction5();
+		return;
+	}
+	if (!field_0x256)
+		fn_0041cd78();
+	// HYPOTHESIS: the types of the three locals. The original tests a float copy of the quotient
+	// against 1.0 and the quotient itself against 0.165, so the quotient is a double.
+	double elapsed = g_0090bef0 - field_0x1e0;
+	double duration = field_0x1e8;
+	// MATCH-ONLY: the cast; the original keeps the elapsed time on the FPU stack until after the
+	// division, and without the cast the division pops it.
+	elapsed = (float)elapsed / duration;
+	float fraction = elapsed;
+	if (fraction >= 1.0f)
+	{
+		vfunction5();
+		return;
+	}
+	if (!field_0x248 && *(float *)&field_0x1c8[0x0] > 0.0f && elapsed >= 0.165)
+	{
+		field_0x248 = true;
+		if (!field_0x249)
+		{
+			tEntity *ship = g_008e1060.fn_004249c0(target);
+			if (ship)
+				fn_0041cd31(ship, *(tPoint3 *)&field_0x1f8[0x0], *(float *)&field_0x1c8[0x0], field_0x258);
+		}
+		if (g_008e1060.fn_004235fa(shooter->fID))
+		{
+			unsigned seed = (g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet() & 0x7fffffff;
+			if (target)
+				target->vfunction27(field_0x1c4, field_0x258, *(float *)&field_0x1c8[0x0], seed, field_0x1d8);
+		}
+	}
+	if (field_0x1f0)
+	{
+		tPoint3 from;
+		shooter->vfunction28(true)->mTransform(from, *(tPoint3 *)&field_0x1c8[0x4]);
+		tPoint3 to(0.0f, 0.0f, 0.0f);
+		if (target)
+		{
+			// HYPOTHESIS: 0x0041d396 is a member of this class or its base; its unit declares
+			// it on a class of its own.
+			if (((fn_0041d396_owner *)this)->fn_0041d396())
+				to = target->vfunction29(tPoint3(0.0f, 0.0f, 0.0f), false);
+			else
+				target->vfunction28(true)->mTransform(to, *(tPoint3 *)&field_0x1f8[0x0]);
+			((tFx_Base *)field_0x1f0)->vfunction12(from, to, fraction);
+			field_0x24a = to;
+			field_0x260 = g_0090bef0;
+		}
+		else
+		{
+			// The target is gone: the end of the beam moves on from where it last was.
+			tPoint3 point = field_0x24a;
+			point = point - from;
+			float scale = (g_0090bef0 - field_0x260) * 60.0 + 1.0;
+			point = point * scale;
+			point = point + from;
+			((tFx_Base *)field_0x1f0)->vfunction12(from, point, fraction);
+		}
+		((tFx_Base *)field_0x1f0)->vfunction13();
+	}
+	if (field_0x1f4)
+	{
+		float value = (g_0090bef0 - field_0x1e0) / field_0x1e8;
+		tPoint3 from;
+		shooter->vfunction28(true)->mTransform(from, *(tPoint3 *)&field_0x1c8[0x4]);
+		((tFx_Base *)field_0x1f4)->vfunction12(from, from, value);
+		((tFx_Base *)field_0x1f4)->vfunction13();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0041d280
 int tEntity_DirectFire::vfunction21()

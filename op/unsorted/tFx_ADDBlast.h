@@ -11,16 +11,20 @@
 // allocation (0x004ecc8c) is 0x78 bytes. The constructor stores its argument at +0x20, a global
 // at +0x24 and zeroes the four points from +0x28 and the value at +0x64; slot 12 sets the points
 // from +0x28 to +0x4c and the value at +0x64, and the point at +0x58 from its first argument.
+// Unclaimed; the constructor calls it with no argument.
+void fn_004ec2a9();
+
 class tFx_ADDBlast : public tFx_Base
 {
 public:
+	tFx_ADDBlast(void *a);
 	virtual ~tFx_ADDBlast();
 	virtual void vfunction2(void *a);
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 	virtual void vfunction13();
 
 	void	*field_20;	// HYPOTHESIS: the type (the constructor's argument)
-	long	field_24;	// HYPOTHESIS: the type (a global the constructor copies)
+	float	field_24;	// HYPOTHESIS: the meaning (the constructor copies the float at 0x0092f61c)
 	tPoint3	field_28;
 	tPoint3	field_34;
 	tPoint3	field_40;
