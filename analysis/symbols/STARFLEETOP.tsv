@@ -4524,7 +4524,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049562d	function	fn_0049562d	tMultiPhotonPanel	?vfunction7@tMultiPhotonPanel@@UAEXXZ	claim		none
 0x0049565d	function	fn_0049565d	tMultiPhotonPanel				vtable
 0x00495804	function	fn_00495804	tMultiPlasmaPanel				vtable
-0x0049584e	function	fn_0049584e	tMultiPlasmaPanel				vtable
+0x0049584e	function	fn_0049584e	tMultiPlasmaPanel	?vfunction8@tMultiPlasmaPanel@@UAEXXZ	claim		vtable
 0x00495a02	function	fn_00495a02	tMultiPlasmaPanel				vtable
 0x00495a39	function	fn_00495a39	tMultiPlasmaPanel	?vfunction7@tMultiPlasmaPanel@@UAEXXZ	claim		none
 0x00495a69	function	fn_00495a69	tMultiPlasmaPanel				vtable
