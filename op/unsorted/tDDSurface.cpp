@@ -198,6 +198,58 @@ unsigned char tDDSurface::mFillRect(unsigned int color, const tGLRectI* rect)
     return tGLSurface::mFillRect(color, rect);
 }
 
+// FUNCTION: STARFLEETOP 0x006a7370
+unsigned char tDDSurface::mCopyBits(const tGLRectI& rect, tGLSurface* source, int x, int y)
+{
+    LPDIRECTDRAWSURFACE sourceSurface = (LPDIRECTDRAWSURFACE)source->mGetOSSpecificPtr();
+    if ( field_58 && sourceSurface )
+    {
+        tGLRectI r;
+        const tGLRectI& bounds = mGetBounds();
+        r.left = bounds.left < rect.left ? rect.left : bounds.left;
+        r.top = bounds.top < rect.top ? rect.top : bounds.top;
+        r.right = bounds.right > rect.right ? rect.right : bounds.right;
+        r.bottom = bounds.bottom > rect.bottom ? rect.bottom : bounds.bottom;
+        if ( RectIsEmpty(r) )
+            return 0;
+
+        RECT ddRect;
+        ddRect.left = r.left;
+        ddRect.top = r.top;
+        ddRect.right = r.right;
+        ddRect.bottom = r.bottom;
+
+        int locks = field_60;
+        int sourceLocks = source->mGetLockCnt();
+        while ( field_60 > 0 )
+            mUnlock();
+        while ( source->mGetLockCnt() > 0 )
+            source->mUnlock();
+
+        RECT sourceRect;
+        sourceRect.left = x;
+        sourceRect.top = y;
+        sourceRect.right = x + RectWidth(r);
+        sourceRect.bottom = y + RectHeight(r);
+        HRESULT result = field_58->Blt(&ddRect, sourceSurface, &sourceRect, DDBLT_WAIT, 0);
+        if ( result == DDERR_SURFACELOST )
+        {
+            mRestore();
+            source->mRestore();
+        }
+
+        int i;
+        for ( i = 0; i < locks; ++i )
+            mLock();
+        for ( i = 0; i < sourceLocks; ++i )
+            source->mLock();
+
+        if ( result == DD_OK )
+            return 1;
+    }
+    return tGLSurface::mCopyBits(rect, source, x, y);
+}
+
 static inline void setRect(long* r, long left, long top, long right, long bottom)
 {
     r[0] = left;

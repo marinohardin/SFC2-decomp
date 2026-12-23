@@ -18639,7 +18639,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a1230	function	tGLPixFmt::mDeterminePixFmtID	tGLPixFmt	?mDeterminePixFmtID@tGLPixFmt@@SA?AW4ePixFmtID@1@KKKKK@Z	claim		claim
 0x006a12a0	function	tGLSurface::mRGBToNative	tGLSurface	?mRGBToNative@tGLSurface@@UAEKABUtGLRgbQuad@@@Z	claim		claim
 0x006a13c0	function	tGLSurface::mFillRect	tGLSurface	?mFillRect@tGLSurface@@UAEEIPBUtGLRectI@@@Z	claim		claim
-0x006a1770	function	tGLSurface::mCopyBits	tGLSurface				sdk
+0x006a1770	function	tGLSurface::mCopyBits	tGLSurface	?mCopyBits@tGLSurface@@UAEEABUtGLRectI@@PAV1@HH@Z	add		sdk
 0x006a1cd0	function	PAL8_To_RGB565		?PAL8_To_RGB565@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		claim
 0x006a1e40	function	PAL8_To_ARGB1555		?PAL8_To_ARGB1555@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		claim
 0x006a1fc0	function	fn_006a1fc0					none
@@ -18730,7 +18730,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a7090	function	tDDSurface::mSetPaletteEntries	tDDSurface	?mSetPaletteEntries@tDDSurface@@UAEEKKPBUtGLRgbQuad@@@Z	claim		claim
 0x006a71b0	function	tDDSurface::mGetPaletteEntries	tDDSurface	?mGetPaletteEntries@tDDSurface@@UAEEKKPAUtGLRgbQuad@@@Z	claim		claim
 0x006a7200	function	tDDSurface::mFillRect	tDDSurface	?mFillRect@tDDSurface@@UAEEIPBUtGLRectI@@@Z	claim		sdk
-0x006a7370	function	tDDSurface::mCopyBits	tDDSurface	?mCopyBits@tDDSurface@@UAEEABUtGLRectI@@PAVtGLSurface@@HH@Z	add		sdk
+0x006a7370	function	tDDSurface::mCopyBits	tDDSurface	?mCopyBits@tDDSurface@@UAEEABUtGLRectI@@PAVtGLSurface@@HH@Z	claim		sdk
 0x006a7530	function	tDDSurface::mBltTrans	tDDSurface	?mBltTrans@tDDSurface@@UAEEABUtGLRectI@@PAVtGLSurface@@HHI@Z	add		sdk
 0x006a7760	function	fn_006a7760	tDDSurface	?fn_006a7760@tDDSurface@@QAEXPAUIDirectDrawSurface@@PAU_DDSURFACEDESC2@@H@Z	claim		none
 0x006a78f0	function	tDDSurface::mAddRef	tDDSurface	?mAddRef@tDDSurface@@UAEHXZ	claim		claim
