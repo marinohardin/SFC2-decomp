@@ -18504,7 +18504,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069b3d0	function	tPoint3::mNormalize	tPoint3	?mNormalize@tPoint3@@QAEEXZ	add		sdk
 0x0069b450	function	tMatrix::mMult	tMatrix	?mMult@tMatrix@@QAEXABV1@@Z	add		sdk
 0x0069baf0	function	tMatrix::mMult	tMatrix	?mMult@tMatrix@@QBEXAAV1@ABV1@@Z	callers		sdk
-0x0069c250	function	tMatrix::mIdentity	tMatrix	?mIdentity@tMatrix@@QAEXXZ	callers		sdk
+0x0069c250	function	tMatrix::mIdentity	tMatrix	?mIdentity@tMatrix@@QAEXXZ	claim		sdk
 0x0069c290	function	tMatrix::mRotX	tMatrix	?mRotX@tMatrix@@QAEXF@Z	callers		sdk
 0x0069c370	function	tMatrix::mRotXRadians	tMatrix	?mRotXRadians@tMatrix@@QAEXM@Z	add		sdk
 0x0069c450	function	tMatrix::mRotY	tMatrix	?mRotY@tMatrix@@QAEXF@Z	callers		sdk
@@ -18513,8 +18513,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069c6e0	function	tMatrix::mRotZRadians	tMatrix	?mRotZRadians@tMatrix@@QAEXM@Z	callers		sdk
 0x0069c7c0	function	tMatrix::mScale	tMatrix	?mScale@tMatrix@@QAEXMMM@Z	add		sdk
 0x0069c870	function	tMatrix::mTranslate	tMatrix	?mTranslate@tMatrix@@QAEXMMM@Z	callers		sdk
-0x0069c920	function	tMatrix::mForceTranslate	tMatrix	?mForceTranslate@tMatrix@@QAEXMMM@Z	callers		sdk
-0x0069c940	function	tMatrix::mPostTranslate	tMatrix	?mPostTranslate@tMatrix@@QAEXMMM@Z	callers		sdk
+0x0069c920	function	tMatrix::mForceTranslate	tMatrix	?mForceTranslate@tMatrix@@QAEXMMM@Z	claim		sdk
+0x0069c940	function	tMatrix::mPostTranslate	tMatrix	?mPostTranslate@tMatrix@@QAEXMMM@Z	claim		sdk
 0x0069c970	function	tMatrix::mTransform	tMatrix	?mTransform@tMatrix@@QBEXAAUtPoint3@@@Z	callers		sdk
 0x0069c9d0	function	tMatrix::mTransform	tMatrix	?mTransform@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	callers		sdk
 0x0069ca30	function	tMatrix::mTransform	tMatrix	?mTransform@tMatrix@@QBEXAAUtPoint4@@ABUtPoint3@@@Z	add		sdk
