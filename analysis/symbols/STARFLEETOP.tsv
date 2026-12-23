@@ -8708,7 +8708,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052c69f	function	fn_0052c69f					none
 0x0052c6ac	function	fn_0052c6ac					none
 0x0052c6cf	function	tNetMsg::~tNetMsg	tNetMsg	?fn_0052c6cf@tObject_0096ed60@@QAEXJJJJJJJJMMMMM@Z	claim		rtti
-0x0052c7cc	function	tNetMsg::~tNetMsg	tNetMsg				rtti
+0x0052c7cc	function	tNetMsg::~tNetMsg	tNetMsg	?fn_0052c7cc@tObject_0096ed60@@QAEXJJJJJJMMMMM@Z	claim		rtti
 0x0052c8c8	function	fn_0052c8c8					none
 0x0052c8e4	function	fn_0052c8e4					none
 0x0052c900	function	fn_0052c900					none

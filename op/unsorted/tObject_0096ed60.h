@@ -43,6 +43,10 @@ public:
 	void fn_0052c6cf(int32 aTeam, int32 aShipID, int32 aAction, int32 aInt0, int32 aInt1,
 		int32 aInt2, int32 aInt3, int32 aInt4, float aFloat0, float aFloat1, float aFloat2,
 		float aFloat3, float aFloat4);
+	// HYPOTHESIS: the same event with no ship and no team argument; the symbol table calls this
+	// one tNetMsg::~tNetMsg too.
+	void fn_0052c7cc(int32 aAction, int32 aInt0, int32 aInt1, int32 aInt2, int32 aInt3,
+		int32 aInt4, float aFloat0, float aFloat1, float aFloat2, float aFloat3, float aFloat4);
 	// HYPOTHESIS: hands the event to this machine's own mission script.
 	void fn_0052c8c8(tShipSystemsInfo *aInfo);
 	C_0052ccf9 *fn_0052ccf9();
