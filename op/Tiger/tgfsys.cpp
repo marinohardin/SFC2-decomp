@@ -2171,26 +2171,10 @@ iTruth twPath::mExec( tString &args )
 unsigned long AsynchIOMain( void *data )
 {
 	twIORequestQueue	*queue = (twIORequestQueue *)data;
-	for ( ;; )
+	while ( queue->mWaitForNextRequest() != -1 )
 	{
-		if ( queue->fn_00633fe0_IsEmpty() )
-		{
-			WaitForSingleObject( queue->f_18, INFINITE );
-			queue->f_14 = 0;
-			ReleaseMutex( queue->f_18 );
-			WaitForSingleObject( queue->f_04, INFINITE );
-		}
-		WaitForSingleObject( queue->f_18, INFINITE );
-		if ( queue->f_14 == -1 )
-			break;
-		ReleaseMutex( queue->f_18 );
-		while ( !queue->fn_00633fe0_IsEmpty() )
-		{
-			queue->f_08.f_04->fItem->mProcessRequest();
-			WaitForSingleObject( queue->f_18, INFINITE );
-			queue->f_08.pop();
-			ReleaseMutex( queue->f_18 );
-		}
+		while ( queue->mProcessRequest() )
+			;
 	}
 	delete queue;
 	return 0;

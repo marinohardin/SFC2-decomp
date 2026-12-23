@@ -80,6 +80,10 @@ public:
 
 	// HYPOTHESIS: inline, as AsynchIOMain tests the first entry under the mutex into a byte twice.
 	bool	fn_00633fe0_IsEmpty( void );
+	// HYPOTHESIS: the two steps of the thread's loop, inlined into AsynchIOMain. Both leave the mutex
+	// held, the first returning the state and the second releasing it before it looks at the queue.
+	unsigned long	mWaitForNextRequest( void );
+	unsigned long	mProcessRequest( void );
 
 	void	*f_00;
 	void	*f_04;
@@ -94,6 +98,30 @@ inline bool twIORequestQueue::fn_00633fe0_IsEmpty( void )
 	bool	empty = f_08.f_04 == 0;
 	ReleaseMutex( f_18 );
 	return empty;
+}
+
+inline unsigned long twIORequestQueue::mWaitForNextRequest( void )
+{
+	if ( fn_00633fe0_IsEmpty() )
+	{
+		WaitForSingleObject( f_18, INFINITE );
+		f_14 = 0;
+		ReleaseMutex( f_18 );
+		WaitForSingleObject( f_04, INFINITE );
+	}
+	WaitForSingleObject( f_18, INFINITE );
+	return f_14;
+}
+
+inline unsigned long twIORequestQueue::mProcessRequest( void )
+{
+	ReleaseMutex( f_18 );
+	if ( fn_00633fe0_IsEmpty() )
+		return 0;
+	f_08.f_04->fItem->mProcessRequest();
+	WaitForSingleObject( f_18, INFINITE );
+	f_08.pop();
+	return 1;
 }
 
 class twIORequestQueueManager
