@@ -18943,7 +18943,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b5090	function	GetWindowHeight		?GetWindowHeight@@YAHPAX@Z	claim		claim
 0x006b50c0	function	tGLDC::_mTextOut	tGLDC	?_mTextOut@tGLDC@@IAEEKHHHPBXEH@Z	callers		sdk
 0x006b5660	function	fn_006b5660		?ComputeBoundingWidth@@YAHAAVtUniFont@@PBXHEE@Z	claim		none
-0x006b56f0	function	tGLDC::mDrawText	tGLDC	?mDrawText@tGLDC@@UAEHPBDAAUtGLRectI@@KH@Z	add		sdk
+0x006b56f0	function	tGLDC::mDrawText	tGLDC	?mDrawText@tGLDC@@UAEHPBDAAUtGLRectI@@KH@Z	claim		sdk
 0x006b58a0	function	twDLLMgrBase::twDLLMgrBase	twDLLMgrBase				sdk
 0x006b58c0	function	twDLLMgrBase::mInit	twDLLMgrBase	?mInit@twDLLMgrBase@@UAEEPBD00@Z	claim		claim
 0x006b5ca0	function	twDLLMgrBase::mDone	twDLLMgrBase	?mDone@twDLLMgrBase@@UAEXXZ	claim		claim
