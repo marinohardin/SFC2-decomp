@@ -1,6 +1,7 @@
 #include "unsorted/tGLSprite.h"
 #include "unsorted/tGLSurface.h"
 #include "unsorted/tGLRectI.h"
+#include "unsorted/fn_006B7000.h"
 
 // HYPOTHESIS: declared as unsorted/fn_006B5FE0.cpp defines it. The call below shows the real
 // parameters: a const tGLPixFmt&, a tGLSurface *, an unsigned char (pushed without a mask) and an
@@ -81,4 +82,73 @@ void tGLSprite::mSetRefPt( int x, int y )
 unsigned char tGLSprite::mDrawOntoSurface( tGLSurface *surface, const tGLRectI *clip, int x, int y )
 {
 	return mDrawOntoSurface( surface, clip, x, y, 0, 0, field_40, field_44 );
+}
+
+// HYPOTHESIS: an inline function, as in tDDSurface.cpp: with the test written out below, VC6
+// merges all the early returns at the end of the function; the original keeps each in place.
+static inline bool RectIsEmpty( const tGLRectI& rect )
+{
+	return rect.left >= rect.right || rect.top >= rect.bottom;
+}
+
+// FUNCTION: STARFLEETOP 0x006a69a0
+unsigned char tGLSprite::mDrawOntoSurface( tGLSurface *surface, const tGLRectI *clip, int x, int y, int srcX, int srcY, int width, int height )
+{
+	if( !field_5c )
+		return 0;
+	if( surface->mGetPixFmt() != field_04 )
+		return 0;
+	if( srcX < 0 )
+		return 0;
+	if( srcX + width > field_40 )
+		return 0;
+	if( srcY < 0 )
+		return 0;
+	if( srcY + height > field_44 )
+		return 0;
+	if( !surface->mLock() )
+		return 0;
+
+	tGLRectI rect;
+	if( clip )
+	{
+		const tGLRectI& bounds = surface->mGetBounds();
+		rect.left = clip->left < bounds.left ? bounds.left : clip->left;
+		rect.top = clip->top < bounds.top ? bounds.top : clip->top;
+		rect.right = clip->right > bounds.right ? bounds.right : clip->right;
+		rect.bottom = clip->bottom > bounds.bottom ? bounds.bottom : clip->bottom;
+	}
+	else
+		rect = surface->mGetBounds();
+
+	if( RectIsEmpty( rect ) )
+		return 0;
+
+	x -= field_48;
+	y -= field_4c;
+	void *bits = surface->mGetBitsPtr();
+	long pitch = surface->mGetPitch();
+	unsigned char drawn = 1;
+
+	switch( field_04.field_0038 )
+	{
+	case 8:
+		Draw8BitRunLenSpriteTo8BitSurface( rect, bits, pitch, x, y, srcX, srcY, width, height, field_5c );
+		break;
+	case 16:
+		Draw16BitRunLenSpriteTo16BitSurface( rect, bits, pitch, x, y, srcX, srcY, width, height, field_5c );
+		break;
+	case 24:
+		Draw24BitRunLenSpriteTo24BitSurface( rect, bits, pitch, x, y, srcX, srcY, width, height, field_5c );
+		break;
+	case 32:
+		Draw32BitRunLenSpriteTo32BitSurface( rect, bits, pitch, x, y, srcX, srcY, width, height, field_5c );
+		break;
+	default:
+		drawn = 0;
+		break;
+	}
+
+	surface->mUnlock();
+	return drawn;
 }
