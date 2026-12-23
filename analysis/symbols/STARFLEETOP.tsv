@@ -3758,7 +3758,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00477749	function	fn_00477749	tState_Namespace_NetSetup::tState_NetSetup	?fn_00477749@tState_NetSetup@tState_Namespace_NetSetup@@QAEXXZ	claim		none
 0x004777d3	function	fn_004777d3					none
 0x004777dd	function	fn_004777dd					none
-0x004777f3	function	tState_Namespace_NetSetup::tState_NetSetup::~tState_NetSetup	tState_Namespace_NetSetup::tState_NetSetup				rtti
+0x004777f3	function	tState_Namespace_NetSetup::tState_NetSetup::~tState_NetSetup	tState_Namespace_NetSetup::tState_NetSetup	??1tState_NetSetup@tState_Namespace_NetSetup@@UAE@XZ	claim		rtti
 0x0047792f	function	tState_Namespace_NetSetup::tState_NetSetup::tState_NetSetup	tState_Namespace_NetSetup::tState_NetSetup				rtti
 0x00477a13	function	tState_Namespace_NetSetup::tState_NetSetup::scalar_deleting_destructor	tState_Namespace_NetSetup::tState_NetSetup				rtti
 0x00477a2f	function	fn_00477a2f		?fn_00477a2f@@YAPAXXZ	claim		none

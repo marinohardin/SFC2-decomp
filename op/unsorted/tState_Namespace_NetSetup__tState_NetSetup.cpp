@@ -71,12 +71,12 @@ void fn_0046aa58();
 namespace tState_Namespace_NetSetup
 {
 
-
-
-
-
-
-
+// MATCH-ONLY: the library vector of names that m1f8 stands for (its destructor is the folded
+// 0x00571a7a); its empty, end, pop_back and erase are used.
+inline std::vector< char * > &fn_00475201_names(fn_005717f7_vector &v)
+{
+	return *(std::vector< char * > *)&v;
+}
 
 
 
@@ -202,12 +202,12 @@ bool tState_NetSetup::vfunction4()
 
 	fn_00477689();
 	fn_004d32c4(m1f4);
-	while (!m1f8.empty())
+	while (!fn_00475201_names(m1f8).empty())
 	{
-		fn_004d32c4(*(m1f8.end() - 1));
-		m1f8.pop_back();
+		fn_004d32c4(*(fn_00475201_names(m1f8).end() - 1));
+		fn_00475201_names(m1f8).pop_back();
 	}
-	m1f8.erase(m1f8.begin(), m1f8.end());
+	fn_00475201_names(m1f8).erase(fn_00475201_names(m1f8).begin(), fn_00475201_names(m1f8).end());
 	m1dc = 0;
 	m1e0 = 0;
 	m1e4 = 0;
@@ -796,13 +796,13 @@ void tState_NetSetup::fn_00477749()
 // FUNCTION: STARFLEETOP 0x004777d3
 tState_Namespace_NetSetup::tState_NetSetup g_tState_NetSetup;
 
-// Unclaimed: the implicit destructor (0x004777f3) and its scalar deleting destructor
-// (0x00477a13). The original declared no destructor, and VC6 emits these with no source line to
-// claim; writing one out would add a vtable store the original does not have.
-// The empty comment lines here keep the unit's line numbers as they were when a destructor was
-// written out (a claim is paired with the function that starts on the line below it).
-//
-//
+// The implicit destructor: the original declared none, and writing one out would add a vtable
+// store the original does not have. Its scalar deleting destructor (0x00477a13) is unclaimed, as
+// there is no destructor definition to stack it on.
+// FUNCTION: STARFLEETOP 0x004777f3 ??1tState_NetSetup@tState_Namespace_NetSetup@@UAE@XZ
+
+
+
 
 // HYPOTHESIS: as in tState_GameConnections, the original calls the out-of-line tValueI<tString>
 // constructor (0x0043d2ef) for m1c to m11c and expands it inline for m15c and m19c (EH states
