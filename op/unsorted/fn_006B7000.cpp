@@ -1,5 +1,7 @@
 #include "dmp3d/dx6/d3denum.h"
 #include <ddraw.h>
+#include "unsorted/tGLRectI.h"
+#include "unsorted/fn_006B7000.h"
 
 typedef BOOL (WINAPI *tEnumCallbackEx)(GUID *, char *, char *, void *, HMONITOR__ *);
 typedef HRESULT (WINAPI *tDirectDrawEnumerateEx)(tEnumCallbackEx, void *, DWORD);
@@ -10,6 +12,109 @@ extern D3DEnum_DriverInfo *g_pFirstDriver;    // 0x00c7c624
 
 BOOL WINAPI DirectDrawEnumCallbackEx(GUID *guid, char *description, char *name, void *context, HMONITOR__ *monitor);    // 0x006b79f0
 BOOL WINAPI DirectDrawEnumCallback(GUID *guid, char *description, char *name, void *context);    // 0x006b7f00
+
+// HYPOTHESIS: 0x006b70d0 inlines these two clamps, taken to be these members; the out-of-line copies are 0x006a2220 and 0x006a2240.
+inline int tGLRectI::mWidth() const
+{
+	int width = right - left;
+	return width < 0 ? 0 : width;
+}
+
+inline int tGLRectI::mHeight() const
+{
+	int height = bottom - top;
+	return height < 0 ? 0 : height;
+}
+
+// A row is a list of runs. A run's first byte holds its length in the low six bits; 0x80 marks a
+// transparent run, 0x40 a run of one repeated pixel, which follows the byte.
+// FUNCTION: STARFLEETOP 0x006b70d0
+void Draw8BitRunLenSpriteTo8BitSurface(tGLRectI clip, void *bits, long pitch, int x, int y, int srcX, int srcY, int width, int height, const void *rows)
+{
+	tGLRectI srcRect;
+	tGLRectI clipSrc;
+
+	x -= srcX;
+	y -= srcY;
+
+	srcRect.left = srcX;
+	srcRect.right = srcX + width;
+	srcRect.top = srcY;
+	srcRect.bottom = srcY + height;
+
+	clipSrc.left = clip.left - x;
+	clipSrc.top = clip.top - y;
+	clipSrc.right = clipSrc.left + clip.mWidth();
+	clipSrc.bottom = clipSrc.top + clip.mHeight();
+
+	if (srcRect.left < clipSrc.left)
+		srcRect.left = clipSrc.left;
+	if (srcRect.top < clipSrc.top)
+		srcRect.top = clipSrc.top;
+	if (srcRect.right > clipSrc.right)
+		srcRect.right = clipSrc.right;
+	if (srcRect.bottom > clipSrc.bottom)
+		srcRect.bottom = clipSrc.bottom;
+
+	if (srcRect.left < srcRect.right && srcRect.top < srcRect.bottom)
+	{
+		bits = (unsigned char *)bits + ((srcRect.top + y) * pitch + x);
+		const unsigned char *const *row = (const unsigned char *const *)rows + srcRect.top;
+		for (int i = srcRect.top; i < srcRect.bottom; i++)
+		{
+			const unsigned char *data = *row++;
+			int pos = 0;
+			unsigned char *dst = (unsigned char *)bits;
+			while (pos < srcRect.right)
+			{
+				unsigned char code = *data++;
+				bool repeat = (code & 0x40) != 0;
+				int length = code & 0x3f;
+				bool transparent = (code & 0x80) != 0;
+				if (pos + length <= srcRect.left)
+				{
+					if (!repeat)
+						data += length;
+					else if (!transparent)
+						data++;
+					dst += length;
+				}
+				else if (transparent)
+				{
+					dst += length;
+				}
+				else
+				{
+					int skip;
+					if (pos < srcRect.left)
+						skip = srcRect.left - pos;
+					else
+						skip = 0;
+					dst += skip;
+					int count;
+					if (pos + length <= srcRect.right)
+						count = length - skip;
+					else
+						count = srcRect.right - skip - pos;
+					if (repeat)
+					{
+						unsigned char pixel = *data++;
+						while (count-- > 0)
+							*dst++ = pixel;
+					}
+					else
+					{
+						data += skip;
+						while (count-- > 0)
+							*dst++ = *data++;
+					}
+				}
+				pos += length;
+			}
+			bits = (unsigned char *)bits + pitch;
+		}
+	}
+}
 
 // The devices and modes are not declared as types; a device's first mode is at +0x148 and the
 // next device at +0x14c, and a mode's next one at +0xa4.
