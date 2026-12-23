@@ -8,7 +8,7 @@ version and says what changed, then the consumer's pull request that moves its p
 
 ## Format version
 
-`7`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
+`8`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
 reads it and stops with an error on a version it does not know.
 
 ## Source
@@ -36,6 +36,12 @@ reads it and stops with an error on a version it does not know.
 - **`op/manifest.tsv`:** one row per claimed function of the Orion Pirates executable (module
   `STARFLEETOP`): `address` (hex, 8 digits), `size` (bytes), `symbol`, `source` (relative to
   `op/`), `modes`, `decorated`.
+- **The `size` column** is the size `ghidra/exports/functions.csv` records for the address, not
+  the size of the compiled function. It leaves out a function's catch funclets, which have rows of
+  their own there, and the return path after them, which has none; it can also stop short of an
+  inline jump table. A `vc6` function with a `catch` handler therefore compiles to more bytes than
+  its row says: 0x006169e0 has `size` 136, and 192 bytes were compared. The `size` of an entry in
+  `analysis/results/matched_set.json` is the number of original bytes compared.
 - **The `decorated` column** (last; the columns before it keep their positions and meanings): the
   decorated (mangled) symbol the claim compiles to, such as `??1?$tQuery@VtServCharacter@@@nDatabase@@UAE@XZ`,
   exactly the symbol the harness finds the claim's compiled function by. It is the `symbol` of
@@ -76,6 +82,16 @@ reads it and stops with an error on a version it does not know.
 
 ## Version history
 
+- `8`: the harness compares a function's own catch funclets and the return path after them, where
+  it used to stop at the first funclet. `harness/lib/funcs.py`: `FunctionIndex` takes an optional
+  third argument, `funclet_parents` (the path `paths.FUNCLET_PARENTS`, new), and has a new method
+  `extent(address)`. `harness/lib/target.py`: `build` calls `index.extent`, so an index object that
+  is not a `FunctionIndex` needs that method, and `target_length` takes an optional `own_end`. A
+  consumer that scores with these modules passes `paths.FUNCLET_PARENTS` to agree with the harness;
+  one that does not gets the old range, and scores such a function below exact. Functions with a
+  `catch` handler can now be exact, so `vc6` rows appear for them in `op/manifest.tsv`; no column
+  or `size` value changed. A consumer that places compiled code by `size` must take the length from
+  the compiled object instead ("The `size` column", above).
 - `7`: the `evidence` column of `op/UNITS.tsv` has a fifth value, `marker`: an `unsorted/` unit with
   no name evidence whose first function is an object start the executable shows. The map now
   starts a unit at each such start (`op/README.md`, "Object starts"): it grows from 3,353 to 3,626

@@ -419,11 +419,12 @@ def rows(entry, outcome, out, secs, now):
         part = None
         if known:
             part = dict(total_cost_usd=costs[i], num_turns=turns[i],
-                        usage={k: shares[k][i] for k in keys})
+                        usage={k: shares[k][i] for k in keys}, result=out.get('result'))
         x = v.get(a) or {}
         before = x.get('before', (base.get(a) or {}).get('score', 0.0))
         after = x.get('score', before)
-        got.append(loopio.row(t, outs.get(a, outcome), before, after, part, seconds[i], now))
+        got.append(loopio.row(t, outs.get(a, outcome), before, after, part, seconds[i], now,
+                              shared=True))
     return got
 
 

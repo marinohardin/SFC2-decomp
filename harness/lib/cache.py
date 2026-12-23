@@ -8,8 +8,8 @@ cannot read (`#include MACRO`) is always rebuilt. The key and the objects stay i
 build folder, per checkout, because listings carry the checkout's paths.
 
 A function is rescored only when its score key changes: its compiled object (timestamp masked),
-the symbol scored, its address and size, the original exe, the function index, the judge's own
-code and objdiff. Scores are content-addressed, so they are shared by every checkout, under
+the symbol scored, its address and size, the original exe, the function index and its funclet
+parents, the judge's own code and objdiff. Scores are content-addressed, so they are shared by every checkout, under
 HARNESS_SHARED/cache/. Only a completed objdiff comparison is stored.
 
 HARNESS_NO_CACHE=1 turns both off: every unit is compiled and every function scored. CI runs
@@ -262,7 +262,7 @@ def _judge_id():
 def _inputs_id(exe_sha):
     def compute():
         h = hashlib.sha256(b'inputs 2\0' + exe_sha.encode() + b'\0')
-        _hash_files(h, [paths.FUNCTIONS_CSV] + list(paths.SYMBOL_TSVS))
+        _hash_files(h, [paths.FUNCTIONS_CSV, paths.FUNCLET_PARENTS] + list(paths.SYMBOL_TSVS))
         return h.hexdigest()
     return _memoized(('inputs', exe_sha), compute)
 

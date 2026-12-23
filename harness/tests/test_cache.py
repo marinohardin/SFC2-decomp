@@ -365,3 +365,13 @@ def test_no_compiler_folder_leaves_the_closure_as_it_was(cached, monkeypatch):
     monkeypatch.setattr(cache, 'compiler_include_dir', lambda cl, version: None)
     monkeypatch.setattr(cache, 'compiler_id', lambda cl, version: 'c')
     assert cache.build_key(['cl', '/I', 'op'], str(cached), {}, str(cached / 'op/u.cpp'))
+
+
+def test_a_changed_funclet_parent_table_compares_every_function_again(cached, monkeypatch):
+    table = cached / 'parents.tsv'
+    monkeypatch.setattr(paths, 'FUNCLET_PARENTS', str(table))
+    table.write_text('funclet\tparent\n')
+    before = cache._inputs_id('0' * 64)
+    cache._memo.clear()
+    table.write_text('funclet\tparent\n00401004\t00401000\n')
+    assert cache._inputs_id('0' * 64) != before

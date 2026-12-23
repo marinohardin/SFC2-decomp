@@ -74,7 +74,13 @@ An interrupted run (Ctrl-C) stops the compiles it started, in every worker, and 
    `??_E` whose mangled class is the class named on the definition.
 3. Takes the function's original bytes from the exe at the address and size in
    `ghidra/exports/functions.csv` (extended to the rebuilt size when the analysis stopped short,
-   never into the next function; trailing `int3`/`nop` padding dropped).
+   never into the next function; trailing `int3`/`nop` padding dropped). A `catch` handler has a
+   row of its own there (`Catch@...`), and the return path after it has none, yet both are the
+   function's bytes: the funclet rows right after a function whose parent it is
+   (`analysis/results/progress/op/eh_funclet_parents.tsv`, read from the original's EH tables) are
+   not a next function. A rebuilt function that goes past the size in `functions.csv` is compared
+   through the last of them at least (`funcs.FunctionIndex.extent`). `scripts/progress.py` keeps
+   counting a funclet once, with its parent.
 4. Writes a one-section COFF target object around those bytes whose relocations mirror the
    rebuilt object's (`lib/target.py`). Each relocation's target address in the exe is computed
    from the exe bytes and checked:
@@ -322,7 +328,7 @@ A second run does only the work that changed (`lib/cache.py`):
   the unit's build folder, `build.key`, and a reused build prints "unchanged, not rebuilt".
 - **Score cache.** A function is rescored only when its score key changes: its object (COFF
   timestamp masked), the symbol scored, its address and size, the judge's own code (every module of `lib/`) and objdiff,
-  the inputs (the exe, the function index, the SDK symbol tables), and the source claims credited
+  the inputs (the exe, the function index, the funclet-to-parent table, the SDK symbol tables), and the source claims credited
   to the symbols the object names (`lib/verify.py` `claim_credits`; nothing for most objects).
   Entries are content-addressed under `$HARNESS_SHARED/cache/scores/`, shared by every checkout;
   only a completed objdiff comparison is stored.
@@ -980,6 +986,15 @@ The stop rule (`plan` in `lib/workqueue.py`) usually ends a run sooner:
    tokens, cost and turns are left empty in the attempt log: they are unknown, because a
    stopped session writes no result. Any other session that ends without a result is logged
    the same way.
+
+A run also ends after a session that kept nothing (`failed` or `no-change`) and whose final
+message holds a `HEADER REQUEST:` or `UNIT REQUEST:` line for a file the lane may not edit ("Lane
+file list"): the next session would only ask again (`loopio.blocked_by`). The function goes on
+`revisit_functions.tsv` with the request in `note`, so take it again with `--revisit` once the
+change has landed; under `--revisit` it goes on `difficult_functions.tsv`, with the request in
+`reason`. A request for a file on the lane's own list, a line whose `(for 0x...)` names only
+other functions, and any request when `HARNESS_LANE_FILES` is unset leave the stop rule as it is.
+In a small-function group a request ends only the targets it names.
 
 The best score is the highest of every attempt's result and starting score, so a function
 that another branch had already raised is judged against that. Usage-limit stops (`limit`),

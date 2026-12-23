@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-12-23T00:03:27Z",
+ "generated_at": "2026-12-23T06:19:45Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "0e2fc3ccccfaa64a32a569db68a8237e84f2fcd0202ea83b14e53b90fbd512df"
+   "sha256": "2520fb8d2cbb88c09f739f3f4f438fe03a71628805bef1289ff8aeda781b1df0"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "23b43f9709dcbad2226dd5ccaf3a7822a0d19df78f27258b512ed619a78c46e7"
+   "sha256": "890c9b0e444c13cae9e00a95f83cf90f7b1f84877251bf3faa51b8027a9de038"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473841,
    "status": {
     "exact": {
-     "functions": 9937,
-     "pct_functions": 43.0714,
-     "function_bytes": 827285,
-     "funclet_bytes": 26467,
-     "bytes": 853752,
-     "pct_bytes": 24.5766,
-     "pct_text": 22.755
+     "functions": 9952,
+     "pct_functions": 43.1364,
+     "function_bytes": 831309,
+     "funclet_bytes": 26972,
+     "bytes": 858281,
+     "pct_bytes": 24.707,
+     "pct_text": 22.8757
     },
     "functional": {
      "functions": 0,
@@ -102,13 +102,13 @@
      "pct_text": 0.0
     },
     "partial": {
-     "functions": 576,
-     "pct_functions": 2.4966,
-     "function_bytes": 184884,
-     "funclet_bytes": 10694,
-     "bytes": 195578,
-     "pct_bytes": 5.63,
-     "pct_text": 5.2127
+     "functions": 561,
+     "pct_functions": 2.4316,
+     "function_bytes": 180860,
+     "funclet_bytes": 10189,
+     "bytes": 191049,
+     "pct_bytes": 5.4996,
+     "pct_text": 5.092
     },
     "lifted": {
      "functions": 0,
@@ -192,12 +192,12 @@
    "bytes": 3330800,
    "status": {
     "exact": {
-     "functions": 9931,
-     "pct_functions": 44.8069,
-     "function_bytes": 826966,
-     "funclet_bytes": 26467,
-     "bytes": 853433,
-     "pct_bytes": 25.6225
+     "functions": 9946,
+     "pct_functions": 44.8746,
+     "function_bytes": 830990,
+     "funclet_bytes": 26972,
+     "bytes": 857962,
+     "pct_bytes": 25.7584
     },
     "functional": {
      "functions": 0,
@@ -208,12 +208,12 @@
      "pct_bytes": 0.0
     },
     "partial": {
-     "functions": 576,
-     "pct_functions": 2.5988,
-     "function_bytes": 184884,
-     "funclet_bytes": 10694,
-     "bytes": 195578,
-     "pct_bytes": 5.8718
+     "functions": 561,
+     "pct_functions": 2.5311,
+     "function_bytes": 180860,
+     "funclet_bytes": 10189,
+     "bytes": 191049,
+     "pct_bytes": 5.7358
     },
     "lifted": {
      "functions": 0,
@@ -8595,6 +8595,10 @@
   {
    "address": "0046a428",
    "name": "FUN_0046a428"
+  },
+  {
+   "address": "0046a46a",
+   "name": "FUN_0046a46a"
   },
   {
    "address": "0046a4a8",
@@ -18083,6 +18087,10 @@
   {
    "address": "0051d9f4",
    "name": "FUN_0051d9f4"
+  },
+  {
+   "address": "0051d9f8",
+   "name": "tAICalculation::vfunction5"
   },
   {
    "address": "0051da42",
@@ -31665,6 +31673,10 @@
    "name": "FUN_00614510"
   },
   {
+   "address": "00616150",
+   "name": "FUN_00616150"
+  },
+  {
    "address": "00616470",
    "name": "FUN_00616470"
   },
@@ -31677,8 +31689,16 @@
    "name": "FUN_006169a0"
   },
   {
+   "address": "006169e0",
+   "name": "FUN_006169e0"
+  },
+  {
    "address": "00616aa0",
    "name": "FUN_00616aa0"
+  },
+  {
+   "address": "00616ac0",
+   "name": "FUN_00616ac0"
   },
   {
    "address": "00616b70",
@@ -31693,8 +31713,16 @@
    "name": "FUN_00616c50"
   },
   {
+   "address": "00616c80",
+   "name": "FUN_00616c80"
+  },
+  {
    "address": "00616fb0",
    "name": "FUN_00616fb0"
+  },
+  {
+   "address": "00616fd0",
+   "name": "FUN_00616fd0"
   },
   {
    "address": "00618830",
@@ -32487,6 +32515,10 @@
   {
    "address": "0062c480",
    "name": "tINISimpleNamespace::tINIFileSimple::mDone"
+  },
+  {
+   "address": "0062c510",
+   "name": "tINISimpleNamespace::tINIFileSimple::mFlush"
   },
   {
    "address": "0062c790",
@@ -36913,6 +36945,10 @@
    "name": "tTexBmp::vfunction3"
   },
   {
+   "address": "006a5a20",
+   "name": "tTexBmp::vfunction7"
+  },
+  {
    "address": "006a5b90",
    "name": "tTexBmp::vfunction8"
   },
@@ -36927,6 +36963,10 @@
   {
    "address": "006a5f50",
    "name": "tTexBmp::vfunction5"
+  },
+  {
+   "address": "006a62f0",
+   "name": "FUN_006a62f0"
   },
   {
    "address": "006a6cb0",
@@ -37289,6 +37329,10 @@
    "name": "t3DListenerProfile::mGet3DPosition"
   },
   {
+   "address": "006b3e10",
+   "name": "FUN_006b3e10"
+  },
+  {
    "address": "006b4010",
    "name": "FUN_006b4010"
   },
@@ -37307,6 +37351,10 @@
   {
    "address": "006b4460",
    "name": "FUN_006b4460"
+  },
+  {
+   "address": "006b4540",
+   "name": "FUN_006b4540"
   },
   {
    "address": "006b5fe0",
@@ -38397,6 +38445,14 @@
    "name": "nException::tBaseException::~tBaseException"
   },
   {
+   "address": "006fd380",
+   "name": "nException::tBaseException::ReportHeader"
+  },
+  {
+   "address": "006fd590",
+   "name": "nException::tBaseException::ReportException"
+  },
+  {
    "address": "006fd5f0",
    "name": "nException::tBaseException::GetDescription"
   },
@@ -38447,6 +38503,10 @@
   {
    "address": "006fd7c0",
    "name": "FUN_006fd7c0"
+  },
+  {
+   "address": "006fd810",
+   "name": "nException::tValidationFailed::ReportException"
   },
   {
    "address": "006fd910",
@@ -40472,10 +40532,6 @@
    "name": "FUN_00460ede"
   },
   {
-   "address": "0046a46a",
-   "name": "FUN_0046a46a"
-  },
-  {
    "address": "0046bdbf",
    "name": "FUN_0046bdbf"
   },
@@ -40846,10 +40902,6 @@
   {
    "address": "0051d97a",
    "name": "tClientThread::scalar_deleting_destructor"
-  },
-  {
-   "address": "0051d9f8",
-   "name": "tAICalculation::vfunction5"
   },
   {
    "address": "0051dae7",
@@ -41488,10 +41540,6 @@
    "name": "FUN_006160a0"
   },
   {
-   "address": "00616150",
-   "name": "FUN_00616150"
-  },
-  {
    "address": "006161f0",
    "name": "FUN_006161f0"
   },
@@ -41512,20 +41560,8 @@
    "name": "FUN_00616700"
   },
   {
-   "address": "006169e0",
-   "name": "FUN_006169e0"
-  },
-  {
-   "address": "00616ac0",
-   "name": "FUN_00616ac0"
-  },
-  {
    "address": "00616b90",
    "name": "FUN_00616b90"
-  },
-  {
-   "address": "00616c80",
-   "name": "FUN_00616c80"
   },
   {
    "address": "00616d30",
@@ -41538,10 +41574,6 @@
   {
    "address": "00616ee0",
    "name": "FUN_00616ee0"
-  },
-  {
-   "address": "00616fd0",
-   "name": "FUN_00616fd0"
   },
   {
    "address": "0061ca60",
@@ -41754,10 +41786,6 @@
   {
    "address": "0062c130",
    "name": "tINISimpleNamespace::tINIFileSimple::mInit"
-  },
-  {
-   "address": "0062c510",
-   "name": "tINISimpleNamespace::tINIFileSimple::mFlush"
   },
   {
    "address": "0062c670",
@@ -42100,14 +42128,6 @@
    "name": "tSWView3D::vfunction29"
   },
   {
-   "address": "006a5a20",
-   "name": "tTexBmp::vfunction7"
-  },
-  {
-   "address": "006a62f0",
-   "name": "FUN_006a62f0"
-  },
-  {
    "address": "006a8930",
    "name": "FUN_006a8930"
   },
@@ -42136,16 +42156,8 @@
    "name": "tSWView3D::vfunction98"
   },
   {
-   "address": "006b3e10",
-   "name": "FUN_006b3e10"
-  },
-  {
    "address": "006b3f80",
    "name": "FUN_006b3f80"
-  },
-  {
-   "address": "006b4540",
-   "name": "FUN_006b4540"
   },
   {
    "address": "006c1ae0",
@@ -42246,18 +42258,6 @@
   {
    "address": "006f53f0",
    "name": "tOSVersion::Instance"
-  },
-  {
-   "address": "006fd380",
-   "name": "nException::tBaseException::ReportHeader"
-  },
-  {
-   "address": "006fd590",
-   "name": "nException::tBaseException::ReportException"
-  },
-  {
-   "address": "006fd810",
-   "name": "nException::tValidationFailed::ReportException"
   },
   {
    "address": "006fe720",

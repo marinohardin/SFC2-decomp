@@ -15,8 +15,7 @@ import sys
 # name in any folder; one with a slash matches the whole path from the repository root.
 # Images are never read by a build; if a resource script ever pulls one in, take its folder off
 # this list. analysis/results/progress/ is read only by scripts/progress.py and
-# tools/progress_chart.py: the progress gate reads the base branch's progress.json and this tree's
-# funclet map, and it runs whatever this says. The rebuild never reads the folder.
+# tools/progress_chart.py, whose gate runs whatever this says, but for the files in READ_BY_REBUILD.
 DOC_ONLY = (
     '*.md',
     '*.svg',
@@ -32,9 +31,15 @@ DOC_ONLY = (
     'LICENSE*',
 )
 
+# Files under a DOC_ONLY folder that the rebuild does read: the harness takes the end of a function
+# with a catch handler from the funclet map (harness/lib/funcs.py, FunctionIndex.extent).
+READ_BY_REBUILD = ('analysis/results/progress/op/eh_funclet_parents.tsv',)
+
 
 def is_doc_only(path):
     """True when `path` (relative to the repository root, `/`-separated) needs no rebuild."""
+    if path in READ_BY_REBUILD:
+        return False
     name = path.rsplit('/', 1)[-1]
     for pattern in DOC_ONLY:
         if '/' in pattern:

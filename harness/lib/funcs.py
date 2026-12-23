@@ -54,12 +54,28 @@ class Function:
         return '(' in self.demangled and 'undefined' not in self.demangled
 
 
+def load_funclet_parents(path):
+    """{funclet address: parent function address} from eh_funclet_parents.tsv, which
+    scripts/progress.py --build-funclet-map writes from the original's own EH tables."""
+    out = {}
+    with open(path) as f:
+        for line in f:
+            parts = line.split()
+            if len(parts) < 2 or parts[0].startswith('#') or parts[0] == 'funclet':
+                continue
+            out[int(parts[0], 16)] = int(parts[1], 16)
+    return out
+
+
 class FunctionIndex:
-    def __init__(self, functions_csv, symbol_tsvs=()):
+    def __init__(self, functions_csv, symbol_tsvs=(), funclet_parents=None):
+        """`funclet_parents`: the path of the funclet-to-parent table, for callers that compare
+        bytes (`extent`); without it no row counts as a function's own funclet."""
         with open(functions_csv, newline='') as f:
             self.functions = [Function(r) for r in csv.DictReader(f)]
         self.by_address = {fn.address: fn for fn in self.functions}
         self.starts = sorted(self.by_address)
+        self.funclet_parents = load_funclet_parents(funclet_parents) if funclet_parents else {}
         # symbol name -> set of addresses; fs:[0], the SEH chain head, is absolute zero
         self.known = {'__except_list': {0}}
         for fn in self.functions:
@@ -126,6 +142,19 @@ class FunctionIndex:
         """The first function start after `address`, or None."""
         i = bisect.bisect_right(self.starts, address)
         return self.starts[i] if i < len(self.starts) else None
+
+    def extent(self, address):
+        """(end of the function's own funclets, first start after them), each None when there is
+        none. VC6 emits a `catch` handler inside its function, but functions.csv gives it a row of
+        its own (`Catch@...`), and the code after it (the return path) no row at all. The rows
+        right after the function whose parent it is are therefore its own bytes, and the function
+        ends before the first row that is not one of them."""
+        end, nxt = None, self.next_start(address)
+        while nxt is not None and self.by_address[nxt].kind == 'eh-funclet' \
+                and self.funclet_parents.get(nxt) == address:
+            end = nxt + self.by_address[nxt].size
+            nxt = self.next_start(nxt)
+        return end, nxt
 
     def resolve(self, ident):
         """A function by id: 0x006fc690, 006fc690, fn_006fc690, FUN_006fc690, a name or a

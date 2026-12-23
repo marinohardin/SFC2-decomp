@@ -149,7 +149,8 @@ def record_row(q, row, tiers, take_revisit):
         workqueue.settle_partners(paths, entry, where, row, row['partners'], tiers,
                                   take_revisit, {e['address']: e['size'] for e in q})
     if where in ('difficult', 'revisit'):
-        print(f'INFO  {row["address"]} listed in {where}_functions.tsv (lane {paths.LANE})')
+        why = f': {row["blocked"]}' if row.get('blocked') else ''
+        print(f'INFO  {row["address"]} listed in {where}_functions.tsv (lane {paths.LANE}){why}')
     elif where == 'cleared':
         print(f'INFO  {row["address"]} taken off this lane\'s revisit_functions.tsv')
     elif where and where.startswith('left:'):

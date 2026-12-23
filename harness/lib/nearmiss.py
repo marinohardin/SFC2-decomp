@@ -362,7 +362,7 @@ def _norm(a):
 def load_inputs():
     from . import verify
     exe = verify.check_exe(verify.Report())
-    index = funcs.FunctionIndex(paths.FUNCTIONS_CSV, paths.SYMBOL_TSVS)
+    index = funcs.FunctionIndex(paths.FUNCTIONS_CSV, paths.SYMBOL_TSVS, paths.FUNCLET_PARENTS)
     return exe, index, load_rows(), symtab.load_claims(), load_vtables()
 
 
