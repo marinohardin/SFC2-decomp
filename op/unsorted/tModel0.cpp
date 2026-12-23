@@ -223,6 +223,14 @@ failed:
     return false;
 }
 
+// HYPOTHESIS: a texture's handle and a word that is 0 here. An entry ends with two of them, which
+// the original copies as structures; the exe gives no name for the type.
+struct fn_0042e4b2_Layer
+{
+    long field_00;
+    long field_04;
+};
+
 // Draws the model with the entries' textures, then again with a damage texture over it.
 // HYPOTHESIS: param_3 is the damage, from 0 to 1, and param_4 the texture set (ship, starbase,
 // organic), as the tables' use shows.
@@ -263,18 +271,16 @@ void tModel0::vfunction3(tView3D* param_1, tEntry_0042f918* param_2, float param
             white.field_0x01 = 255;
             white.field_0x02 = 255;
             white.field_0x03 = 255;
-            // two pairs of a texture's handle and a word that is 0 here
-            long textures[2][2] =
-            {
-                { g_008f581c[param_4][level], 0 },
-                { g_008f57f8[param_4][level], 0 }
-            };
+            fn_0042e4b2_Layer layers[2];
+            layers[0].field_00 = g_008f581c[param_4][level];
+            layers[0].field_04 = 0;
+            layers[1].field_00 = g_008f57f8[param_4][level];
+            layers[1].field_04 = 0;
             // MATCH-ONLY: a tEntry_0042f918, written by offset because only
             // unsorted/t3DVisual_Model.cpp declares its members. The test of a local array's address
-            // suggests an inlined constructor with an optional pointer to the textures. The original
-            // copies the two pairs as structures, which the word copies here do not reproduce.
+            // suggests an inlined constructor with an optional pointer to the textures.
             long entry[9];
-            const long* source = textures[0];
+            const fn_0042e4b2_Layer* source = layers;
             float ambient = g_f0083e7ac;
             entry[0] = 0x23;
             *(tGLRgbQuad*)&entry[1] = white;
@@ -283,10 +289,8 @@ void tModel0::vfunction3(tView3D* param_1, tEntry_0042f918* param_2, float param
             *(float*)&entry[4] = 0.0f;
             if (source)
             {
-                entry[5] = source[0];
-                entry[6] = source[1];
-                entry[7] = source[2];
-                entry[8] = source[3];
+                *(fn_0042e4b2_Layer*)&entry[5] = source[0];
+                *(fn_0042e4b2_Layer*)&entry[7] = source[1];
             }
             param_1->vfunction80(entry);
             param_1->vfunction81(field_10, field_18, true);
