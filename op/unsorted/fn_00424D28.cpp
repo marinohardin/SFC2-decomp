@@ -1,7 +1,6 @@
 #include "Tiger/tstring.h"
 #include "Tiger/tgStrMgr.h"
 #include <vector>
-#include <map>
 
 // HYPOTHESIS: the owner is unknown; a vector of strings sits at +0x48 and this clears it (erase over begin and end).
 class fn_00424d28_class
@@ -179,25 +178,28 @@ void fn_00424ee1_vector::fn_00424ee1()
 	fEnd = 0;
 }
 
-// HYPOTHESIS: the range erase of the tree in fn_00424ea9_map, the library's for a map from int to
-// tString. 0x004250ee is its _Erase, 0x0060ac82 its single-element erase.
-// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// FUNCTION: STARFLEETOP 0x00424f9b
-template<> std::_Tree<int, std::pair<const int, tString>, std::map<int, tString>::_Kfn, std::less<int>, std::allocator<tString> >::iterator std::_Tree<int, std::pair<const int, tString>, std::map<int, tString>::_Kfn, std::less<int>, std::allocator<tString> >::erase( iterator _F, iterator _L )
+// HYPOTHESIS: a reduced declaration of unsorted/fn_00425000.cpp's tree, for its fn_004250ee.
+struct fn_00425066_tree
 {
-	if ( size() == 0 || _F != begin() || _L != end() )
-	{
-		while ( _F != _L )
-			erase( _F++ );
-		return ( _F );
-	}
-	else
-	{
-		_Erase( _Root() );
-		_Root() = _Nil, _Size = 0;
-		_Lmost() = _Head, _Rmost() = _Head;
-		return ( begin() );
+	struct node;
+	void fn_004250ee(node* n);
+};
+
+// HYPOTHESIS: the range erase of the tree in fn_00424ea9_map; erasing everything empties the tree at
+// once. 0x004250ee is its _Erase, 0x0060ac82 its single-element erase.
+// FUNCTION: STARFLEETOP 0x00424f9b
+fn_00424ea9_map::iterator fn_00424ea9_map::fn_00424f9b(iterator first, iterator last)
+{
+	if (fSize == 0 || first.fNode != fHead->left || last.fNode != fHead) {
+		while (first != last)
+			fn_0060ac82(first++);
+		return first;
+	} else {
+		((fn_00425066_tree*)this)->fn_004250ee((fn_00425066_tree::node*)fHead->parent);
+		fHead->parent = fNil;
+		fSize = 0;
+		fHead->left = fHead;
+		fHead->right = fHead;
+		return iterator(fHead->left);
 	}
 }
-
-template class std::_Tree<int, std::pair<const int, tString>, std::map<int, tString>::_Kfn, std::less<int>, std::allocator<tString> >;	// MATCH-ONLY: makes VC6 emit the range erase above

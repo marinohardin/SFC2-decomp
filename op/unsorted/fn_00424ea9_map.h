@@ -20,6 +20,8 @@ struct fn_00424ea9_map
 	public:
 		iterator(node* n) : fNode(n) {}
 		void fn_0052e144();
+		iterator operator++(int) { iterator tmp = *this; fn_0052e144(); return tmp; }
+		bool operator!=(const iterator& other) const { return fNode != other.fNode; }
 		node* fNode;
 	};
 	iterator fn_00424f9b(iterator first, iterator last);
