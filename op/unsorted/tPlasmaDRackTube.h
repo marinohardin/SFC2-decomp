@@ -1,18 +1,17 @@
-//	tPlasmaDRackTube.h: tPlasmaDRackTube, the plasma-D rack, a plasma launcher.
-// Evidence:  class (RTTI; original file unknown). It derives from tPlasmaLauncher and is the
-//            same size (0x4b0); 0x004ea379 is its member.
+//	tPlasmaDRackTube.h: tPlasmaDRackTube, the plasma-D rack, a weapon system.
+// Evidence:  class (RTTI; original file unknown). Its constructor 0x004e9aff calls tBaseWeapon's
+//            (0x004d70eb) and stores no vftable but its own, so it derives from tBaseWeapon, as
+//            tAntiDroneRack does; its creator allocates 0x4b0 bytes.
 
 #ifndef tPlasmaDRackTube_h
 #define tPlasmaDRackTube_h 1
 
-#include "unsorted/tPlasmaLauncher.h"
+#include "unsorted/tBaseWeapon.h"
 
-// HYPOTHESIS: tPlasmaDRackTube (RTTI) is the plasma-D rack, a plasma launcher; this unit's
-// function sits among its vtable entries and reads the launcher's members at +0x478 and +0x488.
-class tPlasmaDRackTube : public tPlasmaLauncher
+class tPlasmaDRackTube : public tBaseWeapon
 {
 public:
-	// 0x004e9aff: as tPlasmaLauncher's.
+	// 0x004e9aff: (owner, a four-integer value), as tAntiDroneRack's.
 	tPlasmaDRackTube(int param_1, fn_004e1e99_arg* param_2);
 	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
 	virtual float vfunction79();
@@ -25,6 +24,27 @@ public:
 	virtual int vfunction136(char param_1);
 	virtual void vfunction148();
 	void fn_004ea379(int param_1, int param_2);
+
+	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
+	char pad14c[0x470 - 0x14c];
+	// HYPOTHESIS: +0x470, +0x478 and +0x47c are the ints fNumberOfRacks, fNumberLoaded and
+	// fReloads of the stream function, +0x480 and +0x484 its floats fTurnTimeLeftForReload and
+	// fDefaultTurnTimeForReload, and +0x490 is a float vfunction100 copies to field_488. They
+	// keep this form because the class's other unit reaches them through these members.
+	bool field_470;
+	char pad471[0x488 - 0x471];
+	float field_488;
+	float field_48c;
+	char pad490[0x494 - 0x490];
+	// Streamed as fCapacity.
+	long field_494;
+	// Streamed as fReloadMultiple.
+	unsigned char field_498;
+	unsigned char field_499;
+	char pad49a[0x4a0 - 0x49a];
+	double field_4a0;
+	unsigned char field_4a8;
+	char pad4a9[0x4b0 - 0x4a9];
 };
 
 typedef char tPlasmaDRackTube_size_is_0x4b0[ sizeof( tPlasmaDRackTube ) == 0x4b0 ? 1 : -1 ];

@@ -7065,7 +7065,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e988b	function	fn_004e988b					none
 0x004e98af	function	fn_004e98af		?fn_004e98af@fn_004e98af_owner@@QAEHH@Z	claim		none
 0x004e98c0	function	fn_004e98c0					none
-0x004e9aff	function	tPlasmaDRackTube::tPlasmaDRackTube	tPlasmaDRackTube	??0tPlasmaDRackTube@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
+0x004e9aff	function	tPlasmaDRackTube::tPlasmaDRackTube	tPlasmaDRackTube	??0tPlasmaDRackTube@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		rtti
 0x004e9c07	function	tPlasmaDRackTube::mStreamOutSystemSpecificData	tPlasmaDRackTube	?mStreamOutSystemSpecificData@tPlasmaDRackTube@@UAEIAAVtSFCStream@@II@Z	claim		claim
 0x004e9cfd	function	fn_004e9cfd	tPlasmaDRackTube	?vfunction102@tPlasmaDRackTube@@UAEXXZ	claim		none
 0x004e9d36	function	fn_004e9d36	tPlasmaDRackTube	?vfunction114@tPlasmaDRackTube@@UAEMEHH@Z	claim		none
