@@ -258,6 +258,25 @@ inline fn_0055fe12_value::~fn_0055fe12_value()
 {
 }
 
+// MATCH-ONLY: the library's string destructor, written out so that the claim has a line of its own;
+// fn_emit_005f762d makes this unit emit it.
+// FUNCTION: STARFLEETOP 0x005f762d
+template<>
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()
+{
+	_Tidy( true );
+}
+
+// MATCH-ONLY: exists only to make this unit emit the destructor above out of line; not a function
+// of the original.
+#pragma inline_depth( 0 )
+void fn_emit_005f762d( std::string *text )
+{
+	typedef std::basic_string<char, std::char_traits<char>, std::allocator<char> > basic_string_char;
+	text->~basic_string_char();
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x005f7635
 void fn_005f745f_object::FUN_005f7635( int value )
 {
