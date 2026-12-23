@@ -47,4 +47,33 @@ public:
 	fn_QueueNode	*f_08;	// tail
 };
 
+// The list an iterator parent holds, named by the exe's vtables (tQueueList<tDir> and others) and
+// its node tQueueListObj: 16 bytes, as the next member of tDirIterParent is at +0x10.
+// HYPOTHESIS: the member names are not recovered. tDirIterParent::tDirIterParent (STARFLEETOP
+// 0x0061ba80) clears the words at +0x04 and +0x0c and leaves the one at +0x08.
+template <class tType>
+class tQueueList
+{
+public:
+	class tQueueListObj
+	{
+	public:
+		virtual ~tQueueListObj();
+
+		tType			*fItem;		// +0x04
+		tQueueListObj	*fNext;		// +0x08
+	};
+
+	tQueueList(): fCurrent( 0 ) { fHead = 0; }
+	virtual ~tQueueList();
+
+	// HYPOTHESIS: takes the item by value, as tVolIterParent::mAdd (STARFLEETOP 0x006205a0)
+	// copies its argument onto the stack for the call (0x006205e0).
+	void add( tType item );
+
+	tQueueListObj	*fHead;		// +0x04
+	tQueueListObj	*fTail;		// +0x08
+	tQueueListObj	*fCurrent;	// +0x0c
+};
+
 #endif

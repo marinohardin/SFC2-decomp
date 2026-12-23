@@ -19,6 +19,9 @@ public:
 	tFSSession	*mResolve( tSession &session );
 	// Out of line in the exe (STARFLEETOP 0x006357d0), as twDir::mGetPathIterator calls it.
 	tPath	mMake( tPathType &path );
+	// HYPOTHESIS: the directory overload, which twDir::mGetDirIterator (STARFLEETOP 0x00632040) has
+	// expanded inline: the count is raised, then the manager makes the cookie.
+	tDir	mMake( tDirType &dir )			{ f_04++; return fDirCookies.mMake( dir ); }
 
 	// HYPOTHESIS: each removal lowers the count tFileSession::tFileSession raises, then removes the
 	// cookie from its manager, as tFSSession::~tFSSession has them; these overloads are not named

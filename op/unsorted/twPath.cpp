@@ -1,6 +1,32 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/twPath.cpp
-// Functions: 0x006215f0 to 0x00622c40, 37 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "Tiger/tsay.h"
+#include "Tiger/tFSSession.h"
+#include "Tiger/tCountMap.h"
+
+// MATCH-ONLY: makes VC6 emit mRemove (STARFLEETOP 0x00621680, 0x00621820, 0x00621940), claimed on
+// its definition in Tiger/tCountMap.h, in this unit; its caller is tFSSession::~tFSSession in
+// Tiger/tgfsys.cpp.
+template class tCookieManager<tVolume,twVolume>;
+template class tCookieManager<tDir,twDir>;
+template class tCookieManager<tPath,twPath>;
+
+// FUNCTION: STARFLEETOP 0x00622500
+tgVolume::tgVolume(): f_34( 0 )
+{
+}
+
+// The session at +0x4c is left invalid: the original does not copy it.
+// MATCH-ONLY: the cookies are copied word by word; assigned whole, as the original probably has
+// them, VC6 stops expanding the cookies' default constructors inline.
+// FUNCTION: STARFLEETOP 0x00622870
+twDir::twDir( const twDir &other )
+{
+	f_04.fCookie = other.f_04.fCookie;
+	f_04.fSession.fCookie = other.f_04.fSession.fCookie;
+	f_14.fCookie = other.f_14.fCookie;
+	f_14.fSession.fCookie = other.f_14.fSession.fCookie;
+	f_24 = other.f_24;
+	f_54.fCookie = other.f_54.fCookie;
+	f_54.fSession.fCookie = other.f_54.fSession.fCookie;
+	f_8c = other.f_8c;
+	f_64 = other.f_64;
+}

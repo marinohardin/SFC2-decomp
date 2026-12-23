@@ -339,22 +339,22 @@
 
 // tCountMap, tValueCountMap and tCookieManager are declared in Tiger/tCountMap.h, as
 // unsorted/fn_00436000.cpp uses them too; these lines keep the line numbers.
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+
+// MATCH-ONLY: declared with its reason in Tiger/tCountMap.h.
+template <class tCookieType, class tObjectType>
+inline tObjectType &tCookieManager<tCookieType,tObjectType>::fn_0061d8b0_mResolve( tCookieType &cookie )
+{
+	int32u	index = cookie.fCookie & 0xff;
+	tMap::iterator it( fValues.fMaps[index].fHead );
+
+	for ( ; it.fNode != 0; it++ )
+		if ( !( (*it).fKey != cookie ) )
+			break;
+	if ( it.fNode == 0 || it.fNode->fCount == 0 )
+		throw "Use of invalid cookie to resolve an item";
+	return fValues.fMaps[cookie.fCookie & 0xff].fn_0061d8b0_index( cookie );
+}
+
 //
 //
 //
@@ -1118,10 +1118,10 @@ tVolume tVolIterator::mFirst( void )
 {
 	tVolIterParent	&parent = BindPart( tFSCookiePart )->fFSCookies.fVolIterCookies.fn_0061c070_mResolve( *this );
 
-	if ( parent.fVolumes.f_04 != 0 )
+	if ( parent.fVolumes.fHead != 0 )
 	{
-		parent.fCurrent = parent.fVolumes.f_04;
-		return *parent.fCurrent->fItem;
+		parent.fVolumes.fCurrent = parent.fVolumes.fHead;
+		return *parent.fVolumes.fCurrent->fItem;
 	}
 	return tVolume();
 }
@@ -1152,10 +1152,10 @@ tDir tDirIterator::mFirst( void )
 {
 	tDirIterParent	&parent = BindPart( tFSCookiePart )->fFSCookies.fDirIterCookies.fn_0061c070_mResolve( *this );
 
-	if ( parent.fDirs.f_04 != 0 )
+	if ( parent.fDirs.fHead != 0 )
 	{
-		parent.fCurrent = parent.fDirs.f_04;
-		return *parent.fCurrent->fItem;
+		parent.fDirs.fCurrent = parent.fDirs.fHead;
+		return *parent.fDirs.fCurrent->fItem;
 	}
 	return tDir( 0 );
 }
@@ -1333,7 +1333,7 @@ tDir twVolume::mGetRoot( void )
 	tDir	parent;
 	twDir	dir( name, f_34, parent );
 
-	dir.f_50 = f_2c.fCookie;
+	dir.f_4c.fCookie = f_2c.fCookie;
 	tFSCookiePart	*part = BindPart( tFSCookiePart );
 	part->fFSCookies.f_04++;
 	tDir	result = part->fFSCookies.fDirCookies.mMake( dir );
@@ -1430,7 +1430,7 @@ tDir twDir::mGetNamedDir( tString &name )
 		throw "You cannot get a named object without giving a valid name!";
 	twDir	dir( name, f_04, f_54 );
 
-	dir.f_50 = f_50;
+	dir.f_4c.fCookie = f_4c.fCookie;
 	tFSCookiePart	*part = BindPart( tFSCookiePart );
 	part->fFSCookies.f_04++;
 	tDir	result = part->fFSCookies.fDirCookies.mMake( dir );
@@ -1447,7 +1447,7 @@ tPath twDir::mGetNamedFile( tString &name )
 		throw "You cannot get a named object without giving a valid name!";
 	twPath	path( name, f_54 );
 
-	path.f_40 = f_50;
+	path.f_40 = f_4c.fCookie;
 	tFSCookiePart	*part = BindPart( tFSCookiePart );
 	tPath	made = part->fFSCookies.fPathCookies.mMake( path );
 	tPath	result = made;
@@ -1498,7 +1498,7 @@ tDirIterator twDir::mGetDirIterator( void )
 	tDirIterParent	parent;
 
 	tFSCookiePart	*part = BindPart( tFSCookiePart );
-	parent.f_10[1] = f_50;
+	parent.f_10 = f_4c;
 	part->fFSCookies.f_04++;
 	tDirIterator	iter = part->fFSCookies.fDirIterCookies.mMake( parent );
 
@@ -1536,13 +1536,11 @@ tDirIterator twDir::mGetDirIterator( void )
 						{
 							twDir	dir( name, f_04, f_54 );
 
-							dir.f_50 = f_50;
-							tFSCookiePart	*part = BindPart( tFSCookiePart );
-							part->fFSCookies.f_04++;
-							tDir	made = part->fFSCookies.fDirCookies.mMake( dir );
+							dir.f_4c = f_4c;
+							tDir	made = BindPart( tFSCookiePart )->fFSCookies.mMake( dir );
 							dir.f_54 = made;
 							tDir	self( dir.f_54 );
-							iter.mAdd( made );
+							iter.mAdd( self );
 						}
 					}
 				} while ( FindNextFileA( find, &data ) );
@@ -1561,13 +1559,11 @@ tDirIterator twDir::mGetDirIterator( void )
 				{
 					twDir	dir( name, f_04, f_54 );
 
-					dir.f_50 = f_50;
-					tFSCookiePart	*part = BindPart( tFSCookiePart );
-					part->fFSCookies.f_04++;
-					tDir	made = part->fFSCookies.fDirCookies.mMake( dir );
+					dir.f_4c = f_4c;
+					tDir	made = BindPart( tFSCookiePart )->fFSCookies.mMake( dir );
 					dir.f_54 = made;
 					tDir	self( dir.f_54 );
-					iter.mAdd( made );
+					iter.mAdd( self );
 				}
 			}
 		} while ( FindNextFileW( find, &wide ) );
@@ -1584,7 +1580,7 @@ tPathIterator twDir::mGetPathIterator( void )
 {
 	tPathIterParent	parent;
 
-	parent.f_00[5] = f_50;
+	parent.f_00[5] = f_4c.fCookie;
 	tFSCookiePart	*part = BindPart( tFSCookiePart );
 	part->fFSCookies.f_04++;
 	tPathIterator	iter = part->fFSCookies.fPathIterCookies.mMake( parent );
@@ -1618,7 +1614,7 @@ tPathIterator twDir::mGetPathIterator( void )
 						tString	name( data.cFileName );
 						twPath	file( name, f_54 );
 
-						file.f_40 = f_50;
+						file.f_40 = f_4c.fCookie;
 						tPath	made = BindPart( tFSCookiePart )->fFSCookies.mMake( file );
 						tPath	cookie = file.mCookie( made );
 						iter.mAdd( cookie );
@@ -1636,7 +1632,7 @@ tPathIterator twDir::mGetPathIterator( void )
 				tString	name( wide.cFileName );
 				twPath	file( name, f_54 );
 
-				file.f_40 = f_50;
+				file.f_40 = f_4c.fCookie;
 				tPath	made = BindPart( tFSCookiePart )->fFSCookies.mMake( file );
 				tPath	cookie = file.mCookie( made );
 				iter.mAdd( cookie );

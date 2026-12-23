@@ -16034,7 +16034,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0061b050	function	fn_0061b050					none
 0x0061b7f0	function	std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::insert	std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>				mangled
 0x0061ba50	function	tVolIterParent::tVolIterParent	tVolIterParent	??0tVolIterParent@@QAE@XZ	mangled		mangled
-0x0061ba80	function	tDirIterParent::tDirIterParent	tDirIterParent	??0tDirIterParent@@QAE@XZ	mangled		mangled
+0x0061ba80	function	tDirIterParent::tDirIterParent	tDirIterParent	??0tDirIterParent@@QAE@XZ	claim		mangled
 0x0061bab0	function	tPathIterParent::tPathIterParent	tPathIterParent	??0tPathIterParent@@QAE@XZ	mangled		mangled
 0x0061bae0	function	tFileSession::tFileSession	tFileSession	??0tFileSession@@QAE@XZ	claim		claim
 0x0061bc40	function	tFileSession::`scalar_deleting_destructor'	tFileSession	??_GtFileSession@@UAEPAXI@Z	claim		mangled
@@ -16097,14 +16097,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0061f910	function	tPathIterator::mAdd	tPathIterator	?mAdd@tPathIterator@@QAEKVtPath@@@Z	claim		claim
 0x0061fa60	function	tPathIterator::mFirst	tPathIterator	?mFirst@tPathIterator@@QAE?AVtPath@@XZ	claim		claim
 0x0061fb60	function	tPathIterator::mNext	tPathIterator	?mNext@tPathIterator@@QAE?AVtPath@@V2@@Z	claim		claim
-0x0061fcc0	function	tQueue<tVolume>::tQueue<tVolume>_Constructor_or_Destructor	tQueue<tVolume>	??1?$tQueue@VtVolume@@@@UAE@XZ	callers		sdk
-0x0061fcf0	function	fn_0061fcf0		?push@?$tQueue@VtVolume@@@@QAEXAAVtVolume@@@Z	callers		none
-0x0061fdc0	function	tQueue<tDir>::tQueue<tDir>_Constructor_or_Destructor	tQueue<tDir>	??1?$tQueue@VtDir@@@@UAE@XZ	callers		sdk
-0x0061fdf0	function	fn_0061fdf0		?push@?$tQueue@VtDir@@@@QAEXAAVtDir@@@Z	callers		none
-0x0061fec0	function	tQueue<tPath>::tQueue<tPath>_Constructor_or_Destructor	tQueue<tPath>	??1?$tQueue@VtPath@@@@UAE@XZ	callers		sdk
-0x0061fef0	function	fn_0061fef0		?push@?$tQueue@VtPath@@@@QAEXAAVtPath@@@Z	callers		none
-0x0061ffc0	function	tQueue<tVolIterator>::tQueue<tVolIterator>_Constructor_or_Destructor	tQueue<tVolIterator>	??1?$tQueue@VtVolIterator@@@@UAE@XZ	callers		sdk
-0x0061fff0	function	fn_0061fff0		?push@?$tQueue@VtVolIterator@@@@QAEXAAVtVolIterator@@@Z	callers		none
+0x0061fcc0	function	tQueue<tVolume>::tQueue<tVolume>_Constructor_or_Destructor	tQueue<tVolume>	??1?$tQueue@VtVolume@@@@UAE@XZ	claim		sdk
+0x0061fcf0	function	fn_0061fcf0		?push@?$tQueue@VtVolume@@@@QAEXAAVtVolume@@@Z	claim		none
+0x0061fdc0	function	tQueue<tDir>::tQueue<tDir>_Constructor_or_Destructor	tQueue<tDir>	??1?$tQueue@VtDir@@@@UAE@XZ	claim		sdk
+0x0061fdf0	function	fn_0061fdf0		?push@?$tQueue@VtDir@@@@QAEXAAVtDir@@@Z	claim		none
+0x0061fec0	function	tQueue<tPath>::tQueue<tPath>_Constructor_or_Destructor	tQueue<tPath>	??1?$tQueue@VtPath@@@@UAE@XZ	claim		sdk
+0x0061fef0	function	fn_0061fef0		?push@?$tQueue@VtPath@@@@QAEXAAVtPath@@@Z	claim		none
+0x0061ffc0	function	tQueue<tVolIterator>::tQueue<tVolIterator>_Constructor_or_Destructor	tQueue<tVolIterator>	??1?$tQueue@VtVolIterator@@@@UAE@XZ	claim		sdk
+0x0061fff0	function	fn_0061fff0		?push@?$tQueue@VtVolIterator@@@@QAEXAAVtVolIterator@@@Z	claim		none
 0x006200c0	function	tQueue<tDirIterator>::tQueue<tDirIterator>_Constructor_or_Destructor	tQueue<tDirIterator>	??1?$tQueue@VtDirIterator@@@@UAE@XZ	callers		sdk
 0x006200f0	function	fn_006200f0		?push@?$tQueue@VtDirIterator@@@@QAEXAAVtDirIterator@@@Z	callers		none
 0x006201c0	function	tQueue<tPathIterator>::tQueue<tPathIterator>_Constructor_or_Destructor	tQueue<tPathIterator>	??1?$tQueue@VtPathIterator@@@@UAE@XZ	callers		sdk
@@ -16122,8 +16122,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006204c0	function	tQueue<tPath>::scalar_deleting_destructor	tQueue<tPath>				sdk
 0x00620510	function	tQueue<tPath>::tQueueObj::scalar_deleting_destructor	tQueue<tPath>::tQueueObj				sdk
 0x00620550	function	tQueue<tVolIterator>::scalar_deleting_destructor	tQueue<tVolIterator>				sdk
-0x006205a0	function	tVolume::tVolume	tVolume	?mAdd@tVolIterParent@@QAEKVtVolume@@@Z	callers		sdk
-0x006205e0	function	fn_006205e0					none
+0x006205a0	function	tVolume::tVolume	tVolume	?mAdd@tVolIterParent@@QAEKVtVolume@@@Z	claim		sdk
+0x006205e0	function	fn_006205e0		?add@?$tQueueList@VtVolume@@@@QAEXVtVolume@@@Z	add		none
 0x006206a0	function	tQueue<tVolIterator>::tQueueObj::scalar_deleting_destructor	tQueue<tVolIterator>::tQueueObj				sdk
 0x006206d0	function	tQueue<tDirIterator>::scalar_deleting_destructor	tQueue<tDirIterator>				sdk
 0x00620720	function	tVolIterParent::mNext	tVolIterParent	?mNext@tVolIterParent@@QAE?AVtVolume@@V2@@Z	callers		sdk
@@ -16149,9 +16149,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00620f40	function	twDir::~twDir	twDir	??1twDir@@QAE@XZ	mangled		mangled
 0x00620fa0	function	tgFileSystemPart::Search_tgFileSystemPart	tgFileSystemPart	?Search_tgFileSystemPart@tgFileSystemPart@@SAPAV1@XZ	mangled		mangled
 0x00621020	function	twVolume::twVolume	twVolume	??0twVolume@@QAE@XZ	mangled		mangled
-0x006210a0	function	tgVolume::mGetName	tgVolume	?mGetName@tgVolume@@UAEAAVtString@@XZ	mangled		mangled
-0x006210b0	function	tgVolume::operator==	tgVolume	??8tgVolume@@UBEEABV0@@Z	mangled		mangled
-0x006210d0	function	tgVolume::operator<	tgVolume	??MtgVolume@@UBEEABV0@@Z	mangled		mangled
+0x006210a0	function	tgVolume::mGetName	tgVolume	?mGetName@tgVolume@@UAEAAVtString@@XZ	claim		mangled
+0x006210b0	function	tgVolume::operator==	tgVolume	??8tgVolume@@UBEEABV0@@Z	claim		mangled
+0x006210d0	function	tgVolume::operator<	tgVolume	??MtgVolume@@UBEEABV0@@Z	claim		mangled
 0x006210f0	function	fn_006210f0					none
 0x00621100	function	twDir::twDir	twDir	??0twDir@@QAE@XZ	mangled		mangled
 0x006211c0	function	tgDir::mGetName	tgDir	?mGetName@tgDir@@UAEAAVtString@@XZ	claim		mangled
@@ -16160,15 +16160,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00621250	function	tCookieManager<tSession,tFSSession>::mMake	tCookieManager<tSession,tFSSession>	?mMake@?$tCookieManager@VtSession@@VtFSSession@@@@QAE?AVtSession@@AAVtFSSession@@@Z	mangled		mangled
 0x00621470	function	tListMember::operator=	tListMember	??4tListMember@@QAEAAV0@AAV0@@Z	mangled		mangled
 0x00621490	function	tgDir::~tgDir	tgDir				sdk
-0x006214a0	function	tgPath::mGetName	tgPath	?mGetName@tgPath@@UAEAAVtString@@XZ	mangled		mangled
+0x006214a0	function	tgPath::mGetName	tgPath	?mGetName@tgPath@@UAEAAVtString@@XZ	claim		mangled
 0x006214b0	function	tgPath::mGetParentDir	tgPath				sdk
 0x006214f0	function	tCookieManager<tDirIterator,tDirIterParent>::mRemove	tCookieManager<tDirIterator,tDirIterParent>	?mRemove@?$tCookieManager@VtDirIterator@@VtDirIterParent@@@@QAEXAAVtDirIterator@@@Z	mangled		mangled
 0x006215f0	function	twPath::~twPath	twPath	??1twPath@@QAE@XZ	mangled		mangled
 0x00621670	function	tPath::~tPath	tPath				sdk
-0x00621680	function	tCookieManager<tVolume,twVolume>::mRemove	tCookieManager<tVolume,twVolume>	?mRemove@?$tCookieManager@VtVolume@@VtwVolume@@@@QAEXAAVtVolume@@@Z	mangled		mangled
+0x00621680	function	tCookieManager<tVolume,twVolume>::mRemove	tCookieManager<tVolume,twVolume>	?mRemove@?$tCookieManager@VtVolume@@VtwVolume@@@@QAEXAAVtVolume@@@Z	claim		mangled
 0x006217a0	function	tFSCookiePart::Search_tFSCookiePart	tFSCookiePart	?Search_tFSCookiePart@tFSCookiePart@@SAPAV1@XZ	mangled		mangled
-0x00621820	function	tCookieManager<tDir,twDir>::mRemove	tCookieManager<tDir,twDir>	?mRemove@?$tCookieManager@VtDir@@VtwDir@@@@QAEXAAVtDir@@@Z	mangled		mangled
-0x00621940	function	tCookieManager<tPath,twPath>::mRemove	tCookieManager<tPath,twPath>	?mRemove@?$tCookieManager@VtPath@@VtwPath@@@@QAEXAAVtPath@@@Z	mangled		mangled
+0x00621820	function	tCookieManager<tDir,twDir>::mRemove	tCookieManager<tDir,twDir>	?mRemove@?$tCookieManager@VtDir@@VtwDir@@@@QAEXAAVtDir@@@Z	claim		mangled
+0x00621940	function	tCookieManager<tPath,twPath>::mRemove	tCookieManager<tPath,twPath>	?mRemove@?$tCookieManager@VtPath@@VtwPath@@@@QAEXAAVtPath@@@Z	claim		mangled
 0x00621a60	function	tValueCountMap<tVolume,twVolume,std::less<tVolume>_>::end	tValueCountMap<tVolume,twVolume,std::less<tVolume>_>	?end@?$tValueCountMap@VtVolume@@VtwVolume@@U?$less@VtVolume@@@std@@@@QAE?AViterator@1@XZ	mangled		mangled
 0x00621aa0	function	tValueCountMap<tSession,tFSSession,std::less<tSession>_>::iterator::operator++	tValueCountMap<tSession,tFSSession,std::less<tSession>_>::iterator	??Eiterator@?$tValueCountMap@VtSession@@VtFSSession@@U?$less@VtSession@@@std@@@@QAE?AV01@H@Z	mangled		mangled
 0x00621b60	function	tCountMap<tSession,tFSSession,std::less<tSession>_>::find	tCountMap<tSession,tFSSession,std::less<tSession>_>	?find@?$tCountMap@VtSession@@VtFSSession@@U?$less@VtSession@@@std@@@@QAE?AViterator@1@AAVtSession@@@Z	mangled		mangled
@@ -16189,13 +16189,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00622260	function	tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator>_>::tMapPair::scalar_deleting_destructor	tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator>_>::tMapPair				sdk
 0x00622280	function	tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator>_>::tMapPair::~tMapPair	tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator>_>::tMapPair				sdk
 0x006222b0	function	tCountMap<tVolume,twVolume,std::less<tVolume>_>::operator[]	tCountMap<tVolume,twVolume,std::less<tVolume>_>	??A?$tCountMap@VtVolume@@VtwVolume@@U?$less@VtVolume@@@std@@@@QAEAAVtwVolume@@AAVtVolume@@@Z	mangled		mangled
-0x00622500	function	tgVolume::tgVolume	tgVolume	??0tgVolume@@QAE@XZ	mangled		mangled
+0x00622500	function	tgVolume::tgVolume	tgVolume	??0tgVolume@@QAE@XZ	claim		mangled
 0x00622540	function	tCountMap<tVolume,twVolume,std::less<tVolume>_>::tMapPair::`scalar_deleting_destructor'	tCountMap<tVolume,twVolume,std::less<tVolume>_>::tMapPair	??_GtMapPair@?$tCountMap@VtVolume@@VtwVolume@@U?$less@VtVolume@@@std@@@@UAEPAXI@Z	mangled		mangled
 0x00622560	function	tCountMap<tVolume,twVolume,std::less<tVolume>_>::tMapPair::~tMapPair	tCountMap<tVolume,twVolume,std::less<tVolume>_>::tMapPair	??1tMapPair@?$tCountMap@VtVolume@@VtwVolume@@U?$less@VtVolume@@@std@@@@UAE@XZ	mangled		mangled
 0x006225d0	function	tCountMap<tDir,twDir,std::less<tDir>_>::operator[]	tCountMap<tDir,twDir,std::less<tDir>_>	??A?$tCountMap@VtDir@@VtwDir@@U?$less@VtDir@@@std@@@@QAEAAVtwDir@@AAVtDir@@@Z	mangled		mangled
 0x006227e0	function	tCountMap<tDir,twDir,std::less<tDir>_>::tMapPair::`scalar_deleting_destructor'	tCountMap<tDir,twDir,std::less<tDir>_>::tMapPair	??_GtMapPair@?$tCountMap@VtDir@@VtwDir@@U?$less@VtDir@@@std@@@@UAEPAXI@Z	mangled		mangled
 0x00622800	function	tCountMap<tDir,twDir,std::less<tDir>_>::tMapPair::~tMapPair	tCountMap<tDir,twDir,std::less<tDir>_>::tMapPair	??1tMapPair@?$tCountMap@VtDir@@VtwDir@@U?$less@VtDir@@@std@@@@UAE@XZ	mangled		mangled
-0x00622870	function	twDir::twDir	twDir	??0twDir@@QAE@ABV0@@Z	mangled		mangled
+0x00622870	function	twDir::twDir	twDir	??0twDir@@QAE@ABV0@@Z	claim		mangled
 0x00622980	function	tCountMap<tPath,twPath,std::less<tPath>_>::operator[]	tCountMap<tPath,twPath,std::less<tPath>_>	??A?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@QAEAAVtwPath@@AAVtPath@@@Z	mangled		mangled
 0x00622b90	function	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair::`scalar_deleting_destructor'	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair	??_GtMapPair@?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@UAEPAXI@Z	mangled		mangled
 0x00622bb0	function	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair::~tMapPair	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair	??1tMapPair@?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@UAE@XZ	mangled		mangled
