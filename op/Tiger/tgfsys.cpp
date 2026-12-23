@@ -1152,10 +1152,10 @@ tDir tDirIterator::mFirst( void )
 {
 	tDirIterParent	&parent = BindPart( tFSCookiePart )->fFSCookies.fDirIterCookies.fn_0061c070_mResolve( *this );
 
-	if ( parent.fDirs.f_04 != 0 )
+	if ( parent.fDirs.fHead != 0 )
 	{
-		parent.fCurrent = parent.fDirs.f_04;
-		return *parent.fCurrent->fItem;
+		parent.fDirs.fCurrent = parent.fDirs.fHead;
+		return *parent.fDirs.fCurrent->fItem;
 	}
 	return tDir( 0 );
 }
@@ -1498,7 +1498,7 @@ tDirIterator twDir::mGetDirIterator( void )
 	tDirIterParent	parent;
 
 	tFSCookiePart	*part = BindPart( tFSCookiePart );
-	parent.f_10[1] = f_50;
+	parent.f_10.fCookie = f_50;
 	part->fFSCookies.f_04++;
 	tDirIterator	iter = part->fFSCookies.fDirIterCookies.mMake( parent );
 

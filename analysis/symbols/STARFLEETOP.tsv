@@ -16034,7 +16034,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0061b050	function	fn_0061b050					none
 0x0061b7f0	function	std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::insert	std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>				mangled
 0x0061ba50	function	tVolIterParent::tVolIterParent	tVolIterParent	??0tVolIterParent@@QAE@XZ	mangled		mangled
-0x0061ba80	function	tDirIterParent::tDirIterParent	tDirIterParent	??0tDirIterParent@@QAE@XZ	mangled		mangled
+0x0061ba80	function	tDirIterParent::tDirIterParent	tDirIterParent	??0tDirIterParent@@QAE@XZ	claim		mangled
 0x0061bab0	function	tPathIterParent::tPathIterParent	tPathIterParent	??0tPathIterParent@@QAE@XZ	mangled		mangled
 0x0061bae0	function	tFileSession::tFileSession	tFileSession	??0tFileSession@@QAE@XZ	claim		claim
 0x0061bc40	function	tFileSession::`scalar_deleting_destructor'	tFileSession	??_GtFileSession@@UAEPAXI@Z	claim		mangled

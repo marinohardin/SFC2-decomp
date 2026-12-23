@@ -62,12 +62,11 @@ public:
 	// directory passed by value and returns its result, like tVolIterParent::mNext.
 	tDir	mNext( tDir dir );
 
-	// HYPOTHESIS: the directories iterated, a queue at +0x00, and the node last returned at +0x0c,
-	// as tDirIterator::mFirst (STARFLEETOP 0x0061f690) sets it to the queue's head, like
-	// tVolIterParent. The member names and the remaining words are not recovered.
-	tQueue<tDir>				fDirs;		// +0x00
-	tQueue<tDir>::fn_QueueNode	*fCurrent;	// +0x0c
-	int32u						f_10[6];
+	// HYPOTHESIS: the directories iterated at +0x00, then the session at +0x10 and the iterator's
+	// own cookie at +0x18, as the constructor builds them. The member names are not recovered.
+	tQueueList<tDir>	fDirs;		// +0x00
+	tSession			f_10;
+	tDirIterator		f_18;
 };
 
 // HYPOTHESIS: 0x28 bytes, as tPathIterator::mValid reads the map pair's count at +0x3c.
