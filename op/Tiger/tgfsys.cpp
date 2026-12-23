@@ -1377,6 +1377,30 @@ tString twDir::mGetSortName( void )
 iWideChar *gCopyWideStr(tString &str, iWideChar *buffer);
 char *gCopyCharStr(tString &str, char *buffer);
 
+// MATCH-ONLY: the original expands this inside twDir::mGetDate; it has no address of its own.
+// HYPOTHESIS: a free function taking the path and returning a date by value; its name too.
+inline tDate GetDate( tString &path )
+{
+	HANDLE	file;
+
+	SetLastError( 0 );
+	file = CreateFileW( gCopyWideStr( path, 0 ), 0, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING, 0, 0 );
+	if ( GetLastError() == ERROR_CALL_NOT_IMPLEMENTED )
+	{
+		if ( file )
+			CloseHandle( file );
+		file = CreateFileA( gCopyCharStr( path, 0 ), 0, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING, 0, 0 );
+	}
+	FILETIME	writeTime;
+	tDate		date;
+	if ( GetFileTime( file, 0, 0, &writeTime ) )
+		date.f_00 = ( (__int64)(long)writeTime.dwHighDateTime << 32 ) | (long)writeTime.dwLowDateTime;
+	else
+		throw "Failed to get file time";
+	CloseHandle( file );
+	return date;
+}
+
 // FUNCTION: STARFLEETOP 0x00631860
 tDate twDir::mGetDate( void )
 {
@@ -1384,27 +1408,7 @@ tDate twDir::mGetDate( void )
 
 	date.f_00 = 0;
 	if ( mExist() )
-	{
-		tString		&path = f_8c;
-		HANDLE		file;
-		FILETIME	writeTime;
-
-		SetLastError( 0 );
-		file = CreateFileW( gCopyWideStr( path, 0 ), 0, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING, 0, 0 );
-		if ( GetLastError() == ERROR_CALL_NOT_IMPLEMENTED )
-		{
-			if ( file )
-				CloseHandle( file );
-			file = CreateFileA( gCopyCharStr( path, 0 ), 0, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING, 0, 0 );
-		}
-		if ( GetFileTime( file, 0, 0, &writeTime ) )
-		{
-			date.f_00 = ( (__int64)(long)writeTime.dwHighDateTime << 32 ) | (long)writeTime.dwLowDateTime;
-			CloseHandle( file );
-		}
-		else
-			throw "Failed to get file time";
-	}
+		date = GetDate( f_8c );
 	return date;
 }
 
