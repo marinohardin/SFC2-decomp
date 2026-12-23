@@ -1760,8 +1760,8 @@ unsigned char	tBasicSoundFileManager::mSetAFPlayInfoAtThisPosition( long positio
 		if ( field_0x14 == 0 )
 		{
 			long	size = 0x800;
-			if ( position > 0x800 )
-				size = ( ( (unsigned long)( position - 1 ) / 0x800 ) + 1 ) * 0x800;
+			while ( size < position )
+				size += 0x800;
 			field_0x10 = new tAFPlayInfo[size];
 			if ( !field_0x10 )
 				return 0;
@@ -1770,8 +1770,8 @@ unsigned char	tBasicSoundFileManager::mSetAFPlayInfoAtThisPosition( long positio
 		else
 		{
 			long	size = field_0x14 + 0x800;
-			if ( size < position )
-				size += (unsigned long)( position - size + 0x7ff ) / 0x800 * 0x800;
+			while ( size < position )
+				size += 0x800;
 			tAFPlayInfo *	list = new tAFPlayInfo[size];
 			if ( !list )
 				return 0;

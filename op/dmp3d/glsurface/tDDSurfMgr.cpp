@@ -9,7 +9,7 @@
 extern int g_00c7c608; EXTERN_C const GUID IID_IDirectDraw4;    // the toolchain's ddraw.h predates it
 
 // The class is in dmp3d/glsurface/tDDSurfMgr.h; empty lines keep the line numbers.
-
+#include "unsorted/tGLSurfMgr.h"
 
 
 
@@ -131,57 +131,57 @@ void tDDSurfMgr::mResetDataMembers() throw()
     m75c = 1;
 }
 
+// FUNCTION: STARFLEETOP 0x006b37b0
+void tDDSurfMgr::mDone()
+{
+    fFlag4 = 0;
+    // HYPOTHESIS: the base call; tDDSurfMgr.h does not declare the base yet, hence the cast.
+    ((tGLSurfMgr*)this)->tGLSurfMgr::mDone();
 
+    if (m620)
+    {
+        m620->mRelease();
+        m620 = NULL;
+    }
+    if (m6a4)
+    {
+        m6a4->mRelease();
+        m6a4 = NULL;
+    }
+    if (m758)
+    {
+        m758->Release();
+        m758 = NULL;
+    }
+    if (m72c)
+    {
+        m72c->Release();
+        m72c = NULL;
+    }
+    if (fDDFront)
+    {
+        fDDFront->Release();
+        fDDFront = NULL;
+    }
+    if (m738)
+        mRestoreDisplayMode();
+    if (fDD2)
+    {
+        fDD2->Release();
+        fDD2 = NULL;
+    }
+    if (fDD)
+    {
+        fDD->Release();
+        fDD = NULL;
+    }
 
+    if (fHWnd && fOldWndProc && IsWindow(fHWnd))
+        SetWindowLong(fHWnd, GWL_WNDPROC, (LONG)fOldWndProc);
+    fOldWndProc = NULL;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    mResetDataMembers();
+}
 
 
 
