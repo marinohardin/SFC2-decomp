@@ -4,8 +4,25 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <windows.h>
+#include <new>    // declares operator delete as throw(): the destructor has no unwind frame
 
 #include "unsorted/twDisplayMgr.h"
+
+// FUNCTION: STARFLEETOP 0x006b9020
+// FUNCTION: STARFLEETOP 0x006b9040
+twDisplayMgr::~twDisplayMgr()
+{
+	if (field_0xc) {
+		delete [] field_0xc;
+		field_0xc = 0;
+	}
+	field_0x8 = 0;
+
+	if (field_0x4) {
+		field_0x4 = 0;
+		ChangeDisplaySettings(NULL, 0);
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x006b9170
 void twDisplayMgr::mDone()
