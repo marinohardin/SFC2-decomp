@@ -28,31 +28,29 @@ inline unsigned char PixFmtIsValid(const tGLPixFmt &pixFmt)
 	return pixFmt.field_0034 != 0 && pixFmt.field_0038 != 0;
 }
 
-// HYPOTHESIS: +0xc holds the DirectDraw interface the view gives the manager. The class derives
-// from tGLSurfMgr, which its header does not declare as the base yet, hence the cast.
 // FUNCTION: STARFLEETOP 0x0069d080
 tGLSurface *tD3DViewSurfMgr::mCreateSurface(const tGLPixFmt &pixFmt, unsigned int width, unsigned int height, unsigned char bMakeNative)
 {
 	if (!bMakeNative)
-		return ((tGLSurfMgr *)this)->tGLSurfMgr::mCreateSurface(pixFmt, width, height, 0);
+		return tGLSurfMgr::mCreateSurface(pixFmt, width, height, 0);
 
 	if (width == 0)
 	{
-		field_0x4 = 8;
+		field_0004 = 8;
 		return 0;
 	}
 	if (height == 0)
 	{
-		field_0x4 = 9;
+		field_0004 = 9;
 		return 0;
 	}
 	if (!PixFmtIsValid(pixFmt))
 	{
-		field_0x4 = 7;
+		field_0004 = 7;
 		return 0;
 	}
 
-	field_0x4 = 7;
+	field_0004 = 7;
 
 	LPDIRECTDRAWSURFACE surface;
 	DDSURFACEDESC2 ddsd;
@@ -79,14 +77,14 @@ tGLSurface *tD3DViewSurfMgr::mCreateSurface(const tGLPixFmt &pixFmt, unsigned in
 		}
 		ddsd.ddpfPixelFormat.dwRGBBitCount = PixFmtBits(pixFmt);
 
-		if (((LPDIRECTDRAW)field_0xc)->CreateSurface((LPDDSURFACEDESC)&ddsd, &surface, NULL) == DD_OK)
+		if (((LPDIRECTDRAW)field_000c)->CreateSurface((LPDDSURFACEDESC)&ddsd, &surface, NULL) == DD_OK)
 		{
 			memset(&ddsd, 0, sizeof(ddsd));
 			ddsd.dwSize = sizeof(ddsd);
 			if (surface->GetSurfaceDesc((LPDDSURFACEDESC)&ddsd) != DD_OK)
 			{
 				surface->Release();
-				field_0x4 = 7;
+				field_0004 = 7;
 				return 0;
 			}
 
@@ -94,7 +92,7 @@ tGLSurface *tD3DViewSurfMgr::mCreateSurface(const tGLPixFmt &pixFmt, unsigned in
 			if (!ddSurface)
 			{
 				surface->Release();
-				field_0x4 = 4;
+				field_0004 = 4;
 				return 0;
 			}
 			ddSurface->fn_006a7760(surface, &ddsd, 1);

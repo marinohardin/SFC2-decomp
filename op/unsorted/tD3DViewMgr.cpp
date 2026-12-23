@@ -1,6 +1,7 @@
 #include <windows.h>
 #include "dmp3d/d3d/tD3DViewMgr.h"
 #include "unsorted/tD3DViewSurfMgr.h"
+#include "unsorted/tGLSurface.h"
 
 // FUNCTION: STARFLEETOP 0x0069e150
 unsigned char tD3DViewMgr::mEnumDispModes(fn_0069f510_Callback, void *)
@@ -131,43 +132,59 @@ unsigned long fn_0069e950(unsigned long flags)
 // FUNCTION: STARFLEETOP 0x0069f1a0
 unsigned char tD3DViewSurfMgr::mEnumDispModes(unsigned char (*)(int, int, int, void *), void *)
 {
-	field_0x4 = 6;
+	field_0004 = 6;
 	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0069f1b0
 unsigned char tD3DViewSurfMgr::mInitFullScreenBitBlt(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void *, void *)
 {
-	field_0x4 = 6;
+	field_0004 = 6;
 	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0069f1c0
 unsigned char tD3DViewSurfMgr::mInitWindowed(unsigned int, unsigned int, unsigned int, void *, void *)
 {
-	field_0x4 = 6;
+	field_0004 = 6;
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0069f1d0
+void tD3DViewSurfMgr::mDone()
+{
+	field_000c = 0;
+	if (field_0010 != 0)
+	{
+		field_0010->mRelease();
+		field_0010 = 0;
+	}
+	if (field_0014 != 0)
+	{
+		field_0014->mRelease();
+		field_0014 = 0;
+	}
+	tGLSurfMgr::mDone();
+}
+
 // The linker shares this body with tSequencePart::mGetSeed, the symbol table's name for it.
-// HYPOTHESIS: +0x10 holds the front buffer surface; the member's declared type is a stand-in.
 // FUNCTION: STARFLEETOP 0x0069f210
 tGLSurface *tD3DViewSurfMgr::mGetFrontBuffer()
 {
-	return (tGLSurface *)field_0x10;
+	return field_0010;
 }
 
 // FUNCTION: STARFLEETOP 0x0069f220
 unsigned char tD3DViewSurfMgr::mSwapBuffers(unsigned char)
 {
-	field_0x4 = 6;
+	field_0004 = 6;
 	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0069f230
 unsigned char tD3DViewSurfMgr::mCopyToFront(const tGLRectI &, const tGLRectI &, tGLSurface *, unsigned char)
 {
-	field_0x4 = 6;
+	field_0004 = 6;
 	return 0;
 }
 
@@ -175,11 +192,10 @@ unsigned char tD3DViewSurfMgr::mCopyToFront(const tGLRectI &, const tGLRectI &, 
 // FUNCTION: STARFLEETOP 0x0069f240
 unsigned char tD3DViewSurfMgr::mIsSwapComplete()
 {
-	field_0x4 = 6;
+	field_0004 = 6;
 	return 0;
 }
 
-// HYPOTHESIS: the original had ~tD3DViewSurfMgr inline and expanded it here for field_3c10.
 // FUNCTION: STARFLEETOP 0x0069f280
 // FUNCTION: STARFLEETOP 0x0069f2a0
 tD3DViewMgr::~tD3DViewMgr()
@@ -190,4 +206,22 @@ tD3DViewMgr::~tD3DViewMgr()
 	mDoneD3D();
 	tView3DExt::mDone();
 	mResetDataMembers();
+}
+
+// Inline: the original expands it in ~tD3DViewMgr, for field_3c10.
+// FUNCTION: STARFLEETOP 0x0069f350
+inline tD3DViewSurfMgr::~tD3DViewSurfMgr()
+{
+	field_000c = 0;
+	if (field_0010 != 0)
+	{
+		field_0010->mRelease();
+		field_0010 = 0;
+	}
+	if (field_0014 != 0)
+	{
+		field_0014->mRelease();
+		field_0014 = 0;
+	}
+	tGLSurfMgr::mDone();
 }
