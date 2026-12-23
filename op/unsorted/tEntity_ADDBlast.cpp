@@ -1,7 +1,17 @@
 //	tEntity_ADDBlast.cpp: tEntity_ADDBlast, an ADD blast entity.
 
-#include "unsorted/tEntity.h"
+#include "Source/entity/entity_physical.h"
+#include "unsorted/tEntityMgr.h"
 #include "unsorted/tFx_ADDBlast.h"
+#include "unsorted/tFx_MineBlast.h"
+#include "unsorted/tIndividualShipSystem.h"
+
+// HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
+extern double g_00c7c148;
+// HYPOTHESIS: the float 2500000.0 at 0x00797418, the blast's growth time in clock units.
+extern float g_00797418;
+extern tEntityMgr g_008e1060;
+tFx_MineBlast *fn_004fe786(float aValue);
 
 // HYPOTHESIS: the base is tEntity, or a class between them; only the members this unit's matched
 // functions need are declared.
@@ -9,17 +19,19 @@ class tEntity_ADDBlast : public tEntity
 {
 public:
 	virtual ~tEntity_ADDBlast();
+	virtual void vfunction3();
 	virtual float vfunction14();
 	virtual int vfunction18();	// HYPOTHESIS: overrides tEntity's slot 18, which returns an int
 	virtual void vfunction23();	// HYPOTHESIS: slots 23 and 24 are placeholders that keep the vftable order
 	virtual void vfunction24();
 	virtual void vfunction25(int param_1);
 
-	char field_0x88[8];
+	double field_0x88;	// HYPOTHESIS: the time of construction
 	tFx_ADDBlast *field_0x90;
-	tFx_ADDBlast *field_0x94;
+	tFx_MineBlast *field_0x94;
 	float field_0x98;	// HYPOTHESIS: a scale on the radius; slot 14 returns the product
-	char field_0x9c[8];
+	tID field_0x9c;	// HYPOTHESIS: the entity the blast damages, once
+	tID field_0xa0;	// HYPOTHESIS: the entity that fired, passed as the damage's source
 	int field_0xa4;	// HYPOTHESIS: a 4-byte value; slot 25 stores its argument here
 };
 
@@ -49,6 +61,35 @@ tEntity_ADDBlast::~tEntity_ADDBlast()
 void tEntity_ADDBlast::vfunction25(int param_1)
 {
 	field_0xa4 = param_1;
+}
+
+// FUNCTION: STARFLEETOP 0x00420f56
+void tEntity_ADDBlast::vfunction3()
+{
+	field_0x98 = (g_00c7c148 - field_0x88) / g_00797418;
+	if (field_0x98 >= 1.0f)
+		vfunction5();
+	tPhysicalEntity *owner = (tPhysicalEntity *)g_008e1060.fn_004249d3(field_0xa0);
+	if (field_0x90 && owner)
+		field_0x90->vfunction12(owner->vfunction29(tPoint3(0.0f, 0.0f, 0.0f), false), fCurrPos, field_0x98);
+	if (field_0x94)
+		field_0x94->vfunction12(fCurrPos, fCurrPos, field_0x98);
+	if (field_0x9c > 0 && field_0x98 >= 0.25)
+	{
+		tPhysicalEntity *target = (tPhysicalEntity *)g_008e1060.fn_004249d3(field_0x9c);
+		if (target && g_008e1060.fn_004235fa(field_0x9c))
+			target->vfunction27(field_0xa0, 0, field_0xa4, 0, 0);
+		if (!field_0x94 && field_0xa4 > 50)
+		{
+			field_0x94 = fn_004fe786(2.5f);
+			if (field_0x94)
+			{
+				field_0x94->vfunction12(fCurrPos, fCurrPos, field_0x98);
+				g_0084b47c->vfunction7(0x51, field_0x9c);
+			}
+		}
+		field_0x9c = -1;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004210bc

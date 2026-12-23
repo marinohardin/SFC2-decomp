@@ -41,7 +41,8 @@ struct vfunction33_result
     int field_86c;
     // HYPOTHESIS: a kind; tShieldGroup fixes its reinforcement capacitor at 100 when it is 0x13.
     int field_870;
-    char pad874[0x944 - 0x874];
+    int field_874; // HYPOTHESIS: tEntityShip's field_874, compared with 1 there too.
+    char pad878[0x944 - 0x878];
     // HYPOTHESIS: a 1-based index read by tShieldGroup to pick its minimum shield level.
     int field_944;
     char pad948[0xacc - 0x948];

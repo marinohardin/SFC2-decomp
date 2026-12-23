@@ -6,6 +6,31 @@
 
 #include "unsorted/tIndividualShipSystem.h"
 
+// The three kinds of engine tEngineGroupSystem's constructor makes, 0x80 bytes each, so they add
+// no member to tRepairableShipSystem. Each constructor takes the owning ship, the group, the
+// engine's record of five ints and a value that is 1 here.
+// HYPOTHESIS: the argument types, as in tShieldSystem; the vftables' overrides are not declared.
+class tWarpEngine : public tRepairableShipSystem
+{
+public:
+    // body at 0x00439160
+    tWarpEngine(fn_owner_type* param_1, tIndividualShipSystem* param_2, int* param_3, int param_4);
+};
+
+class tImpulseEngine : public tRepairableShipSystem
+{
+public:
+    // body at 0x00439207
+    tImpulseEngine(fn_owner_type* param_1, tIndividualShipSystem* param_2, int* param_3, int param_4);
+};
+
+class tAPRSystem : public tRepairableShipSystem
+{
+public:
+    // body at 0x004392a4
+    tAPRSystem(fn_owner_type* param_1, tIndividualShipSystem* param_2, int* param_3, int param_4);
+};
+
 // The vftable (87 slots) overrides slots 16 and 38, fills slot 81 with the shared 0x004392a0
 // (returns 1) and adds slots 84 to 86.
 class tEngineGroupSystem : public tIndividualShipSystem

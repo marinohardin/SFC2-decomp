@@ -7,6 +7,7 @@
 
 #include "unsorted/tVisStateObject.h"
 #include "unsorted/tFleetEntry.h"	// tVisNotifiee
+#include "unsorted/tBitmapFontEx.h"
 
 // The destructor (0x004cc17e) frees the block at +0xa0 when it is set, calls slot 11 of the
 // object at +0xb0 and clears the pointer, destroys the tVisNotifiee part at +0x70, and runs
@@ -34,12 +35,13 @@ public:
 	virtual tString vfunction43();
 
 	// +0x70: the tVisNotifiee part.
-	void *field_a0;	// HYPOTHESIS: a block the destructor frees
-	int field_a4;
-	int field_a8;
-	int field_ac;
-	tObjBase *field_b0;	// HYPOTHESIS: an object the destructor releases through slot 11
-	unsigned char field_b4[ 0xbc - 0xb4 ];	// HYPOTHESIS: not read by the functions seen
+	unsigned short *field_a0;	// HYPOTHESIS: the static's text, which the destructor frees
+	int field_a4;	// HYPOTHESIS: the text's length
+	int field_a8;	// the characters field_a0 has room for (0x004cc2fe)
+	int field_ac;	// HYPOTHESIS: the text's colour
+	tBitmapFontEx *field_b0;	// the font; the destructor releases it through slot 11
+	int field_b4;	// HYPOTHESIS: the font style
+	int field_b8;	// the font's size, which 0x004cc2fe passes to 0x004be773
 };
 
 // The size: 0x004ccb62 allocates 0xbc bytes for one and runs the constructor (0x004cc0a5).

@@ -53,8 +53,8 @@ public:
 
 extern c_00c68c24_Object *g_p00c68c24;
 
-// HYPOTHESIS: returns the font of a size (it formats "Arial%d").
-tBitmapFontEx *fn_004be773( int a, int size );
+// HYPOTHESIS: returns the font of a name and size; with no name it formats "Arial%d".
+tBitmapFontEx *fn_004be773( const char *name, int size );
 
 // HYPOTHESIS: what 0x00677060 returns; +0x8 is its name.
 struct c_00677060_Result

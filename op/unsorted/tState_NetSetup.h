@@ -4,7 +4,7 @@
 #ifndef tState_NetSetup_h
 #define tState_NetSetup_h 1
 
-#include <vector>
+#include "unsorted/fn_005717f7_vector.h"	// includes <vector>
 #include "Tiger/tstring.h"
 #include "unsorted/tValueI.h"
 #include "unsorted/tGameState.h"
@@ -85,8 +85,9 @@ public:
 	c_00468677_source *m1ec;
 	int m1f0;
 	char *m1f4;
-	// HYPOTHESIS: names the state hands to fn_004d32c4 on exit, as in tState_GameConnections.
-	std::vector< char * > m1f8;
+	// HYPOTHESIS: names the state hands to fn_004d32c4 on exit, as in tState_GameConnections; a
+	// vector of pointers, which the destructor (0x004777f3) destroys through 0x00571a7a.
+	fn_005717f7_vector m1f8;
 	tString m208;
 };
 
