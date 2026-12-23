@@ -32,6 +32,18 @@ public:
 	char fData[0x18];
 };
 
+// HYPOTHESIS: claimed under this name in unsorted/fn_00619000.cpp (constructor 0x00619b50). The
+// exe's throw info for it (0x00823548) names the type ExpandedExceptions::TWindowsAPICallFailed,
+// 0x1c bytes, derived from exception.
+class fn_00619b50_Error : public exception
+{
+public:
+	fn_00619b50_Error( const char* pName, const fn_00619a20_Context& context );
+	fn_00619b50_Error( const fn_00619b50_Error& other );
+	virtual ~fn_00619b50_Error();
+	char fData[0x10];
+};
+
 // HYPOTHESIS: reports the caught error's text (slot 1); the argument type is a guess.
 void fn_006123b0( const char* pText );
 // HYPOTHESIS: a DirectPlay COM interface (this is pushed, methods are __stdcall); slots 7 and 8
@@ -522,11 +534,11 @@ void fn_00616000_DirectPlayHolder::fn_006169e0()
 		{
 			long hr = CoCreateInstance( g_007bb118, 0, CLSCTX_INPROC_SERVER | CLSCTX_LOCAL_SERVER, g_007bb128, (void**)&fDirectPlayObject );
 			if ( hr < 0 || fDirectPlayObject == 0 )
-				throw fn_00616000_Error( "CoCreateInstance failed", fn_00619a20_Context() );
+				throw fn_00619b50_Error( "CoCreateInstance failed", fn_00619a20_Context() );
 		}
-		catch ( fn_00616000_Error& e )
+		catch ( exception& e )
 		{
-			fn_006123b0( e.v1() );
+			fn_006123b0( e.what() );
 			if ( fDirectPlayObject != 0 )
 			{
 				fDirectPlayObject->Release();
@@ -555,11 +567,11 @@ void fn_00616000_DirectPlayHolder::fn_00616ac0()
 		{
 			long hr = CoCreateInstance( g_007bb0b8, 0, CLSCTX_INPROC_SERVER, g_007bb0c8, (void**)&fLobby );
 			if ( hr < 0 || fLobby == 0 )
-				throw fn_00616000_Error( "CoCreateInstance failed", fn_00619a20_Context() );
+				throw fn_00619b50_Error( "CoCreateInstance failed", fn_00619a20_Context() );
 		}
-		catch ( fn_00616000_Error& e )
+		catch ( exception& e )
 		{
-			fn_006123b0( e.v1() );
+			fn_006123b0( e.what() );
 			// HYPOTHESIS: 0x00616b70 releases the lobby object, as 0x00616aa0 releases the
 			// DirectPlay object; the original passes this past the analysis's end.
 			fn_00616b70();
