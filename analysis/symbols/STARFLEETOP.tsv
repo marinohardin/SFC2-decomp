@@ -8190,8 +8190,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051bf3a	function	tAIAdmiral::~tAIAdmiral	tAIAdmiral	??1tAIAdmiral@@UAE@XZ	claim		claim
 0x0051bf99	function	fn_0051bf99	tAIAdmiral	?fn_0051bf99@tAIAdmiral@@QAE_NHH@Z	claim		none
 0x0051bfce	function	fn_0051bfce	tAIAdmiral	?fn_0051bfce@tAIAdmiral@@QAEHH@Z	claim		none
-0x0051bfdc	function	fn_0051bfdc					none
-0x0051c18a	function	fn_0051c18a					none
+0x0051bfdc	function	fn_0051bfdc		?fn_0051bfdc@tAIAdmiral@@QAEXXZ	claim		none
+0x0051c18a	function	fn_0051c18a		?fn_0051c18a@tAIAdmiral@@QAEXXZ	add		none
 0x0051c1e1	function	fn_0051c1e1		?fn_0051c1e1@tAIAdmiral@@QAEXPAX@Z	add		none
 0x0051c1f3	function	fn_0051c1f3	tAIAdmiral	?fn_0051c1f3@tAIAdmiral@@QAEXJ@Z	claim		none
 0x0051c210	function	fn_0051c210		?fn_0051c210@tAIAdmiral@@QAEXPAVtObject_00423831_entity@@@Z	add		none
@@ -8216,7 +8216,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051cf20	function	fn_0051cf20					none
 0x0051cf6d	function	fn_0051cf6d					none
 0x0051cfa8	function	fn_0051cfa8					none
-0x0051d1af	function	fn_0051d1af					none
+0x0051d1af	function	fn_0051d1af		?_Sort_0@std@@YAXPAUfn_0051bfdc_Record@@0U?$greater@Ufn_0051bfdc_Record@@@1@0@Z	add		none
 0x0051d268	function	fn_0051d268					none
 0x0051d354	function	fn_0051d354					none
 0x0051d416	function	fn_0051d416					none

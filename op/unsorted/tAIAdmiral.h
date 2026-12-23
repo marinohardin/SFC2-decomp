@@ -17,6 +17,17 @@ public:
 	void fn_005257b2();
 };
 
+// HYPOTHESIS: a 0x1a0-byte record of the vectors 0x00522e86 walks: up to 50 pairs of IDs, their
+// count at +0x190, and the score 0x0051bfdc sorts and draws by.
+struct fn_0051bfdc_Record
+{
+	int field_0[100];
+	int field_190;
+	int field_194;
+	int field_198;
+	float field_19c;
+};
+
 // 0x118 bytes (RTTI's estimate, 280). fn_00522a09 creates one for a team with the team's ID,
 // gives it an entity ID at +0x1c and adds it with mAddEntity. The vftable overrides slots 0, 2
 // and 17 (0x0051bf1e, 0x0051c5b6, 0x0051bf1a; slot 17 returns 0x12).
@@ -35,6 +46,8 @@ public:
 	void fn_0051c76f(int param_1, int param_2);
 	bool fn_0051bf99(int aTeam, int aValue);
 	int fn_0051bfce(int aTeam);
+	void fn_0051bfdc();
+	void fn_0051c18a();
 	void fn_0051c1f3(long aID);
 	void fn_0051c210(tObject_00423831_entity *aEntity);
 
@@ -43,7 +56,11 @@ public:
 	// HYPOTHESIS: member types from the destructor's calls (0x005d6a72, 0x00571a7a); offsets from its this+N.
 	fn_005d6a72_list m_list8c;
 	fn_005717f7_vector m_vector98;
-	char m_pad00a8[0xb8 - 0xa8];
+	char m_pad00a8[0xb0 - 0xa8];
+	// HYPOTHESIS: the team's vector of target records (0x0051bfdc), one of the pair at +0x1694 of
+	// the object at 0x0090bed4, and the index of the record picked from its sorted copy, -1 for none.
+	std::vector<fn_0051bfdc_Record> *m_pb0;
+	int field_b4;
 	fn_005d6a72_list m_listb8;
 	// HYPOTHESIS: one value for each team, indexed by team (0x0051bf99, 0x0051bfce); 20 fills the gap to m_p114.
 	int field_c4[20];
