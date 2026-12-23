@@ -61,18 +61,20 @@ public:
     float get_428() const { return m410.m18; }
     // Adds its float to the first value below and to one picked by the system's kind.
     void fn_00453dc4(tIndividualShipSystem* pSystem, float param_2);
+    // The same for the values before those; with param_3 it also adds to field_458 and field_534.
+    void fn_00453e85(tIndividualShipSystem* pSystem, float param_2, bool param_3);
     char pad10[0x410 - 0x10];	// HYPOTHESIS: layout unknown
     // The constructor calls tMinMaxFloat's (0x00436612) for each of the ten.
     tMinMaxFloat m410;
     tMinMaxFloat m434;
-    int field_458;	// HYPOTHESIS: a dword the constructor leaves alone
+    float field_458;	// a float sum (0x00453e85); the constructor leaves it alone
     tMinMaxFloat m45c;
     tMinMaxFloat m480;
     tMinMaxFloat m4a4;
     tMinMaxFloat m4c8;
     tMinMaxFloat m4ec;
     tMinMaxFloat m510;
-    int field_534;	// HYPOTHESIS: as field_458
+    float field_534;	// as field_458
     tMinMaxFloat m538;
     tMinMaxFloat m55c;	// ends at 0x580: tShieldGroup allocates 0x580 bytes
 };

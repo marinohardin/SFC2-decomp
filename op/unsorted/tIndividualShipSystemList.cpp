@@ -42,6 +42,29 @@ void tIndividualShipSystemList::fn_00453dc4(tIndividualShipSystem* pSystem, floa
     }
 }
 
+// FUNCTION: STARFLEETOP 0x00453e85
+void tIndividualShipSystemList::fn_00453e85(tIndividualShipSystem* pSystem, float param_2, bool param_3)
+{
+    if (param_2 > 0.0f) {
+        fn_00453dc4_add(m410, param_2);
+        if (param_3)
+            field_458 += param_2;
+        if (!pSystem->vfunction26() && !pSystem->vfunction27() && !pSystem->vfunction29()) {
+            if (dynamic_cast<tSensorGroupSystem*>(pSystem))
+                fn_00453dc4_add(m45c, param_2);
+            else if (dynamic_cast<tTractorSystem*>(pSystem))
+                fn_00453dc4_add(m4a4, param_2);
+            else
+                fn_00453dc4_add(m538, param_2);
+        }
+        else {
+            fn_00453dc4_add(m4ec, param_2);
+            if (param_3)
+                field_534 += param_2;
+        }
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x00454291
 float tIndividualShipSystemList::vfunction32(int param_1)
 {
