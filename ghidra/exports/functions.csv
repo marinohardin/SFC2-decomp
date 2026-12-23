@@ -4941,10 +4941,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004aba46,9,FUN_004aba46,,,default,,,,0,,function,
 004aba4f,142,FUN_004aba4f,,,default,,,,0,,function,
 004abadd,6690,tState_Namespace_Tactical::tState_Tactical::vfunction3,,void __thiscall vfunction3(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
-004ad668,90,FUN_004ad668,,,default,,,,0,,function,
-004ad6c2,34,FUN_004ad6c2,,,default,,,,0,,function,
-004ad6e4,58,FUN_004ad6e4,,,default,,,,0,,function,
-004ad735,87,FUN_004ad735,,,default,,,,0,,function,
 004ad78d,135,FUN_004ad78d,,,default,,,,0,,function,eh-prolog-joined
 004ad814,100,FUN_004ad814,,,default,,,,0,,function,
 004ad878,37,FUN_004ad878,,,default,,,,0,,function,
@@ -8819,7 +8815,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0052ec40,159,FUN_0052ec40,,,default,,,,0,,function,
 0052ecdf,21,FUN_0052ecdf,,,default,,,,0,,function,
 0052ecf4,6534,FUN_0052ecf4,,,default,,,,0,,function,eh-prolog-joined
-005306a3,3,FUN_005306a3,,,default,,,,0,,function,
 005306c2,116,FUN_005306c2,,,default,,,,0,,function,eh-prolog-joined
 00530736,106,FUN_00530736,,,default,,,,0,,function,
 005307a0,57,FUN_005307a0,,,default,,,,0,,function,
@@ -12532,7 +12527,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005a77c5,195,FUN_005a77c5,,,default,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Economy\AsyncEconomyProcedures\AsyncEconomyProcedures_TurnBreakProcedure.cpp,neighbour,,0,,function,
 005a7888,156,FUN_005a7888,,,default,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Economy\AsyncEconomyProcedures\AsyncEconomyProcedures_TurnBreakProcedure.cpp,neighbour,,0,,function,
 005a7924,86,FUN_005a7924,,,default,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Economy\AsyncEconomyProcedures\AsyncEconomyProcedures_TurnBreakProcedure.cpp,neighbour,,0,,function,
-005a79a9,29,FUN_005a79a9,,,default,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Economy\AsyncEconomyProcedures\AsyncEconomyProcedures_TurnBreakProcedure.cpp,neighbour,,0,,function,
 005a79c7,407,FUN_005a79c7,,,default,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Economy\AsyncEconomyProcedures\AsyncEconomyProcedures_TurnBreakProcedure.cpp,assert-path,,0,,function,
 005a7b9a,93,FUN_005a7b9a,,,default,,,,0,,function,eh-prolog-joined
 005a7bf7,11,nAsyncEconomyProcedures::tTurnBreak::vfunction5,,void __thiscall vfunction5(tTurnBreak * this),rtti-class-recovery,,,,0,,function,
@@ -16057,10 +16051,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006172c0,152,FUN_006172c0,,,default,,,,0,,function,
 00617345,23,Catch@00617345,,undefined Catch@00617345(void),eh-analyzer,,,,0,,eh-funclet,
 006173a0,1059,FUN_006173a0,,,default,,,,0,,function,
-006178f1,3,FUN_006178f1,,,default,,,,0,,function,
 00617960,289,FUN_00617960,,,default,,,,0,,function,
-00617a81,3,FUN_00617a81,,,default,,,,0,,function,
-00617b39,3,FUN_00617b39,,,default,,,,0,,function,
 00617bc0,265,FUN_00617bc0,,,default,,,,0,,function,
 00617cd0,126,FUN_00617cd0,,,default,,,,0,,function,
 00617d50,76,FUN_00617d50,,,default,,,,0,,function,
@@ -16476,7 +16467,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00629180,1237,twDebugPart::mGetConfiguration,?mGetConfiguration@twDebugPart@@IAEXXZ,void __thiscall mGetConfiguration(twDebugPart * this),sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
 00629660,185,ClampBaudRate,?ClampBaudRate@@YAKK@Z,ulong __cdecl ClampBaudRate(ulong param_1),sdk-fid,,,,0,,function,sdk-fid;sdklib-exact-section
 00629720,325,twDebugPart::mSendLine,?mSendLine@twDebugPart@@UAEXPBDK@Z,"void __thiscall mSendLine(twDebugPart * this, LPCSTR param_1, uint param_2)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
-00629865,3,FUN_00629865,,,default,,,,0,,function,
 006298e0,304,twDebugPart::mCreateLogFileTarget,?mCreateLogFileTarget@twDebugPart@@UAEKPBDEE@Z,"int __thiscall mCreateLogFileTarget(twDebugPart * this, undefined4 param_1, undefined4 param_2, undefined4 param_3)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
 00629a10,71,twDebugPart::mCloseLogFileTarget,?mCloseLogFileTarget@twDebugPart@@UAEXK@Z,"void __thiscall mCloseLogFileTarget(twDebugPart * this, int param_1)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
 00629a60,97,twDebugPart::mCloseLogFileTarget,?mCloseLogFileTarget@twDebugPart@@UAEXPBD@Z,"void __thiscall mCloseLogFileTarget(twDebugPart * this, undefined4 param_1)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
@@ -16561,7 +16551,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0062d350,101,tFormatStr::mTag,?mTag@tFormatStr@@QAEXPAD0@Z,"void __thiscall mTag(tFormatStr * this, char * param_1, char * param_2)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
 0062d3c0,216,tTagInfo::mParseTagTokenList,?mParseTagTokenList@tTagInfo@@IAECPADPAVtTagToken@@@Z,"char __thiscall mParseTagTokenList(tTagInfo * this, char * param_1, tTagToken * param_2)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
 0062d4a0,497,tTagInfo::mClassifyTagTokens,?mClassifyTagTokens@tTagInfo@@IAEXCPAVtTagToken@@@Z,"void __thiscall mClassifyTagTokens(tTagInfo * this, char param_1, tTagToken * param_2)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
-0062d691,3,FUN_0062d691,,,default,,,,0,,function,
 0062d6b0,101,tTagInfo::mSetTagName,?mSetTagName@tTagInfo@@IAEXCPAVtTagToken@@@Z,"void __thiscall mSetTagName(tTagInfo * this, char param_1, tTagToken * param_2)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
 0062d720,36,tCharTag::mValidate,?mValidate@tCharTag@@UAEEXZ,uchar __thiscall mValidate(tCharTag * this),sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
 0062d750,230,tCharTag::mGetString,?mGetString@tCharTag@@UAE?AVtString@@PAVtFormatTag@@@Z,"tString * __thiscall mGetString(tCharTag * this, tString * param_1)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
@@ -17024,7 +17013,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00647ca0,278,tSoundChannelFormat::mDump,?mDump@tSoundChannelFormat@@UAEXXZ,void __thiscall mDump(tSoundChannelFormat * this),sdklib-exact,D:\work\QSI\Projects\QSIInc\Tiger\tgSound.cpp,assert-path,,0,,function,sdk-fid;sdklib-exact
 00647dc0,120,tSoundChannelCommand::tSoundChannelCommand,??0tSoundChannelCommand@@QAE@XZ,undefined __thiscall tSoundChannelCommand(tSoundChannelCommand * this),sdklib-exact,D:\work\QSI\Projects\QSIInc\Tiger\tgSound.cpp,neighbour,,0,,function,sdk-fid;sdklib-exact
 00647e40,3754,tSoundChannelCommand::mDump,?mDump@tSoundChannelCommand@@UAEXXZ,void __thiscall mDump(tSoundChannelCommand * this),sdklib-exact,D:\work\QSI\Projects\QSIInc\Tiger\tgSound.cpp,assert-path,,0,,function,sdk-fid;sdklib-exact
-00648cea,2,FUN_00648cea,,,default,D:\work\QSI\Projects\QSIInc\Tiger\tgSound.cpp,neighbour,,0,,function,
 00648d50,266,tSoundCommandList::mGetListMemberWithHandleFromHandle,?mGetListMemberWithHandleFromHandle@tSoundCommandList@@UAEPAVtListMemberWithHandle@@J@Z,"tListMemberWithHandle * __thiscall mGetListMemberWithHandleFromHandle(tSoundCommandList * this, long param_1)",sdklib-exact,D:\work\QSI\Projects\QSIInc\Tiger\tgSound.cpp,assert-path,,0,,function,sdk-fid;sdklib-exact
 00648e60,266,tSoundChannelList::mGetListMemberWithHandleFromHandle,?mGetListMemberWithHandleFromHandle@tSoundChannelList@@UAEPAVtListMemberWithHandle@@J@Z,"tListMemberWithHandle * __thiscall mGetListMemberWithHandleFromHandle(tSoundChannelList * this, long param_1)",sdklib-exact,D:\work\QSI\Projects\QSIInc\Tiger\tgSound.cpp,assert-path,,0,,function,sdk-fid;sdklib-exact
 00648f70,796,tSoundChannel::mAddDelayedCommand,?mAddDelayedCommand@tSoundChannel@@UAEEJ@Z,"uchar __thiscall mAddDelayedCommand(tSoundChannel * this, long param_1)",sdklib-exact,D:\work\QSI\Projects\QSIInc\Tiger\tgSound.cpp,assert-path,,0,,function,sdk-fid;sdklib-exact
@@ -17118,7 +17106,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00651460,98,tgSoundPart::mStopAndClearAllChannels,?mStopAndClearAllChannels@tgSoundPart@@UAEEXZ,uchar __thiscall mStopAndClearAllChannels(tgSoundPart * this),sdklib-exact,D:\work\QSI\Projects\QSIInc\Tiger\tgSound.cpp,assert-path,,0,,function,sdk-fid;sdklib-exact
 006514d0,98,tgSoundPart::mPauseAllChannels,?mPauseAllChannels@tgSoundPart@@UAEEXZ,uchar __thiscall mPauseAllChannels(tgSoundPart * this),sdklib-exact,D:\work\QSI\Projects\QSIInc\Tiger\tgSound.cpp,assert-path,,0,,function,sdk-fid;sdklib-exact
 00651540,1001,tgSoundPart::mCreateCommand,?mCreateCommand@tgSoundPart@@UAEJW4eSoundChannelCommand@@PAX1@Z,"long __thiscall mCreateCommand(tgSoundPart * this, eSoundChannelCommand param_1, void * param_2, void * param_3)",sdklib-exact,D:\work\QSI\Projects\QSIInc\Tiger\tgSound.cpp,assert-path,,0,,function,sdk-fid;sdklib-exact
-00651929,3,FUN_00651929,,,default,D:\work\QSI\Projects\QSIInc\Tiger\tgSound.cpp,neighbour,,0,,function,
 00651990,421,tgSoundPart::mAttachSoundToChannel,?mAttachSoundToChannel@tgSoundPart@@UAEEJPAVtSoundSelection@@@Z,"uchar __thiscall mAttachSoundToChannel(tgSoundPart * this, long param_1, tSoundSelection * param_2)",sdklib-exact,D:\work\QSI\Projects\QSIInc\Tiger\tgSound.cpp,assert-path,,0,,function,sdk-fid;sdklib-exact
 00651b40,173,tgSoundPart::mPlayChannel,?mPlayChannel@tgSoundPart@@UAEEJ@Z,"uchar __thiscall mPlayChannel(tgSoundPart * this, long param_1)",sdklib-exact,D:\work\QSI\Projects\QSIInc\Tiger\tgSound.cpp,assert-path,,0,,function,sdk-fid;sdklib-exact
 00651bf0,173,tgSoundPart::mPauseChannel,?mPauseChannel@tgSoundPart@@UAEEJ@Z,"uchar __thiscall mPauseChannel(tgSoundPart * this, long param_1)",sdklib-exact,D:\work\QSI\Projects\QSIInc\Tiger\tgSound.cpp,assert-path,,0,,function,sdk-fid;sdklib-exact
@@ -17721,7 +17708,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006733a0,259,FUN_006733a0,,,default,,,,0,,function,
 006734b0,44,tTigerQ3Glue::vfunction3,,"void __thiscall vfunction3(tTigerQ3Glue * this, int param_1)",rtti-class-recovery,,,,0,,function,
 006734e0,218,FUN_006734e0,,,default,,,,0,,function,
-006735ba,2,FUN_006735ba,,,default,,,,0,,function,
 006735e0,272,FUN_006735e0,,,default,,,,0,,function,
 00673840,6,FUN_00673840,,,default,,,,0,,function,
 00673850,9,FUN_00673850,,,default,,,,0,,function,
@@ -18022,17 +18008,13 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006805d0,124,FUN_006805d0,,,default,,,,0,,function,
 00680650,187,FUN_00680650,,,default,,,,0,,function,
 00680710,4673,tNotifiee::~tNotifiee,,"undefined4 * __thiscall ~tNotifiee(tNotifiee * this, undefined4 * param_2, int param_3, int param_4)",rtti-class-recovery,,,,0,,function,
-00681951,3,FUN_00681951,,,default,,,,0,,function,
 00681aa0,370,FUN_00681aa0,,,default,,,,0,,function,
 00681c20,317,FUN_00681c20,,,default,,,,0,,function,
 00681d60,544,FUN_00681d60,,,default,,,,0,,function,
 00681fa0,758,FUN_00681fa0,,,default,,,,0,,function,
-00682296,2,FUN_00682296,,,default,,,,0,,function,
 006822c0,473,FUN_006822c0,,,default,,,,0,,function,
-00682499,3,FUN_00682499,,,default,,,,0,,function,
 006824c0,226,FUN_006824c0,,,default,,,,0,,function,
 006825b0,1042,tNotifiee::~tNotifiee,,"void __thiscall ~tNotifiee(tNotifiee * this, int param_1)",rtti-class-recovery,,,,0,,function,
-006829c2,2,FUN_006829c2,,,default,,,,0,,function,
 00682a40,225,FUN_00682a40,,,default,,,,0,,function,
 00682b30,76,FUN_00682b30,,,default,,,,0,,function,sdk-fid-multi
 00682b80,106,"std::map<char,long,std::less<char>,std::allocator<long>_>::map<char,long,std::less<char>,std::allocator<long>_>",??0?$map@DJU?$less@D@std@@V?$allocator@J@2@@std@@QAE@ABU?$less@D@1@ABV?$allocator@J@1@@Z,"undefined __thiscall map<char,long,std::less<char>,std::allocator<long>_>(map<char,long,std::less<char>,std::allocator<long>_> * this, less<char> * param_1, allocator<long> * param_2)",sdklib-exact,,,,1,stl,function,sdk-fid;sdklib-exact
@@ -18419,7 +18401,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00692dc0,125,FUN_00692dc0,,,default,,,,0,,function,
 00692e40,10,FUN_00692e40,,,default,,,,0,,function,
 00692e50,41,FUN_00692e50,,,default,,,,0,,function,
-00692e79,3,FUN_00692e79,,,default,,,,0,,function,
 00692ed0,15,FUN_00692ed0,,,default,,,,0,,function,
 00692ee0,12,FUN_00692ee0,,,default,,,,0,,function,
 00692f00,83,FUN_00692f00,,,default,,,,0,,function,
@@ -18521,7 +18502,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006975a0,491,FUN_006975a0,,,default,,,,0,,function,
 00697790,288,FUN_00697790,,,default,,,,0,,function,
 006978b0,242,FUN_006978b0,,,default,,,,0,,function,
-006979a2,2,FUN_006979a2,,,default,,,,0,,function,
 00697a40,140,FUN_00697a40,,,default,,,,0,,function,
 00697b70,314,tTextEdit::vfunction31_for_tControl,,"char __thiscall vfunction31_for_tControl(tTextEdit * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 00697cb0,204,tTextEdit::vfunction44_for_tControl,,"void __thiscall vfunction44_for_tControl(tTextEdit * this, short param_1)",rtti-class-recovery,,,,0,,function,
@@ -18611,7 +18591,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0069ac10,19,FUN_0069ac10,,,default,,,,0,,function,
 0069ac30,19,FUN_0069ac30,,,default,,,,0,,function,
 0069ac50,370,FUN_0069ac50,,,default,,,,0,,function,
-0069adc2,2,FUN_0069adc2,,,default,,,,0,,function,
 0069afc0,273,FUN_0069afc0,,,default,,,,0,,function,
 0069b0e0,58,FUN_0069b0e0,,,default,,,,0,,function,
 0069b120,51,FUN_0069b120,,,default,,,,0,,function,
@@ -18648,7 +18627,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0069cbc0,124,FUN_0069cbc0,,,default,,,,0,,function,
 0069cc40,117,FUN_0069cc40,,,default,,,,0,,function,
 0069cda0,522,FUN_0069cda0,,,default,,,,0,,function,
-0069cfaa,2,FUN_0069cfaa,,,default,,,,0,,function,
 0069d080,545,FUN_0069d080,,,default,,,,0,,function,
 0069d2b0,227,FUN_0069d2b0,,,default,,,,0,,function,
 0069d3e0,10,FUN_0069d3e0,,,default,,,,0,,function,
@@ -18671,7 +18649,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0069e950,90,FUN_0069e950,,,default,,,,0,,function,
 0069eb90,83,FUN_0069eb90,,,default,,,,0,,function,
 0069ed60,641,FUN_0069ed60,,,default,,,,0,,function,
-0069efe1,3,FUN_0069efe1,,,default,,,,0,,function,
 0069f020,284,FUN_0069f020,,,default,,,,0,,function,
 0069f160,8,FUN_0069f160,,,default,,,,0,,function,
 0069f170,8,FUN_0069f170,,,default,,,,0,,function,
@@ -18776,7 +18753,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006a23a0,308,FUN_006a23a0,,,default,,,,0,,function,
 006a24e0,316,FUN_006a24e0,,,default,,,,0,,function,
 006a2620,942,tGLSurface::vfunction21,,"undefined1 __thiscall vfunction21(tGLSurface * this, int * param_1, int * param_2, byte * param_3, uint param_4, uint param_5)",rtti-class-recovery,,,,0,,function,
-006a29ce,2,FUN_006a29ce,,,default,,,,0,,function,
 006a2a00,107,tSysMemSurf::tSysMemSurf,,tSysMemSurf * __thiscall tSysMemSurf(tSysMemSurf * this),rtti-class-recovery,,,,0,,function,
 006a2a70,7,tGLSurface::~tGLSurface,,void __thiscall ~tGLSurface(tGLSurface * this),rtti-class-recovery,,,,0,,function,
 006a2a80,32,tGLSurface::scalar_deleting_destructor,,"undefined4 * __thiscall scalar_deleting_destructor(tGLSurface * this, byte param_1)",rtti-class-recovery,,,,0,,function,
@@ -18843,7 +18819,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006a6950,17,tGLSprite::vfunction6,,"void __thiscall vfunction6(tGLSprite * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
 006a6970,40,tGLSprite::vfunction8,,"void __thiscall vfunction8(tGLSprite * this, undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4)",rtti-class-recovery,,,,0,,function,
 006a69a0,721,tGLSprite::vfunction7,,"undefined1 __thiscall vfunction7(tGLSprite * this, int * param_1, int * param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8)",rtti-class-recovery,,,,0,,function,
-006a6c71,3,FUN_006a6c71,,,default,,,,0,,function,
 006a6cb0,264,tDDPixFmt::vfunction2,,"undefined4 __thiscall vfunction2(tDDPixFmt * this, int param_1)",rtti-class-recovery,,,,0,,function,
 006a6dc0,31,tDDSurface::vfunction3,,int __thiscall vfunction3(tDDSurface * this),rtti-class-recovery,,,,0,,function,
 006a6de0,129,tDDSurface::tDDSurface,,tDDSurface * __thiscall tDDSurface(tDDSurface * this),rtti-class-recovery,,,,0,,function,
@@ -18895,7 +18870,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006a8930,1180,FUN_006a8930,,,default,D:\work\QSI\Projects\CORE\dmp3d\d3d\d3dViewMgr_Tex.cpp,assert-path,,0,,function,
 006a8dcc,75,Catch@006a8dcc,,undefined Catch@006a8dcc(void),eh-analyzer,,,,0,,eh-funclet,
 006a8e50,1271,FUN_006a8e50,,,default,,,,0,,function,
-006a9369,3,FUN_006a9369,,,default,,,,0,,function,
 006a93a0,66,FUN_006a93a0,,,default,,,,0,,function,
 006a9410,138,FUN_006a9410,,,default,,,,0,,function,
 006a94a0,45,D3DUtil_InitSurfaceDesc,?D3DUtil_InitSurfaceDesc@@YAXAAU_DDSURFACEDESC2@@KK@Z,"void __cdecl D3DUtil_InitSurfaceDesc(_DDSURFACEDESC2 * param_1, ulong param_2, ulong param_3)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
@@ -19031,13 +19005,9 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006b2720,150,tGDISurface::vfunction16,,"UINT __thiscall vfunction16(tGDISurface * this, uint param_1, UINT param_2, BYTE * param_3)",rtti-class-recovery,,,,0,,function,
 006b27c0,148,tGDISurface::vfunction17,,"undefined4 __thiscall vfunction17(tGDISurface * this, uint param_1, UINT param_2, BYTE * param_3)",rtti-class-recovery,,,,0,,function,
 006b29c0,213,FUN_006b29c0,,,default,,,,0,,function,
-006b2a95,3,FUN_006b2a95,,,default,,,,0,,function,
 006b2ad0,81,FUN_006b2ad0,,,default,,,,0,,function,
 006b2b30,73,FUN_006b2b30,,,default,,,,0,,function,
 006b2e40,854,FUN_006b2e40,,,default,,,,0,,function,
-006b3196,2,FUN_006b3196,,,default,,,,0,,function,
-006b31c5,3,FUN_006b31c5,,,default,,,,0,,function,
-006b31d9,39,FUN_006b31d9,,,default,,,,0,,function,
 006b3200,90,FUN_006b3200,,,default,,,,0,,function,
 006b3260,83,FUN_006b3260,,,default,,,,0,,function,
 006b32c0,8,tGLFontEx::mAddRef,?mAddRef@tGLFontEx@@UAEJXZ,void __thiscall mAddRef(tGLFontEx * this),sdklib-exact,,,,0,,function,sdklib-exact
@@ -19067,7 +19037,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006b4a50,184,FUN_006b4a50,,,default,,,,0,,function,
 006b4b10,116,FUN_006b4b10,,,default,,,,0,,function,
 006b4be0,925,FUN_006b4be0,,,default,,,,0,,function,
-006b4f7d,3,FUN_006b4f7d,,,default,,,,0,,function,
 006b4fc0,22,FUN_006b4fc0,,,default,,,,0,,function,
 006b4fe0,91,FUN_006b4fe0,,,default,,,,0,,function,
 006b5060,41,FUN_006b5060,,,default,,,,0,,function,
@@ -19084,25 +19053,10 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006b5fe0,6,FUN_006b5fe0,,,default,,,,0,,function,
 006b5ff0,130,FUN_006b5ff0,,,default,,,,0,,function,
 006b6080,1858,FUN_006b6080,,,default,,,,0,,function,
-006b67c2,2,FUN_006b67c2,,,default,,,,0,,function,
-006b67e9,3,FUN_006b67e9,,,default,,,,0,,function,
-006b6815,3,FUN_006b6815,,,default,,,,0,,function,
-006b6841,3,FUN_006b6841,,,default,,,,0,,function,
-006b686d,3,FUN_006b686d,,,default,,,,0,,function,
-006b689d,3,FUN_006b689d,,,default,,,,0,,function,
-006b68c9,3,FUN_006b68c9,,,default,,,,0,,function,
-006b68f9,3,FUN_006b68f9,,,default,,,,0,,function,
-006b6911,27,FUN_006b6911,,,default,,,,0,,function,
 006b6960,118,FUN_006b6960,,,default,,,,0,,function,
-006b69d6,2,FUN_006b69d6,,,default,,,,0,,function,
 006b6a10,211,FUN_006b6a10,,,default,,,,0,,function,
 006b6af0,564,FUN_006b6af0,,,default,,,,0,,function,
-006b6d4d,3,FUN_006b6d4d,,,default,,,,0,,function,
 006b6d80,698,FUN_006b6d80,,,default,,,,0,,function,
-006b703a,2,FUN_006b703a,,,default,,,,0,,function,
-006b7065,3,FUN_006b7065,,,default,,,,0,,function,
-006b7095,3,FUN_006b7095,,,default,,,,0,,function,
-006b70ad,35,FUN_006b70ad,,,default,,,,0,,function,
 006b70d0,496,FUN_006b70d0,,,default,,,,0,,function,
 006b72c0,534,FUN_006b72c0,,,default,,,,0,,function,
 006b74e0,531,FUN_006b74e0,,,default,,,,0,,function,
@@ -19126,10 +19080,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006b9210,96,twDisplayMgr::vfunction5,,"undefined4 __thiscall vfunction5(twDisplayMgr * this, undefined * param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
 006b9270,32,tOSDisplayMgr::scalar_deleting_destructor,,"undefined4 * __thiscall scalar_deleting_destructor(tOSDisplayMgr * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 006b9290,1076,FUN_006b9290,,,default,,,,0,,function,
-006b9722,2,FUN_006b9722,,,default,,,,0,,function,
-006b97ca,2,FUN_006b97ca,,,default,,,,0,,function,
-006b9942,2,FUN_006b9942,,,default,,,,0,,function,
-006b9aae,2,FUN_006b9aae,,,default,,,,0,,function,
 006b9b00,16,FUN_006b9b00,,,default,,,,0,,function,
 006b9b10,16,CryptoPP::CRC32::DigestSize,?DigestSize@CRC32@CryptoPP@@UBEIXZ,uint __thiscall DigestSize(CRC32 * this),sdklib-exact,,,,1,cryptopp,function,sdklib-exact
 006b9b20,30,FUN_006b9b20,,,default,,,,0,,function,
@@ -19190,7 +19140,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006bdfb0,60,FUN_006bdfb0,,,default,,,,0,,function,
 006be010,45,FUN_006be010,,,default,,,,0,,function,
 006be040,185,FUN_006be040,,,default,,,,0,,function,
-006be0f9,5,FUN_006be0f9,,,default,,,,0,,function,
 006be130,93,FUN_006be130,,,default,,,,0,,function,
 006be190,399,FUN_006be190,,,default,,,,0,,function,
 006be320,1085,FUN_006be320,,,default,,,,0,,function,
@@ -19220,7 +19169,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006bf7a0,54,FUN_006bf7a0,,,default,,,,0,,function,
 006bf7e0,60,FUN_006bf7e0,,,default,,,,0,,function,
 006bf820,249,FUN_006bf820,,,default,,,,0,,function,
-006bf919,5,FUN_006bf919,,,default,,,,0,,function,
 006bf930,162,FUN_006bf930,,,default,,,,0,,function,
 006bf9e0,116,FUN_006bf9e0,,,default,,,,0,,function,
 006bfa60,85,FUN_006bfa60,,,default,,,,0,,function,
@@ -19318,7 +19266,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006c3a40,80,FUN_006c3a40,,,default,,,,0,,function,
 006c3a90,1132,FUN_006c3a90,,,default,,,,0,,function,
 006c3f80,4237,FUN_006c3f80,,,default,,,,0,,function,
-006c500d,3,FUN_006c500d,,,default,,,,0,,function,
 006c5090,531,FUN_006c5090,,,default,,,,0,,function,
 006c5330,213,FUN_006c5330,,,default,,,,0,,function,
 006c5410,29,FUN_006c5410,,,default,,,,0,,function,
@@ -19358,7 +19305,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006c6970,201,FUN_006c6970,,,default,,,,0,,function,
 006c6a40,138,FUN_006c6a40,,,default,,,,0,,function,
 006c6ad0,365,FUN_006c6ad0,,,default,,,,0,,function,
-006c6c3d,3,FUN_006c6c3d,,,default,,,,0,,function,
 006c6d00,123,FUN_006c6d00,,,default,,,,0,,function,
 006c6da0,103,FUN_006c6da0,,,default,,,,0,,function,
 006c6e10,473,FUN_006c6e10,,,default,,,,0,,function,
@@ -19373,7 +19319,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006c9c90,265,FUN_006c9c90,,,default,,,,0,,function,
 006c9da0,232,FUN_006c9da0,,,default,,,,0,,function,
 006c9e90,113,FUN_006c9e90,,,default,,,,0,,function,
-006c9f01,3,FUN_006c9f01,,,default,,,,0,,function,
 006c9f40,12,FUN_006c9f40,,,default,,,,0,,function,
 006c9f50,304,FUN_006c9f50,,,default,,,,0,,function,
 006ca080,136,FUN_006ca080,,,default,,,,0,,function,
@@ -19434,7 +19379,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006cc6a0,67,FUN_006cc6a0,,,default,,,,0,,function,
 006cc6f0,55,FUN_006cc6f0,,,default,,,,0,,function,
 006cc730,137,FUN_006cc730,,,default,,,,0,,function,
-006cc7b9,3,FUN_006cc7b9,,,default,,,,0,,function,
 006cc7d0,132,FUN_006cc7d0,,,default,,,,0,,function,
 006cc860,114,FUN_006cc860,,,default,,,,0,,function,
 006cc8e0,9,FUN_006cc8e0,,,default,,,,0,,function,
@@ -19915,7 +19859,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006e1c60,164,FUN_006e1c60,,,default,,,,0,,function,
 006e1d10,7,CryptoPP::member_ptr<CryptoPP::ByteQueue>::`default_constructor_closure',??_F?$member_ptr@VByteQueue@CryptoPP@@@CryptoPP@@QAEXXZ,void __thiscall `default_constructor_closure'(member_ptr<CryptoPP::ByteQueue> * this),sdklib-exact,,,,1,cryptopp,function,sdklib-exact;sdklib-exact-icf
 006e1d20,77,FUN_006e1d20,,,default,,,,0,,function,
-006e1d6d,3,FUN_006e1d6d,,,default,,,,0,,function,
 006e1d90,30,WONAPI::RegKey::scalar_deleting_destructor,,"RegKey * __thiscall scalar_deleting_destructor(RegKey * this, byte param_1)",rtti-class-recovery,,,,1,wonapi,function,
 006e1db0,119,WONAPI::RegKey::RegKey,,"RegKey * __thiscall RegKey(RegKey * this, undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4)",rtti-class-recovery,,,,1,wonapi,function,
 006e1e30,91,WONAPI::RegKey::~RegKey,,void __thiscall ~RegKey(RegKey * this),rtti-class-recovery,,,,1,wonapi,function,
@@ -20021,7 +19964,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006e7160,186,FUN_006e7160,,,default,,,,0,,function,
 006e7220,563,FUN_006e7220,,,default,,,,0,,function,
 006e7460,798,WONAPI::HTTPGetOp::vfunction4,,"undefined4 __thiscall vfunction4(HTTPGetOp * this, undefined4 * param_1, int param_2)",rtti-class-recovery,,,,1,wonapi,function,
-006e777e,2,FUN_006e777e,,,default,,,,0,,function,
 006e77a0,356,FUN_006e77a0,,,default,,,,0,,function,
 006e7910,426,FUN_006e7910,,,default,,,,0,,function,
 006e7ac0,30,FUN_006e7ac0,,,default,,,,0,,function,
@@ -20754,7 +20696,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00709740,340,nDatabase::tFileDatabaseMgr::Delete,?Delete@tFileDatabaseMgr@nDatabase@@UAEXABVtDatabaseInfo@12@@Z,"void __thiscall Delete(tFileDatabaseMgr * this, int param_1)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
 007098a0,31,nDatabase::tFileDatabaseMgr::Delete,?Delete@tFileDatabaseMgr@nDatabase@@UAEXJ@Z,"void __thiscall Delete(tFileDatabaseMgr * this, undefined4 param_1)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
 007098c0,222,nDatabase::tFileDatabaseMgr::FilterName,?FilterName@tFileDatabaseMgr@nDatabase@@UAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z,"void __thiscall FilterName(tFileDatabaseMgr * this, int param_1)",sdklib-exact,,,,1,stl,function,sdk-fid;sdklib-exact
-0070999e,2,FUN_0070999e,,,default,,,,0,,function,
 00709a10,25,nDatabase::tFileDatabaseMgr::CloseCurDB,?CloseCurDB@tFileDatabaseMgr@nDatabase@@UAEXXZ,void __thiscall CloseCurDB(tFileDatabaseMgr * this),sdklib-exact,,,,0,,function,sdklib-exact
 00709a30,29,nDatabase::tFileDatabaseMgr::GetListOfDatabases,?GetListOfDatabases@tFileDatabaseMgr@nDatabase@@UAEABV?$vector@VtDatabaseInfo@tFileDatabaseMgr@nDatabase@@V?$allocator@VtDatabaseInfo@tFileDatabaseMgr@nDatabase@@@std@@@std@@_N@Z,"int * __thiscall GetListOfDatabases(tFileDatabaseMgr * this, char param_1)",sdklib-exact,,,,1,stl,function,sdk-fid;sdklib-exact
 00709a50,818,nDatabase::tFileDatabaseMgr::DeleteDirectory,?DeleteDirectory@tFileDatabaseMgr@nDatabase@@MAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z,"void __thiscall DeleteDirectory(tFileDatabaseMgr * this, int param_1, char param_2)",sdklib-exact,,,,1,stl,function,sdk-fid;sdklib-exact
@@ -20925,7 +20866,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00710870,489,nLog::tLog::LogToConsole,?LogToConsole@tLog@nLog@@IAEXW4tEventType@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@GKPAVtBuffer@nDataStore@@@Z,"void __thiscall LogToConsole(tLog * this, tEventType param_1, basic_string<char,std::char_traits<char>,std::allocator<char>_> * param_2, ushort param_3, ulong param_4, tBuffer * param_5)",sdklib-exact,,,,1,stl,function,sdk-fid;sdklib-exact
 00710a60,598,nLog::tLog::LogToDebugOut,?LogToDebugOut@tLog@nLog@@IAEXW4tEventType@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@GKPAVtBuffer@nDataStore@@@Z,"void __thiscall LogToDebugOut(tLog * this, undefined4 param_1, int param_2)",sdklib-exact,,,,1,stl,function,sdk-fid;sdklib-exact
 00710cc0,649,nLog::tLog::GetEventTypeString,?GetEventTypeString@tLog@nLog@@IAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4tEventType@12@@Z,"basic_string<char,std::char_traits<char>,std::allocator<char>_> __thiscall GetEventTypeString(tLog * this, tEventType param_1)",sdklib-exact,,,,1,stl,function,sdk-fid;sdklib-exact
-00710f49,3,FUN_00710f49,,,default,,,,0,,function,
 00710f70,67,tCleanupGlobalPointer<nLog::tLog>::`scalar_deleting_destructor',??_G?$tCleanupGlobalPointer@VtLog@nLog@@@@UAEPAXI@Z,"tCleanupGlobalPointer<nLog::tLog> * __thiscall `scalar_deleting_destructor'(tCleanupGlobalPointer<nLog::tLog> * this, byte param_1)",sdk-fid,,,,0,,function,sdk-fid
 00710fc0,96,FUN_00710fc0,,,default,,,,0,,function,sdklib-exact-section
 00711020,12,FUN_00711020,,,default,,,,0,,function,
@@ -21026,7 +20966,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00714aa0,30,nSwitch::tPong::scalar_deleting_destructor,,"tAssignSwitchID * __thiscall scalar_deleting_destructor(tPong * this, byte param_1)",rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,neighbour,,0,,function,
 00714ac0,204,nSwitch::tPong::tPong,,"void __thiscall tPong(tPong * this, undefined4 * param_1)",rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,assert-path,,0,,function,
 00714b90,94,nSwitch::tSwitch::vfunction6,,"void __thiscall vfunction6(tSwitch * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
-00714bee,2,FUN_00714bee,,,default,,,,0,,function,
 00714c10,20,FUN_00714c10,,,default,,,,0,,function,
 00714c40,10,FUN_00714c40,,,default,,,,0,,function,
 00714c50,12,FUN_00714c50,,,default,,,,0,,function,
@@ -21606,7 +21545,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0072f780,39,FUN_0072f780,,,default,,,,0,,function,
 0072f7b0,10,FUN_0072f7b0,,,default,,,,0,,function,
 0072f7c0,809,FUN_0072f7c0,,,default,,,,0,,function,
-0072fae9,3,FUN_0072fae9,,,default,,,,0,,function,
 0072fb10,401,FUN_0072fb10,,,default,,,,0,,function,
 0072fcb0,24,FUN_0072fcb0,,,default,,,,0,,function,
 0072fcd0,345,FUN_0072fcd0,,,default,,,,0,,function,
@@ -21649,7 +21587,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00732060,171,FUN_00732060,,,default,,,,0,,function,
 00732110,52,FUN_00732110,,,default,,,,0,,function,
 00732150,517,FUN_00732150,,,default,,,,0,,function,
-00732355,3,FUN_00732355,,,default,,,,0,,function,
 00732370,17,FUN_00732370,,,default,,,,0,,function,
 00732390,17,FUN_00732390,,,default,,,,0,,function,
 007323b0,335,FUN_007323b0,,,default,,,,0,,function,
@@ -22926,7 +22863,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00759e20,57,std::_Construct,?_Construct@std@@YAXPAVtDir@@ABV2@@Z,"void __cdecl _Construct(tDir * param_1, tDir * param_2)",sdklib-exact,,,,1,stl,function,sdk-fid;sdklib-exact
 00759e60,32,FUN_00759e60,,,default,,,,0,,function,sdklib-exact-section
 00759e80,450,tFontDraw::mDrawGlyphClipped,?mDrawGlyphClipped@tFontDraw@@SAPAXABUtGLRectI@@HHIIJPAXABUtCharInfo@@@Z,"void * __cdecl mDrawGlyphClipped(tGLRectI * param_1, int param_2, int param_3, uint param_4, uint param_5, long param_6, void * param_7, tCharInfo * param_8)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
-0075a042,2,FUN_0075a042,,,default,,,,0,,function,
 0075a080,437,tFontDraw::mDrawString,?mDrawString@tFontDraw@@SAXIJPAXABUtGLRectI@@HHIPBGAAVtUniFont@@PAU2@EH@Z,"void __cdecl mDrawString(uint param_1, long param_2, void * param_3, tGLRectI * param_4, int param_5, int param_6, uint param_7, ushort * param_8, tUniFont * param_9, tGLRectI * param_10, uchar param_11, int param_12)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
 0075a240,907,tFontDraw::mDrawString,?mDrawString@tFontDraw@@SAXIJPAXABUtGLRectI@@HHIPBGAAVtUniFont@@HW4eFontDrawFmt@1@PAU2@EH@Z,"void __cdecl mDrawString(uint param_1, long param_2, void * param_3, tGLRectI * param_4, int param_5, int param_6, uint param_7, ushort * param_8, tUniFont * param_9, int param_10, eFontDrawFmt param_11, tGLRectI * param_12, uchar param_13, int param_14)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
 0075a5e0,104,tString::mOSString,?mOSString@tString@@QAEPADXZ,char * __thiscall mOSString(tString * this),sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
