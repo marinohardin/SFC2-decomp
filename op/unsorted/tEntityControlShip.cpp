@@ -966,7 +966,9 @@ void tEntityControlShip::fn_00422cd3()
 // FUNCTION: STARFLEETOP 0x00422edb
 void tEntityControlShip::fn_00422edb()
 {
-    double now = g_00c7c148;
+    // MATCH-ONLY: volatile keeps the store of the time after the copy of this; a plain local is
+    // stored two instructions earlier. What the original wrote here is not known.
+    volatile double now = g_00c7c148;
     if (m_10 < 0.0)
         m_10 = g_0090be9c->fn_004105b4() * 3000000.0f + now + 3000000.0;
     tEntityShip *ship = (tEntityShip *)m_04;
