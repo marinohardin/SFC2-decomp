@@ -10,6 +10,7 @@
 
 class tBmpSurf;
 class tGLLightDesc;
+class tGLPixFmt;
 class tGLSurface;
 class tGLSurfMgr;
 class tTexInfo;
@@ -129,7 +130,7 @@ public:
 	virtual void mSubmitVertices(int, const tPoint3 *);
 	virtual void vfunction80(void *);
 	virtual void vfunction81(int, void **, bool);
-	virtual bool vfunction82(void (__stdcall *)(void *, int), int);
+	virtual unsigned char mEnumTextureFormats(unsigned char (*callback)(const tGLPixFmt &, void *), void *context);
 	virtual tTexInfo *vfunction83(int, void *, int, int, int);
 	virtual tTexInfo *vfunction84(int);
 	// +0x150 takes a texture handle and its surface (tSFCTexMgrEx::vfunction4).

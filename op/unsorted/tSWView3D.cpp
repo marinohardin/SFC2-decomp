@@ -115,6 +115,7 @@ inline tGLSurfMgr *GetSurfaceManager()
 
 // FUNCTION: STARFLEETOP 0x0069f3b0
 tSWView3D::tSWView3D()
+	: field_5f6c((tGLPixFmt::ePixFmtID)2)
 {
 	field_1f5c = 0;
 	field_1f60 = 0;
@@ -145,9 +146,6 @@ tGLSurfMgr *tSWView3D::mGetSurfMgr()
 tSWView3D::~tSWView3D()
 {
 	tSWView3D::mDone();
-	// HYPOTHESIS: the inlined ~tGLPixFmt of the member at +0x5f6c resets its vtable (0x007959d8).
-	// MATCH-ONLY: stored as a raw address, see field_5f6c in the header.
-	*(unsigned long *)field_5f6c = 0x007959d8;
 }
 
 // FUNCTION: STARFLEETOP 0x0069f510
@@ -212,7 +210,7 @@ unsigned char tSWView3D::mInit(void *a, void *b, int c, int d, const tGLRectI *r
 	}
 
 	mSetPixelFormat(((tGLSurfMgr *)field_1f68)->mGetBackBuffer()->mGetPixFmt());
-	gNativeWhite = (*(const tGLPixFmt *)field_5f6c)((const tGLRgbQuad &)kWhiteRGBA);
+	gNativeWhite = field_5f6c((const tGLRgbQuad &)kWhiteRGBA);
 	field_5fc4 = false;
 	field_0x1ed8 = false;
 	field_5fc5 = true;
@@ -462,6 +460,14 @@ unsigned char tSWView3D::mEnableZWrite(unsigned char param_1)
 unsigned char tSWView3D::mEnableZTest(unsigned char param_1)
 {
 	field_5fc6 = param_1 ? true : false;
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x006b2230
+unsigned char tSWView3D::mEnumTextureFormats(unsigned char (*callback)(const tGLPixFmt &, void *), void *context)
+{
+	tGLPixFmt format((tGLPixFmt::ePixFmtID)1);
+	callback(format, context);
 	return true;
 }
 
