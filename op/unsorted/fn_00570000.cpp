@@ -247,3 +247,159 @@ void fn_00570754_owner::fn_00570754(fn_00571018_object* pObject)
 	}
 	guard.Leave();
 }
+
+#line 252 "fn_00570000.cpp"
+// HYPOTHESIS: an instantiation of the same member template as 0x00571018.
+// FUNCTION: STARFLEETOP 0x005708ca
+void fn_00570754_owner::fn_005708ca(fn_00571018_object* pObject)
+{
+	tOptex::tGuard guard(&fAccess);
+	{
+	// MATCH-ONLY: the assertions name the original's Database.h (this is that header's member
+	// template); the named #line gives __FILE__ that header, restored after it.
+#line 152 "../Common/Database/Database.h"
+	validate(pObject);
+	iAllocatorID allocID = tDynamicAllocator::Instance()->mGetAllocatorID(typeid(*pObject));
+#line 154
+	validate(allocID != kInvalidAllocatorID);
+	fn_00571018_object* pActualObject = static_cast<fn_00571018_object*>(tDynamicAllocator::Instance()->mAllocateClass(allocID));
+#line 157
+	validate(pActualObject);
+	((fn_00541f81_owner*)pActualObject)->fn_00541f81(*(const fn_00541f81_owner*)pObject);
+#line 160
+	validate(pActualObject->GetID().IsValid() == false);
+#line 272 "fn_00570000.cpp"
+	const nDatabase::tID& newID = fn_00571018_storage_ptr()->AddToStorage(pActualObject);
+	pActualObject->AttachToDB(newID);
+	pActualObject->SetLockID(0);
+
+	AddObjectToDBIndex((nDatabase::tDatabaseObject*)pActualObject, allocID);
+
+	((fn_00541f81_owner*)pObject)->fn_00541f81(*(const fn_00541f81_owner*)pActualObject);
+	}
+	guard.Leave();
+}
+
+// HYPOTHESIS: an instantiation of the same member template as 0x00571018.
+// FUNCTION: STARFLEETOP 0x00570a40
+void fn_00570754_owner::fn_00570a40(fn_00571018_object* pObject)
+{
+	tOptex::tGuard guard(&fAccess);
+	{
+	// MATCH-ONLY: the assertions name the original's Database.h (this is that header's member
+	// template); the named #line gives __FILE__ that header, restored after it.
+#line 152 "../Common/Database/Database.h"
+	validate(pObject);
+	iAllocatorID allocID = tDynamicAllocator::Instance()->mGetAllocatorID(typeid(*pObject));
+#line 154
+	validate(allocID != kInvalidAllocatorID);
+	fn_00571018_object* pActualObject = static_cast<fn_00571018_object*>(tDynamicAllocator::Instance()->mAllocateClass(allocID));
+#line 157
+	validate(pActualObject);
+	((fn_005560f7_owner*)pActualObject)->fn_005560f7(*(const fn_005560f7_owner*)pObject);
+#line 160
+	validate(pActualObject->GetID().IsValid() == false);
+#line 303 "fn_00570000.cpp"
+	const nDatabase::tID& newID = fn_00571018_storage_ptr()->AddToStorage(pActualObject);
+	pActualObject->AttachToDB(newID);
+	pActualObject->SetLockID(0);
+
+	AddObjectToDBIndex((nDatabase::tDatabaseObject*)pActualObject, allocID);
+
+	((fn_005560f7_owner*)pObject)->fn_005560f7(*(const fn_005560f7_owner*)pActualObject);
+	}
+	guard.Leave();
+}
+
+// HYPOTHESIS: an instantiation of the same member template as 0x00571018.
+// FUNCTION: STARFLEETOP 0x00570bb6
+void fn_00570754_owner::fn_00570bb6(fn_00571018_object* pObject)
+{
+	tOptex::tGuard guard(&fAccess);
+	{
+	// MATCH-ONLY: the assertions name the original's Database.h (this is that header's member
+	// template); the named #line gives __FILE__ that header, restored after it.
+#line 152 "../Common/Database/Database.h"
+	validate(pObject);
+	iAllocatorID allocID = tDynamicAllocator::Instance()->mGetAllocatorID(typeid(*pObject));
+#line 154
+	validate(allocID != kInvalidAllocatorID);
+	fn_00571018_object* pActualObject = static_cast<fn_00571018_object*>(tDynamicAllocator::Instance()->mAllocateClass(allocID));
+#line 157
+	validate(pActualObject);
+	((fn_0054e4dc_owner*)pActualObject)->fn_0054e4dc(*(const fn_0054e4dc_owner*)pObject);
+#line 160
+	validate(pActualObject->GetID().IsValid() == false);
+#line 334 "fn_00570000.cpp"
+	const nDatabase::tID& newID = fn_00571018_storage_ptr()->AddToStorage(pActualObject);
+	pActualObject->AttachToDB(newID);
+	pActualObject->SetLockID(0);
+
+	AddObjectToDBIndex((nDatabase::tDatabaseObject*)pActualObject, allocID);
+
+	((fn_0054e4dc_owner*)pObject)->fn_0054e4dc(*(const fn_0054e4dc_owner*)pActualObject);
+	}
+	guard.Leave();
+}
+
+// HYPOTHESIS: an instantiation of the same member template as 0x00571018.
+// FUNCTION: STARFLEETOP 0x00570d2c
+void fn_00570754_owner::fn_00570d2c(fn_00571018_object* pObject)
+{
+	tOptex::tGuard guard(&fAccess);
+	{
+	// MATCH-ONLY: the assertions name the original's Database.h (this is that header's member
+	// template); the named #line gives __FILE__ that header, restored after it.
+#line 152 "../Common/Database/Database.h"
+	validate(pObject);
+	iAllocatorID allocID = tDynamicAllocator::Instance()->mGetAllocatorID(typeid(*pObject));
+#line 154
+	validate(allocID != kInvalidAllocatorID);
+	fn_00571018_object* pActualObject = static_cast<fn_00571018_object*>(tDynamicAllocator::Instance()->mAllocateClass(allocID));
+#line 157
+	validate(pActualObject);
+	*(tMetaMapHex*)pActualObject = *(const tMetaMapHex*)pObject;
+#line 160
+	validate(pActualObject->GetID().IsValid() == false);
+#line 365 "fn_00570000.cpp"
+	const nDatabase::tID& newID = fn_00571018_storage_ptr()->AddToStorage(pActualObject);
+	pActualObject->AttachToDB(newID);
+	pActualObject->SetLockID(0);
+
+	AddObjectToDBIndex((nDatabase::tDatabaseObject*)pActualObject, allocID);
+
+	*(tMetaMapHex*)pObject = *(const tMetaMapHex*)pActualObject;
+	}
+	guard.Leave();
+}
+
+// HYPOTHESIS: an instantiation of the same member template as 0x00571018.
+// FUNCTION: STARFLEETOP 0x00570ea2
+void fn_00570754_owner::fn_00570ea2(fn_00571018_object* pObject)
+{
+	tOptex::tGuard guard(&fAccess);
+	{
+	// MATCH-ONLY: the assertions name the original's Database.h (this is that header's member
+	// template); the named #line gives __FILE__ that header, restored after it.
+#line 152 "../Common/Database/Database.h"
+	validate(pObject);
+	iAllocatorID allocID = tDynamicAllocator::Instance()->mGetAllocatorID(typeid(*pObject));
+#line 154
+	validate(allocID != kInvalidAllocatorID);
+	fn_00571018_object* pActualObject = static_cast<fn_00571018_object*>(tDynamicAllocator::Instance()->mAllocateClass(allocID));
+#line 157
+	validate(pActualObject);
+	((fn_0054cec5_owner*)pActualObject)->fn_0054cec5(*(const fn_0054cec5_owner*)pObject);
+#line 160
+	validate(pActualObject->GetID().IsValid() == false);
+#line 396 "fn_00570000.cpp"
+	const nDatabase::tID& newID = fn_00571018_storage_ptr()->AddToStorage(pActualObject);
+	pActualObject->AttachToDB(newID);
+	pActualObject->SetLockID(0);
+
+	AddObjectToDBIndex((nDatabase::tDatabaseObject*)pActualObject, allocID);
+
+	((fn_0054cec5_owner*)pObject)->fn_0054cec5(*(const fn_0054cec5_owner*)pActualObject);
+	}
+	guard.Leave();
+}
