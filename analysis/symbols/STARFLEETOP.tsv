@@ -7006,7 +7006,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e775b	function	tPlasmaLauncher::mStreamOutSystemSpecificData	tPlasmaLauncher	?mStreamOutSystemSpecificData@tPlasmaLauncher@@UAEIAAVtSFCStream@@II@Z	claim		claim
 0x004e779b	function	fn_004e779b	tPlasmaLauncher	?vfunction142@tPlasmaLauncher@@UAEMDE@Z	claim		none
 0x004e7869	function	fn_004e7869	tPlasmaLauncher	?vfunction143@tPlasmaLauncher@@UAEMDE@Z	claim		none
-0x004e7949	function	tPlasmaLauncher::tPlasmaLauncher	tPlasmaLauncher	??0tPlasmaLauncher@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
+0x004e7949	function	tPlasmaLauncher::tPlasmaLauncher	tPlasmaLauncher	??0tPlasmaLauncher@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		rtti
 0x004e7bb8	function	fn_004e7bb8	tPlasmaLauncher	?vfunction80@tPlasmaLauncher@@UAEXXZ	claim		none
 0x004e7be1	thunk	fn_004e7be1	tBaseWeapon				vtable
 0x004e7be6	function	fn_004e7be6	tPlasmaLauncher	?vfunction105@tPlasmaLauncher@@UAEXH@Z	claim		none
