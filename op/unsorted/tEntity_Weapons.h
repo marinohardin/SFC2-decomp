@@ -96,7 +96,7 @@ public:
 typedef char tEntity_DirectFire_size_is_0x268[ sizeof( tEntity_DirectFire ) == 0x268 ? 1 : -1 ];
 
 // RTTI: base tEntity_Weapon. The factory 0x00421775 allocates 0x2b8 bytes and calls the
-// constructor. HYPOTHESIS: only the size is known; the members are not placed.
+// constructor 0x0041d3a1, which gives the members placed here.
 class tEntity_PPDFire : public tEntity_Weapon
 {
 public:
@@ -113,7 +113,22 @@ public:
 	// Overrides tEntity's slot 21 (0x0041d5fd).
 	virtual void vfunction22(unsigned aIndex, void *aRecord);
 
-	char field_0x248[0x2b8 - 0x248];
+	// HYPOTHESIS: a flag; the constructor clears the byte.
+	bool field_0x248;
+	char field_0x249[0x3];
+	tMatrix field_0x24c;
+	// HYPOTHESIS: two random offsets, chosen by the constructor.
+	float field_0x290;
+	float field_0x294;
+	char field_0x298[0x4];
+	// HYPOTHESIS: seven 4-byte members the constructor clears; integers or pointers.
+	int field_0x29c;
+	int field_0x2a0;
+	int field_0x2a4;
+	int field_0x2a8;
+	int field_0x2ac;
+	int field_0x2b0;
+	int field_0x2b4;
 };
 
 typedef char tEntity_PPDFire_size_is_0x2b8[ sizeof( tEntity_PPDFire ) == 0x2b8 ? 1 : -1 ];
