@@ -12,6 +12,9 @@
 
 #include "unsorted/tShip.h"
 #include "unsorted/tSpecEntry.h"
+#include "unsorted/tBattles.h"
+#include "unsorted/tCurrentTime.h"
+#include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/c_004280f1.h"
 #include "unsorted/c_00546027.h"
 #include "unsorted/fn_00573a8a_Object.h"
@@ -52,11 +55,12 @@ tShip::tShip( tSpecEntry* spec, int32s turnCreated, const std::string& name )
 
 	( (c_00546027*)this )->fn_00546325( (int)spec->fn_005915fe() );
 	( (c_00546027*)this )->fn_00546480( (int)spec->fn_0054a889() );
-	fn_005d58e4( spec->fn_0055f269() );
-	fn_00410227( spec->fn_0054deec() );
-	fn_00410239( spec->fn_0055657f() );
+	// The getter and the setters below are claimed on other classes, whose bodies are the same.
+	fn_005d58e4( ( (tCurrentTime*)spec )->fn_0055f269() );
+	( (vfunction33_result*)this )->fn_00410227( spec->fn_0054deec() );
+	( (vfunction33_result*)this )->fn_00410239( spec->fn_0055657f() );
 	( (c_00546296*)this )->fn_00546799( spec->fn_0055d2b3() );
-	fn_00548192( spec->fn_00559cb4() );
+	( (tBattles*)this )->fn_00548192( spec->fn_00559cb4() );
 	( (c_00546296*)this )->fn_005467b0( name );
 
 	switch ( fn_00546292() )

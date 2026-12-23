@@ -139,11 +139,6 @@ public:
 	std::string fn_00546296() const;
 	int fn_00546292() const;
 	void fn_005d58e4( int a1 );
-	// HYPOTHESIS: the setters of field_0x64, field_0x68 and field_0x60 the constructor 0x00545806
-	// calls; identical setters of other classes fold to these addresses.
-	void fn_00410227( int value );
-	void fn_00410239( int value );
-	void fn_00548192( int32u value );
 
 	// HYPOTHESIS: accessors 0x0056e40b queries ships by (tMemberEval<tShip,bool,...>,
 	// tMemberEval<tShip,nDatabase::tID const&,...>, tMemberEval<tShip,long,std::less<long> >).
