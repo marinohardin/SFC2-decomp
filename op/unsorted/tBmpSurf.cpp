@@ -1,6 +1,10 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tBmpSurf.cpp
-// Functions: 0x006a4690 to 0x006a4770, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// tBmpSurf, a surface over a locked tTexBmp's pixels (name from RTTI).
+
+#include "unsorted/tBmpSurf.h"
+
+// FUNCTION: STARFLEETOP 0x006a4690
+tBmpSurf::tBmpSurf( tTexBmp &bmp )
+	: field_64( 0 ), field_68( 0 )
+{
+	mSetSurfaceDesc( bmp );
+}
