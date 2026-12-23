@@ -18909,7 +18909,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b3196	function	fn_006b3196					none
 0x006b31c5	function	fn_006b31c5					none
 0x006b31d9	function	fn_006b31d9					none
-0x006b3200	function	tGDISurfMgr::mTrueRelease	tGDISurfMgr	?mTrueRelease@tGDISurfMgr@@MAEXXZ	add		sdk
+0x006b3200	function	tGDISurfMgr::mTrueRelease	tGDISurfMgr	?mTrueRelease@tGDISurfMgr@@MAEXXZ	claim		sdk
 0x006b3260	function	dmpCreateGDISurfMgr		?dmpCreateGDISurfMgr@@YAPAVtGLSurfMgr@@XZ	add		sdk
 0x006b32c0	function	tGLFontEx::mAddRef	tGLFontEx	?mAddRef@tGLFontEx@@UAEJXZ	claim		claim
 0x006b32d0	function	tChannelAttributes::mGet3DSoundProfile	tChannelAttributes	?mGet3DSoundProfile@tChannelAttributes@@UAEPAVt3DSoundProfile@@XZ	claim		claim
