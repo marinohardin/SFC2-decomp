@@ -1,11 +1,16 @@
 #include "unsorted/tAntiDroneRack.h"
 #include "unsorted/fn_0040ce21_type.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tEntity_Weapon.h"
 
 void fn_0040e9df(long *value, tSFCStream &s, unsigned char mode, char *name);
 void fn_0040eac3(unsigned char *value, tSFCStream &s, unsigned char mode, char *name);
 void fn_0040eb35(float *value, tSFCStream &s, unsigned char mode, char *name);
 
+extern unsigned char g_00855ae4[];
 extern unsigned char g_00855ae8[];
+extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: the table passed with its entry count, of the same kind as tPhaserBank's tables.
 extern const float g_00855aec[];
@@ -47,6 +52,25 @@ void tAntiDroneRack::vfunction102()
 {
 	if (field_478 > vfunction106() * field_490)
 		field_478 = vfunction106() * field_490;
+}
+
+// HYPOTHESIS: param_2 is the target entity; the int at +0x1bc of a weapon entity is its weapon
+// type. param_3 is unused.
+// FUNCTION: STARFLEETOP 0x004d8eda
+float tAntiDroneRack::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+	tEntity *target = (tEntity *)param_2;
+	if (!target || param_1 >= 4)
+		return 0.0f;
+
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(target->fID);
+	// HYPOTHESIS: the field is read as an int; tEntity_Weapon declares it as four chars.
+	int *type = (int *)((tEntity_Weapon *)target)->field_0x1bc;
+	if (!((target->fClassification & 4) && *type >= 37 && *type <= 46 && *type != 40) &&
+		(!ship || !ship->fn_00419c87()))
+		return 0.0f;
+
+	return g_00855ae4[param_1] * g_00855ae8[param_1] * (1.0 / 6);
 }
 
 // FUNCTION: STARFLEETOP 0x004d8f59

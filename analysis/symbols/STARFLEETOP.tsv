@@ -6479,7 +6479,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d8da6	thunk	fn_004d8da6					none
 0x004d8dab	function	tAntiDroneRack::mStreamOutSystemSpecificData	tAntiDroneRack	?mStreamOutSystemSpecificData@tAntiDroneRack@@UAEIAAVtSFCStream@@II@Z	claim		claim
 0x004d8ea1	function	fn_004d8ea1	tAntiDroneRack	?vfunction102@tAntiDroneRack@@UAEXXZ	claim		none
-0x004d8eda	function	fn_004d8eda	tAntiDroneRack				vtable
+0x004d8eda	function	fn_004d8eda	tAntiDroneRack	?vfunction114@tAntiDroneRack@@UAEMEHH@Z	claim		vtable
 0x004d8f50	function	fn_004d8f50	tBaseWeapon				vtable
 0x004d8f59	function	fn_004d8f59	tAntiDroneRack	?vfunction118@tAntiDroneRack@@UAEME@Z	claim		none
 0x004d8f7f	function	fn_004d8f7f	tAntiDroneRack	?vfunction148@tAntiDroneRack@@UAEXXZ	claim		vtable
