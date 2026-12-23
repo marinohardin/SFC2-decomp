@@ -14,6 +14,7 @@ extern const char *g_0084d1a0;
 class tMultiPhaserAPanel : public tMultiplePanel
 {
 public:
+	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7
 };
@@ -34,6 +35,39 @@ void tMultiPhaserAPanel::vfunction8()
 	}
 	fn_004d3564( "A6_PHASERA", "PhaserARadio", mode );
 	static tObject_0040ce21 marker( "A6 multi phaserA" );
+}
+
+long fn_004d3551( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x00494ec8
+void tMultiPhaserAPanel::vfunction5( int *p )
+{
+	if( *p != 0x100ad )
+		return;
+	switch( fn_004d3551( (long)"A6_PHASERA", (long)"PhaserARadio" ) - 1 )
+	{
+	case 0:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction63();
+		}
+		static tObject_0040ce21 marker( "A6 multi phaserA offline" );
+		break;
+	}
+	case 1:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction62();
+			vfunction2( 1 );
+		}
+		static tObject_0040ce21 marker( "A6 multi phaserA online" );
+		break;
+	}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00494f96
