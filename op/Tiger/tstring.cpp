@@ -377,10 +377,23 @@ int32 tString::find(char c)
 	return find(s);
 }
 
+// MATCH-ONLY: the inline twin of tString(const char *) (0x00623120); see the header.
+inline tString::tString(const char *s, fn_eInlineTwin)
+{
+	fInstanceControl.fTempExternalCharRepresentation = NULL;
+	fInstanceControl.fSizeOfExternalCharAllocation = 0;
+	fInstanceControl.fTempOperatorSpace = NULL;
+	fInstanceControl.fMemLimit = 0;
+	fInstanceControl.fDataCount = 0;
+
+	mIncorporateCharList(s);
+}
+
 // FUNCTION: STARFLEETOP 0x00623f40
 int32 tString::find(const char *s, int32 startPos)
 {
-	return find(tString(s), startPos);
+	tString str(s, fn_kInlineTwin);
+	return find(str, startPos);
 }
 
 // MATCH-ONLY: the original inlined this small member into find.

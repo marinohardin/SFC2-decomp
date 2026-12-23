@@ -36,6 +36,9 @@ typedef struct
 iTruth operator== (const tString &s1,const tString &s2);
 iTruth operator<  (const tString &s1,const tString &s2);
 
+// MATCH-ONLY: selects the inline twin of tString(const char *) declared below.
+enum fn_eInlineTwin { fn_kInlineTwin };
+
 class tString
 {
 	protected:
@@ -53,6 +56,10 @@ class tString
 		iTruth 	mIncorporateCharList(const char *s, int32 lengthToCopy);
 		iTruth 	mIncorporateCharList(const char *s);
 		iBasicStringElement *mDataStr(void);
+
+		// MATCH-ONLY: the original (/Ob2) inlines tString(const char *) into find and keeps its
+		// out-of-line copy (0x00623120); this build cannot do both with one constructor.
+		tString(const char *s, fn_eInlineTwin);
 
 	public:
 		class 	iterator;
