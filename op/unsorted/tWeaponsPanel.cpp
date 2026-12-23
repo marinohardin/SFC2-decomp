@@ -6,6 +6,28 @@
 
 class fn_004d3ef7_object;
 #include "unsorted/tVisObject.h"
+#include "unsorted/tArea3Panel.h"
+
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/fn_0090be9c_type.h"
+
+extern tEntityMgr g_008e1060;
+// HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
+extern double g_00c7c148;
+
+class tWeaponsPanel : public tArea3Panel
+{
+public:
+	virtual void vfunction4();
+	// HYPOTHESIS: vtable slot 5, called with no arguments after the ship changes.
+	virtual void vfunction6();
+
+	// HYPOTHESIS: names and the gap at +0x08 are unknown; offsets from 0x0048dce2.
+	long field_08;
+	tObject_00423831_entity* field_0c;
+	double field_10;
+};
 
 fn_004d3ef7_object* fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
 bool fn_004d31b2( long arg1, long arg2 );
@@ -30,4 +52,23 @@ void fn_0048d6f8( long arg1, long arg2 )
 	fn_004d31b2( (long) "WeapPnlIcons", 0 );
 	fn_004d3340( "WeapPnlIcons" );
 	fn_0048d7e7();
+}
+
+// FUNCTION: STARFLEETOP 0x0048dce2
+void tWeaponsPanel::vfunction4()
+{
+	double now = g_00c7c148;
+	if (now - field_10 < 201234.0)
+		return;
+
+	fn_0090be9c_type *pRate = g_0090be9c;
+	field_10 = (double)pRate->vfunction7() / (double)pRate->field_20 * 109991.0 + now;
+
+	// MATCH-ONLY: the cast to tObject_00525081; tEntityMgr has no declaration of 0x00525081.
+	tObject_00423831_entity *pShip = g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
+	if (pShip != field_0c) {
+		field_0c = pShip;
+		vfunction6();
+		vfunction2();
+	}
 }

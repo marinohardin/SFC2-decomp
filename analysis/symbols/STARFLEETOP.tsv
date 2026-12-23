@@ -4343,7 +4343,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048d7e7	function	fn_0048d7e7		?fn_0048d7e7@@YAXXZ	add		none
 0x0048d8f6	function	fn_0048d8f6	tWeaponsPanel				vtable
 0x0048dbb9	function	fn_0048dbb9	tWeaponsPanel				vtable
-0x0048dce2	function	fn_0048dce2	tWeaponsPanel				vtable
+0x0048dce2	function	fn_0048dce2	tWeaponsPanel	?vfunction4@tWeaponsPanel@@UAEXXZ	claim		vtable
 0x0048dd63	function	t2DMapPanel::t2DMapPanel	t2DMapPanel				rtti
 0x0048ddcf	function	t2DMapPanel::scalar_deleting_destructor	t2DMapPanel	??_Gt2DMapPanel@@UAEPAXI@Z	claim		rtti
 0x0048ddeb	function	fn_0048ddeb	t2DMapPanel				vtable
