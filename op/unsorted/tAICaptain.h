@@ -163,6 +163,7 @@ class tAISeekingWeaponDefenseOfficer : public tAIOfficer, public tExtraEnergyReq
 {
 public:
 	tAISeekingWeaponDefenseOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2);
 	virtual bool vfunction3();
 	virtual bool fn_005240fa(float amount);
 };

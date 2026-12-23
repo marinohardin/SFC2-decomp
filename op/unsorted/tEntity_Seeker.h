@@ -47,6 +47,9 @@ public:
 	void fn_0041ee42( unsigned char *a, char *b, char *c );
 	void fn_0041eeaf();
 	void fn_0041ef62();
+	// HYPOTHESIS: a member of this class, whose functions it follows; 0x0051a6cc adds its integer
+	// result up for the seekers whose int at +0x1bc is 0 to 7.
+	int fn_0041f042();
 	// HYPOTHESIS: a member of this class (it follows slot 21 in the unit); tests the int at
 	// +0x1bc for 15 to 17 and the byte at +0x1c0 for 3.
 	bool fn_00420493();
