@@ -447,16 +447,16 @@ void tModel0::vfunction5(tView3D* param_1, tEntry_0042f918* param_2, unsigned in
     }
 }
 
-// HYPOTHESIS: the polygon that field_14 and field_18 point at (see unsorted/tModel0.h); the exe
-// gives no name for the type.
-struct fn_0042eb52_Polygon
-{
-    int field_00;	// the number of corners
-    int field_04;	// the texture's index
-    tPoint3 field_08;	// the normal
-    int field_14;
-    fn_0042ee2c_Object* field_18;	// the corners
-};
+
+
+
+
+
+
+
+
+
+
 
 // Makes the damage overlay's polygons:copies of the model's, with texture coordinates projected
 // along the largest component of the polygon's normal.

@@ -44,13 +44,24 @@ public:
     int field_0c;
     float field_10;	// the texture coordinates, as 0x0042eb52 computes them
     float field_14;
-    int field_18;
+    float field_18;	// 0x004ef881 stores 0.0f
 };
 
 // The array allocation in 0x0042eb52 keeps the counter of an empty constructor's loop.
 inline fn_0042ee2c_Object::fn_0042ee2c_Object()
 {
 }
+
+// HYPOTHESIS: the polygon that field_14 and field_18 point at (see tModel0 below); the exe gives no
+// name for the type.
+struct fn_0042eb52_Polygon
+{
+    int field_00;	// the number of corners
+    int field_04;	// the texture's index
+    tPoint3 field_08;	// the normal
+    int field_14;
+    fn_0042ee2c_Object* field_18;	// the corners
+};
 
 // The vftable (16 slots) fills t3DModel's and adds slot 15.
 class tModel0 : public t3DModel
