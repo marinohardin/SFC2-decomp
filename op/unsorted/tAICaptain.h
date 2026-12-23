@@ -143,6 +143,7 @@ public:
 	tAITractorOfficer(int aShipID);
 	virtual void vfunction6();
 	virtual void vfunction7();
+	virtual void vfunction2(); // 0x0051bb69: overrides tEnergyRequest's slot 2.
 	virtual bool fn_005240fa(float amount);
 	virtual float vfunction6_for_tExtraEnergyRequest();
 };
