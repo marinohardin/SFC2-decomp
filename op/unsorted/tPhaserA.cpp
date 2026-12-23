@@ -84,3 +84,18 @@ float tPhaserA::vfunction118(unsigned char param_1)
 {
     return g_00856d98[param_1];
 }
+
+// 1/6, as the other weapons' units declare it.
+extern float g_0079bc20;
+
+// FUNCTION: STARFLEETOP 0x004e48e4
+float tPhaserA::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+    // HYPOTHESIS: param_2 is unused, as in tPhaserB's override.
+    if (param_1 >= 9)
+        return 0.0f;
+    float total = 0.0f;
+    for (int i = param_3; i < 6; i++)
+        total += g_00856d98[i * 9 + param_1];
+    return total * g_0079bc20;
+}
