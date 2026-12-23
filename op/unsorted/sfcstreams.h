@@ -46,6 +46,8 @@ public:
 	int fn_0040e70f(char* text);
 	void mIncrementTabNumber();
 	void mDecrementTabNumber();
+	int32 mGetTabNumber()	{ return fTabNumber; }
+	void mSetTabNumber(int32 tabNumber)	{ fTabNumber = tabNumber; }
 	int8u *mGetReadPtr() const	{ return fGetPtr; }
 	int8u *mGetWritePtr() const	{ return fPutPtr; }
 	int32 mGetReadSize() const { return (int32)(fPutPtr-fGetPtr); }

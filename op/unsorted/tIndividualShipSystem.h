@@ -284,7 +284,8 @@ public:
     // slot 25 (0x004532a9) calls 21 with three. Their results are not read.
     virtual void vfunction20(int param_1, unsigned int param_2);
     virtual void vfunction21(int param_1, unsigned int param_2);
-    virtual void vfunction22(int param_1, unsigned int param_2, unsigned int param_3);
+    // Slot 21 (0x00452fdb) returns the flag word slot 22 gives it.
+    virtual unsigned int vfunction22(int param_1, unsigned int param_2, unsigned int param_3);
     // HYPOTHESIS: slots 22 and 23 take a stream, a flag word and a context and return the
     // flag word; the flags select saving (0x08, or 0x80 without 0x20) or loading (0x40).
     virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);

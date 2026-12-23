@@ -2930,7 +2930,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00452ebd	function	fn_00452ebd		?fn_00452ebd@@YGJPBD0J@Z	claim		none
 0x00452f40	function	fn_00452f40	tIndividualShipSystem	?vfunction24@tIndividualShipSystem@@UAEIHIH@Z	claim		none
 0x00452f97	function	fn_00452f97		?fn_00452f97@@YAJAAVtSFCStream@@JE@Z	claim		none
-0x00452fdb	function	fn_00452fdb	tIndividualShipSystem				vtable
+0x00452fdb	function	fn_00452fdb	tIndividualShipSystem	?vfunction22@tIndividualShipSystem@@UAEIHII@Z	claim		vtable
 0x00453263	function	fn_00453263	tIndividualShipSystem	?vfunction20@tIndividualShipSystem@@UAEXHI@Z	claim		none
 0x0045328b	function	fn_0045328b	tIndividualShipSystem	?vfunction21@tIndividualShipSystem@@UAEXHI@Z	claim		none
 0x004532a9	function	fn_004532a9	tIndividualShipSystemList	?vfunction25@tIndividualShipSystemList@@UAEIHII@Z	claim		none
