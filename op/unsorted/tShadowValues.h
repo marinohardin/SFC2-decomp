@@ -11,24 +11,10 @@
 #include <string.h>
 
 #include "Tiger/tstring.h"
+#include "unsorted/tMinMaxInt.h"
 #include "unsorted/tNotifiee.h"
 #include "unsorted/tValueBase.h"
 #include "unsorted/tValueI.h"
-
-// RTTI: tMinMaxInt : tValue<long> (vtable 0x0079c788). HYPOTHESIS: slots 1 to 3 each take one
-// integer; tShadowMinMaxRadio passes the value, the minimum and the maximum of another
-// tMinMaxInt to them, as tShadowFloat does with tMinMaxFloat's.
-class tMinMaxInt : public tValue<long>
-{
-public:
-	virtual void vfunction2( long param_1 );
-	virtual void vfunction3( long param_1 );
-	virtual void vfunction4( long param_1 );
-	virtual void vfunction5();
-
-	long m1c;
-	long m20;
-};
 
 // Every class here is a tNotifiee with the same three-slot vtable (four for tShadowGaugeStr and
 // tShadowMinMaxRadio): slot 0 the notification (vfunction1, below), slot 1 the scalar deleting

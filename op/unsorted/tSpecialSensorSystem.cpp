@@ -1,27 +1,13 @@
 // Unit: unsorted/tSpecialSensorSystem.cpp (original file unknown).
 
-#include "unsorted/tSubSensor.h"
+#include "unsorted/tSpecialSensorSystem.h"
 int fn_00453c60(const char* param_1, int param_2, int param_3);
-// HYPOTHESIS: the direct base is tRepairableShipSystem (the override calls its slot 38).
-class tSpecialSensorSystem : public tRepairableShipSystem
-{
-public:
-    tSpecialSensorSystem(int param_1, int param_2, int* param_3, int param_4);
-    virtual void vfunction39(float param_1);
-};
 
 // FUNCTION: STARFLEETOP 0x0043dabd
 void tSpecialSensorSystem::vfunction39(float param_1)
 {
     tRepairableShipSystem::vfunction39(param_1);
 }
-
-// The name is from RTTI (vftable 0x0079c2d4).
-class tScannerSystem : public tSubSensor
-{
-public:
-    tScannerSystem(fn_owner_type* param_1, int param_2, int* param_3, int param_4);
-};
 
 // HYPOTHESIS: the parameter types follow tSensorSystem's constructor (0x0043da0f).
 // FUNCTION: STARFLEETOP 0x0043dacd

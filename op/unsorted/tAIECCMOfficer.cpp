@@ -132,7 +132,7 @@ void tAIECCMOfficer::vfunction2()
 		tSensorGroupSystem *sensors = (tSensorGroupSystem *)ship->field_0xad4->vfunction85();
 		if (sensors)
 		{
-			tMinMaxFloat *eccm = &sensors->field_f8;
+			tMinMaxInt *eccm = &sensors->field_f8;
 			eccm->vfunction2(level);
 		}
 	}
