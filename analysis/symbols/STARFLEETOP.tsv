@@ -18946,7 +18946,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b56f0	function	tGLDC::mDrawText	tGLDC	?mDrawText@tGLDC@@UAEHPBDAAUtGLRectI@@KH@Z	add		sdk
 0x006b58a0	function	twDLLMgrBase::twDLLMgrBase	twDLLMgrBase				sdk
 0x006b58c0	function	twDLLMgrBase::mInit	twDLLMgrBase	?mInit@twDLLMgrBase@@UAEEPBD00@Z	add		sdk
-0x006b5ca0	function	fn_006b5ca0	twDLLMgrBase	?mDone@twDLLMgrBase@@UAEXXZ	add		vtable
+0x006b5ca0	function	fn_006b5ca0	twDLLMgrBase	?mDone@twDLLMgrBase@@UAEXXZ	claim		vtable
 0x006b5d30	function	twDLLMgrBase::mEnumerate	twDLLMgrBase	?mEnumerate@twDLLMgrBase@@UAEEPBDP6AEPAVtDLLInfo@1@PAX@Z20H@Z	add		sdk
 0x006b5ee0	function	twDLLMgrBase::mCreateInterface	twDLLMgrBase	?mCreateInterface@twDLLMgrBase@@UAEPAXPBDH@Z	add		sdk
 0x006b5fa0	function	twDLLMgrBase::mFreeInterface	twDLLMgrBase	?mFreeInterface@twDLLMgrBase@@UAEXPAVtDLLInfo@1@@Z	claim		claim
