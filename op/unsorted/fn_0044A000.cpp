@@ -12,8 +12,15 @@
 #include "unsorted/tNetMsg_kUpdateInternals.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "Source/entity/entity_physical.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tScrollText_Base.h"
 
 extern tEntityMgr g_008e1060;
+extern tScrollText_Base* g_0096908c;
+// HYPOTHESIS: data the scrolling text takes by address as its third argument; its type is not
+// known, and tScrollText_Base declares that argument as a long.
+extern const char g_0079d520[];
+extern float g_00795bf0;
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
 extern float g_00799ed0;
@@ -87,6 +94,49 @@ bool tShipSystemsExt::vfunction21( bool param_1 )
         }
     }
     return false;
+}
+
+// HYPOTHESIS: fires the weapons in slots 0x31..0x48 at param_1, all of them or only those flagged
+// at +0x136; a shot gives away the ship's wild weasel (slots 59 and 61 of the ship entity). The
+// object vfunction79 returns has a flag at +0x105 handed on inverted to vfunction144.
+// MATCH-ONLY: the cast to tObject_00525081; tEntityMgr has no declaration of 0x00525081.
+// FUNCTION: STARFLEETOP 0x0044a296
+void tShipSystemsExt::vfunction19( int param_1, char param_2 )
+{
+    char* p = (char*)vfunction79();
+    if ( p != 0 )
+        vfunction144( p[0x105] == 0 );
+    for ( int i = 0x31; i < 0x49; i++ )
+    {
+        tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+        if ( weapon != 0 && ( param_2 || weapon->pad_136[0] ) )
+        {
+            switch ( weapon->vfunction136( param_1 ) )
+            {
+            case 0:
+                {
+                    if ( ((tPhysicalEntity*)m6ac)->vfunction59() >= 0 )
+                    {
+                        tID id = ((tEntity*)vfunction108())->fID;
+                        if ( ((tObject_00525081*)&g_008e1060)->fn_00525081() == id )
+                            g_0096908c->vfunction5( "WeaselWarning", 3, (long)g_0079d520, g_00795bf0 );
+                        ((tPhysicalEntity*)m6ac)->vfunction61();
+                    }
+                    tObject_0043c0f2* object = (tObject_0043c0f2*)vfunction80();
+                    if ( object != 0 )
+                        object->fn_0043c0f2();
+                }
+                break;
+            case 1:
+                g_0084b47c->vfunction7( 0x73, -1 );
+                break;
+            case 2:
+                g_0084b47c->vfunction7( 0x73, -1 );
+                break;
+            }
+        }
+    }
+    static fn_0040ce21_type marker( "WooshKa!" );
 }
 
 // FUNCTION: STARFLEETOP 0x0044a3e0
