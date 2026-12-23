@@ -393,3 +393,52 @@ void Gouraud_Tex_ColorKey_ZTest( int count, unsigned short *pixels, unsigned sho
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006afc80
+void Gouraud_Tex_ColorKey( int count, unsigned short *pixels, long u, long v, long shade )
+{
+	if (g_00c7c56c)
+	{
+		unsigned short *dst = pixels;
+		while (count-- > 0)
+		{
+			unsigned char index = g_00c7c50c[((u >> 19) & g_00c7c568) | ((v >> g_00c7c4fc) & g_00c7c420)];
+			if (index != g_00c7c560)
+			{
+				unsigned long pixel = *dst;
+				unsigned long row = (shade >> 19) & 0xff;
+				unsigned long texel = g_00c7c4a4[(index + (row << 8)) & 0x1fff];
+				unsigned long sum = texel + pixel;
+				unsigned long overflow = (sum ^ texel ^ pixel) & g_00c7c54c;
+				if (overflow)
+				{
+					sum -= overflow;
+					overflow -= overflow >> 5;
+					sum |= overflow;
+				}
+				*dst = (unsigned short)sum;
+			}
+			dst++;
+			u += g_00c7c410;
+			v += g_00c7c414;
+			shade += g_00c7c3c8;
+		}
+	}
+	else
+	{
+		unsigned short *dst = pixels;
+		while (count-- > 0)
+		{
+			unsigned char index = g_00c7c50c[((u >> 19) & g_00c7c568) | ((v >> g_00c7c4fc) & g_00c7c420)];
+			if (index != g_00c7c560)
+			{
+				unsigned long row = (shade >> 19) & 0xff;
+				*dst = g_00c7c4a4[(index + (row << 8)) & 0x1fff];
+			}
+			dst++;
+			u += g_00c7c410;
+			v += g_00c7c414;
+			shade += g_00c7c3c8;
+		}
+	}
+}
