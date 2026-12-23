@@ -9,8 +9,6 @@
 
 extern tOSDisplayMgr &gOSDisplayMgr;    // 0x00c7c680
 
-// HYPOTHESIS: the original inlines an empty ~tGLPixFmt here; the header only declares it, so
-// this build calls it on each exit.
 // FUNCTION: STARFLEETOP 0x006b29c0
 unsigned char tGDISurfMgr::mInitBackBuffer( unsigned int kBitDepth, unsigned int kBackWidth, unsigned int kBackHeight )
 {

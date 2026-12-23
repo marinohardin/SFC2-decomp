@@ -28,10 +28,7 @@ unsorted/tSystemCreationInfo.cpp	0x0040a5b9	0x0040a5d8	3	class	game-release
 unsorted/fn_0040A000.cpp	0x0040a5f5	0x0040a9ca	9	page	game-release	
 unsorted/fn_0040AA23.cpp	0x0040aa23	0x0040aa67	4	marker	game-release	
 unsorted/fn_0040AAAF.cpp	0x0040aaaf	0x0040aabc	2	marker	game-release	
-unsorted/tSfcApp3d.cpp	0x0040aad2	0x0040b366	34	class	game-release	
-unsorted/fn_0040B000.cpp	0x0040b3bf	0x0040b3bf	1	page	game-release	
-unsorted/tGLPixFmt.cpp	0x0040b4bf	0x0040b4c6	2	class	game-release	
-unsorted/fn_0040B4E3.cpp	0x0040b4e3	0x0040b603	7	page	game-release	
+unsorted/tSfcApp3d.cpp	0x0040aad2	0x0040b603	44	class	game-release	
 unsorted/fn_0040B633.cpp	0x0040b633	0x0040b6bc	4	marker	game-release	
 Source/app/sfcMouseMgr_Ex.cpp	0x0040b6e7	0x0040bb41	2	assert-path	game-release	
 unsorted/fn_0040BB5E.cpp	0x0040bb5e	0x0040bd1c	6	page	game-release	

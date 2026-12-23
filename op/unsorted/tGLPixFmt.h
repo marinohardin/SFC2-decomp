@@ -61,6 +61,13 @@ public:
 	unsigned long field_0038;
 };
 
+// The original expands this in its callers; unsorted/tSfcApp3d.cpp (0x0040b3bf) emits the copy.
+// FUNCTION: STARFLEETOP 0x0040b4c6
+// FUNCTION: STARFLEETOP 0x0040b4bf
+inline tGLPixFmt::~tGLPixFmt()
+{
+}
+
 // Inline: Gouraud (0x006b0320) has it expanded in place, and the order blue, green, red comes from there.
 // HYPOTHESIS: 0x006b0b00 is the out-of-line copy of this same body (not compared yet).
 inline unsigned long tGLPixFmt::operator()( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4 ) const

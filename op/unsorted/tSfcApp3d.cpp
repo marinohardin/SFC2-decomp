@@ -98,14 +98,14 @@ extern fn_0090bf18_Object g_0090bf18;
 
 extern tZipInfoMgr g_008e0678;
 
-// HYPOTHESIS: a global object at 0x00894b28 with a shutdown method at 0x006a0770.
-class fn_00894b28_Object {
-public:
-	void fn_006a0570(int);
-	void fn_006a0770();
-};
+#include "unsorted/tSFCTexMgr.h"
 
-extern fn_00894b28_Object g_00894b28;
+// 0x00894b28: the texture handle table.
+extern tTexMgr g_00894b28;
+
+
+
+
 
 // HYPOTHESIS: the object the pointer at 0x00898c24 names (the mouse: vfunction21 starts it
 // with the "Mouse" settings); +0x04 and +0x0c start it up, +0x08 shuts it down.
@@ -264,7 +264,7 @@ void tSfcApp3d::fn_0040ab7e()
 	try {
 		fn_004ecee3();
 		g_008e0678.mDone();
-		g_00894b28.fn_006a0770();
+		g_00894b28.mDone();
 	} catch (...) {
 	}
 	try {
@@ -330,7 +330,7 @@ void fn_0040ac4a()
 	try {
 		fn_004ecee3();
 		g_008e0678.mDone();
-		g_00894b28.fn_006a0770();
+		g_00894b28.mDone();
 	} catch (...) {
 	}
 	try {
@@ -489,7 +489,7 @@ bool tSfcApp3d::vfunction21(tApplication *param_1)
 							g_p008cc580->vfunction5("Mouse", "hwblit", 1));
 	g_p00898c24->vfunction7(1);
 	g_p00898c24->vfunction10("Erik");
-	g_00894b28.fn_006a0570(0);
+	g_00894b28.mInit(0);
 	if (!fn_00469e75(param_1->fn_0069aa00(), param_1->fn_006fe8a0())) {
 		return false;
 	}
@@ -680,12 +680,12 @@ void tSfcApp3d::vfunction2(tView3D *param_1)
 }
 
 void fn_0046a4bd(tView3D *);
-int fn_0040b3bf();
-void fn_0050a710(int, tView3D *);
+class tSysMemSurf *fn_0040b3bf(tView3D *);
+int fn_0050a710(void *);
 
 // HYPOTHESIS: brackets the frame with the mouse object's +0x1c and +0x20; when the view's +0x1c
 // reports true it hands the view to 0x0046a4bd and calls the view's +0x20, then, once, while
-// the flag at +0x1a is set and the value at +0x1c is nonzero, passes 0x0040b3bf's result and
+// the flag at +0x1a is set and the value at +0x1c is nonzero, passes 0x0040b3bf's copy of
 // the view to 0x0050a710.
 // FUNCTION: STARFLEETOP 0x0040b366
 void tSfcApp3d::vfunction4(tView3D *param_1)
@@ -696,7 +696,7 @@ void tSfcApp3d::vfunction4(tView3D *param_1)
 		param_1->vfunction9();
 		if (m_field1A != 0 && m_field1C != 0) {
 			m_field1A = 0;
-			fn_0050a710(fn_0040b3bf(), param_1);
+			fn_0050a710(fn_0040b3bf(param_1));
 		}
 	}
 	g_p00898c24->vfunction9();
@@ -705,21 +705,31 @@ void tSfcApp3d::vfunction4(tView3D *param_1)
 #include "unsorted/tSWView3D.h"
 
 #include "unsorted/tGLSurfMgr.h"
+#include "unsorted/tSysMemSurf.h"
+class fn_0040163a_Object;
+int __fastcall fn_0040163a(fn_0040163a_Object *);    // a surface's width
+int __fastcall fn_0040164c(fn_0040163a_Object *);    // and its height
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// Copies the view into a new surface in system memory, 24 bits a pixel, rows of whole dwords.
+// HYPOTHESIS: the view is a tGLSurface: its slots 4, 7 and 8 are used as that class's.
+// FUNCTION: STARFLEETOP 0x0040b3bf
+tSysMemSurf *fn_0040b3bf(tView3D *param_1)
+{
+	tSysMemSurf *copy = new tSysMemSurf;
+	fn_0040163a_Object *view = (fn_0040163a_Object *)param_1;
+	int pitch = fn_0040163a(view) * 3 / 4;
+	if (fn_0040163a(view) * 3 % 4)
+		pitch = pitch * 4 + 4;
+	else
+		pitch = pitch * 4;
+	unsigned char *bits = new unsigned char[fn_0040164c(view) * pitch];
+	copy->mSetSurfaceDesc(tGLPixFmt((tGLPixFmt::ePixFmtID)7), fn_0040163a(view), fn_0040164c(view), pitch, bits, 0, 0);
+	int bottom = fn_0040164c(view) - 1;
+	int right = fn_0040163a(view) - 1;
+	tGLRectI rect = { 0, 0, right, bottom };
+	copy->mCopyBits(rect, (tGLSurface *)param_1, 0, 0);
+	return copy;
+}
 
 // FUNCTION: STARFLEETOP 0x0040b4e3
 void tSfcApp3d::vfunction5()
