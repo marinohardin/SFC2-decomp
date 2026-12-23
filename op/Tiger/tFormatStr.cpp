@@ -670,3 +670,10 @@ tTagItemBag::~tTagItemBag()
 inline tCharTag::~tCharTag()
 {
 }
+
+// HYPOTHESIS: inline in the original, as its address among the unit's inline destructors shows
+// FUNCTION: STARFLEETOP 0x0062dd60
+inline tString tFormatTag::mGetString(tFormatTag*)
+{
+    return mGetString();
+}
