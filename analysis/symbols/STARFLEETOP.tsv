@@ -4538,7 +4538,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00495f9a	function	tState_EndSkirmish::scalar_deleting_destructor	tState_EndSkirmish				rtti
 0x00495fb6	function	fn_00495fb6	tState_EndSkirmish	?vfunction20@tState_EndSkirmish@@UAEXXZ	claim		none
 0x00496040	function	fn_00496040	tState_EndSkirmish	?vfunction21@tState_EndSkirmish@@UAEXXZ	claim		none
-0x004960ba	function	tEntityConnector::tEntityConnector	tEntityConnector	??0tEntityConnector@@QAE@XZ	callers		rtti
+0x004960ba	function	tEntityConnector::tEntityConnector	tEntityConnector	??0tEntityConnector@@QAE@XZ	claim		rtti
 0x0049615d	function	tEntityConnector::scalar_deleting_destructor	tEntityConnector	??_GtEntityConnector@@UAEPAXI@Z	claim		rtti
 0x00496179	function	tEntityConnector::~tEntityConnector	tEntityConnector	??1tEntityConnector@@UAE@XZ	claim		claim
 0x004961be	function	fn_004961be	tEntityConnector	?fn_004961be@tEntityConnector@@QAE?AVtString@@J@Z	claim		none
