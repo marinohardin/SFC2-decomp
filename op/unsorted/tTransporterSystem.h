@@ -8,7 +8,10 @@
 
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tValueBase.h"
-#include "unsorted/tHexPoint.h"
+#include "unsorted/tTransporterHoldItem.h"
+
+class tEntityShip;
+class tShieldSystem;
 
 class tTransporterSystem : public tRepairableShipSystem
 {
@@ -33,13 +36,29 @@ public:
 	// +0xc0 as tTransporterPanel's vfunction5 (0x004935d6) does before calling it, and calls
 	// slot 107 of the owner at +0x2c.
 	void fn_00456276();
+	// 0x0045621a: moves up to count of the 25 transporters whose value is one from state 1 to
+	// state 2, sets their values to zero and returns how many it moved.
+	int fn_0045621a( int count );
+	// HYPOTHESIS: 0x00456a73 to 0x00456f83 are members of this class too: 0x00456aa5 and
+	// 0x00456c50 call each other's neighbours with this unchanged.
+	int fn_00456a73(int aID);
+	// Sends the transported units: from a ship to another, and from the bay when the first
+	// cannot. HYPOTHESIS: the names of the parameters.
+	bool fn_00456aa5( int id, tEntityShip *source, tEntityShip *target );
+	bool fn_00456c50( int id, tEntityShip *source, tEntityShip *target );
+	void fn_00456d81(int aID, int aCount);
+	bool fn_00456e0d( int id, int count );
+	bool fn_00456e51( tEntityShip *source, tEntityShip *target );
+	// HYPOTHESIS: -1, 0 or 1; 1 when the target's shield facing the source, which it stores, is up.
+	int fn_00456f83( tEntityShip *source, tEntityShip *target, tShieldSystem **shield );
 
-	// HYPOTHESIS: members known mostly from the destructor; 0x80..0x93 and 0xb4..0xbf are not
+	// HYPOTHESIS: members known mostly from the destructor; 0x84..0x93 and 0xb4..0xbf are not
 	// identified.
 	// HYPOTHESIS: the 0x24-byte value objects at +0xd4 are tMinMaxFloat; the destructor shows only
 	// the size and the tValueBase base (the array's element destructor is the folded copy at
 	// 0x004a719c).
-	char pad80[0x94 - 0x80];
+	int field_80;	// HYPOTHESIS: an id, negative for none
+	char pad84[0x94 - 0x84];
 	// HYPOTHESIS: a tValue<float>: 0x1c bytes, so that it ends at the int at +0xb0.
 	tValue<float> m_94;
 	// HYPOTHESIS: a mode; tTransporterPanel's vfunction5 (0x004935d6) sets 5 or 6 and 0x00456276
@@ -48,9 +67,8 @@ public:
 	char padb4[0xc0 - 0xb4];
 	// HYPOTHESIS: an int; the same two functions compare it with 0x80 and with 3.
 	int field_c0;
-	// HYPOTHESIS: the element type is the one the symbol of the vector's destructor
-	// (0x0042b0af) names.
-	std::vector<tHexPoint> m_c4;
+	// The units held; the element type is the one 0x00456d81 builds.
+	std::vector<tTransporterHoldItem> m_c4;
 	tMinMaxFloat m_d4[25];
 	// HYPOTHESIS: element type; the bytes show only a 4-byte read.
 	int m_458[25];
