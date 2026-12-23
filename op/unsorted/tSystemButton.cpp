@@ -1,6 +1,28 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSystemButton.cpp
-// Functions: 0x004d4ea2 to 0x004d503e, 6 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tSystemButton.cpp: members of tSystemButton; original file unknown.
+
+#include "unsorted/tVarImageBtn.h"
+#include "unsorted/tValueBase.h"
+
+// FUNCTION: STARFLEETOP 0x004d4f43
+void tSystemButton::vfunction1( long param_1 )
+{
+	switch( param_1 )
+	{
+	case 2:
+		vfunction15( true );
+		break;
+	case 1:
+		vfunction15( false );
+	case 3:
+		{
+			tValue<long> *value = dynamic_cast<tValue<long> *>( field_0x4 );
+			if( value )
+			{
+				vfunction21( value->m18 );
+				if( field_184 == 1 )
+					vfunction49( field_70 == 0 );
+			}
+		}
+		break;
+	}
+}

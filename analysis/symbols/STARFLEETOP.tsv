@@ -6319,7 +6319,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d4de4	function	fn_004d4de4	tVarImageBtn	?fn_004d4de4@tVarImageBtn@@QAEXH@Z	add		vtable
 0x004d4ea2	function	fn_004d4ea2	tSystemButton				vtable
 0x004d4f20	function	fn_004d4f20					none
-0x004d4f43	function	fn_004d4f43	tSystemButton				vtable
+0x004d4f43	function	fn_004d4f43	tSystemButton	?vfunction1@tSystemButton@@UAEXJ@Z	claim		vtable
 0x004d4fcb	function	fn_004d4fcb					none
 0x004d5000	function	tVariableBtn::tVariableBtn	tVariableBtn	??0tVariableBtn@@QAE@XZ	add		rtti
 0x004d503e	function	tSystemButton::tSystemButton	tSystemButton	??0tSystemButton@@QAE@XZ	add		rtti
