@@ -1118,10 +1118,10 @@ tVolume tVolIterator::mFirst( void )
 {
 	tVolIterParent	&parent = BindPart( tFSCookiePart )->fFSCookies.fVolIterCookies.fn_0061c070_mResolve( *this );
 
-	if ( parent.fVolumes.f_04 != 0 )
+	if ( parent.fVolumes.fHead != 0 )
 	{
-		parent.fCurrent = parent.fVolumes.f_04;
-		return *parent.fCurrent->fItem;
+		parent.fVolumes.fCurrent = parent.fVolumes.fHead;
+		return *parent.fVolumes.fCurrent->fItem;
 	}
 	return tVolume();
 }

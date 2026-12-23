@@ -67,6 +67,10 @@ public:
 	tQueueList(): fCurrent( 0 ) { fHead = 0; }
 	virtual ~tQueueList();
 
+	// HYPOTHESIS: takes the item by value, as tVolIterParent::mAdd (STARFLEETOP 0x006205a0)
+	// copies its argument onto the stack for the call (0x006205e0).
+	void add( tType item );
+
 	tQueueListObj	*fHead;		// +0x04
 	tQueueListObj	*fTail;		// +0x08
 	tQueueListObj	*fCurrent;	// +0x0c

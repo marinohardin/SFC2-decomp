@@ -41,12 +41,12 @@ public:
 	// volume passed by value and returns its result.
 	tVolume	mNext( tVolume volume );
 
-	// HYPOTHESIS: the volumes iterated, a queue at +0x00, and the node last returned at +0x0c, as
-	// tVolIterator::mFirst (STARFLEETOP 0x0061f2f0) sets it to the queue's head. The member names
-	// and the remaining words are not recovered.
-	tQueue<tVolume>					fVolumes;	// +0x00
-	tQueue<tVolume>::fn_QueueNode	*fCurrent;	// +0x0c
-	int32u							f_10[6];
+	// HYPOTHESIS: the volumes iterated, a list at +0x00 holding the node last returned at +0x0c, as
+	// tVolIterator::mFirst (STARFLEETOP 0x0061f2f0) sets it to the list's head; mAdd (STARFLEETOP
+	// 0x006205a0) calls the list's add on this. The member names and the remaining words are not
+	// recovered.
+	tQueueList<tVolume>		fVolumes;	// +0x00
+	int32u					f_10[6];
 };
 
 // HYPOTHESIS: 0x28 bytes, as tDirIterator::mValid reads the map pair's count at +0x3c.

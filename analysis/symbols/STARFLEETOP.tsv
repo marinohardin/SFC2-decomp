@@ -16122,8 +16122,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006204c0	function	tQueue<tPath>::scalar_deleting_destructor	tQueue<tPath>				sdk
 0x00620510	function	tQueue<tPath>::tQueueObj::scalar_deleting_destructor	tQueue<tPath>::tQueueObj				sdk
 0x00620550	function	tQueue<tVolIterator>::scalar_deleting_destructor	tQueue<tVolIterator>				sdk
-0x006205a0	function	tVolume::tVolume	tVolume	?mAdd@tVolIterParent@@QAEKVtVolume@@@Z	callers		sdk
-0x006205e0	function	fn_006205e0					none
+0x006205a0	function	tVolume::tVolume	tVolume	?mAdd@tVolIterParent@@QAEKVtVolume@@@Z	claim		sdk
+0x006205e0	function	fn_006205e0		?add@?$tQueueList@VtVolume@@@@QAEXVtVolume@@@Z	add		none
 0x006206a0	function	tQueue<tVolIterator>::tQueueObj::scalar_deleting_destructor	tQueue<tVolIterator>::tQueueObj				sdk
 0x006206d0	function	tQueue<tDirIterator>::scalar_deleting_destructor	tQueue<tDirIterator>				sdk
 0x00620720	function	tVolIterParent::mNext	tVolIterParent	?mNext@tVolIterParent@@QAE?AVtVolume@@V2@@Z	callers		sdk
