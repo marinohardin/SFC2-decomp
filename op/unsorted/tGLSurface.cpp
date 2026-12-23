@@ -188,6 +188,44 @@ unsigned char tGLSurface::mFillRect(unsigned int color, const tGLRectI* rect)
     return 1;
 }
 
+// FUNCTION: STARFLEETOP 0x006a1cd0
+void PAL8_To_RGB565(const tGLRectI& rect, tGLSurface& dest, tGLSurface& source, int x, int y)
+{
+    const tGLRgbQuad* pal = source.mGetPalette();
+    const int srcPitch = source.mGetPitch();
+    const int destPitch = dest.mGetPitch();
+    const unsigned char* srcBits = (const unsigned char*) source.mGetBitsPtr();
+    unsigned char* destBits = (unsigned char*) dest.mGetBitsPtr();
+
+    if (y)
+        srcBits += y * srcPitch;
+    if (x)
+        srcBits += x * (source.mGetPixFmt().field_0038 >> 3);
+    if (rect.top)
+        destBits += rect.top * destPitch;
+    if (rect.left)
+        destBits += rect.left * (dest.mGetPixFmt().field_0038 >> 3);
+
+    // MATCH-ONLY: mHeight and mWidth written out. The original inlined both here; this unit defines
+    // them out of line for their own addresses (0x006a2240, 0x006a2220).
+    int height = rect.bottom - rect.top;
+    height = height < 0 ? 0 : height;
+    while (height-- > 0)
+    {
+        const unsigned char* src = srcBits;
+        unsigned short* dst = (unsigned short*) destBits;
+        int width = rect.right - rect.left;
+        width = width < 0 ? 0 : width;
+        while (width-- > 0)
+        {
+            const tGLRgbQuad& color = pal[*src++];
+            *dst++ = (unsigned short) (((color.field_0x02 >> 3) << 11) | ((color.field_0x01 >> 2) << 5) | (color.field_0x00 >> 3));
+        }
+        srcBits += srcPitch;
+        destBits += destPitch;
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x006a2220
 int tGLRectI::mWidth() const
 {
