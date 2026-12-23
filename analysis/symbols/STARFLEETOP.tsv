@@ -18865,13 +18865,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006af060	function	Gouraud_Tex_ZTest		?Gouraud_Tex_ZTest@@YAXHPAG0JJJJ@Z	claim		claim
 0x006af240	function	Gouraud_Tex		?Gouraud_Tex@@YAXHPAGJJJ@Z	claim		claim
 0x006af3d0	function	Flat_Tex_ZTest_ZWrite		?Flat_Tex_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	claim		claim
-0x006af580	function	fn_006af580		?Flat_Tex_ZTest@@YAXHPAG0JJJJ@Z	add		none
-0x006af720	function	fn_006af720		?Flat_Tex@@YAXHPAGJJJ@Z	add		none
-0x006af870	function	fn_006af870		?Gouraud_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	add		none
-0x006afa80	function	fn_006afa80		?Gouraud_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z	add		none
-0x006afc80	function	fn_006afc80		?Gouraud_Tex_ColorKey@@YAXHPAGJJJ@Z	add		none
-0x006afe20	function	fn_006afe20		?Flat_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	add		none
-0x006afff0	function	fn_006afff0		?Flat_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z	add		none
+0x006af580	function	fn_006af580		?Flat_Tex_ZTest@@YAXHPAG0JJJJ@Z	claim		none
+0x006af720	function	fn_006af720		?Flat_Tex@@YAXHPAGJJJ@Z	claim		none
+0x006af870	function	fn_006af870		?Gouraud_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	claim		none
+0x006afa80	function	fn_006afa80		?Gouraud_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z	claim		none
+0x006afc80	function	fn_006afc80		?Gouraud_Tex_ColorKey@@YAXHPAGJJJ@Z	claim		none
+0x006afe20	function	fn_006afe20		?Flat_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	claim		none
+0x006afff0	function	fn_006afff0		?Flat_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z	claim		none
 0x006b01c0	function	Flat_Tex_ColorKey		?Flat_Tex_ColorKey@@YAXHPAGJJJ@Z	claim		claim
 0x006b0320	function	Gouraud		?Gouraud@@YAXHPAGJJJ@Z	claim		claim
 0x006b0570	function	Flat		?Flat@@YAXHPAGK@Z	claim		claim
@@ -18945,9 +18945,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b5660	function	fn_006b5660		?ComputeBoundingWidth@@YAHAAVtUniFont@@PBXHEE@Z	add		none
 0x006b56f0	function	tGLDC::mDrawText	tGLDC	?mDrawText@tGLDC@@UAEHPBDAAUtGLRectI@@KH@Z	add		sdk
 0x006b58a0	function	twDLLMgrBase::twDLLMgrBase	twDLLMgrBase				sdk
-0x006b58c0	function	twDLLMgrBase::mInit	twDLLMgrBase	?mInit@twDLLMgrBase@@UAEEPBD00@Z	add		sdk
+0x006b58c0	function	twDLLMgrBase::mInit	twDLLMgrBase	?mInit@twDLLMgrBase@@UAEEPBD00@Z	claim		sdk
 0x006b5ca0	function	twDLLMgrBase::mDone	twDLLMgrBase	?mDone@twDLLMgrBase@@UAEXXZ	claim		claim
-0x006b5d30	function	twDLLMgrBase::mEnumerate	twDLLMgrBase	?mEnumerate@twDLLMgrBase@@UAEEPBDP6AEPAVtDLLInfo@1@PAX@Z20H@Z	add		sdk
+0x006b5d30	function	twDLLMgrBase::mEnumerate	twDLLMgrBase	?mEnumerate@twDLLMgrBase@@UAEEPBDP6AEPAVtDLLInfo@1@PAX@Z20H@Z	claim		sdk
 0x006b5ee0	function	twDLLMgrBase::mCreateInterface	twDLLMgrBase	?mCreateInterface@twDLLMgrBase@@UAEPAXPBDH@Z	claim		claim
 0x006b5fa0	function	twDLLMgrBase::mFreeInterface	twDLLMgrBase	?mFreeInterface@twDLLMgrBase@@UAEXPAVtDLLInfo@1@@Z	claim		claim
 0x006b5fe0	function	tView3D_GetVersion		?tView3D_GetVersion@@YAHXZ	claim		claim
