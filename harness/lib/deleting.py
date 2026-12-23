@@ -29,3 +29,13 @@ def kind(recorded=None, mangled='', name=''):
             if text.startswith(prefix) or re.search(words.replace(' ', '[ _]'), text):
                 return k
     return None
+
+
+SYMBOL = re.compile(r'^\?\?_([GE])(.+)@@[A-Z]AEPAXI@Z$')
+
+
+def of_symbol(symbol):
+    """('scalar' or 'vector', mangled class) of a `??_G` / `??_E` symbol, or None for any other.
+    The class is the text before the last `@@`, as it stands in the class's `??_7` and `??1`."""
+    m = SYMBOL.match(symbol)
+    return ({'G': 'scalar', 'E': 'vector'}[m.group(1)], m.group(2)) if m else None

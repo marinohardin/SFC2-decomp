@@ -28,8 +28,8 @@ import threading
 import sys
 import time
 
-from . import (cache, clean, coff, funcs, matched, objclash, paths, source, symtab, target,
-               twoclasses)
+from . import (cache, clean, coff, deleting, funcs, matched, objclash, paths, source, symtab,
+               target, twoclasses)
 
 EXIT_OK, EXIT_REGRESSION, EXIT_FAILED = 0, 1, 2
 DIFF_ROWS = 12
@@ -318,6 +318,48 @@ def claim_credits(index, names=None):
     return json.dumps(picked) if picked else ''
 
 
+def vftable_slots(exe, address, stop, code):
+    """The function addresses in the vftable at `address`: its dwords up to `stop` (the next
+    vftable the data symbols name, or None) or the first that is not in the section `code`, a
+    (first, end) address range."""
+    out = []
+    while stop is None or address < stop:
+        try:
+            slot = struct.unpack('<I', exe.read(address, 4))[0]
+        except coff.CoffError:
+            break
+        if not code[0] <= slot < code[1]:
+            break
+        out.append(slot)
+        address += 4
+    return out
+
+
+def deleting_class_error(symbol, address, exe, vftables):
+    """Why `symbol`, a deleting destructor an annotation names, is not shown to be the one at
+    `address`, or None when it is (or is no deleting destructor). The bytes cannot tell: those of
+    two classes differ only in the vftable stored, and a relocation to a vftable the index has no
+    address for is `unverified`, so any class would score exact. The original's own vftable of the
+    class (`vftables`, symtab.load_vftables) does: one of its slots holds the address."""
+    named = deleting.of_symbol(symbol)
+    if named is None:
+        return None
+    prefix = f'??_7{named[1]}@@6B'
+    tables = sorted(vftables)
+    own = [a for a in tables if vftables[a].startswith(prefix)]
+    if not own:
+        return (f'the annotation names {symbol}, but {_shown(paths.DATA_SYMBOLS)} has no vftable '
+                'of that class to check it by')
+    code = next(((exe.image_base + va, exe.image_base + va + vsize)
+                 for _, va, vsize, _, _ in exe.sections
+                 if va <= address - exe.image_base < va + vsize), (0, 0))
+    for a in own:
+        if address in vftable_slots(exe, a, next((t for t in tables if t > a), None), code):
+            return None
+    return (f'the annotation names {symbol}, but no slot of that class\'s vftable '
+            f'(0x{own[0]:08x}) holds 0x{address:08x}: it is another class\'s')
+
+
 def score_function(fn, unit, build, exe, index, symbol_hint=None, recorded=None,
                    table_symbol=None):
     """Score one annotated function against an already compiled unit; `recorded` is its
@@ -348,6 +390,10 @@ def score_function(fn, unit, build, exe, index, symbol_hint=None, recorded=None,
         res['error'] = ('no compiled function follows the annotation (a function that is never '
                         'emitted, e.g. an unused inline, cannot be scored)')
         return res
+    if how == 'annotation':
+        res['error'] = deleting_class_error(sym, fn.address, exe, symtab.load_vftables())
+        if res['error']:
+            return res
     res['symbol'] = sym
     fdir = os.path.join(build['out_dir'], res['address'])
     os.makedirs(fdir, exist_ok=True)
