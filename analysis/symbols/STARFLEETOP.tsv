@@ -5054,7 +5054,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004b3f79	function	fn_004b3f79		?fn_004b3f79@@YAXH@Z	claim		none
 0x004b4018	function	fn_004b4018		?fn_004b4018@@YAXPBD_N@Z	add		none
 0x004b4046	function	tValueI<tString>::tValueI<tString>	tValueI<tString>	??0fn_004b550b_owner@@QAE@PAVtState_Tactical@tState_Namespace_Tactical@@@Z	claim		rtti
-0x004b422c	function	tValueBase::~tValueBase	tValueBase				rtti
+0x004b422c	function	tValueBase::~tValueBase	tValueBase	??1fn_004b550b_owner@@QAE@XZ	claim		rtti
 0x004b4482	function	fn_004b4482					none
 0x004b49d6	function	fn_004b49d6					none
 0x004b52fe	function	fn_004b52fe					none

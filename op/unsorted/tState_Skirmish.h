@@ -86,9 +86,9 @@ public:
 	char			fUnknown_114c[0x8];
 	// HYPOTHESIS: an object the destructor deletes through its virtual destructor.
 	void *			field_0x1154;
-	// A tReconnector (constructed by 0x0047f864 at 0x1158, 0x3c bytes); the rest up to the next member is not recovered.
+	// A tReconnector (constructed by 0x0047f864 at 0x1158, 0x40 bytes); the rest up to the next member is not recovered.
 	tReconnector	field_0x1158;
-	char			fUnknown_1194[0x8];
+	char			fUnknown_1198[0x4];
 	// HYPOTHESIS: a third std::vector, built the same way.
 	std::vector<int>	field_0x119c;
 	char			fUnknown_11ac[0xd0 - 0x3c - 0x8 - 0x10];
