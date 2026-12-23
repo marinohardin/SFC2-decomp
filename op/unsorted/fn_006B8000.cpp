@@ -1,5 +1,6 @@
 #include "dmp3d/dx6/d3denum.h"
 #include <ddraw.h>
+#include "unsorted/tView3DExt.h"
 
 extern D3DEnum_DriverInfo *g_pFirstDriver;    // 0x00c7c624
 
@@ -31,4 +32,106 @@ void RefreshListForDesktopCompatibility()
 			}
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x006b8190
+int tView3DExt::mClip( int count, unsigned int flags )
+{
+	int outLeft = 0;
+	int outRight = 0;
+	int outTop = 0;
+	int outBottom = 0;
+	int outFront = 0;
+	int outBack = 0;
+	const float minX = fClipMin.x;
+	const float minY = fClipMin.y;
+	const float maxX = fClipMax.x;
+	const float maxY = fClipMax.y;
+	unsigned short *index = field_0x14;
+	unsigned int polyClipFlags = 0;
+
+	for (int i = 0; i < count; i++)
+	{
+		tPolyVtx &vtx = mVtxCache[index[i]];
+		unsigned int clipFlags = vtx.field_0x00 & 0x7e00;
+
+		if (!(vtx.field_0x00 & 0x100))
+		{
+			float w = vtx.field_0x10;
+
+			if (vtx.field_0x0c < -w)
+			{
+				clipFlags |= 0x2000;
+				outFront++;
+			}
+			if (vtx.field_0x0c > w)
+			{
+				clipFlags |= 0x4000;
+				outBack++;
+			}
+			if (vtx.field_0x04 < w * minX)
+			{
+				clipFlags |= 0x200;
+				outLeft++;
+			}
+			if (vtx.field_0x04 > w * maxX)
+			{
+				clipFlags |= 0x400;
+				outRight++;
+			}
+			if (vtx.field_0x08 < w * minY)
+			{
+				clipFlags |= 0x800;
+				outTop++;
+			}
+			if (vtx.field_0x08 > w * maxY)
+			{
+				clipFlags |= 0x1000;
+				outBottom++;
+			}
+			vtx.field_0x00 |= clipFlags | 0x100;
+		}
+		else
+		{
+			if (clipFlags & 0x2000)
+				outFront++;
+			if (clipFlags & 0x4000)
+				outBack++;
+			if (clipFlags & 0x200)
+				outLeft++;
+			if (clipFlags & 0x400)
+				outRight++;
+			if (clipFlags & 0x800)
+				outTop++;
+			if (clipFlags & 0x1000)
+				outBottom++;
+		}
+		polyClipFlags |= clipFlags;
+	}
+
+	polyClipFlags &= ~0x100;
+	if (polyClipFlags == 0)
+		return count;
+
+	if (outLeft == count || outRight == count || outTop == count ||
+		outBottom == count || outFront == count || outBack == count)
+		return 0;
+
+	field_0x10 = 0;
+	int clippedCount = count;
+
+	if (polyClipFlags & 0x200)
+		clippedCount = mClipToPlane(clippedCount, flags, 0x200, 0, minX);
+	if (polyClipFlags & 0x800)
+		clippedCount = mClipToPlane(clippedCount, flags, 0x800, 1, minY);
+	if (polyClipFlags & 0x400)
+		clippedCount = mClipToPlane(clippedCount, flags, 0x400, 0, maxX);
+	if (polyClipFlags & 0x1000)
+		clippedCount = mClipToPlane(clippedCount, flags, 0x1000, 1, maxY);
+	if (polyClipFlags & 0x2000)
+		clippedCount = mClipToPlane(clippedCount, flags, 0x2000, 2, -1.0f);
+	if (polyClipFlags & 0x4000)
+		clippedCount = mClipToPlane(clippedCount, flags, 0x4000, 2, 1.0f);
+
+	return clippedCount;
 }

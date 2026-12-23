@@ -18982,7 +18982,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b7f20	function	D3DEnum_SelectDefaultDriver		?D3DEnum_SelectDefaultDriver@@YAJK@Z	claim		sdk
 0x006b80c0	function	fn_006b80c0		?RefreshListForDesktopCompatibility@@YAXXZ	claim		none
 0x006b8160	function	D3DEnum_GetFirstDriver		?D3DEnum_GetFirstDriver@@YAPAUD3DEnum_DriverInfo@@XZ	add		sdk
-0x006b8190	function	tView3DExt::mClip	tView3DExt	?mClip@tView3DExt@@IAEHHI@Z	add		sdk
+0x006b8190	function	tView3DExt::mClip	tView3DExt	?mClip@tView3DExt@@IAEHHI@Z	claim		sdk
 0x006b8450	function	tView3DExt::mClipToPlane	tView3DExt	?mClipToPlane@tView3DExt@@IAEHHIIIM@Z	add		sdk
 0x006b88a0	function	tView3DExt::mClipLineToPlane	tView3DExt	?mClipLineToPlane@tView3DExt@@IAEEPAUtPolyVtx@1@0IIIM@Z	add		sdk
 0x006b8c30	function	tView3DExt::mClipLine	tView3DExt	?mClipLine@tView3DExt@@IAEEI@Z	add		sdk
