@@ -6,6 +6,33 @@
 #include "unsorted/tScrollBar.h"
 #include "unsorted/tAsset.h"
 
+// HYPOTHESIS: the colours of an item whose key has none of its own, kept under -1.
+// FUNCTION: STARFLEETOP 0x004c6085
+tListBox_Base::tListBox_Base()
+	: field_64( 0 ),
+	field_68( 0 ),
+	field_6C( 0 ),
+	field_70( 0 ),
+	field_74( 1 ),
+	field_78( 0 ),
+	field_7C( "" ),
+	field_A4( 0 ),
+	field_A8( 0 ),
+	field_AC( false ),
+	field_B0( 0 ),
+	field_B4( 0x80 )
+{
+	c_tListBox_Base_Colors colors;
+	colors.field_00 = 0x80007fff;
+	colors.field_04 = 0x80007fe0;
+	colors.field_08 = 0x80000000;
+	colors.field_0C = 0x80001ce0;
+	colors.field_10 = 0;
+	colors.field_11[ 0 ] = 0;
+	std::map< int, c_tListBox_Base_Colors >::_Imp::_Pairib added = ( (fn_004c6e6d_owner *)&field_B8 )->fn_004c6e6d( std::map< int, c_tListBox_Base_Colors >::value_type( -1, colors ) );
+	( *added.first ).second = colors;
+}
+
 // FUNCTION: STARFLEETOP 0x004c619e
 tListBox_Base::~tListBox_Base()
 {
