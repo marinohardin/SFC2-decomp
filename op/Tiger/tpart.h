@@ -45,8 +45,8 @@ class	tPart
 		virtual		iTruth	mIsValid	( void ) = 0;
 		virtual		iTruth	mIsReady	( void ) = 0;
 
-		virtual		iTruth	mIsCommon	( tPart* otherPart )
-			{ return (otherPart==this); };
+		virtual		iTruth	mIsCommon	( tPart* otherPart );
+			// Its body, ( otherPart==this ), is in unsorted/fn_00673940.cpp.
 
 		virtual		void	mActivate	( void ) = 0;
 		virtual		void	mDeactivate	( void ) = 0;

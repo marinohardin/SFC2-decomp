@@ -17613,7 +17613,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00673910	function	tBltPart::~tBltPart	tBltPart				rtti
 0x00673920	function	tBltPart::scalar_deleting_destructor	tBltPart				rtti
 0x00673940	function	tSysMemSurf::mRestore	tSysMemSurf				sdk
-0x00673950	function	tPart::mIsCommon	tPart	?mIsCommon@tPart@@UAEEPAV1@@Z	mangled		mangled
+0x00673950	function	tPart::mIsCommon	tPart	?mIsCommon@tPart@@UAEEPAV1@@Z	claim		mangled
 0x00673960	function	tTigerQ3BltPart::scalar_deleting_destructor	tTigerQ3BltPart				rtti
 0x006739b0	function	fn_006739b0					none
 0x00673a20	function	fn_00673a20		?fn_00673a20@tMainStage@@QAEXXZ	add		none
