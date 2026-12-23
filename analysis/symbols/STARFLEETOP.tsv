@@ -5514,7 +5514,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c3f38	function	tGenericRect::~tGenericRect	tGenericRect				rtti
 0x004c3f72	function	tGauge::scalar_deleting_destructor	tGauge	??_GtGauge@@UAEPAXI@Z	claim		rtti
 0x004c3f8e	function	tGauge::~tGauge	tGauge	??1tGauge@@UAE@XZ	claim		claim
-0x004c3ffe	function	fn_004c3ffe	tGauge				vtable
+0x004c3ffe	function	fn_004c3ffe	tGauge	?vfunction1@tGauge@@UAEXJ@Z	claim		vtable
 0x004c4088	function	fn_004c4088	tGauge				vtable
 0x004c40f4	function	fn_004c40f4		?fn_004c40f4@tGauge@@QAEXM@Z	callers		none
 0x004c4162	function	fn_004c4162		?fn_004c4162@tGauge@@QAEXM@Z	callers		none

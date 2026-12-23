@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tGauge.h"
+#include "unsorted/tObject_0040ce21.h"
 
 // FUNCTION: STARFLEETOP 0x004c3e89
 tGauge::tGauge()
@@ -14,4 +15,25 @@ tGauge::tGauge()
 	field_a4 = 0;
 	field_a0 = 0;
 	field_a8 = 0x80037000;
+}
+
+// FUNCTION: STARFLEETOP 0x004c3ffe
+void tGauge::vfunction1( long param_1 )
+{
+	static tObject_0040ce21 marker( "measuring..." );
+	switch ( param_1 )
+	{
+	case 1:
+		vfunction15( false );
+		vfunction42();
+		break;
+	case 2:
+		vfunction41( 0.0f );
+		fn_004c40f4( 0.0f );
+		vfunction15( true );
+		break;
+	case 3:
+		vfunction42();
+		break;
+	}
 }
