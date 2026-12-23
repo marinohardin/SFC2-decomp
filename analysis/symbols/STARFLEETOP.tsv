@@ -4340,7 +4340,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048d485	function	fn_0048d485	tSecurityPanel				vtable
 0x0048d683	function	tWeaponsPanel::tWeaponsPanel	tWeaponsPanel				rtti
 0x0048d6f8	function	fn_0048d6f8		?fn_0048d6f8@@YAXJJ@Z	claim		none
-0x0048d7e7	function	fn_0048d7e7		?fn_0048d7e7@@YAXXZ	add		none
+0x0048d7e7	function	fn_0048d7e7		?fn_0048d7e7@@YAXXZ	claim		none
 0x0048d8f6	function	fn_0048d8f6	tWeaponsPanel				vtable
 0x0048dbb9	function	fn_0048dbb9	tWeaponsPanel				vtable
 0x0048dce2	function	fn_0048dce2	tWeaponsPanel	?vfunction4@tWeaponsPanel@@UAEXXZ	claim		none
@@ -5280,7 +5280,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004beb8b	function	tVarButtonGroup::~tVarButtonGroup	tVarButtonGroup				rtti
 0x004bebc9	function	fn_004bebc9	tVarButtonGroup	?fn_004bebc9@tVarButtonGroup@@QAEXPAVtAsset@@@Z	claim		none
 0x004bec5f	function	fn_004bec5f	tVarButtonGroup	?fn_004bec5f@tVarButtonGroup@@QAE_NPAUc_tListBox_Base_Event@@@Z	claim		none
-0x004bec6b	function	fn_004bec6b					none
+0x004bec6b	function	fn_004bec6b		?fn_004bec6b@tVarButtonGroup@@QAEPAVtVarImageBtn@@PBD@Z	add		none
 0x004becea	function	fn_004becea	tVarButtonGroup	?fn_004becea@tVarButtonGroup@@QAEXPBD@Z	claim		none
 0x004bedbf	thunk	fn_004bedbf	tVarButtonGroup				vtable
 0x004bedc4	function	fn_004bedc4					none
