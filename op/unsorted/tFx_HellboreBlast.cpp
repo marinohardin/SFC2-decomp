@@ -5,10 +5,13 @@
 
 #include "unsorted/tFx_HellboreBlast.h"
 #include "unsorted/tApp3dBase.h"
+#include "unsorted/tEntityMgr.h"
 #include <math.h>
 
 extern "C" double fn_00737fa4(double);	// HYPOTHESIS: the C library's cos
 
+extern tEntityMgr g_008e1060;
+extern float g_0092f61c;	// HYPOTHESIS: the effects' clock
 extern tMatrix gMatrix_0092f5b8;
 extern int g_0092f60c;	// a texture id (the view's mPrimitiveTexID takes it)
 // HYPOTHESIS: sets of texture coordinates, one for each frame; frames 0 to 10 are used.
@@ -18,6 +21,29 @@ extern const float g_007aa4b8;	// 5.0f, half the width of the blast's quad at si
 // HYPOTHESIS: the two points are a place and a direction.
 void fn_004f6fe9(const tMatrix &camera, tView3D *view, tPoint3 position, tPoint3 direction);
 void fn_004f7fee(float *angle);	// unsorted/fn_004F7FEE.cpp: wraps an angle into a turn
+
+void fn_004f77f6();	// unsorted/fn_004F7000.cpp
+
+// FUNCTION: STARFLEETOP 0x004f77fe
+tFx_HellboreBlast::tFx_HellboreBlast(float a, long id, tPoint3 position, float size)
+{
+	fn_004f77f6();
+	field_20 = a;
+	field_24 = g_0092f61c;
+	field_28 = tPoint3(0.0f, 0.0f, 0.0f);
+	field_54 = id;
+	field_40 = 0.0f;
+	field_44 = 10.0f;
+	field_48 = position;
+	field_2c8 = true;
+	tEntity *target = (tEntity *)g_008e1060.fn_0042496f(field_54);
+	if (target)
+		field_44 = target->vfunction14();
+	field_44 += size;
+}
+
+// The implicit destructor, which the compiler emits in this unit: a claim by symbol, with no body.
+// FUNCTION: STARFLEETOP 0x004f78e6 ??1tFx_HellboreBlast@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x004f798e
 void tFx_HellboreBlast::fn_004f798e(tView3D *view, float angle, float t)
