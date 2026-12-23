@@ -16134,8 +16134,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006208d0	function	tQueueList<tVolume>::tQueueListObj::scalar_deleting_destructor	tQueueList<tVolume>::tQueueListObj				sdk
 0x00620900	function	tQueueList<tDir>::scalar_deleting_destructor	tQueueList<tDir>				sdk
 0x00620940	function	tQueueList<tPath>::scalar_deleting_destructor	tQueueList<tPath>				sdk
-0x00620980	function	tDir::tDir	tDir	?mAdd@tDirIterParent@@QAEKVtDir@@@Z	callers		sdk
-0x006209c0	function	fn_006209c0					none
+0x00620980	function	tDir::tDir	tDir	?mAdd@tDirIterParent@@QAEKVtDir@@@Z	claim		sdk
+0x006209c0	function	fn_006209c0		?add@?$tQueueList@VtDir@@@@QAEXVtDir@@@Z	add		none
 0x00620a80	function	tQueueList<tDir>::tQueueListObj::scalar_deleting_destructor	tQueueList<tDir>::tQueueListObj				sdk
 0x00620ab0	function	tDirIterParent::mNext	tDirIterParent	?mNext@tDirIterParent@@QAE?AVtDir@@V2@@Z	callers		sdk
 0x00620b70	function	tPathIterParent::mAdd	tPathIterParent	?mAdd@tPathIterParent@@QAEKVtPath@@@Z	mangled		mangled
