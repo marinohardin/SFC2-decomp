@@ -22,7 +22,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0040f86c	FUN_0040f86c	unsorted/tSphere.cpp	structural	25.000	6	0	
 0x004117a5	FUN_004117a5	unsorted/fn_00411790.cpp	structural	7.692	38	0	
 0x004118d6	tEntity_Astral_Organian::~tEntity_Astral_Organian	unsorted/tEntity_Astral_Organian.cpp	structural	93.615	4	0	
-0x00411a72	tEntity_Astral_Edge_O_Space::vfunction67	unsorted/fn_00411A67.cpp	structural	76.683	35	0	
 0x00413ea8	tPhysicalEntity::vfunction49	Source/entity/entity_physical.cpp	registers	99.769	3	0	
 0x00414602	FUN_00414602	unsorted/fn_00414000.cpp	structural	7.500	89	0	
 0x00414bfa	FUN_00414bfa	unsorted/tEntityShip.cpp	structural	30.849	82	0	
@@ -74,6 +73,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0044abb8	tShipSystemsExt::vfunction177	unsorted/fn_0044A000.cpp	structural	77.321	21	0	
 0x0044c35d	FUN_0044c35d	unsorted/fn_0044C000.cpp	structural	18.645	1181	0	
 0x0044cdbc	tShipSystemsExt::vfunction130	unsorted/fn_0044C000.cpp	structural	81.083	9	0	
+0x0044e236	tShuttleBaySystem::tShuttleBaySystem	unsorted/tShuttleBaySystem.cpp	reference-only	99.957	2	2	unnamed: no symbol yet at 0x00401fe6, 0x005f762d
 0x0044e844	tShuttleBaySystem::~tShuttleBaySystem	unsorted/tShuttleBaySystem.cpp	reference-only	99.957	1	1	unnamed: no symbol yet at 0x005f762d
 0x0044ea7e	FUN_0044ea7e	unsorted/tShuttleBaySystem.cpp	structural	79.815	44	0	
 0x0045120b	tStoresState::tItemRates::tItemRates	unsorted/tStoresState__tItemRates.cpp	order	95.833	2	0	
@@ -129,7 +129,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004c8780	tScrollBar::vfunction37	unsorted/tScrollBar.cpp	reference-only	99.971	1	1	
 0x004cae98	tSFCAppConnector::~tSFCAppConnector	unsorted/tSFCAppConnector.cpp	structural	8.473	91	0	
 0x004cc2fe	tSFCStatic::vfunction24_for_tVisNotifiee	unsorted/tSFCStatic.cpp	reference-only	99.939	1	1	
-0x004ce6f1	t2DMapControl::~t2DMapControl	unsorted/t2DMapControl.cpp	structural	56.172	18	0	
 0x004d0ab3	FUN_004d0ab3	unsorted/tSFCPlayer.cpp	structural	22.812	48	0	
 0x004d158a	tSFCPlayer::vfunction17	unsorted/tSFCPlayer.cpp	structural	70.192	27	0	
 0x004d269b	FUN_004d269b	unsorted/fn_004D2000.cpp	structural	27.194	67	0	
@@ -225,6 +224,8 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00543c70	tServCharacter::vfunction6_for_tAllocatedClass	unsorted/fn_00543000.cpp	structural	99.964	4	0	
 0x00544f0f	tAuctionItem::vfunction6_for_tAllocatedClass	unsorted/tAuctionItem.cpp	reference-only	99.929	2	2	unnamed: no symbol yet at 0x006fd600
 0x00545084	tAuctionItem::vfunction7_for_tAllocatedClass	unsorted/tAuctionItem.cpp	reference-only	99.930	2	2	unnamed: no symbol yet at 0x006fd600
+0x00545ad1	tShip::vfunction6_for_tAllocatedClass	unsorted/tShip.cpp	structural	99.900	5	0	
+0x00545d13	tShip::vfunction7_for_tAllocatedClass	unsorted/tShip.cpp	reference-only	99.962	2	2	unnamed: no symbol yet at 0x006fd600
 0x0054710c	FUN_0054710c	unsorted/fn_00547000.cpp	reference-only	99.800	1	1	unnamed: no symbol yet at 0x006fd600
 0x00547e67	tBattles::vfunction6_for_tAllocatedClass	unsorted/tBattles.cpp	structural	0.000	477	0	
 0x0054b40e	nStoredProcedureArguments::tEconomicStatusRequest::tEconomicStatusResponse::tEconomicStatusResponse	unsorted/nStoredProcedureArguments__tEconomicStatusRequest__tEconomicStatusResponse.cpp	structural	35.167	23	0	
@@ -254,6 +255,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0057a5be	FUN_0057a5be	unsorted/fn_0057A000.cpp	structural	57.647	20	0	
 0x0057aa2e	FUN_0057aa2e	unsorted/fn_0057A000.cpp	structural	36.213	53	0	
 0x0057e070	FUN_0057e070	Meta/Servers/Mission/AsynchMissionProcedures/AsyncMissionProcedures_MatchCharacterProcedure.cpp	structural	66.412	25	0	
+0x005953d9	FUN_005953d9	unsorted/fn_005953D9.cpp	reference-only	99.932	1	1	
 0x0059f653	FUN_0059f653	unsorted/fn_0059F000.cpp	structural	28.854	70	0	
 0x0059f77e	nSwitch::tRequestWithResponse::scalar_deleting_destructor	unsorted/nSwitch__tRequestWithResponse.cpp	structural	74.286	4	0	
 0x005a710e	FUN_005a710e	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	reference-only	99.917	1	1	
