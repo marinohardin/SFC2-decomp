@@ -224,3 +224,13 @@ address	base symbol	new symbol
 # 0x006253a0: the SDK header declares the index int32u, and the SDK library's copy, identical to the original, carries that symbol; int32 was this repository's own guess.
 0x006253a0	??0iterator@tString@@QAE@JPAV1@@Z	??0iterator@tString@@QAE@KPAV1@@Z
 0x006b5ff0	?CompressSprite@@YAPAXHPAVfn_006b5ff0_surface@@HH@Z	?CompressSprite@@YAPAXABVtGLPixFmt@@PAVtGLSurface@@EI@Z
+# 0x0043674f: the weapons that derive from tIndividualShipSystem pass this slot a float; int was a guess.
+0x0043674f	?vfunction69@tIndividualShipSystem@@UAEXH@Z	?vfunction69@tIndividualShipSystem@@UAEXM@Z
+# Slot 22 of the ship systems: the executable's own strings name the weapons' overrides of it <class>::mStreamOutSystemSpecificData.
+0x00436b97	?vfunction23@tBridgeSystem@@UAEIHIH@Z	?mStreamOutSystemSpecificData@tBridgeSystem@@UAEIAAVtSFCStream@@II@Z
+0x00438877	?vfunction23@tCloakSystem@@UAEIHIH@Z	?mStreamOutSystemSpecificData@tCloakSystem@@UAEIAAVtSFCStream@@II@Z
+0x00438c32	?vfunction23@tIndividualShipSystem@@UAEIHIH@Z	?mStreamOutSystemSpecificData@tIndividualShipSystem@@UAEIAAVtSFCStream@@II@Z
+0x0043d8b4	?vfunction23@tRepairableShipSystem@@UAEIHIH@Z	?mStreamOutSystemSpecificData@tRepairableShipSystem@@UAEIAAVtSFCStream@@II@Z
+0x0043e3d6	?vfunction23@tSensorGroupSystem@@UAEIHIH@Z	?mStreamOutSystemSpecificData@tSensorGroupSystem@@UAEIAAVtSFCStream@@II@Z
+0x0043face	?vfunction23@tShieldSystem@@UAEIHIH@Z	?mStreamOutSystemSpecificData@tShieldSystem@@UAEIAAVtSFCStream@@II@Z
+0x0043fbb5	?vfunction23@tShieldGroup@@UAEIHIH@Z	?mStreamOutSystemSpecificData@tShieldGroup@@UAEIAAVtSFCStream@@II@Z

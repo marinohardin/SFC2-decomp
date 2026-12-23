@@ -14,8 +14,7 @@ float fn_004dda6f(int aValue);
 // FUNCTION: STARFLEETOP 0x004dcf2c
 void tESG2::vfunction39(float param_1)
 {
-	// tBaseWeapon.h does not declare its base class, hence the cast.
-	((tRepairableShipSystem *)this)->tRepairableShipSystem::vfunction39(param_1);
+	tRepairableShipSystem::vfunction39(param_1);
 	static fn_0040ce21_type marker("ESG Boyd");
 	if (!field_4f1)
 	{
