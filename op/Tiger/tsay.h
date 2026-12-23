@@ -22,6 +22,7 @@ public:
 	virtual	~tDebugPart()	{	};
 
 	// GenAbstractBinding( tDebugPart ) written out: Test_tDebugPart has its own address in the exe.
+	// FUNCTION: STARFLEETOP 0x004e824a
 	static tDebugPart *Search_tDebugPart( void )
 	{
 		static	tDebugPart	*partCachePtr = (tDebugPart*) NULL;

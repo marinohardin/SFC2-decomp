@@ -1,24 +1,13 @@
 #include "unsorted/tPlasmaLauncher.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntityShip.h"
+#include "Tiger/tsay.h"
 
 int __cdecl fn_00453c60(const char* name, int a2, int a3);
 
-// HYPOTHESIS: the object 0x004e824a returns has a message slot at vtable offset 0x18
-// that takes a text and a level.
-class tMessageSink
-{
-public:
-    virtual void vfunction0();
-    virtual void vfunction1();
-    virtual void vfunction2();
-    virtual void vfunction3();
-    virtual void vfunction4();
-    virtual void vfunction5();
-    virtual void vfunction6(const char *text, int level);
-};
-
-tMessageSink *fn_004e824a();
+extern tEntity *g_008e1090[];
 
 // HYPOTHESIS: a per-kind byte table and a per-step int table, read by vfunction114.
 extern signed char g_007a8cb4[];
@@ -259,31 +248,31 @@ void tPlasmaLauncher::vfunction125(int aValue)
         break;
     case 1:
         if (param_1 < 1)
-            fn_004e824a()->vfunction6("Plasma Larger than an S attempted to be loaded into an S", 2);
+            aDebugPart->mSendLine("Plasma Larger than an S attempted to be loaded into an S", tDebugPart::kDebugger);
         else
             fProjectileType = param_1;
         break;
     case 2:
         if (param_1 < 2)
-            fn_004e824a()->vfunction6("Plasma Larger than an G attempted to be loaded into an G", 2);
+            aDebugPart->mSendLine("Plasma Larger than an G attempted to be loaded into an G", tDebugPart::kDebugger);
         else
             fProjectileType = param_1;
         break;
     case 3:
         if (param_1 < 3)
-            fn_004e824a()->vfunction6("Plasma Larger than an F attempted to be loaded into an F", 2);
+            aDebugPart->mSendLine("Plasma Larger than an F attempted to be loaded into an F", tDebugPart::kDebugger);
         else
             fProjectileType = param_1;
         break;
     case 4:
         if (param_1 < 4)
-            fn_004e824a()->vfunction6("Plasma Larger than an I attempted to be loaded into an I", 2);
+            aDebugPart->mSendLine("Plasma Larger than an I attempted to be loaded into an I", tDebugPart::kDebugger);
         else
             fProjectileType = param_1;
         break;
     case 5:
         if (param_1 < 5)
-            fn_004e824a()->vfunction6("Plasma Larger than an I attempted to be loaded into an I", 2);
+            aDebugPart->mSendLine("Plasma Larger than an I attempted to be loaded into an I", tDebugPart::kDebugger);
         else
             fProjectileType = param_1;
         break;
@@ -345,6 +334,83 @@ void tPlasmaLauncher::vfunction148()
     field_148.fn_004d6fd4();
     local_8 = 300.0f;
     field_148.fn_004d6f22(&local_8, 1);
+}
+
+// HYPOTHESIS: launches at the entity param_2 names, up to five times with param_1; returns 0 once
+// a torpedo is away, otherwise a status value.
+// FUNCTION: STARFLEETOP 0x004e88c6
+int tPlasmaLauncher::vfunction149(char param_1, int param_2)
+{
+    tEntityShip *ship = (tEntityShip *)vfunction33();
+    if (ship == 0)
+        return 0x20;
+    bool fired = false;
+    int count = 0;
+    int result;
+    for (;;)
+    {
+        int target = fTarget;
+        fTarget = param_2;
+        result = fn_004d87e3(0);
+        fTarget = target;
+        if (result != 0x200 && result != 0x20)
+            break;
+        // HYPOTHESIS: field_2c is the ship's systems, as in tMaulerBeam's 0x004e1c06.
+        fn_owner_slot79_result *other = ((fn_owner_type *)field_2c)->vfunction80();
+        if (other != 0 && other->fn_0043c019())
+        {
+            result = 4;
+            break;
+        }
+        if (field_38 > field_3c)
+        {
+            result = 8;
+            break;
+        }
+        tEntity *entity;
+        if (param_2 >= 0 && param_2 < 0x4000)
+            entity = g_008e1090[param_2];
+        else
+            entity = 0;
+        if (!vfunction132((int)entity))
+        {
+            result = 4;
+            break;
+        }
+        if (ship->field_874 == 1 && ship->field_b0c > 0.0f)
+        {
+            result = 8;
+            break;
+        }
+        if (!vfunction64() && !(field_488 > 1e-08))
+        {
+            result = 0x20;
+            break;
+        }
+        int status = vfunction133();
+        if (status != 0)
+        {
+            result = (status >= 0) + 1;
+            break;
+        }
+        if (fWeaponType != 4)
+            vfunction103();
+        else
+            field_3c -= field_38;
+        field_46 = 1;
+        float angle = fn_004d786e();
+        fn_004e8c69(angle, param_2);
+        ship->fn_004168f4();
+        fired = true;
+        vfunction65(field_fc);
+        vfunction147();
+        count++;
+        if (fWeaponType == 4 || !param_1 || count >= 5)
+            break;
+    }
+    if (fired)
+        return 0;
+    return result;
 }
 
 // FUNCTION: STARFLEETOP 0x004e8a69

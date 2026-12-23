@@ -44,6 +44,10 @@ public:
     // above field_38, limited to the bank count vfunction106 gives.
     int fn_004e770a();
 
+    // HYPOTHESIS: slot 149 calls it on this with the float returned by fn_004d786e and its own
+    // second argument.
+    void fn_004e8c69(float param_1, int param_2);
+
     // Offsets 0x04 to 0x14b are tBaseWeapon's members.
     char pad14c[0x470 - 0x14c];
     // HYPOTHESIS: a flag, cleared by the constructor.
