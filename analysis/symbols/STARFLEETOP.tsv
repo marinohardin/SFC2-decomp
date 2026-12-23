@@ -8145,7 +8145,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051a3b9	function	tAIRepairOfficer::tAIRepairOfficer	tAIRepairOfficer	??0tAIRepairOfficer@@QAE@H@Z	claim		claim
 0x0051a3d1	function	fn_0051a3d1	tAIRepairOfficer	?vfunction3@tAIRepairOfficer@@UAE_NXZ	claim		none
 0x0051a3fa	function	fn_0051a3fa	tAIRepairOfficer				vtable
-0x0051a5d0	function	tAISeekingWeaponDefenseOfficer::tAISeekingWeaponDefenseOfficer	tAISeekingWeaponDefenseOfficer				rtti
+0x0051a5d0	function	tAISeekingWeaponDefenseOfficer::tAISeekingWeaponDefenseOfficer	tAISeekingWeaponDefenseOfficer	??0tAISeekingWeaponDefenseOfficer@@QAE@H@Z	claim		rtti
 0x0051a6a3	function	fn_0051a6a3	tAISeekingWeaponDefenseOfficer	?vfunction3@tAISeekingWeaponDefenseOfficer@@UAE_NXZ	claim		none
 0x0051a6cc	function	fn_0051a6cc	tAISeekingWeaponDefenseOfficer				vtable
 0x0051a91b	function	fn_0051a91b	tAISeekingWeaponDefenseOfficer	?fn_005240fa@tAISeekingWeaponDefenseOfficer@@UAE_NM@Z	claim		none
