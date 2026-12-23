@@ -154,11 +154,28 @@ tIndividualShipSystemList::tIndividualShipSystemList()
     value->vfunction3(0.0f);
 }
 
+// FUNCTION: STARFLEETOP 0x004373f7
+bool tIndividualShipSystemList::vfunction23(tIndividualShipSystem* pSystem)
+{
+    if (mRemoveFromList(pSystem) == true)
+    {
+        delete pSystem;
+        return true;
+    }
+    return false;
+}
+
 // FUNCTION: STARFLEETOP 0x0043741c
 bool tIndividualShipSystemList::vfunction24()
 {
     mDeleteListMembers();
     return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00437424
+// FUNCTION: STARFLEETOP 0x00437440
+tIndividualShipSystemList::~tIndividualShipSystemList()
+{
 }
 
 // The original body only stores the vftable and goes on to the base destructor.
