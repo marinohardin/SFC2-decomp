@@ -18718,7 +18718,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a6c71	function	fn_006a6c71					none
 0x006a6cb0	function	tDDPixFmt::mSetFormat	tDDPixFmt	?mSetFormat@tDDPixFmt@@UAEEABU_DDPIXELFORMAT@@@Z	claim		claim
 0x006a6dc0	function	tDDSurface::mRelease	tDDSurface	?mRelease@tDDSurface@@UAEHXZ	claim		sdk
-0x006a6de0	function	tDDSurface::tDDSurface	tDDSurface	??0tDDSurface@@QAE@XZ	add		rtti
+0x006a6de0	function	tDDSurface::tDDSurface	tDDSurface	??0tDDSurface@@QAE@XZ	claim		rtti
 0x006a6e70	function	tDDSurface::scalar_deleting_destructor	tDDSurface				sdk
 0x006a6e90	function	tDDTexFmt::scalar_deleting_destructor	tDDTexFmt				rtti
 0x006a6eb0	function	tDDSurface::~tDDSurface	tDDSurface	??1tDDSurface@@UAE@XZ	add		sdk
