@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tGDISurface.cpp
-// Functions: 0x006b26a0 to 0x006b27c0, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "unsorted/tGDISurface.h"
+
+// FUNCTION: STARFLEETOP 0x006b2720
+unsigned char tGDISurface::mSetPaletteEntries( unsigned long start, unsigned long count, const tGLRgbQuad *entries )
+{
+	RGBQUAD colorTable[256];
+
+	if ( field_0064 == NULL || start + count > 256 )
+		return 0;
+
+	for ( unsigned long i = start; i < start + count; i++, entries++ )
+	{
+		field_0064[i] = *entries;
+		colorTable[i].rgbBlue = entries->field_0x00;
+		colorTable[i].rgbGreen = entries->field_0x01;
+		colorTable[i].rgbRed = entries->field_0x02;
+		colorTable[i].rgbReserved = 0;
+	}
+
+	return SetDIBColorTable( field_0068, start, count, &colorTable[start] );
+}
