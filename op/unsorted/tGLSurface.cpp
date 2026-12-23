@@ -44,6 +44,9 @@ unsigned long tGLSurface::mRGBToNative(const tGLRgbQuad& rgba)
 // FUNCTION: STARFLEETOP 0x006a13c0
 unsigned char tGLSurface::mFillRect(unsigned int color, const tGLRectI* rect)
 {
+    // HYPOTHESIS: set to 0 here and assigned after the lock. With a single definition the compiler
+    // multiplies a copy of the pitch by the top edge, not the top edge by the pitch as here.
+    int pitch = 0;
     tGLRectI r;
     if (!rect)
     {
@@ -64,13 +67,13 @@ unsigned char tGLSurface::mFillRect(unsigned int color, const tGLRectI* rect)
     if (!mLock())
         return 0;
 
-    const long pitch = mGetPitch();
+    pitch = mGetPitch();
 
     switch (mGetPixFmt().field_0038)
     {
         case 8:
         {
-            unsigned char* dest = (unsigned char*) mGetBitsPtr() + r.left + r.top * pitch;
+            unsigned char* dest = (unsigned char*) mGetBitsPtr() + r.top * pitch + r.left;
             const int width = r.right - r.left;
             const int add = pitch - width;
             const unsigned int fill = (((((color << 8) | color) << 8) | color) << 8) | color;
@@ -115,30 +118,26 @@ unsigned char tGLSurface::mFillRect(unsigned int color, const tGLRectI* rect)
 
         case 16:
         {
-            unsigned char* dest = (unsigned char*) mGetBitsPtr() + r.top * pitch + r.left * 2;
+            unsigned short* dest = (unsigned short*) ((unsigned char*) mGetBitsPtr() + r.top * pitch + r.left * 2);
             const int width = r.right - r.left;
-            const int add = pitch - width * 2;
             const unsigned int fill = (color << 16) | color;
+            const int add = pitch - width * 2;
             for (int height = r.bottom - r.top; height > 0; height--)
             {
                 int run = width;
                 if ((unsigned long) dest & 3)
                 {
-                    *(unsigned short*) dest = (unsigned short) fill;
-                    dest += 2;
+                    *dest++ = (unsigned short) fill;
                     run--;
                 }
                 for (int count = run >> 1; count; count--)
                 {
                     *(unsigned int*) dest = fill;
-                    dest += 4;
-                }
-                if (run & 1)
-                {
-                    *(unsigned short*) dest = (unsigned short) fill;
                     dest += 2;
                 }
-                dest += add;
+                if (run & 1)
+                    *dest++ = (unsigned short) fill;
+                dest = (unsigned short*) ((unsigned char*) dest + add);
             }
             break;
         }
@@ -147,17 +146,16 @@ unsigned char tGLSurface::mFillRect(unsigned int color, const tGLRectI* rect)
         {
             unsigned char* dest = (unsigned char*) mGetBitsPtr() + r.top * pitch + r.left * 3;
             const int width = r.right - r.left;
-            int height = r.bottom - r.top;
             const int add = pitch - width * 3;
-            const unsigned char green = (unsigned char) (color >> 8);
-            const unsigned char red = (unsigned char) (color >> 16);
-            for (; height > 0; height--)
+            const unsigned int green = color >> 8;
+            const unsigned int red = color >> 16;
+            for (int height = r.bottom - r.top; height > 0; height--)
             {
                 for (int x = width; x; x--)
                 {
                     dest[0] = (unsigned char) color;
-                    dest[1] = green;
-                    dest[2] = red;
+                    dest[1] = (unsigned char) green;
+                    dest[2] = (unsigned char) red;
                     dest += 3;
                 }
                 dest += add;
@@ -167,21 +165,19 @@ unsigned char tGLSurface::mFillRect(unsigned int color, const tGLRectI* rect)
 
         case 32:
         {
-            unsigned long* dest = (unsigned long*) ((unsigned char*) mGetBitsPtr() + r.top * pitch + r.left * 4);
+            unsigned int* dest = (unsigned int*) ((unsigned char*) mGetBitsPtr() + r.top * pitch + r.left * 4);
             const int width = r.right - r.left;
-            int height = r.bottom - r.top;
             const int add = pitch - width * 4;
-            for (; height > 0; height--)
+            for (int height = r.bottom - r.top; height > 0; height--)
             {
-                int run = width;
-                if (run)
+                if (width)
                 {
-                    unsigned long* p = dest;
-                    while (run--)
+                    unsigned int* p = dest;
+                    for (unsigned int count = (unsigned int) (width * 4) >> 2; count; count--)
                         *p++ = color;
                     dest += width;
                 }
-                dest = (unsigned long*) ((unsigned char*) dest + add);
+                dest = (unsigned int*) ((unsigned char*) dest + add);
             }
             break;
         }
