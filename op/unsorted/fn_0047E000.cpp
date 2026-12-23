@@ -3,6 +3,21 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/Callback.h"
+#include "unsorted/tServerManager.h"
+
+// The SDK's template body, which Common/Callback.h leaves to the units that instantiate it.
+template< typename tnResult >
+tCallback<tnResult>::~tCallback()
+{}
+
+// The deleting destructor of tCallback<tServerManager::tServerInitInfo>.
+// ~tCallback is expanded in it, so no source line leads to it.
+// FUNCTION: STARFLEETOP 0x0047e15f ??_G?$tCallback@VtServerInitInfo@tServerManager@@@@UAEPAXI@Z
+
+// MATCH-ONLY: serves the function above, which VC6 emits with the class's vftable.
+template class tCallback< tServerManager::tServerInitInfo >;
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
