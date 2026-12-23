@@ -41,7 +41,9 @@ struct vfunction33_result
     int field_86c;
     // HYPOTHESIS: a kind; tShieldGroup fixes its reinforcement capacitor at 100 when it is 0x13.
     int field_870;
-    char pad874[0x944 - 0x874];
+    // HYPOTHESIS: a kind; tEngineeringOfficerSystem's slot 38 allows no repairs when it is 1.
+    int field_874;
+    char pad878[0x944 - 0x878];
     // HYPOTHESIS: a 1-based index read by tShieldGroup to pick its minimum shield level.
     int field_944;
     char pad948[0xacc - 0x948];
@@ -144,7 +146,7 @@ public:
     virtual void vfunction68();
     virtual void vfunction69();
     virtual void vfunction70();
-    virtual void vfunction71();
+    virtual class tDamageControlGroupSystem* vfunction71(); // slot 70, may be null
     virtual void vfunction72();
     virtual void vfunction73();
     virtual void vfunction74();

@@ -2157,7 +2157,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043b3b9	function	tEngineeringOfficerSystem::tEngineeringOfficerSystem	tEngineeringOfficerSystem				rtti
 0x0043b4a5	function	tEngineeringOfficerSystem::scalar_deleting_destructor	tEngineeringOfficerSystem				rtti
 0x0043b4c1	function	tEngineeringOfficerSystem::~tEngineeringOfficerSystem	tEngineeringOfficerSystem				rtti
-0x0043b534	function	fn_0043b534	tEngineeringOfficerSystem				vtable
+0x0043b534	function	fn_0043b534	tEngineeringOfficerSystem	?vfunction39@tEngineeringOfficerSystem@@UAEXM@Z	claim		vtable
 0x0043b7ba	function	fn_0043b7ba					none
 0x0043b7d1	function	fn_0043b7d1					none
 0x0043b7e8	function	fn_0043b7e8					none
