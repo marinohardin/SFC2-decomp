@@ -5,7 +5,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004033ab	FUN_004033ab	unsorted/fn_00403000.cpp	reference-only	99.919	1	1	evidence: the source names the table's symbol at 0x00404230 and the scorer knows it elsewhere
 0x00404f00	FUN_00404f00	unsorted/fn_00404000.cpp	structural	64.706	30	0	
 0x004088e4	tListMember::scalar_deleting_destructor	unsorted/tListMember.cpp	structural	8.235	18	0	
-0x0040891d	tShipSpecs::tShipSpecs	unsorted/tShipSpecs.cpp	reference-only	99.931	2	2	unnamed: no symbol yet at 0x00401fe6
+0x0040891d	tShipSpecs::tShipSpecs	unsorted/tShipSpecs.cpp	reference-only	99.966	1	2	unnamed: no symbol yet at 0x00401fe6
 0x0040a5d8	tSystemCreationInfo::scalar_deleting_destructor	unsorted/tSystemCreationInfo.cpp	structural	7.778	19	0	
 0x0040ab74	tSfcApp3d::vfunction12	unsorted/tSfcApp3d.cpp	structural	0.000	72	0	
 0x0040ac19	FUN_0040ac19	unsorted/tSfcApp3d.cpp	structural	26.364	25	0	
@@ -71,11 +71,9 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0044abb8	tShipSystemsExt::vfunction177	unsorted/fn_0044A000.cpp	structural	77.321	21	0	
 0x0044c35d	FUN_0044c35d	unsorted/fn_0044C000.cpp	structural	18.645	1181	0	
 0x0044cdbc	tShipSystemsExt::vfunction130	unsorted/fn_0044C000.cpp	structural	81.083	9	0	
-0x0044e236	tShuttleBaySystem::tShuttleBaySystem	unsorted/tShuttleBaySystem.cpp	reference-only	99.957	2	2	unnamed: no symbol yet at 0x00401fe6
-0x0044e844	tShuttleBaySystem::~tShuttleBaySystem	unsorted/tShuttleBaySystem.cpp	reference-only	99.957	1	1	evidence: the source names the table's symbol at 0x005f762d and the scorer knows it elsewhere
+0x0044e236	tShuttleBaySystem::tShuttleBaySystem	unsorted/tShuttleBaySystem.cpp	reference-only	99.979	1	2	unnamed: no symbol yet at 0x00401fe6
 0x0044ea7e	FUN_0044ea7e	unsorted/tShuttleBaySystem.cpp	structural	79.815	44	0	
 0x0045120b	tStoresState::tItemRates::tItemRates	unsorted/tStoresState__tItemRates.cpp	order	95.833	2	0	
-0x00451f47	tStoresState::~tStoresState	unsorted/tStoresState.cpp	reference-only	99.875	1	1	evidence: the source names the table's symbol at 0x005f762d and the scorer knows it elsewhere
 0x00453471	tIndividualShipSystem::~tIndividualShipSystem	unsorted/tIndividualShipSystem.cpp	structural	83.077	6	0	
 0x00454291	tIndividualShipSystemList::vfunction32	unsorted/tIndividualShipSystemList.cpp	structural	99.333	2	0	
 0x00454403	tTractorSystem::tTractorSystem	unsorted/tTractorSystem.cpp	order	96.850	4	0	
@@ -109,7 +107,10 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004a943b	tShadowTarget::tShadowTarget	unsorted/tShadowBase.cpp	structural	65.015	65	0	
 0x004aa524	tShuttleConvertToScatterPack::vfunction4	unsorted/tShuttleConvertToScatterPack.cpp	structural	84.026	16	0	
 0x004aa60f	tShuttleConvertToScatterPack::vfunction5	unsorted/tShuttleConvertToScatterPack.cpp	structural	62.981	33	0	
+0x004ab0f1	tState_Namespace_Tactical::tState_Tactical::vfunction2	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	reference-only	99.983	1	1	unnamed: no symbol yet at 0x0067d030
 0x004ab70a	tState_Namespace_Tactical::tState_Tactical::vfunction4	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	structural	21.696	468	0	
+0x004ae097	tState_Namespace_Tactical::tCamera_TopDownAutoZoom::vfunction3	unsorted/tState_Namespace_Tactical__tCamera_TopDownAutoZoom.cpp	structural	99.048	3	0	
+0x004aebea	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder::vfunction3	unsorted/tState_Namespace_Tactical__tCamera_ReverseOverTheShoulder.cpp	order	99.251	2	0	
 0x004b0e1b	FUN_004b0e1b	unsorted/tMyHud3D.cpp	structural	73.915	111	0	
 0x004b2fe6	FUN_004b2fe6	unsorted/fn_004B2000.cpp	structural	23.065	65	0	
 0x004b422c	tValueBase::~tValueBase	unsorted/fn_004B4000.cpp	structural	23.725	381	0	
@@ -303,7 +304,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005e8376	FUN_005e8376	unsorted/fn_005E8000.cpp	structural	2.336	147	0	
 0x005e89fd	FUN_005e89fd	unsorted/fn_005E8000.cpp	structural	83.571	17	0	
 0x005eb7b8	tMetaClientMapPanelCreator::vfunction3	unsorted/tMetaClientMapPanelCreator.cpp	structural	51.304	14	0	
-0x005ed051	tMetaClientMissionPanel::~tMetaClientMissionPanel	unsorted/tMetaClientMissionPanel.cpp	reference-only	99.904	1	1	evidence: the source names the table's symbol at 0x005f762d and the scorer knows it elsewhere
 0x005ed86e	tMetaClientMissionPanelCreator::vfunction3	unsorted/tMetaClientMissionPanelCreator.cpp	structural	51.304	14	0	
 0x005f1f46	tMetaClientShipPanel::~tMetaClientShipPanel	unsorted/tMetaClientShipPanel.cpp	structural	38.000	98	0	
 0x005f44bd	tMetaClientShipPanelCreator::vfunction3	unsorted/tMetaClientShipPanelCreator.cpp	structural	51.304	14	0	

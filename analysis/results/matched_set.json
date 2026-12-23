@@ -1464,9 +1464,9 @@
    "symbol": "??0tShipSpecs@@QAE@XZ",
    "unit": "unsorted/tShipSpecs.cpp",
    "size": 683,
-   "score": 99.931,
+   "score": 99.966,
    "exact": false,
-   "recorded": "2026-11-19"
+   "recorded": "2026-12-23"
   },
   "0x0040a5b9": {
    "name": "tSystemCreationInfo::tSystemCreationInfo",
@@ -6237,6 +6237,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-14"
+  },
+  "0x0041d3a1": {
+   "name": "tEntity_PPDFire::tEntity_PPDFire",
+   "symbol": "??0tEntity_PPDFire@@QAE@XZ",
+   "unit": "unsorted/tEntity_PPDFire.cpp",
+   "size": 282,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x0041d4bb": {
    "name": "tEntity_PPDFire::vfunction18",
@@ -12799,6 +12808,15 @@
    "exact": true,
    "recorded": "2026-12-20"
   },
+  "0x00439cf3": {
+   "name": "tHullGroupSystem::tHullGroupSystem",
+   "symbol": "??0tHullGroupSystem@@QAE@PAVfn_owner_type@@HPAHH@Z",
+   "unit": "unsorted/tHullGroupSystem.cpp",
+   "size": 326,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x00439ed0": {
    "name": "tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker",
    "symbol": "?fn_00439ed0@tProbeSystem@@QAE_NXZ",
@@ -17223,7 +17241,7 @@
    "symbol": "??0tShuttleBaySystem@@QAE@HHPAUfn_004364b6_param3@@H@Z",
    "unit": "unsorted/tShuttleBaySystem.cpp",
    "size": 785,
-   "score": 99.957,
+   "score": 99.979,
    "exact": false,
    "recorded": "2026-12-23"
   },
@@ -17475,9 +17493,9 @@
    "symbol": "??1tShuttleBaySystem@@UAE@XZ",
    "unit": "unsorted/tShuttleBaySystem.cpp",
    "size": 404,
-   "score": 99.957,
-   "exact": false,
-   "recorded": "2026-11-17"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x0044e9d8": {
    "name": "tShuttleBaySystem::vfunction123",
@@ -17898,9 +17916,9 @@
    "symbol": "??1tStoresState@@UAE@XZ",
    "unit": "unsorted/tStoresState.cpp",
    "size": 135,
-   "score": 99.875,
-   "exact": false,
-   "recorded": "2026-12-14"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004525e8": {
    "name": "tOfficer::tOfficer",
@@ -18667,6 +18685,15 @@
    "exact": true,
    "recorded": "2026-11-16"
   },
+  "0x00455b58": {
+   "name": "tTransporterSystem::tTransporterSystem",
+   "symbol": "??0tTransporterSystem@@QAE@HHPAUfn_004364b6_param3@@H@Z",
+   "unit": "unsorted/tTransporterSystem.cpp",
+   "size": 422,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x00455cfe": {
    "name": "tTransporterSystem::scalar_deleting_destructor",
    "symbol": "??_GtTransporterSystem@@UAEPAXI@Z",
@@ -18730,6 +18757,15 @@
    "exact": true,
    "recorded": "2026-12-04"
   },
+  "0x00455e9a": {
+   "name": "tTransporterSystem::vfunction23",
+   "symbol": "?mStreamOutSystemSpecificData@tTransporterSystem@@UAEIAAVtSFCStream@@II@Z",
+   "unit": "unsorted/tTransporterSystem.cpp",
+   "size": 293,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x00455fbf": {
    "name": "tTransporterSystem::vfunction76",
    "symbol": "?vfunction76@tTransporterSystem@@UAEMMH@Z",
@@ -18738,6 +18774,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-04"
+  },
+  "0x0045604d": {
+   "name": "tTransporterSystem::vfunction39",
+   "symbol": "?vfunction39@tTransporterSystem@@UAEXM@Z",
+   "unit": "unsorted/tTransporterSystem.cpp",
+   "size": 454,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x00456213": {
    "name": "FUN_00456213",
@@ -24625,6 +24670,15 @@
    "exact": true,
    "recorded": "2026-12-10"
   },
+  "0x0048fc4b": {
+   "name": "tDisruptorPanel::vfunction5",
+   "symbol": "?vfunction5@tDisruptorPanel@@UAEXPAH@Z",
+   "unit": "unsorted/tDisruptorPanel.cpp",
+   "size": 256,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x0048fde8": {
    "name": "tAMDPanel::vfunction7",
    "symbol": "?vfunction7@tAMDPanel@@UAEXXZ",
@@ -26830,6 +26884,15 @@
    "exact": true,
    "recorded": "2026-12-14"
   },
+  "0x004aae0f": {
+   "name": "tState_Namespace_Tactical::tState_Tactical::tState_Tactical",
+   "symbol": "??0tState_Tactical@tState_Namespace_Tactical@@QAE@XZ",
+   "unit": "unsorted/tState_Namespace_Tactical__tState_Tactical.cpp",
+   "size": 485,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004aaff9": {
    "name": "tState_Namespace_Tactical::tState_Tactical::scalar_deleting_destructor",
    "symbol": "??_GtState_Tactical@tState_Namespace_Tactical@@UAEPAXI@Z",
@@ -26847,6 +26910,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-27"
+  },
+  "0x004ab0f1": {
+   "name": "tState_Namespace_Tactical::tState_Tactical::vfunction2",
+   "symbol": "?vfunction2@tState_Tactical@tState_Namespace_Tactical@@UAE_NXZ",
+   "unit": "unsorted/tState_Namespace_Tactical__tState_Tactical.cpp",
+   "size": 978,
+   "score": 99.983,
+   "exact": false,
+   "recorded": "2026-12-23"
   },
   "0x004ab4c3": {
    "name": "FUN_004ab4c3",
@@ -26976,7 +27048,7 @@
   },
   "0x004adc63": {
    "name": "FUN_004adc63",
-   "symbol": "_$E2",
+   "symbol": "_$E8",
    "unit": "unsorted/tState_Namespace_Tactical__tState_Tactical.cpp",
    "size": 10,
    "score": 100.0,
@@ -26985,7 +27057,7 @@
   },
   "0x004adc6d": {
    "name": "FUN_004adc6d",
-   "symbol": "_$E4",
+   "symbol": "_$E10",
    "unit": "unsorted/tState_Namespace_Tactical__tState_Tactical.cpp",
    "size": 12,
    "score": 100.0,
@@ -27073,6 +27145,15 @@
    "exact": true,
    "recorded": "2026-12-15"
   },
+  "0x004ae097": {
+   "name": "tState_Namespace_Tactical::tCamera_TopDownAutoZoom::vfunction3",
+   "symbol": "?vfunction3@tCamera_TopDownAutoZoom@tState_Namespace_Tactical@@UAEXH@Z",
+   "unit": "unsorted/tState_Namespace_Tactical__tCamera_TopDownAutoZoom.cpp",
+   "size": 752,
+   "score": 99.048,
+   "exact": false,
+   "recorded": "2026-12-23"
+  },
   "0x004ae387": {
    "name": "tState_Namespace_Tactical::tCamera_TopDownAutoZoom::vfunction4",
    "symbol": "?vfunction4@tCamera_TopDownAutoZoom@tState_Namespace_Tactical@@UAEXM@Z",
@@ -27126,6 +27207,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-15"
+  },
+  "0x004aebea": {
+   "name": "tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder::vfunction3",
+   "symbol": "?vfunction3@tCamera_ReverseOverTheShoulder@tState_Namespace_Tactical@@UAEXH@Z",
+   "unit": "unsorted/tState_Namespace_Tactical__tCamera_ReverseOverTheShoulder.cpp",
+   "size": 798,
+   "score": 99.251,
+   "exact": false,
+   "recorded": "2026-12-23"
   },
   "0x004aef09": {
    "name": "tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder::vfunction5",
@@ -75516,8 +75606,8 @@
    "symbol": "??1tMetaClientMissionPanel@@UAE@XZ",
    "unit": "unsorted/tMetaClientMissionPanel.cpp",
    "size": 181,
-   "score": 99.904,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-23"
   },
   "0x005ed106": {
