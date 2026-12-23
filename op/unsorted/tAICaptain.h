@@ -239,6 +239,7 @@ class tAIPlanetKillerOfficer : public tAIOfficer
 {
 public:
 	tAIPlanetKillerOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x0051a1ed
 	virtual bool vfunction3(); // 0x0051a361
 };
 class tAIShuttleOfficer : public tAIOfficer

@@ -8140,7 +8140,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051a0a7	function	fn_0051a0a7	tAIOfficer	?vfunction4@tAIOfficer@@UAEXH@Z	claim		none
 0x0051a0b1	function	fn_0051a0b1					none
 0x0051a1d5	function	tAIPlanetKillerOfficer::tAIPlanetKillerOfficer	tAIPlanetKillerOfficer	??0tAIPlanetKillerOfficer@@QAE@H@Z	claim		claim
-0x0051a1ed	function	fn_0051a1ed	tAIPlanetKillerOfficer				vtable
+0x0051a1ed	function	fn_0051a1ed	tAIPlanetKillerOfficer	?vfunction2@tAIPlanetKillerOfficer@@UAEXPAHH@Z	claim		vtable
 0x0051a361	function	fn_0051a361	tAIPlanetKillerOfficer	?vfunction3@tAIPlanetKillerOfficer@@UAE_NXZ	claim		none
 0x0051a3b9	function	tAIRepairOfficer::tAIRepairOfficer	tAIRepairOfficer	??0tAIRepairOfficer@@QAE@H@Z	claim		claim
 0x0051a3d1	function	fn_0051a3d1	tAIRepairOfficer	?vfunction3@tAIRepairOfficer@@UAE_NXZ	claim		none
