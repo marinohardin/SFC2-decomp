@@ -18664,7 +18664,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a2d00	function	tSysMemSurf::mSetPaletteEntries	tSysMemSurf	?mSetPaletteEntries@tSysMemSurf@@UAEEKKPBUtGLRgbQuad@@@Z	add		sdk
 0x006a2d50	function	tSysMemSurf::mGetPaletteEntries	tSysMemSurf	?mGetPaletteEntries@tSysMemSurf@@UAEEKKPAUtGLRgbQuad@@@Z	add		sdk
 0x006a2da0	function	tStream_BasicFile::mGetPos	tStream_BasicFile				sdk
-0x006a2db0	function	tStream_BasicFile::mSetPos	tStream_BasicFile	?mSetPos@tStream_BasicFile@@UAEEK@Z	add		sdk
+0x006a2db0	function	tStream_BasicFile::mSetPos	tStream_BasicFile	?mSetPos@tStream_BasicFile@@UAEEK@Z	claim		sdk
 0x006a2dc0	function	tStream_BasicFile::mGet	tStream_BasicFile	?mGet@tStream_BasicFile@@UAEEPAXK@Z	claim		claim
 0x006a2e40	function	tStream_BasicFile::mPut	tStream_BasicFile	?mPut@tStream_BasicFile@@UAEEPBXK@Z	claim		claim
 0x006a2ec0	function	tErrInfo::tErrInfo	tErrInfo	??0tErrInfo@@QAA@PBDH0ZZ	add		sdk
