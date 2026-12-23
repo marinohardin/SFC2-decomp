@@ -18633,9 +18633,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a0e90	function	tGLPixFmt::tComponent::mSetMask	tGLPixFmt::tComponent	?mSetMask@tComponent@tGLPixFmt@@QAEXK@Z	callers		sdk
 0x006a0ee0	function	tGLPixFmt::tGLPixFmt	tGLPixFmt	??0tGLPixFmt@@QAE@W4ePixFmtID@0@@Z	add		sdk
 0x006a0f90	function	tGLPixFmt::mSetFormatRGB	tGLPixFmt	?mSetFormatRGB@tGLPixFmt@@QAEEKKKKK@Z	add		sdk
-0x006a1160	function	tGLPixFmt::mSetFormatPAL8	tGLPixFmt	?mSetFormatPAL8@tGLPixFmt@@QAEEXZ	add		sdk
+0x006a1160	function	tGLPixFmt::mSetFormatPAL8	tGLPixFmt	?mSetFormatPAL8@tGLPixFmt@@QAEEXZ	claim		sdk
 0x006a11a0	function	tGLPixFmt::operator!=	tGLPixFmt	??9tGLPixFmt@@QBEEABV0@@Z	add		sdk
-0x006a11f0	function	fn_006a11f0		??8tGLPixFmt@@QBEEABV0@@Z	add		none
+0x006a11f0	function	fn_006a11f0		??8tGLPixFmt@@QBEEABV0@@Z	claim		none
 0x006a1230	function	tGLPixFmt::mDeterminePixFmtID	tGLPixFmt	?mDeterminePixFmtID@tGLPixFmt@@SA?AW4ePixFmtID@1@KKKKK@Z	callers		sdk
 0x006a12a0	function	tGLSurface::mRGBToNative	tGLSurface	?mRGBToNative@tGLSurface@@UAEKABUtGLRgbQuad@@@Z	add		sdk
 0x006a13c0	function	tGLSurface::mFillRect	tGLSurface	?mFillRect@tGLSurface@@UAEEIPBUtGLRectI@@@Z	add		sdk
