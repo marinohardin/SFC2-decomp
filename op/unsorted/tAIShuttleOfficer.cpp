@@ -8,6 +8,9 @@
 #include "unsorted/tDroneRack.h"
 #include "unsorted/tAICaptain.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tShuttleBaySystem.h"
+#include "unsorted/tShuttleConversionBase.h"
+#include "unsorted/fn_0090be9c_type.h"
 
 extern long g_0083bb28;
 extern tEntityMgr g_008e1060;
@@ -171,6 +174,61 @@ public:
 	virtual void vfunction137();
 	virtual fn_0051b071_Item *vfunction138(int aIndex);
 };
+
+bool fn_0051b071(fn_0051b071_Object *aList, int aValue);
+bool fn_0051b0a4(tObject_0042496f *aShip, unsigned short aCount);
+bool fn_0051b112(tObject_0042496f *aShip);
+
+// HYPOTHESIS: converts a plain shuttle into a sensor decoy (kind 3) when the target has drones or
+// a weapon of type 0 to 7, and into a scatter pack (kind 2) when the ship has six drones to load.
+// FUNCTION: STARFLEETOP 0x0051ae87
+void tAIShuttleOfficer::vfunction2(int *param_1, int param_2)
+{
+	if (fField0c < 0.3 || g_0090be9c->fn_004105b4() > fField0c)
+		return;
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+	tObject_0042496f *target = (tObject_0042496f *)g_008e1060.fn_0042496f(param_2);
+	if (!ship || !ship->field_0xad4 || !target)
+		return;
+	tShuttleBaySystem *bay = (tShuttleBaySystem *)ship->field_0xad4->vfunction89();
+	if (!bay)
+		return;
+	short count = fn_004a9f1d(fShipID, 0);
+	if (count == 0 && !bay->vfunction138(0))
+		return;
+	bool decoy = fn_0051b0a4(target, 2) || fn_0051b112(target);
+	bool scatterPack = fn_0051b0a4(ship, 6);
+	if (decoy)
+	{
+		bool ready = fn_004a9f1d(fShipID, 3) > 0;
+		if (!ready)
+			ready = fn_0051b071((fn_0051b071_Object *)bay, 3);
+		if (!ready)
+		{
+			if (count == 0)
+				((tShuttleConversionBase *)bay->vfunction138(0))->vfunction5();
+			tShuttleConversionBase *conversion = fn_004aa2ac((tEntity *)ship, 0, 3);
+			if (conversion)
+			{
+				if (conversion->vfunction3() && conversion->vfunction4())
+					((tShuttleBaySystem *)ship->field_0xad4->vfunction89())->vfunction137((int)conversion);
+				else
+					delete conversion;
+			}
+		}
+	}
+	if (scatterPack && fField0c > 0.3 && !fn_0051b071((fn_0051b071_Object *)bay, 2))
+	{
+		tShuttleConversionBase *conversion = fn_004aa2ac((tEntity *)ship, 0, 2);
+		if (conversion)
+		{
+			if (conversion->vfunction3() && conversion->vfunction4())
+				((tShuttleBaySystem *)ship->field_0xad4->vfunction89())->vfunction137((int)conversion);
+			else
+				delete conversion;
+		}
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0051b071
 bool fn_0051b071(fn_0051b071_Object *aList, int aValue)

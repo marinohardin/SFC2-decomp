@@ -4870,7 +4870,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004aa0ed	function	fn_004aa0ed		?fn_004aa0ed@@YAXJJ@Z	add		none
 0x004aa1be	function	fn_004aa1be					none
 0x004aa225	function	fn_004aa225	tShuttleConversionBase	?vfunction6@tShuttleConversionBase@@UAEGM@Z	claim		none
-0x004aa2ac	function	fn_004aa2ac					none
+0x004aa2ac	function	fn_004aa2ac		?fn_004aa2ac@@YAPAVtShuttleConversionBase@@PAVtEntity@@JJ@Z	add		none
 0x004aa3b1	function	fn_004aa3b1	tShuttleConvertToSuicide	?vfunction3@tShuttleConvertToSuicide@@UAE_NXZ	claim		none
 0x004aa3f3	function	fn_004aa3f3	tShuttleConvertToSuicide	?vfunction4@tShuttleConvertToSuicide@@UAE_NXZ	claim		none
 0x004aa436	function	fn_004aa436	tShuttleConvertToSuicide	?vfunction5@tShuttleConvertToSuicide@@UAEXXZ	claim		none
@@ -8164,7 +8164,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051ace0	function	fn_0051ace0	tAIShieldReinforcementOfficer				vtable
 0x0051adea	function	tAIShieldReinforcementOfficer::vfunction6_for_tExtraEnergyRequest	tAIShieldReinforcementOfficer	?vfunction6_for_tExtraEnergyRequest@tAIShieldReinforcementOfficer@@UAEMXZ	claim		claim
 0x0051ae36	function	tAIShuttleOfficer::tAIShuttleOfficer	tAIShuttleOfficer				rtti
-0x0051ae87	function	fn_0051ae87	tAIShuttleOfficer				vtable
+0x0051ae87	function	fn_0051ae87	tAIShuttleOfficer	?vfunction2@tAIShuttleOfficer@@UAEXPAHH@Z	claim		vtable
 0x0051b071	function	fn_0051b071		?fn_0051b071@@YA_NPAVfn_0051b071_Object@@H@Z	claim		none
 0x0051b0a4	function	fn_0051b0a4		?fn_0051b0a4@@YA_NPAVtObject_0042496f@@G@Z	claim		none
 0x0051b112	function	fn_0051b112		?fn_0051b112@@YA_NPAVtObject_0042496f@@@Z	claim		none
