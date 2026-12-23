@@ -15,6 +15,8 @@ namespace nStoredProcedureArguments
 class tSellShipRequest : public nSwitch::tRequestWithResponse
 {
 public:
+	class tSellShipResponse;
+
 	tSellShipRequest();
 	// HYPOTHESIS: 0x00559e7f (ret 0x10) hands its first two arguments to the base constructor
 	// 0x00716370 and copies the two tIDs into +0x1c and +0x2c; names not recovered.

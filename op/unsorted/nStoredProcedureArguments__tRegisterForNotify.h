@@ -17,6 +17,8 @@ namespace nStoredProcedureArguments { class tRegisterForNotify; }
 	class nStoredProcedureArguments::tRegisterForNotify : public nSwitch::tRequestWithResponse
 	{
 	public:
+		class tRegisterForNotifyResponse;
+
 		tRegisterForNotify();
 		// 0x0055f3b1 (ret 4) hands its argument to tNotify's copy constructor for +0x1c.
 		tRegisterForNotify( const tNotify& notify );

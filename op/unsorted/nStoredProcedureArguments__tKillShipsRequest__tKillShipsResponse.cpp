@@ -1,6 +1,22 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/nStoredProcedureArguments__tKillShipsRequest__tKillShipsResponse.cpp
 // Functions: 0x0055919d to 0x005591e5, 3 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/nStoredProcedureArguments__tKillShipsRequest.h"
+
+// MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
+template<> std::vector<nDatabase::tID>::~vector();
+
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
+typedef nStoredProcedureArguments::tKillShipsRequest::tKillShipsResponse fn_005591e5_Response;
+
+#pragma inline_depth(0)
+void fn_005591e5_use( fn_005591e5_Response* response )
+{
+	response->fn_005591e5_Response::~fn_005591e5_Response();
+}
+#pragma inline_depth()
+
+// The destructor is implicit: it stores no vtable pointer.
+// FUNCTION: STARFLEETOP 0x005591e5 ??1tKillShipsResponse@tKillShipsRequest@nStoredProcedureArguments@@UAE@XZ
