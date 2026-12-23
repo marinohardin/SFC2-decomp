@@ -962,3 +962,9 @@ void NumToString(tString &destStr, int32 data, int32s minDigits)
 	if (negative)
 		destStr = tString((iBasicStringElement)'-') + destStr;
 }
+
+// FUNCTION: STARFLEETOP 0x00716950
+int tString::mStrLen(void) const
+{
+	return fInstanceControl.fDataCount;
+}

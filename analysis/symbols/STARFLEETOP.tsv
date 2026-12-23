@@ -20917,7 +20917,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007168b0	function	fn_007168b0	nSwitch::tRequestWithResponse	?vfunction5@tRequestWithResponse@nSwitch@@UAEXAAVtResponse@2@@Z	claim		none
 0x007168e0	function	std::numpunct<char>::do_decimal_point	std::numpunct<char>	?do_decimal_point@?$numpunct@D@std@@MBEDXZ	mangled		mangled
 0x007168f0	function	fn_007168f0	nSwitch::tRequestWithResponse	?vfunction8@tRequestWithResponse@nSwitch@@UAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@XZ	claim		none
-0x00716950	function	tString::mStrLen	tString	?mStrLen@tString@@QBEHXZ	callers		sdk
+0x00716950	function	tString::mStrLen	tString	?mStrLen@tString@@QBEHXZ	claim		sdk
 0x007169a0	function	fn_007169a0					none
 0x007169b0	function	fn_007169b0		?fn_007169b0@@YAXXZ	claim		none
 0x007169e0	function	fn_007169e0					none
