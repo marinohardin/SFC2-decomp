@@ -12,6 +12,7 @@ extern const char *g_0084d164;
 class tMultiPhotonPanel : public tMultiplePanel
 {
 public:
+	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7
 };
@@ -55,4 +56,64 @@ void tMultiPhotonPanel::vfunction7()
 	fn_004d3340( "A6_Photon_Gauge_2" );
 	fn_004d3340( "A6_Photon_Gauge_3" );
 	fn_004d3340( "A6_Photon_Gauge_4" );
+}
+
+#include "unsorted/tObject_0040ce21.h"
+
+long fn_004d3551( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x0049565d
+void tMultiPhotonPanel::vfunction5( int *p )
+{
+	if( *p != 0x100a8 )
+		return;
+	switch( fn_004d3551( (long)"A6_PHOTON", (long)"PhotonRadio" ) )
+	{
+	case 1:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction63();
+		}
+		static tObject_0040ce21 marker( "A6 multi photon offline" );
+		break;
+	}
+	case 2:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction62();
+			vfunction2( 2 );
+			weapon->vfunction65( 0 );
+		}
+		static tObject_0040ce21 marker( "A6 multi photon online" );
+		break;
+	}
+	case 3:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction62();
+			vfunction2( 2 );
+			weapon->vfunction65( 1 );
+		}
+		static tObject_0040ce21 marker( "A6 multi photon overload" );
+		break;
+	}
+	case 4:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction62();
+			vfunction2( 2 );
+			weapon->vfunction65( 3 );
+		}
+		static tObject_0040ce21 marker( "A6 multi photon proximity" );
+		break;
+	}
+	}
 }
