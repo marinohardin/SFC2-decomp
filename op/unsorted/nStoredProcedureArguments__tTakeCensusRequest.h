@@ -17,7 +17,7 @@ namespace nStoredProcedureArguments { class tTakeCensusRequest : public nSwitch:
     {
     public:
         // HYPOTHESIS: the parameters' meanings are not recovered.
-        tTakeCensusRequest(tSmartPtr<tObject_005d3679> replyAddress, int32 param_2, int32 param_3);
+        tTakeCensusRequest(tSmartPtr<tObject_005d3679> replyAddress, int32 param_2, int32 param_3, int32 param_4);
         virtual ~tTakeCensusRequest();
 
         // 0x0054ef4f: the base's StreamOut, then the 16-bit values at +0x18 and +0x1a, each
@@ -34,7 +34,7 @@ namespace nStoredProcedureArguments { class tTakeCensusRequest : public nSwitch:
         };
 
     private:
-        // HYPOTHESIS: signedness; probably the constructor's second and third arguments.
+        // HYPOTHESIS: signedness; probably the constructor's third and fourth arguments.
         int16 field_18;
         int16 field_1a;
     };

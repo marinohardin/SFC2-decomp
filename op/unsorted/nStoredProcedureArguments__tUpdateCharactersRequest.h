@@ -25,7 +25,7 @@ namespace nStoredProcedureArguments
 	{
 	public:
 		// HYPOTHESIS: the constructor (0x00553aa5) takes the address the response goes to.
-		tUpdateCharactersRequest( tSmartPtr<nSwitch::tAddress> address );
+		tUpdateCharactersRequest( tSmartPtr<nSwitch::tAddress> address, int32 param_2 );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

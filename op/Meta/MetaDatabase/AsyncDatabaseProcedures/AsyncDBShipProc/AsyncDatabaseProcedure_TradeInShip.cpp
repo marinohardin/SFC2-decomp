@@ -89,7 +89,7 @@ void tTradeInShip::fn_0056964b( const nDataStore::tBuffer* pBuffer )
 	shipCaches.Done();
 	m_c4 = *(tServCharacter*)character;
 
-	nStoredProcedureArguments::tUpdateCharactersRequest update( fn_00719490( fn_00719580( 0xe ) ) );
+	nStoredProcedureArguments::tUpdateCharactersRequest update( fn_00719490(), fn_00719580( 0xe ) );
 	update.fn_00553ba5( characters );
 	field_1c->fn_00714020( m_48, 0xa, &update );
 }

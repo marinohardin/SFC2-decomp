@@ -16,7 +16,7 @@ namespace nStoredProcedureArguments
 	{
 	public:
 		// HYPOTHESIS: the reply address, as tGetNewsRequest takes it.
-		tMetaMapSizeRequest( tSmartPtr<tObject_005d3679> replyAddress );
+		tMetaMapSizeRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2 );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

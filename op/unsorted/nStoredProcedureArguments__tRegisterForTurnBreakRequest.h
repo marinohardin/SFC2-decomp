@@ -19,9 +19,9 @@ namespace nStoredProcedureArguments
 	class tRegisterForTurnBreakRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
-		// HYPOTHESIS: the reply address, as tGetNewsRequest takes it, and a value the map
-		// initialize procedure reads from its relay; its meaning is not recovered.
-		tRegisterForTurnBreakRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2 );
+		// 0x0054f224 copies the name at +0x18 and stores the fourth argument
+		// at +0x48. The map initialize procedure passes 1 for that argument.
+		tRegisterForTurnBreakRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2, const nSwitch::tUniqueName& name, int32 param_4 );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

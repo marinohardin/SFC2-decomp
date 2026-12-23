@@ -25,11 +25,11 @@ namespace nStoredProcedureArguments
 	class tGetClientCharacterRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
-		// HYPOTHESIS: the reply address, as tRegisterForTurnBreakRequest takes it, and the
-		// character's database identifier. The logon information procedure pushes a 0 before
-		// the identifier, read here as a third argument; the constructor's ret 0x10 says it
-		// takes four, so its declaration in that unit may have been an older one.
-		tGetClientCharacterRequest( tSmartPtr<tObject_005d3679> replyAddress, const nDatabase::tID& characterID, int32 unknown );
+		// The constructor pops four arguments. The second comes from
+		// 0x00719580 in the logon procedure and is 4 in the player list.
+		// The character identifier follows it, then the flag passed as
+		// 0 in the logon procedure and 1 in the player list.
+		tGetClientCharacterRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2, const nDatabase::tID& characterID, int32 unknown );
 
 		// The response (RTTI .?AVtGetClientCharacterResponse@tGetClientCharacterRequest@
 		// nStoredProcedureArguments@@), constructor 0x00553c24: the tResponse base (0x10 bytes)

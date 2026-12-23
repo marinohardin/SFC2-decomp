@@ -77,7 +77,7 @@ void nAsyncClientMapProcedures::tUpdateFleetIcons::fn_005e189d( const nDataStore
 
 
 
-	tGetFleetDataRequest request( fn_00719490( fn_00719580( 7 ) ), ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
+	tGetFleetDataRequest request( fn_00719490(), fn_00719580( 7 ), ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
 
 	validate( tAddressMgr::Instance()->GetCharacterRelayAddress() );
 	field_1c->fn_00714020( tAddressMgr::Instance()->GetCharacterRelayAddress(), 15, &request );
