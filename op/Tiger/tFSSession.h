@@ -172,42 +172,71 @@ protected:
 	tSession	f_54;
 };
 
-// HYPOTHESIS: the platform volume, directory and path objects; their layouts are not recovered.
-// HYPOTHESIS: 0x94 bytes, as tVolume::mValid reads the volume map pair's count at +0xa8.
-class twVolume
+// The platform-independent volume twVolume derives from, named by the exe's RTTI. Its vtable
+// (0x007b679c) has eleven slots: the name, eight the platform class fills in and the two
+// comparisons of the names. The slots' order is twVolume's vtable (0x007b676c).
+class tgVolume
 {
 public:
-	// HYPOTHESIS: the first virtual, as tVolume::mGetName (STARFLEETOP 0x0061d7a0) calls it
-	// through the vtable's first slot on the resolved volume.
+	// The constructors (STARFLEETOP 0x00622500 and 0x00634dd0) and the assignment (0x00636b80) are
+	// named by the exe's symbols; the assignment is the compiler's, member by member.
+	tgVolume();
+	tgVolume( const tString &name );
+
 	virtual tString	&mGetName( void );
-	// HYPOTHESIS: the second virtual, as tVolume::mGetSortName calls it.
+	virtual tString	mGetSortName( void ) = 0;
+	virtual int32u	mGetClusterSize( void ) = 0;
+	virtual int32u	mGetTotalClusters( void ) = 0;
+	virtual int32u	mGetFreeClusters( void ) = 0;
+	virtual eVolType	mGetVolType( void ) = 0;
+	virtual iTruth	mIsEjectable( void ) = 0;
+	// HYPOTHESIS: the eighth slot's signature is not recovered.
+	virtual void	fn_twVolume_slot7( void ) = 0;
+	virtual tDir	mGetRoot( void ) = 0;
+	virtual iTruth	operator==( const tgVolume &other ) const;
+	virtual iTruth	operator<( const tgVolume &other ) const;
+
+	// Sets the volume's own cookie (+0x34) and returns it (STARFLEETOP 0x00634e50).
+	tVolume	mCookie( tVolume &cookie );
+
+	// The name, which mGetName returns and the comparisons compare; the session, built by the
+	// constructors; and the volume's own cookie, which twVolume::mGetRoot passes to the root
+	// directory as its parent volume. The member names are not recovered.
+	tString		f_04;
+	tSession	f_2c;
+	tVolume		f_34;
+};
+typedef char tgVolume_size_is_0x44[ sizeof( tgVolume ) == 0x44 ? 1 : -1 ];
+
+// The platform volume: 0x94 bytes, as tVolume::mValid reads the volume map pair's count at +0xa8.
+class twVolume: public tgVolume
+{
+public:
 	virtual tString	mGetSortName( void );
-	// HYPOTHESIS: the volume queries the exe names for twVolume, in address order; the slot
-	// after them is not recovered.
 	virtual int32u	mGetClusterSize( void );
 	virtual int32u	mGetTotalClusters( void );
 	virtual int32u	mGetFreeClusters( void );
 	virtual eVolType	mGetVolType( void );
 	virtual iTruth	mIsEjectable( void );
 	virtual void	fn_twVolume_slot7( void );
-	// HYPOTHESIS: the ninth virtual (vtable +0x20), as tVolume::mGetRoot (STARFLEETOP 0x0061dad0)
-	// calls it through that slot on the resolved volume.
 	virtual tDir	mGetRoot( void );
 
 	twVolume();
+	// The destructor (STARFLEETOP 0x00620ee0) destroys the strings at +0x6c, +0x44 and +0x04. It
+	// stores no vtable, as one the compiler writes does not.
 	~twVolume();
 
-	// HYPOTHESIS: the volume's own cookie at +0x34, which mGetRoot passes to the root directory as
-	// its parent volume; the members before it are not recovered.
-	tString	f_04;
-	int32u	f_2c;
-	int32u	f_30;
-	tVolume	f_34;
-	// HYPOTHESIS: the sort name copied by mGetSortName from +0x44; later members not recovered.
+	// Not virtual: compares the sort names and the sessions (STARFLEETOP 0x00635790).
+	iTruth	operator==( const twVolume &other ) const;
+
+	// The sort name, which mGetSortName returns.
 	tString	f_44;
 	// HYPOTHESIS: the volume's root path, which mGetClusterSize hands to the system.
 	tString	f_6c;
 };
+typedef char twVolume_size_is_0x94[ sizeof( twVolume ) == 0x94 ? 1 : -1 ];
+
+// HYPOTHESIS: the platform directory and path objects; their layouts are not recovered.
 
 // HYPOTHESIS: 0xb4 bytes, as tDir::mValid reads the directory map pair's count at +0xc8.
 class twDir

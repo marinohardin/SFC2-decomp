@@ -1333,7 +1333,7 @@ tDir twVolume::mGetRoot( void )
 	tDir	parent;
 	twDir	dir( name, f_34, parent );
 
-	dir.f_50 = f_30;
+	dir.f_50 = f_2c.fCookie;
 	tFSCookiePart	*part = BindPart( tFSCookiePart );
 	part->fFSCookies.f_04++;
 	tDir	result = part->fFSCookies.fDirCookies.mMake( dir );
