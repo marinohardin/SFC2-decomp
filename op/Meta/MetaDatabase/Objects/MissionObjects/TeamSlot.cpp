@@ -1,6 +1,7 @@
 #include "unsorted/tTeamSlot.h"
 #include "unsorted/tServCharacter.h"
 #include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_0042b0fd_owner.h"
 #include "Common/Exceptions/Validate.h"
 
 // The original reports this file under its full source path; a #line directive cannot carry it
@@ -29,9 +30,9 @@ void tTeamSlot::fn_00541499( tServCharacter* character )
 	field_0x18 = !character->fn_0054340c();
 	field_0x1c = character->GetID();
 	field_0x14 = ((fn_005430ad_owner*)character)->fn_00543495();
-	field_0x2c.clear();
+	((fn_0042b0fd_owner*)&field_0x2c)->clear();
 
 	fn_0042c709_ptr list = ((fn_005430ad_owner*)character)->fn_005434f7();
 	for ( std::vector< fn_005419e4_entry >::const_iterator it = (*list).begin(); it != (*list).end(); it++ )
-		field_0x2c.fn_0042add2( it->fn_005419ed() );
+		((fn_0042b0fd_owner*)&field_0x2c)->fn_0042add2( it->fn_005419ed() );
 }
