@@ -4,7 +4,7 @@
 #include "Common/SmartPtr.h"
 
 // HYPOTHESIS: fn_0057a96e_info stands in for nSwitch::tAddress::tStatusChangeInfo, which is
-// not declared yet. It is 12 bytes: a smart pointer to an object whose tRefCount sits at +0xc,
+// declared without its members. It is 12 bytes: a smart pointer to an object whose tRefCount sits at +0xc,
 // then two dwords.
 class fn_0057a96e_base {
 public:
