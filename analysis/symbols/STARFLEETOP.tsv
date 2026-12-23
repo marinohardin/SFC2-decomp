@@ -5163,7 +5163,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bc53a	function	fn_004bc53a					none
 0x004bc544	function	fn_004bc544		?fn_004bc544@@YAXXZ	claim		none
 0x004bc55a	function	fn_004bc55a		?fn_004bc55a@tState_Tactical@tState_Namespace_Tactical@@QAEXJJPAD@Z	add		none
-0x004bc5fc	function	tNetMsg_kMoveInDirection::tNetMsg_kMoveInDirection_Constructor_or_Destructor	tNetMsg_kMoveInDirection				rtti
+0x004bc5fc	function	tNetMsg_kMoveInDirection::tNetMsg_kMoveInDirection_Constructor_or_Destructor	tNetMsg_kMoveInDirection	?fn_004bc5fc@tState_Tactical@tState_Namespace_Tactical@@QAEXH@Z	claim		rtti
 0x004bc67e	function	fn_004bc67e					none
 0x004bc712	function	fn_004bc712					none
 0x004bc7d7	function	fn_004bc7d7					none
