@@ -16423,7 +16423,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0062b1f7	function	fn_0062b1f7					none
 0x0062b279	function	fn_0062b279					none
 0x0062b2da	function	fn_0062b2da					none
-0x0062b350	function	_CPU_CmpStrings		_CPU_CmpStrings	add		sdk
+0x0062b350	function	_CPU_CmpStrings		_CPU_CmpStrings	claim		sdk
 0x0062b390	function	_CPU_Identify					sdk
 0x0062b550	function	tINISimpleNamespace::tINISectionSimple::mFindLine	tINISimpleNamespace::tINISectionSimple	?mFindLine@tINISectionSimple@tINISimpleNamespace@@AAEPAUtINILine@2@PBDPAPBD@Z	claim		claim
 0x0062b5f0	function	tINISimpleNamespace::tINISectionSimple::mGetInteger	tINISimpleNamespace::tINISectionSimple	?mGetInteger@tINISectionSimple@tINISimpleNamespace@@AAEKPBDKE@Z	claim		claim
