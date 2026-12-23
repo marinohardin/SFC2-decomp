@@ -94,7 +94,8 @@ public:
 	virtual void vfunction64();
 	virtual void vfunction65();
 	virtual void vfunction66();
-	virtual void vfunction67();
+	// HYPOTHESIS: returns a 4-byte value that 0x004338f8 stores in a chat message.
+	virtual int vfunction67();
 	virtual void vfunction68();
 	virtual void vfunction69();
 	virtual void vfunction70();

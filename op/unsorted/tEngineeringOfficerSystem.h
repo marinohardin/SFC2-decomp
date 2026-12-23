@@ -25,7 +25,8 @@ public:
     void fn_0043b86a(tIndividualShipSystem *system);
 
     // HYPOTHESIS: the number of repairs left; negative until slot 38 first sets it from the
-    // damage control rating. field_b4 shows it.
+    // damage control rating. field_b4 shows it. tEngineeringPanel's slot 3 (0x0048b92a) enables
+    // its control 0x10039 only while it is above 0.
     int field_b0;
     tMinMaxFloat field_b4;
     // HYPOTHESIS: the level of the system under repair, with its limits.

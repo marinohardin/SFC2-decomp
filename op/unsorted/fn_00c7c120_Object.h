@@ -11,6 +11,18 @@ public:
 	void mPause(unsigned char param_1);    // 0x006a09d0
 	void mNewFrame();
 	double mGetTick();
+	// HYPOTHESIS: an inline reader of field_30; 0x0041b657 stores its result twice the way an
+	// inline function's result is stored. The original name is not known.
+	double fn_inline_30() const
+	{
+		return field_30;
+	}
+
+	// HYPOTHESIS: the same for field_28, as 0x0048b92a reads it. The original name is not known.
+	double fn_inline_28() const
+	{
+		return field_28;
+	}
 
 	long field_00;    // the pause count
 	double field_08;    // the time when it was paused, which mGetTick returns while it is

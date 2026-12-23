@@ -7,6 +7,7 @@
 #include "Common/BaseTypes.h"
 
 class tString;
+struct tShipSystemsInfo;
 
 // HYPOTHESIS: the record 0x0052ccf9 returns; only the members 0x0060c1c7 reads are placed.
 // m_1c is a kind (0, 1 and 2 are handled); m_3c0 is passed to slot 49 of the object at
@@ -23,6 +24,8 @@ public:
 	int		m_108;
 	char	m_10c[0x3c0 - 0x10c];
 	char	m_3c0[4];
+	char	m_3c4[0x14f0 - 0x3c4];
+	int		m_14f0;		// 0x0053080e stores its last argument here
 };
 
 // HYPOTHESIS: the object at 0x0096ed60; name unknown.
@@ -37,6 +40,17 @@ public:
 	int32 fn_0052ca48(char *aText);
 	// HYPOTHESIS: takes a team and its race (0x0060cb1b); the result is not used there.
 	void fn_0052c64e(int32 aTeam, int32 aRace);
+	// HYPOTHESIS: builds a ship-system event and sends it; the symbol table calls 0x0052c6cf
+	// tNetMsg::~tNetMsg (from the message's vtable), but it takes 13 arguments.
+	void fn_0052c6cf(int32 aTeam, int32 aShipID, int32 aAction, int32 aInt0, int32 aInt1,
+		int32 aInt2, int32 aInt3, int32 aInt4, float aFloat0, float aFloat1, float aFloat2,
+		float aFloat3, float aFloat4);
+	// HYPOTHESIS: the same event with no ship and no team argument; the symbol table calls this
+	// one tNetMsg::~tNetMsg too.
+	void fn_0052c7cc(int32 aAction, int32 aInt0, int32 aInt1, int32 aInt2, int32 aInt3,
+		int32 aInt4, float aFloat0, float aFloat1, float aFloat2, float aFloat3, float aFloat4);
+	// HYPOTHESIS: hands the event to this machine's own mission script.
+	void fn_0052c8c8(tShipSystemsInfo *aInfo);
 	C_0052ccf9 *fn_0052ccf9();
 	// HYPOTHESIS: the mission title; 0x0060c51d copies it into a tString.
 	tString &fn_0052cd2f();
@@ -47,6 +61,9 @@ public:
 	int fn_0052ce39();
 	int fn_0052ce40();
 	int fn_0052ce67(int entry);
+	// HYPOTHESIS: 0x0053080e passes a tString's address and assigns a tString from the result, so
+	// the form above, used by 0x0060c1c7, is likely the same with pointers and waits for that unit.
+	tString *fn_0052ce67(tString *aText);
 	// HYPOTHESIS: 0x00522e1b loads this object into ecx before the call; the code returns ret 8.
 	int fn_0052dab9(int param_1, int param_2);
 	// HYPOTHESIS: reports an event of a kind (one bit, 0x8000 for the speed bar, 0x004c010b); six

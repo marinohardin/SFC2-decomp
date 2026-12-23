@@ -2,7 +2,7 @@
 
 // The class is in unsorted/tFx_PPDPulse.h; empty lines keep the line numbers.
 #include "unsorted/tFx_PPDPulse.h"
-
+#include "Tiger/tvectormath.h"
 
 
 
@@ -49,6 +49,8 @@ tFx_PPDPulse* fn_00503dac()
 
 
 extern float g_0092f61c;
+extern float g_0092f618;
+extern float g_0090bedc;
 float fn_004baeb1(float x);
 
 // FUNCTION: STARFLEETOP 0x00503e41
@@ -89,7 +91,25 @@ float tProbeCell::fn_00503efa()
 // FUNCTION: STARFLEETOP 0x00503f01
 float* tProbeCell::fn_00503f01()
 {
-	return m3c;
+	return &m3c.x;
+}
+
+// FUNCTION: STARFLEETOP 0x00503f05
+void tProbeCell::vfunction2()
+{
+	float t = (g_0092f61c - m08) * 1.3333334f;
+	if (t > 1.0f)
+	{
+		m04 = 0;
+	}
+	else
+	{
+		float step = g_0090bedc;
+		float rate = g_0092f618;
+		m3c = m3c + m48 * step * rate;
+		m48 = m48 * 0.95f;
+		m0c = m10 = m14 = 1.0f - t;
+	}
 }
 
 // HYPOTHESIS: a free-list allocator for 0x54-byte effect objects; the next link sits at +0x34.

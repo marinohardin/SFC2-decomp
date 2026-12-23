@@ -22,6 +22,9 @@ public:
 	virtual float vfunction74(float param_1, float param_2);
 	// slot 81 (0x00438c39, shared with the other systems that return 2).
 	virtual int vfunction82();
+	// HYPOTHESIS: a member of this class (it lies between its slots 38 and 73, and 0x0048b92a calls
+	// it on what slot 70 of the ship's systems returns); a yes/no question.
+	bool fn_00438f74();
 
 	// HYPOTHESIS: the types; the constructor clears two bytes and stores a float zero at +0x84.
 	bool field_80;

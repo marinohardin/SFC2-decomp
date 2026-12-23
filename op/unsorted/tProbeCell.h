@@ -4,6 +4,7 @@
 #ifndef tProbeCell_h
 #define tProbeCell_h 1
 
+#include "Tiger/tvectormath.h"
 #include "unsorted/tProbeHead.h"
 
 // 0x54 bytes. tFx_Probe keeps its cells in a list (field_80) linked through +0x34 and +0x38 and
@@ -12,7 +13,7 @@ class tProbeCell : public tProbeHeadBase
 {
 public:
 	tProbeCell(const float* a, const float* b);
-	virtual void vfunction2();
+	virtual void vfunction2();	// 0x00503f05: moves and shrinks the cell; clears m04 at the end
 	virtual float vfunction3();
 	virtual float vfunction4();
 	virtual float vfunction5();
@@ -33,8 +34,8 @@ public:
 	float m30;
 	tProbeCell* m34;	// the next cell
 	tProbeCell* m38;	// the previous cell
-	float m3c[3];
-	float m48[3];
+	tPoint3 m3c;	// the position
+	tPoint3 m48;	// what slot 1 adds to it, less by a twentieth each time
 };
 
 typedef char tProbeCell_size_is_0x54[sizeof(tProbeCell) == 0x54 ? 1 : -1];

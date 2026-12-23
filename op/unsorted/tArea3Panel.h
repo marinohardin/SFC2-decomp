@@ -4,6 +4,10 @@
 #ifndef tArea3Panel_h
 #define tArea3Panel_h 1
 
+class tObject_0042496f;
+class tVisGroup;
+class tVisObject;
+
 void fn_004d3340(const char *pszName);
 // HYPOTHESIS: base class of the fleet panel; its constructor is at 0x0048a734.
 class tArea3Panel
@@ -19,8 +23,13 @@ public:
 	// vtable 0x0079ffa0 slot 3 is _purecall; tFleetPanel (0x0048c418), t2DMapPanel (0x0048de82)
 	// and tEnergyPanel (0x0048b317) fill it.
 	virtual void vfunction4() = 0;
-	// Slot 4: 0x004bd431 (folded, empty) in the base and in every derived vtable.
+	// Slot 4: 0x004bd431 (folded, empty) in the base; tEngineeringPanel (0x0048b84e) and
+	// tDefensePanel (0x0048b118) override it.
 	virtual void vfunction5();
+	// HYPOTHESIS: a member of this class (it lies between its functions, and 0x0048b84e calls it
+	// on the panel): makes a ship's schematic under a parent and returns it. The two buffers
+	// hold its names; the second argument's meaning is not known.
+	tVisGroup *fn_0048a77a(tObject_0042496f *pShip, int param_2, char *pszName, char *pszForm, tVisObject *pParent);
 	// HYPOTHESIS: a string handed to 0x004d3331 by the fleet panel.
 	const char *m_psz04;
 };

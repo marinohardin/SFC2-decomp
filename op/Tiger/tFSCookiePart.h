@@ -16,6 +16,10 @@ template <class tVolumeType, class tDirType, class tPathType>
 class tFileSystemCookieManager
 {
 public:
+	// Out of line in the exe (STARFLEETOP 0x00435c66).
+	tFileSystemCookieManager();
+	// Virtual: the constructor stores the class's vftable (STARFLEETOP 0x0079934c).
+	virtual ~tFileSystemCookieManager();
 	tFSSession	*mResolve( tSession &session );
 	// Out of line in the exe (STARFLEETOP 0x006357d0), as twDir::mGetPathIterator calls it.
 	tPath	mMake( tPathType &path );
@@ -37,10 +41,9 @@ public:
 	void mRemove( tSession &cookie )		{ f_04--; fSessionCookies.mRemove( cookie ); }
 	void mRemove( tPathIterator &cookie )	{ f_04--; fPathIterCookies.mRemove( cookie ); }
 
-	// HYPOTHESIS: f_04 is the count tFileSession::tFileSession raises; f_00 is not recovered. The
-	// managers follow the offsets tFSSession::~tFSSession removes through; the member names are
+	// HYPOTHESIS: f_04 is the count tFileSession::tFileSession raises, after the vftable pointer.
+	// The managers follow the offsets tFSSession::~tFSSession removes through; the member names are
 	// not recovered.
-	int32u										f_00;
 	int32u										f_04;
 	tCookieManager<tVolume,tVolumeType>			fVolumeCookies;		// +0x08
 	tCookieManager<tDir,tDirType>				fDirCookies;		// +0xc10

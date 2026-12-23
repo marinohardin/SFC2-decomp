@@ -122,6 +122,8 @@ public:
 	bool fn_0043268d();	// HYPOTHESIS: returns a flag (tested in al)
 	void fn_00432f5a();
 	void fn_00431917();
+	void fn_004319c0();	// 0x00534fc1 calls it with gNetControl in ecx and no arguments
+	void fn_00433d8a();	// 0x00534fc1 calls it with gNetControl in ecx and no arguments
 	c_0043257a_node *fn_0043257a();
 	// HYPOTHESIS: returns a vector of 0xc-byte entries, each named by a C string ("COM%d").
 	std::vector< c_004329af_entry > *fn_004329af();
@@ -140,7 +142,17 @@ public:
 	// HYPOTHESIS: (name, value, then three strings); all passed by reference after the first.
 	void fn_004327a7( const char *name, const tString &a, const tString &b, const tString &c, const tString &d );
 	void fn_0043289d();
+	// HYPOTHESIS: like fn_00431e6e, and stores the player the event is about (0x0047ad51 streams it as a long).
+	int fn_00431e04( long *aPlayer );
 	int fn_00431e6e();	// HYPOTHESIS: returns the next connection event, 0 when none
+	// HYPOTHESIS: for a player who joined: rejects one whose address is in the list at field_8CF0,
+	// then sends it every other player's information. The symbol table calls this
+	// tNetMsg::~tNetMsg, from the message's vtable.
+	void fn_00433685( int aPlayer );
+	// HYPOTHESIS: sends a line of session chat: "/name text" goes to that player only, "/team text"
+	// or a team letter to one team, and anything else to every player (the sender's team only when
+	// the flag is set). The symbol table calls this tNetMsg::~tNetMsg, from the message's vtable.
+	void fn_004338f8( tString &aText, bool aTeamOnly, char aKind );
 	void fn_00433c46();
 	void fn_00433c7e( int a, int b );	// HYPOTHESIS: argument types unknown
 	// HYPOTHESIS: vtable slot 5, declared plain until slots 1..4 are known; keeps the larger value.

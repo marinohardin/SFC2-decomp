@@ -1,10 +1,4 @@
-#include "Source/network/NetMsgClass.h"
-
-// HYPOTHESIS: only the map override is declared; the message's fields are not known.
-struct tNetMsg_kCueRecording: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
-};
+#include "unsorted/tNetMsg_kCueRecording.h"
 
 extern char g_0083ee18[];
 

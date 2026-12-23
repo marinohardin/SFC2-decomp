@@ -35,11 +35,12 @@ class tWeaponButtonBase : public tVariableBtn
 public:
 	tWeaponButtonBase();
 	virtual ~tWeaponButtonBase();
+	// 0x004d546e: the override of tVarImageBtn's slot 47; tWeaponButton's (0x004d5cc7) calls it.
+	virtual void vfunction48( int arg );
 	// 0x004d57ba (ret 4): the override of tVariableBtn's slot 53.
 	virtual void vfunction54( int n );
-	// HYPOTHESIS: slot 55; its signature is not known. Declared to hold the positions of the
-	// slots after it.
-	virtual void vfunction56();
+	// 0x004d58aa (slot 55): tWeaponButton's 0x004d5d9a passes the last index of the stat's values.
+	virtual void vfunction56( int n );
 	virtual void vfunction57( int index, float value );
 	virtual void vfunction58( float value );
 	virtual void vfunction59( float value );
@@ -47,15 +48,19 @@ public:
 	// HYPOTHESIS: slot 60; 0x004d57ba calls it with no argument.
 	virtual void vfunction61();
 
-	char field_19c[0x1a4 - 0x19c];
+	float field_19c;	// HYPOTHESIS: a width; tWeaponButton's 0x004d59df scales it by a level
+	char field_1a0[0x1a4 - 0x1a0];
 	// HYPOTHESIS: the array's length; 0x004d5706 indexes it and 0x004d5887 writes +0x1b8.
 	float field_1a4[5];
 	float field_1b8;
 	float field_1bc;	// 0x004d572f's level
-	char field_1c0[0x1c4 - 0x1c0];
+	int field_1c0;	// the number of bars 0x004d59df draws
 	bool field_1c4;
-	char field_1c5[0x1d0 - 0x1c5];
-	int field_1d0;	// HYPOTHESIS: the type; 0x004d56e5 only tests it for 0
+	// The images 0x004d59df draws with 0x00675280: +0x1c8 for a bar, +0x1cc under the bars and
+	// +0x1d0 over them while +0x1c4 is set.
+	c_tScrollBar_FieldA8 *field_1c8;
+	c_tScrollBar_FieldA8 *field_1cc;
+	c_tScrollBar_FieldA8 *field_1d0;
 	char field_1d4[0x1fc - 0x1d4];
 };
 

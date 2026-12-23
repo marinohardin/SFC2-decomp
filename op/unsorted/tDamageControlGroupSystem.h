@@ -6,12 +6,18 @@
 #define tDamageControlGroupSystem_h 1
 
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tDamageControlSystem.h"
+#include "unsorted/tInternalRepairSystem.h"
 
 // The vftable overrides slots 38 and 81.
 class tDamageControlGroupSystem : public tIndividualShipSystem
 {
 public:
-	// body at 0x00438c59: stores the vftable and calls tIndividualShipSystem's destructor;
+	// HYPOTHESIS: the parameter types, as for the other ship systems; the body (0x00438b2a) stores
+	// the first at +0x2c and the second at +0x28. The third points at the ship's system entries
+	// (five ints each, the type at +0xc), the fourth is their count.
+	tDamageControlGroupSystem(int param_1, int param_2, int* param_3, int param_4);
+	// body at 0x00438c59:stores the vftable and calls tIndividualShipSystem's destructor;
 	// scalar deleting destructor 0x00438c3d.
 	virtual ~tDamageControlGroupSystem();
 	// slot 38 (0x00438cd0): passes its argument to slot 38 of field_58, when there is one.
@@ -22,12 +28,12 @@ public:
 	// table gives no class): grades the value of slot 10 from 0 to 10.
 	int fn_00438c64();
 
-	// HYPOTHESIS: the system the group updates (slot 38 of it takes the elapsed time); seen in
-	// slot 38 only.
-	tIndividualShipSystem* field_58;
+	// The systems the constructor makes for entry types 0x5e and 0x5f; slot 38 updates the first.
+	tDamageControlSystem* field_58;
+	tInternalRepairSystem* field_5c;
 };
 
-// HYPOTHESIS: 0x60 bytes: the base's 0x58, the pointer, and the class's 8-byte alignment.
+// 0x60 bytes: the base's 0x58 and the two pointers.
 typedef char tDamageControlGroupSystem_size_is_0x60[ sizeof( tDamageControlGroupSystem ) == 0x60 ? 1 : -1 ];
 
 #endif	// tDamageControlGroupSystem_h
