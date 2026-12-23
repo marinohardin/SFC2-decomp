@@ -5,6 +5,18 @@
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/tShadowBase.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tEngineeringOfficerSystem.h"
+#include "unsorted/tSecurityOfficerSystem.h"
+
+// HYPOTHESIS: the object at 0x008e1060 is the entity manager.
+extern tEntityMgr g_008e1060;
+
+bool fn_0046a9e2();
+char fn_0046a9f3();
+void fn_0048f0d6();
+void fn_0048f689( fn_004a7639_Object *aObject );
 
 // FUNCTION: STARFLEETOP 0x004d5084
 void tVariableBtn::vfunction8( const tRect *area )
@@ -78,6 +90,55 @@ void tVariableBtn::vfunction43( tPoint pt )
 	if ( field_180 )
 	{
 		vfunction53();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004d52b3
+void tVariableBtn::vfunction53()
+{
+	switch ( field_184 )
+	{
+	case 2:
+		{
+			tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+			if ( ship )
+			{
+				tSecurityOfficerSystem *security = ship->field_ad4->vfunction77();
+				if ( security && field_180->vfunction13() != 0x18 )
+				{
+					// HYPOTHESIS: the officer's list holds the systems themselves; its header
+					// types them as ints.
+					security->fn_0043ca04( (int)field_180 );
+				}
+			}
+		}
+		break;
+	case 1:
+		{
+			tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+			tEngineeringOfficerSystem *engineer = ship->field_ad4->vfunction76();
+			if ( engineer )
+			{
+				engineer->fn_0043b86a( field_180 );
+			}
+		}
+		break;
+	case 0:
+		if ( field_188 )
+		{
+			// HYPOTHESIS: the byte at +0x136 of the weapon says whether it is selected.
+			if ( fn_0046a9e2() || fn_0046a9f3() )
+			{
+				field_188->pad_136[0] = !field_188->pad_136[0];
+				fn_0048f0d6();
+				break;
+			}
+			tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+			ship->field_ad4->vfunction17( false );
+			field_188->pad_136[0] = 1;
+		}
+		fn_0048f689( (fn_004a7639_Object *)field_180 );
+		break;
 	}
 }
 

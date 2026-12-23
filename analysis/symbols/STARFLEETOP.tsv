@@ -2162,7 +2162,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043b7d1	function	fn_0043b7d1					none
 0x0043b7e8	function	fn_0043b7e8					none
 0x0043b7fe	function	tNetMsg_kEnableShipModeChange::~tNetMsg_kEnableShipModeChange	tNetMsg_kEnableShipModeChange				rtti
-0x0043b86a	function	fn_0043b86a					none
+0x0043b86a	function	fn_0043b86a		?fn_0043b86a@tEngineeringOfficerSystem@@QAEXPAVtIndividualShipSystem@@@Z	add		none
 0x0043b8c3	function	fn_0043b8c3					none
 0x0043b959	function	tHelmOfficerSystem::tHelmOfficerSystem	tHelmOfficerSystem				rtti
 0x0043bad6	function	fn_0043bad6	tHelmOfficerSystem	?vfunction100@tHelmOfficerSystem@@UAEXJ@Z	claim		none
@@ -6329,7 +6329,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d519f	function	fn_004d519f	tVariableBtn				vtable
 0x004d5254	function	fn_004d5254	tVariableBtn	?vfunction51@tVariableBtn@@UAEXPAVtIndividualShipSystem@@@Z	claim		none
 0x004d5282	function	fn_004d5282	tVariableBtn	?vfunction43@tVariableBtn@@UAEXUtPoint@@@Z	claim		none
-0x004d52b3	function	fn_004d52b3	tVariableBtn				vtable
+0x004d52b3	function	fn_004d52b3	tVariableBtn	?vfunction53@tVariableBtn@@UAEXXZ	claim		vtable
 0x004d53b7	function	fn_004d53b7	tVariableBtn	?vfunction54@tVariableBtn@@UAEXH@Z	claim		none
 0x004d540d	function	fn_004d540d	tVariableBtn	?vfunction55@tVariableBtn@@UAEXH@Z	claim		none
 0x004d542f	function	tWeaponButtonBase::tWeaponButtonBase	tWeaponButtonBase	??0tWeaponButtonBase@@QAE@XZ	add		rtti

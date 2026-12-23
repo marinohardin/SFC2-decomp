@@ -12,6 +12,7 @@
 #include "unsorted/tValueBase.h"
 
 class tCloakSystem;
+class tEngineeringOfficerSystem;
 class tSensorGroupSystem;
 class tSecurityOfficerSystem;
 
@@ -185,7 +186,8 @@ public:
 	virtual void vfunction15();
 	// HYPOTHESIS: a test; 0x00416a0e acts on its result.
 	virtual bool vfunction16();
-	virtual void vfunction17();
+	// tShipSystems's vfunction18 (+0x44) takes the flag; 0x004d52b3 passes 0.
+	virtual void vfunction17(bool param_1);
 	// HYPOTHESIS: takes two values; 0x004168cc forwards its two arguments.
 	virtual void vfunction18(int param_1, int param_2);
 	virtual void vfunction19();
@@ -228,7 +230,9 @@ public:
 	// HYPOTHESIS: returns the ship's tractor system or 0; tEntityShip::vfunction38 (0x00417b57)
 	// calls 0x004546f0, in tTractorSystem's range, on it.
 	virtual tTractorSystem *vfunction75();
-	virtual void vfunction76();
+	// HYPOTHESIS: the ship's engineering officer system or 0; tVariableBtn::vfunction53
+	// (0x004d52b3) calls 0x0043b86a on the result (+0x130).
+	virtual tEngineeringOfficerSystem *vfunction76();
 	// HYPOTHESIS: the ship's security officer system or 0; tHitNRunBtn::vfunction43 (0x004d6adb)
 	// calls 0x0043ca2b, in tSecurityOfficerSystem's range, on the result (+0x134).
 	virtual tSecurityOfficerSystem *vfunction77();
