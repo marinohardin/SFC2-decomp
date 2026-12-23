@@ -223,3 +223,11 @@ void tMatrix::mTransform(tPoint3 &p) const
 		y,
 		fM[2][0] * p.x + fM[2][1] * p.y + fM[2][2] * p.z + fM[2][3]);
 }
+
+// FUNCTION: STARFLEETOP 0x0069c9d0
+void tMatrix::mTransform(tPoint3 &out, const tPoint3 &in) const
+{
+	out.x = fM[0][0] * in.x + fM[0][1] * in.y + fM[0][2] * in.z + fM[0][3];
+	out.y = fM[1][0] * in.x + fM[1][1] * in.y + fM[1][2] * in.z + fM[1][3];
+	out.z = fM[2][0] * in.x + fM[2][1] * in.y + fM[2][2] * in.z + fM[2][3];
+}
