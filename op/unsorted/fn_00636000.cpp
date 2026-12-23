@@ -15,3 +15,26 @@ iTruth twPath::operator==( const twPath &other )
 // MATCH-ONLY: stands in for a use of the list's assignment (STARFLEETOP 0x00636b60, defined in
 // unsorted/tQueue.h) by a function of this unit that is not written yet.
 template class tQueueList<tDir>;
+
+// MATCH-ONLY: written out, though the original's is likely the compiler's, as nothing in this unit
+// emits it yet.
+// FUNCTION: STARFLEETOP 0x00636b80
+tgVolume &tgVolume::operator=( const tgVolume &other )
+{
+	f_04 = other.f_04;
+	f_2c = other.f_2c;
+	f_34 = other.f_34;
+	return *this;
+}
+
+// MATCH-ONLY: written out, though the original's is likely the compiler's, as nothing in this unit
+// emits it yet.
+// FUNCTION: STARFLEETOP 0x00636c00
+tgPath &tgPath::operator=( const tgPath &other )
+{
+	f_04 = other.f_04;
+	f_14 = other.f_14;
+	f_40 = other.f_40;
+	f_44 = other.f_44;
+	return *this;
+}

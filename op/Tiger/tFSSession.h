@@ -186,9 +186,10 @@ class tgVolume
 {
 public:
 	// The constructors (STARFLEETOP 0x00622500 and 0x00634dd0) and the assignment (0x00636b80) are
-	// named by the exe's symbols; the assignment is the compiler's, member by member.
+	// named by the exe's symbols; the assignment goes member by member.
 	tgVolume();
 	tgVolume( const tString &name );
+	tgVolume	&operator=( const tgVolume &other );
 
 	virtual tString	&mGetName( void );
 	virtual tString	mGetSortName( void ) = 0;
@@ -356,10 +357,19 @@ public:
 	// the vtable's first slot on the resolved path.
 	virtual tString	&mGetName( void );
 	tPath	mCookie( tPath &cookie );
+	// Named by the exe's symbol, STARFLEETOP 0x00636c00.
+	tgPath	&operator=( const tgPath &other );
 
-	// HYPOTHESIS: the directory the path lies in at +0x04, the name at +0x14.
+	// HYPOTHESIS: the directory the path lies in at +0x04, the name at +0x14, the session at +0x3c
+	// and the path's own cookie at +0x44, as in tgDir: the assignment copies them, and of the
+	// session's eight bytes only the cookie word.
 	tDir	f_04;
 	tString	f_14;
+	// HYPOTHESIS: the session's vtable pointer and cookie word, kept as two words because
+	// tgfsys.cpp stores the word at +0x40 by itself.
+	int32u	f_3c;
+	int32u	f_40;
+	tPath	f_44;
 };
 
 // HYPOTHESIS: 0xac bytes, as tPath::mValid reads the path map pair's count at +0xc0.
@@ -424,12 +434,8 @@ protected:
 
 public:
 
-	// HYPOTHESIS: the directory's word copied into +0x40; the cookie at +0x44 and the strings at
-	// +0x54 and +0x7c, the file handle at +0xa4 and its count at +0xa8 are read by the inline
-	// destructor only.
-	int32u	f_3c;
-	int32u	f_40;
-	tPath	f_44;
+	// HYPOTHESIS: the strings at +0x54 and +0x7c, the file handle at +0xa4 and its count at +0xa8
+	// are read by the inline destructor only.
 	tString	f_54;
 	tString	f_7c;
 	void	*f_a4;
