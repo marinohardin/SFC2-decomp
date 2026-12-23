@@ -32,3 +32,21 @@ tDDSurface::tDDSurface()
     field_6c = 0;
     field_70 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006a6e70
+// FUNCTION: STARFLEETOP 0x006a6eb0
+tDDSurface::~tDDSurface()
+{
+    if ( field_5c && field_58 )
+    {
+        if ( field_60 )
+        {
+            while ( field_60 > 0 )
+                mUnlock();
+        }
+        field_58->Release();
+        field_58 = 0;
+    }
+    if ( field_70 )
+        delete [] field_70;
+}
