@@ -22,7 +22,7 @@ public:
     // 0x004dc297: (owner, a four-integer value), as tPlasmaLauncher's.
     tESG2(int param_1, fn_004e1e99_arg* param_2);
     virtual ~tESG2();
-    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);	// 0x004dc47e
+    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);	// 0x004dc47e
     virtual void vfunction39(float param_1);	// 0x004dcf2c
     virtual void vfunction63();	// 0x004dc479
     virtual float vfunction70();	// 0x004dc759

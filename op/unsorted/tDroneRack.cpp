@@ -44,7 +44,7 @@ float tDroneRack::vfunction111()
 }
 
 // FUNCTION: STARFLEETOP 0x004dae0e
-unsigned tDroneRack::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tDroneRack::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
 	static fn_0040ce21_type marker("tDroneRack::mStreamOutSystemSpecificData");
 

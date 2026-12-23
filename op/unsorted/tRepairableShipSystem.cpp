@@ -134,7 +134,7 @@ int tRepairableShipSystem::vfunction85()
 // FUNCTION: STARFLEETOP 0x0043d8b4
 // HYPOTHESIS: the first argument is the stream, passed to this class as an int; the field
 // names are the strings the original passes.
-unsigned tRepairableShipSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned param_2, unsigned param_3)
+unsigned tRepairableShipSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int param_2, unsigned int param_3)
 {
     if ((param_2 & 0x08) > 0)
     {

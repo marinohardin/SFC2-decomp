@@ -13,7 +13,7 @@ class tPlasmaDRackTube : public tBaseWeapon
 public:
 	// 0x004e9aff: (owner, a four-integer value), as tAntiDroneRack's.
 	tPlasmaDRackTube(int param_1, fn_004e1e99_arg* param_2);
-	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 	virtual float vfunction79();
 	virtual void vfunction100();
 	virtual void vfunction102();

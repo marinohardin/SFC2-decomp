@@ -31,7 +31,7 @@ tBridgeSystem::tBridgeSystem(int param_1, int param_2, int* param_3, int param_4
 }
 
 // FUNCTION: STARFLEETOP 0x00436b97
-unsigned tBridgeSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned param_2, unsigned param_3)
+unsigned tBridgeSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int param_2, unsigned int param_3)
 {
     if ((param_2 & 0x08) > 0)
     {

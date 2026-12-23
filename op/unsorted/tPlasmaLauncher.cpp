@@ -32,7 +32,7 @@ int tPlasmaLauncher::fn_004e770a()
 }
 
 // FUNCTION: STARFLEETOP 0x004e775b
-unsigned tPlasmaLauncher::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tPlasmaLauncher::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
     tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
     if ((aFlags & 8) > 0 || ((aFlags & 0x20) <= 0 && (aFlags & 0x80) > 0))

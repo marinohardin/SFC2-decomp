@@ -10,7 +10,7 @@ class tCloakSystem : public tRepairableShipSystem
 {
 public:
     tCloakSystem(int param_1, int param_2, int param_3, int param_4);
-    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
     virtual void vfunction39(float param_1);
     virtual void vfunction40(float param_1);
     // vftable slot 61; vfunction63 is slot 62 (vfunction39 dispatches to it through the

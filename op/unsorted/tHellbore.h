@@ -21,7 +21,7 @@ public:
 	tHellbore(int param_1, fn_004e1e99_arg* param_2);
 
 	// 0x004e0a0a, vftable offset 0x58.
-	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 
 	// 0x004e0e24, vftable offset 0x100.
 	virtual void vfunction65(char param_1);

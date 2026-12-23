@@ -46,7 +46,7 @@ public:
     virtual void vfunction65(char param_1);
     virtual int vfunction133();
     virtual bool vfunction134();
-    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 
     // Offsets 0x04 to 0x46f are tBaseWeapon's members.
     float field_470[4];

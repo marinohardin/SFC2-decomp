@@ -155,7 +155,7 @@ void __cdecl fn_0040eb35(float* value, int param_1, int param_3, const char* nam
 // HYPOTHESIS: saves or loads the shield's fields after the base class's; the two identical
 // save branches are merged by the compiler. fSwitchingReinforcedTime is written twice in the
 // original.
-unsigned tShieldSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned param_2, unsigned param_3)
+unsigned tShieldSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int param_2, unsigned int param_3)
 {
     tRepairableShipSystem::mStreamOutSystemSpecificData(s, param_2, param_3);
     if ((param_2 & 0x08) > 0)
@@ -193,7 +193,7 @@ void __cdecl fn_0040e9df(int* value, int param_1, int param_3, const char* name)
 // FUNCTION: STARFLEETOP 0x0043fbb5
 // HYPOTHESIS: saves or loads the group's fields; unlike tShieldSystem it does not call a base
 // class's slot 22 first.
-unsigned tShieldGroup::mStreamOutSystemSpecificData(tSFCStream &s, unsigned param_2, unsigned param_3)
+unsigned tShieldGroup::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int param_2, unsigned int param_3)
 {
     if ((param_2 & 0x08) > 0)
     {

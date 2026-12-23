@@ -24,7 +24,7 @@ tHeavyDisruptorTube::tHeavyDisruptorTube(int param_1, fn_004e1e99_arg* param_2)
 }
 
 // FUNCTION: STARFLEETOP 0x004df715
-unsigned tHeavyDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tHeavyDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
 	static fn_0040ce21_type marker("tHeavyDisruptorTube::mStreamOutSystemSpecificData");
 

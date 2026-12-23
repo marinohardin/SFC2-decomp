@@ -42,7 +42,7 @@ tPlasmaDRackTube::tPlasmaDRackTube(int param_1, fn_004e1e99_arg* param_2)
 
 // MATCH-ONLY: the casts; most of the fields it streams lie in the class's padding members.
 // FUNCTION: STARFLEETOP 0x004e9c07
-unsigned tPlasmaDRackTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tPlasmaDRackTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
 	static fn_0040ce21_type marker("tPlasmaDRackTube::mStreamOutSystemSpecificData");
 

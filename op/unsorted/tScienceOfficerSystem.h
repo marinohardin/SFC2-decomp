@@ -14,7 +14,7 @@ public:
     // body at 0x0043a890 (unsorted/fn_0043A874.cpp)
     virtual ~tScienceOfficerSystem();
 	// slot 22 (0x0043c8c3)
-    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 	// slot 38 (0x0043c802)
     virtual void vfunction39(float param_1);
 	// slot 71 (0x0043c783)

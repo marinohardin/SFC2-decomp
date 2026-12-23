@@ -19,7 +19,7 @@ public:
 	// Slots 65 and 124, which the constructor calls with 0.
 	virtual void vfunction65(char param_1);
 	virtual void vfunction124(int param_1);
-	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 	virtual float vfunction114(unsigned char param_1, int param_2, int param_3);
 	virtual float vfunction118(unsigned char param_1);
 	virtual int vfunction133();

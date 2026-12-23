@@ -138,7 +138,7 @@ void fn_0040eafc(unsigned char *value, tSFCStream &s, unsigned char mode, char *
 void fn_0040eb35(float *value, tSFCStream &s, unsigned char mode, char *name);
 
 // FUNCTION: STARFLEETOP 0x004dc47e
-unsigned tESG2::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tESG2::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
 	static fn_0040ce21_type marker("tESG2::mStreamOutSystemSpecificData");
 

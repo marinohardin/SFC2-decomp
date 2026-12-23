@@ -18,7 +18,7 @@ class tESGLance : public tBaseWeapon
 public:
 	// 0x004ddddd: (owner, a four-integer value), as tPlasmaLauncher's.
 	tESGLance(int param_1, fn_004e1e99_arg* param_2);
-	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);	// 0x004ddea1
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);	// 0x004ddea1
 	virtual void vfunction65(char param_1);	// 0x004ddf45
 	virtual float vfunction114(unsigned char param_1, int param_2, int param_3);	// 0x004de02c
 	virtual float vfunction118(unsigned char param_1);	// 0x004de023

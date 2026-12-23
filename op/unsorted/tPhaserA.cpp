@@ -23,7 +23,7 @@ void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
 void fn_0050bfaa(void);
 
 // FUNCTION: STARFLEETOP 0x004e4616
-unsigned tPhaserA::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tPhaserA::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
     static fn_0040ce21_type marker("tPhaserA::mStreamOutSystemSpecificData");
     return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);

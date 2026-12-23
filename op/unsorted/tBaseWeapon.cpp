@@ -301,7 +301,7 @@ int tBaseWeapon::vfunction107()
 }
 
 // FUNCTION: STARFLEETOP 0x004d76b3
-unsigned tBaseWeapon::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tBaseWeapon::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
     static fn_0040ce21_type marker("tBaseWeapon::mStreamOutSystemSpecificData");
     // HYPOTHESIS: tBaseWeapon derives from tRepairableShipSystem; its declaration here has no base yet.
@@ -1028,12 +1028,7 @@ struct fn_004d87e3_target
 
 #include "unsorted/tObject_008f5170.h"
 
-// The class unsorted/fn_00425000.cpp defines; the object at 0x008f5170 is one. Only the method
-// called here is declared.
-struct fn_004255b5_class
-{
-    char fn_00425a18(tEntity* a, tEntity* b, char c);
-};
+#include "unsorted/fn_004255b5_class.h"
 
 // MATCH-ONLY: the two comparisons of 0x004d87e3 are inline functions; written in place, the teams
 // are loaded in the other order.

@@ -30,7 +30,7 @@ public:
     int fn_0043e351();
     void fn_0043e359(char param_1);
     // vftable slot 22; saves or loads the sensor fields.
-    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
     void vfunction51();
     char fn_0043eb5f(int aID);
     void fn_0043e642(int param_1);

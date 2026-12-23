@@ -27,7 +27,7 @@ tPhaserB::tPhaserB(int param_1, fn_004e1e99_arg* param_2)
 }
 
 // FUNCTION: STARFLEETOP 0x004e4cd2
-unsigned tPhaserB::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tPhaserB::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
     static fn_0040ce21_type marker("tPhaserB::mStreamOutSystemSpecificData");
 

@@ -24,7 +24,7 @@ extern unsigned char g_008575c4[];
 #include "unsorted/fn_0040ce21_type.h"
 
 // FUNCTION: STARFLEETOP 0x004eb3e3
-unsigned tTRBeam::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tTRBeam::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
 	static fn_0040ce21_type marker("tTRBeam::mStreamOutSystemSpecificData");
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);

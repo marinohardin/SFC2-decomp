@@ -90,7 +90,7 @@ tPhaserXBank::tPhaserXBank(int param_1, fn_004e1e99_arg* param_2)
 }
 
 // FUNCTION: STARFLEETOP 0x004e5403
-unsigned tPhaserXBank::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tPhaserXBank::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
     static fn_0040ce21_type marker("tPhaserXBank::mStreamOutSystemSpecificData");
     unsigned result;

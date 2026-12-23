@@ -2,7 +2,7 @@
 #include "unsorted/fn_0040ce21_type.h"
 
 // FUNCTION: STARFLEETOP 0x004d9ad9
-unsigned tDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
 	static fn_0040ce21_type marker("tDisruptorTube::mStreamOutSystemSpecificData");
 

@@ -13,7 +13,7 @@ class tFusionCannon : public tBaseWeapon
 public:
 	// 0x004de348: (owner, a four-integer value), as tPlasmaLauncher's.
 	tFusionCannon(int param_1, fn_004e1e99_arg* param_2);
-	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 	virtual void vfunction65(char param_1);
 	virtual float vfunction74(float param_1, float param_2);
 	// HYPOTHESIS: 0x004ded9e is the body the vftable holds in slot 74 and 0x004de9a3, claimed as

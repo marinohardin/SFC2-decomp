@@ -17,7 +17,7 @@ public:
 	// at +4 and +8 of the third.
 	tBridgeSystem(int param_1, int param_2, int* param_3, int param_4);
 	// slot 22 (0x00436b97): streams field_80 after slot 23 when the flags ask for it.
-	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 	// slot 81 (0x00438c39, shared with the other systems that return 2).
 	virtual int vfunction82();
 

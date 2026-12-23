@@ -2,7 +2,7 @@
 #include "unsorted/fn_0040ce21_type.h"
 
 // FUNCTION: STARFLEETOP 0x004ea5d7
-unsigned tPPD::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tPPD::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
 	static fn_0040ce21_type marker("tPPD::mStreamOutSystemSpecificData");
 

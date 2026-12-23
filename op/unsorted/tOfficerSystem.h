@@ -17,7 +17,7 @@ public:
     virtual ~tOfficerSystem();
     // vftable slot 22 (body at 0x0043a536): tRepairableShipSystem's, then field_80 under
     // the name "fOfficerRank".
-    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
     // vftable slot 99 (body at 0x0044e547); stores its argument into field_80.
     virtual void vfunction100(long param_1);
     // vftable slot 100 (body at 0x0043a499); returns field_80.

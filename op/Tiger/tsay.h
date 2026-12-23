@@ -22,27 +22,7 @@ public:
 	virtual	~tDebugPart()	{	};
 
 	// GenAbstractBinding( tDebugPart ) written out: Test_tDebugPart has its own address in the exe.
-	// FUNCTION: STARFLEETOP 0x004e824a
-	static tDebugPart *Search_tDebugPart( void )
-	{
-		static	tDebugPart	*partCachePtr = (tDebugPart*) NULL;
-		if (partCachePtr)	return	partCachePtr;
-		else
-		{
-			for( int idx = 0; idx<tPart::fStaticPartActivateCount; idx++)
-			{
-				tDebugPart	*bindResult = dynamic_cast< tDebugPart *>(tPart::fStaticPartActivateList[idx] );
-				if (bindResult)
-				{
-					tPart::mAddToPartCachePtrList( (tPart**)&partCachePtr );
-					partCachePtr = bindResult;
-					return bindResult;
-				}
-			}
-			throw	tPartBindingException();
-			return (kFalse);
-		}
-	};
+	static tDebugPart *Search_tDebugPart( void );
 	static iTruth Test_tDebugPart( void );
 
 	enum
@@ -81,6 +61,28 @@ public:
 		return( fTheDebugPart );
 	}
 };
+
+// FUNCTION: STARFLEETOP 0x004e824a
+inline tDebugPart *tDebugPart::Search_tDebugPart( void )
+{
+	static	tDebugPart	*partCachePtr = (tDebugPart*) NULL;
+	if (partCachePtr)	return	partCachePtr;
+	else
+	{
+		for( int idx = 0; idx<tPart::fStaticPartActivateCount; idx++)
+		{
+			tDebugPart	*bindResult = dynamic_cast< tDebugPart *>(tPart::fStaticPartActivateList[idx] );
+			if (bindResult)
+			{
+				tPart::mAddToPartCachePtrList( (tPart**)&partCachePtr );
+				partCachePtr = bindResult;
+				return bindResult;
+			}
+		}
+		throw	tPartBindingException();
+		return (kFalse);
+	}
+}
 
 #define	aDebugPart	(BindPart(tDebugPart))
 

@@ -285,7 +285,7 @@ public:
     virtual void vfunction22(int param_1, unsigned int param_2, unsigned int param_3);
     // HYPOTHESIS: slots 22 and 23 take a stream, a flag word and a context and return the
     // flag word; the flags select saving (0x08, or 0x80 without 0x20) or loading (0x40).
-    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
     virtual unsigned int vfunction24(int param_1, unsigned int param_2, int param_3);
     // HYPOTHESIS: slot 24; says whether the type index at +0xc is in the range 0..0x1e.
     virtual bool vfunction25();
@@ -444,7 +444,7 @@ public:
     // vftable slot 10 override (body at 0x0043d710): tail-calls slot 85.
     virtual int vfunction10();
     // vftable slot 22; saves or loads the repair fields (body at 0x0043d8b4).
-    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
     // vftable slot 38 (body at 0x0043d696): counts field_68 down by the elapsed time and keeps
     // bit 0x10 of field_5c in step with it. Its overrides in tCloakSystem, tShuttleBaySystem,
     // tPhaserBank and tSpecialSensorSystem (0x0043dabd) call it directly.

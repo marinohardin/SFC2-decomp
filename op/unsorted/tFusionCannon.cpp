@@ -5,7 +5,7 @@
 #include "unsorted/tAICaptain.h"
 
 // FUNCTION: STARFLEETOP 0x004de303
-unsigned tFusionCannon::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tFusionCannon::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
 	static fn_0040ce21_type marker("tFusionCannon::mStreamOutSystemSpecificData");
 

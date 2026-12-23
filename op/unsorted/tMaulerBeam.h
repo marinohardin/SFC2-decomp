@@ -22,7 +22,7 @@ public:
 
 	virtual void vfunction65(char);
 
-	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 
 	virtual float vfunction143(char, unsigned char);
 

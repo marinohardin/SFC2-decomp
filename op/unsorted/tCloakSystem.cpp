@@ -410,7 +410,7 @@ void __cdecl fn_0040ec4c(double* value, int param_1, int param_3, const char* na
 // HYPOTHESIS: saves or loads the cloak's fields after the slot 23 handler; the two identical
 // save branches are merged by the compiler. The field names are the strings the original
 // passes (field_98's is at 0x0083fe2c).
-unsigned tCloakSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned param_2, unsigned param_3)
+unsigned tCloakSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int param_2, unsigned int param_3)
 {
     if ((param_2 & 0x08) > 0)
     {

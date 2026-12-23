@@ -48,7 +48,7 @@ tESGLance::tESGLance(int param_1, fn_004e1e99_arg* param_2)
 }
 
 // FUNCTION: STARFLEETOP 0x004ddea1
-unsigned tESGLance::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tESGLance::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
 	static fn_0040ce21_type marker("tESGLance::mStreamOutSystemSpecificData");
 

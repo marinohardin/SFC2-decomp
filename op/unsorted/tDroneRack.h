@@ -32,7 +32,7 @@ public:
 	// HYPOTHESIS: a count read against the clock at 0x0083bb28; the name is not known.
 	int fn_004db1d8();
 
-	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 	virtual void vfunction65(char param_1);
 	virtual float vfunction74(float param_1, float param_2);
 	virtual float vfunction79();

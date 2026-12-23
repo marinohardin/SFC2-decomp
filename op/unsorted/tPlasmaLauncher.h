@@ -19,7 +19,7 @@ public:
     // copied to fWeaponType (the kind, 0 to 7), field_100, field_104 and field_108.
     tPlasmaLauncher(int param_1, fn_004e1e99_arg* param_2);
 
-    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
     virtual void vfunction39(float param_1);
     virtual void vfunction65(char param_1);
     virtual float vfunction74(float param_1, float param_2);

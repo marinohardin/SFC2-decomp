@@ -289,7 +289,7 @@ void __cdecl fn_0040d11a(tMinMaxFloat* value, int param_1, int param_3, const ch
 void __cdecl fn_0040d372(tMinMaxFloat* value, int param_1, int param_3, const char* name);
 
 // FUNCTION: STARFLEETOP 0x0043e3d6
-unsigned tSensorGroupSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned param_2, unsigned param_3)
+unsigned tSensorGroupSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int param_2, unsigned int param_3)
 {
     if ((param_2 & 0x08) > 0)
     {

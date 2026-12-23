@@ -54,7 +54,7 @@ tAntiDroneRack::tAntiDroneRack(int param_1, fn_004e1e99_arg* param_2)
 }
 
 // FUNCTION: STARFLEETOP 0x004d8dab
-unsigned tAntiDroneRack::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tAntiDroneRack::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
 	static fn_0040ce21_type marker("tAntiDroneRack::mStreamOutSystemSpecificData");
 

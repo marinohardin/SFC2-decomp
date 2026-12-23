@@ -20,7 +20,7 @@ public:
 	// 0x004e65ea: (owner, a four-integer value), as tPlasmaLauncher's.
 	tPhotonTube(int param_1, fn_004e1e99_arg* param_2);
 
-	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 	virtual void vfunction65(char param_1);
 	virtual float vfunction114(unsigned char param_1, int param_2, int param_3);
 	virtual float vfunction116(unsigned char param_1);

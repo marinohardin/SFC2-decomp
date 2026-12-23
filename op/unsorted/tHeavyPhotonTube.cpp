@@ -18,7 +18,7 @@ extern const float g_008567dc;
 extern const float g_008567e0;
 
 // FUNCTION: STARFLEETOP 0x004dff7f
-unsigned tHeavyPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tHeavyPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
 	static fn_0040ce21_type marker("tHeavyPhotonTube::mStreamOutSystemSpecificData");
 

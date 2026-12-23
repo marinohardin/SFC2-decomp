@@ -48,7 +48,7 @@ class tBaseWeapon : public tRepairableShipSystem
 public:
     tBaseWeapon(int param_1);
     virtual ~tBaseWeapon();
-    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
     virtual void vfunction51();
     virtual void vfunction52();
     virtual void vfunction53(int param_1);
