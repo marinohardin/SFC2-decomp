@@ -62,3 +62,40 @@ bool tShuttleBaySystem::fn_004503ae()
     }
     return false;
 }
+
+// HYPOTHESIS: fn_004503ae for the shuttles field_104 counts: the same create message with a zero
+// field_10 and field_0e set, and no warning text.
+// MATCH-ONLY: the cast to tObject_00525081; tEntityMgr has no declaration of 0x00525081.
+// FUNCTION: STARFLEETOP 0x0045052a
+bool tShuttleBaySystem::fn_0045052a()
+{
+    tEntityShip* ship = (tEntityShip*)field_2c->vfunction108();
+    if (ship && field_104 && fn_0045022a() && fn_00450346() && ship->vfunction32() != true)
+    {
+        tSensorGroupSystem* sensors = (tSensorGroupSystem*)((tShipSystems*)field_2c)->vfunction85();
+        if (sensors && !sensors->field_18c)
+        {
+            tID id = ship->fID;
+            if (((tObject_00525081*)&g_008e1060)->fn_00525081() == id)
+                g_0096908c->vfunction5("NoLockOn", 0, (long)g_0079de88, 0.25f);
+            return false;
+        }
+
+        // The original does not use the result.
+        ship->vfunction12();
+        tNetMsg_kCreateSeeker msg;
+        msg.field_04 = vfunction38();
+        msg.field_0d = 0xff;
+        msg.field_0c = 0x32;
+        msg.field_0e = 1;
+        msg.field_10 = 0;
+        msg.field_12 = 0;
+        msg.field_08 = g_008e1060.mGetNextPlayerID();
+        gNetControl.mQueueMsg(&msg, 0xb, vfunction37(), 0.0);
+        field_104--;
+        tMinMaxFloat* value = &field_3b8;
+        value->vfunction3(0.0f);
+        return true;
+    }
+    return false;
+}
