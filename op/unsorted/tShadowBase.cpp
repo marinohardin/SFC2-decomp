@@ -609,8 +609,10 @@ void tShadowBase::fn_004a836b( tEntity *aEntity )
 			tPoint3 direction;
 			direction = target - position;
 			direction.mNormalize();
-			tAngle bearing = ( facing - ( ArcTangent( direction.x, direction.y ) & 0x1fff ) ) & 0x1fff;
-			sector = m44[ ( ( 30 - (int)( bearing * -0.0439453125 ) ) / 60 ) % 6 ];
+			facing -= ArcTangent( direction.x, direction.y ) & kAngleMask;
+			facing &= kAngleMask;
+			double degrees = facing * ( -360.0 / kAngle360 );
+			sector = m44[ ( ( 30 - (int)degrees ) / 60 ) % 6 ];
 		}
 		if ( sector != m40 )
 		{
