@@ -1,6 +1,99 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00433863.cpp
 // Functions: 0x00433863 to 0x004338f8, 4 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <string.h>
+#include "unsorted/tNetControl.h"
+#include "unsorted/c_0043127f_node.h"
+#include "unsorted/tNetMsg_kSessionChat.h"
+#include "unsorted/tObject_0092deb4.h"
+
+extern int g_008f5b84;	// HYPOTHESIS: the local player's id
+
+// HYPOTHESIS: 0x30 is the command kSessionChat; field_74 is the player's team and field_4 the name.
+// FUNCTION: STARFLEETOP 0x004338f8
+void tNetControl::fn_004338f8( tString &aText, bool aTeamOnly, char aKind )
+{
+	if( !field_8CB8 )
+	{
+		fn_00431551();
+		if( !field_8CB8 )
+			return;
+	}
+
+	c_0043127f_node *self = fn_004314f5( g_008f5b84 );
+	if( !self )
+		return;
+
+	int team = self->field_74;
+
+	tNetMsg_kSessionChat msg;
+	msg.fField4 = g_008f5b84;
+	msg.fField8 = aKind;
+	msg.fField34 = gObject_0092deb4->vfunction67();
+
+	tString name;
+	if( aText[0] == '/' )
+	{
+		int space = aText.find( ' ' );
+		name = aText.substr( 1, space - 1 );
+		tString text = aText.substr( space + 1 );
+		if( text.mStrLen() < 1 )
+			return;
+		msg.fFieldC = text;
+
+		int length = name.mStrLen();
+		char *str = name.mCharStr();
+		if( length )
+		{
+			if( stricmp( str, "team" ) == 0 )
+			{
+				aTeamOnly = true;
+				name = "";
+			}
+			else if( length == 1 )
+			{
+				if( *str >= 'A' && *str <= 'F' )
+				{
+					team = *str - 'A';
+					aTeamOnly = true;
+					name = "";
+				}
+				else if( *str >= 'a' && *str <= 'f' )
+				{
+					team = *str - 'a';
+					aTeamOnly = true;
+					name = "";
+				}
+			}
+			else
+				mQueueMsg( &msg, 0x30, g_008f5b84, -1, -1.0 );
+		}
+	}
+	else
+		msg.fFieldC = aText;
+
+	c_0043127f_node *node = (c_0043127f_node *)field_8CB8;
+	while( node )
+	{
+		if( name.mStrLen() == 0 )
+		{
+			if( node->field_94 && ( !aTeamOnly || node->field_74 == team ) )
+			{
+				int player = node->field_68;
+				mQueueMsg( &msg, 0x30, player, -1, -1.0 );
+			}
+		}
+		else if( stricmp( name.mCharStr(), node->field_4 ) == 0 )
+		{
+			if( node->field_68 != g_008f5b84 )
+			{
+				int player = node->field_68;
+				mQueueMsg( &msg, 0x30, player, -1, -1.0 );
+				return;
+			}
+		}
+		node = node->next;
+	}
+}

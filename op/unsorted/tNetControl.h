@@ -145,6 +145,10 @@ public:
 	// then sends it every other player's information. The symbol table calls this
 	// tNetMsg::~tNetMsg, from the message's vtable.
 	void fn_00433685( int aPlayer );
+	// HYPOTHESIS: sends a line of session chat: "/name text" goes to that player only, "/team text"
+	// or a team letter to one team, and anything else to every player (the sender's team only when
+	// the flag is set). The symbol table calls this tNetMsg::~tNetMsg, from the message's vtable.
+	void fn_004338f8( tString &aText, bool aTeamOnly, char aKind );
 	void fn_00433c46();
 	void fn_00433c7e( int a, int b );	// HYPOTHESIS: argument types unknown
 	// HYPOTHESIS: vtable slot 5, declared plain until slots 1..4 are known; keeps the larger value.
