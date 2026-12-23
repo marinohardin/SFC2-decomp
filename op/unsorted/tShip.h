@@ -116,6 +116,9 @@ public:
 	// HYPOTHESIS: the compiler's memberwise copy, out of line at 0x00427c6b; the members below
 	// are read from it.
 	tShip( const tShip& source );
+	// 0x00545806: a new ship of a specification, with the turn it was created and its name
+	// (0x0058be95).
+	tShip( class tSpecEntry* spec, int32s turnCreated, const std::string& name );
 	// HYPOTHESIS: the exe holds the destructor out of line (0x0042801a); 0x0056e095 calls it.
 	virtual ~tShip();
 
@@ -124,12 +127,21 @@ public:
 	// vtable slot 2 (0x00545a17).
 	virtual void StreamIn( nDataStore::tInput& input );
 
+	virtual void SQLFillInsertStream( std::stringstream* SQL, bool lastOne = false );
+	virtual void SQLFillUpdateStream( std::stringstream* SQL, bool lastOne = false );
 	virtual const char* SQLTableName() const;
 	virtual const char* SQLFieldNames() const;
 
 	// HYPOTHESIS: a four-byte member getter; identical getters fold to this address.
 	int fn_00410223() const;
 	std::string fn_00546296() const;
+	int fn_00546292() const;
+	void fn_005d58e4( int a1 );
+	// HYPOTHESIS: the setters of field_0x64, field_0x68 and field_0x60 the constructor 0x00545806
+	// calls; identical setters of other classes fold to these addresses.
+	void fn_00410227( int value );
+	void fn_00410239( int value );
+	void fn_00548192( int32u value );
 
 	// HYPOTHESIS: accessors 0x0056e40b queries ships by (tMemberEval<tShip,bool,...>,
 	// tMemberEval<tShip,nDatabase::tID const&,...>, tMemberEval<tShip,long,std::less<long> >).
@@ -141,18 +153,19 @@ public:
 	// also the element size of the query results that copy tShip by value (0x0056f2a4,
 	// 0x0056f3e0), and 0x0056e095 takes one by value and returns with ret 0x434.
 	nDatabase::tID		field_0x48;
-	int8u				field_0x58;
+	// The SQL streams write field_0x58 as a bool and the int32s members as longs (0x00545ad1).
+	bool				field_0x58;
 	int32u				field_0x5c;
 	int32u				field_0x60;
-	int32u				field_0x64;
-	int32u				field_0x68;
+	int32s				field_0x64;
+	int32s				field_0x68;
 	std::string			field_0x6c;
-	int32u				field_0x7c;
+	int32s				field_0x7c;
 	std::string			field_0x80;
 	tDamageState		field_0x90;
 	tStoresState		field_0x100;
 	tOfficerList		field_0x30c;
-	int32u				field_0x430;
+	int32s				field_0x430;
 };
 
 typedef char tShip_size_is_0x434[ sizeof( tShip ) == 0x434 ? 1 : -1 ];

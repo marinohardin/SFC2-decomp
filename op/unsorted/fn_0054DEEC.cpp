@@ -1,5 +1,7 @@
+#include "unsorted/tSpecEntry.h"
+
 // FUNCTION: STARFLEETOP 0x0054deec
-long __fastcall fn_0054deec(char* param_1)
+long tSpecEntry::fn_0054deec()
 {
-    return *(long*)(param_1 + 0x34);
+	return field_0x34;
 }

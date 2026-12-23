@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tListBox_Base.h"
+#include "unsorted/tSpecEntry.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005915e2_owner
@@ -103,18 +104,8 @@ int fn_005915fa_owner::fn_005915fa()
 	return m_78;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005915fe_owner
-{
-public:
-	int * fn_005915fe();
-
-	char	pad00[0x88];
-	int	m_88;
-};
-
 // FUNCTION: STARFLEETOP 0x005915fe
-int * fn_005915fe_owner::fn_005915fe()
+tDamageState* tSpecEntry::fn_005915fe()
 {
-	return &m_88;
+	return &field_0x88;
 }

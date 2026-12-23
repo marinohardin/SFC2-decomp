@@ -7,6 +7,7 @@
 #include <sstream>
 #include <vector>
 #include "unsorted/tClientCharacter.h"
+#include "unsorted/tSpecEntry.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a068_owner
@@ -269,20 +270,10 @@ std::string fn_0054a7d1_owner::fn_0054a7d1()
 	return ss.str();
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a889_owner
-{
-public:
-	int * fn_0054a889();
-
-	char	pad00[0xf8];
-	int	m_f8;
-};
-
 // FUNCTION: STARFLEETOP 0x0054a889
-int * fn_0054a889_owner::fn_0054a889()
+tStoresState* tSpecEntry::fn_0054a889()
 {
-	return &m_f8;
+	return &field_0xf8;
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.

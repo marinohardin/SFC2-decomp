@@ -7,17 +7,10 @@
 #include <string>
 #include <stdio.h>
 
-// HYPOTHESIS: the class of these two member functions; the symbol table gives none and no
-// header declares one. The parameter types are read from how 0x00573a8a passes them on.
-class fn_00573a8a_Object
-{
-public:
-	void fn_005739a2(int param_1, std::string param_2, std::string param_3, long param_4, unsigned long param_5, int param_6);
-	void fn_00573a8a(int param_1, std::string param_2, std::string param_3, const nDataStore::tBuffer& param_4, int param_5);
-};
+#include "unsorted/fn_00573a8a_Object.h"
 
 // FUNCTION: STARFLEETOP 0x00573a8a
-void fn_00573a8a_Object::fn_00573a8a(int param_1, std::string param_2, std::string param_3, const nDataStore::tBuffer& param_4, int param_5)
+void fn_00573a8a_Object::fn_00573a8a(std::stringstream* param_1, std::string param_2, std::string param_3, const nDataStore::tBuffer& param_4, int param_5)
 {
 	// HYPOTHESIS: the getter at 0x0043666d returns the dword at +0xc of the buffer; the linker
 	// folded identical bodies, so the method the original named here is not known.

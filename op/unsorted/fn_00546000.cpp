@@ -268,11 +268,9 @@ class c_0054628e
 {
 public:
     int fn_0054628e();
-    int fn_00546292();
 
     char field_0[0x5c];
     int field_5c;
-    int field_60;
 };
 
 // FUNCTION: STARFLEETOP 0x0054628e
@@ -282,9 +280,9 @@ int c_0054628e::fn_0054628e()
 }
 
 // FUNCTION: STARFLEETOP 0x00546292
-int c_0054628e::fn_00546292()
+int tShip::fn_00546292() const
 {
-    return field_60;
+    return field_0x60;
 }
 
 
