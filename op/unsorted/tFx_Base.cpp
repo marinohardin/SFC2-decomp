@@ -6,13 +6,11 @@
 #include "unsorted/tFx_Base.h"
 #include "unsorted/fn_008cc620_object.h"
 #include "unsorted/tApp3dBase.h"
+#include "unsorted/tState_Tactical.h"
 #include <math.h>
-
-class fn_0092f478_object;
 
 extern fn_0092f478_object g_0092f478;
 extern tMatrix gMatrix_0092f5b8;
-bool __fastcall fn_004aff50(void *self, int, const tPoint3 &point, float radius);
 
 void fn_00509a9a();
 void fn_00509dff();
@@ -105,10 +103,8 @@ void fn_004ecfb3(tView3D *view)
 	}
 
 	for (fx = g_0092f470; fx != 0; fx = fx->field_04) {
-		// HYPOTHESIS: 0x004aff50 is a member of the object at 0x0092f478 (the original sets ecx
-		// and leaves edx alone); it is claimed as a __fastcall function, hence the 0.
 		if (!fx->field_0e || !fx->vfunction9() ||
-			fn_004aff50(&g_0092f478, 0, fx->field_14, fx->field_10)) {
+			g_0092f478.fn_004aff50(fx->field_14, fx->field_10)) {
 			fx->vfunction2(view);
 		}
 	}
