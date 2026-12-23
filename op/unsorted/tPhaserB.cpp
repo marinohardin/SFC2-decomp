@@ -4,6 +4,10 @@
 #include "unsorted/tPhaserB.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/fn_004e2b02_ship_type.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tObject_0092deb4.h"
 
 // FUNCTION: STARFLEETOP 0x004e4c0f
 tPhaserB::tPhaserB(int param_1, fn_004e1e99_arg* param_2)
@@ -100,6 +104,56 @@ float tPhaserB::vfunction142(char param_1, unsigned char param_2)
 
 // HYPOTHESIS: a per-row byte table, as tPhaserA's 0x004e48cc reads; name not known.
 extern const unsigned char g_00856e7c[];
+
+// The frame-time scale, as tPhaserB's 0x004e5022 declares it.
+extern double g_00799f68;
+
+extern tEntityMgr g_008e1060;
+
+// HYPOTHESIS: a flag under which each shot is reported through 0x004d8916, as in
+// tPhaserXBank's 0x004e5958.
+extern bool g_0092eabd;
+void fn_004d8916(int param_1, int param_2, float param_3, int param_4, int param_5);
+
+// HYPOTHESIS: returns the damage of a shot: a roll from the global's count, adjusted by the
+// conditions below, picks the row of the byte table and the range picks the column.
+// FUNCTION: STARFLEETOP 0x004e4e50
+int tPhaserB::fn_004e4e50()
+{
+    fn_0090be9c_type* source = g_0090be9c;
+    int roll = (int)(source->vfunction7() * g_00799f68 / source->field_20);
+    float range = field_2c->vfunction108(field_f4, 0);
+    int step = field_2c->vfunction110(0) + 1 + roll;
+    fn_004e5958_slot78_type* slot78 = field_2c->vfunction78();
+    if (step > 1 && slot78 != 0 && slot78->vfunction100() == 5)
+        step--;
+    if (vfunction35() && !gObject_0092deb4->vfunction57() && gObject_0092deb4->vfunction27() == 0 && step > 1)
+        step--;
+    int column = 0;
+    while (range >= g_00856eb4[column])
+    {
+        column++;
+        if (column >= 9)
+            return 0;
+    }
+    if (step > 6)
+        return 0;
+    int damage = g_00856e7c[(step - 1) * 9 + column];
+    if (g_0092eabd)
+    {
+        fn_004e2b02_ship_type* ship = vfunction33();
+        int shipID = -1;
+        if (ship != 0)
+            shipID = ship->field_1c;
+        // MATCH-ONLY: the cast; 0x004d8916 is claimed with its text parameter as an int.
+        fn_004d8916(shipID, fTarget, field_f4, damage, (int)"PhaserB");
+    }
+    // HYPOTHESIS: the entity is read as the ship type whose slot 31 (offset 0x7c) is the test.
+    fn_004e2b02_ship_type* target = (fn_004e2b02_ship_type*)g_008e1060.fn_0042496f(fTarget);
+    if (target != 0 && target->vfunction32())
+        damage = vfunction101(damage, fTarget);
+    return damage;
+}
 
 // 1/6, as the other weapons' units declare it.
 extern float g_0079bc20;

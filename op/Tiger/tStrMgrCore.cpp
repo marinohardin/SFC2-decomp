@@ -217,17 +217,18 @@ unsigned short tWideCharFile::mGetChar( void )
 	return fn_006276a0_buffer[fn_006276a0_pos++];
 }
 
-// Name from the SDK library data symbol at 0x0087ec34 (C linkage); HYPOTHESIS: a byte flag.
-extern "C" unsigned char gTigerEndianWord;
+// HYPOTHESIS: a byte flag for the machine's byte order. The SDK library's symbol for it is
+// gTigerEndianWord, a name fn_006A2EC0.cpp gives to another flag (0x00884900); named by address.
+extern unsigned char g_0087ec34;
 
 // HYPOTHESIS: the original inlines this into mLoadStringFile; the swap flag is the file's
 // byte order against the machine's.
 inline tWideCharFile::tWideCharFile( tBasicFile &file, bool swap )
 {
+	fn_006276a0_file = &file;
+	fn_006276a0_swap = swap ^ g_0087ec34;
 	fn_006276a0_count = 0;
 	fn_006276a0_pos = 0;
-	fn_006276a0_swap = gTigerEndianWord ^ swap;
-	fn_006276a0_file = &file;
 }
 
 // FUNCTION: STARFLEETOP 0x00627750
@@ -244,61 +245,78 @@ unsigned char tStrMgrCore::mLoadStringFile( tBasicFile &file, bool swap )
 	do
 	{
 		c = 0;
-		while ( c != '|' )
+		while ( true )
 		{
+			if ( c == '|' )
+				break;
 			c = in.mGetChar();
 			if ( c == 0xffff )
-				return true;
+				goto done;
 		}
 
 		int n = 0;
 		key = "";
 		c = 0;
-		while ( ( c = in.mGetChar() ) != '|' )
+		while ( true )
 		{
+			c = in.mGetChar();
+			if ( c == '|' )
+				break;
 			if ( n >= 0x80 )
 			{
 				c = 0;
-				while ( c != '|' )
+				while ( true )
 				{
+					if ( c == '|' )
+						break;
 					c = in.mGetChar();
 					if ( c == 0xffff )
-						return true;
+						goto done;
 				}
 				break;
 			}
 			key += c;
 			n++;
 			if ( c == 0xffff )
-				return true;
+				goto done;
 		}
 
+		// MATCH-ONLY: view the member as the type whose insert the exe calls (0x0057f946); the
+		// map<long, long> insert is another copy (0x006135a0).
+		typedef std::map<unsigned long, unsigned long> tCountMapView;
 		if ( key.mStrLen() )
 		{
 			group = fn_00627180_count;
-			( *fn_00627180_map1.insert( std::map<tString, int, less_ss>::value_type( key, 0 ) ).first ).second = fn_00627180_count;
-			fn_00627180_map2[fn_00627180_count] = 1;
+			fn_00627180_map1[key] = fn_00627180_count;
+			( *(tCountMapView *)&fn_00627180_map2 )[fn_00627180_count] = 1;
 		}
 		else if ( group != -1 )
 		{
-			fn_00627180_map2[group]++;
+			( *(tCountMapView *)&fn_00627180_map2 )[group]++;
 		}
 
 		line = "";
 		c = 0;
-		while ( c != 0xffff )
+		while ( true )
 		{
 			c = in.mGetChar();
 			if ( c == 0xffff || c == '\r' || c == '\n' )
 				break;
 			line += c;
+			if ( c == 0xffff )
+				break;
 		}
 
-		// The original calls vector::insert( end(), 1, x ) out of line here; this build inlines it.
-		fn_00627180_vec.push_back( new tString( line ) );
+		// MATCH-ONLY: keeps vector::insert out of line, as the original's push_back calls it.
+		typedef std::vector<tString *> tVec;
+		void ( tVec::*pInsert )( tVec::iterator, tVec::size_type, tString *const & ) = &tVec::insert;
+		tString *str = new tString( line );
+		tVec &v = fn_00627180_vec;
+		( v.*pInsert )( v.end(), 1, str );
 		fn_00627180_count++;
 	} while ( c != 0xffff );
 
+done:
 	return true;
 }
 
