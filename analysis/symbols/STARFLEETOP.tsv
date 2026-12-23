@@ -4423,7 +4423,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00490f1d	function	tMaulerPanel::tMaulerPanel	tMaulerPanel				rtti
 0x00490f90	function	fn_00490f90	tMaulerPanel				vtable
 0x00491032	function	tPhaserAPanel::tPhaserAPanel	tPhaserAPanel	??0tPhaserAPanel@@QAE@PAVtBaseWeapon@@@Z	claim		rtti
-0x004910d0	function	fn_004910d0	tPhaserAPanel				vtable
+0x004910d0	function	fn_004910d0	tPhaserAPanel	?vfunction5@tPhaserAPanel@@UAEXPAH@Z	claim		vtable
 0x00491172	function	fn_00491172	tPhaserAPanel	?vfunction7@tPhaserAPanel@@UAEXXZ	claim		none
 0x004911ab	function	tPhaserBPanel::tPhaserBPanel	tPhaserBPanel	??0tPhaserBPanel@@QAE@PAVtBaseWeapon@@@Z	claim		claim
 0x00491249	function	fn_00491249	tPhaserBPanel	?vfunction5@tPhaserBPanel@@UAEXPAH@Z	claim		none
