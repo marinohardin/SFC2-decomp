@@ -1,5 +1,7 @@
+#define STRICT
 #include <windows.h>
 #include <string.h>
+#include "dmp3d/dx6/d3dframe.h"
 #include "dmp3d/d3d/tD3DViewMgr.h"
 #include "unsorted/tGLRectI.h"
 #include "unsorted/tGLSurface.h"
@@ -146,6 +148,267 @@ inline int RectHeight(const tGLRectI &rect)
 	int height = rect.bottom - rect.top;
 	return height < 0 ? 0 : height;
 }
+
+// The original's object keeps these three as file statics.
+static unsigned long fCurrZCmpFunc = D3DCMP_LESSEQUAL;    // 0x00884134; HYPOTHESIS: the initial value
+static unsigned long fZEnabled;    // 0x00884138
+static unsigned long fZWriteEnabled;    // 0x0088413c
+
+// Both are expanded twice in mInitD3D. HYPOTHESIS: the names; the original has no copy of either.
+inline int ReadRegistryValue(HKEY key, const char *name, unsigned long &value)
+{
+	DWORD type = REG_DWORD;
+	DWORD size = sizeof(DWORD);
+	DWORD data = 0;
+	if (RegQueryValueEx(key, name, NULL, &type, (LPBYTE)&data, &size) == ERROR_SUCCESS)
+	{
+		value = data;
+		return 1;
+	}
+	return 0;
+}
+
+inline bool WantTopmost()
+{
+	bool topmost = true;
+	HKEY key;
+	if (RegOpenKeyEx(HKEY_CURRENT_USER, "SOFTWARE\\Quicksilver\\Debug", 0, KEY_READ, &key) == ERROR_SUCCESS)
+	{
+		unsigned long value = 0;
+		int found = ReadRegistryValue(key, "notopmost", value);
+		RegCloseKey(key);
+		if (found)
+			topmost = value == 0;
+	}
+	return topmost;
+}
+
+inline bool HasZBufferLessHSR(const D3DDEVICEDESC &desc)
+{
+	return (desc.dpcTriCaps.dwRasterCaps & D3DPRASTERCAPS_ZBUFFERLESSHSR) != 0;
+}
+
+// tD3DViewMgr.h cannot name the DirectX 6 types of these members.
+#define D3D_DEVICE ((LPDIRECT3DDEVICE3)field_7f64)
+#define CHOSEN_CAPS (*(D3DDEVICEDESC *)field_3c58)
+#define HARDWARE_CAPS (*(D3DDEVICEDESC *)field_3d54)
+#define SOFTWARE_CAPS (*(D3DDEVICEDESC *)field_3e50)
+
+// FUNCTION: STARFLEETOP 0x0069d3f0
+unsigned char tD3DViewMgr::mInitD3D(HWND__ *hWnd, _GUID *driver, _GUID *device, _DDSURFACEDESC2 *mode, unsigned char windowed, unsigned char zBuffer)
+{
+	fHWnd = hWnd;
+	field_3c41 = windowed;
+	field_3c42 = zBuffer != 0;
+	fZEnabled = field_3c42;
+	fZWriteEnabled = field_3c42;
+	field_3c40 = 0;
+	GetWindowRect(hWnd, (RECT *)field_3c44);
+
+	field_3c54 = new CD3DFramework;
+	if (field_3c54)
+	{
+		DWORD flags = 0x12;
+		if (!windowed)
+		{
+			flags = 0x13;
+			if (GetWindowLong(hWnd, GWL_EXSTYLE) & WS_EX_TOPMOST)
+			{
+				field_3c40 = 0;
+			}
+			else
+			{
+				if (WantTopmost())
+				{
+					field_3c40 = 1;
+					SetWindowPos(hWnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE | SWP_NOOWNERZORDER);
+				}
+				else
+				{
+					flags = 0x33;
+				}
+			}
+		}
+		if (field_3c42)
+			flags |= D3DFW_ZBUFFER;
+
+		if (WantTopmost() && (flags & D3DFW_FULLSCREEN) && driver)
+		{
+			LPDIRECTDRAW dd = 0;
+			LPDIRECTDRAW4 dd4 = 0;
+			try
+			{
+				HRESULT hr;
+				if ((hr = DirectDrawCreate(NULL, &dd, NULL)) != DD_OK)
+					throw hr;
+				if ((hr = dd->QueryInterface(IID_IDirectDraw4, (void **)&dd4)) != DD_OK)
+					throw hr;
+				dd->Release();
+				dd = 0;
+				if ((hr = dd4->SetCooperativeLevel(fHWnd, DDSCL_FULLSCREEN | DDSCL_ALLOWREBOOT | DDSCL_EXCLUSIVE)) != DD_OK)
+					throw hr;
+				if ((hr = dd4->SetDisplayMode(mode->dwWidth, mode->dwHeight, mode->ddpfPixelFormat.dwRGBBitCount, 0, 0)) != DD_OK)
+				{
+					dd4->SetCooperativeLevel(fHWnd, DDSCL_NORMAL);
+					throw hr;
+				}
+				field_8004 = dd4;
+			}
+			catch (HRESULT err)
+			{
+				if (dd4)
+					dd4->Release();
+				if (dd)
+					dd->Release();
+			}
+		}
+
+		if (field_3c54->Initialize(fHWnd, driver, device, mode, flags) == S_OK)
+		{
+			field_7f64 = (tD3DViewMgr_Dev *)field_3c54->GetD3DDevice();
+			field_1f4c.field_1cc0 = field_7f64;
+
+			memset(&CHOSEN_CAPS, 0, sizeof(D3DDEVICEDESC));
+			memset(&HARDWARE_CAPS, 0, sizeof(D3DDEVICEDESC));
+			memset(&SOFTWARE_CAPS, 0, sizeof(D3DDEVICEDESC));
+			HARDWARE_CAPS.dwSize = sizeof(D3DDEVICEDESC);
+			SOFTWARE_CAPS.dwSize = sizeof(D3DDEVICEDESC);
+			if (D3D_DEVICE->GetCaps(&HARDWARE_CAPS, &SOFTWARE_CAPS) == DD_OK)
+			{
+				if (HARDWARE_CAPS.dwFlags)
+					CHOSEN_CAPS = HARDWARE_CAPS;
+				else
+					CHOSEN_CAPS = SOFTWARE_CAPS;
+
+				fOldWndProc = (WNDPROC)GetWindowLong(fHWnd, GWL_WNDPROC);
+				SetWindowLong(fHWnd, GWL_WNDPROC, (LONG)mWndProcStub);
+
+				LPDIRECTDRAWSURFACE4 front = field_3c54->GetFrontBuffer();
+				LPDIRECTDRAWSURFACE4 back = field_3c54->GetBackBuffer();
+				if (front && back)
+				{
+					DDSURFACEDESC2 frontDesc;
+					D3DUtil_InitSurfaceDesc(frontDesc);
+					if (front->GetSurfaceDesc(&frontDesc) == DD_OK)
+					{
+						DDSURFACEDESC2 backDesc;
+						D3DUtil_InitSurfaceDesc(backDesc);
+						if (back->GetSurfaceDesc(&backDesc) == DD_OK)
+						{
+							tDDSurface *frontSurface = new tDDSurface;
+							tDDSurface *backSurface = new tDDSurface;
+							if (!frontSurface || !backSurface)
+							{
+								delete frontSurface;
+								delete backSurface;
+							}
+							else
+							{
+								frontSurface->fn_006a7760((LPDIRECTDRAWSURFACE)front, &frontDesc, 0);
+								backSurface->fn_006a7760((LPDIRECTDRAWSURFACE)back, &backDesc, 0);
+								field_3c10.field_000c = field_3c54->GetDirectDraw();
+								field_3c10.field_0010 = frontSurface;
+								field_3c10.field_0014 = backSurface;
+
+								D3DVIEWPORT2 vp;
+								memset(&vp, 0, sizeof(vp));
+								vp.dwSize = sizeof(vp);
+								vp.dwWidth = RectWidth(backSurface->mGetBounds());
+								vp.dwHeight = RectHeight(backSurface->mGetBounds());
+								vp.dvClipX = 0;
+								vp.dvClipY = 0;
+								vp.dvClipWidth = (float)vp.dwWidth;
+								vp.dvClipHeight = (float)vp.dwHeight;
+								vp.dvMinZ = 0;
+								vp.dvMaxZ = 1.0f;
+								if (field_3c54->GetViewport()->SetViewport2(&vp) == DD_OK)
+								{
+									mInitTextures();
+
+									// The stage and state numbers are DirectX 6's.
+									if (field_8009)
+									{
+										D3D_DEVICE->SetTextureStageState(0, 2, 2);
+										D3D_DEVICE->SetTextureStageState(0, 1, 7);
+										D3D_DEVICE->SetTextureStageState(0, 3, 0);
+										D3D_DEVICE->SetTextureStageState(0, 5, 2);
+										D3D_DEVICE->SetTextureStageState(0, 4, 2);
+										D3D_DEVICE->SetTextureStageState(1, 2, 2);
+										D3D_DEVICE->SetTextureStageState(1, 1, 4);
+										D3D_DEVICE->SetTextureStageState(1, 3, 1);
+										D3D_DEVICE->SetTextureStageState(1, 5, 2);
+										D3D_DEVICE->SetTextureStageState(1, 4, 2);
+										D3D_DEVICE->SetTextureStageState(2, 1, 1);
+										D3D_DEVICE->SetTextureStageState(2, 4, 1);
+									}
+									else
+									{
+										vfunction54(0);
+									}
+
+									if (HARDWARE_CAPS.dwFlags)
+									{
+										D3D_DEVICE->SetTextureStageState(0, 17, 2);
+										D3D_DEVICE->SetTextureStageState(0, 16, 2);
+										D3D_DEVICE->SetTextureStageState(1, 17, 2);
+										D3D_DEVICE->SetTextureStageState(1, 16, 2);
+									}
+									else
+									{
+										D3D_DEVICE->SetTextureStageState(0, 17, 1);
+										D3D_DEVICE->SetTextureStageState(0, 16, 1);
+										D3D_DEVICE->SetTextureStageState(1, 17, 1);
+										D3D_DEVICE->SetTextureStageState(1, 16, 1);
+									}
+
+									// HYPOTHESIS: the first three pairs; no code stores them.
+									static unsigned long states[][2] =
+									{
+										{ D3DRENDERSTATE_TEXTUREPERSPECTIVE, TRUE },
+										{ D3DRENDERSTATE_SHADEMODE, D3DSHADE_GOURAUD },
+										{ D3DRENDERSTATE_CULLMODE, D3DCULL_NONE },
+										{ D3DRENDERSTATE_ZENABLE, fZEnabled },
+										{ D3DRENDERSTATE_ZWRITEENABLE, fZWriteEnabled },
+										{ D3DRENDERSTATE_ZFUNC, fCurrZCmpFunc },
+										{ D3DRENDERSTATE_FILLMODE, D3DFILL_SOLID },
+										{ D3DRENDERSTATE_DITHERENABLE, TRUE },
+										{ D3DRENDERSTATE_SPECULARENABLE, FALSE },
+										{ D3DRENDERSTATE_ANTIALIAS, FALSE },
+										{ D3DRENDERSTATE_FOGENABLE, FALSE },
+										{ D3DRENDERSTATE_FOGCOLOR, 0 },
+										{ 0xffffffff, 0xffffffff },
+									};
+									for (int i = 0; ; i++)
+									{
+										unsigned long state = states[i][0];
+										unsigned long value = states[i][1];
+										if (state == 0xffffffff && value == 0xffffffff)
+											break;
+										D3D_DEVICE->SetRenderState((D3DRENDERSTATETYPE)state, value);
+									}
+
+									field_3c3c = 1;
+									if (field_3c42 && !HasZBufferLessHSR(CHOSEN_CAPS))
+										field_3c3c = 3;
+									vfunction101();
+									return 1;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	mDoneD3D();
+	return 0;
+}
+
+#undef D3D_DEVICE
+#undef CHOSEN_CAPS
+#undef HARDWARE_CAPS
+#undef SOFTWARE_CAPS
 
 // FUNCTION: STARFLEETOP 0x0069df50
 void tD3DViewMgr::mInitView3D(const tGLRectI *pViewPortRect)

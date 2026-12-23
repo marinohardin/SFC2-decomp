@@ -94,6 +94,11 @@ public:
 	virtual unsigned char mLoadTexture(int, tGLSurface &, unsigned char, unsigned long);    // 0x006a8e50
 	virtual tGLSurfMgr *mGetSurfMgr();    // 0x0069f250
 
+	// tView3DExt declares the slots up to +0x184.
+	virtual void vfunction99();    // +0x188
+	virtual void vfunction100();    // +0x18c
+	virtual void vfunction101();    // +0x190, called at the end of mInitD3D
+
 	tDDraw		*fn_0069d6df( void );
 	tTexFace	*fn_006a8930( int index, tTexFormat *fmt, int width, int height, unsigned char *palette );
 
@@ -108,6 +113,8 @@ protected:
 	unsigned char mInitTextures();    // 0x006a8770
 	void mDoneTextures();    // 0x006a87a0
 	unsigned char mSetCurrentTexture(int, int);    // 0x006a8860
+
+	static long __stdcall mWndProcStub(HWND__ *, unsigned int, unsigned int, long);    // 0x0069ed10
 
 	static long (__stdcall *fOldWndProc)(HWND__ *, unsigned int, unsigned int, long);    // 0x00c7c0b4
 	static HWND__ *fHWnd;    // 0x00c7c0b8

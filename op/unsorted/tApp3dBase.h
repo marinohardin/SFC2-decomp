@@ -101,7 +101,7 @@ public:
 	virtual unsigned char mEnableZTest(unsigned char);
 	virtual void vfunction52();
 	virtual void vfunction53();
-	virtual void vfunction54();
+	virtual unsigned char vfunction54(unsigned char);    // +0xd4
 	virtual void mSetCameraMtx(const tMatrix &);
 	virtual const tMatrix &mGetCameraMtx();
 	virtual void mGetCameraPosition(tPoint3 &);
