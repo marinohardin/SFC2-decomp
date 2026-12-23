@@ -22,7 +22,6 @@ class fn_004182a8_object
 public:
 	// Takes one off the count; false when there is none.
 	bool fn_004182a8();
-	void fn_add_one() { field_b0++; field_b4.vfunction3( (float)field_b0 ); }
 
 	char pad00[0xb0];
 	int field_b0;
@@ -46,55 +45,53 @@ bool tTransporterSystem::fn_00456aa5( int id, tEntityShip *source, tEntityShip *
 	bool result = false;
 	tNetMsg_kTransportMen msg;
 
-	if ( !g_008e1060.fn_004235fa( id ) )
-		return result;
-	if ( !source )
-		return result;
-
-	tShieldSystem *shield = 0;
-	int state = fn_00456f83( source, target, &shield );
-	if ( state == -1 )
+	if ( g_008e1060.fn_004235fa( id ) && source )
 	{
-		if ( target->fTeam != source->fTeam )
-			return result;
-		tShieldSystem *other = 0;
-		state = fn_00456f83( target, source, &other );
-		if ( other )
+		tShieldSystem *shield = 0;
+		int state = fn_00456f83( source, target, &shield );
+		if ( state == -1 && target->fTeam == source->fTeam )
 		{
-			other->vfunction105();
-			state = fn_00456f83( source, target, &shield );
+			tShieldSystem *other = 0;
+			state = fn_00456f83( target, source, &other );
+			if ( other )
+			{
+				other->vfunction105();
+				state = fn_00456f83( source, target, &shield );
+			}
 		}
-	}
-	if ( ( state == 0 || state == 1 ) && fn_00456e51( source, target ) )
-	{
-		if ( state == 1 )
-			shield->vfunction105();
-		msg.field_8 = field_80 >= 0 ? field_80 : id;
-		int destination = vfunction37();
-		msg.field_c = destination;
-		msg.field_10 = field_c0;
-		if ( field_c0 == 2 )
+		if ( ( state == 0 || state == 1 ) && fn_00456e51( source, target ) )
 		{
-			fn_004182a8_object *to = (fn_004182a8_object *)( (tShipSystems *)source->field_ad4 )->vfunction77();
-			fn_004182a8_object *from = (fn_004182a8_object *)( (tShipSystems *)field_2c )->vfunction77();
-			if ( !from || !to )
-				return result;
-			if ( !from->fn_004182a8() )
-				return result;
-			to->fn_add_one();
+			if ( state == 1 )
+				shield->vfunction105();
+			msg.field_8 = field_80 >= 0 ? field_80 : id;
+			int destination = vfunction37();
+			msg.field_c = destination;
+			msg.field_10 = field_c0;
+			if ( field_c0 == 2 )
+			{
+				fn_004182a8_object *to = (fn_004182a8_object *)( (tShipSystems *)source->field_ad4 )->vfunction77();
+				fn_004182a8_object *from = (fn_004182a8_object *)( (tShipSystems *)field_2c )->vfunction77();
+				if ( from && to && from->fn_004182a8() )
+				{
+					tMinMaxFloat *shown = &to->field_b4;
+					shown->vfunction3( (float)++to->field_b0 );
+					result = true;
+					gNetControl.mQueueMsg( &msg, 0x24, destination, 250.0 );
+					fn_0045621a( 1 );
+				}
+			}
+			else
+			{
+				tTransporterSystem *system = (tTransporterSystem *)( (tShipSystems *)source->field_ad4 )->vfunction88();
+				if ( system && fn_00456e0d( field_c0, 1 ) )
+				{
+					system->fn_00456d81( field_c0, 1 );
+					result = true;
+					gNetControl.mQueueMsg( &msg, 0x24, destination, 250.0 );
+					fn_0045621a( 1 );
+				}
+			}
 		}
-		else
-		{
-			tTransporterSystem *system = (tTransporterSystem *)( (tShipSystems *)source->field_ad4 )->vfunction88();
-			if ( !system )
-				return result;
-			if ( !fn_00456e0d( field_c0, 1 ) )
-				return result;
-			system->fn_00456d81( field_c0, 1 );
-		}
-		result = true;
-		gNetControl.mQueueMsg( &msg, 0x24, destination, 250.0 );
-		fn_0045621a( 1 );
 	}
 	return result;
 }
