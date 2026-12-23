@@ -18661,7 +18661,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a2b20	function	tGLSurfMgrSurf::scalar_deleting_destructor	tGLSurfMgrSurf				sdk
 0x006a2c90	function	tSysMemSurf::~tSysMemSurf	tSysMemSurf	??1tSysMemSurf@@UAE@XZ	add		sdk
 0x006a2cf0	function	tSysMemSurf::mGetPalette	tSysMemSurf				sdk
-0x006a2d00	function	tSysMemSurf::mSetPaletteEntries	tSysMemSurf	?mSetPaletteEntries@tSysMemSurf@@UAEEKKPBUtGLRgbQuad@@@Z	add		sdk
+0x006a2d00	function	tSysMemSurf::mSetPaletteEntries	tSysMemSurf	?mSetPaletteEntries@tSysMemSurf@@UAEEKKPBUtGLRgbQuad@@@Z	claim		sdk
 0x006a2d50	function	tSysMemSurf::mGetPaletteEntries	tSysMemSurf	?mGetPaletteEntries@tSysMemSurf@@UAEEKKPAUtGLRgbQuad@@@Z	add		sdk
 0x006a2da0	function	tStream_BasicFile::mGetPos	tStream_BasicFile				sdk
 0x006a2db0	function	tStream_BasicFile::mSetPos	tStream_BasicFile	?mSetPos@tStream_BasicFile@@UAEEK@Z	claim		sdk

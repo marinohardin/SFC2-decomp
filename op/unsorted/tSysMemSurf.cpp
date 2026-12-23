@@ -1,6 +1,7 @@
 //	tSysMemSurf.cpp: tSysMemSurf members (original file unknown).
 
 #include "unsorted/tSysMemSurf.h"
+#include "unsorted/tGLRgbQuad.h"
 
 // MATCH-ONLY: a setter inlined through a reference keeps the two stores before it in place
 static inline void SetRectI(tGLRectI& rect, int left, int top, int right, int bottom)
@@ -31,5 +32,19 @@ unsigned char tSysMemSurf::mLock()
 	}
 
 	field_54++;
+	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x006a2d00
+unsigned char tSysMemSurf::mSetPaletteEntries(unsigned long start, unsigned long count, const tGLRgbQuad* entries)
+{
+	if (!field_60 || start + count > 256) {
+		return 0;
+	}
+
+	for (unsigned long i = start; i < start + count; i++) {
+		field_60[i] = *entries++;
+	}
+
 	return 1;
 }
