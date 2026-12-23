@@ -36,6 +36,9 @@ enum eVolType
 class tVolIterParent
 {
 public:
+	// Out of line in the exe (STARFLEETOP 0x0061ba50).
+	tVolIterParent();
+
 	int32u	mAdd( tVolume volume );
 	// HYPOTHESIS: out of line, as tVolIterator::mNext (STARFLEETOP 0x0061f450) calls it with the
 	// volume passed by value and returns its result.
@@ -43,10 +46,11 @@ public:
 
 	// HYPOTHESIS: the volumes iterated, a list at +0x00 holding the node last returned at +0x0c, as
 	// tVolIterator::mFirst (STARFLEETOP 0x0061f2f0) sets it to the list's head; mAdd (STARFLEETOP
-	// 0x006205a0) calls the list's add on this. The member names and the remaining words are not
-	// recovered.
+	// 0x006205a0) calls the list's add on this. Then the session at +0x10 and the iterator's own
+	// cookie at +0x18, as the constructor builds them. The member names are not recovered.
 	tQueueList<tVolume>		fVolumes;	// +0x00
-	int32u					f_10[6];
+	tSession				f_10;
+	tVolIterator			f_18;
 };
 
 // HYPOTHESIS: 0x28 bytes, as tDirIterator::mValid reads the map pair's count at +0x3c.
