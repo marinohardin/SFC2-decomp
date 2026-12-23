@@ -2031,7 +2031,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00436b97	function	tBridgeSystem::mStreamOutSystemSpecificData	tBridgeSystem	?mStreamOutSystemSpecificData@tBridgeSystem@@UAEIAAVtSFCStream@@II@Z	claim		claim
 0x00436bfa	function	tFlagBridgeSystem::tFlagBridgeSystem	tFlagBridgeSystem	??0tFlagBridgeSystem@@QAE@HHPAHH@Z	claim		claim
 0x00436c99	function	fn_00436c99	tFlagBridgeSystem				vtable
-0x00436cfc	function	tEmergencyBridgeSystem::tEmergencyBridgeSystem	tEmergencyBridgeSystem	??0tEmergencyBridgeSystem@@QAE@HHPAHH@Z	claim		rtti
+0x00436cfc	function	tEmergencyBridgeSystem::tEmergencyBridgeSystem	tEmergencyBridgeSystem	??0tEmergencyBridgeSystem@@QAE@HHPAHH@Z	claim		claim
 0x00436d9b	function	fn_00436d9b	tEmergencyBridgeSystem				vtable
 0x00436dfe	function	tAuxilliaryControlSystem::tAuxilliaryControlSystem	tAuxilliaryControlSystem	??0tAuxilliaryControlSystem@@QAE@HHPAHH@Z	claim		claim
 0x00436eaf	function	fn_00436eaf	tAuxilliaryControlSystem				vtable
@@ -2475,7 +2475,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004449dc	function	fn_004449dc	tShipSystemsFighter	?vfunction55@tShipSystemsFighter@@UAEPAVtIndividualShipSystem@@HHPAHH@Z	claim		none
 0x00444c4b	function	tArmorSystem::tArmorSystem	tArmorSystem	??0tArmorSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	callers		rtti
 0x00444ce3	function	tLabSystem::scalar_deleting_destructor	tLabSystem				rtti
-0x00444cff	function	tExcessDamageSystem::tExcessDamageSystem	tExcessDamageSystem	??0tExcessDamageSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	claim		rtti
+0x00444cff	function	tExcessDamageSystem::tExcessDamageSystem	tExcessDamageSystem	??0tExcessDamageSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	claim		claim
 0x00444d81	function	fn_00444d81	tShipSystemsFighter	?vfunction21@tShipSystemsFighter@@UAE_N_N@Z	claim		none
 0x00444dfa	function	fn_00444dfa	tShipSystemsFighter	?vfunction19@tShipSystemsFighter@@UAEXHD@Z	claim		none
 0x00444eef	function	fn_00444eef	tShipSystemsFighter	?vfunction56@tShipSystemsFighter@@UAEPAVtBaseWeapon@@HHHHHH@Z	claim		none
@@ -2659,15 +2659,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044987a	function	fn_0044987a	tShipSystemsExt	?vfunction1@tShipSystemsExt@@UAEHXZ	claim		none
 0x004498bc	function	fn_004498bc	tShipSystemsExt	?vfunction25@tShipSystemsExt@@UAEXPAD@Z	claim		none
 0x004498e2	function	fn_004498e2	tShipSystemsExt	?vfunction24@tShipSystemsExt@@UAEXPAUtObject_004498e2_msg@@@Z	claim		none
-0x004499eb	function	fn_004499eb	tShipSystemsExt	?vfunction11@tShipSystemsExt@@UAEHHHH@Z	claim		vtable
+0x004499eb	function	fn_004499eb	tShipSystemsExt	?vfunction11@tShipSystemsExt@@UAEHHHH@Z	claim		none
 0x00449bfd	function	fn_00449bfd	tShipSystemsExt	?fn_00449bfd@tShipSystemsExt@@QAEXAAVtSFCStream@@H@Z	claim		none
 0x00449c3a	function	fn_00449c3a	tShipSystemsExt	?fn_00449c3a@tShipSystemsExt@@QAEXAAVtSFCStream@@H@Z	claim		none
-0x00449c58	function	fn_00449c58	tShipSystemsExt	?vfunction13@tShipSystemsExt@@UAEXXZ	claim		vtable
+0x00449c58	function	fn_00449c58	tShipSystemsExt	?vfunction13@tShipSystemsExt@@UAEXXZ	claim		none
 0x00449f5f	function	fn_00449f5f	tShipSystemsExt				vtable
 0x0044a16c	function	fn_0044a16c	tShipSystemsExt	?vfunction15@tShipSystemsExt@@UAEXPAUtNetMsg_kUpdateInternals@@@Z	claim		none
 0x0044a1e4	function	fn_0044a1e4	tShipSystemsExt	?vfunction17@tShipSystemsExt@@UAE_NXZ	claim		none
 0x0044a21d	function	fn_0044a21d	tShipSystemsExt	?vfunction21@tShipSystemsExt@@UAE_N_N@Z	claim		none
-0x0044a296	function	fn_0044a296	tShipSystemsExt	?vfunction19@tShipSystemsExt@@UAEXHD@Z	claim		vtable
+0x0044a296	function	fn_0044a296	tShipSystemsExt	?vfunction19@tShipSystemsExt@@UAEXHD@Z	claim		none
 0x0044a3e0	function	fn_0044a3e0	tShipSystemsExt	?vfunction141@tShipSystemsExt@@UAEXH@Z	claim		none
 0x0044a4c4	function	fn_0044a4c4	tShipSystemsExt	?vfunction10@tShipSystemsExt@@UAEXXZ	claim		none
 0x0044a4f6	function	fn_0044a4f6	tShipSystemsExt	?vfunction4@tShipSystemsExt@@UAEHXZ	claim		none
@@ -3056,7 +3056,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00456e93	function	fn_00456e93		?fn_00456e93@tTransporterSystem@@QAE_NXZ	add		none
 0x00456f6d	function	fn_00456f6d					none
 0x00456f83	function	fn_00456f83		?fn_00456f83@tTransporterSystem@@QAEHPAVtEntityShip@@0PAPAVtShieldSystem@@@Z	callers		none
-0x00457026	function	tNetMsg_kLayMine::~tNetMsg_kLayMine	tNetMsg_kLayMine				rtti
+0x00457026	function	tNetMsg_kLayMine::~tNetMsg_kLayMine	tNetMsg_kLayMine	?fn_00457026@tTransporterSystem@@QAEXUtPoint3@@@Z	callers		rtti
 0x0045721e	function	fn_0045721e					none
 0x004572b0	function	fn_004572b0					none
 0x004572c0	function	fn_004572c0					none
@@ -4519,10 +4519,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049542a	function	fn_0049542a	tMultiESGLancePanel				vtable
 0x00495498	function	fn_00495498	tMultiMaulerPanel				vtable
 0x004954d4	function	fn_004954d4	tMultiESGLancePanel				vtable
-0x00495548	function	fn_00495548	tMultiPhotonPanel	?vfunction8@tMultiPhotonPanel@@UAEXXZ	claim		vtable
+0x00495548	function	fn_00495548	tMultiPhotonPanel	?vfunction8@tMultiPhotonPanel@@UAEXXZ	claim		none
 0x004955fc	function	fn_004955fc	tMultiPhotonPanel				vtable
 0x0049562d	function	fn_0049562d	tMultiPhotonPanel	?vfunction7@tMultiPhotonPanel@@UAEXXZ	claim		none
-0x0049565d	function	fn_0049565d	tMultiPhotonPanel	?vfunction5@tMultiPhotonPanel@@UAEXPAH@Z	claim		vtable
+0x0049565d	function	fn_0049565d	tMultiPhotonPanel	?vfunction5@tMultiPhotonPanel@@UAEXPAH@Z	claim		none
 0x00495804	function	fn_00495804	tMultiPlasmaPanel				vtable
 0x0049584e	function	fn_0049584e	tMultiPlasmaPanel				vtable
 0x00495a02	function	fn_00495a02	tMultiPlasmaPanel				vtable
@@ -5206,7 +5206,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bd2a4	function	fn_004bd2a4					none
 0x004bd2d7	function	fn_004bd2d7					none
 0x004bd2f0	function	fn_004bd2f0	tListBox_News_Session				vtable
-0x004bd325	function	fn_004bd325	tListBox_News_Session	?vfunction44@tListBox_News_Session@@UAE_NPAUc_tListBox_Base_DrawItem@@@Z	claim		vtable
+0x004bd325	function	fn_004bd325	tListBox_News_Session	?vfunction44@tListBox_News_Session@@UAE_NPAUc_tListBox_Base_DrawItem@@@Z	claim		none
 0x004bd3f9	function	tListBox_News::tListBox_News	tListBox_News	??0tListBox_News@@QAE@XZ	claim		claim
 0x004bd431	function	fn_004bd431	tApp3dBase	?fn_004bd431@@YAXXZ	add		vtable
 0x004bd432	function	fn_004bd432	tListBox_News	?vfunction44@tListBox_News@@UAE_NPAUc_tListBox_Base_DrawItem@@@Z	claim		none
@@ -5713,7 +5713,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c7e67	function	tScrollBarButton::~tScrollBarButton	tScrollBarButton	??1tPushBtn@@UAE@XZ	callers		rtti
 0x004c7eaf	thunk	fn_004c7eaf					none
 0x004c7eb4	function	fn_004c7eb4	tScrollBarButton	?vfunction30@tScrollBarButton@@UAEXXZ	claim		none
-0x004c7f07	function	fn_004c7f07	tScrollBarButton	?vfunction37@tScrollBarButton@@UAEXPAVtAsset@@@Z	claim		vtable
+0x004c7f07	function	fn_004c7f07	tScrollBarButton	?vfunction37@tScrollBarButton@@UAEXPAVtAsset@@@Z	claim		none
 0x004c803d	function	fn_004c803d	tScrollBarButton	?vfunction43@tScrollBarButton@@UAEXUtPoint@@@Z	claim		none
 0x004c806d	function	fn_004c806d	tScrollBarButton	?vfunction44@tScrollBarButton@@UAEXUtPoint@@@Z	claim		none
 0x004c80a1	function	fn_004c80a1	tScrollBarButton	?vfunction45@tScrollBarButton@@UAEXUtPoint@@@Z	claim		none
@@ -5832,11 +5832,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ca3a5	function	fn_004ca3a5					none
 0x004ca3da	function	tCaptureGauge::tCaptureGauge	tCaptureGauge	??0tCaptureGauge@@QAE@XZ	claim		claim
 0x004ca414	function	tCaptureGauge::scalar_deleting_destructor	tCaptureGauge				rtti
-0x004ca430	function	fn_004ca430	tCaptureGauge	?vfunction1@tCaptureGauge@@UAEXJ@Z	claim		vtable
+0x004ca430	function	fn_004ca430	tCaptureGauge	?vfunction1@tCaptureGauge@@UAEXJ@Z	claim		none
 0x004ca4b3	function	fn_004ca4b3		?fn_004ca4b3@tCaptureGauge@@QAEXJ@Z	add		none
 0x004ca4e7	function	fn_004ca4e7		?fn_004ca4e7@tCaptureGauge@@QAEXJ@Z	add		none
 0x004ca4ff	function	fn_004ca4ff		?fn_004ca4ff@tCaptureGauge@@QAEXM@Z	add		none
-0x004ca522	function	fn_004ca522	tCaptureGauge	?vfunction8@tCaptureGauge@@UAEXPBUtRect@@@Z	claim		vtable
+0x004ca522	function	fn_004ca522	tCaptureGauge	?vfunction8@tCaptureGauge@@UAEXPBUtRect@@@Z	claim		none
 0x004ca5fb	function	fn_004ca5fb					none
 0x004ca630	function	fn_004ca630					none
 0x004ca6ac	function	fn_004ca6ac	tCloakButton	?vfunction2@tCloakButton@@UAEX_N@Z	claim		none
@@ -7243,7 +7243,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f242a	function	tFx_ESGLance::tFx_ESGLance	tFx_ESGLance	??0tFx_ESGLance@@QAE@XZ	claim		claim
 0x004f248a	function	fn_004f248a		?fn_004f248a@tFx_ESGLance@@QAEXXZ	add		none
 0x004f24df	function	fn_004f24df	tFx_ESGLance	?fn_004f24df@tFx_ESGLance@@QAEMM@Z	claim		none
-0x004f250b	function	fn_004f250b		?fn_004f250b@tFx_ESGLance@@QAEXPAVtView3D@@@Z	claim		none
+0x004f250b	function	fn_004f250b	tFx_ESGLance	?fn_004f250b@tFx_ESGLance@@QAEXPAVtView3D@@@Z	claim		none
 0x004f28e3	function	fn_004f28e3	tFx_ESGLance	?vfunction2@tFx_ESGLance@@UAEXPAX@Z	claim		none
 0x004f294c	function	fn_004f294c		?fn_004f294c@@YAPAVtFx_ESGLance@@XZ	claim		none
 0x004f29e1	function	tFx_Explosion::tFx_Explosion	tFx_Explosion				rtti
@@ -7254,8 +7254,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f2d23	function	fn_004f2d23					none
 0x004f2d97	function	fn_004f2d97	tFx_Explosion_Debris	?fn_004f2d97@tFx_Explosion_Debris@@QAEXABUtPoint3@@JM@Z	claim		none
 0x004f2e07	function	fn_004f2e07	tFx_Explosion_Debris	?fn_004f2e07@tFx_Explosion_Debris@@QAEXJFJ@Z	claim		none
-0x004f2e60	function	fn_004f2e60		?fn_004f2e60@tFx_Explosion_Debris@@QAEXPAVtView3D@@@Z	claim		none
-0x004f3066	function	fn_004f3066	tFx_Explosion_Debris	?vfunction2@tFx_Explosion_Debris@@UAEXPAX@Z	claim		vtable
+0x004f2e60	function	fn_004f2e60	tFx_Explosion_Debris	?fn_004f2e60@tFx_Explosion_Debris@@QAEXPAVtView3D@@@Z	claim		none
+0x004f3066	function	fn_004f3066	tFx_Explosion_Debris	?vfunction2@tFx_Explosion_Debris@@UAEXPAX@Z	claim		none
 0x004f30f3	function	fn_004f30f3	tFx_Explosion_Debris	?fn_004f30f3@tFx_Explosion_Debris@@QAEXXZ	claim		none
 0x004f316a	function	fn_004f316a					none
 0x004f3232	function	fn_004f3232					none
@@ -8046,7 +8046,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00514b9f	thunk	fn_00514b9f					none
 0x00514ba4	function	fn_00514ba4	tAICloakOfficer				vtable
 0x00514bd7	function	fn_00514bd7	tAICloakOfficer	?fn_00514bd7@tAICloakOfficer@@QAEXD@Z	claim		none
-0x00514c16	function	fn_00514c16	tAICloakOfficer	?vfunction2@tAICloakOfficer@@UAEXPAHH@Z	claim		vtable
+0x00514c16	function	fn_00514c16	tAICloakOfficer	?vfunction2@tAICloakOfficer@@UAEXPAHH@Z	claim		none
 0x00514d8e	function	fn_00514d8e		?fn_00514d8e@tAICloakOfficer@@QAE_NXZ	add		none
 0x00514ea1	function	tAIDefensiveOfficer::tAIDefensiveOfficer	tAIDefensiveOfficer				rtti
 0x00514ed8	function	tAIDefensiveOfficer::scalar_deleting_destructor	tAIDefensiveOfficer				rtti
@@ -8060,17 +8060,17 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005152ae	function	fn_005152ae					none
 0x0051530c	function	tAIECCMOfficer::tAIECCMOfficer	tAIECCMOfficer				rtti
 0x0051536e	function	fn_0051536e	tAIECMOfficer	?vfunction3@tAIECMOfficer@@UAE_NXZ	claim		none
-0x00515397	function	fn_00515397	tAIECCMOfficer	?vfunction2@tAIECCMOfficer@@UAEXPAHH@Z	claim		vtable
+0x00515397	function	fn_00515397	tAIECCMOfficer	?vfunction2@tAIECCMOfficer@@UAEXPAHH@Z	claim		none
 0x00515599	function	tAIECCMOfficer::vfunction3_for_tExtraEnergyRequest	tAIECCMOfficer	?vfunction3_for_tExtraEnergyRequest@tAIECCMOfficer@@UAEMXZ	claim		claim
 0x005155bf	function	fn_005155bf	tAIECCMOfficer	?vfunction2@tAIECCMOfficer@@UAEXXZ	claim		none
 0x00515676	function	tAIECMOfficer::tAIECMOfficer	tAIECMOfficer				rtti
-0x005156d8	function	fn_005156d8	tAIECMOfficer	?vfunction2@tAIECMOfficer@@UAEXPAHH@Z	claim		vtable
+0x005156d8	function	fn_005156d8	tAIECMOfficer	?vfunction2@tAIECMOfficer@@UAEXPAHH@Z	claim		none
 0x005158f0	function	fn_005158f0	tAIECMOfficer	?fn_005240fa@tAIECMOfficer@@UAE_NM@Z	claim		none
 0x0051593b	function	fn_0051593b	tAIECMOfficer				vtable
 0x005159ba	function	tAIECMOfficer::vfunction6_for_tExtraEnergyRequest	tAIECMOfficer	?vfunction6_for_tExtraEnergyRequest@tAIECMOfficer@@UAEMXZ	claim		claim
 0x005159be	function	fn_005159be		?fn_005159be@fn_005159be_owner@@QBEFXZ	claim		none
 0x00515a0d	function	tAIFighterOfficer::tAIFighterOfficer	tAIFighterOfficer				rtti
-0x00515a29	function	fn_00515a29	tAIFighterOfficer	?vfunction2@tAIFighterOfficer@@UAEXPAHH@Z	claim		vtable
+0x00515a29	function	fn_00515a29	tAIFighterOfficer	?vfunction2@tAIFighterOfficer@@UAEXPAHH@Z	claim		none
 0x00515bab	function	fn_00515bab	tAIFighterOfficer				vtable
 0x00515c3d	function	fn_00515c3d					none
 0x00515daa	function	tAIHelmOfficer::~tAIHelmOfficer	tAIHelmOfficer	??1tAIHelmOfficer@@UAE@XZ	claim		claim
@@ -8101,13 +8101,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00517e85	function	fn_00517e85					none
 0x00517edc	function	fn_00517edc		?fn_00517edc@tAIHelmOfficer@@QAEXPAVtObject_00525081@@@Z	callers		none
 0x00517f43	function	tAIHETOfficer::tAIHETOfficer	tAIHETOfficer				rtti
-0x00517f6e	function	fn_00517f6e	tAIHETOfficer	?vfunction2@tAIHETOfficer@@UAEXPAHH@Z	claim		vtable
+0x00517f6e	function	fn_00517f6e	tAIHETOfficer	?vfunction2@tAIHETOfficer@@UAEXPAHH@Z	claim		none
 0x0051819f	function	fn_0051819f	tAIHETOfficer	?fn_0051819f@tAIHETOfficer@@QAE_NXZ	claim		none
 0x005181db	function	tAIHitAndRunOfficer::tAIHitAndRunOfficer	tAIHitAndRunOfficer				rtti
-0x00518231	function	fn_00518231	tAIHitAndRunOfficer	?vfunction2@tAIHitAndRunOfficer@@UAEXPAHH@Z	claim		vtable
+0x00518231	function	fn_00518231	tAIHitAndRunOfficer	?vfunction2@tAIHitAndRunOfficer@@UAEXPAHH@Z	claim		none
 0x005183e6	function	tAIHitAndRunOfficer::vfunction3_for_tExtraEnergyRequest	tAIHitAndRunOfficer	?vfunction3_for_tExtraEnergyRequest@tAIHitAndRunOfficer@@UAEMXZ	claim		claim
 0x0051840c	function	fn_0051840c	tAIHitAndRunOfficer	?fn_005240fa@tAIHitAndRunOfficer@@UAE_NM@Z	claim		none
-0x0051842c	function	fn_0051842c	tAIHitAndRunOfficer	?vfunction2@tAIHitAndRunOfficer@@UAEXXZ	claim		vtable
+0x0051842c	function	fn_0051842c	tAIHitAndRunOfficer	?vfunction2@tAIHitAndRunOfficer@@UAEXXZ	claim		none
 0x00518603	function	tAIECMOfficer::vfunction3_for_tExtraEnergyRequest	tAIECMOfficer	?vfunction3_for_tExtraEnergyRequest@tAIECMOfficer@@UAEMXZ	claim		claim
 0x0051863f	function	fn_0051863f		??0fn_0051863f_Holder@@QAE@JMM@Z	claim		none
 0x0051872f	function	fn_0051872f		??0fn_0051872f_Holder@@QAE@XZ	claim		none
@@ -8140,12 +8140,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051a0a7	function	fn_0051a0a7	tAIOfficer	?vfunction4@tAIOfficer@@UAEXH@Z	claim		none
 0x0051a0b1	function	fn_0051a0b1					none
 0x0051a1d5	function	tAIPlanetKillerOfficer::tAIPlanetKillerOfficer	tAIPlanetKillerOfficer	??0tAIPlanetKillerOfficer@@QAE@H@Z	claim		claim
-0x0051a1ed	function	fn_0051a1ed	tAIPlanetKillerOfficer	?vfunction2@tAIPlanetKillerOfficer@@UAEXPAHH@Z	claim		vtable
+0x0051a1ed	function	fn_0051a1ed	tAIPlanetKillerOfficer	?vfunction2@tAIPlanetKillerOfficer@@UAEXPAHH@Z	claim		none
 0x0051a361	function	fn_0051a361	tAIPlanetKillerOfficer	?vfunction3@tAIPlanetKillerOfficer@@UAE_NXZ	claim		none
 0x0051a3b9	function	tAIRepairOfficer::tAIRepairOfficer	tAIRepairOfficer	??0tAIRepairOfficer@@QAE@H@Z	claim		claim
 0x0051a3d1	function	fn_0051a3d1	tAIRepairOfficer	?vfunction3@tAIRepairOfficer@@UAE_NXZ	claim		none
-0x0051a3fa	function	fn_0051a3fa	tAIRepairOfficer	?vfunction2@tAIRepairOfficer@@UAEXPAHH@Z	claim		vtable
-0x0051a5d0	function	tAISeekingWeaponDefenseOfficer::tAISeekingWeaponDefenseOfficer	tAISeekingWeaponDefenseOfficer	??0tAISeekingWeaponDefenseOfficer@@QAE@H@Z	claim		rtti
+0x0051a3fa	function	fn_0051a3fa	tAIRepairOfficer	?vfunction2@tAIRepairOfficer@@UAEXPAHH@Z	claim		none
+0x0051a5d0	function	tAISeekingWeaponDefenseOfficer::tAISeekingWeaponDefenseOfficer	tAISeekingWeaponDefenseOfficer	??0tAISeekingWeaponDefenseOfficer@@QAE@H@Z	claim		claim
 0x0051a6a3	function	fn_0051a6a3	tAISeekingWeaponDefenseOfficer	?vfunction3@tAISeekingWeaponDefenseOfficer@@UAE_NXZ	claim		none
 0x0051a6cc	function	fn_0051a6cc	tAISeekingWeaponDefenseOfficer				vtable
 0x0051a91b	function	fn_0051a91b	tAISeekingWeaponDefenseOfficer	?fn_005240fa@tAISeekingWeaponDefenseOfficer@@UAE_NM@Z	claim		none
@@ -8164,21 +8164,21 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051ace0	function	fn_0051ace0	tAIShieldReinforcementOfficer	?vfunction2@tAIShieldReinforcementOfficer@@UAEXXZ	claim		none
 0x0051adea	function	tAIShieldReinforcementOfficer::vfunction6_for_tExtraEnergyRequest	tAIShieldReinforcementOfficer	?vfunction6_for_tExtraEnergyRequest@tAIShieldReinforcementOfficer@@UAEMXZ	claim		claim
 0x0051ae36	function	tAIShuttleOfficer::tAIShuttleOfficer	tAIShuttleOfficer				rtti
-0x0051ae87	function	fn_0051ae87	tAIShuttleOfficer	?vfunction2@tAIShuttleOfficer@@UAEXPAHH@Z	claim		vtable
+0x0051ae87	function	fn_0051ae87	tAIShuttleOfficer	?vfunction2@tAIShuttleOfficer@@UAEXPAHH@Z	claim		none
 0x0051b071	function	fn_0051b071		?fn_0051b071@@YA_NPAVfn_0051b071_Object@@H@Z	claim		none
 0x0051b0a4	function	fn_0051b0a4		?fn_0051b0a4@@YA_NPAVtObject_0042496f@@G@Z	claim		none
 0x0051b112	function	fn_0051b112		?fn_0051b112@@YA_NPAVtObject_0042496f@@@Z	claim		none
 0x0051b152	function	fn_0051b152	tAIShuttleOfficer	?vfunction3@tAIShuttleOfficer@@UAE_NXZ	claim		none
 0x0051b1b8	function	tAITBombOfficer::tAITBombOfficer	tAITBombOfficer				rtti
 0x0051b226	function	fn_0051b226	tAITBombOfficer	?vfunction5@tAITBombOfficer@@UAEXPAVtObject_00525081@@@Z	claim		none
-0x0051b230	function	fn_0051b230	tAITBombOfficer	?vfunction2@tAITBombOfficer@@UAEXPAHH@Z	claim		vtable
+0x0051b230	function	fn_0051b230	tAITBombOfficer	?vfunction2@tAITBombOfficer@@UAEXPAHH@Z	claim		none
 0x0051b5ba	function	fn_0051b5ba	tAITractorOfficer	?fn_005240fa@tAITractorOfficer@@UAE_NM@Z	claim		none
-0x0051b5cc	function	fn_0051b5cc	tAITBombOfficer	?vfunction2@tAITBombOfficer@@UAEXXZ	claim		vtable
+0x0051b5cc	function	fn_0051b5cc	tAITBombOfficer	?vfunction2@tAITBombOfficer@@UAEXXZ	claim		none
 0x0051b6a2	function	tAITractorOfficer::tAITractorOfficer	tAITractorOfficer				rtti
 0x0051b70e	function	fn_0051b70e	tAITractorOfficer	?vfunction6@tAITractorOfficer@@UAEXXZ	claim		none
 0x0051b713	function	fn_0051b713	tAITractorOfficer	?vfunction7@tAITractorOfficer@@UAEXXZ	claim		none
 0x0051b718	function	fn_0051b718	tAITractorOfficer				vtable
-0x0051bb69	function	fn_0051bb69	tAITractorOfficer	?vfunction2@tAITractorOfficer@@UAEXXZ	claim		vtable
+0x0051bb69	function	fn_0051bb69	tAITractorOfficer	?vfunction2@tAITractorOfficer@@UAEXXZ	claim		none
 0x0051bc19	function	tAITractorOfficer::vfunction6_for_tExtraEnergyRequest	tAITractorOfficer	?vfunction6_for_tExtraEnergyRequest@tAITractorOfficer@@UAEMXZ	claim		claim
 0x0051bc55	function	tAITransportOfficer::tAITransportOfficer	tAITransportOfficer	??0tAITransportOfficer@@QAE@H@Z	claim		claim
 0x0051bc86	function	tAITBombOfficer::scalar_deleting_destructor	tAITBombOfficer				rtti
@@ -8190,14 +8190,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051bf3a	function	tAIAdmiral::~tAIAdmiral	tAIAdmiral	??1tAIAdmiral@@UAE@XZ	claim		claim
 0x0051bf99	function	fn_0051bf99	tAIAdmiral	?fn_0051bf99@tAIAdmiral@@QAE_NHH@Z	claim		none
 0x0051bfce	function	fn_0051bfce	tAIAdmiral	?fn_0051bfce@tAIAdmiral@@QAEHH@Z	claim		none
-0x0051bfdc	function	fn_0051bfdc		?fn_0051bfdc@tAIAdmiral@@QAEXXZ	claim		none
+0x0051bfdc	function	fn_0051bfdc	tAIAdmiral	?fn_0051bfdc@tAIAdmiral@@QAEXXZ	claim		none
 0x0051c18a	function	fn_0051c18a		?fn_0051c18a@tAIAdmiral@@QAEXXZ	add		none
 0x0051c1e1	function	fn_0051c1e1		?fn_0051c1e1@tAIAdmiral@@QAEXPAX@Z	add		none
 0x0051c1f3	function	fn_0051c1f3	tAIAdmiral	?fn_0051c1f3@tAIAdmiral@@QAEXJ@Z	claim		none
 0x0051c210	function	fn_0051c210		?fn_0051c210@tAIAdmiral@@QAEXPAVtObject_00423831_entity@@@Z	add		none
 0x0051c257	function	fn_0051c257	tAIAdmiral	?fn_0051c257@tAIAdmiral@@QAEPAVtEntity@@J@Z	claim		none
 0x0051c280	function	fn_0051c280					none
-0x0051c2a0	function	fn_0051c2a0		?fn_0051c2a0@tAIAdmiral@@QAEXXZ	claim		none
+0x0051c2a0	function	fn_0051c2a0	tAIAdmiral	?fn_0051c2a0@tAIAdmiral@@QAEXXZ	claim		none
 0x0051c5b6	function	fn_0051c5b6	tAIAdmiral	?vfunction3@tAIAdmiral@@UAEXXZ	claim		none
 0x0051c5d1	function	fn_0051c5d1		?fn_0051c5d1@tAIAdmiral@@QAEDHPAVtShipCommand@@@Z	add		none
 0x0051c5f2	function	fn_0051c5f2					none
@@ -10622,7 +10622,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055d609	function	fn_0055d609					none
 0x0055d636	function	tChatChannel::~tChatChannel	tChatChannel	??1tChatChannel@@UAE@XZ	callers		rtti
 0x0055d656	function	fn_0055d656					none
-0x0055d699	function	tChatChannel::tChatChannel	tChatChannel	??0tChatChannel@@QAE@ABV0@@Z	claim		rtti
+0x0055d699	function	tChatChannel::tChatChannel	tChatChannel	??0tChatChannel@@QAE@ABV0@@Z	claim		claim
 0x0055d72a	function	tChatChannel::scalar_deleting_destructor	tChatChannel				rtti
 0x0055d746	function	fn_0055d746					none
 0x0055d806	function	fn_0055d806		?fn_0055d806@fn_0055d806_owner@@QAEHH@Z	claim		none

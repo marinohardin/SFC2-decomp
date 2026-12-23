@@ -69,6 +69,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0044715d	FUN_0044715d	unsorted/fn_00447000.cpp	registers	99.722	3	0	
 0x004472bc	FUN_004472bc	unsorted/fn_00447000.cpp	registers	99.808	2	0	
 0x00448235	tShipSystemsExt::tShipSystemsExt	unsorted/tShipSystemsExt.cpp	structural	61.900	279	0	
+0x00449c58	tShipSystemsExt::vfunction13	unsorted/fn_0044987A.cpp	structural	19.444	319	0	
 0x0044abb8	tShipSystemsExt::vfunction177	unsorted/fn_0044A000.cpp	structural	77.321	21	0	
 0x0044c35d	FUN_0044c35d	unsorted/fn_0044C000.cpp	structural	18.645	1181	0	
 0x0044cdbc	tShipSystemsExt::vfunction130	unsorted/fn_0044C000.cpp	structural	81.083	9	0	
@@ -127,6 +128,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004c5ad6	FUN_004c5ad6	unsorted/tHelpWinMgr_SFC__tFrame.cpp	structural	82.857	4	0	
 0x004c71fc	tListBox_Select::vfunction44	unsorted/tListBox_Select.cpp	structural	17.276	523	0	
 0x004c788f	tQuickTipMgr_SFC::tQuickTipText::vfunction8	unsorted/tQuickTipMgr_SFC__tQuickTipText.cpp	structural	61.714	35	0	
+0x004c7f07	tScrollBarButton::vfunction37	unsorted/tScrollBarButton.cpp	reference-only	99.951	1	1	
 0x004c8780	tScrollBar::vfunction37	unsorted/tScrollBar.cpp	reference-only	99.971	1	1	
 0x004cae98	tSFCAppConnector::~tSFCAppConnector	unsorted/tSFCAppConnector.cpp	structural	8.473	91	0	
 0x004cc2fe	tSFCStatic::vfunction24_for_tVisNotifiee	unsorted/tSFCStatic.cpp	reference-only	99.939	1	1	
@@ -148,7 +150,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004e6b9f	tPhotonTube::vfunction142	unsorted/tPhotonTube.cpp	structural	68.269	10	0	
 0x004ea775	tPPD::vfunction133	unsorted/tPPD.cpp	structural	25.814	35	0	
 0x004ecfb3	FUN_004ecfb3	unsorted/tFx_Base.cpp	structural	95.745	6	0	
-0x004efec1	tFx_Drone::vfunction16	unsorted/tFx_Drone.cpp	structural	98.031	12	0	
 0x004fa58f	FUN_004fa58f	unsorted/fn_004FA000.cpp	stack	99.662	4	0	
 0x004faa22	FUN_004faa22	unsorted/fn_004FA000.cpp	stack	99.657	4	0	
 0x004faeb6	FUN_004faeb6	unsorted/fn_004FA000.cpp	stack	99.662	4	0	
@@ -175,6 +176,10 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00512d7e	FUN_00512d7e	unsorted/tAIPhaserOfficer.cpp	structural	49.491	40	0	
 0x0051460b	tAIWeaponOfficer::vfunction16_for_tAIOfficer	unsorted/tAIWeaponOfficer.cpp	structural	95.926	8	0	
 0x00514f4b	tAIDefensiveOfficer::vfunction6_for_tAIOfficer	unsorted/tAIDefensiveOfficer.cpp	structural	58.292	22	0	
+0x00515a29	tAIFighterOfficer::vfunction2	unsorted/tAIFighterOfficer.cpp	structural	29.208	200	0	
+0x00517f6e	tAIHETOfficer::vfunction2	unsorted/tAIHETOfficer.cpp	structural	36.156	241	0	
+0x0051b230	tAITBombOfficer::vfunction2_for_tAITransportOfficer	unsorted/tAITBombOfficer.cpp	structural	10.166	669	0	
+0x0051c2a0	FUN_0051c2a0	unsorted/tAIAdmiral.cpp	structural	29.515	401	0	
 0x0051d97a	tClientThread::scalar_deleting_destructor	unsorted/tClientThread.cpp	structural	8.235	18	0	
 0x0051dae7	tAICaptain::tAICaptain	unsorted/tAICaptain.cpp	structural	10.020	1237	0	
 0x0051e454	tAICaptain::vfunction3	unsorted/tAICaptain.cpp	order	98.361	2	0	
