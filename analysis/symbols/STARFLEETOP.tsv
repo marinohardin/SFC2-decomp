@@ -18700,7 +18700,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a5c80	function	tTexBmp::mReadBMP	tTexBmp	?mReadBMP@tTexBmp@@MAEXPAVtBasicFile@@@Z	claim		claim
 0x006a5f50	function	tTexBmp::mReadPCX	tTexBmp	?mReadPCX@tTexBmp@@MAEXPAVtBasicFile@@@Z	claim		claim
 0x006a62f0	function	tTexBmp::mLock	tTexBmp	?mLock@tTexBmp@@QAE_NXZ	claim		claim
-0x006a6500	function	tTexBmp::mUnlock	tTexBmp	?mUnlock@tTexBmp@@QAEEXZ	add		sdk
+0x006a6500	function	tTexBmp::mUnlock	tTexBmp	?mUnlock@tTexBmp@@QAEEXZ	claim		sdk
 0x006a65b0	function	twDLLMgrBase::twDLLMgrBase_Constructor_or_Destructor	twDLLMgrBase				rtti
 0x006a65d0	function	fn_006a65d0	twView3DMgrDLL				vtable
 0x006a6680	function	fn_006a6680	twView3DMgrDLL				vtable
