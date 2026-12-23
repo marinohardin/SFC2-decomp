@@ -973,6 +973,40 @@ void tPhaserBank::vfunction65(char param_1)
         field_fc = param_1;
 }
 
+// FUNCTION: STARFLEETOP 0x004e39c1
+void tPhaserBank::fn_004e39c1()
+{
+    // HYPOTHESIS: sorts the timers of phaser types 12 and 13, four to a bank: first each bank's
+    // four in ascending order, then the banks by their lowest.
+    if (fWeaponType == 12 || fWeaponType == 13)
+    {
+        int n = vfunction106();
+        int i;
+        for (i = 0; i < n * 4; i += 4)
+        {
+            for (int j = 0; j < 4; j++)
+            {
+                for (int k = j + 1; k < 4; k++)
+                {
+                    if (field_480[i + j] > field_480[i + k])
+                        fn_004d871f(&field_480[i + j], &field_480[i + k]);
+                }
+            }
+        }
+        for (i = 0; i < n * 4; i += 4)
+        {
+            for (int k = i + 4; k < n * 4; k += 4)
+            {
+                if (field_480[i] > field_480[k])
+                {
+                    for (int m = 0; m < 4; m++)
+                        fn_004d871f(&field_480[i + m], &field_480[k + m]);
+                }
+            }
+        }
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x004e3acd
 int tPhaserBank::vfunction133()
 {
