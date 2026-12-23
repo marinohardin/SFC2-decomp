@@ -61,6 +61,17 @@ public:
 	unsigned long field_0038;
 };
 
+// Inline: Gouraud (0x006b0320) has it expanded in place, and the order blue, green, red comes from there.
+// HYPOTHESIS: 0x006b0b00 is the out-of-line copy of this same body (not compared yet).
+inline unsigned long tGLPixFmt::operator()( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4 ) const
+{
+	unsigned long pixel = ( ( param_3 & 0xff ) >> field_001c.field_0004 ) << field_001c.field_0008;
+	pixel |= ( ( param_2 & 0xff ) >> field_0010.field_0004 ) << field_0010.field_0008;
+	pixel |= ( ( param_1 & 0xff ) >> field_0004.field_0004 ) << field_0004.field_0008;
+	pixel |= ( ( param_4 & 0xff ) >> field_0028.field_0004 ) << field_0028.field_0008;
+	return pixel;
+}
+
 typedef char tGLPixFmt_tComponent_size_is_0xc[ sizeof( tGLPixFmt::tComponent ) == 0xc ? 1 : -1 ];
 typedef char tGLPixFmt_size_is_0x3c[ sizeof( tGLPixFmt ) == 0x3c ? 1 : -1 ];
 

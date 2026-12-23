@@ -18873,7 +18873,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006afe20	function	fn_006afe20		?Flat_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	add		none
 0x006afff0	function	fn_006afff0		?Flat_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z	add		none
 0x006b01c0	function	fn_006b01c0		?Flat_Tex_ColorKey@@YAXHPAGJJJ@Z	claim		none
-0x006b0320	function	fn_006b0320		?Gouraud@@YAXHPAGJJJ@Z	add		none
+0x006b0320	function	fn_006b0320		?Gouraud@@YAXHPAGJJJ@Z	claim		none
 0x006b0570	function	fn_006b0570		?Flat@@YAXHPAGK@Z	add		none
 0x006b05f0	function	fn_006b05f0					none
 0x006b0b00	function	tGLPixFmt::operator()	tGLPixFmt	??RtGLPixFmt@@QBEKKKKK@Z	add		sdk
