@@ -2360,7 +2360,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00441ff0	function	tNetMsg_kAddItemToStores::~tNetMsg_kAddItemToStores	tNetMsg_kAddItemToStores	?fn_00441ff0@tNetMsg_kAddItemToStores@@QAEXHHH@Z	claim		rtti
 0x00442079	function	tNetMsg_kSetItemInStores::~tNetMsg_kSetItemInStores	tNetMsg_kSetItemInStores	?fn_00442079@tNetMsg_kSetItemInStores@@QAEXHHH@Z	claim		rtti
 0x00442102	function	tNetMsg_kGetItemAmountFromStores::~tNetMsg_kGetItemAmountFromStores	tNetMsg_kGetItemAmountFromStores	?fn_00442102@tNetMsg_kGetItemAmountFromStores@@QAEXHHH@Z	claim		rtti
-0x00442185	function	tNetMsg_kGetItemAmountFromStores::~tNetMsg_kGetItemAmountFromStores	tNetMsg_kGetItemAmountFromStores				rtti
+0x00442185	function	tNetMsg_kGetItemAmountFromStores::~tNetMsg_kGetItemAmountFromStores	tNetMsg_kGetItemAmountFromStores	?fn_00442185@tNetMsg_kGetItemAmountFromStores@@QAEXHHH@Z	claim		rtti
 0x00442208	function	tNetMsg_kGetItemAmountFromStoresAtMark::~tNetMsg_kGetItemAmountFromStoresAtMark	tNetMsg_kGetItemAmountFromStoresAtMark	?fn_00442208@tNetMsg_kGetItemAmountFromStoresAtMark@@QAEXHHMH@Z	claim		rtti
 0x004422a5	function	tNetMsg_kClearPreviousStoresTrigger::~tNetMsg_kClearPreviousStoresTrigger	tNetMsg_kClearPreviousStoresTrigger	?fn_004422a5@tNetMsg_kClearPreviousStoresTrigger@@QAEXHH@Z	claim		rtti
 0x00442325	function	fn_00442325					none
@@ -2383,7 +2383,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004429a1	function	fn_004429a1		?fn_004429a1@tNetMsg_kAddItemToStores@@QAEXHHH@Z	add		none
 0x00442a2d	function	fn_00442a2d	tNetMsg_kSetItemInStores	?fn_00442a2d@tNetMsg_kSetItemInStores@@QAEXJJJ@Z	claim		none
 0x00442a5f	function	fn_00442a5f		?fn_00442a5f@tNetMsg_kGetItemAmountFromStores@@QAEXHHH@Z	add		none
-0x00442a96	function	fn_00442a96					none
+0x00442a96	function	fn_00442a96		?fn_00442a96@tNetMsg_kGetItemAmountFromStores@@QAEXHHH@Z	add		none
 0x00442acd	function	fn_00442acd	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	?fn_00442acd@tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT@@QAEXHHHH_N@Z	claim		none
 0x00442b35	function	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT::mGetMap	tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT	?mGetMap@tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
 0x00442b3b	function	fn_00442b3b		?fn_00442b3b@tNetMsg_kGetItemAmountFromStoresAtMark@@QAEXHHHH@Z	add		none
