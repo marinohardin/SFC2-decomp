@@ -6,6 +6,8 @@
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/tObject_0040ce21.h"
 
+long fn_004d3551( long arg1, long arg2 );
+
 // The panel's name, a pointer to a string.
 extern const char *g_0084d1a4;
 
@@ -13,6 +15,7 @@ extern const char *g_0084d1a4;
 class tMultiPhaserBPanel : public tMultiplePanel
 {
 public:
+	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7
 };
@@ -33,6 +36,35 @@ void tMultiPhaserBPanel::vfunction8()
 	}
 	fn_004d3564( "A6_PHASERB", "PhaserBRadio", mode );
 	static tObject_0040ce21 marker( "A6 multi phaser" );
+}
+
+// FUNCTION: STARFLEETOP 0x0049508f
+void tMultiPhaserBPanel::vfunction5( int *p )
+{
+	if( *p != 0x100ae )
+		return;
+	int mode = fn_004d3551( (long)"A6_PHASERB", (long)"PhaserBRadio" ) - 1;
+	tBaseWeapon *pWeapon = 0;
+	switch( mode )
+	{
+	case 0:
+		{
+			while( (pWeapon = vfunction9( (int)pWeapon )) != 0 )
+				pWeapon->vfunction63();
+			static tObject_0040ce21 marker( "A6 multi phaserB offline" );
+		}
+		break;
+	case 1:
+		{
+			while( (pWeapon = vfunction9( (int)pWeapon )) != 0 )
+			{
+				pWeapon->vfunction62();
+				vfunction2( 1 );
+			}
+			static tObject_0040ce21 marker( "A6 multi phaserB online" );
+		}
+		break;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0049515d
