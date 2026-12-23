@@ -40,6 +40,29 @@ public:
 		// x below and above the clip rectangle; 0x800 and 0x1000, y; 0x2000, z below -w; 0x4000,
 		// z above w.
 		unsigned int	field_0x00;
+	// MATCH-ONLY: a unit that defines tView3DExt_vertex_unions before its first include sees the
+	// record as its assignment shows it (0x006b8c30): the four words at +0x04 are copied as a
+	// tPoint4 and again as an array, the four at +0x14 twice, both times as a tPoint4. The
+	// other units (fn_006ABEB0.cpp, fn_006AD000.cpp) still read the same words as plain floats.
+	#if defined( tView3DExt_vertex_unions )
+		union
+		{
+			tPoint4		field_0x04;    // x, y, z, w
+			float		field_0x04_array[4];
+		};
+		union
+		{
+			tPoint4		field_0x14;    // w (+0x20): 1 / w, cached
+			tPoint4		field_0x14_point;
+		};
+		// HYPOTHESIS: two members of four bytes each; nothing shows their types
+		float			field_0x24;
+		float			field_0x28;
+		float			field_0x2c;    // the view's +0x1ef4 (vfunction71)
+		float			field_0x30;    // the view's +0x1ef8
+		// HYPOTHESIS: a colour point; tPoint3's operator= makes the record's assignment memberwise
+		tPoint3			field_0x34;    // colour (vfunction71)
+	#else
 		float			field_0x04;    // x
 		float			field_0x08;    // y
 		float			field_0x0c;    // z
@@ -52,6 +75,7 @@ public:
 		float			field_0x34;    // colour (vfunction71)
 		float			field_0x38;
 		float			field_0x3c;
+	#endif
 	};
 
 	// The 0x40-byte member at the view's +0x1eec (class name from the SDK's symbol of mInit,

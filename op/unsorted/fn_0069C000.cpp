@@ -1,6 +1,277 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0069C000.cpp
-// Functions: 0x0069c250 to 0x0069cfaa, 20 in op/UNITS.tsv
+// Functions: 0x0069c250 to 0x0069cfaa in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+#define tvectormath_all_members
+#include "Tiger/tvectormath.h"
+#include <math.h>
+
+// FUNCTION: STARFLEETOP 0x0069c250
+void tMatrix::mIdentity(void)
+{
+	fM[0][0] = 1.0f;	fM[0][1] = 0.0f;	fM[0][2] = 0.0f;	fM[0][3] = 0.0f;
+	fM[1][0] = 0.0f;	fM[1][1] = 1.0f;	fM[1][2] = 0.0f;	fM[1][3] = 0.0f;
+	fM[2][0] = 0.0f;	fM[2][1] = 0.0f;	fM[2][2] = 1.0f;	fM[2][3] = 0.0f;
+	fM[3][0] = 0.0f;	fM[3][1] = 0.0f;	fM[3][2] = 0.0f;	fM[3][3] = 1.0f;
+	fIdentity = kTrue;
+}
+
+// FUNCTION: STARFLEETOP 0x0069c290
+void tMatrix::mRotX(const tAngle angle)
+{
+	const float c = Cosine(angle);
+	const float s = Sine(angle);
+
+	if (fIdentity)
+	{
+		fM[1][1] = fM[2][2] = c;
+		fM[2][1] = s;
+		fM[1][2] = -s;
+	}
+	else
+	{
+		float t;
+		t = fM[0][1];	fM[0][1] = t * c + s * fM[0][2];	fM[0][2] = c * fM[0][2] - t * s;
+		t = fM[1][1];	fM[1][1] = t * c + s * fM[1][2];	fM[1][2] = c * fM[1][2] - t * s;
+		t = fM[2][1];	fM[2][1] = t * c + s * fM[2][2];	fM[2][2] = c * fM[2][2] - t * s;
+		if (!f3x4)
+		{
+			t = fM[3][1];	fM[3][1] = t * c + s * fM[3][2];	fM[3][2] = c * fM[3][2] - t * s;
+		}
+	}
+	fIdentity = kFalse;
+}
+
+// FUNCTION: STARFLEETOP 0x0069c370
+void tMatrix::mRotXRadians(const float radians)
+{
+	const float c = (float)cos(radians);
+	const float s = (float)sin(radians);
+
+	if (fIdentity)
+	{
+		fM[1][1] = fM[2][2] = c;
+		fM[2][1] = s;
+		fM[1][2] = -s;
+	}
+	else
+	{
+		float t;
+		t = fM[0][1];	fM[0][1] = t * c + s * fM[0][2];	fM[0][2] = c * fM[0][2] - t * s;
+		t = fM[1][1];	fM[1][1] = t * c + s * fM[1][2];	fM[1][2] = c * fM[1][2] - t * s;
+		t = fM[2][1];	fM[2][1] = t * c + s * fM[2][2];	fM[2][2] = c * fM[2][2] - t * s;
+		if (!f3x4)
+		{
+			t = fM[3][1];	fM[3][1] = t * c + s * fM[3][2];	fM[3][2] = c * fM[3][2] - t * s;
+		}
+	}
+	fIdentity = kFalse;
+}
+
+// FUNCTION: STARFLEETOP 0x0069c450
+void tMatrix::mRotY(const tAngle angle)
+{
+	const float c = Cosine(angle);
+	const float s = Sine(angle);
+
+	if (fIdentity)
+	{
+		fM[0][0] = fM[2][2] = c;
+		fM[2][0] = -s;
+		fM[0][2] = s;
+	}
+	else
+	{
+		float t;
+		t = fM[0][0];	fM[0][0] = t * c - s * fM[0][2];	fM[0][2] = t * s + c * fM[0][2];
+		t = fM[1][0];	fM[1][0] = t * c - s * fM[1][2];	fM[1][2] = t * s + c * fM[1][2];
+		t = fM[2][0];	fM[2][0] = t * c - s * fM[2][2];	fM[2][2] = t * s + c * fM[2][2];
+		if (!f3x4)
+		{
+			t = fM[3][0];	fM[3][0] = t * c - s * fM[3][2];	fM[3][2] = t * s + c * fM[3][2];
+		}
+	}
+	fIdentity = kFalse;
+}
+
+// FUNCTION: STARFLEETOP 0x0069c530
+void tMatrix::mRotYRadians(const float radians)
+{
+	const float c = (float)cos(radians);
+	const float s = (float)sin(radians);
+
+	if (fIdentity)
+	{
+		fM[0][0] = fM[2][2] = c;
+		fM[0][2] = s;
+		fM[2][0] = -s;
+	}
+	else
+	{
+		float t;
+		t = fM[0][0];	fM[0][0] = t * c - s * fM[0][2];	fM[0][2] = t * s + c * fM[0][2];
+		t = fM[1][0];	fM[1][0] = t * c - s * fM[1][2];	fM[1][2] = t * s + c * fM[1][2];
+		t = fM[2][0];	fM[2][0] = t * c - s * fM[2][2];	fM[2][2] = t * s + c * fM[2][2];
+		if (!f3x4)
+		{
+			t = fM[3][0];	fM[3][0] = t * c - s * fM[3][2];	fM[3][2] = t * s + c * fM[3][2];
+		}
+	}
+	fIdentity = kFalse;
+}
+
+// FUNCTION: STARFLEETOP 0x0069c600
+void tMatrix::mRotZ(const tAngle angle)
+{
+	const float c = Cosine(angle);
+	const float s = Sine(angle);
+
+	if (fIdentity)
+	{
+		fM[0][0] = fM[1][1] = c;
+		fM[1][0] = s;
+		fM[0][1] = -s;
+	}
+	else
+	{
+		float t;
+		t = fM[0][0];	fM[0][0] = t * c + s * fM[0][1];	fM[0][1] = c * fM[0][1] - t * s;
+		t = fM[1][0];	fM[1][0] = t * c + s * fM[1][1];	fM[1][1] = c * fM[1][1] - t * s;
+		t = fM[2][0];	fM[2][0] = t * c + s * fM[2][1];	fM[2][1] = c * fM[2][1] - t * s;
+		if (!f3x4)
+		{
+			t = fM[3][0];	fM[3][0] = t * c + s * fM[3][1];	fM[3][1] = c * fM[3][1] - t * s;
+		}
+	}
+	fIdentity = kFalse;
+}
+
+// FUNCTION: STARFLEETOP 0x0069c6e0
+void tMatrix::mRotZRadians(const float radians)
+{
+	const float c = (float)cos(radians);
+	const float s = (float)sin(radians);
+
+	if (fIdentity)
+	{
+		fM[0][0] = fM[1][1] = c;
+		fM[1][0] = s;
+		fM[0][1] = -s;
+	}
+	else
+	{
+		float t;
+		t = fM[0][0];	fM[0][0] = t * c + s * fM[0][1];	fM[0][1] = c * fM[0][1] - t * s;
+		t = fM[1][0];	fM[1][0] = t * c + s * fM[1][1];	fM[1][1] = c * fM[1][1] - t * s;
+		t = fM[2][0];	fM[2][0] = t * c + s * fM[2][1];	fM[2][1] = c * fM[2][1] - t * s;
+		if (!f3x4)
+		{
+			t = fM[3][0];	fM[3][0] = t * c + s * fM[3][1];	fM[3][1] = c * fM[3][1] - t * s;
+		}
+	}
+	fIdentity = kFalse;
+}
+
+// FUNCTION: STARFLEETOP 0x0069c870
+void tMatrix::mTranslate(const float x, const float y, const float z)
+{
+	if (fIdentity)
+	{
+		fM[0][3] = x;
+		fM[1][3] = y;
+		fM[2][3] = z;
+		fIdentity = kFalse;
+	}
+	else
+	{
+		fM[0][3] += x * fM[0][0] + y * fM[0][1] + z * fM[0][2];
+		fM[1][3] += x * fM[1][0] + y * fM[1][1] + z * fM[1][2];
+		fM[2][3] += x * fM[2][0] + y * fM[2][1] + z * fM[2][2];
+		if (!f3x4)
+		{
+			fM[3][3] += x * fM[3][0] + y * fM[3][1] + z * fM[3][2];
+		}
+		fIdentity = kFalse;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0069c920
+void tMatrix::mForceTranslate(const float x, const float y, const float z)
+{
+	fM[0][3] = x;
+	fM[1][3] = y;
+	fM[2][3] = z;
+	fIdentity = kFalse;
+}
+
+// FUNCTION: STARFLEETOP 0x0069c940
+void tMatrix::mPostTranslate(const float x, const float y, const float z)
+{
+	fM[0][3] += x;
+	fM[1][3] += y;
+	fM[2][3] += z;
+	fIdentity = kFalse;
+}
+
+// FUNCTION: STARFLEETOP 0x0069c970
+void tMatrix::mTransform(tPoint3 &p) const
+{
+	// MATCH-ONLY: y alone in a local, which gives the original's order of the three rows.
+	const float y = fM[1][0] * p.x + fM[1][1] * p.y + fM[1][2] * p.z + fM[1][3];
+	p.mSet(fM[0][0] * p.x + fM[0][1] * p.y + fM[0][2] * p.z + fM[0][3],
+		y,
+		fM[2][0] * p.x + fM[2][1] * p.y + fM[2][2] * p.z + fM[2][3]);
+}
+
+// FUNCTION: STARFLEETOP 0x0069c9d0
+void tMatrix::mTransform(tPoint3 &out, const tPoint3 &in) const
+{
+	out.x = fM[0][0] * in.x + fM[0][1] * in.y + fM[0][2] * in.z + fM[0][3];
+	out.y = fM[1][0] * in.x + fM[1][1] * in.y + fM[1][2] * in.z + fM[1][3];
+	out.z = fM[2][0] * in.x + fM[2][1] * in.y + fM[2][2] * in.z + fM[2][3];
+}
+
+// HYPOTHESIS: the argument names; the exe's symbol gives only three float pointers.
+extern void (*BestTransform)(float *, float *, float *);
+
+// FUNCTION: STARFLEETOP 0x0069ca30
+void tMatrix::mTransform(tPoint4 &out, const tPoint3 &in) const
+{
+	if (!BestTransform)
+	{
+		out.x = fM[0][0] * in.x + fM[0][1] * in.y + fM[0][2] * in.z + fM[0][3];
+		out.y = fM[1][0] * in.x + fM[1][1] * in.y + fM[1][2] * in.z + fM[1][3];
+		out.z = fM[2][0] * in.x + fM[2][1] * in.y + fM[2][2] * in.z + fM[2][3];
+		if (f3x4)
+			out.w = 1.0f;
+		else
+			out.w = fM[3][0] * in.x + fM[3][1] * in.y + fM[3][2] * in.z + fM[3][3];
+	}
+	else
+	{
+		BestTransform((float *)this, (float *)&in, (float *)&out);
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0069cae0
+void tMatrix::mTransform3x3(tPoint3 &out, const tPoint3 &in) const
+{
+	const float x = in.x;
+	const float y = in.y;
+	const float z = in.z;
+	out.x = fM[0][0] * x + fM[0][1] * y + fM[0][2] * z;
+	out.y = fM[1][0] * x + fM[1][1] * y + fM[1][2] * z;
+	out.z = fM[2][0] * x + fM[2][1] * y + fM[2][2] * z;
+}
+
+// FUNCTION: STARFLEETOP 0x0069cbc0
+void tMatrix::mInverseTransform(tPoint3 &out, const tPoint3 &in) const
+{
+	const tPoint3 kIn(in.x - fM[0][3], in.y - fM[1][3], in.z - fM[2][3]);
+	// MATCH-ONLY: y alone in a local, which gives the original's order of the three columns.
+	const float y = fM[0][1] * kIn.x + fM[1][1] * kIn.y + fM[2][1] * kIn.z;
+	out.mSet(fM[0][0] * kIn.x + fM[1][0] * kIn.y + fM[2][0] * kIn.z,
+		y,
+		fM[0][2] * kIn.x + fM[1][2] * kIn.y + fM[2][2] * kIn.z);
+}
