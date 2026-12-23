@@ -24,7 +24,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00413ea8	tPhysicalEntity::vfunction49	Source/entity/entity_physical.cpp	registers	99.769	3	0	
 0x00414602	FUN_00414602	unsorted/fn_00414000.cpp	structural	7.500	89	0	
 0x00414bfa	FUN_00414bfa	unsorted/tEntityShip.cpp	structural	30.849	82	0	
-0x00415b96	FUN_00415b96	unsorted/tEntityShip.cpp	structural	88.638	44	0	
 0x004162b9	tEntityShip::vfunction4	unsorted/tEntityShip.cpp	structural	82.097	59	0	
 0x00416a0e	tEntityShip::vfunction26	unsorted/tEntityShip.cpp	structural	23.668	190	0	
 0x0041cd78	FUN_0041cd78	unsorted/tEntity_DirectFire.cpp	structural	97.612	4	0	
@@ -79,6 +78,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00451f47	tStoresState::~tStoresState	unsorted/tStoresState.cpp	reference-only	99.875	1	1	unnamed: no symbol yet at 0x005f762d
 0x00453471	tIndividualShipSystem::~tIndividualShipSystem	unsorted/tIndividualShipSystem.cpp	structural	83.077	6	0	
 0x00454291	tIndividualShipSystemList::vfunction32	unsorted/tIndividualShipSystemList.cpp	structural	99.333	2	0	
+0x00454403	tTractorSystem::tTractorSystem	unsorted/tTractorSystem.cpp	order	96.850	4	0	
 0x004547a9	tTractorSystem::vfunction63	unsorted/tTractorSystem.cpp	structural	86.630	5	0	
 0x0045860b	FUN_0045860b	unsorted/fn_00458000.cpp	structural	65.870	10	0	
 0x0045ddf7	tState_Campaign::~tState_Campaign	unsorted/tCampaignState.cpp	structural	44.038	21	0	
