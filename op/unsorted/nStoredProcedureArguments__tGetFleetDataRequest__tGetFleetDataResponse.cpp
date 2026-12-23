@@ -1,5 +1,6 @@
 // Unit:      unsorted/nStoredProcedureArguments__tGetFleetDataRequest__tGetFleetDataResponse.cpp
 
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// tBuffer::Read is in unsorted/fn_00428313.cpp
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DateAndTime.h"
