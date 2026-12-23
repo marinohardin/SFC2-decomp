@@ -1,5 +1,9 @@
 #include "unsorted/tEntity_Weapons.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/fn_0069B000.h"
+#include "unsorted/fn_0090be9c_type.h"
 
 void fn_0040ed22(tSFCStream &s, unsigned char mode);
 void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
@@ -22,6 +26,54 @@ void tEntity_DirectFire::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040e689(s);
 	fn_0040eafc(&field_0x248, s, mode, "fHitShip");
 	fn_0040e691(s);
+}
+
+// HYPOTHESIS: picks a point on a ship: the hardpoint (+0x137) of a random weapon that bears on the
+// target, or the zero point. The more weapons bear, the likelier the call to the systems' slot 156,
+// which returns the address of a named point of the model; the original drops that result.
+// FUNCTION: STARFLEETOP 0x0041cc0a
+tPoint3 fn_0041cc0a(tShipSystems *aSystems, tEntity *aTarget, int param_3)
+{
+	tPoint3 point(0.0f, 0.0f, 0.0f);
+	bool bears[25];
+	tBaseWeapon **weapons = (tBaseWeapon **)aSystems->vfunction58();
+	int count = 0;
+	for (int i = 0; i < 25; i++)
+	{
+		if (weapons[i] != 0 && weapons[i]->vfunction132((int)aTarget))
+		{
+			count++;
+			bears[i] = true;
+		}
+		else
+			bears[i] = false;
+	}
+	float chance;
+	if (count > 0)
+		chance = (float)count / ((float)count + 3.0f);
+	else
+		chance = 0.0f;
+	if (frand() > chance)
+	{
+		fn_0090be9c_type *source = g_0090be9c;
+		int pick = (double)source->vfunction7() * count / (double)source->field_20;
+		for (int j = 0; j < 25; j++)
+		{
+			if (weapons[j] != 0 && bears[j] == true)
+			{
+				if (--pick <= 0)
+				{
+					// HYPOTHESIS: the original copies the point through a temporary, as an inlined
+					// accessor that returns it by value would.
+					point = tPoint3(*(tPoint3 *)&weapons[j]->pad_136[0x137 - 0x136]);
+					break;
+				}
+			}
+		}
+	}
+	else
+		aSystems->vfunction157(param_3);
+	return point;
 }
 
 extern double g_0090bef0;

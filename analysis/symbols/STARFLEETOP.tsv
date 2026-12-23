@@ -978,7 +978,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041cb02	function	tEntity_DirectFire::~tEntity_DirectFire	tEntity_DirectFire				rtti
 0x0041cb67	function	fn_0041cb67	tEntity_DirectFire	?vfunction11@tEntity_DirectFire@@UAEXAAVtSFCStream@@K@Z	claim		none
 0x0041cbb6	function	fn_0041cbb6					none
-0x0041cc0a	function	fn_0041cc0a					none
+0x0041cc0a	function	fn_0041cc0a		?fn_0041cc0a@@YA?AUtPoint3@@PAVtShipSystems@@PAVtEntity@@H@Z	claim		none
 0x0041cd31	function	fn_0041cd31					none
 0x0041cd78	function	fn_0041cd78					none
 0x0041cf1d	function	fn_0041cf1d	tEntity_DirectFire				vtable
