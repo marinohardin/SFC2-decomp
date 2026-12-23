@@ -2230,7 +2230,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043d35f	function	tValueI<tString>::scalar_deleting_destructor	tValueI<tString>				rtti
 0x0043d3b3	function	fn_0043d3b3	tRepairableShipSystem	?vfunction86@tRepairableShipSystem@@UAEHH@Z	claim		none
 0x0043d46d	function	fn_0043d46d	tRepairableShipSystem	?vfunction89@tRepairableShipSystem@@UAEXXZ	claim		none
-0x0043d541	function	fn_0043d541	tRepairableShipSystem				vtable
+0x0043d541	function	fn_0043d541	tRepairableShipSystem	?vfunction90@tRepairableShipSystem@@UAEMMH@Z	claim		vtable
 0x0043d64b	function	fn_0043d64b	tRepairableShipSystem	?vfunction88@tRepairableShipSystem@@UAEXXZ	claim		none
 0x0043d657	function	fn_0043d657	tRepairableShipSystem	?vfunction51@tRepairableShipSystem@@UAEXXZ	claim		none
 0x0043d66b	thunk	fn_0043d66b	tRepairableShipSystem				vtable

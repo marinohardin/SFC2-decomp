@@ -68,6 +68,48 @@ void tRepairableShipSystem::vfunction89()
         field_58 = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0043d541
+float tRepairableShipSystem::vfunction90(float param_1, int param_2)
+{
+    static fn_0040ce21_type marker("This big?");
+    field_60 += param_1;
+    if (field_58 != 0)
+    {
+        // HYPOTHESIS: the system being repaired is a repairable one (slot 89 is called on it).
+        tRepairableShipSystem* p = (tRepairableShipSystem*)vfunction44(field_58);
+        if (p == 0)
+            return vfunction95();
+        float amount = field_60;
+        field_60 = 0.0f;
+        field_60 = p->vfunction90(amount, 1);
+        if (field_60 > 0.0f)
+        {
+            if (field_5c & 6)
+            {
+                vfunction89();
+                if (field_58 == 0)
+                    return vfunction95();
+            }
+            else
+                return vfunction95();
+        }
+    }
+    else
+    {
+        if (vfunction46() == true)
+            return vfunction95();
+        int boxes = field_14 / 128;
+        while (field_10 < field_74 && boxes * field_70 < field_60)
+        {
+            field_60 -= field_70;
+            vfunction47(1);
+        }
+        if (field_10 >= field_74)
+            return vfunction95();
+    }
+    return 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x0043d64b
 void tRepairableShipSystem::vfunction88()
 {
