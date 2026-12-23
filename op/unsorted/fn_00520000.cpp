@@ -66,9 +66,8 @@ tAIData::tAIData(char param_1, int param_2)
 
 #include "unsorted/tETrait.h"
 
-// Slot 1 of tETrait's vftable, which tAIData's shares; tBasicFile::mDispose has the same body, and
-// its callers reach this address too.
-// FUNCTION: STARFLEETOP 0x00520990
+// Slot 1 of tETrait's vftable, which tAIData's shares: 0x00520990. tBasicFile::mDispose has the
+// same body and holds the claim (Tiger/tbasicfile.h).
 int tETrait::vfunction2()
 {
     delete this;
