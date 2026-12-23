@@ -29,8 +29,7 @@ void tAIPlanetKillerOfficer::vfunction2(int *param_1, int param_2)
 	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(fShipID);
 	if (param_2 != -1)
 	{
-		tEntityShip *target = (tEntityShip *)g_008e1060.fn_0042496f(param_2);
-		if (target && ship)
+		if (g_008e1060.fn_0042496f(param_2) && ship)
 		{
 			// HYPOTHESIS: the original passes the point by value, through tPoint3's copy constructor
 			// at 0x00412f08; 0x004255b5 is declared with the point's three words apart, so they are
@@ -45,7 +44,8 @@ void tAIPlanetKillerOfficer::vfunction2(int *param_1, int param_2)
 				tEntityShip *entity = (tEntityShip *)g_008e1060.fn_004249c0((*list)[i]);
 				if (!entity || entity == ship)
 					continue;
-				short angle = gObject_0096eca8.fn_00528ed7(fShipID, entity->fID);
+				int id = entity->fID;
+				short angle = gObject_0096eca8.fn_00528ed7(fShipID, id);
 				if (angle > 0xe4 && angle < 0x2000 - 0xe4)
 					continue;
 				if (entity->field_944 <= 3 && entity->field_870 != 0xf)
