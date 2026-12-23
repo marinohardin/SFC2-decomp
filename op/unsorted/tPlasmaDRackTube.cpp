@@ -5,7 +5,7 @@
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
-#include "unsorted/tEntity_Astral.h"
+#include "unsorted/tEntity_Weapon.h"
 #include "unsorted/tIndividualShipSystem.h"
 
 extern tEntityMgr g_008e1060;
@@ -128,7 +128,7 @@ float tPlasmaDRackTube::vfunction79()
 		(1.0 - *(float *)&pad471[0x480 - 0x471] / *(float *)&pad471[0x484 - 0x471]) * field_38;
 }
 
-// HYPOTHESIS: param_2 is the target entity; 8 for an astral of kind 0x25 to 0x2e (not 0x28)
+// HYPOTHESIS: param_2 is the target entity; 8 for a weapon entity of kind 0x25 to 0x2e (not 0x28)
 // or for a ship that fn_00419c87 accepts.
 // FUNCTION: STARFLEETOP 0x004e9d36
 float tPlasmaDRackTube::vfunction114(unsigned char param_1, int param_2, int param_3)
@@ -140,7 +140,7 @@ float tPlasmaDRackTube::vfunction114(unsigned char param_1, int param_2, int par
 	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(target->fID);
 	if (target->fClassification & 4)
 	{
-		int kind = ((tEntity_Astral *)target)->field_0x1bc;
+		int kind = *(int *)((tEntity_Weapon *)target)->field_0x1bc;
 		if (kind >= 0x25 && kind <= 0x2e && kind != 0x28)
 			return 8.0f;
 	}

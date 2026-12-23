@@ -6,7 +6,7 @@
 
 #include "unsorted/tEntity_Astral.h"
 
-// 0x1c0 bytes (RTTI's estimate, 448: no member after tEntity_Astral's). The vftable (68 slots)
+// 0x1c0 bytes (RTTI's estimate, 448). The vftable (68 slots)
 // overrides slots 0, 3, 17 and 24 (0x00411640, 0x004116cc, 0x0041163c, 0x00411929), shares
 // slots 2 and 25 with the other astral entities and slot 66 with tEntity_Astral_Fissure
 // (0x005d0311). Only the slots matched code needs are declared.
@@ -18,6 +18,8 @@ public:
 	virtual int vfunction18();
 	virtual void vfunction25(tID aID);
 	virtual void vfunction67(tEntity_Astral *aOther);
+
+	int field_0x1bc;
 };
 
 typedef char tEntity_Astral_WormHole_size_is_0x1c0[sizeof(tEntity_Astral_WormHole) == 0x1c0 ? 1 : -1];

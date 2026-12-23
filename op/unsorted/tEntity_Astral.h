@@ -26,9 +26,10 @@ public:
 	// object and passes it on).
 	virtual void vfunction67(tEntity_Astral *aOther) = 0;
 
-	int field_0x1bc;
+	// No member of its own: at 0x1bc tEntity_Astral_Edge_O_Space has three bytes where the
+	// others have a word.
 };
 
-typedef char tEntity_Astral_size_is_0x1c0[sizeof(tEntity_Astral) == 0x1c0 ? 1 : -1];
+typedef char tEntity_Astral_size_is_0x1bc[sizeof(tEntity_Astral) == 0x1bc ? 1 : -1];
 
 #endif	// tEntity_Astral_h

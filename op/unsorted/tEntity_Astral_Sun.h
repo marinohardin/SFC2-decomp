@@ -21,6 +21,8 @@ public:
 	virtual void vfunction67(tEntity_Astral *aOther);
 	virtual void vfunction68(int a);	// HYPOTHESIS: the argument type
 
+	// HYPOTHESIS: a word the bodies recovered do not touch; the first double follows it.
+	int field_0x1bc;
 	double field_0x1c0;
 	double field_0x1c8;
 };
