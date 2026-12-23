@@ -83,6 +83,15 @@ void tESGLance::vfunction65(char param_1)
 	vfunction124(fHolding);
 }
 
+// FUNCTION: STARFLEETOP 0x004ddf73
+void tESGLance::vfunction124(int param_1)
+{
+	fHolding = param_1;
+	float request = (4 - param_1) * fMainWeaponPowerRequest;
+	vfunction71(param_1 * g_007a704c);
+	field_34 = request;
+}
+
 // FUNCTION: STARFLEETOP 0x004ddfb9
 float tESGLance::vfunction143(char param_1, unsigned char param_2)
 {

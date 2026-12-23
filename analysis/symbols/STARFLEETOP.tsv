@@ -6677,7 +6677,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ddee6	function	fn_004ddee6	tESGLance	?vfunction148@tESGLance@@UAEXXZ	claim		none
 0x004ddf0b	function	fn_004ddf0b	tESGLance	?vfunction133@tESGLance@@UAEHXZ	claim		none
 0x004ddf45	function	fn_004ddf45	tESGLance	?vfunction65@tESGLance@@UAEXD@Z	claim		none
-0x004ddf73	function	fn_004ddf73	tESGLance				vtable
+0x004ddf73	function	fn_004ddf73	tESGLance	?vfunction124@tESGLance@@UAEXH@Z	claim		vtable
 0x004ddfb9	function	fn_004ddfb9	tESGLance	?vfunction143@tESGLance@@UAEMDE@Z	claim		none
 0x004ddfec	function	fn_004ddfec	tESGLance	?vfunction142@tESGLance@@UAEMDE@Z	claim		none
 0x004de01f	function	fn_004de01f	tESGLance	?fn_004de01f@tESGLance@@QAEHXZ	claim		none
