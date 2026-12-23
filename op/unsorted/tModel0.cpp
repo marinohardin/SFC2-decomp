@@ -12,38 +12,48 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#include "unsorted/fn_008cc620_object.h"
+// HYPOTHESIS: three sets (ship, starbase, organic) of light, medium and heavy damage; the first
+// table has the "SI" textures. The 0x24 bytes between the two addresses fit nine handles.
+extern long g_008f57f8[3][3];
+extern long g_008f581c[3][3];
+extern bool g_008f5884;	// the damage textures are loaded
+// FUNCTION: STARFLEETOP 0x0042def5
+tModel0::tModel0()
+{
+	if( !g_008f5884 )
+	{
+		g_008f581c[0][0] = g_008cc620->vfunction2( "assets/textures/light damage.bmp", 1, 1, 0 );
+		g_008f581c[0][1] = g_008cc620->vfunction2( "assets/textures/medium damage.bmp", 1, 1, 0 );
+		g_008f581c[0][2] = g_008cc620->vfunction2( "assets/textures/heavy damage.bmp", 1, 1, 0 );
+		g_008f57f8[0][0] = g_008cc620->vfunction2( "assets/textures/light damage si.bmp", 1, 1, 0 );
+		g_008f57f8[0][1] = g_008cc620->vfunction2( "assets/textures/medium damage si.bmp", 1, 1, 0 );
+		g_008f57f8[0][2] = g_008cc620->vfunction2( "assets/textures/heavy damage si.bmp", 1, 1, 0 );
+		g_008f581c[1][0] = g_008cc620->vfunction2( "assets/textures/starbase damage light.bmp", 1, 1, 0 );
+		g_008f581c[1][1] = g_008cc620->vfunction2( "assets/textures/starbase damage medium.bmp", 1, 1, 0 );
+		g_008f581c[1][2] = g_008cc620->vfunction2( "assets/textures/starbase damage heavy.bmp", 1, 1, 0 );
+		g_008f57f8[1][0] = g_008cc620->vfunction2( "assets/textures/starbase damage lightSI.bmp", 1, 1, 0 );
+		g_008f57f8[1][1] = g_008cc620->vfunction2( "assets/textures/starbase damage mediumSI.bmp", 1, 1, 0 );
+		g_008f57f8[1][2] = g_008cc620->vfunction2( "assets/textures/starbase damage heavySI.bmp", 1, 1, 0 );
+		g_008f581c[2][0] = g_008cc620->vfunction2( "assets/textures/organic damage light.bmp", 1, 1, 0 );
+		g_008f581c[2][1] = g_008cc620->vfunction2( "assets/textures/organic damage medium.bmp", 1, 1, 0 );
+		g_008f581c[2][2] = g_008cc620->vfunction2( "assets/textures/organic damage heavy.bmp", 1, 1, 0 );
+		g_008f57f8[2][0] = g_008cc620->vfunction2( "assets/textures/organic damage lightSI.bmp", 1, 1, 0 );
+		g_008f57f8[2][1] = g_008cc620->vfunction2( "assets/textures/organic damage mediumSI.bmp", 1, 1, 0 );
+		g_008f57f8[2][2] = g_008cc620->vfunction2( "assets/textures/organic damage heavySI.bmp", 1, 1, 0 );
+		g_008f5884 = true;
+	}
+	field_08 = 0;
+	field_0c = 0;
+	field_10 = 0;
+	field_14 = 0;
+	field_18 = 0;
+	field_1c = 0;
+	field_20 = 0;
+	field_24 = 0.0f;
+	field_28 = 0.0f;
+	field_04 = 0;
+}
 // FUNCTION: STARFLEETOP 0x0042e141
 void tModel0::fn_0042e141(unsigned int param_1)
 {

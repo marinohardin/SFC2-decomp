@@ -1520,7 +1520,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042ddc1	function	fn_0042ddc1		??5@YAAAVtStream_BasicFile@@AAV0@AAUtPoint3@@@Z	claim		none
 0x0042ddf4	function	fn_0042ddf4		??5@YAAAVtStream_BasicFile@@AAV0@AAUtagRGBQUAD@@@Z	claim		none
 0x0042de34	function	fn_0042de34		?fn_0042de34@@YAPAVtStream_BasicFile@@PAV1@PAH@Z	claim		none
-0x0042def5	function	tModel0::tModel0	tModel0				rtti
+0x0042def5	function	tModel0::tModel0	tModel0	??0tModel0@@QAE@XZ	claim		rtti
 0x0042e11d	function	t3DModel::~t3DModel	t3DModel	??1t3DModel@@UAE@XZ	claim		claim
 0x0042e124	function	t3DModel::scalar_deleting_destructor	t3DModel	??_Gt3DModel@@UAEPAXI@Z	claim		rtti
 0x0042e141	function	fn_0042e141	tModel0	?fn_0042e141@tModel0@@UAEXI@Z	claim		none
