@@ -841,30 +841,18 @@ tString::iterator tString::mStrChr(iBasicStringElement c)
 tString::iterator tString::mStrRChr(iBasicStringElement c)
 {
 	// MATCH-ONLY: the original (/Ob2) inlines iterator(int32, tString *) and end() here.
-	iBasicStringElement *p = fInstanceControl.fMemSpace.begin() + fInstanceControl.fDataCount - 1;
+	iBasicStringElement *p = fInstanceControl.fMemSpace.begin();
 	int32 count = fInstanceControl.fDataCount;
-	iterator r;
-	for (int32 i = count; i != 0; i--, p--)
+	int32 n = count;
+	for (p += n - 1; n != 0; p--, n--)
 	{
 		if (*p == c)
 		{
-			i--;
-			if (!this)
-				throw "Access to uninitialized iterator";
-			if (i < 0 || i > count)
-				throw "Access past bounds of tString";
-			r.fIndex = i;
-			r.fString = this;
-			return r;
+			iterator i(n - 1, this, fn_kInlineTwin);
+			return iterator(i, fn_kInlineTwin);
 		}
 	}
-	if (!this)
-		throw "Access to uninitialized iterator";
-	if (count < 0)
-		throw "Access past bounds of tString";
-	r.fIndex = count;
-	r.fString = this;
-	return r;
+	return end(fn_kInlineTwin);
 }
 
 // FUNCTION: STARFLEETOP 0x006257f0
