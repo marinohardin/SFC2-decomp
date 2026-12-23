@@ -16097,7 +16097,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0061f910	function	tPathIterator::mAdd	tPathIterator	?mAdd@tPathIterator@@QAEKVtPath@@@Z	claim		claim
 0x0061fa60	function	tPathIterator::mFirst	tPathIterator	?mFirst@tPathIterator@@QAE?AVtPath@@XZ	claim		claim
 0x0061fb60	function	tPathIterator::mNext	tPathIterator	?mNext@tPathIterator@@QAE?AVtPath@@V2@@Z	claim		claim
-0x0061fcc0	function	tQueue<tVolume>::tQueue<tVolume>_Constructor_or_Destructor	tQueue<tVolume>	??1?$tQueue@VtVolume@@@@UAE@XZ	callers		sdk
+0x0061fcc0	function	tQueue<tVolume>::tQueue<tVolume>_Constructor_or_Destructor	tQueue<tVolume>	??1?$tQueue@VtVolume@@@@UAE@XZ	claim		sdk
 0x0061fcf0	function	fn_0061fcf0		?push@?$tQueue@VtVolume@@@@QAEXAAVtVolume@@@Z	callers		none
 0x0061fdc0	function	tQueue<tDir>::tQueue<tDir>_Constructor_or_Destructor	tQueue<tDir>	??1?$tQueue@VtDir@@@@UAE@XZ	callers		sdk
 0x0061fdf0	function	fn_0061fdf0		?push@?$tQueue@VtDir@@@@QAEXAAVtDir@@@Z	callers		none

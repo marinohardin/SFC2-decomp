@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0061F000.cpp
-// Functions: 0x0061fcc0 to 0x0061fff0, 8 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+//	Functions of the page at 0x0061f000 with no unit evidence.
+
+#include "Tiger/tgfsys.h"
+#include "unsorted/tQueue.h"
+
+// HYPOTHESIS: the original's destructor is the template's, in unsorted/tQueue.h; the volume
+// queue's is specialised here as Tiger/twfsys.cpp still carries its own inline copy of the
+// template definition.
+// HYPOTHESIS: the original also had this definition inline somewhere, as its deleting destructor
+// (at 0x006203c0, not claimed) has the body expanded.
+// FUNCTION: STARFLEETOP 0x0061fcc0
+tQueue<tVolume>::~tQueue()
+{
+	while ( f_04 )
+		pop();
+}
