@@ -18883,9 +18883,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b1230	function	tSWView3D::mDrawPoints	tSWView3D				sdk
 0x006b1660	function	tSWView3D::mDrawLine	tSWView3D				sdk
 0x006b1c10	function	tGLPixFmt::tGLPixFmt_Constructor_or_Destructor	tGLPixFmt				rtti
-0x006b1c30	function	tClut::mNew	tClut				sdk
-0x006b1d00	function	tClut::mBuildRamps	tClut				sdk
-0x006b1ee0	function	tClut::mSetPixelFormat	tClut				sdk
+0x006b1c30	function	tClut::mNew	tClut	?mNew@tClut@@SAPAV1@PBUtGLRgbQuad@@@Z	add		sdk
+0x006b1d00	function	tClut::mBuildRamps	tClut	?mBuildRamps@tClut@@IAEXXZ	add		sdk
+0x006b1ee0	function	tClut::mSetPixelFormat	tClut	?mSetPixelFormat@tClut@@SAXABVtGLPixFmt@@@Z	add		sdk
 0x006b1f60	function	tTexInfo::scalar_deleting_destructor	tTexInfo				sdk
 0x006b1f80	function	tTexInfo::~tTexInfo	tTexInfo				sdk
 0x006b2010	function	tTexInfo::mSetPaletteEntries	tTexInfo				sdk
