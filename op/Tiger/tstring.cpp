@@ -759,11 +759,12 @@ tString::iterator tString::iterator::operator--(int)
 {
 	if (!fString)
 		throw "Access to uninitialized iterator";
-	int32 index = fIndex;
-	if (index - 1 < 0)
+	// MATCH-ONLY: the original (/Ob2) inlines iterator(const iterator &) here.
+	iterator old(*this, fn_kInlineTwin);
+	if (fIndex - 1 < 0)
 		throw "Access past bounds of tString";
-	fIndex = index - 1;
-	return iterator(index, fString);
+	fIndex--;
+	return iterator(old, fn_kInlineTwin);
 }
 
 // FUNCTION: STARFLEETOP 0x006255a0
