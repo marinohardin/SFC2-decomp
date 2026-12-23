@@ -104,6 +104,8 @@ public:
 
 typedef char tOfficerList_size_is_0x124[ sizeof( tOfficerList ) == 0x124 ? 1 : -1 ];
 
+class tSpecEntry;
+
 // The class and its base are the exe's RTTI (tShip, nDatabase::tQuery<tShip>,
 // nDatabase::tMemberEval<tShip,nDatabase::tID const&,...>). The exe's vtable holds tShip's own
 // functions only in the destructor's slot, the two streaming slots and tDatabaseObject's four SQL
@@ -118,7 +120,7 @@ public:
 	tShip( const tShip& source );
 	// 0x00545806: a new ship of a specification, with the turn it was created and its name
 	// (0x0058be95).
-	tShip( class tSpecEntry* spec, int32s turnCreated, const std::string& name );
+	tShip( tSpecEntry* spec, int32s turnCreated, const std::string& name );
 	// HYPOTHESIS: the exe holds the destructor out of line (0x0042801a); 0x0056e095 calls it.
 	virtual ~tShip();
 
