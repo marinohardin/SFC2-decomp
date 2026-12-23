@@ -83,7 +83,8 @@ public:
 	virtual void vfunction64();
 	// HYPOTHESIS: slot 65 (offset 0x100) takes a byte of one of the officer's objects at 0x128.
 	virtual void vfunction65(int8u param_1);
-	virtual void vfunction66();
+	// HYPOTHESIS: slot 66 (offset 0x104) returns an unsigned byte; 0x005113c3 zero-extends it.
+	virtual int8u vfunction66();
 	virtual void vfunction67();
 	virtual void vfunction68();
 	virtual void vfunction69();
