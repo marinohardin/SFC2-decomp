@@ -5,6 +5,23 @@
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tIndividualShipSystem.h"
 
+// FUNCTION: STARFLEETOP 0x004e4c0f
+tPhaserB::tPhaserB(int param_1, fn_004e1e99_arg* param_2)
+    : tBaseWeapon(param_1)
+{
+    static fn_0040ce21_type marker("You talkin' to me?");
+    fWeaponType = param_2->field_00;
+    field_100 = param_2->field_04;
+    field_104 = param_2->field_08;
+    field_108 = param_2->field_0c;
+    vfunction65(0);
+    vfunction124(0);
+    field_18 = fn_00453c60("PhaserB", 39067, 0);
+    vfunction148();
+    field_38 = 4.0f;
+    field_110 = 9;
+}
+
 // FUNCTION: STARFLEETOP 0x004e4cd2
 unsigned tPhaserB::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
 {

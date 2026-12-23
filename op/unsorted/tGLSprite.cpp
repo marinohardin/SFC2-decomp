@@ -1,6 +1,28 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tGLSprite.cpp
-// Functions: 0x006a6780 to 0x006a69a0, 8 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "unsorted/tGLSprite.h"
+
+// FUNCTION: STARFLEETOP 0x006a6780
+void tGLSprite::mResetDataMembers()
+{
+	field_04.mSetFormatRGB( 0, 0, 0, 0, 0 );
+	field_40 = 0;
+	field_44 = 0;
+	field_48 = 0;
+	field_4c = 0;
+	field_50 = 0;
+	field_54 = 0;
+	field_58 = 0;
+	field_5c = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006a6950
+void tGLSprite::mSetRefPt( int x, int y )
+{
+	field_48 = x;
+	field_4c = y;
+}
+
+// FUNCTION: STARFLEETOP 0x006a6970
+unsigned char tGLSprite::mDrawOntoSurface( tGLSurface *surface, const tGLRectI *clip, int x, int y )
+{
+	return mDrawOntoSurface( surface, clip, x, y, 0, 0, field_40, field_44 );
+}

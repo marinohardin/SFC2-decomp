@@ -10,17 +10,211 @@ unsigned tFusionCannon::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFl
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+int __cdecl fn_00453c60(const char* name, int a2, int a3);
+
+// FUNCTION: STARFLEETOP 0x004de348
+tFusionCannon::tFusionCannon(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("My hand is linked to the trigger!");
+	fWeaponType = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	field_470[0] = 0.0f;
+	field_470[1] = 0.0f;
+	field_470[2] = 0.0f;
+	field_470[3] = 0.0f;
+	vfunction65(0);
+	vfunction124(0);
+	field_18 = fn_00453c60("Fusion", 26000, 0);
+	vfunction148();
+}
+
 // FUNCTION: STARFLEETOP 0x004de41d
 void tFusionCannon::vfunction124(int param_1)
 {
-	float& level = fMainWeaponPowerRequest;
-	float rest = (4 - param_1) * level;
+	float rest = (4 - param_1) * fMainWeaponPowerRequest;
 	fHolding = param_1;
 	// Slot 71 takes a float (tBaseWeapon.h).
+	// MATCH-ONLY: the (float) cast keeps the member's address in a register for both reads.
 
-	// MATCH-ONLY: without the (float) cast the reference is folded into the member accesses.
-	vfunction71((float)(level * 0.5f) * param_1);
+
+	vfunction71((float)(fMainWeaponPowerRequest * 0.5f) * param_1);
 	field_34 = rest;
+}
+
+// Byte tables for the three modes, one row of six per range step.
+extern unsigned char g_008564a4[][6];
+extern unsigned char g_008564c8[][6];
+extern unsigned char g_008564ec[][6];
+
+// 1/6, as the other weapons' units declare it.
+extern float g_0079bc20;
+
+// FUNCTION: STARFLEETOP 0x004de467
+float tFusionCannon::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+	// HYPOTHESIS: param_2 is unused, as in tPhaserBank's override.
+	if (param_1 >= 6)
+		return 0.0f;
+
+	float sum = 0.0f;
+	for (int i = 1; i <= 6; i++)
+	{
+		unsigned char row = (unsigned char)(i + param_3 - 1);
+		unsigned char col = param_1;
+		if (row >= 6)
+		{
+			col = (unsigned char)(row + param_1 - 5);
+			row = 5;
+		}
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			sum += g_008564a4[row][col];
+			break;
+		case 1:
+			sum += g_008564c8[row][col];
+			break;
+		case 7:
+			sum += g_008564ec[row][col];
+			break;
+		}
+	}
+	return sum * g_0079bc20;
+}
+
+// The table for the other weapon types this class serves.
+extern unsigned char g_00856510[][6];
+
+// FUNCTION: STARFLEETOP 0x004de50c
+float tFusionCannon::vfunction116(unsigned char param_1)
+{
+	if (fWeaponType == 0x13)
+	{
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			return g_008564a4[5][param_1];
+		case 1:
+			return g_008564c8[5][param_1];
+		case 7:
+			return g_008564ec[5][param_1];
+		}
+	}
+	else if (param_1 < 3)
+	{
+		return g_00856510[5][param_1];
+	}
+	return 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x004de588
+float tFusionCannon::vfunction118(unsigned char param_1)
+{
+	if (fWeaponType == 0x13)
+	{
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			return g_008564a4[0][param_1];
+		case 1:
+			return g_008564c8[0][param_1];
+		case 7:
+			return g_008564ec[0][param_1];
+		}
+	}
+	else if (param_1 < 3)
+	{
+		return g_00856510[0][param_1];
+	}
+	return 0.0f;
+}
+
+// HYPOTHESIS: the member of the 0x148 object that 0x004d6fd4 is, declared as its unit
+// defines it.
+void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
+
+// HYPOTHESIS: declared as the symbol table has 0x0050bfaa. The original loads the 0x148 object
+// into ecx for it.
+void fn_0050bfaa(void);
+
+// HYPOTHESIS: the tables handed to fn_004d6f22 with their entry counts.
+extern unsigned char g_00856534[];
+extern unsigned char g_007a72c0[];
+extern unsigned char g_007a72c4[];
+
+// FUNCTION: STARFLEETOP 0x004de604
+void tFusionCannon::vfunction148()
+{
+	// MATCH-ONLY: the cast; 0x0050bfaa is claimed as a free function.
+	((void (__fastcall*)(fn_004e2895_field148_type*))fn_0050bfaa)(&field_148);
+	// MATCH-ONLY: the cast; 0x004d6fd4 is claimed as a __fastcall free function.
+	fn_004d6fd4((fn_004d77ec_type*)&field_148);
+
+	if (fWeaponType == 0x13)
+	{
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			field_148.fn_004d6f22(g_00856534, 6);
+			break;
+		case 1:
+			field_148.fn_004d6f22(g_00856534, 3);
+			field_148.fn_004d6f22(g_007a72c0, 1);
+			break;
+		case 7:
+			field_148.fn_004d6f22(g_00856534, 3);
+			field_148.fn_004d6f22(g_007a72c4, 1);
+			break;
+		}
+	}
+	else
+	{
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+		case 1:
+		case 7:
+			field_148.fn_004d6f22(g_00856534, 3);
+			break;
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004de833
+void tFusionCannon::vfunction65(char param_1)
+{
+	char previous = field_fc;
+	float ratio = 0.0f;
+	field_fc = param_1;
+	switch ((unsigned char)param_1)
+	{
+	case 0:
+		if (previous == 1)
+			ratio = 0.5f;
+		else if (previous == 7)
+			ratio = 2.0f / 7.0f;
+		fMainWeaponPowerRequest = field_38 = 2.0f;
+		break;
+	case 1:
+		if (previous == 0)
+			ratio = 2.0f;
+		else if (previous == 7)
+			ratio = 4.0f / 7.0f;
+		fMainWeaponPowerRequest = field_38 = 4.0f;
+		break;
+	case 7:
+		if (previous == 0)
+			ratio = 3.5f;
+		else if (previous == 1)
+			ratio = 1.75f;
+		fMainWeaponPowerRequest = field_38 = 7.0f;
+		break;
+	}
+	vfunction126(ratio);
+	vfunction124(fHolding);
 }
 
 // FUNCTION: STARFLEETOP 0x004de8ed

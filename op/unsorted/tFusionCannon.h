@@ -14,7 +14,11 @@ public:
 	// 0x004de348: (owner, a four-integer value), as tPlasmaLauncher's.
 	tFusionCannon(int param_1, fn_004e1e99_arg* param_2);
 	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual void vfunction65(char param_1);
 	virtual void vfunction103();
+	virtual float vfunction114(unsigned char param_1, int param_2, int param_3);
+	virtual float vfunction116(unsigned char param_1);
+	virtual float vfunction118(unsigned char param_1);
 	virtual void vfunction124(int param_1);
 	virtual int vfunction133();
 	virtual bool vfunction134();
@@ -22,6 +26,7 @@ public:
 	virtual float vfunction142(char param_1, unsigned char param_2);
 	virtual float vfunction143(char param_1, unsigned char param_2);
 	virtual int vfunction146();
+	virtual void vfunction148();
 
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x470 - 0x14c];

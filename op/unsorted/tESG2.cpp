@@ -6,6 +6,13 @@
 #include "unsorted/tESG2.h"
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tScrollText_Base.h"
+
+extern tEntityMgr g_008e1060;
 
 // FUNCTION: STARFLEETOP 0x004dc7e3
 float tESG2::vfunction143(char param_1, unsigned char param_2)
@@ -185,4 +192,46 @@ void tESG2::vfunction148()
 	}
 	vfunction153(mode);
 	field_148.fn_004d6f22(field_4f4, 4);
+}
+
+// HYPOTHESIS: one of the scrolling texts, as in fn_0050B000.cpp; the exe gives no name.
+extern tScrollText_Base* g_0096908c;
+// HYPOTHESIS: the colour of the warning's text.
+extern const unsigned char g_007a6d94[];
+
+// HYPOTHESIS: fires the charged banks, one or (with param_2) all of them; 0x200 and 0x20 are
+// status values, 0 is success or not ready.
+// FUNCTION: STARFLEETOP 0x004dccce
+int tESG2::vfunction149(int param_1, char param_2)
+{
+	int result = 0x200;
+	if (vfunction33() == 0 || g_00967af4->vfunction4())
+	{
+		tID id = ((tEntity *)((tShipSystems *)field_2c)->vfunction108())->fID;
+		// MATCH-ONLY: the cast to tObject_00525081; tEntityMgr has no declaration of 0x00525081.
+		if (((tObject_00525081 *)&g_008e1060)->fn_00525081() == id)
+			g_0096908c->vfunction5("ESGWarning", 0, (long)g_007a6d94, 0.25f);
+		return 0x20;
+	}
+	if (field_68 > 0.0f)
+		return 0;
+	if (vfunction140() == 5)
+		return 0;
+	if (!vfunction134())
+		return 0;
+	for (int i = 0, count = vfunction106(); i < count; i++)
+	{
+		if (field_480[i] < 1e-07f)
+		{
+			field_480[i] = 0.0f;
+			field_4c8 = i;
+			fn_004dcdde(i, param_1);
+			result = 0;
+			field_4c0 = 0;
+			if (!param_2)
+				break;
+		}
+	}
+	field_4c0 = 1;
+	return result;
 }
