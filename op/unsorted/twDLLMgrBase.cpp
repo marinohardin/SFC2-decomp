@@ -7,6 +7,10 @@
 
 #include "unsorted/twDLLMgrBase.h"
 
+// HYPOTHESIS: the types of the two functions mEnumerate looks up in a DLL.
+typedef int (*tVersionFunction)();
+typedef unsigned char (*tInfoFunction)( void **info, unsigned int *size );
+
 // FUNCTION: STARFLEETOP 0x006b58c0
 unsigned char twDLLMgrBase::mInit( const char *path, const char *subPath, const char *pattern )
 {
@@ -218,6 +222,96 @@ void twDLLMgrBase::mDone()
 	}
 	field_4 = 0;
 	field_8 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006b5d30
+unsigned char twDLLMgrBase::mEnumerate( const char *infoFunction, unsigned char (*callback)( tDLLInfo *, void * ), void *data, const char *versionFunction, int version )
+{
+	const UINT kOldErrorMode = SetErrorMode( SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX );
+	int numCalls = 0;
+	for( tDLLInfo *info = field_4; info != 0; info = info->field_000 )
+	{
+		if( info->field_10c == 0 )
+		{
+			info->field_110 = LoadLibraryA( info->field_004 );
+			if( info->field_110 == 0 )
+			{
+				continue;
+			}
+		}
+		info->field_10c++;
+		HMODULE module = (HMODULE)info->field_110;
+		if( module == 0 )
+		{
+			continue;
+		}
+		if( versionFunction != 0 )
+		{
+			tVersionFunction getVersion = (tVersionFunction)GetProcAddress( module, versionFunction );
+			if( getVersion == 0 || getVersion() < version )
+			{
+				if( info->field_10c > 0 )
+				{
+					if( --info->field_10c == 0 )
+					{
+						FreeLibrary( (HMODULE)info->field_110 );
+						info->field_110 = 0;
+					}
+				}
+				continue;
+			}
+		}
+		tInfoFunction getInfo = (tInfoFunction)GetProcAddress( module, infoFunction );
+		unsigned int infoSize = 0;
+		void *pInfo = 0;
+		if( getInfo == 0 || !getInfo( &pInfo, &infoSize ) )
+		{
+			if( info->field_10c > 0 )
+			{
+				if( --info->field_10c == 0 )
+				{
+					FreeLibrary( (HMODULE)info->field_110 );
+					info->field_110 = 0;
+				}
+			}
+			continue;
+		}
+		unsigned int size = infoSize;
+		const void *source = pInfo;
+		if( info->field_114 != 0 )
+		{
+			delete info->field_114;
+		}
+		void *copy = new char[size];
+		if( copy != 0 )
+		{
+			memcpy( copy, source, size );
+			info->field_114 = copy;
+			numCalls++;
+			if( !callback( info, data ) )
+			{
+				if( info->field_10c > 0 )
+				{
+					if( --info->field_10c == 0 )
+					{
+						FreeLibrary( (HMODULE)info->field_110 );
+						info->field_110 = 0;
+					}
+				}
+				break;
+			}
+		}
+		if( info->field_10c > 0 )
+		{
+			if( --info->field_10c == 0 )
+			{
+				FreeLibrary( (HMODULE)info->field_110 );
+				info->field_110 = 0;
+			}
+		}
+	}
+	SetErrorMode( kOldErrorMode );
+	return numCalls > 0;
 }
 
 // FUNCTION: STARFLEETOP 0x006b5ee0
