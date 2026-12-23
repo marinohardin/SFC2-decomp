@@ -199,6 +199,7 @@ class tAICloakOfficer : public tAIOfficer
 {
 public:
 	tAICloakOfficer(int aShipID, tAIHelmOfficer *aHelm, tObject_005237dc *aPower);
+	virtual void vfunction2(int *param_1, int param_2); // 0x00514c16
 	// HYPOTHESIS: slot 3 (0x00514ba4): whether the ship has a cloak (slot 95, 0x17c, of its
 	// object at 0xad4) and the flag at 0x24 of the object at 0x0090b734 is clear.
 	virtual bool vfunction3();
@@ -206,6 +207,11 @@ public:
 	// else off (slot 62, 0xf8).
 	void fn_00514bd7(char param_1);
 	void fn_00514bea(int aValue); // HYPOTHESIS: takes one value; tAICaptain's 0x0051f16e forwards its argument.
+	bool fn_00514d8e(); // HYPOTHESIS: whether to cloak; 0x00514c16 tests its result.
+	// The members are not declared yet: declaring them lowers tAICaptain's constructor's partial
+	// score (10.02% to 9.98%), so tAICloakOfficer.cpp reads them by offset. As 0x00514c16 uses
+	// them: +0x14 bool (HYPOTHESIS: the cloak is on), +0x1c, +0x20 and +0x24 float, +0x28
+	// tAIHelmOfficer *, +0x2c tObject_005237dc *; the object is 0x70 bytes.
 };
 class tAIFighterOfficer : public tAIOfficer
 {

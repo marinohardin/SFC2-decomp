@@ -8046,8 +8046,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00514b9f	thunk	fn_00514b9f					none
 0x00514ba4	function	fn_00514ba4	tAICloakOfficer				vtable
 0x00514bd7	function	fn_00514bd7	tAICloakOfficer	?fn_00514bd7@tAICloakOfficer@@QAEXD@Z	claim		none
-0x00514c16	function	fn_00514c16	tAICloakOfficer				vtable
-0x00514d8e	function	fn_00514d8e					none
+0x00514c16	function	fn_00514c16	tAICloakOfficer	?vfunction2@tAICloakOfficer@@UAEXPAHH@Z	claim		vtable
+0x00514d8e	function	fn_00514d8e		?fn_00514d8e@tAICloakOfficer@@QAE_NXZ	add		none
 0x00514ea1	function	tAIDefensiveOfficer::tAIDefensiveOfficer	tAIDefensiveOfficer				rtti
 0x00514ed8	function	tAIDefensiveOfficer::scalar_deleting_destructor	tAIDefensiveOfficer				rtti
 0x00514ef4	function	tAIDefensiveOfficer::~tAIDefensiveOfficer	tAIDefensiveOfficer	??1tAIDefensiveOfficer@@UAE@XZ	callers		rtti
