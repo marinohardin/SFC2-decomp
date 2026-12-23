@@ -18690,7 +18690,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a4690	function	tBmpSurf::tBmpSurf	tBmpSurf	??0tBmpSurf@@QAE@AAVtTexBmp@@@Z	claim		sdk
 0x006a46f0	function	tBmpSurf::scalar_deleting_destructor	tBmpSurf	??_GtBmpSurf@@UAEPAXI@Z	claim		sdk
 0x006a4710	function	tBmpSurf::~tBmpSurf	tBmpSurf	??1tBmpSurf@@UAE@XZ	claim		sdk
-0x006a4770	function	tBmpSurf::mSetSurfaceDesc	tBmpSurf	?mSetSurfaceDesc@tBmpSurf@@UAEEAAVtTexBmp@@@Z	add		sdk
+0x006a4770	function	tBmpSurf::mSetSurfaceDesc	tBmpSurf	?mSetSurfaceDesc@tBmpSurf@@UAEEAAVtTexBmp@@@Z	claim		sdk
 0x006a48c0	thunk	fn_006a48c0	tTexBmp				vtable
 0x006a48d0	function	tTexBmp::mInitAsBMP	tTexBmp	?mInitAsBMP@tTexBmp@@MAEXPAVtBasicFile@@@Z	claim		claim
 0x006a4df0	function	tTexBmp::mInitAsPCX	tTexBmp	?mInitAsPCX@tTexBmp@@MAEXPAVtBasicFile@@@Z	claim		claim
