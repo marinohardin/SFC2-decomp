@@ -16108,7 +16108,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006200c0	function	tQueue<tDirIterator>::tQueue<tDirIterator>_Constructor_or_Destructor	tQueue<tDirIterator>	??1?$tQueue@VtDirIterator@@@@UAE@XZ	claim		sdk
 0x006200f0	function	fn_006200f0		?push@?$tQueue@VtDirIterator@@@@QAEXAAVtDirIterator@@@Z	claim		none
 0x006201c0	function	tQueue<tPathIterator>::tQueue<tPathIterator>_Constructor_or_Destructor	tQueue<tPathIterator>	??1?$tQueue@VtPathIterator@@@@UAE@XZ	claim		sdk
-0x006201f0	function	fn_006201f0		?push@?$tQueue@VtPathIterator@@@@QAEXAAVtPathIterator@@@Z	callers		none
+0x006201f0	function	fn_006201f0		?push@?$tQueue@VtPathIterator@@@@QAEXAAVtPathIterator@@@Z	claim		none
 0x006202c0	function	tQueue<tDirIterator>::pop	tQueue<tDirIterator>	?pop@?$tQueue@VtDirIterator@@@@QAEXXZ	claim		mangled
 0x006202e0	function	tSession::tSession	tSession	??0tSession@@QAE@ABV0@@Z	mangled		mangled
 0x00620300	function	tCookie::mValid	tCookie	?mValid@tCookie@@UAEEXZ	claim		mangled

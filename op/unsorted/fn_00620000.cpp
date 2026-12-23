@@ -41,6 +41,29 @@ tQueue<tPathIterator>::~tQueue()
 		pop();
 }
 
+// MATCH-ONLY: the node's constructor with the path iterator's second copy form (Tiger/tgfsys.h).
+template <>
+inline tQueue<tPathIterator>::fn_QueueNode::fn_QueueNode( tPathIterator &item )
+{
+	fItem = new tPathIterator( item, 0 );
+	fNext = 0;
+}
+
+// HYPOTHESIS: specialised like tQueue<tDirIterator>'s above.
+// FUNCTION: STARFLEETOP 0x006201f0
+void tQueue<tPathIterator>::push( tPathIterator &item )
+{
+	fn_QueueNode	*node = new fn_QueueNode( item );
+
+	if ( f_04 )
+	{
+		f_08->fNext = node;
+		f_08 = node;
+	}
+	else
+		f_04 = f_08 = node;
+}
+
 // MATCH-ONLY: instantiated by name, as the call that made the original's copy (0x006202c0, claimed
 // on the template's definition in unsorted/tQueue.h) is not recovered.
 template class tQueue<tDirIterator>;

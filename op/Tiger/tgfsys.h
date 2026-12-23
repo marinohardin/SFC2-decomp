@@ -244,6 +244,13 @@ inline tDirIterator::tDirIterator( const tDirIterator &other ): tCookie( other )
 class tPathIterator: public tCookie
 {
 public:
+	tPathIterator() {}
+	// MATCH-ONLY: a second copy form, which assigns the session in its body as tDirIterator's copy
+	// does, for tQueue<tPathIterator>::push (STARFLEETOP 0x006201f0), which stores the session cookie
+	// twice. As the copy constructor itself it costs twDir::mGetPathIterator its score. The second
+	// argument is unused.
+	tPathIterator( const tPathIterator &other, int ): tCookie( other ) { fSession = other.fSession; }
+
 	virtual iTruth	mValid( void );
 
 	int32u	mAdd( tPath path );
