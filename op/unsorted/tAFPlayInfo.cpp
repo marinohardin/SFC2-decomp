@@ -50,3 +50,21 @@ void	tAFPlayInfo::mDecreaseRandomCount( void )
 {
 	field_0xb0--;
 }
+
+// FUNCTION: STARFLEETOP 0x0066bdc0
+long	tAFPlayInfo::mGetNumberOfClasses( void )
+{
+	return field_0xd4;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bdd0
+long *	tAFPlayInfo::mGetClasses( void )
+{
+	return field_0xc4;
+}
+
+// FUNCTION: STARFLEETOP 0x0066bde0
+long	tAFPlayInfo::mGetNextInSequence( void )
+{
+	return field_0xbc;
+}

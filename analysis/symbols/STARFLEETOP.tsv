@@ -17373,9 +17373,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0066bd90	function	tAFPlayInfo::mGetActualChannelGroupIndex	tAFPlayInfo	?mGetActualChannelGroupIndex@tAFPlayInfo@@UAEKXZ	mangled		mangled
 0x0066bda0	function	tAFPlayInfo::mSetActualAudioFileIndex	tAFPlayInfo	?mSetActualAudioFileIndex@tAFPlayInfo@@UAEXK@Z	mangled		mangled
 0x0066bdb0	function	tAFPlayInfo::mSetActualChannelGroupIndex	tAFPlayInfo	?mSetActualChannelGroupIndex@tAFPlayInfo@@UAEXK@Z	mangled		mangled
-0x0066bdc0	function	tAFPlayInfo::mGetNumberOfClasses	tAFPlayInfo	?mGetNumberOfClasses@tAFPlayInfo@@UAEJXZ	mangled		mangled
-0x0066bdd0	function	tAFPlayInfo::mGetClasses	tAFPlayInfo	?mGetClasses@tAFPlayInfo@@UAEPAJXZ	mangled		mangled
-0x0066bde0	function	tAFPlayInfo::mGetNextInSequence	tAFPlayInfo	?mGetNextInSequence@tAFPlayInfo@@UAEJXZ	mangled		mangled
+0x0066bdc0	function	tAFPlayInfo::mGetNumberOfClasses	tAFPlayInfo	?mGetNumberOfClasses@tAFPlayInfo@@UAEJXZ	claim		mangled
+0x0066bdd0	function	tAFPlayInfo::mGetClasses	tAFPlayInfo	?mGetClasses@tAFPlayInfo@@UAEPAJXZ	claim		mangled
+0x0066bde0	function	tAFPlayInfo::mGetNextInSequence	tAFPlayInfo	?mGetNextInSequence@tAFPlayInfo@@UAEJXZ	claim		mangled
 0x0066bdf0	function	tRegisteredAudioType::~tRegisteredAudioType	tRegisteredAudioType	??1tRegisteredAudioType@@QAE@XZ	claim		claim
 0x0066be10	function	tBasicSoundFileManager::mSetGlobalVolume	tBasicSoundFileManager	?mSetGlobalVolume@tBasicSoundFileManager@@UAEXJ@Z	claim		claim
 0x0066be30	function	tgStrManager::mDeactivate	tgStrManager	?mDeactivate@tgStrManager@@UAEXXZ	claim		claim
