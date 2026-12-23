@@ -1126,7 +1126,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00422cd3	function	tNetMsg_kWarpOut::~tNetMsg_kWarpOut	tNetMsg_kWarpOut	?fn_00422cd3@tEntityControlShip@@QAEXXZ	claim		rtti
 0x00422d13	function	fn_00422d13		?fn_00422d13@tEntityControlShip@@QAEXH@Z	add		none
 0x00422e11	function	fn_00422e11		?fn_00422e11@tEntityControlShip@@QAEXH@Z	add		none
-0x00422edb	function	tNetMsg_kCorrectPos::~tNetMsg_kCorrectPos	tNetMsg_kCorrectPos	?fn_00422edb@tEntityControlShip@@QAEXXZ	callers		rtti
+0x00422edb	function	tNetMsg_kCorrectPos::~tNetMsg_kCorrectPos	tNetMsg_kCorrectPos	?fn_00422edb@tEntityControlShip@@QAEXXZ	claim		rtti
 0x00422ff8	function	fn_00422ff8	tEntityControlShip	?fn_00422ff8@tEntityControlShip@@UAEFXZ	claim		none
 0x00423025	function	fn_00423025					none
 0x0042305e	function	fn_0042305e	tEntityControlShip	?fn_0042305e@tEntityControlShip@@UAEXAAUtPoint3@@AA_N@Z	claim		none

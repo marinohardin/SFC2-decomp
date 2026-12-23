@@ -425,6 +425,15 @@ public:
 	void fn_004168f4();
 	void fn_00416bea(float param_1);
 
+	// HYPOTHESIS: inline readers of six floats: 0x00422edb copies each through the FPU, the way
+	// an inline function's float result is copied. The original names are not known.
+	float fn_inline_8a0() const { return field_8a0; }
+	float fn_inline_8a4() const { return field_8a4; }
+	float fn_inline_8ac() const { return field_8ac; }
+	float fn_inline_8b0() const { return field_8b0; }
+	float fn_inline_8b4() const { return field_8b4; }
+	float fn_inline_8b8() const { return field_8b8; }
+
 	// 0x1bc is cleared by the constructor.
 	tObject_00426563_1bc *field_1bc;
 	tShipSpecs field_1c0;

@@ -959,6 +959,36 @@ void tEntityControlShip::fn_00422cd3()
         ((tEntityShip *)ship)->fn_00419e4a(0x17);
 }
 
+#include "unsorted/tNetMsg_kCorrectPos.h"
+#include "unsorted/fn_0090be9c_type.h"
+// HYPOTHESIS: queues a kCorrectPos message with the ship's position and rates every three to six
+// seconds (the clock counts microseconds), at a random moment in that span.
+// FUNCTION: STARFLEETOP 0x00422edb
+void tEntityControlShip::fn_00422edb()
+{
+    double now = g_00c7c148;
+    if (m_10 < 0.0)
+        m_10 = g_0090be9c->fn_004105b4() * 3000000.0f + now + 3000000.0;
+    tEntityShip *ship = (tEntityShip *)m_04;
+    tID id = ship->fID;
+    if (gEntityMgr_008e1060.fn_004235fa(id) && g_00c7c148 > m_10 && gObject_0090bed8.m_08 > 0.0f) {
+        m_10 = -1.0;
+        tNetMsg_kCorrectPos msg;
+        msg.field_4 = ship->fCurrPos;
+        msg.field_10 = m_4a;
+        msg.field_12 = m_4c;
+        msg.field_14 = m_4e;
+        msg.field_18 = ship->fn_inline_8b0();
+        msg.field_1c = ship->vfunction65();
+        msg.field_20 = ship->fn_inline_8ac();
+        msg.field_24 = ship->fn_inline_8a0();
+        msg.field_28 = ship->fn_inline_8a4();
+        msg.field_2c = ship->fn_inline_8b8();
+        msg.field_30 = ship->fn_inline_8b4();
+        gNetControl.mQueueMsg(&msg, 4, id, -1.0);
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x00422ff8
 short tEntityControlShip::fn_00422ff8()
 {
