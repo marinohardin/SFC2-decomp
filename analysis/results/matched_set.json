@@ -2102,10 +2102,10 @@
    "name": "tMyApp::vfunction2",
    "symbol": "?vfunction2@tMyApp@@QAE_NXZ",
    "unit": "Source/app/shellApp.cpp",
-   "size": 264,
-   "score": 26.94,
+   "size": 539,
+   "score": 10.763,
    "exact": false,
-   "recorded": "2026-11-16"
+   "recorded": "2026-12-22"
   },
   "0x0040c5e6": {
    "name": "tMyApp::vfunction3",
@@ -32685,9 +32685,9 @@
    "symbol": "?vfunction74@tBaseWeapon@@UAEMMM@Z",
    "unit": "unsorted/tBaseWeapon.cpp",
    "size": 895,
-   "score": 56.324,
-   "exact": false,
-   "recorded": "2026-11-17"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
   },
   "0x004d867a": {
    "name": "tBaseWeapon::vfunction147",
@@ -34129,6 +34129,15 @@
    "exact": true,
    "recorded": "2026-12-14"
   },
+  "0x004dccce": {
+   "name": "tESG2::vfunction149",
+   "symbol": "?vfunction149@tESG2@@UAEHHD@Z",
+   "unit": "unsorted/tESG2.cpp",
+   "size": 272,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
+  },
   "0x004dd1e5": {
    "name": "tESG2::vfunction134",
    "symbol": "?vfunction134@tESG2@@UAE_NXZ",
@@ -34327,6 +34336,15 @@
    "exact": true,
    "recorded": "2026-11-27"
   },
+  "0x004de0fe": {
+   "name": "tESGLance::vfunction136",
+   "symbol": "?vfunction136@tESGLance@@UAEHD@Z",
+   "unit": "unsorted/fn_004DE000.cpp",
+   "size": 248,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
+  },
   "0x004de200": {
    "name": "FUN_004de200",
    "symbol": "_$E3",
@@ -34390,14 +34408,68 @@
    "exact": true,
    "recorded": "2026-12-10"
   },
+  "0x004de348": {
+   "name": "tFusionCannon::tFusionCannon",
+   "symbol": "??0tFusionCannon@@QAE@HPAUfn_004e1e99_arg@@@Z",
+   "unit": "unsorted/tFusionCannon.cpp",
+   "size": 212,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
+  },
   "0x004de41d": {
    "name": "tFusionCannon::vfunction124",
    "symbol": "?vfunction124@tFusionCannon@@UAEXH@Z",
    "unit": "unsorted/tFusionCannon.cpp",
    "size": 74,
-   "score": 92.857,
-   "exact": false,
-   "recorded": "2026-12-10"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
+  },
+  "0x004de467": {
+   "name": "tFusionCannon::vfunction114",
+   "symbol": "?vfunction114@tFusionCannon@@UAEMEHH@Z",
+   "unit": "unsorted/tFusionCannon.cpp",
+   "size": 165,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
+  },
+  "0x004de50c": {
+   "name": "tFusionCannon::vfunction116",
+   "symbol": "?vfunction116@tFusionCannon@@UAEME@Z",
+   "unit": "unsorted/tFusionCannon.cpp",
+   "size": 124,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
+  },
+  "0x004de588": {
+   "name": "tFusionCannon::vfunction118",
+   "symbol": "?vfunction118@tFusionCannon@@UAEME@Z",
+   "unit": "unsorted/tFusionCannon.cpp",
+   "size": 124,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
+  },
+  "0x004de604": {
+   "name": "tFusionCannon::vfunction148",
+   "symbol": "?vfunction148@tFusionCannon@@UAEXXZ",
+   "unit": "unsorted/tFusionCannon.cpp",
+   "size": 134,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
+  },
+  "0x004de833": {
+   "name": "tFusionCannon::vfunction65",
+   "symbol": "?vfunction65@tFusionCannon@@UAEXD@Z",
+   "unit": "unsorted/tFusionCannon.cpp",
+   "size": 186,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
   },
   "0x004de8ed": {
    "name": "tFusionCannon::vfunction142",
@@ -35983,6 +36055,15 @@
    "exact": true,
    "recorded": "2026-12-14"
   },
+  "0x004e4c0f": {
+   "name": "tPhaserB::tPhaserB",
+   "symbol": "??0tPhaserB@@QAE@HPAUfn_004e1e99_arg@@@Z",
+   "unit": "unsorted/tPhaserB.cpp",
+   "size": 194,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
+  },
   "0x004e4cd2": {
    "name": "tPhaserB::vfunction23",
    "symbol": "?mStreamOutSystemSpecificData@tPhaserB@@UAEIAAVtSFCStream@@II@Z",
@@ -37018,6 +37099,15 @@
    "exact": true,
    "recorded": "2026-12-16"
   },
+  "0x004e9c07": {
+   "name": "tPlasmaDRackTube::vfunction23",
+   "symbol": "?mStreamOutSystemSpecificData@tPlasmaDRackTube@@UAEIAAVtSFCStream@@II@Z",
+   "unit": "unsorted/tPlasmaDRackTube.cpp",
+   "size": 245,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
+  },
   "0x004e9cfd": {
    "name": "tPlasmaDRackTube::vfunction102",
    "symbol": "?vfunction102@tPlasmaDRackTube@@UAEXXZ",
@@ -37026,6 +37116,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-05"
+  },
+  "0x004e9d36": {
+   "name": "tPlasmaDRackTube::vfunction114",
+   "symbol": "?vfunction114@tPlasmaDRackTube@@UAEMEHH@Z",
+   "unit": "unsorted/tPlasmaDRackTube.cpp",
+   "size": 89,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
   },
   "0x004e9d8f": {
    "name": "tPlasmaDRackTube::vfunction118",
@@ -37053,6 +37152,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-05"
+  },
+  "0x004e9dcf": {
+   "name": "tPlasmaDRackTube::vfunction79",
+   "symbol": "?vfunction79@tPlasmaDRackTube@@UAEMXZ",
+   "unit": "unsorted/tPlasmaDRackTube.cpp",
+   "size": 252,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
   },
   "0x004ea379": {
    "name": "tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker",
@@ -53852,10 +53960,10 @@
    "name": "FUN_00568b2e",
    "symbol": "?fn_00568b2e@tRepairShips@nAsyncDatabaseProcedure@@IAEXPBVtBuffer@nDataStore@@@Z",
    "unit": "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBShipProc/AsyncDatabaseProcedure_RepairShips.cpp",
-   "size": 711,
-   "score": 24.815,
+   "size": 717,
+   "score": 24.657,
    "exact": false,
-   "recorded": "2026-11-19"
+   "recorded": "2026-12-22"
   },
   "0x0056906b": {
    "name": "nAsyncDatabaseProcedure::tStoreShips::scalar_deleting_destructor",
@@ -73697,10 +73805,10 @@
    "name": "FUN_006160a0",
    "symbol": "?fn_006160a0@fn_00616000_DirectPlayHolder@@QAEXHH@Z",
    "unit": "unsorted/fn_00616000.cpp",
-   "size": 116,
-   "score": 90.146,
+   "size": 139,
+   "score": 83.571,
    "exact": false,
-   "recorded": "2026-11-19"
+   "recorded": "2026-12-22"
   },
   "0x00616150": {
    "name": "FUN_00616150",
@@ -75749,10 +75857,10 @@
    "name": "tZipInfoMgr::mInit",
    "symbol": "?mInit@tZipInfoMgr@@QAEEPBD@Z",
    "unit": "Tiger/tZipInfoMgr.cpp",
-   "size": 1134,
-   "score": 36.832,
+   "size": 1223,
+   "score": 33.224,
    "exact": false,
-   "recorded": "2026-11-16"
+   "recorded": "2026-12-22"
   },
   "0x00628480": {
    "name": "FUN_00628480",
@@ -76352,10 +76460,10 @@
    "name": "tINISimpleNamespace::tINIFileSimple::mInit",
    "symbol": "?mInit@tINIFileSimple@tINISimpleNamespace@@QAEEPBD@Z",
    "unit": "Tiger/tinifile.cpp",
-   "size": 768,
-   "score": 87.309,
+   "size": 848,
+   "score": 74.639,
    "exact": false,
-   "recorded": "2026-11-09"
+   "recorded": "2026-12-22"
   },
   "0x0062c480": {
    "name": "tINISimpleNamespace::tINIFileSimple::mDone",
@@ -76983,9 +77091,9 @@
    "symbol": "?mDelete@twDir@@UAEEXZ",
    "unit": "Tiger/tgfsys.cpp",
    "size": 528,
-   "score": 18.44,
+   "score": 0.0,
    "exact": false,
-   "recorded": "2026-11-16"
+   "recorded": "2026-12-22"
   },
   "0x00632fb0": {
    "name": "twPath::mEnsureFileClosed",
@@ -77180,10 +77288,10 @@
    "name": "twIORequest::mProcessRequest",
    "symbol": "?mProcessRequest@twIORequest@@QAEXXZ",
    "unit": "Tiger/tgfsys.cpp",
-   "size": 943,
-   "score": 31.08,
+   "size": 998,
+   "score": 28.184,
    "exact": false,
-   "recorded": "2026-11-16"
+   "recorded": "2026-12-22"
   },
   "0x006344a0": {
    "name": "OpenForWrite",
@@ -77253,7 +77361,7 @@
    "symbol": "?mRequest@twIORequestQueueManager@@QAEXVtwIORequest@@@Z",
    "unit": "Tiger/twfsys.cpp",
    "size": 632,
-   "score": 60.014,
+   "score": 49.169,
    "exact": false,
    "recorded": "2026-12-22"
   },
@@ -77743,6 +77851,15 @@
    "exact": true,
    "recorded": "2026-11-16"
   },
+  "0x0063edc0": {
+   "name": "twMemoryPart::mCheckMemoryPassThrough",
+   "symbol": "?mCheckMemoryPassThrough@twMemoryPart@@UAEPAXPAX0@Z",
+   "unit": "unsorted/fn_0063E000.cpp",
+   "size": 16,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
+  },
   "0x0063edd0": {
    "name": "tCoopThreadPart::mSetTime",
    "symbol": "?mSetTime@tCoopThreadPart@@UAENXZ",
@@ -77873,10 +77990,10 @@
    "name": "tCoopThreadPart::mSwitchTo",
    "symbol": "?mSwitchTo@tCoopThreadPart@@UAEXPAVtClientThread@@@Z",
    "unit": "Tiger/tgthread.cpp",
-   "size": 278,
-   "score": 97.778,
+   "size": 314,
+   "score": 91.4,
    "exact": false,
-   "recorded": "2026-11-08"
+   "recorded": "2026-12-22"
   },
   "0x0063f6e0": {
    "name": "tCoopThreadPart::mAllocCoopThread",
@@ -77954,18 +78071,18 @@
    "name": "FUN_00640580",
    "symbol": "?Test_tClockPart@tClockPart@@SAEXZ",
    "unit": "unsorted/fn_00640000.cpp",
-   "size": 156,
-   "score": 78.431,
-   "exact": false,
+   "size": 192,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-22"
   },
   "0x00640640": {
    "name": "FUN_00640640",
    "symbol": "?Test_tDebugPart@tDebugPart@@SAEXZ",
    "unit": "unsorted/fn_00640000.cpp",
-   "size": 156,
-   "score": 78.431,
-   "exact": false,
+   "size": 192,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-22"
   },
   "0x00640700": {
@@ -82184,19 +82301,19 @@
    "name": "tSoundPart::Test_tSoundPart",
    "symbol": "?Test_tSoundPart@tSoundPart@@SAEXZ",
    "unit": "unsorted/fn_00661000.cpp",
-   "size": 156,
-   "score": 84.706,
+   "size": 176,
+   "score": 81.293,
    "exact": false,
-   "recorded": "2026-11-25"
+   "recorded": "2026-12-22"
   },
   "0x00661220": {
    "name": "FUN_00661220",
    "symbol": "?Test_tAudioFileInfoPart@tAudioFileInfoPart@@SAEXZ",
    "unit": "unsorted/fn_00661000.cpp",
-   "size": 156,
-   "score": 84.706,
+   "size": 176,
+   "score": 81.293,
    "exact": false,
-   "recorded": "2026-11-25"
+   "recorded": "2026-12-22"
   },
   "0x00661300": {
    "name": "tClassTrackingInfo::mSet",
@@ -83939,10 +84056,10 @@
    "name": "tSndZipInfoMgr::mInit",
    "symbol": "?mInit@tSndZipInfoMgr@@QAEEPBD@Z",
    "unit": "Tiger/tbasicsoundfilezip.cpp",
-   "size": 1161,
-   "score": 84.562,
+   "size": 1266,
+   "score": 69.696,
    "exact": false,
-   "recorded": "2026-11-09"
+   "recorded": "2026-12-22"
   },
   "0x0066cf80": {
    "name": "tZipInfoMgr::tZipEntry::tZipEntry",
@@ -87418,6 +87535,33 @@
    "exact": true,
    "recorded": "2026-12-22"
   },
+  "0x006a6780": {
+   "name": "tGLSprite::vfunction9",
+   "symbol": "?mResetDataMembers@tGLSprite@@MAEXXZ",
+   "unit": "unsorted/tGLSprite.cpp",
+   "size": 48,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
+  },
+  "0x006a6950": {
+   "name": "tGLSprite::vfunction6",
+   "symbol": "?mSetRefPt@tGLSprite@@UAEXHH@Z",
+   "unit": "unsorted/tGLSprite.cpp",
+   "size": 32,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
+  },
+  "0x006a6970": {
+   "name": "tGLSprite::vfunction8",
+   "symbol": "?mDrawOntoSurface@tGLSprite@@UAEEPAVtGLSurface@@PBUtGLRectI@@HH@Z",
+   "unit": "unsorted/tGLSprite.cpp",
+   "size": 48,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-22"
+  },
   "0x006a6cb0": {
    "name": "tDDPixFmt::vfunction2",
    "symbol": "?mSetFormat@tDDPixFmt@@UAEEABU_DDPIXELFORMAT@@@Z",
@@ -88356,7 +88500,7 @@
   },
   "0x006b3e10": {
    "name": "FUN_006b3e10",
-   "symbol": "?fn_006b3e10@tDDSurfMgr@@QAE_NXZ",
+   "symbol": "?mInitInterfaces@tDDSurfMgr@@IAEEXZ",
    "unit": "dmp3d/glsurface/tDDSurfMgr.cpp",
    "size": 368,
    "score": 100.0,
@@ -91688,10 +91832,10 @@
    "name": "FUN_006ff710",
    "symbol": "?fn_006ff710@tThread@@IAEXXZ",
    "unit": "Common/Thread/Thread.cpp",
-   "size": 199,
-   "score": 48.713,
+   "size": 716,
+   "score": 12.094,
    "exact": false,
-   "recorded": "2026-11-24"
+   "recorded": "2026-12-22"
   },
   "0x006ffaf0": {
    "name": "FUN_006ffaf0",
@@ -94523,10 +94667,10 @@
    "name": "tFile::mInit",
    "symbol": "?mInit@tFile@@SAXXZ",
    "unit": "Tiger/tFile.cpp",
-   "size": 756,
-   "score": 8.468,
+   "size": 768,
+   "score": 8.329,
    "exact": false,
-   "recorded": "2026-11-16"
+   "recorded": "2026-12-22"
   },
   "0x00757610": {
    "name": "gFileDeInit",
