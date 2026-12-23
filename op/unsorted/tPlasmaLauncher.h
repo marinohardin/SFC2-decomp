@@ -48,8 +48,7 @@ public:
     // second argument.
     void fn_004e8c69(float param_1, int param_2);
 
-    // Offsets 0x04 to 0x14b are tBaseWeapon's members.
-    char pad14c[0x470 - 0x14c];
+    // Offsets 0x04 to 0x46f are tBaseWeapon's members.
     // HYPOTHESIS: a flag, cleared by the constructor.
     bool field_470;
     char pad471[0x488 - 0x471];

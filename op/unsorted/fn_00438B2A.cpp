@@ -2,7 +2,7 @@
 #include "unsorted/tBridgeSystem.h"
 
 // FUNCTION: STARFLEETOP 0x00438c32
-unsigned int tIndividualShipSystem::vfunction23(int param_1, unsigned int param_2, int param_3)
+unsigned tIndividualShipSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned param_2, unsigned param_3)
 {
     return param_2;
 }

@@ -19,7 +19,7 @@ void tPhaserB::fn_004e5022(float param_1)
 	msg.field_0x4 = fTarget;
 	msg.field_0x8 = g_008e1060.mGetNextPlayerID();
 	// MATCH-ONLY: the byte at +0xc4 lies in tBaseWeapon's unnamed padding.
-	msg.field_0xd = pad_6c[0xc4 - 0x6c];
+	msg.field_0xd = field_c4;
 	msg.field_0xc = (unsigned char)fWeaponType;
 	msg.field_0xe = field_fc;
 	msg.field_0x10 = value;

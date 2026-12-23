@@ -34,8 +34,7 @@ public:
 	// HYPOTHESIS: called on this with the float returned by fn_004d786e.
 	void fn_004e1ae2(float param_1);
 
-	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x470 - 0x14c];
+	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 	float field_470;
 	int field_474;
 };

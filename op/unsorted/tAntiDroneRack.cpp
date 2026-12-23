@@ -125,7 +125,7 @@ void tAntiDroneRack::vfunction148()
 // FUNCTION: STARFLEETOP 0x004d8fa4
 int tAntiDroneRack::vfunction136(char param_1)
 {
-	fn_004e2b02_ship_type *owner = vfunction33();
+	fn_004e2b02_ship_type *owner = (fn_004e2b02_ship_type*)vfunction33();
 	int status = fn_004d87e3(0);
 	if (status != 0x200)
 		return status;

@@ -138,7 +138,7 @@ void tPhaserXBank::fn_004e558a()
 // FUNCTION: STARFLEETOP 0x004e55af
 int tPhaserXBank::vfunction133()
 {
-    field_f4 = gObject_008e1060.fn_00424705(vfunction33(), vfunction34());
+    field_f4 = gObject_008e1060.fn_00424705((fn_004e2b02_ship_type*)vfunction33(), vfunction34());
     if (field_f4 > g_007a8218)
         return 1;
     return 0;
@@ -149,12 +149,12 @@ float tPhaserXBank::vfunction74(float param_1, float param_2)
 {
     // HYPOTHESIS: draws up to param_1 (limited by slot 70) into the object at 0x2c, clamps it
     // to its maximum, and returns the part of param_1 not drawn.
-    float max = field_2c->vfunction123();
+    float max = ((fn_004e20f4_field2c_type*)field_2c)->vfunction123();
     float limit = vfunction70();
     float amount = limit < param_1 ? limit : param_1;
-    field_2c->vfunction114(amount * g_0090bed8.fn_00518603() * param_2);
-    if (field_2c->vfunction117() >= max)
-        field_2c->vfunction116(max);
+    ((fn_004e20f4_field2c_type*)field_2c)->vfunction114(amount * g_0090bed8.fn_00518603() * param_2);
+    if (((fn_004e20f4_field2c_type*)field_2c)->vfunction117() >= max)
+        ((fn_004e20f4_field2c_type*)field_2c)->vfunction116(max);
     return param_1 - amount;
 }
 
@@ -171,7 +171,7 @@ void tPhaserXBank::vfunction80()
     // HYPOTHESIS: after the base reset, passes the multiplier vfunction65 sets (1.0 or 2.0)
     // on to the object at 0x2c.
     tBaseWeapon::vfunction80();
-    field_2c->vfunction115(field_49c);
+    ((fn_004e20f4_field2c_type*)field_2c)->vfunction115(field_49c);
 }
 
 // FUNCTION: STARFLEETOP 0x004e5868
@@ -185,7 +185,7 @@ void tPhaserXBank::fn_004e5868()
     vfunction55(field_484 * 128);
     vfunction67(g_007977c0);
     vfunction69(field_484 * 2.0f);
-    field_2c->vfunction118();
+    ((fn_004e20f4_field2c_type*)field_2c)->vfunction118();
 }
 
 // FUNCTION: STARFLEETOP 0x004e55f4
@@ -249,9 +249,9 @@ float tPhaserXBank::vfunction143(char param_1, unsigned char param_2)
 {
     // HYPOTHESIS: the same test as tPhaserBank's slot 143 (0x004e245e); the two parameters
     // (ret 8) are unused and tBaseWeapon reads them as a bank and a mode.
-    float max = field_2c->vfunction123();
-    float cur = field_2c->vfunction117();
-    float rate = field_2c->vfunction112();
+    float max = ((fn_004e20f4_field2c_type*)field_2c)->vfunction123();
+    float cur = ((fn_004e20f4_field2c_type*)field_2c)->vfunction117();
+    float rate = ((fn_004e20f4_field2c_type*)field_2c)->vfunction112();
     float room = max - g_007a166c;
     if (cur < room)
         return rate * max;
@@ -263,13 +263,13 @@ float tPhaserXBank::vfunction135(unsigned char param_1)
 {
     // HYPOTHESIS: the same as tPhaserBank's slot 135 (0x004e24b0): the time until bank
     // param_1 can fire, given the energy held by the object at 0x2c against its rate.
-    if (field_2c->vfunction117() > 1.0f)
+    if (((fn_004e20f4_field2c_type*)field_2c)->vfunction117() > 1.0f)
         return field_470[param_1];
-    if (field_2c->vfunction112() == 0.0f)
+    if (((fn_004e20f4_field2c_type*)field_2c)->vfunction112() == 0.0f)
         return g_0079d508;
     // HYPOTHESIS: the original also stores this pointer to the stack slot that t uses later,
     // as in tPhaserBank's 0x004e24b0, which suggests an inline helper not yet identified.
-    fn_004e20f4_field2c_type* p = field_2c;
+    fn_004e20f4_field2c_type* p = (fn_004e20f4_field2c_type*)field_2c;
     float t = 1.0f / p->vfunction112();
     t *= p->vfunction119();
     if (t > field_470[param_1])
@@ -285,7 +285,7 @@ bool tPhaserXBank::vfunction134()
     // one bank's recovery timer has run out.
     bool result = false;
     int i = 0;
-    if (!field_480 && field_10 >= 0 && field_2c->vfunction117() >= field_49c && vfunction64())
+    if (!field_480 && field_10 >= 0 && ((fn_004e20f4_field2c_type*)field_2c)->vfunction117() >= field_49c && vfunction64())
     {
         int count = vfunction10();
         for (; i < count; i++)
@@ -340,13 +340,13 @@ int tPhaserXBank::fn_004e5958(int param_1)
                          (double)source->field_20);
     float range;
     if (param_1 < 0)
-        range = field_2c->vfunction108(field_f4, 0);
+        range = ((fn_004e20f4_field2c_type*)field_2c)->vfunction108(field_f4, 0);
     else
     {
         int fromID = vfunction33()->field_1c;
-        range = field_2c->vfunction108(gObject_008e1060.fn_004246ab(fromID, param_1), 0);
+        range = ((fn_004e20f4_field2c_type*)field_2c)->vfunction108(gObject_008e1060.fn_004246ab(fromID, param_1), 0);
     }
-    fn_004e5958_slot78_type* slot78 = field_2c->vfunction78();
+    fn_004e5958_slot78_type* slot78 = ((fn_004e20f4_field2c_type*)field_2c)->vfunction78();
     if (step > 1 && slot78 != 0 && slot78->vfunction100() == 5)
         step--;
     if (vfunction35() && !gObject_0092deb4->vfunction57() && gObject_0092deb4->vfunction27() == 0 && step > 1)
@@ -370,12 +370,12 @@ int tPhaserXBank::fn_004e5958(int param_1)
     int shipID = -1;
     if (g_0092eabd)
     {
-        fn_004e2b02_ship_type* ship = vfunction33();
+        fn_004e2b02_ship_type* ship = (fn_004e2b02_ship_type*)vfunction33();
         if (ship != 0)
             shipID = ship->field_1c;
     }
-    step += field_2c->vfunction110(0);
-    field_2c->vfunction115(field_49c);
+    step += ((fn_004e20f4_field2c_type*)field_2c)->vfunction110(0);
+    ((fn_004e20f4_field2c_type*)field_2c)->vfunction115(field_49c);
     int damage = fn_004e5c2f(step, (int)range);
     if (field_499)
         damage = (int)(damage * g_00797228);

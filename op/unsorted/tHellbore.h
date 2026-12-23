@@ -36,8 +36,7 @@ public:
 	// 0x004e0bb5, vftable offset 0x238.
 	virtual float vfunction143(char param_1, unsigned char param_2);
 
-	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x470 - 0x14c];
+	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 };
 
 typedef char tHellbore_size_is_0x470[ sizeof( tHellbore ) == 0x470 ? 1 : -1 ];

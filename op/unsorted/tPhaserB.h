@@ -26,8 +26,7 @@ public:
 
 	int fn_004e4e50();
 	void fn_004e5022(float param_1);
-	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x470 - 0x14c];
+	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 };
 
 typedef char tPhaserB_size_is_0x470[ sizeof( tPhaserB ) == 0x470 ? 1 : -1 ];

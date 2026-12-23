@@ -41,8 +41,7 @@ public:
 	// 0x004d9bf4, vftable offset 0x244.
 	virtual int vfunction146();
 
-	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x470 - 0x14c];
+	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 	// HYPOTHESIS: exclusive upper bound for vfunction120's argument.
 	unsigned char field_470;
 	char field_471;

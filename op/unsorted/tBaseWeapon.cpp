@@ -305,14 +305,14 @@ unsigned tBaseWeapon::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlag
 {
     static fn_0040ce21_type marker("tBaseWeapon::mStreamOutSystemSpecificData");
     // HYPOTHESIS: tBaseWeapon derives from tRepairableShipSystem; its declaration here has no base yet.
-    return ((tRepairableShipSystem*)this)->tRepairableShipSystem::vfunction23((int)&s, aFlags, (int)mode);
+    return tRepairableShipSystem::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
 // FUNCTION: STARFLEETOP 0x004d76f8
 bool tBaseWeapon::fn_004d76f8()
 {
     if (field_2c)
-        return field_2c->vfunction142();
+        return ((fn_004e20f4_field2c_type*)field_2c)->vfunction142();
     return false;
 }
 
@@ -768,7 +768,7 @@ float tBaseWeapon::vfunction76(float param_1, float param_2)
     if (vfunction46() == 1)
     {
         tBaseWeapon *child;
-        for (child = field_24->first(); child != 0; child = field_24->next(child))
+        for (child = ((fn_004d8219_list*)field_24)->first(); child != 0; child = ((fn_004d8219_list*)field_24)->next(child))
             param_1 = child->vfunction76(param_1, param_2);
         return param_1;
     }
@@ -1043,7 +1043,7 @@ inline bool fn_004d87e3_is3(int aTeam, int aOther)
 // FUNCTION: STARFLEETOP 0x004d87e3
 int tBaseWeapon::fn_004d87e3(int param_1)
 {
-    fn_004e2b02_ship_type *ship = vfunction33();
+    fn_004e2b02_ship_type *ship = (fn_004e2b02_ship_type*)vfunction33();
     if (ship == NULL)
         return 0x20;
     if (field_68 > 0.0f)

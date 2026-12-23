@@ -180,7 +180,7 @@ void tPhaserBank::fn_004e20f4()
     vfunction55(field_4c4 * 128);
     vfunction67(a);
     vfunction69(field_4c4 * b);
-    field_2c->vfunction118();
+    ((fn_004e20f4_field2c_type*)field_2c)->vfunction118();
 }
 
 // FUNCTION: STARFLEETOP 0x004e2243
@@ -285,8 +285,8 @@ float tPhaserBank::vfunction74(float param_1, float param_2)
 {
     // HYPOTHESIS: draws up to param_1 into the object at 0x2c, limited by slot 70 and by the
     // room left below its maximum, and returns the part of param_1 not drawn.
-    float max = field_2c->vfunction123();
-    float cur = field_2c->vfunction117();
+    float max = ((fn_004e20f4_field2c_type*)field_2c)->vfunction123();
+    float cur = ((fn_004e20f4_field2c_type*)field_2c)->vfunction117();
     float limit = vfunction70();
     float amount = limit < param_1 ? limit : param_1;
     if (cur >= max)
@@ -294,7 +294,7 @@ float tPhaserBank::vfunction74(float param_1, float param_2)
     amount = amount * g_0090bed8.fn_00518603() * param_2;
     if (amount > max - cur)
         amount = max - cur;
-    field_2c->vfunction114(amount);
+    ((fn_004e20f4_field2c_type*)field_2c)->vfunction114(amount);
     return param_1 - amount / (g_0090bed8.fn_00518603() * param_2);
 }
 
@@ -302,9 +302,9 @@ float tPhaserBank::vfunction74(float param_1, float param_2)
 float tPhaserBank::vfunction143(char param_1, unsigned char param_2)
 {
     // HYPOTHESIS: the two parameters (ret 8) are unused; tBaseWeapon reads them as a bank and a mode.
-    float max = field_2c->vfunction123();
-    float cur = field_2c->vfunction117();
-    float rate = field_2c->vfunction112();
+    float max = ((fn_004e20f4_field2c_type*)field_2c)->vfunction123();
+    float cur = ((fn_004e20f4_field2c_type*)field_2c)->vfunction117();
+    float rate = ((fn_004e20f4_field2c_type*)field_2c)->vfunction112();
     float room = max - g_007a166c;
     if (cur < room)
         return rate * max;
@@ -316,13 +316,13 @@ float tPhaserBank::vfunction135(unsigned char param_1)
 {
     // HYPOTHESIS: param_1 is a bank index; returns the time until that bank can fire, given
     // the energy held by the object at 0x2c (slot 117) against its rate (slots 112 and 119).
-    if (field_2c->vfunction117() > 1.0f)
+    if (((fn_004e20f4_field2c_type*)field_2c)->vfunction117() > 1.0f)
         return field_470[param_1];
-    if (field_2c->vfunction112() == 0.0f)
+    if (((fn_004e20f4_field2c_type*)field_2c)->vfunction112() == 0.0f)
         return g_0079d508;
     // HYPOTHESIS: the original also stores this pointer to the stack slot that t uses later,
     // which suggests an inline helper not yet identified.
-    fn_004e20f4_field2c_type* p = field_2c;
+    fn_004e20f4_field2c_type* p = (fn_004e20f4_field2c_type*)field_2c;
     float t = 1.0f / p->vfunction112();
     t *= p->vfunction119();
     if (t > field_470[param_1])
@@ -669,7 +669,7 @@ void tPhaserBank::vfunction39(float param_1)
         fn_004e340e();
     if (!vfunction134())
         return;
-    fn_004e2b02_ship_type* ship = vfunction33();
+    fn_004e2b02_ship_type* ship = (fn_004e2b02_ship_type*)vfunction33();
     if (ship != 0 && ship->field_ad4 != 0)
     {
         if (!ship->field_ad4->vfunction161())
@@ -705,8 +705,8 @@ bool tPhaserBank::vfunction134()
     bool result = false;
     if (!field_4c0 && vfunction106() > 0 && vfunction64())
     {
-        if (field_2c->vfunction117() >= (fWeaponType == 12 ? field_38 * 0.25f : field_38)
-            || field_2c->vfunction117() >= (fWeaponType == 13 ? field_38 * 0.25f : field_38))
+        if (((fn_004e20f4_field2c_type*)field_2c)->vfunction117() >= (fWeaponType == 12 ? field_38 * 0.25f : field_38)
+            || ((fn_004e20f4_field2c_type*)field_2c)->vfunction117() >= (fWeaponType == 13 ? field_38 * 0.25f : field_38))
         {
             int n = vfunction106();
             for (; i < n; i++)
@@ -773,9 +773,9 @@ float tPhaserBank::vfunction70()
 {
     // HYPOTHESIS: the same test as slot 143 without its parameters: the rate the object at
     // 0x2c can take while it is below its maximum by more than the margin, else zero.
-    float max = field_2c->vfunction123();
-    float cur = field_2c->vfunction117();
-    float rate = field_2c->vfunction112();
+    float max = ((fn_004e20f4_field2c_type*)field_2c)->vfunction123();
+    float cur = ((fn_004e20f4_field2c_type*)field_2c)->vfunction117();
+    float rate = ((fn_004e20f4_field2c_type*)field_2c)->vfunction112();
     float room = max - g_007a166c;
     if (cur < room)
         return rate * max;

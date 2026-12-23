@@ -31,10 +31,10 @@ public:
 	virtual float vfunction143(char param_1, unsigned char param_2);
 	virtual void vfunction148();
 
-	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
+	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 	// HYPOTHESIS: 0x004ea6e2 initializes six entries at each of four offsets.
 	// The last two double stores overlap the byte and integer stores.
-	char pad14c[0x471 - 0x14c];
+	char pad470;
 	char field_471[6];
 	char pad477;
 	union

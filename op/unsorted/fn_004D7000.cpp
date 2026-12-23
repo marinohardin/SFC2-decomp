@@ -58,7 +58,7 @@ float fn_004d703f_Array::fn_004d70ce(unsigned char index)
 // FUNCTION: STARFLEETOP 0x004d7270
 void tBaseWeapon::vfunction51()
 {
-    ((tRepairableShipSystem *)this)->tRepairableShipSystem::vfunction51();
+    tRepairableShipSystem::vfunction51();
     if (field_10 <= 0)
     {
         vfunction100();
@@ -72,7 +72,7 @@ void tBaseWeapon::vfunction51()
 // FUNCTION: STARFLEETOP 0x004d7292
 void tBaseWeapon::vfunction52()
 {
-    ((tIndividualShipSystem *)this)->tIndividualShipSystem::vfunction52();
+    tIndividualShipSystem::vfunction52();
     if (vfunction106())
     {
         vfunction62();
@@ -82,7 +82,7 @@ void tBaseWeapon::vfunction52()
 // FUNCTION: STARFLEETOP 0x004d72b4
 void tBaseWeapon::vfunction53(int param_1)
 {
-    ((tRepairableShipSystem *)this)->tRepairableShipSystem::vfunction53(param_1);
+    tRepairableShipSystem::vfunction53(param_1);
     if (field_10 <= 0)
     {
         vfunction100();
@@ -96,7 +96,7 @@ void tBaseWeapon::vfunction53(int param_1)
 // FUNCTION: STARFLEETOP 0x004d72dc
 void tBaseWeapon::vfunction54(int param_1)
 {
-    ((tRepairableShipSystem *)this)->tRepairableShipSystem::vfunction54(param_1);
+    tRepairableShipSystem::vfunction54(param_1);
     if (vfunction106())
     {
         vfunction62();
@@ -155,7 +155,7 @@ bool tBaseWeapon::vfunction138()
 void* tBaseWeapon::vfunction139()
 {
     // HYPOTHESIS: returns the address of an embedded member at offset 0x80.
-    return (char*)this + 0x80;
+    return &field_80;
 }
 
 // FUNCTION: STARFLEETOP 0x004d735b
@@ -177,4 +177,10 @@ char tBaseWeapon::vfunction140()
 void tBaseWeapon::vfunction141(char param_1)
 {
     field_110 = param_1;
+}
+
+// FUNCTION: STARFLEETOP 0x004d7385
+// FUNCTION: STARFLEETOP 0x004d73a1
+tBaseWeapon::~tBaseWeapon()
+{
 }

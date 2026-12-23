@@ -239,6 +239,8 @@ extern fn_0084b47c_type* g_0084b47c;
 
 class tShieldSystem;
 
+class tSFCStream;
+
 class tIndividualShipSystem : public tListMember
 {
 public:
@@ -260,8 +262,8 @@ public:
     // HYPOTHESIS: slot 9 returns an int; tShuttleBaySystem's 0x0044edc8 tests it for > 0.
     virtual int vfunction10();
     virtual int vfunction11();
-    virtual void vfunction12();
-    virtual void vfunction13();
+    virtual void vfunction12(int param_1);
+    virtual int vfunction13();
     // HYPOTHESIS: slot 13; says whether the type index at +0xc is in the range 0..0x35.
     virtual bool vfunction14();
     // HYPOTHESIS: slot 14; says whether the type index at +0xc is 0x36.
@@ -283,8 +285,8 @@ public:
     virtual void vfunction22(int param_1, unsigned int param_2, unsigned int param_3);
     // HYPOTHESIS: slots 22 and 23 take a stream, a flag word and a context and return the
     // flag word; the flags select saving (0x08, or 0x80 without 0x20) or loading (0x40).
-    virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);
-    virtual unsigned int vfunction24(int param_1, unsigned int param_2, int param_3);
+    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+    virtual unsigned vfunction24(tSFCStream &s, unsigned aFlags, unsigned mode);
     // HYPOTHESIS: slot 24; says whether the type index at +0xc is in the range 0..0x1e.
     virtual bool vfunction25();
     // HYPOTHESIS: slot 25; says whether the type index at +0xc is in the range 0..0x2b.
@@ -309,8 +311,9 @@ public:
     virtual bool vfunction35();
     // HYPOTHESIS: slot 35; asks the entity manager's 0x004235fa test about the owner's ID.
     virtual unsigned char vfunction36();
-    // HYPOTHESIS: slot 36 takes four ints and returns a value; 0x0043e09e passes (0, 100, 0, 0).
-    virtual int vfunction37(int param_1, int param_2, int param_3, int param_4);
+    // Slot 36 (0x0045371c) takes nothing and returns the owner's value at +0x1c, or -1; the four
+    // values 0x0043e09e pushes before it are arguments of the call after it.
+    virtual int vfunction37();
     // HYPOTHESIS: slot 37; returns the ID of the entity slot 33 gives, or -1.
     virtual int vfunction38();
     // vftable slot 38 takes a float (the elapsed time): tRepairableShipSystem's override
@@ -366,7 +369,7 @@ public:
     // HYPOTHESIS: slot 67; returns the float at +0x38 stored by slot 66.
     virtual float vfunction68();
     // HYPOTHESIS: slot 68; stores its argument in the dword at +0x34.
-    virtual void vfunction69(int param_1);
+    virtual void vfunction69(float param_1);
     // HYPOTHESIS: slot 69 returns a float (tSensorGroupSystem's 0x0043f2cb returns a sum).
     virtual float vfunction70();
     // HYPOTHESIS: slot 70; stores its argument in the float at +0x40 (tCloakSystem writes it as a float).
@@ -411,7 +414,7 @@ public:
     // HYPOTHESIS: a byte set by slot 64 (vfunction65).
     char field_30;
     char pad31[0x34 - 0x31];
-    int field_34;
+    float field_34;
     // HYPOTHESIS: a float; slot 67 returns it with fld, and tBaseWeapon's slot 66 takes a float.
     float field_38;
     // HYPOTHESIS: a float; slot 78 returns it with fld.
@@ -441,7 +444,7 @@ public:
     // vftable slot 10 override (body at 0x0043d710): tail-calls slot 85.
     virtual int vfunction10();
     // vftable slot 22; saves or loads the repair fields (body at 0x0043d8b4).
-    virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);
+    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
     // vftable slot 38 (body at 0x0043d696): counts field_68 down by the elapsed time and keeps
     // bit 0x10 of field_5c in step with it. Its overrides in tCloakSystem, tShuttleBaySystem,
     // tPhaserBank and tSpecialSensorSystem (0x0043dabd) call it directly.

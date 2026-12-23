@@ -177,7 +177,7 @@ float tIndividualShipSystem::vfunction68()
 }
 
 // FUNCTION: STARFLEETOP 0x0043674f
-void tIndividualShipSystem::vfunction69(int param_1)
+void tIndividualShipSystem::vfunction69(float param_1)
 {
     field_34 = param_1;
 }

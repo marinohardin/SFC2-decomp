@@ -48,8 +48,7 @@ public:
     virtual bool vfunction134();
     virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
 
-    // Offsets 0x04 to 0x14b are tBaseWeapon's members.
-    char pad14c[0x470 - 0x14c];
+    // Offsets 0x04 to 0x46f are tBaseWeapon's members.
     float field_470[4];
     // HYPOTHESIS: 16 floats; the constructor clears the first four, 0x004e2243 reads every fourth.
     float field_480[16];

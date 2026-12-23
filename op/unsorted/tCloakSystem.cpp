@@ -410,32 +410,32 @@ void __cdecl fn_0040ec4c(double* value, int param_1, int param_3, const char* na
 // HYPOTHESIS: saves or loads the cloak's fields after the slot 23 handler; the two identical
 // save branches are merged by the compiler. The field names are the strings the original
 // passes (field_98's is at 0x0083fe2c).
-unsigned int tCloakSystem::vfunction23(int param_1, unsigned int param_2, int param_3)
+unsigned tCloakSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned param_2, unsigned param_3)
 {
     if ((param_2 & 0x08) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
-        fn_0040e9df(&field_84, param_1, param_3, "fCloakCost");
-        fn_0040ec4c(&field_88, param_1, param_3, "fUpDownTimer");
-        fn_0040ec4c(&field_90, param_1, param_3, "fTemporarilyDownTimeRemaining");
-        fn_0040e9df(&field_98, param_1, param_3, "fState");
+        param_2 = vfunction24(s, param_2, param_3);
+        fn_0040e9df(&field_84, (int)&s, param_3, "fCloakCost");
+        fn_0040ec4c(&field_88, (int)&s, param_3, "fUpDownTimer");
+        fn_0040ec4c(&field_90, (int)&s, param_3, "fTemporarilyDownTimeRemaining");
+        fn_0040e9df(&field_98, (int)&s, param_3, "fState");
     }
     else if ((param_2 & 0x20) > 0)
     {
     }
     else if ((param_2 & 0x80) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
-        fn_0040e9df(&field_84, param_1, param_3, "fCloakCost");
-        fn_0040ec4c(&field_88, param_1, param_3, "fUpDownTimer");
-        fn_0040ec4c(&field_90, param_1, param_3, "fTemporarilyDownTimeRemaining");
-        fn_0040e9df(&field_98, param_1, param_3, "fState");
+        param_2 = vfunction24(s, param_2, param_3);
+        fn_0040e9df(&field_84, (int)&s, param_3, "fCloakCost");
+        fn_0040ec4c(&field_88, (int)&s, param_3, "fUpDownTimer");
+        fn_0040ec4c(&field_90, (int)&s, param_3, "fTemporarilyDownTimeRemaining");
+        fn_0040e9df(&field_98, (int)&s, param_3, "fState");
     }
     else if ((param_2 & 0x40) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
-        fn_0040e9df(&field_98, param_1, param_3, "fState");
-        fn_0040ec4c(&field_90, param_1, param_3, "fTemporarilyDownTimeRemaining");
+        param_2 = vfunction24(s, param_2, param_3);
+        fn_0040e9df(&field_98, (int)&s, param_3, "fState");
+        fn_0040ec4c(&field_90, (int)&s, param_3, "fTemporarilyDownTimeRemaining");
     }
     return param_2;
 }

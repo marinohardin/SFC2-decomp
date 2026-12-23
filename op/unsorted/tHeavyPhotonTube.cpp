@@ -202,8 +202,8 @@ float tHeavyPhotonTube::vfunction120(unsigned char param_1)
 {
 	if (param_1 <= field_470)
 	{
-		// HYPOTHESIS: the byte at tBaseWeapon offset 0x30, in its pad_30.
-		if (pad_30[0] == 1)
+		// HYPOTHESIS: the byte at tBaseWeapon offset 0x30, field_30.
+		if (field_30 == 1)
 			return g_007a77dc;
 		return g_007a77dc * 0.5f;
 	}

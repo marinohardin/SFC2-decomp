@@ -82,14 +82,14 @@ fn_00428771_Holder::fn_00428771_Holder( int a )
 }
 
 // HYPOTHESIS: the callee at 0x004d6ec7 is a member's constructor; nothing names either class.
-struct fn_004d6ec7_Member
-{
-	fn_004d6ec7_Member();
-};
+// It is the one tBaseWeapon holds at +0x148.
+#include "unsorted/fn_004e2895_field148_type.h"
+
+
 
 struct fn_004287c3_Holder : public fn_00428771_Holder
 {
-	fn_004d6ec7_Member m_24;
+	fn_004e2895_field148_type m_24;
 	fn_004287c3_Holder();
 };
 

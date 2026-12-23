@@ -197,8 +197,8 @@ tPlasmaLauncher::tPlasmaLauncher(int param_1, fn_004e1e99_arg* param_2)
     vfunction124(0);
     // HYPOTHESIS: a tValue<long> at +0x80, a tMinMaxFloat at +0x9c and a float at +0xc0, the
     // layout tBatterySystem has; tBaseWeapon declares these offsets as padding.
-    tValue<long>* mode = (tValue<long>*)&pad_6c[0x80 - 0x6c];
-    tMinMaxFloat* level = (tMinMaxFloat*)&pad_6c[0x9c - 0x6c];
+    tValue<long>* mode = &field_80;
+    tMinMaxFloat* level = &field_9c;
     level->vfunction5(0.0f);
     level->vfunction4(1.0f);
     if (fWeaponType == 4)
@@ -211,7 +211,7 @@ tPlasmaLauncher::tPlasmaLauncher(int param_1, fn_004e1e99_arg* param_2)
         *mode = 1;
         level->vfunction3(1.0f);
     }
-    *(float*)&pad_6c[0xc0 - 0x6c] = 0.0f;
+    field_c0 = 0.0f;
     field_4a0 = 0.0;
     vfunction148();
 }

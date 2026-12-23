@@ -25,8 +25,7 @@ public:
 	virtual float vfunction142(char param_1, unsigned char param_2);
 	virtual float vfunction143(char param_1, unsigned char param_2);
 	virtual void vfunction148();
-	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x470 - 0x14c];
+	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 };
 
 typedef char tPhaserA_size_is_0x470[ sizeof( tPhaserA ) == 0x470 ? 1 : -1 ];

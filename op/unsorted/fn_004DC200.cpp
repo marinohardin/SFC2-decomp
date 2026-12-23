@@ -183,7 +183,7 @@ void tESG2::fn_004dc62d()
 	vfunction55(field_4c4 * 128);
 	vfunction67(5.0f);
 	vfunction69(field_4c4 * 5.0f);
-	field_2c->vfunction132();
+	((fn_004e20f4_field2c_type*)field_2c)->vfunction132();
 }
 
 // FUNCTION: STARFLEETOP 0x004dc6b5

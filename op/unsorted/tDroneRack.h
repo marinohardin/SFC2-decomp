@@ -50,8 +50,7 @@ public:
 	virtual void vfunction148();
 	virtual int vfunction149();
 
-	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x470 - 0x14c];
+	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 	unsigned char field_470;
 	// HYPOTHESIS: set with field_470 by 0x004db0af.
 	unsigned char field_471;

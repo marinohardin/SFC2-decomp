@@ -209,7 +209,7 @@ int tESG2::vfunction136(char param_1)
 	int result = 0x200;
 	do
 	{
-		fn_004e2b02_ship_type* ship = vfunction33();
+		fn_004e2b02_ship_type* ship = (fn_004e2b02_ship_type*)vfunction33();
 		if (ship == 0 || g_00967af4->vfunction4())
 		{
 			int id = ((vfunction33_result*)((tShipSystems *)field_2c)->vfunction108())->field_1c;

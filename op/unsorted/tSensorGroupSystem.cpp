@@ -42,7 +42,7 @@ public:
     virtual void vfunction24();
     virtual void vfunction25();
     virtual void vfunction26();
-    virtual void vfunction27(int param_1); // slot 26
+    virtual void vfunction27(int param_1, int param_2, int param_3, int param_4, int param_5); // slot 26
 };
 
 // FUNCTION: STARFLEETOP 0x0043dfd4
@@ -61,7 +61,7 @@ void tSensorGroupSystem::fn_0043e09e()
         // tPhysicalEntity's declaration does not show; the cast stands for that type.
         fn_0043e09e_entity* entity = (fn_0043e09e_entity*)gObject_008e1060.fn_004249d3(field_1e0[i]);
         if (entity != 0)
-            entity->vfunction27(vfunction37(0, 100, 0, 0));
+            entity->vfunction27(vfunction37(), 0, 100, 0, 0);
     }
 }
 
@@ -115,7 +115,7 @@ void tSensorGroupSystem::fn_0043e0ed(int param_1)
             g_0096908c->vfunction6("MissileLost", g_sz0079bfbc, g_00795bf0);
         fn_0043e09e_entity* entity = (fn_0043e09e_entity*)gObject_008e1060.fn_004249d3(field_1e0[0]);
         if (entity != 0)
-            entity->vfunction27(vfunction37(0, 100, 0, 0));
+            entity->vfunction27(vfunction37(), 0, 100, 0, 0);
         for (i = 0; i < field_1d9 - 1; i++)
             field_1e0[i] = field_1e0[i + 1];
         field_1e0[i] = param_1;
@@ -141,7 +141,7 @@ void tSensorGroupSystem::fn_0043e201(float param_1)
                 if (!known && field_1dc > 0.05f && g_0090be9c->fn_004105b4() <= 0.02f)
                 {
                     field_1dc = 0.0f;
-                    entity->vfunction27(vfunction37(0, 100, 0, 0));
+                    entity->vfunction27(vfunction37(), 0, 100, 0, 0);
                     field_1e0[i] = field_1e0[i + 1];
                     field_1e0[i + 1] = -1;
                 }
@@ -289,50 +289,50 @@ void __cdecl fn_0040d11a(tMinMaxFloat* value, int param_1, int param_3, const ch
 void __cdecl fn_0040d372(tMinMaxFloat* value, int param_1, int param_3, const char* name);
 
 // FUNCTION: STARFLEETOP 0x0043e3d6
-unsigned int tSensorGroupSystem::vfunction23(int param_1, unsigned int param_2, int param_3)
+unsigned tSensorGroupSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned param_2, unsigned param_3)
 {
     if ((param_2 & 0x08) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
-        fn_0040e9df(&field_184, param_1, param_3, "fDesiredECM");
-        fn_0040e9df(&field_188, param_1, param_3, "fDesiredECCM");
-        fn_0040d11a(&field_d4, param_1, param_3, "fDesiredECMStatus");
-        fn_0040d11a(&field_f8, param_1, param_3, "fDesiredECCMStatus");
-        fn_0040d372(&field_8c, param_1, param_3, "fECMStatus");
-        fn_0040d372(&field_b0, param_1, param_3, "fECCMStatus");
-        fn_0040d372(&field_11c, param_1, param_3, "fSensorEffectiveness");
-        fn_0040d372(&field_140, param_1, param_3, "fTargetLock");
-        fn_0040eb35(&field_190, param_1, param_3, "fTotalSensorHealthMultiplier");
-        fn_0040eb35(&field_180, param_1, param_3, "fExternalECCM");
-        fn_0040eb35(&field_17c, param_1, param_3, "fExternalECM");
-        fn_0040eb35(&field_174, param_1, param_3, "fTargetECCM");
-        fn_0040eb35(&field_178, param_1, param_3, "fEnviromentalECM");
-        fn_0040eb35(&field_170, param_1, param_3, "fTargetECM");
-        fn_0040eb35(&field_16c, param_1, param_3, "fECCM");
-        fn_0040eb35(&field_168, param_1, param_3, "fECM");
+        param_2 = vfunction24(s, param_2, param_3);
+        fn_0040e9df(&field_184, (int)&s, param_3, "fDesiredECM");
+        fn_0040e9df(&field_188, (int)&s, param_3, "fDesiredECCM");
+        fn_0040d11a(&field_d4, (int)&s, param_3, "fDesiredECMStatus");
+        fn_0040d11a(&field_f8, (int)&s, param_3, "fDesiredECCMStatus");
+        fn_0040d372(&field_8c, (int)&s, param_3, "fECMStatus");
+        fn_0040d372(&field_b0, (int)&s, param_3, "fECCMStatus");
+        fn_0040d372(&field_11c, (int)&s, param_3, "fSensorEffectiveness");
+        fn_0040d372(&field_140, (int)&s, param_3, "fTargetLock");
+        fn_0040eb35(&field_190, (int)&s, param_3, "fTotalSensorHealthMultiplier");
+        fn_0040eb35(&field_180, (int)&s, param_3, "fExternalECCM");
+        fn_0040eb35(&field_17c, (int)&s, param_3, "fExternalECM");
+        fn_0040eb35(&field_174, (int)&s, param_3, "fTargetECCM");
+        fn_0040eb35(&field_178, (int)&s, param_3, "fEnviromentalECM");
+        fn_0040eb35(&field_170, (int)&s, param_3, "fTargetECM");
+        fn_0040eb35(&field_16c, (int)&s, param_3, "fECCM");
+        fn_0040eb35(&field_168, (int)&s, param_3, "fECM");
     }
     else if ((param_2 & 0x20) > 0)
     {
     }
     else if ((param_2 & 0x80) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
-        fn_0040eb35(&field_168, param_1, param_3, "fECM");
-        fn_0040eb35(&field_16c, param_1, param_3, "fECCM");
-        fn_0040d11a(&field_d4, param_1, param_3, "fDesiredECMStatus");
-        fn_0040d11a(&field_f8, param_1, param_3, "fDesiredECCMStatus");
+        param_2 = vfunction24(s, param_2, param_3);
+        fn_0040eb35(&field_168, (int)&s, param_3, "fECM");
+        fn_0040eb35(&field_16c, (int)&s, param_3, "fECCM");
+        fn_0040d11a(&field_d4, (int)&s, param_3, "fDesiredECMStatus");
+        fn_0040d11a(&field_f8, (int)&s, param_3, "fDesiredECCMStatus");
     }
     else if ((param_2 & 0x40) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
-        fn_0040eb35(&field_168, param_1, param_3, "fECM");
-        fn_0040eb35(&field_16c, param_1, param_3, "fECCM");
-        fn_0040d372(&field_8c, param_1, param_3, "fECMStatus");
-        fn_0040d372(&field_b0, param_1, param_3, "fECCMStatus");
-        fn_0040eb35(&field_180, param_1, param_3, "fExternalECCM");
-        fn_0040eb35(&field_17c, param_1, param_3, "fExternalECM");
-        fn_0040d11a(&field_d4, param_1, param_3, "fDesiredECMStatus");
-        fn_0040d11a(&field_f8, param_1, param_3, "fDesiredECCMStatus");
+        param_2 = vfunction24(s, param_2, param_3);
+        fn_0040eb35(&field_168, (int)&s, param_3, "fECM");
+        fn_0040eb35(&field_16c, (int)&s, param_3, "fECCM");
+        fn_0040d372(&field_8c, (int)&s, param_3, "fECMStatus");
+        fn_0040d372(&field_b0, (int)&s, param_3, "fECCMStatus");
+        fn_0040eb35(&field_180, (int)&s, param_3, "fExternalECCM");
+        fn_0040eb35(&field_17c, (int)&s, param_3, "fExternalECM");
+        fn_0040d11a(&field_d4, (int)&s, param_3, "fDesiredECMStatus");
+        fn_0040d11a(&field_f8, (int)&s, param_3, "fDesiredECCMStatus");
     }
     return param_2;
 }
