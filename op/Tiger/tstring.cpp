@@ -561,49 +561,30 @@ int32 tString::rfind(const char *s)
 // FUNCTION: STARFLEETOP 0x00624420
 int32 tString::rfind(tString &s, int32 startPos)
 {
-	int32 otherSize = s.size();
-	int32 mySize = size();
+	if (size() - startPos < s.size())
+		startPos = size() - s.size();
 	int32 pos = startPos;
-	if (mySize - pos < otherSize)
-		pos = mySize - otherSize;
 	int32 count = pos + 1;
 	if (count <= 0)
 		return -1;
+	iterator base = fn_BeginInline(*this).fn_Add(pos, fn_kInlineTwin);
+	for (;;)
 	{
-		// MATCH-ONLY: the original (/Ob2) inlines begin() here and keeps its out-of-line copy.
-		iterator b = iterator(0, this);
-		// MATCH-ONLY: the original (/Ob2) inlines iterator::operator+ (begin() + pos) here.
-		if (!b.fString)
-			throw "Access to uninitialized iterator";
-		iterator t(b);
-		t.fIndex = b.fIndex + pos;
-		if (t.fIndex < 0 || t.fIndex > b.fString->fInstanceControl.fDataCount)
-			throw "Access past bounds of tString";
-		iterator i(t);
-		for (;;)
+		iTruth match = true;
+		iterator i(base, fn_kInlineTwin);
+		iterator j = fn_BeginInline(s);
+		while (match && j != fn_EndInline(s))
 		{
-			iterator a = i;
-			iterator j = iterator(0, &s);
-			iTruth match;
-			do
-			{
-				iterator e(s.fInstanceControl.fDataCount, &s);
-				if (!(j != e))
-					return pos;
-				// MATCH-ONLY: the original (/Ob2) inlines iterator::operator* here, as in find.
-				if (!j.fString)
-					throw "Access to uninitialized iterator";
-				if (!a.fString)
-					throw "Access to uninitialized iterator";
-				match = (j.fString->fInstanceControl.fMemSpace[j.fIndex] == a.fString->fInstanceControl.fMemSpace[a.fIndex]);
-				++j;
-				++a;
-			} while (match);
-			pos--;
-			if (--count == 0)
-				break;
-			i--;
+			match = (i.fn_Deref(fn_kInlineTwin) == j.fn_Deref(fn_kInlineTwin));
+			++j;
+			++i;
 		}
+		if (match)
+			return pos;
+		pos--;
+		if (--count == 0)
+			break;
+		base--;
 	}
 	return -1;
 }
