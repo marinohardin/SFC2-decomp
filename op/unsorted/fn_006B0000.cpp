@@ -72,7 +72,7 @@ inline unsigned int NativeColor( unsigned long r, unsigned long g, unsigned long
 		return ((((r & ~7) << 5) | (g & ~7)) << 2) | (b >> 3);
 	if (tClut::fPixFmt.field_0034 == 3)
 		return ((((r & ~7) << 5) | (g & ~3)) << 3) | (b >> 3);
-	return tClut::fPixFmt( r, g, b, 0xff );
+	return PackColor( &tClut::fPixFmt, r, g, b, 0xff );    // MATCH-ONLY: fPixFmt( r, g, b, 0xff )
 }
 
 // FUNCTION: STARFLEETOP 0x006b0320
@@ -150,4 +150,14 @@ void Flat( int count, unsigned short *pixels, unsigned long color )
 			dst++;
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x006b0b00
+unsigned long tGLPixFmt::operator()( unsigned long r, unsigned long g, unsigned long b, unsigned long a ) const
+{
+	unsigned long pixel = ( ( b & 0xff ) >> field_001c.field_0004 ) << field_001c.field_0008;
+	pixel |= ( ( g & 0xff ) >> field_0010.field_0004 ) << field_0010.field_0008;
+	pixel |= ( ( r & 0xff ) >> field_0004.field_0004 ) << field_0004.field_0008;
+	pixel |= ( ( a & 0xff ) >> field_0028.field_0004 ) << field_0028.field_0008;
+	return pixel;
 }

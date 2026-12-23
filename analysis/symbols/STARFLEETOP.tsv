@@ -18876,7 +18876,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b0320	function	Gouraud		?Gouraud@@YAXHPAGJJJ@Z	claim		claim
 0x006b0570	function	fn_006b0570		?Flat@@YAXHPAGK@Z	claim		none
 0x006b05f0	function	fn_006b05f0					none
-0x006b0b00	function	tGLPixFmt::operator()	tGLPixFmt	??RtGLPixFmt@@QBEKKKKK@Z	add		sdk
+0x006b0b00	function	tGLPixFmt::operator()	tGLPixFmt	??RtGLPixFmt@@QBEKKKKK@Z	claim		sdk
 0x006b0b60	function	fn_006b0b60					none
 0x006b1050	function	fn_006b1050	tSWView3D	?vfunction98@tSWView3D@@UAE_NHHH_N@Z	claim		none
 0x006b11a0	function	tSWView3D::mSetPixelFormat	tSWView3D				sdk

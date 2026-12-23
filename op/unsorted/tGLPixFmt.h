@@ -44,7 +44,7 @@ public:
 	// 0x006b0b00 (the SDK library) and the game's copy 0x004b65af take the colour as four
 	// values or as a tGLRgbQuad: red is its byte 2 and goes through field_0004, green (byte 1)
 	// through field_0010, blue (byte 0) through field_001c, the fourth byte through field_0028.
-	unsigned long operator()( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4 ) const;
+	unsigned long operator()( unsigned long r, unsigned long g, unsigned long b, unsigned long a ) const;
 	unsigned long operator()( const tGLRgbQuad& color ) const;
 
 	// HYPOTHESIS: red, green, blue and the fourth byte, in that order (operator() above).
@@ -61,14 +61,17 @@ public:
 	unsigned long field_0038;
 };
 
-// Inline: Gouraud (0x006b0320) has it expanded in place, and the order blue, green, red comes from there.
-// HYPOTHESIS: 0x006b0b00 is the out-of-line copy of this same body (not compared yet).
-inline unsigned long tGLPixFmt::operator()( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4 ) const
+// MATCH-ONLY: the body of operator()( r, g, b, a ) for the callers that expand it in place
+// (0x006aedb0 and Gouraud, 0x006b0320). The original has one operator, expanded there and also
+// emitted at 0x006b0b00; defined inline here, no unit emits it, and defined out of line only,
+// the profile does not expand it. Red comes first here and blue first at 0x006b0b00: a free
+// function's expansion orders the terms differently from the member's.
+inline unsigned long PackColor( const tGLPixFmt *format, unsigned long r, unsigned long g, unsigned long b, unsigned long a )
 {
-	unsigned long pixel = ( ( param_3 & 0xff ) >> field_001c.field_0004 ) << field_001c.field_0008;
-	pixel |= ( ( param_2 & 0xff ) >> field_0010.field_0004 ) << field_0010.field_0008;
-	pixel |= ( ( param_1 & 0xff ) >> field_0004.field_0004 ) << field_0004.field_0008;
-	pixel |= ( ( param_4 & 0xff ) >> field_0028.field_0004 ) << field_0028.field_0008;
+	unsigned long pixel = ( ( r & 0xff ) >> format->field_0004.field_0004 ) << format->field_0004.field_0008;
+	pixel |= ( ( g & 0xff ) >> format->field_0010.field_0004 ) << format->field_0010.field_0008;
+	pixel |= ( ( b & 0xff ) >> format->field_001c.field_0004 ) << format->field_001c.field_0008;
+	pixel |= ( ( a & 0xff ) >> format->field_0028.field_0004 ) << format->field_0028.field_0008;
 	return pixel;
 }
 

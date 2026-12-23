@@ -15,7 +15,7 @@ unsigned int NativeColor( unsigned long r, unsigned long g, unsigned long b )
 		return ((((r & ~7) << 5) | (g & ~7)) << 2) | (b >> 3);
 	if (tClut::fPixFmt.field_0034 == 3)
 		return ((((r & ~7) << 5) | (g & ~3)) << 3) | (b >> 3);
-	return tClut::fPixFmt( r, g, b, 0xff );
+	return PackColor( &tClut::fPixFmt, r, g, b, 0xff );    // MATCH-ONLY: fPixFmt( r, g, b, 0xff )
 }
 
 // HYPOTHESIS: the triangle rasterizer's state, read by the span functions from 0x006aee70 on.
