@@ -25,8 +25,9 @@ protected:
 
 public:
 	// HYPOTHESIS: inline. The creator (0x006b3260) holds the constructor's stores, and
-	// mTrueRelease the destructor's vtable store followed by mDone's instructions.
-	tGDISurfMgr() : field_0004( 3 ), field_0008( 0 ), field_000c( 0 ), field_0010( 0 ) {}
+	// mTrueRelease the destructor's vtable store followed by mDone's instructions. The creator
+	// stores the last two words after the vtable, so the constructor's body sets them.
+	tGDISurfMgr() : field_0004( 3 ), field_0008( 0 ) { field_000c = 0; field_0010 = 0; }
 	~tGDISurfMgr() { mDone(); }
 
 	virtual int mAddRef();    // +0x04 0x0069f170
