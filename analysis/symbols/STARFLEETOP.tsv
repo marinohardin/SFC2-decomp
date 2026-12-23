@@ -18630,13 +18630,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a09d0	function	tFrameTimer::mPause	tFrameTimer	?mPause@tFrameTimer@@QAEXE@Z	claim		claim
 0x006a0bb0	function	tFrameTimer::mNewFrame	tFrameTimer	?mNewFrame@tFrameTimer@@QAEXXZ	claim		claim
 0x006a0d50	function	tFrameTimer::mGetTick	tFrameTimer	?mGetTick@tFrameTimer@@QAENXZ	claim		claim
-0x006a0e90	function	tGLPixFmt::tComponent::mSetMask	tGLPixFmt::tComponent	?mSetMask@tComponent@tGLPixFmt@@QAEXK@Z	callers		sdk
+0x006a0e90	function	tGLPixFmt::tComponent::mSetMask	tGLPixFmt::tComponent	?mSetMask@tComponent@tGLPixFmt@@QAEXK@Z	claim		sdk
 0x006a0ee0	function	tGLPixFmt::tGLPixFmt	tGLPixFmt	??0tGLPixFmt@@QAE@W4ePixFmtID@0@@Z	add		sdk
 0x006a0f90	function	tGLPixFmt::mSetFormatRGB	tGLPixFmt	?mSetFormatRGB@tGLPixFmt@@QAEEKKKKK@Z	claim		claim
 0x006a1160	function	tGLPixFmt::mSetFormatPAL8	tGLPixFmt	?mSetFormatPAL8@tGLPixFmt@@QAEEXZ	claim		claim
-0x006a11a0	function	tGLPixFmt::operator!=	tGLPixFmt	??9tGLPixFmt@@QBEEABV0@@Z	add		sdk
+0x006a11a0	function	tGLPixFmt::operator!=	tGLPixFmt	??9tGLPixFmt@@QBEEABV0@@Z	claim		sdk
 0x006a11f0	function	tGLPixFmt::operator==	tGLPixFmt	??8tGLPixFmt@@QBEEABV0@@Z	claim		claim
-0x006a1230	function	tGLPixFmt::mDeterminePixFmtID	tGLPixFmt	?mDeterminePixFmtID@tGLPixFmt@@SA?AW4ePixFmtID@1@KKKKK@Z	callers		sdk
+0x006a1230	function	tGLPixFmt::mDeterminePixFmtID	tGLPixFmt	?mDeterminePixFmtID@tGLPixFmt@@SA?AW4ePixFmtID@1@KKKKK@Z	claim		sdk
 0x006a12a0	function	tGLSurface::mRGBToNative	tGLSurface	?mRGBToNative@tGLSurface@@UAEKABUtGLRgbQuad@@@Z	claim		claim
 0x006a13c0	function	tGLSurface::mFillRect	tGLSurface	?mFillRect@tGLSurface@@UAEEIPBUtGLRectI@@@Z	claim		claim
 0x006a1770	function	tGLSurface::mCopyBits	tGLSurface				sdk
@@ -18700,7 +18700,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a5c80	function	tTexBmp::mReadBMP	tTexBmp	?mReadBMP@tTexBmp@@MAEXPAVtBasicFile@@@Z	claim		claim
 0x006a5f50	function	tTexBmp::mReadPCX	tTexBmp	?mReadPCX@tTexBmp@@MAEXPAVtBasicFile@@@Z	claim		claim
 0x006a62f0	function	tTexBmp::mLock	tTexBmp	?mLock@tTexBmp@@QAE_NXZ	claim		claim
-0x006a6500	function	tTexBmp::mUnlock	tTexBmp	?mUnlock@tTexBmp@@QAEEXZ	add		sdk
+0x006a6500	function	tTexBmp::mUnlock	tTexBmp	?mUnlock@tTexBmp@@QAEEXZ	claim		sdk
 0x006a65b0	function	twDLLMgrBase::twDLLMgrBase_Constructor_or_Destructor	twDLLMgrBase				rtti
 0x006a65d0	function	fn_006a65d0	twView3DMgrDLL				vtable
 0x006a6680	function	fn_006a6680	twView3DMgrDLL				vtable
@@ -18851,16 +18851,16 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006ad370	function	tView3DExt::mVtxColor	tView3DExt	?mVtxColor@tView3DExt@@UAEXUtGLRgbQuad@@@Z	claim		claim
 0x006ad3e0	function	tView3DExt::mPrimitiveTexID	tView3DExt	?mPrimitiveTexID@tView3DExt@@UAEXH@Z	claim		claim
 0x006ad410	function	GetDXVersion		?GetDXVersion@@YAXPAK0@Z	claim		claim
-0x006ad7d0	function	tEdge::mNewRight	tEdge	?mNewRight@tEdge@@QAEXXZ	add		sdk
+0x006ad7d0	function	tEdge::mNewRight	tEdge	?mNewRight@tEdge@@QAEXXZ	claim		sdk
 0x006ad890	function	tEdge::mNewLeft	tEdge	?mNewLeft@tEdge@@QAEXXZ	claim		claim
 0x006ada90	function	tEdge::mNewLeftRGB	tEdge	?mNewLeftRGB@tEdge@@QAEXXZ	claim		claim
-0x006adc90	function	tEdge::mStepLeft	tEdge	?mStepLeft@tEdge@@QAEEXZ	add		sdk
-0x006add10	function	tEdge::mStepRight	tEdge	?mStepRight@tEdge@@QAEEXZ	add		sdk
-0x006add60	function	tEdge::mStepLeftRGB	tEdge	?mStepLeftRGB@tEdge@@QAEEXZ	add		sdk
+0x006adc90	function	tEdge::mStepLeft	tEdge	?mStepLeft@tEdge@@QAEEXZ	claim		sdk
+0x006add10	function	tEdge::mStepRight	tEdge	?mStepRight@tEdge@@QAEEXZ	claim		sdk
+0x006add60	function	tEdge::mStepLeftRGB	tEdge	?mStepLeftRGB@tEdge@@QAEEXZ	claim		sdk
 0x006adde0	function	tEdge::mSetVtxs	tEdge	?mSetVtxs@tEdge@@SAJXZ	add		sdk
 0x006adeb0	function	tEdge::mSetVtxsRGB	tEdge	?mSetVtxsRGB@tEdge@@SAJXZ	add		sdk
 0x006adf80	function	tSWView3D::mDrawTriangle	tSWView3D				sdk
-0x006aedb0	function	fn_006aedb0		?NativeColor@@YAIKKK@Z	add		none
+0x006aedb0	function	fn_006aedb0		?NativeColor@@YAIKKK@Z	claim		none
 0x006aee70	function	Gouraud_Tex_ZTest_ZWrite		?Gouraud_Tex_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	claim		claim
 0x006af060	function	fn_006af060		?Gouraud_Tex_ZTest@@YAXHPAG0JJJJ@Z	claim		none
 0x006af240	function	fn_006af240		?Gouraud_Tex@@YAXHPAGJJJ@Z	claim		none
@@ -18874,9 +18874,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006afff0	function	fn_006afff0		?Flat_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z	add		none
 0x006b01c0	function	Flat_Tex_ColorKey		?Flat_Tex_ColorKey@@YAXHPAGJJJ@Z	claim		claim
 0x006b0320	function	Gouraud		?Gouraud@@YAXHPAGJJJ@Z	claim		claim
-0x006b0570	function	fn_006b0570		?Flat@@YAXHPAGK@Z	add		none
+0x006b0570	function	fn_006b0570		?Flat@@YAXHPAGK@Z	claim		none
 0x006b05f0	function	fn_006b05f0					none
-0x006b0b00	function	tGLPixFmt::operator()	tGLPixFmt	??RtGLPixFmt@@QBEKKKKK@Z	add		sdk
+0x006b0b00	function	tGLPixFmt::operator()	tGLPixFmt	??RtGLPixFmt@@QBEKKKKK@Z	claim		sdk
 0x006b0b60	function	fn_006b0b60					none
 0x006b1050	function	fn_006b1050	tSWView3D	?vfunction98@tSWView3D@@UAE_NHHH_N@Z	claim		none
 0x006b11a0	function	tSWView3D::mSetPixelFormat	tSWView3D				sdk

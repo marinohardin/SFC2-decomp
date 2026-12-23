@@ -81,8 +81,8 @@ void tClut::mBuildRamps()
 			fr.f = kFloatToInt + r;
 			fg.f = kFloatToInt + g;
 			fb.f = kFloatToInt + b;
-			// HYPOTHESIS: the original calls fPixFmt( red, green, blue, 0xff ). The operator's inline body in
-			// tGLPixFmt.h, whose order Gouraud (0x006b0320) fixes, loads blue first here, so it is written out.
+			// HYPOTHESIS: the original calls fPixFmt( red, green, blue, 0xff ). The operator's body as it is
+			// at 0x006b0b00 loads blue first when it is expanded here, so it is written out.
 			field_0004[j][i] = (unsigned short)(
 				( ( ( fb.l & 0xff ) >> fPixFmt.field_001c.field_0004 ) << fPixFmt.field_001c.field_0008 ) |
 				( ( ( fg.l & 0xff ) >> fPixFmt.field_0010.field_0004 ) << fPixFmt.field_0010.field_0008 ) |

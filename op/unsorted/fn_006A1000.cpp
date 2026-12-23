@@ -25,6 +25,25 @@ unsigned char tGLPixFmt::mSetFormatPAL8()
 	return 1;
 }
 
+// MATCH-ONLY: the original expands operator== in place inside operator!= (the result is made
+// and then negated), though operator== follows it; the profile inlines only what is marked so.
+static inline unsigned char IsSameFormat( const tGLPixFmt& a, const tGLPixFmt& b )
+{
+	if ( a.field_0034 == b.field_0034 )
+	{
+		if ( a.field_0034 != 10 || memcmp( &a.field_0004, &b.field_0004, 4 * sizeof( tGLPixFmt::tComponent ) ) == 0 )
+			return 1;
+	}
+
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006a11a0
+unsigned char tGLPixFmt::operator!=( const tGLPixFmt& other ) const
+{
+	return !IsSameFormat( *this, other );
+}
+
 // FUNCTION: STARFLEETOP 0x006a11f0
 unsigned char tGLPixFmt::operator==( const tGLPixFmt& other ) const
 {
@@ -35,4 +54,19 @@ unsigned char tGLPixFmt::operator==( const tGLPixFmt& other ) const
 	}
 
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006a1230
+tGLPixFmt::ePixFmtID tGLPixFmt::mDeterminePixFmtID( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 )
+{
+	if ( param_2 == 0 || param_3 == 0 || param_4 == 0 || param_1 == 0 )
+		return (ePixFmtID)( param_1 == 8 );
+
+	for ( int i = 0; i < 8; i++ )
+	{
+		const tPixFmtEntry& entry = g_00884758[i];
+		if ( param_1 == entry.bpp && entry.r == param_2 && entry.g == param_3 && entry.b == param_4 && entry.a == param_5 )
+			return entry.id;
+	}
+	return (ePixFmtID)10;
 }

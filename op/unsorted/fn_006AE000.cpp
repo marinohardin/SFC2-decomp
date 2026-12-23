@@ -3,6 +3,21 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "unsorted/tClut.h"
+
+// The colour in the pixel format of tClut; 0x006b0320 has the same body expanded in place
+// (the inline copy in unsorted/fn_006B0000.cpp).
+// HYPOTHESIS: ids 2 and 3 are the 555 and 565 formats (the shifts below).
+// FUNCTION: STARFLEETOP 0x006aedb0
+unsigned int NativeColor( unsigned long r, unsigned long g, unsigned long b )
+{
+	if (tClut::fPixFmt.field_0034 == 2)
+		return ((((r & ~7) << 5) | (g & ~7)) << 2) | (b >> 3);
+	if (tClut::fPixFmt.field_0034 == 3)
+		return ((((r & ~7) << 5) | (g & ~3)) << 3) | (b >> 3);
+	return PackColor( &tClut::fPixFmt, r, g, b, 0xff );    // MATCH-ONLY: fPixFmt( r, g, b, 0xff )
+}
+
 // HYPOTHESIS: the triangle rasterizer's state, read by the span functions from 0x006aee70 on.
 extern char g_00c7c56c;    // add the texels to the pixels instead of replacing them
 extern long g_00c7c418;    // the steps per pixel: depth

@@ -216,6 +216,7 @@ double tFrameTimer::mGetTick()
     return field_18;
 }
 
+// FUNCTION: STARFLEETOP 0x006a0e90
 inline void tGLPixFmt::tComponent::mSetMask( unsigned long mask )
 {
 	if ( mask != 0 )
@@ -243,23 +244,13 @@ inline void tGLPixFmt::tComponent::mSetMask( unsigned long mask )
 	}
 }
 
-// HYPOTHESIS: the type and member names are descriptive.
-struct tPixFmtEntry
-{
-	tGLPixFmt::ePixFmtID id;
-	unsigned long bpp;
-	unsigned long r;
-	unsigned long g;
-	unsigned long b;
-	unsigned long a;
-};
-
-extern tPixFmtEntry g_00884758[8];
-
-inline tGLPixFmt::ePixFmtID tGLPixFmt::mDeterminePixFmtID( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 )
+// MATCH-ONLY: a second copy of mDeterminePixFmtID (0x006a1230, fn_006A1000.cpp), which the
+// original expands in place inside mSetFormatRGB. The profile inlines only what is marked so,
+// and a member that forwards to this helper does not compile to the original's registers.
+static inline tGLPixFmt::ePixFmtID DeterminePixFmtID( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 )
 {
 	if ( param_2 == 0 || param_3 == 0 || param_4 == 0 || param_1 == 0 )
-		return (ePixFmtID)( param_1 == 8 );
+		return (tGLPixFmt::ePixFmtID)( param_1 == 8 );
 
 	for ( int i = 0; i < 8; i++ )
 	{
@@ -267,13 +258,13 @@ inline tGLPixFmt::ePixFmtID tGLPixFmt::mDeterminePixFmtID( unsigned long param_1
 		if ( param_1 == entry.bpp && entry.r == param_2 && entry.g == param_3 && entry.b == param_4 && entry.a == param_5 )
 			return entry.id;
 	}
-	return (ePixFmtID)10;
+	return (tGLPixFmt::ePixFmtID)10;
 }
 
 // FUNCTION: STARFLEETOP 0x006a0f90
 unsigned char tGLPixFmt::mSetFormatRGB( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 )
 {
-	field_0034 = mDeterminePixFmtID( param_1, param_2, param_3, param_4, param_5 );
+	field_0034 = DeterminePixFmtID( param_1, param_2, param_3, param_4, param_5 );
 	if ( field_0034 != 0 )
 	{
 		field_0038 = param_1;

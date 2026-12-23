@@ -9,6 +9,45 @@
 extern const double g_007b96e0;
 extern const double g_007b96e8;
 
+// HYPOTHESIS: inline functions of this kind, names unknown: mNewRight's bytes come out only when
+// both sums are made in an inlined function's own parameter.
+inline long DoubleToFixed(double value)
+{
+	value += g_007b96e8;
+	return *(long *)&value;
+}
+
+inline long DoubleToLong(double value)
+{
+	value += g_007b96e0;
+	return *(long *)&value;
+}
+
+// FUNCTION: STARFLEETOP 0x006ad7d0
+void tEdge::mNewRight()
+{
+	long *start = g_00c7c4b0;
+	long *end = (start > g_00c7c554) ? start - 9 : g_00c7c55c;
+	g_00c7c4b0 = end;
+
+	field_0000 = ((end[1] + 0x7ffff) >> 19) - ((start[1] + 0x7ffff) >> 19);
+	if (field_0000 > 0)
+	{
+		field_0004 = DoubleToFixed((double)(end[0] - start[0]) / (end[1] - start[1]));
+
+		// from the vertex down to the first whole line
+		long preStep = ((start[1] + 0x7ffff) & 0xfff80000) - start[1];
+		if (preStep)
+		{
+			field_0020 = start[0] + DoubleToLong((double)field_0004 * preStep * (1.0 / 524288.0));
+		}
+		else
+		{
+			field_0020 = start[0];
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006ad890
 void tEdge::mNewLeft()
 {
@@ -127,4 +166,69 @@ void tEdge::mNewLeftRGB()
 			field_0034 = start[6];
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x006adc90
+unsigned char tEdge::mStepLeft()
+{
+	if (--field_0000 <= 0)
+	{
+		while (g_00c7c564 != g_00c7c424)
+		{
+			mNewLeft();
+			if (field_0000 > 0)
+			{
+				return 1;
+			}
+		}
+		return 0;
+	}
+	field_0020 += field_0004;
+	field_0024 += field_000c;
+	field_0028 += field_0010;
+	field_002c += field_0014;
+	field_0038 += field_0008;
+	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x006add10
+unsigned char tEdge::mStepRight()
+{
+	if (--field_0000 <= 0)
+	{
+		while (g_00c7c4b0 != g_00c7c424)
+		{
+			mNewRight();
+			if (field_0000 > 0)
+			{
+				return 1;
+			}
+		}
+		return 0;
+	}
+	field_0020 += field_0004;
+	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x006add60
+unsigned char tEdge::mStepLeftRGB()
+{
+	if (--field_0000 <= 0)
+	{
+		while (g_00c7c564 != g_00c7c424)
+		{
+			mNewLeftRGB();
+			if (field_0000 > 0)
+			{
+				return 1;
+			}
+		}
+		return 0;
+	}
+	field_0020 += field_0004;
+	field_0038 += field_0008;
+	field_002c += field_0014;
+	field_0030 += field_0018;
+	field_0034 += field_001c;
+	return 1;
 }
