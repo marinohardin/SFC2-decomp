@@ -366,6 +366,24 @@ public:
 		return fValues[cookie];
 	}
 
+	// MATCH-ONLY: mResolve as twFileSystemPart::mDuplicatePath (STARFLEETOP 0x0062f920) has it:
+	// fn_0061f910_mResolve's calls, with the test in a helper as in fn_0061ed50_mCheck, which gives
+	// the thrown string a stack slot of its own beside the end iterator's.
+	// HYPOTHESIS: the helper takes both iterators by reference; its name is not recovered.
+	void fn_0062f920_mCheck( tMap::iterator &it, const tMap::iterator &end )
+	{
+		if ( it.fNode == end.fNode || (*it).fCount == 0 )
+			throw "Use of invalid cookie to resolve an item";
+	}
+	tObjectType &fn_0062f920_mResolve( tCookieType &cookie )
+	{
+		tValueCountMap<tCookieType,tObjectType,std::less<tCookieType> >	&values = fValues;
+		tMap::iterator	it = values.fMaps[cookie.fCookie & 0xff].find( cookie );
+		fn_0062f920_mCheck( it, values.mResolve( cookie ).end() );
+		tMap	&map = values.mResolve( cookie );
+		return map[cookie];
+	}
+
 	// MATCH-ONLY: the out-of-line mResolve of tCookieManager<tPath,twPath> (STARFLEETOP
 	// 0x00636ad0), defined after the class so that its callers cannot inline it.
 	tObjectType &fn_00636ad0_mResolve( tCookieType &cookie );

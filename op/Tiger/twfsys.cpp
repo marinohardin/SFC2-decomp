@@ -4,7 +4,7 @@
 #include "Tiger/tsay.h"
 #include "Tiger/tstring.h"
 #include "Tiger/tFSSession.h"
-
+#include "Tiger/tFSCookiePart.h"
 // eSpecialDir (Tiger/tFileSession.h) and twFileSystemPart (Tiger/tFSSession.h) are declared in
 // headers, as the exe's global part instance needs the class too. The values 4 to 6 of the enum
 // are the ones mGetSpecialDir tests.
@@ -186,16 +186,13 @@ tVolume WinParseVolume(tSession session, tString &path)
     return volume;
 }
 
-// HYPOTHESIS: the original resolves the path's cookie through the tFSCookiePart's path cookie
-// manager (the out-of-line find, the map's end and operator[], as tPathIterator::mAdd has them),
-// copies the resolved twPath's name string at +0x7c and parses that into the returned path.
-// tFSCookiePart and twPath are declared only in tgfsys.cpp and cannot be repeated here, so the
-// name copied is not the resolved one.
+// The path's full name (twPath +0x7c) is copied, as WinParsePath consumes the string it is given.
 // FUNCTION: STARFLEETOP 0x0062f920
 tPath twFileSystemPart::mDuplicatePath(tSession session, tPath path)
 {
-    tString name;
-    return WinParsePath(session, name);
+    twPath &source = BindPart(tFSCookiePart)->fFSCookies.fPathCookies.fn_0062f920_mResolve(path);
+    tString sourceFullPath(source.f_7c);
+    return WinParsePath(session, sourceFullPath);
 }
 
 // HYPOTHESIS: the dir.mValid() branch of the original resolves the directory's name through the
