@@ -5,7 +5,7 @@
 
 #include "unsorted/tShuttleConversionPanel.h"
 // The class is in unsorted/tShuttleConversionPanel.h; empty lines keep the line numbers.
-
+#include "unsorted/tSeqScene.h"
 
 
 
@@ -39,4 +39,34 @@ tShuttleConversionPanel::tShuttleConversionPanel()
 	for (int i = 0; i < 4; i++)
 		m_2c[i] = 0;
 	m_10 = 0.0;
+}
+
+// FUNCTION: STARFLEETOP 0x0048df8a
+// FUNCTION: STARFLEETOP 0x0048dfa6
+tShuttleConversionPanel::~tShuttleConversionPanel()
+{
+	if (m_18)
+	{
+		m_18->field_F8 = 0;
+		delete m_18;
+		m_18 = 0;
+	}
+	if (m_1c)
+	{
+		m_1c->field_F8 = 0;
+		delete m_1c;
+		m_1c = 0;
+	}
+	if (m_20)
+	{
+		m_20->field_F8 = 0;
+		delete m_20;
+		m_20 = 0;
+	}
+	if (m_24)
+	{
+		m_24->field_F8 = 0;
+		delete m_24;
+		m_24 = 0;
+	}
 }

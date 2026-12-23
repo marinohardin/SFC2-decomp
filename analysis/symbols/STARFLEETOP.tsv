@@ -4350,8 +4350,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048de82	function	fn_0048de82	t2DMapPanel				vtable
 0x0048dee8	function	fn_0048dee8		?fn_0048dee8@@YAPAVtGenericRect@@HPAVtObjBase@@@Z	claim		none
 0x0048df23	function	tShuttleConversionPanel::tShuttleConversionPanel	tShuttleConversionPanel	??0tShuttleConversionPanel@@QAE@XZ	claim		claim
-0x0048df8a	function	tShuttleConversionPanel::scalar_deleting_destructor	tShuttleConversionPanel				rtti
-0x0048dfa6	function	tShuttleConversionPanel::~tShuttleConversionPanel	tShuttleConversionPanel				rtti
+0x0048df8a	function	tShuttleConversionPanel::scalar_deleting_destructor	tShuttleConversionPanel	??_GtShuttleConversionPanel@@UAEPAXI@Z	claim		rtti
+0x0048dfa6	function	tShuttleConversionPanel::~tShuttleConversionPanel	tShuttleConversionPanel	??1tShuttleConversionPanel@@UAE@XZ	claim		rtti
 0x0048e05c	function	fn_0048e05c	tShuttleConversionPanel				vtable
 0x0048e1fa	function	fn_0048e1fa					none
 0x0048e20c	function	fn_0048e20c		?fn_0048e20c@tShuttleConversionPanel@@QAEXXZ	add		none

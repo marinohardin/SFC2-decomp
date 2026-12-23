@@ -7,10 +7,13 @@
 
 #include "unsorted/tArea3Panel.h"
 
+class tSeqScene;
+
 class tShuttleConversionPanel : public tArea3Panel
 {
 public:
 	tShuttleConversionPanel();
+	virtual ~tShuttleConversionPanel();
 	virtual void vfunction2();
 	virtual void vfunction4();
 	void fn_0048e20c();
@@ -20,10 +23,11 @@ public:
 	// HYPOTHESIS: member types; only the offsets and widths are shown by the constructor.
 	int m_08;
 	double m_10;
-	int m_18;
-	int m_1c;
-	int m_20;
-	int m_24;
+	// HYPOTHESIS: tSeqScene: the destructor zeroes +0xf8 and deletes each through slot 3.
+	tSeqScene *m_18;
+	tSeqScene *m_1c;
+	tSeqScene *m_20;
+	tSeqScene *m_24;
 	bool m_28;
 	int m_2c[4];
 	char m_3c[0x24];
