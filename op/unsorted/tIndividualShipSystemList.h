@@ -4,6 +4,8 @@
 #ifndef tIndividualShipSystemList_h
 #define tIndividualShipSystemList_h 1
 
+#include "unsorted/tValueBase.h"
+
 class tIndividualShipSystem;
 class tSFCStream;
 
@@ -69,15 +71,21 @@ public:
     // HYPOTHESIS: a float 0x0044a4c4 adds to its values, read through an inline call (fld then
     // faddp, not an fadd from memory).
     float get_428() const { return field_428; }
+    // Adds its float to the first value below and to one picked by the system's kind.
+    void fn_00453dc4(tIndividualShipSystem* pSystem, float param_2);
     char pad04[0x428 - 4];	// HYPOTHESIS: layout unknown
     float field_428;
-    char pad42c[0x498 - 0x42c];
-    float field_498;
-    char pad49c[0x4e0 - 0x49c];
-    float field_4e0;
-    char pad4e4[0x528 - 0x4e4];
-    float field_528;
-    char pad52c[0x580 - 0x52c];	// HYPOTHESIS: tShieldGroup allocates 0x580 bytes
+    char pad42c[0x434 - 0x42c];
+    // HYPOTHESIS: tMinMaxFloat values: 0x00453dc4 calls their slot 2 and reads the float at +0x18.
+    tMinMaxFloat m434;
+    char pad458[0x480 - 0x458];
+    tMinMaxFloat m480;
+    char pad4a4[0x4c8 - 0x4a4];
+    tMinMaxFloat m4c8;
+    char pad4ec[0x510 - 0x4ec];
+    tMinMaxFloat m510;
+    char pad534[0x55c - 0x534];
+    tMinMaxFloat m55c;	// ends at 0x580: tShieldGroup allocates 0x580 bytes
 };
 
 #endif
