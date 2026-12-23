@@ -12,6 +12,7 @@
 class tPhotonTube : public tBaseWeapon
 {
 public:
+	virtual bool vfunction134();
 	virtual int vfunction136(char param_1);
 	// HYPOTHESIS: called on this with the float returned by fn_004d786e.
 	void fn_004e6dc6(float param_1);
