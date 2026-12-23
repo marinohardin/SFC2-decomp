@@ -7452,7 +7452,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004fe2f1	function	fn_004fe2f1	tFx_MineBlast				vtable
 0x004fe32b	function	fn_004fe32b	tFx_MineBlast				vtable
 0x004fe33e	function	fn_004fe33e	tFx_MineBlast	?vfunction16@tFx_MineBlast@@UAEXPAVtView3D@@@Z	claim		vtable
-0x004fe513	function	fn_004fe513	tFx_MineBlast				vtable
+0x004fe513	function	fn_004fe513	tFx_MineBlast	?vfunction2@tFx_MineBlast@@UAEXPAX@Z	claim		vtable
 0x004fe786	function	fn_004fe786		?fn_004fe786@@YAPAVtFx_MineBlast@@M@Z	claim		none
 0x004fe832	function	fn_004fe832					none
 0x004fe846	function	fn_004fe846					none
