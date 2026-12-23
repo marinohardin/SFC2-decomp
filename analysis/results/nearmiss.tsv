@@ -55,12 +55,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00429d06	FUN_00429d06	unsorted/tClientCharacter.cpp	reference-only	99.969	1	3	unnamed: no symbol yet at 0x006fd600
 0x00429f0d	tClientCharacter::vfunction2	unsorted/tClientCharacter.cpp	structural	1.066	421	0	
 0x0042a165	tClientCharacter::vfunction3	unsorted/tClientCharacter.cpp	structural	0.000	345	0	
-0x0042c6da	FUN_0042c6da	unsorted/fn_0042C000.cpp	structural	54.750	12	0	
-0x0042c72f	FUN_0042c72f	unsorted/fn_0042C000.cpp	structural	54.750	12	0	
-0x0042c75e	FUN_0042c75e	unsorted/fn_0042C000.cpp	structural	50.294	11	0	
-0x0042c789	FUN_0042c789	unsorted/fn_0042C000.cpp	structural	50.294	11	0	
-0x0042c7b4	FUN_0042c7b4	unsorted/fn_0042C000.cpp	structural	50.294	11	0	
-0x0042c7df	FUN_0042c7df	unsorted/fn_0042C000.cpp	structural	50.294	11	0	
 0x0042cfd9	FUN_0042cfd9	unsorted/fn_0042C000.cpp	structural	33.067	68	0	
 0x0042fef9	FUN_0042fef9	unsorted/t3DVisual_Model.cpp	structural	96.429	8	0	
 0x00434195	tNetMsg_Header::~tNetMsg_Header	Source/network/netcon.cpp	structural	70.690	17	0	
@@ -72,13 +66,12 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0043e911	FUN_0043e911	unsorted/tSensorGroupSystem.cpp	structural	85.406	42	0	
 0x0043f023	FUN_0043f023	unsorted/tSensorGroupSystem.cpp	structural	84.656	57	0	
 0x0044140c	tShieldGroup::vfunction89	unsorted/tShieldGroup.cpp	structural	94.855	71	0	
-0x00444046	tShipSystemsFighter::tShipSystemsFighter	unsorted/tShipSystemsFighter.cpp	structural	5.878	789	0	
+0x00444046	tShipSystemsFighter::tShipSystemsFighter	unsorted/tShipSystemsFighter.cpp	structural	6.037	789	0	
 0x00445573	tOfficerList::tOfficerList	unsorted/fn_004454C1.cpp	structural	31.391	26	0	
 0x0044715d	FUN_0044715d	unsorted/fn_00447000.cpp	registers	99.722	3	0	
 0x004472bc	FUN_004472bc	unsorted/fn_00447000.cpp	registers	99.808	2	0	
 0x00448235	tShipSystemsExt::tShipSystemsExt	unsorted/tShipSystemsExt.cpp	structural	61.900	279	0	
 0x0044abb8	tShipSystemsExt::vfunction177	unsorted/fn_0044A000.cpp	structural	77.321	21	0	
-0x0044b637	tShipSystemsExt::vfunction157	unsorted/fn_0044B000.cpp	reference-only	99.889	1	1	
 0x0044c35d	FUN_0044c35d	unsorted/fn_0044C000.cpp	structural	18.645	1181	0	
 0x0044cdbc	tShipSystemsExt::vfunction130	unsorted/fn_0044C000.cpp	structural	81.083	9	0	
 0x0044e844	tShuttleBaySystem::~tShuttleBaySystem	unsorted/tShuttleBaySystem.cpp	reference-only	99.957	1	1	unnamed: no symbol yet at 0x005f762d
