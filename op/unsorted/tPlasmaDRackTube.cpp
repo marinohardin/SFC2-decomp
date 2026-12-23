@@ -48,6 +48,60 @@ void tPlasmaDRackTube::vfunction102()
 		*(int *)&pad471[0x478 - 0x471] = vfunction106() * *(int *)&field_494;
 }
 
+// HYPOTHESIS: sets the four charges to show the rack's state: the fraction of the reload time
+// gone while empty, else each bank's share of the loaded count.
+// MATCH-ONLY: the casts into tPlasmaLauncher's unnamed padding, and the count read again for
+// the local after the test.
+// FUNCTION: STARFLEETOP 0x004e9dcf
+float tPlasmaDRackTube::vfunction79()
+{
+	if (!vfunction106())
+	{
+		field_3c = fSecondCharge = fThirdCharge = fFourthCharge = 0.0f;
+		return 0.0f;
+	}
+
+	if (*(int *)&pad471[0x478 - 0x471] > 0)
+	{
+		int loaded = *(int *)&pad471[0x478 - 0x471];
+		int capacity = *(int *)&field_494;
+		if (loaded < capacity)
+		{
+			field_3c = (float)loaded / (float)capacity;
+			loaded = 0;
+		}
+		else
+		{
+			field_3c = 1.0f;
+			loaded -= capacity;
+		}
+		if (loaded < capacity)
+		{
+			fSecondCharge = (float)loaded / (float)capacity;
+			loaded = 0;
+		}
+		else
+		{
+			fSecondCharge = 1.0f;
+			loaded -= capacity;
+		}
+		if (loaded < capacity)
+		{
+			fThirdCharge = (float)loaded / (float)capacity;
+			loaded = 0;
+		}
+		else
+		{
+			fThirdCharge = 1.0f;
+			loaded -= capacity;
+		}
+		fFourthCharge = loaded < capacity ? (float)loaded / (float)capacity : 1.0f;
+		return field_3c;
+	}
+	return field_3c = fSecondCharge = fThirdCharge = fFourthCharge =
+		(1.0 - *(float *)&pad471[0x480 - 0x471] / *(float *)&pad471[0x484 - 0x471]) * field_38;
+}
+
 // HYPOTHESIS: param_2 is the target entity; 8 for an astral of kind 0x25 to 0x2e (not 0x28)
 // or for a ship that fn_00419c87 accepts.
 // FUNCTION: STARFLEETOP 0x004e9d36
