@@ -697,7 +697,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00412085	function	fn_00412085	tEntity_Corpses	?vfunction5@tEntity_Corpses@@UAEXXZ	claim		none
 0x004120ea	function	fn_004120ea	tEntity_Corpses	?vfunction3@tEntity_Corpses@@UAEXXZ	claim		none
 0x00412146	function	fn_00412146					none
-0x00412222	function	tEntity_DustCloud::tEntity_DustCloud	tEntity_DustCloud				rtti
+0x00412222	function	tEntity_DustCloud::tEntity_DustCloud	tEntity_DustCloud	??0tEntity_DustCloud@@QAE@XZ	claim		rtti
 0x004122e8	function	tEntity_DustCloud::scalar_deleting_destructor	tEntity_DustCloud	??_GtEntity_DustCloud@@UAEPAXI@Z	claim		rtti
 0x00412304	function	tEntity_DustCloud::~tEntity_DustCloud	tEntity_DustCloud	??1tEntity_DustCloud@@UAE@XZ	claim		claim
 0x0041230f	function	fn_0041230f	tEntity_DustCloud				vtable
