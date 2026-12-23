@@ -987,6 +987,15 @@ The stop rule (`plan` in `lib/workqueue.py`) usually ends a run sooner:
    stopped session writes no result. Any other session that ends without a result is logged
    the same way.
 
+A run also ends after a session that kept nothing (`failed` or `no-change`) and whose final
+message holds a `HEADER REQUEST:` or `UNIT REQUEST:` line for a file the lane may not edit ("Lane
+file list"): the next session would only ask again (`loopio.blocked_by`). The function goes on
+`revisit_functions.tsv` with the request in `note`, so take it again with `--revisit` once the
+change has landed; under `--revisit` it goes on `difficult_functions.tsv`, with the request in
+`reason`. A request for a file on the lane's own list, a line whose `(for 0x...)` names only
+other functions, and any request when `HARNESS_LANE_FILES` is unset leave the stop rule as it is.
+In a small-function group a request ends only the targets it names.
+
 The best score is the highest of every attempt's result and starting score, so a function
 that another branch had already raised is judged against that. Usage-limit stops (`limit`),
 login failures and dry runs never count; failed, no-change, improved, exact, tampered and

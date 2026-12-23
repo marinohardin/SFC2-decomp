@@ -18,12 +18,13 @@
     python3 -m harness.lib.loopio prune <lane matched set> [src root]  # drop reverted lane entries
     python3 -m harness.lib.loopio row <entry.json> <outcome> <before> <after> <claude.json> <secs> <time> [after.json]
 """
+import glob
 import json
 import os
 import re
 import sys
 
-from . import funcs, matched, multi, paths, source, stophook
+from . import funcs, guard, matched, multi, paths, source, stophook
 
 LIMIT = re.compile(r'usage limit|limit reached|rate.?limit|resets? at|overloaded|429|'
                    r'credit balance|quota|hit your .{0,40}limit|limit\W+resets?\b', re.I)
@@ -411,7 +412,43 @@ def subscription_login(status):
     return True, f'claude logged in ({method})'
 
 
-def row(entry, outcome, before, after, out, secs, now, verify=None):
+REQUEST = re.compile(r'^[ \t]*((?:HEADER|UNIT) REQUEST:[ \t]*(\S.*?))[ \t]*$', re.M)
+REQUEST_FILE = re.compile(r'[\w./+-]+\.(?:h|hpp|inl|c|cpp|cxx)\b')
+REQUEST_FOR = re.compile(r'\(for ([^()]*)\)')
+
+
+def lane_may_edit(name):
+    """True when the lane's file list allows the requested file: a path under the source root,
+    with or without its `op/`, or a bare file name that any allowed file there has."""
+    rel = name[len('op/'):] if name.startswith('op/') else name
+    found = [os.path.join(paths.SRC_ROOT, rel)]
+    if '/' not in rel:
+        found += glob.glob(os.path.join(glob.escape(paths.SRC_ROOT), '**', glob.escape(rel)),
+                           recursive=True)
+    return any(guard.check_lane(p, name) is None for p in found)
+
+
+def blocked_by(text, addresses, shared=False):
+    """The first `HEADER REQUEST:` or `UNIT REQUEST:` line of a session's final message that asks
+    for a file outside the lane's file list, or ''. A line whose `(for 0x...)` names only other
+    functions does not count, nor, in a session shared by several functions (`shared`), one that
+    names none. Without a lane file list no file is out of reach."""
+    if not os.environ.get('HARNESS_LANE_FILES'):
+        return ''
+    own = {int(a, 16) for a in addresses}
+    for m in REQUEST.finditer(text or ''):
+        named = {int(x, 16) for part in REQUEST_FOR.findall(m.group(2))
+                 for x in re.findall(r'\b0x[0-9A-Fa-f]{1,8}\b', part)}
+        if (named or shared) and not named & own:
+            continue
+        file = REQUEST_FILE.search(m.group(2))
+        if file and lane_may_edit(file.group()):
+            continue
+        return ' '.join(m.group(1).split())
+    return ''
+
+
+def row(entry, outcome, before, after, out, secs, now, verify=None, shared=False):
     """One attempt-log row. Tokens, cost and turns come from the session's JSON result; when
     there is none (a session stopped by its time box leaves an empty or cut-off file) they are
     left empty, meaning unknown, never 0."""
@@ -431,6 +468,12 @@ def row(entry, outcome, before, after, out, secs, now, verify=None):
     if entry.get('pair'):
         # What the pair's partners scored (queue.py record settles them with the lead's run).
         r['partners'] = partner_results(entry, verify)
+    if outcome in ('failed', 'no-change') and isinstance(out, dict):
+        # A session that kept nothing and asked for a file it may not edit: another one would
+        # only ask again, so queue.py record ends the run (workqueue.settle).
+        blocked = blocked_by(out.get('result'), [entry['address']] + partners_of(entry), shared)
+        if blocked:
+            r['blocked'] = blocked
     return r
 
 
@@ -447,7 +490,6 @@ def claim_lines(src_root, claimed):
     a collection of them, the pair of a deleting destructor), sorted, one per line:
     `path<TAB>kind module 0xaddress`. The loop compares it before and after a session."""
     own = {claimed} if isinstance(claimed, int) else set(claimed)
-    from . import guard
     if not os.path.isdir(src_root):
         raise SystemExit(f'claim snapshot: {src_root} is not a directory')
     out = []

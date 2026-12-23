@@ -600,8 +600,10 @@ def _rewrite_tsv(path, fields, keep):
             fcntl.flock(f, fcntl.LOCK_UN)
 
 
-def settle(paths_, entry, tiers, now, take_revisit=False):
-    """Put a function whose run is over on the right list. Returns 'difficult', 'revisit',
+def settle(paths_, entry, tiers, now, take_revisit=False, blocked=''):
+    """Put a function whose run is over on the right list. `blocked`, the request line of a
+    session that needs a file outside its lane (loopio.blocked_by), ends the run whatever the stop
+    rule says, and goes into the list's reason. Returns 'difficult', 'revisit',
     'cleared' (exact: taken off this lane's revisit list), 'left:<lane>' (exact, but another
     lane's revisit file holds it: left there) or None (its run goes on, or it is listed
     already)."""
@@ -632,15 +634,19 @@ def settle(paths_, entry, tiers, now, take_revisit=False):
     if not rows:
         return None
     p = plan(rows, tiers)
-    if p.model is not None:
+    if p.model is not None and not blocked:
         return None
+    if blocked:
+        p.note = f'blocked by a file outside the lane: {blocked}; ' + (
+            p.note or f'best {p.best:.2f}%')
     if any(r['address'] == a for r in read_lists(paths_, 'difficult')):
         return None
     last = rows[-1]
     # A listed function gets one revisit run: if that ends short too, and it is not left
     # waiting for Fable, it goes to the difficult list. Listing it again would hand it straight
-    # back to the same --revisit loop, which would run it over and over.
-    if p.full or (mine and take_revisit and not p.waits):
+    # back to the same --revisit loop, which would run it over and over. So does one a --revisit
+    # loop finds blocked, listed before or not.
+    if p.full or ((mine or blocked) and take_revisit and not p.waits):
         _rewrite_tsv(paths_.REVISIT, REVISIT_FIELDS, lambda r: r['address'] != a)
         append_tsv(paths_.DIFFICULT, DIFFICULT_FIELDS, dict(
             address=a, name=entry['name'], attempts=p.attempts, last_model=last['model'],
@@ -659,7 +665,7 @@ def record(paths_, entry, row, tiers, take_revisit=False):
     append_tsv(paths_.ATTEMPTS, ATTEMPT_FIELDS, row)
     if row['outcome'] not in COUNTED:
         return None
-    return settle(paths_, entry, tiers, row['time'], take_revisit)
+    return settle(paths_, entry, tiers, row['time'], take_revisit, row.get('blocked', ''))
 
 
 def sweep(paths_, tiers, now, exact=frozenset(), sizes=None):
