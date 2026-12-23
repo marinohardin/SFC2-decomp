@@ -8323,24 +8323,24 @@ address	size	symbol	source	modes	decorated
 0x0061d4d0	225	tVolIterator::mValid()	Tiger/tgfsys.cpp	partial	?mValid@tVolIterator@@UAEEXZ
 0x0061d5c0	226	tDirIterator::mValid()	Tiger/tgfsys.cpp	partial	?mValid@tDirIterator@@UAEEXZ
 0x0061d6b0	225	tPathIterator::mValid()	Tiger/tgfsys.cpp	partial	?mValid@tPathIterator@@UAEEXZ
-0x0061d7a0	264	tVolume::mGetName()	Tiger/tgfsys.cpp	partial	?mGetName@tVolume@@QAEAAVtString@@XZ
+0x0061d7a0	264	tVolume::mGetName()	Tiger/tgfsys.cpp	vc6 guest	?mGetName@tVolume@@QAEAAVtString@@XZ
 0x0061d8b0	536	tVolume::mGetSortName()	Tiger/tgfsys.cpp	partial	?mGetSortName@tVolume@@QAE?AVtString@@XZ
-0x0061dad0	274	tVolume::mGetRoot()	Tiger/tgfsys.cpp	partial	?mGetRoot@tVolume@@QAE?AVtDir@@XZ
-0x0061dbf0	270	tDir::mGetName()	Tiger/tgfsys.cpp	partial	?mGetName@tDir@@QAEAAVtString@@XZ
-0x0061dd00	280	tDir::mGetParentVol()	Tiger/tgfsys.cpp	partial	?mGetParentVol@tDir@@QAE?AVtVolume@@XZ
-0x0061de20	280	tDir::mGetParentDir()	Tiger/tgfsys.cpp	partial	?mGetParentDir@tDir@@QAE?AV1@XZ
-0x0061df40	271	tDir::mGetSize()	Tiger/tgfsys.cpp	partial	?mGetSize@tDir@@QAEKXZ
-0x0061e050	271	tDir::mExist()	Tiger/tgfsys.cpp	partial	?mExist@tDir@@QAEEXZ
+0x0061dad0	274	tVolume::mGetRoot()	Tiger/tgfsys.cpp	vc6 guest	?mGetRoot@tVolume@@QAE?AVtDir@@XZ
+0x0061dbf0	270	tDir::mGetName()	Tiger/tgfsys.cpp	vc6 guest	?mGetName@tDir@@QAEAAVtString@@XZ
+0x0061dd00	280	tDir::mGetParentVol()	Tiger/tgfsys.cpp	vc6 guest	?mGetParentVol@tDir@@QAE?AVtVolume@@XZ
+0x0061de20	280	tDir::mGetParentDir()	Tiger/tgfsys.cpp	vc6 guest	?mGetParentDir@tDir@@QAE?AV1@XZ
+0x0061df40	271	tDir::mGetSize()	Tiger/tgfsys.cpp	vc6 guest	?mGetSize@tDir@@QAEKXZ
+0x0061e050	271	tDir::mExist()	Tiger/tgfsys.cpp	vc6 guest	?mExist@tDir@@QAEEXZ
 0x0061e160	280	tDir::mGetPathIterator()	Tiger/tgfsys.cpp	vc6 guest	?mGetPathIterator@tDir@@QAE?AVtPathIterator@@XZ
 0x0061e280	285	tDir::mGetNamedDir(tString &)	Tiger/tgfsys.cpp	vc6 guest	?mGetNamedDir@tDir@@QAE?AV1@AAVtString@@@Z
 0x0061e3a0	530	tDir::mGetNamedFile(tString &)	Tiger/tgfsys.cpp	partial	?mGetNamedFile@tDir@@QAE?AVtPath@@AAVtString@@@Z
-0x0061e5c0	271	tDir::mDelete()	Tiger/tgfsys.cpp	partial	?mDelete@tDir@@QAEEXZ
-0x0061e6d0	270	tPath::mGetName()	Tiger/tgfsys.cpp	partial	?mGetName@tPath@@QAEAAVtString@@XZ
+0x0061e5c0	271	tDir::mDelete()	Tiger/tgfsys.cpp	vc6 guest	?mDelete@tDir@@QAEEXZ
+0x0061e6d0	270	tPath::mGetName()	Tiger/tgfsys.cpp	vc6 guest	?mGetName@tPath@@QAEAAVtString@@XZ
 0x0061e7e0	280	tPath::mGetDate()	Tiger/tgfsys.cpp	vc6 guest	?mGetDate@tPath@@QAE?AVtDate@@XZ
 0x0061e900	280	tPath::mGetParentDir()	Tiger/tgfsys.cpp	vc6 guest	?mGetParentDir@tPath@@QAE?AVtDir@@XZ
-0x0061ea20	271	tPath::mExist()	Tiger/tgfsys.cpp	partial	?mExist@tPath@@QAEEXZ
-0x0061eb30	271	tPath::mGetSize()	Tiger/tgfsys.cpp	partial	?mGetSize@tPath@@QAEKXZ
-0x0061ec40	271	tPath::mCreate()	Tiger/tgfsys.cpp	partial	?mCreate@tPath@@QAEEXZ
+0x0061ea20	271	tPath::mExist()	Tiger/tgfsys.cpp	vc6 guest	?mExist@tPath@@QAEEXZ
+0x0061eb30	271	tPath::mGetSize()	Tiger/tgfsys.cpp	vc6 guest	?mGetSize@tPath@@QAEKXZ
+0x0061ec40	271	tPath::mCreate()	Tiger/tgfsys.cpp	vc6 guest	?mCreate@tPath@@QAEEXZ
 0x0061ed50	271	tPath::mDelete()	Tiger/tgfsys.cpp	vc6 guest	?mDelete@tPath@@QAEEXZ
 0x0061ee60	293	tPath::mRead(void *,int32u,int32u,tPathCallback *)	Tiger/tgfsys.cpp	vc6 guest	?mRead@tPath@@QAEKPAXKKPAVtPathCallback@@@Z
 0x0061ef90	293	tPath::mWrite(void *,int32u,int32u,tPathCallback *)	Tiger/tgfsys.cpp	vc6 guest	?mWrite@tPath@@QAEKPAXKKPAVtPathCallback@@@Z
