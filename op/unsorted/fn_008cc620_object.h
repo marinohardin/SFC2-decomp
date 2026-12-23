@@ -7,7 +7,7 @@ class fn_008cc620_object_00500000
 {
 public:
 	virtual void vfunction0();
-	virtual void vfunction1();
+	virtual void vfunction1( long handle );	// releases a handle vfunction2 returned
 	virtual long vfunction2( const char *name, long a, long b, long c );
 };
 

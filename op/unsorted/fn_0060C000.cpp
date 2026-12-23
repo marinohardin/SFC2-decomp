@@ -59,14 +59,14 @@ extern C_00c3a80c *g_00c3a810;
 // HYPOTHESIS: text lookups by key; 0x004cbdae also substitutes a value. Signatures unknown.
 void fn_004cbd87(const char *key, int flags, tString &out);
 void fn_004cbdae(const char *key, int flags, const char *tag, const tString &value, tString &out);
-// HYPOTHESIS: the object 0x0060e11e returns; 0x0060cb1b looks a team up in it through
-// 0x0052a2b5 and reads the record's +0x184.
-class C_0052a2b5
-{
-public:
-    char m_00[0x184];
-    int m_184;
-};
+#include "unsorted/C_0052a2b5.h"
+// The declaration that stood here is in that header; the blank lines keep this unit's
+// line numbers.
+
+
+
+
+
 #include "unsorted/C_0060e11e.h"
 // The declaration that stood here is in C_0060e11e.h, shared with the unit that
 // defines its function; the blank lines keep this unit's line numbers.

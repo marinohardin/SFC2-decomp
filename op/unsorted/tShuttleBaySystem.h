@@ -145,6 +145,8 @@ public:
     // HYPOTHESIS: drops the ids in field_80 whose ship still exists and, once it is empty,
     // checks the ships of field_3a8 and field_1c8.
     void fn_0044ea7e();
+    // HYPOTHESIS: the class, from the calls with the bay as `this`; the result is unused by some.
+    bool fn_00450021();
     // HYPOTHESIS: the class of 0x0044f559 and the types of its last two arguments.
     void fn_0044f559(int param_1, int param_2, int param_3);
     bool fn_0044f93c();

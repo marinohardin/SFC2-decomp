@@ -5,15 +5,30 @@
 #include "unsorted/tBaseWeapon.h"
 
 #include "unsorted/tArea6Panel.h"
+#include "unsorted/tPlayerShadow.h"
+
+// The panel's name.
+extern const char *g_0084d1a8;
+// HYPOTHESIS: the player object (tActualPlayer, through its base's slot 23).
+extern tPlayerShadow *g_00917cdc;
 
 // vtable 0x007a0664: tArea6Panel's slots 4 and 6 overridden (slot 4 0x00490e1a).
 class tHeavyDisruptorPanel : public tArea6Panel
 {
 public:
+	tHeavyDisruptorPanel( tBaseWeapon *weapon );
 	virtual void vfunction7();							// slot 6
 };
 
 
+// FUNCTION: STARFLEETOP 0x00490d5c
+tHeavyDisruptorPanel::tHeavyDisruptorPanel( tBaseWeapon *weapon )
+{
+	field_08 = g_0084d1a8;
+	g_00917cdc->vfunction24( weapon );
+	field_04 = weapon;
+	fn_004d3564( "A6_DISRUPTORH", "DisruptHRadio", ( weapon->vfunction64() ? ( weapon->vfunction66() == 1 ) + 1 : 0 ) + 1 );
+}
 
 // FUNCTION: STARFLEETOP 0x00490de1
 void tHeavyDisruptorPanel::vfunction7()

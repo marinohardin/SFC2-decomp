@@ -31,6 +31,7 @@ public:
 	// screen to map location conversion
 	tMapPoint m3DToMapPoint(tPoint3 LocationIn3D);
 
+	const tMapObjectType& mGetMapData(tPoint3 locationIn3D);	// 0x0060e9bc
 	const tMapObjectType& mGetMapData(long x, long y);
 
 	// tAICloakOfficer::vfunction3 (0x00514ba4) tests the byte at +0x24.

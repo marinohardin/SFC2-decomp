@@ -43,6 +43,16 @@ public:
     int m_08;
 };
 
+// Claimed in unsorted/fn_00423000.cpp.
+int* __fastcall fn_004230b9(int* p);
+
+// MATCH-ONLY: 0x004230b9 is most likely this constructor itself; it is claimed as a free
+// function, so the constructor forwards to it under the claimed name.
+inline tObject_004230b9::tObject_004230b9()
+{
+    fn_004230b9((int *)this);
+}
+
 // HYPOTHESIS: what slot 27 of the ship's object at 0xad4 returns; 0x00421ea9
 // reads only the float at 0x18 and compares it with 10.
 class tObject_00421ea9_part {
@@ -238,6 +248,10 @@ public:
     void fn_00422edb();
     // HYPOTHESIS: queues a kWarpOut message for the ship; may be one of the undeclared slots.
     void fn_00422cd3();
+    // HYPOTHESIS: 0x00422a36 passes the map object's subtype for asteroids and dust, and 5
+    // in an ion storm.
+    void fn_00422d13(int param_1);
+    void fn_00422e11(int param_1);
 
     int m_08;
     int m_0c;
