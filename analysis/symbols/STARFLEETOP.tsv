@@ -8197,9 +8197,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051c210	function	fn_0051c210		?fn_0051c210@tAIAdmiral@@QAEXPAVtObject_00423831_entity@@@Z	add		none
 0x0051c257	function	fn_0051c257	tAIAdmiral	?fn_0051c257@tAIAdmiral@@QAEPAVtEntity@@J@Z	claim		none
 0x0051c280	function	fn_0051c280					none
-0x0051c2a0	function	fn_0051c2a0		?fn_0051c2a0@tAIAdmiral@@QAEXXZ	add		none
+0x0051c2a0	function	fn_0051c2a0		?fn_0051c2a0@tAIAdmiral@@QAEXXZ	claim		none
 0x0051c5b6	function	fn_0051c5b6	tAIAdmiral	?vfunction3@tAIAdmiral@@UAEXXZ	claim		none
-0x0051c5d1	function	fn_0051c5d1					none
+0x0051c5d1	function	fn_0051c5d1		?fn_0051c5d1@tAIAdmiral@@QAEDHPAVtShipCommand@@@Z	add		none
 0x0051c5f2	function	fn_0051c5f2					none
 0x0051c668	function	fn_0051c668					none
 0x0051c6fc	function	fn_0051c6fc					none

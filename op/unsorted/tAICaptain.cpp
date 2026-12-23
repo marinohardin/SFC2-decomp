@@ -486,16 +486,16 @@ void tAICaptain::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 	}
 }
 
-// HYPOTHESIS: the 16 bytes 0x0051c81f returns by value (it copies four dwords from a local
-// through its hidden result pointer and returns with ret 0x14); 0x0051f602 reads only the first,
-// as a target ID.
-struct tObject_0051c81f_result
-{
-	int field_0x0;                          // +0x0
-	int field_0x4;                          // +0x4
-	int field_0x8;                          // +0x8
-	int field_0xc;                          // +0xc
-};
+#include "unsorted/tObject_0051c81f_result.h"
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the object 0x00523574 (a method of the object at 0x0090bed4) returns for an ID;
 // its method 0x004b94dc (7 bytes) returns an integer that 0x0051e275 compares with slot 0x84
@@ -1353,16 +1353,16 @@ void tAICaptain::fn_0051f1ed()
 	}
 }
 
-// HYPOTHESIS: three values 0x0051f559 hands to 0x0051c280 of the object 0x00523574 returns:
-// 0, the ship ID and the captain's own ID; the fourth word is not set.
-struct tObject_0051c280_arg
-{
-	int field_0x0;                          // +0x0
-	int field_0x4;                          // +0x4
-	tID field_0x8;                          // +0x8
-	int field_0xc;                          // +0xc
-	int field_0x10;                         // +0x10
-};
+#include "unsorted/tObject_0051c280_arg.h"
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: ends the current order: deletes the object at 0x35bc, clears the order and its
 // targets, stops the helm, then queues the object at 0x35b8 on the list at 0x94 when there is one,

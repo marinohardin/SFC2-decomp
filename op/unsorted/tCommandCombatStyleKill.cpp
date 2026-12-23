@@ -1,14 +1,7 @@
 //	tCommandCombatStyleKill.cpp: tCommandCombatStyleKill, a command derived from tShipAction.
 // Evidence:  class (RTTI; original file unknown)
 
-#include "unsorted/tShipCommand.h"
-
-class tCommandCombatStyleKill : public tShipAction
-{
-public:
-	tCommandCombatStyleKill(int param_1);
-	virtual int vfunction1();               // 0x005244e6
-};
+#include "unsorted/tCommandCombatStyleKill.h"
 
 // FUNCTION: STARFLEETOP 0x005244cc
 tCommandCombatStyleKill::tCommandCombatStyleKill(int param_1)

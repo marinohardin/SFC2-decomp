@@ -1,16 +1,7 @@
 //	tCommandAttackTillDead.cpp: tCommandAttackTillDead, a command derived from tShipCommand.
 // Evidence:  class (RTTI; original file unknown)
 
-#include "tShipCommand.h"
-
-class tCommandAttackTillDead : public tShipCommand
-{
-public:
-	tCommandAttackTillDead(int param_1, int param_2);
-	virtual int vfunction1();               // 0x005242cf
-
-	int field_10;                           // +0x10, the first constructor argument
-};
+#include "unsorted/tCommandAttackTillDead.h"
 
 // FUNCTION: STARFLEETOP 0x005242ae
 tCommandAttackTillDead::tCommandAttackTillDead(int param_1, int param_2)
