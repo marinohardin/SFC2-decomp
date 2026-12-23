@@ -18498,9 +18498,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069b270	function	tPoint3::operator*	tPoint3	??DtPoint3@@QBE?AU0@M@Z	claim		sdk
 0x0069b2b0	function	tPoint3::operator*=	tPoint3	??XtPoint3@@QAEAAU0@M@Z	claim		sdk
 0x0069b2e0	function	tPoint3::operator/	tPoint3	??KtPoint3@@QBE?AU0@M@Z	add		sdk
-0x0069b320	function	fn_0069b320		??_0tPoint3@@QAEAAU0@M@Z	callers		none
+0x0069b320	function	fn_0069b320		??_0tPoint3@@QAEAAU0@M@Z	claim		none
 0x0069b350	function	tPoint3::operator!=	tPoint3	??9tPoint3@@QBEEABU0@@Z	add		sdk
-0x0069b390	function	tPoint3::mLength	tPoint3	?mLength@tPoint3@@QBEMXZ	callers		sdk
+0x0069b390	function	tPoint3::mLength	tPoint3	?mLength@tPoint3@@QBEMXZ	claim		sdk
 0x0069b3d0	function	tPoint3::mNormalize	tPoint3	?mNormalize@tPoint3@@QAEEXZ	add		sdk
 0x0069b450	function	tMatrix::mMult	tMatrix	?mMult@tMatrix@@QAEXABV1@@Z	add		sdk
 0x0069baf0	function	tMatrix::mMult	tMatrix	?mMult@tMatrix@@QBEXAAV1@ABV1@@Z	callers		sdk

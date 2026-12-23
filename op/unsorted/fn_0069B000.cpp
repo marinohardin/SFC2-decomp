@@ -68,3 +68,24 @@ tPoint3 &tPoint3::operator*=(const float d)
 	z *= d;
 	return(*this);
 }
+
+// FUNCTION: STARFLEETOP 0x0069b320
+tPoint3 &tPoint3::operator/=(const float d)
+{
+	x /= d;
+	y /= d;
+	z /= d;
+	return(*this);
+}
+
+// STARFLEETOP 0x00c74008; name and type from the SDK library's symbols.
+extern void (*BestSqrt)(float, float &);
+
+// FUNCTION: STARFLEETOP 0x0069b390
+float tPoint3::mLength(void) const
+{
+	float length;
+
+	BestSqrt(x * x + y * y + z * z, length);
+	return(length);
+}
