@@ -134,7 +134,7 @@ template<> std::pair< std::_Tree< tString, std::pair<const tString, tEventAction
 	bool _Ans = true;
 	while (_X != _Nil)
 		{_Y = _X;
-		_Ans = _Kfn()(_V).mStrCmp(_Key(_X)) < 0;	// MATCH-ONLY: the original inlined operator<
+		_Ans = key_compare(_Kfn()(_V), _Key(_X));
 		_X = _Ans ? _Left(_X) : _Right(_X); }
 	if (_Multi)
 		return (_Pairib(_Insert(_X, _Y, _V), true));
@@ -145,7 +145,7 @@ template<> std::pair< std::_Tree< tString, std::pair<const tString, tEventAction
 		return (_Pairib(_Insert(_X, _Y, _V), true));
 	else
 		--_P;
-	if (_Key(_P._Mynode()).mStrCmp(_Kfn()(_V)) < 0)
+	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
 		return (_Pairib(_Insert(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
 }

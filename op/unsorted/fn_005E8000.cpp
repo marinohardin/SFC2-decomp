@@ -197,6 +197,13 @@ int fn_005e89fd_layout::fn_005e8f29()
 	return *(int*)( (char*)this + 0x20 );
 }
 
+// MATCH-ONLY: the map's tree insert (0x005e980b, unsorted/fn_005E9000.cpp) as a member of a class of
+// its own: named as the tree's, VC6 would emit a second copy of it here.
+struct fn_005e980b_owner
+{
+	std::map<int, tHexPoint>::_Imp::_Pairib fn_005e980b( const std::map<int, tHexPoint>::value_type& _V );
+};
+
 // HYPOTHESIS: the original is the out-of-line copy of operator[] of a std::map whose mapped
 // type is tHexPoint; the key type (a 4-byte value) is not known.
 // MATCH-ONLY: the explicit specialization carries the library template's body so the claim
@@ -205,7 +212,8 @@ int fn_005e89fd_layout::fn_005e8f29()
 template<>
 tHexPoint& std::map<int, tHexPoint>::operator[]( const int& _Kv )
 {
-	iterator _P = insert( value_type( _Kv, tHexPoint() ) ).first;
+	_Imp::_Pairib _Ans = ( (fn_005e980b_owner*)&_Tr )->fn_005e980b( value_type( _Kv, tHexPoint() ) );
+	iterator _P = _Pairib( _Ans.first, _Ans.second ).first;
 	return ( (*_P).second );
 }
 

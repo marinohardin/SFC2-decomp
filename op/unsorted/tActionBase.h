@@ -6,7 +6,21 @@
 #ifndef tActionBase_h
 #define tActionBase_h 1
 
+#include <functional>
+
+#include "Tiger/tstring.h"
 #include "unsorted/tValueBase.h"
+
+// HYPOTHESIS: the original inlined the comparison of two names into the tree insert of the map of
+// names to event actions (0x00483463); std::less compares them with mStrCmp here for that.
+namespace std
+{
+	template<> struct less<tString> : public binary_function<tString, tString, bool>
+	{
+		bool operator()( const tString& _X, const tString& _Y ) const
+			{ return _X.mStrCmp( _Y ) < 0; }
+	};
+}
 
 // The destructor (0x004bf654) stores the vftable and runs tNotifier's; the constructor
 // (0x004bf5ef) expands tNotifier's inline (the set's _Init, 0x00436a66), clears +0x18 and stores
