@@ -1,6 +1,6 @@
 # Progress
 
-Written by `python3 scripts/progress.py --markdown`; do not edit by hand. Generated 2026-12-23T13:32:34Z.
+Written by `python3 scripts/progress.py --markdown`; do not edit by hand. Generated 2026-12-23T13:39:09Z.
 
 Progress: 25.47% exact, 0.00% functional, 4.38% partial, 0.00% lifted, 62.72% original x86 of .text (3,751,936 bytes); named: 22.30% real symbol, 47.09% with class, of 23,007 functions. Game-only: 28.69% exact, 0.00% functional, 4.94% partial of 3,330,249 bytes; 20.63% real symbol, 44.93% with class, of 22,100 functions.
 
@@ -94,3 +94,4 @@ Game-only leaves out the functions flagged as library code: crt 180, cryptopp 8,
 - 2026-12-23T00:03:27Z: exact 22.75%, functional 0.00%, partial 5.21%, lifted 0.00% of .text; real symbol 21.97%, with class 46.82% of 23,071 functions; game-only exact 25.62%, functional 0.00%, partial 5.87%
 - 2026-12-23T06:19:45Z: exact 22.88%, functional 0.00%, partial 5.09%, lifted 0.00% of .text; real symbol 21.97%, with class 46.82% of 23,071 functions; game-only exact 25.76%, functional 0.00%, partial 5.74%
 - 2026-12-23T13:32:34Z: exact 25.47%, functional 0.00%, partial 4.38%, lifted 0.00% of .text; real symbol 22.30%, with class 47.09% of 23,007 functions; game-only exact 28.69%, functional 0.00%, partial 4.94%
+- 2026-12-23T13:39:09Z: exact 25.47%, functional 0.00%, partial 4.38%, lifted 0.00% of .text; real symbol 22.30%, with class 47.09% of 23,007 functions; game-only exact 28.69%, functional 0.00%, partial 4.94%
