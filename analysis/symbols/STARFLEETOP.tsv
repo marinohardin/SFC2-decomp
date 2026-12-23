@@ -4339,8 +4339,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048d2b4	function	fn_0048d2b4	tSecurityPanel				vtable
 0x0048d485	function	fn_0048d485	tSecurityPanel				vtable
 0x0048d683	function	tWeaponsPanel::tWeaponsPanel	tWeaponsPanel				rtti
-0x0048d6f8	function	fn_0048d6f8					none
-0x0048d7e7	function	fn_0048d7e7					none
+0x0048d6f8	function	fn_0048d6f8		?fn_0048d6f8@@YAXJJ@Z	claim		none
+0x0048d7e7	function	fn_0048d7e7		?fn_0048d7e7@@YAXXZ	add		none
 0x0048d8f6	function	fn_0048d8f6	tWeaponsPanel				vtable
 0x0048dbb9	function	fn_0048dbb9	tWeaponsPanel				vtable
 0x0048dce2	function	fn_0048dce2	tWeaponsPanel				vtable
