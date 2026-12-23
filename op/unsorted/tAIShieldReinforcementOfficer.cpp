@@ -13,6 +13,37 @@ extern float g_00795620;
 // HYPOTHESIS: the float constant 0.5 at 0x007959c8.
 extern float g_007959c8;
 
+// HYPOTHESIS: the six 12-byte records at 0x0096e5c8 and the 0x48-byte object built from
+// pointers to them; neither has a name in the exe. The object's destructor is 0x004afa40.
+struct fn_00524933_Entry
+{
+	int field_0x0[3];
+};
+
+extern fn_00524933_Entry g_0096e5c8[6];
+
+class fn_00524933
+{
+public:
+	fn_00524933(fn_00524933_Entry **entries, int count);
+	char field_0x0[0x48];
+};
+
+// FUNCTION: STARFLEETOP 0x0051aa59
+tAIShieldReinforcementOfficer::tAIShieldReinforcementOfficer(int aShipID)
+	: tAIOfficer(aShipID)
+{
+	// MATCH-ONLY: the members at +0x1c and +0x20, written by offset, for the reason given in
+	// the destructor.
+	*(int *)((char *)this + 0x1c) = 0;
+	fn_00524933_Entry *entries[6];
+	for (int i = 0; i < 6; i++)
+	{
+		entries[i] = &g_0096e5c8[i];
+	}
+	*(fn_00524933 **)((char *)this + 0x20) = new fn_00524933(entries, 6);
+}
+
 // FUNCTION: STARFLEETOP 0x0051ab06
 bool tAIShieldReinforcementOfficer::vfunction3()
 {
