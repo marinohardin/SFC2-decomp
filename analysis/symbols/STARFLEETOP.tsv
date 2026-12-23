@@ -17449,7 +17449,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0066d590	function	tBasicFileCRTNamespace::tBasicFileCRT::`scalar_deleting_destructor'	tBasicFileCRTNamespace::tBasicFileCRT				mangled
 0x0066d5b0	function	tBasicFileCRTNamespace::tBasicFileCRT::~tBasicFileCRT	tBasicFileCRTNamespace::tBasicFileCRT				mangled
 0x0066d5e0	function	tBaseItemBag::tBaseItemBag	tBaseItemBag	??0tBaseItemBag@@QAE@XZ	claim		mangled
-0x0066d5f0	function	tBaseItemBag::`scalar_deleting_destructor'	tBaseItemBag	??_GtBaseItemBag@@UAEPAXI@Z	mangled		mangled
+0x0066d5f0	function	tBaseItemBag::`scalar_deleting_destructor'	tBaseItemBag	??_GtBaseItemBag@@UAEPAXI@Z	claim		mangled
 0x0066d620	function	tBaseItemBag::~tBaseItemBag	tBaseItemBag	??1tBaseItemBag@@UAE@XZ	callers		sdk
 0x0066d630	function	tBaseItemBag::mUpdateMasterMemInfo	tBaseItemBag	?mUpdateMasterMemInfo@tBaseItemBag@@SAXJ@Z	claim		mangled
 0x0066d650	function	tItemBag::tItemBag_Constructor_or_Destructor	tItemBag				rtti
