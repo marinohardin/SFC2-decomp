@@ -97,3 +97,112 @@ void Tree_004c6dc1::fn_004c6f08(Node_004c6dc1* node)
         } while (current != nil);
     }
 }
+
+// HYPOTHESIS: the node and tree layouts as this copy of the insert uses them (a colour byte at
+// +0x24, a second byte at +0x25, the nil node at +8).
+struct fn_004c6f38_node
+{
+	fn_004c6f38_node* m_left;
+	fn_004c6f38_node* m_parent;
+	fn_004c6f38_node* m_right;
+	int m_key;
+	char m_value[0x14];
+	char m_color;
+	char m_isnil;
+};
+
+struct fn_004c6f38_tree
+{
+	char m_pad[4];
+	fn_004c6f38_node* m_head;
+	fn_004c6f38_node* m_nil;
+	bool m_multi;
+	int m_size;
+	void fn_00556fd0(fn_004c6f38_node* x);
+	void fn_00558526(fn_004c6f38_node* x);
+};
+
+class fn_004c707c_elem;
+void fn_004c707c(fn_004c707c_elem* p, const fn_004c707c_elem& v);
+
+// The same map's link-and-rebalance step (<xtree>), called by the insert above.
+// MATCH-ONLY: written as a specialization with a hand-written body over its own node layout.
+// FUNCTION: STARFLEETOP 0x004c6f38
+template<> std::_Tree< int, std::pair<const int, c_tListBox_Base_Colors >, std::map< int, c_tListBox_Base_Colors, std::less<int>, std::allocator< c_tListBox_Base_Colors > >::_Kfn, std::less<int>, std::allocator< c_tListBox_Base_Colors > >::iterator std::_Tree< int, std::pair<const int, c_tListBox_Base_Colors >, std::map< int, c_tListBox_Base_Colors, std::less<int>, std::allocator< c_tListBox_Base_Colors > >::_Kfn, std::less<int>, std::allocator< c_tListBox_Base_Colors > >::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type & _V )
+{
+	fn_004c6f38_tree* t = (fn_004c6f38_tree*)this;
+	fn_004c6f38_node*& x = (fn_004c6f38_node*&)_X;
+	fn_004c6f38_node*& y = (fn_004c6f38_node*&)_Y;
+	fn_004c6f38_node* z = (fn_004c6f38_node*)operator new(sizeof (fn_004c6f38_node));
+	z->m_parent = y;
+	z->m_color = 0;
+	z->m_isnil = 0;
+	z->m_left = t->m_nil;
+	z->m_right = t->m_nil;
+	fn_004c707c((fn_004c707c_elem*)&z->m_key, (const fn_004c707c_elem&)_V);
+	++t->m_size;
+	if (y == t->m_head || x != t->m_nil || _V.first < y->m_key)
+	{
+		y->m_left = z;
+		if (y == t->m_head)
+		{
+			t->m_head->m_parent = z;
+			t->m_head->m_right = z;
+		}
+		else if (y == t->m_head->m_left)
+			t->m_head->m_left = z;
+	}
+	else
+	{
+		y->m_right = z;
+		if (y == t->m_head->m_right)
+			t->m_head->m_right = z;
+	}
+	for (x = z; x != t->m_head->m_parent && x->m_parent->m_color == 0; )
+		if (x->m_parent == x->m_parent->m_parent->m_left)
+		{
+			y = x->m_parent->m_parent->m_right;
+			if (y->m_color == 0)
+			{
+				x->m_parent->m_color = 1;
+				y->m_color = 1;
+				x->m_parent->m_parent->m_color = 0;
+				x = x->m_parent->m_parent;
+			}
+			else
+			{
+				if (x == x->m_parent->m_right)
+				{
+					x = x->m_parent;
+					t->fn_00556fd0(x);
+				}
+				x->m_parent->m_color = 1;
+				x->m_parent->m_parent->m_color = 0;
+				t->fn_00558526(x->m_parent->m_parent);
+			}
+		}
+		else
+		{
+			y = x->m_parent->m_parent->m_left;
+			if (y->m_color == 0)
+			{
+				x->m_parent->m_color = 1;
+				y->m_color = 1;
+				x->m_parent->m_parent->m_color = 0;
+				x = x->m_parent->m_parent;
+			}
+			else
+			{
+				if (x == x->m_parent->m_left)
+				{
+					x = x->m_parent;
+					t->fn_00558526(x);
+				}
+				x->m_parent->m_color = 1;
+				x->m_parent->m_parent->m_color = 0;
+				t->fn_00556fd0(x->m_parent->m_parent);
+			}
+		}
+	t->m_head->m_parent->m_color = 1;
+	return iterator((_Nodeptr)z);
+}
