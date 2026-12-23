@@ -34,3 +34,58 @@ bool fn_0069ac30()
 {
 	return GetKeyState(VK_SHIFT) < 0;
 }
+
+// The tangent of every angle, 0x2000 to the full circle.
+extern float gTangentTable[];
+
+// The angle of the direction (x, y), 0x2000 to the full circle: a binary search of the quadrant's
+// part of the tangent table.
+// FUNCTION: STARFLEETOP 0x0069afc0
+short ArcTangent(float x, float y)
+{
+	short start;
+	short stop;
+
+	if (x > 0.0f) {
+		if (y > 0.0f) {
+			start = 1;
+			stop = 0x800;
+		}
+		else if (y < 0.0f) {
+			start = 0x1800;
+			stop = 0x2000;
+		}
+		else
+			return 0;
+	}
+	else if (x < 0.0f) {
+		if (y > 0.0f) {
+			start = 0x800;
+			stop = 0x1000;
+		}
+		else if (y < 0.0f) {
+			start = 0x1000;
+			stop = 0x1800;
+		}
+		else
+			return 0x1000;
+	}
+	else {
+		if (y > 0.0f)
+			return 0x800;
+		if (y < 0.0f)
+			return 0x1800;
+	}
+
+	float tangent = y / x;
+	short middle = (start + stop) >> 1;
+	do {
+		if (gTangentTable[middle] > tangent)
+			stop = middle;
+		else
+			start = middle;
+		middle = (start + stop) >> 1;
+	} while (middle != start);
+
+	return middle;
+}

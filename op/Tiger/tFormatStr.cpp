@@ -45,7 +45,7 @@ public:
         m71 = 0xff;
         m72 = 'R';
     }
-    virtual ~tTagInfo();
+    virtual ~tTagInfo() {}
 
     // HYPOTHESIS: vtable slot 1, after the destructor, as tFormatTag::mGetString calls it
     virtual tString mGetString(tFormatTag* tag) = 0;
@@ -124,6 +124,7 @@ public:
         clib::strcpy(m04, text);
         m74 = value;
     }
+    virtual ~tCharTag();
 
     virtual tString mGetString(tFormatTag* tag);
     virtual iTruth mValidate();
@@ -662,4 +663,17 @@ tTagItemBag::~tTagItemBag()
 {
     delete fData;
     mUpdateMasterMemInfo(-(long)sizeof(tTagItemBag));
+}
+
+// FUNCTION: STARFLEETOP 0x0062dcf0
+// FUNCTION: STARFLEETOP 0x0062dd10
+inline tCharTag::~tCharTag()
+{
+}
+
+// HYPOTHESIS: inline in the original, as its address among the unit's inline destructors shows
+// FUNCTION: STARFLEETOP 0x0062dd60
+inline tString tFormatTag::mGetString(tFormatTag*)
+{
+    return mGetString();
 }

@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tOneChannelInfo.cpp
-// Functions: 0x006a7920 to 0x006a7920, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// HYPOTHESIS: only the returned member's offset is known; the other members and virtuals are not.
+class tOneChannelInfo
+{
+public:
+    virtual long mGetChannelNumber();
+
+private:
+    char pad_04[0x54];
+    long field_58;
+};
+
+// FUNCTION: STARFLEETOP 0x006a7920
+long tOneChannelInfo::mGetChannelNumber()
+{
+    return field_58;
+}
