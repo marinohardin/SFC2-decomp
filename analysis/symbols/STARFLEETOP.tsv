@@ -7365,7 +7365,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f78e6	function	tFx_HellboreBlast::~tFx_HellboreBlast	tFx_HellboreBlast				rtti
 0x004f7925	function	fn_004f7925	tFx_HellboreBlast				vtable
 0x004f798e	function	fn_004f798e		?fn_004f798e@tFx_HellboreBlast@@QAEXPAVtView3D@@MM@Z	claim		none
-0x004f7b83	function	fn_004f7b83					none
+0x004f7b83	function	fn_004f7b83		?fn_004f7b83@tFx_HellboreBlast@@QAEXPAVtView3D@@MUtPoint3@@M@Z	claim		none
 0x004f7d32	function	fn_004f7d32	tFx_HellboreBlast				vtable
 0x004f7fee	function	fn_004f7fee		?fn_004f7fee@@YAXPAM@Z	claim		none
 0x004f8057	function	fn_004f8057					none

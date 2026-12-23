@@ -11,6 +11,9 @@ extern "C" double fn_00737fa4(double);	// HYPOTHESIS: the C library's cos
 
 extern tMatrix gMatrix_0092f5b8;
 extern int g_0092f60c;	// a texture id (the view's mPrimitiveTexID takes it)
+// HYPOTHESIS: sets of texture coordinates, one for each frame; frames 0 to 10 are used.
+extern float g_009347a8[][4];
+extern const float g_007aa4b8;	// 5.0f, half the width of the blast's quad at size 1
 
 // HYPOTHESIS: the two points are a place and a direction.
 void fn_004f6fe9(const tMatrix &camera, tView3D *view, tPoint3 position, tPoint3 direction);
@@ -47,4 +50,23 @@ void tFx_HellboreBlast::fn_004f798e(tView3D *view, float angle, float t)
 		view->mPrimitiveTexID(g_0092f60c);
 		fn_004f6fe9(gMatrix_0092f5b8, view, position, direction);
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004f7b83
+void tFx_HellboreBlast::fn_004f7b83(tView3D *view, float t, tPoint3 position, float size)
+{
+	int frame = (int)(t < 1.0f ? t * 11.0f : 10.0f);
+	gMatrix_0092f5b8.mTransform(position);
+	view->mPrimitiveTexID(g_0092f60c);
+	view->mVtxColor(1.0f, 1.0f, 1.0f);
+	view->mBeginPrimitive((ePrimitiveType)7);
+	view->mVtxTexCoord(g_009347a8[frame][0], g_009347a8[frame][1]);
+	view->mVtxCoord(position.x - g_007aa4b8 * size, position.y - g_007aa4b8 * size, position.z);
+	view->mVtxTexCoord(g_009347a8[frame][2], g_009347a8[frame][1]);
+	view->mVtxCoord(position.x + g_007aa4b8 * size, position.y - g_007aa4b8 * size, position.z);
+	view->mVtxTexCoord(g_009347a8[frame][2], g_009347a8[frame][3]);
+	view->mVtxCoord(position.x + g_007aa4b8 * size, position.y + g_007aa4b8 * size, position.z);
+	view->mVtxTexCoord(g_009347a8[frame][0], g_009347a8[frame][3]);
+	view->mVtxCoord(position.x - g_007aa4b8 * size, position.y + g_007aa4b8 * size, position.z);
+	view->mEndPrimitive();
 }

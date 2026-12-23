@@ -15,6 +15,8 @@ class tFx_HellboreBlast : public tFx_Base
 public:
 	// HYPOTHESIS: a member of this class (it lies between the class's other functions).
 	void fn_004f798e(tView3D *view, float angle, float t);
+	// HYPOTHESIS: a member too (it pops its own arguments and never reads this).
+	void fn_004f7b83(tView3D *view, float t, tPoint3 position, float size);
 
 	char	pad_20[0x34 - 0x20];
 	tPoint3	field_34;	// HYPOTHESIS: the blast's centre (the ring's matrices are moved to it)
