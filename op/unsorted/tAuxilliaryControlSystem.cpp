@@ -3,9 +3,6 @@
 
 #include "unsorted/tIndividualShipSystem.h"
 
-// HYPOTHESIS: the original has one more class level between tRepairableShipSystem and this
-// one: its constructor, expanded here, does the work up to the slot 46 call, and this class's
-// vftable is then stored again before the second slot 93 call.
 class tAuxilliaryControlSystem : public tRepairableShipSystem
 {
 public:
@@ -28,6 +25,7 @@ tAuxilliaryControlSystem::tAuxilliaryControlSystem(int param_1, int param_2, int
     tIndividualShipSystem* system = this;
     system->vfunction49(param_3[2] - field_14);
     system->vfunction47(param_3[1] - field_10);
+    field_78 = 6;
     vfunction94(6, -1);
     field_18 = fn_00453c60("AuxControl", 20000, 0);
     field_80 = false;
