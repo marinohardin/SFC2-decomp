@@ -260,3 +260,5 @@ address	base symbol	new symbol
 0x00677060	?fn_00677060@fn_00677060_Owner@@QAEPAXI@Z	?fn_00677060@c_00c69100_Object@@QAEPAUc_00677060_Result@@H@Z
 0x00677380	?fn_00677380@fn_00677060_Owner@@QAEHI@Z	?fn_00677380@c_00c69100_Object@@QAEPAUc_tScrollBar_FieldA8@@H@Z
 0x006773e0	?fn_006773e0@fn_00677060_Owner@@QAEXI@Z	?fn_006773e0@c_00c69100_Object@@QAEXH@Z
+0x0051ac5b	?fn_0051ac5b@@YGJJ@Z	?fn_0051ac5b@tAIShieldReinforcementOfficer@@QAEJJ@Z
+0x0047378b	?FUN_0047378b@@YGHH@Z	?FUN_0047378b@tState_Multiplayer@tState_Namespace_Multiplayer@@QAEHH@Z
