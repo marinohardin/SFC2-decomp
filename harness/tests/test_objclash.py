@@ -293,6 +293,35 @@ def test_the_inputs_come_from_the_table_and_the_results():
     assert units == {'a.cpp': {0x700000, 0x900000}, 'b.cpp': {0xa00000}}
 
 
+def test_a_new_claim_counts_before_it_is_recorded(tmp_path, monkeypatch):
+    """--all scores only recorded functions, so a claim a session has just written has no result;
+    the annotation in the source claims the address for its own unit, and for no other."""
+    from harness.lib import source, verify
+
+    class Rep:
+        def __init__(self, objects):
+            self.objects, self.results, self.lines, self.failed = objects, [], [], False
+
+        def add(self, level, text):
+            self.lines.append((level, text))
+    src = tmp_path / 'op'
+    src.mkdir()
+    (src / 'a.cpp').write_text('// FUNCTION: STARFLEETOP 0x00412f67\nX::X()\n{\n}\n')
+    (src / 'b.cpp').write_text('// STUB: STARFLEETOP 0x00412f67\n')
+    claims = verify.source_unit_claims(source.scan_annotations(str(src), 'STARFLEETOP'), str(src))
+    assert claims == {'a.cpp': {0x412f67}}
+    monkeypatch.setattr(verify, 'claimed_keys', lambda: set())
+    table = {'0x00412f67': (CTOR, 'mangled')}
+    none = str(tmp_path / 'none.tsv')
+    obj = write(tmp_path, 'a.obj', [(CTOR, b'\xc3', CODE, 1, [])])
+    rep = Rep({'a.cpp': obj})
+    verify.report_object_clashes(rep, none, table=table, unit_claims=claims)
+    assert not rep.failed and rep.lines == []
+    rep = Rep({'b.cpp': obj})
+    verify.report_object_clashes(rep, none, table=table, unit_claims=claims)
+    assert rep.failed and [lv for lv, _ in rep.lines] == ['ERROR']
+
+
 def test_the_run_fails_on_an_unclaimed_original(tmp_path, monkeypatch):
     from harness.lib import verify
 
