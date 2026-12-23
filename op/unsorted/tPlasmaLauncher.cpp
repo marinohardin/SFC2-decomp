@@ -431,9 +431,17 @@ void tPlasmaLauncher::vfunction65(char param_1)
         vfunction141(0);
         if (param_1 != 8 && param_1 != 10)
             field_fc = 0;
-        field_38 = 5.0f;
+        if (fWeaponType == 4)
+        {
+            field_38 = 5.0f;
     L_004e8c01:
-        field_34 = 1.67f;
+            field_34 = 1.67f;
+        }
+        else
+        {
+            field_38 = 5.0f;
+            field_34 = 1.67f;
+        }
         break;
     case 7:
         field_34 = 2.5f;
