@@ -367,7 +367,7 @@ struct fn_004255b5_class
 	void fn_004257b4(tEntity* pEntity);
 	void fn_00425824(tEntity* pEntity, int value);
 	void fn_00425928(tPoint3 aPoint, float aRadius, tEntity* pEntity, int kind, int value);
-	char fn_00425a18(tEntity* a, tEntity* b, char c);
+	// fn_00425a18 is declared on tObject_008f5170, the same object.
 	// HYPOTHESIS: the callee at 0x00425aad takes the callback at 0x004260fa, both positions and both entities.
 	char fn_00425aad(void (*callback)(), tPoint3 a, tPoint3 b, tEntity* pA, tEntity* pB, int flag);
 	char fn_00425d5f(char (__fastcall *callback)(tEntity*), int col, int row, tPoint3 a, tPoint3 b, float r, fn_00425d5f_words c, tEntity* pA, tEntity* pB);
@@ -524,7 +524,7 @@ void fn_004255b5_class::fn_004259bd(float x, float y, unsigned int* col, unsigne
 }
 
 // FUNCTION: STARFLEETOP 0x00425a18
-char fn_004255b5_class::fn_00425a18(tEntity* a, tEntity* b, char c)
+char tObject_008f5170::fn_00425a18(tEntity* a, tEntity* b, char c)
 {
 	if (a == 0 || b == 0)
 		return 0;
@@ -538,7 +538,7 @@ char fn_004255b5_class::fn_00425a18(tEntity* a, tEntity* b, char c)
 	}
 	tPoint3 posA = a->fCurrPos;
 	tPoint3 posB = b->fCurrPos;
-	return fn_00425aad(fn_004260fa, posA, posB, a, b, 0);
+	return ((fn_004255b5_class*)this)->fn_00425aad(fn_004260fa, posA, posB, a, b, 0);
 }
 
 // FUNCTION: STARFLEETOP 0x00425d5f

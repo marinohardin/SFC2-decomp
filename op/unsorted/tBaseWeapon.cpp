@@ -1028,42 +1028,47 @@ struct fn_004d87e3_target
 
 #include "unsorted/tObject_008f5170.h"
 
-extern float g_0079561c;
+// MATCH-ONLY: the two comparisons of 0x004d87e3 are inline functions; written in place, the teams
+// are loaded in the other order.
+inline bool fn_004d87e3_sameOr2(int aTeam, int aOther)
+{
+    return aTeam == aOther || gObject_0090be60->fn_00427581(aTeam, aOther) == 2;
+}
+
+inline bool fn_004d87e3_is3(int aTeam, int aOther)
+{
+    return gObject_0090be60->fn_00427581(aTeam, aOther) == 3;
+}
 
 // FUNCTION: STARFLEETOP 0x004d87e3
 int tBaseWeapon::fn_004d87e3(int param_1)
 {
     fn_004e2b02_ship_type *ship = vfunction33();
-    int result;
-    if (ship == NULL || field_68 > g_0079561c)
+    if (ship == NULL)
+        return 0x20;
+    if (field_68 > 0.0f)
+        return 0x20;
+    if ((fWeaponType < 8 || fWeaponType > 0xe) && fn_004d76f8())
+        return 0x40;
+    fn_004d87e3_target *target;
+    if (fTarget < 0 || fTarget >= 0x4000)
+        target = NULL;
+    else
+        target = (fn_004d87e3_target *)g_008e1090[fTarget];
+    if (ship->vfunction32() || target == NULL)
+        return 0x100;
+    if ((!(target->field_18 & 4) || target->field_1bc < 0 || target->field_1bc > 4 ||
+         (fWeaponType >= 8 && fWeaponType <= 0xc)) &&
+        gObject_008f5170.fn_00425a18((tEntity *)target, (tEntity *)ship, 1))
     {
-        result = 0x20;
+        if (fn_004d87e3_sameOr2(ship->field_60, target->field_60) ||
+            fn_004d87e3_is3(ship->field_60, target->field_60))
+            return 0x80;
+        else
+            return 0x200;
     }
     else
-    {
-      if ((fWeaponType >= 8 && fWeaponType <= 0xe) || !fn_004d76f8())
-      {
-        fn_004d87e3_target *target;
-        if (fTarget < 0 || fTarget >= 0x4000)
-            target = NULL;
-        else
-            target = (fn_004d87e3_target *)g_008e1090[fTarget];
-        if (ship->vfunction32() || target == NULL)
-            return 0x100;
-        if ((!(target->field_18 & 4) || target->field_1bc < 0 || target->field_1bc > 4 ||
-             (fWeaponType >= 8 && fWeaponType <= 0xc)) &&
-            gObject_008f5170.fn_00425a18(target, ship, 1))
-        {
-            if (ship->field_60 == target->field_60 ||
-                gObject_0090be60->fn_00427581(ship->field_60, target->field_60) == 2 ||
-                gObject_0090be60->fn_00427581(ship->field_60, target->field_60) == 3)
-                return 0x80;
-            return 0x200;
-        }
-      }
-      result = 0x40;
-    }
-    return result;
+        return 0x40;
 }
 
 #include <stdio.h>
