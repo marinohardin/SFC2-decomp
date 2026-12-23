@@ -71,7 +71,8 @@ float tAIESGOfficer::fn_00512172()
 {
 	// HYPOTHESIS: the original compares the two loaded values (fcompp) and reads the time again
 	// for the store; this form gives neither.
-	if (field_0x404 != (float)g_0090bef0)
+	float now = g_0090bef0;
+	if (field_0x404 != now)
 	{
 		field_0x404 = g_0090bef0;
 		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
