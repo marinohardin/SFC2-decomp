@@ -5199,7 +5199,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bcfac	function	fn_004bcfac					none
 0x004bcfd3	function	fn_004bcfd3		?fn_004bcfd3@@YAPAVfn_004bcfd3_class@@XZ	add		none
 0x004bd03d	function	fn_004bd03d					none
-0x004bd088	function	fn_004bd088					none
+0x004bd088	function	fn_004bd088		?fn_004bd088@tUnnamed_004bcfd3@@QAEXXZ	callers		none
 0x004bd0e5	function	fn_004bd0e5					none
 0x004bd135	function	fn_004bd135					none
 0x004bd187	function	fn_004bd187					none
@@ -15833,7 +15833,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00611f90	function	fn_00611f90					none
 0x0061236d	function	fn_0061236d					none
 0x006123a0	function	tGLDC::mDrawText	tGLDC				sdk
-0x006123b0	function	fn_006123b0					none
+0x006123b0	function	fn_006123b0		?fn_006123b0@@YAXPBD@Z	callers		none
 0x00612420	function	fn_00612420					none
 0x00612493	function	fn_00612493					none
 0x006124c0	function	fn_006124c0					none
@@ -18718,7 +18718,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a6c71	function	fn_006a6c71					none
 0x006a6cb0	function	tDDPixFmt::mSetFormat	tDDPixFmt	?mSetFormat@tDDPixFmt@@UAEEABU_DDPIXELFORMAT@@@Z	claim		claim
 0x006a6dc0	function	tDDSurface::mRelease	tDDSurface				sdk
-0x006a6de0	function	tDDSurface::tDDSurface	tDDSurface				rtti
+0x006a6de0	function	tDDSurface::tDDSurface	tDDSurface	??0tDDSurface@@QAE@XZ	callers		rtti
 0x006a6e70	function	tDDSurface::scalar_deleting_destructor	tDDSurface				sdk
 0x006a6e90	function	tDDTexFmt::scalar_deleting_destructor	tDDTexFmt				rtti
 0x006a6eb0	function	tDDSurface::~tDDSurface	tDDSurface				sdk
@@ -18933,7 +18933,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b4360	function	tDDSurfMgr::mSetDisplayMode	tDDSurfMgr	?mSetDisplayMode@tDDSurfMgr@@QAE_NHHH@Z	claim		claim
 0x006b4460	function	tDDSurfMgr::mRestoreDisplayMode	tDDSurfMgr	?mRestoreDisplayMode@tDDSurfMgr@@QAE_NXZ	claim		claim
 0x006b4540	function	tDDSurfMgr::mInitBuffers	tDDSurfMgr	?mInitBuffers@tDDSurfMgr@@QAE_NH@Z	claim		claim
-0x006b4a50	function	tDDSurfMgr::mSetupPalette	tDDSurfMgr				sdk
+0x006b4a50	function	tDDSurfMgr::mSetupPalette	tDDSurfMgr	?mSetupPalette@tDDSurfMgr@@IAEJXZ	callers		sdk
 0x006b4b10	function	tDDSurfMgr::mPause	tDDSurfMgr	?fn_006b4b10@tDDSurfMgr@@QAEXH@Z	callers		sdk
 0x006b4be0	function	fn_006b4be0					none
 0x006b4f7d	function	fn_006b4f7d					none
@@ -20093,7 +20093,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006f282e	thunk	fn_006f282e		_inet_addr@4	callers		none
 0x006f2834	thunk	fn_006f2834		_inet_ntoa@4	callers		none
 0x006f283a	thunk	fn_006f283a		_DirectDrawCreate@12	callers		none
-0x006f2840	thunk	fn_006f2840					none
+0x006f2840	thunk	fn_006f2840		_DirectDrawCreateClipper@12	callers		none
 0x006f2846	thunk	fn_006f2846					none
 0x006f284c	thunk	fn_006f284c		_DirectSoundCreate@12	callers		none
 0x006f2860	function	fn_006f2860					none
