@@ -1,18 +1,9 @@
 // Unit:      unsorted/nStoredProcedureArguments__tGetAllLoggedOnAICharactersForUpdate__tGetAllLoggedOnAICharactersForUpdateResponse.cpp
 
-#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nStoredProcedureArguments__tGetAllLoggedOnAICharactersForUpdate.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tServCharacter.h"
 #include <vector>
-
-// HYPOTHESIS: the request is declared nowhere else; only its nested response is needed.
-namespace nStoredProcedureArguments { class tGetAllLoggedOnAICharactersForUpdate : public nSwitch::tRequestWithResponse
-	{
-	public:
-		class tGetAllLoggedOnAICharactersForUpdateResponse;
-	};
-
-}
 
 namespace nStoredProcedureArguments { class tGetAllLoggedOnAICharactersForUpdate::tGetAllLoggedOnAICharactersForUpdateResponse : public nSwitch::tResponse
 	{
