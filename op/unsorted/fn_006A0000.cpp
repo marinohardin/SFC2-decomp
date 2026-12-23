@@ -162,6 +162,7 @@ double tFrameTimer::mGetTick()
     return field_18;
 }
 
+// FUNCTION: STARFLEETOP 0x006a0e90
 inline void tGLPixFmt::tComponent::mSetMask( unsigned long mask )
 {
 	if ( mask != 0 )

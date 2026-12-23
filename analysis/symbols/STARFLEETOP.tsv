@@ -18630,7 +18630,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a09d0	function	tFrameTimer::mPause	tFrameTimer	?mPause@tFrameTimer@@QAEXE@Z	claim		claim
 0x006a0bb0	function	tFrameTimer::mNewFrame	tFrameTimer	?mNewFrame@tFrameTimer@@QAEXXZ	claim		claim
 0x006a0d50	function	tFrameTimer::mGetTick	tFrameTimer	?mGetTick@tFrameTimer@@QAENXZ	claim		claim
-0x006a0e90	function	tGLPixFmt::tComponent::mSetMask	tGLPixFmt::tComponent	?mSetMask@tComponent@tGLPixFmt@@QAEXK@Z	callers		sdk
+0x006a0e90	function	tGLPixFmt::tComponent::mSetMask	tGLPixFmt::tComponent	?mSetMask@tComponent@tGLPixFmt@@QAEXK@Z	claim		sdk
 0x006a0ee0	function	tGLPixFmt::tGLPixFmt	tGLPixFmt	??0tGLPixFmt@@QAE@W4ePixFmtID@0@@Z	add		sdk
 0x006a0f90	function	tGLPixFmt::mSetFormatRGB	tGLPixFmt	?mSetFormatRGB@tGLPixFmt@@QAEEKKKKK@Z	claim		claim
 0x006a1160	function	tGLPixFmt::mSetFormatPAL8	tGLPixFmt	?mSetFormatPAL8@tGLPixFmt@@QAEEXZ	claim		claim
