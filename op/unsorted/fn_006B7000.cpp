@@ -311,6 +311,96 @@ void Draw24BitRunLenSpriteTo24BitSurface(tGLRectI clip, void *bits, long pitch, 
 	}
 }
 
+// The 32-bit form: the length is the low thirty bits, 0x80000000 marks a transparent run,
+// 0x40000000 a repeated pixel.
+// FUNCTION: STARFLEETOP 0x006b7700
+void Draw32BitRunLenSpriteTo32BitSurface(tGLRectI clip, void *bits, long pitch, int x, int y, int srcX, int srcY, int width, int height, const void *rows)
+{
+	tGLRectI srcRect;
+	tGLRectI clipSrc;
+
+	x -= srcX;
+	y -= srcY;
+
+	srcRect.left = srcX;
+	srcRect.right = srcX + width;
+	srcRect.top = srcY;
+	srcRect.bottom = srcY + height;
+
+	clipSrc.left = clip.left - x;
+	clipSrc.top = clip.top - y;
+	clipSrc.right = clipSrc.left + clip.mWidth();
+	clipSrc.bottom = clipSrc.top + clip.mHeight();
+
+	if (srcRect.left < clipSrc.left)
+		srcRect.left = clipSrc.left;
+	if (srcRect.top < clipSrc.top)
+		srcRect.top = clipSrc.top;
+	if (srcRect.right > clipSrc.right)
+		srcRect.right = clipSrc.right;
+	if (srcRect.bottom > clipSrc.bottom)
+		srcRect.bottom = clipSrc.bottom;
+
+	if (srcRect.left < srcRect.right && srcRect.top < srcRect.bottom)
+	{
+		bits = (unsigned char *)bits + ((srcRect.top + y) * pitch + x * 4);
+		const unsigned int *const *row = (const unsigned int *const *)rows + srcRect.top;
+		for (int i = srcRect.top; i < srcRect.bottom; i++)
+		{
+			const unsigned int *data = *row++;
+			int pos = 0;
+			unsigned int *dst = (unsigned int *)bits;
+			while (pos < srcRect.right)
+			{
+				unsigned int code = *data++;
+				bool repeat = (code & 0x40000000) != 0;
+				int length = code & 0x3fffffff;
+				bool transparent = (code & 0x80000000) != 0;
+				if (pos + length <= srcRect.left)
+				{
+					if (!repeat)
+						data += length;
+					else if (!transparent)
+						data++;
+					dst += length;
+				}
+				else if (transparent)
+				{
+					dst += length;
+				}
+				else
+				{
+					int skip;
+					if (pos < srcRect.left)
+						skip = srcRect.left - pos;
+					else
+						skip = 0;
+					dst += skip;
+					int count;
+					if (pos + length <= srcRect.right)
+						count = length - skip;
+					else
+						count = srcRect.right - skip - pos;
+					if (repeat)
+					{
+						unsigned int pixel = *data++;
+						while (count-- > 0)
+							*dst++ = pixel;
+					}
+					else
+					{
+						data += skip;
+						while (count-- > 0)
+							*dst++ = *data++;
+					}
+				}
+				pos += length;
+			}
+			bits = (unsigned char *)bits + pitch;
+		}
+	}
+}
+
 // The devices and modes are not declared as types; a device's first mode is at +0x148 and the
 // next device at +0x14c, and a mode's next one at +0xa4.
 // FUNCTION: STARFLEETOP 0x006b7900
