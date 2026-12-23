@@ -290,6 +290,10 @@ public:
 	virtual iTruth	mCreate( void ) = 0;
 	virtual iTruth	mDelete( void ) = 0;
 
+	// HYPOTHESIS: sets the directory's own cookie and returns it, as tgVolume::mCookie and
+	// tgPath::mCookie do; inline, as twVolume::mGetRoot (STARFLEETOP 0x006313e0) has it expanded.
+	tDir	mCookie( tDir &cookie )	{ f_54 = cookie; return f_54; }
+
 	// HYPOTHESIS: the parent volume at +0x04 and the parent directory at +0x14, as
 	// twDir::mMakeFullPath (STARFLEETOP 0x006315d0) reads them; the name at +0x24; the session at
 	// +0x4c, built by the constructors; and the directory's own cookie at +0x54. The member names

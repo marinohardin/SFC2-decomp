@@ -79,6 +79,8 @@ public:
 	// Out of line in the exe (STARFLEETOP 0x00635770).
 	tCookie( int32u cookie );
 	tCookie( const tCookie &other );
+	// MATCH-ONLY: the base of tDir's constructor from two cookies.
+	tCookie( const fn_CookieBase &cookie, const fn_CookieBase &session ) { fCookie = cookie.fCookie; fSession.fn_CookieBase::operator=( session ); }
 	// HYPOTHESIS: the copy takes the cookie and the session, and the derived copies assign the
 	// session again: the copy tVolIterator::mFirst (STARFLEETOP 0x0061f2f0) returns stores the
 	// session cookie both before and after the tVolume vtable pointer. Argument copies elsewhere
@@ -120,6 +122,10 @@ public:
 	// returns an empty tDir that stores the invalid session after the vtable pointer, while the
 	// default arguments of tFSSession::mFileOpenDialog and mFileSaveDialog do not.
 	tDir( int ) { fSession = tSession(); }
+	// MATCH-ONLY: a directory from its cookie and its session's, for the invalid parent
+	// twVolume::mGetRoot (STARFLEETOP 0x006313e0) passes. The original's stores are those of a copied
+	// local tDir, but with that the build leaves the session's constructor out of line there.
+	tDir( const fn_CookieBase &cookie, const fn_CookieBase &session ): tCookie( cookie, session ) { fSession.fCookie = session.fCookie; }
 	// HYPOTHESIS: the copy assigns the session in its body, as the argument copy in
 	// tFSSession::mFileOpenDialog stores the session cookie after the tDir vtable pointer.
 	tDir( const tDir &other );

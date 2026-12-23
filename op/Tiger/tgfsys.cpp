@@ -1322,23 +1322,21 @@ iTruth twVolume::mIsEjectable( void )
 	return 0;
 }
 
+
 // HYPOTHESIS: the original expands ~twDir inline here (three tString destructors, no vtable
-// store) and copies the made cookie into the directory at +0x34 and once more through the
-// out-of-line tCookie copy before returning it; that tail is not recovered. ~twDir stays out of
-// line because tDir::mGetNamedFile (STARFLEETOP 0x0061e3a0) calls it so.
+// store), as a destructor the compiler writes; it is declared in the class because
+// tDir::mGetNamedFile (STARFLEETOP 0x0061e3a0) calls it out of line.
 // FUNCTION: STARFLEETOP 0x006313e0
 tDir twVolume::mGetRoot( void )
 {
 	tString	name( "" );
-	tDir	parent;
-	twDir	dir( name, f_34, parent );
+	fn_CookieBase	none( tDir::kInvalidCookie );
+	twDir	root( name, f_34, tDir( none, none ) );
 
-	dir.f_4c.fCookie = f_2c.fCookie;
-	tFSCookiePart	*part = BindPart( tFSCookiePart );
-	part->fFSCookies.f_04++;
-	tDir	result = part->fFSCookies.fDirCookies.mMake( dir );
-	return result;
-	return part->fFSCookies.fDirCookies.mMake( dir );
+	root.f_4c = f_2c;
+	tDir	dir = BindPart( tFSCookiePart )->fFSCookies.mMake( root );
+	root.mCookie( dir );
+	return dir;
 }
 
 // FUNCTION: STARFLEETOP 0x006315d0
@@ -1454,8 +1452,7 @@ tPath twDir::mGetNamedFile( tString &name )
 	path.f_40 = f_4c.fCookie;
 	tFSCookiePart	*part = BindPart( tFSCookiePart );
 	tPath	made = part->fFSCookies.fPathCookies.mMake( path );
-	tPath	result = made;
-	return result;
+	return path.mCookie( made );
 }
 
 // FUNCTION: STARFLEETOP 0x00631f60
