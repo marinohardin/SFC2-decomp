@@ -235,3 +235,7 @@ address	base symbol	new symbol
 0x0043face	?vfunction23@tShieldSystem@@UAEIHIH@Z	?mStreamOutSystemSpecificData@tShieldSystem@@UAEIAAVtSFCStream@@II@Z
 0x0043fbb5	?vfunction23@tShieldGroup@@UAEIHIH@Z	?mStreamOutSystemSpecificData@tShieldGroup@@UAEIAAVtSFCStream@@II@Z
 0x00582bcf	?fn_00582bcf@fn_00582bcf_owner@@QAEXXZ	?fn_00582bcf@tMissionMatcherCtlrS@@QAEXXZ
+0x004ebbd0	?fn_004ebbd0@@YGPAVtBaseWeapon@@HPADHHHH@Z	?fn_004ebbd0@tWeaponMgr@@QAEPAVtBaseWeapon@@HPADHHHH@Z
+0x0049300d	?fn_0049300d@tTractorPanel@@UAEXXZ	?vfunction6@tTractorPanel@@UAEXXZ
+0x0042fc4f	?vfunction20@t3DVisual_Model@@QAEHXZ	?vfunction20@t3DVisual_Model@@UAEHXZ
+0x0042fc61	?vfunction21@t3DVisual_Model@@QAEHXZ	?vfunction21@t3DVisual_Model@@UAEHXZ
