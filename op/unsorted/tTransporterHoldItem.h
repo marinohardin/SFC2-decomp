@@ -1,26 +1,24 @@
 #ifndef TTRANSPORTERHOLDITEM_H
 #define TTRANSPORTERHOLDITEM_H
 
+#include "Common/DataStore/Streamable.h"
+
 class fn_0050d6a0_Stream;
 
-namespace nDataStore
+// 20 bytes: the tStreamable base (0x00456d81 calls its constructor and destructor around a local
+// item) and two dwords. The assignment copies only those two. The copy constructor is the compiler's.
+struct tTransporterHoldItem : public nDataStore::tStreamable
 {
-class tOutput;
-}
-
-// HYPOTHESIS: 20 bytes (a vtable and four dwords); the member layout is not known yet. The
-// assignment copies only the last two dwords. The copy constructor is the compiler's.
-struct tTransporterHoldItem
-{
-	virtual ~tTransporterHoldItem();
-	int m_04;
-	int m_08;
+	tTransporterHoldItem() {}
+	virtual void StreamOut( nDataStore::tOutput& output ) const;
+	virtual void StreamIn( nDataStore::tInput& input );
 	int m_0c;
 	int m_10;
 	tTransporterHoldItem& operator=( const tTransporterHoldItem& other );
-	// HYPOTHESIS: virtual slot 2 in the exe, the store's write; non-virtual like slot 3.
+	// HYPOTHESIS: virtual slot 2 in the exe (StreamOut); kept under its address until the units
+	// that claim it take the base's name.
 	void fn_00428417( nDataStore::tOutput& output );
-	// HYPOTHESIS: virtual slot 3 in the exe; declared non-virtual until slots 1 and 2 are known.
+	// HYPOTHESIS: virtual slot 3 in the exe (StreamIn); kept like slot 2.
 	void fn_004282f8( fn_0050d6a0_Stream* stream );
 };
 
