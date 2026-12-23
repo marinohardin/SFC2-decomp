@@ -482,8 +482,8 @@ int32 tString::rfind(const char *s, int32 startPos)
 // FUNCTION: STARFLEETOP 0x00624340
 int32 tString::rfind(const char *s)
 {
-	tString t(s);
-	return rfind(t, size());
+	tString str(s, fn_kInlineTwin);
+	return rfind(str, size());
 }
 
 // FUNCTION: STARFLEETOP 0x00624420
