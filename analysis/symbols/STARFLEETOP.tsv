@@ -17522,7 +17522,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006701c0	function	tSequencePart::mGetNumber	tSequencePart	?mGetNumber@tSequencePart@@UAEKK@Z	claim		claim
 0x00670220	function	fn_00670220					none
 0x00670250	function	fn_00670250					none
-0x00670270	function	tTypefaceName::tTypefaceName	tTypefaceName	??0tTypefaceName@@QAE@XZ	mangled		mangled
+0x00670270	function	tTypefaceName::tTypefaceName	tTypefaceName	??0tTypefaceName@@QAE@XZ	claim		mangled
 0x006702c0	function	tFontTable::mResetDataMembers	tFontTable	?mResetDataMembers@tFontTable@@IAEXXZ	claim		claim
 0x006702f0	function	tFontTable::mInit	tFontTable	?mInit@tFontTable@@QAEEPBDAAVtFontFileIO@@@Z	claim		claim
 0x00670520	function	tFontTable::mStoreCustomTypeface	tFontTable	?mStoreCustomTypeface@tFontTable@@IAEEPAG@Z	claim		claim
