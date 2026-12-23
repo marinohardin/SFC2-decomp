@@ -8173,7 +8173,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051b226	function	fn_0051b226	tAITBombOfficer	?vfunction5@tAITBombOfficer@@UAEXPAVtObject_00525081@@@Z	claim		none
 0x0051b230	function	fn_0051b230	tAITBombOfficer				vtable
 0x0051b5ba	function	fn_0051b5ba	tAITractorOfficer	?fn_005240fa@tAITractorOfficer@@UAE_NM@Z	claim		none
-0x0051b5cc	function	fn_0051b5cc	tAITBombOfficer				vtable
+0x0051b5cc	function	fn_0051b5cc	tAITBombOfficer	?vfunction2@tAITBombOfficer@@UAEXXZ	claim		vtable
 0x0051b6a2	function	tAITractorOfficer::tAITractorOfficer	tAITractorOfficer				rtti
 0x0051b70e	function	fn_0051b70e	tAITractorOfficer	?vfunction6@tAITractorOfficer@@UAEXXZ	claim		none
 0x0051b713	function	fn_0051b713	tAITractorOfficer	?vfunction7@tAITractorOfficer@@UAEXXZ	claim		none
