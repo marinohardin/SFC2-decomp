@@ -64,17 +64,6 @@ tAIData::tAIData(char param_1, int param_2)
     field_1c = 0;
 }
 
-#include "unsorted/tETrait.h"
-
-// Slot 1 of tETrait's vftable, which tAIData's shares; tBasicFile::mDispose has the same body, and
-// its callers reach this address too.
-// FUNCTION: STARFLEETOP 0x00520990
-int tETrait::vfunction2()
-{
-    delete this;
-    return 0;
-}
-
 // FUNCTION: STARFLEETOP 0x005209db
 const char* tAIData::vfunction5()
 {
