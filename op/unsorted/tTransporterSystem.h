@@ -20,6 +20,9 @@ public:
 	// HYPOTHESIS: a non-virtual member of this class; the symbol table gives no class, and only
 	// the address (between this class's functions) and the ECX use point here.
 	int fn_00455dac();
+	// HYPOTHESIS: a member of this class too: 0x00518231 calls it directly on the ship's
+	// transporters and takes the result as the bound for fn_00455db8's index.
+	int fn_00455db3();
 	// HYPOTHESIS: also a member of this class; the symbol table gives none. Its bound matches the
 	// 25 elements of m_d4, and the offset it reads is right after that array.
 	int fn_00455db8(int index);

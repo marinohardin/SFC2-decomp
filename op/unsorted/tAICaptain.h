@@ -92,7 +92,9 @@ class tAITransportOfficer : public tAIOfficer
 public:
 	tAITransportOfficer(int aShipID);
 	virtual bool vfunction3();
-	// HYPOTHESIS: the types follow the constructor's stores; no use of them is known.
+	// HYPOTHESIS: a member of this class, whose functions it follows; 0x00518231 calls it on itself with the target's ID.
+	void fn_0051bccb(int aTargetID);
+	// HYPOTHESIS: the types follow the constructor's stores and the tests in 0x00518231.
 	float field_0x14; int field_0x18; bool field_0x1c; bool field_0x1d; float field_0x20;
 };
 #include "tAIShieldReinforcementOfficer.h"
@@ -167,14 +169,15 @@ class tAIHitAndRunOfficer : public tAITransportOfficer, public tExtraEnergyReque
 {
 public:
 	tAIHitAndRunOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x00518231
 	virtual bool fn_005240fa(float amount);
 	virtual float vfunction3_for_tExtraEnergyRequest();
-	// HYPOTHESIS: the types are those 0x005183e6 and 0x0051840c read; the gaps are not known.
+	// HYPOTHESIS: the types are those 0x00518231, 0x005183e6 and 0x0051840c use.
 	float field_0x2c;                       // +0x2c
-	char field_0x30[0x4];                   // +0x30
-	unsigned char field_0x34;               // +0x34
+	float field_0x30;                       // +0x30
+	unsigned char field_0x34;               // +0x34 HYPOTHESIS: the transporters to use
 	unsigned char field_0x35;               // +0x35
-	char field_0x36[0x6];                   // +0x36
+	int field_0x38;                         // +0x38 HYPOTHESIS: the target's ID
 };
 class tAITBombOfficer : public tAITransportOfficer, public tExtraEnergyRequest
 {
