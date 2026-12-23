@@ -1,7 +1,7 @@
 // Unit:      unsorted/tFx_Explosion.cpp
 
 #include "unsorted/tFx_Base.h"
-
+class tView3D;
 // RTTI: base tFx_Base, vftable 0x007aa218. Size 0x30 (RTTI's estimate). Member names are offsets.
 // HYPOTHESIS: the third argument of slot 12 is the float the base declares; this override stores
 // it whole.
@@ -9,7 +9,7 @@ class tFx_Explosion : public tFx_Base
 {
 public:
 	virtual void vfunction12(const tPoint3 &aPoint, const tPoint3 &anotherPoint, float a);
-
+	void fn_004f2a4a(tView3D *view);	// HYPOTHESIS: the class (it reads +0x20 as a point and +0x2c as a float)
 	tPoint3	field_20;
 	float	field_2c;
 };
@@ -33,4 +33,56 @@ void tFx_Explosion::vfunction12(const tPoint3 &aPoint, const tPoint3 &anotherPoi
 	field_20 = aPoint;
 	field_2c = a;
 	field_14 = field_20;
+}
+
+#include "unsorted/tApp3dBase.h"
+
+extern long g_0092f608;		// a texture id (the view's mPrimitiveTexID takes it)
+extern tMatrix gMatrix_0092f5b8;
+extern tMatrix gMatrix_009340e0;
+
+// The texture holds sixteen frames, four to a row.
+// FUNCTION: STARFLEETOP 0x004f2a4a
+void tFx_Explosion::fn_004f2a4a(tView3D *view)
+{
+	float round = field_2c * 15.0f + 12582912.0f;
+	int frame = *(short *)&round;
+	if (frame < 0)
+		frame = 0;
+	else if (frame > 15)
+		frame = 15;
+
+	unsigned int cell = frame;
+	tPoint2 uv;
+	uv.u = (cell & 3) * 0.25f;
+	uv.v = (3 - (cell >> 2)) * 0.25f;
+
+	view->mVtxColor(1.0f, 1.0f, 1.0f);
+	view->mSetCameraMtx(gMatrix_009340e0);
+	view->mSetModelMtx(gMatrix_009340e0);
+
+	tPoint3 pos;
+	gMatrix_0092f5b8.mTransform(pos, field_20);
+	view->mPrimitiveTexID(g_0092f608);
+	if (view->mBeginPrimitive((ePrimitiveType)7))
+	{
+		tPoint3 corner(pos.x - 1.0f, pos.y + 1.0f, pos.z);
+		tPoint3 a(corner);
+		corner.y = pos.y - 1.0f;
+		tPoint3 b(corner);
+		corner.x = pos.x + 1.0f;
+		tPoint3 c(corner);
+		corner.y = pos.y + 1.0f;
+		tPoint3 d(corner);
+		view->mVtxTexCoord(uv.u, uv.v);
+		view->mVtxCoord(a);
+		view->mVtxTexCoord(uv.u, uv.v + 0.25f);
+		view->mVtxCoord(b);
+		view->mVtxTexCoord(uv.u + 0.25f, uv.v + 0.25f);
+		view->mVtxCoord(c);
+		view->mVtxTexCoord(uv.u + 0.25f, uv.v);
+		view->mVtxCoord(d);
+		view->mEndPrimitive();
+	}
+	view->mSetCameraMtx(gMatrix_0092f5b8);
 }
