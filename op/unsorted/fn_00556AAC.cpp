@@ -18,3 +18,57 @@ float fn_00556aac_owner::fn_00556aac()
 {
 	return m_28;
 }
+
+// HYPOTHESIS: the range erase of a red-black tree laid out like fn_0053a73a_map's; the owning
+// class is unknown. 0x00556c26 is its single-element erase, 0x00556f98 its subtree erase and
+// 0x00557011 the iterator's increment.
+class fn_00556ae8_tree
+{
+public:
+	struct node
+	{
+		node*	left;
+		node*	parent;
+		node*	right;
+	};
+
+	class iterator
+	{
+	public:
+		iterator( node* n ) : m_node( n ) {}
+		iterator& fn_00557011();
+		iterator operator++( int ) { iterator tmp = *this; fn_00557011(); return tmp; }
+		bool operator!=( const iterator& other ) const { return m_node != other.m_node; }
+		node* m_node;
+	};
+
+	iterator erase( iterator first, iterator last );
+	iterator fn_00556c26( iterator where );
+	void fn_00556f98( node* root );
+
+	char	m_00[4];
+	node*	m_head;
+	node*	m_nil;
+	bool	m_multi;
+	unsigned int	m_size;
+};
+
+// FUNCTION: STARFLEETOP 0x00556ae8
+fn_00556ae8_tree::iterator fn_00556ae8_tree::erase( iterator first, iterator last )
+{
+	if( m_size == 0 || first.m_node != m_head->left || last.m_node != m_head )
+	{
+		while( first != last )
+			fn_00556c26( first++ );
+		return first;
+	}
+	else
+	{
+		fn_00556f98( m_head->parent );
+		m_head->parent = m_nil;
+		m_size = 0;
+		m_head->left = m_head;
+		m_head->right = m_head;
+		return iterator( m_head->left );
+	}
+}

@@ -1,6 +1,34 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_004FC000.cpp
 // Functions: 0x004fc09b to 0x004fc261, 4 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tHypermass.h"
+
+// Defined in unsorted/fn_004FA000.cpp.
+extern const float g_007aa560;
+extern tPoint3 g_00946158;
+
+// The N = 36 instance of 0x004fa662.
+// FUNCTION: STARFLEETOP 0x004fc1d7
+template<>
+void tHypermass<36>::fn_004fa662(tPoint3 *param_1, float param_2, char param_3)
+{
+	float d = param_2 - g_007aa560;
+	if (d >= 1.0f)
+		param_2 = 1.0f - d * field_18;
+	else
+		param_2 = d;
+	if (param_2 < 0.0f)
+		param_2 = 0.0f;
+	else if (param_2 > 1.0f)
+		param_2 = 1.0f;
+	if (param_3)
+		param_1->mSet(g_00946158.x * param_2, g_00946158.y * param_2, g_00946158.z * param_2);
+	else
+	{
+		param_1->x = param_2;
+		param_1->y = param_2;
+		param_1->z = param_2;
+	}
+}

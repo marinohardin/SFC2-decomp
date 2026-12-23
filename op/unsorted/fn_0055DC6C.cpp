@@ -22,6 +22,39 @@ template<class _Np> inline _Np fn_TreeMax( _Np _P )
 	return ( _P );
 }
 
+typedef std::map<unsigned long, unsigned long>::_Imp fn_0055dca2_tree;
+typedef std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> > fn_0055dd78_tree;
+template<> fn_0055dd78_tree::iterator fn_0055dd78_tree::erase( iterator _P );
+
+// HYPOTHESIS: the library's range erase of the tree of a map of two 4-byte types (see
+// unsorted/fn_005C89BE.cpp); 0x0055e064 is its _Erase.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0055dca2
+template<> fn_0055dca2_tree::iterator fn_0055dca2_tree::erase( iterator _F, iterator _L )
+{
+	// MATCH-ONLY: the size sits at +0x10 and the nil node at +0x8 in the original's library.
+	if ( *(size_type*)( (char*)this + 0x10 ) == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			// MATCH-ONLY: the one-node erase is the body claimed at 0x0055dd78.
+			((fn_0055dd78_tree*)this)->erase( *(fn_0055dd78_tree::iterator*)&( _F++ ) );
+		return ( _F );
+	}
+	else
+	{
+		_Erase( _Root() );
+		_Root() = *(_Nodeptr*)( (char*)this + 8 ), *(size_type*)( (char*)this + 0x10 ) = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the range erase above.
+void fn_0055dca2_use( fn_0055dca2_tree* tree )
+{
+	tree->erase( tree->begin(), tree->end() );
+}
+
 // HYPOTHESIS: the library's single-element tree erase; the value's destructor (0x005f762d) only frees
 // a key string, so a map of string to int stands in.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

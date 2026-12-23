@@ -1,6 +1,111 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0055B1D7.cpp
 // Functions: 0x0055b1d7 to 0x0055be88, 23 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: the range erase of a red-black tree laid out like fn_0053a73a_map's; the owning
+// class is unknown. 0x0055b4ec is its single-element erase, 0x0055b7d8 its subtree erase and
+// 0x0055bbba the iterator's increment.
+class fn_0055b247_tree
+{
+public:
+	struct node
+	{
+		node*	left;
+		node*	parent;
+		node*	right;
+	};
+
+	class iterator
+	{
+	public:
+		iterator( node* n ) : m_node( n ) {}
+		iterator& fn_0055bbba();
+		iterator operator++( int ) { iterator tmp = *this; fn_0055bbba(); return tmp; }
+		bool operator!=( const iterator& other ) const { return m_node != other.m_node; }
+		node* m_node;
+	};
+
+	iterator erase( iterator first, iterator last );
+	iterator fn_0055b4ec( iterator where );
+	void fn_0055b7d8( node* root );
+
+	char	m_00[4];
+	node*	m_head;
+	node*	m_nil;
+	bool	m_multi;
+	unsigned int	m_size;
+};
+
+// FUNCTION: STARFLEETOP 0x0055b247
+fn_0055b247_tree::iterator fn_0055b247_tree::erase( iterator first, iterator last )
+{
+	if( m_size == 0 || first.m_node != m_head->left || last.m_node != m_head )
+	{
+		while( first != last )
+			fn_0055b4ec( first++ );
+		return first;
+	}
+	else
+	{
+		fn_0055b7d8( m_head->parent );
+		m_head->parent = m_nil;
+		m_size = 0;
+		m_head->left = m_head;
+		m_head->right = m_head;
+		return iterator( m_head->left );
+	}
+}
+
+// HYPOTHESIS: the range erase of another such tree. 0x0055b810 is its single-element erase,
+// 0x0055bb82 its subtree erase and 0x0055bbec the iterator's increment.
+class fn_0055b36d_tree
+{
+public:
+	struct node
+	{
+		node*	left;
+		node*	parent;
+		node*	right;
+	};
+
+	class iterator
+	{
+	public:
+		iterator( node* n ) : m_node( n ) {}
+		iterator& fn_0055bbec();
+		iterator operator++( int ) { iterator tmp = *this; fn_0055bbec(); return tmp; }
+		bool operator!=( const iterator& other ) const { return m_node != other.m_node; }
+		node* m_node;
+	};
+
+	iterator erase( iterator first, iterator last );
+	iterator fn_0055b810( iterator where );
+	void fn_0055bb82( node* root );
+
+	char	m_00[4];
+	node*	m_head;
+	node*	m_nil;
+	bool	m_multi;
+	unsigned int	m_size;
+};
+
+// FUNCTION: STARFLEETOP 0x0055b36d
+fn_0055b36d_tree::iterator fn_0055b36d_tree::erase( iterator first, iterator last )
+{
+	if( m_size == 0 || first.m_node != m_head->left || last.m_node != m_head )
+	{
+		while( first != last )
+			fn_0055b810( first++ );
+		return first;
+	}
+	else
+	{
+		fn_0055bb82( m_head->parent );
+		m_head->parent = m_nil;
+		m_size = 0;
+		m_head->left = m_head;
+		m_head->right = m_head;
+		return iterator( m_head->left );
+	}
+}

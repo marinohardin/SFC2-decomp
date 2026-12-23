@@ -1,5 +1,72 @@
 #include "Common/Database/DatabaseID.h"
 
+// Declared as unsorted/fn_00558000.cpp declares them, for the calls below.
+struct fn_005584ee_Node;
+class fn_005584ee_Tree
+{
+public:
+	void fn_005584ee( fn_005584ee_Node* node );
+};
+
+struct fn_00558569_Node;
+class fn_00558569_Iterator
+{
+public:
+	fn_00558569_Node* ptr;
+	void fn_00558569();
+};
+
+// HYPOTHESIS: the range erase of a red-black tree laid out like fn_0053a73a_map's; the owning
+// class is unknown. 0x0055820c is its single-element erase, 0x005584ee its subtree erase and
+// 0x00558569 the iterator's increment.
+class fn_00558136_tree
+{
+public:
+	struct node
+	{
+		node*	left;
+		node*	parent;
+		node*	right;
+	};
+
+	class iterator : public fn_00558569_Iterator
+	{
+	public:
+		iterator( node* n ) { ptr = (fn_00558569_Node*)n; }
+		iterator operator++( int ) { iterator tmp = *this; fn_00558569(); return tmp; }
+		bool operator!=( const iterator& other ) const { return ptr != other.ptr; }
+	};
+
+	iterator erase( iterator first, iterator last );
+	iterator fn_0055820c( iterator where );
+
+	char	m_00[4];
+	node*	m_head;
+	node*	m_nil;
+	bool	m_multi;
+	unsigned int	m_size;
+};
+
+// FUNCTION: STARFLEETOP 0x00558136
+fn_00558136_tree::iterator fn_00558136_tree::erase( iterator first, iterator last )
+{
+	if( m_size == 0 || (node*)first.ptr != m_head->left || (node*)last.ptr != m_head )
+	{
+		while( first != last )
+			fn_0055820c( first++ );
+		return first;
+	}
+	else
+	{
+		((fn_005584ee_Tree*)this)->fn_005584ee( (fn_005584ee_Node*)m_head->parent );
+		m_head->parent = m_nil;
+		m_size = 0;
+		m_head->left = m_head;
+		m_head->right = m_head;
+		return iterator( m_head->left );
+	}
+}
+
 // HYPOTHESIS: an iterator of a red-black tree (node: left +0, parent +4, right +8,
 // colour +0x450, is-nil +0x451); the owning class is unknown.
 // HYPOTHESIS: the same iterator and node as fn_00558569_Iterator, fn_00558569_Node in

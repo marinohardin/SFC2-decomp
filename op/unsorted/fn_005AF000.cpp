@@ -82,10 +82,14 @@ void fn_005af1ce_use( std::vector<fn_005bb6fc_element> * elements )
 
 // HYPOTHESIS: the library's vector::push_back for two element types that are not identified
 // (their insert( iterator, size_type, const T& ) is 0x005af5ae and 0x005af7d1).
+// HYPOTHESIS: 0x20 bytes, as the stride of the insert at 0x005af5ae shows.
 struct fn_005af201_element
 {
-	int field_00;
+	int field_00[8];
 };
+
+// Defined at its address below; the push_back calls it.
+template<> void std::vector<fn_005af201_element>::insert( iterator _P, size_type _M, const fn_005af201_element& _X );
 
 struct fn_005af306_element
 {
@@ -186,6 +190,96 @@ template<> fn_005af139_object* std::vector<fn_005af139_object>::erase( fn_005af1
 	return (_F);
 }
 
+// HYPOTHESIS: the element type whose copy constructor is 0x005aeb4d; not identified.
+struct fn_005aeb4d_element
+{
+	fn_005aeb4d_element( const fn_005aeb4d_element& other );
+};
+
+namespace std
+{
+template<> void _Construct( fn_005aeb4d_element* _P, const fn_005aeb4d_element& _V );
+}
+
+// MATCH-ONLY: the library's inline helpers of the insert below. The original's insert constructs,
+// assigns and destroys these elements through the bodies of other element types (0x005afa4e,
+// 0x005afa7b, 0x005bb6fc), which the casts name.
+inline void fn_005af5ae_construct( fn_005af201_element* _P, const fn_005af201_element& _V )
+{
+	std::_Construct( (fn_005aeb4d_element*)_P, *(const fn_005aeb4d_element*)&_V );
+}
+
+inline void fn_005af5ae_assign( fn_005af201_element* _P, const fn_005af201_element& _V )
+{
+	*(fn_005bb6fc_element*)_P = *(const fn_005bb6fc_element*)&_V;
+}
+
+inline void fn_005af5ae_destroy( fn_005af201_element* _F, fn_005af201_element* _L )
+{
+	for (; _F != _L; ++_F)
+		((fn_005bb6fc_element*)_F)->~fn_005bb6fc_element();
+}
+
+inline fn_005af201_element* fn_005af5ae_ucopy( const fn_005af201_element* _F, const fn_005af201_element* _L, fn_005af201_element* _P )
+{
+	for (; _F != _L; ++_P, ++_F)
+		fn_005af5ae_construct(_P, *_F);
+	return (_P);
+}
+
+inline void fn_005af5ae_ufill( fn_005af201_element* _F, unsigned int _N, const fn_005af201_element& _X )
+{
+	for (; 0 < _N; --_N, ++_F)
+		fn_005af5ae_construct(_F, _X);
+}
+
+inline void fn_005af5ae_fill( fn_005af201_element* _F, fn_005af201_element* _L, const fn_005af201_element& _X )
+{
+	for (; _F != _L; ++_F)
+		fn_005af5ae_assign(_F, _X);
+}
+
+inline void fn_005af5ae_copy_backward( fn_005af201_element* _F, fn_005af201_element* _L, fn_005af201_element* _X )
+{
+	while (_F != _L)
+		fn_005af5ae_assign(--_X, *--_L);
+}
+
+// The library's vector::insert( iterator, size_type, const T& ) for the element of the push_back
+// at 0x005af201.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005af5ae
+template<> void std::vector<fn_005af201_element>::insert( iterator _P, size_type _M, const fn_005af201_element& _X )
+{
+	if (_End - _Last < _M)
+	{
+		size_type _N = size() + (_M < size() ? size() : _M);
+		iterator _S = allocator.allocate(_N, (void *)0);
+		iterator _Q = fn_005af5ae_ucopy(_First, _P, _S);
+		fn_005af5ae_ufill(_Q, _M, _X);
+		fn_005af5ae_ucopy(_P, _Last, _Q + _M);
+		fn_005af5ae_destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if (_Last - _P < _M)
+	{
+		fn_005af5ae_ucopy(_P, _Last, _P + _M);
+		fn_005af5ae_ufill(_Last, _M - (_Last - _P), _X);
+		fn_005af5ae_fill(_P, _Last, _X);
+		_Last += _M;
+	}
+	else if (0 < _M)
+	{
+		fn_005af5ae_ucopy(_Last - _M, _Last, _Last);
+		fn_005af5ae_copy_backward(_P, _Last - _M, _Last);
+		fn_005af5ae_fill(_P, _P + _M, _X);
+		_Last += _M;
+	}
+}
+
 // The library's copy_backward (<xutility>) for the class of 0x005af139.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 namespace std
@@ -213,12 +307,6 @@ template<> void _Construct( fn_005af139_object* _P, const fn_005af139_object& _V
 {
 	new ((void*)_P) fn_005af139_object(_V);
 }
-};
-
-// HYPOTHESIS: the element type whose copy constructor is 0x005aeb4d; not identified.
-struct fn_005aeb4d_element
-{
-	fn_005aeb4d_element( const fn_005aeb4d_element& other );
 };
 
 // The game's out-of-line copy of the library's inline _Construct (<xmemory>).
