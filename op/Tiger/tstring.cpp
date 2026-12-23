@@ -24,19 +24,24 @@ tString::tString()
 	fInstanceControl.fDataCount = 0;
 }
 
+// MATCH-ONLY: the length loop is its own inline level behind the NULL test below; written in
+// one body, VC6 saves ebx around the call and tests the first character in memory.
+// HYPOTHESIS: the original's name for this helper is unknown.
+inline int32 fn_CharListLength(const char *s)
+{
+	int32 length = 0;
+	char c;
+	while ((c = s[length]) != '\0')
+		length++;
+	return length;
+}
+
 // MATCH-ONLY: the original inlines this single-argument form (built with /Ob2).
 inline iTruth tString::mIncorporateCharList(const char *s)
 {
 	int32 length = 0;
 	if (s != NULL)
-	{
-		char c = *s;
-		while (c != '\0')
-		{
-			length++;
-			c = s[length];
-		}
-	}
+		length = fn_CharListLength(s);
 	return mIncorporateCharList(s, length);
 }
 
