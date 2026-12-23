@@ -89272,6 +89272,69 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x006af580": {
+   "name": "FUN_006af580",
+   "symbol": "?Flat_Tex_ZTest@@YAXHPAG0JJJJ@Z",
+   "unit": "unsorted/fn_006AF000.cpp",
+   "size": 416,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006af720": {
+   "name": "FUN_006af720",
+   "symbol": "?Flat_Tex@@YAXHPAGJJJ@Z",
+   "unit": "unsorted/fn_006AF000.cpp",
+   "size": 336,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006af870": {
+   "name": "FUN_006af870",
+   "symbol": "?Gouraud_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z",
+   "unit": "unsorted/fn_006AF000.cpp",
+   "size": 528,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006afa80": {
+   "name": "FUN_006afa80",
+   "symbol": "?Gouraud_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z",
+   "unit": "unsorted/fn_006AF000.cpp",
+   "size": 512,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006afc80": {
+   "name": "FUN_006afc80",
+   "symbol": "?Gouraud_Tex_ColorKey@@YAXHPAGJJJ@Z",
+   "unit": "unsorted/fn_006AF000.cpp",
+   "size": 416,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006afe20": {
+   "name": "FUN_006afe20",
+   "symbol": "?Flat_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z",
+   "unit": "unsorted/fn_006AF000.cpp",
+   "size": 464,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006afff0": {
+   "name": "FUN_006afff0",
+   "symbol": "?Flat_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z",
+   "unit": "unsorted/fn_006AF000.cpp",
+   "size": 464,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x006b01c0": {
    "name": "FUN_006b01c0",
    "symbol": "?Flat_Tex_ColorKey@@YAXHPAGJJJ@Z",
@@ -89623,11 +89686,29 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x006b58c0": {
+   "name": "twDLLMgrBase::vfunction1",
+   "symbol": "?mInit@twDLLMgrBase@@UAEEPBD00@Z",
+   "unit": "unsorted/twDLLMgrBase.cpp",
+   "size": 992,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x006b5ca0": {
    "name": "twDLLMgrBase::vfunction2",
    "symbol": "?mDone@twDLLMgrBase@@UAEXXZ",
    "unit": "unsorted/twDLLMgrBase.cpp",
    "size": 144,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006b5d30": {
+   "name": "twDLLMgrBase::vfunction3",
+   "symbol": "?mEnumerate@twDLLMgrBase@@UAEEPBDP6AEPAVtDLLInfo@1@PAX@Z20H@Z",
+   "unit": "unsorted/twDLLMgrBase.cpp",
+   "size": 432,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-23"

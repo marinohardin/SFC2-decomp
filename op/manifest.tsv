@@ -9922,6 +9922,13 @@ address	size	symbol	source	modes	decorated
 0x006af060	471	Gouraud_Tex_ZTest(int,unsigned short *,unsigned short *,long,long,long,long)	unsorted/fn_006AF000.cpp	vc6 guest	?Gouraud_Tex_ZTest@@YAXHPAG0JJJJ@Z
 0x006af240	392	Gouraud_Tex(int,unsigned short *,long,long,long)	unsorted/fn_006AF000.cpp	vc6 guest	?Gouraud_Tex@@YAXHPAGJJJ@Z
 0x006af3d0	428	Flat_Tex_ZTest_ZWrite(int,unsigned short *,unsigned short *,long,long,long,long)	unsorted/fn_006AF000.cpp	vc6 guest	?Flat_Tex_ZTest_ZWrite@@YAXHPAG0JJJJ@Z
+0x006af580	415	Flat_Tex_ZTest(int,unsigned short *,unsigned short *,long,long,long,long)	unsorted/fn_006AF000.cpp	vc6 guest	?Flat_Tex_ZTest@@YAXHPAG0JJJJ@Z
+0x006af720	330	Flat_Tex(int,unsigned short *,long,long,long)	unsorted/fn_006AF000.cpp	vc6 guest	?Flat_Tex@@YAXHPAGJJJ@Z
+0x006af870	517	Gouraud_Tex_ColorKey_ZTest_ZWrite(int,unsigned short *,unsigned short *,long,long,long,long)	unsorted/fn_006AF000.cpp	vc6 guest	?Gouraud_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z
+0x006afa80	503	Gouraud_Tex_ColorKey_ZTest(int,unsigned short *,unsigned short *,long,long,long,long)	unsorted/fn_006AF000.cpp	vc6 guest	?Gouraud_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z
+0x006afc80	408	Gouraud_Tex_ColorKey(int,unsigned short *,long,long,long)	unsorted/fn_006AF000.cpp	vc6 guest	?Gouraud_Tex_ColorKey@@YAXHPAGJJJ@Z
+0x006afe20	463	Flat_Tex_ColorKey_ZTest_ZWrite(int,unsigned short *,unsigned short *,long,long,long,long)	unsorted/fn_006AF000.cpp	vc6 guest	?Flat_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z
+0x006afff0	455	Flat_Tex_ColorKey_ZTest(int,unsigned short *,unsigned short *,long,long,long,long)	unsorted/fn_006AF000.cpp	vc6 guest	?Flat_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z
 0x006b01c0	352	Flat_Tex_ColorKey(int,unsigned short *,long,long,long)	unsorted/fn_006B0000.cpp	vc6 guest	?Flat_Tex_ColorKey@@YAXHPAGJJJ@Z
 0x006b0320	587	Gouraud(int,unsigned short *,long,long,long)	unsorted/fn_006B0000.cpp	vc6 guest	?Gouraud@@YAXHPAGJJJ@Z
 0x006b0570	127	Flat(int,unsigned short *,unsigned long)	unsorted/fn_006B0000.cpp	vc6 guest	?Flat@@YAXHPAGK@Z
@@ -9961,7 +9968,9 @@ address	size	symbol	source	modes	decorated
 0x006b4fe0	91	dmpCreateDDSurfMgr()	unsorted/fn_006B4000.cpp	vc6 guest	?dmpCreateDDSurfMgr@@YAPAVtGLSurfMgr@@XZ
 0x006b5060	41	GetWindowWidth(void *)	unsorted/fn_006B5000.cpp	vc6 guest	?GetWindowWidth@@YAHPAX@Z
 0x006b5090	41	GetWindowHeight(void *)	unsorted/fn_006B5000.cpp	vc6 guest	?GetWindowHeight@@YAHPAX@Z
+0x006b58c0	959	twDLLMgrBase::mInit(const char *,const char *,const char *)	unsorted/twDLLMgrBase.cpp	vc6 guest	?mInit@twDLLMgrBase@@UAEEPBD00@Z
 0x006b5ca0	136	twDLLMgrBase::mDone()	unsorted/twDLLMgrBase.cpp	vc6 guest	?mDone@twDLLMgrBase@@UAEXXZ
+0x006b5d30	427	twDLLMgrBase::mEnumerate(const char *,unsigned char (*callback)( tDLLInfo *, void * ),void *,const char *,int)	unsorted/twDLLMgrBase.cpp	vc6 guest	?mEnumerate@twDLLMgrBase@@UAEEPBDP6AEPAVtDLLInfo@1@PAX@Z20H@Z
 0x006b5ee0	189	twDLLMgrBase::mCreateInterface(const char *,int)	unsorted/twDLLMgrBase.cpp	vc6 guest	?mCreateInterface@twDLLMgrBase@@UAEPAXPBDH@Z
 0x006b5fa0	53	twDLLMgrBase::mFreeInterface(tDLLInfo *)	unsorted/twDLLMgrBase.cpp	vc6 guest	?mFreeInterface@twDLLMgrBase@@UAEXPAVtDLLInfo@1@@Z
 0x006b5fe0	6	tView3D_GetVersion()	unsorted/fn_006B5FE0.cpp	vc6 guest	?tView3D_GetVersion@@YAHXZ
