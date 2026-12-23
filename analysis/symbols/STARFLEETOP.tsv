@@ -2033,7 +2033,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00436c99	function	fn_00436c99	tFlagBridgeSystem				vtable
 0x00436cfc	function	tEmergencyBridgeSystem::tEmergencyBridgeSystem	tEmergencyBridgeSystem	??0tEmergencyBridgeSystem@@QAE@HHPAHH@Z	callers		rtti
 0x00436d9b	function	fn_00436d9b	tEmergencyBridgeSystem				vtable
-0x00436dfe	function	tAuxilliaryControlSystem::tAuxilliaryControlSystem	tAuxilliaryControlSystem	??0tAuxilliaryControlSystem@@QAE@HHPAHH@Z	callers		rtti
+0x00436dfe	function	tAuxilliaryControlSystem::tAuxilliaryControlSystem	tAuxilliaryControlSystem	??0tAuxilliaryControlSystem@@QAE@HHPAHH@Z	claim		rtti
 0x00436eaf	function	fn_00436eaf	tAuxilliaryControlSystem				vtable
 0x00436f12	function	fn_00436f12	tBridgeGroupSystem	?vfunction17@tBridgeGroupSystem@@UAEHXZ	claim		none
 0x00436f3e	function	tBridgeGroupSystem::tBridgeGroupSystem	tBridgeGroupSystem	??0tBridgeGroupSystem@@QAE@HHPAHH@Z	claim		claim
@@ -2162,7 +2162,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043b7d1	function	fn_0043b7d1		?fn_0043b7d1@tEngineeringOfficerSystem@@QAEXXZ	callers		none
 0x0043b7e8	function	fn_0043b7e8					none
 0x0043b7fe	function	tNetMsg_kEnableShipModeChange::~tNetMsg_kEnableShipModeChange	tNetMsg_kEnableShipModeChange				rtti
-0x0043b86a	function	fn_0043b86a					none
+0x0043b86a	function	fn_0043b86a		?fn_0043b86a@tEngineeringOfficerSystem@@QAEXPAVtIndividualShipSystem@@@Z	add		none
 0x0043b8c3	function	fn_0043b8c3					none
 0x0043b959	function	tHelmOfficerSystem::tHelmOfficerSystem	tHelmOfficerSystem	??0tHelmOfficerSystem@@QAE@PAVfn_owner_type@@PAVtIndividualShipSystem@@PBUtShipSystemEntry@@H@Z	claim		claim
 0x0043bad6	function	fn_0043bad6	tHelmOfficerSystem	?vfunction100@tHelmOfficerSystem@@UAEXJ@Z	claim		none
@@ -2651,7 +2651,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00448f70	function	fn_00448f70	tShipSystemsExt	?vfunction56@tShipSystemsExt@@UAEPAVtBaseWeapon@@HHHHHH@Z	claim		none
 0x00449080	function	fn_00449080	tShipSystemsExt				vtable
 0x0044957a	function	tBarracksSystem::tBarracksSystem	tBarracksSystem				rtti
-0x004495fb	function	tSecuritySystem::tSecuritySystem	tSecuritySystem				rtti
+0x004495fb	function	tSecuritySystem::tSecuritySystem	tSecuritySystem	??0tSecuritySystem@@QAE@PAVfn_owner_type@@HPBHH@Z	claim		rtti
 0x0044967c	function	tLabSystem::tLabSystem	tLabSystem	??0tLabSystem@@QAE@HHPAHH@Z	claim		claim
 0x00449714	function	tProbeSystem::tProbeSystem	tProbeSystem	??0tProbeSystem@@QAE@HHPAUfn_004364b6_param3@@H@Z	claim		claim
 0x004497fa	function	tProbeSystem::scalar_deleting_destructor	tProbeSystem	??_GtProbeSystem@@UAEPAXI@Z	claim		rtti
@@ -2820,11 +2820,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00450021	function	fn_00450021					none
 0x0045013d	function	fn_0045013d					none
 0x0045022a	function	fn_0045022a		?fn_0045022a@tShuttleBaySystem@@QAE_NXZ	add		none
-0x00450346	function	fn_00450346					none
-0x004503ae	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
-0x0045052a	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
-0x0045063f	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
-0x004507b2	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004507b2@tShuttleBaySystem@@QAEXXZ	callers		rtti
+0x00450346	function	fn_00450346		?fn_00450346@tShuttleBaySystem@@QAE_NXZ	add		none
+0x004503ae	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004503ae@tShuttleBaySystem@@QAE_NXZ	claim		rtti
+0x0045052a	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_0045052a@tShuttleBaySystem@@QAE_NXZ	claim		rtti
+0x0045063f	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_0045063f@tShuttleBaySystem@@QAE_NXZ	claim		rtti
+0x004507b2	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004507b2@tShuttleBaySystem@@QAE_NXZ	claim		rtti
 0x0045092a	function	fn_0045092a	tShuttleBaySystem	?vfunction137@tShuttleBaySystem@@UAEXH@Z	claim		none
 0x0045094c	function	fn_0045094c	tShuttleBaySystem	?vfunction138@tShuttleBaySystem@@UAEHG@Z	claim		none
 0x0045097a	function	fn_0045097a	tShuttleBaySystem	?vfunction139@tShuttleBaySystem@@UAEHG@Z	claim		none
@@ -5509,18 +5509,18 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c3e51	function	fn_004c3e51	tVertGauge				vtable
 0x004c3e68	function	tVertGauge::scalar_deleting_destructor	tVertGauge	??_GtVertGauge@@UAEPAXI@Z	claim		rtti
 0x004c3e84	thunk	fn_004c3e84		??1tVertGauge@@UAE@XZ	callers		none
-0x004c3e89	function	tGauge::tGauge	tGauge	??0tGauge@@QAE@XZ	add		rtti
+0x004c3e89	function	tGauge::tGauge	tGauge	??0tGauge@@QAE@XZ	claim		rtti
 0x004c3f1c	function	tGenericRect::scalar_deleting_destructor	tGenericRect				rtti
 0x004c3f38	function	tGenericRect::~tGenericRect	tGenericRect				rtti
 0x004c3f72	function	tGauge::scalar_deleting_destructor	tGauge	??_GtGauge@@UAEPAXI@Z	claim		rtti
 0x004c3f8e	function	tGauge::~tGauge	tGauge	??1tGauge@@UAE@XZ	claim		claim
-0x004c3ffe	function	fn_004c3ffe	tGauge				vtable
+0x004c3ffe	function	fn_004c3ffe	tGauge	?vfunction1@tGauge@@UAEXJ@Z	claim		vtable
 0x004c4088	function	fn_004c4088	tGauge				vtable
 0x004c40f4	function	fn_004c40f4		?fn_004c40f4@tGauge@@QAEXM@Z	callers		none
 0x004c4162	function	fn_004c4162		?fn_004c4162@tGauge@@QAEXM@Z	callers		none
 0x004c41d0	function	fn_004c41d0	tGauge				vtable
-0x004c423c	function	fn_004c423c	tGauge				vtable
-0x004c4347	function	fn_004c4347	tGauge				vtable
+0x004c423c	function	fn_004c423c	tGauge	?vfunction8@tGauge@@UAEXPBUtRect@@@Z	claim		vtable
+0x004c4347	function	fn_004c4347	tGauge	?vfunction37@tGauge@@UAEXPAVtAsset@@@Z	claim		vtable
 0x004c444a	function	fn_004c444a		?fn_004c444a@@YAPAVtSpeedGauge@@XZ	claim		none
 0x004c447f	function	tSpeedGauge::tSpeedGauge	tSpeedGauge	??0tSpeedGauge@@QAE@XZ	claim		claim
 0x004c4513	function	tFlasher::~tFlasher	tFlasher				rtti
@@ -6319,7 +6319,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d4de4	function	fn_004d4de4	tVarImageBtn	?fn_004d4de4@tVarImageBtn@@QAEXH@Z	add		vtable
 0x004d4ea2	function	fn_004d4ea2	tSystemButton				vtable
 0x004d4f20	function	fn_004d4f20					none
-0x004d4f43	function	fn_004d4f43	tSystemButton				vtable
+0x004d4f43	function	fn_004d4f43	tSystemButton	?vfunction1@tSystemButton@@UAEXJ@Z	claim		vtable
 0x004d4fcb	function	fn_004d4fcb					none
 0x004d5000	function	tVariableBtn::tVariableBtn	tVariableBtn	??0tVariableBtn@@QAE@XZ	add		rtti
 0x004d503e	function	tSystemButton::tSystemButton	tSystemButton	??0tSystemButton@@QAE@XZ	add		rtti
@@ -6329,7 +6329,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d519f	function	fn_004d519f	tVariableBtn				vtable
 0x004d5254	function	fn_004d5254	tVariableBtn	?vfunction51@tVariableBtn@@UAEXPAVtIndividualShipSystem@@@Z	claim		none
 0x004d5282	function	fn_004d5282	tVariableBtn	?vfunction43@tVariableBtn@@UAEXUtPoint@@@Z	claim		none
-0x004d52b3	function	fn_004d52b3	tVariableBtn				vtable
+0x004d52b3	function	fn_004d52b3	tVariableBtn	?vfunction53@tVariableBtn@@UAEXXZ	claim		vtable
 0x004d53b7	function	fn_004d53b7	tVariableBtn	?vfunction54@tVariableBtn@@UAEXH@Z	claim		none
 0x004d540d	function	fn_004d540d	tVariableBtn	?vfunction55@tVariableBtn@@UAEXH@Z	claim		none
 0x004d542f	function	tWeaponButtonBase::tWeaponButtonBase	tWeaponButtonBase	??0tWeaponButtonBase@@QAE@XZ	add		rtti
@@ -6482,7 +6482,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d8fa4	function	fn_004d8fa4	tAntiDroneRack	?vfunction136@tAntiDroneRack@@UAEHD@Z	claim		none
 0x004d90b9	function	fn_004d90b9	tAntiDroneRack	?vfunction79@tAntiDroneRack@@UAEMXZ	claim		none
 0x004d91b5	function	fn_004d91b5	tAntiDroneRack				vtable
-0x004d962f	function	tNetMsg_kCreateSeekerAtPoint::~tNetMsg_kCreateSeekerAtPoint	tNetMsg_kCreateSeekerAtPoint				rtti
+0x004d962f	function	tNetMsg_kCreateSeekerAtPoint::~tNetMsg_kCreateSeekerAtPoint	tNetMsg_kCreateSeekerAtPoint	?fn_004d962f@tAntiDroneRack@@QAEXHPAVtPhysicalEntity@@H@Z	claim		rtti
 0x004d976a	function	fn_004d976a	tAntiDroneRack	?vfunction134@tAntiDroneRack@@UAE_NXZ	claim		none
 0x004d97c2	function	fn_004d97c2	tAntiDroneRack	?vfunction100@tAntiDroneRack@@UAEXXZ	claim		none
 0x004d97e4	function	fn_004d97e4	tTractorSystem	?vfunction74@tTractorSystem@@UAEMMM@Z	claim		none
@@ -6519,8 +6519,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004da20b	function	fn_004da20b	tDisruptorTube	?vfunction65@tDisruptorTube@@UAEXD@Z	claim		none
 0x004da27f	function	fn_004da27f	tDisruptorTube	?vfunction142@tDisruptorTube@@UAEMDE@Z	claim		none
 0x004da2d8	function	fn_004da2d8	tDisruptorTube	?vfunction143@tDisruptorTube@@UAEMDE@Z	claim		none
-0x004da331	function	fn_004da331					none
-0x004da4b6	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004da4b6@tDisruptorTube@@QAEXM@Z	callers		rtti
+0x004da331	function	fn_004da331		?fn_004da331@tDisruptorTube@@QAEHXZ	add		none
+0x004da4b6	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004da4b6@tDisruptorTube@@QAEXM@Z	claim		rtti
 0x004da651	function	fn_004da651					none
 0x004da7c5	function	fn_004da7c5					none
 0x004da7cf	function	fn_004da7cf					none
@@ -6564,7 +6564,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004db264	function	fn_004db264	tDroneRack	?vfunction148@tDroneRack@@UAEXXZ	claim		none
 0x004db2dc	function	fn_004db2dc	tDroneRack	?vfunction149@tDroneRack@@UAEHXZ	claim		none
 0x004db2eb	function	fn_004db2eb	tDroneRack	?vfunction136@tDroneRack@@UAEHD@Z	claim		none
-0x004db420	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004db420@tDroneRack@@QAEXM@Z	callers		rtti
+0x004db420	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004db420@tDroneRack@@QAEXM@Z	claim		rtti
 0x004db5fd	function	fn_004db5fd	tDroneRack				vtable
 0x004db65f	function	fn_004db65f	tDroneRack	?vfunction100@tDroneRack@@UAEXXZ	claim		none
 0x004db680	function	fn_004db680	tDroneRack	?vfunction102@tDroneRack@@UAEXXZ	claim		none
@@ -6649,7 +6649,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dcaca	function	fn_004dcaca	tESG2	?vfunction148@tESG2@@UAEXXZ	claim		none
 0x004dcb48	function	fn_004dcb48	tESG2	?vfunction136@tESG2@@UAEHD@Z	claim		none
 0x004dccce	function	fn_004dccce	tESG2	?vfunction149@tESG2@@UAEHHD@Z	claim		none
-0x004dcdde	function	tNetMsg_kCreateESG::~tNetMsg_kCreateESG	tNetMsg_kCreateESG	?fn_004dcdde@tESG2@@QAEXHH@Z	callers		rtti
+0x004dcdde	function	tNetMsg_kCreateESG::~tNetMsg_kCreateESG	tNetMsg_kCreateESG	?fn_004dcdde@tESG2@@QAEHHH@Z	claim		rtti
 0x004dcf2c	function	fn_004dcf2c	tESG2	?vfunction39@tESG2@@UAEXM@Z	claim		none
 0x004dd1e5	function	fn_004dd1e5	tESG2	?vfunction134@tESG2@@UAE_NXZ	claim		none
 0x004dd25c	function	fn_004dd25c	tDroneRack	?vfunction65@tDroneRack@@UAEXD@Z	claim		none
@@ -6755,8 +6755,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e0442	function	fn_004e0442	tHeavyPhotonTube	?vfunction65@tHeavyPhotonTube@@UAEXD@Z	claim		none
 0x004e04e2	function	fn_004e04e2	tHeavyPhotonTube	?vfunction142@tHeavyPhotonTube@@UAEMDE@Z	claim		none
 0x004e0534	function	fn_004e0534	tHeavyPhotonTube	?vfunction143@tHeavyPhotonTube@@UAEMDE@Z	claim		none
-0x004e0586	function	fn_004e0586					none
-0x004e06cc	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e06cc@tHeavyPhotonTube@@QAEXM@Z	callers		rtti
+0x004e0586	function	fn_004e0586		?fn_004e0586@tHeavyPhotonTube@@QAEHXZ	add		none
+0x004e06cc	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e06cc@tHeavyPhotonTube@@QAEXM@Z	claim		rtti
 0x004e0819	function	fn_004e0819					none
 0x004e08ce	function	fn_004e08ce					none
 0x004e08d8	function	fn_004e08d8					none
@@ -6775,9 +6775,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e0cef	function	fn_004e0cef	tHellbore	?vfunction148@tHellbore@@UAEXXZ	claim		none
 0x004e0d14	function	fn_004e0d14	tHellbore	?vfunction136@tHellbore@@UAEHD@Z	claim		none
 0x004e0e24	function	fn_004e0e24	tHellbore	?vfunction65@tHellbore@@UAEXD@Z	claim		none
-0x004e0ea5	function	fn_004e0ea5					none
+0x004e0ea5	function	fn_004e0ea5		?fn_004e0ea5@tHellbore@@QAEHXZ	add		none
 0x004e102c	function	fn_004e102c	tHellbore	?vfunction133@tHellbore@@UAEHXZ	claim		none
-0x004e1098	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e1098@tHellbore@@QAEXM@Z	callers		rtti
+0x004e1098	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e1098@tHellbore@@QAEXM@Z	claim		rtti
 0x004e11e4	function	fn_004e11e4					none
 0x004e12a0	function	fn_004e12a0					none
 0x004e12f6	function	fn_004e12f6					none
@@ -6980,8 +6980,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e6aff	function	fn_004e6aff	tPhotonTube	?vfunction65@tPhotonTube@@UAEXD@Z	claim		none
 0x004e6b9f	function	fn_004e6b9f	tPhotonTube	?vfunction142@tPhotonTube@@UAEMDE@Z	claim		none
 0x004e6bed	function	fn_004e6bed	tPhotonTube	?vfunction143@tPhotonTube@@UAEMDE@Z	claim		none
-0x004e6c3f	function	fn_004e6c3f					none
-0x004e6dc6	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e6dc6@tPhotonTube@@QAEXM@Z	callers		rtti
+0x004e6c3f	function	fn_004e6c3f		?fn_004e6c3f@tPhotonTube@@QAEHXZ	add		none
+0x004e6dc6	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e6dc6@tPhotonTube@@QAEXM@Z	claim		rtti
 0x004e6f66	function	fn_004e6f66					none
 0x004e7027	function	fn_004e7027	tPhotonTube	?vfunction134@tPhotonTube@@UAE_NXZ	claim		none
 0x004e7062	function	fn_004e7062					none
@@ -7019,9 +7019,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e861e	function	fn_004e861e	tPlasmaLauncher				vtable
 0x004e88c6	function	fn_004e88c6	tPlasmaLauncher	?vfunction149@tPlasmaLauncher@@UAEHDH@Z	claim		none
 0x004e8a69	function	fn_004e8a69	tPlasmaLauncher	?vfunction65@tPlasmaLauncher@@UAEXD@Z	claim		none
-0x004e8c69	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e8c69@tPlasmaLauncher@@QAEXMH@Z	callers		rtti
-0x004e8e88	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
-0x004e8fe4	function	fn_004e8fe4					none
+0x004e8c69	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e8c69@tPlasmaLauncher@@QAEXMH@Z	claim		rtti
+0x004e8e88	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e8e88@tPlasmaLauncher@@QAEXM@Z	claim		rtti
+0x004e8fe4	function	fn_004e8fe4		?fn_004e8fe4@tPlasmaLauncher@@QAEXH@Z	add		none
 0x004e917f	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
 0x004e924d	function	fn_004e924d					none
 0x004e9257	function	fn_004e9257					none
@@ -7355,7 +7355,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f6ef6	function	tFx_Hellbore::scalar_deleting_destructor	tFx_Hellbore				rtti
 0x004f6f12	function	tFx_Hellbore::~tFx_Hellbore	tFx_Hellbore				rtti
 0x004f6f1d	function	fn_004f6f1d	tFx_Hellbore				vtable
-0x004f6fe9	function	fn_004f6fe9					none
+0x004f6fe9	function	fn_004f6fe9		?fn_004f6fe9@@YAXABVtMatrix@@PAVtView3D@@UtPoint3@@2@Z	add		none
 0x004f7799	function	fn_004f7799		?fn_004f7799@@YAPAVtFx_Hellbore@@XZ	claim		none
 0x004f77f6	function	fn_004f77f6		?fn_004f77f6@@YAXXZ	claim		none
 0x004f77fe	function	tFx_HellboreBlast::tFx_HellboreBlast	tFx_HellboreBlast				rtti
@@ -7364,9 +7364,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f78ca	function	tFx_HellboreBlast::scalar_deleting_destructor	tFx_HellboreBlast				rtti
 0x004f78e6	function	tFx_HellboreBlast::~tFx_HellboreBlast	tFx_HellboreBlast				rtti
 0x004f7925	function	fn_004f7925	tFx_HellboreBlast				vtable
-0x004f798e	function	fn_004f798e					none
-0x004f7b83	function	fn_004f7b83					none
-0x004f7d32	function	fn_004f7d32	tFx_HellboreBlast				vtable
+0x004f798e	function	fn_004f798e		?fn_004f798e@tFx_HellboreBlast@@QAEXPAVtView3D@@MM@Z	claim		none
+0x004f7b83	function	fn_004f7b83		?fn_004f7b83@tFx_HellboreBlast@@QAEXPAVtView3D@@MUtPoint3@@M@Z	claim		none
+0x004f7d32	function	fn_004f7d32	tFx_HellboreBlast	?vfunction2@tFx_HellboreBlast@@UAEXPAX@Z	claim		vtable
 0x004f7fee	function	fn_004f7fee		?fn_004f7fee@@YAXPAM@Z	claim		none
 0x004f8057	function	fn_004f8057					none
 0x004f819c	function	fn_004f819c		?fn_004f819c@@YAXXZ	claim		none
@@ -7998,8 +7998,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00512bb1	function	tAIPhaserOfficer::tAIPhaserOfficer	tAIPhaserOfficer				rtti
 0x00512bfe	function	fn_00512bfe	tAIPhaserOfficer				vtable
 0x00512c58	function	fn_00512c58	tAIPhaserOfficer	?vfunction13@tAIPhaserOfficer@@UAEXPAHH@Z	claim		none
-0x00512c83	function	fn_00512c83	tAIPhaserOfficer				vtable
-0x00512d7e	function	fn_00512d7e		?fn_00512d7e@tAIPhaserOfficer@@QAEMXZ	add		none
+0x00512c83	function	fn_00512c83	tAIPhaserOfficer	?vfunction3_for_tPriorityPowerRequest@tAIPhaserOfficer@@UAEMPAHHM@Z	claim		vtable
+0x00512d7e	function	fn_00512d7e		?fn_00512d7e@tAIPhaserOfficer@@QAEMXZ	claim		none
 0x00512e34	function	fn_00512e34	tAIPhaserOfficer				vtable
 0x00512e96	function	tAIPhotonOfficer::tAIPhotonOfficer	tAIPhotonOfficer				rtti
 0x00512fdd	function	fn_00512fdd	tAIPhotonOfficer				vtable
@@ -8151,17 +8151,17 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051a91b	function	fn_0051a91b	tAISeekingWeaponDefenseOfficer	?fn_005240fa@tAISeekingWeaponDefenseOfficer@@UAE_NM@Z	claim		none
 0x0051a92b	function	fn_0051a92b	tEntity_Tractor	?vfunction14@tEntity_Tractor@@UAEMXZ	claim		none
 0x0051a96a	function	fn_0051a96a		??0fn_0051a96a_Holder@@QAE@JMM@Z	claim		none
-0x0051aa59	function	tAIShieldReinforcementOfficer::tAIShieldReinforcementOfficer	tAIShieldReinforcementOfficer				rtti
+0x0051aa59	function	tAIShieldReinforcementOfficer::tAIShieldReinforcementOfficer	tAIShieldReinforcementOfficer	??0tAIShieldReinforcementOfficer@@QAE@H@Z	claim		rtti
 0x0051aaea	function	tAIShieldReinforcementOfficer::scalar_deleting_destructor	tAIShieldReinforcementOfficer	??_GtAIShieldReinforcementOfficer@@UAEPAXI@Z	claim		rtti
 0x0051ab06	function	fn_0051ab06	tAIShieldReinforcementOfficer	?vfunction3@tAIShieldReinforcementOfficer@@UAE_NXZ	claim		none
 0x0051ab2f	function	tAIShieldReinforcementOfficer::~tAIShieldReinforcementOfficer	tAIShieldReinforcementOfficer	??1tAIShieldReinforcementOfficer@@UAE@XZ	claim		claim
 0x0051ab80	function	fn_0051ab80	tAIShieldReinforcementOfficer				vtable
-0x0051abd6	function	fn_0051abd6					none
+0x0051abd6	function	fn_0051abd6		?fn_0051abd6@tAIShieldReinforcementOfficer@@QAEXPAH@Z	claim		none
 0x0051ac5b	function	fn_0051ac5b		?fn_0051ac5b@@YGJJ@Z	claim		none
 0x0051ac91	function	tAIShieldReinforcementOfficer::vfunction3_for_tExtraEnergyRequest	tAIShieldReinforcementOfficer	?vfunction3_for_tExtraEnergyRequest@tAIShieldReinforcementOfficer@@UAEMXZ	claim		claim
 0x0051aca5	function	tAIShieldReinforcementOfficer::vfunction4_for_tExtraEnergyRequest	tAIShieldReinforcementOfficer	?vfunction4_for_tExtraEnergyRequest@tAIShieldReinforcementOfficer@@UAEMXZ	claim		claim
 0x0051acce	function	fn_0051acce	tAIShieldReinforcementOfficer	?fn_005240fa@tAIShieldReinforcementOfficer@@UAE_NM@Z	claim		none
-0x0051ace0	function	fn_0051ace0	tAIShieldReinforcementOfficer				vtable
+0x0051ace0	function	fn_0051ace0	tAIShieldReinforcementOfficer	?vfunction2@tAIShieldReinforcementOfficer@@UAEXXZ	claim		vtable
 0x0051adea	function	tAIShieldReinforcementOfficer::vfunction6_for_tExtraEnergyRequest	tAIShieldReinforcementOfficer	?vfunction6_for_tExtraEnergyRequest@tAIShieldReinforcementOfficer@@UAEMXZ	claim		claim
 0x0051ae36	function	tAIShuttleOfficer::tAIShuttleOfficer	tAIShuttleOfficer				rtti
 0x0051ae87	function	fn_0051ae87	tAIShuttleOfficer				vtable
@@ -14545,7 +14545,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005eabf1	function	fn_005eabf1					none
 0x005eac1a	function	tMovementArrow::scalar_deleting_destructor	tMovementArrow	??_GtMovementArrow@@UAEPAXI@Z	claim		rtti
 0x005eac36	function	tMovementArrow::tMovementArrow	tMovementArrow	??0tMovementArrow@@QAE@ABVfn_005eb3c5_class@@@Z	callers		rtti
-0x005eacad	function	fn_005eacad					none
+0x005eacad	function	fn_005eacad		?fn_005eacad@tMovementArrow@@QAEXXZ	claim		none
 0x005ead53	function	tMovementArrow::~tMovementArrow	tMovementArrow	??1tMovementArrow@@UAE@XZ	claim		claim
 0x005eadc8	thunk	fn_005eadc8		?fn_005eadc8@tMovementArrow@@QAEXXZ	callers		none
 0x005eadcd	function	fn_005eadcd		?fn_005eadcd@tMovementArrow@@QAEXXZ	callers		none
@@ -14560,7 +14560,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005eae7e	function	fn_005eae7e					none
 0x005eaefb	function	fn_005eaefb					none
 0x005eaf58	function	fn_005eaf58		?fn_005eaf58@fn_005eaf58_owner@@QAEPAVtGauge@@XZ	claim		none
-0x005eaf85	function	fn_005eaf85					none
+0x005eaf85	function	fn_005eaf85		?fn_005eaf85@tMovementArrow@@QAEXXZ	add		none
 0x005eb34a	function	fn_005eb34a					none
 0x005eb37e	function	fn_005eb37e					none
 0x005eb3c5	function	fn_005eb3c5					none
@@ -14639,7 +14639,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ed106	function	fn_005ed106	tMetaClientMissionPanel				vtable
 0x005ed188	function	fn_005ed188	tMetaClientMissionPanel				vtable
 0x005ed1b7	function	fn_005ed1b7					none
-0x005ed21c	function	fn_005ed21c	tMetaClientMissionPanel				vtable
+0x005ed21c	function	fn_005ed21c	tMetaClientMissionPanel	?fn_slot18@tMetaClientMissionPanel@@UAEXXZ	claim		vtable
 0x005ed351	function	fn_005ed351	tMetaClientMissionPanel				vtable
 0x005ed3af	function	fn_005ed3af					none
 0x005ed469	function	fn_005ed469					none
@@ -14653,7 +14653,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005ed50e	function	fn_005ed50e					none
 0x005ed6d1	function	fn_005ed6d1					none
 0x005ed715	function	fn_005ed715					none
-0x005ed7ac	function	fn_005ed7ac					none
+0x005ed7ac	function	fn_005ed7ac		?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ	add		none
 0x005ed7da	function	tMetaClientMissionPanelCreator::tMetaClientMissionPanelCreator	tMetaClientMissionPanelCreator	??0tMetaClientMissionPanelCreator@@QAE@XZ	claim		claim
 0x005ed847	function	tMetaClientMissionPanelCreator::scalar_deleting_destructor	tMetaClientMissionPanelCreator	??_GtMetaClientMissionPanelCreator@@UAEPAXI@Z	claim		rtti
 0x005ed863	function	tMetaClientMissionPanelCreator::~tMetaClientMissionPanelCreator	tMetaClientMissionPanelCreator	??1tMetaClientMissionPanelCreator@@UAE@XZ	claim		claim
@@ -21714,7 +21714,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00739945	function	fn_00739945					none
 0x0073996d	function	fn_0073996d					none
 0x007399e7	function	fn_007399e7					none
-0x00739a60	function	fn_00739a60					none
+0x00739a60	function	fn_00739a60		_atan2	add		none
 0x00739a6a	function	fn_00739a6a					none
 0x00739a74	function	fn_00739a74		_fread	callers		none
 0x00739aa3	function	fn_00739aa3					none

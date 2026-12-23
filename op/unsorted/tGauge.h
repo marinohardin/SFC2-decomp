@@ -13,7 +13,10 @@
 class tGauge : public tGenericRect, public tVisNotifiee
 {
 public:
+	tGauge();	// 0x004c3e89
 	virtual ~tGauge();
+	virtual void vfunction1( long param_1 );	// 0x004c3ffe (tNotifiee's)
+	virtual void vfunction8( const tRect *area );	// 0x004c423c
 	// HYPOTHESIS: 0x004c2bdc sets a fleet entry's gauges with 1.0 and then 0.0 through these.
 	void fn_004c40f4(float f);
 	void fn_004c4162(float f);
@@ -36,7 +39,7 @@ public:
 	virtual tRect vfunction34( tRect r );
 	virtual void vfunction35( c_tObjBase_Field10 *target );
 	virtual bool vfunction36( int x, int y );
-	virtual void vfunction37();
+	virtual void vfunction37( tAsset *asset );	// 0x004c4347
 	virtual void vfunction38();
 	virtual void vfunction39();
 	virtual void vfunction40();
@@ -49,6 +52,9 @@ public:
 	float field_98;
 	float field_9c;
 	unsigned char field_a0;
+	// HYPOTHESIS: set when the bar grows to the right, clear when it grows upwards (0x004c423c);
+	// +0xa4 is the bar's full length in pixels.
+	unsigned char field_a1;
 	int field_a4;
 	int field_a8;
 };

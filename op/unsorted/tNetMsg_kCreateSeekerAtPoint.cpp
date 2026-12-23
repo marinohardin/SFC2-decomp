@@ -49,6 +49,21 @@ void tEntity_Seeker::fn_0041eeaf()
 	}
 }
 
+// HYPOTHESIS: a helper the original inlined (it has no address of its own): the value is
+// computed before the message's other fields are filled and stored after them, which a
+// switch written in the function itself does not give.
+inline int fn_0041ef62_value(unsigned char kind)
+{
+	switch (kind) {
+	case 1:
+		return g_00856010 / 6;
+	case 0:
+		return g_0085600c / 6;
+	default:
+		return g_0085600c / 6;
+	}
+}
+
 // HYPOTHESIS: reports event 8 for this seeker, then sends the create message six times
 // 150 apart, with a sixth of one of two globals in +0x10 chosen by the seeker's kind.
 // FUNCTION: STARFLEETOP 0x0041ef62
@@ -57,23 +72,12 @@ void tEntity_Seeker::fn_0041ef62()
 	tNetMsg_kCreateSeekerAtPoint msg;
 	g_0084b47c->vfunction7(8, fID);
 	fn_0041ee42(&msg.fField0c, &msg.fField0d, &msg.fField14);
-	int value;
-	switch (msg.fField0c) {
-	case 1:
-		value = g_00856010;
-		break;
-	case 0:
-		value = g_0085600c;
-		break;
-	default:
-		value = g_0085600c;
-		break;
-	}
+	int value = fn_0041ef62_value(msg.fField0c);
 	msg.fField0c = '0';
 	msg.fField0d = 2;
-	msg.fField10 = value / 6;
 	msg.fField04 = fTargetID;
 	msg.fPoint = fCurrPos;
+	msg.fField10 = value;
 	for (int i = 0; i < 900; i += 150) {
 		msg.fField08 = g_008e1060.mGetNextPlayerID();
 		gNetControl.mQueueMsg(&msg, 0xc, field_0x1c4, i);

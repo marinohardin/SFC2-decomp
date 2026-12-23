@@ -19,6 +19,10 @@ public:
     void fn_0043b7d1();
     // Takes one off the count of repairs; false when there is none left.
     bool fn_004182a8();
+    // HYPOTHESIS: the symbol table gives 0x0043b86a no class. It lies between this class's
+    // functions and tHelmOfficerSystem's, and tVariableBtn::vfunction53 (0x004d52b3) calls it on
+    // the officer slot 76 of the ship's systems returns, with the button's system.
+    void fn_0043b86a(tIndividualShipSystem *system);
 
     // HYPOTHESIS: the number of repairs left; negative until slot 38 first sets it from the
     // damage control rating. field_b4 shows it.

@@ -6,6 +6,7 @@
 
 #include "unsorted/tValueBtn.h"
 #include "unsorted/tMetaMapHex.h"
+#include "unsorted/tWinClock.h"
 #include "unsorted/fn_005717f7_vector.h"
 #include "Common/Database/DatabaseID.h"
 #include "Common/Database/DatabaseObjectUpdate.h"
@@ -13,6 +14,7 @@
 
 class tCompassRose;
 class fn_005eb3c5_class;
+class fn_004d3ef7_object;
 struct c_tListBox_Base_Event;
 
 // The class named by the RTTI string .?AVtMetaMapSprite@@: the first 0x4c bytes the two record
@@ -138,6 +140,8 @@ public:
 	c_tScrollBar_FieldA8 *fn_005eaddc();
 	const tPoint &fn_005eae6e();
 	bool fn_005eae11();
+	void fn_005eacad();
+	void fn_005eaf85();
 	// 0x005e4089 makes one from the hex pair it fills.
 	tMovementArrow( const fn_005eb3c5_class &pair );
 
@@ -147,10 +151,21 @@ public:
 	unsigned char field_14[ 0x18 - 0x14 ];
 	tHexPoint field_18;
 	tHexPoint field_2c;
-	unsigned char field_40[ 0x54 - 0x40 ];
-	// HYPOTHESIS: the class is not known; the destructor deletes it through vtable slot 0.
-	tObject *field_54;
-	unsigned char field_58[ 0x6c - 0x58 ];
+	unsigned char field_40[ 0x44 - 0x40 ];
+	// HYPOTHESIS: a span in milliseconds; 0x005eacad adds it to the clock's time to get field_48.
+	int field_44;
+	int field_48;
+	int field_4c;
+	unsigned char field_50;
+	bool field_51;
+	unsigned char field_52[ 0x54 - 0x52 ];
+	// 0x005eacad makes a tWinClock here; the destructor deletes it through vtable slot 0.
+	tClock *field_54;
+	// The control 0x005eacad gets from fn_004d3278.
+	fn_004d3ef7_object *field_58;
+	unsigned char field_5c[ 0x60 - 0x5c ];
+	int field_60;
+	unsigned char field_64[ 0x6c - 0x64 ];
 };
 
 typedef char tMovementArrow_size_is_0x6c[ sizeof( tMovementArrow ) == 0x6c ? 1 : -1 ];

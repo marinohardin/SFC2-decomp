@@ -1,6 +1,113 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tGauge.cpp
 // Functions: 0x004c3ffe to 0x004c4347, 7 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tButtonAsset.h"
+#include "unsorted/tGauge.h"
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tSurface.h"
+
+extern float g_007a166c;
+
+// FUNCTION: STARFLEETOP 0x004c3e89
+tGauge::tGauge()
+{
+	field_94 = 0.0f;
+	field_98 = 0.0f;
+	field_9c = 0.0f;
+	field_a4 = 0;
+	field_a0 = 0;
+	field_a8 = 0x80037000;
+}
+
+// FUNCTION: STARFLEETOP 0x004c3ffe
+void tGauge::vfunction1( long param_1 )
+{
+	static tObject_0040ce21 marker( "measuring..." );
+	switch ( param_1 )
+	{
+	case 1:
+		vfunction15( false );
+		vfunction42();
+		break;
+	case 2:
+		vfunction41( 0.0f );
+		fn_004c40f4( 0.0f );
+		vfunction15( true );
+		break;
+	case 3:
+		vfunction42();
+		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004c423c
+void tGauge::vfunction8( const tRect *area )
+{
+	tSurface *surface = field_14;
+	if ( surface && area )
+	{
+		tRect r( field_34 );
+		float range = field_9c - field_98;
+		float fraction;
+		if ( range < g_007a166c )
+			fraction = 0.0f;
+		else
+			fraction = ( field_94 - field_98 ) / range;
+
+		if ( field_a1 )
+			r.right = (short)( r.left + field_a4 * fraction );
+		else
+			r.top = (short)( r.bottom - field_a4 * fraction );
+
+		r.mClip( area );
+
+		// HYPOTHESIS: +0x4c is the image the surface draws, as in tTransporterGauge's +0x188.
+		if ( field_4C )
+			surface->fn_00675280( (c_tScrollBar_FieldA8 *)field_4C, field_3C.x, field_3C.y, &r, 0, 1 );
+		else
+			surface->fn_00675470( (unsigned short)( ( field_a8 & 0x80000000 ) ? field_a8 : ( field_a8 & 0xff ) ),
+				&r, 0, 1, 0 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004c4347
+void tGauge::vfunction37( tAsset *asset )
+{
+	tString *name;
+	tPushBtnAsset *btn = dynamic_cast< tPushBtnAsset * >( asset );
+	if ( btn )
+	{
+		// HYPOTHESIS: the first of the button's images.
+		fn_006849d0( (int)(*(std::vector<void*> *)&btn->field_118.field_08)[ 0 ] );
+		field_48 = btn->field_04;
+		// HYPOTHESIS: the asset's second text, the name of the notifier to join.
+		name = (tString *)&btn->field_B0[ 0xec - 0xb0 ];
+	}
+	else
+	{
+		field_48 = asset->field_04;
+		tGenericRectAsset *rect = dynamic_cast< tGenericRectAsset * >( asset );
+		if ( !rect )
+			return;
+		field_34.mSet( 0, 0, rect->field_5C, rect->field_5E );
+		name = &rect->field_60;
+	}
+	if ( name->mStrLen() )
+	{
+		m08 = *name;
+		fn_Rejoin();
+	}
+
+	if ( field_34.mWidth() > field_34.mHeight() )
+	{
+		field_a1 = 1;
+		field_a4 = field_34.mWidth();
+	}
+	else
+	{
+		field_a1 = 0;
+		field_a4 = field_34.mHeight();
+	}
+}

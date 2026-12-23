@@ -187,6 +187,10 @@ public:
 	// slot 80. HYPOTHESIS: the argument's type.
 	void fn_0043c722();
 	void fn_0043c56c(int param_1);
+
+	char field_0x0[0xf8];
+	// HYPOTHESIS: a flag; 0x004507b2 calls 0x0043c56c with 1 only while it is set.
+	bool field_0xf8;
 };
 
 // HYPOTHESIS: an object returned by slot 89 of the object at 0xad4 of a ship; 0x00515db1
@@ -452,7 +456,7 @@ public:
 	virtual void vfunction104();
 	virtual void vfunction105();
 	virtual void vfunction106();
-	virtual void vfunction107();
+	virtual void vfunction107(float param_1);
 	virtual void vfunction108();
 	virtual void vfunction109();
 	virtual void vfunction110();

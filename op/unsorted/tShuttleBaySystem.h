@@ -153,6 +153,14 @@ public:
     void fn_0044f98f(int param_1);
     // HYPOTHESIS: a test 0x0044f93c makes before it goes through the four entries at +0x108.
     bool fn_0045022a();
+    // HYPOTHESIS: a second test 0x004503ae makes before it launches.
+    bool fn_00450346();
+    // HYPOTHESIS: sends the create message for a seeker of kind 0x32 and takes one off field_f4.
+    bool fn_004503ae();
+    // HYPOTHESIS: as fn_004503ae, with other message fields; takes one off field_104.
+    bool fn_0045052a();
+    // HYPOTHESIS: as fn_004503ae, for a seeker of kind 0x31; takes one off field_e8.
+    bool fn_0045063f();
     // HYPOTHESIS: takes an index into field_3a8 and a state; 0x0044ea7e passes 4.
     void fn_0044fb1f(int param_1, int param_2);
     // HYPOTHESIS: advances two timers of each entry of field_8c by param_1; once both are full,
@@ -171,7 +179,9 @@ public:
     void fn_0044fb0a(int param_1);
     void fn_0044fd2b(int param_1, int param_2);
     void fn_0044ff32();
-    void fn_004507b2();
+    // HYPOTHESIS: as fn_004503ae, for a seeker of kind 0x33; takes one off field_c4's value, or
+    // sets field_4d4 to try again while the ship is too fast.
+    bool fn_004507b2();
 
     int field_7c;
     // HYPOTHESIS: a list of owned objects; the destructor (0x0044e844) destroys it with the

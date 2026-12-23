@@ -31,11 +31,20 @@ public:
 	// HYPOTHESIS: joins the notifier registered under the name; tVarButtonGroup (0x004becea)
 	// calls it with m08 after leaving the old one.
 	void fn_00684920( const tString &name );
+	// HYPOTHESIS: an inline member that leaves the old notifier and joins the one m08 names;
+	// expanded in tGauge's slot 36 (0x004c4347), so it has no address and its name is not known.
+	void fn_Rejoin();
 
 	// HYPOTHESIS: a name; tFleetEntry::fn_004c3703 (0x004c3703) compares a tValueBtn's with the
 	// name it looks for.
 	tString m08;
 };
+
+inline void tVisNotifiee::fn_Rejoin()
+{
+	fn_004a0384();
+	fn_00684920( m08 );
+}
 
 typedef char tVisNotifiee_size_is_0x30[ sizeof( tVisNotifiee ) == 0x30 ? 1 : -1 ];
 

@@ -7,6 +7,8 @@
 
 #include "unsorted/tBaseWeapon.h"
 
+class tPhysicalEntity;
+
 // Evidence: partial class declaration from the creators and recovered virtual methods.
 class tAntiDroneRack : public tBaseWeapon
 {
@@ -26,6 +28,8 @@ public:
 	virtual int vfunction136(char param_1);
 	virtual float vfunction142(char param_1, unsigned char param_2);	// 0x004dc7da
 	virtual void vfunction148();
+	// HYPOTHESIS: a member by neighbourhood; the original name is not known.
+	void fn_004d962f(int param_1, tPhysicalEntity *param_2, int param_3);
 
 	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 	long field_470;

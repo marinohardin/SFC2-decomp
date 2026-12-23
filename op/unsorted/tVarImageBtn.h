@@ -41,6 +41,8 @@ class tSystemButton : public tVarImageBtn
 {
 public:
 	tSystemButton();	// 0x004d503e
+	// 0x004d4f43: tNotifiee's slot 0, on the part at +0x110.
+	virtual void vfunction1( long param_1 );
 	// HYPOTHESIS: slots 48 to 50 are declared to hold the positions up to slot 51. Only slot 48's
 	// argument is read from a call (0x004d540d passes 1); slot 49's signature is not known.
 	virtual void vfunction49( bool a );
