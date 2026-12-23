@@ -19,14 +19,7 @@ bool fn_005109d2_Value::fn_005109d2(const fn_005109d2_Value* other) const
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tApplication.h"
 
-// fn_005d6a72_list is in unsorted/fn_005d6a72_list.h; empty lines keep the line numbers.
-#include "unsorted/fn_005d6a72_list.h"
-
-
-
-
-
-
+#include "unsorted/fn_00510a85_object.h"
 
 // HYPOTHESIS: a class derived from that list that owns a vector of pointers at +0xc.
 class fn_00510a50_object : public fn_005d6a72_list {
@@ -40,25 +33,6 @@ fn_00510a50_object::~fn_00510a50_object()
 {
 }
 
-// HYPOTHESIS: class of 0x00510a85; only the members this function touches are known.
-class fn_00510a85_object {
-public:
-    char fn_00510e00();
-    char fn_00510e08(int param_1);
-    char fn_00510e29(int param_1);
-    char fn_00510e4a(int param_1);
-    bool fn_00510e75(int param_1);
-    void fn_00510c00(int param);
-    void fn_00510a85(int param);
-    bool fn_00510e82();
-    bool fn_00510ebb();
-    bool fn_00510ee6();
-    int pad00[1];
-    fn_005d6a72_list* m04;
-    int pad08[6];
-    int m20;
-};
-
 // FUNCTION: STARFLEETOP 0x00510a85
 void fn_00510a85_object::fn_00510a85(int param)
 {
@@ -66,45 +40,15 @@ void fn_00510a85_object::fn_00510a85(int param)
         fn_00510c00(param);
 }
 
-// HYPOTHESIS: class of 0x00510af7; only the members this function touches are known.
-class fn_00510af7_object {
-public:
-    void fn_00510d8f();
-    void fn_00510af7();
-    int pad00[8];
-    int m20;
-};
-
 // FUNCTION: STARFLEETOP 0x00510af7
-void fn_00510af7_object::fn_00510af7()
+void fn_00510a85_object::fn_00510af7()
 {
     fn_00510d8f();
     m20 = g_p008cc580->vfunction5("Sound", "voice", 0);
 }
 
-// HYPOTHESIS: a sub-object at +0xc of the 0x00510b1b class, one dword wide.
-class fn_00511007_object {
-public:
-    void fn_00511007(int param);
-    int m00;
-    int m04;
-};
-
-// HYPOTHESIS: class of 0x00510b1b; only the members this function touches are known.
-class fn_00510b1b_object {
-public:
-    void fn_004adc89(); // HYPOTHESIS: the call passes this in ecx; which class owns 0x004adc89 is unknown
-    void fn_00510b46();
-    void fn_00510b1b();
-    int pad00[3];
-    fn_00511007_object m0c;
-    int m14;
-    int pad18[2];
-    int m20;
-};
-
 // FUNCTION: STARFLEETOP 0x00510b1b
-void fn_00510b1b_object::fn_00510b1b()
+void fn_00510a85_object::fn_00510b1b()
 {
     g_p008cc580->vfunction6("Sound", "voice", m20);
     fn_004adc89();
@@ -112,7 +56,7 @@ void fn_00510b1b_object::fn_00510b1b()
 }
 
 // FUNCTION: STARFLEETOP 0x00510b46
-void fn_00510b1b_object::fn_00510b46()
+void fn_00510a85_object::fn_00510b46()
 {
     m0c.fn_00511007(m14);
 }
@@ -120,7 +64,7 @@ void fn_00510b1b_object::fn_00510b46()
 // FUNCTION: STARFLEETOP 0x00510e00
 char fn_00510a85_object::fn_00510e00()
 {
-    return (unsigned int)pad08[0] >= 4;
+    return (unsigned int)m08 >= 4;
 }
 
 // FUNCTION: STARFLEETOP 0x00510e08

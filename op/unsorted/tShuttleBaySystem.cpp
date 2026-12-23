@@ -3,7 +3,7 @@
 #include "unsorted/tShuttleBaySystem.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/fn_004e2b02_ship_type.h"
-#include "unsorted/fn_0096d5d8_Object.h"
+#include "unsorted/fn_00510a85_object.h"
 
 // FUNCTION: STARFLEETOP 0x0044e554
 tValue<long>* tShuttleBaySystem::vfunction102()
