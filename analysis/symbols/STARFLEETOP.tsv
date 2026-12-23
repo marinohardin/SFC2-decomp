@@ -3246,7 +3246,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045e9a4	function	fn_0045e9a4	tState_Namespace_CampaignSelector::tState_CampaignSelector				vtable
 0x0045f1e4	function	fn_0045f1e4	tState_Namespace_CampaignSelector::tState_CampaignSelector				vtable
 0x0045f25e	function	fn_0045f25e	tState_Namespace_CampaignSelector::tState_CampaignSelector	?vfunction13@tState_CampaignSelector@tState_Namespace_CampaignSelector@@UAEPADXZ	claim		none
-0x0045f264	function	tValueI<tString>::tValueI<tString>_Constructor_or_Destructor	tValueI<tString>				rtti
+0x0045f264	function	tValueI<tString>::tValueI<tString>_Constructor_or_Destructor	tValueI<tString>	?fn_0045f264@@YAXXZ	claim		rtti
 0x0045f368	function	fn_0045f368					none
 0x0045f3d2	function	fn_0045f3d2					none
 0x0045f400	function	fn_0045f400					none
