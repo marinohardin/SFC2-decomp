@@ -1916,7 +1916,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00435be6	function	tStrManagerPart::scalar_deleting_destructor	tStrManagerPart				rtti
 0x00435c0f	function	fn_00435c0f					none
 0x00435c4c	function	tQueue<twQueueName>::~tQueue<twQueueName>	tQueue<twQueueName>				rtti
-0x00435c66	function	tFileSystemCookieManager<twVolume,twDir,twPath>::tFileSystemCookieManager<twVolume,twDir,twPath>	tFileSystemCookieManager<twVolume,twDir,twPath>				rtti
+0x00435c66	function	tFileSystemCookieManager<twVolume,twDir,twPath>::tFileSystemCookieManager<twVolume,twDir,twPath>	tFileSystemCookieManager<twVolume,twDir,twPath>	??0?$tFileSystemCookieManager@VtwVolume@@VtwDir@@VtwPath@@@@QAE@XZ	claim		rtti
 0x00435cf2	function	tFileSystemCookieManager<twVolume,twDir,twPath>::~tFileSystemCookieManager<twVolume,twDir,twPath>	tFileSystemCookieManager<twVolume,twDir,twPath>	??1?$tFileSystemCookieManager@VtwVolume@@VtwDir@@VtwPath@@@@QAE@XZ	add		rtti
 0x00435d9f	function	tQueue<twQueueName>::scalar_deleting_destructor	tQueue<twQueueName>				rtti
 0x00435dcb	function	tFileSystemCookieManager<twVolume,twDir,twPath>::scalar_deleting_destructor	tFileSystemCookieManager<twVolume,twDir,twPath>				rtti
