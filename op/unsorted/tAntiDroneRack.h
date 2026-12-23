@@ -38,7 +38,12 @@ public:
 	float field_48c;
 	long field_490;
 	unsigned char field_494;
-	char pad495[0x4a8 - 0x495];
+	// The constructor 0x004d8c78 clears the bytes at 0x495 and 0x4a0 and the double at 0x498.
+	unsigned char field_495;
+	char pad496[0x498 - 0x496];
+	double field_498;
+	unsigned char field_4a0;
+	char pad4a1[0x4a8 - 0x4a1];
 };
 
 typedef char tAntiDroneRack_size_is_0x4a8[ sizeof( tAntiDroneRack ) == 0x4a8 ? 1 : -1 ];

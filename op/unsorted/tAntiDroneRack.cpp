@@ -23,6 +23,33 @@ void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
 // into ecx before this call, so it is probably a member of that object.
 void fn_0050bfaa(void);
 
+// FUNCTION: STARFLEETOP 0x004d8c78
+tAntiDroneRack::tAntiDroneRack(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("Star Wars defense system online!  Wait, that's the wrong space-opera!");
+	fWeaponType = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	field_470 = field_104 + 1;
+	field_478 = field_490 = 6;
+	if (param_2->field_00 == 58)
+		field_478 = field_490 = 12;
+	else if (param_2->field_00 == 59)
+		field_478 = field_490 = 30;
+	field_47c = field_490 * field_470 * 2;
+	field_18 = fn_00453c60("ADD", 31000, 0);
+	field_4a0 = 0;
+	field_495 = 0;
+	field_488 = field_48c = 0.03125f;
+	field_484 = 1.0f;
+	field_494 = 2;
+	field_480 = 1.0f;
+	field_498 = 0.0;
+	vfunction148();
+}
+
 // FUNCTION: STARFLEETOP 0x004d8dab
 unsigned tAntiDroneRack::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
 {
