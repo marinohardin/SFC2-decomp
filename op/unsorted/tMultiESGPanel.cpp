@@ -3,11 +3,16 @@
 
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tMultiplePanel.h"
+#include "unsorted/tESG2.h"
+#include "unsorted/tObject_0040ce21.h"
+
+long fn_004d3551( long arg1, long arg2 );
 
 // vtable 0x007a039c: slots 4 0x00493d19, 6, 7 0x00493c58 and 8 0x00493ccf overridden.
 class tMultiESGPanel : public tMultiplePanel
 {
 public:
+	virtual void vfunction5( int *p );					// slot 4, 0x00493d19
 	virtual void vfunction7();							// slot 6
 };
 
@@ -16,4 +21,31 @@ void tMultiESGPanel::vfunction7()
 {
 	fn_004d3340( "esggauge1" );
 	fn_004d3340( "esggauge2" );
+}
+
+// FUNCTION: STARFLEETOP 0x00493d19
+void tMultiESGPanel::vfunction5( int *p )
+{
+	if( *p != 0x1009f )
+		return;
+	int mode = fn_004d3551( (long)"A6_ESG", (long)"ESGRadius" ) - 1;
+	tESG2 *esg = 0;
+	if( mode == 4 )
+	{
+		static tObject_0040ce21 marker( "Blast" );
+		while( (esg = (tESG2 *)vfunction9( (int)esg )) != 0 )
+			esg->vfunction63();
+	}
+	else
+	{
+		while( (esg = (tESG2 *)vfunction9( (int)esg )) != 0 )
+		{
+			vfunction2( 2 );
+			// HYPOTHESIS: the slot answers a byte; the shared headers type it int.
+			if( (char)esg->vfunction64() != true )
+				esg->vfunction62();
+			esg->vfunction153( mode );
+		}
+	}
+	static tObject_0040ce21 marker( "A6 Multi ESG Radius Radio" );
 }
