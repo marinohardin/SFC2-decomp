@@ -225,3 +225,42 @@ void Flat_Tex_ZTest( int count, unsigned short *pixels, unsigned short *depths, 
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006af720
+void Flat_Tex( int count, unsigned short *pixels, long u, long v, long shade )
+{
+	if (g_00c7c56c)
+	{
+		unsigned short *dst = pixels;
+		while (count-- > 0)
+		{
+			unsigned long pixel = *dst;
+			unsigned long index = g_00c7c50c[((u >> 19) & g_00c7c568) | ((v >> g_00c7c4fc) & g_00c7c420)];
+			unsigned long texel = g_00c7c4a4[(index + shade) & 0x1fff];
+			unsigned long sum = texel + pixel;
+			unsigned long overflow = (sum ^ texel ^ pixel) & g_00c7c54c;
+			if (overflow)
+			{
+				sum -= overflow;
+				overflow -= overflow >> 5;
+				sum |= overflow;
+			}
+			*dst = (unsigned short)sum;
+			dst++;
+			u += g_00c7c410;
+			v += g_00c7c414;
+		}
+	}
+	else
+	{
+		unsigned short *dst = pixels;
+		while (count-- > 0)
+		{
+			unsigned long index = g_00c7c50c[((u >> 19) & g_00c7c568) | ((v >> g_00c7c4fc) & g_00c7c420)];
+			*dst = g_00c7c4a4[(index + shade) & 0x1fff];
+			dst++;
+			u += g_00c7c410;
+			v += g_00c7c414;
+		}
+	}
+}
