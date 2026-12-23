@@ -13,11 +13,157 @@
 #include "Common/Database/Database.h"
 #include "unsorted/tCampaignInfo.h"
 #include "unsorted/tMetaMapHex.h"
+#include "Common/Database/Query.h"
+#include "unsorted/tNewsStory.h"
+#include "unsorted/tPreparedMissions.h"
+#include "unsorted/tPoliticalTensionMatrix.h"
+#include "unsorted/fn_00571a58_owner.h"
 // Inline in the SDK; Optex.h declares it only.
 inline tOptex::tGuard::~tGuard()
 {
 	if (fNeedToLeave) {
 		fOptex->Leave();
+	}
+}
+
+// HYPOTHESIS: the vector of pointers and the type index, as unsorted/fn_0056F000.cpp declares
+// them for the same member template.
+struct fn_00571a7a_allocator {};
+struct fn_00571a7a_vector {
+	fn_00571a7a_vector(const fn_00571a7a_allocator &al = fn_00571a7a_allocator()) : m_allocator(al), m_first(0), m_last(0), m_end(0) {}
+	~fn_00571a7a_vector();
+	void fn_00571a69(void *const &value);
+	void **begin() { return m_first; }
+	void **end() { return m_last; }
+	unsigned int size() const { return m_first == 0 ? 0 : m_last - m_first; }
+	fn_00571a7a_allocator m_allocator;
+	void **m_first;
+	void **m_last;
+	void **m_end;
+};
+
+struct fn_005719df_map {
+	fn_00571a7a_vector &fn_005719df(const long &key);
+};
+
+// HYPOTHESIS: the LockingQueryDB member template of 0x0056fcd7, instantiated for three more
+// types; this class stands in for tDatabase (fAccess at +0x4, fTypeIndex at +0x18). The result
+// containers are reached through the forwarding push_back members of fn_00571a58_owner.
+class fn_0057013d_owner {
+public:
+	virtual void vfunction0();
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual void vfunction9();
+	virtual void MultiLock(fn_00571a7a_vector *objects, bool mustLockAll);
+	void fn_0057013d(const nDatabase::tQuery<tNewsStory> &query, fn_00571a58_owner *result, bool mustLockAll);
+	void fn_00570372(const nDatabase::tQuery<tPreparedMissions> &query, fn_00571a58_owner *result, bool mustLockAll);
+	void fn_00570618(const nDatabase::tQuery<tPoliticalTensionMatrix> &query, fn_00571a58_owner *result, bool mustLockAll);
+	tOptex fAccess;
+	fn_005719df_map fTypeIndex;
+};
+
+// MATCH-ONLY (all three): the assertion names the original's Database.h (the body is that
+// header's member template); the named #line gives __FILE__ that header, restored after it.
+// FUNCTION: STARFLEETOP 0x0057013d
+void fn_0057013d_owner::fn_0057013d(const nDatabase::tQuery<tNewsStory> &query, fn_00571a58_owner *result, bool mustLockAll)
+{
+	tOptex::tGuard guard(&fAccess);
+	long allocID = tDynamicAllocator::Instance()->mGetAllocatorID(typeid(tNewsStory));
+#line 210 "../Common/Database/Database.h"
+	validate(allocID != kInvalidAllocatorID);
+#line 82 "fn_00570000.cpp"
+	fn_00571a7a_vector &objects = fTypeIndex.fn_005719df(allocID);
+	bool lockFailed = false;
+	fn_00571a7a_vector holdResult;
+	for (void **i = objects.begin(); i != objects.end() && !lockFailed; i++) {
+		tNewsStory *pObject = static_cast<tNewsStory *>((nDatabase::tDatabaseObject *)*i);
+		if (query(pObject)) {
+			pObject->AddReference();
+			holdResult.fn_00571a69((void *)pObject);
+		}
+	}
+	guard.Leave();
+	if (holdResult.size() > 0) {
+		MultiLock(&holdResult, mustLockAll);
+		for (void **lockedObject = holdResult.begin(); lockedObject != holdResult.end(); lockedObject++) {
+			if (*lockedObject) {
+				tNewsStory *pObject = static_cast<tNewsStory *>((nDatabase::tDatabaseObject *)*lockedObject);
+				if (!pObject->IsDead())
+					result->fn_00571acd((int)pObject);
+				pObject->RemoveReference();
+			}
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00570372
+void fn_0057013d_owner::fn_00570372(const nDatabase::tQuery<tPreparedMissions> &query, fn_00571a58_owner *result, bool mustLockAll)
+{
+	tOptex::tGuard guard(&fAccess);
+	long allocID = tDynamicAllocator::Instance()->mGetAllocatorID(typeid(tPreparedMissions));
+#line 210 "../Common/Database/Database.h"
+	validate(allocID != kInvalidAllocatorID);
+#line 114 "fn_00570000.cpp"
+	fn_00571a7a_vector &objects = fTypeIndex.fn_005719df(allocID);
+	bool lockFailed = false;
+	fn_00571a7a_vector holdResult;
+	for (void **i = objects.begin(); i != objects.end() && !lockFailed; i++) {
+		tPreparedMissions *pObject = static_cast<tPreparedMissions *>((nDatabase::tDatabaseObject *)*i);
+		if (query(pObject)) {
+			pObject->AddReference();
+			holdResult.fn_00571a69((void *)pObject);
+		}
+	}
+	guard.Leave();
+	if (holdResult.size() > 0) {
+		MultiLock(&holdResult, mustLockAll);
+		for (void **lockedObject = holdResult.begin(); lockedObject != holdResult.end(); lockedObject++) {
+			if (*lockedObject) {
+				tPreparedMissions *pObject = static_cast<tPreparedMissions *>((nDatabase::tDatabaseObject *)*lockedObject);
+				if (!pObject->IsDead())
+					result->fn_00571a9a((int)pObject);
+				pObject->RemoveReference();
+			}
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00570618
+void fn_0057013d_owner::fn_00570618(const nDatabase::tQuery<tPoliticalTensionMatrix> &query, fn_00571a58_owner *result, bool mustLockAll)
+{
+	tOptex::tGuard guard(&fAccess);
+	long allocID = tDynamicAllocator::Instance()->mGetAllocatorID(typeid(tPoliticalTensionMatrix));
+#line 210 "../Common/Database/Database.h"
+	validate(allocID != kInvalidAllocatorID);
+#line 146 "fn_00570000.cpp"
+	fn_00571a7a_vector &objects = fTypeIndex.fn_005719df(allocID);
+	bool lockFailed = false;
+	fn_00571a7a_vector holdResult;
+	for (void **i = objects.begin(); i != objects.end() && !lockFailed; i++) {
+		tPoliticalTensionMatrix *pObject = static_cast<tPoliticalTensionMatrix *>((nDatabase::tDatabaseObject *)*i);
+		if (query(pObject)) {
+			pObject->AddReference();
+			holdResult.fn_00571a69((void *)pObject);
+		}
+	}
+	guard.Leave();
+	if (holdResult.size() > 0) {
+		MultiLock(&holdResult, mustLockAll);
+		for (void **lockedObject = holdResult.begin(); lockedObject != holdResult.end(); lockedObject++) {
+			if (*lockedObject) {
+				tPoliticalTensionMatrix *pObject = static_cast<tPoliticalTensionMatrix *>((nDatabase::tDatabaseObject *)*lockedObject);
+				if (!pObject->IsDead())
+					result->fn_00571abc((int)pObject);
+				pObject->RemoveReference();
+			}
+		}
 	}
 }
 

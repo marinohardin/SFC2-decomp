@@ -9,6 +9,7 @@
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/tAddressMgr.h"
+#include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tNewsStory.h"
 
@@ -21,7 +22,7 @@
 nDataStore::tOutput& fn_0055ca3e( nDataStore::tOutput& output, const std::list< tNewsStory >& value );
 nDataStore::tInput& fn_0055ca94( nDataStore::tInput& input, std::list< tNewsStory >& value );
 
-namespace nStoredProcedureArguments { class tGetNewsRequest : public nDataStore::tStreamable
+namespace nStoredProcedureArguments { class tGetNewsRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
 		class tGetNewsResponse;
@@ -35,7 +36,8 @@ namespace nStoredProcedureArguments { class tGetNewsRequest : public nDataStore:
 		virtual	void StreamIn( nDataStore::tInput& input );
 
 	protected:
-		int8u field_0c[0x1c];
+		// HYPOTHESIS: the identifier the constructor is given.
+		nDatabase::tID field_18;
 	};
 
 	// Name from the exe's RTTI (.?AVtGetNewsResponse@tGetNewsRequest@nStoredProcedureArguments@@,
