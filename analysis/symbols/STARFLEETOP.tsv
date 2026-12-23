@@ -18647,7 +18647,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a2220	function	tGLRectI::mWidth	tGLRectI	?mWidth@tGLRectI@@QBEHXZ	claim		sdk
 0x006a2240	function	tGLRectI::mHeight	tGLRectI	?mHeight@tGLRectI@@QBEHXZ	claim		sdk
 0x006a2260	function	fn_006a2260		?RGB888_To_RGB555@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		none
-0x006a23a0	function	fn_006a23a0		?RGB888_To_RGB565@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	add		none
+0x006a23a0	function	fn_006a23a0		?RGB888_To_RGB565@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		none
 0x006a24e0	function	fn_006a24e0		?RGB888_To_ARGB1555@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	add		none
 0x006a2620	function	tGLSurface::mBltTrans	tGLSurface	?mBltTrans@tGLSurface@@UAEEABUtGLRectI@@PAV1@HHI@Z	add		sdk
 0x006a29ce	function	fn_006a29ce					none
