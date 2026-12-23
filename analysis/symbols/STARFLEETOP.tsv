@@ -235,7 +235,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00407c17	function	tCookie::operator==	tCookie	??8tCookie@@UBEEABV0@@Z	claim		claim
 0x00407c29	function	tCookie::operator<	tCookie	??MtCookie@@UBEEABV0@@Z	claim		claim
 0x00407c3a	function	tPath::tPath	tPath	??0tPath@@QAE@ABV0@@Z	claim		claim
-0x00407c5b	function	fn_SessionCookie::fn_SessionCookie	fn_SessionCookie	??0fn_SessionCookie@@QAE@ABV0@@Z	claim		claim
+0x00407c5b	function	tCookie::tCookie	tCookie	??0tCookie@@QAE@ABV0@@Z	claim		claim
 0x00407c81	function	tSession::mValid	tSession	?mValid@tSession@@UAEEXZ	claim		claim
 0x00407c8b	function	tPath::~tPath	tPath	??1tPath@@UAE@XZ	claim		claim
 0x00407c92	function	tShipSpecManager::tShipSpecManager	tShipSpecManager				rtti
@@ -16034,7 +16034,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0061b050	function	fn_0061b050					none
 0x0061b7f0	function	std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::insert	std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>				mangled
 0x0061ba50	function	tVolIterParent::tVolIterParent	tVolIterParent	??0tVolIterParent@@QAE@XZ	mangled		mangled
-0x0061ba80	function	tDirIterParent::tDirIterParent	tDirIterParent	??0tDirIterParent@@QAE@XZ	claim		mangled
+0x0061ba80	function	tDirIterParent::tDirIterParent	tDirIterParent	??0tDirIterParent@@QAE@XZ	claim		claim
 0x0061bab0	function	tPathIterParent::tPathIterParent	tPathIterParent	??0tPathIterParent@@QAE@XZ	mangled		mangled
 0x0061bae0	function	tFileSession::tFileSession	tFileSession	??0tFileSession@@QAE@XZ	claim		claim
 0x0061bc40	function	tFileSession::`scalar_deleting_destructor'	tFileSession	??_GtFileSession@@UAEPAXI@Z	claim		mangled
@@ -16122,7 +16122,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006204c0	function	tQueue<tPath>::scalar_deleting_destructor	tQueue<tPath>				sdk
 0x00620510	function	tQueue<tPath>::tQueueObj::scalar_deleting_destructor	tQueue<tPath>::tQueueObj				sdk
 0x00620550	function	tQueue<tVolIterator>::scalar_deleting_destructor	tQueue<tVolIterator>				sdk
-0x006205a0	function	tVolume::tVolume	tVolume	?mAdd@tVolIterParent@@QAEKVtVolume@@@Z	claim		sdk
+0x006205a0	function	tVolIterParent::mAdd	tVolIterParent	?mAdd@tVolIterParent@@QAEKVtVolume@@@Z	claim		claim
 0x006205e0	function	fn_006205e0		?add@?$tQueueList@VtVolume@@@@QAEXVtVolume@@@Z	add		none
 0x006206a0	function	tQueue<tVolIterator>::tQueueObj::scalar_deleting_destructor	tQueue<tVolIterator>::tQueueObj				sdk
 0x006206d0	function	tQueue<tDirIterator>::scalar_deleting_destructor	tQueue<tDirIterator>				sdk
@@ -16144,23 +16144,23 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00620cf0	function	tPathIterParent::mFirst	tPathIterParent	?mFirst@tPathIterParent@@QAE?AVtPath@@XZ	mangled		mangled
 0x00620d10	function	tQueueList<tPath>::first	tQueueList<tPath>	?first@?$tQueueList@VtPath@@@@QAE?AVtPath@@XZ	mangled		mangled
 0x00620d80	function	tPathIterParent::mNext	tPathIterParent	?mNext@tPathIterParent@@QAE?AVtPath@@V2@@Z	mangled		mangled
-0x00620dd0	function	tQueueList<tPath>::next	tQueueList<tPath>	?next@?$tQueueList@VtPath@@@@QAE?AVtPath@@AAV2@@Z	mangled		mangled
+0x00620dd0	function	tQueueList<tPath>::next	tQueueList<tPath>	?next@?$tQueueList@VtPath@@@@QAE?AVtPath@@AAV2@@Z	claim		mangled
 0x00620ee0	function	twVolume::~twVolume	twVolume	??1twVolume@@QAE@XZ	add		mangled
 0x00620f40	function	twDir::~twDir	twDir	??1twDir@@QAE@XZ	mangled		mangled
 0x00620fa0	function	tgFileSystemPart::Search_tgFileSystemPart	tgFileSystemPart	?Search_tgFileSystemPart@tgFileSystemPart@@SAPAV1@XZ	mangled		mangled
 0x00621020	function	twVolume::twVolume	twVolume	??0twVolume@@QAE@XZ	mangled		mangled
-0x006210a0	function	tgVolume::mGetName	tgVolume	?mGetName@tgVolume@@UAEAAVtString@@XZ	claim		mangled
-0x006210b0	function	tgVolume::operator==	tgVolume	??8tgVolume@@UBEEABV0@@Z	claim		mangled
-0x006210d0	function	tgVolume::operator<	tgVolume	??MtgVolume@@UBEEABV0@@Z	claim		mangled
+0x006210a0	function	tgVolume::mGetName	tgVolume	?mGetName@tgVolume@@UAEAAVtString@@XZ	claim		claim
+0x006210b0	function	tgVolume::operator==	tgVolume	??8tgVolume@@UBEEABV0@@Z	claim		claim
+0x006210d0	function	tgVolume::operator<	tgVolume	??MtgVolume@@UBEEABV0@@Z	claim		claim
 0x006210f0	function	fn_006210f0					none
 0x00621100	function	twDir::twDir	twDir	??0twDir@@QAE@XZ	mangled		mangled
-0x006211c0	function	tgDir::mGetName	tgDir	?mGetName@tgDir@@UAEAAVtString@@XZ	claim		mangled
+0x006211c0	function	tgDir::mGetName	tgDir	?mGetName@tgDir@@UAEAAVtString@@XZ	claim		claim
 0x006211d0	function	tgDir::mGetParentVol	tgDir				sdk
-0x00621210	function	tgDir::mGetParentDir	tgDir	?mGetParentDir@tgDir@@UAE?AVtDir@@XZ	claim		mangled
+0x00621210	function	tgDir::mGetParentDir	tgDir	?mGetParentDir@tgDir@@UAE?AVtDir@@XZ	claim		claim
 0x00621250	function	tCookieManager<tSession,tFSSession>::mMake	tCookieManager<tSession,tFSSession>	?mMake@?$tCookieManager@VtSession@@VtFSSession@@@@QAE?AVtSession@@AAVtFSSession@@@Z	mangled		mangled
 0x00621470	function	tListMember::operator=	tListMember	??4tListMember@@QAEAAV0@AAV0@@Z	mangled		mangled
 0x00621490	function	tgDir::~tgDir	tgDir				sdk
-0x006214a0	function	tgPath::mGetName	tgPath	?mGetName@tgPath@@UAEAAVtString@@XZ	claim		mangled
+0x006214a0	function	tgPath::mGetName	tgPath	?mGetName@tgPath@@UAEAAVtString@@XZ	claim		claim
 0x006214b0	function	tgPath::mGetParentDir	tgPath				sdk
 0x006214f0	function	tCookieManager<tDirIterator,tDirIterParent>::mRemove	tCookieManager<tDirIterator,tDirIterParent>	?mRemove@?$tCookieManager@VtDirIterator@@VtDirIterParent@@@@QAEXAAVtDirIterator@@@Z	mangled		mangled
 0x006215f0	function	twPath::~twPath	twPath	??1twPath@@QAE@XZ	mangled		mangled
@@ -16176,7 +16176,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00621cb0	function	tCountMap<tSession,tFSSession,std::less<tSession>_>::tMapPair::scalar_deleting_destructor	tCountMap<tSession,tFSSession,std::less<tSession>_>::tMapPair				sdk
 0x00621cd0	function	tCountMap<tSession,tFSSession,std::less<tSession>_>::tMapPair::~tMapPair	tCountMap<tSession,tFSSession,std::less<tSession>_>::tMapPair				sdk
 0x00621ce0	function	tCountMap<tVolIterator,tVolIterParent,std::less<tVolIterator>_>::operator[]	tCountMap<tVolIterator,tVolIterParent,std::less<tVolIterator>_>	??A?$tCountMap@VtVolIterator@@VtVolIterParent@@U?$less@VtVolIterator@@@std@@@@QAEAAVtVolIterParent@@AAVtVolIterator@@@Z	mangled		mangled
-0x00621e50	function	tCookie::tCookie	tCookie	??0tCookie@@QAE@XZ	mangled		mangled
+0x00621e50	function	tCookie::tCookie	tCookie	??0tCookie@@QAE@XZ	claim		claim
 0x00621e70	function	tCountMap<tVolIterator,tVolIterParent,std::less<tVolIterator>_>::tMapPair::scalar_deleting_destructor	tCountMap<tVolIterator,tVolIterParent,std::less<tVolIterator>_>::tMapPair				sdk
 0x00621e90	function	tCountMap<tVolIterator,tVolIterParent,std::less<tVolIterator>_>::tMapPair::~tMapPair	tCountMap<tVolIterator,tVolIterParent,std::less<tVolIterator>_>::tMapPair				sdk
 0x00621ec0	function	tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator>_>::find	tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator>_>	?find@?$tCountMap@VtPathIterator@@VtPathIterParent@@U?$less@VtPathIterator@@@std@@@@QAE?AViterator@1@AAVtPathIterator@@@Z	mangled		mangled
@@ -16189,13 +16189,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00622260	function	tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator>_>::tMapPair::scalar_deleting_destructor	tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator>_>::tMapPair				sdk
 0x00622280	function	tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator>_>::tMapPair::~tMapPair	tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator>_>::tMapPair				sdk
 0x006222b0	function	tCountMap<tVolume,twVolume,std::less<tVolume>_>::operator[]	tCountMap<tVolume,twVolume,std::less<tVolume>_>	??A?$tCountMap@VtVolume@@VtwVolume@@U?$less@VtVolume@@@std@@@@QAEAAVtwVolume@@AAVtVolume@@@Z	mangled		mangled
-0x00622500	function	tgVolume::tgVolume	tgVolume	??0tgVolume@@QAE@XZ	claim		mangled
+0x00622500	function	tgVolume::tgVolume	tgVolume	??0tgVolume@@QAE@XZ	claim		claim
 0x00622540	function	tCountMap<tVolume,twVolume,std::less<tVolume>_>::tMapPair::`scalar_deleting_destructor'	tCountMap<tVolume,twVolume,std::less<tVolume>_>::tMapPair	??_GtMapPair@?$tCountMap@VtVolume@@VtwVolume@@U?$less@VtVolume@@@std@@@@UAEPAXI@Z	mangled		mangled
 0x00622560	function	tCountMap<tVolume,twVolume,std::less<tVolume>_>::tMapPair::~tMapPair	tCountMap<tVolume,twVolume,std::less<tVolume>_>::tMapPair	??1tMapPair@?$tCountMap@VtVolume@@VtwVolume@@U?$less@VtVolume@@@std@@@@UAE@XZ	mangled		mangled
 0x006225d0	function	tCountMap<tDir,twDir,std::less<tDir>_>::operator[]	tCountMap<tDir,twDir,std::less<tDir>_>	??A?$tCountMap@VtDir@@VtwDir@@U?$less@VtDir@@@std@@@@QAEAAVtwDir@@AAVtDir@@@Z	mangled		mangled
 0x006227e0	function	tCountMap<tDir,twDir,std::less<tDir>_>::tMapPair::`scalar_deleting_destructor'	tCountMap<tDir,twDir,std::less<tDir>_>::tMapPair	??_GtMapPair@?$tCountMap@VtDir@@VtwDir@@U?$less@VtDir@@@std@@@@UAEPAXI@Z	mangled		mangled
 0x00622800	function	tCountMap<tDir,twDir,std::less<tDir>_>::tMapPair::~tMapPair	tCountMap<tDir,twDir,std::less<tDir>_>::tMapPair	??1tMapPair@?$tCountMap@VtDir@@VtwDir@@U?$less@VtDir@@@std@@@@UAE@XZ	mangled		mangled
-0x00622870	function	twDir::twDir	twDir	??0twDir@@QAE@ABV0@@Z	claim		mangled
+0x00622870	function	twDir::twDir	twDir	??0twDir@@QAE@ABV0@@Z	claim		claim
 0x00622980	function	tCountMap<tPath,twPath,std::less<tPath>_>::operator[]	tCountMap<tPath,twPath,std::less<tPath>_>	??A?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@QAEAAVtwPath@@AAVtPath@@@Z	mangled		mangled
 0x00622b90	function	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair::`scalar_deleting_destructor'	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair	??_GtMapPair@?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@UAEPAXI@Z	mangled		mangled
 0x00622bb0	function	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair::~tMapPair	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair	??1tMapPair@?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@UAE@XZ	mangled		mangled
@@ -16475,8 +16475,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0062dc60	function	tTagItemBag::~tTagItemBag	tTagItemBag	??1tTagItemBag@@UAE@XZ	claim		claim
 0x0062dcd0	function	tTagInfo::scalar_deleting_destructor	tTagInfo				sdk
 0x0062dcf0	function	tCharTag::`scalar_deleting_destructor'	tCharTag	??_GtCharTag@@UAEPAXI@Z	claim		mangled
-0x0062dd10	function	tCharTag::~tCharTag	tCharTag	??1tCharTag@@UAE@XZ	claim		mangled
-0x0062dd60	function	tFormatTag::mGetString	tFormatTag	?mGetString@tFormatTag@@UAE?AVtString@@PAV1@@Z	claim		mangled
+0x0062dd10	function	tCharTag::~tCharTag	tCharTag	??1tCharTag@@UAE@XZ	claim		claim
+0x0062dd60	function	tFormatTag::mGetString	tFormatTag	?mGetString@tFormatTag@@UAE?AVtString@@PAV1@@Z	claim		claim
 0x0062dd80	function	tIntTag::scalar_deleting_destructor	tIntTag				rtti
 0x0062dda0	function	tTagInfo::~tTagInfo	tTagInfo				sdk
 0x0062ddb0	function	clib::memset	clib	?memset@clib@@SAXPAXEJ@Z	claim		claim
@@ -16693,8 +16693,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0063fd10	function	tCoopThreadPart::mDoSleep	tCoopThreadPart	?mDoSleep@tCoopThreadPart@@UAEXNPAVtNativeThread@@@Z	claim		claim
 0x00640220	function	tCoopThreadPart::mDoDelThread	tCoopThreadPart	?mDoDelThread@tCoopThreadPart@@MAEXPAVtClientThread@@@Z	claim		claim
 0x006402e0	function	tCoopThreadPart::mDelThread	tCoopThreadPart	?mDelThread@tCoopThreadPart@@UAEXPAVtClientThread@@@Z	claim		claim
-0x00640580	function	tClockPart::Test_tClockPart	tClockPart	?Test_tClockPart@tClockPart@@SAEXZ	claim		sdk
-0x00640640	function	tDebugPart::Test_tDebugPart	tDebugPart	?Test_tDebugPart@tDebugPart@@SAEXZ	claim		sdk
+0x00640580	function	tClockPart::Test_tClockPart	tClockPart	?Test_tClockPart@tClockPart@@SAEXZ	claim		claim
+0x00640640	function	tDebugPart::Test_tDebugPart	tDebugPart	?Test_tDebugPart@tDebugPart@@SAEXZ	claim		claim
 0x00640700	function	DumpEventLog		?DumpEventLog@@YAXXZ	claim		claim
 0x006407b0	function	MyReleaseSemaphore		?MyReleaseSemaphore@@YAEPAX@Z	claim		claim
 0x00640810	function	MyWaitForSingleObject		?MyWaitForSingleObject@@YAXPAX@Z	claim		claim
@@ -17448,10 +17448,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0066d480	function	_NewBasicFileCRT		?_NewBasicFileCRT@@YAPAVtBasicFile@@XZ	claim		claim
 0x0066d590	function	tBasicFileCRTNamespace::tBasicFileCRT::`scalar_deleting_destructor'	tBasicFileCRTNamespace::tBasicFileCRT				mangled
 0x0066d5b0	function	tBasicFileCRTNamespace::tBasicFileCRT::~tBasicFileCRT	tBasicFileCRTNamespace::tBasicFileCRT				mangled
-0x0066d5e0	function	tBaseItemBag::tBaseItemBag	tBaseItemBag	??0tBaseItemBag@@QAE@XZ	claim		mangled
+0x0066d5e0	function	tBaseItemBag::tBaseItemBag	tBaseItemBag	??0tBaseItemBag@@QAE@XZ	claim		claim
 0x0066d5f0	function	tBaseItemBag::`scalar_deleting_destructor'	tBaseItemBag	??_GtBaseItemBag@@UAEPAXI@Z	claim		mangled
 0x0066d620	function	tBaseItemBag::~tBaseItemBag	tBaseItemBag	??1tBaseItemBag@@UAE@XZ	callers		sdk
-0x0066d630	function	tBaseItemBag::mUpdateMasterMemInfo	tBaseItemBag	?mUpdateMasterMemInfo@tBaseItemBag@@SAXJ@Z	claim		mangled
+0x0066d630	function	tBaseItemBag::mUpdateMasterMemInfo	tBaseItemBag	?mUpdateMasterMemInfo@tBaseItemBag@@SAXJ@Z	claim		claim
 0x0066d650	function	tItemBag::tItemBag_Constructor_or_Destructor	tItemBag				rtti
 0x0066d680	function	tItemBag::tItemBag	tItemBag	??0tItemBag@@QAE@XZ	claim		claim
 0x0066d6f0	function	tItemBag::scalar_deleting_destructor	tItemBag	?scalar_deleting_destructor@tItemBag@@QAEPAXE@Z	claim		claim
@@ -17522,7 +17522,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006701c0	function	tSequencePart::mGetNumber	tSequencePart	?mGetNumber@tSequencePart@@UAEKK@Z	claim		claim
 0x00670220	function	fn_00670220					none
 0x00670250	function	fn_00670250					none
-0x00670270	function	tTypefaceName::tTypefaceName	tTypefaceName	??0tTypefaceName@@QAE@XZ	claim		mangled
+0x00670270	function	tTypefaceName::tTypefaceName	tTypefaceName	??0tTypefaceName@@QAE@XZ	claim		claim
 0x006702c0	function	tFontTable::mResetDataMembers	tFontTable	?mResetDataMembers@tFontTable@@IAEXXZ	claim		claim
 0x006702f0	function	tFontTable::mInit	tFontTable	?mInit@tFontTable@@QAEEPBDAAVtFontFileIO@@@Z	claim		claim
 0x00670520	function	tFontTable::mStoreCustomTypeface	tFontTable	?mStoreCustomTypeface@tFontTable@@IAEEPAG@Z	claim		claim
@@ -18225,7 +18225,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0068f480	function	fn_0068f480		?fn_0068f480@tHtmlParser@@QAEXXZ	callers		none
 0x0068f530	function	fn_0068f530					none
 0x0068f5c0	function	fn_0068f5c0		?fn_0068f5c0@tHtmlParser@@QAE_NAAVtString@@@Z	callers		none
-0x0068f630	function	fn_0068f630					none
+0x0068f630	function	fn_0068f630		?fn_0068f630@tHtmlParser@@QAEXAAVtString@@@Z	callers		none
 0x0068f660	function	fn_0068f660		?fn_0068f660@tHtmlParser@@QAE_NXZ	callers		none
 0x0068f6b0	function	fn_0068f6b0		?fn_0068f6b0@tHtmlParser@@QAEXAAVtString@@@Z	callers		none
 0x0068f730	function	fn_0068f730					none
@@ -18487,7 +18487,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069ac30	function	fn_0069ac30		?fn_0069ac30@@YA_NXZ	claim		none
 0x0069ac50	function	fn_0069ac50		?fn_0069ac50@@YADI@Z	callers		none
 0x0069adc2	function	fn_0069adc2					none
-0x0069afc0	function	ArcTangent		?ArcTangent@@YAFMM@Z	claim		sdk
+0x0069afc0	function	ArcTangent		?ArcTangent@@YAFMM@Z	claim		claim
 0x0069b0e0	function	frand		?frand@@YAMXZ	add		sdk
 0x0069b120	function	tPoint3::operator+	tPoint3	??HtPoint3@@QBE?AU0@ABU0@@Z	callers		sdk
 0x0069b160	function	tPoint3::operator+=	tPoint3	??YtPoint3@@QAEAAU0@ABU0@@Z	callers		sdk
@@ -18618,36 +18618,36 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a03c0	function	tGLDC::mFillRect	tGLDC				sdk
 0x006a0410	function	tGLDC::mCopyBits	tGLDC				sdk
 0x006a0460	function	tTexMgrBmp::mNewBasicFile	tTexMgrBmp				sdk
-0x006a0490	function	tTexMgr::tTexMgr	tTexMgr	??0tTexMgr@@QAE@H@Z	claim		sdk
+0x006a0490	function	tTexMgr::tTexMgr	tTexMgr	??0tTexMgr@@QAE@H@Z	claim		claim
 0x006a04d0	function	tTexMgr::~tTexMgr	tTexMgr	??1tTexMgr@@QAE@XZ	add		sdk
 0x006a0570	function	tTexMgr::mInit	tTexMgr	?mInit@tTexMgr@@QAEEPBD@Z	add		sdk
 0x006a0740	function	fn_006a0740					none
 0x006a0760	function	tTexBmp::~tTexBmp	tTexBmp				rtti
 0x006a0770	function	tTexMgr::mDone	tTexMgr	?mDone@tTexMgr@@QAEXXZ	add		sdk
-0x006a07d0	function	tTexMgr::mNewTexBmp	tTexMgr	?mNewTexBmp@tTexMgr@@QAEHPBD@Z	claim		sdk
-0x006a08e0	function	tTexMgr::mDeleteTexBmp	tTexMgr	?mDeleteTexBmp@tTexMgr@@QAEXH@Z	claim		sdk
-0x006a0920	function	tTexMgr::mIDToTexBmp	tTexMgr	?mIDToTexBmp@tTexMgr@@QAEPAVtTexBmp@@H@Z	claim		sdk
-0x006a09d0	function	tFrameTimer::mPause	tFrameTimer	?mPause@tFrameTimer@@QAEXE@Z	claim		sdk
-0x006a0bb0	function	tFrameTimer::mNewFrame	tFrameTimer	?mNewFrame@tFrameTimer@@QAEXXZ	claim		sdk
-0x006a0d50	function	tFrameTimer::mGetTick	tFrameTimer	?mGetTick@tFrameTimer@@QAENXZ	claim		sdk
+0x006a07d0	function	tTexMgr::mNewTexBmp	tTexMgr	?mNewTexBmp@tTexMgr@@QAEHPBD@Z	claim		claim
+0x006a08e0	function	tTexMgr::mDeleteTexBmp	tTexMgr	?mDeleteTexBmp@tTexMgr@@QAEXH@Z	claim		claim
+0x006a0920	function	tTexMgr::mIDToTexBmp	tTexMgr	?mIDToTexBmp@tTexMgr@@QAEPAVtTexBmp@@H@Z	claim		claim
+0x006a09d0	function	tFrameTimer::mPause	tFrameTimer	?mPause@tFrameTimer@@QAEXE@Z	claim		claim
+0x006a0bb0	function	tFrameTimer::mNewFrame	tFrameTimer	?mNewFrame@tFrameTimer@@QAEXXZ	claim		claim
+0x006a0d50	function	tFrameTimer::mGetTick	tFrameTimer	?mGetTick@tFrameTimer@@QAENXZ	claim		claim
 0x006a0e90	function	tGLPixFmt::tComponent::mSetMask	tGLPixFmt::tComponent	?mSetMask@tComponent@tGLPixFmt@@QAEXK@Z	callers		sdk
 0x006a0ee0	function	tGLPixFmt::tGLPixFmt	tGLPixFmt	??0tGLPixFmt@@QAE@W4ePixFmtID@0@@Z	add		sdk
-0x006a0f90	function	tGLPixFmt::mSetFormatRGB	tGLPixFmt	?mSetFormatRGB@tGLPixFmt@@QAEEKKKKK@Z	claim		sdk
-0x006a1160	function	tGLPixFmt::mSetFormatPAL8	tGLPixFmt	?mSetFormatPAL8@tGLPixFmt@@QAEEXZ	claim		sdk
+0x006a0f90	function	tGLPixFmt::mSetFormatRGB	tGLPixFmt	?mSetFormatRGB@tGLPixFmt@@QAEEKKKKK@Z	claim		claim
+0x006a1160	function	tGLPixFmt::mSetFormatPAL8	tGLPixFmt	?mSetFormatPAL8@tGLPixFmt@@QAEEXZ	claim		claim
 0x006a11a0	function	tGLPixFmt::operator!=	tGLPixFmt	??9tGLPixFmt@@QBEEABV0@@Z	add		sdk
-0x006a11f0	function	fn_006a11f0		??8tGLPixFmt@@QBEEABV0@@Z	claim		none
+0x006a11f0	function	tGLPixFmt::operator==	tGLPixFmt	??8tGLPixFmt@@QBEEABV0@@Z	claim		claim
 0x006a1230	function	tGLPixFmt::mDeterminePixFmtID	tGLPixFmt	?mDeterminePixFmtID@tGLPixFmt@@SA?AW4ePixFmtID@1@KKKKK@Z	callers		sdk
-0x006a12a0	function	tGLSurface::mRGBToNative	tGLSurface	?mRGBToNative@tGLSurface@@UAEKABUtGLRgbQuad@@@Z	claim		sdk
-0x006a13c0	function	tGLSurface::mFillRect	tGLSurface	?mFillRect@tGLSurface@@UAEEIPBUtGLRectI@@@Z	claim		sdk
+0x006a12a0	function	tGLSurface::mRGBToNative	tGLSurface	?mRGBToNative@tGLSurface@@UAEKABUtGLRgbQuad@@@Z	claim		claim
+0x006a13c0	function	tGLSurface::mFillRect	tGLSurface	?mFillRect@tGLSurface@@UAEEIPBUtGLRectI@@@Z	claim		claim
 0x006a1770	function	tGLSurface::mCopyBits	tGLSurface				sdk
-0x006a1cd0	function	fn_006a1cd0		?PAL8_To_RGB565@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		none
-0x006a1e40	function	fn_006a1e40		?PAL8_To_ARGB1555@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		none
+0x006a1cd0	function	PAL8_To_RGB565		?PAL8_To_RGB565@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		claim
+0x006a1e40	function	PAL8_To_ARGB1555		?PAL8_To_ARGB1555@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		claim
 0x006a1fc0	function	fn_006a1fc0					none
-0x006a20f0	function	fn_006a20f0		?RGB565_To_RGB888@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		none
-0x006a2220	function	tGLRectI::mWidth	tGLRectI	?mWidth@tGLRectI@@QBEHXZ	claim		sdk
-0x006a2240	function	tGLRectI::mHeight	tGLRectI	?mHeight@tGLRectI@@QBEHXZ	claim		sdk
-0x006a2260	function	fn_006a2260		?RGB888_To_RGB555@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		none
-0x006a23a0	function	fn_006a23a0		?RGB888_To_RGB565@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		none
+0x006a20f0	function	RGB565_To_RGB888		?RGB565_To_RGB888@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		claim
+0x006a2220	function	tGLRectI::mWidth	tGLRectI	?mWidth@tGLRectI@@QBEHXZ	claim		claim
+0x006a2240	function	tGLRectI::mHeight	tGLRectI	?mHeight@tGLRectI@@QBEHXZ	claim		claim
+0x006a2260	function	RGB888_To_RGB555		?RGB888_To_RGB555@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		claim
+0x006a23a0	function	RGB888_To_RGB565		?RGB888_To_RGB565@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	claim		claim
 0x006a24e0	function	fn_006a24e0		?RGB888_To_ARGB1555@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	add		none
 0x006a2620	function	tGLSurface::mBltTrans	tGLSurface	?mBltTrans@tGLSurface@@UAEEABUtGLRectI@@PAV1@HHI@Z	add		sdk
 0x006a29ce	function	fn_006a29ce					none
@@ -18706,7 +18706,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a6680	function	fn_006a6680	twView3DMgrDLL				vtable
 0x006a6690	function	fn_006a6690	twView3DMgrDLL				vtable
 0x006a6710	function	fn_006a6710	twView3DMgrDLL				vtable
-0x006a6740	function	fn_006a6740	twView3DMgrDLL	?mFreeView3D@twView3DMgrDLL@@UAEPAVtView3D@@PAUtView3DInfo@@@Z	claim		vtable
+0x006a6740	function	twView3DMgrDLL::mFreeView3D	twView3DMgrDLL	?mFreeView3D@twView3DMgrDLL@@UAEPAVtView3D@@PAUtView3DInfo@@@Z	claim		claim
 0x006a6780	function	tGLSprite::mResetDataMembers	tGLSprite	?mResetDataMembers@tGLSprite@@MAEXXZ	add		sdk
 0x006a67b0	function	tGLSprite::mDone	tGLSprite	?mDone@tGLSprite@@UAEXXZ	add		sdk
 0x006a6800	function	tGLSprite::mSetImageData	tGLSprite	?mSetImageData@tGLSprite@@UAEEABVtGLPixFmt@@PAVtGLSurface@@EI@Z	add		sdk
@@ -18736,7 +18736,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a78f0	function	tDDSurface::mAddRef	tDDSurface	?mAddRef@tDDSurface@@UAEHXZ	claim		claim
 0x006a7900	function	CryptoPP::ECPublicKey<CryptoPP::ECP>::BasePoint	CryptoPP::ECPublicKey<CryptoPP::ECP>	?BasePoint@?$ECPublicKey@VECP@CryptoPP@@@CryptoPP@@QBEABUECPPoint@2@XZ	mangled		mangled
 0x006a7910	function	tDDSurface::mIsVideoMemory	tDDSurface	?mIsVideoMemory@tDDSurface@@UAEEXZ	claim		claim
-0x006a7920	function	tOneChannelInfo::mGetChannelNumber	tOneChannelInfo	?mGetChannelNumber@tOneChannelInfo@@UAEJXZ	claim		mangled
+0x006a7920	function	tOneChannelInfo::mGetChannelNumber	tOneChannelInfo	?mGetChannelNumber@tOneChannelInfo@@UAEJXZ	claim		claim
 0x006a7930	function	tDDSurface::mGetPitch	tDDSurface	?mGetPitch@tDDSurface@@UAEJXZ	add		sdk
 0x006a7940	function	tDDSurface::mGetBitsPtr	tDDSurface	?mGetBitsPtr@tDDSurface@@UAEPAXXZ	add		sdk
 0x006a7950	function	tGLSurfMgrSurf::tGLSurfMgrSurf	tGLSurfMgrSurf	??0tGLSurfMgrSurf@@QAE@ABVtGLPixFmt@@II@Z	add		sdk
@@ -18852,8 +18852,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006ad3e0	function	tView3DExt::mPrimitiveTexID	tView3DExt	?mPrimitiveTexID@tView3DExt@@UAEXH@Z	claim		claim
 0x006ad410	function	GetDXVersion		?GetDXVersion@@YAXPAK0@Z	claim		claim
 0x006ad7d0	function	tEdge::mNewRight	tEdge	?mNewRight@tEdge@@QAEXXZ	add		sdk
-0x006ad890	function	tEdge::mNewLeft	tEdge	?mNewLeft@tEdge@@QAEXXZ	claim		sdk
-0x006ada90	function	tEdge::mNewLeftRGB	tEdge	?mNewLeftRGB@tEdge@@QAEXXZ	claim		sdk
+0x006ad890	function	tEdge::mNewLeft	tEdge	?mNewLeft@tEdge@@QAEXXZ	claim		claim
+0x006ada90	function	tEdge::mNewLeftRGB	tEdge	?mNewLeftRGB@tEdge@@QAEXXZ	claim		claim
 0x006adc90	function	tEdge::mStepLeft	tEdge	?mStepLeft@tEdge@@QAEEXZ	add		sdk
 0x006add10	function	tEdge::mStepRight	tEdge	?mStepRight@tEdge@@QAEEXZ	add		sdk
 0x006add60	function	tEdge::mStepLeftRGB	tEdge	?mStepLeftRGB@tEdge@@QAEEXZ	add		sdk
@@ -18861,7 +18861,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006adeb0	function	tEdge::mSetVtxsRGB	tEdge	?mSetVtxsRGB@tEdge@@SAJXZ	add		sdk
 0x006adf80	function	tSWView3D::mDrawTriangle	tSWView3D				sdk
 0x006aedb0	function	fn_006aedb0		?NativeColor@@YAIKKK@Z	add		none
-0x006aee70	function	fn_006aee70		?Gouraud_Tex_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	claim		none
+0x006aee70	function	Gouraud_Tex_ZTest_ZWrite		?Gouraud_Tex_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	claim		claim
 0x006af060	function	fn_006af060		?Gouraud_Tex_ZTest@@YAXHPAG0JJJJ@Z	add		none
 0x006af240	function	fn_006af240		?Gouraud_Tex@@YAXHPAGJJJ@Z	add		none
 0x006af3d0	function	fn_006af3d0		?Flat_Tex_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	add		none
@@ -18872,8 +18872,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006afc80	function	fn_006afc80		?Gouraud_Tex_ColorKey@@YAXHPAGJJJ@Z	add		none
 0x006afe20	function	fn_006afe20		?Flat_Tex_ColorKey_ZTest_ZWrite@@YAXHPAG0JJJJ@Z	add		none
 0x006afff0	function	fn_006afff0		?Flat_Tex_ColorKey_ZTest@@YAXHPAG0JJJJ@Z	add		none
-0x006b01c0	function	fn_006b01c0		?Flat_Tex_ColorKey@@YAXHPAGJJJ@Z	claim		none
-0x006b0320	function	fn_006b0320		?Gouraud@@YAXHPAGJJJ@Z	claim		none
+0x006b01c0	function	Flat_Tex_ColorKey		?Flat_Tex_ColorKey@@YAXHPAGJJJ@Z	claim		claim
+0x006b0320	function	Gouraud		?Gouraud@@YAXHPAGJJJ@Z	claim		claim
 0x006b0570	function	fn_006b0570		?Flat@@YAXHPAGK@Z	add		none
 0x006b05f0	function	fn_006b05f0					none
 0x006b0b00	function	tGLPixFmt::operator()	tGLPixFmt	??RtGLPixFmt@@QBEKKKKK@Z	add		sdk
@@ -18884,7 +18884,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b1660	function	tSWView3D::mDrawLine	tSWView3D				sdk
 0x006b1c10	function	tGLPixFmt::tGLPixFmt_Constructor_or_Destructor	tGLPixFmt				rtti
 0x006b1c30	function	tClut::mNew	tClut	?mNew@tClut@@SAPAV1@PBUtGLRgbQuad@@@Z	add		sdk
-0x006b1d00	function	tClut::mBuildRamps	tClut	?mBuildRamps@tClut@@IAEXXZ	claim		sdk
+0x006b1d00	function	tClut::mBuildRamps	tClut	?mBuildRamps@tClut@@IAEXXZ	claim		claim
 0x006b1ee0	function	tClut::mSetPixelFormat	tClut	?mSetPixelFormat@tClut@@SAXABVtGLPixFmt@@@Z	add		sdk
 0x006b1f60	function	tTexInfo::scalar_deleting_destructor	tTexInfo				sdk
 0x006b1f80	function	tTexInfo::~tTexInfo	tTexInfo	??1tTexInfo@@UAE@XZ	add		sdk
@@ -18922,9 +18922,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b3340	function	fn_006b3340	tD3DViewSurfMgr				vtable
 0x006b3350	function	fn_006b3350	tListMemberWithHandle				vtable
 0x006b3360	function	tDDSurfMgr::mResetDataMembers	tDDSurfMgr	?mResetDataMembers@tDDSurfMgr@@IAEXXZ	add		sdk
-0x006b3440	function	fn_006b3440	tDDSurfMgr	??_GtDDSurfMgr@@UAEPAXI@Z	add		none
+0x006b3440	function	fn_006b3440		??_GtDDSurfMgr@@UAEPAXI@Z	add		none
 0x006b37b0	function	tDDSurfMgr::mDone	tDDSurfMgr	?mDone@tDDSurfMgr@@UAEXXZ	add		sdk
-0x006b3e10	function	fn_006b3e10	tDDSurfMgr	?mInitInterfaces@tDDSurfMgr@@IAEEXZ	claim		none
+0x006b3e10	function	tDDSurfMgr::mInitInterfaces	tDDSurfMgr	?mInitInterfaces@tDDSurfMgr@@IAEEXZ	claim		claim
 0x006b3f80	function	tDDSurfMgr::mDDThrow	tDDSurfMgr	?mDDThrow@tDDSurfMgr@@IAAXJPBDH0ZZ	claim		claim
 0x006b3ffe	function	fn_006b3ffe					none
 0x006b4010	function	tDDSurfMgr::mDDCheck	tDDSurfMgr	?mDDCheck@tDDSurfMgr@@IAAEJPBDH0ZZ	claim		claim
@@ -18949,7 +18949,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b5ca0	function	fn_006b5ca0	twDLLMgrBase	?mDone@twDLLMgrBase@@UAEXXZ	add		vtable
 0x006b5d30	function	twDLLMgrBase::mEnumerate	twDLLMgrBase	?mEnumerate@twDLLMgrBase@@UAEEPBDP6AEPAVtDLLInfo@1@PAX@Z20H@Z	add		sdk
 0x006b5ee0	function	twDLLMgrBase::mCreateInterface	twDLLMgrBase	?mCreateInterface@twDLLMgrBase@@UAEPAXPBDH@Z	add		sdk
-0x006b5fa0	function	twDLLMgrBase::mFreeInterface	twDLLMgrBase	?mFreeInterface@twDLLMgrBase@@UAEXPAVtDLLInfo@1@@Z	claim		sdk
+0x006b5fa0	function	twDLLMgrBase::mFreeInterface	twDLLMgrBase	?mFreeInterface@twDLLMgrBase@@UAEXPAVtDLLInfo@1@@Z	claim		claim
 0x006b5fe0	function	tView3D_GetVersion		?tView3D_GetVersion@@YAHXZ	claim		claim
 0x006b5ff0	function	CompressSprite		?CompressSprite@@YAPAXHPAVfn_006b5ff0_surface@@HH@Z	claim		claim
 0x006b6080	function	fn_006b6080		?fn_006b6080@@YAHPAXHPAVfn_006b5ff0_surface@@HH@Z	callers		none
