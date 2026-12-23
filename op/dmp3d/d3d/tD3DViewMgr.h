@@ -4,6 +4,8 @@
 #ifndef tD3DViewMgr_h
 #define tD3DViewMgr_h 1
 
+#include <windows.h>
+
 #include "unsorted/tView3DExt.h"
 #include "unsorted/tD3DViewSurfMgr.h"
 
@@ -141,7 +143,9 @@ public:
 	tTexNode	*formats;    // the texture formats, a list (0x006a8930)
 	tD3DViewMgr_Dev	*field_7f64;    // mSetPolygonMode sets render state 8 through it
 	// HYPOTHESIS: the rest up to the allocated size; only mResetDataMembers' stores are placed.
-	char		field_7f68[0x8004 - 0x7f68];
+	_GUID		field_7f68;    // the chosen driver's GUID, copied by mChooseWindowed (0x006aa7a0)
+	_GUID		field_7f78;    // the chosen device's GUID, likewise
+	char		field_7f88[0x8004 - 0x7f88];
 	int			field_8004;
 	unsigned char	field_8008;
 	unsigned char	field_8009;
