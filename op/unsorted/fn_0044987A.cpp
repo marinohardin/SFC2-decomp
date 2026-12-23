@@ -7,6 +7,9 @@
 
 #include "unsorted/tShipSystemsExt.h"
 #include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tEngineeringOfficerSystem.h"
+#include "unsorted/tHelmOfficerSystem.h"
 
 // HYPOTHESIS: the return type; the original only clears eax after deleting the object.
 // FUNCTION: STARFLEETOP 0x0044987a
@@ -28,6 +31,68 @@ void tShipSystemsExt::vfunction25( char* param_1 )
     else
     {
         m941 = false;
+    }
+}
+
+// HYPOTHESIS: the network message that sets a mode of the ship; its class is not known.
+struct tObject_004498e2_msg
+{
+    int field_0;
+    int field_4;    // the mode
+    char field_8;   // on or off
+};
+
+// FUNCTION: STARFLEETOP 0x004498e2
+void tShipSystemsExt::vfunction24( tObject_004498e2_msg* msg )
+{
+    static tObject_0040ce21 marker("Mode NOT Mood!");
+
+    if ( msg )
+    {
+        switch ( msg->field_4 )
+        {
+        case 10:
+            if ( m6ac )
+            {
+                tHelmOfficerSystem* helm = (tHelmOfficerSystem*)vfunction80();
+                if ( helm && msg->field_8 )
+                {
+                    helm->fn_0043c5ca();
+                    ((tEntityShip*)m6ac)->field_940 = 30.0f;
+                }
+            }
+            break;
+        case 8:
+            if ( m6ac )
+            {
+                tEngineeringOfficerSystem* engineer = (tEngineeringOfficerSystem*)vfunction77();
+                if ( engineer )
+                {
+                    if ( msg->field_8 )
+                        engineer->fn_0043b7ba();
+                    else
+                        engineer->fn_0043b7d1();
+                }
+            }
+            break;
+        case 6:
+            if ( m6ac )
+            {
+                tHelmOfficerSystem* helm = (tHelmOfficerSystem*)vfunction80();
+                if ( helm )
+                {
+                    if ( msg->field_8 )
+                        helm->fn_0043bfd7();
+                    else
+                        helm->fn_0043bff8();
+                }
+            }
+            break;
+        case 0:
+            if ( m6ac )
+                ((tEntityShip*)m6ac)->fn_00419d71( msg->field_8 );
+            break;
+        }
     }
 }
 

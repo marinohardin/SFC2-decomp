@@ -7,6 +7,7 @@
 
 #include "unsorted/tTransporterSystem.h"
 #include "unsorted/tNetMsg_kTransportMen.h"
+#include "unsorted/tEngineeringOfficerSystem.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
@@ -14,19 +15,6 @@
 #include "unsorted/tShipSystems.h"
 
 extern tEntityMgr g_008e1060;
-
-// HYPOTHESIS: the system slot 76 of a ship's system set returns; it counts something and shows
-// the count in a value object. Its class is not known.
-class fn_004182a8_object
-{
-public:
-	// Takes one off the count; false when there is none.
-	bool fn_004182a8();
-
-	char pad00[0xb0];
-	int field_b0;
-	tMinMaxFloat field_b4;
-};
 
 // FUNCTION: STARFLEETOP 0x00456a73
 int tTransporterSystem::fn_00456a73(int aID)
@@ -69,8 +57,8 @@ bool tTransporterSystem::fn_00456aa5( int id, tEntityShip *source, tEntityShip *
 			msg.field_10 = field_c0;
 			if ( field_c0 == 2 )
 			{
-				fn_004182a8_object *to = (fn_004182a8_object *)( (tShipSystems *)source->field_ad4 )->vfunction77();
-				fn_004182a8_object *from = (fn_004182a8_object *)( (tShipSystems *)field_2c )->vfunction77();
+				tEngineeringOfficerSystem *to = (tEngineeringOfficerSystem *)( (tShipSystems *)source->field_ad4 )->vfunction77();
+				tEngineeringOfficerSystem *from = (tEngineeringOfficerSystem *)( (tShipSystems *)field_2c )->vfunction77();
 				if ( from && to && from->fn_004182a8() )
 				{
 					tMinMaxFloat *shown = &to->field_b4;

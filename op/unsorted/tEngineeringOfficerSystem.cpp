@@ -5,26 +5,26 @@
 #include "unsorted/tValueBase.h"
 #include "unsorted/tApplication.h"
 
-class tEngineeringOfficerSystem : public tOfficerSystem
-{
-public:
-    tEngineeringOfficerSystem(fn_owner_type* pOwner, tIndividualShipSystem* pGroup, const tShipSystemEntry* pEntry, int nFlag);
-    virtual void vfunction39(float param_1);
+// The class is in unsorted/tEngineeringOfficerSystem.h; empty lines keep the line numbers.
+#include "unsorted/tEngineeringOfficerSystem.h"
 
-    // HYPOTHESIS: the number of repairs left; negative until slot 38 first sets it from the
-    // damage control rating. field_b4 shows it.
-    int field_b0;
-    tMinMaxFloat field_b4;
-    // HYPOTHESIS: the level of the system under repair, with its limits.
-    tMinMaxFloat field_d8;
-    // HYPOTHESIS: the repair rate; 0 while no repair is running.
-    float field_fc;
-    // HYPOTHESIS: the repair queue, the system under repair first, and its length.
-    tRepairableShipSystem* field_100[6];
-    int field_118;
-    // HYPOTHESIS: a flag; the settings value is stored without a test, so it is not a bool.
-    char field_11c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0043b3b9
 tEngineeringOfficerSystem::tEngineeringOfficerSystem(fn_owner_type* pOwner, tIndividualShipSystem* pGroup, const tShipSystemEntry* pEntry, int nFlag)
