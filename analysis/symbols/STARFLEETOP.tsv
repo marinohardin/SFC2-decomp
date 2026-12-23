@@ -18667,9 +18667,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a2db0	function	tStream_BasicFile::mSetPos	tStream_BasicFile	?mSetPos@tStream_BasicFile@@UAEEK@Z	claim		sdk
 0x006a2dc0	function	tStream_BasicFile::mGet	tStream_BasicFile	?mGet@tStream_BasicFile@@UAEEPAXK@Z	claim		claim
 0x006a2e40	function	tStream_BasicFile::mPut	tStream_BasicFile	?mPut@tStream_BasicFile@@UAEEPBXK@Z	claim		claim
-0x006a2ec0	function	tErrInfo::tErrInfo	tErrInfo	??0tErrInfo@@QAA@PBDH0ZZ	add		sdk
-0x006a2f00	function	fn_006a2f00		?_dmpMalloc@@YAPAXI@Z	add		none
-0x006a2f10	function	fn_006a2f10		?_dmpFree@@YAXPAX@Z	add		none
+0x006a2ec0	function	tErrInfo::tErrInfo	tErrInfo	??0tErrInfo@@QAA@PBDH0ZZ	claim		sdk
+0x006a2f00	function	fn_006a2f00		?_dmpMalloc@@YAPAXI@Z	claim		none
+0x006a2f10	function	fn_006a2f10		?_dmpFree@@YAXPAX@Z	claim		none
 0x006a2f20	function	tStream_Base::mByteOutput	tStream_Base	?mByteOutput@tStream_Base@@QAEEPBXK@Z	add		sdk
 0x006a2f80	function	tStream_Base::mByteInput	tStream_Base	?mByteInput@tStream_Base@@QAEEPAXK@Z	add		sdk
 0x006a2fe0	function	tMouseMgr_Ex::mCopyImage	tMouseMgr_Ex				sdk
