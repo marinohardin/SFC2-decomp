@@ -7372,22 +7372,22 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f819c	function	fn_004f819c		?fn_004f819c@@YAXXZ	claim		none
 0x004f81e2	function	tFx_Hypermass::tFx_Hypermass	tFx_Hypermass	??0tFx_Hypermass@@QAE@XZ	claim		claim
 0x004f823d	function	fn_004f823d	tFx_Hypermass	?vfunction12@tFx_Hypermass@@UAEXABUtPoint3@@0M@Z	claim		none
-0x004f82c6	function	fn_004f82c6	tFx_Hypermass				vtable
+0x004f82c6	function	fn_004f82c6	tFx_Hypermass	?vfunction2@tFx_Hypermass@@UAEXPAX@Z	claim		vtable
 0x004f851f	function	fn_004f851f		?fn_004f851f@@YAPAVtFx_Hypermass@@XZ	claim		none
 0x004f857c	function	tHypermass<12>::tHypermass<12>	tHypermass<12>	??0?$tHypermass@$0M@@@QAE@XZ	claim		rtti
-0x004f85cd	function	fn_004f85cd	tHypermass<12>				vtable
+0x004f85cd	function	fn_004f85cd	tHypermass<12>	?vfunction1@?$tHypermass@$0M@@@UAEXPAH@Z	add		vtable
 0x004f8a02	function	tHypermass<16>::tHypermass<16>	tHypermass<16>	??0?$tHypermass@$0BA@@@QAE@XZ	claim		rtti
-0x004f8a53	function	fn_004f8a53	tHypermass<16>				vtable
+0x004f8a53	function	fn_004f8a53	tHypermass<16>	?vfunction1@?$tHypermass@$0BA@@@UAEXPAH@Z	add		vtable
 0x004f8e88	function	tHypermass<20>::tHypermass<20>	tHypermass<20>	??0?$tHypermass@$0BE@@@QAE@XZ	claim		rtti
-0x004f8ed9	function	fn_004f8ed9	tHypermass<20>				vtable
+0x004f8ed9	function	fn_004f8ed9	tHypermass<20>	?vfunction1@?$tHypermass@$0BE@@@UAEXPAH@Z	add		vtable
 0x004f930e	function	tHypermass<24>::tHypermass<24>	tHypermass<24>	??0?$tHypermass@$0BI@@@QAE@XZ	claim		rtti
-0x004f935f	function	fn_004f935f	tHypermass<24>				vtable
+0x004f935f	function	fn_004f935f	tHypermass<24>	?vfunction1@?$tHypermass@$0BI@@@UAEXPAH@Z	add		vtable
 0x004f9794	function	tHypermass<28>::tHypermass<28>	tHypermass<28>	??0?$tHypermass@$0BM@@@QAE@XZ	claim		rtti
-0x004f97e5	function	fn_004f97e5	tHypermass<28>				vtable
+0x004f97e5	function	fn_004f97e5	tHypermass<28>	?vfunction1@?$tHypermass@$0BM@@@UAEXPAH@Z	add		vtable
 0x004f9c1a	function	tHypermass<32>::tHypermass<32>	tHypermass<32>	??0?$tHypermass@$0CA@@@QAE@XZ	claim		rtti
-0x004f9c6b	function	fn_004f9c6b	tHypermass<32>				vtable
+0x004f9c6b	function	fn_004f9c6b	tHypermass<32>	?vfunction1@?$tHypermass@$0CA@@@UAEXPAH@Z	add		vtable
 0x004fa0a0	function	tHypermass<36>::tHypermass<36>	tHypermass<36>	??0?$tHypermass@$0CE@@@QAE@XZ	claim		rtti
-0x004fa0f1	function	fn_004fa0f1	tHypermass<36>				vtable
+0x004fa0f1	function	fn_004fa0f1	tHypermass<36>	?vfunction1@?$tHypermass@$0CE@@@UAEXPAH@Z	add		vtable
 0x004fa526	function	fn_004fa526		?fn_004fa526@?$tHypermass@$0M@@@QAE?AUtPoint3@@II@Z	claim		none
 0x004fa58f	function	fn_004fa58f		?fn_004fa58f@?$tHypermass@$0M@@@QAE?AUtPoint2@@II@Z	claim		none
 0x004fa662	function	fn_004fa662		?fn_004fa662@?$tHypermass@$0M@@@QAEXPAUtPoint3@@MD@Z	claim		none
