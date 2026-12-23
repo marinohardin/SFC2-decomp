@@ -5520,7 +5520,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c4162	function	fn_004c4162		?fn_004c4162@tGauge@@QAEXM@Z	callers		none
 0x004c41d0	function	fn_004c41d0	tGauge				vtable
 0x004c423c	function	fn_004c423c	tGauge	?vfunction8@tGauge@@UAEXPBUtRect@@@Z	claim		vtable
-0x004c4347	function	fn_004c4347	tGauge				vtable
+0x004c4347	function	fn_004c4347	tGauge	?vfunction37@tGauge@@UAEXPAVtAsset@@@Z	claim		vtable
 0x004c444a	function	fn_004c444a		?fn_004c444a@@YAPAVtSpeedGauge@@XZ	claim		none
 0x004c447f	function	tSpeedGauge::tSpeedGauge	tSpeedGauge	??0tSpeedGauge@@QAE@XZ	claim		claim
 0x004c4513	function	tFlasher::~tFlasher	tFlasher				rtti

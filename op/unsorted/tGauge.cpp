@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/tButtonAsset.h"
 #include "unsorted/tGauge.h"
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tSurface.h"
@@ -68,5 +69,45 @@ void tGauge::vfunction8( const tRect *area )
 		else
 			surface->fn_00675470( (unsigned short)( ( field_a8 & 0x80000000 ) ? field_a8 : ( field_a8 & 0xff ) ),
 				&r, 0, 1, 0 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004c4347
+void tGauge::vfunction37( tAsset *asset )
+{
+	tString *name;
+	tPushBtnAsset *btn = dynamic_cast< tPushBtnAsset * >( asset );
+	if ( btn )
+	{
+		// HYPOTHESIS: the first of the button's images.
+		fn_006849d0( (int)(*(std::vector<void*> *)&btn->field_118.field_08)[ 0 ] );
+		field_48 = btn->field_04;
+		// HYPOTHESIS: the asset's second text, the name of the notifier to join.
+		name = (tString *)&btn->field_B0[ 0xec - 0xb0 ];
+	}
+	else
+	{
+		field_48 = asset->field_04;
+		tGenericRectAsset *rect = dynamic_cast< tGenericRectAsset * >( asset );
+		if ( !rect )
+			return;
+		field_34.mSet( 0, 0, rect->field_5C, rect->field_5E );
+		name = &rect->field_60;
+	}
+	if ( name->mStrLen() )
+	{
+		m08 = *name;
+		fn_Rejoin();
+	}
+
+	if ( field_34.mWidth() > field_34.mHeight() )
+	{
+		field_a1 = 1;
+		field_a4 = field_34.mWidth();
+	}
+	else
+	{
+		field_a1 = 0;
+		field_a4 = field_34.mHeight();
 	}
 }
