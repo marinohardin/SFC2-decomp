@@ -5,6 +5,124 @@
 
 extern "C" int atexit(void (*func)(void));
 
+// HYPOTHESIS: the tree _Insert of 0x005fb867, for an int key; 0x005728e6 copies the value.
+struct fn_005727a2_key
+{
+	int m_0x00;
+};
+
+struct fn_005727a2_node
+{
+	fn_005727a2_node* m_0x00;
+	fn_005727a2_node* m_0x04;
+	fn_005727a2_node* m_0x08;
+	fn_005727a2_key m_0x0c;
+	char m_0x10[0x10];
+	bool m_0x20;
+	bool m_0x21;
+};
+
+struct fn_005727a2_iterator
+{
+	fn_005727a2_iterator() {}
+	fn_005727a2_iterator(fn_005727a2_node* p) : m_0x00(p) {}
+	fn_005727a2_node* m_0x00;
+};
+
+class fn_005727a2_map
+{
+public:
+	fn_005727a2_iterator fn_005727a2(fn_005727a2_node* x, fn_005727a2_node* y, fn_005727a2_key* value);
+	char m_0x00[4];
+	fn_005727a2_node* m_0x04;
+	fn_005727a2_node* m_0x08;
+	bool m_0x0c;
+	int m_0x10;
+	void fn_00556fd0(fn_005727a2_node* x);
+	void fn_00558526(fn_005727a2_node* x);
+};
+
+void fn_005728e6(fn_005727a2_key* dest, fn_005727a2_key* src);
+
+// FUNCTION: STARFLEETOP 0x005727a2
+fn_005727a2_iterator fn_005727a2_map::fn_005727a2(fn_005727a2_node* x, fn_005727a2_node* y, fn_005727a2_key* value)
+{
+	fn_005727a2_node* z = new fn_005727a2_node;
+	z->m_0x20 = false;
+	z->m_0x21 = false;
+	z->m_0x04 = y;
+	z->m_0x00 = m_0x08;
+	z->m_0x08 = m_0x08;
+	fn_005728e6(&z->m_0x0c, value);
+	++m_0x10;
+	if (y == m_0x04 || x != m_0x08 || value->m_0x00 < y->m_0x0c.m_0x00)
+	{
+		y->m_0x00 = z;
+		if (y == m_0x04)
+		{
+			m_0x04->m_0x04 = z;
+			m_0x04->m_0x08 = z;
+		}
+		else if (y == m_0x04->m_0x00)
+			m_0x04->m_0x00 = z;
+	}
+	else
+	{
+		y->m_0x08 = z;
+		if (y == m_0x04->m_0x08)
+			m_0x04->m_0x08 = z;
+	}
+	for (x = z; x != m_0x04->m_0x04 && !x->m_0x04->m_0x20; )
+	{
+		if (x->m_0x04 == x->m_0x04->m_0x04->m_0x00)
+		{
+			y = x->m_0x04->m_0x04->m_0x08;
+			if (!y->m_0x20)
+			{
+				x->m_0x04->m_0x20 = true;
+				y->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				x = x->m_0x04->m_0x04;
+			}
+			else
+			{
+				if (x == x->m_0x04->m_0x08)
+				{
+					x = x->m_0x04;
+					fn_00556fd0(x);
+				}
+				x->m_0x04->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				fn_00558526(x->m_0x04->m_0x04);
+			}
+		}
+		else
+		{
+			y = x->m_0x04->m_0x04->m_0x00;
+			if (!y->m_0x20)
+			{
+				x->m_0x04->m_0x20 = true;
+				y->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				x = x->m_0x04->m_0x04;
+			}
+			else
+			{
+				if (x == x->m_0x04->m_0x00)
+				{
+					x = x->m_0x04;
+					fn_00558526(x);
+				}
+				x->m_0x04->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				fn_00556fd0(x->m_0x04->m_0x04);
+			}
+		}
+	}
+	m_0x04->m_0x04->m_0x20 = true;
+	return fn_005727a2_iterator(z);
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 

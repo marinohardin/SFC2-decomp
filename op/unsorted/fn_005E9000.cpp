@@ -98,3 +98,189 @@ fn_005e9771_object::fn_005e9771_object(const char& parg, char marg, const char& 
 	m_c = marg;
 	fn_005d6e96();
 }
+
+#include <utility>
+
+// HYPOTHESIS: a reduced declaration of unsorted/fn_005EA000.cpp's tree, for its iterator's
+// increment (0x005ea7c6), which this tree shares.
+class tTree_005ea14b {
+public:
+	class iterator {
+	public:
+		void fn_005ea7c6();
+	};
+};
+
+// HYPOTHESIS: the tree erase of 0x005ea1fe, for a tree whose 24-byte value is destroyed by
+// 0x005bb6fc.
+class fn_005e98a6_tree {
+public:
+	struct tValue {
+		void fn_005bb6fc();
+		int m_00[6];
+	};
+	struct tNode {
+		tNode *m_left;
+		tNode *m_parent;
+		tNode *m_right;
+		tValue m_value;
+		char m_color;
+		char m_isnil;
+	};
+	class iterator {
+	public:
+		iterator() {}
+		iterator(tNode *node) : m_node(node) {}
+		iterator operator++(int)
+			{iterator tmp = *this; ((tTree_005ea14b::iterator *)this)->fn_005ea7c6(); return tmp; }
+		tNode *m_node;
+	};
+
+	iterator fn_005e98a6(iterator p);
+	void fn_00556fd0(tNode *x);
+	void fn_00558526(tNode *x);
+	static tNode *Min(tNode *p)
+		{while (!p->m_left->m_isnil)
+			p = p->m_left;
+		return p; }
+	static tNode *Max(tNode *p)
+		{while (!p->m_right->m_isnil)
+			p = p->m_right;
+		return p; }
+
+	int m_00;
+	tNode *m_head;
+	tNode *m_nil;
+	bool m_multi;
+	int m_size;
+};
+
+// FUNCTION: STARFLEETOP 0x005e98a6
+fn_005e98a6_tree::iterator fn_005e98a6_tree::fn_005e98a6(iterator p)
+{
+	tNode *x;
+	tNode *y = (p++).m_node;
+	tNode *z = y;
+	if (y->m_left == m_nil)
+		x = y->m_right;
+	else if (y->m_right == m_nil)
+		x = y->m_left;
+	else
+		y = Min(y->m_right), x = y->m_right;
+	if (y != z)
+	{
+		z->m_left->m_parent = y;
+		y->m_left = z->m_left;
+		if (y == z->m_right)
+			x->m_parent = y;
+		else
+		{
+			x->m_parent = y->m_parent;
+			y->m_parent->m_left = x;
+			y->m_right = z->m_right;
+			z->m_right->m_parent = y;
+		}
+		if (m_head->m_parent == z)
+			m_head->m_parent = y;
+		else if (z->m_parent->m_left == z)
+			z->m_parent->m_left = y;
+		else
+			z->m_parent->m_right = y;
+		y->m_parent = z->m_parent;
+		std::swap(y->m_color, z->m_color);
+		y = z;
+	}
+	else
+	{
+		x->m_parent = y->m_parent;
+		if (m_head->m_parent == z)
+			m_head->m_parent = x;
+		else if (z->m_parent->m_left == z)
+			z->m_parent->m_left = x;
+		else
+			z->m_parent->m_right = x;
+		if (m_head->m_left != z)
+			;
+		else if (z->m_right == m_nil)
+			m_head->m_left = z->m_parent;
+		else
+			m_head->m_left = Min(x);
+		if (m_head->m_right != z)
+			;
+		else if (z->m_left == m_nil)
+			m_head->m_right = z->m_parent;
+		else
+			m_head->m_right = Max(x);
+	}
+	if (y->m_color == 1)
+	{
+		while (x != m_head->m_parent && x->m_color == 1)
+			if (x == x->m_parent->m_left)
+			{
+				tNode *w = x->m_parent->m_right;
+				if (w->m_color == 0)
+				{
+					w->m_color = 1;
+					x->m_parent->m_color = 0;
+					fn_00556fd0(x->m_parent);
+					w = x->m_parent->m_right;
+				}
+				if (w->m_left->m_color == 1 && w->m_right->m_color == 1)
+				{
+					w->m_color = 0;
+					x = x->m_parent;
+				}
+				else
+				{
+					if (w->m_right->m_color == 1)
+					{
+						w->m_left->m_color = 1;
+						w->m_color = 0;
+						fn_00558526(w);
+						w = x->m_parent->m_right;
+					}
+					w->m_color = x->m_parent->m_color;
+					x->m_parent->m_color = 1;
+					w->m_right->m_color = 1;
+					fn_00556fd0(x->m_parent);
+					break;
+				}
+			}
+			else
+			{
+				tNode *w = x->m_parent->m_left;
+				if (w->m_color == 0)
+				{
+					w->m_color = 1;
+					x->m_parent->m_color = 0;
+					fn_00558526(x->m_parent);
+					w = x->m_parent->m_left;
+				}
+				if (w->m_right->m_color == 1 && w->m_left->m_color == 1)
+				{
+					w->m_color = 0;
+					x = x->m_parent;
+				}
+				else
+				{
+					if (w->m_left->m_color == 1)
+					{
+						w->m_right->m_color = 1;
+						w->m_color = 0;
+						fn_00556fd0(w);
+						w = x->m_parent->m_left;
+					}
+					w->m_color = x->m_parent->m_color;
+					x->m_parent->m_color = 1;
+					w->m_left->m_color = 1;
+					fn_00558526(x->m_parent);
+					break;
+				}
+			}
+		x->m_color = 1;
+	}
+	y->m_value.fn_005bb6fc();
+	operator delete(y);
+	--m_size;
+	return p;
+}

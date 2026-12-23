@@ -168,6 +168,124 @@ template<> std::_Tree<long, fn_005ccf51_value, fn_005cd8af_kfn, std::less<long>,
 	return ( _P );
 }
 
+// HYPOTHESIS: the tree _Insert of 0x005fb867, for an int key; 0x005cdd81 copies the value.
+struct fn_005cdb52_key
+{
+	int m_0x00;
+};
+
+struct fn_005cdb52_node
+{
+	fn_005cdb52_node* m_0x00;
+	fn_005cdb52_node* m_0x04;
+	fn_005cdb52_node* m_0x08;
+	fn_005cdb52_key m_0x0c;
+	char m_0x10[0x10];
+	bool m_0x20;
+	bool m_0x21;
+};
+
+struct fn_005cdb52_iterator
+{
+	fn_005cdb52_iterator() {}
+	fn_005cdb52_iterator(fn_005cdb52_node* p) : m_0x00(p) {}
+	fn_005cdb52_node* m_0x00;
+};
+
+class fn_005cdb52_map
+{
+public:
+	fn_005cdb52_iterator fn_005cdb52(fn_005cdb52_node* x, fn_005cdb52_node* y, fn_005cdb52_key* value);
+	char m_0x00[4];
+	fn_005cdb52_node* m_0x04;
+	fn_005cdb52_node* m_0x08;
+	bool m_0x0c;
+	int m_0x10;
+	void fn_00556fd0(fn_005cdb52_node* x);
+	void fn_00558526(fn_005cdb52_node* x);
+};
+
+void fn_005cdd81(fn_005cdb52_key* dest, fn_005cdb52_key* src);
+
+// FUNCTION: STARFLEETOP 0x005cdb52
+fn_005cdb52_iterator fn_005cdb52_map::fn_005cdb52(fn_005cdb52_node* x, fn_005cdb52_node* y, fn_005cdb52_key* value)
+{
+	fn_005cdb52_node* z = new fn_005cdb52_node;
+	z->m_0x20 = false;
+	z->m_0x21 = false;
+	z->m_0x04 = y;
+	z->m_0x00 = m_0x08;
+	z->m_0x08 = m_0x08;
+	fn_005cdd81(&z->m_0x0c, value);
+	++m_0x10;
+	if (y == m_0x04 || x != m_0x08 || value->m_0x00 < y->m_0x0c.m_0x00)
+	{
+		y->m_0x00 = z;
+		if (y == m_0x04)
+		{
+			m_0x04->m_0x04 = z;
+			m_0x04->m_0x08 = z;
+		}
+		else if (y == m_0x04->m_0x00)
+			m_0x04->m_0x00 = z;
+	}
+	else
+	{
+		y->m_0x08 = z;
+		if (y == m_0x04->m_0x08)
+			m_0x04->m_0x08 = z;
+	}
+	for (x = z; x != m_0x04->m_0x04 && !x->m_0x04->m_0x20; )
+	{
+		if (x->m_0x04 == x->m_0x04->m_0x04->m_0x00)
+		{
+			y = x->m_0x04->m_0x04->m_0x08;
+			if (!y->m_0x20)
+			{
+				x->m_0x04->m_0x20 = true;
+				y->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				x = x->m_0x04->m_0x04;
+			}
+			else
+			{
+				if (x == x->m_0x04->m_0x08)
+				{
+					x = x->m_0x04;
+					fn_00556fd0(x);
+				}
+				x->m_0x04->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				fn_00558526(x->m_0x04->m_0x04);
+			}
+		}
+		else
+		{
+			y = x->m_0x04->m_0x04->m_0x00;
+			if (!y->m_0x20)
+			{
+				x->m_0x04->m_0x20 = true;
+				y->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				x = x->m_0x04->m_0x04;
+			}
+			else
+			{
+				if (x == x->m_0x04->m_0x00)
+				{
+					x = x->m_0x04;
+					fn_00558526(x);
+				}
+				x->m_0x04->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				fn_00556fd0(x->m_0x04->m_0x04);
+			}
+		}
+	}
+	m_0x04->m_0x04->m_0x20 = true;
+	return fn_005cdb52_iterator(z);
+}
+
 // HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x005cde02.
 struct fn_005cde02_elem
 {
