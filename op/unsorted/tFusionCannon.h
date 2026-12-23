@@ -18,6 +18,7 @@ public:
 	virtual void vfunction103();
 	virtual float vfunction114(unsigned char param_1, int param_2, int param_3);
 	virtual float vfunction116(unsigned char param_1);
+	virtual float vfunction118(unsigned char param_1);
 	virtual void vfunction124(int param_1);
 	virtual int vfunction133();
 	virtual bool vfunction134();

@@ -110,6 +110,28 @@ float tFusionCannon::vfunction116(unsigned char param_1)
 	return 0.0f;
 }
 
+// FUNCTION: STARFLEETOP 0x004de588
+float tFusionCannon::vfunction118(unsigned char param_1)
+{
+	if (fWeaponType == 0x13)
+	{
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			return g_008564a4[0][param_1];
+		case 1:
+			return g_008564c8[0][param_1];
+		case 7:
+			return g_008564ec[0][param_1];
+		}
+	}
+	else if (param_1 < 3)
+	{
+		return g_00856510[0][param_1];
+	}
+	return 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x004de8ed
 float tFusionCannon::vfunction142(char param_1, unsigned char param_2)
 {
