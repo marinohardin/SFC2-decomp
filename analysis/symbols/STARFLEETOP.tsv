@@ -4431,7 +4431,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00491324	function	tESGLancePanel::tESGLancePanel	tESGLancePanel				rtti
 0x004913c2	function	fn_004913c2	tESGLancePanel				vtable
 0x00491464	function	fn_00491464	tESGLancePanel	?vfunction7@tESGLancePanel@@UAEXXZ	claim		none
-0x0049149d	function	tPhotonPanel::tPhotonPanel	tPhotonPanel				rtti
+0x0049149d	function	tPhotonPanel::tPhotonPanel	tPhotonPanel	??0tPhotonPanel@@QAE@PAVtBaseWeapon@@@Z	claim		rtti
 0x0049152a	function	fn_0049152a	tPPDPanel	?vfunction7@tPPDPanel@@UAEXXZ	claim		none
 0x00491563	function	fn_00491563	tPhotonPanel				vtable
 0x004916bc	function	tPlasmaPanel::tPlasmaPanel	tPlasmaPanel				rtti
