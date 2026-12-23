@@ -38,6 +38,79 @@ struct fn_005cd8af_kfn
 		{return (_X.first); }
 };
 
+// HYPOTHESIS: the tree _Insert of 0x005fb867, for an int key; 0x005cdd81 copies the value.
+struct fn_005cdb52_key
+{
+	int m_0x00;
+};
+
+struct fn_005cdb52_node
+{
+	fn_005cdb52_node* m_0x00;
+	fn_005cdb52_node* m_0x04;
+	fn_005cdb52_node* m_0x08;
+	fn_005cdb52_key m_0x0c;
+	char m_0x10[0x10];
+	bool m_0x20;
+	bool m_0x21;
+};
+
+struct fn_005cdb52_iterator
+{
+	fn_005cdb52_iterator() {}
+	fn_005cdb52_iterator(fn_005cdb52_node* p) : m_0x00(p) {}
+	void fn_0042dcfb();
+	fn_005cdb52_node* m_0x00;
+};
+
+struct fn_005cd814_result
+{
+	fn_005cd814_result(const fn_005cdb52_iterator& a, bool b) : first(a), second(b) {}
+	fn_005cdb52_iterator first;
+	bool second;
+};
+
+class fn_005cdb52_map
+{
+public:
+	fn_005cd814_result fn_005cd814(fn_005cdb52_key& value);
+	fn_005cdb52_iterator fn_005cdb52(fn_005cdb52_node* x, fn_005cdb52_node* y, fn_005cdb52_key* value);
+	char m_0x00[4];
+	fn_005cdb52_node* m_0x04;
+	fn_005cdb52_node* m_0x08;
+	bool m_0x0c;
+	int m_0x10;
+	void fn_00556fd0(fn_005cdb52_node* x);
+	void fn_00558526(fn_005cdb52_node* x);
+};
+
+// HYPOTHESIS: the tree's single-element insert, as 0x004d2c20, for an int key.
+// FUNCTION: STARFLEETOP 0x005cd814
+fn_005cd814_result fn_005cdb52_map::fn_005cd814(fn_005cdb52_key& value)
+{
+	fn_005cdb52_node* x = m_0x04->m_0x04;
+	fn_005cdb52_node* y = m_0x04;
+	bool comp = true;
+	while (x != m_0x08)
+	{
+		y = x;
+		comp = value.m_0x00 < x->m_0x0c.m_0x00;
+		x = comp ? x->m_0x00 : x->m_0x08;
+	}
+	if (m_0x0c)
+		return fn_005cd814_result(fn_005cdb52(x, y, &value), true);
+	fn_005cdb52_iterator j(y);
+	if (!comp)
+		;
+	else if (j.m_0x00 == m_0x04->m_0x00)
+		return fn_005cd814_result(fn_005cdb52(x, y, &value), true);
+	else
+		j.fn_0042dcfb();
+	if (j.m_0x00->m_0x0c.m_0x00 < value.m_0x00)
+		return fn_005cd814_result(fn_005cdb52(x, y, &value), true);
+	return fn_005cd814_result(j, false);
+}
+
 // HYPOTHESIS: the library's single-element tree erase, for the tree of that value.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x005cd8af
@@ -167,43 +240,6 @@ template<> std::_Tree<long, fn_005ccf51_value, fn_005cd8af_kfn, std::less<long>,
 	--*(size_type*)( (char*)this + 0x10 );
 	return ( _P );
 }
-
-// HYPOTHESIS: the tree _Insert of 0x005fb867, for an int key; 0x005cdd81 copies the value.
-struct fn_005cdb52_key
-{
-	int m_0x00;
-};
-
-struct fn_005cdb52_node
-{
-	fn_005cdb52_node* m_0x00;
-	fn_005cdb52_node* m_0x04;
-	fn_005cdb52_node* m_0x08;
-	fn_005cdb52_key m_0x0c;
-	char m_0x10[0x10];
-	bool m_0x20;
-	bool m_0x21;
-};
-
-struct fn_005cdb52_iterator
-{
-	fn_005cdb52_iterator() {}
-	fn_005cdb52_iterator(fn_005cdb52_node* p) : m_0x00(p) {}
-	fn_005cdb52_node* m_0x00;
-};
-
-class fn_005cdb52_map
-{
-public:
-	fn_005cdb52_iterator fn_005cdb52(fn_005cdb52_node* x, fn_005cdb52_node* y, fn_005cdb52_key* value);
-	char m_0x00[4];
-	fn_005cdb52_node* m_0x04;
-	fn_005cdb52_node* m_0x08;
-	bool m_0x0c;
-	int m_0x10;
-	void fn_00556fd0(fn_005cdb52_node* x);
-	void fn_00558526(fn_005cdb52_node* x);
-};
 
 void fn_005cdd81(fn_005cdb52_key* dest, fn_005cdb52_key* src);
 

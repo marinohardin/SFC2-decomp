@@ -3,7 +3,29 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <string>
+
 #include "Common/Log/LogStream.h"
+
+// HYPOTHESIS: six global std::strings; their names are not known.
+// MATCH-ONLY: each is an array of one, so that fn_005b6f26 returns its address by its name.
+// FUNCTION: STARFLEETOP 0x005b6bd9
+std::string g_00c388a0[1] = { "ListeningPost" };
+
+// FUNCTION: STARFLEETOP 0x005b6c3f
+std::string g_00c38888[1] = { "BaseStation" };
+
+// FUNCTION: STARFLEETOP 0x005b6ca5
+std::string g_00c38878[1] = { "BattleStation" };
+
+// FUNCTION: STARFLEETOP 0x005b6d0b
+std::string g_00c38868[1] = { "StarBase" };
+
+// FUNCTION: STARFLEETOP 0x005b6d71
+std::string g_00c38858[1] = { "Weapons Platform" };
+
+// FUNCTION: STARFLEETOP 0x005b6dd7
+std::string g_00c38848[1] = { "Unknown Base Type" };
 
 // FUNCTION: STARFLEETOP 0x005b6edd
 // HYPOTHESIS: maps a ship class type to its bit flag; names of the types are not recovered.
@@ -26,14 +48,6 @@ long __stdcall fn_005b6edd( long classType )
 		return 0;
 	}
 }
-
-// HYPOTHESIS: the six 16-byte globals' type is not recovered.
-extern char g_00c38848[0x10];
-extern char g_00c38858[0x10];
-extern char g_00c38868[0x10];
-extern char g_00c38878[0x10];
-extern char g_00c38888[0x10];
-extern char g_00c388a0[0x10];
 
 // FUNCTION: STARFLEETOP 0x005b6f26
 // HYPOTHESIS: the argument is a ship class bit flag as fn_005b6edd returns it.

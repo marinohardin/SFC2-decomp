@@ -17,3 +17,9 @@ nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersRequest()
 
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x00553a70 ??1tUpdateCharactersRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x00553aa5
+nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
+	: tRequestWithResponse( replyAddress, param_2 )
+{
+}

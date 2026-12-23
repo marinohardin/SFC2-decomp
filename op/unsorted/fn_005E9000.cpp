@@ -108,8 +108,64 @@ public:
 	class iterator {
 	public:
 		void fn_005ea7c6();
+		void fn_005ea78b();
 	};
 };
+
+#include <map>
+#include "unsorted/tHexPoint.h"
+
+// HYPOTHESIS: a reduced declaration of unsorted/fn_005EA000.cpp's second tree, for its _Insert
+// (0x005ea4a1), which the map below shares.
+class tTree_005ea4a1 {
+public:
+	struct tValue;
+	struct tNode;
+	class iterator {
+	public:
+		iterator(tNode *node) : m_node(node) {}
+		tNode *m_node;
+	};
+
+	iterator fn_005ea4a1(tNode *x, tNode *y, const tValue &v);
+};
+
+// HYPOTHESIS: the library's tree insert of std::map<int, tHexPoint>, as 0x005fb3df.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; _Insert and the
+// iterator's decrement are called by the names their addresses have.
+// FUNCTION: STARFLEETOP 0x005e980b
+template<> std::_Tree<int, std::pair<const int, tHexPoint>, std::map<int, tHexPoint>::_Kfn, std::less<int>, std::allocator<tHexPoint> >::_Pairib std::_Tree<int, std::pair<const int, tHexPoint>, std::map<int, tHexPoint>::_Kfn, std::less<int>, std::allocator<tHexPoint> >::insert( const value_type& _V )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	// MATCH-ONLY: the nil node and _Multi are read from the object (+0x8, +0xc), where the original's library kept them.
+	while ( _X != *(_Nodeptr*)( (char*)this + 8 ) )
+	{
+		_Y = _X;
+		_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
+		_X = _Ans ? _Left( _X ) : _Right( _X );
+	}
+	if ( *( (char*)this + 0xc ) )
+		return ( _Pairib( *(iterator*)&((tTree_005ea4a1*)this)->fn_005ea4a1( (tTree_005ea4a1::tNode*)_X, (tTree_005ea4a1::tNode*)_Y, *(const tTree_005ea4a1::tValue*)&_V ), true ) );
+	iterator _P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
+		return ( _Pairib( *(iterator*)&((tTree_005ea4a1*)this)->fn_005ea4a1( (tTree_005ea4a1::tNode*)_X, (tTree_005ea4a1::tNode*)_Y, *(const tTree_005ea4a1::tValue*)&_V ), true ) );
+	else
+		((tTree_005ea14b::iterator*)&_P)->fn_005ea78b();
+	if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+		return ( _Pairib( *(iterator*)&((tTree_005ea4a1*)this)->fn_005ea4a1( (tTree_005ea4a1::tNode*)_X, (tTree_005ea4a1::tNode*)_Y, *(const tTree_005ea4a1::tValue*)&_V ), true ) );
+	return ( _Pairib( _P, false ) );
+}
+
+// MATCH-ONLY: the caller of 0x005e980b is not rebuilt here; VC6 emits the specialization only
+// once the class is instantiated. Not a function of the original.
+void fn_emit_005e980b( std::map<int, tHexPoint>& m, const std::map<int, tHexPoint>::value_type& v )
+{
+	m.insert( v );
+}
 
 // HYPOTHESIS: the tree erase of 0x005ea1fe, for a tree whose 24-byte value is destroyed by
 // 0x005bb6fc.
