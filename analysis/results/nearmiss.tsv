@@ -52,7 +52,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00427145	FUN_00427145	unsorted/fn_00427000.cpp	structural	78.182	4	0	
 0x00427fb2	tOfficerList::tOfficerList	unsorted/fn_00427382.cpp	structural	56.514	31	0	
 0x00428096	tOfficerList::~tOfficerList	unsorted/fn_00427382.cpp	structural	24.977	42	0	
-0x004282c7	tTransporterHoldItem::tTransporterHoldItem	unsorted/tTransporterHoldItem.cpp	structural	70.118	10	0	
 0x00429d06	FUN_00429d06	unsorted/tClientCharacter.cpp	reference-only	99.969	1	3	unnamed: no symbol yet at 0x006fd600
 0x00429f0d	tClientCharacter::vfunction2	unsorted/tClientCharacter.cpp	structural	1.066	421	0	
 0x0042a165	tClientCharacter::vfunction3	unsorted/tClientCharacter.cpp	structural	0.000	345	0	

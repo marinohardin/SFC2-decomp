@@ -4636,6 +4636,15 @@
    "exact": true,
    "recorded": "2026-12-14"
   },
+  "0x00412f67": {
+   "name": "tPhysicalEntity::tPhysicalEntity",
+   "symbol": "??0tPhysicalEntity@@QAE@XZ",
+   "unit": "unsorted/fn_00412F67.cpp",
+   "size": 333,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004130d0": {
    "name": "FUN_004130d0",
    "symbol": "?fn_004130d0@tPhysicalEntity@@QAE?AUtPoint3@@XZ",
@@ -4959,6 +4968,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-27"
+  },
+  "0x004140fc": {
+   "name": "tPhysicalEntity::vfunction48",
+   "symbol": "?vfunction48@tPhysicalEntity@@UAEXXZ",
+   "unit": "unsorted/fn_00414000.cpp",
+   "size": 258,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004141fe": {
    "name": "tPhysicalEntity::vfunction23",
@@ -8358,9 +8376,9 @@
    "symbol": "?_Construct@std@@YAXPAUtTransporterHoldItem@@ABU2@@Z",
    "unit": "unsorted/tTransporterHoldItem.cpp",
    "size": 49,
-   "score": 70.118,
-   "exact": false,
-   "recorded": "2026-11-19"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004282f8": {
    "name": "tTransporterHoldItem::vfunction3",
@@ -12399,6 +12417,15 @@
    "symbol": "??0tWarpEngine@@QAE@PAVfn_owner_type@@PAVtIndividualShipSystem@@PAHH@Z",
    "unit": "unsorted/tWarpEngine.cpp",
    "size": 167,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x00439207": {
+   "name": "tImpulseEngine::tImpulseEngine",
+   "symbol": "??0tImpulseEngine@@QAE@PAVfn_owner_type@@PAVtIndividualShipSystem@@PAHH@Z",
+   "unit": "unsorted/tImpulseEngine.cpp",
+   "size": 153,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-23"
@@ -18126,6 +18153,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-10"
+  },
+  "0x00456d81": {
+   "name": "tTransporterHoldItem::tTransporterHoldItem",
+   "symbol": "?fn_00456d81@tNetMsg_kTransportMen@@QAEXHH@Z",
+   "unit": "unsorted/tNetMsg_kTransportMen.cpp",
+   "size": 140,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004572d6": {
    "name": "FUN_004572d6",
@@ -29808,6 +29844,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-14"
+  },
+  "0x004c9015": {
+   "name": "tPushToggle::vfunction42_for_tButton",
+   "symbol": "?vfunction42@tPushToggle@@UAEXXZ",
+   "unit": "unsorted/tPushToggle.cpp",
+   "size": 128,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004c91b0": {
    "name": "tPushToggle::vfunction8_for_tButton",
@@ -62118,6 +62163,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-15"
+  },
+  "0x005954b7": {
+   "name": "FUN_005954b7",
+   "symbol": "?fn_005954b7@tGetCharacters@nAsyncCharacterProcedures@@QAEXPBVtBuffer@nDataStore@@@Z",
+   "unit": "unsorted/fn_005953D9.cpp",
+   "size": 189,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x005956a2": {
    "name": "nAsyncCharacterProcedures::tGetCharactersForUpdate::scalar_deleting_destructor",
