@@ -46,6 +46,15 @@ void tPhaserA::vfunction65(char param_1)
     vfunction124(fHolding);
 }
 
+// FUNCTION: STARFLEETOP 0x004e46ae
+void tPhaserA::vfunction124(int param_1)
+{
+    fHolding = param_1;
+    float value = (4 - param_1) * fMainWeaponPowerRequest;
+    vfunction71(param_1 * g_007a82bc);
+    field_34 = value;
+}
+
 // FUNCTION: STARFLEETOP 0x004e46f4
 float tPhaserA::vfunction143(char param_1, unsigned char param_2)
 {
