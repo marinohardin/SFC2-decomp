@@ -6519,8 +6519,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004da20b	function	fn_004da20b	tDisruptorTube	?vfunction65@tDisruptorTube@@UAEXD@Z	claim		none
 0x004da27f	function	fn_004da27f	tDisruptorTube	?vfunction142@tDisruptorTube@@UAEMDE@Z	claim		none
 0x004da2d8	function	fn_004da2d8	tDisruptorTube	?vfunction143@tDisruptorTube@@UAEMDE@Z	claim		none
-0x004da331	function	fn_004da331					none
-0x004da4b6	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004da4b6@tDisruptorTube@@QAEXM@Z	callers		rtti
+0x004da331	function	fn_004da331		?fn_004da331@tDisruptorTube@@QAEHXZ	add		none
+0x004da4b6	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004da4b6@tDisruptorTube@@QAEXM@Z	claim		rtti
 0x004da651	function	fn_004da651					none
 0x004da7c5	function	fn_004da7c5					none
 0x004da7cf	function	fn_004da7cf					none
