@@ -17,6 +17,9 @@ public:
 	// 0x004dacb8: (owner, a four-integer value), as tPlasmaLauncher's constructor.
 	tDroneRack(int param_1, fn_004e1e99_arg* param_2);
 
+	// HYPOTHESIS: launches a drone; slot 136 calls it on this with 0.
+	void fn_004db420(float param_1);
+
 	// HYPOTHESIS: sets the number held in field_474; the name is not known.
 	void fn_004db077(int param_1);
 
@@ -43,6 +46,7 @@ public:
 	virtual float vfunction118(unsigned char param_1);
 	virtual float vfunction135(unsigned char param_1);
 	virtual void vfunction124(int param_1);
+	virtual int vfunction136(char param_1);
 	virtual void vfunction148();
 	virtual int vfunction149();
 

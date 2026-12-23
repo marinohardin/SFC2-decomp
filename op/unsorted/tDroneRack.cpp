@@ -1,6 +1,11 @@
 #include "unsorted/tDroneRack.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tObject_0090b730.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tScrollText_Base.h"
 
 void fn_0040e9df(long *value, tSFCStream &s, unsigned char mode, char *name);
 void fn_0040eac3(unsigned char *value, tSFCStream &s, unsigned char mode, char *name);
@@ -234,4 +239,54 @@ void tDroneRack::vfunction148()
 int tDroneRack::vfunction149()
 {
 	return g_00855ff0[field_470];
+}
+
+// Included here: above, they change the code of mStreamOutSystemSpecificData.
+#include "unsorted/tSensorGroupSystem.h"
+
+// HYPOTHESIS: data the scrolling text takes by address as its third argument; its type is not
+// known, and tScrollText_Base declares that argument as a long.
+extern const char g_007a6a58[];
+extern tEntityMgr g_008e1060;
+extern tScrollText_Base* g_0096908c;
+
+// HYPOTHESIS: the answers are the status codes of 0x004d87e3; 1 is too near.
+// FUNCTION: STARFLEETOP 0x004db2eb
+int tDroneRack::vfunction136(char param_1)
+{
+	int status = fn_004d87e3(0);
+	if (status != 0x200)
+		return status;
+
+	// HYPOTHESIS: the object at 0x2c is the owner's tShipSystems, whose slot 80 is the helm
+	// and slot 85 the sensors.
+	fn_owner_slot79_result *helm = (fn_owner_slot79_result *)((tShipSystems *)field_2c)->vfunction80();
+	if (helm && helm->fn_0043c019())
+	{
+		tID id = ((tEntity *)((tShipSystems *)field_2c)->vfunction108())->fID;
+		if (((tObject_00525081 *)&g_008e1060)->fn_00525081() == id)
+			g_0096908c->vfunction5("ErraticSeeking", 0, (long)g_007a6a58, 0.25f);
+		return 4;
+	}
+
+	if (!vfunction134())
+		return 8;
+
+	tSensorGroupSystem *sensors = (tSensorGroupSystem *)((tShipSystems *)field_2c)->vfunction85();
+	if (sensors && !sensors->field_18c)
+	{
+		tID id = ((tEntity *)((tShipSystems *)field_2c)->vfunction108())->fID;
+		if (((tObject_00525081 *)&g_008e1060)->fn_00525081() == id)
+			g_0096908c->vfunction5("NoLockOn", 0, (long)g_007a6a58, 0.25f);
+		return 0x40;
+	}
+
+	if (fTarget == -1 || vfunction140() == 5)
+		return 0x40;
+
+	if (g_008e1060.mGetDistanceFromEntities((const tEntity *)vfunction33(), vfunction34()) < 5.0f)
+		return 1;
+
+	fn_004db420(0.0f);
+	return 0;
 }
