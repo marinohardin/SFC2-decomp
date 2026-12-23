@@ -30,6 +30,9 @@ public:
 	// 0x004c1ab0: posts the message field_1ac when the list is open and closes it
 	// (fn_004c1d76), else posts it, marks the list open and fills it (fn_004c1b21).
 	virtual void vfunction43( tPoint pt );
+	// 0x004c1e05, slot 0 of the tNotifiee part at +0x110: the list data changed, was set, shown
+	// or hidden.
+	virtual void vfunction1( long param_1 );
 
 	// 0x004c1b21: when the list is open, deletes its items and creates one tDropItem
 	// (0x1ac bytes) for each visible entry of field_1b0, passing a tPoint by value.
