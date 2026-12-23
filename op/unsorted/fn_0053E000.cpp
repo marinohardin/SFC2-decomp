@@ -7,11 +7,9 @@
 
 #include "unsorted/tCharacterScore.h"
 
-// HYPOTHESIS: the out-of-line element copy construction 0x0053e4e3 (the library's _Construct).
-void fn_0053e4e3( tCharacterScore* dst, const tCharacterScore& src );
-
 // MATCH-ONLY: the library's copy constructor of std::vector< tCharacterScore > (0x20-byte
 // elements), written out as the instance's explicit specialization so that it has source lines here.
+// 0x0053e4e3 is the library's _Construct for the element.
 // FUNCTION: STARFLEETOP 0x0053e2ce
 template<>
 std::vector< tCharacterScore >::vector( const std::vector< tCharacterScore >& x )
@@ -22,7 +20,7 @@ std::vector< tCharacterScore >::vector( const std::vector< tCharacterScore >& x 
 	tCharacterScore* src = x._First;
 	tCharacterScore* dst = _First;
 	for( ; src != last; ++dst, ++src )
-		fn_0053e4e3( dst, *src );
+		std::_Construct( dst, *src );
 	_Last = dst;
 	_End = dst;
 }

@@ -1,3 +1,20 @@
+#include <vector>
+#include "unsorted/tMetaMapHex.h"
+
+// HYPOTHESIS: a reduced declaration of unsorted/fn_0054B3B5.cpp's vector, for its destructor.
+class fn_0054b3b5_Vec
+{
+public:
+	void fn_0054b3b5();
+};
+
+// MATCH-ONLY: the destructor is called by the name 0x0054b3b5 is claimed under; VC6 would
+// otherwise emit a copy of it here.
+template<> inline std::vector< tMetaMapHex >::~vector()
+{
+	( (fn_0054b3b5_Vec*)this )->fn_0054b3b5();
+}
+
 #include "unsorted/nStoredProcedureArguments__tAllMetaMapHexesRequest.h"
 
 namespace nStoredProcedureArguments
