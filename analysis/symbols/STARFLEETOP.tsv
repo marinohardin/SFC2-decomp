@@ -9480,7 +9480,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00545721	function	fn_00545721					none
 0x00545737	function	tShip::tShip	tShip	??0tShip@@QAE@XZ	claim		rtti
 0x00545806	function	tShip::tShip	tShip				rtti
-0x0054595b	function	fn_0054595b	tShip				vtable
+0x0054595b	function	fn_0054595b	tShip	?StreamOut@tShip@@UBEXAAVtOutput@nDataStore@@@Z	claim		vtable
 0x00545a17	function	fn_00545a17	tShip				vtable
 0x00545ad1	function	fn_00545ad1	tShip				vtable
 0x00545d13	function	fn_00545d13	tShip				vtable
