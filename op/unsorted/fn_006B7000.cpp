@@ -206,6 +206,111 @@ void Draw16BitRunLenSpriteTo16BitSurface(tGLRectI clip, void *bits, long pitch, 
 	}
 }
 
+// The 24-bit form: the run byte of the 8-bit form, with three bytes to a pixel.
+// HYPOTHESIS: the repeated pixel is a three-byte struct on the stack; RGBTRIPLE is a guess at its type.
+// FUNCTION: STARFLEETOP 0x006b74e0
+void Draw24BitRunLenSpriteTo24BitSurface(tGLRectI clip, void *bits, long pitch, int x, int y, int srcX, int srcY, int width, int height, const void *rows)
+{
+	tGLRectI srcRect;
+	tGLRectI clipSrc;
+
+	x -= srcX;
+	y -= srcY;
+
+	srcRect.left = srcX;
+	srcRect.right = srcX + width;
+	srcRect.top = srcY;
+	srcRect.bottom = srcY + height;
+
+	clipSrc.left = clip.left - x;
+	clipSrc.top = clip.top - y;
+	clipSrc.right = clipSrc.left + clip.mWidth();
+	clipSrc.bottom = clipSrc.top + clip.mHeight();
+
+	if (srcRect.left < clipSrc.left)
+		srcRect.left = clipSrc.left;
+	if (srcRect.top < clipSrc.top)
+		srcRect.top = clipSrc.top;
+	if (srcRect.right > clipSrc.right)
+		srcRect.right = clipSrc.right;
+	if (srcRect.bottom > clipSrc.bottom)
+		srcRect.bottom = clipSrc.bottom;
+
+	if (srcRect.left < srcRect.right && srcRect.top < srcRect.bottom)
+	{
+		bits = (unsigned char *)bits + ((srcRect.top + y) * pitch + x * 3);
+		const unsigned char *const *row = (const unsigned char *const *)rows + srcRect.top;
+		for (int i = srcRect.top; i < srcRect.bottom; i++)
+		{
+			const unsigned char *data = *row++;
+			int pos = 0;
+			unsigned char *dst = (unsigned char *)bits;
+			while (pos < srcRect.right)
+			{
+				unsigned char code = *data++;
+				int length = code & 0x3f;
+				bool repeat = (code & 0x40) != 0;
+				bool transparent = (code & 0x80) != 0;
+				if (pos + length <= srcRect.left)
+				{
+					if (!repeat)
+						data += length * 3;
+					else if (!transparent)
+						data += 3;
+					dst += length * 3;
+				}
+				else if (transparent)
+				{
+					dst += length * 3;
+				}
+				else
+				{
+					int skip;
+					if (pos < srcRect.left)
+						skip = srcRect.left - pos;
+					else
+						skip = 0;
+					dst += skip * 3;
+					int count;
+					if (pos + length <= srcRect.right)
+						count = length - skip;
+					else
+						count = srcRect.right - skip - pos;
+					if (repeat)
+					{
+						RGBTRIPLE pixel;
+						pixel.rgbtBlue = data[0];
+						pixel.rgbtGreen = data[1];
+						pixel.rgbtRed = data[2];
+						data += 3;
+						while (count-- > 0)
+						{
+							dst[0] = pixel.rgbtBlue;
+							dst[1] = pixel.rgbtGreen;
+							dst[2] = pixel.rgbtRed;
+							dst += 3;
+						}
+					}
+					else
+					{
+						data += skip * 3;
+						while (count-- > 0)
+						{
+							dst[0] = data[0];
+							dst[1] = data[1];
+							dst[2] = data[2];
+							data += 3;
+							dst += 3;
+						}
+					}
+				}
+				pos += length;
+			}
+			bits = (unsigned char *)bits + pitch;
+		}
+	}
+}
+
 // The devices and modes are not declared as types; a device's first mode is at +0x148 and the
 // next device at +0x14c, and a mode's next one at +0xa4.
 // FUNCTION: STARFLEETOP 0x006b7900
