@@ -47,7 +47,7 @@ class tString
 		static void* mGetMemory(int32 size);
 		static void	mFreeMemory(void* ptr, int32 id=0);
 
-		void 	mInitInstanceControl(void);
+		void 	mInitInstanceControl(void) throw();	// MATCH-ONLY: throw(), see tstring.cpp
 		int32 	mExpansionRoom(const char *s);
 		int32 	mExpansionRoom(const iBasicStringElement *s);
 		int32 	mExpansionRoom(int32 size);
@@ -64,16 +64,25 @@ class tString
 		tString(fn_eInlineTwin);
 		// MATCH-ONLY: the same twin for tString(const tString &) (0x00623390), which substr inlines.
 		tString(const tString &s, fn_eInlineTwin);
-		// MATCH-ONLY: the inline twins of mInitInstanceControl() (0x006230b0) and operator=(const tString &),
-		// the levels those two constructors inline in turn.
+		// MATCH-ONLY: the inline twin of mInitInstanceControl() (0x006230b0), which those constructors inline in turn.
 		void	mInitInstanceControl(fn_eInlineTwin);
-		tString&	fn_Assign(const tString &s, fn_eInlineTwin);
+		// MATCH-ONLY: a second twin of tString(const tString &), for mStrICmp, where operator= stays a call.
+		tString(fn_eInlineTwin, const tString &s);
 
 	public:
 		class 	iterator;
 		friend 	iterator;
 		// MATCH-ONLY: the original (/Ob2) inlines operator= and the constructors into NumToString; written out there, they need this access.
 		friend void NumToString(tString &destStr, int32 data, int32s minDigits);
+#ifdef fn_tstring_cpp
+		// MATCH-ONLY: the inline twin of tString(const iBasicStringElement) (0x006232f0), which StringToNum inlines,
+		// and its access to the twins. Only tstring.cpp sees them: one more declaration in this class changes the
+		// code VC6 generates for 0x004dae0e, whose unit includes this header.
+		tString(const iBasicStringElement c, fn_eInlineTwin);
+		friend int32 StringToNum(char *str);
+		// MATCH-ONLY: a second twin of tString(const char *), for NumToString, where StrLen stays a call.
+		tString(fn_eInlineTwin, const char *s);
+#endif
 
 		tString(const char *s);
 		tString(const char *s, int32u length);
@@ -179,6 +188,10 @@ class tString
 				void					fn_PostIncrement(fn_eInlineTwin);
 				// MATCH-ONLY: the inline twin of operator+ (0x00625430), which find inlines.
 				iterator				fn_Add(int32 n, fn_eInlineTwin);
+#ifdef fn_tstring_cpp
+				// MATCH-ONLY: the inline twin of operator++(int) (0x006254f0), which StringToNum inlines.
+				iterator				fn_PostIncrementCopied();
+#endif
 
 				iBasicStringElement&	operator*();
 				iterator				operator+(int32 n);
