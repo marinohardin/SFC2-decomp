@@ -2,6 +2,7 @@
 // Evidence:  page (original file unknown)
 
 #include "unsorted/tGDISurfMgr.h"
+#include "unsorted/tGDISurface.h"
 #include "unsorted/tGLPixFmt.h"
 #include "unsorted/tGLSurface.h"
 #include "unsorted/tGLSurfMgr.h"
@@ -87,6 +88,186 @@ inline void tGDISurfMgr::mDone()
 	}
 
 	gOSDisplayMgr.mDone();
+}
+
+// FUNCTION: STARFLEETOP 0x006b2e40
+tGLSurface *tGDISurfMgr::mCreateSurface( const tGLPixFmt &pixFmt, unsigned int kWidth, unsigned int kHeight, unsigned char bMakeNative )
+{
+	if ( !bMakeNative )
+		return ( (tGLSurfMgr *)this )->tGLSurfMgr::mCreateSurface( pixFmt, kWidth, kHeight, bMakeNative );
+
+	unsigned long rMask, gMask, bMask;
+	unsigned int kBitDepth = pixFmt.field_0038;
+	// HYPOTHESIS: the original called an inline accessor of tGLPixFmt in each case; its header
+	// declares none. Comparing the member itself makes the compiler share the constant 8.
+	tGLPixFmt::ePixFmtID id;
+
+	switch ( kBitDepth )
+	{
+	case 8:
+		id = pixFmt.field_0034;
+		if ( id != 1 )
+		{
+			field_0004 = 7;
+			return 0;
+		}
+		bMask = 0;
+		gMask = 0;
+		rMask = 0;
+		break;
+	case 16:
+		id = pixFmt.field_0034;
+		if ( id != 2 )
+		{
+			field_0004 = 7;
+			return 0;
+		}
+		bMask = 0x1f;
+		gMask = 0x3e0;
+		rMask = 0x7c00;
+		break;
+	case 24:
+		id = pixFmt.field_0034;
+		if ( id != 7 )
+		{
+			field_0004 = 7;
+			return 0;
+		}
+		bMask = 0xff;
+		gMask = 0xff00;
+		rMask = 0xff0000;
+		break;
+	case 32:
+		id = pixFmt.field_0034;
+		if ( id != 8 )
+		{
+			field_0004 = 7;
+			return 0;
+		}
+		bMask = 0xff;
+		gMask = 0xff00;
+		rMask = 0xff0000;
+		break;
+	default:
+		field_0004 = 7;
+		return 0;
+	}
+
+	if ( kWidth == 0 )
+	{
+		field_0004 = 8;
+		return 0;
+	}
+
+	if ( kHeight == 0 )
+	{
+		field_0004 = 9;
+		return 0;
+	}
+
+	unsigned int bytesPerPixel = kBitDepth >> 3;
+	long pitch = ( ( kBitDepth * kWidth + 31 ) & ~31 ) >> 3;
+
+	if ( !fMemDC )
+	{
+		HDC hDC = GetDC( NULL );
+		fMemDC = CreateCompatibleDC( hDC );
+		ReleaseDC( NULL, hDC );
+		if ( !fMemDC )
+			return 0;
+	}
+
+	unsigned long imageSize = pitch * bytesPerPixel * kHeight;
+
+	struct
+	{
+		BITMAPINFOHEADER bmiHeader;
+		union
+		{
+			RGBQUAD bmiColors[256];
+			unsigned long bmiMasks[3];
+		};
+	} bmpInfo;
+
+	memset( &bmpInfo, 0, sizeof( bmpInfo ) );
+	bmpInfo.bmiHeader.biSize = sizeof( BITMAPINFOHEADER );
+	bmpInfo.bmiHeader.biWidth = kWidth;
+	bmpInfo.bmiHeader.biHeight = -(long)kHeight;
+	bmpInfo.bmiHeader.biPlanes = 1;
+	bmpInfo.bmiHeader.biBitCount = (WORD)kBitDepth;
+	bmpInfo.bmiHeader.biSizeImage = imageSize;
+
+	RGBQUAD aRGB[256];
+
+	switch ( kBitDepth )
+	{
+	case 8:
+	{
+		bmpInfo.bmiHeader.biCompression = BI_RGB;
+		bmpInfo.bmiHeader.biClrUsed = 256;
+		bmpInfo.bmiHeader.biClrImportant = 256;
+
+		struct
+		{
+			WORD palVersion;
+			WORD palNumEntries;
+			PALETTEENTRY palPalEntry[256];
+		} sysPal = { 0x300, 256 };
+
+		HDC hDC = GetDC( NULL );
+		GetSystemPaletteEntries( hDC, 0, 256, sysPal.palPalEntry );
+		ReleaseDC( NULL, hDC );
+
+		for ( int i = 0; i < 256; i++ )
+		{
+			BYTE red = sysPal.palPalEntry[i].peRed;
+			BYTE green = sysPal.palPalEntry[i].peGreen;
+			BYTE blue = sysPal.palPalEntry[i].peBlue;
+
+			bmpInfo.bmiColors[i].rgbRed = red;
+			aRGB[i].rgbRed = red;
+			bmpInfo.bmiColors[i].rgbGreen = green;
+			aRGB[i].rgbGreen = green;
+			bmpInfo.bmiColors[i].rgbBlue = blue;
+			aRGB[i].rgbBlue = blue;
+			bmpInfo.bmiColors[i].rgbReserved = 0;
+		}
+		break;
+	}
+	case 24:
+		bmpInfo.bmiHeader.biCompression = BI_RGB;
+		bmpInfo.bmiHeader.biClrUsed = 0;
+		bmpInfo.bmiHeader.biClrImportant = 0;
+		break;
+	case 16:
+	case 32:
+		bmpInfo.bmiHeader.biCompression = BI_RGB;
+		bmpInfo.bmiHeader.biClrUsed = 0;
+		bmpInfo.bmiHeader.biClrImportant = 0;
+		bmpInfo.bmiMasks[0] = bMask;
+		bmpInfo.bmiMasks[1] = gMask;
+		bmpInfo.bmiMasks[2] = rMask;
+		break;
+	}
+
+	void *pBmpBits = 0;
+	HBITMAP hBitmap = CreateDIBSection( fMemDC, (BITMAPINFO *)&bmpInfo, DIB_RGB_COLORS, &pBmpBits, NULL, 0 );
+	if ( !hBitmap )
+	{
+		field_0004 = 7;
+		return 0;
+	}
+
+	tGDISurface *surface = new tGDISurface( hBitmap, pixFmt, kWidth, kHeight, pitch, pBmpBits );
+	if ( !surface )
+	{
+		DeleteObject( hBitmap );
+		field_0004 = 4;
+		return 0;
+	}
+
+	field_0004 = 0;
+	return surface;
 }
 
 // HYPOTHESIS: a file static (0x00c7c5f8), the one manager dmpCreateGDISurfMgr returns.
