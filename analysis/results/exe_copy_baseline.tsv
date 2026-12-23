@@ -52,7 +52,6 @@ Common/Timer/HeartbeatTimer.cpp	??1tGuard@tOptex@@QAE@XZ
 Common/Timer/HeartbeatTimer.cpp	??1tOptex@@QAE@XZ
 Common/Timer/HeartbeatTimer.cpp	?Enter@tOptex@@QAEXXZ
 Tiger/tAudioFile.cpp	?Search_tMemoryPart@tMemoryPart@@SAPAV1@XZ
-Tiger/tFile.cpp	??0tCookie@@QAE@ABV0@@Z
 Tiger/tFile.cpp	??0tPath@@QAE@ABV0@@Z
 Tiger/tFile.cpp	??1tPath@@UAE@XZ
 Tiger/tStrMgrCore.cpp	?_Lbound@?$_Tree@JU?$pair@$$CBJJ@std@@U_Kfn@?$map@JJU?$less@J@std@@V?$allocator@J@2@@2@U?$less@J@2@V?$allocator@J@2@@std@@IBEPAU_Node@12@ABJ@Z
@@ -88,3 +87,6 @@ unsorted/tSWView3D.cpp	??1tGLPixFmt@@UAE@XZ
 unsorted/tSWView3D.cpp	??_GtGLPixFmt@@UAEPAXI@Z
 unsorted/tSysMemSurf.cpp	??1tGLPixFmt@@UAE@XZ
 unsorted/tSysMemSurf.cpp	??_GtGLPixFmt@@UAEPAXI@Z
+Tiger/tgfsys.cpp	??0tCookie@@QAE@ABV0@@Z
+unsorted/fn_00635000.cpp	??1tPath@@UAE@XZ
+unsorted/tPathIterParent.cpp	??1tPath@@UAE@XZ
