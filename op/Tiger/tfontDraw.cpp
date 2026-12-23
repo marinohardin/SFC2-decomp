@@ -1,14 +1,14 @@
 // Unit:      Tiger/tfontDraw.cpp
 #include "Tiger/tUniFont.h"
 
-// HYPOTHESIS: a clip rectangle; the four fields are left, top, right, bottom.
-struct tGLRectI
-{
-    int left;
-    int top;
-    int right;
-    int bottom;
-};
+#include "unsorted/tGLRectI.h"
+// The clip rectangle, tGLRectI, is in unsorted/tGLRectI.h; empty lines keep the line numbers.
+
+
+
+
+
+
 
 // HYPOTHESIS: a class of static drawing helpers.
 class tFontDraw
