@@ -76699,6 +76699,15 @@
    "exact": false,
    "recorded": "2026-11-17"
   },
+  "0x005f762d": {
+   "name": "FUN_005f762d",
+   "symbol": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+   "unit": "unsorted/fn_005F745F.cpp",
+   "size": 8,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x005f7635": {
    "name": "FUN_005f7635",
    "symbol": "?FUN_005f7635@fn_005f745f_object@@QAEXH@Z",

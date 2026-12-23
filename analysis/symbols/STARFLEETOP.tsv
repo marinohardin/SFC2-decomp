@@ -14973,7 +14973,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f7526	function	fn_005f7526		??0fn_005f74a6_entry@@QAE@ABU0@@Z	claim		none
 0x005f755c	function	fn_005f755c		?FUN_005f755c@fn_005f745f_object@@QAEXABUfn_0055fe12_value@@@Z	claim		none
 0x005f75a3	function	fn_005f75a3		?FUN_005f75a3@fn_005f745f_object@@QAE?AUfn_0055fe12_value@@XZ	claim		none
-0x005f762d	function	fn_005f762d		??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ	add		none
+0x005f762d	function	fn_005f762d		??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ	claim		none
 0x005f762d	folded	fn_005f762d		??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@std@@QAE@XZ	add		none
 0x005f7635	function	fn_005f7635		?FUN_005f7635@fn_005f745f_object@@QAEXH@Z	claim		none
 0x005f767d	function	fn_005f767d		?FUN_005f767d@fn_005f745f_object@@QAE?AUfn_005f7a4b_value@@XZ	claim		none

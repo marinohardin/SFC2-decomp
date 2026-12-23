@@ -8525,6 +8525,7 @@ address	size	symbol	source	modes	decorated
 0x005f7526	54	fn_005f74a6_entry::fn_005f74a6_entry(const fn_005f74a6_entry&)	unsorted/fn_005F745F.cpp	vc6	??0fn_005f74a6_entry@@QAE@ABU0@@Z
 0x005f755c	71	fn_005f745f_object::FUN_005f755c(const fn_0055fe12_value&)	unsorted/fn_005F745F.cpp	vc6 guest	?FUN_005f755c@fn_005f745f_object@@QAEXABUfn_0055fe12_value@@@Z
 0x005f75a3	138	fn_005f745f_object::FUN_005f75a3()	unsorted/fn_005F745F.cpp	partial	?FUN_005f75a3@fn_005f745f_object@@QAE?AUfn_0055fe12_value@@XZ
+0x005f762d	8	std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()	unsorted/fn_005F745F.cpp	vc6	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
 0x005f7635	72	fn_005f745f_object::FUN_005f7635(int)	unsorted/fn_005F745F.cpp	vc6 guest	?FUN_005f7635@fn_005f745f_object@@QAEXH@Z
 0x005f767d	88	fn_005f745f_object::FUN_005f767d()	unsorted/fn_005F745F.cpp	partial	?FUN_005f767d@fn_005f745f_object@@QAE?AUfn_005f7a4b_value@@XZ
 0x005f76d5	35	fn_005f745f_object::FUN_005f76d5()	unsorted/fn_005F745F.cpp	vc6 guest	?FUN_005f76d5@fn_005f745f_object@@QAE_NXZ
