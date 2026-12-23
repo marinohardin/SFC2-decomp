@@ -7,6 +7,9 @@
 #include "unsorted/tArea6Panel.h"
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/tVisObject.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
 
 class fn_004d3ef7_object;
 fn_004d3ef7_object *fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
@@ -15,6 +18,10 @@ fn_004d3ef7_object *fn_004d3232( long arg1, long arg2, long arg3, long arg4, lon
 // needs.
 class tMultiSelGroup : public tVisObject
 {
+public:
+	char fn_004bee26(int n);
+	void fn_004bee67(int n);
+	void fn_004beea7(int n);
 };
 
 // The panel's name: a pointer to a string.
@@ -45,6 +52,38 @@ tShieldsPanel::tShieldsPanel( tBaseWeapon *weapon )
 	fn_00491d91();
 }
 
+// FUNCTION: STARFLEETOP 0x00491d91
+int tShieldsPanel::fn_00491d91()
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.mGetPlayersControledEntity();
+	if (ship)
+	{
+		int facing;
+		if ((int)field_04 == ship->field_0xad4->vfunction104())
+			facing = 1;
+		else if ((int)field_04 == ship->field_0xad4->vfunction105())
+			facing = 6;
+		else if ((int)field_04 == ship->field_0xad4->vfunction106())
+			facing = 5;
+		else if ((int)field_04 == ship->field_0xad4->vfunction101())
+			facing = 4;
+		else if ((int)field_04 == ship->field_0xad4->vfunction102())
+			facing = 3;
+		else
+		{
+			// HYPOTHESIS: the original set no result on the other paths; eax still holds this value.
+			int last = ship->field_0xad4->vfunction103();
+			if ((int)field_04 != last)
+				return last;
+			facing = 2;
+		}
+		if (field_0c->fn_004bee26(facing))
+			field_0c->fn_004beea7(facing);
+		else
+			field_0c->fn_004bee67(facing);
+	}
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00491e52_objmc
 {
@@ -56,7 +95,6 @@ class fn_00491e52_owner
 {
 public:
 	int fn_00491e52();
-	int fn_00491d91();
 
 	char	pad00[0xc];
 	fn_00491e52_objmc *	m_c;
@@ -66,5 +104,5 @@ public:
 int fn_00491e52_owner::fn_00491e52()
 {
 	m_c->fn_004bef1a();
-	return fn_00491d91();
+	return ((tShieldsPanel *)this)->fn_00491d91();
 }

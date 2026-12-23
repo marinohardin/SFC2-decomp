@@ -446,12 +446,13 @@ public:
 	// calls its 0x00439e98.
 	virtual tObject_0042496f_member99 *vfunction99();
 	virtual void vfunction100();
-	virtual void vfunction101();
-	virtual void vfunction102();
-	virtual void vfunction103();
-	virtual void vfunction104();
-	virtual void vfunction105();
-	virtual void vfunction106();
+	// HYPOTHESIS: slots 101 to 106 return one value 0x00491d91 compares with a panel's +4.
+	virtual int vfunction101();
+	virtual int vfunction102();
+	virtual int vfunction103();
+	virtual int vfunction104();
+	virtual int vfunction105();
+	virtual int vfunction106();
 	virtual void vfunction107();
 	virtual void vfunction108();
 	virtual void vfunction109();
