@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tGLSurface.cpp
-// Functions: 0x006a12a0 to 0x006a2620, 13 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "unsorted/tGLRectI.h"
+
+// FUNCTION: STARFLEETOP 0x006a2220
+int tGLRectI::mWidth() const
+{
+    int width = right - left;
+    return width < 0 ? 0 : width;
+}
+
+// FUNCTION: STARFLEETOP 0x006a2240
+int tGLRectI::mHeight() const
+{
+    int height = bottom - top;
+    return height < 0 ? 0 : height;
+}
