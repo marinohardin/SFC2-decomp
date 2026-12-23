@@ -4279,7 +4279,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048a724	function	tArea3Panel::tArea3Panel	tArea3Panel	??0tArea3Panel@@QAE@XZ	callers		rtti
 0x0048a74a	function	fn_0048a74a	tArea3Panel	?vfunction2@tArea3Panel@@UAEXXZ	claim		none
 0x0048a754	function	tArea3Panel::scalar_deleting_destructor	tArea3Panel				rtti
-0x0048a77a	function	fn_0048a77a					none
+0x0048a77a	function	fn_0048a77a		?fn_0048a77a@tArea3Panel@@QAEPAVtVisGroup@@PAVtObject_0042496f@@HPAD1PAVtVisObject@@@Z	add		none
 0x0048a9c1	function	fn_0048a9c1	tArea3Panel				vtable
 0x0048ab3a	function	tCommunicationsPanel::tCommunicationsPanel	tCommunicationsPanel				rtti
 0x0048ac38	function	tArea3Panel::~tArea3Panel	tArea3Panel				rtti
@@ -4303,7 +4303,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048b730	function	tEngineeringPanel::~tEngineeringPanel	tEngineeringPanel	??1tEngineeringPanel@@UAE@XZ	claim		claim
 0x0048b790	function	fn_0048b790	tEngineeringPanel	?vfunction2@tEngineeringPanel@@UAEXXZ	claim		none
 0x0048b7c5	function	fn_0048b7c5	tEngineeringPanel				vtable
-0x0048b84e	function	fn_0048b84e	tEngineeringPanel				vtable
+0x0048b84e	function	fn_0048b84e	tEngineeringPanel	?vfunction5@tEngineeringPanel@@UAEXXZ	claim		vtable
 0x0048b92a	function	fn_0048b92a	tEngineeringPanel				vtable
 0x0048ba83	function	fn_0048ba83					none
 0x0048bb67	function	fn_0048bb67					none
