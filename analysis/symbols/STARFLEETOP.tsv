@@ -4506,7 +4506,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00494e8c	function	fn_00494e8c	tMultiPhaserAPanel				vtable
 0x00494ec8	function	fn_00494ec8	tMultiPhaserAPanel				vtable
 0x00494f96	function	fn_00494f96	tMultiPhaserAPanel	?vfunction7@tMultiPhaserAPanel@@UAEXXZ	claim		none
-0x00494fba	function	fn_00494fba	tMultiPhaserBPanel				vtable
+0x00494fba	function	fn_00494fba	tMultiPhaserBPanel	?vfunction8@tMultiPhaserBPanel@@UAEXXZ	claim		vtable
 0x00495053	function	fn_00495053	tMultiPhaserBPanel				vtable
 0x0049508f	function	fn_0049508f	tMultiPhaserBPanel				vtable
 0x0049515d	function	fn_0049515d	tMultiPhaserBPanel	?vfunction7@tMultiPhaserBPanel@@UAEXXZ	claim		none
