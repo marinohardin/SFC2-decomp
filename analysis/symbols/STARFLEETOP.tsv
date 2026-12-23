@@ -6558,13 +6558,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004dadfb	function	fn_004dadfb	tDroneRack	?vfunction110@tDroneRack@@UAEMXZ	claim		none
 0x004dae04	function	fn_004dae04	tDroneRack	?vfunction111@tDroneRack@@UAEMXZ	claim		none
 0x004dae0e	function	fn_004dae0e	tDroneRack				vtable
-0x004db077	function	fn_004db077					none
+0x004db077	function	fn_004db077		?fn_004db077@tDroneRack@@QAEXH@Z	claim		none
 0x004db0af	function	fn_004db0af					none
 0x004db152	function	fn_004db152	tDroneRack	?fn_004db152@tDroneRack@@QAEXXZ	claim		none
-0x004db1d8	function	fn_004db1d8					none
+0x004db1d8	function	fn_004db1d8		?fn_004db1d8@tDroneRack@@QAEHXZ	claim		none
 0x004db218	function	fn_004db218	tDroneRack	?vfunction124@tDroneRack@@UAEXH@Z	claim		none
-0x004db225	function	fn_004db225	tDroneRack				vtable
-0x004db253	function	fn_004db253	tDroneRack				vtable
+0x004db225	function	fn_004db225	tDroneRack	?vfunction114@tDroneRack@@UAEMEHH@Z	claim		vtable
+0x004db253	function	fn_004db253	tDroneRack	?vfunction118@tDroneRack@@UAEME@Z	claim		vtable
 0x004db264	function	fn_004db264	tDroneRack				vtable
 0x004db2dc	function	fn_004db2dc	tDroneRack	?vfunction149@tDroneRack@@UAEHXZ	claim		none
 0x004db2eb	function	fn_004db2eb	tDroneRack				vtable
