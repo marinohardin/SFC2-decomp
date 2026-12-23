@@ -34,7 +34,7 @@ public:
 	int				field_0x30;
 	long			field_0x34;
 	int				field_0x38;
-	int				field_0x3c[(0x88 - 0x3c) / 4];	// +0x54 is a float
+	int				field_0x3c[19];	// +0x54 is a float
 	tDamageState	field_0x88;
 	tStoresState	field_0xf8;
 };
