@@ -13,9 +13,9 @@ unsigned tFusionCannon::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFl
 // FUNCTION: STARFLEETOP 0x004de41d
 void tFusionCannon::vfunction124(int param_1)
 {
-	float& level = field_d4;
+	float& level = fMainWeaponPowerRequest;
 	float rest = (4 - param_1) * level;
-	field_e8 = param_1;
+	fHolding = param_1;
 	// Slot 71 takes a float (tBaseWeapon.h).
 
 	// MATCH-ONLY: without the (float) cast the reference is folded into the member accesses.
@@ -26,7 +26,7 @@ void tFusionCannon::vfunction124(int param_1)
 // FUNCTION: STARFLEETOP 0x004de8ed
 float tFusionCannon::vfunction142(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 >= fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 
 	float result = 0.0f;
@@ -48,7 +48,7 @@ float tFusionCannon::vfunction142(char param_1, unsigned char param_2)
 // FUNCTION: STARFLEETOP 0x004de946
 float tFusionCannon::vfunction143(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 >= fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 
 	float result = 0.0f;

@@ -11,7 +11,7 @@ tHeavyDisruptorTube::tHeavyDisruptorTube(int param_1, fn_004e1e99_arg* param_2)
 	: tBaseWeapon(param_1)
 {
 	static fn_0040ce21_type marker("blah");
-	field_f8 = param_2->field_00;
+	fWeaponType = param_2->field_00;
 	field_100 = param_2->field_04;
 	field_104 = param_2->field_08;
 	field_108 = param_2->field_0c;
@@ -74,9 +74,9 @@ extern float g_007977c0;
 // FUNCTION: STARFLEETOP 0x004df7d1
 void tHeavyDisruptorTube::vfunction124(int param_1)
 {
-	float& level = field_d4;
+	float& level = fMainWeaponPowerRequest;
 	float rest = (4 - param_1) * level;
-	field_e8 = param_1;
+	fHolding = param_1;
 	vfunction71((float)(level * 1.0f) * param_1);
 	field_34 = rest;
 }
@@ -103,16 +103,16 @@ void tHeavyDisruptorTube::vfunction65(char param_1)
 	default:
 		goto update;
 	}
-	field_d4 = field_38 = level;
+	fMainWeaponPowerRequest = field_38 = level;
 update:
 	vfunction126(multiplier);
-	vfunction124(field_e8);
+	vfunction124(fHolding);
 }
 
 // FUNCTION: STARFLEETOP 0x004df88b
 float tHeavyDisruptorTube::vfunction142(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 >= fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 
 	float result = 0.0f;
@@ -134,7 +134,7 @@ float tHeavyDisruptorTube::vfunction142(char param_1, unsigned char param_2)
 // FUNCTION: STARFLEETOP 0x004df8e4
 float tHeavyDisruptorTube::vfunction143(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 < fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 
 	float result = 0.0f;

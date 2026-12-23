@@ -27,7 +27,7 @@ tPPD::tPPD(int param_1, fn_004e1e99_arg* param_2)
 	: tBaseWeapon(param_1)
 {
 	static fn_0040ce21_type marker("Plasmatic Pulsar Monkeys");
-	field_f8 = param_2->field_00;
+	fWeaponType = param_2->field_00;
 	field_100 = param_2->field_04;
 	field_104 = param_2->field_08;
 	field_108 = param_2->field_0c;
@@ -68,28 +68,28 @@ int tPPD::vfunction133()
 float tPPD::vfunction74(float param_1, float param_2)
 {
 	float old0 = field_3c;
-	float old1 = field_dc;
-	float old2 = field_e0;
-	float old3 = field_e4;
+	float old1 = fSecondCharge;
+	float old2 = fThirdCharge;
+	float old3 = fFourthCharge;
 	int count = vfunction106();
 
 	field_3c = field_471[0] ? field_38 : field_3c;
 	if (count > 1)
-		field_dc = field_471[1] ? field_38 : field_dc;
+		fSecondCharge = field_471[1] ? field_38 : fSecondCharge;
 	if (count > 2)
-		field_e0 = field_471[2] ? field_38 : field_e0;
+		fThirdCharge = field_471[2] ? field_38 : fThirdCharge;
 	if (count > 3)
-		field_e4 = field_471[3] ? field_38 : field_e4;
+		fFourthCharge = field_471[3] ? field_38 : fFourthCharge;
 
 	float result = tBaseWeapon::vfunction74(param_1, param_2);
 
 	field_3c = field_471[0] ? old0 : field_3c;
 	if (count > 1)
-		field_dc = field_471[1] ? old1 : field_dc;
+		fSecondCharge = field_471[1] ? old1 : fSecondCharge;
 	if (count > 2)
-		field_e0 = field_471[2] ? old2 : field_e0;
+		fThirdCharge = field_471[2] ? old2 : fThirdCharge;
 	if (count > 3)
-		field_e4 = field_471[3] ? old3 : field_e4;
+		fFourthCharge = field_471[3] ? old3 : fFourthCharge;
 	fn_004eb095();
 	return result;
 }
@@ -97,8 +97,8 @@ float tPPD::vfunction74(float param_1, float param_2)
 // FUNCTION: STARFLEETOP 0x004ea91f
 void tPPD::vfunction124(int param_1)
 {
-	float rest = (4 - param_1) * field_d4;
-	field_e8 = param_1;
+	float rest = (4 - param_1) * fMainWeaponPowerRequest;
+	fHolding = param_1;
 	if (field_fc == 0)
 		vfunction71((float)(param_1 * 2));
 	else if (field_fc == 1)
@@ -172,7 +172,7 @@ int tPPD::vfunction136(char param_1)
 			result = 8;
 			break;
 		}
-		if (field_ec == -1)
+		if (fTarget == -1)
 		{
 			result = 0x40;
 			break;
@@ -222,7 +222,7 @@ void tPPD::vfunction65(char param_1)
 		else if (oldMode == 1)
 			scale = g_007a94b4;
 		field_38 = 4.0f;
-		field_d4 = 2.0f;
+		fMainWeaponPowerRequest = 2.0f;
 		break;
 	case 1:
 		if (oldMode == 0)
@@ -230,7 +230,7 @@ void tPPD::vfunction65(char param_1)
 		else if (oldMode == 2)
 			scale = 3.0f;
 		field_38 = 12.0f;
-		field_d4 = 6.0f;
+		fMainWeaponPowerRequest = 6.0f;
 		break;
 	case 0:
 		if (oldMode == 1)
@@ -238,18 +238,18 @@ void tPPD::vfunction65(char param_1)
 		else if (oldMode == 2)
 			scale = 2.0f;
 		field_38 = 8.0f;
-		field_d4 = 4.0f;
+		fMainWeaponPowerRequest = 4.0f;
 		break;
 	}
 	vfunction126(scale);
-	vfunction124(field_e8);
+	vfunction124(fHolding);
 }
 
 // MATCH-ONLY: 0x004eabf6 keeps modes 2, 1 and 0 in the original VC6 case layout.
 // FUNCTION: STARFLEETOP 0x004eabf6
 float tPPD::vfunction142(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 >= fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 
 	float result = 0.0f;
@@ -272,7 +272,7 @@ float tPPD::vfunction142(char param_1, unsigned char param_2)
 // FUNCTION: STARFLEETOP 0x004eac4d
 float tPPD::vfunction143(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 < fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 
 	float result = 0.0f;

@@ -77,7 +77,7 @@ tPhaserBank::tPhaserBank(int param_1, fn_004e1e99_arg* param_2)
     : tBaseWeapon(param_1)
 {
     static fn_0040ce21_type marker("I want my money from!");
-    field_f8 = param_2->field_00;
+    fWeaponType = param_2->field_00;
     field_100 = param_2->field_04;
     field_104 = param_2->field_08;
     field_108 = param_2->field_0c;
@@ -131,12 +131,12 @@ void tPhaserBank::fn_004e20f4()
     float a = 0.0f;
     float b = 0.0f;
 
-    // HYPOTHESIS: field_f8 is the phaser type; the names and numbers are per-type settings.
+    // HYPOTHESIS: fWeaponType is the phaser type; the names and numbers are per-type settings.
     // The name strings are the exe's own: "Phaser1" at 0x00856c30, "Phaser2" 0x00856c38,
     // "Phaser3" 0x00856c40, "Phaser4" 0x00856c48, "PhaserG" 0x00856c50. Cases 12 and 13 are
     // written separately because the compiler's linear compare chain needs six targets; the
     // two identical bodies are merged into one in the output.
-    switch (field_f8)
+    switch (fWeaponType)
     {
     case 8:
         a = 1.0f;
@@ -187,7 +187,7 @@ void tPhaserBank::fn_004e20f4()
 float tPhaserBank::fn_004e2243(int i)
 {
     // HYPOTHESIS: the time left before bank i recovers, per phaser type.
-    switch (field_f8)
+    switch (fWeaponType)
     {
     case 8:
         return g_007a7fa8 - field_470[i];
@@ -252,7 +252,7 @@ void tPhaserBank::vfunction102()
         // HYPOTHESIS: the slot at 0x480 is named before the switch; the order in which the
         // loop steps its two pointers follows from it.
         float& r = field_480[i * 4];
-        switch (field_f8)
+        switch (fWeaponType)
         {
         case 8:
             field_470[i] = g_007a7fa8;
@@ -273,9 +273,9 @@ void tPhaserBank::vfunction102()
             field_470[i] = g_007a7fb8;
             break;
         }
-        if (field_f8 == 12)
+        if (fWeaponType == 12)
             r = g_007a7fb4;
-        else if (field_f8 == 13)
+        else if (fWeaponType == 13)
             r = g_007a7fb8;
     }
 }
@@ -341,7 +341,7 @@ void tPhaserBank::vfunction80()
         // HYPOTHESIS: as in vfunction102, the slot at 0x480 is named before the switch; the
         // order in which the loop steps its two pointers follows from it.
         float& r = field_480[i * 4];
-        switch (field_f8)
+        switch (fWeaponType)
         {
         case 8:
             field_470[i] = g_007a7fa8;
@@ -384,7 +384,7 @@ float tPhaserBank::vfunction114(unsigned char param_1, int param_2, int param_3)
             row = col + param_1 - 5;
             col = 5;
         }
-        switch (field_f8)
+        switch (fWeaponType)
         {
         case 8:
             if (param_1 <11)
@@ -424,7 +424,7 @@ float tPhaserBank::vfunction116(unsigned char param_1)
 {
     // HYPOTHESIS: the value in the last column of the phaser type's table for row param_1,
     // the column that 0x004e25c0 clamps to.
-    switch (field_f8)
+    switch (fWeaponType)
     {
     case 8:
         return g_008569fc[5][param_1];
@@ -451,7 +451,7 @@ float tPhaserBank::vfunction118(unsigned char param_1)
 {
     // HYPOTHESIS: the value in the first column of the phaser type's table for row param_1;
     // for type 13 the original reads the same last-column entry as 0x004e2711.
-    switch (field_f8)
+    switch (fWeaponType)
     {
     case 8:
         return g_008569fc[0][param_1];
@@ -479,7 +479,7 @@ void tPhaserBank::fn_004e2895()
     // HYPOTHESIS: clears the object at 0x148 and fills it from the phaser type's table.
     field_148.fn_0050bfaa();
     field_148.fn_004d6fd4();
-    switch (field_f8)
+    switch (fWeaponType)
     {
     case 8:
         field_148.fn_004d6f22(g_00856a40, 11);
@@ -517,7 +517,7 @@ int tPhaserBank::vfunction136(char param_1)
             result = 8;
             break;
         }
-        if (field_ec == -1)
+        if (fTarget == -1)
         {
             result = 0x40;
             break;
@@ -699,19 +699,19 @@ void tPhaserBank::vfunction39(float param_1)
 // FUNCTION: STARFLEETOP 0x004e3477
 bool tPhaserBank::vfunction134()
 {
-    // HYPOTHESIS: true when the bank can fire: enough charge for the type held in field_f8,
+    // HYPOTHESIS: true when the bank can fire: enough charge for the type held in fWeaponType,
     // and a bank whose recovery timer has run out.
     int i = 0;
     bool result = false;
     if (!field_4c0 && vfunction106() > 0 && vfunction64())
     {
-        if (field_2c->vfunction117() >= (field_f8 == 12 ? field_38 * 0.25f : field_38)
-            || field_2c->vfunction117() >= (field_f8 == 13 ? field_38 * 0.25f : field_38))
+        if (field_2c->vfunction117() >= (fWeaponType == 12 ? field_38 * 0.25f : field_38)
+            || field_2c->vfunction117() >= (fWeaponType == 13 ? field_38 * 0.25f : field_38))
         {
             int n = vfunction106();
             for (; i < n; i++)
             {
-                if (field_f8 == 12 || field_f8 == 13)
+                if (fWeaponType == 12 || fWeaponType == 13)
                 {
                     if (field_480[i * 4] < 1e-06)
                         result = true;
@@ -742,7 +742,7 @@ int tPhaserBank::vfunction133()
 {
     // HYPOTHESIS: returns 1 while the target is beyond the reach of the phaser type.
     field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
-    switch (field_f8)
+    switch (fWeaponType)
     {
     default:
         return 1;

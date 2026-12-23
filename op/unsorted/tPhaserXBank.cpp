@@ -68,7 +68,7 @@ tPhaserXBank::tPhaserXBank(int param_1, fn_004e1e99_arg* param_2)
     : tBaseWeapon(param_1)
 {
     static fn_0040ce21_type marker("bite me, it's fun");
-    field_f8 = param_2->field_00;
+    fWeaponType = param_2->field_00;
     field_100 = param_2->field_04;
     field_104 = param_2->field_08;
     field_108 = param_2->field_0c;
@@ -380,12 +380,12 @@ int tPhaserXBank::fn_004e5958(int param_1)
     if (field_499)
         damage = (int)(damage * g_00797228);
     if (g_0092eabd)
-        fn_004d8916(shipID, field_ec, range, damage, g_0085702c);
+        fn_004d8916(shipID, fTarget, range, damage, g_0085702c);
     field_470[field_488] = g_007a87b0;
     field_480 = true;
-    fn_004e2b02_ship_type* target = gObject_008e1060.fn_0042496f(field_ec);
+    fn_004e2b02_ship_type* target = gObject_008e1060.fn_0042496f(fTarget);
     if (target != 0 && target->vfunction32())
-        damage = vfunction101(damage, field_ec);
+        damage = vfunction101(damage, fTarget);
     return damage;
 }
 

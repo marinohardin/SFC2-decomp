@@ -11,12 +11,12 @@ tMaulerBeam::tMaulerBeam(int param_1, fn_004e1e99_arg* param_2)
 	: tBaseWeapon(param_1)
 {
 	static fn_0040ce21_type marker("To be, or not to be?");
-	field_f8 = param_2->field_00;
+	fWeaponType = param_2->field_00;
 	field_100 = param_2->field_04;
 	field_104 = param_2->field_08;
 	field_108 = param_2->field_0c;
 	vfunction65(0);
-	field_e8 = 0;
+	fHolding = 0;
 	field_18 = fn_00453c60("Mauler", 39067, 0);
 	vfunction148();
 	field_474 = 0;
@@ -61,7 +61,7 @@ int tMaulerBeam::vfunction133()
 void tMaulerBeam::vfunction65(char)
 {
 	field_38 = 1.0f;
-	field_d4 = g_007a7d2c;
+	fMainWeaponPowerRequest = g_007a7d2c;
 }
 
 // FUNCTION: STARFLEETOP 0x004e1751

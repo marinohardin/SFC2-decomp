@@ -51,14 +51,14 @@ void tESGLance::vfunction65(char param_1)
 {
 	field_fc = param_1;
 	field_38 = g_007a7048;
-	field_d4 = g_007a704c;
-	vfunction124(field_e8);
+	fMainWeaponPowerRequest = g_007a704c;
+	vfunction124(fHolding);
 }
 
 // FUNCTION: STARFLEETOP 0x004ddfb9
 float tESGLance::vfunction143(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 < fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 	return 4.0f;
 }
@@ -66,7 +66,7 @@ float tESGLance::vfunction143(char param_1, unsigned char param_2)
 // FUNCTION: STARFLEETOP 0x004ddfec
 float tESGLance::vfunction142(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 >= fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 	return g_007a7050;
 }

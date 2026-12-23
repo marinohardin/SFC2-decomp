@@ -14,7 +14,7 @@ void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
 void fn_0050bfaa(void);
 
 // HYPOTHESIS: two byte tables indexed by vfunction118's argument; the first is used when
-// field_f8 is 0x21.
+// fWeaponType is 0x21.
 extern unsigned char g_008575a0[];
 extern unsigned char g_008575c4[];
 
@@ -41,7 +41,7 @@ int tTRBeam::vfunction133()
 // FUNCTION: STARFLEETOP 0x004eb76a
 float tTRBeam::vfunction118(unsigned char param_1)
 {
-	if (field_f8 != 0x21)
+	if (fWeaponType != 0x21)
 		return g_008575c4[param_1];
 	return g_008575a0[param_1];
 }

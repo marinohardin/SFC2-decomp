@@ -19,7 +19,7 @@ tDisruptorTube::tDisruptorTube(int param_1, fn_004e1e99_arg* param_2)
 {
 	static fn_0040ce21_type marker("Pack Fack!");
 	field_471 = 0;
-	field_f8 = param_2->field_00;
+	fWeaponType = param_2->field_00;
 	field_100 = param_2->field_04;
 	field_104 = param_2->field_08;
 	field_108 = param_2->field_0c;
@@ -61,7 +61,7 @@ extern const float g_00855eac;
 int tDisruptorTube::vfunction133()
 {
 	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
-	if (field_f8 == 27)
+	if (fWeaponType == 27)
 	{
 		if (field_f4 >= g_00855ea8)
 			return 1;
@@ -71,7 +71,7 @@ int tDisruptorTube::vfunction133()
 		if (field_f4 > g_00855eac)
 			return 1;
 	}
-	else if (field_f4 > g_00855e54[field_f8])
+	else if (field_f4 > g_00855e54[fWeaponType])
 		return 1;
 	return 0;
 }
@@ -79,9 +79,9 @@ int tDisruptorTube::vfunction133()
 // FUNCTION: STARFLEETOP 0x004d9c60
 void tDisruptorTube::vfunction124(int param_1)
 {
-	float& level = field_d4;
+	float& level = fMainWeaponPowerRequest;
 	float rest = (4 - param_1) * level;
-	field_e8 = param_1;
+	fHolding = param_1;
 	// MATCH-ONLY: retain the separate load through the level reference.
 	vfunction71(param_1 * (float)(level * 1.0f));
 	field_34 = rest;
@@ -97,7 +97,7 @@ float tDisruptorTube::vfunction114(unsigned char param_1, int, int param_3)
 	float sum = 0.0f;
 	if (nextRow <= 6)
 	{
-		int type = field_f8;
+		int type = fWeaponType;
 		do
 		{
 			unsigned char row = nextRow - 1;
@@ -139,7 +139,7 @@ float tDisruptorTube::vfunction114(unsigned char param_1, int, int param_3)
 // FUNCTION: STARFLEETOP 0x004d9e47
 float tDisruptorTube::vfunction116(unsigned char param_1)
 {
-	switch (field_f8)
+	switch (fWeaponType)
 	{
 	case 0x17:
 		if (field_fc == 0)
@@ -174,7 +174,7 @@ float tDisruptorTube::vfunction116(unsigned char param_1)
 // FUNCTION: STARFLEETOP 0x004d9f6e
 float tDisruptorTube::vfunction118(unsigned char param_1)
 {
-	switch (field_f8)
+	switch (fWeaponType)
 	{
 	case 0x17:
 		if (field_fc == 0)
@@ -232,7 +232,7 @@ extern float g_007977c0;
 // FUNCTION: STARFLEETOP 0x004da0c1
 float tDisruptorTube::vfunction120(unsigned char param_1)
 {
-	if (param_1 < field_470 && field_f8 != 0x1b)
+	if (param_1 < field_470 && fWeaponType != 0x1b)
 	{
 		// HYPOTHESIS: the original reads the mode byte unsigned.
 		switch ((unsigned char)field_fc)
@@ -259,7 +259,7 @@ int tDisruptorTube::vfunction136(char param_1)
 			result = 8;
 			break;
 		}
-		if (field_ec == -1)
+		if (fTarget == -1)
 		{
 			result = 0x40;
 			break;
@@ -317,16 +317,16 @@ void tDisruptorTube::vfunction65(char param_1)
 	default:
 		goto update;
 	}
-	field_d4 = field_38 = level;
+	fMainWeaponPowerRequest = field_38 = level;
 update:
 	vfunction126(multiplier);
-	vfunction124(field_e8);
+	vfunction124(fHolding);
 }
 
 // FUNCTION: STARFLEETOP 0x004da27f
 float tDisruptorTube::vfunction142(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 >= fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 
 	float result = 0.0f;
@@ -348,7 +348,7 @@ float tDisruptorTube::vfunction142(char param_1, unsigned char param_2)
 // FUNCTION: STARFLEETOP 0x004da2d8
 float tDisruptorTube::vfunction143(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 < fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 
 	float result = 0.0f;

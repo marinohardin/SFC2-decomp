@@ -32,7 +32,7 @@ tHeavyPhotonTube::tHeavyPhotonTube(int param_1, fn_004e1e99_arg* param_2)
 	: tBaseWeapon(param_1)
 {
 	static fn_0040ce21_type marker("My Cannons to the right of me!");
-	field_f8 = param_2->field_00;
+	fWeaponType = param_2->field_00;
 	field_100 = param_2->field_04;
 	field_104 = param_2->field_08;
 	field_108 = param_2->field_0c;
@@ -46,9 +46,9 @@ tHeavyPhotonTube::tHeavyPhotonTube(int param_1, fn_004e1e99_arg* param_2)
 // FUNCTION: STARFLEETOP 0x004e0094
 void tHeavyPhotonTube::vfunction124(int param_1)
 {
-	float& level = field_d4;
+	float& level = fMainWeaponPowerRequest;
 	float rest = (4 - param_1) * level;
-	field_e8 = param_1;
+	fHolding = param_1;
 	// Slot 71 takes a float, as tBaseWeapon declares it (tIndividualShipSystem's 0x00436759).
 	// MATCH-ONLY: without the (float) cast the reference is folded into the member accesses.
 
@@ -98,7 +98,7 @@ float tHeavyPhotonTube::vfunction114(unsigned char param_1, int param_2, int par
 	float sum = 0.0f;
 	if (param_3 < 6)
 	{
-		int type = field_f8;
+		int type = fWeaponType;
 		int offset = param_3 * 7;
 		do
 		{
@@ -130,7 +130,7 @@ float tHeavyPhotonTube::vfunction114(unsigned char param_1, int param_2, int par
 float tHeavyPhotonTube::vfunction116(unsigned char param_1)
 {
 	unsigned char mode;
-	if (field_f8 != 17)
+	if (fWeaponType != 17)
 		goto L_zero;
 	mode = field_fc;
 	switch (mode)
@@ -151,7 +151,7 @@ float tHeavyPhotonTube::vfunction116(unsigned char param_1)
 float tHeavyPhotonTube::vfunction118(unsigned char param_1)
 {
 	unsigned char mode;
-	if (field_f8 != 17)
+	if (fWeaponType != 17)
 		goto L_zero;
 	mode = field_fc;
 	switch (mode)
@@ -173,7 +173,7 @@ void tHeavyPhotonTube::vfunction148()
 {
 	field_148.fn_0050bfaa();
 	field_148.fn_004d6fd4();
-	if (field_f8 == 17)
+	if (fWeaponType == 17)
 	{
 		unsigned char mode = field_fc;
 		switch (mode)
@@ -225,7 +225,7 @@ int tHeavyPhotonTube::vfunction136(char param_1)
 			result = 8;
 			break;
 		}
-		if (field_ec == -1 || vfunction140() == 5)
+		if (fTarget == -1 || vfunction140() == 5)
 		{
 			result = 0x40;
 			break;
@@ -280,7 +280,7 @@ void tHeavyPhotonTube::vfunction65(char param_1)
 		if (oldMode == 0 || oldMode == 3)
 			scale = 2.0f;
 		field_38 = 16.0f;
-		field_d4 = 8.0f;
+		fMainWeaponPowerRequest = 8.0f;
 		break;
 	case 0:
 		if (oldMode == 1)
@@ -295,17 +295,17 @@ void tHeavyPhotonTube::vfunction65(char param_1)
 		}
 	L_normal:
 		field_38 = 8.0f;
-		field_d4 = 4.0f;
+		fMainWeaponPowerRequest = 4.0f;
 		break;
 	}
 	vfunction126(scale);
-	vfunction124(field_e8);
+	vfunction124(fHolding);
 }
 
 // FUNCTION: STARFLEETOP 0x004e04e2
 float tHeavyPhotonTube::vfunction142(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 >= fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 
 	float result = 0.0f;
@@ -325,7 +325,7 @@ float tHeavyPhotonTube::vfunction142(char param_1, unsigned char param_2)
 // FUNCTION: STARFLEETOP 0x004e0534
 float tHeavyPhotonTube::vfunction143(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 < fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 
 	float result = 0.0f;

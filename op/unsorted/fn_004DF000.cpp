@@ -20,7 +20,7 @@ int tFusionCannon::vfunction133()
 	}
 	else if (field_f4 > 249.9f)
 		result = 1;
-	else if (field_f8 == 20)
+	else if (fWeaponType == 20)
 	{
 		if (field_f4 >= g_0085653c)
 			result = 1;
@@ -31,7 +31,7 @@ int tFusionCannon::vfunction133()
 // FUNCTION: STARFLEETOP 0x004df37b
 bool tFusionCannon::vfunction134()
 {
-	if (field_3c < field_38 && field_dc < field_38 && field_e0 < field_38 && field_e4 < field_38)
+	if (field_3c < field_38 && fSecondCharge < field_38 && fThirdCharge < field_38 && fFourthCharge < field_38)
 		return false;
 	return vfunction106() > 0 && vfunction64();
 }

@@ -26,11 +26,11 @@ int tPlasmaLauncher::fn_004e770a()
     int count = 0;
     if (field_3c >= field_38)
         count = 1;
-    if (field_dc >= field_38)
+    if (fSecondCharge >= field_38)
         count++;
-    if (field_e0 >= field_38)
+    if (fThirdCharge >= field_38)
         count++;
-    if (field_e4 >= field_38)
+    if (fFourthCharge >= field_38)
         count++;
     char banks = vfunction106();
     if (count <= banks)
@@ -50,12 +50,12 @@ unsigned tPlasmaLauncher::mStreamOutSystemSpecificData(tSFCStream &s, unsigned a
 // FUNCTION: STARFLEETOP 0x004e779b
 float tPlasmaLauncher::vfunction142(char param_1, unsigned char param_2)
 {
-    if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+    if (param_1 != -1 && (param_1 >= fHolding || param_1 >= vfunction106()))
         return 0.0f;
     float result = 0.0f;
     if (param_2 == 0)
     {
-        switch (field_10c)
+        switch (fProjectileType)
         {
         case 0:
             result = 3.0f;
@@ -67,7 +67,7 @@ float tPlasmaLauncher::vfunction142(char param_1, unsigned char param_2)
         case 7:
             goto L_one;
         case 3:
-            if (field_f8 == 3)
+            if (fWeaponType == 3)
                 goto L_zero;
             goto L_one;
         case 4:
@@ -81,7 +81,7 @@ float tPlasmaLauncher::vfunction142(char param_1, unsigned char param_2)
     }
     else
     {
-        switch (field_10c)
+        switch (fProjectileType)
         {
         case 0:
         L_five:
@@ -104,10 +104,10 @@ float tPlasmaLauncher::vfunction142(char param_1, unsigned char param_2)
 // FUNCTION: STARFLEETOP 0x004e7869
 float tPlasmaLauncher::vfunction143(char param_1, unsigned char param_2)
 {
-    if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+    if (param_1 != -1 && (param_1 < fHolding || param_1 >= vfunction106()))
         return 0.0f;
     float result = 0.0f;
-    switch (field_10c)
+    switch (fProjectileType)
     {
     case 0:
         if (field_fc != 0)
@@ -126,7 +126,7 @@ float tPlasmaLauncher::vfunction143(char param_1, unsigned char param_2)
             result = 3.33f;
         break;
     case 3:
-        if (field_f8 != 3)
+        if (fWeaponType != 3)
             goto L_twofive;
         goto L_one67;
     case 4:
@@ -170,42 +170,42 @@ void tPlasmaLauncher::vfunction125(int aValue)
 {
     unsigned param_1 = aValue;
     float local_8 = 0.0f;
-    switch (field_f8)
+    switch (fWeaponType)
     {
     case 0:
     case 6:
     case 7:
-        *(int *)((char *)this + 0x10c) = param_1;
+        fProjectileType = param_1;
         break;
     case 1:
         if (param_1 < 1)
             fn_004e824a()->vfunction6("Plasma Larger than an S attempted to be loaded into an S", 2);
         else
-            *(int *)((char *)this + 0x10c) = param_1;
+            fProjectileType = param_1;
         break;
     case 2:
         if (param_1 < 2)
             fn_004e824a()->vfunction6("Plasma Larger than an G attempted to be loaded into an G", 2);
         else
-            *(int *)((char *)this + 0x10c) = param_1;
+            fProjectileType = param_1;
         break;
     case 3:
         if (param_1 < 3)
             fn_004e824a()->vfunction6("Plasma Larger than an F attempted to be loaded into an F", 2);
         else
-            *(int *)((char *)this + 0x10c) = param_1;
+            fProjectileType = param_1;
         break;
     case 4:
         if (param_1 < 4)
             fn_004e824a()->vfunction6("Plasma Larger than an I attempted to be loaded into an I", 2);
         else
-            *(int *)((char *)this + 0x10c) = param_1;
+            fProjectileType = param_1;
         break;
     case 5:
         if (param_1 < 5)
             fn_004e824a()->vfunction6("Plasma Larger than an I attempted to be loaded into an I", 2);
         else
-            *(int *)((char *)this + 0x10c) = param_1;
+            fProjectileType = param_1;
         break;
     }
     if (field_fc && field_4a8 == 0 && param_1 == 3)
@@ -241,13 +241,13 @@ float tPlasmaLauncher::vfunction114(unsigned char param_1, int param_2, int para
 {
     if (param_3 > 10)
         param_3 = 10;
-    return g_007a8cb4[field_10c] * g_007a8cbc[param_3];
+    return g_007a8cb4[fProjectileType] * g_007a8cbc[param_3];
 }
 
 // FUNCTION: STARFLEETOP 0x004e83d8
 float tPlasmaLauncher::vfunction118(unsigned char param_1)
 {
-    return g_007a8cb4[field_10c];
+    return g_007a8cb4[fProjectileType];
 }
 
 // FUNCTION: STARFLEETOP 0x004e83f3
@@ -268,13 +268,13 @@ void tPlasmaLauncher::vfunction65(char param_1)
     float local_c = 0.0f;
     if (param_1 == 1)
         param_1 = 8;
-    int iVar2 = field_f8;
+    int iVar2 = fWeaponType;
     if (iVar2 == 6 || iVar2 == 7)
         field_fc = 0;
     else
         field_fc = param_1;
-    int uVar3 = *(int *)((char *)this + 0x10c);
-    field_d4 = 0.0f;
+    int uVar3 = fProjectileType;
+    fMainWeaponPowerRequest = 0.0f;
     if (param_1 == 0 || param_1 == 10)
         vfunction141(0);
     else
@@ -334,7 +334,7 @@ void tPlasmaLauncher::vfunction65(char param_1)
         vfunction141(0);
         field_fc = 0;
         field_38 = 5.0f;
-        if (field_f8 != 3)
+        if (fWeaponType != 3)
         {
             field_34 = 2.5f;
             break;
@@ -354,6 +354,6 @@ void tPlasmaLauncher::vfunction65(char param_1)
         field_38 = 7.5f;
     }
     vfunction126(local_c);
-    field_d4 = field_34;
-    vfunction124(field_e8);
+    fMainWeaponPowerRequest = field_34;
+    vfunction124(fHolding);
 }

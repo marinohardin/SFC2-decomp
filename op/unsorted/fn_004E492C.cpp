@@ -16,11 +16,11 @@ void tPhaserA::fn_004e492c(float param_1)
 {
 	int value = fn_004e475a();
 	tNetMsg_kCreateDirect msg;
-	msg.field_0x4 = field_ec;
+	msg.field_0x4 = fTarget;
 	msg.field_0x8 = g_008e1060.mGetNextPlayerID();
 	// MATCH-ONLY: the byte at +0xc4 lies in tBaseWeapon's unnamed padding.
 	msg.field_0xd = pad_6c[0xc4 - 0x6c];
-	msg.field_0xc = (unsigned char)field_f8;
+	msg.field_0xc = (unsigned char)fWeaponType;
 	msg.field_0xe = field_fc;
 	msg.field_0x10 = value;
 	msg.field_0x14 = (unsigned char)vfunction140();

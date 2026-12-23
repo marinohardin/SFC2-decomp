@@ -16,7 +16,7 @@ class tPlasmaLauncher : public tBaseWeapon
 {
 public:
     // 0x004e7949: (owner ship, a four-integer value); tBaseWeapon takes the first, the second is
-    // copied to field_f8 (the kind, 0 to 7), field_100, field_104 and field_108.
+    // copied to fWeaponType (the kind, 0 to 7), field_100, field_104 and field_108.
     tPlasmaLauncher(int param_1, fn_004e1e99_arg* param_2);
 
     virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
@@ -40,8 +40,8 @@ public:
     virtual void vfunction148();
     virtual int vfunction149(char param_1, int param_2);
 
-    // 0x004e770a: counts the timers (field_3c, field_dc, field_e0, field_e4) at or above field_38,
-    // limited to the bank count vfunction106 gives.
+    // 0x004e770a: counts the charges (field_3c, fSecondCharge, fThirdCharge, fFourthCharge) at or
+    // above field_38, limited to the bank count vfunction106 gives.
     int fn_004e770a();
 
     // Offsets 0x04 to 0x14b are tBaseWeapon's members.

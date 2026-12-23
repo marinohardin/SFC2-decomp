@@ -215,23 +215,23 @@ void tBaseWeapon::vfunction102()
                     {
                         field_3c = 0;
                     }
-                    if (field_dc == field_38)
+                    if (fSecondCharge == field_38)
                     {
-                        vfunction124(field_e8 - 1);
+                        vfunction124(fHolding - 1);
                     }
-                    field_dc = 0;
+                    fSecondCharge = 0;
                 }
-                if (field_e0 == field_38)
+                if (fThirdCharge == field_38)
                 {
-                    vfunction124(field_e8 - 1);
+                    vfunction124(fHolding - 1);
                 }
-                field_e0 = 0;
+                fThirdCharge = 0;
             }
-            if (field_e4 == field_38)
+            if (fFourthCharge == field_38)
             {
-                vfunction124(field_e8 - 1);
+                vfunction124(fHolding - 1);
             }
-            field_e4 = 0;
+            fFourthCharge = 0;
         }
     }
 }
@@ -239,7 +239,7 @@ void tBaseWeapon::vfunction102()
 // FUNCTION: STARFLEETOP 0x004d74f6
 void tBaseWeapon::fn_004d74f6()
 {
-    switch (field_f8)
+    switch (fWeaponType)
     {
     case 0: field_cc += 20; break;
     case 1: field_cc += 60; break;
@@ -296,7 +296,7 @@ void tBaseWeapon::vfunction103()
 // FUNCTION: STARFLEETOP 0x004d76a0
 int tBaseWeapon::vfunction107()
 {
-    return vfunction85() - field_e8;
+    return vfunction85() - fHolding;
 }
 
 // FUNCTION: STARFLEETOP 0x004d76b3
@@ -374,7 +374,7 @@ void tBaseWeapon::vfunction122(fn_004d77ec_type* param_1, int param_2, int param
 float tBaseWeapon::fn_004d786e()
 {
     short a = field_c8;
-    short b = field_134;
+    short b = fCenterLine;
     if (a > 0x1000)
         a -= 0x2000;
     if (b > 0x1000)
@@ -399,11 +399,11 @@ void tBaseWeapon::vfunction123(float* param_1)
 // FUNCTION: STARFLEETOP 0x004d78b0
 bool tBaseWeapon::vfunction128(short param_1, short param_2)
 {
-    if (field_130 >= 6)
+    if (fNumofArcs >= 6)
         return false;
-    field_118[field_130][0] = param_1;
-    field_118[field_130][1] = param_2;
-    field_130++;
+    field_118[fNumofArcs][0] = param_1;
+    field_118[fNumofArcs][1] = param_2;
+    fNumofArcs++;
     return true;
 }
 
@@ -411,7 +411,7 @@ bool tBaseWeapon::vfunction128(short param_1, short param_2)
 bool tBaseWeapon::vfunction127(int param_1)
 {
     field_114 = param_1;
-    if (field_130 >= 6)
+    if (fNumofArcs >= 6)
         return false;
     vfunction18((int)(vfunction17() * g_00855984[param_1]));
     switch (param_1)
@@ -422,216 +422,216 @@ bool tBaseWeapon::vfunction127(int param_1)
     case 3:
     case 0x15:
         vfunction128(0, 0x2000);
-        field_134 = 0;
+        fCenterLine = 0;
         field_cc = 4;
         break;
     case 8:
         vfunction128(0x1aaa, 0x555);
-        field_134 = 0;
+        fCenterLine = 0;
         field_cc = 0xc;
         break;
     case 9:
         vfunction128(0x1f1c, 0x10e3);
-        field_134 = 0x800;
+        fCenterLine = 0x800;
         field_cc = 8;
         break;
     case 0xa:
         vfunction128(0x1f1c, 0xaaa);
-        field_134 = 0x555;
+        fCenterLine = 0x555;
         field_cc = 0xc;
         break;
     case 0xb:
         vfunction128(0x1555, 0xe3);
-        field_134 = 0x1aaa;
+        fCenterLine = 0x1aaa;
         field_cc = 0xc;
         break;
     case 0x22:
         vfunction128(0x1f1c, 0xaaa);
         vfunction128(0xf1c, 0x10e3);
-        field_134 = 0x555;
+        fCenterLine = 0x555;
         field_cc = 0xc;
         break;
     case 0x21:
         vfunction128(0x1555, 0xe3);
         vfunction128(0xf1c, 0x10e3);
-        field_134 = 0x1aaa;
+        fCenterLine = 0x1aaa;
         field_cc = 0xc;
         break;
     case 0xc:
         vfunction128(0x1800, 0x800);
-        field_134 = 0;
+        fCenterLine = 0;
         field_cc = 8;
         break;
     case 0xd:
         vfunction128(0x800, 0x1800);
-        field_134 = 0x1000;
+        fCenterLine = 0x1000;
         field_cc = 8;
         break;
     case 0xe:
         vfunction128(0xf1c, 0xe3);
-        field_134 = 0x1800;
+        fCenterLine = 0x1800;
         field_cc = 8;
         break;
     case 0xf:
         vfunction128(0x1555, 0xaaa);
-        field_134 = 0;
+        fCenterLine = 0;
         field_cc = 6;
         break;
     case 0x10:
         vfunction128(0x555, 0x1aaa);
-        field_134 = 0x1000;
+        fCenterLine = 0x1000;
         field_cc = 6;
         break;
     case 0x11:
         vfunction128(0x555, 0x10e3);
-        field_134 = 0xaaa;
+        fCenterLine = 0xaaa;
         field_cc = 0xc;
         break;
     case 0x12:
         vfunction128(0xf1c, 0x1aaa);
-        field_134 = 0x1555;
+        fCenterLine = 0x1555;
         field_cc = 0xc;
         break;
     case 0x1d:
         vfunction128(0x1d55, 0xd55);
-        field_134 = 0x555;
+        fCenterLine = 0x555;
         field_cc = 8;
         break;
     case 0x13:
         vfunction128(0x1aaa, 0xaaa);
-        field_134 = 0x2aa;
+        fCenterLine = 0x2aa;
         field_cc = 8;
         break;
     case 0x1e:
         vfunction128(0x12aa, 0x2aa);
-        field_134 = 0x1aaa;
+        fCenterLine = 0x1aaa;
         field_cc = 8;
         break;
     case 0x14:
         vfunction128(0x1555, 0x555);
-        field_134 = 0x1d55;
+        fCenterLine = 0x1d55;
         field_cc = 8;
         break;
     case 0x16:
         vfunction128(0x1f1c, 0xaaa);
         vfunction128(0xf1c, 0x1aaa);
-        field_134 = 0x1555;
+        fCenterLine = 0x1555;
         field_cc = 6;
         break;
     case 0x17:
         vfunction128(0x1555, 0xe3);
         vfunction128(0x555, 0x10e3);
-        field_134 = 0x1aaa;
+        fCenterLine = 0x1aaa;
         field_cc = 6;
         break;
     case 0x18:
         vfunction128(0x1800, 0xaaa);
-        field_134 = 0x155;
+        fCenterLine = 0x155;
         field_cc = 7;
         break;
     case 0x19:
         vfunction128(0x1555, 0x800);
-        field_134 = 0x1eaa;
+        fCenterLine = 0x1eaa;
         field_cc = 7;
         break;
     case 0x1a:
         vfunction128(0xaaa, 0x1555);
-        field_134 = 0x1000;
+        fCenterLine = 0x1000;
         field_cc = 0xc;
         break;
     case 0x1b:
         vfunction128(0x1f1c, 0x1555);
-        field_134 = 0xaaa;
+        fCenterLine = 0xaaa;
         field_cc = 6;
         break;
     case 0x1c:
         vfunction128(0xaaa, 0xe3);
-        field_134 = 0x1555;
+        fCenterLine = 0x1555;
         field_cc = 6;
         break;
     case 0x1f:
         vfunction128(0x555, 0x1555);
-        field_134 = 0xd55;
+        fCenterLine = 0xd55;
         field_cc = 8;
         break;
     case 0x20:
         vfunction128(0xaaa, 0x1aaa);
-        field_134 = 0x12aa;
+        fCenterLine = 0x12aa;
         field_cc = 8;
         break;
     case 0x24:
         vfunction128(0x1555, 0xaaa);
         vfunction128(0xf1c, 0x10e3);
-        field_134 = 0;
+        fCenterLine = 0;
         field_cc = 6;
         break;
     case 0x23:
         vfunction128(0x1aaa, 0x555);
         vfunction128(0xaaa, 0x1555);
-        field_134 = 0;
+        fCenterLine = 0;
         field_cc = 6;
         break;
     case 0x25:
         vfunction128(0x1f1c, 0xe3);
-        field_134 = 0;
+        fCenterLine = 0;
         field_cc = 0xc;
         break;
     case 0x26:
         vfunction128(0x1f8e, 0x71);
-        field_134 = 0;
+        fCenterLine = 0;
         field_cc = 0xc;
         break;
     case 0x27:
         vfunction128(0x555, 0xaaa);
         vfunction128(0x1555, 0x1aaa);
-        field_134 = 0;
+        fCenterLine = 0;
         field_cc = 8;
         break;
     case 0x29:
         vfunction128(0xd55, 0x1d55);
-        field_134 = 0x1555;
+        fCenterLine = 0x1555;
         field_cc = 9;
         break;
     case 0x28:
         vfunction128(0x2aa, 0x12aa);
-        field_134 = 0xaaa;
+        fCenterLine = 0xaaa;
         field_cc = 9;
         break;
     case 0x2b:
         vfunction128(0x1000, 0x555);
-        field_134 = 0x1aaa;
+        fCenterLine = 0x1aaa;
         field_cc = 6;
         break;
     case 0x2a:
         vfunction128(0x1aaa, 0x1000);
-        field_134 = 0x555;
+        fCenterLine = 0x555;
         field_cc = 6;
         break;
     case 0x2c:
         vfunction128(0x1555, 0x555);
         vfunction128(0xf1c, 0x10e3);
-        field_134 = 0x1d55;
+        fCenterLine = 0x1d55;
         field_cc = 7;
         break;
     case 0x2d:
         vfunction128(0x1aaa, 0xaaa);
         vfunction128(0xf1c, 0x10e3);
-        field_134 = 0x2aa;
+        fCenterLine = 0x2aa;
         field_cc = 7;
         break;
     case 0x2e:
         vfunction128(0x1555, 0x1aaa);
-        field_134 = 0x1800;
+        fCenterLine = 0x1800;
         field_cc = 0xa;
         break;
     case 0x2f:
         vfunction128(0x555, 0xaaa);
-        field_134 = 0x800;
+        fCenterLine = 0x800;
         field_cc = 0xa;
         break;
     default:
         vfunction128(0, 0x2000);
-        field_134 = 0;
+        fCenterLine = 0;
         field_cc = 0xc;
         break;
     }
@@ -641,7 +641,7 @@ bool tBaseWeapon::vfunction127(int param_1)
 // FUNCTION: STARFLEETOP 0x004d7fa3
 bool tBaseWeapon::vfunction130()
 {
-    for (int i = 0; i < field_130; i++)
+    for (int i = 0; i < fNumofArcs; i++)
     {
         short lo = field_118[i][0];
         short hi = field_118[i][1];
@@ -664,7 +664,7 @@ bool tBaseWeapon::vfunction130()
 // FUNCTION: STARFLEETOP 0x004d8002
 bool tBaseWeapon::vfunction131(short param_1)
 {
-    for (int i = 0; i < field_130; i++)
+    for (int i = 0; i < fNumofArcs; i++)
     {
         short lo = field_118[i][0];
         short hi = field_118[i][1];
@@ -686,7 +686,7 @@ bool tBaseWeapon::vfunction131(short param_1)
 
 // FUNCTION: STARFLEETOP 0x004d8057
 // HYPOTHESIS: the table at 0x008e1090 holds the entity for an ID; param_1 is a
-// target entity, or 0 for the one named by field_ec.
+// target entity, or 0 for the one named by fTarget.
 bool tBaseWeapon::vfunction132(int param_1)
 {
     tPoint3 position;
@@ -698,10 +698,10 @@ bool tBaseWeapon::vfunction132(int param_1)
         tEntity *pTarget = (tEntity *)param_1;
         if (pTarget == NULL)
         {
-            if (field_ec < 0 || field_ec >= 0x4000)
+            if (fTarget < 0 || fTarget >= 0x4000)
                 pTarget = NULL;
             else
-                pTarget = g_008e1090[field_ec];
+                pTarget = g_008e1090[fTarget];
         }
         tPoint3 target(0.0f, 0.0f, 0.0f);
         if (pTarget != NULL)
@@ -737,12 +737,12 @@ void tBaseWeapon::vfunction63()
 void tBaseWeapon::vfunction80()
 {
     ((tIndividualShipSystem *)this)->tIndividualShipSystem::vfunction80();
-    field_e8 = 0;
-    field_d4 = 0.0f;
+    fHolding = 0;
+    fMainWeaponPowerRequest = 0.0f;
     field_d8 = 0.0f;
-    field_dc = 0.0f;
-    field_e0 = 0.0f;
-    field_e4 = 0.0f;
+    fSecondCharge = 0.0f;
+    fThirdCharge = 0.0f;
+    fFourthCharge = 0.0f;
 }
 
 // FUNCTION: STARFLEETOP 0x004d819c
@@ -753,11 +753,11 @@ void tBaseWeapon::vfunction126(float param_1)
     {
         field_3c = param_1 * field_3c;
         if (banks > 1)
-            field_dc = param_1 * field_dc;
+            fSecondCharge = param_1 * fSecondCharge;
         if (banks > 2)
-            field_e0 = param_1 * field_e0;
+            fThirdCharge = param_1 * fThirdCharge;
         if (banks > 3)
-            field_e4 = param_1 * field_e4;
+            fFourthCharge = param_1 * fFourthCharge;
     }
 }
 
@@ -792,7 +792,7 @@ float tBaseWeapon::vfunction74(float param_1, float param_2)
         float avail = param_1 * param_2;
         if ((char)vfunction106() > 0)
         {
-            field_d8 = g_0090bed8.fn_00518603() * field_d4 * param_2;
+            field_d8 = g_0090bed8.fn_00518603() * fMainWeaponPowerRequest * param_2;
             float thresh = g_0090b750 ? field_d8 : 0.0f;
             banks = (char)vfunction106();
             float first;
@@ -804,18 +804,18 @@ float tBaseWeapon::vfunction74(float param_1, float param_2)
                 first = (float)vfunction146() * first;
             if (vfunction144() == 0)
                 first = 0.0f;
-            if (field_e8 < 1 && avail >= thresh)
+            if (fHolding < 1 && avail >= thresh)
             {
                 float *p = &field_3c;
                 *p = first + field_3c;
                 avail = avail - first;
-                param_1 = param_1 - field_d4;
+                param_1 = param_1 - fMainWeaponPowerRequest;
                 fn_004d82e3(&param_1);
                 fn_004d82cd(p);
             }
             else
             {
-                if (field_e8 < 1)
+                if (fHolding < 1)
                 {
                     field_3c -= param_2;
                     if (field_3c < 0.0f)
@@ -824,103 +824,103 @@ float tBaseWeapon::vfunction74(float param_1, float param_2)
             }
             if (banks > 1 && avail >= thresh)
             {
-                if (field_e8 < 2)
+                if (fHolding < 2)
                 {
                     float m;
                     if (avail > field_d8)
                         m = field_d8;
                     else
                         m = avail;
-                    float *p = &field_dc;
+                    float *p = &fSecondCharge;
                     *p = m + *p;
                     avail = avail - m;
-                    param_1 = param_1 - field_d4;
+                    param_1 = param_1 - fMainWeaponPowerRequest;
                     fn_004d82e3(&param_1);
                     fn_004d82cd(p);
                 }
             }
             else
             {
-                if (field_e8 < 2)
+                if (fHolding < 2)
                 {
-                    field_dc -= param_2;
-                    if (field_dc < 0.0f)
-                        field_dc = 0.0f;
+                    fSecondCharge -= param_2;
+                    if (fSecondCharge < 0.0f)
+                        fSecondCharge = 0.0f;
                 }
             }
             if (banks > 2 && avail >= thresh)
             {
-                if (field_e8 < 3)
+                if (fHolding < 3)
                 {
                     float m;
                     if (avail > field_d8)
                         m = field_d8;
                     else
                         m = avail;
-                    float *p = &field_e0;
+                    float *p = &fThirdCharge;
                     *p = m + *p;
                     avail = avail - m;
-                    param_1 = param_1 - field_d4;
+                    param_1 = param_1 - fMainWeaponPowerRequest;
                     fn_004d82e3(&param_1);
                     fn_004d82cd(p);
                 }
             }
             else
             {
-                if (field_e8 < 3)
+                if (fHolding < 3)
                 {
-                    field_e0 -= param_2;
-                    if (field_e0 < 0.0f)
-                        field_e0 = 0.0f;
+                    fThirdCharge -= param_2;
+                    if (fThirdCharge < 0.0f)
+                        fThirdCharge = 0.0f;
                 }
             }
             // MATCH-ONLY: the original tests banks > 3 (cmp 3; jle) yet keeps 4 in ebx; ">= 4"
             // is the only form found that makes the compiler keep 4 in a register.
             if (banks >= 4 && avail >= thresh)
             {
-                if (field_e8 < 4)
+                if (fHolding < 4)
                 {
                     float m;
                     if (avail > field_d8)
                         m = field_d8;
                     else
                         m = avail;
-                    float *p = &field_e4;
+                    float *p = &fFourthCharge;
                     *p = m + *p;
                     avail = avail - m;
-                    param_1 = param_1 - field_d4;
+                    param_1 = param_1 - fMainWeaponPowerRequest;
                     fn_004d82e3(&param_1);
                     fn_004d82cd(p);
                 }
             }
             else
             {
-                if (field_e8 < 4)
+                if (fHolding < 4)
                 {
-                    field_e4 -= param_2;
-                    if (field_e4 < 0.0f)
-                        field_e4 = 0.0f;
+                    fFourthCharge -= param_2;
+                    if (fFourthCharge < 0.0f)
+                        fFourthCharge = 0.0f;
                 }
             }
             vfunction147();
-            if (field_e4 == field_38)
+            if (fFourthCharge == field_38)
             {
-                if ((char)field_e8 != 4)
+                if ((char)fHolding != 4)
                     vfunction124(4);
             }
-            else if (field_e0 == field_38)
+            else if (fThirdCharge == field_38)
             {
-                if ((char)field_e8 != 3)
+                if ((char)fHolding != 3)
                     vfunction124(3);
             }
-            else if (field_dc == field_38)
+            else if (fSecondCharge == field_38)
             {
-                if ((char)field_e8 != 2)
+                if ((char)fHolding != 2)
                     vfunction124(2);
             }
             else if (field_3c == field_38)
             {
-                if ((char)field_e8 != 1)
+                if ((char)fHolding != 1)
                 {
                     field_46 = 1;
                     vfunction124(1);
@@ -928,7 +928,7 @@ float tBaseWeapon::vfunction74(float param_1, float param_2)
             }
             else
             {
-                if ((char)field_e8 != 0)
+                if ((char)fHolding != 0)
                     vfunction124(0);
             }
         }
@@ -945,7 +945,7 @@ float tBaseWeapon::vfunction70()
 {
     field_34 = 0.0f;
     if (field_45)
-        field_34 = (float)(char)vfunction107() * field_d4;
+        field_34 = (float)(char)vfunction107() * fMainWeaponPowerRequest;
     return field_34;
 }
 
@@ -966,18 +966,18 @@ void tBaseWeapon::fn_004d82e3(float *param_1)
 // FUNCTION: STARFLEETOP 0x004d867a
 void tBaseWeapon::vfunction147()
 {
-    if (field_3c < field_dc)
-        fn_004d871f(&field_3c, &field_dc);
-    if (field_3c < field_e0)
-        fn_004d871f(&field_3c, &field_e0);
-    if (field_3c < field_e4)
-        fn_004d871f(&field_3c, &field_e4);
-    if (field_dc < field_e0)
-        fn_004d871f(&field_dc, &field_e0);
-    if (field_dc < field_e4)
-        fn_004d871f(&field_dc, &field_e4);
-    if (field_e0 < field_e4)
-        fn_004d871f(&field_e0, &field_e4);
+    if (field_3c < fSecondCharge)
+        fn_004d871f(&field_3c, &fSecondCharge);
+    if (field_3c < fThirdCharge)
+        fn_004d871f(&field_3c, &fThirdCharge);
+    if (field_3c < fFourthCharge)
+        fn_004d871f(&field_3c, &fFourthCharge);
+    if (fSecondCharge < fThirdCharge)
+        fn_004d871f(&fSecondCharge, &fThirdCharge);
+    if (fSecondCharge < fFourthCharge)
+        fn_004d871f(&fSecondCharge, &fFourthCharge);
+    if (fThirdCharge < fFourthCharge)
+        fn_004d871f(&fThirdCharge, &fFourthCharge);
 }
 
 // FUNCTION: STARFLEETOP 0x004d871f
@@ -1015,16 +1015,16 @@ float tBaseWeapon::vfunction135(unsigned char param_1)
     if (param_1 == 0) {
         value = field_38 - field_3c;
     } else if (param_1 == 1) {
-        value = field_38 - field_dc;
+        value = field_38 - fSecondCharge;
     } else if (param_1 == 2) {
-        value = field_38 - field_e0;
+        value = field_38 - fThirdCharge;
     } else if (param_1 == 3) {
-        value = field_38 - field_e4;
+        value = field_38 - fFourthCharge;
     }
-    if (field_d4 == 0.0f) {
+    if (fMainWeaponPowerRequest == 0.0f) {
         return 0.0f;
     }
-    return value / field_d4;
+    return value / fMainWeaponPowerRequest;
 }
 
 #include "unsorted/tObject_0090be60.h"
@@ -1056,17 +1056,17 @@ int tBaseWeapon::fn_004d87e3(int param_1)
     }
     else
     {
-      if ((field_f8 >= 8 && field_f8 <= 0xe) || !fn_004d76f8())
+      if ((fWeaponType >= 8 && fWeaponType <= 0xe) || !fn_004d76f8())
       {
         fn_004d87e3_target *target;
-        if (field_ec < 0 || field_ec >= 0x4000)
+        if (fTarget < 0 || fTarget >= 0x4000)
             target = NULL;
         else
-            target = (fn_004d87e3_target *)g_008e1090[field_ec];
+            target = (fn_004d87e3_target *)g_008e1090[fTarget];
         if (ship->vfunction32() || target == NULL)
             return 0x100;
         if ((!(target->field_18 & 4) || target->field_1bc < 0 || target->field_1bc > 4 ||
-             (field_f8 >= 8 && field_f8 <= 0xc)) &&
+             (fWeaponType >= 8 && fWeaponType <= 0xc)) &&
             gObject_008f5170.fn_00425a18(target, ship, 1))
         {
             if (ship->field_60 == target->field_60 ||

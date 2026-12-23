@@ -30,7 +30,7 @@ float tPhotonTube::vfunction114(unsigned char param_1, int param_2, int param_3)
 	float sum = 0.0f;
 	if (param_3 < 6)
 	{
-		int type = field_f8;
+		int type = fWeaponType;
 		int offset = param_3 * 7;
 		do
 		{
@@ -79,7 +79,7 @@ float tPhotonTube::vfunction114(unsigned char param_1, int param_2, int param_3)
 float tPhotonTube::vfunction116(unsigned char param_1)
 {
 	unsigned char mode;
-	switch (field_f8)
+	switch (fWeaponType)
 	{
 	case 16:
 		if (param_1 >= 3)
@@ -119,7 +119,7 @@ float tPhotonTube::vfunction116(unsigned char param_1)
 float tPhotonTube::vfunction118(unsigned char param_1)
 {
 	unsigned char mode;
-	switch (field_f8)
+	switch (fWeaponType)
 	{
 	case 16:
 		if (param_1 >= 3)
@@ -166,7 +166,7 @@ void tPhotonTube::vfunction148()
 {
 	field_148.fn_0050bfaa();
 	field_148.fn_004d6fd4();
-	if (field_f8 == 15)
+	if (fWeaponType == 15)
 	{
 		unsigned char mode = field_fc;
 		switch (mode)
@@ -182,7 +182,7 @@ void tPhotonTube::vfunction148()
 			break;
 		}
 	}
-	else if (field_f8 == 16)
+	else if (fWeaponType == 16)
 	{
 		unsigned char mode = field_fc;
 		switch (mode)
@@ -209,7 +209,7 @@ float tPhotonTube::vfunction119()
 // FUNCTION: STARFLEETOP 0x004e69a7
 float tPhotonTube::vfunction120(unsigned char param_1)
 {
-	if (param_1 <= field_470 && field_f8 != 0x10)
+	if (param_1 <= field_470 && fWeaponType != 0x10)
 	{
 		// HYPOTHESIS: the mode byte is read unsigned here; tBaseWeapon declares it as a char.
 		switch ((unsigned char)field_fc)
@@ -238,7 +238,7 @@ int tPhotonTube::vfunction136(char param_1)
 			result = 8;
 			break;
 		}
-		if (field_ec == -1 || vfunction140() == 5)
+		if (fTarget == -1 || vfunction140() == 5)
 		{
 			result = 0x40;
 			break;
@@ -293,7 +293,7 @@ void tPhotonTube::vfunction65(char param_1)
 		if (oldMode == 0 || oldMode == 3)
 			scale = 2.0f;
 		field_38 = 8.0f;
-		field_d4 = 4.0f;
+		fMainWeaponPowerRequest = 4.0f;
 		break;
 	case 0:
 		if (oldMode == 1)
@@ -308,18 +308,18 @@ void tPhotonTube::vfunction65(char param_1)
 		}
 	L_normal:
 		field_38 = 4.0f;
-		field_d4 = 2.0f;
+		fMainWeaponPowerRequest = 2.0f;
 		break;
 	}
 	vfunction126(scale);
-	vfunction124(field_e8);
+	vfunction124(fHolding);
 }
 
 // MATCH-ONLY: 0x004e6b9f puts mode 1 after the shared return to preserve VC6's jump layout.
 // FUNCTION: STARFLEETOP 0x004e6b9f
 float tPhotonTube::vfunction142(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 >= fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 
 	float result = 0.0f;
@@ -344,7 +344,7 @@ L_two:
 // FUNCTION: STARFLEETOP 0x004e6bed
 float tPhotonTube::vfunction143(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 < fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 
 	float result = 0.0f;

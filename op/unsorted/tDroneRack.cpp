@@ -47,7 +47,7 @@ void tDroneRack::fn_004db152()
 // FUNCTION: STARFLEETOP 0x004db218
 void tDroneRack::vfunction124(int param_1)
 {
-	field_e8 = param_1;
+	fHolding = param_1;
 }
 
 // FUNCTION: STARFLEETOP 0x004db2dc

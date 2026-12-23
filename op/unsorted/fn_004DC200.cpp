@@ -64,7 +64,7 @@ tESG2::tESG2(int param_1, fn_004e1e99_arg* param_2)
 	: tBaseWeapon(param_1)
 {
 	static fn_0040ce21_type marker("Extra Special Guy!");
-	field_f8 = param_2->field_00;
+	fWeaponType = param_2->field_00;
 	field_100 = param_2->field_04;
 	field_104 = param_2->field_08;
 	field_108 = param_2->field_0c;

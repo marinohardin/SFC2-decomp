@@ -19,7 +19,7 @@ tHellbore::tHellbore(int param_1, fn_004e1e99_arg* param_2)
 	: tBaseWeapon(param_1)
 {
 	static fn_0040ce21_type marker("My hand is linked to the trigger!");
-	field_f8 = param_2->field_00;
+	fWeaponType = param_2->field_00;
 	field_100 = param_2->field_04;
 	field_104 = param_2->field_08;
 	field_108 = param_2->field_0c;
@@ -34,8 +34,8 @@ tHellbore::tHellbore(int param_1, fn_004e1e99_arg* param_2)
 // FUNCTION: STARFLEETOP 0x004e0b10
 void tHellbore::vfunction124(int param_1)
 {
-	float rest = (4 - param_1) * field_d4;
-	field_e8 = param_1;
+	float rest = (4 - param_1) * fMainWeaponPowerRequest;
+	fHolding = param_1;
 	if (field_fc == 0)
 		vfunction71((float)(param_1 * 2.5));
 	else
@@ -46,7 +46,7 @@ void tHellbore::vfunction124(int param_1)
 // FUNCTION: STARFLEETOP 0x004e0b67
 float tHellbore::vfunction142(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 >= fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 
 	float result = 0.0f;
@@ -65,7 +65,7 @@ float tHellbore::vfunction142(char param_1, unsigned char param_2)
 // FUNCTION: STARFLEETOP 0x004e0bb5
 float tHellbore::vfunction143(char param_1, unsigned char param_2)
 {
-	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+	if (param_1 != -1 && (param_1 < fHolding || param_1 >= vfunction106()))
 		return 0.0f;
 
 	float result = 0.0f;
@@ -113,7 +113,7 @@ compute:
 	}
 
 	float damage = 0.0f;
-	if (field_f8 == 0x15)
+	if (fWeaponType == 0x15)
 	{
 		switch ((unsigned char)field_fc)
 		{
@@ -135,7 +135,7 @@ compute:
 // FUNCTION: STARFLEETOP 0x004e0c8a
 float tHellbore::vfunction118(unsigned char param_1)
 {
-	if (field_f8 == 0x15)
+	if (fWeaponType == 0x15)
 	{
 		switch ((unsigned char)field_fc)
 		{
@@ -145,7 +145,7 @@ float tHellbore::vfunction118(unsigned char param_1)
 			return g_00856888[param_1];
 		}
 	}
-	else if (field_f8 == 0x16)
+	else if (fWeaponType == 0x16)
 	{
 		return g_00856880[param_1];
 	}
@@ -180,7 +180,7 @@ int tHellbore::vfunction136(char param_1)
 			result = 8;
 			break;
 		}
-		if (field_ec == -1 || vfunction140() == 5)
+		if (fTarget == -1 || vfunction140() == 5)
 		{
 			result = 0x40;
 			break;
@@ -228,17 +228,17 @@ void tHellbore::vfunction65(char param_1)
 		if (previousMode == 1)
 			multiplier = g_007a7cdc;
 		field_38 = 5.0f;
-		field_d4 = 2.5f;
+		fMainWeaponPowerRequest = 2.5f;
 		break;
 	case 1:
 		if (previousMode == 0)
 			multiplier = g_007a7ce0;
 		field_38 = 9.0f;
-		field_d4 = 4.5f;
+		fMainWeaponPowerRequest = 4.5f;
 		break;
 	}
 	vfunction126(multiplier);
-	vfunction124(field_e8);
+	vfunction124(fHolding);
 }
 
 #include "unsorted/tIndividualShipSystem.h"
@@ -257,7 +257,7 @@ int tHellbore::vfunction133()
 		return field_f4 > g_007a7530;
 	if (field_f4 > g_007a7ce4)
 		return 1;
-	if (field_f8 == 22 && field_f4 >= g_0085689c)
+	if (fWeaponType == 22 && field_f4 >= g_0085689c)
 		return 1;
 	return 0;
 }

@@ -258,36 +258,62 @@ public:
     char pad_47[0x21];
     float field_68;
     char pad_6c[0x5c];
+    // The target's bearing from the ship's heading, 0x2000 to the circle: 0x004d8057 stores it and
+    // 0x004d7fa3 tests it against the arcs.
     short field_c8;
     char pad_ca[2];
     int field_cc;
     int field_d0;
-    float field_d4;
+    // HYPOTHESIS: the names of the members from here on that are not field_xx are read from their
+    // use; no symbol gives them. This one is the power one bank asks for: slot 70 (0x004d829b)
+    // multiplies it by the banks still to charge, and 0x004d82fb takes it off the power on offer
+    // for each bank it charges.
+    float fMainWeaponPowerRequest;
+    // What one bank may draw in the current step: 0x004d82fb sets it to the request above times a
+    // global scale and the step's length.
     float field_d8;
-    float field_dc;
-    float field_e0;
-    float field_e4;
-    int field_e8;
-    int field_ec;
+    // HYPOTHESIS: the charges of banks two to four; field_3c is the first bank's and field_38 the
+    // full charge. 0x004d867a keeps the four in descending order.
+    float fSecondCharge;
+    float fThirdCharge;
+    float fFourthCharge;
+    // HYPOTHESIS: how many banks hold a full charge: 0x004d82fb sets it to 0 to 4 by the last charge
+    // that equals field_38, and slot 107 (0x004d76a0) takes it off slot 85's count of working banks.
+    int fHolding;
+    // HYPOTHESIS: the target's entity id, -1 for none; 0x004d8057 looks it up in the table at
+    // 0x008e1090.
+    int fTarget;
     char pad_f0[4];
     float field_f4;
-    int field_f8;
+    // HYPOTHESIS: the kind of weapon, -1 until the subclass's constructor sets it: 0 to 7 plasma
+    // launchers, 8 to 13 phasers (0x004e20f4 names each), 15 to 17 photon tubes, and so on. The
+    // messages that create a shot carry it, and tEntity_Weapon streams a "fWeaponType".
+    int fWeaponType;
     char field_fc;
     char pad_fd[3];
     int field_100;
+    // One less than the number of banks or tubes: slot 108 returns it plus one, and 0x004ebbd0
+    // passes slot 105 a count less one.
     int field_104;
+    // The constructors copy it from their argument (50 for a phaser 1, 600 for a plasma R); no read
+    // of it is known.
     int field_108;
-    int field_10c;
+    // HYPOTHESIS: the type of torpedo loaded, which can be smaller than the launcher's own type:
+    // slot 125 sets it, and tPlasmaLauncher's 0x004e80b0 refuses one "Larger than" the launcher.
+    int fProjectileType;
     char field_110;
     char pad_111[3];
     int field_114;
     short field_118[6][2];
-    int field_130;
-    short field_134;
+    // HYPOTHESIS: the number of firing arcs in field_118, at most six; slot 128 appends one.
+    int fNumofArcs;
+    // HYPOTHESIS: the middle of the firing arcs, in field_c8's units: slot 127 sets it with each
+    // arc, and 0x004d786e returns field_c8's angle from it.
+    short fCenterLine;
     char pad_136[0x12];
     // HYPOTHESIS: a part at offset 0x148 whose method 0x004d7099 takes a float.
     fn_004e2895_field148_type field_148;
-    // HYPOTHESIS: adds a per-type amount (field_f8 is the type) to field_cc.
+    // HYPOTHESIS: adds a per-type amount (fWeaponType is the type) to field_cc.
     void fn_004d74f6();
     bool fn_004d76f8();
     // HYPOTHESIS: a status that 0x004e28fc compares with 0x200 (ready) before each shot.

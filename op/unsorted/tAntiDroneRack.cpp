@@ -51,9 +51,9 @@ float tAntiDroneRack::vfunction79()
 {
 	if (!vfunction106())
 	{
-		field_e4 = 0.0f;
-		field_e0 = 0.0f;
-		field_dc = 0.0f;
+		fFourthCharge = 0.0f;
+		fThirdCharge = 0.0f;
+		fSecondCharge = 0.0f;
 		field_3c = 0.0f;
 		return 0.0f;
 	}
@@ -75,30 +75,30 @@ float tAntiDroneRack::vfunction79()
 
 		if (loaded < capacity)
 		{
-			field_dc = (float)loaded / capacity;
+			fSecondCharge = (float)loaded / capacity;
 			loaded = 0;
 		}
 		else
 		{
 			loaded -= capacity;
-			field_dc = 1.0f;
+			fSecondCharge = 1.0f;
 		}
 
 		if (loaded < capacity)
 		{
-			field_e0 = (float)loaded / capacity;
+			fThirdCharge = (float)loaded / capacity;
 			loaded = 0;
 		}
 		else
 		{
 			loaded -= capacity;
-			field_e0 = 1.0f;
+			fThirdCharge = 1.0f;
 		}
 
-		field_e4 = loaded < capacity ? (float)loaded / capacity : 1.0f;
+		fFourthCharge = loaded < capacity ? (float)loaded / capacity : 1.0f;
 		return field_3c;
 	}
 
-	return field_3c = field_dc = field_e0 = field_e4 =
+	return field_3c = fSecondCharge = fThirdCharge = fFourthCharge =
 		(1.0 - field_480 / field_484) * field_38;
 }

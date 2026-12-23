@@ -112,31 +112,31 @@ int tBaseWeapon::vfunction108()
 // FUNCTION: STARFLEETOP 0x004d730c
 float tBaseWeapon::vfunction109()
 {
-    return field_dc;
+    return fSecondCharge;
 }
 
 // FUNCTION: STARFLEETOP 0x004d7313
 float tBaseWeapon::vfunction110()
 {
-    return field_e0;
+    return fThirdCharge;
 }
 
 // FUNCTION: STARFLEETOP 0x004d731a
 float tBaseWeapon::vfunction111()
 {
-    return field_e4;
+    return fFourthCharge;
 }
 
 // FUNCTION: STARFLEETOP 0x004d7321
 void tBaseWeapon::vfunction124(int param_1)
 {
-    field_e8 = param_1;
+    fHolding = param_1;
 }
 
 // FUNCTION: STARFLEETOP 0x004d732e
 void tBaseWeapon::vfunction125(int param_1)
 {
-    field_10c = param_1;
+    fProjectileType = param_1;
 }
 
 // FUNCTION: STARFLEETOP 0x004d733b

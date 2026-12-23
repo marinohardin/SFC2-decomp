@@ -44,15 +44,15 @@ void tPhaserB::vfunction65(char param_1)
 {
     field_fc = param_1;
     field_38 = g_007a8538;
-    field_d4 = g_007a853c;
-    vfunction124(field_e8);
+    fMainWeaponPowerRequest = g_007a853c;
+    vfunction124(fHolding);
 }
 
 // FUNCTION: STARFLEETOP 0x004e4da4
 void tPhaserB::vfunction124(int param_1)
 {
-    field_e8 = param_1;
-    float rest = (4 - param_1) * field_d4;
+    fHolding = param_1;
+    float rest = (4 - param_1) * fMainWeaponPowerRequest;
     // HYPOTHESIS: slot 71 takes a float, as tIndividualShipSystem declares it; tBaseWeapon.h
     // has it as an int.
     ((tIndividualShipSystem *)this)->vfunction71(param_1 * g_007a853c);
@@ -63,7 +63,7 @@ void tPhaserB::vfunction124(int param_1)
 float tPhaserB::vfunction143(char param_1, unsigned char param_2)
 {
     // HYPOTHESIS: param_2 (ret 8) is unused, as in tPhaserA's override.
-    if (param_1 == -1 || (param_1 >= field_e8 && param_1 < vfunction106()))
+    if (param_1 == -1 || (param_1 >= fHolding && param_1 < vfunction106()))
         return 2.0f;
     return 0.0f;
 }
@@ -76,7 +76,7 @@ extern const float g_007a8540;
 float tPhaserB::vfunction142(char param_1, unsigned char param_2)
 {
     // HYPOTHESIS: param_2 (ret 8) is unused, as in vfunction143.
-    if (param_1 == -1 || (param_1 < field_e8 && param_1 < vfunction106()))
+    if (param_1 == -1 || (param_1 < fHolding && param_1 < vfunction106()))
         return g_007a8540;
     return 0.0f;
 }

@@ -34,15 +34,15 @@ void tPhaserA::vfunction65(char param_1)
 {
     field_fc = param_1;
     field_38 = g_007a82b8;
-    field_d4 = g_007a82bc;
-    vfunction124(field_e8);
+    fMainWeaponPowerRequest = g_007a82bc;
+    vfunction124(fHolding);
 }
 
 // FUNCTION: STARFLEETOP 0x004e46f4
 float tPhaserA::vfunction143(char param_1, unsigned char param_2)
 {
     // HYPOTHESIS: param_2 (ret 8) is unused, as in tPhaserBank's override.
-    if (param_1 == -1 || (param_1 >= field_e8 && param_1 < vfunction106()))
+    if (param_1 == -1 || (param_1 >= fHolding && param_1 < vfunction106()))
         return 2.0f;
     return 0.0f;
 }
@@ -54,7 +54,7 @@ extern const float g_007a82c0;
 float tPhaserA::vfunction142(char param_1, unsigned char param_2)
 {
     // HYPOTHESIS: param_2 (ret 8) is unused, as in vfunction143.
-    if (param_1 == -1 || (param_1 < field_e8 && param_1 < vfunction106()))
+    if (param_1 == -1 || (param_1 < fHolding && param_1 < vfunction106()))
         return g_007a82c0;
     return 0.0f;
 }

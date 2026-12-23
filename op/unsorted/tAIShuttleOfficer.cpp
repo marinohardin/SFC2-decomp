@@ -217,7 +217,7 @@ bool fn_0051b112(tObject_0042496f *aShip)
 	for (short i = 0; i < 25; i++)
 	{
 		tBaseWeapon *weapon = weapons[i];
-		if (weapon && weapon->field_f8 >= 0 && weapon->field_f8 <= 7)
+		if (weapon && weapon->fWeaponType >= 0 && weapon->fWeaponType <= 7)
 			return true;
 	}
 	return false;
