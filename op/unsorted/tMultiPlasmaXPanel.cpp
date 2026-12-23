@@ -13,6 +13,7 @@ extern const char *g_0084d1b8;
 class tMultiPlasmaXPanel : public tMultiplePanel
 {
 public:
+	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7
 };
@@ -33,6 +34,39 @@ void tMultiPlasmaXPanel::vfunction8()
 	}
 	fn_004d3564( "A6_PLASMAX", "PlasmaXRadio", mode );
 	static fn_0040ce21_type marker( "A6 multi plasmaX" );
+}
+
+long fn_004d3551( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x00495256
+void tMultiPlasmaXPanel::vfunction5( int *p )
+{
+	if( *p != 0x100b3 )
+		return;
+	switch( fn_004d3551( (long)"A6_PLASMAX", (long)"PlasmaXRadio" ) - 1 )
+	{
+	case 0:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction63();
+		}
+		static fn_0040ce21_type marker( "A6 multi plasmaX offline" );
+		break;
+	}
+	case 1:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction62();
+			vfunction2( 1 );
+		}
+		static fn_0040ce21_type marker( "A6 multi plasmaX online" );
+		break;
+	}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00495324
