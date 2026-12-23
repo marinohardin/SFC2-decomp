@@ -5509,7 +5509,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c3e51	function	fn_004c3e51	tVertGauge				vtable
 0x004c3e68	function	tVertGauge::scalar_deleting_destructor	tVertGauge	??_GtVertGauge@@UAEPAXI@Z	claim		rtti
 0x004c3e84	thunk	fn_004c3e84		??1tVertGauge@@UAE@XZ	callers		none
-0x004c3e89	function	tGauge::tGauge	tGauge	??0tGauge@@QAE@XZ	add		rtti
+0x004c3e89	function	tGauge::tGauge	tGauge	??0tGauge@@QAE@XZ	claim		rtti
 0x004c3f1c	function	tGenericRect::scalar_deleting_destructor	tGenericRect				rtti
 0x004c3f38	function	tGenericRect::~tGenericRect	tGenericRect				rtti
 0x004c3f72	function	tGauge::scalar_deleting_destructor	tGauge	??_GtGauge@@UAEPAXI@Z	claim		rtti

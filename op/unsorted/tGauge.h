@@ -13,6 +13,7 @@
 class tGauge : public tGenericRect, public tVisNotifiee
 {
 public:
+	tGauge();	// 0x004c3e89
 	virtual ~tGauge();
 	// HYPOTHESIS: 0x004c2bdc sets a fleet entry's gauges with 1.0 and then 0.0 through these.
 	void fn_004c40f4(float f);
