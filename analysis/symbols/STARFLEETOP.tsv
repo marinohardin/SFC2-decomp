@@ -2820,8 +2820,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00450021	function	fn_00450021					none
 0x0045013d	function	fn_0045013d					none
 0x0045022a	function	fn_0045022a		?fn_0045022a@tShuttleBaySystem@@QAE_NXZ	add		none
-0x00450346	function	fn_00450346					none
-0x004503ae	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
+0x00450346	function	fn_00450346		?fn_00450346@tShuttleBaySystem@@QAE_NXZ	add		none
+0x004503ae	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004503ae@tShuttleBaySystem@@QAE_NXZ	claim		rtti
 0x0045052a	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
 0x0045063f	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker				rtti
 0x004507b2	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004507b2@tShuttleBaySystem@@QAEXXZ	callers		rtti
