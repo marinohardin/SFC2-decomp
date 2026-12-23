@@ -4896,7 +4896,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004aaff4	thunk	fn_004aaff4					none
 0x004aaff9	function	tState_Namespace_Tactical::tState_Tactical::scalar_deleting_destructor	tState_Namespace_Tactical::tState_Tactical	??_GtState_Tactical@tState_Namespace_Tactical@@UAEPAXI@Z	claim		rtti
 0x004ab015	function	tState_Namespace_Tactical::tState_Tactical::~tState_Tactical	tState_Namespace_Tactical::tState_Tactical	??1tState_Tactical@tState_Namespace_Tactical@@UAE@XZ	claim		claim
-0x004ab0f1	function	fn_004ab0f1	tState_Namespace_Tactical::tState_Tactical				vtable
+0x004ab0f1	function	fn_004ab0f1	tState_Namespace_Tactical::tState_Tactical	?vfunction2@tState_Tactical@tState_Namespace_Tactical@@UAE_NXZ	claim		vtable
 0x004ab4c3	function	fn_004ab4c3		?fn_004ab4c3@@YIXPAHH0@Z	claim		none
 0x004ab4f3	function	fn_004ab4f3		?fn_004ab4f3@@YAXPAM@Z	claim		none
 0x004ab5c6	function	fn_004ab5c6		?fn_004ab5c6@@YAXPAM@Z	claim		none
@@ -4972,7 +4972,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004af6f4	function	fn_004af6f4	tState_Namespace_Tactical::tCameraMgrEx	?vfunction14@tCameraMgrEx@tState_Namespace_Tactical@@UAEXH@Z	claim		none
 0x004af706	function	fn_004af706		?fn_004af706@@YAXABUtPoint3@@00AAVtMatrix@@@Z	claim		none
 0x004af807	function	fn_004af807	tState_Namespace_Tactical::tState_Tactical	?vfunction19@tState_Tactical@tState_Namespace_Tactical@@UAEPAXXZ	claim		none
-0x004af80d	function	fn_004af80d					none
+0x004af80d	function	fn_004af80d		?fn_004af80d@tState_Tactical@tState_Namespace_Tactical@@QAEXXZ	add		none
 0x004af94b	function	fn_004af94b		?fn_004af94b@@YAXXZ	claim		none
 0x004afa1c	function	fn_004afa1c		?fn_004afa1c@@YIPAXPAXHI@Z	claim		none
 0x004afa40	function	fn_004afa40		?fn_004afa40@@YIXPAX@Z	claim		none
@@ -5166,7 +5166,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004bc5fc	function	tNetMsg_kMoveInDirection::tNetMsg_kMoveInDirection_Constructor_or_Destructor	tNetMsg_kMoveInDirection	?fn_004bc5fc@tState_Tactical@tState_Namespace_Tactical@@QAEXH@Z	claim		rtti
 0x004bc67e	function	fn_004bc67e					none
 0x004bc712	function	fn_004bc712					none
-0x004bc7d7	function	fn_004bc7d7					none
+0x004bc7d7	function	fn_004bc7d7		?fn_004bc7d7@tState_Tactical@tState_Namespace_Tactical@@QAEXPAUc_0046aa10_message@@@Z	add		none
 0x004bc846	function	tNetMsg_kMoveTo::tNetMsg_kMoveTo_Constructor_or_Destructor	tNetMsg_kMoveTo				rtti
 0x004bc911	function	tTacticalSubStateMan::tTacticalSubStateMan	tTacticalSubStateMan	??0tTacticalSubStateMan@@QAE@XZ	claim		claim
 0x004bc91e	function	fn_004bc91e	tTacticalSubStateMan	?vfunction6@tTacticalSubStateMan@@UAEXH@Z	claim		none
@@ -7795,7 +7795,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050c644	function	fn_0050c644					none
 0x0050c6a0	function	fn_0050c6a0					none
 0x0050c6f5	function	fn_0050c6f5					none
-0x0050c715	function	fn_0050c715					none
+0x0050c715	function	fn_0050c715		?fn_0050c715@@YAXXZ	add		none
 0x0050c7c6	function	fn_0050c7c6					none
 0x0050cab5	function	fn_0050cab5					none
 0x0050cb19	function	tSndZipInfoMgr::~tSndZipInfoMgr	tSndZipInfoMgr	??1tSndZipInfoMgr@@QAE@XZ	claim		claim

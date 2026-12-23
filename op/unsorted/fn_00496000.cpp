@@ -105,20 +105,20 @@ void tEntityConnector::fn_0049629b( fn_00496253_record *record )
 extern char g_0084ebf8[];
 void fn_004d3592( tReconnector *object, char *value );
 
-// HYPOTHESIS: the class of 0x00496330, which allocates a 0x1c4-byte object (the size of
-// tEntityConnector) with the constructor 0x004960ba.
-class fn_00496330_object
-{
-public:
-	fn_00496330_object();
-	~fn_00496330_object();
-	void fn_00496462( fn_00496253_record *record );
-	void fn_0049647e();
+#include "unsorted/fn_00496330_object.h"
 
-	tEntityConnector *m00;
-	// constructed by 0x0047f864 (tReconnector::tReconnector)
-	tReconnector m04;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00496330
 fn_00496330_object::fn_00496330_object()

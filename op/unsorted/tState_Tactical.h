@@ -52,6 +52,9 @@ class fn_004bc256_List
 public:
 	fn_004bc256_List() { fn_004230b9( (int *)this ); }
 	~fn_004bc256_List() { fn_004bc256( this ); }
+	// HYPOTHESIS: makes a number of random entries within a range; the state's slot 1 passes
+	// 500.0 and 1000.
+	void fn_004bc282( float range, int count );
 	unsigned char m_data[0xc];
 };
 
@@ -117,6 +120,8 @@ public:
 	{
 	}
 	void fn_004b05f8( int *view, tPoint3 *point );
+	// HYPOTHESIS: takes a colour, three floats it clamps to 0..1.
+	void fn_004b0016( float *rgb );
 	int field_00;
 	float field_04;
 	float field_08;
@@ -170,6 +175,9 @@ public:
 	void fn_004ba9eb(int *param_1);
 	unsigned char fn_004adc52();
 	void fn_004aba4f();
+	// HYPOTHESIS: members, as slot 1 (0x004ab0f1) loads this before calling them.
+	void fn_004af80d();
+	void fn_004bc7d7(c_0046aa10_message *msg);
 	int *fn_004ad878();
 	int *fn_004ad89d();
 	void fn_004b71af(int *rect);
@@ -219,7 +227,7 @@ public:
 	fn_004afa40_Array field_440;
 	fn_004afa40_Array field_44c;
 	fn_004afa40_Array field_458;
-	int field_464;
+	float field_464;
 	// HYPOTHESIS: names of states (strings), as 0x004aba4f stores them.
 	const char *field_468;
 	const char *field_46c;

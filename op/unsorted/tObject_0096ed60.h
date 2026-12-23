@@ -26,6 +26,10 @@ public:
 	char	m_3c0[4];
 	char	m_3c4[0x14f0 - 0x3c4];
 	int		m_14f0;		// 0x0053080e stores its last argument here
+	char	m_14f4[0x1508 - 0x14f4];
+	// HYPOTHESIS: a std::string (0x004ab0f1 compares it with a mission title); left as bytes, so
+	// that this header does not need <string>.
+	char	m_1508[0x10];
 };
 
 // HYPOTHESIS: the object at 0x0096ed60; name unknown.
