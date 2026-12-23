@@ -25,8 +25,8 @@ void tMatrix::mRotX(const tAngle angle)
 	if (fIdentity)
 	{
 		fM[1][1] = fM[2][2] = c;
-		fM[1][2] = -s;
 		fM[2][1] = s;
+		fM[1][2] = -s;
 	}
 	else
 	{
