@@ -925,6 +925,7 @@ address	size	symbol	source	modes	decorated
 0x0042823d	28	tOfficer::`scalar deleting destructor'	unsorted/tOfficer.cpp	vc6	??_GtOfficer@@UAEPAXI@Z
 0x004282c7	49	_Construct(tTransporterHoldItem*,const tTransporterHoldItem&)	unsorted/tTransporterHoldItem.cpp	partial	?_Construct@std@@YAXPAUtTransporterHoldItem@@ABU2@@Z
 0x004282f8	27	tTransporterHoldItem::fn_004282f8(fn_0050d6a0_Stream*)	unsorted/tTransporterHoldItem.cpp	vc6 guest	?fn_004282f8@tTransporterHoldItem@@QAEXPAVfn_0050d6a0_Stream@@@Z
+0x00428313	124	tBuffer::Read(byte*,int32,iPos) const	unsorted/fn_00428313.cpp	vc6 guest	?Read@tBuffer@nDataStore@@QBEXPAEJK@Z
 0x0042838f	69	tOutOfBounds::tOutOfBounds(const tOutOfBounds&)	unsorted/nException__tOutOfBounds.cpp	vc6	??0tOutOfBounds@nException@@QAE@ABV01@@Z
 0x00428417	25	tTransporterHoldItem::fn_00428417(nDataStore::tOutput&)	unsorted/fn_00428417.cpp	vc6 guest	?fn_00428417@tTransporterHoldItem@@QAEXAAVtOutput@nDataStore@@@Z
 0x004285dd	41	fn_004285dd_Holder::fn_004285dd_Holder()	unsorted/fn_00428417.cpp	vc6	??0fn_004285dd_Holder@@QAE@XZ
@@ -1520,6 +1521,7 @@ address	size	symbol	source	modes	decorated
 0x00443efa	6	tNetMsg_kQUERRYREQUEST_HEALTH::mGetMap() const	unsorted/tNetMsg_kQUERRYREQUEST_HEALTH.cpp	vc6 guest	?mGetMap@tNetMsg_kQUERRYREQUEST_HEALTH@@UBEPBUtMapItem@tNetMsg@@XZ
 0x00443f00	76	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE::fn_00443f00(int,int)	unsorted/tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE.cpp	vc6 guest	?fn_00443f00@tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE@@QAEXHH@Z
 0x00443f4c	6	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE::mGetMap() const	unsorted/tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE.cpp	vc6 guest	?mGetMap@tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE@@UBEPBUtMapItem@tNetMsg@@XZ
+0x00443f52	122	fn_00443f52_owner::fn_00443f52(int,float,bool)	unsorted/fn_00443F52.cpp	vc6 guest	?fn_00443f52@fn_00443f52_owner@@QAEXHM_N@Z
 0x00444004	65	tShipSystemsFighter::vfunction1()	unsorted/tShipSystemsFighter.cpp	vc6 guest	?vfunction1@tShipSystemsFighter@@UAEHXZ
 0x00444046	843	tShipSystemsFighter::tShipSystemsFighter(int)	unsorted/tShipSystemsFighter.cpp	partial	??0tShipSystemsFighter@@QAE@H@Z
 0x00444391	5	tShipSystemsFighter::vfunction11(int,int,int)	unsorted/tShipSystemsFighter.cpp	vc6 guest	?vfunction11@tShipSystemsFighter@@UAEHHHH@Z
@@ -1923,6 +1925,7 @@ address	size	symbol	source	modes	decorated
 0x00453c0a	38	tIndividualShipSystemList::vfunction34()	unsorted/tIndividualShipSystemList.cpp	vc6 guest	?vfunction34@tIndividualShipSystemList@@UAEXXZ
 0x00453c30	48	tIndividualShipSystemList::vfunction35(float)	unsorted/tIndividualShipSystemList.cpp	vc6 guest	?vfunction35@tIndividualShipSystemList@@UAEXM@Z
 0x00454291	51	tIndividualShipSystemList::vfunction32(int)	unsorted/tIndividualShipSystemList.cpp	partial	?vfunction32@tIndividualShipSystemList@@UAEMH@Z
+0x00454339	120	fn_00454339(unsigned int)	unsorted/fn_00454000.cpp	vc6 guest	?fn_00454339@@YAHI@Z
 0x004543e9	26	tTractorSystem::vfunction95()	unsorted/tTractorSystem.cpp	vc6 guest	?vfunction95@tTractorSystem@@UAEMXZ
 0x004545cb	4	tEntityAsteroid::vfunction18()	unsorted/tTractorSystem.cpp	vc6 guest	?vfunction18@tEntityAsteroid@@UAEHXZ
 0x004545cf	28	tTractorSystem::`scalar deleting destructor'	unsorted/tTractorSystem.cpp	vc6	??_GtTractorSystem@@UAEPAXI@Z
@@ -2518,6 +2521,8 @@ address	size	symbol	source	modes	decorated
 0x00487eff	105	tSupplyDockShipInfo::fn_00487eff(long)	unsorted/tSupplyDockShipInfo.cpp	vc6 guest	?fn_00487eff@tSupplyDockShipInfo@@QAEJJ@Z
 0x00487f68	28	tSupplyDockShipInfo::fn_00487f68()	unsorted/tSupplyDockShipInfo.cpp	vc6 guest	?fn_00487f68@tSupplyDockShipInfo@@QAEXXZ
 0x00487f84	25	tSupplyDockShipInfo::vfunction1(void *,bool)	unsorted/tSupplyDockShipInfo.cpp	vc6 guest	?vfunction1@tSupplyDockShipInfo@@UAEXPAX_N@Z
+0x00487f9d	36	fn_00487f9d_owner::fn_00487f9d(int)	unsorted/fn_00487F9D.cpp	vc6 guest	?fn_00487f9d@fn_00487f9d_owner@@QAEHH@Z
+0x00487fc1	104	std::vector<fn_00487fc1_elem>::vector(const std::vector< fn_00487fc1_elem >&)	unsorted/fn_00487F9D.cpp	vc6	??0?$vector@Ufn_00487fc1_elem@@V?$allocator@Ufn_00487fc1_elem@@@std@@@std@@QAE@ABV01@@Z
 0x004881a9	20	fn_004881a9_Object::fn_004881a9(const fn_004881a9_Object&) const	unsorted/fn_00488000.cpp	vc6 guest	?fn_004881a9@fn_004881a9_Object@@QBE_NABV1@@Z
 0x0048831d	6	tState_TutorialSelector::vfunction13()	unsorted/tState_Namespace_TutorialSelector__tState_TutorialSelector.cpp	vc6 guest	?vfunction13@tState_TutorialSelector@tState_Namespace_TutorialSelector@@UAEPADXZ
 0x00488323	280	tState_TutorialSelector::fn_00488323()	unsorted/tState_Namespace_TutorialSelector__tState_TutorialSelector.cpp	vc6 guest	?fn_00488323@tState_TutorialSelector@tState_Namespace_TutorialSelector@@QAEXXZ
@@ -4228,6 +4233,7 @@ address	size	symbol	source	modes	decorated
 0x004ebae1	144	tTRBeamHeavy_Creator::vfunction2(int,int)	unsorted/tTRBeamHeavy_Creator.cpp	vc6 guest	?vfunction2@tTRBeamHeavy_Creator@@UAEPAVtBaseWeapon@@HH@Z
 0x004ebb71	28	tTRBeamHeavy_Creator::`scalar deleting destructor'	unsorted/tTRBeamHeavy_Creator.cpp	vc6	??_GtTRBeamHeavy_Creator@@UAEPAXI@Z
 0x004ebb8d	11	fn_004ebb8d()	unsorted/fn_004EBB8D.cpp	vc6 guest	?fn_004ebb8d@@YAHXZ
+0x004ebbd0	123	fn_004ebbd0(int,char*,int,int,int,int)	unsorted/fn_004EBBD0.cpp	vc6	?fn_004ebbd0@@YGPAVtBaseWeapon@@HPADHHHH@Z
 0x004ebc4b	23	tWeaponMgr::tWeaponCreator::tWeaponCreator()	unsorted/tWeaponMgr__tWeaponCreator.cpp	vc6	??0tWeaponCreator@tWeaponMgr@@QAE@XZ
 0x004ebc62	28	tWeaponMgr::tWeaponCreator::`scalar deleting destructor'	unsorted/tWeaponMgr__tWeaponCreator.cpp	vc6	??_GtWeaponCreator@tWeaponMgr@@UAEPAXI@Z
 0x004ebc7e	45	tWeaponMgr::tWeaponCreator::~tWeaponCreator()	unsorted/tWeaponMgr__tWeaponCreator.cpp	vc6	??1tWeaponCreator@tWeaponMgr@@UAE@XZ
@@ -6577,6 +6583,10 @@ address	size	symbol	source	modes	decorated
 0x00597ae2	94	tMoveToNearestBase::~tMoveToNearestBase()	unsorted/nAsyncCharacterProcedures__tMoveToNearestBase.cpp	vc6	??1tMoveToNearestBase@nAsyncCharacterProcedures@@UAE@XZ
 0x0059850f	28	tUpdateCharacters::`scalar deleting destructor'	unsorted/nAsyncCharacterProcedures__tUpdateCharacters.cpp	vc6	??_GtUpdateCharacters@nAsyncCharacterProcedures@@UAEPAXI@Z
 0x0059852b	102	tUpdateCharacters::~tUpdateCharacters()	unsorted/nAsyncCharacterProcedures__tUpdateCharacters.cpp	vc6	??1tUpdateCharacters@nAsyncCharacterProcedures@@UAE@XZ
+0x005988f7	95	tAICharacterParameters::tAICharacterParameters()	unsorted/tAICharacterParameters.cpp	vc6	??0tAICharacterParameters@@QAE@XZ
+0x00598956	152	tAICharacterParameters::tAICharacterParameters(long,tHexPoint,long,long,tStrength,long,long,bool,bool)	unsorted/tAICharacterParameters.cpp	vc6	??0tAICharacterParameters@@QAE@JVtHexPoint@@JJVtStrength@@JJ_N2@Z
+0x005989ee	133	tAICharacterParameters::StreamOut(nDataStore::tOutput&) const	unsorted/tAICharacterParameters.cpp	vc6 guest	?StreamOut@tAICharacterParameters@@UBEXAAVtOutput@nDataStore@@@Z
+0x00598a73	122	tAICharacterParameters::StreamIn(nDataStore::tInput&)	unsorted/tAICharacterParameters.cpp	vc6 guest	?StreamIn@tAICharacterParameters@@UAEXAAVtInput@nDataStore@@@Z
 0x00598aed	27	tAICharacterParameters::fn_00598aed()	unsorted/fn_00598AED.cpp	vc6 guest	?fn_00598aed@tAICharacterParameters@@QAE?AVtStrength@@XZ
 0x00598b08	4	tAICharacterParameters::fn_00598b08()	unsorted/fn_00598AED.cpp	vc6 guest	?fn_00598b08@tAICharacterParameters@@QAEJXZ
 0x00598b0c	4	tAICharacterParameters::fn_00598b0c()	unsorted/fn_00598AED.cpp	vc6 guest	?fn_00598b0c@tAICharacterParameters@@QAEJXZ
@@ -8317,12 +8327,12 @@ address	size	symbol	source	modes	decorated
 0x0061cf00	250	tSession::mAddCookie(tVolIterator &)	Tiger/tgfsys.cpp	vc6 guest	?mAddCookie@tSession@@QAEXAAVtVolIterator@@@Z
 0x0061d000	250	tSession::mAddCookie(tDirIterator &)	Tiger/tgfsys.cpp	vc6 guest	?mAddCookie@tSession@@QAEXAAVtDirIterator@@@Z
 0x0061d100	250	tSession::mAddCookie(tPathIterator &)	Tiger/tgfsys.cpp	vc6 guest	?mAddCookie@tSession@@QAEXAAVtPathIterator@@@Z
-0x0061d200	225	tVolume::mValid()	Tiger/tgfsys.cpp	partial	?mValid@tVolume@@UAEEXZ
-0x0061d2f0	228	tDir::mValid()	Tiger/tgfsys.cpp	partial	?mValid@tDir@@UAEEXZ
-0x0061d3e0	229	tPath::mValid()	Tiger/tgfsys.cpp	partial	?mValid@tPath@@UAEEXZ
-0x0061d4d0	225	tVolIterator::mValid()	Tiger/tgfsys.cpp	partial	?mValid@tVolIterator@@UAEEXZ
-0x0061d5c0	226	tDirIterator::mValid()	Tiger/tgfsys.cpp	partial	?mValid@tDirIterator@@UAEEXZ
-0x0061d6b0	225	tPathIterator::mValid()	Tiger/tgfsys.cpp	partial	?mValid@tPathIterator@@UAEEXZ
+0x0061d200	225	tVolume::mValid()	Tiger/tgfsys.cpp	vc6 guest	?mValid@tVolume@@UAEEXZ
+0x0061d2f0	228	tDir::mValid()	Tiger/tgfsys.cpp	vc6 guest	?mValid@tDir@@UAEEXZ
+0x0061d3e0	229	tPath::mValid()	Tiger/tgfsys.cpp	vc6 guest	?mValid@tPath@@UAEEXZ
+0x0061d4d0	225	tVolIterator::mValid()	Tiger/tgfsys.cpp	vc6 guest	?mValid@tVolIterator@@UAEEXZ
+0x0061d5c0	226	tDirIterator::mValid()	Tiger/tgfsys.cpp	vc6 guest	?mValid@tDirIterator@@UAEEXZ
+0x0061d6b0	225	tPathIterator::mValid()	Tiger/tgfsys.cpp	vc6 guest	?mValid@tPathIterator@@UAEEXZ
 0x0061d7a0	264	tVolume::mGetName()	Tiger/tgfsys.cpp	vc6 guest	?mGetName@tVolume@@QAEAAVtString@@XZ
 0x0061d8b0	536	tVolume::mGetSortName()	Tiger/tgfsys.cpp	partial	?mGetSortName@tVolume@@QAE?AVtString@@XZ
 0x0061dad0	274	tVolume::mGetRoot()	Tiger/tgfsys.cpp	vc6 guest	?mGetRoot@tVolume@@QAE?AVtDir@@XZ
@@ -8367,6 +8377,7 @@ address	size	symbol	source	modes	decorated
 0x006201c0	48	tQueue<tPathIterator>::~tQueue()	unsorted/fn_00620000.cpp	vc6	??1?$tQueue@VtPathIterator@@@@UAE@XZ
 0x006201f0	206	tQueue<tPathIterator>::push(tPathIterator &)	unsorted/fn_00620000.cpp	vc6	?push@?$tQueue@VtPathIterator@@@@QAEXAAVtPathIterator@@@Z
 0x006202c0	29	tQueue<tType>::pop()	unsorted/fn_00620000.cpp	vc6	?pop@?$tQueue@VtDirIterator@@@@QAEXXZ
+0x006202e0	21	tSession::tSession(const tSession &)	unsorted/fn_00620000.cpp	vc6	??0tSession@@QAE@ABV0@@Z
 0x00620300	12	tCookie::mValid()	unsorted/fn_00620000.cpp	vc6 guest	?mValid@tCookie@@UAEEXZ
 0x00620310	8	tCookie::mInvalidate()	unsorted/fn_00620000.cpp	vc6 guest	?mInvalidate@tCookie@@UAEXXZ
 0x00620320	138	tFileSystemCookieManager<twVolume, twDir, twPath>::mResolve(tSession &)	unsorted/fn_00620000.cpp	vc6	?mResolve@?$tFileSystemCookieManager@VtwVolume@@VtwDir@@VtwPath@@@@QAEPAVtFSSession@@AAVtSession@@@Z
@@ -8376,26 +8387,36 @@ address	size	symbol	source	modes	decorated
 0x00620720	190	tVolIterParent::mNext(tVolume)	unsorted/tVolume.cpp	vc6 guest	?mNext@tVolIterParent@@QAE?AVtVolume@@V2@@Z
 0x00620810	68	tQueue<tPathIterator>::`scalar deleting destructor'	unsorted/fn_00620000.cpp	partial	??_G?$tQueue@VtPathIterator@@@@UAEPAXI@Z
 0x00620980	52	tDirIterParent::mAdd(tDir)	unsorted/tDirIterParent.cpp	vc6 guest	?mAdd@tDirIterParent@@QAEKVtDir@@@Z
+0x00620ab0	190	tDirIterParent::mNext(tDir)	unsorted/fn_006209C0.cpp	vc6 guest	?mNext@tDirIterParent@@QAE?AVtDir@@V2@@Z
+0x00620b70	100	tPathIterParent::mAdd(tPath)	unsorted/tPathIterParent.cpp	vc6 guest	?mAdd@tPathIterParent@@QAEKVtPath@@@Z
 0x00620be0	194	tQueueList<tType>::add(tType)	unsorted/fn_00620DD0.cpp	vc6	?add@?$tQueueList@VtPath@@@@QAEXVtPath@@@Z
 0x00620cf0	27	tPathIterParent::mFirst()	unsorted/tPathIterParent.cpp	vc6 guest	?mFirst@tPathIterParent@@QAE?AVtPath@@XZ
 0x00620d10	107	tQueueList<tType>::first()	unsorted/fn_00620DD0.cpp	vc6	?first@?$tQueueList@VtPath@@@@QAE?AVtPath@@XZ
 0x00620d80	68	tPathIterParent::mNext(tPath)	unsorted/fn_00620DD0.cpp	vc6 guest	?mNext@tPathIterParent@@QAE?AVtPath@@V2@@Z
 0x00620dd0	263	tQueueList<tPath>::next(tPath &)	unsorted/fn_00620DD0.cpp	vc6	?next@?$tQueueList@VtPath@@@@QAE?AVtPath@@AAV2@@Z
+0x00620ee0	90	??1twVolume@@QAE@XZ	unsorted/fn_00620DD0.cpp	vc6	??1twVolume@@QAE@XZ
+0x00620f40	93	??1twDir@@QAE@XZ	unsorted/twDir.cpp	vc6	??1twDir@@QAE@XZ
+0x00620fa0	122	tgFileSystemPart::Search_tgFileSystemPart()	unsorted/twDir.cpp	vc6 guest	?Search_tgFileSystemPart@tgFileSystemPart@@SAPAV1@XZ
+0x00621020	126	??0twVolume@@QAE@XZ	unsorted/twDir.cpp	vc6	??0twVolume@@QAE@XZ
 0x006210a0	4	tgVolume::mGetName()	unsorted/twDir.cpp	vc6 guest	?mGetName@tgVolume@@UAEAAVtString@@XZ
 0x006210b0	23	tgVolume::operator==(const tgVolume &) const	unsorted/twDir.cpp	vc6 guest	??8tgVolume@@UBEEABV0@@Z
 0x006210d0	23	tgVolume::operator<(const tgVolume &) const	unsorted/twDir.cpp	vc6 guest	??MtgVolume@@UBEEABV0@@Z
+0x00621100	184	twDir::twDir()	unsorted/twDir.cpp	vc6	??0twDir@@QAE@XZ
 0x006211c0	4	tgDir::mGetName()	unsorted/tgDir.cpp	vc6 guest	?mGetName@tgDir@@UAEAAVtString@@XZ
 0x00621210	51	tgDir::mGetParentDir()	unsorted/tgDir.cpp	vc6 guest	?mGetParentDir@tgDir@@UAE?AVtDir@@XZ
 0x00621250	542	tCookieManager<tCookieType, tObjectType>::mMake(tObjectType &)	unsorted/fn_00621000.cpp	vc6	?mMake@?$tCookieManager@VtSession@@VtFSSession@@@@QAE?AVtSession@@AAVtFSSession@@@Z
 0x00621470	21	tListMember::operator=(tListMember &)	unsorted/fn_00621000.cpp	vc6 guest	??4tListMember@@QAEAAV0@AAV0@@Z
 0x006214a0	4	tgPath::mGetName()	unsorted/tgPath.cpp	vc6 guest	?mGetName@tgPath@@UAEAAVtString@@XZ
 0x006214f0	252	tCookieManager<tCookieType, tObjectType>::mRemove(tCookieType &)	unsorted/fn_006214F0.cpp	vc6	?mRemove@?$tCookieManager@VtDirIterator@@VtDirIterParent@@@@QAEXAAVtDirIterator@@@Z
+0x006215f0	113	twPath::~twPath()	unsorted/twPath.cpp	vc6	??1twPath@@QAE@XZ
 0x00621680	276	tCookieManager<tCookieType, tObjectType>::mRemove(tCookieType &)	unsorted/twPath.cpp	vc6	?mRemove@?$tCookieManager@VtVolume@@VtwVolume@@@@QAEXAAVtVolume@@@Z
+0x006217a0	122	tFSCookiePart::Search_tFSCookiePart()	unsorted/twPath.cpp	vc6 guest	?Search_tFSCookiePart@tFSCookiePart@@SAPAV1@XZ
 0x00621820	276	tCookieManager<tCookieType, tObjectType>::mRemove(tCookieType &)	unsorted/twPath.cpp	vc6	?mRemove@?$tCookieManager@VtDir@@VtwDir@@@@QAEXAAVtDir@@@Z
 0x00621940	276	tCookieManager<tCookieType, tObjectType>::mRemove(tCookieType &)	unsorted/twPath.cpp	vc6	?mRemove@?$tCookieManager@VtPath@@VtwPath@@@@QAEXAAVtPath@@@Z
 0x00621e50	25	tCookie::tCookie()	unsorted/twPath.cpp	vc6	??0tCookie@@QAE@XZ
 0x00622500	51	tgVolume::tgVolume()	unsorted/twPath.cpp	vc6	??0tgVolume@@QAE@XZ
 0x00622870	258	twDir::twDir(const twDir &)	unsorted/twPath.cpp	vc6	??0twDir@@QAE@ABV0@@Z
+0x00622c40	243	twPath::twPath(const twPath &)	unsorted/twPath.cpp	vc6	??0twPath@@QAE@ABV0@@Z
 0x006230b0	18	tString::mInitInstanceControl()	Tiger/tstring.cpp	vc6 guest	?mInitInstanceControl@tString@@IAEXXZ
 0x006230d0	44	tString::tString()	Tiger/tstring.cpp	vc6	??0tString@@QAE@XZ
 0x00623100	30	tString::`scalar deleting destructor'	Tiger/tstring.cpp	vc6	??_GtString@@UAEPAXI@Z
@@ -8621,7 +8642,7 @@ address	size	symbol	source	modes	decorated
 0x0062dfa0	265	tStringGroupTag::mGetNumElements()	Tiger/tstringtag.cpp	vc6 guest	?mGetNumElements@tStringGroupTag@@QAEJXZ
 0x0062e0b0	270	tStringGroupTag::mGetString(long)	Tiger/tstringtag.cpp	vc6 guest	?mGetString@tStringGroupTag@@QAEABVtString@@J@Z
 0x0062e1c0	1527	twFileSystemPart::mGetVolIterator(tSession)	Tiger/twfsys.cpp	partial	?mGetVolIterator@twFileSystemPart@@UAE?AVtVolIterator@@VtSession@@@Z
-0x0062e7c0	559	twFileSystemPart::mGetNamedVolume(tSession,tString)	Tiger/twfsys.cpp	partial	?mGetNamedVolume@twFileSystemPart@@UAE?AVtVolume@@VtSession@@VtString@@@Z
+0x0062e7c0	559	twFileSystemPart::mGetNamedVolume(tSession,tString)	Tiger/twfsys.cpp	vc6 guest	?mGetNamedVolume@twFileSystemPart@@UAE?AVtVolume@@VtSession@@VtString@@@Z
 0x0062e9f0	835	twFileSystemPart::mGetAppPath(tSession)	Tiger/twfsys.cpp	vc6 guest	?mGetAppPath@twFileSystemPart@@UAE?AVtPath@@VtSession@@@Z
 0x0062ed40	183	WinParsePath(tSession,tString &)	Tiger/twfsys.cpp	vc6 guest	?WinParsePath@@YA?AVtPath@@VtSession@@AAVtString@@@Z
 0x0062ee00	472	WinParseDir(tSession,tString &)	Tiger/twfsys.cpp	vc6 guest	?WinParseDir@@YA?AVtDir@@VtSession@@AAVtString@@@Z
@@ -8641,18 +8662,19 @@ address	size	symbol	source	modes	decorated
 0x00631260	177	twVolume::mGetFreeClusters()	Tiger/tgfsys.cpp	vc6 guest	?mGetFreeClusters@twVolume@@UAEKXZ
 0x00631320	151	twVolume::mGetVolType()	Tiger/tgfsys.cpp	vc6 guest	?mGetVolType@twVolume@@UAE?AW4eVolType@@XZ
 0x006313d0	3	twVolume::mIsEjectable()	Tiger/tgfsys.cpp	vc6 guest	?mIsEjectable@twVolume@@UAEEXZ
-0x006313e0	487	twVolume::mGetRoot()	Tiger/tgfsys.cpp	partial	?mGetRoot@twVolume@@UAE?AVtDir@@XZ
+0x006313e0	487	twVolume::mGetRoot()	Tiger/tgfsys.cpp	vc6 guest	?mGetRoot@twVolume@@UAE?AVtDir@@XZ
 0x006315d0	613	twDir::mMakeFullPath()	Tiger/tgfsys.cpp	vc6 guest	?mMakeFullPath@twDir@@IAEXXZ
 0x00631840	32	twDir::mGetSortName()	Tiger/tgfsys.cpp	vc6 guest	?mGetSortName@twDir@@UAE?AVtString@@XZ
 0x00631860	205	twDir::mGetDate()	Tiger/tgfsys.cpp	vc6 guest	?mGetDate@twDir@@UAE?AVtDate@@XZ
 0x00631930	49	gCopyCharStr(tString &,char *)	Tiger/tgfsys.cpp	vc6 guest	?gCopyCharStr@@YAPADAAVtString@@PAD@Z
-0x00631b30	510	twDir::mGetNamedDir(tString &)	Tiger/tgfsys.cpp	partial	?mGetNamedDir@twDir@@UAE?AVtDir@@AAVtString@@@Z
+0x00631970	441	twDir::mGetSize()	Tiger/tgfsys.cpp	vc6 guest	?mGetSize@twDir@@UAEKXZ
+0x00631b30	510	twDir::mGetNamedDir(tString &)	Tiger/tgfsys.cpp	vc6 guest	?mGetNamedDir@twDir@@UAE?AVtDir@@AAVtString@@@Z
 0x00631d30	552	twDir::mGetNamedFile(tString &)	Tiger/tgfsys.cpp	partial	?mGetNamedFile@twDir@@UAE?AVtPath@@AAVtString@@@Z
 0x00631f60	209	twDir::mExist()	Tiger/tgfsys.cpp	vc6 guest	?mExist@twDir@@UAEEXZ
-0x00632040	1719	twDir::mGetDirIterator()	Tiger/tgfsys.cpp	partial	?mGetDirIterator@twDir@@UAE?AVtDirIterator@@XZ
+0x00632040	1719	twDir::mGetDirIterator()	Tiger/tgfsys.cpp	vc6 guest	?mGetDirIterator@twDir@@UAE?AVtDirIterator@@XZ
 0x00632700	1581	twDir::mGetPathIterator()	Tiger/tgfsys.cpp	partial	?mGetPathIterator@twDir@@UAE?AVtPathIterator@@XZ
 0x00632d30	106	twDir::mCreate()	Tiger/tgfsys.cpp	vc6 guest	?mCreate@twDir@@UAEEXZ
-0x00632da0	527	twDir::mDelete()	Tiger/tgfsys.cpp	partial	?mDelete@twDir@@UAEEXZ
+0x00632da0	527	twDir::mDelete()	Tiger/tgfsys.cpp	vc6 guest	?mDelete@twDir@@UAEEXZ
 0x00632fb0	62	twPath::mEnsureFileClosed()	Tiger/tgfsys.cpp	vc6 guest	?mEnsureFileClosed@twPath@@IAEXXZ
 0x00632ff0	619	twPath::mMakeFullPath()	Tiger/tgfsys.cpp	vc6 guest	?mMakeFullPath@twPath@@IAEXXZ
 0x00633260	32	twPath::mGetSortName()	Tiger/tgfsys.cpp	vc6 guest	?mGetSortName@twPath@@UAE?AVtString@@XZ
@@ -8670,6 +8692,7 @@ address	size	symbol	source	modes	decorated
 0x00633be0	8	twIORequest::~twIORequest()	Tiger/tgfsys.cpp	vc6	??1twIORequest@@QAE@XZ
 0x00633bf0	535	twPath::mWrite(void *,int32u,int32u,tPathCallback *)	Tiger/tgfsys.cpp	vc6 guest	?mWrite@twPath@@UAEKPAXKKPAVtPathCallback@@@Z
 0x00633e10	46	OpenForWriteChar(tString &)	Tiger/tgfsys.cpp	vc6 guest	?OpenForWriteChar@@YAPAXAAVtString@@@Z
+0x00633e40	53	tVolume::tVolume(const tVolume &)	Tiger/twfsys.cpp	vc6	??0tVolume@@QAE@ABV0@@Z
 0x00633e80	53	tDir::tDir(const tDir &)	Tiger/twfsys.cpp	vc6	??0tDir@@QAE@ABV0@@Z
 0x00633ec0	82	twPath::mFree()	Tiger/tgfsys.cpp	vc6 guest	?mFree@twPath@@UAEKXZ
 0x00633f20	185	twPath::mExec(tString &)	Tiger/tgfsys.cpp	vc6 guest	?mExec@twPath@@UAEEAAVtString@@@Z
@@ -8683,17 +8706,22 @@ address	size	symbol	source	modes	decorated
 0x00634810	302	twIORequestQueue::mAdd(twIORequest)	Tiger/twfsys.cpp	vc6 guest	?mAdd@twIORequestQueue@@QAEXVtwIORequest@@@Z
 0x00634940	520	twIORequestQueueManager::~twIORequestQueueManager()	Tiger/twfsys.cpp	vc6	??1twIORequestQueueManager@@QAE@XZ
 0x00634b50	591	twIORequestQueueManager::mRequest(twIORequest)	Tiger/twfsys.cpp	partial	?mRequest@twIORequestQueueManager@@QAEXVtwIORequest@@@Z
-0x00634dd0	117	tgVolume::tgVolume(const tString &)	unsorted/tgVolume.cpp	partial	??0tgVolume@@QAE@ABVtString@@@Z
+0x00634dd0	117	tgVolume::tgVolume(const tString &)	unsorted/tgVolume.cpp	vc6	??0tgVolume@@QAE@ABVtString@@@Z
+0x00634e50	67	tgVolume::mCookie(tVolume &)	unsorted/tgVolume.cpp	vc6 guest	?mCookie@tgVolume@@QAE?AVtVolume@@AAV2@@Z
 0x00634ea0	77	tgPath::mCookie(tPath &)	unsorted/fn_00634000.cpp	vc6 guest	?mCookie@tgPath@@QAE?AVtPath@@AAV2@@Z
-0x00634ef0	41	tQueueList<tVolume>::~tQueueList()	unsorted/fn_00634000.cpp	vc6	??1?$tQueueList@VtVolume@@@@UAE@XZ
-0x00634f20	41	tQueueList<tDir>::~tQueueList()	unsorted/fn_00634000.cpp	vc6	??1?$tQueueList@VtDir@@@@UAE@XZ
-0x00634f50	41	tQueueList<tPath>::~tQueueList()	unsorted/fn_00634000.cpp	vc6	??1?$tQueueList@VtPath@@@@UAE@XZ
+0x00634ef0	41	tQueueList<tType>::~tQueueList()	unsorted/fn_00634000.cpp	vc6	??1?$tQueueList@VtVolume@@@@UAE@XZ
+0x00634f20	41	tQueueList<tType>::~tQueueList()	unsorted/fn_00634000.cpp	vc6	??1?$tQueueList@VtDir@@@@UAE@XZ
+0x00634f50	41	tQueueList<tType>::~tQueueList()	unsorted/fn_00634000.cpp	vc6	??1?$tQueueList@VtPath@@@@UAE@XZ
 0x00634f80	203	twDir::twDir(const tString &,tVolume,tDir)	unsorted/fn_00634000.cpp	vc6	??0twDir@@QAE@ABVtString@@VtVolume@@VtDir@@@Z
+0x00635050	181	tgDir::tgDir(const tString &,tVolume,tDir)	unsorted/fn_00635000.cpp	vc6	??0tgDir@@QAE@ABVtString@@VtVolume@@VtDir@@@Z
+0x00635110	201	twPath::twPath(const tString &,tDir)	unsorted/fn_00635000.cpp	vc6	??0twPath@@QAE@ABVtString@@VtDir@@@Z
+0x006351e0	161	tgPath::tgPath(const tString &,tDir)	unsorted/fn_00635000.cpp	vc6	??0tgPath@@QAE@ABVtString@@VtDir@@@Z
 0x006352c0	76	twIORequest::twIORequest(twIORequestType,tPath,void *,unsigned long,unsigned long,tPathCallback *)	unsorted/twIORequest.cpp	vc6	??0twIORequest@@QAE@W4twIORequestType@@VtPath@@PAXKKPAVtPathCallback@@@Z
 0x00635310	74	twQueueName::twQueueName(const twQueueName &)	unsorted/twQueueName.cpp	vc6	??0twQueueName@@QAE@ABV0@@Z
 0x00635770	32	tCookie::tCookie(int32u)	unsorted/fn_00635360.cpp	vc6	??0tCookie@@QAE@K@Z
 0x00635790	55	twVolume::operator==(const twVolume &) const	unsorted/fn_00635360.cpp	vc6 guest	??8twVolume@@QBEEABV0@@Z
 0x006357d0	45	tFileSystemCookieManager<twVolume, twDir, twPath>::mMake(twPath &)	unsorted/fn_00635360.cpp	vc6	?mMake@?$tFileSystemCookieManager@VtwVolume@@VtwDir@@VtwPath@@@@QAE?AVtPath@@AAVtwPath@@@Z
+0x00636080	21	??4tCookie@@QAEAAV0@ABV0@@Z	unsorted/fn_00636000.cpp	vc6	??4tCookie@@QAEAAV0@ABV0@@Z
 0x00636770	55	twDir::operator==(const twDir &)	unsorted/fn_00636000.cpp	vc6 guest	??8twDir@@QAEEABV0@@Z
 0x00636a90	55	twPath::operator==(const twPath &)	unsorted/fn_00636000.cpp	vc6 guest	??8twPath@@QAEEABV0@@Z
 0x00636b60	27	tQueueList<tType>::operator=(const tQueueList<tType> &)	unsorted/fn_00636000.cpp	vc6	??4?$tQueueList@VtDir@@@@QAEAAV0@ABV0@@Z
@@ -10172,6 +10200,7 @@ address	size	symbol	source	modes	decorated
 0x006c2b60	14	fn_006c2b60(char **)	unsorted/fn_006C2000.cpp	vc6 guest	?fn_006c2b60@@YAXPAPAD@Z
 0x006c2d30	28	fn_006c2d30(int *)	unsorted/fn_006C2000.cpp	vc6 guest	?fn_006c2d30@@YAXPAH@Z
 0x006c2dd0	45	fn_006c2dd0(int *,int)	unsorted/fn_006C2000.cpp	vc6 guest	?fn_006c2dd0@@YAXPAHH@Z
+0x006c83d0	95	fn_006c83d0(const char*,int*)	unsorted/fn_006C8000.cpp	vc6 guest	?fn_006c83d0@@YAPADPBDPAH@Z
 0x006cb2f0	43	fn_006cb2f0(char *)	unsorted/fn_006CB000.cpp	vc6 guest	?fn_006cb2f0@@YAHPAD@Z
 0x006cb570	23	fn_006cb570(int,int)	unsorted/fn_006CB000.cpp	vc6 guest	?fn_006cb570@@YAHHH@Z
 0x006cb900	34	fn_006cb900(int *)	unsorted/fn_006CB000.cpp	vc6 guest	?fn_006cb900@@YAXPAH@Z

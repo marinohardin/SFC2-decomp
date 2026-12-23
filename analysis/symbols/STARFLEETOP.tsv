@@ -1327,7 +1327,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00428259	function	fn_00428259					none
 0x004282c7	function	std::_Construct		?_Construct@std@@YAXPAUtTransporterHoldItem@@ABU2@@Z	claim		claim
 0x004282f8	function	fn_004282f8	tTransporterHoldItem	?fn_004282f8@tTransporterHoldItem@@QAEXPAVfn_0050d6a0_Stream@@@Z	claim		none
-0x00428313	function	nDataStore::tBuffer::Read	nDataStore::tBuffer	?Read@tBuffer@nDataStore@@QBEXPAEJK@Z	callers		sdk
+0x00428313	function	nDataStore::tBuffer::Read	nDataStore::tBuffer	?Read@tBuffer@nDataStore@@QBEXPAEJK@Z	claim		claim
 0x0042838f	function	nException::tOutOfBounds::tOutOfBounds	nException::tOutOfBounds	??0tOutOfBounds@nException@@QAE@ABV01@@Z	claim		claim
 0x004283d4	function	nException::tBaseException::tBaseException	nException::tBaseException				rtti
 0x004283fb	function	nException::tBaseException::scalar_deleting_destructor	nException::tBaseException				rtti
@@ -2424,7 +2424,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00443efa	function	tNetMsg_kQUERRYREQUEST_HEALTH::mGetMap	tNetMsg_kQUERRYREQUEST_HEALTH	?mGetMap@tNetMsg_kQUERRYREQUEST_HEALTH@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
 0x00443f00	function	fn_00443f00	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE	?fn_00443f00@tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE@@QAEXHH@Z	claim		none
 0x00443f4c	function	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE::mGetMap	tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE	?mGetMap@tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
-0x00443f52	function	fn_00443f52					none
+0x00443f52	function	fn_00443f52		?fn_00443f52@fn_00443f52_owner@@QAEXHM_N@Z	claim		none
 0x00444004	function	fn_00444004	tShipSystemsFighter	?vfunction1@tShipSystemsFighter@@UAEHXZ	claim		none
 0x00444046	function	tShipSystemsFighter::tShipSystemsFighter	tShipSystemsFighter	??0tShipSystemsFighter@@QAE@H@Z	claim		claim
 0x00444391	function	fn_00444391	tShipSystemsFighter	?vfunction11@tShipSystemsFighter@@UAEHHHH@Z	claim		none
@@ -2922,7 +2922,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00452a58	function	fn_00452a58					none
 0x00452b18	function	fn_00452b18					none
 0x00452b6f	function	fn_00452b6f					none
-0x00452d93	function	fn_00452d93					none
+0x00452d93	function	fn_00452d93		?fn_00452d93@@YAXPAUfn_00487fc1_elem@@ABU1@@Z	callers		none
 0x00452de1	function	fn_00452de1					none
 0x00452e16	function	tStoresState::tFighterInfo::tFighterInfo	tStoresState::tFighterInfo				rtti
 0x00452ea6	function	fn_00452ea6					none
@@ -2986,7 +2986,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045413e	function	fn_0045413e	tIndividualShipSystemList				vtable
 0x00454291	function	fn_00454291	tIndividualShipSystemList	?vfunction32@tIndividualShipSystemList@@UAEMH@Z	claim		none
 0x004542c4	function	fn_004542c4	tIndividualShipSystemList				vtable
-0x00454339	function	fn_00454339		?fn_00454339@@YAHI@Z	add		none
+0x00454339	function	fn_00454339		?fn_00454339@@YAHI@Z	claim		none
 0x004543e9	function	fn_004543e9	tTractorSystem	?vfunction95@tTractorSystem@@UAEMXZ	claim		none
 0x00454403	function	tTractorSystem::tTractorSystem	tTractorSystem				rtti
 0x004545cb	function	fn_004545cb	tEntityAsteroid	?vfunction18@tEntityAsteroid@@UAEHXZ	claim		none
@@ -4203,8 +4203,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00487eff	function	fn_00487eff	tSupplyDockShipInfo	?fn_00487eff@tSupplyDockShipInfo@@QAEJJ@Z	claim		none
 0x00487f68	function	fn_00487f68	tSupplyDockShipInfo	?fn_00487f68@tSupplyDockShipInfo@@QAEXXZ	claim		none
 0x00487f84	function	fn_00487f84	tSupplyDockShipInfo	?vfunction1@tSupplyDockShipInfo@@UAEXPAX_N@Z	claim		none
-0x00487f9d	function	fn_00487f9d					none
-0x00487fc1	function	fn_00487fc1					none
+0x00487f9d	function	fn_00487f9d		?fn_00487f9d@fn_00487f9d_owner@@QAEHH@Z	claim		none
+0x00487fc1	function	fn_00487fc1		??0?$vector@Ufn_00487fc1_elem@@V?$allocator@Ufn_00487fc1_elem@@@std@@@std@@QAE@ABV01@@Z	claim		none
 0x0048806b	function	fn_0048806b					none
 0x00488189	function	fn_00488189					none
 0x004881a9	function	fn_004881a9		?fn_004881a9@fn_004881a9_Object@@QBE_NABV1@@Z	claim		none
@@ -7129,7 +7129,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ebae1	function	fn_004ebae1	tTRBeamHeavy_Creator	?vfunction2@tTRBeamHeavy_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004ebb71	function	tTRBeamHeavy_Creator::scalar_deleting_destructor	tTRBeamHeavy_Creator	??_GtTRBeamHeavy_Creator@@UAEPAXI@Z	claim		rtti
 0x004ebb8d	function	fn_004ebb8d		?fn_004ebb8d@@YAHXZ	claim		none
-0x004ebbd0	function	fn_004ebbd0					none
+0x004ebbd0	function	fn_004ebbd0		?fn_004ebbd0@@YGPAVtBaseWeapon@@HPADHHHH@Z	claim		none
 0x004ebc4b	function	tWeaponMgr::tWeaponCreator::tWeaponCreator	tWeaponMgr::tWeaponCreator	??0tWeaponCreator@tWeaponMgr@@QAE@XZ	claim		claim
 0x004ebc62	function	tWeaponMgr::tWeaponCreator::scalar_deleting_destructor	tWeaponMgr::tWeaponCreator	??_GtWeaponCreator@tWeaponMgr@@UAEPAXI@Z	claim		rtti
 0x004ebc7e	function	tWeaponMgr::tWeaponCreator::~tWeaponCreator	tWeaponMgr::tWeaponCreator	??1tWeaponCreator@tWeaponMgr@@UAE@XZ	claim		claim
@@ -8889,10 +8889,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005354f4	function	fn_005354f4					none
 0x005354fe	function	fn_005354fe		?fn_005354fe@@YAXXZ	claim		none
 0x0053554c	function	fn_0053554c		??0fn_0053554c_Object@@QAE@XZ	claim		none
-0x005355b0	function	tStrength::tStrength	tStrength				rtti
+0x005355b0	function	tStrength::tStrength	tStrength	??0tStrength@@QAE@XZ	callers		rtti
 0x0053560a	function	fn_0053560a		??4tStrength@@QAEAAV0@ABV0@@Z	callers		none
 0x00535635	function	tStrength::tStrength	tStrength				rtti
-0x00535701	function	tStrength::~tStrength	tStrength				rtti
+0x00535701	function	tStrength::~tStrength	tStrength	??1tStrength@@UAE@XZ	callers		rtti
 0x00535756	function	fn_00535756	tStrength				vtable
 0x00535782	function	fn_00535782	tStrength				vtable
 0x005357b0	function	tShipStrength::tShipStrength	tShipStrength	??0tShipStrength@@QAE@XZ	claim		claim
@@ -12128,10 +12128,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00598591	function	fn_00598591					none
 0x00598650	function	fn_00598650					none
 0x005986fe	function	fn_005986fe					none
-0x005988f7	function	tAICharacterParameters::tAICharacterParameters	tAICharacterParameters	??0tAICharacterParameters@@QAE@XZ	callers		rtti
-0x00598956	function	tAICharacterParameters::tAICharacterParameters	tAICharacterParameters				rtti
-0x005989ee	function	fn_005989ee	tAICharacterParameters				vtable
-0x00598a73	function	fn_00598a73	tAICharacterParameters				vtable
+0x005988f7	function	tAICharacterParameters::tAICharacterParameters	tAICharacterParameters	??0tAICharacterParameters@@QAE@XZ	claim		claim
+0x00598956	function	tAICharacterParameters::tAICharacterParameters	tAICharacterParameters	??0tAICharacterParameters@@QAE@JVtHexPoint@@JJVtStrength@@JJ_N2@Z	claim		claim
+0x005989ee	function	tAICharacterParameters::StreamOut	tAICharacterParameters	?StreamOut@tAICharacterParameters@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
+0x00598a73	function	tAICharacterParameters::StreamIn	tAICharacterParameters	?StreamIn@tAICharacterParameters@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x00598aed	function	fn_00598aed	tAICharacterParameters	?fn_00598aed@tAICharacterParameters@@QAE?AVtStrength@@XZ	claim		none
 0x00598b08	function	fn_00598b08	tAICharacterParameters	?fn_00598b08@tAICharacterParameters@@QAEJXZ	claim		none
 0x00598b0c	function	fn_00598b0c	tAICharacterParameters	?fn_00598b0c@tAICharacterParameters@@QAEJXZ	claim		none
@@ -16101,7 +16101,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006201c0	function	tQueue<tPathIterator>::tQueue<tPathIterator>_Constructor_or_Destructor	tQueue<tPathIterator>	??1?$tQueue@VtPathIterator@@@@UAE@XZ	claim		sdk
 0x006201f0	function	fn_006201f0		?push@?$tQueue@VtPathIterator@@@@QAEXAAVtPathIterator@@@Z	claim		none
 0x006202c0	function	tQueue<tDirIterator>::pop	tQueue<tDirIterator>	?pop@?$tQueue@VtDirIterator@@@@QAEXXZ	claim		mangled
-0x006202e0	function	tSession::tSession	tSession	??0tSession@@QAE@ABV0@@Z	mangled		mangled
+0x006202e0	function	tSession::tSession	tSession	??0tSession@@QAE@ABV0@@Z	claim		claim
 0x00620300	function	tCookie::mValid	tCookie	?mValid@tCookie@@UAEEXZ	claim		claim
 0x00620310	function	tCookie::mInvalidate	tCookie	?mInvalidate@tCookie@@UAEXXZ	claim		claim
 0x00620320	function	tFileSystemCookieManager<twVolume,twDir,twPath>::mResolve	tFileSystemCookieManager<twVolume,twDir,twPath>	?mResolve@?$tFileSystemCookieManager@VtwVolume@@VtwDir@@VtwPath@@@@QAEPAVtFSSession@@AAVtSession@@@Z	claim		mangled
@@ -16128,23 +16128,23 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00620980	function	tDirIterParent::mAdd	tDirIterParent	?mAdd@tDirIterParent@@QAEKVtDir@@@Z	claim		claim
 0x006209c0	function	fn_006209c0		?add@?$tQueueList@VtDir@@@@QAEXVtDir@@@Z	add		none
 0x00620a80	function	tQueueList<tDir>::tQueueListObj::scalar_deleting_destructor	tQueueList<tDir>::tQueueListObj				sdk
-0x00620ab0	function	tDirIterParent::mNext	tDirIterParent	?mNext@tDirIterParent@@QAE?AVtDir@@V2@@Z	callers		sdk
-0x00620b70	function	tPathIterParent::mAdd	tPathIterParent	?mAdd@tPathIterParent@@QAEKVtPath@@@Z	mangled		mangled
+0x00620ab0	function	tDirIterParent::mNext	tDirIterParent	?mNext@tDirIterParent@@QAE?AVtDir@@V2@@Z	claim		claim
+0x00620b70	function	tPathIterParent::mAdd	tPathIterParent	?mAdd@tPathIterParent@@QAEKVtPath@@@Z	claim		claim
 0x00620be0	function	tQueueList<tPath>::add	tQueueList<tPath>	?add@?$tQueueList@VtPath@@@@QAEXVtPath@@@Z	claim		mangled
 0x00620cb0	function	tQueueList<tPath>::tQueueListObj::scalar_deleting_destructor	tQueueList<tPath>::tQueueListObj				sdk
 0x00620cf0	function	tPathIterParent::mFirst	tPathIterParent	?mFirst@tPathIterParent@@QAE?AVtPath@@XZ	claim		claim
 0x00620d10	function	tQueueList<tPath>::first	tQueueList<tPath>	?first@?$tQueueList@VtPath@@@@QAE?AVtPath@@XZ	claim		mangled
 0x00620d80	function	tPathIterParent::mNext	tPathIterParent	?mNext@tPathIterParent@@QAE?AVtPath@@V2@@Z	claim		claim
 0x00620dd0	function	tQueueList<tPath>::next	tQueueList<tPath>	?next@?$tQueueList@VtPath@@@@QAE?AVtPath@@AAV2@@Z	claim		mangled
-0x00620ee0	function	twVolume::~twVolume	twVolume	??1twVolume@@QAE@XZ	add		mangled
-0x00620f40	function	twDir::~twDir	twDir	??1twDir@@QAE@XZ	mangled		mangled
-0x00620fa0	function	tgFileSystemPart::Search_tgFileSystemPart	tgFileSystemPart	?Search_tgFileSystemPart@tgFileSystemPart@@SAPAV1@XZ	mangled		mangled
-0x00621020	function	twVolume::twVolume	twVolume	??0twVolume@@QAE@XZ	mangled		mangled
+0x00620ee0	function	twVolume::~twVolume	twVolume	??1twVolume@@QAE@XZ	claim		claim
+0x00620f40	function	twDir::~twDir	twDir	??1twDir@@QAE@XZ	claim		claim
+0x00620fa0	function	tgFileSystemPart::Search_tgFileSystemPart	tgFileSystemPart	?Search_tgFileSystemPart@tgFileSystemPart@@SAPAV1@XZ	claim		claim
+0x00621020	function	twVolume::twVolume	twVolume	??0twVolume@@QAE@XZ	claim		claim
 0x006210a0	function	tgVolume::mGetName	tgVolume	?mGetName@tgVolume@@UAEAAVtString@@XZ	claim		claim
 0x006210b0	function	tgVolume::operator==	tgVolume	??8tgVolume@@UBEEABV0@@Z	claim		claim
 0x006210d0	function	tgVolume::operator<	tgVolume	??MtgVolume@@UBEEABV0@@Z	claim		claim
 0x006210f0	function	fn_006210f0					none
-0x00621100	function	twDir::twDir	twDir	??0twDir@@QAE@XZ	mangled		mangled
+0x00621100	function	twDir::twDir	twDir	??0twDir@@QAE@XZ	claim		claim
 0x006211c0	function	tgDir::mGetName	tgDir	?mGetName@tgDir@@UAEAAVtString@@XZ	claim		claim
 0x006211d0	function	tgDir::mGetParentVol	tgDir				sdk
 0x00621210	function	tgDir::mGetParentDir	tgDir	?mGetParentDir@tgDir@@UAE?AVtDir@@XZ	claim		claim
@@ -16154,10 +16154,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006214a0	function	tgPath::mGetName	tgPath	?mGetName@tgPath@@UAEAAVtString@@XZ	claim		claim
 0x006214b0	function	tgPath::mGetParentDir	tgPath				sdk
 0x006214f0	function	tCookieManager<tDirIterator,tDirIterParent>::mRemove	tCookieManager<tDirIterator,tDirIterParent>	?mRemove@?$tCookieManager@VtDirIterator@@VtDirIterParent@@@@QAEXAAVtDirIterator@@@Z	claim		mangled
-0x006215f0	function	twPath::~twPath	twPath	??1twPath@@QAE@XZ	mangled		mangled
+0x006215f0	function	twPath::~twPath	twPath	??1twPath@@QAE@XZ	claim		claim
 0x00621670	function	tPath::~tPath	tPath				sdk
 0x00621680	function	tCookieManager<tVolume,twVolume>::mRemove	tCookieManager<tVolume,twVolume>	?mRemove@?$tCookieManager@VtVolume@@VtwVolume@@@@QAEXAAVtVolume@@@Z	claim		mangled
-0x006217a0	function	tFSCookiePart::Search_tFSCookiePart	tFSCookiePart	?Search_tFSCookiePart@tFSCookiePart@@SAPAV1@XZ	mangled		mangled
+0x006217a0	function	tFSCookiePart::Search_tFSCookiePart	tFSCookiePart	?Search_tFSCookiePart@tFSCookiePart@@SAPAV1@XZ	claim		claim
 0x00621820	function	tCookieManager<tDir,twDir>::mRemove	tCookieManager<tDir,twDir>	?mRemove@?$tCookieManager@VtDir@@VtwDir@@@@QAEXAAVtDir@@@Z	claim		mangled
 0x00621940	function	tCookieManager<tPath,twPath>::mRemove	tCookieManager<tPath,twPath>	?mRemove@?$tCookieManager@VtPath@@VtwPath@@@@QAEXAAVtPath@@@Z	claim		mangled
 0x00621a60	function	tValueCountMap<tVolume,twVolume,std::less<tVolume>_>::end	tValueCountMap<tVolume,twVolume,std::less<tVolume>_>	?end@?$tValueCountMap@VtVolume@@VtwVolume@@U?$less@VtVolume@@@std@@@@QAE?AViterator@1@XZ	mangled		mangled
@@ -16190,7 +16190,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00622980	function	tCountMap<tPath,twPath,std::less<tPath>_>::operator[]	tCountMap<tPath,twPath,std::less<tPath>_>	??A?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@QAEAAVtwPath@@AAVtPath@@@Z	mangled		mangled
 0x00622b90	function	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair::`scalar_deleting_destructor'	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair	??_GtMapPair@?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@UAEPAXI@Z	mangled		mangled
 0x00622bb0	function	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair::~tMapPair	tCountMap<tPath,twPath,std::less<tPath>_>::tMapPair	??1tMapPair@?$tCountMap@VtPath@@VtwPath@@U?$less@VtPath@@@std@@@@UAE@XZ	mangled		mangled
-0x00622c40	function	twPath::twPath	twPath	??0twPath@@QAE@ABV0@@Z	mangled		mangled
+0x00622c40	function	twPath::twPath	twPath	??0twPath@@QAE@ABV0@@Z	claim		claim
 0x00622d40	function	tCountMap<tSession,tFSSession,std::less<tSession>_>::iterator::operator++	tCountMap<tSession,tFSSession,std::less<tSession>_>::iterator	??Eiterator@?$tCountMap@VtSession@@VtFSSession@@U?$less@VtSession@@@std@@@@QAE?AV01@H@Z	mangled		mangled
 0x00622d70	function	tCountMap<tDirIterator,tDirIterParent,std::less<tDirIterator>_>::iterator::operator++	tCountMap<tDirIterator,tDirIterParent,std::less<tDirIterator>_>::iterator	??Eiterator@?$tCountMap@VtDirIterator@@VtDirIterParent@@U?$less@VtDirIterator@@@std@@@@QAE?AV01@H@Z	mangled		mangled
 0x00622da0	function	tCountMap<tVolume,twVolume,std::less<tVolume>_>::iterator::operator++	tCountMap<tVolume,twVolume,std::less<tVolume>_>::iterator	??Eiterator@?$tCountMap@VtVolume@@VtwVolume@@U?$less@VtVolume@@@std@@@@QAE?AV01@H@Z	mangled		mangled
@@ -16503,7 +16503,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00631840	function	twDir::mGetSortName	twDir	?mGetSortName@twDir@@UAE?AVtString@@XZ	claim		claim
 0x00631860	function	twDir::mGetDate	twDir	?mGetDate@twDir@@UAE?AVtDate@@XZ	claim		claim
 0x00631930	function	gCopyCharStr		?gCopyCharStr@@YAPADAAVtString@@PAD@Z	claim		claim
-0x00631970	function	twDir::mGetSize	twDir	?mGetSize@twDir@@UAEKXZ	mangled		mangled
+0x00631970	function	twDir::mGetSize	twDir	?mGetSize@twDir@@UAEKXZ	claim		claim
 0x00631b30	function	twDir::mGetNamedDir	twDir	?mGetNamedDir@twDir@@UAE?AVtDir@@AAVtString@@@Z	claim		claim
 0x00631d30	function	twDir::mGetNamedFile	twDir	?mGetNamedFile@twDir@@UAE?AVtPath@@AAVtString@@@Z	claim		claim
 0x00631f60	function	twDir::mExist	twDir	?mExist@twDir@@UAEEXZ	claim		claim
@@ -16528,7 +16528,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00633be0	function	twIORequest::~twIORequest	twIORequest	??1twIORequest@@QAE@XZ	claim		claim
 0x00633bf0	function	twPath::mWrite	twPath	?mWrite@twPath@@UAEKPAXKKPAVtPathCallback@@@Z	claim		claim
 0x00633e10	function	OpenForWriteChar		?OpenForWriteChar@@YAPAXAAVtString@@@Z	claim		claim
-0x00633e40	function	tVolume::tVolume	tVolume	??0tVolume@@QAE@ABV0@@Z	mangled		mangled
+0x00633e40	function	tVolume::tVolume	tVolume	??0tVolume@@QAE@ABV0@@Z	claim		claim
 0x00633e80	function	tDir::tDir	tDir	??0tDir@@QAE@ABV0@@Z	claim		claim
 0x00633ec0	function	twPath::mFree	twPath	?mFree@twPath@@UAEKXZ	claim		claim
 0x00633f20	function	twPath::mExec	twPath	?mExec@twPath@@UAEEAAVtString@@@Z	claim		claim
@@ -16543,15 +16543,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00634940	function	twIORequestQueueManager::~twIORequestQueueManager	twIORequestQueueManager	??1twIORequestQueueManager@@QAE@XZ	claim		claim
 0x00634b50	function	twIORequestQueueManager::mRequest	twIORequestQueueManager	?mRequest@twIORequestQueueManager@@QAEXVtwIORequest@@@Z	claim		claim
 0x00634dd0	function	tgVolume::tgVolume	tgVolume	??0tgVolume@@QAE@ABVtString@@@Z	claim		claim
-0x00634e50	function	tgVolume::mCookie	tgVolume	?mCookie@tgVolume@@QAE?AVtVolume@@AAV2@@Z	mangled		mangled
+0x00634e50	function	tgVolume::mCookie	tgVolume	?mCookie@tgVolume@@QAE?AVtVolume@@AAV2@@Z	claim		claim
 0x00634ea0	function	tgPath::mCookie	tgPath	?mCookie@tgPath@@QAE?AVtPath@@AAV2@@Z	claim		claim
 0x00634ef0	function	tQueueList<tVolume>::~tQueueList<tVolume>	tQueueList<tVolume>	??1?$tQueueList@VtVolume@@@@UAE@XZ	claim		mangled
 0x00634f20	function	tQueueList<tDir>::~tQueueList<tDir>	tQueueList<tDir>	??1?$tQueueList@VtDir@@@@UAE@XZ	claim		mangled
 0x00634f50	function	tQueueList<tPath>::~tQueueList<tPath>	tQueueList<tPath>	??1?$tQueueList@VtPath@@@@UAE@XZ	claim		mangled
 0x00634f80	function	twDir::twDir	twDir	??0twDir@@QAE@ABVtString@@VtVolume@@VtDir@@@Z	claim		claim
-0x00635050	function	tgDir::tgDir	tgDir	??0tgDir@@QAE@ABVtString@@VtVolume@@VtDir@@@Z	mangled		mangled
-0x00635110	function	twPath::twPath	twPath	??0twPath@@QAE@ABVtString@@VtDir@@@Z	mangled		mangled
-0x006351e0	function	tgPath::tgPath	tgPath	??0tgPath@@QAE@ABVtString@@VtDir@@@Z	mangled		mangled
+0x00635050	function	tgDir::tgDir	tgDir	??0tgDir@@QAE@ABVtString@@VtVolume@@VtDir@@@Z	claim		claim
+0x00635110	function	twPath::twPath	twPath	??0twPath@@QAE@ABVtString@@VtDir@@@Z	claim		claim
+0x006351e0	function	tgPath::tgPath	tgPath	??0tgPath@@QAE@ABVtString@@VtDir@@@Z	claim		claim
 0x00635290	function	tQueue<twIORequest>::tQueue<twIORequest>_Constructor_or_Destructor	tQueue<twIORequest>				sdk
 0x006352c0	function	twIORequest::twIORequest	twIORequest	??0twIORequest@@QAE@W4twIORequestType@@VtPath@@PAXKKPAVtPathCallback@@@Z	claim		claim
 0x00635310	function	twQueueName::twQueueName	twQueueName	??0twQueueName@@QAE@ABV0@@Z	claim		claim
@@ -16570,7 +16570,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00635da0	function	tDirIterator::tDirIterator	tDirIterator				sdk
 0x00635de0	function	tCookieManager<tPathIterator,tPathIterParent>::mMake	tCookieManager<tPathIterator,tPathIterParent>	?mMake@?$tCookieManager@VtPathIterator@@VtPathIterParent@@@@QAE?AVtPathIterator@@AAVtPathIterParent@@@Z	mangled		mangled
 0x00636040	function	tPathIterator::tPathIterator	tPathIterator				sdk
-0x00636080	function	tCookie::operator=	tCookie	??4tCookie@@QAEAAV0@ABV0@@Z	mangled		mangled
+0x00636080	function	tCookie::operator=	tCookie	??4tCookie@@QAEAAV0@ABV0@@Z	claim		claim
 0x006360a0	function	std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::insert	std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>	?insert@?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@std@@QAE?AU?$pair@Viterator@?$_Tree@VtwQueueName@@U?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@std@@U_Kfn@?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@3@U?$less@VtwQueueName@@@3@V?$allocator@PAVtwIORequestQueue@@@3@@std@@_N@2@ABU?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@2@@Z	mangled		mangled
 0x006361a0	function	std::_Tree<twQueueName,std::pair<twQueueName_const_,twIORequestQueue*>,std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::_Kfn,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::erase	std::_Tree<twQueueName,std::pair<twQueueName_const_,twIORequestQueue*>,std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::_Kfn,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>	?erase@?$_Tree@VtwQueueName@@U?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@std@@U_Kfn@?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@3@U?$less@VtwQueueName@@@3@V?$allocator@PAVtwIORequestQueue@@@3@@std@@QAE?AViterator@12@V312@0@Z	mangled		mangled
 0x00636250	function	tCookieManager<tVolume,twVolume>::mMake	tCookieManager<tVolume,twVolume>	?mMake@?$tCookieManager@VtVolume@@VtwVolume@@@@QAE?AVtVolume@@AAVtwVolume@@@Z	mangled		mangled
@@ -19178,7 +19178,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006c6da0	function	fn_006c6da0					none
 0x006c6e10	function	fn_006c6e10					none
 0x006c7260	function	fn_006c7260					none
-0x006c83d0	function	fn_006c83d0					none
+0x006c83d0	function	fn_006c83d0		?fn_006c83d0@@YAPADPBDPAH@Z	claim		none
 0x006c9980	function	fn_006c9980	tDynamicMemoryFreeList	?mDone@tGLSurfMgr@@UAEXXZ	add		vtable
 0x006c99b0	function	fn_006c99b0					none
 0x006c9b80	function	fn_006c9b80					none
