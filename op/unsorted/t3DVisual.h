@@ -5,8 +5,8 @@ struct tPoint3;
 // HYPOTHESIS: the viewer class 0x0042fd3f is given, declared in unsorted/tViewer_0042fd3f.h.
 class tViewer_0042fd3f;
 
-// RTTI names t3DVisual (vtable 0x00798528, 27 slots). Slots +0x00 to +0x48 are declared;
-// slots +0x4c to +0x68 are not yet.
+// RTTI names t3DVisual (vtable 0x00798528, 27 slots). Slots +0x00 to +0x50 are declared;
+// slots +0x54 to +0x68 are not yet.
 // HYPOTHESIS: m04 belongs to t3DVisual; its inline constructor sets it to 1.
 // The types of slots +0x18 and +0x2c to +0x48 are those of t3DVisual_Model's overrides
 // (vtable 0x007985a4), which are exact; each base body agrees with them (its ret count,
@@ -40,7 +40,9 @@ public:
 	virtual int vfunction17(int index);	// +0x40, 0x0042f300 (the body of +0x34)
 	virtual void vfunction18();	// +0x44, 0x004bd431 (shared)
 	virtual int vfunction19();	// +0x48, 0x004392a0
-	// HYPOTHESIS: slot +0x64 (0x00504078); declared non-virtual until slots +0x4c to +0x60 are
+	virtual int vfunction20();	// +0x4c, 0x00402fa5 (shared, as is the next)
+	virtual int vfunction21();	// +0x50, the number of pieces; 0x0041424a makes one entity for each
+	// HYPOTHESIS: slot +0x64 (0x00504078); declared non-virtual until slots +0x54 to +0x60 are
 	// known, so the derived classes' same-named members keep their symbols. Return type unread.
 	float vfunction26();
 

@@ -8,11 +8,14 @@
 #include "unsorted/tIndividualShipSystem.h"
 #include "Tiger/tstring.h"
 
+struct tShipSystemEntry;
+
 class tOfficerSystem : public tRepairableShipSystem
 {
 public:
-    // body at 0x0043a2b3
-    tOfficerSystem();
+    // body at 0x0043a2b3: stores the first two arguments at +0x2c and +0x28 and reads the entry's
+    // type at +0xc, as tShieldSystem's constructor does. HYPOTHESIS: the types are that one's.
+    tOfficerSystem(fn_owner_type* pOwner, tIndividualShipSystem* pGroup, const tShipSystemEntry* pEntry, int nFlag);
     // body at 0x0043a4dc; inline below, as the derived destructors hold a copy of it (0x0043a830).
     virtual ~tOfficerSystem();
     // vftable slot 22 (body at 0x0043a536): tRepairableShipSystem's, then field_80 under

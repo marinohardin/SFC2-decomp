@@ -1,0 +1,44 @@
+//	nStoredProcedureArguments__tUpdateShipsRequest.h
+//
+//	Name from the exe's RTTI (tUpdateShipsRequest, derived from nSwitch::tRequestWithResponse).
+//
+#if !defined( nStoredProcedureArguments__tUpdateShipsRequest_h )
+#define nStoredProcedureArguments__tUpdateShipsRequest_h
+
+#include <vector>
+
+#include "Common/Database/DatabaseObjectUpdate.h"
+#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/tShip.h"
+
+namespace nStoredProcedureArguments
+{
+	class tUpdateShipsRequest : public nSwitch::tRequestWithResponse
+	{
+	public:
+		// Name from RTTI; the vftable (0x007b1c6c) and its two stream functions.
+		class tUpdateShipsResponse : public nSwitch::tResponse
+		{
+		public:
+			tUpdateShipsResponse( int32 param_1 );
+			// The destructor is the implicit one: 0x0055c6a7 stores no vftable.
+
+			virtual	void StreamOut( nDataStore::tOutput& output ) const;
+			virtual	void StreamIn( nDataStore::tInput& input );
+
+			std::vector<nDatabase::tID> field_10;
+			std::vector<tShip> field_20;
+		};
+
+		tUpdateShipsRequest();
+
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+		// HYPOTHESIS: the type follows the destructor the exe's destructor calls (0x0054d244).
+		std::vector<nDatabase::tDatabaseObjectUpdate> m_18;
+	};
+}
+
+#endif

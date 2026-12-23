@@ -18,6 +18,9 @@ class fn_0043e366_part;
 class tSensorGroupSystem : public tRepairableShipSystem
 {
 public:
+    // body at 0x0043dc14: stores the first argument at +0x2c and the second at +0x28.
+    // HYPOTHESIS: the argument types, as in tEngineGroupSystem.
+    tSensorGroupSystem(fn_owner_type* param_1, int param_2, int* param_3, int param_4);
     virtual ~tSensorGroupSystem();
 
     // HYPOTHESIS: called first in the destructor; a cleanup step.

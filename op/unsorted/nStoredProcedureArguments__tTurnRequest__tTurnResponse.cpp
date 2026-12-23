@@ -1,17 +1,8 @@
 // Unit:      unsorted/nStoredProcedureArguments__tTurnRequest__tTurnResponse.cpp
 
-#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nStoredProcedureArguments__tTurnRequest.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tCampaignInfo.h"
-
-// HYPOTHESIS: the request is declared nowhere else; only its nested response is needed.
-namespace nStoredProcedureArguments { class tTurnRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		class tTurnResponse;
-	};
-
-}
 
 namespace nStoredProcedureArguments { class tTurnRequest::tTurnResponse : public nSwitch::tResponse
 	{

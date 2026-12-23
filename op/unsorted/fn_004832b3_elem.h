@@ -1,0 +1,15 @@
+//	fn_004832b3_elem.h: the element of a library set.
+// Evidence:  shape (original name and file unknown)
+
+#ifndef fn_004832b3_elem_h
+#define fn_004832b3_elem_h 1
+
+// HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x00450b29 is its range erase).
+class fn_004832b3_elem
+{
+public:
+	int	m_0;
+	bool operator<( const fn_004832b3_elem & other ) const { return m_0 < other.m_0; }
+};
+
+#endif	// fn_004832b3_elem_h

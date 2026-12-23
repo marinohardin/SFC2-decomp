@@ -33,6 +33,11 @@ public:
 		long fField10;
 	};
 
+	// bodies at 0x005469a4, 0x00546b40 and 0x00546a0c
+	tNewsStory();
+	tNewsStory( const tNewsStory& other );
+	virtual ~tNewsStory();
+
 	virtual const char* SQLTableName() const;
 	virtual const char* SQLFieldNames() const;
 

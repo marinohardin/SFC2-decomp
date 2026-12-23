@@ -1,17 +1,7 @@
 // tFlagBridgeSystem: the ship's flag bridge (a repairable ship system).
 // Evidence:  RTTI (class tFlagBridgeSystem), vftable 0x007998d0; original file unknown.
 
-#include "unsorted/tIndividualShipSystem.h"
-
-// HYPOTHESIS: the layout follows tBridgeSystem's; only the constructor's accesses are known.
-class tFlagBridgeSystem : public tRepairableShipSystem
-{
-public:
-    tFlagBridgeSystem(int param_1, int param_2, int* param_3, int param_4);
-
-    // HYPOTHESIS: a flag, as tBridgeSystem's field at the same offset; the constructor clears it.
-    bool field_80;
-};
+#include "unsorted/tFlagBridgeSystem.h"
 
 // FUNCTION: STARFLEETOP 0x00436bfa
 // HYPOTHESIS: param_3 points at two ints (+4, +8) the system's levels are counted from.

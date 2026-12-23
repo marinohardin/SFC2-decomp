@@ -101,6 +101,8 @@ public:
 	int field_146c;
 
 	tAIUnitData();
+	// 0x00520bea builds the lists empty first, then assigns them: a written copy constructor.
+	tAIUnitData(const tAIUnitData& source);
 
 	int fn_00520cba(int a, int b, float c, char d);
 	Entry* fn_00520d38(int a);

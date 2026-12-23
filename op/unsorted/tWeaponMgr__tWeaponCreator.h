@@ -16,10 +16,13 @@ class tBaseWeapon;
 // whose index its vfunction2 passes to the new weapon's vfunction12.
 extern char* g_00841ddc[];
 
-// Only the nested class is known of tWeaponMgr.
+// HYPOTHESIS: the weapon manager is the object at 0x0092f278, which the callers of 0x004ebbd0
+// (0x00444eef, 0x00448f70) load into ecx; only that function and the nested class are known.
 class tWeaponMgr
 {
 public:
+	tBaseWeapon* fn_004ebbd0( int param_1, char* name, int param_3, int param_4, int param_5, int param_6 );
+
 	class tWeaponCreator
 	{
 	public:
@@ -36,6 +39,8 @@ public:
 		static tWeaponCreator* s_0092f27c;
 	};
 };
+
+extern tWeaponMgr g_0092f278;
 
 // The creators. Each is a global object of its own class; its constructor only registers it,
 // its destructor is the base's (the derived ones are folded into 0x004d984c, a jump to

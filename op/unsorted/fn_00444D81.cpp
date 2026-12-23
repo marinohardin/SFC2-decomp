@@ -11,6 +11,8 @@
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/fn_0040ce21_type.h"
+#include "unsorted/tDroneRack.h"
+#include "unsorted/tWeaponMgr__tWeaponCreator.h"
 
 extern tEntityMgr g_008e1060;
 
@@ -72,6 +74,41 @@ void tShipSystemsFighter::vfunction19( int param_1, char param_2 )
         }
     }
     static fn_0040ce21_type marker( "WooshKa!" );
+}
+
+// FUNCTION: STARFLEETOP 0x00444eef
+tBaseWeapon* tShipSystemsFighter::vfunction56( int param_1, int param_2, int param_3, int param_4, int param_5, int param_6 )
+{
+    static fn_0040ce21_type marker( "tShipSystemsFighter::mNewWeapon" );
+    if( param_2 < 0 )
+        return 0;
+    tBaseWeapon* weapon = g_0092f278.fn_004ebbd0( param_1, g_00841ddc[param_2], param_3, param_4, param_5, param_6 );
+    if( weapon == 0 )
+        return 0;
+    m44.vfunction22( weapon );
+    weapon->vfunction12( param_2 );
+    weapon->field_f0 = param_5;
+    ((tBaseWeapon**)m5c4)[param_5] = weapon;
+    if( weapon->vfunction27() == true )
+        vfunction119();
+    if( weapon->vfunction29() == true )
+    {
+        // HYPOTHESIS: slot 28 says that the weapon is a drone rack.
+        tDroneRack* rack = (tDroneRack*)weapon;
+        if( rack->vfunction129() == 1 )
+        {
+            rack->field_4bc = 2;
+            rack->fn_004db152();
+        }
+        else if( rack->vfunction129() == 2 )
+        {
+            rack->field_4bc = 3;
+            rack->fn_004db152();
+        }
+        rack->fn_004db077( param_3 );
+    }
+    vfunction39();
+    return weapon;
 }
 
 // HYPOTHESIS: a weapon range that the ship entity's cloak, if it has one, decides; m6ec is the

@@ -49,6 +49,10 @@ public:
 	int fn_0052ce67(int entry);
 	// HYPOTHESIS: 0x00522e1b loads this object into ecx before the call; the code returns ret 8.
 	int fn_0052dab9(int param_1, int param_2);
+	// HYPOTHESIS: reports an event of a kind (one bit, 0x8000 for the speed bar, 0x004c010b); six
+	// ints and five floats, as its callers push them. The other arguments' meaning is not known.
+	void fn_0052c7cc(int kind, int param_2, int param_3, int param_4, int param_5, int param_6,
+		float param_7, float param_8, float param_9, float param_10, float param_11);
 };
 
 extern tObject_0096ed60 gObject_0096ed60;

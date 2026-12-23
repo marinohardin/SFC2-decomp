@@ -1,18 +1,9 @@
 // Unit:      unsorted/nStoredProcedureArguments__tGetNearbyLoggedOnCharactersRequest__tGetNearbyLoggedOnCharactersRequestResponse.cpp
 
-#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nStoredProcedureArguments__tGetNearbyLoggedOnCharactersRequest.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tServCharacter.h"
 #include <vector>
-
-// HYPOTHESIS: the request is declared nowhere else; only its nested response is needed.
-namespace nStoredProcedureArguments { class tGetNearbyLoggedOnCharactersRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		class tGetNearbyLoggedOnCharactersRequestResponse;
-	};
-
-}
 
 namespace nStoredProcedureArguments { class tGetNearbyLoggedOnCharactersRequest::tGetNearbyLoggedOnCharactersRequestResponse : public nSwitch::tResponse
 	{

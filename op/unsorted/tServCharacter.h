@@ -58,6 +58,9 @@ public:
 		int field_48;
 	};
 
+	// body at 0x00541a72. HYPOTHESIS: the argument's type; 0x0055508c passes 0.
+	tServCharacter( int param_1 = 0 );
+	tServCharacter( const tServCharacter& other );	// body at 0x00541e73
 	// HYPOTHESIS: the exe holds the destructor out of line (0x00541d4f); 0x0056e006 calls it.
 	virtual ~tServCharacter();
 
@@ -84,8 +87,7 @@ public:
 	// The record is 0x160 bytes (the stride 0x0056c95c walks a vector with, and the last member
 	// the constructor 0x00541e73 builds ends there). That constructor is the copy constructor: it
 	// builds a default object and calls 0x00541f81, the assignment operator, which copies the
-	// other record's members (neither is declared here: declaring a constructor would drop the
-	// implicit default one the units that vector these records rely on). Members are placed by
+	// other record's members (the operator is not declared here). Members are placed by
 	// the constructor and the destructor (0x00541d4f). The vtables are 0x007b0b54 (+0) and
 	// 0x007b0b44 (+8, tStreamable's); slots 5 to 8 (0x00543c70, 0x00544150, 0x00544719,
 	// 0x0054471f) are the SQL stream and name functions tDatabaseObject declares, slots 1 and 2

@@ -8,38 +8,10 @@
 
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
-#include "unsorted/nStoredProcedureArguments__tGetFleetDataRequest.h"
-#include "unsorted/tHexPoint.h"
+#include "unsorted/nStoredProcedureArguments__tGetFleetDataRequest__tGetFleetDataResponse.h"
 
 namespace nStoredProcedureArguments
 {
-
-	// HYPOTHESIS: the response declares only what this unit needs.
-	class tGetFleetDataRequest::tGetFleetDataResponse
-	{
-	public:
-		class tFleetIconInfo : public nDataStore::tStreamable
-		{
-		public:
-			tFleetIconInfo();
-			tFleetIconInfo( const tFleetIconInfo& other );
-			virtual ~tFleetIconInfo();
-			tFleetIconInfo& operator=( const tFleetIconInfo& other );
-
-			virtual	void StreamOut( nDataStore::tOutput& output ) const;
-			virtual	void StreamIn( nDataStore::tInput& input );
-
-		protected:
-			// HYPOTHESIS: the types of the plain fields; the constructor leaves +0x48 alone.
-			nDatabase::tID field_0c;
-			nDatabase::tID field_1c;
-			tHexPoint field_2c;
-			int32s field_40;
-			bool field_44;
-			int field_48;
-			int32s field_4c;
-		};
-	};
 
 	// FUNCTION: STARFLEETOP 0x005544bb
 	tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo::tFleetIconInfo()

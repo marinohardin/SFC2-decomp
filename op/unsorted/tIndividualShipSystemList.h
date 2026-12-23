@@ -4,6 +4,7 @@
 #ifndef tIndividualShipSystemList_h
 #define tIndividualShipSystemList_h 1
 
+#include "unsorted/tDynamicMemoryFreeList.h"
 #include "unsorted/tValueBase.h"
 
 class tIndividualShipSystem;
@@ -12,35 +13,22 @@ class tSFCStream;
 // Defined in unsorted/fn_00452DE1.cpp.
 long fn_00452f97(tSFCStream& buf, long param_2, unsigned char flags);
 
-class tIndividualShipSystemList
+class tIndividualShipSystemList : public tDynamicMemoryFreeList
 {
 public:
-    // HYPOTHESIS: the constructor starts at 0x00437153; its body is recorded at 0x0043715d.
+    // body at 0x00437153
     tIndividualShipSystemList();
-    // HYPOTHESIS: slots 1..21 are not recovered; slot 22 adds a member (tShieldGroup slot 108);
-    // slot 2 returns the first member and slot 5 the one after its argument (null at the end).
-    // Slot 0 is the scalar deleting destructor (0x00437424).
+    // Slot 0 is the scalar deleting destructor (0x00437424); the vftable (0x00799ed8) holds
+    // tDynamicMemoryFreeList's functions in slots 1 to 21. Slot 22 adds a member (tShieldGroup
+    // slot 108).
     virtual ~tIndividualShipSystemList();
-    virtual void vfunction1();
-    virtual class tIndividualShipSystem* vfunction2();
-    virtual void vfunction3();
-    virtual void vfunction4();
-    virtual class tIndividualShipSystem* vfunction5(class tIndividualShipSystem* pSystem);
-    virtual void vfunction6(); virtual void vfunction7(); virtual void vfunction8(); virtual void vfunction9(); virtual void vfunction10();
-    virtual void vfunction11(); virtual void vfunction12();
-    // Slot 13: the vftable (0x00799ed8) holds the list base's mRemoveFromList (0x00626a10) here;
-    // slot 23 (0x004373f7) calls it with its argument and tests the byte it returns for 1.
-    virtual unsigned char vfunction13(class tIndividualShipSystem* pSystem);
-    virtual void vfunction14(); virtual void vfunction15(); virtual void vfunction16(); virtual void vfunction17(); virtual void vfunction18();
-    // Slot 19: the list base's mDeleteListMembers (0x00626b50); slot 24 (0x0043741c) calls it.
-    virtual void vfunction19();
-    virtual void vfunction20(); virtual void vfunction21(); virtual void vfunction22(class tIndividualShipSystem* pSystem);
-    // Slot 23 (0x004373f7): removes its argument through slot 13; when that returns 1, deletes
+    virtual void vfunction22(class tIndividualShipSystem* pSystem);
+    // Slot 23 (0x004373f7): removes its argument through mRemoveFromList (slot 13); when that returns 1, deletes
     // the system (its slot 0 with 1) and returns true, else false.
-    virtual bool vfunction23(class tIndividualShipSystem* pSystem);
+    virtual bool vfunction23(tIndividualShipSystem* pSystem);
     // HYPOTHESIS: slot 24 (+0x60) is called with no argument by ~tShipSystemsFighter
     // (0x00444558) before its members are destroyed; a clean-up step. Its body (0x0043741c)
-    // calls slot 19 and returns true.
+    // calls mDeleteListMembers (slot 19) and returns true.
     virtual bool vfunction24();
     // HYPOTHESIS: slots 25 to 27 take the stream, flag word and context of tIndividualShipSystem's
     // slots 22 and 23. Slot 25 (0x004532a9) returns its flag word; with flag 2 it hands every
@@ -70,21 +58,22 @@ public:
     int fn_00453cb7();
     // HYPOTHESIS: a float 0x0044a4c4 adds to its values, read through an inline call (fld then
     // faddp, not an fadd from memory).
-    float get_428() const { return field_428; }
+    float get_428() const { return m410.m18; }
     // Adds its float to the first value below and to one picked by the system's kind.
     void fn_00453dc4(tIndividualShipSystem* pSystem, float param_2);
-    char pad04[0x428 - 4];	// HYPOTHESIS: layout unknown
-    float field_428;
-    char pad42c[0x434 - 0x42c];
-    // HYPOTHESIS: tMinMaxFloat values: 0x00453dc4 calls their slot 2 and reads the float at +0x18.
+    char pad10[0x410 - 0x10];	// HYPOTHESIS: layout unknown
+    // The constructor calls tMinMaxFloat's (0x00436612) for each of the ten.
+    tMinMaxFloat m410;
     tMinMaxFloat m434;
-    char pad458[0x480 - 0x458];
+    int field_458;	// HYPOTHESIS: a dword the constructor leaves alone
+    tMinMaxFloat m45c;
     tMinMaxFloat m480;
-    char pad4a4[0x4c8 - 0x4a4];
+    tMinMaxFloat m4a4;
     tMinMaxFloat m4c8;
-    char pad4ec[0x510 - 0x4ec];
+    tMinMaxFloat m4ec;
     tMinMaxFloat m510;
-    char pad534[0x55c - 0x534];
+    int field_534;	// HYPOTHESIS: as field_458
+    tMinMaxFloat m538;
     tMinMaxFloat m55c;	// ends at 0x580: tShieldGroup allocates 0x580 bytes
 };
 

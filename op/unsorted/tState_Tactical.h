@@ -126,6 +126,8 @@ public:
 	void fn_004b71af(int *rect);
 	void fn_004b97cc(int *rect);
 	tEntity *fn_004b720d();
+	// Slot 2 (0x004abadd) calls it on this with -1.
+	void fn_004baef4(float speed);
 
 	int field_0c;	// 0x1e
 	float field_10;

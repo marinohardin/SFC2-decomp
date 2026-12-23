@@ -167,7 +167,8 @@ public:
     // HYPOTHESIS: the target's entity id, -1 for none; 0x004d8057 looks it up in the table at
     // 0x008e1090.
     int fTarget;
-    char pad_f0[4];
+    // HYPOTHESIS: the index in the ship's table of systems (0x00444eef, 0x00448f70 store it).
+    int field_f0;
     float field_f4;
     // HYPOTHESIS: the kind of weapon, -1 until the subclass's constructor sets it: 0 to 7 plasma
     // launchers, 8 to 13 phasers (0x004e20f4 names each), 15 to 17 photon tubes, and so on. The

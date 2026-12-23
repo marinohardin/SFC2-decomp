@@ -7,11 +7,11 @@
 
 int fn_0040f9ea(char *a, char *b);
 
-// HYPOTHESIS: a free function, __stdcall (the original pops its six arguments). The argument
-// names are not known: the first and the last go to the creator, the third is the slot number
+// HYPOTHESIS: a member of tWeaponMgr: both callers load the object at 0x0092f278 into ecx, though
+// the body reads only the static list head. The argument names are not known: the first and the last go to the creator, the third is the slot number
 // plus one, the fourth and the fifth go to two of the weapon's slots.
 // FUNCTION: STARFLEETOP 0x004ebbd0
-tBaseWeapon* __stdcall fn_004ebbd0( int param_1, char* name, int param_3, int param_4, int param_5, int param_6 )
+tBaseWeapon* tWeaponMgr::fn_004ebbd0( int param_1, char* name, int param_3, int param_4, int param_5, int param_6 )
 {
 	for( tWeaponMgr::tWeaponCreator* creator = tWeaponMgr::tWeaponCreator::s_0092f27c; creator; creator = creator->field_04 )
 	{

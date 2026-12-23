@@ -2130,7 +2130,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0043a4dc	function	tOfficerSystem::~tOfficerSystem	tOfficerSystem				rtti
 0x0043a520	function	fn_0043a520	tOfficerSystem				vtable
 0x0043a536	function	fn_0043a536	tOfficerSystem				vtable
-0x0043a591	function	tScienceOfficerSystem::tScienceOfficerSystem	tScienceOfficerSystem				rtti
+0x0043a591	function	fn_0043a591	tOfficerGroupSystem				vtable
 0x0043a814	function	tCaptainOfficerSystem::scalar_deleting_destructor	tCaptainOfficerSystem	??_GtCaptainOfficerSystem@@UAEPAXI@Z	claim		rtti
 0x0043a830	function	tCaptainOfficerSystem::~tCaptainOfficerSystem	tCaptainOfficerSystem	??1tCaptainOfficerSystem@@UAE@XZ	claim		claim
 0x0043a874	function	tScienceOfficerSystem::scalar_deleting_destructor	tScienceOfficerSystem	??_GtScienceOfficerSystem@@UAEPAXI@Z	claim		rtti
@@ -3045,7 +3045,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045604d	function	fn_0045604d	tTransporterSystem				vtable
 0x00456213	function	fn_00456213		?fn_00456213@fn_00456213_owner@@QAEDXZ	claim		none
 0x0045621a	function	fn_0045621a		?fn_0045621a@fn_0045621a_owner@@QAEHH@Z	claim		none
-0x00456276	function	tNetMsg_kTransportMen::~tNetMsg_kTransportMen	tNetMsg_kTransportMen				rtti
+0x00456276	function	fn_00456276	tTransporterSystem				vtable
 0x00456a73	function	fn_00456a73	tNetMsg_kTransportMen	?fn_00456a73@tNetMsg_kTransportMen@@QAEHH@Z	claim		none
 0x00456aa5	function	tNetMsg_kTransportMen::~tNetMsg_kTransportMen	tNetMsg_kTransportMen				rtti
 0x00456c50	function	tNetMsg_kTransportMen::~tNetMsg_kTransportMen	tNetMsg_kTransportMen				rtti
@@ -5125,7 +5125,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ba9eb	function	fn_004ba9eb					none
 0x004bac62	function	fn_004bac62					none
 0x004baeb1	function	fn_004baeb1		?fn_004baeb1@@YAMM@Z	add		none
-0x004baef4	function	tNetMsg_kAdjustSpeed::~tNetMsg_kAdjustSpeed	tNetMsg_kAdjustSpeed				rtti
+0x004baef4	function	fn_004baef4	tState_Namespace_Tactical::tState_Tactical				vtable
 0x004baf7a	function	tNetMsg_kSetGameSpeed::~tNetMsg_kSetGameSpeed	tNetMsg_kSetGameSpeed				rtti
 0x004bb2af	function	fn_004bb2af		?fn_004bb2af@@YAXXZ	claim		none
 0x004bb2e3	function	fn_004bb2e3		?fn_004bb2e3@@YAXXZ	claim		none

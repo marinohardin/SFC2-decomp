@@ -9,15 +9,23 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tNewsStory.h"
 
-// HYPOTHESIS: only what the destructors need is declared: the response's member at +0x10.
 namespace nStoredProcedureArguments { class tReportNewsRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
-		virtual ~tReportNewsRequest();
-		// Declared so that the class is not abstract: tStreamable's StreamIn is pure.
-		virtual void StreamIn( nDataStore::tInput& input );
-
 		class tReportNewsRequestResponse;
+
+		tReportNewsRequest();
+		tReportNewsRequest( const tNewsStory& story );
+		tReportNewsRequest( const tNewsStory& story, tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_3 );
+		virtual ~tReportNewsRequest();
+
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+		tNewsStory field_18;
+		// HYPOTHESIS: whether a reply is wanted: set by the constructor that takes the reply
+		// address, and the base is streamed only while it is set.
+		bool field_98;
 	};
 }
 

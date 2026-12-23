@@ -42,15 +42,15 @@ public:
 
 
 
-
-
-
-
+// The vftable (0x00798f9c) holds tTimerResponse's three slots, then the destructor.
 // HYPOTHESIS: tSoundTimerResponse derives from tTimerResponse and its size is a guess.
 class tSoundTimerResponse
 {
 public:
     virtual void vfunction0();
+    virtual unsigned long mGetIdentity();
+    virtual void mSetIdentity(unsigned long identity);
+    virtual ~tSoundTimerResponse() {}	// expanded in its deleting destructor (0x004356f0)
     long field_0x4[3];
 };
 

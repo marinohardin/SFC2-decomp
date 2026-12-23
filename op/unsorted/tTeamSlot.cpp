@@ -1,14 +1,24 @@
 #include "unsorted/tTeamSlot.h"
 
-#include <vector>
+// MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
+template<> std::vector< nDatabase::tID >::~vector();
 
-// HYPOTHESIS: field_0x2c is a std::vector of tIDs (0x0053d691 is its destructor); the header
-// still types it as the container record TeamSlot.cpp calls, so it is destroyed here by hand.
-// The original stores no vtable pointer in the destructor, as if the compiler had generated it.
+// HYPOTHESIS: the original's destructor is the implicit one, which stores no vtable pointer first.
 // FUNCTION: STARFLEETOP 0x0053e063
 // FUNCTION: STARFLEETOP 0x0053d944
 tTeamSlot::~tTeamSlot()
 {
-	typedef std::vector< nDatabase::tID > iIDList;
-	((iIDList*)&field_0x2c)->~iIDList();
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit the implicit copy constructor out of line.
+tTeamSlot* fn_0053dfdd_use( const tTeamSlot& source )
+{
+	return new tTeamSlot( source );
+}
+
+// FUNCTION: STARFLEETOP 0x0053dfdd ??0tTeamSlot@@QAE@ABV0@@Z
+
+// FUNCTION: STARFLEETOP 0x00540c76
+tTeamSlot::tTeamSlot()
+{
 }

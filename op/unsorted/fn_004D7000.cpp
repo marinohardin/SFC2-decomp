@@ -101,7 +101,7 @@ tBaseWeapon::tBaseWeapon(int param_1)
     fCenterLine = 0;
     ((tPoint3*)&pad_136[0x137 - 0x136])->mSet(0.0f, 0.0f, 0.0f);
     fMainWeaponPowerRequest = 0.0f;
-    *(int*)pad_f0 = -1;
+    field_f0 = -1;
     field_114 = -1;
     field_f4 = -1.0f;
     field_d8 = 0.0f;
