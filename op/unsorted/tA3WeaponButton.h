@@ -73,13 +73,16 @@ public:
 	// 0x004d608d (ret 4): the override of tVarImageBtn's slot 47.
 	virtual void vfunction48( int arg );
 	virtual void vfunction54( int n );
+	// HYPOTHESIS: slot 61, the first after tWeaponButtonBase's.
+	virtual void vfunction62( const char *first, const char *second );
 	void fn_004d683d(int param_1, int param_2);
 
 	int field_1fc;
 	int field_200;
 	// The constructor at 0x004d6033 clears ten pointers.
 	tA3WpPnlBtn *field_204[10];
-	bool field_22c;
+	// HYPOTHESIS: a short name; 0x004d6449 copies three characters into it.
+	char field_22c[4];
 	int field_230;
 	int field_234;
 	// HYPOTHESIS: as many entries as field_204.

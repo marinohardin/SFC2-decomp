@@ -1,5 +1,6 @@
 #include "unsorted/tA3WeaponButton.h"
 #include "unsorted/tSurface.h"
+#include <string.h>
 
 extern float g_007a166c;
 
@@ -12,7 +13,7 @@ tA3WeaponButton::tA3WeaponButton()
 	{
 		field_204[i] = 0;
 	}
-	field_22c = false;
+	field_22c[0] = 0;
 	field_230 = 0;
 }
 
@@ -95,6 +96,21 @@ void tA3WeaponButton::vfunction8( const tRect *area )
 	{
 		tControl::vfunction18();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004d6449
+void tA3WeaponButton::vfunction62( const char *first, const char *second )
+{
+	if (!field_22c[0])
+	{
+		const char *old = m08.mCharStr(0);
+		strncpy(field_22c, old + 4, 3);
+	}
+	tString name(first);
+	name = name + ".";
+	name = name + second;
+	m08 = name;
+	Rejoin();
 }
 
 // FUNCTION: STARFLEETOP 0x004d683d
