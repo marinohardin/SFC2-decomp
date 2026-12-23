@@ -65,86 +65,8 @@ public:
     virtual unsigned char vfn_a4(); /* HYPOTHESIS: true when the slot is in use */ virtual void vfn_a8(); virtual void vfn_ac(); virtual void vfn_b0(iTruth param_1); // HYPOTHESIS: vfn_b0 marks the slot in use
     char pad_04[0x6c];
 };
-class tChannelGroup
-{
-public:
-    virtual void mDump(); // HYPOTHESIS: declared first; VC6 lays overloads out in reverse, and mRemoveChannelGroupOwner calls the no-argument mDump through slot +4
-    virtual void mDump(unsigned long param_1, long param_2); // HYPOTHESIS: slot order; 0x10 is the one exported virtual with this signature; mKillRetainedMode's slot is not recovered.
-    virtual void vfn_08();
-    virtual unsigned char mAttachFileToChannel(unsigned long param_1, long param_2); // slot +0xc: tChannelGroupManagerPart::mAttachFileToChannel calls it there
-    virtual unsigned char mAttachFileToBaseGroup(long param_1);
-    virtual unsigned char mKillRetainedMode();
-    virtual unsigned char mClearAttachments();
-    virtual unsigned char mAttachSoundToChannel(unsigned long param_1, tSoundSelection *param_2, long param_3);
-    virtual unsigned char mPlayChannel(unsigned long param_1, long param_2);
-    virtual unsigned char mPauseChannel(unsigned long param_1, long param_2);
-    virtual unsigned char mSetFrequency(unsigned long param_1, long param_2, long param_3, unsigned char param_4); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mSetPan(unsigned long param_1, long param_2, long param_3, unsigned char param_4); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mSetVolume(unsigned long param_1, long param_2, long param_3, unsigned char param_4); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mSetPriority(unsigned long param_1, long param_2, long param_3, unsigned char param_4); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mSetFinishFunction(unsigned long param_1, void (* const param_2)(unsigned long, unsigned char), long param_3, long param_4, unsigned char param_5); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mSetChannelAttributes(unsigned long param_1, tChannelAttributes *param_2, long param_3, unsigned char param_4); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mSet3DSoundProfile(unsigned long param_1, t3DSoundProfile *param_2, long param_3, unsigned char param_4); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mSet3DSoundPosition(unsigned long param_1, tPoint3 *param_2, long param_3, unsigned char param_4); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mSet3DSoundOrientation(unsigned long param_1, tPoint3 *param_2, long param_3, unsigned char param_4); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mSet3DSoundVelocity(unsigned long param_1, tPoint3 *param_2, long param_3, unsigned char param_4); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mSet3DSoundCones(unsigned long param_1, float param_2, long param_3, long param_4, unsigned char param_5); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mSet3DSoundReferenceDistance(unsigned long param_1, double param_2, long param_3, unsigned char param_4); // HYPOTHESIS: slot not recovered
-    virtual long mGetFrequency(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual long mGetPan(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual long mGetVolume(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual tChannelAttributes *mGetChannelAttributes(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual t3DSoundProfile *mGet3DSoundProfile(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual tPoint3 *mGet3DSoundPosition(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual tPoint3 *mGet3DSoundOrientation(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual tPoint3 *mGet3DSoundVelocity(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual double mGet3DSoundReferenceDistance(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual float mGet3DSoundConeAngleForNoAttenuation(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual long mGet3DSoundConeAttenuationLevel(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual long mGetChannelPriority(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual eSoundChannelStatus mGetChannelStatus(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual long mTotalBytesLeftToPlay(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual double mTotalNumberOfSecondsLeftToPlay(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual long mNumberOfAttachmentsQueuedUp(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual tSoundChannelFormat *mGetSoundChannelFormat(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mDoWeRetainSelections(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mAreWeLooping(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mAreWeStreaming(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mAreWe3D(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mAreWeStatic(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mAreWeFixedFrequency(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mAreWeARecordingChannel(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mTryToLocateInHardware(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mTryToLocateInSoftware(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mAreWeFixedPan(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mAreWeFixedVolume(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mAreWeAGlobalSound(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mAddUpdateSoundPositionFunction(unsigned long param_1, void (*param_2)(unsigned long, long), long param_3, double param_4, long param_5, unsigned char param_6); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mAddDelayCommand(unsigned long param_1, double param_2, long param_3, unsigned char param_4); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mFadeToVolume(unsigned long param_1, long param_2, double param_3, long param_4, unsigned char param_5); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mFadeToStopAndResetNow(unsigned long param_1, double param_2, long param_3); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mFadeToStopAndClearNow(unsigned long param_1, double param_2, long param_3); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mPlaySpecialLoop(unsigned long param_1, long param_2, long param_3, long param_4, long param_5, long param_6); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mEndSpecialLoop(unsigned long param_1, long param_2); // HYPOTHESIS: slot not recovered
-    virtual unsigned char mAddGetNextAttachmentFunction(unsigned long param_1, void (*param_2)(unsigned long, long), long param_3, double param_4, long param_5); // HYPOTHESIS: slot not recovered
-    inline long mGetIndex(unsigned long param_1, long param_2);
-    ~tChannelGroup(); // HYPOTHESIS: not virtual; tSafeArray's destructor inlines it with a direct mClose call
-    void mClose();
-    void mUnload(long param_1);
-    void mLoad(long param_1);
-    inline long mGetChannelNumberFromIndex(long param_1);
-    long mAddDuplicate(unsigned long param_1);
-    long mGetAvailableChannel(unsigned long param_1);
-    long pad_04;
-    long field_08; // fDepth, per the dump text; HYPOTHESIS: number of channels
-    long pad_0c;
-    long field_10; // HYPOTHESIS: duplicate count; mAddDuplicate clears it
-    long field_14; // fLinkDepth, per the dump text; HYPOTHESIS: stride between channel numbers
-    iTruth field_18; // fStopIfChannelIsNeeded, per the dump text
-    fn_ChannelSlot *field_1c; // fChannelInfos, per the dump text
-    fn_ChannelLink *field_20; // HYPOTHESIS: one entry per link
-    long field_24; // fNumberOfOwners, per the dump text
-};
+// MATCH-ONLY: tgSound.h now declares tChannelGroup; #line keeps the line numbers.
+#line 148
 // FUNCTION: STARFLEETOP 0x006587f0
 void tChannelGroup::mDump(unsigned long param_1, long param_2)
 {
@@ -2100,7 +2022,7 @@ unsigned char tChannelGroupManagerPart::mRemoveChannelGroupOwner(unsigned long a
     {
         return 0;
     }
-    group->mDump(); // HYPOTHESIS: the exe calls the no-argument virtual at slot +4; fNumberOfOwners is tested after it
+    group->mRemoveOwner();
     if (group->field_24 == 0)
     {
         fChannelGroups.mRemoveItemAtThisIndex(aHandle);
