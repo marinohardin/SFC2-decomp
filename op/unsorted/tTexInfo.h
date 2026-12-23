@@ -4,7 +4,9 @@
 #define tTexInfo_h 1
 
 #include "unsorted/tSysMemSurf.h"
-#include "unsorted/tClut.h"
+#include "unsorted/tGLRgbQuad.h"
+
+class tClut;
 
 // The vtable is 0x007b9724, 22 slots: tSysMemSurf's with slots 0, 15 and 21 overridden. The
 // destructor (0x006b1f80) ends in a call of tSysMemSurf's, and mSetPaletteEntries (0x006b2010)

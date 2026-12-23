@@ -3,7 +3,11 @@
 #ifndef tSysMemSurf_h
 #define tSysMemSurf_h 1
 
-#include "unsorted/tGLSurface.h"
+#include "unsorted/tGLPixFmt.h"
+
+class tGLSurface;
+struct tGLRectI;
+struct tGLRgbQuad;
 
 // The constructor (0x006a2a00) stores tGLSurface's vtable, builds a tGLPixFmt at +0x18, then
 // stores this class's vtable 0x007b9164 (22 slots). Signatures are the SDK library's symbols.
@@ -11,7 +15,10 @@
 // in this slot here and in the derived tBmpSurf (0x007b9218) and tGLSurfMgrSurf (0x007b9300),
 // and tTexInfo (0x007b9724) overrides it with 0x006b20c0.
 // Slots 1, 3 to 6 and 9 to 13 are short bodies the linker shares with other classes.
-class tSysMemSurf : public tGLSurface
+// The class derives from tGLSurface. The base is not declared here because no header has it yet:
+// until then slots 17 to 20 only hold their places, and the constructor and the destructor lack
+// their stores of the base's vtable.
+class tSysMemSurf
 {
 public:
 	tSysMemSurf();    // 0x006a2a00
@@ -32,10 +39,14 @@ public:
 	virtual const tGLRgbQuad* mGetPalette();    // +0x38 0x006a2cf0
 	virtual unsigned char mSetPaletteEntries(unsigned long start, unsigned long count, const tGLRgbQuad* entries);    // +0x3c 0x006a2d00
 	virtual unsigned char mGetPaletteEntries(unsigned long start, unsigned long count, tGLRgbQuad* entries);    // +0x40 0x006a2d50
+	virtual unsigned long mRGBToNative(const tGLRgbQuad& color);    // +0x44 0x006a12a0, tGLSurface's
+	virtual unsigned char mFillRect(unsigned int color, const tGLRectI* rect);    // +0x48 0x006a13c0, tGLSurface's
+	virtual unsigned char mCopyBits(const tGLRectI& rect, tGLSurface* source, int x, int y);    // +0x4c 0x006a1770, tGLSurface's
+	virtual unsigned char mBltTrans(const tGLRectI& rect, tGLSurface* source, int x, int y, unsigned int key);    // +0x50 0x006a2620, tGLSurface's
 	virtual unsigned char mSetSurfaceDesc(const tGLPixFmt& format, unsigned int width, unsigned int height, long pitch, void* bits, const tGLRgbQuad* palette, unsigned int count);    // +0x54 0x006a2b20
 
 	int field_04;    // the reference count: the constructor sets 1
-	tGLRectI field_08;    // mSetSurfaceDesc stores 0, 0, width, height
+	long field_08[4];    // a tGLRectI, the bounds: mSetSurfaceDesc stores 0, 0, width, height
 	tGLPixFmt field_18;
 	int field_54;    // the lock count (mLock, mUnlock)
 	void* field_58;    // the pixels, which mGetBitsPtr returns while locked
