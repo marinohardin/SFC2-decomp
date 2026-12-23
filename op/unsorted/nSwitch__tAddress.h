@@ -19,6 +19,9 @@ namespace nSwitch
 	class tAddress : public nDataStore::tStreamable, public tRefCount
 	{
 	public:
+		// Name from RTTI. unsorted/fn_0057a96e_info.h stands in for it where its layout matters.
+		class tStatusChangeInfo;
+
 		// HYPOTHESIS: the constructor 0x00716a30, which the push matched mission response's
 		// StreamIn calls on a new address; the object is 0x48 bytes.
 		tAddress();

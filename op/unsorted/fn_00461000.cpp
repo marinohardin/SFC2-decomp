@@ -48,3 +48,24 @@ tAccessPointer_004612c8::~tAccessPointer_004612c8()
 {
 	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
+
+#include "Common/Callback.h"
+
+// Names from RTTI (the vftable at 0x0079e91c). Only a reference to tServerInfo is needed here.
+class tServerListAquisition
+{
+public:
+	class tServerInfo;
+};
+
+// The SDK's template body, which Common/Callback.h leaves to the units that instantiate it.
+template< typename tnResult >
+tCallback<tnResult>::~tCallback()
+{}
+
+// The deleting destructor of tCallback<const tServerListAquisition::tServerInfo&>.
+// ~tCallback is expanded in it, so no source line leads to it.
+// FUNCTION: STARFLEETOP 0x00461433 ??_G?$tCallback@ABVtServerInfo@tServerListAquisition@@@@UAEPAXI@Z
+
+// MATCH-ONLY: serves the function above, which VC6 emits with the class's vftable.
+template class tCallback< const tServerListAquisition::tServerInfo& >;

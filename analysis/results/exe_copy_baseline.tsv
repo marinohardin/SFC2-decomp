@@ -10,6 +10,8 @@
 # 96-byte ~tOptex of fn_00723700.cpp and fn_00725000.cpp, the copy already listed for five other units.
 # The tGLPixFmt destructor rows (0x0040b4bf, 0x0040b4c6), approved 2026-12-23, were compared: the /O2 copies
 # (16 and 32 bytes) are identical to the SDK library's, and the exe holds only the 7- and 29-byte /O1 ones.
+# The tSoundTimerResponse rows (0x004356f0), approved 2026-12-23, are the same case: both /O2 copies (32 bytes) are
+# identical, relocations included, to the SDK library's, and the exe holds only the 29-byte /O1 one.
 unit	symbol
 Common/CommandLineArgs.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 Common/CommandLineArgs.cpp	??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
@@ -90,3 +92,5 @@ unsorted/tSysMemSurf.cpp	??_GtGLPixFmt@@UAEPAXI@Z
 Tiger/tgfsys.cpp	??0tCookie@@QAE@ABV0@@Z
 unsorted/fn_00635000.cpp	??1tPath@@UAE@XZ
 unsorted/tPathIterParent.cpp	??1tPath@@UAE@XZ
+Tiger/tgSound.cpp	??_GtSoundTimerResponse@@UAEPAXI@Z
+Tiger/twSound.cpp	??_GtSoundTimerResponse@@UAEPAXI@Z

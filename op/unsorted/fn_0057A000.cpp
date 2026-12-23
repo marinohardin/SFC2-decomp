@@ -369,26 +369,26 @@ void fn_0057ab18( fn_0057a69e_value* _P, const fn_0057a69e_value& _V )
 	new ((void*)_P) fn_0057a69e_value(_V);
 }
 
-// HYPOTHESIS: 0x0057ab52 and 0x0057ab6f, the tCallback<unsigned long> and tCallback<tStatusChangeInfo>
-// scalar deleting destructors (and 0x0057ab8c), wait for the harness to read inlined destructors from .cpp units.
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+#include "unsorted/nSwitch__tAddress.h"
+
+// MATCH-ONLY: serve 0x0057ab52 and 0x0057ab6f, which VC6 emits with the classes' vftables; the
+// instance above serves 0x0057ab8c.
+template class tCallback< unsigned long >;
+template class tCallback< nSwitch::tAddress::tStatusChangeInfo >;
+
+// The deleting destructors of tCallback<unsigned long>, tCallback<tStatusChangeInfo> and
+// tCallback<const tID&>. ~tCallback is expanded in them, so no source line leads to them.
+// FUNCTION: STARFLEETOP 0x0057ab52 ??_G?$tCallback@K@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0057ab6f ??_G?$tCallback@VtStatusChangeInfo@tAddress@nSwitch@@@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0057ab8c ??_G?$tCallback@ABVtID@nDatabase@@@@UAEPAXI@Z
+
+
+
+
+
+
 
 // MATCH-ONLY: serves 0x0057aba9, the tMemberCallback<tChooseMission,const tID&> scalar deleting
 // destructor. The template's destructor has no line of its own for this instance, so this
