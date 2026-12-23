@@ -18637,19 +18637,19 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a11a0	function	tGLPixFmt::operator!=	tGLPixFmt				sdk
 0x006a11f0	function	fn_006a11f0					none
 0x006a1230	function	tGLPixFmt::mDeterminePixFmtID	tGLPixFmt	?mDeterminePixFmtID@tGLPixFmt@@SA?AW4ePixFmtID@1@KKKKK@Z	callers		sdk
-0x006a12a0	function	tGLSurface::mRGBToNative	tGLSurface				sdk
-0x006a13c0	function	tGLSurface::mFillRect	tGLSurface				sdk
+0x006a12a0	function	tGLSurface::mRGBToNative	tGLSurface	?mRGBToNative@tGLSurface@@UAEKABUtGLRgbQuad@@@Z	add		sdk
+0x006a13c0	function	tGLSurface::mFillRect	tGLSurface	?mFillRect@tGLSurface@@UAEEIPBUtGLRectI@@@Z	add		sdk
 0x006a1770	function	tGLSurface::mCopyBits	tGLSurface				sdk
-0x006a1cd0	function	fn_006a1cd0					none
-0x006a1e40	function	fn_006a1e40					none
+0x006a1cd0	function	fn_006a1cd0		?PAL8_To_RGB565@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	add		none
+0x006a1e40	function	fn_006a1e40		?PAL8_To_ARGB1555@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	add		none
 0x006a1fc0	function	fn_006a1fc0					none
-0x006a20f0	function	fn_006a20f0					none
+0x006a20f0	function	fn_006a20f0		?RGB565_To_RGB888@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	add		none
 0x006a2220	function	tGLRectI::mWidth	tGLRectI	?mWidth@tGLRectI@@QBEHXZ	add		sdk
 0x006a2240	function	tGLRectI::mHeight	tGLRectI	?mHeight@tGLRectI@@QBEHXZ	add		sdk
-0x006a2260	function	fn_006a2260					none
-0x006a23a0	function	fn_006a23a0					none
-0x006a24e0	function	fn_006a24e0					none
-0x006a2620	function	tGLSurface::mBltTrans	tGLSurface				sdk
+0x006a2260	function	fn_006a2260		?RGB888_To_RGB555@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	add		none
+0x006a23a0	function	fn_006a23a0		?RGB888_To_RGB565@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	add		none
+0x006a24e0	function	fn_006a24e0		?RGB888_To_ARGB1555@@YAXABUtGLRectI@@AAVtGLSurface@@1HH@Z	add		none
+0x006a2620	function	tGLSurface::mBltTrans	tGLSurface	?mBltTrans@tGLSurface@@UAEEABUtGLRectI@@PAV1@HHI@Z	add		sdk
 0x006a29ce	function	fn_006a29ce					none
 0x006a2a00	function	tSysMemSurf::tSysMemSurf	tSysMemSurf	??0tSysMemSurf@@QAE@XZ	add		sdk
 0x006a2a70	function	tGLSurface::~tGLSurface	tGLSurface				sdk
