@@ -1,6 +1,30 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tgDir.cpp
-// Functions: 0x006211c0 to 0x00621210, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "Tiger/tgfsys.h"
+#include "Tiger/tstring.h"
+
+// HYPOTHESIS: the platform-independent directory the exe's symbols name; twDir's members at +0x04,
+// +0x14 and +0x24 sit where these accessors read, so they are taken to be tgDir's. Only the two
+// virtuals defined here are declared, so their slots are not those of the original.
+class tgDir
+{
+public:
+	virtual tString	&mGetName( void );
+	virtual tDir	mGetParentDir( void );
+
+	tVolume	f_04;
+	tDir	f_14;
+	tString	f_24;
+};
+
+// FUNCTION: STARFLEETOP 0x006211c0
+tString &tgDir::mGetName( void )
+{
+	return f_24;
+}
+
+// The original stores tCookie's vtable where this build stores fn_SessionCookie's, as in
+// tVolIterator::mFirst (Tiger/tgfsys.cpp). The instructions otherwise agree.
+// FUNCTION: STARFLEETOP 0x00621210
+tDir tgDir::mGetParentDir( void )
+{
+	return f_14;
+}

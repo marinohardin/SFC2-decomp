@@ -16154,9 +16154,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006210d0	function	tgVolume::operator<	tgVolume	??MtgVolume@@UBEEABV0@@Z	mangled		mangled
 0x006210f0	function	fn_006210f0					none
 0x00621100	function	twDir::twDir	twDir	??0twDir@@QAE@XZ	mangled		mangled
-0x006211c0	function	tgDir::mGetName	tgDir	?mGetName@tgDir@@UAEAAVtString@@XZ	mangled		mangled
+0x006211c0	function	tgDir::mGetName	tgDir	?mGetName@tgDir@@UAEAAVtString@@XZ	claim		mangled
 0x006211d0	function	tgDir::mGetParentVol	tgDir				sdk
-0x00621210	function	tgDir::mGetParentDir	tgDir	?mGetParentDir@tgDir@@UAE?AVtDir@@XZ	mangled		mangled
+0x00621210	function	tgDir::mGetParentDir	tgDir	?mGetParentDir@tgDir@@UAE?AVtDir@@XZ	claim		mangled
 0x00621250	function	tCookieManager<tSession,tFSSession>::mMake	tCookieManager<tSession,tFSSession>	?mMake@?$tCookieManager@VtSession@@VtFSSession@@@@QAE?AVtSession@@AAVtFSSession@@@Z	mangled		mangled
 0x00621470	function	tListMember::operator=	tListMember	??4tListMember@@QAEAAV0@AAV0@@Z	mangled		mangled
 0x00621490	function	tgDir::~tgDir	tgDir				sdk
