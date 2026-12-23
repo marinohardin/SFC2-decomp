@@ -10,6 +10,13 @@
 tGenericRect *fn_0048dee8( int index, tObjBase *parent );
 extern tObjBase *g_00916f78;
 extern tObjBase *g_00916f7c;
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tShuttleBaySystem.h"
+#include "unsorted/tShuttleConversionBase.h"
+#include "unsorted/tShuttleConversionEntry.h"
+extern tEntityMgr g_008e1060;
 
 
 
@@ -69,6 +76,102 @@ tShuttleConversionPanel::~tShuttleConversionPanel()
 		m_24->field_F8 = 0;
 		delete m_24;
 		m_24 = 0;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0048e05c
+void tShuttleConversionPanel::vfunction3(int *param_1)
+{
+	switch (*param_1)
+	{
+	case 0x10089:
+		fn_0048edb8();
+		m_60 = true;
+		vfunction2();
+		fn_0048e20c();
+		break;
+	case 0x1008a:
+		fn_0048edb8();
+		m_60 = false;
+		vfunction2();
+		fn_0048e20c();
+		break;
+	case 0x1008e:
+		if (!m_24 && !m_28)
+		{
+			tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
+			tShuttleConversionBase *conversion = fn_004aa2ac((tEntity *)ship, 0, 4);
+			if (conversion)
+			{
+				if (conversion->vfunction3() && conversion->vfunction4())
+					((tShuttleBaySystem *)((tShipSystems *)ship->field_0xad4)->vfunction89())->vfunction137((int)conversion);
+				else
+					delete conversion;
+			}
+			m_28 = true;
+		}
+		break;
+	case 0x1008c:
+		if (!m_20 && !m_28)
+		{
+			tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
+			tShuttleConversionBase *conversion = fn_004aa2ac((tEntity *)ship, 0, 3);
+			if (conversion)
+			{
+				if (conversion->vfunction3() && conversion->vfunction4())
+					((tShuttleBaySystem *)((tShipSystems *)ship->field_0xad4)->vfunction89())->vfunction137((int)conversion);
+				else
+					delete conversion;
+			}
+			m_28 = true;
+		}
+		break;
+	case 0x1008d:
+		if (!m_1c && !m_28)
+		{
+			tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
+			tShuttleConversionBase *conversion = fn_004aa2ac((tEntity *)ship, 0, 2);
+			if (conversion)
+			{
+				if (conversion->vfunction3() && conversion->vfunction4())
+					((tShuttleBaySystem *)((tShipSystems *)ship->field_0xad4)->vfunction89())->vfunction137((int)conversion);
+				else
+					delete conversion;
+			}
+			m_28 = true;
+		}
+		break;
+	case 0x1008b:
+		if (!m_18 && !m_28)
+		{
+			tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
+			tShuttleConversionBase *conversion = fn_004aa2ac((tEntity *)ship, 0, 1);
+			if (conversion)
+			{
+				if (conversion->vfunction3() && conversion->vfunction4())
+					((tShuttleBaySystem *)((tShipSystems *)ship->field_0xad4)->vfunction89())->vfunction137((int)conversion);
+				else
+					delete conversion;
+			}
+			m_28 = true;
+		}
+		break;
+	case 0x1008f:
+		if (m_18)
+			fn_0048e1fa((tShuttleConversionEntry *)m_18);
+		break;
+	case 0x10090:
+		if (m_20)
+			fn_0048e1fa((tShuttleConversionEntry *)m_20);
+		break;
+	case 0x10091:
+		if (m_1c)
+			fn_0048e1fa((tShuttleConversionEntry *)m_1c);
+		break;
+	case 0x10092:
+		if (m_24)
+			fn_0048e1fa((tShuttleConversionEntry *)m_24);
+		break;
 	}
 }
 

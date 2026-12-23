@@ -15,6 +15,7 @@ public:
 	tShuttleConversionPanel();
 	virtual ~tShuttleConversionPanel();
 	virtual void vfunction2();
+	virtual void vfunction3(int *param_1);
 	virtual void vfunction4();
 	void fn_0048e20c();
 	void fn_0048edb8();
@@ -24,6 +25,8 @@ public:
 	int m_08;
 	double m_10;
 	// HYPOTHESIS: tSeqScene: the destructor zeroes +0xf8 and deletes each through slot 3.
+	// They are more likely tShuttleConversionEntry (0x0048e05c calls 0x0048e1fa on them), whose
+	// declaration is still inside its own unit.
 	tSeqScene *m_18;
 	tSeqScene *m_1c;
 	tSeqScene *m_20;
