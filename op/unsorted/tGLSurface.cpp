@@ -446,6 +446,8 @@ static inline int InlineHeight(const tGLRectI& rect)
 // FUNCTION: STARFLEETOP 0x006a2620
 unsigned char tGLSurface::mBltTrans(const tGLRectI& rect, tGLSurface* source, int x, int y, unsigned int transparent)
 {
+    // HYPOTHESIS: set to 0 here and assigned after the locks, as the pitch in mFillRect. With a
+    // single definition the compiler keeps the clipped top edge in memory, not in a register.
     int destPitch = 0;
     if (!source)
         return 0;
@@ -494,10 +496,8 @@ unsigned char tGLSurface::mBltTrans(const tGLRectI& rect, tGLSurface* source, in
 
     if (srcBits != destBits)
     {
-        srcBits += y * srcPitch;
-        srcBits += x * (depth >> 3);
-        destBits += r.top * destPitch;
-        destBits += r.left * (depth >> 3);
+        srcBits += y * srcPitch + x * (depth >> 3);
+        destBits += r.top * destPitch + r.left * (depth >> 3);
 
         switch (depth)
         {
@@ -522,10 +522,14 @@ unsigned char tGLSurface::mBltTrans(const tGLRectI& rect, tGLSurface* source, in
             {
                 while (height-- > 0)
                 {
+                    const unsigned short* src = (const unsigned short*) srcBits;
+                    unsigned short* dst = (unsigned short*) destBits;
                     for (int i = 0; i < width; i++)
                     {
-                        if (((const unsigned short*) srcBits)[i] != transparent)
-                            ((unsigned short*) destBits)[i] = ((const unsigned short*) srcBits)[i];
+                        if (*src != transparent)
+                            *dst = *src;
+                        src++;
+                        dst++;
                     }
                     srcBits += srcPitch;
                     destBits += destPitch;
@@ -564,10 +568,14 @@ unsigned char tGLSurface::mBltTrans(const tGLRectI& rect, tGLSurface* source, in
             {
                 while (height-- > 0)
                 {
+                    const unsigned int* src = (const unsigned int*) srcBits;
+                    unsigned int* dst = (unsigned int*) destBits;
                     for (int i = 0; i < width; i++)
                     {
-                        if (((const unsigned int*) srcBits)[i] != transparent)
-                            ((unsigned int*) destBits)[i] = ((const unsigned int*) srcBits)[i];
+                        if (*src != transparent)
+                            *dst = *src;
+                        src++;
+                        dst++;
                     }
                     srcBits += srcPitch;
                     destBits += destPitch;
