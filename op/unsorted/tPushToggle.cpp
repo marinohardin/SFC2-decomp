@@ -28,6 +28,35 @@ tPushToggle::~tPushToggle()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x004c9015
+void tPushToggle::vfunction42()
+{
+	// MATCH-ONLY: the casts, as above.
+	tControl *control = (tControl *)(tVisObject *)this;
+	control->tControl::vfunction42();
+	void *image = 0;
+	if ( control->field_68 & 0x14 )
+	{
+		// HYPOTHESIS: the sprite control's vectors of images, read as in tSFCFireButton.
+		int count = (*(std::vector<void*> *)&field_144.field_28).size();
+		if ( count && control->field_70 < count && control->field_70 >= 0 )
+			image = (*(std::vector<void*> *)&field_144.field_28)[ control->field_70 ];
+	}
+	if ( !image )
+	{
+		int count = (*(std::vector<void*> *)&field_144.field_08).size();
+		if ( !count )
+			return;
+		if ( control->field_70 < count && control->field_70 >= 0 )
+			image = (*(std::vector<void*> *)&field_144.field_08)[ control->field_70 ];
+		else
+			image = (*(std::vector<void*> *)&field_144.field_08)[ 0 ];
+		if ( !image )
+			return;
+	}
+	fn_006849d0( (int)image );
+}
+
 // FUNCTION: STARFLEETOP 0x004c91b0
 void tPushToggle::vfunction8( const tRect *area )
 {

@@ -5751,7 +5751,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c8f9e	function	fn_004c8f9e	tPushToggle	?fn_004c8f9e@tPushToggle@@QAEXXZ	claim		none
 0x004c8fb1	function	tPushToggle::scalar_deleting_destructor	tPushToggle	??_GtPushToggle@@UAEPAXI@Z	claim		rtti
 0x004c8fcd	function	tPushToggle::~tPushToggle	tPushToggle	??1tPushToggle@@UAE@XZ	claim		claim
-0x004c9015	function	fn_004c9015	tPushToggle				vtable
+0x004c9015	function	fn_004c9015	tPushToggle	?vfunction42@tPushToggle@@UAEXXZ	claim		vtable
 0x004c9095	function	fn_004c9095	tPushToggle				vtable
 0x004c90c9	function	fn_004c90c9	tPushToggle				vtable
 0x004c91b0	function	fn_004c91b0	tPushToggle	?vfunction8@tPushToggle@@UAEXPBUtRect@@@Z	claim		none
