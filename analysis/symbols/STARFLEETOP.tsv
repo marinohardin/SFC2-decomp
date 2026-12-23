@@ -16105,7 +16105,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0061fef0	function	fn_0061fef0		?push@?$tQueue@VtPath@@@@QAEXAAVtPath@@@Z	claim		none
 0x0061ffc0	function	tQueue<tVolIterator>::tQueue<tVolIterator>_Constructor_or_Destructor	tQueue<tVolIterator>	??1?$tQueue@VtVolIterator@@@@UAE@XZ	claim		sdk
 0x0061fff0	function	fn_0061fff0		?push@?$tQueue@VtVolIterator@@@@QAEXAAVtVolIterator@@@Z	claim		none
-0x006200c0	function	tQueue<tDirIterator>::tQueue<tDirIterator>_Constructor_or_Destructor	tQueue<tDirIterator>	??1?$tQueue@VtDirIterator@@@@UAE@XZ	callers		sdk
+0x006200c0	function	tQueue<tDirIterator>::tQueue<tDirIterator>_Constructor_or_Destructor	tQueue<tDirIterator>	??1?$tQueue@VtDirIterator@@@@UAE@XZ	claim		sdk
 0x006200f0	function	fn_006200f0		?push@?$tQueue@VtDirIterator@@@@QAEXAAVtDirIterator@@@Z	callers		none
 0x006201c0	function	tQueue<tPathIterator>::tQueue<tPathIterator>_Constructor_or_Destructor	tQueue<tPathIterator>	??1?$tQueue@VtPathIterator@@@@UAE@XZ	callers		sdk
 0x006201f0	function	fn_006201f0		?push@?$tQueue@VtPathIterator@@@@QAEXAAVtPathIterator@@@Z	callers		none
@@ -16125,7 +16125,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006205a0	function	tVolIterParent::mAdd	tVolIterParent	?mAdd@tVolIterParent@@QAEKVtVolume@@@Z	claim		claim
 0x006205e0	function	fn_006205e0		?add@?$tQueueList@VtVolume@@@@QAEXVtVolume@@@Z	add		none
 0x006206a0	function	tQueue<tVolIterator>::tQueueObj::scalar_deleting_destructor	tQueue<tVolIterator>::tQueueObj				sdk
-0x006206d0	function	tQueue<tDirIterator>::scalar_deleting_destructor	tQueue<tDirIterator>				sdk
+0x006206d0	function	tQueue<tDirIterator>::scalar_deleting_destructor	tQueue<tDirIterator>	??_G?$tQueue@VtDirIterator@@@@UAEPAXI@Z	claim		sdk
 0x00620720	function	tVolIterParent::mNext	tVolIterParent	?mNext@tVolIterParent@@QAE?AVtVolume@@V2@@Z	callers		sdk
 0x006207e0	function	tQueue<tDirIterator>::tQueueObj::scalar_deleting_destructor	tQueue<tDirIterator>::tQueueObj				sdk
 0x00620810	function	tQueue<tPathIterator>::scalar_deleting_destructor	tQueue<tPathIterator>				sdk
