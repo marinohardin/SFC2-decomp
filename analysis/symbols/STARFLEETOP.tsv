@@ -8232,7 +8232,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0051d6c5	function	fn_0051d6c5		?fn_0051d6c5@fn_0051d6c5_Object@@QAEDXZ	claim		none
 0x0051d6de	function	fn_0051d6de					none
 0x0051d75c	function	fn_0051d75c					none
-0x0051d7cf	function	tNetMsg_kAICalculation::~tNetMsg_kAICalculation	tNetMsg_kAICalculation				rtti
+0x0051d7cf	function	tNetMsg_kAICalculation::~tNetMsg_kAICalculation	tNetMsg_kAICalculation	?fn_0051d7cf@fn_0051d5d9_Holder@@QAEXXZ	claim		rtti
 0x0051d87e	function	tNetMsg_kAICalculation::mGetMap	tNetMsg_kAICalculation	?mGetMap@tNetMsg_kAICalculation@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
 0x0051d8a5	function	tCalculationData::tCalculationData	tCalculationData	??0tCalculationData@@QAE@J@Z	claim		claim
 0x0051d8b7	function	tCalculationData::scalar_deleting_destructor	tCalculationData	??_GtCalculationData@@UAEPAXI@Z	claim		rtti

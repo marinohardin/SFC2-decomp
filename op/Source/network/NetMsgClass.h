@@ -17,6 +17,7 @@ struct tNetMsg
 		kAdjustSpeedAbs = 1,
 		kDamage = 15,
 		kKillEntity = 21,
+		kAICalculation = 42,
 		kAIChangeTeamRelationshipToWar = 51,
 		kTeamScriptDescription = 65,
 		kShipScriptDescription = 66,
