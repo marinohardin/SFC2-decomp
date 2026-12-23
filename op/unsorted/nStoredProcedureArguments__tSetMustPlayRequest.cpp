@@ -22,3 +22,6 @@ namespace nStoredProcedureArguments { class tSetMustPlayRequest : public nDataSt
 nStoredProcedureArguments::tSetMustPlayRequest::tSetMustPlayRequest()
 {
 }
+
+// The implicit destructor: the class declares none.
+// FUNCTION: STARFLEETOP 0x00555c75 ??1tSetMustPlayRequest@nStoredProcedureArguments@@UAE@XZ

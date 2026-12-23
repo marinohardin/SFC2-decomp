@@ -123,6 +123,37 @@ fn_005727a2_iterator fn_005727a2_map::fn_005727a2(fn_005727a2_node* x, fn_005727
 	return fn_005727a2_iterator(z);
 }
 
+#include <new>
+
+#include "unsorted/tPreparedMissions.h"
+#include "unsorted/tMetaMapDesc.h"
+#include "unsorted/tPoliticalTensionMatrix.h"
+
+// HYPOTHESIS: the element of the vector at 0x00571e33 (unsorted/fn_00571000.cpp).
+class fn_00571e33_elem;
+
+// HYPOTHESIS: the library allocator's construct() instantiation for the 0x98-byte element.
+// MATCH-ONLY: the callers name the element fn_00571e33_elem; the constructor called is tPreparedMissions'.
+// FUNCTION: STARFLEETOP 0x00572965
+void fn_00572965(fn_00571e33_elem* _P, const fn_00571e33_elem& _V)
+{
+	new ((void*)_P) tPreparedMissions((const tPreparedMissions&)_V);
+}
+
+// HYPOTHESIS: the library allocator's construct() instantiation for tMetaMapDesc.
+// FUNCTION: STARFLEETOP 0x00572992
+void fn_00572992(tMetaMapDesc* _P, const tMetaMapDesc& _V)
+{
+	new ((void*)_P) tMetaMapDesc(_V);
+}
+
+// HYPOTHESIS: the library allocator's construct() instantiation for tPoliticalTensionMatrix.
+// FUNCTION: STARFLEETOP 0x005729bf
+void fn_005729bf(tPoliticalTensionMatrix* _P, const tPoliticalTensionMatrix& _V)
+{
+	new ((void*)_P) tPoliticalTensionMatrix(_V);
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 

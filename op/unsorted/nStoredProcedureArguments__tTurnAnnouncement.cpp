@@ -9,3 +9,6 @@
 nStoredProcedureArguments::tTurnAnnouncement::tTurnAnnouncement()
 {
 }
+
+// The implicit destructor: the class declares none.
+// FUNCTION: STARFLEETOP 0x0054f460 ??1tTurnAnnouncement@nStoredProcedureArguments@@UAE@XZ

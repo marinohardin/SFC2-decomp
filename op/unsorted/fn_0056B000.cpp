@@ -19,3 +19,14 @@ int fn_0056babd_owner::fn_0056babd(int a1)
 {
 	return fn_0056bb31(m_8, 1, a1);
 }
+
+#include <new>
+
+#include "unsorted/tAuctionItem.h"
+
+// HYPOTHESIS: the library allocator's construct() instantiation for tAuctionItem.
+// FUNCTION: STARFLEETOP 0x0056bda8
+void fn_0056bda8(tAuctionItem* _P, const tAuctionItem& _V)
+{
+	new ((void*)_P) tAuctionItem(_V);
+}
