@@ -44,6 +44,47 @@ void tFusionCannon::vfunction124(int param_1)
 	field_34 = rest;
 }
 
+// Byte tables for the three modes, one row of six per range step.
+extern unsigned char g_008564a4[][6];
+extern unsigned char g_008564c8[][6];
+extern unsigned char g_008564ec[][6];
+
+// 1/6, as the other weapons' units declare it.
+extern float g_0079bc20;
+
+// FUNCTION: STARFLEETOP 0x004de467
+float tFusionCannon::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+	// HYPOTHESIS: param_2 is unused, as in tPhaserBank's override.
+	if (param_1 >= 6)
+		return 0.0f;
+
+	float sum = 0.0f;
+	for (int i = 1; i <= 6; i++)
+	{
+		unsigned char row = (unsigned char)(i + param_3 - 1);
+		unsigned char col = param_1;
+		if (row >= 6)
+		{
+			col = (unsigned char)(row + param_1 - 5);
+			row = 5;
+		}
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			sum += g_008564a4[row][col];
+			break;
+		case 1:
+			sum += g_008564c8[row][col];
+			break;
+		case 7:
+			sum += g_008564ec[row][col];
+			break;
+		}
+	}
+	return sum * g_0079bc20;
+}
+
 // FUNCTION: STARFLEETOP 0x004de8ed
 float tFusionCannon::vfunction142(char param_1, unsigned char param_2)
 {
