@@ -4,6 +4,7 @@
 // Functions: 0x00414b8f to 0x00416e4f, 62 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+#define tvectormath_all_members
 struct tNetMsg;
 #include <string.h>
 #include "unsorted/tEntityShip.h"
@@ -427,6 +428,21 @@ bool tEntityShip::vfunction68()
 	if (object->vfunction25() - object->vfunction26() > g_00796ebc && field_870 != 4 && field_870 != 5)
 		return false;
 	return true;
+}
+
+// HYPOTHESIS: the view's matrix (slot 55) gives the viewer's position; a point more than 250
+// away from it is brought back to that distance.
+// FUNCTION: STARFLEETOP 0x0041613e
+tPoint3 fn_0041613e(tObject_00413ac3_arg *aView, const tPoint3 &aPoint)
+{
+	tPoint3 origin(0.0f, 0.0f, 0.0f);
+	aView->vfunction55()->mInverseTransform(origin);
+	tPoint3 delta = aPoint - origin;
+	float length = delta.mLength();
+	if (length < 250.0f)
+		return aPoint;
+	delta /= length;
+	return origin + delta * 250.0f;
 }
 
 // FUNCTION: STARFLEETOP 0x004162b9
