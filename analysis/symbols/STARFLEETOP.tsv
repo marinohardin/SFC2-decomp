@@ -1040,7 +1040,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004205a8	thunk	fn_004205a8					none
 0x004205ad	function	fn_004205ad	tEntity_DriftingSeeker	?vfunction72@tEntity_DriftingSeeker@@UAEXXZ	claim		none
 0x0042064d	function	fn_0042064d	tEntity_DriftingSeeker				vtable
-0x00420714	function	fn_00420714	tEntity_DriftingSeeker				vtable
+0x00420714	function	fn_00420714	tEntity_DriftingSeeker	?vfunction6@tEntity_DriftingSeeker@@UAEXM@Z	claim		vtable
 0x0042093c	function	fn_0042093c	tEntity_DriftingSeeker	?vfunction11@tEntity_DriftingSeeker@@UAEXAAVtSFCStream@@K@Z	claim		none
 0x004209da	function	fn_004209da	tEntity_DriftingSeeker	?vfunction22@tEntity_DriftingSeeker@@UAEXIPAX@Z	claim		none
 0x00420a26	function	tEntity_Shockwave::tEntity_Shockwave	tEntity_Shockwave	??0tEntity_Shockwave@@QAE@XZ	claim		rtti

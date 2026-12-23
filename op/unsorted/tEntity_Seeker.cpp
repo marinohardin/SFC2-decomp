@@ -121,8 +121,8 @@ void tEntity_Seeker::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040ed22(s, mode);
 	fn_0040ecfd("Entity seeker:", s, mode);
 	fn_0040e689(s);
-	fn_0040eb6e((tPoint3 *)&field_0x248[0], s, mode, "fDirection");
-	fn_0040eb6e((tPoint3 *)&field_0x248[0xc], s, mode, "fVelocity");
+	fn_0040eb6e(&fDirection, s, mode, "fDirection");
+	fn_0040eb6e(&fVelocity, s, mode, "fVelocity");
 	fn_0040eb35(&field_0x260, s, mode, "fSpeed");
 	fn_0040eb35(&field_0x264, s, mode, "fScale");
 	fn_0040e9df((long *)&field_0x268, s, mode, "fHealth");

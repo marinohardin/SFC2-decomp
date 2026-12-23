@@ -39,8 +39,79 @@ void tEntity_DriftingSeeker::vfunction72()
 		m.mRotZ(z);
 		m.mRotY(y);
 		// The direction, archived as "fDirection" by tEntity_Seeker's slot 10.
-		m.mTransform(*(tPoint3 *)&field_0x248[0]);
+		m.mTransform(fDirection);
 	}
+}
+
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/fn_004255b5_class.h"
+
+extern tEntityMgr g_008e1060;
+extern fn_004255b5_class gObject_008f5170;
+
+// HYPOTHESIS: 0x0041ea2c is a member of tEntity_Seeker whose third parameter is a float: the
+// calls below load ecx with this and push aValue through the FPU. It is declared here as its
+// definition in tEntity_Seeker.cpp has it, and those loads are what differs.
+// MATCH-ONLY: the casts of aValue pass the float's bits through the int parameter.
+void __stdcall fn_0041ea2c(tPoint3 *aPoint, tEntity *aEntity, int aUnused, int aFlag);
+
+// HYPOTHESIS: slot 58 of the target gives the ID of a decoy to steer at instead of it; the
+// seeker keeps the ID in the member tEntity_Seeker archives as "fLastWeasel" (+0x278).
+// FUNCTION: STARFLEETOP 0x00420714
+void tEntity_DriftingSeeker::vfunction6(float aValue)
+{
+	if (field_0x194 == -1)
+	{
+		tPhysicalEntity *target = (tPhysicalEntity *)g_008e1060.fn_004249d3(fTargetID);
+		tPhysicalEntity *ship = (tPhysicalEntity *)g_008e1060.fn_0042496f(fTargetID);
+		if (target != 0)
+		{
+			int weaselID = target->vfunction59();
+			if (weaselID <= 0)
+			{
+				field_0x278 = -1;
+				if (ship != 0)
+				{
+					fn_0041ea2c(&fDirection, target, *(int *)&aValue, (int)*(float *)&field_0x1c8[0]);
+					fDirection = fDirection + ship->fn_004130d0();
+					fDirection = fDirection - fCurrPos;
+				}
+				else
+					fDirection = target->fCurrPos - fCurrPos;
+			}
+			else
+			{
+				tPhysicalEntity *last = (tPhysicalEntity *)g_008e1060.fn_004249d3(field_0x278);
+				if (last != 0)
+					fDirection = last->fCurrPos - fCurrPos;
+				else
+				{
+					tEntity_Seeker *weasel = (tEntity_Seeker *)g_008e1060.fn_004249d3(weaselID);
+					if (weasel != 0 && weasel->vfunction70())
+					{
+						field_0x278 = weaselID;
+						fDirection = weasel->fCurrPos - fCurrPos;
+					}
+					else if (ship != 0)
+					{
+						fn_0041ea2c(&fDirection, target, *(int *)&aValue, (int)*(float *)&field_0x1c8[0]);
+						fDirection = fDirection + ship->fn_004130d0();
+						fDirection = fDirection - fCurrPos;
+					}
+					else
+						fDirection = target->fCurrPos - fCurrPos;
+				}
+			}
+			fDirection.mNormalize();
+			vfunction72();
+		}
+		fVelocity = fDirection * field_0x260;
+		fLastPos = fCurrPos;
+		fCurrPos += fVelocity * aValue;
+		gObject_008f5170.fn_004257b4(this);
+	}
+	else
+		tEntity_Seeker::vfunction6(aValue);
 }
 
 #include "unsorted/sfcstreams.h"
@@ -62,8 +133,8 @@ void tEntity_DriftingSeeker::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040ed22(s, mode);
 	fn_0040ecfd("Entity Drifting seeker:", s, mode);
 	fn_0040e689(s);
-	fn_0040eb6e((tPoint3 *)&field_0x248[0], s, mode, "fDirection");
-	fn_0040eb6e((tPoint3 *)&field_0x248[0xc], s, mode, "fVelocity");
+	fn_0040eb6e(&fDirection, s, mode, "fDirection");
+	fn_0040eb6e(&fVelocity, s, mode, "fVelocity");
 	fn_0040eb35(&field_0x260, s, mode, "fSpeed");
 	fn_0040eb35(&field_0x264, s, mode, "fScale");
 	fn_0040ec13((tPoint2 *)&field_0x288, s, mode, "fDriftVector");
