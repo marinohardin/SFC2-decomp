@@ -99,3 +99,47 @@ bool tShuttleBaySystem::fn_0045052a()
     }
     return false;
 }
+
+// HYPOTHESIS: fn_004503ae for the shuttles field_e8 counts: a seeker of kind 0x31 with a zero
+// field_10.
+// MATCH-ONLY: the casts to tObject_00525081; tEntityMgr has no declaration of 0x00525081.
+// FUNCTION: STARFLEETOP 0x0045063f
+bool tShuttleBaySystem::fn_0045063f()
+{
+    tEntityShip* ship = (tEntityShip*)field_2c->vfunction108();
+    if (ship && field_e8 && fn_0045022a() && fn_00450346() && ship->vfunction32() != true)
+    {
+        tSensorGroupSystem* sensors = (tSensorGroupSystem*)((tShipSystems*)field_2c)->vfunction85();
+        if (sensors && !sensors->field_18c)
+        {
+            tID id = ship->fID;
+            if (((tObject_00525081*)&g_008e1060)->fn_00525081() == id)
+                g_0096908c->vfunction5("NoLockOn", 0, (long)g_0079de88, 0.25f);
+            return false;
+        }
+
+        tNetMsg_kCreateSeeker msg;
+        msg.field_04 = vfunction38();
+        msg.field_0d = 0xff;
+        msg.field_0e = 0;
+        msg.field_10 = 0;
+        msg.field_12 = 0;
+        msg.field_0c = 0x31;
+        msg.field_08 = g_008e1060.mGetNextPlayerID();
+        gNetControl.mQueueMsg(&msg, 0xb, vfunction37(), 0.0);
+        field_e8--;
+        tMinMaxFloat* value = &field_3b8;
+        value->vfunction3(0.0f);
+        if (ship->vfunction59() >= 0)
+        {
+            ship->vfunction61();
+            tID id = ship->fID;
+            if (((tObject_00525081*)&g_008e1060)->fn_00525081() == id)
+                g_0096908c->vfunction5("WeaselWarning", 4, (long)g_0079de88, 0.25f);
+        }
+        if (vfunction35())
+            g_0084b47c->vfunction7(0x3e, -1);
+        return true;
+    }
+    return false;
+}

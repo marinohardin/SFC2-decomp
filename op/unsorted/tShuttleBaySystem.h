@@ -156,6 +156,8 @@ public:
     bool fn_004503ae();
     // HYPOTHESIS: as fn_004503ae, with other message fields; takes one off field_104.
     bool fn_0045052a();
+    // HYPOTHESIS: as fn_004503ae, for a seeker of kind 0x31; takes one off field_e8.
+    bool fn_0045063f();
     // HYPOTHESIS: takes an index into field_3a8 and a state; 0x0044ea7e passes 4.
     void fn_0044fb1f(int param_1, int param_2);
     // HYPOTHESIS: advances two timers of each entry of field_8c by param_1; once both are full,
