@@ -1,4 +1,7 @@
 #include "unsorted/tDroneRack.h"
+#include "unsorted/tObject_0090b730.h"
+
+long __fastcall fn_005c7fb3(char* param_1);
 
 // The constructor initializes this shared reload offset at 0x004dacd5.
 extern long g_0083bb28;
@@ -38,6 +41,47 @@ void tDroneRack::fn_004db077(int param_1)
 	vfunction57(param_1 << 7);
 	vfunction55(field_474 << 7);
 	fn_004db152();
+}
+
+// FUNCTION: STARFLEETOP 0x004db0af
+void tDroneRack::fn_004db0af()
+{
+	tObject_0090b730* settings = &gObject_0090b730;
+	field_470 = 0;
+
+	int state = settings->fn_0060ca4f();
+	if (state == 5 || state == 4)
+	{
+		long level = fn_005c7fb3((char*) settings);
+		if (level < 4)
+			field_471 = 0;
+		else if (level < 17)
+			field_471 = 1;
+		else
+			field_471 = 2;
+	}
+	else
+	{
+		if (settings->fn_0060ca9e() == 0)
+			field_471 = 0;
+		else if (settings->fn_0060ca9e() == 1)
+			field_471 = 1;
+		else
+			field_471 = 2;
+	}
+
+	if (fWeaponType == 45)
+	{
+		field_470 = 3;
+		field_471 = 2;
+	}
+	else if (fWeaponType == 46)
+	{
+		field_470 = 4;
+		field_471 = 1;
+	}
+	else if (fWeaponType == 47)
+		field_470 = 2;
 }
 
 // FUNCTION: STARFLEETOP 0x004db152

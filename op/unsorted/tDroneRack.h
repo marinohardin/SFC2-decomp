@@ -20,6 +20,9 @@ public:
 	// HYPOTHESIS: sets the number held in field_474; the name is not known.
 	void fn_004db077(int param_1);
 
+	// HYPOTHESIS: picks the values of field_470 and field_471; the name is not known.
+	void fn_004db0af();
+
 	// 0x004db152: called by every creator after it has set field_4b4 and field_4b8.
 	void fn_004db152();
 
@@ -43,7 +46,9 @@ public:
 	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
 	char pad14c[0x470 - 0x14c];
 	unsigned char field_470;
-	char pad471[0x474 - 0x471];
+	// HYPOTHESIS: set with field_470 by 0x004db0af.
+	unsigned char field_471;
+	char pad472[0x474 - 0x472];
 	long field_474;
 	// HYPOTHESIS: a flag, tested against 1 by 0x004db1d8.
 	char field_478;
