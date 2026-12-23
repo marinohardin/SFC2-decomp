@@ -103,3 +103,27 @@ void tEngineGroupSystem::fn_004397ec()
         g_0084b47c->vfunction7(0x4d, owner->field_1c);
     }
 }
+
+// FUNCTION: STARFLEETOP 0x004398d1
+float tEngineGroupSystem::vfunction85()
+{
+    float total = 0.0f;
+    float scale = 1.0f;
+    if (field_78)
+        scale = 2.0f;
+
+    if (field_58)
+        total = field_58->vfunction10() * scale;
+    if (field_5c)
+        total += field_5c->vfunction10() * scale;
+    if (field_60)
+        total += field_60->vfunction10() * scale;
+    if (field_64)
+        total += field_64->vfunction10();
+    if (field_68)
+        total += field_68->vfunction10();
+
+    if (total < 0.0f)
+        total = 0.0f;
+    return total;
+}
