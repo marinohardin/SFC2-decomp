@@ -894,13 +894,13 @@ void tSession::mAddCookie( tPathIterator &pathIterator )
 // FUNCTION: STARFLEETOP 0x0061d200
 iTruth tVolume::mValid( void )
 {
-	return tCookie::mValid() && BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies.fn_0061d200_mValid( *this );
+	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies.fn_0061d200_mValid( *this );
 }
 
 // FUNCTION: STARFLEETOP 0x0061d2f0
 iTruth tDir::mValid( void )
 {
-	return tCookie::mValid() && BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061d200_mValid( *this );
+	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061d200_mValid( *this );
 }
 
 // FUNCTION: STARFLEETOP 0x0061d3e0
@@ -912,19 +912,19 @@ iTruth tPath::mValid( void )
 // FUNCTION: STARFLEETOP 0x0061d4d0
 iTruth tVolIterator::mValid( void )
 {
-	return tCookie::mValid() && BindPart( tFSCookiePart )->fFSCookies.fVolIterCookies.fn_0061d200_mValid( *this );
+	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fVolIterCookies.fn_0061d200_mValid( *this );
 }
 
 // FUNCTION: STARFLEETOP 0x0061d5c0
 iTruth tDirIterator::mValid( void )
 {
-	return tCookie::mValid() && BindPart( tFSCookiePart )->fFSCookies.fDirIterCookies.fn_0061d200_mValid( *this );
+	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fDirIterCookies.fn_0061d200_mValid( *this );
 }
 
 // FUNCTION: STARFLEETOP 0x0061d6b0
 iTruth tPathIterator::mValid( void )
 {
-	return tCookie::mValid() && BindPart( tFSCookiePart )->fFSCookies.fPathIterCookies.fn_0061d200_mValid( *this );
+	return fn_CookieBase::mValid() && BindPart( tFSCookiePart )->fFSCookies.fPathIterCookies.fn_0061d200_mValid( *this );
 }
 
 // The original frame is 4 bytes larger than this build's, as in tVolume::mValid: an unused slot

@@ -24,3 +24,19 @@ tQueue<tPathIterator>::~tQueue()
 	while ( f_04 )
 		pop();
 }
+
+// MATCH-ONLY: instantiated by name, as the call that made the original's copy (0x006202c0, claimed
+// on the template's definition in unsorted/tQueue.h) is not recovered.
+template class tQueue<tDirIterator>;
+
+// FUNCTION: STARFLEETOP 0x00620300
+iTruth tCookie::mValid( void )
+{
+	return fCookie != kInvalidCookie;
+}
+
+// FUNCTION: STARFLEETOP 0x00620310
+void tCookie::mInvalidate( void )
+{
+	fCookie = kInvalidCookie;
+}

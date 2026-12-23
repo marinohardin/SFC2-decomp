@@ -81,6 +81,9 @@ public:
 	// session cookie both before and after the tVolume vtable pointer. Argument copies elsewhere
 	// show the second store only.
 
+	// HYPOTHESIS: out of line here, as tSession's are; the original's may be inline.
+	virtual iTruth	mValid( void );
+	virtual void	mInvalidate( void );
 	// HYPOTHESIS: the third virtual (vtable +0x08), as tVolume::mGetSortName (STARFLEETOP
 	// 0x0061d8b0) calls it on a map pair's key with the cookie searched for, and takes a true
 	// result as a match.
@@ -95,8 +98,9 @@ public:
 };
 
 // The original also holds an instance of this constructor; unsorted/twPath.cpp emits it.
+// MATCH-ONLY: qualified so the store stays inline, as in tSession's constructor.
 // FUNCTION: STARFLEETOP 0x00621e50
-inline tCookie::tCookie() { mInvalidate(); }
+inline tCookie::tCookie() { fn_CookieBase::mInvalidate(); }
 
 // The original also holds an instance of the copy (0x00407c5b), claimed on this definition; the
 // unit that emits it is the one UNITS.tsv gives the address (unsorted/tPath.cpp).

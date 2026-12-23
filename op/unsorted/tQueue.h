@@ -33,19 +33,24 @@ public:
 	// HYPOTHESIS: out of line in the exe, as tSession::mAddCookie calls it.
 	void push( tType &item );
 
-	void pop()
-	{
-		fn_QueueNode	*node = f_04;
-
-		f_04 = node->fNext;
-		if ( f_04 == 0 )
-			f_08 = 0;
-		delete node;
-	}
+	void pop();
 
 	fn_QueueNode	*f_04;	// head
 	fn_QueueNode	*f_08;	// tail
 };
+
+// The original's out-of-line copy is tQueue<tDirIterator>'s; unsorted/fn_00620000.cpp emits it.
+// FUNCTION: STARFLEETOP 0x006202c0
+template <class tType>
+inline void tQueue<tType>::pop()
+{
+	fn_QueueNode	*node = f_04;
+
+	f_04 = node->fNext;
+	if ( f_04 == 0 )
+		f_08 = 0;
+	delete node;
+}
 
 // The list an iterator parent holds, named by the exe's vtables (tQueueList<tDir> and others) and
 // its node tQueueListObj: 16 bytes, as the next member of tDirIterParent is at +0x10.
