@@ -56,6 +56,37 @@ int *fn_005bbcab_owner::fn_005bbcab()
 	return &m_7e0;
 }
 
+// HYPOTHESIS: this and the four like it below are the library tree's destructor.
+// FUNCTION: STARFLEETOP 0x005bbccb
+void fn_005bc161_tree::FUN_005bbccb()
+{
+	FUN_005bc161(begin(), end());
+	::operator delete(_Head);
+	_Head = 0, _Size = 0;
+	::operator delete(_Nil);
+	_Nil = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x005bbe0a
+void fn_005bc1d5_tree::FUN_005bbe0a()
+{
+	FUN_005bc1d5(begin(), end());
+	::operator delete(_Head);
+	_Head = 0, _Size = 0;
+	::operator delete(_Nil);
+	_Nil = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x005bbf18
+void fn_005bc161_tree::FUN_005bbf18()
+{
+	FUN_005bc347(begin(), end());
+	::operator delete(_Head);
+	_Head = 0, _Size = 0;
+	::operator delete(_Nil);
+	_Nil = 0;
+}
+
 // The game's out-of-line copy of the library's std::map operator[], for a map of two 4-byte types,
 // with the map's insert inlined into it.
 // HYPOTHESIS: key is int and value long; the insert it calls (0x0057f946) does not tell 4-byte
@@ -66,6 +97,16 @@ template<> long& std::map<int, long>::operator[]( const int& _Kv )
 {
 	iterator _P = insert( value_type( _Kv, long() ) ).first;
 	return ( ( *_P ).second );
+}
+
+// FUNCTION: STARFLEETOP 0x005bbf79
+void fn_005bc161_tree::FUN_005bbf79()
+{
+	FUN_005bc404(begin(), end());
+	::operator delete(_Head);
+	_Head = 0, _Size = 0;
+	::operator delete(_Nil);
+	_Nil = 0;
 }
 
 // HYPOTHESIS: the owner is unknown; it is a map of 4-byte types, or holds one at +0x0, and this
@@ -83,6 +124,16 @@ long& fn_005bbfb1_owner::fn_005bbfb1( const int& key )
 {
 	std::map<int, long>::iterator p = m_00.insert( std::map<int, long>::value_type( key, long() ) ).first;
 	return ( ( *p ).second );
+}
+
+// FUNCTION: STARFLEETOP 0x005bbfda
+void fn_005bc161_tree::FUN_005bbfda()
+{
+	FUN_005bc49b(begin(), end());
+	::operator delete(_Head);
+	_Head = 0, _Size = 0;
+	::operator delete(_Nil);
+	_Nil = 0;
 }
 
 // MATCH-ONLY: the caller of 0x005bbf50 is not written yet; VC6 emits the specialization only
@@ -114,55 +165,4 @@ std::vector< fn_005bc938_elem >::vector( const std::vector< fn_005bc938_elem >& 
 std::vector< fn_005bc938_elem > fn_005bbe42_use( const std::vector< fn_005bc938_elem >& x )
 {
 	return x;
-}
-
-// HYPOTHESIS: the library tree's destructor, five times over.
-// FUNCTION: STARFLEETOP 0x005bbccb
-void fn_005bc161_tree::FUN_005bbccb()
-{
-	FUN_005bc161(begin(), end());
-	::operator delete(_Head);
-	_Head = 0, _Size = 0;
-	::operator delete(_Nil);
-	_Nil = 0;
-}
-
-// FUNCTION: STARFLEETOP 0x005bbf18
-void fn_005bc161_tree::FUN_005bbf18()
-{
-	FUN_005bc347(begin(), end());
-	::operator delete(_Head);
-	_Head = 0, _Size = 0;
-	::operator delete(_Nil);
-	_Nil = 0;
-}
-
-// FUNCTION: STARFLEETOP 0x005bbf79
-void fn_005bc161_tree::FUN_005bbf79()
-{
-	FUN_005bc404(begin(), end());
-	::operator delete(_Head);
-	_Head = 0, _Size = 0;
-	::operator delete(_Nil);
-	_Nil = 0;
-}
-
-// FUNCTION: STARFLEETOP 0x005bbfda
-void fn_005bc161_tree::FUN_005bbfda()
-{
-	FUN_005bc49b(begin(), end());
-	::operator delete(_Head);
-	_Head = 0, _Size = 0;
-	::operator delete(_Nil);
-	_Nil = 0;
-}
-
-// FUNCTION: STARFLEETOP 0x005bbe0a
-void fn_005bc1d5_tree::FUN_005bbe0a()
-{
-	FUN_005bc1d5(begin(), end());
-	::operator delete(_Head);
-	_Head = 0, _Size = 0;
-	::operator delete(_Nil);
-	_Nil = 0;
 }
