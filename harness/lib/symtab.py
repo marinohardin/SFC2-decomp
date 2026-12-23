@@ -151,6 +151,18 @@ def load_table(src=None):
     return out
 
 
+def load_vftables(src=None):
+    """{address int: symbol} of the vftables the committed data symbols name from the original's
+    type information (analysis/symbols/STARFLEETOP.data.tsv); {} without the file."""
+    src = src or paths.DATA_SYMBOLS
+    try:
+        with open(src, encoding='utf-8', newline='') as f:
+            rows = csv.DictReader((x for x in f if not x.startswith('#')), delimiter='\t')
+            return {int(r['address'], 16): r['symbol'] for r in rows if r['kind'] == 'vftable'}
+    except FileNotFoundError:
+        return {}
+
+
 def load_folded(src=None):
     """{address int: set of symbols} for each address with folded rows in the committed symbol
     table (tools/symbols.py fold): the folded rows' symbols and the primary row's. {} without a

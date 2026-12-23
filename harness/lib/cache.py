@@ -262,7 +262,8 @@ def _judge_id():
 def _inputs_id(exe_sha):
     def compute():
         h = hashlib.sha256(b'inputs 2\0' + exe_sha.encode() + b'\0')
-        _hash_files(h, [paths.FUNCTIONS_CSV, paths.FUNCLET_PARENTS] + list(paths.SYMBOL_TSVS))
+        _hash_files(h, [paths.FUNCTIONS_CSV, paths.FUNCLET_PARENTS, paths.DATA_SYMBOLS]
+                    + list(paths.SYMBOL_TSVS))
         return h.hexdigest()
     return _memoized(('inputs', exe_sha), compute)
 

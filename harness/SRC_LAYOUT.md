@@ -97,7 +97,20 @@ tDynamicAllocator* tDynamicAllocator::Instance()
   harness accepts it only when the unit's object defines that symbol and the compiler's listing
   shows that function with no line records (`harness/lib/source.py`, `generated_symbol`); naming
   a function that has source lines is an error, since that one is claimed on the line before its
-  definition. Deleting destructors and the functions of a global keep their stacked forms.
+  definition. The functions of a global keep their stacked form, and so does a deleting
+  destructor, with one exception: a `??_G` / `??_E` in which its class's destructor is expanded,
+  so that no destructor definition leads to it (often an instance of a class template), is
+  claimed by its symbol:
+
+  ```cpp
+  // FUNCTION: STARFLEETOP 0x005602ac ??_G?$tCallback@PBVtBuffer@nDataStore@@@@UAEPAXI@Z
+  ```
+
+  One that calls its class's destructor is refused in this form. The bytes of two classes' deleting
+  destructors differ only in the vftable they store, so the harness also checks the class: a slot
+  of the original's vftable of the class the symbol names (`analysis/symbols/STARFLEETOP.data.tsv`)
+  must hold the claimed address, or the claim is an error (`harness/lib/verify.py`,
+  `deleting_class_error`).
 - Functions the compiler does not emit on their own (unused inlines, functions folded into
   their callers) cannot be claimed; they are covered by the functions they are inlined into.
 

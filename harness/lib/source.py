@@ -15,6 +15,8 @@ default constructor closure, `??_F`) is claimed by its decorated symbol after th
 line of its own (generated_symbol):
 
     // FUNCTION: STARFLEETOP 0x004cf9b3 ??_F?$set@...@std@@QAEXXZ
+
+So is a deleting destructor in which its class's destructor is expanded (`??_G`, `??_E`).
 """
 import functools
 import hashlib
@@ -29,6 +31,7 @@ import threading
 import time
 
 from . import cache, claims, deleting, paths
+from .deleting import of_symbol
 
 # Group 4, when present, is the decorated symbol of a compiler-generated function (the symbol
 # form, generated_symbol). Decorated C++ names start with `?`; the compiler's own with `_`.
@@ -504,6 +507,11 @@ def symbol_for_annotation(listing_text, unit_path, ann_line, other_ann_lines, de
     annotation has nothing to claim: the global registers no destructor, or the stack is
     higher than GLOBAL_ROLES.
 
+    An annotation that names a symbol (annotation_symbol) claims that symbol. When `deleting` is
+    given it must be that kind of deleting destructor, with the class's destructor expanded in it
+    (_refuse_called_destructor); that its class is the address's is the scorer's to check, from
+    the exe (verify.deleting_class_error).
+
     `deleting` ('scalar' or 'vector', from harness/lib/deleting.kind) says the annotation claims
     a deleting destructor. Such an annotation is stacked on its class's out-of-class destructor
     definition, directly above it or above the destructor's own annotation; the deleting
@@ -518,11 +526,15 @@ def symbol_for_annotation(listing_text, unit_path, ann_line, other_ann_lines, de
     mangled class is the class named on the definition line (_inline_deleting_destructor)."""
     generated = annotation_symbol(unit_path, ann_line)
     if generated is not None:
-        if deleting:
+        named = of_symbol(generated)
+        if deleting and (named is None or named[0] != deleting):
             raise SourceError(f'the annotation at line {ann_line} names a symbol, but its address '
                               'is a deleting destructor: claim it by the annotation stacked on its '
                               "class's destructor definition (harness/SRC_LAYOUT.md)")
-        return generated_symbol(listing_text, generated, ann_line)
+        generated_symbol(listing_text, generated, ann_line)
+        if named:
+            _refuse_called_destructor(listing_text, generated, named[1], ann_line)
+        return generated
     if deleting:
         return _deleting_destructor(listing_text, unit_path, ann_line, other_ann_lines, deleting,
                                     unit)
@@ -601,6 +613,18 @@ def generated_symbol(listing_text, symbol, ann_line=None):
                           'the symbol form is for functions the compiler generates with no '
                           'source line; claim this one on the line before its definition')
     return symbol
+
+
+def _refuse_called_destructor(listing_text, symbol, cls, ann_line):
+    """The symbol form claims a deleting destructor only when its class's destructor is expanded in
+    it. One that calls the destructor is reached from that destructor's definition, by the stacked
+    form. Raises SourceError for it."""
+    bodies, _ = listing_bodies(listing_text)
+    called = [t for _, t in bodies.get(symbol, []) if t.startswith(f'??1{cls}@@')]
+    if called:
+        raise SourceError(f'the annotation at line {ann_line} names {symbol}, which calls '
+                          f"{called[0]}: claim it by the annotation stacked on its class's "
+                          'destructor definition (harness/SRC_LAYOUT.md)')
 
 
 def _deleting_destructor(listing_text, unit_path, ann_line, other_ann_lines, kind, unit=None):

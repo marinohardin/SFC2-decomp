@@ -897,7 +897,9 @@ like any other claim once they have a row.
 A claim in the symbol form (`SRC_LAYOUT.md`, "Claiming a function"), which names a
 compiler-generated function's decorated symbol after the address, is found by that symbol before
 the table is asked: the unit's object must define it and the listing must show that function with
-no line records (`source.generated_symbol`), or the claim is an error. A run counts these apart
+no line records (`source.generated_symbol`), or the claim is an error. For a deleting destructor the
+original's vftable of the class it names must also hold the address
+(`verify.deleting_class_error`). A run counts these apart
 (`... by the symbol its annotation names`). Landing records the symbol in the claim's table row
 like any other, so the manifest's `decorated` column carries it.
 
