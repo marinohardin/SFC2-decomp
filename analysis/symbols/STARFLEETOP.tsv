@@ -4354,7 +4354,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0048dfa6	function	tShuttleConversionPanel::~tShuttleConversionPanel	tShuttleConversionPanel	??1tShuttleConversionPanel@@UAE@XZ	claim		rtti
 0x0048e05c	function	fn_0048e05c	tShuttleConversionPanel				vtable
 0x0048e1fa	function	fn_0048e1fa					none
-0x0048e20c	function	fn_0048e20c		?fn_0048e20c@tShuttleConversionPanel@@QAEXXZ	add		none
+0x0048e20c	function	fn_0048e20c		?fn_0048e20c@tShuttleConversionPanel@@QAEXXZ	claim		none
 0x0048e301	function	fn_0048e301	tShuttleConversionPanel				vtable
 0x0048e372	function	fn_0048e372					none
 0x0048e7be	function	tShuttleConversionEntry::tShuttleConversionEntry	tShuttleConversionEntry				rtti

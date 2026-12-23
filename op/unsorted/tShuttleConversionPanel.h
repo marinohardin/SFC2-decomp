@@ -30,7 +30,12 @@ public:
 	tSeqScene *m_24;
 	bool m_28;
 	int m_2c[4];
-	char m_3c[0x24];
+	char m_3c[4];
+	// HYPOTHESIS: the y and x of four rows (+0x40, +0x48) and of four others (+0x50, +0x58).
+	unsigned short m_40[4];
+	unsigned short m_48[4];
+	unsigned short m_50[4];
+	unsigned short m_58[4];
 	bool m_60;
 };
 
