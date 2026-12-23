@@ -1,6 +1,13 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_004356F0.cpp
-// Functions: 0x004356f0 to 0x004356f0, 1 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "Tiger/tgSound.h"
+
+// The deleting destructor of tSoundTimerResponse, whose vftable (0x00798f9c) holds it in slot 3.
+// Its destructor is expanded in it, so no source line leads to it.
+// FUNCTION: STARFLEETOP 0x004356f0 ??_GtSoundTimerResponse@@UAEPAXI@Z
+
+// MATCH-ONLY: never called; constructing the class makes VC6 emit the function above.
+tSoundTimerResponse* fn_004356f0_use()
+{
+	return new tSoundTimerResponse;
+}
