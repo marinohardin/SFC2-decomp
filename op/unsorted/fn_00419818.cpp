@@ -1,3 +1,4 @@
+#include "unsorted/tNetMsg_kSendVoice.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tObject_0040ce21.h"
 #include <stdio.h>
@@ -128,5 +129,69 @@ void tEntityShip::vfunction25(tID aID)
 			tID id = fID;
 			entity->vfunction27(id, g_008e1060.fn_004245e1(entity, this), 200, seed, 0);
 		}
+	}
+}
+
+#include "unsorted/tNetControl.h"
+
+// HYPOTHESIS: a tEntityShip member, by its callers and the flags at 0xad9 to 0xadc; the symbol
+// table's name for the address is a destructor of the message it sends. As the value slot 23
+// returns falls past each of four levels, it sends one message for that level to the player
+// controlling the entity given, and marks that level and those above it as done.
+// FUNCTION: STARFLEETOP 0x00419e84
+void tEntityShip::fn_00419e84(int aID)
+{
+	if (aID == -1)
+		return;
+	int player = g_008e1060.fn_0042370f(aID);
+	if (player == -1)
+		return;
+
+	float level = vfunction24();
+	if (level <= 0.88f && level > 0.65f && !field_ad9)
+	{
+		field_ad9 = true;
+		tNetMsg_kSendVoice msg;
+		msg.field_4 = aID;
+		msg.field_8 = 0x22;
+		msg.field_c = 0;
+		fn_00419e4a(0x1b);
+		gNetControl.mQueueMsg(&msg, 0x67, player, msg.field_4, -1.0);
+	}
+	else if (level <= 0.65f && level > 0.5f && !field_ada)
+	{
+		field_ad9 = true;
+		field_ada = true;
+		tNetMsg_kSendVoice msg;
+		msg.field_4 = aID;
+		msg.field_8 = 0x23;
+		msg.field_c = 0;
+		fn_00419e4a(0x1c);
+		gNetControl.mQueueMsg(&msg, 0x67, player, msg.field_4, -1.0);
+	}
+	else if (level <= 0.5f && level > 0.28f && !field_adb)
+	{
+		field_ad9 = true;
+		field_ada = true;
+		field_adb = true;
+		tNetMsg_kSendVoice msg;
+		msg.field_4 = aID;
+		msg.field_8 = 0x24;
+		msg.field_c = 0;
+		fn_00419e4a(0x1d);
+		gNetControl.mQueueMsg(&msg, 0x67, player, msg.field_4, -1.0);
+	}
+	else if (level <= 0.28f && !field_adc)
+	{
+		field_ad9 = true;
+		field_ada = true;
+		field_adb = true;
+		field_adc = true;
+		tNetMsg_kSendVoice msg;
+		msg.field_4 = aID;
+		msg.field_8 = 0x25;
+		msg.field_c = 0;
+		fn_00419e4a(0x1e);
+		gNetControl.mQueueMsg(&msg, 0x67, player, msg.field_4, -1.0);
 	}
 }

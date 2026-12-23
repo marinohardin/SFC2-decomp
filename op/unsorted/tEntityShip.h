@@ -22,6 +22,8 @@ class tSecurityOfficerSystem;
 class tTractorSystem : public tRepairableShipSystem
 {
 public:
+	// Four parameters (ret 0x10), as in the other system constructors; the fourth is not read.
+	tTractorSystem(fn_owner_type* param_1, int param_2, int* param_3, int param_4);
 	// vftable 0x0079e2a4 slot 0 (0x004545cf) calls the destructor at 0x004545eb.
 	virtual ~tTractorSystem();
 	// The overrides the vftable holds in this unit's range (slot = N - 1): 61 (0x004546d8),
@@ -52,15 +54,18 @@ public:
 	virtual float vfunction74(float param_1, float param_2);
 
 	// tRepairableShipSystem ends at 0x7c and is aligned to 8, so this class starts at 0x80.
-	char pad80[0x84 - 0x80];
+	// HYPOTHESIS: a flag; the constructor (0x00454403) clears the byte.
+	bool field_80;
+	char pad81[0x84 - 0x81];
 	// The destructor restores tValueBase's vftable in each of the five values and calls
-	// tNotifier's destructor. HYPOTHESIS: their types, from their sizes.
-	tValue<long> field_84;
+	// tNotifier's destructor; the constructor's vftable stores give the types.
+	tValue<float> field_84;
 	tMinMaxFloat field_a0;
 	// HYPOTHESIS: the value (+0xdc) is an index; slot 71 (0x00454864) adds the signed byte at
 	// 0x008428f4 + it.
 	tValue<long> field_c4;
-	char pade0[0xe4 - 0xe0];
+	// The constructor sets it to 1, as field_c4's value and field_14c.
+	int field_e0;
 	tMinMaxFloat field_e4;
 	// HYPOTHESIS: slot 71 (0x00454864) loads the value (+0x120) into field_40; the destructor
 	// sets it to 0.
@@ -70,13 +75,15 @@ public:
 	int field_124;
 	// HYPOTHESIS: a flag; slot 62 (0x004547a9) tests it for 1 and clears it.
 	char field_128;
-	char pad129[0x138 - 0x129];
+	char pad129[0x130 - 0x129];
+	// A time: the constructor stores the clock at 0x0090bef0 plus 0.025.
+	double field_130;
 	// HYPOTHESIS: an entity ID; 0x00454803 releases the beam when it changes.
 	int field_138;
 	// HYPOTHESIS: a handle slot 62 (0x004547a9) hands to slot 13 of the object at 0x0084b47c
 	// with the result of slot 36, then clears.
 	int field_13c;
-	char pad140[0x144 - 0x140];
+	int field_140;
 	// HYPOTHESIS: the ID of the entity held by the beam (compared with an ID at 0x00417b92).
 	int field_144;
 	// HYPOTHESIS: a signed byte cleared to -1 with field_144 (0x004546e1).
@@ -107,6 +114,23 @@ public:
 	virtual void vfunction3(); virtual void vfunction4(); virtual void vfunction5();
 	virtual void vfunction6(); virtual void vfunction7(); virtual void vfunction8();
 	virtual int vfunction9();
+	virtual void vfunction10(); virtual void vfunction11(); virtual void vfunction12();
+	virtual void vfunction13(); virtual void vfunction14(); virtual void vfunction15();
+	virtual void vfunction16(); virtual void vfunction17(); virtual void vfunction18();
+	virtual void vfunction19(); virtual void vfunction20(); virtual void vfunction21();
+	virtual void vfunction22(); virtual void vfunction23(); virtual void vfunction24();
+	virtual void vfunction25(); virtual void vfunction26(); virtual void vfunction27();
+	virtual void vfunction28(); virtual void vfunction29(); virtual void vfunction30();
+	virtual void vfunction31(); virtual void vfunction32(); virtual void vfunction33();
+	virtual void vfunction34(); virtual void vfunction35(); virtual void vfunction36();
+	virtual void vfunction37(); virtual void vfunction38(); virtual void vfunction39();
+	virtual void vfunction40(); virtual void vfunction41(); virtual void vfunction42();
+	virtual void vfunction43(); virtual void vfunction44(); virtual void vfunction45();
+	virtual void vfunction46(); virtual void vfunction47(); virtual void vfunction48();
+	virtual void vfunction49(); virtual void vfunction50(); virtual void vfunction51();
+	virtual void vfunction52(); virtual void vfunction53();
+	// HYPOTHESIS: slot 54 (offset 0xd8) takes one 4-byte argument; 0x004165e0 passes 0.
+	virtual void vfunction54(int param_1);
 };
 
 // HYPOTHESIS: the object slot 88 (offset 0x160) of the object at 0xad4 returns; 0x00416085 calls
@@ -428,6 +452,8 @@ public:
 	void fn_004160c2();
 	void fn_004165b7();
 	void fn_004165d4();
+	// HYPOTHESIS: takes no argument; 0x004165e0 calls it when the ship dies with field_add set.
+	void fn_0041677d();
 	void fn_0041687b();
 	double fn_0041689a(int param_1);
 	void fn_004168b5(double param_1, int param_2);

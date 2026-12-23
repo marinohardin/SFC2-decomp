@@ -832,8 +832,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004162b9	function	fn_004162b9	tEntityShip	?vfunction4@tEntityShip@@UAEXPAVtObject_00413ac3_arg@@@Z	claim		none
 0x004165b7	function	fn_004165b7	tEntityShip	?fn_004165b7@tEntityShip@@QAEXXZ	claim		none
 0x004165d4	function	fn_004165d4	tEntityShip	?fn_004165d4@tEntityShip@@QAEXXZ	claim		none
-0x004165e0	function	fn_004165e0	tEntityShip				vtable
-0x0041677d	function	fn_0041677d					none
+0x004165e0	function	fn_004165e0	tEntityShip	?vfunction5@tEntityShip@@UAEXXZ	claim		vtable
+0x0041677d	function	fn_0041677d		?fn_0041677d@tEntityShip@@QAEXXZ	add		none
 0x0041687b	function	fn_0041687b	tEntityShip	?fn_0041687b@tEntityShip@@QAEXXZ	claim		none
 0x0041689a	function	fn_0041689a	tEntityShip	?fn_0041689a@tEntityShip@@QAENH@Z	claim		none
 0x004168b5	function	fn_004168b5	tEntityShip	?fn_004168b5@tEntityShip@@QAEXNH@Z	claim		none
@@ -905,7 +905,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00419d82	function	fn_00419d82					none
 0x00419dd2	function	fn_00419dd2	tEntityShip				vtable
 0x00419e4a	function	fn_00419e4a		?fn_00419e4a@tEntityShip@@QAEXH@Z	add		none
-0x00419e84	function	tNetMsg_kSendVoice::~tNetMsg_kSendVoice	tNetMsg_kSendVoice				rtti
+0x00419e84	function	tNetMsg_kSendVoice::~tNetMsg_kSendVoice	tNetMsg_kSendVoice	?fn_00419e84@tEntityShip@@QAEXH@Z	claim		rtti
 0x0041a061	function	fn_0041a061					none
 0x0041a0d4	function	fn_0041a0d4					none
 0x0041a164	function	fn_0041a164					none
@@ -2507,8 +2507,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00445573	function	tOfficerList::tOfficerList	tOfficerList	??0tOfficerList@@QAE@XZ	claim		claim
 0x004455bb	function	tShipSystemMask::scalar_deleting_destructor	tShipSystemMask	??_GtShipSystemMask@@UAEPAXI@Z	claim		rtti
 0x004455d7	function	tShipSystemMask::tShipSystemMask	tShipSystemMask	??0tShipSystemMask@@QAE@JJJJ@Z	claim		claim
-0x004456a1	function	fn_004456a1					none
-0x004457b7	function	fn_004457b7					none
+0x004456a1	function	fn_004456a1		??0tShipSystemMask@@QAE@ABV0@@Z	claim		none
+0x004457b7	function	fn_004457b7		?fn_004457b7@tStoresState@@QAEXABV1@@Z	add		none
 0x004459be	function	tShipSystemMask::~tShipSystemMask	tShipSystemMask	??1tShipSystemMask@@UAE@XZ	claim		claim
 0x00445a14	function	fn_00445a14		??4tShipSystemMask@@QAEAAV0@ABV0@@Z	callers		none
 0x00445a8c	function	fn_00445a8c		?fn_00445a8c@tShipSystemMask@@QAEXPAVtObject_0042496f@@@Z	callers		none
@@ -2840,7 +2840,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00450d17	function	std::operator+		??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z	callers		sdk
 0x00450dc1	function	tDamageState::tDamageState	tDamageState	??0tDamageState@@QAE@XZ	add		rtti
 0x00450e04	function	tDamageState::tDamageState	tDamageState	??0tDamageState@@QAE@ABV0@@Z	callers		rtti
-0x00450e41	function	fn_00450e41					none
+0x00450e41	function	fn_00450e41		?fn_00450e41@tDamageState@@QAEXABV1@@Z	add		none
 0x00450e9c	function	fn_00450e9c		?fn_00450e9c@@YG_NH@Z	add		none
 0x00450eed	function	fn_00450eed		?fn_00450eed@@YGHH@Z	claim		none
 0x00450efe	function	tDamageState::StreamOut	tDamageState	?StreamOut@tDamageState@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
@@ -2988,7 +2988,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004542c4	function	fn_004542c4	tIndividualShipSystemList				vtable
 0x00454339	function	fn_00454339		?fn_00454339@@YAHI@Z	claim		none
 0x004543e9	function	fn_004543e9	tTractorSystem	?vfunction95@tTractorSystem@@UAEMXZ	claim		none
-0x00454403	function	tTractorSystem::tTractorSystem	tTractorSystem				rtti
+0x00454403	function	tTractorSystem::tTractorSystem	tTractorSystem	??0tTractorSystem@@QAE@PAVfn_owner_type@@HPAHH@Z	claim		rtti
 0x004545cb	function	fn_004545cb	tEntityAsteroid	?vfunction18@tEntityAsteroid@@UAEHXZ	claim		none
 0x004545cf	function	tTractorSystem::scalar_deleting_destructor	tTractorSystem	??_GtTractorSystem@@UAEPAXI@Z	claim		rtti
 0x004545eb	function	tTractorSystem::~tTractorSystem	tTractorSystem	??1tTractorSystem@@UAE@XZ	claim		claim

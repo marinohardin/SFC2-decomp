@@ -36,6 +36,9 @@ public:
 	// byte by byte); 0x00450eed returns the opposite.
 	bool fn_00450e9c( const tDamageState& other ) const;
 	bool fn_00450eed( const tDamageState& other ) const;
+	// HYPOTHESIS: takes over another state's values; tShipSystemMask's copy constructor
+	// (0x004456a1) calls it as it calls tOfficerList's assignment.
+	void fn_00450e41( const tDamageState& source );
 
 	// HYPOTHESIS: four arrays of 25 bytes; 0x00450e9c walks field_0xc and field_0x25 in one
 	// loop and field_0x3e and field_0x57 in a second.
