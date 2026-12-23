@@ -69,7 +69,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0044715d	FUN_0044715d	unsorted/fn_00447000.cpp	registers	99.722	3	0	
 0x004472bc	FUN_004472bc	unsorted/fn_00447000.cpp	registers	99.808	2	0	
 0x00448235	tShipSystemsExt::tShipSystemsExt	unsorted/tShipSystemsExt.cpp	structural	61.900	279	0	
-0x00449c58	tShipSystemsExt::vfunction13	unsorted/fn_0044987A.cpp	structural	19.444	319	0	
 0x0044abb8	tShipSystemsExt::vfunction177	unsorted/fn_0044A000.cpp	structural	77.321	21	0	
 0x0044c35d	FUN_0044c35d	unsorted/fn_0044C000.cpp	structural	18.645	1181	0	
 0x0044cdbc	tShipSystemsExt::vfunction130	unsorted/fn_0044C000.cpp	structural	81.083	9	0	
@@ -126,7 +125,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004c5ad6	FUN_004c5ad6	unsorted/tHelpWinMgr_SFC__tFrame.cpp	structural	82.857	4	0	
 0x004c71fc	tListBox_Select::vfunction44	unsorted/tListBox_Select.cpp	structural	17.276	523	0	
 0x004c788f	tQuickTipMgr_SFC::tQuickTipText::vfunction8	unsorted/tQuickTipMgr_SFC__tQuickTipText.cpp	structural	61.714	35	0	
-0x004c7f07	tScrollBarButton::vfunction37	unsorted/tScrollBarButton.cpp	reference-only	99.951	1	1	
 0x004c8780	tScrollBar::vfunction37	unsorted/tScrollBar.cpp	reference-only	99.971	1	1	
 0x004cae98	tSFCAppConnector::~tSFCAppConnector	unsorted/tSFCAppConnector.cpp	structural	8.473	91	0	
 0x004cc2fe	tSFCStatic::vfunction24_for_tVisNotifiee	unsorted/tSFCStatic.cpp	reference-only	99.939	1	1	
@@ -147,7 +145,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004e5e83	FUN_004e5e83	unsorted/fn_004E5C2F.cpp	structural	70.000	1	0	
 0x004e6b9f	tPhotonTube::vfunction142	unsorted/tPhotonTube.cpp	structural	68.269	10	0	
 0x004ea775	tPPD::vfunction133	unsorted/tPPD.cpp	structural	25.814	35	0	
-0x004ecfb3	FUN_004ecfb3	unsorted/tFx_Base.cpp	structural	95.745	6	0	
+0x004ef881	FUN_004ef881	unsorted/tFx_Drone.cpp	structural	89.628	32	0	
 0x004fa58f	FUN_004fa58f	unsorted/fn_004FA000.cpp	stack	99.662	4	0	
 0x004faa22	FUN_004faa22	unsorted/fn_004FA000.cpp	stack	99.657	4	0	
 0x004faeb6	FUN_004faeb6	unsorted/fn_004FA000.cpp	stack	99.662	4	0	
@@ -187,6 +185,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005209bf	tAIData::vfunction3	unsorted/tAIData.cpp	structural	50.909	7	0	
 0x005209e1	tAIData::~tAIData	unsorted/fn_00520000.cpp	structural	1.301	75	0	
 0x00520ecf	FUN_00520ecf	unsorted/fn_00520ECF.cpp	structural	76.276	16	0	
+0x00521149	tAIDesignateTargetsCalc::vfunction7	unsorted/tAIDesignateTargetsCalc.cpp	reference-only	99.968	1	1	unnamed: no symbol yet at 0x0052132e
 0x00521450	FUN_00521450	unsorted/fn_00521000.cpp	structural	70.060	58	0	
 0x00521bc8	FUN_00521bc8	unsorted/fn_00521000.cpp	structural	78.873	32	0	
 0x00521c58	tAIDesignateTargetsCalcResult::tAIDesignateTargetsCalcResult	unsorted/tAIDesignateTargetsCalcResult.cpp	reference-only	99.783	1	1	unnamed: no symbol yet at 0x0052132e
@@ -260,7 +259,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0057a5be	FUN_0057a5be	unsorted/fn_0057A000.cpp	structural	57.647	20	0	
 0x0057aa2e	FUN_0057aa2e	unsorted/fn_0057A000.cpp	structural	36.213	53	0	
 0x0057e070	FUN_0057e070	Meta/Servers/Mission/AsynchMissionProcedures/AsyncMissionProcedures_MatchCharacterProcedure.cpp	structural	66.412	25	0	
-0x005953d9	FUN_005953d9	unsorted/fn_005953D9.cpp	reference-only	99.932	1	1	
 0x0059f653	FUN_0059f653	unsorted/fn_0059F000.cpp	structural	28.854	70	0	
 0x0059f77e	nSwitch::tRequestWithResponse::scalar_deleting_destructor	unsorted/nSwitch__tRequestWithResponse.cpp	structural	74.286	4	0	
 0x005a710e	FUN_005a710e	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	reference-only	99.917	1	1	

@@ -13339,6 +13339,24 @@
    "exact": true,
    "recorded": "2026-12-23"
   },
+  "0x0043dc14": {
+   "name": "tSensorGroupSystem::tSensorGroupSystem",
+   "symbol": "??0tSensorGroupSystem@@QAE@PAVfn_owner_type@@HPAHH@Z",
+   "unit": "unsorted/fn_0043DC14.cpp",
+   "size": 927,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x0043dfb3": {
+   "name": "tMinMaxInt::tMinMaxInt",
+   "symbol": "??0tMinMaxInt@@QAE@XZ",
+   "unit": "unsorted/fn_0043DC14.cpp",
+   "size": 33,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x0043dfd4": {
    "name": "tSensorGroupSystem::scalar_deleting_destructor",
    "symbol": "??_GtSensorGroupSystem@@UAEPAXI@Z",
@@ -16530,8 +16548,17 @@
    "symbol": "?vfunction13@tShipSystemsExt@@UAEXXZ",
    "unit": "unsorted/fn_0044987A.cpp",
    "size": 775,
-   "score": 19.444,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x00449f5f": {
+   "name": "tShipSystemsExt::vfunction14",
+   "symbol": "?vfunction14@tShipSystemsExt@@UAEXXZ",
+   "unit": "unsorted/fn_0044987A.cpp",
+   "size": 525,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-23"
   },
   "0x0044a16c": {
@@ -27264,7 +27291,7 @@
   },
   "0x004aff50": {
    "name": "FUN_004aff50",
-   "symbol": "?fn_004aff50@@YI_NPAXHABUtPoint3@@M@Z",
+   "symbol": "?fn_004aff50@fn_0092f478_object@@QAE_NABUtPoint3@@M@Z",
    "unit": "unsorted/fn_004AF000.cpp",
    "size": 142,
    "score": 100.0,
@@ -27825,6 +27852,15 @@
    "symbol": "?fn_004bc5fc@tState_Tactical@tState_Namespace_Tactical@@QAEXH@Z",
    "unit": "unsorted/fn_004BC000.cpp",
    "size": 130,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x004bc846": {
+   "name": "tNetMsg_kMoveTo::tNetMsg_kMoveTo_Constructor_or_Destructor",
+   "symbol": "?fn_004bc846@tState_Tactical@tState_Namespace_Tactical@@QAEXPAJ@Z",
+   "unit": "unsorted/fn_004BC000.cpp",
+   "size": 170,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-23"
@@ -30759,8 +30795,8 @@
    "symbol": "?vfunction37@tScrollBarButton@@UAEXPAVtAsset@@@Z",
    "unit": "unsorted/tScrollBarButton.cpp",
    "size": 310,
-   "score": 99.951,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-23"
   },
   "0x004c803d": {
@@ -40609,6 +40645,15 @@
    "exact": true,
    "recorded": "2026-12-10"
   },
+  "0x004ece00": {
+   "name": "FUN_004ece00",
+   "symbol": "?fn_004ece00@@YA_NXZ",
+   "unit": "unsorted/tFx_Base.cpp",
+   "size": 128,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004ecee3": {
    "name": "FUN_004ecee3",
    "symbol": "?fn_004ecee3@@YAXXZ",
@@ -40623,8 +40668,8 @@
    "symbol": "?fn_004ecfb3@@YAXPAVtView3D@@@Z",
    "unit": "unsorted/tFx_Base.cpp",
    "size": 243,
-   "score": 95.745,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-23"
   },
   "0x004ed256": {
@@ -40770,6 +40815,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-15"
+  },
+  "0x004ef881": {
+   "name": "FUN_004ef881",
+   "symbol": "?fn_004ef881@@YAXXZ",
+   "unit": "unsorted/tFx_Drone.cpp",
+   "size": 457,
+   "score": 89.628,
+   "exact": false,
+   "recorded": "2026-12-23"
   },
   "0x004efec1": {
    "name": "tFx_Drone::vfunction16",
@@ -44713,6 +44767,15 @@
    "exact": true,
    "recorded": "2026-12-16"
   },
+  "0x0051a6cc": {
+   "name": "tAISeekingWeaponDefenseOfficer::vfunction2_for_tAIOfficer",
+   "symbol": "?vfunction2@tAISeekingWeaponDefenseOfficer@@UAEXPAHH@Z",
+   "unit": "unsorted/tAISeekingWeaponDefenseOfficer.cpp",
+   "size": 591,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x0051a91b": {
    "name": "tAISeekingWeaponDefenseOfficer::vfunction1_for_tExtraEnergyRequest",
    "symbol": "?fn_005240fa@tAISeekingWeaponDefenseOfficer@@UAE_NM@Z",
@@ -45791,6 +45854,15 @@
    "size": 264,
    "score": 100.0,
    "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x00521149": {
+   "name": "tAIDesignateTargetsCalc::vfunction7",
+   "symbol": "?vfunction7@tAIDesignateTargetsCalc@@UAEXXZ",
+   "unit": "unsorted/tAIDesignateTargetsCalc.cpp",
+   "size": 485,
+   "score": 99.968,
+   "exact": false,
    "recorded": "2026-12-23"
   },
   "0x00521450": {
@@ -64257,8 +64329,8 @@
    "symbol": "?fn_005953d9@tGetCharacters@nAsyncCharacterProcedures@@QAEXPBVtBuffer@nDataStore@@@Z",
    "unit": "unsorted/fn_005953D9.cpp",
    "size": 222,
-   "score": 99.932,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-23"
   },
   "0x005954b7": {
