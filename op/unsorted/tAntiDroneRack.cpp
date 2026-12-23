@@ -7,6 +7,17 @@ void fn_0040eb35(float *value, tSFCStream &s, unsigned char mode, char *name);
 
 extern unsigned char g_00855ae8[];
 
+// HYPOTHESIS: the table passed with its entry count, of the same kind as tPhaserBank's tables.
+extern const float g_00855aec[];
+
+// HYPOTHESIS: the member of the 0x148 object that 0x004d6fd4 is, declared as its unit
+// defines it.
+void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
+
+// HYPOTHESIS: declared as the symbol table has 0x0050bfaa. The original loads the 0x148 object
+// into ecx before this call, so it is probably a member of that object.
+void fn_0050bfaa(void);
+
 // FUNCTION: STARFLEETOP 0x004d8dab
 unsigned tAntiDroneRack::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
 {
@@ -44,6 +55,16 @@ float tAntiDroneRack::vfunction118(unsigned char param_1)
 	if (param_1 >= 4)
 		return 0.0f;
 	return g_00855ae8[param_1];
+}
+
+// FUNCTION: STARFLEETOP 0x004d8f7f
+void tAntiDroneRack::vfunction148()
+{
+	// MATCH-ONLY: the cast passes the 0x148 object in ecx to the symbol the table names.
+	((void (__fastcall*)(fn_004e2895_field148_type*))fn_0050bfaa)(&field_148);
+	// MATCH-ONLY: the cast; 0x004d6fd4 is claimed as a __fastcall free function.
+	fn_004d6fd4((fn_004d77ec_type*)&field_148);
+	field_148.fn_004d6f22(g_00855aec, 4);
 }
 
 // FUNCTION: STARFLEETOP 0x004d90b9
