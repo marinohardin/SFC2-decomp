@@ -34,13 +34,13 @@ tFusionCannon::tFusionCannon(int param_1, fn_004e1e99_arg* param_2)
 // FUNCTION: STARFLEETOP 0x004de41d
 void tFusionCannon::vfunction124(int param_1)
 {
-	float& level = fMainWeaponPowerRequest;
-	float rest = (4 - param_1) * level;
+	float rest = (4 - param_1) * fMainWeaponPowerRequest;
 	fHolding = param_1;
 	// Slot 71 takes a float (tBaseWeapon.h).
+	// MATCH-ONLY: the (float) cast keeps the member's address in a register for both reads.
 
-	// MATCH-ONLY: without the (float) cast the reference is folded into the member accesses.
-	vfunction71((float)(level * 0.5f) * param_1);
+
+	vfunction71((float)(fMainWeaponPowerRequest * 0.5f) * param_1);
 	field_34 = rest;
 }
 
