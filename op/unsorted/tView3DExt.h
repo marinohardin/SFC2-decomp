@@ -9,33 +9,6 @@
 #include "Tiger/tvectormath.h"
 #include "unsorted/tApp3dBase.h"
 
-// HYPOTHESIS: a 64-byte vertex record; only its size is known (the vertex cache allocates
-// 0x40 bytes per entry). The empty constructor is inferred from the null test the
-// exe makes after operator new, which only a vector new with a constructor emits. Of its
-// words, +0x00 is a flag word the view clears per entry (vfunction79) and sets once +0x04 holds
-// a transformed point (vfunction71); +0x2c and +0x30 are copied from the view's +0x1ef4 and
-// +0x1ef8, +0x34..+0x3c from its colour.
-struct fn_006abe00_Vtx
-{
-	fn_006abe00_Vtx() {}
-
-	unsigned int	field_0x00;    // flags; 0x10: field_0x20 holds 1 / field_0x10 (0x006abeb0)
-	float			field_0x04;    // x
-	float			field_0x08;    // y
-	float			field_0x0c;
-	float			field_0x10;    // w
-	char			field_0x14[0x0c];
-	float			field_0x20;    // 1 / w, cached
-	char			field_0x24[0x08];
-	float			field_0x2c;    // the view's +0x1ef4 (vfunction71)
-	float			field_0x30;    // the view's +0x1ef8
-	float			field_0x34;    // colour (vfunction71)
-	float			field_0x38;
-	float			field_0x3c;
-};
-
-typedef char fn_006abe00_Vtx_size_is_0x40[ sizeof( fn_006abe00_Vtx ) == 0x40 ? 1 : -1 ];
-
 class tGLSurface;
 typedef void (*fn_006a9f20_Callback)(tGLSurface *, void *);    // the begin and end callbacks (SDK signature)
 // HYPOTHESIS: derived from tView3D (both carry the vtable slots the units call). Its size is
@@ -53,6 +26,34 @@ typedef void (*fn_006a9f20_Callback)(tGLSurface *, void *);    // the begin and 
 // (0x0069f470) and are left undeclared; slots 97 and up are not evidenced.
 class tView3DExt : public tView3D {
 public:
+	// The 64-byte vertex record of the cache (class name from the SDK's symbol of
+	// mClipLineToPlane, 0x006b88a0; 0x006b8c30 passes it two entries of the cache). The empty
+	// constructor is inferred from the null test the exe makes after operator new, which only a
+	// vector new with a constructor emits. +0x2c and +0x30 are copied from the view's +0x1ef4
+	// and +0x1ef8, +0x34..+0x3c from its colour.
+	struct tPolyVtx
+	{
+		tPolyVtx() {}
+
+		// Flags, cleared per entry (vfunction79). 0x10: field_0x20 holds 1 / field_0x10
+		// (0x006abeb0). 0x100: the outcode, 0x7e00, is computed (0x006b8190): 0x200 and 0x400,
+		// x below and above the clip rectangle; 0x800 and 0x1000, y; 0x2000, z below -w; 0x4000,
+		// z above w.
+		unsigned int	field_0x00;
+		float			field_0x04;    // x
+		float			field_0x08;    // y
+		float			field_0x0c;    // z
+		float			field_0x10;    // w
+		char			field_0x14[0x0c];
+		float			field_0x20;    // 1 / w, cached
+		char			field_0x24[0x08];
+		float			field_0x2c;    // the view's +0x1ef4 (vfunction71)
+		float			field_0x30;    // the view's +0x1ef8
+		float			field_0x34;    // colour (vfunction71)
+		float			field_0x38;
+		float			field_0x3c;
+	};
+
 	// The 0x40-byte member at the view's +0x1eec (class name from the SDK's symbol of mInit,
 	// 0x006ac780, which sets +0x00 to -1, the next three words to 0 and the following eight to
 	// 1.0). Fields carry their offsets in this struct; the view's offset is 0x1eec more.
@@ -157,12 +158,19 @@ protected:
 	float	mGetPolyNormalZ();    // 0x006abeb0, the screen-space cross product of the first three indexed vertices
 	unsigned char	mFlushPrimitiveVtxs( unsigned char );    // 0x006ac900 (mEndPrimitive calls it with 1)
 	void	mFlushPolygon( unsigned long, int, int );    // 0x006ac830, counts a primitive by type and draws it through vfunction98
+	// The clippers (signatures from the SDK's symbols). `flags`: bit 0 interpolates the texture
+	// coordinates, bit 1 the colour. `bit` is the plane's outcode, `axis` the coordinate (0 x,
+	// 1 y, 2 z), `plane` its limit as a multiple of w.
+	int		mClip( int count, unsigned int flags );    // 0x006b8190, returns the clipped vertex count
+	int		mClipToPlane( int count, unsigned int flags, unsigned int bit, unsigned int axis, float plane );    // 0x006b8450
+	unsigned char	mClipLineToPlane( tPolyVtx *a, tPolyVtx *b, unsigned int flags, unsigned int bit, unsigned int axis, float plane );    // 0x006b88a0
+	unsigned char	mClipLine( unsigned int flags );    // 0x006b8c30
 	tPoint3	mCalcLightColor( const tPoint3 &, const tPoint3 & ) const;    // 0x006a9790 (mVtxNormal calls it), returns a point by value
 
 public:
-	fn_006abe00_Vtx		*mVtxCache;    // +0x04
+	tPolyVtx			*mVtxCache;    // +0x04
 	int					mVtxCacheSize;    // +0x08
-	fn_006abe00_Vtx		*mVtxCacheEnd;    // +0x0c HYPOTHESIS: the first of the 16 spare entries
+	tPolyVtx			*mVtxCacheEnd;    // +0x0c HYPOTHESIS: the first of the 16 spare entries
 	int					field_0x10;
 	// HYPOTHESIS: indices into the cache, written two bytes apart and read three at a time.
 	unsigned short		field_0x14[0x2a0];
@@ -211,6 +219,10 @@ public:
 	unsigned long		field_0x1f2c[8];    // counters, cleared by mResetCounts, read by mGetRawCountPoints..mGetTrueCountTris
 };
 
+// The vertex record's earlier placeholder name, which dmp3d/view3d/drawPoly.cpp,
+// fn_006ABEB0.cpp and fn_006AD000.cpp still use.
+typedef tView3DExt::tPolyVtx fn_006abe00_Vtx;
+typedef char tView3DExt_tPolyVtx_size_is_0x40[ sizeof( tView3DExt::tPolyVtx ) == 0x40 ? 1 : -1 ];
 typedef char tView3DExt_size_is_0x1f4c[ sizeof( tView3DExt ) == 0x1f4c ? 1 : -1 ];
 typedef char tView3DExt_mVtxCache_is_0x4[ offsetof( tView3DExt, mVtxCache ) == 0x4 ? 1 : -1 ];
 typedef char tView3DExt_field_0x14_is_0x14[ offsetof( tView3DExt, field_0x14 ) == 0x14 ? 1 : -1 ];
