@@ -12,6 +12,7 @@ extern const char *g_0084d178;
 class tMultiFusionPanel : public tMultiplePanel
 {
 public:
+	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7
 };
@@ -54,4 +55,65 @@ void tMultiFusionPanel::vfunction7()
 	fn_004d3340( "fusiongauge2" );
 	fn_004d3340( "fusiongauge3" );
 	fn_004d3340( "fusiongauge4" );
+}
+
+#include "unsorted/tObject_0040ce21.h"
+
+// Defined in unsorted/fn_004D3143.cpp; reads the value of a named radio in a group.
+long fn_004d3551( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x004941d7
+void tMultiFusionPanel::vfunction5( int *p )
+{
+	if( *p != 0x100a3 )
+		return;
+	switch( fn_004d3551( (long)"A6_FUSION", (long)"FusionRadio" ) )
+	{
+	case 1:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction63();
+		}
+		static tObject_0040ce21 marker( "A6 multi fusion offline" );
+		break;
+	}
+	case 2:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			vfunction2( 2 );
+			weapon->vfunction62();
+			weapon->vfunction65( 0 );
+		}
+		static tObject_0040ce21 marker( "A6 multi fusion online" );
+		break;
+	}
+	case 3:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			vfunction2( 2 );
+			weapon->vfunction62();
+			weapon->vfunction65( 1 );
+		}
+		static tObject_0040ce21 marker( "A6 multi fusion overload" );
+		break;
+	}
+	case 4:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			vfunction2( 2 );
+			weapon->vfunction62();
+			weapon->vfunction65( 7 );
+		}
+		static tObject_0040ce21 marker( "A6 multi fusion suicide overload" );
+		break;
+	}
+	}
 }
