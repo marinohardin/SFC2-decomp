@@ -4437,7 +4437,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004916bc	function	tPlasmaPanel::tPlasmaPanel	tPlasmaPanel				rtti
 0x00491726	function	fn_00491726	tPlasmaPanel				vtable
 0x00491770	function	fn_00491770	tPlasmaPanel	?vfunction7@tPlasmaPanel@@UAEXXZ	claim		none
-0x004917a9	function	fn_004917a9					none
+0x004917a9	function	fn_004917a9		?fn_004917a9@tPlasmaPanel@@QAEXXZ	claim		none
 0x0049189e	function	fn_0049189e	tPlasmaPanel				vtable
 0x00491b76	function	tSensorPanel::tSensorPanel	tSensorPanel				rtti
 0x00491be7	function	fn_00491be7	tSensorPanel	?fn_00491be7@tSensorPanel@@UAEXXZ	claim		none

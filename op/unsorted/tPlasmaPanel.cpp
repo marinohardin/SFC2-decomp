@@ -6,12 +6,21 @@
 
 #include "unsorted/tArea6Panel.h"
 
+// HYPOTHESIS: the radio's name for each panel, indexed by the byte at +0xc.
+extern const char *g_0084d1f4[];
+
+void fn_004d357b( long arg1, long arg2, long arg3 );
+
 // vtable 0x007a0724: tArea6Panel's slots 3, 4 and 6 overridden (slot 3 0x00491726, slot 4
 // 0x0049189e).
 class tPlasmaPanel : public tArea6Panel
 {
 public:
 	virtual void vfunction7();							// slot 6
+	// HYPOTHESIS: a member of this class by neighbourhood and its use of the panel's fields.
+	void fn_004917a9();
+
+	unsigned char field_0c;		// HYPOTHESIS: which of the plasma radios the panel uses
 };
 
 
@@ -26,5 +35,65 @@ void tPlasmaPanel::vfunction7()
 		fn_004d3340( "plasmagauge3" );
 	case 2:
 		fn_004d3340( "plasmagauge4" );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004917a9
+void tPlasmaPanel::fn_004917a9()
+{
+	if( field_04->vfunction64() )
+	{
+		char mode = field_04->vfunction66();
+		if( mode == 8 )
+			fn_004d3564( "A6_PLASMA", g_0084d1f4[field_0c], 3 );
+		else if( mode == 10 )
+			fn_004d3564( "A6_PLASMA", g_0084d1f4[field_0c], 4 );
+		else
+			fn_004d3564( "A6_PLASMA", g_0084d1f4[field_0c], 2 );
+	}
+	else
+		fn_004d3564( "A6_PLASMA", g_0084d1f4[field_0c], 1 );
+	if( field_04 )
+	{
+		switch( field_04->vfunction13() )
+		{
+		case 13:
+			fn_004d357b( (long)"A6_PLASMA", (long)"PlasmaType", 4 );
+			break;
+		case 14:
+			fn_004d357b( (long)"A6_PLASMA", (long)"PlasmaType", 3 );
+			break;
+		case 15:
+			fn_004d357b( (long)"A6_PLASMA", (long)"PlasmaType", 2 );
+			break;
+		case 16:
+		case 17:
+		case 19:
+		case 20:
+			fn_004d357b( (long)"A6_PLASMA", (long)"PlasmaType", 1 );
+			break;
+		}
+	}
+	tBaseWeapon *weapon = dynamic_cast<tBaseWeapon *>( (tIndividualShipSystem *)field_04 );
+	if( weapon )
+	{
+		switch( weapon->fProjectileType )
+		{
+		case 0:
+			fn_004d3564( "A6_PLASMA", "PlasmaType", 4 );
+			break;
+		case 1:
+			fn_004d3564( "A6_PLASMA", "PlasmaType", 3 );
+			break;
+		case 2:
+			fn_004d3564( "A6_PLASMA", "PlasmaType", 2 );
+			break;
+		case 3:
+		case 4:
+		case 6:
+		case 7:
+			fn_004d3564( "A6_PLASMA", "PlasmaType", 1 );
+			break;
+		}
 	}
 }
