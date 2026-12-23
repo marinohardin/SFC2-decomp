@@ -3053,7 +3053,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00456d81	function	tTransporterHoldItem::tTransporterHoldItem	tTransporterHoldItem	?fn_00456d81@tTransporterSystem@@QAEXHH@Z	claim		rtti
 0x00456e0d	function	fn_00456e0d		?fn_00456e0d@tTransporterSystem@@QAE_NHH@Z	callers		none
 0x00456e51	function	fn_00456e51		?fn_00456e51@tTransporterSystem@@QAE_NPAVtEntityShip@@0@Z	callers		none
-0x00456e93	function	fn_00456e93					none
+0x00456e93	function	fn_00456e93		?fn_00456e93@tTransporterSystem@@QAE_NXZ	add		none
 0x00456f6d	function	fn_00456f6d					none
 0x00456f83	function	fn_00456f83		?fn_00456f83@tTransporterSystem@@QAEHPAVtEntityShip@@0PAPAVtShieldSystem@@@Z	callers		none
 0x00457026	function	tNetMsg_kLayMine::~tNetMsg_kLayMine	tNetMsg_kLayMine				rtti
@@ -8107,7 +8107,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00518231	function	fn_00518231	tAIHitAndRunOfficer	?vfunction2@tAIHitAndRunOfficer@@UAEXPAHH@Z	claim		vtable
 0x005183e6	function	tAIHitAndRunOfficer::vfunction3_for_tExtraEnergyRequest	tAIHitAndRunOfficer	?vfunction3_for_tExtraEnergyRequest@tAIHitAndRunOfficer@@UAEMXZ	claim		claim
 0x0051840c	function	fn_0051840c	tAIHitAndRunOfficer	?fn_005240fa@tAIHitAndRunOfficer@@UAE_NM@Z	claim		none
-0x0051842c	function	fn_0051842c	tAIHitAndRunOfficer				vtable
+0x0051842c	function	fn_0051842c	tAIHitAndRunOfficer	?vfunction2@tAIHitAndRunOfficer@@UAEXXZ	claim		vtable
 0x00518603	function	tAIECMOfficer::vfunction3_for_tExtraEnergyRequest	tAIECMOfficer	?vfunction3_for_tExtraEnergyRequest@tAIECMOfficer@@UAEMXZ	claim		claim
 0x0051863f	function	fn_0051863f		??0fn_0051863f_Holder@@QAE@JMM@Z	claim		none
 0x0051872f	function	fn_0051872f		??0fn_0051872f_Holder@@QAE@XZ	claim		none

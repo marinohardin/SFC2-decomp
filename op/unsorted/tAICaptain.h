@@ -171,8 +171,9 @@ public:
 	tAIHitAndRunOfficer(int aShipID);
 	virtual void vfunction2(int *param_1, int param_2); // 0x00518231
 	virtual bool fn_005240fa(float amount);
+	virtual void vfunction2(); // 0x0051842c: overrides tEnergyRequest's slot 2.
 	virtual float vfunction3_for_tExtraEnergyRequest();
-	// HYPOTHESIS: the types are those 0x00518231, 0x005183e6 and 0x0051840c use.
+	// HYPOTHESIS: the types are those 0x00518231,0x005183e6 and 0x0051840c use.
 	float field_0x2c;                       // +0x2c
 	float field_0x30;                       // +0x30
 	unsigned char field_0x34;               // +0x34 HYPOTHESIS: the transporters to use

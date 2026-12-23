@@ -10,8 +10,11 @@
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tTransporterSystem.h"
 #include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tPriorityPowerRequest.h"
 
 extern tEntityMgr g_008e1060;
+extern long g_0083bb28;
 
 // FUNCTION: STARFLEETOP 0x00518231
 void tAIHitAndRunOfficer::vfunction2(int *param_1, int param_2)
@@ -81,4 +84,68 @@ bool tAIHitAndRunOfficer::fn_005240fa(float amount)
 	field_0x35++;
 	bool more = field_0x35 < field_0x34;
 	return more;
+}
+
+// FUNCTION: STARFLEETOP 0x0051842c
+void tAIHitAndRunOfficer::vfunction2()
+{
+	// MATCH-ONLY: the request is found from its amount (4 bytes in, past the vftable pointer),
+	// because a cast of this to tPriorityPowerRequest tests for null.
+	reinterpret_cast<tPriorityPowerRequest *>(&field_0x4 - 1)->fn_00524109();
+	if (field_0x30 > 0.0f)
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+		tObject_0042496f *target = (tObject_0042496f *)g_008e1060.fn_0042496f(field_0x38);
+		if (ship && target)
+		{
+			tTransporterSystem *transporter =
+				(tTransporterSystem *)((tShipSystems *)ship->field_0xad4)->vfunction88();
+			if (transporter)
+			{
+				// HYPOTHESIS: the damaged weapon or system with the highest value in slot 92.
+				int best = -1;
+				int bestValue = -1;
+				tBaseWeapon **weapons =
+					(tBaseWeapon **)((tShipSystems *)target->field_0xad4)->vfunction58();
+				for (int i = 0; i < 25; i++)
+				{
+					if (weapons[i] && weapons[i]->vfunction56() < weapons[i]->vfunction58())
+					{
+						if (best == -1 || weapons[i]->vfunction93() > bestValue)
+						{
+							best = i;
+							bestValue = weapons[i]->vfunction93();
+						}
+					}
+				}
+				tIndividualShipSystem **systems =
+					(tIndividualShipSystem **)((tShipSystems *)target->field_0xad4)->vfunction57();
+				for (int j = 0; j < 74; j++)
+				{
+					if (systems[j] && systems[j]->vfunction56() < systems[j]->vfunction58())
+					{
+						tRepairableShipSystem *system =
+							dynamic_cast<tRepairableShipSystem *>(systems[j]);
+						if (system && (best == -1 || system->vfunction93() > bestValue))
+						{
+							best = j;
+							bestValue = system->vfunction93();
+						}
+					}
+				}
+				transporter->field_80 = field_0x38;
+				if (best != -1 && bestValue != 0 && transporter->fn_00456e93())
+				{
+					// The original stores the first loop's index, always 25 here, not the best one.
+					transporter->field_b0 = 3;
+					transporter->field_b4 = i;
+					transporter->field_b8 = i;
+					transporter->field_bc = field_0x35 + g_0083bb28;
+					transporter->fn_00456276();
+				}
+				else
+					transporter->field_80 = -1;
+			}
+		}
+	}
 }

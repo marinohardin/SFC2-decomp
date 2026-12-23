@@ -52,14 +52,16 @@ public:
 	void fn_00456d81(int aID, int aCount);
 	bool fn_00456e0d( int id, int count );
 	bool fn_00456e51( tEntityShip *source, tEntityShip *target );
+	// HYPOTHESIS: a member of this class: 0x0051842c calls it on the ship's
+	// transporters, with no argument, and sends the units only when it returns true.
+	bool fn_00456e93();
 	// HYPOTHESIS: -1, 0 or 1; 1 when the target's shield facing the source, which it stores, is up.
 	int fn_00456f83( tEntityShip *source, tEntityShip *target, tShieldSystem **shield );
 	// HYPOTHESIS: a member of this class: tAITBombOfficer's 0x0051b5cc calls it on the ship's
 	// transporters with a point. The symbol table's name for the address is a destructor's.
 	void fn_00457026( struct tPoint3 aPoint );
 
-	// HYPOTHESIS: members known mostly from the destructor; 0x84..0x93 and 0xb4..0xbf are not
-	// identified.
+	// HYPOTHESIS: members known mostly from the destructor; 0x84..0x93 is not identified.
 	// HYPOTHESIS: the 0x24-byte value objects at +0xd4 are tMinMaxFloat; the destructor shows only
 	// the size and the tValueBase base (the array's element destructor is the folded copy at
 	// 0x004a719c).
@@ -70,7 +72,12 @@ public:
 	// HYPOTHESIS: a mode; tTransporterPanel's vfunction5 (0x004935d6) sets 5 or 6 and 0x00456276
 	// compares it with 6.
 	int field_b0;
-	char padb4[0xc0 - 0xb4];
+	// HYPOTHESIS: the order's details, as 0x0051842c stores them: a byte and an int from one
+	// value, and a count with the offset at 0x0083bb28 added.
+	char field_b4;
+	char padb5[0xb8 - 0xb5];
+	int field_b8;
+	int field_bc;
 	// HYPOTHESIS: an int; the same two functions compare it with 0x80 and with 3.
 	int field_c0;
 	// The units held; the element type is the one 0x00456d81 builds.
