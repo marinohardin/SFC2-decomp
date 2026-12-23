@@ -6755,8 +6755,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e0442	function	fn_004e0442	tHeavyPhotonTube	?vfunction65@tHeavyPhotonTube@@UAEXD@Z	claim		none
 0x004e04e2	function	fn_004e04e2	tHeavyPhotonTube	?vfunction142@tHeavyPhotonTube@@UAEMDE@Z	claim		none
 0x004e0534	function	fn_004e0534	tHeavyPhotonTube	?vfunction143@tHeavyPhotonTube@@UAEMDE@Z	claim		none
-0x004e0586	function	fn_004e0586					none
-0x004e06cc	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e06cc@tHeavyPhotonTube@@QAEXM@Z	callers		rtti
+0x004e0586	function	fn_004e0586		?fn_004e0586@tHeavyPhotonTube@@QAEHXZ	add		none
+0x004e06cc	function	tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker	tNetMsg_kCreateSeeker	?fn_004e06cc@tHeavyPhotonTube@@QAEXM@Z	claim		rtti
 0x004e0819	function	fn_004e0819					none
 0x004e08ce	function	fn_004e08ce					none
 0x004e08d8	function	fn_004e08d8					none

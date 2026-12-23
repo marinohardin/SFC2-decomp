@@ -12,6 +12,8 @@ class tHeavyPhotonTube : public tBaseWeapon
 {
 public:
 	virtual int vfunction136(char param_1);
+	// HYPOTHESIS: returns the damage of the shot, as tDisruptorTube's 0x004da331.
+	int fn_004e0586();
 	// HYPOTHESIS: called on this with the float returned by fn_004d786e.
 	void fn_004e06cc(float param_1);
 	virtual float vfunction116(unsigned char param_1);
