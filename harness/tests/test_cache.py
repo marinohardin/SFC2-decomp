@@ -273,6 +273,33 @@ def test_a_quoted_include_is_also_looked_for_beside_the_files_that_included_it(t
     assert os.path.normpath(os.path.realpath(tmp_path / 'sub') + '/b.h') in missing
 
 
+def test_a_batch_asks_the_disk_for_a_path_once(tmp_path, monkeypatch):
+    tree(tmp_path, {'a.cpp': '#include "u.h"\n', 'b.cpp': '#include "u.h"\n', 'inc/u.h': ''})
+    asked, real = [], os.path.isfile
+    monkeypatch.setattr(os.path, 'isfile', lambda p: asked.append(p) or real(p))
+    dirs = [str(tmp_path / 'inc')]
+
+    def deps():
+        return [cache.dependencies(str(tmp_path / u), dirs) for u in ('a.cpp', 'b.cpp')]
+    apart = deps()
+    assert len(asked) == 4
+    asked.clear()
+    with cache.paths_kept():
+        assert deps() == apart
+    assert len(asked) == 2
+
+
+def test_a_header_added_after_a_batch_is_seen(tmp_path):
+    tree(tmp_path, {'u.cpp': '#include "u.h"\n', 'inc/u.h': ''})
+    unit, dirs = str(tmp_path / 'u.cpp'), [str(tmp_path / 'inc')]
+    with cache.paths_kept():
+        cache.dependencies(unit, dirs)
+    tree(tmp_path, {'u.h': ''})
+    for _ in range(2):
+        with cache.paths_kept():
+            assert os.path.realpath(tmp_path / 'u.h') in cache.dependencies(unit, dirs)
+
+
 def test_a_header_that_appears_earlier_on_the_search_rebuilds(unit, tmp_path):
     src, build, calls = unit
     (src / 'u.cpp').write_text('#include <u.h>\nint f() { return 1; }\n')
