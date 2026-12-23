@@ -11,6 +11,14 @@
 #include "unsorted/tEngineeringOfficerSystem.h"
 #include "unsorted/tHelmOfficerSystem.h"
 
+// Defined in unsorted/fn_0040D63F.cpp and unsorted/fn_0040D000.cpp: each saves or loads one
+// value under a name.
+void fn_0040e9df( long* value, tSFCStream& buf, unsigned char flags, char* name );
+void fn_0040eafc( unsigned char* value, tSFCStream& buf, unsigned char flags, char* name );
+void fn_0040eb35( float* value, tSFCStream& buf, unsigned char flags, char* name );
+void fn_0040ec4c( double* value, tSFCStream& buf, unsigned char flags, char* name );
+void fn_0040d372( tMinMaxFloat* value, int param_1, int param_3, const char* name );
+
 // HYPOTHESIS: the return type; the original only clears eax after deleting the object.
 // FUNCTION: STARFLEETOP 0x0044987a
 int tShipSystemsExt::vfunction1()
@@ -94,6 +102,67 @@ void tShipSystemsExt::vfunction24( tObject_004498e2_msg* msg )
             break;
         }
     }
+}
+
+// FUNCTION: STARFLEETOP 0x004499eb
+int tShipSystemsExt::vfunction11( int param_1, int param_2, int param_3 )
+{
+    tSFCStream& buf = *(tSFCStream*)param_1;
+
+    if ( ( param_2 & 8U ) > 0 )
+    {
+        fn_0040ec4c( &m938, buf, param_3, "fResetOnceOnlyTableTime" );
+        fn_0040e9df( (long*)&m740, buf, param_3, "fOriginalBoxes" );
+        fn_0040eb35( &m6ec, buf, param_3, "fPhaserCapacitor" );
+        fn_0040eb35( &m6f0, buf, param_3, "fMaxPhaserCapacity" );
+        fn_0040eafc( (unsigned char*)&m940, buf, param_3, "fShootToDisable" );
+        fn_0040d372( &m6c8, param_1, param_3, "fDesiredPhaserRate" );
+        fn_0040d372( &m6f4, param_1, param_3, "fDesiredESGRate" );
+        fn_0040d372( &m744, param_1, param_3, "fCurrentSpeed" );
+        fn_0040d372( &m768, param_1, param_3, "fDesiredSpeed" );
+        fn_0040d372( &m78c, param_1, param_3, "fPowerUsedForSpeed" );
+        fn_0040d372( &m7b0, param_1, param_3, "fDesiredPowerForSpeed" );
+        fn_0040d372( &m7d4, param_1, param_3, "fPowerUsedForShields" );
+        fn_0040d372( &m7f8, param_1, param_3, "fDesiredPowerForShields" );
+        fn_0040d372( &m840, param_1, param_3, "fExcessPower" );
+        fn_0040d372( &m8ac, param_1, param_3, "fHealth" );
+        fn_0040d372( &m8f4, param_1, param_3, "fEnginePowerRatio" );
+        fn_0040d372( &m864, param_1, param_3, "fTotalDesiredPower" );
+        fn_0040d372( &m888, param_1, param_3, "fTotalPowerUsed" );
+    }
+    else if ( ( param_2 & 0x20U ) > 0 )
+    {
+        fn_0040d372( &m8ac, param_1, param_3, "fHealth" );
+        fn_0040d372( &m8f4, param_1, param_3, "fEnginePowerRatio" );
+    }
+    else if ( ( param_2 & 0x80U ) > 0 )
+    {
+        fn_0040ec4c( &m938, buf, param_3, "fResetOnceOnlyTableTime" );
+        fn_0040e9df( (long*)&m740, buf, param_3, "fOriginalBoxes" );
+        fn_0040eb35( &m6ec, buf, param_3, "fPhaserCapacitor" );
+        fn_0040eb35( &m6f0, buf, param_3, "fMaxPhaserCapacity" );
+        fn_0040eafc( (unsigned char*)&m940, buf, param_3, "fShootToDisable" );
+        fn_0040d372( &m6c8, param_1, param_3, "fDesiredPhaserRate" );
+        fn_0040d372( &m6f4, param_1, param_3, "fDesiredESGRate" );
+        fn_0040d372( &m744, param_1, param_3, "fCurrentSpeed" );
+        fn_0040d372( &m768, param_1, param_3, "fDesiredSpeed" );
+        fn_0040d372( &m78c, param_1, param_3, "fPowerUsedForSpeed" );
+        fn_0040d372( &m7b0, param_1, param_3, "fDesiredPowerForSpeed" );
+        fn_0040d372( &m7d4, param_1, param_3, "fPowerUsedForShields" );
+        fn_0040d372( &m7f8, param_1, param_3, "fDesiredPowerForShields" );
+        fn_0040d372( &m840, param_1, param_3, "fExcessPower" );
+        fn_0040d372( &m8ac, param_1, param_3, "fHealth" );
+        fn_0040d372( &m8f4, param_1, param_3, "fEnginePowerRatio" );
+        fn_0040d372( &m864, param_1, param_3, "fTotalDesiredPower" );
+        fn_0040d372( &m888, param_1, param_3, "fTotalPowerUsed" );
+    }
+    else if ( ( param_2 & 0x40U ) > 0 )
+    {
+        fn_0040d372( &m744, param_1, param_3, "fCurrentSpeed" );
+        fn_0040d372( &m768, param_1, param_3, "fDesiredSpeed" );
+        fn_0040d372( &m7d4, param_1, param_3, "fPowerUsedForShields" );
+    }
+    return param_2;
 }
 
 // FUNCTION: STARFLEETOP 0x00449bfd
