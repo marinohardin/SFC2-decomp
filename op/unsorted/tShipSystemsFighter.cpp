@@ -284,14 +284,13 @@ tShipSystemsFighter::tShipSystemsFighter( int param_1 )
     value->vfunction5( 0.0f );
     value->vfunction4( g_00799ed0 );
     value->vfunction3( 0.0f );
-    tValue<float>* single = &m714;
-    // HYPOTHESIS: the exe passes a float 0 here; the shared header types the slot's argument
-    // as an integer.
-    single->vfunction2( 0 );
+    // HYPOTHESIS: the original passes a float to this slot, as in the gauges.
+    ((fn_004c45e5_value*)&m714)->vfunction2( 0.0f );
+    // HYPOTHESIS: m04 to m0c are one array of three; vfunction152 returns it with the count 3.
+    int* values = &m04;
+    for( int i = 0; i < 3; i++ )
+        values[i] = 0;
 
-    m04 = 0;
-    m08 = 0;
-    m0c = 0;
     m3c = 0.0f;
     m10 = 0;
     m14 = 0;
