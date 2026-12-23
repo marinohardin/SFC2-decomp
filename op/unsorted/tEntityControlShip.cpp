@@ -291,18 +291,11 @@ tEntityControlShip::tEntityControlShip(tEntity *entity)
 {
     m_04 = entity;
     m_10 = -1.0;
-    m_18.x = 0.0f;
-    m_18.y = 0.0f;
-    m_18.z = 0.0f;
-    m_24.x = 0.0f;
-    m_24.y = 0.0f;
-    m_24.z = 0.0f;
-    m_30.x = 0.0f;
-    m_30.y = 0.0f;
-    m_30.z = 0.0f;
-    m_3c.x = 0.0f;
-    m_3c.y = 0.0f;
-    m_3c.z = 0.0f;
+    m_5e = 0;
+    m_18.mSet(0.0f, 0.0f, 0.0f);
+    m_24.mSet(0.0f, 0.0f, 0.0f);
+    m_30.mSet(0.0f, 0.0f, 0.0f);
+    m_3c.mSet(0.0f, 0.0f, 0.0f);
     // HYPOTHESIS: reset before being copied from the ship just below.
     m_4a = 0;
     m_4c = 0;
