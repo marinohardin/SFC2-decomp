@@ -1,19 +1,9 @@
-#include "Tiger/tgfsys.h"
+#include <windows.h>
+
+#include "Tiger/tsay.h"
 #include "Tiger/tstring.h"
-
-// HYPOTHESIS: the platform-independent directory the exe's symbols name; twDir's members at +0x04,
-// +0x14 and +0x24 sit where these accessors read, so they are taken to be tgDir's. Only the two
-// virtuals defined here are declared, so their slots are not those of the original.
-class tgDir
-{
-public:
-	virtual tString	&mGetName( void );
-	virtual tDir	mGetParentDir( void );
-
-	tVolume	f_04;
-	tDir	f_14;
-	tString	f_24;
-};
+#include "Tiger/tgfsys.h"
+#include "Tiger/tFSSession.h"
 
 // FUNCTION: STARFLEETOP 0x006211c0
 tString &tgDir::mGetName( void )
