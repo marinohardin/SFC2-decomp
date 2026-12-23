@@ -183,6 +183,78 @@ void tFusionCannon::vfunction148()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004de68a
+int tFusionCannon::vfunction136(char param_1)
+{
+	bool fired = false;
+	int result;
+	int count = 0;
+	while ((result = fn_004d87e3(0)) == 0x200)
+	{
+		if (!vfunction134())
+		{
+			result = 8;
+			break;
+		}
+		if (fTarget == -1)
+		{
+			result = 0x40;
+			break;
+		}
+		if (!vfunction132(0))
+		{
+			result = 4;
+			break;
+		}
+		if (!vfunction64())
+		{
+			result = 0x20;
+			break;
+		}
+		int status = vfunction133();
+		if (status != 0)
+		{
+			result = (status >= 0) + 1;
+			break;
+		}
+		fn_004df0c2(fn_004d786e());
+		if (vfunction144() > 0)
+			vfunction145(vfunction144() - 1);
+		if (fFourthCharge == field_38)
+		{
+			fFourthCharge = 0.0f;
+			if (field_fc != 7)
+				field_470[3] = 100.0f;
+		}
+		else if (fThirdCharge == field_38)
+		{
+			fThirdCharge = 0.0f;
+			if (field_fc != 7)
+				field_470[2] = 100.0f;
+		}
+		else if (fSecondCharge == field_38)
+		{
+			fSecondCharge = 0.0f;
+			if (field_fc != 7)
+				field_470[1] = 100.0f;
+		}
+		else
+		{
+			field_3c = 0.0f;
+			if (field_fc != 7)
+				field_470[0] = 100.0f;
+		}
+		fired = true;
+		vfunction65(field_fc);
+		++count;
+		if (!param_1 || count >= 5)
+			break;
+	}
+	if (fired)
+		result = 0;
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x004de833
 void tFusionCannon::vfunction65(char param_1)
 {
