@@ -34615,6 +34615,15 @@
    "exact": true,
    "recorded": "2026-12-22"
   },
+  "0x004de68a": {
+   "name": "tFusionCannon::vfunction136",
+   "symbol": "?vfunction136@tFusionCannon@@UAEHD@Z",
+   "unit": "unsorted/tFusionCannon.cpp",
+   "size": 425,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004de833": {
    "name": "tFusionCannon::vfunction65",
    "symbol": "?vfunction65@tFusionCannon@@UAEXD@Z",
@@ -34641,6 +34650,24 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-10"
+  },
+  "0x004de9a3": {
+   "name": "FUN_004de9a3",
+   "symbol": "?vfunction74@tFusionCannon@@UAEMMM@Z",
+   "unit": "unsorted/tFusionCannon.cpp",
+   "size": 1019,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x004ded9e": {
+   "name": "tFusionCannon::vfunction74",
+   "symbol": "?fn_004ded9e@tFusionCannon@@QAEMMM@Z",
+   "unit": "unsorted/tFusionCannon.cpp",
+   "size": 300,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004deeca": {
    "name": "tFusionCannon::vfunction103",
@@ -36307,6 +36334,15 @@
    "exact": true,
    "recorded": "2026-12-10"
   },
+  "0x004e4e50": {
+   "name": "FUN_004e4e50",
+   "symbol": "?fn_004e4e50@tPhaserB@@QAEHXZ",
+   "unit": "unsorted/tPhaserB.cpp",
+   "size": 370,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004e4fc2": {
    "name": "tPhaserB::vfunction118",
    "symbol": "?vfunction118@tPhaserB@@UAEME@Z",
@@ -36333,6 +36369,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-11-27"
+  },
+  "0x004e50eb": {
+   "name": "tPhaserB::vfunction136",
+   "symbol": "?vfunction136@tPhaserB@@UAEHD@Z",
+   "unit": "unsorted/fn_004E5000.cpp",
+   "size": 291,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004e5218": {
    "name": "FUN_004e5218",
@@ -37306,6 +37351,15 @@
    "exact": true,
    "recorded": "2026-12-16"
   },
+  "0x004e9aff": {
+   "name": "tPlasmaDRackTube::tPlasmaDRackTube",
+   "symbol": "??0tPlasmaDRackTube@@QAE@HPAUfn_004e1e99_arg@@@Z",
+   "unit": "unsorted/tPlasmaDRackTube.cpp",
+   "size": 263,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
   "0x004e9c07": {
    "name": "tPlasmaDRackTube::vfunction23",
    "symbol": "?mStreamOutSystemSpecificData@tPlasmaDRackTube@@UAEIAAVtSFCStream@@II@Z",
@@ -37656,6 +37710,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-05"
+  },
+  "0x004eb5a7": {
+   "name": "FUN_004eb5a7",
+   "symbol": "?fn_004eb5a7@tTRBeam@@QAEHXZ",
+   "unit": "unsorted/tTRBeam.cpp",
+   "size": 451,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x004eb76a": {
    "name": "tTRBeam::vfunction118",
@@ -76101,9 +76164,9 @@
    "symbol": "?mLoadStringFile@tStrMgrCore@@UAEEAAVtBasicFile@@_N@Z",
    "unit": "Tiger/tStrMgrCore.cpp",
    "size": 736,
-   "score": 20.917,
-   "exact": false,
-   "recorded": "2026-11-16"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x00627a30": {
    "name": "tStrMgrCore::mLoadStringFile",
@@ -88651,6 +88714,24 @@
    "exact": true,
    "recorded": "2026-12-22"
   },
+  "0x006a67b0": {
+   "name": "tGLSprite::vfunction3",
+   "symbol": "?mDone@tGLSprite@@UAEXXZ",
+   "unit": "unsorted/tGLSprite.cpp",
+   "size": 80,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
+  },
+  "0x006a6800": {
+   "name": "tGLSprite::vfunction2",
+   "symbol": "?mSetImageData@tGLSprite@@UAEEABVtGLPixFmt@@PAVtGLSurface@@EI@Z",
+   "unit": "unsorted/tGLSprite.cpp",
+   "size": 304,
+   "score": 97.215,
+   "exact": false,
+   "recorded": "2026-12-23"
+  },
   "0x006a6950": {
    "name": "tGLSprite::vfunction6",
    "symbol": "?mSetRefPt@tGLSprite@@UAEXHH@Z",
@@ -88668,6 +88749,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-22"
+  },
+  "0x006a69a0": {
+   "name": "tGLSprite::vfunction7",
+   "symbol": "?mDrawOntoSurface@tGLSprite@@UAEEPAVtGLSurface@@PBUtGLRectI@@HHHHHH@Z",
+   "unit": "unsorted/tGLSprite.cpp",
+   "size": 721,
+   "score": 89.161,
+   "exact": false,
+   "recorded": "2026-12-23"
   },
   "0x006a6cb0": {
    "name": "tDDPixFmt::vfunction2",
@@ -89001,6 +89091,15 @@
    "score": 99.777,
    "exact": false,
    "recorded": "2026-12-22"
+  },
+  "0x006a9410": {
+   "name": "FUN_006a9410",
+   "symbol": "??1tD3DTexInfo@@QAE@XZ",
+   "unit": "unsorted/fn_006A9000.cpp",
+   "size": 144,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-23"
   },
   "0x006a94a0": {
    "name": "D3DUtil_InitSurfaceDesc",

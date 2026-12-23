@@ -378,7 +378,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x006257f0	tString::mToUpper	Tiger/tstring.cpp	structural	41.706	103	0	
 0x00625970	tString::mStrICmp	Tiger/tstring.cpp	structural	13.123	457	0	
 0x00625f50	NumToString	Tiger/tstring.cpp	structural	13.070	625	0	
-0x00627750	tStrMgrCore::mLoadStringFile	Tiger/tStrMgrCore.cpp	structural	20.917	539	0	
 0x00627fa0	tZipInfoMgr::mInit	Tiger/tZipInfoMgr.cpp	structural	33.224	618	0	
 0x006285b0	tBasicSoundFileZip::~tBasicSoundFileZip	unsorted/tBasicSoundFileZip.cpp	reference-only	99.821	1	1	
 0x00629720	twDebugPart::mSendLine	Tiger/Twdebug.cpp	structural	34.211	75	0	
@@ -467,6 +466,8 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0069fb90	tSWView3D::vfunction29	unsorted/tSWView3D.cpp	structural	69.972	83	0	
 0x006a13c0	tGLSurface::vfunction19	unsorted/tGLSurface.cpp	registers	99.972	2	0	
 0x006a2620	tGLSurface::vfunction21	unsorted/tGLSurface.cpp	structural	91.622	31	0	
+0x006a6800	tGLSprite::vfunction2	unsorted/tGLSprite.cpp	structural	97.215	7	0	
+0x006a69a0	tGLSprite::vfunction7	unsorted/tGLSprite.cpp	structural	89.161	31	0	
 0x006a8930	FUN_006a8930	dmp3d/d3d/d3dViewMgr_Tex.cpp	structural	99.777	63	0	
 0x006aa0e0	tView3DExt::vfunction65	unsorted/tView3DExt.cpp	structural	13.559	202	0	
 0x006aa2c0	tView3DExt::vfunction67	unsorted/tView3DExt.cpp	structural	15.873	145	0	
