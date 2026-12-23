@@ -1,5 +1,4 @@
 address	name	unit	label	score	differing	wrong_refs	waits
-0x004021b8	FUN_004021b8	unsorted/fn_00402000.cpp	structural	59.375	5	0	
 0x00402452	FUN_00402452	unsorted/fn_00402000.cpp	structural	13.931	133	0	
 0x00402a26	FUN_00402a26	unsorted/fn_00402000.cpp	structural	68.421	24	0	
 0x00402bb6	FUN_00402bb6	unsorted/fn_00402000.cpp	structural	45.723	70	0	
@@ -25,7 +24,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00413ea8	tPhysicalEntity::vfunction49	Source/entity/entity_physical.cpp	registers	99.769	3	0	
 0x00414602	FUN_00414602	unsorted/fn_00414000.cpp	structural	7.500	89	0	
 0x00414bfa	FUN_00414bfa	unsorted/tEntityShip.cpp	structural	30.849	82	0	
-0x004158c1	tEntityShip::~tEntityShip	unsorted/tEntityShip.cpp	structural	3.855	497	0	
 0x00415b96	FUN_00415b96	unsorted/tEntityShip.cpp	structural	88.638	44	0	
 0x004162b9	tEntityShip::vfunction4	unsorted/tEntityShip.cpp	structural	82.097	59	0	
 0x00416a0e	tEntityShip::vfunction26	unsorted/tEntityShip.cpp	structural	23.668	190	0	
@@ -134,6 +132,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004d0ab3	FUN_004d0ab3	unsorted/tSFCPlayer.cpp	structural	22.812	48	0	
 0x004d158a	tSFCPlayer::vfunction17	unsorted/tSFCPlayer.cpp	structural	70.192	27	0	
 0x004d269b	FUN_004d269b	unsorted/fn_004D2000.cpp	structural	27.194	67	0	
+0x004d5948	tWeaponButton::tWeaponButton	unsorted/tWeaponButton.cpp	structural	64.279	22	0	
 0x004d9bfd	tDisruptorTube::vfunction133	unsorted/tDisruptorTube.cpp	structural	37.262	30	0	
 0x004d9c60	tDisruptorTube::vfunction124	unsorted/tDisruptorTube.cpp	structural	94.286	2	0	
 0x004dc8d0	tESG2::vfunction114	unsorted/tESG2.cpp	structural	63.048	51	0	
@@ -174,7 +173,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00512d7e	FUN_00512d7e	unsorted/tAIPhaserOfficer.cpp	structural	49.491	40	0	
 0x0051460b	tAIWeaponOfficer::vfunction16_for_tAIOfficer	unsorted/tAIWeaponOfficer.cpp	structural	95.926	8	0	
 0x00514f4b	tAIDefensiveOfficer::vfunction6_for_tAIOfficer	unsorted/tAIDefensiveOfficer.cpp	structural	58.292	22	0	
-0x0051abd6	FUN_0051abd6	unsorted/tAIShieldReinforcementOfficer.cpp	structural	35.556	61	0	
 0x0051d97a	tClientThread::scalar_deleting_destructor	unsorted/tClientThread.cpp	structural	8.235	18	0	
 0x0051dae7	tAICaptain::tAICaptain	unsorted/tAICaptain.cpp	structural	10.020	1237	0	
 0x0051e454	tAICaptain::vfunction3	unsorted/tAICaptain.cpp	order	98.361	2	0	
@@ -211,7 +209,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005344a3	FUN_005344a3	unsorted/fn_0053434B.cpp	reference-only	99.865	1	1	evidence: the source names the table's symbol at 0x0053440f and the scorer knows it elsewhere
 0x00534eb9	tSetupScript::tSetupScript	unsorted/tSetupScript.cpp	structural	81.905	5	0	
 0x005358b0	tShipStrength::vfunction2	unsorted/tShipStrength.cpp	structural	41.293	41	0	
-0x00537a9c	tETrait_PlasmaVent::vfunction5	unsorted/tETrait_PlasmaVent.cpp	reference-only	99.894	1	1	
 0x00537c73	FUN_00537c73	unsorted/fn_00537BC2.cpp	reference-only	99.844	1	1	
 0x00537cbe	FUN_00537cbe	unsorted/fn_00537BC2.cpp	structural	68.000	10	0	
 0x00537d0f	FUN_00537d0f	unsorted/fn_00537BC2.cpp	structural	89.022	14	0	
@@ -285,7 +282,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005c54ae	FUN_005c54ae	unsorted/fn_005C5000.cpp	structural	67.649	22	0	
 0x005c551c	FUN_005c551c	unsorted/fn_005C5000.cpp	structural	67.649	22	0	
 0x005c558a	FUN_005c558a	unsorted/fn_005C5000.cpp	structural	67.649	22	0	
-0x005c664b	tClockRelayS::~tClockRelayS	unsorted/tClockRelayS.cpp	structural	8.974	114	0	
 0x005c7eb6	FUN_005c7eb6	unsorted/fn_005C7EAC.cpp	structural	46.077	45	0	
 0x005c7f7c	FUN_005c7f7c	unsorted/fn_005C7EAC.cpp	structural	32.949	38	0	
 0x005c7fbb	FUN_005c7fbb	unsorted/fn_005C7EAC.cpp	structural	26.667	3	0	
@@ -306,9 +302,8 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005e8376	FUN_005e8376	unsorted/fn_005E8000.cpp	structural	2.336	147	0	
 0x005e89fd	FUN_005e89fd	unsorted/fn_005E8000.cpp	structural	83.571	17	0	
 0x005eb7b8	tMetaClientMapPanelCreator::vfunction3	unsorted/tMetaClientMapPanelCreator.cpp	structural	51.304	14	0	
-0x005ed051	tMetaClientMissionPanel::~tMetaClientMissionPanel	unsorted/tMetaClientMissionPanel.cpp	structural	73.685	21	0	
+0x005ed051	tMetaClientMissionPanel::~tMetaClientMissionPanel	unsorted/tMetaClientMissionPanel.cpp	reference-only	99.904	1	1	unnamed: no symbol yet at 0x005f762d
 0x005ed86e	tMetaClientMissionPanelCreator::vfunction3	unsorted/tMetaClientMissionPanelCreator.cpp	structural	51.304	14	0	
-0x005efe60	tMissionRelayC::~tMissionRelayC	Source/MetaClient/MetaClientMission/MissionRelayC.cpp	structural	54.067	49	0	
 0x005f1f46	tMetaClientShipPanel::~tMetaClientShipPanel	unsorted/tMetaClientShipPanel.cpp	structural	38.000	98	0	
 0x005f44bd	tMetaClientShipPanelCreator::vfunction3	unsorted/tMetaClientShipPanelCreator.cpp	structural	51.304	14	0	
 0x005f6d72	tMetaClientSupplyDockPanelCreator::vfunction3	unsorted/tMetaClientSupplyDockPanelCreator.cpp	structural	51.304	14	0	
