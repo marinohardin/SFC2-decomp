@@ -350,7 +350,8 @@ bool tState_Tactical::vfunction2()
 	{
 		int width;
 		int height;
-		view->mGetViewport( &width, &height, &field_1e0[0], &field_1e0[1] );
+		int *w = &width;	// MATCH-ONLY: naming width before the call makes the sum below load it first
+		view->mGetViewport( w, &height, &field_1e0[0], &field_1e0[1] );
 		field_1e0[2] = width + field_1e0[0];
 		field_1e0[3] = height + field_1e0[1];
 		tRect r;
