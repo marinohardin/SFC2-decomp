@@ -86,3 +86,20 @@ tQueue<tVolIterator>::~tQueue()
 	while ( f_04 )
 		pop();
 }
+
+// HYPOTHESIS: as above, the original's push is the template's. The original expands the
+// tVolIterator copy constructor (0x006345b0) here, so it was inline in Tiger/tgfsys.h; it is
+// still defined out of line in Tiger/twfsys.cpp, so this build calls it.
+// FUNCTION: STARFLEETOP 0x0061fff0
+void tQueue<tVolIterator>::push( tVolIterator &item )
+{
+	fn_QueueNode	*node = new fn_QueueNode( item );
+
+	if ( f_04 )
+	{
+		f_08->fNext = node;
+		f_08 = node;
+	}
+	else
+		f_04 = f_08 = node;
+}
