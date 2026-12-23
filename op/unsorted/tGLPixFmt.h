@@ -72,6 +72,19 @@ inline unsigned long tGLPixFmt::operator()( unsigned long param_1, unsigned long
 	return pixel;
 }
 
+// HYPOTHESIS: the type and member names are descriptive.
+struct tPixFmtEntry
+{
+	tGLPixFmt::ePixFmtID id;
+	unsigned long bpp;
+	unsigned long r;
+	unsigned long g;
+	unsigned long b;
+	unsigned long a;
+};
+
+extern tPixFmtEntry g_00884758[8];
+
 typedef char tGLPixFmt_tComponent_size_is_0xc[ sizeof( tGLPixFmt::tComponent ) == 0xc ? 1 : -1 ];
 typedef char tGLPixFmt_size_is_0x3c[ sizeof( tGLPixFmt ) == 0x3c ? 1 : -1 ];
 

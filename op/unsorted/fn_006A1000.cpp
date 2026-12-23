@@ -55,3 +55,18 @@ unsigned char tGLPixFmt::operator==( const tGLPixFmt& other ) const
 
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006a1230
+tGLPixFmt::ePixFmtID tGLPixFmt::mDeterminePixFmtID( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 )
+{
+	if ( param_2 == 0 || param_3 == 0 || param_4 == 0 || param_1 == 0 )
+		return (ePixFmtID)( param_1 == 8 );
+
+	for ( int i = 0; i < 8; i++ )
+	{
+		const tPixFmtEntry& entry = g_00884758[i];
+		if ( param_1 == entry.bpp && entry.r == param_2 && entry.g == param_3 && entry.b == param_4 && entry.a == param_5 )
+			return entry.id;
+	}
+	return (ePixFmtID)10;
+}
