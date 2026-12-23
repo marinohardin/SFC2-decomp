@@ -958,17 +958,9 @@ tString::iterator tString::begin()
 // FUNCTION: STARFLEETOP 0x00625bd0
 tString::iterator tString::end()
 {
-	// MATCH-ONLY: the original (/Ob2) inlines iterator(fInstanceControl.fDataCount, this) here.
-	int32 index = fInstanceControl.fDataCount;
-	tString *s = this;
-	if (!s)
-		throw "Access to uninitialized iterator";
-	if (index < 0 || index > s->fInstanceControl.fDataCount)
-		throw "Access past bounds of tString";
-	iterator i;
-	i.fIndex = index;
-	i.fString = s;
-	return i;
+	// MATCH-ONLY: the original (/Ob2) inlines iterator(mStrLen(), this) and the copy constructor here.
+	iterator i(fInstanceControl.fDataCount, this, fn_kInlineTwin);
+	return iterator(i, fn_kInlineTwin);
 }
 
 // FUNCTION: STARFLEETOP 0x00625f30
