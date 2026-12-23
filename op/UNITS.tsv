@@ -692,7 +692,7 @@ unsorted/tShuttleConvertToAssault.cpp	0x004aa6ef	0x004aa7f1	5	class	game-release
 unsorted/tShuttleConvertToAdmin.cpp	0x004aa7fc	0x004aa818	2	class	game-release	
 unsorted/fn_004AA865.cpp	0x004aa865	0x004aa875	2	marker	game-release	
 unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	0x004aae0f	0x004abadd	15	class	game-release	
-unsorted/fn_004AD000.cpp	0x004ad668	0x004add41	19	page	game-release	
+unsorted/fn_004AD000.cpp	0x004ad78d	0x004add41	15	page	game-release	
 unsorted/tState_Namespace_Tactical__tCameraMgr.cpp	0x004add65	0x004add65	1	class	game-release	
 unsorted/tState_Namespace_Tactical__tCamera.cpp	0x004add82	0x004add82	1	class	game-release	
 unsorted/fn_004ADDAF.cpp	0x004addaf	0x004ade17	4	page	game-release	
@@ -1377,7 +1377,7 @@ unsorted/fn_0052BE16.cpp	0x0052be16	0x0052bf92	5	page	game-release
 unsorted/fn_0052C000.cpp	0x0052c03b	0x0052cf9c	35	page	game-release	
 unsorted/fn_0052D000.cpp	0x0052d0f5	0x0052dda9	29	page	game-release	
 unsorted/fn_0052E000.cpp	0x0052e000	0x0052ecf4	24	page	game-release	
-unsorted/fn_00530000.cpp	0x005306a3	0x00530a10	8	page	game-release	
+unsorted/fn_00530000.cpp	0x005306c2	0x00530a10	7	page	game-release	
 unsorted/tNetMsg_kScriptPrimitive.cpp	0x00530a98	0x00530b28	3	class	game-release	
 unsorted/fn_00530B70.cpp	0x00530b70	0x00530c03	4	page	game-release	
 unsorted/fn_00531000.cpp	0x00531003	0x005318a8	18	page	game-release	
@@ -2217,7 +2217,7 @@ unsorted/fn_005A68DC.cpp	0x005a68dc	0x005a69cb	2	page	game-release
 Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_Initialize.cpp	0x005a6af5	0x005a6af5	1	assert-path	game-release	
 unsorted/nAsyncEconomyProcedures__tInitialize.cpp	0x005a6bd8	0x005a6bf4	2	class	game-release	
 unsorted/fn_005A6BFF.cpp	0x005a6bff	0x005a6dd4	3	page	game-release	
-Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	0x005a6ebf	0x005a79c7	21	assert-path	game-release	
+Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	0x005a6ebf	0x005a79c7	20	assert-path	game-release	
 unsorted/fn_005A7000.cpp	0x005a7b9a	0x005a7b9a	1	page	game-release	
 unsorted/nAsyncEconomyProcedures__tTurnBreak.cpp	0x005a7bf7	0x005a7bf7	1	class	game-release	
 unsorted/tEconomyRelayS.cpp	0x005a7c44	0x005a7d79	5	class	game-release	
@@ -2857,7 +2857,7 @@ unsorted/twVolume.cpp	0x006141b0	0x006141b0	1	class	sdk-release
 unsorted/fn_00614210.cpp	0x00614210	0x00614f10	31	page	sdk-release	
 unsorted/fn_00615000.cpp	0x00615023	0x00615ff0	30	page	sdk-release	
 unsorted/fn_00616000.cpp	0x00616064	0x00616fd0	45	page	sdk-release	
-unsorted/fn_00617000.cpp	0x00617055	0x00617fb0	21	page	sdk-release	
+unsorted/fn_00617000.cpp	0x00617055	0x00617fb0	18	page	sdk-release	
 unsorted/fn_00618000.cpp	0x006181d0	0x00618920	19	page	sdk-release	
 unsorted/tSoundSelection.cpp	0x00618930	0x00618930	1	class	sdk-release	
 unsorted/fn_00618940.cpp	0x00618940	0x00618ff0	16	page	sdk-release	
@@ -2903,7 +2903,7 @@ unsorted/tBasicSoundFileZip.cpp	0x006285b0	0x006285b0	1	class	sdk-release
 Tiger/tbasicfilezip.cpp	0x00628610	0x00628930	13	sdk-member	sdk-release	
 Tiger/tpart.cpp	0x006289b0	0x00628e50	7	sdk-member	sdk-release	Tiger/tpart.h
 Tiger/tatomic.cpp	0x00628e90	0x00628f20	5	sdk-member	sdk-release	
-Tiger/Twdebug.cpp	0x00628f30	0x0062a930	31	sdk-member	sdk-release	
+Tiger/Twdebug.cpp	0x00628f30	0x0062a930	30	sdk-member	sdk-release	
 unsorted/tDebugPart.cpp	0x0062a9e0	0x0062a9f0	2	class	sdk-release	
 unsorted/twDebugPart__tDbgTarget.cpp	0x0062aa10	0x0062aa10	1	class	sdk-release	
 unsorted/fn_0062A000.cpp	0x0062aa30	0x0062affd	14	page	sdk-release	
@@ -2912,7 +2912,7 @@ Tiger/tinifile.cpp	0x0062b550	0x0062c670	21	sdk-member	sdk-release
 unsorted/tINIFile.cpp	0x0062c760	0x0062c770	2	class	sdk-release	
 unsorted/tFormatStr.cpp	0x0062c790	0x0062c790	1	class	sdk-release	
 unsorted/fn_0062C000.cpp	0x0062c7b0	0x0062c7b0	1	page	sdk-release	
-Tiger/tFormatStr.cpp	0x0062c800	0x0062dc60	25	sdk-member	sdk-release	
+Tiger/tFormatStr.cpp	0x0062c800	0x0062dc60	24	sdk-member	sdk-release	
 unsorted/tTagInfo.cpp	0x0062dcd0	0x0062dcd0	1	class	sdk-release	
 unsorted/fn_0062D000.cpp	0x0062dcf0	0x0062dcf0	1	page	sdk-release	
 unsorted/tCharTag.cpp	0x0062dd10	0x0062dd10	1	class	sdk-release	
@@ -2949,7 +2949,7 @@ unsorted/tSoundChannel.cpp	0x00646660	0x00646b50	54	class	sdk-release
 unsorted/fn_00646B70.cpp	0x00646b70	0x00646b90	2	page	sdk-release	
 unsorted/twStandardSoundChannel.cpp	0x00646ba0	0x00646bd0	3	class	sdk-release	
 unsorted/fn_00646CD0.cpp	0x00646cd0	0x00646cd0	1	page	sdk-release	
-Tiger/tgSound.cpp	0x00646ce0	0x00657580	196	assert-path	sdk-release	
+Tiger/tgSound.cpp	0x00646ce0	0x00657580	194	assert-path	sdk-release	
 Tiger/tAudioFile.cpp	0x00657770	0x006582c0	18	sdk-member	sdk-release	
 unsorted/fn_00658000.cpp	0x00658520	0x006586b0	2	page	sdk-release	
 Tiger/taudiochannel.cpp	0x006587f0	0x00660fb0	81	assert-path	sdk-release	
@@ -3009,7 +3009,7 @@ unsorted/tQBoxRectListEx.cpp	0x006729f0	0x00672a80	5	class	sdk-release
 unsorted/fn_00672AA0.cpp	0x00672aa0	0x00672aa0	1	page	sdk-release	
 unsorted/tTigerQ3Glue.cpp	0x00672b00	0x00672b40	3	class	sdk-release	
 unsorted/fn_00672B60.cpp	0x00672b60	0x00672f80	11	page	sdk-release	
-unsorted/fn_00673000.cpp	0x00673020	0x00673850	10	page	sdk-release	
+unsorted/fn_00673000.cpp	0x00673020	0x00673850	9	page	sdk-release	
 unsorted/tQBoxRectList.cpp	0x00673860	0x00673860	1	class	sdk-release	
 unsorted/fn_00673880.cpp	0x00673880	0x00673880	1	page	sdk-release	
 unsorted/tBltPart.cpp	0x006738e0	0x00673920	5	class	sdk-release	
@@ -3066,8 +3066,8 @@ unsorted/fn_0067F000.cpp	0x0067f5d0	0x0067ff90	7	page	sdk-release
 unsorted/fn_00680000.cpp	0x00680100	0x00680120	2	page	sdk-release	
 unsorted/tInterpreter.cpp	0x00680210	0x00680210	1	class	sdk-release	
 unsorted/fn_00680270.cpp	0x00680270	0x00680650	12	page	sdk-release	
-unsorted/tNotifiee.cpp	0x00680710	0x006825b0	11	class	sdk-release	
-unsorted/fn_00682000.cpp	0x006829c2	0x00682ed0	9	page	sdk-release	
+unsorted/tNotifiee.cpp	0x00680710	0x006825b0	8	class	sdk-release	
+unsorted/fn_00682000.cpp	0x00682a40	0x00682ed0	8	page	sdk-release	
 unsorted/fn_00683000.cpp	0x00683120	0x00683ef0	11	page	sdk-release	
 unsorted/fn_00684000.cpp	0x00684120	0x00684d30	21	page	sdk-release	
 unsorted/fn_00685000.cpp	0x00685090	0x00685ac0	8	page	sdk-release	
@@ -3121,7 +3121,7 @@ unsorted/tHtmlParser.cpp	0x0068fb10	0x0068fb10	1	class	sdk-release
 unsorted/fn_0068FB30.cpp	0x0068fb30	0x0068fda0	8	page	sdk-release	
 unsorted/tSession.cpp	0x0068ff60	0x00691530	31	class	sdk-release	
 unsorted/fn_00691000.cpp	0x006916f0	0x00691fd0	7	page	sdk-release	
-unsorted/fn_00692000.cpp	0x006920a0	0x00692ff0	20	page	sdk-release	
+unsorted/fn_00692000.cpp	0x006920a0	0x00692ff0	19	page	sdk-release	
 unsorted/fn_00693000.cpp	0x00693020	0x00693020	1	page	sdk-release	
 unsorted/tEvtMgr.cpp	0x006930d0	0x006933d0	9	class	sdk-release	
 unsorted/fn_00693400.cpp	0x00693400	0x00693490	2	page	sdk-release	
@@ -3134,19 +3134,19 @@ unsorted/fn_006945C0.cpp	0x006945c0	0x00694650	3	page	sdk-release
 unsorted/tFader.cpp	0x006946e0	0x00695080	21	class	sdk-release	
 unsorted/fn_00695000.cpp	0x00695120	0x00695ed0	12	page	sdk-release	
 unsorted/fn_00696000.cpp	0x00696250	0x00696db0	10	page	sdk-release	
-unsorted/tTextEdit.cpp	0x00697160	0x00697fd0	20	class	sdk-release	
+unsorted/tTextEdit.cpp	0x00697160	0x00697fd0	19	class	sdk-release	
 unsorted/tTextEditAsset.cpp	0x006980b0	0x006983d0	5	class	sdk-release	
 unsorted/fn_00698000.cpp	0x00698480	0x00698a90	8	page	sdk-release	
 unsorted/tBtnBase.cpp	0x00698ac0	0x00698bf0	5	class	sdk-release	
 unsorted/fn_00698E70.cpp	0x00698e70	0x00698ee0	4	page	sdk-release	
 unsorted/tBucket.cpp	0x00698f10	0x00699650	27	class	sdk-release	
 unsorted/fn_00699000.cpp	0x00699660	0x00699b92	9	page	sdk-release	
-unsorted/fn_0069A000.cpp	0x0069a01a	0x0069afc0	25	page	sdk-release	
+unsorted/fn_0069A000.cpp	0x0069a01a	0x0069afc0	24	page	sdk-release	
 unsorted/fn_0069B000.cpp	0x0069b0e0	0x0069baf0	16	page	sdk-release	
-unsorted/fn_0069C000.cpp	0x0069c250	0x0069cfaa	20	page	sdk-release	
+unsorted/fn_0069C000.cpp	0x0069c250	0x0069cda0	19	page	sdk-release	
 unsorted/fn_0069D000.cpp	0x0069d080	0x0069df50	8	page	sdk-release	
 unsorted/fn_0069E000.cpp	0x0069e040	0x0069e040	1	page	sdk-release	
-unsorted/tD3DViewMgr.cpp	0x0069e150	0x0069f2a0	29	class	sdk-release	
+unsorted/tD3DViewMgr.cpp	0x0069e150	0x0069f2a0	28	class	sdk-release	
 unsorted/fn_0069F000.cpp	0x0069f350	0x0069f470	3	page	sdk-release	
 unsorted/tSWView3D.cpp	0x0069f480	0x0069fdc0	25	class	sdk-release	
 unsorted/fn_0069FDD0.cpp	0x0069fdd0	0x0069fe40	5	page	sdk-release	
@@ -3155,9 +3155,8 @@ unsorted/tTexMgrBmp.cpp	0x006a0460	0x006a0460	1	class	sdk-release
 unsorted/fn_006A0000.cpp	0x006a0490	0x006a0f90	15	page	sdk-release	
 unsorted/fn_006A1000.cpp	0x006a1160	0x006a1230	4	page	sdk-release	
 unsorted/tGLSurface.cpp	0x006a12a0	0x006a2620	13	class	sdk-release	
-unsorted/fn_006A2000.cpp	0x006a29ce	0x006a29ce	1	page	sdk-release	
 unsorted/tSysMemSurf.cpp	0x006a2a00	0x006a2b00	7	class	sdk-release	
-unsorted/fn_006A2B20.cpp	0x006a2b20	0x006a2db0	7	page	sdk-release	
+unsorted/fn_006A2000.cpp	0x006a2b20	0x006a2db0	7	page	sdk-release	
 dmp3d/common/stream_basicfile.cpp	0x006a2dc0	0x006a2e40	2	assert-path	sdk-release	
 unsorted/fn_006A2EC0.cpp	0x006a2ec0	0x006a2fe0	6	page	sdk-release	
 unsorted/fn_006A3000.cpp	0x006a30e0	0x006a30e0	1	page	sdk-release	
@@ -3168,7 +3167,6 @@ unsorted/fn_006A48C0.cpp	0x006a48c0	0x006a48c0	1	page	sdk-release
 dmp3d/common/texBmp.cpp	0x006a48d0	0x006a6491	10	assert-path	sdk-release	
 unsorted/fn_006A6000.cpp	0x006a6500	0x006a6740	7	page	sdk-release	
 unsorted/tGLSprite.cpp	0x006a6780	0x006a69a0	8	class	sdk-release	
-unsorted/fn_006A6C71.cpp	0x006a6c71	0x006a6c71	1	page	sdk-release	
 unsorted/tDDPixFmt.cpp	0x006a6cb0	0x006a6cb0	1	class	sdk-release	
 unsorted/fn_006A6DC0.cpp	0x006a6dc0	0x006a6e70	3	page	sdk-release	
 unsorted/tDDTexFmt.cpp	0x006a6e90	0x006a6e90	1	class	sdk-release	
@@ -3181,7 +3179,7 @@ dmp3d/dx6/d3dframe.cpp	0x006a7c20	0x006a85a0	14	sdk-member	sdk-release
 unsorted/fn_006A8000.cpp	0x006a85f0	0x006a8860	5	page	sdk-release	
 dmp3d/d3d/d3dViewMgr_Tex.cpp	0x006a8930	0x006a8dcc	2	assert-path	sdk-release	
 unsorted/fn_006A8E50.cpp	0x006a8e50	0x006a8e50	1	page	sdk-release	
-unsorted/fn_006A9000.cpp	0x006a9369	0x006a9410	3	page	sdk-release	
+unsorted/fn_006A9000.cpp	0x006a93a0	0x006a9410	2	page	sdk-release	
 dmp3d/dx6/d3dutil.cpp	0x006a94a0	0x006a94d0	2	sdk-member	sdk-release	dmp3d/dx6/D3DUtil.h
 unsorted/fn_006A9540.cpp	0x006a9540	0x006a9c60	17	page	sdk-release	
 unsorted/tView3D.cpp	0x006a9e50	0x006a9e60	2	class	sdk-release	
@@ -3201,39 +3199,39 @@ unsorted/fn_006B1000.cpp	0x006b1050	0x006b1ee0	8	page	sdk-release
 unsorted/tTexInfo.cpp	0x006b1f60	0x006b20c0	4	class	sdk-release	
 unsorted/fn_006B2000.cpp	0x006b20d0	0x006b2520	6	page	sdk-release	
 unsorted/tGDISurface.cpp	0x006b26a0	0x006b27c0	5	class	sdk-release	
-unsorted/fn_006B29C0.cpp	0x006b29c0	0x006b2e40	5	page	sdk-release	
-unsorted/fn_006B3000.cpp	0x006b3196	0x006b3260	5	page	sdk-release	
+unsorted/fn_006B29C0.cpp	0x006b29c0	0x006b2e40	4	page	sdk-release	
+unsorted/fn_006B3000.cpp	0x006b3200	0x006b3260	2	page	sdk-release	
 dmp3d/glFont/tGLFont.cpp	0x006b32c0	0x006b32c0	1	sdk-member	sdk-release	
 Source/Scripting/ScriptMapData.cpp	0x006b32d0	0x006b32e0	2	sdk-member	sdk-release	
 unsorted/fn_006B32F0.cpp	0x006b32f0	0x006b37b0	10	page	sdk-release	
 dmp3d/glsurface/tDDSurfMgr.cpp	0x006b3e10	0x006b49d2	11	assert-path	sdk-release	
-unsorted/fn_006B4000.cpp	0x006b4a50	0x006b4fe0	6	page	sdk-release	
+unsorted/fn_006B4000.cpp	0x006b4a50	0x006b4fe0	5	page	sdk-release	
 unsorted/fn_006B5000.cpp	0x006b5060	0x006b56f0	5	page	sdk-release	
 unsorted/twDLLMgrBase.cpp	0x006b58a0	0x006b5fa0	6	class	sdk-release	
 unsorted/fn_006B5FE0.cpp	0x006b5fe0	0x006b5ff0	2	page	sdk-release	
-unsorted/fn_006B6000.cpp	0x006b6080	0x006b6d80	16	page	sdk-release	
-unsorted/fn_006B7000.cpp	0x006b703a	0x006b7f20	12	page	sdk-release	
+unsorted/fn_006B6000.cpp	0x006b6080	0x006b6d80	5	page	sdk-release	
+unsorted/fn_006B7000.cpp	0x006b70d0	0x006b7f20	8	page	sdk-release	
 unsorted/fn_006B8000.cpp	0x006b80c0	0x006b8c30	6	page	sdk-release	
 unsorted/twDisplayMgr.cpp	0x006b9000	0x006b9210	7	class	sdk-release	
 unsorted/tOSDisplayMgr.cpp	0x006b9270	0x006b9270	1	class	sdk-release	
-unsorted/fn_006B9000.cpp	0x006b9290	0x006b9f20	21	page	sdk-release	
+unsorted/fn_006B9000.cpp	0x006b9290	0x006b9f20	17	page	sdk-release	
 unsorted/fn_006BA000.cpp	0x006ba060	0x006baf20	15	page	sdk-release	
 unsorted/fn_006BB000.cpp	0x006bb140	0x006bbda0	11	page	sdk-release	
 unsorted/fn_006BD000.cpp	0x006bd030	0x006bdfb0	16	page	sdk-release	
-unsorted/fn_006BE000.cpp	0x006be010	0x006bee50	17	page	sdk-release	
-unsorted/fn_006BF000.cpp	0x006bf490	0x006bfe60	27	page	sdk-release	
+unsorted/fn_006BE000.cpp	0x006be010	0x006bee50	16	page	sdk-release	
+unsorted/fn_006BF000.cpp	0x006bf490	0x006bfe60	26	page	sdk-release	
 unsorted/fn_006C0000.cpp	0x006c0100	0x006c0a50	13	page	sdk-release	
 unsorted/fn_006C1000.cpp	0x006c13a0	0x006c1fd0	33	page	sdk-release	
 unsorted/fn_006C2000.cpp	0x006c20e0	0x006c2fe0	28	page	sdk-release	
 unsorted/fn_006C3000.cpp	0x006c3040	0x006c3f80	12	page	sdk-release	
-unsorted/fn_006C5000.cpp	0x006c500d	0x006c5f10	29	page	sdk-release	
-unsorted/fn_006C6000.cpp	0x006c6000	0x006c6e10	15	page	sdk-release	
+unsorted/fn_006C5000.cpp	0x006c5090	0x006c5f10	28	page	sdk-release	
+unsorted/fn_006C6000.cpp	0x006c6000	0x006c6e10	14	page	sdk-release	
 unsorted/fn_006C7000.cpp	0x006c7260	0x006c7260	1	page	sdk-release	
 unsorted/fn_006C8000.cpp	0x006c83d0	0x006c83d0	1	page	sdk-release	
-unsorted/fn_006C9000.cpp	0x006c9980	0x006c9f50	12	page	sdk-release	
+unsorted/fn_006C9000.cpp	0x006c9980	0x006c9f50	11	page	sdk-release	
 unsorted/fn_006CA000.cpp	0x006ca080	0x006cadf0	23	page	sdk-release	
 unsorted/fn_006CB000.cpp	0x006cb080	0x006cbea0	23	page	sdk-release	
-unsorted/fn_006CC000.cpp	0x006cc070	0x006ccfc0	32	page	sdk-release	
+unsorted/fn_006CC000.cpp	0x006cc070	0x006ccfc0	31	page	sdk-release	
 unsorted/fn_006CD000.cpp	0x006cd070	0x006cdfe0	28	page	sdk-release	
 unsorted/fn_006CE000.cpp	0x006ce010	0x006cefc0	22	page	sdk-release	
 unsorted/fn_006CF000.cpp	0x006cf0e0	0x006cff90	31	page	sdk-release	
@@ -3254,13 +3252,13 @@ unsorted/fn_006DD000.cpp	0x006dd3b0	0x006ddee0	14	page	sdk-release
 unsorted/fn_006DE000.cpp	0x006de0c0	0x006deef0	25	page	sdk-release	
 unsorted/fn_006DF000.cpp	0x006df122	0x006dff00	19	page	sdk-release	
 unsorted/fn_006E0000.cpp	0x006e0150	0x006e0fd0	39	page	sdk-release	
-unsorted/fn_006E1000.cpp	0x006e1160	0x006e1f90	39	page	sdk-release	
+unsorted/fn_006E1000.cpp	0x006e1160	0x006e1f90	38	page	sdk-release	
 unsorted/fn_006E2000.cpp	0x006e2190	0x006e2e90	19	page	sdk-release	
 unsorted/fn_006E3000.cpp	0x006e3000	0x006e3f40	39	page	sdk-release	
 unsorted/fn_006E4000.cpp	0x006e4150	0x006e4ff0	18	page	sdk-release	
 unsorted/fn_006E5000.cpp	0x006e5190	0x006e5e90	15	page	sdk-release	
 unsorted/fn_006E6000.cpp	0x006e6050	0x006e6ba0	4	page	sdk-release	
-unsorted/fn_006E7000.cpp	0x006e7160	0x006e7d90	10	page	sdk-release	
+unsorted/fn_006E7000.cpp	0x006e7160	0x006e7d90	9	page	sdk-release	
 Common/Simulator/Simulator.cpp	0x006e7e80	0x006e7e80	1	sdk-member	sdk-release	
 unsorted/fn_006E7E90.cpp	0x006e7e90	0x006e7fa0	3	page	sdk-release	
 unsorted/fn_006E8000.cpp	0x006e8090	0x006e8fb0	15	page	sdk-release	
@@ -3352,7 +3350,7 @@ unsorted/nDatabase__tAccessViolationOnNonLockedObject.cpp	0x00705cd0	0x00705cd0	
 unsorted/fn_00705000.cpp	0x00705d10	0x00705e10	4	page	sdk-release	
 unsorted/fn_00706000.cpp	0x00706010	0x00706fe0	17	page	sdk-release	
 unsorted/fn_00707000.cpp	0x00707230	0x00707e60	21	page	sdk-release	
-Common/Database/FileDatabaseMgr.cpp	0x00707e80	0x0070a720	32	assert-path	sdk-release	
+Common/Database/FileDatabaseMgr.cpp	0x00707e80	0x0070a720	31	assert-path	sdk-release	
 unsorted/fn_0070A000.cpp	0x0070a9c0	0x0070ac70	11	page	sdk-release	
 Common/Database/StreamDatabaseStorage.cpp	0x0070ac90	0x0070c490	20	assert-path	sdk-release	
 unsorted/fn_0070C000.cpp	0x0070c770	0x0070cf60	17	page	sdk-release	
@@ -3379,7 +3377,7 @@ Common/FunctionWrapper.cpp	0x0070fb90	0x0070fb90	1	sdk-member	sdk-release
 Common/Timer/Timer.cpp	0x0070fc80	0x0070fdb0	9	sdk-member	sdk-release	Common/Timer/Timer.h
 unsorted/fn_0070FE30.cpp	0x0070fe30	0x0070fee0	7	page	sdk-release	
 Common/Log/Log.cpp	0x0070ff30	0x00710cc0	12	sdk-member	sdk-release	Common/Log/Log.h
-unsorted/fn_00710000.cpp	0x00710f49	0x00710fc0	3	page	sdk-release	
+unsorted/fn_00710000.cpp	0x00710f70	0x00710fc0	2	page	sdk-release	
 unsorted/fn_00711000.cpp	0x00711020	0x00711170	14	page	sdk-release	
 Common/Debug/CallStack.cpp	0x007111f0	0x007120a0	12	assert-path	sdk-release	Common/Debug/CallStack.h
 unsorted/CSymbolEngine.cpp	0x00712350	0x00712350	1	class	sdk-release	
@@ -3398,7 +3396,7 @@ unsorted/fn_00714000.cpp	0x00714000	0x00714190	7	page	sdk-release
 unsorted/nSwitch__tAssignSwitchID.cpp	0x007141c0	0x007141c0	1	class	sdk-release	
 unsorted/fn_00714380.cpp	0x00714380	0x00714a90	10	page	sdk-release	
 unsorted/nSwitch__tPong.cpp	0x00714aa0	0x00714ac0	2	class	sdk-release	
-unsorted/fn_00714B90.cpp	0x00714b90	0x00714da0	13	page	sdk-release	
+unsorted/fn_00714B90.cpp	0x00714b90	0x00714da0	12	page	sdk-release	
 unsorted/nSwitch__tUniqueName.cpp	0x00714f10	0x00715ed0	11	class	sdk-release	
 unsorted/fn_00716000.cpp	0x00716040	0x007161e0	5	page	sdk-release	
 unsorted/nSwitch__tResponse.cpp	0x00716230	0x00716270	3	class	sdk-release	
@@ -3485,10 +3483,10 @@ unsorted/fn_0072E880.cpp	0x0072e880	0x0072eaa0	15	page	sdk-release
 unsorted/nSwitch__tFindUniqueName.cpp	0x0072ead0	0x0072ebf0	5	class	sdk-release	
 unsorted/nSwitch__tUnPublishUniqueName.cpp	0x0072ec40	0x0072ed90	5	class	sdk-release	
 unsorted/fn_0072EDD0.cpp	0x0072edd0	0x0072efa0	11	page	sdk-release	
-unsorted/fn_0072F000.cpp	0x0072f020	0x0072fff0	21	page	sdk-release	
+unsorted/fn_0072F000.cpp	0x0072f020	0x0072fff0	20	page	sdk-release	
 unsorted/fn_00730000.cpp	0x007301b0	0x00730f10	9	page	sdk-release	
 unsorted/fn_00731000.cpp	0x007310b0	0x00731fe0	21	page	sdk-release	
-unsorted/fn_00732000.cpp	0x00732060	0x00732fa0	29	page	sdk-release	
+unsorted/fn_00732000.cpp	0x00732060	0x00732fa0	28	page	sdk-release	
 unsorted/fn_00733000.cpp	0x007330b0	0x00733ea0	31	page	sdk-release	
 unsorted/fn_00734000.cpp	0x00734150	0x00734fa0	18	page	sdk-release	
 unsorted/fn_00735000.cpp	0x00735170	0x00735c10	12	page	sdk-release	
@@ -3556,7 +3554,7 @@ unsorted/tFile.cpp	0x00759630	0x00759850	12	class	sdk-release
 unsorted/fn_00759860.cpp	0x00759860	0x00759860	1	page	sdk-release	
 unsorted/tParsePath.cpp	0x007598a0	0x007598a0	1	class	sdk-release	
 unsorted/fn_00759910.cpp	0x00759910	0x00759e60	9	page	sdk-release	
-Tiger/tfontDraw.cpp	0x00759e80	0x0075a240	4	sdk-member	sdk-release	
+Tiger/tfontDraw.cpp	0x00759e80	0x0075a240	3	sdk-member	sdk-release	
 Tiger/tnstring.cpp	0x0075a5e0	0x0075a5e0	1	sdk-member	sdk-release	
 unsorted/fn_0075A000.cpp	0x0075a650	0x0075affc	48	page	sdk-release	
 unsorted/fn_0075B000.cpp	0x0075b004	0x0075bff8	240	page	sdk-release	
