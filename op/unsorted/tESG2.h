@@ -56,7 +56,8 @@ public:
     void fn_004dc62d();
     void fn_004dc734();
     int fn_004dc9df();
-    void fn_004dcdde(int param_1, int param_2);
+    // Returns the damage the new field holds, 0 when there is no power for one.
+    int fn_004dcdde(int param_1, int param_2);
     void fn_004dd269();
     void fn_004dd3cb(int aIndex);
     // HYPOTHESIS: a count 0x0044cb6f sums over the ship's ESGs.
