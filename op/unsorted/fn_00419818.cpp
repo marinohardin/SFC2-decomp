@@ -107,3 +107,26 @@ int fn_00419be0_owner::fn_00419be0()
 {
 	return m_a08;
 }
+
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tIndividualShipSystem.h"
+#include "Tiger/tcrandsequence.h"
+
+extern tEntityMgr g_008e1060;
+extern tCRandomSequence g_0090be68;
+
+// FUNCTION: STARFLEETOP 0x00419cc4
+void tEntityShip::vfunction25(tID aID)
+{
+	if (field_870 == 0x18 || field_870 == 0x1a || field_870 == 0x1b)
+	{
+		tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_00424a24(g_008e1060.mFindID(aID));
+		if (entity)
+		{
+			g_0084b47c->vfunction7(0x4c, fID);
+			unsigned seed = ((g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet()) & 0x7fffffff;
+			tID id = fID;
+			entity->vfunction27(id, g_008e1060.fn_004245e1(entity, this), 200, seed, 0);
+		}
+	}
+}

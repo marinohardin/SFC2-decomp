@@ -409,6 +409,9 @@ public:
 	int fn_004157ee(int param_1, int param_2, int param_3);
 	// HYPOTHESIS: orders two ships by the ratio of slot 13 to slot 62, then by radius and ID.
 	bool fn_00415aed(tEntityShip *aOther);
+	// HYPOTHESIS: moves the ship's vertical offset (the z of the point 0x004130d0 returns) away from
+	// the ships it would run into, or back to 0 while the ship stands still.
+	void fn_00415b96();
 	void fn_00419e4a(int param_1);
 	bool fn_00416085();
 	void fn_004160c2();

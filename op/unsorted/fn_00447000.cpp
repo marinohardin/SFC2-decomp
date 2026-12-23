@@ -633,18 +633,18 @@ public:
 
 
 
-// HYPOTHESIS: the class owning 0x00447bbb is not known; it holds three parts at 0xe4-0xec.
-class c_00447bbb
-{
-public:
-	void fn_00447bbb(c_00447bbb_arg *a, c_00447bbb_arg *b, c_00447bbb_arg *c);
-	void fn_00447c21(c_00450e41 *a, c_004457b7 *b, c_004526cb *c);
+#include "unsorted/c_00447bbb.h"
 
-	char field_0x0[0xe4];
-	c_00450e41 *field_0xe4;
-	c_004457b7 *field_0xe8;
-	c_004526cb *field_0xec;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00447bbb
 void c_00447bbb::fn_00447bbb(c_00447bbb_arg *a, c_00447bbb_arg *b, c_00447bbb_arg *c)

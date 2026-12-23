@@ -4,6 +4,7 @@
 // Functions: 0x00414b8f to 0x00416e4f, 62 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+#define tvectormath_all_members
 struct tNetMsg;
 #include <string.h>
 #include "unsorted/tEntityShip.h"
@@ -357,6 +358,106 @@ float tEntityShip::vfunction63()
 	return field_8a4 / vfunction55();
 }
 
+extern char g_b0083c766;    // "shipstacking"
+// HYPOTHESIS: the speed a ship changes its height with, the clearance added to another ship's
+// height, and the greatest height.
+extern float g_00796eb8;
+extern float g_00796eb4;
+extern float g_00796ec0;
+extern void (*g_p008ac574)(float, float *);
+void* __fastcall fn_00528a23(void* p, int, long a, long b, long c, long d, char e);
+
+// HYPOTHESIS: ship stacking: a ship that stands still sinks back to height 0; a moving one rises
+// over each ship 0x00415aed ranks before it that comes too near on the path between the two.
+// FUNCTION: STARFLEETOP 0x00415b96
+void tEntityShip::fn_00415b96()
+{
+	if (g_b0083c766)
+	{
+		double now = g_0090bef0;
+		float elapsed = now - field_930;
+		if (vfunction63() == 0.0f)
+		{
+			tPoint3 offset = fn_004130d0();
+			if (offset.z > 0.0f)
+			{
+				offset.z -= g_00796eb8 * elapsed;
+				if (offset.z < 0.0f)
+					offset.z = 0.0f;
+			}
+			fn_00413112(offset);
+			return;
+		}
+
+		float height = fn_004130d0().z;
+		float speed = 0.0f;
+		if (height > 0.0f)
+			speed = -g_00796eb8;
+		else if (height < 0.0f)
+			speed = g_00796eb8;
+
+		for (tEntity *entity = g_008e1060.fn_0055f269(); entity; entity = entity->fPrev)
+		{
+			tEntityShip *ship = (tEntityShip *)g_008e1060.fn_004249c0(entity);
+			if (ship && ship->fID != fID && ship != this && fn_00415aed(ship))
+			{
+				// HYPOTHESIS: the original constructs a tObject_00528a11 here; its constructor is
+				// claimed as a __fastcall function, whose unused second argument (edx) the
+				// original does not load.
+				char selector[sizeof(tObject_00528a11)];
+				fn_00528a23(selector, 0, fID, 0, 4, ship->fID, 1);
+				float time;
+				float distance;
+				gObject_0096eca8.fn_005294aa(time, distance, *(tObject_00528a11 *)selector);
+
+				tPoint3 mine = fCurrPos;
+				tPoint3 theirs = ship->fCurrPos;
+				float dx = mine.x - theirs.x;
+				float dy = mine.y - theirs.y;
+				float range;
+				g_p008ac574(dx * dx + dy * dy, &range);
+				if (distance < range)
+					range = distance;
+				else
+					time = 1.0f;
+				if (time < 1.0f)
+					time = 1.0f;
+
+				float theirHeight = ship->fn_004130d0().z;
+				float myHeight = fn_004130d0().z;
+				float reach = (ship->vfunction14() + fRadius) * 2.0f;
+				if (range < reach)
+				{
+					float gap = ship->field_0x88->vfunction25() - field_0x88->vfunction26();
+					if (gap >= g_00796ebc)
+						gap = 0.0f;
+					else if (gap > 0.0f)
+						gap += g_00796eb4;
+					if (myHeight - theirHeight < gap)
+					{
+						float needed = (gap + theirHeight - height) / time;
+						if (speed < needed)
+							speed = needed;
+					}
+				}
+			}
+		}
+
+		tPoint3 offset = fn_004130d0();
+		float z = speed * elapsed + offset.z;
+		if (z >= 0.0f)
+		{
+			offset.z = z;
+			if (z > g_00796ec0)
+				fn_00413112(tPoint3(offset.x, offset.y, g_00796ec0));
+			else
+				fn_00413112(offset);
+		}
+		else
+			fn_00413112(tPoint3(offset.x, offset.y, 0.0f));
+	}
+}
+
 // HYPOTHESIS: a grade for the entity given, 0xd meaning none; while the ship's ID is switched to
 // the entity's, the sensor group's answer for 0 is added, capped at 0xc.
 // FUNCTION: STARFLEETOP 0x00415ff4
@@ -427,6 +528,21 @@ bool tEntityShip::vfunction68()
 	if (object->vfunction25() - object->vfunction26() > g_00796ebc && field_870 != 4 && field_870 != 5)
 		return false;
 	return true;
+}
+
+// HYPOTHESIS: the view's matrix (slot 55) gives the viewer's position; a point more than 250
+// away from it is brought back to that distance.
+// FUNCTION: STARFLEETOP 0x0041613e
+tPoint3 fn_0041613e(tObject_00413ac3_arg *aView, const tPoint3 &aPoint)
+{
+	tPoint3 origin(0.0f, 0.0f, 0.0f);
+	aView->vfunction55()->mInverseTransform(origin);
+	tPoint3 delta = aPoint - origin;
+	float length = delta.mLength();
+	if (length < 250.0f)
+		return aPoint;
+	delta /= length;
+	return origin + delta * 250.0f;
 }
 
 // FUNCTION: STARFLEETOP 0x004162b9
