@@ -6,6 +6,9 @@
 #include "unsorted/tState_CampaignSelector.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/tObject_0090b730.h"
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tState_PersonalCampaignSetup.h"
 
 namespace tState_Namespace_CampaignSelector
 {
@@ -19,6 +22,35 @@ void tState_CampaignSelector::vfunction15(c_0046aa10_message *param_1)
 		param_1->id = 0x102;
 		break;
 	}
+}
+
+}
+
+// HYPOTHESIS: seven pairs of a control name and its group, then the name "CharacterName".
+extern const char *g_008496a8[];
+extern const char *g_008496e0;
+// "RaceInfoText", an array in the read-only data directly before this state's vtable (0x0079f484);
+// the string literals are in the writable data.
+extern const char g_0079f470[];
+
+namespace tState_Namespace_Race
+{
+
+// FUNCTION: STARFLEETOP 0x00478375
+void tState_PersonalCampaignSetup::fn_00478375()
+{
+	for (const char **p = g_008496a8; (int)p < (int)(g_008496a8 + 14); p += 2)
+		fn_004d35e3( p[0], p[1], 0 );
+
+	fn_004d35ac( new tValueI<tString>, "VersionString" );
+
+	// HYPOTHESIS: slot 5 returns a tString by reference (the original hands its result straight to
+	// tString::operator=); the shared header still declares it const char *.
+	field_20 = *(const tString *)gObject_0092deb4->vfunction5();
+	fn_004d35ac( &field_20, g_008496e0 );
+	fn_004d35ac( &field_a0, "RacePortrait" );
+	fn_004d35ac( &field_a0, "RaceLogo" );
+	fn_004d35ac( new tValueI<tString>, g_0079f470 );
 }
 
 }
