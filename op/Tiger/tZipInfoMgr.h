@@ -17,6 +17,7 @@ class tZipInfoMgr
 
 public:
 	tZipInfoMgr();
+	~tZipInfoMgr();
 
 	unsigned char	mInit( const char * );
 	void			mDone();
@@ -51,5 +52,7 @@ protected:
 	char			field_8[260];
 	long			field_10c;
 };
+
+inline tZipInfoMgr::~tZipInfoMgr() { mDone(); }
 
 #endif

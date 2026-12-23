@@ -5,16 +5,6 @@
 
 #include "Tiger/tZipInfoMgr.h"
 
+// FUNCTION: STARFLEETOP 0x0040aa2d
 // FUNCTION: STARFLEETOP 0x0040aa23
 tZipInfoMgr g_00894a18;
-
-extern "C" int atexit(void (*func)(void));
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0040aa39 is not defined in a unit yet.
-void fn_0040aa39();
-
-// FUNCTION: STARFLEETOP 0x0040aa2d
-void fn_0040aa2d()
-{
-	atexit(fn_0040aa39);
-}

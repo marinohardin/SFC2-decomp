@@ -1,6 +1,7 @@
 #include <ctype.h>
 #include <string.h>
 
+#include "Tiger/tZipInfoMgr.h"
 #include "Tiger/tclock.h"
 #include "unsorted/fn_00c7c120_Object.h"
 #include "unsorted/tGLPixFmt.h"
@@ -15,6 +16,59 @@ tTexMgr::tTexMgr(int param_1)
     fList = this;
     memset(m0000, 0, sizeof(m0000));
     m4008 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006a04d0
+tTexMgr::~tTexMgr()
+{
+	for ( int i = 0; i < 0x1000; i++ )
+	{
+		if ( m0000[i] )
+		{
+			delete m0000[i];
+			m0000[i] = 0;
+		}
+	}
+	if ( m4008 )
+	{
+		m4008->mDone();
+		delete m4008;
+		m4008 = 0;
+	}
+
+	tTexMgr	*prev = 0;
+
+	for ( tTexMgr *p = fList; p; p = p->m4000 )
+	{
+		if ( p == this )
+		{
+			if ( prev )
+				prev->m4000 = m4000;
+			else
+				fList = m4000;
+			break;
+		}
+		prev = p;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006a0770
+void tTexMgr::mDone()
+{
+	for ( int i = 0; i < 0x1000; i++ )
+	{
+		if ( m0000[i] )
+		{
+			delete m0000[i];
+			m0000[i] = 0;
+		}
+	}
+	if ( m4008 )
+	{
+		m4008->mDone();
+		delete m4008;
+		m4008 = 0;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x006a07d0
