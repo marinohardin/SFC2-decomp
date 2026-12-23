@@ -27,14 +27,15 @@ namespace nStoredProcedureArguments { class tGetAuctionShipsRequest : public nSw
 	};
 }
 
-// MATCH-ONLY: never called; the copy installs the vtable, which makes VC6 emit the implicit
-// destructor with the member's destructor inlined.
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
 typedef nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsResponse fn_005567fc_Response;
 
-fn_005567fc_Response* fn_005567fc_use( const fn_005567fc_Response& response )
+#pragma inline_depth(0)
+void fn_005567fc_use( fn_005567fc_Response* response )
 {
-	return new fn_005567fc_Response( response );
+	response->fn_005567fc_Response::~fn_005567fc_Response();
 }
+#pragma inline_depth()
 
 // The destructor is implicit: it stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x005567fc ??1tGetAuctionShipsResponse@tGetAuctionShipsRequest@nStoredProcedureArguments@@UAE@XZ

@@ -5,14 +5,15 @@
 
 #include "unsorted/nStoredProcedureArguments__tGetNotifies__tGetNotifiesResponse.h"
 
-// MATCH-ONLY: never called; the copy installs the vtable, which makes VC6 emit the implicit
-// destructor with the member's destructor inlined.
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
 typedef nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse fn_0055ea2c_Response;
 
-fn_0055ea2c_Response* fn_0055ea2c_use( const fn_0055ea2c_Response& response )
+#pragma inline_depth(0)
+void fn_0055ea2c_use( fn_0055ea2c_Response* response )
 {
-	return new fn_0055ea2c_Response( response );
+	response->fn_0055ea2c_Response::~fn_0055ea2c_Response();
 }
+#pragma inline_depth()
 
 // The destructor is implicit: it stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x0055ea2c ??1tGetNotifiesResponse@tGetNotifies@nStoredProcedureArguments@@UAE@XZ

@@ -8,7 +8,6 @@
 #include <string>
 
 #include "unsorted/tChatChannel.h"
-#include "unsorted/nChat__tChannelSeed.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052a2a7_owner
@@ -230,7 +229,7 @@ template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the des
 
 template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
-// HYPOTHESIS: the node's value, at +0xc, is destroyed as an nChat::tChannelSeed.
+// HYPOTHESIS: the node's value, at +0xc, is destroyed as an nChat::tChannelSeed (unsorted/nChat__tChannelSeed.h).
 struct fn_0052aa9b_node
 {
 	fn_0052aa9b_node*	left;
@@ -238,10 +237,14 @@ struct fn_0052aa9b_node
 	fn_0052aa9b_node*	right;
 };
 
-typedef nChat::tChannelSeed fn_0052aa9b_value;
+// MATCH-ONLY: a stand-in for nChat::tChannelSeed's implicit destructor (0x005c8c2f), which this unit
+// would otherwise inline or emit in another form than the original's.
+class fn_0052aa9b_value
+{
+public:
+	~fn_0052aa9b_value();
+};
 
-// MATCH-ONLY: inlining off, so the value's implicit destructor is called out of line.
-#pragma inline_depth(0)
 // FUNCTION: STARFLEETOP 0x0052aa9b
 template<> void std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::_Erase( _Nodeptr _X )
 {
@@ -254,13 +257,12 @@ template<> void std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a
 		{
 			_Erase( (_Nodeptr)next->right );
 			next = next->left;
-			((fn_0052aa9b_value*)( node + 1 ))->fn_0052aa9b_value::~fn_0052aa9b_value();
+			((fn_0052aa9b_value*)( node + 1 ))->~fn_0052aa9b_value();
 			::operator delete( node );
 			node = next;
 		} while( next != (fn_0052aa9b_node*)_Nil );
 	}
 }
-#pragma inline_depth()
 
 // HYPOTHESIS: the library's _Construct for that element.
 // FUNCTION: STARFLEETOP 0x0052ab92
