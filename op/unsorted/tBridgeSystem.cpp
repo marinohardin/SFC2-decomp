@@ -31,25 +31,25 @@ tBridgeSystem::tBridgeSystem(int param_1, int param_2, int* param_3, int param_4
 }
 
 // FUNCTION: STARFLEETOP 0x00436b97
-unsigned int tBridgeSystem::vfunction23(int param_1, unsigned int param_2, int param_3)
+unsigned tBridgeSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned param_2, unsigned param_3)
 {
     if ((param_2 & 0x08) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
         // HYPOTHESIS: the first argument is the stream, passed to this class as an int.
-        fn_0040eafc((unsigned char*)&field_80, *(tSFCStream*)param_1, param_3, "fIsLosttoAttacker");
+        fn_0040eafc((unsigned char*)&field_80, s, param_3, "fIsLosttoAttacker");
     }
     else if ((param_2 & 0x20) > 0)
     {
     }
     else if ((param_2 & 0x80) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
+        param_2 = vfunction24((int)&s, param_2, param_3);
     }
     else if ((param_2 & 0x40) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
-        fn_0040eafc((unsigned char*)&field_80, *(tSFCStream*)param_1, param_3, "fIsLosttoAttacker");
+        param_2 = vfunction24((int)&s, param_2, param_3);
+        fn_0040eafc((unsigned char*)&field_80, s, param_3, "fIsLosttoAttacker");
     }
     return param_2;
 }

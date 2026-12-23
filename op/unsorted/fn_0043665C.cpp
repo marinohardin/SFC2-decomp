@@ -133,12 +133,11 @@ void tIndividualShipSystem::vfunction57(int param_1)
     vfunction49(param_1 - field_14);
 }
 
-// FUNCTION: STARFLEETOP 0x00436704
-void tIndividualShipSystem::vfunction59(int param_1)
-{
-    vfunction57(param_1);
-    vfunction55(param_1);
-}
+// 0x00436704 is inline in unsorted/tIndividualShipSystem.h; empty lines keep the line numbers.
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00436725
 void tIndividualShipSystem::vfunction61(int param_1)
@@ -177,7 +176,7 @@ float tIndividualShipSystem::vfunction68()
 }
 
 // FUNCTION: STARFLEETOP 0x0043674f
-void tIndividualShipSystem::vfunction69(int param_1)
+void tIndividualShipSystem::vfunction69(float param_1)
 {
     field_34 = param_1;
 }

@@ -56,6 +56,18 @@ void tPhaserB::vfunction148()
     field_148.fn_004d6f22(g_00856eb4, 9);
 }
 
+extern tEntityMgr g_008e1060;
+
+// tPhaserA's vftable holds the same address.
+// FUNCTION: STARFLEETOP 0x004e4d3c
+int tPhaserB::vfunction133()
+{
+    field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+    if (field_f4 < 410.0f)
+        return 0;
+    return 1;
+}
+
 // HYPOTHESIS: tPhaserB's own constants for the two floats, as tPhaserA's 0x004e4680 reads.
 extern const float g_007a8538;
 extern const float g_007a853c;
@@ -122,9 +134,9 @@ int tPhaserB::fn_004e4e50()
 {
     fn_0090be9c_type* source = g_0090be9c;
     int roll = (int)(source->vfunction7() * g_00799f68 / source->field_20);
-    float range = field_2c->vfunction108(field_f4, 0);
-    int step = field_2c->vfunction110(0) + 1 + roll;
-    fn_004e5958_slot78_type* slot78 = field_2c->vfunction78();
+    float range = ((fn_004e20f4_field2c_type*)field_2c)->vfunction108(field_f4, 0);
+    int step = ((fn_004e20f4_field2c_type*)field_2c)->vfunction110(0) + 1 + roll;
+    fn_004e5958_slot78_type* slot78 = ((fn_004e20f4_field2c_type*)field_2c)->vfunction78();
     if (step > 1 && slot78 != 0 && slot78->vfunction100() == 5)
         step--;
     if (vfunction35() && !gObject_0092deb4->vfunction57() && gObject_0092deb4->vfunction27() == 0 && step > 1)
@@ -141,7 +153,7 @@ int tPhaserB::fn_004e4e50()
     int damage = g_00856e7c[(step - 1) * 9 + column];
     if (g_0092eabd)
     {
-        fn_004e2b02_ship_type* ship = vfunction33();
+        fn_004e2b02_ship_type* ship = (fn_004e2b02_ship_type*)vfunction33();
         int shipID = -1;
         if (ship != 0)
             shipID = ship->field_1c;

@@ -25,8 +25,7 @@ public:
 	virtual void vfunction148();
 	void fn_004ea379(int param_1, int param_2);
 
-	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x470 - 0x14c];
+	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 	// HYPOTHESIS: +0x470, +0x478 and +0x47c are the ints fNumberOfRacks, fNumberLoaded and
 	// fReloads of the stream function, +0x480 and +0x484 its floats fTurnTimeLeftForReload and
 	// fDefaultTurnTimeForReload, and +0x490 is a float vfunction100 copies to field_488. They

@@ -11,6 +11,7 @@
 #include "unsorted/tAIHelmOfficer.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tScrollText_Base.h"
+#include "unsorted/fn_004e2b02_ship_type.h"
 
 extern tEntityMgr g_008e1060;
 
@@ -198,6 +199,65 @@ void tESG2::vfunction148()
 extern tScrollText_Base* g_0096908c;
 // HYPOTHESIS: the colour of the warning's text.
 extern const unsigned char g_007a6d94[];
+
+// HYPOTHESIS: as vfunction149, but fires at the current target and, with param_1, up to five
+// times; the other returns are status values.
+// FUNCTION: STARFLEETOP 0x004dcb48
+int tESG2::vfunction136(char param_1)
+{
+	int count = 0;
+	int result = 0x200;
+	do
+	{
+		fn_004e2b02_ship_type* ship = (fn_004e2b02_ship_type*)vfunction33();
+		if (ship == 0 || g_00967af4->vfunction4())
+		{
+			int id = ((vfunction33_result*)((tShipSystems *)field_2c)->vfunction108())->field_1c;
+			if (((tObject_00525081 *)&g_008e1060)->fn_00525081() == id)
+				g_0096908c->vfunction5("ESGWarning", 0, (long)g_007a6d94, 0.25f);
+			return 0x20;
+		}
+		if (field_68 > 0.0f || vfunction140() == 5)
+		{
+			result = 0x20;
+			break;
+		}
+		if (ship->vfunction32())
+		{
+			result = 0x100;
+			break;
+		}
+		if (!vfunction134())
+		{
+			result = 8;
+			break;
+		}
+		fn_owner_slot79_result* helm = (fn_owner_slot79_result*)((tShipSystems *)field_2c)->vfunction80();
+		if (helm != 0 && helm->fn_0043c019())
+		{
+			result = 1;
+			break;
+		}
+		int i = 0;
+		int n = vfunction106();
+		for (; i < n; i++)
+		{
+			if (field_480[i] < 1e-07f)
+			{
+				field_480[i] = 0.0f;
+				field_4c8 = i;
+				fn_004dcdde(i, fTarget);
+				result = 0;
+				field_4c0 = 0;
+				if (!param_1)
+					break;
+			}
+		}
+		count++;
+	} while (param_1 && count < 5);
+	field_4c0 = 1;
+	return result;
+}
 
 // HYPOTHESIS: fires the charged banks, one or (with param_2) all of them; 0x200 and 0x20 are
 // status values, 0 is success or not ready.

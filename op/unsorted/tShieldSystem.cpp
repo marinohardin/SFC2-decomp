@@ -155,35 +155,35 @@ void __cdecl fn_0040eb35(float* value, int param_1, int param_3, const char* nam
 // HYPOTHESIS: saves or loads the shield's fields after the base class's; the two identical
 // save branches are merged by the compiler. fSwitchingReinforcedTime is written twice in the
 // original.
-unsigned int tShieldSystem::vfunction23(int param_1, unsigned int param_2, int param_3)
+unsigned tShieldSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned param_2, unsigned param_3)
 {
-    tRepairableShipSystem::vfunction23(param_1, param_2, param_3);
+    tRepairableShipSystem::mStreamOutSystemSpecificData(s, param_2, param_3);
     if ((param_2 & 0x08) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
-        fn_0040eb35(&field_84, param_1, param_3, "fSwitchingOnLineTime");
-        fn_0040eb35(&field_8c, param_1, param_3, "fSwitchingReinforcedTime");
-        fn_0040eafc(&field_81, param_1, param_3, "fReinforced");
-        fn_0040eafc(&field_82, param_1, param_3, "fSwitchingOnLineStatus");
-        fn_0040eb35(&field_8c, param_1, param_3, "fSwitchingReinforcedTime");
+        param_2 = vfunction24((int)&s, param_2, param_3);
+        fn_0040eb35(&field_84, (int)&s, param_3, "fSwitchingOnLineTime");
+        fn_0040eb35(&field_8c, (int)&s, param_3, "fSwitchingReinforcedTime");
+        fn_0040eafc(&field_81, (int)&s, param_3, "fReinforced");
+        fn_0040eafc(&field_82, (int)&s, param_3, "fSwitchingOnLineStatus");
+        fn_0040eb35(&field_8c, (int)&s, param_3, "fSwitchingReinforcedTime");
     }
     else if ((param_2 & 0x20) > 0)
     {
     }
     else if ((param_2 & 0x80) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
-        fn_0040eb35(&field_84, param_1, param_3, "fSwitchingOnLineTime");
-        fn_0040eb35(&field_8c, param_1, param_3, "fSwitchingReinforcedTime");
-        fn_0040eafc(&field_81, param_1, param_3, "fReinforced");
-        fn_0040eafc(&field_82, param_1, param_3, "fSwitchingOnLineStatus");
-        fn_0040eb35(&field_8c, param_1, param_3, "fSwitchingReinforcedTime");
+        param_2 = vfunction24((int)&s, param_2, param_3);
+        fn_0040eb35(&field_84, (int)&s, param_3, "fSwitchingOnLineTime");
+        fn_0040eb35(&field_8c, (int)&s, param_3, "fSwitchingReinforcedTime");
+        fn_0040eafc(&field_81, (int)&s, param_3, "fReinforced");
+        fn_0040eafc(&field_82, (int)&s, param_3, "fSwitchingOnLineStatus");
+        fn_0040eb35(&field_8c, (int)&s, param_3, "fSwitchingReinforcedTime");
     }
     else if ((param_2 & 0x40) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
-        fn_0040eafc(&field_81, param_1, param_3, "fReinforced");
-        fn_0040eafc(&field_45, param_1, param_3, "fOnLine");
+        param_2 = vfunction24((int)&s, param_2, param_3);
+        fn_0040eafc(&field_81, (int)&s, param_3, "fReinforced");
+        fn_0040eafc(&field_45, (int)&s, param_3, "fOnLine");
     }
     return param_2;
 }
@@ -193,47 +193,47 @@ void __cdecl fn_0040e9df(int* value, int param_1, int param_3, const char* name)
 // FUNCTION: STARFLEETOP 0x0043fbb5
 // HYPOTHESIS: saves or loads the group's fields; unlike tShieldSystem it does not call a base
 // class's slot 22 first.
-unsigned int tShieldGroup::vfunction23(int param_1, unsigned int param_2, int param_3)
+unsigned tShieldGroup::mStreamOutSystemSpecificData(tSFCStream &s, unsigned param_2, unsigned param_3)
 {
     if ((param_2 & 0x08) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
-        fn_0040eb35(&field_74, param_1, param_3, "fReinforcementCapacitor");
-        fn_0040eb35(&field_78, param_1, param_3, "fTotalDesiredEnergy");
-        fn_0040eb35(&field_7c, param_1, param_3, "fRequestedChargePerTurn");
-        fn_0040eb35(&field_9c, param_1, param_3, "fLastPowerAccepted");
-        fn_0040e9df(&field_a0, param_1, param_3, "fNumberOnline");
-        fn_0040e9df(&field_a4, param_1, param_3, "fNumberOnlineOrSwitching");
-        fn_0040e9df(&field_a8, param_1, param_3, "fNumberReinforced");
-        fn_0040e9df(&field_ac, param_1, param_3, "fNumberThatWillBeReinforced");
-        fn_0040eafc(&field_58, param_1, param_3, "fTrueOnline");
-        fn_0040eb35(&field_b0, param_1, param_3, "fMinShieldLevel");
-        fn_0040eb35(&field_b4, param_1, param_3, "fDesiredReinforcementLevel");
+        param_2 = vfunction24((int)&s, param_2, param_3);
+        fn_0040eb35(&field_74, (int)&s, param_3, "fReinforcementCapacitor");
+        fn_0040eb35(&field_78, (int)&s, param_3, "fTotalDesiredEnergy");
+        fn_0040eb35(&field_7c, (int)&s, param_3, "fRequestedChargePerTurn");
+        fn_0040eb35(&field_9c, (int)&s, param_3, "fLastPowerAccepted");
+        fn_0040e9df(&field_a0, (int)&s, param_3, "fNumberOnline");
+        fn_0040e9df(&field_a4, (int)&s, param_3, "fNumberOnlineOrSwitching");
+        fn_0040e9df(&field_a8, (int)&s, param_3, "fNumberReinforced");
+        fn_0040e9df(&field_ac, (int)&s, param_3, "fNumberThatWillBeReinforced");
+        fn_0040eafc(&field_58, (int)&s, param_3, "fTrueOnline");
+        fn_0040eb35(&field_b0, (int)&s, param_3, "fMinShieldLevel");
+        fn_0040eb35(&field_b4, (int)&s, param_3, "fDesiredReinforcementLevel");
     }
     else if ((param_2 & 0x20) > 0)
     {
     }
     else if ((param_2 & 0x80) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
-        fn_0040eb35(&field_74, param_1, param_3, "fReinforcementCapacitor");
-        fn_0040eb35(&field_78, param_1, param_3, "fTotalDesiredEnergy");
-        fn_0040eb35(&field_7c, param_1, param_3, "fRequestedChargePerTurn");
-        fn_0040eb35(&field_9c, param_1, param_3, "fLastPowerAccepted");
-        fn_0040e9df(&field_a0, param_1, param_3, "fNumberOnline");
-        fn_0040e9df(&field_a4, param_1, param_3, "fNumberOnlineOrSwitching");
-        fn_0040e9df(&field_a8, param_1, param_3, "fNumberReinforced");
-        fn_0040e9df(&field_ac, param_1, param_3, "fNumberThatWillBeReinforced");
+        param_2 = vfunction24((int)&s, param_2, param_3);
+        fn_0040eb35(&field_74, (int)&s, param_3, "fReinforcementCapacitor");
+        fn_0040eb35(&field_78, (int)&s, param_3, "fTotalDesiredEnergy");
+        fn_0040eb35(&field_7c, (int)&s, param_3, "fRequestedChargePerTurn");
+        fn_0040eb35(&field_9c, (int)&s, param_3, "fLastPowerAccepted");
+        fn_0040e9df(&field_a0, (int)&s, param_3, "fNumberOnline");
+        fn_0040e9df(&field_a4, (int)&s, param_3, "fNumberOnlineOrSwitching");
+        fn_0040e9df(&field_a8, (int)&s, param_3, "fNumberReinforced");
+        fn_0040e9df(&field_ac, (int)&s, param_3, "fNumberThatWillBeReinforced");
     }
     else if ((param_2 & 0x40) > 0)
     {
-        param_2 = vfunction24(param_1, param_2, param_3);
-        fn_0040eb35(&field_74, param_1, param_3, "fReinforcementCapacitor");
-        fn_0040eb35(&field_78, param_1, param_3, "fTotalDesiredEnergy");
-        fn_0040eb35(&field_7c, param_1, param_3, "fRequestedChargePerTurn");
-        fn_0040eafc(&field_58, param_1, param_3, "fTrueOnline");
-        fn_0040eb35(&field_b0, param_1, param_3, "fMinShieldLevel");
-        fn_0040eb35(&field_b4, param_1, param_3, "fDesiredReinforcementLevel");
+        param_2 = vfunction24((int)&s, param_2, param_3);
+        fn_0040eb35(&field_74, (int)&s, param_3, "fReinforcementCapacitor");
+        fn_0040eb35(&field_78, (int)&s, param_3, "fTotalDesiredEnergy");
+        fn_0040eb35(&field_7c, (int)&s, param_3, "fRequestedChargePerTurn");
+        fn_0040eafc(&field_58, (int)&s, param_3, "fTrueOnline");
+        fn_0040eb35(&field_b0, (int)&s, param_3, "fMinShieldLevel");
+        fn_0040eb35(&field_b4, (int)&s, param_3, "fDesiredReinforcementLevel");
     }
     return param_2;
 }

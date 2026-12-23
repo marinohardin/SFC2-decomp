@@ -92,15 +92,15 @@ struct fn_006932f0_Event
 	int field_1C;
 };
 
-// HYPOTHESIS: 0x006932f0 lies inside tEvtMgr's functions (0x006930d0 to 0x006933d0) and is
-// called on the global at 0x00c69828; it posts the event. tEvtMgr has no header yet.
-class tEvtMgr
-{
-public:
-	void fn_006932f0(fn_006932f0_Event *event);
-};
+// tEvtMgr is declared in unsorted/tEvtMgr.h; the empty lines keep the line numbers.
+#include "unsorted/tEvtMgr.h"
 
-extern tEvtMgr g_00c69828;
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0067e1d0
 bool tSeqScene::fn_0067e1d0()

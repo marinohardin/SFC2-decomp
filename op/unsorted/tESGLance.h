@@ -35,8 +35,7 @@ public:
 	// 0x004de01f returns 0x10; 0x004de035 calls it on the lance.
 	int fn_004de01f();
 	void fn_004de035(float param_1);
-	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x470 - 0x14c];
+	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 };
 
 typedef char tESGLance_size_is_0x470[ sizeof( tESGLance ) == 0x470 ? 1 : -1 ];

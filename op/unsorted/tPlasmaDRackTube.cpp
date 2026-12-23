@@ -54,7 +54,7 @@ unsigned tPlasmaDRackTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned 
 		return aFlags;
 
 streamFields:
-	aFlags = vfunction24(s, aFlags, mode);
+	aFlags = vfunction24((int)&s, aFlags, mode);
 	fn_0040e9df((long *)&field_470, s, mode, "fNumberOfRacks");
 	fn_0040e9df((long *)&pad471[0x478 - 0x471], s, mode, "fNumberLoaded");
 	fn_0040e9df((long *)&pad471[0x47c - 0x471], s, mode, "fReloads");

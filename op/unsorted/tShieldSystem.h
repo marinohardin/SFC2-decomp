@@ -10,7 +10,7 @@ class tShieldSystem : public tRepairableShipSystem
 {
 public:
     // vftable slot 22
-    virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);
+    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
     // vftable slot 46
     virtual void vfunction47(int value);
     // vftable slot 51

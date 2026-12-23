@@ -79,11 +79,11 @@ int tDisruptorTube::vfunction133()
 // FUNCTION: STARFLEETOP 0x004d9c60
 void tDisruptorTube::vfunction124(int param_1)
 {
-	float& level = fMainWeaponPowerRequest;
-	float rest = (4 - param_1) * level;
+	float rest = (4 - param_1) * fMainWeaponPowerRequest;
 	fHolding = param_1;
-	// MATCH-ONLY: retain the separate load through the level reference.
-	vfunction71(param_1 * (float)(level * 1.0f));
+	// MATCH-ONLY: the product and the cast keep the member's address in a register for both reads.
+
+	vfunction71((float)param_1 * (float)(fMainWeaponPowerRequest * 1.0f));
 	field_34 = rest;
 }
 

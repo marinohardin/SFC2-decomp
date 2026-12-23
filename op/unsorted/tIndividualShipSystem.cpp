@@ -20,7 +20,7 @@ tIndividualShipSystem::tIndividualShipSystem()
 {
     field_0c = -1;
     // HYPOTHESIS: +0x34 holds a float here, though slot 68 stores an int into it.
-    *(float*)&field_34 = 0.0f;
+    field_34 = 0.0f;
     field_38 = 0.0f;
     field_45 = true;
     field_3c = 0.0f;
@@ -292,7 +292,7 @@ float tIndividualShipSystem::vfunction70()
     {
         if (vfunction64() == true)
         {
-            return *(float*)&field_34;
+            return field_34;
         }
         return 0.0f;
     }
@@ -305,7 +305,7 @@ float tIndividualShipSystem::vfunction70()
         }
     }
     // HYPOTHESIS: +0x34 holds a float, as in the constructor.
-    *(float*)&field_34 = total;
+    field_34 = total;
     return total;
 }
 
@@ -398,7 +398,7 @@ float tIndividualShipSystem::vfunction73(float param_1, float param_2)
     }
     if (field_45)
     {
-        field_3c += param_1 * *(float*)&field_34 * param_2;
+        field_3c += param_1 * field_34 * param_2;
         if (field_3c > field_38)
         {
             field_3c = field_38;

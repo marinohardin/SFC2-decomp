@@ -305,14 +305,14 @@ unsigned tBaseWeapon::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlag
 {
     static fn_0040ce21_type marker("tBaseWeapon::mStreamOutSystemSpecificData");
     // HYPOTHESIS: tBaseWeapon derives from tRepairableShipSystem; its declaration here has no base yet.
-    return ((tRepairableShipSystem*)this)->tRepairableShipSystem::vfunction23((int)&s, aFlags, (int)mode);
+    return tRepairableShipSystem::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
 // FUNCTION: STARFLEETOP 0x004d76f8
 bool tBaseWeapon::fn_004d76f8()
 {
     if (field_2c)
-        return field_2c->vfunction142();
+        return ((fn_004e20f4_field2c_type*)field_2c)->vfunction142();
     return false;
 }
 
@@ -768,7 +768,7 @@ float tBaseWeapon::vfunction76(float param_1, float param_2)
     if (vfunction46() == 1)
     {
         tBaseWeapon *child;
-        for (child = field_24->first(); child != 0; child = field_24->next(child))
+        for (child = ((fn_004d8219_list*)field_24)->first(); child != 0; child = ((fn_004d8219_list*)field_24)->next(child))
             param_1 = child->vfunction76(param_1, param_2);
         return param_1;
     }
@@ -1028,42 +1028,54 @@ struct fn_004d87e3_target
 
 #include "unsorted/tObject_008f5170.h"
 
-extern float g_0079561c;
+// The class unsorted/fn_00425000.cpp defines; the object at 0x008f5170 is one. Only the method
+// called here is declared.
+struct fn_004255b5_class
+{
+    char fn_00425a18(tEntity* a, tEntity* b, char c);
+};
+
+// MATCH-ONLY: the two comparisons of 0x004d87e3 are inline functions; written in place, the teams
+// are loaded in the other order.
+inline bool fn_004d87e3_sameOr2(int aTeam, int aOther)
+{
+    return aTeam == aOther || gObject_0090be60->fn_00427581(aTeam, aOther) == 2;
+}
+
+inline bool fn_004d87e3_is3(int aTeam, int aOther)
+{
+    return gObject_0090be60->fn_00427581(aTeam, aOther) == 3;
+}
 
 // FUNCTION: STARFLEETOP 0x004d87e3
 int tBaseWeapon::fn_004d87e3(int param_1)
 {
-    fn_004e2b02_ship_type *ship = vfunction33();
-    int result;
-    if (ship == NULL || field_68 > g_0079561c)
+    fn_004e2b02_ship_type *ship = (fn_004e2b02_ship_type*)vfunction33();
+    if (ship == NULL)
+        return 0x20;
+    if (field_68 > 0.0f)
+        return 0x20;
+    if ((fWeaponType < 8 || fWeaponType > 0xe) && fn_004d76f8())
+        return 0x40;
+    fn_004d87e3_target *target;
+    if (fTarget < 0 || fTarget >= 0x4000)
+        target = NULL;
+    else
+        target = (fn_004d87e3_target *)g_008e1090[fTarget];
+    if (ship->vfunction32() || target == NULL)
+        return 0x100;
+    if ((!(target->field_18 & 4) || target->field_1bc < 0 || target->field_1bc > 4 ||
+         (fWeaponType >= 8 && fWeaponType <= 0xc)) &&
+        ((fn_004255b5_class *)&gObject_008f5170)->fn_00425a18((tEntity *)target, (tEntity *)ship, 1))
     {
-        result = 0x20;
+        if (fn_004d87e3_sameOr2(ship->field_60, target->field_60) ||
+            fn_004d87e3_is3(ship->field_60, target->field_60))
+            return 0x80;
+        else
+            return 0x200;
     }
     else
-    {
-      if ((fWeaponType >= 8 && fWeaponType <= 0xe) || !fn_004d76f8())
-      {
-        fn_004d87e3_target *target;
-        if (fTarget < 0 || fTarget >= 0x4000)
-            target = NULL;
-        else
-            target = (fn_004d87e3_target *)g_008e1090[fTarget];
-        if (ship->vfunction32() || target == NULL)
-            return 0x100;
-        if ((!(target->field_18 & 4) || target->field_1bc < 0 || target->field_1bc > 4 ||
-             (fWeaponType >= 8 && fWeaponType <= 0xc)) &&
-            gObject_008f5170.fn_00425a18(target, ship, 1))
-        {
-            if (ship->field_60 == target->field_60 ||
-                gObject_0090be60->fn_00427581(ship->field_60, target->field_60) == 2 ||
-                gObject_0090be60->fn_00427581(ship->field_60, target->field_60) == 3)
-                return 0x80;
-            return 0x200;
-        }
-      }
-      result = 0x40;
-    }
-    return result;
+        return 0x40;
 }
 
 #include <stdio.h>

@@ -63,8 +63,7 @@ public:
     int fn_004dd414();
     void fn_004dd438(float param_1);
 
-    // Offsets 0x04 to 0x14b are tBaseWeapon's members.
-    char pad14c[0x470 - 0x14c];
+    // Offsets 0x04 to 0x46f are tBaseWeapon's members.
     int field_470[4];	// entity IDs, -1 when empty
     float field_480[4];
     float field_490[4];

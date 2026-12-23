@@ -14,14 +14,14 @@ extern tEntityMgr g_008e1060;
 // FUNCTION: STARFLEETOP 0x004ea379
 void tPlasmaDRackTube::fn_004ea379(int param_1, int param_2)
 {
-	// MATCH-ONLY: the dword at +0x478 lies in tPlasmaLauncher's unnamed padding.
-	if (*(int *)&pad14c[0x478 - 0x14c] != 0 && field_488 <= 0.0f)
+	// MATCH-ONLY: the dword at +0x478 lies in the class's unnamed padding.
+	if (*(int *)&pad471[0x478 - 0x471] != 0 && field_488 <= 0.0f)
 	{
 		tNetMsg_kCreateSeeker msg;
 		msg.field_04 = param_1;
 		msg.field_08 = g_008e1060.mGetNextPlayerID();
-		// MATCH-ONLY: the byte at +0xc4 lies in tBaseWeapon's unnamed padding.
-		msg.field_0d = pad_6c[0xc4 - 0x6c];
+		// The low byte of the int at +0xc4.
+		msg.field_0d = field_c4;
 		msg.field_0e = field_fc;
 		msg.field_0c = 5;
 		msg.field_10 = 10;
@@ -38,8 +38,8 @@ bool tPlasmaDRackTube::vfunction134()
 	if (((tShipSystems *)field_2c)->vfunction4() == 0)
 		return false;
 
-	// MATCH-ONLY: the dword at +0x478 lies in tPlasmaLauncher's unnamed padding.
-	return *(int *)&pad14c[0x478 - 0x14c] > 0 && field_10 > 0 && vfunction64() && field_488 <= 0.0f;
+	// MATCH-ONLY: the dword at +0x478 lies in the class's unnamed padding.
+	return *(int *)&pad471[0x478 - 0x471] > 0 && field_10 > 0 && vfunction64() && field_488 <= 0.0f;
 }
 
 // FUNCTION: STARFLEETOP 0x004ea450

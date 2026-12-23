@@ -6,6 +6,8 @@
 
 #include "unsorted/fn_004e20f4_field2c_type.h"
 #include "unsorted/fn_004e2895_field148_type.h"
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tValueBase.h"
 
 class tSFCStream;
 class fn_004e2b02_ship_type;
@@ -33,102 +35,30 @@ struct fn_004d77ec_type
 };
 
 // HYPOTHESIS: tBaseWeapon's constructor (0x004d70eb) takes the first constructor argument.
-// Its bases (tRepairableShipSystem, tIndividualShipSystem, tListMember) are declared only
-// inside game/unsorted/tCloakSystem.cpp, so they are not repeated here.
+// Its bases (tRepairableShipSystem, tIndividualShipSystem) are in tIndividualShipSystem.h, which
+// declares the slots this class does not override.
 // HYPOTHESIS: the argument counts and return registers of the virtual slots are read from the
 // implementations across the vftables of the weapon classes: the immediate of each `ret N`, and
 // whether the result is left in eax, al or st(0). An argument whose type the bodies do not show
 // is an int, a return in eax with no further evidence an int. Every slot from 1 on is typed this
 // way; slot 22 (offset 0x58) is mStreamOutSystemSpecificData, 0x004d76b3 in tBaseWeapon, and
 // slot 23 (offset 0x5c) is 0x00452f40 in tIndividualShipSystem.
-class tBaseWeapon
+class tBaseWeapon : public tRepairableShipSystem
 {
 public:
     tBaseWeapon(int param_1);
     virtual ~tBaseWeapon();
-    virtual void vfunction2();
-    virtual void vfunction3();
-    virtual int vfunction4();
-    virtual int vfunction5();
-    virtual void vfunction6(int param_1);
-    virtual void vfunction7(int param_1);
-    virtual void vfunction8();
-    virtual int vfunction9();
-    // HYPOTHESIS: the slot at offset 0x24 returns the number of banks 0x004e58ec walks.
-    virtual int vfunction10();
-    // HYPOTHESIS: the slot at offset 0x28 returns the number of banks 0x004e230c walks.
-    virtual int vfunction11();
-    virtual void vfunction12(int param_1);
-    virtual int vfunction13();
-    virtual bool vfunction14();
-    virtual bool vfunction15();
-    virtual int vfunction16();
-    virtual int vfunction17();
-    // HYPOTHESIS: the slot at offset 0x44 takes the value 0x00453c60 returns.
-    virtual void vfunction18(int param_1);
-    virtual void vfunction19(int param_1);
-    virtual void vfunction20(int param_1, int param_2);
-    virtual void vfunction21(int param_1, int param_2);
-    virtual unsigned vfunction22(tSFCStream &s, unsigned aFlags, unsigned mode);
     virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
-    virtual unsigned vfunction24(tSFCStream &s, unsigned aFlags, unsigned mode);
-    // HYPOTHESIS: the slots from 25 on are typed from their implementations; 0x004e20f4 calls
-    // those at offsets 0xd8, 0xe0, 0x100, 0x108 and 0x110.
-    virtual bool vfunction25();
-    virtual bool vfunction26();
-    // HYPOTHESIS: the slot at offset 0x68 is a test tShipSystemsExt's 0x0044c9bb compares with true.
-    virtual bool vfunction27();
-    // HYPOTHESIS: the slot at offset 0x6c is a test tShipSystemsExt's 0x0044cab9 compares with true.
-    virtual bool vfunction28();
-    virtual bool vfunction29();
-    virtual bool vfunction30();
-    virtual bool vfunction31();
-    virtual bool vfunction32();
-    // HYPOTHESIS: the slot at offset 0x80 returns the ship that owns the system.
-    virtual fn_004e2b02_ship_type* vfunction33();
-    // HYPOTHESIS: the slot at offset 0x84 returns the system's target; 0x004e55af passes it
-    // with the ship to 0x00424705.
-    virtual tEntity* vfunction34();
-    // HYPOTHESIS: the slot at offset 0x88 is a test tPhaserXBank's 0x004e5958 makes.
-    virtual bool vfunction35();
-    virtual bool vfunction36();
-    virtual int vfunction37();
-    virtual int vfunction38();
-    virtual void vfunction39(float param_1);
-    virtual void vfunction40(int param_1);
-    virtual int vfunction41();
-    virtual void vfunction42(int param_1);
-    virtual int vfunction43();
-    virtual int vfunction44(int param_1);
-    virtual int vfunction45(int param_1);
-    virtual char vfunction46();
-    virtual void vfunction47(int param_1);
-    virtual void vfunction48(int param_1);
-    virtual void vfunction49(int param_1);
-    virtual void vfunction50(int param_1);
     virtual void vfunction51();
     virtual void vfunction52();
     virtual void vfunction53(int param_1);
     virtual void vfunction54(int param_1);
-    virtual void vfunction55(int param_1);
-    virtual int vfunction56();
-    virtual void vfunction57(int param_1);
-    virtual int vfunction58();
-    virtual void vfunction59(int param_1);
-    virtual int vfunction60();
-    virtual void vfunction61(int param_1);
     virtual void vfunction62();
     virtual void vfunction63();
-    // HYPOTHESIS: the slot at offset 0xfc is a test 0x004e28fc makes before firing.
-    virtual bool vfunction64();
     // HYPOTHESIS: the slot at offset 0x100 sets a mode byte; tPhaserXBank's 0x004e562b reads
     // its argument as a char, and 0x004d813c passes it the byte at +0xfc.
     virtual void vfunction65(char param_1);
     virtual char vfunction66();
-    virtual void vfunction67(float param_1);
-    // HYPOTHESIS: the slot at offset 0x10c returns a float that 0x0044c9bb weighs by slot 106.
-    virtual float vfunction68();
-    virtual void vfunction69(float param_1);
     // HYPOTHESIS: the slot at offset 0x114 returns a float that 0x004e23b5 caps its request at.
     virtual float vfunction70();
     // HYPOTHESIS: probably a virtual slot; its vtable index is not established.
@@ -138,37 +68,10 @@ public:
     // HYPOTHESIS: swaps two floats; 0x004d871f.
     void fn_004d871f(float *param_1, float *param_2);
     void fn_004d8732(int *param_1, int *param_2);
-    // Slot 71 (offset 0x118) is tIndividualShipSystem's 0x00436759 in every weapon's vftable: it
-    // stores its float argument at +0x40 (field_40).
-    virtual void vfunction71(float param_1);
-    virtual void vfunction72();
-    virtual float vfunction73(float param_1, float param_2);
     virtual float vfunction74(float param_1, float param_2);
-    virtual float vfunction75(float param_1);
     virtual float vfunction76(float param_1, float param_2);
-    virtual void vfunction77(float param_1);
-    virtual void vfunction78();
-    virtual float vfunction79();
     virtual void vfunction80();
-    virtual void vfunction81();
-    virtual int vfunction82();
-    virtual char vfunction83();
-    virtual void vfunction84(char param_1);
-    virtual int vfunction85();
-    virtual int vfunction86(int param_1);
-    virtual float vfunction87();
-    virtual void vfunction88();
-    virtual void vfunction89();
-    virtual void vfunction90(float param_1, int param_2);
-    virtual void vfunction91(int param_1, int param_2);
-    virtual void vfunction92(int param_1);
-    virtual int vfunction93();
-    virtual void vfunction94(int param_1, int param_2);
-    virtual void vfunction95();
-    virtual bool vfunction96();
-    virtual bool vfunction97();
-    virtual void vfunction98();
-    virtual void vfunction99(int param_1, int param_2);
+    virtual float vfunction95();
     virtual void vfunction100();
     // HYPOTHESIS: the slot at offset 0x190 takes a damage value and a target ID and returns
     // the damage; tPhaserXBank's 0x004e5958 calls it when the target passes its test.
@@ -232,32 +135,13 @@ public:
     virtual void vfunction147();
     // The last slot of the vftable (offset 0x24c); the weapon classes override it.
     virtual void vfunction148();
-    // HYPOTHESIS: members read by vfunction102, placed by offset.
-    char pad_04[8];
-    // HYPOTHESIS: a type id that tPhaserBank's 0x004e2aaa switches on, with values 44 to 49.
-    int field_0c;
-    int field_10;
-    char pad_14[0x18 - 0x14];
-    // HYPOTHESIS: the id 0x00453c60 returns for a name; tESGLance's constructor 0x004ddddd stores
-    // it here.
-    int field_18;
-    char pad_1c[0x24 - 0x1c];
-    // HYPOTHESIS: a list of child weapons, walked by vfunction76.
-    fn_004d8219_list *field_24;
-    char pad_28[4];
-    // HYPOTHESIS: a weapon object at offset 0x2c whose slot 143 (offset 0x238) 0x004d76f8 forwards to.
-    fn_004e20f4_field2c_type *field_2c;
-    char pad_30[4];
-    float field_34;
-    float field_38;
-    float field_3c;
-    float field_40;
-    char pad_44[1];
-    char field_45;
-    char field_46;
-    char pad_47[0x21];
-    float field_68;
-    char pad_6c[0x5c];
+    // HYPOTHESIS: the two value objects, as in tBatterySystem; the destructor (0x004d73a1)
+    // destroys them. slot 139 returns the first one's address.
+    tValue<long> field_80;
+    tMinMaxFloat field_9c;
+    float field_c0;
+    // -1 until set; the messages that create a shot carry its low byte.
+    int field_c4;
     // The target's bearing from the ship's heading, 0x2000 to the circle: 0x004d8057 stores it and
     // 0x004d7fa3 tests it against the arcs.
     short field_c8;

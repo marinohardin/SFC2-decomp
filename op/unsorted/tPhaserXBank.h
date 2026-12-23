@@ -17,6 +17,8 @@ public:
     int fn_004e5958(int param_1);
     // HYPOTHESIS: turns a step and a range into damage; 0x004e5958 calls it.
     int fn_004e5c2f(int param_1, int param_2);
+    // HYPOTHESIS: called on this with the float returned by fn_004d786e.
+    void fn_004e5c80(float param_1);
     virtual int vfunction101(int param_1, int param_2);
     virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
     virtual void vfunction105(int param_1);
@@ -44,8 +46,7 @@ public:
     virtual float vfunction116(unsigned char param_1);
     virtual float vfunction118(unsigned char param_1);
 
-    // Offsets 0x04 to 0x14b are tBaseWeapon's members.
-    char pad14c[0x470 - 0x14c];
+    // Offsets 0x04 to 0x46f are tBaseWeapon's members.
     float field_470[4];
     bool field_480;
     char pad481[0x484 - 0x481];

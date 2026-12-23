@@ -46,13 +46,13 @@ tHeavyPhotonTube::tHeavyPhotonTube(int param_1, fn_004e1e99_arg* param_2)
 // FUNCTION: STARFLEETOP 0x004e0094
 void tHeavyPhotonTube::vfunction124(int param_1)
 {
-	float& level = fMainWeaponPowerRequest;
-	float rest = (4 - param_1) * level;
+	float rest = (4 - param_1) * fMainWeaponPowerRequest;
 	fHolding = param_1;
 	// Slot 71 takes a float, as tBaseWeapon declares it (tIndividualShipSystem's 0x00436759).
-	// MATCH-ONLY: without the (float) cast the reference is folded into the member accesses.
+	// MATCH-ONLY: the (float) cast keeps the member's address in a register for both reads.
 
-	vfunction71((float)(level * 0.5f) * param_1);
+
+	vfunction71((float)(fMainWeaponPowerRequest * 0.5f) * param_1);
 	field_34 = rest;
 }
 
@@ -202,8 +202,8 @@ float tHeavyPhotonTube::vfunction120(unsigned char param_1)
 {
 	if (param_1 <= field_470)
 	{
-		// HYPOTHESIS: the byte at tBaseWeapon offset 0x30, in its pad_30.
-		if (pad_30[0] == 1)
+		// HYPOTHESIS: the byte at tBaseWeapon offset 0x30, field_30.
+		if (field_30 == 1)
 			return g_007a77dc;
 		return g_007a77dc * 0.5f;
 	}

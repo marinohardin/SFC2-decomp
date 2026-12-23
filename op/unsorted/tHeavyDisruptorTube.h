@@ -33,13 +33,17 @@ public:
 	// 0x004dfbf9, vftable offset 0x1dc.
 	virtual float vfunction120(unsigned char param_1);
 
+	// 0x004dfd58, vftable offset 0x21c.
+	virtual int vfunction136(char param_1);
+	// HYPOTHESIS: called on this with the float returned by fn_004d786e.
+	void fn_004dfc16(float param_1);
+
 	// 0x004df88b, vftable offset 0x234.
 	virtual float vfunction142(char param_1, unsigned char param_2);
 	// 0x004df8e4, vftable offset 0x238.
 	virtual float vfunction143(char param_1, unsigned char param_2);
 
-	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x470 - 0x14c];
+	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 	// HYPOTHESIS: inclusive upper bound for vfunction120's argument.
 	unsigned char field_470;
 	char pad471[0x478 - 0x471];
