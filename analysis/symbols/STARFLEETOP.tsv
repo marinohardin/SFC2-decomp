@@ -726,7 +726,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00412f08	function	fn_00412f08		??0tPoint3@@QAE@ABU0@@Z	add		none
 0x00412f21	function	fn_00412f21		?fn_00412f21@@YAMXZ	claim		none
 0x00412f28	function	fn_00412f28		?fn_00412f28@@YAMXZ	claim		none
-0x00412f67	function	tPhysicalEntity::tPhysicalEntity	tPhysicalEntity	??0tPhysicalEntity@@QAE@XZ	add		rtti
+0x00412f67	function	tPhysicalEntity::tPhysicalEntity	tPhysicalEntity	??0tPhysicalEntity@@QAE@XZ	claim		rtti
 0x004130b4	function	tPhysicalEntity::scalar_deleting_destructor	tPhysicalEntity				rtti
 0x004130d0	function	fn_004130d0	tPhysicalEntity	?fn_004130d0@tPhysicalEntity@@QAE?AUtPoint3@@XZ	claim		none
 0x004130f1	function	fn_004130f1	tPhysicalEntity	?fn_004130f1@tPhysicalEntity@@QAE?AUtPoint3@@XZ	claim		none

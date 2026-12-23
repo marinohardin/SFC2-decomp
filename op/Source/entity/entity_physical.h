@@ -121,6 +121,8 @@ public:
 class tDynamicMemoryFreeList
 {
 public:
+	// The constructor of tPhysicalEntity (0x00412f67) holds it inline.
+	tDynamicMemoryFreeList();
 	// HYPOTHESIS: an inline destructor that empties the list; the destructor 0x00413de0
 	// stores this vftable and calls mClearList (slot 18) directly for the member at 0x1a4.
 	virtual ~tDynamicMemoryFreeList();
@@ -151,6 +153,13 @@ public:
 	tListMember *field_0x8;
 	long field_0xc;
 };
+
+inline tDynamicMemoryFreeList::tDynamicMemoryFreeList()
+{
+	field_0xc = 0;
+	field_0x4 = 0;
+	field_0x8 = 0;
+}
 
 // The original also holds an instance (0x00407cf1, with its deleting destructor 0x00407d14),
 // claimed here; one definition, the same in every unit, so every copy is a COMDAT any will do.
@@ -306,7 +315,14 @@ public:
 	// global at 0x00c7c140, which it stores at 0xdc.
 	tMatrix field_0x98;
 	int field_0xdc;
-	char field_0xe0[0x20];
+	// Three 2-byte members and two points, as the constructor (0x00412f67) clears them.
+	// 0x00413112 keeps the previous value of the first point in the second.
+	short field_0xe0;
+	short field_0xe2;
+	short field_0xe4;
+	tPoint3 field_0xe6;
+	tPoint3 field_0xf2;
+	char field_0xfe[0x2];
 	// HYPOTHESIS: an array of field_0x10c ints, allocated when reading.
 	int *field_0x100;
 	int field_0x104;
