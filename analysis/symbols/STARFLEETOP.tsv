@@ -8940,7 +8940,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00536a12	function	tETrait_ElectricSpark::~tETrait_ElectricSpark	tETrait_ElectricSpark				rtti
 0x00536a3f	function	fn_00536a3f	tETrait_ElectricSpark	?vfunction4@tETrait_ElectricSpark@@UAEXXZ	claim		vtable
 0x00536b45	function	fn_00536b45	tETrait_ElectricSpark	?vfunction3@tETrait_ElectricSpark@@UAEXPAX@Z	claim		vtable
-0x00536d3d	function	fn_00536d3d	tETrait_ElectricSpark				vtable
+0x00536d3d	function	fn_00536d3d	tETrait_ElectricSpark	?vfunction5@tETrait_ElectricSpark@@UAEHHPAUtPoint3@@PAM@Z	claim		vtable
 0x00536e8e	function	fn_00536e8e					none
 0x00536e98	function	fn_00536e98		?fn_00536e98@@YAXXZ	claim		none
 0x00536eae	function	tETrait_Creator_ElectricSpark::tETrait_Creator_ElectricSpark	tETrait_Creator_ElectricSpark				rtti

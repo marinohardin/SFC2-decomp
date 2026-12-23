@@ -94,3 +94,54 @@ void tETrait_ElectricSpark::vfunction3(void *a)
 	}
 	device->vfunction49(1);
 }
+
+// HYPOTHESIS: a float constant (points per unit of length) at a fixed exe address.
+extern float g_00795bf4;
+
+// FUNCTION: STARFLEETOP 0x00536d3d
+int tETrait_ElectricSpark::vfunction5(int aMode, tPoint3 *aPoint, float *aValue)
+{
+	switch (aMode)
+	{
+	case 1:
+	{
+		field_20= g_00c7c150;
+		field_28 = aPoint[0];
+		field_34 = aPoint[1];
+		field_40 = field_34 - field_28;
+		field_4c = *aValue;
+		field_1c = field_40.mLength() * g_00795bf4;
+		if (field_1c < 2)
+		{
+			field_1c = 0;
+			return 0;
+		}
+		field_18 = new tPoint3[field_1c];
+		if (!field_18)
+		{
+			field_1c = 0;
+			return 0;
+		}
+		field_40 /= field_1c - 1;
+		field_10 = field_40.mLength();
+		field_14 = new float[field_1c];
+		if (!field_14)
+		{
+			delete field_18;
+			field_1c = 0;
+			return 0;
+		}
+		// Half a sine wave: the two ends of the spark stay in place.
+		for (int i = 0; i < field_1c; i++)
+			field_14[i] = Sine(i * kAngle180 / (field_1c - 1));
+		break;
+	}
+
+	case 0x1000:
+		// HYPOTHESIS: this mode passes the matrix callback and its argument in the two pointers
+		field_50 = (fn_00536b45_Callback)aPoint;
+		field_54 = aValue;
+		break;
+	}
+	return 1;
+}

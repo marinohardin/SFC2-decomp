@@ -13,7 +13,7 @@ typedef tMatrix *(*fn_00536b45_Callback)(void *);    // hands slot 2 (0x00536b45
 // 0x00536d3d, 0x005369f0). Slot 3 rebuilds the points at +0x18 on every update: point i is
 // +0x28 plus i times +0x40, moved by a random offset of +0x10 times entry i of the table at
 // +0x14. Slot 2 draws the points and calls the function at +0x50 with +0x54, which fills RTTI's
-// estimate of the size (0x58). HYPOTHESIS: the members are typed from slots 2 and 3 alone.
+// estimate of the size (0x58). HYPOTHESIS: the members are typed from slots 2, 3 and 4 alone.
 class tETrait_ElectricSpark : public tETrait
 {
 public:
@@ -29,7 +29,7 @@ public:
     int     field_1c;   // the number of points
     double  field_20;   // the start time
     tPoint3 field_28;   // the first point
-    char    field_34[0xc];
+    tPoint3 field_34;   // the last point
     tPoint3 field_40;   // the step from one point to the next
     float   field_4c;   // how long the spark lasts
     fn_00536b45_Callback field_50;  // without it, slot 2 asks the entity for the matrix
