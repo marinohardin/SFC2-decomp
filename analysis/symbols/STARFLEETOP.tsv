@@ -18921,7 +18921,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b3330	function	fn_006b3330	tSysMemSurf				vtable
 0x006b3340	function	fn_006b3340	tD3DViewSurfMgr				vtable
 0x006b3350	function	fn_006b3350	tListMemberWithHandle				vtable
-0x006b3360	function	tDDSurfMgr::mResetDataMembers	tDDSurfMgr	?mResetDataMembers@tDDSurfMgr@@IAEXXZ	add		sdk
+0x006b3360	function	tDDSurfMgr::mResetDataMembers	tDDSurfMgr	?mResetDataMembers@tDDSurfMgr@@IAEXXZ	claim		sdk
 0x006b3440	function	fn_006b3440	tDDSurfMgr	??_GtDDSurfMgr@@UAEPAXI@Z	add		none
 0x006b37b0	function	tDDSurfMgr::mDone	tDDSurfMgr	?mDone@tDDSurfMgr@@UAEXXZ	add		sdk
 0x006b3e10	function	fn_006b3e10	tDDSurfMgr	?mInitInterfaces@tDDSurfMgr@@IAEEXZ	claim		none

@@ -94,42 +94,42 @@ const char* D3DErrorCodeToString(HRESULT hr);
 // mInitInterfaces on its original line numbers, which its error reports carry. (A #line
 // past the end of the file leaves the compiler's listing without line records.)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x006b3360
+void tDDSurfMgr::mResetDataMembers() throw()
+{
+    fFlag0 = 0;
+    fFlag1 = 0;
+    fFlag2 = 0;
+    fFlag3 = 0;
+    fFlag4 = 0;
+    m00c[0] = 0;
+    m20c[0] = 0;
+    m40c[0] = 0;
+    m614 = 0;
+    fDD = NULL;
+    fDD2 = NULL;
+    m620 = NULL;
+    memset(&m624, 0, sizeof(m624));
+    fDDFront = NULL;
+    m6a4 = NULL;
+    memset(&m6a8, 0, sizeof(m6a8));
+    m724 = 0;
+    m728 = 0;
+    m72c = NULL;
+    m730 = 0;
+    fCoopLevel = 0;
+    m738 = 0;
+    m73c = 0;
+    m740 = 0;
+    m744 = 0;
+    memset(&m748, 0, sizeof(m748));
+    m758 = NULL;
+    fOldWndProc = NULL;
+    fHWnd = NULL;
+    m760 = 0;
+    m764 = 0;
+    m75c = 1;
+}
 
 
 
