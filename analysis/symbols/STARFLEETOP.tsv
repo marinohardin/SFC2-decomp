@@ -18901,11 +18901,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b2710	function	fn_006b2710	tGDISurface				vtable
 0x006b2720	function	tGDISurface::mSetPaletteEntries	tGDISurface				sdk
 0x006b27c0	function	tGDISurface::mGetPaletteEntries	tGDISurface				sdk
-0x006b29c0	function	tGDISurfMgr::mInitBackBuffer	tGDISurfMgr				sdk
+0x006b29c0	function	tGDISurfMgr::mInitBackBuffer	tGDISurfMgr	?mInitBackBuffer@tGDISurfMgr@@IAEEIII@Z	add		sdk
 0x006b2a95	function	fn_006b2a95					none
-0x006b2ad0	function	tGDISurfMgr::mInitWindowed	tGDISurfMgr				sdk
-0x006b2b30	function	tGDISurfMgr::mDone	tGDISurfMgr				sdk
-0x006b2e40	function	tGDISurfMgr::mCreateSurface	tGDISurfMgr				sdk
+0x006b2ad0	function	tGDISurfMgr::mInitWindowed	tGDISurfMgr	?mInitWindowed@tGDISurfMgr@@UAEEIIIPAX0@Z	add		sdk
+0x006b2b30	function	tGDISurfMgr::mDone	tGDISurfMgr	?mDone@tGDISurfMgr@@UAEXXZ	add		sdk
+0x006b2e40	function	tGDISurfMgr::mCreateSurface	tGDISurfMgr	?mCreateSurface@tGDISurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z	add		sdk
 0x006b3196	function	fn_006b3196					none
 0x006b31c5	function	fn_006b31c5					none
 0x006b31d9	function	fn_006b31d9					none
