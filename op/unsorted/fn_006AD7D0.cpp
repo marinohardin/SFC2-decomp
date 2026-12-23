@@ -1,6 +1,70 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_006AD7D0.cpp
 // Functions: 0x006ad7d0 to 0x006adf80, 9 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+
+#include "unsorted/tEdge.h"
+
+// Added to a double, these leave its value in the low word of the sum: as a rounded integer
+// (1.5 * 2^52), and as fixed point with 19 fraction bits (1.5 * 2^33).
+extern const double g_007b96e0;
+extern const double g_007b96e8;
+
+// FUNCTION: STARFLEETOP 0x006ad890
+void tEdge::mNewLeft()
+{
+	long *start = g_00c7c564;
+	long *end = (start < g_00c7c55c) ? start + 9 : g_00c7c554;
+	g_00c7c564 = end;
+
+	field_0000 = ((end[1] + 0x7ffff) >> 19) - ((start[1] + 0x7ffff) >> 19);
+	if (field_0000 > 0)
+	{
+		// HYPOTHESIS: unions; the original's frame is not aligned, as it would be for double locals.
+		union {
+			double d;
+			long l;
+		} ldxdy, ldudy, ldvdy, ldrdy, ldwdy;
+
+		double dy = 1.0 / (end[1] - start[1]);
+		ldxdy.d = (end[0] - start[0]) * dy + g_007b96e8;
+		ldudy.d = (end[3] - start[3]) * dy + g_007b96e8;
+		ldvdy.d = (end[4] - start[4]) * dy + g_007b96e8;
+		ldrdy.d = (end[8] - start[8]) * dy + g_007b96e8;
+		ldwdy.d = (end[2] - start[2]) * dy + g_007b96e8;
+		field_0004 = ldxdy.l;
+		field_000c = ldudy.l;
+		field_0010 = ldvdy.l;
+		field_0014 = ldrdy.l;
+		field_0008 = ldwdy.l;
+
+		// from the vertex down to the first whole line
+		long preStep = ((start[1] + 0x7ffff) & 0xfff80000) - start[1];
+		if (preStep)
+		{
+			union {
+				double d;
+				long l;
+			} ddxdy, ddudy, ddvdy, ddrdy, ddwdy;
+
+			double step = preStep;
+			ddxdy.d = ldxdy.l * step * (1.0 / 524288.0) + g_007b96e0;
+			field_0020 = start[0] + ddxdy.l;
+			ddudy.d = ldudy.l * step * (1.0 / 524288.0) + g_007b96e0;
+			field_0024 = start[3] + ddudy.l;
+			ddvdy.d = ldvdy.l * step * (1.0 / 524288.0) + g_007b96e0;
+			field_0028 = start[4] + ddvdy.l;
+			ddrdy.d = ldrdy.l * step * (1.0 / 524288.0) + g_007b96e0;
+			field_002c = start[8] + ddrdy.l;
+			ddwdy.d = ldwdy.l * step * (1.0 / 524288.0) + g_007b96e0;
+			field_0038 = start[2] + ddwdy.l;
+		}
+		else
+		{
+			field_0020 = start[0];
+			field_0024 = start[3];
+			field_0028 = start[4];
+			field_002c = start[8];
+			field_0038 = start[2];
+		}
+	}
+}
