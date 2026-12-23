@@ -39,6 +39,21 @@ tQueue<tDir>::~tQueue()
 		pop();
 }
 
+// HYPOTHESIS: as above, the original's push is the template's.
+// FUNCTION: STARFLEETOP 0x0061fdf0
+void tQueue<tDir>::push( tDir &item )
+{
+	fn_QueueNode	*node = new fn_QueueNode( item );
+
+	if ( f_04 )
+	{
+		f_08->fNext = node;
+		f_08 = node;
+	}
+	else
+		f_04 = f_08 = node;
+}
+
 // HYPOTHESIS: as above, the deleting destructor (at 0x006204c0, not claimed) has this body
 // expanded in the original.
 // FUNCTION: STARFLEETOP 0x0061fec0
