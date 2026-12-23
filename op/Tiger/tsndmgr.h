@@ -7,7 +7,55 @@
 #include "Tiger/tgSound.h"	// eSoundChannelStatus and the channel types
 #include "unsorted/tRegisteredAudioType.h"
 
-class tAFPlayInfo;
+// HYPOTHESIS: fields as mInit stores them, names not recovered; virtuals in the order of the exe's vtable at 0x007b77c8, named from the SDK library.
+class tAFPlayInfo
+{
+public:
+	tAFPlayInfo( void );
+	virtual	double	mGetMinimumDelay	( void );
+	virtual	void	mSetMinimumDelay	( double delay );
+	virtual	double	mGetMaximumDelay	( void );
+	virtual	void	mSetMaximumDelay	( double delay );
+	virtual	unsigned char	mIsThisInThisThreshold	( long value );
+	virtual	unsigned char	mIsThisInThisGroup	( long value );
+	virtual	unsigned char	mAreWeDolby	( void );
+	virtual	unsigned char	mAreWe3D	( void );
+	virtual	void	mIncreaseRandomCount	( void );
+	virtual	void	mDecreaseRandomCount	( void );
+	virtual	long	mGetRandomFrequency	( void );
+	virtual	long	mGetRandomVolume	( void );
+	virtual	long	mGetAcualIndexOffsetIfRandom	( void );
+	virtual	unsigned long	mGetActualAudioFileIndex	( void );
+	virtual	unsigned long	mGetActualChannelGroupIndex	( void );
+	virtual	void	mSetActualAudioFileIndex	( unsigned long index );
+	virtual	void	mSetActualChannelGroupIndex	( unsigned long index );
+	virtual	void	mInit	( long, char *, char *, char *, long, long, long, long, double, double, unsigned long, unsigned long, unsigned char, unsigned char, long );
+	virtual	iTruth	mAddClass	( long theClass );
+	virtual	long	mGetNumberOfClasses	( void );
+	virtual	long *	mGetClasses	( void );
+	virtual	long	mGetNextInSequence	( void );
+	virtual	void	mSetNextInSequence	( long next );
+	tAFPlayInfo &	operator=	( tAFPlayInfo &other );
+	long			field_0x8;	// HYPOTHESIS: 0x4 is the alignment gap VC6 leaves after the vtable pointer for the doubles.
+	char			field_0xc[0x20];
+	char			field_0x2c[0x20];
+	char			field_0x4c[0x40];
+	long			field_0x8c;
+	long			field_0x90;
+	long			field_0x94;
+	long			field_0x98;
+	char			fUnknown_009c[0x4];
+	double			field_0xa0;
+	double			field_0xa8;
+	long			field_0xb0;
+	unsigned long	field_0xb4;
+	unsigned long	field_0xb8;
+	long			field_0xbc;
+	unsigned char	field_0xc0;
+	unsigned char	field_0xc1;
+	long			field_0xc4[4];	// HYPOTHESIS: a list of up to four classes at 0xc4 and its count at 0xd4, from mAddClass.
+	long			field_0xd4;
+};
 
 // HYPOTHESIS: declared as far as the sound units need it. The virtuals follow the exe's vtable;
 // the callers in Tiger/taudiopriority.cpp agree: tClassTrackingInfo::mGetPriority calls
