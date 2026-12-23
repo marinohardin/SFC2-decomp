@@ -3,11 +3,7 @@
 #include "unsorted/tGLRectI.h"
 #include "unsorted/fn_006B7000.h"
 
-// HYPOTHESIS: declared as unsorted/fn_006B5FE0.cpp defines it. The call below shows the real
-// parameters: a const tGLPixFmt&, a tGLSurface *, an unsigned char (pushed without a mask) and an
-// unsigned int. With those types mSetImageData is exact.
-class fn_006b5ff0_surface;
-void *CompressSprite( int param_1, fn_006b5ff0_surface *surface, int param_3, int param_4 );    // 0x006b5ff0
+void *CompressSprite( const tGLPixFmt& pixFmt, tGLSurface *surface, unsigned char param_3, unsigned int param_4 );    // 0x006b5ff0
 
 // FUNCTION: STARFLEETOP 0x006a6780
 void tGLSprite::mResetDataMembers()
@@ -47,7 +43,7 @@ unsigned char tGLSprite::mSetImageData( const tGLPixFmt& pixFmt, tGLSurface *sur
 
 	mDone();
 
-	void *data = CompressSprite( (int)&pixFmt, (fn_006b5ff0_surface *)surface, param_3, param_4 );
+	void *data = CompressSprite( pixFmt, surface, param_3, param_4 );
 	if( !data )
 		return 0;
 
