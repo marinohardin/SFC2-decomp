@@ -8318,12 +8318,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00520fb1	function	tAIDesignateTargetsCalc::scalar_deleting_destructor	tAIDesignateTargetsCalc				rtti
 0x00520fcd	function	fn_00520fcd		??_F?$list@PAXV?$allocator@PAX@std@@@std@@QAEXXZ	add		none
 0x00520fea	function	tAIDesignateTargetsCalc::~tAIDesignateTargetsCalc	tAIDesignateTargetsCalc				rtti
-0x00521041	function	fn_00521041	tAIDesignateTargetsCalc				vtable
+0x00521041	function	fn_00521041	tAIDesignateTargetsCalc	?vfunction6@tAIDesignateTargetsCalc@@UAEXXZ	claim		vtable
 0x00521149	function	fn_00521149	tAIDesignateTargetsCalc				vtable
 0x00521342	function	fn_00521342					none
 0x00521450	function	fn_00521450	tAIEntryOwner	?fn_00521450@tAIEntryOwner@@QAEHPAVtAIEntryTable@@PAVtAIIdList@@1@Z	claim		none
 0x00521530	function	fn_00521530		?fn_00521530@@YGII@Z	claim		none
-0x00521549	function	fn_00521549					none
+0x00521549	function	fn_00521549		?fn_00521549@tAIDesignateTargetsCalc@@QAEXJJJPAUIdList@tAIUnitData@@PAUCommandList@3@01PAUtList@3@PAUfn_005717f7_vector@@J@Z	add		none
 0x005218c3	function	fn_005218c3		??1fn_005218c3_owner@@QAE@XZ	claim		none
 0x005218f9	function	fn_005218f9		?fn_005218f9@fn_005218f9_owner@@QAEXPAVtAIEntryTable@@PAVfn_005218f9_node@@@Z	claim		none
 0x00521965	function	fn_00521965		?fn_00521965@@YG_NPBM@Z	claim		none
