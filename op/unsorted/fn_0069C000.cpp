@@ -253,3 +253,14 @@ void tMatrix::mTransform(tPoint4 &out, const tPoint3 &in) const
 		BestTransform((float *)this, (float *)&in, (float *)&out);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0069cae0
+void tMatrix::mTransform3x3(tPoint3 &out, const tPoint3 &in) const
+{
+	const float x = in.x;
+	const float y = in.y;
+	const float z = in.z;
+	out.x = fM[0][0] * x + fM[0][1] * y + fM[0][2] * z;
+	out.y = fM[1][0] * x + fM[1][1] * y + fM[1][2] * z;
+	out.z = fM[2][0] * x + fM[2][1] * y + fM[2][2] * z;
+}

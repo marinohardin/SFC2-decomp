@@ -18518,7 +18518,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069c970	function	tMatrix::mTransform	tMatrix	?mTransform@tMatrix@@QBEXAAUtPoint3@@@Z	claim		sdk
 0x0069c9d0	function	tMatrix::mTransform	tMatrix	?mTransform@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	claim		sdk
 0x0069ca30	function	tMatrix::mTransform	tMatrix	?mTransform@tMatrix@@QBEXAAUtPoint4@@ABUtPoint3@@@Z	claim		sdk
-0x0069cae0	function	tMatrix::mTransform3x3	tMatrix	?mTransform3x3@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	add		sdk
+0x0069cae0	function	tMatrix::mTransform3x3	tMatrix	?mTransform3x3@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	claim		sdk
 0x0069cb40	function	tMatrix::mInverseTransform	tMatrix	?mInverseTransform@tMatrix@@QBEXAAUtPoint3@@@Z	add		sdk
 0x0069cbc0	function	tMatrix::mInverseTransform	tMatrix	?mInverseTransform@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	add		sdk
 0x0069cc40	function	tMatrix::mInverseTransform3x3	tMatrix	?mInverseTransform3x3@tMatrix@@QBEXAAUtPoint3@@ABU2@@Z	add		sdk
