@@ -18708,7 +18708,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a6710	function	fn_006a6710	twView3DMgrDLL				vtable
 0x006a6740	function	twView3DMgrDLL::mFreeView3D	twView3DMgrDLL	?mFreeView3D@twView3DMgrDLL@@UAEPAVtView3D@@PAUtView3DInfo@@@Z	claim		claim
 0x006a6780	function	tGLSprite::mResetDataMembers	tGLSprite	?mResetDataMembers@tGLSprite@@MAEXXZ	claim		claim
-0x006a67b0	function	tGLSprite::mDone	tGLSprite	?mDone@tGLSprite@@UAEXXZ	add		sdk
+0x006a67b0	function	tGLSprite::mDone	tGLSprite	?mDone@tGLSprite@@UAEXXZ	claim		sdk
 0x006a6800	function	tGLSprite::mSetImageData	tGLSprite	?mSetImageData@tGLSprite@@UAEEABVtGLPixFmt@@PAVtGLSurface@@EI@Z	add		sdk
 0x006a6930	function	fn_006a6930	tGLSprite	?mGetRefPtX@tGLSprite@@UAEHXZ	add		vtable
 0x006a6940	function	fn_006a6940	tGLSprite	?mGetRefPtY@tGLSprite@@UAEHXZ	add		vtable
