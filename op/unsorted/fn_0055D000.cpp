@@ -69,15 +69,15 @@ void fn_0055d29c_owner::fn_0055d29c(const std::string & a1)
 	m_20 = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0055d2b3_owner
-{
-public:
-	int * fn_0055d2b3();
+// The class is in unsorted/fn_0055d2b3_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_0055d2b3_owner.h"
 
-	char	pad00[0x20];
-	int	m_20;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055d2b3
 int * fn_0055d2b3_owner::fn_0055d2b3()

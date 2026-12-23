@@ -2,14 +2,31 @@
 
 // The class is in unsorted/tFighterSpecEntry.h; empty lines keep the line numbers.
 #include "unsorted/tFighterSpecEntry.h"
+#include "unsorted/tCurrentTime.h"
+#include "unsorted/fn_0055d2b3_owner.h"
+#include "unsorted/fn_0053434b_object.h"
+#include "unsorted/tState_Tactical.h"
+long __fastcall fn_0054deec(char* param_1);
+using tState_Namespace_Tactical::tCameraMgrEx;
 
-
-
-
-
-
-
-
+// HYPOTHESIS: the callees below are claimed on five different classes; the argument's real class,
+// which has them all, is not identified, hence the casts.
+// FUNCTION: STARFLEETOP 0x0058a100
+tFighterSpecEntry::tFighterSpecEntry(const void* param_1)
+{
+    if (param_1 != 0)
+    {
+        field_0c = ((tCurrentTime*)param_1)->fn_0055f269();
+        field_10 = *(const std::string*)((fn_0055d2b3_owner*)param_1)->fn_0055d2b3();
+        field_38 = fn_0054deec((char*)param_1);
+        field_40 = ((const fn_0053434b_object*)param_1)->fn_0053434b();
+        field_44 = ((tCameraMgrEx*)param_1)->tCameraMgrEx::vfunction9();
+    }
+    else
+    {
+        fn_0058a2e5();
+    }
+}
 
 // FUNCTION: STARFLEETOP 0x0058a1f6
 fn_0058a1f6_element::fn_0058a1f6_element() : field_04(), field_14()
@@ -24,9 +41,6 @@ void fn_0058a239_emit_array_destructor()
 {
     fn_0058a1f6_element elements[5];
 }
-
-
-
 
 
 

@@ -10,15 +10,15 @@
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/fn_00571a58_owner.h"
 
-// HYPOTHESIS: owning class unknown; only the long at +0x44 is evidenced.
-class fn_0053434b_object
-{
-public:
-    long fn_0053434b() const;
+// The class is in unsorted/fn_0053434b_object.h; empty lines keep the line numbers.
+#include "unsorted/fn_0053434b_object.h"
 
-    char field_00[0x44];
-    long field_44;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0053434b
 long fn_0053434b_object::fn_0053434b() const
