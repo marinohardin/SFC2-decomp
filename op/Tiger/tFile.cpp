@@ -59,9 +59,9 @@ void tFile::mInit( void )
 			gArtDir = gAssetsDir.mGetNamedDir( tString( "Art" ) );
 			// MATCH-ONLY: the cast to the base, here and for gQ3Dir, skips one level of tDir's
 			// assignment; the original expands all six in line, and the build stops after four.
-			(fn_SessionCookie&)gMoviesDir = gAssetsDir.mGetNamedDir( tString( "Movies" ) );
+			(tCookie&)gMoviesDir = gAssetsDir.mGetNamedDir( tString( "Movies" ) );
 		}
-		(fn_SessionCookie&)gQ3Dir = gAppDir.mGetNamedDir( tString( "Q3" ) );
+		(tCookie&)gQ3Dir = gAppDir.mGetNamedDir( tString( "Q3" ) );
 	}
 	std::vector<tDir> dirs;
 	dirs.push_back( gAppDir );

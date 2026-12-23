@@ -173,6 +173,36 @@ void tMatrix::mRotZRadians(const float radians)
 	fIdentity = kFalse;
 }
 
+// FUNCTION: STARFLEETOP 0x0069c7c0
+void tMatrix::mScale(const float x, const float y, const float z)
+{
+	if (fIdentity)
+	{
+		fM[0][0] = x;
+		fM[1][1] = y;
+		fM[2][2] = z;
+	}
+	else
+	{
+		fM[0][0] = x * fM[0][0];
+		fM[0][1] = y * fM[0][1];
+		fM[0][2] = z * fM[0][2];
+		fM[1][0] = x * fM[1][0];
+		fM[1][1] = y * fM[1][1];
+		fM[1][2] = z * fM[1][2];
+		fM[2][0] = x * fM[2][0];
+		fM[2][1] = y * fM[2][1];
+		fM[2][2] = z * fM[2][2];
+		if (!f3x4)
+		{
+			fM[3][0] = x * fM[3][0];
+			fM[3][1] = y * fM[3][1];
+			fM[3][2] = z * fM[3][2];
+		}
+	}
+	fIdentity = kFalse;
+}
+
 // FUNCTION: STARFLEETOP 0x0069c870
 void tMatrix::mTranslate(const float x, const float y, const float z)
 {
@@ -265,6 +295,17 @@ void tMatrix::mTransform3x3(tPoint3 &out, const tPoint3 &in) const
 	out.z = fM[2][0] * x + fM[2][1] * y + fM[2][2] * z;
 }
 
+// FUNCTION: STARFLEETOP 0x0069cb40
+void tMatrix::mInverseTransform(tPoint3 &p) const
+{
+	const tPoint3 d(p.x - fM[0][3], p.y - fM[1][3], p.z - fM[2][3]);
+	// MATCH-ONLY: y alone in a local, which gives the original's order of the three columns.
+	const float y = fM[0][1] * d.x + fM[1][1] * d.y + fM[2][1] * d.z;
+	p.mSet(fM[0][0] * d.x + fM[1][0] * d.y + fM[2][0] * d.z,
+		y,
+		fM[0][2] * d.x + fM[1][2] * d.y + fM[2][2] * d.z);
+}
+
 // FUNCTION: STARFLEETOP 0x0069cbc0
 void tMatrix::mInverseTransform(tPoint3 &out, const tPoint3 &in) const
 {
@@ -274,4 +315,25 @@ void tMatrix::mInverseTransform(tPoint3 &out, const tPoint3 &in) const
 	out.mSet(fM[0][0] * kIn.x + fM[1][0] * kIn.y + fM[2][0] * kIn.z,
 		y,
 		fM[0][2] * kIn.x + fM[1][2] * kIn.y + fM[2][2] * kIn.z);
+}
+
+// HYPOTHESIS: 0x00c74058, the processor's version of the function below; the name is descriptive,
+// after BestTransform.
+extern void (*BestInverseTransform3x3)(float *, float *, float *);
+
+// FUNCTION: STARFLEETOP 0x0069cc40
+void tMatrix::mInverseTransform3x3(tPoint3 &out, const tPoint3 &in) const
+{
+	if (!BestInverseTransform3x3)
+	{
+		// MATCH-ONLY: y alone in a local, as in mInverseTransform.
+		const float y = fM[0][1] * in.x + fM[1][1] * in.y + fM[2][1] * in.z;
+		out.mSet(fM[0][0] * in.x + fM[1][0] * in.y + fM[2][0] * in.z,
+			y,
+			fM[0][2] * in.x + fM[1][2] * in.y + fM[2][2] * in.z);
+	}
+	else
+	{
+		BestInverseTransform3x3((float *)this, (float *)&in, (float *)&out);
+	}
 }

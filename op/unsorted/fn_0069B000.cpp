@@ -76,6 +76,13 @@ tPoint3 &tPoint3::operator*=(const float d)
 	return(*this);
 }
 
+// FUNCTION: STARFLEETOP 0x0069b2e0
+tPoint3 tPoint3::operator/(const float d) const
+{
+	tPoint3 r(x / d, y / d, z / d);
+	return(r);
+}
+
 // FUNCTION: STARFLEETOP 0x0069b320
 tPoint3 &tPoint3::operator/=(const float d)
 {
@@ -83,6 +90,12 @@ tPoint3 &tPoint3::operator/=(const float d)
 	y /= d;
 	z /= d;
 	return(*this);
+}
+
+// FUNCTION: STARFLEETOP 0x0069b350
+unsigned char tPoint3::operator!=(const tPoint3 &a) const
+{
+	return(x != a.x || y != a.y || z != a.z);
 }
 
 // STARFLEETOP 0x00c74008; name and type from the SDK library's symbols.
