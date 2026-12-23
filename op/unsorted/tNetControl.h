@@ -144,6 +144,7 @@ public:
 	void fn_0043289d();
 	// HYPOTHESIS: like fn_00431e6e, and stores the player the event is about (0x0047ad51 streams it as a long).
 	int fn_00431e04( long *aPlayer );
+	int fn_00431e3c();	// HYPOTHESIS: like fn_00431e6e, for another kind of event (0x004ada57 acts on 3)
 	int fn_00431e6e();	// HYPOTHESIS: returns the next connection event, 0 when none
 	// HYPOTHESIS: for a player who joined: rejects one whose address is in the list at field_8CF0,
 	// then sends it every other player's information. The symbol table calls this

@@ -130,6 +130,7 @@ public:
 	void fn_004aba4f();
 	int *fn_004ad878();
 	int *fn_004ad89d();
+	void fn_004ada57();
 	void fn_004b71af(int *rect);
 	void fn_004b97cc(int *rect);
 	tEntity *fn_004b720d();

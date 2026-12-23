@@ -246,7 +246,7 @@ extern tOptex g_008fe8d8;
 extern bool g_008f5b89;
 
 // FUNCTION: STARFLEETOP 0x00432470
-bool fn_00432470()
+bool tNetControl::fn_00432470()
 {
 	g_008fe8d8.Enter();
 	bool r = false;

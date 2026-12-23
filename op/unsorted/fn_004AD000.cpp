@@ -1,6 +1,22 @@
 #include "unsorted/tState_Tactical.h"
+#include "unsorted/tNetMsg_kChangeHost.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/c_0043127f_node.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tScrollText_Base.h"
 
 using namespace tState_Namespace_Tactical;
+
+extern tEntityMgr g_008e1060;
+extern tScrollText_Base* g_0096908c;
+extern const char *g_00850bc4;
+// HYPOTHESIS: four colour bytes (00 ff ff ff, yellow), passed by address as the text's colour.
+extern const unsigned char g_007a12dc[4];
+
+void fn_004cbd87( const char *spec, int index, tString &result );
+void fn_004cbdae( const char *spec, int index, const char *name, const tString &value, tString &result );
+// HYPOTHESIS: a free function: it never reads ecx.
+void fn_004ad78d();
 
 // HYPOTHESIS: returns the rectangle at +0x25c when it is non-empty and field_274 is not negative.
 // FUNCTION: STARFLEETOP 0x004ad878
@@ -20,6 +36,64 @@ int *tState_Tactical::fn_004ad89d()
 	if ( rect[0] >= rect[2] || rect[1] >= rect[3] || field_290 < 0 )
 		return 0;
 	return rect;
+}
+
+// HYPOTHESIS: the owner is the tactical state, which holds the functions around it. Event 2 is a
+// player who left and 0x37 is the command kChangeHost.
+// FUNCTION: STARFLEETOP 0x004ada57
+void tState_Tactical::fn_004ada57()
+{
+	int event;
+
+	if( gNetControl.fn_00432470() )
+	{
+		long player;
+
+		while( ( event = gNetControl.fn_00431e04( &player ) ) != 0 )
+		{
+			switch( event )
+			{
+			case 2:
+				c_0043127f_node *node = gNetControl.fn_004314f5( player );
+				if( node && node->field_94 )
+				{
+					tString text;
+					fn_004cbdae( "JoinStatus", 4, "playerName", node->field_4, text );
+					g_0096908c->vfunction8( text.mWideStr(), 0 );
+				}
+				for( tEntity *entity = g_008e1060.fn_0055f269(); entity; entity = entity->fPrev )
+				{
+					if( player == g_008e1060.fn_0042370f( entity->fID ) && ( entity->fClassification & 2 ) && entity->fBelongsToHumanFleet )
+						entity->vfunction5();
+				}
+				break;
+			}
+		}
+	}
+
+	while( ( event = gNetControl.fn_00431e3c() ) != 0 )
+	{
+		if( event == 3 )
+		{
+			tNetMsg_kChangeHost msg;
+			msg.field_0x4 = gNetControl.fn_004324ab();
+			msg.field_0x8 = gNetControl.fn_00431c79();
+			msg.field_0xc = gNetControl.fn_004314f5( msg.field_0x4 )->field_70;
+			gNetControl.mQueueMsg( &msg, 0x37, -1, -1.0 );
+		}
+	}
+
+	while( ( event = gNetControl.fn_00431e6e() ) != 0 )
+	{
+		if( event == 5 )
+		{
+			tString text;
+			fn_004cbd87( "ModemStatus", 5, text );
+			g_0096908c->vfunction8( text.mWideStr(), (long)g_007a12dc );
+			field_468 = g_00850bc4;
+			fn_004ad78d();
+		}
+	}
 }
 
 // HYPOTHESIS: the one camera manager; its name is not known.
