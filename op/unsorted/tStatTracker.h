@@ -1,0 +1,42 @@
+//	tStatTracker.h
+//
+//	The statistics registry and the counters it hands out. Names and access from the exe's and
+//	the SDK's symbols.
+//
+#if !defined( tStatTracker_h )
+#define tStatTracker_h
+
+#include "Common/AutoPtr.h"
+#include <string>
+
+// HYPOTHESIS: the counter holds a std::auto_ptr (an owns flag followed by the pointer, deleted
+// when the flag is set); the member's name is not evidenced.  The constructor (0x0059a1cf) and
+// the assignment (0x0059a1f8) are taken from their use in tServerStats::tServerStats.
+template<class T>
+class tStatCounter
+{
+public:
+	tStatCounter( T* p = 0 );
+	tStatCounter& operator=( const tStatCounter& other );
+
+	std::auto_ptr<T> field_0;
+};
+
+class tStatTracker
+{
+public:
+	static tStatTracker* Instance();	// 0x0070f370, allocates 0xc bytes
+	tStatCounter<long> GetCounter32( const std::string& name );
+
+private:
+	tStatTracker();	// 0x0070f440
+	virtual ~tStatTracker();	// 0x0070f480
+
+	// HYPOTHESIS: members not recovered.
+	char field_04[ 0x8 ];
+};
+
+typedef char tStatTracker_size_is_0xc[ sizeof( tStatTracker ) == 0xc ? 1 : -1 ];
+typedef char tStatCounter_long_size_is_0x8[ sizeof( tStatCounter<long> ) == 0x8 ? 1 : -1 ];
+
+#endif

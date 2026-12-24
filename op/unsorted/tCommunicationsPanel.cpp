@@ -4,13 +4,13 @@
 #include "unsorted/tArea3Panel.h"
 #include "unsorted/fn_004D3143.h"
 
-// HYPOTHESIS: only the overrides matched code uses are declared.
-class tCommunicationsPanel : public tArea3Panel
-{
-public:
-	virtual ~tCommunicationsPanel();
-	virtual void vfunction2();
-};
+#include "unsorted/tCommunicationsPanel.h"
+// The class is in unsorted/tCommunicationsPanel.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0048ac48
 void tCommunicationsPanel::vfunction2()

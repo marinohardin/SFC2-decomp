@@ -8,14 +8,14 @@
 #include "unsorted/tObject_0090b730.h"
 #include "Source/network/NetMsgClass.h"
 
-// The game speed message: vftable and RTTI name tNetMsg_kSetGameSpeed; slot 55 stores the
-// new speed after the vftable.
-struct tNetMsg_kSetGameSpeed: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+#include "unsorted/tNetMsg_kSetGameSpeed.h"
+// The class is in unsorted/tNetMsg_kSetGameSpeed.h; empty lines keep the line numbers.
 
-	float fSpeed;	// HYPOTHESIS: name
-};
+
+
+
+
+
 
 // HYPOTHESIS: the tMinMaxFloat global at 0x009250a0 that the destructor also releases.
 extern tMinMaxFloat g_009250a0;

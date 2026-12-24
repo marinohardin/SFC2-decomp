@@ -1,25 +1,25 @@
-#include "Common/AutoPtr.h"
-#include <string>
+#include "unsorted/tStatTracker.h"
+// The classes are in unsorted/tStatTracker.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: the counter holds a std::auto_ptr (an owns flag followed by the pointer, deleted
-// when the flag is set); the member's name is not evidenced.  The constructor (0x0059a1cf) and
-// the assignment (0x0059a1f8) are taken from their use in tServerStats::tServerStats.
-template<class T>
-class tStatCounter
-{
-public:
-	tStatCounter( T* p = 0 );
-	tStatCounter& operator=( const tStatCounter& other );
 
-	std::auto_ptr<T> field_0;
-};
 
-class tStatTracker
-{
-public:
-	static tStatTracker* Instance();
-	tStatCounter<long> GetCounter32( const std::string& name );
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 class tServerStats
 {

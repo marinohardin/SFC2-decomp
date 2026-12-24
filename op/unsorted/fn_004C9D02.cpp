@@ -3,15 +3,15 @@
 
 #include "unsorted/tA3WeaponButton.h"
 
-// HYPOTHESIS: only the constructor and the size are declared. 0x004c9d02 allocates 0x220 bytes;
-// the base is assumed to be tWeaponButtonBase, and what follows it is not known.
-class tFlashWeaponButton : public tWeaponButtonBase
-{
-public:
-	tFlashWeaponButton();
+#include "unsorted/tFlashWeaponButton.h"
+// The class is in unsorted/tFlashWeaponButton.h; empty lines keep the line numbers.
 
-	char pad1fc[0x220 - 0x1fc];
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004c9d02
 tFlashWeaponButton *fn_004c9d02()

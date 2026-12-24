@@ -71,8 +71,8 @@ fn_0059a25d_Object::~fn_0059a25d_Object()
 #include "unsorted/fn_0057a96e_info.h"
 #include "Common/MemberCallback.h"
 
-class tCharacterCtlrS {
-};
+#include "unsorted/tCharacterCtlrS.h"
+// The class is in unsorted/tCharacterCtlrS.h; empty lines keep the line numbers.
 
 // FUNCTION: STARFLEETOP 0x0059a28c
 template< typename tnMemberClass, typename tnResult >
