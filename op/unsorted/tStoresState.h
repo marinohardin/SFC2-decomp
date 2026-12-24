@@ -13,6 +13,11 @@
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/tHexPoint.h"
 
+// Written out in unsorted/tMetaMapHex.cpp (0x0053a7d1); tStoresState's implicit copy constructor
+// uses it, so it is declared here before the class.
+template<>
+std::vector< tHexPoint >::vector( const std::vector< tHexPoint >& x );
+
 // HYPOTHESIS: RTTI names the class tStoresState::tMissileInfo; its constructor (0x004514fd)
 // and 0x0045154e are used in Source/states/SupplyDockItem.cpp, and the unwind frame there shows
 // a destructor. 0x0045154e is called both as m80.fn( m7c ) and m7c->fn( &m80 ), so 0x0055e60f
@@ -26,8 +31,8 @@ public:
 
 	// 0x00451e1f; the constructors of tShip (0x00545737) and tShipSystemMask (0x004455d7) call it.
 	tStoresState();
-	// 0x00427db2, the out-of-line copy constructor (the symbol table names it).
-	tStoresState( const tStoresState& source );
+	// No copy constructor is declared: 0x00427db2 is the implicit one (it stores this class's
+	// vtable after it copies the members). It is claimed in unsorted/fn_00427382.cpp.
 	virtual ~tStoresState();
 	// vtable 0x007982bc: slots 1 and 2 override tStreamable's pure stream functions.
 	virtual void StreamOut( nDataStore::tOutput& output ) const;	// slot 1, 0x00451fce
