@@ -17,6 +17,7 @@
 
 #include "unsorted/tValueI.h"
 #include "unsorted/fn_00466399_owner.h"
+#include "unsorted/fn_00403d05_String.h"
 
 // HYPOTHESIS: six names at a stride of eight bytes, then two value names.
 extern const char *g_00844c64[];
@@ -37,6 +38,18 @@ void fn_0060d7c6();
 // HYPOTHESIS: screen name and descriptor, as in tState_IPandIPX.
 extern const char *g_00844c34;
 extern char g_00844c98[];
+// HYPOTHESIS: the text put before the selected game's title, and before its details.
+extern char g_008444c0[];
+extern char g_00844dd0[];
+
+// HYPOTHESIS: a game's entry in the browser's list, with only the two strings 0x004656cd reads.
+class fn_004656cd_Entry
+{
+public:
+	char				fUnknown_00[0x14];
+	std::string			field_0x14;
+	std::string			field_0x24;
+};
 
 // HYPOTHESIS: the object at 0x0096ecf8; 0x0052975b answers the name kept at its +0x14.
 extern char g_0096ecf8[];
@@ -74,6 +87,8 @@ public:
 	// HYPOTHESIS: 0x00465563 calls these two on this object; the return types are not known.
 	void fn_004656cd();
 	void fn_00465b48( char *name );
+	// HYPOTHESIS: 0x004656cd calls it on this object; the return type is not known.
+	void fn_00465bf5();
 	// No destructor is declared: 0x00466247 stores no vtable, so it is the implicit one.
 	tState_GameBrowser();
 	virtual void vfunction6( int param_1 );
@@ -249,6 +264,41 @@ void tState_GameBrowser::fn_00465563()
 			fn_0046aa2b( &msg );
 			break;
 		}
+	}
+}
+
+// HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).
+// It shows the selected game's title and details, or empties both. The entry's class is not known;
+// only the strings at +0x14 and +0x24 are read.
+// MATCH-ONLY: the string's find is reached through a cast to the class its body is claimed on.
+// FUNCTION: STARFLEETOP 0x004656cd
+void tState_GameBrowser::fn_004656cd()
+{
+	tString text;
+	if (field_0xb4->vfunction71() >= 0 && field_0xb4->vfunction71() < field_0xb4->vfunction45())
+	{
+		const fn_004656cd_Entry *entry = (const fn_004656cd_Entry *)field_0xc4[field_0xb4->vfunction71()].first;
+		text = tString( g_008444c0 ) + tString( entry->field_0x14.c_str() );
+		fn_004d3179( "GameDetailsTitle", text );
+		if (!field_0x78)
+		{
+			char mark = '<';
+			std::string::size_type pos = ((const fn_00403d05_String *)&entry->field_0x24)->fn_00403d05( &mark, 0, 1 );
+			if (pos != std::string::npos && pos + 1 < entry->field_0x24.size())
+			{
+				tString rest( entry->field_0x24.substr( pos + 1, std::string::npos ).c_str() );
+				text = tString( g_00844dd0 ) + tString( rest );
+			}
+			else
+				text = "";
+			fn_004d3179( "GameDetails", text );
+		}
+		fn_00465bf5();
+	}
+	else
+	{
+		fn_004d3179( "GameDetailsTitle", text );
+		fn_004d3179( "GameDetails", text );
 	}
 }
 
