@@ -12,6 +12,8 @@ class fn_004b2cd3_View
 {
 public:
 	void fn_004b2cd3(float fov, float distance, float width, float height);
+	// HYPOTHESIS: the parameter types; 0x004bc55a passes the camera's target and its matrix.
+	void fn_004b2d5c(tPoint3 *point, tMatrix *matrix);
 	bool fn_004b2eb9(int sx, int sy, tPoint2 *out);
 
 	float m00;

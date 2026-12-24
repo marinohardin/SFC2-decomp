@@ -183,6 +183,8 @@ public:
 	// HYPOTHESIS: the analysis named 0x004bc5fc for the message it builds; its offsets are this
 	// class's. The argument is not read.
 	void fn_004bc5fc(int param_1);
+	// HYPOTHESIS: a member, as it calls 0x004ad89d and 0x004ad878 on this. The argument is not read.
+	void fn_004bc67e(int param_1);
 	void fn_004bc846(long *event);
 	void fn_004ba05b(int *param_1);
 	void fn_004ba5ea(int *param_1);
