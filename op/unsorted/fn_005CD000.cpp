@@ -662,3 +662,68 @@ fn_005cde02_elem::fn_005cde02_elem( const fn_005cde02_elem& _X )
 	m_last = _Ucopy( _X.m_first, _X.m_last, m_first );
 	m_end = m_last;
 }
+
+// MATCH-ONLY: the library's end(), capacity(), copy() and _Destroy() for the assignment
+// 0x005cde70, written out so that each call has the one symbol its address has.
+inline fn_005cdd09_map* fn_005cde70_end( const fn_005cde02_elem* _V )
+{
+	return _V->m_last;
+}
+
+inline unsigned int fn_005cde70_capacity( const fn_005cde02_elem* _V )
+{
+	return _V->m_first == 0 ? 0 : _V->m_end - _V->m_first;
+}
+
+inline fn_005cdd09_map* fn_005cde70_copy( fn_005cdd09_map* _F, fn_005cdd09_map* _L, fn_005cdd09_map* _P )
+{
+	for( ; _F != _L; ++_P, ++_F )
+		((fn_005ce06a_map*)_P)->fn_005ce06a( *(const fn_005ce06a_map*)_F );
+	return _P;
+}
+
+inline void fn_005cde70_destroy_tail( fn_005cdd09_map* _F, fn_005cdd09_map* _L )
+{
+	for( ; _F != _L; ++_F )
+		((fn_005ccd56_class*)_F)->fn_005ce04e( 0 );
+}
+
+inline void fn_005cde70_destroy( fn_005cdd09_map* _F, fn_005cdd09_map* _L )
+{
+	for( ; _F != _L; ++_F )
+		((fn_005ccd56_class*)_F)->~fn_005ccd56_class();
+}
+
+// The library's vector assignment, for the vector of maps that 0x005cde02 copies.
+// FUNCTION: STARFLEETOP 0x005cde70
+fn_005ccd8e_elem& fn_005ccd8e_elem::fn_005cde70( const fn_005ccd8e_elem& _X )
+{
+#define _This ((fn_005cde02_elem*)this)
+#define _Other ((const fn_005cde02_elem*)&_X)
+	if( this == &_X )
+		;
+	else if( _Other->size() <= _This->size() )
+	{
+		fn_005cdd09_map* _S = fn_005cde70_copy( _Other->m_first, _Other->m_last, _This->m_first );
+		fn_005cde70_destroy_tail( _S, _This->m_last );
+		_This->m_last = _This->m_first + _Other->size();
+	}
+	else if( _Other->size() <= fn_005cde70_capacity( _This ) )
+	{
+		fn_005cdd09_map* _S = _Other->m_first + _This->size();
+		fn_005cde70_copy( _Other->m_first, _S, _This->m_first );
+		fn_005cde02_elem::_Ucopy( _S, fn_005cde70_end( _Other ), _This->m_last );
+		_This->m_last = _This->m_first + _Other->size();
+	}
+	else
+	{
+		fn_005cde70_destroy( _This->m_first, _This->m_last );
+		operator delete( _This->m_first );
+		_This->m_first = _This->m_al.allocate( _Other->size(), (void*)0 );
+		_This->m_last = fn_005cde02_elem::_Ucopy( _Other->m_first, _Other->m_last, _This->m_first );
+		_This->m_end = _This->m_last;
+	}
+	return *this;
+#undef _This
+#undef _Other
+}

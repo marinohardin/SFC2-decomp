@@ -3,8 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/Settings.h"
 #include "Common/Thread/Optex.h"
 #include "unsorted/tCampaignInfo.h"
+#include "unsorted/tInfoCtlrS.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -32,6 +34,63 @@ void fn_005d1941_owner::fn_005d1941(const tCampaignInfo &a1)
 	tOptex::tGuard guard( &m_198 );
 
 	m_30 = a1;
+	guard.Leave();
+}
+
+int fn_006ccb20(fn_006ccb20_record **out, char *host, int port, char *param_4, char *param_5, unsigned long param_6, unsigned long param_7, unsigned long param_8, unsigned long param_9, unsigned long param_10);
+void fn_006cce80(fn_006ccb20_record *record);
+
+// HYPOTHESIS: the four query callbacks handed to the reporting record; their signature is not
+// recovered, only their addresses are used here.
+void fn_005d2319(char *buffer, int length, void *context);
+void fn_005d232b(char *buffer, int length, void *context);
+void fn_005d233d(char *buffer, int length, void *context);
+void fn_005d234f(char *buffer, int length, void *context);
+
+// HYPOTHESIS: the class is tInfoCtlrS by its layout: the strings, the record at +0x2c, the optex at
+// +0x198 and the pointers after it are where that class's destructor (0x005d1879) has them.
+// FUNCTION: STARFLEETOP 0x005d198b
+void tInfoCtlrS::fn_005d198b()
+{
+	tOptex::tGuard guard( &m198 );
+
+	char key[7];
+	key[0] = 'G';
+	key[1] = 'j';
+	key[2] = '2';
+	key[3] = 'k';
+	key[4] = '7';
+	key[5] = 'A';
+	key[6] = '\0';
+
+	if( fn_006ccb20( &m2c, NULL, m24, (char*)m04.c_str(), key, (unsigned long)fn_005d2319,
+		(unsigned long)fn_005d232b, (unsigned long)fn_005d233d, (unsigned long)fn_005d234f,
+		(unsigned long)this ) == 0 )
+	{
+		m1ac->StartTimer( 50, 50, m1b0, 0 );
+		m1b4->StartTimer( 1000, 1000, m1b8, 0 );
+		fn_006cce80( m2c );
+	}
+	else
+	{
+		throw;
+	}
+	guard.Leave();
+}
+
+// HYPOTHESIS: fn_005d481f returns the server settings; name not known.
+tSettings* fn_005d481f();
+
+// FUNCTION: STARFLEETOP 0x005d1a5e
+void tInfoCtlrS::fn_005d1a5e()
+{
+	tOptex::tGuard guard( &m198 );
+
+	tSettings* settings = fn_005d481f();
+	settings->GetValue( "GameSpy/ServerInfo/GameName", &m04 );
+	settings->GetValue( "GameSpy/ServerInfo/GameVersion", &m14 );
+	settings->GetValue( "GameSpy/Connection/LocationID", &m28 );
+	settings->GetValue( "ServerSetup/CentralSwitchSetup/CentralSwitchPort", &m24 );
 	guard.Leave();
 }
 
