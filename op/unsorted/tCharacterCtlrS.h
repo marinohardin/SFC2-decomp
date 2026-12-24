@@ -16,6 +16,9 @@
 
 #include <vector>
 
+class fn_0059918c_entry;
+class tCharacterRelayS;
+class tClientCharacter;
 class tServCharacter;
 
 // Layout from the constructor 0x00598b8b and the destructor 0x00598d0d; the character relay's
@@ -27,12 +30,25 @@ public:
 	tCharacterCtlrS( void* param_1 );
 	virtual ~tCharacterCtlrS();
 
+	// Enters the address of each connected character of a list under its log on relay's name, then
+	// waits up to ten minutes while the count at +0x320 is not zero.
+	void fn_00598f0a( const std::vector<tServCharacter>& characters );
+	// Hands each character of a list to 0x005992f5 with the result.
+	void fn_00599271( const std::vector<tServCharacter>& characters, int32 result );
+	// Answers the log on request of a character with the result.
+	void fn_005992f5( const tClientCharacter& character, int32 result );
+	// HYPOTHESIS: finds a character's entry by its name and copies it; false when there is none.
+	bool fn_0059987a( const std::string& name, fn_0059918c_entry& entry );
+	// HYPOTHESIS: stores a character's entry back by its name; the return type is not known.
+	void fn_00599938( const std::string& name, const fn_0059918c_entry& entry );
+	// HYPOTHESIS: reports a text ("Logged On") for a character; the return type is not known.
+	void fn_005999ee( const std::string& text, const tClientCharacter& character );
 	// HYPOTHESIS: the return type; 0x0059737f hands it the characters of a response.
 	void fn_0059942a( std::vector<tServCharacter>& characters );
 
 	tOptex field_08;
 	tCharacterSettings field_1c;
-	void* field_198;	// HYPOTHESIS: the type
+	tCharacterRelayS* field_198;	// 0x005992f5 calls 0x0059b49e on it
 	tCampaignInfo field_19c;
 	// HYPOTHESIS: a tSingleAccessWrapper of a library tree (the constructor allocates its head
 	// node), fn_00599c87_tree; the destructor locks it with the wrapper's Lock.
@@ -40,7 +56,7 @@ public:
 	// HYPOTHESIS: an object of 12 bytes, deleted through its vftable; the size and the
 	// tMemberCallback on this class (0x0059a28c) suggest the address status callback.
 	tCallback< nSwitch::tAddress::tStatusChangeInfo >* field_31c;
-	int field_320;	// HYPOTHESIS: the type
+	int32u field_320;	// 0x00598f0a counts in it and compares it unsigned
 	tStatCounter<long> field_324;
 };
 

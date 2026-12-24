@@ -18,6 +18,9 @@ class tStatCounter
 public:
 	tStatCounter( T* p = 0 );
 	tStatCounter& operator=( const tStatCounter& other );
+	// HYPOTHESIS: the increment 0x005992f5 expands on its counter. It loads the value, adds one and
+	// stores it; without the volatile the compiler increments it in place.
+	T operator++() { return ++*(volatile T*)field_0.get(); }
 
 	std::auto_ptr<T> field_0;
 };

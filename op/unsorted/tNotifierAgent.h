@@ -39,6 +39,9 @@ public:
 	// ship it kills (0x005cba6e).
 	void fn_005cba1f( const nDatabase::tID& id );
 	void fn_005cba6e( const nDatabase::tID& id );
+	// 0x005992f5 hands it the ID of the character that logged on, then calls 0x005cbfb0.
+	void fn_005cbabd( const nDatabase::tID& id );
+	void fn_005cbfb0();
 	// The same shape as its neighbours 0x005cba1f, 0x005cba6e and 0x005cbc48 (79 bytes each, the
 	// argument's 0x006fd600 result passed on to a tNotifyEvent). 0x005692ff, a member of
 	// nAsyncDatabaseProcedure::tStoreShips, passes it the address of its tID at +0x4c after

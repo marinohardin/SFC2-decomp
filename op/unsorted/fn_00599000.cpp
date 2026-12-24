@@ -67,6 +67,20 @@
 #include "unsorted/fn_00715500_Object.h"
 #include "unsorted/fn_004d2143_tree.h"
 #include "unsorted/tObject_004cf9b3.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tCharacterCtlrS.h"
+#include "unsorted/tCharacterRelayS.h"
+#include "unsorted/tClientCharacter.h"
+#include "unsorted/tNotifierAgent.h"
+#include "unsorted/tServCharacter.h"
+
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0059918c
 fn_0059918c_entry::fn_0059918c_entry() :
@@ -88,7 +102,47 @@ fn_0059918c_entry& fn_0059918c_entry::fn_00599224( const fn_0059918c_entry& othe
 	return *this;
 }
 
-// FUNCTION: STARFLEETOP 0x00599aa1 ??1fn_00599aa1_entry@@QAE@XZ
+// tClientCharacter.h declares the character it copies from as tObject_00543551, hence the cast.
+// FUNCTION: STARFLEETOP 0x00599271
+void tCharacterCtlrS::fn_00599271( const std::vector<tServCharacter>& characters, int32 result )
+{
+	tOptex::tGuard guard( &field_08 );
+
+	for( std::vector<tServCharacter>::const_iterator i = characters.begin(); i != characters.end(); ++i )
+	{
+		tClientCharacter character( (const tObject_00543551*)i );
+		fn_005992f5( character, result );
+	}
+	guard.Leave();
+}
+
+// fn_0042a480_object is the placeholder class unsorted/fn_0042A000.cpp gives tClientCharacter,
+// hence the casts.
+// FUNCTION: STARFLEETOP 0x005992f5
+void tCharacterCtlrS::fn_005992f5( const tClientCharacter& character, int32 result )
+{
+	fn_0059918c_entry entry;
+	if( fn_0059987a( ( (fn_0042a480_object&)character ).FUN_0042a99a(), entry ) && !entry.m54 )
+	{
+		if( result == 0 )
+		{
+			entry.m54 = true;
+			fn_00599938( ( (fn_0042a480_object&)character ).FUN_0042a99a(), entry );
+
+			tNotifierAgent agent;
+			agent.fn_005cbabd( ( (fn_0042a480_object&)character ).FUN_0042a9ba() );
+			agent.fn_005cbfb0();
+		}
+		field_198->fn_0059b49e( entry.m14, character, result );
+		if( result == 0 )
+		{
+			fn_005999ee( "Logged On", character );
+			++field_324;
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00599aa1??1fn_00599aa1_entry@@QAE@XZ
 
 // The library's find on that tree; tSFCPlayer reaches the same code through a set.
 // HYPOTHESIS: the original most likely returns the iterator by value: it reads the node before the

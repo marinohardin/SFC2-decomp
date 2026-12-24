@@ -95,6 +95,8 @@ struct fn_00599c87_tree
 	// HYPOTHESIS: _Erase(node).
 	void fn_00599fb6(node *_X);
 	iterator fn_00599c87(iterator _F, iterator _L);
+	// HYPOTHESIS: the map's index operator: the value of a key, entered when it is missing.
+	fn_0059918c_entry &fn_00599a04(const tSmartPtr<nSwitch::tAddress> &_K);
 	// HYPOTHESIS: _Buynode(parent, colour).
 	node *_Buynode(node *_Parg, char _Carg)
 		{node *_S = (node *)operator new(sizeof (node));
