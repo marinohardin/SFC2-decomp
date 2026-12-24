@@ -263,3 +263,43 @@ int tNetControl::fn_00431e04( long *aPlayer )
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00431e3c
+int tNetControl::fn_00431e3c()
+{
+	switch( g_008f5ac0.fn_00430ec8() )
+	{
+	case 0:
+		return 0;
+	case 5103:
+		return 3;
+	case 5102:
+		return 2;
+	case 5101:
+		return 4;
+	case 5100:
+		return 1;
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00431e6e
+int tNetControl::fn_00431e6e()
+{
+	switch( g_008f5ac0.fn_00430fe1() )
+	{
+	case 0:
+		return 0;
+	case 5305:
+		return 4;
+	case 5304:
+		return 3;
+	case 5303:
+		return 2;
+	case 5201:
+		return 5;
+	case 5200:
+		return 1;
+	}
+	return 0;
+}
