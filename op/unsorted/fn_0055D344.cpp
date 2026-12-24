@@ -146,6 +146,17 @@ void fn_0055d609( fn_0055d86e_elem* _P, const fn_0055d86e_elem& _V )
 	new ( (void*)_P ) tChatChannel( *(const tChatChannel*)&_V );
 }
 
+// The destructor is the compiler's own; the deleting destructor is written out. The destructor
+// (0x0055d636) is not claimed: here it gets an exception frame that the original lacks.
+// FUNCTION: STARFLEETOP 0x0055d72a
+tChatChannel* tChatChannel::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tChatChannel::~tChatChannel();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // MATCH-ONLY: the library's reserve, written out as a specialization so the copy's body sits here.
 // FUNCTION: STARFLEETOP 0x0055d746
 template<> void std::vector< tChatChannel >::reserve( size_type _N )

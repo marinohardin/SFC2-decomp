@@ -20,6 +20,8 @@ public:
 	tChatChannel( const std::string& param_1, const std::string& param_2 );
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
+	// MATCH-ONLY: the compiler's deleting destructor, written out (0x0055d72a).
+	tChatChannel* scalar_deleting_destructor( unsigned char flags );
 
 protected:
 	std::string m_0c;
