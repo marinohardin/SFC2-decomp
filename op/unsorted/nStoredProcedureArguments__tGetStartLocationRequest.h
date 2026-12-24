@@ -40,6 +40,8 @@ namespace nStoredProcedureArguments { class tGetStartLocationRequest::tGetStartL
 	{
 	public:
 		tGetStartLocationResponse();
+		// HYPOTHESIS: the parameters' meaning.
+		tGetStartLocationResponse( int32 param_1, const tHexPoint& param_2 );
 		// The destructor is the implicit one: 0x0054bbae stores no vftable.
 
 	protected:

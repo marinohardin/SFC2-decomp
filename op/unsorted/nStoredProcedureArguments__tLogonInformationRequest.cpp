@@ -8,6 +8,12 @@
 namespace nStoredProcedureArguments
 {
 
+// FUNCTION: STARFLEETOP 0x0054bcf1
+tLogonInformationRequest::tLogonInformationRequest( int32 param_1 )
+{
+	field_18 = param_1;
+}
+
 // FUNCTION: STARFLEETOP 0x0054bd0c
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
 // it is written out as a member.
