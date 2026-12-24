@@ -38,6 +38,9 @@ namespace nSwitch { class tFindUniqueName::tResponse : public nDataStore::tStrea
 		virtual void StreamIn( nDataStore::tInput& input );	// 0x0072eaa0
 
 	protected:
+		// HYPOTHESIS: the handler 0x00724fc0 reads both members; how the original reaches them is unknown.
+		friend class tProxyObjectDirectory;
+
 		tUniqueName field_0c;
 		tAddress field_3c;
 	};
