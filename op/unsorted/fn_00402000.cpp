@@ -506,14 +506,14 @@ std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::basi
 // HYPOTHESIS: std::istream::operator>>(long&) as the library header writes it (num_get's do_get for
 // long sits at vtable +0x18), around ipfx (0x00403eda); the class stands in for basic_istream<char>.
 // The analysis ends the function at the jump over its catch funclet, so the rebuilt tail scores as extra.
-class fn_00402a26_Istream : public virtual std::ios
-{
-public:
-    typedef std::istreambuf_iterator<char, std::char_traits<char> > _Iter;
-    typedef std::num_get<char, _Iter> _Nget;
-    bool fn_00403eda(bool noskip);
-    fn_00402a26_Istream& fn_00402a26(long& x);
-};
+#include "unsorted/fn_00402a26_Istream.h"
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00402a26
 fn_00402a26_Istream& fn_00402a26_Istream::fn_00402a26(long& x)
