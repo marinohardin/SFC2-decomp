@@ -12,10 +12,68 @@ template<> void std::_Tree<tNotifiee *, tNotifiee *, std::set<tNotifiee *>::_Kfn
 #include "unsorted/fn_004369e7_owner.h"
 
 
+// FUNCTION: STARFLEETOP 0x00436945
+float fn_004369e7_owner::fn_00436945( float param_1, float param_2 )
+{
+	float current = (float)vfunction10();
+	field_38 = current;
+	if( current < field_3c )
+	{
+		field_3c = current;
+		fn_004369ef();
+		return param_1;
+	}
+	float amount = param_1;
+	if( amount > current )
+		amount = current;
+	field_3c += amount * param_2;
+	fn_004369ef();
+	return param_1 - amount;
+}
+
+// MATCH-ONLY: the clamp and the subtraction as an inline function, for the pointer to the pool.
+inline float fn_inline_drain( float &pool, float amount )
+{
+	if( amount > pool )
+		amount = pool;
+	pool -= amount;
+	return amount;
+}
+
+// FUNCTION: STARFLEETOP 0x004369a3
+float fn_004369e7_owner::fn_004369a3( float param_1, float param_2 )
+{
+	float amount = !m_c0 ? 0.0f : fn_inline_drain( field_3c, param_1 * param_2 );
+	fn_004369ef();
+	return amount;
+}
+
 // FUNCTION: STARFLEETOP 0x004369e7
 void fn_004369e7_owner::fn_004369e7()
 {
 	m_c0 = 0;
+}
+
+// MATCH-ONLY: setting the flag through an inline function, for the pointer to it.
+inline void fn_inline_set( bool &flag )
+{
+	flag = true;
+}
+
+// FUNCTION: STARFLEETOP 0x004369ef
+void fn_004369e7_owner::fn_004369ef()
+{
+	float current = (float)vfunction10();
+	field_38 = current;
+	if( !field_c4 )
+	{
+		field_3c = current;
+		fn_inline_set( field_c4 );
+	}
+	if( current < field_3c )
+		field_3c = current;
+	field_9c.vfunction3( field_3c );
+	field_9c.vfunction4( field_38 );
 }
 
 // The library's tree _Init (<xtree>) for tNotifier's set of tNotifiee pointers.

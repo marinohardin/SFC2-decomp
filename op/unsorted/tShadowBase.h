@@ -596,14 +596,14 @@ public:
 
 // HYPOTHESIS: what the slot 83 of a ship's system object returns (0x004a9803 reads two values
 // from it, a count of 16 bits and a float); its class is not known.
-class fn_004a9803_Object
-{
-public:
-	unsigned short fn_004380e2( long param_1 );
-	// HYPOTHESIS: the parameter types; 0x004509ac passes a new count and the 1 it gives fn_004380e2.
-	void fn_00437a2f( unsigned short param_1, long param_2 );
-	float fn_00438105();
-};
+#include "unsorted/fn_004a9803_Object.h"
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the object at +0xad4 of a ship, as 0x004a99eb sees it: slots 101 to 106 (offsets
 // 0x190 to 0x1a4) each return one of the six objects tShadowBase keeps in me74, and slot 148 (offset 0x24c)

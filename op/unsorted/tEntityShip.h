@@ -200,11 +200,11 @@ public:
 
 // HYPOTHESIS: the object slot 83 (offset 0x14c) of the object at 0xad4 returns; 0x00416944 calls
 // 0x00437d8d on it for a truth value.
-class fn_00437d8d_Object
-{
-public:
-	bool fn_00437d8d();
-};
+#include "unsorted/fn_00437d8d_Object.h"
+
+
+
+
 
 // HYPOTHESIS: one of the 25 hardpoint entries slot 57 of the object at 0xad4 returns; 0x004199f4
 // calls 0x00419a83 on each with the point found for it, passed by value (three dwords pushed).
