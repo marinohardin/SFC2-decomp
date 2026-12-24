@@ -9,8 +9,11 @@
 // FUNCTION: STARFLEETOP 0x005d41e4
 tServerManager::~tServerManager()
 {
-    delete field_14;
-    field_14 = 0;
+    if (field_14)
+    {
+        delete field_14;
+        field_14 = 0;
+    }
 
     for (void** it = field_04.m_first; it != field_04.m_last; ++it)
         delete (tCallback<tServerInitInfo>*)*it;

@@ -89,13 +89,13 @@ int fn_005d1c89_owner::fn_005d1c89(int a1)
 	return fn_005d1bbe();
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005d1c99_owner
-{
-public:
-	int fn_005d1c99(int a1);
-	int fn_005d1941(int);
-};
+#include "unsorted/fn_005d1c99_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d1c99
 int fn_005d1c99_owner::fn_005d1c99(int a1)
