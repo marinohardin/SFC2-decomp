@@ -190,6 +190,11 @@ public:
 	tEntity *fn_004b720d();
 	// Slot 2 (0x004abadd) calls it on this with -1.
 	void fn_004baef4(float speed);
+	// HYPOTHESIS: a member, as it keeps ecx for its calls of 0x005d80e0. The argument's sign
+	// says which way the game speed goes.
+	void fn_004baf7a(int direction);
+	// HYPOTHESIS: the shared empty body (one ret); 0x004baf7a calls it with this in ecx.
+	void fn_005d80e0();
 
 	fn_004b05f8_owner field_0c;
 	unsigned char field_28[0x1ac - 0x28];
