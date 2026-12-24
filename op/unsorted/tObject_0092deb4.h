@@ -120,7 +120,7 @@ public:
 	virtual void vfunction82(int aValue, int aIndex);
 	virtual void vfunction83();
 	virtual void vfunction84(const tShipSystemMask *aMask, int aIndex);	// HYPOTHESIS: 0x004807e7 passes a mask and a ship's index.
-	virtual void vfunction85();
+	virtual tShipSystemMask *vfunction85(int aIndex);	// HYPOTHESIS: 0x00485137 passes a ship's index and hands the mask it gets back to slot 84.
 	virtual void vfunction86();
 	virtual void vfunction87();
 	virtual void vfunction88();

@@ -19,9 +19,18 @@
 #include "unsorted/tStoresState.h"
 #include "unsorted/tSupplyDockShipInfo.h"
 #include "unsorted/tApplication.h"
+#include "unsorted/c_00447bbb.h"
+#include "unsorted/c_004280f1.h"
+#include "unsorted/tShip.h"
 
-// HYPOTHESIS: a free function; nothing recovered here shows that it takes the state.
+// HYPOTHESIS: declared free, as the symbol table has it; 0x00485137 loads the state into ecx
+// before the call, so the original's is a member.
 void fn_0048575c();
+// MATCH-ONLY: the type that hands the free declaration its object in ecx.
+typedef void (__fastcall *fn_0048575c_WithThis)( void * );
+
+// HYPOTHESIS: 0x00485137 stores one cost per owned ship; the multiplayer state adds up six.
+extern int g_00915724[6];
 
 long fn_004d33a8( long arg1, long arg2 );
 char fn_0046a713();
@@ -227,6 +236,35 @@ void tState_SupplyDock::vfunction15(c_0046aa10_message *param_1)
 	case 0x102:
 		param_1->id = 0x10000;
 		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00485137
+void tState_SupplyDock::fn_00485137()
+{
+	tStoresState stores;
+	tDamageState damage;
+	tStoresState shipStores;
+	tOfficerList officers;
+
+	if (m_7c != 0)
+	{
+		for (int i = 0; i < m_7c; i++)
+		{
+			g_00915724[i] = m_10[i]->fn_00487cf8(&stores);
+			((c_004280f1 *)&stores.m0c)->fn_0045193a(stores.m0c.m14);
+			tShipSystemMask *mask = gObject_0092deb4->vfunction85(i);
+			if (mask)
+			{
+				// HYPOTHESIS: 0x00447c21 and 0x00447bbb are members of tShipSystemMask;
+				// fn_00447000.cpp writes them on a view.
+				((c_00447bbb *)mask)->fn_00447c21((c_00450e41 *)&damage, (c_004457b7 *)&shipStores, (c_004526cb *)&officers);
+				shipStores.fn_004457b7(stores);
+				((c_00447bbb *)mask)->fn_00447bbb((c_00447bbb_arg *)&damage, (c_00447bbb_arg *)&shipStores, (c_00447bbb_arg *)&officers);
+				gObject_0092deb4->vfunction84(mask, i);
+			}
+		}
+		((fn_0048575c_WithThis)fn_0048575c)(this);
 	}
 }
 
