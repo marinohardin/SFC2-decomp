@@ -28,6 +28,8 @@ inline int fn_005541af_owner::body_005541af(int a1)
 
 // HYPOTHESIS: the erase and reserve of the vector of characters that tAddItem lays out. A
 // std::vector<tClientCharacter> here would emit an assignment operator that other units bind to.
+void fn_005540a7( tClientCharacter* _P, const tClientCharacter& _V );
+
 class fn_00554004_vector
 {
 public:
@@ -40,6 +42,18 @@ public:
 	char			m_00;
 	tClientCharacter*	first;
 	tClientCharacter*	last;
+	tClientCharacter*	limit;
+
+	// MATCH-ONLY: the library vector's members that reserve inlines.
+	unsigned int capacity() const { return first == 0 ? 0 : limit - first; }
+	unsigned int size() const { return first == 0 ? 0 : last - first; }
+	tClientCharacter* _Ucopy( const tClientCharacter* _F, const tClientCharacter* _L, tClientCharacter* _P )
+		{for( ; _F != _L; ++_P, ++_F )
+			fn_005540a7( _P, *_F );
+		return _P; }
+	void _Destroy( tClientCharacter* _F, tClientCharacter* _L )
+		{for( ; _F != _L; ++_F )
+			_F->~tClientCharacter(); }
 };
 
 // HYPOTHESIS: the stream operator for that vector. The shared header declares it void, so the
@@ -70,6 +84,22 @@ void fn_00554004( nDataStore::tInput& input, tAddItem& item )
 void fn_005540a7( tClientCharacter* _P, const tClientCharacter& _V )
 {
 	new( (void*)_P ) tClientCharacter( _V );
+}
+
+// HYPOTHESIS: the library's vector::reserve for tClientCharacter.
+// FUNCTION: STARFLEETOP 0x005540d4
+void fn_00554004_vector::fn_005540d4( unsigned int _N )
+{
+	if( capacity() < _N )
+	{
+		tClientCharacter* _S = std::_Allocate( (int)_N, (tClientCharacter*)0 );
+		_Ucopy( first, last, _S );
+		_Destroy( first, last );
+		operator delete( first );
+		limit = _S + _N;
+		last = _S + size();
+		first = _S;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005541af

@@ -44,8 +44,26 @@ nDataStore::tOutput &fn_0053d6fe( nDataStore::tOutput &output, const fn_0042b0fd
 	return output;
 }
 
+namespace std { template<> void _Construct( tTeamInfo* _P, const tTeamInfo& _V ); }
+
 // FUNCTION: STARFLEETOP 0x0053d988
 template<> void std::vector< nDatabase::tID >::reserve( size_type _N )
+{
+	if( capacity() < _N )
+	{
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		_Ucopy( _First, _Last, _S );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S;
+	}
+}
+
+// The library's vector::reserve for tTeamInfo.
+// FUNCTION: STARFLEETOP 0x0053da42
+template<> void std::vector< tTeamInfo >::reserve( size_type _N )
 {
 	if( capacity() < _N )
 	{
@@ -109,6 +127,7 @@ void fn_0053d691_use( std::vector< nDatabase::tID >* ids, std::vector< tTeamInfo
 {
 	teams->push_back( team );
 	ids->reserve( 1 );
+	teams->reserve( 1 );
 	teams->~vector();
 	ids->~vector();
 }
