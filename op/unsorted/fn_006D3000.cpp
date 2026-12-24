@@ -286,6 +286,183 @@ void fn_006d3ad0_Tree::fn_006d3ad0(fn_006d3ad0_Node* node)
     }
 }
 
+// HYPOTHESIS: a set of the game's STL keyed by an unsigned 4-byte value, with the value at +0xc of
+// the node and the nil node at +8 of the tree; the element's class is not known (0x006d4130 copies
+// it).
+struct fn_006d3b10_tree
+{
+	typedef unsigned long value_type;
+	struct node
+	{
+		node *_Left;
+		node *_Parent;
+		node *_Right;
+		value_type _Value;
+		char _Color;
+		char _Isnil;
+	};
+	class iterator : public std::_Bidit<value_type, int>
+	{
+	public:
+		iterator() {}
+		iterator(node *_P) : _Ptr(_P) {}
+		node *_Ptr;
+	};
+
+	enum _Redbl {_Red, _Black};
+
+	std::allocator<unsigned long> allocator;
+	std::less<unsigned long> key_compare;
+	char m02[0x2];
+	node *_Head;
+	node *_Nil;
+	bool _Multi;
+	unsigned int _Size;
+
+	struct _Kfn
+	{
+		const unsigned long &operator()(const value_type& _X) const { return (_X); }
+	};
+	static node *&_Left(node *_P) { return (_P->_Left); }
+	static node *&_Parent(node *_P) { return (_P->_Parent); }
+	static node *&_Right(node *_P) { return (_P->_Right); }
+	static char &_Color(node *_P) { return (_P->_Color); }
+	static value_type &_Value(node *_P) { return (_P->_Value); }
+	static const unsigned long &_Key(node *_P) { return (_Kfn()(_Value(_P))); }
+	node *&_Root() const { return (_Parent(_Head)); }
+	node *&_Lmost() const { return (_Left(_Head)); }
+	node *&_Rmost() const { return (_Right(_Head)); }
+	node *_Buynode(node *_Parg, char _Carg);
+	void _Lrotate(node *_X);
+	void _Rrotate(node *_X);
+
+	// HYPOTHESIS: _Insert(x, y, value).
+	iterator fn_006d3b10(node *_X, node *_Y, const value_type& _V);
+};
+
+// HYPOTHESIS: the library's _Construct(pointer, value).
+void fn_006d4130(fn_006d3b10_tree::value_type *_P, const fn_006d3b10_tree::value_type& _V);
+
+inline fn_006d3b10_tree::node *fn_006d3b10_tree::_Buynode(node *_Parg, char _Carg)
+{
+	node *_S = (node *)allocator._Charalloc(1 * sizeof (node));
+	_Parent(_S) = _Parg;
+	_Color(_S) = _Carg;
+	_S->_Isnil = 0;
+	return (_S);
+}
+
+inline void fn_006d3b10_tree::_Lrotate(node *_X)
+{
+	node *_Y = _Right(_X);
+	_Right(_X) = _Left(_Y);
+	if (_Left(_Y) != _Nil)
+		_Parent(_Left(_Y)) = _X;
+	_Parent(_Y) = _Parent(_X);
+	if (_X == _Root())
+		_Root() = _Y;
+	else if (_X == _Left(_Parent(_X)))
+		_Left(_Parent(_X)) = _Y;
+	else
+		_Right(_Parent(_X)) = _Y;
+	_Left(_Y) = _X;
+	_Parent(_X) = _Y;
+}
+
+inline void fn_006d3b10_tree::_Rrotate(node *_X)
+{
+	node *_Y = _Left(_X);
+	_Left(_X) = _Right(_Y);
+	if (_Right(_Y) != _Nil)
+		_Parent(_Right(_Y)) = _X;
+	_Parent(_Y) = _Parent(_X);
+	if (_X == _Root())
+		_Root() = _Y;
+	else if (_X == _Right(_Parent(_X)))
+		_Right(_Parent(_X)) = _Y;
+	else
+		_Left(_Parent(_X)) = _Y;
+	_Right(_Y) = _X;
+	_Parent(_X) = _Y;
+}
+
+// HYPOTHESIS: the library's _Insert (<xtree>), with _Buynode and both rotations expanded.
+// Not exact: the original pushes the node size before it copies this to esi, VC6 here after. The
+// same with the node allocated by a plain operator new, with the allocation written out in the
+// body, and as _Insert of std::set<unsigned long>.
+// FUNCTION: STARFLEETOP 0x006d3b10
+fn_006d3b10_tree::iterator fn_006d3b10_tree::fn_006d3b10(node *_X, node *_Y, const value_type& _V)
+{
+	node *_Z = _Buynode(_Y, _Red);
+	_Left(_Z) = _Nil, _Right(_Z) = _Nil;
+	fn_006d4130(&_Value(_Z), _V);
+	++_Size;
+	if (_Y == _Head || _X != _Nil || key_compare(_Kfn()(_V), _Key(_Y)))
+	{
+		_Left(_Y) = _Z;
+		if (_Y == _Head)
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if (_Y == _Lmost())
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right(_Y) = _Z;
+		if (_Y == _Rmost())
+			_Rmost() = _Z;
+	}
+	for (_X = _Z; _X != _Root() && _Color(_Parent(_X)) == _Red; )
+		if (_Parent(_X) == _Left(_Parent(_Parent(_X))))
+		{
+			_Y = _Right(_Parent(_Parent(_X)));
+			if (_Color(_Y) == _Red)
+			{
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Y) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				_X = _Parent(_Parent(_X));
+			}
+			else
+			{
+				if (_X == _Right(_Parent(_X)))
+				{
+					_X = _Parent(_X);
+					_Lrotate(_X);
+				}
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				_Rrotate(_Parent(_Parent(_X)));
+			}
+		}
+		else
+		{
+			_Y = _Left(_Parent(_Parent(_X)));
+			if (_Color(_Y) == _Red)
+			{
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Y) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				_X = _Parent(_Parent(_X));
+			}
+			else
+			{
+				if (_X == _Left(_Parent(_X)))
+				{
+					_X = _Parent(_X);
+					_Rrotate(_X);
+				}
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				_Lrotate(_Parent(_Parent(_X)));
+			}
+		}
+	_Color(_Root()) = _Black;
+	return (iterator(_Z));
+}
+
 // FUNCTION: STARFLEETOP 0x006d3dc0
 void fn_006d3dc0_Tree::fn_006d3dc0(fn_006d3dc0_Node* node)
 {
