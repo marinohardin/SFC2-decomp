@@ -22,6 +22,7 @@ int fn_00452a47_owner::fn_00452a47(int a1)
 
 #include <vector>
 #include "unsorted/tTransporterHoldItem.h"
+#include "unsorted/tStoresState__tFighterInfo.h"
 
 // The element copy construction 0x004282c7, held out of line in unsorted/tTransporterHoldItem.cpp.
 namespace std
@@ -123,4 +124,11 @@ template<> void std::vector< fn_00452b6f_elem >::insert( iterator _P, size_type 
 void fn_00452b6f_use( std::vector< fn_00452b6f_elem >* elements, const fn_00452b6f_elem& value )
 {
 	elements->insert( elements->end(), 1, value );
+}
+
+// HYPOTHESIS: the element is a tStoresState::tFighterInfo, by the copy constructor called.
+// FUNCTION: STARFLEETOP 0x00452d93
+void fn_00452d93( fn_00487fc1_elem* dst, const fn_00487fc1_elem& src )
+{
+	new ((void*)dst) tStoresState::tFighterInfo( *(const tStoresState::tFighterInfo*)&src );
 }

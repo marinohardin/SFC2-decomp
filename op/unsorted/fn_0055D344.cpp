@@ -63,6 +63,13 @@ template<> inline void _Construct( tChatChannel* _P, const tChatChannel& _V )
 }
 };
 
+// HYPOTHESIS: the element is a tChatChannel, by the copy constructor called.
+// FUNCTION: STARFLEETOP 0x0055d609
+void fn_0055d609( fn_0055d86e_elem* _P, const fn_0055d86e_elem& _V )
+{
+	new ( (void*)_P ) tChatChannel( *(const tChatChannel*)&_V );
+}
+
 // MATCH-ONLY: the library's reserve, written out as a specialization so the copy's body sits here.
 // FUNCTION: STARFLEETOP 0x0055d746
 template<> void std::vector< tChatChannel >::reserve( size_type _N )

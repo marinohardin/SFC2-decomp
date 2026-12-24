@@ -16,8 +16,8 @@ void fn_005eb6d6(fn_005eb4a0_elem *_P, const fn_005eb4a0_elem &_V);
 
 // HYPOTHESIS: 0x005e1cfb is the element's assignment operator.
 #include "unsorted/fn_005e1cfb_owner.h"
-
-
+#include "unsorted/tAnimatingSprite.h"
+#include <new>
 
 
 
@@ -102,3 +102,10 @@ int fn_005eb438_owner::fn_005eb4a0(fn_005eb4a0_elem *_P, unsigned int _M, int a3
 		m_8 += _M; }
 }
 #pragma warning(default: 4716)
+
+// HYPOTHESIS: the element is a tAnimatingSprite, by the copy constructor called.
+// FUNCTION: STARFLEETOP 0x005eb6d6
+void fn_005eb6d6(fn_005eb4a0_elem *_P, const fn_005eb4a0_elem &_V)
+{
+	new ((void*)_P) tAnimatingSprite(*(const tAnimatingSprite*)&_V);
+}

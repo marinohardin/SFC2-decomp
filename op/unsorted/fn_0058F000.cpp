@@ -101,6 +101,22 @@ void fn_0058ef73_open::fn_0058f36e_use()
 	_Erase( _Root() );
 }
 
+// HYPOTHESIS: the destructor of a wrapped tObject_005391b0, by its body (that instance's Delete,
+// then the tOptex at +4); the table does not name the class.
+class fn_0058f797_Object
+{
+public:
+	void*	field_00;
+	tOptex	field_04;
+	~fn_0058f797_Object();
+};
+
+// FUNCTION: STARFLEETOP 0x0058f797
+fn_0058f797_Object::~fn_0058f797_Object()
+{
+	reinterpret_cast<tSingleAccessWrapper<tObject_005391b0>*>(this)->Delete();
+}
+
 // MATCH-ONLY: the casts below name the folded Done (0x005f4352) by its one symbol, declared in
 // unsorted/tAccessPointer_0060422e.h; empty lines keep the line numbers.
 #include "unsorted/tAccessPointer_0060422e.h"

@@ -51,6 +51,7 @@ namespace nStoredProcedureArguments { class tGetShipsRequest::tGetShipsResponse 
 	{
 	public:
 		tGetShipsResponse();
+		tGetShipsResponse( const tGetShipsRequest* pRequest );
 		virtual ~tGetShipsResponse();
 
 		// 0x00558a3e: the member at +0x10 through 0x0053e8db; 0x00558a5d: tResponse's slot 2

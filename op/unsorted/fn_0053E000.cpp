@@ -32,6 +32,11 @@ std::vector< nDatabase::tID > fn_0053e07f_use( const std::vector< nDatabase::tID
 	return x;
 }
 
+namespace std
+{
+template<> inline void _Construct( tCharacterScore* _P, const tCharacterScore& _V );
+}
+
 // MATCH-ONLY: the library's copy constructor of std::vector< tCharacterScore > (0x20-byte
 // elements), written out as the instance's explicit specialization so that it has source lines here.
 // 0x0053e4e3 is the library's _Construct for the element.
@@ -54,4 +59,14 @@ std::vector< tCharacterScore >::vector( const std::vector< tCharacterScore >& x 
 std::vector< tCharacterScore > fn_0053e2ce_use( const std::vector< tCharacterScore >& x )
 {
 	return x;
+}
+
+// The library's std::_Construct for tCharacterScore, which the copy constructor above calls.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x0053e4e3
+template<> inline void _Construct( tCharacterScore* _P, const tCharacterScore& _V )
+{
+	new ( (void*)_P ) tCharacterScore( _V );
+}
 }

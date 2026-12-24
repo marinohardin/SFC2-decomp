@@ -201,6 +201,19 @@ void fn_0045cbfa_list::fn_0045cbfa()
 	fn_0045cb86(iterator(m_4->next), iterator(m_4));
 }
 
+// HYPOTHESIS: the library's subtree erase; m_8 is the nil node, and a node's first and third
+// words are its children.
+// FUNCTION: STARFLEETOP 0x0045cc74
+void fn_0045cbfa_list::fn_0045cc74(node* root)
+{
+	for (node* y = root; root != m_8; root = y)
+	{
+		fn_0045cc74(y->right);
+		y = y->next;
+		operator delete(root);
+	}
+}
+
 #include <new>
 
 // HYPOTHESIS: the element type is not recovered; only its copy constructor (0x004598d4) is called.

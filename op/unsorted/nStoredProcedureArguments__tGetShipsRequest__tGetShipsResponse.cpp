@@ -17,6 +17,13 @@ namespace nDataStore
 tInput& operator>>( tInput& input, std::vector<tShip>& value );
 }
 
+// MATCH-ONLY: the cast; the original hands the argument's word to tResponse's constructor.
+// FUNCTION: STARFLEETOP 0x005589c1
+nStoredProcedureArguments::tGetShipsRequest::tGetShipsResponse::tGetShipsResponse( const tGetShipsRequest* pRequest )
+	: tResponse( (int32)pRequest )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00558a3e
 void nStoredProcedureArguments::tGetShipsRequest::tGetShipsResponse::StreamOut( nDataStore::tOutput& output ) const
 {
