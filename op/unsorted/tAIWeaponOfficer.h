@@ -268,6 +268,12 @@ public:
 	// HYPOTHESIS: from 0x00511aaa and 0x005138bf: the weapon index, the first field of a
 	// tObject_005142b3_entry and the distance to the target.
 	float fn_00429220(int param_1, int param_2, float param_3);
+	// HYPOTHESIS: these three from 0x0051a0b1 only. 0x00428cc3 turns a kind and a distance into
+	// a byte, 0xff for none, that 0x00429130 takes with a weapon index and the target's ID;
+	// 0x004290ee returns how many values 0x00429103's third argument has for a weapon index.
+	int8u fn_00428cc3(int param_1, float param_2);
+	int8u fn_004290ee(int param_1);
+	float fn_00429130(int param_1, int param_2, int param_3, int8u param_4, float param_5);
 };
 
 // HYPOTHESIS: one 0x80-byte row of the global at 0x0096da08, filled by slot 15 for one
