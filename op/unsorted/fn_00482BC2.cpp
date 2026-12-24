@@ -156,3 +156,37 @@ long fn_00482eef_Object::fn_00482eef( int a, int b )
 {
 	return ((tSkirmConnector *)this)->field_4d8[a * 3 + (char)b];
 }
+
+// FUNCTION: STARFLEETOP 0x00482f07
+void tSkirmConnector::fn_00482f07( int team, char slot, bool value )
+{
+	field_520[team * 3 + slot] = value;
+}
+
+// FUNCTION: STARFLEETOP 0x00482f23
+bool fn_00482eef_Object::fn_00482f23( int a, int b )
+{
+	return ((tSkirmConnector *)this)->field_520[a * 3 + (char)b];
+}
+
+// FUNCTION: STARFLEETOP 0x00482f3b
+void tSkirmConnector::fn_00482f3b( int team, char slot, tShipSystemMask mask )
+{
+	field_534[team * 3 + slot] = mask;
+}
+
+// FUNCTION: STARFLEETOP 0x00482f85
+tShipSystemMask fn_00482eef_Object::fn_00482f85( int a, int b )
+{
+	return ((tSkirmConnector *)this)->field_534[a * 3 + (char)b];
+}
+
+// HYPOTHESIS: clears a team's ship.
+// FUNCTION: STARFLEETOP 0x00482fd6
+void tSkirmConnector::fn_00482fd6( int team, int slot )
+{
+	field_1c0[team * 3 + slot] = "";
+	field_490[team * 3 + slot] = 3;
+	field_520[team * 3 + slot] = false;
+	field_4d8[team * 3 + slot] = -2;
+}

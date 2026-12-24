@@ -18,6 +18,9 @@
 // dialog's).
 extern char *g_0084b4b8;
 extern char *g_0084b4bc;
+// HYPOTHESIS: the control names and the value name the function at 0x00484102 registers.
+extern char *g_0084b490[2][2];
+extern char *g_0084b4c0;
 
 // Two control ID/name pairs followed by 0x7fffffff and a null pointer.
 extern char g_0084b4a0[];
@@ -83,6 +86,19 @@ public:
 char *tState_Namespace_Startup::tState_Startup::vfunction13()
 {
     return "startup";
+}
+
+// FUNCTION: STARFLEETOP 0x00484102
+void tState_Namespace_Startup::tState_Startup::fn_00484102()
+{
+    if (!m_5c)
+    {
+        m_5c = true;
+        for (int i = 0; i < 2; i++)
+            fn_004d35e3(g_0084b490[i][0], g_0084b490[i][1], 0);
+        fn_004d35ac(&field_1c, g_0084b4c0);
+        fn_004d31ed(g_0084b4b8, 1, 0, 640, 480);
+    }
 }
 
 // FUNCTION: STARFLEETOP 0x0048415d

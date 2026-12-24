@@ -11,6 +11,21 @@
 #include "unsorted/tActionBase.h"
 #include "unsorted/fn_004832b3_elem.h"
 #include "unsorted/tPlayingTeamInfo.h"
+#include "unsorted/tSkirmConnector.h"
+#include "unsorted/fn_004D3143.h"
+
+long fn_004d33a8( long arg1, long arg2 );
+
+// HYPOTHESIS: shows a team's three ship names and presence flags in its controls.
+// FUNCTION: STARFLEETOP 0x00483190
+void tSkirmConnector::fn_00483190( int team )
+{
+	for (int slot = 0; slot < 3; slot++)
+	{
+		field_e8[slot] = field_1c0[team * 3 + slot];
+		fn_004d33a8( 0x1000c + slot, field_520[team * 3 + slot] );
+	}
+}
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_004832a6_owner

@@ -22,6 +22,10 @@ public:
 	// HYPOTHESIS: set a team's ship name and number; no caller is recovered.
 	void fn_00482e2a( int team, char slot, tString name );
 	void fn_00482e9f( int team, char slot, int value );
+	// HYPOTHESIS: set a ship's presence and system mask, and clear a ship; no caller is recovered.
+	void fn_00482f07( int team, char slot, bool value );
+	void fn_00482f3b( int team, char slot, tShipSystemMask mask );
+	void fn_00482fd6( int team, int slot );
 	// HYPOTHESIS: takes a team's index, 1 to 5; 0x00482d9a calls 0x004831f7 for team 0.
 	void fn_00483190( int team );
 	void fn_004831f7();
