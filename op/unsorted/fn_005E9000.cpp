@@ -29,6 +29,16 @@ inline int fn_005e907e_owner::body_005e907e(int a1)
 // Defined in unsorted/fn_005EA000.cpp (0x005eaa12).
 namespace std { template<> void _Construct( fn_005eaa12_elem* _P, const fn_005eaa12_elem& _V ); }
 
+// Defined at its address below (0x005e9f16); push_back and the one-element insert call it.
+template<> void std::vector< fn_005eaa12_elem >::insert( iterator _P, size_type _M, const fn_005eaa12_elem& _X );
+
+// MATCH-ONLY: gives the two callers the library's name for 0x005e9f16; neither uses the result.
+inline int fn_005e907e_owner::fn_005e9f16( int a1, int a2, int a3 )
+{
+	((std::vector< fn_005eaa12_elem >*)this)->insert( (fn_005eaa12_elem*)a1, (unsigned int)a2, *(const fn_005eaa12_elem*)a3 );
+	return 0;
+}
+
 // HYPOTHESIS: the library's vector copy constructor for that element.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x005e9013
@@ -852,4 +862,45 @@ void fn_005e9ce1_use( std::vector< tMetaMapNormalHex >& v, const tMetaMapNormalH
 {
 	void (std::vector< tMetaMapNormalHex >::*fill_insert)( tMetaMapNormalHex*, unsigned int, const tMetaMapNormalHex& ) = &std::vector< tMetaMapNormalHex >::insert;
 	(v.*fill_insert)( v.end(), 1, value );
+}
+
+// MATCH-ONLY: the library's fill(), calling the element's assignment by the name its address has.
+inline void fn_005e9f16_fill( fn_005eaa12_elem* _F, fn_005eaa12_elem* _L, const fn_005eaa12_elem& _X )
+{
+	for ( ; _F != _L; ++_F )
+		((fn_005e4942_owner*)_F)->fn_005e4942( (const fn_005e4942_owner*)&_X );
+}
+
+// The library's vector::insert( iterator, size_type, const T& ) for the 100-byte element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005e9f16
+template<> void std::vector< fn_005eaa12_elem >::insert( iterator _P, size_type _M, const fn_005eaa12_elem& _X )
+{
+	if ( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void*)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		fn_005e908f_destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if ( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fn_005e9f16_fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if ( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		fn_005e908f_copy_backward( _P, _Last - _M, _Last );
+		fn_005e9f16_fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
 }
