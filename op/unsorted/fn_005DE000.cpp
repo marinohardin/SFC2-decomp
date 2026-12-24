@@ -33,15 +33,15 @@ bool fn_005de0cf_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 
 
 
-// Unclaimed: 0x005de1b8 calls 0x0040651e under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005de1b8
 bool fn_005de1b8_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 {
 	bool less;
 	int ascii = g_b00c38458 != 0;
 	if ( a->fn_0054744c() == b->fn_0054744c() )
 	{
-		fn_0040651e_type* text = b->fn_00547450( ascii );
-		less = text->fn_0040651e( a->fn_00547450( ascii ) ) < 0;
+		const std::string* text = (const std::string*)b->fn_00547450( ascii );
+		less = text->compare( *(const std::string*)a->fn_00547450( ascii ) ) < 0;
 	}
 	else
 	{
@@ -57,15 +57,15 @@ bool fn_005de1b8_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 
 
 
-// Unclaimed: 0x005de222 calls 0x0040651e under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005de222
 bool fn_005de222_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 {
 	bool less;
 	int ascii = g_b00c38458 != 0;
 	if ( a->fn_00547448() == b->fn_00547448() )
 	{
-		fn_0040651e_type* text = b->fn_00547450( ascii );
-		less = text->fn_0040651e( a->fn_00547450( ascii ) ) < 0;
+		const std::string* text = (const std::string*)b->fn_00547450( ascii );
+		less = text->compare( *(const std::string*)a->fn_00547450( ascii ) ) < 0;
 	}
 	else
 	{

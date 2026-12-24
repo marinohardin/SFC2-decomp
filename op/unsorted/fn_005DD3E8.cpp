@@ -43,6 +43,7 @@ int fn_00675ec0( const tString &name );
 extern c_00c690d0_Object *g_p00c690d0;
 long __fastcall fn_005c7fb3(char* param_1);
 long __fastcall fn_005c7fb7(tCurrentTime* param_1);
+long __fastcall fn_005e8efa( void* self );
 void fn_005dddd1();
 void fn_005de667( tNewsStory** range[2], const tMemberCallback< tMetaClientNewsCtlrC, tNewsStory* >& callback );
 void fn_005de6cc( tMetaClientNewsCtlrC::tMenuItem::eType* range[2], const tMemberCallback< tMetaClientNewsCtlrC, tMetaClientNewsCtlrC::tMenuItem::eType >& callback );
@@ -445,12 +446,31 @@ void tMetaClientNewsCtlrC::fn_005ddd1d( long* param_1 )
 	((fn_004cf594_class*)(views + 0x58))->fn_004c2288();
 }
 
+// FUNCTION: STARFLEETOP 0x005ddd3f
+void tMetaClientNewsCtlrC::fn_005ddd3f( long* param_1 )
+{
+	char* views = (char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
+	((fn_004cf594_class*)views)->fn_004c2288();
+	((tValueIntStat*)(views + 0x2c))->fn_004cf594( param_1[1] );
+	((fn_004cf594_class*)(views + 0x58))->fn_004c2288();
+	fn_005ddb4f( *(const int*)(views + 0x44) );
+}
+
 // FUNCTION: STARFLEETOP 0x005ddd7e
 void tMetaClientNewsCtlrC::fn_005ddd7e( long* param_1 )
 {
 	char* views = (char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
 	((fn_004cf594_class*)views)->fn_004c2288();
 	((fn_004cf594_class*)(views + 0x2c))->fn_004c2288();
+}
+
+// FUNCTION: STARFLEETOP 0x005ddda0
+void tMetaClientNewsCtlrC::fn_005ddda0( long* param_1 )
+{
+	char* views = (char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
+	((fn_004cf594_class*)views)->fn_004c2288();
+	((fn_004cf594_class*)(views + 0x2c))->fn_004c2288();
+	((tValueIntStat*)(views + 0x58))->fn_004cf594( param_1[1] );
 }
 
 // FUNCTION: STARFLEETOP 0x005dddd1
@@ -472,4 +492,28 @@ void tMetaClientNewsCtlrC::fn_005dddf4( tNewsStory* story )
 		// MATCH-ONLY: the getter of the story's dword is the folded copy claimed on tShip.
 		g_004bd805_Object.fn_004bd8d4( &text, fn_005ddf18( ((const tShip*)story)->fn_005462cc() ) );
 	}
+}
+
+// HYPOTHESIS: the object 0x0055e60f returns is an array of string lists, one per menu item type.
+// FUNCTION: STARFLEETOP 0x005dde77
+void tMetaClientNewsCtlrC::fn_005dde77( tMenuItem* item )
+{
+	std::vector<tString>* lists = (std::vector<tString>*)((c_00427db2*)fn_00607d61())->fn_0055e60f();
+	// MATCH-ONLY: the label is the vftable's one slot, and the item's type is read through the
+	// folded getter at 0x005e8efa.
+	lists[ fn_005e8efa( item ) ].push_back( ((fn_005dda37_item*)item)->vfunction1() );
+}
+
+// HYPOTHESIS: a 0x00BBGGRR color to 5 bits each, red on top. It differs from the original in
+// that the compiler moves the conversion past Leave, where the original converts under the lock.
+// FUNCTION: STARFLEETOP 0x005ddf18
+int tMetaClientNewsCtlrC::fn_005ddf18( long param_1 )
+{
+	fOptex.Enter();
+	short red = (short)((unsigned char)param_1 * 0x1fu / 0xff);
+	short green = (short)((unsigned char)(param_1 >> 8) * 0x1fu / 0xff);
+	short blue = (short)((unsigned char)(param_1 >> 16) * 0x1fu / 0xff);
+	int result = (short)(((red << 5) | green) << 5) | blue;
+	fOptex.Leave();
+	return result;
 }
