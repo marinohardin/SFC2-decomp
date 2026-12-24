@@ -38,6 +38,9 @@ public:
     tCommunicationsOfficerSystem(fn_owner_type *param_1, tIndividualShipSystem *param_2, const tShipSystemEntry *param_3, int param_4);
     // body at 0x0043ace5
     virtual ~tCommunicationsOfficerSystem();
+    // HYPOTHESIS: a member of this class (it lies after its functions, and 0x0048ab3a calls it on
+    // the ship's communications officer); takes the states of the panel's four buttons.
+    void fn_0043b1eb(bool param_1, bool param_2, bool param_3, bool param_4);
 
     std::vector<fn_0043ace5_Object *> field_b0;
     long field_c0;

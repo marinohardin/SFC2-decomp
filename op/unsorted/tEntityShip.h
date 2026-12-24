@@ -13,6 +13,7 @@
 #include "unsorted/fn_005717f7_vector.h"
 
 class tCloakSystem;
+class tCommunicationsOfficerSystem;
 class tEngineeringOfficerSystem;
 class tSensorGroupSystem;
 class tSecurityOfficerSystem;
@@ -268,7 +269,10 @@ public:
 	// calls 0x0043ca2b, in tSecurityOfficerSystem's range, on the result (+0x134).
 	virtual tSecurityOfficerSystem *vfunction77();
 	virtual void vfunction78(); virtual void vfunction79();
-	virtual void vfunction80(); virtual void vfunction81(); virtual void vfunction82();
+	// HYPOTHESIS: the ship's communications officer system or 0; tCommunicationsPanel's constructor
+	// (0x0048ab3a) calls 0x0043b1eb, in that class's range, on the result (+0x140).
+	virtual tCommunicationsOfficerSystem *vfunction80();
+	virtual void vfunction81(); virtual void vfunction82();
 	// HYPOTHESIS: returns a system or 0; 0x00416944 calls 0x00437d8d on it.
 	virtual fn_00437d8d_Object *vfunction83();
 	// HYPOTHESIS: returns the ship's sensor group; 0x00415ff4 calls 0x0043eca6 on it.
