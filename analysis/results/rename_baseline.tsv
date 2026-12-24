@@ -288,3 +288,6 @@ address	base symbol	new symbol
 # The vector destructor of tPoliticalTensionMatrix: 0x0056571c and 0x00565993 destroy their local
 # std::vector<tPoliticalTensionMatrix> with it.
 0x005658b1	?fn_005658b1@fn_005658b1_Vec@@QAEXXZ	??1?$vector@VtPoliticalTensionMatrix@@V?$allocator@VtPoliticalTensionMatrix@@@std@@@std@@QAE@XZ
+# istreambuf_iterator<char>::equal of the compiler's library: std::num_get<char>::do_get (0x004055d4,
+# 0x0040567e, 0x00405728) compares its two iterators with it.
+0x00406540	?fn_00406540@fn_00406540_Iter@@QBE_NABV1@@Z	?equal@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@QBE_NABV12@@Z

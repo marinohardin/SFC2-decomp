@@ -5,6 +5,11 @@
 #include <locale>
 #include <errno.h>
 
+#include "unsorted/fn_00402b73_Src.h"
+
+// MATCH-ONLY: the library's getloc by the name 0x00402b73 is claimed under.
+#define fn_getloc(_X) (((const fn_00402b73_Src&)(_X)).fn_00402b73())
+
 typedef std::istreambuf_iterator<char, std::char_traits<char> > fn_004055d4_Iter;
 
 // std::num_get<char>::do_get(float&), out of line, as the library header writes it.
@@ -13,7 +18,7 @@ template<> fn_004055d4_Iter std::num_get<char, fn_004055d4_Iter>::do_get(fn_0040
 {
     char _Ac[76], *_Ep;
     errno = 0;
-    float _Ans = _Stof(_Ac, &_Ep, _Getffld(_Ac, _F, _L, _X.getloc()));
+    float _Ans = _Stof(_Ac, &_Ep, _Getffld(_Ac, _F, _L, fn_getloc(_X)));
     if (_F == _L)
         _St |= std::ios_base::eofbit;
     if (_Ep == _Ac || errno != 0)
@@ -29,7 +34,7 @@ template<> fn_004055d4_Iter std::num_get<char, fn_004055d4_Iter>::do_get(fn_0040
 {
     char _Ac[76], *_Ep;
     errno = 0;
-    double _Ans = _Stod(_Ac, &_Ep, _Getffld(_Ac, _F, _L, _X.getloc()));
+    double _Ans = _Stod(_Ac, &_Ep, _Getffld(_Ac, _F, _L, fn_getloc(_X)));
     if (_F == _L)
         _St |= std::ios_base::eofbit;
     if (_Ep == _Ac || errno != 0)
@@ -45,7 +50,7 @@ template<> fn_004055d4_Iter std::num_get<char, fn_004055d4_Iter>::do_get(fn_0040
 {
     char _Ac[76], *_Ep;
     errno = 0;
-    long double _Ans = _Stold(_Ac, &_Ep, _Getffld(_Ac, _F, _L, _X.getloc()));
+    long double _Ans = _Stold(_Ac, &_Ep, _Getffld(_Ac, _F, _L, fn_getloc(_X)));
     if (_F == _L)
         _St |= std::ios_base::eofbit;
     if (_Ep == _Ac || errno != 0)

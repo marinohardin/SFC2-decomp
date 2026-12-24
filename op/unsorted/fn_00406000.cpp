@@ -198,12 +198,11 @@ int std::string::compare(const std::string& _X) const
 // inline and this unit does not otherwise use. HYPOTHESIS: a caller in the original used it so.
 int (std::string::*g_fn_0040651e)(const std::string&) const = &std::string::compare;
 
-// HYPOTHESIS: the library's istreambuf_iterator<char>::equal instance, written on a stand-in
-// class of the iterator's layout; 0x00405fdf is _Peek.
+// The library's istreambuf_iterator<char>::equal instance, which std::num_get's do_get (0x004055d4)
+// calls. MATCH-ONLY: a stand-in class of the iterator's layout names _Peek as it is claimed.
 class fn_00406540_Iter
 {
 public:
-    bool fn_00406540(const fn_00406540_Iter& _X) const;
     char fn_00405fdf();
     std::streambuf* _Sbuf;
     bool _Got;
@@ -211,7 +210,7 @@ public:
 };
 
 // FUNCTION: STARFLEETOP 0x00406540
-bool fn_00406540_Iter::fn_00406540(const fn_00406540_Iter& _X) const
+template<> bool std::istreambuf_iterator<char, std::char_traits<char> >::equal(const std::istreambuf_iterator<char, std::char_traits<char> >& _X) const
 {
     if (!_Got)
         ((fn_00406540_Iter *)this)->fn_00405fdf();
