@@ -7,7 +7,9 @@ A row is credited only with a written proof, and only when its evidence holds in
   the address, and the exe's run-time type information names that vftable as the class of the
   symbol (analysis/symbols/STARFLEETOP.data.tsv).
 - `sdk-library`: the SDK library match (`where` names the table) lists exactly this symbol at the
-  address in a label tier: the library's body is the body at the address.
+  address in a label tier: the library's body is the body at the address. This is the weaker of
+  the two. A tiny body matches many library functions, so the table can list unrelated symbols
+  at the same address: it shows that the name is possible, and the proof says why it is right.
 
 A row that does not hold is an error of the run, never a silent skip."""
 import csv
@@ -21,6 +23,7 @@ COLUMNS = ('address', 'symbol', 'evidence', 'where', 'proof')
 KINDS = ('vftable', 'sdk-library')
 PROOF_MIN = 60      # characters: a proof says what was compared, not "same body"
 _ADDRESS = re.compile(r'0x[0-9a-f]{8}\Z')
+_CITED = re.compile(r'0x[0-9a-f]{8}\b')
 _SLOT = re.compile(r'(0x[0-9a-f]{8})\+(\d+)\Z')
 _VIRTUAL = re.compile(r'\?(\w+)@((?:\w+@)+)@[UME][AB]E')
 _PLACEHOLDER_SLOT = re.compile(r'vfunction(\d+)\Z')
@@ -62,6 +65,9 @@ def load(path):
         if len(row['proof'].strip()) < PROOF_MIN:
             raise SecondNameError(f'{where}: a second name needs a written proof of at least '
                                   f'{PROOF_MIN} characters: how the exe shows this is the name called')
+        if not set(_CITED.findall(row['proof'])) - {row['address']}:
+            raise SecondNameError(f'{where}: the proof cites no address but the row\'s own: name the '
+                                  'call or the table of the exe it was read from')
         if (row['address'], row['symbol']) in seen:
             raise SecondNameError(f'{where}: listed twice')
         seen.add((row['address'], row['symbol']))

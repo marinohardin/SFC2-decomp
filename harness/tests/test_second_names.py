@@ -10,7 +10,7 @@ from test_claimed_addresses import CALLEE, FN, OTHER, RELOCS, SYM, first_status,
 from test_target import BASE_CODE, exe_code
 
 HEAD = 'address\tsymbol\tevidence\twhere\tproof\n'
-PROOF = 'Slot 1 of the class vftable holds the address and the caller passes an object of the class.'
+PROOF = 'Slot 1 of the class vftable at 0x00401020 holds it, and the caller passes an object of the class.'
 VIRTUAL = '?GetIt@tThing@nSpace@@UAEHXZ'
 VFTABLE = '??_7tThing@nSpace@@6B@'
 KNOWN = {'tThing', 'nSpace'}
@@ -46,6 +46,10 @@ def test_a_row_is_read(tmp_path):
     ({'proof': ''}, 'needs a written proof'),
     ({'proof': 'same body'}, 'needs a written proof'),
     ({'proof': ' ' * 80}, 'needs a written proof'),
+    ({'proof': 'The body at 0x00401200 is the same as the one of this class, as every caller of it shows.'},
+     'cites no address but'),
+    ({'proof': 'The body is the same as the one of this class, as every caller of it in the exe shows.'},
+     'cites no address but'),
     ({'evidence': 'looks right'}, 'is not one of vftable, sdk-library'),
     ({'address': '401200'}, 'is not an address'),
     ({'symbol': 'fn_00401200'}, 'not a decorated'),
@@ -95,6 +99,18 @@ def library(tmp_path, tier='exact+ctx', address='00401200', symbol=SYM):
 def test_a_library_match_of_the_symbol_at_the_address_proves_the_name(tmp_path):
     r = row(symbol=SYM, evidence='sdk-library', where='lib.tsv')
     assert secondnames.check(r, None, {}, library(tmp_path), KNOWN) is None
+
+
+def test_a_library_match_shows_only_that_the_name_is_possible(tmp_path):
+    # Two unrelated symbols of one tiny body are both listed at the address, so both pass this
+    # check: the written proof is what tells them apart, and load() refuses a row without one.
+    other = '?mDone@tOther@@UAEXXZ'
+    lib = library(tmp_path)
+    with open(lib[0], 'a') as f:
+        f.write(f'00401200\t16\t{other}\tx.lib\texact+ctx\t0.8\t\n')
+    for symbol in (SYM, other):
+        r = row(symbol=symbol, evidence='sdk-library', where='lib.tsv')
+        assert secondnames.check(r, None, {}, lib, KNOWN | {'tOther'}) is None
 
 
 @pytest.mark.parametrize('lib', [{'tier': 'fuzzy'}, {'address': '00401300'}, {'symbol': OTHER}])

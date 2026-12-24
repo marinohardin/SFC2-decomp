@@ -127,11 +127,15 @@ An interrupted run (Ctrl-C) stops the compiles it started, in every worker, and 
    `where` and `proof`, and it needs both of these, or the run stops with an error before
    anything is scored:
    - **a written proof** (`proof`, at least 60 characters): how the exe shows that this is the
-     function called there, with the addresses of the calls it was read from;
+     function called there, citing at least one other address of the exe it was read from (a
+     call, a vftable), or the row is refused;
    - **evidence the harness checks itself on every run** (`lib/secondnames.py`): `vftable`, where
      the slot of the class's own vftable named in `where` (`0x<vftable>+<slot>`) holds the
      address and the exe's type information names that vftable; or `sdk-library`, where the SDK
      match table named in `where` lists this very symbol at the address in a label tier.
+     The library match is the weaker one: a tiny body matches many functions, so the table can
+     list unrelated symbols at the same address. It shows only that the name is possible; the
+     written proof is what tells it from the others, and the owner judges it.
 
    A placeholder class is refused, and nothing else changes: the name is not added to the
    evidence, so no relocation that passed can fail, and at any other address the name is judged
