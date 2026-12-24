@@ -20,6 +20,8 @@ class tState_RunCampaign : public tCampaignState
 {
 public:
 	tState_RunCampaign();
+	// 0x0047ab69, slot 2: the state's update.
+	virtual void vfunction3();
 	virtual void vfunction6( int param_1 );
 	virtual char *vfunction13();
 	// HYPOTHESIS: a member of this class by its place in the unit; the symbol table gives none.
@@ -27,6 +29,11 @@ public:
 	// HYPOTHESIS: members of this class too, by their place and the member they follow.
 	void fn_0047a506();
 	void fn_0047a6de();
+	// HYPOTHESIS: members of this class too; vfunction3 calls each on its own `this`.
+	void fn_00479da0();
+	void fn_0047a512();
+	void fn_0047a961();
+	void fn_0047b1ec();
 	// HYPOTHESIS: 0x0047ad51 passes its own `this` and a stream of text to 0x00479f71, which lies in
 	// this class's unit. The symbol table calls 0x0047ad51 tNetMsg_kSetPlayerTeam::~tNetMsg_kSetPlayerTeam,
 	// from the message's vtable.
@@ -38,13 +45,22 @@ public:
 	char m_1129[0x112c - 0x1129];
 	// The class other states hold and call 0x0046b995 on from the same slot.
 	fn_0046b6ac_Object field_112c;
-	char m_1184[0x11a4 - 0x1184];
+	// HYPOTHESIS: set from the mission's byte at +0x44 and raised by the messages 0x204 to 0x206.
+	int field_1184;
+	char m_1188[0x1194 - 0x1188];
+	// HYPOTHESIS: a flag; vfunction3 sets it when the global at 0x00913234 is 1.
+	bool field_1194;
+	char m_1195[0x119c - 0x1195];
+	// HYPOTHESIS: set while the "A3_CampaignQuit" dialog is shown.
+	bool field_119c;
+	char m_119d[0x11a4 - 0x119d];
 	tValueI<tString> field_11a4;
 	std::string field_11e4;
 	char m_11f4[0x11fc - 0x11f4];
 	bool field_11fc;
 	bool field_11fd;
-	char m_11fe[0x1204 - 0x11fe];
+	bool field_11fe;
+	char m_11ff[0x1204 - 0x11ff];
 	std::string field_1204;
 };
 

@@ -205,17 +205,16 @@ void fn_0052e6a0(int a1)
 	}
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+// HYPOTHESIS: a free function, as 0x0052ea0a is: its caller (0x0047ab69) loads no object for it.
 extern char g_00c2f3a8;
 
-class fn_0052ea02_owner
-{
-public:
-	void fn_0052ea02();
-};
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052ea02
-void fn_0052ea02_owner::fn_0052ea02()
+void fn_0052ea02()
 {
 	g_00c2f3a8 = 1;
 }
