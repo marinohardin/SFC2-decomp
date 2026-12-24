@@ -22,6 +22,30 @@ inline int fn_005e907e_owner::body_005e907e(int a1)
 
 #include "unsorted/tMetaClientMapPanel.h"
 
+#include <new>
+#include <vector>
+#include "unsorted/fn_005eaa12_elem.h"
+
+// Defined in unsorted/fn_005EA000.cpp (0x005eaa12).
+namespace std { template<> void _Construct( fn_005eaa12_elem* _P, const fn_005eaa12_elem& _V ); }
+
+// HYPOTHESIS: the library's vector copy constructor for that element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005e9013
+template<> std::vector< fn_005eaa12_elem >::vector( const std::vector< fn_005eaa12_elem >& _X )
+	: allocator( _X.allocator )
+{
+	_First = allocator.allocate( _X.size(), (void*)0 );
+	_Last = _Ucopy( _X.begin(), _X.end(), _First );
+	_End = _Last;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_005e9013_use( void* p, const std::vector< fn_005eaa12_elem >& other )
+{
+	new ( p ) std::vector< fn_005eaa12_elem >( other );
+}
+
 // FUNCTION: STARFLEETOP 0x005e907e
 void fn_005e907e_object::fn_005e907e( long arg )
 {

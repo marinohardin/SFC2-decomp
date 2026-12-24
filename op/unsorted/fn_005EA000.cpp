@@ -655,12 +655,12 @@ inline fn_005ea9ce_elem* find_if( fn_005ea9ce_elem* _F, fn_005ea9ce_elem* _L, fn
 }
 }
 
-// HYPOTHESIS: an element whose copy constructor (0x005e4cd5) is out of line; its type is not
-// identified.
-class fn_005eaa12_elem {
-public:
-	fn_005eaa12_elem( const fn_005eaa12_elem& other );
-};
+#include "unsorted/fn_005eaa12_elem.h"
+
+
+
+
+
 
 namespace std {
 

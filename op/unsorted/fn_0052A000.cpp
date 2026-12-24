@@ -542,6 +542,23 @@ template<> inline void _Construct( fn_0052ad9b_elem* _P, const fn_0052ad9b_elem&
 }
 }
 
+// HYPOTHESIS: the library's vector copy constructor for that element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0052ad30
+template<> std::vector< fn_0052ad9b_elem >::vector( const std::vector< fn_0052ad9b_elem >& _X )
+	: allocator( _X.allocator )
+{
+	_First = allocator.allocate( _X.size(), (void*)0 );
+	_Last = _Ucopy( _X.begin(), _X.end(), _First );
+	_End = _Last;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_0052ad30_use( void* p, const std::vector< fn_0052ad9b_elem >& other )
+{
+	new ( p ) std::vector< fn_0052ad9b_elem >( other );
+}
+
 // HYPOTHESIS: the STL vector's assignment for that element, written out as a specialization.
 // FUNCTION: STARFLEETOP 0x0052ad9b
 template<> std::vector< fn_0052ad9b_elem >& std::vector< fn_0052ad9b_elem >::operator=( const std::vector< fn_0052ad9b_elem >& _X )
