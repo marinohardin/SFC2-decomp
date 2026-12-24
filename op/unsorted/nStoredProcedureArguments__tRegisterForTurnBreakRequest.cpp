@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/nStoredProcedureArguments__tRegisterForTurnBreakRequest.h"
 
 using namespace nStoredProcedureArguments;
@@ -14,3 +15,15 @@ tRegisterForTurnBreakRequest::tRegisterForTurnBreakRequest()
 
 // The implicit destructor: the original's stores no vftable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x0054f1ef ??1tRegisterForTurnBreakRequest@nStoredProcedureArguments@@UAE@XZ
+
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x0054f2ba
+void tRegisterForTurnBreakRequest::StreamIn( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+	input >> field_18 >> field_48;
+}
+
+}
