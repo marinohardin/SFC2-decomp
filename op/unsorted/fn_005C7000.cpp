@@ -11,6 +11,8 @@ struct fn_00715c00_key
 
 // HYPOTHESIS: the tree insert(_V) of unsorted/fn_005BC000.cpp's fn_005bc5a0_tree, for another
 // instance; fn_005c73b9 is its _Insert(_X, _Y, _V).
+struct fn_005c7369_node;
+
 struct fn_005c72c4_tree
 {
 	struct node
@@ -49,6 +51,9 @@ struct fn_005c72c4_tree
 	_Pairib fn_005c72c4(const fn_00715c00_key &_V);
 	// HYPOTHESIS: _Init(), with a nil node per tree.
 	void fn_005c7369();
+	// HYPOTHESIS: 0x00556fd0 and 0x00558526 are the tree's left and right rotations.
+	void fn_00556fd0(fn_005c7369_node *_X);
+	void fn_00558526(fn_005c7369_node *_X);
 };
 
 #include "unsorted/nSwitch__tUniqueName.h"
@@ -159,6 +164,93 @@ void fn_005c72c4_tree::fn_005c7369()
 	FN_HEAD = fn_005c7369_Buynode(FN_NIL, 0);
 	FN_HEAD->_Left = FN_HEAD, FN_HEAD->_Right = FN_HEAD;
 	_Size = 0;
+#undef FN_NIL
+#undef FN_HEAD
+}
+
+// HYPOTHESIS: constructs a node's value; its type is not recovered.
+void fn_005c7598(fn_00715c00_key *_P, const fn_00715c00_key &_V);
+
+// HYPOTHESIS: the tree's _Insert.
+// FUNCTION: STARFLEETOP 0x005c73b9
+fn_005c72c4_tree::iterator fn_005c72c4_tree::fn_005c73b9(node *_X, node *_Y, const fn_00715c00_key &_V)
+{
+	fn_005c7369_node *&x = (fn_005c7369_node *&)_X;
+	fn_005c7369_node *&y = (fn_005c7369_node *&)_Y;
+#define FN_NIL ((fn_005c7369_node *)_Nil)
+#define FN_HEAD ((fn_005c7369_node *)_Head)
+	fn_005c7369_node *z = (fn_005c7369_node *)operator new(sizeof (fn_005c7369_node));
+	z->_Color = 0;
+	z->_Isnil = 0;
+	z->_Parent = y;
+	z->_Left = FN_NIL;
+	z->_Right = FN_NIL;
+	fn_005c7598((fn_00715c00_key *)z->m0c, _V);
+	++_Size;
+	if (y == FN_HEAD || x != FN_NIL || _V.fn_00715c00(*(const fn_00715c00_key *)y->m0c))
+	{
+		y->_Left = z;
+		if (y == FN_HEAD)
+		{
+			FN_HEAD->_Parent = z;
+			FN_HEAD->_Right = z;
+		}
+		else if (y == FN_HEAD->_Left)
+			FN_HEAD->_Left = z;
+	}
+	else
+	{
+		y->_Right = z;
+		if (y == FN_HEAD->_Right)
+			FN_HEAD->_Right = z;
+	}
+	for (x = z; x != FN_HEAD->_Parent && x->_Parent->_Color == 0; )
+		if (x->_Parent == x->_Parent->_Parent->_Left)
+		{
+			y = x->_Parent->_Parent->_Right;
+			if (y->_Color == 0)
+			{
+				x->_Parent->_Color = 1;
+				y->_Color = 1;
+				x->_Parent->_Parent->_Color = 0;
+				x = x->_Parent->_Parent;
+			}
+			else
+			{
+				if (x == x->_Parent->_Right)
+				{
+					x = x->_Parent;
+					fn_00556fd0(x);
+				}
+				x->_Parent->_Color = 1;
+				x->_Parent->_Parent->_Color = 0;
+				fn_00558526(x->_Parent->_Parent);
+			}
+		}
+		else
+		{
+			y = x->_Parent->_Parent->_Left;
+			if (y->_Color == 0)
+			{
+				x->_Parent->_Color = 1;
+				y->_Color = 1;
+				x->_Parent->_Parent->_Color = 0;
+				x = x->_Parent->_Parent;
+			}
+			else
+			{
+				if (x == x->_Parent->_Left)
+				{
+					x = x->_Parent;
+					fn_00558526(x);
+				}
+				x->_Parent->_Color = 1;
+				x->_Parent->_Parent->_Color = 0;
+				fn_00556fd0(x->_Parent->_Parent);
+			}
+		}
+	FN_HEAD->_Parent->_Color = 1;
+	return iterator((node *)z);
 #undef FN_NIL
 #undef FN_HEAD
 }

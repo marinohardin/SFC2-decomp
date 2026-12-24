@@ -101,7 +101,7 @@ public:
 class fn_005d6bd4_vector
 {
 public:
-	void fn_005d6bd4( fn_0045e63a_record* where, const fn_0045e63a_record& value );
+	fn_0045e63a_record* fn_005d6bd4( fn_0045e63a_record* where, const fn_0045e63a_record& value );
 	fn_0045e63a_record* begin() { return m_first; }
 	fn_0045e63a_record* end() { return m_last; }
 	void push_back( const fn_0045e63a_record& value ) { fn_005d6bd4( end(), value ); }
@@ -206,6 +206,9 @@ public:
 	iterator fn_005d6b60(iterator first, iterator last);
 	iterator fn_005d6c06(iterator where);
 	void fn_005d6e66(fn_005d6b60_node* n);
+	// HYPOTHESIS: 0x00556fd0 and 0x00558526 are the tree's left and right rotations.
+	void fn_00556fd0(fn_005d6b60_node* n);
+	void fn_00558526(fn_005d6b60_node* n);
 	iterator begin() { return iterator(m_head->left); }
 
 	char m_00[4];
@@ -330,6 +333,26 @@ fn_005d6b60_tree::iterator fn_005d6b60_tree::fn_005d6b60(iterator first, iterato
 		m_head->right = m_head;
 		return begin();
 	}
+}
+
+#include "unsorted/fn_00460b73_class.h"
+
+// HYPOTHESIS: the vector's single-element insert, over the count insert at 0x00460ede.
+// FUNCTION: STARFLEETOP 0x005d6bd4
+fn_0045e63a_record* fn_005d6bd4_vector::fn_005d6bd4( fn_0045e63a_record* where, const fn_0045e63a_record& value )
+{
+	unsigned int offset = where - begin();
+	((fn_00460b73_class*)this)->insert( where, 1, value );
+	return begin() + offset;
+}
+
+#include "unsorted/fn_0055dd78_erase.h"
+
+// HYPOTHESIS: the library's single-element tree erase, as 0x0055dd78; the node's colour is at +0x24.
+// FUNCTION: STARFLEETOP 0x005d6c06
+fn_005d6b60_tree::iterator fn_005d6b60_tree::fn_005d6c06(iterator where)
+{
+	FN_0055DD78_ERASE_BODY( fn_005d6b60_node, where, m_node, m_head, m_nil, m_size, 0x24, (void) 0 )
 }
 
 // FUNCTION: STARFLEETOP 0x005d6e66
