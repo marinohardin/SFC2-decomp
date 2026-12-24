@@ -83,13 +83,19 @@ class nAsyncCharacterProcedures::tLogOnCharacter : public nSwitch::tAsyncProcedu
 		// HYPOTHESIS: the parameters' types and names, as in tConnectPlayer.
 		tLogOnCharacter( void* relay, void* ctlr );
 		virtual ~tLogOnCharacter();
+		// The callbacks the constructor registers for messages 5 to 7.
+		void fn_0059769f( const nDataStore::tBuffer* pBuffer );
+		void fn_005977b4( const nDataStore::tBuffer* pBuffer );
+		void fn_005978d9( const nDataStore::tBuffer* pBuffer );
 
 	protected:
 		// The destructor (0x0059763d) destroys the response at +0x164 and then the request at
 		// +0x44, in reverse order of declaration.
 		nStoredProcedureArguments::tCharacterRequest	field_44;
 		nStoredProcedureArguments::tCharacterRequest::tCharacterResponse	field_164;
-		int8u field_26c[0x274 - 0x26c];
+		// HYPOTHESIS: the types; the constructor checks its parameters as "relay" and "ctlr".
+		void* field_26c;
+		void* field_270;
 	};
 
 // 0x0059ac00 allocates 0x274 bytes for one.
