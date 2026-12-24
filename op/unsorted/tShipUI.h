@@ -32,6 +32,8 @@ public:
 	void fn_004cd1db( int a, int b, int id );
 	void fn_004cd2c9();
 	void fn_004cd2f6();
+	void fn_004cd323();
+	void fn_004cd48a( int a );
 	void fn_004cd739();
 
 	// HYPOTHESIS: 0x004cd1db stores the words at ebp+8 and ebp+0xc here.
