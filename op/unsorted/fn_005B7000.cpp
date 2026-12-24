@@ -100,6 +100,27 @@ tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b74b8_owner::fn_005b752d(
 }
 
 #include "unsorted/fn_005b76c9_class.h"
+#include "unsorted/fn_005b776b_owner.h"
+#include "unsorted/fn_0054af61_owner.h"
+#include "unsorted/tDataFactory.h"
+#include <fstream>
+#include <map>
+
+// The library's range erase for the vector of map hexes, claimed in unsorted/fn_0054AD3E.cpp (0x0054af72).
+template<> std::vector< tMetaMapHex >::iterator std::vector< tMetaMapHex >::erase( iterator first, iterator last );
+// The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
+typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
+template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+
+// The two functions called on the same object are declared on fn_005b76c9_class.
+// FUNCTION: STARFLEETOP 0x005b754a
+void fn_005b776b_owner::fn_005b754a( std::string path )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	( (fn_005b76c9_class*)this )->fn_005b78d6( path );
+	( (fn_005b76c9_class*)this )->fn_005b793a();
+}
 
 // FUNCTION: STARFLEETOP 0x005b75d2
 void fn_005b76c9_class::fn_005b75d2( int32 a, int32 b )
@@ -108,6 +129,32 @@ void fn_005b76c9_class::fn_005b75d2( int32 a, int32 b )
 	m_40 = a;
 	m_44 = b;
 	m_18.Leave();
+}
+
+// MATCH-ONLY: the push_back is called by the name of its out-of-line copy, 0x0054af61, and the
+// map's value is read as the integer it is used as, not the float tMetaMapHex.h guesses.
+// FUNCTION: STARFLEETOP 0x005b75fa
+void fn_005b76c9_class::fn_005b75fa( const std::vector< tMetaMapHex >& hexes )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	m_30.erase( m_30.begin(), m_30.end() );
+
+	for( int i = 0; i < 25; i++ )
+	{
+		m_58[i] = -1;
+		m_68[i] = -1;
+	}
+
+	for( tMetaMapHex* hex = (tMetaMapHex*)hexes.begin(); hex != hexes.end(); hex++ )
+	{
+		( (fn_0054af61_owner*)&m_30 )->fn_0054af61( (int)hex );
+
+		int32 first = *(int32*)&( *hex->fn_0053a2fc().find( 0 ) ).second;
+		m_58[first] = first;
+		int32 second = *(int32*)&( *hex->fn_0053a2fc().find( 1 ) ).second;
+		m_68[second] = second;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005b76c9
@@ -257,5 +304,25 @@ bool fn_005b76c9_class::fn_005b78d6( std::string name )
 	tOptex::tGuard guard( &m_18 );
 
 	m_48 = name;
+	return true;
+}
+
+// MATCH-ONLY: the stream goes through a cast because the claimed tDataFactory constructor declares
+// its parameter as a const char*.
+// FUNCTION: STARFLEETOP 0x005b793a
+bool fn_005b76c9_class::fn_005b793a()
+{
+	tOptex::tGuard guard( &m_18 );
+
+	std::ifstream file( m_48.c_str(), std::ios::in | std::ios::binary );
+	tDataFactory data( (const char*)&file );
+
+	fn_005b7a22( &data );
+	fn_005b7ada( &data );
+	fn_005b7c89( &data );
+	fn_005b8060( &data );
+	fn_005b8351( &data );
+	fn_005b8538( &data );
+
 	return true;
 }

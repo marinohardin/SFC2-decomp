@@ -6,11 +6,15 @@
 #define fn_005b76c9_class_h
 
 #include <string>
+#include <vector>
 #include "Common/BaseTypes.h"
 #include "Common/Database/DatabaseID.h"
 #include "Common/SmartPtr.h"
 #include "Common/Thread/Optex.h"
 #include "unsorted/tHexPoint.h"
+#include "unsorted/tMetaMapHex.h"
+
+class tDataFactory;
 
 // HYPOTHESIS: a reference-counted object with its tRefCount at +0xc; what comes before is unknown.
 class fn_005b76c9_base
@@ -66,18 +70,30 @@ class fn_005b76c9_class
 {
 public:
 	void fn_005b75d2( int32 a, int32 b );
+	void fn_005b75fa( const std::vector< tMetaMapHex >& hexes );
 	void fn_005b76c9();
 	bool fn_005b78d6( std::string name );
+	bool fn_005b793a();
+	// HYPOTHESIS: 0x005b793a calls these six in turn with its tDataFactory and uses no result.
+	void fn_005b7a22( tDataFactory* data );
+	void fn_005b7ada( tDataFactory* data );
+	void fn_005b7c89( tDataFactory* data );
+	void fn_005b8060( tDataFactory* data );
+	void fn_005b8351( tDataFactory* data );
+	void fn_005b8538( tDataFactory* data );
 	void fn_005b89d8( nDatabase::tID id, int32 x, int32 y );
 
 	char				pad00[0x18];
 	tOptex				m_18;
 	bool				m_2c;
-	char				pad2d[0x13];
+	std::vector< tMetaMapHex >	m_30;
 	int32				m_40;
 	int32				m_44;
 	std::string			m_48;
-	char				pad58[0x50];
+	// HYPOTHESIS: 25 numbers each, -1 where no map hex has the number (0x005b75fa).
+	std::vector< int32 >	m_58;
+	std::vector< int32 >	m_68;
+	char				pad78[0x30];
 	fn_005b76c9_source*	m_a8;
 	fn_005bbd62_owner	m_ac;
 	char				pad_ac[0x5ec - 0xad];
