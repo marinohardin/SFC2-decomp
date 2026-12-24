@@ -39,22 +39,22 @@ void fn_005d80e0( void * );
 // MATCH-ONLY: the callee takes the object in ecx and nothing on the stack, as tFx_Base calls it.
 typedef void (*fn_005d80e0_NoArg)();
 
-// Defined in unsorted/fn_00485000.cpp.
-template<> void tSingleAccessWrapper<std::map<std::string, double> >::Delete();
-template<> void tSingleAccessWrapper<std::map<std::string, float> >::Delete();
+#include "unsorted/tState_SupplyDock.h"
 
-// MATCH-ONLY: tSingleAccessWrapper with its inline destructor under a name of this unit's own.
-// 0x00484d16 expands the destructor and stores the unwind state before each ~tOptex, which the
-// out-of-line copies (0x0048586d, 0x004858c4 in unsorted/fn_00485000.cpp) do not; the SDK's
-// template would make this unit emit second, differing copies of those two.
-template<class tPtrType> class fn_00484d16_wrapper : public fn_0048589c_Lock
-{
-public:
-	~fn_00484d16_wrapper()
-	{
-		((tSingleAccessWrapper<tPtrType> *)this)->Delete();
-	}
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: control names in writable data: "SpacedockRadio", "Reset", one whose text is not
 // recovered, and "Spacedock_Total_Cost".
@@ -70,41 +70,41 @@ extern const char *g_00878974;
 namespace tState_Namespace_SupplyDock
 {
 
-// HYPOTHESIS: derives from tGameState, as the other states do; only the slots and members
-// recovered here are declared.
-class tState_SupplyDock : public tGameState
-{
-public:
-	tState_SupplyDock();
-	virtual ~tState_SupplyDock();
-	virtual bool vfunction2();
-	virtual void vfunction3();
-	virtual bool vfunction4();
-	virtual char *vfunction13();
-	virtual void vfunction15(c_0046aa10_message *param_1);
+// The class is in unsorted/tState_SupplyDock.h; empty lines keep the line numbers.
 
-	// HYPOTHESIS: members, called with this in ecx; what they return is not known.
-	void fn_00485137();
-	void fn_00485285();
-	void fn_004855da(long ship);
-	void fn_0048565e();
-	void fn_0048573d();
 
-	// HYPOTHESIS: a flag the constructor clears.
-	bool m_0c;
-	char pad_0d[0x10 - 0x0d];
-	// HYPOTHESIS: the owned ships' pages; m_7c counts them and m_b4 is the index of the shown one.
-	tSupplyDockShipInfo **m_10;
-	fn_004d2636_object m_14;
-	long m_78;
-	long m_7c;
-	// tSingleAccessWrapper objects (see fn_00484d16_wrapper).
-	fn_00484d16_wrapper<std::map<std::string, double> > m_80;
-	fn_00484d16_wrapper<std::map<std::string, float> > m_98;
-	char pad_b0[0xb4 - 0xb0];
-	long m_b4;
-	bool m_b8;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00484ca1
 tState_SupplyDock::tState_SupplyDock()
