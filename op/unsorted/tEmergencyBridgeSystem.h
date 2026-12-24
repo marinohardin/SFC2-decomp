@@ -15,6 +15,10 @@ public:
 
     // HYPOTHESIS: a flag, as tBridgeSystem's field at the same offset; the constructor clears it.
     bool field_80;
+
+    // HYPOTHESIS: the class's override of slot 22 (mStreamOutSystemSpecificData), declared
+    // non-virtual under its address name.
+    unsigned fn_00436d9b(tSFCStream &s, unsigned int param_2, unsigned int param_3);
 };
 
 #endif	// tEmergencyBridgeSystem_h

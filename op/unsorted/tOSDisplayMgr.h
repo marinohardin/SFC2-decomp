@@ -9,6 +9,7 @@
 class tOSDisplayMgr {
 public:
 	virtual ~tOSDisplayMgr();
+	void* scalar_deleting_destructor(unsigned char flags);
 	virtual unsigned char mInit() = 0;
 	virtual void mDone() = 0;
 	virtual unsigned char mSetDispMode(int width, int height, int bits) = 0;

@@ -37,6 +37,32 @@ template<> fn_0055dd78_tree::iterator fn_0055dd78_tree::erase( iterator _P );
 
 
 
+template<> fn_0055dca2_tree::iterator fn_0055dca2_tree::erase( iterator _F, iterator _L );
+
+// HYPOTHESIS: the assignment of the map whose range erase is 0x0055dca2; the comparison byte is
+// at +1 and 0x0055dd16 copies the other tree's nodes.
+struct fn_0055dc6c_map
+{
+	fn_0055dc6c_map& fn_0055dc6c( const fn_0055dc6c_map& other );
+	void fn_0055dd16( const fn_0055dc6c_map& other );
+
+	char m_00;
+	char m_comp;
+};
+
+// FUNCTION: STARFLEETOP 0x0055dc6c
+fn_0055dc6c_map& fn_0055dc6c_map::fn_0055dc6c( const fn_0055dc6c_map& other )
+{
+	if( this != &other )
+	{
+		fn_0055dca2_tree* tree = (fn_0055dca2_tree*)this;
+		tree->erase( tree->begin(), tree->end() );
+		m_comp = other.m_comp;
+		fn_0055dd16( other );
+	}
+	return *this;
+}
+
 // HYPOTHESIS: the library's range erase of the tree of a map of two 4-byte types (see
 // unsorted/fn_005C89BE.cpp); 0x0055e064 is its _Erase.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

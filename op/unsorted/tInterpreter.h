@@ -16,6 +16,7 @@ class tInterpreter
 {
 public:
     virtual ~tInterpreter();  // deleting form at 0x00682bf0
+    void* scalar_deleting_destructor(unsigned char flags);
     int fn_00680480();
     void fn_00680550( int value );
     int fn_00680570();
