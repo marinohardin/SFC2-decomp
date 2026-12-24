@@ -41,10 +41,18 @@ inline void tOptex::Leave() throw()
 
 #include "Source/MetaClient/MetaClientNews/MetaClientNewsPanel.h"
 #include "Source/MetaClient/MetaClientNews/AsyncClientNewsProcedures/nAsyncClientNewsProcedure__tGetNewsResponse.h"
+#include "Source/MetaClient/MetaClientNews/AsyncClientNewsProcedures/nAsyncClientNewsProcedure__tNewsFlash.h"
 
 // FUNCTION: STARFLEETOP 0x005df4ee
 void tMetaClientNewsPanel::fn_005df4ee( nSwitch::tAsyncProcedure** result )
 {
 	tOptex::tGuard guard( &field_b8 );
 	*result = new nAsyncClientNewsProcedure::tGetNewsResponse( field_d8 );
+}
+
+// FUNCTION: STARFLEETOP 0x005df557
+void tMetaClientNewsPanel::fn_005df557( nSwitch::tAsyncProcedure** result )
+{
+	tOptex::tGuard guard( &field_b8 );
+	*result = new nAsyncClientNewsProcedure::tNewsFlash();
 }

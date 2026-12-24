@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include "Common/Thread/Optex.h"
+#include "unsorted/nAsyncNewsProcedures__tTurnBreak.h"
 
 // MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.
 inline tOptex::tGuard::~tGuard()
@@ -61,6 +62,7 @@ class fn_005a6014_owner {
 public:
 	void fn_005a6014( fn_005a529e_callback** out );
 	void fn_005a6080( fn_005a57b8_callback** out );
+	void fn_005a60e9( nAsyncNewsProcedures::tTurnBreak** out );
 	unsigned char fn_005a6014_pad0[ 0xb8 ];
 	tOptex fAccess;
 	unsigned char fn_005a6014_padcc[ 4 ];
@@ -79,4 +81,11 @@ void fn_005a6014_owner::fn_005a6080( fn_005a57b8_callback** out )
 {
 	tOptex::tGuard guard( &fAccess );
 	*out = new fn_005a57b8_callback( field_d0 );
+}
+
+// FUNCTION: STARFLEETOP 0x005a60e9
+void fn_005a6014_owner::fn_005a60e9( nAsyncNewsProcedures::tTurnBreak** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new nAsyncNewsProcedures::tTurnBreak();
 }

@@ -46,3 +46,10 @@ void fn_0059af50_owner::fn_0059b1e9( nAsyncCharacterProcedures::tGetCharacterRan
 	tOptex::tGuard guard( &fAccess );
 	*out = new nAsyncCharacterProcedures::tGetCharacterRank();
 }
+
+// FUNCTION: STARFLEETOP 0x0059b248
+void fn_0059af50_owner::fn_0059b248( nAsyncCharacterProcedures::tGetCharacterMedals** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new nAsyncCharacterProcedures::tGetCharacterMedals();
+}

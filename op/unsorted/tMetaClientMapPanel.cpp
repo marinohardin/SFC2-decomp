@@ -5,6 +5,7 @@
 
 #include "unsorted/tMetaClientMapPanel.h"
 #include "Switch/AsyncProcedure.h"
+#include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tMapChange.h"
 
 #include "unsorted/nAsyncClientMapProcedures__tTurnBreak.h"
 // The class is in unsorted/nAsyncClientMapProcedures__tTurnBreak.h; empty lines keep the line numbers.
@@ -81,4 +82,12 @@ void tMetaClientMapPanel::fn_005e5430( nAsyncClientMapProcedures::tTurnBreak** o
 {
 	tOptex::tGuard guard( &field_dc );
 	*out = new nAsyncClientMapProcedures::tTurnBreak( this );
+}
+
+// HYPOTHESIS: a member of the panel, as 0x005e5430 (it locks the optex at +0xdc).
+// FUNCTION: STARFLEETOP 0x005e555f
+void tMetaClientMapPanel::fn_005e555f( nAsyncClientMapProcedures::tMapChange** out )
+{
+	tOptex::tGuard guard( &field_dc );
+	*out = new nAsyncClientMapProcedures::tMapChange();
 }
