@@ -3,11 +3,11 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 // HYPOTHESIS: the owner is unknown; the member answers its own address.
-class fn_005cf073_owner
-{
-public:
-	fn_005cf073_owner *fn_005cf073();
-};
+#include "unsorted/fn_005cf073_owner.h"
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005cf073
 fn_005cf073_owner *fn_005cf073_owner::fn_005cf073()

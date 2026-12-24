@@ -18,6 +18,7 @@ class nAsyncCharacterProcedures::tGetLoggedOnAICharactersAnyForUpdate : public n
 		// 0x0059646b; 0x0059aeec allocates 0x60 bytes for one.
 		tGetLoggedOnAICharactersAnyForUpdate( fn_0059af50_owner* owner );
 		void fn_0059661f( const nDataStore::tBuffer* pBuffer );
+		virtual ~tGetLoggedOnAICharactersAnyForUpdate();	// 0x00596524
 
 	protected:
 		// HYPOTHESIS: a tGetAllLoggedOnAICharactersForUpdate, from the response the callback

@@ -34,17 +34,17 @@ inline tOptex::~tOptex() throw()
 // nSwitch::tSwitch::fn_00713b20 returns.
 namespace nSwitch { class tDataHandler; }
 
-class tNotifyCtrlS
-{
-public:
-	tNotifyCtrlS();
-	virtual ~tNotifyCtrlS();
+#include "unsorted/tNotifyCtrlS.h"
 
-protected:
-	std::vector<nSwitch::tDataHandler*>	m04;
-	nSwitch::tSwitch*	m14;
-	tOptex				m18;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005cc8b3
 tNotifyCtrlS::tNotifyCtrlS()

@@ -9,15 +9,15 @@
 // Name from the exe's RTTI.
 tThreadState *fn_005d4c97();
 
-class tNewsCtlrS : public tObject
-{
-public:
-	tNewsCtlrS();
-	virtual ~tNewsCtlrS();
+#include "unsorted/tNewsCtlrS.h"
 
-private:
-	tOptex fOptex;	// HYPOTHESIS: member name
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005a5c89
 tNewsCtlrS::tNewsCtlrS()
