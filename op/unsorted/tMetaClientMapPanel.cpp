@@ -8,6 +8,9 @@
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tMapChange.h"
 
 #include "unsorted/nAsyncClientMapProcedures__tTurnBreak.h"
+#include "unsorted/nAsyncClientMapProcedures__tPlayerChange.h"
+#include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tMoveResponse.h"
+#include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tGetEmpireInfo.h"
 // The class is in unsorted/nAsyncClientMapProcedures__tTurnBreak.h; empty lines keep the line numbers.
 
 
@@ -90,4 +93,28 @@ void tMetaClientMapPanel::fn_005e555f( nAsyncClientMapProcedures::tMapChange** o
 {
 	tOptex::tGuard guard( &field_dc );
 	*out = new nAsyncClientMapProcedures::tMapChange();
+}
+
+// HYPOTHESIS: a member of the panel, as 0x005e5430; the relay's class is the one the constructor takes.
+// FUNCTION: STARFLEETOP 0x005e55be
+void tMetaClientMapPanel::fn_005e55be( nAsyncClientMapProcedures::tMoveResponse** out )
+{
+	tOptex::tGuard guard( &field_dc );
+	*out = new nAsyncClientMapProcedures::tMoveResponse( reinterpret_cast<fn_005e5bd7_class*>( this ) );
+}
+
+// HYPOTHESIS: a member of the panel, as 0x005e5430.
+// FUNCTION: STARFLEETOP 0x005e56ea
+void tMetaClientMapPanel::fn_005e56ea( nAsyncClientMapProcedures::tPlayerChange** out )
+{
+	tOptex::tGuard guard( &field_dc );
+	*out = new nAsyncClientMapProcedures::tPlayerChange( this );
+}
+
+// HYPOTHESIS: a member of the panel, as 0x005e5430.
+// FUNCTION: STARFLEETOP 0x005e574e
+void tMetaClientMapPanel::fn_005e574e( nAsyncClientMapProcedures::tGetEmpireInfo** out )
+{
+	tOptex::tGuard guard( &field_dc );
+	*out = new nAsyncClientMapProcedures::tGetEmpireInfo( this );
 }
