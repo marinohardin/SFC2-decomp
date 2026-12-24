@@ -1,29 +1,29 @@
 // Unit:      unsorted/nStoredProcedureArguments__tGetStartLocationRequest__tGetStartLocationResponse.cpp
 
-#include "unsorted/nSwitch__tRequestWithResponse.h"
-#include "unsorted/nSwitch__tResponse.h"
-#include "unsorted/tHexPoint.h"
+#include "unsorted/nStoredProcedureArguments__tGetStartLocationRequest.h"
+// The classes are in unsorted/nStoredProcedureArguments__tGetStartLocationRequest.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: the request is declared nowhere else; only its nested response is needed.
-namespace nStoredProcedureArguments { class tGetStartLocationRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		class tGetStartLocationResponse;
-	};
 
-}
 
-namespace nStoredProcedureArguments { class tGetStartLocationRequest::tGetStartLocationResponse : public nSwitch::tResponse
-	{
-	public:
-		tGetStartLocationResponse();
-		// The destructor is the implicit one: 0x0054bbae stores no vftable.
 
-	protected:
-		tHexPoint m_10;
-	};
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054bb59
 nStoredProcedureArguments::tGetStartLocationRequest::tGetStartLocationResponse::tGetStartLocationResponse()

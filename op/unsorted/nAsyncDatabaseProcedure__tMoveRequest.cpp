@@ -13,7 +13,7 @@ class tMoveRequest : public tAsyncDatabaseProcedure
 public:
 	virtual ~tMoveRequest();
 
-	nStoredProcedureArguments::tMetaMapMoveRequest m_48;
+	nStoredProcedureArguments::tMetaMapMoveRequest m_48; char m_88[0x8];
 	tServCharacter m_90;
 };
 

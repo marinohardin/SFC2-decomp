@@ -16,10 +16,11 @@ namespace nStoredProcedureArguments
 {
 
 // HYPOTHESIS: RTTI names both classes; the request's base follows the other requests'.
-// nAsyncDatabaseProcedure::tMoveRequest holds a request at +0x48 with its next member at +0x90;
+// nAsyncDatabaseProcedure::tMoveRequest holds a request at +0x48 and nAsyncMapProcedures::tMoveRequest
+// holds one at +0x48 as its last member;
 // nAsyncMapProcedures::tMoveAccepted holds a response at +0x48 with its next member at +0x90.
-// The members of the request are not recovered; the response's are the three its destructor
-// (0x0054dd83) destroys, the gaps between them are not.
+// The response's members are the three its destructor (0x0054dd83) destroys, the gaps between
+// them are not recovered.
 class tMetaMapMoveRequest : public nSwitch::tRequestWithResponse
 {
 public:
@@ -46,7 +47,12 @@ public:
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
 
-	int8u field_18[0x30];
+	// The constructor 0x0054def0 and the destructor 0x0054df4f build and destroy these two.
+	nDatabase::tID field_18;
+	tHexPoint field_28;
+	// HYPOTHESIS: the type; the constructor leaves it unset. nAsyncMapProcedures::tMoveRequest
+	// holds a request at +0x48 and is allocated with 0x88 bytes, so the size is 0x40.
+	int32 field_3c;
 };
 
 }

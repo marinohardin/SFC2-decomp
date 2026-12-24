@@ -3,29 +3,29 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "unsorted/nSwitch__tRequestWithResponse.h"
-#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/nStoredProcedureArguments__tGetAuctionShipsRequest.h"
+// The classes are in unsorted/nStoredProcedureArguments__tGetAuctionShipsRequest.h; empty lines keep the line numbers.
 
-void __fastcall fn_00556ab0(void *object);
 
-// HYPOTHESIS: a container that 0x00556ab0 destroys; its type and size are not known.
-struct fn_00556ab0_Member
-{
-	char field_00[0x10];
-	~fn_00556ab0_Member() { fn_00556ab0( this ); }
-};
 
-// HYPOTHESIS: only what the destructor needs is declared: the member at +0x10.
-namespace nStoredProcedureArguments { class tGetAuctionShipsRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		class tGetAuctionShipsResponse : public nSwitch::tResponse
-		{
-		public:
-			fn_00556ab0_Member field_10;
-		};
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
 typedef nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsResponse fn_005567fc_Response;

@@ -1,31 +1,31 @@
-#include "unsorted/nSwitch__tRequestWithResponse.h"
-#include "Common/Database/DatabaseID.h"
-#include "unsorted/tCompressedPosition.h"
-#include "unsorted/tShip.h"
-#include "unsorted/nSwitch__tAddress.h"
-#include <vector>
+#include "unsorted/nStoredProcedureArguments__tRequestPostMissionTeamUpdate.h"
+// The class is in unsorted/nStoredProcedureArguments__tRequestPostMissionTeamUpdate.h; empty lines keep the line numbers.
 
-// Name from the exe's RTTI (.?AVtRequestPostMissionTeamUpdate@nStoredProcedureArguments@@),
-// vftable 0x007b1d8c. Declared nowhere else yet; the layout is read from 0x0059f653.
-// HYPOTHESIS: the member types: +0x18 and +0x3c get the vftables of tID (0x00798244) and
-// tCompressedPosition (0x007b084c); +0x2c is copied by vector<tShip>'s copy constructor.
-// One line, so tools/manifest.py qualifies the class with its namespace.
-namespace nStoredProcedureArguments { class tRequestPostMissionTeamUpdate : public nSwitch::tRequestWithResponse
-{
-public:
-	// HYPOTHESIS: the original's copy constructor is the compiler's; written out here to claim it.
-	tRequestPostMissionTeamUpdate( const tRequestPostMissionTeamUpdate& copy );
-	virtual ~tRequestPostMissionTeamUpdate();
 
-protected:
-	nDatabase::tID field_18;
-	bool field_28;
-	std::vector<tShip> field_2c;
-	tCompressedPosition field_3c;
-	int32 field_50;
-};
 
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the original copies tCompressedPosition inline with only tStreamable's vftable
 // between; tCompressedPosition.h's tHexPoint base makes this call tHexPoint's copy constructor.

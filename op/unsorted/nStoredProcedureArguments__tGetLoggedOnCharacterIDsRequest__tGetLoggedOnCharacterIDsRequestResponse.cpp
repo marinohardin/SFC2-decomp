@@ -1,30 +1,30 @@
 // Unit:      unsorted/nStoredProcedureArguments__tGetLoggedOnCharacterIDsRequest__tGetLoggedOnCharacterIDsRequestResponse.cpp
 
-#include "unsorted/nSwitch__tRequestWithResponse.h"
-#include "unsorted/nSwitch__tResponse.h"
-#include "Common/Database/DatabaseID.h"
-#include <vector>
+#include "unsorted/nStoredProcedureArguments__tGetLoggedOnCharacterIDsRequest.h"
+// The classes are in unsorted/nStoredProcedureArguments__tGetLoggedOnCharacterIDsRequest.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: the request is declared nowhere else; only its nested response is needed.
-namespace nStoredProcedureArguments { class tGetLoggedOnCharacterIDsRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		class tGetLoggedOnCharacterIDsRequestResponse;
-	};
 
-}
 
-namespace nStoredProcedureArguments { class tGetLoggedOnCharacterIDsRequest::tGetLoggedOnCharacterIDsRequestResponse : public nSwitch::tResponse
-	{
-	public:
-		tGetLoggedOnCharacterIDsRequestResponse();
-		// The destructor is the implicit one: 0x00554e2d stores no vftable.
 
-	protected:
-		std::vector< nDatabase::tID > m_10;
-	};
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00554de8
 nStoredProcedureArguments::tGetLoggedOnCharacterIDsRequest::tGetLoggedOnCharacterIDsRequestResponse::tGetLoggedOnCharacterIDsRequestResponse()
