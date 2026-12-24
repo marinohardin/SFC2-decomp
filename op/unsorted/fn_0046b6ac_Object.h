@@ -10,6 +10,7 @@
 #include "unsorted/tVisObject.h"
 
 class fn_0046bb58_Object;
+class tSurface;
 
 // HYPOTHESIS: the symbol table gives no class for 0x0046b6ac, 0x0046b731 or 0x0046b742; they
 // are taken to be one class from their adjacency. The vector member at 0x1c is destroyed after
@@ -32,7 +33,10 @@ public:
 	void fn_0046bacc();
 	tPoint fn_0046bdbf( int column, int row );
 	void fn_0046bb11();
-	void fn_0046bb9c( fn_0046bb58_Object item, int param2, int param3, bool param4, int param5 );
+	void fn_0046bf4d( tSurface* surface, const tRect* clip, int param3 );
+	void fn_0046c055( tSurface* surface, const tRect* clip, int param3 );
+	bool fn_0046c167( int delta );
+	void fn_0046bb9c(fn_0046bb58_Object item, int param2, int param3, bool param4, int param5 );
 	int m00;
 	tMapDisplay::tMapFrame* m04;
 	short m08;
@@ -42,12 +46,13 @@ public:
 	char m11[0x01];
 	tRect m12;
 	fn_005717f7_vector m1c;
-	char m2c[0x08];
+	int m2c;
+	int m30;
 	tRect m34;
 	tRect m3c;
 	tRect m44;
 	int m4c;
-	char m50[0x04];
+	int m50;
 	int m54;
 };
 
