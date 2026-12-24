@@ -16,6 +16,7 @@
 #include "unsorted/tStageBase.h"
 
 class fn_004d3ef7_object;
+class tVisGroupAsset;
 
 // HYPOTHESIS: the library's tree layout, of which tMainStage's constructor (0x004d3b9f) builds two:
 // an allocator and a comparison byte, the head at +4, a nil node at +8, the multi flag at +0xc and
@@ -101,7 +102,10 @@ public:
 	long fn_004d4877( long arg1, long arg2 );
 	void fn_004d48e1( long arg1, long arg2, long arg3 );
 	void fn_004d4a9e( long arg1 );
-	void fn_004d3f45( long arg1, long arg2, long arg3 );
+	// HYPOTHESIS: finds the asset named arg1 in the group named arg3 (with none, in the template
+	// scene of 0x004d3fd6), writes its rectangle to arg2 and returns whether it was found.
+	bool fn_004d3f45( long arg1, long arg2, long arg3 );
+	tVisGroupAsset* fn_004d3fd6();
 	void fn_004d459c( long arg1 );
 	void fn_004d45e6( long arg1 );
 	void fn_004d4630( long arg1 );
@@ -116,7 +120,7 @@ public:
 	// HYPOTHESIS: the class of 0x004d3e75 is not in the symbol table; it takes `this`, and the
 	// 10-byte 0x004d3e88 right after it fits a tail call to it on the global tUIStage.
 	void fn_004d3e75();
-	long m53c;
+	tVisGroupAsset* m53c;	// HYPOTHESIS: the template scene, found on first use by 0x004d3fd6
 	// MATCH-ONLY: the scalar deleting destructor, written out as a member.
 	tUIStage* scalar_deleting_destructor( unsigned char flags );
 	// HYPOTHESIS: the destructor, by the name the table gives it (0x004d3d50).

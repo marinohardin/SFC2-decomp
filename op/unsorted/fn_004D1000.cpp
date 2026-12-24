@@ -112,6 +112,36 @@ void fn_004d1fcf_owner::fn_004d1b97()
 	m08 = 0;
 }
 
+// HYPOTHESIS: the library's tree insert with a position hint (<xtree>), for the 4-byte value of
+// 0x004d1cd4.
+// FUNCTION: STARFLEETOP 0x004d1bcf
+fn_004d1fcf_owner::iterator fn_004d1fcf_owner::fn_004d1bcf( iterator p, void* const& v )
+{
+	if( mSize == 0 )
+		;
+	else if( p == iterator( m04->left ) )
+	{
+		if( v < p.mPtr->value )
+			return fn_004d1fff( m04, p.mPtr, v );
+	}
+	else if( p == iterator( m04 ) )
+	{
+		if( m04->right->value < v )
+			return fn_004d1fff( m08, m04->right, v );
+	}
+	else
+	{
+		iterator pb = p;
+		( (fn_004d216d_iter*)&pb )->fn_004d216d();
+		if( pb.mPtr->value < v && v < p.mPtr->value )
+			if( pb.mPtr->right == m08 )
+				return fn_004d1fff( m08, pb.mPtr, v );
+			else
+				return fn_004d1fff( m04, p.mPtr, v );
+	}
+	return fn_004d1cd4( v ).first;
+}
+
 // FUNCTION: STARFLEETOP 0x004d1c60
 fn_004d1fcf_owner::iterator fn_004d1fcf_owner::fn_004d1c60( iterator first, iterator last )
 {

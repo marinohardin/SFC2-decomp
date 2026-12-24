@@ -26,6 +26,7 @@ struct fn_004d1fcf_owner {
 		iterator( fn_004d1fcf_node* p ) : mPtr( p ) {}
 		void fn_00450ce5();
 		iterator operator++( int ) { iterator tmp = *this; ( (tListIterator_004cf9b3*)this )->fn_00450ce5(); return tmp; }
+		bool operator==( const iterator& o ) const { return mPtr == o.mPtr; }
 		bool operator!=( const iterator& o ) const { return mPtr != o.mPtr; }
 		fn_004d1fcf_node* mPtr;
 	};
@@ -36,6 +37,7 @@ struct fn_004d1fcf_owner {
 		bool second;
 	};
 	void fn_004d1b97();
+	iterator fn_004d1bcf( iterator p, void* const& v );
 	iterator fn_004d1c60( iterator first, iterator last );
 	result fn_004d1cd4( void* const& v );
 	iterator fn_004d1d6f( iterator it );
