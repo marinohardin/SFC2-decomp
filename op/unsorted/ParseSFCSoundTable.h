@@ -68,7 +68,8 @@ public:
 	ParseTabData();
 	~ParseTabData();
 
-	// HYPOTHESIS: parses the named table
+	// HYPOTHESIS: parses the named table. 0x0050dfa3 answers a byte, what vfunction2 answered or 0;
+	// the return type here is still to be corrected, together with the override (0x0050e6a6).
 	virtual void vfunction1( const char *param_1 );
 	virtual char vfunction2( const char *param_1 );
 	// HYPOTHESIS: takes a key and the kind of its value; ParseSFCSoundTable's constructor
@@ -84,8 +85,8 @@ public:
 	virtual char vfunction7( unsigned long param_1, unsigned long param_2, long *param_3 );
 	virtual char vfunction8( unsigned long param_1, unsigned long param_2, char **param_3 );
 	virtual void vfunction9();
-	// HYPOTHESIS: takes the key, a byte it clears for a new row, and three more values; answers a
-	// row (0x0050ea68 passes it on to fn_0050e6b2)
+	// HYPOTHESIS: takes a cell's text, the text's end (where it writes the terminator), the row, the
+	// column and the node added last; answers the new node (0x0050ea68 passes it on to fn_0050e6b2)
 	virtual char *vfunction10( const char *param_1, char *param_2, long param_3, long param_4, long param_5 );
 
 	// Grows field_0008 to at least param_1 entries (0x0050e340 passes the key + 100).
@@ -107,10 +108,19 @@ public:
 	char field_0011;
 	// 0x0050df70 stores the third byte flag at +0x12.
 	char field_0012;
-	char pad_0013[0x5];
+	char pad_0013[0x1];
+	// HYPOTHESIS: the number of rows; vfunction10 (0x0050e02d) keeps it above every row it adds.
+	unsigned long field_0014;
 	// HYPOTHESIS: the row 0x0050e379 found last; it starts its search there.
 	char *field_0018;
 };
+
+// Inline: vfunction10 (0x0050e02d) holds its body.
+inline ParseTabData::IntNode::IntNode( unsigned long param_1, unsigned long param_2, long param_3 )
+	: RowColNode( param_1, param_2 )
+{
+	field_0014 = param_3;
+}
 
 // Inline: ~StringNode (0x0050e1f3) holds its body.
 inline ParseTabData::RowColNode::~RowColNode()
