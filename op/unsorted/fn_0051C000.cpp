@@ -27,6 +27,7 @@ int __fastcall fn_004b94dc(void *self);
 template<> inline void std::vector<tObject_0051e3ac_entry>::reserve( size_type _N );
 template<> inline std::vector<tObject_0051e3ac_entry>::iterator std::vector<tObject_0051e3ac_entry>::erase( iterator _P );
 template<> inline std::vector<fn_0051cb7d_element>::iterator std::vector<fn_0051cb7d_element>::erase( iterator _F, iterator _L );
+template<> inline void std::vector<fn_0051cb7d_element>::insert( iterator _P, const_iterator _F, const_iterator _L );
 
 // MATCH-ONLY: 0x0051c1f3 is claimed as void, but hands on the captain 0x0051c210 returns.
 typedef tAICaptain *(tAIAdmiral::*fn_0051c1f3_captain)(long aID);
@@ -311,6 +312,42 @@ template<> inline std::vector<tObject_0051e3ac_entry>::iterator std::vector<tObj
 	_Destroy( _Last - 1, _Last );
 	--_Last;
 	return (_P);
+}
+
+// The library vector's range insert, called by 0x0051cb7d.
+// MATCH-ONLY: the library's body as an inline specialization, as 0x0051cb7d.
+// FUNCTION: STARFLEETOP 0x0051cc8b
+template<> inline void std::vector<fn_0051cb7d_element>::insert( iterator _P, const_iterator _F, const_iterator _L )
+{
+	size_type _M = 0;
+	_Distance( _F, _L, _M );
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Q = _Ucopy( _F, _L, _Q );
+		_Ucopy( _P, _Last, _Q );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ucopy( _F + ( _Last - _P ), _L, _Last );
+		copy( _F, _F + ( _Last - _P ), _P );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		copy( _F, _L, _P );
+		_Last += _M;
+	}
 }
 
 // The library vector's range erase, called by 0x0051cb7d.
