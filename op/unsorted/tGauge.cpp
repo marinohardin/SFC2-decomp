@@ -10,6 +10,12 @@
 
 extern float g_007a166c;
 
+// MATCH-ONLY: the compare 0x004c40f4 expands, with its tolerance.
+inline bool fn_nearlyEqual( const float &a, float b, float tolerance )
+{
+	return a + tolerance > b && a - tolerance < b;
+}
+
 // FUNCTION: STARFLEETOP 0x004c3e89
 tGauge::tGauge()
 {
@@ -39,6 +45,21 @@ void tGauge::vfunction1( long param_1 )
 	case 3:
 		vfunction42();
 		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004c40f4
+void tGauge::fn_004c40f4( float f )
+{
+	const float &low = field_98;
+	if ( f < low )
+		f = low;
+	if ( !fn_nearlyEqual( field_9c, f, 1e-06f ) )
+	{
+		field_9c = f;
+		field_a0 = 1;
+		if ( f < field_94 )
+			vfunction41( f );
 	}
 }
 
