@@ -16,13 +16,12 @@ void fn_004f324a_Object::fn_004f3232(const tPoint3 &pos, long param_2, float par
 	mine->z = pos.z;
 }
 
-// HYPOTHESIS: the 0x2e4-byte object whose constructor is 0x004f2d23; its class is not known.
-class fn_004f2d23_object
-{
-public:
-	fn_004f2d23_object();
-	char pad00[0x2e4];
-};
+#include "unsorted/fn_004f2d23_object.h"
+
+
+
+
+
 
 // HYPOTHESIS: a factory; returned as an int like the effect factory 0x004f3eda.
 // FUNCTION: STARFLEETOP 0x004f367d

@@ -8,6 +8,7 @@
 class fn_004f324a_Object
 {
 public:
+	fn_004f324a_Object();	// HYPOTHESIS: 0x004f316a, which 0x004f2d23 runs on each of its ten pieces
 	void fn_004f3232(const tPoint3 &pos, long param_2, float param_3);
 	void fn_004f324a();
 	void fn_004f32a0(tView3D *view);
