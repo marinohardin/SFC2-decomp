@@ -14,4 +14,7 @@ public:
 	char	pad04[0x28];
 };
 
+// The library's _Construct for that element (0x0054ca35, claimed in unsorted/fn_0054C000.cpp).
+namespace std { void _Construct( fn_0054cacb_elem* _P, const fn_0054cacb_elem& _V ); }
+
 #endif
