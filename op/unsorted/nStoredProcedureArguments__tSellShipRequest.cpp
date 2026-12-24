@@ -3,7 +3,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tSupplyDockInfo.h"
-
+template<> void std::_Tree<std::string, std::pair<const std::string, double>, std::map<std::string, double>::_Kfn, std::less<std::string>, std::allocator<double> >::_Init(); // unsorted/fn_00485000.cpp
 namespace nStoredProcedureArguments
 {
 

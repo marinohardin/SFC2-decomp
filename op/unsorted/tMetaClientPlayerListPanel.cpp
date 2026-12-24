@@ -18,6 +18,44 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+#include "Common/MemberCallback.h"
+#include "unsorted/tMetaClientPanel.h"
+#include "unsorted/tMetaClientPlayerListPanel.h"
+
+// The callback constructor is inlined at all four registrations.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>(
+	tnMemberClass* pMemberClass, iMemberFunction pMemberFunction )
+	: fpMemberClass( pMemberClass ), fpMemberFunction( pMemberFunction )
+{
+}
+
+// HYPOTHESIS: a class with a tOptex at +0xb8 whose methods create a callback object under that lock,
+// as 0x005f22f2 does; likely the panel itself, which is not declared that far.
+class fn_00602784_owner {
+public:
+	void fn_00602784( nAsyncClientPlayerListProcedures::tInitialize** out );
+	void fn_006027e8( nAsyncClientPlayerListProcedures::tCharacterLoggedOn** out );
+	void fn_0060284c( nAsyncClientPlayerListProcedures::tCharacterLoggedOff** out );
+	void fn_006028b0( nAsyncClientPlayerListProcedures::tCharacterReceived** out );
+	unsigned char fn_00602784_pad0[ 0xb8 ];
+	tOptex fAccess;
+};
+
+// HYPOTHESIS: the panel's registration of its four procedure factories, as 0x005f5222. The panel
+// is not declared far enough to show its base or its lock, hence the casts.
+// FUNCTION: STARFLEETOP 0x00602670
+void tMetaClientPlayerListPanel::fn_00602670()
+{
+	typedef tMemberCallback< tMetaClientPlayerListPanel, nSwitch::tAsyncProcedure** > tFactory;
+	tOptex::tGuard guard( (tOptex*)( (char*)this + 0xb8 ) );
+	((tMetaClientPanel*)this)->fn_0071b620( 0, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &fn_00602784_owner::fn_00602784 ) ) );
+	((tMetaClientPanel*)this)->fn_0071b620( 2, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &fn_00602784_owner::fn_006027e8 ) ) );
+	((tMetaClientPanel*)this)->fn_0071b620( 3, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &fn_00602784_owner::fn_0060284c ) ) );
+	((tMetaClientPanel*)this)->fn_0071b620( 4, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &fn_00602784_owner::fn_006028b0 ) ) );
+	guard.Leave();
+}
+
 // MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
 // claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
 // release, so the compiler knew Leave cannot throw; here that takes the throw().
@@ -68,18 +106,6 @@ int fn_00602764()
 
 	return g_0087ae18;
 }
-
-// HYPOTHESIS: a class with a tOptex at +0xb8 whose methods create a callback object under that lock,
-// as 0x005f22f2 does; likely the panel itself, which is not declared that far.
-class fn_00602784_owner {
-public:
-	void fn_00602784( nAsyncClientPlayerListProcedures::tInitialize** out );
-	void fn_006027e8( nAsyncClientPlayerListProcedures::tCharacterLoggedOn** out );
-	void fn_0060284c( nAsyncClientPlayerListProcedures::tCharacterLoggedOff** out );
-	void fn_006028b0( nAsyncClientPlayerListProcedures::tCharacterReceived** out );
-	unsigned char fn_00602784_pad0[ 0xb8 ];
-	tOptex fAccess;
-};
 
 // FUNCTION: STARFLEETOP 0x00602784
 void fn_00602784_owner::fn_00602784( nAsyncClientPlayerListProcedures::tInitialize** out )

@@ -27,6 +27,25 @@ template<> void tSingleAccessWrapper<std::map<std::string, float> >::Delete();
 // unsorted/fn_004D2000.cpp: the original sets no unwind state after calling it.
 inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }
 
+// The library's tree _Init (<xtree>) for std::map<std::string, double>.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x004857c8
+template<> void std::_Tree<std::string, std::pair<const std::string, double>, std::map<std::string, double>::_Kfn, std::less<std::string>, std::allocator<double> >::_Init()
+{
+	_Nil = _Buynode( 0, _Black );
+	_Isnil( _Nil ) = true;
+	_Left( _Nil ) = 0, _Right( _Nil ) = 0;
+	_Head = _Buynode( _Nil, _Red );
+	_Lmost() = _Head, _Rmost() = _Head;
+	_Size = 0;
+}
+
+// MATCH-ONLY: never called; the map's constructor makes VC6 emit the specialization above.
+void fn_004857c8_user()
+{
+	std::map<std::string, double> values;
+}
+
 // The game's out-of-line copies of the SDK's tSingleAccessWrapper destructor for those two maps.
 // MATCH-ONLY: written as specializations so the bodies sit in this unit.
 // FUNCTION: STARFLEETOP 0x0048586d

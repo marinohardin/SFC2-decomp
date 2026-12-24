@@ -406,6 +406,16 @@ fn_005cdb52_iterator fn_005cdb52_map::fn_005cdb52(fn_005cdb52_node* x, fn_005cdb
 struct fn_005cde02_elem
 {
 	fn_005cde02_elem(const fn_005cde02_elem&);
+
+	// HYPOTHESIS: a vector of std::map<int, int> (0x14 bytes each), laid out as VC6's std::vector.
+	// MATCH-ONLY: the library's helpers, inlined by the original.
+	unsigned int size() const;
+	static struct fn_005cdd09_map* _Ucopy( struct fn_005cdd09_map* _F, struct fn_005cdd09_map* _L, struct fn_005cdd09_map* _P );
+
+	std::allocator<struct fn_005cdd09_map> m_al;
+	struct fn_005cdd09_map* m_first;
+	struct fn_005cdd09_map* m_last;
+	struct fn_005cdd09_map* m_end;
 };
 
 // FUNCTION: STARFLEETOP 0x005cdcdc
@@ -474,4 +484,26 @@ struct fn_005cdd81_value
 void fn_005cdd81(fn_005cdb52_key* dest, fn_005cdb52_key* src)
 {
 	new ((void*)dest) fn_005cdd81_value(*(const fn_005cdd81_value*)src);
+}
+
+inline unsigned int fn_005cde02_elem::size() const
+{
+	return m_first == 0 ? 0 : m_last - m_first;
+}
+
+inline fn_005cdd09_map* fn_005cde02_elem::_Ucopy( fn_005cdd09_map* _F, fn_005cdd09_map* _L, fn_005cdd09_map* _P )
+{
+	for( ; _F != _L; ++_P, ++_F )
+		fn_005cdd09( _P, *_F );
+	return _P;
+}
+
+// The vector's copy constructor, as 0x00462fd8.
+// FUNCTION: STARFLEETOP 0x005cde02
+fn_005cde02_elem::fn_005cde02_elem( const fn_005cde02_elem& _X )
+	: m_al( _X.m_al )
+{
+	m_first = m_al.allocate( _X.size(), (void*)0 );
+	m_last = _Ucopy( _X.m_first, _X.m_last, m_first );
+	m_end = m_last;
 }

@@ -115,6 +115,42 @@ fn_0042b270_tree::iterator fn_0042b270_tree::fn_0042b270( iterator first, iterat
 	return first;
 }
 
+#include "unsorted/fn_005430ad_owner.h"
+
+// HYPOTHESIS: the node of that map's tree; 0x1c bytes of value, then the colour and nil flags.
+struct fn_0042b004_map::node
+{
+	node* left;
+	node* parent;
+	node* right;
+	int mValue[7];
+	bool color;
+	bool isnil;
+};
+
+// The tree's initialisation, as 0x0042511e.
+// FUNCTION: STARFLEETOP 0x0042b346
+void fn_0042b004_map::fn_0042b346()
+{
+	node* n = (node*)operator new(sizeof(node));
+	n->parent = 0;
+	n->color = 1;
+	n->isnil = 0;
+	m_nil = n;
+	m_nil->isnil = 1;
+	m_nil->left = 0;
+	m_nil->right = 0;
+	node* sentinel = m_nil;
+	node* h = (node*)operator new(sizeof(node));
+	h->parent = sentinel;
+	h->color = 0;
+	h->isnil = 0;
+	m_head = h;
+	h->left = h;
+	m_head->right = m_head;
+	m_size = 0;
+}
+
 // HYPOTHESIS: a map insert of the same shape as 0x005ea14b, keyed on std::pair<int, int>; the tree
 // keeps its head at +4, a nil node at +8 and a multi flag at +0xc, which is not this compiler's
 // std::map, so it is written as its own class. The callees are the tree's other members,
@@ -220,6 +256,51 @@ void tObject_0042ade3::fn_0042ba7f( void *node )
 		y = y->left;
 		operator delete( node );
 	}
+}
+
+// HYPOTHESIS: tObject_0042ade3 seen as the tree it is, with a 0x1c-byte node.
+struct fn_0042baaf_tree
+{
+	struct node
+	{
+		node* left;
+		node* parent;
+		node* right;
+		int mValue[3];
+		bool color;
+		bool isnil;
+	};
+
+	char fPad[4];
+	node* fHead;
+	node* fNil;
+	bool fMulti;
+	unsigned int fSize;
+};
+
+// The tree's initialisation, as 0x0042511e.
+// FUNCTION: STARFLEETOP 0x0042baaf
+void tObject_0042ade3::fn_0042baaf()
+{
+	typedef fn_0042baaf_tree::node node;
+	fn_0042baaf_tree* t = (fn_0042baaf_tree*)this;
+	node* n = (node*)operator new(sizeof(node));
+	n->parent = 0;
+	n->color = 1;
+	n->isnil = 0;
+	t->fNil = n;
+	t->fNil->isnil = 1;
+	t->fNil->left = 0;
+	t->fNil->right = 0;
+	node* sentinel = t->fNil;
+	node* h = (node*)operator new(sizeof(node));
+	h->parent = sentinel;
+	h->color = 0;
+	h->isnil = 0;
+	t->fHead = h;
+	h->left = h;
+	t->fHead->right = t->fHead;
+	t->fSize = 0;
 }
 
 
