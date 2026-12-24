@@ -33,6 +33,10 @@ public:
 	float field_1c[N * N][4];
 };
 
+// Defined in unsorted/fn_004FC000.cpp; the constructor in unsorted/fn_004FA000.cpp calls it.
+template<>
+void tHypermass<36>::fn_004fa6ec();
+
 typedef char tHypermass_12_size_is_0x91c[ sizeof( tHypermass< 12 > ) == 0x91c ? 1 : -1 ];
 typedef char tHypermass_16_size_is_0x101c[ sizeof( tHypermass< 16 > ) == 0x101c ? 1 : -1 ];
 typedef char tHypermass_20_size_is_0x191c[ sizeof( tHypermass< 20 > ) == 0x191c ? 1 : -1 ];
