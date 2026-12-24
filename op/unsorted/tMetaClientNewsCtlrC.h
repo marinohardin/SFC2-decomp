@@ -59,7 +59,7 @@ public:
 	// HYPOTHESIS: a member of this class: it lies between fn_005dd45c and fn_005dd92c, and
 	// tMetaClientNewsPanel's slot 15 (0x005df479) jumps to it with the controller at +0xd8 of
 	// the panel in ecx and no argument.
-	void fn_005dd4bb();
+	bool fn_005dd4bb();
 	// tMetaClientNewsPanel's slot 14 (0x005df3bc) calls each with the controller in ecx and one
 	// pointer. HYPOTHESIS: the pointer's type.
 	void fn_005ddcbb( long* param_1 );
@@ -76,6 +76,9 @@ public:
 protected:
 	void fn_005dd45c( fn_005717f7_vector& stories );
 	void fn_005dd92c();
+	void fn_005dd538();
+	// HYPOTHESIS: queues a copy of the story, which fn_005dd4bb later moves to the stories.
+	void fn_005dd3e8( const tNewsStory& story );
 
 	// HYPOTHESIS: member types follow the constructor (+0x04 checked non-null, +0x08 receives
 	// two menu item types, +0x18 an optex). The four vectors are all destroyed through

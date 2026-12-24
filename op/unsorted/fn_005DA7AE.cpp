@@ -99,6 +99,22 @@ void fn_005da821_owner::fn_005dabfa( const std::string& value )
 	m_54 = value;
 }
 
+// HYPOTHESIS: an address check: an "@" after the first character, and a "." no later than four
+// from the end. It reads no this, so it is taken as a free function.
+// FUNCTION: STARFLEETOP 0x005dac19
+bool __stdcall fn_005dac19( const std::string& email )
+{
+	bool result = false;
+	std::string::size_type at = email.find_first_of( "@" );
+	if (at != std::string::npos && at > 0)
+	{
+		std::string::size_type dot = email.find_first_of( "." );
+		if (dot != std::string::npos && dot <= email.size() - 4)
+			result = true;
+	}
+	return result;
+}
+
 // HYPOTHESIS: the first argument is unread and the second one's type is unknown.
 // FUNCTION: STARFLEETOP 0x005dad2e
 void fn_005da821_owner::fn_005dad2e( void* unused, const long* value )

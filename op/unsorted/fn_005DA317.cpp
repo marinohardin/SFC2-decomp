@@ -28,7 +28,9 @@ public:
     void fn_005da44a();
     void fn_005da4a8(int, int, int, int, int);
 
-    int field_00;
+    bool field_00;
+    bool field_01;
+    bool field_02;
     fn_005da3d9_String field_04;
     fn_005da3d9_String field_14;
     int field_24;
@@ -123,6 +125,21 @@ unsigned char fn_004d77ec_type::fn_005da49d()
 unsigned char __fastcall fn_005da4a4(unsigned char* param_1)
 {
     return param_1[2];
+}
+
+// HYPOTHESIS: the parameter types; the first two are flags and the third and fifth are C
+// strings, passed on as int by 0x005da502.
+// FUNCTION: STARFLEETOP 0x005da4a8
+void fn_005da4a8_Object::fn_005da4a8(int a, int b, int c, int d, int e)
+{
+    if (a)
+        field_01 = true;
+    if (b)
+        field_02 = true;
+    field_04 = (const char*)c;
+    field_14 = (const char*)e;
+    field_00 = true;
+    field_24 = d;
 }
 
 void fn_006c9f40();

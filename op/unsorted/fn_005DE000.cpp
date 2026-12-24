@@ -76,23 +76,23 @@ bool fn_005de222_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 
 #include <new>
 
-// HYPOTHESIS: a library vector of pointers (allocator byte, then first, last, end); the element
-// type is taken as the news stories the predicates above order. The game's std::vector insert
-// is defined in the class and so cannot be claimed here; the class is declared by hand.
-class fn_005de28c_Vector
-{
-public:
-	void fn_005de28c(tNewsStory** p, tNewsStory* const* f, tNewsStory* const* l);
-	unsigned int size() const;
-	void _Destroy(tNewsStory** f, tNewsStory** l);
-	tNewsStory** _Ucopy(tNewsStory* const* f, tNewsStory* const* l, tNewsStory** p);
-	void _Ufill(tNewsStory** f, unsigned int n, tNewsStory* const& x);
+#include "unsorted/fn_005de28c_Vector.h"
 
-	char m00_allocator[0x4];
-	tNewsStory** m04_first;
-	tNewsStory** m08_last;
-	tNewsStory** m0c_end;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's inline helpers, written out for this hand-declared vector.
 inline unsigned int fn_005de28c_Vector::size() const

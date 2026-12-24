@@ -8,6 +8,10 @@
 #include "unsorted/fn_0060a54d_class.h"
 #include "unsorted/tMetaMapControl.h"
 #include "unsorted/tMetaClientNewsCtlrC.h"
+#include "unsorted/tNewsStory.h"
+#include "unsorted/fn_00571a58_owner.h"
+#include "unsorted/fn_0053440f_object.h"
+#include "unsorted/fn_005de28c_Vector.h"
 
 extern char g_00c38458;    // "ASCIICharacterSet"
 // The strings are defined in unsorted/fn_005DD000.cpp and unsorted/fn_005DCB96.cpp.
@@ -42,6 +46,80 @@ class fn_005ddcb5_owner
 public:
 	int fn_005ddcb5();
 };
+
+// MATCH-ONLY: inline in the SDK, as in unsorted/tMetaClientNewsCtlrC.cpp.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
+// release, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005dd3e8
+void tMetaClientNewsCtlrC::fn_005dd3e8( const tNewsStory& story )
+{
+	tOptex::tGuard guard( &fOptex );
+
+	tNewsStory* copy = new tNewsStory( story );
+	// MATCH-ONLY: push_back is reached through the folded copy claimed at 0x00571a69.
+	((fn_00571a58_owner*)&fMenuItems)->fn_00571a69( (int)&copy );
+}
+
+// FUNCTION: STARFLEETOP 0x005dd45c
+void tMetaClientNewsCtlrC::fn_005dd45c( fn_005717f7_vector& stories )
+{
+	tOptex::tGuard guard( &fOptex );
+
+	for (void** i = stories.m_first; i != stories.m_last; ++i)
+		delete (tNewsStory*)*i;
+	((fn_0053440f_object*)&stories)->fn_005ff7ac();
+}
+
+// HYPOTHESIS: the vector at +0x3c, declared as fMenuItems, holds the stories not yet added.
+// FUNCTION: STARFLEETOP 0x005dd4bb
+bool tMetaClientNewsCtlrC::fn_005dd4bb()
+{
+	tOptex::tGuard guard( &fOptex );
+
+	// MATCH-ONLY: the library vector that the fn_005717f7_vector member stands for, for its size().
+	std::vector< tNewsStory* >& pending = *(std::vector< tNewsStory* >*)&fMenuItems;
+	if (pending.size() > 0)
+	{
+		((fn_005de28c_Vector*)&fStories)->fn_005de28c( (tNewsStory**)fStories.m_last,
+			(tNewsStory* const*)fMenuItems.m_first, (tNewsStory* const*)fMenuItems.m_last );
+		((fn_0053440f_object*)&pending)->fn_005ff7ac();
+		fn_005dd538();
+		return true;
+	}
+	return false;
+}
 
 // FUNCTION: STARFLEETOP 0x005dd5f6
 const std::string& fn_005dd5f6()

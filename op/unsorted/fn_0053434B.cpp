@@ -66,21 +66,21 @@ inline std::vector< fn_00534461_entry* >& fn_00534461_entries(fn_005717f7_vector
     return *(std::vector< fn_00534461_entry* >*)&v;
 }
 
-// HYPOTHESIS: a constructor of an object whose first member is a std::vector (the allocator byte
-// copied from an uninitialised default argument, then three zeroed pointers); the owning class
-// and the element type are not known.
-class fn_0053440f_object
-{
-public:
-    fn_0053440f_object();
-    ~fn_0053440f_object();
-    // HYPOTHESIS: a member taking no arguments, called first by the destructor.
-    void fn_005ff7ac();
-    void fn_00534454(void* value);
-    int fn_00534461(char* name);
+#include "unsorted/fn_0053440f_object.h"
 
-    fn_005717f7_vector field_00;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0053440f
 fn_0053440f_object::fn_0053440f_object()
