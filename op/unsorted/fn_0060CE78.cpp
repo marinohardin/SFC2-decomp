@@ -17,20 +17,20 @@ public:
 	char	pad06c[0x1d4 - 0x6c];
 };
 
-// HYPOTHESIS: an unnamed class whose first member points to a fn_0060cfe2_Object.
-// HYPOTHESIS: the same class as C_0060cf03, which unsorted/fn_0060C000.cpp declares for the object
-// at +0x00 of tObject_0090b730; its destructor is 0x0060cf03.
-class fn_0060ceba_Object
-{
-public:
-	fn_0060ceba_Object();
-	fn_0060ceba_Object(int param_1);
-	~fn_0060ceba_Object();
-	void fn_0060cf1a(int param_1);
-	void fn_0060cf28(int param_1);
+#include "unsorted/fn_0060ceba_Object.h"
+// The class is in unsorted/fn_0060ceba_Object.h; empty lines keep the line numbers.
 
-	fn_0060cfe2_Object	*field_00;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the one-argument constructor; the parameter's type is unknown, it is only passed on.
 // FUNCTION: STARFLEETOP 0x0060ce78

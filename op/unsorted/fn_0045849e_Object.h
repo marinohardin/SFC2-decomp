@@ -14,6 +14,7 @@ class fn_0045849e_Object
 public:
     fn_0045849e_Object();
     void fn_004584ad();
+    bool fn_00458562(const char* aName);	// HYPOTHESIS: 0x00434439 passes a recording's file name and keeps al
     int fn_004584d9(const char* a1, const char* a2, const char* a3, long a4);
     int fn_0045860b();
     void fn_00458648(unsigned long* size, char* buffer);

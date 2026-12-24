@@ -184,8 +184,9 @@ public:
 	// HYPOTHESIS: vtable slot 5, declared plain until slots 1..4 are known; keeps the larger value.
 	void fn_00433f49( unsigned int n );
 	void fn_00433fca( int a );	// HYPOTHESIS: argument type unknown
-	// HYPOTHESIS: argument types from the pushes of 0x0045bed7 only; the first is a c_str().
-	void fn_004343b4( const char *a, const char *b, int c );
+	// HYPOTHESIS: argument types from the pushes of 0x0045bed7 only; the first is a c_str(). It
+	// returns a byte: al is cleared on one path and holds 0x004584d9's int, not normalized, on the other.
+	unsigned char fn_004343b4( const char *a, const char *b, int c );
 	// HYPOTHESIS: sets the flag when a result is ready; returns nonzero on success.
 	int fn_00432cce( bool *ready, int n );
 	void fn_0043290e( const tString &s );	// HYPOTHESIS: the string is passed by reference

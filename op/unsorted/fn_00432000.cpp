@@ -40,19 +40,19 @@ char fn_004321f9_owner::fn_004321f9()
 	return m_11;
 }
 
-// HYPOTHESIS: the owner is a tMetaClientMapQueue whose member is not in the header; takes a queued packet off the list it is given.
-class fn_00430837_owner
-{
-public:
-	void fn_00430837( void * list );
-};
+#include "unsorted/fn_00430837_owner.h"
+#include "unsorted/fn_004321fd_queue.h"
+// The classes are in those headers; empty lines keep the line numbers.
 
-// HYPOTHESIS: the queue of a player: the first packet and one more member.
-struct fn_004321fd_queue
-{
-	tMetaClientMapQueue *	m_0;
-	int	m_4;
-};
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the queues of the players, by player number.
 extern fn_004321fd_queue g_008f5b40[];
