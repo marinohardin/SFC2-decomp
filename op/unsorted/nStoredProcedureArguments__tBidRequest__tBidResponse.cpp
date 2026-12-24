@@ -2,6 +2,8 @@
 // Functions: 0x00555faa to 0x005561f8, 7 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+#define DATASTORE_OUT_OF_LINE_READ_INT32U	// MATCH-ONLY: StreamIn calls the copy at 0x00535998
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DateAndTime.h"
 #include "unsorted/nStoredProcedureArguments__tBidRequest__tBidResponse.h"
@@ -43,4 +45,13 @@ void nStoredProcedureArguments::tBidRequest::tBidResponse::StreamOut( nDataStore
 {
 	reinterpret_cast< const tDateAndTime* >( this )->tDateAndTime::StreamOut( output );
 	output << field_10 << field_b8 << field_c8 << field_cc;
+}
+
+// MATCH-ONLY: the two longs are read by the unsigned operator>> (0x00535998), where the linker
+// folded the 4-byte readers.
+// FUNCTION: STARFLEETOP 0x005561f8
+void nStoredProcedureArguments::tBidRequest::tBidResponse::StreamIn( nDataStore::tInput& input )
+{
+	tResponse::StreamIn( input );
+	input >> field_10 >> field_b8 >> reinterpret_cast< int32u& >( field_c8 ) >> reinterpret_cast< int32u& >( field_cc );
 }
