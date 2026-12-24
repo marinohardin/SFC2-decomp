@@ -9,7 +9,7 @@
 #include <map>
 
 #include "unsorted/fn_00678ea0_tree.h"
-
+#include "unsorted/c_00678500_members.h"
 
 
 
@@ -228,4 +228,11 @@ inline fn_00678ea0_tree::node* fn_00678ea0_tree::fn_00679310( node* root, node* 
 		n->right = fn_00679310( root->right, n );
 	}
 	return newroot;
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit 0x00678db0 and its deleting destructor, claimed on
+// the inline definition in the header.
+void fn_00678db0_emit( tControlAsset* p )
+{
+	p->tControlAsset::~tControlAsset();
 }

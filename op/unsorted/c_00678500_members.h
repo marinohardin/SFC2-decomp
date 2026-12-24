@@ -66,8 +66,9 @@ struct c_00678500_members
 };
 typedef char c_00678500_members_size_check[ sizeof( c_00678500_members ) == sizeof( c_00678500 ) ? 1 : -1 ];
 
-// MATCH-ONLY: the original expands the base destructor (0x00678db0) into the derived ones; not
-// claimed.
+// MATCH-ONLY: inline, as the original expands it into the derived destructors.
+// FUNCTION: STARFLEETOP 0x006793b0
+// FUNCTION: STARFLEETOP 0x00678db0
 inline tControlAsset::~tControlAsset()
 {
 	( (c_00678500_members*)&field_60 )->~c_00678500_members();

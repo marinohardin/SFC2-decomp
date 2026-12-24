@@ -46,6 +46,7 @@ typedef char tAsset_size_check[ sizeof( tAsset ) == 0x5c ? 1 : -1 ];
 
 
 // MATCH-ONLY: the original inlines this destructor into the derived ones.
+// FUNCTION: STARFLEETOP 0x00677ca0
 inline tAsset::~tAsset()
 {
 }
@@ -198,7 +199,9 @@ class c_00684c00
 {
 public:
 	c_00684c00();
+#ifndef tButtonAsset_strings	// MATCH-ONLY: the button destructors make no call for it
 	~c_00684c00();
+#endif
 
 	unsigned char field_00[ 0x34 ];
 };
