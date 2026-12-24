@@ -736,7 +736,7 @@ void fn_004076f7();
 void fn_0040771e();
 void fn_0040772b();
 void fn_0040a8c1();
-void fn_0040a8e0();
+bool __stdcall fn_0040a8e0(class fn_0040a941_owner *, const char *, short, int);
 void fn_00407738();
 void fn_00407745();
 void fn_00407752();
