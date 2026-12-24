@@ -166,7 +166,7 @@ fn_0060ac82_tree::_Pairib fn_0060ac82_tree::FUN_006e4150(const node::value& _V)
 }
 
 // HYPOTHESIS: the library's _Insert (<xtree>) of the timer table, with both rotations expanded.
-// Not exact: the original pushes the node size before it copies this to esi, VC6 here after.
+// Not exact: the node size is pushed before this goes to esi, here after; allocator::_Charalloc: same.
 // FUNCTION: STARFLEETOP 0x006e4360
 fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e4360(node *_X, node *_Y, const node::value& _V)
 {

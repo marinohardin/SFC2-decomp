@@ -528,7 +528,7 @@ inline void fn_006d3e00_access::_Rrotate(node *_X)
 
 // HYPOTHESIS: the library's _Insert (<xtree>), with _Buynode and both rotations expanded.
 // Not exact: as 0x006d3b10, the original pushes the node size before it copies this to esi, VC6
-// here after. The same with the node allocated by new char[], and with this held in a local.
+// here after. The same with new char[], this in a local, a static _Buynode, or _Buynode written out.
 // FUNCTION: STARFLEETOP 0x006d3e00
 fn_006d3290_tree::iterator fn_006d3290_tree::fn_006d3e00(node *_X, node *_Y, const value_type& _V)
 {
