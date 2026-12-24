@@ -3,12 +3,81 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <list>
+
+#include "Tiger/tbasicfile.h"
 #include "Tiger/tbasicsoundfilezip.h"
 
 // FUNCTION: STARFLEETOP 0x0050cb19
 tSndZipInfoMgr::~tSndZipInfoMgr()
 {
 	mDone();
+}
+
+// HYPOTHESIS: an entry of the list at +0x18 below: two values and a list, by its destruction only.
+struct fn_0050cc11_entry
+{
+	int					field_0;
+	int					field_4;
+	std::list<void*>	field_8;
+};
+
+// HYPOTHESIS: four lists; only the element of the third is known, as a pointer the destructor
+// deletes. It is probably fn_0050cec5_Owner below, which inserts in a list at the same +0x24.
+class fn_0050cc11_type
+{
+public:
+	~fn_0050cc11_type();
+
+protected:
+	std::list<void*>				field_0;
+	std::list<void*>				field_c;
+	std::list<fn_0050cc11_entry*>	field_18;
+	std::list<void*>				field_24;
+};
+
+// HYPOTHESIS: owns a sound zip directory, a file and a list of the objects above; the other
+// members are not known.
+class fn_0050cb59_type
+{
+public:
+	~fn_0050cb59_type();
+
+protected:
+	char							pad_0[0x60];
+	tSndZipInfoMgr					field_60;
+	tBasicFile						*field_2b4;
+	char							pad_2b8[0x100];
+	std::list<fn_0050cc11_type*>	field_3b8;
+};
+
+// FUNCTION: STARFLEETOP 0x0050cb59
+fn_0050cb59_type::~fn_0050cb59_type()
+{
+	field_60.mDone();
+	if ( field_2b4 )
+	{
+		field_2b4->mClose();
+		field_2b4->mDispose();
+		field_2b4 = 0;
+	}
+	std::list<fn_0050cc11_type*>::iterator it;
+	while ( ( it = field_3b8.begin() ) != field_3b8.end() )
+	{
+		delete *it;
+		field_3b8.erase( it );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0050cc11
+fn_0050cc11_type::~fn_0050cc11_type()
+{
+	std::list<fn_0050cc11_entry*>::iterator it;
+	while ( ( it = field_18.begin() ) != field_18.end() )
+	{
+		delete *it;
+		field_18.erase( it );
+	}
 }
 
 void __cdecl fn_007364c0(char *aDest, const char *aSource);

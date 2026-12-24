@@ -6,6 +6,9 @@
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/fn_0050bf7e_Self.h"
+#include "unsorted/tEntityMgr.h"
+
+#include <math.h>
 
 // HYPOTHESIS: a list of up to 25 pairs and its count; the exe gives no names.
 struct fn_0050c35e_entry
@@ -18,6 +21,8 @@ extern long g_009691d8;
 extern fn_0050c35e_entry g_009691e0[];
 extern char g_0096932c;
 extern const double g_007aa650;
+extern const float g_00798368;
+extern tEntityMgr g_008e1060;
 extern int g_008587a4;
 extern int g_008587a8;
 
@@ -311,4 +316,127 @@ void fn_0050c715()
 		fn_0050c35e( 10, 0 );
 		fn_0050c35e( 1, 1 );
 	}
+}
+
+// HYPOTHESIS: the update of the music: it runs the list of commands and, when the list is empty,
+// fills it by what is near the player's ship, or else picks a track by the mean of slot 24 of the
+// ships on the player's side (relations 1 and 2) and of the other side's (5 and 6).
+// FUNCTION: STARFLEETOP 0x0050c7c6
+void fn_0050c7c6()
+{
+	if ( !g_0096932c )
+		return;
+
+	fn_0050c38a();
+	if ( g_009691d8 != 0 )
+		return;
+
+	int shipClass;
+	int reason;
+	if ( !fn_0050bfcd( &shipClass, &reason ) )
+	{
+		TIMER_CLEAR( g_009692a8 );
+		fn_0050c35e( 6, 0 );
+		fn_0050c35e( 1, 5 );
+		fn_0050c35e( 4, 5000 );
+		fn_0050c35e( 1, 20 );
+		fn_0050c35e( 8, 0 );
+		fn_0050c35e( 9, 0 );
+		return;
+	}
+
+	if ( !TIMER_RUNS( g_009692a8 ) )
+		TIMER_START( g_009692a8, g_00798368 );
+	else if ( fn_0050bfae( &g_009692a8 ) )
+	{
+		g_008587a4 = -1;
+		g_008587a8 = -1;
+		fn_0050c35e( 6, 0 );
+		fn_0050c35e( 1, 5 );
+		fn_0050c35e( 4, 5000 );
+		fn_0050c35e( 8, 0 );
+		fn_0050c35e( 1, 180 );
+		fn_0050c35e( 9, 0 );
+		return;
+	}
+
+	float friendLevel = 0.0f;
+	int friends = 0;
+	float enemyLevel = 0.0f;
+	int enemies = 0;
+	for ( tEntity *entity = g_008e1060.fn_0055f269(); entity; entity = entity->fPrev )
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_004249c0( entity );
+		if ( ship && ship->field_0x870 < 0x18 )
+		{
+			switch ( gObject_0090be60->fn_00427581( gObject_0092deb4->vfunction33(), ship->field_0x60 ) )
+			{
+			case 1:
+			case 2:
+				friendLevel += ship->vfunction24();
+				friends++;
+				break;
+			case 5:
+			case 6:
+				enemyLevel += ship->vfunction24();
+				enemies++;
+				break;
+			}
+		}
+	}
+	if ( friends != 0 )
+		friendLevel /= friends;
+	if ( enemies != 0 )
+		enemyLevel /= enemies;
+
+	if ( reason != 0 && ( g_008587a4 != shipClass || g_008587a8 != reason ) )
+	{
+		g_008587a4 = shipClass;
+		g_008587a8 = reason;
+		switch ( reason )
+		{
+		case 1:
+			fn_0050c644( shipClass );
+			fn_0050c35e( 1, 0x46 );
+			fn_0050c35e( 2, 3 );
+			fn_0050c35e( 1, 5 );
+			break;
+		case 2:
+			fn_0050c6a0( shipClass );
+			fn_0050c35e( 1, 0x46 );
+			fn_0050c35e( 2, 3 );
+			fn_0050c35e( 1, 5 );
+			break;
+		case 3:
+			fn_0050c35e( 2, 0x10 );
+			fn_0050c35e( 1, 0x4b );
+			fn_0050c35e( 2, 3 );
+			fn_0050c35e( 1, 5 );
+			break;
+		case 4:
+			fn_0050c35e( 2, 1 );
+			fn_0050c35e( 1, 0x46 );
+			fn_0050c35e( 2, 3 );
+			fn_0050c35e( 1, 5 );
+			break;
+		case 5:
+			fn_0050c35e( 2, 0x28 );
+			fn_0050c35e( 1, 0x4e );
+			fn_0050c35e( 2, 3 );
+			fn_0050c35e( 1, 5 );
+			break;
+		case 6:
+			fn_0050c35e( 2, 0x27 );
+			fn_0050c35e( 1, 0x46 );
+			fn_0050c35e( 2, 3 );
+			fn_0050c35e( 1, 5 );
+			break;
+		}
+	}
+	else if ( fabs( friendLevel - enemyLevel ) < 0.15f )
+		g_0084b47c->vfunction21( 3 );
+	else if ( friendLevel > enemyLevel )
+		g_0084b47c->vfunction21( 4 );
+	else
+		g_0084b47c->vfunction21( 2 );
 }
