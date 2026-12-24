@@ -134,6 +134,8 @@ public:
 	virtual ~tMetaClientMapPanel();
 	// Slot 4 (0x005e5296): registers the callbacks 0 to 8.
 	virtual void fn_slot4( void );
+	// Slot 14 (0x005e57b2): hands the eight words, as a block, to the map control.
+	virtual void fn_slot14( long, long, long, long, long, long, long, long );
 	// HYPOTHESIS: 0x005e5800 and 0x005e58f6 are the overrides of the base's slots 18 and 19; they are
 	// claimed under these names, which the base does not have.
 	virtual void vfunction19();

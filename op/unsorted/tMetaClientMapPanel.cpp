@@ -166,3 +166,11 @@ void tMetaClientMapPanel::fn_005e574e( nAsyncClientMapProcedures::tGetEmpireInfo
 	tOptex::tGuard guard( &field_dc );
 	*out = new nAsyncClientMapProcedures::tGetEmpireInfo( this );
 }
+
+// HYPOTHESIS: 0x005e4358 reads the eight words through the first one's address.
+// FUNCTION: STARFLEETOP 0x005e57b2
+void tMetaClientMapPanel::fn_slot14( long msg, long, long, long, long, long, long, long )
+{
+	tOptex::tGuard guard( &field_dc );
+	fpMetaMapControl->fn_005e4358( &msg );
+}
