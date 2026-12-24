@@ -217,6 +217,34 @@ template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(
 	return (_Rep(_F, _Fill, _M));
 }
 
+// The library's num_put<char>::_Ifmt: builds the printf format of an integer. MATCH-ONLY: written as
+// a specialization.
+// FUNCTION: STARFLEETOP 0x0041af43
+template<> inline char *std::num_put<char, fn_0041af9d_Iter>::_Ifmt(char *_Fmt, char _Spec, std::ios_base::fmtflags _Fl)
+{
+	char *_S = _Fmt;
+	*_S++ = '%';
+	if (_Fl & std::ios_base::showpos)
+		*_S++ = '+';
+	if (_Fl & std::ios_base::showbase)
+		*_S++ = '#';
+	*_S++ = 'l';
+	std::ios_base::fmtflags _Bfl = _Fl & std::ios_base::basefield;
+	*_S++ = _Bfl == std::ios_base::oct ? 'o'
+		: _Bfl != std::ios_base::hex ? _Spec
+		: _Fl & std::ios_base::uppercase ? 'X' : 'x';
+	*_S = '\0';
+	return (_Fmt);
+}
+// MATCH-ONLY: never called; a derived class reaches the protected member, so this unit emits it.
+struct fn_0041af43_use : std::num_put<char, fn_0041af9d_Iter>
+{
+	static void use(char *fmt) { _Ifmt(fmt, 'd', 0); }
+};
+#pragma inline_depth( 0 )
+void fn_0041af43_call( char *fmt ) { fn_0041af43_use::use(fmt); }
+#pragma inline_depth()
+
 // std::num_put<char>::_Iput: writes an integer's text with its grouping and padding, as the library
 // header writes it.
 // FUNCTION: STARFLEETOP 0x0041af9d
