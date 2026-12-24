@@ -11,7 +11,6 @@ tObject::tObject()
 {
 }
 
-// FUNCTION: STARFLEETOP 0x0054d6ab
 // FUNCTION: STARFLEETOP 0x006ffb30
 tObject::~tObject()
 {
