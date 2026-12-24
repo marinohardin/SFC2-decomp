@@ -4,6 +4,12 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_00425066_tree.h"
+#include "unsorted/fn_004bf6b9_owner.h"
+#include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/fn_00424ea9_map.h"
+#include "unsorted/tApplication.h"	// g_p008cc580
+#include "unsorted/tConnector.h"
+#include "unsorted/tVisGroup.h"
 
 // HYPOTHESIS: a tree in the layout of the library's (head at +4, its own nil node at +8, size at
 // +0x10); the class is not known.
@@ -66,6 +72,72 @@ struct fn_004cb97e_tree
 
 
 
+
+// HYPOTHESIS: a byte that gates the calls; its meaning is not known.
+extern unsigned char g_0092553c;
+
+// HYPOTHESIS: a node of the map at +0x2c: the control id and its visual object.
+struct fn_004cb0ab_node
+{
+	char pad_00[0x10];
+	tObjBase* object;
+};
+
+// HYPOTHESIS: takes every object below a group out of the map.
+// FUNCTION: STARFLEETOP 0x004cb0ab
+void fn_004bf6b9_owner::fn_004cb0ab( fn_004d3ef7_object* arg1 )
+{
+	if( g_0092553c >= 1 )
+	{
+		if( arg1 )
+		{
+			for( tObjBase* child = ( (tObjBase*) arg1 )->field_24; child; child = child->field_04 )
+			{
+				tVisGroup* group = dynamic_cast< tVisGroup* >( child );
+				if( group )
+					fn_004cb0ab( (fn_004d3ef7_object*) group );
+				else
+				{
+					for( fn_0052e144_Iterator it( (fn_0052e144_Node*) ( (fn_004cb97e_tree*) field_2c )->mHead->left ); it.ptr != (fn_0052e144_Node*) ( (fn_004cb97e_tree*) field_2c )->mHead; it.fn_0052e144() )
+					{
+						if( ( (fn_004cb0ab_node*) it.ptr )->object == child )
+						{
+							( (fn_00424ea9_map*) field_2c )->fn_0060ac82( *(fn_00424ea9_map::iterator*) &it );
+							break;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+// HYPOTHESIS: empties the map.
+// FUNCTION: STARFLEETOP 0x004cb12a
+void fn_004bf6b9_owner::fn_004cb12a()
+{
+	if( g_0092553c >= 1 )
+	{
+		fn_004cb97e_tree* tree = (fn_004cb97e_tree*) field_2c;
+		tree->fn_004cb97e( fn_004cb97e_tree::iterator( tree->mHead->left ), fn_004cb97e_tree::iterator( tree->mHead ) );
+	}
+}
+
+// HYPOTHESIS: files a value object under a name, reading the setting "UIDebug" first.
+// FUNCTION: STARFLEETOP 0x004cb4a7
+void fn_004bf6b9_owner::fn_004cb4a7( long arg1, long arg2 )
+{
+	if( g_0092553c >= 1 )
+	{
+		if( !field_40 )
+		{
+			field_41 = g_p008cc580->vfunction5( "Debug", "UIDebug", 0 );
+			field_40 = 1;
+		}
+		if( arg2 && arg1 )
+			( (tConnector*) this )->fn_00482c00( (tValueBase*) arg1, (const char*) arg2 );
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x004cb62a
 long& fn_004cb62a_map::fn_004cb62a( const unsigned long& key )

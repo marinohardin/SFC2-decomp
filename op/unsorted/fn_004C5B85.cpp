@@ -202,11 +202,11 @@ bool Object_004c5b85::fn_004c5ebf(int field_04, int field_10, int field_0c, int 
     return true;
 }
 
-// HYPOTHESIS: a table of key names and their codes, ended by an empty name.
-struct KeyName_00854220 {
-    int code;
-    char *name;
-};
+#include "unsorted/KeyName_00854220.h"
+
+
+
+
 extern KeyName_00854220 g_00854220[];
 // FUNCTION: STARFLEETOP 0x004c5f52
 int fn_004c5f52(unsigned char *text)
@@ -215,6 +215,19 @@ int fn_004c5f52(unsigned char *text)
         if (!stricmp((char *)text, g_00854220[i].name))
             return g_00854220[i].code;
     return *text;
+}
+
+// HYPOTHESIS: the two-byte buffer a code without a name is returned in.
+extern char g_00925490[];
+// FUNCTION: STARFLEETOP 0x004c5f98
+int fn_004c5f98(int code)
+{
+    for (int i = 0; *g_00854220[i].name; i++)
+        if (code == g_00854220[i].code)
+            return (int)g_00854220[i].name;
+    g_00925490[0] = code;
+    g_00925490[1] = 0;
+    return (int)g_00925490;
 }
 
 // HYPOTHESIS: a second table of the same layout.
