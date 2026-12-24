@@ -312,33 +312,33 @@ public:
     ~C_0060cf03();
 };
 
-// HYPOTHESIS: the class of the vector's elements, whose non-virtual destructor is 0x004729a6;
-// name and members unknown.
-// HYPOTHESIS: an entry of the six at +0x40, one per ship (0x0060cb1b sends the strings and the
-// id as a tNetMsg_kShipScriptDescription when m_00 is set).
-struct C_004729a6_ship
-{
-    bool m_00;
-    int m_04;
-    tString m_08;
-    tString m_30;
-    int m_58;
-};
+// C_004729a6 and C_004729a6_ship are in unsorted/C_004729a6.h; empty lines keep the line
+// numbers.
+#include "unsorted/C_004729a6.h"
 
-// HYPOTHESIS: the class of the vector's elements, whose non-virtual destructor is 0x004729a6;
-// name unknown. 0x0060cb1b reads a team description from it.
-class C_004729a6
-{
-public:
-    ~C_004729a6();
-    char m_00[0x2c];
-    int m_2c;
-    int m_30;
-    int m_34;
-    int m_38;
-    int m_3c;
-    C_004729a6_ship m_40[6];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The classes are in unsorted/tNetMsg_kTeamScriptDescription.h,
 // unsorted/tNetMsg_kShipScriptDescription.h and unsorted/tNetMsg_kTeamReady.h; empty lines keep

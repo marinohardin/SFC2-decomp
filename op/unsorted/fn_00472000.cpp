@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
+// Functions of page 0x00472000 with no unit or class evidence; original file unknown.
 // Unit:      unsorted/fn_00472000.cpp
-// Functions: 0x00472136 to 0x00472f2e, 21 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/C_004729a6.h"
+
+// FUNCTION: STARFLEETOP 0x004729a6
+C_004729a6::~C_004729a6()
+{
+}
