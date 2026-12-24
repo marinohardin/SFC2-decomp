@@ -5,9 +5,12 @@
 #include "unsorted/tUIStage.h"
 #include "unsorted/c_00c690d0_Object.h"
 #include "unsorted/tFleetEntry.h"	// tRadioGroup
+#include "unsorted/tSFCRadio.h"
+#include "unsorted/fn_004bf26c_owner.h"
 
 extern c_00c690d0_Object *g_p00c690d0;
 long fn_004d406d( const char* name );
+int fn_00675ec0( const tString& name );
 
 // HYPOTHESIS: the object 0x00674750 returns for a group; 0x00685ac0 finds one of its children.
 class fn_00685ac0_owner
@@ -21,6 +24,13 @@ public:
 #include "unsorted/tVisGroupAsset.h"
 
 void fn_0046abd1( int *param_1, int *param_2 );
+
+// FUNCTION: STARFLEETOP 0x004d406d
+long fn_004d406d( const char* name )
+{
+	tString text( name );
+	return fn_00675ec0( text );
+}
 
 // FUNCTION: STARFLEETOP 0x004d40b1
 fn_004d3ef7_object* tUIStage::fn_004d40b1( long arg1, long arg2, long arg3, long arg4, long arg5, long arg6 )
@@ -202,10 +212,38 @@ void tUIStage::fn_004d459c( long arg1 )
 	fn_004d45b4( fn_004d4687( arg1 ) );
 }
 
+// FUNCTION: STARFLEETOP 0x004d45b4
+bool tUIStage::fn_004d45b4( tVisObject* arg1 )
+{
+	if ( (unsigned long)arg1 > 0 )
+	{
+		tObjBase* object = g_p00c690d0 ? g_p00c690d0->fn_00674750( (int)arg1 ) : 0;
+		if ( object )
+			object->fn_0067cee0();
+		return true;
+	}
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x004d45e6
 void tUIStage::fn_004d45e6( long arg1 )
 {
 	fn_004d45fe( fn_004d4687( arg1 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x004d45fe
+bool tUIStage::fn_004d45fe( tVisObject* arg1 )
+{
+	if ( (unsigned long)arg1 > 0 )
+	{
+		tObjBase* object = g_p00c690d0 ? g_p00c690d0->fn_00674750( (int)arg1 ) : 0;
+		if ( object )
+		{
+			( (tVisObject*)object )->fn_0067ce90();
+			return true;
+		}
+	}
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x004d4630
@@ -281,6 +319,25 @@ long tUIStage::fn_004d4877( long arg1, long arg2 )
 		tRadioGroup* radio = dynamic_cast< tRadioGroup* >( ( (fn_00685ac0_owner*)group )->fn_00685ac0( (long)childId ) );
 		if ( radio )
 			result = radio->vfunction20();
+	}
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x004d4996
+int tUIStage::fn_004d4996( long arg1, long arg2, long arg3 )
+{
+	int result = 0;
+	tVisObject* id = fn_004d4687( arg1 );
+	tObjBase* group = g_p00c690d0 ? g_p00c690d0->fn_00674750( (int)id ) : 0;
+	if ( group )
+	{
+		tVisObject* childId = fn_004d4687( arg2 );
+		tSFCRadio* radio = dynamic_cast< tSFCRadio* >( ( (fn_00685ac0_owner*)group )->fn_00685ac0( (long)childId ) );
+		if ( radio )
+		{
+			( (fn_004bf26c_owner*)radio )->fn_004bf26c( arg3 );
+			result = 1;
+		}
 	}
 	return result;
 }

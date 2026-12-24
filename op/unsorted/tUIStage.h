@@ -116,7 +116,7 @@ public:
 	tVisObject* fn_004d4687( long arg1 );
 	void fn_004d46e3( long arg1 );
 	void fn_004d4712( long arg1 );
-	void fn_004d4996( long arg1, long arg2, long arg3 );
+	int fn_004d4996( long arg1, long arg2, long arg3 );
 	void fn_004d449a( long arg1, long arg2 );
 	// HYPOTHESIS: writes a control's name to the buffer; tPrefsPanel's constructor (0x0048c969)
 	// passes "Area3SpeedDragBar" and hands the buffer to 0x004d346f as a name.
@@ -134,8 +134,8 @@ public:
 	fn_004d3ef7_object* fn_004d3f0f( tVisObject* arg1 );
 	// HYPOTHESIS: 0x004d459c, 0x004d45e6 and 0x004d4630 pass them the result of 0x004d4687; the
 	// symbol table has no signature for them.
-	void fn_004d45b4( tVisObject* arg1 );
-	void fn_004d45fe( tVisObject* arg1 );
+	bool fn_004d45b4( tVisObject* arg1 );
+	bool fn_004d45fe( tVisObject* arg1 );
 	bool fn_004d4648( tVisObject* arg1 );
 	// HYPOTHESIS: writes the name of the id to the buffer, first of the tries of 0x004d4687.
 	void fn_004d4bbe( long arg1, char* buffer );

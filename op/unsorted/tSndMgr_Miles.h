@@ -21,6 +21,8 @@ class tSndMgr_Miles;
 
 // HYPOTHESIS: the member classes below are named after their destructors until evidence names
 // them; sizes come from the member offsets in tSndMgr_Miles.
+struct fn_0050bcd4_entry;
+
 class fn_0050bcd4_object
 {
 public:
@@ -32,8 +34,15 @@ public:
 	char fn_0050bcf6( long param_1 );
 	// HYPOTHESIS: the stored size of an id (vfunction36 subtracts it from field_c after a removal).
 	long fn_0050bd4a( long param_1 );
+	// HYPOTHESIS: 0x0050bed3, called by the destructor before it frees the table.
+	void fn_0050bed3();
 
-	char pad_0000[0xc];
+	// HYPOTHESIS: the table of entries by id, its length, and a flag the destructor sets so that
+	// entries still in use are removed too.
+	fn_0050bcd4_entry** field_0;
+	unsigned long field_4;
+	char field_8;
+	char pad_0009[0x3];
 	// HYPOTHESIS: a byte total and an entry count that vfunction37 lowers after a removal.
 	// HYPOTHESIS: unsigned (vfunction36 compares it with jbe).
 	unsigned long field_c;
