@@ -5,6 +5,7 @@
 #define fn_005ee1f6_owner_h 1
 
 #include <string>
+#include <vector>
 
 #include "Common/Thread/Optex.h"
 
@@ -29,6 +30,7 @@ public:
 	void fn_005ee757();
 	void fn_005ee7b7();
 	unsigned char fn_005ee872();
+	void fn_005eea68( int param_1, const std::vector< class tShip > & ships, bool param_3 );
 	void fn_005eeca9( unsigned char value );
 	unsigned char fn_005eecb6();
 	void fn_005eed93();

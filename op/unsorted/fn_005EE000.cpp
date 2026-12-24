@@ -26,9 +26,9 @@ public:
 #include "unsorted/fn_00534f60_owner.h"
 // The declaration that stood here is in that header; the blank lines keep this unit's
 // line numbers.
-
-
-
+#include <vector>
+#include "unsorted/tSetupScript.h"
+#include "unsorted/tShip.h"
 
 
 #include "unsorted/fn_005ee1f6_owner.h"
@@ -220,6 +220,30 @@ unsigned char fn_005ee1f6_owner::fn_005ee872()
 	unsigned char result = f_05;
 	f_19c.Leave();
 	return result;
+}
+
+// HYPOTHESIS: hands the name and the ID of each ship to the setup script, as 0x00480abf does. The
+// symbol table calls this nDataStore::tStreamable::~tStreamable, from the vftable the inlined copy
+// of the ID stores.
+// MATCH-ONLY: the original reads shipID.GetObjectID(). The linker shares that body with
+// tBaseException::GetFile (0x006fd600, both return the field at +0x0c), and the symbol table has
+// only the second name, so the call is written with it, as in fn_00480000.cpp.
+// FUNCTION: STARFLEETOP 0x005eea68
+void fn_005ee1f6_owner::fn_005eea68( int param_1, const std::vector< class tShip > & ships, bool param_3 )
+{
+	tOptex::tGuard guard( &f_19c );
+	int index = 0;
+	for( std::vector< tShip >::const_iterator ship = ships.begin(); ship != ships.end(); ++ship )
+	{
+		std::string name = ship->fn_00546296();
+		nDatabase::tID shipID = ship->GetID();
+		int32u id = (int32u)( (nException::tBaseException &)shipID ).tBaseException::GetFile();
+		if( param_3 )
+			( (tSetupScript &)g_00c2f468 ).fn_0053535f( param_1, name.c_str(), index, 0, 0, id );
+		else
+			( (tSetupScript &)g_00c2f468 ).fn_0053533e( name.c_str(), index, 0, 0, id );
+		index++;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005eeca9
