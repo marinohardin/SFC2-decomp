@@ -225,25 +225,25 @@ tHexPoint& fn_emit_005e8f2d( std::map<int, tHexPoint>& m, const int& key )
 	return ( m.*f )( key );
 }
 
-// HYPOTHESIS: the clear() of a tree container: head node at +4, node count at +0x10, and a
-// second block at +8; its class is not known.
-// HYPOTHESIS: an iterator passed by value (one pointer).
-struct fn_005e8f9a_iter
-{
-	void* node;
-};
+#include "unsorted/fn_005e8f9a_tree.h"
+// The tree is in unsorted/fn_005e8f9a_tree.h; empty lines keep the line numbers.
 
-class fn_005e8f9a_tree
-{
-public:
-	void fn_005e9425( void* result, fn_005e8f9a_iter first, void* last );
-	void fn_005e8f9a();
-	void* field_0;
-	void** field_4;
-	void* field_8;
-	int field_c;
-	int field_10;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e8f9a
 void fn_005e8f9a_tree::fn_005e8f9a()

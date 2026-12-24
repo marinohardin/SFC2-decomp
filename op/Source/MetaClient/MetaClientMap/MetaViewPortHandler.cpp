@@ -41,32 +41,32 @@ inline tOptex::~tOptex() throw()
 }
 #include "unsorted/fn_005e92ef_erase.h"
 #include "unsorted/tDynamicMemoryFreeList.h"
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+#include "unsorted/tObject_005ea7f8.h"
+#include "unsorted/tObject_005ea858.h"
+// MATCH-ONLY: the wrappers' Delete is claimed on the classes of unsorted/fn_005EA000.cpp; the linker folded the last two instances into one.
+template<> inline void tSingleAccessWrapper< std::vector< tMetaMapNormalHex > >::Delete() { ( (tObject_005ea7f8*) this )->fn_005ea827(); }
+template<> inline void tSingleAccessWrapper< std::vector< fn_005ea9ce_elem > >::Delete() { ( (tObject_005ea858*) this )->fn_005ea887(); }
+template<> inline void tSingleAccessWrapper< fn_005e907e_object >::Delete() { ( (tObject_005ea858*) this )->fn_005ea887(); }
+void fn_004d3306( long arg1 );
+extern const char* g_00876330;
+// MATCH-ONLY: 0x005e6091 below calls the base's slots 16 and 17 by these names.
+#define vfunction16() fn_slot16()
+#define vfunction17() fn_slot17()
+// HYPOTHESIS: this destructor is of this file: its guard's release sets an unwind state first, which the callbacks in unsorted/tMetaClientMapPanel.cpp do not.
+// FUNCTION: STARFLEETOP 0x005e5041
+// FUNCTION: STARFLEETOP 0x005e506f
+tMetaClientMapPanel::~tMetaClientMapPanel()
+{
+	tOptex::tGuard guard( &field_dc );
+	fn_004d3306( (long) g_0087632c );
+	fn_004d3306( (long) g_00876330 );
+	field_d8->fn_00717d90( field_f4 );
+	delete field_f0;
+	field_f0 = 0;
+	field_174.Delete();
+	field_15c.Delete();
+	field_144.Delete();
+}
 // FUNCTION: STARFLEETOP 0x005e5800
 void tMetaClientMapPanel::vfunction19()
 {

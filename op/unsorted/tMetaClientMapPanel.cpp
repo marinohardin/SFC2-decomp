@@ -37,6 +37,18 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+#include "Common/MemberCallback.h"
+
+// The SDK's template constructor, which Common/MemberCallback.h leaves to the units that
+// instantiate it.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// The destructor (0x005e506f) is in Source/MetaClient/MetaClientMap/MetaViewPortHandler.cpp.
+
 // HYPOTHESIS: 0x005e505d is the destructor of a class whose only member with a destructor is a
 // tHexPoint at +0x10; the class is not identified.
 class fn_005e505d_class
@@ -78,6 +90,25 @@ inline void tOptex::Leave() throw()
 			}
 		}
 	}
+}
+
+// HYPOTHESIS: seven of the callbacks are claimed with the type of the procedure they make, hence
+// the casts.
+// FUNCTION: STARFLEETOP 0x005e5296
+void tMetaClientMapPanel::fn_slot4( void )
+{
+	typedef tMemberCallback< tMetaClientMapPanel, nSwitch::tAsyncProcedure** > tFactory;
+	tOptex::tGuard guard( &field_dc );
+	fn_0071b620( 0, new tFactory( this, fn_005e5497 ) );
+	fn_0071b620( 1, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &tMetaClientMapPanel::fn_005e5430 ) ) );
+	fn_0071b620( 2, new tFactory( this, fn_005e54fb ) );
+	fn_0071b620( 3, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &tMetaClientMapPanel::fn_005e555f ) ) );
+	fn_0071b620( 4, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &tMetaClientMapPanel::fn_005e55be ) ) );
+	fn_0071b620( 5, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &tMetaClientMapPanel::fn_005e5622 ) ) );
+	fn_0071b620( 6, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &tMetaClientMapPanel::fn_005e5686 ) ) );
+	fn_0071b620( 7, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &tMetaClientMapPanel::fn_005e56ea ) ) );
+	fn_0071b620( 8, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &tMetaClientMapPanel::fn_005e574e ) ) );
+	guard.Leave();
 }
 
 // HYPOTHESIS: a member of the panel (it locks the optex at +0xdc and passes itself on).
