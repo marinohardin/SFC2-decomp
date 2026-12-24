@@ -90,6 +90,7 @@ public:
 	void fn_0048224d();
 	void fn_0048232a();
 	void fn_00482351();
+	void fn_00482435();
 	void fn_004819a4();	// HYPOTHESIS: a method of this class taking the object fn_0060e11e returns, called by vfunction20.
 	// HYPOTHESIS: both take a team's description; vfunction21 uses no return value.
 	void fn_004802f4( tPlayingTeamInfo *team, int index, int *param_3 );
@@ -125,7 +126,12 @@ public:
 	char			fUnknown_1198[0x4];
 	// The destructor destroys it with 0x0042784e, the destructor of this vector type.
 	std::vector< tPlayingTeamInfo >	field_0x119c;
-	char			fUnknown_11ac[0x54];
+	char			fUnknown_11ac[0x4];
+	// HYPOTHESIS: per computer team, as field_0x1200; 0x00482435 gives each to its control.
+	int				field_0x11b0[5];
+	int				field_0x11c4[5];
+	int				field_0x11d8[5];
+	int				field_0x11ec[5];
 	// HYPOTHESIS: per computer team (team index less one); 0x0047ff4e sets the first to 0 and the
 	// second to 1, and 0x004804c5 reads the first as the number of ships less one.
 	int				field_0x1200[5];

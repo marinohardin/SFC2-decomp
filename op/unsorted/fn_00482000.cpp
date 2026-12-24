@@ -6,8 +6,10 @@
 #include "unsorted/tState_Skirmish.h"
 #include "unsorted/tShipUI.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tCampaignState.h"
 
 long fn_004d33a8( long arg1, long arg2 );
+void fn_004d34c5( int id, bool enable );
 
 #include "unsorted/fn_0048270f_object.h"
 // The class is in the header above; empty lines keep the line numbers.
@@ -25,6 +27,44 @@ long fn_004d33a8( long arg1, long arg2 );
 
 
 
+
+// HYPOTHESIS: __stdcall (it does not read ecx); the owner is unknown.
+// FUNCTION: STARFLEETOP 0x00482133
+void __stdcall fn_00482133( int count )
+{
+	for ( int i = 0; i < 5; i++ )
+	{
+		bool enable = i >= count - 1;
+		fn_004d34c5( 0x10066 + i, enable );
+		fn_004d34c5( 0x1005c + i, enable );
+		fn_004d34c5( 0x1002d + i, enable );
+		fn_004d34c5( 0x1003e + i, enable );
+		fn_004d34c5( 0x1004d + i, enable );
+		fn_004d34c5( 0x10052 + i, enable );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0048232a
+void tState_Skirmish::fn_0048232a()
+{
+	const char *name = "CustomSkmsh";
+	( (c_0045dece *)&field_0x1124 )->fn_0045dece( &name );
+	fn_0048224d();
+}
+
+// FUNCTION: STARFLEETOP 0x00482435
+void tState_Skirmish::fn_00482435()
+{
+	for ( int i = 0; i < 5; i++ )
+	{
+		fn_004d33a8( 0x10057 + i, field_0x1214[i] );
+		fn_004d33a8( 0x10043 + i, field_0x11d8[i] );
+		fn_004d33a8( 0x10048 + i, field_0x11ec[i] );
+		fn_004d33a8( 0x10061 + i, field_0x1200[i] );
+		fn_004d33a8( 0x10028 + i, field_0x11b0[i] );
+		fn_004d33a8( 0x10039 + i, field_0x11c4[i] );
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0048270f
 void fn_0048270f_object::fn_0048270f( unsigned char param_1 )

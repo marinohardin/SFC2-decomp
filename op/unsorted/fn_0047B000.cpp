@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Tiger/tstring.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tNetMsg_kSetGameSpeed.h"
 #include "unsorted/tState_ContCampaign.h"
 #include "unsorted/fn_00427145_Owner.h"
 #include "unsorted/fn_00534f60_owner.h"
@@ -49,4 +51,12 @@ void tState_RunCampaign::fn_0047b1ec()
 	( (tSetupScript &)g_00c2f468 ).fn_00534fc1(
 		( reinterpret_cast<fn_00427145_Owner *>( fn_005edc3b() )->*reinterpret_cast<fn_0047b1ec_byValue>( &fn_00427145_Owner::fn_00427145 ) )().field_1c.c_str(),
 		true, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x0047b260
+void tState_RunCampaign::fn_0047b260()
+{
+	tNetMsg_kSetGameSpeed msg;
+	msg.fSpeed = (long)( reinterpret_cast<fn_00427145_Owner *>( fn_005edc3b() )->*reinterpret_cast<fn_0047b1ec_byValue>( &fn_00427145_Owner::fn_00427145 ) )().field_12c;
+	gNetControl.mQueueMsg( &msg, 0x1f, -1, 0.0 );
 }

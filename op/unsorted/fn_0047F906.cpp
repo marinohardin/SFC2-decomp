@@ -6,10 +6,11 @@
 #define TRECONNECTOR_DESTRUCTOR_IN_UNIT
 #include "unsorted/tReconnector.h"
 
-// MATCH-ONLY: the original's constructor (0x0047f864, not claimed here). It is defined here so
-// that this unit emits the destructor.
-tReconnector::tReconnector() : m28( 0 )
+// MATCH-ONLY: the original's constructor is defined here so that this unit emits the destructor.
+// FUNCTION: STARFLEETOP 0x0047f864
+tReconnector::tReconnector()
 {
+	m28 = 0;
 }
 
 // The destructor is inline, as in tReconnector.h; the vftable the constructor stores makes this

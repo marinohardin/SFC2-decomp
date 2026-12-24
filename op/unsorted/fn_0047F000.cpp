@@ -1,6 +1,8 @@
 #include <string>
 #include "Common/Object.h"
 #include "unsorted/tState_Skirmish.h"
+#include "Source/states/tState_Namespace_SingleCampaignSelector__tState_SingleCampaignSelector.h"
+#include "unsorted/tSFCFileDatabaseMgr.h"
 // The specialization of 0x00405f77, in unsorted/fn_00405000.cpp.
 template<> std::string& std::string::assign(size_type _M, char _C);
 
@@ -102,6 +104,14 @@ public:
 
 extern fn_0090e008_object *g_0090e008;
 
+// HYPOTHESIS: a member of the single campaign selector (it calls 0x0047ebca on its own object).
+// FUNCTION: STARFLEETOP 0x0047f41e
+void tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::fn_0047f41e()
+{
+    fn_00576475()->Delete(m_0x3c);
+    fn_0047ebca();
+}
+
 // FUNCTION: STARFLEETOP 0x0047f439
 void c_0047f439_Owner::fn_0047f439(int code)
 {
@@ -172,18 +182,18 @@ void fn_0047f621()
 
 
 extern const char *g_0084a4c8;
-extern char g_008930a4[];
-extern std::string g_00893090;
+
+
 
 // FUNCTION: STARFLEETOP 0x0047f6b1
 void c_0047f6b1_Owner::fn_0047f6b1()
 {
     m_a4 = 0;
-    const char *p = g_0084a4c8;
-    if (!m_20.empty())
-        p = m_20.c_str();
-    fn_004d32c4(p);
-    g_00893090.assign(g_008930a4, strlen(g_008930a4));
+    if (m_20.empty())
+        fn_004d32c4(g_0084a4c8);
+    else
+        fn_004d32c4(m_20.c_str());
+    m_20 = "";
 }
 
 // HYPOTHESIS: returns the address of a global object at 0x00914190 (type unknown).

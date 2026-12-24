@@ -23,6 +23,7 @@ public:
 	void fn_0047eb5d( tListBox_Select *listBox );
 	void fn_0047ebca();
 	void fn_0047f141();
+	void fn_0047f41e();
 
 	// HYPOTHESIS: the list boxes of the saved campaigns' names, empires and dates, the selected
 	// entry, and the buttons; the flags, strings and the 600 at +0xa8 are known only from the
