@@ -496,7 +496,7 @@ fn_005d97a8_object::~fn_005d97a8_object()
     fn_005d97c1();
 }
 
-// Unclaimed: 0x005d97c1 is called from 0x005f78e9, 0x005f7a32 under another declaration; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005d97c1
 void fn_005d97a8_object::fn_005d97c1()
 {
     for (unsigned int i = m_count; i > 0; )

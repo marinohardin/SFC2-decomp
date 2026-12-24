@@ -16,16 +16,36 @@ void fn_007128b0()
 	atexit(fn_007128c0);
 }
 
-// HYPOTHESIS: three global strings; their names are not known.
+// HYPOTHESIS: each string's atexit destructor tests a bit of the guard byte 0x00c7fd50 and its initializer
+// tests none, as VC6 does for the explicit specialization of a template's static member. The class is not
+// known, nor are the strings' names.
+template<int N> struct fn_00712ce0_object
+{
+	static std::string g_00c7fd40;
+	static std::string g_00c7fd30;
+	static std::string g_00c7fd20;
+};
+
+// MATCH-ONLY: the bit tested at 0x00712ce0 is the unit's fourth, so one guarded destructor precedes these
+// three: that of the global 0x007128b0 registers, which is not written yet.
+template<> std::string fn_00712ce0_object<1>::g_00c7fd40 = "";
+
+// MATCH-ONLY: the macros keep each definition in the one-declaration form tools/manifest.py reads.
+#define g_00c7fd40 fn_00712ce0_object<0>::g_00c7fd40
+#define g_00c7fd30 fn_00712ce0_object<0>::g_00c7fd30
+#define g_00c7fd20 fn_00712ce0_object<0>::g_00c7fd20
+
+template<>
 // FUNCTION: STARFLEETOP 0x00712a10
 // FUNCTION: STARFLEETOP 0x00712930
 std::string g_00c7fd40 = ".info";
 
+template<>
 // FUNCTION: STARFLEETOP 0x00712b70
 // FUNCTION: STARFLEETOP 0x00712a90
 std::string g_00c7fd30 = ".32";
 
-// HYPOTHESIS: its atexit destructor (0x00712ce0) tests a guard bit at 0x00c7fd50 first; the source of that guard is not known.
+template<>
 // FUNCTION: STARFLEETOP 0x00712ce0
 // FUNCTION: STARFLEETOP 0x00712cd0
 // FUNCTION: STARFLEETOP 0x00712bf0
