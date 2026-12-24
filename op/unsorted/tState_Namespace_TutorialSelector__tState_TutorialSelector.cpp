@@ -16,6 +16,12 @@
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tState_Tactical.h"
 #include "Tiger/tcrandsequence.h"
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_0047da06_slots.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tSetupScript.h"
+#include "unsorted/tVisObject.h"
 
 void fn_0060d7c6();
 // Defined in fn_004D3143.cpp; its header does not declare it yet.
@@ -36,6 +42,25 @@ extern char g_0084c1c0[];
 // The state's name: a pointer to the string "TutorialSelector" (exe 0x0084c270).
 extern char *g_0084c270;
 
+// The names of the exit dialog ("CC_A3_ExitGame") and of three states the selector leads to
+// ("VesselLibrary", "Credits" and "FilmRoom").
+extern const char *g_0084c248;
+extern const char *g_0084c260;
+extern const char *g_0084c264;
+extern const char *g_0084c26c;
+
+extern bool g_00915c44;
+
+// HYPOTHESIS: the object is a tSetupScript, whose fn_00534fc1 vfunction3 calls on it;
+// fn_005EE000.cpp declares it with this class.
+class fn_00534f60_owner;
+extern fn_00534f60_owner g_00c2f468;
+
+char fn_0046a713();
+void fn_006071c8();
+// HYPOTHESIS: returns the object 0x006071c8 is called on.
+void *fn_00607150();
+
 // HYPOTHESIS: a table of strings from 0x00915908 up to 0x00915c50, the end address of the
 // loop in fn_004886b0.
 extern tString g_00915908[];
@@ -50,11 +75,14 @@ class tState_TutorialSelector : public tGameState
 public:
 	tState_TutorialSelector();
 	virtual bool vfunction2();
+	virtual void vfunction3();
 	virtual bool vfunction4();
 	virtual char *vfunction13();
 	void fn_00488323();
 	// HYPOTHESIS: a member; 0x004885eb calls it on the state.
 	void fn_0048870a();
+	// HYPOTHESIS: a member; vfunction3 calls it on the state.
+	void fn_00488c53();
 
 	// HYPOTHESIS: the members' types are the ones their constructors and destructors show; the
 	// word at +0x60 is not touched by the functions recovered here.
@@ -199,6 +227,109 @@ bool tState_TutorialSelector::vfunction4()
 	fn_004d3306( (long) "TutorialList" );
 	fn_004d32c4( vfunction13() );
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00488959
+void tState_TutorialSelector::vfunction3()
+{
+	c_0046aa10_message msg;
+
+	if ( g_00915c44 )
+		g_00915c44 = false;
+
+	while ( fn_0046aa10( &msg ) )
+	{
+		if ( field_b0 )
+		{
+			switch ( msg.id )
+			{
+			case 0x1000e:
+				{
+					static tObject_0040ce21 marker( "I gave up!" );
+					fn_004d32c4( g_0084c248 );
+					fn_00469e0c( "Upsell" );
+				}
+				return;
+			case 0x1000f:
+				field_b0 = false;
+				fn_004d32c4( g_0084c248 );
+				break;
+			}
+		}
+		else
+		{
+			switch ( msg.id )
+			{
+			case 0x202:
+				// HYPOTHESIS: the message's second word is the list that sent it.
+				if ( (c_00468677_source *)msg.m_04 == field_94 )
+				{
+					field_98->vfunction69( field_94->vfunction70() );
+					field_9c->vfunction69( field_94->vfunction70() );
+				}
+				else if ( (c_00468677_source *)msg.m_04 == field_98 )
+				{
+					field_94->vfunction69( field_98->vfunction70() );
+					field_9c->vfunction69( field_98->vfunction70() );
+				}
+				else if ( (c_00468677_source *)msg.m_04 == field_9c )
+				{
+					field_94->vfunction69( field_9c->vfunction70() );
+					field_98->vfunction69( field_9c->vfunction70() );
+				}
+				( (tVisObject *)field_94 )->fn_0045f4c2();
+				( (tVisObject *)field_98 )->fn_0045f4c2();
+				( (tVisObject *)field_9c )->fn_0045f4c2();
+				{
+					// MATCH-ONLY: the original loads this into ecx for the call to 0x004886b0, which ignores it.
+					union { int (__stdcall *plain)( const tString & ); int (tState_TutorialSelector::*member)( const tString & ); } find;
+					find.plain = fn_004886b0;
+					field_b4 = (this->*find.member)( *field_98->vfunction68() ) + 1;
+				}
+				fn_00488c53();
+				break;
+			case 0x102:
+				fn_004d31ed( g_0084c248, 0, 0, 640, 480 );
+				field_b0 = true;
+				break;
+			case 0x10002:
+				// MATCH-ONLY: the cast passes the object in ecx to the symbol the table names.
+				( (void (__fastcall *)( void * ))fn_006071c8 )( fn_00607150() );
+				return;
+			case 0x10000:
+				gNetControl.fn_00433c46();
+				fn_0046a713();
+				return;
+			case 0x1000a:
+				fn_00469e0c( g_0084c264 );
+				return;
+			case 0x10001:
+			case 0x10010:
+				{
+					reinterpret_cast<fn_0047da06_slots *>( gObject_0092deb4 )->vfunction38( field_b4.m18 - 1 );
+					tString *name = field_94->vfunction68();
+					if ( name )
+					{
+						gObject_0090b730.fn_0060ca42( 3 );
+						gObject_0092deb4->vfunction114( 1 );
+						( (tSetupScript &)g_00c2f468 ).fn_00534fc1( name->mCharStr(), true, 2 );
+						return;
+					}
+				}
+				break;
+			case 0x1000c:
+				fn_00469e0c( g_0084c260 );
+				break;
+			case 0x1000b:
+				fn_00469e0c( "HotKeys" );
+				break;
+			case 0x1000d:
+				gObject_0092deb4->vfunction6( 0 );
+				fn_00469e0c( g_0084c26c );
+				return;
+			}
+		}
+	}
 }
 
 }

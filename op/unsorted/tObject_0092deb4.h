@@ -23,7 +23,7 @@ public:
 	virtual void vfunction4(const tString &value);
 	// HYPOTHESIS: returns the player's name; tState_Campaign stores it as "PlayerName1".
 	virtual const char *vfunction5();
-	virtual void vfunction6();
+	virtual void vfunction6(int n);	// HYPOTHESIS: tState_TutorialSelector passes 0
 	// HYPOTHESIS: 0x00423a6a goes on only when it is 0 or 1.
 	virtual int vfunction7();
 	virtual void vfunction8();
@@ -141,6 +141,11 @@ public:
 	virtual void vfunction107();
 	virtual void vfunction108();
 	virtual void vfunction109();
+	virtual void vfunction110();
+	virtual void vfunction111();
+	virtual void vfunction112();
+	virtual void vfunction113();
+	virtual void vfunction114(int n);	// HYPOTHESIS: tState_TutorialSelector passes 1
 
 	// HYPOTHESIS: locks and returns the character the logon information procedure reads its
 	// database identifier from. It returns with ret 4: the result pointer is its only argument.
