@@ -26,7 +26,7 @@ inline tSmartPtr<tnPtr>::tSmartPtr()
 {
 }
 
-// Unclaimed: this is 0x0059474e, which the symbol table lists as a tMemberCallback constructor.
+// FUNCTION: STARFLEETOP 0x0059474e
 nAsyncCharacterProcedures::tGetCharacterOpenBidShipIDs::tGetCharacterOpenBidShipIDs()
 {
 	fn_00718f10( 0x13, new tMemberCallback<tGetCharacterOpenBidShipIDs,const nDataStore::tBuffer*>( this, fn_0059486d ) );

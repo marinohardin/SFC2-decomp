@@ -13,15 +13,13 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
-namespace nAsyncClientPlayerProcedures
-{
+using namespace nAsyncClientPlayerProcedures;
 
-// Unclaimed: this is 0x005fda5f, which the symbol table lists as a tMemberCallback constructor.
-tGetSupplyDockInfo::tGetSupplyDockInfo()
+
+// FUNCTION: STARFLEETOP 0x005fda5f
+nAsyncClientPlayerProcedures::tGetSupplyDockInfo::tGetSupplyDockInfo()
 {
 	fn_00718f10( 4, new tMemberCallback<tGetSupplyDockInfo,const nDataStore::tBuffer*>( this, fn_005fdb0f ) );
 	fn_00718f10( 5, new tMemberCallback<tGetSupplyDockInfo,const nDataStore::tBuffer*>( this, fn_005fdc04 ) );
 	fn_00719050();
-}
-
 }

@@ -13,15 +13,13 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
-namespace nAsyncClientPlayerProcedures
-{
+using namespace nAsyncClientPlayerProcedures;
 
-// Unclaimed: this is 0x005fe0f3, which the symbol table lists as a tMemberCallback constructor.
-tPlayerTeleported::tPlayerTeleported()
+
+// FUNCTION: STARFLEETOP 0x005fe0f3
+nAsyncClientPlayerProcedures::tPlayerTeleported::tPlayerTeleported()
 {
 	fn_00718f10( 3, new tMemberCallback<tPlayerTeleported,const nDataStore::tBuffer*>( this, fn_005fe1a3 ) );
 	fn_00718f10( 4, new tMemberCallback<tPlayerTeleported,const nDataStore::tBuffer*>( this, fn_005fe2f8 ) );
 	fn_00719050();
-}
-
 }

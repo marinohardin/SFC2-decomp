@@ -26,7 +26,7 @@ inline tSmartPtr<tnPtr>::tSmartPtr()
 {
 }
 
-// Unclaimed: this is 0x00594faf, which the symbol table lists as a tMemberCallback constructor.
+// FUNCTION: STARFLEETOP 0x00594faf
 nAsyncCharacterProcedures::tGetCharacterRank::tGetCharacterRank()
 {
 	fn_00718f10( 0x14, new tMemberCallback<tGetCharacterRank,const nDataStore::tBuffer*>( this, fn_005950ce ) );

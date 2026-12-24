@@ -16,7 +16,7 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 namespace nAsyncClientPlayerProcedures
 {
 
-// Unclaimed: this is 0x005fd0ab, which the symbol table lists as a tMemberCallback constructor.
+// FUNCTION: STARFLEETOP 0x005fd0ab
 tCharacterMedalsChanged::tCharacterMedalsChanged()
 {
 	fn_00718f10( 8, new tMemberCallback<tCharacterMedalsChanged,const nDataStore::tBuffer*>( this, fn_005fd15b ) );
