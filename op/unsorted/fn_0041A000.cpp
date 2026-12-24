@@ -5,6 +5,18 @@
 
 #include "unsorted/fn_00404230_open.h"
 #include "unsorted/tEntityShip.h"
+#include <limits.h>
+#include <locale>
+#include <string.h>
+#include "unsorted/fn_00402b73_Src.h"
+
+typedef std::ostreambuf_iterator<char, std::char_traits<char> > fn_0041af9d_Iter;
+
+// The library's use_facet for numpunct<char>, by the name it is claimed under in fn_00406000.cpp.
+const std::numpunct<char>& fn_004060d8(const std::locale& _L, const std::numpunct<char>*, bool _Cfacet);
+
+// Defined below (0x0041af9d), after the operator whose num_put reaches it.
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, char* _S, size_t _N);
 
 extern double g_0090bef0;
 
@@ -61,6 +73,14 @@ inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<cha
 void fn_0041a1c9_use( std::ostream &stream, int value ) { stream << value; }
 #pragma inline_depth()
 
+// FUNCTION: STARFLEETOP 0x0041a4ca
+std::ofstream::ofstream(const char* _S, std::ios_base::openmode _M)
+	: std::basic_ostream<char, std::char_traits<char> >(&_Fb)
+{
+	if (_Fb.open(_S, _M | out) == 0)
+		setstate(failbit);
+}
+
 // FUNCTION: STARFLEETOP 0x0041a581
 std::ofstream::~ofstream()
 {
@@ -68,3 +88,55 @@ std::ofstream::~ofstream()
 
 // HYPOTHESIS: a caller in the original constructs a std::ofstream and so uses this instantiation.
 template class std::basic_ofstream<char, std::char_traits<char> >;
+
+// std::num_put<char>::_Iput: writes an integer's text with its grouping and padding, as the library
+// header writes it.
+// FUNCTION: STARFLEETOP 0x0041af9d
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, char* _S, size_t _N)
+{
+	size_t _Pn = *_S == '+' || *_S == '-' ? 1
+		: *_S == '0' && (_S[1] == 'x' || _S[1] == 'X') ? 2
+		: 0;
+	const std::numpunct<char>& _Fac = fn_004060d8(((const fn_00402b73_Src&)_X).fn_00402b73(), 0, true);
+	const std::string _Gr = _Fac.grouping();
+	const char _Ks = _Fac.thousands_sep();
+	bool _Grp = '\0' < *_Gr.c_str();
+	if (_Grp)
+	{
+		const char* _Pg = _Gr.c_str();
+		size_t _I = _N;
+		for (_Grp = false; *_Pg != CHAR_MAX && '\0' < *_Pg && (size_t)*_Pg < _I - _Pn; _Grp = true)
+		{
+			_I -= *_Pg;
+			memmove(&_S[_I + 1], &_S[_I], _N + 1 - _I);
+			_S[_I] = ',', ++_N;
+			if ('\0' < _Pg[1])
+				++_Pg;
+		}
+	}
+	size_t _M = _X.width() <= 0 || (size_t)_X.width() <= _N ? 0 : _X.width() - _N;
+	std::ios_base::fmtflags _Afl = _X.flags() & std::ios_base::adjustfield;
+	if (_Afl != std::ios_base::left && _Afl != std::ios_base::internal)
+		_F = _Rep(_F, _Fill, _M), _M = 0;
+	else if (_Afl == std::ios_base::internal)
+	{
+		_F = _Putc(_F, _S, _Pn);
+		_S += _Pn, _N -= _Pn;
+		_F = _Rep(_F, _Fill, _M), _M = 0;
+	}
+	if (!_Grp)
+		_F = _Putc(_F, _S, _N);
+	else
+		for (; ; ++_S, --_N)
+		{
+			size_t _Np = strcspn(_S, ",");
+			_F = _Putc(_F, _S, _Np);
+			_S += _Np, _N -= _Np;
+			if (_N == 0)
+				break;
+			if (_Ks != (char)0)
+				_F = _Rep(_F, _Ks, 1);
+		}
+	_X.width(0);
+	return (_Rep(_F, _Fill, _M));
+}
