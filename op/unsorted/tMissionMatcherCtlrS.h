@@ -20,6 +20,7 @@
 // The destructor is specialized in unsorted/fn_00583000.cpp.
 template<> std::vector<fn_0053d60f_arg>::~vector();
 
+class fn_0053f25c_owner;
 class tMissionMatcherRelayS;
 
 // The members are placed by the constructor (0x00582a19) and the destructor (0x00582b09).
@@ -42,6 +43,8 @@ public:
     void fn_00582dfd(std::string path);
     // Fills missions with one entry for each element of field_1e4.
     void fn_00583110(std::vector<tMissionProfile::tMissionInfo>& missions);
+    // Points each of the argument's mission profiles at its element of field_1e4.
+    void fn_0058319a(fn_0053f25c_owner& param_1);
 
 protected:
     // slot 1 (0x00598e77, shared with tCharacterCtlrS): takes and leaves the lock, returns true.

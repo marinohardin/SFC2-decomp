@@ -29,6 +29,8 @@ struct fn_0053d60f_arg
 	fn_0053d60f_arg( const fn_0053d60f_arg& source );
 	// body at 0x00529e92.
 	~fn_0053d60f_arg();
+	// body at 0x00529e49.
+	fn_0053d60f_arg& operator=( const fn_0053d60f_arg& source );
 
 	float field_00;
 	std::string field_04;
