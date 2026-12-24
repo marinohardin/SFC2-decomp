@@ -15,7 +15,12 @@
 class tEmpireEconomicStatus : public nDataStore::tStreamable
 {
 public:
+	// 0x005b65f8 and 0x005b66f7.
+	tEmpireEconomicStatus();
+	tEmpireEconomicStatus( const tEmpireEconomicStatus& other );
 	virtual ~tEmpireEconomicStatus();
+	// HYPOTHESIS: 0x005b676a is its assignment operator.
+	tEmpireEconomicStatus& fn_005b676a( const tEmpireEconomicStatus& other );
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
 	// HYPOTHESIS: 0x005a768d calls this on the status and consumes an x87 result.

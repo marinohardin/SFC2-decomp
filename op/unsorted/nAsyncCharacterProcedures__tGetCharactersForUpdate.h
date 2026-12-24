@@ -23,6 +23,8 @@ namespace nAsyncCharacterProcedures { class tGetCharactersForUpdate; }
 class nAsyncCharacterProcedures::tGetCharactersForUpdate : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// 0x00595595
+		tGetCharactersForUpdate( void* relay, void* ctlr );
 		virtual ~tGetCharactersForUpdate();
 		// HYPOTHESIS: the callback for the characters' answer (0x005957e5).
 		void fn_005957e5( const nDataStore::tBuffer* pBuffer );

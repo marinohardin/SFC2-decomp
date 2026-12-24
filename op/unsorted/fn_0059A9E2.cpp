@@ -4,6 +4,10 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_0059af50_owner.h"
+#include "unsorted/tCharacterRelayS.h"
+#include "unsorted/nAsyncCharacterProcedures__tGetClientCharacter.h"
+#include "unsorted/nAsyncCharacterProcedures__tGetCharactersForUpdate.h"
+#include "unsorted/nAsyncCharacterProcedures__tKillCharacters.h"
 
 // Name from the exe's RTTI. HYPOTHESIS: the constructor's parameters, as in tConnectPlayer.
 namespace nAsyncCharacterProcedures { class tCreateCharacter : public nSwitch::tAsyncProcedure
@@ -85,6 +89,27 @@ void fn_0059af50_owner::fn_0059acd7( nAsyncCharacterProcedures::tGetCharacters**
 {
 	tOptex::tGuard guard( &fAccess );
 	*out = new nAsyncCharacterProcedures::tGetCharacters( this, field_d0 );
+}
+
+// FUNCTION: STARFLEETOP 0x0059ad41
+void tCharacterRelayS::fn_0059ad41( nSwitch::tAsyncProcedure** result )
+{
+	tOptex::tGuard guard( &field_b8 );
+	*result = new nAsyncCharacterProcedures::tGetClientCharacter( this, field_d0 );
+}
+
+// FUNCTION: STARFLEETOP 0x0059adae
+void tCharacterRelayS::fn_0059adae( nSwitch::tAsyncProcedure** result )
+{
+	tOptex::tGuard guard( &field_b8 );
+	*result = new nAsyncCharacterProcedures::tGetCharactersForUpdate( this, field_d0 );
+}
+
+// FUNCTION: STARFLEETOP 0x0059ae82
+void tCharacterRelayS::fn_0059ae82( nSwitch::tAsyncProcedure** result )
+{
+	tOptex::tGuard guard( &field_b8 );
+	*result = new nAsyncCharacterProcedures::tKillCharacters( this, field_d0 );
 }
 
 // FUNCTION: STARFLEETOP 0x0059aeec

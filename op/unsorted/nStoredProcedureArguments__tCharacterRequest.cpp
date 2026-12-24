@@ -12,6 +12,9 @@
 // HYPOTHESIS: field_18 is a tClientCharacter; the members called on it are still declared on
 // fn_0042a480_object, a second declaration of that class, hence the casts.
 
+// The compiler's own destructor: it stores no vftable and has no source line.
+// FUNCTION: STARFLEETOP 0x00555824 ??1tCharacterRequest@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x0055586b
 nStoredProcedureArguments::tCharacterRequest::tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, const std::string& param_5, int param_6, bool param_7 )
 	: tRequestWithResponse( replyAddress, param_2 ), field_110( param_5 )

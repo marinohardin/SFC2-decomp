@@ -7,6 +7,7 @@
 
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/tChatChannel.h"
+#include "unsorted/tEmpireEconomicStatus.h"
 
 // The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
 // copy (0x004296c8). With its body in view the compiler sets no unwind state before the
@@ -198,4 +199,16 @@ int fn_005bd808(int, int, int);
 int fn_005bd7f5(int a1, int a2)
 {
 	return fn_005bd808(a1, a2, 0);
+}
+
+// HYPOTHESIS: the library's _Iter_swap for tEmpireEconomicStatus, called by 0x005bd7f5.
+// MATCH-ONLY: it keeps the int signature its caller declares, so the two pointers are cast and
+// nothing is returned.
+#pragma warning( disable : 4716 )
+// FUNCTION: STARFLEETOP 0x005bd808
+int fn_005bd808(int a1, int a2, int)
+{
+	tEmpireEconomicStatus tmp = *(tEmpireEconomicStatus*)a1;
+	((tEmpireEconomicStatus*)a1)->fn_005b676a(*(tEmpireEconomicStatus*)a2);
+	((tEmpireEconomicStatus*)a2)->fn_005b676a(tmp);
 }
