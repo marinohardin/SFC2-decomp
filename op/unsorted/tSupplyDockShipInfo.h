@@ -11,6 +11,7 @@
 #include "Tiger/tstring.h"
 #include "unsorted/tShipSystemMask.h"
 #include "unsorted/tStoresState.h"
+#include "unsorted/tStoresState__tFighterInfo.h"
 #include "unsorted/tSupplyDockItem.h"
 #include "unsorted/tValueI.h"
 
@@ -22,6 +23,7 @@ public:
 	enum { kMaxDisplayableOwnedShips = 3 };
 
 	tSupplyDockShipInfo( long arg1, long arg2, long arg3, long shipIndex, long arg5, long arg6, long arg7, const char *arg8, const char *arg9, long arg10, const tStoresState::tItemRates& arg11, long arg12, long arg13 );
+	~tSupplyDockShipInfo();
 
 	// Arguments follow the call to m08.fn_004d269b at 0x00487f84.
 	virtual void vfunction1( void *a, bool b );

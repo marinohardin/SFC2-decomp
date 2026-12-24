@@ -99,7 +99,8 @@ public:
 		// as the source): copies tStreamable's members, the doubles at +0x10 and +0x30 as blocks
 		// of 8 and 6 words and the vector at +0x48 (0x00487fc1), not the padding at +0xc.
 		tItemRates( const tItemRates& source );
-		~tItemRates();
+		// No destructor is declared: 0x00487be4 destroys the vector and the base in line and
+		// stores no vtable, as the implicit destructor does.
 		// HYPOTHESIS: slots 1 and 2 are the stream functions; slot 2 is 0x0045133a, which keeps
 		// the name vfunction3 below.
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
@@ -110,9 +111,10 @@ public:
 		char m0c[4];
 		double m10[4];
 		double m30[3];
-		// HYPOTHESIS: the element type; 0x0045133a reads the vector through 0x004527ed, and the
-		// vector<tHexPoint>::erase at 0x00452794 lies next to it.
-		std::vector<tHexPoint> m48;
+		// The vector's copy (0x00487fc1) builds each 0x20-byte element with tFighterInfo's copy
+		// constructor (0x00452d93), and its destructor (0x0045275f) is not vector<tHexPoint>'s
+		// (0x0042b0af). A unit that destroys one includes unsorted/tStoresState__tFighterInfo.h.
+		std::vector<tFighterInfo> m48;
 	};
 #pragma pack( pop )
 

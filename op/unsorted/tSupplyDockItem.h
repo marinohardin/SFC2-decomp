@@ -7,22 +7,25 @@
 #ifndef tSupplyDockItem_h
 #define tSupplyDockItem_h 1
 
+#include <string>
+#include "unsorted/fn_004d2636_object.h"
+
 class tValueBase;
 class fn_004d288f_object;
 class fn_004457b7_object;
 
-// HYPOTHESIS: the 0x64-byte member at +0x10 (+0x08 in tSupplyDockShipInfo); it has a destructor.
+// HYPOTHESIS: the 0x64-byte member at +0x10 (+0x08 in tSupplyDockShipInfo), a view of the object
+// 0x004d2636 destroys: the owners' destructors call that destructor on it directly.
 class tObject_0045e574
 {
 public:
 	tObject_0045e574();
-	~tObject_0045e574();
 	void fn_004d269b( long arg1, void *a, bool b );
 	void fn_004d2797( long arg1, void *a, long arg3 );
 	void fn_004d26fb( tValueBase *value, void *a );
 	void fn_004d27fa( void *a );
 	fn_004d288f_object *fn_004d288f( const void *key );
-	char m00[0x64];
+	fn_004d2636_object m00;
 };
 typedef char tObject_0045e574_size_is_0x64[ sizeof( tObject_0045e574 ) == 0x64 ? 1 : -1 ];
 

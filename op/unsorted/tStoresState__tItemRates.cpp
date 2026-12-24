@@ -6,7 +6,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tStoresState.h"
-
+#include "unsorted/tStoresState__tFighterInfo.h"
 // FUNCTION: STARFLEETOP 0x0045120b
 tStoresState::tItemRates::tItemRates()
 {
@@ -40,8 +40,8 @@ namespace nDataStore
 
 // MATCH-ONLY: a plain overload, so this unit calls the original's vector write (0x005500fa) instead
 // of instantiating the header's template.
-// HYPOTHESIS: 0x005500fa writes the vector<tHexPoint>.
-tOutput& operator<<( tOutput& output, const std::vector<tHexPoint>& value );
+// HYPOTHESIS: 0x005500fa writes the vector<tStoresState::tFighterInfo>.
+tOutput& operator<<( tOutput& output, const std::vector<tStoresState::tFighterInfo>& value );
 
 }
 
@@ -79,7 +79,7 @@ namespace nDataStore
 
 // MATCH-ONLY: the original's copy of this vector read is at 0x004527ed, in another unit. Declaring
 // it as a plain overload keeps this unit from instantiating the header's template.
-tInput& operator>>( tInput& input, std::vector<tHexPoint>& value );
+tInput& operator>>( tInput& input, std::vector<tStoresState::tFighterInfo>& value );
 
 }
 
