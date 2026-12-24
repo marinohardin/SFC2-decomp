@@ -23,17 +23,17 @@ fn_005ccd56_class* fn_005ccd56_class::fn_005ce04e( unsigned char flags )
 	return this;
 }
 
-// HYPOTHESIS: the assignment of the map over that tree: the comparison byte is at +1, the head
-// node at +4, and 0x005ce0a0 copies the other tree's nodes.
-struct fn_005ce06a_map
-{
-	fn_005ce06a_map& fn_005ce06a( const fn_005ce06a_map& other );
-	void fn_005ce0a0( const fn_005ce06a_map& other );
+// The map is in unsorted/fn_005ce06a_map.h; empty lines keep the line numbers.
+#include "unsorted/fn_005ce06a_map.h"
 
-	char m_00;
-	char m_comp;
-	fn_005cd4b1_node* m_head;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005ce06a
 fn_005ce06a_map& fn_005ce06a_map::fn_005ce06a( const fn_005ce06a_map& other )

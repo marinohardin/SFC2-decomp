@@ -10,7 +10,7 @@
 
 #include "unsorted/fn_005cd4b1_tree.h"
 #include "unsorted/fn_005ccea0_vector.h"
-
+#include "unsorted/fn_005ccd8e_vector.h"
 // MATCH-ONLY: the original's library's _Min and _Max, which stop at a node's nil flag (+0x21);
 // the toolchain's compare with a static nil node instead. Left is at +0x0, right at +0x8.
 template<class _Np> inline _Np fn_TreeMin( _Np _P )
@@ -100,17 +100,57 @@ void fn_emit_005ccea0_vector( std::vector<fn_005ccea0_object*>* v )
 }
 #pragma inline_depth()
 
+// HYPOTHESIS: the library's vector range erase, for the vector of 0x005ccd8e.
+// FUNCTION: STARFLEETOP 0x005cd17c
+fn_005ccd8e_vector::iterator fn_005ccd8e_vector::fn_005cd17c(iterator first, iterator last)
+{
+	iterator s = _Copy( last, end(), first );
+	_Destroy( s, end() );
+	m_last = s;
+	return first;
+}
 
+#include "unsorted/fn_005ccd56_class.h"
+#include "unsorted/fn_005ce06a_map.h"
 
+// HYPOTHESIS: the 0x14-byte map that 0x005ccd56 destroys and 0x005ce06a assigns, as the element of
+// a vector.
+struct fn_005cd45b_elem
+{
+	fn_005cd45b_elem& operator=( const fn_005cd45b_elem& other )
+	{
+		((fn_005ce06a_map*)this)->fn_005ce06a( *(const fn_005ce06a_map*)&other );
+		return *this;
+	}
 
+	char	m_00[0x14];
+};
 
+// MATCH-ONLY: the library's _Destroy(), calling the element's destructor by the class its address
+// has; a destructor of the element's own would go through a deleting destructor here.
+inline void fn_005cd45b_destroy( fn_005cd45b_elem* _F, fn_005cd45b_elem* _L )
+{
+	for ( ; _F != _L; ++_F )
+		((fn_005ccd56_class*)_F)->~fn_005ccd56_class();
+}
 
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005cd45b
+template<> std::vector< fn_005cd45b_elem >::iterator std::vector< fn_005cd45b_elem >::erase( iterator first, iterator last )
+{
+	fn_005cd45b_elem *s = std::copy( last, _Last, first );
+	fn_005cd45b_destroy( s, _Last );
+	_Last = s;
+	return first;
+}
 
-
-
-
-
-
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_005cd45b_use( std::vector< fn_005cd45b_elem >& v )
+{
+	fn_005cd45b_elem* (std::vector< fn_005cd45b_elem >::*range_erase)( fn_005cd45b_elem*, fn_005cd45b_elem* ) = &std::vector< fn_005cd45b_elem >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
 
 // FUNCTION: STARFLEETOP 0x005cd4b1
 fn_005cd4b1_tree::iterator fn_005cd4b1_tree::fn_005cd4b1(iterator first, iterator last)
