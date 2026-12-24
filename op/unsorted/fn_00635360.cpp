@@ -123,12 +123,46 @@ template<> tVolIterator tCookieManager<tVolIterator,tVolIterParent>::mMake( tVol
 	return ret;
 }
 
-// MATCH-ONLY: with inline expansion off, makes this unit emit the original's instance of
-// tDirIterator's copy constructor (0x00635da0), claimed in Tiger/tgfsys.h. Not a function of the
-// original.
-#pragma inline_depth( 0 )
-void fn_emit_tDirIterator_copy( tDirIterator &iterator )
+// MATCH-ONLY: the parent's assignment, as fn_006358e0_assign.
+inline void fn_00635b40_assign( tDirIterParent &to, const tDirIterParent &from )
 {
-	tDirIterator copy( iterator );
+	to.fDirs = from.fDirs;
+	to.f_10 = from.f_10;
+	to.f_18 = from.f_18;
 }
-#pragma inline_depth()
+
+// MATCH-ONLY: the returned copy, reached through forwarding calls: the original calls the copy
+// constructor (0x00635da0) out of line, which the compiler does past its eight levels of inline
+// expansion, as tValueCountMap::fn_0061d8b0_index has it.
+inline tDirIterator fn_00635b40_copy8( tDirIterator &it )	{ return it; }
+inline tDirIterator fn_00635b40_copy7( tDirIterator &it )	{ return fn_00635b40_copy8( it ); }
+inline tDirIterator fn_00635b40_copy6( tDirIterator &it )	{ return fn_00635b40_copy7( it ); }
+inline tDirIterator fn_00635b40_copy5( tDirIterator &it )	{ return fn_00635b40_copy6( it ); }
+inline tDirIterator fn_00635b40_copy4( tDirIterator &it )	{ return fn_00635b40_copy5( it ); }
+inline tDirIterator fn_00635b40_copy3( tDirIterator &it )	{ return fn_00635b40_copy4( it ); }
+inline tDirIterator fn_00635b40_copy2( tDirIterator &it )	{ return fn_00635b40_copy3( it ); }
+inline tDirIterator fn_00635b40_copy( tDirIterator &it )	{ return fn_00635b40_copy2( it ); }
+
+// HYPOTHESIS: the directory iterator's instance, with the volume iterator's code.
+// FUNCTION: STARFLEETOP 0x00635b40
+template<> tDirIterator tCookieManager<tDirIterator,tDirIterParent>::mMake( tDirIterParent &item )
+{
+	tDirIterator	ret;
+
+	if ( fValues.fn_00621250_count( item ) != 0 )
+	{
+		ret = fValues.fn_00621250_addUse( item );
+		item.fn_00635b40_session().mAddCookie( ret );
+	}
+	else
+	{
+		ret = tDirIterator( f_00++ );
+		item.fn_00635b40_session().mAddCookie( ret );
+		item.mCookie( ret );
+		fn_00635b40_assign( fValues.fMaps[ret.fCookie & 0xff][ret], item );
+		// MATCH-ONLY: an inline call with no effect on the code, for its share of the inline
+		// budget, as in the volume iterator's instance.
+		item == item;
+	}
+	return fn_00635b40_copy( ret );
+}

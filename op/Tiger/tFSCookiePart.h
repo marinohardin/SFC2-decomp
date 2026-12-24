@@ -70,4 +70,7 @@ public:
 // two counts, from +0x0c).
 typedef char tFSCookiePart_size_is_0x544c[ sizeof( tFSCookiePart ) == 0x544c ? 1 : -1 ];
 
+// Specialized in unsorted/fn_00635360.cpp (STARFLEETOP 0x00635b40).
+template<> tDirIterator tCookieManager<tDirIterator,tDirIterParent>::mMake( tDirIterParent &item );
+
 #endif	// tFSCookiePart_h

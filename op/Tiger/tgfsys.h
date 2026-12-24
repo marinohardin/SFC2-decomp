@@ -231,6 +231,10 @@ class tDirIterator: public tCookie
 {
 public:
 	tDirIterator() {}
+	// HYPOTHESIS: a constructor taking the cookie, like tVolIterator's;
+	// tCookieManager<tDirIterator,tDirIterParent>::mMake (STARFLEETOP 0x00635b40) makes a new
+	// cookie with an invalid session.
+	tDirIterator( int32u cookie ) { fCookie = cookie; }
 	// HYPOTHESIS: the copy assigns the session in its body, like tVolIterator's, as
 	// tQueue<tDirIterator>::push (STARFLEETOP 0x006200f0) stores the session cookie twice.
 	tDirIterator( const tDirIterator &other );
