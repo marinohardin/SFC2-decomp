@@ -83,6 +83,41 @@ tPath tFileSystemCookieManager<twVolume,twDir,twPath>::mMake( twPath &path )
 	return fPathCookies.mMake( path );
 }
 
+// HYPOTHESIS: the volume iterator's instance, which also hands the cookie to the parent's session;
+// tCookieManager<tSession,tFSSession>'s (STARFLEETOP 0x00621250, unsorted/fn_00621000.cpp) has no
+// session to hand it to. Not exact: the original calls tQueueList's assignment and the returned
+// cookie's copy constructor out of line, where VC6 expands both here, and ebx and edi are swapped.
+// The directory and path iterators' (STARFLEETOP 0x00635b40 and 0x00635de0) have the same code.
+// FUNCTION: STARFLEETOP 0x006358e0
+template <class tCookieType, class tObjectType>
+tCookieType tCookieManager<tCookieType,tObjectType>::mMake( tObjectType &item )
+{
+	tCookieType	ret;
+
+	if ( fValues.fn_00621250_count( item ) != 0 )
+	{
+		ret = fValues.fn_00621250_addUse( item );
+		item.fn_006358e0_session().mAddCookie( ret );
+	}
+	else
+	{
+		ret = tCookieType( f_00++ );
+		item.fn_006358e0_session().mAddCookie( ret );
+		item.mCookie( ret );
+		fValues.fMaps[ret.fCookie & 0xff][ret] = item;
+	}
+	return ret;
+}
+
+// MATCH-ONLY: makes VC6 emit the instance of mMake in this unit, and none of the manager's other
+// members, which instantiating the class would. Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_mMake( tFSCookiePart &part, tVolIterParent &volumes )
+{
+	part.fFSCookies.fVolIterCookies.mMake( volumes );
+}
+#pragma inline_depth()
+
 // MATCH-ONLY: with inline expansion off, makes this unit emit the original's instance of
 // tDirIterator's copy constructor (0x00635da0), claimed in Tiger/tgfsys.h. Not a function of the
 // original.

@@ -140,6 +140,8 @@ class tPath: public tCookie
 {
 public:
 	tPath() {}
+	// HYPOTHESIS: a constructor taking the cookie, like tVolIterator's.
+	tPath( int32u cookie ) { fCookie = cookie; }
 	// HYPOTHESIS: the copy assigns the session in its body, like tDir's, as the original stores the
 	// copied session cookie both before and after the tPath vtable pointer.
 	tPath( const tPath &other );
@@ -197,6 +199,10 @@ class tVolIterator: public tCookie
 {
 public:
 	tVolIterator() {}
+	// HYPOTHESIS: a constructor taking the cookie, as tCookie's (STARFLEETOP 0x00635770);
+	// tCookieManager<tVolIterator,tVolIterParent>::mMake (STARFLEETOP 0x006358e0) makes a new
+	// cookie with an invalid session. tPath has it too.
+	tVolIterator( int32u cookie ) { fCookie = cookie; }
 	// HYPOTHESIS: the copy assigns the session in its body, like tDir's, as the original stores the
 	// copied session cookie both before and after the tVolIterator vtable pointer.
 	tVolIterator( const tVolIterator &other );
