@@ -1,11 +1,6 @@
-// HYPOTHESIS: class unknown; layout taken from the stores
-class fn_00526128_Type {
-public:
-    float m0;
-    short m4;
-    long m8;
-    fn_00526128_Type* fn_00526128();
-};
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tRealitiveFlightPath.h"
+#include "unsorted/fn_00527b07_Holder.h"
 
 // FUNCTION: STARFLEETOP 0x00526128
 fn_00526128_Type* fn_00526128_Type::fn_00526128()
@@ -16,6 +11,24 @@ fn_00526128_Type* fn_00526128_Type::fn_00526128()
     return this;
 }
 
+// HYPOTHESIS: the two paths passed in; only three dwords at +0x10 of each are read, the ones
+// 0x00527b07 stores in this class.
+// FUNCTION: STARFLEETOP 0x00526138
+tRealitiveFlightPath::tRealitiveFlightPath(const tShipFlightPath* a, const tShipFlightPath* b, float c)
+    : tShipFlightPath(c), m878(true), m888(false), m889(0.0f, 0.0f, 0.0f), m896(0)
+{
+    ma18 = 0.0f;
+    ((fn_00527b07_Holder*)this)->fn_00527b07(a->field_10, a->field_14, a->field_18);
+    m87c = b->field_10;
+    m880 = b->field_14;
+    m884 = b->field_18;
+    tEntity* own = (tEntity*)((tEntityMgr*)&gObject_008e1060)->fn_004249d3(field_10);
+    tEntity* other = (tEntity*)((tEntityMgr*)&gObject_008e1060)->fn_004249d3(m87c);
+    if (own && other) {
+        ma18 = own->vfunction14() + other->vfunction14();
+    }
+}
+
 // HYPOTHESIS: class unknown; layout taken from the loads
 class fn_0052635d_Type {
 public:
@@ -23,9 +36,36 @@ public:
     long m34;
     char pad38[0x89c - 0x38];
     short m89c[1][8];
-    char fn_00527b1f(float a, long b, long c);
+    char fn_00527b1f(float a, float* b, long c);
     bool fn_0052635d(float a);
 };
+
+// HYPOTHESIS: declared as in unsorted/tRealitiveFlightPath.cpp. The words 0x0052628e pushes say that
+// the first two parameters are shorts and the third is a pointer to an int, hence the cast type.
+short fn_00524c17(int a, int b, int c);
+typedef short (*fn_00524c17_Function)(short a, short b, int* c);
+
+// FUNCTION: STARFLEETOP 0x0052628e
+short tRealitiveFlightPath::fn_0052628e(float a)
+{
+    float start;
+    int mode;
+    char index = ((fn_0052635d_Type*)this)->fn_00527b1f(a, &start, 0);
+    float elapsed = a - start;
+    if (index != -1) {
+        long id = m87c;
+        short angle = fn_005263a3(a, index, id);
+        mode = 2;
+        if (id == m87c) {
+            return ((fn_00524c17_Function)fn_00524c17)(m896, m898[index].mc + angle, &mode);
+        }
+        if (id == field_10) {
+            short heading = field_38[index].field_1a * elapsed + field_38[index].field_c;
+            return ((fn_00524c17_Function)fn_00524c17)(heading, m898[index].me + angle, &mode);
+        }
+    }
+    return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0052635d
 bool fn_0052635d_Type::fn_0052635d(float a)
@@ -50,6 +90,26 @@ public:
     float fn_0052645c(float x);
     float fn_0052648f(float x);
 };
+
+// FUNCTION: STARFLEETOP 0x005263a3
+short tRealitiveFlightPath::fn_005263a3(float a, unsigned char index, long id)
+{
+    if (a != 0.0f) {
+        float distance = field_38[index].field_14 * a;
+        unsigned short heading = m898[index].m4;
+        float range = ((fn_0052645c_Type*)this)->fn_0052648f(a);
+        if (id == field_10) {
+            if (range != 0.0f) {
+                return kAngle180 - (short)(Sine(heading) * distance / range) - heading;
+            }
+        } else if (id == m87c) {
+            if (range != 0.0f) {
+                return (short)(Sine(heading) * distance / range);
+            }
+        }
+    }
+    return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0052645c
 float fn_0052645c_Type::fn_0052645c(float x)

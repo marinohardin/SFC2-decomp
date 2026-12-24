@@ -1,0 +1,47 @@
+//	tRealitiveFlightPath.h: tRealitiveFlightPath and the types of its members.
+
+#ifndef tRealitiveFlightPath_h
+#define tRealitiveFlightPath_h 1
+
+#include "Tiger/tvectormath.h"
+#include "unsorted/tShipFlightPath.h"
+
+// HYPOTHESIS: class unknown; layout taken from the stores, and from the loads in 0x0052628e and
+// 0x005263a3 (three angles at +4, +0xc and +0xe).
+class fn_00526128_Type {
+public:
+    float m0;
+    short m4;
+    long m8;
+    short mc;
+    short me;
+    // MATCH-ONLY: 0x00526128 returns this, so it is probably the constructor itself; it is claimed
+    // under another name, and this inline one makes an array of the class call it.
+    fn_00526128_Type() { fn_00526128(); }
+    fn_00526128_Type* fn_00526128();
+};
+
+// HYPOTHESIS: the base class, the member types and names, and an inline, non-virtual destructor
+// (what the deletes in 0x005289c4 and 0x005289fc need); the vtable is at 0x007b03a4, and the
+// virtual's name and signature are unknown.
+class tRealitiveFlightPath : public tShipFlightPath
+{
+public:
+    tRealitiveFlightPath(const tShipFlightPath* a, const tShipFlightPath* b, float c);
+    ~tRealitiveFlightPath() {}
+    virtual void vfunction1();
+    short fn_0052628e(float a);
+    short fn_005263a3(float a, unsigned char index, long id);
+    bool m878;
+    long m87c;
+    long m880;
+    long m884;
+    bool m888;
+    tPoint3 m889;
+    short m896;
+    fn_00526128_Type m898[24];
+    float ma18;
+    float ma1c;
+};
+
+#endif	// tRealitiveFlightPath_h
