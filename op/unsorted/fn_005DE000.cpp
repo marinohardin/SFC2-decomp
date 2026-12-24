@@ -2,12 +2,12 @@
 
 extern char g_b00c38458;    // "ASCIICharacterSet"
 
-// HYPOTHESIS: an ordering predicate on news stories: by detail time, then by text. It pops
-// its two arguments and ignores this; std::sort (0x005de905) calls it as a function object.
-struct fn_005de0cf_Pred
-{
-	bool operator()( tNewsStory* a, tNewsStory* b ) const;
-};
+#include "unsorted/fn_005de0cf_Pred.h"
+
+
+
+
+
 // Unclaimed: 0x005de0cf calls 0x0040651e under another name than the claim there; claimed again once the two are one.
 bool fn_005de0cf_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 {
@@ -26,13 +26,13 @@ bool fn_005de0cf_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 	return less;
 }
 
-// HYPOTHESIS: a second ordering predicate on news stories: by the byte fn_0054744c returns
-// (higher first), then by text. Like 0x005de0cf it ignores this; std::sort (0x005de987)
-// calls it as a function object.
-struct fn_005de1b8_Pred
-{
-	bool operator()( tNewsStory* a, tNewsStory* b ) const;
-};
+#include "unsorted/fn_005de1b8_Pred.h"
+
+
+
+
+
+
 // Unclaimed: 0x005de1b8 calls 0x0040651e under another name than the claim there; claimed again once the two are one.
 bool fn_005de1b8_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 {
@@ -50,13 +50,13 @@ bool fn_005de1b8_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 	return less;
 }
 
-// HYPOTHESIS: a third ordering predicate on news stories: by the byte fn_00547448 returns
-// (higher first), then by text. Like 0x005de0cf it ignores this; std::sort (0x005dea09)
-// calls it as a function object.
-struct fn_005de222_Pred
-{
-	bool operator()( tNewsStory* a, tNewsStory* b ) const;
-};
+#include "unsorted/fn_005de222_Pred.h"
+
+
+
+
+
+
 // Unclaimed: 0x005de222 calls 0x0040651e under another name than the claim there; claimed again once the two are one.
 bool fn_005de222_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 {

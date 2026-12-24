@@ -20,7 +20,27 @@
 #include "unsorted/nAsyncClientNewsProcedures__tInitialize.h"
 #include "Source/MetaClient/MetaClientNews/MetaClientNewsPanel.h"
 #include "Common/MemberCallback.h"
+#include <algorithm>
+#include "unsorted/tShip.h"
+#include "unsorted/tListBox_News.h"
+#include "unsorted/c_00c690d0_Object.h"
+#include "unsorted/fn_005de0cf_Pred.h"
+#include "unsorted/fn_005de1b8_Pred.h"
+#include "unsorted/fn_005de222_Pred.h"
 
+// The specializations are defined in unsorted/fn_005DE000.cpp.
+namespace std {
+template<>
+void _Sort_0( tNewsStory** _F, tNewsStory** _L, fn_005de0cf_Pred _P, tNewsStory** );
+template<>
+void _Sort_0( tNewsStory** _F, tNewsStory** _L, fn_005de1b8_Pred _P, tNewsStory** );
+template<>
+void _Sort_0( tNewsStory** _F, tNewsStory** _L, fn_005de222_Pred _P, tNewsStory** );
+}
+
+// HYPOTHESIS: looks up what a name identifies (0x00675ec0 follows tCastMgr's constructor).
+int fn_00675ec0( const tString &name );
+extern c_00c690d0_Object *g_p00c690d0;
 long __fastcall fn_005c7fb3(char* param_1);
 long __fastcall fn_005c7fb7(tCurrentTime* param_1);
 void fn_005dddd1();
@@ -68,6 +88,7 @@ extern std::string g_00c38a48;
 extern std::string g_00c38a58;
 extern std::string g_00c38a68;
 extern std::string g_00c38a78;
+extern std::string g_00c38a90;
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern int g_0091f8b8;
@@ -88,6 +109,15 @@ class fn_005dda1c_owner
 public:
 	void fn_005dda1c();
 	void fn_005dda37(int param_1);
+};
+
+// MATCH-ONLY: tMenuItem's vftable (0x007b4cc8) has one slot, the label method (0x005ddfb4,
+// overridden by 0x005de014), but tMenuItem declares that method non-virtual, as it is claimed, and
+// a virtual destructor in its place. 0x005dda37 calls the slot through this view of the item.
+class fn_005dda37_item
+{
+public:
+	virtual std::string vfunction1();
 };
 
 class fn_005ddcb5_owner
@@ -306,6 +336,34 @@ void fn_005dda1c_owner::fn_005dda1c()
 	fn_005dda37(*(const int*)((const char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e() + 0x18));
 }
 
+// FUNCTION: STARFLEETOP 0x005dda37
+void fn_005dda1c_owner::fn_005dda37(int param_1)
+{
+	// MATCH-ONLY: the placeholder stands for the news controller.
+	tMetaClientNewsCtlrC* ctlr = (tMetaClientNewsCtlrC*)this;
+	std::string label = ((fn_005dda37_item*)ctlr->fSubscriptions.m_first[param_1])->vfunction1();
+
+	if (g_00c38458)
+	{
+		if (label == g_00c389f0)
+			std::sort( (tNewsStory**)ctlr->fStories.m_first, (tNewsStory**)ctlr->fStories.m_last, fn_005de0cf_Pred() );
+		else if (label == g_00c389e0)
+			std::sort( (tNewsStory**)ctlr->fStories.m_first, (tNewsStory**)ctlr->fStories.m_last, fn_005de1b8_Pred() );
+		else if (label == g_00c389d0)
+			std::sort( (tNewsStory**)ctlr->fStories.m_first, (tNewsStory**)ctlr->fStories.m_last, fn_005de222_Pred() );
+	}
+	else
+	{
+		if (label == g_00c38a78)
+			std::sort( (tNewsStory**)ctlr->fStories.m_first, (tNewsStory**)ctlr->fStories.m_last, fn_005de0cf_Pred() );
+		else if (label == g_00c38a68)
+			std::sort( (tNewsStory**)ctlr->fStories.m_first, (tNewsStory**)ctlr->fStories.m_last, fn_005de1b8_Pred() );
+		else if (label == g_00c38a58)
+			std::sort( (tNewsStory**)ctlr->fStories.m_first, (tNewsStory**)ctlr->fStories.m_last, fn_005de222_Pred() );
+	}
+	ctlr->fn_005dd538();
+}
+
 // FUNCTION: STARFLEETOP 0x005ddb4f
 void tMetaClientNewsCtlrC::fn_005ddb4f( int param_1 )
 {
@@ -335,6 +393,20 @@ bool tMetaClientNewsCtlrC::fn_005ddbac( tNewsStory* story )
 			return fn_005c7fb3( (char*)subscription ) ? false : true;
 	}
 	return false;
+}
+
+// HYPOTHESIS: scrolls the news list box to its last 19 items.
+// FUNCTION: STARFLEETOP 0x005ddc0c
+void tMetaClientNewsCtlrC::fn_005ddc0c()
+{
+	int id = fn_00675ec0( tString( g_00c38a90.c_str() ) );
+	if (id)
+	{
+		tListBox_News_Session* list = dynamic_cast< tListBox_News_Session* >( g_p00c690d0 ? g_p00c690d0->fn_00674750( id ) : 0 );
+		// MATCH-ONLY: 0x005ddcb5 is claimed on an unnamed class.
+		if (list)
+			list->vfunction47( ((fn_005ddcb5_owner*)this)->fn_005ddcb5() - 19 < 0 ? 0 : ((fn_005ddcb5_owner*)this)->fn_005ddcb5() - 19 );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005ddcb5
@@ -388,5 +460,16 @@ void fn_005dddd1()
 	for (int i = 0; i < 3; i++)
 	{
 		((fn_004cf594_class*)(views + i * 0x2c))->fn_004c2288();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005dddf4
+void tMetaClientNewsCtlrC::fn_005dddf4( tNewsStory* story )
+{
+	if (fn_005ddbac( story ))
+	{
+		tString text( ((const std::string*)story->fn_00547450( g_00c38458 != 0 ))->c_str() );
+		// MATCH-ONLY: the getter of the story's dword is the folded copy claimed on tShip.
+		g_004bd805_Object.fn_004bd8d4( &text, fn_005ddf18( ((const tShip*)story)->fn_005462cc() ) );
 	}
 }

@@ -78,6 +78,8 @@ public:
 	friend class tMetaClientNewsPanel;
 	// HYPOTHESIS: 0x005dd5a9 is claimed on the placeholder its caller declares.
 	friend class fn_005dd5a9_class;
+	// HYPOTHESIS: 0x005dda37 is claimed on the placeholder 0x005dda1c is claimed on.
+	friend class fn_005dda1c_owner;
 
 protected:
 	void fn_005dd45c( fn_005717f7_vector& stories );
@@ -89,6 +91,9 @@ protected:
 	void fn_005dd991();
 	void fn_005ddc0c();
 	void fn_005dddf4( tNewsStory* story );
+	// HYPOTHESIS: a member of this class: 0x005dddf4 calls it on itself with the story's dword at
+	// +0x7c and passes the result on as the text's value.
+	int fn_005ddf18( long param_1 );
 	// The callbacks fn_005dd991 applies to the menu items and to the menu item types.
 	void fn_005dde77( tMenuItem* item );
 	void fn_005ddef3( tMenuItem::eType type );
