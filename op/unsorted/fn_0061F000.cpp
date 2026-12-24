@@ -7,7 +7,7 @@
 // queue's is specialised here as Tiger/twfsys.cpp still carries its own inline copy of the
 // template definition.
 // HYPOTHESIS: the original also had this definition inline somewhere, as its deleting destructor
-// (at 0x006203c0, not claimed) has the body expanded.
+// (at 0x006203c0, in unsorted/fn_006203C0.cpp) has the body expanded.
 // FUNCTION: STARFLEETOP 0x0061fcc0
 tQueue<tVolume>::~tQueue()
 {
@@ -30,8 +30,8 @@ void tQueue<tVolume>::push( tVolume &item )
 		f_04 = f_08 = node;
 }
 
-// HYPOTHESIS: as above, the deleting destructor (at 0x00620440, not claimed) has this body
-// expanded in the original.
+// HYPOTHESIS: as above, the deleting destructor (at 0x00620440, in
+// unsorted/fn_006203C0.cpp) has this body expanded in the original.
 // FUNCTION: STARFLEETOP 0x0061fdc0
 tQueue<tDir>::~tQueue()
 {
@@ -54,8 +54,8 @@ void tQueue<tDir>::push( tDir &item )
 		f_04 = f_08 = node;
 }
 
-// HYPOTHESIS: as above, the deleting destructor (at 0x006204c0, not claimed) has this body
-// expanded in the original.
+// HYPOTHESIS: as above, the deleting destructor (at 0x006204c0, in
+// unsorted/fn_006203C0.cpp) has this body expanded in the original.
 // FUNCTION: STARFLEETOP 0x0061fec0
 tQueue<tPath>::~tQueue()
 {
@@ -78,8 +78,8 @@ void tQueue<tPath>::push( tPath &item )
 		f_04 = f_08 = node;
 }
 
-// HYPOTHESIS: as above, the deleting destructor (at 0x00620550, not claimed) has this body
-// expanded in the original.
+// HYPOTHESIS: as above, the deleting destructor (at 0x00620550, in
+// unsorted/fn_006203C0.cpp) has this body expanded in the original.
 // FUNCTION: STARFLEETOP 0x0061ffc0
 tQueue<tVolIterator>::~tQueue()
 {
