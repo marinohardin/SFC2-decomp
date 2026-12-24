@@ -117,6 +117,29 @@ void fn_005e92ef_use( std::vector< fn_005ea9ce_elem >& v )
 
 
 
+// MATCH-ONLY: the exe folds this vector's destructor with the icon vector's (0x005e45d3); the cast
+// calls it under that name.
+typedef std::vector< tMetaMapNormalIcon > fn_005e45d3_vector;
+template<> inline std::vector< fn_005eaa12_elem >::~vector() { reinterpret_cast< fn_005e45d3_vector* >( this )->~fn_005e45d3_vector(); }
+
+// MATCH-ONLY: the map's value_type written out: std::pair's implicit destructor stays out of line
+// here, and the original expands it.
+struct fn_005e9343_value
+{
+	fn_005e9343_value(const std::pair<int, int> &k, const std::vector< fn_005eaa12_elem > &v) : first(k), second(v) {}
+	__forceinline ~fn_005e9343_value() {}
+	std::pair<int, int> first;
+	std::vector< fn_005eaa12_elem > second;
+};
+
+// HYPOTHESIS: that tree's operator[], as the library's std::map writes it.
+// FUNCTION: STARFLEETOP 0x005e9343
+std::vector< fn_005eaa12_elem >& tTree_005ea14b::fn_005e9343(const std::pair<int, int> &kv)
+{
+	tPairib ans = fn_005ea14b(fn_005e9343_value(kv, std::vector< fn_005eaa12_elem >()).first);
+	return *(std::vector< fn_005eaa12_elem >*) &ans.first.m_node->m_value.m_08;
+}
+
 // HYPOTHESIS: that tree's destructor body: the range erase of everything, then the head and the
 // nil node are freed.
 // FUNCTION: STARFLEETOP 0x005e93c2
@@ -173,6 +196,26 @@ fn_005e9425_tree::iterator fn_005e9425_tree::fn_005e9425(iterator first, iterato
 		m_head->m_left = m_head;
 		m_head->m_right = m_head;
 		return begin();
+	}
+}
+
+#include "unsorted/fn_005eb3c5_class.h"
+
+// HYPOTHESIS: the library's deque pop_front of the queue of moves: the block map at +4, its size at
+// +8, the first element's offset at +0xc and the count at +0x10; 85 elements to a block.
+// FUNCTION: STARFLEETOP 0x005e9499
+void tMetaClientMapSub::fn_005e9499()
+{
+	if (field_10 != 0)
+	{
+		unsigned int off = (unsigned int) field_c;
+		fn_005eb3c5_class **map = *(fn_005eb3c5_class***) (field_0 + 4);
+		(map[off / 85] + off % 85)->~fn_005eb3c5_class();
+		field_c = (char*) field_c + 1;
+		if (*(unsigned int*) (field_0 + 8) * 85 <= (unsigned int) field_c)
+			field_c = 0;
+		if (--field_10 == 0)
+			field_c = 0;
 	}
 }
 
@@ -573,4 +616,32 @@ void fn_005e9425_tree::fn_005e9b11(tTree_005ea14b::tNode *x)
 		((fn_005e98a6_tree::tValue *)&x->m_value)->fn_005bb6fc();
 		operator delete(x);
 	}
+}
+
+// HYPOTHESIS: the library's deque pop_back of that queue, as 0x005e9499.
+// FUNCTION: STARFLEETOP 0x005e9b49
+void fn_005e95b8_object::fn_005e9b49()
+{
+	if (m_10 != 0)
+	{
+		unsigned int i = m_10 + *(unsigned int*) (m_00 + 0xc) - 1;
+		unsigned int block = i / 85;
+		if (*(unsigned int*) (m_00 + 8) <= block)
+			block -= *(unsigned int*) (m_00 + 8);
+		((*(fn_005eb3c5_class***) (m_00 + 4))[block] + i % 85)->~fn_005eb3c5_class();
+		if (--m_10 == 0)
+			*(unsigned int*) (m_00 + 0xc) = 0;
+	}
+}
+
+// HYPOTHESIS: the library's deque iterator dereference: the address of the move at the cursor.
+// FUNCTION: STARFLEETOP 0x005e9cb0
+long tMetaClientMapCursor::fn_005e9cb0()
+{
+	unsigned int off = (unsigned int) fNode;
+	unsigned int block = off / 85;
+	unsigned int i = off - block * 85;
+	if (*(unsigned int*) (fList->field_0 + 8) <= block)
+		block -= *(unsigned int*) (fList->field_0 + 8);
+	return (long) ((*(fn_005eb3c5_class***) (fList->field_0 + 4))[block] + i);
 }

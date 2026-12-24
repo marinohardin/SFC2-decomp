@@ -87,6 +87,13 @@ inline fn_005eb3c5_class::~fn_005eb3c5_class()
 {
 }
 
+// HYPOTHESIS: hands the panel an empty move, which takes the one shown off.
+// FUNCTION: STARFLEETOP 0x005e818f
+void tMetaClientMapPanel::fn_005e818f()
+{
+	fn_005e5ae0( (long) &fn_005eb3c5_class() );
+}
+
 // MATCH-ONLY: the casts reach the response's folded getters (its hex at +0x20, the long at +0x34 and
 // the identifier at +0x10) under the symbols the table has.
 // FUNCTION: STARFLEETOP 0x005e81db
