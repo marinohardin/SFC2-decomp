@@ -19,6 +19,8 @@ class tNewsRelayS;
 class tChatRelayS;
 class tNotifyRelayS;
 class tMessengerRelayS;
+class tSecurityRelayS;
+class tInfoRelayS;
 class tServerManager;
 
 // MATCH-ONLY: the copy constructor, the assignment from another smart pointer and IsValid, defined
@@ -124,6 +126,30 @@ tSmartPtr<nSwitch::tAddress> fn_005d2a41_Object::fn_005d3406()
 // HYPOTHESIS: tObject_005d27f1, the name callers use, is the class laid out as
 // fn_005d2a41_Object (see unsorted/fn_005D27BB.cpp); its header declares no members, so they are
 // reached through a cast.
+// FUNCTION: STARFLEETOP 0x005d34d7
+tSmartPtr<nSwitch::tAddress> tObject_005d27f1::fn_005d34d7()
+{
+	fn_005d2a41_Object* object = (fn_005d2a41_Object*)this;
+	if( !object->m_44.IsValid() )
+	{
+		object->m_44 = object->m_04->fn_00713fd0( typeid( tSecurityRelayS ) );
+	}
+
+	return object->m_44;
+}
+
+// FUNCTION: STARFLEETOP 0x005d35a8
+tSmartPtr<nSwitch::tAddress> tObject_005d27f1::fn_005d35a8()
+{
+	fn_005d2a41_Object* object = (fn_005d2a41_Object*)this;
+	if( !object->m_48.IsValid() )
+	{
+		object->m_48 = object->m_04->fn_00713fd0( typeid( tInfoRelayS ) );
+	}
+
+	return object->m_48;
+}
+
 // FUNCTION: STARFLEETOP 0x005d3679
 tSmartPtr<nSwitch::tAddress> tObject_005d27f1::fn_005d3679()
 {

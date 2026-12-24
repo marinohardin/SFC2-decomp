@@ -33,6 +33,8 @@ public:
 #include "unsorted/fn_0046de63_Object.h"
 #include "unsorted/fn_005e9771_object.h"
 #include "unsorted/fn_005d4ee3_class.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tObject_005da4a0.h"
 
 // Inline in the SDK; Optex.h declares it only.
 inline tOptex::tGuard::~tGuard()
@@ -122,6 +124,9 @@ class fn_005d6617_owner : public tOptex
 public:
 	void fn_005d6617( fn_005d6617_pointer request );
 	void fn_005d60f0();
+	void fn_005d6353( const std::string& param_1 );
+	void fn_005d64f4();
+	void fn_005d6999( int );
 
 	char m_pad[0x4c - sizeof( tOptex )];
 	fn_005d6bd4_vector m_4c;
@@ -129,13 +134,16 @@ public:
 	fn_005d6ef7_object m_64;
 	char m_84[0x60];
 	fn_005d6ef7_object m_e4;
+	char m_104[0x60];
+	bool m_164;
+	bool m_165;
+	char m_166[0x1a];
+	tObject_005da4a0* m_180;
 };
 
 // HYPOTHESIS: the directory's answer: reads the campaign each listed server published, keeps it with
 // the server's address and time, and sorts the list. The symbol table's name for it, tBuffer's
 // destructor, is wrong: it takes an argument and locks its object as a tOptex.
-// HYPOTHESIS: not exact: at the end of the outer loop's body the original reloads the iterator, then
-// the request; this build reloads them the other way round. Everything else is the same.
 // FUNCTION: STARFLEETOP 0x005d6617
 void fn_005d6617_owner::fn_005d6617( fn_005d6617_pointer request )
 {
@@ -176,6 +184,31 @@ void fn_005d6617_owner::fn_005d6617( fn_005d6617_pointer request )
 	else
 	{
 		m_64.fn_005d6ef7( request->m_30 );
+	}
+	guard.Leave();
+}
+
+// HYPOTHESIS: the text at 0x008743a8, passed to 0x005d6353 as a string.
+extern const char g_008743a8[];
+unsigned char __fastcall fn_005da4a4( unsigned char* param_1 );
+
+// HYPOTHESIS: a method of the same object as 0x005d6617, from the tOptex it locks at its start. The
+// one stack argument the original pops is unused; its type is not known. The object at +0x180 has
+// three byte getters, which the original's linker shares with other classes: they are called by the
+// names they are claimed or declared with.
+// FUNCTION: STARFLEETOP 0x005d6999
+void fn_005d6617_owner::fn_005d6999( int )
+{
+	tGuard guard( this );
+	if( m_180 && ( (fn_004d77ec_type*)m_180 )->fn_005da49d() == 1 )
+	{
+		if( m_180->fn_005da4a0() && fn_005da4a4( (unsigned char*)m_180 ) )
+			m_165 = true;
+		else
+			m_165 = false;
+		m_164 = false;
+		fn_005d6353( g_008743a8 );
+		fn_005d64f4();
 	}
 	guard.Leave();
 }

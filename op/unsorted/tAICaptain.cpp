@@ -640,13 +640,13 @@ public:
 	bool fn_00524875();
 };
 
-// HYPOTHESIS: the object at 0x0090bf18; its method 0x005da4a0 returns a truth value that
-// 0x0051e454 needs before it updates anything.
-class tObject_005da4a0
-{
-public:
-	bool fn_005da4a0();
-};
+// The class of the object at 0x0090bf18; empty lines keep the line numbers.
+#include "unsorted/tObject_005da4a0.h"
+
+
+
+
+
 extern tObject_005da4a0 g_0090bf18;
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
