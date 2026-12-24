@@ -45,3 +45,9 @@ tStoresState& fn_0055c039_map::fn_0055c039( const nDatabase::tID& key )
 	fn_0055c249_tree::_Pairib r = m_0x00.fn_0055c249( fn_0055c152_Pair( key, tStoresState() ).first );
 	return ((fn_0055c152_Pair*)&r.first._Ptr->_Value)->second;
 }
+
+// FUNCTION: STARFLEETOP 0x0055c152
+fn_0055c152_Pair::fn_0055c152_Pair( const nDatabase::tID& a, const tStoresState& b )
+	: first( a ), second( b )
+{
+}
