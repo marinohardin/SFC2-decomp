@@ -8,6 +8,7 @@
 #include "Switch/SwitchDirectory.h"
 #include "Common/SmartPtr.h"
 #include "unsorted/tLanguageTag.h"
+#include <set>
 #include <string>
 #include <utility>
 
@@ -111,6 +112,44 @@ fn_007221c0_owner::~fn_007221c0_owner()
 		f14 = 0;
 	}
 	fOptex.Leave();
+}
+
+// HYPOTHESIS: the tree's value type is not known; a stand-in of its size (0x8 bytes) stands for it.
+class fn_00722310_elem
+{
+public:
+	int	m_0[2];
+	bool operator<( const fn_00722310_elem & other ) const { return m_0[0] < other.m_0[0]; }
+};
+
+typedef std::set<fn_00722310_elem>::_Imp fn_00722310_tree;
+
+// MATCH-ONLY: the library's _Inc (<xtree>) as an inline specialization, so that the copy below
+// expands it; the header's own is defined out of the class and stays a call.
+template<> inline void fn_00722310_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
+}
+
+// HYPOTHESIS: the library's std::_Distance over the iterators of a tree of 0x8-byte values.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00722310
+template<> void _Distance( set<fn_00722310_elem>::iterator _F, set<fn_00722310_elem>::iterator _L, unsigned int& _N )
+{
+	for ( ; _F != _L; ++_F )
+		++_N;
+}
 }
 
 // HYPOTHESIS: only what the deleting destructor needs; the destructor (0x007224e0) is declared
