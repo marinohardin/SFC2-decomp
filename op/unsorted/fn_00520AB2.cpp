@@ -27,7 +27,7 @@
 
 
 // HYPOTHESIS: the two scale factors are constants at fixed exe addresses.
-extern float g_007b01e0;
+extern float g_007b01d8;
 extern float g_007b01e4;
 
 // FUNCTION: STARFLEETOP 0x00520ab2
@@ -46,7 +46,7 @@ tAIUnitData::Entry::Entry(int a, int b, int c, float d, float e, char f)
 	field_34 = f;
 	field_24 = 0.0f;
 	field_38 = c;
-	field_18 = d * g_007b01e0;
+	field_18 = d * g_007b01d8;
 	field_2c = d * g_007b01e4;
 	field_30 = e / d;
 }

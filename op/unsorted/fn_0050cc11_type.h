@@ -7,6 +7,30 @@
 
 struct fn_0050cc11_entry;
 
+// HYPOTHESIS: a name of 16 bytes (0x0050cec5): the list's node allocation (0x0042d9c8) asks for 0x18.
+struct fn_0050cc11_name
+{
+	int	field_0[4];
+};
+
+// MATCH-ONLY: reaches the protected node allocation by the name its callers use.
+struct fn_0050cc11_name_access : public std::list<long>
+{
+	void *buynode( void *_Narg, void *_Parg ) { return _Buynode( (_Nodeptr)_Narg, (_Nodeptr)_Parg ); }
+};
+
+typedef std::list<int> fn_0050cc11_shared_list;
+
+// MATCH-ONLY: the two bodies the linker shares with other lists, called by the names they have.
+template<> inline std::list<fn_0050cc11_name>::_Nodeptr std::list<fn_0050cc11_name>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
+{
+	return (_Nodeptr)( (fn_0050cc11_name_access*)this )->buynode( _Narg, _Parg );
+}
+template<> inline std::list<fn_0050cc11_name>::~list()
+{
+	( (fn_0050cc11_shared_list*)this )->~fn_0050cc11_shared_list();
+}
+
 // HYPOTHESIS: four lists, two positions in the last, a number and a name. The first two lists
 // allocate nodes of 0x2c bytes; the third holds pointers the destructor deletes. It is probably
 // fn_0050cec5_Owner (fn_0050CAB5.cpp), which inserts in a list at the same +0x24.
@@ -29,11 +53,9 @@ public:
 	std::list<fn_0050de56_element>	field_0;
 	std::list<fn_0050de56_element>	field_c;
 	std::list<fn_0050cc11_entry*>	field_18;
-	// HYPOTHESIS: the element is a name of 16 bytes (0x0050cec5); long is the type the symbol of
-	// the node allocation (0x0042d9c8) has in the table.
-	std::list<long>					field_24;
-	std::list<long>::iterator		field_30;
-	std::list<long>::iterator		field_34;
+	std::list<fn_0050cc11_name>					field_24;
+	std::list<fn_0050cc11_name>::iterator		field_30;
+	std::list<fn_0050cc11_name>::iterator		field_34;
 	unsigned short					field_38;
 	char							field_3a[32];
 };

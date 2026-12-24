@@ -31,7 +31,7 @@ bool fn_0046a62d(char *name);
 char fn_0046a713();
 void fn_0052ea02();
 void fn_004d3306( long arg1 );
-long fn_004d315e( long arg1, long arg2, long arg3, long arg4 );
+bool fn_004d315e( long arg1, long arg2, long arg3, long arg4 );
 bool fn_004d31b2( long arg1, long arg2 );
 void fn_004d32ef( long arg1, long arg2, long arg3 );
 int fn_0046abb9();
