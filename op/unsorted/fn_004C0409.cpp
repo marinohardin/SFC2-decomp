@@ -12,6 +12,12 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/fn_0090bed8_type.h"
 #include "unsorted/tAICaptain.h"
+#include "unsorted/tSoundVolBar.h"
+#include "unsorted/tScrollSpeedBar.h"
+#include "unsorted/tIndividualShipSystem.h"	// g_0084b47c
+#include "unsorted/tObject_0040ce21.h"
+
+void fn_0050b2ad( float speed );
 
 // HYPOTHESIS: slot 1 of a tValue<float> takes a float here (0x004c0409 pushes one), while
 // 0x0043e642 passes an int to the same slot; this view gives it a float.
@@ -78,6 +84,20 @@ tMinMaxFloat g_00925050;
 // FUNCTION: STARFLEETOP 0x004c0602
 tMinMaxFloat g_00925078;
 
+// MATCH-ONLY: the original's report takes the second guard bit of this function, so a static
+// that emits no code comes before it; what the first one was is not known.
+// FUNCTION: STARFLEETOP 0x004c0633
+void tSoundVolBar::vfunction55( float value )
+{
+	tDragBar::vfunction55( value );
+	g_0084b47c->vfunction17( (int)value );
+	if ( 0 )
+	{
+		static int unused = (int)value;
+	}
+	static tObject_0040ce21 report( "rock n roll" );
+}
+
 extern float g_f0083e7ac;
 
 // FUNCTION: STARFLEETOP 0x004c0689
@@ -95,6 +115,19 @@ tMinMaxFloat g_00925028;
 // HYPOTHESIS: tScrollSpeedBar's step value (its destructor uses it); name and owner not known.
 // FUNCTION: STARFLEETOP 0x004c0729
 tMinMaxFloat g_00925000;
+
+// MATCH-ONLY: the second guard bit, as in tSoundVolBar's above.
+// FUNCTION: STARFLEETOP 0x004c075a
+void tScrollSpeedBar::vfunction55( float value )
+{
+	tDragBar::vfunction55( value );
+	fn_0050b2ad( value );
+	if ( 0 )
+	{
+		static int unused = (int)value;
+	}
+	static tObject_0040ce21 report( "Evelyn Wood" );
+}
 
 // FUNCTION: STARFLEETOP 0x004c07d8
 tDragBar::tDragBar()

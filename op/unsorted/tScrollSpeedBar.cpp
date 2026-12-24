@@ -6,6 +6,16 @@
 // just before this class's code; its name and owner are not known.
 extern tMinMaxFloat g_00925000;
 
+// The scroll speed (0x0050b2ad sets it).
+extern float g_008586d4;
+
+// FUNCTION: STARFLEETOP 0x004c1479
+tScrollSpeedBar::tScrollSpeedBar()
+{
+	g_00925000.vfunction6( 0.0f, 50.0f );
+	g_00925000.vfunction3( g_008586d4 );
+}
+
 // FUNCTION: STARFLEETOP 0x004c14e1
 // FUNCTION: STARFLEETOP 0x004c14fd
 tScrollSpeedBar::~tScrollSpeedBar()

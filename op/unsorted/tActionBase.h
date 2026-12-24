@@ -48,6 +48,7 @@ class tEventAction : public tActionBase
 {
 public:
 	tEventAction(long param_1);
+	virtual int vfunction2( void *sender, long code );	// 0x004bf639
 
 	long m1c;
 	long m20;

@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_004C1885.cpp
 // Functions: 0x004c1885 to 0x004c18a1, 2 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tValueBtn.h"
+
+// MATCH-ONLY: the original expands tButton's destructor here; unsorted/tButton.cpp defines it
+// out of line.
+inline tButton::~tButton()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x004c18a1
+tValueBtn::~tValueBtn()
+{
+}
