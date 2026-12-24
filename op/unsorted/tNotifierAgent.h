@@ -73,6 +73,9 @@ public:
 	void fn_005cc3b6( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
 	void fn_005cc42b( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
 	void fn_005cc4a0( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc515( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc58a( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc5ff( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
 	// The same shape without an ID: the tNotify gets -1 in its place.
 	void fn_005cc106( const nSwitch::tUniqueName& name, int32 param_2 );
 	void fn_005cc742( const nSwitch::tUniqueName& name, int32 param_2 );

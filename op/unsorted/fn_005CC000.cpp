@@ -84,6 +84,27 @@ void tNotifierAgent::fn_005cc4a0( const nSwitch::tUniqueName& name, int32 param_
 	fn_005cc7bd( notify );
 }
 
+// FUNCTION: STARFLEETOP 0x005cc515
+void tNotifierAgent::fn_005cc515( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id )
+{
+	tNotify notify( 0, 12, (int32)( (tBaseException&)id ).tBaseException::GetFile(), name, param_2 );
+	fn_005cc7bd( notify );
+}
+
+// FUNCTION: STARFLEETOP 0x005cc58a
+void tNotifierAgent::fn_005cc58a( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id )
+{
+	tNotify notify( 0, 13, (int32)( (tBaseException&)id ).tBaseException::GetFile(), name, param_2 );
+	fn_005cc7bd( notify );
+}
+
+// FUNCTION: STARFLEETOP 0x005cc5ff
+void tNotifierAgent::fn_005cc5ff( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id )
+{
+	tNotify notify( 0, 14, (int32)( (tBaseException&)id ).tBaseException::GetFile(), name, param_2 );
+	fn_005cc7bd( notify );
+}
+
 // FUNCTION: STARFLEETOP 0x005cc674
 void tNotifierAgent::fn_005cc674( const nSwitch::tUniqueName& name, int32 param_2 )
 {
