@@ -53,9 +53,11 @@ public:
 	struct fn_iterator
 	{
 		fn_iterator() {}
+		fn_iterator(fn_node* p) : m_0x00(p) {}
 		fn_node* m_0x00;
 	};
 	fn_iterator fn_005d0e94(const fn_004d2238_string& key);
+	fn_node* fn_0042dcc6(const fn_004d2238_string& key);
 	char m_0x00[4];
 	fn_node* m_0x04; // end node
 };

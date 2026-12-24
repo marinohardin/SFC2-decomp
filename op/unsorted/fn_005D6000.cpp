@@ -331,7 +331,8 @@ fn_005d6b60_tree::~fn_005d6b60_tree()
 #include "Common/Thread/Thread.h"
 
 namespace WONAPI { enum WONStatus {}; }
-
+// MATCH-ONLY: the constructor is defined at 0x005d70a1.
+template<> inline tInterlockedType< WONAPI::WONStatus >::tInterlockedType( const WONAPI::WONStatus& value );
 // HYPOTHESIS: an owning pointer behind a flag, as 0x005d978b's object.
 class fn_005d6b1f_object
 {

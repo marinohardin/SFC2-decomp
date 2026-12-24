@@ -43,7 +43,7 @@ typedef char tVerification_size_is_0x424[sizeof(tVerification) == 0x424 ? 1 : -1
 
 // Stream the map out and in; defined in unsorted/fn_005D1000.cpp's range.
 // HYPOTHESIS: the parameter types, from the two calls here.
-void fn_005d1101( nDataStore::tOutput& output, const std::map<std::string, int, fn_0055dd78_less>& map );
+nDataStore::tOutput& fn_005d1101( nDataStore::tOutput& output, const std::map<std::string, int, fn_0055dd78_less>& map );
 void fn_005d115f( nDataStore::tInput& input, std::map<std::string, int, fn_0055dd78_less>& map );
 
 #endif
