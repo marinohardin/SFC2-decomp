@@ -944,3 +944,51 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction62( const std::map<
 		delete *i;
 	}
 }
+
+#include "unsorted/tNotify.h"
+#include "unsorted/fn_005717f7_owner.h"
+
+// Whether the database holds a notification equal to the argument in all five fields.
+// FUNCTION: STARFLEETOP 0x0056ea61
+bool nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction63( tNotify* notify )
+{
+	nDatabase::tQuery<tNotify> query;
+	std::vector<tNotify> notifies;
+	nDatabase::tMemberEval<tNotify, eNotifyCategory, std::equal_to<eNotifyCategory> > eval1( &tNotify::fn_00547a1c, notify->fn_00547a1c() );
+	nDatabase::tMemberEval<tNotify, int8u, std::equal_to<int8u> > eval2( &tNotify::fn_00547a20, notify->fn_00547a20() );
+	nDatabase::tMemberEval<tNotify, long, std::equal_to<long> > eval3( &tNotify::fn_00598b08, notify->fn_00598b08() );
+	nDatabase::tMemberEval<tNotify, const nSwitch::tUniqueName&, std::equal_to<nSwitch::tUniqueName> > eval4( &tNotify::fn_00547a24, notify->fn_00547a24() );
+	nDatabase::tMemberEval<tNotify, unsigned long, std::equal_to<unsigned long> > eval5( &tNotify::fn_00547a28, notify->fn_00547a28() );
+	query.AddEval( &eval1 );
+	query.AddEval( &eval2 );
+	query.AddEval( &eval3 );
+	query.AddEval( &eval4 );
+	query.AddEval( &eval5 );
+	fDatabase->fn_0056fefb( query, &notifies );
+	if( notifies.size() > 0 )
+	{
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
+// Whether the database holds prepared missions with that ID, or of that character.
+// FUNCTION: STARFLEETOP 0x0056ec23
+bool nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction64( nDatabase::tID id, bool byCharacterID )
+{
+	nDatabase::tMemberEval<tPreparedMissions, nDatabase::tID, std::equal_to<nDatabase::tID> > characterEval( &tPreparedMissions::GetCharacterID, id );
+	nDatabase::tMemberEval<tPreparedMissions, const nDatabase::tID&, std::equal_to<nDatabase::tID> > idEval( &tPreparedMissions::fn_00572b2b, id );
+	nDatabase::tQuery<tPreparedMissions> query;
+	if( byCharacterID )
+	{
+		query.AddEval( &characterEval );
+	}
+	else
+	{
+		query.AddEval( &idEval );
+	}
+	return reinterpret_cast<fn_005717f7_owner*>( fDatabase )->fn_005717f7( reinterpret_cast<fn_005717f7_query&>( query ) ) > 0;
+}
