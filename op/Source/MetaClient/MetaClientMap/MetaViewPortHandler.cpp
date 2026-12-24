@@ -587,6 +587,86 @@ void tMetaClientMapPanel::fn_005e6a41()
 	list.Done();
 }
 
+#include "unsorted/fn_004232aa_List.h"
+#include "unsorted/fn_0042b270_tree.h"
+#include "unsorted/fn_005e89fd_panel.h"
+#include "unsorted/fn_005e8fd2_vector.h"
+long __fastcall fn_005e8efa( void* self );
+void __stdcall fn_005e8be0( std::map< std::pair< int, int >, bool >* known, char* record );
+// MATCH-ONLY: the destructor of the map 0x0042ac56 returns is claimed as a member of fn_0042b270_tree.
+typedef std::map< std::pair< int, int >, tHexPoint >::_Imp fn_005e6aeb_tree;
+template<> inline fn_005e6aeb_tree::~_Tree() { ( (fn_0042b270_tree*) this )->fn_0042b077(); }
+
+// HYPOTHESIS: fills the list with the hexes the viewport shows, one more on each side where the map
+// goes on; param_1 is the address of the area to draw in. The results of the two calls on the
+// layout at +0x120 are not used.
+// FUNCTION: STARFLEETOP 0x005e6aeb
+void tMetaClientMapPanel::fn_005e6aeb( int param_1, std::vector<tMetaMapNormalHex>& list )
+{
+	tOptex::tGuard guard( &field_dc );
+
+	list.erase( list.begin(), list.end() );
+	std::map< std::pair< int, int >, tHexPoint > known = ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042ac56();
+	tSingleAccessWrapper< std::vector< tMetaMapNormalHex > >::iPtr hexes = field_fc.field_48.Lock();
+
+	( (fn_004232aa_List*) &field_fc.field_24 )->fn_00423402();
+	::fn_005e8efa( &field_fc.field_24 );
+	fn_005e8c29( *(const tRect*) param_1 );
+
+	int count = ( *hexes ).size();
+	int left = field_fc.fn_005e8efe();
+	int right = left + (int) ( (fn_004232aa_List*) &field_fc )->fn_00423402();
+	int top = field_fc.fn_0055f269();
+	int bottom = top + ::fn_005e8efa( &field_fc );
+	if( left > 0 )
+	{
+		left--;
+		right++;
+	}
+	if( right < field_190 )
+		right++;
+	if( top > 0 )
+	{
+		top--;
+		bottom++;
+	}
+	if( bottom < field_194 )
+		bottom++;
+
+	int index = top * field_190 + left;
+	if( ( *hexes ).size() > 0 )
+	{
+		for( int y = top; y < bottom; y++ )
+		{
+			for( int x = left; x < right; x++ )
+			{
+				tMetaMapNormalHex hex( *(const tMetaMapNormalHex*) ( (fn_005e8fd2_vector*) &*hexes )->fn_005e8fd2( index ) );
+				tPoint point = ( (fn_005e89fd_panel*) this )->fn_005e89fd( hex.field_18 );
+				hex.fn_005e4882( point );
+				*(tPoint*) &hex.field_2c = point;
+				if( hex.field_18.fn_005b69e9( field_1d0 ) )
+					hex.field_40 = true;
+				// MATCH-ONLY: the original loads this into ecx for the call to 0x005e8be0, which ignores it.
+				union
+				{
+					void (__stdcall *plain)( std::map< std::pair< int, int >, bool >*, char* );
+					void (tMetaClientMapPanel::*member)( std::map< std::pair< int, int >, bool >*, char* );
+				} mark;
+				mark.plain = fn_005e8be0;
+				( this->*mark.member )( (std::map< std::pair< int, int >, bool >*) &known, (char*) &hex );
+				list.push_back( hex );
+				index++;
+				if( index >= count )
+					break;
+			}
+			index += field_190 - right + left;
+			if( index >= count )
+				break;
+		}
+	}
+	hexes.Done();
+}
+
 #include "unsorted/tMetaMapNormalHex.h"
 
 // FUNCTION: STARFLEETOP 0x005e6d7c
@@ -638,7 +718,7 @@ void tMetaClientMapPanel::fn_005e78c6( tSmartPtr< fn_005e78c6_object > object, i
 	}
 }
 
-#line 642 "MetaViewPortHandler.cpp"
+#line 722 "MetaViewPortHandler.cpp"
 // HYPOTHESIS: the assignment operator, written out: the point at +0x2c is copied as one dword,
 // which the class's two shorts do not give in an implicit one.
 // FUNCTION: STARFLEETOP 0x005e7d1d

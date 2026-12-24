@@ -175,15 +175,15 @@ void fn_00423232_List::fn_00423232(int* node)
     }
 }
 
-// HYPOTHESIS: a two-ended list (head at +0, tail at +4, links at +0x38/+0x3c); moves a node to the tail.
-struct fn_004232aa_List {
-    int* fHead;
-    int* fTail;
-    void fn_00423405(int* node);
-    void fn_004232aa(int* node);
-    void fn_00423384();
-    int* fn_00423402();
-};
+#include "unsorted/fn_004232aa_List.h"
+// The list is in unsorted/fn_004232aa_List.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004232aa
 void fn_004232aa_List::fn_004232aa(int* node)

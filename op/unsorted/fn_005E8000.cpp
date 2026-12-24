@@ -106,11 +106,11 @@ void __stdcall fn_005e8376( tMetaClientMapPanel* panel, long value )
 long __fastcall fn_005c7fb3( char* param_1 );
 long __fastcall fn_005c7fb7( class tCurrentTime* param_1 );
 
-class fn_005e89fd_panel : public tMetaClientMapPanel
-{
-public:
-	tPoint fn_005e89fd( const tHexPoint& position );
-};
+#include "unsorted/fn_005e89fd_panel.h"
+// The class is in unsorted/fn_005e89fd_panel.h; empty lines keep the line numbers.
+
+
+
 
 // HYPOTHESIS: a tMetaClientMapPanel member returning the screen position of a hex; the lane may
 // not edit the class header, so this is a free __fastcall function with a dummy edx argument.
@@ -293,17 +293,17 @@ void fn_005e8f9a_tree::fn_005e8f9a()
 	field_8 = 0;
 }
 
-// HYPOTHESIS: bounds-checked element access of a vector of 100-byte elements (first at +4,
-// last at +8); the call is the library's throw helper.
-class fn_005e8fd2_vector
-{
-public:
-	void fn_005e9627();
-	void* field_0;
-	char* first;
-	char* last;
-	void* fn_005e8fd2( unsigned int pos );
-};
+#include "unsorted/fn_005e8fd2_vector.h"
+// The class is in unsorted/fn_005e8fd2_vector.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e8fd2
 void* fn_005e8fd2_vector::fn_005e8fd2( unsigned int pos )
