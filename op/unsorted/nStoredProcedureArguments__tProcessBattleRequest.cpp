@@ -12,6 +12,7 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nStoredProcedureArguments__tProcessBattleRequest.h"
 // The classes are in unsorted/nStoredProcedureArguments__tProcessBattleRequest.h; empty lines keep the line numbers.
+#include "unsorted/nSwitch__tAddress.h"
 
 
 
@@ -20,12 +21,11 @@
 
 
 
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x0054e6d7
+nStoredProcedureArguments::tProcessBattleRequest::tProcessBattleRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, tHexPoint param_3, long param_4, long param_5, long param_6, bool param_7 )
+	: nSwitch::tRequestWithResponse( replyAddress, param_2 ), field_18( param_3 ), field_2c( param_4 ), field_30( param_5 ), field_34( param_6 ), field_38( param_7 )
+{
+}
 
 // FUNCTION: STARFLEETOP 0x0054e782
 nStoredProcedureArguments::tProcessBattleRequest::tProcessBattleRequest()

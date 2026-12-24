@@ -44,6 +44,9 @@ public:
 	};
 
 	tMetaMapMoveRequest();
+	// HYPOTHESIS: 0x0054df93 takes the three members' values in member order; the parameters'
+	// names are not known.
+	tMetaMapMoveRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const tHexPoint& param_4, int32 param_5 );
 	virtual ~tMetaMapMoveRequest();
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );

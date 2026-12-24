@@ -16,6 +16,9 @@ namespace nStoredProcedureArguments { class tProcessBattleRequest : public nSwit
 		class tProcessBattleRequestResponse;
 
 		tProcessBattleRequest();
+		// HYPOTHESIS: 0x0054e6d7 takes the members' values in member order, the hex by value;
+		// the parameters' names are not known.
+		tProcessBattleRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, tHexPoint param_3, long param_4, long param_5, long param_6, bool param_7 );
 		virtual ~tProcessBattleRequest();
 		// Vftable 0x007b117c: 0x0054e7f4 and 0x0054e84a.
 		virtual void StreamOut( nDataStore::tOutput& output ) const;

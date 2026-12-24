@@ -6,6 +6,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nStoredProcedureArguments__tMetaMapMoveRequest.h"
+#include "unsorted/nSwitch__tAddress.h"
 
 namespace nStoredProcedureArguments
 {
@@ -20,6 +21,12 @@ tMetaMapMoveRequest::tMetaMapMoveRequest()
 // FUNCTION: STARFLEETOP 0x0054df33
 // FUNCTION: STARFLEETOP 0x0054df4f
 tMetaMapMoveRequest::~tMetaMapMoveRequest()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0054df93
+tMetaMapMoveRequest::tMetaMapMoveRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const tHexPoint& param_4, int32 param_5 )
+	: tRequestWithResponse( replyAddress, param_2 ), field_18( param_3 ), field_28( param_4 ), field_3c( param_5 )
 {
 }
 
