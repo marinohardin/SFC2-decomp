@@ -7,7 +7,7 @@
 #include "unsorted/fn_004c2275_owner.h"
 #include "unsorted/fn_004D3143.h"	// fn_004d35ac
 #include "unsorted/tShadowBase.h"	// tValueIntStat
-
+template<> void std::vector< tString >::insert( iterator _P, size_type _M, const tString& _X );	// 0x0042516e
 // HYPOTHESIS: tables of names; the constructor reads 25 entries of the first and 24 of the second.
 extern char* g_0083e2ec[];
 extern char* g_0083d2a0[];

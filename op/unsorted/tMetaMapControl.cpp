@@ -454,7 +454,7 @@ void tMetaMapControl::fn_005e3a37( tMetaMapSprite *entry, unsigned long *color )
 		*color = (unsigned char)b | ( (unsigned short)(unsigned char)g << 8 ) | ( (unsigned long)(unsigned char)r << 16 );
 	}
 }
-template<> std::vector< tString >::iterator std::vector< tString >::erase( iterator _F, iterator _L );
+template<> std::vector< tString >::iterator std::vector< tString >::erase( iterator _F, iterator _L ); template<> void std::vector< tString >::insert( iterator _P, size_type _M, const tString& _X );
 // FUNCTION: STARFLEETOP 0x005e3ad8
 void tMetaMapControl::fn_005e3ad8()
 {
