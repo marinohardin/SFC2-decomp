@@ -5,6 +5,21 @@
 
 #include "unsorted/tFx_HeavyDisruptor.h"
 #include "unsorted/tApp3dBase.h"
+#include "unsorted/fn_008cc620_object.h"
+
+extern bool g_00934514;
+extern long g_009344c8;
+
+// FUNCTION: STARFLEETOP 0x004f4d5a
+tFx_HeavyDisruptor::tFx_HeavyDisruptor()
+{
+	field_38 = 0.0f;
+	if (!g_00934514)
+	{
+		g_009344c8 = g_008cc620->vfunction2("assets/textures/fx_Mauler_beam.bmp", 1, 0, 0);
+		g_00934514 = 1;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x004f5427
 void tFx_HeavyDisruptor::vfunction2(void *a)

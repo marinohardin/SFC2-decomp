@@ -12,6 +12,8 @@ class fn_0040f87f_Target;
 // transforms each 12-byte vertex of field_4 with tMatrix::mTransform (0x0069c970).
 class tSphere {
 public:
+    // Inlined into tPrimitiveSphere's constructor (0x004ec275).
+    tSphere() { vfunction11(); }
     // Vtable 0x00798488 slot 0; the body at 0x004ec26a sets the vtable and calls vfunction3.
     virtual ~tSphere();
     // HYPOTHESIS: vtable 0x00798488 slot 1 (slot 0 is the deleting destructor). It returns in
