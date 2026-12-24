@@ -5,12 +5,15 @@
 
 #include <windows.h>
 #include <stdio.h>
+#include "Tiger/tstring.h"
+#include "Tiger/tstringtag.h"
 #include "dmp3d/common/texBmp.h"
 #include "unsorted/fn_0046aa46_view.h"
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tApplication.h"
 #include "unsorted/tBmpSurf.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
 #include "unsorted/tGLDC.h"
 #include "unsorted/tGLRectI.h"
 #include "unsorted/tHUDText_Base.h"
@@ -134,3 +137,58 @@ void tState_Tactical::vfunction6(int param_1)
 }
 
 }	// namespace tState_Namespace_Tactical
+
+// Finds the name to show for an entity: its own one if it has one, else the one its hull or
+// kind has in the string tables. Leaves it empty for a ship whose slot 69 is above 12.
+// HYPOTHESIS: the parameter types; the first is only used as an entity, the second only assigned to.
+// FUNCTION: STARFLEETOP 0x004b6f40
+void fn_004b6f40(tEntity *entity, tString &name)
+{
+	name = "";
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_004249c0(entity);
+	if (ship) {
+		if (ship->fClassification & 0x208) {
+			char *text = ship->vfunction42();
+			if (text && *text) {
+				name = text;
+			} else {
+				tStringGroupTag *tags = new tStringGroupTag("HullName");
+				if (tags) {
+					name = tags->mGetString(ship->field_870);
+					delete tags;
+				}
+			}
+		} else {
+			int kind = ship->vfunction70();
+			if (kind <= 1) {
+				char *text = ship->vfunction42();
+				if (text && *text)
+					name = text;
+				else
+					name = ship->field_87d;
+			} else if (kind <= 9) {
+				name = ship->field_87d;
+			} else if (kind <= 12) {
+				tStringGroupTag *tags = new tStringGroupTag("HullName");
+				if (tags) {
+					name = tags->mGetString(ship->field_870);
+					delete tags;
+				}
+			}
+		}
+	} else {
+		char *text = ((tPhysicalEntity *)entity)->vfunction42();
+		if (text && *text) {
+			name = text;
+		} else {
+			tStringGroupTag *tags = new tStringGroupTag("AsteroidName");
+			if (tags) {
+				if (entity->vfunction18() == 3)
+					name = tags->mGetString(0);
+				else
+					name = tags->mGetString(1);
+				delete tags;
+			}
+		}
+	}
+}

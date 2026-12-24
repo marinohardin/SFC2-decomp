@@ -1,4 +1,71 @@
+#include <windows.h>
+#include "unsorted/tGLSurface.h"
 #include "unsorted/tState_Tactical.h"
+
+// HYPOTHESIS: inline helpers for a rectangle's size, never negative, as in unsorted/tVisObject.h.
+static inline int InlineWidth(const RECT &rect)
+{
+	int width = rect.right - rect.left;
+	return width >= 0 ? width : 0;
+}
+
+static inline int InlineHeight(const RECT &rect)
+{
+	int height = rect.bottom - rect.top;
+	return height >= 0 ? height : 0;
+}
+
+static inline void InlineInset(RECT &rect, int x, int y)
+{
+	rect.left += x;
+	rect.top += y;
+	rect.right -= x;
+	rect.bottom -= y;
+}
+
+// Draws the four corners of a rectangle, set in from its edges, in a 16-bit colour. Each arm is a
+// quarter of the side long.
+// HYPOTHESIS: the parameter types, as in 0x004b70ac, which draws the whole outline.
+// FUNCTION: STARFLEETOP 0x004b900a
+void fn_004b900a(tGLSurface *surface, int color, const RECT *bounds)
+{
+	RECT rect = *bounds;
+	int fullWidth = InlineWidth(rect);
+	int fullHeight = InlineHeight(rect);
+	InlineInset(rect, (int)(fullWidth * 0.1f), (int)(fullHeight * 0.1f));
+	int pitch = surface->mGetPitch();
+	unsigned char *bits = (unsigned char *)surface->mGetBitsPtr();
+	if (!bits)
+		return;
+	int height = InlineHeight(rect);
+	int width = InlineWidth(rect);
+	int armX = width >> 2;
+	int armY = height >> 2;
+	unsigned short *topLeft = (unsigned short *)(bits + rect.top * pitch + rect.left * 2);
+	unsigned short *topRight = topLeft + (width - armX);
+	unsigned short *bottomLeft = (unsigned short *)((unsigned char *)topLeft + (height - 1) * pitch);
+	unsigned short *bottomRight = bottomLeft + (width - armX);
+	int i;
+	for (i = 0; i < armX; i++) {
+		topLeft[i] = (unsigned short)color;
+		topRight[i] = (unsigned short)color;
+		bottomLeft[i] = (unsigned short)color;
+		bottomRight[i] = (unsigned short)color;
+	}
+	topRight += armX - 1;
+	bottomLeft = (unsigned short *)((unsigned char *)bottomLeft - (armY - 1) * pitch);
+	bottomRight = bottomLeft + width - 1;
+	for (i = 1; i < armY; i++) {
+		topLeft = (unsigned short *)((unsigned char *)topLeft + pitch);
+		topRight = (unsigned short *)((unsigned char *)topRight + pitch);
+		bottomLeft = (unsigned short *)((unsigned char *)bottomLeft + pitch);
+		bottomRight = (unsigned short *)((unsigned char *)bottomRight + pitch);
+		*topLeft = (unsigned short)color;
+		*topRight = (unsigned short)color;
+		*bottomLeft = (unsigned short)color;
+		*bottomRight = (unsigned short)color;
+	}
+}
 
 // HYPOTHESIS: a getter of a class not yet identified; the symbol table records it as a
 // fastcall free function taking the object, which callers in other units also use.
