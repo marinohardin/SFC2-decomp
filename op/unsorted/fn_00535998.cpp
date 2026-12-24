@@ -3,6 +3,11 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <vector>
+#include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/fn_00463046_owner.h"
+#include "unsorted/tShipStrength.h"
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00535a23_owner
 {
@@ -10,6 +15,7 @@ public:
 	int fn_00535a23(int a1, int a2);
 	int fn_00535c7d(int, int);
 	int fn_00535a47(int, int, int);
+	void fn_00535de0(int);
 
 	char	pad00[0x4];
 	int	m_4;
@@ -21,4 +27,26 @@ int fn_00535a23_owner::fn_00535a23(int a1, int a2)
 {
 	fn_00535c7d(m_4, m_8);
 	return fn_00535a47(m_4, a1, a2);
+}
+
+// HYPOTHESIS: the input operator of a vector of tShipStrength; the vector's out-of-line members
+// keep the names of the shape-only classes that hold them.
+// FUNCTION: STARFLEETOP 0x00535d1b
+nDataStore::tInput& fn_00535d1b( nDataStore::tInput& input, std::vector< tShipStrength >& value )
+{
+	((fn_00535a23_owner*)&value)->fn_00535c7d( (int)value.begin(), (int)value.end() );
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	((fn_00535a23_owner*)&value)->fn_00535de0( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		tShipStrength type;
+		input >> type;
+		((fn_00463046_owner*)&value)->fn_00463046( (int)&type );
+	}
+
+	return input;
 }

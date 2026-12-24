@@ -3,25 +3,51 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <vector>
+#include "unsorted/tMissionCompleteResults.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/tTeamMissionCompleteResults.h"
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0053cf1f_owner
 {
 public:
 	int fn_0053cf1f(int a1);
 	int fn_0053cf87(int, int, int);
+	int fn_0053cf30(int, int);
+	void fn_0053ce5f(int);
 
 	char	pad00[0x8];
 	int	m_8;
 };
+
+// HYPOTHESIS: the elements are tTeamMissionCompleteResults, which the constructor and destructor
+// show; the vector's symbol keeps the placeholder element tObject_0053d20b.
+// FUNCTION: STARFLEETOP 0x0053cdcb
+nDataStore::tInput& fn_0053cdcb( nDataStore::tInput& input, std::vector< tObject_0053d20b >& value )
+{
+	((fn_0053cf1f_owner*)&value)->fn_0053cf30( (int)value.begin(), (int)value.end() );
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	((fn_0053cf1f_owner*)&value)->fn_0053ce5f( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		tTeamMissionCompleteResults type;
+		input >> type;
+		((fn_0053cf1f_owner*)&value)->fn_0053cf1f( (int)&type );
+	}
+
+	return input;
+}
 
 // FUNCTION: STARFLEETOP 0x0053cf1f
 int fn_0053cf1f_owner::fn_0053cf1f(int a1)
 {
 	return fn_0053cf87(m_8, 1, a1);
 }
-
-#include <vector>
-#include "unsorted/tMissionCompleteResults.h"
 
 // MATCH-ONLY: declared only, so that the library's _Construct stays a call.
 namespace std { template<> void _Construct( tObject_0053d20b* _P, const tObject_0053d20b& _V ); }

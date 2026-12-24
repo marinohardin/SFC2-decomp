@@ -15,6 +15,7 @@ class tHeavyPhotonPanel : public tArea6Panel
 {
 public:
 	tHeavyPhotonPanel( tBaseWeapon *weapon );			// 0x00490b3d
+	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 };
 // FUNCTION: STARFLEETOP 0x00490b3d
@@ -47,5 +48,49 @@ void tHeavyPhotonPanel::vfunction7()
 		fn_004d3340( "A6_PhotonH_Gauge_3" );
 	case 2:
 		fn_004d3340( "A6_PhotonH_Gauge_4" );
+	}
+}
+
+#include "unsorted/tObject_0040ce21.h"
+
+long fn_004d3551( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x00490c03
+void tHeavyPhotonPanel::vfunction5( int *p )
+{
+	if( *p != 0x100b0 )
+		return;
+	switch( fn_004d3551( (long)"A6_PHOTONH", (long)"PhotonHRadio" ) )
+	{
+	case 1:
+	{
+		field_04->vfunction63();
+		static tObject_0040ce21 marker( "A6 photonH offline" );
+		break;
+	}
+	case 2:
+	{
+		vfunction2( 2 );
+		field_04->vfunction62();
+		field_04->vfunction65( 0 );
+		static tObject_0040ce21 marker( "A6 photonH online" );
+		break;
+	}
+	case 3:
+	{
+		vfunction2( 2 );
+		field_04->vfunction62();
+		field_04->vfunction65( 1 );
+		static tObject_0040ce21 marker( "A6 photonH overload" );
+		break;
+	}
+	case 4:
+	{
+		vfunction2( 2 );
+		field_04->vfunction62();
+		field_04->vfunction65( 3 );
+		static tObject_0040ce21 marker( "A6 photonH proximity" );
+		break;
+	}
 	}
 }

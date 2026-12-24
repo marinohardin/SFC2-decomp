@@ -7,6 +7,8 @@
 #include "unsorted/nAsyncClientPlayerProcedures__tCharacterChange.h"
 #include "unsorted/nAsyncClientPlayerProcedures__tPlayerTeleported.h"
 #include "unsorted/nAsyncClientPlayerProcedures__tGetSupplyDockInfo.h"
+#include "unsorted/nAsyncClientPlayerProcedures__tCharacterPrestigeChanged.h"
+#include "unsorted/nAsyncClientPlayerProcedures__tCharacterBidsChanged.h"
 
 // MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.
 inline tOptex::tGuard::~tGuard()
@@ -51,6 +53,8 @@ public:
 	void fn_005ffe5a( nAsyncClientPlayerProcedures::tCharacterChange** out );
 	void fn_005ffeb9( nAsyncClientPlayerProcedures::tPlayerTeleported** out );
 	void fn_005fff18( nAsyncClientPlayerProcedures::tGetSupplyDockInfo** out );
+	void fn_005fff77( nAsyncClientPlayerProcedures::tCharacterPrestigeChanged** out );
+	void fn_005fffd6( nAsyncClientPlayerProcedures::tCharacterBidsChanged** out );
 	unsigned char fn_005ffe5a_pad0[ 0xb8 ];
 	tOptex fAccess;
 };
@@ -74,4 +78,18 @@ void fn_005ffe5a_owner::fn_005fff18( nAsyncClientPlayerProcedures::tGetSupplyDoc
 {
 	tOptex::tGuard guard( &fAccess );
 	*out = new nAsyncClientPlayerProcedures::tGetSupplyDockInfo();
+}
+
+// FUNCTION: STARFLEETOP 0x005fff77
+void fn_005ffe5a_owner::fn_005fff77( nAsyncClientPlayerProcedures::tCharacterPrestigeChanged** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new nAsyncClientPlayerProcedures::tCharacterPrestigeChanged();
+}
+
+// FUNCTION: STARFLEETOP 0x005fffd6
+void fn_005ffe5a_owner::fn_005fffd6( nAsyncClientPlayerProcedures::tCharacterBidsChanged** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new nAsyncClientPlayerProcedures::tCharacterBidsChanged();
 }
