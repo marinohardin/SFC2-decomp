@@ -315,8 +315,6 @@ void tMetaMapHex::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
 	guard.Leave();
 }
 
-// HYPOTHESIS: not exact. The instructions are the original's, but the compiler puts this in edi and
-// SQL in esi where the original has them the other way round.
 // FUNCTION: STARFLEETOP 0x00539c82
 void tMetaMapHex::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 {
@@ -330,12 +328,13 @@ void tMetaMapHex::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 
 	*SQL << "X=" << m_a8.fn_0055f269() << ", Y=" << m_a8.fn_005e8f21() << ", EmpireControl=";
 
-	// MATCH-ONLY: the first and third loops see the containers as the library's maps, as the
-	// functions above do.
+	// MATCH-ONLY: the loops see the containers as the library's maps; with the second loop on the
+	// hex's own container the compiler swaps the registers of this and SQL.
 	std::map< int, int >& map48 = *(std::map< int, int >*)&m_48;
+	std::map< long, long >& map70 = *(std::map< long, long >*)&m_70;
 	std::map< long, long >& map84 = *(std::map< long, long >*)&m_84;
 
-	for( std::map< int, int >::const_iterator i = map48.begin(); i != map48.end(); ++i )
+	for( std::map< int, int >::const_iterator i = map48.begin(); i != map48.end(); fn_0053963a_next( &i ) )
 	{
 		if( !first48 )
 		{
@@ -351,26 +350,26 @@ void tMetaMapHex::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 
 	*SQL << ", TerrainType=" << m_5c << ", PlanetType=" << m_60 << ", StarBaseType=" << m_64 << ", BaseEconomicPoints=" << m_68 << ", CurrentEconomicPoints=" << m_6c << ", EmpireBaseVictoryPoints=";
 
-	// MATCH-ONLY: the node is kept in a local beside the iterator; with the iterator alone the
+	// MATCH-ONLY: the second iterator, a copy the loop tests and reads; with one alone the
 	// compiler swaps the registers of the first node and the head.
-	fn_0053a73a_map::node* node = m_70.m_tree.m_head->left;
-	for( fn_0053a73a_map::iterator j( node ); node != m_70.m_tree.m_head; ++j, node = j.m_node )
+	std::map< long, long >::iterator j = map70.begin();
+	for( std::map< long, long >::iterator at = j; at != map70.end(); fn_0053963a_next( &j ), at = j )
 	{
 		if( !first70 )
 		{
-			*SQL << node->second;
+			*SQL << (*at).second;
 			*SQL << ", CartelBaseVictoryPoints=";
 			first70 = true;
 		}
 		else
 		{
-			*SQL << node->second;
+			*SQL << (*at).second;
 			*SQL << ", EmpireCurrentVictoryPoints=";
 		}
 	}
 
 	// The original steps the first loop's iterator here, not k, as in SQLFillInsertStream.
-	for( std::map< long, long >::iterator k = map84.begin(); k != map84.end(); ++i )
+	for( std::map< long, long >::iterator k = map84.begin(); k != map84.end(); fn_0053963a_next( &i ) )
 	{
 		if( !first84 )
 		{
