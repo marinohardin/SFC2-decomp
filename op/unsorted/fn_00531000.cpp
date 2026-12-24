@@ -106,12 +106,12 @@ void fn_00531079_owner::fn_005310a9(int a1)
 	m_0->v6(a1);
 }
 
-// HYPOTHESIS: the callee's class is unknown; only its one pointer argument is seen.
-class fn_00529e49_owner
-{
-public:
-	void fn_00529e49(void *p);
-};
+#include "unsorted/fn_00529e49_owner.h"
+
+
+
+
+
 
 // HYPOTHESIS: a flag at +0x58 guards the member at +0x5c; the class is unknown.
 class fn_00531306_owner

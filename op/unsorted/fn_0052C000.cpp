@@ -109,27 +109,27 @@ C_0052ccf9 *tObject_0096ed60::fn_0052ccf9()
 	return 0;
 }
 
-// HYPOTHESIS: the object at +0x48; the symbol table gives no class for its members 0x005310b7
-// and 0x00531306. fn_0052D000.cpp holds a stand-in for the same object (fn_00531322_elem); both
-// belong in one shared declaration in tObject_0096ed60.h.
-class fn_0052cd0f_elem
-{
-public:
-	int fn_005310b7(int);
-	bool fn_00531306(int);
-};
+#include "unsorted/fn_0052cd0f_owner.h"
 
-// HYPOTHESIS: the owner reads the same guards as 0x0052ccf9; the symbol table gives these two
-// no class.
-class fn_0052cd0f_owner
-{
-public:
-	int fn_0052cd0f(int a1);
-	bool fn_0052ce47(int a1);
 
-	char	pad00[0x48];
-	fn_0052cd0f_elem *	m_48;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052cd0f
 int fn_0052cd0f_owner::fn_0052cd0f(int a1)
