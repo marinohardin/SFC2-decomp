@@ -6,6 +6,7 @@
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005da821_owner.h"
 
+#include <sstream>
 #include <string>
 
 // HYPOTHESIS: free function on the object at +0x04, as in unsorted/tPresence.cpp.
@@ -14,6 +15,9 @@ void fn_006b9e20( void* object );
 // HYPOTHESIS: a free function on the same object; the callback's arguments are not recovered.
 int fn_006b9e50( void* object, const char* name, int, void (*callback)(), void* context );
 void fn_005daf1c();
+int fn_006b9d90( void* object, const char* nickname, const char* email, const char* password, int, int, void (*callback)(), void* context );
+void fn_005daf0a();
+bool __stdcall fn_005dac19( const std::string& email );
 
 // MATCH-ONLY: inline in the SDK, as in unsorted/tPresence.cpp, for 0x005da825; the header cannot
 // define it while unsorted/tClientCharacter.cpp claims its out-of-line copy (0x00429a18).
@@ -91,6 +95,42 @@ void fn_005da821_owner::fn_005da96b()
 	fn_006b9e20( m_04 );
 }
 
+// HYPOTHESIS: the original sets ecx to this before it calls 0x005dac19, which is therefore a
+// member; it is claimed as a free function below, so that one instruction is missing here.
+// FUNCTION: STARFLEETOP 0x005da976
+void fn_005da821_owner::fn_005da976( const std::string& email, const std::string& password, const std::string& nickname )
+{
+	tOptex::tGuard guard( &m_3c );
+
+	m_51 = false;
+	m_52 = false;
+
+	if (nickname.size() >= 31)
+		fn_005dabfa( "Nickname is too long.\n" );
+	else if (email.size() >= 51)
+		fn_005dabfa( "Email address is too long.\n" );
+	else if (password.size() >= 31)
+		fn_005dabfa( "Password is too long.\n" );
+	else if (nickname.size() == 0)
+		fn_005dabfa( "You must enter a nickname.\n" );
+	else if (password.size() == 0)
+		fn_005dabfa( "You must enter a password.\n" );
+	// MATCH-ONLY: never true, and the compiler drops it. The original skips one unwind state here
+	// (6), as a dropped branch with a string temporary does; its test and text are not recovered.
+	else if (email.size() < 0)
+		fn_005dabfa( "Email address does not appear to be valid.\n" );
+	else if (fn_005dac19( email ))
+	{
+		int result = fn_006b9d90( m_04, nickname.c_str(), email.c_str(), password.c_str(), 1, 0, fn_005daf0a, this );
+		if (result != 0)
+			fn_005dabfa( "Unable to create account.  Please try again later.\n" );
+	}
+	else
+		fn_005dabfa( "Email address does not appear to be valid.\n" );
+
+	guard.Leave();
+}
+
 // FUNCTION: STARFLEETOP 0x005dabfa
 void fn_005da821_owner::fn_005dabfa( const std::string& value )
 {
@@ -113,6 +153,18 @@ bool __stdcall fn_005dac19( const std::string& email )
 			result = true;
 	}
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x005dac76
+void fn_005da821_owner::fn_005dac76( void* unused, const fn_005dac76_argument* value )
+{
+	tOptex::tGuard guard( &m_3c );
+	{
+		std::stringstream stream;
+		stream << value->m_08 << "\n";
+		fn_005dabfa( stream.str() );
+	}
+	guard.Leave();
 }
 
 // HYPOTHESIS: the first argument is unread and the second one's type is unknown.

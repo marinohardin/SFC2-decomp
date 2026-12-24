@@ -7,6 +7,13 @@
 
 #include <string>
 
+// HYPOTHESIS: the argument of the member 0x005dac76, which reads only the text at +0x08.
+struct fn_005dac76_argument
+{
+	char	pad00[0x08];
+	const char*	m_08;
+};
+
 // HYPOTHESIS: tPresence (unsorted/tPresence.h) under the name these members were claimed with:
 // its constructor (0x005da53f) calls 0x005dabfa on itself, and the layouts agree.
 class fn_005da821_owner
@@ -18,7 +25,9 @@ public:
 	char fn_005da821();
 	void fn_005da825( const std::string& email, const std::string& nickname, const std::string& password );
 	void fn_005da96b();
+	void fn_005da976( const std::string& email, const std::string& password, const std::string& nickname );
 	void fn_005dabfa( const std::string& value );
+	void fn_005dac76( void* unused, const fn_005dac76_argument* value );
 	void fn_005dad2e( void* unused, const long* value );
 	void fn_005dad5f( void* unused, const long* value );
 
