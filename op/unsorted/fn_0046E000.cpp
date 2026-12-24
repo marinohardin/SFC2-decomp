@@ -5,6 +5,10 @@
 
 #include <string>
 
+// The specialization defined further down, declared before its first use.
+template <>
+std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >& std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::assign( const wchar_t* _S, size_type _N );
+
 // FUNCTION: STARFLEETOP 0x0046eae8
 template <>
 std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::basic_string( const wchar_t* _S, const std::allocator<wchar_t>& _Al )
@@ -38,6 +42,18 @@ void std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_
 	else
 		--_Refcnt( _Ptr );
 	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0046eb57
+template <>
+std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >& std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::assign( const wchar_t* _S, size_type _N )
+{
+	if (_Grow( _N, true ))
+	{
+		std::char_traits<wchar_t>::copy( _Ptr, _S, _N );
+		_Eos( _N );
+	}
+	return (*this);
 }
 
 // MATCH-ONLY: a helper that is never called; it uses the two specializations above, so that VC6
