@@ -434,6 +434,11 @@ public:
 	void fn_004103e2(tObject_00413ac3_arg *aView);
 	// HYPOTHESIS: a test of the ship, called by 0x004162b9 to choose between two ways to draw.
 	bool fn_00419c87();
+	bool fn_00419ca5();
+	// HYPOTHESIS: the parameter types of these three, from their stores and callees.
+	void fn_00419be7(int aKind);
+	void fn_00419c3e(int aValue);
+	void fn_00419d82(const char *aName);
 	void fn_00419818(const tPoint3 &aPoint);
 	void fn_00419873(short param_1, short param_2, short param_3);
 	// HYPOTHESIS: a member of this class: it moves the three values at 0x948 towards their targets

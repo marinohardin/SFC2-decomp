@@ -1,3 +1,5 @@
+// MATCH-ONLY: 0x00419dd2 calls tMatrix::mMult, which the short class leaves out.
+#define tvectormath_mult_member
 #include "unsorted/tNetMsg_kSendVoice.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tObject_0040ce21.h"
@@ -167,6 +169,62 @@ int fn_00419be0_owner::fn_00419be0()
 	return m_a08;
 }
 
+#include "unsorted/tETrait_DoomsdayMouth.h"
+
+int fn_0040fe6c(const char *name);
+
+// HYPOTHESIS: a tEntityShip member, by the member at 0x870 it sets; for kind 15 it gives the ship
+// the doomsday mouth trait.
+// FUNCTION: STARFLEETOP 0x00419be7
+void tEntityShip::fn_00419be7(int aKind)
+{
+	field_870 = aKind;
+	if (aKind == 15)
+	{
+		tETrait_DoomsdayMouth *trait = (tETrait_DoomsdayMouth *)fn_0040fe6c("tETrait_DoomsdayMouth");
+		if (trait)
+		{
+			tPoint3 point(55.0f, 0.0f, 0.0f);
+			trait->vfunction5(1, (int *)&point, 0);
+			vfunction19((class tETrait *)trait);
+		}
+	}
+}
+
+tObject_00416d41_ad4 *fn_00448e4b(tEntityShip *aShip, int aValue);
+
+// HYPOTHESIS: a tEntityShip member; on a change from a nonzero value at 0x874, a ship that
+// 0x00419c87 accepts gets a new object at 0xad4.
+// FUNCTION: STARFLEETOP 0x00419c3e
+void tEntityShip::fn_00419c3e(int aValue)
+{
+	int old = field_874;
+	field_874 = aValue;
+	if (old && fn_00419c87())
+	{
+		if (field_ad4)
+			::operator delete(field_ad4);
+		field_ad4 = fn_00448e4b(this, 1);
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00419c87
+bool tEntityShip::fn_00419c87()
+{
+	if ((field_870 == 0x16 || field_870 == 0x17) && field_874 != 1)
+		return true;
+	return false;
+}
+
+// HYPOTHESIS: a tEntityShip member, by the members it reads.
+// FUNCTION: STARFLEETOP 0x00419ca5
+bool tEntityShip::fn_00419ca5()
+{
+	if (field_870 == 0x16 || field_870 == 0x17 || field_874 == 1)
+		return true;
+	return false;
+}
+
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "Tiger/tcrandsequence.h"
@@ -188,6 +246,46 @@ void tEntityShip::vfunction25(tID aID)
 			entity->vfunction27(id, g_008e1060.fn_004245e1(entity, this), 200, seed, 0);
 		}
 	}
+}
+
+#include <string.h>
+
+void fn_007364c0(char *aDest, const char *aSource);
+extern char g_0083d19c[];
+
+// HYPOTHESIS: a tEntityShip member, by the string at 0x87d it sets; a name with the two-character
+// prefix at 0x0083d19c loses a trailing digit.
+// FUNCTION: STARFLEETOP 0x00419d82
+void tEntityShip::fn_00419d82(const char *aName)
+{
+	fn_007364c0(field_87d, aName);
+	if (strncmp(field_87d, g_0083d19c, 2) == 0)
+	{
+		int last = strlen(field_87d) - 1;
+		if (field_87d[last] >= '0' && field_87d[last] <= '9')
+			field_87d[last] = 0;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00419dd2
+tMatrix *tEntityShip::vfunction28(bool aValue)
+{
+	field_9c4 = *fn_00413b34(aValue);
+	field_9c4.mRotZ(field_92e);
+	field_9c4.mRotX(field_92a);
+	field_9c4.mMult(field_980);
+	field_9c4.mPostTranslate(field_0xe6.x, field_0xe6.y, field_0xe6.z);
+	return &field_9c4;
+}
+
+#include "unsorted/fn_00510a85_object.h"
+
+// HYPOTHESIS: a tEntityShip member; for the player's own ship it queues the voice message given.
+// FUNCTION: STARFLEETOP 0x00419e4a
+void tEntityShip::fn_00419e4a(int param_1)
+{
+	if (!fField5C && this == g_008e1060.mGetPlayersControledEntity() && !(field_a8c && param_1 == 0x17))
+		g_p0096d5d8->fn_00510a85(param_1);
 }
 
 #include "unsorted/tNetControl.h"

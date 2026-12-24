@@ -101,7 +101,8 @@ public:
 	virtual void vfunction17();
 	// HYPOTHESIS: returns an int; tAICaptain's override (0x0051e09a) returns a constant.
 	virtual int vfunction18();
-	virtual void vfunction19();
+	// HYPOTHESIS: takes a trait; 0x00419be7 passes it one.
+	virtual void vfunction19(class tETrait *aTrait);
 	virtual bool vfunction20(tObject_00410391_link *aLink);	// HYPOTHESIS: unlinks the object at +0x68
 	// HYPOTHESIS: returns a count (slot 20): the default (0x00402fa5) is xor eax, eax and the
 	// overrides return a constant (`push 1; pop eax`, `push 2; pop eax`, 0x0042167b and
