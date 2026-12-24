@@ -8,7 +8,18 @@
 #include "unsorted/tValueBase.h"
 #include "unsorted/tValueI.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/c_00468677_source.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/fn_00c7c120_Object.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tState_Tactical.h"
+#include "Tiger/tcrandsequence.h"
 
+void fn_0060d7c6();
+// Defined in fn_004D3143.cpp; its header does not declare it yet.
+bool fn_004d31b2( long arg1, long arg2 );
 void fn_004d3306( long arg1 );
 
 // HYPOTHESIS: a free function, as fn_0048575c of tState_SupplyDock.
@@ -16,6 +27,11 @@ void fn_0048843b();
 
 // HYPOTHESIS: eleven name/group pairs, with group pointers from 0x0084c1e4 at stride eight.
 extern const char *g_0084c1e0[11][2];
+
+// HYPOTHESIS: two globals whose addresses are passed to fn_004d31ed and fn_004d31b2; their types
+// are not known.
+extern char g_0084c1a8[];
+extern char g_0084c1c0[];
 
 // The state's name: a pointer to the string "TutorialSelector" (exe 0x0084c270).
 extern char *g_0084c270;
@@ -27,19 +43,48 @@ extern tString g_00915908[];
 namespace tState_Namespace_TutorialSelector
 {
 
-// HYPOTHESIS: derives from tGameState, as the other states do; only the slot recovered here is
-// declared.
+// HYPOTHESIS: derives from tGameState, as the other states do; only the slots recovered here are
+// declared. It declares no destructor: the original's (0x00488290) stores no vftable of its own.
 class tState_TutorialSelector : public tGameState
 {
 public:
+	tState_TutorialSelector();
+	virtual bool vfunction2();
 	virtual bool vfunction4();
 	virtual char *vfunction13();
 	void fn_00488323();
+	// HYPOTHESIS: a member; 0x004885eb calls it on the state.
+	void fn_0048870a();
 
-	char field_0c[0xb4 - 0x0c];
+	// HYPOTHESIS: the members' types are the ones their constructors and destructors show; the
+	// word at +0x60 is not touched by the functions recovered here.
+	fn_005717f7_vector field_0c;
+	tValueI<tString> field_1c;
+	long field_5c;
+	long field_60;
+	tString field_64;
+	bool field_8c;
+	void *field_90;
+	c_00468677_source *field_94;
+	c_00468677_source *field_98;
+	c_00468677_source *field_9c;
+	fn_005717f7_vector field_a0;
+	bool field_b0;
 	// The constructor stores the tValue<long> vtable (0x0079955c) at +0xb4.
 	tValue<long> field_b4;
 };
+
+// FUNCTION: STARFLEETOP 0x004881bd
+tState_TutorialSelector::tState_TutorialSelector()
+{
+	field_90 = 0;
+	field_94 = 0;
+	field_98 = 0;
+	field_9c = 0;
+}
+
+// The destructor is the compiler's own: the class declares none.
+// FUNCTION: STARFLEETOP 0x00488290 ??1tState_TutorialSelector@tState_Namespace_TutorialSelector@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0048831d
 char *tState_TutorialSelector::vfunction13()
@@ -73,6 +118,48 @@ void fn_0048843b()
 	delete fn_004d35bf( "TutorialDetailsTitle", false );
 	delete fn_004d35bf( "TutorialDetails", false );
 	fn_004d35bf( "RaceLogo", false );
+}
+
+namespace tState_Namespace_TutorialSelector
+{
+
+// FUNCTION: STARFLEETOP 0x004884b0
+bool tState_TutorialSelector::vfunction2()
+{
+	field_5c = 500000;
+	field_b0 = false;
+	fn_0060d7c6();
+	fn_00488323();
+	// HYPOTHESIS: the object at 0x0090be9c is a tCRandomSequence, as in 0x004da4b6.
+	((tCRandomSequence *)g_0090be9c)->mSetSeed( (int32u)g_00c7c120.mGetTick() );
+	g_00898c24->vfunction9( "arrow" );
+	fn_004d31ed( vfunction13(), 1, g_0084c1a8, 640, 480 );
+	fn_004d31b2( (long)"TutorialList", (long)g_0084c1c0 );
+
+	tString version( gObject_0090b730.fn_0060ca77() );
+	fn_004d3179( "VersionString", version );
+	field_8c = false;
+	field_64 = "";
+	field_94 = fn_004d3446( 0x10005 );
+	field_98 = fn_004d3446( 0x10006 );
+	field_9c = fn_004d3446( 0x10007 );
+	if ( field_94 )
+		field_94->vfunction67( 1, 0 );
+	if ( field_98 )
+		field_98->vfunction67( 1, 0 );
+	if ( field_9c )
+		field_9c->vfunction67( 1, 0 );
+	fn_0048870a();
+
+	gObject_0092deb4->vfunction86();
+	gObject_0092deb4->vfunction109();
+	int count = gObject_0092deb4->vfunction9();
+	while ( count > 0 )
+		gObject_0092deb4->vfunction15( --count );
+	gObject_0090b730.fn_0060cac6();
+	return true;
+}
+
 }
 
 // HYPOTHESIS: __stdcall free function. The original pops its one argument and never reads
