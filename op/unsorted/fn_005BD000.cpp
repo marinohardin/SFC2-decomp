@@ -31,6 +31,91 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+#include "unsorted/fn_005bc5a0_tree.h"
+#include "unsorted/fn_005f3dfb_tree.h"
+
+// The copy of a node's value; declared as the free function the symbol table names.
+void fn_005bd2bd(void *dest, const void *src);
+
+// HYPOTHESIS: the tree's _Insert. Its rotations are called on fn_005f3dfb_tree, which declares
+// them.
+// FUNCTION: STARFLEETOP 0x005bd0a6
+fn_005bc5a0_tree::iterator fn_005bc5a0_tree::FUN_005bd0a6(node *x, node *y, const nDatabase::tID &value)
+{
+	node *z = (node*)operator new(sizeof(node));
+	z->_Color = 0;
+	z->_Isnil = 0;
+	z->_Parent = y;
+	z->_Left = _Nil;
+	z->_Right = _Nil;
+	fn_005bd2bd(&z->_Value, &value);
+	++_Size;
+	if (y == _Head || x != _Nil || value < y->_Value)
+	{
+		y->_Left = z;
+		if (y == _Head)
+		{
+			_Head->_Parent = z;
+			_Head->_Right = z;
+		}
+		else if (y == _Head->_Left)
+			_Head->_Left = z;
+	}
+	else
+	{
+		y->_Right = z;
+		if (y == _Head->_Right)
+			_Head->_Right = z;
+	}
+	for (x = z; x != _Head->_Parent && x->_Parent->_Color == 0; )
+		if (x->_Parent == x->_Parent->_Parent->_Left)
+		{
+			y = x->_Parent->_Parent->_Right;
+			if (y->_Color == 0)
+			{
+				x->_Parent->_Color = 1;
+				y->_Color = 1;
+				x->_Parent->_Parent->_Color = 0;
+				x = x->_Parent->_Parent;
+			}
+			else
+			{
+				if (x == x->_Parent->_Right)
+				{
+					x = x->_Parent;
+					((fn_005f3dfb_tree*)this)->fn_00556fd0((fn_005f3dfb_node*)x);
+				}
+				x->_Parent->_Color = 1;
+				x->_Parent->_Parent->_Color = 0;
+				((fn_005f3dfb_tree*)this)->fn_00558526((fn_005f3dfb_node*)(x->_Parent->_Parent));
+			}
+		}
+		else
+		{
+			y = x->_Parent->_Parent->_Left;
+			if (y->_Color == 0)
+			{
+				x->_Parent->_Color = 1;
+				y->_Color = 1;
+				x->_Parent->_Parent->_Color = 0;
+				x = x->_Parent->_Parent;
+			}
+			else
+			{
+				if (x == x->_Parent->_Left)
+				{
+					x = x->_Parent;
+					((fn_005f3dfb_tree*)this)->fn_00558526((fn_005f3dfb_node*)x);
+				}
+				x->_Parent->_Color = 1;
+				x->_Parent->_Parent->_Color = 0;
+				((fn_005f3dfb_tree*)this)->fn_00556fd0((fn_005f3dfb_node*)(x->_Parent->_Parent));
+			}
+		}
+	_Head->_Parent->_Color = 1;
+	return iterator(z);
+}
+
 // HYPOTHESIS: the decrement (_Dec) of the same kind of tree iterator; the colour is at +0x48.
 struct fn_005bd1f0_node
 {

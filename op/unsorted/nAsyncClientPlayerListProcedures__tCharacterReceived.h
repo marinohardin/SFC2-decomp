@@ -13,6 +13,8 @@ namespace nAsyncClientPlayerListProcedures { class tCharacterReceived : public n
 		// HYPOTHESIS: the constructor takes the owner and keeps it at +0x44.
 		tCharacterReceived( void* panel );
 		virtual ~tCharacterReceived();
+		// HYPOTHESIS: the callback for the message the constructor registers, 4.
+		void fn_00601e24( const nDataStore::tBuffer* buffer );
 
 	protected:
 		void* field_44;
