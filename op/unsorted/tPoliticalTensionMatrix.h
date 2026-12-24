@@ -7,6 +7,7 @@
 #if !defined( tPoliticalTensionMatrix_h )
 #define tPoliticalTensionMatrix_h
 
+#include <string>
 #include <vector>
 
 #include "Common/BaseTypes.h"
@@ -24,6 +25,9 @@ public:
 		class tPoliticalTension : public nDataStore::tStreamable
 		{
 		public:
+			// 0x0053ada7
+			tPoliticalTension();
+
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;
 			virtual	void StreamIn( nDataStore::tInput& input );
 
@@ -52,6 +56,11 @@ public:
 	tPoliticalTensionMatrix();
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
+
+	// HYPOTHESIS: looks up the tension between two parties; false when there is none.
+	bool fn_0053b478( int32 param_1, int32 param_2, tPoliticalTensionVector::tPoliticalTension& tension );
+	// HYPOTHESIS: the text of a tension; the flag's meaning is not known.
+	std::string fn_0053ba92( const tPoliticalTensionVector::tPoliticalTension& tension, bool param_2 );
 
 	// HYPOTHESIS: 0x0056571c destroys a local matrix by destroying a 16-byte member at +0x48
 	// out of line (0x0045275f), then the base; the object is 0x60 bytes. Taken as the
