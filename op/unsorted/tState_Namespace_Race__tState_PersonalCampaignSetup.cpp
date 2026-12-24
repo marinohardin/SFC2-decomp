@@ -65,6 +65,7 @@ tState_PersonalCampaignSetup::tState_PersonalCampaignSetup()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00477b79
 // FUNCTION: STARFLEETOP 0x00477b95
 tState_PersonalCampaignSetup::~tState_PersonalCampaignSetup()
 {
