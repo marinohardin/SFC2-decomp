@@ -22,17 +22,30 @@ void *fn_0060df6e();
 C_0060e11e *fn_0060e11e();
 
 #include "unsorted/fn_004309ad_Object.h"
-// The struct is in unsorted/fn_004309ad_Object.h; empty lines keep the line numbers.
+// The struct is in unsorted/fn_004309ad_Object.h.
 
+#include "unsorted/C_004729a6.h"
+#include "unsorted/fn_004321ef_owner.h"
+#include "unsorted/fn_00534f60_owner.h"
+#include "unsorted/tObject_0090b730.h"
 
+class tObject;
 
-
-
-
-
-
-
-
+// HYPOTHESIS: deletes every team of the vector at 0x0090b738, from the last down.
+// FUNCTION: STARFLEETOP 0x00534f60
+void fn_00534f60_owner::fn_00534f60()
+{
+	( (fn_004321ef_owner *)&gNetControl )->fn_004321ef( 0 );
+	while( !fn_0060cac6_teams( gObject_0090b730.m_08 ).empty() )
+	{
+		delete fn_0060cac6_teams( gObject_0090b730.m_08 ).back();
+		// MATCH-ONLY: the folded copies of erase are claimed under these element types.
+		std::vector< void * > &teams = *(std::vector< void * > *)&gObject_0090b730.m_08;
+		teams.erase( teams.end() - 1 );
+	}
+	std::vector< tObject * > &all = *(std::vector< tObject * > *)&gObject_0090b730.m_08;
+	all.erase( all.begin(), all.end() );
+}
 
 // FUNCTION: STARFLEETOP 0x00534fc1
 int tSetupScript::fn_00534fc1( const char *aName, bool aRefresh, int aKind )

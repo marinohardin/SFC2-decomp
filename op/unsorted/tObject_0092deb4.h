@@ -19,7 +19,8 @@ public:
 	virtual void vfunction1();
 	// HYPOTHESIS: argument types unknown; tState_Campaign passes an entry of its list and -1.
 	virtual void vfunction2(void *entry, int n);
-	virtual void vfunction3();
+	// HYPOTHESIS: 0x0053533e passes a ship's name and four values on.
+	virtual void vfunction3(const char *aName, int a2, int aIndex, int a4, unsigned long aID);
 	// HYPOTHESIS: takes a string; tState_GameConnections passes a copy of a value it holds.
 	virtual void vfunction4(const tString &value);
 	// HYPOTHESIS: returns the player's name; tState_Campaign stores it as "PlayerName1".
@@ -66,7 +67,14 @@ public:
 	virtual void vfunction35();
 	virtual int vfunction36(char *className); // HYPOTHESIS: 0x00484e77 passes slot 19's result and adds the answer to a total cost.
 	virtual void vfunction37();
+	// HYPOTHESIS: takes an int: 0x005352d5 passes one, and 0x0047ff4e pushes a 0.
+	// MATCH-ONLY: tState_Skirmish's partial 0x0047ff4e is written without the argument and scores
+	// lower with a default one, so only the unit of 0x005352d5 sees it.
+#ifdef fn_00535000_cpp
+	virtual void vfunction38(int n);
+#else
 	virtual void vfunction38();
+#endif
 	// HYPOTHESIS: returns a kind from 0 to 15 (0x004b1ba9 switches on it).
 	virtual int vfunction39();
 	// HYPOTHESIS: 0x0060c1c7 passes slots 40, 42, 44 and 46 an int it reads from a record.

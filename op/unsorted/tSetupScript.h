@@ -40,10 +40,18 @@ public:
 	void fn_005352d5( tString aName, int aIndex, int a3 );
 	void fn_005353e7( int aIndex, int a2, int a3 );
 
+	// HYPOTHESIS: fills the first member, keeps the flag and hands the member to the object at
+	// 0x0096ed60.
+	void fn_005351c1( bool a1 );
+	void fn_005351f5( fn_0052b2d1_Member *aMember );
+
 	fn_0052b2d1_Member m_4;
 	fn_0052b2d1_Member m_152c;
 	// HYPOTHESIS: the size is the extent of the stores in fn_004309ad.
 	char m_2a54[0xa];
+	// HYPOTHESIS: the two values 0x005352d5 keeps.
+	int m_2a60;
+	int m_2a64;
 };
 
 #endif	// tSetupScript_h

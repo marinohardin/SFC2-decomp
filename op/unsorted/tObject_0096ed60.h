@@ -10,6 +10,7 @@
 #include "unsorted/fn_0052dbc7_owner.h"
 
 class tString;
+class fn_0052b2d1_Member;
 class fn_0052e3a5_owner;
 struct tShipSystemsInfo;
 
@@ -86,6 +87,8 @@ public:
 	int fn_0052c39f();	// HYPOTHESIS: 0x0046ed6a sends the value to the other players.
 	void fn_0052bf32();	// HYPOTHESIS: 0x0047b31b uses no result
 	C_0052ccf9 *fn_0052ccf9();
+	// HYPOTHESIS: takes the first member of the object at 0x00c2f468 (0x005351c1).
+	void fn_0052c03b(fn_0052b2d1_Member *aMember);
 	// HYPOTHESIS: 0x0052ea12 passes a ship of the mission and takes a type name from the string.
 	void fn_0052ca57(fn_0045c2be_arg *aShip, std::string *aName);
 	// HYPOTHESIS: the mission title; 0x0060c51d copies it into a tString.
