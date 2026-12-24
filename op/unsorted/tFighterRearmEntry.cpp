@@ -30,6 +30,8 @@ public:
 	tObjBase *field_f4;
 	tGauge *field_f8;
 	bool field_fc;
+	int field_100;	// the y of the last position
+	int field_104;	// the x of the last position
 };
 
 // HYPOTHESIS: the format of the control's name, and the name of its template.
@@ -66,6 +68,15 @@ tFighterRearmEntry::tFighterRearmEntry( const float *param_1, long param_2, shor
 		}
 	}
 	field_fc = false;
+}
+
+// FUNCTION: STARFLEETOP 0x0048ecde
+void tFighterRearmEntry::fn_0048ecde( int x, int y )
+{
+	field_100 = (short)y;
+	field_104 = (short)x;
+	if ( field_f4 )
+		field_f4->vfunction7( (short)x, (short)y );
 }
 
 // FUNCTION: STARFLEETOP 0x0048ed47

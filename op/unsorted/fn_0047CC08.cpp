@@ -37,6 +37,20 @@ void tState_SingleCampaignScreen::fn_0047cc08()
 
 }
 
+// HYPOTHESIS: the owner is unknown (ecx is not read); it unregisters what 0x0047cc08 registers.
+// FUNCTION: STARFLEETOP 0x0047cd54
+void fn_0047cd54()
+{
+	for (int i = 0; i < 12; i++)
+		fn_004d35fa( g_0084a010[i].group );
+
+	fn_004d35bf( "RaceLogo", false );
+	fn_004d35bf( g_0084a070, false );
+	fn_004d35bf( g_0084a074, true );
+	fn_004d35bf( g_0084a0bc, true );
+	fn_004d35bf( g_0084a0c0, true );
+}
+
 #include <windows.h>
 #include <fstream>
 #include <sstream>
