@@ -375,11 +375,20 @@ void fn_005315ce_use(const std::string& s)
 }
 #pragma inline_depth()
 
+#include <vector>
+#include "unsorted/fn_0052db22_owner.h"
+
 // HYPOTHESIS: the library's _Construct; the element's members are those of its copy
 // constructor (0x005318a8), their types guessed from the widths.
 struct fn_005318a8_elem
 {
 	fn_005318a8_elem(const fn_005318a8_elem&);
+	// MATCH-ONLY: the assignment is the out-of-line 0x0052e176, named as fn_0052D000.cpp names it.
+	fn_005318a8_elem& operator=(const fn_005318a8_elem& o)
+	{
+		((fn_0052db22_elem*)this)->fn_0052e176((const fn_0052db22_elem&)o);
+		return *this;
+	}
 
 	int		m_0;
 	int		m_4;
@@ -392,6 +401,65 @@ struct fn_005318a8_elem
 	bool		m_2c;
 	bool		m_2d;
 };
+
+void fn_0053187b(fn_005318a8_elem* _P, const fn_005318a8_elem& _V);
+
+// MATCH-ONLY: the library's _Construct and _Destroy for this element, sent to the names the tree
+// gives their out-of-line copies (0x0053187b and the destructor 0x0052e1cd).
+namespace std
+{
+template<> inline void _Construct( fn_005318a8_elem* _P, const fn_005318a8_elem& _V )
+{
+	fn_0053187b( _P, _V );
+}
+
+template<> inline void _Destroy( fn_005318a8_elem* _P )
+{
+	((fn_0052db22_elem*)_P)->fn_0052e1cd();
+}
+};
+
+// The library's vector::insert( iterator, size_type, const T& ) for the 0x30-byte element; the
+// push_back at 0x005315bd calls it.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00531622
+template<> void std::vector< fn_005318a8_elem >::insert( iterator _P, size_type _M, const fn_005318a8_elem& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_00531622_use( std::vector< fn_005318a8_elem >* v, const fn_005318a8_elem& value )
+{
+	void (std::vector< fn_005318a8_elem >::*insert)( fn_005318a8_elem*, unsigned int, const fn_005318a8_elem& ) = &std::vector< fn_005318a8_elem >::insert;
+	(v->*insert)( v->begin(), 1, value );
+}
 
 // FUNCTION: STARFLEETOP 0x0053187b
 void fn_0053187b(fn_005318a8_elem* _P, const fn_005318a8_elem& _V)

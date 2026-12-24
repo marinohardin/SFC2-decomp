@@ -40,7 +40,7 @@ void tTeamInfo::StreamOut( nDataStore::tOutput& output ) const
 }
 
 // MATCH-ONLY: the vector reader (0x00540df8) is declared here, not instantiated from
-// DataStoreInput.h's template: the shared tCharacterScore.h declares no default constructor yet.
+// DataStoreInput.h's template: its body is claimed in unsorted/fn_00540000.cpp.
 namespace nDataStore
 {
 tInput& operator>>( tInput& input, std::vector< tCharacterScore >& value );

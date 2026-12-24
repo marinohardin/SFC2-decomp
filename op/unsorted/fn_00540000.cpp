@@ -293,6 +293,40 @@ tOutput& (*g_fn_00540da2)( tOutput&, const std::vector< tCharacterScore >& ) = &
 
 };
 
+#include "Common/DataStore/DataStoreInput.h"
+
+// Defined at their addresses below; the reader that follows calls them.
+template<> void std::vector< tCharacterScore >::reserve( size_type _N );
+template<> void std::vector< tCharacterScore >::push_back( const tCharacterScore& _X );
+template<> std::vector< tCharacterScore >::iterator std::vector< tCharacterScore >::erase( iterator first, iterator last );
+
+// The SDK's template stream operator for a vector (DataStoreInput.h), for character scores
+// (tTeamInfo::StreamIn, 0x00540d38).
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x00540df8
+tInput& operator>>( tInput& input, std::vector< tCharacterScore >& value )
+{
+	value.clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	value.reserve( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		tCharacterScore type;
+		input >> type;
+		value.push_back( type );
+	}
+
+	return input;
+}
+
+};
+
 // Defined at its address below; the push_back calls it.
 template<> void std::vector< tCharacterScore >::insert( iterator _P, size_type _M, const tCharacterScore& _X );
 
