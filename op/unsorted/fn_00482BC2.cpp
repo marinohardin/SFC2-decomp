@@ -9,6 +9,7 @@
 #include "unsorted/tValueI.h"
 #include "unsorted/tSkirmConnector.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tState_Skirmish.h"
 
 class tEventAction;
 
@@ -84,6 +85,21 @@ void tSkirmConnector::fn_00482c4b()
 	fn_00482d36();
 }
 
+// HYPOTHESIS: saves the names, numbers and flags that 0x00482d9a restores.
+// FUNCTION: STARFLEETOP 0x00482d36
+void tSkirmConnector::fn_00482d36()
+{
+	for (int team = 0; team < 6; team++)
+	{
+		for (int slot = 0; slot < 3; slot++)
+		{
+			field_1614[team * 3 + slot] = field_1c0[team * 3 + slot];
+			field_18e4[team * 3 + slot] = field_490[team * 3 + slot];
+			field_192c[team * 3 + slot] = field_520[team * 3 + slot];
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x00482d9a
 void tSkirmConnector::fn_00482d9a()
 {
@@ -100,4 +116,43 @@ void tSkirmConnector::fn_00482d9a()
 		else
 			fn_004831f7();
 	}
+}
+
+// HYPOTHESIS: sets a team's ship name.
+// FUNCTION: STARFLEETOP 0x00482e2a
+void tSkirmConnector::fn_00482e2a( int team, char slot, tString name )
+{
+	field_1c0[team * 3 + slot] = name;
+}
+
+// HYPOTHESIS: the object callers know as fn_00482eef_Object, and the one the setter at 0x00482ed3
+// is declared on as tState_Skirmish, has this connector's layout.
+// FUNCTION: STARFLEETOP 0x00482e71
+tString fn_00482eef_Object::fn_00482e71( int a, int b )
+{
+	return ((tSkirmConnector *)this)->field_1c0[a * 3 + (char)b];
+}
+
+// FUNCTION: STARFLEETOP 0x00482e9f
+void tSkirmConnector::fn_00482e9f( int team, char slot, int value )
+{
+	field_490[team * 3 + slot] = value;
+}
+
+// FUNCTION: STARFLEETOP 0x00482ebb
+long fn_00482eef_Object::fn_00482ebb( int a, char b )
+{
+	return ((tSkirmConnector *)this)->field_490[a * 3 + b];
+}
+
+// FUNCTION: STARFLEETOP 0x00482ed3
+void tState_Skirmish::fn_00482ed3( int a, int b, int c )
+{
+	((tSkirmConnector *)this)->field_4d8[a * 3 + (char)b] = c;
+}
+
+// FUNCTION: STARFLEETOP 0x00482eef
+long fn_00482eef_Object::fn_00482eef( int a, int b )
+{
+	return ((tSkirmConnector *)this)->field_4d8[a * 3 + (char)b];
 }

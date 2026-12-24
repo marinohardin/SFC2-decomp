@@ -19,6 +19,9 @@ public:
 	void fn_00482c4b();
 	void fn_00482d36();
 	void fn_00482d9a();
+	// HYPOTHESIS: set a team's ship name and number; no caller is recovered.
+	void fn_00482e2a( int team, char slot, tString name );
+	void fn_00482e9f( int team, char slot, int value );
 	// HYPOTHESIS: takes a team's index, 1 to 5; 0x00482d9a calls 0x004831f7 for team 0.
 	void fn_00483190( int team );
 	void fn_004831f7();
