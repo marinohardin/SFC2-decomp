@@ -14,7 +14,7 @@
 class tMetaMapDesc : public nDatabase::tDatabaseObject
 {
 public:
-	tMetaMapDesc();	// HYPOTHESIS: defined at 0x00538c9b, called by the allocator's mAllocate.
+	tMetaMapDesc();	// HYPOTHESIS: defined at 0x00538c7e, called by the allocator's mAllocate.
 	// HYPOTHESIS: the three arguments are stored as they come; their meaning is not known.
 	tMetaMapDesc( void** param_1, int32u param_2, bool param_3 );
 	// HYPOTHESIS: the member-wise copy at 0x0054cdba; written out so a unit can claim it.

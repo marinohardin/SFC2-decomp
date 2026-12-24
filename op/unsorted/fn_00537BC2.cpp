@@ -81,6 +81,8 @@ void* __fastcall fn_00537c73(void* self, int, unsigned char flags)
     return self;
 }
 
+// HYPOTHESIS: the original calls 0x00537c73 as a member (no second argument); the fastcall form it
+// is claimed under here loads edx too, two bytes more.
 // FUNCTION: STARFLEETOP 0x00537cbe
 tBitmapFontEx::~tBitmapFontEx()
 {
@@ -105,12 +107,12 @@ void *tBitmapFontEx::vfunction1(unsigned short index)
     return 0;
 }
 
-#include "unsorted/tMetaClientMapPanel.h"
+long __fastcall fn_005e8efa( void* self );
 
+// HYPOTHESIS: the original keeps the width in ebx and `this` on the stack; this build does the reverse.
 // FUNCTION: STARFLEETOP 0x00537d0f
 int tBitmapFontEx::vfunction3( unsigned short *text, int length )
 {
-    int i;
     int width = 0;
     if (text == 0) {
         return 0;
@@ -121,11 +123,11 @@ int tBitmapFontEx::vfunction3( unsigned short *text, int length )
         }
     }
 
-    for (i = 0; i < length; i++) {
+    for (int i = 0; i < length; i++) {
         // HYPOTHESIS: the glyph record shares the width getter 0x005e8efa with other classes
-        tMetaClientMapQueue *glyph = (tMetaClientMapQueue *)vfunction1(text[i]);
+        void *glyph = vfunction1(text[i]);
         if (glyph != 0) {
-            width += glyph->fn_005e8efa();
+            width += fn_005e8efa(glyph);
         }
     }
     return width;

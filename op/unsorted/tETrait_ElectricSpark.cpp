@@ -13,6 +13,19 @@ void fn_005090c7(fn_0040ca18_viewer *param_1, tMatrix *param_2, tPoint3 *param_3
 
 extern double g_00c7c150;	// HYPOTHESIS: the game clock
 
+// FUNCTION: STARFLEETOP 0x005369be
+tETrait_ElectricSpark::tETrait_ElectricSpark()
+{
+	field_10 = 1.0f;
+	field_14 = 0;
+	field_18 = 0;
+	field_1c = 0;
+	field_20 = 0.0;
+	field_4c = 1.0f;
+	field_50 = 0;
+	field_54 = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x005369f6
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
 // it is written out as a member.
@@ -22,6 +35,15 @@ tETrait_ElectricSpark* tETrait_ElectricSpark::scalar_deleting_destructor( unsign
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x00536a12
+tETrait_ElectricSpark::~tETrait_ElectricSpark()
+{
+	if (field_14)
+		delete field_14;
+	if (field_18)
+		delete field_18;
 }
 
 // FUNCTION: STARFLEETOP 0x00536a3f
