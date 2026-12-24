@@ -19,6 +19,8 @@
 // The destructor is specialized in unsorted/fn_00583000.cpp.
 template<> std::vector<fn_0053d60f_arg>::~vector();
 
+class tMissionMatcherRelayS;
+
 // The members are placed by the constructor (0x00582a19) and the destructor (0x00582b09).
 class tMissionMatcherCtlrS : public tObject
 {
@@ -31,6 +33,9 @@ public:
     // HYPOTHESIS: a member function, as the destructor calls it with this in ecx; it only takes
     // and leaves the lock at +0x08.
     void fn_00582bcf();
+    // HYPOTHESIS: the parameters' types; the initialize procedure (0x0057be8d) passes a number and
+    // its relay.
+    void fn_00582be3(int param_1, tMissionMatcherRelayS* relay);
     // Fills missions with one entry for each element of field_1e4.
     void fn_00583110(std::vector<tMissionProfile::tMissionInfo>& missions);
 
