@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tSndMgr_Miles.h"
+#include "unsorted/tBasicFileCache.h"
 
 void fn_0050baa5( void* entry );
 
@@ -69,4 +70,39 @@ long fn_0050bcd4_object::fn_0050bd4a( long param_1 )
 	for ( fn_0050bcd4_block* block = entry->field_0; block; block = block->field_10 )
 		size += block->field_4;
 	return size;
+}
+
+// FUNCTION: STARFLEETOP 0x0050bd71
+tBasicFileCache* fn_0050bcd4_object::fn_0050bd71( long param_1 )
+{
+	if ( (unsigned long)param_1 < field_4 )
+	{
+		fn_0050bcd4_entry* entry = field_0[ param_1 ];
+		if ( entry )
+		{
+			fn_0050bcd4_block* block = entry->field_0;
+			if ( !block->field_18 )
+			{
+				tBasicFileCache* file = new tBasicFileCache;
+				if ( file )
+				{
+					block->field_1c++;
+					file->field_0016 = 0;
+					file->field_0015 = 1;
+					file->field_0004 = block;
+					file->field_0008 = block;
+					file->field_0014 = 1;
+					return file;
+				}
+			}
+		}
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0050bed3
+void fn_0050bcd4_object::fn_0050bed3()
+{
+	for ( unsigned long i = 0; i < field_4; i++ )
+		fn_0050bcf6( i );
 }

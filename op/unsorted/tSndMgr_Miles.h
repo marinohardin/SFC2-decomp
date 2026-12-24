@@ -22,6 +22,7 @@ class tSndMgr_Miles;
 // HYPOTHESIS: the member classes below are named after their destructors until evidence names
 // them; sizes come from the member offsets in tSndMgr_Miles.
 struct fn_0050bcd4_entry;
+class tBasicFileCache;
 
 class fn_0050bcd4_object
 {
@@ -30,6 +31,9 @@ public:
 	fn_0050bcd4_object();
 	~fn_0050bcd4_object();
 
+	// HYPOTHESIS: a new cache file on an entry's blocks, or 0 when the id has no entry or its
+	// first block is flagged.
+	tBasicFileCache* fn_0050bd71( long param_1 );
 	// HYPOTHESIS: removes an id from the set; returns whether it was held (vfunction37).
 	char fn_0050bcf6( long param_1 );
 	// HYPOTHESIS: the stored size of an id (vfunction36 subtracts it from field_c after a removal).
