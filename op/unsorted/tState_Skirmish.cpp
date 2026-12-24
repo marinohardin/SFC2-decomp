@@ -132,6 +132,51 @@ void tState_Skirmish::vfunction20()
 	gNetControl.mQueueMsg(&msg, 0x29, -1, -1.0);
 }
 
+#include "unsorted/fn_00483387_owner.h"
+#include "unsorted/fn_0048350d_Elem.h"
+
+// Defined in unsorted/fn_00483000.cpp (0x0048340c, 0x004833a9).
+template<> std::vector< tPlayingTeamInfo >::iterator std::vector< tPlayingTeamInfo >::erase( iterator first, iterator last );
+template<> std::vector< fn_0048350d_Elem >::iterator std::vector< fn_0048350d_Elem >::erase( iterator first, iterator last );
+
+// HYPOTHESIS: the ship vector's range erase (0x004833a9) and the team vector's push_back (0x00483387)
+// are claimed on placeholder classes, which the casts name.
+// FUNCTION: STARFLEETOP 0x004801a5
+void tState_Skirmish::vfunction21()
+{
+	tPlayingTeamInfo team;
+	tShip ship;
+	std::vector< tPlayingTeamInfo > &teams = field_0x119c;
+	teams.erase( teams.begin(), teams.end() );
+	int n = 1;
+	for (int i = 0; i < 6; i++)
+	{
+		team.field_0xc = "";
+		team.fObjectID = 0;
+		team.field_0x1c = ((fn_00482eef_Object *)field_0x1154)->fn_00482eef( i, 0 );
+		std::vector< fn_0048350d_Elem > *ships = (std::vector< fn_0048350d_Elem > *)&team.field_0x3c;
+		ships->erase( ships->begin(), ships->end() );
+		if (team.field_0x1c != -1)
+		{
+			team.field_0x20 = 0;
+			team.field_0x24 = 0;
+			{
+				nDatabase::tID id( 0 );
+				team.field_0x2c = id;
+			}
+			team.field_0x28 = i;
+			team.field_0x4c = 1;
+			team.field_0x54 = i != 0;
+			team.field_0x20 = ((fn_00482eef_Object *)field_0x1154)->fn_00482fc8( i );
+			if (!field_0x1120 && i != 0)
+				fn_004804c5( &team, i );
+			else
+				fn_004802f4( &team, i, &n );
+			((fn_00483387_owner *)&teams)->fn_00483387( (int)&team );
+		}
+	}
+}
+
 // HYPOTHESIS: the data at 0x0084a8a0 is a table the helper takes by address.
 extern char g_0084a8a0[];
 int __stdcall fn_00481bf2( int id );
