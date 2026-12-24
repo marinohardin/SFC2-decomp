@@ -224,7 +224,11 @@ fn_006d3b10_tree::_Pairib fn_006d3b10_tree::fn_006d2bf0(const value_type& _V)
 
 // HYPOTHESIS: not exact in the rebalancing loop only: after the test of the right sibling's two
 // children the original falls into the rotation (0x006d2fd1) and jumps to the recolouring it shares
-// with the other side (0x006d307c); VC6 places the rotation after the loop here.
+// with the other side (0x006d307c); VC6 places the rotation after the loop here. The same source is
+// exact at 0x007064b0, 0x00712f90 and 0x0072b7c0; 0x006e96a0 differs as this one does. Tried, none
+// gives the original's order: for and while loops with each half's test plain, negated, with continue
+// or nested; one recolouring after both halves; a do loop, an endless loop, a goto loop and a flag
+// for the loop's end; the sides tested in the other order; the breaks as a goto.
 // FUNCTION: STARFLEETOP 0x006d2e00
 fn_006d2e00_Tree::iterator fn_006d2e00_Tree::fn_006d2e00( iterator _P )
 {
