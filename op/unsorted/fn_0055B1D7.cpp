@@ -333,6 +333,14 @@ void fn_0055b247_tree::fn_0055b7d8( node* root )
 struct fn_0055bf23_elem;
 void fn_0055be88(fn_0055bf23_elem* _P, const fn_0055bf23_elem& _V);
 
+// HYPOTHESIS: the single-element erase of the tree of 0x0055b36d, as 0x0055b4ec.
+// FUNCTION: STARFLEETOP 0x0055b810
+fn_0055b36d_tree::iterator fn_0055b36d_tree::fn_0055b810( iterator where )
+{
+	FN_0055DD78_ERASE_BODY( node, where, m_node, m_head, m_nil, m_size, 0x228,
+		( (fn_0055bf8c_Pair*)( (char*)y + 0xc ) )->~fn_0055bf8c_Pair() )
+}
+
 // FUNCTION: STARFLEETOP 0x0055baf2
 fn_0055baf2_Node* fn_0055baf2_Tree::fn_0055baf2(fn_0055baf2_Node* x, fn_0055baf2_Node* parent)
 {
