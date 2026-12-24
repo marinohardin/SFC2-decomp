@@ -13,6 +13,12 @@ typedef tGetFleetDataRequest::tGetFleetDataResponse fn_00554684_Response;
 // MATCH-ONLY: declared only, so that the destructor is called out of line (0x005547f6).
 template<> std::vector< fn_00554684_Response::tFleetIconInfo >::~vector();
 
+// MATCH-ONLY: declared only; the operator is a specialization in unsorted/fn_005547F6.cpp (0x00554884).
+namespace nDataStore
+{
+template<> tInput& operator>>( tInput& input, std::vector< fn_00554684_Response::tFleetIconInfo >& value );
+};
+
 // FUNCTION: STARFLEETOP 0x0055463f
 tGetFleetDataRequest::tGetFleetDataResponse::tGetFleetDataResponse()
 	: tResponse( 0 )
