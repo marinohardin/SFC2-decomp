@@ -4,12 +4,87 @@
 // Profile:   game-release (harness/units.json)
 
 #include <string.h>
+#include "Common/Thread/Optex.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/c_0043127f_node.h"
 #include "unsorted/tNetMsg_kPlayerInfo.h"
 #include "unsorted/tNetMsg_kRejectPlayer.h"
 
 extern int g_008f5b84;	// HYPOTHESIS: the local player's id
+extern tOptex g_008fe8d8;
+extern bool g_008f5b89;	// HYPOTHESIS: set when a player's node changes; fn_00432470 clears it
+
+// FUNCTION: STARFLEETOP 0x00433033
+void tNetControl::fn_00433033( int aPlayer, int aValue )
+{
+	c_0043127f_node *player = fn_004314f5( aPlayer );
+	if( !player )
+	{
+		fn_0043127f();
+		player = fn_004314f5( aPlayer );
+		if( !player )
+			return;
+	}
+
+	player->field_70 = aValue;
+	g_008fe8d8.Enter();
+	g_008f5b89 = true;
+	g_008fe8d8.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x0043307e
+void tNetControl::fn_0043307e( int aPlayer, int aValue )
+{
+	c_0043127f_node *player = fn_004314f5( aPlayer );
+	if( !player )
+	{
+		fn_0043127f();
+		player = fn_004314f5( aPlayer );
+		if( !player )
+			return;
+	}
+
+	player->field_74 = aValue;
+	g_008fe8d8.Enter();
+	g_008f5b89 = true;
+	g_008fe8d8.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x004330c9
+void tNetControl::fn_004330c9( int aPlayer, int aValue )
+{
+	c_0043127f_node *player = fn_004314f5( aPlayer );
+	if( !player )
+	{
+		fn_0043127f();
+		player = fn_004314f5( aPlayer );
+		if( !player )
+			return;
+	}
+
+	player->field_7C = aValue;
+	g_008fe8d8.Enter();
+	g_008f5b89 = true;
+	g_008fe8d8.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x0043316c
+void tNetControl::fn_0043316c( int aPlayer, int aValue )
+{
+	c_0043127f_node *player = fn_004314f5( aPlayer );
+	if( !player )
+	{
+		fn_0043127f();
+		player = fn_004314f5( aPlayer );
+		if( !player )
+			return;
+	}
+
+	player->field_90 = aValue;
+	g_008fe8d8.Enter();
+	g_008f5b89 = true;
+	g_008fe8d8.Leave();
+}
 
 // MATCH-ONLY: the library vector of pointers that field_8CF0 stands for (its destructor is the
 // folded 0x00571a7a); its size, begin and end are used.

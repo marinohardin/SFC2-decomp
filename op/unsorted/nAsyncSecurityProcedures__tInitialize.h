@@ -32,8 +32,14 @@ namespace nAsyncSecurityProcedures { class tInitialize : public nSwitch::tAsyncP
 		// The linker folded this with the identical slot 4 overrides of other initialize
 		// procedures (their vtables point here); this is the copy the security one's unit holds.
 		virtual void vfunction5();
+
+		// HYPOTHESIS: the second parameter's type; the constructor only stores it.
+		tInitialize( fn_005cf925_class* pMyRelay, void* param_2 );
+		// The callback the constructor registers.
+		void fn_005cf909( const nDataStore::tBuffer* pBuffer );
 	protected:
 		fn_005cf925_class* fpMyRelay;
+		void* field_48;
 	};
 }
 

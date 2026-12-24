@@ -103,19 +103,19 @@ void fn_0046daf2()
 	fn_0046db16( name );
 }
 
-#include <windows.h>
+#include "unsorted/fn_0046de63_Object.h"
+// The class is in unsorted/fn_0046de63_Object.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: the owner of 0x0046de63 is a reference-counted object with a virtual
-// destructor at slot 0 and its count at +4; its real class is not known yet.
-class fn_0046de63_Object
-{
-public:
-	virtual ~fn_0046de63_Object();
-	void fn_0046de63();
 
-private:
-	LONG fRefCount;
-};
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an object holding a std::string at +0x00 and a counted pointer at +0x10, the
 // shape of 0x005d913f's object; its name is not known.

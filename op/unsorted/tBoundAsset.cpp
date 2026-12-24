@@ -7,14 +7,6 @@ tBoundAsset::tBoundAsset()
 	field_5C = 0;
 }
 
-// MATCH-ONLY: the destructor is implicit: its body is the base class's. Only its scalar deleting
-// destructor is claimed.
-// It is inline, as in the units that expand it.
-// FUNCTION: STARFLEETOP 0x00678250
-inline tBoundAsset::~tBoundAsset()
-{
-}
-
 // FUNCTION: STARFLEETOP 0x00678180
 tStream& tBoundAsset::vfunction5( tStream& s )
 {
@@ -36,4 +28,13 @@ tStream& tBoundAsset::vfunction6( tStream& s )
 	if ( s.fSwap )
 		*q = (unsigned short)( ( *q >> 8 ) | ( *q << 8 ) );
 	return s;
+}
+
+// MATCH-ONLY: the destructor is implicit in the original; it is written out here to claim it and
+// its deleting destructor. Its code is the base class's destructor, expanded.
+// It is inline, as in the units that expand it.
+// FUNCTION: STARFLEETOP 0x00678250
+// FUNCTION: STARFLEETOP 0x00678270
+inline tBoundAsset::~tBoundAsset()
+{
 }

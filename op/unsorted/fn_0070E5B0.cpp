@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "Common/Exceptions/InvalidAccess.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 
 extern "C" int atexit(void (*func)(void));
@@ -20,3 +21,15 @@ void fn_0070e5c0()
 // FUNCTION: STARFLEETOP 0x0070e600
 // FUNCTION: STARFLEETOP 0x0070e5f0
 fn_0074d8ad_Object g_00c7fca0;
+
+namespace nException
+{
+
+// FUNCTION: STARFLEETOP 0x0070e650
+tInvalidAccess::tInvalidAccess( const char* pDescription, const char* pFile, int32 lineNumber )
+	: tBaseException( "Invalid access of a function ", pFile, lineNumber ),
+	  fObject( pDescription )
+{
+}
+
+};

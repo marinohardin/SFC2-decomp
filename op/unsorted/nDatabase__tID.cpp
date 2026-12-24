@@ -17,3 +17,37 @@
 fn_0055bf8c_Pair::~fn_0055bf8c_Pair()
 {
 }
+
+#include "unsorted/fn_0055c249_tree.h"
+
+// HYPOTHESIS: the map's value type, a (tID, tStoresState) pair as fn_0055bf8c_Pair, whose
+// destructor is inlined here; the symbol table names its constructor nDatabase::tID::tID.
+struct fn_0055c152_Pair
+{
+	fn_0055c152_Pair( const nDatabase::tID& a, const tStoresState& b );
+	nDatabase::tID first;
+	tStoresState second;
+};
+
+// HYPOTHESIS: the operator[] of the map from tID to tStoresState whose tree insert is 0x0055c249;
+// the insert is declared on the pair's first member, and the node's value is the whole pair.
+class fn_0055c039_map
+{
+public:
+	tStoresState& fn_0055c039( const nDatabase::tID& key );
+
+	fn_0055c249_tree m_0x00;
+};
+
+// FUNCTION: STARFLEETOP 0x0055c039
+tStoresState& fn_0055c039_map::fn_0055c039( const nDatabase::tID& key )
+{
+	fn_0055c249_tree::_Pairib r = m_0x00.fn_0055c249( fn_0055c152_Pair( key, tStoresState() ).first );
+	return ((fn_0055c152_Pair*)&r.first._Ptr->_Value)->second;
+}
+
+// FUNCTION: STARFLEETOP 0x0055c152
+fn_0055c152_Pair::fn_0055c152_Pair( const nDatabase::tID& a, const tStoresState& b )
+	: first( a ), second( b )
+{
+}

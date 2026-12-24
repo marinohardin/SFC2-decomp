@@ -146,6 +146,12 @@ public:
 	int fn_00431e04( long *aPlayer );
 	int fn_00431e3c();	// HYPOTHESIS: like fn_00431e6e, for another kind of event (0x004ada57 acts on 3)
 	int fn_00431e6e();	// HYPOTHESIS: returns the next connection event, 0 when none
+	// HYPOTHESIS: each sets one field of the player's node (field_70, field_74, field_7C, field_90),
+	// then the byte at 0x008f5b89 under the lock at 0x008fe8d8.
+	void fn_00433033( int aPlayer, int aValue );
+	void fn_0043307e( int aPlayer, int aValue );
+	void fn_004330c9( int aPlayer, int aValue );
+	void fn_0043316c( int aPlayer, int aValue );
 	// HYPOTHESIS: for a player who joined: rejects one whose address is in the list at field_8CF0,
 	// then sends it every other player's information. The symbol table calls this
 	// tNetMsg::~tNetMsg, from the message's vtable.

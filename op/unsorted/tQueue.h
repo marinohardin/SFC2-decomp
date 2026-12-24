@@ -37,6 +37,20 @@ public:
 
 	fn_QueueNode	*f_04;	// head
 	fn_QueueNode	*f_08;	// tail
+
+	// The node under the name the exe's vtables give it (tQueue<tVolume>::tQueueObj and others).
+	// HYPOTHESIS: the same class as fn_QueueNode above, which the matched code still uses; the
+	// original has one class, so the two are to be merged under this name.
+	class tQueueObj
+	{
+	public:
+		tQueueObj( tType &item ) { fItem = new tType( item ); fNext = 0; }
+		// Inline, as the deleting destructors (STARFLEETOP 0x00620410 and others) have it expanded.
+		virtual ~tQueueObj() { delete fItem; }
+
+		tType		*fItem;		// +0x04
+		tQueueObj	*fNext;		// +0x08
+	};
 };
 
 // The original's out-of-line copy is tQueue<tDirIterator>'s; unsorted/fn_00620000.cpp emits it.

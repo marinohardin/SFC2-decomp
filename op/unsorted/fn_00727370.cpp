@@ -51,3 +51,30 @@ fn_00727a30_owner * fn_00727a30_owner::fn_00727a30()
 {
 	return this;
 }
+
+#include "unsorted/nSwitch__tAddress.h"
+
+// MATCH-ONLY: the SDK's smart pointer copy constructor, defined here because SmartPtr.h only
+// declares it; the original inlines it.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
+	tConstSmartPtr<tnPtr>( copy )
+{
+}
+
+// HYPOTHESIS: the owner is unknown. The member at +0x30 is a smart pointer to an object whose
+// tRefCount sits at +0xc; that the object is an nSwitch::tAddress is a guess from that offset.
+class fn_00727a40_owner
+{
+public:
+	tSmartPtr<nSwitch::tAddress> fn_00727a40();
+
+	char	pad00[0x30];
+	tSmartPtr<nSwitch::tAddress>	m_30;
+};
+
+// FUNCTION: STARFLEETOP 0x00727a40
+tSmartPtr<nSwitch::tAddress> fn_00727a40_owner::fn_00727a40()
+{
+	return m_30;
+}

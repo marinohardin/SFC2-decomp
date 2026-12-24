@@ -231,6 +231,18 @@ public:
     // Slot 14 (offset 0x38); 0x0041ddbd calls it with 3 and an ID and keeps the result at +0x254.
     // HYPOTHESIS: the argument names.
     virtual int vfunction15(int kind, int handle);
+    virtual void vfunction16();
+    virtual void vfunction17();
+    // Slot 17 (offset 0x44) returns an int; tSoundVolBar's constructor (0x004c1155) starts from it.
+    virtual int vfunction18();
+    virtual void vfunction19();
+    virtual void vfunction20();
+    virtual void vfunction21();
+    virtual void vfunction22();
+    virtual void vfunction23();
+    virtual void vfunction24();
+    // Slot 24 (offset 0x60) returns an int; tMusicVolBar's constructor (0x004c1261) starts from it.
+    virtual int vfunction25();
 };
 extern fn_0084b47c_type* g_0084b47c;
 

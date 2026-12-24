@@ -1,14 +1,14 @@
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncChatProcedures__tRequestChatChannels.h"
+// The class is in nAsyncChatProcedures__tRequestChatChannels.h; empty lines keep the line numbers.
 
-// Name from the exe's RTTI (.?AVtRequestChatChannels@nAsyncChatProcedures@@).
-namespace nAsyncChatProcedures
-{
-	class tRequestChatChannels : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tRequestChatChannels();
-	};
-}
+
+
+
+
+
+
+
+
 
 using namespace nAsyncChatProcedures;
 
