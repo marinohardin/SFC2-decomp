@@ -76,6 +76,7 @@ class fn_005b74b8_owner
 {
 public:
 	void fn_005b74b8(const tCampaignInfo & a1);
+	tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b752d();
 
 	char	pad00[0x18];
 	tOptex	m_18;
@@ -90,6 +91,12 @@ void fn_005b74b8_owner::fn_005b74b8(const tCampaignInfo & a1)
 {
 	tOptex::tGuard guard( &m_18 );
 	(tCampaignInfo &)*(tAccessPointer< int, int > &)m_5f4.Lock() = a1;
+}
+
+// FUNCTION: STARFLEETOP 0x005b752d
+tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b74b8_owner::fn_005b752d()
+{
+	return m_5f4.Lock();
 }
 
 // HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the access below.

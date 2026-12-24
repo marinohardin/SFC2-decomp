@@ -24,6 +24,18 @@ public:
 	char pad0c[0x30 - 0x0c];
 };
 
+#include "unsorted/tCurrentTime.h"
+
+// HYPOTHESIS: the owner is unknown; it returns a copy of the clock position at +0x20.
+class fn_0058b4b8_owner
+{
+public:
+	tCurrentTime fn_0058b4b8();
+
+	char			pad00[0x20];
+	tCurrentTime	m_20;
+};
+
 // HYPOTHESIS: the class is not known; only what its destructor destroys is declared.
 class fn_0058b434_owner
 {
@@ -39,4 +51,10 @@ public:
 // FUNCTION: STARFLEETOP 0x0058b434
 fn_0058b434_owner::~fn_0058b434_owner()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x0058b4b8
+tCurrentTime fn_0058b4b8_owner::fn_0058b4b8()
+{
+	return m_20;
 }

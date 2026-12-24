@@ -164,3 +164,21 @@ struct fn_005c6e0f_entry
 fn_005c6e0f_entry::~fn_005c6e0f_entry()
 {
 }
+
+#include "unsorted/tCurrentTime.h"
+
+// HYPOTHESIS: the owner is unknown; it returns a copy of the clock position at +0x100.
+class fn_005c6e83_owner
+{
+public:
+	tCurrentTime fn_005c6e83();
+
+	char			pad00[0x100];
+	tCurrentTime	m_100;
+};
+
+// FUNCTION: STARFLEETOP 0x005c6e83
+tCurrentTime fn_005c6e83_owner::fn_005c6e83()
+{
+	return m_100;
+}

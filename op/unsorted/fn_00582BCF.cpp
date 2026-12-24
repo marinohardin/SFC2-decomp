@@ -91,6 +91,7 @@ class fn_00582ccb_owner
 {
 public:
 	void fn_00582ccb(const tCampaignInfo & a1);
+	tSingleAccessWrapper< std::vector< int > >::iPtr fn_00582d40();
 
 	char	pad00[0x08];
 	tOptex	m_08;
@@ -105,6 +106,12 @@ void fn_00582ccb_owner::fn_00582ccb(const tCampaignInfo & a1)
 {
 	tOptex::tGuard guard( &m_08 );
 	(tCampaignInfo &)*(tAccessPointer< int, int > &)m_224.Lock() = a1;
+}
+
+// FUNCTION: STARFLEETOP 0x00582d40
+tSingleAccessWrapper< std::vector< int > >::iPtr fn_00582ccb_owner::fn_00582d40()
+{
+	return m_224.Lock();
 }
 
 #include "unsorted/tCurrentTime.h"

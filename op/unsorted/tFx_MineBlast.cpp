@@ -18,6 +18,15 @@ tFx_MineBlast::tFx_MineBlast(float aScale)
 	field_74 = 0.0f;
 }
 
+// FUNCTION: STARFLEETOP 0x004fe2f1
+void tFx_MineBlast::vfunction12(const tPoint3 &aFrom, const tPoint3 &aTo, float aScale)
+{
+	vfunction5();
+	field_68 = aFrom;
+	field_74 = aScale;
+	field_14 = field_68;
+}
+
 // FUNCTION: STARFLEETOP 0x004fe33e
 void tFx_MineBlast::vfunction16(tView3D *view)
 {
