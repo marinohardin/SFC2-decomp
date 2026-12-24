@@ -20,6 +20,8 @@ public:
     // HYPOTHESIS: the library's inline compare(const char*), used by 0x0040503b.
     int compare(const char* _S) const
         {return fn_004067db(0, _Len, _S, strlen(_S)); }
+    // HYPOTHESIS: the out-of-line copy of compare(const char*), called by 0x005b7c89.
+    int fn_005bd3b9(const char* _S) const;
 };
 
 #endif // fn_004067db_String_h

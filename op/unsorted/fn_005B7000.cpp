@@ -384,3 +384,120 @@ bool fn_005b76c9_class::fn_005b7ada( tDataFactory* data )
 
 	return true;
 }
+
+#include "unsorted/fn_004067db_String.h"
+
+char fn_0040503b( const std::string& param_1, char* param_2 );
+
+// MATCH-ONLY: the first test calls the out-of-line copy of the string's compare (0x005bd3b9) through
+// the stand-in class; the compiler expands the library's own here.
+// FUNCTION: STARFLEETOP 0x005b7c89
+bool fn_005b76c9_class::fn_005b7c89( tDataFactory* data )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	std::string value;
+	char digits[10];
+	int found;
+	int i;
+
+	tGFSection* section = data->FindSection( "Classes" );
+
+	tGFSection* terrain = section->FindSection( "Terrain" );
+	i = 0;
+	do
+	{
+		_itoa( i, digits, 10 );
+		found = terrain->GetEntry( digits, &value, NULL );
+		if( found )
+		{
+			if( ( (const fn_004067db_String*)&value )->fn_005bd3b9( "(none)" ) == 0 )
+			{
+				m_78[i] = 0x4000000;
+			}
+			else if( fn_0040503b( value, "Black Hole" ) )
+			{
+				m_78[i] = 0x40000;
+			}
+			else if( fn_0040503b( value, "Blackhole1" ) )
+			{
+				m_78[i] = 0x40000;
+			}
+			else if( fn_0040503b( value, "Blackhole2" ) )
+			{
+				m_78[i] = 0x80000;
+			}
+			else if( fn_0040503b( value, "Blackhole3" ) )
+			{
+				m_78[i] = 0x100000;
+			}
+			else if( fn_0040503b( value, "Blackhole4" ) )
+			{
+				m_78[i] = 0x200000;
+			}
+			else if( fn_0040503b( value, "Blackhole5" ) )
+			{
+				m_78[i] = 0x400000;
+			}
+			else if( fn_0040503b( value, "Blackhole6" ) )
+			{
+				m_78[i] = 0x800000;
+			}
+			else if( fn_0040503b( value, "Asteroid 1" ) )
+			{
+				m_78[i] = 0x40;
+			}
+			else if( fn_0040503b( value, "Asteroid 2" ) )
+			{
+				m_78[i] = 0x80;
+			}
+			else if( fn_0040503b( value, "Asteroid 3" ) )
+			{
+				m_78[i] = 0x100;
+			}
+			else if( fn_0040503b( value, "Asteroid 4" ) )
+			{
+				m_78[i] = 0x200;
+			}
+			else if( fn_0040503b( value, "Asteroid 5" ) )
+			{
+				m_78[i] = 0x400;
+			}
+			else if( fn_0040503b( value, "Asteroid 6" ) )
+			{
+				m_78[i] = 0x800;
+			}
+			else if( fn_0040503b( value, "Nebula 1" ) )
+			{
+				m_78[i] = 0x1000;
+			}
+			else if( fn_0040503b( value, "Nebula 2" ) )
+			{
+				m_78[i] = 0x2000;
+			}
+			else if( fn_0040503b( value, "Nebula 3" ) )
+			{
+				m_78[i] = 0x4000;
+			}
+			else if( fn_0040503b( value, "Nebula 4" ) )
+			{
+				m_78[i] = 0x8000;
+			}
+			else if( fn_0040503b( value, "Nebula 5" ) )
+			{
+				m_78[i] = 0x10000;
+			}
+			else if( fn_0040503b( value, "Nebula 6" ) )
+			{
+				m_78[i] = 0x20000;
+			}
+			else if( fn_0040503b( value, "Shipping Lane" ) )
+			{
+				m_78[i] = 0x2000000;
+			}
+		}
+		i++;
+	} while( found );
+
+	return true;
+}

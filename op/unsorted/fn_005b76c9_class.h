@@ -77,7 +77,7 @@ public:
 	// HYPOTHESIS: 0x005b793a calls these six in turn with its tDataFactory and uses no result.
 	bool fn_005b7a22( tDataFactory* data );
 	bool fn_005b7ada( tDataFactory* data );
-	void fn_005b7c89( tDataFactory* data );
+	bool fn_005b7c89( tDataFactory* data );
 	void fn_005b8060( tDataFactory* data );
 	void fn_005b8351( tDataFactory* data );
 	void fn_005b8538( tDataFactory* data );
@@ -93,7 +93,9 @@ public:
 	// HYPOTHESIS: 25 numbers each, -1 where no map hex has the number (0x005b75fa).
 	std::vector< int32 >	m_58;
 	std::vector< int32 >	m_68;
-	char				pad78[0x30];
+	// HYPOTHESIS: a flag for each entry of the map file's "Terrain" section (0x005b7c89).
+	std::vector< int32 >	m_78;
+	char				pad88[0x20];
 	fn_005b76c9_source*	m_a8;
 	fn_005bbd62_owner	m_ac;
 	char				pad_ac[0x5ec - 0xad];
