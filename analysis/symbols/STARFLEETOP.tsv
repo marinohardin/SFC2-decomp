@@ -5650,7 +5650,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004c8a57	function	fn_004c8a57		?fn_004c8a57@tScrollBar@@QAEXHH@Z	callers		none
 0x004c8afe	function	fn_004c8afe		?fn_004c8afe@tScrollBar@@QAEXPAUtRect@@@Z	callers		none
 0x004c8b60	function	fn_004c8b60		?fn_004c8b60@tScrollBar@@QAEXHH@Z	callers		none
-0x004c8c6a	function	fn_004c8c6a		?fn_004c8c6a@tScrollBar@@QAEXHH@Z	callers		none
+0x004c8c6a	function	fn_004c8c6a		?fn_004c8c6a@tScrollBar@@QAEXHH@Z	claim		none
 0x004c8de0	function	fn_004c8de0					none
 0x004c8e15	function	fn_004c8e15					none
 0x004c8e6b	function	fn_004c8e6b	tPushBtnBase				vtable
