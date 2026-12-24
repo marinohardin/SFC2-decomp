@@ -19,6 +19,24 @@
 
 tThreadState *fn_005d4c97();
 
+// MATCH-ONLY: the SDK's inline tOptex destructor with its body in view and throw(), which Optex.h
+// does not declare: the original sets no unwind state before calling the game's copy (0x004296c8).
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
 // The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
 // units that instantiate them.
 template< typename tnResult >

@@ -139,7 +139,8 @@ void tState_Skirmish::vfunction20()
 #include "unsorted/fn_0048350d_Elem.h"
 
 // Defined in unsorted/fn_00483000.cpp (0x0048340c, 0x004833a9).
-template<> std::vector< tPlayingTeamInfo >::iterator std::vector< tPlayingTeamInfo >::erase( iterator first, iterator last );
+// MATCH-ONLY: the range erase claimed at 0x0048340c, by a name of its own, as the push_back below.
+struct fn_0048340c_owner { tPlayingTeamInfo* fn_0048340c( tPlayingTeamInfo* first, tPlayingTeamInfo* last ); };
 template<> std::vector< fn_0048350d_Elem >::iterator std::vector< fn_0048350d_Elem >::erase( iterator first, iterator last );
 
 // HYPOTHESIS: the ship vector's range erase (0x004833a9) and the team vector's push_back (0x00483387)
@@ -150,7 +151,7 @@ void tState_Skirmish::vfunction21()
 	tPlayingTeamInfo team;
 	tShip ship;
 	std::vector< tPlayingTeamInfo > &teams = field_0x119c;
-	teams.erase( teams.begin(), teams.end() );
+	( (fn_0048340c_owner*)&teams )->fn_0048340c( teams.begin(), teams.end() );
 	int n = 1;
 	for (int i = 0; i < 6; i++)
 	{

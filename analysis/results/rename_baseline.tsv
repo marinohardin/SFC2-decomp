@@ -371,3 +371,5 @@ address	base symbol	new symbol
 0x004d315e	?fn_004d315e@@YAJJJJJ@Z	?fn_004d315e@@YA_NJJJJ@Z
 # Its callers 0x005265e8 and 0x00526de4 load the flight path into ecx and push 16-bit angles.
 0x00527417	?fn_00527417@@YGHHHH@Z	?fn_00527417@tRealitiveFlightPath@@QAEFFFPAH@Z
+# It is the _Erase of the tree whose destructor (0x006353f0) calls it for the right subtree.
+0x00636ef0	?fn_00636ef0@fn_006353f0_tree@@QAEXPAU_Node@?$_Tree@VtwQueueName@@U?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@std@@U_Kfn@?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@3@U?$less@VtwQueueName@@@3@V?$allocator@PAVtwIORequestQueue@@@3@@std@@@Z	?_Erase@?$_Tree@VtwQueueName@@U?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@std@@U_Kfn@?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@3@U?$less@VtwQueueName@@@3@V?$allocator@PAVtwIORequestQueue@@@3@@std@@IAEXPAU_Node@12@@Z

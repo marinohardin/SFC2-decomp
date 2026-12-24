@@ -16,12 +16,10 @@ template<> void fn_00684120_tree::_Erase( _Nodeptr _X );
 
 // HYPOTHESIS: the SDK library match names 0x006353f0 ~map of the map of request queues, so this is
 // written on that map's tree.
-// fn_00636ef0 is the tree's _Erase, which the range erase calls by the library's name.
 class fn_006353f0_tree : public fn_00684120_tree
 {
 public:
 	void	fn_006353f0();
-	void	fn_00636ef0( _Nodeptr root );
 
 	// MATCH-ONLY: the library's _Erase and range erase, which the original expanded here.
 	void	eraseNodes( _Nodeptr root )

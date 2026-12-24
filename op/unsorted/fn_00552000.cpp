@@ -19,7 +19,7 @@ template<> void std::vector<tAICharacterParameters>::insert( iterator _P, const_
 // The element's construction is claimed below, at 0x00552793.
 namespace std
 {
-template<> void _Construct( tAICharacterParameters * _P, const tAICharacterParameters & _V );
+template<> inline void _Construct( tAICharacterParameters * _P, const tAICharacterParameters & _V );
 }
 
 // MATCH-ONLY: the library's vector copy constructor, written out so that the claim has a line of

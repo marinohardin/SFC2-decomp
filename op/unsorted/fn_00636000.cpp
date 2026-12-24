@@ -37,16 +37,20 @@ iTruth twPath::operator==( const twPath &other )
 // The _Erase of the tree 0x006353f0 destroys. The original's tree keeps its nil node at +8, which
 // the toolchain's library does not, so it is read from there.
 // FUNCTION: STARFLEETOP 0x00636ef0
-void fn_006353f0_tree::fn_00636ef0( _Nodeptr root )
+template<> void fn_00684120_tree::_Erase( _Nodeptr root )
 {
 	for ( _Nodeptr next = root; next != *(_Nodeptr *)( (char *)this + 8 ); root = next )
 	{
-		fn_00636ef0( _Right( next ) );
+		_Erase( _Right( next ) );
 		next = _Left( next );
 		( (std::pair<const tString, int> *)&_Value( root ) )->~pair();
 		operator delete( root );
 	}
 }
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+struct fn_00636ef0_use : public fn_00684120_tree { void use( _Nodeptr root ) { _Erase( root ); } };
+void fn_emit_00636ef0( fn_00636ef0_use* tree ) { tree->use( 0 ); }
 
 // MATCH-ONLY: stands in for a use of the list's assignment (STARFLEETOP 0x00636b60, defined in
 // unsorted/tQueue.h) by a function of this unit that is not written yet.

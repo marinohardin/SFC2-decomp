@@ -74,13 +74,16 @@ template<> std::map<int, int>::_Pairib std::map<int, int>::insert( const value_t
 
 // The game's out-of-line copy of the library's tree range erase, for the map of two 4-byte types.
 // HYPOTHESIS: the tree is the one of 0x005fb033, whose destructor calls this; 0x005fb3af is its _Erase.
+// MATCH-ONLY: the library member claimed at 0x0060ac82, by a name of its own: named as the library's, VC6 would emit a second copy here.
+typedef std::map<int, int>::_Imp fn_005fb1e5_tree;
+struct fn_0060ac82_owner { fn_005fb1e5_tree::iterator fn_0060ac82( fn_005fb1e5_tree::iterator _P ); };
 // FUNCTION: STARFLEETOP 0x005fb1e5
 template<> std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >::iterator std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >::erase( iterator _F, iterator _L )
 {
 	if ( size() == 0 || _F != begin() || _L != end() )
 	{
 		while ( _F != _L )
-			erase( _F++ );
+			( (fn_0060ac82_owner*)this )->fn_0060ac82( _F++ );
 		return ( _F );
 	}
 	else

@@ -28,7 +28,7 @@ void tValueIntStat::fn_004cf32d( float param_1 )
 }
 
 // FUNCTION: STARFLEETOP 0x004cf379
-tWeaponStat::tWeaponStat()
+tWeaponStat::tWeaponStat() throw()
 {
 	m00 = -1;
 	m04 = 0xd;

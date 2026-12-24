@@ -21,7 +21,7 @@ class fn_004a7639_Object;
 class tWeaponStat
 {
 public:
-	tWeaponStat();
+	tWeaponStat() throw();	// MATCH-ONLY: throw(): 0x004cf3c4 keeps no unwind state for it
 
 	long m00;
 	long m04;
