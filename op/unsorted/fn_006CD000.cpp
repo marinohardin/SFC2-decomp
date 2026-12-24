@@ -36,6 +36,54 @@ void fn_006cd210(char* first, char* second)
 	*second = temp;
 }
 
+// HYPOTHESIS: four callbacks that fill a text buffer, and the value passed back to them;
+// the member types are taken from the calls alone.
+struct fn_006cd630_owner
+{
+	char	pad00[0xc8];
+	void	(*m_c8)(char* buffer, int size, void* data);
+	void	(*m_cc)(char* buffer, int size, void* data);
+	void	(*m_d0)(char* buffer, int size, void* data);
+	void	(*m_d4)(char* buffer, int size, void* data);
+	char	pad_d8[0xec - 0xd8];
+	void*	m_ec;
+};
+
+// HYPOTHESIS: the types of the second and third parameters, which are only passed on here.
+void fn_006cd6a0(fn_006cd630_owner* owner, void* a2, void* a3, char* buffer);
+
+// FUNCTION: STARFLEETOP 0x006cd630
+void fn_006cd630(fn_006cd630_owner* owner, void* a2, void* a3)
+{
+	char buffer[1400] = "";
+	owner->m_c8(buffer, sizeof(buffer), owner->m_ec);
+	fn_006cd6a0(owner, a2, a3, buffer);
+}
+
+// FUNCTION: STARFLEETOP 0x006cd7e0
+void fn_006cd7e0(fn_006cd630_owner* owner, void* a2, void* a3)
+{
+	char buffer[1400] = "";
+	owner->m_cc(buffer, sizeof(buffer), owner->m_ec);
+	fn_006cd6a0(owner, a2, a3, buffer);
+}
+
+// FUNCTION: STARFLEETOP 0x006cd850
+void fn_006cd850(fn_006cd630_owner* owner, void* a2, void* a3)
+{
+	char buffer[1400] = "";
+	owner->m_d0(buffer, sizeof(buffer), owner->m_ec);
+	fn_006cd6a0(owner, a2, a3, buffer);
+}
+
+// FUNCTION: STARFLEETOP 0x006cd8c0
+void fn_006cd8c0(fn_006cd630_owner* owner, void* a2, void* a3)
+{
+	char buffer[1400] = "";
+	owner->m_d4(buffer, sizeof(buffer), owner->m_ec);
+	fn_006cd6a0(owner, a2, a3, buffer);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_006cdd20_owner
 {
