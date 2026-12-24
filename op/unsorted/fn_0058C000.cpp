@@ -5,6 +5,38 @@
 
 #include <vector>
 
+// HYPOTHESIS: an element of 0x304 bytes with a virtual destructor and an out-of-line copy
+// constructor (under the _Construct at 0x0058d097); its class and its owner are not recovered.
+class fn_0058c9d1_elem
+{
+public:
+	fn_0058c9d1_elem( const fn_0058c9d1_elem& other );
+	virtual ~fn_0058c9d1_elem();
+
+	char	pad04[0x300];
+};
+
+// The library's vector::reserve for that element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0058c9d1
+template<> void std::vector< fn_0058c9d1_elem >::reserve( size_type _N )
+{
+	if (capacity() < _N)
+		{iterator _S = allocator.allocate(_N, (void *)0);
+		_Ucopy(_First, _Last, _S);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S; }
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0058c9d1_use( std::vector< fn_0058c9d1_elem >& v, unsigned int n )
+{
+	v.reserve( n );
+}
+
 // The game's out-of-line copy of the library's vector::push_back (<vector>); 0x0058cba9 is the insert of
 // one value it calls. HYPOTHESIS: the element's class is not recovered, and the body does not depend
 // on it; it is written as a pointer so that 0x0058edf6's unit can name the same instance.

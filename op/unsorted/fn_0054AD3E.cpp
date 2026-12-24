@@ -3,6 +3,36 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <vector>
+#include "unsorted/tMetaMapHex.h"
+
+void fn_0054b24c(tMetaMapHex* _P, const tMetaMapHex& _V);
+
+// MATCH-ONLY: the original's construct() for this element is fn_0054b24c; the library's _Construct
+// forwards to it.
+namespace std { template<> inline void _Construct( tMetaMapHex* _P, const tMetaMapHex& _V ) { fn_0054b24c( _P, _V ); } }
+
+// The library's vector::reserve for tMetaMapHex.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0054ae86
+template<> void std::vector< tMetaMapHex >::reserve( size_type _N )
+{
+	if (capacity() < _N)
+		{iterator _S = allocator.allocate(_N, (void *)0);
+		_Ucopy(_First, _Last, _S);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S; }
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0054ae86_use( std::vector< tMetaMapHex >& v, unsigned int n )
+{
+	v.reserve( n );
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054af61_owner
 {
@@ -19,15 +49,6 @@ int fn_0054af61_owner::fn_0054af61(int a1)
 {
 	return fn_0054afd5(m_8, 1, a1);
 }
-
-#include <vector>
-#include "unsorted/tMetaMapHex.h"
-
-void fn_0054b24c(tMetaMapHex* _P, const tMetaMapHex& _V);
-
-// MATCH-ONLY: the original's construct() for this element is fn_0054b24c; the library's _Construct
-// forwards to it.
-namespace std { template<> inline void _Construct( tMetaMapHex* _P, const tMetaMapHex& _V ) { fn_0054b24c( _P, _V ); } }
 
 // The library's vector::insert( iterator, size_type, const T& ) for tMetaMapHex.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

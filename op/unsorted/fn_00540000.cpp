@@ -55,6 +55,36 @@ template<> void std::vector< tMissionProfile >::push_back( const tMissionProfile
 	insert(end(), _X);
 }
 
+#include "unsorted/fn_0054340c_owner.h"
+
+// MATCH-ONLY: the original's construct() for this element is the character's (0x005400ba).
+// HYPOTHESIS: fn_0054340c_owner and tServCharacter are one class under two names.
+namespace std { template<> inline void _Construct( fn_0054340c_owner* _P, const fn_0054340c_owner& _V )
+{
+	_Construct( (tServCharacter*)_P, (const tServCharacter&)_V );
+} }
+
+// The library's vector::reserve for the 0x160-byte element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005405fc
+template<> void std::vector< fn_0054340c_owner >::reserve( size_type _N )
+{
+	if (capacity() < _N)
+		{iterator _S = allocator.allocate(_N, (void *)0);
+		_Ucopy(_First, _Last, _S);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S; }
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_005405fc_use( std::vector< fn_0054340c_owner >& v, unsigned int n )
+{
+	v.reserve( n );
+}
+
 // The game's out-of-line copy of the library's vector::push_back (<vector>) for characters;
 // insert( end(), _X ) is inlined down to the call of insert( _P, 1, _X ) (0x0054091e).
 // HYPOTHESIS: the element type, from the _Construct at 0x005400ba.

@@ -578,6 +578,48 @@ tObject_0042ade3::~tObject_0042ade3()
 	m_08 = 0;
 }
 
+// MATCH-ONLY: real line numbers again, so the harness finds the claim below by its line.
+#line 583 "fn_0042A000.cpp"
+// MATCH-ONLY: the original calls _Construct for this element (0x0042c91b) out of line.
+namespace std { template<> void _Construct( tServCharacter::tShipCache* _P, const tServCharacter::tShipCache& _V ); }
+
+// The library's vector::operator= for the ship caches.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0042ae1b
+template<> std::vector< tServCharacter::tShipCache >& std::vector< tServCharacter::tShipCache >::operator=( const std::vector< tServCharacter::tShipCache >& _X )
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		iterator _S = std::copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const_iterator _S = _X.begin() + size();
+		std::copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = allocator.allocate( _X.size(), (void*)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0042ae1b_use( std::vector< tServCharacter::tShipCache >& v, const std::vector< tServCharacter::tShipCache >& other )
+{
+	v = other;
+}
+
 // HYPOTHESIS: argument types follow FUN_0042b396; the callee pops its arguments.
 void __stdcall FUN_0042baff( int target, int flag, int value );
 
