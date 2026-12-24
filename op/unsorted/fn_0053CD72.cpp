@@ -43,6 +43,27 @@ nDataStore::tInput& fn_0053cdcb( nDataStore::tInput& input, std::vector< tObject
 	return input;
 }
 
+// The library's vector::reserve for this element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0053ce5f
+template<> void std::vector< tObject_0053d20b >::reserve( size_type _N )
+{
+	if (capacity() < _N)
+		{iterator _S = allocator.allocate(_N, (void *)0);
+		_Ucopy(_First, _Last, _S);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S; }
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0053ce5f_use( std::vector< tObject_0053d20b >& v, unsigned int n )
+{
+	v.reserve( n );
+}
+
 // FUNCTION: STARFLEETOP 0x0053cf1f
 int fn_0053cf1f_owner::fn_0053cf1f(int a1)
 {

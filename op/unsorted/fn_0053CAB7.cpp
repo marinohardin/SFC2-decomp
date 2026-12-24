@@ -40,3 +40,27 @@ tInput& operator>>( tInput& input, std::vector< tPlayingTeamInfo >& value )
 }
 
 }
+
+// MATCH-ONLY: declared only, so that the library's _Construct stays a call (0x00427a8a).
+namespace std { template<> void _Construct( tPlayingTeamInfo* _P, const tPlayingTeamInfo& _V ); }
+
+// The library's vector::reserve for this element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0053cba4
+template<> void std::vector< tPlayingTeamInfo >::reserve( size_type _N )
+{
+	if (capacity() < _N)
+		{iterator _S = allocator.allocate(_N, (void *)0);
+		_Ucopy(_First, _Last, _S);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S; }
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0053cba4_use( std::vector< tPlayingTeamInfo >& v, unsigned int n )
+{
+	v.reserve( n );
+}
