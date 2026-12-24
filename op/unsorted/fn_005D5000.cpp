@@ -28,8 +28,9 @@ public:
 
 #include "unsorted/fn_005d4ee3_class.h"
 // The class is in unsorted/fn_005d4ee3_class.h; empty lines keep the line numbers.
-
-
+// MATCH-ONLY: the specialization of the assignment below is defined in unsorted/fn_005D6000.cpp.
+template<> std::auto_ptr<fn_005d4ee3_class>& std::auto_ptr<fn_005d4ee3_class>::operator=(
+	const std::auto_ptr<fn_005d4ee3_class>& _Y ) throw();
 
 
 

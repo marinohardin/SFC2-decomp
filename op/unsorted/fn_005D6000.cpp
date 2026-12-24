@@ -4,6 +4,7 @@
 #include "unsorted/tTree_005ea14b.h"
 
 #include <list>
+#include <memory>
 #include <typeinfo>
 #include "Common/BaseTypes.h"
 #include "unsorted/fn_005717f7_vector.h"
@@ -31,6 +32,7 @@ public:
 #include "unsorted/fn_005d913f_object.h"
 #include "unsorted/fn_0046de63_Object.h"
 #include "unsorted/fn_005e9771_object.h"
+#include "unsorted/fn_005d4ee3_class.h"
 
 // Inline in the SDK; Optex.h declares it only.
 inline tOptex::tGuard::~tGuard()
@@ -238,6 +240,50 @@ public:
 	tInterlockedType< WONAPI::WONStatus >* m_value;
 };
 
+// HYPOTHESIS: the pointee's destructor is the body 0x005d5482, which the symbol table names for
+// this tInterlockedType instance.
+// MATCH-ONLY: written as a specialization so the assignment's body sits in this unit, with the
+// destructor called by that name.
+#pragma inline_depth(0)
+// FUNCTION: STARFLEETOP 0x005d6ad5
+template<> std::auto_ptr<fn_005d4ee3_class>& std::auto_ptr<fn_005d4ee3_class>::operator=(
+	const std::auto_ptr<fn_005d4ee3_class>& _Y ) throw()
+{
+	fn_005d4ee3_class* value = _Ptr;
+	if( value != _Y._Ptr )
+	{
+		if( _Owns )
+		{
+			if( value )
+			{
+				reinterpret_cast< tInterlockedType< WONAPI::WONStatus >* >( value )->tInterlockedType< WONAPI::WONStatus >::~tInterlockedType();
+				operator delete( value );
+			}
+		}
+		_Owns = _Y._Owns;
+		fn_005d4ee3_class* released = _Y._Ptr;
+		const_cast< std::auto_ptr<fn_005d4ee3_class>& >( _Y )._Owns = false;
+		_Ptr = released;
+	}
+	else if( _Y._Owns )
+	{
+		_Owns = true;
+		const_cast< std::auto_ptr<fn_005d4ee3_class>& >( _Y )._Owns = false;
+	}
+
+	return *this;
+}
+#pragma inline_depth()
+
+// MATCH-ONLY: exists only to make this unit emit the assignment above; not a function of the
+// original.
+#pragma inline_depth(0)
+void fn_emit_005d6ad5( std::auto_ptr<fn_005d4ee3_class>* p, const std::auto_ptr<fn_005d4ee3_class>& q )
+{
+	*p = q;
+}
+#pragma inline_depth()
+
 // MATCH-ONLY: with inlining off the template's inline destructor is called, not expanded.
 #pragma inline_depth(0)
 // FUNCTION: STARFLEETOP 0x005d6b1f
@@ -338,6 +384,48 @@ void fn_005e9771_object::fn_005d6e96()
 	tree->_Lmost() = tree->_Head, tree->_Rmost() = tree->_Head;
 	tree->_Size = 0;
 }
+
+// MATCH-ONLY: serves the tInterlockedScalar<WONAPI::WONStatus> deleting destructor and the
+// destructor it calls; the explicit specialization gives the claims a definition in this unit.
+// FUNCTION: STARFLEETOP 0x005d6fab
+// FUNCTION: STARFLEETOP 0x005d6ee6
+template<>
+inline tInterlockedScalar< WONAPI::WONStatus >::~tInterlockedScalar()
+{
+}
+
+template class tInterlockedScalar< WONAPI::WONStatus >;
+
+// Names from the exe's RTTI; the members are not recovered.
+class tWONInterSwitchConnection;
+namespace WONAPI { class AsyncOp; template< class T > class SmartPtr; }
+
+namespace WONAPI { class RefCount
+	{
+	public:
+		RefCount() {}
+		virtual ~RefCount() {}
+	};
+}
+
+// HYPOTHESIS: the callback adds nothing its destructor must end; its base is RefCount.
+template< class tObject, class tArgument >
+class tWONMemberCallback : public WONAPI::RefCount
+{
+public:
+	tWONMemberCallback() {}
+	~tWONMemberCallback();
+};
+
+// MATCH-ONLY: as above, for the callback's deleting destructor.
+// FUNCTION: STARFLEETOP 0x005d6fc7
+// FUNCTION: STARFLEETOP 0x005d6fe3
+template<>
+inline tWONMemberCallback< tWONInterSwitchConnection, WONAPI::SmartPtr< WONAPI::AsyncOp > >::~tWONMemberCallback()
+{
+}
+
+template class tWONMemberCallback< tWONInterSwitchConnection, WONAPI::SmartPtr< WONAPI::AsyncOp > >;
 
 // FUNCTION: STARFLEETOP 0x005d6ef4
 void tEntity::vfunction22(unsigned aIndex, void *aRecord)
