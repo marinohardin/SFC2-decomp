@@ -1,17 +1,17 @@
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncClientMissionProcedures__tReceiveMissionLists.h"
+// The class is in that header; empty lines keep the line numbers.
 
-namespace nAsyncClientMissionProcedures
-{
 
-	// Name from the exe's RTTI. Only the destructor is declared; the other members are not
-	// recovered yet.
-	class tReceiveMissionLists : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tReceiveMissionLists();
-	};
 
-};
+
+
+
+
+
+
+
+
+
 
 using namespace nAsyncClientMissionProcedures;
 

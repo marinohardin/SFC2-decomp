@@ -27,13 +27,23 @@ namespace nAsyncClientMapProcedures { class tRequestLogonInformation : public nS
 		// HYPOTHESIS: the procedure's start, slot 5 as in the map initialize procedure.
 		virtual void vfunction5();
 
+		// HYPOTHESIS: the parameter's name, as in the namespace's other procedures; its type is
+		// not known.
+		tRequestLogonInformation( void* relay );
+		// HYPOTHESIS: the callbacks for the messages the constructor registers, 5 and 6.
+		void fn_005e100b( const nDataStore::tBuffer* buffer );
+		void fn_005e10a6( const nDataStore::tBuffer* buffer );
+
 	protected:
-		int8u field_44[0x4];
+		void* field_44;
 		fn_005e0fc6_owned* field_48;
+		// HYPOTHESIS: the types; the constructor (0x005e0f0d) sets both to 0.
+		int32 field_4c;
+		int32 field_50;
 	};
 }
 
-// HYPOTHESIS: the size; the destructor reaches +0x48, nothing past it is recovered.
-typedef char nAsyncClientMapProcedures_tRequestLogonInformation_size_is_0x4c[ sizeof( nAsyncClientMapProcedures::tRequestLogonInformation ) == 0x4c ? 1 : -1 ];
+// HYPOTHESIS: the size; the constructor's last store is at +0x50.
+typedef char nAsyncClientMapProcedures_tRequestLogonInformation_size_is_0x54[ sizeof( nAsyncClientMapProcedures::tRequestLogonInformation ) == 0x54 ? 1 : -1 ];
 
 #endif
