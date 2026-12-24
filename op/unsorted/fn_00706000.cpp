@@ -220,19 +220,19 @@ void fn_00706890_Tree::fn_00706890(fn_00706890_Node* node)
     }
 }
 
-// The storage's index of blocks by ID.
-typedef std::map<nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock>::_Imp fn_00706af0_tree;
-
-// MATCH-ONLY: its iterator's _Inc, by the shared copy the original calls.
-template<> inline void fn_00706af0_tree::iterator::_Inc()
+// MATCH-ONLY: the original's copy of the value's destructor (0x0070ca70) carries the name of the storage's
+// block map, whose value has the same code.
+typedef std::pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock> fn_0070ca70_pair;
+template<> inline void fn_007133b0_tree::_Destval( _Tptr _P )
 {
-	( (fn_007133b0_tree::iterator *)this )->_Inc();
+	( (fn_0070ca70_pair *)_P )->~fn_0070ca70_pair();
 }
 
-// The library's single-element tree erase, for that tree.
+// The library's single-element tree erase, for the map from IDs to database objects: the node's value is
+// an ID and four bytes (its colour is at +0x20), and the step it calls is that map's (0x007133b0).
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x00706af0
-template<> fn_00706af0_tree::iterator fn_00706af0_tree::erase( iterator _P )
+template<> fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _P )
 {
 	_Nodeptr _X;
 	_Nodeptr _Y = ( _P++ )._Mynode();
