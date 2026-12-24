@@ -3,6 +3,19 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Tiger/twCoopThreadPart.h"
+
+// FUNCTION: STARFLEETOP 0x0043529b
+void* twCoopThreadPart::scalar_deleting_destructor(unsigned char flags)
+{
+	// MATCH-ONLY: spells out the compiler-generated deleting destructor, since the
+	// harness annotates a function by definition and cannot name the generated one.
+	this->fn_00435132();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00435303 is not defined in a unit yet.

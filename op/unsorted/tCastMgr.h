@@ -92,6 +92,7 @@ class tCastMgr
 public:
 	tCastMgr();
 	virtual ~tCastMgr();
+	void* scalar_deleting_destructor(unsigned char flags);
 	virtual void vfunction1();
 	void fn_00675d90();
 	int fn_00675f90( unsigned int limit, int base );

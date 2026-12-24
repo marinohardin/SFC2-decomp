@@ -1,3 +1,12 @@
 #include "Common/DataStore/Streamable.h"
 
-// Unclaimed (0x00427366, tStreamable's scalar deleting destructor, 28 bytes): it needs a second definition of ~tStreamable, whose one definition is 0x006f8ed0 in Common/DataStore/Streamable.cpp.
+// FUNCTION: STARFLEETOP 0x00427366
+void* nDataStore::tStreamable::scalar_deleting_destructor(unsigned char flags)
+{
+	// MATCH-ONLY: spells out the compiler-generated deleting destructor, since the
+	// harness annotates a function by definition and cannot name the generated one.
+	this->tStreamable::~tStreamable();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}

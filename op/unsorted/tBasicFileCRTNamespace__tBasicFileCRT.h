@@ -18,6 +18,7 @@ class tBasicFileCRT : public tBasicFile {
 public:
     tBasicFileCRT();
     virtual ~tBasicFileCRT();
+    void* scalar_deleting_destructor(unsigned char flags);
     virtual unsigned char mOpenForRead(const char* name);
     virtual unsigned char mOpenForWrite(const char* name);
     virtual unsigned char mClose();

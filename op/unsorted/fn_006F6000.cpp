@@ -4,6 +4,25 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/fn_0074d8ad_Object.h"
+#include "Common/MemberCallback.h"
+
+namespace nSwitch { class tSwitchDirectory; }
+
+template< typename tnResult >
+inline tCallback<tnResult>::~tCallback()
+{}
+
+// HYPOTHESIS: 0x006f6730 is this destructor with ~tCallback inlined into it, the first store
+// dropped; the deleting destructor calls it.
+// FUNCTION: STARFLEETOP 0x006f6750
+// FUNCTION: STARFLEETOP 0x006f6730
+template<>
+inline tMemberCallback<nSwitch::tSwitchDirectory,long>::~tMemberCallback()
+{}
+
+// MATCH-ONLY: the original unit built this callback, which emitted its vtable and deleting
+// destructor here; nothing claimed here constructs one, so an explicit instantiation does it.
+template class tMemberCallback<nSwitch::tSwitchDirectory,long>;
 
 extern "C" int atexit(void (*func)(void));
 

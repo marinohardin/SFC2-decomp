@@ -608,6 +608,7 @@ public:
     char *fn_00404de4(char *, const char *);
     char fn_00404e0f(unsigned char);
     char *fn_00404e23(char *, const char *);
+    void *fn_00404e4e(unsigned char flags);
     size_t m08;
     size_t m0c;
     const short *m10;
@@ -680,6 +681,20 @@ char *fn_00404cb2_Ctype::fn_00404e23(char *first, const char *last)
         *first = fn_0074cfd7(*first, &m08);
     return first;
 }
+
+// HYPOTHESIS: the deleting destructor of the library's ctype<char>, written on the stand-in class.
+// MATCH-ONLY: the original calls the destructor out of line.
+#pragma inline_depth(0)
+// FUNCTION: STARFLEETOP 0x00404e4e
+void *fn_00404cb2_Ctype::fn_00404e4e(unsigned char flags)
+{
+    typedef std::ctype<char> _Ct;
+    ((_Ct *)this)->_Ct::~_Ct();
+    if (flags & 1)
+        ::operator delete(this);
+    return this;
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: the library's string insertion: writes each character of the string through the
 // helper at 0x00404ece (the stream's per-character put), stopping when it reports failure.
