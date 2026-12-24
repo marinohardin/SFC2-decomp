@@ -19,6 +19,13 @@ float fn_00556aac_owner::fn_00556aac()
 	return m_28;
 }
 
+// HYPOTHESIS: a reduced declaration of the value a node holds at +0x10; unsorted/fn_00557000.cpp
+// declares its members and claims the destructor.
+struct fn_005572ff_Pair
+{
+	~fn_005572ff_Pair();
+};
+
 // HYPOTHESIS: the range erase of a red-black tree laid out like fn_0053a73a_map's; the owning
 // class is unknown. 0x00556c26 is its single-element erase, 0x00556f98 its subtree erase and
 // 0x00557011 the iterator's increment.
@@ -83,5 +90,18 @@ fn_00556ae8_tree::iterator fn_00556ae8_tree::erase( iterator first, iterator las
 		m_head->left = m_head;
 		m_head->right = m_head;
 		return iterator( m_head->left );
+	}
+}
+
+// HYPOTHESIS: the subtree erase; each node's value is at +0x10.
+// FUNCTION: STARFLEETOP 0x00556f98
+void fn_00556ae8_tree::fn_00556f98( node* root )
+{
+	for ( node* y = root; y != m_nil; root = y )
+	{
+		fn_00556f98( y->right );
+		y = y->left;
+		( (fn_005572ff_Pair*)( (char*)root + 0x10 ) )->~fn_005572ff_Pair();
+		::operator delete( root );
 	}
 }

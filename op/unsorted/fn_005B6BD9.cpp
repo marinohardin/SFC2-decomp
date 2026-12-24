@@ -35,6 +35,37 @@ std::string g_00c38858[1] = NAME_00C38858;
 // FUNCTION: STARFLEETOP 0x005b6dd7
 std::string g_00c38848[1] = NAME_00C38848;
 
+// HYPOTHESIS: reduced declarations of the classes of unsorted/fn_004BD43E.cpp, with the members
+// this function needs.
+class c_005cf073_Object
+{
+public:
+	c_005cf073_Object();
+};
+
+template<class _Ty>
+class c_auto_ptr
+{
+public:
+	explicit c_auto_ptr( _Ty *_P = 0 ) : _Owns( _P != 0 ), _Ptr( _P ) {}
+	c_auto_ptr<_Ty> &operator=( const c_auto_ptr<_Ty> &_Y ) throw();
+	~c_auto_ptr();
+	_Ty *get() const { return _Ptr; }
+private:
+	bool _Owns;
+	_Ty *_Ptr;
+};
+
+extern c_auto_ptr<c_005cf073_Object> g_00c38840;
+
+// FUNCTION: STARFLEETOP 0x005b6e73
+c_005cf073_Object *fn_005b6e73()
+{
+	if ( g_00c38840.get() == 0 )
+		g_00c38840 = c_auto_ptr<c_005cf073_Object>( new c_005cf073_Object );
+	return g_00c38840.get();
+}
+
 // FUNCTION: STARFLEETOP 0x005b6edd
 // HYPOTHESIS: maps a ship class type to its bit flag; names of the types are not recovered.
 long __stdcall fn_005b6edd( long classType )
