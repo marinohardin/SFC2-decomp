@@ -6,6 +6,8 @@
 #include "Common/Thread/Optex.h"
 #include "Switch/AsyncProcedure.h"
 #include "unsorted/nAsyncTimeProcedures__tTurnBreak.h"
+#include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/nSwitch__tUniqueName.h"
 
 namespace nAsyncTimeProcedures
 {
@@ -146,4 +148,19 @@ void fn_005c6932_owner::fn_005c6ac2( nAsyncTimeProcedures::tAsyncTimeProcedure_t
 {
 	tOptex::tGuard guard( &fAccess );
 	*out = new nAsyncTimeProcedures::tAsyncTimeProcedure_tRSVP( this );
+}
+
+// HYPOTHESIS: a name with a counted pointer after it (+0x30, reference count at +0xc of the
+// pointee, taken to be an address); the class is not identified.
+struct fn_005c6e0f_entry
+{
+	~fn_005c6e0f_entry();
+
+	nSwitch::tUniqueName name;
+	tSmartPtr<nSwitch::tAddress> address;
+};
+
+// FUNCTION: STARFLEETOP 0x005c6e0f
+fn_005c6e0f_entry::~fn_005c6e0f_entry()
+{
 }

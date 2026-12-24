@@ -4,6 +4,7 @@
 
 #include "unsorted/tAICaptain.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tPriorityPowerRequest.h"
 #include "unsorted/tSensorGroupSystem.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tObject_0042496f_member96.h"
@@ -104,6 +105,34 @@ bool tAIECMOfficer::fn_005240fa(float amount)
 	field_0x20 = 0.0f;
 	field_0x1c = 0.0f;
 	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x0051593b
+void tAIECMOfficer::vfunction2()
+{
+	// HYPOTHESIS and MATCH-ONLY: the same shape as tAIECCMOfficer's (0x005155bf), for the ECM
+	// value at the sensors' +0xd4.
+	float power = reinterpret_cast<tPriorityPowerRequest *>(&field_0x4 - 1)->fn_00524109();
+	float level = 0.0f;
+	double total = 0.0;
+	for (int i = 0; i < field_0x25; i++)
+	{
+		const float *cost = &field_0x4 + 5 + i * 3;
+		total += *cost;
+		if (power < total)
+			break;
+		level = reinterpret_cast<const int *>(cost)[-1];
+	}
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+	if (ship)
+	{
+		tSensorGroupSystem *sensors = (tSensorGroupSystem *)ship->field_0xad4->vfunction85();
+		if (sensors)
+		{
+			tMinMaxInt *ecm = &sensors->field_d4;
+			ecm->vfunction2(level);
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005159ba

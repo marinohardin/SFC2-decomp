@@ -59,6 +59,17 @@ void fn_005a176e_use( std::vector< fn_0048350d_Elem >& v, const fn_0048350d_Elem
 	(v.*range_insert)( v.end(), first, last );
 }
 
+// MATCH-ONLY: the explicit specialization carries the library template's body so the claim
+// has a line of its own.
+// FUNCTION: STARFLEETOP 0x005a1a01
+template<>
+tShip& std::map<long, tShip>::operator[]( const long& _Kv )
+{
+	_Imp::_Pairib _Ans = _Tr.insert( value_type( _Kv, tShip() ) );
+	iterator _P = _Pairib( _Ans.first, _Ans.second ).first;
+	return ( (*_P).second );
+}
+
 // The game's out-of-line copies of the tree's members.
 // MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
 // FUNCTION: STARFLEETOP 0x005a1a83
