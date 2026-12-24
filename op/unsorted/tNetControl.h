@@ -47,10 +47,13 @@ public:
 	virtual void fn_vtbl_08();
 	virtual void fn_vtbl_0C();
 	virtual void fn_vtbl_10();
-	virtual void fn_vtbl_14();
-	virtual void fn_vtbl_18();
+	// HYPOTHESIS: opens a session (its name, 0x20000000, the password, a count, the settings and
+	// their size); returns 0 on success.
+	virtual int fn_vtbl_14( fn_0060f640_str *a, int b, fn_0060f640_str *c, int d, void *e, int f );
+	// HYPOTHESIS: joins a session (its record, 0, the password); returns 0 on success.
+	virtual int fn_vtbl_18( void *a, int b, fn_0060f640_str *c );
 	virtual void fn_vtbl_1C( int a );	// HYPOTHESIS: fn_00431bf8 passes the local player's id
-	virtual void fn_vtbl_20();
+	virtual void fn_vtbl_20( int a, int *b );	// HYPOTHESIS: fn_004319c0 passes 0x20000000 and 0x008f5b38
 	virtual void fn_vtbl_24();
 	virtual void fn_vtbl_28();
 	// HYPOTHESIS: argument types from fn_00433c7e's pushes only.
@@ -75,7 +78,7 @@ public:
 	virtual void fn_vtbl_70();
 	// HYPOTHESIS: fn_00431917 passes the session type and a flag of the object at 0x0090b730.
 	virtual void fn_vtbl_74( c_0043127f_src_name *a, bool b );
-	virtual void fn_vtbl_78();
+	virtual void fn_vtbl_78( fn_0060f640_str *a, fn_0060f640_str *b );	// HYPOTHESIS: fn_004319c0 passes the player's name
 	virtual void fn_vtbl_7C();
 	virtual void fn_vtbl_80();
 	virtual void fn_vtbl_84( tSFCCallback *a );	// HYPOTHESIS: fn_00431917 passes the callback
@@ -127,7 +130,8 @@ public:
 	void fn_00431bf8();	// HYPOTHESIS: 0x00461c67 calls it unless fn_004326a4 returns 3 or 4
 	void fn_00431c42();	// HYPOTHESIS: like fn_00431bf8, through slot 13 of field_8D00
 	void fn_00431917();
-	void fn_004319c0();	// 0x00534fc1 calls it with gNetControl in ecx and no arguments
+	bool fn_004319c0();	// HYPOTHESIS: opens a session; returns a flag in al, which 0x0047a6de tests
+	void fn_00432a9e( int n );	// HYPOTHESIS: fn_00431c7f passes 1 when the list at field_8CC0 is empty
 	void fn_00433d8a();	// 0x00534fc1 calls it with gNetControl in ecx and no arguments
 	c_0043257a_node *fn_0043257a();
 	// HYPOTHESIS: returns a vector of 0xc-byte entries, each named by a C string ("COM%d").

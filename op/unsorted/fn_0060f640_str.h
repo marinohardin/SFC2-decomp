@@ -16,6 +16,7 @@ public:
 	fn_0060f640_str( const fn_0060f640_str & other );
 	~fn_0060f640_str();
 	fn_0060f640_str &fn_0060f810( const char * s );
+	const char *fn_0060f6d0();	// HYPOTHESIS: returns the C string
 
 	char	pad00[0xc];
 };
