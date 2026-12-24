@@ -41,19 +41,19 @@ fn_00485d7f_tree& fn_00485d7f_tree::operator=( const fn_00485d7f_tree& other )
 	return *this;
 }
 
-// HYPOTHESIS: the library's tree constructor, as fn_005e9771_object (unsorted/fn_005E9000.cpp);
-// 0x0055b48a is its initializer.
-class fn_005f6ab1_object
-{
-public:
-	fn_005f6ab1_object(const char& parg, char marg, const char& al);
-	void fn_0055b48a();
+// The class of 0x005f6ab1 is in unsorted/fn_005f6ab1_object.h; empty lines keep the line numbers.
+#include "unsorted/fn_005f6ab1_object.h"
 
-	char	m_0;
-	char	m_1;
-	char	pad02[0xa];
-	char	m_c;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005f6ab1
 fn_005f6ab1_object::fn_005f6ab1_object(const char& parg, char marg, const char& al)
