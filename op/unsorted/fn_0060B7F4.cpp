@@ -68,6 +68,26 @@ public:
 	~fn_0060b661_object();
 };
 
+// FUNCTION: STARFLEETOP 0x0060b8bf
+fn_0060b5e6_Object &fn_0060b5e6_Object::operator=( const fn_0060b5e6_Object &other ) throw()
+{
+	if (field_4 != other.field_4)
+	{
+		if (field_0)
+			delete reinterpret_cast<fn_0060b661_object*>(field_4);
+		field_0 = other.field_0;
+		long value = other.field_4;
+		const_cast<fn_0060b5e6_Object&>(other).field_0 = false;
+		field_4 = value;
+	}
+	else if (other.field_0)
+	{
+		field_0 = true;
+		const_cast<fn_0060b5e6_Object&>(other).field_0 = false;
+	}
+	return *this;
+}
+
 // FUNCTION: STARFLEETOP 0x0060b909
 fn_0060b5e6_Object::~fn_0060b5e6_Object()
 {

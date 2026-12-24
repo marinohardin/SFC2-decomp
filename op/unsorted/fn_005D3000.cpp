@@ -50,6 +50,7 @@ public:
 class fn_005d3794_object
 {
 public:
+	fn_005d3794_object& operator=( const fn_005d3794_object& other );
 	~fn_005d3794_object();
 
 	char m_flag;
@@ -102,6 +103,34 @@ tSmartPtr<nSwitch::tAddress> tObject_005d27f1::fn_005d3679()
 	}
 
 	return object->m_4c;
+}
+
+// FUNCTION: STARFLEETOP 0x005d374a
+fn_005d3794_object& fn_005d3794_object::operator=( const fn_005d3794_object& other )
+{
+	fn_005d28c1_object* value = m_value;
+	if( value != other.m_value )
+	{
+		if( m_flag )
+		{
+			if( value )
+			{
+				value->fn_005d28c1();
+				operator delete( value );
+			}
+		}
+		m_flag = other.m_flag;
+		fn_005d28c1_object* released = other.m_value;
+		const_cast<fn_005d3794_object&>( other ).m_flag = 0;
+		m_value = released;
+	}
+	else if( other.m_flag )
+	{
+		m_flag = 1;
+		const_cast<fn_005d3794_object&>( other ).m_flag = 0;
+	}
+
+	return *this;
 }
 
 // FUNCTION: STARFLEETOP 0x005d3794

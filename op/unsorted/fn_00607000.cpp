@@ -60,3 +60,28 @@ bool fn_006071d4()
 {
 	return g_00c3a688;
 }
+
+#include "unsorted/c_005cf073_Object.h"
+
+// FUNCTION: STARFLEETOP 0x006071f6
+template<>
+c_auto_ptr<c_005cf073_Object> &c_auto_ptr<c_005cf073_Object>::operator=( const c_auto_ptr<c_005cf073_Object> &_Y ) throw()
+{
+	if ( _Ptr != _Y.get() )
+	{
+		if ( _Owns )
+			delete _Ptr;
+		_Owns = _Y._Owns;
+		_Ptr = _Y.release();
+	}
+	else if ( _Y._Owns )
+		_Owns = true, _Y.release();
+	return *this;
+}
+
+// MATCH-ONLY: exists only to make this unit emit the assignment above; not a function of the
+// original.
+void fn_emit_006071f6( c_auto_ptr<c_005cf073_Object> *p, const c_auto_ptr<c_005cf073_Object> *q )
+{
+	*p = *q;
+}
