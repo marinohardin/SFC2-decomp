@@ -31,6 +31,22 @@ inline tType tQueueList<tType>::next( tType &item )
 	return *node->fNext->fItem;
 }
 
+// HYPOTHESIS: the original's is the template's, inline in the class like tQueue's node's; it is
+// specialised here like the volume list's in unsorted/fn_006205E0.cpp.
+inline tQueueList<tDir>::tQueueListObj::~tQueueListObj()
+{
+	delete fItem;
+}
+
+// MATCH-ONLY: makes this unit emit the node's deleting destructor, claimed below as the compiler
+// writes it; what made the original's copy is not recovered. Not a function of the original.
+void fn_emit_tDir_node_dtor( tDir &dir )
+{
+	new tQueueList<tDir>::tQueueListObj( dir );
+}
+
+// FUNCTION: STARFLEETOP 0x00620a80 ??_GtQueueListObj@?$tQueueList@VtDir@@@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00620ab0
 tDir tDirIterParent::mNext( tDir dir )
 {
