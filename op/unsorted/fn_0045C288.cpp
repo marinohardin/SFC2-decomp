@@ -73,6 +73,21 @@ void fn_0045cbfa_list::fn_0045cbfa()
 	fn_0045cb86(iterator(m_4->next), iterator(m_4));
 }
 
+#include <new>
+
+// HYPOTHESIS: the element type is not recovered; only its copy constructor (0x004598d4) is called.
+struct fn_0045cf36_elem
+{
+	fn_0045cf36_elem(const fn_0045cf36_elem&);
+};
+
+// HYPOTHESIS: the library's _Construct for that element.
+// FUNCTION: STARFLEETOP 0x0045cf36
+void fn_0045cf36(fn_0045cf36_elem* _P, const fn_0045cf36_elem& _V)
+{
+	new ((void*)_P) fn_0045cf36_elem(_V);
+}
+
 // FUNCTION: STARFLEETOP 0x0045cf63
 fn_0045cf63_owner& fn_0045cf63_owner::fn_0045cf63(const fn_0045cf63_owner& other)
 {

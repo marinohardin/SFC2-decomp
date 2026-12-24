@@ -3,9 +3,51 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <string>
 #include "unsorted/fn_0055fe12_value.h"
 
 void fn_0055fde5(fn_0055fe12_value* _P, const fn_0055fe12_value& _V);
+
+// HYPOTHESIS: the operator[] of a map from string to a 4-byte value, whose insert is 0x005d0ed5;
+// the map's types beyond that are not known.
+struct fn_005d0d65_pair
+{
+	fn_005d0d65_pair(const std::string& a, int b) : first(a), second(b) {}
+
+	std::string first;
+	int second;
+};
+
+struct fn_005d0d65_node
+{
+	char m_0x00[0xc];
+	fn_005d0d65_pair m_0x0c;
+};
+
+struct fn_005d0d65_iterator
+{
+	fn_005d0d65_node* m_0x00;
+};
+
+struct fn_005d0d65_result
+{
+	fn_005d0d65_iterator first;
+	bool second;
+};
+
+class fn_005d0d65_map
+{
+public:
+	int& fn_005d0d65(const std::string& key);
+	fn_005d0d65_result fn_005d0ed5(const fn_005d0d65_pair& value);
+};
+
+// FUNCTION: STARFLEETOP 0x005d0d65
+int& fn_005d0d65_map::fn_005d0d65(const std::string& key)
+{
+	fn_005d0d65_result r = fn_005d0ed5(fn_005d0d65_pair(key, 0));
+	return r.first.m_0x00->m_0x0c.second;
+}
 
 // HYPOTHESIS: a reduced declaration of a tree: a node's three links.
 struct fn_005d0e0c_node
