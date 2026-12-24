@@ -10,6 +10,7 @@
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/tGameState.h"
 #include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_0048589c_Lock.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/fn_004d2797_owner.h"
 #include "unsorted/fn_004d27fa_owner.h"
@@ -17,6 +18,7 @@
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tStoresState.h"
 #include "unsorted/tSupplyDockShipInfo.h"
+#include "unsorted/tApplication.h"
 
 // HYPOTHESIS: a free function; nothing recovered here shows that it takes the state.
 void fn_0048575c();
@@ -36,16 +38,13 @@ template<> void tSingleAccessWrapper<std::map<std::string, float> >::Delete();
 // 0x00484d16 expands the destructor and stores the unwind state before each ~tOptex, which the
 // out-of-line copies (0x0048586d, 0x004858c4 in unsorted/fn_00485000.cpp) do not; the SDK's
 // template would make this unit emit second, differing copies of those two.
-template<class tPtrType> class fn_00484d16_wrapper
+template<class tPtrType> class fn_00484d16_wrapper : public fn_0048589c_Lock
 {
 public:
 	~fn_00484d16_wrapper()
 	{
 		((tSingleAccessWrapper<tPtrType> *)this)->Delete();
 	}
-
-	tPtrType *fpPointer;
-	tOptex fPointerOptex;
 };
 
 // HYPOTHESIS: control names in writable data: "SpacedockRadio", "Reset", one whose text is not
@@ -67,11 +66,13 @@ namespace tState_Namespace_SupplyDock
 class tState_SupplyDock : public tGameState
 {
 public:
+	tState_SupplyDock();
 	virtual ~tState_SupplyDock();
 	virtual bool vfunction2();
 	virtual void vfunction3();
 	virtual bool vfunction4();
 	virtual char *vfunction13();
+	virtual void vfunction15(c_0046aa10_message *param_1);
 
 	// HYPOTHESIS: members, called with this in ecx; what they return is not known.
 	void fn_00485137();
@@ -80,7 +81,9 @@ public:
 	void fn_0048565e();
 	void fn_0048573d();
 
-	char pad_0c[0x10 - 0x0c];
+	// HYPOTHESIS: a flag the constructor clears.
+	bool m_0c;
+	char pad_0d[0x10 - 0x0d];
 	// HYPOTHESIS: the owned ships' pages; m_7c counts them and m_b4 is the index of the shown one.
 	tSupplyDockShipInfo **m_10;
 	fn_004d2636_object m_14;
@@ -93,6 +96,12 @@ public:
 	long m_b4;
 	bool m_b8;
 };
+
+// FUNCTION: STARFLEETOP 0x00484ca1
+tState_SupplyDock::tState_SupplyDock()
+{
+	m_0c = false;
+}
 
 // FUNCTION: STARFLEETOP 0x00484cfa
 // FUNCTION: STARFLEETOP 0x00484d16
@@ -196,6 +205,49 @@ void tState_SupplyDock::vfunction3()
 				break;
 			}
 		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004850c6
+void tState_SupplyDock::vfunction15(c_0046aa10_message *param_1)
+{
+	switch (param_1->m_04)
+	{
+	case 0x106:
+		if (g_p008cc580->vfunction5("Debug", "DebugKeys", 0))
+			param_1->id = 0x10003;
+		break;
+	case 0x105:
+		if (g_p008cc580->vfunction5("Debug", "DebugKeys", 0))
+			param_1->id = 0x10002;
+		break;
+	case 0x103:
+		param_1->id = 0x10004;
+		break;
+	case 0x102:
+		param_1->id = 0x10000;
+		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004855da
+void tState_SupplyDock::fn_004855da(long ship)
+{
+	if (ship < m_7c && m_10[ship] != 0)
+	{
+		long panel = m_78;
+		if (ship == m_b4)
+		{
+			if (m_10[m_b4] != 0)
+				m_10[m_b4]->fn_00487d9b(1);
+		}
+		else if (m_b4 != -1 && m_10[m_b4] != 0)
+		{
+			panel = m_10[m_b4]->fn_00487ddd();
+			m_10[m_b4]->fn_00487d9b(0);
+		}
+		m_b4 = ship;
+		m_78 = m_10[ship]->fn_00487d25(panel);
 	}
 }
 

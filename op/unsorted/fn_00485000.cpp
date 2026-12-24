@@ -54,17 +54,17 @@ template<> tSingleAccessWrapper<std::map<std::string, double> >::~tSingleAccessW
 	Delete();
 }
 
-// HYPOTHESIS: a locked value; no name for the class is recovered. tState_SupplyDock holds two
-// members with a tOptex at +0x4.
-class fn_0048589c_Lock
-{
-public:
-	fn_0048589c_Lock();
+#include "unsorted/fn_0048589c_Lock.h"
 
-	// HYPOTHESIS: the member's type and meaning are not recovered.
-	long m00;
-	tOptex m04;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0048589c
 fn_0048589c_Lock::fn_0048589c_Lock()
