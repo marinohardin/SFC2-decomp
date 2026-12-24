@@ -24,6 +24,25 @@ public:
 template<> std::vector< nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo >::iterator std::vector< nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo >::erase( iterator _F, iterator _L );
 template<> void std::vector< nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo >::reserve( size_type _N );
 
+// MATCH-ONLY: the library's vector destructor for that element, written out so that the claim has
+// a line of its own.
+// FUNCTION: STARFLEETOP 0x005547f6
+template<>
+inline std::vector< nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit the destructor.
+#pragma inline_depth( 0 )
+void fn_emit_005547f6( std::vector< nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo > *v )
+{
+	v->~vector();
+}
+#pragma inline_depth()
+
 namespace nDataStore
 {
 

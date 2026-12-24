@@ -22,6 +22,24 @@ namespace std
 template<> void _Construct( tAICharacterParameters * _P, const tAICharacterParameters & _V );
 }
 
+// MATCH-ONLY: the library's vector destructor, written out so that the claim has a line of its own.
+// FUNCTION: STARFLEETOP 0x005521be
+template<>
+inline std::vector< tAICharacterParameters >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit the destructor.
+#pragma inline_depth( 0 )
+void fn_emit_005521be( std::vector< tAICharacterParameters > *v )
+{
+	v->~vector();
+}
+#pragma inline_depth()
+
 // The library's vector assignment, written out as a specialization so the copy's body sits here.
 // FUNCTION: STARFLEETOP 0x005521f3
 template<> std::vector<tAICharacterParameters>& std::vector<tAICharacterParameters>::operator=( const std::vector<tAICharacterParameters>& _X )

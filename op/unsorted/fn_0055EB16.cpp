@@ -8,6 +8,8 @@
 #include "unsorted/tNotify.h"
 #include "unsorted/fn_0055f15e_owner.h"
 #include "unsorted/nStoredProcedureArguments__tGetNotifies__tGetNotifiesResponse.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include <vector>
 
 void fn_0055ece2(tNotify* _P, const tNotify& _V);
 
@@ -39,6 +41,26 @@ fn_0055eb81_Member::fn_0055eb81_Member( const fn_0055eb81_Member& other )
 	to->first = std::allocator<tNotify>().allocate( from.size(), (void*)0 );
 	to->last = fn_0055eb16_ucopy( from.first, from.last, to->first );
 	to->limit = to->last;
+}
+
+// HYPOTHESIS: the stream output of the member at +0x10 of tGetNotifiesResponse, the library
+// vector's operator<< for tNotify under the name the tree calls it by.
+// FUNCTION: STARFLEETOP 0x0055ebb9
+nDataStore::tOutput& fn_0055ebb9( nDataStore::tOutput& output, const fn_0055eb81_Member& member )
+{
+	const std::vector< tNotify >& value = *(const std::vector< tNotify >*)&member;
+
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< tNotify >::const_iterator i = value.begin();
+		 i != value.end();
+		 i++ )
+	{
+		output << *i;
+	}
+
+	return output;
 }
 
 // HYPOTHESIS: the library's _Construct for a tNotify element.

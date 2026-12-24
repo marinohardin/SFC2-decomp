@@ -3,6 +3,26 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Tiger/tstring.h"
+
+// HYPOTHESIS: the class is not known; its destructor destroys the two strings.
+class fn_0045c288_owner
+{
+public:
+	~fn_0045c288_owner();
+
+	char	pad00[0x8];
+	tString	field_08;
+	char	pad30[0x34 - 0x8 - sizeof(tString)];
+	tString	field_34;
+};
+
+// FUNCTION: STARFLEETOP 0x0045c288
+fn_0045c288_owner::~fn_0045c288_owner()
+{
+	// The body is empty in the original: the compiler destroys the two members.
+}
+
 // HYPOTHESIS: a byte-sized flag; only the read is known.
 extern char g_0090bf20;
 
