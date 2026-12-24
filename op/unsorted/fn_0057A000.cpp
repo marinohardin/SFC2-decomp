@@ -71,14 +71,14 @@ struct fn_0057a5be_alloc {
 
 void fn_00583342(fn_0057a5be_alloc *alloc, fn_0057a5be_node *node);
 
-class fn_0057a5be_object {
-public:
-    void fn_0057a5be();
+#include "unsorted/fn_0057a5be_object.h"
+// The class is in unsorted/fn_0057a5be_object.h; empty lines keep the line numbers.
 
-    int field_0;
-    fn_0057a5be_node *field_4;
-    int field_8;
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057a5be
 void fn_0057a5be_object::fn_0057a5be()
@@ -174,16 +174,16 @@ public:
     int field_48;
 };
 
-class fn_0057a66b_vector {
-public:
-    void fn_0057a66b();
-    fn_0057a66b_value *fn_0057a6af(fn_0057a66b_value *first, fn_0057a66b_value *last);
+#include "unsorted/fn_0057a66b_vector.h"
+// The class is in unsorted/fn_0057a66b_vector.h; empty lines keep the line numbers.
 
-    int field_0;
-    fn_0057a66b_value *field_4;
-    fn_0057a66b_value *field_8;
-    fn_0057a66b_value *field_c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057a66b
 void fn_0057a66b_vector::fn_0057a66b()
