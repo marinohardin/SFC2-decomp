@@ -10,6 +10,7 @@
 #include "Tiger/tstring.h"
 #include "unsorted/tActionBase.h"
 #include "unsorted/fn_004832b3_elem.h"
+#include "unsorted/tPlayingTeamInfo.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_004832a6_owner
@@ -141,4 +142,48 @@ template<> std::pair< std::_Tree< tString, std::pair<const tString, tEventAction
 	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
 		return (_Pairib(_Insert(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
+}
+
+// MATCH-ONLY: declared only, so that the library's _Construct stays a call.
+namespace std { template<> void _Construct( tPlayingTeamInfo* _P, const tPlayingTeamInfo& _V ); }
+
+// The library's vector::insert( iterator, size_type, const T& ) for tPlayingTeamInfo.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00483784
+template<> void std::vector< tPlayingTeamInfo >::insert( iterator _P, size_type _M, const tPlayingTeamInfo& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; the specialization of 0x00483784 is inline, and this makes VC6 emit it.
+void fn_00483784_use( std::vector< tPlayingTeamInfo >* v, const tPlayingTeamInfo& value )
+{
+	void (std::vector< tPlayingTeamInfo >::*insert)( tPlayingTeamInfo*, unsigned int, const tPlayingTeamInfo& ) = &std::vector< tPlayingTeamInfo >::insert;
+	(v->*insert)( v->end(), 1, value );
 }

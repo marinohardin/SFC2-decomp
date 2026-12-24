@@ -19,3 +19,53 @@ int fn_0054af61_owner::fn_0054af61(int a1)
 {
 	return fn_0054afd5(m_8, 1, a1);
 }
+
+#include <vector>
+#include "unsorted/tMetaMapHex.h"
+
+void fn_0054b24c(tMetaMapHex* _P, const tMetaMapHex& _V);
+
+// MATCH-ONLY: the original's construct() for this element is fn_0054b24c; the library's _Construct
+// forwards to it.
+namespace std { template<> inline void _Construct( tMetaMapHex* _P, const tMetaMapHex& _V ) { fn_0054b24c( _P, _V ); } }
+
+// The library's vector::insert( iterator, size_type, const T& ) for tMetaMapHex.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0054afd5
+template<> void std::vector< tMetaMapHex >::insert( iterator _P, size_type _M, const tMetaMapHex& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; the specialization of 0x0054afd5 is inline, and this makes VC6 emit it.
+void fn_0054afd5_use( std::vector< tMetaMapHex >* v, const tMetaMapHex& value )
+{
+	void (std::vector< tMetaMapHex >::*insert)( tMetaMapHex*, unsigned int, const tMetaMapHex& ) = &std::vector< tMetaMapHex >::insert;
+	(v->*insert)( v->end(), 1, value );
+}
