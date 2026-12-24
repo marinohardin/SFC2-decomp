@@ -47,13 +47,12 @@ class tObject_008f5118
 };
 extern tObject_008f5118 g_008f5118;
 
-// HYPOTHESIS: a node of the list a 0x14-byte element holds; the value is at +0xc.
-struct tListNode_004cf9b3
-{
-	tListNode_004cf9b3 *fpNext;
-	char pad_04[8];
-	char *fpValue;
-};
+#include "unsorted/tObject_004cf9b3.h"
+
+
+
+
+
 
 // The iterator advanced by 0x00450ce5; empty lines keep the line numbers.
 #include "unsorted/tListIterator_004cf9b3.h"
@@ -77,27 +76,27 @@ class tNotifiee;
 // have folded several instantiations into one copy; the arrays are declared with the
 // instantiation whose constructor the exe's other callers name.
 
-// MATCH-ONLY: a view of one of those sets, kept from before they were known to be sets, so
-// that tSFCPlayer::vfunction2, vfunction108, vfunction109, vfunction69 and vfunction72 keep
-// their bytes and their callees' symbols: they reach the tree's head at +0x4 and its count at
-// +0x10 through the inline accessors below and call the tree's members (0x004d1c60, 0x004d1bcf)
-// through stand-in declarations. The set's own members are not tried in their place yet.
-class tObject_004cf9b3
-{
-	public:
-		void fn_004d1c60(tListIterator_004cf9b3 *result, tListIterator_004cf9b3 first, tListIterator_004cf9b3 last);
-		void fn_004d1bcf(tListIterator_004cf9b3 *result, tListIterator_004cf9b3 position, char **value);
-		void fn_00599af1(tListIterator_004cf9b3 *result, char *const &key);
-		int size();
-		tListIterator_004cf9b3 begin();
-		tListIterator_004cf9b3 end();
+// tObject_004cf9b3 is in unsorted/tObject_004cf9b3.h; empty lines keep the line numbers.
 
-	public:
-		char m_00[4];
-		tListNode_004cf9b3 *m_04;
-		char m_08[8];
-		int m_10;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the original inlines these accessors; the list looks like a container whose head
 // node is at +0x04 and whose element count is at +0x10.
@@ -113,12 +112,12 @@ inline tListIterator_004cf9b3 tObject_004cf9b3::begin()
 	return i;
 }
 
-inline tListIterator_004cf9b3 tObject_004cf9b3::end()
-{
-	tListIterator_004cf9b3 i;
-	i.fpNode = m_04;
-	return i;
-}
+// end() is in unsorted/tObject_004cf9b3.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // MATCH-ONLY: one set of the arrays seen through tObject_004cf9b3 (above).
 inline tObject_004cf9b3 &View(std::set<tNotifiee *> &aSet)

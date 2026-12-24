@@ -64,6 +64,43 @@
 
 
 
+#include "unsorted/fn_00715500_Object.h"
+#include "unsorted/fn_004d2143_tree.h"
+#include "unsorted/tObject_004cf9b3.h"
+
+// FUNCTION: STARFLEETOP 0x0059918c
+fn_0059918c_entry::fn_0059918c_entry() :
+	m04(),
+	m44()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005991db ??1fn_0059918c_entry@@QAE@XZ
+
+// FUNCTION: STARFLEETOP 0x00599224
+fn_0059918c_entry& fn_0059918c_entry::fn_00599224( const fn_0059918c_entry& other )
+{
+	m00 = other.m00;
+	m04 = other.m04;
+	((fn_00715500_Object*)&m14)->fn_00715500( (int32u)&other.m14 );
+	m44 = other.m44;
+	m54 = other.m54;
+	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x00599aa1 ??1fn_00599aa1_entry@@QAE@XZ
+
+// The library's find on that tree; tSFCPlayer reaches the same code through a set.
+// HYPOTHESIS: the original most likely returns the iterator by value: it reads the node before the
+// result pointer, this form reads them the other way round. The callers' signature is kept.
+// FUNCTION: STARFLEETOP 0x00599af1
+void tObject_004cf9b3::fn_00599af1( tListIterator_004cf9b3 *result, char *const &key )
+{
+	tListIterator_004cf9b3 p;
+	p.fpNode = (tListNode_004cf9b3*)((fn_004d2143_tree*)this)->fn_004d2143( *(const unsigned long*)&key );
+	*result = (p.fpNode == end().fpNode || key < p.fpNode->fpValue) ? end() : p;
+}
+
 // HYPOTHESIS: the iterator's increment, the library's _Inc.
 // FUNCTION: STARFLEETOP 0x00599b2b
 void fn_00599c87_tree::iterator::fn_00599b2b()

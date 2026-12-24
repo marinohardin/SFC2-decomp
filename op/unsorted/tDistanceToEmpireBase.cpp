@@ -7,7 +7,7 @@
 tThreadState *fn_005d4c97();
 
 #include "unsorted/tDistanceToEmpireBase.h"
-
+#include "unsorted/tEmpireEconomicStatus.h"
 
 
 
@@ -98,6 +98,20 @@ tDistanceToEmpireBase::tDistanceToEmpireBase( const tDistanceToEmpireBase& other
 	tOptex::tGuard guard( &m18 );
 	fn_005b63e9( other );
 	guard.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005b63e9
+tDistanceToEmpireBase& tDistanceToEmpireBase::fn_005b63e9( const tDistanceToEmpireBase& other )
+{
+	tOptex::tGuard guard( &m18 );
+	if( this != &other )
+	{
+		m0c = ((tDistanceToEmpireBase&)other).fn_005b649e();
+		m10 = ((tDistanceToEmpireBase&)other).fn_005b64dc();
+		m14 = ((tEmpireEconomicStatus*)&other)->fn_005b681f();
+	}
+	guard.Leave();
+	return *this;
 }
 
 // FUNCTION: STARFLEETOP 0x005b62f2
