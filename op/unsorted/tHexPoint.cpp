@@ -6,6 +6,14 @@
 #include "unsorted/fn_005b69e9_element.h"
 #include "unsorted/tCurrentTime.h"
 
+// FUNCTION: STARFLEETOP 0x005b693b
+tHexPoint::tHexPoint()
+	: nDataStore::tStreamable(0)
+{
+	m_0c = -1;
+	m_10 = -1;
+}
+
 // FUNCTION: STARFLEETOP 0x005b6973
 tHexPoint::tHexPoint(const tHexPoint &other)
 {
