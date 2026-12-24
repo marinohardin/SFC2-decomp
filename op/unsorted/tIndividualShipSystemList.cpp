@@ -194,3 +194,15 @@ float tIndividualShipSystemList::vfunction32(int param_1)
         return m4c8;
     return 0.0f;
 }
+
+// HYPOTHESIS: slot 28; the local names. m4ec and m410 get the number, m510 and m434 five more.
+// FUNCTION: STARFLEETOP 0x004542c4
+void tIndividualShipSystemList::vfunction28(int param_1)
+{
+    float value = (float)param_1;
+    (&m4ec)->vfunction4(value);
+    float raised = (float)(param_1 + 5);
+    (&m510)->vfunction4(raised);
+    (&m410)->vfunction4(value);
+    (&m434)->vfunction4(raised);
+}

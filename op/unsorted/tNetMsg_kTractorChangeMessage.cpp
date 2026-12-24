@@ -8,6 +8,46 @@
 
 extern tEntityMgr g_008e1060;
 
+// HYPOTHESIS: tells the held target that the beam is off.
+// FUNCTION: STARFLEETOP 0x00454eca
+void tTractorSystem::fn_00454eca()
+{
+	tNetMsg_kTractorChangeMessage msg;
+	msg.fID = field_124;
+	msg.fOn = false;
+	msg.fValue = false;
+	gNetControl.mQueueMsg(&msg, 0x11, vfunction37(), 0.0);
+}
+
+// HYPOTHESIS: tells the present holder that its beam is off, and forgets it.
+// FUNCTION: STARFLEETOP 0x00454f0a
+void tTractorSystem::fn_00454f0a()
+{
+	tNetMsg_kTractorChangeMessage msg;
+	msg.fID = vfunction37();
+	msg.fOn = false;
+	msg.fValue = false;
+	gNetControl.mQueueMsg(&msg, 0x11, field_144, 0.0);
+	field_144 = -1;
+	field_148 = -1;
+}
+
+// HYPOTHESIS: sends the target the beam's present strength and plays a sound.
+// FUNCTION: STARFLEETOP 0x00454f5b
+void tTractorSystem::fn_00454f5b()
+{
+	tNetMsg_kTractorChangeMessage msg;
+	msg.fID = field_124;
+	msg.fOn = true;
+	int strength = field_c4;
+	// MATCH-ONLY: the low byte of the strength goes in as it is; a conversion to fValue's bool
+	// would test it for zero.
+	(char &)msg.fValue = (char)strength;
+	field_e0 = strength;
+	gNetControl.mQueueMsg(&msg, 0x11, vfunction37(), 0.0);
+	g_0084b47c->vfunction7(0x2c, vfunction37());
+}
+
 // FUNCTION: STARFLEETOP 0x00454fc9
 int fn_00454fc9_Object::fn_00454fc9()
 {
@@ -51,6 +91,22 @@ void fn_00454fc9_Object::fn_00455058(float value)
 	tMinMaxFloat *target = &fieldE4;
 	target->vfunction3(level + 0.5);
 	fn_00454fe1();
+}
+
+// FUNCTION: STARFLEETOP 0x0045508f
+unsigned tTractorSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
+{
+	tRepairableShipSystem::mStreamOutSystemSpecificData(s, aFlags, mode);
+	if ((aFlags & 8) > 0)
+		aFlags = vfunction24((int)&s, aFlags, mode);
+	else if ((aFlags & 0x20) > 0)
+	{
+	}
+	else if ((aFlags & 0x80) > 0)
+		aFlags = vfunction24((int)&s, aFlags, mode);
+	else if ((aFlags & 0x40) > 0)
+		aFlags = vfunction24((int)&s, aFlags, mode);
+	return aFlags;
 }
 
 // HYPOTHESIS: at intervals, lets go when the ship cannot hold a beam, brings the beams in line
