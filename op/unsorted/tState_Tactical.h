@@ -172,6 +172,7 @@ public:
 	// HYPOTHESIS: 0x004b35db keeps ecx live up to its call of 0x004bc55a, which it makes
 	// without loading ecx: both are members of one class, and the class is only a guess.
 	void fn_004b35db(long *event);
+	void fn_004b362e(long *event);
 	void fn_004b3758(long *event);
 	void fn_004b3793(long *event);
 	void fn_004b37ce(long *event);

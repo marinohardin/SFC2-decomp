@@ -4,7 +4,9 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Tiger/tvectormath.h"
+#include "Tiger/tstring.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tValueI.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tState_Tactical.h"
 #include <stdlib.h>
@@ -47,6 +49,31 @@ extern const char g_00852424[];
 extern const char *g_0084c540[];
 extern const char *g_0084d1c8[];
 void fn_004bf8d6();
+
+// HYPOTHESIS: the same table from its first word: pairs of a control name and its group.
+extern const char *g_00850fe8[188][2];
+void fn_004bf887();
+
+namespace tState_Namespace_Tactical
+{
+
+// Registers the tactical state's controls and binds its values; 0x004af94b undoes it. A member
+// although it never reads ecx: slot 1 (0x004ab0f1) loads the state into ecx for the call.
+// FUNCTION: STARFLEETOP 0x004af80d
+void tState_Tactical::fn_004af80d()
+{
+	int i;
+	for (i = 0; i < 188; i++)
+		fn_004d35e3( g_00850fe8[i][0], g_00850fe8[i][1], 0 );
+	fn_004d35ac( new tValueI<tString>, g_00852424 );
+	for (i = 0; g_0084c540[i] != 0; i++)
+		fn_004d35ac( new tValueI<tString>, g_0084c540[i] );
+	for (i = 0; g_0084d1c8[i] != 0; i++)
+		fn_004d35ac( new tValueI<tString>, g_0084d1c8[i] );
+	fn_004bf887();
+}
+
+}	// namespace tState_Namespace_Tactical
 
 // FUNCTION: STARFLEETOP 0x004af94b
 void fn_004af94b()
