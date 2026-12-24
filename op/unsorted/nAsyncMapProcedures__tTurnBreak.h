@@ -1,7 +1,7 @@
 //	nAsyncMapProcedures__tTurnBreak.h
 //
 //	Name from the exe's RTTI (.?AVtTurnBreak@nAsyncMapProcedures@@): the map server's turn break
-//	procedure. Constructor 0x005b4368, vftable 0x007b4144. Its members are defined in
+//	procedure. Constructor 0x005b431c, vftable 0x007b4144. Its members are defined in
 //	unsorted/nAsyncMapProcedures__tTurnBreak.cpp.
 //
 #if !defined( nAsyncMapProcedures__tTurnBreak_h )
@@ -12,6 +12,9 @@
 #include "Switch/AsyncProcedure.h"
 #include "unsorted/tPoliticalTensionMatrix.h"
 #include "unsorted/c_00546027.h"
+#include "unsorted/nStoredProcedureArguments__tTurnAnnouncement.h"
+
+class tMapRelayS;
 
 // HYPOTHESIS: the owner of 0x005bbbcb, the object at tTurnBreak +0xb0, is not recovered.
 class fn_005bbbcb_Object
@@ -26,6 +29,14 @@ public:
 namespace nAsyncMapProcedures { class tTurnBreak : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// HYPOTHESIS: the map relay (0x005c142b) passes itself and its member at +0xd4.
+		tTurnBreak( tMapRelayS* relay, void* ctlr );
+		// The callbacks the constructor registers for the messages 1 to 5.
+		void fn_005b4520( const nDataStore::tBuffer* buffer );
+		void fn_005b45d6( const nDataStore::tBuffer* buffer );
+		void fn_005b4830( const nDataStore::tBuffer* buffer );
+		void fn_005b4932( const nDataStore::tBuffer* buffer );
+		void fn_005b49a3( const nDataStore::tBuffer* buffer );
 		void fn_005b46d2();
 		int fn_005b4775( int32u param_1 );
 		void fn_005b48c5();
@@ -33,18 +44,21 @@ namespace nAsyncMapProcedures { class tTurnBreak : public nSwitch::tAsyncProcedu
 		void fn_005b49ab();
 
 	private:
-		// HYPOTHESIS: base and member layout inferred from constructor 0x005b4368,
-		// vtable 0x007b4144 and the 0xc4-byte object size.
-		char field_44[0x08];
+		// HYPOTHESIS: base and member layout inferred from constructor 0x005b431c,
+		// vtable 0x007b4144 and the 0xf4-byte object size.
+		tMapRelayS* field_44;
+		tSmartPtr<tObject_005d3679> field_48;
 		tSmartPtr<tObject_005d3679> field_4c;
 		tPoliticalTensionMatrix field_50;
 		fn_005bbbcb_Object* field_b0;
-		// HYPOTHESIS: a turn announcement, as at +0x9c of the economy server's tTurnBreak.
-		char field_b4[0x10];
+		// The storage of an nStoredProcedureArguments::tTurnAnnouncement: the constructor calls
+		// 0x0054f40b on it. Declared as bytes because 0x005b49ab casts the member itself to a
+		// pointer; as a tTurnAnnouncement that body has to take its address (&field_b4).
+		char field_b4[ sizeof( nStoredProcedureArguments::tTurnAnnouncement ) ];
 	};
 }
 
-// HYPOTHESIS: 0xc4 from the constructor's member offsets only.
-typedef char nAsyncMapProcedures_tTurnBreak_size_is_0xc4[ sizeof( nAsyncMapProcedures::tTurnBreak ) == 0xc4 ? 1 : -1 ];
+// 0xf4: what the map relay's factory (0x005c142b) allocates.
+typedef char nAsyncMapProcedures_tTurnBreak_size_is_0xf4[ sizeof( nAsyncMapProcedures::tTurnBreak ) == 0xf4 ? 1 : -1 ];
 
 #endif
