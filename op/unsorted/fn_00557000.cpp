@@ -16,6 +16,16 @@ void fn_00557180(nDatabase::tID* _P, int32u _V)
 	new ((void*)_P) nDatabase::tID(_V);
 }
 
+// MATCH-ONLY: never called; it makes VC6 emit tAuctionItem's implicit copy constructor
+// (0x00557200). Turning inlining off here would also turn it off inside that constructor.
+void fn_00557200_use( tAuctionItem* p, const tAuctionItem& item )
+{
+	new ((void*)p) tAuctionItem( item );
+}
+
+// The copy constructor is implicit.
+// FUNCTION: STARFLEETOP 0x00557200 ??0tAuctionItem@@QAE@ABV0@@Z
+
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
 #pragma inline_depth(0)
 void fn_005572ff_use( fn_005572ff_Pair* pair )
