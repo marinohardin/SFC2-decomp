@@ -7,9 +7,12 @@
 
 #pragma once
 
+#include <map>
+#include <string>
 #include <vector>
 
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/fn_004859f4_tree.h"	// the destructor of the map below
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
 // HYPOTHESIS: the owning class and the lookup table are not recovered; a tree
@@ -53,6 +56,10 @@ namespace nStoredProcedureArguments
 	{
 	public:
 		tRepairShipsRequest();
+		// 0x005594c9 and 0x0055956e. The first two parameters go to the base constructor
+		// 0x00716370; the others are copied into +0x18, +0x28 and +0x38.
+		tRepairShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const std::vector<nDatabase::tID>& param_4 );
+		tRepairShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const std::vector<nDatabase::tID>& param_4, const std::map< std::string, double >& param_5 );
 		virtual ~tRepairShipsRequest();
 		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
 		tRepairShipsRequest* scalar_deleting_destructor( unsigned char flags );
@@ -66,9 +73,13 @@ namespace nStoredProcedureArguments
 		// tKillShipsRequest's getter.
 		const std::vector<nDatabase::tID>& fn_005596e9() const;
 
-		std::vector<nDatabase::tID> m_18;
-		// HYPOTHESIS: the rest (the character ID and the repair rates at +0x38) is not known.
-		char m_28[0x48 - 0x28];
+		// The character's ID and the IDs of the ships.
+		nDatabase::tID m_18;
+		std::vector<nDatabase::tID> m_28;
+		// HYPOTHESIS: the repair rates that tRepairRates reads. The key type is not recovered:
+		// 0x005596ed looks up a ship's ID, but the symbol table names the tree's initializer
+		// (0x004857c8) for std::string keys, as in tSellShipRequest.
+		std::map< std::string, double > m_38;
 	};
 
 };
