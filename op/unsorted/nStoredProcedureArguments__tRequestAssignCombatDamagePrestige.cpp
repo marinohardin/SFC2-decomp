@@ -5,6 +5,12 @@
 
 #include "unsorted/nStoredProcedureArguments__tRequestAssignCombatDamagePrestige.h"
 
+// FUNCTION: STARFLEETOP 0x0054e8d5
+nStoredProcedureArguments::tRequestAssignCombatDamagePrestige::tRequestAssignCombatDamagePrestige()
+	: field_0c( 0 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0054e966
 nStoredProcedureArguments::tRequestAssignCombatDamagePrestige::~tRequestAssignCombatDamagePrestige()
 {
