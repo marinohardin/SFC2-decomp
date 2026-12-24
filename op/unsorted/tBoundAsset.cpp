@@ -9,8 +9,9 @@ tBoundAsset::tBoundAsset()
 
 // MATCH-ONLY: the destructor is implicit: its body is the base class's. Only its scalar deleting
 // destructor is claimed.
+// It is inline, as in the units that expand it.
 // FUNCTION: STARFLEETOP 0x00678250
-tBoundAsset::~tBoundAsset()
+inline tBoundAsset::~tBoundAsset()
 {
 }
 

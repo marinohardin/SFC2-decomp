@@ -10,7 +10,16 @@ inline tNotifier::tNotifier()
 {
 }
 
+// MATCH-ONLY: inline, as the other units that need the body define it.
 // FUNCTION: STARFLEETOP 0x00436633
-tValueBase::tValueBase()
+inline tValueBase::tValueBase()
 {
 }
+
+// MATCH-ONLY: never called; makes VC6 emit the constructor above out of line.
+#pragma inline_depth( 0 )
+tValueBase *fn_00436633_use()
+{
+	return new tValueBase;
+}
+#pragma inline_depth()
