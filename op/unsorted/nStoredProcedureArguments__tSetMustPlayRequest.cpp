@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy (0x0042a31c)
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseID.h"
 #include "Common/DataStore/DataStoreOutput.h"

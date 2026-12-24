@@ -5,6 +5,11 @@
 #define DATASTORE_OUT_OF_LINE_WRITE
 #define DATASTORE_OUT_OF_LINE_GET
 #define DATASTORE_OUT_OF_LINE_READ_STRING
+// MATCH-ONLY: the buffer's vector is destroyed through the folded 0x00571a7a.
+#include "unsorted/fn_005d6617_bytes.h"
+#define DATASTORE_BUFFER_VECTOR fn_005d6617_bytes
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
 
@@ -18,6 +23,7 @@
 #include "unsorted/c_004280f1.h"
 #include "unsorted/c_00546027.h"
 #include "unsorted/fn_00573a8a_Object.h"
+#include "unsorted/fn_0053f5ad_owner.h"
 
 // The SDK's inline destructors of the buffer and its writer, expanded into the SQL functions
 // below as in the original.
@@ -117,11 +123,11 @@ void tShip::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
 
 	output << field_0x100;
 	fn_00573882()->fn_00573978( SQL, &buffer, 0 );
-	buffer.Clear();
+	( (fn_0053f5ad_owner*)( (char*)&buffer + 0x08 ) )->fn_0053f461();	// buffer.Clear(), expanded (0x0053f461)
 
 	output << field_0x30c;
 	fn_00573882()->fn_00573978( SQL, &buffer, 0 );
-	buffer.Clear();
+	( (fn_0053f5ad_owner*)( (char*)&buffer + 0x08 ) )->fn_0053f461();	// buffer.Clear(), expanded (0x0053f461)
 
 	*SQL << field_0x430 << ") ";
 }
@@ -146,19 +152,18 @@ void tShip::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 
 	output << field_0x100;
 	fn_00573882()->fn_00573a8a( SQL, "StoresSize", "Stores", buffer, 0 );
-	buffer.Clear();
+	( (fn_0053f5ad_owner*)( (char*)&buffer + 0x08 ) )->fn_0053f461();	// buffer.Clear(), expanded (0x0053f461)
 
 	output << field_0x30c;
 	fn_00573882()->fn_00573a8a( SQL, "OfficersSize", "Officers", buffer, 0 );
-	buffer.Clear();
+	( (fn_0053f5ad_owner*)( (char*)&buffer + 0x08 ) )->fn_0053f461();	// buffer.Clear(), expanded (0x0053f461)
 
 	*SQL << "Flags=" << field_0x430;
 }
 
-inline void nDataStore::tBuffer::Clear()
-{
-	fBuffer.clear();
-}
+// MATCH-ONLY: tBuffer::Clear (0x0053efc7) has no body here; VC6 would expand the calls the original
+// makes out of line. The calls the original expanded are written so above.
+
 
 // FUNCTION: STARFLEETOP 0x0054601b
 const char* tShip::SQLTableName() const
