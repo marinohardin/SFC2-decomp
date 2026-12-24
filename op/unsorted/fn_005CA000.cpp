@@ -6,15 +6,24 @@
 #include <functional>
 #include <map>
 #include <new>
+#include <string.h>
 #include <vector>
 
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/tChatChannel.h"
 #include "unsorted/fn_005717f7_vector.h"
+#include "Common/Crypto/CRC32.h"
 #include "Common/Log/LogStream.h"
+#include "unsorted/c_00546027.h"
+#include "unsorted/fn_00591764_owner.h"
+#include "unsorted/fn_005c954a_owner.h"
 #include "unsorted/fn_005c9767_owner.h"
 #include "unsorted/fn_0052aad3_Iterator.h"
 #include "unsorted/nChat__tChannelSeed.h"
+#include "unsorted/tChatCtlrS.h"
+#include "unsorted/tCurrentTime.h"
+#include "unsorted/tMetaMapControl.h"
+#include "unsorted/tSpecEntry.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -75,6 +84,55 @@ void fn_005c9767_owner::fn_005ca06f(int a1, nChat::tChannelSeed & seed)
 	fn_006c2890(a1, seed.fn_005c8ab2().c_str(), 0, &m_4c, fn_005ca57f, this, 1);
 }
 
+// HYPOTHESIS: the callbacks handed to 0x006c2710, with the object they are handed in the last word;
+// the one that is set is an empty function, folded at 0x005d80e0. Their parameters are not known.
+struct fn_005ca0ea_callbacks
+{
+	void	(*m_00)( void* );
+	void	(*m_04)( void* );
+	void	(*m_08)( void* );
+	void	(*m_0c)( void* );
+	void*	m_10;
+};
+
+void fn_005d80e0( void* );
+long __fastcall fn_005c7fb7( tCurrentTime* param_1 );
+// HYPOTHESIS: two callbacks, handed over by address only; their parameters are not known.
+void fn_005ca457();
+void fn_005ca48e();
+// HYPOTHESIS: a C library call that connects to the chat server; parameter types are inferred
+// from the pushes.
+extern "C" long fn_006c2710( const char* server, long port, const char* a3, const char* a4,
+	const char* a5, fn_005ca0ea_callbacks* callbacks, void (*a7)(), void (*a8)(), void* param, int a10 );
+
+// Reads the nChat::tServerInfo at +0x7c, whose getters are folded with other classes' and are
+// called by the names they are claimed with.
+// FUNCTION: STARFLEETOP 0x005ca0ea
+long fn_005c954a_owner::fn_005ca0ea()
+{
+	fn_005ca0ea_callbacks callbacks;
+	memset( &callbacks, 0, sizeof( callbacks ) );
+	callbacks.m_08 = fn_005d80e0;
+	callbacks.m_10 = this;
+	return fn_006c2710( ( (const std::string*)( (c_00427db2*)m_7c )->fn_0055e60f() )->c_str(),
+		fn_005c7fb7( (tCurrentTime*)m_7c ),
+		( (tSpecEntry*)m_7c )->fn_0055d2b3().c_str(),
+		( (const std::string*)( (fn_00591764_owner*)m_7c )->fn_00591764() )->c_str(),
+		( (const std::string&)( (tMovementArrow*)m_7c )->fn_005eae6e() ).c_str(),
+		&callbacks, fn_005ca48e, fn_005ca457, this, 1 );
+}
+
+// FUNCTION: STARFLEETOP 0x005ca1ab
+unsigned long tChatCtlrS::fn_005ca1ab( const std::string& name )
+{
+	char* buffer = new char[name.size()];
+	strncpy( buffer, name.c_str(), name.size() );
+	tCRC32 crc;
+	unsigned long result = crc.UpdateCRC( tCRC32::kDefaultSeed, buffer, name.size() );
+	delete[] buffer;
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x005ca22f
 void fn_005c9767_owner::fn_005ca22f(int a1)
 {
@@ -82,6 +140,28 @@ void fn_005c9767_owner::fn_005ca22f(int a1)
 	fn_0052aad3_Iterator it;
 	for (it.ptr = m_c->left; it.ptr != m_c; it.fn_0052aad3())
 		fn_006c2840(*(int*)((char*)it.ptr + 0xc));
+}
+
+// HYPOTHESIS: a C library call that sends a chat channel a message; parameter types are inferred
+// from the pushes.
+extern "C" void fn_006c2950( int32 chat, const char* channel, const char* message, int a4 );
+
+// FUNCTION: STARFLEETOP 0x005ca294
+void tChatCtlrS::fn_005ca294( int32u context )
+{
+	tOptex::tGuard guard( &m_14c );
+	int count = 0;
+	fn_0052aad3_Iterator it;
+	for ( it.ptr = (fn_0052aad3_Node*)m_008.m_head->left; it.ptr != (fn_0052aad3_Node*)m_008.m_head; it.fn_0052aad3() )
+	{
+		// The node's value: the chat connection and the vector of its channel seeds.
+		std::vector<nChat::tChannelSeed*>::iterator seed = ( (std::vector<nChat::tChannelSeed*>*)( (char*)it.ptr + 0x10 ) )->begin();
+		for ( ; seed != ( (std::vector<nChat::tChannelSeed*>*)( (char*)it.ptr + 0x10 ) )->end(); ++seed )
+		{
+			fn_006c2950( *(int32*)( (char*)it.ptr + 0xc ), (*seed)->fn_005c8ab2().c_str(), "SystemServerWaveFormInterval", 2 );
+			++count;
+		}
+	}
 }
 
 // HYPOTHESIS: the object's class is unknown; the callee takes five dword arguments.
