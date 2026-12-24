@@ -1,6 +1,32 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0047EAAD.cpp
 // Functions: 0x0047eaad to 0x0047eb5d, 3 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "Tiger/tstring.h"
+#include "unsorted/tValueI.h"
+#include "unsorted/fn_004D3143.h"
+#include "Source/states/tState_Namespace_SingleCampaignSelector__tState_SingleCampaignSelector.h"
+
+// HYPOTHESIS: eight pairs of a control name and its group.
+extern const char *g_0084a418[8][2];
+
+// FUNCTION: STARFLEETOP 0x0047eaad
+void tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::fn_0047eaad()
+{
+	for (int i = 0; i < 8; i++)
+		fn_004d35e3( g_0084a418[i][0], g_0084a418[i][1], 0 );
+	fn_004d35ac( new tValueI<tString>, "VersionString" );
+}
+
+// HYPOTHESIS: unbinds what 0x0047eaad binds; it reads no `this`, so it is written as a free
+// function.
+void fn_0047eb28();
+
+// FUNCTION: STARFLEETOP 0x0047eb28
+void fn_0047eb28()
+{
+	for (int i = 0; i < 8; i++)
+		fn_004d35fa( g_0084a418[i][1] );
+	delete fn_004d35bf( "VersionString", false );
+}

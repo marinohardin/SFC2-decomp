@@ -10,6 +10,12 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/fn_004587a5_Object.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/c_0043127f_node.h"
+#include "unsorted/tEntityMgr.h"
+
+class tObject;
 
 // Pointers to the state names "SingleCampaignSelector" and "SelectGame".
 extern const char *g_00849e98;
@@ -19,10 +25,12 @@ extern const char *g_00849ea0[16][2];
 extern char g_00849f20[];
 extern int gValue_0090bf1c;
 extern char g_0096ecf8[];
+extern tEntityMgr g_008e1060;
 
 char __fastcall fn_00529741(char *data);
 char __fastcall fn_0052974e(char *data);
 char fn_0046a713();
+bool fn_0046a62d( char *name );
 void fn_0047c021();
 
 // HYPOTHESIS: tState_Namespace_Setup is a namespace, and the state derives from tGameState as
@@ -34,6 +42,7 @@ public:
 	// vtable of this class, as only VC6's implicit one does.
 	virtual bool vfunction2();	// slot 1
 	virtual void vfunction3();	// slot 2
+	virtual bool vfunction4();	// slot 3
 	virtual char *vfunction13();	// slot 12
 	// HYPOTHESIS: a member of this state (it takes this in ecx); the symbol table gives it no class.
 	bool fn_0047c08a();
@@ -73,6 +82,23 @@ bool tState_Namespace_Setup::tState_Setup::vfunction2()
 		msg.id = 0x10006;
 		fn_0046aa2b( &msg );
 	}
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0047bd6f
+bool tState_Namespace_Setup::tState_Setup::vfunction4()
+{
+	for (int i = 0; i < 16; i++)
+		fn_004d35fa( g_00849ea0[i][1] );
+	fn_004d32c4( vfunction13() );
+	while (!((std::vector< void * > *)&m_14)->empty())
+	{
+		fn_004d32c4( (const char *)*(m_14.m_last - 1) );
+		// MATCH-ONLY: pop_back through the vector of pointers whose erase the linker kept (0x00603dee).
+		((std::vector< void * > *)&m_14)->pop_back();
+	}
+	// MATCH-ONLY: the same for the range erase (0x00425ed6), kept as a vector of tObject pointers'.
+	((std::vector< tObject * > *)&m_14)->erase( (tObject **)m_14.m_first, (tObject **)m_14.m_last );
 	return true;
 }
 
@@ -162,6 +188,35 @@ void tState_Namespace_Setup::tState_Setup::vfunction3()
 			}
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0047c021
+void fn_0047c021()
+{
+	g_0090bf18.fn_0045a51a();
+	for (c_0043127f_node *node = gNetControl.fn_00431551(); node; node = node->next)
+	{
+		if (node->field_94)
+			g_0090bf18.fn_0045a837( "assets/maps/testmap.bmp", "Intercept", node->field_68 );
+	}
+	int id = g_008e1060.mGetNextPlayerID();
+	gObject_0092deb4->vfunction10( id, 0, 0 );
+	fn_0046a62d( "powerup" );
+}
+
+// FUNCTION: STARFLEETOP 0x0047c08a
+bool tState_Namespace_Setup::tState_Setup::fn_0047c08a()
+{
+	fn_004d3340( m_10 );
+	m_10 = (const char *)*(m_14.m_last - 1);
+	// MATCH-ONLY: pop_back through the vector of pointers whose erase the linker kept (0x00603dee).
+	((std::vector< void * > *)&m_14)->pop_back();
+	if (m_10 == g_00849e9c)
+		return false;
+	fn_004d3331( m_10 );
+	if (m_10 == vfunction13())
+		fn_004d3564( vfunction13(), "UITypeRadio", gObject_0092deb4->vfunction27() + 1 );
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x0047c100
