@@ -22,13 +22,18 @@ public:
 	std::auto_ptr<T> field_0;
 };
 
+// HYPOTHESIS: the object the tracker owns, by its virtual destructor alone.
+class fn_0070f480_Object
+{
+public:
+	virtual ~fn_0070f480_Object();
+};
+
 class tStatTracker
 {
 public:
 	static tStatTracker* Instance();	// 0x0070f370, allocates 0xc bytes
 	tStatCounter<long> GetCounter32( const std::string& name );
-	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
-	tStatTracker* fn_0070f460( unsigned int flags );
 
 private:
 	tStatTracker();	// 0x0070f440
@@ -39,8 +44,10 @@ private:
 	// The SDK library's symbol; the object is at 0x00c7fcb8.
 	static std::auto_ptr<tStatTracker> fStatTracker;
 
-	// HYPOTHESIS: members not recovered.
-	char field_04[ 0x8 ];
+	// HYPOTHESIS: the constructor clears a flag and a pointer; the destructor deletes the object the
+	// pointer names through its first virtual slot. Their names and its class are not recovered.
+	bool field_04;
+	fn_0070f480_Object* field_08;
 };
 
 typedef char tStatTracker_size_is_0xc[ sizeof( tStatTracker ) == 0xc ? 1 : -1 ];

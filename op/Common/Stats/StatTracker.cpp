@@ -5,14 +5,15 @@
 
 #include "unsorted/tStatTracker.h"
 
-// MATCH-ONLY: stands in for the compiler-generated scalar deleting destructor.
-#pragma inline_depth(0)
-// FUNCTION: STARFLEETOP 0x0070f460
-tStatTracker* tStatTracker::fn_0070f460( unsigned int flags )
+// FUNCTION: STARFLEETOP 0x0070f440
+tStatTracker::tStatTracker()
+	: field_04( false ), field_08( NULL )
 {
-	this->tStatTracker::~tStatTracker();
-	if ( flags & 1 )
-		operator delete( this );
-	return this;
 }
-#pragma inline_depth()
+
+// FUNCTION: STARFLEETOP 0x0070f460
+// FUNCTION: STARFLEETOP 0x0070f480
+tStatTracker::~tStatTracker()
+{
+	delete field_08;
+}
