@@ -7,6 +7,7 @@
 #include <locale>
 #include <errno.h>
 #include <limits.h>
+#include <locale.h>
 #include <stdlib.h>
 #include <string.h>
 #include <string>
@@ -25,6 +26,12 @@ int fn_0040619c(fn_004055d4_Iter& _F, fn_004055d4_Iter& _L, size_t _N, const cha
 
 // Defined below (0x004058c8), after the do_get overloads that call it.
 template<> inline int std::num_get<char, fn_004055d4_Iter>::_Getifld(char* _Ac, fn_004055d4_Iter& _F, fn_004055d4_Iter& _L, std::ios_base::fmtflags _Fl, const std::locale& _Loc);
+
+// The library's isdigit for char, by the name it is claimed under in fn_00406000.cpp.
+bool fn_00406487(char _C, const std::locale& _L);
+
+// Defined below (0x00405c5d), likewise.
+template<> inline int std::num_get<char, fn_004055d4_Iter>::_Getffld(char* _Ac, fn_004055d4_Iter& _F, fn_004055d4_Iter& _L, const std::locale& _Loc);
 
 // std::num_get<char>::do_get(bool&), out of line, as the library header writes it.
 // FUNCTION: STARFLEETOP 0x0040513a
@@ -300,6 +307,66 @@ template<> inline int std::num_get<char, fn_004055d4_Iter>::_Getifld(char* _Ac, 
         _P = _Ac;
     *_P = '\0';
     return (_Base);
+}
+
+// std::num_get<char>::_Getffld: collects a floating field as text and returns its power of ten.
+// FUNCTION: STARFLEETOP 0x00405c5d
+template<> inline int std::num_get<char, fn_004055d4_Iter>::_Getffld(char* _Ac, fn_004055d4_Iter& _F, fn_004055d4_Iter& _L, const std::locale& _Loc)
+{
+    const std::numpunct<char>& _Fac = fn_004060d8(_Loc, 0, true);
+    char* _P = _Ac;
+    if (_F == _L)
+        ;
+    else if (*_F == '+')
+        *_P++ = '+', ++_F;
+    else if (*_F == '-')
+        *_P++ = '-', ++_F;
+    bool _Seendigit = false;
+    for (; _F != _L && *_F == '0'; ++_F)
+        _Seendigit = true;
+    if (_Seendigit)
+        *_P++ = '0';
+    int _Ns = 0;
+    int _Pten = 0;
+    for (; _F != _L && fn_00406487(*_P = *_F, _Loc); _Seendigit = true, ++_F)
+        if (_Ns < 36)
+            ++_P, ++_Ns;
+        else
+            ++_Pten;
+    if (_F != _L && *_F == _Fac.decimal_point())
+        *_P++ = localeconv()->decimal_point[0], ++_F;
+    if (_Ns == 0)
+    {
+        for (; _F != _L && *_F == '0'; ++_F)
+            --_Pten, _Seendigit = true;
+        if (_Pten < 0)
+            *_P++ = '0', ++_Pten;
+    }
+    for (; _F != _L && fn_00406487(*_P = *_F, _Loc); _Seendigit = true, ++_F)
+        if (_Ns < 36)
+            ++_P, ++_Ns;
+    if (_Seendigit && _F != _L && (*_F == 'e' || *_F == 'E'))
+    {
+        *_P++ = 'e', ++_F;
+        _Seendigit = false, _Ns = 0;
+        if (_F == _L)
+            ;
+        else if (*_F == '+')
+            *_P++ = '+', ++_F;
+        else if (*_F == '-')
+            *_P++ = '-', ++_F;
+        for (; _F != _L && *_F == '0'; ++_F)
+            _Seendigit = true;
+        if (_Seendigit)
+            *_P++ = '0';
+        for (; _F != _L && fn_00406487(*_P = *_F, _Loc); _Seendigit = true, ++_F)
+            if (_Ns < 8)
+                ++_P, ++_Ns;
+    }
+    if (!_Seendigit)
+        _P = _Ac;
+    *_P = '\0';
+    return (_Pten);
 }
 
 // Defined in fn_00405000.cpp (0x0040505e); declared here so that no other unit instantiates it.
