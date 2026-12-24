@@ -69,18 +69,18 @@ inline void tOptex::Leave() throw()
 	}
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.
-class fn_0058eab0_owner
-{
-public:
-	int fn_0058eab0();
-	void fn_0058ea89( int value );
+#include "unsorted/fn_0058eab0_owner.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	pad00[0xb8];
-	tOptex	m_b8;
-	char	padcc[0x4c];
-	int	m_118;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058ea89
 void fn_0058eab0_owner::fn_0058ea89( int value )

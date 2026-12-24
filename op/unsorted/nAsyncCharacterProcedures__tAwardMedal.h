@@ -14,6 +14,10 @@ namespace nAsyncCharacterProcedures { class tAwardMedal : public nSwitch::tAsync
 	public:
 		tAwardMedal();
 		virtual ~tAwardMedal();
+		// HYPOTHESIS: the callbacks the constructor registers for messages 13, 14 and 15.
+		void fn_0059189f( const nDataStore::tBuffer* buffer );
+		void fn_005919b0( const nDataStore::tBuffer* buffer );
+		void fn_00591b65( const nDataStore::tBuffer* buffer );
 
 	protected:
 		nDatabase::tID field_44;
