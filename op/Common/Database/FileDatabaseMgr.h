@@ -48,9 +48,9 @@ public:
     virtual void FilterName(std::string* name);
     virtual void CloseCurDB();
     virtual std::string GetVersionInfo(const std::string& path);
-    // HYPOTHESIS: slot 11 (0x007589b0) is a folded trivial function; its name and signature
-    // are not known.
-    virtual void fn_slot11() = 0;
+    // Slot 11 (0x007589b0, a folded trivial function): the SDK library's symbol; 0x0056bfa8 keeps
+    // the result. HYPOTHESIS: pure here only because no unit defines it.
+    virtual tDatabase* GetCurDB() = 0;
     virtual tDatabaseInfo GetCurDBInfo();
     virtual const tDatabaseInfo* GetDBInfo(int32 index) const;
     virtual const std::vector<tDatabaseInfo>& GetListOfDatabases(bool flag);
