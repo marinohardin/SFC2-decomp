@@ -1,6 +1,15 @@
 #include "Tiger/tgStrMgr.h"
 #include "unsorted/tUIStage.h"
 
+// The implicit destructor of tMainStage.
+// FUNCTION: STARFLEETOP 0x004d3caf ??1tMainStage@@UAE@XZ
+
+// MATCH-ONLY: never called; it makes VC6 emit the implicit destructor above in this unit.
+void fn_destroy_main_stage( tMainStage* stage )
+{
+	stage->tMainStage::~tMainStage();
+}
+
 // FUNCTION: STARFLEETOP 0x004d3d34
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and nothing here defines a
 // destructor to stack it on, so it is written out as a member.
