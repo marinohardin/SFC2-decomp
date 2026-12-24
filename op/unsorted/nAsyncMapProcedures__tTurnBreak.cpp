@@ -5,6 +5,10 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
 #include "unsorted/nStoredProcedureArguments__tTakeCensusRequest.h"
+#include "Common/Thread/ThreadPool.h"
+// MATCH-ONLY: tAsyncProcedure::fn_00719490 is folded with tThreadPool::GetThreadCount (0x00719490), the
+// name the SDK library gives the address; the casts below reach the body under it.
+#line 8
 // The class is in unsorted/nStoredProcedureArguments__tTakeCensusRequest.h; empty lines keep the line numbers.
 
 
@@ -102,7 +106,7 @@ void nAsyncMapProcedures::tTurnBreak::fn_005b48c5()
 
     // 0x00719490 takes no arguments. Both requests pass the result of
     // 0x00719580 after the reply address.
-    nStoredProcedureArguments::tTakeCensusRequest request(fn_00719490(), fn_00719580(4), -1, -1);
+    nStoredProcedureArguments::tTakeCensusRequest request((nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580(4), -1, -1);
     field_1c->fn_00714020(field_4c.Get(), 0xf, &request);
 }
 
@@ -112,7 +116,7 @@ void nAsyncMapProcedures::tTurnBreak::fn_005b493a()
     fn_00719050();
 
 
-    nStoredProcedureArguments::tMoveAIRequest request(fn_00719490(), fn_00719580(5));
+    nStoredProcedureArguments::tMoveAIRequest request((nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580(5));
     field_1c->fn_00714020(field_4c.Get(), 0x10, &request);
 }
 

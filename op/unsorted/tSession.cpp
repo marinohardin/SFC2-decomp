@@ -277,7 +277,7 @@ tBrowser *fn_00690480( tObjBase *object )
 
 extern tSay g_00c693a0;	// HYPOTHESIS: the say the warnings below go through (as in tScrollBar.cpp)
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences those warnings
-void fn_006c9980( const char *format, ... );	// HYPOTHESIS: the debug print beside each warning
+void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *format, ... );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
 
 // HYPOTHESIS: what 0x00675ec0 (in the tCastMgr range) finds for a group name.
 class fn_00675ec0_Result;
@@ -329,7 +329,7 @@ void tHtmlParser::fn_006904d0()
 		{
 			if ( !g_00c69414 )
 			{
-				fn_006c9980( "don't recognize group '%s'\n", groupName.mCharStr() );
+				( (fn_006c9980_Message)LogThreadEvent )( "don't recognize group '%s'\n", groupName.mCharStr() );
 				g_00c693a0.mSay( "don't recognize group '%s'\n", groupName.mCharStr() );
 			}
 		}
@@ -351,7 +351,7 @@ void tHtmlParser::fn_006904d0()
 				{
 					if ( !g_00c69414 )
 					{
-						fn_006c9980( "failed to find or load group '%s'\n", groupName.mCharStr() );
+						( (fn_006c9980_Message)LogThreadEvent )( "failed to find or load group '%s'\n", groupName.mCharStr() );
 						g_00c693a0.mSay( "failed to find or load group '%s'\n", groupName.mCharStr() );
 					}
 				}
@@ -364,7 +364,7 @@ void tHtmlParser::fn_006904d0()
 						{
 							if ( !g_00c69414 )
 							{
-								fn_006c9980( "found group '%s' but don't recognize '%s'\n", groupName.mCharStr(), objectName.mCharStr() );
+								( (fn_006c9980_Message)LogThreadEvent )( "found group '%s' but don't recognize '%s'\n", groupName.mCharStr(), objectName.mCharStr() );
 								g_00c693a0.mSay( "found group '%s' but don't recognize '%s'\n", groupName.mCharStr(), objectName.mCharStr() );
 							}
 						}
@@ -375,7 +375,7 @@ void tHtmlParser::fn_006904d0()
 							{
 								if ( !g_00c69414 )
 								{
-									fn_006c9980( "found group '%s' but not object '%s'\n", groupName.mCharStr(), objectName.mCharStr() );
+									( (fn_006c9980_Message)LogThreadEvent )( "found group '%s' but not object '%s'\n", groupName.mCharStr(), objectName.mCharStr() );
 									g_00c693a0.mSay( "found group '%s' but not object '%s'\n", groupName.mCharStr(), objectName.mCharStr() );
 								}
 							}
@@ -390,7 +390,7 @@ void tHtmlParser::fn_006904d0()
 						{
 							if ( !g_00c69414 )
 							{
-								fn_006c9980( "failed to find child browser in group '%s'\n", groupName.mCharStr() );
+								( (fn_006c9980_Message)LogThreadEvent )( "failed to find child browser in group '%s'\n", groupName.mCharStr() );
 								g_00c693a0.mSay( "failed to find child browser in group '%s'\n", groupName.mCharStr() );
 							}
 						}
@@ -413,7 +413,7 @@ void tHtmlParser::fn_006904d0()
 	{
 		if ( !g_00c69414 )
 		{
-			fn_006c9980( "Cannot display text - no browser found!\n" );
+			( (fn_006c9980_Message)LogThreadEvent )( "Cannot display text - no browser found!\n" );
 			g_00c693a0.mSay( "Cannot display text - no browser found!\n" );
 		}
 		f_40->fn_0068d830( tRect( 0, 0, 200, 300 ) );

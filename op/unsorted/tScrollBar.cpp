@@ -6,7 +6,7 @@
 #include "Tiger/tsay.h"
 extern tSay g_00c693a0;	// HYPOTHESIS: the tSay mLoad (0x004c878a) warns through
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences that warning
-void fn_006c9980( const char *message );	// HYPOTHESIS: empty in the release build
+void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *message );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
 
 // FUNCTION: STARFLEETOP 0x004c8109
 tScrollBar::tScrollBar()
@@ -274,7 +274,7 @@ void tScrollBar::mLoad( tAsset *asset )
 		const char *message = "tScrollBar::mLoad(): Can't determine if we are vertical or horizontal.\nWill default to being horizontal.\n";
 		if ( !g_00c69414 )
 		{
-			fn_006c9980( message );
+			( (fn_006c9980_Message)LogThreadEvent )( message );
 			g_00c693a0.mSay( message );
 		}
 		field_70 = true;

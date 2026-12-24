@@ -10,6 +10,10 @@
 #include "unsorted/tNotifierAgent.h"
 #include "unsorted/tObject_005d27f1.h"
 #include "unsorted/tShip.h"
+#include "Common/Thread/ThreadPool.h"
+// MATCH-ONLY: tAsyncProcedure::fn_00719490 is folded with tThreadPool::GetThreadCount (0x00719490), the
+// name the SDK library gives the address; the casts below reach the body under it.
+#line 13
 
 using namespace nAsyncDatabaseProcedure;
 
@@ -53,7 +57,7 @@ void tKillShips::fn_005682b2( const nDataStore::tBuffer* pBuffer )
 	}
 	m_80.fn_00568538( response );
 
-	nStoredProcedureArguments::tUpdateCharactersRequest update( fn_00719490(), fn_00719580( 0xd ) );
+	nStoredProcedureArguments::tUpdateCharactersRequest update( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 0xd ) );
 	update.fn_00553ba5( characters );
 	field_1c->fn_00714020( fn_005d27f1()->fn_005d2f20().Get(), 0xa, &update );
 }

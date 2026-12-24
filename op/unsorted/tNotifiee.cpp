@@ -6,7 +6,7 @@ extern tSay g_00c693a0;
 extern unsigned char g_00c69414;
 // HYPOTHESIS: the release diagnostic at 0x006c9980 takes the same format and
 // argument as the tSay call immediately following it.
-void fn_006c9980( const char *message, ... );
+void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *message, ... );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
 
 #include "unsorted/tInterpreter.h"
 // The class is in unsorted/tInterpreter.h; empty lines keep the line numbers.
@@ -51,7 +51,7 @@ iTruth tInterpreter::fn_00681aa0( int op, tString *right, tString *left )
         else {
             if ( !g_00c69414 ) {
                 const char *message = "bad tString op: %d\n";
-                fn_006c9980( message, op );
+                ( (fn_006c9980_Message)LogThreadEvent )( message, op );
                 g_00c693a0.mSay( message, op );
             }
             if ( !right ) {

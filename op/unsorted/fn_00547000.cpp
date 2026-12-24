@@ -14,7 +14,9 @@ void tNewsStory::fn_0054710c()
 	tDateAndTime now;
 	LARGE_INTEGER counter;
 	QueryPerformanceCounter( &counter );
-	fn_0054715e( now.GetTime(), counter.LowPart );
+	// MATCH-ONLY: tDateAndTime::GetTime is folded with tBaseException::GetFile (0x006fd600), the name
+	// the address is claimed under.
+	fn_0054715e( (long)( (nException::tBaseException*)&now )->tBaseException::GetFile(), counter.LowPart );
 }
 
 // FUNCTION: STARFLEETOP 0x0054715e

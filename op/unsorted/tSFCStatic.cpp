@@ -16,7 +16,7 @@
 extern tStrMgrCore g_0092e458;
 extern tSay g_00c693a0;
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
-void fn_006c9980( const char *message );	// HYPOTHESIS: empty in the release build
+void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *message );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
 
 #include "unsorted/fn_004ce28c_Text.h"
 
@@ -95,7 +95,7 @@ void tSFCStatic::vfunction24( const tString &s )
 			if ( !g_00c69414 )
 			{
 				const char *message = "Out of memory.\n";
-				fn_006c9980( message );
+				( (fn_006c9980_Message)LogThreadEvent )( message );
 				g_00c693a0.mSay( message );
 			}
 			field_a8 = 0;

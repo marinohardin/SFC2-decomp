@@ -4,7 +4,7 @@
 extern tSay g_00c693a0;
 extern unsigned char g_00c69414;
 // HYPOTHESIS: the release build folds this diagnostic into a shared ret at 0x006c9980.
-void fn_006c9980( const char *message );
+void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *message );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
 
 // 0x006947c9 reads this limit to size the array allocated at 0x006947d4.
 // 0x006995b0 uses the same limit for an unsigned index check.
@@ -282,7 +282,7 @@ int tBucket::fn_006993b0( int* remaining )
         if ( !g_00c69414 )
         {
             const char* message = "bucket was not allocated\n";
-            fn_006c9980( message );
+            ( (fn_006c9980_Message)LogThreadEvent )( message );
             g_00c693a0.mSay( message );
         }
         return 0;

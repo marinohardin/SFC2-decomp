@@ -126,12 +126,12 @@ void fn_0042511e_tree::fn_0042511e()
 	fSize = 0;
 }
 
-// Defined at 0x004253f4, below.
-void fn_004253f4(tString* p, const tString& v);
+// The library's _Construct for this element is defined below, at 0x004253f4.
 
-// MATCH-ONLY: the original's construct() for this element is fn_004253f4; the library's _Construct
-// forwards to it.
-namespace std { template<> inline void _Construct( tString* _P, const tString& _V ) { fn_004253f4( _P, _V ); } }
+
+
+
+namespace std { template<> inline void _Construct( tString* _P, const tString& _V ); }
 
 // The library's vector::insert( iterator, size_type, const T& ) for tString.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
@@ -221,11 +221,11 @@ void fn_004253c2_iterator::fn_004253c2()
 
 
 
-// HYPOTHESIS: the library's _Construct for a tString, held out of line.
+// The library's _Construct for a tString. MATCH-ONLY: written as a specialization.
 // FUNCTION: STARFLEETOP 0x004253f4
-void fn_004253f4(tString* p, const tString& v)
+template<> inline void std::_Construct( tString* _P, const tString& _V )
 {
-	new ((void*)p) tString(v);
+	new ((void*)_P) tString(_V);
 }
 
 // HYPOTHESIS: globals are a char and three longs/pointers; the char store reads an uninitialized local, as the original does.

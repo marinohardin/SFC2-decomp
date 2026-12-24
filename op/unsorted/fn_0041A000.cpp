@@ -21,7 +21,6 @@ extern const float g_0079723c;
 // The library's use_facet for ctype<char>, by the name it is claimed under in fn_00404000.cpp.
 const std::ctype<char>& fn_00404b5e(const std::locale& _L, const std::ctype<char>*, bool _Cfacet);
 
-template<> inline char std::basic_ios<char, std::char_traits<char> >::widen(char _C) const;
 template<> inline std::basic_ostream<char, std::char_traits<char> >::sentry::~sentry();
 template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx();
 
@@ -32,6 +31,13 @@ const std::numpunct<char>& fn_004060d8(const std::locale& _L, const std::numpunc
 
 // Defined below (0x0041af9d), after the operator whose num_put reaches it.
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, char* _S, size_t _N);
+
+// MATCH-ONLY: the library's basic_ios<char>::widen, on a class named by its address: other units
+// carry their own copies under the library's name, and those name their callees differently.
+struct fn_0041a5f2_ios : std::basic_ios<char, std::char_traits<char> >
+{
+	char fn_0041a5f2(char _C) const;
+};
 
 extern double g_0090bef0;
 
@@ -104,33 +110,8 @@ void tEntityShip::fn_0041a164()
 	}
 }
 
-// HYPOTHESIS: the library's operator<<(int). Not exact: the analysis splits off the tail after the
-// catch block (0x0041a2a9), so the rebuilt tail scores as extra. MATCH-ONLY: written as a
-// specialization.
-// FUNCTION: STARFLEETOP 0x0041a1c9
-template<>
-inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<char, std::char_traits<char> >::operator<<( int _X )
-{
-	iostate _St = goodbit;
-	const sentry _Ok( *this );
-	if ( _Ok )
-		{const _Nput &_Fac = std::use_facet( getloc(), (_Nput *)0, true );
-		_TRY_IO_BEGIN
-		fmtflags _Bfl = flags() & basefield;
-		long _Y = ( _Bfl == oct || _Bfl == hex ) ? (long)(unsigned int)_X : (long)_X;
-		if ( _Fac.put( _Iter( rdbuf() ), *this, fill(), _Y ).failed() )
-			_St |= badbit;
-		_CATCH_IO_END}
-	setstate( _St );
-	return *this;
-}
-// MATCH-ONLY: never called; makes this unit emit the operator above.
-#pragma inline_depth( 0 )
-void fn_0041a1c9_use( std::ostream &stream, int value ) { stream << value; }
-#pragma inline_depth()
-
 // HYPOTHESIS: the library's operator<<(long). Not exact: the analysis splits off the tail after
-// the catch block, as it does for the int one above. MATCH-ONLY: written as a specialization.
+// the catch block. MATCH-ONLY: written as a specialization.
 // FUNCTION: STARFLEETOP 0x0041a2f0
 template<>
 inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<char, std::char_traits<char> >::operator<<( long _X )
@@ -167,10 +148,9 @@ std::ofstream::~ofstream()
 // HYPOTHESIS: a caller in the original constructs a std::ofstream and so uses this instantiation.
 template class std::basic_ofstream<char, std::char_traits<char> >;
 
-// The library's basic_ios<char>::widen. MATCH-ONLY: written as a specialization, with the
-// callees named as they are claimed.
+// The library's basic_ios<char>::widen.
 // FUNCTION: STARFLEETOP 0x0041a5f2
-template<> inline char std::basic_ios<char, std::char_traits<char> >::widen(char _C) const
+char fn_0041a5f2_ios::fn_0041a5f2(char _C) const
 {
 	return fn_00404b5e(((const fn_00402b73_Src*)(const std::ios_base*)this)->fn_00402b73(), 0, true).widen(_C);
 }
@@ -191,31 +171,10 @@ template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx()
 		tie()->flush();
 	return good();
 }
-// MATCH-ONLY: never called; makes this unit emit widen and opfx.
+// MATCH-ONLY: never called; makes this unit emit opfx.
 #pragma inline_depth( 0 )
-void fn_0041a5f2_use( std::ostream &stream ) { stream.widen(' '); stream.opfx(); }
+void fn_0041a652_use( std::ostream &stream ) { stream.opfx(); }
 #pragma inline_depth()
-
-// std::num_put<char>::do_put(bool): writes the number or the name, as the library header writes it.
-// FUNCTION: STARFLEETOP 0x0041a8b2
-template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, bool _V) const
-{
-	const std::numpunct<char>& _Fac = fn_004060d8(((const fn_00402b73_Src&)_X).fn_00402b73(), 0, true);
-	std::string _Str;
-	if (!(_X.flags() & std::ios_base::boolalpha))
-		_Str.append(1, _V ? '1' : '0');
-	else if (_V)
-		_Str.assign(_Fac.truename());
-	else
-		_Str.assign(_Fac.falsename());
-	size_t _M = _X.width() <= 0 || (size_t)_X.width() <= _Str.size() ? 0 : _X.width() - _Str.size();
-	std::ios_base::fmtflags _Afl = _X.flags() & std::ios_base::adjustfield;
-	if (_Afl != std::ios_base::left)
-		_F = _Rep(_F, _Fill, _M), _M = 0;
-	_F = _Putc(_F, _Str.c_str(), _Str.size());
-	_X.width(0);
-	return (_Rep(_F, _Fill, _M));
-}
 
 // The library's num_put<char>::_Ifmt: builds the printf format of an integer. MATCH-ONLY: written as
 // a specialization.

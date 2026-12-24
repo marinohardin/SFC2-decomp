@@ -5,6 +5,10 @@
 #include "Switch/Switch.h"
 #include "Common/Log/LogStream.h"
 #include "unsorted/nStoredProcedureArguments__tMetaMapSizeRequest.h"
+#include "Common/Thread/ThreadPool.h"
+// MATCH-ONLY: tAsyncProcedure::fn_00719490 is folded with tThreadPool::GetThreadCount (0x00719490), the
+// name the SDK library gives the address; the casts below reach the body under it.
+#line 8
 class fn_005e5bd7_class;
 namespace nAsyncClientMapProcedures
 {
@@ -73,7 +77,7 @@ void tInitialize::fn_005dfb86( const nDataStore::tBuffer* buffer )
 {
 	nLog::info << "MetaClient: kInitialize (Map)" << nLog::report;
 
-	tMetaMapSizeRequest request( fn_00719490(), fn_00719580( 1 ) );
+	tMetaMapSizeRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 1 ) );
 
 	fn_00719050();
 
@@ -105,7 +109,7 @@ void tInitialize::fn_005dfc37( const nDataStore::tBuffer* buffer )
 	fpMyRelay->fn_005e5bfe( response.field_10 );
 	fpMyRelay->fn_005e5ef4();
 
-	tRegisterForTurnBreakRequest request( fn_00719490(), fn_00719580( 2 ), fpMyRelay->vfunction8(), 1 );
+	tRegisterForTurnBreakRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 2 ), fpMyRelay->vfunction8(), 1 );
 
 	validate( tAddressMgr::Instance()->GetClockRelayAddress() );
 	field_1c->fn_00714020( tAddressMgr::Instance()->GetClockRelayAddress(), 2, &request );

@@ -12,6 +12,10 @@
 #include "Common/Database/DatabaseID.h"
 #include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
 #include "unsorted/nStoredProcedureArguments__tEconomicStatusRequest.h"
+#include "Common/Thread/ThreadPool.h"
+// MATCH-ONLY: tAsyncProcedure::fn_00719490 is folded with tThreadPool::GetThreadCount (0x00719490), the
+// name the SDK library gives the address; the casts below reach the body under it.
+#line 15
 // tEmpireEconomicStatus is in unsorted/tEmpireEconomicStatus.h and tEconomicStatusRequest in
 // unsorted/nStoredProcedureArguments__tEconomicStatusRequest.h; empty lines keep the line numbers.
 
@@ -184,7 +188,7 @@ void nAsyncEconomyProcedures::tTurnBreak::fn_005a710e( const nDataStore::tBuffer
 	// The reply address is constructed from the raw pointer returned by
 	// 0x00719490. The result of 0x00719580 stays on the stack for the
 	// request constructor.
-	nStoredProcedureArguments::tCloseBidsRequest request( fn_00719490(), fn_00719580( 2 ) );
+	nStoredProcedureArguments::tCloseBidsRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 2 ) );
 	field_1c->fn_00714020( field_4c.Get(), 0x39, &request );
 }
 
@@ -194,7 +198,7 @@ void nAsyncEconomyProcedures::tTurnBreak::fn_005a71c4( const nDataStore::tBuffer
 	fn_00719050();
 
 
-	nStoredProcedureArguments::tScrapShipsRequest request( fn_00719490(), fn_00719580( 3 ) );
+	nStoredProcedureArguments::tScrapShipsRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 3 ) );
 	request.fn_0055e877() = field_44->fn_005a8004();
 
 	{
@@ -219,7 +223,7 @@ void nAsyncEconomyProcedures::tTurnBreak::fn_005a7296( const nDataStore::tBuffer
 
 
 
-	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest request( fn_00719490(), fn_00719580( 4 ), 1 );
+	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 4 ), 1 );
 	field_1c->fn_00714020( field_4c.Get(), 0x1a, &request );
 }
 
