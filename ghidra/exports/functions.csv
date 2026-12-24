@@ -5327,7 +5327,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004c07d8,120,tDragBar::tDragBar,,tDragBar * __thiscall tDragBar(tDragBar * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 004c0850,7,tVisStateObject::vfunction14,,uint __thiscall vfunction14(tVisStateObject * this),rtti-class-recovery,,,,0,,function,
 004c0857,10,tVisStateObject::vfunction16,,uint __thiscall vfunction16(tVisStateObject * this),rtti-class-recovery,,,,0,,function,
-004c0861,94,tControl::~tControl,,void __thiscall ~tControl(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined;split-joined
+004c0861,94,tControl::~tControl,,void __thiscall ~tControl(tControl * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined;split-joined
 004c08bf,58,tVisStateObject::~tVisStateObject,,void __thiscall ~tVisStateObject(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 004c08f9,4,tControl::vfunction20,,undefined4 __thiscall vfunction20(tControl * this),rtti-class-recovery,,,,0,,function,
 004c08fd,10,tControl::vfunction21,,"void __thiscall vfunction21(tControl * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
@@ -7146,7 +7146,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004f0f3d,2037,tFx_ESG::vfunction2,,"void __thiscall vfunction2(tFx_ESG * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 004f1732,60,FUN_004f1732,,,default,,,,0,,function,eh-prolog-joined
 004f1c94,205,FUN_004f1c94,,,default,,,,0,,function,
-004f1d61,65,FUN_004f1d61,,,default,,,,0,,function,eh-prolog-joined;split-joined
+004f1d61,65,tFx_ESGImpact::tFx_ESGImpact,,tFx_ESGImpact * __thiscall tFx_ESGImpact(tFx_ESGImpact * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined;split-joined
 004f1da2,223,tFx_ESGImpact::vfunction12,,"void __thiscall vfunction12(tFx_ESGImpact * this, undefined4 * param_1, undefined4 * param_2, undefined4 param_3)",rtti-class-recovery,,,,0,,function,
 004f1e81,1129,tFx_ESGImpact::vfunction2,,"void __thiscall vfunction2(tFx_ESGImpact * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 004f22ea,99,FUN_004f22ea,,,default,,,,0,,function,eh-prolog-joined
@@ -7423,7 +7423,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005070fe,1904,tFx_Tractor::vfunction2,,"void __thiscall vfunction2(tFx_Tractor * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 0050786e,92,FUN_0050786e,,,default,,,,0,,function,eh-prolog-joined
 00507903,8,FUN_00507903,,,default,,,,0,,function,
-0050790b,283,FUN_0050790b,,,default,,,,0,,function,eh-prolog-joined;split-joined
+0050790b,283,tFx_Transporter::tFx_Transporter,,tFx_Transporter * __thiscall tFx_Transporter(tFx_Transporter * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined;split-joined
 00507a26,196,tFx_Transporter::vfunction12,,"void __thiscall vfunction12(tFx_Transporter * this, undefined4 * param_1, undefined4 * param_2, undefined4 param_3)",rtti-class-recovery,,,,0,,function,
 00507aea,1139,tFx_Transporter::vfunction16,,"void __thiscall vfunction16(tFx_Transporter * this, int * param_1, int param_2)",rtti-class-recovery,,,,0,,function,
 00507f5d,78,FUN_00507f5d,,,default,,,,0,,function,
@@ -7572,7 +7572,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0050cec5,48,FUN_0050cec5,,,default,,,,0,,function,
 0050cef5,517,FUN_0050cef5,,,default,,,,0,,function,
 0050d0fa,786,FUN_0050d0fa,,,default,,,,0,,function,eh-prolog-joined
-0050d40c,301,FUN_0050d40c,,,default,,,,0,,function,split-joined
+0050d40c,247,FUN_0050d40c,,,default,,,,0,,function,
+0050d503,54,FUN_0050d503,,,default,,,,0,,function,
 0050d539,179,FUN_0050d539,,,default,,,,0,,function,eh-prolog-joined
 0050d5ec,285,FUN_0050d5ec,,,default,,,,0,,function,
 0050d709,152,FUN_0050d709,,,default,,,,0,,function,
@@ -10441,7 +10442,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0055e9c7,40,nStoredProcedureArguments::tRequestRemoveBase::vfunction3,,"void __thiscall vfunction3(tRequestRemoveBase * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
 0055ea10,28,nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::scalar_deleting_destructor,,"void * __thiscall scalar_deleting_destructor(tGetNotifiesResponse * this, uint param_1)",ghidra-fid-vs,,,,1,crt,function,
 0055ea2c,53,nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::~tGetNotifiesResponse,,void __thiscall ~tGetNotifiesResponse(tGetNotifiesResponse * this),ghidra-fid-vs,,,,0,,function,eh-prolog-joined
-0055ea61,62,FUN_0055ea61,,,default,,,,0,,function,eh-prolog-joined;split-joined
+0055ea61,62,nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::tGetNotifiesResponse,,tGetNotifiesResponse * __thiscall tGetNotifiesResponse(tGetNotifiesResponse * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined;split-joined
 0055ea9f,31,nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::vfunction2,,"void __thiscall vfunction2(tGetNotifiesResponse * this, uint param_1)",rtti-class-recovery,,,,0,,function,
 0055eabe,31,nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::vfunction3,,"void __thiscall vfunction3(tGetNotifiesResponse * this, int param_1)",rtti-class-recovery,,,,0,,function,
 0055eadd,18,nStoredProcedureArguments::tGetNotifies::tGetNotifies,,tGetNotifies * __thiscall tGetNotifies(tGetNotifies * this),rtti-class-recovery,,,,0,,function,
@@ -22233,7 +22234,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0074e4c4,86,FUN_0074e4c4,,,default,,,,0,,function,
 0074e544,12,FUN_0074e544,,,default,,,,0,,function,
 0074e550,12,FUN_0074e550,,,default,,,,0,,function,
-0074e55c,100,FUN_0074e55c,,,default,,,,0,,function,split-joined
+0074e55c,75,FUN_0074e55c,,,default,,,,0,,function,
+0074e5a7,25,std::bad_alloc::bad_alloc,,"bad_alloc * __thiscall bad_alloc(bad_alloc * this, undefined4 param_1)",rtti-class-recovery,,,,1,stl,function,
 0074e5c0,11,std::bad_alloc::~bad_alloc,,void __thiscall ~bad_alloc(bad_alloc * this),rtti-class-recovery,,,,1,stl,function,
 0074e5cb,29,std::bad_alloc::vfunction3,,void __thiscall vfunction3(bad_alloc * this),rtti-class-recovery,,,,1,stl,function,
 0074e5e8,28,std::bad_alloc::scalar_deleting_destructor,,"bad_alloc * __thiscall scalar_deleting_destructor(bad_alloc * this, byte param_1)",rtti-class-recovery,,,,1,stl,function,
@@ -22350,7 +22352,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 007530a4,207,FUN_007530a4,,,default,,,,0,,function,eh-prolog-joined
 00753173,196,FUN_00753173,,,default,,,,0,,function,eh-prolog-joined
 00753237,196,FUN_00753237,,,default,,,,0,,function,eh-prolog-joined
-007532fb,280,FUN_007532fb,,,default,,,,0,,function,eh-prolog-joined;split-joined
+007532fb,196,FUN_007532fb,,,default,,,,0,,function,eh-prolog-joined
+007533bf,84,FUN_007533bf,,,default,,,,0,,function,eh-prolog-joined
 00753413,460,FUN_00753413,,,default,,,,0,,function,eh-prolog-joined
 007535df,62,FUN_007535df,,,default,,,,0,,function,
 0075361d,96,FUN_0075361d,,,default,,,,0,,function,eh-prolog-joined
