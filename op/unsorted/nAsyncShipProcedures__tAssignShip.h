@@ -25,8 +25,8 @@ namespace nAsyncShipProcedures { class tAssignShip : public nSwitch::tAsyncProce
 
 	protected:
 		nStoredProcedureArguments::tRequestAssignShip field_44;
-		// HYPOTHESIS: not set by the constructor; they may be the request's own.
-		char field_6c[0x18];
+		// HYPOTHESIS: not set by the constructor.
+		char field_7c[8];
 		int32 field_84;
 	};
 }
