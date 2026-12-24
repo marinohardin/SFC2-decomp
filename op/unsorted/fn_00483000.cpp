@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <algorithm>
 #include <set>
 #include <vector>
 #include "unsorted/tShip.h"
@@ -13,8 +14,80 @@
 #include "unsorted/tPlayingTeamInfo.h"
 #include "unsorted/tSkirmConnector.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_004635ea_Object.h"
 
 long fn_004d33a8( long arg1, long arg2 );
+
+// HYPOTHESIS: gives a team its race's default ship: clears the three slots, then fills the first.
+// FUNCTION: STARFLEETOP 0x0048301f
+void tSkirmConnector::fn_0048301f( int team, int race )
+{
+	for (int slot = 0; slot < 3; slot++)
+	{
+		field_1c0[team * 3 + slot] = "";
+		field_490[team * 3 + slot] = 3;
+		field_520[team * 3 + slot] = false;
+		field_4d8[team * 3 + slot] = race;
+	}
+	field_490[team * 3] = 3;
+	field_520[team * 3] = true;
+	field_4d8[team * 3] = race;
+	switch (race)
+	{
+	case 0:
+		field_1c0[team * 3] = "F-CA";
+		break;
+	case 1:
+		field_1c0[team * 3] = "K-D7";
+		break;
+	case 2:
+		field_1c0[team * 3] = "R-KR";
+		break;
+	case 3:
+		field_1c0[team * 3] = "L-CA";
+		break;
+	case 4:
+		field_1c0[team * 3] = "H-LC";
+		break;
+	case 5:
+		field_1c0[team * 3] = "G-CA";
+		break;
+	case 6:
+		field_1c0[team * 3] = "I-CA";
+		break;
+	case 7:
+		field_1c0[team * 3] = "Z-CLV";
+		break;
+	case 8:
+		field_1c0[team * 3] = "X-CA1";
+		break;
+	case 9:
+		field_1c0[team * 3] = "Y-CA3";
+		break;
+	case 10:
+		field_1c0[team * 3] = "P-CA3";
+		break;
+	case 11:
+		field_1c0[team * 3] = "T-CA2";
+		break;
+	case 12:
+		field_1c0[team * 3] = "B-CA3";
+		break;
+	case 13:
+		field_1c0[team * 3] = "S-CA3";
+		break;
+	case 14:
+		field_1c0[team * 3] = "W-CA3";
+		break;
+	case 15:
+		field_1c0[team * 3] = "C-CA2";
+		break;
+	}
+	if (team != 0)
+		fn_00483190( team );
+	else
+		fn_004831f7();
+}
 
 // HYPOTHESIS: shows a team's three ship names and presence flags in its controls.
 // FUNCTION: STARFLEETOP 0x00483190
@@ -404,3 +477,22 @@ template<> inline void _Construct( std::pair<const tString, tEventAction * >* _P
 
 // MATCH-ONLY: never called; makes VC6 emit the specialization above.
 void (*fn_00483d9a_use)( std::pair<const tString, tEventAction * >*, const std::pair<const tString, tEventAction * >& ) = &std::_Construct;
+
+void fn_00483e8b(fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635ea_Object*);
+void fn_00483f4a(fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635ea_Object*);
+
+// HYPOTHESIS: the standard library's _Sort_0, instantiated for this record; the third argument
+// only carries the value type. 0x00483e8b is its sort loop and 0x00483f4a its insertion sort.
+// FUNCTION: STARFLEETOP 0x00483dd4
+void fn_00483dd4(fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635ea_Object*)
+{
+	if (last - first <= 16)
+		fn_00483f4a(first, last, (fn_004635ea_Object*)0);
+	else
+	{
+		fn_00483e8b(first, last, (fn_004635ea_Object*)0);
+		fn_00483f4a(first, first + 16, (fn_004635ea_Object*)0);
+		for (first += 16; first != last; ++first)
+			std::_Unguarded_insert(first, fn_004635ea_Object(*first));
+	}
+}

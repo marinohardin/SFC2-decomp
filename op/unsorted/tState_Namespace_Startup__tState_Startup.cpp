@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Tiger/tstring.h"
+#include "unsorted/fn_005d9b26_object.h"
 #include "unsorted/tGameState.h"
 #include "unsorted/tValueI.h"
 #include "unsorted/tObject_0090b730.h"
@@ -13,6 +14,9 @@
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/tObject_0096ed60.h"
 #include "unsorted/tIndividualShipSystem.h"
+
+// "StarfleetCommand2", defined in unsorted/fn_00484000.cpp.
+extern std::string g_009155f8;
 
 // HYPOTHESIS: the two names the function at 0x0048415d hands on (the control's and the error
 // dialog's).
@@ -154,6 +158,26 @@ bool tState_Namespace_Startup::tState_Startup::vfunction4()
     fn_0060d7c6();
     return true;
 }
+
+// HYPOTHESIS: checks the key typed into field_1c and stores it when it is good.
+// FUNCTION: STARFLEETOP 0x00484447
+bool tState_Namespace_Startup::tState_Startup::fn_00484447()
+{
+    fn_005d9b26_object key(g_009155f8);
+    tString text = field_1c;
+    text.mToUpper();
+    key.fn_005d9bb8(text.mCharStr());
+    if (key.m14)
+    {
+        // HYPOTHESIS: the original passes 2, which is not one of the HKEY constants.
+        key.fn_005d9f33((HKEY)2);
+        return true;
+    }
+    return false;
+}
+
+// The destructor is the compiler's own: the class declares none.
+// FUNCTION: STARFLEETOP 0x0048452c ??1fn_005d9b26_object@@QAE@XZ
 
 // FUNCTION: STARFLEETOP 0x004845b3
 void tState_Namespace_Startup::tState_Startup::vfunction3()
