@@ -15,6 +15,9 @@ class tView3D;
 class tTargetRedicle
 {
 public:
+	// Inlined into the empires' constructors (0x0049b5c9).
+	tTargetRedicle() : field_04(128.0f), field_08(-1) {}
+
 	// Slot 0: the entity marked, the view and a value kept at 0x0091a234.
 	virtual void fn_00498ebf(tEntity *entity, tView3D *view, int value);
 

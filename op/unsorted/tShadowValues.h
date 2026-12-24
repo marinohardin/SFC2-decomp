@@ -118,17 +118,20 @@ class tRadioShadow : public tNotifiee
 {
 public:
 	tRadioShadow() { m08[0] = 0; m51[0] = 0; }
-	virtual void vfunction3( const char *param_1, const char *param_2, long param_3 )
-	{
-		strncpy( m08, param_1, 0x48 );
-		strncpy( m51, param_2, 0x48 );
-		m9c = param_3;
-	}
+	virtual void vfunction3( const char *param_1, const char *param_2, long param_3 );
 
 	char m08[0x49];
 	char m51[0x49];
 	long m9c;
 };
+
+// FUNCTION: STARFLEETOP 0x004a0432
+inline void tRadioShadow::vfunction3( const char *param_1, const char *param_2, long param_3 )
+{
+	strncpy( m08, param_1, 0x48 );
+	strncpy( m51, param_2, 0x48 );
+	m9c = param_3;
+}
 
 // tShadowMinMaxRadio (RTTI, vtable 0x007a0ddc, 0xa4 bytes): a tRadioShadow that follows a
 // tMinMaxInt, copies it into the tMinMaxInt at +0xa0 (slot 3, 0x004a0464) and selects the
