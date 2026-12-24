@@ -26,7 +26,9 @@ public:
 typedef char tTexBmpZip_size_is_0x148[ sizeof( tTexBmpZip ) == 0x148 ? 1 : -1 ];
 
 // Inlined into its callers (0x004b64b4).
+#ifndef TEXBMPZIP_OUT_OF_LINE_CTOR	// MATCH-ONLY: the unit that writes 0x004b666e out
 inline tTexBmpZip::tTexBmpZip( tZipInfoMgr *zipInfoMgr ) { field_144 = zipInfoMgr; }
+#endif
 
 // The original expands this in 0x004b64b4 and holds a copy; unsorted/tTexBmp.cpp emits the one
 // claimed here.

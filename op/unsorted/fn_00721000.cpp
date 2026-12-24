@@ -91,7 +91,6 @@ fn_0074d8ad_Object g_00c7fdb8;
 
 
 
-#include "unsorted/fn_00721760_Tree.h"
 
 
 
@@ -109,15 +108,18 @@ fn_0074d8ad_Object g_00c7fdb8;
 
 
 
+
+// The library's _Erase of the language tags' multimap, which the destructor above calls.
 // FUNCTION: STARFLEETOP 0x00721760
-void fn_00721760_Tree::fn_00721760(fn_00721760_Node* node)
+template<> void fn_00613c70_tree::_Erase( _Nodeptr _X )
 {
-    for (fn_00721760_Node* y = node; y != field_8; node = y) {
-        fn_00721760(y->right);
-        y = y->left;
-        node->value.~pair();
-        operator delete(node);
-    }
+	for (_Nodeptr _Y = _X; _Y != _Nil; _X = _Y)
+	{
+		_Erase( _Right( _Y ) );
+		_Y = _Left( _Y );
+		std::_Destroy( &_Value( _X ) );
+		_Freenode( _X );
+	}
 }
 
 #include <vector>

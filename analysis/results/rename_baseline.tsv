@@ -358,3 +358,5 @@ address	base symbol	new symbol
 # The body is the library's basic_filebuf<char>::open; the file stream constructor 0x004033ab calls it on its
 # buffer and is exact only under that name.
 0x00404230	?fn_00404230@fn_00404230_Obj@@QAEPAV1@KK@Z	?open@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@PBDH@Z
+# The library functions 0x00721040 and 0x007225c0 (exact) call it by this name; the stand-in is gone.
+0x00721760	?fn_00721760@fn_00721760_Tree@@QAEXPAUfn_00721760_Node@@@Z	?_Erase@?$_Tree@W4eType@tLanguageTag@@U?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@U_Kfn@?$multimap@W4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@U?$less@W4eType@tLanguageTag@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@5@@4@U?$less@W4eType@tLanguageTag@@@4@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@4@@std@@IAEXPAU_Node@12@@Z

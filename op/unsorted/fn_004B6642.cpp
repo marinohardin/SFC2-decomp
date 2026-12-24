@@ -22,6 +22,7 @@
 #include "unsorted/tShadowBase.h"
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tTexMgrBmp.h"
+#define TEXBMPZIP_OUT_OF_LINE_CTOR
 #include "unsorted/tTexBmpZip.h"
 
 extern "C" int atexit(void (*func)(void));

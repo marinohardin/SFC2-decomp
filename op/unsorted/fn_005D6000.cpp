@@ -302,14 +302,19 @@ public:
 // Defined in unsorted/fn_0045092A.cpp (0x00450bff).
 template<> std::list<int>::iterator std::list<int>::erase( iterator _F, iterator _L );
 
-// The library's list destructor over the layout of std::list<int>.
+// The library's destructor of std::list<int>.
 // FUNCTION: STARFLEETOP 0x005d6a72
-fn_005d6a72_list::~fn_005d6a72_list()
+template<> std::list<int>::~list()
 {
-	std::list<int>* list = (std::list<int>*)this;
-	list->erase( list->begin(), list->end() );
-	operator delete( (void*)m04 );
-	m04 = 0, m08 = 0;
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+}
+
+// MATCH-ONLY: a user so that the specialization above is emitted out of line.
+void fn_emit_005d6a72( std::list<int>* list )
+{
+	list->~list();
 }
 
 // FUNCTION: STARFLEETOP 0x005d6a9d
