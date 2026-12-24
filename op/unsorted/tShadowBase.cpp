@@ -64,6 +64,11 @@ tShadowBase::tShadowBase()
 	fn_004a72a0();
 }
 
+// The implicit constructor's out-of-line copy, made for mefc.
+// HYPOTHESIS: the same stores in another order: the original writes the vftable right after fld1,
+// before the word at +0x1c and the float; the rebuild writes it last.
+// FUNCTION: STARFLEETOP 0x004a7151 ??0tValueIntStat@@QAE@XZ
+
 // FUNCTION: STARFLEETOP 0x004a7198
 long tShadowBase::vfunction4()
 {

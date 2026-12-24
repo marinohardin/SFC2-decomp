@@ -99,13 +99,28 @@ public:
 	void fn_004cf412( char param_1 );
 };
 
+// RTTI names tValue<tInternalStat>. As tValue<tWeaponStat>, its slot 1 takes the value by value:
+// 0x004a46f8 (ret 0x10) copies four words from the stack.
+template <>
+class tValue<tInternalStat> : public tValueBase
+{
+public:
+	// MATCH-ONLY: written out so that 0x004a7151 expands it; VC6 calls the implicit one there.
+	__forceinline tValue() {}
+	virtual void vfunction2( tInternalStat param_1 );
+	// The inline read of tValue<T>, as tValue<tWeaponStat>'s.
+	operator tInternalStat() const { return m18; }
+
+	tInternalStat m18;
+};
+
 // RTTI: tValueIntStat : tValue<tInternalStat> (vtable 0x007a109c, 0x28 bytes); slot 1 is its
 // own (0x004a46f8). The constructor is implicit; 0x004a7151 is its out-of-line copy, made for
 // the array in tShadowBase.
 class tValueIntStat : public tValue<tInternalStat>
 {
 public:
-	virtual void vfunction2( long param_1 );
+	virtual void vfunction2( tInternalStat param_1 );
 	// HYPOTHESIS: three setters, each taking one integer; 0x004a72a0 resets with (-1), (0), (-1).
 	void fn_004cf315( long param_1 );
 	// Stores the value's first word (+0x18). The linker kept one copy for every value object that

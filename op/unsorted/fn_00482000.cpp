@@ -7,9 +7,13 @@
 #include "unsorted/tShipUI.h"
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tCampaignState.h"
+#include "unsorted/tSkirmConnector.h"
+#include "unsorted/tObject_0090b730.h"
 
 long fn_004d33a8( long arg1, long arg2 );
 void fn_004d34c5( int id, bool enable );
+void fn_004d3564( const char* psz1, const char* psz2, int n );
+extern long g_0084aba4[5];
 
 #include "unsorted/fn_0048270f_object.h"
 // The class is in the header above; empty lines keep the line numbers.
@@ -64,6 +68,40 @@ void tState_Skirmish::fn_00482435()
 		fn_004d33a8( 0x10028 + i, field_0x11b0[i] );
 		fn_004d33a8( 0x10039 + i, field_0x11c4[i] );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0048249b
+void tState_Skirmish::fn_0048249b( int team )
+{
+	field_0x11ac = team;
+	( (tSkirmConnector *)field_0x1154 )->fn_00483190( team );
+	fn_004d3564( field_0x1118, (const char *)field_0x111c, field_0x11ac );
+	for ( int i = 0; i < 5; i++ )
+		fn_004d33a8( g_0084aba4[i], field_0x11b0[i] );
+}
+
+// FUNCTION: STARFLEETOP 0x00482688
+void tState_Skirmish::fn_00482688()
+{
+	if ( field_0x1151 & 2 )
+		( (tSkirmConnector *)field_0x1154 )->fn_00482d9a();
+	gObject_0090b730.fn_0060c97e();
+	if ( field_0x128c != field_0x1290 )
+		field_0x128c = field_0x1290;
+	field_0x1151 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004826c4
+void tState_Skirmish::fn_004826c4()
+{
+	int i = 2;
+	do
+	{
+		if ( !( (fn_00482eef_Object *)field_0x1154 )->fn_00482f23( 0, i ) )
+			gObject_0092deb4->vfunction15( i );
+	} while ( i-- );
+	gObject_0092deb4->vfunction109();
+	gObject_0092deb4->vfunction107();
 }
 
 // FUNCTION: STARFLEETOP 0x0048270f
