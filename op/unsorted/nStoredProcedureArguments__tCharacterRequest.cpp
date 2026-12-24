@@ -5,6 +5,8 @@
 
 #include "unsorted/nAsyncCharacterProcedures__tLogOnCharacter.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/fn_0042a480_object.h"
 
 // HYPOTHESIS: field_18 is a tClientCharacter; the members called on it are still declared on
@@ -47,4 +49,18 @@ nStoredProcedureArguments::tCharacterRequest::tCharacterRequest( tSmartPtr<nSwit
 	character.FUN_0042a6fc( param_6 );
 	character.FUN_0042a66b( param_7 );
 	character.FUN_0042a4f7( "" );
+}
+
+// FUNCTION: STARFLEETOP 0x00555b4d
+void nStoredProcedureArguments::tCharacterRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+	output << field_18 << field_110;
+}
+
+// FUNCTION: STARFLEETOP 0x00555b7a
+void nStoredProcedureArguments::tCharacterRequest::StreamIn( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+	input >> field_18 >> field_110;
 }

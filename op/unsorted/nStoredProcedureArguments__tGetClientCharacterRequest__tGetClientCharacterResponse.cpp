@@ -2,7 +2,7 @@
 // Functions: 0x00553c24 to 0x00553cfb, 6 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DateAndTime.h"

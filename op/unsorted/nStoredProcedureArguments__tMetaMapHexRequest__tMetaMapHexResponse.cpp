@@ -5,6 +5,17 @@
 
 #include "unsorted/nStoredProcedureArguments__tMetaMapHexRequest.h"
 
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x005655e3
+tMetaMapHexRequest::tMetaMapHexResponse::tMetaMapHexResponse()
+	: nSwitch::tResponse( 0 ), m_10( false )
+{
+}
+
+};
+
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
 typedef nStoredProcedureArguments::tMetaMapHexRequest::tMetaMapHexResponse fn_0056561e_Response;
 
