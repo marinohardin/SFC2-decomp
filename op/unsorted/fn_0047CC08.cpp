@@ -5,6 +5,11 @@
 #include "unsorted/s_00844ed0_entry.h"
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tState_SingleCampaignScreen.h"
+#include "unsorted/c_00468677_source.h"
+#include "unsorted/fn_0047935a_tree.h"
+#include "unsorted/fn_0047d982_owner.h"
+#include "unsorted/tObject_00479331.h"
+#include "unsorted/tVisObject.h"
 
 // HYPOTHESIS: the table of controls this state registers, in the entry type the other states use. In
 // the exe's data the first word of each entry is a number (0x104, 0x10000, 0x10003...) and the second
@@ -77,4 +82,46 @@ void __stdcall fn_0047cdb2( const char *directory, std::vector<tCampaignInfo> *c
 		} while ( FindNextFileA( find, &found ) );
 		FindClose( find );
 	}
+}
+
+// HYPOTHESIS: prefixes put before the title and the text of the map's details, as in
+// tState_GameBrowser.
+extern char g_008444c0[];
+extern char g_00844dd0[];
+
+// MATCH-ONLY: the library vector's copy constructor, claimed under the other type's name (0x00571b81).
+inline fn_005717f7_vector::fn_005717f7_vector( const fn_00571b81_vector& x )
+{
+	( (fn_00571b81_vector*)this )->fn_00571b81_vector::fn_00571b81_vector( x );
+}
+
+namespace tState_Namespace_SingleCampaignScreen
+{
+
+// Shows the selected campaign's title and description, and takes over its list at +0xa8.
+// HYPOTHESIS: the list's values are the keys 0x0047d982 looks up in the map at +0xd9c.
+// FUNCTION: STARFLEETOP 0x0047cf6d
+void tState_SingleCampaignScreen::fn_0047cf6d()
+{
+	int index = field_d84->vfunction70();
+	if ( field_d84 != 0 )
+	{
+		( (tVisObject *)field_d84 )->fn_0045f4c2();
+		if ( field_d84->vfunction70() >= 0 && field_d84->vfunction70() < field_d88.size() )
+		{
+			tString text = tString( g_008444c0 ) + tString( field_d88[index].m_48.c_str() );
+			fn_004d3179( g_0084a0bc, text );
+			text = tString( g_00844dd0 ) + tString( field_d88[index].m_58.c_str() );
+			fn_004d3179( g_0084a0c0, text );
+		}
+	}
+
+	( (fn_0047935a_tree *)&field_d9c )->clear();
+	fn_005717f7_vector list( (const fn_00571b81_vector &)field_d88[index].m_a8 );
+	for ( void **it = list.m_first; it != list.m_last; ++it )
+		*( (tObject_00479331 *)&field_d9c )->fn_00479331( (char *)it ) = *(int *)it;
+	( (fn_0047d982_owner *)this )->fn_0047da06( gObject_0092deb4->vfunction39() );
+	( (fn_0047d982_owner *)this )->fn_0047d982( 0 );
+}
+
 }

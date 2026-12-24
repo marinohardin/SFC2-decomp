@@ -44,6 +44,8 @@ public:
 	// HYPOTHESIS: members of this state, which 0x0047c3ef calls on itself.
 	void fn_0047cf6d();
 	void fn_0047d17f();
+	// HYPOTHESIS: a member of this state: it steps the number at +0xd20 and sets +0xe18.
+	void fn_0047d23d( unsigned int step );
 	// HYPOTHESIS: the member the constructor binds to the callback at +0x10.
 	void fn_0047d2ec( tServerManager::tServerInitInfo info );
 
@@ -53,8 +55,8 @@ public:
 	// destructor deletes it through its first virtual slot.
 	tCallback<tServerManager::tServerInitInfo> *field_010;
 	tThread field_014;
-	// HYPOTHESIS: the constructor sets it to 1; its type is not known.
-	int field_d20;
+	// HYPOTHESIS: the number of the loading picture, 1 to 4; 0x0047d23d compares it unsigned.
+	unsigned int field_d20;
 	// HYPOTHESIS: bound to "RaceLogo", as in tState_PersonalCampaignSetup.
 	tValue<long> field_d24;
 	int field_d40;

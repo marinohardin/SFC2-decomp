@@ -21,8 +21,8 @@ public:
 class tWinClock : public tClock
 {
 public:
+	// No destructor is declared: 0x0047d23d destroys one through ~tClock alone, with no vftable store.
 	tWinClock();
-	virtual ~tWinClock();
 	void* scalar_deleting_destructor(unsigned char flags);
 
 	virtual int32u GetCurrentSystemTime() const;

@@ -16,6 +16,40 @@ public:
 	int	m_d20;
 };
 
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/tState_SingleCampaignScreen.h"
+#include "unsorted/tWinClock.h"
+
+void fn_004d3306( long arg1 );
+
+// HYPOTHESIS: the global 0x0047c3ef passes on too; its type is not known.
+extern char g_00849fe8[];
+
+namespace tState_Namespace_SingleCampaignScreen
+{
+
+// Goes on to the next picture of the loading screen, the given one at least and the fourth at most,
+// and keeps the time.
+// FUNCTION: STARFLEETOP 0x0047d23d
+void tState_SingleCampaignScreen::fn_0047d23d( unsigned int step )
+{
+	tWinClock clock;
+	char name[20];
+	( (fn_0047d3cd_owner *)this )->fn_0047d3cd( name );
+	fn_004d3306( (long)name );
+	if ( field_d20 < step )
+		field_d20 = step;
+	else
+		++field_d20;
+	if ( field_d20 > 4 )
+		field_d20 = 4;
+	( (fn_0047d3cd_owner *)this )->fn_0047d3cd( name );
+	fn_004d31ed( name, 1, g_00849fe8, 640, 480 );
+	field_e18 = clock.GetCurrentSystemTime();
+}
+
+}
+
 // FUNCTION: STARFLEETOP 0x0047d3cd
 void fn_0047d3cd_owner::fn_0047d3cd( char *buffer )
 {
