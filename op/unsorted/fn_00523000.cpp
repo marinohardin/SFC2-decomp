@@ -436,7 +436,7 @@ void tObject_00523644::fn_00523668(int index)
 }
 
 #include "unsorted/tObject_005237dc.h"
-
+#include "unsorted/tHelmOfficerSystem.h"
 
 
 
@@ -592,7 +592,7 @@ int tObject_005237dc::fn_005238aa(tEnergyRequest *aRequest)
 	return index;
 }
 
-// Unclaimed: 0x005238d7 is called from 0x005147ab under another declaration; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005238d7
 void tObject_005237dc::fn_005238d7(int aColumn, float amount, bool partial, int index, int *pSelector)
 {
 	// HYPOTHESIS: tObject_005236d8 and tObject_005236ea are one 0x224-byte class (an int, then
@@ -831,10 +831,10 @@ public:
 	virtual int vfunction102(char *aOut);
 };
 
-// Unclaimed: 0x00523967 calls 0x0042496f under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x00523967
 float tObject_005237dc::fn_00523967()
 {
-	tObject_0042496f *ship = (tObject_0042496f *)gObject_008e1060.fn_0042496f(m_140);
+	tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(m_140);
 	if (ship == NULL)
 		return 0.0f;
 	float total = 0.0f;
@@ -844,8 +844,8 @@ float tObject_005237dc::fn_00523967()
 	total = ship->field_0xad4->vfunction47() + total;
 	total = ship->field_0xad4->vfunction48() + total;
 	total = ship->field_0xad4->vfunction49() + total;
-	tObject_0043c0f2 *second = ship->field_0xad4->vfunction80();
-	if (second != NULL && second->fn_0043bfc1())
+	tHelmOfficerSystem *second = (tHelmOfficerSystem *)ship->field_0xad4->vfunction80();
+	if (second != NULL && (char)second->fn_0043bfc1())
 		total = second->fn_0043beed() + total;
 	tObject_00523967_member96 *third = (tObject_00523967_member96 *)ship->field_0xad4->vfunction96();
 	m_144 = false;
@@ -881,12 +881,12 @@ void tObject_005237dc::fn_00523ad3()
 	}
 }
 
-// Unclaimed: 0x00523afd calls 0x0042496f under another name than the claim there; claimed again once the two are one.
 // HYPOTHESIS: the selector and the object 0x005235a7 returns are declared only in tAICaptain.cpp
 // and tFleetEntry.cpp; their +0x8 field (the row) and +0x3a44 flag are read through offsets.
+// FUNCTION: STARFLEETOP 0x00523afd
 void tObject_005237dc::fn_00523afd(tObject_00528a11 *aSelector)
 {
-	tObject_0042496f *ship = (tObject_0042496f *)gObject_008e1060.fn_0042496f(m_140);
+	tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(m_140);
 	int i = 0;
 	if (ship == NULL)
 		return;
