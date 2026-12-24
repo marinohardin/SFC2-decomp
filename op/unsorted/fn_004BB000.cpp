@@ -1,6 +1,7 @@
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_00454fc9_Object.h"
 #include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tBaseWeapon.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tNetControl.h"
@@ -9,6 +10,9 @@
 #include "unsorted/fn_0043d2e8_owner.h"
 #include "unsorted/tCloakSystem.h"
 #include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tScrollText_Base.h"
+#include "unsorted/tShieldGroup.h"
+#include "unsorted/tShipSystems.h"
 #include "unsorted/tShuttleBaySystem.h"
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tObject_00918888.h"
@@ -29,6 +33,9 @@ public:
 extern int gValue_0090b670;
 extern double g_00c7c150;	// HYPOTHESIS: the game clock
 extern char g_00917e74;
+extern tScrollText_Base* g_0096908c;
+extern float g_00795bf0;
+extern const unsigned char g_007a1738[4];	// HYPOTHESIS: the text's colour
 char fn_0046a9f3();
 
 // MATCH-ONLY: the clock read through a local in an inline function; the original loads both
@@ -237,6 +244,40 @@ void fn_004bb719()
 	}
 }
 
+// Switches the mode of the hardpoints' weapons of types 8 to 14 between 12 and 13, as the defense
+// panel's 0x1004d does.
+// FUNCTION: STARFLEETOP 0x004bb7cb
+void fn_004bb7cb()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+	if (ship)
+	{
+		int mode;
+		if (ship->field_ad8)
+		{
+			ship->field_ad8 = false;
+			mode = 13;
+		}
+		else
+		{
+			ship->field_ad8 = true;
+			mode = 12;
+			ship->fn_00419e4a(0x19);
+		}
+		for (int i = 0; i < 25; i++)
+		{
+			tBaseWeapon *weapon = (tBaseWeapon *)ship->field_ad4->vfunction147(i + 0x31);
+			if (weapon && weapon->fWeaponType >= 8 && weapon->fWeaponType <= 14)
+			{
+				int type = weapon->vfunction13();
+				if (mode == 12 || type == 0x2c || type == 0x32 || type == 0x2d || type == 0x2e
+					|| type == 0x31 || type == 0x2f || type == 0x30)
+					weapon->vfunction65(mode);
+			}
+		}
+	}
+}
+
 // HYPOTHESIS: a free __stdcall function; it pops its argument and does not read ecx.
 // FUNCTION: STARFLEETOP 0x004bb878
 void __stdcall fn_004bb878(int param_1)
@@ -258,6 +299,85 @@ void __stdcall fn_004bb878(int param_1)
 			case 2:
 				sensors->fn_0043e642(3);
 				sensors->fn_0043e6ce(3);
+				break;
+			}
+		}
+	}
+}
+
+// Calls slot 99 of the shield group for one shield (0 to 5) or for each of a set of them (6 to 9)
+// when all of those are up, else slot 98.
+// HYPOTHESIS: a free __stdcall function; it pops its argument and does not read ecx.
+// FUNCTION: STARFLEETOP 0x004bb8d9
+void __stdcall fn_004bb8d9(int param_1)
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_004249c0(g_008e1060.mGetPlayersControledEntity());
+	if (ship)
+	{
+		tShieldGroup *shields = (tShieldGroup *)ship->field_ad4->vfunction93();
+		if (shields)
+		{
+			if (param_1 < 6)
+			{
+				if (shields->vfunction97(param_1 + 0x37))
+					shields->vfunction100(param_1 + 0x37);
+				else
+					shields->vfunction99(param_1 + 0x37);
+				return;
+			}
+			switch (param_1)
+			{
+			case 6:
+				if (shields->vfunction97(0x37) && shields->vfunction97(0x38) && shields->vfunction97(0x3c))
+				{
+					shields->vfunction100(0x37);
+					shields->vfunction100(0x38);
+					shields->vfunction100(0x3c);
+				}
+				else
+				{
+					shields->vfunction99(0x37);
+					shields->vfunction99(0x38);
+					shields->vfunction99(0x3c);
+				}
+				break;
+			case 7:
+				if (shields->vfunction97(0x3a) && shields->vfunction97(0x39) && shields->vfunction97(0x3b))
+				{
+					shields->vfunction100(0x3a);
+					shields->vfunction100(0x39);
+					shields->vfunction100(0x3b);
+				}
+				else
+				{
+					shields->vfunction99(0x3a);
+					shields->vfunction99(0x39);
+					shields->vfunction99(0x3b);
+				}
+				break;
+			case 8:
+				if (shields->vfunction97(0x38) && shields->vfunction97(0x39))
+				{
+					shields->vfunction100(0x38);
+					shields->vfunction100(0x39);
+				}
+				else
+				{
+					shields->vfunction99(0x38);
+					shields->vfunction99(0x39);
+				}
+				break;
+			case 9:
+				if (shields->vfunction97(0x3c) && shields->vfunction97(0x3b))
+				{
+					shields->vfunction100(0x3c);
+					shields->vfunction100(0x3b);
+				}
+				else
+				{
+					shields->vfunction99(0x3c);
+					shields->vfunction99(0x3b);
+				}
 				break;
 			}
 		}
@@ -319,6 +439,26 @@ void fn_004bbbc6()
 				mgr->mMarkIDasControledByPlayer(id);
 				((tPhysicalEntity *)player)->fn_004102d9(0x20000, id, 0, 0, 0);
 			}
+		}
+	}
+}
+
+// HYPOTHESIS: a free __stdcall function; it pops its argument and does not read ecx.
+// FUNCTION: STARFLEETOP 0x004bbcc1
+void __stdcall fn_004bbcc1(int param_1)
+{
+	g_0084b47c->vfunction7(0x77, -1);
+	if (gNetControl.fn_004317bd())
+	{
+		tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
+		if (ship)
+		{
+			if (!ship->vfunction32() && ship->field_ad4 && !((tShipSystems *)ship->field_ad4)->vfunction44())
+				ship->fn_004168cc(param_1, 0);
+			else if (ship->vfunction32())
+				g_0096908c->vfunction6("NoFireCloak", (long)g_007a1738, g_00795bf0);
+			else
+				g_0096908c->vfunction6("GeneralFail", (long)g_007a1738, g_00795bf0);
 		}
 	}
 }
