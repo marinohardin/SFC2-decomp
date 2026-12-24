@@ -666,11 +666,11 @@ inline tShip::~tShip()
 {
 }
 
-// 0x00427db2 is tStoresState's copy constructor (unclaimed; tShip's copy calls it). The original
-// copies the members one by one: tMissileInfo out of line (0x004280f1), twelve bytes at +0xf0,
-// the vector at +0xfc out of line (0x00428259), then the arrays and the two arrays of four
-// strings in loops. tStoresState.h does not declare those members yet, so it is not written
-// here. Empty lines keep the line numbers.
+// 0x00427db2 is tStoresState's implicit copy constructor: the original declares none, and
+// tShip's copy constructor above calls it. It has no source line of its own.
+// FUNCTION: STARFLEETOP 0x00427db2 ??0tStoresState@@QAE@ABV0@@Z
+//
+//
 
 
 

@@ -13,6 +13,11 @@
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/tHexPoint.h"
 
+// Written out in unsorted/tMetaMapHex.cpp (0x0053a7d1); tStoresState's implicit copy constructor
+// uses it, so it is declared here before the class.
+template<>
+std::vector< tHexPoint >::vector( const std::vector< tHexPoint >& x );
+
 // HYPOTHESIS: RTTI names the class tStoresState::tMissileInfo; its constructor (0x004514fd)
 // and 0x0045154e are used in Source/states/SupplyDockItem.cpp, and the unwind frame there shows
 // a destructor. 0x0045154e is called both as m80.fn( m7c ) and m7c->fn( &m80 ), so 0x0055e60f
@@ -26,14 +31,14 @@ public:
 
 	// 0x00451e1f; the constructors of tShip (0x00545737) and tShipSystemMask (0x004455d7) call it.
 	tStoresState();
-	// 0x00427db2, the out-of-line copy constructor (the symbol table names it).
-	tStoresState( const tStoresState& source );
+	// No copy constructor is declared: 0x00427db2 is the implicit one (it stores this class's
+	// vtable after it copies the members). It is claimed in unsorted/fn_00427382.cpp.
 	virtual ~tStoresState();
 	// vtable 0x007982bc: slots 1 and 2 override tStreamable's pure stream functions.
 	virtual void StreamOut( nDataStore::tOutput& output ) const;	// slot 1, 0x00451fce
 	virtual void StreamIn( nDataStore::tInput& input );			// slot 2, 0x00452202
-	// HYPOTHESIS: slot 3 (0x00452381); its signature is not known.
-	virtual void vfunction4();									// slot 3
+	// Returns in al whether the counts are in range and any of them is not zero.
+	virtual bool vfunction4();								// slot 3
 
 	void fn_004525bb();
 	// HYPOTHESIS: takes over another state's values; tShipSystemMask's copy constructor
@@ -99,7 +104,8 @@ public:
 		// as the source): copies tStreamable's members, the doubles at +0x10 and +0x30 as blocks
 		// of 8 and 6 words and the vector at +0x48 (0x00487fc1), not the padding at +0xc.
 		tItemRates( const tItemRates& source );
-		~tItemRates();
+		// No destructor is declared: 0x00487be4 destroys the vector and the base in line and
+		// stores no vtable, as the implicit destructor does.
 		// HYPOTHESIS: slots 1 and 2 are the stream functions; slot 2 is 0x0045133a, which keeps
 		// the name vfunction3 below.
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
@@ -110,16 +116,38 @@ public:
 		char m0c[4];
 		double m10[4];
 		double m30[3];
-		// HYPOTHESIS: the element type; 0x0045133a reads the vector through 0x004527ed, and the
-		// vector<tHexPoint>::erase at 0x00452794 lies next to it.
-		std::vector<tHexPoint> m48;
+		// The vector's copy (0x00487fc1) builds each 0x20-byte element with tFighterInfo's copy
+		// constructor (0x00452d93), and its destructor (0x0045275f) is not vector<tHexPoint>'s
+		// (0x0042b0af). A unit that destroys one includes unsorted/tStoresState__tFighterInfo.h.
+		std::vector<tFighterInfo> m48;
 	};
 #pragma pack( pop )
 
 	tMissileInfo m0c;
-	char mf0[0xc];
+	// HYPOTHESIS: signed, as tMissileInfo's bytes are; the stream functions pass them as int8u.
+	char mf0;
+	char mf1;
+	char mf2;
+	char mf3;
+	char mf4;
+	char mf5;
+	char mf6;
+	char mf7;
+	char mf8;
+	char mf9;
+	char mfa;
+	char mfb;
 	std::vector<tHexPoint> mfc;
-	char m10c[0x80];
+	// The constructor (0x00451e1f) and the stream functions walk the arrays below in three loops.
+	char m10c[3];
+	char m10f[3];
+	char m112[3];
+	short m116[25];
+	short m148[25];
+	char m17a[4];
+	char m17e[4];
+	char m182[4];
+	char m186[4];
 	std::string m18c[4];
 	std::string m1cc[4];
 };

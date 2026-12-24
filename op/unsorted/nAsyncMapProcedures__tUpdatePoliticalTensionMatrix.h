@@ -23,6 +23,7 @@ namespace nStoredProcedureArguments
 		class tUpdatePoliticalTensionMatrixResponse;
 
 		tUpdatePoliticalTensionMatrixRequest();
+		tUpdatePoliticalTensionMatrixRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, tPoliticalTensionMatrix matrix );
 		virtual ~tUpdatePoliticalTensionMatrixRequest();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;

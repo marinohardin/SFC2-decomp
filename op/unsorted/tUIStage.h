@@ -8,8 +8,11 @@
 #include <memory>
 #include <vector>
 
+#include "unsorted/fn_00424e71_map.h"
 #include "unsorted/fn_00425066_tree.h"
 #include "unsorted/fn_0042511e_tree.h"
+#include "unsorted/fn_004d4d08_tree.h"
+#include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tStageBase.h"
 
 class fn_004d3ef7_object;
@@ -22,7 +25,7 @@ struct c_tMainStage_Field48C
 {
 	c_tMainStage_Field48C( const std::allocator< int >& al, const std::less< int >& pred, bool multi )
 		: m_alloc( al ), m_comp( pred ), m_multi( multi ) { ( (fn_0042511e_tree*)this )->fn_0042511e(); }
-	~c_tMainStage_Field48C();
+	~c_tMainStage_Field48C() { ( (fn_004d4d08_tree*)this )->fn_004d4cd0(); }
 
 	std::allocator< int > m_alloc;
 	std::less< int > m_comp;
@@ -37,7 +40,7 @@ struct c_tMainStage_Field4A0
 {
 	c_tMainStage_Field4A0( const std::allocator< int >& al, const std::less< int >& pred, bool multi )
 		: m_alloc( al ), m_comp( pred ), m_multi( multi ) { ( (fn_00425066_tree*)this )->fn_0042509e(); }
-	~c_tMainStage_Field4A0();
+	~c_tMainStage_Field4A0() { ( (fn_00424e71_map*)this )->fn_00424e71(); }
 
 	std::allocator< int > m_alloc;
 	std::less< int > m_comp;
@@ -74,7 +77,7 @@ public:
 	bool m488;
 	c_tMainStage_Field48C m48c;
 	c_tMainStage_Field4A0 m4a0;
-	std::vector< int > m4b4;	// HYPOTHESIS: the element type is not known
+	fn_005717f7_vector m4b4;	// HYPOTHESIS: the element type is not known
 	tVisObject m4c4;
 	char pad_528[ 0x534 - 0x528 ];
 	bool m534;
@@ -122,5 +125,7 @@ public:
 	// place; the symbol table has no signature for it.
 	fn_004d3ef7_object* fn_004d3f0f( tVisObject* arg1 );
 };
+
+typedef char tUIStage_m53c_is_at_0x53c[ offsetof( tUIStage, m53c ) == 0x53c ? 1 : -1 ];
 
 #endif	// tUIStage_h

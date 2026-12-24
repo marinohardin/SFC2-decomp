@@ -20,7 +20,7 @@
 namespace nStoredProcedureArguments { class tMetaMapDescRequest::tResponse : public nDataStore::tStreamable
 	{
 	public:
-		virtual ~tResponse();
+		// The destructor is the implicit one: 0x005aaca2 destroys a response inline, no vtable stored.
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

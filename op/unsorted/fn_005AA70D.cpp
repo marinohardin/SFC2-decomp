@@ -7,6 +7,35 @@ extern "C" int atexit(void (*func)(void));
 
 #include "unsorted/nAsyncMapProcedures__tCreateBaseAIs.h"
 #include "unsorted/fn_005bc938_elem.h"
+#include "Common/MemberCallback.h"
+#include "unsorted/nAsyncMapProcedures__tCorrectBaseAIBug.h"
+#include "unsorted/nStoredProcedureArguments__tMetaMapDescRequest__tResponse.h"
+#include "unsorted/nStoredProcedureArguments__tMetaMapDescStore.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/Log/LogStream.h"
+#include "Common/Thread/ThreadPool.h"
+#include "Switch/Switch.h"
+#include "unsorted/tAddressMgr.h"
+
+// Reads the map's description, sets its CorrectedBaseAIs column and stores it again.
+// MATCH-ONLY: the linker folded tAsyncProcedure::fn_00719490 (0x00719490) with
+// tThreadPool::GetThreadCount, the name the SDK library gives that address; the cast reaches
+// the body under it.
+// FUNCTION: STARFLEETOP 0x005aaca2
+void nAsyncMapProcedures::tCorrectBaseAIBug::fn_005aaca2( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tMetaMapDescRequest::tResponse response;
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	nLog::info << "Fix BaseAIBug: Noting correction in database" << nLog::report;
+
+	fn_00719050();
+
+	response.m_0c.m_50 = true;
+	nStoredProcedureArguments::tMetaMapDescStore request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 0x21 ), response.m_0c );
+	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x28, &request );
+}
 
 // HYPOTHESIS: the vector's members: an allocator byte, then first, last and end.
 struct fn_005aae14_layout
@@ -58,4 +87,19 @@ void fn_004bd431();
 void fn_005aaea2()
 {
 	atexit(fn_004bd431);
+}
+
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// FUNCTION: STARFLEETOP 0x005aaeae
+nAsyncMapProcedures::tCreateBaseAIs::tCreateBaseAIs( void* arg ) :
+	field_44( arg )
+{
+	fn_00718f10( 0x18, new tMemberCallback<nAsyncMapProcedures::tCreateBaseAIs,const nDataStore::tBuffer*>( this, fn_005aafca ) );
+	fn_00718f10( 0x19, new tMemberCallback<nAsyncMapProcedures::tCreateBaseAIs,const nDataStore::tBuffer*>( this, fn_005ab2df ) );
+	fn_00719050();
 }

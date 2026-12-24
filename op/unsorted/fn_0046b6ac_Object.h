@@ -1,11 +1,11 @@
-//	fn_0046b6ac_Object.h: the object that owns a map display's frame, which some game states embed.
+//	fn_0046b6ac_Object.h: the object 0x0046b650 initializes; several screen states hold one.
 // Evidence:  calls (original name and file unknown)
 
 #ifndef fn_0046b6ac_Object_h
 #define fn_0046b6ac_Object_h 1
 
+#include "Common/Object.h"
 #include "unsorted/fn_005717f7_vector.h"
-#include "unsorted/tVisObject.h"
 #include "unsorted/tMapDisplay__tMapFrame.h"
 
 class fn_0046bb58_Object;
@@ -27,7 +27,6 @@ public:
 	void fn_0046b776();
 	void fn_0046b800( int value );
 	void fn_0046b830( int param1 );
-	// HYPOTHESIS: the return type is the one tState_Skirmish.h gives it.
 	int fn_0046b995();
 	void fn_0046bacc();
 	tPoint fn_0046bdbf( int column, int row );

@@ -4,7 +4,26 @@
 #include "unsorted/tSupplyDockShipInfo.h"
 #include "unsorted/fn_004D3143.h"
 
+void fn_004d3306( long arg1 );
 long fn_004d33a8( long arg1, long arg2 );
+
+// HYPOTHESIS: per-ship names indexed by the ship index, as in the constructor (0x00487784).
+extern const char *g_0084bb1c[3];
+
+// FUNCTION: STARFLEETOP 0x00487be4
+tSupplyDockShipInfo::~tSupplyDockShipInfo()
+{
+	fn_00487d9b( 0 );
+	fn_004d3306( (long) g_0084bb1c[m174] );
+	for( long i = 0; i < 4; i++ )
+	{
+		if( m15c[i] )
+		{
+			delete m15c[i];
+			m15c[i] = NULL;
+		}
+	}
+}
 
 // HYPOTHESIS: a member of tSupplyDockShipInfo from the m15c/m224 uses; the symbol table names no class.
 // FUNCTION: STARFLEETOP 0x00487cb9

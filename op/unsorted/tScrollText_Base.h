@@ -15,6 +15,7 @@
 #include "Common/BaseTypes.h"
 
 class tFormatStr;
+class tGLSurface;
 
 class tScrollText_Base
 {
@@ -45,9 +46,9 @@ public:
 	// HYPOTHESIS: the second argument's type.
 	virtual void	vfunction7( const char* text, long param_2 ) = 0;
 	virtual void	vfunction8( const unsigned short* text, long param_2 ) = 0;
-	// Slot 8 (0x0050b505): draws the lines on its argument, an object it calls through its vtable.
-	// HYPOTHESIS: the argument's class is not recovered.
-	virtual void	vfunction9( void* param_1 ) = 0;
+	// Slot 8 (0x0050b505): draws the lines on the surface.
+	// HYPOTHESIS: the argument's class, from the slots the override calls (3, 7, 8, 10 and 11).
+	virtual void	vfunction9( tGLSurface* surface ) = 0;
 	// Slot 9 (0x0050b659): stores the four arguments at +0x0c to +0x18.
 	virtual void	vfunction10( long param_1, long param_2, long param_3, long param_4 ) = 0;
 	// Slots 10 and 11 (0x0050b3dc, 0x0050b3f1): set the scroll speed and the delay derived from it.

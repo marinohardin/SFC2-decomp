@@ -48,7 +48,7 @@ public:
 	virtual void vfunction20(const tString &aText, int aIndex);
 	virtual tString *vfunction21(int index);
 	virtual void vfunction22();
-	virtual void vfunction23();
+	virtual int vfunction23(int index); // HYPOTHESIS: 0x00484e77 passes an owned ship's index and adds the result to a total cost.
 	virtual void vfunction24();
 	virtual int vfunction25(int index);
 	virtual void vfunction26(int n);	// HYPOTHESIS: 0x0047bdde passes a radio's value less one.
@@ -63,7 +63,7 @@ public:
 	virtual int vfunction33();
 	virtual void vfunction34();
 	virtual void vfunction35();
-	virtual void vfunction36();
+	virtual int vfunction36(char *className); // HYPOTHESIS: 0x00484e77 passes slot 19's result and adds the answer to a total cost.
 	virtual void vfunction37();
 	virtual void vfunction38();
 	// HYPOTHESIS: returns a kind from 0 to 15 (0x004b1ba9 switches on it).
@@ -106,10 +106,10 @@ public:
 	virtual void vfunction71();
 	virtual void vfunction72();
 	virtual void vfunction73(int aKind, int aValue);
-	virtual void vfunction74();
+	virtual int vfunction74(int a, int b);	// HYPOTHESIS: a count; tState_Medals adds it up over several b for one a (0 to 3).
 	virtual void vfunction75();
 	virtual void vfunction76();
-	virtual void vfunction77();
+	virtual int vfunction77(int a, int b);	// HYPOTHESIS: tState_Medals tests it for zero, a from 0 to 3 and b from 0 to 5.
 	virtual void vfunction78();
 	virtual void vfunction79();
 	// HYPOTHESIS: argument types unknown; tState_Campaign passes a small number and 0.
@@ -125,7 +125,7 @@ public:
 	virtual void vfunction88();
 	virtual void vfunction89();
 	virtual void vfunction90();
-	virtual void vfunction91();
+	virtual void vfunction91(int n);	// HYPOTHESIS: argument type unknown; tState_Medals passes 1 to 3.
 	virtual void vfunction92();
 	virtual void vfunction93();
 	virtual void vfunction94();
@@ -137,7 +137,7 @@ public:
 	virtual void vfunction100();
 	virtual void vfunction101();
 	virtual void vfunction102();
-	virtual void vfunction103();
+	virtual int vfunction103();	// HYPOTHESIS: returns the number tState_Medals starts from.
 	virtual void vfunction104();
 	virtual int vfunction105();	// HYPOTHESIS: 0x0047b31b keeps the 4-byte result
 	// HYPOTHESIS: 0x0060c1c7 passes the sum of two prestige values.

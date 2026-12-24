@@ -13,7 +13,9 @@
 #include "unsorted/fn_005717f7_vector.h"
 
 class tCloakSystem;
+class tCommunicationsOfficerSystem;
 class tEngineeringOfficerSystem;
+class tHelmOfficerSystem;
 class tSensorGroupSystem;
 class tSecurityOfficerSystem;
 
@@ -276,10 +278,14 @@ public:
 	// HYPOTHESIS: the ship's security officer system or 0; tHitNRunBtn::vfunction43 (0x004d6adb)
 	// calls 0x0043ca2b, in tSecurityOfficerSystem's range, on the result (+0x134).
 	virtual tSecurityOfficerSystem *vfunction77();
-	// HYPOTHESIS: the ship's weapons officer system; 0x00457026 takes a mine off its supply (+0xd8).
-	virtual class tWeaponsOfficerSystem *vfunction78();
-	virtual void vfunction79();
-	virtual void vfunction80(); virtual void vfunction81(); virtual void vfunction82();
+	virtual void vfunction78();
+	// HYPOTHESIS: the ship's helm officer system; tArea3Panel::vfunction3 (0x0048a9c1) calls
+	// 0x0043c6d6, a member of that class, on the result (+0x13c).
+	virtual tHelmOfficerSystem *vfunction79();
+	// HYPOTHESIS: the ship's communications officer system or 0; tCommunicationsPanel's constructor
+	// (0x0048ab3a) calls 0x0043b1eb, in that class's range, on the result (+0x140).
+	virtual tCommunicationsOfficerSystem *vfunction80();
+	virtual void vfunction81(); virtual void vfunction82();
 	// HYPOTHESIS: returns a system or 0; 0x00416944 calls 0x00437d8d on it.
 	virtual fn_00437d8d_Object *vfunction83();
 	// HYPOTHESIS: returns the ship's sensor group; 0x00415ff4 calls 0x0043eca6 on it.

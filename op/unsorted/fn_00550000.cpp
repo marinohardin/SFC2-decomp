@@ -9,7 +9,7 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/Streamable.h"
 
-class tHexPoint;
+#include "unsorted/tStoresState.h"
 
 // HYPOTHESIS: a 0x20-byte element of the vector copied below; its real type is not known.
 struct fn_00550092_elem
@@ -43,13 +43,13 @@ std::vector< fn_00550092_elem > fn_00550092_use( const std::vector< fn_00550092_
 	return x;
 }
 
-// HYPOTHESIS: the vector write that tStoresState__tItemRates.cpp names for vector< tHexPoint >; its
+// HYPOTHESIS: the vector write that tStoresState__tItemRates.cpp names for vector< tFighterInfo >; its
 // elements are 0x20 bytes, so this unit's 0x20-byte element stands in, each written as a streamable.
 namespace nDataStore
 {
 
 // FUNCTION: STARFLEETOP 0x005500fa
-tOutput& operator<<( tOutput& output, const std::vector<tHexPoint>& value )
+tOutput& operator<<( tOutput& output, const std::vector<tStoresState::tFighterInfo>& value )
 {
 	const std::vector< fn_00550092_elem >& elements = *(const std::vector< fn_00550092_elem >*)&value;
 	int32u size = elements.size();

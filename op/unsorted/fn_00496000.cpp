@@ -165,18 +165,18 @@ void fn_00496330_object::fn_0049647e()
 // HYPOTHESIS: a free function at 0x0069b0e0 returning a float on the FPU stack (a random value).
 float frand();
 
-// HYPOTHESIS: a record initialised from two draws of frand; 0x0049670b keeps the
-// fractional part of m00 + m04 * (0x0092f61c - 0x0091a22c) in m08 (a phase).
-class fn_004966e7_object
-{
-public:
-	fn_004966e7_object();
-	void fn_0049670b();
+#include "unsorted/fn_004966e7_object.h"
 
-	float m00;
-	float m04;
-	float m08;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004966e7
 fn_004966e7_object::fn_004966e7_object()

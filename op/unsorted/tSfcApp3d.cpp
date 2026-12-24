@@ -559,7 +559,7 @@ void fn_0040b14a()
 
 
 
-fn_0060b3f4_Object *fn_0060b3f4();
+
 
 #include "Common/Timer/HeartbeatTimer.h"
 

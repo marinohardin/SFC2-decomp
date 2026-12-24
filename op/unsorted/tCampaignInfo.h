@@ -27,6 +27,8 @@ public:
     // HYPOTHESIS: 0x00461528 copies a campaign info through the base's copy constructor
     // (0x006fa6d0) and then each text member.
     tCampaignInfo(const tCampaignInfo &other);
+    // HYPOTHESIS: the original declares no destructor: 0x0042ceae stores no vftable, as only the
+    // implicit one does. It is declared for the claim of the deleting destructor 0x004617f1.
     ~tCampaignInfo();
     // Overrides, as the SDK's tDatabaseObject declares them; the executable's vtables hold
     // tCampaignInfo's own code at: tStreamable's StreamOut 0x00548cf8 and StreamIn 0x00548e75

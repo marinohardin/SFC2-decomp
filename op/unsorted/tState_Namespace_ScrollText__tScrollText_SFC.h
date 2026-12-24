@@ -27,7 +27,7 @@ namespace tState_Namespace_ScrollText { class tScrollText_SFC : public tScrollTe
 		virtual void	vfunction2();
 		virtual void	vfunction7( const char* text, long param_2 );
 		virtual void	vfunction8( const unsigned short* text, long param_2 );
-		virtual void	vfunction9( void* param_1 );
+		virtual void	vfunction9( tGLSurface* surface );
 		virtual void	vfunction10( long param_1, long param_2, long param_3, long param_4 );
 		virtual void	vfunction11( float param_1 );
 		virtual void	vfunction12();
@@ -41,6 +41,10 @@ namespace tState_Namespace_ScrollText { class tScrollText_SFC : public tScrollTe
 		// Loads the font into field_40 on first use; false when none can be had.
 		// HYPOTHESIS: a member of this class and the return type (the symbol table names none).
 		bool	fn_0050b48d();
+
+		// Slot 8 hands it the surface, +0x0c, the line's top and the line, with this in ecx.
+		// HYPOTHESIS: a member of this class and the types (the symbol table names none).
+		void	fn_0050b678( tGLSurface* surface, long x, long y, void* line );
 
 		// HYPOTHESIS: the first line of a list; each line holds the next at +0x0, its height
 		// at +0xc and times at +0x18 and +0x20 (slot 8).

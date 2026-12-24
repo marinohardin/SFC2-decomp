@@ -215,7 +215,8 @@ class fn_0084b47c_type
 {
 public:
     virtual void vfunction1();
-    virtual void vfunction2();
+    // Slot 1; tState_Startup (0x00484340) passes it what tApplication::fn_0069aa00 returns.
+    virtual void vfunction2(int window);
     virtual void vfunction3();
     virtual void vfunction4();
     // HYPOTHESIS: slot 4; says whether the handle slot 6 returned is still in use (0x004550e7).
@@ -236,18 +237,23 @@ public:
     // HYPOTHESIS: the argument names.
     virtual int vfunction15(int kind, int handle);
     virtual void vfunction16();
-    virtual void vfunction17();
+    // Slots 16, 18, 23 and 27; tState_Startup (0x00484340) passes them the "Sound" settings
+    // GlobalVolume, VoiceVolume, MusicVolume and MaxChannels.
+    virtual void vfunction17(int volume);
     // Slot 17 (offset 0x44) returns an int; tSoundVolBar's constructor (0x004c1155) starts from it.
     virtual int vfunction18();
-    virtual void vfunction19();
+    virtual void vfunction19(int volume);
     virtual void vfunction20();
     // HYPOTHESIS: slot 20 (offset 0x50); 0x0047b8f7 passes 0x1c, whose meaning is not known.
     virtual void vfunction21(int a);
     virtual void vfunction22(double param_1, char param_2); // slot 21 (offset 0x54)
     virtual void vfunction23();
-    virtual void vfunction24();
+    virtual void vfunction24(int volume);
     // Slot 24 (offset 0x60) returns an int; tMusicVolBar's constructor (0x004c1261) starts from it.
     virtual int vfunction25();
+    virtual void vfunction26();
+    virtual void vfunction27();
+    virtual void vfunction28(int channels);
 };
 extern fn_0084b47c_type* g_0084b47c;
 

@@ -12,7 +12,7 @@ class fn_0090be9c_type
 public:
     virtual void vfunction1();
     virtual void vfunction2();
-    virtual void vfunction3();
+    virtual void vfunction3(long value); // slot 2, HYPOTHESIS: 0x0045e70f passes it a time
     virtual void vfunction4();
     virtual void vfunction5();
     virtual void vfunction6();

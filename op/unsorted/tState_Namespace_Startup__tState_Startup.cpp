@@ -9,6 +9,10 @@
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/fn_00c7c120_Object.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/tMyApp.h"
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/tObject_0096ed60.h"
+#include "unsorted/tIndividualShipSystem.h"
 
 // HYPOTHESIS: the two names the function at 0x0048415d hands on (the control's and the error
 // dialog's).
@@ -21,6 +25,23 @@ extern char g_0096ecf8[];
 void *fn_0046a755();
 char __fastcall fn_00529741(char *data);
 void fn_004d33d4(long id, tString text);
+void fn_0046aa58();
+void fn_004d3306(long arg1);
+void fn_0050ebc4();
+void fn_0060d7c6();
+
+// HYPOTHESIS: the application object at 0x00898c28 (unsorted/fn_0040C26C.cpp); 0x0040c28c returns
+// its address until the application shuts down.
+class fn_0040c28c_object;
+extern fn_0040c28c_object g_00898c28;
+fn_0040c28c_object *fn_0040c28c();
+
+// "SelectGame", the state that follows this one.
+extern char *g_0084b484;
+// HYPOTHESIS: set while 0x004845b3 calls the application's slot 24, so that it does not re-enter.
+extern bool g_0091565c;
+// HYPOTHESIS: counts the calls of 0x004845b3, up to one.
+extern int g_00915660;
 
 // HYPOTHESIS: tState_Namespace_Startup is a namespace, and the state derives from tGameState as
 // the other states do; only the members the unit's claimed functions need are declared.
@@ -28,11 +49,18 @@ namespace tState_Namespace_Startup { class tState_Startup : public tGameState
 {
 public:
 	virtual bool vfunction2();	// slot 1
+	virtual void vfunction3();	// slot 2
+	virtual bool vfunction4();	// slot 3
 	virtual char *vfunction13();	// slot 12
 	virtual void vfunction17(int *param_1);	// slot 16
 	// HYPOTHESIS: a member of this state (it takes this in ecx and lies among its functions);
 	// the symbol table gives it no class.
 	void fn_0048415d();
+	// HYPOTHESIS: members too, called with this in ecx; the last two return a flag in al.
+	void fn_00484102();
+	void fn_004842eb();
+	bool fn_00484447();
+	bool fn_00484567();
 
 	char m_0c[4];
 	// 0x0048474f subtracts the saved tick and 0x00484768 updates the count.
@@ -85,6 +113,105 @@ bool tState_Namespace_Startup::tState_Startup::vfunction2()
     fn_004d33d4(0x10003, version);
     fn_004d33d4(0x10004, version);
     return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00484340
+bool tState_Namespace_Startup::tState_Startup::vfunction4()
+{
+    fn_004842eb();
+    if (!g_p008cc580->vfunction5("Sound", "Disable", 0))
+        fn_0050ebc4();
+    g_0084b47c->vfunction28(g_p008cc580->vfunction5("Sound", "MaxChannels", 8));
+    g_0084b47c->vfunction2(((tApplication *)fn_0040c28c())->fn_0069aa00());
+    int globalVolume = g_p008cc580->vfunction5("Sound", "GlobalVolume", 100);
+    int musicVolume = g_p008cc580->vfunction5("Sound", "MusicVolume", 50);
+    int voiceVolume = g_p008cc580->vfunction5("Sound", "VoiceVolume", 50);
+    g_0084b47c->vfunction17(globalVolume);
+    g_0084b47c->vfunction24(musicVolume);
+    g_0084b47c->vfunction19(voiceVolume);
+    gObject_0096ed60.fn_0052be58();
+    fn_004d3306((long)"Intro640");
+    fn_004d35bf("VersionString", true);
+    fn_004d35bf("VersionStringShadow", true);
+    fn_0060d7c6();
+    return true;
+}
+
+// FUNCTION: STARFLEETOP 0x004845b3
+void tState_Namespace_Startup::tState_Startup::vfunction3()
+{
+    if (g_00915660 == 1)
+    {
+        if (!g_p008cc580->vfunction5("Sound", "Disable", 0))
+            fn_0050ebc4();
+        g_0084b47c->vfunction28(g_p008cc580->vfunction5("Sound", "MaxChannels", 8));
+        g_0084b47c->vfunction2(((tApplication *)fn_0040c28c())->fn_0069aa00());
+        int globalVolume = g_p008cc580->vfunction5("Sound", "GlobalVolume", 100);
+        int musicVolume = g_p008cc580->vfunction5("Sound", "MusicVolume", 50);
+        int voiceVolume = g_p008cc580->vfunction5("Sound", "VoiceVolume", 50);
+        g_0084b47c->vfunction17(globalVolume);
+        g_0084b47c->vfunction24(musicVolume);
+        g_0084b47c->vfunction19(voiceVolume);
+    }
+    else
+        g_00915660++;
+
+    if (g_0091565c)
+        return;
+
+    c_0046aa10_message msg;
+    while (fn_0046aa10(&msg))
+    {
+        switch (msg.id)
+        {
+        case 0x10000:
+            if (fn_00484447())
+            {
+                fn_004842eb();
+                g_0091565c = true;
+                ((tMyApp *)&g_00898c28)->vfunction24();
+                g_0091565c = false;
+                fn_00469e0c(g_0084b484);
+                return;
+            }
+            fn_0048415d();
+            break;
+        case 0x105:
+            while (fn_0046aa10(&msg))
+                ;
+            if (fn_00484567())
+            {
+                fn_00469e0c(g_0084b484);
+                return;
+            }
+            fn_00484102();
+            break;
+        // The two bodies are written out: sharing one moves it after the 0x10000 case's.
+        case 0x102:
+            fn_0046aa58();
+            return;
+        case 0x10001:
+            fn_0046aa58();
+            return;
+        }
+    }
+
+    double now = static_cast<tFrameTimer *>(fn_0046a755())->mGetTick();
+    if (now - field_10 > 1000000.0)
+    {
+        field_10 = now;
+        if (field_18 > 0)
+            field_18--;
+        if (field_18 == 0)
+        {
+            if (fn_00484567())
+            {
+                fn_00469e0c(g_0084b484);
+                return;
+            }
+            fn_00484102();
+        }
+    }
 }
 
 // FUNCTION: STARFLEETOP 0x004847b8

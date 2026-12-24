@@ -37,36 +37,36 @@ public:
 
 extern fn_0090e008_class *g_0090e008;
 
-// HYPOTHESIS: the object at +0x100 has a virtual taking one argument in vtable slot 10.
-class fn_0046018d_member_class
-{
-public:
-    virtual void vfunction0();
-    virtual void vfunction1();
-    virtual void vfunction2();
-    virtual void vfunction3();
-    virtual void vfunction4();
-    virtual void vfunction5();
-    virtual void vfunction6();
-    virtual void vfunction7();
-    virtual void vfunction8();
-    virtual void vfunction9();
-    virtual void vfunction10(long);
-};
+#include "unsorted/fn_0046018d_class.h"
 
-// HYPOTHESIS: the owning class is not identified; members are named by offset.
-class fn_0046018d_class
-{
-public:
-    void fn_0046018d();
 
-    char pad_000[0xa4];
-    long m_a4;
-    char pad_0a8[0xe4 - 0xa8];
-    char m_e4;
-    char pad_0e5[0x100 - 0xe5];
-    fn_0046018d_member_class *m_100;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0046018d
 void fn_0046018d_class::fn_0046018d()
@@ -336,7 +336,7 @@ template<> inline std::vector<std::string> &std::vector<std::string>::operator=(
 //
 //
 
-#include "unsorted/fn_0045e63a_record.h"
+#include "unsorted/fn_00460b73_class.h"
 
 
 
@@ -366,29 +366,29 @@ public:
     long fn_005db919();
 };
 
-// HYPOTHESIS: 0x00460b73 is the library's vector fill constructor for 396-byte elements. The
-// elements are the records 0x0046062e builds: 0x00460ede assigns them member by member
-// (0x00460736, 0x0053e29e, then 20 bytes), 0x0045e63a and 0x0046146c are the compiler's
-// destructor and assignment held out of line, and 0x00461406 is the library's _Construct.
-class fn_00460b73_class
-{
-public:
-    fn_00460b73_class(unsigned int n, const fn_0045e63a_record &v, const std::allocator<fn_0045e63a_record> &al);
-    ~fn_00460b73_class();
-    fn_0045e63a_record *end();
-    unsigned int size() const;
-    void push_back(const fn_0045e63a_record &_X);
-    void insert(fn_0045e63a_record *_P, unsigned int _M, const fn_0045e63a_record &_X);
-    fn_0045e63a_record *erase(fn_0045e63a_record *_F, fn_0045e63a_record *_L);
-    void _Destroy(fn_0045e63a_record *_F, fn_0045e63a_record *_L);
-    fn_0045e63a_record *_Ucopy(const fn_0045e63a_record *_F, const fn_0045e63a_record *_L, fn_0045e63a_record *_P);
-    void _Ufill(fn_0045e63a_record *_F, unsigned int _N, const fn_0045e63a_record &_X);
 
-    std::allocator<fn_0045e63a_record> allocator;
-    fn_0045e63a_record *_First;
-    fn_0045e63a_record *_Last;
-    fn_0045e63a_record *_End;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the member at +0xec of the owning class is that vector of records.
 

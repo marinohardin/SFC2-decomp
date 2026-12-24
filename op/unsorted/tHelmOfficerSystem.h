@@ -30,6 +30,12 @@ public:
 	// HYPOTHESIS: 0x0043bdb6 calls 0x0043c6d6 on this with no argument; the symbol table's name
 	// for the address (tNetMsg_kMoveInDirection's constructor or destructor) does not fit that.
 	void fn_0043c6d6();
+	// HYPOTHESIS: 0x0048a9c1 calls these on the ship's helm officer with no argument, one for each
+	// of the helm panel's controls.
+	void fn_0043c6aa();
+	void fn_0043c6b5();
+	void fn_0043c6c0();
+	void fn_0043c6cb();
 	// HYPOTHESIS: 0x004498e2 calls it on this class when a mode message sets mode 10.
 	void fn_0043c5ca();
 	virtual float vfunction72();
