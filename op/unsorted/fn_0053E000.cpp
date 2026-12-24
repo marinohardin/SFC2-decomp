@@ -8,6 +8,7 @@
 #include "unsorted/tCharacterScore.h"
 
 #include "Common/Database/DatabaseID.h"
+#include "Common/DateAndTime.h"
 
 // MATCH-ONLY: the library's copy constructor of std::vector< nDatabase::tID > (0x10-byte elements),
 // written out as for the one below.
@@ -30,6 +31,17 @@ std::vector< nDatabase::tID >::vector( const std::vector< nDatabase::tID >& x )
 std::vector< nDatabase::tID > fn_0053e07f_use( const std::vector< nDatabase::tID >& x )
 {
 	return x;
+}
+
+// The compiler's implicit copy assignment of tDateAndTime.
+// FUNCTION: STARFLEETOP 0x0053e29e ??4tDateAndTime@@QAEAAV0@ABV0@@Z
+//
+
+// MATCH-ONLY: never called; taking the address makes the compiler emit the assignment above.
+void fn_0053e29e_use( tDateAndTime& a, const tDateAndTime& b )
+{
+	tDateAndTime& (tDateAndTime::*assign)( const tDateAndTime& ) = &tDateAndTime::operator=;
+	(a.*assign)( b );
 }
 
 namespace std
@@ -107,4 +119,15 @@ template<> inline void _Construct( tCharacterScore* _P, const tCharacterScore& _
 {
 	new ( (void*)_P ) tCharacterScore( _V );
 }
+}
+
+// HYPOTHESIS: the compiler's implicit memberwise assignment, written out so that the vector
+// assignment above calls it out of line.
+// FUNCTION: STARFLEETOP 0x0053e510
+tCharacterScore& tCharacterScore::operator=( const tCharacterScore& other )
+{
+	*(nDataStore::tStreamable*)this = other;
+	m_0c = other.m_0c;
+	m_10 = other.m_10;
+	return *this;
 }

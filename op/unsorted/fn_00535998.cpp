@@ -117,3 +117,13 @@ nDataStore::tInput& fn_00535d1b( nDataStore::tInput& input, std::vector< tShipSt
 
 	return input;
 }
+
+// HYPOTHESIS: the library's copy over tShipStrengths; its element assignment is the by-value
+// member at 0x00535877.
+// FUNCTION: STARFLEETOP 0x00535daf
+tShipStrength* fn_00535daf( tShipStrength* first, tShipStrength* last, tShipStrength* dest )
+{
+	for( ; first != last; ++dest, ++first )
+		dest->fn_00535877( *first );
+	return dest;
+}
