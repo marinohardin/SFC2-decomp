@@ -18,14 +18,19 @@
 #include "unsorted/tPoliticalTensionMatrix.h"
 #include "unsorted/tServCharacter.h"
 
-// HYPOTHESIS: the 0x14-byte member tMissionComplete holds at +0x214, known by its destructor
-// alone; the size is the distance to the next member.
+// HYPOTHESIS: the member tMissionComplete holds at +0x214, a std::vector by its default
+// constructor, which 0x0059c810 has inline; the element type is not known.
 class c_0059f07c
 {
 public:
+	explicit c_0059f07c( const std::allocator< int >& al = std::allocator< int >() )
+		: field_0( al ), field_4( 0 ), field_8( 0 ), field_c( 0 ) {}
 	~c_0059f07c();
 
-	char field_0[0x14];
+	std::allocator< int > field_0;
+	void* field_4;
+	void* field_8;
+	void* field_c;
 };
 
 // HYPOTHESIS: RTTI names the class; the members are those its destructor (0x0059ca3c) destroys,
@@ -38,19 +43,35 @@ namespace nAsyncScoreProcedures { class tMissionComplete : public nSwitch::tAsyn
 		virtual ~tMissionComplete();
 		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
 		tMissionComplete* scalar_deleting_destructor( unsigned char flags );
+		// The callbacks the constructor registers for messages 2 to 7.
+		void fn_0059cb25( const nDataStore::tBuffer* pBuffer );
+		void fn_0059cf14( const nDataStore::tBuffer* pBuffer );
+		void fn_0059d5a8( const nDataStore::tBuffer* pBuffer );
+		void fn_0059d737( const nDataStore::tBuffer* pBuffer );
+		void fn_0059d857( const nDataStore::tBuffer* pBuffer );
+		void fn_0059d9a9( const nDataStore::tBuffer* pBuffer );
+		// HYPOTHESIS: the return type; 0x0059d9a9 uses no result.
+		void fn_0059ec64();
 
 	protected:
 		std::string field_44;
-		int8u field_54[0x4];
+		// HYPOTHESIS: the type; the constructor's parameter.
+		void* field_54;
 		tMissionCompleteResults field_58;
 		nDatabase::tID field_88;
 		std::string field_98;
-		int8u field_a8[0x4];
+		// HYPOTHESIS: a flag; 0x0059d9a9 stores the battle's result only when it is set.
+		bool field_a8;
 		std::vector< tServCharacter > field_ac;
 		fn_00565382_Vec field_bc;
 		tPoliticalTensionMatrix field_cc;
 		tMetaMapHex field_130;
-		int8u field_200[0x14];
+		// HYPOTHESIS: the types, from the values the constructor stores.
+		int32 field_200;
+		int32 field_204;
+		int32 field_208;
+		float field_20c;
+		float field_210;
 		c_0059f07c field_214;
 		tBattles field_228;
 		nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersResponse field_460;
