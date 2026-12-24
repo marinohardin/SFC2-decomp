@@ -58,3 +58,19 @@ fn_00522077_node* fn_00522077_list::fn_005220b1(fn_00522077_node* next, fn_00522
 	node->field_4 = prev ? prev : node;
 	return node;
 }
+
+#include "unsorted/fn_005223dc_value.h"
+
+// HYPOTHESIS: the copy constructor of the list value above.
+// FUNCTION: STARFLEETOP 0x005223dc
+fn_005223dc_value::fn_005223dc_value(int arg)
+	: field_0(((fn_005223dc_value*)arg)->field_0),
+	  field_4(((fn_005223dc_value*)arg)->field_4),
+	  field_8(((fn_005223dc_value*)arg)->field_8),
+	  field_c(((fn_005223dc_value*)arg)->field_c),
+	  field_1c(((fn_005223dc_value*)arg)->field_1c),
+	  field_20(((fn_005223dc_value*)arg)->field_20),
+	  field_24(((fn_005223dc_value*)arg)->field_24),
+	  field_28(((fn_005223dc_value*)arg)->field_28)
+{
+}

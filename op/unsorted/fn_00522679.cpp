@@ -282,6 +282,23 @@ void __fastcall fn_00522c86(fn_0090bed4_Object *self, int, float param_1)
 	*(float *)((char *)self + 0x1b8c) = param_1;
 }
 
+#include "unsorted/fn_0051d5d9_Holder.h"
+#include "unsorted/fn_0096e7c8_Object.h"
+
+// HYPOTHESIS: drops the pending calculation the object waits for and resets its flags.
+// FUNCTION: STARFLEETOP 0x00522d1f
+void fn_0090bed4_Object::fn_00522d1f()
+{
+	if (m_16b6 != -1) {
+		((fn_0051d5d9_Holder*)&g_0096e7c8)->fn_0051d6de(m_16b6);
+		m_16b6 = -1;
+	}
+	if (m_1688 != 0)
+		*m_1688 = 1;
+	fn_00523100();
+	m_16b4 = 0;
+}
+
 // HYPOTHESIS: the object 0x00523543 returns (tObject_0051c7af, declared only in fn_00523000.cpp)
 // has this member, taking an ID and returning a pointer or 0.
 class tObject_0051bfce {

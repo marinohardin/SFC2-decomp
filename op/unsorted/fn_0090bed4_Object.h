@@ -64,6 +64,7 @@ public:
 	void fn_005233cb();
 	void fn_00523445(unsigned char param_1, char param_2);
 	void fn_00522f1e();
+	void fn_00522d1f();
 	// HYPOTHESIS: a callback (cdecl, the object passed first) for an event about the ID at +0x16b6.
 	static void fn_005235e5(fn_0090bed4_Object *pThis, char param_2, int param_3, int param_4, int param_5);
 

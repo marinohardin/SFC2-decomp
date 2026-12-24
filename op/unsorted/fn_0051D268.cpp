@@ -188,33 +188,15 @@ void fn_0051d5d9_Holder::fn_0051d5d9()
     }
 }
 
-// HYPOTHESIS: names and types unknown; fn_0045a7c2 returns an object with virtual functions at 0x18 and 0x3c
-struct fn_0045a7c2_Object {
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void v0c();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18(long a, long b);
-    virtual void v1c();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2c();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3c(long a, long b);
-};
+#include "unsorted/fn_0045a7c2_Object.h"
+#include "unsorted/fn_0051d9ef_Object.h"
+#include "unsorted/fn_0096e7c8_Object.h"
 
 // HYPOTHESIS: the object whose first member is the handle passed to the virtual calls
 struct fn_0051d9ba_Object {
     long m00;
     void fn_0051d9ba(long param_1);
 };
-
-fn_0045a7c2_Object* fn_0045a7c2();
 
 // STAND-IN: fn_0051d6c5_Object 0x0051d6c5 class unknown; owner of a table of five slots at +0xa8
 struct fn_0051d6c5_Object {
@@ -271,4 +253,47 @@ char fn_0051d6c5_Object::fn_0051d6c5()
             return i;
     }
     return 0xff;
+}
+
+// FUNCTION: STARFLEETOP 0x0051d6de
+void fn_0051d5d9_Holder::fn_0051d6de(char index)
+{
+    if (mA8[index] != 0) {
+        if (!((fn_0051d9ef_Object*)mA8[index]->m00)->fn_0051d9f4()) {
+            ((fn_0051d9ef_Object*)mA8[index]->m00)->fn_0051d9ef();
+            fn_0045a7c2()->v50(mA8[index]->m00);
+        }
+        if (!((fn_0051d9ef_Object*)mA8[index]->m00)->fn_0051d9f4())
+            fn_0045a7c2()->v1c(mA8[index]->m00);
+        mA4--;
+        fn_0051d54d_Holder* entry = (fn_0051d54d_Holder*)mA8[index];
+        if (entry != 0) {
+            entry->fn_0051d54d();
+            operator delete(entry);
+        }
+        mA8[index] = 0;
+    }
+}
+
+// HYPOTHESIS: the object at 0x0096e7c8 is the table of pending calculations above.
+// FUNCTION: STARFLEETOP 0x0051d75c
+bool fn_0096e7c8_Object::fn_0051d75c(char param_1, long param_2, long param_3, tCalculationData* param_4)
+{
+    fn_0051d5d9_Holder* self = (fn_0051d5d9_Holder*)this;
+    if (self->m00 < 10) {
+        if (param_4 != 0) {
+            if (self->mD0[param_1] == 1)
+                return false;
+            if (self->mBc[param_1] != 0) {
+                delete self->mBc[param_1];
+                self->mBc[param_1] = 0;
+            }
+            self->mBc[param_1] = (fn_0051d54d_Owned*)param_4;
+        }
+        fn_0051d561_Record record;
+        self->m04[self->m00] = *record.fn_0051d561(param_1, param_2, param_3, (long)param_4);
+        self->m00++;
+        return true;
+    }
+    return false;
 }
