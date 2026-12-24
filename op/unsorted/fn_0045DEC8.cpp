@@ -3,10 +3,19 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <algorithm>
 #include <new>
 
 #include "unsorted/tState_Campaign.h"
 #include "unsorted/fn_0045e01d_object.h"
+#include "unsorted/fn_005d97a8_object.h"
+
+// Defined in unsorted/fn_0045E000.cpp (0x0045e34c, 0x0045e38f).
+namespace std
+{
+template<> c_0045dece_iterator copy_backward( c_0045dece_iterator _F, c_0045dece_iterator _L, c_0045dece_iterator _X );
+template<> c_0045dece_iterator copy( c_0045dece_iterator _F, c_0045dece_iterator _L, c_0045dece_iterator _X );
+}
 
 extern tState_Campaign g_0090bfd8;
 
@@ -44,4 +53,26 @@ void c_0045dece::fn_0045df4b()
 		if (--m_10 == 0)
 			m_0c = 0;
 	}
+}
+
+// The library deque's erase of a range: the shorter side is moved over the gap.
+// FUNCTION: STARFLEETOP 0x0045df74
+c_0045dece_iterator c_0045dece::fn_0045df74(c_0045dece_iterator first, c_0045dece_iterator last)
+{
+	unsigned int count = last - first;
+	unsigned int before = first - mBegin();
+	if (before < (unsigned int)(mEnd() - last))
+	{
+		std::copy_backward(mBegin(), first, last);
+		for (; 0 < count; --count)
+			fn_0045df4b();
+	}
+	else
+	{
+		std::copy(last, mEnd(), first);
+		// MATCH-ONLY: the cast names the pop at the back by the class its other callers use.
+		for (; 0 < count; --count)
+			reinterpret_cast<fn_005d97a8_object *>(this)->fn_005f7aeb();
+	}
+	return before == 0 ? mBegin() : mBegin() + before;
 }

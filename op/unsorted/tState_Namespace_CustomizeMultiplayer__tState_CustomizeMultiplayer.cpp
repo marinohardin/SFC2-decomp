@@ -53,18 +53,10 @@ extern const char *g_0084464c;
 extern char g_008446a0[];
 extern const char *g_00844700[];
 
-class fn_0045df74_Object;
+// c_0045dece, on which 0x0045df74 is claimed, and its iterator.
+#include "unsorted/tCampaignState.h"
 
-// HYPOTHESIS: a position and its container; 0x0045df74 takes two and returns one.
-class fn_0045df74_Iterator
-{
-public:
-	fn_0045df74_Iterator( int pos, fn_0045df74_Object *owner ) : m_00( pos ), m_04( owner ) {}
-	int					m_00;
-	fn_0045df74_Object *m_04;
-};
-
-// HYPOTHESIS: the container at 0x18c, the class of 0x0045df74 (the original name is not known):
+// HYPOTHESIS: the container at 0x18c, a view of c_0045dece (the original name is not known):
 // the word at 0xc is the first position and the word at 0x10 the count. The two inline members
 // stand for its begin and end.
 class fn_0045df74_Object
@@ -75,9 +67,10 @@ public:
 		: fAllocator( al ), m_04( 0 ), m_08( 0 ), m_0c( 0 ), m_10( 0 ) {}
 	// HYPOTHESIS: destroyed as the containers in tState_Skirmish.h are, which have the same layout.
 	~fn_0045df74_Object() { ( (fn_005d97a8_object *)this )->~fn_005d97a8_object(); }
-	fn_0045df74_Iterator mBegin() { return fn_0045df74_Iterator( m_0c, this ); }
-	fn_0045df74_Iterator mEnd() { return fn_0045df74_Iterator( m_10 + m_0c, this ); }
-	fn_0045df74_Iterator fn_0045df74( fn_0045df74_Iterator first, fn_0045df74_Iterator last );
+	c_0045dece_iterator mBegin() { return c_0045dece_iterator( m_0c, (c_0045dece *)this ); }
+	c_0045dece_iterator mEnd() { return c_0045dece_iterator( m_10 + m_0c, (c_0045dece *)this ); }
+	c_0045dece_iterator fn_0045df74( const c_0045dece_iterator &first, const c_0045dece_iterator &last )
+		{ return ( (c_0045dece *)this )->fn_0045df74( first, last ); }
 	std::allocator<int>	fAllocator;
 	void **	m_04;
 	int		m_08;

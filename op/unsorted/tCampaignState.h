@@ -26,6 +26,10 @@ public:
 	const char *&operator*() { return *fn_005f7efa(); }
 	c_0045dece_iterator &operator++() { ++m_pos; return *this; }
 	c_0045dece_iterator &operator--() { --m_pos; return *this; }
+	// The arithmetic the queue's range erase (0x0045df74) uses.
+	c_0045dece_iterator &operator+=(int n) { m_pos += n; return *this; }
+	c_0045dece_iterator operator+(int n) const { c_0045dece_iterator tmp = *this; return tmp += n; }
+	int operator-(const c_0045dece_iterator &x) const { return m_pos - x.m_pos; }
 	bool operator==(const c_0045dece_iterator &x) const { return m_owner == x.m_owner && m_pos == x.m_pos; }
 	bool operator!=(const c_0045dece_iterator &x) const { return !(*this == x); }
 

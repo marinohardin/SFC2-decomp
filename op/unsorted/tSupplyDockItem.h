@@ -19,7 +19,7 @@ class fn_004457b7_object;
 class tObject_0045e574
 {
 public:
-	tObject_0045e574();
+	tObject_0045e574() {}
 	void fn_004d269b( long arg1, void *a, bool b );
 	void fn_004d2797( long arg1, void *a, long arg3 );
 	void fn_004d26fb( tValueBase *value, void *a );

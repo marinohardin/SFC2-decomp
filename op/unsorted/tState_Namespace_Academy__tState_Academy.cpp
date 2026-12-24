@@ -4,12 +4,24 @@
 #include "unsorted/tGameState.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "Tiger/tstring.h"
 
 void fn_0045d54c();
 // HYPOTHESIS: a free function; the bytes of its caller would be the same for a member.
 void fn_0045d5d6();
-// HYPOTHESIS: a global whose address is passed to fn_004d31ed; its type is not known.
-extern char g_00843980[];
+long fn_004d33a8( long arg1, long arg2 );
+// HYPOTHESIS: answers whether the academy offers an entry of a kind (2 or 3) for a race.
+int fn_0060dfab( int kind, int race, int index );
+// HYPOTHESIS: the control table fn_004d31ed is given: 8-byte entries, a control id first, ended by
+// the id 0x7fffffff; the second word is not known.
+struct fn_0045d652_entry
+{
+	int m_00;
+	int m_04;
+};
+extern fn_0045d652_entry g_00843980[];
+extern const char *g_00843a78[6];
 
 namespace tState_Namespace_Academy
 {
@@ -39,6 +51,52 @@ bool tState_Academy::vfunction2()
 	fn_004d31ed( vfunction13(), 1, g_00843980, 640, 480 );
 	fn_0045d652();
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0045d652
+void tState_Academy::fn_0045d652()
+{
+	int race = gObject_0092deb4->vfunction39();
+	for ( int i = 0; g_00843980[i].m_00 != 0x7fffffff; i++ )
+	{
+		int id = g_00843980[i].m_00;
+		int kind, column, index;
+		if ( id >= 0x10000 && id <= 0x10005 )
+		{
+			kind = 2;
+			column = 0;
+			index = id - 0x10000;
+		}
+		else if ( id >= 0x10006 && id <= 0x1000b )
+		{
+			kind = 3;
+			column = 1;
+			index = id - 0x10006;
+		}
+		else
+			continue;
+		if ( index == -1 )
+			continue;
+		if ( fn_0060dfab( kind, race, index ) )
+		{
+			int count = gObject_0092deb4->vfunction77( column, index );
+			if ( count < 0 )
+				count = 0;
+			if ( count != 0 )
+				fn_004d33a8( id + 0xc, 1 );
+			if ( kind == 3 )
+			{
+				fn_004d33a8( index + 0x10018, count < 5 ? count : 5 );
+				tString text;
+				if ( count >= 99 )
+					count = 99;
+				text.mAppendInt32s( count, 1 );
+				fn_004d3179( g_00843a78[index], text );
+			}
+		}
+		else
+			fn_004d34c5( id, true );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0045d7aa
