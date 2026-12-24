@@ -84,8 +84,8 @@ void fn_00521dd9_owner::fn_00521dd9()
 }
 
 
-// HYPOTHESIS: signature and calling convention of the callee are unknown.
-void __stdcall fn_0052210d(int a, int b, int c);
+// The callee is the library's vector insert, reached through the member in fn_00521e11_owner.h.
+
 
 // FUNCTION: STARFLEETOP 0x00521e11
 void fn_00521e11_owner::fn_00521e11(int param_1)
