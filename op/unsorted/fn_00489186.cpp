@@ -35,4 +35,22 @@ void _Insertion_sort_1( fn_0048870a_entry* _F, fn_0048870a_entry* _L, fn_0048870
 			else
 				{copy_backward(_F, _M, _M + 1);
 				*_F = _V; }}}
+// FUNCTION: STARFLEETOP 0x004892c8
+template<>
+fn_0048870a_entry _Median( fn_0048870a_entry _X, fn_0048870a_entry _Y, fn_0048870a_entry _Z )
+	{if (_X < _Y)
+		return (_Y < _Z ? _Y : _X < _Z ? _Z : _X);
+	else
+		return (_X < _Z ? _X : _Y < _Z ? _Z : _Y); }
+// FUNCTION: STARFLEETOP 0x00489331
+template<>
+fn_0048870a_entry* _Unguarded_partition( fn_0048870a_entry* _F, fn_0048870a_entry* _L, fn_0048870a_entry _Piv )
+	{for (; ; ++_F)
+		{for (; *_F < _Piv; ++_F)
+			;
+		for (; _Piv < *--_L; )
+			;
+		if (_L <= _F)
+			return (_F);
+		iter_swap(_F, _L); }}
 }

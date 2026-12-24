@@ -8,7 +8,10 @@
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_00c7c120_Object.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/tApplication.h"
 
+void fn_004d3e88();
+void fn_0060d757();
 void *fn_0046a755();
 void fn_0046aa58();
 int fn_0046abb9();
@@ -28,7 +31,9 @@ class tState_Upsell : public tGameState
 {
 public:
 	tState_Upsell();
+	virtual bool vfunction2();	// slot 1
 	virtual void vfunction3();	// slot 2
+	virtual bool vfunction4();	// slot 3
 	virtual char *vfunction13();
 	virtual void vfunction15(c_0046aa10_message *param_1);
 	// HYPOTHESIS: a member of this state (it takes this in ecx and lies among its functions);
@@ -40,6 +45,33 @@ public:
 	int field_18;	// the count, taken down once a second
 	tString field_1c;
 };
+
+// FUNCTION: STARFLEETOP 0x0048939b
+bool tState_Upsell::vfunction2()
+{
+	fn_0060d757();
+	if (g_p008cc580->vfunction5("UI", "SkipUpsell", 1))
+	{
+		fn_0046aa58();
+		fn_004d3e88();
+	}
+	else
+	{
+		field_0c = 0;
+		field_1c = "";
+		if (!fn_004894ad())
+			fn_0046aa58();
+	}
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x004893ef
+bool tState_Upsell::vfunction4()
+{
+	fn_004d3306((long)field_1c.mCharStr());
+	fn_004d3e88();
+	return true;
+}
 
 // FUNCTION: STARFLEETOP 0x00489408
 void tState_Upsell::vfunction3()

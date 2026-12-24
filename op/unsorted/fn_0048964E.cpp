@@ -27,3 +27,13 @@ void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048964e()
 	fn_004d35ac( new tValueI<tString>, g_0079fec8 );
 	m_1148 = true;
 }
+
+// FUNCTION: STARFLEETOP 0x004896f7
+void fn_004896f7()
+{
+	for ( int i = 0; i < 19; i++ )
+		fn_004d35fa( g_0084c3b0[i].group );
+	fn_004d35bf( "RaceLogo", false );
+	fn_004d35bf( "RacePortrait", false );
+	delete fn_004d35bf( g_0079fec8, false );
+}
