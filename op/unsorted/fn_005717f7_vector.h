@@ -21,6 +21,7 @@ struct fn_005717f7_vector {
 	// fn_00571b81_vector's. The unit that calls it defines this inline.
 	explicit fn_005717f7_vector(const fn_00571b81_vector& x);
 	~fn_005717f7_vector();
+	void fn_005ff7ac();	// HYPOTHESIS: empties the vector; 0x004319c0 calls it on tNetControl's field_8CF0.
 	std::allocator<void*> m_allocator;
 	void** m_first;
 	void** m_last;

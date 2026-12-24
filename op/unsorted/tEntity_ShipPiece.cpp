@@ -12,7 +12,7 @@ extern const float g_0079727c;
 extern const float g_00797278;
 
 #include "unsorted/tEntity_ShipPiece.h"
-
+// The class is in unsorted/tEntity_ShipPiece.h; empty lines keep the line numbers.
 
 
 

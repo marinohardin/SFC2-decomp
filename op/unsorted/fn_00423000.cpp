@@ -260,13 +260,13 @@ void fn_004232ff_Handler::fn_004232ff(fn_004232ff_request* request)
 {
     tEntityWayPntMarker* marker = new tEntityWayPntMarker;
     if (marker != 0) {
-        tEntityMgr* mgr = &gEntityMgr_008e1060;
-        if (!mgr->fn_004235fa(fOwner->vfunction5()->fID)) {
+        tID id = fOwner->vfunction5()->fID;
+        if (!gEntityMgr_008e1060.fn_004235fa(id)) {
             marker->fProperties &= ~1;
         }
         marker->fID = request->fID;
         marker->fn_0041089e(&request->fPos);
-        mgr->mAddEntity(marker);
+        gEntityMgr_008e1060.mAddEntity(marker);
     }
 }
 

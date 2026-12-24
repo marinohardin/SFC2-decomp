@@ -34,6 +34,8 @@ public:
 	void fn_0045b97d();
 	// HYPOTHESIS: 0x0047c021 calls this and 0x0045a51a on g_0090bf18.
 	void fn_0045a837( const char *aMap, const char *aScript, int a );
+	// HYPOTHESIS: 0x00426f1a passes a team record's +0x4c and +0x50 and keeps the result as a race.
+	int fn_0045ba1b( unsigned int aKind, unsigned int aMask );
 	void fn_0045bed7( const unsigned char *aBuffer, unsigned long aSize );
 	// HYPOTHESIS: 0x0052ec40 calls 0x0045a51a and then this once for each ship of the mission.
 	void fn_0045c2be( fn_0045c2be_arg *aShip );

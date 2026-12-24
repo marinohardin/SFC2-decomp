@@ -105,7 +105,10 @@ public:
 	virtual void vfunction19(); virtual void vfunction20();
 	// HYPOTHESIS: (point to fill, piece number); 0x0041b657 passes a zeroed tPoint3 and an int.
 	virtual void vfunction21(tPoint3 *aPoint, int aPiece);
-	virtual void vfunction22(); virtual void vfunction23(); virtual void vfunction24();
+	virtual void vfunction22(); virtual void vfunction23();
+	// HYPOTHESIS: (piece number, its meshes, their number, the points, a value 0x0041b386 does not
+	// use); returns whether the piece has them.
+	virtual bool vfunction24(int aPiece, struct tMesh_0041b386 ***aMeshes, unsigned int *aCount, tPoint3 **aPoints, int *param_5);
 	// HYPOTHESIS: slots 25 and 26 return floats; 0x004160ee subtracts the second from the first.
 	virtual float vfunction25();
 	virtual float vfunction26();

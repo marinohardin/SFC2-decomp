@@ -36,7 +36,9 @@ public:
 	int fn_004276e4(int aIndex, int aValue, int aArg);
 	std::vector<int> *fn_00426f1a(int aValue);
 
-	char pad00[0x54];
+	// HYPOTHESIS: a race per team, -2 until it is known; 0x00426f1a reads and fills it.
+	int field_0x00[20];
+	char pad50[4];
 	tObject_00426ca8 *field_0x54[20];
 };
 

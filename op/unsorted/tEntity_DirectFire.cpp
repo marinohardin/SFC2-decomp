@@ -9,6 +9,9 @@
 #include "unsorted/fn_0041d396_owner.h"
 #include "unsorted/tFx_Base.h"
 #include "Tiger/tcrandsequence.h"
+#include "unsorted/tETrait_Explosion.h"
+
+int fn_0040fe6c(const char *name);
 
 void fn_0040ed22(tSFCStream &s, unsigned char mode);
 void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
@@ -31,6 +34,16 @@ void tEntity_DirectFire::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040e689(s);
 	fn_0040eafc(&field_0x248, s, mode, "fHitShip");
 	fn_0040e691(s);
+}
+
+// FUNCTION: STARFLEETOP 0x0041cbb6
+tPoint3 fn_0041cbb6(const tPoint3 &aPoint, float aAmount)
+{
+	tPoint3 point = aPoint;
+	point.x += frand() * aAmount;
+	point.y += frand() * aAmount;
+	point.z += frand() * aAmount;
+	return point;
 }
 
 // HYPOTHESIS: picks a point on a ship: the hardpoint (+0x137) of a random weapon that bears on the
@@ -88,6 +101,18 @@ extern tCRandomSequence g_0090be68;
 int fn_00454339(short);
 // HYPOTHESIS: returns the point changed by the amount; 0x0041cd78 passes 0.5.
 tPoint3 fn_0041cbb6(const tPoint3 &aPoint, float aAmount);
+
+// FUNCTION: STARFLEETOP 0x0041cd31
+void tEntity_DirectFire::fn_0041cd31(tEntity *aShip, const tPoint3 &aPoint, int aDamage, tAngle aAngle)
+{
+	tETrait_Explosion *trait = (tETrait_Explosion *)fn_0040fe6c("tETrait_Explosion");
+	if (trait != 0)
+	{
+		float scale = aShip->vfunction14() * 0.25f;
+		trait->vfunction5(1, (tPoint3 *)&aPoint, &scale);
+		aShip->vfunction19(trait);
+	}
+}
 
 // HYPOTHESIS: chooses the point of the target the shot hits: with the shield facing the shooter up,
 // a point on the target's radius, up to 400 angle units either side of the shooter's direction;

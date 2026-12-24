@@ -4,6 +4,160 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_00404230_open.h"
+#include "unsorted/tEntityShip.h"
+#include <limits.h>
+#include <locale>
+#include <string.h>
+#include "unsorted/fn_00402b73_Src.h"
+#include "unsorted/tEngineeringOfficerSystem.h"
+#include "unsorted/tEntityMgr.h"
+#include <exception>
+#include <iostream>
+
+extern tEntityMgr g_008e1060;
+extern const float g_00796eb0;
+extern const float g_0079723c;
+
+// The library's use_facet for ctype<char>, by the name it is claimed under in fn_00404000.cpp.
+const std::ctype<char>& fn_00404b5e(const std::locale& _L, const std::ctype<char>*, bool _Cfacet);
+
+template<> inline char std::basic_ios<char, std::char_traits<char> >::widen(char _C) const;
+template<> inline std::basic_ostream<char, std::char_traits<char> >::sentry::~sentry();
+template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx();
+
+typedef std::ostreambuf_iterator<char, std::char_traits<char> > fn_0041af9d_Iter;
+
+// The library's use_facet for numpunct<char>, by the name it is claimed under in fn_00406000.cpp.
+const std::numpunct<char>& fn_004060d8(const std::locale& _L, const std::numpunct<char>*, bool _Cfacet);
+
+// Defined below (0x0041af9d), after the operator whose num_put reaches it.
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, char* _S, size_t _N);
+
+extern double g_0090bef0;
+
+// HYPOTHESIS: a tEntityShip member, by the offsets it uses. Not exact: the original takes the
+// address of the value at 0x8b8 after it counts the timer, the rebuilt code before.
+// FUNCTION: STARFLEETOP 0x0041a061
+void tEntityShip::fn_0041a061()
+{
+	if (field_af4 < 4)
+	{
+		if (!field_af0)
+			field_af0 = true;
+		for (int i = 0; i < 4; i++)
+		{
+			if (!field_af8[i])
+			{
+				field_af8[i] = true;
+				field_afc[i] = g_00796eb0;
+				float value = fn_inline_8b8() - 50.0f;
+				field_af4++;
+				field_8b8 = value;
+				g_0084b47c->vfunction7(0x97, fID);
+				break;
+			}
+		}
+	}
+}
+
+// HYPOTHESIS: a tEntityShip member, by the offsets it uses: it runs down the four timers at 0xafc
+// and gives back 50 of the value at 0x8b8, up to 310, as each one ends.
+// FUNCTION: STARFLEETOP 0x0041a0d4
+void tEntityShip::fn_0041a0d4()
+{
+	double now = g_0090bef0;
+	float elapsed = now - field_930;
+	for (int i = 0; i < 4; i++)
+	{
+		if (field_af8[i])
+		{
+			field_afc[i] -= elapsed;
+			if (field_afc[i] <= 0.0f)
+			{
+				field_afc[i] = 0.0f;
+				field_af8[i] = false;
+				field_af4--;
+				if (field_8b8 + 50.0f <= 310.0f)
+					field_8b8 = field_8b8 + 50.0f;
+				else
+					field_8b8 = 310.0f;
+			}
+		}
+	}
+	if (field_af4 == 0)
+		field_af0 = false;
+}
+
+// HYPOTHESIS: a tEntityShip member, by the offsets it uses: it works on the system the
+// engineering officer is repairing.
+// FUNCTION: STARFLEETOP 0x0041a164
+void tEntityShip::fn_0041a164()
+{
+	if (g_008e1060.fn_004235fa(fID) && field_ad4)
+	{
+		tEngineeringOfficerSystem* officer = field_ad4->vfunction76();
+		if (officer && officer->field_100[0])
+			officer->field_100[0]->vfunction90(g_0079723c, 0);
+		fn_00416085_Object* object = field_ad4->vfunction88();
+		if (object)
+			object->fn_004509ac();
+	}
+}
+
+// HYPOTHESIS: the library's operator<<(int). Not exact: the analysis splits off the tail after the
+// catch block (0x0041a2a9), so the rebuilt tail scores as extra. MATCH-ONLY: written as a
+// specialization.
+// FUNCTION: STARFLEETOP 0x0041a1c9
+template<>
+inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<char, std::char_traits<char> >::operator<<( int _X )
+{
+	iostate _St = goodbit;
+	const sentry _Ok( *this );
+	if ( _Ok )
+		{const _Nput &_Fac = std::use_facet( getloc(), (_Nput *)0, true );
+		_TRY_IO_BEGIN
+		fmtflags _Bfl = flags() & basefield;
+		long _Y = ( _Bfl == oct || _Bfl == hex ) ? (long)(unsigned int)_X : (long)_X;
+		if ( _Fac.put( _Iter( rdbuf() ), *this, fill(), _Y ).failed() )
+			_St |= badbit;
+		_CATCH_IO_END}
+	setstate( _St );
+	return *this;
+}
+// MATCH-ONLY: never called; makes this unit emit the operator above.
+#pragma inline_depth( 0 )
+void fn_0041a1c9_use( std::ostream &stream, int value ) { stream << value; }
+#pragma inline_depth()
+
+// HYPOTHESIS: the library's operator<<(long). Not exact: the analysis splits off the tail after
+// the catch block, as it does for the int one above. MATCH-ONLY: written as a specialization.
+// FUNCTION: STARFLEETOP 0x0041a2f0
+template<>
+inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<char, std::char_traits<char> >::operator<<( long _X )
+{
+	iostate _St = goodbit;
+	const sentry _Ok( *this );
+	if ( _Ok )
+		{const _Nput &_Fac = std::use_facet( getloc(), (_Nput *)0, true );
+		_TRY_IO_BEGIN
+		if ( _Fac.put( _Iter( rdbuf() ), *this, fill(), _X ).failed() )
+			_St |= badbit;
+		_CATCH_IO_END}
+	setstate( _St );
+	return *this;
+}
+// MATCH-ONLY: never called; makes this unit emit the operator above.
+#pragma inline_depth( 0 )
+void fn_0041a2f0_use( std::ostream &stream, long value ) { stream << value; }
+#pragma inline_depth()
+
+// FUNCTION: STARFLEETOP 0x0041a4ca
+std::ofstream::ofstream(const char* _S, std::ios_base::openmode _M)
+	: std::basic_ostream<char, std::char_traits<char> >(&_Fb)
+{
+	if (_Fb.open(_S, _M | out) == 0)
+		setstate(failbit);
+}
 
 // FUNCTION: STARFLEETOP 0x0041a581
 std::ofstream::~ofstream()
@@ -12,3 +166,133 @@ std::ofstream::~ofstream()
 
 // HYPOTHESIS: a caller in the original constructs a std::ofstream and so uses this instantiation.
 template class std::basic_ofstream<char, std::char_traits<char> >;
+
+// The library's basic_ios<char>::widen. MATCH-ONLY: written as a specialization, with the
+// callees named as they are claimed.
+// FUNCTION: STARFLEETOP 0x0041a5f2
+template<> inline char std::basic_ios<char, std::char_traits<char> >::widen(char _C) const
+{
+	return fn_00404b5e(((const fn_00402b73_Src*)(const std::ios_base*)this)->fn_00402b73(), 0, true).widen(_C);
+}
+
+// The library's ostream sentry destructor. MATCH-ONLY: written as a specialization.
+// FUNCTION: STARFLEETOP 0x0041a630
+template<> inline std::basic_ostream<char, std::char_traits<char> >::sentry::~sentry()
+{
+	if (!std::uncaught_exception())
+		_Ostr.osfx();
+}
+
+// The library's basic_ostream<char>::opfx. MATCH-ONLY: written as a specialization.
+// FUNCTION: STARFLEETOP 0x0041a652
+template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx()
+{
+	if (good() && tie() != 0)
+		tie()->flush();
+	return good();
+}
+// MATCH-ONLY: never called; makes this unit emit widen and opfx.
+#pragma inline_depth( 0 )
+void fn_0041a5f2_use( std::ostream &stream ) { stream.widen(' '); stream.opfx(); }
+#pragma inline_depth()
+
+// std::num_put<char>::do_put(bool): writes the number or the name, as the library header writes it.
+// FUNCTION: STARFLEETOP 0x0041a8b2
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, bool _V) const
+{
+	const std::numpunct<char>& _Fac = fn_004060d8(((const fn_00402b73_Src&)_X).fn_00402b73(), 0, true);
+	std::string _Str;
+	if (!(_X.flags() & std::ios_base::boolalpha))
+		_Str.append(1, _V ? '1' : '0');
+	else if (_V)
+		_Str.assign(_Fac.truename());
+	else
+		_Str.assign(_Fac.falsename());
+	size_t _M = _X.width() <= 0 || (size_t)_X.width() <= _Str.size() ? 0 : _X.width() - _Str.size();
+	std::ios_base::fmtflags _Afl = _X.flags() & std::ios_base::adjustfield;
+	if (_Afl != std::ios_base::left)
+		_F = _Rep(_F, _Fill, _M), _M = 0;
+	_F = _Putc(_F, _Str.c_str(), _Str.size());
+	_X.width(0);
+	return (_Rep(_F, _Fill, _M));
+}
+
+// The library's num_put<char>::_Ifmt: builds the printf format of an integer. MATCH-ONLY: written as
+// a specialization.
+// FUNCTION: STARFLEETOP 0x0041af43
+template<> inline char *std::num_put<char, fn_0041af9d_Iter>::_Ifmt(char *_Fmt, char _Spec, std::ios_base::fmtflags _Fl)
+{
+	char *_S = _Fmt;
+	*_S++ = '%';
+	if (_Fl & std::ios_base::showpos)
+		*_S++ = '+';
+	if (_Fl & std::ios_base::showbase)
+		*_S++ = '#';
+	*_S++ = 'l';
+	std::ios_base::fmtflags _Bfl = _Fl & std::ios_base::basefield;
+	*_S++ = _Bfl == std::ios_base::oct ? 'o'
+		: _Bfl != std::ios_base::hex ? _Spec
+		: _Fl & std::ios_base::uppercase ? 'X' : 'x';
+	*_S = '\0';
+	return (_Fmt);
+}
+// MATCH-ONLY: never called; a derived class reaches the protected member, so this unit emits it.
+struct fn_0041af43_use : std::num_put<char, fn_0041af9d_Iter>
+{
+	static void use(char *fmt) { _Ifmt(fmt, 'd', 0); }
+};
+#pragma inline_depth( 0 )
+void fn_0041af43_call( char *fmt ) { fn_0041af43_use::use(fmt); }
+#pragma inline_depth()
+
+// std::num_put<char>::_Iput: writes an integer's text with its grouping and padding, as the library
+// header writes it.
+// FUNCTION: STARFLEETOP 0x0041af9d
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, char* _S, size_t _N)
+{
+	size_t _Pn = *_S == '+' || *_S == '-' ? 1
+		: *_S == '0' && (_S[1] == 'x' || _S[1] == 'X') ? 2
+		: 0;
+	const std::numpunct<char>& _Fac = fn_004060d8(((const fn_00402b73_Src&)_X).fn_00402b73(), 0, true);
+	const std::string _Gr = _Fac.grouping();
+	const char _Ks = _Fac.thousands_sep();
+	bool _Grp = '\0' < *_Gr.c_str();
+	if (_Grp)
+	{
+		const char* _Pg = _Gr.c_str();
+		size_t _I = _N;
+		for (_Grp = false; *_Pg != CHAR_MAX && '\0' < *_Pg && (size_t)*_Pg < _I - _Pn; _Grp = true)
+		{
+			_I -= *_Pg;
+			memmove(&_S[_I + 1], &_S[_I], _N + 1 - _I);
+			_S[_I] = ',', ++_N;
+			if ('\0' < _Pg[1])
+				++_Pg;
+		}
+	}
+	size_t _M = _X.width() <= 0 || (size_t)_X.width() <= _N ? 0 : _X.width() - _N;
+	std::ios_base::fmtflags _Afl = _X.flags() & std::ios_base::adjustfield;
+	if (_Afl != std::ios_base::left && _Afl != std::ios_base::internal)
+		_F = _Rep(_F, _Fill, _M), _M = 0;
+	else if (_Afl == std::ios_base::internal)
+	{
+		_F = _Putc(_F, _S, _Pn);
+		_S += _Pn, _N -= _Pn;
+		_F = _Rep(_F, _Fill, _M), _M = 0;
+	}
+	if (!_Grp)
+		_F = _Putc(_F, _S, _N);
+	else
+		for (; ; ++_S, --_N)
+		{
+			size_t _Np = strcspn(_S, ",");
+			_F = _Putc(_F, _S, _Np);
+			_S += _Np, _N -= _Np;
+			if (_N == 0)
+				break;
+			if (_Ks != (char)0)
+				_F = _Rep(_F, _Ks, 1);
+		}
+	_X.width(0);
+	return (_Rep(_F, _Fill, _M));
+}

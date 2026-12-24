@@ -196,6 +196,8 @@ public:
 	virtual void vfunction111(); virtual void vfunction112(); virtual void vfunction113();
 	virtual void vfunction114(); virtual void vfunction115();
 	virtual tID vfunction116(int aIndex);
+	// HYPOTHESIS: a member of this class: 0x0041a164 calls it on what slot 88 returns.
+	void fn_004509ac();
 };
 
 // HYPOTHESIS: the object slot 83 (offset 0x14c) of the object at 0xad4 returns; 0x00416944 calls
@@ -442,6 +444,11 @@ public:
 	void fn_004103e2(tObject_00413ac3_arg *aView);
 	// HYPOTHESIS: a test of the ship, called by 0x004162b9 to choose between two ways to draw.
 	bool fn_00419c87();
+	bool fn_00419ca5();
+	// HYPOTHESIS: the parameter types of these three, from their stores and callees.
+	void fn_00419be7(int aKind);
+	void fn_00419c3e(int aValue);
+	void fn_00419d82(const char *aName);
 	void fn_00419818(const tPoint3 &aPoint);
 	void fn_00419873(short param_1, short param_2, short param_3);
 	// HYPOTHESIS: a member of this class: it moves the three values at 0x948 towards their targets
@@ -459,6 +466,14 @@ public:
 	// HYPOTHESIS: takes the ID of the entity 0x00416a0e acted for; the symbol table names 0x00419e84
 	// a destructor of tNetMsg_kSendVoice, which its callers' use contradicts.
 	void fn_00419e84(int aID);
+	// HYPOTHESIS: a member of this class: it sets the floats at 0x8b4, 0x8b8 and 0x8c4 for one of
+	// nine kinds and keeps the kind at 0xa40.
+	void fn_00419aa0(int aKind);
+	// HYPOTHESIS: starts one of the four timers 0x0041a0d4 runs down, taking 50 off 0x8b8.
+	void fn_0041a061();
+	void fn_0041a0d4();
+	// HYPOTHESIS: a member of this class, by the object at 0xad4 it works through.
+	void fn_0041a164();
 	void fn_00414b47(int param_1);
 	// HYPOTHESIS: queues a movement message; callers reach it through tObject_0042496f.
 	// HYPOTHESIS: sets the flag at +0x5c of the object at +0x14, if there is one.
@@ -613,10 +628,9 @@ public:
 	bool field_af0;
 	char padaf1[0xaf4 - 0xaf1];
 	int field_af4;
-	bool field_af8[3];
-	char padafb[0xafc - 0xafb];
-	float field_afc[3];
-	char padb08[0xb0c - 0xb08];
+	// HYPOTHESIS: four timers: whether each is running, and the time it has left (0x0041a0d4).
+	bool field_af8[4];
+	float field_afc[4];
 	float field_b0c;
 };
 

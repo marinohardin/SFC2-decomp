@@ -2,6 +2,44 @@
 // Evidence:  page (op/UNITS.tsv); original file unknown.
 
 #include "unsorted/tEntity.h"
+#include "unsorted/tEntityControlShip.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tTestEntity.h"
+
+extern tEntityMgr gEntityMgr_008e1060;
+extern tEntity *g_008e1090[];
+
+// HYPOTHESIS: whether the ship has done what the entry asks: turned to its heading, reached its
+// point, or outlived its target.
+// FUNCTION: STARFLEETOP 0x00422939
+iTruth tEntityControlShip::fn_00422939(tObject_0042310b_entry *entry)
+{
+	switch (entry->m_00)
+	{
+	case 0:
+	{
+		iTruth done = fn_00422157(entry) == 0;
+		return done;
+	}
+	case 1:
+	{
+		tTestEntity test;
+		test.fRadius = entry->m_04;
+		static tObject_0040ce21 marker("Asking for Directions !");
+		test.fn_0041089e(&entry->m_08);
+		return gEntityMgr_008e1060.mDetectCollision(&test, m_04, kTrue);
+	}
+	case 2:
+	case 3:
+	{
+		tEntity *target = (entry->m_1c < 0 || entry->m_1c >= 0x4000) ? 0 : g_008e1090[entry->m_1c];
+		iTruth done = target == 0;
+		return done;
+	}
+	}
+	return kTrue;
+}
 
 // HYPOTHESIS: the ship's current position; +0x34 is tEntity's fCurrPos.
 // MATCH-ONLY: tObject_0042496f declares no members, so the offset is written out.

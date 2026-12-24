@@ -3,7 +3,7 @@
 #include <vector>
 
 #include "unsorted/fn_00424d28_class.h"
-
+template<> void std::vector< tString >::insert( iterator _P, size_type _M, const tString& _X );	// 0x0042516e
 
 
 

@@ -243,6 +243,9 @@ public:
     short fn_004221a3(tPoint3 &point);
     int fn_00423025(tObject_0042310b_entry *entry);
     void fn_00422214();
+    // HYPOTHESIS: whether the entry is done; it reads the controlled entity at +4 and calls
+    // 0x00422157 with this.
+    iTruth fn_00422939(tObject_0042310b_entry *entry);
     // HYPOTHESIS: members called with this by 0x00422711; signatures unknown.
     void fn_00422737();
     void fn_00422edb();

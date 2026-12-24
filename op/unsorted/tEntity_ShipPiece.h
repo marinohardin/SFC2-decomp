@@ -1,4 +1,6 @@
-//	tEntity_ShipPiece.h: tEntity_ShipPiece.
+//	tEntity_ShipPiece.h: tEntity_ShipPiece, one piece of a broken-up visual.
+// Evidence:  class (RTTI; original file unknown)
+
 #ifndef tEntity_ShipPiece_h
 #define tEntity_ShipPiece_h 1
 

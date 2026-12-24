@@ -7,6 +7,10 @@
 
 #include "unsorted/fn_00406887_Base.h"
 #include "unsorted/fn_00402b90_Obj.h"
+#include <stdio.h>
+#include <string.h>
+#include "unsorted/tEntity_ShipPiece.h"
+#include "unsorted/tETrait_ElectricSpark.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -68,4 +72,128 @@ void fn_004bd431();
 void fn_0041b363()
 {
 	atexit(fn_004bd431);
+}
+
+extern const float g_0079727c;
+int fn_0040fe6c(const char *name);
+// HYPOTHESIS: the callback the spark trait takes its matrix from; it is given the piece.
+tMatrix *fn_0041b51e(void *aPiece);
+
+// HYPOTHESIS: a 0x1c-byte corner of a mesh; the first member is the number of its point.
+struct tCorner_0041b386
+{
+	unsigned short	mPoint;
+	char	m02[0x1a];
+};
+
+// HYPOTHESIS: a mesh of a visual's piece, by the two members used here.
+struct tMesh_0041b386
+{
+	unsigned int	mCount;
+	char	m04[0x14];
+	tCorner_0041b386	*mCorners;
+};
+
+// HYPOTHESIS: gives the piece a spark between two named points of its visual or, when it lacks one
+// of them, between the two points found farthest apart.
+// FUNCTION: STARFLEETOP 0x0041b386
+void tEntity_ShipPiece::fn_0041b386()
+{
+	tPoint3 ends[2];
+	char name[40];
+	sprintf(name, "Arc%da", field_0xa0);
+	bool foundA = field_0x9c->vfunction10(&ends[0], name);
+	name[strlen(name) - 1] = 'b';
+	bool foundB = field_0x9c->vfunction10(&ends[1], name);
+	if (!(foundA & foundB))
+	{
+		tMesh_0041b386 **meshes = 0;
+		int unused = 0;
+		unsigned int count = 0;
+		tPoint3 *points = 0;
+		float longest = 0.0f;
+		tPoint3 *from = 0;
+		tPoint3 *to = 0;
+		if (field_0x9c->vfunction24(field_0xa0, &meshes, &count, &points, &unused))
+		{
+			for (unsigned int i = 0; i < count; i++)
+			{
+				tCorner_0041b386 *corners = meshes[i]->mCorners;
+				unsigned int cornerCount = meshes[i]->mCount;
+				tPoint3 *last = &points[corners[cornerCount - 1].mPoint];
+				for (unsigned int j = 0; j < cornerCount; j++)
+				{
+					tPoint3 *point = &points[corners[j].mPoint];
+					tPoint3 delta = *point - *last;
+					float length = delta * delta;
+					if (length > longest)
+					{
+						longest = length;
+						from = point;
+						to = last;
+					}
+				}
+			}
+			if (from)
+			{
+				ends[0] = *from;
+				ends[1] = *to;
+			}
+		}
+	}
+	tETrait_ElectricSpark *trait = (tETrait_ElectricSpark *)fn_0040fe6c("tETrait_ElectricSpark");
+	if (trait)
+	{
+		trait->vfunction5(1, ends, (float *)&g_0079727c);
+		trait->vfunction5(0x1000, (tPoint3 *)fn_0041b51e, (float *)this);
+		vfunction19(trait);
+	}
+}
+
+#include "unsorted/tETrait_PlasmaVent.h"
+
+// HYPOTHESIS: gives the piece a plasma vent at one of the points of its visual.
+// FUNCTION: STARFLEETOP 0x0041b528
+void tEntity_ShipPiece::fn_0041b528()
+{
+	tMesh_0041b386 **meshes = 0;
+	int unused = 0;
+	unsigned int count = 0;
+	tPoint3 *points = 0;
+	float shortest = 1000000.0f;
+	tPoint3 *nearest = 0;
+	if (field_0x9c->vfunction24(field_0xa0, &meshes, &count, &points, &unused))
+	{
+		for (unsigned int i = 0; i < count; i++)
+		{
+			tCorner_0041b386 *corners = meshes[i]->mCorners;
+			unsigned int cornerCount = meshes[i]->mCount;
+			for (unsigned int j = 0; j < cornerCount; j++)
+			{
+				tPoint3 *point = &points[corners[j].mPoint];
+				// The original subtracts the point from itself, so the first one always wins; kept.
+				tPoint3 delta = *point - *point;
+				float length = delta * delta;
+				if (length < shortest)
+				{
+					shortest = length;
+					nearest = point;
+				}
+			}
+		}
+		if (nearest)
+		{
+			tETrait_PlasmaVent *trait = (tETrait_PlasmaVent *)fn_0040fe6c("tETrait_PlasmaVent");
+			if (trait)
+			{
+				float size = fRadius * 0.075f;
+				tPoint3 ends[2];
+				ends[0] = *nearest;
+				ends[1].mSet(0.0f, 0.0f, 0.0f);
+				trait->vfunction5(1, ends, &size);
+				trait->vfunction5(0x1000, (tPoint3 *)fn_0041b51e, (float *)this);
+				vfunction19(trait);
+			}
+		}
+	}
 }

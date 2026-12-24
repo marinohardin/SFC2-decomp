@@ -4,6 +4,8 @@
 #include "unsorted/tObject_008f5170.h"
 #include "unsorted/fn_00571a58_owner.h"
 #include "Tiger/tvectormath.h"
+#include "unsorted/tObject_0040ce21.h"
+class tObject;
 
 // fn_00425066_tree is in unsorted/fn_00425066_tree.h; empty lines keep the line numbers.
 #include "unsorted/fn_00425066_tree.h"
@@ -124,6 +126,54 @@ void fn_0042511e_tree::fn_0042511e()
 	fSize = 0;
 }
 
+// Defined at 0x004253f4, below.
+void fn_004253f4(tString* p, const tString& v);
+
+// MATCH-ONLY: the original's construct() for this element is fn_004253f4; the library's _Construct
+// forwards to it.
+namespace std { template<> inline void _Construct( tString* _P, const tString& _V ) { fn_004253f4( _P, _V ); } }
+
+// The library's vector::insert( iterator, size_type, const T& ) for tString.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0042516e
+template<> void std::vector< tString >::insert( iterator _P, size_type _M, const tString& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; the specialization of 0x0042516e is inline, and this makes VC6 emit it.
+void fn_0042516e_use( std::vector< tString >* v, const tString& value )
+{
+	void (std::vector< tString >::*insert)( tString*, unsigned int, const tString& ) = &std::vector< tString >::insert;
+	(v->*insert)( v->end(), 1, value );
+}
+
 #include "unsorted/fn_004253c2_iterator.h"
 
 
@@ -219,6 +269,7 @@ struct fn_004254a7_list
 		node* mNext;
 		int mValue;
 		int mStamp;
+		node() : mID(0), mNext(0), mValue(-1), mStamp(0) {}
 	};
 	void fn_004254a7(int id, int value, char force);
 	void fn_00425501(int id, int value);
@@ -265,19 +316,9 @@ void fn_004254a7_list::fn_00425501(int id, int value)
 			}
 			p = p->mNext;
 		}
-		node* n = (node*)operator new(0x10);
-		if (n != 0) {
-			n->mID = 0;
-			n->mNext = 0;
-			n->mValue = -1;
-			n->mStamp = 0;
-		} else {
-			n = 0;
-		}
-		int stamp = g_00c7c140;
-		int key = id;
-		n->mID = key;
-		n->mStamp = stamp;
+		node* n = new node;
+		n->mStamp = g_00c7c140;
+		n->mID = id;
 		n->mValue = value;
 		n->mNext = fHead;
 		fHead = n;
@@ -378,18 +419,18 @@ extern void fn_004260fa();
 // FUNCTION: STARFLEETOP 0x004255b5
 std::vector<tPhysicalEntity *> *tObject_008f5170::fn_004255b5(tPoint3 aPoint, float r)
 {
-	static fn_0040ce21_object s("Round up the usual suspects?");
-	g_008f5188.fn_00425ed6(g_008f5188.fFirst, g_008f5188.fLast);
+	static tObject_0040ce21 s("Round up the usual suspects?");
+	((std::vector<tObject *> &)g_008f5188).clear();
 	unsigned int col0, row0, col1, row1;
-	float x0 = aPoint.x - r;
-	float y0 = aPoint.y - r;
-	((fn_004255b5_class*)this)->fn_004259bd(x0, y0, &col0, &row0);
-	float x1 = aPoint.x + r;
-	float y1 = aPoint.y + r;
-	((fn_004255b5_class*)this)->fn_004259bd(x1, y1, &col1, &row1);
+	// HYPOTHESIS: the corners are points; only their x and y are used.
+	tPoint3 low(aPoint.x - r, aPoint.y - r, 0.0f);
+	((fn_004255b5_class*)this)->fn_004259bd(low.x, low.y, &col0, &row0);
+	tPoint3 high(aPoint.x + r, aPoint.y + r, 0.0f);
+	((fn_004255b5_class*)this)->fn_004259bd(high.x, high.y, &col1, &row1);
 	for (unsigned int row = row0; row <= row1; row++) {
 		for (unsigned int col = col0; col <= col1; col++) {
-			((fn_004255b5_class*)this)->fn_004256b1(col, row, fn_00412f08_point(&aPoint.x), r);
+			// MATCH-ONLY: the cast makes the by-value point a tPoint3, whose copy constructor (0x00412f08) the original calls.
+			(((fn_004255b5_class*)this)->*(void (fn_004255b5_class::*)(unsigned int, unsigned int, tPoint3, float))&fn_004255b5_class::fn_004256b1)(col, row, aPoint, r);
 		}
 	}
 	fn_00425f71(g_008f5188.fFirst, g_008f5188.fLast, 0);
@@ -634,28 +675,24 @@ found:
 void fn_00425fef(unsigned int* first, unsigned int* last, int depth);
 void fn_004260a4(unsigned int* first, unsigned int* last, int depth);
 
+// MATCH-ONLY: the library's unguarded insert, which the original inlined.
+inline void fn_00425f71_insert(unsigned int* last, unsigned int val)
+{
+	for (unsigned int* prev = last; val < *--prev; last = prev)
+		*last = *prev;
+	*last = val;
+}
+
 // FUNCTION: STARFLEETOP 0x00425f71
 void fn_00425f71(unsigned int* first, unsigned int* last, int depth)
 {
 	if (last - first <= 16) {
 		fn_004260a4(first, last, 0);
 	} else {
-		unsigned int* p;
 		fn_00425fef(first, last, 0);
 		fn_004260a4(first, first + 16, 0);
-		for (p = first + 16; p != last; p++) {
-			unsigned int val = *p;
-			unsigned int* q = p;
-			unsigned int* r = p - 1;
-			for (;;) {
-				unsigned int prev = *r;
-				if (val >= prev)
-					break;
-				*q = prev;
-				q = r--;
-			}
-			*q = val;
-		}
+		for (first += 16; first != last; ++first)
+			fn_00425f71_insert(first, *first);
 	}
 }
 

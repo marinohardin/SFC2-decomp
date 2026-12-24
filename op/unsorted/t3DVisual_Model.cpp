@@ -558,9 +558,21 @@ void t3DVisual_Model::fn_004301bd(unsigned long size, tStream_BasicFile *stream)
 }
 
 // HYPOTHESIS: reads one entry of the array at +0x158 from the stream.
-void fn_0042de34(tStream_BasicFile *stream, tEntry_0042f918 *entry);
+tStream_BasicFile *fn_0042de34(tStream_BasicFile *stream, int *record);
 
-// Unclaimed: 0x004301e9 calls 0x00571a7a under another name than the claim there; claimed again once the two are one.
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_0043051b_owner.h"
+
+// MATCH-ONLY: the linker folded this destructor with the one claimed on fn_005717f7_vector
+// (0x00571a7a); 0x004301e9 calls it under that name.
+template<> inline std::vector<tEntry_0042f918>::~vector()
+{
+	((fn_005717f7_vector *)this)->fn_005717f7_vector::~fn_005717f7_vector();
+}
+
+// HYPOTHESIS: 0x0043051b, claimed on fn_0043051b_owner, is the vector's push_back: it passes its
+// last pointer, 1 and the entry's address on to 0x0043052c.
+// FUNCTION: STARFLEETOP 0x004301e9
 void t3DVisual_Model::fn_004301e9(unsigned long size, tStream_BasicFile *stream)
 {
 	std::vector<tEntry_0042f918> entries;
@@ -568,8 +580,8 @@ void t3DVisual_Model::fn_004301e9(unsigned long size, tStream_BasicFile *stream)
 	while (stream->mGetPos() - start < size)
 	{
 		tEntry_0042f918 entry;
-		fn_0042de34(stream, &entry);
-		entries.push_back(entry);
+		fn_0042de34(stream, (int *)&entry);
+		((fn_0043051b_owner *)&entries)->fn_0043051b((int)&entry);
 	}
 	m15c = entries.size();
 	if (m15c != 0)
