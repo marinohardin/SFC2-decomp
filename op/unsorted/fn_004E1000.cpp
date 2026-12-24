@@ -12,9 +12,11 @@ extern tCRandomSequence g_0090be68;
 
 // HYPOTHESIS: seven range limits and the three damage tables of tHellbore.
 extern unsigned char g_00856890[];	// seven floats, as 0x004e0cef passes them
+extern unsigned char g_00856870[];	// the highest roll that hits, by range
 extern unsigned char g_00856878[];
 extern unsigned char g_00856880[];
 extern unsigned char g_00856888[];
+extern float g_007962f8;	// 10.0f
 
 // HYPOTHESIS: sends the create message of a shot, delayed by the angle 0x004d786e gives (param_1)
 // and a roll of one to six. A hit from nearer than 10 also damages the firing ship. The symbol
@@ -40,6 +42,55 @@ void tHellbore::fn_004e1098(float param_1)
 		unsigned seed = (g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet() & 0x7fffffff;
 		((tPhysicalEntity *)vfunction33())->vfunction27(vfunction37(), field_c8, 6, seed, 3);
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004e11e4
+int tHellbore::fn_004e11e4(int roll, float range)
+{
+	int column = 0;
+	switch (field_100)
+	{
+	case 1:
+		roll--;
+		if (roll < 0)
+			roll = 0;
+		break;
+	case 2:
+		roll--;
+		if (roll < 0)
+			roll = 0;
+		if (field_fc != 1)
+		{
+			range -= g_007962f8;
+			if (range < g_007962f8)
+				range = g_007962f8;
+		}
+		break;
+	}
+	while (range >= ((const float *)g_00856890)[column])
+	{
+		column++;
+		if (column >= 7)
+			return 0;
+	}
+	int damage = 0;
+	if (fWeaponType == 21)
+	{
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			damage = g_00856878[column];
+			break;
+		case 1:
+			damage = g_00856888[column];
+			break;
+		}
+	}
+	else
+		damage = g_00856880[column];
+	if (roll > g_00856870[column])
+		damage = -damage;
+	return damage;
 }
 
 // HYPOTHESIS: the damage at a range, by the range's band; the meaning of the two flags is not known.

@@ -18,6 +18,8 @@ public:
 	int fn_004e6c3f();
 	// HYPOTHESIS: called on this with the float returned by fn_004d786e.
 	void fn_004e6dc6(float param_1);
+	// HYPOTHESIS: returns the damage for a step and a range, as tHeavyPhotonTube's 0x004e0819.
+	int fn_004e6f66(int step, int range);
 	virtual void vfunction148();
 	// 0x004e65ea: (owner, a four-integer value), as tPlasmaLauncher's.
 	tPhotonTube(int param_1, fn_004e1e99_arg* param_2);
