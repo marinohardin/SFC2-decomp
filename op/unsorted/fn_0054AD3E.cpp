@@ -3,9 +3,26 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: no unit defines tBuffer::Read (0x00428313) yet; a consumer keeps the original code until one does
 #include <vector>
 #include "unsorted/tMetaMapHex.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054af61_owner
+{
+public:
+	int fn_0054af61(int a1);
+	int fn_0054afd5(int, int, int);
+
+	char	pad00[0x8];
+	int	m_8;
+};
+
+// Defined below, at their own addresses.
+template<> void std::vector< tMetaMapHex >::reserve( size_type _N );
+template<> std::vector< tMetaMapHex >::iterator std::vector< tMetaMapHex >::erase( iterator first, iterator last );
 
 namespace nDataStore
 {
@@ -25,6 +42,28 @@ template<> tOutput& operator<<( tOutput& output, const std::vector< tMetaMapHex 
 	}
 
 	return output;
+}
+
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; the push_back is
+// called by the name of its out-of-line copy, 0x0054af61.
+// FUNCTION: STARFLEETOP 0x0054add0
+template<> tInput& operator>>( tInput& input, std::vector< tMetaMapHex >& value )
+{
+	value.clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	value.reserve( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		tMetaMapHex type( false );
+		input >> type;
+		((fn_0054af61_owner*)&value)->fn_0054af61( (int)&type );
+	}
+
+	return input;
 }
 
 }
@@ -55,17 +94,6 @@ void fn_0054ae86_use( std::vector< tMetaMapHex >& v, unsigned int n )
 {
 	v.reserve( n );
 }
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054af61_owner
-{
-public:
-	int fn_0054af61(int a1);
-	int fn_0054afd5(int, int, int);
-
-	char	pad00[0x8];
-	int	m_8;
-};
 
 // FUNCTION: STARFLEETOP 0x0054af61
 int fn_0054af61_owner::fn_0054af61(int a1)

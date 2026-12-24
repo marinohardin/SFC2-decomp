@@ -5,9 +5,19 @@
 
 #include "Common/Thread/Optex.h"
 #include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncTimeProcedures__tTurnBreak.h"
 
 namespace nAsyncTimeProcedures
 {
+
+	// Unit-local stand-in for the RTTI class nAsyncTimeProcedures::tInitialize (ctor 0x005c5935). HYPOTHESIS: as below.
+	class tAsyncTimeProcedure_tInitialize : public nSwitch::tAsyncProcedure
+	{
+	public:
+		tAsyncTimeProcedure_tInitialize( void* relay );
+
+		unsigned char field_44[ 0x4c - sizeof( nSwitch::tAsyncProcedure ) ];
+	};
 
 	// Unit-local stand-in for the RTTI class nAsyncTimeProcedures::tCauseTurnBreak (ctor 0x005c57e1). HYPOTHESIS: the parameter follows the model in unsorted/fn_005A7E55.cpp; only the size the owner allocates is known.
 	class tAsyncTimeProcedure_tCauseTurnBreak : public nSwitch::tAsyncProcedure
@@ -86,6 +96,8 @@ inline void tOptex::Leave() throw()
 // HYPOTHESIS: one class with a tOptex at +0xb8 whose methods create an async procedure under that lock; its name is not recovered.
 class fn_005c6932_owner {
 public:
+	void fn_005c68ce( nAsyncTimeProcedures::tAsyncTimeProcedure_tInitialize** out );
+	void fn_005c6996( nAsyncTimeProcedures::tTurnBreak** out );
 	void fn_005c6932( nAsyncTimeProcedures::tAsyncTimeProcedure_tCauseTurnBreak** out );
 	void fn_005c69fa( nAsyncTimeProcedures::tAsyncTimeProcedure_tRegisterForTurnBreak** out );
 	void fn_005c6a5e( nAsyncTimeProcedures::tAsyncTimeProcedure_tToggleTime** out );
@@ -94,11 +106,25 @@ public:
 	tOptex fAccess;
 };
 
+// FUNCTION: STARFLEETOP 0x005c68ce
+void fn_005c6932_owner::fn_005c68ce( nAsyncTimeProcedures::tAsyncTimeProcedure_tInitialize** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new nAsyncTimeProcedures::tAsyncTimeProcedure_tInitialize( this );
+}
+
 // FUNCTION: STARFLEETOP 0x005c6932
 void fn_005c6932_owner::fn_005c6932( nAsyncTimeProcedures::tAsyncTimeProcedure_tCauseTurnBreak** out )
 {
 	tOptex::tGuard guard( &fAccess );
 	*out = new nAsyncTimeProcedures::tAsyncTimeProcedure_tCauseTurnBreak( this );
+}
+
+// FUNCTION: STARFLEETOP 0x005c6996
+void fn_005c6932_owner::fn_005c6996( nAsyncTimeProcedures::tTurnBreak** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new nAsyncTimeProcedures::tTurnBreak( this );
 }
 
 // FUNCTION: STARFLEETOP 0x005c69fa
