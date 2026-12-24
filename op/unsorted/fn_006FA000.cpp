@@ -9,10 +9,6 @@
 
 extern "C" int atexit(void (*func)(void));
 
-// MATCH-ONLY: the pair's members are not instantiated here, so that this unit emits no copy of the
-// string's destructor (0x005f762d, defined in unsorted/fn_005F745F.cpp).
-extern template struct std::pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>;
-
 typedef std::pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo> fn_006fa320_pair;
 
 // HYPOTHESIS: a class whose destructor is the pair's (0x006f96f0, the symbol table's name).
@@ -21,6 +17,14 @@ class fn_006fa320_object
 public:
 	fn_006fa320_object* fn_006fa320( unsigned int flags );
 };
+
+// MATCH-ONLY: never called; instantiates the pair's destructor before inline expansion is switched
+// off, so that its copy here has the string's destructor expanded, as the original's (0x006f96f0),
+// and this unit emits no copy of the string's destructor (0x005f762d).
+void fn_006fa320_use( fn_006fa320_pair* p )
+{
+	p->~fn_006fa320_pair();
+}
 
 // MATCH-ONLY: stands in for the compiler-generated scalar deleting destructor.
 #pragma inline_depth(0)
