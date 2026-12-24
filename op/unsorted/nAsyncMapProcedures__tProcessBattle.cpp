@@ -35,7 +35,7 @@
 
 
 
-
+// FUNCTION: STARFLEETOP 0x005b0a7c
 // FUNCTION: STARFLEETOP 0x005b0a98
 nAsyncMapProcedures::tProcessBattle::~tProcessBattle()
 {

@@ -20,6 +20,16 @@ nStoredProcedureArguments::tCharacterRequest::tCharacterRequest()
 {
 }
 
+// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+// FUNCTION: STARFLEETOP 0x00555808
+nStoredProcedureArguments::tCharacterRequest* nStoredProcedureArguments::tCharacterRequest::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tCharacterRequest::~tCharacterRequest();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // The compiler's own destructor: it stores no vftable and has no source line.
 // FUNCTION: STARFLEETOP 0x00555824 ??1tCharacterRequest@nStoredProcedureArguments@@UAE@XZ
 

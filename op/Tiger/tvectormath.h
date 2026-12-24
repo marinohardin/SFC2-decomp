@@ -24,10 +24,7 @@ public:
 	{
 		x = aX; y = aY; z = aZ;
 	}
-	inline tPoint3(const tPoint3 &p)
-	{
-		x = p.x; y = p.y; z = p.z;
-	}
+	inline tPoint3(const tPoint3 &p);	// defined below the struct
 	inline tPoint3()
 	{
 		// do nothing, leave uninitialized
@@ -70,6 +67,13 @@ public:
 	unsigned char operator!=(const tPoint3 &a) const;    // STARFLEETOP 0x0069b350
 #endif
 };
+
+// Out of line in unsorted/fn_00412F08.cpp.
+// FUNCTION: STARFLEETOP 0x00412f08
+inline tPoint3::tPoint3(const tPoint3 &p)
+{
+	x = p.x; y = p.y; z = p.z;
+}
 
 struct tPoint2
 {

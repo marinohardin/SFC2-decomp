@@ -164,6 +164,12 @@ tAuctionItem& fn_00557334_map::fn_00557334(const nDatabase::tID& key)
 	return ((fn_005572ff_Pair*)&r.first._Node()->_Value)->second;
 }
 
+// FUNCTION: STARFLEETOP 0x005573cb
+fn_005572ff_Pair::fn_005572ff_Pair(const nDatabase::tID& a, const tAuctionItem& b)
+	: first(a), second(b)
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0055741d
 fn_0055741d_tree::_Pairib fn_0055741d_tree::fn_0055741d(const nDatabase::tID &_V)
 {

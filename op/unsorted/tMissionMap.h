@@ -3,6 +3,7 @@
 #define tMissionMap_h
 
 #include "Tiger/tbasic.h"
+#include "unsorted/MapObject.h"
 
 struct tPoint3;
 class tMapObjectType;
@@ -51,9 +52,8 @@ public:
 	void fn_0060ee6c(int param_1, tMapPoint aSquare);
 
 protected:
-	// +0x04: the SDK's const tMapObjectType fOffMapEdge, 0x1c bytes with its std::string. Held
-	// as bytes until unsorted/MapObject.h declares the string.
-	char fOffMapEdge[0x1c];
+	// +0x04: the SDK's const tMapObjectType fOffMapEdge (const left off), 0x1c bytes.
+	tMapObjectType fOffMapEdge;
 	tMapInfo *fInfo;		// +0x20
 	iTruth fBlackHoleMap;	// +0x24
 	// HYPOTHESIS: at 0x00c3ac8c; tAICaptain's 0x0051feca reads the map size there.

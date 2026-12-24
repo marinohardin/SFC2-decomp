@@ -43,4 +43,7 @@ template<> inline void std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<f
 	}
 }
 
+// The single-element erase of that set is claimed in unsorted/fn_0060B7F4.cpp.
+template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::iterator std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::erase( iterator _P );
+
 #endif

@@ -6,6 +6,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest.h"
+#include "unsorted/fn_0054d279_owner.h"
 
 // MATCH-ONLY: declared only, so that the destructor is called out of line (0x0054d244).
 template<> std::vector<nDatabase::tDatabaseObjectUpdate>::~vector();
@@ -25,3 +26,17 @@ tUpdateCharactersRequest::tUpdateCharactersRequest( tSmartPtr<nSwitch::tAddress>
 	: tRequestWithResponse( replyAddress, param_2 )
 {
 }
+
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x00553b0b
+tUpdateCharactersRequest::tUpdateCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tDatabaseObject& object )
+	: tRequestWithResponse( replyAddress, param_2 )
+{
+	nDatabase::tDatabaseObjectUpdate update( object );
+	// MATCH-ONLY: push_back, called as the claim of its body (0x0054d279) declares it.
+	((fn_0054d279_owner*)&m_18)->fn_0054d279( (int)&update );
+}
+
+};

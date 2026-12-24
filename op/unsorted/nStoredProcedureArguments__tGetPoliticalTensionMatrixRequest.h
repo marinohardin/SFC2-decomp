@@ -25,7 +25,10 @@ namespace nStoredProcedureArguments
 		{
 		public:
 			tGetPoliticalTensionMatrixResponse();
+// MATCH-ONLY: the response's unit takes the implicit destructor, which stores no vftable as 0x0054e252 does.
+#ifndef tGetPoliticalTensionMatrixResponse_IMPLICIT_DESTRUCTOR
 			virtual ~tGetPoliticalTensionMatrixResponse();
+#endif
 			// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
 			tGetPoliticalTensionMatrixResponse* scalar_deleting_destructor( unsigned char flags );
 

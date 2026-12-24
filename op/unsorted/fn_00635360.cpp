@@ -84,6 +84,8 @@ tPath tFileSystemCookieManager<twVolume,twDir,twPath>::mMake( twPath &path )
 	return fPathCookies.mMake( path );
 }
 
+// FUNCTION: STARFLEETOP 0x00635800 ??_G?$tQueue@VtwIORequest@@@@UAEPAXI@Z
+
 // MATCH-ONLY: the parent's assignment, member by member as the compiler's own. The linker folded the
 // volume list's assignment with the directory list's (STARFLEETOP 0x00636b60), the one symbol the
 // table has for it; the casts name it.
@@ -199,4 +201,10 @@ template<> tPathIterator tCookieManager<tPathIterator,tPathIterParent>::mMake( t
 		item == item;
 	}
 	return ret;
+}
+
+// MATCH-ONLY: never called; constructing the queue makes VC6 emit 0x00635800.
+void fn_00635800_use()
+{
+	new tQueue<twIORequest>;
 }

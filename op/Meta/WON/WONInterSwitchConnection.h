@@ -47,6 +47,8 @@ public:
 	virtual void vfunction6();	// 0x005d80e0
 	virtual void vfunction7();	// 0x005d7ed9
 	virtual std::string vfunction9();	// 0x005d837b
+	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+	tWONInterSwitchConnection* scalar_deleting_destructor( unsigned char flags );
 
 protected:
 	virtual ~tWONInterSwitchConnection();	// 0x005d7d3e

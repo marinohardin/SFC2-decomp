@@ -3,6 +3,8 @@
 #ifndef MapObject_h
 #define MapObject_h
 
+#include <string>
+
 enum eMapObjectType
 {
 	kObjectEmptySpace,
@@ -30,14 +32,14 @@ enum eMapObjectType
 	kMaxObjects
 };
 
-// HYPOTHESIS: the SDK's class ends with a std::string fSpecRecord after fTacticalMapIcon; it is
-// left out until matched code reads it, so this header does not pull in <string>.
+// The members are the SDK's; the destructor of tMissionMap (0x0060e747) destroys the string.
 class tMapObjectType
 {
 public:
 	eMapObjectType		fObjectType;
 	long				fSubType;
 	eMapObjectType		fTacticalMapIcon;
+	std::string			fSpecRecord;
 };
 
 #endif

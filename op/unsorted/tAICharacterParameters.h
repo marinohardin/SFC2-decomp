@@ -28,6 +28,8 @@ public:
 #ifndef tAICharacterParameters_IMPLICIT_DESTRUCTOR
 	virtual ~tAICharacterParameters(); // 0x005527c0
 #endif
+	// MATCH-ONLY: the compiler's deleting destructor (0x005528ea), written out as a member.
+	tAICharacterParameters* scalar_deleting_destructor( unsigned char flags );
 
 	virtual void StreamOut(nDataStore::tOutput& output) const;
 	virtual void StreamIn(nDataStore::tInput& input);

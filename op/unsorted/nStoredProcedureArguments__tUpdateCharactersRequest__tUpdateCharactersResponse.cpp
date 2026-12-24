@@ -43,6 +43,20 @@ nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersResponse::
 {
 }
 
+// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+// FUNCTION: STARFLEETOP 0x00553978
+nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersResponse* nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersResponse::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tUpdateCharactersResponse::~tUpdateCharactersResponse();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
+// The implicit destructor; the constructor above makes this unit emit it with the vtable.
+
+// FUNCTION: STARFLEETOP 0x00553994 ??1tUpdateCharactersResponse@tUpdateCharactersRequest@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x005539d8
 void nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersResponse::fn_005539d8( nDataStore::tOutput& output ) const
 {

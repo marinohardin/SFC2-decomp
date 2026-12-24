@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tGetPoliticalTensionMatrixResponse_IMPLICIT_DESTRUCTOR	// MATCH-ONLY: see the header
 #include "unsorted/nStoredProcedureArguments__tGetPoliticalTensionMatrixRequest.h"
 
 using namespace nStoredProcedureArguments;
@@ -22,3 +23,6 @@ tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse* tGetPolit
 		::operator delete( this );
 	return this;
 }
+
+// The implicit destructor; the constructor above makes this unit emit it with the vtable.
+// FUNCTION: STARFLEETOP 0x0054e252 ??1tGetPoliticalTensionMatrixResponse@tGetPoliticalTensionMatrixRequest@nStoredProcedureArguments@@UAE@XZ

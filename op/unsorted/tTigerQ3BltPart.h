@@ -13,8 +13,14 @@
 class tBltPart : public tPart
 {
 public:
-	virtual ~tBltPart() {}
+	virtual ~tBltPart();
 };
+
+// FUNCTION: STARFLEETOP 0x00673920
+// FUNCTION: STARFLEETOP 0x00673910
+inline tBltPart::~tBltPart()
+{
+}
 
 // Layout from the constructor 0x006943d0. HYPOTHESIS: the types, and that the members before
 // +0x24 are this class's and not the base's.

@@ -25,6 +25,9 @@ public:
 	// HYPOTHESIS: 0x00559f6e (ret 0x1c) also copies three maps into +0x3c, +0x50 and +0x64.
 	tSellShipRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const nDatabase::tID& param_4, const std::map< std::string, double >& param_5, const std::map< std::string, double >& param_6, const std::map< std::string, float >& param_7 );
 
+	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+	tSellShipRequest* scalar_deleting_destructor( unsigned char flags );
+
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 

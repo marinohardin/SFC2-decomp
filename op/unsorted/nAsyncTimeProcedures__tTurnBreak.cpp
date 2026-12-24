@@ -5,6 +5,17 @@
 
 #include "unsorted/nAsyncTimeProcedures__tTurnBreak.h"
 
+// FUNCTION: STARFLEETOP 0x005c6090
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
+// it is written out as a member.
+nAsyncTimeProcedures::tTurnBreak* nAsyncTimeProcedures::tTurnBreak::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tTurnBreak::~tTurnBreak();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // The implicit destructor: the original's stores no vtable.
 // FUNCTION: STARFLEETOP 0x005c60ac ??1tTurnBreak@nAsyncTimeProcedures@@UAE@XZ
 

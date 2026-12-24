@@ -8,6 +8,7 @@
 #include "unsorted/nAsyncCharacterProcedures__tGetClientCharacter.h"
 #include "unsorted/nAsyncCharacterProcedures__tGetCharactersForUpdate.h"
 #include "unsorted/nAsyncCharacterProcedures__tKillCharacters.h"
+#include "unsorted/nAsyncCharacterProcedures__tUpdateCharacters.h"
 
 // Name from the exe's RTTI. HYPOTHESIS: the constructor's parameters, as in tConnectPlayer.
 namespace nAsyncCharacterProcedures { class tCreateCharacter : public nSwitch::tAsyncProcedure
@@ -103,6 +104,13 @@ void tCharacterRelayS::fn_0059adae( nSwitch::tAsyncProcedure** result )
 {
 	tOptex::tGuard guard( &field_b8 );
 	*result = new nAsyncCharacterProcedures::tGetCharactersForUpdate( this, field_d0 );
+}
+
+// FUNCTION: STARFLEETOP 0x0059ae18
+void tCharacterRelayS::fn_0059ae18( nSwitch::tAsyncProcedure** result )
+{
+	tOptex::tGuard guard( &field_b8 );
+	*result = new nAsyncCharacterProcedures::tUpdateCharacters( this, field_d0 );
 }
 
 // FUNCTION: STARFLEETOP 0x0059ae82

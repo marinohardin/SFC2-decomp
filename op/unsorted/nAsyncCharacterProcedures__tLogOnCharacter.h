@@ -41,6 +41,8 @@ namespace nStoredProcedureArguments { class tCharacterRequest : public nSwitch::
 		tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, int param_5, bool param_6, int param_7 );
 		// The destructor is implicit: 0x00555824 stores no vftable. tLogOnCharacter's destructor
 		// calls it out of line.
+		// MATCH-ONLY: the compiler's deleting destructor (0x00555808), written out as a member.
+		tCharacterRequest* scalar_deleting_destructor( unsigned char flags );
 
 		// HYPOTHESIS: the class's two vtable functions 0x00555b4d and 0x00555b7a are these
 		// stream slots, as in the other requests.
