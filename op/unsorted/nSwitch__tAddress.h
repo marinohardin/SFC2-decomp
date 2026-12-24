@@ -35,6 +35,10 @@ namespace nSwitch
 		// and after it is read; its meaning is not recovered.
 		bool fn_00717a90();
 
+		// HYPOTHESIS: the character controller's destructor (0x00598d0d) calls it with the value it
+		// keeps beside each address; the parameter's type and the meaning are not recovered.
+		void fn_00717d90( void* param_1 );
+
 	protected:
 		// HYPOTHESIS: the object is 0x48 bytes (the push matched mission response allocates that
 		// many); its members are not recovered.
