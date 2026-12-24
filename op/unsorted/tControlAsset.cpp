@@ -69,22 +69,7 @@ struct fn_00678ea0_tree
 		n->isnil = 0;
 		return n;
 	}
-	node* fn_00679310( node* root, node* where )
-	{
-		node* newroot = m_nil;
-		if( !root->isnil )
-		{
-			node* n = _Buynode( where, root->color );
-			std::_Construct( &n->value, root->value );
-			n->left = m_nil;
-			n->right = m_nil;
-			if( newroot == m_nil )
-				newroot = n;
-			n->left = fn_00679310( root->left, n );
-			n->right = fn_00679310( root->right, n );
-		}
-		return newroot;
-	}
+	node* fn_00679310( node* root, node* where );
 	static node* _Min( node* p )
 	{
 		while( !p->left->isnil )
@@ -225,4 +210,22 @@ void fn_00678ea0_tree::fn_00679210( const fn_00678ea0_tree& x )
 		m_head->left = m_head;
 		m_head->right = m_head;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00679310
+inline fn_00678ea0_tree::node* fn_00678ea0_tree::fn_00679310( node* root, node* where )
+{
+	node* newroot = m_nil;
+	if( !root->isnil )
+	{
+		node* n = _Buynode( where, root->color );
+		std::_Construct( &n->value, root->value );
+		n->left = m_nil;
+		n->right = m_nil;
+		if( newroot == m_nil )
+			newroot = n;
+		n->left = fn_00679310( root->left, n );
+		n->right = fn_00679310( root->right, n );
+	}
+	return newroot;
 }
