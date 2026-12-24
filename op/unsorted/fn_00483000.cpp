@@ -118,6 +118,27 @@ int fn_00483398_owner::fn_00483398(int a1)
 	return fn_004839ba(m_8, 1, a1);
 }
 
+#include "unsorted/fn_0048350d_Elem.h"
+
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fd7e.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x004833a9
+template<>
+std::vector< fn_0048350d_Elem >::iterator std::vector< fn_0048350d_Elem >::erase( iterator first, iterator last )
+{
+	fn_0048350d_Elem *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_004833a9_use( std::vector< fn_0048350d_Elem >& v )
+{
+	fn_0048350d_Elem* (std::vector< fn_0048350d_Elem >::*range_erase)( fn_0048350d_Elem*, fn_0048350d_Elem* ) = &std::vector< fn_0048350d_Elem >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
 // HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0048340c
@@ -163,16 +184,15 @@ template<> std::pair< std::_Tree< tString, std::pair<const tString, tEventAction
 	return (_Pairib(_P, false));
 }
 
-// HYPOTHESIS: the element of this vector is a ship (0x434 bytes, _Construct at 0x00427c1d) whose
-// assignment is the out-of-line 0x0045d230; tShip.h declares none, so a stand-in carries it.
-class fn_0048350d_Elem : public tShip
-{
-public:
-	fn_0048350d_Elem& operator=( const fn_0048350d_Elem& );
-};
 
-// MATCH-ONLY: declared only, so that the library's _Construct stays a call.
-namespace std { template<> void _Construct( fn_0048350d_Elem* _P, const fn_0048350d_Elem& _V ); }
+
+
+
+
+
+
+
+
 
 // The library's vector::insert( iterator, size_type, const T& ) for that element.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

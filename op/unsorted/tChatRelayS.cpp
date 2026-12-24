@@ -13,6 +13,16 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+#include "Common/MemberCallback.h"
+
+// The callback constructor is inlined at all four registrations in slot 4.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>(
+	tnMemberClass* pMemberClass, iMemberFunction pMemberFunction )
+	: fpMemberClass( pMemberClass ), fpMemberFunction( pMemberFunction )
+{
+}
+
 // Name from the exe's RTTI.
 // Base tRelay from the RTTI hierarchy; the vtable is at 0x007b4554.
 class tChatRelayS : public tRelay
@@ -20,6 +30,14 @@ class tChatRelayS : public tRelay
 public:
 
 	virtual ~tChatRelayS();					// STARFLEETOP 0x005cae82
+	// Slot 4 (0x005caf09).
+	virtual void	fn_slot4( void );
+
+	// Stored in callbacks by slot 4.
+	void fn_005cb053( nSwitch::tAsyncProcedure** procedure );
+	void fn_005cb0bd( nSwitch::tAsyncProcedure** procedure );
+	void fn_005cb126( nSwitch::tAsyncProcedure** procedure );
+	void fn_005cb18f( nSwitch::tAsyncProcedure** procedure );
 
 protected:
 	// +0xd0: deleted through slot 0 under the optex.
@@ -38,4 +56,15 @@ tChatRelayS::~tChatRelayS()
 
 	delete field_d0;
 	field_d0 = NULL;
+}
+
+// FUNCTION: STARFLEETOP 0x005caf09
+void tChatRelayS::fn_slot4( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	fn_0071b620( 0, new tMemberCallback< tChatRelayS, nSwitch::tAsyncProcedure** >( this, fn_005cb053 ) );
+	fn_0071b620( 2, new tMemberCallback< tChatRelayS, nSwitch::tAsyncProcedure** >( this, fn_005cb0bd ) );
+	fn_0071b620( 4, new tMemberCallback< tChatRelayS, nSwitch::tAsyncProcedure** >( this, fn_005cb126 ) );
+	fn_0071b620( 5, new tMemberCallback< tChatRelayS, nSwitch::tAsyncProcedure** >( this, fn_005cb18f ) );
+	guard.Leave();
 }

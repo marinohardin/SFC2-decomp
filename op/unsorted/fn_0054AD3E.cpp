@@ -50,6 +50,25 @@ int fn_0054af61_owner::fn_0054af61(int a1)
 	return fn_0054afd5(m_8, 1, a1);
 }
 
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fd7e.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0054af72
+template<>
+std::vector< tMetaMapHex >::iterator std::vector< tMetaMapHex >::erase( iterator first, iterator last )
+{
+	tMetaMapHex *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0054af72_use( std::vector< tMetaMapHex >& v )
+{
+	tMetaMapHex* (std::vector< tMetaMapHex >::*range_erase)( tMetaMapHex*, tMetaMapHex* ) = &std::vector< tMetaMapHex >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
 // The library's vector::insert( iterator, size_type, const T& ) for tMetaMapHex.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0054afd5

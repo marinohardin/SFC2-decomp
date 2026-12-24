@@ -31,6 +31,25 @@ void fn_0056bda8(tAuctionItem* _P, const tAuctionItem& _V);
 // forwards to it.
 namespace std { template<> inline void _Construct( tAuctionItem* _P, const tAuctionItem& _V ) { fn_0056bda8( _P, _V ); } }
 
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fd7e.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0056bace
+template<>
+std::vector< tAuctionItem >::iterator std::vector< tAuctionItem >::erase( iterator first, iterator last )
+{
+	tAuctionItem *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0056bace_use( std::vector< tAuctionItem >& v )
+{
+	tAuctionItem* (std::vector< tAuctionItem >::*range_erase)( tAuctionItem*, tAuctionItem* ) = &std::vector< tAuctionItem >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
 // The library's vector::insert( iterator, size_type, const T& ) for tAuctionItem.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0056bb31

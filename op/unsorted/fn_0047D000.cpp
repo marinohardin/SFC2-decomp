@@ -328,6 +328,25 @@ tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen *fn_0047dd62(
 #include <vector>
 #include "unsorted/tCampaignInfo.h"
 
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fd7e.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0047ddb1
+template<>
+std::vector< tCampaignInfo >::iterator std::vector< tCampaignInfo >::erase( iterator first, iterator last )
+{
+	tCampaignInfo *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0047ddb1_use( std::vector< tCampaignInfo >& v )
+{
+	tCampaignInfo* (std::vector< tCampaignInfo >::*range_erase)( tCampaignInfo*, tCampaignInfo* ) = &std::vector< tCampaignInfo >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
 // MATCH-ONLY: declared only, so that the library's _Construct (0x0047e10f) stays a call.
 namespace std { template<> void _Construct( tCampaignInfo* _P, const tCampaignInfo& _V ); }
 
