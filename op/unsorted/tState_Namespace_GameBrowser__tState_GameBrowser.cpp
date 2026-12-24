@@ -1,6 +1,8 @@
 //	tState_Namespace_GameBrowser__tState_GameBrowser.cpp: tState_Namespace_GameBrowser::tState_GameBrowser.
 // Evidence:  class (RTTI; original file unknown)
 
+#include <stdlib.h>
+#include <string>
 #include <vector>
 #include <utility>
 #include "unsorted/tListBox_Select.h"
@@ -14,6 +16,7 @@
 #include "unsorted/fn_004D3143.h"
 
 #include "unsorted/tValueI.h"
+#include "unsorted/fn_00466399_owner.h"
 
 // HYPOTHESIS: six names at a stride of eight bytes, then two value names.
 extern const char *g_00844c64[];
@@ -35,6 +38,26 @@ void fn_0060d7c6();
 extern const char *g_00844c34;
 extern char g_00844c98[];
 
+// HYPOTHESIS: the object at 0x0096ecf8; 0x0052975b answers the name kept at its +0x14.
+extern char g_0096ecf8[];
+char* __fastcall fn_0052975b(char* data);
+
+// HYPOTHESIS: the class has no RTTI and no recovered name; its place among this unit's
+// functions and the control name it fills suggest the browser's game details. Only the two
+// members 0x004661d4 reads are declared.
+// HYPOTHESIS: 0x004661eb, the next function, clears the same byte, so it is a member too.
+class fn_004661d4_Object
+{
+public:
+	void fn_00466177( char *name, long index );
+	void fn_004661d4();
+	void fn_004661eb();
+
+	char				fUnknown_00[0x50];
+	tString				field_0x50;
+	bool				field_0x78;
+};
+
 namespace tState_Namespace_GameBrowser
 {
 
@@ -46,6 +69,11 @@ public:
 	virtual bool vfunction4();
 	void fn_0046610d();
 	void fn_00464eb2();
+	void fn_00464f13( const char *name, int param_2, int param_3, void *entry, int param_5 );
+	void fn_00465563();
+	// HYPOTHESIS: 0x00465563 calls these two on this object; the return types are not known.
+	void fn_004656cd();
+	void fn_00465b48( char *name );
 	// No destructor is declared: 0x00466247 stores no vtable, so it is the implicit one.
 	tState_GameBrowser();
 	virtual void vfunction6( int param_1 );
@@ -138,6 +166,40 @@ void tState_GameBrowser::fn_00464eb2()
 	field_0xc4.clear();
 }
 
+// HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).
+// It adds one game to the four lists and keeps its entry. The entry's class is not known; only the
+// std::string at +0x14 is read.
+// MATCH-ONLY: the vector's push_back is reached through a cast to the class its body is claimed on.
+// FUNCTION: STARFLEETOP 0x00464f13
+void tState_GameBrowser::fn_00464f13( const char *name, int param_2, int param_3, void *entry, int param_5 )
+{
+	tString text;
+	char digits[40];
+
+	if (field_0xb4)
+	{
+		text = name;
+		field_0xb4->vfunction55( &text, -1, 0, -1 );
+	}
+	if (field_0xb8)
+	{
+		text = ((const std::string *)((char *)entry + 0x14))->c_str();
+		field_0xb8->vfunction55( &text, -1, 0, -1 );
+	}
+	if (field_0xbc)
+	{
+		text = _itoa( param_2, digits, 10 );
+		field_0xbc->vfunction55( &text, -1, 0, -1 );
+	}
+	if (field_0xc0)
+	{
+		text = _itoa( param_3, digits, 10 );
+		field_0xc0->vfunction55( &text, -1, 0, -1 );
+	}
+	std::pair<void *, int> item( entry, param_5 );
+	((fn_00466399_owner *)&field_0xc4)->fn_00466399( (int)&item );
+}
+
 // FUNCTION: STARFLEETOP 0x0046503a
 bool tState_GameBrowser::vfunction4()
 {
@@ -149,6 +211,45 @@ bool tState_GameBrowser::vfunction4()
 	field_0x0d8.fn_0046b731();
 	fn_004d3306( (long)"MapIcons" );
 	return true;
+}
+
+// HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).
+// It selects the game whose name 0x0052975b answers, shows it and posts the message 0x10002.
+// FUNCTION: STARFLEETOP 0x00465563
+void tState_GameBrowser::fn_00465563()
+{
+	char *name = fn_0052975b( g_0096ecf8 );
+	int count = field_0xb4->vfunction45();
+	for (int i = 0; i < count; ++i)
+	{
+		const tString *text = (const tString *)field_0xb4->vfunction57( i );
+		bool found;
+		{
+			tString wanted( name );
+			found = text->mStrCmp( wanted ) == 0;
+		}
+		if (found)
+		{
+			field_0xb4->vfunction70( i );
+			field_0xb8->vfunction70( i );
+			field_0xbc->vfunction70( i );
+			field_0xc0->vfunction70( i );
+			field_0xb4->fn_0045f4c2();
+			field_0xb8->fn_0045f4c2();
+			field_0xbc->fn_0045f4c2();
+			field_0xc0->fn_0045f4c2();
+			((fn_004661d4_Object *)this)->fn_004661eb();
+			field_0x138 = true;
+			field_0x7c = *(const tString *)field_0xb4->vfunction69();
+			fn_00465b48( field_0x7c.mCharStr( 0 ) );
+			fn_004656cd();
+			field_0x0d8.fn_0046b731();
+			c_0046aa10_message msg;
+			msg.id = 0x10002;
+			fn_0046aa2b( &msg );
+			break;
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004658e3
@@ -204,22 +305,6 @@ void tState_GameBrowser::fn_0046610d()
 }
 
 }	// namespace tState_Namespace_GameBrowser
-
-// HYPOTHESIS: the class has no RTTI and no recovered name; its place among this unit's
-// functions and the control name it fills suggest the browser's game details. Only the two
-// members 0x004661d4 reads are declared.
-// HYPOTHESIS: 0x004661eb, the next function, clears the same byte, so it is a member too.
-class fn_004661d4_Object
-{
-public:
-	void fn_00466177( char *name, long index );
-	void fn_004661d4();
-	void fn_004661eb();
-
-	char				fUnknown_00[0x50];
-	tString				field_0x50;
-	bool				field_0x78;
-};
 
 // HYPOTHESIS: the same receiver, by the string and flag the call to 0x004661d4 reads.
 // FUNCTION: STARFLEETOP 0x00466177
