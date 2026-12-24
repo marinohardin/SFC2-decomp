@@ -179,13 +179,13 @@ int tETrait_PlasmaVent::vfunction5(int aMode, tPoint3 *aPoint, float *aValue)
 	return 1;
 }
 
-// RTTI: tETrait_Creator_PlasmaVent, derived from tETrait_Creator; its constructor is 0x00537b6f
-// and slot 1 (0x00537b87) allocates a tETrait_PlasmaVent.
-class tETrait_Creator_PlasmaVent : public tETrait_Creator
-{
-public:
-	tETrait_Creator_PlasmaVent();
-};
+// The class is in unsorted/tETrait_Creator_PlasmaVent.h; empty lines keep the line numbers.
+#include "unsorted/tETrait_Creator_PlasmaVent.h"
+
+
+
+
+
 
 // HYPOTHESIS: the name; the one instance (0x00c32200) registers the creator at startup.
 // FUNCTION: STARFLEETOP 0x00537b4f
