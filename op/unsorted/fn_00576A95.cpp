@@ -6,6 +6,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/tSFCFileDatabaseMgr.h"
+#include "unsorted/fn_00576a95_owner.h"
 
 #include <fstream>
 
@@ -28,6 +29,16 @@ inline nDataStore::tBuffer::~tBuffer()
 inline void nDataStore::tInput::AddFlags( iInputFlags newFlags, bool replaceNewFlags )
 {
 	fInputFlags = replaceNewFlags ? newFlags : ( fInputFlags | newFlags );
+}
+
+// FUNCTION: STARFLEETOP 0x00576a95
+fn_00576a95_owner& fn_00576a95_owner::fn_00576a95( const nDatabase::tFileDatabaseMgr::tDatabaseInfo& _X )
+{
+	nDatabase::tFileDatabaseMgr::tDatabaseInfo* info = (nDatabase::tFileDatabaseMgr::tDatabaseInfo*)this;
+	(nDataStore::tStreamable&)*info = _X;
+	info->fField0c = _X.fField0c;
+	info->fField1c = _X.fField1c;
+	return *this;
 }
 
 // HYPOTHESIS: one difference remains. The original expands the stream's `vbase destructor'

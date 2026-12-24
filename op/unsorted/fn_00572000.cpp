@@ -287,6 +287,9 @@ void fn_00572a61()
 	atexit(fn_004bd431);
 }
 
+// The matrix's implicit copy constructor, which the construct() at 0x005729bf makes the compiler emit.
+// FUNCTION: STARFLEETOP 0x00572a6d ??0tPoliticalTensionMatrix@@QAE@ABV0@@Z
+
 #include <vector>
 
 // HYPOTHESIS: a 0x20-byte element of the vector copied below; its real type is not known.

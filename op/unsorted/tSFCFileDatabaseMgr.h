@@ -50,6 +50,8 @@ public:
 	virtual void fn_slot11();
 	virtual ~tSFCFileDatabaseMgr();
 	virtual void SetPath(const std::string& path);
+	// The override in vtable slot 2 (0x00576eb1).
+	virtual nDatabase::tDatabase* New(const tDatabaseInfo& info);
 	virtual nDatabase::tDatabase* Load(const tDatabaseInfo& info);
 	virtual nDatabase::tDatabase* Load(int32 index);
 	virtual void Save(const std::string& name);
