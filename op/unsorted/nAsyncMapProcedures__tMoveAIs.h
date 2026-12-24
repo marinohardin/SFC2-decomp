@@ -15,6 +15,8 @@
 
 #include <vector>
 
+class fn_005b776b_owner;
+
 // HYPOTHESIS: the element of the vector at +0x44, 0x20 bytes. Its destructor (0x005bb6fc) is
 // that of a struct whose one destructible member is a tHexPoint at +4; the name and the other
 // members are not recovered.
@@ -32,15 +34,29 @@ struct fn_005bb6fc_element
 namespace nAsyncMapProcedures { class tMoveAIs : public nSwitch::tAsyncProcedure
 {
 public:
+	// STARFLEETOP 0x005ae434. HYPOTHESIS: the parameter follows the sibling procedures of this
+	// namespace; tMapRelayS's factory 0x005c1639 passes its +0xd4.
+	tMoveAIs( void* ctlr );
 	virtual ~tMoveAIs();
 	virtual void vfunction5();
+	// HYPOTHESIS: the callbacks for the messages the constructor registers, 16 to 19.
+	void fn_005ae5ec( const nDataStore::tBuffer* buffer );
+	void fn_005ae6ac( const nDataStore::tBuffer* buffer );
+	void fn_005ae831( const nDataStore::tBuffer* buffer );
+	// 0x005aeb78. The name is from the text it logs ("tMoveAIs::OnBattleProcessed did not get
+	// back a success when requesting to process battles").
+	void OnBattleProcessed( const nDataStore::tBuffer* buffer );
+	// HYPOTHESIS: a member; OnBattleProcessed calls it on this object.
+	void fn_005aea1f();
 
 protected:
 	std::vector<fn_005bb6fc_element> field_44;
-	int8u field_54[0x4];
+	// HYPOTHESIS: the constructor's argument, on which it calls 0x005b776b.
+	fn_005b776b_owner* field_54;
 	std::vector<tServCharacter> field_58;
 	nStoredProcedureArguments::tMoveAIRequest field_68;
-	int8u field_80[0x4];
+	// HYPOTHESIS: the value 0x005c4290 returns.
+	int field_80;
 	std::vector<tHexPoint> field_84;
 }; }
 

@@ -1,0 +1,55 @@
+//	nAsyncMapProcedures__tProcessBattle.h
+//
+//	Name from the exe's RTTI, vftable 0x007b3fc4. The constructor is 0x005b0833, the destructor
+//	0x005b0a98; 0x005c180a allocates 0x1e0 bytes for one.
+//
+#if !defined( nAsyncMapProcedures__tProcessBattle_h )
+#define nAsyncMapProcedures__tProcessBattle_h
+
+#include "Switch/AsyncProcedure.h"
+#include "unsorted/nStoredProcedureArguments__tProcessBattleRequest.h"
+#include "unsorted/tMetaMapHex.h"
+#include "unsorted/tPoliticalTensionMatrix.h"
+
+// HYPOTHESIS: the members are those the constructor builds and the destructor destroys, at the
+// offsets they use; their names are not recovered.
+namespace nAsyncMapProcedures { class tProcessBattle : public nSwitch::tAsyncProcedure
+	{
+	public:
+		// HYPOTHESIS: the parameters follow the sibling procedures; the factory passes the map
+		// relay and its +0xd4.
+		tProcessBattle( void* relay, void* ctlr );
+		virtual ~tProcessBattle();
+		// HYPOTHESIS: the callbacks for the messages the constructor registers, 23 to 32.
+		void fn_005b0b1e( const nDataStore::tBuffer* buffer );
+		void fn_005b0c35( const nDataStore::tBuffer* buffer );
+		void fn_005b0d32( const nDataStore::tBuffer* buffer );
+		// 0x005b0eaf and 0x005b0ff0; both names are from the texts the functions log.
+		void OnGetPoliticalTensionMatrixUpdated( const nDataStore::tBuffer* buffer );
+		void OnGetHexUpdated( const nDataStore::tBuffer* buffer );
+		void fn_005b211a( const nDataStore::tBuffer* buffer );
+		void fn_005b22f6( const nDataStore::tBuffer* buffer );
+		void fn_005b2451( const nDataStore::tBuffer* buffer );
+		void fn_005b113c( const nDataStore::tBuffer* buffer );
+		void fn_005b1368( const nDataStore::tBuffer* buffer );
+
+	protected:
+		nStoredProcedureArguments::tProcessBattleRequest field_44;
+		// HYPOTHESIS: the constructor does not set these bytes itself.
+		int8u field_70[0x20];
+		tMetaMapHex field_90;
+		tPoliticalTensionMatrix field_160;
+		void* field_1c0;
+		void* field_1c4;
+		int32 field_1c8;
+		int32 field_1cc;
+		int32 field_1d0;
+		int32 field_1d4;
+		tSmartPtr<tObject_005d3679> field_1d8;
+		int8u field_1dc[0x4];
+	};
+}
+
+typedef char nAsyncMapProcedures_tProcessBattle_size_is_0x1e0[ sizeof( nAsyncMapProcedures::tProcessBattle ) == 0x1e0 ? 1 : -1 ];
+
+#endif
