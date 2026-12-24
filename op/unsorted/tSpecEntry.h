@@ -28,6 +28,7 @@ public:
 	long fn_0054deec();
 	int fn_0055657f();
 	tDamageState* fn_005915fe();
+	std::string fn_0059156b();
 	tStoresState* fn_0054a889();
 
 	int				field_0xc;

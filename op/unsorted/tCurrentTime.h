@@ -18,7 +18,12 @@ public:
 	tCurrentTime( long turn, long turnsPerYear, long milliSecondsPerTurn, long baseYear, long startingDate0, long startingDate1, long startingDate2, long startingDate3 );
 	// HYPOTHESIS: 0x0042739e is the compiler's memberwise copy, out of line: five scalars
 	// copied one by one, then the 16 bytes at +0x20 copied as a block.
+	// MATCH-ONLY: throw() only for the unit of 0x0058ea51, which otherwise gets an unwind frame.
+#if defined( FN_0058EA51_NOTHROW_COPY )
+	tCurrentTime( const tCurrentTime& source ) throw();
+#else
 	tCurrentTime( const tCurrentTime& source );
+#endif
 
 	// HYPOTHESIS: 0x0056c414 calls the assignment out of line (0x0045be62).
 	tCurrentTime& operator=( const tCurrentTime& other );

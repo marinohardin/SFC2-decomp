@@ -34,6 +34,25 @@ void fn_0058d0f1_use(tFighterSpecEntry* to, const tFighterSpecEntry& from)
 
 // FUNCTION: STARFLEETOP 0x0058d0f1 ??4tFighterSpecEntry@@QAEAAV0@ABV0@@Z
 
+// 0x0058d2dd and 0x0058d31e are the implicit assignment and copy constructor of the element of
+// tFighterSpecEntry's array.
+
+// MATCH-ONLY: never called; makes VC6 emit the implicit assignment 0x0058d2dd out of line.
+void fn_0058d2dd_use(fn_0058a1f6_element* to, const fn_0058a1f6_element& from)
+{
+	*to = from;
+}
+
+// MATCH-ONLY: never called; the same for the copy constructor 0x0058d31e.
+void fn_0058d31e_use(void* where, const fn_0058a1f6_element& from)
+{
+	new (where) fn_0058a1f6_element(from);
+}
+
+// FUNCTION: STARFLEETOP 0x0058d2dd ??4fn_0058a1f6_element@@QAEAAU0@ABU0@@Z
+
+// FUNCTION: STARFLEETOP 0x0058d31e ??0fn_0058a1f6_element@@QAE@ABU0@@Z
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 

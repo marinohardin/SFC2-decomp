@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+// MATCH-ONLY: 0x0058ea51 sets no unwind state around the copy of its result (see tCurrentTime.h).
+#define FN_0058EA51_NOTHROW_COPY
 #include "Common/Thread/Optex.h"
 #include <set>
 #include <vector>
@@ -83,6 +85,21 @@ inline void tOptex::Leave() throw()
 
 
 
+
+// FUNCTION: STARFLEETOP 0x0058e9e7
+void fn_0058eab0_owner::fn_0058e9e7( const tCurrentTime& time )
+{
+	tOptex::tGuard guard( &m_b8 );
+	m_e8 = time;
+	m_d0->fn_0058b484( m_e8 );
+}
+
+// FUNCTION: STARFLEETOP 0x0058ea51
+tCurrentTime fn_0058eab0_owner::fn_0058ea51()
+{
+	tOptex::tGuard guard( &m_b8 );
+	return m_e8;
+}
 
 // FUNCTION: STARFLEETOP 0x0058ea89
 void fn_0058eab0_owner::fn_0058ea89( int value )
@@ -262,6 +279,12 @@ char * fn_0058efab_owner::fn_0058efab()
 
 template class std::set<fn_0058ef73_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
+// HYPOTHESIS: the wrapper's destructor is that of the SDK's tSingleAccessWrapper<tObject_005391b0>.
+inline fn_0058efc2_wrapper::~fn_0058efc2_wrapper()
+{
+	((tSingleAccessWrapper<tObject_005391b0>*)this)->Delete();
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0058efb1_owner
 {
@@ -277,6 +300,11 @@ public:
 int fn_0058efb1_owner::fn_0058efb1(int a1)
 {
 	return fn_0058f3a6(m_8, 1, a1);
+}
+
+// FUNCTION: STARFLEETOP 0x0058efc2
+fn_0058efc2_value::~fn_0058efc2_value()
+{
 }
 
 // MATCH-ONLY: the library's range erase of the tree above, which its destructor calls; written
