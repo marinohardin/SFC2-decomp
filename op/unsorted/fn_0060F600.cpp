@@ -35,53 +35,53 @@ fn_0060f640_str g_00c3b468 = "";
 #include "unsorted/MapObject.h"
 #include "unsorted/fn_006dc5c0_tree.h"
 
-// HYPOTHESIS: the SDK library match names 0x0060fd00 and the three after it ~map of
-// map<char, eMapObjectType>. Each has an _Erase of its own, so the original's maps differ in type;
-// the key and value types are not recovered, and the four are written on that one map's tree.
-// tMap is the class below that names the map's own _Erase, as eraseRight.
-template<class tMap>
-class fn_0060fd00_tree : public std::map<char, eMapObjectType>::_Imp
-{
-public:
-	// MATCH-ONLY: the library's _Erase, which the original expanded here.
-	void	eraseNodes( _Nodeptr root )
-	{
-		for ( _Nodeptr next = root; next != _Nil; root = next )
-		{
-			( (tMap *)this )->eraseRight( _Right( next ) );
-			next = _Left( next );
-			_Freenode( root );
-		}
-	}
-	// MATCH-ONLY: the library's range erase, which ends in the begin() the original shares
-	// between its trees (0x006dc5c0).
-	fn_006dc5c0_tree::iterator	eraseRange( iterator first, iterator last )
-	{
-		if ( size() == 0 || first != begin() || last != end() )
-		{
-			while ( first != last )
-				erase( first++ );
-			return *(fn_006dc5c0_tree::iterator *)&first;
-		}
-		else
-		{
-			eraseNodes( _Root() );
-			_Root() = _Nil, _Size = 0;
-			_Lmost() = _Head, _Rmost() = _Head;
-			return ( (fn_006dc5c0_tree *)this )->begin();
-		}
-	}
-	// MATCH-ONLY: the library's ~_Tree, inline as in the original's ~map: one level of nesting
-	// less and VC6 expands the last begin().
-	void	destroy()
-	{
-		eraseRange( begin(), end() );
-		_Freenode( _Head );
-		_Head = 0, _Size = 0;
-		_Freenode( _Nil );
-		_Nil = 0;
-	}
-};
+#include "unsorted/fn_0060fd00_tree.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 class fn_0060fd00_map : public fn_0060fd00_tree<fn_0060fd00_map>
 {
