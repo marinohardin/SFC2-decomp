@@ -7,6 +7,9 @@
 
 #include "unsorted/tHexPoint.h"
 #include "unsorted/fn_005bc938_elem.h"
+#include "unsorted/fn_005ab63a_owner.h"
+#include "unsorted/nAsyncMapProcedures__tEconomicReport.h"
+#include "Common/MemberCallback.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -87,4 +90,26 @@ void fn_004bd431();
 void fn_005ab599()
 {
 	atexit(fn_004bd431);
+}
+
+// The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
+// units that instantiate them.
+template< typename tnResult >
+tCallback<tnResult>::~tCallback()
+{}
+
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// MATCH-ONLY: the cast names the callback by the class its own unit gives it.
+// FUNCTION: STARFLEETOP 0x005ab5a5
+nAsyncMapProcedures::tEconomicReport::tEconomicReport( tMapRelayS* param_1, void* param_2 ) :
+	field_44( param_1 ),
+	field_48( param_2 )
+{
+	fn_00718f10( 0x1c, new tMemberCallback<tEconomicReport,const nDataStore::tBuffer*>( this, reinterpret_cast<void (tEconomicReport::*)( const nDataStore::tBuffer* )>( &fn_005ab63a_owner::fn_005ab63a ) ) );
+	fn_00719050();
 }
