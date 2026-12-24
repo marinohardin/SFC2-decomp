@@ -243,7 +243,7 @@ public:
     // Slot 17 (offset 0x44) returns an int; tSoundVolBar's constructor (0x004c1155) starts from it.
     virtual int vfunction18();
     virtual void vfunction19(int volume);
-    virtual void vfunction20();
+    virtual int vfunction20(); // slot 19 (offset 0x4c); tVoiceVolBar (0x004c136d)
     // HYPOTHESIS: slot 20 (offset 0x50); 0x0047b8f7 passes 0x1c, whose meaning is not known.
     virtual void vfunction21(int a);
     virtual void vfunction22(double param_1, char param_2); // slot 21 (offset 0x54)

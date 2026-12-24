@@ -15,15 +15,15 @@ class fn_004d3ef7_object;
 void fn_004d3306( long arg1 );
 fn_004d3ef7_object *fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
 
-// HYPOTHESIS: only the name is known (RTTI); it derives from tVisObject as far as the cast here
-// needs.
-class tMultiSelGroup : public tVisObject
-{
-public:
-	char fn_004bee26(int n);
-	void fn_004bee67(int n);
-	void fn_004beea7(int n);
-};
+// tMultiSelGroup is in unsorted/tMultiSelGroup.h; empty lines keep the line numbers.
+#include "unsorted/tMultiSelGroup.h"
+
+
+
+
+
+
+
 
 // The panel's name: a pointer to a string.
 extern const char *g_0084d18c;

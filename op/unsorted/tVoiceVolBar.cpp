@@ -5,9 +5,17 @@
 
 #include "unsorted/tVoiceVolBar.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tIndividualShipSystem.h"	// g_0084b47c
 
 // The step value 0x004c06c3 initializes (unsorted/fn_004C0409.cpp).
 extern tMinMaxFloat g_00925028;
+
+// FUNCTION: STARFLEETOP 0x004c136d
+tVoiceVolBar::tVoiceVolBar()
+{
+	g_00925028.vfunction6( 0.0f, 100.0f );
+	g_00925028.vfunction3( (float)g_0084b47c->vfunction20() );
+}
 
 // FUNCTION: STARFLEETOP 0x004c13e1
 // FUNCTION: STARFLEETOP 0x004c13fd
