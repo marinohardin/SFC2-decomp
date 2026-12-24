@@ -196,3 +196,61 @@ void fn_0058b434_owner::fn_0058bbb7( std::vector< long >& param_1, const tMetaSp
 
 	param_1 = reinterpret_cast<std::vector< long >&>( result );
 }
+
+// Included here, not at the top, so that the line numbers above stay as they are.
+#include "unsorted/fn_0053434b_object.h"
+#include "unsorted/tState_Tactical.h"
+
+long __fastcall fn_005c7f5d( tCurrentTime* param_1 );
+long __fastcall fn_005c7f7c( tCurrentTime* param_1 );
+
+// HYPOTHESIS: the owner and the parameter type. It keeps the entries whose first and last year
+// (+0x44 and +0x48) enclose the clock's; a last year of 999 has no end.
+// MATCH-ONLY: the local list and its casts are as in 0x0058bacf above; the casts of the entry name
+// the folded getters of +0x44 and +0x48 by the classes they are claimed on.
+// FUNCTION: STARFLEETOP 0x0058bcc5
+void fn_0058b434_owner::fn_0058bcc5( std::vector< long >& param_1 )
+{
+	fn_005717f7_vector result;
+
+	for( std::vector< long >::iterator i = param_1.begin(); i != param_1.end(); ++i )
+	{
+		long first = reinterpret_cast<fn_0053434b_object*>( &field_00[*i] )->fn_0053434b();
+		long last = reinterpret_cast<tState_Namespace_Tactical::tCameraMgrEx*>( &field_00[*i] )->tCameraMgrEx::vfunction9();
+		long year = fn_005c7f5d( &field_20 );
+
+		if( year >= first && ( ( year > 999 && last == 999 ) || year <= last ) )
+			reinterpret_cast<tObject_0042772f&>( result ).fn_0042772f( *(const int*)i );
+	}
+
+	param_1 = reinterpret_cast<std::vector< long >&>( result );
+}
+
+// HYPOTHESIS: the owner and the parameter type. As 0x0058bcc5, but it compares what 0x005c7f7c
+// gives for the clock with what it gives for the entry's first and last year.
+// MATCH-ONLY: the local list and the casts are as in 0x0058bcc5 above.
+// FUNCTION: STARFLEETOP 0x0058bd76
+void fn_0058b434_owner::fn_0058bd76( std::vector< long >& param_1 )
+{
+	fn_005717f7_vector result;
+	std::vector< long >::iterator i = param_1.begin();
+
+	while( i != param_1.end() )
+	{
+		long first = reinterpret_cast<fn_0053434b_object*>( &field_00[*i] )->fn_0053434b();
+		long last = reinterpret_cast<tState_Namespace_Tactical::tCameraMgrEx*>( &field_00[*i] )->tCameraMgrEx::vfunction9();
+		long now = fn_005c7f7c( &field_20 );
+
+		tCurrentTime firstTime( first, 1, 1, 0, 0, 7, 25, 100 );
+		tCurrentTime lastTime( last, 1, 1, 0, 0, 7, 25, 100 );
+		long from = fn_005c7f7c( &firstTime );
+		long to = fn_005c7f7c( &lastTime );
+
+		if( now >= from && now <= to )
+			reinterpret_cast<tObject_0042772f&>( result ).fn_0042772f( *(const int*)i );
+
+		++i;
+	}
+
+	param_1 = reinterpret_cast<std::vector< long >&>( result );
+}

@@ -32,6 +32,9 @@ public:
 	void fn_0058ba3c( int param_1, int param_2, std::vector< long >& param_3 );
 	void fn_0058bacf( std::vector< long >& param_1, const tMetaSpecLoader::tCreateShipParams& param_2 );
 	void fn_0058bbb7( std::vector< long >& param_1, const tMetaSpecLoader::tCreateShipParams& param_2 );
+	// HYPOTHESIS: as above; both also read the clock position at +0x20.
+	void fn_0058bcc5( std::vector< long >& param_1 );
+	void fn_0058bd76( std::vector< long >& param_1 );
 
 	std::vector< tSpecEntry >			field_00;
 	std::vector< tFighterSpecEntry >	field_10;
