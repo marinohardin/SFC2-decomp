@@ -93,6 +93,64 @@ void fn_00419a83_Object::fn_00419a83(tPoint3 aPoint)
 	field_137 = aPoint;
 }
 
+// HYPOTHESIS: a tEntityShip member, by the call to 0x00419c87 on the same object and the members
+// it sets.
+// FUNCTION: STARFLEETOP 0x00419aa0
+void tEntityShip::fn_00419aa0(int aKind)
+{
+	field_8b4 = 10.0f;
+	field_8b8 = 310.0f;
+	switch (aKind)
+	{
+	case 0:
+		if (fn_00419c87())
+		{
+			field_8c4 = 680.0f;
+			field_8b4 = 30.0f;
+		}
+		else if (field_874 == 1)
+		{
+			field_8c4 = 640.0f;
+			field_8b4 = 20.0f;
+		}
+		else
+		{
+			field_8c4 = 480.0f;
+			field_8b4 = 15.0f;
+		}
+		break;
+	case 1:
+		field_8c4 = 390.0f;
+		break;
+	case 2:
+		field_8c4 = 330.0f;
+		break;
+	case 3:
+		field_8c4 = 300.0f;
+		break;
+	case 4:
+		field_8c4 = 270.0f;
+		break;
+	case 5:
+		field_8c4 = 240.0f;
+		break;
+	case 6:
+		field_8c4 = 210.0f;
+		break;
+	case 7:
+		field_8c4 = 960.0f;
+		field_8b4 = 0.0f;
+		field_8b8 = 0.0f;
+		break;
+	case 8:
+		field_8b4 = 0.0f;
+		field_8b8 = 0.0f;
+		field_8c4 = 0.0f;
+		break;
+	}
+	field_a40 = aKind;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00419be0_owner
 {

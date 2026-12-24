@@ -451,6 +451,10 @@ public:
 	// HYPOTHESIS: takes the ID of the entity 0x00416a0e acted for; the symbol table names 0x00419e84
 	// a destructor of tNetMsg_kSendVoice, which its callers' use contradicts.
 	void fn_00419e84(int aID);
+	// HYPOTHESIS: a member of this class: it sets the floats at 0x8b4, 0x8b8 and 0x8c4 for one of
+	// nine kinds and keeps the kind at 0xa40.
+	void fn_00419aa0(int aKind);
+	void fn_0041a0d4();
 	void fn_00414b47(int param_1);
 	// HYPOTHESIS: queues a movement message; callers reach it through tObject_0042496f.
 	// HYPOTHESIS: sets the flag at +0x5c of the object at +0x14, if there is one.
@@ -605,10 +609,9 @@ public:
 	bool field_af0;
 	char padaf1[0xaf4 - 0xaf1];
 	int field_af4;
-	bool field_af8[3];
-	char padafb[0xafc - 0xafb];
-	float field_afc[3];
-	char padb08[0xb0c - 0xb08];
+	// HYPOTHESIS: four timers: whether each is running, and the time it has left (0x0041a0d4).
+	bool field_af8[4];
+	float field_afc[4];
 	float field_b0c;
 };
 
