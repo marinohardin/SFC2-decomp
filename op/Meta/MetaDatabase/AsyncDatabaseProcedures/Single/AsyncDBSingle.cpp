@@ -172,7 +172,7 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction2( tCampaignInfo* c
 		for( int i = 0; i < 4; i++ )
 		{
 			std::stringstream key;
-			key << "Time/Clock/StartingDate/" << i;
+			key << "Time/Clock/StartingDate/" << (long)i;
 			fn_005d481f()->GetValue( key.str(), &startingDate[i] );
 		}
 
