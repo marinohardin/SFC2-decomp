@@ -3,14 +3,38 @@
 // Evidence:  assert-path (the original's assertion strings name this file)
 // Profile:   game-release (harness/units.json)
 
-#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDatabaseProcedure_Init.h"
+#include "Common/MemberCallback.h"
+#include "Common/Exceptions/Validate.h"
 
-// Name from the exe's symbol table; only the virtual destructor is declared.
-namespace nAsyncDatabaseProcedure { class tInit : public tAsyncDatabaseProcedure
-	{
-	public:
-		virtual ~tInit();
-	};
+// The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
+// units that instantiate them.
+template< typename tnResult >
+tCallback<tnResult>::~tCallback()
+{}
+
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+
+
+// The original's assertions record the validates on lines 34 and 35.
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x00573e8e
+nAsyncDatabaseProcedure::tInit::tInit( tAsyncDatabase* pDB, void* relay ) : tAsyncDatabaseProcedure( pDB ),
+	field_48( relay )
+{
+	validate( pDB );
+	validate( relay );
+	fn_00718f10( 0, new tMemberCallback<tInit,const nDataStore::tBuffer*>( this, fn_00573f6d ) );
+	fn_00719050();
 }
 
 // MATCH-ONLY: only the deleting destructor is claimed. The call at 0x00573f54 goes to
