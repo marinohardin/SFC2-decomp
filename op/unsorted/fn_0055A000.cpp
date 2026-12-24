@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/tStoresState__tFighterInfo.h"
 #include "unsorted/tStoresState.h"
 
 // HYPOTHESIS: a tree iterator and its node (value up to +0x78, colour +0x78, is-nil +0x79); the
