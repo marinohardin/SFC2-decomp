@@ -1,4 +1,5 @@
 #include "Switch/AsyncDataHandler.h"
+#include "Switch/AsyncDataHandlerImpl.h"
 #include "Common/SmartPtr.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/Thread/SingleAccessWrapper.h"
@@ -25,23 +26,6 @@ namespace nSwitch { class tObject_007197c0
 
 		tOptex field_00;
 		int8u field_14[0x64];
-	};
-
-	// The calls at 0x0071adab and 0x0071adb6 use the same tImpl receiver.
-	// HYPOTHESIS: +0x20 guards the current procedures (the assertion at
-	// 0x0071b36c names pCurProcedures), +0x38 the IDs available for reuse.
-	class tAsyncDataHandler::tImpl
-	{
-	public:
-		typedef tSingleAccessWrapper< std::vector<tObject_007197c0*> > tProcedures;
-		void fn_0071afa0( nSwitch::tObject_007197c0* procedure );
-		int16 fn_0071b150( int32u arg, tConstSmartPtr<tRefCount> object );
-		tObject_007197c0* fn_0071b2e0( int16 id );
-
-		int8u field_00[0x20];
-		tProcedures field_20;
-		tSingleAccessWrapper< std::vector<int16> > field_38;
-		int8u field_50[4];
 	};
 }
 

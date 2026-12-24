@@ -698,19 +698,7 @@ fn_00571ae6_result fn_00571ae6_tree::fn_00571ae6(const long* value)
 
 void* __cdecl operator new(unsigned int);
 
-struct fn_00571b81_vector {
-	char alloc;
-	long** first;
-	long** last;
-	long** limit;
-	fn_00571b81_vector(const fn_00571b81_vector& x);
-	int size() const
-	{
-		if (first == 0)
-			return 0;
-		return last - first;
-	}
-};
+#include "unsorted/fn_00571b81_vector.h"
 
 // MATCH-ONLY: the allocator's clamp, inlined by the original
 inline long** fn_00571b81_allocate(int n)

@@ -5,12 +5,7 @@
 
 #include <list>
 
-// HYPOTHESIS: the element's destructor is 0x006d56b0, as in unsorted/fn_006DD000.cpp.
-class tElement_006d56b0
-{
-public:
-	~tElement_006d56b0();
-};
+#include "unsorted/tElement_006d56b0.h"
 
 // HYPOTHESIS: an object holding one std::list, destroyed as 0x006e3640 is.
 class tObject_006dbbe0

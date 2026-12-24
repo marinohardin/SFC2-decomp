@@ -5,12 +5,7 @@
 
 #include "unsorted/fn_004b550b_owner.h"
 
-// HYPOTHESIS: a reduced declaration of the class of 0x004ce434 (unsorted/fn_004CE000.cpp).
-class t_004ce434
-{
-public:
-	void fn_004ce434();
-};
+#include "unsorted/t_004ce434.h"
 
 // MATCH-ONLY: makes the member's cleanup, 0x004ce434, run as a member destructor.
 class fn_004c2095_member : public t_004ce434

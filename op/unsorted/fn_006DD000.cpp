@@ -5,14 +5,10 @@
 
 #include <list>
 
-// HYPOTHESIS: a std::list and the member of its owner that erases one entry and returns the
-// next, as 0x006e3750 does. Only the element's destructor (0x006d56b0) is known.
-class tElement_006d56b0
-{
-public:
-	~tElement_006d56b0();
-};
+#include "unsorted/tElement_006d56b0.h"
 
+// HYPOTHESIS: a std::list and the member of its owner that erases one entry and returns the
+// next, as 0x006e3750 does.
 class tObject_006dd8c0
 {
 public:

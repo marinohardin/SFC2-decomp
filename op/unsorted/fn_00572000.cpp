@@ -132,13 +132,7 @@ fn_005727a2_iterator fn_005727a2_map::fn_005727a2(fn_005727a2_node* x, fn_005727
 // HYPOTHESIS: the element of the vector at 0x00571e33 (unsorted/fn_00571000.cpp).
 class fn_00571e33_elem;
 
-// HYPOTHESIS: a reduced declaration of the vector of pointers whose copy constructor is
-// 0x00571b81 (unsorted/fn_00571000.cpp).
-struct fn_00571b81_vector
-{
-	fn_00571b81_vector(const fn_00571b81_vector& x);
-	char m_00[0x10];
-};
+#include "unsorted/fn_00571b81_vector.h"
 
 // HYPOTHESIS: the value the tree at 0x005727a2 holds: the int key, then that vector.
 struct fn_005728e6_value

@@ -37,13 +37,7 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: the callback's target, declared as in unsorted/fn_00601747.cpp; it is this relay
-// under a placeholder name.
-class fn_00601747_class
-{
-public:
-	void fn_00601747( tMetaClientCreator** result );
-};
+#include "unsorted/fn_00601747_class.h"
 
 // FUNCTION: STARFLEETOP 0x00601669
 tMessengerRelayC::tMessengerRelayC()

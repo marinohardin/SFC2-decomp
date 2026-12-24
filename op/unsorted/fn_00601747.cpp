@@ -8,16 +8,7 @@ inline tOptex::tGuard::~tGuard()
 	fOptex->Leave();
 }
 
-// HYPOTHESIS: the owner is a MetaClient object with an optex at +0xb8 whose real name is unknown;
-// this unit names it after its one method.
-class fn_00601747_class
-{
-public:
-	void fn_00601747( tMetaClientCreator** result );
-
-	char		pad00[0xb8];
-	tOptex		fOptex;
-};
+#include "unsorted/fn_00601747_class.h"
 
 // FUNCTION: STARFLEETOP 0x00601747
 void fn_00601747_class::fn_00601747( tMetaClientCreator** result )

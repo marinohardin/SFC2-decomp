@@ -1,0 +1,37 @@
+#ifndef AsyncDataHandlerImpl_h
+#define AsyncDataHandlerImpl_h 1
+
+#include <vector>
+
+#include "Common/SmartPtr.h"
+#include "Common/Thread/SingleAccessWrapper.h"
+#include "Switch/AsyncDataHandler.h"
+
+namespace nSwitch { class tObject_007197c0;
+
+	// The object tAsyncDataHandler holds at +0xb4: RTTI names the class, whose vftable is
+	// 0x007bb75c; its destructor is 0x0071a5f0.
+	// The calls at 0x0071adab and 0x0071adb6 use the same tImpl receiver.
+	// HYPOTHESIS: +0x20 guards the current procedures (the assertion at
+	// 0x0071b36c names pCurProcedures), +0x38 the IDs available for reuse.
+	// HYPOTHESIS: slots 1 to 3 (0x0071a8c0, 0x0071aaa0, 0x0071b4b0) are not declared yet.
+	class tAsyncDataHandler::tImpl
+	{
+	public:
+		virtual ~tImpl();	// slot 0
+
+		typedef tSingleAccessWrapper< std::vector<tObject_007197c0*> > tProcedures;
+		void fn_0071afa0( nSwitch::tObject_007197c0* procedure );
+		int16 fn_0071b150( int32u arg, tConstSmartPtr<tRefCount> object );
+		tObject_007197c0* fn_0071b2e0( int16 id );
+
+		int8u field_04[0x1c];
+		tProcedures field_20;
+		tSingleAccessWrapper< std::vector<int16> > field_38;
+		int8u field_50[4];
+	};
+
+	typedef char tImpl_size_is_0x54[ sizeof( tAsyncDataHandler::tImpl ) == 0x54 ? 1 : -1 ];
+}
+
+#endif	// AsyncDataHandlerImpl_h

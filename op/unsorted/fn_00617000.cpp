@@ -5,26 +5,7 @@
 
 #include <map>
 
-// HYPOTHESIS: the context and the thrown type that 0x00616fd0 uses (unsorted/fn_00616000.cpp).
-class fn_00619a20_Context
-{
-public:
-	fn_00619a20_Context();
-	long fA;
-	long fB;
-	long fC;
-	char fD;
-};
-
-class fn_00616000_Error
-{
-public:
-	fn_00616000_Error( const char* pName, const fn_00619a20_Context& context );
-	fn_00616000_Error( const fn_00616000_Error& other );
-	virtual ~fn_00616000_Error();
-	virtual const char* v1();
-	char fData[0x18];
-};
+#include "unsorted/fn_00616000_Error.h"
 
 void fn_006123b0( const char* pText );
 

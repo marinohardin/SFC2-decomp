@@ -20,6 +20,7 @@ class tBatterySystem : public tRepairableShipSystem
 public:
 	// HYPOTHESIS: four parameters (ret 0x10), as tCloakSystem's; the fourth is unused here.
 	tBatterySystem( int param_1, int param_2, fn_004364b6_param3 *param_3, int param_4 );
+	virtual ~tBatterySystem();	// 0x004368e4; the deleting form is 0x004368c8
 	// slot 81 (0x00438c39, shared with the other systems that return 2).
 	virtual int vfunction82();
 
