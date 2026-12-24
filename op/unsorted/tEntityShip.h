@@ -432,6 +432,9 @@ public:
 	bool fn_00419c87();
 	void fn_00419818(const tPoint3 &aPoint);
 	void fn_00419873(short param_1, short param_2, short param_3);
+	// HYPOTHESIS: a member of this class: it moves the three values at 0x948 towards their targets
+	// and adds what each moved to the angle given.
+	void fn_00417582(short *param_1, short *param_2, short *param_3, float param_4);
 	void fn_004198e0();
 	void fn_0041994b();
 	void fn_004199f4();
