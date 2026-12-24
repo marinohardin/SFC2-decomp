@@ -39,6 +39,9 @@ public:
     float fn_00526514(float a, short* b);
     float fn_005265e8(float a, short* b);
     float fn_005266e8(long id, unsigned char index, short* angle, long d);
+    // HYPOTHESIS: 0x005267d4 and 0x0052687f are members because they read the path through this.
+    float fn_005267d4(float a, float b);
+    float fn_0052687f(float a, float b, unsigned char index);
     short fn_00527417(short a, short b, int* c);
     bool m878;
     long m87c;

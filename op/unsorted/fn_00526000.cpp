@@ -206,3 +206,56 @@ float tRealitiveFlightPath::fn_005265e8(float a, short* b)
     }
     return result;
 }
+
+// FUNCTION: STARFLEETOP 0x005266e8
+float tRealitiveFlightPath::fn_005266e8(long id, unsigned char index, short* angle, long d)
+{
+    float result = g_007b038c;
+    float range = m898[index].m0;
+    short heading = m898[index].m4;
+    if (*angle == 0) {
+        return 0;
+    }
+    if (heading == 0) {
+        if (field_38[index].field_14 > 0.0f) {
+            result = range / field_38[index].field_14;
+        }
+    } else if (*angle + heading < kAngle180 && *angle >= 0 && field_38[index].field_14 != 0.0f) {
+        // The original leaves both unset when the id is neither of the two.
+        short a;
+        short b;
+        if (id == m87c) {
+            a = *angle;
+            b = kAngle180 - a - heading;
+        } else if (id == field_10) {
+            b = *angle;
+            a = kAngle180 - b - heading;
+        }
+        result = Sine(a) * range / Sine(b) / field_38[index].field_14;
+    } else {
+        result = g_007b038c;
+    }
+    return result;
+}
+
+// FUNCTION: STARFLEETOP 0x005267d4
+float tRealitiveFlightPath::fn_005267d4(float a, float b)
+{
+    float start;
+    float end;
+    float distance = b + ma18;
+    unsigned char index = ((fn_0052635d_Type*)this)->fn_00527b1f(a, &start, &end);
+    if (index != -1) {
+        while (index < field_34) {
+            float offset = fn_0052687f(a, distance, index);
+            float time = offset + start;
+            if (offset != g_007b038c && time >= a && time < end) {
+                return time - a;
+            }
+            start = end;
+            index++;
+            end += field_38[index].field_10;
+        }
+    }
+    return g_007b038c;
+}
