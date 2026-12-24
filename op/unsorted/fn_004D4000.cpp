@@ -2,6 +2,7 @@
 // Functions: 0x004d406d to 0x004d4d7c, 26 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include "unsorted/tUIStage.h"
 
 // fn_004d4d08_tree is in unsorted/fn_004d4d08_tree.h; empty lines keep the line numbers.
 #include "unsorted/fn_004d4d08_tree.h"
@@ -32,6 +33,24 @@
 
 
 
+
+// FUNCTION: STARFLEETOP 0x004d459c
+void tUIStage::fn_004d459c( long arg1 )
+{
+	fn_004d45b4( fn_004d4687( arg1 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x004d45e6
+void tUIStage::fn_004d45e6( long arg1 )
+{
+	fn_004d45fe( fn_004d4687( arg1 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x004d4630
+void tUIStage::fn_004d4630( long arg1 )
+{
+	fn_004d4648( fn_004d4687( arg1 ) );
+}
 
 // FUNCTION: STARFLEETOP 0x004d4cd0
 void fn_004d4d08_tree::fn_004d4cd0()

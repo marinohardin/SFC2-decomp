@@ -74,6 +74,12 @@ fn_00558621_Pair::fn_00558621_Pair(const fn_00558621_Pair& other)
 {
 }
 
+// FUNCTION: STARFLEETOP 0x005586ed
+fn_00558621_Pair::fn_00558621_Pair(const nDatabase::tID& a, const tShip& b)
+	: first(a), second(b)
+{
+}
+
 // HYPOTHESIS: an iterator of a red-black tree (node: left +0, parent +4, right +8,
 // colour +0x450, is-nil +0x451); the owning class is unknown.
 // HYPOTHESIS: the same iterator and node as fn_00558569_Iterator, fn_00558569_Node in

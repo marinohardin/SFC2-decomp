@@ -14,6 +14,8 @@ struct fn_00558621_Pair
 	tShip second;
 	// MATCH-ONLY: the implicit copy constructor, declared so that it carries its address (0x005585ce).
 	fn_00558621_Pair(const fn_00558621_Pair& other);
+	// 0x005586ed; the symbol table names it nDatabase::tID::tID.
+	fn_00558621_Pair(const nDatabase::tID& a, const tShip& b);
 	~fn_00558621_Pair();
 };
 

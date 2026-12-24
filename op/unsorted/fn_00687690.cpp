@@ -4,6 +4,17 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/tSeqScene.h"
+#include "unsorted/tTableBox.h"
+
+// The implicit destructor.
+// FUNCTION: STARFLEETOP 0x00687690 ??1tTableBox@@UAE@XZ
+
+// MATCH-ONLY: exists only to make this unit emit the destructor above; not a function of the
+// original.
+void fn_emit_00687690( tTableBox *p )
+{
+	p->tTableBox::~tTableBox();
+}
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.

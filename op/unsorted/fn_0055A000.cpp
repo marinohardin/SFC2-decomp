@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/tStoresState.h"
 
 // HYPOTHESIS: a tree iterator and its node (value up to +0x78, colour +0x78, is-nil +0x79); the
 // owning tree is unknown.
@@ -57,6 +58,22 @@ struct fn_0055a62f_tree
 	iterator fn_0055a6d4(node *_X, node *_Y, const nDatabase::tID &_V);
 	_Pairib fn_0055a62f(const nDatabase::tID &_V);
 };
+
+// HYPOTHESIS: the value of the tree above, a (tID, tStoresState::tItemRates) pair as
+// fn_00558621_Pair: its 0x68 bytes fill the node from +0x10 to the colour at +0x78. The symbol
+// table names its constructor nDatabase::tID::tID.
+struct fn_0055a5dd_Pair
+{
+	fn_0055a5dd_Pair(const nDatabase::tID& a, const tStoresState::tItemRates& b);
+	nDatabase::tID first;
+	tStoresState::tItemRates second;
+};
+
+// FUNCTION: STARFLEETOP 0x0055a5dd
+fn_0055a5dd_Pair::fn_0055a5dd_Pair(const nDatabase::tID& a, const tStoresState::tItemRates& b)
+	: first(a), second(b)
+{
+}
 
 // FUNCTION: STARFLEETOP 0x0055a62f
 fn_0055a62f_tree::_Pairib fn_0055a62f_tree::fn_0055a62f(const nDatabase::tID &_V)

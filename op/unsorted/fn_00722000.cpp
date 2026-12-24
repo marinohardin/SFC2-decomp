@@ -8,6 +8,7 @@
 #include "Switch/SwitchDirectory.h"
 #include "Common/SmartPtr.h"
 #include "unsorted/tLanguageTag.h"
+#include <set>
 #include <string>
 #include <utility>
 
@@ -113,6 +114,44 @@ fn_007221c0_owner::~fn_007221c0_owner()
 	fOptex.Leave();
 }
 
+// HYPOTHESIS: the tree's value type is not known; a stand-in of its size (0x8 bytes) stands for it.
+class fn_00722310_elem
+{
+public:
+	int	m_0[2];
+	bool operator<( const fn_00722310_elem & other ) const { return m_0[0] < other.m_0[0]; }
+};
+
+typedef std::set<fn_00722310_elem>::_Imp fn_00722310_tree;
+
+// MATCH-ONLY: the library's _Inc (<xtree>) as an inline specialization, so that the copy below
+// expands it; the header's own is defined out of the class and stays a call.
+template<> inline void fn_00722310_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
+}
+
+// HYPOTHESIS: the library's std::_Distance over the iterators of a tree of 0x8-byte values.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00722310
+template<> void _Distance( set<fn_00722310_elem>::iterator _F, set<fn_00722310_elem>::iterator _L, unsigned int& _N )
+{
+	for ( ; _F != _L; ++_F )
+		++_N;
+}
+}
+
 // HYPOTHESIS: only what the deleting destructor needs; the destructor (0x007224e0) is declared
 // without virtual so that the call here is direct.
 template< class tType >
@@ -133,6 +172,13 @@ tDelayedResult<std::string>* tDelayedResult<std::string>::scalar_deleting_destru
 		::operator delete( this );
 	return this;
 }
+
+// MATCH-ONLY: declared before the instantiations below use them; defined at 0x00722740 and
+// 0x00722790.
+template<>
+inline tInterlockedType< unsigned long >::tInterlockedType( const unsigned long& value );
+template<>
+inline tInterlockedType< nSwitch::tSwitchDirectory::eShutdownMode >::tInterlockedType( const nSwitch::tSwitchDirectory::eShutdownMode& value );
 
 // MATCH-ONLY: serves the two tInterlockedScalar deleting destructors; each explicit
 // specialization gives the claim a destructor definition in this unit, as for 0x005d8ec8.
@@ -172,6 +218,36 @@ fn_007225a0_object* fn_007225a0_object::fn_007225a0( unsigned char flags )
 		::operator delete( this );
 	return this;
 }
+
+// MATCH-ONLY: the tInterlockedType constructors are written as explicit specializations, so that
+// each claim has a definition of its own in this unit. They are inline, as the template's own is,
+// so that every unit's copy is of one kind; the explicit instantiations make this unit emit them.
+// FUNCTION: STARFLEETOP 0x007226d0
+template<>
+inline tInterlockedType< long >::tInterlockedType( const long& value )
+{
+	fValue = value;
+}
+
+template class tInterlockedType< long >;
+
+// FUNCTION: STARFLEETOP 0x00722740
+template<>
+inline tInterlockedType< unsigned long >::tInterlockedType( const unsigned long& value )
+{
+	fValue = value;
+}
+
+template class tInterlockedType< unsigned long >;
+
+// FUNCTION: STARFLEETOP 0x00722790
+template<>
+inline tInterlockedType< nSwitch::tSwitchDirectory::eShutdownMode >::tInterlockedType( const nSwitch::tSwitchDirectory::eShutdownMode& value )
+{
+	fValue = value;
+}
+
+template class tInterlockedType< nSwitch::tSwitchDirectory::eShutdownMode >;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();

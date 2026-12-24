@@ -273,6 +273,13 @@ public:
 	tValueType &fn_0061d8b0_index6( tKeyType &key ) { return fMaps[key.fCookie & 0xff].fn_0061d8b0_index( key ); }
 };
 
+// Inline, as the cookie managers' destructors (STARFLEETOP 0x00435de7 and the six like it) have it
+// expanded; the body is empty and only destroys the 256 maps.
+template <class tKeyType, class tValueType, class tCompare>
+inline tValueCountMap<tKeyType,tValueType,tCompare>::~tValueCountMap()
+{
+}
+
 // HYPOTHESIS: the cookie manager hashes its cookies over 256 count maps by the cookie's low byte;
 // operator[] being called on one 12-byte map (STARFLEETOP 0x00621ba0) shows the maps are the
 // buckets. The leading word is not recovered; the constructors (STARFLEETOP 0x004361e7 and the

@@ -42,9 +42,20 @@ struct fn_005598e2_tree
 	unsigned int _Size;
 
 	iterator begin() { return (iterator(_Head->_Left)); }
+	iterator end() { return (iterator(_Head)); }
+	// HYPOTHESIS: the find (0x0055973a) and _Lbound (0x0056eeb2) of a tree with the same key offset.
+	iterator fn_0055973a(const nDatabase::tID &_Kv);
+	node *fn_0056eeb2(const nDatabase::tID &_Kv) const;
 	iterator fn_00559987(node *_X, node *_Y, const nDatabase::tID &_V);
 	_Pairib fn_005598e2(const nDatabase::tID &_V);
 };
+
+// FUNCTION: STARFLEETOP 0x0055973a
+fn_005598e2_tree::iterator fn_005598e2_tree::fn_0055973a(const nDatabase::tID &_Kv)
+{
+	iterator _P = iterator(fn_0056eeb2(_Kv));
+	return (_P == end() || _Kv < _P._Node()->_Value ? end() : _P);
+}
 
 // FUNCTION: STARFLEETOP 0x005598e2
 fn_005598e2_tree::_Pairib fn_005598e2_tree::fn_005598e2(const nDatabase::tID &_V)
