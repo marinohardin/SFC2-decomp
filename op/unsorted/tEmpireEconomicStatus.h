@@ -19,6 +19,8 @@ public:
 	tEmpireEconomicStatus();
 	tEmpireEconomicStatus( const tEmpireEconomicStatus& copy );
 	virtual ~tEmpireEconomicStatus();
+	// HYPOTHESIS: 0x005b676a is its assignment operator.
+	tEmpireEconomicStatus& fn_005b676a( const tEmpireEconomicStatus& other );
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
 	// HYPOTHESIS: 0x005a768d calls this on the status and consumes an x87 result.

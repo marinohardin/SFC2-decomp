@@ -36,7 +36,7 @@ namespace nAsyncMapProcedures { class tProcessBattle : public nSwitch::tAsyncPro
 	protected:
 		nStoredProcedureArguments::tProcessBattleRequest field_44;
 		// HYPOTHESIS: the constructor does not set these bytes itself.
-		int8u field_70[0x20];
+		int8u field_80[0x10];
 		tMetaMapHex field_90;
 		tPoliticalTensionMatrix field_160;
 		void* field_1c0;
