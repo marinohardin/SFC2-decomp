@@ -87,7 +87,7 @@ class tObject_004cf9b3
 	public:
 		void fn_004d1c60(tListIterator_004cf9b3 *result, tListIterator_004cf9b3 first, tListIterator_004cf9b3 last);
 		void fn_004d1bcf(tListIterator_004cf9b3 *result, tListIterator_004cf9b3 position, char **value);
-		void fn_00599af1(tListIterator_004cf9b3 *result, char **key);
+		void fn_00599af1(tListIterator_004cf9b3 *result, char *const &key);
 		int size();
 		tListIterator_004cf9b3 begin();
 		tListIterator_004cf9b3 end();
@@ -239,7 +239,7 @@ class tSFCPlayer
 		virtual int vfunction68();
 		virtual void vfunction69();
 		virtual void vfunction70(char *param_1);
-		virtual void vfunction71();
+		virtual bool vfunction71(char *param_1);
 		virtual bool vfunction72(unsigned param_1, int param_2);
 		virtual void vfunction73();
 		virtual void vfunction74(int param_1, int param_2, int param_3);
@@ -1224,6 +1224,36 @@ void tSFCPlayer::vfunction69()
 		}
 	}
 }
+// FUNCTION: STARFLEETOP 0x004d0eb6
+void tSFCPlayer::vfunction70(char *param_1)
+{
+	tShipSpecs specs;
+	if (g_008949a0.fn_0040a621(param_1, &specs) && specs.m_0c != -2 && specs.m_0c < 0x12 && specs.m_10 != -1 && specs.m_10 < 0x18) {
+		char *name = specs.m_14;
+		tListIterator_004cf9b3 inserted;
+		View(m_61a8[specs.m_0c][specs.m_10]).fn_004d1bcf(&inserted, View(m_61a8[specs.m_0c][specs.m_10]).begin(), &name);
+	}
+}
+// HYPOTHESIS: not exact: the original takes the name's address (in edx) one instruction before
+// it adds the class to the row's index; here it comes one instruction after, in ecx.
+// FUNCTION: STARFLEETOP 0x004d0f61
+bool tSFCPlayer::vfunction71(char *param_1)
+{
+	tShipSpecs specs;
+	bool bFound = g_008949a0.fn_0040a621(param_1, &specs);
+	bool bResult = false;
+	if (bFound && specs.m_0c != -2 && specs.m_0c < 0x12 && specs.m_10 != -1 && specs.m_10 < 0x18) {
+		// MATCH-ONLY: the index of m_61a8[specs.m_0c][specs.m_10], computed before the name is stored.
+		int iclass = specs.m_0c * 0x18 + specs.m_10;
+		char *name = specs.m_14;
+		tListIterator_004cf9b3 end = View(m_61a8[0][iclass]).end();
+		tListIterator_004cf9b3 found;
+		View(m_61a8[0][iclass]).fn_00599af1(&found, name);
+		if (found.fpNode != end.fpNode)
+			bResult = true;
+	}
+	return bResult;
+}
 // FUNCTION: STARFLEETOP 0x004d1017
 bool tSFCPlayer::vfunction72(unsigned param_1, int param_2)
 {
@@ -1396,10 +1426,11 @@ void tSFCPlayer::vfunction17(int param_1, unsigned param_2)
 	int row = fn_004d11e9(param_1);
 	if (param_2 < (unsigned)m_3370[row]) {
 		for (unsigned i = param_2; i < 5; i++) {
-			m_3388[row * 6 + i] = m_3388[row * 6 + i + 1];
-			m_3418[row * 6 + i] = m_3418[row * 6 + i + 1];
-			m_39b8[row * 6 + i] = m_39b8[row * 6 + i + 1];
-			m_3f58[row * 6 + i] = m_3f58[row * 6 + i + 1];
+			unsigned next = i + 1;
+			m_3388[row * 6 + i] = m_3388[row * 6 + next];
+			m_3418[row * 6 + i] = m_3418[row * 6 + next];
+			m_39b8[row * 6 + i] = m_39b8[row * 6 + next];
+			m_3f58[row * 6 + i] = m_3f58[row * 6 + next];
 		}
 		m_3370[row]--;
 	}
