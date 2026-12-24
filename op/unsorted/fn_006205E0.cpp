@@ -33,9 +33,15 @@ void fn_emit_list_dtors()
 	new tQueueList<tPath>;
 }
 
+// The deleting destructors of the iterator queues, the lists and the nodes of both. ~tQueue is
+// expanded in them, so no source line leads to them.
 // FUNCTION: STARFLEETOP 0x006206a0 ??_GtQueueObj@?$tQueue@VtVolIterator@@@@UAEPAXI@Z
 
+// FUNCTION: STARFLEETOP 0x006206d0 ??_G?$tQueue@VtDirIterator@@@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x006207e0 ??_GtQueueObj@?$tQueue@VtDirIterator@@@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x00620810 ??_G?$tQueue@VtPathIterator@@@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x00620860 ??_GtQueueObj@?$tQueue@VtPathIterator@@@@UAEPAXI@Z
 
@@ -46,12 +52,6 @@ void fn_emit_list_dtors()
 // FUNCTION: STARFLEETOP 0x00620900 ??_G?$tQueueList@VtDir@@@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x00620940 ??_G?$tQueueList@VtPath@@@@UAEPAXI@Z
-
-// The deleting destructors of the iterator queues. ~tQueue is expanded in them, so no source line
-// leads to them.
-// FUNCTION: STARFLEETOP 0x006206d0 ??_G?$tQueue@VtDirIterator@@@@UAEPAXI@Z
-
-// FUNCTION: STARFLEETOP 0x00620810 ??_G?$tQueue@VtPathIterator@@@@UAEPAXI@Z
 
 // MATCH-ONLY: never called; constructing the queues makes VC6 emit the functions above.
 void fn_006206d0_use()

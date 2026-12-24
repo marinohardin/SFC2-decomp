@@ -40,17 +40,6 @@ void __stdcall fn_0060ea62(int param_1)
 	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
 }
 
-// FUNCTION: STARFLEETOP 0x0060eee6
-void __stdcall fn_0060eee6(int param_1)
-{
-	tPoint3 position = fn_0060f2d9(param_1);
-	kNetMsg_CreatePhysicalEntity msg;
-	msg.field_0x4 = ((tEntityMgr &) gObject_008e1060).mGetNextHostID();
-	msg.field_0x8 = 19;
-	msg.field_0xc = position;
-	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
-}
-
 extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: field_0x8 is the kind of entity to create; the names of the kinds are unknown.
@@ -144,5 +133,16 @@ void tMissionMap::fn_0060ee6c(int param_1, tMapPoint aSquare)
 	msg.field_0x4 = g_008e1060.mGetNextHostID();
 	msg.field_0x8 = 11;
 	msg.field_0xc = point;
+	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
+}
+
+// FUNCTION: STARFLEETOP 0x0060eee6
+void __stdcall fn_0060eee6(int param_1)
+{
+	tPoint3 position = fn_0060f2d9(param_1);
+	kNetMsg_CreatePhysicalEntity msg;
+	msg.field_0x4 = ((tEntityMgr &) gObject_008e1060).mGetNextHostID();
+	msg.field_0x8 = 19;
+	msg.field_0xc = position;
 	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
 }

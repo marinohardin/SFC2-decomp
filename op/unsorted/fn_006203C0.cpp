@@ -15,15 +15,15 @@ void fn_emit_tQueueObj_dtors( tVolume &volume, tDir &dir )
 	new tQueue<tDir>::tQueueObj( dir );
 }
 
-// FUNCTION: STARFLEETOP 0x00620410 ??_GtQueueObj@?$tQueue@VtVolume@@@@UAEPAXI@Z
-
-// FUNCTION: STARFLEETOP 0x00620490 ??_GtQueueObj@?$tQueue@VtDir@@@@UAEPAXI@Z
-
-// The deleting destructors of the cookie queues. ~tQueue is expanded in them, so no source line
-// leads to them.
+// The deleting destructors of the cookie queues and of their nodes. ~tQueue is expanded in them,
+// so no source line leads to them.
 // FUNCTION: STARFLEETOP 0x006203c0 ??_G?$tQueue@VtVolume@@@@UAEPAXI@Z
 
+// FUNCTION: STARFLEETOP 0x00620410 ??_GtQueueObj@?$tQueue@VtVolume@@@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00620440 ??_G?$tQueue@VtDir@@@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x00620490 ??_GtQueueObj@?$tQueue@VtDir@@@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x006204c0 ??_G?$tQueue@VtPath@@@@UAEPAXI@Z
 
