@@ -23,6 +23,7 @@ class tSndMgr_Miles;
 // them; sizes come from the member offsets in tSndMgr_Miles.
 struct fn_0050bcd4_entry;
 class tBasicFileCache;
+class fn_0050cc11_type;
 
 class fn_0050bcd4_object
 {
@@ -78,6 +79,12 @@ public:
 	fn_0050cb59_object();
 	~fn_0050cb59_object();
 
+	// HYPOTHESIS: reads a table's rows into field_3b8, one object per block of rows; zero when
+	// the table is not well formed.
+	char fn_0050ccaa( ParseTabData *param_1 );
+	// HYPOTHESIS: reads param_4 rows below row param_3, at column param_5, as links from an object
+	// of field_3b8 to another; param_2 is the object the block belongs to.
+	char fn_0050cef5( ParseTabData *param_1, fn_0050cc11_type *param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 );
 	// HYPOTHESIS: loads the music from a zip and its table
 	void fn_0050d539( tSndMgr_Miles *param_1, const char *param_2, const char *param_3 );
 	// HYPOTHESIS: looks up a music track; sets *param_2 when found.

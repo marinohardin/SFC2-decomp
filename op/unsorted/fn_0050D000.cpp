@@ -8,13 +8,13 @@
 
 #include "Tiger/tbasic.h"
 #include "Tiger/tbasicfile.h"
+#include "unsorted/fn_0050de56_element.h"
 #include "unsorted/tSndMgr_Miles.h"
 
-// HYPOTHESIS: the list's element, 0x24 bytes by the copy in 0x0050de56; nothing shows its members.
-struct fn_0050de56_element
-{
-	int field_0[9];
-};
+
+
+
+
 
 // HYPOTHESIS: advances the row until the table has a text in its first column, or runs out.
 // FUNCTION: STARFLEETOP 0x0050d503
