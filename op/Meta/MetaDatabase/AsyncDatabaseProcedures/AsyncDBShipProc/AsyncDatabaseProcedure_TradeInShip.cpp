@@ -12,6 +12,7 @@
 #include "unsorted/tNotifierAgent.h"
 #include "unsorted/tShip.h"
 #include "unsorted/tStoresState.h"
+#include "unsorted/tStoresState__tFighterInfo.h"
 
 using namespace nAsyncDatabaseProcedure;
 

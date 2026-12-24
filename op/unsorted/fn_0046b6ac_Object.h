@@ -7,6 +7,7 @@
 #include "Common/Object.h"
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tMapDisplay__tMapFrame.h"
+#include "unsorted/tVisObject.h"
 
 class fn_0046bb58_Object;
 

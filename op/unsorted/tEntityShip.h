@@ -278,7 +278,8 @@ public:
 	// HYPOTHESIS: the ship's security officer system or 0; tHitNRunBtn::vfunction43 (0x004d6adb)
 	// calls 0x0043ca2b, in tSecurityOfficerSystem's range, on the result (+0x134).
 	virtual tSecurityOfficerSystem *vfunction77();
-	virtual void vfunction78();
+	// HYPOTHESIS: the ship's weapons officer system; 0x00457026 takes a mine off its supply (+0xd8).
+	virtual class tWeaponsOfficerSystem *vfunction78();
 	// HYPOTHESIS: the ship's helm officer system; tArea3Panel::vfunction3 (0x0048a9c1) calls
 	// 0x0043c6d6, a member of that class, on the result (+0x13c).
 	virtual tHelmOfficerSystem *vfunction79();
