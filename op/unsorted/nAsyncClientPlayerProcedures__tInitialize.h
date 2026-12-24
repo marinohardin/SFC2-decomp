@@ -32,6 +32,13 @@ namespace nAsyncClientPlayerProcedures { class tInitialize : public nSwitch::tAs
 		virtual void vfunction5();
 	protected:
 		fn_005fe093_class* fpMyRelay;
+
+	public:
+		// The parameter name is from the validate( relay ) text.
+		tInitialize( fn_005fe093_class* relay );
+		// HYPOTHESIS: the callbacks for the two messages the constructor registers, 0 and 1.
+		void fn_005fded2( const nDataStore::tBuffer* buffer );
+		void fn_005fdfe8( const nDataStore::tBuffer* buffer );
 	};
 }
 
