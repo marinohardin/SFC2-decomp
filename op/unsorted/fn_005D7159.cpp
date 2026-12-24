@@ -12,6 +12,7 @@ namespace std
 template<> fn_005d70c1_element _Median( fn_005d70c1_element _X, fn_005d70c1_element _Y, fn_005d70c1_element _Z, fn_005d70c1_predicate _P );
 template<> void _Insertion_sort_1( fn_005d70c1_element* _F, fn_005d70c1_element* _L, fn_005d70c1_predicate _P, fn_005d70c1_element* );
 template<> fn_005d70c1_element* _Unguarded_partition( fn_005d70c1_element* _F, fn_005d70c1_element* _L, fn_005d70c1_element _Piv, fn_005d70c1_predicate _P );
+template<> void _Iter_swap( fn_005d70c1_element* _X, fn_005d70c1_element* _Y, fn_005d70c1_element* );
 
 // FUNCTION: STARFLEETOP 0x005d7159
 template<> void _Sort( fn_005d70c1_element* _F, fn_005d70c1_element* _L, fn_005d70c1_predicate _P, fn_005d70c1_element* )
@@ -66,5 +67,12 @@ template<> fn_005d70c1_element* _Unguarded_partition( fn_005d70c1_element* _F, f
 		if (_L <= _F)
 			return (_F);
 		iter_swap(_F, _L); }
+}
+
+// FUNCTION: STARFLEETOP 0x005d75b0
+template<> void _Iter_swap( fn_005d70c1_element* _X, fn_005d70c1_element* _Y, fn_005d70c1_element* )
+{
+	fn_005d70c1_element _Tmp = *_X;
+	*_X = *_Y, *_Y = _Tmp;
 }
 }
