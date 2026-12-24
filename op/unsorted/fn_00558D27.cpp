@@ -1,10 +1,33 @@
 //	fn_00558D27.cpp
 // Evidence:  page (original file unknown)
 
+#include <map>
+#include <string>
+
 #include "unsorted/tSupplyDockInfo.h"
 #include "unsorted/tShip.h"
 
-// HYPOTHESIS: the destructor stores no vftable pointer in the original, so it may be the compiler's implicit one.
+// MATCH-ONLY: the destructors the original calls out of line.
+typedef std::map<std::string, double>::_Imp fn_00558d27_doubleTree;
+typedef std::map<std::string, float>::_Imp fn_00558d27_floatTree;
+template<> fn_00558d27_doubleTree::~_Tree();
+template<> fn_00558d27_floatTree::~_Tree();
+template<> std::vector<tShip>::~vector();
+
+// HYPOTHESIS: the three containers are std::map<std::string, double> twice and
+// std::map<std::string, float>, from the tree destructors their destruction calls.
+inline fn_004857c8_Table::~fn_004857c8_Table()
+{
+	((fn_00558d27_doubleTree*)this)->~_Tree();
+}
+
+inline fn_00485818_Table::~fn_00485818_Table()
+{
+	((fn_00558d27_floatTree*)this)->~_Tree();
+}
+
+// HYPOTHESIS: the original stores no vftable before the member destructors, as the compiler's
+// implicit destructor would not; the deleting destructor needs this definition.
 // FUNCTION: STARFLEETOP 0x00558d83
 // FUNCTION: STARFLEETOP 0x00558d27
 tSupplyDockInfo::~tSupplyDockInfo()
