@@ -10,9 +10,6 @@ tBaseException::tBaseException( const char* pDescription, const char* pFile, int
 {
 }
 
-// HYPOTHESIS: the deleting destructor (0x004283fb) is the game's copy, built for size; this
-// unit is built for speed, so it differs in how one argument is popped.
-// FUNCTION: STARFLEETOP 0x004283fb
 // FUNCTION: STARFLEETOP 0x006fd370
 tBaseException::~tBaseException() throw()
 {
