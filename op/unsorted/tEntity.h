@@ -332,6 +332,40 @@ public:
 	char field_0x0[0xc];                    // +0x0
 };
 
+// HYPOTHESIS: an object returned by slot 91 of the object at 0xad4 of a ship; only its
+// slot 79 (offset 0x138), which returns a float, is known.
+class tObject_0042496f_member91
+{
+public:
+	virtual void vfunction1(); virtual void vfunction2(); virtual void vfunction3();
+	virtual void vfunction4(); virtual void vfunction5(); virtual void vfunction6();
+	virtual void vfunction7(); virtual void vfunction8(); virtual void vfunction9();
+	virtual void vfunction10(); virtual void vfunction11(); virtual void vfunction12();
+	virtual void vfunction13(); virtual void vfunction14(); virtual void vfunction15();
+	virtual void vfunction16(); virtual void vfunction17(); virtual void vfunction18();
+	virtual void vfunction19(); virtual void vfunction20(); virtual void vfunction21();
+	virtual void vfunction22(); virtual void vfunction23(); virtual void vfunction24();
+	virtual void vfunction25(); virtual void vfunction26(); virtual void vfunction27();
+	virtual void vfunction28(); virtual void vfunction29(); virtual void vfunction30();
+	virtual void vfunction31(); virtual void vfunction32(); virtual void vfunction33();
+	virtual void vfunction34(); virtual void vfunction35(); virtual void vfunction36();
+	virtual void vfunction37(); virtual void vfunction38(); virtual void vfunction39();
+	virtual void vfunction40(); virtual void vfunction41(); virtual void vfunction42();
+	virtual void vfunction43(); virtual void vfunction44(); virtual void vfunction45();
+	virtual void vfunction46(); virtual void vfunction47(); virtual void vfunction48();
+	virtual void vfunction49(); virtual void vfunction50(); virtual void vfunction51();
+	virtual void vfunction52(); virtual void vfunction53(); virtual void vfunction54();
+	virtual void vfunction55(); virtual void vfunction56(); virtual void vfunction57();
+	virtual void vfunction58(); virtual void vfunction59(); virtual void vfunction60();
+	virtual void vfunction61(); virtual void vfunction62(); virtual void vfunction63();
+	virtual void vfunction64(); virtual void vfunction65(); virtual void vfunction66();
+	virtual void vfunction67(); virtual void vfunction68(); virtual void vfunction69();
+	virtual void vfunction70(); virtual void vfunction71(); virtual void vfunction72();
+	virtual void vfunction73(); virtual void vfunction74(); virtual void vfunction75();
+	virtual void vfunction76(); virtual void vfunction77(); virtual void vfunction78();
+	virtual float vfunction79();
+};
+
 // HYPOTHESIS: the object at 0xad4 of a ship; slot 57 (offset 0xe4) returns its 25 weapons.
 class tObject_0042496f_member
 {
@@ -435,7 +469,8 @@ public:
 	virtual tObject_00515db1 *vfunction89();
 	// HYPOTHESIS: slot 90 (offset 0x164) returns an object or null.
 	virtual tObject_0042496f_member90 *vfunction90();
-	virtual void vfunction91();
+	// HYPOTHESIS: slot 91 (offset 0x168) returns an object or null; 0x00512b45 reads it.
+	virtual class tObject_0042496f_member91 *vfunction91();
 	virtual void vfunction92();
 	virtual void vfunction93();
 	// HYPOTHESIS: slot 94 (offset 0x174) returns an object or null; 0x00523967 reads it.

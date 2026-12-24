@@ -7,6 +7,7 @@
 #include "tAIShieldReinforcementOfficer.h"
 
 class tObject_00528a11;
+struct fn_005249c5_List;
 
 // Derives from tAIShieldReinforcementOfficer (RTTI; the constructor 0x00514ea1 calls its
 // constructor 0x0051aa59 and the destructor 0x00514ef4 its destructor), so it also has the
@@ -33,7 +34,9 @@ public:
 	void fn_0051503d(tObject_00528a11 aSelector);
 
 	// tAIShieldReinforcementOfficer's two members, not declared in that class yet (see there).
-	char field_0x1c[0x8];                   // +0x1c
+	char field_0x1c[0x4];                   // +0x1c
+	// HYPOTHESIS: the list of ranges 0x00515288 and 0x005152ae search.
+	fn_005249c5_List *field_0x20;           // +0x20
 	// HYPOTHESIS: a flag; the constructor clears it and slot 2 (0x00514f06) sets it.
 	char field_0x24;                        // +0x24
 	char field_0x25[0x3];                   // +0x25

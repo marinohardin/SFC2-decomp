@@ -9,6 +9,23 @@
 extern const float g_007aa560;
 extern tPoint3 g_00946158;
 
+// The N = 36 instance of 0x004fa526 (row stride 36 cells).
+// FUNCTION: STARFLEETOP 0x004fc09b
+template<>
+tPoint3 tHypermass<36>::fn_004fa526(unsigned int param_2, unsigned int param_3)
+{
+	int n = field_04;
+	tPoint3 p;
+	p.x = ((int) param_3 - n * 0.5f) * field_10;
+	p.y = ((int) param_2 - n * 0.5f) * field_10;
+	if (param_2 >= n)
+		param_2 -= n;
+	if (param_3 >= n)
+		param_3 -= n;
+	p.z = -field_1c[param_2 * 36 + param_3][3] - 2.0f;
+	return p;
+}
+
 // The N = 36 instance of 0x004fa662.
 // FUNCTION: STARFLEETOP 0x004fc1d7
 template<>

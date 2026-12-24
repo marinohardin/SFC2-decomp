@@ -25,12 +25,12 @@ bool fn_005248f5_Range::fn_005248f5(short value)
 	return false;
 }
 
-// HYPOTHESIS: a list of ranges: pointer array at +0, byte count at +4
-struct fn_00524986_RangeList {
-	fn_005248f5_Range** m_ranges;
-	unsigned char m_count;
-	int fn_00524986(unsigned int value);
-};
+#include "unsorted/fn_00524986_RangeList.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00524986
 int fn_00524986_RangeList::fn_00524986(unsigned int value)
@@ -54,9 +54,9 @@ struct fn_00528ed7_Helper {
 // HYPOTHESIS: global helper object at 0x0096eca8
 extern fn_00528ed7_Helper g_0096eca8;
 
-struct fn_005249c5_List : fn_00524986_RangeList {
-	int fn_005249c5(int a, int b);
-};
+#include "unsorted/fn_005249c5_List.h"
+
+
 
 // FUNCTION: STARFLEETOP 0x005249c5
 int fn_005249c5_List::fn_005249c5(int a, int b)

@@ -1,5 +1,9 @@
 #include "unsorted/tAIPhotonOfficer.h"
 #include "unsorted/tObject_0096eca8.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: named constants, not literals, as in tAIDisruptorOfficer.cpp: 0x00512fdd reads
 // them only after the byte store before them. The names are their addresses.
@@ -92,4 +96,28 @@ void tAIPhotonOfficer::vfunction12(int *param_1, int param_2)
 			}
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x005131d6
+bool tAIPhotonOfficer::fn_005131d6(int param_1)
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+	tObject_0042496f *target = (tObject_0042496f *)g_008e1060.fn_0042496f(param_1);
+	if (ship && target)
+	{
+		char *first = (char *)ship->field_0xad4->vfunction76();
+		char *second = (char *)target->field_0xad4->vfunction76();
+		// HYPOTHESIS: the ID at 0x144 of what slot 76 returns; its class is not declared.
+		if (first && second && (*(int *)(first + 0x144) == param_1 || *(int *)(second + 0x144) == fShipID))
+			return true;
+	}
+	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x00513249
+float tAIPhotonOfficer::vfunction18(int8u param_1, tObject_00429103 *param_2, tObject_005142b3_entry *param_3)
+{
+	int8u kind = param_2->fn_00428ce4(fEntries[param_1].fIndex, param_3->field_0x0, param_3->field_0x4);
+	float value = fEntries[param_1].fWeapon->vfunction120(kind);
+	return tAIWeaponOfficer::vfunction18(param_1, param_2, param_3) - value;
 }
