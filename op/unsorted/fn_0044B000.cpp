@@ -6,7 +6,7 @@
 #include "Source/entity/entity_physical.h"
 #include <stdio.h>
 
-int fn_00454339(unsigned int);
+int fn_00454339(short);
 float frand();
 int __fastcall fn_004b94dc(void *self);
 
@@ -85,7 +85,7 @@ void tShipSystemsExt::vfunction176( int param_1 )
 // HYPOTHESIS: a random named point of the ship's model ("A1" to "A3" style: a letter from the
 // bit index of param_1 and a number from 1 to 3); the slot returns int* in the class header.
 // FUNCTION: STARFLEETOP 0x0044b637
-int* tShipSystemsExt::vfunction157( int param_1 )
+int* tShipSystemsExt::vfunction157( short param_1 )
 {
     static tPoint3 point;
     char name[16];

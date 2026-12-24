@@ -37,7 +37,7 @@ void tEntity_DirectFire::vfunction11(tSFCStream &s, int32u mode)
 // target, or the zero point. The more weapons bear, the likelier the call to the systems' slot 156,
 // which returns the address of a named point of the model; the original drops that result.
 // FUNCTION: STARFLEETOP 0x0041cc0a
-tPoint3 fn_0041cc0a(tShipSystems *aSystems, tEntity *aTarget, int param_3)
+tPoint3 fn_0041cc0a(tShipSystems *aSystems, tEntity *aTarget, short param_3)
 {
 	tPoint3 point(0.0f, 0.0f, 0.0f);
 	bool bears[25];
@@ -85,14 +85,14 @@ extern double g_0090bef0;
 extern tEntityMgr g_008e1060;
 extern tCRandomSequence g_0090be68;
 
-int fn_00454339(unsigned int);
+int fn_00454339(short);
 // HYPOTHESIS: returns the point changed by the amount; 0x0041cd78 passes 0.5.
 tPoint3 fn_0041cbb6(const tPoint3 &aPoint, float aAmount);
 
 // HYPOTHESIS: chooses the point of the target the shot hits: with the shield facing the shooter up,
 // a point on the target's radius, up to 400 angle units either side of the shooter's direction;
-// otherwise a point 0x0041cc0a picks on the ship. The original pushes the angle unextended, so
-// 0x00454339 and 0x0041cc0a likely take a tAngle where they are declared with an int.
+// otherwise a point 0x0041cc0a picks on the ship. The original pushes the angle unextended:
+// 0x00454339 and 0x0041cc0a take a tAngle (a short).
 // FUNCTION: STARFLEETOP 0x0041cd78
 void tEntity_DirectFire::fn_0041cd78()
 {

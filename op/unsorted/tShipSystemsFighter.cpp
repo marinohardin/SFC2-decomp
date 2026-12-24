@@ -716,7 +716,7 @@ void tShipSystemsFighter::vfunction172( int, std::string )
 // HYPOTHESIS: the types; the original returns the address of the global at 0x008e0cd0 and
 // pops one unused dword argument.
 // FUNCTION: STARFLEETOP 0x00444638
-int* tShipSystemsFighter::vfunction157( int )
+int* tShipSystemsFighter::vfunction157( short )
 {
     return &g_008e0cd0;
 }

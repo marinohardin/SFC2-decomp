@@ -13,7 +13,7 @@ extern float g_0079e284;	// 330.0f
 // HYPOTHESIS: the argument is an angle in 1/8192 of a turn and the result one of six flags for the
 // 60-degree sector it falls in; below 30 degrees and from 330 degrees on both give 1.
 // FUNCTION: STARFLEETOP 0x00454339
-int fn_00454339( unsigned int angle )
+int fn_00454339( short angle )
 {
 	float degrees = (float)( (short)angle * 0.0439453125 );
 	if ( degrees < g_00797080 )
