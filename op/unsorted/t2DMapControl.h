@@ -48,6 +48,8 @@ public:
 	// 0x004cea3a: turns a point of the screen into a position on the map; false when it is outside.
 	bool fn_004cea3a( tPoint *pt, tPoint3 *pos );
 	void fn_004ceb50( int n );
+	// Called by t2DMapPanel::vfunction4.
+	void fn_004cedb0();
 };
 
 #endif	// t2DMapControl_h

@@ -23,6 +23,7 @@ extern double g_00c7c148;
 class tWeaponsPanel : public tArea3Panel
 {
 public:
+	tWeaponsPanel();
 	virtual void vfunction3( int *param_1 );
 	virtual void vfunction4();
 	// HYPOTHESIS: vtable slot 5, called with no arguments after the ship changes.
@@ -50,6 +51,22 @@ extern tVarButtonGroup* g_00916f6c[2];
 extern const char* g_0084c65c[18];
 extern tA3WeaponButton* g_00916e88[8];
 extern tA3WeaponButton* g_00916ea8[18];
+
+// HYPOTHESIS: the weapons panel's mode, the two names of its forms and a string at 0x0084cf04.
+extern int g_0084c64c;
+extern const char *g_0084c654[2];
+extern const char g_0084cf04[];
+
+// FUNCTION: STARFLEETOP 0x0048d683
+tWeaponsPanel::tWeaponsPanel()
+{
+	field_08 = 2;
+	m_psz04 = g_0084c654[g_0084c64c == 0x10051];
+	vfunction6();
+	fn_004d3331( m_psz04 );
+	fn_004d3564( m_psz04, g_0084cf04, 1 );
+	field_10 = 0.0;
+}
 
 // HYPOTHESIS: the five globals (0x00916f60 on) hold the weapon layout button groups; the
 // arguments are the two parent objects handed to the control factory.

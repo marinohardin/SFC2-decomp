@@ -17,9 +17,9 @@ extern tObjBase *g_00916f7c;
 #include "unsorted/tShuttleConversionBase.h"
 #include "unsorted/tShuttleConversionEntry.h"
 extern tEntityMgr g_008e1060;
-
-
-
+#include "unsorted/fn_0090be9c_type.h"
+// HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
+extern double g_00c7c148;
 
 
 
@@ -244,4 +244,23 @@ void tShuttleConversionPanel::fn_0048e20c()
 			}
 		} while (swapped);
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0048e301
+void tShuttleConversionPanel::vfunction4()
+{
+	double now = g_00c7c148;
+	if (now - m_10 < 201234.0)
+		return;
+
+	fn_0090be9c_type *pRate = g_0090be9c;
+	m_10 = (double)pRate->vfunction7() / (double)pRate->field_20 * 109991.0 + now;
+
+	if (!m_60)
+	{
+		fn_0048e372();
+		fn_0048edf6();
+	}
+	else
+		fn_0048ea58();
 }
