@@ -16,6 +16,7 @@
 class tObject_005d27f1
 {
 public:
+	tSmartPtr<nSwitch::tAddress> fn_005d2cad();	// tMapRelayS's constructor keeps the result
 	tSmartPtr<nSwitch::tAddress> fn_005d2f20();
 	tSmartPtr<nSwitch::tAddress> fn_005d2ff1();	// tMetaClientMissionPanel's constructor keeps the result
 	tSmartPtr<nSwitch::tAddress> fn_005d3679();

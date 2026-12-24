@@ -3,6 +3,8 @@
 
 #include "unsorted/tMapRelayS.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/tObject_005d27f1.h"
+#include "Meta/Servers/Map/MapCtlrS.h"
 
 // MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
 // out-of-line copy (0x00429a18); the header cannot define it while that unit does.
@@ -12,6 +14,14 @@ inline tOptex::tGuard::~tGuard()
 	{
 		fOptex->Leave();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x005c0ba9
+tMapRelayS::tMapRelayS() :
+	m_d4( NULL ),
+	field_d8( fn_005d27f1()->fn_005d2cad() )
+{
+	m_d4 = new tMapCtlrS( this );
 }
 
 // FUNCTION: STARFLEETOP 0x005c0c2e
