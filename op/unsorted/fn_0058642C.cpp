@@ -79,13 +79,13 @@ public:
 	char pad00[0x9c];
 };
 
-// HYPOTHESIS: the 0x4c-byte object built at the call site; the symbol table calls its constructor
-// (0x0057ac8a) the tMemberCallback of nAsyncMissionProcedures::tClearMissionSetting. Real name and header unknown.
-class fn_0057ac8a_callback {
-public:
-	fn_0057ac8a_callback( void* a );
-	char pad00[0x4c];
-};
+// The 0x4c-byte object built at 0x0058664a is nAsyncMissionProcedures::tClearMissionSetting.
+#include "unsorted/nAsyncMissionProcedures__tClearMissionSetting.h"
+
+
+
+
+
 
 #include "unsorted/fn_0058642c_owner.h"
 // The class is in unsorted/fn_0058642c_owner.h; empty lines keep the line numbers.
@@ -144,7 +144,7 @@ void fn_0058642c_owner::fn_005865dd( fn_0057aec6_callback** out )
 void fn_0058642c_owner::fn_0058664a( fn_0057ac8a_callback** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new fn_0057ac8a_callback( field_d0 );
+	*out = (fn_0057ac8a_callback*) new nAsyncMissionProcedures::tClearMissionSetting( field_d0 );
 }
 
 // FUNCTION: STARFLEETOP 0x005866b3
