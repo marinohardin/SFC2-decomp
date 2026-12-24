@@ -3,7 +3,7 @@
 
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tBaseWeapon.h"
-
+#include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tArea6Panel.h"
 
 // HYPOTHESIS: the radio's name for each panel, indexed by the byte at +0xc.
@@ -16,6 +16,7 @@ void fn_004d357b( long arg1, long arg2, long arg3 );
 class tPlasmaPanel : public tArea6Panel
 {
 public:
+	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	// HYPOTHESIS: a member of this class by neighbourhood and its use of the panel's fields.
 	void fn_004917a9();
@@ -95,5 +96,94 @@ void tPlasmaPanel::fn_004917a9()
 			fn_004d3564( "A6_PLASMA", "PlasmaType", 1 );
 			break;
 		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0049189e
+void tPlasmaPanel::vfunction5( int *p )
+{
+	switch( *p )
+	{
+	case 0x100ab:
+		switch( fn_004d3551( (long)"A6_PLASMA", (long)g_0084d1f4[field_0c] ) )
+		{
+		case 1:
+		{
+			field_04->vfunction63();
+			static fn_0040ce21_type marker( "A6 plasma offline" );
+			break;
+		}
+		case 2:
+		{
+			vfunction2( 2 );
+			field_04->vfunction62();
+			field_04->vfunction65( 0 );
+			static fn_0040ce21_type marker( "A6 plasma online" );
+			break;
+		}
+		case 3:
+		{
+			vfunction2( 2 );
+			field_04->vfunction62();
+			field_04->vfunction65( 8 );
+			static fn_0040ce21_type marker( "A6 plasma enveloping" );
+			break;
+		}
+		case 4:
+		{
+			vfunction2( 2 );
+			field_04->vfunction62();
+			field_04->vfunction65( 10 );
+			static fn_0040ce21_type marker( "A6 plasma fake" );
+			break;
+		}
+		}
+		fn_004917a9();
+		break;
+	case 0x100aa:
+	{
+		long type = fn_004d3551( (long)"A6_PLASMA", (long)"PlasmaType" );
+		tBaseWeapon *weapon = dynamic_cast<tBaseWeapon *>( (tIndividualShipSystem *)field_04 );
+		if( weapon )
+		{
+			switch( type )
+			{
+			case 1:
+			{
+				weapon->vfunction125( 3 );
+				static fn_0040ce21_type marker( "A6 plasmaF" );
+				break;
+			}
+			case 2:
+			{
+				weapon->vfunction125( 2 );
+				static fn_0040ce21_type marker( "A6 plasmaG" );
+				break;
+			}
+			case 3:
+			{
+				weapon->vfunction125( 1 );
+				static fn_0040ce21_type marker( "A6 plasmaS" );
+				break;
+			}
+			case 4:
+			{
+				weapon->vfunction125( 0 );
+				static fn_0040ce21_type marker( "A6 plasmaR" );
+				break;
+			}
+			}
+		}
+		fn_004917a9();
+		break;
+	}
+	case 0x100ac:
+	{
+		tBaseWeapon *weapon = dynamic_cast<tBaseWeapon *>( (tIndividualShipSystem *)field_04 );
+		// The slot returns a pointer; the original compares it as unsigned with "> 0".
+		if( weapon->vfunction139() > 0 )
+			weapon->vfunction137();
+		break;
+	}
 	}
 }
