@@ -24,3 +24,20 @@ void fn_0040b659_Object::fn_0040b659()
     if (m_1c)
         delete m_1c;
 }
+
+#include "unsorted/fn_0040b688_cursor.h"
+
+// The image list at +0xc links through each image's first dword; an image's blocks are
+// those fn_0040b659 frees.
+// FUNCTION: STARFLEETOP 0x0040b6bc
+fn_0040b688_cursor::~fn_0040b688_cursor()
+{
+    if (m_4)
+        delete m_4;
+    while (m_c) {
+        fn_0040b659_Object *image = (fn_0040b659_Object *)m_c;
+        m_c = *(struct fn_0040c183_image **)image;
+        image->fn_0040b659();
+        delete image;
+    }
+}
