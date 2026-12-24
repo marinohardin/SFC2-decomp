@@ -23,6 +23,16 @@ tUpdateShipsRequest::tUpdateShipsResponse::tUpdateShipsResponse( int32 param_1 )
 {
 }
 
+// The destructor is the compiler's own; the deleting destructor is written out.
+// FUNCTION: STARFLEETOP 0x0055c68b
+tUpdateShipsRequest::tUpdateShipsResponse* tUpdateShipsRequest::tUpdateShipsResponse::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tUpdateShipsResponse::~tUpdateShipsResponse();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x0055c6a7 ??1tUpdateShipsResponse@tUpdateShipsRequest@nStoredProcedureArguments@@UAE@XZ
 

@@ -32,6 +32,7 @@ public:
 		fn_005d6b60_node* m_node;
 	};
 
+	~fn_005d6b60_tree();
 	iterator fn_005d6b60(iterator first, iterator last);
 	iterator fn_005d6c06(iterator where);
 	void fn_005d6e66(fn_005d6b60_node* n);
@@ -43,6 +44,16 @@ public:
 	char m_0c[4];
 	long m_size;
 };
+
+// FUNCTION: STARFLEETOP 0x005d6a9d
+fn_005d6b60_tree::~fn_005d6b60_tree()
+{
+	fn_005d6b60(begin(), iterator(m_head));
+	operator delete(m_head);
+	m_head = 0, m_size = 0;
+	operator delete(m_nil);
+	m_nil = 0;
+}
 
 // The destructor 0x005d5482 is named for this instance of the template by the exe's RTTI.
 #include "Common/Thread/Thread.h"

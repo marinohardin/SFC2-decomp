@@ -22,6 +22,7 @@ namespace nStoredProcedureArguments
 		{
 		public:
 			tUpdateShipsResponse( int32 param_1 );
+			tUpdateShipsResponse* scalar_deleting_destructor( unsigned char flags );
 			// The destructor is the implicit one: 0x0055c6a7 stores no vftable.
 
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;

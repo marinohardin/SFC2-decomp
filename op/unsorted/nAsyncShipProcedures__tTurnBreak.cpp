@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/nAsyncShipProcedures__tTurnBreak.cpp
-// Functions: 0x00589595 to 0x00589698, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/nAsyncShipProcedures__tTurnBreak.h"
+
+// MATCH-ONLY: the body is empty on purpose; the bytes are the compiler's own member and base
+// destruction, as in 0x00589a43.
+// FUNCTION: STARFLEETOP 0x00589595
+// FUNCTION: STARFLEETOP 0x005895b1
+nAsyncShipProcedures::tTurnBreak::~tTurnBreak()
+{
+}
