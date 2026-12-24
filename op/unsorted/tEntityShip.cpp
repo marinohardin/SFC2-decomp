@@ -27,6 +27,10 @@
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/tScrollText_Base.h"
 #include "Tiger/tFormatStr.h"
+#include "unsorted/tObject_004b0a39_entity.h"
+#include "unsorted/fn_004232aa_List.h"
+#include "unsorted/tCommunicationsOfficerSystem.h"
+#include "unsorted/tESG2.h"
 
 extern float g_008e0cd4[];
 extern tString g_008e0d48;
@@ -219,6 +223,41 @@ tPoint3 tEntityShip::fn_00415479()
 	}
 }
 
+// HYPOTHESIS: slot 23 of the object at +0x14 fills the point; without the object the flag is
+// cleared and the point is zero. aPoint is returned.
+// MATCH-ONLY: the call goes through the vtable by hand until the class of fField14 is declared.
+// FUNCTION: STARFLEETOP 0x0041553a
+tPoint3 *tEntityShip::fn_0041553a(tPoint3 *aPoint, char *aFlag)
+{
+	if (fField14)
+	{
+		typedef void (tEntityShip::*tSlot23)(tPoint3 *, char *);
+		(((tEntityShip *)fField14)->*(*(tSlot23 *)(*(void ***)fField14 + 0x5c / 4)))(aPoint, aFlag);
+		return aPoint;
+	}
+	*aFlag = 0;
+	aPoint->mSet(0.0f, 0.0f, 0.0f);
+	return aPoint;
+}
+
+// HYPOTHESIS: the heading relative to the first node of the list at +0x50 of the object at +0x14:
+// state 1 holds a point, any other an angle. Without a node, slot 66 answers.
+// FUNCTION: STARFLEETOP 0x0041556f
+short tObject_004b0a39_entity::fn_0041556f()
+{
+	// HYPOTHESIS: the object at +0x14 holds the list at +0x50.
+	struct tHolder { char field_0x0[0x50]; fn_004232aa_List list; };
+	tHolder *holder = (tHolder *)fField14;
+	int *node = holder->list.fn_00423402();
+	if (node)
+	{
+		if (*node == 1)
+			return field_0x90 - g_008e1060.mDirectionToPoint(this, *(tPoint3 *)(node + 2));
+		return *(short *)(node + 5);
+	}
+	return vfunction66(0);
+}
+
 // HYPOTHESIS: the object at +0x14 has no declared class with this slot; slot 18 takes the point by value.
 // MATCH-ONLY: the call goes through the vtable by hand until the class of fField14 is declared.
 // FUNCTION: STARFLEETOP 0x004155c1
@@ -358,6 +397,30 @@ int tEntityShip::fn_004157ee(int param_1, int param_2, int param_3)
 	}
 	return param_1;
 }
+
+// FUNCTION: STARFLEETOP 0x0041584e
+bool tEntityShip::fn_0041584e(int *aLargest)
+{
+	int total = 0;
+	for (int i = 0; i < 25; i++)
+	{
+		void *sys = field_ad4->vfunction147(i + 0x31);
+		if (sys)
+		{
+			typedef int (tEntityShip::*tSlot12)();
+			typedef int (tEntityShip::*tSlot155)();
+			if ((((tEntityShip *)sys)->*(*(tSlot12 *)(*(void ***)sys + 0x30 / 4)))() == 0x15)
+			{
+				total += (((tEntityShip *)sys)->*(*(tSlot155 *)(*(void ***)sys + 0x26c / 4)))();
+				int charge = ((tESG2 *)sys)->fn_004dc9df();
+				if (total > 0 && aLargest && charge != -1 && charge > *aLargest)
+					*aLargest = charge;
+			}
+		}
+	}
+	return total > 0;
+}
+
 // FUNCTION: STARFLEETOP 0x00414b8f
 // FUNCTION: STARFLEETOP 0x004158c1
 tEntityShip::~tEntityShip()
@@ -796,6 +859,25 @@ unsigned char tEntityShip::fn_004168e2(int param_1)
 void tEntityShip::fn_004168f4()
 {
 	field_b0c = 0.4f;
+}
+
+// HYPOTHESIS: sets the target, if bit 4 of the properties is set, and tells the ship's systems
+// and communications officer. Callers reach the ship as a tObject_0042496f.
+// FUNCTION: STARFLEETOP 0x004168ff
+void tObject_0042496f::fn_004168ff(int param_1)
+{
+	tEntityShip *ship = (tEntityShip *)this;
+	if (ship->fProperties & 0x10)
+	{
+		ship->field_ad4->vfunction19(param_1);
+		ship->fTargetID = param_1;
+		if (param_1 != -1)
+		{
+			tCommunicationsOfficerSystem *officer = ship->field_ad4->vfunction80();
+			if (officer)
+				officer->fn_0043afb6(param_1);
+		}
+	}
 }
 
 // HYPOTHESIS: hands every other ship of this ship's team to the player when this ship is the one the

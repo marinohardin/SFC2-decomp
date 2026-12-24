@@ -9,17 +9,17 @@ float frand();
 // HYPOTHESIS: a global the constructor reads as the cloud's half width; its name is not known.
 extern float g_008e09b8;
 
-// HYPOTHESIS: the destructor (0x00412304) goes straight to tEntity's (0x0040ffc9), so the base
-// is tEntity, or a class between them with an inline destructor; only the members the
-// constructor and destructor need are declared.
-class tEntity_DustCloud : public tEntity
-{
-public:
-	tEntity_DustCloud();
-	virtual ~tEntity_DustCloud();
-	virtual void vfunction4(tObject_00413ac3_arg *aObject);
-	tPoint3 fPoints[128];	// HYPOTHESIS: the name; at +0x88
-};
+#include "unsorted/tEntity_DustCloud.h"
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00412222
 tEntity_DustCloud::tEntity_DustCloud()

@@ -232,7 +232,8 @@ public:
 	virtual void vfunction17(bool param_1);
 	// HYPOTHESIS: takes two values; 0x004168cc forwards its two arguments.
 	virtual void vfunction18(int param_1, int param_2);
-	virtual void vfunction19();
+	// HYPOTHESIS: takes an entity ID; 0x004168ff passes the ship's target.
+	virtual void vfunction19(int param_1);
 	// HYPOTHESIS: a yes/no question; 0x004168e2 forwards its argument and the fleet entry's
 	// 0x004c3a36 reads the result.
 	virtual unsigned char vfunction20(int param_1);
@@ -451,7 +452,8 @@ public:
 	// HYPOTHESIS: an integer 0x00512404 (tAIFusionOfficer's slot 12) compares for two ships.
 	int fn_00414f41();
 	tPoint3 fn_00415479();
-	void fn_0041553a(tPoint3 *aPoint, char *aFlag);
+	// HYPOTHESIS: returns aPoint (the original leaves it in eax on both paths).
+	tPoint3 *fn_0041553a(tPoint3 *aPoint, char *aFlag);
 	void fn_004155c1(tPoint3 *aPoint);
 	void fn_00415628(int param_1, int param_2);
 	void fn_0041563f(int param_1);
