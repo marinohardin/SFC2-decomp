@@ -1,21 +1,21 @@
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncClientMapProcedures__tPlayerChange.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-namespace nAsyncClientMapProcedures
-{
 
-	// Name from the exe's RTTI (.?AVtPlayerChange@nAsyncClientMapProcedures@@).
-	class tPlayerChange : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tPlayerChange();
-	};
 
-};
 
-using namespace nAsyncClientMapProcedures;
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e04ce
 // FUNCTION: STARFLEETOP 0x005e04ea
-tPlayerChange::~tPlayerChange()
+nAsyncClientMapProcedures::tPlayerChange::~tPlayerChange()
 {
 }
