@@ -28,7 +28,7 @@ template<> std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, 
 // HYPOTHESIS: key and element are int; the value's copy constructor (0x0046180d) and destructor
 // (0x00402d42) are the vector's, out of line, and do not tell 4-byte element types apart.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb00a.
-// Unclaimed: 0x005fb06b calls 0x00402d42 under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005fb06b
 template<> std::vector<int>& std::map<int, std::vector<int> >::operator[]( const int& _Kv )
 {
 	iterator _P = insert( value_type( _Kv, std::vector<int>() ) ).first;
@@ -393,7 +393,7 @@ template<> void std::_Tree<int, std::pair<const int, std::string>, std::map<int,
 // HYPOTHESIS: the tree is the one of 0x005fb2cd; 0x005fba9d is the value's copy constructor,
 // 0x00556fd0 and 0x00558526 the rotations.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb00a.
-// Unclaimed: 0x005fb71d calls 0x0040651e under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005fb71d
 template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::iterator std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::_Insert( _Nodeptr _X, _Nodeptr _Y, const _Ty& _V )
 {
 	// MATCH-ONLY: the original's library built the node itself: colour byte at +0x20, nil flag at
@@ -670,6 +670,12 @@ void _Construct( std::pair<const int, std::vector<int> > *_P, const std::pair<co
 	new ((void *)_P) std::pair<const int, std::vector<int> >( _V );
 }
 }
+
+// The deleting destructors of tCallback<const tChatChannel&> and tCallback<const std::string&>.
+// ~tCallback is expanded in them, so no source line leads to them.
+// FUNCTION: STARFLEETOP 0x005fbb02 ??_G?$tCallback@ABVtChatChannel@@@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x005fbb3b ??_G?$tCallback@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@UAEPAXI@Z
 
 namespace std {
 // MATCH-ONLY: the library's for_each, written out as the explicit specialization that

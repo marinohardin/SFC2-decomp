@@ -39,6 +39,17 @@ long fn_004ece80(const char *, char, long);
 void fn_00509970();
 void fn_00509df5();
 
+// FUNCTION: STARFLEETOP 0x004ecdba
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
+// it is written out as a member.
+tFx_Base* tFx_Base::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tFx_Base::~tFx_Base();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // FUNCTION: STARFLEETOP 0x004ece00
 bool fn_004ece00()
 {

@@ -16,6 +16,9 @@ public:
     // HYPOTHESIS: the argument types, as in tEngineGroupSystem.
     tOfficerGroupSystem(fn_owner_type* param_1, int param_2, int* param_3, int param_4);
 
+    // body at 0x0043a8f0; scalar deleting destructor 0x0043a8d4.
+    virtual ~tOfficerGroupSystem();
+
     virtual void vfunction39(float param_1);
     virtual void vfunction40(float param_1);
 

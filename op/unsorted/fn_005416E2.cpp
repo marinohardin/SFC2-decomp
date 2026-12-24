@@ -4,10 +4,18 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/DynamicAllocator.h"
+#include "unsorted/tTurn.h"
 
 class tServCharacter;
 
 extern "C" int atexit(void (*func)(void));
+
+// FUNCTION: STARFLEETOP 0x005416e2
+template<>
+tClassAllocator<tTurn>::tClassAllocator()
+{
+	tDynamicAllocator::Instance()->mAddToAllocList( typeid( tTurn ), this );
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();

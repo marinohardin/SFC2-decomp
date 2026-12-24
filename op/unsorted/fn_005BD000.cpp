@@ -64,6 +64,23 @@ void fn_005bd317(void* dest, const void* src)
 	new (dest) tValue(*(const tValue*)src);
 }
 
+#include <new>
+#include "unsorted/tHexPoint.h"
+
+// HYPOTHESIS: a 4-byte key and a tHexPoint, as a tree's value.
+struct fn_005bd32e_value
+{
+	int m_00;
+	tHexPoint m_04;
+};
+
+// HYPOTHESIS: the library's construct helper held out of line for this value, as 0x005a2162.
+// FUNCTION: STARFLEETOP 0x005bd32e
+void fn_005bd32e(fn_005bd32e_value* dest, const fn_005bd32e_value& src)
+{
+	new ((void*)dest) fn_005bd32e_value(src);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 int fn_005bd808(int, int, int);
 

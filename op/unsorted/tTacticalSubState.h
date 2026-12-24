@@ -17,6 +17,8 @@ void __stdcall fn_0040c79c(void *);
 class tTacticalSubState : public tSState
 {
 public:
+	// FUNCTION: STARFLEETOP 0x004991c7
+	// FUNCTION: STARFLEETOP 0x004991e3
 	virtual ~tTacticalSubState()
 	{
 		fn_0040c79c(&g_0091a1e0);

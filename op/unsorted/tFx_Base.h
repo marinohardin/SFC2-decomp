@@ -16,6 +16,8 @@ class tFx_Base
 public:
 	tFx_Base();
 	virtual ~tFx_Base();
+	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+	tFx_Base* scalar_deleting_destructor( unsigned char flags );
 	virtual void vfunction2(void *a);	// HYPOTHESIS: the argument type (an empty `ret 4`; the effects draw with it)
 	virtual void vfunction3(void *a);	// HYPOTHESIS: the argument type (0x004ed256 calls its slot at +0xd8)
 	virtual void vfunction4();			// 0x00520990: deletes the object when it is not null

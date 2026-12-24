@@ -12,6 +12,8 @@ class tWinClockGlobal
 {
 public:
 	static tWinClockGlobal* Instance();
+	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+	tWinClockGlobal* fn_006fe230( unsigned int flags );
 
 private:
 	tWinClockGlobal();

@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/fn_00425066_tree.h"
+
 // HYPOTHESIS: a tree in the layout of the library's (head at +4, its own nil node at +8, size at
 // +0x10); the class is not known.
 struct fn_004cb97e_tree
@@ -119,4 +121,33 @@ fn_004cb97e_tree::iterator fn_004cb97e_tree::fn_004cb97e( iterator first, iterat
 		}
 	}
 	return first;
+}
+
+// HYPOTHESIS: as 0x004d3951; the value at +0xc is destroyed by 0x004bd853, as fn_00425066_value is.
+// FUNCTION: STARFLEETOP 0x004cb9f2
+void fn_004cb90a_tree::fn_004cb9f2( node* n )
+{
+	node* next = n;
+	if ( n != mNil )
+	{
+		do
+		{
+			fn_004cb9f2( next->right );
+			next = next->left;
+			( (fn_00425066_value*) ( n + 1 ) )->~fn_00425066_value();
+			::operator delete( n );
+			n = next;
+		} while ( next != mNil );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004cbb73
+void fn_004cb97e_tree::fn_004cbb73( node* n )
+{
+	for ( node* y = n; n != mNil; n = y )
+	{
+		fn_004cbb73( y->right );
+		y = y->left;
+		::operator delete( n );
+	}
 }

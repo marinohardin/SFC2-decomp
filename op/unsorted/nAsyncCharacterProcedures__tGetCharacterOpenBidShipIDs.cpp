@@ -21,6 +21,7 @@
 
 
 
+// FUNCTION: STARFLEETOP 0x005947eb
 // FUNCTION: STARFLEETOP 0x00594807
 nAsyncCharacterProcedures::tGetCharacterOpenBidShipIDs::~tGetCharacterOpenBidShipIDs()
 {

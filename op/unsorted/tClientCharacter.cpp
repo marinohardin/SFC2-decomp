@@ -267,6 +267,7 @@ extern LONG (*OS_InterlockedCompareExchange)(LPLONG Destination, LONG Exchange, 
 
 // The calls to tOptex::~tOptex go to the game's copy (0x004296c8). 0x0070f100 is not a second
 // copy: it is tResourceGuard's destructor, which expands tOptex's inline. Short of exact.
+// FUNCTION: STARFLEETOP 0x004295af
 // FUNCTION: STARFLEETOP 0x004295d0
 tClientCharacter::~tClientCharacter()
 {

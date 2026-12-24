@@ -40,7 +40,7 @@ class	tNativeThread
 	public:
 		tNativeThread( void ) : f04( 0 ), f08( 0 ), f0c( 1 ), f0d( 0 ) {}
 		tNativeThread( tClientThread* thread, long freq ) : f04( (long)thread ), f08( freq ), f0c( 0 ), f0d( 0 ) {}
-		virtual		~tNativeThread	( void ) {}
+		virtual		~tNativeThread	( void );
 		// Slot 1 hands control to another native thread; tCoopThreadPart::mSwitchTo calls it and
 		// twNativeThread overrides it.
 		virtual		void	mGotoThread	( tNativeThread* thread );
@@ -54,6 +54,13 @@ class	tNativeThread
 		void*			f10;
 		unsigned long	f14;
 };
+
+// MATCH-ONLY: the class's own empty inline destructor, written out of the class so that the
+// deleting destructor can carry its claim.
+// FUNCTION: STARFLEETOP 0x00641300
+inline tNativeThread::~tNativeThread( void )
+{
+}
 
 // HYPOTHESIS: 0x48 bytes with a vtable, from the array of 100 that tCoopThreadPart embeds at +0x10.
 class	tCoopThread

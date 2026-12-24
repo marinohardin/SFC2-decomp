@@ -5,6 +5,70 @@
 
 extern "C" int atexit(void (*func)(void));
 
+// HYPOTHESIS: the deleting destructor of an unnamed class; fn_0072d270 is its destructor.
+struct fn_0072d150_type
+{
+	void fn_0072d270();
+	fn_0072d150_type *fn_0072d150( unsigned char flags );
+};
+
+// FUNCTION: STARFLEETOP 0x0072d150
+fn_0072d150_type *fn_0072d150_type::fn_0072d150( unsigned char flags )
+{
+	fn_0072d270();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
+// HYPOTHESIS: the deleting destructor of an unnamed class; fn_00722c10 is its destructor.
+struct fn_0072d210_type
+{
+	void fn_00722c10();
+	fn_0072d210_type *fn_0072d210( unsigned char flags );
+};
+
+// FUNCTION: STARFLEETOP 0x0072d210
+fn_0072d210_type *fn_0072d210_type::fn_0072d210( unsigned char flags )
+{
+	fn_00722c10();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
+// HYPOTHESIS: the deleting destructor of an unnamed class; fn_0072a330 is its destructor.
+struct fn_0072d230_type
+{
+	void fn_0072a330();
+	fn_0072d230_type *fn_0072d230( unsigned char flags );
+};
+
+// FUNCTION: STARFLEETOP 0x0072d230
+fn_0072d230_type *fn_0072d230_type::fn_0072d230( unsigned char flags )
+{
+	fn_0072a330();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
+// HYPOTHESIS: the deleting destructor of an unnamed class; fn_0072a340 is its destructor.
+struct fn_0072d250_type
+{
+	void fn_0072a340();
+	fn_0072d250_type *fn_0072d250( unsigned char flags );
+};
+
+// FUNCTION: STARFLEETOP 0x0072d250
+fn_0072d250_type *fn_0072d250_type::fn_0072d250( unsigned char flags )
+{
+	fn_0072a340();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 

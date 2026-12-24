@@ -21,6 +21,7 @@
 
 
 
+// FUNCTION: STARFLEETOP 0x00594ab9
 // FUNCTION: STARFLEETOP 0x00594ad5
 nAsyncCharacterProcedures::tGetCharacterPosition::~tGetCharacterPosition()
 {

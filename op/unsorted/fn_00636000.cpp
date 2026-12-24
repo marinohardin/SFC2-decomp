@@ -9,6 +9,14 @@ void fn_emit_tCookie_assign( tCookie &cookie, const tCookie &other )
 }
 #pragma inline_depth()
 
+// MATCH-ONLY: the original's instance of tPathIterator's copy constructor (0x00636040) is the
+// compiler's copy of the inline function in Tiger/tgfsys.h; with inline expansion off, a copy makes
+// this unit emit it. Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_tPathIterator_copy( tPathIterator &iterator )
+{ tPathIterator copy( iterator ); }
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x00636080 ??4tCookie@@QAEAAV0@ABV0@@Z
 
 // FUNCTION: STARFLEETOP 0x00636770

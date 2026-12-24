@@ -112,6 +112,8 @@ namespace nStoredProcedureArguments
 			virtual	void StreamIn( nDataStore::tInput& input );
 
 			std::vector<tShip> m_10;
+
+			tTransactionUpdateStoresResponse();
 		};
 
 		tTransactionUpdateStoresRequest();

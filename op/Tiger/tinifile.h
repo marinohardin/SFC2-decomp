@@ -29,7 +29,7 @@ public:
     static tBasicFile* mNewBasicFile();
 
 protected:
-    virtual ~tINIFile() {}
+    virtual ~tINIFile();
 
 public:
     // HYPOTHESIS: the slots the exe's tINIFile vtable leaves pure
@@ -40,6 +40,13 @@ public:
 
     fn_BasicFileFactory mCreateStream; // HYPOTHESIS: a factory for the stream the file is read through; the name is ours
 };
+
+// MATCH-ONLY: the class's own empty inline destructor, written out of the class so that the
+// deleting destructor can carry its claim.
+// FUNCTION: STARFLEETOP 0x0062c770
+inline tINIFile::~tINIFile()
+{
+}
 
 // HYPOTHESIS: the abstract section interface; the exe has its type name but no vtable or
 // destructor of its own, so it declares only pure virtual members. The order is the exe's

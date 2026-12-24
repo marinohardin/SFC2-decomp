@@ -145,3 +145,47 @@ void fn_005faf4d(int a1, int a2, int a3, fn_005fad13_owner * a4)
 {
 	a4->fn_005fad13(a1, a2, a3);
 }
+
+#include <map>
+
+// HYPOTHESIS: the operator[] of the map from string to int whose tree insert is 0x005fb2cd.
+class fn_005faf63_map
+{
+public:
+	typedef std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn,
+		std::less<std::string>, std::allocator<int> > tTree;
+
+	int& fn_005faf63(const std::string& key);
+
+	tTree m_0x00;
+};
+
+// FUNCTION: STARFLEETOP 0x005faf63
+int& fn_005faf63_map::fn_005faf63(const std::string& key)
+{
+	tTree::_Pairib r = m_0x00.insert(tTree::value_type(key, 0));
+	return (*r.first).second;
+}
+
+// Defined in unsorted/fn_005FB000.cpp.
+template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::iterator std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::erase( iterator _F, iterator _L );
+
+// The game's out-of-line copy of the library's tree destructor for the tree of 0x005fb14e.
+// FUNCTION: STARFLEETOP 0x005fafd2
+template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::~_Tree()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+typedef std::map<std::string, int>::_Imp fn_005fafd2_type;
+#pragma inline_depth(0)
+void fn_005fafd2_use( fn_005fafd2_type* tree )
+{
+	tree->fn_005fafd2_type::~fn_005fafd2_type();
+}
+#pragma inline_depth()

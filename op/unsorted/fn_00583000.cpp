@@ -20,6 +20,45 @@ int fn_00583281_owner::fn_00583281(int a1)
 	return fn_005835f2(m_8, 1, a1);
 }
 
+#include "Common/Thread/SingleAccessWrapper.h"
+
+class tObject_005391b0;
+
+// MATCH-ONLY: the destructor restated with throw(), as unsorted/fn_0059A000.cpp does: the original
+// stores no try state before calling it. Its body is the one at 0x004296c8.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// HYPOTHESIS: a pointer at +0 and a tOptex at +4 whose cleanup is the Delete of
+// tSingleAccessWrapper<tObject_005391b0> (0x005ff84a).
+class fn_00583855_object
+{
+public:
+	~fn_00583855_object();
+
+	tObject_005391b0 *m_00;
+	tOptex m_04;
+};
+
+// FUNCTION: STARFLEETOP 0x00583855
+fn_00583855_object::~fn_00583855_object()
+{
+	((tSingleAccessWrapper<tObject_005391b0> *)this)->Delete();
+}
+
 #include <new>
 
 #include "unsorted/tMissionProfile.h"

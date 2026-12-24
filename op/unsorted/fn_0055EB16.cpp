@@ -3,6 +3,16 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <new>
+#include "unsorted/tNotify.h"
+
+// HYPOTHESIS: the library's _Construct for a tNotify element.
+// FUNCTION: STARFLEETOP 0x0055ece2
+void fn_0055ece2(tNotify* _P, const tNotify& _V)
+{
+	new ((void*)_P) tNotify(_V);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0055ee52_owner
 {

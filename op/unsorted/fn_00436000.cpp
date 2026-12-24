@@ -216,11 +216,20 @@ tCountMap<tPath,twPath,std::less<tPath> >::tCountMap()
 // out-of-line copy of mDeleteAll placed after this function.
 // FUNCTION: STARFLEETOP 0x004363b3
 // FUNCTION: STARFLEETOP 0x004363a8
-template <>
+template <> inline
 tSafeArray<tClassTrackingInfo>::~tSafeArray()
 {
 	mDeleteAll();
 }
+
+// MATCH-ONLY: never called; the destructor is inline, so the deleting form expands it, and this
+// makes VC6 emit the out-of-line copy (0x004363a8).
+#pragma inline_depth(0)
+void fn_004363a8_use( tSafeArray<tClassTrackingInfo>* array )
+{
+	array->tSafeArray<tClassTrackingInfo>::~tSafeArray();
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: the handle check of the same array, out of line after mDeleteAll; the layout and
 // the signed 16-bit use-count compare match tSafeArray's other inlined checks. No symbol names it.

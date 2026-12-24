@@ -5,6 +5,33 @@
 
 #include "unsorted/tMetaClientHelpListPanelCreator.h"
 
+// The SDK's template bodies, which Common/MemberCallback.h leaves to the units that instantiate
+// them.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// Inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is claimed in
+// tClientCharacter.cpp.
+// MATCH-ONLY: the original sets no unwind state before the guard's release; the SDK declares no
+// throw().
+inline void tOptex::Leave() throw()
+{
+    if( fUse != tThreadState::kIgnoreThreadObject ) {
+        if( fUseCriticalSections ) {
+            ::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+        } else if( --fpSharedInfo->fRecurseCount > 0 ) {
+            ::InterlockedDecrement( &fpSharedInfo->fLockCount );
+        } else {
+            fpSharedInfo->fThreadId = 0;
+            if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+                ::SetEvent( fEvent );
+        }
+    }
+}
+
 // MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.
 inline tOptex::tGuard::~tGuard()
 {
@@ -29,4 +56,25 @@ tMetaClientHelpListPanel::~tMetaClientHelpListPanel()
     {
         delete field_15c;
     }
+}
+
+// FUNCTION: STARFLEETOP 0x00605466
+void tMetaClientHelpListPanel::fn_slot4()
+{
+    tOptex::tGuard guard( &field_b8 );
+    fn_0071b620( 2,new tMemberCallback<tMetaClientHelpListPanel,nSwitch::tAsyncProcedure**>( this, &tMetaClientHelpListPanel::fn_00605508 ) );
+}
+
+struct fn_0060810e_entry;
+
+// HYPOTHESIS: a global optex guards the table answered below; the original's names are not known.
+extern tOptex g_00c3a2a0;
+extern fn_0060810e_entry g_0087b250;
+
+// FUNCTION: STARFLEETOP 0x006054cd
+fn_0060810e_entry* fn_006054cd()
+{
+    tOptex::tGuard guard( &g_00c3a2a0 );
+
+    return &g_0087b250;
 }

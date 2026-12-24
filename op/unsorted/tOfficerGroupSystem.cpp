@@ -4,6 +4,12 @@
 #include "unsorted/tOfficerGroupSystem.h"
 
 
+// FUNCTION: STARFLEETOP 0x0043a8d4
+// FUNCTION: STARFLEETOP 0x0043a8f0
+tOfficerGroupSystem::~tOfficerGroupSystem()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0043a8fb
 // HYPOTHESIS: per-frame update; accumulates elapsed time in field_50 and, once per interval,
 // hands the sum to each officer system.

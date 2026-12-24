@@ -5,6 +5,7 @@
 
 #include <functional>
 #include <map>
+#include <new>
 #include <vector>
 
 #include "Common/Thread/SingleAccessWrapper.h"
@@ -281,6 +282,19 @@ template<> std::_Tree<long, fn_00571ade_pair, fn_005ca8ad_kfn, std::less<long>, 
 	return ( _P );
 }
 
+// The subtree erase of that tree; a node's value sits at +0xc.
+// FUNCTION: STARFLEETOP 0x005cab18
+void fn_005ca79e_tree::fn_005cab18(fn_005ca79e_node* node)
+{
+	for (fn_005ca79e_node* next = node; next != m_nil; node = next)
+	{
+		fn_005cab18(next->right);
+		next = next->left;
+		((fn_00571ade_pair*)((char*)node + 0xc))->~fn_00571ade_pair();
+		::operator delete(node);
+	}
+}
+
 // HYPOTHESIS: another instantiation of the SDK's tSingleAccessWrapper destructor, whose Delete is
 // shared with the one at 0x005bd28c through identical code folding; the instantiation written
 // here is arbitrary.
@@ -290,6 +304,28 @@ template<> std::_Tree<long, fn_00571ade_pair, fn_005ca8ad_kfn, std::less<long>, 
 template<> tSingleAccessWrapper<int>::~tSingleAccessWrapper()
 {
 	reinterpret_cast<tSingleAccessWrapper<std::vector<tChatChannel> >*>(this)->Delete();
+}
+
+// HYPOTHESIS: a reduced declaration of the vector of pointers whose copy constructor is
+// 0x00571b81 (unsorted/fn_00571000.cpp).
+struct fn_00571b81_vector
+{
+	fn_00571b81_vector(const fn_00571b81_vector& x);
+	char m_00[0x10];
+};
+
+// HYPOTHESIS: a 4-byte key and that vector, as a tree's value.
+struct fn_005cad11_value
+{
+	long m_00;
+	fn_00571b81_vector m_04;
+};
+
+// HYPOTHESIS: the library's construct helper held out of line for this value, as 0x005a2162.
+// FUNCTION: STARFLEETOP 0x005cad11
+void fn_005cad11(fn_005cad11_value* dest, const fn_005cad11_value& src)
+{
+	new ((void*)dest) fn_005cad11_value(src);
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.

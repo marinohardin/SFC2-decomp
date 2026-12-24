@@ -16,6 +16,7 @@
 namespace nSwitch { class tUniqueNameReplaced : public nDataStore::tStreamable
 	{
 	public:
+		tUniqueNameReplaced* scalar_deleting_destructor( unsigned char flags );
 		virtual void StreamOut( nDataStore::tOutput& output ) const;	// 0x0072ea70
 		virtual void StreamIn( nDataStore::tInput& input );	// 0x0072eaa0
 

@@ -50,6 +50,8 @@ namespace nStoredProcedureArguments
 	public:
 		// 0x005556cc
 		tCharacterResponse();
+		// HYPOTHESIS: 0x005556cc passes one argument to tResponse, as the other responses do.
+		tCharacterResponse( int32 param_1 );
 		// The destructor is implicit: tLogOnCharacter's destructor (0x0059763d) inlines it
 		// with no vtable store, destroying the tClientCharacter at +0x10 and then calling
 		// tResponse's destructor. 0x00555724 is its out-of-line copy.

@@ -31,6 +31,8 @@ public:
 	// HYPOTHESIS: vtable slot 1, tStreamable's StreamOut (the exe's vtable 0x007b084c shares
 	// the body 0x0054e0af with tHexPoint's).
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
+	// HYPOTHESIS: reads the two coordinates from the stream; the exe's vtable names it.
+	void fn_005b6a41( nDataStore::tInput& input );
 };
 
 #endif

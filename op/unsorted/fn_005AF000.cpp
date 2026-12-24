@@ -190,11 +190,11 @@ template<> fn_005af139_object* std::vector<fn_005af139_object>::erase( fn_005af1
 	return (_F);
 }
 
-// HYPOTHESIS: the element type whose copy constructor is 0x005aeb4d; not identified.
-struct fn_005aeb4d_element
-{
-	fn_005aeb4d_element( const fn_005aeb4d_element& other );
-};
+#include "unsorted/fn_005aeb4d_element.h"
+
+
+
+
 
 namespace std
 {

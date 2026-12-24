@@ -35,7 +35,7 @@ public:
         m71 = 0xff;
         m72 = 'R';
     }
-    virtual ~tTagInfo() {}
+    virtual ~tTagInfo();
 
     // HYPOTHESIS: vtable slot 1, after the destructor, as tFormatTag::mGetString calls it
     virtual tString mGetString(tFormatTag* tag) = 0;
@@ -52,6 +52,13 @@ protected:
     unsigned char m71;
     char m72;
 };
+
+// MATCH-ONLY: the class's own empty inline destructor, written out of the class so that the
+// deleting destructor can carry its claim.
+// FUNCTION: STARFLEETOP 0x0062dcd0
+inline tTagInfo::~tTagInfo()
+{
+}
 
 // HYPOTHESIS: 0xac bytes; vtable order from the tag classes' virtual functions
 class tFormatTag : public tTagInfo {
@@ -95,6 +102,8 @@ public:
     virtual tString mGetString(tFormatTag* tag);
     virtual iTruth mValidate();
     virtual void mAddCopy(tFormatStr* str);
+    // MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+    tIntTag* fn_0062dd80(unsigned int flags);
 
 protected:
     virtual void mSetGroupSpec(signed char count, tTagToken* tokens);

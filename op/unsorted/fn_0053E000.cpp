@@ -7,6 +7,31 @@
 
 #include "unsorted/tCharacterScore.h"
 
+#include "Common/Database/DatabaseID.h"
+
+// MATCH-ONLY: the library's copy constructor of std::vector< nDatabase::tID > (0x10-byte elements),
+// written out as for the one below.
+// FUNCTION: STARFLEETOP 0x0053e07f
+template<>
+std::vector< nDatabase::tID >::vector( const std::vector< nDatabase::tID >& x )
+	: allocator( x.allocator )
+{
+	_First = allocator.allocate( x.size(), (void*)0 );
+	nDatabase::tID* last = x._Last;
+	nDatabase::tID* src = x._First;
+	nDatabase::tID* dst = _First;
+	for( ; src != last; ++dst, ++src )
+		std::_Construct( dst, *src );
+	_Last = dst;
+	_End = dst;
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the copy constructor above out of line.
+std::vector< nDatabase::tID > fn_0053e07f_use( const std::vector< nDatabase::tID >& x )
+{
+	return x;
+}
+
 // MATCH-ONLY: the library's copy constructor of std::vector< tCharacterScore > (0x20-byte
 // elements), written out as the instance's explicit specialization so that it has source lines here.
 // 0x0053e4e3 is the library's _Construct for the element.

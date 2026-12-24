@@ -34,6 +34,7 @@ typedef char nSwitch_tFindUniqueName_size_is_0x48[ sizeof( nSwitch::tFindUniqueN
 namespace nSwitch { class tFindUniqueName::tResponse : public nDataStore::tStreamable
 	{
 	public:
+		tResponse* scalar_deleting_destructor( unsigned char flags );
 		virtual void StreamOut( nDataStore::tOutput& output ) const;	// 0x0072ea70
 		virtual void StreamIn( nDataStore::tInput& input );	// 0x0072eaa0
 

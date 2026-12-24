@@ -34,10 +34,44 @@ fn_0048589c_Lock::fn_0048589c_Lock()
 }
 
 #include <map>
+#include <string>
 #include <utility>
 
 #include "unsorted/fn_00486000_value.h"
 #include "unsorted/tHexPoint.h"
+
+#include "Common/Thread/SingleAccessWrapper.h"
+
+// The game's out-of-line copies of the SDK's Delete, for a wrapped std::map<std::string, double> and
+// std::map<std::string, float> (their _Tree destructors are 0x004859bc and 0x00485d47).
+// MATCH-ONLY: written as specializations so the bodies sit in this unit; with inline expansion off,
+// the map's destructor is called, as the original calls it. Depth 1 expands delete itself but not
+// the destructor under it.
+#pragma inline_depth(1)
+// FUNCTION: STARFLEETOP 0x004858f3
+template<> void tSingleAccessWrapper<std::map<std::string, double> >::Delete()
+{
+	fPointerOptex.Enter();
+	if( fpPointer )
+	{
+		delete fpPointer;
+		fpPointer = NULL;
+	}
+	fPointerOptex.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x00485924
+template<> void tSingleAccessWrapper<std::map<std::string, float> >::Delete()
+{
+	fPointerOptex.Enter();
+	if( fpPointer )
+	{
+		delete fpPointer;
+		fpPointer = NULL;
+	}
+	fPointerOptex.Leave();
+}
+#pragma inline_depth()
 
 // The increment of the tree of std::map<std::pair<int, int>, tHexPoint> (0x00485d0b).
 typedef std::map<std::pair<int, int>, tHexPoint>::_Imp fn_00485d0b_tree;
@@ -76,6 +110,28 @@ public:
 	char m_0c[4];
 	long m_size;
 };
+
+// The game's out-of-line copy of the library's tree destructor for std::map<std::string, double>.
+// MATCH-ONLY: the range erase is called by the name of its stand-in class above.
+// FUNCTION: STARFLEETOP 0x004859bc
+template<> std::_Tree<std::string, std::pair<const std::string, double>, std::map<std::string, double>::_Kfn, std::less<std::string>, std::allocator<double> >::~_Tree()
+{
+	fn_004859f4_tree* tree = (fn_004859f4_tree*)this;
+	tree->fn_004859f4( tree->begin(), fn_004859f4_tree::iterator(tree->m_head) );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+typedef std::map<std::string, double>::_Imp fn_004859bc_type;
+#pragma inline_depth(0)
+void fn_004859bc_use( fn_004859bc_type* tree )
+{
+	tree->fn_004859bc_type::~fn_004859bc_type();
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x004859f4
 fn_004859f4_tree::iterator fn_004859f4_tree::fn_004859f4(iterator first, iterator last)
@@ -133,6 +189,28 @@ public:
 	char m_0c[4];
 	long m_size;
 };
+
+// The game's out-of-line copy of the library's tree destructor for std::map<std::string, float>.
+// MATCH-ONLY: the range erase is called by the name of its stand-in class above.
+// FUNCTION: STARFLEETOP 0x00485d47
+template<> std::_Tree<std::string, std::pair<const std::string, float>, std::map<std::string, float>::_Kfn, std::less<std::string>, std::allocator<float> >::~_Tree()
+{
+	fn_00485d7f_tree* tree = (fn_00485d7f_tree*)this;
+	tree->fn_00485d7f( tree->begin(), fn_00485d7f_tree::iterator(tree->m_head) );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+typedef std::map<std::string, float>::_Imp fn_00485d47_type;
+#pragma inline_depth(0)
+void fn_00485d47_use( fn_00485d47_type* tree )
+{
+	tree->fn_00485d47_type::~fn_00485d47_type();
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00485d7f
 fn_00485d7f_tree::iterator fn_00485d7f_tree::fn_00485d7f(iterator first, iterator last)

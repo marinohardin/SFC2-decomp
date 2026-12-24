@@ -17,6 +17,9 @@ public:
 
 	virtual void Callback( tnResult result );
 	virtual void operator()( tnResult result );
+	// MATCH-ONLY: the compiler's deleting destructor, written out as a member where the
+	// original's copy is rebuilt.
+	tMemberCallback* scalar_deleting_destructor( unsigned char flags );
 
 protected:
 	tnMemberClass* fpMemberClass;

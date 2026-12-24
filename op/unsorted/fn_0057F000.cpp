@@ -64,7 +64,31 @@ struct fn_0057f8d2_tree
 	// HYPOTHESIS: _Erase(node).
 	void fn_0057f9e1(node *_X);
 	iterator fn_0057f8d2(iterator _F, iterator _L);
+	// HYPOTHESIS: the destructor, as std::_Tree's.
+	~fn_0057f8d2_tree();
 };
+
+// FUNCTION: STARFLEETOP 0x0057f877
+fn_0057f8d2_tree::~fn_0057f8d2_tree()
+{
+	fn_0057f8d2(begin(), end());
+	::operator delete(_Head);
+	_Head = 0, _Size = 0;
+	::operator delete(_Nil);
+	_Nil = 0;
+}
+
+// MATCH-ONLY: declares the specialization of the tree insert (0x0057f946, below) before its use.
+template<> std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::_Pairib std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::insert( const value_type& _V );
+
+// The library's map insert (<map>).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0057f8af
+template<> std::map<int, long>::_Pairib std::map<int, long>::insert( const value_type& _X )
+{
+	_Imp::_Pairib _Ans = _Tr.insert( _X );
+	return (_Pairib( _Ans.first, _Ans.second ));
+}
 
 // FUNCTION: STARFLEETOP 0x0057f8d2
 fn_0057f8d2_tree::iterator fn_0057f8d2_tree::fn_0057f8d2(iterator _F, iterator _L)
@@ -112,6 +136,23 @@ template<> std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn
 void fn_0057f946_use( std::map<int, long>* tree, const std::map<int, long>::value_type& value )
 {
 	tree->insert( value );
+}
+
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit map's insert (0x0057f8af).
+#pragma inline_depth(0)
+void fn_0057f8af_use( std::map<int, long>* tree, const std::map<int, long>::value_type& value )
+{
+	tree->insert( value );
+}
+#pragma inline_depth()
+
+// FUNCTION: STARFLEETOP 0x0057f9e1
+void fn_0057f8d2_tree::fn_0057f9e1(node *_X)
+{
+	for (node *_Y = _X; _Y != _Nil; _X = _Y)
+		{fn_0057f9e1(_Y->_Right);
+		_Y = _Y->_Left;
+		::operator delete(_X); }
 }
 
 // MATCH-ONLY: the cast below names the folded Done (0x005f4352) by its one symbol, declared in

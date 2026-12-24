@@ -18,6 +18,8 @@ class tETrait_ElectricSpark : public tETrait
 {
 public:
     virtual ~tETrait_ElectricSpark();
+    // MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+    tETrait_ElectricSpark* scalar_deleting_destructor( unsigned char flags );
     virtual void vfunction3(void *a);
     virtual void vfunction4();
     virtual int vfunction5(int aMode, tPoint3 *aPoint, float *aValue);

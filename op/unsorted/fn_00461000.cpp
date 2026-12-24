@@ -58,6 +58,26 @@ public:
 	class tServerInfo;
 };
 
+#include "Common/MemberCallback.h"
+
+// MATCH-ONLY: single inheritance gives the four-byte member pointer the original copies.
+namespace tState_Namespace_CampaignSelector { class __single_inheritance tState_CampaignSelector; }
+
+// HYPOTHESIS: the SDK's CreateCallback helper with the constructor inlined, as at 0x0057aab3
+// (unsorted/fn_0057A000.cpp); the object comes back through a hidden return pointer.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// FUNCTION: STARFLEETOP 0x004612f3
+template< typename tParam, typename tClass >
+tMemberCallback< tClass, tParam > CreateCallback( tClass* object, void (tClass::*func)( tParam result ) )
+{
+	return 	tMemberCallback< tClass, tParam >( object, func );
+}
+
 // The SDK's template body, which Common/Callback.h leaves to the units that instantiate it.
 template< typename tnResult >
 tCallback<tnResult>::~tCallback()
@@ -69,3 +89,17 @@ tCallback<tnResult>::~tCallback()
 
 // MATCH-ONLY: serves the function above, which VC6 emits with the class's vftable.
 template class tCallback< const tServerListAquisition::tServerInfo& >;
+
+// MATCH-ONLY: the SDK's template destructor, written out as this instance's explicit
+// specialization so that its annotations name the one instance. Its body (storing the base
+// vtable) is the same as ~tCallback's, which the analysis names at 0x00461312.
+// FUNCTION: STARFLEETOP 0x00461450
+// FUNCTION: STARFLEETOP 0x00461312
+template<>
+tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& >::~tMemberCallback()
+{}
+
+// MATCH-ONLY: serves 0x00461450, which VC6 emits with the class's vftable.
+template class tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& >;
+
+template tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& > CreateCallback( tState_Namespace_CampaignSelector::tState_CampaignSelector* object, void (tState_Namespace_CampaignSelector::tState_CampaignSelector::*func)( const tServerListAquisition::tServerInfo& result ) );

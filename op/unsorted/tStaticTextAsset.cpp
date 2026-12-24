@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tStaticTextAsset.cpp
-// Functions: 0x0067bc30 to 0x0067bd20, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+
+#include "unsorted/tAsset.h"
+
+// MATCH-ONLY: the original expands the base destructor into this class's; not claimed.
+inline tBoundAsset::~tBoundAsset()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0067bd00
+// FUNCTION: STARFLEETOP 0x0067bd20
+tStaticTextAsset::~tStaticTextAsset()
+{
+}

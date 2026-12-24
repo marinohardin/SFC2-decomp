@@ -48,6 +48,7 @@ public:
 	iterator fn_005e9797(iterator first, iterator last);
 	iterator fn_005ea1fe(iterator p);
 	void fn_005ea469(tNode *x);
+	void fn_005e93c2();
 	void fn_00556fd0(tNode *x);
 	void fn_00558526(tNode *x);
 	iterator begin() { return iterator(m_head->m_left); }

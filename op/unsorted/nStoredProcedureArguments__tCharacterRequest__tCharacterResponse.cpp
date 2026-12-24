@@ -5,6 +5,12 @@
 
 #include "unsorted/nAsyncCharacterProcedures__tLogOnCharacter.h"
 
+// FUNCTION: STARFLEETOP 0x005556cc
+nStoredProcedureArguments::tCharacterRequest::tCharacterResponse::tCharacterResponse( int32 param_1 )
+	: tResponse( param_1 )
+{
+}
+
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
 typedef nStoredProcedureArguments::tCharacterRequest::tCharacterResponse fn_00555724_Response;
 

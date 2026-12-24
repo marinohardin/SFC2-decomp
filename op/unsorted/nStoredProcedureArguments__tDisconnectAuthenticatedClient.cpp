@@ -11,6 +11,17 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/nStoredProcedureArguments__tDisconnectAuthenticatedClient.h"
 
+// FUNCTION: STARFLEETOP 0x0055f701
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
+// it is written out as a member.
+nStoredProcedureArguments::tDisconnectAuthenticatedClient* nStoredProcedureArguments::tDisconnectAuthenticatedClient::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tDisconnectAuthenticatedClient::~tDisconnectAuthenticatedClient();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // FUNCTION: STARFLEETOP 0x0055f7b4
 void nStoredProcedureArguments::tDisconnectAuthenticatedClient::StreamOut( nDataStore::tOutput& output ) const
 {

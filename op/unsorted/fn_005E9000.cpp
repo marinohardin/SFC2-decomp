@@ -59,6 +59,18 @@ void fn_005e907e_object::fn_005e907e( long arg )
 
 
 
+// HYPOTHESIS: that tree's destructor body: the range erase of everything, then the head and the
+// nil node are freed.
+// FUNCTION: STARFLEETOP 0x005e93c2
+void tTree_005ea14b::fn_005e93c2()
+{
+	fn_005e9797(begin(), iterator(m_head));
+	::operator delete(m_head);
+	m_head = 0, m_size = 0;
+	::operator delete(m_nil);
+	m_nil = 0;
+}
+
 // HYPOTHESIS: the range erase of the tree whose single-node erase is 0x005e98a6 (declared
 // again below).
 class fn_005e9425_tree

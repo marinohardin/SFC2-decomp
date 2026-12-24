@@ -32,8 +32,8 @@ tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTensionVector( const
 }
 
 // 0x0042743e is tPoliticalTensionVector's implicit destructor: the original declares none, and
-// the compiler-generated one stores no vtable. It has no source line of its own, so it is not
-// written here.
+// the compiler-generated one stores no vtable. It has no source line of its own.
+// FUNCTION: STARFLEETOP 0x0042743e ??1tPoliticalTensionVector@tPoliticalTensionMatrix@@UAE@XZ
 //
 //
 //
@@ -591,6 +591,14 @@ tPlayingTeamInfo::tPlayingTeamInfo( const tPlayingTeamInfo& source )
 	  field_0x4c( source.field_0x4c ),
 	  field_0x50( source.field_0x50 ),
 	  field_0x54( source.field_0x54 )
+{
+}
+
+// MATCH-ONLY: tID's destructor (0x006fa430) is written here, not with its constructor in
+// fn_006FA000.cpp, whose profile makes a different deleting destructor.
+// FUNCTION: STARFLEETOP 0x00427b7a
+// FUNCTION: STARFLEETOP 0x006fa430
+nDatabase::tID::~tID()
 {
 }
 

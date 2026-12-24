@@ -5,6 +5,15 @@
 
 #include "Common/Callback.h"
 #include "unsorted/tServerManager.h"
+#include "unsorted/tCampaignInfo.h"
+#include <new>
+
+// HYPOTHESIS: the library's _Construct for a tCampaignInfo element.
+// FUNCTION: STARFLEETOP 0x0047e10f
+void fn_0047e10f(tCampaignInfo* _P, const tCampaignInfo& _V)
+{
+	new ((void*)_P) tCampaignInfo(_V);
+}
 
 // The SDK's template body, which Common/Callback.h leaves to the units that instantiate it.
 template< typename tnResult >

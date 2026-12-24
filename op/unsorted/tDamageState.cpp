@@ -3,6 +3,12 @@
 #include "unsorted/tShip.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+// FUNCTION: STARFLEETOP 0x00450e04
+tDamageState::tDamageState( const tDamageState& source )
+{
+	fn_00450e41( source );
+}
+
 // HYPOTHESIS: free __stdcall functions (both pop their argument); the argument's type is not
 // known, and neither function has a name or class in the symbol table.
 bool __stdcall fn_00450e9c( int param_1 );

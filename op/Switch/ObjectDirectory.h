@@ -31,6 +31,7 @@ namespace nSwitch
 		// itself, and keeps the second in +0xbc.
 		tObjectDirectory( tDataHandler *owner );
 		virtual ~tObjectDirectory();		// slot 10, STARFLEETOP 0x00727d00 (deleting)
+		tObjectDirectory* scalar_deleting_destructor( unsigned char flags );
 
 		// Slots 0 to 10 are tDataHandler's; this class replaces slot 5 and the destructor.
 		// Slot 5 (0x0072a2f0) is an asserting body in ObjectDirectory.cpp, line 0x27b.

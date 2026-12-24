@@ -6,12 +6,61 @@
 #include "unsorted/fn_0090be9c_type.h"
 #include "Source/entity/entity_physical.h"
 #include "Tiger/tcrandsequence.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/fn_004e20f4_field2c_type.h"
+#include "unsorted/fn_004e2b02_ship_type.h"
+#include "unsorted/tObject_0092deb4.h"
 
 extern tEntityMgr g_008e1060;
 extern tCRandomSequence g_0090be68;
 // The original loads these two from memory: 1.0f and 2.0f.
 extern const float g_007a679c;
 extern const float g_007a67a0;
+
+extern double g_0079a148;
+// HYPOTHESIS: a flag under which each shot is reported through 0x004d8916.
+extern bool g_0092eabd;
+void fn_004d8916(int param_1, int param_2, float param_3, int param_4, int param_5);
+
+// HYPOTHESIS: returns the damage of a shot, as tFusionCannon's does. The step adjustment
+// comes from slot 111 with the ship's own ID when the ship passes the 0x00419c87 test.
+// FUNCTION: STARFLEETOP 0x004da331
+int tDisruptorTube::fn_004da331()
+{
+	fn_0090be9c_type *source = g_0090be9c;
+	int step = 1 - (int)(source->vfunction7() * g_0079a148 / source->field_20);
+	float range = ((fn_004e20f4_field2c_type *)field_2c)->vfunction108(field_f4, 0);
+	tEntityShip *ship = (tEntityShip *)vfunction33();
+	int shift;
+	if (ship && ship->fn_00419c87())
+	{
+		fn_004e20f4_field2c_type *systems = (fn_004e20f4_field2c_type *)field_2c;
+		shift = systems->vfunction111(systems, ship->vfunction12());
+	}
+	else
+		shift = ((fn_004e20f4_field2c_type *)field_2c)->vfunction110(0);
+	step += shift;
+	fn_004e5958_slot78_type *slot78 = ((fn_004e20f4_field2c_type *)field_2c)->vfunction78();
+	if (step > 1 && slot78 != 0 && slot78->vfunction100() == 5)
+		step--;
+	if (vfunction35() && !gObject_0092deb4->vfunction57() && gObject_0092deb4->vfunction27() == 0 && step > 1)
+		step--;
+	int damage = fn_004da651(step, range);
+	if (g_0092eabd)
+	{
+		fn_004e2b02_ship_type *owner = (fn_004e2b02_ship_type *)vfunction33();
+		int shipID = -1;
+		if (owner != 0)
+			shipID = owner->field_1c;
+		// MATCH-ONLY: the cast; 0x004d8916 is claimed with its text parameter as an int.
+		fn_004d8916(shipID, fTarget, field_f4, damage, (int)"Disruptor");
+	}
+	// HYPOTHESIS: the entity is read as the ship type whose slot 31 (offset 0x7c) is the test.
+	fn_004e2b02_ship_type *target = (fn_004e2b02_ship_type *)g_008e1060.fn_0042496f(fTarget);
+	if (target != 0 && target->vfunction32())
+		damage = vfunction101(damage, fTarget);
+	return damage;
+}
 
 // HYPOTHESIS: sends the create messages of a shot's three bolts, 75 apart in time and delayed by
 // the angle 0x004d786e gives (param_1) and a roll of one to six; the first carries the damage and
