@@ -47,11 +47,31 @@ public:
 	char pad00[0x70];
 };
 
+// HYPOTHESIS: the 0x48-byte object built at the call site; the symbol table calls its constructor
+// (0x005cf50a) the tMemberCallback of nAsyncSecurityProcedures::tChallengeClient. Real name and header unknown.
+class fn_005cf50a_callback {
+public:
+	fn_005cf50a_callback( void* a );
+	char pad00[0x48];
+};
+
+// HYPOTHESIS: the 0x48-byte object built at the call site; the symbol table calls its constructor
+// (0x005cf748) the tMemberCallback of nAsyncSecurityProcedures::tDisconnectAuthenticatedClient. Real name and
+// header unknown.
+class fn_005cf748_callback {
+public:
+	fn_005cf748_callback( void* a );
+	char pad00[0x48];
+};
+
 // HYPOTHESIS: a class with a tOptex at +0xb8 whose methods create a callback object under that lock;
 // its name is not recovered.
 class fn_005d0689_owner {
 public:
 	void fn_005d0689( fn_005cf967_callback** out );
+	// HYPOTHESIS: the next two are taken to be members of the same class.
+	void fn_005d06f2( fn_005cf50a_callback** out );
+	void fn_005d075b( fn_005cf748_callback** out );
 	unsigned char fn_005d0689_pad0[ 0xb8 ];
 	tOptex fAccess;
 	unsigned char fn_005d0689_padcc[ 4 ];
@@ -63,4 +83,18 @@ void fn_005d0689_owner::fn_005d0689( fn_005cf967_callback** out )
 {
 	tOptex::tGuard guard( &fAccess );
 	*out = new fn_005cf967_callback( field_d0 );
+}
+
+// FUNCTION: STARFLEETOP 0x005d06f2
+void fn_005d0689_owner::fn_005d06f2( fn_005cf50a_callback** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new fn_005cf50a_callback( field_d0 );
+}
+
+// FUNCTION: STARFLEETOP 0x005d075b
+void fn_005d0689_owner::fn_005d075b( fn_005cf748_callback** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new fn_005cf748_callback( field_d0 );
 }
