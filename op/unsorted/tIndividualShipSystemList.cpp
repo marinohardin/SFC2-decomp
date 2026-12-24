@@ -171,10 +171,10 @@ float tIndividualShipSystemList::vfunction30( float param_1, float* param_2, flo
 float tIndividualShipSystemList::vfunction32(int param_1)
 {
     if (param_1 == 0)
-        return m510.m18;
+        return m510;
     else if (param_1 == 2)
-        return m480.m18;
+        return m480;
     else if (param_1 == 3)
-        return m4c8.m18;
+        return m4c8;
     return 0.0f;
 }
