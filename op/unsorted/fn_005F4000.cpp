@@ -5,6 +5,27 @@
 
 extern "C" int atexit(void (*func)(void));
 
+#include "unsorted/tAccessPointer_0060422e.h"
+
+// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), as in unsorted/fn_005EA000.cpp;
+// without it the build stores an unwind state the original does not.
+inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }
+
+// HYPOTHESIS: the body of 0x005ea9a3 (Done at 0x005f4352, then the tOptex at +0), so a
+// tAccessPointer instantiation; which one is not identified. Done is folded, hence the cast.
+class tObject_005f4327
+{
+public:
+	tOptex field_00;
+	~tObject_005f4327();
+};
+
+// FUNCTION: STARFLEETOP 0x005f4327
+tObject_005f4327::~tObject_005f4327()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 

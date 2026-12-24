@@ -393,7 +393,7 @@ template<> void std::_Tree<int, std::pair<const int, std::string>, std::map<int,
 // HYPOTHESIS: the tree is the one of 0x005fb2cd; 0x005fba9d is the value's copy constructor,
 // 0x00556fd0 and 0x00558526 the rotations.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb00a.
-// Unclaimed: 0x005fb71d calls 0x0040651e under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005fb71d
 template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::iterator std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::_Insert( _Nodeptr _X, _Nodeptr _Y, const _Ty& _V )
 {
 	// MATCH-ONLY: the original's library built the node itself: colour byte at +0x20, nil flag at

@@ -11,6 +11,120 @@ struct fn_0060be49_elem
 	fn_0060be49_elem(const fn_0060be49_elem&);
 };
 
+void fn_0060be1c(fn_0060be49_elem* _P, const fn_0060be49_elem& _V);
+
+// HYPOTHESIS: the unique-key tree's _Insert, as 0x005d0fb7 and 0x005fb867, for a 4-byte key; the
+// value is copied by 0x0060be1c. 0x00556fd0 and 0x00558526 are the rotations.
+struct fn_0060bcd8_node
+{
+	fn_0060bcd8_node* m_0x00;
+	fn_0060bcd8_node* m_0x04;
+	fn_0060bcd8_node* m_0x08;
+	int m_0x0c;
+	char m_0x10[0x10];
+	bool m_0x20;
+	bool m_0x21;
+};
+
+struct fn_0060bcd8_iterator
+{
+	fn_0060bcd8_iterator() {}
+	fn_0060bcd8_iterator(fn_0060bcd8_node* p) : m_0x00(p) {}
+	fn_0060bcd8_node* m_0x00;
+};
+
+class fn_0060bcd8_map
+{
+public:
+	fn_0060bcd8_iterator fn_0060bcd8(fn_0060bcd8_node* x, fn_0060bcd8_node* y, fn_0060be49_elem* value);
+	char m_0x00[4];
+	fn_0060bcd8_node* m_0x04;
+	fn_0060bcd8_node* m_0x08;
+	bool m_0x0c;
+	int m_0x10;
+	void fn_00556fd0(fn_0060bcd8_node* x);
+	void fn_00558526(fn_0060bcd8_node* x);
+};
+
+// FUNCTION: STARFLEETOP 0x0060bcd8
+fn_0060bcd8_iterator fn_0060bcd8_map::fn_0060bcd8(fn_0060bcd8_node* x, fn_0060bcd8_node* y, fn_0060be49_elem* value)
+{
+	fn_0060bcd8_node* z = new fn_0060bcd8_node;
+	z->m_0x20 = false;
+	z->m_0x21 = false;
+	z->m_0x04 = y;
+	z->m_0x00 = m_0x08;
+	z->m_0x08 = m_0x08;
+	fn_0060be1c((fn_0060be49_elem*)&z->m_0x0c, *value);
+	++m_0x10;
+	if (y == m_0x04 || x != m_0x08 || *(const int*)value < y->m_0x0c)
+	{
+		y->m_0x00 = z;
+		if (y == m_0x04)
+		{
+			m_0x04->m_0x04 = z;
+			m_0x04->m_0x08 = z;
+		}
+		else if (y == m_0x04->m_0x00)
+			m_0x04->m_0x00 = z;
+	}
+	else
+	{
+		y->m_0x08 = z;
+		if (y == m_0x04->m_0x08)
+			m_0x04->m_0x08 = z;
+	}
+	for (x = z; x != m_0x04->m_0x04 && !x->m_0x04->m_0x20; )
+	{
+		if (x->m_0x04 == x->m_0x04->m_0x04->m_0x00)
+		{
+			y = x->m_0x04->m_0x04->m_0x08;
+			if (!y->m_0x20)
+			{
+				x->m_0x04->m_0x20 = true;
+				y->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				x = x->m_0x04->m_0x04;
+			}
+			else
+			{
+				if (x == x->m_0x04->m_0x08)
+				{
+					x = x->m_0x04;
+					fn_00556fd0(x);
+				}
+				x->m_0x04->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				fn_00558526(x->m_0x04->m_0x04);
+			}
+		}
+		else
+		{
+			y = x->m_0x04->m_0x04->m_0x00;
+			if (!y->m_0x20)
+			{
+				x->m_0x04->m_0x20 = true;
+				y->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				x = x->m_0x04->m_0x04;
+			}
+			else
+			{
+				if (x == x->m_0x04->m_0x00)
+				{
+					x = x->m_0x04;
+					fn_00558526(x);
+				}
+				x->m_0x04->m_0x20 = true;
+				x->m_0x04->m_0x04->m_0x20 = false;
+				fn_00556fd0(x->m_0x04->m_0x04);
+			}
+		}
+	}
+	m_0x04->m_0x04->m_0x20 = true;
+	return fn_0060bcd8_iterator(z);
+}
+
 // FUNCTION: STARFLEETOP 0x0060be1c
 void fn_0060be1c(fn_0060be49_elem* _P, const fn_0060be49_elem& _V)
 {
