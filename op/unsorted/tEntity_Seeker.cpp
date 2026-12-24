@@ -97,7 +97,7 @@ int tEntity_Seeker::vfunction18()
 // destructor definition here leads to.
 void* tEntity_Seeker::scalar_deleting_destructor(unsigned char flags)
 {
-	static_cast<tEntity_HellboreSeeker*>(this)->tEntity_HellboreSeeker::~tEntity_HellboreSeeker();
+	this->tEntity_Seeker::~tEntity_Seeker();
 	if (flags & 1)
 		::operator delete(this);
 	return this;

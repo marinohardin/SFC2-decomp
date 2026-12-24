@@ -330,3 +330,12 @@ address	base symbol	new symbol
 # The library's list node allocator for a 0xc-byte node (two links and a dword): tShuttleBaySystem's
 # constructor (0x0044e236) builds its std::list<int> with it.
 0x0052090a	?fn_0052090a@@YGPAHPAH0@Z	?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@12@PAU312@0@Z
+# The class each factory builds is the RTTI's; the constructor it calls (0x005880fb, 0x0058784e, 0x005a6af5,
+# 0x005a648e, 0x005f1b49, 0x005f1821, 0x005f19cb) is claimed on it. The unit-local stand-ins are gone.
+0x0058de0c	?fn_0058de0c@fn_0058dda5_owner@@QAEXPAPAVtAsyncShipProcedure_tInitialize@nAsyncShipProcedures@@@Z	?fn_0058de0c@fn_0058dda5_owner@@QAEXPAPAVtInitialize@nAsyncShipProcedures@@@Z
+0x0058ded7	?fn_0058ded7@fn_0058dda5_owner@@QAEXPAPAVtAsyncShipProcedure_tGetShips@nAsyncShipProcedures@@@Z	?fn_0058ded7@fn_0058dda5_owner@@QAEXPAPAVtGetShips@nAsyncShipProcedures@@@Z
+0x005a7e55	?fn_005a7e55@fn_005a7e55_owner@@QAEXPAPAVtAsyncEconomyProcedure_tInitialize@nAsyncEconomyProcedures@@@Z	?fn_005a7e55@fn_005a7e55_owner@@QAEXPAPAVtInitialize@nAsyncEconomyProcedures@@@Z
+0x005a7f87	?fn_005a7f87@fn_005a7e55_owner@@QAEXPAPAVtAsyncEconomyProcedure_tBidRequest@nAsyncEconomyProcedures@@@Z	?fn_005a7f87@fn_005a7e55_owner@@QAEXPAPAVtBidRequest@nAsyncEconomyProcedures@@@Z
+0x005f222a	?fn_005f222a@fn_005f222a_owner@@QAEXPAPAVtMemberCallback_tGetShipsResponse@@@Z	?fn_005f222a@fn_005f222a_owner@@QAEXPAPAVtGetShipsResponse@nAsyncClientShipProcedures@@@Z
+0x005f228e	?fn_005f228e@fn_005f222a_owner@@QAEXPAPAVtMemberCallback_tBidResponse@@@Z	?fn_005f228e@fn_005f222a_owner@@QAEXPAPAVtBidResponse@nAsyncClientShipProcedures@@@Z
+0x005f22f2	?fn_005f22f2@fn_005f222a_owner@@QAEXPAPAVtMemberCallback_tCharacterChanged@@@Z	?fn_005f22f2@fn_005f222a_owner@@QAEXPAPAVtCharacterChanged@nAsyncClientShipProcedures@@@Z

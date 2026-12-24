@@ -9,14 +9,14 @@
 namespace nAsyncEconomyProcedures
 {
 
-	// Unit-local stand-in for the RTTI class nAsyncEconomyProcedures::tInitialize (ctor 0x005a6af5); the real name is declared in another unit. HYPOTHESIS: the parameter follows the sibling procedures of this namespace; only the size the owner allocates is known.
-	class tAsyncEconomyProcedure_tInitialize : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tAsyncEconomyProcedure_tInitialize( void* relay );
+};
+#include "unsorted/nAsyncEconomyProcedures__tInitialize.h"
+namespace nAsyncEconomyProcedures
+{
 
-		unsigned char field_44[ 0x48 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
+
+
+
 
 	// Unit-local stand-in for the RTTI class nAsyncEconomyProcedures::tTurnBreak (ctor 0x005a6ebf); the real name is declared in another unit. HYPOTHESIS: the parameter follows the sibling procedures of this namespace; only the size the owner allocates is known.
 	class tAsyncEconomyProcedure_tTurnBreak : public nSwitch::tAsyncProcedure
@@ -36,14 +36,14 @@ namespace nAsyncEconomyProcedures
 
 
 
-	// Unit-local stand-in for the RTTI class nAsyncEconomyProcedures::tBidRequest (ctor 0x005a648e); the real name is declared in another unit. HYPOTHESIS: the parameter follows the sibling procedures of this namespace; only the size the owner allocates is known.
-	class tAsyncEconomyProcedure_tBidRequest : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tAsyncEconomyProcedure_tBidRequest( void* relay );
+};
+#include "unsorted/nAsyncEconomyProcedures__tBidRequest.h"
+namespace nAsyncEconomyProcedures
+{
 
-		unsigned char field_44[ 0xa8 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
+
+
+
 
 };
 
@@ -86,19 +86,19 @@ inline void tOptex::Leave() throw()
 // HYPOTHESIS: one class with a tOptex at +0xb8 whose methods create an async procedure under that lock; its name is not recovered.
 class fn_005a7e55_owner {
 public:
-	void fn_005a7e55( nAsyncEconomyProcedures::tAsyncEconomyProcedure_tInitialize** out );
+	void fn_005a7e55( nAsyncEconomyProcedures::tInitialize** out );
 	void fn_005a7eb9( nAsyncEconomyProcedures::tAsyncEconomyProcedure_tTurnBreak** out );
 	void fn_005a7f20( nAsyncEconomyProcedures::tGetAuctionShips** out );
-	void fn_005a7f87( nAsyncEconomyProcedures::tAsyncEconomyProcedure_tBidRequest** out );
+	void fn_005a7f87( nAsyncEconomyProcedures::tBidRequest** out );
 	unsigned char fn_005a7e55_pad0[ 0xb8 ];
 	tOptex fAccess;
 };
 
 // FUNCTION: STARFLEETOP 0x005a7e55
-void fn_005a7e55_owner::fn_005a7e55( nAsyncEconomyProcedures::tAsyncEconomyProcedure_tInitialize** out )
+void fn_005a7e55_owner::fn_005a7e55( nAsyncEconomyProcedures::tInitialize** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncEconomyProcedures::tAsyncEconomyProcedure_tInitialize( this );
+	*out = new nAsyncEconomyProcedures::tInitialize( this );
 }
 
 // FUNCTION: STARFLEETOP 0x005a7eb9
@@ -116,10 +116,10 @@ void fn_005a7e55_owner::fn_005a7f20( nAsyncEconomyProcedures::tGetAuctionShips**
 }
 
 // FUNCTION: STARFLEETOP 0x005a7f87
-void fn_005a7e55_owner::fn_005a7f87( nAsyncEconomyProcedures::tAsyncEconomyProcedure_tBidRequest** out )
+void fn_005a7e55_owner::fn_005a7f87( nAsyncEconomyProcedures::tBidRequest** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncEconomyProcedures::tAsyncEconomyProcedure_tBidRequest( this );
+	*out = new nAsyncEconomyProcedures::tBidRequest( this );
 }
 
 #include "Meta/Servers/Economy/AsyncEconomyProcedures/tEconomyRelayS.h"

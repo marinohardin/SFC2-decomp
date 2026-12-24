@@ -64,32 +64,32 @@ int fn_005f220a()
 	return g_00877f98;
 }
 
-// HYPOTHESIS: the 0x48-byte object built at the call site; the symbol table calls its constructor
-// (0x005f1b49) tMemberCallback<nAsyncClientShipProcedures::tGetShipsResponse,nDataStore::tBuffer const*>, which
-// does not fit a one-argument constructor. Real name and header unknown.
-class tMemberCallback_tGetShipsResponse {
-public:
-	tMemberCallback_tGetShipsResponse( void* a );
-	char pad00[0x48];
-};
+#include "unsorted/nAsyncClientShipProcedures__tGetShipsResponse.h"
 
-// HYPOTHESIS: the 0x48-byte object built at the call site; the symbol table calls its constructor
-// (0x005f1821) tMemberCallback<nAsyncClientShipProcedures::tBidResponse,nDataStore::tBuffer const*>, which
-// does not fit a one-argument constructor. Real name and header unknown.
-class tMemberCallback_tBidResponse {
-public:
-	tMemberCallback_tBidResponse( void* a );
-	char pad00[0x48];
-};
 
-// HYPOTHESIS: the 0x48-byte object built at the call site; the symbol table calls its constructor
-// (0x005f19cb) tMemberCallback<nAsyncClientShipProcedures::tCharacterChanged,nDataStore::tBuffer const*>, which
-// does not fit a one-argument constructor. Real name and header unknown.
-class tMemberCallback_tCharacterChanged {
-public:
-	tMemberCallback_tCharacterChanged( void* a );
-	char pad00[0x48];
-};
+
+
+
+
+
+
+#include "unsorted/nAsyncClientShipProcedures__tBidResponse.h"
+
+
+
+
+
+
+
+
+#include "unsorted/nAsyncClientShipProcedures__tCharacterChanged.h"
+
+
+
+
+
+
+
 
 #include "unsorted/fn_005f222a_owner.h"
 
@@ -102,22 +102,22 @@ public:
 
 
 // FUNCTION: STARFLEETOP 0x005f222a
-void fn_005f222a_owner::fn_005f222a( tMemberCallback_tGetShipsResponse** out )
+void fn_005f222a_owner::fn_005f222a( nAsyncClientShipProcedures::tGetShipsResponse** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new tMemberCallback_tGetShipsResponse( this );
+	*out = new nAsyncClientShipProcedures::tGetShipsResponse( this );
 }
 
 // FUNCTION: STARFLEETOP 0x005f228e
-void fn_005f222a_owner::fn_005f228e( tMemberCallback_tBidResponse** out )
+void fn_005f222a_owner::fn_005f228e( nAsyncClientShipProcedures::tBidResponse** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new tMemberCallback_tBidResponse( this );
+	*out = new nAsyncClientShipProcedures::tBidResponse( this );
 }
 
 // FUNCTION: STARFLEETOP 0x005f22f2
-void fn_005f222a_owner::fn_005f22f2( tMemberCallback_tCharacterChanged** out )
+void fn_005f222a_owner::fn_005f22f2( nAsyncClientShipProcedures::tCharacterChanged** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new tMemberCallback_tCharacterChanged( this );
+	*out = new nAsyncClientShipProcedures::tCharacterChanged( this );
 }
