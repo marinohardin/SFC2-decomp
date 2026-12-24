@@ -10,6 +10,7 @@ class fn_0040a941_owner
 {
 public:
 	void fn_0040a941(short a1, std::string a2);
+	std::string fn_0040a98a(short a1);
 
 	char	pad00[0x66c];
 	std::string	m_66c[1];
@@ -35,4 +36,10 @@ void fn_0040a6c3_owner::fn_0040a6c3(int a1)
 void fn_0040a941_owner::fn_0040a941(short a1, std::string a2)
 {
 	m_66c[a1].assign( a2 );
+}
+
+// FUNCTION: STARFLEETOP 0x0040a98a
+std::string fn_0040a941_owner::fn_0040a98a(short a1)
+{
+	return m_66c[a1];
 }

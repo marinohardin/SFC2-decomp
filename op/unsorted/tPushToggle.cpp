@@ -4,6 +4,11 @@
 #include "unsorted/tPushToggle.h"
 #include "unsorted/tButtonAsset.h"
 
+// FUNCTION: STARFLEETOP 0x004c8f4e
+tPushToggle::tPushToggle()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x004c8f92
 void tPushToggle::fn_004c8f92()
 {
