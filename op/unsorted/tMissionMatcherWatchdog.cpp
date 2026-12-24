@@ -15,6 +15,7 @@ class tMissionMatcherWatchdog : public tServerWatchdog
 {
 public:
 	tMissionMatcherWatchdog();
+	virtual ~tMissionMatcherWatchdog();
 	// HYPOTHESIS: the signature of the base's pure slot 2, which 0x005867ec fills.
 	virtual void	vfunction3( void );
 	// HYPOTHESIS: the body in slot 2 returns the new object, which slot 1 hands back, but the base
@@ -25,6 +26,12 @@ public:
 // FUNCTION: STARFLEETOP 0x005866fb
 tMissionMatcherWatchdog::tMissionMatcherWatchdog()
 	: tServerWatchdog( "MissionMatcherServer", typeid( tMissionMatcherRelayS ) )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005867c5
+// FUNCTION: STARFLEETOP 0x005867e1
+tMissionMatcherWatchdog::~tMissionMatcherWatchdog()
 {
 }
 

@@ -52,7 +52,7 @@ namespace nStoredProcedureArguments { class tGetShipsRequest::tGetShipsResponse 
 	public:
 		tGetShipsResponse();
 		tGetShipsResponse( const tGetShipsRequest* pRequest );
-		virtual ~tGetShipsResponse();
+		// The destructor is the implicit one: 0x00587a13 expands it in place.
 
 		// 0x00558a3e: the member at +0x10 through 0x0053e8db; 0x00558a5d: tResponse's slot 2
 		// (0x00716280), then the member through 0x0053e950. tStoreShipsRequest streams its

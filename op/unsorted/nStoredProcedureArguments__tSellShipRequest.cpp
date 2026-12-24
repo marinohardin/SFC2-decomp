@@ -14,7 +14,16 @@ tSellShipRequest::tSellShipRequest()
 }
 
 // The original declares no destructor: the one at 0x00559e17 stores no vtable pointer.
-// The deleting destructor 0x00559dfb stays unclaimed: it needs a definition to sit on.
+// FUNCTION: STARFLEETOP 0x00559dfb
+// MATCH-ONLY: the compiler's scalar deleting destructor, written out as a member.
+tSellShipRequest* tSellShipRequest::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tSellShipRequest::~tSellShipRequest();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // FUNCTION: STARFLEETOP 0x00559e17 ??1tSellShipRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x00559e7f

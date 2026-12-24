@@ -45,4 +45,7 @@ void tGetCampaignInfo::fn_00573cc3( const nDataStore::tBuffer* pBuffer )
 	field_1c->fn_00714020( request.vfunction8().Get(), reinterpret_cast<tString*>( &request )->mStrLen(), &response );
 }
 
+// The implicit destructor: the original's stores no vtable, so the class declares none.
+// FUNCTION: STARFLEETOP 0x00573e1c ??1tCampaignInfoResponse@tCampaignInfoRequest@nStoredProcedureArguments@@UAE@XZ
+
 }
