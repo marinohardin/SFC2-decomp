@@ -6,6 +6,17 @@
 #include <memory>
 #include <string>
 #include "unsorted/tMatchedMission.h"
+#include "unsorted/tMissionRelayCreator.h"
+#include "unsorted/tRelay.h"
+
+// MATCH-ONLY: the SDK's inline guard destructor, which Optex.h only declares.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
 
 // HYPOTHESIS: a global std::string at 0x00c394f8; its name is not known.
 // FUNCTION: STARFLEETOP 0x005ed918
@@ -87,4 +98,30 @@ tMatchedMission *fn_005edc3b()
 	if ( reinterpret_cast<std::auto_ptr<fn_005edca8_class> &>( g_00c39478 ).get() == 0 )
 		reinterpret_cast<std::auto_ptr<fn_005edca8_class> &>( g_00c39478 ) = std::auto_ptr<fn_005edca8_class>( new fn_005edca8_class );
 	return reinterpret_cast<std::auto_ptr<fn_005edca8_class> &>( g_00c39478 ).get();
+}
+
+// HYPOTHESIS: the object 0x005edc3b returns holds the mission relay at +0 and its lock at +0x19c,
+// past tMatchedMission's members.
+// FUNCTION: STARFLEETOP 0x005ede6f
+void tMatchedMission::fn_005ede6f()
+{
+	tOptex::tGuard guard( reinterpret_cast<tOptex*>( reinterpret_cast<char*>( this ) + 0x19c ) );
+	{
+		tMissionRelayCreator creator( this );
+		*reinterpret_cast<tRelay**>( this ) = static_cast<tRelay*>( creator.vfunction2() );
+	}
+	guard.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005eded0
+void tMatchedMission::fn_005eded0()
+{
+	tOptex::tGuard guard( reinterpret_cast<tOptex*>( reinterpret_cast<char*>( this ) + 0x19c ) );
+	tRelay*& relay = *reinterpret_cast<tRelay**>( this );
+	if ( relay )
+	{
+		delete relay;
+		relay = 0;
+	}
+	guard.Leave();
 }

@@ -1,5 +1,19 @@
 #include <string>
 #include <stdio.h>
+#include <string.h>
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+
+void fn_004d3306( long arg1 );
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0042C000.cpp does.
+template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer()
+{
+    reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
 // FUNCTION: STARFLEETOP 0x005ecb7a
 // FUNCTION: STARFLEETOP 0x005ecb47
 std::string g_00c393b0 = "Briefing_Timer_A";
@@ -15,6 +29,7 @@ public:
     fn_005eccbb_Object();
     long fn_005eccfd();
     void fn_005ecc09(char *buffer);
+    void fn_005ecde8();
 
     std::string field_0;
     long field_10;
@@ -54,4 +69,28 @@ fn_005eccbb_Object::fn_005eccbb_Object()
     : field_10(-2)
 {
     field_10 = fn_005eccfd();
+}
+
+// HYPOTHESIS: the number the campaign character's FUN_0042aa2b returns.
+// FUNCTION: STARFLEETOP 0x005eccfd
+long fn_005eccbb_Object::fn_005eccfd()
+{
+    // MATCH-ONLY: the cast names the folded operator* (0x00604259) by its one symbol.
+    return reinterpret_cast<fn_0042a480_object&>(
+        reinterpret_cast<tAccessPointer<int, int>*>( &gObject_0092deb4->fn_004d16b2() )->operator*() ).FUN_0042aa2b();
+}
+
+// HYPOTHESIS: keeps the pre-briefing's file name and logs it with the two timer names.
+// FUNCTION: STARFLEETOP 0x005ecde8
+void fn_005eccbb_Object::fn_005ecde8()
+{
+    char buffer[20];
+    fn_005ecc09( buffer );
+    if ( buffer )
+    {
+        fn_004d3306( (long)buffer );
+        fn_004d3306( (long)g_00c393b0.c_str() );
+        fn_004d3306( (long)g_00c39398.c_str() );
+    }
+    field_0 = buffer;
 }

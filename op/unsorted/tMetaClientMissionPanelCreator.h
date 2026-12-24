@@ -24,13 +24,18 @@ public:
     // HYPOTHESIS: 0x0047a961 calls it on the panel tPanelMgr::fn_0060a500 finds, with the character's
     // database identifier by value.
     void fn_005ed715( nDatabase::tID id );
+    // HYPOTHESIS: stores an address and the word after it.
+    void fn_005ed469( nSwitch::tAddress address, int32u param_2 );
+    // HYPOTHESIS: clears the names at +0xd8 and both flags; fn_005ed6d1 does it under the lock.
+    void fn_005ed4d9();
+    void fn_005ed6d1();
 
 protected:
     // The object 0x005ed21c calls 0x005ef938 and 0x005ef958 on; its strings are at +0xdc.
     fn_005ef938_object field_d8;
     bool field_154;
     nSwitch::tAddress field_158;
-    int8u field_1a0[0x1a4 - 0x1a0];
+    int32u field_1a0;    // HYPOTHESIS: set by 0x005ed469 with the address.
     bool field_1a4;
     // HYPOTHESIS: the pointee; only its tRefCount at +0xc is seen.
     tSmartPtr<nSwitch::tAddress> field_1a8;
