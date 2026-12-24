@@ -4,23 +4,23 @@ extern char g_b00c38458;    // "ASCIICharacterSet"
 
 #include "unsorted/fn_005de0cf_Pred.h"
 
+#include "unsorted/fn_0054695e_owner.h"
 
-
-
-
-// Unclaimed: 0x005de0cf calls 0x0040651e under another name than the claim there; claimed again once the two are one.
+// MATCH-ONLY: the two tests and the text's compare are called by the names they are claimed under.
+// FUNCTION: STARFLEETOP 0x005de0cf
 bool fn_005de0cf_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 {
 	bool less;
-	if ( a->fn_0054745f().fn_00546986( b->fn_0054745f() ) )
+	char same = (char)((const fn_0054695e_owner*)&a->fn_0054745f())->fn_00546986( (const fn_0054695e_owner*)&b->fn_0054745f() );
+	if ( same )
 	{
 		int ascii = g_b00c38458 != 0;
-		fn_0040651e_type* text = b->fn_00547450( ascii );
-		less = text->fn_0040651e( a->fn_00547450( ascii ) ) < 0;
+		const std::string* text = (const std::string*)b->fn_00547450( ascii );
+		less = text->compare( *(const std::string*)a->fn_00547450( ascii ) ) < 0;
 	}
 	else
 	{
-		char earlier = a->fn_0054745f().fn_0054695e( b->fn_0054745f() );
+		bool earlier = ((const fn_0054695e_owner*)&a->fn_0054745f())->fn_0054695e( (const fn_0054695e_owner*)&b->fn_0054745f() );
 		return earlier ? true : false;
 	}
 	return less;

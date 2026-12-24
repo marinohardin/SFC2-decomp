@@ -44,9 +44,9 @@ public:
 	// HYPOTHESIS: the point 0x005e374b draws at when it is given none.
 	short field_2c;
 	short field_2e;
-	unsigned char field_30[ 0x40 - 0x30 ];
+	// HYPOTHESIS: four words; the copy constructor copies each on its own.
+	int field_30, field_34, field_38, field_3c;
 	bool field_40;
-	unsigned char field_41[ 0x44 - 0x41 ];
 	// HYPOTHESIS: 0x005e3a37 scales the colour when this is 2.
 	int field_44;
 	int field_48;
