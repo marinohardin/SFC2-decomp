@@ -7,6 +7,7 @@
 #include "unsorted/tMetaClientPanel.h"
 
 class tClientChatData;
+namespace nSwitch { class tAsyncProcedure; }
 
 // Name from the exe's RTTI. The constructor is 0x005fc090, the destructor 0x005fc1d1; 0xfc bytes
 // is the operator new argument in 0x005fc8e2.
@@ -16,6 +17,9 @@ public:
     tMetaClientChatPanel();
     virtual ~tMetaClientChatPanel();
     virtual bool fn_slot3(void);
+    virtual void fn_slot4(void);
+    // HYPOTHESIS: the parameter follows tMessengerRelayS's 0x005cf1af.
+    void fn_005fc7c3( nSwitch::tAsyncProcedure** result );
 
 protected:
     // +0xd8: deleted by the destructor under the relay's lock.

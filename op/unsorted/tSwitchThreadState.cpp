@@ -5,13 +5,13 @@
 
 #include <new>
 
-// HYPOTHESIS: only the destructor and the deleting destructor are declared.
-class tSwitchThreadState
-{
-public:
-	virtual ~tSwitchThreadState();
-	void* scalar_deleting_destructor(unsigned char flags);
-};
+#include "unsorted/tSwitchThreadState.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x007135b0
 void* tSwitchThreadState::scalar_deleting_destructor(unsigned char flags)

@@ -14,6 +14,7 @@ public:
 	tSecurityRelayC();
 	virtual ~tSecurityRelayC();
 	virtual bool fn_slot3( void );
+	virtual void fn_slot4( void );
 
 protected:
 	// +0xd0: not recovered.

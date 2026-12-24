@@ -1,12 +1,3 @@
-#include "unsorted/tBaseWeapon.h"
-
-// FUNCTION: STARFLEETOP 0x00606efd
-void tBaseWeapon::vfunction145(int param_1)
-{
-    field_d0 = param_1;
-}
-
-
 #include <string>
 #include "Common/Thread/Optex.h"
 
@@ -57,19 +48,49 @@ public:
 	char	m_pad[0x47c];
 };
 
-// HYPOTHESIS: the owner is unknown; it holds an optex at +0xb8 and a string at +0xd4.
-class fn_00606f87_owner
-{
-public:
-	void fn_00606f0a( std::string value );
-	std::string fn_00606f4b() const;
-	void fn_00606f87( fn_00606f87_object **out );
+#include "unsorted/fn_00606f87_owner.h"
 
-	char	pad00[0xb8];
-	tOptex	m_b8;
-	char	pad_cc[0xd4 - 0xb8 - 0x14];
-	std::string	m_d4;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+#include "unsorted/tSecurityRelayC.h"
+
+// The SDK's template bodies, which Common/MemberCallback.h leaves to the units that instantiate
+// them.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+namespace nSwitch { class tAsyncProcedure; }
+
+// Emitted here, not in unsorted/tSecurityRelayC.cpp: it needs a Leave that cannot throw.
+// FUNCTION: STARFLEETOP 0x00606e96
+void tSecurityRelayC::fn_slot4()
+{
+	typedef void (tSecurityRelayC::*iResult)( nSwitch::tAsyncProcedure** result );
+	tOptex::tGuard guard( &field_b8 );
+	// MATCH-ONLY: the callee 0x00606f87 is claimed on fn_00606f87_owner, which is this class.
+	fn_0071b620( 0,new tMemberCallback<tSecurityRelayC,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<iResult>( &fn_00606f87_owner::fn_00606f87 ) ) );
+}
+
+#include "unsorted/tBaseWeapon.h"
+
+// FUNCTION: STARFLEETOP 0x00606efd
+void tBaseWeapon::vfunction145(int param_1)
+{
+    field_d0 = param_1;
+}
 
 // FUNCTION: STARFLEETOP 0x00606f0a
 void fn_00606f87_owner::fn_00606f0a( std::string value )

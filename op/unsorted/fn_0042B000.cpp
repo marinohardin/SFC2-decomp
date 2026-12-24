@@ -128,6 +128,33 @@ struct fn_0042b004_map::node
 	bool isnil;
 };
 
+#include "unsorted/fn_0042c053_Tree.h"
+
+inline fn_0042b004_map::node* fn_0042b004_map::_Min( node* p ) { while( !p->left->isnil ) p = p->left; return p; }
+inline fn_0042b004_map::node* fn_0042b004_map::_Max( node* p ) { while( !p->right->isnil ) p = p->right; return p; }
+inline fn_0042b004_map::node*& fn_0042b004_map::_Root() const { return m_head->parent; }
+inline fn_0042b004_map::node*& fn_0042b004_map::_Lmost() const { return m_head->left; }
+inline fn_0042b004_map::node*& fn_0042b004_map::_Rmost() const { return m_head->right; }
+
+// HYPOTHESIS: the copy of another tree's nodes, as 0x0053a981.
+// FUNCTION: STARFLEETOP 0x0042b2e4
+void fn_0042b004_map::fn_0042b2e4( const fn_0042b004_map& other )
+{
+	// MATCH-ONLY: the subtree copy is claimed on fn_0042c053_Tree.
+	_Root() = (node*)((fn_0042c053_Tree*)this)->fn_0042c053(
+		(fn_0042c053_Node*)other._Root(), (fn_0042c053_Node*)m_head );
+	m_size = other.m_size;
+	if( _Root() != m_nil )
+	{
+		_Lmost() = _Min( _Root() );
+		_Rmost() = _Max( _Root() );
+	}
+	else
+	{
+		_Lmost() = m_head, _Rmost() = m_head;
+	}
+}
+
 // The tree's initialisation, as 0x0042511e.
 // FUNCTION: STARFLEETOP 0x0042b346
 void fn_0042b004_map::fn_0042b346()

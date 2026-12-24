@@ -31,6 +31,12 @@ struct fn_0042b004_map
 	~fn_0042b004_map();
 	void fn_0042b346();
 	void fn_0042b2e4( const fn_0042b004_map& other );
+	// MATCH-ONLY: the library's inline _Min, _Max and head-node accessors, defined where node is.
+	static node* _Min( node* p );
+	static node* _Max( node* p );
+	node*& _Root() const;
+	node*& _Lmost() const;
+	node*& _Rmost() const;
 	tHexPoint& operator[]( const key_type& key );
 
 	std::allocator< tHexPoint > m_alloc;

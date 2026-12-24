@@ -22,15 +22,15 @@
 // HYPOTHESIS: constructs a node value in place from another (copy construction).
 void fn_0042c948(void* dest, const void* src);
 
-class fn_0042c053_Tree
-{
-public:
-	fn_0042c053_Node* fn_0042c053(fn_0042c053_Node* x, fn_0042c053_Node* parent);
-	void fn_0042c0d4(fn_0042c053_Node* x);
+#include "unsorted/fn_0042c053_Tree.h"
 
-	char m00_pad[0x8];
-	fn_0042c053_Node* m08_head;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0042c053
 fn_0042c053_Node* fn_0042c053_Tree::fn_0042c053(fn_0042c053_Node* x, fn_0042c053_Node* parent)

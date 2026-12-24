@@ -77,3 +77,21 @@ void fn_00713460_owner::fn_00713460()
 	g_00c7fd70 = 0;
 	g_00c7fd74 = 0;
 }
+
+#include "Common/AutoPtr.h"
+#include "unsorted/tSwitchThreadState.h"
+
+class fn_007134c0_Object;
+
+// HYPOTHESIS: a static auto_ptr at 0x00c7fd70 holds the one tSwitchThreadState, as
+// tWinClockGlobal's does; 0x00713460 clears its two members.
+extern std::auto_ptr<tSwitchThreadState> g_p00c7fd70;
+
+// FUNCTION: STARFLEETOP 0x007134c0
+fn_007134c0_Object* fn_007134c0()
+{
+	if( g_p00c7fd70.get() == 0 )
+		g_p00c7fd70 = std::auto_ptr<tSwitchThreadState>( new tSwitchThreadState );
+	// MATCH-ONLY: the caller's view of the object is declared as fn_007134c0_Object.
+	return (fn_007134c0_Object*)g_p00c7fd70.get();
+}

@@ -285,6 +285,63 @@ template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the des
 
 template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
+// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
+// known, only the node's size and the offsets of the value, the colour and the nil flag.
+struct fn_0052aa1a_Node
+{
+	fn_0052aa1a_Node* m00_left;
+	fn_0052aa1a_Node* m04_parent;
+	fn_0052aa1a_Node* m08_right;
+	char m0c_value[0x14];
+	char m20_color;
+	char m21_isnil;
+};
+
+class fn_0052aa1a_Tree
+{
+public:
+	fn_0052aa1a_Node* fn_0052aa1a(fn_0052aa1a_Node* x, fn_0052aa1a_Node* parent);
+
+	char m00_pad[0x8];
+	fn_0052aa1a_Node* m08_head;
+};
+
+// HYPOTHESIS: the tree whose copy of another's nodes calls 0x0052aa1a; laid out as 0x0052a5e8's.
+class fn_0052a6be_tree
+{
+public:
+	void fn_0052a6be( const fn_0052a6be_tree& other );
+	// MATCH-ONLY: the library's inline _Min, _Max and head-node accessors, inlined into the copy.
+	static fn_0052aa1a_Node* _Min( fn_0052aa1a_Node* p ) { while( !p->m00_left->m21_isnil ) p = p->m00_left; return p; }
+	static fn_0052aa1a_Node* _Max( fn_0052aa1a_Node* p ) { while( !p->m08_right->m21_isnil ) p = p->m08_right; return p; }
+	fn_0052aa1a_Node*& _Root() const { return m_head->m04_parent; }
+	fn_0052aa1a_Node*& _Lmost() const { return m_head->m00_left; }
+	fn_0052aa1a_Node*& _Rmost() const { return m_head->m08_right; }
+
+	char	m_00[4];
+	fn_0052aa1a_Node*	m_head;
+	fn_0052aa1a_Node*	m_nil;
+	char	m_0c[4];
+	int	m_size;
+};
+
+// HYPOTHESIS: the copy of another tree's nodes, as 0x0053a981.
+// FUNCTION: STARFLEETOP 0x0052a6be
+void fn_0052a6be_tree::fn_0052a6be( const fn_0052a6be_tree& other )
+{
+	_Root() = ((fn_0052aa1a_Tree*)this)->fn_0052aa1a( other._Root(), m_head );
+	m_size = other.m_size;
+	if( _Root() != m_nil )
+	{
+		_Lmost() = _Min( _Root() );
+		_Rmost() = _Max( _Root() );
+	}
+	else
+	{
+		_Lmost() = m_head, _Rmost() = m_head;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0052a966
 fn_0052a966_node* fn_0052a966_tree::fn_0052a966( fn_0052a966_node* root, fn_0052a966_node* parent )
 {
@@ -317,27 +374,6 @@ template<> void std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a
 		::operator delete( _X );
 	}
 }
-
-// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
-// known, only the node's size and the offsets of the value, the colour and the nil flag.
-struct fn_0052aa1a_Node
-{
-	fn_0052aa1a_Node* m00_left;
-	fn_0052aa1a_Node* m04_parent;
-	fn_0052aa1a_Node* m08_right;
-	char m0c_value[0x14];
-	char m20_color;
-	char m21_isnil;
-};
-
-class fn_0052aa1a_Tree
-{
-public:
-	fn_0052aa1a_Node* fn_0052aa1a(fn_0052aa1a_Node* x, fn_0052aa1a_Node* parent);
-
-	char m00_pad[0x8];
-	fn_0052aa1a_Node* m08_head;
-};
 
 struct fn_0052ace1_elem;
 void fn_0052abbf(fn_0052ace1_elem* _P, const fn_0052ace1_elem& _V);

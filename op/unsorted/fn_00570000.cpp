@@ -64,6 +64,7 @@ public:
 	virtual void MultiLock(fn_00571a7a_vector *objects, bool mustLockAll);
 	void fn_0057013d(const nDatabase::tQuery<tNewsStory> &query, fn_00571a58_owner *result, bool mustLockAll);
 	void fn_00570372(const nDatabase::tQuery<tPreparedMissions> &query, fn_00571a58_owner *result, bool mustLockAll);
+	void fn_005704ae(const nDatabase::tQuery<tPreparedMissions> &query, fn_00571a58_owner *result);
 	void fn_00570618(const nDatabase::tQuery<tPoliticalTensionMatrix> &query, fn_00571a58_owner *result, bool mustLockAll);
 	tOptex fAccess;
 	fn_005719df_map fTypeIndex;
@@ -135,6 +136,26 @@ void fn_0057013d_owner::fn_00570372(const nDatabase::tQuery<tPreparedMissions> &
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x005704ae
+void fn_0057013d_owner::fn_005704ae(const nDatabase::tQuery<tPreparedMissions> &query, fn_00571a58_owner *result)
+{
+	tOptex::tGuard guard(&fAccess);
+	long allocID = tDynamicAllocator::Instance()->mGetAllocatorID(typeid(tPreparedMissions));
+#line 183 "../Common/Database/Database.h"
+	validate(allocID != kInvalidAllocatorID);
+#line 147 "fn_00570000.cpp"
+	const fn_00571a7a_vector &objects = fTypeIndex.fn_005719df(allocID);
+	// MATCH-ONLY: fields read directly, as at 0x0056f19b, give the original's registers.
+	for (void *const *i = objects.m_first; i != objects.m_last; i++) {
+		tPreparedMissions *pObject = (tPreparedMissions *)*i;
+		if (query(pObject)) {
+			result->fn_00571a9a((int)pObject);
+			((tPreparedMissions *)result->fn_00571a58_ptr - 1)->MakeReadOnly();
+		}
+	}
+	guard.Leave();
+}
+
 // FUNCTION: STARFLEETOP 0x00570618
 void fn_0057013d_owner::fn_00570618(const nDatabase::tQuery<tPoliticalTensionMatrix> &query, fn_00571a58_owner *result, bool mustLockAll)
 {
@@ -142,7 +163,7 @@ void fn_0057013d_owner::fn_00570618(const nDatabase::tQuery<tPoliticalTensionMat
 	long allocID = tDynamicAllocator::Instance()->mGetAllocatorID(typeid(tPoliticalTensionMatrix));
 #line 210 "../Common/Database/Database.h"
 	validate(allocID != kInvalidAllocatorID);
-#line 146 "fn_00570000.cpp"
+#line 167 "fn_00570000.cpp"
 	fn_00571a7a_vector &objects = fTypeIndex.fn_005719df(allocID);
 	bool lockFailed = false;
 	fn_00571a7a_vector holdResult;
