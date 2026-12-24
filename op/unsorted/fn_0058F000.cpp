@@ -182,32 +182,32 @@ void fn_0058ef73_open::fn_0058f36e_use()
 
 // The node insert (0x0058f576) is in unsorted/fn_0058f576_insert.h; empty lines keep the line numbers.
 
+#include "unsorted/tShipYard.h"
+#include "unsorted/tAccessPointer_0060422e.h"
 
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0042C000.cpp does.
+template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// The SDK's copy constructor of the wrapper: a new object, assigned under both locks.
+// HYPOTHESIS: the object is a tShipYard, by the constructor called; the wrapper's Delete
+// (0x005ff84a) is claimed for tObject_005391b0.
+// MATCH-ONLY: the exe folds Lock (0x0042c709) and operator* (0x00604259); the casts name each by
+// its one symbol.
+// FUNCTION: STARFLEETOP 0x0058f6ba
+template<> tSingleAccessWrapper<tObject_005391b0>::tSingleAccessWrapper( const tSingleAccessWrapper<tObject_005391b0>& copy )
+	: fpPointer( NULL )
+{
+	if( copy.IsValid() )
+	{
+		SetPointer( (tObject_005391b0*)new tShipYard );
+		(tShipYard&)*(tAccessPointer< int, int >&)( (tSingleAccessWrapper< std::vector< int > >&)*this ).Lock() =
+			(tShipYard&)*(tAccessPointer< int, int >&)( (tSingleAccessWrapper< std::vector< int > >&)copy ).Lock();
+	}
+}
 
 
 

@@ -35,6 +35,11 @@ public:
 	// HYPOTHESIS: as above; both also read the clock position at +0x20.
 	void fn_0058bcc5( std::vector< long >& param_1 );
 	void fn_0058bd76( std::vector< long >& param_1 );
+	// HYPOTHESIS: the parameter types; it picks an entry that fits the parameters and hands a ship
+	// of it back through param_1.
+	bool fn_0058be95( tShip& param_1, long param_2, tMetaSpecLoader::tCreateShipParams& param_3, bool param_4 );
+	// HYPOTHESIS: the types; 0x0058be95 passes what it returns as the new ship's name.
+	const std::string& fn_0058c2e5( long param_1 );
 
 	std::vector< tSpecEntry >			field_00;
 	std::vector< tFighterSpecEntry >	field_10;

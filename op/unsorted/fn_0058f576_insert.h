@@ -11,6 +11,10 @@
 // forward-declared here rather than declared a second time.
 class tObject_005391b0;
 
+// Both are defined in unsorted/fn_0058F000.cpp (0x0058f6ba, 0x0058f829).
+template<> tSingleAccessWrapper<tObject_005391b0>::tSingleAccessWrapper( const tSingleAccessWrapper<tObject_005391b0>& copy );
+template<> bool tSingleAccessWrapper<tObject_005391b0>::IsValid() const;
+
 // The construct helper is defined in unsorted/fn_0058F000.cpp.
 void fn_0058f7f1( std::pair<const int, tSingleAccessWrapper<tObject_005391b0> > *p, const std::pair<const int, tSingleAccessWrapper<tObject_005391b0> > &v );
 
