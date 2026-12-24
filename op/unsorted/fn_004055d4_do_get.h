@@ -1,4 +1,4 @@
-//	fn_004055d4_do_get.h: std::num_get<char>'s do_get for bool, the unsigned and the floating types.
+//	fn_004055d4_do_get.h: std::num_get<char>'s do_get for bool, the integer, the floating and the pointer types.
 // Evidence:  calls (original name and file unknown)
 
 #ifndef fn_004055d4_do_get_h
@@ -89,6 +89,38 @@ template<> inline fn_004055d4_Iter std::num_get<char, fn_004055d4_Iter>::do_get(
     return (_F);
 }
 
+// std::num_get<char>::do_get(long&), likewise.
+// FUNCTION: STARFLEETOP 0x00405478
+template<> inline fn_004055d4_Iter std::num_get<char, fn_004055d4_Iter>::do_get(fn_004055d4_Iter _F, fn_004055d4_Iter _L, std::ios_base& _X, std::ios_base::iostate& _St, long& _V) const
+{
+    char _Ac[32], *_Ep;
+    errno = 0;
+    const long _Ans = strtol(_Ac, &_Ep, _Getifld(_Ac, _F, _L, _X.flags(), fn_004055d4_getloc(_X)));
+    if (_F == _L)
+        _St |= std::ios_base::eofbit;
+    if (_Ep == _Ac || errno != 0)
+        _St |= std::ios_base::failbit;
+    else
+        _V = _Ans;
+    return (_F);
+}
+
+// std::num_get<char>::do_get(unsigned long&), likewise.
+// FUNCTION: STARFLEETOP 0x00405526
+template<> inline fn_004055d4_Iter std::num_get<char, fn_004055d4_Iter>::do_get(fn_004055d4_Iter _F, fn_004055d4_Iter _L, std::ios_base& _X, std::ios_base::iostate& _St, unsigned long& _V) const
+{
+    char _Ac[32], *_Ep;
+    errno = 0;
+    const unsigned long _Ans = strtoul(_Ac, &_Ep, _Getifld(_Ac, _F, _L, _X.flags(), fn_004055d4_getloc(_X)));
+    if (_F == _L)
+        _St |= std::ios_base::eofbit;
+    if (_Ep == _Ac || errno != 0)
+        _St |= std::ios_base::failbit;
+    else
+        _V = _Ans;
+    return (_F);
+}
+
 // std::num_get<char>::do_get(float&), likewise.
 // FUNCTION: STARFLEETOP 0x004055d4
 template<> inline fn_004055d4_Iter std::num_get<char, fn_004055d4_Iter>::do_get(fn_004055d4_Iter _F, fn_004055d4_Iter _L, std::ios_base& _X, std::ios_base::iostate& _St, float& _V) const
@@ -134,6 +166,49 @@ template<> inline fn_004055d4_Iter std::num_get<char, fn_004055d4_Iter>::do_get(
         _St |= std::ios_base::failbit;
     else
         _V = _Ans;
+    return (_F);
+}
+
+// MATCH-ONLY: the library iterator's operator*, calling _Peek (0x00405fdf) by the name equal uses.
+inline char fn_004055d4_deref(const fn_004055d4_Iter& _F)
+{
+    if (!((const fn_00406540_Iter&)_F)._Got)
+        ((fn_00406540_Iter*)&_F)->fn_00405fdf();
+    return ((const fn_00406540_Iter&)_F)._Val;
+}
+
+// std::num_get<char>::do_get(void*&), likewise.
+// FUNCTION: STARFLEETOP 0x004057d2
+template<> inline fn_004055d4_Iter std::num_get<char, fn_004055d4_Iter>::do_get(fn_004055d4_Iter _F, fn_004055d4_Iter _L, std::ios_base& _X, std::ios_base::iostate& _St, void*& _V) const
+{
+    const int _NL = 1 + (sizeof (void*) - 1) / sizeof (unsigned long);
+    char _Ac[32], *_Ep;
+    union
+    {
+        void* _Pv;
+        unsigned long _Uln[_NL];
+    } _U;
+    for (int _I = 0; ; ++_F)
+    {
+        errno = 0;
+        _U._Uln[_I] = strtoul(_Ac, &_Ep, _Getifld(_Ac, _F, _L, std::ios_base::hex, fn_004055d4_getloc(_X)));
+        if (_F == _L)
+            _St |= std::ios_base::eofbit;
+        if (_Ep == _Ac || errno != 0)
+        {
+            _St |= std::ios_base::failbit;
+            break;
+        }
+        if (_NL <= ++_I)
+            break;
+        if (_F == _L || fn_004055d4_deref(_F) != ':')
+        {
+            _St |= std::ios_base::failbit;
+            break;
+        }
+    }
+    if (!(_St & std::ios_base::failbit))
+        _V = _U._Pv;
     return (_F);
 }
 
