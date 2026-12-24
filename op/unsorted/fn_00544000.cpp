@@ -137,6 +137,15 @@ template<> void tSingleAccessWrapper< std::vector< fn_00544725_elem > >::Delete(
 	fPointerOptex.Leave();
 }
 
+// MATCH-ONLY: the SDK's template constructor, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x00544830
+template<>
+tClassAllocator<tServCharacter>::tClassAllocator()
+{
+	tDynamicAllocator::Instance()->mAddToAllocList( typeid( tServCharacter ), this );
+}
+
 // MATCH-ONLY: the SDK's template mAllocate, written out as this instance's explicit
 // specialization so that its annotation names the one instance; the body is the template's.
 // FUNCTION: STARFLEETOP 0x0054486c

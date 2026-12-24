@@ -39,6 +39,7 @@ namespace nStoredProcedureArguments
 		{
 		public:
 			tEconomicStatusResponse();
+			tEconomicStatusResponse( const tEmpireEconomicStatus& status, int32u param_2, int32u param_3 );
 			virtual void StreamOut( nDataStore::tOutput& output ) const;
 			virtual void StreamIn( nDataStore::tInput& input );
 
