@@ -10,6 +10,8 @@ void tFSCookiePart::mDeactivate( void )
 	gAsynchManager = new twIORequestQueueManager;
 }
 
+// FUNCTION: STARFLEETOP 0x00434dcc ??0twIORequestQueueManager@@QAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00434e4b
 tFSCookiePart::~tFSCookiePart( void )
 {

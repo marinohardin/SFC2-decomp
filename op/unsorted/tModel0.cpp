@@ -529,3 +529,36 @@ unsigned int tModel0::fn_0042ee67()
         fn_0042ef28();
     return field_2c.field_08;
 }
+
+// FUNCTION: STARFLEETOP 0x0042ee7a
+bool tModel0::vfunction8(tPoint3* param_1, unsigned int param_2)
+{
+    if (!field_2c.field_00)
+        fn_0042ef28();
+    if (!param_1)
+        return false;
+    param_1->mSet(0.0f, 0.0f, 0.0f);
+    if (param_2 >= field_2c.field_08)
+        return false;
+    if (!field_2c.field_0c)
+        return false;
+    *param_1 = field_2c.field_0c[param_2];
+    return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0042eecf
+bool tModel0::vfunction11(unsigned int param_1, void** param_2, int* param_3, tPoint3** param_4)
+{
+    if (!field_10)
+        return false;
+    if (!field_2c.field_00)
+        fn_0042ef28();
+    if (param_1 >= field_2c.field_08)
+        return false;
+    unsigned int first = param_1 ? field_2c.field_04[param_1 - 1] : 0;
+    unsigned int count = field_2c.field_04[param_1] - first;
+    *param_2 = field_14 + first;
+    *param_3 = count;
+    *param_4 = field_0c;
+    return true;
+}
