@@ -5,25 +5,25 @@
 
 #include "unsorted/tGLPixFmt.h"
 
-// HYPOTHESIS: a tGLPixFmt with no member of its own to destroy.
+// HYPOTHESIS: a tGLPixFmt with no member of its own to destroy. The SDK library's symbols name
+// both functions (??_GtDDTexFmt@@UAEPAXI@Z at 0x006a6e90, ??1tDDTexFmt@@UAE@XZ at 0x006a8730);
+// tDDPixFmt's have the same bodies.
 class tDDTexFmt : public tGLPixFmt
 {
 public:
-	void* scalar_deleting_destructor(unsigned char flags);
+	tDDTexFmt() : tGLPixFmt( (ePixFmtID)0 ) {}
+	virtual ~tDDTexFmt();
 };
 
-// MATCH-ONLY: the original calls the base destructor out of line.
-#pragma inline_depth(0)
-
 // FUNCTION: STARFLEETOP 0x006a6e90
-void* tDDTexFmt::scalar_deleting_destructor(unsigned char flags)
+// FUNCTION: STARFLEETOP 0x006a8730
+tDDTexFmt::~tDDTexFmt()
 {
-	// MATCH-ONLY: spells out the compiler-generated deleting destructor, since the
-	// harness annotates a function by definition and cannot name the generated one.
-	this->tGLPixFmt::~tGLPixFmt();
-	if (flags & 1)
-		::operator delete(this);
-	return this;
 }
 
-#pragma inline_depth()
+// MATCH-ONLY: exists only to make this unit emit the vftable, and with it the deleting destructor
+// above; not a function of the original.
+tDDTexFmt *fn_emit_006a6e90()
+{
+	return new tDDTexFmt;
+}

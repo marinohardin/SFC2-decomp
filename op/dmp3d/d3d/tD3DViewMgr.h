@@ -99,7 +99,7 @@ public:
 	virtual void vfunction100();    // +0x18c
 	virtual void vfunction101();    // +0x190, called at the end of mInitD3D
 
-	tDDraw		*fn_0069d6df( void );
+	tDDraw		*fn_0069d3e0( void );
 	tTexFace	*fn_006a8930( int index, tTexFormat *fmt, int width, int height, unsigned char *palette );
 
 protected:
