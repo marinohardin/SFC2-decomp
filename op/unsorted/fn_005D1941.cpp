@@ -94,6 +94,36 @@ void tInfoCtlrS::fn_005d1a5e()
 	guard.Leave();
 }
 
+#include "Switch/Switch.h"
+#include "unsorted/nStoredProcedureArguments__tServerInfoRequest.h"
+#include "unsorted/tObject_005d27f1.h"
+
+// HYPOTHESIS: the owner is unknown; the optex at +0x198 guards the request sent below.
+class fn_005d1c89_owner
+{
+public:
+	int fn_005d1c89(int a1);
+	int fn_005d1bbe();
+
+	char	pad00[0x198];
+	tOptex	m_198;
+};
+
+// MATCH-ONLY: the original sets no return value, and 0x005d1c89 returns this call's result.
+#pragma warning(disable: 4716)
+// FUNCTION: STARFLEETOP 0x005d1bbe
+int fn_005d1c89_owner::fn_005d1bbe()
+{
+	tOptex::tGuard guard( &m_198 );
+
+	{
+		nStoredProcedureArguments::tServerInfoRequest request;
+		nSwitch::tSwitch::fn_00713b20()->fn_00714020( fn_005d27f1()->fn_005d35a8().Get(), 2, &request );
+	}
+	guard.Leave();
+}
+#pragma warning(default: 4716)
+
 // HYPOTHESIS: the owner is unknown; the optex at +0x198 guards the access below.
 class fn_005d1c4c_owner
 {
@@ -134,14 +164,6 @@ void fn_005d1c63_owner::fn_005d1c63(int a1)
 	m_198.Leave();
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005d1c89_owner
-{
-public:
-	int fn_005d1c89(int a1);
-	int fn_005d1bbe();
-};
-
 // FUNCTION: STARFLEETOP 0x005d1c89
 int fn_005d1c89_owner::fn_005d1c89(int a1)
 {
@@ -160,4 +182,33 @@ int fn_005d1c89_owner::fn_005d1c89(int a1)
 int fn_005d1c99_owner::fn_005d1c99(int a1)
 {
 	return fn_005d1941(a1);
+}
+
+#include <sstream>
+
+#include "Common/Log/LogStream.h"
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+
+extern const char *g_008739e0;	// HYPOTHESIS: the version text, sent for both version keys
+
+// Answers a server query: writes the basic keys into the buffer.
+// FUNCTION: STARFLEETOP 0x005d1ca5
+void tInfoCtlrS::fn_005d1ca5( char* buffer, int length )
+{
+	tOptex::tGuard guard( &m198 );
+
+	{
+		std::stringstream stream;
+		fn_00404e8a( fn_00404e8a( stream << "\\" << "gamename" << "\\", m04 )
+			<< "\\" << "gamever" << "\\", m14 )
+			<< "\\" << "location" << "\\" << m28
+			<< "\\" << "serverver" << "\\" << g_008739e0
+			<< "\\" << "validclientver" << "\\" << g_008739e0;
+
+		strncpy( buffer, stream.str().c_str(), min( length, stream.str().size() + 1 ) );
+
+		nLog::info << "Client querying server." << nLog::report;
+	}
+	guard.Leave();
 }
