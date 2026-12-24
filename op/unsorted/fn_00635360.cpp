@@ -1,6 +1,7 @@
 #include <windows.h>
 
 #define TVOLITERATOR_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x006358e0 calls the copy (0x006345b0)
+#define TPATHITERATOR_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x00635de0 calls the copy (0x00636040)
 #include "Tiger/tFSCookiePart.h"
 #include "Tiger/tstring.h"
 #include "unsorted/twIORequest.h"
@@ -165,4 +166,37 @@ template<> tDirIterator tCookieManager<tDirIterator,tDirIterParent>::mMake( tDir
 		item == item;
 	}
 	return fn_00635b40_copy( ret );
+}
+
+// MATCH-ONLY: the parent's assignment, as fn_006358e0_assign; the path list's is folded too.
+inline void fn_00635de0_assign( tPathIterParent &to, const tPathIterParent &from )
+{
+	(tQueueList<tDir> &)to.fPaths = (const tQueueList<tDir> &)from.fPaths;
+	to.f_10 = from.f_10;
+	to.f_18 = from.f_18;
+}
+
+// HYPOTHESIS: the path iterator's instance, with the volume iterator's code.
+// FUNCTION: STARFLEETOP 0x00635de0
+template<> tPathIterator tCookieManager<tPathIterator,tPathIterParent>::mMake( tPathIterParent &item )
+{
+	tPathIterator	ret;
+
+	if ( fValues.fn_00621250_count( item ) != 0 )
+	{
+		ret = fValues.fn_00621250_addUse( item );
+		item.fn_00635de0_session().mAddCookie( ret );
+	}
+	else
+	{
+		ret = tPathIterator( f_00++ );
+		item.fn_00635de0_session().mAddCookie( ret );
+		item.mCookie( ret );
+		fn_00635de0_assign( fValues.fMaps[ret.fCookie & 0xff][ret], item );
+		// MATCH-ONLY: two inline calls with no effect on the code, for their share of the inline
+		// budget, as in the volume iterator's instance.
+		item == item;
+		item == item;
+	}
+	return ret;
 }

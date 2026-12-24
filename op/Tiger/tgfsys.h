@@ -253,6 +253,10 @@ class tPathIterator: public tCookie
 {
 public:
 	tPathIterator() {}
+	// HYPOTHESIS: a constructor taking the cookie, like tVolIterator's;
+	// tCookieManager<tPathIterator,tPathIterParent>::mMake (STARFLEETOP 0x00635de0) makes a new
+	// cookie with an invalid session.
+	tPathIterator( int32u cookie ) { fCookie = cookie; }
 	// HYPOTHESIS: the copy assigns the session in its body, like tDirIterator's, as
 	// tQueue<tPathIterator>::push (STARFLEETOP 0x006201f0) stores the session cookie twice.
 	tPathIterator( const tPathIterator &other );
@@ -263,8 +267,12 @@ public:
 	tPath	mFirst( void );
 	tPath	mNext( tPath path );
 };
+// MATCH-ONLY: a unit whose original calls the out-of-line copy (unsorted/fn_00636000.cpp emits it)
+// defines TPATHITERATOR_OUT_OF_LINE_COPY.
+#ifndef TPATHITERATOR_OUT_OF_LINE_COPY
 // FUNCTION: STARFLEETOP 0x00636040
 inline tPathIterator::tPathIterator( const tPathIterator &other ): tCookie( other ) { fSession = other.fSession; }
+#endif
 
 // HYPOTHESIS: twIORequest::mProcessRequest (STARFLEETOP 0x006340b0) calls the first virtual
 // with the path by value, a zero and the bytes transferred; the names are not recovered.
