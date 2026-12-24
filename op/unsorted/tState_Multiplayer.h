@@ -82,6 +82,18 @@ public:
 	void fn_00473302( int param_1 );
 	// HYPOTHESIS: handles the connection events; true when there is nothing left to wait for.
 	bool fn_004734c7();
+	// HYPOTHESIS: 0x004729e5 and 0x00472a28 set field_938 on this, from a string table entry
+	// or from a plain string; no caller is known.
+	void fn_004729e5( char *spec, long index );
+	void fn_00472a28( const char *name );
+	// HYPOTHESIS: adds up a player's ships' costs and the table at +0xd94; no caller is known.
+	int fn_00472a94( int param_1 );
+	// HYPOTHESIS: closes the gaps in a player's six ships; no caller is known.
+	void fn_00472ba9( int param_1 );
+	// HYPOTHESIS: fills an entry of the six from the ship field_e64 shows; no caller is known.
+	void fn_00472d0e( char *entry, unsigned int i );
+	// HYPOTHESIS: shows the vessel library for a ship class (kept at +0xd90); no caller is known.
+	void fn_00472f2e( int param_1 );
 	void fn_00470e13();
 	// HYPOTHESIS: takes the number of the control that was used, and opens the vessel library.
 	void fn_004715c5( int param_1 );

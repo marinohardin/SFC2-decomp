@@ -2,31 +2,32 @@
 #include "Tiger/tvectormath.h"
 #include "Tiger/tinifile.h"
 #include "unsorted/tState_Tactical.h"
+#include "unsorted/Object_004c5b85.h"
 
 // HYPOTHESIS: two constants loaded from memory rather than folded into the pi product, so
 // declared as const variables: one degree in radians over pi (0x007a13a8) and a half (0x007977c8).
 const double gObject_007a13a8 = 1.0 / 180.0;
 const double gObject_007977c8 = 0.5;
 
-// HYPOTHESIS: a view projection; the owning class is not identified yet. Only the members
-// this function writes are placed.
-class fn_004b2cd3_View
-{
-public:
-	void fn_004b2cd3(float fov, float distance, float width, float height);
-	bool fn_004b2eb9(int sx, int sy, tPoint2 *out);
+#include "unsorted/fn_004b2cd3_View.h"
+// The class is in unsorted/fn_004b2cd3_View.h; empty lines keep the line numbers.
 
-	float m00;
-	float m04;
-	float m08;
-	tPoint3 m0c;
-	tPoint3 m18;
-	tPoint3 m24;
-	float m30;
-	float m34;
-	float m38;
-	float m3c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004b2cd3
 void fn_004b2cd3_View::fn_004b2cd3(float fov, float distance, float width, float height)
@@ -80,11 +81,49 @@ void fn_004b2f6c()
 }
 
 // HYPOTHESIS: a table of three longs per entry, ended by a negative first long: a binding id,
-// the INI key it is written under, and a third long not read here. The empty fallback is the
-// exe's string at 0x0083bc54.
-extern long g_008524d8[];
-extern const char g_sz0083bc54[];
+// the INI key it is written under, and a third long not read here.
+struct fn_004b2fe6_Binding
+{
+	long id;
+	const char *key;
+	long field_08;
+};
+extern fn_004b2fe6_Binding g_008524d8[];
 
+
+// HYPOTHESIS: the current sub-state of the tactical state; only its sixth slot, which says whether
+// it took the message, is used here. The name is this project's own.
+class fn_004b2f8b_SubState
+{
+public:
+	virtual void vfunction1() = 0;
+	virtual void vfunction2() = 0;
+	virtual void vfunction3() = 0;
+	virtual void vfunction4() = 0;
+	virtual void vfunction5() = 0;
+	virtual bool vfunction6( c_0046aa10_message *msg ) = 0;
+};
+
+namespace tState_Namespace_Tactical
+{
+
+// FUNCTION: STARFLEETOP 0x004b2f8b
+void tState_Tactical::vfunction15( c_0046aa10_message *param_1 )
+{
+	if ( field_48c && field_478.vfunction3()
+		&& !( (fn_004b2f8b_SubState *)field_478.vfunction3() )->vfunction6( param_1 ) )
+	{
+		if ( !g_00919b44 )
+		{
+			fn_004b3055();
+			if ( !g_00919b44 )
+				return;
+		}
+		( (Object_004c5b85 *)g_00919b44 )->fn_004c5ca1( (int)param_1 );
+	}
+}
+
+}	// namespace tState_Namespace_Tactical
 
 // FUNCTION: STARFLEETOP 0x004b2fe6
 void fn_004b2fe6()
@@ -95,15 +134,16 @@ void fn_004b2fe6()
 		tINISection *section = file->mGetSection( "Bindings", 0 );
 		if ( section )
 		{
-			for ( long *entry = g_008524d8; ; entry += 3 )
+			fn_004b2fe6_Binding *entry = g_008524d8;
+			while ( 1 )
 			{
-				long key = entry[0];
-				if ( key < 0 )
+				if ( entry->id < 0 )
 					break;
-				const char *text = g_00919b44->fn_004c5d2e( key, 0 );
+				const char *text = (const char *)( (Object_004c5b85 *)g_00919b44 )->fn_004c5d2e( entry->id, 0 );
 				if ( !text )
-					text = g_sz0083bc54;
-				section->mPutString( (const char *)entry[1], text );
+					text = " ";
+				section->mPutString( entry->key, text );
+				entry++;
 			}
 		}
 		file->mFlush();

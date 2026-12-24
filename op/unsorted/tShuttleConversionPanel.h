@@ -8,6 +8,7 @@
 #include "unsorted/tArea3Panel.h"
 
 class tSeqScene;
+class tFighterRearmEntry;
 
 class tShuttleConversionPanel : public tArea3Panel
 {
@@ -18,6 +19,7 @@ public:
 	virtual void vfunction3(int *param_1);
 	virtual void vfunction4();
 	void fn_0048e20c();
+	void fn_0048ea58();
 	void fn_0048edb8();
 	void fn_0048edf6();
 	// Called by vfunction4: one for each of the panel's two forms.
@@ -35,7 +37,7 @@ public:
 	tSeqScene *m_20;
 	tSeqScene *m_24;
 	bool m_28;
-	int m_2c[4];
+	tFighterRearmEntry *m_2c[4];	// 0x0048ea58 makes and deletes them
 	char m_3c[4];
 	// HYPOTHESIS: the y and x of four rows (+0x40, +0x48) and of four others (+0x50, +0x58).
 	unsigned short m_40[4];

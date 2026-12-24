@@ -22,3 +22,24 @@ void fn_00483e8b(fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635e
             fn_00483e8b(first, middle, (fn_004635ea_Object*)0), first = middle;
     }
 }
+
+#include <algorithm>
+
+// HYPOTHESIS: the library's _Insertion_sort_1 (<algorithm>) for the same record; the last argument
+// only carries the type.
+// FUNCTION: STARFLEETOP 0x00483f4a
+void fn_00483f4a( fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635ea_Object* )
+{
+    if (first != last)
+        for (fn_004635ea_Object* middle = first; ++middle != last; )
+        {
+            fn_004635ea_Object value = *middle;
+            if (!(value < *first))
+                std::_Unguarded_insert(middle, value);
+            else
+            {
+                std::copy_backward(first, middle, middle + 1);
+                *first = value;
+            }
+        }
+}

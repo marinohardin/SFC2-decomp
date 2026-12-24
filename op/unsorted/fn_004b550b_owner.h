@@ -58,6 +58,8 @@ public:
 	fn_004b550b_owner( tState_Namespace_Tactical::tState_Tactical *state );
 	~fn_004b550b_owner();
 	void fn_004b550b();
+	// HYPOTHESIS: a member; 0x004bc197 calls it on the same object just before 0x004b550b.
+	void fn_004b5513();
 	void fn_004b4482();
 	bool fn_004b52fe();
 	void fn_004b54e2();

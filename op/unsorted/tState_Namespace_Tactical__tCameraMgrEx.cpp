@@ -54,6 +54,24 @@ void fn_004af1c3_Object::fn_004af1c3( const tPoint3 &arg1, const tPoint3 &arg2 )
 	fn_004af1f4();
 }
 
+// FUNCTION: STARFLEETOP 0x004af1f4
+void fn_004af1c3_Object::fn_004af1f4()
+{
+	field_18 = -( field_00 * field_0c );
+	if ( field_00.z != 0.0f )
+	{
+		field_1c = -( field_00.x / field_00.z );
+		field_20 = -( field_00.y / field_00.z );
+		field_24 = -( field_18 / field_00.z );
+	}
+	else
+	{
+		field_24 = 0.0f;
+		field_20 = 0.0f;
+		field_1c = 0.0f;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004af2f0
 void tCameraMgrEx::vfunction2( int arg1 )
 {
@@ -138,6 +156,30 @@ void tCameraMgrEx::vfunction4()
 	tPoint3 point( 0.0f, 0.0f, field_4c );
 	plane.fn_004af1c3( normal, point );
 	field_168 = plane.fn_004af55f( direction, field_150, field_15c );
+}
+
+// FUNCTION: STARFLEETOP 0x004af55f
+bool fn_004af1c3_Object::fn_004af55f( const tPoint3 &direction, const tPoint3 &origin, tPoint3 &out )
+{
+	float denom = direction * field_00;
+	if ( denom == 0.0f )
+		return false;
+	float t = ( ( field_0c - origin ) * field_00 ) / denom;
+	tPoint3 point = origin + direction * t;
+	out = point;
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x004af5d5
+fn_004af1c3_Object *fn_004af1c3_Object::fn_004af5d5( const fn_004af1c3_Object &other )
+{
+	field_00 = other.field_00;
+	field_0c = other.field_0c;
+	field_18 = other.field_18;
+	field_1c = other.field_1c;
+	field_20 = other.field_20;
+	field_24 = other.field_24;
+	return this;
 }
 
 // FUNCTION: STARFLEETOP 0x004af618

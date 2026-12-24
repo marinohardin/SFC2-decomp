@@ -4,6 +4,8 @@
 #include "unsorted/c_0043127f_node.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tScrollText_Base.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tObject_0096ed60.h"
 
 using namespace tState_Namespace_Tactical;
 
@@ -17,6 +19,20 @@ void fn_004cbd87( const char *spec, int index, tString &result );
 void fn_004cbdae( const char *spec, int index, const char *name, const tString &value, tString &result );
 // HYPOTHESIS: a free function: it never reads ecx.
 void fn_004ad78d();
+long fn_004d33a8( long arg1, long arg2 );
+
+// HYPOTHESIS: a member of the tactical state, which alone here has a member at +0x4ac. It keeps
+// the value, hands it to 0x004d33a8 and reports it for the player's ship.
+// FUNCTION: STARFLEETOP 0x004ad814
+void tState_Tactical::fn_004ad814( int param_1 )
+{
+	field_4ac = param_1;
+	fn_004d33a8( 0x1009b, param_1 );
+	tEntity *entity = g_008e1060.mGetPlayersControledEntity();
+	if ( entity )
+		gObject_0096ed60.fn_0052c6cf( entity->fTeam, entity->fID, 0x200, param_1, 0, 0, 0, 0,
+			0.0f, 0.0f, 0.0f, 0.0f, 0.0f );
+}
 
 // HYPOTHESIS: returns the rectangle at +0x25c when it is non-empty and field_274 is not negative.
 // FUNCTION: STARFLEETOP 0x004ad878

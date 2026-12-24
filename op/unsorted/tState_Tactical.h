@@ -90,6 +90,9 @@ struct fn_004b7f9e_Rect {
 class fn_0092f478_object
 {
 public:
+	// HYPOTHESIS: a member: 0x004b97cc calls it on field_360 with a field of view, the near and
+	// far distances and the view's rectangle.
+	void fn_004afdb6( float fov, float nearDistance, float farDistance, const fn_004b7f9e_Rect *rect );
 	void fn_004afec0( tPoint3 *point, int kind, tMatrix *matrix );
 	// HYPOTHESIS: whether a sphere is in the object's view volume. 0x004ecfb3 calls it with ecx
 	// alone set to the global object, so it is a member.
@@ -170,6 +173,7 @@ public:
 	// HYPOTHESIS: 0x004b35db keeps ecx live up to its call of 0x004bc55a, which it makes
 	// without loading ecx: both are members of one class, and the class is only a guess.
 	void fn_004b35db(long *event);
+	void fn_004b362e(long *event);
 	void fn_004b3758(long *event);
 	void fn_004b3793(long *event);
 	void fn_004b37ce(long *event);
@@ -177,6 +181,11 @@ public:
 	// HYPOTHESIS: the analysis named 0x004bc5fc for the message it builds; its offsets are this
 	// class's. The argument is not read.
 	void fn_004bc5fc(int param_1);
+	// HYPOTHESIS: a member, as it calls 0x004ad89d and 0x004ad878 on this. The argument is not read.
+	void fn_004bc67e(int param_1);
+	// HYPOTHESIS: a member, as it calls 0x004bc55a without loading ecx; the argument is the event
+	// 0x004bc846 takes.
+	void fn_004bc712(long *event);
 	void fn_004bc846(long *event);
 	void fn_004ba05b(int *param_1);
 	void fn_004ba5ea(int *param_1);
@@ -187,6 +196,7 @@ public:
 	// HYPOTHESIS: members, as slot 1 (0x004ab0f1) loads this before calling them.
 	void fn_004af80d();
 	void fn_004bc7d7(c_0046aa10_message *msg);
+	void fn_004ad814( int param_1 );
 	int *fn_004ad878();
 	int *fn_004ad89d();
 	void fn_004ada57();
@@ -202,7 +212,8 @@ public:
 	void fn_004b94e3(tGLSurface *surface, int param_2);
 	void fn_004b7161(const char *text, RECT *rect);
 	void fn_004b71af(int *rect);
-	void fn_004b97cc(int *rect);
+	bool fn_004b97cc(int *rect);
+	void fn_004b9e11(tEntity *entity);
 	tEntity *fn_004b720d();
 	void fn_004b723e(fn_004b70ac_Surface *surface);
 	// Slot 2 (0x004abadd) calls it on this with -1.
@@ -212,6 +223,13 @@ public:
 	void fn_004baf7a(int direction);
 	// HYPOTHESIS: the shared empty body (one ret); 0x004baf7a calls it with this in ecx.
 	void fn_005d80e0();
+	// HYPOTHESIS: the class, from its use of the float at +0x494 of this.
+	void fn_004bb497();
+	// HYPOTHESIS: selects the player's next (aDirection above zero) or previous target of a kind:
+	// 0 anything, 1 any ship, 2 a ship with the relation 1 to 3, 3 one with the relation 5 or 6.
+	void fn_004bbed7(int aDirection, int aKind);
+	// HYPOTHESIS: 0x004bbed7 calls it on its own object.
+	void fn_004bc197();
 
 	fn_004b05f8_owner field_0c;
 	unsigned char field_28[0x1ac - 0x28];
@@ -478,13 +496,14 @@ inline tCamera_TopDownOrthographic::~tCamera_TopDownOrthographic()
 class fn_004adde5_Object
 {
 public:
-	fn_004adde5_Object() { fn_004addaf(); }
-	void fn_004addaf();
+	fn_004adde5_Object();	// 0x004addaf
 	void fn_004adde5( int arg1 );
 	void Reset();
 	float field_00;
 	float field_04;
-	unsigned char field_08[0x14 - 0x08];
+	float field_08;
+	float field_0c;
+	float field_10;
 	int field_14;
 	int field_18;
 	bool field_1c;
@@ -510,13 +529,17 @@ public:
 	fn_004af1c3_Object( const fn_004af1c3_Object &other ) { fn_004af5d5( other ); }
 	void fn_004af1c3( const tPoint3 &arg1, const tPoint3 &arg2 );
 	void fn_004af1f4();
-	// HYPOTHESIS: copies the argument into this object.
-	void fn_004af5d5( const fn_004af1c3_Object &other );
+	// HYPOTHESIS: copies the argument into this object, and returns this (eax at 0x004af5d5).
+	fn_004af1c3_Object *fn_004af5d5( const fn_004af1c3_Object &other );
 	// HYPOTHESIS: the point where a line (direction, origin) meets the plane, and whether it does.
 	bool fn_004af55f( const tPoint3 &direction, const tPoint3 &origin, tPoint3 &out );
 	tPoint3 field_00;
 	tPoint3 field_0c;
-	unsigned char field_18[0x28 - 0x18];
+	// HYPOTHESIS: the plane's distance term, and the three terms of z = a*x + b*y + c (0x004af1f4).
+	float field_18;
+	float field_1c;
+	float field_20;
+	float field_24;
 };
 typedef char fn_004af1c3_Object_size_is_0x28[ sizeof( fn_004af1c3_Object ) == 0x28 ? 1 : -1 ];
 

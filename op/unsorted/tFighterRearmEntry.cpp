@@ -14,23 +14,25 @@ class fn_004d3ef7_object;
 fn_004d3ef7_object* fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
 void fn_004d3306( long arg1 );
 
-// HYPOTHESIS: laid out as tShuttleConversionEntry: +0xd4 is a control name.
-class tFighterRearmEntry : public tVisGroup
-{
-public:
-	// HYPOTHESIS: the first argument is two pairs of floats, the second of each pair the gauge's
-	// value when the first is the larger; then the parent object, the entry's number and its position.
-	tFighterRearmEntry( const float *param_1, long param_2, short param_3, int param_4, int param_5 );
-	virtual ~tFighterRearmEntry();
-	// HYPOTHESIS: a member (the destructor calls it with this still in place).
-	void fn_0048ecde( int x, int y );
+#include "unsorted/tFighterRearmEntry.h"
+// The class is in unsorted/tFighterRearmEntry.h; empty lines keep the line numbers.
 
-	char m_szD4[0x20];
-	// HYPOTHESIS: the control the constructor makes, and the gauge among its children.
-	tObjBase *field_f4;
-	tGauge *field_f8;
-	bool field_fc;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the format of the control's name, and the name of its template.
 extern const char g_0084d0e4[];
@@ -66,6 +68,25 @@ tFighterRearmEntry::tFighterRearmEntry( const float *param_1, long param_2, shor
 		}
 	}
 	field_fc = false;
+}
+
+// FUNCTION: STARFLEETOP 0x0048ecde
+void tFighterRearmEntry::fn_0048ecde( int x, int y )
+{
+	field_100 = (short)y;
+	field_104 = (short)x;
+	if ( field_f4 )
+		field_f4->vfunction7( (short)x, (short)y );
+}
+
+// FUNCTION: STARFLEETOP 0x0048ed0a
+void tFighterRearmEntry::fn_0048ed0a( const float *param_1 )
+{
+	if ( param_1[0] > param_1[2] )
+		field_f8->vfunction41( param_1[1] );
+	else
+		field_f8->vfunction41( param_1[3] );
+	field_f8->vfunction42();
 }
 
 // FUNCTION: STARFLEETOP 0x0048ed47

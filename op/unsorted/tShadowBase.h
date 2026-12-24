@@ -915,13 +915,11 @@ public:
 
 typedef char tShadowBase_size_is_0xfd4[ sizeof( tShadowBase ) == 0xfd4 ? 1 : -1 ];
 
-// HYPOTHESIS: the value a tValueCaptureStat holds, 0xc bytes; the constructor's out-of-line copy
-// (0x004a95bb) stores 0x1a, 0x1a and 0.0f after tValueBase's constructor.
+// HYPOTHESIS: the value a tValueCaptureStat holds, 0xc bytes; tValueCaptureStat's constructor
+// sets it.
 class tCaptureStat
 {
 public:
-	tCaptureStat() : m00( 0x1a ), m04( 0x1a ), m08( 0.0f ) {}
-
 	long m00;
 	long m04;
 	float m08;
@@ -935,11 +933,12 @@ public:
 	tCaptureStat m18;
 };
 
-// RTTI: tValueCaptureStat : tValue<tCaptureStat> (vtable 0x007a11c8, 0x24 bytes). The constructor
-// is implicit; 0x004a95bb is its out-of-line copy, made for tShadowTarget.
+// RTTI: tValueCaptureStat : tValue<tCaptureStat> (vtable 0x007a11c8, 0x24 bytes). 0x004a95bb is
+// its constructor's out-of-line copy, made for tShadowTarget.
 class tValueCaptureStat : public tValue<tCaptureStat>
 {
 public:
+	tValueCaptureStat();	// 0x004a95bb, in unsorted/tShadowTarget.cpp
 	virtual void vfunction2( tCaptureStat param_1 );
 	// HYPOTHESIS: setters on the stat's second and third value, each storing when the value
 	// differs and then notifying with (3, 0); tValueIntStat shares the second's. The first's is

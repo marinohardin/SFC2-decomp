@@ -11,6 +11,21 @@ class fn_004d3ef7_object;
 fn_004d3ef7_object* fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
 void fn_004d3306( long arg1 );
 
+// HYPOTHESIS: the object kept at +0xf4; only its slot 8, which returns a percentage, is evidenced.
+class tShuttleConversionEntry_source
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual unsigned short vfunction8();
+};
+
 // HYPOTHESIS: +0xd4 is a control name. The constructor stores its first argument at +0xf4.
 class tShuttleConversionEntry : public tVisGroup
 {
@@ -21,6 +36,8 @@ public:
 	virtual ~tShuttleConversionEntry();
 	// HYPOTHESIS: a member (the destructor calls it with this still in place).
 	void fn_0048e947( int x, int y );
+	// HYPOTHESIS: a member: it puts the percentage in the gauge and says whether it is 100.
+	bool fn_0048e98b();
 
 	char m_szD4[0x20];
 	void *field_f4;
@@ -65,6 +82,21 @@ tShuttleConversionEntry::tShuttleConversionEntry( void *param_1, tObjBase *paren
 	field_104 = false;
 }
 
+// FUNCTION: STARFLEETOP 0x0048e8f2
+tRect tVisGroup::vfunction34( tRect r )
+{
+	fn_0067d6a0( 1 );
+	return r;
+}
+
+// FUNCTION: STARFLEETOP 0x0048e922
+void tVisGroup::vfunction33( tRect *area )
+{
+	if ( field_40 & 1 )
+		for ( tObjBase *child = (tObjBase *)field_24; child; child = (tObjBase *)child->field_04 )
+			child->vfunction33( area );
+}
+
 // FUNCTION: STARFLEETOP 0x0048e947
 void tShuttleConversionEntry::fn_0048e947( int x, int y )
 {
@@ -72,6 +104,20 @@ void tShuttleConversionEntry::fn_0048e947( int x, int y )
 	field_10c = (short)x;
 	if ( field_f8 )
 		field_f8->vfunction7( (short)x + field_fc->field_3C.x, (short)y + field_fc->field_3C.y );
+}
+
+// FUNCTION: STARFLEETOP 0x0048e98b
+bool tShuttleConversionEntry::fn_0048e98b()
+{
+	if ( field_104 )
+		return true;
+	unsigned short percent = ((tShuttleConversionEntry_source *)field_f4)->vfunction8();
+	if ( field_100 )
+	{
+		field_100->vfunction41( percent );
+		field_100->vfunction42();
+	}
+	return percent == 100;
 }
 
 // FUNCTION: STARFLEETOP 0x0048e9e7

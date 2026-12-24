@@ -3,6 +3,118 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdio.h>
+#include "unsorted/tObject_0092deb4.h"
+
+// HYPOTHESIS: the owner is unknown; only the dword at +0xd20 is evidenced.
+class fn_0047d3cd_owner
+{
+public:
+	void fn_0047d3cd( char *buffer );
+
+	char	pad00[0xd20];
+	int	m_d20;
+};
+
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/tState_SingleCampaignScreen.h"
+#include "unsorted/tWinClock.h"
+
+void fn_004d3306( long arg1 );
+
+// HYPOTHESIS: the global 0x0047c3ef passes on too; its type is not known.
+extern char g_00849fe8[];
+
+namespace tState_Namespace_SingleCampaignScreen
+{
+
+// Goes on to the next picture of the loading screen, the given one at least and the fourth at most,
+// and keeps the time.
+// FUNCTION: STARFLEETOP 0x0047d23d
+void tState_SingleCampaignScreen::fn_0047d23d( unsigned int step )
+{
+	tWinClock clock;
+	char name[20];
+	( (fn_0047d3cd_owner *)this )->fn_0047d3cd( name );
+	fn_004d3306( (long)name );
+	if ( field_d20 < step )
+		field_d20 = step;
+	else
+		++field_d20;
+	if ( field_d20 > 4 )
+		field_d20 = 4;
+	( (fn_0047d3cd_owner *)this )->fn_0047d3cd( name );
+	fn_004d31ed( name, 1, g_00849fe8, 640, 480 );
+	field_e18 = clock.GetCurrentSystemTime();
+}
+
+}
+
+// FUNCTION: STARFLEETOP 0x0047d3cd
+void fn_0047d3cd_owner::fn_0047d3cd( char *buffer )
+{
+	char kind;
+	switch ( gObject_0092deb4->vfunction39() )
+	{
+	case 0:
+		kind = 'F';
+		break;
+	case 1:
+		kind = 'K';
+		break;
+	case 2:
+		kind = 'R';
+		break;
+	case 3:
+		kind = 'L';
+		break;
+	case 4:
+		kind = 'H';
+		break;
+	case 5:
+		kind = 'G';
+		break;
+	case 6:
+		kind = 'I';
+		break;
+	case 7:
+		kind = 'Z';
+		break;
+	case 16:
+		kind = 'O';
+		break;
+	// MATCH-ONLY: one body a case; the compiler merges them, and only so does it keep one jump table.
+	case 8:
+		kind = 'P';
+		break;
+	case 9:
+		kind = 'P';
+		break;
+	case 10:
+		kind = 'P';
+		break;
+	case 11:
+		kind = 'P';
+		break;
+	case 12:
+		kind = 'P';
+		break;
+	case 13:
+		kind = 'P';
+		break;
+	case 14:
+		kind = 'P';
+		break;
+	case 15:
+		kind = 'P';
+		break;
+	default:
+		kind = ' ';
+		break;
+	}
+	sprintf( buffer, "%c_MetaLoader%d", kind, m_d20 );
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0047d517_owner
 {
@@ -292,18 +404,39 @@ void fn_0047dca6()
 	fn_004d32c4(g_0084a0f4);
 }
 
+#include <string>
+#include "unsorted/fn_004d27fa_owner.h"
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern const char * g_0084a0f8;
-void fn_004d32c4(const char *);
+bool fn_004d31ed( const char *name, int arg, void *p, int width, int height );
 
+// HYPOTHESIS: 0x0047dcb3 and 0x0047dd24 are members of one class: both use the byte at +0xe14.
 class fn_0047dd24_owner
 {
 public:
+	void fn_0047dcb3( const char *text, const std::string &name );
 	void fn_0047dd24();
 
-	char	pad00[0xe14];
+	char	pad00[0xdb0];
+	fn_004d27fa_owner	m_db0;
 	char	m_e14;
 };
+
+// FUNCTION: STARFLEETOP 0x0047dcb3
+void fn_0047dd24_owner::fn_0047dcb3( const char *text, const std::string &name )
+{
+	m_e14 = 1;
+	if ( name.length() == 0 )
+	{
+		fn_004d31ed( g_0084a0f8, 0, 0, 640, 480 );
+		m_db0.fn_004d288f( "ErrorMessage" )->fn_004d2521( text );
+	}
+	else
+	{
+		fn_004d31ed( name.c_str(), 0, 0, 640, 480 );
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0047dd24
 void fn_0047dd24_owner::fn_0047dd24()

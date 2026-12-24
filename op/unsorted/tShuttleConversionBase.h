@@ -27,7 +27,9 @@ class tShuttleConversionBase
 {
 public:
 	// HYPOTHESIS: 0x004a9f83 stores pEntity->fID (+0x1c) at +0xc and the second argument at +8.
-	tShuttleConversionBase( tEntity *pEntity, long n );
+	// MATCH-ONLY: throw() for the factory 0x004aa2ac, which keeps no unwind state around its new
+	// expressions: the original's compiler saw this constructor's body, which throws nothing.
+	tShuttleConversionBase( tEntity *pEntity, long n ) throw();
 	virtual ~tShuttleConversionBase();					// slot 0
 	// Slot 1 is _purecall in the base; the derived classes fill it with folded bodies
 	// (0x00504078, 0x0042f305) that Ghidra types as returning a float.
@@ -61,6 +63,7 @@ tShuttleConversionBase *fn_004aa2ac( tEntity *pEntity, long n, long kind );
 class tShuttleConvertToAdmin : public tShuttleConversionBase
 {
 public:
+	tShuttleConvertToAdmin( tEntity *pEntity, long n ) : tShuttleConversionBase( pEntity, n ) { field_04 = 0; }
 	virtual ~tShuttleConvertToAdmin();
 	virtual float vfunction2();							// 0x00504078 (folded)
 };
@@ -68,6 +71,7 @@ public:
 class tShuttleConvertToSuicide : public tShuttleConversionBase
 {
 public:
+	tShuttleConvertToSuicide( tEntity *pEntity, long n ) : tShuttleConversionBase( pEntity, n ) { field_04 = 1; }
 	virtual ~tShuttleConvertToSuicide();
 	virtual float vfunction2();							// 0x00504078 (folded)
 	virtual bool vfunction3();							// 0x004aa3b1
@@ -78,6 +82,7 @@ public:
 class tShuttleConvertToScatterPack : public tShuttleConversionBase
 {
 public:
+	tShuttleConvertToScatterPack( tEntity *pEntity, long n ) : tShuttleConversionBase( pEntity, n ) { field_04 = 2; }
 	virtual ~tShuttleConvertToScatterPack();
 	virtual float vfunction2();							// 0x00504078 (folded)
 	virtual bool vfunction3();							// 0x004aa497
@@ -88,6 +93,7 @@ public:
 class tShuttleConvertToSensorDecoy : public tShuttleConversionBase
 {
 public:
+	tShuttleConvertToSensorDecoy( tEntity *pEntity, long n ) : tShuttleConversionBase( pEntity, n ) { field_04 = 3; }
 	virtual ~tShuttleConvertToSensorDecoy();
 	virtual float vfunction2();							// 0x0042f305 (folded)
 };
@@ -95,6 +101,7 @@ public:
 class tShuttleConvertToAssault : public tShuttleConversionBase
 {
 public:
+	tShuttleConvertToAssault( tEntity *pEntity, long n ) : tShuttleConversionBase( pEntity, n ) { field_04 = 4; }
 	virtual ~tShuttleConvertToAssault();
 	virtual float vfunction2();							// 0x00504078 (folded)
 	virtual bool vfunction3();							// 0x004aa6ef

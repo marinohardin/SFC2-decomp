@@ -59,15 +59,15 @@ void tWeaponsOfficerSystem::fn_0043d1da(bool param_1)
     }
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0043d2e8_owner
-{
-public:
-	char fn_0043d2e8();
+#include "unsorted/fn_0043d2e8_owner.h"
 
-	char	pad00[0x104];
-	char	m_104;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0043d2e8
 char fn_0043d2e8_owner::fn_0043d2e8()

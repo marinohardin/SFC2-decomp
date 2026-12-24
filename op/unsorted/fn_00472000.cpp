@@ -1,6 +1,223 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
+// Functions of page 0x00472000 with no unit or class evidence; original file unknown.
 // Unit:      unsorted/fn_00472000.cpp
-// Functions: 0x00472136 to 0x00472f2e, 21 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/C_004729a6.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tState_Multiplayer.h"
+#include "Tiger/tstringtag.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/fn_00424d28_class.h"
+#include "Tiger/tgStrMgr.h"
+
+// HYPOTHESIS: six control numbers, one for each of a player's ships.
+extern long g_00848530[6];
+// HYPOTHESIS: the global string manager; 0x00424d46 is called on it as a fn_00424d28_class.
+extern tStrMgrCore g_008f5118;
+
+void fn_004be461();
+long fn_004d338b( long arg1 );
+long fn_004d33a8( long arg1, long arg2 );
+void fn_004d34c5( int id, bool enable );
+bool fn_004d31ed( const char *name, int arg, void *p, int width, int height );
+void fn_004d3331( const char *name );
+// HYPOTHESIS: the table handed to fn_004d31ed with the vessel library's name; its type is not known.
+extern char g_00848100[];
+char *__stdcall fn_00473194( tState_Namespace_Multiplayer::tState_Multiplayer *param_1 );
+
+// HYPOTHESIS: slot 1 of a tValueI<tString> takes a string (0x00472deb passes a copy of one).
+class fn_00472deb_value
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2( const tString &value );	// slot 1
+};
+
+// FUNCTION: STARFLEETOP 0x00472518
+C_00472518::C_00472518()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00472581
+C_00472518::~C_00472518()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x004728e1
+C_004729a6::C_004729a6()
+    : m_2c(0), m_34(0), m_38(0)
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0047292b
+C_004729a6_ship::C_004729a6_ship()
+    : m_00(false), m_04(-1), m_08(""), m_30("")
+{
+}
+
+// FUNCTION: STARFLEETOP 0x004729a6
+C_004729a6::~C_004729a6()
+{
+}
+
+namespace tState_Namespace_Multiplayer
+{
+
+// HYPOTHESIS: a member of tState_Multiplayer (it sets the tValueI<tString> at +0x938).
+// FUNCTION: STARFLEETOP 0x004729e5
+void tState_Multiplayer::fn_004729e5( char *spec, long index )
+{
+    fn_004be461();
+    tStringGroupTag tag(spec);
+    field_938 = tag.mGetString(index);
+}
+
+// HYPOTHESIS: a member of tState_Multiplayer, as 0x004729e5.
+// FUNCTION: STARFLEETOP 0x00472a28
+void tState_Multiplayer::fn_00472a28( const char *name )
+{
+    fn_004be461();
+    tString value(name);
+    field_938 = value;
+}
+
+// MATCH-ONLY: 0x00473194 ignores the object 0x00472a94 calls it on, and other units declare it as a
+// plain function; this makes a member of it, so that the call uses this and this keeps its register.
+typedef char *( tState_Multiplayer::*fn_00472a94_method )( tState_Multiplayer * );
+inline fn_00472a94_method fn_00472a94_member( char *( __stdcall *function )( tState_Multiplayer * ) )
+{
+    union
+    {
+        char *( __stdcall *function )( tState_Multiplayer * );
+        fn_00472a94_method member;
+    } cast;
+    cast.function = function;
+    return cast.member;
+}
+
+// FUNCTION: STARFLEETOP 0x00472a94
+int tState_Multiplayer::fn_00472a94( int param_1 )
+{
+    C_004729a6_ship *ships = (C_004729a6_ship *)(this->*fn_00472a94_member(fn_00473194))((tState_Multiplayer *)param_1);
+    int total = 0;
+    for (unsigned int i = 0; i < 6; i++) {
+        if (ships == 0)
+            break;
+        if (fn_004d338b(g_00848530[i])) {
+            char *name = ships[i].m_08.mCharStr();
+            if (ships[i].m_08.mStrLen()) {
+                total += gObject_0092deb4->vfunction36(name);
+                total += ((int (*)[6])field_d94)[param_1][i];
+            }
+        }
+    }
+    return total;
+}
+
+// FUNCTION: STARFLEETOP 0x00472ba9
+void tState_Multiplayer::fn_00472ba9( int param_1 )
+{
+    C_004729a6_ship *ships = (C_004729a6_ship *)fn_00473194((tState_Multiplayer *)param_1);
+    unsigned int i = 5;
+    do {
+        if (!ships[i].m_00) {
+            if (param_1 == *(int *)&field_1f78[8])
+                gObject_0092deb4->vfunction15(i);
+            else
+                gObject_0092deb4->vfunction16(((int *)&field_14[0xc])[param_1], i);
+            for (unsigned int j = i; j < 5; j++) {
+                unsigned int next = j + 1;
+                ships[j].m_00 = ships[next].m_00;
+                ships[j].m_04 = ships[next].m_04;
+                ships[j].m_08 = ships[next].m_08;
+                ships[j].m_30 = ships[next].m_30;
+                ((int (*)[6])field_d94)[param_1][j] = ((int (*)[6])field_d94)[param_1][next];
+            }
+            ships[5].m_00 = false;
+            ships[5].m_04 = -1;
+            ships[5].m_08 = "";
+            ships[5].m_30 = "";
+            ((int (*)[6])field_d94)[param_1][5] = 0;
+        }
+    } while (i-- != 0);
+    if ((fn_004d338b(0x1003d) == 0 && param_1 == *(int *)&field_1f78[8])
+        || (fn_004d338b(0x1003d) == 1 && param_1 == *(int *)&field_1f78[0xc]))
+        fn_00472ce4((tState_Multiplayer *)param_1);
+}
+
+// FUNCTION: STARFLEETOP 0x00472d0e
+void tState_Multiplayer::fn_00472d0e( char *entry, unsigned int i )
+{
+    C_004729a6_ship *ship = (C_004729a6_ship *)entry;
+    ship->m_00 = true;
+    ship->m_08 = field_e64.m_0c[field_e64.m_100c].m_pad;
+    ship->m_04 = field_e64.m_08;
+    ship->m_30 = *((fn_00424d28_class *)&g_008f5118)->fn_00424d46(ship->m_08.mCharStr());
+    fn_00472deb(entry, i);
+    if (fn_004d338b(0x1003d) == 0) {
+        gObject_0092deb4->vfunction3(field_e64.m_0c[field_e64.m_100c].m_pad, field_e64.m_08, i, 0, 0);
+        gObject_0092deb4->vfunction99(i, 0, 0, 1);
+        gObject_0092deb4->vfunction20(ship->m_30, i);
+    } else {
+        gObject_0092deb4->vfunction112(((int *)&field_14[0xc])[*(int *)&field_1f78[0xc]], i, ship->m_04,
+            &ship->m_08, &ship->m_30);
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00472deb
+void tState_Multiplayer::fn_00472deb( char *entry, unsigned int i )
+{
+    C_004729a6_ship *ship = (C_004729a6_ship *)entry;
+    field_978[i] = ship->m_08;
+    fn_004d33a8(g_00848530[i], ship->m_00);
+    fn_004d34c5(g_00848530[i], ship->m_04 == -1);
+    ((fn_00472deb_value *)&field_af8[i])->vfunction2(tString(ship->m_30));
+}
+
+// HYPOTHESIS: finds the team description named as a player's field_98 value in the vector of
+// gObject_0090b730; stores it through the first argument (0 when there is none) and returns its index.
+// FUNCTION: STARFLEETOP 0x00472e88
+int tState_Multiplayer::fn_00472e88( char **param_1, int param_2 )
+{
+    tString name(field_98[param_2]);
+    C_004729a6 **team = (C_004729a6 **)param_1;
+    unsigned int i;
+    if (name.mStrLen()) {
+        for (i = 0; i < fn_0060cac6_teams(gObject_0090b730.m_08).size(); i++) {
+            *team = fn_0060cac6_teams(gObject_0090b730.m_08)[i];
+            if ((*team)->m_00 == name)
+                goto done;
+        }
+    }
+    i = -1;
+    *team = 0;
+done:
+    return i;
+}
+
+// HYPOTHESIS: shows the vessel library for a ship class; the two controls are enabled when exactly
+// one ship of the list passes 0x00473049. fn_004d3331 returns a flag, which its header declares void.
+// FUNCTION: STARFLEETOP 0x00472f2e
+void tState_Multiplayer::fn_00472f2e( int param_1 )
+{
+    field_0c = (int)"VesselLibrary";
+    if (!((bool (*)( const char * ))fn_004d3331)("VesselLibrary"))
+        fn_004d31ed((const char *)field_0c, 0, g_00848100, 640, 480);
+    field_d90 = param_1;
+    tShipUI *p = &field_e64;
+    // MATCH-ONLY: the callee takes four words (ret 0x10); tShipUI.h declares three.
+    void ( tShipUI::*f )( int, int, int, int ) = (void ( tShipUI::* )( int, int, int, int ))&tShipUI::fn_004cd1db;
+    (p->*f)(gObject_0092deb4->vfunction39(), field_d90, (int)"HULL_TEMPLATE", field_0c);
+    int count = 0;
+    do {
+        if (fn_00473049(&p->m_0c[p->m_100c]))
+            count++;
+        p->fn_004cd2f6();
+    } while (field_e64.m_100c != 0);
+    fn_004d34c5(0x1004e, count == 1);
+    fn_004d34c5(0x1004f, count == 1);
+    while (!fn_00473049(&p->m_0c[p->m_100c]))
+        p->fn_004cd2f6();
+    p->fn_004cd739();
+}
+
+}	// namespace tState_Namespace_Multiplayer
