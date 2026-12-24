@@ -82,10 +82,8 @@ public:
 	unsigned char m1b;
 	tValueI< tString > m1c;
 	tValueI< tString > m5c;
-	// HYPOTHESIS: four more value objects, as the strings at +0x134 and +0x174 suggest. The
-	// constructor (0x0046981c) builds 0x1c to 0x11c as tValueI< tString > (0x0043d2ef) but
-	// 0x15c and 0x19c with another class (0x00436633, a vftable of 0x0079b8a4 stored after
-	// 0x006230d0 at +0x18), so those two are not tValueI< tString > in the original.
+	// The constructor (0x0046981c) calls tValueI< tString >'s (0x0043d2ef) for 0x1c to 0x11c and
+	// expands it inline for 0x15c and 0x19c, which store the same vftable (0x0079b8a4).
 	tValueI< tString > m9c;
 	tValueI< tString > mdc;
 	tValueI< tString > m11c;
