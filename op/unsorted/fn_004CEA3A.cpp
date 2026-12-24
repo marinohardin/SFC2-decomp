@@ -127,3 +127,154 @@ void t2DMapControl::fn_004cebc2()
 		field_404[ 0 ].x += pt.x - field_34.right;
 	}
 }
+
+extern tUIStage g_0092e4a0;
+
+// Finds the point and the images of the marker of every entity the map shows. An entity keeps the
+// marker it was given (field_2c4 holds the IDs) for as long as it is inside the map.
+// FUNCTION: STARFLEETOP 0x004cedb0
+void t2DMapControl::fn_004cedb0()
+{
+	if ( !vfunction14() && ( field_40 & 1 ) )
+	{
+		int i;
+		for ( i = 0; i < 0x50; i++ )
+		{
+			field_404[ i ].x = -1;
+			field_404[ i ].y = -1;
+		}
+
+		tEntity *player = g_008e1060.mGetPlayersControledEntity();
+		if ( player )
+			*(tPoint3 *)&field_154 = player->fCurrPos;
+
+		tEntity *entity = g_008e1060.fn_0055f269();
+		fn_004cebc2();
+
+		for ( ; entity; entity = entity->fPrev )
+		{
+			bool hasHeading = false;
+			int heading = -1;
+			int frame = 0;
+			const char *name = "SHIPDOT";
+
+			if ( entity->fClassification & 8 )
+			{
+				name = "PLANDOT";
+				frame = 0;
+			}
+			else if ( entity->fClassification & 0x200 )
+			{
+				name = "PLANDOT";
+				frame = 1;
+			}
+			else if ( entity->fClassification & 2 )
+			{
+				tEntityShip *ship = (tEntityShip *)g_008e1060.fn_004249c0( entity );
+				if ( !ship )
+					continue;
+
+				int kind = ship->field_870;
+				if ( kind >= 0x18 && kind != 0x2b )
+				{
+					name = "PLANDOT";
+					switch ( kind )
+					{
+					case 0x18:
+					case 0x19:
+						frame = 0;
+						break;
+					case 0x1a:
+						frame = 1;
+						break;
+					default:
+						frame = 0;
+						break;
+					}
+				}
+				else
+				{
+					if ( ship->vfunction70() == 0xd )
+						continue;
+
+					int size = ship->field_86c;
+					if ( size > 0x10 )
+						size = 0x10;
+					frame = size;
+
+					if ( kind >= 6 && kind <= 0xc )
+						name = "BASEDOT";
+					else
+					{
+						hasHeading = true;
+						heading = ( ship->field_0x90 * ( 360.0 / 8192.0 ) + 22.0 ) * ( 1.0 / 45.0 );
+					}
+				}
+			}
+			else if ( entity->fClassification & 0x10 )
+				name = "ASTDOT";
+			else if ( entity->fClassification & 0x100 )
+				name = "WAYPTDOT";
+			else if ( entity->fClassification & 0x8000 )
+			{
+				name = "ASTDOT";
+				frame = 1;
+			}
+			else
+				continue;
+
+			tPoint3 pos = entity->fCurrPos;
+			int id = entity->fID;
+			int index = -1;
+			for ( i = 0; i < 0x50 && index == -1; i++ )
+			{
+				if ( field_2c4[ i ] == id )
+					index = i;
+			}
+			if ( index == -1 )
+			{
+				for ( i = 0; i < 0x50 && index == -1; i++ )
+				{
+					if ( field_2c4[ i ] == -1 )
+					{
+						index = i;
+						field_2c4[ i ] = id;
+					}
+				}
+			}
+			if ( index == -1 )
+				continue;
+
+			if ( fn_004cead2( &pos, &field_404[ index ] ) )
+			{
+				if ( !field_160[ index ] )
+				{
+					int assetId = (int)g_0092e4a0.fn_004d4687( (long)name );
+					c_00677060_Result *asset = g_00c69100.fn_00677060( assetId );
+					int imageId = asset->field_128[ frame ];
+					field_160[ index ] = g_00c69100.fn_00677380( imageId );
+				}
+				if ( hasHeading )
+				{
+					if ( !field_2a0[ heading ] )
+					{
+						int assetId = (int)g_0092e4a0.fn_004d4687( (long)"HEADING" );
+						c_00677060_Result *asset = g_00c69100.fn_00677060( assetId );
+						int imageId = asset->field_128[ heading ];
+						field_2a0[ heading ] = g_00c69100.fn_00677380( imageId );
+					}
+					field_544[ index ] = heading;
+				}
+				else
+					field_544[ index ] = -1;
+			}
+			else
+			{
+				field_2c4[ index ] = -1;
+				field_160[ index ] = 0;
+			}
+		}
+
+		fn_0045f4c2();
+	}
+}
