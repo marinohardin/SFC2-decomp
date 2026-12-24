@@ -145,12 +145,12 @@ extern fn_0084b47c_object *g_0084b47c;
 
 
 
-// HYPOTHESIS: the list head at tState_Tactical's field_1ac.
-class fn_004bc3e1_owner
-{
-public:
-	void fn_004bc3e1( int *view );
-};
+// fn_004bc3e1_owner is declared in unsorted/fn_004bc3e1_owner.h.
+#include "unsorted/fn_004bc3e1_owner.h"
+
+
+
+
 
 // fn_004b05f8_owner is declared in unsorted/tState_Tactical.h.
 

@@ -56,7 +56,9 @@ public:
 	// HYPOTHESIS: makes a number of random entries within a range; the state's slot 1 passes
 	// 500.0 and 1000.
 	void fn_004bc282( float range, int count );
-	unsigned char m_data[0xc];
+	int field_00;    // the number of entries
+	tPoint3 *field_04;    // their positions
+	struct tGLRgbQuad *field_08;    // their colours
 };
 
 // HYPOTHESIS: the static object at 0x00919f00, on which slots 7 and 10 call 0x004b6642.

@@ -1,4 +1,6 @@
 #include <new>
+#include <math.h>
+#include <stdlib.h>
 #include "unsorted/tNetMsg_kMoveInDirection.h"
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tEntityMgr.h"
@@ -6,6 +8,9 @@
 #include "unsorted/tNetMsg_kMoveTo.h"
 #include "unsorted/tApplication.h"
 #include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tApp3dBase.h"
+#include "unsorted/fn_0069B000.h"
+#include "unsorted/fn_004bc3e1_owner.h"
 
 extern tEntityMgr g_008e1060;
 
@@ -34,6 +39,90 @@ void __fastcall fn_004bc256(void *self)
         operator delete(p->field_08);
         p->field_08 = 0;
     }
+}
+
+extern "C" double fn_00737fa4( double );	// HYPOTHESIS: the C library's cos
+
+// FUNCTION: STARFLEETOP 0x004bc282
+void fn_004bc256_List::fn_004bc282( float range, int count )
+{
+	fn_004bc256( this );
+	field_04 = new tPoint3[count];
+	// HYPOTHESIS: allocated as plain words; the original makes no null test here, which a
+	// vector new of tGLRgbQuad (declared with a constructor) would.
+	field_08 = (tGLRgbQuad *)new unsigned long[count];
+	field_00 = count;
+	for ( int i = 0; i < count; i++ )
+	{
+		double angle = frand() * kPi * 2.0;
+		double z = frand() * 2.0 - 1.0;
+		double radius = sqrt( 1.0 - z * z );
+		field_04[i].x = sin( angle ) * range * radius;
+		field_04[i].y = fn_00737fa4( angle ) * range * radius;
+		field_04[i].z = range * z;
+
+		unsigned int shade = rand() & 0xff;
+		while ( shade <= 8 )
+			shade = rand() & 0xff;
+		field_08[i].field_0x01 = shade;
+		field_08[i].field_0x03 = 0xff;
+		int tint = rand();
+		if ( ( tint & 0x3f ) == 0 )
+		{
+			unsigned int bright = shade + 0x10;
+			if ( bright > 0xff )
+				bright = 0xff;
+			field_08[i].field_0x00 = bright;
+		}
+		else
+			field_08[i].field_0x00 = shade;
+		if ( ( tint & 0xff ) == 0 )
+			field_08[i].field_0x02 = 0xff;
+		else
+			field_08[i].field_0x02 = shade;
+	}
+}
+
+extern float g_008535d8;	// HYPOTHESIS: scales the camera's translation while the points are drawn
+extern tMatrix gMatrix_0091a088;
+
+// FUNCTION: STARFLEETOP 0x004bc3e1
+void fn_004bc3e1_owner::fn_004bc3e1( int *param_1 )
+{
+	// HYPOTHESIS: the argument is the view, as in tState_Tactical::vfunction9, which passes it.
+	tView3D *view = (tView3D *)param_1;
+	if ( view )
+	{
+		unsigned int cullMode = view->mSetCullMode( 0 );
+		unsigned int shadeMode = view->mSetShadeMode( 3 );
+		const tMatrix &current = view->mGetCameraMtx();
+		tMatrix saved = current;
+		tMatrix camera = current;
+		tMtx4x4 &m = camera.mGetMtx4x4();
+		m[0][3] *= g_008535d8;
+		m[1][3] *= g_008535d8;
+		m[2][3] *= g_008535d8;
+		view->mSetCameraMtx( camera );
+		view->mSetModelMtx( gMatrix_0091a088 );
+		if ( view->mBeginPrimitive( (ePrimitiveType)0 ) )
+		{
+			tPoint3 *point = field_04;
+			int count = field_00;
+			tGLRgbQuad *color = field_08;
+			view->mPrimitiveTexID( 0 );
+			for ( int i = 0; i < count; i++ )
+			{
+				view->mVtxColor( *color );
+				view->mVtxCoord( *point );
+				point++;
+				color++;
+			}
+			view->mEndPrimitive();
+		}
+		view->mSetCameraMtx( saved );
+		view->mSetShadeMode( shadeMode );
+		view->mSetCullMode( cullMode );
+	}
 }
 
 extern "C" int atexit(void (*func)(void));
