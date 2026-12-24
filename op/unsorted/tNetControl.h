@@ -10,7 +10,9 @@
 
 class c_0043127f_node;
 class c_0043127f_src;
+class c_0043127f_src_name;
 class fn_0060f640_str;
+class tSFCCallback;
 struct tNetMsg;
 struct c_tNetControl_8CC4_entry;	// HYPOTHESIS: defined in tNetControl.cpp, its only user
 
@@ -71,11 +73,12 @@ public:
 	virtual void fn_vtbl_68();
 	virtual void fn_vtbl_6C( int n );
 	virtual void fn_vtbl_70();
-	virtual void fn_vtbl_74();
+	// HYPOTHESIS: fn_00431917 passes the session type and a flag of the object at 0x0090b730.
+	virtual void fn_vtbl_74( c_0043127f_src_name *a, bool b );
 	virtual void fn_vtbl_78();
 	virtual void fn_vtbl_7C();
 	virtual void fn_vtbl_80();
-	virtual void fn_vtbl_84();
+	virtual void fn_vtbl_84( tSFCCallback *a );	// HYPOTHESIS: fn_00431917 passes the callback
 	virtual void fn_vtbl_88();
 	virtual void fn_vtbl_8C();
 	virtual void fn_vtbl_90();
