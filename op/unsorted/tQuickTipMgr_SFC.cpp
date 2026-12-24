@@ -12,6 +12,15 @@ void tQuickTipMgr_SFC::fn_004c79e6()
 	field_4 = 0;
 }
 
+// HYPOTHESIS: the original expands the base's destructor (0x004c7a47) here; its declaration is
+// out of line, so the destructor's body is not exact.
+// FUNCTION: STARFLEETOP 0x004c79f8
+// FUNCTION: STARFLEETOP 0x004c7a14
+tQuickTipMgr_SFC::~tQuickTipMgr_SFC()
+{
+	vfunction3();
+}
+
 // FUNCTION: STARFLEETOP 0x004c7a85
 bool tQuickTipMgr_SFC::vfunction5( tString *text, int x, int y )
 {

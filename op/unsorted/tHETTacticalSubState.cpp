@@ -5,7 +5,14 @@
 
 #include "unsorted/tHETTacticalSubState.h"
 
+// MATCH-ONLY: a use of the class, so that the compiler emits its vtable and 0x0049921b.
+tHETTacticalSubState* fn_0049921b_use()
+{
+	return new tHETTacticalSubState;
+}
+
 // MATCH-ONLY: the body is empty in the original; the work is the inlined base destructors.
+// FUNCTION: STARFLEETOP 0x0049921b
 // FUNCTION: STARFLEETOP 0x00499237
 tHETTacticalSubState::~tHETTacticalSubState()
 {
