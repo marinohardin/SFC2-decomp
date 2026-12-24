@@ -115,8 +115,8 @@ public:
 	int field_A4;
 	c_tScrollBar_FieldA8 *field_A8;
 	tString field_AC;	// HYPOTHESIS: a name, from the tSliderAsset (mLoad)
-	int field_D4;
-	int field_D8;
+	tObjBase *field_D4;	// HYPOTHESIS: the object the bar scrolls (0x004c8a57)
+	int field_D8;	// HYPOTHESIS: the number of tries left to find it
 };
 
 #endif	// tScrollBar_h

@@ -2,6 +2,39 @@
 
 #include "unsorted/tScrollBar.h"
 #include "unsorted/tScrollBarButton.h"
+#include "unsorted/tEvtMgr.h"
+
+// HYPOTHESIS: finds the object to scroll by a name (fn_004C7B45.cpp declares it with the button).
+tObjBase *fn_004c7c18( fn_004c7b45_Object *button, unsigned char *target );
+
+// HYPOTHESIS: sends the event to the object the bar scrolls, or to the event queue without one.
+// FUNCTION: STARFLEETOP 0x004c8a57
+void tScrollBar::fn_004c8a57( int part, int a )
+{
+	if ( !field_D4 && field_AC.mStrLen() )
+	{
+		if ( field_D8 > 0 )
+		{
+			field_D8--;
+			field_D4 = fn_004c7c18( (fn_004c7b45_Object *)this, (unsigned char *)&field_AC );
+		}
+	}
+
+	c_tListBox_Base_Event event;
+	event.field_00 = 0xd;
+	event.field_04 = 0;
+	event.field_08 = 0;
+	event.field_0C = field_48;
+	event.field_10 = this;
+	event.field_14 = part;
+	event.field_18 = a;
+	event.field_1C = field_D4;
+	field_A0 = fn_00672870();
+	if ( field_D4 )
+		field_D4->vfunction31( &event );
+	else
+		g_00c69828.fn_006932f0( (fn_006932f0_Event *)&event );
+}
 
 // FUNCTION: STARFLEETOP 0x004c8afe
 void tScrollBar::fn_004c8afe( tRect *rect )
