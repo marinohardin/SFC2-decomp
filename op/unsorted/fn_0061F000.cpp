@@ -3,19 +3,7 @@
 #include "Tiger/tgfsys.h"
 #include "unsorted/tQueue.h"
 
-// HYPOTHESIS: the original's destructor is the template's, in unsorted/tQueue.h; the volume
-// queue's is specialised here as Tiger/twfsys.cpp still carries its own inline copy of the
-// template definition.
-// HYPOTHESIS: the original also had this definition inline somewhere, as its deleting destructor
-// (at 0x006203c0, in unsorted/fn_006203C0.cpp) has the body expanded.
-// FUNCTION: STARFLEETOP 0x0061fcc0
-tQueue<tVolume>::~tQueue()
-{
-	while ( f_04 )
-		pop();
-}
-
-// HYPOTHESIS: the original's push is the template's; it is specialised here like the destructor.
+// HYPOTHESIS: the original's push is the template's; it is specialised here.
 // FUNCTION: STARFLEETOP 0x0061fcf0
 void tQueue<tVolume>::push( tVolume &item )
 {
@@ -28,15 +16,6 @@ void tQueue<tVolume>::push( tVolume &item )
 	}
 	else
 		f_04 = f_08 = node;
-}
-
-// HYPOTHESIS: as above, the deleting destructor (at 0x00620440, in
-// unsorted/fn_006203C0.cpp) has this body expanded in the original.
-// FUNCTION: STARFLEETOP 0x0061fdc0
-tQueue<tDir>::~tQueue()
-{
-	while ( f_04 )
-		pop();
 }
 
 // HYPOTHESIS: as above, the original's push is the template's.
@@ -54,15 +33,6 @@ void tQueue<tDir>::push( tDir &item )
 		f_04 = f_08 = node;
 }
 
-// HYPOTHESIS: as above, the deleting destructor (at 0x006204c0, in
-// unsorted/fn_006203C0.cpp) has this body expanded in the original.
-// FUNCTION: STARFLEETOP 0x0061fec0
-tQueue<tPath>::~tQueue()
-{
-	while ( f_04 )
-		pop();
-}
-
 // HYPOTHESIS: as above, the original's push is the template's.
 // FUNCTION: STARFLEETOP 0x0061fef0
 void tQueue<tPath>::push( tPath &item )
@@ -76,15 +46,6 @@ void tQueue<tPath>::push( tPath &item )
 	}
 	else
 		f_04 = f_08 = node;
-}
-
-// HYPOTHESIS: as above, the deleting destructor (at 0x00620550, in
-// unsorted/fn_006203C0.cpp) has this body expanded in the original.
-// FUNCTION: STARFLEETOP 0x0061ffc0
-tQueue<tVolIterator>::~tQueue()
-{
-	while ( f_04 )
-		pop();
 }
 
 // HYPOTHESIS: as above, the original's push is the template's.
@@ -101,3 +62,16 @@ void tQueue<tVolIterator>::push( tVolIterator &item )
 	else
 		f_04 = f_08 = node;
 }
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the original's instances of the
+// queues' destructor (0x0061fcc0, 0x0061fdc0, 0x0061fec0, 0x0061ffc0), claimed in unsorted/tQueue.h. Not a function of the
+// original.
+#pragma inline_depth( 0 )
+void fn_emit_cookie_tQueue_dtors( tQueue<tVolume> *q0, tQueue<tDir> *q1, tQueue<tPath> *q2, tQueue<tVolIterator> *q3 )
+{
+	q0->tQueue<tVolume>::~tQueue();
+	q1->tQueue<tDir>::~tQueue();
+	q2->tQueue<tPath>::~tQueue();
+	q3->tQueue<tVolIterator>::~tQueue();
+}
+#pragma inline_depth()

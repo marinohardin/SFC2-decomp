@@ -18,13 +18,6 @@ void fn_emit_tQueueObj_dtors( tVolume &volume, tDir &dir )
 // FUNCTION: STARFLEETOP 0x00620410 ??_GtQueueObj@?$tQueue@VtVolume@@@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x00620490 ??_GtQueueObj@?$tQueue@VtDir@@@@UAEPAXI@Z
-// The template's destructor, which unsorted/tQueue.h leaves to the units that expand it.
-template <class tType>
-inline tQueue<tType>::~tQueue()
-{
-	while ( f_04 )
-		pop();
-}
 
 // The deleting destructors of the cookie queues. ~tQueue is expanded in them, so no source line
 // leads to them.

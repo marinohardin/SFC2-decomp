@@ -4,17 +4,6 @@
 #include "Tiger/tFSCookiePart.h"
 #include "unsorted/tQueue.h"
 
-// HYPOTHESIS: the original's destructor is the template's, in unsorted/tQueue.h; this one is
-// specialised like the other cookie queues' in unsorted/fn_0061F000.cpp.
-// HYPOTHESIS: the original's deleting destructor at 0x006206d0 has this body expanded, so the
-// definition was also open to inlining there; unsorted/fn_006205E0.cpp claims it.
-// FUNCTION: STARFLEETOP 0x006200c0
-tQueue<tDirIterator>::~tQueue()
-{
-	while ( f_04 )
-		pop();
-}
-
 // HYPOTHESIS: the original's push is the template's; it is specialised here like the other cookie
 // queues' in unsorted/fn_0061F000.cpp.
 // FUNCTION: STARFLEETOP 0x006200f0
@@ -29,15 +18,6 @@ void tQueue<tDirIterator>::push( tDirIterator &item )
 	}
 	else
 		f_04 = f_08 = node;
-}
-
-// HYPOTHESIS: specialised like tQueue<tDirIterator>'s above; as there, the original's deleting
-// destructor (at 0x00620810) has this body expanded; unsorted/fn_006205E0.cpp claims it.
-// FUNCTION: STARFLEETOP 0x006201c0
-tQueue<tPathIterator>::~tQueue()
-{
-	while ( f_04 )
-		pop();
 }
 
 // HYPOTHESIS: specialised like tQueue<tDirIterator>'s above.
@@ -85,3 +65,14 @@ tFSSession *tFileSystemCookieManager<twVolume,twDir,twPath>::mResolve( tSession 
 {
 	return &fSessionCookies.fn_00620320_mResolve( session );
 }
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the original's instances of the
+// queues' destructor (0x006200c0, 0x006201c0), claimed in unsorted/tQueue.h. Not a function of the
+// original.
+#pragma inline_depth( 0 )
+void fn_emit_iterator_tQueue_dtors( tQueue<tDirIterator> *q0, tQueue<tPathIterator> *q1 )
+{
+	q0->tQueue<tDirIterator>::~tQueue();
+	q1->tQueue<tPathIterator>::~tQueue();
+}
+#pragma inline_depth()

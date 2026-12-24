@@ -46,13 +46,6 @@ void fn_emit_list_dtors()
 // FUNCTION: STARFLEETOP 0x00620900 ??_G?$tQueueList@VtDir@@@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x00620940 ??_G?$tQueueList@VtPath@@@@UAEPAXI@Z
-// The template's destructor, which unsorted/tQueue.h leaves to the units that expand it.
-template <class tType>
-inline tQueue<tType>::~tQueue()
-{
-	while ( f_04 )
-		pop();
-}
 
 // The deleting destructors of the iterator queues. ~tQueue is expanded in them, so no source line
 // leads to them.

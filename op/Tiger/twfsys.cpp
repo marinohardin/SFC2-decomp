@@ -606,14 +606,14 @@ twIORequestQueue::twIORequestQueue(twQueueName name)
         throw "Error creating thread";
 }
 
-// HYPOTHESIS: the original inlines tQueue's destructor here (it stores tQueue<twIORequest>'s vtable
-// and deletes the remaining nodes); the header leaves it out of line for tFSSession::~tFSSession.
-template <class tType>
-inline tQueue<tType>::~tQueue()
-{
-    while (f_04)
-        pop();
-}
+// The original inlines tQueue's destructor here (it stores tQueue<twIORequest>'s vtable and deletes
+// the remaining nodes); unsorted/tQueue.h defines it.
+
+
+
+
+
+
 
 // The exe rethrows (_CxxThrowException with no object) when the semaphore calls fail.
 // FUNCTION: STARFLEETOP 0x00634770
