@@ -35,6 +35,8 @@ public:
 	// HYPOTHESIS: 0x005e3935 calls vtable slot 0 on an entry with the control's +0x1c8 and uses
 	// the answer as an index.
 	virtual int vfunction0( int param_1 );
+	// 0x005e7d1d.
+	tMetaMapSprite& operator=( const tMetaMapSprite& other );
 	// 0x005e4777: clears field_40 and sets field_44 to 2.
 	void fn_005e4777();
 

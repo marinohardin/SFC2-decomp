@@ -1,4 +1,38 @@
 #include "Common/Log/LogStream.h"
+// MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
+// out-of-line copy (0x00429a18); the header cannot define it while that unit does.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+// MATCH-ONLY: inline in the SDK; its out-of-line copy (0x004297fa) is claimed in
+// unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's release,
+// so the compiler knew Leave cannot throw; as in unsorted/tMetaClientMapPanel.cpp.
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
 #include "unsorted/tMetaClientMapPanel.h"
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/fn_0042a480_object.h"
@@ -8,28 +42,28 @@
 #include "unsorted/tHexPoint.h"
 #include <map>
 
-// HYPOTHESIS: the original is the tMetaClientMapPanel member fn_005e80ef(); the lane may not
-// edit the class header, so this is a free function over the panel until it is declared.
+
+
 // FUNCTION: STARFLEETOP 0x005e80ef
-void fn_005e80ef( tMetaClientMapPanel* panel )
+void tMetaClientMapPanel::fn_005e80ef()
 {
-	tOptex::tGuard guard( &panel->field_dc );
+	tOptex::tGuard guard( &field_dc );
 	nLog::debug << "The map server is not responding, please try again in a few minutes." << nLog::report;
 }
 
-// HYPOTHESIS: a member of the object fn_00607d61 returns (class declared only inside
-// fn_00601343.cpp); declared here as a free function until a shared header holds the class.
-std::string* fn_00607d61();
-void __stdcall fn_0060a4b8( std::string* object, const std::string& str, int param_2 );
+#include "unsorted/fn_0060a54d_class.h"
+// The object fn_00607d61 returns is declared there.
 
-// HYPOTHESIS: the original is a tMetaClientMapPanel member taking (long, const std::string&);
-// the lane may not edit the class header, so this is a free function over the panel.
 // FUNCTION: STARFLEETOP 0x005e8140
-void __stdcall fn_005e8140( tMetaClientMapPanel* panel, long param_1, const std::string& message )
+void tMetaClientMapPanel::fn_005e8140( long param_1, const std::string& message )
 {
-	tOptex::tGuard guard( &panel->field_dc );
-	fn_0060a4b8( fn_00607d61(), message, 0x53c05 );
+	tOptex::tGuard guard( &field_dc );
+	fn_00607d61()->fn_0060a4b8( message, 0x53c05 );
 }
+
+
+
+
 
 // HYPOTHESIS: the stream object the original builds on its stack (constructor 0x00576d28,
 // insert 0x00535919, destructor 0x0053b311); its class is not recovered.

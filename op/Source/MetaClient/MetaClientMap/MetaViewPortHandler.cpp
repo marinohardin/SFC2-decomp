@@ -618,3 +618,23 @@ void tMetaClientMapPanel::fn_005e78c6( tSmartPtr< fn_005e78c6_object > object, i
 		field_18d[ 0 ] = 0;
 	}
 }
+
+#line 623 "MetaViewPortHandler.cpp"
+// HYPOTHESIS: the assignment operator, written out: the point at +0x2c is copied as one dword,
+// which the class's two shorts do not give in an implicit one.
+// FUNCTION: STARFLEETOP 0x005e7d1d
+tMetaMapSprite& tMetaMapSprite::operator=( const tMetaMapSprite& other )
+{
+	field_4 = other.field_4;
+	field_14 = other.field_14;
+	field_18 = other.field_18;
+	*(long*)&field_2c = *(const long*)&other.field_2c;
+	field_30 = other.field_30;
+	field_34 = other.field_34;
+	field_38 = other.field_38;
+	field_3c = other.field_3c;
+	field_40 = other.field_40;
+	field_44 = other.field_44;
+	field_48 = other.field_48;
+	return *this;
+}

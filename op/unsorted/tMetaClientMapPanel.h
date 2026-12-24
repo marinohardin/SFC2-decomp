@@ -169,6 +169,8 @@ public:
 	void fn_005e6091();
 	void fn_005e78c6( tSmartPtr< fn_005e78c6_object > object, int flag, int unused );
 	void fn_005e5ef4();
+	void fn_005e80ef();
+	void fn_005e8140( long param_1, const std::string& message );
 	// HYPOTHESIS: the callers in unsorted/tMetaMapControl.cpp pass these the lists and areas they
 	// hold; the classes of the arguments are not recovered.
 	void fn_005e6aeb( int param_1, std::vector<tMetaMapNormalHex>& list );
