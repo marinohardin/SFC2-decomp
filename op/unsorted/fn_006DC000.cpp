@@ -179,7 +179,7 @@ fn_006dc510_Tree::iterator fn_006dc510_Tree::fn_006dc510( iterator _F, iterator 
 	if ( size() == 0 || _F != begin() || _L != end() )
 	{
 		while ( _F != _L )
-			erase( _F++ );
+			( (fn_006d34a0_Tree *)this )->fn_006d34a0( _F++ );
 		return ( _F );
 	}
 	else

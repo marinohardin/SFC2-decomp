@@ -109,6 +109,12 @@ void fn_0040bc96_Rec::fn_0040bc96(tStream_Base* stream)
     stream->mByteInput(&m_03, 1);
 }
 
+// MATCH-ONLY: inline as in tSfcMouseMgr.cpp, so that this unit's copy of the base's deleting
+// destructor (0x0040bdfa) is the same.
+inline tSfcMouseMgr::~tSfcMouseMgr()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0040bcd4
 tSfcMouseMgr_Ex::tSfcMouseMgr_Ex()
 {

@@ -11,8 +11,8 @@
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ReadyToPlayRequest.h"
 // The request is in ReadyToPlayRequest.h; empty lines keep the line numbers.
 
-
-
+// MATCH-ONLY: declared only; unsorted/fn_0053D000.cpp holds the element's _Construct (0x0053d1bd).
+namespace std { template<> void _Construct( tObject_0053d20b* _P, const tObject_0053d20b& _V ); }
 
 
 
