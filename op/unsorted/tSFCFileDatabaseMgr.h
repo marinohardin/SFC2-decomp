@@ -50,6 +50,7 @@ public:
 	virtual nDatabase::tDatabase* Load(const tDatabaseInfo& info);
 	virtual nDatabase::tDatabase* Load(int32 index);
 	virtual void Save(const std::string& name);
+	virtual std::string GetVersionInfo(const std::string& path);
 
 protected:
 	virtual void AddDBInfo(const std::string& name);
