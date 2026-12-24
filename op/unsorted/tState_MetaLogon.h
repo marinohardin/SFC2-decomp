@@ -58,6 +58,10 @@ public:
 	// 0x0046d480: drains the message queue; ids 0x10007 and 0x10008 leave the screen at 0x0046d468.
 	void fn_0046d480();
 
+	// 0x0046db64: enables the two controls, hands field_50, field_90 and field_d0 to the objects
+	// that log on, and sets field_22.
+	void fn_0046db64();
+
 	// The constructor leaves +0x20 to +0x24, +0x110 to +0x120 and +0x18c alone; 0x0046d4d2
 	// clears the flags.
 	std::vector< std::string > field_10;		// the destructor (0x00402d42) destroys 0x10-byte elements

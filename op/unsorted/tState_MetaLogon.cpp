@@ -2,6 +2,8 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_005d5643_object.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tObject_0092deb4.h"
 #include <sstream>
 #include <windows.h>
 #include <string.h>
@@ -208,15 +210,54 @@ bool fn_0046db16( char *name )
 
 
 // HYPOTHESIS: an object holding a std::string at +0x00 and a counted pointer at +0x10, the
-// shape of 0x005d913f's object; its name is not known.
+// shape of 0x005d913f's object, then a flag; its name is not known. 0x006d7fa0 constructs it.
 class fn_0046de28_object
 {
 public:
+	fn_0046de28_object();
 	~fn_0046de28_object();
+	void fn_006d7fd0( const std::string& name );
 
 	std::string m00;
 	fn_0046de63_Object* m10;
+	char m14;
 };
+
+// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), which Optex.h does not declare:
+// 0x0046db64 stores no exception state before the call that destroys the access pointer's tOptex.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0046db64
+void tState_MetaLogon::fn_0046db64()
+{
+	fn_004d34c5( 0x10002, 1 );
+	fn_004d34c5( 0x10001, 1 );
+
+	fn_0046de28_object product;
+	product.fn_006d7fd0( std::string( "StarfleetCommand2" ) );
+
+	tString text1( field_50 );
+	( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a535( text1.mCharStr() );
+	text1 = field_90;
+	tString text2( field_d0 );
+	fn_005d5643()->fn_005d58ee( ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a99a(), text1.mCharStr(),
+		text2.mCharStr(), L"StarfleetCommand2", product, 1 );
+	field_22 = 1;
+}
 
 // FUNCTION: STARFLEETOP 0x0046de28
 fn_0046de28_object::~fn_0046de28_object()
