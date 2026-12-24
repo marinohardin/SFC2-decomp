@@ -9,82 +9,10 @@
 #include "unsorted/tVisObject.h"
 #include "Tiger/tstring.h"
 #include <list>
+#include <map>
 
 class tVisGroup;
 class c_00678500;
-
-// HYPOTHESIS: the library's map< tString, int, less_ss > as the original's library lays it out
-// (the toolchain's xtree keeps a static nil node): an allocator byte, a comparison byte, the head
-// node at +4, a nil node of its own at +8, the multi flag at +0xc and the size at +0x10; nodes
-// of 0x3c bytes. Only what tVisGroup's constructor (0x0067da80) builds is declared.
-struct c_tMachine_Field14
-{
-	struct node
-	{
-		node*	left;
-		node*	parent;
-		node*	right;
-		std::pair< const tString, int >	value;
-		char	color;
-		char	isnil;
-	};
-	struct _Pr
-	{
-	};
-	struct _A
-	{
-	};
-
-	c_tMachine_Field14( const _Pr& pred = _Pr(), const _A& al = _A() )
-		: allocator( al ), key_compare( pred ), _Multi( false )
-	{
-		_Init();
-	}
-	~c_tMachine_Field14();
-	void _Init()
-	{
-		_Nil = _Buynode( 0, 1 );
-		_Nil->isnil = 1;
-		_Left( _Nil ) = 0, _Right( _Nil ) = 0;
-		_Head = fn_006373b0( _Nil, 0 );
-		_Lmost() = _Head, _Rmost() = _Head;
-		_Size = 0;
-	}
-	static node*& _Left( node* p )
-	{
-		return p->left;
-	}
-	static node*& _Right( node* p )
-	{
-		return p->right;
-	}
-	node*& _Lmost() const
-	{
-		return _Left( _Head );
-	}
-	node*& _Rmost() const
-	{
-		return _Right( _Head );
-	}
-	// MATCH-ONLY: the library's _Buynode( parent, colour ), which the original expands inline
-	// for the nil node and calls out of line (0x006373b0) for the head.
-	node* _Buynode( node* parent, char color )
-	{
-		node* s = (node*)operator new( sizeof( node ) );
-		s->parent = parent;
-		s->color = color;
-		s->isnil = 0;
-		return s;
-	}
-	node* fn_006373b0( node* parent, char color );
-
-	_A	allocator;
-	_Pr	key_compare;
-	node*	_Head;
-	node*	_Nil;
-	bool	_Multi;
-	unsigned int	_Size;
-};
 
 // HYPOTHESIS: the part of tMachine at +4, built as one object: the original keeps its address
 // apart from tMachine's, and stores the int only once the tString is constructed.
@@ -96,7 +24,7 @@ struct c_tMachine_Field04
 	}
 
 	std::vector< void * >	field_00;
-	c_tMachine_Field14	field_10;
+	std::map< tString, int, less_ss >	field_10;
 	int	field_24;
 	tString	field_28;
 };
