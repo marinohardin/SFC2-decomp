@@ -125,6 +125,12 @@ fn_0052b083_Object::~fn_0052b083_Object()
 	}
 }
 
+// HYPOTHESIS: the destructor of the record that tSetupScript holds two of.
+// FUNCTION: STARFLEETOP 0x0052b2d1
+fn_0052b2d1_Member::~fn_0052b2d1_Member()
+{
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052b31f_owner
 {

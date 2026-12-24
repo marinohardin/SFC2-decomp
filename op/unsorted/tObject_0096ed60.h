@@ -7,6 +7,7 @@
 #include "Common/BaseTypes.h"
 
 class tString;
+class fn_0052dadd_owner;
 struct tShipSystemsInfo;
 struct fn_0052c900_ship;
 
@@ -33,6 +34,8 @@ public:
 	// HYPOTHESIS: a std::string (0x004ab0f1 compares it with a mission title); left as bytes, so
 	// that this header does not need <string>.
 	char	m_1508[0x10];
+	// HYPOTHESIS: 0x0052c03b calls it on the object's own record with the record it fills.
+	void	fn_0052c08f(C_0052ccf9 *aRecord);
 };
 
 // HYPOTHESIS: the object at 0x0096ed60; name unknown.
@@ -45,6 +48,12 @@ public:
 	// calls it; the form above, used by tEntityMgr, is likely wrong (its 1 may belong to the
 	// outer call) and waits for that unit.
 	int32 fn_0052ca48(char *aText);
+	// HYPOTHESIS: fills the caller's record from the mission; false when there is none.
+	bool fn_0052c03b(C_0052ccf9 *aRecord);
+	// HYPOTHESIS: clears the flag of every entry of the vector at +0x34 that has this key.
+	void fn_0052c36b(fn_0052dadd_owner aKey);
+	// HYPOTHESIS: marks a player as ready and, when all are, sends message 0x44.
+	void fn_0052c5e6(int aPlayer);
 	void fn_0052be58();	// 0x00484340 calls it with no arguments and uses no result
 	void fn_0052c2bc();	// 0x00495e90 calls it with no arguments and uses no result
 	// HYPOTHESIS: takes a team and its race (0x0060cb1b); the result is not used there.

@@ -4,6 +4,8 @@
 #ifndef tSetupScript_h
 #define tSetupScript_h 1
 
+#include <string>
+
 // HYPOTHESIS: the class of tSetupScript's two members has no name in the exe; only its
 // constructor (0x005297a0), its destructor (0x0052b2d1) and its size, the distance between the
 // two members, are used.
@@ -13,7 +15,12 @@ public:
 	fn_0052b2d1_Member();
 	~fn_0052b2d1_Member();
 
-	char m_0[0x1528];
+	// HYPOTHESIS: the three strings are the members the destructor destroys; the rest is not known.
+	std::string m_0;
+	char m_10[0x14f8 - 0x10];
+	std::string m_14f8;
+	std::string m_1508;
+	char m_1518[0x1528 - 0x1518];
 };
 
 class tString;

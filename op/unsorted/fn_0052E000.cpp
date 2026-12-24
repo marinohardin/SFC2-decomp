@@ -190,17 +190,17 @@ public:
 	virtual void vfunction1(fn_0052e64c_elem * a1);
 };
 
-class fn_0052e64c_owner
-{
-public:
-	void fn_0052e64c(fn_0052e64c_elem * a1);
+#include "unsorted/fn_0052e64c_owner.h"
+// The declaration that stood here is in that header; the blank lines keep the line numbers.
 
-	fn_0052e64c_object *	m_00;
-	char	pad04[0x2c];
-	tString	m_30;
-	char	pad58[0x48];
-	int	m_a0;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052e64c
 void fn_0052e64c_owner::fn_0052e64c(fn_0052e64c_elem * a1)

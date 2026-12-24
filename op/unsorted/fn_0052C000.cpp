@@ -11,6 +11,73 @@
 // them by offset: a count at +0x324, entries of 0x28 bytes from +0x194, and the ints at +0x188,
 // +0x18c and +0x190.
 
+#include "unsorted/fn_00426e9b_Class.h"
+#include "unsorted/fn_0052e64c_owner.h"
+#include "unsorted/fn_0052dadd_owner.h"
+#include "unsorted/tObject_0090be60.h"
+
+extern tObject_0090be60 *gObject_0090be60;
+
+// FUNCTION: STARFLEETOP 0x0052c03b
+bool tObject_0096ed60::fn_0052c03b(C_0052ccf9 *aRecord)
+{
+	if (!*(int32 *)((char *)this + 0x48))
+	{
+		return false;
+	}
+
+	((fn_00426e9b_Class *)gObject_0090be60)->fn_00426ed2();
+	*(int32 *)((char *)aRecord + 0x400) = 0;
+	*(int32 *)((char *)aRecord + 0x14ec) = -1;
+	aRecord->m_14f4 = -1;
+	(*(fn_0052e64c_owner **)((char *)this + 0x48))->fn_0052e64c((fn_0052e64c_elem *)aRecord);
+	(*(fn_0052e64c_owner **)((char *)this + 0x48))->fn_0052ec40((fn_0052e64c_elem *)aRecord);
+	(*(C_0052ccf9 **)((char *)this + 0x54))->fn_0052c08f(aRecord);
+	return true;
+}
+
+// HYPOTHESIS: an entry of the vector at +0x34: a flag and a 12-byte key, 0x18 bytes in all.
+struct fn_0052c36b_entry
+{
+	char				m_0;
+	fn_0052dadd_owner	m_4;
+	char				m_10[8];
+};
+
+// FUNCTION: STARFLEETOP 0x0052c36b
+void tObject_0096ed60::fn_0052c36b(fn_0052dadd_owner aKey)
+{
+	for (fn_0052c36b_entry *entry = *(fn_0052c36b_entry **)((char *)this + 0x38);
+		entry != *(fn_0052c36b_entry **)((char *)this + 0x3c); ++entry)
+	{
+		if (entry->m_4.fn_0052dadd(&aKey))
+		{
+			entry->m_0 = 0;
+		}
+	}
+}
+
+// HYPOTHESIS: per player, a ready flag from +0xa9; +0x44 stops the message.
+// FUNCTION: STARFLEETOP 0x0052c5e6
+void tObject_0096ed60::fn_0052c5e6(int aPlayer)
+{
+	if (gNetControl.fn_004317c3())
+	{
+		*((char *)this + aPlayer + 0xa9) = 1;
+		for (int i = 0; i < 20; i++)
+		{
+			if (*((char *)this + i + 0xbd) && !*((char *)this + i + 0xa9))
+			{
+				return;
+			}
+		}
+		if (!*((char *)this + 0x44))
+		{
+			gNetControl.mQueueMsg(0, 0x44, -1, -1.0);
+		}
+	}
+}
+
 // HYPOTHESIS: per team, two flag bytes from +0xbd and +0xd1 and the race as an int from +0xe8.
 // FUNCTION: STARFLEETOP 0x0052c64e
 void tObject_0096ed60::fn_0052c64e(int32 aTeam, int32 aRace)

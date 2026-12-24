@@ -6,14 +6,45 @@
 #include "Tiger/tstring.h"
 #include "unsorted/fn_004793d2_owner.h"
 #include "unsorted/fn_0052e000_tree.h"
+#include "Tiger/tstringtag.h"
 
 extern char* g_0083d2a0[];
+
+// HYPOTHESIS: the class is unknown. Neither function reads its object, but 0x0052d1c2 leaves ecx
+// alone up to its call, as a member does that calls another on itself.
+class fn_0052d3a3_owner
+{
+public:
+	tString fn_0052d1c2(int aRank, int aRace);
+	tString fn_0052d3a3(char* aGroup, long aIndex);
+};
+
+// HYPOTHESIS: the text of a rank from the "RaceRanks" group, five to a race and nine races; any
+// other pair gives entry 45.
+// FUNCTION: STARFLEETOP 0x0052d1c2
+tString fn_0052d3a3_owner::fn_0052d1c2(int aRank, int aRace)
+{
+	int index = 45;
+	if (aRank >= 0 && aRank <= 4 && aRace >= 0 && aRace <= 8)
+	{
+		index = aRank + aRace * 5;
+	}
+	return fn_0052d3a3("RaceRanks", index);
+}
 
 // HYPOTHESIS: a __stdcall free function; it could also be a member of a class that is not known, since no object is read.
 // FUNCTION: STARFLEETOP 0x0052d203
 tString __stdcall fn_0052d203(int index)
 {
 	return tString(g_0083d2a0[index]);
+}
+
+// FUNCTION: STARFLEETOP 0x0052d3a3
+tString fn_0052d3a3_owner::fn_0052d3a3(char* aGroup, long aIndex)
+{
+	tStringGroupTag tag(aGroup);
+	tString text(tag.mGetString(aIndex));
+	return tString(text.mCharStr(0));
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
@@ -86,16 +117,16 @@ int tObject_0096ed60::fn_0052dab9(int param_1, int param_2)
 	return ((fn_0052dab9_owner *)this)->body_0052dab9(param_1, param_2);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052dadd_owner
-{
-public:
-	bool fn_0052dadd(const fn_0052dadd_owner * a1) const;
+#include "unsorted/fn_0052dadd_owner.h"
+// The declaration that stood here is in that header; the blank lines keep the line numbers.
 
-	int	m_0;
-	int	m_4;
-	int	m_8;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052dadd
 bool fn_0052dadd_owner::fn_0052dadd(const fn_0052dadd_owner * a1) const
@@ -336,6 +367,45 @@ fn_0052db7e_owner::iterator fn_0052db7e_owner::fn_0052dc29(iterator first, itera
 		m_4->right = m_4;
 		return iterator(m_4->left);
 	}
+}
+
+// MATCH-ONLY: the library vector's range erase of a trivial 0x18-byte entry, written out and forced
+// inline, as the original has it inside 0x0052dc9d.
+struct fn_0052dc9d_entry
+{
+	int	m_0[6];
+};
+
+class fn_0052dc9d_vector
+{
+public:
+	typedef fn_0052dc9d_entry *	iterator;
+
+	iterator end() { return m_last; }
+	__forceinline iterator erase(iterator first, iterator last)
+	{
+		iterator s = std::copy(last, end(), first);
+		destroy(s, end());
+		m_last = s;
+		return first;
+	}
+	void destroy(iterator first, iterator last)
+	{
+		for (; first != last; ++first)
+			m_allocator.destroy(first);
+	}
+
+	std::allocator<fn_0052dc9d_entry>	m_allocator;
+	iterator	m_first;
+	iterator	m_last;
+};
+
+// HYPOTHESIS: the range erase of a vector of 0x18-byte entries, in the shape of the library's;
+// 0x0052dbc7 clears the vector with it.
+// FUNCTION: STARFLEETOP 0x0052dc9d
+int fn_0052dbc7_owner::fn_0052dc9d(int a1, int a2)
+{
+	return (int)((fn_0052dc9d_vector *)this)->erase((fn_0052dc9d_entry *)a1, (fn_0052dc9d_entry *)a2);
 }
 
 // HYPOTHESIS: the library's unique-key tree insert, as 0x005fb3df, for an 8-byte value with an
