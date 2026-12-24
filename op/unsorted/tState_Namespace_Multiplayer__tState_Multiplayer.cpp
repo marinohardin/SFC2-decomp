@@ -25,12 +25,12 @@ char *tState_Multiplayer::vfunction13()
 #include "unsorted/fn_00898c24_object.h"
 #include "unsorted/tNetMsg_kSetPlayerRace.h"
 
-// HYPOTHESIS: the class of the object at 0x008f5340 is not known.
-class fn_0042d5ff_owner
-{
-public:
-	int fn_0042d5ff();
-};
+#include "unsorted/fn_0042d5ff_owner.h"
+
+
+
+
+
 
 extern fn_0042d5ff_owner g_008f5340;
 // HYPOTHESIS: the list of ship types; the getter called on it is one the linker folded with others.

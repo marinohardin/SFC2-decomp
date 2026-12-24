@@ -219,6 +219,7 @@ struct fn_004254a7_list
 		node* mNext;
 		int mValue;
 		int mStamp;
+		node() : mID(0), mNext(0), mValue(-1), mStamp(0) {}
 	};
 	void fn_004254a7(int id, int value, char force);
 	void fn_00425501(int id, int value);
@@ -265,19 +266,9 @@ void fn_004254a7_list::fn_00425501(int id, int value)
 			}
 			p = p->mNext;
 		}
-		node* n = (node*)operator new(0x10);
-		if (n != 0) {
-			n->mID = 0;
-			n->mNext = 0;
-			n->mValue = -1;
-			n->mStamp = 0;
-		} else {
-			n = 0;
-		}
-		int stamp = g_00c7c140;
-		int key = id;
-		n->mID = key;
-		n->mStamp = stamp;
+		node* n = new node;
+		n->mStamp = g_00c7c140;
+		n->mID = id;
 		n->mValue = value;
 		n->mNext = fHead;
 		fHead = n;
@@ -634,28 +625,24 @@ found:
 void fn_00425fef(unsigned int* first, unsigned int* last, int depth);
 void fn_004260a4(unsigned int* first, unsigned int* last, int depth);
 
+// MATCH-ONLY: the library's unguarded insert, which the original inlined.
+inline void fn_00425f71_insert(unsigned int* last, unsigned int val)
+{
+	for (unsigned int* prev = last; val < *--prev; last = prev)
+		*last = *prev;
+	*last = val;
+}
+
 // FUNCTION: STARFLEETOP 0x00425f71
 void fn_00425f71(unsigned int* first, unsigned int* last, int depth)
 {
 	if (last - first <= 16) {
 		fn_004260a4(first, last, 0);
 	} else {
-		unsigned int* p;
 		fn_00425fef(first, last, 0);
 		fn_004260a4(first, first + 16, 0);
-		for (p = first + 16; p != last; p++) {
-			unsigned int val = *p;
-			unsigned int* q = p;
-			unsigned int* r = p - 1;
-			for (;;) {
-				unsigned int prev = *r;
-				if (val >= prev)
-					break;
-				*q = prev;
-				q = r--;
-			}
-			*q = val;
-		}
+		for (first += 16; first != last; ++first)
+			fn_00425f71_insert(first, *first);
 	}
 }
 
