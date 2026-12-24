@@ -3,13 +3,13 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-// HYPOTHESIS: fn_00687690 is tTableBox's destructor; the class is declared nowhere else.
-class tTableBox
-{
-public:
-	void fn_00687690();
-	tTableBox *scalar_deleting_destructor( unsigned char flags );
-};
+#include "unsorted/tTableBox.h"
+
+
+
+
+
+
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.
