@@ -139,16 +139,9 @@ void fn_004041b2_Obj::fn_004041b2()
     m44 &= 0xfffffffe;
 }
 
-// The class is declared in a header, which the filebuf users also include.
+// The class is declared in a header, which unsorted/fn_00404230_open.h also includes.
 #include "unsorted/fn_00404230_Obj.h"
-
-
-
-
-
-
-
-
+#include <fstream>
 
 
 
@@ -160,21 +153,28 @@ void fn_004041b2_Obj::fn_004041b2()
 
 
 fn_00404230_Item* fn_0074c69d(unsigned long a, unsigned long b);
-
+// The library's basic_filebuf<char>::open; the units that call it include unsorted/fn_00404230_open.h.
 // FUNCTION: STARFLEETOP 0x00404230
-fn_00404230_Obj* fn_00404230_Obj::fn_00404230(unsigned long a, unsigned long b)
+template<> std::filebuf* std::filebuf::open(const char* _S, std::ios_base::openmode _M)
 {
-    if (m50 == 0) {
-        fn_00404230_Item* p = fn_0074c69d(a, b);
+    fn_00404230_Obj* self = (fn_00404230_Obj*)this;
+    if (self->m50 == 0) {
+        fn_00404230_Item* p = fn_0074c69d((unsigned long)_S, _M);
         if (p != 0) {
-            this->fn_0040499a(p, 1);
-            this->fn_00404a0c();
+            self->fn_0040499a(p, 1);
+            self->fn_00404a0c();
             return this;
         }
     }
     return 0;
 }
-
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+#pragma inline_depth(0)
+std::filebuf* fn_00404230_use(std::filebuf* buf)
+{
+    return buf->open("", std::ios_base::in);
+}
+#pragma inline_depth()
 // FUNCTION: STARFLEETOP 0x00404267
 fn_00404230_Obj* fn_00404230_Obj::fn_00404267()
 {

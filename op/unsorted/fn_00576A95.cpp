@@ -8,7 +8,7 @@
 #include "unsorted/tSFCFileDatabaseMgr.h"
 #include "unsorted/fn_00576a95_owner.h"
 
-#include <fstream>
+#include "unsorted/fn_00404230_open.h"
 
 // The campaign-info filename; 0x00576c0e writes the file under the same name.
 extern std::string g_00c38758;

@@ -1,5 +1,5 @@
-//	fn_00404230_Obj.h: the stream buffer object whose members unsorted/fn_00404000.cpp holds; the
-//	ifstream constructor in unsorted/fn_00403000.cpp reaches its open (0x00404230).
+//	fn_00404230_Obj.h: the stream buffer object whose members unsorted/fn_00404000.cpp holds; its
+//	open is in unsorted/fn_00404230_open.h.
 // Evidence:  calls (original name and file unknown)
 
 #if !defined( fn_00404230_Obj_h )
@@ -14,7 +14,6 @@ class fn_00404230_Item;
 class fn_00404230_Obj
 {
 public:
-    fn_00404230_Obj* fn_00404230(unsigned long a, unsigned long b);
     void fn_0040499a(fn_00404230_Item* item, int n);
     void fn_00404a0c();
     fn_00404230_Obj* fn_00404267();

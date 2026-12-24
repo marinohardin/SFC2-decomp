@@ -1,7 +1,7 @@
 #include <ios>
 #include <string>
 #include <string.h>
-#include <fstream>
+#include "unsorted/fn_00404230_open.h"
 
 // The library's `vbase destructor' of std::ifstream (it matches the SDK libraries' copy).
 // FUNCTION: STARFLEETOP 0x004021b8 ??_D?$basic_ifstream@DU?$char_traits@D@std@@@std@@QAEXXZ

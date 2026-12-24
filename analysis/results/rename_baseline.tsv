@@ -355,3 +355,6 @@ address	base symbol	new symbol
 # The vector's element is tShipStrength: the _Construct 0x00463354 calls its copy constructor (0x00535833), and
 # tStrength's copy constructor (0x00529b9e) copies its vector of them with this function.
 0x00462fd8	??0?$vector@Vfn_00462fd8_elem@@V?$allocator@Vfn_00462fd8_elem@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@VtShipStrength@@V?$allocator@VtShipStrength@@@std@@@std@@QAE@ABV01@@Z
+# The body is the library's basic_filebuf<char>::open; the file stream constructor 0x004033ab calls it on its
+# buffer and is exact only under that name.
+0x00404230	?fn_00404230@fn_00404230_Obj@@QAEPAV1@KK@Z	?open@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@PBDH@Z

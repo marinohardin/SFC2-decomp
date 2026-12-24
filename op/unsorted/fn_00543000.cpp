@@ -665,6 +665,7 @@ inline nDataStore::tBuffer::~tBuffer()
 nDataStore::tOutput &fn_0054491b( nDataStore::tOutput &output, const std::vector< fn_005419e4_entry > &value );
 nDataStore::tOutput &fn_0042c80a( nDataStore::tOutput &output, const std::vector< fn_005419e4_entry > &value );
 nDataStore::tOutput &fn_0053d6fe( nDataStore::tOutput &output, const fn_0042b0fd_owner &value );
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
 
 // FUNCTION: STARFLEETOP 0x00543c70
 void fn_005430ad_owner::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
@@ -674,7 +675,7 @@ void fn_005430ad_owner::SQLFillInsertStream( std::stringstream* SQL, bool lastOn
 
 	tDatabaseObject::SQLFillInsertStream( SQL );
 
-	*SQL << "'" << fn_006fc200( m048 ) << "', " << m058 << ", ";
+	fn_00404e8a( *SQL << "'", fn_006fc200( m048 ) ) << "', " << m058 << ", ";
 
 	fn_0054491b( output, *m05c.Lock() );
 	fn_00573882()->fn_00573978( SQL, &buffer, 0 );
@@ -682,7 +683,7 @@ void fn_005430ad_owner::SQLFillInsertStream( std::stringstream* SQL, bool lastOn
 
 	// HYPOTHESIS: the casts here and below; the exe writes these members through the unsigned long
 	// operator (0x0053f34e) and m108 to m110 through the int one (0x0041a1c9).
-	*SQL << "'" << fn_006fc200( m074 ) << "', '" << fn_006fc200( m084 ) << "', " << (int32u)m094 << ", "
+	fn_00404e8a( fn_00404e8a( *SQL << "'", fn_006fc200( m074 ) ) << "', '", fn_006fc200( m084 ) ) << "', " << (int32u)m094 << ", "
 		<< m098.fn_0055f269() << ", " << m098.fn_005e8f21() << ", " << m0ac.fn_0055f269() << ", "
 		<< m0ac.fn_005e8f21() << ", " << m0c0.GetObjectID() << ", ";
 
@@ -690,7 +691,7 @@ void fn_005430ad_owner::SQLFillInsertStream( std::stringstream* SQL, bool lastOn
 	fn_00573882()->fn_00573978( SQL, &buffer, 0 );
 	buffer.Clear();
 
-	*SQL << "'" << fn_006fc200( m0e0 ) << "', ";
+	fn_00404e8a( *SQL << "'", fn_006fc200( m0e0 ) ) << "', ";
 
 	fn_0042c80a( output, *m0f0.Lock() );
 	fn_00573882()->fn_00573978( SQL, &buffer, 0 );
