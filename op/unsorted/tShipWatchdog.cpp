@@ -9,14 +9,14 @@
 
 class tShipRelayS;
 
-// HYPOTHESIS: the class 0x0058d7fa constructs, 0x18c bytes by the allocation in 0x0058fc85; its
-// name is not recovered.
-class fn_0058d7fa_owner
-{
-public:
-	fn_0058d7fa_owner();
-	char m_00[0x18c];
-};
+#include "unsorted/fn_0058d7fa_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
 
 // Name from the exe's RTTI (.?AVtShipWatchdog@@, derived from tServerWatchdog). It adds no member.
 class tShipWatchdog : public tServerWatchdog
