@@ -52,6 +52,13 @@ public:
 	void fn_00454eca();
 	// Slot 73's override (0x004d97e4): returns its first float (fld [esp+4]; ret 8).
 	virtual float vfunction74(float param_1, float param_2);
+	// Slot 75's override (0x00454c5c): takes an amount and returns what is left of it.
+	virtual float vfunction76(float param_1, float param_2);
+	// HYPOTHESIS: slot 75 (0x00454c5c) calls it on this with no argument.
+	void fn_00454930();
+	// HYPOTHESIS: an inline read of field_3c; 0x00454c5c copies it through the FPU, the shape of an
+	// inline call returning a float, where a plain member copy is a mov.
+	float get_3c() const { return field_3c; }
 
 	// tRepairableShipSystem ends at 0x7c and is aligned to 8, so this class starts at 0x80.
 	// HYPOTHESIS: a flag; the constructor (0x00454403) clears the byte.
