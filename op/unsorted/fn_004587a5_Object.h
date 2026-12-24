@@ -11,6 +11,10 @@ class fn_004587a5_Object
 public:
 	fn_004587a5_Object();
 	~fn_004587a5_Object();
+	// HYPOTHESIS: members of this class: 0x004589a0 tests the byte at +0x1 and calls 0x0045a4f9
+	// on this.
+	int fn_004589a0();	// one frame's update of every entity; always returns 0
+	void fn_0045a4f9();
 	// HYPOTHESIS: 0x0047ad51 calls it on g_0090bf18 with 1; 0x004730ba passes a byte in a register.
 	void fn_0045b76b( unsigned char a );
 	void fn_0045b82f( const char *aName );	// HYPOTHESIS: 0x00534fc1 passes a script's name

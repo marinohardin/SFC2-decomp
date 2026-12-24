@@ -14,6 +14,8 @@ public:
 	tObject_0045565f(int aIndex) throw();
 	~tObject_0045565f();
 	void fn_0045565f();
+	// HYPOTHESIS: 0x004589a0 passes the frame's time to every item that has entities.
+	void fn_004556aa(float aElapsed);
 
 	// HYPOTHESIS: laid out like tObject_004557ee (array, count, ...); 0x1c bytes.
 	int *field_0x0;
