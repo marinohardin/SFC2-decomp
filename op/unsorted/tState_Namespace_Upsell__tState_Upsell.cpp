@@ -5,24 +5,73 @@
 
 #include "Tiger/tstring.h"
 #include "unsorted/tGameState.h"
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_00c7c120_Object.h"
+
+void *fn_0046a755();
+void fn_0046aa58();
+void fn_004d3306( long arg1 );
 
 namespace tState_Namespace_Upsell
 {
 
-// HYPOTHESIS: derives from tGameState, as the other states do, with a string at +0x1c after
-// 0x10 unrecovered bytes; only the override of the pure virtual is declared beside them. The
-// destructor is implicit.
+// HYPOTHESIS: derives from tGameState, as the other states do, with the tick and the countdown
+// tState_Startup also has and a string at +0x1c; only the members the claimed functions need are
+// declared. The destructor is implicit.
 class tState_Upsell : public tGameState
 {
 public:
 	tState_Upsell();
+	virtual void vfunction3();	// slot 2
 	virtual char *vfunction13();
+	// HYPOTHESIS: a member of this state (it takes this in ecx and lies among its functions);
+	// when it returns false the state quits.
+	bool fn_004894ad();
 
-	char field_0c[0x10];
+	char field_0c[4];
+	double field_10;	// the tick of the last count
+	int field_18;	// the count, taken down once a second
 	tString field_1c;
 };
 
+// FUNCTION: STARFLEETOP 0x00489408
+void tState_Upsell::vfunction3()
+{
+	c_0046aa10_message msg;
+
+	// 0x0046a755 returns the frame timer at 0x00c7c120.
+	double now = static_cast<tFrameTimer *>(fn_0046a755())->mGetTick();
+	if (now - field_10 > 1000000.0)
+	{
+		field_10 = now;
+		if (field_18 > 0)
+			field_18--;
+		if (field_18 == 0)
+		{
+			msg.id = 0x10000;
+			fn_0046aa2b(&msg);
+		}
+	}
+
+	while (fn_0046aa10(&msg))
+	{
+		switch (msg.id)
+		{
+		case 2:
+		case 0x10000:
+			if (fn_004894ad())
+				break;
+			// fall through
+		case 0x10001:
+			fn_004d3306((long)field_1c.mCharStr());
+			fn_0046aa58();
+			return;
+		}
+	}
 }
+
+}
+
 // FUNCTION: STARFLEETOP 0x00489572
 // FUNCTION: STARFLEETOP 0x00489568
 tState_Namespace_Upsell::tState_Upsell g_00915c48;
