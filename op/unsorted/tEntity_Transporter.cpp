@@ -19,17 +19,17 @@
 
 
 
-// HYPOTHESIS: the base is tEntity, or a class between them; only the members this unit's matched
-// functions need are declared.
-class tEntity_Transporter : public tEntity
-{
-public:
-	virtual ~tEntity_Transporter();
-	virtual int vfunction18();
+// tEntity_Transporter is in unsorted/tEntity_Transporter.h.
+#include "unsorted/tEntity_Transporter.h"
 
-	char field_0x88[8];
-	tFx_Transporter *field_0x90;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0041bf64
 int tEntity_Transporter::vfunction18()
