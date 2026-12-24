@@ -8,21 +8,21 @@
 
 void __fastcall fn_005c7fc6(char* param_1, int, float param_2);
 
-// HYPOTHESIS: the symbol table gives no class for this constructor; the four words' types are not
-// known.
-class fn_005e49e3_Object {
-public:
-	fn_005e49e3_Object();
-	void fn_005e4a01(int param_1, long param_2, int param_3, int param_4, long param_5);
-	void fn_005e4a5f(int param_1);
-	void fn_005e4a68(int param_1);
-	void fn_005e4a72(int param_1);
-	int m_00;
-	int m_04;
-	int m_08;
-	int m_0c;
-	tHexPoint m_10;
-};
+#include "unsorted/fn_005e49e3_Object.h"
+// The class is in unsorted/fn_005e49e3_Object.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e49e3
 fn_005e49e3_Object::fn_005e49e3_Object()

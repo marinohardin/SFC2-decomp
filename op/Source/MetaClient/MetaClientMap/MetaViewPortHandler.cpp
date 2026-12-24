@@ -43,10 +43,10 @@ inline tOptex::~tOptex() throw()
 #include "unsorted/tDynamicMemoryFreeList.h"
 #include "unsorted/tObject_005ea7f8.h"
 #include "unsorted/tObject_005ea858.h"
-// MATCH-ONLY: the wrappers' Delete is claimed on the classes of unsorted/fn_005EA000.cpp; the linker folded the last two instances into one.
-template<> inline void tSingleAccessWrapper< std::vector< tMetaMapNormalHex > >::Delete() { ( (tObject_005ea7f8*) this )->fn_005ea827(); }
-template<> inline void tSingleAccessWrapper< std::vector< fn_005ea9ce_elem > >::Delete() { ( (tObject_005ea858*) this )->fn_005ea887(); }
-template<> inline void tSingleAccessWrapper< fn_005e907e_object >::Delete() { ( (tObject_005ea858*) this )->fn_005ea887(); }
+#include "unsorted/tMetaClientMapPanel_Delete.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+// MATCH-ONLY: the wrappers' Delete is in the first header; the cast below names the folded Done (0x005f4352) by its one symbol, as unsorted/fn_0042C000.cpp does.
+template<> inline tAccessPointer< std::vector< fn_005ea9ce_elem >, tSingleAccessWrapper< std::vector< fn_005ea9ce_elem > > >::~tAccessPointer() { reinterpret_cast<tAccessPointer_0060422e*>( this )->Done(); }
 void fn_004d3306( long arg1 );
 extern const char* g_00876330;
 // MATCH-ONLY: 0x005e6091 below calls the base's slots 16 and 17 by these names.
@@ -410,6 +410,25 @@ void tMetaClientMapPanel::fn_005e62c4( const fn_005ea9ce_elem& entry )
 	list.Done();
 }
 
+#line 414
+// HYPOTHESIS: removes the entries of the vector at +0x15c that have the position, the word at +0x4c
+// and the type (+0x14) of the one given.
+// FUNCTION: STARFLEETOP 0x005e63bd
+void tMetaClientMapPanel::fn_005e63bd( const fn_005ea9ce_elem& entry )
+{
+	tSingleAccessWrapper< std::vector< fn_005ea9ce_elem > >::iPtr list = field_fc.field_60.Lock();
+
+	std::vector< fn_005ea9ce_elem >::iterator it = ( *list ).begin();
+	while( it != ( *list ).end() )
+	{
+		if( ( (const tHexPoint*) ( entry.m_14 + 0x18 - 0x14 ) )->fn_005b69e9( *(const tHexPoint*) ( it->m_14 + 0x18 - 0x14 ) )
+			&& entry.m_4c == it->m_4c && *(const int*) entry.m_14 == *(const int*) it->m_14 )
+			it = ( *list ).erase( it );
+		else
+			++it;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005e6469
 void tMetaClientMapPanel::fn_005e6469( long arg )
 {
@@ -619,7 +638,7 @@ void tMetaClientMapPanel::fn_005e78c6( tSmartPtr< fn_005e78c6_object > object, i
 	}
 }
 
-#line 623 "MetaViewPortHandler.cpp"
+#line 642 "MetaViewPortHandler.cpp"
 // HYPOTHESIS: the assignment operator, written out: the point at +0x2c is copied as one dword,
 // which the class's two shorts do not give in an implicit one.
 // FUNCTION: STARFLEETOP 0x005e7d1d

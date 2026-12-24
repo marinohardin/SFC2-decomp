@@ -6,6 +6,9 @@
 #if !defined( tMetaClientMapPanel_h )
 #define tMetaClientMapPanel_h
 
+#include <functional>
+#include <memory>
+#include "Common/Callback.h"
 #include "Common/SmartPtr.h"
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/SingleAccessWrapper.h"
@@ -17,6 +20,8 @@
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/fn_005e8f9a_tree.h"
 #include "unsorted/fn_005e95b8_object.h"
+#include "unsorted/fn_005e9771_object.h"
+#include "unsorted/fn_005e49e3_Object.h"
 
 class fn_005e6642_record;
 class fn_005e78c6_object;
@@ -34,26 +39,24 @@ namespace nAsyncClientMapProcedures
 // HYPOTHESIS: only the members read here are placed; the class at 0x1b8 and its argument are not recovered. The member at 0xfc is some container; only its 0x54b6cf method is placed. Its +0x24 takes the panel's new value (0x005e8e55); that object's size is unknown. The wrapper at +0x78 (0x174 in the panel) holds an object of unknown type whose 0x005e907e takes the panel's argument (0x005e6469).
 // HYPOTHESIS: the object at +0xd8 is an address: the panel's destructor calls 0x00717d90 on it and
 // releases the tRefCount at +0xc.
-class fn_00717950_object : public nSwitch::tAddress
-{
-public:
-	bool fn_00717950();
-};
 // Inline in the SDK; Common/SmartPtr.h declares it only.
-template<> inline fn_00717950_object* tSmartPtr< fn_00717950_object >::operator->() const
+template<> inline nSwitch::tAddress* tSmartPtr< nSwitch::tAddress >::operator->() const
 {
 	return fObject;
 }
-// HYPOTHESIS: the object the panel owns at +0xf0; its destructor is virtual, in slot 0.
-class fn_005e506f_object
-{
-public:
-	virtual ~fn_005e506f_object();
-};
-// MATCH-ONLY: the destructor of the tree at +0x1a4 is 0x005e8f9a, claimed as a plain member.
+// MATCH-ONLY: the destructor of the tree at +0x1a4 is 0x005e8f9a, claimed as a plain member. The
+// constructor is the library map's, written out over the raw storage; its _Init is 0x005d6e96.
 class fn_005e8f9a_member
 {
 public:
+	__forceinline fn_005e8f9a_member( const std::less< int >& pred = std::less< int >(), const std::allocator< tHexPoint >& al = std::allocator< tHexPoint >() )
+	{
+		fn_005e9771_object* tree = (fn_005e9771_object*) this;
+		*(std::allocator< tHexPoint >*) &tree->m_0 = al;
+		*(std::less< int >*) &tree->m_1 = pred;
+		tree->m_c = false;
+		tree->fn_005d6e96();
+	}
 	~fn_005e8f9a_member() { field_0.fn_005e8f9a(); }
 	fn_005e8f9a_tree field_0;
 };
@@ -71,6 +74,15 @@ public:
 class tMetaClientMapSub
 {
 public:
+	// HYPOTHESIS: a library container: its allocator, then four words.
+	__forceinline tMetaClientMapSub( const std::allocator< long >& al = std::allocator< long >() )
+	{
+		*(std::allocator< long >*) field_0 = al;
+		*(long*) ( field_0 + 0x4 ) = 0;
+		*(long*) ( field_0 + 0x8 ) = 0;
+		field_c = 0;
+		field_10 = 0;
+	}
 	// MATCH-ONLY: the queue's destructor (0x005e95b8) is claimed on the class fn_005e95b8_object.
 	~tMetaClientMapSub() { ( (fn_005e95b8_object*) this )->fn_005e95b8_object::~fn_005e95b8_object(); }
 	void fn_005e94ef( long arg );
@@ -79,7 +91,8 @@ public:
 	void* field_c;
 	long field_10;
 };
-class tMetaClientMapQueue
+// The base is from the panel's constructor, which calls 0x005e49e3 on the queue.
+class tMetaClientMapQueue : public fn_005e49e3_Object
 {
 public:
 	void fn_0054b6cf( long arg );
@@ -88,8 +101,9 @@ public:
 	int fn_00423402();
 	int fn_005e8efe();
 	int fn_0055f269();
-	unsigned char field_0[ 0x10 ];
-	tHexPoint field_10;
+	// MATCH-ONLY: 0x0054b6cf is written with the base's bytes as an array of this name.
+	unsigned char* get_field_0() { return (unsigned char*) this; }
+	__declspec( property( get = get_field_0 ) ) unsigned char* field_0;
 	tMetaClientMapQueueMember field_24;
 	unsigned char field_25[ 0x48 - 0x25 ];
 	// MATCH-ONLY: the three wrappers are the panel's own members (+0x144, +0x15c, +0x174), as the
@@ -182,6 +196,7 @@ public:
 	void fn_005e620c( long x, long y, bool* changed ); // HYPOTHESIS: 0x005e65e5 tests a position and 0x005e7925 turns it into a hex; argument types are not recovered.
 	bool fn_005e65e5( const tPoint* point, const tRect* area );
 	void fn_005e62c4( const fn_005ea9ce_elem& entry );
+	void fn_005e63bd( const fn_005ea9ce_elem& entry );
 	void fn_005e6469( long arg );
 	bool fn_005e64ea();
 	bool fn_005e653d( const tHexPoint& position );
@@ -192,9 +207,9 @@ public:
 	// HYPOTHESIS: 0x005e6991 moves every entry with the id to the position.
 	void fn_005e67a8( const nDatabase::tID& id, const tHexPoint& position, long value, nDatabase::tID other );
 	void fn_005e6991( const nDatabase::tID& id, const tHexPoint& position );
-	tSmartPtr< fn_00717950_object > field_d8;
+	tSmartPtr< nSwitch::tAddress > field_d8;
 	tOptex field_dc;
-	fn_005e506f_object* field_f0;
+	tCallback< nSwitch::tAddress::tStatusChangeInfo >* field_f0;
 	long field_f4; // HYPOTHESIS: the number of the callback registered with the address.
 	tMetaMapControl* fpMetaMapControl;
 	tMetaClientMapQueue field_fc;
@@ -202,7 +217,11 @@ public:
 	tSingleAccessWrapper< std::vector< fn_005ea9ce_elem > > field_15c;
 	tSingleAccessWrapper< fn_005e907e_object > field_174;
 	bool field_18c;
-	unsigned char field_18d[ 0x190 - 0x18d ];
+	// MATCH-ONLY: 0x005e78c6 is written with the flag as an array; the constructor initializes it.
+	void put_field_18d( int, unsigned char value ) { fField_18d = value; }
+	__declspec( property( put = put_field_18d ) ) unsigned char field_18d[];
+	unsigned char fField_18d;
+	unsigned char field_18e[ 0x190 - 0x18e ];
 	long field_190;
 	long field_194;
 	unsigned char field_198[ 0x1a0 - 0x198 ];
