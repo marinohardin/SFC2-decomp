@@ -31,6 +31,9 @@ public:
 	void fn_0059adae( nSwitch::tAsyncProcedure** result );
 	void fn_0059ae18( nSwitch::tAsyncProcedure** result );
 	void fn_0059ae82( nSwitch::tAsyncProcedure** result );
+	// Sends message 5, which fn_slot4 binds to the factory of tLogOnCharacter, to this relay's
+	// own address. HYPOTHESIS: the parameters are two strings of the request (0x0055596a).
+	void fn_0059b2a7( const std::string& param_1, const std::string& param_2 );
 
 protected:
 	// +0xd0: the destructor deletes it through slot 0 under the optex.

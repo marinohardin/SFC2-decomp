@@ -53,3 +53,16 @@ void fn_0059af50_owner::fn_0059b248( nAsyncCharacterProcedures::tGetCharacterMed
 	tOptex::tGuard guard( &fAccess );
 	*out = new nAsyncCharacterProcedures::tGetCharacterMedals();
 }
+
+#include "Switch/Switch.h"
+#include "unsorted/tCharacterRelayS.h"
+
+// The class is the relay whose fn_slot4 (0x0059a668) binds message 5 to the procedure that reads
+// a tCharacterRequest: the function sends that message to its own address.
+// HYPOTHESIS: the member at +0xcc, which tRelay does not recover, is the switch.
+// FUNCTION: STARFLEETOP 0x0059b2a7
+void tCharacterRelayS::fn_0059b2a7( const std::string& param_1, const std::string& param_2 )
+{
+	nStoredProcedureArguments::tCharacterRequest request( fMyAddress, 0, param_1, "", "", param_2 );
+	( (nSwitch::tSwitch*)field_cc )->fn_00714020( fMyAddress.Get(), 5, &request );
+}
