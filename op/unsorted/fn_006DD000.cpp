@@ -9,17 +9,17 @@
 #include "unsorted/fn_006d6200_Value.h"
 #include "unsorted/fn_006dbc40_Value.h"
 
-// HYPOTHESIS: the value the call at 0x006dbcb0 destroys; its class is not known.
-struct fn_006dbcb0_Value
-{
-    void fn_006dbcb0();
-};
+#include "unsorted/fn_006dbcb0_Value.h"
+#include "unsorted/fn_006dbd80_Value.h"
+#include "unsorted/fn_006dd800_Tree.h"
+#include "unsorted/fn_006dd840_Tree.h"
+#include "unsorted/fn_006dd900_Tree.h"
+#include "unsorted/fn_006dd940_Tree.h"
 
-// HYPOTHESIS: the value the call at 0x006dbd80 destroys; its class is not known.
-struct fn_006dbd80_Value
-{
-    void fn_006dbd80();
-};
+
+
+
+
 
 // HYPOTHESIS: a std::map tree's _Erase(node) whose value needs no destruction. Its class is not
 // known.
@@ -50,24 +50,24 @@ void fn_006dd3e0_Tree::fn_006dd3e0(fn_006dd3e0_Node* node)
 	}
 }
 
-// HYPOTHESIS: a std::map tree's _Erase(node): the links are at +0 and +8, the value at +0xc and the
-// nil node at +8 of the tree. Its class is not known.
-struct fn_006dd800_Node
-{
-	fn_006dd800_Node* left;
-	fn_006dd800_Node* parent;
-	fn_006dd800_Node* right;
-	char value[4];
-};
 
-class fn_006dd800_Tree
-{
-public:
-	int field_0;
-	int field_4;
-	fn_006dd800_Node* field_8;
-	void fn_006dd800(fn_006dd800_Node* node);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dd800
 void fn_006dd800_Tree::fn_006dd800(fn_006dd800_Node* node)
@@ -80,23 +80,23 @@ void fn_006dd800_Tree::fn_006dd800(fn_006dd800_Node* node)
 	}
 }
 
-// HYPOTHESIS: a std::map tree's _Erase(node), as 0x006dd800.
-struct fn_006dd840_Node
-{
-	fn_006dd840_Node* left;
-	fn_006dd840_Node* parent;
-	fn_006dd840_Node* right;
-	char value[4];
-};
 
-class fn_006dd840_Tree
-{
-public:
-	int field_0;
-	int field_4;
-	fn_006dd840_Node* field_8;
-	void fn_006dd840(fn_006dd840_Node* node);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dd840
 void fn_006dd840_Tree::fn_006dd840(fn_006dd840_Node* node)
@@ -126,23 +126,23 @@ std::list<tElement_006d56b0>::iterator tObject_006dd8c0::fn_006dd8c0( std::list<
 	return where;
 }
 
-// HYPOTHESIS: a std::map tree's _Erase(node), as 0x006dd800.
-struct fn_006dd900_Node
-{
-	fn_006dd900_Node* left;
-	fn_006dd900_Node* parent;
-	fn_006dd900_Node* right;
-	char value[4];
-};
 
-class fn_006dd900_Tree
-{
-public:
-	int field_0;
-	int field_4;
-	fn_006dd900_Node* field_8;
-	void fn_006dd900(fn_006dd900_Node* node);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dd900
 void fn_006dd900_Tree::fn_006dd900(fn_006dd900_Node* node)
@@ -155,23 +155,23 @@ void fn_006dd900_Tree::fn_006dd900(fn_006dd900_Node* node)
 	}
 }
 
-// HYPOTHESIS: a std::map tree's _Erase(node), as 0x006dd800.
-struct fn_006dd940_Node
-{
-	fn_006dd940_Node* left;
-	fn_006dd940_Node* parent;
-	fn_006dd940_Node* right;
-	char value[4];
-};
 
-class fn_006dd940_Tree
-{
-public:
-	int field_0;
-	int field_4;
-	fn_006dd940_Node* field_8;
-	void fn_006dd940(fn_006dd940_Node* node);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dd940
 void fn_006dd940_Tree::fn_006dd940(fn_006dd940_Node* node)

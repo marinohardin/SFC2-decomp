@@ -6,6 +6,7 @@
 #include <map>
 #include <set>
 #include <utility>
+#include <vector>
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/fn_00571ade_pair.h"
@@ -23,6 +24,41 @@ template<> inline void fn_007064b0_tree::iterator::_Inc()
 {
 	( (fn_007133b0_tree::iterator *)this )->_Inc();
 }
+
+// The database's index of objects by allocator, by the SDK library's names for 0x007061d0,
+// 0x007064b0 (its single-element erase) and 0x00706890 (its subtree erase).
+typedef std::map<long, std::vector<nDatabase::tDatabaseObject*> >::_Imp fn_007061d0_tree;
+template<> void fn_007061d0_tree::iterator::_Inc();
+template<> fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _P );
+
+// MATCH-ONLY: the original calls the value's destructor (0x00571ade) directly.
+template<> inline void fn_007061d0_tree::_Destval( _Tptr _P )
+{
+	( (fn_00571ade_pair *)_P )->~fn_00571ade_pair();
+}
+
+// The library's range erase of that tree.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x007061d0
+template<> fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Erase( _Root() );
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
+
+// MATCH-ONLY: makes VC6 emit the range erase above out of line.
+template class std::_Tree<long, std::pair<const long, std::vector<nDatabase::tDatabaseObject*> >, std::map<long, std::vector<nDatabase::tDatabaseObject*> >::_Kfn, std::less<long>, std::allocator<std::vector<nDatabase::tDatabaseObject*> > >;
 
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x007064b0

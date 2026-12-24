@@ -22,6 +22,64 @@ public:
 	fn_006dc4c0_node* _Ptr;
 };
 
+#include <map>
+#include <set>
+
+#include "unsorted/fn_006d2e00_tree.h"
+#include "unsorted/fn_006d6200_Value.h"
+#include "unsorted/fn_006dbc40_Value.h"
+#include "unsorted/fn_006dbcb0_Value.h"
+#include "unsorted/fn_006dbd80_Value.h"
+#include "unsorted/fn_006dd800_Tree.h"
+#include "unsorted/fn_006dd840_Tree.h"
+#include "unsorted/fn_006dd900_Tree.h"
+#include "unsorted/fn_006dd940_Tree.h"
+
+// HYPOTHESIS: the tree 0x006dd420 erases one element of; the original's key and compare are not
+// shown by the erase.
+// MATCH-ONLY: its iterator's _Inc, by the copy the original calls.
+typedef std::set<fn_006dbcb0_Value>::_Imp fn_006dd420_tree;
+template<> inline void fn_006dd420_tree::iterator::_Inc()
+{
+	( (fn_006dc4c0_owner *)this )->fn_006dc4c0();
+}
+template<> fn_006dd420_tree::iterator fn_006dd420_tree::erase( iterator _P );
+
+// HYPOTHESIS: the library's range erase of that tree, with the subtree erase (0x006dd800)
+// inlined once.
+// MATCH-ONLY: written as a member of a derived class, with that loop spelled out, because VC6
+// emits no unused inline member.
+class fn_006dc2f0_Tree : public fn_006dd420_tree
+{
+public:
+	iterator fn_006dc2f0( iterator _F, iterator _L );
+};
+
+// FUNCTION: STARFLEETOP 0x006dc2f0
+fn_006dc2f0_Tree::iterator fn_006dc2f0_Tree::fn_006dc2f0( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Nodeptr _X = _Root();
+		for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+		{
+			( (fn_006dd800_Tree *)this )->fn_006dd800( (fn_006dd800_Node *)_Right( _Y ) );
+			_Y = _Left( _Y );
+			( (fn_006dbcb0_Value *)&_Value( _X ) )->fn_006dbcb0();
+			_Freenode( _X );
+		}
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006dc4c0
 void fn_006dc4c0_owner::fn_006dc4c0()
 {
@@ -60,6 +118,113 @@ public:
 
 	fn_006dce00_node* _Ptr;
 };
+
+// HYPOTHESIS: as 0x006dc2f0, for the tree 0x006d34a0 erases one element of; the subtree erase is
+// 0x006dd840. A second copy of 0x006d3880.
+class fn_006dc510_Tree : public fn_006d34a0_tree
+{
+public:
+	iterator fn_006dc510( iterator _F, iterator _L );
+};
+
+// FUNCTION: STARFLEETOP 0x006dc510
+fn_006dc510_Tree::iterator fn_006dc510_Tree::fn_006dc510( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Nodeptr _X = _Root();
+		for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+		{
+			( (fn_006dd840_Tree *)this )->fn_006dd840( (fn_006dd840_Node *)_Right( _Y ) );
+			_Y = _Left( _Y );
+			( (fn_006d6200_Value *)&_Value( _X ) )->fn_006d6200();
+			_Freenode( _X );
+		}
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
+
+// HYPOTHESIS: as 0x006dc2f0, for the tree 0x006d2e00 erases one element of; the subtree erase is
+// 0x006dd900. A second copy of 0x006d31e0.
+class fn_006dc5d0_Tree : public fn_006d2e00_tree
+{
+public:
+	iterator fn_006dc5d0( iterator _F, iterator _L );
+};
+
+// FUNCTION: STARFLEETOP 0x006dc5d0
+fn_006dc5d0_Tree::iterator fn_006dc5d0_Tree::fn_006dc5d0( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Nodeptr _X = _Root();
+		for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+		{
+			( (fn_006dd900_Tree *)this )->fn_006dd900( (fn_006dd900_Node *)_Right( _Y ) );
+			_Y = _Left( _Y );
+			( (fn_006dbc40_Value *)&_Value( _X ) )->fn_006dbc40();
+			_Freenode( _X );
+		}
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
+
+// HYPOTHESIS: the tree 0x006dc870 erases one element of, as the one of 0x006dd420.
+// MATCH-ONLY: its iterator's _Inc, by the copy the original calls.
+typedef std::set<fn_006dbd80_Value>::_Imp fn_006dc870_tree;
+template<> inline void fn_006dc870_tree::iterator::_Inc()
+{
+	( (fn_006dce00_owner *)this )->fn_006dce00();
+}
+template<> fn_006dc870_tree::iterator fn_006dc870_tree::erase( iterator _P );
+
+// HYPOTHESIS: as 0x006dc2f0, for that tree; the subtree erase is 0x006dd940.
+class fn_006dcc50_Tree : public fn_006dc870_tree
+{
+public:
+	iterator fn_006dcc50( iterator _F, iterator _L );
+};
+
+// FUNCTION: STARFLEETOP 0x006dcc50
+fn_006dcc50_Tree::iterator fn_006dcc50_Tree::fn_006dcc50( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Nodeptr _X = _Root();
+		for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+		{
+			( (fn_006dd940_Tree *)this )->fn_006dd940( (fn_006dd940_Node *)_Right( _Y ) );
+			_Y = _Left( _Y );
+			( (fn_006dbd80_Value *)&_Value( _X ) )->fn_006dbd80();
+			_Freenode( _X );
+		}
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x006dce00
 void fn_006dce00_owner::fn_006dce00()
