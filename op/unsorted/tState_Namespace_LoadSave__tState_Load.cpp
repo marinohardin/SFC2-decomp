@@ -5,6 +5,8 @@
 
 #include "unsorted/tState_Namespace_LoadSave__tState_Load.h"
 #include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/tGLDC.h"
+#include "Tiger/tstring.h"
 
 void fn_0046aa58();
 
@@ -43,6 +45,33 @@ void tState_Namespace_LoadSave::tState_Load::vfunction3()
 		}
 	}
 	fn_00469e0c("Tactical");
+}
+
+void fn_004cbd87(const char *spec, int index, tString &result);
+class fn_0040163a_Object;
+int __fastcall fn_0040163a(fn_0040163a_Object *);    // a surface's width
+int __fastcall fn_0040164c(fn_0040163a_Object *);    // and its height
+
+// HYPOTHESIS: the key of the text shown while loading, and the text's foreground and background
+// colours; constness is not known.
+extern const char g_00846bc0[];
+extern tGLRgbQuad g_0079ed04;
+extern tGLRgbQuad g_0079ed08;
+
+// FUNCTION: STARFLEETOP 0x0046b4d5
+void tState_Namespace_LoadSave::tState_Load::vfunction6(int param_1)
+{
+	tGLDC dc;
+	dc.mSetSurface((tGLSurface *)param_1);
+	dc.mFont().mChangePtSize((ePointSize)14);
+	tString text;
+	fn_004cbd87(g_00846bc0, 0, text);
+	dc.mSetFgColor(g_0079ed04);
+	dc.mSetBgColor(g_0079ed08);
+	dc.mEnableOpaqueBkgnd(1);
+	dc.mSetTextAlign(0x3e);
+	fn_0040163a_Object *view = (fn_0040163a_Object *)param_1;
+	dc.mTextOut(fn_0040163a(view) / 2, fn_0040164c(view) / 2, text.mCharStr(), -1, 1);
 }
 
 // FUNCTION: STARFLEETOP 0x0046b600
