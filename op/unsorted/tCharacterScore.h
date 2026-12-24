@@ -17,6 +17,8 @@
 class tCharacterScore : public nDataStore::tStreamable
 {
 public:
+	// Inlined in the vector reader 0x00540df8, which leaves m_0c unset.
+	tCharacterScore() {}
 	tCharacterScore( const tCharacterScore& other );
 	// 0x0053e510; the vector assignment (0x0053e336) calls it out of line.
 	tCharacterScore& operator=( const tCharacterScore& other );

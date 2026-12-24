@@ -168,12 +168,12 @@ fn_00583855_object::~fn_00583855_object()
 
 #include "unsorted/tMissionProfile.h"
 
-// HYPOTHESIS: the class whose copy constructor is 0x00529d55; only that member is needed here.
-class fn_00529d55_elem
-{
-public:
-	fn_00529d55_elem(const fn_00529d55_elem& other);
-};
+#include "unsorted/fn_00529d55_elem.h"
+// The declaration that stood here is in that header; the blank lines keep this unit's
+// line numbers.
+
+
+
 
 // HYPOTHESIS: the library allocator's construct() instantiation for the class above.
 // FUNCTION: STARFLEETOP 0x00583884

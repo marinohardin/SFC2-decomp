@@ -9,6 +9,75 @@
 #include "unsorted/tAIHelmOfficer.h"
 #include "unsorted/tAIOfficer.h"
 #include "unsorted/tObject_004274f4.h"
+#include "Source/entity/entity_physical.h"
+#include "unsorted/fn_00510a85_object.h"
+#include "unsorted/fn_00524f48_List.h"
+#include "unsorted/tScrollText_Base.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include <list>
+
+// The entity manager, the object at 0x008e1060.
+extern tEntityMgr g_008e1060;
+extern tScrollText_Base* g_0096908c;
+extern float g_00795bf0;
+// HYPOTHESIS: data the scrolling text takes by address; its type is not known.
+extern const char g_007b0368[];
+
+// The element of the list 0x00525b71 inserts into is in that header; its first member is the
+// ship's ID. Empty lines keep the line numbers.
+#include "unsorted/fn_00525b71_elem.h"
+
+
+
+
+// HYPOTHESIS: as fn_00525b71_elem, for the list of 0x00525bd0; 0x18 bytes. The members are what
+// 0x005257b2 stores: an entity's ID, two copies of a scaled strength, a value of 0 or 65000, the
+// result of 0x005254a3 and a float.
+struct fn_00525bd0_elem
+{
+	int field_00;
+	int field_04;
+	int field_08;
+	int field_0c;
+	bool field_10;
+	float field_14;
+};
+
+// Defined below; declared here so that it stays a call.
+template<> std::list<fn_00525b71_elem>::iterator std::list<fn_00525b71_elem>::insert( iterator _P, const fn_00525b71_elem& _X );
+// Defined in unsorted/fn_0046A000.cpp; declared here so that it stays a call.
+template<> std::list<int>::iterator std::list<int>::insert( iterator _P, const int& _X );
+
+// HYPOTHESIS: the members 0x00525001 uses: the list at the start and the leader's ID at +0x24.
+class fn_00525001_owner
+{
+public:
+	std::list<fn_00525b71_elem>	m_0;
+	char	pad0c[0x18];
+	int	m_24;
+};
+
+// FUNCTION: STARFLEETOP 0x00525001
+bool tObject_004274f4::fn_00525001(int param_1, bool param_2)
+{
+	fn_00525001_owner * self = (fn_00525001_owner *)this;
+	fn_00525b71_elem elem;
+	for (std::list<fn_00525b71_elem>::iterator it = self->m_0.begin(); it != self->m_0.end(); ++it) {
+		if ((*it).field_00[0] == param_1) {
+			self->m_24 = param_1;
+			if (param_2 && it != self->m_0.begin()) {
+				elem = *it;
+				self->m_0.erase(it);
+				self->m_0.push_front(elem);
+			}
+			fn_00525205(param_1, 1);
+			return true;
+		}
+	}
+	return false;
+}
 
 // HYPOTHESIS: tAIHelmOfficer.h declares tObject_00525081 without placing its members; this
 // accessor reads the int at +0x24 by offset.
@@ -269,9 +338,6 @@ bool tObject_00525081::fn_00525228(int a1)
 	return ((fn_005250be_owner *)this)->fn_005250be(a1, 1);
 }
 
-// The entity manager, the object at 0x008e1060.
-extern tEntityMgr g_008e1060;
-
 // HYPOTHESIS: the function reads a flag of the entity with the ID.
 // FUNCTION: STARFLEETOP 0x00525236
 bool tObject_004274f4::fn_00525236(int param_1)
@@ -359,6 +425,51 @@ bool tObject_004274f4::fn_005252a2(int param_1)
 	return ((fn_005250be_owner *)this)->fn_005250be(param_1, 0);
 }
 
+// HYPOTHESIS: the members 0x005252b0 uses: the leader's ID, the two values 0x005253d7 sets and
+// two 16-bit values passed on.
+class fn_005252b0_owner
+{
+public:
+	char	pad00[0x24];
+	int	m_24;
+	int	m_28;
+	int	m_2c;
+	char	pad30[0x14];
+	short	m_44;
+	short	m_46;
+};
+
+// HYPOTHESIS: moves the point to a ship's place in the formation; the signature is what
+// 0x005252b0 pushes.
+void fn_00525c67(int param_1, int param_2, unsigned short param_3, tPoint3 *param_4, unsigned short param_5,
+	int param_6, short param_7, short param_8, short param_9);
+
+// FUNCTION: STARFLEETOP 0x005252b0
+bool tObject_00525081::fn_005252b0(int aID, tPoint3 *aPoint)
+{
+	fn_005252b0_owner * self = (fn_005252b0_owner *)this;
+	if (aID != self->m_24) {
+		if (self->m_24 == -1) {
+			return false;
+		}
+		unsigned short index = ((fn_00524f48_List *)this)->fn_00524f6a(aID);
+		if (index == 0xffff) {
+			return false;
+		}
+		unsigned short leaderIndex = ((fn_00524f48_List *)this)->fn_00524f6a(self->m_24);
+		if (leaderIndex == 0xffff) {
+			return false;
+		}
+		tPhysicalEntity * leader = (tPhysicalEntity *)g_008e1060.fn_004249d3(self->m_24);
+		if (!leader) {
+			return false;
+		}
+		fn_00525c67(self->m_28, self->m_2c, index, aPoint, leaderIndex,
+			((fn_00524f48_List *)this)->fn_00524fae(), leader->vfunction66(0), self->m_44, self->m_46);
+	}
+	return true;
+}
+
 // HYPOTHESIS: the owner is unknown; it drops its target (+0x30) when that is dead, or when its
 // team's relation to the team of the leader (+0x24) is 1, 2 or 3.
 // tAIHelmOfficer.h declares the function on tObject_00525081 without placing its members; this
@@ -415,21 +526,272 @@ void fn_005253d7_owner::fn_005253d7(int a1, int a2)
 	m_2c = a2;
 }
 
+// HYPOTHESIS: the list node and the members 0x005253e8 and 0x00525458 use: the two flags at
+// +0x20 and +0x21 of a node, the leader's ID and the flag at +0x48.
+class fn_005253e8_elem
+{
+public:
+	fn_005253e8_elem *	m_0;
+	char	pad04[0x4];
+	int	m_8;
+	char	pad0c[0x14];
+	bool	m_20;
+	bool	m_21;
+};
+
+class fn_005253e8_owner
+{
+public:
+	char	pad00[0x4];
+	fn_005253e8_elem *	m_4;
+	char	pad08[0x1c];
+	int	m_24;
+	char	pad28[0x20];
+	bool	m_48;
+};
+
+// HYPOTHESIS: 78.67%. The original places the shared `return true` between the leader tests and
+// the search; here the compiler puts it at the end and merges the two tests of +0x48 differently.
+// FUNCTION: STARFLEETOP 0x005253e8
+bool tObject_00525081::fn_005253e8(int aID, bool param_2)
+{
+	fn_005253e8_owner * self = (fn_005253e8_owner *)this;
+	if (fn_00525228(aID) && self->m_24 != -1) {
+		if ((aID == self->m_24 && !self->m_48) ||
+			(aID != self->m_24 && !self->m_48 && fn_005251e5(aID) != 3)) {
+			return true;
+		}
+		for (fn_005253e8_elem * p = self->m_4->m_0; p != self->m_4; p = p->m_0) {
+			if (p->m_8 == aID && (p->m_20 || p->m_21)) {
+				if (param_2) {
+					p->m_20 = false;
+					p->m_21 = false;
+				}
+				return true;
+			}
+		}
+		return false;
+	}
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00525458
+bool tObject_00525081::fn_00525458(int aID)
+{
+	fn_005253e8_owner * self = (fn_005253e8_owner *)this;
+	if (fn_00525228(aID) && self->m_24 != -1 && aID != self->m_24 &&
+		(self->m_48 || fn_005251e5(aID) == 3)) {
+		fn_005253e8_elem * p = self->m_4->m_0;
+		if (p != self->m_4 && p->m_8 == aID) {
+			return p->m_20;
+		}
+	}
+	return false;
+}
+
+// HYPOTHESIS: whether the ship answers 0x00415672 for all of 0 to 5.
+// FUNCTION: STARFLEETOP 0x005254a3
+bool fn_005254a3(tEntityShip * ship)
+{
+	for (int i = 0; i <= 5; i++) {
+		if (!ship->fn_00415672(i)) {
+			return false;
+		}
+	}
+	return true;
+}
+
+// HYPOTHESIS: the members 0x005254c2 uses: a flag that silences the warning, a list of entity
+// IDs and the most entities it may hold.
+class fn_005254c2_owner
+{
+public:
+	char	pad00[0x24];
+	int	m_24;
+	char	pad28[0x2a];
+	bool	m_52;
+	char	pad53[0x1];
+	std::list<int>	m_54;
+	unsigned short	m_60;
+};
+
+// FUNCTION: STARFLEETOP 0x005254c2
+void tObject_004274f4::fn_005254c2(int param_1)
+{
+	fn_005254c2_owner * self = (fn_005254c2_owner *)this;
+	if (param_1 != -1 && g_008e1060.fn_004249d3(param_1)) {
+		self->m_54.push_back(param_1);
+	}
+	for (int count = self->m_54.size(); count > self->m_60; count--) {
+		std::list<int>::iterator it = self->m_54.begin();
+		if (!self->m_52) {
+			g_0096908c->vfunction6("MissileLost", (long)g_007b0368, g_00795bf0);
+			g_p0096d5d8->fn_00510a85(0x18);
+		}
+		tPhysicalEntity * entity = (tPhysicalEntity *)g_008e1060.fn_004249d3(*it);
+		if (entity) {
+			entity->vfunction27(self->m_24, 0, 100, 0, 0);
+		}
+		self->m_54.erase(it);
+	}
+}
+
+// HYPOTHESIS: the members 0x0052559e and 0x005257b2 use: the ships of the formation, a second
+// list of entities rated by strength, the leader's ID, the target's ID, a count of updates, a
+// flag, the IDs of the controlled weapons and the most of them the ships can control.
+class fn_005257b2_owner
+{
+public:
+	std::list<fn_00525b71_elem>	m_0;
+	std::list<fn_00525bd0_elem>	m_c;
+	char	pad18[0xc];
+	int	m_24;
+	char	pad28[0x8];
+	int	m_30;
+	char	pad34[0x1c];
+	unsigned short	m_50;
+	bool	m_52;
+	char	pad53[0x1];
+	std::list<int>	m_54;
+	unsigned short	m_60;
+};
+
+// HYPOTHESIS: adds up the weapons the ships' sensors can control, drops the IDs of entities that
+// are gone and, now and then, destroys one that no ship's sensors hold.
+// FUNCTION: STARFLEETOP 0x0052559e
+void tObject_004274f4::fn_0052559e()
+{
+	fn_005257b2_owner * self = (fn_005257b2_owner *)this;
+	int bestLevel = -1;
+	tEntityShip * best = 0;
+	self->m_60 = 0;
+	for (std::list<fn_00525b71_elem>::iterator it = self->m_0.begin(); it != self->m_0.end(); ++it) {
+		tEntityShip * ship = (tEntityShip *)g_008e1060.fn_0042496f((*it).field_00[0]);
+		if (ship && ship->field_ad4 && ship->field_ad4->vfunction84() && !ship->vfunction32()) {
+			self->m_60 += ship->field_ad4->vfunction84()->fn_0043e351();
+			int level = ship->field_ad4->vfunction84()->fn_0043e8da();
+			if (level > bestLevel) {
+				bestLevel = level;
+				best = ship;
+			}
+		}
+	}
+	bool done = false;
+	std::list<int>::iterator next;
+	for (std::list<int>::iterator weapon = self->m_54.begin(); weapon != self->m_54.end(); weapon = next) {
+		next = weapon;
+		++next;
+		tPhysicalEntity * entity = (tPhysicalEntity *)g_008e1060.fn_004249d3(*weapon);
+		if (!entity) {
+			self->m_54.erase(weapon);
+		} else if (!done) {
+			bool found = false;
+			if (best && best->field_ad4 && best->field_ad4->vfunction84()) {
+				found = best->field_ad4->vfunction84()->fn_0043eb5f(entity->vfunction12()) != 0;
+			}
+			if (!found) {
+				for (std::list<fn_00525b71_elem>::iterator ally = self->m_0.begin(); !found && ally != self->m_0.end(); ++ally) {
+					tEntityShip * ship = (tEntityShip *)g_008e1060.fn_0042496f((*ally).field_00[0]);
+					if (ship && ship != best && ship->field_ad4 && ship->field_ad4->vfunction84()) {
+						found = ship->field_ad4->vfunction84()->fn_0043eb5f(entity->vfunction12()) != 0;
+					}
+				}
+			}
+			if (!found && g_0090be9c->fn_004105b4() <= 0.02) {
+				entity->vfunction27(self->m_24, 0, 100, 0, 0);
+				self->m_54.erase(weapon);
+				done = true;
+			}
+		}
+	}
+	fn_005254c2(-1);
+}
+
+// HYPOTHESIS: the formation's update: picks a new leader when the old one is gone, hands the
+// leader's target to the other ships and rates the entities of the second list.
+// FUNCTION: STARFLEETOP 0x005257b2
+void tObject_004274f4::fn_005257b2()
+{
+	fn_005257b2_owner * self = (fn_005257b2_owner *)this;
+	tEntityShip * ship = (tEntityShip *)g_008e1060.fn_0042496f(self->m_24);
+	if (!ship || (ship->fField5C && !self->m_52)) {
+		for (std::list<fn_00525b71_elem>::iterator it = self->m_0.begin(); it != self->m_0.end(); ++it) {
+			tEntityShip * other = (tEntityShip *)g_008e1060.fn_0042496f((*it).field_00[0]);
+			if (other && (!other->fField5C || self->m_52) &&
+				((tObject_00525081 *)this)->fn_00525228((*it).field_00[0])) {
+				fn_00525001((*it).field_00[0], false);
+				break;
+			}
+		}
+		ship = (tEntityShip *)g_008e1060.fn_0042496f(self->m_24);
+	}
+	if (ship) {
+		tAICaptain * captain = reinterpret_cast<tAICaptain *>(
+			g_p0090bed4->fn_005235c8(reinterpret_cast<fn_004e2b02_ship_type *>(ship)));
+		int role = ((tObject_00525081 *)this)->fn_0052518f(self->m_24);
+		if (reinterpret_cast<vfunction33_result *>(ship)->fn_0041021f()) {
+			if (role != 1 && role != 3) {
+				self->m_30 = captain->field_0xc4;
+			} else {
+				self->m_30 = captain->field_0xc8;
+			}
+		} else {
+			self->m_30 = ship->vfunction12();
+		}
+		for (std::list<fn_00525b71_elem>::iterator ally = self->m_0.begin(); ally != self->m_0.end(); ++ally) {
+			if (self->m_24 != (*ally).field_00[0] && (unsigned)(*ally).field_00[3] >= 2 &&
+				((tObject_00525081 *)this)->fn_00525228((*ally).field_00[0])) {
+				(*ally).field_00[5] = self->m_30;
+				tAICaptain * other = reinterpret_cast<tAICaptain *>(g_p0090bed4->fn_005235a7((*ally).field_00[0]));
+				if (other) {
+					int otherRole = (*ally).field_00[2];
+					if (otherRole != 1 && otherRole != 3) {
+						other->fn_0051f9d1(self->m_30);
+					} else {
+						other->fn_0051f958(self->m_30, otherRole == 3);
+					}
+				}
+			}
+		}
+	}
+	if (++self->m_50 > 100) {
+		self->m_50 = 0;
+		while (self->m_c.begin() != self->m_c.end()) {
+			self->m_c.erase(self->m_c.begin());
+		}
+	} else {
+		for (std::list<fn_00525bd0_elem>::iterator rated = self->m_c.begin(); rated != self->m_c.end(); ++rated) {
+			tEntityShip * entity = (tEntityShip *)g_008e1060.fn_0042496f((*rated).field_00);
+			if (entity) {
+				(*rated).field_04 = (*rated).field_08 = (int)(((entity->vfunction23() + 127) >> 7) * 1.2);
+				(*rated).field_14 = entity->vfunction24();
+				(*rated).field_0c = 0;
+				(*rated).field_10 = fn_005254a3(entity);
+			} else {
+				(*rated).field_04 = (*rated).field_08 = -65000;
+				(*rated).field_0c = 65000;
+				(*rated).field_10 = false;
+			}
+		}
+	}
+	fn_0052559e();
+}
+
 int* __stdcall fn_00525bac(int* a, int* b);
 int* __stdcall fn_00525c0b(int* a, int* b);
 
-// HYPOTHESIS: the element of the list 0x00525b71 inserts into; 0x1c bytes copied as plain dwords.
-// The members are not recovered.
-#include "unsorted/fn_00525b71_elem.h"
+// The two list elements are declared above; empty lines keep the line numbers.
 
 
 
 
-// HYPOTHESIS: as above, for the list of 0x00525bd0; 0x18 bytes.
-struct fn_00525bd0_elem
-{
-	int field_00[6];
-};
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's single-element insert, the header's body written out as a
 // specialization so that it has source lines in this unit and calls 0x00525bac by its name.

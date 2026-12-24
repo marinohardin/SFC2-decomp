@@ -27,6 +27,31 @@ template<> inline void _Construct( tServCharacter* _P, const tServCharacter& _V 
 }
 };
 
+#include "unsorted/fn_0053f491_elem.h"
+
+// The member-by-member assignment of the 0x74-byte element (a mission profile).
+// HYPOTHESIS: the compiler's implicit one in the original.
+// MATCH-ONLY: written out so that it has a definition to carry its address.
+// FUNCTION: STARFLEETOP 0x005400e7
+fn_0053f491_elem &fn_0053f491_elem::operator=( const fn_0053f491_elem &other )
+{
+	tMissionProfile* dest = (tMissionProfile*)this;
+	const tMissionProfile* source = (const tMissionProfile*)&other;
+	(nDataStore::tStreamable&)*this = other;
+	dest->field_0c = source->field_0c;
+	dest->field_40 = source->field_40;
+	dest->field_50 = source->field_50;
+	dest->field_54 = source->field_54;
+	dest->field_64 = source->field_64;
+	dest->field_68 = source->field_68;
+	dest->field_6c = source->field_6c;
+	dest->field_70 = source->field_70;
+	return *this;
+}
+
+// Defined at its address below; the assignment that follows calls it.
+template<> std::vector< tTeamInfo >&std::vector< tTeamInfo >::operator=( const std::vector< tTeamInfo >& _X );
+
 // The member-by-member assignment of a mission entry: the base, then each member in order.
 // MATCH-ONLY: written out so that it has a definition to carry its address; the original's was
 // presumably the compiler's implicit one.
@@ -63,6 +88,52 @@ void fn_005402b2_use( const std::vector< tTeamInfo >& v )
 	std::vector< tTeamInfo > copy( v );
 }
 #pragma inline_depth()
+
+#include "unsorted/fn_0053db91_insert.h"
+
+// MATCH-ONLY: the library's std::copy for teams, assigning through the name the tree gives
+// 0x0053de56.
+namespace std
+{
+template<> inline tTeamInfo* copy( const tTeamInfo* _F, const tTeamInfo* _L, tTeamInfo* _X )
+{
+	for( ; _F != _L; ++_X, ++_F )
+		fn_00571e33_assign( _X, *_F );
+	return _X;
+}
+};
+
+// MATCH-ONLY: the library's vector assignment for teams, written out as the instance's explicit
+// specialization, as for 0x00551f45.
+// FUNCTION: STARFLEETOP 0x0054031d
+template<>
+std::vector< tTeamInfo >& std::vector< tTeamInfo >::operator=( const std::vector< tTeamInfo >& _X )
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		iterator _S = std::copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const_iterator _S = _X.begin() + size();
+		std::copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = allocator.allocate( _X.size(), (void*)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
+}
 
 #include "unsorted/fn_0053f491_elem.h"
 
@@ -241,6 +312,40 @@ template<> inline tOutput& operator<<( tOutput& output, const std::vector< tChar
 
 // MATCH-ONLY: never called; it makes VC6 emit 0x00540da2 out of line.
 tOutput& (*g_fn_00540da2)( tOutput&, const std::vector< tCharacterScore >& ) = &operator<<;
+
+};
+
+#include "Common/DataStore/DataStoreInput.h"
+
+// Defined at their addresses below; the reader that follows calls them.
+template<> void std::vector< tCharacterScore >::reserve( size_type _N );
+template<> void std::vector< tCharacterScore >::push_back( const tCharacterScore& _X );
+template<> std::vector< tCharacterScore >::iterator std::vector< tCharacterScore >::erase( iterator first, iterator last );
+
+// The SDK's template stream operator for a vector (DataStoreInput.h), for character scores
+// (tTeamInfo::StreamIn, 0x00540d38).
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x00540df8
+tInput& operator>>( tInput& input, std::vector< tCharacterScore >& value )
+{
+	value.clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	value.reserve( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		tCharacterScore type;
+		input >> type;
+		value.push_back( type );
+	}
+
+	return input;
+}
 
 };
 

@@ -5,24 +5,102 @@
 
 #include <string>
 
+#include "Tiger/tvectormath.h"
+#include "unsorted/C_00530b76.h"
 #include "unsorted/c_0043127f_node.h"
+#include "unsorted/fn_004255b5_class.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
 #include "unsorted/tNetControl.h"
+#include "unsorted/tNetMsg_kAdjustSpeed.h"
 #include "unsorted/tNetMsg_kDisplayInGameMessage.h"
+#include "unsorted/tObject_008f5170.h"
 #include "unsorted/tObject_0096ed60.h"
 
-// HYPOTHESIS: the lines a text is split into by 0x00530c03: a count, then a number and a string
-// for each of up to 62 lines. The number is sent as the message's time. The name is unknown.
-class C_00530b76
+// HYPOTHESIS: the object at 0x008e1060 is the entity manager.
+extern tEntityMgr g_008e1060;
+
+void fn_00530a10(int a1, int a2);
+void fn_00530a98(int a1);
+void fn_00530ae0(int a1);
+void fn_00530b28(int a1);
+
+// HYPOTHESIS: the class of this constructor is unknown: four IDs or indexes set to -1, a number
+// set to 1000, a script name and four fields set to zero.
+class C_005306c2
 {
 public:
-	C_00530b76();
-	~C_00530b76();	// 0x00530bed
-	void fn_00530c03(std::string aText);
+	C_005306c2();
 
 	int m_000;
-	int m_004[62];
-	std::string m_0fc[62];
+	int m_004;
+	int m_008;
+	int m_00c;
+	int m_010;
+	std::string m_014;
+	int m_024;
+	int m_028;
+	char m_02c;
+	char m_02d;
 };
+
+// FUNCTION: STARFLEETOP 0x005306c2
+C_005306c2::C_005306c2()
+{
+	m_000 = -1;
+	m_004 = -1;
+	m_008 = -1;
+	m_00c = -1;
+	m_010 = 1000;
+	m_014 = "BogusMissionTitle.scr";
+	m_024 = 0;
+	m_028 = 0;
+	m_02c = 0;
+	m_02d = 0;
+}
+
+// HYPOTHESIS: returns what slot 13 of the first entity in the map cell of a point gives, and zero
+// for an empty cell.
+// FUNCTION: STARFLEETOP 0x00530736
+float fn_00530736(const tPoint3 *aPoint)
+{
+	float result = 0.0f;
+	unsigned int col, row;
+	((fn_004255b5_class *)&gObject_008f5170)->fn_004259bd(aPoint->x, aPoint->y, &col, &row);
+	void ***list = (void ***)gObject_008f5170.fn_00425726(col, row);
+	if (list && *list)
+	{
+		tEntity *entity = (tEntity *)(*list)[0];
+		if (entity)
+		{
+			tEntity *found = (tEntity *)g_008e1060.fn_00424a24(entity);
+			if (found)
+				result = found->vfunction14();
+		}
+	}
+	return result;
+}
+
+// HYPOTHESIS: a tenth of the gap between two spheres, zero when they overlap.
+// FUNCTION: STARFLEETOP 0x005307a0
+float fn_005307a0(const tPoint3 &aFirst, float aFirstRadius, const tPoint3 &aSecond, float aSecondRadius)
+{
+	float gap = (aFirst - aSecond).mLength() - aFirstRadius - aSecondRadius;
+	if (gap < 0.0)
+		gap = 0.0f;
+	return gap * 0.1f;
+}
+
+// HYPOTHESIS: queues a kAdjustSpeedAbs message for an entity. The symbol table calls this
+// tNetMsg_kAdjustSpeed::~tNetMsg_kAdjustSpeed, from the message's vtable, but it takes two
+// arguments and reads no object.
+// FUNCTION: STARFLEETOP 0x005307d9
+void fn_005307d9(tEntity *aEntity, float aSpeed)
+{
+	tNetMsg_kAdjustSpeed msg;
+	msg.field_0x4 = aSpeed;
+	gNetControl.mQueueMsg(&msg, tNetMsg::kAdjustSpeedAbs, aEntity->fID, 300.0);
+}
 
 // HYPOTHESIS: queues every line of a text as a tNetMsg_kDisplayInGameMessage, to one player when
 // aPlayer is found and to the player 0x004324ab gives otherwise. The symbol table calls this
@@ -63,5 +141,26 @@ void __stdcall fn_0053080e(int aPlayer, const char *aText, int a3, int a4)
 				gNetControl.mQueueMsg(&msg, 0x45, gNetControl.fn_004324ab(), -1, lines.m_004[i]);
 			}
 		}
+	}
+}
+
+// HYPOTHESIS: sends a script primitive of one of four kinds.
+// FUNCTION: STARFLEETOP 0x005309cd
+void __stdcall fn_005309cd(int a1, int a2, int aKind)
+{
+	switch (aKind)
+	{
+	case 3:
+		fn_00530b28(a1);
+		break;
+	case 2:
+		fn_00530ae0(a1);
+		break;
+	case 1:
+		fn_00530a98(a1);
+		break;
+	case 0:
+		fn_00530a10(a1, a2);
+		break;
 	}
 }

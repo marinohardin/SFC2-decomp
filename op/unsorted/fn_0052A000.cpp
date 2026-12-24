@@ -19,6 +19,24 @@
 
 
 
+#include "unsorted/fn_0052a11f_object.h"
+#include "unsorted/tTeamSpec.h"
+
+// FUNCTION: STARFLEETOP 0x0052a11f
+fn_0052a11f_object::fn_0052a11f_object( const fn_0052a11f_object& other )
+	: m_00( other.m_00 ), m_14( other.m_14 )
+{
+}
+
+// The compiler's own copy constructor.
+// FUNCTION: STARFLEETOP 0x0052a18f ??0tTeamSpec@@QAE@ABV0@@Z
+
+// MATCH-ONLY: never called; it makes the compiler emit tTeamSpec's copy constructor (0x0052a18f).
+void fn_0052a18f_emit( const tTeamSpec& other )
+{
+	tTeamSpec copy( other );
+}
+
 // FUNCTION: STARFLEETOP 0x0052a2a7
 int fn_0052a2a7_owner::fn_0052a2a7()
 {
@@ -106,24 +124,24 @@ template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_e
 	_Nil = 0;
 }
 
-// HYPOTHESIS: the element type is not known; a stand-in of 0x2c bytes with an out-of-line destructor (0x0052ad19) stands for it.
-// Its destructor destroys a string at +0x18 and, through 0x005bd3db (which steps by 0x2c, as
-// tChatChannel's vector does), a vector at +0x08; the other bytes are not known.
-class fn_0052a343_elem
-{
-public:
-	fn_0052a343_elem( const fn_0052a343_elem & other );
-	// HYPOTHESIS: declared throw(); the original's destructor has no unwind frame.
-	~fn_0052a343_elem() throw();
-	fn_0052a343_elem & operator=( const fn_0052a343_elem & other );
-	bool operator<( const fn_0052a343_elem & other ) const;
-	bool operator==( const fn_0052a343_elem & other ) const;
+#include "unsorted/fn_0052a343_elem.h"
+// The declaration that stood here is in that header; the blank lines keep this unit's
+// line numbers.
 
-	char	pad00[0x8];
-	std::vector< tChatChannel >	m_08;
-	std::string	m_18;
-	char	pad28[0x2c - 0x28];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052a343
 template<> std::vector<fn_0052a343_elem>::~vector()
@@ -165,18 +183,28 @@ template<> std::vector<fn_0052a343_elem> & std::vector<fn_0052a343_elem>::operat
 template class std::vector<fn_0052a343_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052a550_owner
-{
-public:
-	int fn_0052a550(int a1, int a2);
-	int fn_0052a93d(int, int);
-	int fn_0052a720(int, int, int);
+int fn_0052ab64(int, int, int);
 
-	char	pad00[0x4];
-	int	m_4;
-	int	m_8;
+// HYPOTHESIS: the 0xc-byte element 0x0052a93d's vector holds; its members are not known.
+struct fn_0052a93d_elem
+{
+	int	field_00[3];
 };
+
+#include "unsorted/fn_0052a550_owner.h"
+// The declaration that stood here is in that header; the blank lines keep this unit's
+// line numbers.
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052a550
 int fn_0052a550_owner::fn_0052a550(int a1, int a2)
@@ -205,43 +233,6 @@ template<> void std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a
 
 
 
-
-// HYPOTHESIS: a tree's copy of a subtree (the library's _Copy) for an 8-byte value; the tree's
-// types are not known. The nil node is at +0x8.
-struct fn_0052a966_value
-{
-	int	first;
-	int	second;
-};
-
-struct fn_0052a966_node
-{
-	fn_0052a966_node*	left;
-	fn_0052a966_node*	parent;
-	fn_0052a966_node*	right;
-	fn_0052a966_value	value;
-	char	color;
-	char	isnil;
-};
-
-class fn_0052a966_tree
-{
-public:
-	fn_0052a966_node* fn_0052a966( fn_0052a966_node* root, fn_0052a966_node* parent );
-	void fn_0052a5e8( const fn_0052a966_tree& other );
-	// MATCH-ONLY: the library's inline _Min, _Max and head-node accessors, inlined into the copy.
-	static fn_0052a966_node* _Min( fn_0052a966_node* p ) { while( !p->left->isnil ) p = p->left; return p; }
-	static fn_0052a966_node* _Max( fn_0052a966_node* p ) { while( !p->right->isnil ) p = p->right; return p; }
-	fn_0052a966_node*& _Root() const { return m_head->parent; }
-	fn_0052a966_node*& _Lmost() const { return m_head->left; }
-	fn_0052a966_node*& _Rmost() const { return m_head->right; }
-
-	char	m_00[4];
-	fn_0052a966_node*	m_head;
-	fn_0052a966_node*	m_nil;
-	char	m_0c[4];
-	int	m_size;
-};
 
 // HYPOTHESIS: the copy of another tree's nodes, as 0x0053a981.
 // FUNCTION: STARFLEETOP 0x0052a5e8
@@ -286,46 +277,6 @@ void fn_emit_0052a30b( fn_0052a30b_imp* tree ) { tree->~fn_0052a30b_imp(); }	// 
 
 template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
-// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
-// known, only the node's size and the offsets of the value, the colour and the nil flag.
-struct fn_0052aa1a_Node
-{
-	fn_0052aa1a_Node* m00_left;
-	fn_0052aa1a_Node* m04_parent;
-	fn_0052aa1a_Node* m08_right;
-	char m0c_value[0x14];
-	char m20_color;
-	char m21_isnil;
-};
-
-class fn_0052aa1a_Tree
-{
-public:
-	fn_0052aa1a_Node* fn_0052aa1a(fn_0052aa1a_Node* x, fn_0052aa1a_Node* parent);
-
-	char m00_pad[0x8];
-	fn_0052aa1a_Node* m08_head;
-};
-
-// HYPOTHESIS: the tree whose copy of another's nodes calls 0x0052aa1a; laid out as 0x0052a5e8's.
-class fn_0052a6be_tree
-{
-public:
-	void fn_0052a6be( const fn_0052a6be_tree& other );
-	// MATCH-ONLY: the library's inline _Min, _Max and head-node accessors, inlined into the copy.
-	static fn_0052aa1a_Node* _Min( fn_0052aa1a_Node* p ) { while( !p->m00_left->m21_isnil ) p = p->m00_left; return p; }
-	static fn_0052aa1a_Node* _Max( fn_0052aa1a_Node* p ) { while( !p->m08_right->m21_isnil ) p = p->m08_right; return p; }
-	fn_0052aa1a_Node*& _Root() const { return m_head->m04_parent; }
-	fn_0052aa1a_Node*& _Lmost() const { return m_head->m00_left; }
-	fn_0052aa1a_Node*& _Rmost() const { return m_head->m08_right; }
-
-	char	m_00[4];
-	fn_0052aa1a_Node*	m_head;
-	fn_0052aa1a_Node*	m_nil;
-	char	m_0c[4];
-	int	m_size;
-};
-
 // HYPOTHESIS: the copy of another tree's nodes, as 0x0053a981.
 // FUNCTION: STARFLEETOP 0x0052a6be
 void fn_0052a6be_tree::fn_0052a6be( const fn_0052a6be_tree& other )
@@ -341,6 +292,85 @@ void fn_0052a6be_tree::fn_0052a6be( const fn_0052a6be_tree& other )
 	{
 		_Lmost() = m_head, _Rmost() = m_head;
 	}
+}
+
+#include "unsorted/fn_00533b23_elem.h"
+
+void fn_0052abec(fn_00533b23_elem* _P, const fn_00533b23_elem& _V);
+fn_00533b23_elem* fn_0052ab05(fn_00533b23_elem* _F, fn_00533b23_elem* _L, fn_00533b23_elem* _X);
+// HYPOTHESIS: the library's copy_backward for the same element.
+fn_00533b23_elem* fn_0052ab33(fn_00533b23_elem* _F, fn_00533b23_elem* _L, fn_00533b23_elem* _X);
+
+namespace std
+{
+template<> inline void _Construct( fn_00533b23_elem* _P, const fn_00533b23_elem& _V )
+{
+	fn_0052abec( _P, _V );
+}
+}
+
+// MATCH-ONLY: opens the library vector's protected members to the insert below, whose class the
+// callers know only by its shape.
+struct fn_0052a720_vector : std::vector< fn_00533b23_elem >
+{
+	friend class fn_0052a550_owner;
+};
+
+// HYPOTHESIS: the library vector's range insert for the element of 0x00533b23. The original returns
+// nothing; its caller 0x0052a550 is written with a returned value.
+#pragma warning( disable : 4716 )
+// FUNCTION: STARFLEETOP 0x0052a720
+int fn_0052a550_owner::fn_0052a720(int a1, int a2, int a3)
+{
+	fn_0052a720_vector* v = (fn_0052a720_vector*)this;
+	fn_00533b23_elem* pos = (fn_00533b23_elem*)a1;
+	fn_00533b23_elem* first = (fn_00533b23_elem*)a2;
+	fn_00533b23_elem* last = (fn_00533b23_elem*)a3;
+	unsigned int m = last - first;
+	if( (unsigned int)( v->_End - v->_Last ) < m )
+	{
+		unsigned int n = v->size() + ( m < v->size() ? v->size() : m );
+		int count = n;
+		if( count < 0 )
+			count = 0;
+		fn_00533b23_elem* s = (fn_00533b23_elem*)operator new( count * sizeof( fn_00533b23_elem ) );
+		fn_00533b23_elem* q = v->_Ucopy( v->_First, pos, s );
+		q = v->_Ucopy( first, last, q );
+		v->_Ucopy( pos, v->_Last, q );
+		v->_Destroy( v->_First, v->_Last );
+		v->allocator.deallocate( v->_First, v->_End - v->_First );
+		v->_End = s + n;
+		v->_Last = s + v->size() + m;
+		v->_First = s;
+	}
+	else if( (unsigned int)( v->_Last - pos ) < m )
+	{
+		v->_Ucopy( pos, v->_Last, pos + m );
+		v->_Ucopy( first + ( v->_Last - pos ), last, v->_Last );
+		fn_0052ab05( first, first + ( v->_Last - pos ), pos );
+		v->_Last += m;
+	}
+	else if( 0 < m )
+	{
+		v->_Ucopy( v->_Last - m, v->_Last, v->_Last );
+		fn_0052ab33( pos, v->_Last - m, v->_Last );
+		fn_0052ab05( first, last, pos );
+		v->_Last += m;
+	}
+}
+#pragma warning( default : 4716 )
+
+// HYPOTHESIS: the library vector's range erase for a plain element: the tail is copied down
+// (0x0052ab64) and the empty destroy loop leaves the old end behind.
+// FUNCTION: STARFLEETOP 0x0052a93d
+int fn_0052a550_owner::fn_0052a93d(int a1, int a2)
+{
+	fn_0052a93d_elem* s = (fn_0052a93d_elem*)fn_0052ab64(a2, end(), a1);
+	fn_0052a93d_elem* last = (fn_0052a93d_elem*)m_8;
+	for (fn_0052a93d_elem* f = s; f != last; ++f)
+		;
+	m_8 = (int)s;
+	return a1;
 }
 
 // FUNCTION: STARFLEETOP 0x0052a966
@@ -479,6 +509,35 @@ void fn_0052aad3_Iterator::fn_0052aad3()
 	}
 }
 
+#include "unsorted/fn_00533b23_elem.h"
+
+// HYPOTHESIS: the library's copy of a range, for the element of 0x00533b23.
+// FUNCTION: STARFLEETOP 0x0052ab05
+fn_00533b23_elem* fn_0052ab05(fn_00533b23_elem* _F, fn_00533b23_elem* _L, fn_00533b23_elem* _X)
+{
+	for (; _F != _L; ++_X, ++_F)
+		_X->fn_00533b3c(*_F);
+	return _X;
+}
+
+// HYPOTHESIS: the library's copy_backward for the same element.
+// FUNCTION: STARFLEETOP 0x0052ab33
+fn_00533b23_elem* fn_0052ab33(fn_00533b23_elem* _F, fn_00533b23_elem* _L, fn_00533b23_elem* _X)
+{
+	while (_F != _L)
+		(--_X)->fn_00533b3c(*--_L);
+	return _X;
+}
+
+// HYPOTHESIS: another copy of 0x0052ab05; its caller passes the pointers as words.
+// FUNCTION: STARFLEETOP 0x0052ab64
+int fn_0052ab64(int a1, int a2, int a3)
+{
+	for (; a1 != a2; a3 += sizeof(fn_00533b23_elem), a1 += sizeof(fn_00533b23_elem))
+		((fn_00533b23_elem*)a3)->fn_00533b3c(*(fn_00533b23_elem*)a1);
+	return a3;
+}
+
 // HYPOTHESIS: the library's _Construct for that element.
 namespace std {
 // FUNCTION: STARFLEETOP 0x0052ab92
@@ -492,6 +551,9 @@ void _Construct(fn_0052a343_elem* _P, const fn_0052a343_elem& _V)
 struct fn_0052ace1_elem
 {
 	fn_0052ace1_elem(const fn_0052ace1_elem&);
+
+	char	m_00;
+	std::string	m_04;
 };
 
 // FUNCTION: STARFLEETOP 0x0052abbf
@@ -512,26 +574,36 @@ void fn_0052abec(fn_00533b23_elem* _P, const fn_00533b23_elem& _V)
 	new ((void*)_P) fn_00533b23_elem(_V);
 }
 
+// FUNCTION: STARFLEETOP 0x0052ac19
+fn_0052a343_elem & fn_0052a343_elem::operator=( const fn_0052a343_elem & other )
+{
+	m_00 = other.m_00;
+	m_04 = other.m_04;
+	m_08 = other.m_08;
+	m_18 = other.m_18;
+	m_28 = other.m_28;
+	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x0052ac58
+fn_0052a343_elem::fn_0052a343_elem( const fn_0052a343_elem & other )
+	: m_00( other.m_00 ), m_04( other.m_04 ), m_08( other.m_08 ), m_18( other.m_18 ), m_28( other.m_28 )
+{
+}
+
+// HYPOTHESIS: the members are the ones copied.
+// FUNCTION: STARFLEETOP 0x0052ace1
+fn_0052ace1_elem::fn_0052ace1_elem(const fn_0052ace1_elem& other)
+	: m_00(other.m_00), m_04(other.m_04)
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0052ad19
 fn_0052a343_elem::~fn_0052a343_elem() throw()
 {
 }
 
-#include "unsorted/fn_0052afe4_Object.h"
-
-// HYPOTHESIS: the element of the vector below; 0x2c bytes, with a virtual destructor, assigned by
-// 0x0052afe4 and copy-constructed by 0x0052af73. Its name is not known.
-struct fn_0052ad9b_elem
-{
-	virtual ~fn_0052ad9b_elem();
-	// MATCH-ONLY: the assignment, called as the claim of its body declares it.
-	fn_0052ad9b_elem& operator=( const fn_0052ad9b_elem& other )
-	{
-		((fn_0052afe4_Object*)this)->operator=( *(const fn_0052afe4_Object*)&other );
-		return *this;
-	}
-	char pad04[0x28];
-};
+#include "unsorted/fn_0052ad9b_elem.h"
 
 void fn_0052af73( fn_0052ad9b_elem* _P, const fn_0052ad9b_elem& _V );
 

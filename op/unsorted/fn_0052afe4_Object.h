@@ -3,13 +3,18 @@
 #if !defined( fn_0052afe4_Object_h )
 #define fn_0052afe4_Object_h
 
+#include <string>
+
 // HYPOTHESIS: the class of the member at +4 is unnamed; 0x0052b011 assigns it from another one.
-// Its return type is unknown, and its size is the distance to the next word copied.
+// Its members are the ones that function copies, and it returns the object.
 class fn_0052b011_Object
 {
 public:
-	void fn_0052b011(const fn_0052b011_Object& other);
-	char m_unknown0[0x1c];
+	fn_0052b011_Object& fn_0052b011(const fn_0052b011_Object& other);
+	int m_00;
+	int m_04;
+	int m_08;
+	std::string m_0c;
 };
 
 // HYPOTHESIS: the class is unnamed; the function reads as its copy assignment, which leaves the

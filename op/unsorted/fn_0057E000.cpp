@@ -19,15 +19,15 @@ int * fn_0057e152_owner::fn_0057e152()
 	return &m_1c8;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0057e159_owner
-{
-public:
-	int fn_0057e159();
+// The class is in unsorted/fn_0057e159_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_0057e159_owner.h"
 
-	char	pad00[0x308];
-	int	m_308;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057e159
 int fn_0057e159_owner::fn_0057e159()
@@ -35,15 +35,15 @@ int fn_0057e159_owner::fn_0057e159()
 	return m_308;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0057e160_owner
-{
-public:
-	int * fn_0057e160();
+// The class is in unsorted/fn_0057e160_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_0057e160_owner.h"
 
-	char	pad00[0x238];
-	int	m_238;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057e160
 int * fn_0057e160_owner::fn_0057e160()

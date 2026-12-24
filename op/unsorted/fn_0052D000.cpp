@@ -6,14 +6,136 @@
 #include "Tiger/tstring.h"
 #include "unsorted/fn_004793d2_owner.h"
 #include "unsorted/fn_0052e000_tree.h"
+#include "Tiger/tstringtag.h"
 
 extern char* g_0083d2a0[];
+extern char* g_0083e354[];
+
+// HYPOTHESIS: the plural name of a race; the cartels (8 to 15) have their own. A __stdcall free
+// function; it could also be a member of a class that is not known, since no object is read.
+// FUNCTION: STARFLEETOP 0x0052d0f5
+tString __stdcall fn_0052d0f5(int aRace)
+{
+	tString text(g_0083e354[aRace]);
+
+	switch (aRace)
+	{
+	case 8:
+		text = "Orions";
+		break;
+	case 9:
+		text = "Korgaths";
+		break;
+	case 10:
+		text = "Primes";
+		break;
+	case 11:
+		text = "Tiger Hearts";
+		break;
+	case 12:
+		text = "Beast Raiders";
+		break;
+	case 13:
+		text = "Syndicates";
+		break;
+	case 14:
+		text = "Wylde Fires";
+		break;
+	case 15:
+		text = "Camboros";
+		break;
+	}
+	return tString(text.mCharStr(0));
+}
+
+// HYPOTHESIS: the class is unknown. Neither function reads its object, but 0x0052d1c2 leaves ecx
+// alone up to its call, as a member does that calls another on itself.
+class fn_0052d3a3_owner
+{
+public:
+	tString fn_0052d1c2(int aRank, int aRace);
+	tString fn_0052d3a3(char* aGroup, long aIndex);
+};
+
+// HYPOTHESIS: the text of a rank from the "RaceRanks" group, five to a race and nine races; any
+// other pair gives entry 45.
+// FUNCTION: STARFLEETOP 0x0052d1c2
+tString fn_0052d3a3_owner::fn_0052d1c2(int aRank, int aRace)
+{
+	int index = 45;
+	if (aRank >= 0 && aRank <= 4 && aRace >= 0 && aRace <= 8)
+	{
+		index = aRank + aRace * 5;
+	}
+	return fn_0052d3a3("RaceRanks", index);
+}
 
 // HYPOTHESIS: a __stdcall free function; it could also be a member of a class that is not known, since no object is read.
 // FUNCTION: STARFLEETOP 0x0052d203
 tString __stdcall fn_0052d203(int index)
 {
 	return tString(g_0083d2a0[index]);
+}
+
+#include "Common/Settings.h"
+#include "unsorted/c_00692f60_Error.h"	// g_0083b344
+
+tSettings *fn_0040c868();
+
+// HYPOTHESIS: the full name of an empire from the settings; the cartels (8 to 15) have their own. A
+// __stdcall free function; it could also be a member of a class that is not known, since no object is read.
+// FUNCTION: STARFLEETOP 0x0052d224
+tString __stdcall fn_0052d224(int aRace)
+{
+	tString text;
+	std::vector<std::string> names;
+
+	fn_0040c868()->GetList("RaceNames/FullEmpireNames", &names, 0);
+	if (names.size() > aRace)
+	{
+		text = names[aRace];
+	}
+	else
+	{
+		text = g_0083b344;
+	}
+
+	switch (aRace)
+	{
+	case 8:
+		text = "Orion Cartel";
+		break;
+	case 9:
+		text = "Crimson Shadow";
+		break;
+	case 10:
+		text = "Prime Industries";
+		break;
+	case 11:
+		text = "Tiger Heart";
+		break;
+	case 12:
+		text = "Beast Raider Cartel";
+		break;
+	case 13:
+		text = "The Syndicate";
+		break;
+	case 14:
+		text = "Wylde Fire Cartel";
+		break;
+	case 15:
+		text = "Camboro Cartel";
+		break;
+	}
+	return tString(text.mCharStr(0));
+}
+
+// FUNCTION: STARFLEETOP 0x0052d3a3
+tString fn_0052d3a3_owner::fn_0052d3a3(char* aGroup, long aIndex)
+{
+	tStringGroupTag tag(aGroup);
+	tString text(tag.mGetString(aIndex));
+	return tString(text.mCharStr(0));
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
@@ -86,16 +208,16 @@ int tObject_0096ed60::fn_0052dab9(int param_1, int param_2)
 	return ((fn_0052dab9_owner *)this)->body_0052dab9(param_1, param_2);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052dadd_owner
-{
-public:
-	bool fn_0052dadd(const fn_0052dadd_owner * a1) const;
+#include "unsorted/fn_0052dadd_owner.h"
+// The declaration that stood here is in that header; the blank lines keep the line numbers.
 
-	int	m_0;
-	int	m_4;
-	int	m_8;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052dadd
 bool fn_0052dadd_owner::fn_0052dadd(const fn_0052dadd_owner * a1) const
@@ -135,7 +257,8 @@ void fn_0052db00_owner::fn_0052db00(fn_0052db00_elem a1, int a2, int a3)
 	m_14 = a3;
 }
 
-#include "unsorted/fn_0052db22_elem.h"
+#include "unsorted/fn_0052db22_owner.h"
+// The declarations that stood here are in that header; the blank lines keep the line numbers.
 
 
 
@@ -145,17 +268,16 @@ void fn_0052db00_owner::fn_0052db00(fn_0052db00_elem a1, int a2, int a3)
 
 
 
-class fn_0052db22_owner
-{
-public:
-	void fn_0052db22();
-	fn_0052db22_elem * fn_0052dbd3(fn_0052db22_elem * first, fn_0052db22_elem * last);
 
-	char	pad00[0x4];
-	fn_0052db22_elem *	m_4;
-	fn_0052db22_elem *	m_8;
-	fn_0052db22_elem *	m_c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052db22
 void fn_0052db22_owner::fn_0052db22()
@@ -170,40 +292,40 @@ void fn_0052db22_owner::fn_0052db22()
 	m_c = 0;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052db55_node
-{
-public:
-	char	pad00[0x10];
-	int	m_10;
-};
+#include "unsorted/fn_0052db55_owner.h"
+// The declarations that stood here are in that header; the blank lines keep this unit's
+// line numbers.
 
-class fn_0052db55_value
-{
-public:
-	int	m_0;
-	int	m_4;
-};
 
-class fn_0052db55_result
-{
-public:
-	fn_0052db55_result(const fn_0052e144_Iterator & i, bool b) : m_0((fn_0052db55_node *)i.ptr), m_4(b) {}
-	fn_0052db55_node *	m_0;
-	bool	m_4;
-};
 
-class fn_0052db55_owner
-{
-public:
-	int * fn_0052db55(int * a1);
-	fn_0052db55_result fn_0052dcde(const fn_0052db55_value &);
 
-	char	pad00[0x4];
-	fn_0052e144_Node *	m_4;
-	fn_0052e144_Node *	m_8;
-	bool	m_c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052db55
 int * fn_0052db55_owner::fn_0052db55(int * a1)
@@ -215,37 +337,37 @@ int * fn_0052db55_owner::fn_0052db55(int * a1)
 	return &r.m_0->m_10;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052db7e_owner
-{
-public:
-	struct node
-	{
-		node * left;
-		node * parent;
-		node * right;
-	};
-	class iterator
-	{
-	public:
-		iterator(node * n) : m_node(n) {}
-		void fn_0052e144();
-		iterator operator++(int) { iterator tmp = *this; fn_0052e144(); return tmp; }
-		bool operator!=(const iterator & other) const { return m_node != other.m_node; }
-		node * m_node;
-	};
-	void fn_0052db7e();
-	// HYPOTHESIS: the tree's single-node erase (0x0060ac82) and its _Erase (0x0052dd79).
-	iterator fn_0060ac82(iterator where);
-	void fn_0052dd79(node * root);
-	iterator fn_0052dc29(iterator first, iterator last);
+#include "unsorted/fn_0052db7e_owner.h"
+// The declarations that stood here are in that header; the blank lines keep the line numbers.
 
-	char	pad00[0x4];
-	node *	m_4;
-	node *	m_8;
-	char	padc[0x4];
-	int	m_10;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052db7e
 void fn_0052db7e_owner::fn_0052db7e()
@@ -338,6 +460,45 @@ fn_0052db7e_owner::iterator fn_0052db7e_owner::fn_0052dc29(iterator first, itera
 	}
 }
 
+// MATCH-ONLY: the library vector's range erase of a trivial 0x18-byte entry, written out and forced
+// inline, as the original has it inside 0x0052dc9d.
+struct fn_0052dc9d_entry
+{
+	int	m_0[6];
+};
+
+class fn_0052dc9d_vector
+{
+public:
+	typedef fn_0052dc9d_entry *	iterator;
+
+	iterator end() { return m_last; }
+	__forceinline iterator erase(iterator first, iterator last)
+	{
+		iterator s = std::copy(last, end(), first);
+		destroy(s, end());
+		m_last = s;
+		return first;
+	}
+	void destroy(iterator first, iterator last)
+	{
+		for (; first != last; ++first)
+			m_allocator.destroy(first);
+	}
+
+	std::allocator<fn_0052dc9d_entry>	m_allocator;
+	iterator	m_first;
+	iterator	m_last;
+};
+
+// HYPOTHESIS: the range erase of a vector of 0x18-byte entries, in the shape of the library's;
+// 0x0052dbc7 clears the vector with it.
+// FUNCTION: STARFLEETOP 0x0052dc9d
+int fn_0052dbc7_owner::fn_0052dc9d(int a1, int a2)
+{
+	return (int)((fn_0052dc9d_vector *)this)->erase((fn_0052dc9d_entry *)a1, (fn_0052dc9d_entry *)a2);
+}
+
 // HYPOTHESIS: the library's unique-key tree insert, as 0x005fb3df, for an 8-byte value with an
 // unsigned key; +0xc is its multi flag, 0x004793d2 the iterator's decrement and 0x0052e000 the
 // insert step, declared on that function's own reduced tree and value.
@@ -376,4 +537,44 @@ void fn_0052db7e_owner::fn_0052dd79(node * root)
 		y = y->left;
 		operator delete(root);
 	}
+}
+
+// The library's vector::insert( iterator, size_type, const T& ), which 0x0052dbb6 calls to append.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0052dda9
+template<> void std::vector< fn_0052dc9d_entry >::insert( iterator _P, size_type _M, const fn_0052dc9d_entry& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the insert above out of line.
+void fn_0052dda9_use( std::vector< fn_0052dc9d_entry >* elements, const fn_0052dc9d_entry& value )
+{
+	elements->insert( elements->end(), 1, value );
 }

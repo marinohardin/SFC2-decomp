@@ -11,6 +11,73 @@
 // them by offset: a count at +0x324, entries of 0x28 bytes from +0x194, and the ints at +0x188,
 // +0x18c and +0x190.
 
+#include "unsorted/fn_00426e9b_Class.h"
+#include "unsorted/fn_0052e64c_owner.h"
+#include "unsorted/fn_0052dadd_owner.h"
+#include "unsorted/tObject_0090be60.h"
+
+extern tObject_0090be60 *gObject_0090be60;
+
+// FUNCTION: STARFLEETOP 0x0052c03b
+bool tObject_0096ed60::fn_0052c03b(C_0052ccf9 *aRecord)
+{
+	if (!*(int32 *)((char *)this + 0x48))
+	{
+		return false;
+	}
+
+	((fn_00426e9b_Class *)gObject_0090be60)->fn_00426ed2();
+	*(int32 *)((char *)aRecord + 0x400) = 0;
+	*(int32 *)((char *)aRecord + 0x14ec) = -1;
+	aRecord->m_14f4 = -1;
+	(*(fn_0052e64c_owner **)((char *)this + 0x48))->fn_0052e64c((fn_0052e64c_elem *)aRecord);
+	(*(fn_0052e64c_owner **)((char *)this + 0x48))->fn_0052ec40((fn_0052e64c_elem *)aRecord);
+	(*(C_0052ccf9 **)((char *)this + 0x54))->fn_0052c08f(aRecord);
+	return true;
+}
+
+// HYPOTHESIS: an entry of the vector at +0x34: a flag and a 12-byte key, 0x18 bytes in all.
+struct fn_0052c36b_entry
+{
+	char				m_0;
+	fn_0052dadd_owner	m_4;
+	char				m_10[8];
+};
+
+// FUNCTION: STARFLEETOP 0x0052c36b
+void tObject_0096ed60::fn_0052c36b(fn_0052dadd_owner aKey)
+{
+	for (fn_0052c36b_entry *entry = *(fn_0052c36b_entry **)((char *)this + 0x38);
+		entry != *(fn_0052c36b_entry **)((char *)this + 0x3c); ++entry)
+	{
+		if (entry->m_4.fn_0052dadd(&aKey))
+		{
+			entry->m_0 = 0;
+		}
+	}
+}
+
+// HYPOTHESIS: per player, a ready flag from +0xa9; +0x44 stops the message.
+// FUNCTION: STARFLEETOP 0x0052c5e6
+void tObject_0096ed60::fn_0052c5e6(int aPlayer)
+{
+	if (gNetControl.fn_004317c3())
+	{
+		*((char *)this + aPlayer + 0xa9) = 1;
+		for (int i = 0; i < 20; i++)
+		{
+			if (*((char *)this + i + 0xbd) && !*((char *)this + i + 0xa9))
+			{
+				return;
+			}
+		}
+		if (!*((char *)this + 0x44))
+		{
+			gNetControl.mQueueMsg(0, 0x44, -1, -1.0);
+		}
+	}
+}
+
 // HYPOTHESIS: per team, two flag bytes from +0xbd and +0xd1 and the race as an int from +0xe8.
 // FUNCTION: STARFLEETOP 0x0052c64e
 void tObject_0096ed60::fn_0052c64e(int32 aTeam, int32 aRace)
@@ -99,6 +166,197 @@ void tObject_0096ed60::fn_0052c7cc(int32 aAction, int32 aInt0, int32 aInt1, int3
 // record pointer is at +0x54.
 extern int32 gValue_0090b670;
 
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_0040a621_List.h"
+#include "unsorted/fn_00531079_owner.h"
+#include "unsorted/fn_0084b47c_object.h"
+
+extern fn_0040a621_List g_008949a0;
+extern fn_0084b47c_object *g_0084b47c;
+
+// HYPOTHESIS: a ship as 0x0052c900 reads it: its team and the name of its class.
+struct fn_0052c900_ship
+{
+	int32		m_00;
+	std::string	m_04;
+};
+
+// HYPOTHESIS: the sums by team are at +0x138.
+// FUNCTION: STARFLEETOP 0x0052c900
+void tObject_0096ed60::fn_0052c900(fn_0052c900_ship *aShip)
+{
+	if (gValue_0090b670 != 2 && *(int32 *)((char *)this + 0x48))
+	{
+		tShipSpecs specs;
+		if (g_008949a0.fn_0040a621(aShip->m_04.c_str(), &specs))
+		{
+			((int32 *)((char *)this + 0x138))[aShip->m_00] += specs.m_5dc;
+			(*(fn_00531079_owner **)((char *)this + 0x48))->fn_00531342((int)aShip);
+		}
+	}
+}
+
+// HYPOTHESIS: the result is the flags at +0x328.
+// FUNCTION: STARFLEETOP 0x0052c995
+void tObject_0096ed60::fn_0052c995()
+{
+	c_0046aa10_message msg;
+	int music;
+	C_0052ccf9 *&record = *(C_0052ccf9 **)((char *)this + 0x54);
+	int value = record->m_14f4;
+
+	record->m_3bc = *(int *)((char *)this + 0x328);
+	int result = *(int *)((char *)this + 0x328);
+	if (result & 0x70000)
+	{
+		record->m_3bc &= 0x7fffffff;
+		if (record->m_1c == 0 || record->m_1c == 1)
+			msg.id = 0x207;
+		else
+			msg.id = 0x206;
+		msg.m_04 = 8;
+		if (value >= 0)
+			msg.m_04 = value;
+		music = 0x1a;
+	}
+	else
+	{
+		msg.id = (result & (int)0x80000000) ? 0x207 : 0x206;
+		msg.m_04 = 4;
+		if (value >= 0)
+			msg.m_04 = value;
+		music = 0x1b;
+	}
+	fn_0046aa2b(&msg);
+	g_0084b47c->vfunction19(music);
+}
+
+#include "Common/Thread/SingleAccessWrapper.h"
+#include "unsorted/C_0052a2b5.h"
+#include "unsorted/C_0060e11e.h"
+#include "unsorted/fn_00427145_Owner.h"
+#include "unsorted/fn_0058b434_owner.h"
+#include "unsorted/fn_0058b4b8_owner.h"
+#include "unsorted/tMatchedMission.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tShip.h"
+
+C_0060e11e *fn_0060e11e();
+int fn_0060e124();
+tMatchedMission *fn_005edc3b();
+long __fastcall fn_005c7fb3(char* param_1);
+extern int g_0087bfe4[];
+extern fn_0058b434_owner* g_0096f0d4;
+
+// MATCH-ONLY: 0x00427145 returns a copy of the mission by value. Its claimed declaration spells the
+// hidden result pointer out as a parameter, and VC6 copies the result once more when the call goes
+// through a by-value member pointer; this object is the local the original builds in place.
+class fn_0052ca57_mission
+{
+public:
+	fn_0052ca57_mission(tMatchedMission *aMission)
+	{
+		reinterpret_cast<fn_00427145_Owner *>(aMission)->fn_00427145(reinterpret_cast<fn_00427145_Owner *>(this));
+	}
+	~fn_0052ca57_mission()
+	{
+		reinterpret_cast<tMatchedMission *>(this)->tMatchedMission::~tMatchedMission();
+	}
+
+	int32u		m_00[sizeof(tMatchedMission) / 4];
+};
+
+// HYPOTHESIS: a request for a ship as 0x0052ca57 reads it: three values for the ship's parameters,
+// flag bits from 0x8000 to 0x800000 and the value 0x0058be95 takes second.
+struct fn_0052ca57_request
+{
+	char		m_00[8];
+	int32u		m_08;
+	char		m_0c[0x3c - 0x0c];
+	int32u		m_3c;
+	char		m_40[0x48 - 0x40];
+	int32u		m_48;
+	int32u		m_4c;
+	char		m_50[0x54 - 0x50];
+	int32u		m_54;
+};
+
+// HYPOTHESIS: builds a ship for the request, with the clock set to the date of the kind of game for
+// the time of the build, and hands back a string of the ship. It reads no object of its own, so it
+// could also be a member of a class that is not known.
+// HYPOTHESIS: not exact: the original keeps the constant 1 in esi and the value from +0x4c in edi,
+// this build the other way round; every other instruction agrees.
+// FUNCTION: STARFLEETOP 0x0052ca57
+void __stdcall fn_0052ca57(fn_0052ca57_request *aRequest, std::string &aResult)
+{
+	tMetaSpecLoader::tCreateShipParams params;
+	tShip ship;
+	int32u value48 = 0;		// MATCH-ONLY: the first value here sets the order of the stack slots
+	int32u value54 = aRequest->m_54;
+	value48 = aRequest->m_48;
+	int32u value08 = aRequest->m_08;
+	int32u flags = 0;
+
+	if (aRequest->m_3c & 0x8000)
+		flags |= 1;
+	if (aRequest->m_3c & 0x10000)
+		flags |= 2;
+	if (aRequest->m_3c & 0x20000)
+		flags |= 4;
+	if (aRequest->m_3c & 0x40000)
+		flags |= 0x10;
+	if (aRequest->m_3c & 0x80000)
+		flags |= 0x20;
+	if (aRequest->m_3c & 0x100000)
+		flags |= 0x40;
+	if (aRequest->m_3c & 0x200000)
+		flags |= 0x100;
+	if (aRequest->m_3c & 0x400000)
+		flags |= 0x200;
+	if (aRequest->m_3c & 0x800000)
+		flags |= 0x400;
+	int32u value4c = aRequest->m_4c;
+
+	tCurrentTime saved = ((fn_0058b4b8_owner *)g_0096f0d4)->fn_0058b4b8();
+	C_0060e11e *script = fn_0060e11e();
+	if (script)
+	{
+		switch (fn_0060e124())
+		{
+		case 0:
+		case 1:
+			{
+				tMatchedMission *current = fn_005edc3b();
+				if (current)
+				{
+					fn_0052ca57_mission mission(current);
+					((fn_0058b4b8_owner *)g_0096f0d4)->fn_0058b484(((tMatchedMission *)&mission)->field_30);
+				}
+			}
+			break;
+		case 5:
+			{
+				int turn = g_0087bfe4[gObject_0090b730.fn_0060ca9e()];
+				tCurrentTime time(turn, 1, 1, 0, 0, 7, 25, 100);
+				((fn_0058b4b8_owner *)g_0096f0d4)->fn_0058b484(time);
+			}
+			break;
+		case 2:
+		case 6:
+		case 7:
+			{
+				tCurrentTime time(fn_005c7fb3((char *)&gObject_0090b730), 1, 1, 0, 0, 7, 25, 100);
+				((fn_0058b4b8_owner *)g_0096f0d4)->fn_0058b484(time);
+			}
+			break;
+		}
+	}
+	params.fn_0058b394(0, value54, value48, value08, 0, flags);
+	((fn_0058b4b8_owner *)g_0096f0d4)->fn_0058be95(ship, value4c, params, 1);
+	((fn_0058b4b8_owner *)g_0096f0d4)->fn_0058b484(saved);
+	aResult = ship.fn_00546296();
+}
+
 // FUNCTION: STARFLEETOP 0x0052ccf9
 C_0052ccf9 *tObject_0096ed60::fn_0052ccf9()
 {
@@ -140,6 +398,49 @@ int fn_0052cd0f_owner::fn_0052cd0f(int a1)
 	return 0;
 }
 
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/tCharacterCtlrS.cpp does.
+template<> inline tAccessPointer<fn_0042a480_object, tSingleAccessWrapper<fn_0042a480_object> >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// HYPOTHESIS: the mission's title: for the kinds 0 and 1 the string of the player's own team record,
+// otherwise the string at +0x14 of the script.
+// FUNCTION: STARFLEETOP 0x0052cd2f
+tString &tObject_0096ed60::fn_0052cd2f()
+{
+	C_0060e11e *script = fn_0060e11e();
+	tString title;
+
+	if (script)
+	{
+		int team;
+		C_0052a2b5 *record;
+		switch (fn_0060e124())
+		{
+		case 0:
+		case 1:
+			team = (*gObject_0092deb4->fn_004d16b2()).FUN_0042ada1();
+			record = script->fn_0052a2b5(team);
+			if (record)
+			{
+				title = record->m_54.c_str();
+			}
+			break;
+		default:
+			tString name(*(std::string *)script->m_14);
+			title = name;
+			break;
+		}
+	}
+	return *fn_0052ce67(&title);
+}
+
 // FUNCTION: STARFLEETOP 0x0052ce1a
 int tObject_0096ed60::fn_0052ce1a()
 {
@@ -177,4 +478,88 @@ bool fn_0052cd0f_owner::fn_0052ce47(int a1)
 		return m_48->fn_00531306(a1);
 	}
 	return false;
+}
+
+// HYPOTHESIS: copies the text into the string at +0x58, with each tag between square brackets
+// replaced by the text 0x0052d40e gives for it.
+// FUNCTION: STARFLEETOP 0x0052ce67
+tString *tObject_0096ed60::fn_0052ce67(tString *aText)
+{
+	tString &result = *(tString *)((char *)this + 0x58);
+	result = "";
+
+	int length = aText->mStrLen();
+	int pos = 0;
+	while (pos < length)
+	{
+		int start = aText->find("[", pos);
+		int end = aText->find("]", pos);
+		if (start >= end)
+		{
+			result += aText->substr(pos, length - pos);
+			break;
+		}
+		if (pos < start)
+		{
+			result += aText->substr(pos, start - pos);
+		}
+		start++;
+		result += fn_0052d40e(aText->substr(start, end - start));
+		pos = end + 1;
+	}
+	return &result;
+}
+
+#include "Common/Settings.h"
+#include "unsorted/c_00692f60_Error.h"	// g_0083b344
+
+tSettings *fn_0040c868();
+extern char* g_0083e2ec[];
+
+// HYPOTHESIS: the name of a race as an adjective; the cartels (8 to 15) have their own. A __stdcall
+// free function; it could also be a member of a class that is not known, since no object is read.
+// FUNCTION: STARFLEETOP 0x0052cf9c
+tString __stdcall fn_0052cf9c(int aRace)
+{
+	tString text;
+	std::vector<std::string> names;
+
+	fn_0040c868()->GetList("RaceNames/FullEmpireNames", &names, 0);
+	if (names.size() > aRace)
+	{
+		text = g_0083e2ec[aRace];
+	}
+	else
+	{
+		text = g_0083b344;
+	}
+
+	switch (aRace)
+	{
+	case 8:
+		text = "Orion";
+		break;
+	case 9:
+		text = "Korgath";
+		break;
+	case 10:
+		text = "Prime";
+		break;
+	case 11:
+		text = "Tiger Heart";
+		break;
+	case 12:
+		text = "Beast Raiders";
+		break;
+	case 13:
+		text = "Syndicate";
+		break;
+	case 14:
+		text = "Wylde Fire";
+		break;
+	case 15:
+		text = "Camboro";
+		break;
+	}
+	return tString(text.mCharStr(0));
 }

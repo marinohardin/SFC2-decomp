@@ -81,6 +81,23 @@ tInput& operator>>( tInput& input, std::vector< tMissionProfile::tMissionInfo >&
 	return input;
 }
 
+// FUNCTION: STARFLEETOP 0x0053d7e8
+template<>
+tOutput& operator<<( tOutput& output, const std::vector< tTeamInfo >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< tTeamInfo >::const_iterator i = value.begin();
+		 i != value.end();
+		 i++ )
+	{
+		output << *i;
+	}
+
+	return output;
+}
+
 // FUNCTION: STARFLEETOP 0x0053d847
 template<>
 tInput& operator>>( tInput& input, std::vector< tTeamInfo >& value )
