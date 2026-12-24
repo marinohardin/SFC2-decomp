@@ -1093,6 +1093,8 @@ int tSFCPlayer::vfunction38()
 	return total;
 }
 
+// HYPOTHESIS: not exact: the original branches to load m_5dc or clear esi; here VC6 makes the
+// same choice with `neg`/`sbb`/`and`.
 // FUNCTION: STARFLEETOP 0x004d0a97
 int tSFCPlayer::vfunction37(char *param_1)
 {
