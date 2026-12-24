@@ -76,6 +76,7 @@ inline fn_004c2095_twin::~fn_004c2095_twin()
 	((fn_005d80e0_Ecx)fn_005d80e0)( this );
 }
 
+// FUNCTION: STARFLEETOP 0x004c20c4
 // FUNCTION: STARFLEETOP 0x004c20e0
 tDropItem::~tDropItem()
 {
