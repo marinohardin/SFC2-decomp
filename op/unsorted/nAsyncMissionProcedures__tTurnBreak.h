@@ -17,6 +17,9 @@ namespace nAsyncMissionProcedures { class tTurnBreak : public nSwitch::tAsyncPro
 		tTurnBreak( void* param_1, void* relay );
 		virtual ~tTurnBreak();
 		virtual void vfunction5();
+		// HYPOTHESIS: the callbacks for the two messages the constructor registers, 1 and 2.
+		void fn_0057e7a1( const nDataStore::tBuffer* buffer );
+		void fn_0057e899( const nDataStore::tBuffer* buffer );
 
 	protected:
 		// HYPOTHESIS: the relay the procedure belongs to (the constructor stores its second argument).
