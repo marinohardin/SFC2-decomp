@@ -26,6 +26,14 @@ void fn_0058d0c4(tFighterSpecEntry* _P, const tFighterSpecEntry& _V)
 	new ((void*)_P) tFighterSpecEntry(_V);
 }
 
+// MATCH-ONLY: never called; makes VC6 emit the implicit assignment 0x0058d0f1 out of line.
+void fn_0058d0f1_use(tFighterSpecEntry* to, const tFighterSpecEntry& from)
+{
+	*to = from;
+}
+
+// FUNCTION: STARFLEETOP 0x0058d0f1 ??4tFighterSpecEntry@@QAEAAV0@ABV0@@Z
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 
