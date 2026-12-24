@@ -275,6 +275,9 @@ public:
     // a sound for the player's ship, chosen by the ship's kind (+0x86c).
     void fn_0044a756();
     void fn_0044a833();
+    // 0x0044d38c reads m6ac and sets ma04 to ma09. HYPOTHESIS: the argument is one bit of a mask
+    // of six ship systems; the voice message for one at level 0 is queued once.
+    void fn_0044d38c( int param_1 );
     // Also slot 39: the vftable holds this body (0x0044a910) twice.
     virtual void vfunction16();
     virtual bool vfunction17();
