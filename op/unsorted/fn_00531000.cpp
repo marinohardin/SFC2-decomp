@@ -234,6 +234,108 @@ void fn_00531079_owner::fn_00531342(int a1)
 	m_0->v19(a1);
 }
 
+#include "Source/entity/entity_physical.h"
+
+// The models of the fleets' ships, which 0x0052e6a0 loads.
+extern tObject_00413a8d_arg *g_00c2f32c;
+extern tObject_00413a8d_arg *g_00c2f330;
+extern tObject_00413a8d_arg *g_00c2f334;
+extern tObject_00413a8d_arg *g_00c2f338;
+extern tObject_00413a8d_arg *g_00c2f33c;
+extern tObject_00413a8d_arg *g_00c2f340;
+extern tObject_00413a8d_arg *g_00c2f344;
+extern tObject_00413a8d_arg *g_00c2f348;
+extern tObject_00413a8d_arg *g_00c2f34c;
+extern tObject_00413a8d_arg *g_00c2f350;
+extern tObject_00413a8d_arg *g_00c2f354;
+extern tObject_00413a8d_arg *g_00c2f358;
+extern tObject_00413a8d_arg *g_00c2f35c;
+extern tObject_00413a8d_arg *g_00c2f360;
+extern tObject_00413a8d_arg *g_00c2f364;
+extern tObject_00413a8d_arg *g_00c2f368;
+extern tObject_00413a8d_arg *g_00c2f36c;
+extern tObject_00413a8d_arg *g_00c2f370;
+extern tObject_00413a8d_arg *g_00c2f374;
+extern tObject_00413a8d_arg *g_00c2f378;
+extern tObject_00413a8d_arg *g_00c2f37c;
+extern tObject_00413a8d_arg *g_00c2f380;
+extern tObject_00413a8d_arg *g_00c2f384;
+extern tObject_00413a8d_arg *g_00c2f388;
+extern tObject_00413a8d_arg *g_00c2f38c;
+extern tObject_00413a8d_arg *g_00c2f390;
+extern tObject_00413a8d_arg *g_00c2f394;
+extern tObject_00413a8d_arg *g_00c2f398;
+extern tObject_00413a8d_arg *g_00c2f39c;
+extern tObject_00413a8d_arg *g_00c2f3a0;
+extern tObject_00413a8d_arg *g_00c2f3a4;
+
+// FUNCTION: STARFLEETOP 0x00531350
+void fn_00531350()
+{
+	if (g_00c2f32c)
+		g_00c2f32c = g_00c2f32c->vfunction1();
+	if (g_00c2f330)
+		g_00c2f330 = g_00c2f330->vfunction1();
+	if (g_00c2f334)
+		g_00c2f334 = g_00c2f334->vfunction1();
+	if (g_00c2f338)
+		g_00c2f338 = g_00c2f338->vfunction1();
+	if (g_00c2f33c)
+		g_00c2f33c = g_00c2f33c->vfunction1();
+	if (g_00c2f340)
+		g_00c2f340 = g_00c2f340->vfunction1();
+	if (g_00c2f344)
+		g_00c2f344 = g_00c2f344->vfunction1();
+	if (g_00c2f348)
+		g_00c2f348 = g_00c2f348->vfunction1();
+	if (g_00c2f34c)
+		g_00c2f34c = g_00c2f34c->vfunction1();
+	if (g_00c2f354)
+		g_00c2f354 = g_00c2f354->vfunction1();
+	if (g_00c2f350)
+		g_00c2f350 = g_00c2f350->vfunction1();
+	if (g_00c2f358)
+		g_00c2f358 = g_00c2f358->vfunction1();
+	if (g_00c2f35c)
+		g_00c2f35c = g_00c2f35c->vfunction1();
+	if (g_00c2f360)
+		g_00c2f360 = g_00c2f360->vfunction1();
+	if (g_00c2f364)
+		g_00c2f364 = g_00c2f364->vfunction1();
+	if (g_00c2f368)
+		g_00c2f368 = g_00c2f368->vfunction1();
+	if (g_00c2f36c)
+		g_00c2f36c = g_00c2f36c->vfunction1();
+	if (g_00c2f370)
+		g_00c2f370 = g_00c2f370->vfunction1();
+	if (g_00c2f374)
+		g_00c2f374 = g_00c2f374->vfunction1();
+	if (g_00c2f378)
+		g_00c2f378 = g_00c2f378->vfunction1();
+	if (g_00c2f37c)
+		g_00c2f37c = g_00c2f37c->vfunction1();
+	if (g_00c2f380)
+		g_00c2f380 = g_00c2f380->vfunction1();
+	if (g_00c2f384)
+		g_00c2f384 = g_00c2f384->vfunction1();
+	if (g_00c2f388)
+		g_00c2f388 = g_00c2f388->vfunction1();
+	if (g_00c2f38c)
+		g_00c2f38c = g_00c2f38c->vfunction1();
+	if (g_00c2f390)
+		g_00c2f390 = g_00c2f390->vfunction1();
+	if (g_00c2f394)
+		g_00c2f394 = g_00c2f394->vfunction1();
+	if (g_00c2f398)
+		g_00c2f398 = g_00c2f398->vfunction1();
+	if (g_00c2f39c)
+		g_00c2f39c = g_00c2f39c->vfunction1();
+	if (g_00c2f3a0)
+		g_00c2f3a0 = g_00c2f3a0->vfunction1();
+	if (g_00c2f3a4)
+		g_00c2f3a4 = g_00c2f3a4->vfunction1();
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005315bd_owner
 {
