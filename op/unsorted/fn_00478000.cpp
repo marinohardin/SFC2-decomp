@@ -77,6 +77,38 @@ void fn_00478485()
 
 }
 
+#include "unsorted/tValueBase.h"
+#include "unsorted/fn_0047da06_slots.h"
+#include "unsorted/fn_0047da06_elem.h"
+
+extern fn_0047da06_elem * g_00898c24;
+extern int g_008496ec[];
+void fn_004be81f(int arg);
+
+// HYPOTHESIS: the owner is unknown; the value and the number after it are laid out as in
+// 0x0047da06.
+class fn_004785e4_owner
+{
+public:
+	void fn_004785e4(int a1);
+
+	char	pad00[0xa0];
+	tValue<int>	m_a0;
+	int	m_bc;
+};
+
+// FUNCTION: STARFLEETOP 0x004785e4
+void fn_004785e4_owner::fn_004785e4(int a1)
+{
+	m_a0 = a1 + 1;
+	int & value = m_a0.m18;
+	m_bc = value;
+	int index = value - 1;
+	reinterpret_cast<fn_0047da06_slots *>(gObject_0092deb4)->vfunction38(index);
+	fn_004be81f(index);
+	g_00898c24->vfunction9(g_008496ec[index]);
+}
+
 // HYPOTHESIS: the object at 0x0090e008; other units keep their own view of it in a .cpp.
 class fn_00478db4_elem
 {

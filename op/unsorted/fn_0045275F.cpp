@@ -53,6 +53,34 @@ void fn_0045275f_use( std::vector< fn_00452b6f_elem >* elements )
 	elements->~vector();
 }
 
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/tTransporterHoldItem.h"
+
+// HYPOTHESIS: the element is tTransporterHoldItem, a 0x14-byte streamable; the call to the
+// tStreamable operator does not tell the element type apart.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x0045288b
+template<>
+tOutput& operator<<( tOutput& output, const std::vector< tTransporterHoldItem >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< tTransporterHoldItem >::const_iterator i = value.begin();
+		 i != value.end();
+		 i++ )
+	{
+		output << *i;
+	}
+
+	return output;
+}
+
+}
+
 // The library's vector::reserve for this element.
 // FUNCTION: STARFLEETOP 0x0045298d
 template<> void std::vector< fn_00452b6f_elem >::reserve( size_type _N )

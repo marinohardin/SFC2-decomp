@@ -39,7 +39,7 @@ inline tOptex::~tOptex() throw()
 		}
 	}
 }
-//
+template<> std::vector< fn_005ea9ce_elem >::iterator std::vector< fn_005ea9ce_elem >::erase( iterator _P );	// unsorted/fn_005E9000.cpp
 //
 //
 //

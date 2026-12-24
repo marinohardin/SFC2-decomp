@@ -21,6 +21,33 @@ tClassAllocator<tPoliticalTensionMatrix>::tClassAllocator()
 	tDynamicAllocator::Instance()->mAddToAllocList( typeid( tPoliticalTensionMatrix ), this );
 }
 
+#include "Common/DataStore/DataStoreOutput.h"
+
+// HYPOTHESIS: the element is tPoliticalTension, the 0x18-byte streamable that 0x0053c220 reads;
+// the call to the tStreamable operator does not tell the element type apart.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x0053c1c7
+template<>
+tOutput& operator<<( tOutput& output, const std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::const_iterator i = value.begin();
+		 i != value.end();
+		 i++ )
+	{
+		output << *i;
+	}
+
+	return output;
+}
+
+}
+
 // HYPOTHESIS: the template stream operator for a vector, instanced for the political tensions.
 // MATCH-ONLY: the cast names the push_back the original calls (0x0053bc45).
 namespace nDataStore
