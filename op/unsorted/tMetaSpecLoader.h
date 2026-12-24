@@ -19,6 +19,7 @@ public:
 	class tCreateShipParams : public nDataStore::tStreamable
 	{
 	public:
+		tCreateShipParams();
 		tCreateShipParams(int param_1);
 
 		virtual void StreamOut(nDataStore::tOutput& output) const;
