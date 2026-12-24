@@ -68,9 +68,9 @@ public:
 	ParseTabData();
 	~ParseTabData();
 
-	// HYPOTHESIS: parses the named table. 0x0050dfa3 answers a byte, what vfunction2 answered or 0;
-	// the return type here is still to be corrected, together with the override (0x0050e6a6).
-	virtual void vfunction1( const char *param_1 );
+	// Reads the named file and passes its text to vfunction2; answers the byte vfunction2 answered,
+	// or 0 when the file was not read (0x0050dfa3).
+	virtual char vfunction1( const char *param_1 );
 	virtual char vfunction2( const char *param_1 );
 	// HYPOTHESIS: takes a key and the kind of its value; ParseSFCSoundTable's constructor
 	// (0x0050e577) calls it once per key. 0x0050e340 reads the key as 16 bits (movzx) and answers
@@ -142,7 +142,7 @@ public:
 	ParseSFCSoundTable();
 	~ParseSFCSoundTable();
 
-	virtual void vfunction1( const char *param_1 );
+	virtual char vfunction1( const char *param_1 );
 	virtual char vfunction2( const char *param_1 );
 	virtual char *vfunction10( const char *param_1, char *param_2, long param_3, long param_4, long param_5 );
 

@@ -10,7 +10,7 @@
 #include "Source/entity/entity_physical.h"
 #include "unsorted/fn_0090be9c_type.h"
 #include "unsorted/fn_00c7c120_Object.h"
-
+#include "unsorted/tEntityMgr.h"
 
 
 // The object at 0x00918888, whose slot 8 returns an int.
@@ -866,10 +866,10 @@ long tSndMgr_Miles::fn_0050f9ea( long param_1, long param_2 )
 	return volume;
 }
 
-// Unclaimed: 0x0050fa3c calls 0x00424a24 under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x0050fa3c
 long tSndMgr_Miles::fn_0050fa3c( long param_1 )
 {
-	tPhysicalEntity *entity = gObject_008e1060.fn_00424a24( gObject_008e1060.fn_lookup( param_1 ) );
+	tPhysicalEntity *entity = (tPhysicalEntity *)( (tEntityMgr *)&gObject_008e1060 )->fn_00424a24( ( (tEntityMgr *)&gObject_008e1060 )->mFindID( param_1 ) );
 	if ( !entity )
 		return 0;
 	tPoint3 position = entity->vfunction29( tPoint3( 0.0f, 0.0f, 0.0f ), true );

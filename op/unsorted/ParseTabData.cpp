@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <stdlib.h>
 
 #include "unsorted/ParseSFCSoundTable.h"
@@ -19,6 +20,31 @@ void ParseTabData::vfunction5( char param_1 )
 void ParseTabData::vfunction6( char param_1 )
 {
 	field_0012 = param_1;
+}
+
+// FUNCTION: STARFLEETOP 0x0050dfa3
+char ParseTabData::vfunction1( const char *param_1 )
+{
+	char result = 0;
+	char *text = 0;
+	long size = 0;
+	FILE *file = fopen( param_1, "rb" );
+	if( file )
+	{
+		fseek( file, 0, SEEK_END );
+		size = ftell( file );
+		fseek( file, 0, SEEK_SET );
+		text = (char *)malloc( size + 1 );
+		if( text )
+		{
+			text[size] = 0;
+			if( fread( text, 1, size, file ) == size )
+				result = vfunction2( text );
+			delete text;
+		}
+		fclose( file );
+	}
+	return result;
 }
 
 // FUNCTION: STARFLEETOP 0x0050e02d
