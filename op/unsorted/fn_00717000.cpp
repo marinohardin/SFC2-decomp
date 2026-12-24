@@ -1,6 +1,159 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00717000.cpp
 // Functions: 0x00717170 to 0x00717a90, 8 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+#include "Common/Exceptions/Validate.h"
+#include "Common/OSVersion.h"
+#include "Common/Thread/Optex.h"
+#include "Common/Thread/Optex.inl"
+
+inline bool tOptex::TryEnter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return false;
+	}
+
+	if( fUseCriticalSections )
+	{
+		return false;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	bool thisThreadOwnsTheOptex = false;
+	int32u spinCount = fpSharedInfo->fSpinCount;
+
+	do
+	{
+		thisThreadOwnsTheOptex = ( 0 == ( *( OSSPECIFIC::OS_InterlockedCompareExchange ) )( &fpSharedInfo->fLockCount, 1, 0 ) );
+
+		if( thisThreadOwnsTheOptex )
+		{
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+		else
+		{
+			if( fpSharedInfo->fThreadId == threadId )
+			{
+				::InterlockedIncrement( &fpSharedInfo->fLockCount );
+				fpSharedInfo->fRecurseCount++;
+				thisThreadOwnsTheOptex = TRUE;
+			}
+		}
+	} while( !thisThreadOwnsTheOptex && ( spinCount-- > 0 ) );
+
+	return( thisThreadOwnsTheOptex );
+}
+
+inline void tOptex::Wait()
+{
+	::WaitForSingleObject( fEvent, INFINITE );
+}
+
+inline void tOptex::Enter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return;
+	}
+
+	if( fUseCriticalSections )
+	{
+		::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
+		return;
+	}
+
+	if( TryEnter() )
+	{
+		return;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
+	{
+		fpSharedInfo->fThreadId = threadId;
+		fpSharedInfo->fRecurseCount = 1;
+	}
+	else
+	{
+		if( fpSharedInfo->fThreadId == threadId )
+		{
+			fpSharedInfo->fRecurseCount++;
+		}
+		else
+		{
+			Wait();
+
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+	}
+}
+
+inline void tOptex::Leave()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else
+		{
+			--fpSharedInfo->fRecurseCount;
+			if( fpSharedInfo->fRecurseCount > 0 )
+			{
+				::InterlockedDecrement( &fpSharedInfo->fLockCount );
+			}
+			else
+			{
+				fpSharedInfo->fThreadId = 0;
+				if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+				{
+					::SetEvent( fEvent );
+				}
+			}
+		}
+	}
+}
+
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// HYPOTHESIS: an object with a lock at +0x14 and two words after it; its class is not known.
+class fn_00717300_owner
+{
+public:
+	int32u fn_00717300() const;
+	int32u fn_00717440() const;
+
+	char field_00[0x14];
+	mutable tOptex field_14;
+	int32u field_28;
+	int32u field_2c;
+};
+
+// FUNCTION: STARFLEETOP 0x00717300
+int32u fn_00717300_owner::fn_00717300() const
+{
+	tOptex::tGuard guard( &field_14 );
+
+	return field_28;
+}
+
+// FUNCTION: STARFLEETOP 0x00717440
+int32u fn_00717300_owner::fn_00717440() const
+{
+	tOptex::tGuard guard( &field_14 );
+
+	return field_2c;
+}

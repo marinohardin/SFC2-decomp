@@ -41,6 +41,29 @@ tMissionProfile::tMissionInfo& tMissionProfile::tMissionInfo::operator=( const t
 	return *this;
 }
 
+// The element's copy into place is called out of line.
+namespace std { template<> void _Construct( tTeamInfo* _P, const tTeamInfo& _V ); }
+
+// MATCH-ONLY: the library's copy constructor of this vector, written out so that it has a
+// definition to carry its address.
+// FUNCTION: STARFLEETOP 0x005402b2
+template<>
+std::vector< tTeamInfo >::vector( const std::vector< tTeamInfo >& _X )
+	: allocator( _X.allocator )
+{
+	_First = allocator.allocate( _X.size(), (void*)0 );
+	_Last = _Ucopy( _X.begin(), _X.end(), _First );
+	_End = _Last;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+#pragma inline_depth(0)
+void fn_005402b2_use( const std::vector< tTeamInfo >& v )
+{
+	std::vector< tTeamInfo > copy( v );
+}
+#pragma inline_depth()
+
 #include "unsorted/fn_0053f491_elem.h"
 
 // MATCH-ONLY: the original's construct() for this element is the mission profile's (0x0054008d).

@@ -13,6 +13,7 @@ extern const char *g_0084d17c;
 class tMultiHellborePanel : public tMultiplePanel
 {
 public:
+	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7
 };
@@ -51,4 +52,50 @@ void tMultiHellborePanel::vfunction7()
 	fn_004d3340( "hellgauge2" );
 	fn_004d3340( "hellgauge3" );
 	fn_004d3340( "hellgauge4" );
+}
+
+long fn_004d3551( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x004944a5
+void tMultiHellborePanel::vfunction5( int *p )
+{
+	if( *p != 0x100a4 )
+		return;
+	switch( fn_004d3551( (long)"A6_HELLBORE", (long)"HellboreRadio" ) )
+	{
+	case 1:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction63();
+		}
+		static tObject_0040ce21 marker( "A6 multi hellbore offline" );
+		break;
+	}
+	case 2:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction62();
+			vfunction2( 2 );
+			weapon->vfunction65( 0 );
+		}
+		static tObject_0040ce21 marker( "A6 multi hellbore online" );
+		break;
+	}
+	case 3:
+	{
+		tBaseWeapon *weapon = 0;
+		while( ( weapon = vfunction9( (int)weapon ) ) != 0 )
+		{
+			weapon->vfunction62();
+			vfunction2( 2 );
+			weapon->vfunction65( 1 );
+		}
+		static tObject_0040ce21 marker( "A6 multi hellbore overload" );
+		break;
+	}
+	}
 }

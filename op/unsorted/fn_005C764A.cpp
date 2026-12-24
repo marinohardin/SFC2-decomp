@@ -1,5 +1,7 @@
 // Unit:      unsorted/fn_005C764A.cpp
 
+#include <algorithm>
+
 #include "Common/Thread/Optex.h"
 
 // HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
@@ -42,6 +44,8 @@ public:
 	iterator fn_005c7687(iterator first, iterator last);
 	iterator fn_005c76fb(iterator where);
 	void fn_005c764f();
+	void fn_00556fd0(fn_005c764f_Node* node);
+	void fn_00558526(fn_005c764f_Node* node);
 	void fn_005c7966(fn_005c764f_Node* node);
 
 	int field_00;
@@ -50,6 +54,21 @@ public:
 	int field_0c;
 	int size;
 };
+
+// MATCH-ONLY: the original's library's _Min and _Max, which stop at a node's nil flag (+0x75).
+template<class _Np> inline _Np fn_TreeMin( _Np _P )
+{
+	while ( !*( (char*)*(_Np*)_P + 0x75 ) )
+		_P = *(_Np*)_P;
+	return ( _P );
+}
+
+template<class _Np> inline _Np fn_TreeMax( _Np _P )
+{
+	while ( !*( (char*)*( (_Np*)_P + 2 ) + 0x75 ) )
+		_P = *( (_Np*)_P + 2 );
+	return ( _P );
+}
 
 // FUNCTION: STARFLEETOP 0x005c764f
 void fn_005c764f_Tree::fn_005c764f()
@@ -78,6 +97,132 @@ fn_005c764f_Tree::iterator fn_005c764f_Tree::fn_005c7687(iterator first, iterato
 		head->left = head, head->right = head;
 		return begin();
 	}
+}
+
+// HYPOTHESIS: the library's single-element tree erase, for this tree.
+// MATCH-ONLY: the colour is a byte at +0x74 (red 0, black 1) and a node's nil flag is at +0x75.
+// FUNCTION: STARFLEETOP 0x005c76fb
+fn_005c764f_Tree::iterator fn_005c764f_Tree::fn_005c76fb(iterator where)
+{
+	fn_005c764f_Node* _X;
+	fn_005c764f_Node* _Y = ( where++ ).ptr;
+	fn_005c764f_Node* _Z = _Y;
+	if ( _Y->left == nil )
+		_X = _Y->right;
+	else if ( _Y->right == nil )
+		_X = _Y->left;
+	else
+		_Y = fn_TreeMin( _Y->right ), _X = _Y->right;
+	if ( _Y != _Z )
+	{
+		_Z->left->parent = _Y;
+		_Y->left = _Z->left;
+		if ( _Y == _Z->right )
+			_X->parent = _Y;
+		else
+		{
+			_X->parent = _Y->parent;
+			_Y->parent->left = _X;
+			_Y->right = _Z->right;
+			_Z->right->parent = _Y;
+		}
+		if ( head->parent == _Z )
+			head->parent = _Y;
+		else if ( _Z->parent->left == _Z )
+			_Z->parent->left = _Y;
+		else
+			_Z->parent->right = _Y;
+		_Y->parent = _Z->parent;
+		std::swap( *( (char*)_Y + 0x74 ), *( (char*)_Z + 0x74 ) );
+		_Y = _Z;
+	}
+	else
+	{
+		_X->parent = _Y->parent;
+		if ( head->parent == _Z )
+			head->parent = _X;
+		else if ( _Z->parent->left == _Z )
+			_Z->parent->left = _X;
+		else
+			_Z->parent->right = _X;
+		if ( head->left != _Z )
+			;
+		else if ( _Z->right == nil )
+			head->left = _Z->parent;
+		else
+			head->left = fn_TreeMin( _X );
+		if ( head->right != _Z )
+			;
+		else if ( _Z->left == nil )
+			head->right = _Z->parent;
+		else
+			head->right = fn_TreeMax( _X );
+	}
+	if ( *( (char*)_Y + 0x74 ) == 1 )
+	{
+		for ( ; _X != head->parent && *( (char*)_X + 0x74 ) == 1; _X = _X->parent )
+			if ( _X == _X->parent->left )
+			{
+				fn_005c764f_Node* _W = _X->parent->right;
+				if ( *( (char*)_W + 0x74 ) == 0 )
+				{
+					*( (char*)_W + 0x74 ) = 1;
+					*( (char*)_X->parent + 0x74 ) = 0;
+					fn_00556fd0( _X->parent );
+					_W = _X->parent->right;
+				}
+				if ( *( (char*)_W->left + 0x74 ) == 1 && *( (char*)_W->right + 0x74 ) == 1 )
+				{
+					*( (char*)_W + 0x74 ) = 0;
+					continue;
+				}
+				else if ( *( (char*)_W->right + 0x74 ) == 1 )
+				{
+					*( (char*)_W->left + 0x74 ) = 1;
+					*( (char*)_W + 0x74 ) = 0;
+					fn_00558526( _W );
+					_W = _X->parent->right;
+				}
+				*( (char*)_W + 0x74 ) = *( (char*)_X->parent + 0x74 );
+				*( (char*)_X->parent + 0x74 ) = 1;
+				*( (char*)_W->right + 0x74 ) = 1;
+				fn_00556fd0( _X->parent );
+				break;
+			}
+			else
+			{
+				fn_005c764f_Node* _W = _X->parent->left;
+				if ( *( (char*)_W + 0x74 ) == 0 )
+				{
+					*( (char*)_W + 0x74 ) = 1;
+					*( (char*)_X->parent + 0x74 ) = 0;
+					fn_00558526( _X->parent );
+					_W = _X->parent->left;
+				}
+				if ( *( (char*)_W->right + 0x74 ) == 1 && *( (char*)_W->left + 0x74 ) == 1 )
+				{
+					*( (char*)_W + 0x74 ) = 0;
+					continue;
+				}
+				else if ( *( (char*)_W->left + 0x74 ) == 1 )
+				{
+					*( (char*)_W->right + 0x74 ) = 1;
+					*( (char*)_W + 0x74 ) = 0;
+					fn_00556fd0( _W );
+					_W = _X->parent->left;
+				}
+				*( (char*)_W + 0x74 ) = *( (char*)_X->parent + 0x74 );
+				*( (char*)_X->parent + 0x74 ) = 1;
+				*( (char*)_W->left + 0x74 ) = 1;
+				fn_00558526( _X->parent );
+				break;
+			}
+		*( (char*)_X + 0x74 ) = 1;
+	}
+	_Y->value.fn_005c7214();
+	::operator delete(_Y);
+	--size;
+	return where;
 }
 
 // FUNCTION: STARFLEETOP 0x005c7966
