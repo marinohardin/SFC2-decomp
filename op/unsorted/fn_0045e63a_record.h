@@ -20,4 +20,10 @@ public:
     fn_006cf2d0_object m_178;
 };
 
+// Defined in unsorted/fn_00461000.cpp (0x00461406).
+namespace std
+{
+template<> void _Construct( fn_0045e63a_record* _P, const fn_0045e63a_record& _V );
+}
+
 #endif

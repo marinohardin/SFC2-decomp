@@ -78,6 +78,21 @@ tMemberCallback< tClass, tParam > CreateCallback( tClass* object, void (tClass::
 	return 	tMemberCallback< tClass, tParam >( object, func );
 }
 
+#include <new>
+#include "unsorted/fn_0045e63a_record.h"
+
+// HYPOTHESIS: the library's _Construct for the campaign record, whose implicit copy constructor
+// is the body at 0x004614d3.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00461406
+template<> void _Construct( fn_0045e63a_record* _P, const fn_0045e63a_record& _V )
+{
+	new ((void*)_P) fn_0045e63a_record(_V);
+}
+}
+
 // The SDK's template body, which Common/Callback.h leaves to the units that instantiate it.
 template< typename tnResult >
 tCallback<tnResult>::~tCallback()
