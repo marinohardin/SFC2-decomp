@@ -1,12 +1,12 @@
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncChatProcedures__tInitialize.h"
+// The class is in nAsyncChatProcedures__tInitialize.h; empty lines keep the line numbers.
 
-// Name from the exe's RTTI (.?AVtInitialize@nAsyncChatProcedures@@).
-namespace nAsyncChatProcedures { class tInitialize : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tInitialize();
-	};
-}
+
+
+
+
+
+
 
 using namespace nAsyncChatProcedures;
 
