@@ -5,6 +5,8 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/fn_00454fc9_Object.h"
 #include "unsorted/fn_004bf37f_owner.h"
+#include "unsorted/fn_00c7c120_Object.h"
+#include "unsorted/tAIHelmOfficer.h"
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
@@ -181,5 +183,22 @@ void tDefensePanel::vfunction5()
 		}
 		fn_004d338b( 0x1004d );
 		fn_004d33a8( 0x1004d, state );
+	}
+}
+
+// The panel's periodic update: it shows the ship the player controls again when that changes
+// or the time is up.
+// FUNCTION: STARFLEETOP 0x0048b249
+void tDefensePanel::vfunction4()
+{
+	tEntityShip *ship = (tEntityShip *) g_008e1060.fn_0042496f(
+		( (tObject_00525081 *) &g_008e1060 )->fn_00525081() );
+	const double &now = g_00c7c120.fn_inline_28();
+	if( ship != m_p0c || now > m_d18 )
+	{
+		m_p0c = ship;
+		m_d18 = now + 253333.0;
+		if( ship )
+			vfunction5();
 	}
 }

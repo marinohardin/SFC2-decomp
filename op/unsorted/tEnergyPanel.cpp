@@ -14,6 +14,7 @@
 #include "unsorted/fn_00c7c120_Object.h"
 
 extern tEntityMgr g_008e1060;
+void fn_004d3331( const char *pszName );
 long fn_004d338b( long arg1 );
 void fn_004d33d4( long arg1, tString arg2 );
 
@@ -21,12 +22,49 @@ void fn_004d33d4( long arg1, tString arg2 );
 class tEnergyPanel : public tArea3Panel
 {
 public:
+	tEnergyPanel();
+	virtual void vfunction3( int *param_1 );
 	virtual void vfunction4();
 
 	int m_n08;
 	tObject_0042496f *m_p0c;	// HYPOTHESIS: the ship the panel shows
 	double m_d10;	// HYPOTHESIS: the time of the next update
 };
+
+// FUNCTION: STARFLEETOP 0x0048b294
+tEnergyPanel::tEnergyPanel()
+{
+	m_n08 = 9;
+	m_psz04 = "A3_ENERGY";
+	m_d10 = 0.0;
+	fn_004d3331( m_psz04 );
+}
+
+// The panel's own controls are read by the periodic update; other events go to the base.
+// FUNCTION: STARFLEETOP 0x0048b2ee
+void tEnergyPanel::vfunction3( int *param_1 )
+{
+	switch( *param_1 )
+	{
+	case 0x10061:
+		break;
+	case 0x10062:
+		break;
+	case 0x10063:
+		break;
+	case 0x10064:
+		break;
+	case 0x10065:
+		break;
+	case 0x10066:
+		break;
+	case 0x10068:
+		break;
+	default:
+		tArea3Panel::vfunction3( param_1 );
+		break;
+	}
+}
 
 // HYPOTHESIS: the panel's periodic update, as tEngineeringPanel's (0x0048b92a): it shows five
 // values of the ship's systems and one of the system slot 90 returns, and hands the controls'
