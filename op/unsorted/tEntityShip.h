@@ -435,6 +435,9 @@ public:
 	// HYPOTHESIS: a member of this class: it moves the three values at 0x948 towards their targets
 	// and adds what each moved to the angle given.
 	void fn_00417582(short *param_1, short *param_2, short *param_3, float param_4);
+	// HYPOTHESIS: a member of this class (it uses the values at 0x948 and 0xa28 and the object at
+	// 0xad4): it advances three phases by their rates and sets the wobble angles at 0x92a.
+	void fn_004177cb(float param_1, float param_2, float param_3, float param_4);
 	void fn_004198e0();
 	void fn_0041994b();
 	void fn_004199f4();
@@ -559,7 +562,10 @@ public:
 	void *field_a1c;
 	void *field_a20;
 	void *field_a24;
-	float field_a28[6];
+	// HYPOTHESIS: the strength of the wobble on each axis: the target (0 or 1), then the present
+	// value, which 0x004177cb moves towards it.
+	float field_a28[3];
+	float field_a34[3];
 	int field_a40;
 	// HYPOTHESIS: an object of 0x20e0 bytes, built by 0x004287d9 with this entity.
 	fn_004288d1_Object *field_a44;
