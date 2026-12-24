@@ -217,7 +217,7 @@ public:
     virtual void vfunction3();
     virtual void vfunction4();
     virtual void vfunction5();
-    virtual void vfunction6();
+    virtual char vfunction6(); // slot 5 (offset 0x14), a flag; 0x0046194c waits while it is set
     virtual void vfunction7(int event, int value); // slot 6
     virtual void vfunction8();
     virtual void vfunction9();
@@ -237,8 +237,8 @@ public:
     virtual int vfunction18();
     virtual void vfunction19();
     virtual void vfunction20();
-    virtual void vfunction21();
-    virtual void vfunction22();
+    virtual void vfunction21(long param_1); // slot 20 (offset 0x50)
+    virtual void vfunction22(double param_1, char param_2); // slot 21 (offset 0x54)
     virtual void vfunction23();
     virtual void vfunction24();
     // Slot 24 (offset 0x60) returns an int; tMusicVolBar's constructor (0x004c1261) starts from it.
