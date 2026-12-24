@@ -125,8 +125,11 @@ tRepairShips::~tRepairShips()
 
 
 
-// HYPOTHESIS: the callback for the database's answer: reads the character and the ships it
-// owns, pays for each repair from the character and writes the ship back.
+// The callback for the request: reads the character and its ships, pays for each repair from the
+// character, writes ships and character back (or releases the character) and answers.
+// HYPOTHESIS: the names. The rebuilt function is 0x3fb bytes, up to 0x00568f29; the function list
+// cuts it at its catch funclet (0x00568df5) and has the rest as 0x00568dfb, so it scores as
+// partial. Every byte before the cut agrees.
 // FUNCTION: STARFLEETOP 0x00568b2e
 void tRepairShips::fn_00568b2e( const nDataStore::tBuffer* pBuffer )
 {
@@ -139,20 +142,19 @@ void tRepairShips::fn_00568b2e( const nDataStore::tBuffer* pBuffer )
 	bool repaired = false;
 	std::vector<nDatabase::tID> characterIDs;
 	std::vector<nDatabase::tID> shipIDs;
-	characterIDs.push_back( request.fn_0055e877() );
+	characterIDs.push_back( request.GetCharacterID() );
 	std::vector<tServCharacter> characters;
 	std::vector<tShip> ships;
 	fpAsyncDatabase->vfunction3( characterIDs, &characters, 0 );
 #line 279
 	validate( characters.size() == 1 );
-	// HYPOTHESIS: fn_005430ad_owner is the placeholder class unsorted/fn_00543000.cpp gives the
-	// character record.
-	fn_005430ad_owner* character = (fn_005430ad_owner*)&characters[0];
-	validate( character->GetID() == request.fn_0055e877() );
+	// HYPOTHESIS: fn_005430ad_owner is the name unsorted/fn_00543000.cpp gives the character.
+	fn_005430ad_owner& character = *(fn_005430ad_owner*)&characters[0];
+	validate( character.GetID() == request.GetCharacterID() );
 
 	for( std::vector<nDatabase::tID>::const_iterator id = request.fn_005596e9().begin(); id != request.fn_005596e9().end(); ++id )
 	{
-		if( character->fn_00543944( *id ) )
+		if( character.fn_00543944( *id ) )
 			shipIDs.push_back( *id );
 	}
 	if( shipIDs.size() == 0 )
@@ -166,21 +168,23 @@ void tRepairShips::fn_00568b2e( const nDataStore::tBuffer* pBuffer )
 	{
 		for( std::vector<tShip>::iterator ship = ships.begin(); ship != ships.end(); ++ship )
 		{
-			// HYPOTHESIS: tRepairRates and c_00546027 are the placeholder classes the callees'
-			// units give the request and the ship; 0x005596ed takes the ship's ID.
-			double rate = ( (tRepairRates*)&request )->GetRepairRate( (fRepairRateNode*)&ship->GetID() );
+			// HYPOTHESIS: tRepairRates, c_00546027 and tObject_00543551 are the names the
+			// callees' units give the request, the ship and the character; 0x005596ed takes the
+			// ship's ID.
+			const nDatabase::tID* shipID = &ship->GetID();
+			double rate = ( (tRepairRates*)&request )->GetRepairRate( (fRepairRateIter&)shipID );
 			int cost = ( (c_00546027*)&*ship )->fn_0054603d( rate );
 			if( cost != 0 )
 			{
 				int paid = cost;
-				if( character->fn_0054a8c8() < cost )
-					paid = character->fn_0054a8c8();
+				if( (unsigned int)( (tObject_00543551*)&character )->fn_0054a8c8() < cost )
+					paid = ( (tObject_00543551*)&character )->fn_0054a8c8();
 				int maxState;
 				int curState;
 				( (c_00546027*)&*ship )->fn_00546027( (int)&maxState, (int)&curState );
-				fn_00568f29( ship, (int)( (double)paid / cost * ( maxState - curState ) ) );
-				character->fn_005430d3( paid );
-				character->fn_0054385d( (fn_0054385d_source*)&*ship );
+				fn_00568f29( ship, (int)( ( maxState - curState ) * ( (double)paid / cost ) ) );
+				character.fn_005430d3( paid );
+				character.fn_0054385d( (fn_0054385d_source*)&*ship );
 				repaired = true;
 				fpAsyncDatabase->vfunction44( *ship );
 				notifier.fn_005cba1f( ship->GetID() );
@@ -191,5 +195,14 @@ void tRepairShips::fn_00568b2e( const nDataStore::tBuffer* pBuffer )
 	{
 	}
 
-	vfunction3();
+	if( repaired )
+	{
+		fpAsyncDatabase->vfunction42( (tServCharacter&)character );
+		notifier.fn_005cbc48( character.GetID() );
+	}
+	else
+		fpAsyncDatabase->vfunction58( (tServCharacter*)&character );
+	nStoredProcedureArguments::tRepairShipsRequest::tRepairShipsResponse response;
+	response.fn_00716310( 0 );
+	field_1c->fn_00714020( request.vfunction8().Get(), request.vfunction9(), &response );
 }
