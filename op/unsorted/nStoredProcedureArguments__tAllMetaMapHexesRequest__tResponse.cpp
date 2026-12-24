@@ -8,6 +8,8 @@ namespace nDataStore
 {
 template<>
 tInput& operator>>( tInput& input, std::vector< tMetaMapHex >& value );
+template<>
+tOutput& operator<<( tOutput& output, const std::vector< tMetaMapHex >& value );
 };
 
 namespace nStoredProcedureArguments

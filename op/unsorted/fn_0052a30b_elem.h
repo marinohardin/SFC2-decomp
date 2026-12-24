@@ -3,6 +3,8 @@
 #ifndef fn_0052a30b_elem_h
 #define fn_0052a30b_elem_h 1
 
+#include <set>
+
 // HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x0052a64a is its range erase).
 class fn_0052a30b_elem
 {
@@ -10,5 +12,35 @@ public:
 	int	m_0;
 	bool operator<( const fn_0052a30b_elem & other ) const { return m_0 < other.m_0; }
 };
+
+// HYPOTHESIS: the node's value, at +0xc, is destroyed as an nChat::tChannelSeed (unsorted/nChat__tChannelSeed.h).
+struct fn_0052aa9b_node
+{
+	fn_0052aa9b_node*	left;
+	fn_0052aa9b_node*	parent;
+	fn_0052aa9b_node*	right;
+};
+
+#include "unsorted/fn_0052aa9b_value.h"
+
+// The subtree erase of that set, inline here so that every unit that calls it has the same copy.
+// FUNCTION: STARFLEETOP 0x0052aa9b
+template<> inline void std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::_Erase( _Nodeptr _X )
+{
+	// MATCH-ONLY: the argument's own slot is the node pointer, as in the library's loop.
+	fn_0052aa9b_node*& node = (fn_0052aa9b_node*&)_X;
+	fn_0052aa9b_node* next = node;
+	if( node != (fn_0052aa9b_node*)_Nil )
+	{
+		do
+		{
+			_Erase( (_Nodeptr)next->right );
+			next = next->left;
+			((fn_0052aa9b_value*)( node + 1 ))->~fn_0052aa9b_value();
+			::operator delete( node );
+			node = next;
+		} while( next != (fn_0052aa9b_node*)_Nil );
+	}
+}
 
 #endif

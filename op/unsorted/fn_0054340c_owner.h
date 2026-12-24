@@ -7,6 +7,7 @@
 #include "Common/Database/DatabaseID.h"
 #include "Common/DataStore/Streamable.h"
 #include <vector>
+#include "unsorted/tServCharacter.h"
 
 // HYPOTHESIS: the element type of the container below is not known; elements are
 // 0x160 bytes with a vtable, a byte test at 0x0054340c and a virtual in slot 12.
@@ -49,6 +50,16 @@ public:
 
 	char m_14[0x14c];
 };
+
+// MATCH-ONLY: the original's construct() for this element is the character's (0x005400ba).
+// HYPOTHESIS: fn_0054340c_owner and tServCharacter are one class under two names.
+namespace std { template<> inline void _Construct( fn_0054340c_owner* _P, const fn_0054340c_owner& _V )
+{
+	_Construct( (tServCharacter*)_P, (const tServCharacter&)_V );
+} }
+
+// Defined in unsorted/fn_00540000.cpp (0x005405fc).
+template<> void std::vector< fn_0054340c_owner >::reserve( size_type _N );
 
 // HYPOTHESIS: the member at 0x6c of the owner in unsorted/fn_0053F000.cpp is this compiler's
 // std::vector of the elements above: its assign (0x0053f522), single erase (0x0053f546), range

@@ -5,8 +5,8 @@
 
 #include "unsorted/nAsyncChatPanelProcedures__tInitialize.h"
 
-// Claimed in unsorted/fn_005C89BE.cpp.
-template<> std::_Tree<unsigned long, std::pair<const unsigned long, unsigned long>, std::map<unsigned long, unsigned long>::_Kfn, std::less<unsigned long>, std::allocator<unsigned long> >::~_Tree();
+// The destructor and the range erase of the member map's tree, as their claims write them.
+#include "unsorted/fn_0055dca2_tree.h"
 
 // FUNCTION: STARFLEETOP 0x005f6ebc
 nAsyncChatPanelProcedures::tInitialize::~tInitialize()

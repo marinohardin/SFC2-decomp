@@ -53,8 +53,11 @@ void tInitialize::vfunction5()
 
 // The library's insert (0x0054afd5) and range erase (0x0054af72) for the vector of map hexes,
 // whose elements are 0xd0 bytes; the resize below calls them.
-template<> void std::vector<tMetaMapHex>::insert( iterator _P, size_type _M, const tMetaMapHex& _X );
+template<> void std::vector<tMetaMapHex>::insert( tMetaMapHex* _P, unsigned int _M, const tMetaMapHex& _X );
 template<> tMetaMapHex* std::vector<tMetaMapHex>::erase( tMetaMapHex* _F, tMetaMapHex* _L );
+// MATCH-ONLY: as in unsorted/fn_0054AD3E.cpp, so that VC6's copy of insert here is the claimed one.
+void fn_0054b24c( tMetaMapHex* _P, const tMetaMapHex& _V );
+namespace std { template<> inline void _Construct( tMetaMapHex* _P, const tMetaMapHex& _V ) { fn_0054b24c( _P, _V ); } }
 
 // The library's vector::resize for the same vector.
 // MATCH-ONLY: written as a specialization so the body sits in this unit.

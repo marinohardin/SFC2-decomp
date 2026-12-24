@@ -226,12 +226,12 @@ tSingleAccessWrapper<tObject_005391b0> & fn_0058eeed_use( std::map< int, tSingle
 
 
 
-typedef std::_Tree<fn_0058ef73_elem, fn_0058ef73_elem, std::set<fn_0058ef73_elem>::_Kfn, std::less<fn_0058ef73_elem>, std::allocator<fn_0058ef73_elem> > fn_0058ef73_tree;
+
 
 // MATCH-ONLY: the range erase (specialized at the end of this file) calls the increment out of
 // line, and the destructor below calls the range erase.
 template<> void fn_0058ef73_tree::iterator::_Inc();
-template<> fn_0058ef73_tree::iterator fn_0058ef73_tree::erase( iterator _F, iterator _L ); template<> void fn_0058ef73_tree::_Erase( _Nodeptr _X );
+template<> fn_0058ef73_tree::iterator fn_0058ef73_tree::erase( iterator _F, iterator _L );
 
 // FUNCTION: STARFLEETOP 0x0058ef73
 template<> std::_Tree<fn_0058ef73_elem, fn_0058ef73_elem, std::set<fn_0058ef73_elem>::_Kfn, std::less<fn_0058ef73_elem>, std::allocator<fn_0058ef73_elem> >::~_Tree()

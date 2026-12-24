@@ -2,11 +2,36 @@
 #if !defined( fn_0058ef73_elem_h )
 #define fn_0058ef73_elem_h
 
+#include <set>
+
 class fn_0058ef73_elem
 {
 public:
 	int	m_0;
 	bool operator<( const fn_0058ef73_elem & other ) const { return m_0 < other.m_0; }
 };
+
+typedef std::_Tree<fn_0058ef73_elem, fn_0058ef73_elem, std::set<fn_0058ef73_elem>::_Kfn, std::less<fn_0058ef73_elem>, std::allocator<fn_0058ef73_elem> > fn_0058ef73_tree;
+
+// HYPOTHESIS: the node's value is destroyed by 0x0058efc2; the class it belongs to is unknown.
+class fn_0058efc2_value
+{
+public:
+	~fn_0058efc2_value();
+};
+
+// The subtree erase of the tree of unsorted/fn_0058E2B1.cpp.
+// MATCH-ONLY: written as a specialization; inline here, so that every unit that calls it has the same copy.
+// FUNCTION: STARFLEETOP 0x0058f36e
+template<> inline void fn_0058ef73_tree::_Erase( _Nodeptr _X )
+{
+	for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+	{
+		_Erase( _Right( _Y ) );
+		_Y = _Left( _Y );
+		( (fn_0058efc2_value*)&_Value( _X ) )->~fn_0058efc2_value();
+		_Freenode( _X );
+	}
+}
 
 #endif
