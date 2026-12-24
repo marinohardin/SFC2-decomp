@@ -22,7 +22,7 @@
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tSetupScript.h"
 #include "unsorted/tVisObject.h"
-
+class tObject;
 void fn_0060d7c6();
 // Defined in fn_004D3143.cpp; its header does not declare it yet.
 bool fn_004d31b2( long arg1, long arg2 );
@@ -30,6 +30,8 @@ void fn_004d3306( long arg1 );
 
 // HYPOTHESIS: a free function, as fn_0048575c of tState_SupplyDock.
 void fn_0048843b();
+
+void __stdcall fn_00488e97( int a, int b );
 
 // HYPOTHESIS: eleven name/group pairs, with group pointers from 0x0084c1e4 at stride eight.
 extern const char *g_0084c1e0[11][2];
@@ -79,6 +81,8 @@ public:
 	virtual bool vfunction4();
 	virtual char *vfunction13();
 	void fn_00488323();
+	// HYPOTHESIS: a member; it empties the three lists and both of the state's vectors.
+	void fn_00488653();
 	// HYPOTHESIS: a member; 0x004885eb calls it on the state.
 	void fn_0048870a();
 	// HYPOTHESIS: a member; vfunction3 calls it on the state.
@@ -186,6 +190,26 @@ bool tState_TutorialSelector::vfunction2()
 		gObject_0092deb4->vfunction15( --count );
 	gObject_0090b730.fn_0060cac6();
 	return true;
+}
+
+// HYPOTHESIS: a member of this class from the offsets it uses; the symbol table names none.
+// FUNCTION: STARFLEETOP 0x00488653
+void tState_TutorialSelector::fn_00488653()
+{
+	if ( field_94 )
+		field_94->vfunction50();
+	if ( field_98 )
+		field_98->vfunction50();
+	if ( field_9c )
+		field_9c->vfunction50();
+	// MATCH-ONLY: the range erase (0x00425ed6), kept as a vector of tObject pointers'.
+	std::vector< tObject * > &objects = *(std::vector< tObject * > *)&field_a0;
+	objects.erase( objects.begin(), objects.end() );
+	// MATCH-ONLY: the original loads the vector into ecx for the call to 0x00488e97, whose symbol is a free function's.
+	union { void (__stdcall *plain)( int, int ); void (fn_005717f7_vector::*member)( int, int ); } erase;
+	erase.plain = fn_00488e97;
+	fn_005717f7_vector &entries = field_0c;
+	(entries.*erase.member)( (int)entries.m_first, (int)entries.m_last );
 }
 
 }
