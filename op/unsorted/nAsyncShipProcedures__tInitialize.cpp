@@ -1,12 +1,12 @@
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncShipProcedures__tInitialize.h"
+// The class is in that header; empty lines keep the line numbers.
 
-// Name from the exe's RTTI (.?AVtInitialize@nAsyncShipProcedures@@).
-namespace nAsyncShipProcedures { class tInitialize : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tInitialize();
-	};
-}
+
+
+
+
+
+
 
 using namespace nAsyncShipProcedures;
 

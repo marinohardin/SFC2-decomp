@@ -3,19 +3,19 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Switch/AsyncProcedure.h"
-#include "unsorted/nStoredProcedureArguments__tGetShipsRequest__tGetShipsResponse.h"
+#include "unsorted/nAsyncShipProcedures__tGetShips.h"
+// The class is in that header; empty lines keep the line numbers.
 
-// HYPOTHESIS: only what the destructor needs is declared: the request at +0x44.
-namespace nAsyncShipProcedures { class tGetShips : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tGetShips();
 
-	protected:
-		nStoredProcedureArguments::tGetShipsRequest field_44;
-	};
-}
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005878ff
 nAsyncShipProcedures::tGetShips::~tGetShips()
