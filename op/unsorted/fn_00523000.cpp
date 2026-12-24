@@ -971,10 +971,10 @@ void tObject_005237dc::fn_00523c59()
 	}
 }
 
-// Unclaimed: 0x00523e72 calls 0x0042496f under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x00523e72
 float tObject_005237dc::fn_00523e72(float amount)
 {
-	tObject_0042496f *ship = (tObject_0042496f *)gObject_008e1060.fn_0042496f(m_140);
+	tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(m_140);
 	if (amount > 0.0f && m_d8 > 0) {
 		if (m_148 == 4)
 			return 0.0f;
