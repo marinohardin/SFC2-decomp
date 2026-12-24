@@ -83,10 +83,19 @@ tPath tFileSystemCookieManager<twVolume,twDir,twPath>::mMake( twPath &path )
 	return fPathCookies.mMake( path );
 }
 
+// MATCH-ONLY: the parent's assignment, member by member as the compiler's own. The linker folded the
+// volume list's assignment with the directory list's (STARFLEETOP 0x00636b60), the one symbol the
+// table has for it; the casts name it.
+inline void fn_006358e0_assign( tVolIterParent &to, const tVolIterParent &from )
+{
+	(tQueueList<tDir> &)to.fVolumes = (const tQueueList<tDir> &)from.fVolumes;
+	to.f_10 = from.f_10;
+	to.f_18 = from.f_18;
+}
+
 // HYPOTHESIS: the volume iterator's instance, which also hands the cookie to the parent's session;
 // tCookieManager<tSession,tFSSession>'s (STARFLEETOP 0x00621250, unsorted/fn_00621000.cpp) has no
-// session to hand it to. Not exact: the original calls tQueueList's assignment out of line,
-// where VC6 expands it here, and ebx and edi are swapped.
+// session to hand it to.
 // The directory and path iterators' (STARFLEETOP 0x00635b40 and 0x00635de0) have the same code.
 // MATCH-ONLY: written as a specialization, so that the unit makes no instance for the paths, which
 // 0x006357d0 calls.
@@ -105,7 +114,11 @@ template<> tVolIterator tCookieManager<tVolIterator,tVolIterParent>::mMake( tVol
 		ret = tVolIterator( f_00++ );
 		item.fn_006358e0_session().mAddCookie( ret );
 		item.mCookie( ret );
-		fValues.fMaps[ret.fCookie & 0xff][ret] = item;
+		fn_006358e0_assign( fValues.fMaps[ret.fCookie & 0xff][ret], item );
+		// MATCH-ONLY: two inline calls with no effect on the code: without their share of the inline
+		// budget VC6 expands the queue list's and the cookies' assignments, which the original calls.
+		item == item;
+		item == item;
 	}
 	return ret;
 }
