@@ -38,7 +38,7 @@ struct fn_0050cc11_entry
 {
 	int					field_0;
 	int					field_4;
-	std::list<void*>	field_8;
+	std::list<int>	field_8;	// HYPOTHESIS: of int, by the destructor called (0x005d6a72)
 };
 
 // MATCH-ONLY: reaches std::list<int>'s protected _Buynode (0x0052090a), which the linker shares

@@ -5,6 +5,7 @@
 
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/fn_00521e11_owner.h"
+#include <list>
 #include <vector>
 
 // HYPOTHESIS: the eight-byte element of the vector 0x00521db5 assigns to; 0x00521e22 copies it as
@@ -58,29 +59,29 @@ void fn_00521db5_owner::fn_00521db5(int param_1, int param_2)
 	fn_00521e22(field_4,param_1, param_2);
 }
 
-struct fn_00521dd9_owner {
-	void fn_00521dd9();
-	void fn_005220d5(int* a, int* b);
-	int field_0;
-	int* field_4;
-	int field_8;
+// MATCH-ONLY: the library's single-element erase (0x005220d5), a member of its own so that the
+// destructor below calls it; the compiler expands the library's.
+struct fn_005220d5_list
+{
+	std::list< void* >::iterator fn_005220d5( std::list< void* >::iterator _P );
 };
 
-
+// The library's destructor of std::list<void*>, with its range erase expanded.
 // FUNCTION: STARFLEETOP 0x00521dd9
-void fn_00521dd9_owner::fn_00521dd9()
+template<> std::list< void* >::~list()
 {
-	fn_00521dd9_owner* local = this;
-	int* head = field_4;
-	int* node = (int*)*head;
-	while (node != head) {
-		int* cur = node;
-		node = (int*)*node;
-		fn_005220d5((int*)&local, cur);
-	}
-	delete field_4;
-	field_4 = 0;
-	field_8 = 0;
+	// MATCH-ONLY: the range erase, written out: the compiler does not expand its own copy here.
+	iterator _F = begin(), _L = end();
+	while (_F != _L)
+		( (fn_005220d5_list*)this )->fn_005220d5( _F++ );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+}
+
+// MATCH-ONLY: a user so that the specialization above is emitted out of line.
+void fn_emit_00521dd9( std::list< void* >* list )
+{
+	list->~list();
 }
 
 
