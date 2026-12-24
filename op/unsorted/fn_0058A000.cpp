@@ -17,5 +17,11 @@ template<> fn_0058a0b9_tree::_Tree( const std::less<std::string>& _Parg, bool _M
 	_Init();
 }
 
-// MATCH-ONLY: makes VC6 emit the constructor above out of line.
-template class std::_Tree<std::string, std::pair<const std::string, float>, std::map<std::string, float>::_Kfn, std::less<std::string>, std::allocator<float> >;
+// MATCH-ONLY: never called; makes VC6 emit the constructor above out of line, and only that one of
+// the tree's members.
+#pragma inline_depth(0)
+fn_0058a0b9_tree* fn_0058a0b9_use()
+{
+	return new fn_0058a0b9_tree( std::less<std::string>(), false, std::allocator<float>() );
+}
+#pragma inline_depth()
