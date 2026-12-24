@@ -21,6 +21,22 @@ namespace std
 	};
 }
 
+template< typename tnResult >
+inline tCallback<tnResult>::~tCallback()
+{}
+
+// HYPOTHESIS: 0x00707370 is this destructor with ~tCallback inlined into it, the first store
+// dropped; the deleting destructor calls it.
+// FUNCTION: STARFLEETOP 0x00707350
+// FUNCTION: STARFLEETOP 0x00707370
+template<>
+inline tMemberCallback<nDatabase::tDatabase, unsigned long>::~tMemberCallback()
+{}
+
+// MATCH-ONLY: nothing claimed here constructs one, so an explicit instantiation emits the
+// vtable and the deleting destructor.
+template class tMemberCallback<nDatabase::tDatabase, unsigned long>;
+
 // FUNCTION: STARFLEETOP 0x00707380
 void* fn_00571ade_pair::fn_00707380(unsigned char flags)
 {
