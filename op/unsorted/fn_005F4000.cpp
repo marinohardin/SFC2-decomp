@@ -6,10 +6,25 @@
 extern "C" int atexit(void (*func)(void));
 
 #include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/fn_00485d3d_value.h"
+#include "unsorted/fn_005f3c4f_tree.h"
 
 // MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), as in unsorted/fn_005EA000.cpp;
 // without it the build stores an unwind state the original does not.
 inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }
+
+// HYPOTHESIS: the subtree erase of the tree of 0x005f3d32; the value sits after the links.
+// FUNCTION: STARFLEETOP 0x005f410b
+void fn_005f3c4f_tree::fn_005f410b(fn_005f3c4f_node* root)
+{
+	for (fn_005f3c4f_node* y = root; y != m_nil; root = y)
+	{
+		fn_005f410b(y->right);
+		y = y->left;
+		((fn_00485d3d_value*)(root + 1))->~fn_00485d3d_value();
+		operator delete(root);
+	}
+}
 
 // HYPOTHESIS: the wrapper of 0x005f437f (a pointer at +0, a tOptex at +4), as the class of
 // 0x005ea858; its Delete is called with ecx only.

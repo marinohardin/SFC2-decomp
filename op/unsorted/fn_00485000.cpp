@@ -179,6 +179,22 @@ fn_004859f4_tree::iterator fn_004859f4_tree::fn_004859f4(iterator first, iterato
 	}
 }
 
+#include "unsorted/fn_00485d3d_value.h"
+
+// HYPOTHESIS: the subtree erase of the tree of 0x004859f4; the value sits after the links.
+// FUNCTION: STARFLEETOP 0x00485cd3
+void fn_004859f4_tree::fn_00485cd3(fn_004859f4_node* n)
+{
+	for (fn_004859f4_node* y = n; y != m_nil; n = y)
+	{
+		fn_00485cd3(y->right);
+		y = y->left;
+		// HYPOTHESIS: four bytes of the node's value precede the member destroyed here.
+		((fn_00485d3d_value*)((char*)n + 0x10))->~fn_00485d3d_value();
+		operator delete(n);
+	}
+}
+
 #include "unsorted/fn_00485d7f_tree.h"
 
 

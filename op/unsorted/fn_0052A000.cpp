@@ -66,13 +66,13 @@ C_0052a2b5 *C_0060e11e::fn_0052a2b5(int team)
 	return (C_0052a2b5 *)((fn_0052a2b5_owner *)this)->body_0052a2b5(team);
 }
 
-// HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x0052a574 is its range erase).
-class fn_0052a2d3_elem
-{
-public:
-	int	m_0;
-	bool operator<( const fn_0052a2d3_elem & other ) const { return m_0 < other.m_0; }
-};
+#include "unsorted/fn_0052a2d3_elem.h"
+
+
+
+
+
+
 
 template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::iterator std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::erase( iterator _F, iterator _L );
 
@@ -86,13 +86,13 @@ template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_e
 	_Nil = 0;
 }
 
-// HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x0052a64a is its range erase).
-class fn_0052a30b_elem
-{
-public:
-	int	m_0;
-	bool operator<( const fn_0052a30b_elem & other ) const { return m_0 < other.m_0; }
-};
+#include "unsorted/fn_0052a30b_elem.h"
+
+
+
+
+
+
 
 template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::iterator std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::erase( iterator _F, iterator _L );
 

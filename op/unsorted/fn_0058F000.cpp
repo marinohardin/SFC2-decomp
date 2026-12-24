@@ -124,6 +124,16 @@ tAccessPointer_0058f7c6::~tAccessPointer_0058f7c6()
 	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
+#include <new>
+
+// HYPOTHESIS: the library's construct helper held out of line for the value of the tree of
+// 0x0058f068; the placement new and its null test are the library's.
+// FUNCTION: STARFLEETOP 0x0058f7f1
+void fn_0058f7f1( std::pair<const int, tSingleAccessWrapper<tObject_005391b0> > *p, const std::pair<const int, tSingleAccessWrapper<tObject_005391b0> > &v )
+{
+	new ( (void *)p ) std::pair<const int, tSingleAccessWrapper<tObject_005391b0> >( v );
+}
+
 // HYPOTHESIS: one more such copy, by the same body; the instantiation is not identified.
 class tAccessPointer_0058f84d
 {

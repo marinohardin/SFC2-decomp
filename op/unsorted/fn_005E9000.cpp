@@ -440,3 +440,17 @@ fn_005e98a6_tree::iterator fn_005e98a6_tree::fn_005e98a6(iterator p)
 	--m_size;
 	return p;
 }
+
+// HYPOTHESIS: the subtree erase of the tree of 0x005e9425, whose value is destroyed as
+// fn_005e98a6_tree's is.
+// FUNCTION: STARFLEETOP 0x005e9b11
+void fn_005e9425_tree::fn_005e9b11(tTree_005ea14b::tNode *x)
+{
+	for (tTree_005ea14b::tNode *y = x; y != m_nil; x = y)
+	{
+		fn_005e9b11(y->m_right);
+		y = y->m_left;
+		((fn_005e98a6_tree::tValue *)&x->m_value)->fn_005bb6fc();
+		operator delete(x);
+	}
+}

@@ -82,3 +82,13 @@ tPath tFileSystemCookieManager<twVolume,twDir,twPath>::mMake( twPath &path )
 	f_04++;
 	return fPathCookies.mMake( path );
 }
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the original's instance of
+// tDirIterator's copy constructor (0x00635da0), claimed in Tiger/tgfsys.h. Not a function of the
+// original.
+#pragma inline_depth( 0 )
+void fn_emit_tDirIterator_copy( tDirIterator &iterator )
+{
+	tDirIterator copy( iterator );
+}
+#pragma inline_depth()

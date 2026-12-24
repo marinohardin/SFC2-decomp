@@ -5,16 +5,16 @@
 
 #include <set>
 
-// HYPOTHESIS: the tree's value type is not known; a stand-in whose destructor is at 0x00485d3d
-// stands for it. Its size and its order are not shown by this function.
-class fn_00485d3d_value
-{
-public:
-	~fn_00485d3d_value();
-	bool operator<( const fn_00485d3d_value & other ) const { return m_0 < other.m_0; }
+#include "unsorted/fn_00485d3d_value.h"
 
-	int	m_0;
-};
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the original's library's _Min and _Max, which stop at a node's nil flag (+0x21);
 // the toolchain's compare with a static nil node instead. Left is at +0x0, right at +0x8.
@@ -71,39 +71,39 @@ public:
 	bool m_multi;
 };
 
-// HYPOTHESIS: a reduced declaration of a tree whose range erase is 0x005f3d32; its types are not
-// known. 0x005f3c4f is its destructor, written as a member of the stand-in.
-struct fn_005f3c4f_node
-{
-	fn_005f3c4f_node* left;
-	fn_005f3c4f_node* parent;
-	fn_005f3c4f_node* right;
-};
+#include "unsorted/fn_005f3c4f_tree.h"
 
-class fn_005f3c4f_tree
-{
-public:
-	class iterator
-	{
-	public:
-		iterator(fn_005f3c4f_node* n) : m_node(n) {}
-		void fn_0052aad3();
-		iterator operator++(int) { iterator tmp = *this; fn_0052aad3(); return tmp; }
-		bool operator!=(const iterator& other) const { return m_node != other.m_node; }
-		fn_005f3c4f_node* m_node;
-	};
 
-	iterator fn_005f3d32(iterator first, iterator last);
-	void fn_005f3c4f();
-	iterator fn_005f3ea0(iterator where);
-	void fn_005f410b(fn_005f3c4f_node* root);
 
-	char m_00[4];
-	fn_005f3c4f_node* m_head;
-	fn_005f3c4f_node* m_nil;
-	char m_0c[4];
-	long m_size;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005f3bbb
 fn_00556ae8_tree& fn_00556ae8_tree::operator=( const fn_00556ae8_tree& other )

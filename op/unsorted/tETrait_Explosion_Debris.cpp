@@ -50,6 +50,15 @@ tETrait_Explosion_Debris* tETrait_Explosion_Debris::scalar_deleting_destructor( 
 	return this;
 }
 
+// FUNCTION: STARFLEETOP 0x005371a9
+tETrait_Explosion_Debris::~tETrait_Explosion_Debris()
+{
+	// HYPOTHESIS: the effect is released through its slot 9, as tETrait_Explosion's
+	if (field_2c) {
+		((tFx_Base *)field_2c)->vfunction10();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005371e3
 void tETrait_Explosion_Debris::vfunction4()
 {

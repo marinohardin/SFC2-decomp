@@ -21,6 +21,35 @@ struct fn_006dbd80_Value
     void fn_006dbd80();
 };
 
+// HYPOTHESIS: a std::map tree's _Erase(node) whose value needs no destruction. Its class is not
+// known.
+struct fn_006dd3e0_Node
+{
+	fn_006dd3e0_Node* left;
+	fn_006dd3e0_Node* parent;
+	fn_006dd3e0_Node* right;
+};
+
+class fn_006dd3e0_Tree
+{
+public:
+	int field_0;
+	int field_4;
+	fn_006dd3e0_Node* field_8;
+	void fn_006dd3e0(fn_006dd3e0_Node* node);
+	fn_006dd3e0_Node* Nil() { return field_8; }
+};
+
+// FUNCTION: STARFLEETOP 0x006dd3e0
+void fn_006dd3e0_Tree::fn_006dd3e0(fn_006dd3e0_Node* node)
+{
+	for (fn_006dd3e0_Node* y = node; y != Nil(); node = y) {
+		fn_006dd3e0(y->right);
+		y = y->left;
+		operator delete(node);
+	}
+}
+
 // HYPOTHESIS: a std::map tree's _Erase(node): the links are at +0 and +8, the value at +0xc and the
 // nil node at +8 of the tree. Its class is not known.
 struct fn_006dd800_Node

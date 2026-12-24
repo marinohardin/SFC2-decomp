@@ -12,3 +12,13 @@ tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse::tGetPolit
 	: tResponse( 0 )
 {
 }
+
+// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+// FUNCTION: STARFLEETOP 0x0054e236
+tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse* tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tGetPoliticalTensionMatrixResponse::~tGetPoliticalTensionMatrixResponse();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
