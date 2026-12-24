@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/Database/DatabaseID.h"
+
 // HYPOTHESIS: a tree iterator and its node (value up to +0x78, colour +0x78, is-nil +0x79); the
 // owning tree is unknown.
 struct fn_0055a821_Node
@@ -22,6 +24,63 @@ public:
 
 	fn_0055a821_Node* _Ptr;
 };
+
+// HYPOTHESIS: the tree insert(_V) of unsorted/fn_0055C000.cpp's fn_0055c1a4_tree, for another
+// instance, with its key at +0x10 of the node; fn_0055a6d4 is its _Insert(_X, _Y, _V).
+struct fn_0055a62f_tree
+{
+	typedef fn_0055a821_Node node;
+	class iterator : public fn_0055a821_Iterator
+	{
+	public:
+		iterator() {}
+		iterator(node *_P) { _Ptr = _P; }
+		iterator &operator--() { fn_0055a821(); return (*this); }
+		bool operator==(const iterator &_X) const { return (_Ptr == _X._Ptr); }
+	};
+	struct _Pairib
+	{
+		_Pairib(const iterator &_V1, const bool &_V2) : first(_V1), second(_V2) {}
+		iterator first;
+		bool second;
+	};
+
+	static const nDatabase::tID &_Key(node *_P) { return *reinterpret_cast<const nDatabase::tID *>(_P->pad + 4); }
+
+	char m00[0x4];
+	node *_Head;
+	node *_Nil;
+	bool _Multi;
+	unsigned int _Size;
+
+	iterator begin() { return (iterator(_Head->_Left)); }
+	iterator fn_0055a6d4(node *_X, node *_Y, const nDatabase::tID &_V);
+	_Pairib fn_0055a62f(const nDatabase::tID &_V);
+};
+
+// FUNCTION: STARFLEETOP 0x0055a62f
+fn_0055a62f_tree::_Pairib fn_0055a62f_tree::fn_0055a62f(const nDatabase::tID &_V)
+{
+	node *_X = _Head->_Parent;
+	node *_Y = _Head;
+	bool _Ans = true;
+	while (_X != _Nil)
+		{_Y = _X;
+		_Ans = _V < _Key(_X);
+		_X = _Ans ? _X->_Left : _X->_Right; }
+	if (_Multi)
+		return (_Pairib(fn_0055a6d4(_X, _Y, _V), true));
+	iterator _P = iterator(_Y);
+	if (!_Ans)
+		;
+	else if (_P == begin())
+		return (_Pairib(fn_0055a6d4(_X, _Y, _V), true));
+	else
+		--_P;
+	if (_Key(_P._Ptr) < _V)
+		return (_Pairib(fn_0055a6d4(_X, _Y, _V), true));
+	return (_Pairib(_P, false));
+}
 
 // HYPOTHESIS: the iterator's decrement.
 // FUNCTION: STARFLEETOP 0x0055a821

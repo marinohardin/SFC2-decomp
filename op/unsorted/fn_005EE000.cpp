@@ -58,6 +58,7 @@ public:
 	void fn_005eed93();
 	void fn_005eeda7();
 	void fn_005eee39( long value );
+	void fn_005eeee1( long value );
 	void fn_005eef89();
 
 	unsigned char	f_00[ 0x04 ];
@@ -72,7 +73,8 @@ public:
 	unsigned char	f_b4[ 0x14c - 0xb4 ];
 	std::string		f_14c;
 	std::string		f_15c;
-	unsigned char	f_16c[ 0x198 - 0x16c ];
+	std::string		f_16c;
+	unsigned char	f_17c[ 0x198 - 0x17c ];
 	unsigned char	f_198;
 	tOptex			f_19c;
 };
@@ -262,6 +264,15 @@ void fn_005ee1f6_owner::fn_005eee39( long value )
 	std::stringstream stream;
 	stream << value;
 	f_15c = stream.str();
+}
+
+// FUNCTION: STARFLEETOP 0x005eeee1
+void fn_005ee1f6_owner::fn_005eeee1( long value )
+{
+	tOptex::tGuard guard( &f_19c );
+	std::stringstream stream;
+	stream << value;
+	f_16c = stream.str();
 }
 
 // FUNCTION: STARFLEETOP 0x005eef89
