@@ -1,3 +1,11 @@
+// MATCH-ONLY: SQLFillInsertStream (0x00543c70) destroys the buffer's vector through the folded
+// 0x00571a7a, claimed as fn_005717f7_vector's destructor. The buffer's member is declared as that
+// type, as in tNewsStory.cpp, and the buffer's functions that use the vector's own are left out.
+#include "unsorted/fn_005717f7_vector.h"
+#define DATASTORE_FOLDED_BUFFER_VECTOR
+#define DATASTORE_OUT_OF_LINE_WRITE
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ
 #include "Common/Database/DatabaseObject.h"
 #include "Common/Database/DatabaseID.h"
 #include "Common/DataStore/DataStoreOutput.h"
@@ -650,6 +658,7 @@ inline nDataStore::tBuffer::~tBuffer()
 }
 
 #include "unsorted/fn_00573a8a_Object.h"
+#include "unsorted/fn_0053f5ad_owner.h"
 
 // HYPOTHESIS: the data store's streaming of the two lists and of the tID container; the
 // vector operators are template specialisations in the exe (0x0054491b, 0x0042c80a).
@@ -671,7 +680,9 @@ void fn_005430ad_owner::SQLFillInsertStream( std::stringstream* SQL, bool lastOn
 	fn_00573882()->fn_00573978( SQL, &buffer, 0 );
 	buffer.Clear();
 
-	*SQL << "'" << fn_006fc200( m074 ) << "', '" << fn_006fc200( m084 ) << "', " << m094 << ", "
+	// HYPOTHESIS: the casts here and below; the exe writes these members through the unsigned long
+	// operator (0x0053f34e) and m108 to m110 through the int one (0x0041a1c9).
+	*SQL << "'" << fn_006fc200( m074 ) << "', '" << fn_006fc200( m084 ) << "', " << (int32u)m094 << ", "
 		<< m098.fn_0055f269() << ", " << m098.fn_005e8f21() << ", " << m0ac.fn_0055f269() << ", "
 		<< m0ac.fn_005e8f21() << ", " << m0c0.GetObjectID() << ", ";
 
@@ -683,15 +694,12 @@ void fn_005430ad_owner::SQLFillInsertStream( std::stringstream* SQL, bool lastOn
 
 	fn_0042c80a( output, *m0f0.Lock() );
 	fn_00573882()->fn_00573978( SQL, &buffer, 0 );
-	buffer.Clear();
+	// MATCH-ONLY: buffer.Clear(), which the original expanded only here, down to the call of the
+	// clear() of the vector at +0x08; that one is claimed on fn_0053f5ad_owner (0x0053f461).
+	( (fn_0053f5ad_owner*)( (char*)&buffer + 0x08 ) )->fn_0053f461();
 
-	*SQL << m108 << ", " << m10c << ", " << m110 << ", " << *(long *)( (char *)&m10c + 0x8 ) << ", "
-		<< m118 << ", " << m11c.fn_0055f269() << ", " << m11c.fn_005e8f21() << ", " << m130 << ", "
-		<< m134 << ", " << m138 << ", " << m13c << ", " << m140 << ", " << m144 << ", " << m148 << ", "
+	*SQL << (int)m108 << ", " << (int)m10c << ", " << (int)m110 << ", " << *(long *)( (char *)&m10c + 0x8 ) << ", "
+		<< m118 << ", " << m11c.fn_0055f269() << ", " << m11c.fn_005e8f21() << ", " << (int32u)m130 << ", "
+		<< m134 << ", " << (int32u)m138 << ", " << (int32u)m13c << ", " << (int32u)m140 << ", " << m144 << ", " << m148 << ", "
 		<< m14c.fn_0055f269() << ", " << m14c.fn_005e8f21() << " )";
-}
-
-inline void nDataStore::tBuffer::Clear()
-{
-	fBuffer.clear();
 }

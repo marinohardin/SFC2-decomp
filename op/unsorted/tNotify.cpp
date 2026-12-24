@@ -4,6 +4,14 @@
 // Profile:   game-release (harness/units.json)
 
 #define DATASTORE_OUT_OF_LINE_GET
+// MATCH-ONLY: the two SQL functions destroy the buffer's vector through the folded 0x00571a7a,
+// claimed as fn_005717f7_vector's destructor. The buffer's member is declared as that type, as in
+// tNewsStory.cpp, and the buffer's functions that use the vector's own are left out.
+#include "unsorted/fn_005717f7_vector.h"
+#define DATASTORE_FOLDED_BUFFER_VECTOR
+#define DATASTORE_OUT_OF_LINE_WRITE
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ
 #include "Common/BaseTypes.h"
 #include "unsorted/tNotify.h"
 #include "Common/DataStore/DataStoreInput.h"
@@ -32,6 +40,13 @@ inline nDataStore::tBuffer::~tBuffer()
 inline void nDataStore::tBuffer::Clear()
 {
 	((fn_0053f5ad_owner*)&fBuffer)->fn_0053f461();
+}
+
+// MATCH-ONLY: the SDK's inline Put, which the header leaves out with the vector's type above;
+// StreamOut (0x00547712) expands it.
+inline void nDataStore::tBuffer::Put( byte data )
+{
+	((std::vector<byte>*)&fBuffer)->push_back( data );
 }
 
 // FUNCTION: STARFLEETOP 0x005475ba
@@ -66,10 +81,6 @@ void tNotify::StreamIn( nDataStore::tInput& input )
 		>> *(int32s*)( (byte*)&field_54 + 0x30 );
 }
 
-// HYPOTHESIS: not exact by one name only. The instructions are the original's; the buffer's vector
-// is destroyed by std::vector<byte>'s destructor, whose folded body 0x00571a7a is claimed as
-// fn_005717f7_vector's. An inline specialization that calls it under that name keeps the compiler
-// from expanding ~tBuffer here. The same holds for SQLFillUpdateStream below.
 // FUNCTION: STARFLEETOP 0x005477b6
 void tNotify::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
 {
@@ -89,7 +100,6 @@ void tNotify::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
 	*SQL << field_84 << " )";
 }
 
-// HYPOTHESIS: not exact by one name only, the vector's destructor (0x00571a7a), as above.
 // FUNCTION: STARFLEETOP 0x005478ba
 void tNotify::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 {
