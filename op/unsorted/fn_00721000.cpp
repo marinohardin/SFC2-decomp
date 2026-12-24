@@ -242,3 +242,34 @@ void fn_emit_00721a80( fn_00721a80_wrapper* wrapper )
 {
 	wrapper->~fn_00721a80_wrapper();
 }
+
+// HYPOTHESIS: a library tree (map or set); 0x00721040 is its destructor. Its key and value types
+// are not known, so its members are not declared.
+class fn_00721040_tree
+{
+public:
+	void fn_00721040();
+};
+
+// MATCH-ONLY: the class whose pointer the wrapper at 0x00721d60 holds; its destructor is the call
+// to 0x00721040, by the name the symbol table gives that function.
+class fn_00721d60_pointee : public fn_00721040_tree
+{
+public:
+	~fn_00721d60_pointee() { fn_00721040(); }
+};
+
+typedef tSingleAccessWrapper< fn_00721d60_pointee > fn_00721d60_wrapper;
+
+// MATCH-ONLY: written as a specialization so that the claim has a line of its own.
+// FUNCTION: STARFLEETOP 0x00721d60
+template<> tSingleAccessWrapper< fn_00721d60_pointee >::~tSingleAccessWrapper()
+{
+	Delete();
+}
+
+// MATCH-ONLY: a user so that the specialization above is emitted out of line.
+void fn_emit_00721d60( fn_00721d60_wrapper* wrapper )
+{
+	wrapper->~fn_00721d60_wrapper();
+}

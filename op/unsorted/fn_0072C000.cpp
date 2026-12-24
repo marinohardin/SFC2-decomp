@@ -108,6 +108,37 @@ inline void tSingleAccessWrapper<tPtrType>::Delete()
 	fPointerOptex.Leave();
 }
 
+// HYPOTHESIS: a library tree (map or set); 0x0072c210 is its destructor. Its key and value types
+// are not known, so its members are not declared.
+class fn_0072c210_tree
+{
+public:
+	void fn_0072c210();
+};
+
+// MATCH-ONLY: the class whose pointer the wrapper at 0x0072c080 holds; its destructor is the call
+// to 0x0072c210, by the name the symbol table gives that function.
+class fn_0072c080_pointee : public fn_0072c210_tree
+{
+public:
+	~fn_0072c080_pointee() { fn_0072c210(); }
+};
+
+typedef tSingleAccessWrapper< fn_0072c080_pointee > fn_0072c080_wrapper;
+
+// MATCH-ONLY: written as a specialization so that the claim has a line of its own.
+// FUNCTION: STARFLEETOP 0x0072c080
+template<> tSingleAccessWrapper< fn_0072c080_pointee >::~tSingleAccessWrapper()
+{
+	Delete();
+}
+
+// MATCH-ONLY: a user so that the specialization above is emitted out of line.
+void fn_emit_0072c080( fn_0072c080_wrapper* wrapper )
+{
+	wrapper->~fn_0072c080_wrapper();
+}
+
 // HYPOTHESIS: the element of the vector whose _Destroy is 0x0072c420. Its type and size are not
 // known; the symbol table gives that _Destroy, 0x007212e0 and 0x0072a7e0 one and the same name.
 class fn_0072c2d0_elem

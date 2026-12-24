@@ -406,3 +406,120 @@ void fn_0072bba0_Tree::fn_0072bba0(fn_0072bba0_Node* node)
         operator delete(node);
     }
 }
+
+#include "Common/Thread/Optex.h"
+#include "Common/Thread/SingleAccessWrapper.h"
+
+#include "unsorted/fn_0072a3d0_tree.h"
+
+// The SDK's inline tOptex members, as in unsorted/fn_0072C000.cpp; Optex.h declares them only. The
+// wrapper destructor below expands all three.
+inline tOptex::~tOptex()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+inline void tOptex::Enter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return;
+	}
+
+	if( fUseCriticalSections )
+	{
+		::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
+		return;
+	}
+
+	if( TryEnter() )
+	{
+		return;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
+	{
+		fpSharedInfo->fThreadId = threadId;
+		fpSharedInfo->fRecurseCount = 1;
+	}
+	else
+	{
+		if( fpSharedInfo->fThreadId == threadId )
+		{
+			fpSharedInfo->fRecurseCount++;
+		}
+		else
+		{
+			::WaitForSingleObject( fEvent, INFINITE );
+
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+	}
+}
+
+inline void tOptex::Leave()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections) {
+			::LeaveCriticalSection(&fpSharedInfo->fCriticalSection);
+		} else {
+			--fpSharedInfo->fRecurseCount;
+			if (fpSharedInfo->fRecurseCount > 0) {
+				::InterlockedDecrement(&fpSharedInfo->fLockCount);
+			} else {
+				fpSharedInfo->fThreadId = 0;
+				if (::InterlockedDecrement(&fpSharedInfo->fLockCount) > 0)
+					::SetEvent(fEvent);
+			}
+		}
+	}
+}
+
+template< typename tPtrType >
+inline void tSingleAccessWrapper<tPtrType>::Delete()
+{
+	fPointerOptex.Enter();
+	if( fpPointer != NULL )
+	{
+		delete fpPointer;
+		fpPointer = NULL;
+	}
+	fPointerOptex.Leave();
+}
+
+// MATCH-ONLY: the class whose pointer the wrapper at 0x0072bef0 holds; its destructor is the call
+// to 0x0072a3d0, by the name the symbol table gives that function.
+class fn_0072bef0_pointee : public fn_0072a3d0_tree
+{
+public:
+	~fn_0072bef0_pointee() { fn_0072a3d0(); }
+};
+
+typedef tSingleAccessWrapper< fn_0072bef0_pointee > fn_0072bef0_wrapper;
+
+// MATCH-ONLY: written as a specialization so that the claim has a line of its own.
+// FUNCTION: STARFLEETOP 0x0072bef0
+template<> tSingleAccessWrapper< fn_0072bef0_pointee >::~tSingleAccessWrapper()
+{
+	Delete();
+}
+
+// MATCH-ONLY: a user so that the specialization above is emitted out of line.
+void fn_emit_0072bef0( fn_0072bef0_wrapper* wrapper )
+{
+	wrapper->~fn_0072bef0_wrapper();
+}
