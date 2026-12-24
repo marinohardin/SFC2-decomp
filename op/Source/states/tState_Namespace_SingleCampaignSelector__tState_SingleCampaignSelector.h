@@ -16,6 +16,8 @@ namespace tState_Namespace_SingleCampaignSelector { class tState_SingleCampaignS
 public:
 	tState_SingleCampaignSelector();
 	virtual bool vfunction2();
+	virtual bool vfunction4();
+	void fn_0047eb28();
 	virtual char *vfunction13();
 	void fn_0047eaad();
 	void fn_0047eb5d( tListBox_Select *listBox );

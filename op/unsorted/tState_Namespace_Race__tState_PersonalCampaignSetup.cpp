@@ -32,6 +32,10 @@ inline tValueBase::tValueBase()
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tState_Tactical.h"
+#include "unsorted/fn_00478db4_owner.h"
+
+extern const char *g_00849744;	// "General_Error"
+void fn_00460175();
 
 // HYPOTHESIS: a pointer to the state's name string, like the one tState_CampaignSelector returns.
 extern char *g_00849738;
@@ -50,6 +54,8 @@ extern fn_0090e008_class *g_0090e008;
 namespace tState_Namespace_Race
 {
 
+void fn_00478485();
+
 // MATCH-ONLY: one library vector in the original; its copy constructor (0x00571b81) and its
 // destructor (0x00571a7a) are claimed under two types.
 struct fn_00477c6e_list : public fn_00571b81_vector
@@ -65,6 +71,7 @@ tState_PersonalCampaignSetup::tState_PersonalCampaignSetup()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00477b79
 // FUNCTION: STARFLEETOP 0x00477b95
 tState_PersonalCampaignSetup::~tState_PersonalCampaignSetup()
 {
@@ -106,6 +113,25 @@ bool tState_PersonalCampaignSetup::vfunction2()
 	fn_004d31ed( vfunction13(), 1, g_00849690, 640, 480 );
 	tString version( gObject_0090b730.fn_0060ca77() );
 	fn_004d3179( "VersionString", version );
+	return true;
+}
+
+// MATCH-ONLY: 0x00478485 and 0x00460175 read no `this` and are claimed as free functions, but
+// the original passes it in ecx, as to a member.
+// FUNCTION: STARFLEETOP 0x00478301
+bool tState_PersonalCampaignSetup::vfunction4()
+{
+	field_d4.fn_004d290d();
+	( (void (__fastcall *)( void * ))fn_00478485 )( this );
+	fn_00479234();
+	( (fn_00478db4_owner *)this )->fn_00479149();
+	fn_004d32c4( g_00849744 );
+	fn_004d32c4( vfunction13() );
+	if ( !field_17c )
+	{
+		( (void (__fastcall *)( void * ))::fn_00460175 )( this );
+		( (fn_00478db4_owner *)this )->fn_00478db4();
+	}
 	return true;
 }
 

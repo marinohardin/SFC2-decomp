@@ -54,6 +54,10 @@ public:
 	// HYPOTHESIS: slot 62 (0x004547a9) calls 0x00454eca on this with no argument; the symbol
 	// table's name for the address is a tNetMsg_kTractorChangeMessage destructor.
 	void fn_00454eca();
+	// HYPOTHESIS: sends the target field_c4's value (0x00454f5b).
+	void fn_00454f5b();
+	// Slot 22's override (0x0045508f), with the base's signature.
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 	// Slot 73's override (0x004d97e4): returns its first float (fld [esp+4]; ret 8).
 	virtual float vfunction74(float param_1, float param_2);
 	// Slot 75's override (0x00454c5c): takes an amount and returns what is left of it.
@@ -251,7 +255,7 @@ public:
 	virtual tObject_00416d41_bounds *vfunction34();
 	virtual void vfunction35(); virtual void vfunction36(); virtual void vfunction37();
 	virtual void vfunction38(); virtual void vfunction39(); virtual void vfunction40();
-	virtual void vfunction41(); virtual void vfunction42(); virtual void vfunction43();
+	virtual void vfunction41(); virtual void vfunction42(); virtual bool vfunction43();
 	virtual void vfunction44(); virtual void vfunction45(); virtual void vfunction46();
 	virtual void vfunction47(); virtual void vfunction48(); virtual void vfunction49();
 	virtual void vfunction50(); virtual void vfunction51(); virtual void vfunction52();

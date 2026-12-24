@@ -17,8 +17,10 @@ namespace tState_Namespace_Setup
 class tState_SelectGame : public tGameState
 {
 public:
+	tState_SelectGame();
 	virtual bool vfunction2();
 	virtual void vfunction3();
+	virtual bool vfunction4();
 	virtual char *vfunction13();
 
 	// HYPOTHESIS: field_0d is set while the exit dialog is up; the meaning of field_0c is not known.
@@ -42,11 +44,20 @@ extern char g_00849e00[];
 extern int gValue_0090bf1c;
 extern char g_0096ecf8[];
 
+class tObject;
+void fn_0060c41e();
+
 char __fastcall fn_00529741(char *data);
 char __fastcall fn_0052974e(char *data);
 
 namespace tState_Namespace_Setup
 {
+
+// FUNCTION: STARFLEETOP 0x0047b857
+tState_SelectGame::tState_SelectGame()
+{
+	fn_0060c41e();
+}
 
 // The implicit destructor.
 // FUNCTION: STARFLEETOP 0x0047b8bc ??1tState_SelectGame@tState_Namespace_Setup@@UAE@XZ
@@ -92,6 +103,24 @@ bool tState_SelectGame::vfunction2()
 	}
 	g_0084b47c->vfunction21( 0x1c );
 	gObject_0092deb4->vfunction114( 0 );
+	return true;
+}
+
+// HYPOTHESIS: differs only in register choice: the original keeps this in esi and the walking
+// pointer in edi, the rebuilt code the other way round.
+// FUNCTION: STARFLEETOP 0x0047b9f4
+bool tState_SelectGame::vfunction4()
+{
+	for (int i = 0; i < 12; i++)
+		fn_004d35fa( g_00849da0[i][1] );
+	fn_004d32c4( vfunction13() );
+	// The vector's two erase bodies are folded with those of other pointer vectors.
+	while (!reinterpret_cast<std::vector<void*> &>( field_14 ).empty())
+	{
+		fn_004d32c4( (const char *)reinterpret_cast<std::vector<void*> &>( field_14 ).back() );
+		reinterpret_cast<std::vector<void*> &>( field_14 ).pop_back();
+	}
+	reinterpret_cast<std::vector<tObject*> &>( field_14 ).clear();
 	return true;
 }
 

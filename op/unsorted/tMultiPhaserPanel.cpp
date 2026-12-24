@@ -14,6 +14,7 @@ class tMultiPhaserPanel : public tMultiplePanel
 public:
 	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction8();							// slot 7
+	virtual tBaseWeapon *vfunction9( int n );			// slot 8, 0x0049467d
 };
 
 // FUNCTION: STARFLEETOP 0x004945e4
@@ -32,6 +33,26 @@ void tMultiPhaserPanel::vfunction8()
 	}
 	fn_004d3564( "A6_PHASER", "PhaserRadio", mode );
 	static tObject_0040ce21 marker( "A6 multi phaser" );
+}
+
+// The next weapon of types 0x2c to 0x32, giving up after 101 tries.
+// FUNCTION: STARFLEETOP 0x0049467d
+tBaseWeapon *tMultiPhaserPanel::vfunction9( int n )
+{
+	int tries = 0;
+	tBaseWeapon *pWeapon = 0;
+	while ( !pWeapon )
+	{
+		pWeapon = tMultiplePanel::vfunction9( n );
+		if ( !pWeapon )
+			return 0;
+		int type = pWeapon->vfunction13();
+		if ( type < 0x2c || type > 0x32 )
+			pWeapon = 0;
+		if ( ++tries > 100 )
+			break;
+	}
+	return pWeapon;
 }
 
 // FUNCTION: STARFLEETOP 0x004946be

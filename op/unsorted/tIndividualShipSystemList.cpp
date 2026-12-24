@@ -20,6 +20,22 @@ void tIndividualShipSystemList::vfunction35(float param_1)
         pSystem->vfunction77(param_1);
 }
 
+// FUNCTION: STARFLEETOP 0x00453c77
+int tIndividualShipSystem::vfunction17()
+{
+    int total = 0;
+    if (field_24)
+    {
+        for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)field_24->vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)field_24->mGetNextListMember(pSystem))
+            total += pSystem->vfunction17();
+    }
+    else
+    {
+        total = vfunction10() * field_18;
+    }
+    return total;
+}
+
 // MATCH-ONLY: the adding step as one inline; the original has no body of its own for it.
 static inline void fn_00453dc4_add(tMinMaxFloat& value, float amount)
 {
@@ -171,10 +187,22 @@ float tIndividualShipSystemList::vfunction30( float param_1, float* param_2, flo
 float tIndividualShipSystemList::vfunction32(int param_1)
 {
     if (param_1 == 0)
-        return m510.m18;
+        return m510;
     else if (param_1 == 2)
-        return m480.m18;
+        return m480;
     else if (param_1 == 3)
-        return m4c8.m18;
+        return m4c8;
     return 0.0f;
+}
+
+// HYPOTHESIS: slot 28; the local names. m4ec and m410 get the number, m510 and m434 five more.
+// FUNCTION: STARFLEETOP 0x004542c4
+void tIndividualShipSystemList::vfunction28(int param_1)
+{
+    float value = (float)param_1;
+    (&m4ec)->vfunction4(value);
+    float raised = (float)(param_1 + 5);
+    (&m510)->vfunction4(raised);
+    (&m410)->vfunction4(value);
+    (&m434)->vfunction4(raised);
 }

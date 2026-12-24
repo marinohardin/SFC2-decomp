@@ -587,12 +587,14 @@ extern char g_0079c080[][12][4];
 // FUNCTION: STARFLEETOP 0x0043e870
 float tSensorGroupSystem::fn_0043e870(float param_1, int param_2)
 {
-    int column = field_84->fn_0043da08();
-    fn_0043e366_part* part = field_84;
+    fn_0043e366_part*& part = field_84;
+    int column = part->fn_0043da08();
     char value = g_0079c080[part->vfunction11() - part->vfunction10()][column][0];
     if (!field_18c)
         param_1 += param_1;
-    return value * 10 + param_1;
+    float total = value * 10;
+    total += param_1;
+    return total;
 }
 
 // HYPOTHESIS: a byte table laid out like g_0079c080; 0x0043e8da reads the first byte of an

@@ -17,12 +17,33 @@ void fn_004d357b( long arg1, long arg2, long arg3 );
 class tMultiPlasmaPanel : public tMultiplePanel
 {
 public:
+	virtual void vfunction4();							// slot 3, 0x00495804
 	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7
 
 	unsigned char field_14;		// HYPOTHESIS: which of the plasma radios the panel uses
 };
+
+// FUNCTION: STARFLEETOP 0x00495804
+void tMultiPlasmaPanel::vfunction4()
+{
+	if ( field_08 )
+	{
+		fn_004d3331( field_08 );
+		if ( field_14 )
+		{
+			fn_004d3340( "PlasmaRadio" );
+			fn_004d3331( "PlasmaIRadio" );
+		}
+		else
+		{
+			fn_004d3340( "PlasmaIRadio" );
+			fn_004d3331( "PlasmaRadio" );
+		}
+		vfunction7();
+	}
+}
 
 // The first weapon's torpedo type is numbered 1 to 4 and the other weapons' 4 to 1, as in the
 // original.

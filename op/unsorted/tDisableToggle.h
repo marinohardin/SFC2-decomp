@@ -11,6 +11,17 @@
 
 class tAsset;
 
+// HYPOTHESIS: the class 0x0068a440 builds, 0x3c bytes: a tString first, then words the
+// constructor clears or sets. Neither the exe nor the SDK names it.
+class fn_0068a440_Object
+{
+public:
+	fn_0068a440_Object();	// 0x0068a440
+
+	tString field_0;
+	unsigned char field_28[ 0x3c - 0x28 ];
+};
+
 // The constructor (0x004c933b) runs tValueBtn's (0x004c178f), builds +0x17c (0x0068a440), the
 // tString at +0x1b8 (0x006230d0) and the member at +0x1e4 (0x005298a6), clears +0x1e0 and stores
 // both vftables. The destructor (0x004c93c0) destroys +0x1e4 (0x004cc845), +0x1b8 and +0x17c
@@ -40,11 +51,9 @@ public:
 	// resets field_1e4 (0x004cc845) and clears field_1e0.
 	virtual void vfunction49( const char *text );
 
-	// HYPOTHESIS: with the 0x14 bytes after it, an object of 0x3c bytes whose class is not known:
 	// 0x0068a440 builds a tString, then clears the words at +0x28, +0x30, +0x34 and the short at
 	// +0x38 and sets +0x2c to 0x80000000; the destructor destroys it as a tString.
-	tString field_17c;
-	unsigned char field_1a4[ 0x1b8 - 0x1a4 ];
+	fn_0068a440_Object field_17c;
 	tString field_1b8;	// the message while disabled
 	char field_1e0;	// disabled: vfunction48 and vfunction49 set it; HYPOTHESIS: a char, tested with cmp byte, 0 (not a bool)
 	unsigned char field_1e1[ 3 ];	// the destructor finds the member below at +0x1e4

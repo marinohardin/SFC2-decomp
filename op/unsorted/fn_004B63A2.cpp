@@ -1,4 +1,12 @@
 #include "unsorted/tGLPixFmt.h"
+#include "unsorted/tState_Tactical.h"
+
+// The constructor of the static object at 0x00919f00.
+// FUNCTION: STARFLEETOP 0x004b63c2
+fn_00919f00_object::fn_00919f00_object()
+	: field_60( (eTypeface)0xcb, (eFontStyle)1, (ePointSize)8 )
+{
+}
 
 // HYPOTHESIS: the game's out-of-line copy of the SDK library's colour packing (0x006b0b00).
 // FUNCTION: STARFLEETOP 0x004b65af

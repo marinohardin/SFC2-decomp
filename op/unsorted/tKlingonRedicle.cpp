@@ -3,6 +3,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/tTargetRedicle.h"
+
 // HYPOTHESIS: a free function at 0x0069b0e0 returning a float on the FPU stack (a random value).
 float frand();
 
@@ -23,9 +25,32 @@ public:
 	unsigned char m00;
 	float m04;
 	float m08;
-	char m0c[0x14 - 0x0c];
+	// HYPOTHESIS: two values the reticle's constructor sets (0x0049b5c9).
+	float m0c;
+	float m10;
 	float m14;
 };
+
+// The class name and its base come from RTTI (vtable 0x007a0b84).
+class tKlingonRedicle : public tTargetRedicle
+{
+public:
+	tKlingonRedicle();
+	virtual void fn_00498ebf( tEntity *entity, tView3D *view, int value );
+
+	fn_0049b67d_object field_18[3];
+};
+
+// FUNCTION: STARFLEETOP 0x0049b5c9
+tKlingonRedicle::tKlingonRedicle()
+{
+	field_18[0].m0c = 0.0f;
+	field_18[0].m10 = 0.18f;
+	field_18[1].m0c = 0.3f;
+	field_18[1].m10 = 0.45f;
+	field_18[2].m0c = 0.58f;
+	field_18[2].m10 = 0.9f;
+}
 
 // HYPOTHESIS: the constructor, at 0x0049b626: fn_0049674e's, with the second draw at +0x14.
 // FUNCTION: STARFLEETOP 0x0049b626

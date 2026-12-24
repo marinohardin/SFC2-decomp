@@ -17,6 +17,8 @@ class tSFCStatic : public tVisStateObject, public tVisNotifiee
 public:
 	tSFCStatic();	// 0x004cc0a5
 	virtual ~tSFCStatic();
+	// 0x004cc40c: the notification of the tVisNotifiee part (this at +0x70).
+	virtual void vfunction1( long param_1 );
 	// 0x004cc212: tObjBase's slot 7, the draw inside the area given.
 	virtual void vfunction8( const tRect *area );
 	// HYPOTHESIS: vfunction24 sets the static's text, as 0x004c3a36 calls it.

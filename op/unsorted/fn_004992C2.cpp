@@ -61,3 +61,43 @@ void tHydranRedicle::fn_00499661( tView3D *view )
 	}
 	view->mEndPrimitive();
 }
+
+// HYPOTHESIS: the texture coordinates (left, top, right, bottom) of the large and the small mark.
+extern float g_009176a0[2][4];
+
+// FUNCTION: STARFLEETOP 0x00499887
+void tHydranRedicle::fn_00499887( tView3D *view, bool large, int sign, float x, float y )
+{
+	// MATCH-ONLY: without the casts the compiler folds the two constants into one.
+	float size = large ? (float)( g_00917624 * 0.175f ) : (float)( g_00917624 * 0.175f ) * 0.5f;
+	int i = large ? 0 : 1;
+
+	view->mVtxTexCoord( g_009176a0[i][0], g_009176a0[i][1] );
+	view->mVtxCoord( x * sign, y * sign, 0.0f );
+	view->mVtxTexCoord( g_009176a0[i][2], g_009176a0[i][1] );
+	view->mVtxCoord( ( x + size ) * sign, y * sign, 0.0f );
+	view->mVtxTexCoord( g_009176a0[i][2], g_009176a0[i][3] );
+	view->mVtxCoord( ( x + size ) * sign, ( y + size ) * sign, 0.0f );
+	view->mVtxTexCoord( g_009176a0[i][0], g_009176a0[i][3] );
+	view->mVtxCoord( x * sign, ( y + size ) * sign, 0.0f );
+}
+
+// HYPOTHESIS: the texture coordinates of a second pair of marks, laid out as the first pair's.
+extern float g_009176c0[2][4];
+
+// FUNCTION: STARFLEETOP 0x004999da
+void tHydranRedicle::fn_004999da( tView3D *view, bool large, int sign, float x, float y )
+{
+	// MATCH-ONLY: without the casts the compiler folds the two constants into one.
+	float size = large ? (float)( g_00917624 * 0.175f ) : (float)( g_00917624 * 0.175f ) * 0.5f;
+	int i = large ? 0 : 1;
+
+	view->mVtxTexCoord( g_009176c0[i][0], g_009176c0[i][1] );
+	view->mVtxCoord( x * sign, y * sign, 0.0f );
+	view->mVtxTexCoord( g_009176c0[i][2], g_009176c0[i][1] );
+	view->mVtxCoord( ( x + size ) * sign, y * sign, 0.0f );
+	view->mVtxTexCoord( g_009176c0[i][2], g_009176c0[i][3] );
+	view->mVtxCoord( ( x + size ) * sign, ( y + size ) * sign, 0.0f );
+	view->mVtxTexCoord( g_009176c0[i][0], g_009176c0[i][3] );
+	view->mVtxCoord( x * sign, ( y + size ) * sign, 0.0f );
+}

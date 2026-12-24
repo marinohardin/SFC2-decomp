@@ -159,17 +159,17 @@ void fn_0047f621()
 
 #include <string.h>
 
-// HYPOTHESIS: owner class unknown; the std::string member sits at 0x20.
-class c_0047f6b1_Owner
-{
-public:
-    void fn_0047f6b1();
+#include "unsorted/c_0047f6b1_Owner.h" // empty lines keep the line numbers
 
-    char pad_000[0x20];
-    std::string m_20;
-    char pad_030[0x74];
-    char m_a4;
-};
+
+
+
+
+
+
+
+
+
 
 extern const char *g_0084a4c8;
 extern char g_008930a4[];

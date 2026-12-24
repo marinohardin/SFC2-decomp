@@ -55,6 +55,12 @@ tArea5Schematic::tArea5Schematic( long param_1 )
 	vfunction4();
 }
 
+// FUNCTION: STARFLEETOP 0x004a6325
+// FUNCTION: STARFLEETOP 0x004a6341
+tArea5Schematic::~tArea5Schematic()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x004a6360
 void tArea5Schematic::vfunction2( c_0046aa10_message *msg )
 {
@@ -111,6 +117,16 @@ void tArea5Schematic::vfunction2( c_0046aa10_message *msg )
 		m_118->vfunction15( msg->m_04 );
 		break;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004a64cd
+void tArea5Schematic::vfunction7()
+{
+	m_15c = m_118->vfunction7();
+	// HYPOTHESIS: m_10 is the parent control; its class is not known, only the short at 0x3c.
+	if ( *(short *)(m_10 + 0x3c) >= 0 )
+		tSchematicPanel::vfunction7();
+	m_11c.fn_00671880( m_118 );
 }
 
 // FUNCTION: STARFLEETOP 0x004a6505

@@ -11,6 +11,7 @@
 
 // Defined in unsorted/fn_004D3143.cpp; sets the value of the control with the given id.
 long fn_004d33a8( long arg1, long arg2 );
+long fn_004d338b( long arg1 );
 
 // vtable 0x007a05e4: tArea6Panel's slots 4 and 6 overridden (slot 4 0x004908a3). The weapon
 // at +4 is a drone rack here, whose long at +0x474 is the one read.
@@ -18,6 +19,7 @@ class tMissilePanel : public tArea6Panel
 {
 public:
 	tMissilePanel( tDroneRack *rack );					// 0x004906f8
+	virtual void vfunction5( int *p );					// slot 4, 0x004908a3
 	virtual void vfunction7();							// slot 6
 };
 
@@ -66,4 +68,18 @@ void tMissilePanel::vfunction7()
 	case 3:
 		fn_004d3340( "A6_Missilegauge4" );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004908a3
+void tMissilePanel::vfunction5( int *p )
+{
+	if( *p != 0x1009e )
+		return;
+	long on = fn_004d338b( 0x1009e );
+	tDroneRack *rack = static_cast<tDroneRack *>( field_04 );
+	if( !on )
+		rack->field_478 = 1;
+	else
+		rack->field_478 = 0;
+	static tObject_0040ce21 marker( "A6 Drones Option" );
 }

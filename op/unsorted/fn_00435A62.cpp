@@ -3,13 +3,12 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: a global at 0x008ff168 of an unnamed class; its constructor 0x00435af6 and destructor 0x00435ba2 are out of line.
-class fn_00435af6_Object
-{
-public:
-	fn_00435af6_Object();
-	~fn_00435af6_Object();
-};
+#include "unsorted/fn_00435af6_Object.h"
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x00435ae0
 // FUNCTION: STARFLEETOP 0x00435ad6
 fn_00435af6_Object g_008ff168;

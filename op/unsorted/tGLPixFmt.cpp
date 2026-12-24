@@ -1,6 +1,13 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tGLPixFmt.cpp
-// Functions: 0x004b6463 to 0x004b6463, 1 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#define TUNIFONT_DTOR_OUT_OF_LINE    // MATCH-ONLY: see Tiger/tUniFont.h
+#include "unsorted/tState_Tactical.h"
+
+// The destructor of the static object at 0x00919f00; the sprite's destructor is inlined.
+// FUNCTION: STARFLEETOP 0x004b6463
+fn_00919f00_object::~fn_00919f00_object()
+{
+	fn_004b6642();
+}

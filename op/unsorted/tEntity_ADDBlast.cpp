@@ -12,6 +12,9 @@ extern double g_00c7c148;
 extern float g_00797418;
 extern tEntityMgr g_008e1060;
 tFx_MineBlast *fn_004fe786(float aValue);
+tFx_ADDBlast *fn_004ecc82(float aValue);
+// HYPOTHESIS: the double at 0x00797408, a factor on the growth time.
+extern double g_00797408;
 
 void fn_0040ed22(tSFCStream &s, unsigned char mode);
 void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
@@ -25,6 +28,7 @@ void fn_0040e691(tSFCStream &s);
 class tEntity_ADDBlast : public tEntity
 {
 public:
+	tEntity_ADDBlast();
 	virtual ~tEntity_ADDBlast();
 	virtual void vfunction3();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
@@ -43,6 +47,21 @@ public:
 	tID field_0xa0;	// HYPOTHESIS: the entity that fired, passed as the damage's source
 	int field_0xa4;	// HYPOTHESIS: a 4-byte value; slot 25 stores its argument here
 };
+
+// MATCH-ONLY: the local holding the time gives the original's order of the return value's
+// load and the last store.
+// FUNCTION: STARFLEETOP 0x00420dce
+tEntity_ADDBlast::tEntity_ADDBlast()
+{
+	fClassification |= 0x80;
+	field_0x90 = fn_004ecc82(g_00797418 * g_00797408);
+	if (field_0x90)
+		fRadius = field_0x90->vfunction14();
+	field_0x94 = 0;
+	double now = g_00c7c148;
+	field_0x88 = now;
+	field_0x98 = 0.0f;
+}
 
 // FUNCTION: STARFLEETOP 0x00420e46
 int tEntity_ADDBlast::vfunction18()

@@ -10,7 +10,13 @@ enum ePointSize {};
 class tUniFont {
 public:
     tUniFont(eTypeface, eFontStyle, ePointSize);
+    // MATCH-ONLY: 0x004b6463 calls the out-of-line copy (0x0066c390), so its unit asks for the
+    // declaration alone; every other unit expands the body.
+#ifdef TUNIFONT_DTOR_OUT_OF_LINE
+    virtual ~tUniFont();
+#else
     virtual ~tUniFont() {}
+#endif
     void* scalar_deleting_destructor(unsigned char);
     void mSetFontID(unsigned long);
     const tCharInfo* mGetCharInfo(unsigned short) const;

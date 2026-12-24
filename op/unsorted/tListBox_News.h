@@ -22,6 +22,8 @@ class tListBox_News_Session : public tListBox_News
 {
 public:
 	virtual bool vfunction44( c_tListBox_Base_DrawItem *draw );
+	// Slot +0x104: 0x004bd2f0, in the vftable 0x007a18e8.
+	virtual void vfunction66();
 };
 
 #endif	// tListBox_News_h

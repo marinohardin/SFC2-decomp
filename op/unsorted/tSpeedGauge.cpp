@@ -1,6 +1,7 @@
 #include "unsorted/tSpeedGauge.h"
 #include "unsorted/fn_004D3143.h"	// fn_004d35bf
 #include "Tiger/tclock.h"	// aClockPart
+#include "unsorted/tSurface.h"
 
 // FUNCTION: STARFLEETOP 0x004c447f
 tSpeedGauge::tSpeedGauge()
@@ -59,4 +60,13 @@ void tSpeedGauge::vfunction30()
 		field_9 = 1;
 		fn_0045f4c2();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004c46df
+void tSpeedGauge::vfunction8( const tRect *area )
+{
+	if ( field_9 )
+		tGauge::vfunction8( area );
+	else if ( field_14 && area && field_4C )
+		field_14->fn_00675280( (c_tScrollBar_FieldA8 *)field_4C, field_3C.x, field_3C.y, area, 0, 1 );
 }

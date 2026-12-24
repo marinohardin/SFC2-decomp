@@ -258,12 +258,13 @@ int tObject_0090be60::fn_004276e4( int aIndex, int aValue, int aArg )
 // HYPOTHESIS: the layout is that of the library's vector of four-byte values (allocator,
 // first, last, end): 0x0042772f is its push_back and 0x00427883 its insert of a count of
 // copies. Neither has a caller in this unit, so they are written as members of this class.
+struct fn_00427883_entry;
+
 class tObject_0042772f
 {
 public:
 	void fn_0042772f( const int& aArg );
 	void fn_00427883( int *aPos, unsigned int aCount, const int& aValue );
-	unsigned int fn_size() const;
 	char pad00[0x4];
 	int *field_0x4;
 	int *field_0x8;
@@ -306,89 +307,72 @@ std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension
 	_First = 0, _Last = 0, _End = 0;
 }
 
-// MATCH-ONLY: the library vector's helpers (_Ucopy, _Ufill, _Allocate, fill, copy_backward,
-// _Destroy, deallocate, size), which the
-// original inlines into 0x00427883; written for this class, unclaimed.
-inline int *fn_copyConstruct( int *aFirst, int *aLast, int *aDest )
+// tPlayingTeamInfo is declared in unsorted/tPlayingTeamInfo.h.
+#include "unsorted/tPlayingTeamInfo.h"
+
+// MATCH-ONLY: declared here so that the library's _Construct stays a call (0x00427a8a, below).
+namespace std
 {
-	for (; aFirst != aLast; ++aDest, ++aFirst)
-		new ((void *)aDest) int( *aFirst );
-	return aDest;
+void _Construct( tPlayingTeamInfo *_P, const tPlayingTeamInfo& _V );
 }
 
-inline void fn_fillConstruct( int *aFirst, unsigned int aCount, const int& aValue )
+// MATCH-ONLY: the library's copy constructor of the vector of tPlayingTeamInfo, written out as the
+// one at 0x00427740 is, so that it has source lines here. tPlayingTeamInfo.h declares it.
+// FUNCTION: STARFLEETOP 0x004277e3
+template<>
+std::vector< tPlayingTeamInfo >::vector( const std::vector< tPlayingTeamInfo >& _X )
+	: allocator( _X.allocator )
 {
-	for (; 0 < aCount; --aCount, ++aFirst)
-		new ((void *)aFirst) int( aValue );
+	_First = allocator.allocate( _X.size(), (void*)0 );
+	_Last = _Ucopy( _X.begin(), _X.end(), _First );
+	_End = _Last;
+}
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+std::vector< tPlayingTeamInfo >* fn_004277e3_use( const std::vector< tPlayingTeamInfo >& v )
+{
+	return new std::vector< tPlayingTeamInfo >( v );
 }
 
-inline int *fn_allocate( int aCount )
+// The library's vector::insert( iterator, size_type, const T& ), which the push_back above calls
+// under the name of a member of tObject_0042772f.
+// HYPOTHESIS: the element's type is not known; it is four bytes.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00427883
+template<> void std::vector< fn_00427883_entry* >::insert( iterator _P, size_type _M, fn_00427883_entry* const& _X )
 {
-	if (aCount < 0)
-		aCount = 0;
-	return (int *)operator new( (unsigned int)aCount * sizeof(int) );
-}
-
-inline void fn_fill( int *aFirst, int *aLast, const int& aValue )
-{
-	for (; aFirst != aLast; ++aFirst)
-		*aFirst = aValue;
-}
-
-inline int *fn_copyBackward( int *aFirst, int *aLast, int *aDest )
-{
-	while (aFirst != aLast)
-		*--aDest = *--aLast;
-	return aDest;
-}
-
-inline void fn_destroy( int *aFirst, int *aLast )
-{
-	for (; aFirst != aLast; ++aFirst)
-		;
-}
-
-inline void fn_deallocate( void *aPointer, unsigned int )
-{
-	operator delete( aPointer );
-}
-
-inline unsigned int tObject_0042772f::fn_size() const
-{
-	return field_0x4 == 0 ? 0 : field_0x8 - field_0x4;
-}
-
-// HYPOTHESIS: the library's vector insert of aCount copies of aValue at aPos.
-// Unclaimed: 0x00427883 is called from 0x005bc138 under another declaration; claimed again once the two are one.
-void tObject_0042772f::fn_00427883( int *aPos, unsigned int aCount, const int& aValue )
-{
-	if ((unsigned int)(field_0xc - field_0x8) < aCount)
+	if( _End - _Last < _M )
 	{
-		unsigned int n = fn_size() + (aCount < fn_size() ? fn_size() : aCount);
-		int *s = fn_allocate( n );
-		int *q = fn_copyConstruct( field_0x4, aPos, s );
-		fn_fillConstruct( q, aCount, aValue );
-		fn_copyConstruct( aPos, field_0x8, q + aCount );
-		fn_destroy( field_0x4, field_0x8 );
-		fn_deallocate( field_0x4, field_0xc - field_0x4 );
-		field_0xc = s + n;
-		field_0x8 = s + fn_size() + aCount;
-		field_0x4 = s;
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
 	}
-	else if ((unsigned int)(field_0x8 - aPos) < aCount)
+	else if( _Last - _P < _M )
 	{
-		fn_copyConstruct( aPos, field_0x8, aPos + aCount );
-		fn_fillConstruct( field_0x8, aCount - (field_0x8 - aPos), aValue );
-		fn_fill( aPos, field_0x8, aValue );
-		field_0x8 += aCount;
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
 	}
-	else if (0 < aCount)
+	else if( 0 < _M )
 	{
-		fn_copyConstruct( field_0x8 - aCount, field_0x8, field_0x8 );
-		fn_copyBackward( aPos, field_0x8 - aCount, field_0x8 );
-		fn_fill( aPos, aPos + aCount, aValue );
-		field_0x8 += aCount;
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
 	}
+}
+
+// MATCH-ONLY: VC6 emits the specialization above only in a unit that uses it.
+void fn_emit_00427883( std::vector< fn_00427883_entry* > *aVector, fn_00427883_entry *aEntry )
+{
+	aVector->insert( aVector->end(), 1, aEntry );
 }
 
 // tShip and the member types its copy constructor copies are declared in unsorted/tShip.h.

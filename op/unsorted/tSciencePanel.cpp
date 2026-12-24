@@ -12,24 +12,38 @@
 #include "unsorted/tProbeSystem.h"
 #include "unsorted/tScienceOfficerSystem.h"
 #include "unsorted/tShipSystems.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/fn_00c7c120_Object.h"
 
 long fn_004d338b( long arg1 );
 long fn_004d33a8( long arg1, long arg2 );
 
 extern tEntityMgr g_008e1060;
 
-// HYPOTHESIS: layout recovered from the functions below only; the constructor (0x0048cc23) and
-// 0x0048ce28 are not written yet.
+// HYPOTHESIS: layout recovered from the functions below only.
 class tSciencePanel : public tArea3Panel
 {
 public:
+	tSciencePanel();
 	virtual void vfunction3( int *param_1 );
 	virtual void vfunction4();	// 0x0048ce28
 	virtual void vfunction5();
 
 	int m_n08;	// HYPOTHESIS: the panel's kind, as in the other panels
 	tEntityShip *m_p0c;	// HYPOTHESIS: the ship the panel shows
+	double m_d10;	// HYPOTHESIS: the time of the next update
 };
+
+// FUNCTION: STARFLEETOP 0x0048cc23
+tSciencePanel::tSciencePanel()
+{
+	m_n08 = 3;
+	m_psz04 = "A3_SCIENCE";
+	// The original reads the ship before anything has set it.
+	vfunction5();
+	fn_004d3331( m_psz04 );
+	m_d10 = 0.0;
+}
 
 // Handles a click on one of the panel's controls; the argument points at the control's id.
 // HYPOTHESIS: slot 98 of the ship's systems returns its probe system, slot 79 its helm officer.
@@ -100,6 +114,25 @@ void tSciencePanel::vfunction5()
 				tString name( *officer->vfunction106() );
 				fn_004d3179( "A3_ScienceName", name );
 			}
+		}
+	}
+}
+
+// The panel's periodic update: it follows the ship the player controls.
+// FUNCTION: STARFLEETOP 0x0048ce28
+void tSciencePanel::vfunction4()
+{
+	const double &now = g_00c7c120.fn_inline_28();
+	if( now - m_d10 >= 201234.0 )
+	{
+		fn_0090be9c_type *pRate = g_0090be9c;
+		m_d10 = (double)pRate->vfunction7() / (double)pRate->field_20 * 109991.0 + now;
+
+		tEntityShip *ship = (tEntityShip *) g_008e1060.mGetPlayersControledEntity();
+		if( ship != m_p0c )
+		{
+			m_p0c = ship;
+			vfunction5();
 		}
 	}
 }

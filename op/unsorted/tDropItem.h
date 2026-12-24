@@ -12,13 +12,6 @@
 
 class tDropList;
 
-// MATCH-ONLY: makes the member's cleanup, 0x004ce434, run as a member destructor.
-class fn_004c2095_member : public t_004ce434
-{
-public:
-	~fn_004c2095_member() { fn_004ce434(); }
-};
-
 // HYPOTHESIS: the class is not known; it is the one fn_004c229e_owner.h describes (0x004c229e is
 // called on it), declared here with its constructor and destructor.
 // MATCH-ONLY: a twin of tDropItem.cpp's fn_004c2095_object, whose destructor is the out-of-line

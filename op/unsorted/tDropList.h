@@ -11,15 +11,27 @@
 
 #include "unsorted/tValueBtn.h"
 #include "unsorted/fn_004c229e_owner.h"
+#include "unsorted/fn_005717f7_vector.h"
 
 class tAsset;
 class tDropItem;
+
+// MATCH-ONLY: a vector of items that is destroyed through the one destructor the linker left for
+// every vector of pointers (0x00571a7a), with the library members the list's functions use.
+struct tDropList_Items : public fn_005717f7_vector
+{
+	typedef tDropItem **iterator;
+	iterator begin() { return (iterator)m_first; }
+	iterator end() { return (iterator)m_last; }
+	unsigned int size() const { return m_first == 0 ? 0 : (tDropItem **)m_last - (tDropItem **)m_first; }
+};
 
 class tDropList : public tValueBtn
 {
 public:
 	tDropList();	// 0x004c16ef
-	virtual ~tDropList();	// 0x004c19c7; the deleting form is 0x004c19ab
+	// No destructor is declared: the compiler's (0x004c19c7, the deleting form 0x004c19ab) stores
+	// no vtable pointer.
 
 	// Slots 1 to 36 are tObjBase's; the slot n of the vftable is vfunction(n+1). Slots 37 to 47
 	// are tControl's (tControl.h); only the ones tDropList overrides are declared again.
@@ -47,7 +59,7 @@ public:
 
 	// HYPOTHESIS: the items while the list is open: 0x004c1b21 deletes them (slot 3 with 1),
 	// erases them (0x00425ed6) and pushes the new ones (0x00534e70).
-	std::vector< tDropItem * > field_17c;
+	tDropList_Items field_17c;
 	unsigned char field_18c;	// the list is open (0x004c1ab0 sets it, 0x004c1d76 clears it)
 	tRect field_18e;	// the closed rectangle, copied back to +0x34 by 0x004c1d76
 	int field_198;	// HYPOTHESIS: the first entry shown (0x004c1b21)

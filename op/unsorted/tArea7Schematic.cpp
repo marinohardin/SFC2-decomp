@@ -11,7 +11,9 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/fn_0090be9c_type.h"
 #include "unsorted/fn_00c7c120_Object.h"
+#include "unsorted/c_0046aa10_msg.h"
 
+extern char g_00917e74;
 tShadowShip *fn_004a6fd8( long param_1 );
 void fn_004d3592( long arg1, long arg2 );
 void fn_007364c0( char *aDest, const char *aSource );
@@ -59,6 +61,34 @@ void fn_004a6670( const char *name, const char *empty )
 {
 	strncpy( g_0084fc78, name, sizeof(g_0084fc78) );
 	strncpy( g_0084fcc0, empty, sizeof(g_0084fcc0) );
+}
+
+// FUNCTION: STARFLEETOP 0x004a6694
+void tArea7Schematic::vfunction2( c_0046aa10_message *msg )
+{
+	switch ( msg->id )
+	{
+	case 0x100f8:
+		m_0c = 1;
+		vfunction4();
+		break;
+	case 0x100f9:
+		m_0c = 2;
+		vfunction4();
+		break;
+	case 0x10107:
+		g_00917e74 = 0;
+		break;
+	case 0x10108:
+		g_00917e74 = 1;
+		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004a6654
+// FUNCTION: STARFLEETOP 0x004a66d6
+tArea7Schematic::~tArea7Schematic()
+{
 }
 
 // HYPOTHESIS: the panel's periodic update: once per interval (rescheduled from the 0x0090be9c

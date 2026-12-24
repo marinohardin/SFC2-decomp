@@ -11,6 +11,7 @@ class fn_004d3609_record;
 
 fn_004d3ef7_object* fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
 void fn_004d3306( long arg1 );
+bool fn_004d31b2( long arg1, long arg2 );
 void fn_004d3609( fn_004d3609_record* arg1, long arg2, long arg3 );
 void fn_004d37d3( long arg1, long arg2 );
 void fn_007364c0( char* aDest, const char* aSource );
@@ -18,28 +19,31 @@ void fn_007364d0( char* aDest, const char* aSource );
 // HYPOTHESIS: names indexed by the value tShadowShip's slot 3 returns; the last,
 // 43, is "UNKNOWN".
 extern char* g_0083d2a0[];
+// HYPOTHESIS: a control name; its text is not known here.
+extern char g_00843fa4[];
 
 #include "unsorted/tSchematicPanel.h"
 #include "unsorted/tShadowBase.h"
 
+// FUNCTION: STARFLEETOP 0x004a5d40
+tSchematicPanel::tSchematicPanel()
+{
+	m_04 = -1;
+	m_0c = 0;
+	m_08 = -2;
+	m_10 = 0;
+	m_114 = false;
+	m_115 = false;
+	fn_004d31b2((long) g_00843fa4, 0);
+	fn_004d3340(g_00843fa4);
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x004a5dc6
+tSchematicPanel::~tSchematicPanel()
+{
+	fn_004d3306((long) g_00843fa4);
+	delete m_118;
+}
 
 // FUNCTION: STARFLEETOP 0x004a5e32
 void tSchematicPanel::vfunction4()

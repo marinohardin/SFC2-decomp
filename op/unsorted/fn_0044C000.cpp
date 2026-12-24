@@ -1049,15 +1049,29 @@ void tShipSystemsExt::vfunction129( float param_1 )
 	}
 }
 
+// MATCH-ONLY: vfunction130's upper limit, read through an inline and a view of the float at
+// m6f0; the plain test loads the limit first and does not read it again for the call. The
+// original has no body for either.
+struct fn_0044cdbc_bound
+{
+	float value;
+	float get() const { return value; }
+};
+
+static inline void fn_0044cdbc_limit( tMinMaxFloat* value, const tMinMaxFloat& current, const fn_0044cdbc_bound* maximum )
+{
+	if ( current > maximum->value )
+	{
+		value->vfunction3( maximum->get() );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0044cdbc
 void tShipSystemsExt::vfunction130( float param_1 )
 {
 	tMinMaxFloat* value = &m718;
 	value->vfunction3( param_1 );
-	if ( *value > m6f0 )
-	{
-		value->vfunction3( m6f0 );
-	}
+	fn_0044cdbc_limit( value, m718, (const fn_0044cdbc_bound*)&m6f0 );
 	// HYPOTHESIS: the exe tests m6ec here, not m718's value.
 	if ( m6ec < 0.0f )
 	{

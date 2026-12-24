@@ -25,6 +25,13 @@ tFlashWeaponButton::tFlashWeaponButton()
 	field_40 |= 8;
 }
 
+// The implicit destructor of tFlashWeaponButton.
+// FUNCTION: STARFLEETOP 0x004c9d9c ??1tFlashWeaponButton@@UAE@XZ
+
+// MATCH-ONLY: the base destructor is not expanded here, so this destructor stores the vftables
+// and VC6 emits the deleting destructor.
+#pragma inline_depth(0)
+
 // MATCH-ONLY: the class's destructor adds no code: the scalar deleting destructor calls
 // ~tWeaponButtonBase directly. It is written out empty so that VC6 emits the deleting destructor
 // (HYPOTHESIS: the original's was implicit or empty in the class).
@@ -32,3 +39,4 @@ tFlashWeaponButton::tFlashWeaponButton()
 tA3WeaponButton::~tA3WeaponButton()
 {
 }
+#pragma inline_depth()

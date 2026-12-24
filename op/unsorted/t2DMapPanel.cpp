@@ -4,6 +4,10 @@
 #include "unsorted/tArea3Panel.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/t2DMapControl.h"
+#include "unsorted/fn_0090be9c_type.h"
+
+// HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
+extern double g_00c7c148;
 
 // HYPOTHESIS: the type; t2DMapControl's destructor clears it, so it is likely the map control.
 extern int g_00916f74;
@@ -24,6 +28,7 @@ public:
 	double m_18;
 };
 
+// FUNCTION: STARFLEETOP 0x0048dd63
 t2DMapPanel::t2DMapPanel()
 {
 	m_08 = 7;
@@ -64,4 +69,18 @@ void t2DMapPanel::vfunction3(int *param_1)
 		}
 		break;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0048de82
+void t2DMapPanel::vfunction4()
+{
+	double now = g_00c7c148;
+	if (now - m_18 < 201234.0)
+		return;
+
+	fn_0090be9c_type *pRate = g_0090be9c;
+	m_18 = (double)pRate->vfunction7() / (double)pRate->field_20 * 109991.0 + now;
+
+	if (g_00916f74)
+		((t2DMapControl *) g_00916f74)->fn_004cedb0();
 }

@@ -15,7 +15,8 @@ struct tNetMsg_kGetPercentAtMark_Trigger: public tNetMsg
 	// like tNetMsg_kClearPreviousStoresTrigger::fn_004422a5 it runs locally or sends the message on.
 	void fn_00443169( int a, int b, unsigned char c );
 	// HYPOTHESIS: the local half takes only the first argument (one push before the call).
-	void fn_0044337b( int a );
+	// It returns a value: 0x00443089 and 0x004430f9 pass its eax on.
+	int fn_0044337b( int a );
 
 	int field_0x4;
 	int field_0x8;

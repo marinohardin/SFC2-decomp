@@ -41,16 +41,16 @@ void fn_0047d51f_owner::fn_0047d51f()
 	tThreadPool::Instance()->SetTimeBlockSize( 99999999 );
 }
 
-// HYPOTHESIS: the owner is unknown; only the floats and dwords at +0xe28 and +0xe2c are evidenced.
-class fn_0047d56b_owner
-{
-public:
-	void fn_0047d56b();
+#include "unsorted/fn_0047d56b_owner.h" // empty lines keep the line numbers
 
-	char	pad00[0xe28];
-	float	m_e28;
-	int32u	m_e2c;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0047d56b
 void fn_0047d56b_owner::fn_0047d56b()
@@ -258,17 +258,17 @@ public:
 
 extern fn_0047db81_elem * g_0090e008;
 
-// HYPOTHESIS: the owner is unknown; only the flags at +0xe24 and +0xe26 are evidenced.
-class fn_0047db81_owner
-{
-public:
-	void fn_0047db81();
+#include "unsorted/fn_0047db81_owner.h" // empty lines keep the line numbers
 
-	char	pad00[0xe24];
-	bool	m_e24;
-	bool	m_e25;
-	bool	m_e26;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0047db81
 void fn_0047db81_owner::fn_0047db81()

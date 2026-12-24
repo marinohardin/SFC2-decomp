@@ -58,10 +58,18 @@ tMouseMgr_Base *tMouseMgr_Base::scalar_deleting_destructor(unsigned char flags)
 #include "Tiger/tatomic.h"
 // FUNCTION: STARFLEETOP 0x0040bd95
 // FUNCTION: STARFLEETOP 0x0040bdb1
-tMouseMgr_Ex::~tMouseMgr_Ex()
+inline tMouseMgr_Ex::~tMouseMgr_Ex()
 {
     mDone();
 }
+// MATCH-ONLY: the destructor is inline (tSfcMouseMgr_Ex expands it); this exists only to make this
+// unit emit it and its scalar deleting destructor; not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_0040bdb1()
+{
+    tMouseMgr_Ex mgr;
+}
+#pragma inline_depth()
 // FUNCTION: STARFLEETOP 0x0040bd8d
 void tMouseMgr_Ex::tTimer::fn_0040bd8d()
 {

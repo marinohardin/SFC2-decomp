@@ -22,6 +22,18 @@ public:
 	virtual void vfunction11();
 };
 
+// The vftable the body stores, 0x007978fc, is tEntity_Seeker's: this is that class's destructor.
+// HYPOTHESIS: the int tEntity_Weapon keeps at +0x1f0 is the object declared above.
+// FUNCTION: STARFLEETOP 0x004203f5
+tEntity_Seeker::~tEntity_Seeker()
+{
+	fn_004204b2_Object *object = (fn_004204b2_Object *)field_0x1f0;
+	if (object)
+		object->vfunction11();
+	if (*(int *)field_0x1bc == 0x33)
+		fn_0041f016();
+}
+
 // FUNCTION: STARFLEETOP 0x004204b2
 void tEntity_HellboreSeeker::vfunction5()
 {

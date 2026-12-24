@@ -29,16 +29,17 @@ public:
 	// vftable 0x0079e0e0 slots 1 and 2 (0x00450efe, 0x00450f94).
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
-	// HYPOTHESIS: slot 3 (0x00450fef); its signature is not known.
-	virtual	void vfunction4();
+	// HYPOTHESIS: slot 3 (0x00450fef); its name is not known.
+	virtual	bool vfunction4();
 
 	// HYPOTHESIS: says whether the four arrays equal another state's (0x00450e9c compares them
 	// byte by byte); 0x00450eed returns the opposite.
 	bool fn_00450e9c( const tDamageState& other ) const;
 	bool fn_00450eed( const tDamageState& other ) const;
 	// HYPOTHESIS: takes over another state's values; tShipSystemMask's copy constructor
-	// (0x004456a1) calls it as it calls tOfficerList's assignment.
-	void fn_00450e41( const tDamageState& source );
+	// (0x004456a1) calls it as it calls tOfficerList's assignment. It returns this object
+	// (0x00450e41 keeps it in eax).
+	tDamageState& fn_00450e41( const tDamageState& source );
 
 	// HYPOTHESIS: four arrays of 25 bytes; 0x00450e9c walks field_0xc and field_0x25 in one
 	// loop and field_0x3e and field_0x57 in a second.
@@ -58,7 +59,6 @@ class tOfficer : public nDataStore::tStreamable
 public:
 	// body at 0x004525e8
 	tOfficer();
-	tOfficer( const tOfficer& source );
 	virtual	~tOfficer();
 
 	// 0x00452637: copies the string and the three dwords, not tStreamable's members.

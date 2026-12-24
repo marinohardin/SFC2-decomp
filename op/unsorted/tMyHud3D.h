@@ -15,6 +15,7 @@ class tObject_004b1ed5_arg;
 class tMyHud3D: public tHud3D
 {
 public:
+	tMyHud3D();
 	virtual ~tMyHud3D();
 	virtual void vfunction2(tObject_004b0a39_entity *aEntity, tObject_00413ac3_arg *aView);
 	virtual void vfunction3(tObject_004b0a39_entity *aEntity, tObject_00413ac3_arg *aView);
@@ -42,7 +43,9 @@ public:
 
 	// HYPOTHESIS: an int; vfunction2 draws only while it is at least 1.
 	int field_0x4;
-	char field_0x8[0x8];
+	// HYPOTHESIS: a flag and an int the constructor sets to 0 and -1.
+	char field_0x8;
+	long field_0xc;
 	// HYPOTHESIS: the point of the last entity vfunction6 drew a marker for (its fPoint7A).
 	tPoint3 field_0x10;
 

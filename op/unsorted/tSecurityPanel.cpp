@@ -18,6 +18,7 @@
 #include "unsorted/tHitNRunBtn.h"
 #include "unsorted/tTallyGroup.h"
 #include "unsorted/tVisGroup.h"
+#include "unsorted/tPushToggle.h"
 #include "Tiger/tstring.h"
 
 class fn_004d3ef7_object;
@@ -140,6 +141,21 @@ tSecurityPanel::tSecurityPanel()
 	m_pc4 = fn_0048d11f( "A3_HITANDRUNPAUSE", g_00916f54 );
 	vfunction2();
 	m_dc8 = 0.0;
+}
+
+// Returns the parent's first child that is a push toggle. HYPOTHESIS: the name is turned into a
+// string and not looked at.
+// FUNCTION: STARFLEETOP 0x0048d11f
+tVisObject *fn_0048d11f( const char *pszName, tVisObject *pParent )
+{
+	tString name( pszName );
+	for( tObjBase *child = pParent->field_24; child; child = child->field_04 )
+	{
+		tPushToggle *toggle = dynamic_cast<tPushToggle *>( child );
+		if( toggle )
+			return toggle;
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0048d183

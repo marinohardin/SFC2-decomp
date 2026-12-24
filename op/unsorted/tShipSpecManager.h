@@ -13,6 +13,7 @@
 class tShipSpecManager : public tDynamicMemoryFreeList
 {
 public:
+	tShipSpecManager();
 	virtual ~tShipSpecManager();
 
 	// 0x00407a31: finds a file by name in a directory next to the program's and loads the

@@ -13,6 +13,7 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tObject_0096ed60.h"
+#include "unsorted/C_00c3a80c.h"
 
 bool fn_0046a62d( char *name );
 void fn_0046a741();
@@ -31,6 +32,8 @@ extern char g_0083f050[];
 // 0x00495fb6 binds eight name/group pairs followed by eight string values.
 extern const char *g_0084eb28[8][2];
 extern const char *g_0084eb68[8];
+// The third argument 0x00495df7 hands to fn_004d31ed.
+extern char g_0084eb88[];
 
 // HYPOTHESIS: derives from tGameState, whose slots 2, 3 and 12 this class overrides, and adds slots
 // 19 and 20; only the members the recovered bodies need are declared.
@@ -38,6 +41,7 @@ class tState_EndSkirmish : public tGameState
 {
 public:
 	tState_EndSkirmish();
+	virtual bool vfunction2();					// slot 1, 0x00495df7
 	virtual void vfunction3();					// slot 2, 0x00495e90
 	virtual bool vfunction4();					// slot 3, 0x00495e6d
 	virtual char *vfunction13();				// slot 12, 0x00495df1
@@ -53,6 +57,21 @@ public:
 char *tState_EndSkirmish::vfunction13()
 {
 	return "EndSkirmish";
+}
+
+// FUNCTION: STARFLEETOP 0x00495df7
+bool tState_EndSkirmish::vfunction2()
+{
+	vfunction20();
+	if ( g_00c3a80c )
+		((C_0060c1c7 *)g_00c3a80c)->fn_0060c1c7();
+	m_0c = "debriefing";
+	fn_004d31ed( m_0c, 1, g_0084eb88, 640, 480 );
+	if ( g_00c3a80c )
+		g_00c3a80c->fn_0060c51d( true );
+	gObject_0096ed60.fn_0052bf32();
+	fn_004d34c5( 0x10006, !gObject_0092deb4->vfunction29() );
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x00495e6d

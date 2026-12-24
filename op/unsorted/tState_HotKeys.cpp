@@ -9,6 +9,8 @@
 #include "unsorted/Object_004c5b85.h"
 #include "unsorted/fn_00510a85_object.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/tValueBase.h"
+#include "Tiger/tstring.h"
 
 // HYPOTHESIS: derives from tGameState, as the other states do; only the slots recovered here
 // are declared.
@@ -17,6 +19,7 @@ class tState_HotKeys : public tGameState
 public:
 	tState_HotKeys();
 	virtual void vfunction3();	// slot 2
+	virtual bool vfunction4();	// slot 3
 	virtual char *vfunction13();	// slot 12
 
 	// HYPOTHESIS: the return types.
@@ -38,6 +41,35 @@ char *tState_HotKeys::vfunction13()
 	return "HotKeys";
 }
 
+// HYPOTHESIS: a list of names that a zero ends, one for each binding from 0x10004 on.
+extern const char *g_00845c00[];
+
+int fn_0046b18d( int key );
+void fn_004b3055();
+
+// FUNCTION: STARFLEETOP 0x0046b0f7
+void tState_HotKeys::fn_0046b0f7()
+{
+	if ( !g_00919b44 )
+	{
+		fn_004b3055();
+		if ( !g_00919b44 )
+			return;
+	}
+
+	for ( int i = 0; g_00845c00[i] != 0; i++ )
+	{
+		int key = fn_0046b18d( i + 0x10004 );
+		if ( key )
+		{
+			const char *text = (const char *)( (Object_004c5b85 *)g_00919b44 )->fn_004c5d2e( key, 0 );
+			if ( !text )
+				text = " ";
+			fn_004d3179( g_00845c00[i], text );
+		}
+	}
+}
+
 // HYPOTHESIS: a table of word pairs (key, value) that a zero key ends.
 extern int g_00845d30[][2];
 
@@ -53,12 +85,28 @@ int fn_0046b18d(int key)
 	return 0;
 }
 
+// HYPOTHESIS: 81 pairs whose first word is a control's name; g_00845c00 follows them.
+extern const char *g_0084597c[];
 extern const char g_00843f64[];	// "Options"
+
+// FUNCTION: STARFLEETOP 0x0046b1b9
+bool tState_HotKeys::vfunction4()
+{
+	for ( const char **p = g_0084597c; (int)p < (int)( g_0084597c + 162 ); p += 2 )
+		fn_004d35fa( *p );
+
+	for ( int i = 0; g_00845c00[i] != 0; i++ )
+		delete fn_004d35bf( g_00845c00[i], false );
+
+	fn_004d32c4( g_00843f64 );
+	fn_004d32c4( m_14 );
+	return true;
+}
+
 extern const char g_00846b7c[];	// "OptionsTabs"
 
 char fn_0046a713();
 void fn_004b2fe6();
-void fn_004b3055();
 
 // HYPOTHESIS: the ids 0x10004 to 0x1004e select the binding to set; the object at 0x00919b44 is
 // the one the functions of fn_004C5B85.cpp work on, declared twice until its class is known.
@@ -122,6 +170,30 @@ void tState_HotKeys::vfunction3()
 			break;
 		}
 	}
+}
+
+// HYPOTHESIS: the names of the screens, by the number of the tab.
+extern const char *g_00845f90[];
+
+// FUNCTION: STARFLEETOP 0x0046b363
+void tState_HotKeys::fn_0046b363(int param_1)
+{
+	if ( param_1 == 11 )
+		fn_004d32c4( "Options" );
+	else if ( m_10 == 11 )
+		fn_004d31ed( "Options", 1, 0, 640, 480 );
+
+	if ( m_14 )
+		fn_004d32c4( m_14 );
+
+	m_10 = param_1;
+	m_14 = g_00845f90[param_1];
+	fn_004d31ed( m_14, 1, 0, 640, 480 );
+
+	if ( param_1 == 11 )
+		fn_004d3564( m_14, "CrewToggle", g_p0096d5d8->m20 + 1 );
+	else if ( m_10 == 11 )
+		fn_004d31ed( "Options", 1, 0, 640, 480 );
 }
 
 // FUNCTION: STARFLEETOP 0x0046b417
