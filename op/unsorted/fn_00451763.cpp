@@ -30,6 +30,33 @@ long tStoresState::tMissileInfo::fn_004517e1()
 	return total / fn_00451763();
 }
 
+// FUNCTION: STARFLEETOP 0x00451818
+void tStoresState::tMissileInfo::fn_00451818()
+{
+	if ( m0d )
+	{
+		for ( int i = 0; i < 25; i++ )
+		{
+			if ( mb0[i] != 0 )
+			{
+				m4c[i] += m1a[i];
+				m1a[i] = 0;
+
+				long most = mb0[i] / fn_00451763() * ( m10 + 1 ) * m7e[i];
+				if ( m4c[i] > most )
+					m4c[i] = most;
+			}
+		}
+	}
+	if ( m0c && m16 != 0 )
+	{
+		m18 += m16;
+		m16 = 0;
+		if ( m18 > m14 )
+			m18 = m14;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0045189f
 long tStoresState::tMissileInfo::fn_0045189f( long count )
 {
@@ -63,10 +90,110 @@ void tStoresState::tMissileInfo::fn_00451904( long count )
 	fn_00451bc8();
 }
 
+// HYPOTHESIS: the first loop differs only in the array its pointer walks: the original steps
+// through m7e and reaches the other three from it, this build steps through mb0.
+// FUNCTION: STARFLEETOP 0x0045193a
+long tStoresState::tMissileInfo::fn_0045193a( long count )
+{
+	unsigned long most[25];
+	bool added = true;
+	int i;
+
+	fn_00451c03();
+	fn_00451c18();
+	fn_00451c2d();
+	m12 = 0;
+	m14 = 0;
+	m16 = 0;
+	m18 = 0;
+	for ( i = 0; i < 25; i++ )
+	{
+		if ( mb0[i] != 0 )
+		{
+			short racks = m7e[i];
+
+			most[i] = mb0[i] / fn_00451763() * ( m10 + 1 ) * racks;
+			m12 += racks;
+			m14 += most[i];
+			m1a[i] = 0;
+			m4c[i] = 0;
+		}
+		else
+			most[i] = 0;
+	}
+	while ( count != 0 && added )
+	{
+		added = false;
+		for ( i = 0; i < 25; i++ )
+		{
+			if ( mb0[i] != 0 )
+			{
+				unsigned long held = m4c[i] + m1a[i];
+				if ( held < most[i] )
+				{
+					unsigned long step = m7e[i];
+
+					added = true;
+					if ( held + step > most[i] )
+						step = most[i] - held;
+					if ( count > step )
+					{
+						count -= step;
+						m4c[i] += step;
+					}
+					else
+					{
+						m4c[i] += count;
+						count = 0;
+					}
+				}
+			}
+		}
+	}
+	for ( i = 0; i < 25; i++ )
+	{
+		if ( mb0[i] != 0 )
+		{
+			m16 += m1a[i];
+			m18 += m4c[i];
+		}
+	}
+	m0c = true;
+	m0d = true;
+	return m16 + m18;
+}
+
 // FUNCTION: STARFLEETOP 0x00451a8b
 long tStoresState::tMissileInfo::fn_00451a8b()
 {
 	long first = fn_00451cac();
 
 	return first + fn_00451cdb();
+}
+
+// FUNCTION: STARFLEETOP 0x00451d07
+long tStoresState::tMissileInfo::fn_00451d07( long value )
+{
+	if ( value == fn_00451b17( value ) && m0e != value )
+	{
+		if ( m0d )
+		{
+			for ( int i = 0; i < 25; i++ )
+			{
+				if ( mb0[i] != 0 )
+				{
+					m1a[i] = fn_00451785( m0e, value, m1a[i] );
+					m4c[i] = fn_00451785( m0e, value, m4c[i] );
+				}
+			}
+		}
+		if ( m0c )
+		{
+			m14 = fn_00451785( m0e, value, m14 );
+			m16 = fn_00451785( m0e, value, m16 );
+			m18 = fn_00451785( m0e, value, m18 );
+		}
+		m0e = value;
+	}
+	return m0e;
 }

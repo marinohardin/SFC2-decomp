@@ -79,9 +79,10 @@ public:
 		long fn_00451c18();
 		short fn_00451c2d();
 		short fn_00451c45();
-		void fn_00451d07( bool value );
+		long fn_00451d07( long value );
 		void fn_00451dcd( long value );
 		void fn_00451904( long count );
+		long fn_0045193a( long count );
 		void fn_00451dee( long value );
 
 		bool m0c;
