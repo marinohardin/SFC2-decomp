@@ -11,19 +11,37 @@
 #include "unsorted/tSupplyDockInfo.h"
 #include "unsorted/tTeamMissionCompleteResults.h"
 
+// MATCH-ONLY: the vector of ships at +0x10, which the constructor and the destructor build and
+// destroy; the conversions keep the casts the stream functions make from the member's address.
+struct fn_0055a99c_ships : public std::vector<tShip>
+{
+	operator void*() const { return (void*)this; }
+	operator std::vector<tShip>*() const { return (std::vector<tShip>*)this; }
+};
+
 // HYPOTHESIS: only the offsets of the two members are known, from the stream functions.
 namespace nStoredProcedureArguments { class tStoreShipsRequest::tStoreShipsResponse : public nSwitch::tResponse
 	{
 	public:
+		tStoreShipsResponse();
 		void fn_0055a99c( nDataStore::tOutput& output ) const;
 		void fn_0055a9c7( nDataStore::tInput& input );
 
-		char field_10[0x10];
+		fn_0055a99c_ships field_10;
 		nDatabase::tID field_20;
 	};
 }
 
 using namespace nStoredProcedureArguments;
+
+// FUNCTION: STARFLEETOP 0x0055a87d
+nStoredProcedureArguments::tStoreShipsRequest::tStoreShipsResponse::tStoreShipsResponse()
+	: nSwitch::tResponse( 0 )
+{
+}
+
+// The implicit destructor, emitted with the vftable the constructor above stores.
+// FUNCTION: STARFLEETOP 0x0055a8e8 ??1tStoreShipsResponse@tStoreShipsRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0055a99c
 void nStoredProcedureArguments::tStoreShipsRequest::tStoreShipsResponse::fn_0055a99c( nDataStore::tOutput& output ) const

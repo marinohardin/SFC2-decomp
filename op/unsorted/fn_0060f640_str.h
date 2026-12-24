@@ -12,6 +12,8 @@ class fn_0060f640_str
 public:
 	fn_0060f640_str();
 	fn_0060f640_str( const char * s );
+	// HYPOTHESIS: 0x0060f670, between this class's functions, is its copy constructor.
+	fn_0060f640_str( const fn_0060f640_str & other );
 	~fn_0060f640_str();
 	fn_0060f640_str &fn_0060f810( const char * s );
 

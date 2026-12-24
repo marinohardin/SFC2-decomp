@@ -29,19 +29,19 @@ inline tOptex::tGuard::~tGuard()
 // The vector of pointers and the type index are in unsorted/fn_00571a7a_vector.h; empty lines keep the line numbers.
 #include "unsorted/fn_00571a7a_vector.h"
 
+#include "Common/Database/Evaluator.h"
+#include "unsorted/fn_0054695e_owner.h"
 
+typedef nDatabase::tMemberEval<tNewsStory, tNewsStory::tDetailTime, std::less<tNewsStory::tDetailTime> > fn_005700ed_eval;
 
-
-
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the evaluator's call operator; std::less on two detail times reaches 0x0054695e.
+// FUNCTION: STARFLEETOP 0x005700ed
+template<> bool fn_005700ed_eval::operator()( const tNewsStory* value ) const
+{
+	// MATCH-ONLY: the comparison is called by the name of the class it is claimed on.
+	bool same = ((const fn_0054695e_owner*)&(value->*fAccessor)())->fn_0054695e( (const fn_0054695e_owner*)&fValue );
+	return same ? true : false;
+}
 
 
 

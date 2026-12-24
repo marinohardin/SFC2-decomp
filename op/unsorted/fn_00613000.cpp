@@ -31,3 +31,14 @@ void fn_006137d0_Tree::fn_006137d0(fn_006137d0_Node* node)
 		operator delete(node);
 	}
 }
+
+#include <new>
+
+#include "unsorted/fn_0060f640_str.h"
+
+// HYPOTHESIS: the library allocator construct() instantiation for the string class at 0x0060f640.
+// FUNCTION: STARFLEETOP 0x00613e50
+void fn_00613e50( fn_0060f640_str* _P, const fn_0060f640_str& _V )
+{
+	new ( (void*)_P ) fn_0060f640_str( _V );
+}
