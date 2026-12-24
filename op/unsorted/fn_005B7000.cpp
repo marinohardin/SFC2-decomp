@@ -40,17 +40,17 @@ inline void tOptex::Leave() throw()
 	}
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the access below.
-class fn_005b776b_owner
-{
-public:
-	int *fn_005b776b();
+#include "unsorted/fn_005b776b_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x18];
-	tOptex	m_18;
-	char	pad2c[0xa4];
-	int	m_d0;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005b776b
 int *fn_005b776b_owner::fn_005b776b()

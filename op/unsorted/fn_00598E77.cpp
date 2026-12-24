@@ -13,16 +13,16 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x08 guards the access below.
-class fn_00598e8d_owner
-{
-public:
-	int *fn_00598e8d();
+#include "unsorted/fn_00598e8d_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x8];
-	tOptex	m_8;
-	int	m_1c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00598e8d
 int *fn_00598e8d_owner::fn_00598e8d()

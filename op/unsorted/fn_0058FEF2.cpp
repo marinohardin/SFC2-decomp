@@ -12,18 +12,18 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x04 guards two values read at +0x18 and +0x1c.
-class fn_0058fef2_owner
-{
-public:
-	int fn_0058fef2();
-	int fn_0058ff0f();
+#include "unsorted/fn_0058fef2_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x04];
-	tOptex	m_04;
-	int	m_18;
-	int	m_1c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058fef2
 int fn_0058fef2_owner::fn_0058fef2()

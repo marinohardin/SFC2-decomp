@@ -30,6 +30,9 @@ class nAsyncMapProcedures::tInitialize : public nSwitch::tAsyncProcedure
 		tInitialize( void* p44, void* pMyRelay );
 		virtual ~tInitialize();
 		virtual void vfunction5();
+		// HYPOTHESIS: a message callback of this class, as 0x0059c6b4 is of the score procedures'
+		// tInitialize; it follows this class's destructor in the exe.
+		void fn_005acd98( const nDataStore::tBuffer* buffer );
 	protected:
 		// +0x44: slot 5 calls 0x005b76c9 on it.
 		fn_005b76c9_class* field_44;
