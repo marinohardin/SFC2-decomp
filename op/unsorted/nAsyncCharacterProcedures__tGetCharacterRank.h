@@ -24,6 +24,8 @@ namespace nAsyncCharacterProcedures { class tGetCharacterRank : public nSwitch::
 		// HYPOTHESIS: the callback for the request: reads it and sends its own to the address
 		// 0x005d2d7e returns.
 		void fn_005950ce( const nDataStore::tBuffer* pBuffer );
+		// HYPOTHESIS: the callback for the answer, which the constructor registers under 0x15.
+		void fn_005951a4( const nDataStore::tBuffer* pBuffer );
 	};
 }
 

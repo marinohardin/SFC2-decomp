@@ -21,6 +21,11 @@ namespace nAsyncCharacterProcedures { class tGetCharacterMedals : public nSwitch
 		// other procedures' (its tRefCount sits at +0xc).
 		tSmartPtr<tObject_005d3679> field_44;
 		nStoredProcedureArguments::tGetCharacterMedalsRequest field_48;
+
+	public:
+		tGetCharacterMedals();
+		// HYPOTHESIS: the callback for the answer, which the constructor registers under 0x16.
+		void fn_00594681( const nDataStore::tBuffer* pBuffer );
 	};
 }
 

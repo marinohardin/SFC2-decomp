@@ -24,6 +24,8 @@ namespace nAsyncCharacterProcedures { class tGetCharacterShipIDs : public nSwitc
 		// HYPOTHESIS: the callback for the request: reads it and sends its own to the address
 		// 0x005d2d7e returns.
 		void fn_005959e2( const nDataStore::tBuffer* pBuffer );
+		// HYPOTHESIS: the callback for the answer, which the constructor registers under 0x12.
+		void fn_00595ab8( const nDataStore::tBuffer* pBuffer );
 	};
 }
 
