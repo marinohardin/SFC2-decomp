@@ -75,8 +75,8 @@ public:
 	bool fn_005b78d6( std::string name );
 	bool fn_005b793a();
 	// HYPOTHESIS: 0x005b793a calls these six in turn with its tDataFactory and uses no result.
-	void fn_005b7a22( tDataFactory* data );
-	void fn_005b7ada( tDataFactory* data );
+	bool fn_005b7a22( tDataFactory* data );
+	bool fn_005b7ada( tDataFactory* data );
 	void fn_005b7c89( tDataFactory* data );
 	void fn_005b8060( tDataFactory* data );
 	void fn_005b8351( tDataFactory* data );

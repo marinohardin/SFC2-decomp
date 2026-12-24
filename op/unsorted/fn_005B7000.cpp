@@ -326,3 +326,61 @@ bool fn_005b76c9_class::fn_005b793a()
 
 	return true;
 }
+
+// FUNCTION: STARFLEETOP 0x005b7a22
+bool fn_005b76c9_class::fn_005b7a22( tDataFactory* data )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	std::string value;
+	tGFSection* section = data->FindSection( "Version" );
+	section->GetEntry( "FileVersion", &value, NULL );
+
+	return true;
+}
+
+#include <stdlib.h>
+#include "Meta/Servers/Map/MapCtlrS.h"
+
+// HYPOTHESIS: this object is the tMapCtlrS whose 0x005baa25 is called on it (same optex at +0x18 and
+// vectors at +0x58 and +0x68); the cast stays until the two declarations are joined.
+// FUNCTION: STARFLEETOP 0x005b7ada
+bool fn_005b76c9_class::fn_005b7ada( tDataFactory* data )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	std::string value;
+	char digits[10];
+	int found;
+	int i;
+
+	tGFSection* section = data->FindSection( "Classes" );
+
+	tGFSection* regions = section->FindSection( "Regions" );
+	i = 0;
+	do
+	{
+		_itoa( i, digits, 10 );
+		found = regions->GetEntry( digits, &value, NULL );
+		if( found )
+		{
+			m_58[i] = ( (tMapCtlrS*)this )->fn_005baa25( value );
+		}
+		i++;
+	} while( found );
+
+	regions = section->FindSection( "CartelRegions" );
+	i = 0;
+	do
+	{
+		_itoa( i, digits, 10 );
+		found = regions->GetEntry( digits, &value, NULL );
+		if( found )
+		{
+			m_68[i] = ( (tMapCtlrS*)this )->fn_005baa25( value );
+		}
+		i++;
+	} while( found );
+
+	return true;
+}
