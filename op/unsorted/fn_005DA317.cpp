@@ -1,32 +1,14 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 
 #include "unsorted/tBaseWeapon.h"
+#include "Common/MemberCallback.h"
+#include "Common/Timer/HeartbeatTimer.h"
+
+#include <string>
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 
-// HYPOTHESIS: the standard string, reduced to what the two members below inline; its _Tidy is
-// the copy at 0x005da20a.
-namespace std
-{
-	template <class T> struct char_traits;
-	template <class T> class allocator;
-	template <class C, class Tr, class A> class basic_string
-	{
-	public:
-		~basic_string() { _Tidy(true); }
-		const C* c_str() const { return _Ptr == 0 ? _Nullstr() : _Ptr; }
-	private:
-		static const C* _Nullstr() { static const C _C = 0; return &_C; }
-		void _Tidy(bool _Built);
-
-		char _Al;
-		C* _Ptr;
-		unsigned int _Len;
-		unsigned int _Res;
-	};
-}
-
-typedef std::basic_string<char, std::char_traits<char>, std::allocator<char> > fn_005da3d9_String;
+typedef std::string fn_005da3d9_String;
 
 // HYPOTHESIS: the two owned objects; only their first two virtual slots are known.
 class fn_005da3d9_Owned
@@ -60,6 +42,54 @@ void fn_005da502(int a, int b, int c, int d, int e, fn_005da4a8_Object* object);
 int fn_006c99b0(int, const char*, int, void (*)(int, int, int, int, int, fn_005da4a8_Object*), int, fn_005da4a8_Object*);
 extern int g_008748c0;
 extern int g_008748c8;
+
+void __stdcall fn_005da4fa(int);
+
+// The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
+// units that instantiate them.
+template< typename tnResult >
+tCallback<tnResult>::~tCallback()
+{}
+
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// HYPOTHESIS: the class is named by the RTTI of its callback, tMemberCallback<tPatch, unsigned
+// long> (0x007b4bf0); the member names are not recovered. fn_005da4a8_Object is this class under
+// the name its other members were claimed with.
+class tPatch
+{
+public:
+    tPatch(const std::string& param_1);
+
+    bool field_00;
+    bool field_01;
+    bool field_02;
+    std::string field_04;
+    std::string field_14;
+    int field_24;
+    std::string field_28;
+    unsigned long field_38;
+    tTimer* field_3c;
+    tCallback<unsigned long>* field_40;
+};
+
+// FUNCTION: STARFLEETOP 0x005da317
+tPatch::tPatch(const std::string& param_1) :
+    field_00(false),
+    field_01(false),
+    field_02(false),
+    field_28(param_1)
+{
+    // MATCH-ONLY: 0x005da4fa is claimed as a free function; the original passes a member.
+    union { void (__stdcall *plain)(int); void (tPatch::*member)(unsigned long); } callback;
+    callback.plain = fn_005da4fa;
+    field_3c = new tHeartbeatTimer;
+    field_40 = new tMemberCallback<tPatch,unsigned long>(this, callback.member);
+}
 
 // FUNCTION: STARFLEETOP 0x005da3d9
 fn_005da4a8_Object::~fn_005da4a8_Object()
