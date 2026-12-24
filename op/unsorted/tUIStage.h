@@ -94,6 +94,9 @@ public:
 	void fn_004d4712( long arg1 );
 	void fn_004d4996( long arg1, long arg2, long arg3 );
 	void fn_004d449a( long arg1, long arg2 );
+	// HYPOTHESIS: writes a control's name to the buffer; tPrefsPanel's constructor (0x0048c969)
+	// passes "Area3SpeedDragBar" and hands the buffer to 0x004d346f as a name.
+	void fn_004d4aac( const char* name, char* buffer );
 	// HYPOTHESIS: the class of 0x004d3e75 is not in the symbol table; it takes `this`, and the
 	// 10-byte 0x004d3e88 right after it fits a tail call to it on the global tUIStage.
 	void fn_004d3e75();
