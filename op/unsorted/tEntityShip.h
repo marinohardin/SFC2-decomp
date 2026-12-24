@@ -32,6 +32,8 @@ public:
 	virtual void vfunction63();
 	virtual float vfunction72();
 	virtual float vfunction95();
+	// Slot 38's override (0x004550e7), with the base's signature.
+	virtual void vfunction39(float param_1);
 	// HYPOTHESIS: a test tEntityShip::vfunction38 (0x00417b57) makes with its two arguments
 	// before handing them on.
 	bool fn_004546f0(int aID, char aValue);

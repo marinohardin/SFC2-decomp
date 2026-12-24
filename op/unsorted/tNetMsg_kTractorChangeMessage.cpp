@@ -53,6 +53,64 @@ void fn_00454fc9_Object::fn_00455058(float value)
 	fn_00454fe1();
 }
 
+// HYPOTHESIS: at intervals, lets go when the ship cannot hold a beam, brings the beams in line
+// with the level (0x004552cf) and keeps the beam's sound going while it is on.
+// FUNCTION: STARFLEETOP 0x004550e7
+void tTractorSystem::vfunction39(float param_1)
+{
+	field_50 += param_1;
+	double now = g_00c7c148;
+	if (now - field_48 >= 25000.0)
+	{
+		fn_0090be9c_type *source = g_0090be9c;
+		field_48 = (double)source->vfunction7() / (double)source->field_20 * 25000.0 + now;
+		param_1 = field_50;
+		field_50 = 0.0f;
+		tRepairableShipSystem::vfunction39(param_1);
+
+		field_2c->vfunction108();
+		bool able = true;
+		if (field_2c->vfunction44())
+		{
+			fn_owner_slot79_result *other = field_2c->vfunction80();
+			if (other && other->fn_0043c4e2() < 0.25f)
+				able = false;
+		}
+
+		tEntityShip *target = (tEntityShip *)g_008e1060.fn_0042496f(field_124);
+		field_2c->vfunction108();
+		if (target)
+			target->field_ad4->vfunction75();
+
+		if (((tEntityShip *)vfunction33())->vfunction32() && field_138 == 0)
+			vfunction63();
+		if ((field_45 && field_10 <= 0) || !able)
+			vfunction63();
+		if (field_108 > 0.0f && field_10 <= 0)
+			field_108 = 0.0f;
+
+		bool &ready = field_80;
+		if (!ready)
+			ready = true;
+		fn_004552cf(false);
+
+		if (field_128 && target && field_138 == 0 && field_14c != 1)
+		{
+			if (!field_140 || !g_0084b47c->vfunction5(field_140))
+				field_140 = g_0084b47c->vfunction7(0x36, vfunction37());
+		}
+		else
+		{
+			int &handle = field_140;
+			if (handle)
+			{
+				g_0084b47c->vfunction8(handle);
+				handle = 0;
+			}
+		}
+	}
+}
+
 // HYPOTHESIS: brings the beams in line with the system's level: lets go of targets that are
 // gone, lets go of the last ones while too many are held, then takes hold of near ones from the
 // ship's second list.
