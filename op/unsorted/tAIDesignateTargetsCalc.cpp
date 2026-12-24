@@ -75,6 +75,11 @@ tAIDesignateTargetsCalc::tAIDesignateTargetsCalc( const tAIUnitData& param_1, ch
 		field_14c0[i] = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x00520fea
+tAIDesignateTargetsCalc::~tAIDesignateTargetsCalc()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00521041
 void tAIDesignateTargetsCalc::vfunction6()
 {
