@@ -7,6 +7,8 @@
 #include "Tiger/tvectormath.h"
 #include "unsorted/tGameState.h"
 #include "unsorted/tTacticalSubStateMan.h"
+#include "unsorted/tGLSprite.h"
+#include "Tiger/tUniFont.h"
 
 class tEntity;
 class fn_004b70ac_Surface;
@@ -68,6 +70,12 @@ public:
 class fn_00919f00_object
 {
 public:
+	fn_00919f00_object();
+	~fn_00919f00_object();
+
+	tGLSprite field_00;	// 0x004b63c2 and 0x004b6463 construct and destroy these two
+	tUniFont field_60;
+
 	void fn_004b6642();
 	void fn_004b64b4( tGLSurface *surface );
 };

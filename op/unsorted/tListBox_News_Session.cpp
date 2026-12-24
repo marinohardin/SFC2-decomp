@@ -17,6 +17,26 @@ inline void fn_004bd325_SetRECT( RECT *r, int l, int t, int ri, int b )
 	r->bottom = b;
 }
 
+extern int g_0091f8b8;
+
+// FUNCTION: STARFLEETOP 0x004bd2f0
+// HYPOTHESIS: pads the list with empty entries up to the count at 0x0091f8b8.
+void tListBox_News_Session::vfunction66()
+{
+	if ( field_6C != g_0091f8b8 )
+	{
+		if ( field_6C < g_0091f8b8 )
+		{
+			unsigned int count = g_0091f8b8 - field_6C;
+			do
+			{
+				vfunction55( 0, -1, 0, -1 );
+			} while ( --count );
+		}
+	}
+	fn_0045f4c2();
+}
+
 // FUNCTION: STARFLEETOP 0x004bd325
 // HYPOTHESIS: draws one news entry in its own colour, without a trailing newline; false when
 // there is no entry or it has no text.
