@@ -96,6 +96,9 @@ struct fn_005af306_element
 	int field_00;
 };
 
+// Defined at its address below; the push_back calls it.
+template<> void std::vector<fn_005af306_element>::insert( iterator _P, size_type _M, const fn_005af306_element& _X );
+
 // MATCH-ONLY: a derived class stands for each instance, so that the library's push_back has
 // source lines here without a use that only makes it emit.
 class fn_005af201_vector : public std::vector< fn_005af201_element >
@@ -276,6 +279,41 @@ template<> void std::vector<fn_005af201_element>::insert( iterator _P, size_type
 		fn_005af5ae_ucopy(_Last - _M, _Last, _Last);
 		fn_005af5ae_copy_backward(_P, _Last - _M, _Last);
 		fn_005af5ae_fill(_P, _P + _M, _X);
+		_Last += _M;
+	}
+}
+
+// The library's vector::insert( iterator, size_type, const T& ) for the element of the push_back
+// at 0x005af306.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005af7d1
+template<> void std::vector<fn_005af306_element>::insert( iterator _P, size_type _M, const fn_005af306_element& _X )
+{
+	if (_End - _Last < _M)
+	{
+		size_type _N = size() + (_M < size() ? size() : _M);
+		iterator _S = allocator.allocate(_N, (void *)0);
+		iterator _Q = _Ucopy(_First, _P, _S);
+		_Ufill(_Q, _M, _X);
+		_Ucopy(_P, _Last, _Q + _M);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if (_Last - _P < _M)
+	{
+		_Ucopy(_P, _Last, _P + _M);
+		_Ufill(_Last, _M - (_Last - _P), _X);
+		fill(_P, _Last, _X);
+		_Last += _M;
+	}
+	else if (0 < _M)
+	{
+		_Ucopy(_Last - _M, _Last, _Last);
+		copy_backward(_P, _Last - _M, _Last);
+		fill(_P, _P + _M, _X);
 		_Last += _M;
 	}
 }

@@ -83,7 +83,6 @@ class fn_005de28c_Vector
 {
 public:
 	void fn_005de28c(tNewsStory** p, tNewsStory* const* f, tNewsStory* const* l);
-	void fn_005de471(tNewsStory** p, unsigned int m, tNewsStory* const& x);
 	unsigned int size() const;
 	void _Destroy(tNewsStory** f, tNewsStory** l);
 	tNewsStory** _Ucopy(tNewsStory* const* f, tNewsStory* const* l, tNewsStory** p);
@@ -181,36 +180,43 @@ inline void fn_005de471_fill(tNewsStory** f, tNewsStory** l, tNewsStory* const& 
 		*f = x;
 }
 
-// HYPOTHESIS: the same vector's insert of m copies of x before p.
-// Unclaimed: 0x005de471 is called from 0x00571a69 under another declaration; claimed again once the two are one.
-void fn_005de28c_Vector::fn_005de471(tNewsStory** p, unsigned int m, tNewsStory* const& x)
+#include "unsorted/fn_00571a58_owner.h"
+
+// HYPOTHESIS: the library's insert of m copies of a four-byte value before pos, one folded copy for
+// several element types, so it is a member of the class its caller 0x00571a69 uses.
+// MATCH-ONLY: the casts name the hand-declared vector above, which has the element type and helpers.
+// FUNCTION: STARFLEETOP 0x005de471
+void fn_00571a58_owner::fn_005de471(fn_00571a58_inner* pos, unsigned int m, int arg)
 {
-	if ((unsigned int)(m0c_end - m08_last) < m)
+	fn_005de28c_Vector* v = (fn_005de28c_Vector*)this;
+	tNewsStory** p = (tNewsStory**)pos;
+	tNewsStory* const& x = *(tNewsStory* const*)arg;
+	if ((unsigned int)(v->m0c_end - v->m08_last) < m)
 	{
-		unsigned int n = size() + (m < size() ? size() : m);
+		unsigned int n = v->size() + (m < v->size() ? v->size() : m);
 		tNewsStory** s = fn_005de28c_Allocate(n, (tNewsStory**)0);
-		tNewsStory** q = _Ucopy(m04_first, p, s);
-		_Ufill(q, m, x);
-		_Ucopy(p, m08_last, q + m);
-		_Destroy(m04_first, m08_last);
-		operator delete(m04_first);
-		m0c_end = s + n;
-		m08_last = s + size() + m;
-		m04_first = s;
+		tNewsStory** q = v->_Ucopy(v->m04_first, p, s);
+		v->_Ufill(q, m, x);
+		v->_Ucopy(p, v->m08_last, q + m);
+		v->_Destroy(v->m04_first, v->m08_last);
+		operator delete(v->m04_first);
+		v->m0c_end = s + n;
+		v->m08_last = s + v->size() + m;
+		v->m04_first = s;
 	}
-	else if ((unsigned int)(m08_last - p) < m)
+	else if ((unsigned int)(v->m08_last - p) < m)
 	{
-		_Ucopy(p, m08_last, p + m);
-		_Ufill(m08_last, m - (m08_last - p), x);
-		fn_005de471_fill(p, m08_last, x);
-		m08_last += m;
+		v->_Ucopy(p, v->m08_last, p + m);
+		v->_Ufill(v->m08_last, m - (v->m08_last - p), x);
+		fn_005de471_fill(p, v->m08_last, x);
+		v->m08_last += m;
 	}
 	else if (0 < m)
 	{
-		_Ucopy(m08_last - m, m08_last, m08_last);
-		fn_005de28c_copy_backward(p, m08_last - m, m08_last);
+		v->_Ucopy(v->m08_last - m, v->m08_last, v->m08_last);
+		fn_005de28c_copy_backward(p, v->m08_last - m, v->m08_last);
 		fn_005de471_fill(p, p + m, x);
-		m08_last += m;
+		v->m08_last += m;
 	}
 }
 
