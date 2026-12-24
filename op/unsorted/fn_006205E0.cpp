@@ -25,10 +25,25 @@ void fn_emit_iterator_node_dtors( tVolIterator &volumes, tDirIterator &dirs, tPa
 	new tQueueList<tVolume>::tQueueListObj( volume );
 }
 
+// MATCH-ONLY: makes this unit emit the lists' deleting destructors, claimed below as the compiler
+// writes them; what made the original's copies is not recovered. Not a function of the original.
+void fn_emit_list_dtors()
+{
+	new tQueueList<tVolume>;
+	new tQueueList<tDir>;
+	new tQueueList<tPath>;
+}
+
 // FUNCTION: STARFLEETOP 0x006206a0 ??_GtQueueObj@?$tQueue@VtVolIterator@@@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x006207e0 ??_GtQueueObj@?$tQueue@VtDirIterator@@@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x00620860 ??_GtQueueObj@?$tQueue@VtPathIterator@@@@UAEPAXI@Z
 
+// FUNCTION: STARFLEETOP 0x00620890 ??_G?$tQueueList@VtVolume@@@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x006208d0 ??_GtQueueListObj@?$tQueueList@VtVolume@@@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x00620900 ??_G?$tQueueList@VtDir@@@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x00620940 ??_G?$tQueueList@VtPath@@@@UAEPAXI@Z
