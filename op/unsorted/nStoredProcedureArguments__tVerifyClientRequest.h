@@ -20,6 +20,7 @@ namespace nStoredProcedureArguments
 	class tVerifyClientRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		tVerifyClientRequest();
 		virtual ~tVerifyClientRequest();
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );

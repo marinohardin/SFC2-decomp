@@ -19,6 +19,7 @@ namespace nStoredProcedureArguments { class tDisconnectAuthenticatedClient; }
 class nStoredProcedureArguments::tDisconnectAuthenticatedClient : public nDataStore::tStreamable
 	{
 	public:
+		tDisconnectAuthenticatedClient();
 		tDisconnectAuthenticatedClient( const std::string& name );
 		virtual ~tDisconnectAuthenticatedClient();
 		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
