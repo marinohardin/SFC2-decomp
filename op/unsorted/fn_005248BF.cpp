@@ -1,12 +1,12 @@
 // Unit:      unsorted/fn_005248BF.cpp
 // Functions: 0x005248bf to 0x00524c17, 8 in op/UNITS.tsv
 
-// HYPOTHESIS: a wrapping range of shorts [m_low, m_high]
-struct fn_005248f5_Range {
-	short m_low;
-	short m_high;
-	bool fn_005248f5(short value);
-};
+#include "unsorted/fn_005248f5_Range.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005248f5
 bool fn_005248f5_Range::fn_005248f5(short value)

@@ -13,11 +13,18 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tObject_0090be60.h"
 #include "unsorted/tShipCommand.h"
+#include "unsorted/fn_005248f5_Range.h"
+#include "unsorted/tObject_0042496f_member96.h"
+#include "unsorted/tObject_0051c81f_result.h"
 #include "unsorted/tObject_0051e3ac_entry.h"
+#include "unsorted/tObject_0096eca8.h"
 
 extern tEntityMgr g_008e1060;
+extern float g_00795620;	// -1.0f
+int __fastcall fn_004b94dc(void *self);
 
-// MATCH-ONLY: the two library erases claimed below, declared before their first use.
+// MATCH-ONLY: the library functions claimed below, declared before their first use.
+template<> inline void std::vector<tObject_0051e3ac_entry>::reserve( size_type _N );
 template<> inline std::vector<tObject_0051e3ac_entry>::iterator std::vector<tObject_0051e3ac_entry>::erase( iterator _P );
 template<> inline std::vector<fn_0051cb7d_element>::iterator std::vector<fn_0051cb7d_element>::erase( iterator _F, iterator _L );
 
@@ -141,6 +148,105 @@ bool tAIAdmiral::fn_0051c7e3(int aTeam)
 	return true;
 }
 
+// HYPOTHESIS: chooses among the admiral's targets and then the captain's own. best is the one with
+// the highest value, the nearer on a tie, among teams the admiral has a value for and without the
+// hidden ones; nearest is the nearest of all; special is the nearest ship of kind 0x16.
+// FUNCTION: STARFLEETOP 0x0051c81f
+tObject_0051c81f_result tAIAdmiral::fn_0051c81f(int aID, bool param_3, fn_005248f5_Range *param_4, bool param_5)
+{
+	typedef std::vector<tObject_0051e3ac_entry> entry_vector;
+	tObject_0051e3ac_entry result;
+	tAICaptain *captain = (tAICaptain *)fn_0051c257(aID);
+	if (captain)
+	{
+		int shipID = fn_004b94dc(captain);
+		tObject_0051e3ac_entry best;
+		float bestDistance = g_00795620;
+		tObject_0051e3ac_entry special;
+		float specialDistance = 655350.0f;
+		tObject_0051e3ac_entry nearest;
+		float nearestDistance = g_00795620;
+
+		entry_vector::iterator it;
+		for (it = ((entry_vector *)&m_vector98)->begin(); it != ((entry_vector *)&m_vector98)->end(); ++it)
+		{
+			tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(it->fID);
+			if (!ship || !(((tEntity *)ship)->fProperties & 2))
+				continue;
+			if (param_4 && !param_4->fn_005248f5(gObject_0096eca8.fn_00528ed7(shipID, it->fID)))
+				continue;
+			bool hidden = false;
+			tObject_0042496f_member96 *cloak = ship->field_0xad4->vfunction96();
+			bool flag = false;
+			if (cloak && cloak->vfunction102(&flag) == 6 && !flag)
+				hidden = true;
+			float distance = g_008e1060.mGetDistanceFromEntities(shipID, it->fID);
+			if (!hidden && field_c4[it->fRelation] && (best.fID == -1 || it->fValue > best.fValue ||
+				(it->fValue == best.fValue && distance < bestDistance)))
+			{
+				best = *it;
+				bestDistance = distance;
+			}
+			if (nearest.fID == -1 || distance < nearestDistance)
+			{
+				nearest = *it;
+				nearestDistance = distance;
+			}
+			if (ship->field_0x870 == 0x16 && distance < specialDistance)
+			{
+				special = *it;
+				specialDistance = distance;
+			}
+		}
+
+		entry_vector *targets = (entry_vector *)captain->fn_0051e44d();
+		if (targets)
+		{
+			for (it = targets->begin(); it != targets->end(); ++it)
+			{
+				tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(it->fID);
+				if (!ship)
+					continue;
+				if (param_4 && !param_4->fn_005248f5(gObject_0096eca8.fn_00528ed7(shipID, it->fID)))
+					continue;
+				bool hidden = false;
+				tObject_0042496f_member96 *cloak = ship->field_0xad4->vfunction96();
+				bool flag = false;
+				if (cloak && cloak->vfunction102(&flag) == 6 && !flag)
+					hidden = true;
+				float distance = g_008e1060.mGetDistanceFromEntities(shipID, it->fID);
+				if (!hidden && field_c4[it->fRelation] && (best.fID == -1 || it->fValue > best.fValue ||
+					(it->fValue == best.fValue && distance < bestDistance)))
+				{
+					best = *it;
+					bestDistance = distance;
+				}
+				if (nearest.fID == -1 || distance < nearestDistance)
+				{
+					nearest = *it;
+					nearestDistance = distance;
+				}
+				if (ship->field_0x870 == 0x16 && distance < specialDistance)
+				{
+					special = *it;
+					specialDistance = distance;
+				}
+			}
+		}
+
+		if (!param_3)
+			result = best;
+		else if (best.fID != -1 && bestDistance < 80.0f)
+			result = best;
+		else
+			result = nearest;
+		if (param_5 && specialDistance < 150.0f)
+			result = special;
+		return *(tObject_0051c81f_result *)&result;
+	}
+	return *(tObject_0051c81f_result *)&result;
+}
+
 // HYPOTHESIS: relation 6 is war, as 0x00427581's other callers use it. The original has one
 // false exit, straight after the first test, which the later tests jump back to; this body gets
 // its false and true exits elsewhere.
@@ -175,6 +281,26 @@ template<> inline void std::vector<fn_0051cb7d_element, std::allocator<fn_0051cb
 // MATCH-ONLY: never called; it makes VC6 emit the specialization above, which nothing else in
 // this unit calls.
 void (std::vector<fn_0051cb7d_element>::*g_fn_0051cb7d)(const fn_0051cb7d_element*, const fn_0051cb7d_element*) = &std::vector<fn_0051cb7d_element>::assign;
+
+// The library vector's reserve for the target entries, called by 0x0051e3ac.
+// MATCH-ONLY: the library's body as an inline specialization, as 0x0051cb7d.
+// FUNCTION: STARFLEETOP 0x0051cba1
+template<> inline void std::vector<tObject_0051e3ac_entry>::reserve( size_type _N )
+{
+	if( capacity() < _N )
+	{
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		_Ucopy( _First, _Last, _S );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S;
+	}
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit the specialization above.
+void (std::vector<tObject_0051e3ac_entry>::*g_fn_0051cba1)( size_t ) = &std::vector<tObject_0051e3ac_entry>::reserve;
 
 // The library vector's single erase for the target entries, called by 0x0051c7af.
 // MATCH-ONLY: the library's body as an inline specialization, as 0x0051cb7d.

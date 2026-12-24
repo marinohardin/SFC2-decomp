@@ -10,6 +10,7 @@ struct tObject_0051e3ac_entry
 {
 	tObject_0051e3ac_entry(int aID, int aValue);
 	tObject_0051e3ac_entry(int aID);
+	tObject_0051e3ac_entry();
 
 	int fID;                                // +0x0
 	int fRelation;                          // +0x4
@@ -32,6 +33,15 @@ inline tObject_0051e3ac_entry::tObject_0051e3ac_entry(int aID)
 	fValue = 0;
 	fFlag = false;
 	fID = aID;
+}
+
+// HYPOTHESIS: an entry that names no ship, as 0x0051c81f starts its locals.
+inline tObject_0051e3ac_entry::tObject_0051e3ac_entry()
+{
+	fID = -1;
+	fRelation = -1;
+	fValue = 0;
+	fFlag = false;
 }
 
 #endif	// tObject_0051e3ac_entry_h

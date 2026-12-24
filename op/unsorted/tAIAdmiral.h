@@ -11,6 +11,7 @@
 class tObject_00423831_entity;
 class tShipCommand;
 struct tObject_0051c81f_result;
+struct fn_005248f5_Range;
 
 // HYPOTHESIS: the object at +0x114 is of a class the symbol table does not name; only 0x005257b2 is known.
 class fn_005257b2_Object
@@ -60,8 +61,10 @@ public:
 	bool fn_0051c7e3(int aTeam);
 	// HYPOTHESIS: whether the ship is one to attack, from its team's value and relation.
 	bool fn_0051cb40(tEntity *aShip, bool aWarOnly);
-	// HYPOTHESIS: chooses a target for the captain with the ID and returns it, its ID first.
-	tObject_0051c81f_result fn_0051c81f(int aID, int param_3, int param_4, bool param_5);
+	// HYPOTHESIS: chooses a target for the captain with the ID and returns it, its ID first. The
+	// second argument lets it fall back on the nearest target, the third limits the direction
+	// (0 for any), the fourth prefers a near ship of kind 0x16.
+	tObject_0051c81f_result fn_0051c81f(int aID, bool param_3, fn_005248f5_Range *param_4, bool param_5);
 	bool fn_0051bf99(int aTeam, int aValue);
 	int fn_0051bfce(int aTeam);
 	void fn_0051bfdc();
