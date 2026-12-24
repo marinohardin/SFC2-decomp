@@ -148,6 +148,13 @@ void fn_005faf4d(int a1, int a2, int a3, fn_005fad13_owner * a4)
 
 #include <map>
 
+// MATCH-ONLY: declared only, so that the tree's _Insert calls the copy defined in
+// unsorted/fn_005FB000.cpp (0x005fba9d).
+namespace std
+{
+void _Construct( std::pair<const std::string, int> *_P, const std::pair<const std::string, int>& _V );
+}
+
 // HYPOTHESIS: the operator[] of the map from string to int whose tree insert is 0x005fb2cd.
 class fn_005faf63_map
 {
