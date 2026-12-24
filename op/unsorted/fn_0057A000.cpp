@@ -60,7 +60,7 @@ char *fn_0057a481_object::fn_0057a4a4()
 }
 
 #include <iostream>
-
+template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx();
 // HYPOTHESIS: std::ostream::operator<<(unsigned long) as the library writes it (the call goes
 // through num_put's vtable +0x10, do_put for unsigned long; an unsigned int would compile to the
 // same bytes), around opfx (0x0041a652); the class stands in for basic_ostream<char>. The analysis
@@ -73,14 +73,14 @@ public:
     class sentry
     {
     public:
-        explicit sentry(fn_0057a4ab_Ostream& _O) : _State(_O.fn_0041a652()), _Ostr(_O) {}
+        explicit sentry(fn_0057a4ab_Ostream& _O) : _State(((std::ostream*)(void*)&_O)->opfx()), _Ostr(_O) {}
         ~sentry() { _Ostr.osfx(); }
         operator bool() const { return _State; }
     private:
         bool _State;
         fn_0057a4ab_Ostream& _Ostr;
     };
-    bool fn_0041a652();
+
     void osfx();
     fn_0057a4ab_Ostream& fn_0057a4ab(unsigned long _X);
 };

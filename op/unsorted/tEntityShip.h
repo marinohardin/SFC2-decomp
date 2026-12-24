@@ -193,6 +193,8 @@ public:
 	virtual void vfunction111(); virtual void vfunction112(); virtual void vfunction113();
 	virtual void vfunction114(); virtual void vfunction115();
 	virtual tID vfunction116(int aIndex);
+	// HYPOTHESIS: a member of this class: 0x0041a164 calls it on what slot 88 returns.
+	void fn_004509ac();
 };
 
 // HYPOTHESIS: the object slot 83 (offset 0x14c) of the object at 0xad4 returns; 0x00416944 calls
@@ -459,7 +461,11 @@ public:
 	// HYPOTHESIS: a member of this class: it sets the floats at 0x8b4, 0x8b8 and 0x8c4 for one of
 	// nine kinds and keeps the kind at 0xa40.
 	void fn_00419aa0(int aKind);
+	// HYPOTHESIS: starts one of the four timers 0x0041a0d4 runs down, taking 50 off 0x8b8.
+	void fn_0041a061();
 	void fn_0041a0d4();
+	// HYPOTHESIS: a member of this class, by the object at 0xad4 it works through.
+	void fn_0041a164();
 	void fn_00414b47(int param_1);
 	// HYPOTHESIS: queues a movement message; callers reach it through tObject_0042496f.
 	// HYPOTHESIS: sets the flag at +0x5c of the object at +0x14, if there is one.

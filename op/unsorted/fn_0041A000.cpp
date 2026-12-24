@@ -9,6 +9,21 @@
 #include <locale>
 #include <string.h>
 #include "unsorted/fn_00402b73_Src.h"
+#include "unsorted/tEngineeringOfficerSystem.h"
+#include "unsorted/tEntityMgr.h"
+#include <exception>
+#include <iostream>
+
+extern tEntityMgr g_008e1060;
+extern const float g_00796eb0;
+extern const float g_0079723c;
+
+// The library's use_facet for ctype<char>, by the name it is claimed under in fn_00404000.cpp.
+const std::ctype<char>& fn_00404b5e(const std::locale& _L, const std::ctype<char>*, bool _Cfacet);
+
+template<> inline char std::basic_ios<char, std::char_traits<char> >::widen(char _C) const;
+template<> inline std::basic_ostream<char, std::char_traits<char> >::sentry::~sentry();
+template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx();
 
 typedef std::ostreambuf_iterator<char, std::char_traits<char> > fn_0041af9d_Iter;
 
@@ -19,6 +34,31 @@ const std::numpunct<char>& fn_004060d8(const std::locale& _L, const std::numpunc
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, char* _S, size_t _N);
 
 extern double g_0090bef0;
+
+// HYPOTHESIS: a tEntityShip member, by the offsets it uses. Not exact: the original takes the
+// address of the value at 0x8b8 after it counts the timer, the rebuilt code before.
+// FUNCTION: STARFLEETOP 0x0041a061
+void tEntityShip::fn_0041a061()
+{
+	if (field_af4 < 4)
+	{
+		if (!field_af0)
+			field_af0 = true;
+		for (int i = 0; i < 4; i++)
+		{
+			if (!field_af8[i])
+			{
+				field_af8[i] = true;
+				field_afc[i] = g_00796eb0;
+				float value = fn_inline_8b8() - 50.0f;
+				field_af4++;
+				field_8b8 = value;
+				g_0084b47c->vfunction7(0x97, fID);
+				break;
+			}
+		}
+	}
+}
 
 // HYPOTHESIS: a tEntityShip member, by the offsets it uses: it runs down the four timers at 0xafc
 // and gives back 50 of the value at 0x8b8, up to 310, as each one ends.
@@ -46,6 +86,22 @@ void tEntityShip::fn_0041a0d4()
 	}
 	if (field_af4 == 0)
 		field_af0 = false;
+}
+
+// HYPOTHESIS: a tEntityShip member, by the offsets it uses: it works on the system the
+// engineering officer is repairing.
+// FUNCTION: STARFLEETOP 0x0041a164
+void tEntityShip::fn_0041a164()
+{
+	if (g_008e1060.fn_004235fa(fID) && field_ad4)
+	{
+		tEngineeringOfficerSystem* officer = field_ad4->vfunction76();
+		if (officer && officer->field_100[0])
+			officer->field_100[0]->vfunction90(g_0079723c, 0);
+		fn_00416085_Object* object = field_ad4->vfunction88();
+		if (object)
+			object->fn_004509ac();
+	}
 }
 
 // HYPOTHESIS: the library's operator<<(int). Not exact: the analysis splits off the tail after the
@@ -88,6 +144,35 @@ std::ofstream::~ofstream()
 
 // HYPOTHESIS: a caller in the original constructs a std::ofstream and so uses this instantiation.
 template class std::basic_ofstream<char, std::char_traits<char> >;
+
+// The library's basic_ios<char>::widen. MATCH-ONLY: written as a specialization, with the
+// callees named as they are claimed.
+// FUNCTION: STARFLEETOP 0x0041a5f2
+template<> inline char std::basic_ios<char, std::char_traits<char> >::widen(char _C) const
+{
+	return fn_00404b5e(((const fn_00402b73_Src*)(const std::ios_base*)this)->fn_00402b73(), 0, true).widen(_C);
+}
+
+// The library's ostream sentry destructor. MATCH-ONLY: written as a specialization.
+// FUNCTION: STARFLEETOP 0x0041a630
+template<> inline std::basic_ostream<char, std::char_traits<char> >::sentry::~sentry()
+{
+	if (!std::uncaught_exception())
+		_Ostr.osfx();
+}
+
+// The library's basic_ostream<char>::opfx. MATCH-ONLY: written as a specialization.
+// FUNCTION: STARFLEETOP 0x0041a652
+template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx()
+{
+	if (good() && tie() != 0)
+		tie()->flush();
+	return good();
+}
+// MATCH-ONLY: never called; makes this unit emit widen and opfx.
+#pragma inline_depth( 0 )
+void fn_0041a5f2_use( std::ostream &stream ) { stream.widen(' '); stream.opfx(); }
+#pragma inline_depth()
 
 // std::num_put<char>::_Iput: writes an integer's text with its grouping and padding, as the library
 // header writes it.
