@@ -2,6 +2,83 @@
 
 #include "unsorted/tBaseWeapon.h"
 
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+
+// HYPOTHESIS: the standard string, reduced to what the two members below inline; its _Tidy is
+// the copy at 0x005da20a.
+namespace std
+{
+	template <class T> struct char_traits;
+	template <class T> class allocator;
+	template <class C, class Tr, class A> class basic_string
+	{
+	public:
+		~basic_string() { _Tidy(true); }
+		const C* c_str() const { return _Ptr == 0 ? _Nullstr() : _Ptr; }
+	private:
+		static const C* _Nullstr() { static const C _C = 0; return &_C; }
+		void _Tidy(bool _Built);
+
+		char _Al;
+		C* _Ptr;
+		unsigned int _Len;
+		unsigned int _Res;
+	};
+}
+
+typedef std::basic_string<char, std::char_traits<char>, std::allocator<char> > fn_005da3d9_String;
+
+// HYPOTHESIS: the two owned objects; only their first two virtual slots are known.
+class fn_005da3d9_Owned
+{
+public:
+    virtual ~fn_005da3d9_Owned();
+    virtual void fn_005da44a_slot1(int, int, void*, int);
+};
+
+// HYPOTHESIS: the object 0x005da4a8 is called on; the table gives no class for it. The five
+// stack arguments are passed through unchanged and their types are not known. It is taken to
+// be the class of 0x005da3d9 and 0x005da44a too: 0x005da44a passes its this to 0x005da502.
+class fn_005da4a8_Object
+{
+public:
+    ~fn_005da4a8_Object();
+    void fn_005da44a();
+    void fn_005da4a8(int, int, int, int, int);
+
+    int field_00;
+    fn_005da3d9_String field_04;
+    fn_005da3d9_String field_14;
+    int field_24;
+    fn_005da3d9_String field_28;
+    unsigned long field_38;
+    fn_005da3d9_Owned* field_3c;
+    fn_005da3d9_Owned* field_40;
+};
+
+void fn_005da502(int a, int b, int c, int d, int e, fn_005da4a8_Object* object);
+int fn_006c99b0(int, const char*, int, void (*)(int, int, int, int, int, fn_005da4a8_Object*), int, fn_005da4a8_Object*);
+extern int g_008748c0;
+extern int g_008748c8;
+
+// FUNCTION: STARFLEETOP 0x005da3d9
+fn_005da4a8_Object::~fn_005da4a8_Object()
+{
+    delete field_40;
+    field_40 = 0;
+    delete field_3c;
+    field_3c = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x005da44a
+void fn_005da4a8_Object::fn_005da44a()
+{
+    if (!fn_006c99b0(g_008748c0, field_28.c_str(), g_008748c8, fn_005da502, 0, this))
+        throw;
+    field_3c->fn_005da44a_slot1(50, 50, field_40, 0);
+    field_38 = timeGetTime();
+}
+
 // HYPOTHESIS: the table's first byte is its bank count; 0x004d77ec loops up to it. The class
 // declares no members yet, so the byte is read through this.
 // FUNCTION: STARFLEETOP 0x005da49d
@@ -26,14 +103,6 @@ void __stdcall fn_005da4fa(int)
 {
     fn_006c9f40();
 }
-
-// HYPOTHESIS: the object 0x005da4a8 is called on; the table gives no class for it. The five
-// stack arguments are passed through unchanged and their types are not known.
-class fn_005da4a8_Object
-{
-public:
-    void fn_005da4a8(int, int, int, int, int);
-};
 
 // FUNCTION: STARFLEETOP 0x005da502
 void fn_005da502(int a, int b, int c, int d, int e, fn_005da4a8_Object* object)
