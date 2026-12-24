@@ -45,6 +45,9 @@ tEngineeringOfficerSystem::tEngineeringOfficerSystem(fn_owner_type* pOwner, tInd
     field_11c = g_p008cc580->vfunction5("Network", "AllowEngineDoubling", 1);
 }
 
+// The destructor is implicit: it stores no vftable of its own class.
+// FUNCTION: STARFLEETOP 0x0043b4c1 ??1tEngineeringOfficerSystem@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x0043b534
 // HYPOTHESIS: per-frame update; repairs the first system of the queue and starts the next one.
 void tEngineeringOfficerSystem::vfunction39(float param_1)

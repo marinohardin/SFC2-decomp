@@ -131,6 +131,9 @@ void tHelmOfficerSystem::vfunction100(long param_1)
 		field_b8++;
 }
 
+// The destructor is implicit: it stores no vftable of its own class.
+// FUNCTION: STARFLEETOP 0x0043bb0a ??1tHelmOfficerSystem@@UAE@XZ
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0043bb7d_owner
 {
