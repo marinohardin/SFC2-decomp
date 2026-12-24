@@ -98,24 +98,24 @@ public:
 	void	eraseRight( _Nodeptr root ) { _Erase( root ); }
 };
 
-// HYPOTHESIS: the SDK library match gives 0x00613280, 0x00613810 and 0x006138b0 one name, this
-// tree's _Erase. Only one of them can be it; which one is not known. It is taken to be the first,
-// called above, and the other two keep their addresses as names.
-class fn_0060fe80_map : public fn_0060fd00_tree<fn_0060fe80_map>
-{
-public:
-	void	fn_0060fe80();
-	void	fn_00613810( _Nodeptr root );
-	void	eraseRight( _Nodeptr root ) { fn_00613810( root ); }
-};
+// The next two classes are in these headers; empty lines keep the line numbers.
+#include "unsorted/fn_0060fe80_map.h"
+#include "unsorted/fn_0060ff40_map.h"
 
-class fn_0060ff40_map : public fn_0060fd00_tree<fn_0060ff40_map>
-{
-public:
-	void	fn_0060ff40();
-	void	fn_006138b0( _Nodeptr root );
-	void	eraseRight( _Nodeptr root ) { fn_006138b0( root ); }
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The maps' destructors.
 // FUNCTION: STARFLEETOP 0x0060fd00
