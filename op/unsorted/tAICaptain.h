@@ -237,6 +237,8 @@ class tAIFighterOfficer : public tAIOfficer
 public:
 	tAIFighterOfficer(int aShipID);
 	virtual void vfunction2(int *param_1, int param_2); // 0x00515a29
+	// HYPOTHESIS: slot 3 (0x00515bab): whether the ship's shuttle bay counts anything in its four entries.
+	virtual bool vfunction3();
 	// The members are not declared yet, as tAICloakOfficer's: declaring them lowers tAICaptain's
 	// constructor's partial score (10.02% to 9.98%). As 0x00515a29 uses them: +0x14 bool[4]
 	// (HYPOTHESIS: one flag for each of the bay's four entries, set once it has its order),

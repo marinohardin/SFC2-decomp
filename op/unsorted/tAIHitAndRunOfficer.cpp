@@ -15,6 +15,14 @@
 
 extern tEntityMgr g_008e1060;
 
+// FUNCTION: STARFLEETOP 0x005181db
+tAIHitAndRunOfficer::tAIHitAndRunOfficer(int aShipID)
+	: tAITransportOfficer(aShipID)
+{
+	field_0x2c = 0.0f;
+	field_0x30 = 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x00518231
 void tAIHitAndRunOfficer::vfunction2(int *param_1, int param_2)
 {

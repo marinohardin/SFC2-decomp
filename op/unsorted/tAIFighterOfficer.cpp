@@ -73,3 +73,25 @@ void tAIFighterOfficer::vfunction2(int *param_1, int param_2)
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00515bab
+bool tAIFighterOfficer::vfunction3()
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+	if (ship)
+	{
+		char count = 0;
+		tShuttleBaySystem *bay = (tShuttleBaySystem *)ship->field_0xad4->vfunction89();
+		if (bay)
+		{
+			for (int i = 0; i < 4; i++)
+			{
+				count += bay->vfunction134(i);
+				count += bay->vfunction116(i);
+			}
+			if (count > 0)
+				return true;
+		}
+	}
+	return false;
+}

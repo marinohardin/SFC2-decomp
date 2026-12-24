@@ -23,6 +23,14 @@ bool tAIECMOfficer::vfunction3()
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x00515676
+tAIECMOfficer::tAIECMOfficer(int aShipID)
+	: tAIOfficer(aShipID), field_0x24(0), field_0x25(0), field_0x4c(true)
+{
+	field_0x1c = 0.0f;
+	field_0x20 = 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x005156d8
 void tAIECMOfficer::vfunction2(int *param_1, int param_2)
 {
