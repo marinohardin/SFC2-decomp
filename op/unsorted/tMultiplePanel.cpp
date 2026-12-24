@@ -90,6 +90,23 @@ void tMultiplePanel::vfunction8()
 	fn_004d3564( "A6_MULTIPLE", "MultiRadio", mode + 1 );
 }
 
+// FUNCTION: STARFLEETOP 0x00493855
+tBaseWeapon *tMultiplePanel::vfunction9( int n )
+{
+	if( n == 0 )
+		field_10 = 0;
+	tBaseWeapon *weapon = 0;
+	while( field_10 < 0x19 && !weapon )
+	{
+		tBaseWeapon *next = field_0c[field_10];
+		// HYPOTHESIS: the byte at +0x136 picks the weapons the panel steps through.
+		if( next && next->pad_136[0] )
+			weapon = next;
+		field_10++;
+	}
+	return weapon;
+}
+
 // FUNCTION: STARFLEETOP 0x00493891
 void tMultiplePanel::vfunction5( int *p )
 {

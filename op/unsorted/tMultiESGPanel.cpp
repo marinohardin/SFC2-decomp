@@ -8,13 +8,34 @@
 
 long fn_004d3551( long arg1, long arg2 );
 
+// HYPOTHESIS: points at "A6_ESG", the panel's name.
+extern const char *g_0084d170;
+
 // vtable 0x007a039c: slots 4 0x00493d19, 6, 7 0x00493c58 and 8 0x00493ccf overridden.
 class tMultiESGPanel : public tMultiplePanel
 {
 public:
 	virtual void vfunction5( int *p );					// slot 4, 0x00493d19
 	virtual void vfunction7();							// slot 6
+	virtual void vfunction8();							// slot 7, 0x00493c58
 };
+
+// The mode the weapons share is worked out and then not used, as in the original.
+// FUNCTION: STARFLEETOP 0x00493c58
+void tMultiESGPanel::vfunction8()
+{
+	int mode = 0;
+	field_08 = g_0084d170;
+	tESG2 *esg = (tESG2 *)vfunction9( 0 );
+	if( esg )
+		mode = (char)esg->vfunction64() ? esg->vfunction151() + 1 : 1;
+	while( (esg = (tESG2 *)vfunction9( (int)esg )) != 0 && mode > 0 )
+	{
+		int other = (char)esg->vfunction64() ? esg->vfunction151() + 1 : 1;
+		if( mode != other )
+			mode = 0;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00493d01
 void tMultiESGPanel::vfunction7()
