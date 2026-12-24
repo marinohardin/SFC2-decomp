@@ -43,4 +43,11 @@ inline tListMember::tListMember()
     mNext = 0;
 }
 
+// Emitted out of line by unsorted/tListMember.cpp.
+// FUNCTION: STARFLEETOP 0x004088e4
+// FUNCTION: STARFLEETOP 0x004088c6
+inline tListMember::~tListMember()
+{
+}
+
 #endif // tListMember_h

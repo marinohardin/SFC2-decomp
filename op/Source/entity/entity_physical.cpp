@@ -440,6 +440,8 @@ const tNetMsg::tMapItem *tNetMsg_kDeepScan::mGetMap(void) const
 	};
 	return(map);
 }
+// MATCH-ONLY: with inlining off, the original's call of tListMember's inline destructor is kept.
+#pragma inline_depth(0)
 // FUNCTION: STARFLEETOP 0x004139d0
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated; tTractorItem declares no
 // destructor, so it calls tListMember's (0x004088c6), then deletes when bit 0 is set.
@@ -447,6 +449,7 @@ tPhysicalEntity::tTractorItem *tPhysicalEntity::tTractorItem::scalar_deleting_de
 {
 	tListMember::~tListMember(); if (flags & 1) ::operator delete(this); return this;
 }
+#pragma inline_depth()
 // FUNCTION: STARFLEETOP 0x004139ec
 // HYPOTHESIS: sends kKillEntity for this entity once, the first time it runs with the flag
 // at 0x24 set.
