@@ -4,6 +4,24 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tSpecEntry.h"
+#include "Common/Database/DatabaseID.h"
+
+// HYPOTHESIS: the owner of this by-value getter is not known (the symbol table takes the name of
+// the tID it builds); the body copies a tID held at 0x28. The names are placeholders.
+class fn_00556552_owner
+{
+public:
+	nDatabase::tID fn_00556552() const;
+
+	char m_00[0x28];
+	nDatabase::tID m_28;
+};
+
+// FUNCTION: STARFLEETOP 0x00556552
+nDatabase::tID fn_00556552_owner::fn_00556552() const
+{
+	return m_28;
+}
 
 // FUNCTION: STARFLEETOP 0x0055657f
 int tSpecEntry::fn_0055657f()

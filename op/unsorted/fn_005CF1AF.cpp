@@ -41,16 +41,15 @@ inline void tOptex::Leave() throw()
 	}
 }
 
-// Name from the exe's RTTI (.?AVtRelayMessage@nAsyncMessengerProcedures@@). HYPOTHESIS: only the
-// size the relay allocates is known.
-namespace nAsyncMessengerProcedures { class tRelayMessage : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tRelayMessage();
+#include "unsorted/nAsyncMessengerProcedures__tRelayMessage.h"
 
-		unsigned char field_44[ 0x80 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
-}
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005cf1af
 void tMessengerRelayS::fn_005cf1af( nSwitch::tAsyncProcedure** result )
