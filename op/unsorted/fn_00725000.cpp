@@ -84,24 +84,24 @@ void fn_00725510()
 // FUNCTION: STARFLEETOP 0x00725540
 fn_0074d8ad_Object g_00c7fdc0;
 
-// HYPOTHESIS: a tree iterator step (_Inc); the owner is unknown, the shape is the only evidence.
-struct fn_00725570_node
-{
-	fn_00725570_node* _Left;
-	fn_00725570_node* _Parent;
-	fn_00725570_node* _Right;
-	char value[0x34];
-	char _Color;
-	char _Isnil;
-};
+#include "unsorted/fn_00725570_owner.h"
 
-class fn_00725570_owner
-{
-public:
-	void fn_00725570();
 
-	fn_00725570_node* _Ptr;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00725570
 void fn_00725570_owner::fn_00725570()

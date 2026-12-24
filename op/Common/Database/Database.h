@@ -36,9 +36,11 @@ class tStreamDatabaseStorage : public tDatabaseStorage
 public:
 	tStreamDatabaseStorage( const std::string& name );
 	// HYPOTHESIS: only the name, from the symbol of the pair its index tree destroys
-	// (0x0070ca70); no members are modelled.
+	// (0x0070ca70); the members are not known, padded to the 4 bytes the tree's node gives it
+	// after the tID (its colour byte is at +0x20, read at 0x00706bab).
 	class tBlock
 	{
+		char				fPad_members[4];
 	};
 
 private:
