@@ -207,6 +207,23 @@ tPoint fn_005e89fd_panel::fn_005e89fd( const tHexPoint& position )
 	return tPoint( (short) x, (short) y );
 }
 
+// HYPOTHESIS: the position moved inside the limits of the viewport's corner, the four shorts at
+// +0x198. Each limit is applied by the usual macro, which reads the coordinate again.
+// FUNCTION: STARFLEETOP 0x005e8acc
+tHexPoint tMetaClientMapPanel::fn_005e8acc( const tHexPoint& position )
+{
+	tOptex::tGuard guard( &field_dc );
+	const tRect* limits = (const tRect*) field_198;
+	// HYPOTHESIS: 0x0055f269 is tCurrentTime's accessor in the symbol table; the hex point shares the getter.
+	tCurrentTime* hex = (tCurrentTime*) &position;
+	tHexPoint result(
+		limits->left > ( limits->right < hex->fn_0055f269() ? limits->right : hex->fn_0055f269() )
+			? limits->left : ( limits->right < hex->fn_0055f269() ? limits->right : hex->fn_0055f269() ),
+		limits->top > ( limits->bottom < position.fn_005e8f21() ? limits->bottom : position.fn_005e8f21() )
+			? limits->top : ( limits->bottom < position.fn_005e8f21() ? limits->bottom : position.fn_005e8f21() ) );
+	return result;
+}
+
 // HYPOTHESIS: the record is an object holding a tHexPoint at +0x18 and a flag at +0x44; its
 // class is not recovered, so it is read through offsets.
 // FUNCTION: STARFLEETOP 0x005e8be0
@@ -220,6 +237,81 @@ void __stdcall fn_005e8be0( std::map< std::pair< int, int >, bool >* known, char
 	{
 		*(long*) ( record + 0x44 ) = 0;
 	}
+}
+
+int fn_005e4a3c();
+int fn_005e4a4d();
+void __fastcall fn_005e8ee6( void* self, int unused, long value );
+void __fastcall fn_005e8ef0( void* self, int unused, long value );
+long __fastcall fn_005e8efa( void* self );
+#include "unsorted/fn_004232aa_List.h"
+
+// HYPOTHESIS: fits the viewport to the area: how many hexes it shows, the limits of its corner, and
+// where the map starts on the screen, centred when the area is larger than the map or than the
+// hexes shown.
+// FUNCTION: STARFLEETOP 0x005e8c29
+void tMetaClientMapPanel::fn_005e8c29( const tRect& area )
+{
+	tOptex::tGuard guard( &field_dc );
+	int width = area.mWidth();
+	int height = area.mHeight();
+	tMetaClientMapQueueMember* layout = &field_fc.field_24;
+	int cellWidth = (int) ( (fn_004232aa_List*) layout )->fn_00423402();
+	int cellHeight = ::fn_005e8efa( layout );
+	tMetaClientMapQueue* queue = &field_fc;
+	tHexPoint corner( queue->fn_0058c2e1() );
+	corner = fn_005e8acc( corner );
+
+	int side = cellWidth >> 2;
+	int fitColumns = (int) ( ( width - side ) / ( cellWidth * 0.75f ) );
+	int columns = field_190 < fitColumns ? field_190 : fitColumns;
+	int half = cellHeight >> 1;
+	int fitRows = (int) ( (float) ( height - half ) / cellHeight );
+	int rows = field_194 < fitRows ? field_194 : fitRows;
+	( (tRect*) field_198 )->left = 0;
+	( (tRect*) field_198 )->top = 0;
+	( (tRect*) field_198 )->right = (short) ( field_190 - columns );
+	( (tRect*) field_198 )->bottom = (short) ( field_194 - rows );
+
+	// MATCH-ONLY: the original loads the object into ecx for these four calls and nothing into edx;
+	// all four are claimed as free functions.
+	union tOrigin
+	{
+		int (*plain)();
+		int (tMetaClientMapQueue::*member)();
+	};
+	union tSetter
+	{
+		void (__fastcall *plain)( void*, int, long );
+		void (tMetaClientMapQueueMember::*member)( long );
+	};
+	tOrigin left;
+	tOrigin top;
+	tSetter setLeft;
+	tSetter setTop;
+	left.plain = fn_005e4a3c;
+	top.plain = fn_005e4a4d;
+	setLeft.plain = fn_005e8ee6;
+	setTop.plain = fn_005e8ef0;
+	int x = ( queue->*left.member )();
+	int y = ( queue->*top.member )();
+
+	int mapWidth = side + (int) ( field_190 * cellWidth * 0.75f );
+	int mapHeight = field_194 * cellHeight + half;
+	int viewWidth = side + (int) ( columns * cellWidth * 0.75f );
+	int viewHeight = rows * cellHeight + half;
+	if( mapWidth < width )
+		x += ( width - mapWidth ) >> 1;
+	else if( mapWidth > width )
+		x += ( width - viewWidth ) >> 1;
+	if( mapHeight < height )
+		y += ( height - mapHeight ) >> 1;
+	else if( mapHeight > height )
+		y += ( height - viewHeight ) >> 1;
+
+	( layout->*setLeft.member )( x );
+	( layout->*setTop.member )( y );
+	queue->fn_005e4a01( ( (tCurrentTime*) &corner )->fn_0055f269(), corner.fn_005e8f21(), columns, rows, (long) &corner );
 }
 
 // HYPOTHESIS: the member is a table of seven longs (colours of a palette entry); the class header
