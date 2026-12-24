@@ -188,23 +188,23 @@ int fn_0052a550_owner::fn_0052a550(int a1, int a2)
 template<> void std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::_Erase( _Nodeptr _X );
 
 // The game's out-of-line copy of the library's tree range erase; 0x0052a9ea is that tree's _Erase.
-// FUNCTION: STARFLEETOP 0x0052a574
-template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::iterator std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::erase( iterator _F, iterator _L )
-{
-	if ( size() == 0 || _F != begin() || _L != end() )
-	{
-		while ( _F != _L )
-			( (fn_00424ea9_map *)this )->fn_0060ac82( ( (fn_00424ea9_map::iterator &)_F )++ );
-		return ( _F );
-	}
-	else
-	{
-		_Erase( _Root() );
-		_Root() = _Nil, _Size = 0;
-		_Lmost() = _Head, _Rmost() = _Head;
-		return ( begin() );
-	}
-}
+// It is defined and claimed in unsorted/fn_0052a2d3_elem.h.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a tree's copy of a subtree (the library's _Copy) for an 8-byte value; the tree's
 // types are not known. The nil node is at +0x8.
