@@ -246,6 +246,16 @@ tAICharacterParameters::tAICharacterParameters( const tAICharacterParameters & o
 {
 }
 
+// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+// FUNCTION: STARFLEETOP 0x005528ea
+tAICharacterParameters* tAICharacterParameters::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tAICharacterParameters::~tAICharacterParameters();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // FUNCTION: STARFLEETOP 0x00552906
 template<> void std::vector<tAICharacterParameters>::reserve( size_type _N )
 {
