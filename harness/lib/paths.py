@@ -113,6 +113,8 @@ SYMBOL_TABLE = env_path('HARNESS_SYMBOL_TABLE', os.path.join(REPO, 'analysis', '
 # The decorated names of the original's vftables and type descriptors (tools/rtti_symbols.py).
 DATA_SYMBOLS = env_path('HARNESS_DATA_SYMBOLS',
                         os.path.join(REPO, 'analysis', 'symbols', 'STARFLEETOP.data.tsv'))
+# Second names of shared bodies, each with its written proof (harness/lib/secondnames.py).
+SECOND_NAMES = env_path('HARNESS_SECOND_NAMES', os.path.join(HARNESS, 'second_names.tsv'))
 UNITS_TSV = env_path('HARNESS_UNITS_TSV', os.path.join(REPO, 'op', 'UNITS.tsv'))
 # Rebuilt game source (see harness/SRC_LAYOUT.md).
 SRC_ROOT = env_path('HARNESS_SRC_ROOT', os.path.join(REPO, 'op'))

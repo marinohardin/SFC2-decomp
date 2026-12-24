@@ -22,6 +22,17 @@ def add_folded(index, folded):
     return n
 
 
+def add_proven(index, symbol, address, proof):
+    """Record a second name of a shared body whose written proof the harness checked
+    (harness/lib/secondnames.py): `index.proven` {symbol: {address: proof}}, consulted by
+    target._check to accept a relocation, and a folded name of the address, so classify_break
+    classes the call `folded`. It never adds to `known` or `names_at`: it refuses nothing."""
+    if not hasattr(index, 'proven'):
+        index.proven = {}
+    index.proven.setdefault(symbol, {})[address] = proof
+    add_folded(index, {address: {symbol}})
+
+
 class Function:
     __slots__ = ('address', 'size', 'name', 'mangled', 'demangled', 'name_source',
                  'translation_unit', 'is_library', 'library', 'kind', 'tags')
@@ -90,6 +101,7 @@ class FunctionIndex:
                 self.names_at.setdefault(a, set()).add(name)
         self.claimed = {}    # symbol name -> addresses a source claim gives it (add_claims)
         self.folded = {}     # address -> the symbol table's names of a folded body (add_folded)
+        self.proven = {}     # symbol name -> {address: proof} of a shared body (add_proven)
 
     def add_claims(self, addresses, table):
         """Let an address claimed in the source tree count as the address of the symbol its

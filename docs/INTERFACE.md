@@ -8,7 +8,7 @@ version and says what changed, then the consumer's pull request that moves its p
 
 ## Format version
 
-`8`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
+`9`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
 reads it and stops with an error on a version it does not know.
 
 ## Source
@@ -82,6 +82,16 @@ reads it and stops with an error on a version it does not know.
 
 ## Version history
 
+- `9`: the harness accepts a proven second name of a shared body, additive.
+  `harness/second_names.tsv` lists each name with a written proof, `harness/lib/secondnames.py`
+  checks every row against the original, and `funcs.add_proven(index, symbol, address, proof)`
+  fills a new `FunctionIndex.proven` (symbol -> {address: proof}). `target.build` then accepts a
+  relocation to such an address under that symbol, with detail `proven second name`, where it used
+  to report a mismatch. A consumer that scores with these modules calls `secondnames.credit(index,
+  secondnames.load(paths.SECOND_NAMES), exe, symtab.load_vftables(), paths.SYMBOL_TSVS)` once after
+  loading the index and stops on any error it returns, to agree with the harness; one that does
+  not behaves as before and scores the callers just below exact. Callers of a shared body can now
+  be exact, so their manifest mode can change at a landing; no column changed.
 - `8`: the harness compares a function's own catch funclets and the return path after them, where
   it used to stop at the first funclet. `harness/lib/funcs.py`: `FunctionIndex` takes an optional
   third argument, `funclet_parents` (the path `paths.FUNCLET_PARENTS`, new), and has a new method

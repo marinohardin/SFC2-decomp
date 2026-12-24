@@ -120,6 +120,30 @@ An interrupted run (Ctrl-C) stops the compiles it started, in every worker, and 
    so `harness/landing.sh`) prints one `claimed address credited` line per pair and writes
    `claimed_credits.tsv` (symbol, claimed address, known addresses, relocations using it) in the
    build folder beside `reloc_breaks.tsv`. **A reviewer reads this list.**
+   **Second names of shared bodies.** The original's linker put identical functions at one
+   address, so a correct call can reach an address the evidence knows under another name only.
+   Such a relocation is accepted (detail `proven second name`) when `harness/second_names.tsv`
+   lists the symbol at that address. A row has five cells: `address`, `symbol`, `evidence`,
+   `where` and `proof`, and it needs both of these, or the run stops with an error before
+   anything is scored:
+   - **a written proof** (`proof`, at least 60 characters): how the exe shows that this is the
+     function called there, citing at least one other address of the exe it was read from (a
+     call, a vftable), or the row is refused;
+   - **evidence the harness checks itself on every run** (`lib/secondnames.py`): `vftable`, where
+     the slot of the class's own vftable named in `where` (`0x<vftable>+<slot>`) holds the
+     address and the exe's type information names that vftable; or `sdk-library`, where the SDK
+     match table named in `where` lists this very symbol at the address in a label tier.
+     The library match is the weaker one: a tiny body matches many functions, so the table can
+     list unrelated symbols at the same address. It shows only that the name is possible; the
+     written proof is what tells it from the others, and the owner judges it.
+
+   A placeholder class is refused, and nothing else changes: the name is not added to the
+   evidence, so no relocation that passed can fail, and at any other address the name is judged
+   as before. The run prints one `second name credited` line per name used, with its proof;
+   `--all` also writes `second_name_credits.tsv` (symbol, address, relocations, proof) and warns
+   about a row no call uses. The list is a hotspot file: the owner approves each row, and a lane
+   that meets such a call reports it (`SHARED: <address> <both names> <proof>`) and goes on.
+   A `folded` row of the symbol table alone still gives no credit. **A reviewer reads this list.**
    **Thread-local variables (`__declspec(thread)`).** Their access is a relocation of type
    `0x0B` (SECREL): the field holds the variable's offset inside the thread-local block. The
    harness turns the exe's field into an address (`tls_start` of the exe's TLS directory, plus the
