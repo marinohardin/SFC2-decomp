@@ -34,6 +34,27 @@ int fn_00583281_owner::fn_00583281(int a1)
 	return fn_005835f2(m_8, 1, a1);
 }
 
+// The library's vector::insert( iterator, size_type, const T& ) for fn_0053d60f_arg (0x0058337c).
+template<> void std::vector< fn_0053d60f_arg >::insert( iterator _P, size_type _M, const fn_0053d60f_arg& _X );
+
+// The game's out-of-line copy of the library's single-element vector::insert (<vector>).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as
+// unsorted/fn_0057E000.cpp does; the function below emits it out of line.
+// FUNCTION: STARFLEETOP 0x005832b9
+template<> inline std::vector< fn_0053d60f_arg >::iterator std::vector< fn_0053d60f_arg >::insert( iterator _P, const fn_0053d60f_arg& _X )
+{
+	size_type _O = _P - begin();
+	insert( _P, 1, _X );
+	return ( begin() + _O );
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit 0x005832b9 out of line.
+void fn_005832b9_use( std::vector< fn_0053d60f_arg >* p, const fn_0053d60f_arg& value )
+{
+	std::vector< fn_0053d60f_arg >::iterator (std::vector< fn_0053d60f_arg >::*add)( std::vector< fn_0053d60f_arg >::iterator, const fn_0053d60f_arg& ) = &std::vector< fn_0053d60f_arg >::insert;
+	(p->*add)( p->begin(), value );
+}
+
 // The library's vector::erase( first, last ) for tMissionInfo.
 // FUNCTION: STARFLEETOP 0x005832eb
 template<> std::vector< tMissionProfile::tMissionInfo >::iterator std::vector< tMissionProfile::tMissionInfo >::erase( iterator _F, iterator _L )
