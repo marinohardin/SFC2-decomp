@@ -6,6 +6,26 @@
 
 
 #include "unsorted/tListBox_Base.h"
+#include "unsorted/tListBox_BigChat_Session.h"
+#include "unsorted/tListBox_Chat_Session.h"
+#include "unsorted/c_00c690d0_Object.h"
+
+// HYPOTHESIS: looks up what a name identifies (0x00675ec0 follows tCastMgr's constructor).
+int fn_00675ec0( const tString &name );
+
+extern c_00c690d0_Object *g_p00c690d0;
+
+// FUNCTION: STARFLEETOP 0x004be0d0
+void fn_004be0d0( void )
+{
+	int id = fn_00675ec0( tString( "metachatscrollbox2" ) );
+	if ( id )
+	{
+		tListBox_BigChat_Session *list = dynamic_cast< tListBox_BigChat_Session * >( g_p00c690d0 ? g_p00c690d0->fn_00674750( id ) : 0 );
+		if ( list )
+			list->vfunction66();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x004be23f
 int tListBox_Base::fn_004be23f()
@@ -19,4 +39,41 @@ int tListBox_Base::fn_004be24a( tString *text )
 	unsigned short *chars = text->fn_00618920();
 	int length = text->mStrLen();
 	return field_B0->vfunction3( chars, length );
+}
+
+// FUNCTION: STARFLEETOP 0x004be365
+void fn_004be365( void )
+{
+	int id = fn_00675ec0( tString( "chatscrollbox" ) );
+	if ( id )
+	{
+		tListBox_Chat_Session *list = dynamic_cast< tListBox_Chat_Session * >( g_p00c690d0 ? g_p00c690d0->fn_00674750( id ) : 0 );
+		if ( list )
+			list->vfunction66();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004be3e3
+void fn_004be3e3( void )
+{
+	int id = fn_00675ec0( tString( "metachatscrollbox" ) );
+	if ( id )
+	{
+		tListBox_Chat_Session *list = dynamic_cast< tListBox_Chat_Session * >( g_p00c690d0 ? g_p00c690d0->fn_00674750( id ) : 0 );
+		if ( list )
+			list->vfunction66();
+	}
+}
+
+// HYPOTHESIS: empties the chat list box; its slot at +0xc8 is vfunction51.
+// FUNCTION: STARFLEETOP 0x004be461
+void fn_004be461( void )
+{
+	int id = fn_00675ec0( tString( "chatscrollbox" ) );
+	if ( id )
+	{
+		tListBox_Chat_Session *list = dynamic_cast< tListBox_Chat_Session * >( g_p00c690d0 ? g_p00c690d0->fn_00674750( id ) : 0 );
+		if ( list )
+			list->vfunction51();
+	}
 }
