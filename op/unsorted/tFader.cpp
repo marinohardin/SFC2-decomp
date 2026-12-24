@@ -1,5 +1,6 @@
 #include "unsorted/tVisObject.h"
 #include "unsorted/tSurface.h"
+#include "unsorted/tBucket.h"
 
 extern int g_00883e58;
 extern int g_00c69848;
@@ -12,6 +13,7 @@ extern int g_00c69850;
 class tFader : public tObjBase
 {
 public:
+	virtual ~tFader();
 	int fn_00694610(); // HYPOTHESIS: no stack arguments and a status value of 5 in EAX.
 	int fn_00694910( tPoint point, int *offset );
 	int fn_00694980( tPoint point );
@@ -35,7 +37,8 @@ public:
 	unsigned short *field_94;
 	unsigned char padding_98[4];
 	unsigned short *field_9C;
-	unsigned char padding_A0[0xf0 - 0xa0];
+	unsigned char padding_A0[0xa8 - 0xa0];
+	tBucket field_A8;
 	int field_F0;
 	int field_F4;
 	int field_F8;
@@ -151,4 +154,12 @@ void tFader::fn_00695040()
 	field_92 = 0;
 	field_6C = false;
 	field_60 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00694770
+// FUNCTION: STARFLEETOP 0x00695080
+tFader::~tFader()
+{
+	field_A8.fn_00699630();
+	fn_00695040();
 }

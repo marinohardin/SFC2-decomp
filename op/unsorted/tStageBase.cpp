@@ -1,4 +1,5 @@
 #include "unsorted/tVisObject.h"
+#include "unsorted/tStageBase.h"
 
 // HYPOTHESIS: tFillObj has no header yet; 0x64 bytes, vtable 0x007b89f0, a value at +0x60.
 class tFillObj : public tObjBase
@@ -20,6 +21,21 @@ public:
 	bool fn_00693ef0( void *arg );
 	void fn_00693e90( tObjBase *obj );
 };
+
+// FUNCTION: STARFLEETOP 0x00693590
+// FUNCTION: STARFLEETOP 0x006935b0
+tStageBase::~tStageBase()
+{
+	if ( field_10 )
+		vfunction35( 0 );
+	// HYPOTHESIS: +0x60 holds an object that the stage owns.
+	tObjBase *&object = *(tObjBase **)field_60;
+	if ( object )
+	{
+		delete object;
+		object = 0;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00693ef0
 bool fn_00693ef0_Owner::fn_00693ef0( void *arg )

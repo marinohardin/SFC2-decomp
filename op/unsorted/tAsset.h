@@ -288,6 +288,7 @@ class tTextEditAsset : public tControlAsset
 public:
 	tTextEditAsset();
 	virtual ~tTextEditAsset();
+	void *scalar_deleting_destructor( unsigned char flags );
 
 	// HYPOTHESIS: field names and types unknown.
 	unsigned char field_B0[ 0x14c - 0xb0 ];
