@@ -8,6 +8,76 @@
 
 #include "unsorted/fn_0051cb7d_element.h"
 #include "unsorted/tObject_0051c280_arg.h"
+#include "unsorted/tAIAdmiral.h"
+#include "unsorted/tAICaptain.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tObject_0090be60.h"
+#include "unsorted/tShipCommand.h"
+#include "unsorted/tObject_0051e3ac_entry.h"
+
+extern tEntityMgr g_008e1060;
+
+// MATCH-ONLY: 0x0051c1f3 is claimed as void, but hands on the captain 0x0051c210 returns.
+typedef tAICaptain *(tAIAdmiral::*fn_0051c1f3_captain)(long aID);
+
+// HYPOTHESIS: hands the command to the captain of the ship with the ID (0x0051c2a0).
+// FUNCTION: STARFLEETOP 0x0051c5d1
+char tAIAdmiral::fn_0051c5d1(int aShipID, tShipCommand *aCommand)
+{
+	tAICaptain *captain = (this->*(fn_0051c1f3_captain)&tAIAdmiral::fn_0051c1f3)(aShipID);
+	if (captain)
+	{
+		captain->fn_0051e33f(aCommand);
+		return 1;
+	}
+	return 0;
+}
+
+// HYPOTHESIS: the list at +0x8c holds the IDs of the admiral's captains.
+// FUNCTION: STARFLEETOP 0x0051c5f2
+void tAIAdmiral::fn_0051c5f2(int aID)
+{
+	((std::list<int> *)&m_list8c)->push_back(aID);
+	tAICaptain *captain = (tAICaptain *)fn_0051c257(aID);
+	captain->fn_0051e275(fID);
+	tCommandClearCurrentOrders command(1);
+	captain->fn_0051e33f(&command);
+}
+
+// HYPOTHESIS: the vector at +0x98 holds entries as the captains' vector at +0x3a34 does.
+// FUNCTION: STARFLEETOP 0x0051c6fc
+bool tAIAdmiral::fn_0051c6fc(int aID, int aValue)
+{
+	tEntity *entity = (tEntity *)g_008e1060.fn_0042496f(aID);
+	if (!entity)
+		return false;
+	typedef std::vector<tObject_0051e3ac_entry> entry_vector;
+	for (entry_vector::iterator it = ((entry_vector *)&m_vector98)->begin(); it != ((entry_vector *)&m_vector98)->end(); ++it)
+	{
+		if (it->fID == aID)
+		{
+			it->fValue = aValue;
+			return true;
+		}
+	}
+	tObject_0051e3ac_entry entry(aID);
+	entry.fRelation = entity->fTeam;
+	entry.fValue = aValue;
+	((entry_vector *)&m_vector98)->push_back(entry);
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0051c76f
+bool tAIAdmiral::fn_0051c76f(int param_1, int param_2)
+{
+	std::vector<int> *ships = gObject_0090be60->fn_00426f1a(param_1);
+	if (!ships)
+		return false;
+	for (std::vector<int>::iterator it = ships->begin(); it != ships->end(); ++it)
+		fn_0051c6fc(*it, param_2);
+	return true;
+}
+
 
 // The library vector's range assign, the game's copy; it calls the vector's range erase (0x0051cf20)
 // and range insert (0x0051cc8b).

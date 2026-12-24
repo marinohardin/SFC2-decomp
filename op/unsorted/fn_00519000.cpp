@@ -160,3 +160,18 @@ short tAIOffensiveOfficer::fn_00519b88()
 		total += ((c_00519a88_Officer *)field_0xfc[i])->vfunction9();
 	return total;
 }
+
+// HYPOTHESIS: the entries from 15 on of the officers at 0xfc are a second group, which may be
+// empty.
+// FUNCTION: STARFLEETOP 0x00519bc3
+short tAIOffensiveOfficer::fn_00519bc3()
+{
+	int total = 0;
+	for (int i = 0; i < field_0xf8; i++)
+	{
+		c_00519a88_Officer *officer = (c_00519a88_Officer *)field_0xfc[i + 15];
+		if (officer)
+			total += officer->vfunction8();
+	}
+	return total;
+}

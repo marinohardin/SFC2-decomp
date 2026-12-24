@@ -47,7 +47,11 @@ public:
 	void fn_0051c1e1(void *pSlot);
 	// HYPOTHESIS: hands the command to the captain of the ship with the ID (0x0051c2a0).
 	char fn_0051c5d1(int aShipID, tShipCommand *aCommand);
-	void fn_0051c76f(int param_1, int param_2);
+	bool fn_0051c76f(int param_1, int param_2);
+	// HYPOTHESIS: makes the captain of the ship with the ID one of this admiral's.
+	void fn_0051c5f2(int aID);
+	// HYPOTHESIS: gives the captain the value for the ship with the ID (0x0051c76f passes 1).
+	bool fn_0051c6fc(int aID, int aValue);
 	// HYPOTHESIS: chooses a target for the captain with the ID and returns it, its ID first.
 	tObject_0051c81f_result fn_0051c81f(int aID, int param_3, int param_4, bool param_5);
 	bool fn_0051bf99(int aTeam, int aValue);
@@ -55,7 +59,7 @@ public:
 	void fn_0051bfdc();
 	void fn_0051c18a();
 	void fn_0051c1f3(long aID);
-	void fn_0051c210(tObject_00423831_entity *aEntity);
+	tEntity *fn_0051c210(tObject_00423831_entity *aEntity);
 
 	// HYPOTHESIS: the team the constructor is given; 0x0051bf99 passes it as the first team of the relation test.
 	int field_88;
