@@ -44,6 +44,9 @@ public:
 	virtual bool vfunction3();	// 0x005d7ec8
 	virtual void vfunction4();	// 0x005d804b
 	virtual bool vfunction5();	// 0x005d80ce
+	virtual void vfunction6();	// 0x005d80e0
+	virtual void vfunction7();	// 0x005d7ed9
+	virtual std::string vfunction9();	// 0x005d837b
 
 protected:
 	virtual ~tWONInterSwitchConnection();	// 0x005d7d3e

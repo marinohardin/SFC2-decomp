@@ -15,8 +15,23 @@ namespace WONAPI { class QueueSocket : public fn_0046de63_object
 		QueueSocket( long param_1 );	// 0x006cf830
 
 	private:
-		char field_10[ 0x70 - 0x10 ];
+		char field_10[ 0x20 - 0x10 ];
+
+	public:
+		unsigned int field_20;	// the socket handle: 0x005d837b passes it to getpeername
+
+	private:
+		char field_24[ 0x70 - 0x24 ];
 	};
 }
+
+// HYPOTHESIS: the same socket seen through its vftable, which the base above keeps as a plain
+// dword; 0x005d804b calls slot 1 (0x006d03e0), whose name is not known.
+class fn_006d03e0_object
+{
+public:
+	virtual ~fn_006d03e0_object();
+	virtual void vfunction2();	// 0x006d03e0
+};
 
 #endif

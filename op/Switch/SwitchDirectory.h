@@ -10,6 +10,7 @@
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "Common/Thread/Thread.h"
 #include <list>
+#include <string>
 #include <vector>
 
 namespace nSwitch { class tSwitchDirectory; }
@@ -32,6 +33,12 @@ public:
 	virtual void vfunction4() = 0;
 	// Slot 4 is pure. Its WON override at 0x005d80ce tests the flag at +0x170.
 	virtual bool vfunction5() = 0;
+	// HYPOTHESIS: slots 5 to 7 have no arguments or result. Slots 5, 6 and 8 are pure; the WON
+	// overrides are 0x005d80e0 (empty), 0x005d7ed9 and 0x005d837b, which returns a string.
+	virtual void vfunction6() = 0;
+	virtual void vfunction7() = 0;
+	virtual void vfunction8();	// 0x0071ddd0
+	virtual std::string vfunction9() = 0;
 
 private:
 	// HYPOTHESIS: the derived constructor initializes its first byte at +0xd0.

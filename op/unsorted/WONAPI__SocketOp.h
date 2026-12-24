@@ -9,6 +9,8 @@
 #include <string>
 #include "unsorted/fn_0046de63_Object.h"
 #include "unsorted/fn_005d913f_object.h"
+#include "unsorted/fn_005d91cc_object.h"
+#include "unsorted/fn_006cf290_object.h"
 
 // Name from the exe's RTTI (WONAPI::SmartPtr<WONAPI::AsyncOp> is an argument of a template there).
 // HYPOTHESIS: the member's name, and that the destructors below release through this template.
@@ -40,7 +42,14 @@ namespace WONAPI { class AsyncOp
 		virtual ~AsyncOp();	// 0x006e0440
 
 	private:
-		char field_04[ 0x3c - 0x04 ];
+		char field_04[ 0x20 - 0x04 ];
+
+	public:
+		// HYPOTHESIS: 0x005d7ed9 assigns it the connection's member at +0x128 through 0x005d91cc.
+		fn_005d91cc_object field_20;
+
+	private:
+		char field_24[ 0x3c - 0x24 ];
 	};
 }
 
@@ -78,6 +87,27 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 	protected:
 		char field_3c[ 0x4c - 0x3c ];
 		SmartPtr< fn_0046de63_Object > field_4c;
+	};
+}
+
+// 0x005d7ed9 expands the constructor and allocates 0x68 bytes.
+// HYPOTHESIS: the parameters' names and order; the two flags' meaning is not known.
+namespace WONAPI { class ConnectOp : public WONAPI::SocketOp
+	{
+	public:
+		ConnectOp( const fn_006cf290_object& address, long param_2 ) :
+			SocketOp( param_2 ),
+			field_54( address )
+		{
+			field_51 = true;
+			field_52 = true;
+		}
+
+	private:
+		bool field_50;
+		bool field_51;
+		bool field_52;
+		fn_006cf290_object field_54;
 	};
 }
 
