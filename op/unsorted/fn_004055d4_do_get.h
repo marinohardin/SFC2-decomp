@@ -8,6 +8,7 @@
 #include <errno.h>
 #include <limits.h>
 #include <stdlib.h>
+#include <string.h>
 #include <string>
 #include "unsorted/fn_00402b73_Src.h"
 #include "unsorted/fn_00406540_Iter.h"
@@ -21,6 +22,9 @@ typedef std::istreambuf_iterator<char, std::char_traits<char> > fn_004055d4_Iter
 // in fn_00406000.cpp.
 const std::numpunct<char>& fn_004060d8(const std::locale& _L, const std::numpunct<char>*, bool _Cfacet);
 int fn_0040619c(fn_004055d4_Iter& _F, fn_004055d4_Iter& _L, size_t _N, const char* _S);
+
+// Defined below (0x004058c8), after the do_get overloads that call it.
+template<> inline int std::num_get<char, fn_004055d4_Iter>::_Getifld(char* _Ac, fn_004055d4_Iter& _F, fn_004055d4_Iter& _L, std::ios_base::fmtflags _Fl, const std::locale& _Loc);
 
 // std::num_get<char>::do_get(bool&), out of line, as the library header writes it.
 // FUNCTION: STARFLEETOP 0x0040513a
@@ -210,6 +214,92 @@ template<> inline fn_004055d4_Iter std::num_get<char, fn_004055d4_Iter>::do_get(
     if (!(_St & std::ios_base::failbit))
         _V = _U._Pv;
     return (_F);
+}
+
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized so that VC6 compiles it here. The original's
+// compiler had compiled it before _Getifld, so it knew that _Tidy cannot throw and set no unwind state
+// before the two string destructors of _Getifld.
+template<> inline void std::string::_Tidy(bool _Built)
+{
+    if (!_Built || _Ptr == 0)
+        ;
+    else if (_Refcnt(_Ptr) == 0 || _Refcnt(_Ptr) == _FROZEN)
+        allocator.deallocate(_Ptr - 1, _Res + 2);
+    else
+        --_Refcnt(_Ptr);
+    _Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// std::num_get<char>::_Getifld: collects an integer field as text and returns its base.
+// FUNCTION: STARFLEETOP 0x004058c8
+template<> inline int std::num_get<char, fn_004055d4_Iter>::_Getifld(char* _Ac, fn_004055d4_Iter& _F, fn_004055d4_Iter& _L, std::ios_base::fmtflags _Fl, const std::locale& _Loc)
+{
+    const std::numpunct<char>& _Fac = fn_004060d8(_Loc, 0, true);
+    const std::string _Gr = _Fac.grouping();
+    const char _Ks = _Fac.thousands_sep();
+    char* _P = _Ac;
+    if (_F == _L)
+        ;
+    else if (*_F == '+')
+        *_P++ = '+', ++_F;
+    else if (*_F == '-')
+        *_P++ = '-', ++_F;
+    std::ios_base::fmtflags _Bfl = _Fl & std::ios_base::basefield;
+    int _Base = _Bfl == std::ios_base::oct ? 8
+        : _Bfl == std::ios_base::hex ? 16
+        : _Bfl == 0 ? 0 : 10;
+    bool _Seendigit = false;
+    bool _Nonzero = false;
+    if (_F != _L && *_F == '0')
+    {
+        _Seendigit = true, ++_F;
+        if (_F != _L && (*_F == 'x' || *_F == 'X')
+            && (_Base == 0 || _Base == 16))
+            _Base = 16, _Seendigit = false, ++_F;
+        else if (_Base == 0)
+            _Base = 8;
+    }
+    int _Dlen = _Base == 0 || _Base == 10 ? 10
+        : _Base == 8 ? 8 : 16 + 6;
+    std::string _Grs((size_t)1, (char)(_Seendigit != 0));
+    size_t _Ng = 0;
+    for (char* const _Pe = &_Ac[32 - 1]; _F != _L; ++_F)
+        if (memchr("0123456789abcdefABCDEF", *_P = *_F, _Dlen) != 0)
+        {
+            if ((_Nonzero || *_P != '0') && _P < _Pe)
+                ++_P, _Nonzero = true;
+            _Seendigit = true;
+            if (_Grs[_Ng] != CHAR_MAX)
+                ++_Grs[_Ng];
+        }
+        else if (_Grs[_Ng] == '\0' || _Ks == (char)0 || *_F != _Ks)
+            break;
+        else
+        {
+            _Grs.append((std::string::size_type)1, '\0');
+            ++_Ng;
+        }
+    if (_Ng == 0)
+        ;
+    else if ('\0' < _Grs[_Ng])
+        ++_Ng;
+    else
+        _Seendigit = false;
+    const char* _Pg = _Gr.c_str();
+    for (; _Seendigit && 0 < _Ng; --_Ng)
+        if (*_Pg == CHAR_MAX)
+            break;
+        else if (0 < --_Ng && *_Pg != _Grs[_Ng]
+            || 0 == _Ng && *_Pg < _Grs[_Ng])
+            _Seendigit = false;
+        else if ('\0' < _Pg[1])
+            ++_Pg;
+    if (_Seendigit && !_Nonzero)
+        *_P++ = '0';
+    else if (!_Seendigit)
+        _P = _Ac;
+    *_P = '\0';
+    return (_Base);
 }
 
 // Defined in fn_00405000.cpp (0x0040505e); declared here so that no other unit instantiates it.
