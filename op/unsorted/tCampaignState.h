@@ -10,7 +10,7 @@
 
 // HYPOTHESIS: an empty allocator, copied from a default one (an uninitialized stack byte).
 struct c_0045dece_allocator {};
-// HYPOTHESIS: the object at tCampaignState+0x1114 (0x1c bytes, up to the flag at +0x1130): a
+// HYPOTHESIS: the object at tCampaignState+0x1114 (0x14 bytes, up to the state's end): a
 // double-ended queue of names in blocks of 0x400 (0x0045dece pushes, 0x0045df4b pops, at the front).
 class c_0045dece;
 
@@ -47,12 +47,14 @@ public:
 	int m_08;
 	int m_0c;
 	int m_10;
-	char m_pad_14[0x4];
-	// HYPOTHESIS: the name compared against the top of the stack (the bottom entry).
-	const char *m_18;
+	// HYPOTHESIS: the word at +0x18 is tState_Campaign's m_112c, past the end of this object:
+	// tState_RunCampaign (0x00479bbe) has a member of its own at that offset.
+	// MATCH-ONLY: a property, so that 0x0045dd02 still reads it as m_1114.m_18.
+	const char *get_m18() const { return ((const char *const *)this)[6]; }
+	__declspec(property(get = get_m18)) const char *m_18;
 };
 
-typedef char c_0045dece_size_is_0x1c[sizeof(c_0045dece) == 0x1c ? 1 : -1];
+typedef char c_0045dece_size_is_0x14[sizeof(c_0045dece) == 0x14 ? 1 : -1];
 
 // The base of tState_Campaign: tState_Campaign's constructor (0x0045dde5) calls this class's
 // constructor (0x0045de5a) before it stores its own vtable.
@@ -76,11 +78,10 @@ public:
 
 	tShipUI m_0c; int m_1110;
 	c_0045dece m_1114;
-	// HYPOTHESIS: set once the player's name has been sent.
-	bool m_1130;
 };
 
-// HYPOTHESIS: 0x1134, the end of the last member the functions read; no allocation confirms it.
-typedef char tCampaignState_size_is_0x1134[sizeof(tCampaignState) == 0x1134 ? 1 : -1];
+// 0x1128: tState_RunCampaign's own members follow (its flag at +0x1128 and the object at +0x112c,
+// which its destructor, 0x00479bbe, destroys before it calls this class's).
+typedef char tCampaignState_size_is_0x1128[sizeof(tCampaignState) == 0x1128 ? 1 : -1];
 
 #endif	// tCampaignState_h

@@ -5,6 +5,14 @@
 // tState getters; its one-line definition is not written yet.
 extern tState_RunCampaign g_00911fc8;
 
+// MATCH-ONLY: the compiler emits the implicit destructor only in a unit that uses it.
+void fn_emit_00479bbe( tState_RunCampaign *state )
+{
+	state->tState_RunCampaign::~tState_RunCampaign();
+}
+
+// FUNCTION: STARFLEETOP 0x00479bbe ??1tState_RunCampaign@@UAE@XZ
+
 // HYPOTHESIS: __stdcall and the void* return follow the other state getters (0x00473c34).
 // FUNCTION: STARFLEETOP 0x00479c5a
 void* __stdcall fn_00479c5a()
