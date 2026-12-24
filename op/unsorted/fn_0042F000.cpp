@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tModel0.h"
+#include "unsorted/t3DVisual_Model.h"
 
 // HYPOTHESIS: the destructor tModel0.h declares for the member tModel0 holds at +0x2c.
 // FUNCTION: STARFLEETOP 0x0042f100
@@ -13,4 +14,20 @@ fn_0042f100_Member::~fn_0042f100_Member()
         delete field_04;
     if (field_0c)
         delete field_0c;
+}
+
+// HYPOTHESIS: a member of t3DVisual_Model, as its caller declares it; it does not use this.
+// FUNCTION: STARFLEETOP 0x0042f121
+tPart_0042f918 *t3DVisual_Model::fn_0042f121(unsigned long end, tStream_BasicFile *stream, tEntry_0042f918 *entries, char *strings)
+{
+	tModel0 *model = new tModel0;
+	if (model)
+	{
+		if (!model->vfunction2(end, stream, entries, strings))
+		{
+			delete model;
+			model = 0;
+		}
+	}
+	return (tPart_0042f918 *)model;
 }
