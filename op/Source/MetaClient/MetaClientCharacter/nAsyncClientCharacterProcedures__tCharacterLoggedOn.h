@@ -19,6 +19,8 @@ namespace nAsyncClientCharacterProcedures { class tCharacterLoggedOn : public nS
 	public:
 		tCharacterLoggedOn( tCharacterLogOnRelayC* relay, void* arg );
 		virtual ~tCharacterLoggedOn();
+		// HYPOTHESIS: the callback for the message the constructor registers, 2.
+		void fn_005f0c9a( const nDataStore::tBuffer* buffer );
 
 		// HYPOTHESIS: the members past tAsyncProcedure's 0x44 bytes are not recovered.
 		char	pad44[0x4c - 0x44];
