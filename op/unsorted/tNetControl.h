@@ -175,6 +175,7 @@ public:
 	tString &fn_0043457d();	// HYPOTHESIS: returns a string compared with ""
 	int fn_00431c7f();	// HYPOTHESIS: 0x0047685b tests the result against zero
 	int fn_00431c79();	// HYPOTHESIS: 0x0047685b passes the result as the player number
+	bool fn_00433e51();	// HYPOTHESIS: returns a flag (0x0047ba63 tests al)
 	bool fn_00433eb7();	// HYPOTHESIS: returns a flag (0x00473e87 tests al)
 	// HYPOTHESIS: (message, command, destination, time); 0x00413541 passes 0.0 as the time.
 	void mQueueMsg(tNetMsg *aMsg, int aCommand, int aDestination, double aTime);

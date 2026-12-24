@@ -231,6 +231,13 @@ public:
     // Slot 14 (offset 0x38); 0x0041ddbd calls it with 3 and an ID and keeps the result at +0x254.
     // HYPOTHESIS: the argument names.
     virtual int vfunction15(int kind, int handle);
+    virtual void vfunction16();
+    virtual void vfunction17();
+    virtual void vfunction18();
+    virtual void vfunction19();
+    virtual void vfunction20();
+    // HYPOTHESIS: slot 20 (offset 0x50); 0x0047b8f7 passes 0x1c, whose meaning is not known.
+    virtual void vfunction21(int a);
 };
 extern fn_0084b47c_type* g_0084b47c;
 
