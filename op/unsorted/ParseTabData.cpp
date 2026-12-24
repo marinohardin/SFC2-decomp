@@ -1,8 +1,23 @@
+// MATCH-ONLY: <new> declares operator delete as throw(), so the destructor has no exception frame.
+#include <new>
 #include <stdio.h>
 #include <stdlib.h>
 
 #include "unsorted/ParseSFCSoundTable.h"
 #include "unsorted/fn_0050e501_owner.h"
+
+// FUNCTION: STARFLEETOP 0x0050df10
+ParseTabData::ParseTabData()
+{
+	field_0008 = 0;
+	field_000c = 0;
+	field_0010 = 0;
+	field_0011 = 0;
+	field_0012 = 0;
+	fn_0050e456( 100 );
+	field_0018 = 0;
+	field_0014 = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0050df5c
 void ParseTabData::vfunction4( char param_1 )
@@ -20,6 +35,14 @@ void ParseTabData::vfunction5( char param_1 )
 void ParseTabData::vfunction6( char param_1 )
 {
 	field_0012 = param_1;
+}
+
+// FUNCTION: STARFLEETOP 0x0050df7e
+ParseTabData::~ParseTabData()
+{
+	if( field_0008 )
+		delete field_0008;
+	field_0008 = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0050dfa3

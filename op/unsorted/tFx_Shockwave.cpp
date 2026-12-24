@@ -5,6 +5,13 @@
 #include "unsorted/tFx_Shockwave.h"
 #include "unsorted/tApp3dBase.h"
 
+// FUNCTION: STARFLEETOP 0x0050555a
+tFx_Shockwave::tFx_Shockwave()
+{
+	field_20.mSet(0.0f, 0.0f, 0.0f);
+	field_2c = 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x00505c97
 void tFx_Shockwave::vfunction2(void *a)
 {

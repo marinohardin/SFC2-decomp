@@ -5,6 +5,13 @@
 #include "unsorted/tFx_ProximityDetonation.h"
 #include "unsorted/tApp3dBase.h"
 
+// FUNCTION: STARFLEETOP 0x005044da
+tFx_ProximityDetonation::tFx_ProximityDetonation()
+{
+	field_20.mSet(0.0f, 0.0f, 0.0f);
+	field_2c = 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x00504af2
 void tFx_ProximityDetonation::vfunction2(void *a)
 {
