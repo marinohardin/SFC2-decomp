@@ -21,6 +21,7 @@ protected:
 	nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest field_48;
 };
 
+// FUNCTION: STARFLEETOP 0x005ac6b4
 // FUNCTION: STARFLEETOP 0x005ac6d0
 nAsyncMapProcedures::tGetPoliticalTensionMatrixForUpdate::~tGetPoliticalTensionMatrixForUpdate()
 {

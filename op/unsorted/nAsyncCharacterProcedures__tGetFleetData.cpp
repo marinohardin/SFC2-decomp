@@ -21,6 +21,7 @@ namespace nAsyncCharacterProcedures { class tGetFleetData : public nSwitch::tAsy
 	};
 }
 
+// FUNCTION: STARFLEETOP 0x0059623a
 // FUNCTION: STARFLEETOP 0x00596256
 nAsyncCharacterProcedures::tGetFleetData::~tGetFleetData()
 {
