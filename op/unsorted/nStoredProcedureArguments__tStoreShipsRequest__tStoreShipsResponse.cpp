@@ -10,6 +10,7 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tSupplyDockInfo.h"
 #include "unsorted/tTeamMissionCompleteResults.h"
+#include "unsorted/fn_005596e9_owner.h"
 
 // MATCH-ONLY: the vector of ships at +0x10, which the constructor and the destructor build and
 // destroy; the conversions keep the casts the stream functions make from the member's address.
@@ -24,6 +25,8 @@ namespace nStoredProcedureArguments { class tStoreShipsRequest::tStoreShipsRespo
 	{
 	public:
 		tStoreShipsResponse();
+		// HYPOTHESIS: built from the request answered; its ID at +0x28 is copied.
+		tStoreShipsResponse( const tStoreShipsRequest* pRequest );
 		void fn_0055a99c( nDataStore::tOutput& output ) const;
 		void fn_0055a9c7( nDataStore::tInput& input );
 
@@ -42,6 +45,14 @@ nStoredProcedureArguments::tStoreShipsRequest::tStoreShipsResponse::tStoreShipsR
 
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x0055a8e8 ??1tStoreShipsResponse@tStoreShipsRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x0055a92c
+nStoredProcedureArguments::tStoreShipsRequest::tStoreShipsResponse::tStoreShipsResponse( const tStoreShipsRequest* pRequest )
+	: nSwitch::tResponse( (int32)pRequest ),
+	  // MATCH-ONLY: the getter the linker folded at 0x005596e9 returns the request's ID.
+	  field_20( *(const nDatabase::tID*)((fn_005596e9_owner*)pRequest)->fn_005596e9() )
+{
+}
 
 // FUNCTION: STARFLEETOP 0x0055a99c
 void nStoredProcedureArguments::tStoreShipsRequest::tStoreShipsResponse::fn_0055a99c( nDataStore::tOutput& output ) const

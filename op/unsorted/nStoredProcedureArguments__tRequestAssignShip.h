@@ -22,6 +22,12 @@ namespace nStoredProcedureArguments { class tRequestAssignShip : public nSwitch:
 	protected:
 		// HYPOTHESIS: an identifier, from the nDatabase::tID constructed at +0x18.
 		nDatabase::tID field_18;
+		// HYPOTHESIS: the names and types; three 4-byte values the original passes as integers
+		// (through 0x00535919 and 0x00535998, which the linker shares), then a bool.
+		int32u field_28;
+		int32u field_2c;
+		int32u field_30;
+		bool field_34;
 	};
 
 }
