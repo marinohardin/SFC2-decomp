@@ -188,6 +188,15 @@ void tObjBase::fn_0067cf70( c_tObjBase_Field4C *shape, unsigned char visible )
 	}
 }
 
+// HYPOTHESIS: a colour; 0x004ab0f1 passes one from its table of races.
+extern int g_00c692d4;
+
+// FUNCTION: STARFLEETOP 0x0067d030
+void fn_0067d030( int colour )
+{
+	g_00c692d4 = colour;
+}
+
 // FUNCTION: STARFLEETOP 0x0067d160
 void tObjBase::vfunction30()
 {
