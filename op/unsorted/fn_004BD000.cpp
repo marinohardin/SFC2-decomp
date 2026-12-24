@@ -1,6 +1,7 @@
 #include <string>
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005d6a72_list.h"
+#include "unsorted/c_auto_ptr.h"
 
 // HYPOTHESIS: a class derived from that list that owns a lock at +0xc.
 class fn_004bd1ee_object : public fn_005d6a72_list
@@ -8,6 +9,14 @@ class fn_004bd1ee_object : public fn_005d6a72_list
 public:
 	tOptex m0c;
 };
+
+// FUNCTION: STARFLEETOP 0x004bd1d1
+template<>
+c_auto_ptr<fn_004bd1ee_object>::~c_auto_ptr()
+{
+	if ( _Owns )
+		delete _Ptr;
+}
 
 // The implicit destructor.
 // FUNCTION: STARFLEETOP 0x004bd1ee ??1fn_004bd1ee_object@@QAE@XZ

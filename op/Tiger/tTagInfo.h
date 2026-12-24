@@ -102,6 +102,8 @@ public:
     virtual tString mGetString(tFormatTag* tag);
     virtual iTruth mValidate();
     virtual void mAddCopy(tFormatStr* str);
+    // MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+    tIntTag* fn_0062dd80(unsigned int flags);
 
 protected:
     virtual void mSetGroupSpec(signed char count, tTagToken* tokens);

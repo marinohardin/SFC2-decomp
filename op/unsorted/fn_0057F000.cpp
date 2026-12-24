@@ -78,6 +78,18 @@ fn_0057f8d2_tree::~fn_0057f8d2_tree()
 	_Nil = 0;
 }
 
+// MATCH-ONLY: declares the specialization of the tree insert (0x0057f946, below) before its use.
+template<> std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::_Pairib std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::insert( const value_type& _V );
+
+// The library's map insert (<map>).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0057f8af
+template<> std::map<int, long>::_Pairib std::map<int, long>::insert( const value_type& _X )
+{
+	_Imp::_Pairib _Ans = _Tr.insert( _X );
+	return (_Pairib( _Ans.first, _Ans.second ));
+}
+
 // FUNCTION: STARFLEETOP 0x0057f8d2
 fn_0057f8d2_tree::iterator fn_0057f8d2_tree::fn_0057f8d2(iterator _F, iterator _L)
 {
@@ -125,6 +137,14 @@ void fn_0057f946_use( std::map<int, long>* tree, const std::map<int, long>::valu
 {
 	tree->insert( value );
 }
+
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit map's insert (0x0057f8af).
+#pragma inline_depth(0)
+void fn_0057f8af_use( std::map<int, long>* tree, const std::map<int, long>::value_type& value )
+{
+	tree->insert( value );
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x0057f9e1
 void fn_0057f8d2_tree::fn_0057f9e1(node *_X)

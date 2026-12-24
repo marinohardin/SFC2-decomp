@@ -52,6 +52,19 @@ tTexMgr::~tTexMgr()
 	}
 }
 
+// HYPOTHESIS: tTexMgrBmp's deleting destructor, by its call to ~tTexBmp (its own is implicit).
+// MATCH-ONLY: stands in for the compiler-generated scalar deleting destructor.
+#pragma inline_depth(0)
+// FUNCTION: STARFLEETOP 0x006a0740
+tTexMgrBmp *tTexMgrBmp::fn_006a0740( unsigned int flags )
+{
+	this->tTexBmp::~tTexBmp();
+	if ( flags & 1 )
+		operator delete( this );
+	return this;
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x006a0770
 void tTexMgr::mDone()
 {

@@ -27,6 +27,8 @@ class tStatTracker
 public:
 	static tStatTracker* Instance();	// 0x0070f370, allocates 0xc bytes
 	tStatCounter<long> GetCounter32( const std::string& name );
+	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+	tStatTracker* fn_0070f460( unsigned int flags );
 
 private:
 	tStatTracker();	// 0x0070f440

@@ -39,6 +39,8 @@ public:
 	virtual unsigned char	mSeekSet( long position );
 	virtual unsigned char	mSeekCur( long offset );
 	virtual unsigned char	mSeekEnd( long offset );
+	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+	tBasicFileZip*			fn_00628590( unsigned int flags );
 
 protected:
 	virtual					~tBasicFileZip( void );

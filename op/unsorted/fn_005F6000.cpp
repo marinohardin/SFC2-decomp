@@ -12,6 +12,29 @@ int __fastcall fn_005f6a75(int* base)
 	return *base + 0x10;
 }
 
+// HYPOTHESIS: the library's tree constructor, as fn_005e9771_object (unsorted/fn_005E9000.cpp);
+// 0x0055b48a is its initializer.
+class fn_005f6ab1_object
+{
+public:
+	fn_005f6ab1_object(const char& parg, char marg, const char& al);
+	void fn_0055b48a();
+
+	char	m_0;
+	char	m_1;
+	char	pad02[0xa];
+	char	m_c;
+};
+
+// FUNCTION: STARFLEETOP 0x005f6ab1
+fn_005f6ab1_object::fn_005f6ab1_object(const char& parg, char marg, const char& al)
+{
+	m_0 = al;
+	m_1 = parg;
+	m_c = marg;
+	fn_0055b48a();
+}
+
 #include "unsorted/tAccessPointer_0060422e.h"
 
 // MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), as in unsorted/fn_005EA000.cpp;

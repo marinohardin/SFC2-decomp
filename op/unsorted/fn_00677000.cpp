@@ -130,3 +130,15 @@ void fn_00677bd0_Element::fn_00677bf0(tStream* stream)
         p[1] = (unsigned short)((lo >> 8) | (lo << 8));
     }
 }
+
+// MATCH-ONLY: stands in for the compiler-generated scalar deleting destructor.
+#pragma inline_depth(0)
+// FUNCTION: STARFLEETOP 0x00677d00
+tAsset* tAsset::fn_00677d00( unsigned int flags )
+{
+	this->tAsset::~tAsset();
+	if ( flags & 1 )
+		operator delete( this );
+	return this;
+}
+#pragma inline_depth()
