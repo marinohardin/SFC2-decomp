@@ -5,6 +5,8 @@
 
 #include "unsorted/tMetaClientCreator.h"
 
+#include "unsorted/tSecurityRelayC.h"
+
 // HYPOTHESIS: derives from tMetaClientCreator, whose constructor its constructor calls.
 class tSecurityRelayCreator : public tMetaClientCreator
 {
@@ -14,6 +16,9 @@ public:
 	virtual void vfunction3();
 	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
 	tSecurityRelayCreator* scalar_deleting_destructor( unsigned char flags );
+	// HYPOTHESIS: vtable slot 3, which makes the object; declared non-virtual, as only its
+	// bytes are evidence.
+	tSecurityRelayC *fn_006070a3();
 };
 
 // FUNCTION: STARFLEETOP 0x0060700f
@@ -31,4 +36,10 @@ tSecurityRelayCreator* tSecurityRelayCreator::scalar_deleting_destructor( unsign
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x006070a3
+tSecurityRelayC *tSecurityRelayCreator::fn_006070a3()
+{
+	return new tSecurityRelayC;
 }

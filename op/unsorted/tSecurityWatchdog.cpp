@@ -5,15 +5,26 @@
 
 #include "unsorted/tServerWatchdog.h"
 
+#include "unsorted/fn_005d0426_owner.h"
+
 // HYPOTHESIS: derived from tServerWatchdog like the other watchdogs; adds no member.
 class tSecurityWatchdog : public tServerWatchdog
 {
 public:
 	virtual ~tSecurityWatchdog();
+	// HYPOTHESIS: vtable slot 3, which makes the object; declared non-virtual, as only its
+	// bytes are evidence.
+	fn_005d0426_owner *fn_005d08dd();
 };
 
 // FUNCTION: STARFLEETOP 0x005d08b6
 // FUNCTION: STARFLEETOP 0x005d08d2
 tSecurityWatchdog::~tSecurityWatchdog()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x005d08dd
+fn_005d0426_owner *tSecurityWatchdog::fn_005d08dd()
+{
+	return new fn_005d0426_owner;
 }

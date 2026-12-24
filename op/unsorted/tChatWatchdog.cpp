@@ -5,15 +5,26 @@
 
 #include "unsorted/tServerWatchdog.h"
 
+#include "unsorted/fn_005cae00_owner.h"
+
 // The class adds no member to its base (unsorted/tServerWatchdog.h).
 class tChatWatchdog : public tServerWatchdog
 {
 public:
 	virtual ~tChatWatchdog();
+	// HYPOTHESIS: vtable slot 3, which makes the object; declared non-virtual, as only its
+	// bytes are evidence.
+	fn_005cae00_owner *fn_005cb4b6();
 };
 
 // FUNCTION: STARFLEETOP 0x005cb48f
 // FUNCTION: STARFLEETOP 0x005cb4ab
 tChatWatchdog::~tChatWatchdog()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x005cb4b6
+fn_005cae00_owner *tChatWatchdog::fn_005cb4b6()
+{
+	return new fn_005cae00_owner;
 }
