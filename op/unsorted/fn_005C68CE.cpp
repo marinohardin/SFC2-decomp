@@ -12,6 +12,8 @@
 #include "unsorted/nAsyncTimeProcedures__tRegisterForTurnBreak.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/nSwitch__tUniqueName.h"
+#include "unsorted/fn_005c5e5a_owner.h"
+#include "unsorted/fn_00715500_Object.h"
 
 namespace nAsyncTimeProcedures
 {
@@ -151,19 +153,47 @@ void fn_005c6932_owner::fn_005c6ac2( nAsyncTimeProcedures::tAsyncTimeProcedure_t
 	*out = (nAsyncTimeProcedures::tAsyncTimeProcedure_tRSVP*) new nAsyncTimeProcedures::tRSVP( this );
 }
 
+// HYPOTHESIS: slot 1 of the object at +0xd4 is given the two settings, the other object and 0.
+// FUNCTION: STARFLEETOP 0x005c6b26
+void fn_005c5e5a_target::fn_005c6b26()
+{
+	tOptex::tGuard guard( &m_b8 );
+	m_d4->vfunction2( m_dc.fn_005c7bd8(), m_dc.fn_005c7bf0(), m_d8, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x005c6b96
+void fn_005c5e5a_target::fn_005c6b96()
+{
+	tOptex::tGuard guard( &m_b8 );
+	m_d4->vfunction6();
+}
+
 // HYPOTHESIS: a name with a counted pointer after it (+0x30, reference count at +0xc of the
 // pointee, taken to be an address); the class is not identified.
 struct fn_005c6e0f_entry
 {
 	~fn_005c6e0f_entry();
+	fn_005c6e0f_entry& operator=( const fn_005c6e0f_entry& other );
 
 	nSwitch::tUniqueName name;
 	tSmartPtr<nSwitch::tAddress> address;
+	// HYPOTHESIS: the word the assignment copies last.
+	int32u field_34;
 };
 
 // FUNCTION: STARFLEETOP 0x005c6e0f
 fn_005c6e0f_entry::~fn_005c6e0f_entry()
 {
+}
+
+// HYPOTHESIS: the casts: the name's assignment (0x00715500) is declared on fn_00715500_Object.
+// FUNCTION: STARFLEETOP 0x005c6e4b
+fn_005c6e0f_entry& fn_005c6e0f_entry::operator=( const fn_005c6e0f_entry& other )
+{
+	((fn_00715500_Object*)&name)->fn_00715500( (int32u)&other.name );
+	address = other.address.Get();
+	field_34 = other.field_34;
+	return *this;
 }
 
 #include "unsorted/tCurrentTime.h"
@@ -182,4 +212,24 @@ public:
 tCurrentTime fn_005c6e83_owner::fn_005c6e83()
 {
 	return m_100;
+}
+
+// FUNCTION: STARFLEETOP 0x005c6ea1
+void fn_005c5e5a_target::fn_005c6ea1()
+{
+	tOptex::tGuard guard( &m_b8 );
+	if( m_161 && m_15c == 0 )
+	{
+		m_161 = false;
+		m_160 = false;
+		m_cc->fn_00714000( &m_164, m_1ac, NULL );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005c6f12
+void fn_005c5e5a_target::fn_005c6f12()
+{
+	tOptex::tGuard guard( &m_b8 );
+	m_15c--;
+	fn_005c6ea1();
 }

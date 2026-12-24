@@ -60,6 +60,7 @@ public:
 #include <stdlib.h>
 #include "Meta/Servers/Map/MapCtlrS.h"
 #include "unsorted/fn_005b77ce_owner.h"
+#include "unsorted/nAsyncMapProcedures__tTurnBreak.h"
 
 // HYPOTHESIS: the cast: 0x005b779f is claimed on a class of its own with the same optex and hexes.
 // FUNCTION: STARFLEETOP 0x005bb183
@@ -117,6 +118,17 @@ void fn_005bbcab_owner::fn_005bb802( const std::vector<tAICharacterParameters>& 
 	{
 		m_614.insert( m_614.end(), parameters.begin(), parameters.end() );
 	}
+}
+
+// HYPOTHESIS: the cast: the caller knows the object as fn_005bbbcb_Object; its optex at +0x18 is
+// that of fn_005bbcab_owner.
+// FUNCTION: STARFLEETOP 0x005bb86e
+void fn_005bbbcb_Object::fn_005bb86e( std::vector<nDatabase::tID>* param_1 )
+{
+	fn_005bbcab_owner* owner = (fn_005bbcab_owner*)this;
+	tOptex::tGuard guard( &owner->m_18 );
+
+	owner->m_624.fn_0053f5d9( owner->m_624.end(), param_1->begin(), param_1->end() );
 }
 
 // FUNCTION: STARFLEETOP 0x005bbc61

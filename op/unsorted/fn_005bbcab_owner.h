@@ -7,6 +7,7 @@
 #include <vector>
 #include "Common/Thread/Optex.h"
 #include "unsorted/tAICharacterParameters.h"
+#include "unsorted/fn_0042b0fd_owner.h"
 
 // HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the access below.
 class fn_005bbcab_owner
@@ -24,7 +25,9 @@ public:
 	tOptex	m_18;
 	char	pad2c[0x5e8];
 	std::vector<tAICharacterParameters>	m_614;
-	char	pad624[0x1bc];
+	// HYPOTHESIS: a vector of IDs; 0x005bb86e appends to it.
+	fn_0042b0fd_owner	m_624;
+	char	pad634[0x1ac];
 	int	m_7e0;
 };
 
