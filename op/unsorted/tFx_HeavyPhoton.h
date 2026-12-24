@@ -23,6 +23,7 @@ public:
 class tFx_HeavyPhoton : public tFx_Base
 {
 public:
+	tFx_HeavyPhoton();
 	virtual ~tFx_HeavyPhoton();
 	virtual void vfunction2(void *a);
 
