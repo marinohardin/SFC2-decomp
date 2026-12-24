@@ -161,6 +161,41 @@ fn_004d3ef7_object* tUIStage::fn_004d42e6( long arg1, long arg2, long arg3, long
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x004d449a
+void tUIStage::fn_004d449a( long arg1, long arg2 )
+{
+	int id = (int)fn_004d4687( arg1 );
+	if ( id > 0 )
+	{
+		tVisObject* object = (tVisObject*)( g_p00c690d0 ? g_p00c690d0->fn_00674750( id ) : 0 );
+		tVisGroup* group = dynamic_cast< tVisGroup* >( object );
+		if ( group )
+		{
+			tString name( "t%" );
+			if ( arg2 )
+				name += (const char*)arg2;
+			else
+				name += (const char*)arg1;
+			std::vector< c_0067b2b0 >& items = fn_004d3fd6()->field_5C;
+			for ( std::vector< c_0067b2b0 >::iterator it = items.begin(); it != items.end(); ++it )
+			{
+				tAsset* child = (tAsset*)g_00c69100.fn_00677060( *(int*) &it->field_04[0] );
+				if ( child->field_08 == name )
+				{
+					group->vfunction7( *(int*) &it->field_04[4], *(int*) &it->field_04[8] );
+					tVisGroup* parent = (tVisGroup*)group->field_0C;
+					if ( parent != (tVisGroup*)g_p00c690d0 )
+					{
+						parent->field_34.mSet( 0, 0, 0, 0 );
+						parent->fn_0067d6a0( 0 );
+					}
+					break;
+				}
+			}
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004d459c
 void tUIStage::fn_004d459c( long arg1 )
 {
