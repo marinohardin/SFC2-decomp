@@ -6,9 +6,26 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tWeaponsOfficerSystem.h"
+#include "unsorted/fn_0043d2e8_owner.h"
+#include "unsorted/tCloakSystem.h"
+#include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tShuttleBaySystem.h"
+#include "unsorted/tState_Tactical.h"
+#include "unsorted/tObject_00918888.h"
 
 extern tEntityMgr g_008e1060;
 extern int gValue_0090b670;
+extern double g_00c7c150;	// HYPOTHESIS: the game clock
+extern char g_00917e74;
+char fn_0046a9f3();
+
+// MATCH-ONLY: the clock read through a local in an inline function; the original loads both
+// sides of the comparison, and a direct read of the global is folded into it.
+static inline double fn_inline_gameTime()
+{
+	double now = g_00c7c150;
+	return now;
+}
 
 // MATCH-ONLY: the cast to tObject_00525081; tEntityMgr has no declaration of 0x00525081.
 // FUNCTION: STARFLEETOP 0x004bb2af
@@ -64,6 +81,52 @@ void fn_004bb37f()
 		if (ship)
 			ship->field_0xad4->vfunction10();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004bb44b
+void fn_004bb44b()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
+	if (ship)
+	{
+		tWeaponsOfficerSystem *weapons = ship->field_ad4->vfunction78();
+		if (fn_0046a9f3() && ((fn_0043d2e8_owner *)weapons)->fn_0043d2e8())
+			weapons->fn_0043ce89(true);
+		else
+			weapons->fn_0043ce89(false);
+	}
+}
+
+namespace tState_Namespace_Tactical
+{
+// FUNCTION: STARFLEETOP 0x004bb497
+void tState_Tactical::fn_004bb497()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
+	if (field_494 < fn_inline_gameTime())
+	{
+		field_494 = fn_inline_gameTime() + 0.75;
+		if (ship)
+		{
+			tCloakSystem *cloak = ship->field_ad4->vfunction95();
+			if (cloak)
+			{
+				if (cloak->vfunction64() == 1)
+					cloak->vfunction63();
+				else
+					cloak->vfunction62();
+			}
+		}
+	}
+}
+}
+
+// FUNCTION: STARFLEETOP 0x004bb511
+void fn_004bb511()
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
+	if (ship && ship->field_0x86c >= 8 && ship->field_0x86c <= 0xf)
+		ship->field_0xad4->vfunction77()->fn_0043b7fe();
 }
 
 // FUNCTION: STARFLEETOP 0x004bb629
@@ -132,6 +195,49 @@ void fn_004bb719()
 	}
 }
 
+// HYPOTHESIS: a free __stdcall function; it pops its argument and does not read ecx.
+// FUNCTION: STARFLEETOP 0x004bb878
+void __stdcall fn_004bb878(int param_1)
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_004249c0(g_008e1060.mGetPlayersControledEntity());
+	if (ship)
+	{
+		tSensorGroupSystem *sensors = ship->field_ad4->vfunction84();
+		if (sensors)
+		{
+			switch (param_1)
+			{
+			case 0:
+				sensors->fn_0043e642(6);
+				break;
+			case 1:
+				sensors->fn_0043e6ce(6);
+				break;
+			case 2:
+				sensors->fn_0043e642(3);
+				sensors->fn_0043e6ce(3);
+				break;
+			}
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004bbab9
+void fn_004bbab9()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+	if (ship)
+	{
+		tShuttleBaySystem *bay = (tShuttleBaySystem *)ship->field_ad4->vfunction88();
+		if (bay && bay->vfunction107() > 0 && bay->vfunction10() > 0)
+		{
+			bay->field_4c8 = 2;
+			bay->fn_00450021();
+			g_0084b47c->vfunction7(0x3e, -1);
+		}
+	}
+}
+
 // HYPOTHESIS: when the player's ship ID is in the player's team list and that ship qualifies,
 // marks it as controlled by the player again.
 // FUNCTION: STARFLEETOP 0x004bbbc6
@@ -171,6 +277,21 @@ void fn_004bbbc6()
 				mgr->mMarkIDasControledByPlayer(id);
 				((tPhysicalEntity *)player)->fn_004102d9(0x20000, id, 0, 0, 0);
 			}
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004bbd5e
+void fn_004bbd5e()
+{
+	g_00917e74 = 1;
+	for (tEntity *entity = g_008e1060.fn_0055f269(); entity; entity = entity->fPrev)
+	{
+		tEntity *other = g_008e1060.fn_004249c0(entity);
+		if (other && !(other->fClassification & 8))
+		{
+			((tState_Namespace_Tactical::tCameraMgr *)gObject_00918888)->vfunction15(other->fID);
+			break;
 		}
 	}
 }

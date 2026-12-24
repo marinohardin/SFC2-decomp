@@ -218,6 +218,8 @@ public:
 	void fn_004baf7a(int direction);
 	// HYPOTHESIS: the shared empty body (one ret); 0x004baf7a calls it with this in ecx.
 	void fn_005d80e0();
+	// HYPOTHESIS: the class, from its use of the float at +0x494 of this.
+	void fn_004bb497();
 
 	fn_004b05f8_owner field_0c;
 	unsigned char field_28[0x1ac - 0x28];
