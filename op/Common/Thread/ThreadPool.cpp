@@ -1,5 +1,5 @@
 // Common/Thread/ThreadPool.cpp
-
+#define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #include <windows.h>
 #include <exception>
 #include <vector>

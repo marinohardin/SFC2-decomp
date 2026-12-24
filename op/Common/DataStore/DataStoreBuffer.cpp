@@ -1,6 +1,6 @@
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET
+#define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #include "Common/DataStore/DataStoreBuffer.h"
-
 #include <istream>
 #include <ostream>
 
