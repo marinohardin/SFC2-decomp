@@ -27,13 +27,15 @@ public:
 	tSpriteCntl field_140;
 };
 
+#include "unsorted/fn_005298A6.h"
+
 // HYPOTHESIS: the type of the 8-byte member at +0x17c. The constructor builds it with 0x005298a6
 // (which only returns this) and the destructor destroys it with 0x004cc845; neither the exe nor
 // the SDK names it, and its contents are unknown.
-class fn_004cc845_Member
+// The implicit constructor inlines to the base's, 0x005298a6.
+class fn_004cc845_Member : public fn_005298a6_Object
 {
 public:
-	fn_004cc845_Member();
 	~fn_004cc845_Member();
 	// HYPOTHESIS: draws on the surface; tPushToggle::vfunction8 (0x004c91b0) passes its own
 	// surface, the area, its rectangle and its state (tControl +0x70).
@@ -45,8 +47,6 @@ public:
 	// the asset's short at +0xdc (zero-extended) and word at +0xd8, the text and the count of its
 	// images.
 	void fn_004cc85e( int param_1, int param_2, char *text, int count );
-
-	unsigned char field_0[ 8 ];
 };
 
 // Its overrides (vfunction8 0x004c91b0, vfunction37 0x004c90c9, vfunction39 0x004c8f9e,

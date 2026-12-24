@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tFlashWeaponButton.h"
+#include "unsorted/tSurface.h"
 
 // FUNCTION: STARFLEETOP 0x004c9de1
 void tFlashWeaponButton::vfunction30()
@@ -14,4 +15,22 @@ void tFlashWeaponButton::vfunction30()
 	int image = 0;
 	if ( fn_004ca1e5( &field_144, &image, field_70, true ) )
 		fn_006849d0( image );
+}
+
+// FUNCTION: STARFLEETOP 0x004c9e5b
+void tFlashWeaponButton::vfunction8( const tRect *area )
+{
+	if ( !field_17c && field_14 && area )
+	{
+		if ( field_8 )
+		{
+			tObjBase::vfunction8( area );
+			if ( field_1cc )
+				field_14->fn_00675280( field_1cc, field_3C.x, field_3C.y, area, 0, 1 );
+		}
+		else
+			tWeaponButton::vfunction8( area );
+	}
+	else if ( field_17c == true )
+		tControl::vfunction18();
 }

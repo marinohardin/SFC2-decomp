@@ -3,6 +3,12 @@
 #include "unsorted/tActionBase.h"
 #include "unsorted/tButtonAsset.h"
 
+// FUNCTION: STARFLEETOP 0x004c933b
+tDisableToggle::tDisableToggle()
+{
+	field_1e0 = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x004c93a4
 // FUNCTION: STARFLEETOP 0x004c93c0
 tDisableToggle::~tDisableToggle()

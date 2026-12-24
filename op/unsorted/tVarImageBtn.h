@@ -17,7 +17,7 @@ class tBaseWeapon;
 // destructor (0x004d6dfd) stores both vftables and runs tValueBtn's. Object size 0x180:
 // tSystemButton's constructor starts its members there.
 // It adds slots 47 to 49 past tControl's 47 (vftable 0x007a456c: 0x004d4de4, 0x004c9922,
-// 0x004c9942); only slot 47 is declared here (tVariableBtn holds the other two).
+// 0x004c9942).
 class tVarImageBtn : public tValueBtn
 {
 public:
@@ -26,6 +26,9 @@ public:
 	// 0x004d4de4 (slot 47): tRepairBtn's (0x004d69e1) and tShuttleButton's (0x004d6c5f)
 	// overrides call it directly. HYPOTHESIS: the argument's type; both pass an int on.
 	virtual void vfunction48( int arg );
+	// 0x004c9922 (slot 48, ret 4): stores field_17c; calls 0x00686080 when set, else slot 49.
+	virtual void vfunction49( bool a );
+	virtual void vfunction50();	// 0x004c9942
 
 	// The constructor sets it to 1; tVariableBtn's slot 7 (0x004d5084) draws the button only
 	// while it is clear, and calls 0x00686080 instead.
@@ -43,10 +46,6 @@ public:
 	tSystemButton();	// 0x004d503e
 	// 0x004d4f43: tNotifiee's slot 0, on the part at +0x110.
 	virtual void vfunction1( long param_1 );
-	// HYPOTHESIS: slots 48 to 50 are declared to hold the positions up to slot 51. Only slot 48's
-	// argument is read from a call (0x004d540d passes 1); slot 49's signature is not known.
-	virtual void vfunction49( bool a );
-	virtual void vfunction50();
 	// tVariableBtn's override (0x004d5254) takes the button's system.
 	virtual void vfunction51( tIndividualShipSystem *system );
 	// 0x004d69da (slot 51): returns field_180.
