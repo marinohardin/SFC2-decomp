@@ -432,6 +432,8 @@ public:
 	void fn_00414d96();
 	void fn_00414d2f(tNetMsg *aMsg);
 	int fn_00414d69();
+	// HYPOTHESIS: an integer 0x00512404 (tAIFusionOfficer's slot 12) compares for two ships.
+	int fn_00414f41();
 	tPoint3 fn_00415479();
 	void fn_0041553a(tPoint3 *aPoint, char *aFlag);
 	void fn_004155c1(tPoint3 *aPoint);
