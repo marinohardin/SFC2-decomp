@@ -240,6 +240,98 @@ fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e4360(node *_X, node *_Y, co
 	return (iterator(_Z));
 }
 
+#include <string>
+#include "unsorted/fn_006e8520_owner.h"
+#include "unsorted/fn_006dc5c0_tree.h"
+
+// HYPOTHESIS: a library tree of values that start with a std::string; its erase is 0x006e8090 and
+// its _Erase 0x006e8490.
+struct fn_006e4ef0_tree
+{
+	struct node
+	{
+		node *left;
+		node *parent;
+		node *right;
+	};
+	class iterator : public fn_006e8520_owner
+	{
+	public:
+		iterator( node *n ) { _Ptr = (fn_006e8520_node *)n; }
+		iterator &operator++() { fn_006e8520(); return *this; }
+		iterator operator++( int ) { iterator tmp = *this; ++*this; return tmp; }
+		bool operator==( const iterator &other ) const { return _Ptr == other._Ptr; }
+		bool operator!=( const iterator &other ) const { return !( *this == other ); }
+	};
+
+	std::allocator<node> mAllocator;
+	node *mHead;
+	node *mNil;
+	bool mMulti;
+	int mSize;
+
+	iterator fn_006e8090( iterator where );
+	void fn_006e8490( node *root );
+
+	// MATCH-ONLY: the library's accessors, _Erase, range erase and ~_Tree, as in 0x0072d270.
+	static node *&_Left( node *n ) { return n->left; }
+	static node *&_Parent( node *n ) { return n->parent; }
+	static node *&_Right( node *n ) { return n->right; }
+	node *&_Root() { return _Parent( mHead ); }
+	node *&_Lmost() { return _Left( mHead ); }
+	node *&_Rmost() { return _Right( mHead ); }
+	iterator begin() { return iterator( _Lmost() ); }
+	iterator end() { return iterator( mHead ); }
+	int size() const { return mSize; }
+	void _Freenode( node *n ) { mAllocator.deallocate( n, 1 ); }
+	void eraseNodes( node *root )
+	{
+		for( node *y = root; y != mNil; root = y )
+		{
+			fn_006e8490( _Right( y ) );
+			y = _Left( y );
+			std::_Destroy( (std::string *)( root + 1 ) );
+			_Freenode( root );
+		}
+	}
+	fn_006dc5c0_tree::iterator eraseRange( iterator first, iterator last )
+	{
+		if( size() == 0 || first != begin() || last != end() )
+		{
+			while( first != last )
+				fn_006e8090( first++ );
+			return *(fn_006dc5c0_tree::iterator *)&first;
+		}
+		else
+		{
+			eraseNodes( _Root() );
+			_Root() = mNil;
+			mSize = 0;
+			_Lmost() = mHead;
+			_Rmost() = mHead;
+			return ( (fn_006dc5c0_tree *)this )->begin();
+		}
+	}
+	void destroy()
+	{
+		eraseRange( begin(), end() );
+		_Freenode( mHead );
+		mHead = 0;
+		mSize = 0;
+		_Freenode( mNil );
+		mNil = 0;
+	}
+
+	void fn_006e4ef0();
+};
+
+// The tree's destructor.
+// FUNCTION: STARFLEETOP 0x006e4ef0
+void fn_006e4ef0_tree::fn_006e4ef0()
+{
+	destroy();
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 // FUNCTION: STARFLEETOP 0x006e4fe0
 int fn_006e4fe0(int a1)

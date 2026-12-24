@@ -89,6 +89,7 @@ class tHtmlParser: public tHtmlParserBase
 {
 public:
 	tHtmlParser();
+	void *scalar_deleting_destructor( unsigned char flags );
 
 	void	fn_00690180( tString &name, fn_0068ff60_Root *root, tDir dir );
 	// HYPOTHESIS: the argument is the wide text to parse (fn_006901b0 passes mWideStr()).

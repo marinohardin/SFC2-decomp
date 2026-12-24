@@ -141,6 +141,55 @@ void fn_emit_0072c080( fn_0072c080_wrapper* wrapper )
 	wrapper->~fn_0072c080_wrapper();
 }
 
+#include "unsorted/fn_0072b7c0_tree.h"
+#include "unsorted/fn_0072d250_type.h"
+
+struct fn_0072c210_impl : public fn_0072b7c0_tree
+{
+	// MATCH-ONLY: the library's _Erase, which the original expanded here.
+	void	eraseNodes( _Nodeptr root )
+	{
+		for ( _Nodeptr next = root; next != _Nil; root = next )
+		{
+			((fn_0072bba0_Tree *)this)->fn_0072bba0( (fn_0072bba0_Node *)_Right( next ) );
+			next = _Left( next );
+			((fn_0072d250_type *)&_Value( root ))->fn_0072d250( 0 );
+			_Freenode( root );
+		}
+	}
+	// MATCH-ONLY: the library's range erase.
+	void	eraseRange( iterator first, iterator last )
+	{
+		if ( size() == 0 || first != begin() || last != end() )
+		{
+			while ( first != last )
+				erase( first++ );
+		}
+		else
+		{
+			eraseNodes( _Root() );
+			_Root() = _Nil, _Size = 0;
+			_Lmost() = _Head, _Rmost() = _Head;
+		}
+	}
+	// MATCH-ONLY: the library's ~_Tree.
+	void	destroy()
+	{
+		eraseRange( begin(), end() );
+		_Freenode( _Head );
+		_Head = 0, _Size = 0;
+		_Freenode( _Nil );
+		_Nil = 0;
+	}
+};
+
+// The tree's destructor.
+// FUNCTION: STARFLEETOP 0x0072c210
+void fn_0072c210_tree::fn_0072c210()
+{
+	((fn_0072c210_impl *)this)->destroy();
+}
+
 // HYPOTHESIS: the element of the vector whose _Destroy is 0x0072c420: 4 bytes, of unknown type,
 // with its destructor at 0x00722c10. The symbol table gives that _Destroy the name of 0x0072a7e0,
 // whose elements have another destructor (0x00729470), so 0x0072c2d0 waits for its correction.

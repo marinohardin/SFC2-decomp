@@ -347,6 +347,7 @@ inline tObjBase::~tObjBase() {
 #ifndef TVISOBJECT_OUT_OF_LINE_DESTRUCTOR
 // FUNCTION: STARFLEETOP 0x004c00b5
 // FUNCTION: STARFLEETOP 0x004c00d1
+// FUNCTION: STARFLEETOP 0x006870f0
 inline tVisObject::~tVisObject() {
 	if ( field_60 )
 		fn_006849d0( 0 );

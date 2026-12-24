@@ -124,31 +124,31 @@ void fn_0042511e_tree::fn_0042511e()
 	fSize = 0;
 }
 
-// HYPOTHESIS: an iterator of a red-black tree (node: left +0, parent +4, right +8, isnil +0x39);
-// this advances it to the in-order successor.
-struct fn_004253c2_iterator
-{
-	struct node
-	{
-		node* left;
-		node* parent;
-		node* right;
-		char fPad[0x2c];
-		bool color;
-		bool isnil;
-	};
-	void fn_004253c2();
+#include "unsorted/fn_004253c2_iterator.h"
 
-	// MATCH-ONLY: helper the original inlined, it has no address
-	static node* fn_Min(node* p)
-	{
-		while (!p->left->isnil)
-			p = p->left;
-		return p;
-	}
 
-	node* fNode;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004253c2
 void fn_004253c2_iterator::fn_004253c2()

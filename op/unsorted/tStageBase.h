@@ -13,7 +13,16 @@
 class fn_00694150_owner
 {
 public:
+	// Expanded in tStageBase's destructor (0x006935b0), which stores vftable 0x007b89e8.
+	virtual ~fn_00694150_owner()
+	{
+		field_04.mSet( 0, 0, 0, 0 );
+		field_0C = 0;
+	}
 	bool fn_00694150( const tRect *area );
+
+	tRect field_04;
+	int field_0C;
 };
 
 // HYPOTHESIS: the layout is not recovered past tObjBase; only this member is known. The size is
@@ -28,7 +37,7 @@ public:
 
 	char field_60[ 0x464 - sizeof( tObjBase ) ];
 	fn_00694150_owner m464;
-	char field_465[ 0x488 - 0x465 ];
+	char field_474[ 0x488 - 0x474 ];
 };
 
 typedef char tStageBase_m464_is_at_0x464[ offsetof( tStageBase, m464 ) == 0x464 ? 1 : -1 ];

@@ -51,6 +51,59 @@ template<> inline void std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<f
 	((fn_006e9ac0_owner*)this)->fn_006e9ac0();
 }
 
+// HYPOTHESIS: a std::map tree's _Erase(node): the links are at +0 and +8, the value at +0xc and the
+// nil node at +8 of the tree. Its class is not known.
+struct fn_006e9a80_Node
+{
+	fn_006e9a80_Node* left;
+	fn_006e9a80_Node* parent;
+	fn_006e9a80_Node* right;
+	char value[4];
+};
+
+class fn_006e9a80_Tree
+{
+public:
+	int field_0;
+	int field_4;
+	fn_006e9a80_Node* field_8;
+	void fn_006e9a80(fn_006e9a80_Node* node);
+};
+
+template<> std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::iterator std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::erase( iterator _P );
+
+// HYPOTHESIS: as 0x006dcc50, the library's range erase for the same tree.
+class fn_006e9590_Tree : public std::set<fn_006e96a0_elem>::_Imp
+{
+public:
+	iterator fn_006e9590( iterator _F, iterator _L );
+};
+
+// FUNCTION: STARFLEETOP 0x006e9590
+fn_006e9590_Tree::iterator fn_006e9590_Tree::fn_006e9590( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Nodeptr _X = _Root();
+		for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+		{
+			( (fn_006e9a80_Tree *)this )->fn_006e9a80( (fn_006e9a80_Node *)_Right( _Y ) );
+			_Y = _Left( _Y );
+			( (fn_006e9b10_object *)&_Value( _X ) )->fn_006e9290();
+			_Freenode( _X );
+		}
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
+
 // HYPOTHESIS: the library's single-element tree erase (<xtree>), for the tree of that value.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // HYPOTHESIS: not exact in the rebalancing loop only: after the test of the right sibling's two
@@ -186,25 +239,6 @@ template<> std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_e
 	--_Size;
 	return ( _P );
 }
-
-// HYPOTHESIS: a std::map tree's _Erase(node): the links are at +0 and +8, the value at +0xc and the
-// nil node at +8 of the tree. Its class is not known.
-struct fn_006e9a80_Node
-{
-	fn_006e9a80_Node* left;
-	fn_006e9a80_Node* parent;
-	fn_006e9a80_Node* right;
-	char value[4];
-};
-
-class fn_006e9a80_Tree
-{
-public:
-	int field_0;
-	int field_4;
-	fn_006e9a80_Node* field_8;
-	void fn_006e9a80(fn_006e9a80_Node* node);
-};
 
 // FUNCTION: STARFLEETOP 0x006e9a80
 void fn_006e9a80_Tree::fn_006e9a80(fn_006e9a80_Node* node)

@@ -225,15 +225,15 @@ void fn_0072b510_Tree::fn_0072b510(fn_0072b510_Node* node)
 
 #include "unsorted/fn_0072bba0_Tree.h"
 
-// HYPOTHESIS: the library's single-element tree erase, for the tree of that value; the original's
-// key and compare are not shown by the erase.
-typedef std::set<fn_0072a340_Value>::_Imp fn_0072b7c0_tree;
+#include "unsorted/fn_0072b7c0_tree.h"
 
-// MATCH-ONLY: its iterator's _Inc, by the name of the original's copy.
-template<> inline void fn_0072b7c0_tree::iterator::_Inc()
-{
-	( (fn_00725570_owner *)this )->fn_00725570();
-}
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the value's destructor, by the name its other callers use.
 template<> inline void fn_0072b7c0_tree::_Destval( _Tptr _P )
