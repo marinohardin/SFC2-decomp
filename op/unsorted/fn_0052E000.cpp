@@ -10,10 +10,10 @@
 #include "unsorted/fn_00529e49_owner.h"
 #include "unsorted/fn_0052db22_elem.h"
 #include "unsorted/fn_0090bed4_Object.h"
-
-
-
-
+#include "Common/Crypto/CRC32.h"
+#include "unsorted/fn_0053106a_owner.h"
+#include "unsorted/fn_00531079_target.h"
+#include "unsorted/tObject_0096ed60.h"
 
 
 
@@ -165,34 +165,58 @@ fn_0052db22_elem & fn_0052db22_elem::fn_0052e176(const fn_0052db22_elem & other)
 	return *this;
 }
 
-// HYPOTHESIS: the object at +0x190 below; only its virtual destructor is used.
-class fn_0052e347_object
-{
-public:
-	virtual ~fn_0052e347_object();
-};
-
 extern int g_00c2f2e0;
+extern char g_00c2f2e4;
+extern HANDLE g_00859a9c;	// the search 0x0052e41e keeps open, or INVALID_HANDLE_VALUE
+extern const float g_007b04f0;
+
+// HYPOTHESIS: the callbacks 0x0052e41e hands to the script; their arguments are not known.
+void fn_0052ea12();
+void fn_0052ecf4();
+void fn_005309cd();
+void fn_00531022();
+void __stdcall fn_0053080e(int aPlayer, const char *aText, int a3, int a4);
 
 // HYPOTHESIS: the holder of a script library (its "ScriptEntry" result and module handle); the
 // name is unknown. 0x00531306 and 0x0052e64c appear to use the same object.
 class fn_0052e3a5_owner
 {
 public:
+	fn_0052e3a5_owner(int a1);
 	~fn_0052e3a5_owner();
 	void fn_0052e3a5();
 	int fn_0052e3e7(const char *aName);
+	int fn_0052e41e(const char *aName);
 	void fn_00531350();
 
-	void *	m_00;
+	void *	m_00;	// a fn_00531079_target
 	HMODULE	m_04;
 	tString	m_08;
 	tString	m_30;
-	char	m_58;
+	bool	m_58;
 	fn_00529e49_owner	m_5c;
 	char	m_18c;
-	fn_0052e347_object *	m_190;
+	tCRC32 *	m_190;
+	int32u	m_194;	// the CRC of the library's file
+	int	m_198;
 };
+
+// FUNCTION: STARFLEETOP 0x0052e2aa
+fn_0052e3a5_owner::fn_0052e3a5_owner(int a1)
+	: m_58(0)
+{
+	m_04 = 0;
+	m_198 = a1;
+	m_00 = 0;
+	g_00c2f2e0 = -1;
+	g_00c2f2e4 = 0;
+	{
+		tString path("assets/scripts/");
+		reinterpret_cast<fn_0053106a_owner *>(this)->fn_0053106a(path);
+	}
+	m_190 = 0;
+	m_194 = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0052e347
 fn_0052e3a5_owner::~fn_0052e3a5_owner()
@@ -231,6 +255,49 @@ int fn_0052e3a5_owner::fn_0052e3e7(const char *aName)
 	}
 	m_00 = (void *)entry();
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0052e41e
+int fn_0052e3a5_owner::fn_0052e41e(const char *aName)
+{
+	fn_0052e3a5();
+	tString path;
+	m_30 = aName;
+	if (m_30 == "NextInCycle") {
+		WIN32_FIND_DATAA data;
+		if (g_00859a9c == INVALID_HANDLE_VALUE || !FindNextFileA(g_00859a9c, &data)) {
+			path = m_08 + "*.scr";
+			g_00859a9c = FindFirstFileA(path.mCharStr(), &data);
+			if (g_00859a9c == INVALID_HANDLE_VALUE) {
+				return 1;
+			}
+		}
+		m_30 = data.cFileName;
+	}
+	path = m_08 + m_30;
+	int result = fn_0052e3e7(path.mCharStr());
+	if (result == 0) {
+		m_58 = 1;
+		if (!m_190) {
+			m_190 = new tCRC32;
+		}
+		m_194 = m_190->CalcFileCRC(path.mCharStr());
+		((fn_00531079_target *)m_00)->v14(fn_0052ea12);
+		((fn_00531079_target *)m_00)->v13(fn_0052ecf4);
+		((fn_00531079_target *)m_00)->v15(fn_0053080e);
+		((fn_00531079_target *)m_00)->v17(fn_005309cd);
+		((fn_00531079_target *)m_00)->v16(fn_00531022);
+		((fn_00531079_target *)m_00)->v0();
+		gObject_0096ed60.fn_0052be58();
+		m_5c.fn_00529e49(((fn_00531079_target *)m_00)->v10());
+		*(std::string *)m_5c.m_04 = m_30.mCharStr();
+		bool ready = ((fn_00531079_target *)m_00)->v11(g_007b04f0);
+		if (!ready) {
+			result = 3;
+			m_58 = 0;
+		}
+	}
+	return result;
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
