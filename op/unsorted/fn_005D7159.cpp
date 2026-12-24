@@ -11,6 +11,7 @@ namespace std
 {
 template<> fn_005d70c1_element _Median( fn_005d70c1_element _X, fn_005d70c1_element _Y, fn_005d70c1_element _Z, fn_005d70c1_predicate _P );
 template<> void _Insertion_sort_1( fn_005d70c1_element* _F, fn_005d70c1_element* _L, fn_005d70c1_predicate _P, fn_005d70c1_element* );
+template<> fn_005d70c1_element* _Unguarded_partition( fn_005d70c1_element* _F, fn_005d70c1_element* _L, fn_005d70c1_element _Piv, fn_005d70c1_predicate _P );
 
 // FUNCTION: STARFLEETOP 0x005d7159
 template<> void _Sort( fn_005d70c1_element* _F, fn_005d70c1_element* _L, fn_005d70c1_predicate _P, fn_005d70c1_element* )
@@ -52,5 +53,18 @@ template<> fn_005d70c1_element _Median( fn_005d70c1_element _X, fn_005d70c1_elem
 		return (_P(_Y, _Z) ? _Y : _P(_X, _Z) ? _Z : _X);
 	else
 		return (_P(_X, _Z) ? _X : _P(_Y, _Z) ? _Z : _Y);
+}
+
+// FUNCTION: STARFLEETOP 0x005d752d
+template<> fn_005d70c1_element* _Unguarded_partition( fn_005d70c1_element* _F, fn_005d70c1_element* _L, fn_005d70c1_element _Piv, fn_005d70c1_predicate _P )
+{
+	for (; ; ++_F)
+		{for (; _P(*_F, _Piv); ++_F)
+			;
+		for (; _P(_Piv, *--_L); )
+			;
+		if (_L <= _F)
+			return (_F);
+		iter_swap(_F, _L); }
 }
 }
