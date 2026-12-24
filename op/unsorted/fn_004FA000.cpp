@@ -73,7 +73,7 @@ extern tPoint3 g_00946158;
 // brightness from a distance, clamped to [0, 1].
 // FUNCTION: STARFLEETOP 0x004fa662
 template<>
-void tHypermass<12>::fn_004fa662(tPoint3 *param_1, float param_2, char param_3)
+tPoint3 tHypermass<12>::fn_004fa662(float param_2, char param_3)
 {
 	float d = param_2 - g_007aa560;
 	if (d >= 1.0f)
@@ -85,13 +85,9 @@ void tHypermass<12>::fn_004fa662(tPoint3 *param_1, float param_2, char param_3)
 	else if (param_2 > 1.0f)
 		param_2 = 1.0f;
 	if (param_3)
-		param_1->mSet(g_00946158.x * param_2, g_00946158.y * param_2, g_00946158.z * param_2);
+		return tPoint3(g_00946158.x * param_2, g_00946158.y * param_2, g_00946158.z * param_2);
 	else
-	{
-		param_1->x = param_2;
-		param_1->y = param_2;
-		param_1->z = param_2;
-	}
+		return tPoint3(param_2, param_2, param_2);
 }
 
 // The N = 16 instance of 0x004fa526 (row stride 16 cells).
@@ -136,7 +132,7 @@ tPoint2 tHypermass<16>::fn_004fa58f(unsigned int param_2, unsigned int param_3)
 // The N = 16 instance of 0x004fa662.
 // FUNCTION: STARFLEETOP 0x004faaf4
 template<>
-void tHypermass<16>::fn_004fa662(tPoint3 *param_1, float param_2, char param_3)
+tPoint3 tHypermass<16>::fn_004fa662(float param_2, char param_3)
 {
 	float d = param_2 - g_007aa560;
 	if (d >= 1.0f)
@@ -148,13 +144,9 @@ void tHypermass<16>::fn_004fa662(tPoint3 *param_1, float param_2, char param_3)
 	else if (param_2 > 1.0f)
 		param_2 = 1.0f;
 	if (param_3)
-		param_1->mSet(g_00946158.x * param_2, g_00946158.y * param_2, g_00946158.z * param_2);
+		return tPoint3(g_00946158.x * param_2, g_00946158.y * param_2, g_00946158.z * param_2);
 	else
-	{
-		param_1->x = param_2;
-		param_1->y = param_2;
-		param_1->z = param_2;
-	}
+		return tPoint3(param_2, param_2, param_2);
 }
 
 // The N = 20 instance of 0x004fa526 (row stride 20 cells).
@@ -199,7 +191,7 @@ tPoint2 tHypermass<20>::fn_004fa58f(unsigned int param_2, unsigned int param_3)
 // The N = 20 instance of 0x004fa662.
 // FUNCTION: STARFLEETOP 0x004faf89
 template<>
-void tHypermass<20>::fn_004fa662(tPoint3 *param_1, float param_2, char param_3)
+tPoint3 tHypermass<20>::fn_004fa662(float param_2, char param_3)
 {
 	float d = param_2 - g_007aa560;
 	if (d >= 1.0f)
@@ -211,11 +203,7 @@ void tHypermass<20>::fn_004fa662(tPoint3 *param_1, float param_2, char param_3)
 	else if (param_2 > 1.0f)
 		param_2 = 1.0f;
 	if (param_3)
-		param_1->mSet(g_00946158.x * param_2, g_00946158.y * param_2, g_00946158.z * param_2);
+		return tPoint3(g_00946158.x * param_2, g_00946158.y * param_2, g_00946158.z * param_2);
 	else
-	{
-		param_1->x = param_2;
-		param_1->y = param_2;
-		param_1->z = param_2;
-	}
+		return tPoint3(param_2, param_2, param_2);
 }

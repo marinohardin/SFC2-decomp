@@ -57,41 +57,37 @@ void tHypermass<12>::vfunction1(int *param_1)
 			t[2] = fn_004fa58f(row + 1, col);
 			t[3] = fn_004fa58f(row + 1, col + 1);
 			unsigned char canBlend = view->mGetCaps() & 0x20;
-			// HYPOTHESIS: 0x004fa662 returns the colour by value (the original reads it back through
-			// the returned pointer); it is called here as it is declared and claimed.
-			tPoint3 color;
-
-			fn_004fa662(&color, -p[0].z, canBlend);
+			tPoint3 color = fn_004fa662(-p[0].z, canBlend);
 			view->mVtxColor(color.x, color.y, color.z);
 			view->mVtxNormal(*(const tPoint3 *)field_1c[row * 12 + col]);
 			view->mVtxTexCoord(t[0].u, t[0].v);
 			view->mVtxCoord(p[0]);
 
-			fn_004fa662(&color,-p[2].z, canBlend);
+			color = fn_004fa662(-p[2].z, canBlend);
 			view->mVtxColor(color.x, color.y, color.z);
 			view->mVtxNormal(*(const tPoint3 *)field_1c[(row + 1) * 12 + col]);
 			view->mVtxTexCoord(t[2].u, t[2].v);
 			view->mVtxCoord(p[2]);
 
-			fn_004fa662(&color,-p[1].z, canBlend);
+			color = fn_004fa662(-p[1].z, canBlend);
 			view->mVtxColor(color.x, color.y, color.z);
 			view->mVtxNormal(*(const tPoint3 *)field_1c[row * 12 + col + 1]);
 			view->mVtxTexCoord(t[1].u, t[1].v);
 			view->mVtxCoord(p[1]);
 
-			fn_004fa662(&color,-p[1].z, canBlend);
+			color = fn_004fa662(-p[1].z, canBlend);
 			view->mVtxColor(color.x, color.y, color.z);
 			view->mVtxNormal(*(const tPoint3 *)field_1c[row * 12 + col + 1]);
 			view->mVtxTexCoord(t[1].u, t[1].v);
 			view->mVtxCoord(p[1]);
 
-			fn_004fa662(&color,-p[2].z, canBlend);
+			color = fn_004fa662(-p[2].z, canBlend);
 			view->mVtxColor(color.x, color.y, color.z);
 			view->mVtxNormal(*(const tPoint3 *)field_1c[(row + 1) * 12 + col]);
 			view->mVtxTexCoord(t[2].u, t[2].v);
 			view->mVtxCoord(p[2]);
 
-			fn_004fa662(&color,-p[3].z, canBlend);
+			color = fn_004fa662(-p[3].z, canBlend);
 			view->mVtxColor(color.x, color.y, color.z);
 			view->mVtxNormal(*(const tPoint3 *)field_1c[(row + 1) * 12 + col + 1]);
 			view->mVtxTexCoord(t[3].u, t[3].v);

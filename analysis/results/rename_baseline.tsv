@@ -316,3 +316,12 @@ address	base symbol	new symbol
 0x0045f264	?fn_0045f264@@YAXXZ	?fn_0045f264@tState_CampaignSelector@tState_Namespace_CampaignSelector@@QAEXXZ
 # ParseTabData's code calls it on the member at +4, whose address it passes in ecx.
 0x0050e524	?fn_0050e524@@YGXPAVfn_0050e501_owner@@PAVfn_0050e501_node@@_N@Z	?fn_0050e524@fn_0050e501_owner@@QAEXPAV1@PAVfn_0050e501_node@@_N@Z
+# tHypermass's colour function returns a tPoint3 by value: the draw routine 0x004f85cd reads each result
+# through eax into its own copy, and is exact only so; the seven instances stay exact.
+0x004fa662	?fn_004fa662@?$tHypermass@$0M@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0M@@@QAE?AUtPoint3@@MD@Z
+0x004faaf4	?fn_004fa662@?$tHypermass@$0BA@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0BA@@@QAE?AUtPoint3@@MD@Z
+0x004faf89	?fn_004fa662@?$tHypermass@$0BE@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0BE@@@QAE?AUtPoint3@@MD@Z
+0x004fb41f	?fn_004fa662@?$tHypermass@$0BI@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0BI@@@QAE?AUtPoint3@@MD@Z
+0x004fb8b1	?fn_004fa662@?$tHypermass@$0BM@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0BM@@@QAE?AUtPoint3@@MD@Z
+0x004fbd42	?fn_004fa662@?$tHypermass@$0CA@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0CA@@@QAE?AUtPoint3@@MD@Z
+0x004fc1d7	?fn_004fa662@?$tHypermass@$0CE@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0CE@@@QAE?AUtPoint3@@MD@Z

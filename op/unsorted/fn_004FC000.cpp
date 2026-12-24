@@ -12,7 +12,7 @@ extern tPoint3 g_00946158;
 // The N = 36 instance of 0x004fa662.
 // FUNCTION: STARFLEETOP 0x004fc1d7
 template<>
-void tHypermass<36>::fn_004fa662(tPoint3 *param_1, float param_2, char param_3)
+tPoint3 tHypermass<36>::fn_004fa662(float param_2, char param_3)
 {
 	float d = param_2 - g_007aa560;
 	if (d >= 1.0f)
@@ -24,11 +24,7 @@ void tHypermass<36>::fn_004fa662(tPoint3 *param_1, float param_2, char param_3)
 	else if (param_2 > 1.0f)
 		param_2 = 1.0f;
 	if (param_3)
-		param_1->mSet(g_00946158.x * param_2, g_00946158.y * param_2, g_00946158.z * param_2);
+		return tPoint3(g_00946158.x * param_2, g_00946158.y * param_2, g_00946158.z * param_2);
 	else
-	{
-		param_1->x = param_2;
-		param_1->y = param_2;
-		param_1->z = param_2;
-	}
+		return tPoint3(param_2, param_2, param_2);
 }
