@@ -647,14 +647,15 @@ const std::string* FUN_005fba75( const std::pair<const std::string*, const std::
 
 #include "unsorted/fn_0055fe12_value.h"
 
-// MATCH-ONLY: the library's _Construct for one element, written out so that it has source lines
-// here; not inline, since nothing in this unit instantiates it.
+// MATCH-ONLY: the library's _Construct for the value of the map from string to int, which the
+// tree's _Insert (0x005fb71d) calls, written out so that it has source lines here. The cast names
+// the value's copy constructor (0x0055fe12) by the one symbol it has.
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x005fba9d
-void _Construct( fn_0055fe12_value *_P, const fn_0055fe12_value& _V )
+void _Construct( std::pair<const std::string, int> *_P, const std::pair<const std::string, int>& _V )
 {
-	new ((void *)_P) fn_0055fe12_value( _V );
+	new ((void *)_P) fn_0055fe12_value( (const fn_0055fe12_value&)_V );
 }
 }
 
