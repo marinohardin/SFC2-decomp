@@ -242,7 +242,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00407c92	function	tShipSpecManager::tShipSpecManager	tShipSpecManager				rtti
 0x00407cf1	function	tDynamicMemoryFreeList::~tDynamicMemoryFreeList	tDynamicMemoryFreeList	??1tDynamicMemoryFreeList@@UAE@XZ	claim		claim
 0x00407cfc	function	fn_00407cfc	tDynamicMemoryFreeList	?vfunction2@tDynamicMemoryFreeList@@UAEXXZ	claim		none
-0x00407d08	function	tDynamicMemoryFreeListViaHandles::mGetFirstListMemberHandle	tDynamicMemoryFreeListViaHandles	?vfunction3@tDynamicMemoryFreeList@@UAEPAXXZ	claim		sdk
+0x00407d08	function	tDynamicMemoryFreeListViaHandles::mGetFirstListMemberHandle	tDynamicMemoryFreeListViaHandles	?mGetFirstListMemberHandle@tDynamicMemoryFreeListViaHandles@@UAEJXZ	claim		sdk
 0x00407d0c	function	tDynamicMemoryFreeListViaHandles::mIsEmpty	tDynamicMemoryFreeListViaHandles	?vfunction16@tDynamicMemoryFreeList@@UAE_NXZ	claim		sdk
 0x00407d14	function	tDynamicMemoryFreeList::scalar_deleting_destructor	tDynamicMemoryFreeList	??_GtDynamicMemoryFreeList@@UAEPAXI@Z	claim		rtti
 0x00407d36	function	tShipSpecManager::scalar_deleting_destructor	tShipSpecManager	??_GtShipSpecManager@@UAEPAXI@Z	claim		rtti
@@ -271,7 +271,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00408867	function	tShipSpecs::~tShipSpecs	tShipSpecs	??1tShipSpecs@@UAE@XZ	callers		rtti
 0x004088c6	function	tListMember::~tListMember	tListMember	??1tListMember@@UAE@XZ	claim		claim
 0x004088cd	function	fn_004088cd	tListMember	?vfunction2@tListMember@@UAEXXZ	claim		none
-0x004088d6	function	tDynamicMemoryFreeListViaHandles::mGetLastListMemberHandle	tDynamicMemoryFreeListViaHandles	?vfunction3@tListMember@@UAEPAV1@XZ	claim		sdk
+0x004088d6	function	tDynamicMemoryFreeListViaHandles::mGetLastListMemberHandle	tDynamicMemoryFreeListViaHandles	?mGetLastListMemberHandle@tDynamicMemoryFreeListViaHandles@@UAEJXZ	claim		sdk
 0x004088da	function	fn_004088da	tListMember	?vfunction6@tListMember@@UAEXPAV1@@Z	claim		none
 0x004088e4	function	tListMember::scalar_deleting_destructor	tListMember	??_GtListMember@@UAEPAXI@Z	claim		rtti
 0x00408901	function	tShipSpecs::scalar_deleting_destructor	tShipSpecs	??_GtShipSpecs@@UAEPAXI@Z	claim		rtti
