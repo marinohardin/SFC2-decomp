@@ -70,3 +70,7 @@ void fn_0071d3e0()
 {
 	atexit(fn_004bd431);
 }
+
+// MATCH-ONLY: the explicit instantiation makes this unit emit the deleting destructor, which has
+// no source line of its own.
+template class tInterlockedScalar< long >;
