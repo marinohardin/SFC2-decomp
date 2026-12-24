@@ -16,6 +16,49 @@ void tTransporterHoldItem::fn_00428417( nDataStore::tOutput& output )
 	output << (int32u)m_0c << (int32u)m_10;
 }
 
+// The library's vector<unsigned char>::insert( iterator, const_iterator, const_iterator ), which
+// tBuffer::Write calls. DataStoreBuffer.h declares the specialization.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00428430
+template<> void std::vector< unsigned char >::insert( iterator _P, const_iterator _F, const_iterator _L )
+{
+	size_type _M = 0;
+	_Distance( _F, _L, _M );
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Q = _Ucopy( _F, _L, _Q );
+		_Ucopy( _P, _Last, _Q );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ucopy( _F + ( _Last - _P ), _L, _Last );
+		copy( _F, _F + ( _Last - _P ), _P );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		copy( _F, _L, _P );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; VC6 emits the specialization above only in a unit that uses it.
+void fn_00428430_use( std::vector< unsigned char >* bytes, const unsigned char* first, const unsigned char* last )
+{
+	bytes->insert( bytes->end(), first, last );
+}
+
 // HYPOTHESIS: a constructor of a class that nothing names.
 struct fn_004285dd_Holder
 {

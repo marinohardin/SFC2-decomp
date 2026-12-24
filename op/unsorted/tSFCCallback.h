@@ -24,6 +24,9 @@ public:
 	void fn_00430c76();
 	void fn_00430ccb();
 	void fn_00430d0d();
+	// HYPOTHESIS: a member of this class: it takes the first of the records vfunction2 queues in
+	// field_04, returns its number and stores its other dword; 0 and 0 when there is none.
+	int fn_00430dea( int* param_1 );
 
 	fn_005717f7_vector field_04;
 	fn_005717f7_vector field_14;

@@ -52,7 +52,7 @@ public:
 	virtual void fn_vtbl_1C();
 	// HYPOTHESIS: argument types from fn_00433eb7's pushes only.
 	virtual void fn_vtbl_20( int a, int *b );
-	virtual void fn_vtbl_24();
+	virtual void fn_vtbl_24( int a, int *b );	// HYPOTHESIS: argument types from fn_00432316's pushes only
 	virtual void fn_vtbl_28();
 	// HYPOTHESIS: argument types from fn_00433c7e's pushes only.
 	virtual void fn_vtbl_2C( int a, fn_0060f640_str *b, short c, int d, int e );
@@ -122,6 +122,7 @@ public:
 	void fn_004317eb( int a, int b );
 	void fn_00431808( int a );
 	void fn_004321fd( int n );
+	unsigned long fn_00432316();	// HYPOTHESIS: the current network time
 	bool fn_00432597();	// HYPOTHESIS: returns a flag (tested in al)
 	int fn_004326a4();
 	int fn_004324ab();	// HYPOTHESIS: 0x0060cb1b passes the result as the player number

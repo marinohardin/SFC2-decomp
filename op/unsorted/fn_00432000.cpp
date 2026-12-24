@@ -10,7 +10,7 @@
 
 #include "unsorted/fn_004321ef_owner.h"
 // The class is in unsorted/fn_004321ef_owner.h; empty lines keep the line numbers.
-
+#include "unsorted/fn_0045849e_Object.h"
 
 
 
@@ -147,6 +147,52 @@ void tNetControl::fn_004321fd( int n )
 		}
 	}
 	while( n == g_008f5b84 && !done );
+}
+
+extern char g_008f5b88;
+extern int g_008fe934;
+extern float g_0090bf0c;	// HYPOTHESIS: a time scale; its owner is not known
+
+// HYPOTHESIS: a tNetControl member: it reads this class's fields through ecx.
+// FUNCTION: STARFLEETOP 0x00432316
+unsigned long tNetControl::fn_00432316()
+{
+	if( g_008f5b88 == 1 )
+	{
+		if( g_0090b670.m00 != 2 )
+		{
+			if( field_8CD8 == 0 )
+			{
+				if( g_008fe934 == 0 )
+				{
+					field_8D00->fn_vtbl_24( g_008f5b38, &g_008fe934 );
+				}
+				return field_8CD4 - field_8CDC + g_008fe934;
+			}
+			return field_8CD4 - field_8CDC + field_8CD8;
+		}
+
+		unsigned long now;
+		if( field_8CD8 == 0 )
+		{
+			if( g_008fe934 == 0 )
+			{
+				field_8D00->fn_vtbl_24( g_008f5b38, &g_008fe934 );
+			}
+			now = field_8CD4 + g_008fe934;
+		}
+		else
+		{
+			now = field_8CD4 - field_8CDC + field_8CD8;
+		}
+		field_8CE0 = now;
+		float scale = g_0090bf0c;
+		field_8CEC = scale;
+		field_8CE8 += (int)( ( now - field_8CE4 ) * scale );
+		field_8CE4 = now;
+		return field_8CE8;
+	}
+	return 0;
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.

@@ -98,6 +98,29 @@ void tSFCCallback::vfunction2( int param_1, int param_2 )
 	g_008f5b89 = true;
 }
 
+// MATCH-ONLY: the cast names the pointer vector whose erase the linker kept (0x00603dee).
+// FUNCTION: STARFLEETOP 0x00430dea
+int tSFCCallback::fn_00430dea( int* param_1 )
+{
+	{
+		int result = 0;
+		*param_1 = 0;
+
+		tOptex::tGuard guard( &g_008fe8d8 );
+
+		if( !((std::vector< void* >*)&field_04)->empty() )
+		{
+			fn_00430d65_entry* entry = (fn_00430d65_entry*)*((std::vector< void* >*)&field_04)->begin();
+			((std::vector< void* >*)&field_04)->erase( ((std::vector< void* >*)&field_04)->begin() );
+			*param_1 = entry->field_04;
+			result = entry->field_00;
+			delete entry;
+		}
+
+		return result;
+	}
+}
+
 // The entry type the symbol table names for the folded members of the pointer vectors; the two
 // specializations are defined in unsorted/fn_0053434B.cpp and unsorted/fn_00434289.cpp.
 class fn_00534461_entry;
