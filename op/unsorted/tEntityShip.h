@@ -553,7 +553,7 @@ public:
 	double field_ac0;
 	float field_ac8;
 	int field_acc;
-	char padad0[0xad4 - 0xad0];
+	int field_ad0;
 	// HYPOTHESIS: the object 0x00448e4b returns when given this entity and 0.
 	tObject_00416d41_ad4 *field_ad4;
 	bool field_ad8;
