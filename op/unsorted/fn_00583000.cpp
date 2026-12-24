@@ -19,6 +19,56 @@ public:
 
 #include <vector>
 
+#include "unsorted/tMissionMatcherCtlrS.h"
+
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. With throw() no unwind state is set
+// before the guard's release, as in unsorted/fn_00582BCF.cpp.
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+template<> std::vector< tMissionProfile::tMissionInfo >::iterator std::vector< tMissionProfile::tMissionInfo >::erase( iterator _F, iterator _L );
+
+// MATCH-ONLY: the cast names the vector's push_back by the class 0x00583281 is claimed on.
+// FUNCTION: STARFLEETOP 0x00583110
+void tMissionMatcherCtlrS::fn_00583110(std::vector<tMissionProfile::tMissionInfo>& missions)
+{
+	tOptex::tGuard guard( &field_08 );
+	missions.clear();
+	for( std::vector< fn_0053d60f_arg >::iterator i = field_1e4.begin(); i != field_1e4.end(); ++i )
+	{
+		tMissionProfile::tMissionInfo info( *i );
+		( (fn_00583281_owner&)missions ).fn_00583281( (int)&info );
+	}
+}
+
 // The library's vector::~vector for fn_0053d60f_arg.
 // FUNCTION: STARFLEETOP 0x0058324b
 template<> std::vector< fn_0053d60f_arg >::~vector()
