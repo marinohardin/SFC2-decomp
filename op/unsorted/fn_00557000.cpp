@@ -7,6 +7,43 @@
 #include "unsorted/fn_005572ff_Pair.h"
 #include <new>
 
+// HYPOTHESIS: a tree iterator's increment (_Inc), of the tree of unsorted/fn_00556ae8_tree.h; the
+// nil flag of its node sits at +0xc9. The body returns nothing, unlike that header's declaration,
+// so it is written on a class of its own.
+struct fn_00557011_Node
+{
+	fn_00557011_Node* left;
+	fn_00557011_Node* parent;
+	fn_00557011_Node* right;
+	char pad0c[0xc9 - 0x0c];
+	char isnil;
+};
+
+class fn_00557011_Iterator
+{
+public:
+	void fn_00557011();
+
+	fn_00557011_Node* ptr;
+};
+
+// FUNCTION: STARFLEETOP 0x00557011
+void fn_00557011_Iterator::fn_00557011()
+{
+	if (!ptr->right->isnil) {
+		fn_00557011_Node* r = ptr->right;
+		while (!r->left->isnil)
+			r = r->left;
+		ptr = r;
+	} else {
+		fn_00557011_Node* node;
+		while (ptr == (node = ptr->parent)->right)
+			ptr = node;
+		if (ptr->right != node)
+			ptr = node;
+	}
+}
+
 // HYPOTHESIS: the library allocator's construct() instantiation for nDatabase::tID.
 // HYPOTHESIS: the original calls 0x005571ad, a constructor the table names tID but which is not
 // the one at 0x006fa410 that this calls; which constructor it is has not been recovered.

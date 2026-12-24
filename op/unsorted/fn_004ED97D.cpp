@@ -54,3 +54,9 @@ void tFx_Corpses::vfunction2(void *a)
 	view->mSetShadeMode(shade);
 	view->mSetCameraMtx(gMatrix_0092f5b8);
 }
+
+// FUNCTION: STARFLEETOP 0x004edc1e
+tFx_Corpses *fn_004edc1e()
+{
+	return new tFx_Corpses;
+}

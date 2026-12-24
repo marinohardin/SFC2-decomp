@@ -24,6 +24,7 @@ public:
 	tState_Upsell();
 	virtual void vfunction3();	// slot 2
 	virtual char *vfunction13();
+	virtual void vfunction15(c_0046aa10_message *param_1);
 	// HYPOTHESIS: a member of this state (it takes this in ecx and lies among its functions);
 	// when it returns false the state quits.
 	bool fn_004894ad();
@@ -67,6 +68,19 @@ void tState_Upsell::vfunction3()
 			fn_0046aa58();
 			return;
 		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00489540
+void tState_Upsell::vfunction15( c_0046aa10_message *param_1 )
+{
+	switch ( param_1->m_04 )
+	{
+	case 0x102:
+	case 0x103:
+	case 0x104:
+		param_1->id = 0x10000;
+		break;
 	}
 }
 

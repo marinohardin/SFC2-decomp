@@ -256,6 +256,16 @@ fn_005d6b1f_object::~fn_005d6b1f_object()
 }
 #pragma inline_depth()
 
+// HYPOTHESIS: a list's _Buynode, for a node of 0x1c bytes: the two links, then the value.
+// FUNCTION: STARFLEETOP 0x005d6b3c
+int* __stdcall fn_005d6b3c(int* a, int* b)
+{
+	int* node = (int*)operator new(0x1c);
+	node[0] = (int)(a != 0 ? a : node);
+	node[1] = (int)(b != 0 ? b : node);
+	return node;
+}
+
 // FUNCTION: STARFLEETOP 0x005d6b60
 fn_005d6b60_tree::iterator fn_005d6b60_tree::fn_005d6b60(iterator first, iterator last)
 {
