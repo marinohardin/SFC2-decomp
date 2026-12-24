@@ -18,6 +18,7 @@ public:
 	tStrength(); // 0x005355b0
 	tStrength(const tStrength &other); // 0x00529b9e
 	virtual ~tStrength(); // 0x00535701
+	tStrength& operator=(const tStrength &other); // 0x0053560a
 
 	virtual void StreamOut(nDataStore::tOutput& output) const;
 	virtual void StreamIn(nDataStore::tInput& input);
