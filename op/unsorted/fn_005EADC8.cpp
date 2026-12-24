@@ -9,10 +9,23 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tGauge.h"
 #include "unsorted/tVisObject.h"
+#include "unsorted/fn_005e89fd_layout.h"
+#include "unsorted/fn_005e1cfb_owner.h"
 
 // HYPOTHESIS: a std::string at 0x00c391e8 holding the name of the arrow's control; 0x005eae34
 // and 0x005eae4a pass it on.
 extern std::string g_00c391e8;
+
+// HYPOTHESIS: the number at +0x14 indexes 56-byte records at +0x4, each drawn from as a
+// fn_005e1cfb_owner.
+// FUNCTION: STARFLEETOP 0x005eaddc
+c_tScrollBar_FieldA8 *tMovementArrow::fn_005eaddc()
+{
+	unsigned int index = ( (fn_005e89fd_layout*) this )->fn_005e8f25();
+	if( index < field_4.size() )
+		return (c_tScrollBar_FieldA8*) ( (fn_005e1cfb_owner*) &field_4[ index ] )->fn_005e1d92();
+	return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x005eae34
 void tMovementArrow::fn_005eae34()
@@ -75,6 +88,32 @@ public:
 	char		pad00[0x58];
 	tObjBase	*field_58;
 };
+
+// FUNCTION: STARFLEETOP 0x005eae7e
+void tMovementArrow::fn_005eae7e()
+{
+	if( field_50 )
+	{
+		fn_005eaefb();
+		field_50 = 0;
+	}
+	int now = field_54->GetCurrentSystemTime();
+	field_4c += now - field_60;
+	field_60 = now;
+	field_5c->vfunction41( (float)(int)( (unsigned long)field_4c * 100.0f / (unsigned long)field_44 ) );
+	field_5c->vfunction42();
+}
+
+// FUNCTION: STARFLEETOP 0x005eaefb
+void tMovementArrow::fn_005eaefb()
+{
+	field_5c = ( (fn_005eaf58_owner*)this )->fn_005eaf58();
+	field_5c->fn_004c4162( 0.0f );
+	field_5c->fn_004c40f4( 100.0f );
+	field_5c->vfunction41( 0.0f );
+	field_5c->vfunction42();
+	fn_004d3331( g_00c391e8.c_str() );
+}
 
 // FUNCTION: STARFLEETOP 0x005eaf58
 tGauge *fn_005eaf58_owner::fn_005eaf58()

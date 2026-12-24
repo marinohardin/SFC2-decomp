@@ -39,6 +39,10 @@ public:
 	void fn_005eeee1( long value );
 	void fn_005eef89();
 	void fn_005ef01b();
+	void fn_005ef0ad( long milliseconds );
+	void fn_005ef0df( long milliseconds );
+	void fn_005ef462();
+	void fn_005edf1d();
 
 	unsigned char	f_00[ 0x04 ];
 	unsigned char	f_04;
@@ -53,7 +57,10 @@ public:
 	std::string		f_14c;
 	std::string		f_15c;
 	std::string		f_16c;
-	unsigned char	f_17c[ 0x198 - 0x17c ];
+	long			f_17c;	// HYPOTHESIS: a state; 0x005ef71a tests it against 3
+	long			f_180;	// HYPOTHESIS: seconds, set from milliseconds by 0x005ef0ad
+	long			f_184;	// HYPOTHESIS: seconds, set from milliseconds by 0x005ef0df
+	unsigned char	f_188[ 0x198 - 0x188 ];
 	unsigned char	f_198;
 	tOptex			f_19c;
 };

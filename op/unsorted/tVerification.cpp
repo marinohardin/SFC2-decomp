@@ -3,6 +3,7 @@
 // Functions of tVerification (RTTI); the original file is not known.
 
 #include "unsorted/tVerification.h"
+#include "Common/DataStore/DataStoreOutput.h"	// MATCH-ONLY: VC6 needs the type fn_005d1101 returns
 
 template<> void fn_0055dd78_tree::_Init();
 

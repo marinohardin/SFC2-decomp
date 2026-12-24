@@ -7,6 +7,7 @@
 #include "unsorted/fn_0055fe12_value.h"
 #include "unsorted/fn_005f762d_object.h"
 #include "unsorted/fn_005d0e0c_tree.h"
+#include "unsorted/fn_004d2b75_map.h"
 
 void fn_0055fde5(fn_0055fe12_value* _P, const fn_0055fe12_value& _V);
 
@@ -176,6 +177,15 @@ inline fn_005d0d65_iterator::fn_005d0d65_iterator(const fn_005d0fb7_iterator& a)
 inline fn_005d0d65_result::fn_005d0d65_result(const fn_005d0fb7_iterator& a, bool b)
 	: first(a), second(b)
 {
+}
+
+// HYPOTHESIS: the library's find, over the tree's _Lbound (0x0042dcc6); a node's key is at +0xc.
+// FUNCTION: STARFLEETOP 0x005d0e94
+fn_004d2b75_map::fn_iterator fn_004d2b75_map::fn_005d0e94(const fn_004d2238_string& key)
+{
+	fn_iterator p(fn_0042dcc6(key));
+	return p.m_0x00 == m_0x04 || key.compare(*(const fn_004d2238_string*)((char*)p.m_0x00 + 0xc)) < 0
+		? fn_iterator(m_0x04) : p;
 }
 
 // HYPOTHESIS: the unique-key tree's insert, as 0x004d2c20, for a string key.

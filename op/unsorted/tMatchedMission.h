@@ -40,6 +40,8 @@ public:
 	void fn_005ee5d4( tEntity *pEntity );
 	// 0x005ede6f: tMetaClientMissionPanel's constructor calls it on the record 0x005edc3b returns.
 	void fn_005ede6f();
+	// HYPOTHESIS: deletes what fn_005ede6f made.
+	void fn_005eded0();
 
 	// The members after tStreamable's, in the sizes StreamOut (0x0053c8b4) shows and with the
 	// classes whose copy constructors the copy constructor (0x00427160) calls or inlines.

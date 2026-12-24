@@ -52,12 +52,16 @@ protected:
 	tType fValue;
 };
 
+// The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
+// FUNCTION: STARFLEETOP 0x005d8ef2
 template< typename tType >
 inline tInterlockedType<tType>::tInterlockedType( const tType& value )
 {
 	fValue = value;
 }
 
+// The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
+// FUNCTION: STARFLEETOP 0x005d8f12
 template< typename tType >
 inline tInterlockedType<tType>::operator tType() const
 {
@@ -76,6 +80,8 @@ inline tType& tInterlockedType< tType >::GetVal()
 	return fValue;
 }
 
+// The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
+// FUNCTION: STARFLEETOP 0x005d8f37
 template< typename tType >
 inline tType tInterlockedType< tType >::SetVal( const tType& newValue )
 {
@@ -111,6 +117,8 @@ public:
 	tType operator=( tType value );
 };
 
+// The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
+// FUNCTION: STARFLEETOP 0x005d8e25
 template< typename tType >
 inline tType tInterlockedScalar<tType>::operator=( tType value )
 {

@@ -7,6 +7,14 @@
 #include "unsorted/tStoresState__tFighterInfo.h"
 #include "unsorted/tStoresState.h"
 #include "unsorted/fn_00452b6f_elem.h"
+#include <map>
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/fn_00486000_value.h"
+
+// The increment of the tree of unsorted/fn_00486000.cpp's map (0x00486096).
+typedef std::map<nDatabase::tID, fn_00486000_value>::_Imp fn_0048605e_tree;
+template<> void fn_0048605e_tree::iterator::_Inc();
 
 // HYPOTHESIS: a tree iterator and its node (value up to +0x78, colour +0x78, is-nil +0x79); the
 // owning tree is unknown.
@@ -63,6 +71,7 @@ struct fn_0055a62f_tree
 	void fn_00558526(node *_X);
 	iterator fn_0055a6d4(node *_X, node *_Y, const nDatabase::tID &_V);
 	_Pairib fn_0055a62f(const nDatabase::tID &_V);
+	tStoresState::tItemRates &fn_0055a54c(const nDatabase::tID &_Kv);
 };
 
 // fn_0055a5dd_Pair is in unsorted/fn_0055a5dd_Pair.h; empty lines keep the line numbers.
@@ -111,6 +120,44 @@ std::vector< fn_00452b6f_elem >& std::vector< fn_00452b6f_elem >::operator=( con
 void fn_0055a39f_use( std::vector< fn_00452b6f_elem >& a, const std::vector< fn_00452b6f_elem >& b )
 {
 	a = b;
+}
+
+// HYPOTHESIS: writes a map by tID (its size, then each pair) to an output stream, though the
+// symbol takes an input stream and a void pointer, as 0x0053e8db.
+// FUNCTION: STARFLEETOP 0x0055a236
+nDataStore::tInput& fn_0055a236( nDataStore::tInput& input, void* object )
+{
+	nDataStore::tOutput& output = *(nDataStore::tOutput*)&input;
+	const std::map< nDatabase::tID, fn_00486000_value >& value = *(const std::map< nDatabase::tID, fn_00486000_value >*)object;
+
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::map< nDatabase::tID, fn_00486000_value >::const_iterator i = value.begin();
+		 i != value.end();
+		 ((fn_0048605e_tree::iterator*)&i)->_Inc() )
+	{
+		output << (*i).first << (*i).second;
+	}
+
+	return input;
+}
+
+// The compiler's assignment of tItemRates, which has no source line.
+// FUNCTION: STARFLEETOP 0x0055a352 ??4tItemRates@tStoresState@@QAEAAV01@ABV01@@Z
+
+// MATCH-ONLY: never called; makes VC6 emit the assignment above.
+void fn_0055a352_use( tStoresState::tItemRates& a, const tStoresState::tItemRates& b )
+{
+	a = b;
+}
+
+// HYPOTHESIS: the tree's operator[].
+// FUNCTION: STARFLEETOP 0x0055a54c
+tStoresState::tItemRates &fn_0055a62f_tree::fn_0055a54c(const nDatabase::tID &_Kv)
+{
+	_Pairib _Ib = fn_0055a62f(fn_0055a5dd_Pair(_Kv, tStoresState::tItemRates()).first);
+	return (*reinterpret_cast<tStoresState::tItemRates *>(reinterpret_cast<char *>(_Ib.first._Ptr) + 0x20));
 }
 
 // FUNCTION: STARFLEETOP 0x0055a5dd

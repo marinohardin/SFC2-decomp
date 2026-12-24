@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <algorithm>
+#include <xstring>
 
 #include "unsorted/fn_005d70c1_element.h"
 
@@ -20,6 +21,38 @@
 
 
 
+
+template<> int std::wstring::compare(size_type, size_type, const wchar_t*, size_type) const;
+
+// MATCH-ONLY: never used; it makes VC6 emit 0x005d700c, which is inline and otherwise unused here.
+int (std::wstring::*g_fn_005d700c)(std::wstring::size_type, std::wstring::size_type, const wchar_t*, std::wstring::size_type) const = &std::wstring::compare;
+
+// The library's wide string compare, out of line, as string::compare is in fn_00406000.cpp.
+// FUNCTION: STARFLEETOP 0x005d700c
+template<> int std::wstring::compare(size_type _P0, size_type _N0, const wchar_t* _S, size_type _M) const
+{
+	if (_Len < _P0)
+		_Xran();
+	if (_Len - _P0 < _N0)
+		_N0 = _Len - _P0;
+	size_type _Ans = std::char_traits<wchar_t>::compare(_Psum(_Ptr, _P0), _S, _N0 < _M ? _N0 : _M);
+	return (_Ans != 0 ? _Ans : _N0 < _M ? -1 : _N0 == _M ? 0 : +1);
+}
+
+#include "Common/Thread/Thread.h"
+
+namespace WONAPI { enum WONStatus {}; }
+
+// MATCH-ONLY: the constructor is written as an explicit specialization, so that the claim has a
+// definition of its own in this unit, as for 0x007226d0.
+// FUNCTION: STARFLEETOP 0x005d70a1
+template<>
+inline tInterlockedType< WONAPI::WONStatus >::tInterlockedType( const WONAPI::WONStatus& value )
+{
+	fValue = value;
+}
+
+template class tInterlockedType< WONAPI::WONStatus >;
 
 namespace std
 {

@@ -24,6 +24,11 @@ public:
 	// HYPOTHESIS: the fourth argument (ret 0x10) is never read; its type is not known.
 	tMetaMessage( const std::string& text, const nDatabase::tID& id, int32 value, int32 unused );
 	virtual ~tMetaMessage();
+	// HYPOTHESIS: the compiler's copy assignment (0x005ce8ca), written out so that it can carry
+	// its address.
+	tMetaMessage& operator=( const tMetaMessage& other );
+	// HYPOTHESIS: stores the current time at +0x30.
+	void fn_005cf49a();
 
 	// Both stream the string at +0x0c (the out-of-line string operators 0x0042a116 and
 	// 0x0042a397), the streamable at +0x1c (the tStreamable operators) and the word at +0x2c

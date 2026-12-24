@@ -27,6 +27,47 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+// HYPOTHESIS: swaps the three pointers of two vectors (std::vector's swap); the element type and
+// the class are not known.
+class fn_0057f820_vector
+{
+public:
+	void fn_0057f820( fn_0057f820_vector& other );
+
+	char	m00[0x4];
+	char*	m04_first;
+	char*	m08_last;
+	char*	m0c_end;
+};
+
+// FUNCTION: STARFLEETOP 0x0057f820
+void fn_0057f820_vector::fn_0057f820( fn_0057f820_vector& other )
+{
+	std::swap( m04_first, other.m04_first );
+	std::swap( m08_last, other.m08_last );
+	std::swap( m0c_end, other.m0c_end );
+}
+
+// HYPOTHESIS: the operator[] of a map with a float value, whose tree insert is folded with the
+// one of the map of int to long (0x0057f946); the key type is not known.
+class fn_0057f84d_map
+{
+public:
+	float& fn_0057f84d( const int& key );
+};
+
+// MATCH-ONLY: declares the specialization of the tree insert (0x0057f946, below) before its use.
+template<> std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::_Pairib std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::insert( const value_type& _V );
+
+// FUNCTION: STARFLEETOP 0x0057f84d
+float& fn_0057f84d_map::fn_0057f84d( const int& key )
+{
+	typedef std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> > tree_type;
+	std::pair<const int, float> value( key, float() );
+	tree_type::_Pairib result = ((tree_type*)this)->insert( *(const tree_type::value_type*)&value );
+	return *(float*)&(*result.first).second;
+}
+
 // HYPOTHESIS: a balanced tree laid out like fn_005bc161_tree (unsorted/fn_005BC000.cpp): a head
 // node at +0x04, the nil node at +0x08 and the size at +0x10; this is its erase(first, last).
 struct fn_0057f8d2_tree
@@ -78,8 +119,6 @@ fn_0057f8d2_tree::~fn_0057f8d2_tree()
 	_Nil = 0;
 }
 
-// MATCH-ONLY: declares the specialization of the tree insert (0x0057f946, below) before its use.
-template<> std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::_Pairib std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::insert( const value_type& _V );
 // MATCH-ONLY: the node insert is specialised in unsorted/tPanelMgr__tClearOnNextClickScene.cpp.
 #include "unsorted/fn_0060b19d_insert.h"
 

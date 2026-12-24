@@ -36,12 +36,12 @@ void __stdcall fn_00601540( int param_1, int param_2 )
 	fn_00600ab8( param_1, 5, 1 )->fn_00600b4a();
 }
 
-// HYPOTHESIS: fn_005a616c is a member of an empty class, called on a temporary; its name is unknown.
-class fn_005a616c_class
-{
-public:
-	void fn_005a616c( std::string str, int a, int b, int c, int d );
-};
+#include "unsorted/fn_005a616c_class.h"
+// The class is in unsorted/fn_005a616c_class.h; empty lines keep the line numbers.
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00601557
 void __stdcall fn_00601557( const std::string& param_1, int param_2 )

@@ -325,6 +325,8 @@ fn_005d6b60_tree::~fn_005d6b60_tree()
 
 #include "unsorted/WONAPI__WONStatus.h"
 
+// MATCH-ONLY: the constructor is defined at 0x005d70a1.
+template<> inline tInterlockedType< WONAPI::WONStatus >::tInterlockedType( const WONAPI::WONStatus& value );
 // HYPOTHESIS: an owning pointer behind a flag, as 0x005d978b's object.
 class fn_005d6b1f_object
 {
@@ -516,28 +518,27 @@ class tWONInterSwitchConnection;
 // HYPOTHESIS: the logon object the callback calls; only that its class is complete matters here.
 class tWonLogon {};
 
-namespace WONAPI { class RefCount
-	{
-	public:
-		RefCount() {}
-		virtual ~RefCount() {}
-	};
-}
+#include "unsorted/tWONMemberCallback.h"
+// The classes are in unsorted/tWONMemberCallback.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: the callback adds nothing its destructor must end; its base is RefCount.
-template< class tnObject, class tnArgument >
-class tWONMemberCallback : public WONAPI::RefCount
-{
-public:
-	tWONMemberCallback() {}
-	~tWONMemberCallback();
-	void fn_005d6f55( tnArgument argument );
 
-	// HYPOTHESIS: the reference count of RefCount, the object, and the member called on it.
-	long m_count;
-	tnObject* m_object;
-	void (tnObject::*m_method)( tnArgument );
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: as above, for the callback's deleting destructor.
 // FUNCTION: STARFLEETOP 0x005d6fc7

@@ -135,8 +135,8 @@ public:
 		// The same lookup without a step; the value is multiplied by a rate.
 		bool fn_0045147a( const std::string& name, long* value );
 
-		// Padding up to the doubles at +0x10.
-		char m0c[4];
+		// Padding up to the doubles at +0x10, unnamed because the assignment (0x0055a352) skips it.
+		int : 32;
 		double m10[4];
 		double m30[3];
 		// The vector's copy (0x00487fc1) builds each 0x20-byte element with tFighterInfo's copy

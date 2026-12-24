@@ -8,18 +8,18 @@
 // The name string of unsorted/fn_005F0823.cpp.
 extern std::string g_00c395f0;
 
-// Name from the exe's RTTI. HYPOTHESIS: derives from tMetaClientCreator, as its sibling
-// tMessengerRelayCreator does; only the members the bytes need are declared.
-class tMissionRelayCreator : public tMetaClientCreator
-{
-public:
-	// HYPOTHESIS: the argument's type and the member at +0x44.
-	tMissionRelayCreator( void* param_1 );
-	virtual ~tMissionRelayCreator();
-	virtual void vfunction3();
+// The class is in unsorted/tMissionRelayCreator.h; empty lines keep the line numbers.
+#include "unsorted/tMissionRelayCreator.h"
 
-	void* field_44;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005f086f
 tMissionRelayCreator::tMissionRelayCreator( void* param_1 )

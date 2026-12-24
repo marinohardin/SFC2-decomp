@@ -47,6 +47,8 @@ public:
 	virtual void vfunction6();	// 0x005d80e0
 	virtual void vfunction7();	// 0x005d7ed9
 	virtual std::string vfunction9();	// 0x005d837b
+	// HYPOTHESIS: returns nothing; the argument is not read.
+	void fn_005d8d1d( long param_1 );
 	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
 	tWONInterSwitchConnection* scalar_deleting_destructor( unsigned char flags );
 
@@ -55,6 +57,7 @@ protected:
 
 	// HYPOTHESIS: returns nothing; the constructor ignores EAX.
 	void fn_005d7a18();
+	void fn_005d8940();	// HYPOTHESIS: returns nothing
 
 	bool						field_d0;	// HYPOTHESIS: the type
 	std::string					field_d4;

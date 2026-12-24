@@ -55,7 +55,15 @@ namespace WONAPI { class AsyncOp
 		fn_005d91cc_object field_20;
 
 	private:
-		char field_24[ 0x3c - 0x24 ];
+		char field_24[ 0x30 - 0x24 ];
+
+	public:
+		// HYPOTHESIS: the dword 0x005d8ab2 tests before it queues its work item; type and meaning
+		// are not known.
+		long field_30;
+
+	private:
+		char field_34[ 0x3c - 0x34 ];
 	};
 }
 
@@ -132,6 +140,10 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 
 namespace WONAPI { class SendMsgOp : public WONAPI::SendBytesOp
 	{
+	public:
+		// HYPOTHESIS: the parameters' names.
+		SendMsgOp( fn_0046de63_object* data, long param_2 );	// 0x005d8845
+
 	private:
 		SmartPtr< fn_0046de63_Object > field_64;
 	};

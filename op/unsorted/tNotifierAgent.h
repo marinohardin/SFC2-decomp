@@ -20,6 +20,7 @@ namespace nStoredProcedureArguments
 namespace nSwitch
 {
 	class tAddress;
+	class tSwitch;
 	class tUniqueName;
 };
 
@@ -100,7 +101,8 @@ protected:
 	// HYPOTHESIS: the destructor 0x005cba09 releases a reference count 0xc into the object held
 	// here, where nSwitch::tAddress has its tRefCount; the pointee's class is a guess from that.
 	tSmartPtr<nSwitch::tAddress> field_04;
-	int8u field_08[0x4];
+	// HYPOTHESIS: 0x005cc7bd sends through it, so it is the switch.
+	nSwitch::tSwitch* field_08;
 };
 
 typedef char tNotifierAgent_size_is_0xc[ sizeof( tNotifierAgent ) == 0xc ? 1 : -1 ];
