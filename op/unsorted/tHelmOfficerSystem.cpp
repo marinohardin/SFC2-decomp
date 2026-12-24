@@ -293,6 +293,9 @@ void tHelmOfficerSystem::fn_0043bdb6(bool param_1)
 	}
 }
 
+// MATCH-ONLY: 0x0043beed reads its four factors from constants of its own (0x0079bc2c to 0x0079bc38),
+// not from the pooled ones; the 6.0 of 0x0043bf5e is the pooled one at 0x00797298.
+static const float k_0079bc2c = 6.0f, k_0079bc30 = 5.5f, k_0079bc34 = 4.5f, k_0079bc38 = 4.0f;
 // FUNCTION: STARFLEETOP 0x0043beed
 float tHelmOfficerSystem::fn_0043beed()
 {
@@ -309,20 +312,20 @@ float tHelmOfficerSystem::fn_0043beed()
 	switch (field_80)
 	{
 	case 5:
-		factor = 4.0f;
+		factor = k_0079bc38;
 		break;
 	case 4:
-		factor = 4.5f;
+		factor = k_0079bc34;
 		break;
 	// MATCH-ONLY: 0x0043beed tests rank 3 on its own; an empty case is merged with the default.
 	case 3:
 		factor *= 1.0f;
 		break;
 	case 2:
-		factor = 5.5f;
+		factor = k_0079bc30;
 		break;
 	case 1:
-		factor = 6.0f;
+		factor = k_0079bc2c;
 		break;
 	}
 	return factor * speed;
