@@ -20,7 +20,7 @@ public:
 	{
 	public:
 		iterator( node* n ) : m_node( n ) {}
-		iterator& fn_0055bbba();
+		void fn_0055bbba();
 		iterator operator++( int ) { iterator tmp = *this; fn_0055bbba(); return tmp; }
 		bool operator!=( const iterator& other ) const { return m_node != other.m_node; }
 		node* m_node;
@@ -59,7 +59,7 @@ public:
 	{
 	public:
 		iterator( node* n ) : m_node( n ) {}
-		iterator& fn_0055bbec();
+		void fn_0055bbec();
 		iterator operator++( int ) { iterator tmp = *this; fn_0055bbec(); return tmp; }
 		bool operator!=( const iterator& other ) const { return m_node != other.m_node; }
 		node* m_node;
@@ -332,6 +332,64 @@ void fn_0055b36d_tree::fn_0055bb82( node* root )
 			root = next;
 		} while( next != m_nil );
 	}
+}
+
+// The iterator's increment, over a node with its nil flag at +0x2d.
+struct fn_0055bbba_Node
+{
+	fn_0055bbba_Node*	left;
+	fn_0055bbba_Node*	parent;
+	fn_0055bbba_Node*	right;
+	char	pad0c[0x2d - 0x0c];
+	char	isnil;
+};
+
+// FUNCTION: STARFLEETOP 0x0055bbba
+void fn_0055b247_tree::iterator::fn_0055bbba()
+{
+#define FN_PTR ((fn_0055bbba_Node*&)m_node)
+	if (!FN_PTR->right->isnil) {
+		fn_0055bbba_Node* r = FN_PTR->right;
+		while (!r->left->isnil)
+			r = r->left;
+		FN_PTR = r;
+	} else {
+		fn_0055bbba_Node* node;
+		while (FN_PTR == (node = FN_PTR->parent)->right)
+			FN_PTR = node;
+		if (FN_PTR->right != node)
+			FN_PTR = node;
+	}
+#undef FN_PTR
+}
+
+// The iterator's increment, over a node with its nil flag at +0x229.
+struct fn_0055bbec_Node
+{
+	fn_0055bbec_Node*	left;
+	fn_0055bbec_Node*	parent;
+	fn_0055bbec_Node*	right;
+	char	pad0c[0x229 - 0x0c];
+	char	isnil;
+};
+
+// FUNCTION: STARFLEETOP 0x0055bbec
+void fn_0055b36d_tree::iterator::fn_0055bbec()
+{
+#define FN_PTR ((fn_0055bbec_Node*&)m_node)
+	if (!FN_PTR->right->isnil) {
+		fn_0055bbec_Node* r = FN_PTR->right;
+		while (!r->left->isnil)
+			r = r->left;
+		FN_PTR = r;
+	} else {
+		fn_0055bbec_Node* node;
+		while (FN_PTR == (node = FN_PTR->parent)->right)
+			FN_PTR = node;
+		if (FN_PTR->right != node)
+			FN_PTR = node;
+	}
+#undef FN_PTR
 }
 
 #include <new>

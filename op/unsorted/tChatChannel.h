@@ -6,6 +6,8 @@
 // the stride of the game's std::for_each over a range of channels (0x005fbb74). StreamOut and
 // StreamIn are the names of the SDK's tStreamable virtuals that its vtable slots override.
 
+#include <vector>
+
 #include "Common/DataStore/Streamable.h"
 
 class tChatChannel : public nDataStore::tStreamable
@@ -23,5 +25,8 @@ protected:
 	std::string m_0c;
 	std::string m_1c;
 };
+
+// The vector's destructor (0x005bd3db) is written out in unsorted/fn_005BD000.cpp.
+template<> std::vector< tChatChannel >::~vector();
 
 #endif

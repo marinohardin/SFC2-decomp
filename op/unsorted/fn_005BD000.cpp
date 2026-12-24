@@ -81,6 +81,15 @@ void fn_005bd32e(fn_005bd32e_value* dest, const fn_005bd32e_value& src)
 	new ((void*)dest) fn_005bd32e_value(src);
 }
 
+// The library's vector destructor for chat channels.
+// FUNCTION: STARFLEETOP 0x005bd3db
+template<> std::vector< tChatChannel >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 int fn_005bd808(int, int, int);
 

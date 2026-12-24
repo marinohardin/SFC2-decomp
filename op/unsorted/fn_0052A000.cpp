@@ -399,6 +399,40 @@ template<> void std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a
 	}
 }
 
+// HYPOTHESIS: owning class unknown; an in-order iterator over a red-black tree node.
+struct fn_0052aad3_Node
+{
+	fn_0052aad3_Node*	left;
+	fn_0052aad3_Node*	parent;
+	fn_0052aad3_Node*	right;
+	char	pad0c[0x21 - 0x0c];
+	char	isnil;
+};
+
+class fn_0052aad3_Iterator
+{
+public:
+	fn_0052aad3_Node*	ptr;
+	void fn_0052aad3();
+};
+
+// FUNCTION: STARFLEETOP 0x0052aad3
+void fn_0052aad3_Iterator::fn_0052aad3()
+{
+	if (!ptr->right->isnil) {
+		fn_0052aad3_Node* r = ptr->right;
+		while (!r->left->isnil)
+			r = r->left;
+		ptr = r;
+	} else {
+		fn_0052aad3_Node* node;
+		while (ptr == (node = ptr->parent)->right)
+			ptr = node;
+		if (ptr->right != node)
+			ptr = node;
+	}
+}
+
 // HYPOTHESIS: the library's _Construct for that element.
 namespace std {
 // FUNCTION: STARFLEETOP 0x0052ab92

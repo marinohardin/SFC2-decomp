@@ -26,6 +26,30 @@ public:
 
 #include "unsorted/fn_005ef938_object.h"
 
+#include <vector>
+
+// HYPOTHESIS: the element type is not known; a stand-in of 0x3c bytes with a virtual destructor.
+class fn_005ef78c_elem
+{
+public:
+	virtual ~fn_005ef78c_elem();
+	bool operator<( const fn_005ef78c_elem & other ) const;
+	bool operator==( const fn_005ef78c_elem & other ) const;
+
+	char	pad04[0x3c - 0x4];
+};
+
+// The library's vector destructor for those elements.
+// FUNCTION: STARFLEETOP 0x005ef78c
+template<> std::vector<fn_005ef78c_elem>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+template class std::vector<fn_005ef78c_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
 // FUNCTION: STARFLEETOP 0x005ef80b
 void fn_005ef80b_holder::fn_005ef80b()
 {
