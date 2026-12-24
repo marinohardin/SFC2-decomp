@@ -33,6 +33,9 @@ namespace nStoredProcedureArguments
 
 		// HYPOTHESIS: the constructor (0x00553aa5) takes the address the response goes to.
 		tUpdateCharactersRequest( tSmartPtr<nSwitch::tAddress> address, int32 param_2 );
+		// HYPOTHESIS: 0x00553b0b also stores an update made from the object passed, as
+		// tMetaMapHexUpdateRequest's constructor at 0x0054d16c does.
+		tUpdateCharactersRequest( tSmartPtr<nSwitch::tAddress> address, int32 param_2, const nDatabase::tDatabaseObject& object );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
