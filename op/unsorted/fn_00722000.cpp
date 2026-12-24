@@ -173,6 +173,13 @@ tDelayedResult<std::string>* tDelayedResult<std::string>::scalar_deleting_destru
 	return this;
 }
 
+// MATCH-ONLY: declared before the instantiations below use them; defined at 0x00722740 and
+// 0x00722790.
+template<>
+inline tInterlockedType< unsigned long >::tInterlockedType( const unsigned long& value );
+template<>
+inline tInterlockedType< nSwitch::tSwitchDirectory::eShutdownMode >::tInterlockedType( const nSwitch::tSwitchDirectory::eShutdownMode& value );
+
 // MATCH-ONLY: serves the two tInterlockedScalar deleting destructors; each explicit
 // specialization gives the claim a destructor definition in this unit, as for 0x005d8ec8.
 // FUNCTION: STARFLEETOP 0x00722560
@@ -211,6 +218,36 @@ fn_007225a0_object* fn_007225a0_object::fn_007225a0( unsigned char flags )
 		::operator delete( this );
 	return this;
 }
+
+// MATCH-ONLY: the tInterlockedType constructors are written as explicit specializations, so that
+// each claim has a definition of its own in this unit. They are inline, as the template's own is,
+// so that every unit's copy is of one kind; the explicit instantiations make this unit emit them.
+// FUNCTION: STARFLEETOP 0x007226d0
+template<>
+inline tInterlockedType< long >::tInterlockedType( const long& value )
+{
+	fValue = value;
+}
+
+template class tInterlockedType< long >;
+
+// FUNCTION: STARFLEETOP 0x00722740
+template<>
+inline tInterlockedType< unsigned long >::tInterlockedType( const unsigned long& value )
+{
+	fValue = value;
+}
+
+template class tInterlockedType< unsigned long >;
+
+// FUNCTION: STARFLEETOP 0x00722790
+template<>
+inline tInterlockedType< nSwitch::tSwitchDirectory::eShutdownMode >::tInterlockedType( const nSwitch::tSwitchDirectory::eShutdownMode& value )
+{
+	fValue = value;
+}
+
+template class tInterlockedType< nSwitch::tSwitchDirectory::eShutdownMode >;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
