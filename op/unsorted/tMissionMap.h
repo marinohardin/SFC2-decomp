@@ -39,6 +39,17 @@ public:
 	// returns map width and height
 	static tMapPoint mGetMapDimension(void) { return fMapSize; }
 
+	// HYPOTHESIS: members of this class: they stand between its functions and pass ecx through
+	// untouched to 0x0060f2d9, which turns the map square into a point (perhaps the SDK's
+	// mConvertLocation). The first argument is never read; its type is unknown.
+	tPoint3 fn_0060f2d9(tMapPoint aSquare);
+	void fn_0060ec0a(int param_1, tMapPoint aSquare);
+	void fn_0060ec84(int param_1, tMapPoint aSquare);
+	void fn_0060ecfe(int param_1, tMapPoint aSquare);
+	void fn_0060ed78(int param_1, tMapPoint aSquare);
+	void fn_0060edf2(int param_1, tMapPoint aSquare);
+	void fn_0060ee6c(int param_1, tMapPoint aSquare);
+
 protected:
 	// +0x04: the SDK's const tMapObjectType fOffMapEdge, 0x1c bytes with its std::string. Held
 	// as bytes until unsorted/MapObject.h declares the string.
