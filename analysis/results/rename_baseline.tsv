@@ -291,3 +291,24 @@ address	base symbol	new symbol
 # istreambuf_iterator<char>::equal of the compiler's library: std::num_get<char>::do_get (0x004055d4,
 # 0x0040567e, 0x00405728) compares its two iterators with it.
 0x00406540	?fn_00406540@fn_00406540_Iter@@QBE_NABV1@@Z	?equal@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@QBE_NABV12@@Z
+# The handlers of tMyApp's vfunction2 call it through the vtable (+8), so it is virtual.
+0x0040c5e6	?vfunction3@tMyApp@@QAE_NXZ	?vfunction3@tMyApp@@UAE_NXZ
+# The last argument is an angle held in a short: the callers push it without extending it.
+0x0041cc0a	?fn_0041cc0a@@YA?AUtPoint3@@PAVtShipSystems@@PAVtEntity@@H@Z	?fn_0041cc0a@@YA?AUtPoint3@@PAVtShipSystems@@PAVtEntity@@F@Z
+0x00444638	?vfunction157@tShipSystemsFighter@@UAEPAHH@Z	?vfunction157@tShipSystemsFighter@@UAEPAHF@Z
+0x0044b637	?vfunction157@tShipSystemsExt@@UAEPAHH@Z	?vfunction157@tShipSystemsExt@@UAEPAHF@Z
+0x00454339	?fn_00454339@@YAHI@Z	?fn_00454339@@YAHF@Z
+# Its caller 0x0045bed7 passes its own object in ecx.
+0x0045b97d	?fn_0045b97d@@YAXXZ	?fn_0045b97d@fn_004587a5_Object@@QAEXXZ
+# tCameraMgrEx's constructor passes three floats.
+0x004addff	?fn_004addff@fn_004addff_owner@@QAEXHHH@Z	?fn_004addff@fn_004addff_owner@@QAEXMMM@Z
+# 0x004b66a8 loads ecx with the tactical state before the call.
+0x004b7161	?fn_004b7161@@YGXPBDPAUtagRECT@@@Z	?fn_004b7161@tState_Tactical@tState_Namespace_Tactical@@QAEXPBDPAUtagRECT@@@Z
+# The constructor stores its argument in a member that slot 2 compares as a float.
+0x004ec345	??0tFx_ADDBlast@@QAE@PAX@Z	??0tFx_ADDBlast@@QAE@M@Z
+# Its caller loads no object.
+0x0052ea02	?fn_0052ea02@fn_0052ea02_owner@@QAEXXZ	?fn_0052ea02@@YAXXZ
+# The object each creates is built by a claimed constructor: 0x00588f04 (tTradeInShip) and 0x005885dd
+# (tRepairShips), both of nAsyncShipProcedures by RTTI.
+0x0058df36	?fn_0058df36@fn_0058dda5_owner@@QAEXPAPAVtAsyncShipProcedure_tTradeInShip@nAsyncShipProcedures@@@Z	?fn_0058df36@fn_0058dda5_owner@@QAEXPAPAVtTradeInShip@nAsyncShipProcedures@@@Z
+0x0058e001	?fn_0058e001@fn_0058e001_owner@@QAEXPAPAVtMemberCallback_tRepairShips@@@Z	?fn_0058e001@fn_0058e001_owner@@QAEXPAPAVtRepairShips@nAsyncShipProcedures@@@Z
