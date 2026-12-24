@@ -20,6 +20,22 @@ void tIndividualShipSystemList::vfunction35(float param_1)
         pSystem->vfunction77(param_1);
 }
 
+// FUNCTION: STARFLEETOP 0x00453c77
+int tIndividualShipSystem::vfunction17()
+{
+    int total = 0;
+    if (field_24)
+    {
+        for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)field_24->vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)field_24->mGetNextListMember(pSystem))
+            total += pSystem->vfunction17();
+    }
+    else
+    {
+        total = vfunction10() * field_18;
+    }
+    return total;
+}
+
 // MATCH-ONLY: the adding step as one inline; the original has no body of its own for it.
 static inline void fn_00453dc4_add(tMinMaxFloat& value, float amount)
 {
