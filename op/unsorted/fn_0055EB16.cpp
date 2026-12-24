@@ -55,6 +55,7 @@ class fn_0055eec6_vector
 public:
 	void fn_0055eec6( tNotify* pos, unsigned int m, const tNotify& x );
 	void fn_0055ed77( unsigned int n );
+	tNotify* fn_0055ee63( tNotify* first, tNotify* last );
 
 	char		pad00[0x4];
 	tNotify*	first;
@@ -118,6 +119,24 @@ inline void fn_00571e33_assign( tNotify* p, const tNotify& v )
 }
 
 #include "unsorted/fn_00571e33_insert.h"
+
+// MATCH-ONLY: the library's std::copy, assigning through 0x0055f15e.
+inline tNotify* fn_0055ee63_copy( const tNotify* _F, const tNotify* _L, tNotify* _X )
+{
+	for( ; _F != _L; ++_X, ++_F )
+		fn_00571e33_assign( _X, *_F );
+	return _X;
+}
+
+// HYPOTHESIS: the library's vector::erase( first, last ) for tNotify.
+// FUNCTION: STARFLEETOP 0x0055ee63
+tNotify* fn_0055eec6_vector::fn_0055ee63( tNotify* _F, tNotify* _L )
+{
+	tNotify* _S = fn_0055ee63_copy( _L, last, _F );
+	_Destroy( _S, last );
+	last = _S;
+	return _F;
+}
 
 // FUNCTION: STARFLEETOP 0x0055eec6
 void fn_0055eec6_vector::fn_0055eec6( tNotify* pos, unsigned int m, const tNotify& x )

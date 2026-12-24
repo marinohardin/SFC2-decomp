@@ -118,6 +118,24 @@ inline void fn_00571e33_assign( tClientCharacter* p, const tClientCharacter& v )
 	p->fn_0042984d( v );
 }
 
+// MATCH-ONLY: the library's std::copy, assigning through 0x0042984d.
+inline tClientCharacter* fn_005541c0_copy( const tClientCharacter* _F, const tClientCharacter* _L, tClientCharacter* _X )
+{
+	for( ; _F != _L; ++_X, ++_F )
+		fn_00571e33_assign( _X, *_F );
+	return _X;
+}
+
+// HYPOTHESIS: the library's vector::erase( first, last ) for tClientCharacter.
+// FUNCTION: STARFLEETOP 0x005541c0
+tClientCharacter* fn_00554004_vector::fn_005541c0( tClientCharacter* _F, tClientCharacter* _L )
+{
+	tClientCharacter* _S = fn_005541c0_copy( _L, last, _F );
+	_Destroy( _S, last );
+	last = _S;
+	return _F;
+}
+
 // HYPOTHESIS: the library's vector::insert(iterator, size_type, const T&) for tClientCharacter;
 // the vector's class is not recovered.
 class fn_00554223_vector

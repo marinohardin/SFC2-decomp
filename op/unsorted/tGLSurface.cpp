@@ -263,6 +263,45 @@ void PAL8_To_ARGB1555(const tGLRectI& rect, tGLSurface& dest, tGLSurface& source
     }
 }
 
+// HYPOTHESIS: the conversion from a 15-bit source, by its shifts.
+// FUNCTION: STARFLEETOP 0x006a1fc0
+void fn_006a1fc0(const tGLRectI& rect, tGLSurface& dest, tGLSurface& source, int x, int y)
+{
+    const int srcPitch = source.mGetPitch();
+    const int destPitch = dest.mGetPitch();
+    const unsigned char* srcBits = (const unsigned char*) source.mGetBitsPtr();
+    unsigned char* destBits = (unsigned char*) dest.mGetBitsPtr();
+
+    if (y)
+        srcBits += y * srcPitch;
+    if (x)
+        srcBits += x * (source.mGetPixFmt().field_0038 >> 3);
+    if (rect.top)
+        destBits += rect.top * destPitch;
+    if (rect.left)
+        destBits += rect.left * (dest.mGetPixFmt().field_0038 >> 3);
+
+    // MATCH-ONLY: mHeight and mWidth written out, as in PAL8_To_RGB565.
+    int height = rect.bottom - rect.top;
+    height = height < 0 ? 0 : height;
+    while (height-- > 0)
+    {
+        const unsigned short* src = (const unsigned short*) srcBits;
+        unsigned char* dst = destBits;
+        int width = rect.right - rect.left;
+        width = width < 0 ? 0 : width;
+        while (width-- > 0)
+        {
+            *dst++ = ((unsigned char) *src << 3) | 7;
+            *dst++ = ((unsigned char) (*src >> 5) << 3) | 7;
+            *dst++ = ((unsigned char) (*src >> 10) << 3) | 7;
+            src++;
+        }
+        srcBits += srcPitch;
+        destBits += destPitch;
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x006a20f0
 void RGB565_To_RGB888(const tGLRectI& rect, tGLSurface& dest, tGLSurface& source, int x, int y)
 {

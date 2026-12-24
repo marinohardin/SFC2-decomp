@@ -23,6 +23,24 @@ int fn_00583281_owner::fn_00583281(int a1)
 #include <new>
 #include "unsorted/tMissionProfile.h"
 
+#include <vector>
+
+// The library's vector::erase( first, last ) for tMissionInfo.
+// FUNCTION: STARFLEETOP 0x005832eb
+template<> std::vector< tMissionProfile::tMissionInfo >::iterator std::vector< tMissionProfile::tMissionInfo >::erase( iterator _F, iterator _L )
+{
+	iterator _S = std::copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return _F;
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the erase above out of line.
+void fn_005832eb_use( std::vector< tMissionProfile::tMissionInfo >& missions )
+{
+	missions.clear();
+}
+
 // The element's construction is claimed below, at 0x005838b1.
 void fn_005838b1(tMissionProfile::tMissionInfo* _P, const tMissionProfile::tMissionInfo& _V);
 

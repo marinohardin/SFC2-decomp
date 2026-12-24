@@ -51,6 +51,7 @@ namespace std { template<> void _Construct( tTeamInfo* _P, const tTeamInfo& _V )
 template<> void std::vector< nDatabase::tID >::reserve( size_type _N );
 template<> void std::vector< tTeamInfo >::reserve( size_type _N );
 template<> void std::vector< tTeamInfo >::push_back( const tTeamInfo& _X );
+template<> std::vector< tTeamInfo >::iterator std::vector< tTeamInfo >::erase( iterator _F, iterator _L );
 
 // HYPOTHESIS: the template stream operator for a vector. The symbol names tMissionInfo elements,
 // but every callee is that of a vector of tIDs.
@@ -162,6 +163,25 @@ inline void fn_00571e33_assign( tTeamInfo* p, const tTeamInfo& v )
 }
 
 #include "unsorted/fn_00571e33_insert.h"
+
+// MATCH-ONLY: the library's std::copy, assigning through the name the tree gives 0x0053de56.
+inline tTeamInfo* fn_0053db2e_copy( const tTeamInfo* _F, const tTeamInfo* _L, tTeamInfo* _X )
+{
+	for( ; _F != _L; ++_X, ++_F )
+		fn_00571e33_assign( _X, *_F );
+	return _X;
+}
+
+// HYPOTHESIS: the library's vector::erase( first, last ) for tTeamInfo.
+// FUNCTION: STARFLEETOP 0x0053db2e
+template<>
+std::vector< tTeamInfo >::iterator std::vector< tTeamInfo >::erase( iterator _F, iterator _L )
+{
+	iterator _S = fn_0053db2e_copy( _L, _Last, _F );
+	_Destroy( _S, _Last );
+	_Last = _S;
+	return _F;
+}
 
 // FUNCTION: STARFLEETOP 0x0053db91
 template<> void std::vector< tTeamInfo >::insert( iterator _P, size_type _M, const tTeamInfo& _X )

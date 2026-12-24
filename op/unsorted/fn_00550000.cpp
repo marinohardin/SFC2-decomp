@@ -141,6 +141,22 @@ int fn_00550344_owner::fn_00550344(int a1)
 	return fn_005503ac(m_8, 1, a1);
 }
 
+// The library's vector::erase( first, last ) for this element.
+// FUNCTION: STARFLEETOP 0x00550355
+template<> std::vector< fn_005503ac_elem >::iterator std::vector< fn_005503ac_elem >::erase( iterator _F, iterator _L )
+{
+	iterator _S = std::copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return _F;
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the erase above out of line.
+void fn_00550355_use( std::vector< fn_005503ac_elem >* elements )
+{
+	elements->clear();
+}
+
 // The library's vector::insert( iterator, size_type, const T& ), which the push_back above calls.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x005503ac
