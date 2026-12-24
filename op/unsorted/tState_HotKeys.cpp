@@ -9,6 +9,7 @@
 #include "unsorted/Object_004c5b85.h"
 #include "unsorted/fn_00510a85_object.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/tValueBase.h"
 
 // HYPOTHESIS: derives from tGameState, as the other states do; only the slots recovered here
 // are declared.
@@ -17,6 +18,7 @@ class tState_HotKeys : public tGameState
 public:
 	tState_HotKeys();
 	virtual void vfunction3();	// slot 2
+	virtual bool vfunction4();	// slot 3
 	virtual char *vfunction13();	// slot 12
 
 	// HYPOTHESIS: the return types.
@@ -53,7 +55,26 @@ int fn_0046b18d(int key)
 	return 0;
 }
 
+// HYPOTHESIS: 81 pairs whose first word is a control's name, then a list of names that a zero
+// ends.
+extern const char *g_0084597c[];
+extern const char *g_00845c00[];
 extern const char g_00843f64[];	// "Options"
+
+// FUNCTION: STARFLEETOP 0x0046b1b9
+bool tState_HotKeys::vfunction4()
+{
+	for ( const char **p = g_0084597c; (int)p < (int)( g_0084597c + 162 ); p += 2 )
+		fn_004d35fa( *p );
+
+	for ( int i = 0; g_00845c00[i] != 0; i++ )
+		delete fn_004d35bf( g_00845c00[i], false );
+
+	fn_004d32c4( g_00843f64 );
+	fn_004d32c4( m_14 );
+	return true;
+}
+
 extern const char g_00846b7c[];	// "OptionsTabs"
 
 char fn_0046a713();

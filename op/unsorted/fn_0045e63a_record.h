@@ -11,7 +11,9 @@
 // HYPOTHESIS: the record built at 0x0045e5f7; its members are placed by their stack offsets.
 // Named by its destructor 0x0045e63a (virtual, so the record derives from tCampaignInfo; its
 // scalar deleting destructor is 0x005d426f). Neither the exe nor the SDK names the class.
-class fn_0045e63a_record : public tCampaignInfo
+// MATCH-ONLY: novtable, because the copy constructor 0x004614d3 stores no vftable of the record's
+// own, only the member tDateAndTime's.
+class __declspec(novtable) fn_0045e63a_record : public tCampaignInfo
 {
 public:
     fn_0045e63a_record();

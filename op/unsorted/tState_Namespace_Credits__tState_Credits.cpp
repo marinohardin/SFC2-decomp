@@ -6,6 +6,7 @@
 #include "Tiger/tstring.h"
 #include "unsorted/tGameState.h"
 #include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_004D3143.h"
 #include "unsorted/fn_00c7c120_Object.h"
 #include "unsorted/tIndividualShipSystem.h"	// g_0084b47c
 
@@ -16,6 +17,7 @@ int fn_0046a5cd();
 char fn_0046a713();
 void *fn_0046a755();
 void fn_0046aa58();
+void fn_004d3306( long arg1 );
 
 namespace tState_Namespace_Credits
 {
@@ -29,7 +31,9 @@ public:
     tState_Credits();
     virtual bool vfunction2();
     virtual void vfunction3();
+    virtual bool vfunction4();
     virtual char *vfunction13();
+    virtual void vfunction15(c_0046aa10_message *param_1);
 
     // HYPOTHESIS: shows the next part of the credits; false when it cannot.
     bool fn_00461ad4();
@@ -58,6 +62,18 @@ bool tState_Credits::vfunction2()
     while (g_0084b47c->vfunction6() && timeGetTime() - start < 5000)
         Sleep(1);
     g_0084b47c->vfunction21(6);
+    return true;
+}
+
+// FUNCTION: STARFLEETOP 0x004619d5
+bool tState_Credits::vfunction4()
+{
+    fn_004d3306((long)field_1c.mCharStr(0));
+    g_0084b47c->vfunction22(100.0, 0);
+    unsigned long start = timeGetTime();
+    while (g_0084b47c->vfunction6() && timeGetTime() - start < 5000)
+        Sleep(1);
+    g_0084b47c->vfunction21(0x1c);
     return true;
 }
 
@@ -95,6 +111,34 @@ void tState_Credits::vfunction3()
         }
         fn_0046a713();
         return;
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00461ad4
+bool tState_Credits::fn_00461ad4()
+{
+    field_10 = static_cast<tFrameTimer *>(fn_0046a755())->mGetTick();
+    field_18 = 10;
+    if (field_1c.mStrLen() > 0)
+        fn_004d3306((long)field_1c.mCharStr(0));
+    field_0c++;
+    field_1c = "CREDITS";
+    field_1c.mAppendInt32s(field_0c, 1);
+    return fn_004d31ed(field_1c.mCharStr(0), 1, 0, 640, 480);
+}
+
+// FUNCTION: STARFLEETOP 0x00461b4a
+void tState_Credits::vfunction15(c_0046aa10_message *param_1)
+{
+    switch (param_1->m_04)
+    {
+    case 0x102:
+    case 0x104:
+        param_1->id = 0x10000;
+        break;
+    case 0x103:
+        param_1->id = 0x10001;
+        break;
     }
 }
 

@@ -27,7 +27,10 @@ public:
 	tState_PersonalCampaignSetup();
 	virtual ~tState_PersonalCampaignSetup();
 	virtual bool vfunction2();
+	virtual bool vfunction4();
 	virtual char *vfunction13();
+	// HYPOTHESIS: the return type; 0x00478301 calls it on the state.
+	void fn_00479234();
 
 	// HYPOTHESIS: a member of this state, whose code it follows and whose strings it shares;
 	// the symbol table names it after the tValueI<tString> constructor it expands.
