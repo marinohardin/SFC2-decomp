@@ -70,6 +70,21 @@ void fn_005c5e5a_target::fn_005c70f2( int param_1, int param_2 )
 
 #include "unsorted/nSwitch__tUniqueName.h"
 
+#include <utility>
+#include "unsorted/fn_005c6e0f_entry.h"
+#include "unsorted/fn_005c764f_Tree.h"
+
+// HYPOTHESIS: the library map's operator[], from a relay's name to its entry.
+// MATCH-ONLY: the casts name the tree's insert (0x005c72c4) by the one symbol it has.
+// FUNCTION: STARFLEETOP 0x005c7187
+fn_005c6e0f_entry& fn_005c764f_Tree::fn_005c7187(const nSwitch::tUniqueName& key)
+{
+	typedef std::pair<const nSwitch::tUniqueName, fn_005c6e0f_entry> value_type;
+	fn_005c72c4_tree::_Pairib result = ((fn_005c72c4_tree*)this)->fn_005c72c4(
+		*(const fn_00715c00_key*)&value_type(key, fn_005c6e0f_entry()));
+	return ((value_type*)&result.first._Ptr->_Value)->second;
+}
+
 // HYPOTHESIS: the member at +0x30, by its destructor's address only.
 class fn_005c6e0f_object
 {

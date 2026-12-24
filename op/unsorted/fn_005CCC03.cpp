@@ -70,6 +70,124 @@
 
 
 
+#include "Common/Thread/Optex.h"
+#include "unsorted/fn_005fb14e_tree.h"
+
+// MATCH-ONLY: inline in the SDK, as in unsorted/fn_005B7000.cpp; Optex.h declares it only.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// MATCH-ONLY: inline in the SDK; its out-of-line copy (0x004297fa) is claimed in
+// unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's release, so
+// the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+// The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
+typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
+template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+
+// The constructor of the tree of 0x0055dd78, claimed in unsorted/fn_00533000.cpp (0x00533da0).
+template<> fn_0055dd78_tree::_Tree( const fn_0055dd78_less& _Parg, bool _Marg, const std::allocator<int>& _Al );
+
+// HYPOTHESIS: a std::map from an id to a vector of pointers, and 0x005ccea0 is its operator[],
+// as 0x005719df is for the database's index.
+class fn_005ccea0_object;
+struct fn_005ccea0_map : public std::map<long, std::vector<fn_005ccea0_object*> > {
+	std::vector<fn_005ccea0_object*>& fn_005ccea0(const long& key);
+};
+
+// MATCH-ONLY: an empty element and an empty map with the constructors and destructors the
+// original's resize() default arguments call, each by the one symbol it has.
+struct fn_005ccc03_elem : public fn_005ccd8e_elem
+{
+	fn_005ccc03_elem( const std::allocator<int>& _Al = std::allocator<int>() )
+		{*(std::allocator<int>*)m_00 = _Al;
+		*(char**)( m_00 + 4 ) = 0;
+		*(char**)( m_00 + 8 ) = 0;
+		*(char**)( m_00 + 12 ) = 0; }
+	~fn_005ccc03_elem() { fn_005cce00(); }
+};
+
+struct fn_005ccc03_map : public fn_005cd4b1_tree
+{
+	fn_005ccc03_map()
+		{((fn_0055dd78_tree*)this)->fn_0055dd78_tree::_Tree( fn_0055dd78_less(), false, std::allocator<int>() ); }
+	~fn_005ccc03_map() { fn_005ccf19(); }
+};
+
+// HYPOTHESIS: the owner is unknown; a vector of vectors of maps, guarded by the optex at +0x18.
+class fn_005ccc03_owner
+{
+public:
+	std::vector<fn_005ccea0_object*>* fn_005ccc03( unsigned int a1, unsigned char a2, long key, bool create );
+
+	// MATCH-ONLY: the inner vector, as the library's own.
+	std::vector<fn_005cd4b1_tree>& fn_Maps( unsigned int i )
+		{return *(std::vector<fn_005cd4b1_tree>*)( m_04.begin() + i ); }
+
+	char				pad00[0x4];
+	fn_005ccd8e_vector	m_04;
+	char				pad14[0x4];
+	tOptex				m_18;
+};
+
+// HYPOTHESIS: finds the entry of a key in the map of two indices; it is made when create is set.
+// FUNCTION: STARFLEETOP 0x005ccc03
+std::vector<fn_005ccea0_object*>* fn_005ccc03_owner::fn_005ccc03( unsigned int a1, unsigned char a2, long key, bool create )
+{
+	tOptex::tGuard guard( &m_18 );
+	std::vector<fn_005ccea0_object*>* result = 0;
+
+	if( a1 >= m_04.size() )
+	{
+		if( !create )
+			return result;
+		m_04.fn_005ccd8e( a1 + 1, fn_005ccc03_elem() );
+	}
+	if( a2 >= fn_Maps( a1 ).size() )
+	{
+		if( !create )
+			return 0;
+		( m_04.begin() + a1 )->fn_005cce33( a2 + 1, fn_005ccc03_map() );
+	}
+	if( create )
+		result = &( (fn_005ccea0_map&)fn_Maps( a1 )[a2] ).fn_005ccea0( key );
+	else
+	{
+		fn_0053aa7a_tree::iterator it = ( (fn_0053aa7a_tree&)fn_Maps( a1 )[a2] ).find( key );
+		if( it == ( (fn_0053aa7a_tree&)fn_Maps( a1 )[a2] ).end() )
+			return 0;
+		result = (std::vector<fn_005ccea0_object*>*)&( *it ).second;
+	}
+	return result;
+}
+
 // MATCH-ONLY: nothing here destroys such a vector; this makes the unit emit the destructor below.
 // Not a function of the original.
 #pragma inline_depth( 0 )
@@ -133,13 +251,6 @@ void fn_005ccd8e_elem::fn_005cce00()
 	first = 0, last = 0, *(char**)( m_00 + 12 ) = 0;
 }
 #pragma auto_inline()
-
-// HYPOTHESIS: a std::map from an id to a vector of pointers, and this is its operator[],
-// as 0x005719df is for the database's index.
-class fn_005ccea0_object;
-struct fn_005ccea0_map : public std::map<long, std::vector<fn_005ccea0_object*> > {
-	std::vector<fn_005ccea0_object*>& fn_005ccea0(const long& key);
-};
 
 // FUNCTION: STARFLEETOP 0x005ccea0
 std::vector<fn_005ccea0_object*>& fn_005ccea0_map::fn_005ccea0(const long& key)

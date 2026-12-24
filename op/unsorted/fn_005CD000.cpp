@@ -134,6 +134,64 @@ inline void fn_005cd45b_destroy( fn_005cd45b_elem* _F, fn_005cd45b_elem* _L )
 		((fn_005ccd56_class*)_F)->~fn_005ccd56_class();
 }
 
+// MATCH-ONLY: the library's _Ucopy() and _Ufill(), calling the construct helper (0x005cdd09) by the
+// one symbol it has.
+struct fn_005cdd09_map;
+void fn_005cdd09( fn_005cdd09_map* _P, const fn_005cdd09_map& _V );
+
+inline fn_005cd45b_elem* fn_005cd208_ucopy( const fn_005cd45b_elem* _F, const fn_005cd45b_elem* _L, fn_005cd45b_elem* _P )
+{
+	for ( ; _F != _L; ++_P, ++_F )
+		fn_005cdd09( (fn_005cdd09_map*)_P, *(const fn_005cdd09_map*)_F );
+	return _P;
+}
+
+inline void fn_005cd208_ufill( fn_005cd45b_elem* _F, unsigned int _N, const fn_005cd45b_elem& _X )
+{
+	for ( ; 0 < _N; --_N, ++_F )
+		fn_005cdd09( (fn_005cdd09_map*)_F, *(const fn_005cdd09_map*)&_X );
+}
+
+// HYPOTHESIS: the library's vector insert of a count of copies, for this element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005cd208
+template<> void std::vector< fn_005cd45b_elem >::insert( iterator _P, size_type _M, const fn_005cd45b_elem& _X )
+{
+	if ( (size_type)( _End - _Last ) < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = std::_Allocate( (int)_N, (fn_005cd45b_elem*)0 );
+		iterator _Q = fn_005cd208_ucopy( _First, _P, _S );
+		fn_005cd208_ufill( _Q, _M, _X );
+		fn_005cd208_ucopy( _P, _Last, _Q + _M );
+		fn_005cd45b_destroy( _First, _Last );
+		operator delete( _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if ( (size_type)( _Last - _P ) < _M )
+	{
+		fn_005cd208_ucopy( _P, _Last, _P + _M );
+		fn_005cd208_ufill( _Last, _M - ( _Last - _P ), _X );
+		std::fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if ( 0 < _M )
+	{
+		fn_005cd208_ucopy( _Last - _M, _Last, _Last );
+		std::copy_backward( _P, _Last - _M, _Last );
+		std::fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_005cd208_use( std::vector< fn_005cd45b_elem >& v, const fn_005cd45b_elem& x )
+{
+	v.insert( v.begin(), 1, x );
+}
+
 // HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x005cd45b
