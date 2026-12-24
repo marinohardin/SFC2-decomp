@@ -17,12 +17,12 @@ class tObject_005391b0;
 tSettings* fn_005d481f();
 
 // Defined in unsorted/fn_0058E2B1.cpp (0x0058eeed).
-typedef std::map< int, tSingleAccessWrapper<tObject_005391b0>, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > > fn_0058eeed_map;
-template<> tSingleAccessWrapper<tObject_005391b0> & fn_0058eeed_map::operator[]( const int & _Kv );
+// MATCH-ONLY: by a name of its own: named as the library's, VC6 would emit a second copy here.
+struct fn_0058eeed_owner { tSingleAccessWrapper<tObject_005391b0>& fn_0058eeed( const int& _Kv ); };
 
 // HYPOTHESIS: the wrapped object is a tShipYard, by the constructor called; the wrapper's Delete
 // (0x005ff84a) is named for tObject_005391b0.
-// MATCH-ONLY: the cast views the member as the map whose index operator is claimed.
+// MATCH-ONLY: the cast views the member as the owner of that index operator.
 // FUNCTION: STARFLEETOP 0x0058d7fa
 fn_0058d7fa_owner::fn_0058d7fa_owner() :
 	m_d0( new fn_0058b434_owner ),
@@ -39,6 +39,6 @@ fn_0058d7fa_owner::fn_0058d7fa_owner() :
 
 	for( long race = kFirstRace; race < kNumberOfRaces; race++ )
 	{
-		( (fn_0058eeed_map&)m_d4 )[ race ].SetPointer( (tObject_005391b0*)new tShipYard( race, (int)m_d0 ) );
+		( (fn_0058eeed_owner&)m_d4 ).fn_0058eeed( race ).SetPointer( (tObject_005391b0*)new tShipYard( race, (int)m_d0 ) );
 	}
 }

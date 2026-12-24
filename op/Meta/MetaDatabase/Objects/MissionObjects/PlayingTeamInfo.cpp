@@ -5,6 +5,12 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Exceptions/Validate.h"
 
+// The stream operator for ships, defined in unsorted/fn_0053E8DB.cpp (0x0053e950).
+namespace nDataStore
+{
+tInput& operator>>( tInput& input, std::vector< tShip >& value );
+}
+
 // FUNCTION: STARFLEETOP 0x0053e70e
 void tPlayingTeamInfo::StreamIn( nDataStore::tInput& input )
 {

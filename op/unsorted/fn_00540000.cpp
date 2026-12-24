@@ -1,3 +1,4 @@
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the copy in fn_00428313.cpp (0x00428313)
 #include <vector>
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tMissionProfile.h"

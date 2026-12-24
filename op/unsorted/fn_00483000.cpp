@@ -126,7 +126,7 @@ template<> std::_Tree<fn_004832b3_elem, fn_004832b3_elem, std::set<fn_004832b3_e
 	_Nil = 0;
 }
 
-template class std::set<fn_004832b3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+typedef std::set<fn_004832b3_elem>::_Imp fn_004832b3_tree; void fn_emit_004832b3( fn_004832b3_tree* tree ) { tree->~fn_004832b3_tree(); }	// MATCH-ONLY: never called; makes VC6 emit the destructor above
 
 // FUNCTION: STARFLEETOP 0x004832eb
 template<> tEventAction * & std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::operator[]( const tString & _Kv )

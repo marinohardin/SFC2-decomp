@@ -541,7 +541,7 @@ int fn_0052ab64(int a1, int a2, int a3)
 // HYPOTHESIS: the library's _Construct for that element.
 namespace std {
 // FUNCTION: STARFLEETOP 0x0052ab92
-void _Construct(fn_0052a343_elem* _P, const fn_0052a343_elem& _V)
+template<> inline void _Construct(fn_0052a343_elem* _P, const fn_0052a343_elem& _V)
 {
 	new ((void*)_P) fn_0052a343_elem(_V);
 }

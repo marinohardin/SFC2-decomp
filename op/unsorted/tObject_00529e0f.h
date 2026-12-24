@@ -8,11 +8,11 @@
 #include <set>
 
 #include "unsorted/fn_0052a2d3_elem.h"
-#include "unsorted/fn_0052a30b_elem.h"
 
 // The destructors and the subtree erases are the specializations of unsorted/fn_0052A000.cpp.
 template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::~_Tree();
-template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::~_Tree();
+// MATCH-ONLY: the library member claimed at 0x0052a30b, by a name of its own: named as the library's, VC6 would emit a second copy.
+struct fn_0052a30b_set { ~fn_0052a30b_set(); int field_00[5]; };
 template<> void std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::_Erase( _Nodeptr _X );
 
 class fn_0052a11f_object;
@@ -28,7 +28,7 @@ public:
 	void fn_005320b3( fn_0052a11f_object other );
 
 	std::set<fn_0052a2d3_elem> m_00;
-	std::set<fn_0052a30b_elem> m_14;
+	fn_0052a30b_set m_14;
 };
 
 #endif

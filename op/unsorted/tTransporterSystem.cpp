@@ -54,11 +54,19 @@ tTransporterSystem::tTransporterSystem(int param_1, int param_2, fn_004364b6_par
 	field_48 = 0.0;
 }
 
+// MATCH-ONLY: the library's range erase claimed at 0x00452794 for points of the same size, by a name
+// of its own.
+struct fn_00452794_owner : public std::vector<tTransporterHoldItem>
+{
+	iterator fn_00452794( iterator first, iterator last );
+	void clear() { fn_00452794( begin(), end() ); }
+};
+
 // FUNCTION: STARFLEETOP 0x00455cfe
 // FUNCTION: STARFLEETOP 0x00455d1a
 tTransporterSystem::~tTransporterSystem()
 {
-	m_c4.clear();
+	((fn_00452794_owner&)m_c4).clear();
 }
 
 // FUNCTION: STARFLEETOP 0x00455dac

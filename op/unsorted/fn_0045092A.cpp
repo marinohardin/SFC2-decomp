@@ -82,7 +82,7 @@ typedef std::_Tree<fn_004832b3_elem, fn_004832b3_elem, std::set<fn_004832b3_elem
 
 
 
-template class std::set<fn_004832b3_elem>;	// MATCH-ONLY: makes VC6 emit the range erase above out of line
+void fn_emit_00450b29( fn_00450b29_Tree* tree ) { tree->erase( tree->begin(), tree->end() ); }	// MATCH-ONLY: never called; makes VC6 emit the range erase above
 
 // HYPOTHESIS: a hand-written tree as fn_0053a6cc_map's, with a four-byte value (the node's flag is
 // at +0x11); owner unknown. This copies another tree's nodes.
