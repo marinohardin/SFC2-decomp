@@ -154,7 +154,7 @@ void tAIDesignateTargetsCalc::vfunction7()
 	}
 
 	tAIDesignateTargetsCalcResult* result =
-		new tAIDesignateTargetsCalcResult( (std::vector<void*>*)results );
+		new tAIDesignateTargetsCalcResult( (std::vector<fn_0051cb7d_element>*)results );
 	bool taken = false;
 	while( !taken )
 	{
