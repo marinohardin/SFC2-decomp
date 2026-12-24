@@ -6,7 +6,7 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
 namespace std { template<> void _Construct( tTeamInfo* _P, const tTeamInfo& _V ); }	// unsorted/fn_0053D691.cpp
-template<> void std::vector< tTeamInfo >::reserve( size_type _N );
+template<> void std::vector< tTeamInfo >::reserve( size_type _N ); namespace nDataStore { template<> tOutput& operator<<( tOutput& output, const std::vector< tTeamInfo >& value ); }	// fn_0053D691.cpp
 // FUNCTION: STARFLEETOP 0x0053d530
 tMissionProfile::tMissionInfo::tMissionInfo() :
 	field_0c( 0 ),

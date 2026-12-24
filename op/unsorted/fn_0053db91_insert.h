@@ -7,12 +7,12 @@
 #include <vector>
 #include "unsorted/tMissionProfile.h"
 
-// HYPOTHESIS: 0x0053de56 is tTeamInfo's copy assignment; its own body is not claimed.
-class fn_0053de56_owner
-{
-public:
-	fn_0053de56_owner& fn_0053de56( const fn_0053de56_owner& other );
-};
+#include "unsorted/fn_0053de56_owner.h"
+// The declaration that stood here is in that header; the blank lines keep the line numbers.
+
+
+
+
 
 namespace std { template<> void _Construct( tTeamInfo* _P, const tTeamInfo& _V ); }
 
