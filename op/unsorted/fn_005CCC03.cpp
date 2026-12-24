@@ -11,7 +11,7 @@
 
 #include "unsorted/fn_005ccd8e_elem.h"
 #include "unsorted/fn_005ccea0_vector.h"
-
+#include "unsorted/fn_005cd45b_elem.h"
 
 
 
@@ -249,6 +249,20 @@ void fn_005ccd8e_elem::fn_005cce00()
 		((fn_005ccd56_class*)p)->~fn_005ccd56_class();
 	operator delete( first );
 	first = 0, last = 0, *(char**)( m_00 + 12 ) = 0;
+}
+#pragma auto_inline()
+
+// HYPOTHESIS: the element is a vector of 0x14-byte maps, and this is its resize().
+// MATCH-ONLY: auto_inline off keeps the call in 0x005ccc03, as the original has it.
+#pragma auto_inline( off )
+// FUNCTION: STARFLEETOP 0x005cce33
+void fn_005ccd8e_elem::fn_005cce33( unsigned int count, const fn_005cd4b1_tree& value )
+{
+	std::vector<fn_005cd45b_elem>& v = *(std::vector<fn_005cd45b_elem>*)this;
+	if( v.size() < count )
+		v.insert( v.end(), count - v.size(), *(const fn_005cd45b_elem*)&value );
+	else if( count < v.size() )
+		v.erase( v.begin() + count, v.end() );
 }
 #pragma auto_inline()
 

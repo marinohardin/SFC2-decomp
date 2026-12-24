@@ -12,15 +12,15 @@
 
 
 
-class fn_00538c01_owner
-{
-public:
-	fn_00538c23_value fn_00538c01() const;
+#include "unsorted/fn_00538c01_owner.h"
 
-	char	pad00[0x0c];
-	int	m_0c;
-	int	m_10;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00538c01
 fn_00538c23_value fn_00538c01_owner::fn_00538c01() const

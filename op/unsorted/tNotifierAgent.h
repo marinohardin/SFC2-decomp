@@ -26,6 +26,7 @@ namespace nSwitch
 class tNotify;
 // HYPOTHESIS: the 0x160-byte objects 0x005cbdd3 takes a list of; the class is not identified.
 class fn_005cbdd3_object;
+class fn_00538c01_owner;
 
 class tNotifierAgent
 {
@@ -64,6 +65,9 @@ public:
 	void fn_005cbf12( const nDatabase::tID& id );
 	void fn_005cbf61( const nDatabase::tID& id );
 	void fn_005cbabd( const nDatabase::tID& id );
+	// HYPOTHESIS: members by their use of this; 0x005cbff6's parameter is the owner of 0x00538c01.
+	void fn_005cbfb0();
+	void fn_005cbff6( const fn_00538c01_owner* object );
 	// HYPOTHESIS: members too, by their use of this: each hands every ID of a list to one of the
 	// functions above.
 	void fn_005cbdd3( const std::vector< fn_005cbdd3_object >& list );

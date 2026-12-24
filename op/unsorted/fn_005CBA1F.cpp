@@ -6,6 +6,8 @@
 #include "unsorted/tNotifierAgent.h"
 #include "unsorted/nStoredProcedureArguments__tNotifyEvent.h"
 #include "Common/Exceptions/BaseException.h"
+#include "unsorted/fn_00538c01_owner.h"
+#include "unsorted/fn_004232aa_List.h"
 
 using nException::tBaseException;
 using nStoredProcedureArguments::tNotifyEvent;
@@ -166,5 +168,19 @@ void tNotifierAgent::fn_005cbf12( const nDatabase::tID& id )
 void tNotifierAgent::fn_005cbf61( const nDatabase::tID& id )
 {
 	tNotifyEvent event( 0, 14, (int32)( (tBaseException&)id ).tBaseException::GetFile() );
+	fn_005cc7a9( event );
+}
+
+// FUNCTION: STARFLEETOP 0x005cbfb0
+void tNotifierAgent::fn_005cbfb0()
+{
+	tNotifyEvent event( 0, 15, 0 );
+	fn_005cc7a9( event );
+}
+
+// FUNCTION: STARFLEETOP 0x005cbff6
+void tNotifierAgent::fn_005cbff6( const fn_00538c01_owner* object )
+{
+	tNotifyEvent event( 2, 0, (int32)((fn_004232aa_List&)object->fn_00538c01()).fn_00423402() );
 	fn_005cc7a9( event );
 }

@@ -11,6 +11,7 @@
 #include "unsorted/fn_005cd4b1_tree.h"
 #include "unsorted/fn_005ccea0_vector.h"
 #include "unsorted/fn_005ccd8e_vector.h"
+#include "unsorted/fn_0055f15e_owner.h"
 // MATCH-ONLY: the original's library's _Min and _Max, which stop at a node's nil flag (+0x21);
 // the toolchain's compare with a static nil node instead. Left is at +0x0, right at +0x8.
 template<class _Np> inline _Np fn_TreeMin( _Np _P )
@@ -113,18 +114,18 @@ fn_005ccd8e_vector::iterator fn_005ccd8e_vector::fn_005cd17c(iterator first, ite
 #include "unsorted/fn_005ccd56_class.h"
 #include "unsorted/fn_005ce06a_map.h"
 
-// HYPOTHESIS: the 0x14-byte map that 0x005ccd56 destroys and 0x005ce06a assigns, as the element of
-// a vector.
-struct fn_005cd45b_elem
-{
-	fn_005cd45b_elem& operator=( const fn_005cd45b_elem& other )
-	{
-		((fn_005ce06a_map*)this)->fn_005ce06a( *(const fn_005ce06a_map*)&other );
-		return *this;
-	}
+#include "unsorted/fn_005cd45b_elem.h"
 
-	char	m_00[0x14];
-};
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's _Destroy(), calling the element's destructor by the class its address
 // has; a destructor of the element's own would go through a deleting destructor here.
@@ -541,6 +542,20 @@ struct fn_005cde02_elem
 	struct fn_005cdd09_map* m_end;
 };
 
+// The library's copy_backward of the 0x8c-byte entries.
+// FUNCTION: STARFLEETOP 0x005cdc96
+fn_005ccab3_entry* fn_005cdc96( fn_005ccab3_entry* first, fn_005ccab3_entry* last, fn_005ccab3_entry* dest )
+{
+	while( first != last )
+	{
+		--dest;
+		--last;
+		((fn_0055f15e_owner*)&dest->notify)->fn_0055f15e( *(const fn_0055f15e_owner*)&last->notify );
+		dest->address = (nSwitch::tAddress*)last->address;
+	}
+	return dest;
+}
+
 // FUNCTION: STARFLEETOP 0x005cdcdc
 void fn_005cdcdc(fn_005cde02_elem* _P, const fn_005cde02_elem& _V)
 {
@@ -551,6 +566,9 @@ void fn_005cdcdc(fn_005cde02_elem* _P, const fn_005cde02_elem& _V)
 struct fn_005cddb9_elem
 {
 	fn_005cddb9_elem(const fn_005cddb9_elem&);
+
+	tNotify							m_00;
+	tSmartPtr<nSwitch::tAddress>	m_88;
 };
 
 #include "unsorted/fn_005fb14e_tree.h"
@@ -608,6 +626,19 @@ struct fn_005cdd81_value
 void fn_005cdd81(fn_005cdb52_key* dest, fn_005cdb52_key* src)
 {
 	new ((void*)dest) fn_005cdd81_value(*(const fn_005cdd81_value*)src);
+}
+
+// MATCH-ONLY: the copy constructor, which SmartPtr.h only declares; the original inlines it.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
+	tConstSmartPtr<tnPtr>( copy )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005cddb9
+fn_005cddb9_elem::fn_005cddb9_elem( const fn_005cddb9_elem& _X )
+	: m_00( _X.m_00 ), m_88( _X.m_88 )
+{
 }
 
 inline unsigned int fn_005cde02_elem::size() const
