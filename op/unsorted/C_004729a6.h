@@ -12,6 +12,7 @@
 // id as a tNetMsg_kShipScriptDescription when m_00 is set).
 struct C_004729a6_ship
 {
+    C_004729a6_ship();
     bool m_00;
     int m_04;
     tString m_08;
@@ -24,6 +25,7 @@ struct C_004729a6_ship
 class C_004729a6
 {
 public:
+    C_004729a6();
     ~C_004729a6();
     // HYPOTHESIS: a string (the destructor ends in tString's).
     tString m_00;

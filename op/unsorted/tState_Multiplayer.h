@@ -82,6 +82,10 @@ public:
 	void fn_00473302( int param_1 );
 	// HYPOTHESIS: handles the connection events; true when there is nothing left to wait for.
 	bool fn_004734c7();
+	// HYPOTHESIS: 0x004729e5 and 0x00472a28 set field_938 on this, from a string table entry
+	// or from a plain string; no caller is known.
+	void fn_004729e5( char *spec, long index );
+	void fn_00472a28( const char *name );
 	void fn_00470e13();
 	void fn_004716c1();
 	void fn_004718a2();
