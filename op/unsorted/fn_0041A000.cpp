@@ -129,6 +129,28 @@ inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<cha
 void fn_0041a1c9_use( std::ostream &stream, int value ) { stream << value; }
 #pragma inline_depth()
 
+// HYPOTHESIS: the library's operator<<(long). Not exact: the analysis splits off the tail after
+// the catch block, as it does for the int one above. MATCH-ONLY: written as a specialization.
+// FUNCTION: STARFLEETOP 0x0041a2f0
+template<>
+inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<char, std::char_traits<char> >::operator<<( long _X )
+{
+	iostate _St = goodbit;
+	const sentry _Ok( *this );
+	if ( _Ok )
+		{const _Nput &_Fac = std::use_facet( getloc(), (_Nput *)0, true );
+		_TRY_IO_BEGIN
+		if ( _Fac.put( _Iter( rdbuf() ), *this, fill(), _X ).failed() )
+			_St |= badbit;
+		_CATCH_IO_END}
+	setstate( _St );
+	return *this;
+}
+// MATCH-ONLY: never called; makes this unit emit the operator above.
+#pragma inline_depth( 0 )
+void fn_0041a2f0_use( std::ostream &stream, long value ) { stream << value; }
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x0041a4ca
 std::ofstream::ofstream(const char* _S, std::ios_base::openmode _M)
 	: std::basic_ostream<char, std::char_traits<char> >(&_Fb)
@@ -173,6 +195,27 @@ template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx()
 #pragma inline_depth( 0 )
 void fn_0041a5f2_use( std::ostream &stream ) { stream.widen(' '); stream.opfx(); }
 #pragma inline_depth()
+
+// std::num_put<char>::do_put(bool): writes the number or the name, as the library header writes it.
+// FUNCTION: STARFLEETOP 0x0041a8b2
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, bool _V) const
+{
+	const std::numpunct<char>& _Fac = fn_004060d8(((const fn_00402b73_Src&)_X).fn_00402b73(), 0, true);
+	std::string _Str;
+	if (!(_X.flags() & std::ios_base::boolalpha))
+		_Str.append(1, _V ? '1' : '0');
+	else if (_V)
+		_Str.assign(_Fac.truename());
+	else
+		_Str.assign(_Fac.falsename());
+	size_t _M = _X.width() <= 0 || (size_t)_X.width() <= _Str.size() ? 0 : _X.width() - _Str.size();
+	std::ios_base::fmtflags _Afl = _X.flags() & std::ios_base::adjustfield;
+	if (_Afl != std::ios_base::left)
+		_F = _Rep(_F, _Fill, _M), _M = 0;
+	_F = _Putc(_F, _Str.c_str(), _Str.size());
+	_X.width(0);
+	return (_Rep(_F, _Fill, _M));
+}
 
 // std::num_put<char>::_Iput: writes an integer's text with its grouping and padding, as the library
 // header writes it.
