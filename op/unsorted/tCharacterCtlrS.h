@@ -11,6 +11,10 @@
 #include "unsorted/tCharacterSettings.h"
 #include "unsorted/tStatTracker.h"
 
+#include <vector>
+
+class tServCharacter;
+
 // Layout from the constructor 0x00598b8b and the destructor 0x00598d0d; the character relay's
 // constructor (0x0059a51c) allocates 0x32c bytes.
 class tCharacterCtlrS : public tObject
@@ -19,6 +23,9 @@ public:
 	// HYPOTHESIS: the parameter's type; the constructor pops one.
 	tCharacterCtlrS( void* param_1 );
 	virtual ~tCharacterCtlrS();
+
+	// HYPOTHESIS: the return type; 0x0059737f hands it the characters of a response.
+	void fn_0059942a( std::vector<tServCharacter>& characters );
 
 	tOptex field_08;
 	tCharacterSettings field_1c;
