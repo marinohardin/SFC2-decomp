@@ -1,6 +1,26 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/nStoredProcedureArguments__tGetAuctionShipsRequest.cpp
 // Functions: 0x0055686f to 0x00556a76, 7 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/fn_00571b81_vector.h"
+#include "unsorted/nStoredProcedureArguments__tGetAuctionShipsRequest.h"
+
+// MATCH-ONLY: calls the vector's copy constructor by the name its body is claimed under.
+inline fn_005717f7_vector::fn_005717f7_vector( const fn_00571b81_vector& x )
+{
+	( (fn_00571b81_vector*)this )->fn_00571b81_vector::fn_00571b81_vector( x );
+}
+
+// FUNCTION: STARFLEETOP 0x0055691f
+nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3 )
+	: tRequestWithResponse( replyAddress, param_2 ), field_18( param_3 ), field_28( 1.0f )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005569ad
+nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, float param_4, const fn_005717f7_vector& param_5 )
+	: tRequestWithResponse( replyAddress, param_2 ), field_18( param_3 ), field_28( param_4 ), field_2c( (const fn_00571b81_vector&)param_5 )
+{
+}
