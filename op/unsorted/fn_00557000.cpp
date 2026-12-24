@@ -40,12 +40,23 @@ void fn_005572ff_use( fn_005572ff_Pair* pair )
 // HYPOTHESIS: the tree insert(_V) of fn_0055873f_tree (unsorted/fn_005580F9.cpp), for another
 // instance: here the key sits at +0x10 of the node, after four bytes of unknown use.
 // fn_0055763a is the iterator's decrement and fn_005574c2 the _Insert(_X, _Y, _V).
+// HYPOTHESIS: the node of that tree: the colour and the nil flag sit at +0xc8 and +0xc9.
+struct fn_0055763a_Node
+{
+	fn_0055763a_Node* left;
+	fn_0055763a_Node* parent;
+	fn_0055763a_Node* right;
+	char pad0c[0xc8 - 0x0c];
+	char color;
+	char isnil;
+};
+
 class fn_0055763a_Iterator
 {
 public:
 	void fn_0055763a();
 
-	void* ptr;
+	fn_0055763a_Node* ptr;
 };
 
 struct fn_0055741d_tree
@@ -62,7 +73,7 @@ struct fn_0055741d_tree
 	{
 	public:
 		iterator() {}
-		iterator(node *_P) { ptr = _P; }
+		iterator(node *_P) { ptr = (fn_0055763a_Node*)_P; }
 		iterator &operator--() { fn_0055763a(); return (*this); }
 		bool operator==(const iterator &_X) const { return (ptr == _X.ptr); }
 		node *_Node() const { return ((node *)ptr); }
@@ -107,4 +118,26 @@ fn_0055741d_tree::_Pairib fn_0055741d_tree::fn_0055741d(const nDatabase::tID &_V
 	if (_P._Node()->_Value < _V)
 		return (_Pairib(fn_005574c2(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
+}
+
+// HYPOTHESIS: the iterator's decrement (_Dec).
+// FUNCTION: STARFLEETOP 0x0055763a
+void fn_0055763a_Iterator::fn_0055763a()
+{
+	if (ptr->color == 0 && ptr->parent->parent == ptr)
+		ptr = ptr->right;
+	else if (!ptr->left->isnil)
+	{
+		fn_0055763a_Node* p = ptr->left;
+		while (!p->right->isnil)
+			p = p->right;
+		ptr = p;
+	}
+	else
+	{
+		fn_0055763a_Node* p;
+		while (ptr == (p = ptr->parent)->left)
+			ptr = p;
+		ptr = p;
+	}
 }

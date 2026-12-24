@@ -30,6 +30,7 @@ public:
 #include "unsorted/fn_005d70c1_element.h"
 #include "unsorted/fn_005d913f_object.h"
 #include "unsorted/fn_0046de63_Object.h"
+#include "unsorted/fn_005e9771_object.h"
 
 // Inline in the SDK; Optex.h declares it only.
 inline tOptex::tGuard::~tGuard()
@@ -284,6 +285,48 @@ void fn_005d6b60_tree::fn_005d6e66(fn_005d6b60_node* n)
 		p = p->left;
 		operator delete(n);
 	}
+}
+
+// HYPOTHESIS: the view of the tree object that 0x005d6e96 initializes (the library's _Init, with a
+// nil node per tree): a node of 0x28 bytes, the colour at +0x24 and the nil flag at +0x25.
+struct fn_005d6e96_tree
+{
+	struct node
+	{
+		node* _Left;
+		node* _Parent;
+		node* _Right;
+		char _Value[0x18];
+		char _Color;
+		char _Isnil;
+	};
+
+	char m00[0x4];
+	node* _Head;
+	node* _Nil;
+	char m0c[0x4];
+	unsigned int _Size;
+
+	node*& _Lmost() { return _Head->_Left; }
+	node*& _Rmost() { return _Head->_Right; }
+	node* _Buynode( node* _Parg, char _Carg )
+		{node* _S = (node*)operator new( sizeof( node ) );
+		_S->_Parent = _Parg;
+		_S->_Color = _Carg;
+		_S->_Isnil = 0;
+		return _S; }
+};
+
+// FUNCTION: STARFLEETOP 0x005d6e96
+void fn_005e9771_object::fn_005d6e96()
+{
+	fn_005d6e96_tree* tree = (fn_005d6e96_tree*)this;
+	tree->_Nil = tree->_Buynode( 0, 1 );
+	tree->_Nil->_Isnil = 1;
+	tree->_Nil->_Left = 0, tree->_Nil->_Right = 0;
+	tree->_Head = tree->_Buynode( tree->_Nil, 0 );
+	tree->_Lmost() = tree->_Head, tree->_Rmost() = tree->_Head;
+	tree->_Size = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x005d6ef4

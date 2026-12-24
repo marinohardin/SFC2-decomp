@@ -48,6 +48,7 @@ extern int g_00915660;
 namespace tState_Namespace_Startup { class tState_Startup : public tGameState
 {
 public:
+	tState_Startup();
 	virtual bool vfunction2();	// slot 1
 	virtual void vfunction3();	// slot 2
 	virtual bool vfunction4();	// slot 3
@@ -66,7 +67,8 @@ public:
 	// 0x0048474f subtracts the saved tick and 0x00484768 updates the count.
 	double field_10;
 	int field_18;
-	char field_1c[0x5c - 0x1c];
+	// The destructor destroys this value at 0x1c.
+	tValueI<tString> field_1c;
 	bool m_5c;
 	bool m_5d;
 	char field_5e[2];
@@ -225,6 +227,16 @@ void tState_Namespace_Startup::tState_Startup::vfunction17(int *param_1)
         *param_1 = 0x105;
         break;
     }
+}
+
+// The destructor is the compiler's own: the class declares none.
+// FUNCTION: STARFLEETOP 0x004847fe ??1tState_Startup@tState_Namespace_Startup@@UAE@XZ
+
+// HYPOTHESIS: a declared constructor with an empty body; the compiler's own would give the
+// same code.
+// FUNCTION: STARFLEETOP 0x00484851
+tState_Namespace_Startup::tState_Startup::tState_Startup()
+{
 }
 
 // FUNCTION: STARFLEETOP 0x004848a2
