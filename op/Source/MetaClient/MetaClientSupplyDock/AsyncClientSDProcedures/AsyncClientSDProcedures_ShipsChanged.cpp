@@ -1,6 +1,40 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      Source/MetaClient/MetaClientSupplyDock/AsyncClientSDProcedures/AsyncClientSDProcedures_ShipsChanged.cpp
-// Functions: 0x005f476c to 0x005f476c, 1 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   game-release (harness/units.json)
+
+#include "Switch/AsyncProcedure.h"
+#include "Common/MemberCallback.h"
+#include "Common/Exceptions/Validate.h"
+#include "unsorted/nAsyncClientSupplyDockProcedures__tCharacterShipsChanged.h"
+
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+using namespace nAsyncClientSupplyDockProcedures;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x005f476c
+nAsyncClientSupplyDockProcedures::tCharacterShipsChanged::tCharacterShipsChanged( void* relay ) :
+	field_44( relay )
+{
+	validate( relay );
+	fn_00718f10( 5, new tMemberCallback<tCharacterShipsChanged, const nDataStore::tBuffer*>( this, fn_005f4827 ) );
+	fn_00719050();
+}

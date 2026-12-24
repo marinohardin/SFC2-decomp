@@ -6,22 +6,22 @@
 #include "Common/Log/LogStream.h"
 #include "Switch/AsyncProcedure.h"
 
-// HYPOTHESIS: the object the procedure works for; only the members called here are known.
-class fn_005f4706_target
-{
-public:
-	void fn_005f6615();
-};
+#include "unsorted/fn_005f4706_owner.h"
 
-// HYPOTHESIS: a callback of a procedure derived from tAsyncProcedure; its class is not recovered and
-// the argument is not read.
-class fn_005f4706_owner : public nSwitch::tAsyncProcedure
-{
-public:
-	void fn_005f4706( int param_1 );
 
-	fn_005f4706_target	*m_44;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005f4706
 void fn_005f4706_owner::fn_005f4706( int param_1 )
