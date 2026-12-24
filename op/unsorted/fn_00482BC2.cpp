@@ -7,6 +7,8 @@
 #include "Tiger/tstring.h"
 #include "unsorted/tConnector.h"
 #include "unsorted/tValueI.h"
+#include "unsorted/tSkirmConnector.h"
+#include "unsorted/tObject_0092deb4.h"
 
 class tEventAction;
 
@@ -44,4 +46,58 @@ void tConnector::fn_00482c00( tValueBase *aValue, const char *aName )
 {
 	tString name( aName );
 	(*(std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > > *)m04)[name] = (tEventAction *)aValue;
+}
+
+// HYPOTHESIS: sets the default ships: one per player ship for team 0, one for team 1, none elsewhere.
+// FUNCTION: STARFLEETOP 0x00482c4b
+void tSkirmConnector::fn_00482c4b()
+{
+	for (int team = 0; team < 6; team++)
+	{
+		for (int slot = 0; slot < 3; slot++)
+		{
+			if (slot < (unsigned int)gObject_0092deb4->vfunction9() && team == 0)
+			{
+				field_1c0[slot] = "F-CA";
+				field_490[slot] = 3;
+				field_520[slot] = true;
+				field_4d8[slot] = 0;
+			}
+			else if (slot == 0 && team == 1)
+			{
+				field_1c0[3] = "K-D7";
+				field_490[3] = 3;
+				field_520[3] = true;
+				field_4d8[3] = 1;
+			}
+			else
+			{
+				field_1c0[team * 3 + slot] = "";
+				field_490[team * 3 + slot] = -1;
+				field_520[team * 3 + slot] = false;
+				field_4d8[team * 3 + slot] = 0;
+			}
+		}
+		field_1a8[team] = team;
+	}
+	fn_00483190( 1 );
+	fn_00482d36();
+}
+
+// FUNCTION: STARFLEETOP 0x00482d9a
+void tSkirmConnector::fn_00482d9a()
+{
+	for (int team = 0; team < 6; team++)
+	{
+		for (int slot = 0; slot < 3; slot++)
+		{
+			field_1c0[team * 3 + slot] = field_1614[team * 3 + slot];
+			field_490[team * 3 + slot] = field_18e4[team * 3 + slot];
+			field_520[team * 3 + slot] = field_192c[team * 3 + slot];
+		}
+		if (team != 0)
+			fn_00483190( team );
+		else
+			fn_004831f7();
+	}
 }

@@ -56,6 +56,8 @@ class fn_00482eef_Object
 public:
 	long fn_00482eef( int a, int b );
 	long fn_00482fc8( int a );
+	// HYPOTHESIS: 0x004817ef passes a team and the low byte of a ship's index; -1 is no value.
+	long fn_00482ebb( int a, char b );
 	// HYPOTHESIS: the name, the presence and the system mask of a team's ship (0x004802f4).
 	tString fn_00482e71( int a, int b );
 	bool fn_00482f23( int a, int b );
@@ -82,6 +84,12 @@ public:
 	// HYPOTHESIS: a method of the class of the object at 0x1154 (unknown); declared here until it is known.
 	void fn_00482ed3( int a, int b, int c );
 	void fn_0047ffe0();
+	// HYPOTHESIS: handles a control's id; the four after it are called on this object.
+	void fn_004817ef( int id );
+	void fn_00481aef( long race, long kind );
+	void fn_0048224d();
+	void fn_0048232a();
+	void fn_00482351();
 	void fn_004819a4();	// HYPOTHESIS: a method of this class taking the object fn_0060e11e returns, called by vfunction20.
 	// HYPOTHESIS: both take a team's description; vfunction21 uses no return value.
 	void fn_004802f4( tPlayingTeamInfo *team, int index, int *param_3 );

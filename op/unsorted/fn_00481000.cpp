@@ -1,6 +1,11 @@
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tShipSpecs.h"
 #include "unsorted/fn_0048270f_object.h"
+#include "unsorted/tState_Skirmish.h"
+#include "unsorted/tCampaignState.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/fn_0047da06_slots.h"
+#include "unsorted/fn_004D3143.h"
 
 // HYPOTHESIS: a container with a 12-byte header and 0x20-byte elements starting at +0xc, and an
 // element count at +0x100c; its original class is not known.
@@ -17,6 +22,85 @@ public:
 char* fn_0048179b_Object::fn_0048179b()
 {
 	return (char*)this + 0xc + fCount * 0x20;
+}
+
+int __stdcall fn_00481bf2( int id );
+
+// HYPOTHESIS: leaves the current screen, pushes its name on the queue at +0x1124 (declared as
+// c_0045dece in tCampaignState.h) and opens the one the control asks for.
+// MATCH-ONLY: the original loads ecx with this before 0x00481bf2, as for a member; its claimed
+// symbol is a free __stdcall function, so it is called through a member pointer.
+// FUNCTION: STARFLEETOP 0x004817ef
+void tState_Skirmish::fn_004817ef( int id )
+{
+	long team = fn_004d3551( (long)field_0x1118, field_0x111c );
+	switch (id)
+	{
+	case 0x10006:
+	case 0x10007:
+	case 0x10008:
+	{
+		int slot = id - 0x10006;
+		long race;
+		if (team != -1)
+			race = ((fn_00482eef_Object *)field_0x1154)->fn_00482eef( team, 0 );
+		else
+			race = 0;
+		if (race == -1)
+			break;
+		fn_004d32c4( field_0x1118 );
+		((c_0045dece *)&field_0x1124)->fn_0045dece( &field_0x1118 );
+		long kind = ((fn_00482eef_Object *)field_0x1154)->fn_00482ebb( team, slot );
+		if (kind == -1)
+			kind = 3;
+		fn_00481aef( race, kind );
+		break;
+	}
+	case 0x10003:
+	case 0x10004:
+	case 0x10005:
+	{
+		fn_004d32c4( field_0x1118 );
+		((c_0045dece *)&field_0x1124)->fn_0045dece( &field_0x1118 );
+		long kind = ((fn_00482eef_Object *)field_0x1154)->fn_00482ebb( 0, id - 0x10003 );
+		if (kind == -1)
+			kind = 3;
+		fn_00481aef( gObject_0092deb4->vfunction39(), kind );
+		break;
+	}
+	case 0x1001c:
+	case 0x1001d:
+	case 0x1001e:
+	case 0x1001f:
+	{
+		long race;
+		if (team != -1)
+			race = ((fn_00482eef_Object *)field_0x1154)->fn_00482eef( team + 1, 0 );
+		else
+			race = 0;
+		fn_004d32c4( field_0x1118 );
+		((c_0045dece *)&field_0x1124)->fn_0045dece( &field_0x1118 );
+		union { int (__stdcall *fn)( int ); int (tState_Skirmish::*member)( int ); } a;
+		a.fn = fn_00481bf2;
+		fn_00481aef( race, (this->*a.member)( id ) );
+		break;
+	}
+	case 0x10021:
+		fn_004d32c4( field_0x1118 );
+		((c_0045dece *)&field_0x1124)->fn_0045dece( &field_0x1118 );
+		fn_0048224d();
+		break;
+	case 0x105:
+	case 0x10020:
+		fn_004d32c4( field_0x1118 );
+		((c_0045dece *)&field_0x1124)->fn_0045dece( &field_0x1118 );
+		((fn_0047da06_slots *)gObject_0092deb4)->vfunction38( field_0x10 );
+		if (!field_0x1120)
+			fn_00482351();
+		else
+			fn_0048232a();
+		break;
+	}
 }
 
 // HYPOTHESIS: the global list of ship types at 0x008949a0 (declared locally in other units too);
