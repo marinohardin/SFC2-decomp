@@ -7,12 +7,15 @@
 #include "Switch/Switch.h"
 #include "Common/SmartPtr.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/tAddressMgr.h"
 #include "unsorted/tObject_005d27f1.h"
 #include "unsorted/fn_005d2a41_Object.h"
 
 #include <new>
 #include <typeinfo.h>
 
+class tDataValidatorS;
+class tNewsRelayS;
 class tChatRelayS;
 class tNotifyRelayS;
 class tMessengerRelayS;
@@ -56,6 +59,34 @@ public:
 	char m_flag;
 	fn_005d28c1_object* m_value;
 };
+
+// HYPOTHESIS: not exact only because the symbol table ends the function at 0x005d315c, inside the
+// call at 0x005d315a. The 154 bytes before that agree; the rebuilt 209 end at the next function,
+// 0x005d3193, as its siblings do. The 55 bytes after 0x005d315c have not been compared.
+// FUNCTION: STARFLEETOP 0x005d30c2
+tSmartPtr<nSwitch::tAddress> fn_005d2a41_Object::fn_005d30c2()
+{
+	if( !m_30.IsValid() )
+	{
+		m_30 = m_04->fn_00713fd0( typeid( tDataValidatorS ) );
+	}
+
+	return m_30;
+}
+
+// HYPOTHESIS: tAddressMgr, the name callers use, is the class laid out as fn_005d2a41_Object (see
+// unsorted/fn_005D27BB.cpp); its header declares no members, so they are reached through a cast.
+// FUNCTION: STARFLEETOP 0x005d3193
+tSmartPtr<nSwitch::tAddress> tAddressMgr::GetNewsRelayAddress()
+{
+	fn_005d2a41_Object* object = (fn_005d2a41_Object*)this;
+	if( !object->m_34.IsValid() )
+	{
+		object->m_34 = object->m_04->fn_00713fd0( typeid( tNewsRelayS ) );
+	}
+
+	return object->m_34;
+}
 
 // FUNCTION: STARFLEETOP 0x005d3264
 tSmartPtr<nSwitch::tAddress> fn_005d2a41_Object::fn_005d3264()

@@ -31,6 +31,20 @@ void tInfoCtlrS::fn_005d212f( char* buffer, int length )
 	guard.Leave();
 }
 
+// Has the same body as the one above.
+// FUNCTION: STARFLEETOP 0x005d2224
+void tInfoCtlrS::fn_005d2224( char* buffer, int length )
+{
+	tOptex::tGuard guard( &m198 );
+
+	{
+		std::stringstream stream;
+
+		strncpy( buffer, stream.str().c_str(), min( length, stream.str().size() + 1 ) );
+	}
+	guard.Leave();
+}
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.

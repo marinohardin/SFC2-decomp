@@ -25,6 +25,7 @@ public:
 	void fn_005d1ca5( char* buffer, int length );
 	void fn_005d1ea0( char* buffer, int length );
 	void fn_005d212f( char* buffer, int length );
+	void fn_005d2224( char* buffer, int length );
 
 protected:
 	std::string			m04;	// GameSpy/ServerInfo/GameName
