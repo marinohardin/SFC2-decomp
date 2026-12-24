@@ -491,10 +491,10 @@ void fn_0052abbf(fn_0052ace1_elem* _P, const fn_0052ace1_elem& _V)
 }
 
 // HYPOTHESIS: the same for an element whose copy constructor is at 0x00533b23.
-struct fn_00533b23_elem
-{
-	fn_00533b23_elem(const fn_00533b23_elem&);
-};
+#include "unsorted/fn_00533b23_elem.h"
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052abec
 void fn_0052abec(fn_00533b23_elem* _P, const fn_00533b23_elem& _V)

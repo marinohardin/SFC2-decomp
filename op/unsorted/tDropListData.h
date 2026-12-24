@@ -17,6 +17,12 @@ class tString;
 class tListData
 {
 public:
+	// HYPOTHESIS: inline in the value's constructor (0x0060a82b).
+	tListData()
+		: field_0( 1 ), field_4( 0x19 ), field_10( 0 )
+	{
+	}
+
 	int field_0;	// tDropList::field_1a0
 	int field_4;	// tDropList::field_1a4
 	int field_8;	// tDropList::field_1a8

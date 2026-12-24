@@ -4,6 +4,15 @@
 // Profile:   game-release (harness/units.json)
 
 #include <map>
+#include "unsorted/fn_00533b23_elem.h"
+
+// FUNCTION: STARFLEETOP 0x00533b23
+fn_00533b23_elem::fn_00533b23_elem(const fn_00533b23_elem& other)
+{
+	field_0 = other.field_0;
+	field_4 = other.field_4;
+	field_8 = other.field_8;
+}
 
 // HYPOTHESIS: a std::map<int, int>, from the _Init it calls (0x0055fd14).
 typedef std::map<int, int>::_Imp fn_00533da0_tree;

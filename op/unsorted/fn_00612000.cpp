@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <memory>
+#include <vector>
 #include "unsorted/Integer.h"
 
 // The element copy construction 0x00613d40 (the library's _Construct).
@@ -41,6 +42,15 @@ struct fn_00612be0_vector
 	entry* fn_00612be0( entry* first, entry* last, entry* dest );
 };
 
+// HYPOTHESIS: the owner of a vector of 0xc-byte elements at its start; only its capacity is read.
+class fn_00612b90_Owner
+{
+public:
+	int fn_00612b90();
+
+	std::vector<fn_00612be0_vector::entry> field_0;
+};
+
 void fn_00613d90( fn_00612b50_vector::entry* dest, fn_00612b50_vector::entry* src );
 void fn_00613e50( fn_00612be0_vector::entry* dest, fn_00612be0_vector::entry* src );
 
@@ -58,6 +68,12 @@ fn_00612b50_vector::entry* fn_00612b50_vector::fn_00612b50( entry* first, entry*
 	for( ; first != last; ++first, ++dest )
 		fn_00613d90( dest, first );
 	return dest;
+}
+
+// FUNCTION: STARFLEETOP 0x00612b90
+int fn_00612b90_Owner::fn_00612b90()
+{
+	return field_0.capacity();
 }
 
 // FUNCTION: STARFLEETOP 0x00612be0

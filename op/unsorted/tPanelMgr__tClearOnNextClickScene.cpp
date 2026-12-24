@@ -3,6 +3,14 @@
 #include "unsorted/tPanelMgr.h"
 
 // The factory at 0x00576475 passes its tSFCFileDatabaseMgr owner to this shared assignment.
+#include "unsorted/tDropListData.h"
+
+// FUNCTION: STARFLEETOP 0x0060a82b
+tValue<tListData>::tValue()
+	: m18()
+{
+}
+
 // MATCH-ONLY: 0x0060a84f is the folded SDK assignment. VC6 omits it when no code takes its address.
 namespace std
 {

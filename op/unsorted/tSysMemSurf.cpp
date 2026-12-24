@@ -48,6 +48,18 @@ unsigned char tSysMemSurf::mLock()
 	return 1;
 }
 
+// FUNCTION: STARFLEETOP 0x006a2ae0
+int tSysMemSurf::mRelease()
+{
+	if (!field_04)
+		return 0;
+	if (field_04 == 1) {
+		delete this;
+		return 0;
+	}
+	return --field_04;
+}
+
 // FUNCTION: STARFLEETOP 0x006a2b20
 unsigned char tSysMemSurf::mSetSurfaceDesc(const tGLPixFmt& format, unsigned int width, unsigned int height, long pitch, void* bits, const tGLRgbQuad* palette, unsigned int count)
 {
