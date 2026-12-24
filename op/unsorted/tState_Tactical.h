@@ -561,7 +561,7 @@ public:
 	virtual int vfunction6();						// 0x004af61f
 	virtual bool vfunction7( tPoint3 *arg1 );		// 0x004af626
 	virtual void vfunction8( int arg1 );			// 0x004af64f
-	virtual int vfunction9();						// 0x00547a1c, shared with other classes
+	virtual int vfunction9() { return field_48; }	// 0x00547a1c, shared with other classes
 	virtual void vfunction10( bool arg1 );			// 0x004af6b8
 	virtual bool vfunction11();						// 0x004af6c9
 	virtual void vfunction12( int arg1 );			// 0x004af6d0

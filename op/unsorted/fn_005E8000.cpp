@@ -203,7 +203,7 @@ tPoint fn_005e89fd_panel::fn_005e89fd( const tHexPoint& position )
 	tCurrentTime* hex = (tCurrentTime*) &position;
 	long left = queue->fn_005e8efe();
 	long x = ( hex->fn_0055f269() - left ) * layout->fn_005e8efe() + fn_005c7fb7( (tCurrentTime*) layout ) + layout->fn_005e8f25();
-	long y = ( position.fn_005e8f21() - ( (tCurrentTime*) queue )->fn_0055f269() ) * layout->fn_005e8efa() + layout->fn_005e8f02( position ) + fn_005c7fb3( (char*) layout ) + layout->fn_005e8f29();
+	long y = ( position.fn_005e8f21() - ( (tCurrentTime*) queue )->fn_0055f269() ) * layout->fn_005e8efa() + layout->fn_005e8f02( position ) + layout->fn_005e8f29(); y += fn_005c7fb3( (char*) layout );
 	return tPoint( (short) x, (short) y );
 }
 

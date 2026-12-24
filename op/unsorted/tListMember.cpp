@@ -1,5 +1,5 @@
 #include "unsorted/tListMember.h"
-
+#include "unsorted/tDynamicMemoryFreeListViaHandles.h"
 // FUNCTION: STARFLEETOP 0x004088cd
 void tListMember::vfunction2()
 {
@@ -8,9 +8,9 @@ void tListMember::vfunction2()
 }
 
 // FUNCTION: STARFLEETOP 0x004088d6
-tListMember *tListMember::vfunction3()
+long tDynamicMemoryFreeListViaHandles::mGetLastListMemberHandle()	// slot 4 of its vftable; shared by the linker
 {
-    return mNext;
+    return field_0x8;
 }
 
 // FUNCTION: STARFLEETOP 0x004088da

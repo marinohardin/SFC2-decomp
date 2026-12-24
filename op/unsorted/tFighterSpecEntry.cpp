@@ -8,9 +8,9 @@
 #include "unsorted/tCurrentTime.h"
 #include "unsorted/tSpecEntry.h"
 #include "unsorted/fn_0053434b_object.h"
-#include "unsorted/tState_Tactical.h"
+#include "unsorted/tNotify.h"
 long __fastcall fn_0054deec(char* param_1);
-using tState_Namespace_Tactical::tCameraMgrEx;
+// 0x00547a1c is claimed on tNotify.
 
 // HYPOTHESIS: the callees below are claimed on five different classes; the argument's real class,
 // which has them all, is not identified, hence the casts.
@@ -23,7 +23,7 @@ tFighterSpecEntry::tFighterSpecEntry(const void* param_1)
         field_10 = ((tSpecEntry*)param_1)->fn_0055d2b3();
         field_38 = fn_0054deec((char*)param_1);
         field_40 = ((const fn_0053434b_object*)param_1)->fn_0053434b();
-        field_44 = ((tCameraMgrEx*)param_1)->tCameraMgrEx::vfunction9();
+        field_44 = (int)((const tNotify*)param_1)->fn_00547a1c();
     }
     else
     {

@@ -1,5 +1,5 @@
 #include "Source/entity/entity_physical.h"
-
+#include "unsorted/tDynamicMemoryFreeListViaHandles.h"
 // FUNCTION: STARFLEETOP 0x00407cfc
 void tDynamicMemoryFreeList::vfunction2()
 {
@@ -9,7 +9,7 @@ void tDynamicMemoryFreeList::vfunction2()
 }
 
 // FUNCTION: STARFLEETOP 0x00407d08
-void *tDynamicMemoryFreeList::vfunction3()
+long tDynamicMemoryFreeListViaHandles::mGetFirstListMemberHandle()	// slot 3 of its vftable; shared by the linker
 {
 	return field_0x4;
 }

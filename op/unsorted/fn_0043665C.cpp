@@ -7,7 +7,7 @@
 
 // The class is in unsorted/tETrait.h; empty lines keep the line numbers.
 #include "unsorted/tETrait.h"
-
+#include "unsorted/tDynamicMemoryFreeListViaHandles.h"
 
 
 
@@ -36,10 +36,10 @@ void tETrait::vfunction7(int value)
     field_c = value;
 }
 
-// HYPOTHESIS: the game's own copy of a list getter that sits in slot 17 of the
-// tShipSpecManager and tIndividualShipSystemList vtables.
+// Slot 39 of the class's vftable; the linker shares it with slot 17 of the tShipSpecManager and
+// tIndividualShipSystemList vtables.
 // FUNCTION: STARFLEETOP 0x0043666d
-long tDynamicMemoryFreeList::vfunction17()
+long tDynamicMemoryFreeListViaHandles::mNumberOfMembers()
 {
     return field_0xc;
 }

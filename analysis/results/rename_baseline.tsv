@@ -375,3 +375,9 @@ address	base symbol	new symbol
 0x00636ef0	?fn_00636ef0@fn_006353f0_tree@@QAEXPAU_Node@?$_Tree@VtwQueueName@@U?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@std@@U_Kfn@?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@3@U?$less@VtwQueueName@@@3@V?$allocator@PAVtwIORequestQueue@@@3@@std@@@Z	?_Erase@?$_Tree@VtwQueueName@@U?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@std@@U_Kfn@?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@3@U?$less@VtwQueueName@@@3@V?$allocator@PAVtwIORequestQueue@@@3@@std@@IAEXPAU_Node@12@@Z
 # The library's _Construct for a tString: the vector's insert (0x0042516e) and five other units call it by that name.
 0x004253f4	?fn_004253f4@@YAXPAVtString@@ABV1@@Z	?_Construct@std@@YAXPAVtString@@ABV2@@Z
+# It sits among tNotify's getters, and 0x0056ea61 passes it to tMemberEval<tNotify,eNotifyCategory> (named by the exe's type data); tCameraMgrEx::vfunction9 shares the body.
+0x00547a1c	?vfunction9@tCameraMgrEx@tState_Namespace_Tactical@@UAEHXZ	?fn_00547a1c@tNotify@@QBE?AW4eNotifyCategory@@XZ
+# Slots 3, 4 and 39 of the vftable of tDynamicMemoryFreeListViaHandles (0x00798e90), by the names of the SDK library's bodies at those addresses.
+0x00407d08	?vfunction3@tDynamicMemoryFreeList@@UAEPAXXZ	?mGetFirstListMemberHandle@tDynamicMemoryFreeListViaHandles@@UAEJXZ
+0x004088d6	?vfunction3@tListMember@@UAEPAV1@XZ	?mGetLastListMemberHandle@tDynamicMemoryFreeListViaHandles@@UAEJXZ
+0x0043666d	?vfunction17@tDynamicMemoryFreeList@@UAEJXZ	?mNumberOfMembers@tDynamicMemoryFreeListViaHandles@@UAEJXZ

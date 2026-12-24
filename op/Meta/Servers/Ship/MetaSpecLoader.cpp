@@ -199,7 +199,7 @@ void fn_0058b434_owner::fn_0058bbb7( std::vector< long >& param_1, const tMetaSp
 
 // Included here, not at the top, so that the line numbers above stay as they are.
 #include "unsorted/fn_0053434b_object.h"
-#include "unsorted/tState_Tactical.h"
+#include "unsorted/tNotify.h"
 
 long __fastcall fn_005c7f5d( tCurrentTime* param_1 );
 long __fastcall fn_005c7f7c( tCurrentTime* param_1 );
@@ -216,7 +216,7 @@ void fn_0058b434_owner::fn_0058bcc5( std::vector< long >& param_1 )
 	for( std::vector< long >::iterator i = param_1.begin(); i != param_1.end(); ++i )
 	{
 		long first = reinterpret_cast<fn_0053434b_object*>( &field_00[*i] )->fn_0053434b();
-		long last = reinterpret_cast<tState_Namespace_Tactical::tCameraMgrEx*>( &field_00[*i] )->tCameraMgrEx::vfunction9();
+		long last = reinterpret_cast<const tNotify*>( &field_00[*i] )->fn_00547a1c();
 		long year = fn_005c7f5d( &field_20 );
 
 		if( year >= first && ( ( year > 999 && last == 999 ) || year <= last ) )
@@ -238,7 +238,7 @@ void fn_0058b434_owner::fn_0058bd76( std::vector< long >& param_1 )
 	while( i != param_1.end() )
 	{
 		long first = reinterpret_cast<fn_0053434b_object*>( &field_00[*i] )->fn_0053434b();
-		long last = reinterpret_cast<tState_Namespace_Tactical::tCameraMgrEx*>( &field_00[*i] )->tCameraMgrEx::vfunction9();
+		long last = reinterpret_cast<const tNotify*>( &field_00[*i] )->fn_00547a1c();
 		long now = fn_005c7f7c( &field_20 );
 
 		tCurrentTime firstTime( first, 1, 1, 0, 0, 7, 25, 100 );

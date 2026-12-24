@@ -10,7 +10,7 @@
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/fn_00556583_owner.h"
 #include "unsorted/fn_0053434b_object.h"
-#include "unsorted/tState_Tactical.h"
+#include "unsorted/tNotify.h"
 #include "unsorted/fn_005915e2_owner.h"
 #include "unsorted/tAICharacterParameters.h"
 #include "unsorted/fn_005915e6_owner.h"
@@ -48,7 +48,7 @@ tSpecEntry& tSpecEntry::fn_00590400( const void* param_1 )
 		field_0x3c = ( (fn_00556583_owner*)param_1 )->fn_00556583();
 		field_0x40 = fn_0054b552( (char*)param_1 );
 		field_0x44 = ( (const fn_0053434b_object*)param_1 )->fn_0053434b();
-		field_0x48 = ( (tState_Namespace_Tactical::tCameraMgrEx*)param_1 )->tCameraMgrEx::vfunction9();
+		field_0x48 = (int)( (const tNotify*)param_1 )->fn_00547a1c();
 		field_0x4c = ( (fn_005915e2_owner*)param_1 )->fn_005915e2();
 		field_0x50 = ( (tAICharacterParameters*)param_1 )->fn_00598b08();
 		field_0x54 = ( (fn_005915e6_owner*)param_1 )->fn_005915e6();

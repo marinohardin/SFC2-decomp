@@ -17,7 +17,7 @@ public:
 	// stores this vftable and calls mClearList (slot 18) directly for the member at 0x1a4.
 	virtual ~tDynamicMemoryFreeList();
 	virtual void vfunction2();
-	virtual void *vfunction3();	// HYPOTHESIS: the first member; 0x00413614 walks the list from it
+	virtual void *vfunction3() { return field_0x4; }	// HYPOTHESIS: the first member; 0x00413614 walks the list from it
 	virtual tListMember *vfunction4();	// HYPOTHESIS: the last member; 0x006267b0 wraps to it
 	virtual tListMember *mGetPreviousListMember(tListMember *aMember);
 	virtual tListMember *mGetNextListMember(tListMember *aMember);
@@ -31,7 +31,7 @@ public:
 	virtual unsigned char mRemoveFromList(tListMember *aMember);
 	virtual unsigned char mIsListMember(tListMember *aMember);
 	virtual bool vfunction16();
-	virtual long vfunction17();	// HYPOTHESIS: the member count; 0x0043666d returns field_0xc
+	virtual long vfunction17() { return field_0xc; }	// HYPOTHESIS: the member count; 0x0043666d returns field_0xc
 	virtual long mGetZeroIndexedListMemberPosition(tListMember *aMember);
 	virtual void mClearList();
 	virtual void mDeleteListMembers();

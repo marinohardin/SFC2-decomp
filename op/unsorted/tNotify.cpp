@@ -147,18 +147,18 @@ const char* tNotify::SQLFieldNames() const
 	return " ( ID, Locked, LockID, Category, NotifyEvent, ExtraID, NameToNotifySize, NameToNotify, DataID ) ";
 }
 
-// The function sits in this unit's address range and is shared with other classes' vtables;
-// the symbol table gives it to tCameraMgrEx.
-namespace tState_Namespace_Tactical
-{
-
+// The linker shares it with tCameraMgrEx::vfunction9, which reads the same offset.
 // FUNCTION: STARFLEETOP 0x00547a1c
-int tCameraMgrEx::vfunction9()
+eNotifyCategory tNotify::fn_00547a1c() const
 {
-	return field_48;
+	return *(const eNotifyCategory*)( (const char*)this + 0x48 );
 }
 
-}	// namespace tState_Namespace_Tactical
+
+
+
+
+
 
 // HYPOTHESIS: a byte getter of a class that is not identified (no vtable slot, no caller
 // recorded), so it is written as a __fastcall function taking the object; the original was
