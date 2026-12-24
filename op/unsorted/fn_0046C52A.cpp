@@ -13,28 +13,28 @@
 extern const char *g_00846d98[4][2];
 extern const char *g_00846db8[38];
 
-// HYPOTHESIS: an unidentified class; its member function 0x0046c5c5 keeps a name at +0x4 and
-// binds a new string value to it.
-class fn_0046c5c5_Object
-{
-public:
-	void fn_0046c5c5( const char *name );
-	void fn_0046c678();
+#include "unsorted/fn_0046c52a_Object.h"
 
-	char				pad00[0x04];
-	const char			*m04;
-};
 
-// HYPOTHESIS: an unidentified class holding the object above at +0xc.
-class fn_0046c52a_Object
-{
-public:
-	void fn_0046c52a();
-	void fn_0046c62a();
 
-	char				pad00[0x0c];
-	fn_0046c5c5_Object	m0c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0046c52a
 void fn_0046c52a_Object::fn_0046c52a()

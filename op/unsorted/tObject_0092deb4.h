@@ -102,10 +102,10 @@ public:
 	virtual void vfunction71();
 	virtual void vfunction72();
 	virtual void vfunction73(int aKind, int aValue);
-	virtual void vfunction74();
+	virtual int vfunction74(int a, int b);	// HYPOTHESIS: a count; tState_Medals adds it up over several b for one a (0 to 3).
 	virtual void vfunction75();
 	virtual void vfunction76();
-	virtual void vfunction77();
+	virtual int vfunction77(int a, int b);	// HYPOTHESIS: tState_Medals tests it for zero, a from 0 to 3 and b from 0 to 5.
 	virtual void vfunction78();
 	virtual void vfunction79();
 	// HYPOTHESIS: argument types unknown; tState_Campaign passes a small number and 0.
@@ -121,7 +121,7 @@ public:
 	virtual void vfunction88();
 	virtual void vfunction89();
 	virtual void vfunction90();
-	virtual void vfunction91();
+	virtual void vfunction91(int n);	// HYPOTHESIS: argument type unknown; tState_Medals passes 1 to 3.
 	virtual void vfunction92();
 	virtual void vfunction93();
 	virtual void vfunction94();
@@ -133,7 +133,7 @@ public:
 	virtual void vfunction100();
 	virtual void vfunction101();
 	virtual void vfunction102();
-	virtual void vfunction103();
+	virtual int vfunction103();	// HYPOTHESIS: returns the number tState_Medals starts from.
 	virtual void vfunction104();
 	virtual void vfunction105();
 	// HYPOTHESIS: 0x0060c1c7 passes the sum of two prestige values.
