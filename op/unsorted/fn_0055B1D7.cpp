@@ -29,6 +29,8 @@ public:
 	iterator erase( iterator first, iterator last );
 	iterator fn_0055b4ec( iterator where );
 	void fn_0055b7d8( node* root );
+	// HYPOTHESIS: the tree's destructor.
+	void fn_0055b1d7();
 
 	char	m_00[4];
 	node*	m_head;
@@ -36,26 +38,6 @@ public:
 	bool	m_multi;
 	unsigned int	m_size;
 };
-
-// FUNCTION: STARFLEETOP 0x0055b247
-fn_0055b247_tree::iterator fn_0055b247_tree::erase( iterator first, iterator last )
-{
-	if( m_size == 0 || first.m_node != m_head->left || last.m_node != m_head )
-	{
-		while( first != last )
-			fn_0055b4ec( first++ );
-		return first;
-	}
-	else
-	{
-		fn_0055b7d8( m_head->parent );
-		m_head->parent = m_nil;
-		m_size = 0;
-		m_head->left = m_head;
-		m_head->right = m_head;
-		return iterator( m_head->left );
-	}
-}
 
 // HYPOTHESIS: the range erase of another such tree. 0x0055b810 is its single-element erase,
 // 0x0055bb82 its subtree erase and 0x0055bbec the iterator's increment.
@@ -82,6 +64,8 @@ public:
 	iterator erase( iterator first, iterator last );
 	iterator fn_0055b810( iterator where );
 	void fn_0055bb82( node* root );
+	// HYPOTHESIS: the tree's destructor.
+	void fn_0055b20f();
 
 	char	m_00[4];
 	node*	m_head;
@@ -89,6 +73,48 @@ public:
 	bool	m_multi;
 	unsigned int	m_size;
 };
+
+// FUNCTION: STARFLEETOP 0x0055b1d7
+void fn_0055b247_tree::fn_0055b1d7()
+{
+	erase( iterator( m_head->left ), iterator( m_head ) );
+	::operator delete( m_head );
+	m_head = 0;
+	m_size = 0;
+	::operator delete( m_nil );
+	m_nil = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0055b20f
+void fn_0055b36d_tree::fn_0055b20f()
+{
+	erase( iterator( m_head->left ), iterator( m_head ) );
+	::operator delete( m_head );
+	m_head = 0;
+	m_size = 0;
+	::operator delete( m_nil );
+	m_nil = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0055b247
+fn_0055b247_tree::iterator fn_0055b247_tree::erase( iterator first, iterator last )
+{
+	if( m_size == 0 || first.m_node != m_head->left || last.m_node != m_head )
+	{
+		while( first != last )
+			fn_0055b4ec( first++ );
+		return first;
+	}
+	else
+	{
+		fn_0055b7d8( m_head->parent );
+		m_head->parent = m_nil;
+		m_size = 0;
+		m_head->left = m_head;
+		m_head->right = m_head;
+		return iterator( m_head->left );
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0055b36d
 fn_0055b36d_tree::iterator fn_0055b36d_tree::erase( iterator first, iterator last )

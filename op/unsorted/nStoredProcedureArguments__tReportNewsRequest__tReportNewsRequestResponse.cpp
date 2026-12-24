@@ -23,3 +23,9 @@ void fn_0055cd5a_use( fn_0055cd5a_Response* response )
 
 // The destructor is implicit: it stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x0055cd5a ??1tReportNewsRequestResponse@tReportNewsRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x0055cd8f
+nStoredProcedureArguments::tReportNewsRequest::tReportNewsRequestResponse::tReportNewsRequestResponse( const tNewsStory& story )
+	: tResponse( 0 ), field_10( story )
+{
+}

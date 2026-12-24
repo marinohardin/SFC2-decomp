@@ -11,6 +11,7 @@ namespace nStoredProcedureArguments { class tRegisterForNotify::tRegisterForNoti
 	{
 	public:
 		tRegisterForNotifyResponse();
+		tRegisterForNotifyResponse( const tNotify& notify );
 		tNotify field_10;
 	};
 }
@@ -33,3 +34,9 @@ void fn_0055f2e7_use( fn_0055f2e7_Response* response )
 
 // The destructor is implicit: it stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x0055f2e7 ??1tRegisterForNotifyResponse@tRegisterForNotify@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x0055f31c
+nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotifyResponse::tRegisterForNotifyResponse( const tNotify& notify )
+	: tResponse( 0 ), field_10( notify )
+{
+}

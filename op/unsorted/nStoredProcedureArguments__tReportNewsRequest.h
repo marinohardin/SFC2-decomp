@@ -33,6 +33,7 @@ namespace nStoredProcedureArguments { class tReportNewsRequest::tReportNewsReque
 	{
 	public:
 		tReportNewsRequestResponse();
+		tReportNewsRequestResponse( const tNewsStory& story );
 		tNewsStory field_10;
 	};
 }

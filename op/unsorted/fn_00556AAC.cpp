@@ -53,6 +53,19 @@ public:
 	unsigned int	m_size;
 };
 
+// HYPOTHESIS: the tree's destructor, written as the __fastcall function its callers declare.
+// FUNCTION: STARFLEETOP 0x00556ab0
+void __fastcall fn_00556ab0( void* object )
+{
+	fn_00556ae8_tree* tree = (fn_00556ae8_tree*) object;
+	tree->erase( fn_00556ae8_tree::iterator( tree->m_head->left ), fn_00556ae8_tree::iterator( tree->m_head ) );
+	::operator delete( tree->m_head );
+	tree->m_head = 0;
+	tree->m_size = 0;
+	::operator delete( tree->m_nil );
+	tree->m_nil = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x00556ae8
 fn_00556ae8_tree::iterator fn_00556ae8_tree::erase( iterator first, iterator last )
 {
