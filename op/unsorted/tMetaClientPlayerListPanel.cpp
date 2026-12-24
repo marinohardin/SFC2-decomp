@@ -92,7 +92,7 @@ void fn_00602784_owner::fn_00602784( nAsyncClientPlayerListProcedures::tInitiali
 void fn_00602784_owner::fn_006027e8( nAsyncClientPlayerListProcedures::tCharacterLoggedOn** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncClientPlayerListProcedures::tCharacterLoggedOn( this );
+	*out = new nAsyncClientPlayerListProcedures::tCharacterLoggedOn( (tMetaClientPlayerListPanel*)this );
 }
 
 // FUNCTION: STARFLEETOP 0x0060284c

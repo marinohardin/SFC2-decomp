@@ -14,7 +14,7 @@ namespace nStoredProcedureArguments { class tGetCharacterPositionRequest::tGetCh
 	{
 	public:
 		tGetCharacterPositionResponse();
-		// HYPOTHESIS: the destructor is the implicit one, as in the other responses.
+		virtual ~tGetCharacterPositionResponse();
 
 	protected:
 		// HYPOTHESIS: the two members' types. Only the size is confirmed; 0x005531b1, next to

@@ -4,16 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <string>
-#include "Common/Settings.h"
-
-// HYPOTHESIS: a reduced declaration: the destructor and the deleting destructor only.
-class tClientSettings : public tSettings
-{
-public:
-	tClientSettings();
-	virtual ~tClientSettings();
-	tClientSettings* scalar_deleting_destructor( unsigned char flags );
-};
+#include "unsorted/tClientSettings.h"
 
 // FUNCTION: STARFLEETOP 0x0060730b
 tClientSettings::tClientSettings()

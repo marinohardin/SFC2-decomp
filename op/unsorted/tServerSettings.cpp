@@ -3,14 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Common/Settings.h"
-
-// HYPOTHESIS: derived from tSettings; adds no member the destructor destroys.
-class tServerSettings : public tSettings
-{
-public:
-	virtual ~tServerSettings();
-};
+#include "unsorted/tServerSettings.h"
 
 // FUNCTION: STARFLEETOP 0x005d48bb
 // FUNCTION: STARFLEETOP 0x005d48d7

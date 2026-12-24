@@ -4,14 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Switch/AsyncProcedure.h"
-
-// HYPOTHESIS: only the destructor (0x0055077d) is seen; the class's members are not declared.
-namespace nStoredProcedureArguments { class tDisplayCampaignEvent
-	{
-	public:
-		virtual ~tDisplayCampaignEvent();
-	};
-}
+#include "unsorted/nStoredProcedureArguments__tDisplayCampaignEvent.h"
 
 // Name from the exe's RTTI. HYPOTHESIS: the two words before the arguments, and the size.
 namespace nAsyncClientMissionProcedures { class tDisplayCampaignEvent : public nSwitch::tAsyncProcedure

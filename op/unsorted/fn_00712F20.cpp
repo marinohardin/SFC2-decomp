@@ -5,12 +5,12 @@
 
 #include <map>
 #include <string>
+#include "unsorted/tStats.h"
 
-class tStats
-{
-public:
-	class tSharedMemoryInfo;
-};
+
+
+
+
 
 // The tree of the map of shared memory blocks by name, whose constructor the symbol table names just
 // before this function (0x00712f20).

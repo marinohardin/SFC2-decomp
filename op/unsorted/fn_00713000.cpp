@@ -5,13 +5,13 @@
 
 #include <string>
 #include <utility>
+#include "unsorted/tStats.h"
 
-// HYPOTHESIS: only the name of the class, from the pair's symbol.
-class tStats
-{
-public:
-    class tSharedMemoryInfo;
-};
+
+
+
+
+
 
 // HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
 struct fn_00713370_Node

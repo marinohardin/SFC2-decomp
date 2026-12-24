@@ -5,22 +5,22 @@
 #include "Common/MemberCallback.h"
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/tCharacterInfoProcedure.h"
+#include "unsorted/nAsyncClientPlayerListProcedures__tCharacterLoggedOn.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-// Name from the exe's RTTI (.?AVtCharacterLoggedOn@nAsyncClientPlayerListProcedures@@).
-namespace nAsyncClientPlayerListProcedures { class tCharacterLoggedOn : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tCharacterLoggedOn();
-		// The parameter name is from the validate( relay ) text. HYPOTHESIS: its type is the
-		// one 0x00601ca9, the second callback, uses the member as.
-		tCharacterLoggedOn( tMetaClientPlayerListPanel* relay );
-		// HYPOTHESIS: the callback for message 2.
-		void fn_00601b33( const nDataStore::tBuffer* buffer );
 
-	protected:
-		tMetaClientPlayerListPanel* fRelay;
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The SDK's template body, which Common/MemberCallback.h leaves to the units that instantiate it.
 template< typename tnMemberClass, typename tnResult >

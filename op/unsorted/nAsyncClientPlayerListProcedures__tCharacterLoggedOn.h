@@ -1,21 +1,25 @@
 //	unsorted/nAsyncClientPlayerListProcedures__tCharacterLoggedOn.h
 //
-//	Name from the symbol table (the constructor at 0x00601a4f).
-
 #if !defined( nAsyncClientPlayerListProcedures__tCharacterLoggedOn_h )
 #define nAsyncClientPlayerListProcedures__tCharacterLoggedOn_h
 
 #include "Switch/AsyncProcedure.h"
 
+class tMetaClientPlayerListPanel;
+
+// Name from the exe's RTTI (.?AVtCharacterLoggedOn@nAsyncClientPlayerListProcedures@@).
 namespace nAsyncClientPlayerListProcedures { class tCharacterLoggedOn : public nSwitch::tAsyncProcedure
 	{
 	public:
-		// HYPOTHESIS: the constructor takes the owner and keeps it at +0x44.
-		tCharacterLoggedOn( void* panel );
 		virtual ~tCharacterLoggedOn();
+		// The parameter name is from the validate( relay ) text. HYPOTHESIS: its type is the
+		// one 0x00601ca9, the second callback, uses the member as.
+		tCharacterLoggedOn( tMetaClientPlayerListPanel* relay );
+		// HYPOTHESIS: the callback for message 2.
+		void fn_00601b33( const nDataStore::tBuffer* buffer );
 
 	protected:
-		void* field_44;
+		tMetaClientPlayerListPanel* fRelay;
 	};
 }
 

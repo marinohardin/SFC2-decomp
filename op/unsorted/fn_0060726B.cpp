@@ -1,13 +1,5 @@
 #include "unsorted/c_auto_ptr.h"
-
-// HYPOTHESIS: only the size (0x3c) is known.
-class tClientSettings
-{
-public:
-	tClientSettings();
-
-	char m_00[0x3c];
-};
+#include "unsorted/tClientSettings.h"
 
 // HYPOTHESIS: a flag and a dword that its inline constructor clears; its class is unnamed
 class fn_00c3a498_Object

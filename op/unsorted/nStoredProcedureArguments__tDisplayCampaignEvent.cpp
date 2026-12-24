@@ -3,19 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Common/DataStore/Streamable.h"
-
-// Name from the exe's RTTI.
-// HYPOTHESIS: the two members and their types, from what the constructor stores.
-namespace nStoredProcedureArguments { class tDisplayCampaignEvent : public nDataStore::tStreamable
-	{
-	public:
-		tDisplayCampaignEvent( long field0C, long field10 );
-
-		long fField0C;
-		long fField10;
-	};
-}
+#include "unsorted/nStoredProcedureArguments__tDisplayCampaignEvent.h"
 
 // FUNCTION: STARFLEETOP 0x00550759
 nStoredProcedureArguments::tDisplayCampaignEvent::tDisplayCampaignEvent( long field0C, long field10 )
