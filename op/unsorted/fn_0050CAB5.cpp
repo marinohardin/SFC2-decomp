@@ -7,6 +7,21 @@
 
 #include "Tiger/tbasicfile.h"
 #include "Tiger/tbasicsoundfilezip.h"
+#include "unsorted/tSndMgr_Miles.h"
+
+// MATCH-ONLY: the list's node allocation is written out in unsorted/fn_00520000.cpp.
+template<> std::list<int>::_Nodeptr std::list<int>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
+
+// FUNCTION: STARFLEETOP 0x0050cab5
+fn_0050cb59_object::fn_0050cb59_object()
+{
+	field_0 = 0xffff;
+	field_8 = 0;
+	field_2 = 1;
+	field_3 = 0;
+	field_4 = 0;
+	field_3c4 = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0050cb19
 tSndZipInfoMgr::~tSndZipInfoMgr()

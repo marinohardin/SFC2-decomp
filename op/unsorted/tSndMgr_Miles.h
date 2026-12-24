@@ -60,6 +60,17 @@ public:
 	char pad_0015[0x3];
 };
 
+// HYPOTHESIS: one of two 0x28-byte elements of the object below (0x0050d91b indexes them); only
+// the two values it tests and the flag 0x0050d95c sets are known.
+struct fn_0050d91b_element
+{
+	long field_0;
+	long field_4;
+	char pad_8[0x1c];
+	char field_24;
+	char pad_25[0x3];
+};
+
 class fn_0050cb59_object
 {
 public:
@@ -73,6 +84,8 @@ public:
 	void fn_0050d5ec( long param_1, char *param_2 );
 	// HYPOTHESIS: the current track's playback rate, sample format, type flags and ADPCM block size.
 	void fn_0050d8f0( long *param_1, long *param_2, unsigned long *param_3, unsigned long *param_4 );
+	// HYPOTHESIS: whether an element has both its values; it asserts the index is 0 or 1.
+	long fn_0050d91b( long param_1 );
 	// HYPOTHESIS: stops the music; vfunction22 then clears the two fields after it.
 	void fn_0050d95c( char param_1 );
 	// HYPOTHESIS: a value of the playing music, read by vfunction23.
@@ -80,11 +93,25 @@ public:
 	// HYPOTHESIS: fills a buffer with the next music data, sets *param_3 to its length; zero at the end.
 	char fn_0050d7ed( void *param_1, unsigned long param_2, unsigned long *param_3, long param_4 );
 
-	char pad_0000[0x8];
+	// HYPOTHESIS: the layout from the constructor (0x0050cab5) and the members above.
+	// HYPOTHESIS: volatile where the original stores a constant with a plain mov, as these are
+	// shared with the callback thread.
+	volatile unsigned short field_0;
+	volatile char field_2;
+	char field_3;
+	volatile char field_4;
+	char pad_0005[0x3];
 	long field_8;
 	long field_c;
-	char pad_0010[0x3c8 - 0x10];
+	fn_0050d91b_element field_10[2];
+	tSndZipInfoMgr field_60;
+	tBasicFile *field_2b4;
+	char pad_02b8[0x100];
+	std::list<int> field_3b8;
+	long field_3c4;
 };
+
+typedef char fn_0050cb59_object_size_is_0x3c8[sizeof(fn_0050cb59_object) == 0x3c8 ? 1 : -1];
 
 // The two callbacks tSndMgr_Miles's constructor (0x0050ebcf) builds in place, with their vtables
 // (0x007ab0b4, two slots; 0x007ab0a4, three slots); RTTI names both and their base.

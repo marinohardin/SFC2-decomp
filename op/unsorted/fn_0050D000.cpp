@@ -4,14 +4,88 @@
 // Profile:   game-release (harness/units.json)
 
 #include <list>
+#include <string.h>
 
+#include "Tiger/tbasic.h"
 #include "Tiger/tbasicfile.h"
+#include "unsorted/tSndMgr_Miles.h"
 
 // HYPOTHESIS: the list's element, 0x24 bytes by the copy in 0x0050de56; nothing shows its members.
 struct fn_0050de56_element
 {
 	int field_0[9];
 };
+
+// HYPOTHESIS: advances the row until the table has a text in its first column, or runs out.
+// FUNCTION: STARFLEETOP 0x0050d503
+void fn_0050d503( ParseTabData *param_1, unsigned long *param_2 )
+{
+	char *text;
+
+	for ( ; *param_2 < param_1->vfunction9(); ++*param_2 )
+	{
+		if ( param_1->vfunction8( *param_2, 0, &text ) )
+			break;
+	}
+}
+
+// HYPOTHESIS: a class with a list at +0x08 of elements that start with a name; no caller shows
+// which class it is.
+class fn_0050d7a1_type
+{
+public:
+	fn_0050de56_element *fn_0050d7a1( const char *param_1 );
+
+protected:
+	char							pad_0[0x8];
+	std::list<fn_0050de56_element>	field_8;
+};
+
+// FUNCTION: STARFLEETOP 0x0050d7a1
+fn_0050de56_element *fn_0050d7a1_type::fn_0050d7a1( const char *param_1 )
+{
+	fn_0050de56_element *result = 0;
+
+	for ( std::list<fn_0050de56_element>::iterator it = field_8.begin(); it != field_8.end(); ++it )
+	{
+		if ( stricmp( param_1, (const char *)(*it).field_0 ) == 0 )
+		{
+			result = &*it;
+			break;
+		}
+	}
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0050d8f0
+void fn_0050cb59_object::fn_0050d8f0( long *param_1, long *param_2, unsigned long *param_3, unsigned long *param_4 )
+{
+	*param_1 = 22050;
+	*param_2 = 3;
+	*param_3 = 1;
+	*param_4 = 4;
+}
+
+// FUNCTION: STARFLEETOP 0x0050d91b
+long fn_0050cb59_object::fn_0050d91b( long param_1 )
+{
+	assert( param_1 == 0 || param_1 == 1 );
+	if ( field_10[param_1].field_4 && field_10[param_1].field_0 )
+		return 1;
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0050d95c
+void fn_0050cb59_object::fn_0050d95c( char param_1 )
+{
+	field_2 = 0;
+	field_4 = 1;
+	if ( param_1 )
+	{
+		field_10[0].field_24 = 1;
+		field_10[1].field_24 = 1;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0050d976
 void fn_0050d976( tBasicFile *param_1, unsigned short param_2 )
@@ -30,6 +104,36 @@ void fn_0050d976( tBasicFile *param_1, unsigned short param_2 )
 
 // HYPOTHESIS: the list's node allocator, defined below.
 int* __stdcall fn_0050de91(int* a, int* b);
+
+// HYPOTHESIS: a class with a list at +0x24 of elements that start with a name, and two of its
+// iterators: the one found by name and the one after it. No caller shows which class it is.
+class fn_0050dd55_type
+{
+public:
+	void fn_0050dd55( const char *param_1 );
+
+protected:
+	char									pad_0[0x24];
+	std::list<fn_0050de56_element>			field_24;
+	std::list<fn_0050de56_element>::iterator	field_30;
+	std::list<fn_0050de56_element>::iterator	field_34;
+};
+
+// FUNCTION: STARFLEETOP 0x0050dd55
+void fn_0050dd55_type::fn_0050dd55( const char *param_1 )
+{
+	assert( param_1 );
+	for ( std::list<fn_0050de56_element>::iterator it = field_24.begin(); it != field_24.end(); ++it )
+	{
+		if ( stricmp( (const char *)(*it).field_0, param_1 ) == 0 )
+		{
+			field_30 = it;
+			field_34 = it;
+			++field_34;
+			break;
+		}
+	}
+}
 
 // MATCH-ONLY: the library's single-element insert, the header's body written out as a
 // specialization so that it has source lines in this unit and calls 0x0050de91 by its name.
