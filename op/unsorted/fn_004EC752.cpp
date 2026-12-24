@@ -3,7 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Tiger/tvectormath.h"
+#include "unsorted/tFx_ADDBlast.h"
 #include "unsorted/tApp3dBase.h"
 
 extern const float g_007a9780;	// half the width of the flash
@@ -12,9 +12,9 @@ extern tMatrix gMatrix_0092f5b8;
 extern float g_0092f360[15][4];	// HYPOTHESIS: a set of texture coordinates for each of 15 frames
 extern long g_0092f460;
 
-// HYPOTHESIS: __stdcall (the original pops its arguments); it may be a member that ignores this.
+// A member that ignores this: slot 2 of tFx_ADDBlast (0x004ec5f0) loads ecx for the call.
 // FUNCTION: STARFLEETOP 0x004ec752
-void __stdcall fn_004ec752(tPoint3 aPos, float aTime, tView3D *view)
+void tFx_ADDBlast::fn_004ec752(tPoint3 aPos, float aTime, tView3D *view)
 {
 	tPoint3 pos = aPos;
 	gMatrix_0092f5b8.mTransform(pos);
