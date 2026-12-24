@@ -152,7 +152,7 @@ public:
     bool fn_0044f93c();
     // HYPOTHESIS: the class, as 0x0044fa4c: it uses field_148 and field_248.
     bool fn_0044f9fc(int param_1);
-    void fn_0044f98f(int param_1);
+    bool fn_0044f98f(int param_1);
     // HYPOTHESIS: a test 0x0044f93c makes before it goes through the four entries at +0x108.
     bool fn_0045022a();
     // HYPOTHESIS: a second test 0x004503ae makes before it launches.

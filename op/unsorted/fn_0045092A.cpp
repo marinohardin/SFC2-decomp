@@ -5,6 +5,7 @@
 
 #include <list>
 #include <set>
+#include <new>
 
 #include "unsorted/fn_004832b3_elem.h"
 
@@ -64,6 +65,14 @@ struct fn_00450b9d_tree
 
 	void fn_00450b9d( const fn_00450b9d_tree& other );
 	node* fn_00450c37( node* root, node* parent );
+	static node* _Buynode( node* parent, char color )
+	{
+		node* s = (node*)operator new( sizeof( node ) );
+		s->isnil = 0;
+		s->parent = parent;
+		s->color = color;
+		return s;
+	}
 
 	static node* _Min( node* p ) { while( !p->left->isnil ) p = p->left; return p; }
 	static node* _Max( node* p ) { while( !p->right->isnil ) p = p->right; return p; }
@@ -104,3 +113,21 @@ template<> std::list<int>::iterator std::list<int>::erase( iterator _F, iterator
 }
 
 template class std::list<int>;	// MATCH-ONLY: makes VC6 emit the range erase above out of line
+
+// FUNCTION: STARFLEETOP 0x00450c37
+fn_00450b9d_tree::node* fn_00450b9d_tree::fn_00450c37( node* root, node* parent )
+{
+	node* newroot = m_nil;
+	if( !root->isnil )
+	{
+		node* s = _Buynode( parent, root->color );
+		new( &s->value ) int( root->value );
+		s->left = m_nil;
+		s->right = m_nil;
+		if( newroot == m_nil )
+			newroot = s;
+		s->left = fn_00450c37( root->left, s );
+		s->right = fn_00450c37( root->right, s );
+	}
+	return newroot;
+}

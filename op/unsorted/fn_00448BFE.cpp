@@ -115,6 +115,19 @@ void tShipSystemsExt::vfunction166( int param_1 )
     m950 = param_1;
 }
 
+// HYPOTHESIS: the parameters' types; 1 picks the fighter's systems.
+// FUNCTION: STARFLEETOP 0x00448e4b
+tShipSystems* fn_00448e4b( unsigned long param_1, int param_2 )
+{
+    switch( param_2 )
+    {
+    case 1:
+        return new tShipSystemsFighter( param_1 );
+    default:
+        return new tShipSystemsExt( param_1 );
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x00448eb0
 void tShipSystemsExt::vfunction150( float param_1 )
 {

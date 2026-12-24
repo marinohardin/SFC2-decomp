@@ -238,6 +238,19 @@ public:
     virtual int vfunction149( int param_1 );
     virtual void vfunction153();
     virtual void vfunction154( int param_1 );
+    // HYPOTHESIS: the remaining slots of the base, with its signatures; the class is constructed
+    // by 0x00448e4b, so it leaves none of them pure.
+    virtual void vfunction12();
+    virtual void vfunction40();
+    virtual int vfunction94();
+    virtual float vfunction121();
+    virtual float vfunction122();
+    virtual void vfunction162( short param_1 );
+    virtual void vfunction163();
+    virtual void vfunction164();
+    virtual void vfunction167();
+    virtual void vfunction168();
+    virtual void vfunction169( int param_1 );
     // The overrides below are the other slots vftable 0x0079d530 fills with this class's own
     // bodies (slot = N - 1), declared with tShipSystems's signatures, which are not all known.
     // Slots 154 (0x0044cc1a) and 112 (0x0044cf83) match exact as void.
