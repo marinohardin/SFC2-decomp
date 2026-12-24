@@ -22,6 +22,7 @@ namespace nAsyncClientMapProcedures
 	class tTurnBreak;
 	class tMapChange;
 	class tMoveResponse;
+	class tRequestLogonInformation;
 	class tPlayerChange;
 	class tUpdateFleetIcons;
 	class tGetEmpireInfo;
@@ -120,7 +121,8 @@ public:
 	void fn_005e5430( nAsyncClientMapProcedures::tTurnBreak** out );
 	void fn_005e555f( nAsyncClientMapProcedures::tMapChange** out );
 	void fn_005e55be( nAsyncClientMapProcedures::tMoveResponse** out );
-	void fn_005e5686( nAsyncClientMapProcedures::tUpdateFleetIcons** out );
+	void fn_005e5622( nAsyncClientMapProcedures::tRequestLogonInformation** out );
+	void fn_005e5686(nAsyncClientMapProcedures::tUpdateFleetIcons** out );
 	void fn_005e56ea(nAsyncClientMapProcedures::tPlayerChange** out );
 	void fn_005e574e( nAsyncClientMapProcedures::tGetEmpireInfo** out );
 	int fn_005e5957( unsigned long flag );

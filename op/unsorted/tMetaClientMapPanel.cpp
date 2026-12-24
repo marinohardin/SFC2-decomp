@@ -6,7 +6,7 @@
 #include "unsorted/tMetaClientMapPanel.h"
 #include "Switch/AsyncProcedure.h"
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tMapChange.h"
-
+#include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tRequestLogonInformation.h"
 #include "unsorted/nAsyncClientMapProcedures__tTurnBreak.h"
 #include "unsorted/nAsyncClientMapProcedures__tPlayerChange.h"
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tMoveResponse.h"
@@ -102,6 +102,14 @@ void tMetaClientMapPanel::fn_005e55be( nAsyncClientMapProcedures::tMoveResponse*
 {
 	tOptex::tGuard guard( &field_dc );
 	*out = new nAsyncClientMapProcedures::tMoveResponse( reinterpret_cast<fn_005e5bd7_class*>( this ) );
+}
+
+// HYPOTHESIS: a member of the panel, as 0x005e5430.
+// FUNCTION: STARFLEETOP 0x005e5622
+void tMetaClientMapPanel::fn_005e5622( nAsyncClientMapProcedures::tRequestLogonInformation** out )
+{
+	tOptex::tGuard guard( &field_dc );
+	*out = new nAsyncClientMapProcedures::tRequestLogonInformation( reinterpret_cast<fn_005e5bd7_class*>( this ) );
 }
 
 // HYPOTHESIS: a member of the panel, as 0x005e5430.
