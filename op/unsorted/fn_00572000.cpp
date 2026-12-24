@@ -132,6 +132,28 @@ fn_005727a2_iterator fn_005727a2_map::fn_005727a2(fn_005727a2_node* x, fn_005727
 // HYPOTHESIS: the element of the vector at 0x00571e33 (unsorted/fn_00571000.cpp).
 class fn_00571e33_elem;
 
+// HYPOTHESIS: a reduced declaration of the vector of pointers whose copy constructor is
+// 0x00571b81 (unsorted/fn_00571000.cpp).
+struct fn_00571b81_vector
+{
+	fn_00571b81_vector(const fn_00571b81_vector& x);
+	char m_00[0x10];
+};
+
+// HYPOTHESIS: the value the tree at 0x005727a2 holds: the int key, then that vector.
+struct fn_005728e6_value
+{
+	int m_0x00;
+	fn_00571b81_vector m_0x04;
+};
+
+// HYPOTHESIS: the library's construct helper held out of line for this value, as 0x005a2162.
+// FUNCTION: STARFLEETOP 0x005728e6
+void fn_005728e6(fn_005727a2_key* dest, fn_005727a2_key* src)
+{
+	new ((void*)dest) fn_005728e6_value(*(const fn_005728e6_value*)src);
+}
+
 // HYPOTHESIS: the library allocator's construct() instantiation for the 0x98-byte element.
 // MATCH-ONLY: the callers name the element fn_00571e33_elem; the constructor called is tPreparedMissions'.
 // FUNCTION: STARFLEETOP 0x00572965

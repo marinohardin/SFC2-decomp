@@ -22,3 +22,6 @@ nStoredProcedureArguments::tUpdatePoliticalTensionMatrixRequest::tUpdatePolitica
 	: tResponse( 0 )
 {
 }
+
+// The implicit destructor; the constructor above makes this unit emit it with the vtable.
+// FUNCTION: STARFLEETOP 0x0054e35a ??1tUpdatePoliticalTensionMatrixResponse@tUpdatePoliticalTensionMatrixRequest@nStoredProcedureArguments@@UAE@XZ

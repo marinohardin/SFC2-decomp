@@ -3,7 +3,24 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <new>
+#include "unsorted/tCampaignInfo.h"
+
 extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: a 4-byte key and a tCampaignInfo, as a tree's value.
+struct fn_005dc089_value
+{
+	long m_00;
+	tCampaignInfo m_04;
+};
+
+// HYPOTHESIS: the library's construct helper held out of line for this value, as 0x005a2162.
+// FUNCTION: STARFLEETOP 0x005dc089
+void fn_005dc089(fn_005dc089_value* dest, const fn_005dc089_value& src)
+{
+	new ((void*)dest) fn_005dc089_value(src);
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();

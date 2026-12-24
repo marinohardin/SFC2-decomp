@@ -80,12 +80,21 @@ struct fn_0055e326_iterator
 {
 	fn_0055e326_iterator() {}
 	fn_0055e326_iterator(fn_0055e326_node* p) : m_0x00(p) {}
+	void fn_0042dcfb();
 	fn_0055e326_node* m_0x00;
+};
+
+struct fn_0055e27c_result
+{
+	fn_0055e27c_result(const fn_0055e326_iterator& a, bool b) : first(a), second(b) {}
+	fn_0055e326_iterator first;
+	bool second;
 };
 
 class fn_0055e326_map
 {
 public:
+	fn_0055e27c_result fn_0055e27c(fn_0055e326_key* value);
 	fn_0055e326_iterator fn_0055e326(fn_0055e326_node* x, fn_0055e326_node* y, fn_0055e326_key* value);
 	char m_0x00[4];
 	fn_0055e326_node* m_0x04;
@@ -95,6 +104,33 @@ public:
 	void fn_00556fd0(fn_0055e326_node* x);
 	void fn_00558526(fn_0055e326_node* x);
 };
+
+// HYPOTHESIS: the tree's single-element insert, as 0x004d2cca, for a string key.
+// FUNCTION: STARFLEETOP 0x0055e27c
+fn_0055e27c_result fn_0055e326_map::fn_0055e27c(fn_0055e326_key* value)
+{
+	fn_0055e326_node* x = m_0x04->m_0x04;
+	fn_0055e326_node* y = m_0x04;
+	bool comp = true;
+	while (x != m_0x08)
+	{
+		y = x;
+		comp = value->fn_0040651e(x->m_0x0c) < 0;
+		x = comp ? x->m_0x00 : x->m_0x08;
+	}
+	if (m_0x0c)
+		return fn_0055e27c_result(fn_0055e326(x, y, value), true);
+	fn_0055e326_iterator j(y);
+	if (!comp)
+		;
+	else if (j.m_0x00 == m_0x04->m_0x00)
+		return fn_0055e27c_result(fn_0055e326(x, y, value), true);
+	else
+		j.fn_0042dcfb();
+	if (j.m_0x00->m_0x0c.fn_0040651e(*value) < 0)
+		return fn_0055e27c_result(fn_0055e326(x, y, value), true);
+	return fn_0055e27c_result(j, false);
+}
 
 // FUNCTION: STARFLEETOP 0x0055e326
 fn_0055e326_iterator fn_0055e326_map::fn_0055e326(fn_0055e326_node* x, fn_0055e326_node* y, fn_0055e326_key* value)

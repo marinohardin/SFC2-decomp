@@ -6,6 +6,7 @@
 #include <functional>
 #include <map>
 #include <new>
+#include <vector>
 
 // MATCH-ONLY: the original's library's _Min and _Max, which stop at a node's nil flag (+0x21);
 // the toolchain's compare with a static nil node instead. Left is at +0x0, right at +0x8.
@@ -430,4 +431,24 @@ void fn_005cdd09( fn_005cdd09_map* _P, const fn_005cdd09_map& _V )
 void fn_005cdd54(fn_005cddb9_elem* _P, const fn_005cddb9_elem& _V)
 {
 	new ((void*)_P) fn_005cddb9_elem(_V);
+}
+
+class fn_005ccea0_object;
+
+// MATCH-ONLY: the original calls the vector's copy constructor (0x005cd525) out of line;
+// declaring the specialization keeps it from being expanded here.
+template<> std::vector<fn_005ccea0_object*>::vector(const std::vector<fn_005ccea0_object*>& x);
+
+// HYPOTHESIS: the value of the tree at 0x005cdb52: the int key, then a vector of pointers.
+struct fn_005cdd81_value
+{
+	long m_0x00;
+	std::vector<fn_005ccea0_object*> m_0x04;
+};
+
+// HYPOTHESIS: the library's construct helper held out of line for this value, as 0x005a2162.
+// FUNCTION: STARFLEETOP 0x005cdd81
+void fn_005cdd81(fn_005cdb52_key* dest, fn_005cdb52_key* src)
+{
+	new ((void*)dest) fn_005cdd81_value(*(const fn_005cdd81_value*)src);
 }

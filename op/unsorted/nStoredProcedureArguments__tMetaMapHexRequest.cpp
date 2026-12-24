@@ -14,6 +14,9 @@ tMetaMapHexRequest::tMetaMapHexRequest()
 {
 }
 
+// The implicit destructor; the constructor above makes this unit emit it with the vtable.
+// FUNCTION: STARFLEETOP 0x0054cf96 ??1tMetaMapHexRequest@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x0054d042
 void tMetaMapHexRequest::StreamIn( nDataStore::tInput& input )
 {
