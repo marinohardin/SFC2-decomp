@@ -309,6 +309,21 @@ void fn_0058f7f1( std::pair<const int, tSingleAccessWrapper<tObject_005391b0> > 
 	new ( (void *)p ) std::pair<const int, tSingleAccessWrapper<tObject_005391b0> >( v );
 }
 
+// The SDK's tSingleAccessWrapper::IsValid, one folded copy for every instantiation.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0058f829
+template<> bool tSingleAccessWrapper<tObject_005391b0>::IsValid() const
+{
+	bool valid = false;
+
+	fPointerOptex.Enter();
+	if( fpPointer )
+		valid = true;
+	fPointerOptex.Leave();
+
+	return valid;
+}
+
 // HYPOTHESIS: one more such copy, by the same body; the instantiation is not identified.
 class tAccessPointer_0058f84d
 {

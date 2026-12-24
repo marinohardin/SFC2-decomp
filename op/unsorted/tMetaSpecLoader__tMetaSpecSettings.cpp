@@ -6,7 +6,7 @@
 #include "unsorted/tMetaSpecLoader.h"
 
 // FUNCTION: STARFLEETOP 0x0058a777
-tMetaSpecLoader::tMetaSpecSettings::tMetaSpecSettings()
+tMetaSpecLoader::tMetaSpecSettings::tMetaSpecSettings() throw()
 {
 }
 

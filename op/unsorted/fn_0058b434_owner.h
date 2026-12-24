@@ -1,0 +1,45 @@
+//	fn_0058b434_owner.h: the holder of the ship specification entries, declared for
+//	unsorted/fn_0058B394.cpp and Meta/Servers/Ship/MetaSpecLoader.cpp.
+#ifndef fn_0058b434_owner_h
+#define fn_0058b434_owner_h 1
+
+#include <string>
+#include <vector>
+
+#include "unsorted/tSpecEntry.h"
+#include "unsorted/tFighterSpecEntry.h"
+#include "unsorted/tMetaSpecLoader.h"
+#include "unsorted/tCurrentTime.h"
+
+// The two vector destructors are claimed in unsorted/fn_00588205.cpp.
+template<> std::vector< tSpecEntry >::~vector();
+template<> std::vector< tFighterSpecEntry >::~vector();
+
+// HYPOTHESIS: the class is not known; only what its constructor and destructor touch is declared.
+class fn_0058b434_owner
+{
+public:
+	fn_0058b434_owner();
+	~fn_0058b434_owner();
+
+	// HYPOTHESIS: the parameter and return types; 0x0058b957 calls the two and tests al.
+	bool fn_0058b568( const std::string& param_1 );
+	bool fn_0058b75f( const std::string& param_1 );
+	void fn_0058b957( const std::string& param_1, const std::string& param_2 );
+	int fn_0058b9d6( long param_1 );
+
+	std::vector< tSpecEntry >			field_00;
+	std::vector< tFighterSpecEntry >	field_10;
+	tCurrentTime						field_20;
+	tMetaSpecLoader::tMetaSpecSettings	field_50;
+
+	// HYPOTHESIS: 0x0058b4d3 is taken as this class's because the two characters it reads, at
+	// +0x275 and +0x276, lie right behind field_50, which ends at +0x274.
+	void fn_0058b4d3( std::string& text );
+
+	char	field_274;
+	char	field_275;	// the character that may not stand twice in a row
+	char	field_276;	// the character put between two of them
+};
+
+#endif	// fn_0058b434_owner_h

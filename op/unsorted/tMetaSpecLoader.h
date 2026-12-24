@@ -42,8 +42,12 @@ public:
 	class tMetaSpecSettings
 	{
 	public:
-		tMetaSpecSettings();
+		// MATCH-ONLY: throw(), since 0x0058b3b9 sets no unwind state before the call.
+		tMetaSpecSettings() throw();
 		virtual ~tMetaSpecSettings();
+
+		// HYPOTHESIS: called by 0x0058b3b9 on the new settings; not identified.
+		void fn_0058ac34();
 
 	protected:
 		// The destructor 0x0058aa27 calls std::vector<std::string>'s destructor on each.
