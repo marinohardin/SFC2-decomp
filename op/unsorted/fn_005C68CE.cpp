@@ -9,6 +9,7 @@
 #include "unsorted/nAsyncTimeProcedures__tCauseTurnBreak.h"
 #include "unsorted/nAsyncTimeProcedures__tToggleTime.h"
 #include "unsorted/nAsyncTimeProcedures__tRSVP.h"
+#include "unsorted/nAsyncTimeProcedures__tRegisterForTurnBreak.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/nSwitch__tUniqueName.h"
 
@@ -33,14 +34,13 @@ namespace nAsyncTimeProcedures
 
 
 
-	// Unit-local stand-in for the RTTI class nAsyncTimeProcedures::tRegisterForTurnBreak (ctor 0x005c5bb4). HYPOTHESIS: as above.
-	class tAsyncTimeProcedure_tRegisterForTurnBreak : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tAsyncTimeProcedure_tRegisterForTurnBreak( void* relay );
 
-		unsigned char field_44[ 0x48 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
+
+
+
+
+
+
 
 
 
@@ -134,7 +134,7 @@ void fn_005c6932_owner::fn_005c6996( nAsyncTimeProcedures::tTurnBreak** out )
 void fn_005c6932_owner::fn_005c69fa( nAsyncTimeProcedures::tAsyncTimeProcedure_tRegisterForTurnBreak** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncTimeProcedures::tAsyncTimeProcedure_tRegisterForTurnBreak( this );
+	*out = (nAsyncTimeProcedures::tAsyncTimeProcedure_tRegisterForTurnBreak*) new nAsyncTimeProcedures::tRegisterForTurnBreak( this );
 }
 
 // FUNCTION: STARFLEETOP 0x005c6a5e
