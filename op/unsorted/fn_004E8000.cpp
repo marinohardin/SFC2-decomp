@@ -136,3 +136,62 @@ void tPlasmaLauncher::fn_004e8e88(float param_1)
 		count--;
 	} while (count > 0);
 }
+
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tObject_0090be60.h"
+#include "unsorted/tObject_008f5170.h"
+
+extern float g_0079e28c;	// 150.0f
+
+// MATCH-ONLY: the last comparison of 0x004e8fe4 is an inline function, as in 0x004d87e3; written
+// in place, the teams are pushed from memory.
+inline bool fn_004e8fe4_is3(int aTeam, int aOther)
+{
+	return gObject_0090be60->fn_00427581(aTeam, aOther) == 3;
+}
+
+// HYPOTHESIS: fills field_474 with the target and then with the entities within 150 of the ship
+// that the launcher can fire at (slot 131), whose team's relation to the ship's is neither 2 nor 3.
+// A ship that passes the 0x00419c87 test is entered once for each unit its system at 0xad4 counts.
+// fTarget holds each candidate while slot 131 tests it and is restored at the end.
+// FUNCTION: STARFLEETOP 0x004e8fe4
+void tPlasmaLauncher::fn_004e8fe4(int param_1)
+{
+	for (int i = 0; i < 5; i++)
+		field_474[i] = -1;
+	field_474[0] = fTarget;
+	tEntityShip *ship = (tEntityShip *)vfunction33();
+	int index = 1;
+	std::vector<tPhysicalEntity *> *list =
+		gObject_008f5170.fn_004255b5(((tObject_0042496f *)ship)->fn_00422cba(), g_0079e28c);
+	for (std::vector<tPhysicalEntity *>::iterator it = list->begin(); it != list->end() && index < param_1; ++it)
+	{
+		tEntityShip *entity = (tEntityShip *)g_008e1060.fn_004249c0(*it);
+		if (entity && entity != ship && (entity->fProperties & 2)
+			&& entity->fTeam != ship->fTeam
+			&& gObject_0090be60->fn_00427581(entity->fTeam, ship->fTeam) != 2
+			&& !fn_004e8fe4_is3(entity->fTeam, ship->fTeam))
+		{
+			fTarget = entity->fID;
+			if (vfunction132(0) && !entity->vfunction32())
+			{
+				if (entity->fn_00419c87())
+				{
+					int count = entity->field_ad4->vfunction86()->vfunction9();
+					if (fTarget == field_474[0])
+						count--;
+					do
+					{
+						if (count-- > 0)
+							field_474[index++] = fTarget;
+						else
+							break;
+					} while (index < param_1);
+				}
+				else if (fTarget != field_474[0])
+					field_474[index++] = fTarget;
+			}
+		}
+	}
+	fTarget = field_474[0];
+}
