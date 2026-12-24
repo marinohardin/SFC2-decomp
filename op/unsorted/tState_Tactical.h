@@ -185,6 +185,9 @@ public:
 	void fn_004bc5fc(int param_1);
 	// HYPOTHESIS: a member, as it calls 0x004ad89d and 0x004ad878 on this. The argument is not read.
 	void fn_004bc67e(int param_1);
+	// HYPOTHESIS: a member, as it calls 0x004bc55a without loading ecx; the argument is the event
+	// 0x004bc846 takes.
+	void fn_004bc712(long *event);
 	void fn_004bc846(long *event);
 	void fn_004ba05b(int *param_1);
 	void fn_004ba5ea(int *param_1);

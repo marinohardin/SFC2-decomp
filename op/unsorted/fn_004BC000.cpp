@@ -17,6 +17,9 @@
 #include "unsorted/fn_004b2cd3_View.h"
 #include "unsorted/fn_004b550b_owner.h"
 #include "unsorted/fn_00496330_object.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tTransporterSystem.h"
+#include "unsorted/tWeaponsOfficerSystem.h"
 
 extern tEntityMgr g_008e1060;
 extern fn_004bcf06_owner g_0091a0d0;
@@ -259,6 +262,32 @@ void tState_Tactical::fn_004bc67e(int param_1)
 		}
 	}
 }
+}
+
+// Beams a mine to the point of the map under the event's position, when it is within 50 of the
+// player's ship and the ship has mines left.
+// HYPOTHESIS: supply has no value when the ship has no weapons officer; the original then reads
+// through the stack slot it shares with transporter.
+// FUNCTION: STARFLEETOP 0x004bc712
+void tState_Tactical::fn_004bc712(long *event)
+{
+	tPoint3 point;
+	if (fn_004bc55a(event[6], event[7], (char *)&point))
+	{
+		tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+		if (ship && !g_00967af4->vfunction4())
+		{
+			tTransporterSystem *transporter =
+				(tTransporterSystem *)((tShipSystems *)ship->field_ad4)->vfunction88();
+			tWeaponsOfficerSystem *weapons = ship->field_ad4->vfunction78();
+			tValue<long> *supply;
+			if (weapons)
+				supply = &weapons->field_d8;
+			if (supply->m18 && g_008e1060.mGetDistanceFromEntityToPoint(ship, point) <= 50.0
+				&& transporter->fn_00455de9())
+				transporter->fn_00457026(point);
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004bc7d7
