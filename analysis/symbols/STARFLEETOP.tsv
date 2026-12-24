@@ -11857,6 +11857,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00598a73	function	tAICharacterParameters::StreamIn	tAICharacterParameters	?StreamIn@tAICharacterParameters@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x00598aed	function	fn_00598aed	tAICharacterParameters	?fn_00598aed@tAICharacterParameters@@QAE?AVtStrength@@XZ	claim		none
 0x00598b08	function	fn_00598b08	tAICharacterParameters	?fn_00598b08@tAICharacterParameters@@QAEJXZ	claim		none
+0x00598b08	folded	fn_00598b08	tNotify	?fn_00598b08@tNotify@@QBEJXZ	add		none
 0x00598b0c	function	fn_00598b0c	tAICharacterParameters	?fn_00598b0c@tAICharacterParameters@@QAEJXZ	claim		none
 0x00598b10	function	fn_00598b10	tAICharacterParameters	?fn_00598b10@tAICharacterParameters@@QAEDXZ	claim		none
 0x00598b3f	function	fn_00598b3f					none
