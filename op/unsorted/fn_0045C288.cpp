@@ -33,39 +33,39 @@ char fn_0045c701()
 	return g_0090bf20;
 }
 
-// HYPOTHESIS: a list; the head node's first word is the first element and erase() takes a range.
-class fn_0045cbfa_list
-{
-public:
-	struct node
-	{
-		node*	next;
-		node*	parent;
-		node*	right;
-	};
+#include "unsorted/fn_0045cbfa_list.h"
 
-	struct iterator
-	{
-		// HYPOTHESIS: a declared constructor, so the value returns through a hidden pointer.
-		iterator(node* q) : p(q) {}
-		void fn_0052e144();
-		iterator operator++(int) { iterator tmp = *this; fn_0052e144(); return tmp; }
-		bool operator!=(const iterator& other) const { return p != other.p; }
 
-		node*	p;
-	};
 
-	iterator fn_0045cb86(iterator first, iterator last);
-	void fn_0045cbfa();
-	iterator fn_0060ac82(iterator where);
-	void fn_0045cc74(node* root);
 
-	char	pad00[0x4];
-	node*	m_4;
-	node*	m_8;
-	char	pad0c[0x4];
-	int		m_10;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/fn_0045cf63_owner.h"
 
@@ -178,12 +178,12 @@ fn_0045c8e3_vector &fn_0045c8e3_vector::fn_0045c8e3(const fn_0045c8e3_vector &_X
 
 #include "unsorted/tObject_00479331.h"
 
-// HYPOTHESIS: a map<long,long>::operator[], as 0x00479331; the owner is not known.
-class fn_0045cade_object
-{
-public:
-	int *fn_0045cade(char *key);
-};
+#include "unsorted/fn_0045cade_object.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0045cade
 int *fn_0045cade_object::fn_0045cade(char *key)
