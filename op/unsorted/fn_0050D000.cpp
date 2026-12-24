@@ -8,9 +8,9 @@
 
 #include "Tiger/tbasic.h"
 #include "Tiger/tbasicfile.h"
+#include "unsorted/fn_0050cc11_type.h"
 #include "unsorted/fn_0050de56_element.h"
 #include "unsorted/tSndMgr_Miles.h"
-
 
 
 
@@ -118,6 +118,95 @@ protected:
 	std::list<fn_0050de56_element>::iterator	field_30;
 	std::list<fn_0050de56_element>::iterator	field_34;
 };
+
+void __cdecl fn_007364c0(char *aDest, const char *aSource);
+
+// FUNCTION: STARFLEETOP 0x0050dbd4
+const char *fn_0050cb59_object::fn_0050dbd4( long param_1 )
+{
+	const char *name;
+
+	for ( ;; )
+	{
+		if ( field_10[param_1].field_25 )
+		{
+			if ( field_4 )
+			{
+				field_0 = 0xffff;
+				field_4 = 0;
+			}
+			field_8 = 0;
+			field_c = 0;
+			return 0;
+		}
+		if ( field_10[param_1].field_24 )
+		{
+			name = field_10[param_1].field_4->fn_0050ddf2( field_2b8 );
+			if ( name )
+			{
+				field_10[param_1].field_25 = 1;
+				return name;
+			}
+		}
+		else if ( field_10[param_1].field_8 )
+		{
+			field_8 = field_10[param_1].field_8;
+			field_0 = field_8->field_38;
+			name = field_10[param_1].field_c;
+			if ( field_c && field_8 != field_c )
+			{
+				const char *next;
+				fn_0050cc11_type *link = field_8->fn_0050d709( field_c->field_38, name, &next, 1 );
+				if ( link )
+				{
+					field_10[param_1].field_8 = link;
+					field_10[param_1].field_c = next;
+				}
+				else
+					assert( 0 );
+			}
+			else
+			{
+				field_c = 0;
+				field_10[param_1].field_8 = 0;
+				field_10[param_1].field_c = 0;
+			}
+			fn_007364c0( field_2b8, name );
+			( (fn_0050dd55_type*)field_8 )->fn_0050dd55( name );
+			field_10[param_1].field_4 = field_8;
+			return name;
+		}
+
+		if ( field_2 && !field_10[param_1].field_24 )
+		{
+			name = field_10[param_1].field_4->fn_0050ddad( field_2b8, 1 );
+			if ( name )
+			{
+				fn_007364c0( field_2b8, name );
+				return field_2b8;
+			}
+		}
+		name = field_10[param_1].field_4->fn_0050de25();
+		if ( name )
+		{
+			fn_007364c0( field_2b8, name );
+			return field_2b8;
+		}
+		if ( !field_c )
+		{
+			field_8 = 0;
+			field_c = 0;
+			return 0;
+		}
+		fn_0050cc11_type *object = field_c;
+		field_8 = object;
+		field_0 = object->field_38;
+		param_1 = 0;
+		field_10[param_1].field_4 = object;
+		field_10[param_1].field_8 = 0;
+		object->field_34 = object->field_30 = object->field_24.begin();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0050dd55
 void fn_0050dd55_type::fn_0050dd55( const char *param_1 )

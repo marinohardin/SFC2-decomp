@@ -552,19 +552,17 @@ tObject_005237d1::tObject_005237d1()
 	m_04 = 0.0f;
 }
 
+// HYPOTHESIS: 88.65%; only the first loop differs. The original keeps its index in eax and stores
+// through [esi+eax*4]; here the compiler walks a pointer over m_00 and counts down from 4.
 // FUNCTION: STARFLEETOP 0x005237dc
 tObject_005237dc::tObject_005237dc(int aShipID)
 	: m_d8(false)
 	, m_140(aShipID)
 	, m_148(0)
 	, m_14c(0)
+	, m_34b0(0)
+	, m_34dc(0)
 {
-	m_34b0 = 0;
-	m_34cc.m_00 = false;
-	m_34cc.m_04 = 0;
-	m_34cc.m_08 = 0;
-	m_34cc.m_0c = 0;
-	m_34dc = 0;
 	for (int i = 0; i < 4; i++) {
 		for (int j = 0; j < 6; j++) {
 			m_150[i * 6 + j].m_00 = j;

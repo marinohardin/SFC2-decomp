@@ -61,15 +61,19 @@ public:
 	char pad_0015[0x3];
 };
 
-// HYPOTHESIS: one of two 0x28-byte elements of the object below (0x0050d91b indexes them); only
-// the two values it tests and the flag 0x0050d95c sets are known.
+// HYPOTHESIS: one of two 0x28-byte elements of the object below (0x0050d91b indexes them): the
+// object it plays, the one to play next with a name in it (0x0050dbd4), and two flags: the end is
+// asked for (0x0050d95c sets it), and the last name was handed out.
 struct fn_0050d91b_element
 {
 	long field_0;
-	long field_4;
-	char pad_8[0x1c];
-	char field_24;
-	char pad_25[0x3];
+	fn_0050cc11_type *field_4;
+	fn_0050cc11_type *field_8;
+	const char *field_c;
+	char pad_10[0x14];
+	volatile char field_24;	// HYPOTHESIS: volatile, shared with the callback thread
+	char field_25;
+	char pad_26[0x2];
 };
 
 class fn_0050cb59_object
@@ -95,6 +99,8 @@ public:
 	long fn_0050d91b( long param_1 );
 	// HYPOTHESIS: stops the music; vfunction22 then clears the two fields after it.
 	void fn_0050d95c( char param_1 );
+	// HYPOTHESIS: the next name an element plays, or 0 at the end.
+	const char *fn_0050dbd4( long param_1 );
 	// HYPOTHESIS: a value of the playing music, read by vfunction23.
 	long fn_0050d7d8();
 	// HYPOTHESIS: fills a buffer with the next music data, sets *param_3 to its length; zero at the end.
@@ -108,12 +114,13 @@ public:
 	char field_3;
 	volatile char field_4;
 	char pad_0005[0x3];
-	long field_8;
-	long field_c;
+	// HYPOTHESIS: the object playing and the one asked for (0x0050dbd4).
+	fn_0050cc11_type *field_8;
+	fn_0050cc11_type *field_c;
 	fn_0050d91b_element field_10[2];
 	tSndZipInfoMgr field_60;
 	tBasicFile *field_2b4;
-	char pad_02b8[0x100];
+	char field_2b8[0x100];	// HYPOTHESIS: the name 0x0050dbd4 answers
 	std::list<int> field_3b8;
 	long field_3c4;
 };

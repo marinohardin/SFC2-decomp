@@ -165,8 +165,8 @@ public:
 
 	// HYPOTHESIS: a member of this class (0x0050e7f1 calls it with its own this); takes the value
 	// under key 13 of a row (0x0050e7f1) or the chain count field_002c (0x0050ea68), and the row.
-	// The return type is not known.
-	void fn_0050e6b2( long param_1, char *param_2 );
+	// Answers a byte: whether the row was stored.
+	char fn_0050e6b2( long param_1, char *param_2 );
 
 	// HYPOTHESIS: a member of this class; it lies among its functions and reads +0x1c and +0x20.
 	// Returns the node of chain param_1 whose key is param_2.

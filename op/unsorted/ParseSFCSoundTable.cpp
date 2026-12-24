@@ -1,4 +1,5 @@
 #include <new>
+#include <stdlib.h>
 #include <string.h>
 
 #include "unsorted/ParseSFCSoundTable.h"
@@ -49,6 +50,52 @@ ParseSFCSoundTable::~ParseSFCSoundTable()
 void ParseSFCSoundTable::vfunction1( const char *param_1 )
 {
 	ParseTabData::vfunction1( param_1 );
+}
+
+// FUNCTION: STARFLEETOP 0x0050e6b2
+char ParseSFCSoundTable::fn_0050e6b2( long param_1, char *param_2 )
+{
+	if ( stricmp( *(char **)( param_2 + 0x14 ), "wave" ) == 0 )
+	{
+		if ( !field_001c )
+		{
+			field_0020 = param_1 + 50;
+			field_001c = (char *)malloc( field_0020 * sizeof( char * ) );
+			memset( field_001c, 0, field_0020 * sizeof( char * ) );
+		}
+		else if ( param_1 >= field_0020 )
+		{
+			field_001c = (char *)realloc( field_001c, ( param_1 + 50 ) * sizeof( char * ) );
+			memset( (char **)field_001c + field_0020, 0, ( param_1 + 50 - field_0020 ) * sizeof( char * ) );
+			field_0020 = param_1 + 50;
+		}
+		if ( field_001c )
+		{
+			( (char **)field_001c )[param_1] = param_2;
+			return 1;
+		}
+	}
+	else if ( stricmp( *(char **)( param_2 + 0x14 ), "class" ) == 0 )
+	{
+		if ( !field_0024 )
+		{
+			field_0028 = param_1 + 50;
+			field_0024 = (char *)malloc( field_0028 * sizeof( char * ) );
+			memset( field_0024, 0, field_0028 * sizeof( char * ) );
+		}
+		else if ( param_1 >= field_0028 )
+		{
+			field_0024 = (char *)realloc( field_0024, ( param_1 + 50 ) * sizeof( char * ) );
+			memset( (char **)field_0024 + field_0028, 0, ( param_1 + 50 - field_0028 ) * sizeof( char * ) );
+			field_0028 = param_1 + 50;
+		}
+		if ( field_0024 )
+		{
+			( (char **)field_0024 )[param_1] = param_2;
+			return 1;
+		}
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0050e7f1
