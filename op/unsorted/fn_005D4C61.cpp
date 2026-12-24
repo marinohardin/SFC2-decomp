@@ -6,13 +6,13 @@
 #include <memory>
 #include "Common/Thread/ThreadState.h"
 
-// HYPOTHESIS: only what 0x005d4c97 needs; 0x005d4d01 is its constructor.
-class tSFCThreadState : public tThreadState
-{
-	friend tThreadState *fn_005d4c97();
+// The class is in unsorted/tSFCThreadState.h; empty lines keep the line numbers.
+#include "unsorted/tSFCThreadState.h"
 
-	tSFCThreadState();
-};
+
+
+
+
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern char g_00c38918;
