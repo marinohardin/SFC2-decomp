@@ -18,30 +18,30 @@ extern const char g_0079ff34[];
 extern const char g_0079ff0c[];
 extern const char g_0079ff28[];
 
-// RTTI and vtable 0x0079ff44 identify the derived state. The constructor at
-// 0x0048a64f calls tGameState::tGameState and initializes through +0x1160.
-// Only the fields used by the recovered helpers are declared here.
-namespace tState_Namespace_VesselLibrary { class tState_VesselLibrary : public tGameState
-{
-public:
-	virtual char *vfunction13();	// slot 12
-	virtual void vfunction15( c_0046aa10_message *msg );	// slot 14
-	void fn_00489946();
-	void fn_00489973();
-	int fn_004899d0( int control );
-	// HYPOTHESIS: the parameter types and bool return are inferred from the index comparison at +0x44 and the result in AL.
-	bool fn_0048a1b4( long value, int filter );
-	void fn_0048a55f( int value );
+#include "unsorted/tState_VesselLibrary.h"
 
-private:
-	// 0x00489946 sets the name passed to the control helpers.
-	const char *m_0c;
-	char m_pad_10[0x2c - 0x10];
-	// 0x0048a64f constructs tValueBase at +0x2c and installs the tValue<long> vtable.
-	tValue<long> m_2c;
-	char m_pad_48[0x1164 - 0x48];
-};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: returns the state's name.
 // FUNCTION: STARFLEETOP 0x00489744

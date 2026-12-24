@@ -23,4 +23,16 @@ void _Sort( fn_0048870a_entry* _F, fn_0048870a_entry* _L, fn_0048870a_entry* )
 			_Sort(_M, _L, (fn_0048870a_entry*)0), _L = _M;
 		else
 			_Sort(_F, _M, (fn_0048870a_entry*)0), _F = _M; }}
+// The library's insertion sort for the same entries, which _Sort_0 calls through _Insertion_sort.
+// FUNCTION: STARFLEETOP 0x00489210
+template<>
+void _Insertion_sort_1( fn_0048870a_entry* _F, fn_0048870a_entry* _L, fn_0048870a_entry* )
+	{if (_F != _L)
+		for (fn_0048870a_entry* _M = _F; ++_M != _L; )
+			{fn_0048870a_entry _V = *_M;
+			if (!(_V < *_F))
+				_Unguarded_insert(_M, _V);
+			else
+				{copy_backward(_F, _M, _M + 1);
+				*_F = _V; }}}
 }

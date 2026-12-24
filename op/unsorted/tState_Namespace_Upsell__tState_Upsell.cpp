@@ -7,10 +7,16 @@
 #include "unsorted/tGameState.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_00c7c120_Object.h"
+#include "unsorted/fn_004D3143.h"
 
 void *fn_0046a755();
 void fn_0046aa58();
+int fn_0046abb9();
 void fn_004d3306( long arg1 );
+
+// HYPOTHESIS: the endings of the screen's name, for a display 640 wide and for any other.
+extern const char g_0084c368[];
+extern const char g_0084c360[];
 
 namespace tState_Namespace_Upsell
 {
@@ -26,10 +32,10 @@ public:
 	virtual char *vfunction13();
 	virtual void vfunction15(c_0046aa10_message *param_1);
 	// HYPOTHESIS: a member of this state (it takes this in ecx and lies among its functions);
-	// when it returns false the state quits.
+	// it shows the next screen, and when it returns false the state quits.
 	bool fn_004894ad();
 
-	char field_0c[4];
+	int field_0c;	// the number of the screen shown
 	double field_10;	// the tick of the last count
 	int field_18;	// the count, taken down once a second
 	tString field_1c;
@@ -69,6 +75,24 @@ void tState_Upsell::vfunction3()
 			return;
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004894ad
+bool tState_Upsell::fn_004894ad()
+{
+	field_10 = static_cast<tFrameTimer *>(fn_0046a755())->mGetTick();
+	field_18 = 120;
+	if (field_1c.mStrLen() > 0)
+		fn_004d3306((long)field_1c.mCharStr());
+
+	field_0c++;
+	field_1c = "Upsell";
+	field_1c.mAppendInt32s(field_0c, 1);
+	if (fn_0046abb9() == 640)
+		field_1c += g_0084c368;
+	else
+		field_1c += g_0084c360;
+	return fn_004d31ed(field_1c.mCharStr(), 1, 0, 640, 480);
 }
 
 // FUNCTION: STARFLEETOP 0x00489540
