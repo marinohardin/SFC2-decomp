@@ -6,6 +6,7 @@
 #include <string>
 #include "unsorted/fn_0055fe12_value.h"
 #include "unsorted/fn_005f762d_object.h"
+#include "unsorted/fn_005fb14e_tree.h"
 
 void fn_0055fde5(fn_0055fe12_value* _P, const fn_0055fe12_value& _V);
 
@@ -120,7 +121,6 @@ public:
 	iterator fn_0055dd78(iterator where);
 	void fn_005d0f7f(fn_005d0e0c_node* n);
 	iterator begin() { return iterator(m_head->left); }
-	~fn_005d0e0c_tree();
 
 	char m_00[4];
 	fn_005d0e0c_node* m_head;
@@ -129,15 +129,23 @@ public:
 	long m_size;
 };
 
-// HYPOTHESIS: that tree's destructor.
+// That tree's destructor, which ~tVerification (0x005d098d) calls on its map.
+// MATCH-ONLY: the range erase is called by the name of its stand-in class above.
 // FUNCTION: STARFLEETOP 0x005d0dd4
-fn_005d0e0c_tree::~fn_005d0e0c_tree()
+template<> fn_0055dd78_tree::~_Tree()
 {
-	fn_005d0e0c(begin(), iterator(m_head));
-	::operator delete(m_head);
-	m_head = 0, m_size = 0;
-	::operator delete(m_nil);
-	m_nil = 0;
+	fn_005d0e0c_tree* tree = (fn_005d0e0c_tree*)this;
+	tree->fn_005d0e0c(tree->begin(), fn_005d0e0c_tree::iterator(tree->m_head));
+	::operator delete(tree->m_head);
+	tree->m_head = 0, tree->m_size = 0;
+	::operator delete(tree->m_nil);
+	tree->m_nil = 0;
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the destructor above out of line.
+void fn_005d0dd4_use(fn_0055dd78_tree* tree)
+{
+	tree->~_Tree();
 }
 
 // FUNCTION: STARFLEETOP 0x005d0e0c

@@ -14,7 +14,7 @@
 #include "Common/BaseTypes.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Crypto/CRC32.h"
-#include <map>
+#include "unsorted/fn_005fb14e_tree.h"
 
 // 0x424 bytes: the distance between the two members of the client security initialize procedure
 // (nAsyncClientSecurityProcedures::tInitialize) that follow its base.
@@ -30,10 +30,11 @@ public:
 	virtual	void StreamIn( nDataStore::tInput& input );
 
 protected:
-	// The constructor 0x005d0933 builds +0x0c with std::map<int, int>'s _Tree::_Init (0x0055fd14)
-	// and +0x20 with tCRC32's constructor; the destructor 0x005d098d destroys them in reverse.
+	// The constructor 0x005d0933 builds +0x0c with a map's _Tree::_Init (0x0055fd14) and +0x20 with
+	// tCRC32's constructor; the destructor 0x005d098d destroys them in reverse. The map's nodes are
+	// 0x24 bytes and its destructor (0x005d0dd4) erases them with 0x0055dd78, a map of string to int.
 	// HYPOTHESIS: the names; no evidence gives them.
-	std::map<int, int> field_0c;
+	std::map<std::string, int, fn_0055dd78_less> field_0c;
 	tCRC32 field_20;
 };
 
@@ -41,7 +42,7 @@ typedef char tVerification_size_is_0x424[sizeof(tVerification) == 0x424 ? 1 : -1
 
 // Stream the map out and in; defined in unsorted/fn_005D1000.cpp's range.
 // HYPOTHESIS: the parameter types, from the two calls here.
-void fn_005d1101( nDataStore::tOutput& output, const std::map<int, int>& map );
-void fn_005d115f( nDataStore::tInput& input, std::map<int, int>& map );
+void fn_005d1101( nDataStore::tOutput& output, const std::map<std::string, int, fn_0055dd78_less>& map );
+void fn_005d115f( nDataStore::tInput& input, std::map<std::string, int, fn_0055dd78_less>& map );
 
 #endif

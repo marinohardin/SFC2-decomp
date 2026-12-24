@@ -90,11 +90,11 @@ public:
 void fn_0055fde5( fn_0055fe12_value* _P, const fn_0055fe12_value& _V );
 
 #include "unsorted/fn_0053aab4_copy.h"
-// HYPOTHESIS: the library's copy of another tree for std::map<int, int>.
+// HYPOTHESIS: the library's copy of another tree for tVerification's map.
 // MATCH-ONLY: written as a specialization; the nil node, the nil flag (+0x21) and the size are
 // where the original's library kept them.
 // FUNCTION: STARFLEETOP 0x0055fcb2
-template<> void std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >::_Copy( const _Myt& _X )
+template<> void fn_0055dd78_tree::_Copy( const _Myt& _X )
 {
 #define FN_COPY( x, p ) ((fn_0055fd64_Tree*)this)->fn_0055fd64((fn_0055fd64_Node*)(x), (fn_0055fd64_Node*)(p))
 	FN_0053AAB4_COPY_BODY( 0x21, _X, FN_COPY )
@@ -102,7 +102,7 @@ template<> void std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_
 }
 
 // MATCH-ONLY: never called; makes VC6 emit the copy above, which it would otherwise hold inline.
-struct fn_0055fcb2_use : std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >
+struct fn_0055fcb2_use : fn_0055dd78_tree
 {
 	void fn_use( const fn_0055fcb2_use& other ) { _Copy( other ); }
 };

@@ -432,7 +432,7 @@ struct fn_005cde02_elem
 {
 	fn_005cde02_elem(const fn_005cde02_elem&);
 
-	// HYPOTHESIS: a vector of std::map<int, int> (0x14 bytes each), laid out as VC6's std::vector.
+	// HYPOTHESIS: a vector of maps (0x14 bytes each), laid out as VC6's std::vector.
 	// MATCH-ONLY: the library's helpers, inlined by the original.
 	unsigned int size() const;
 	static struct fn_005cdd09_map* _Ucopy( struct fn_005cdd09_map* _F, struct fn_005cdd09_map* _L, struct fn_005cdd09_map* _P );
@@ -455,9 +455,10 @@ struct fn_005cddb9_elem
 	fn_005cddb9_elem(const fn_005cddb9_elem&);
 };
 
-// MATCH-ONLY: opens std::map<int, int>'s protected tree members to the copy below: its fields
+#include "unsorted/fn_005fb14e_tree.h"
+// MATCH-ONLY: opens the map's protected tree members to the copy below: its fields
 // and its _Init (0x0055fd14).
-struct fn_005cdd09_tree : std::map<int, int>::_Imp
+struct fn_005cdd09_tree : fn_0055dd78_tree
 {
 	void fn_Fields(const fn_005cdd09_tree& _X)
 		{allocator = _X.allocator;
@@ -466,8 +467,8 @@ struct fn_005cdd09_tree : std::map<int, int>::_Imp
 	void fn_Init() {_Init(); }
 };
 
-// HYPOTHESIS: a std::map<int, int>, whose copy constructor calls the tree's _Init (0x0055fd14,
-// std::map<int, int>'s) and then a second copy of the tree's _Copy at 0x005ce0a0; the exe's
+// HYPOTHESIS: a map of string to int, whose copy constructor calls the tree's _Init (0x0055fd14,
+// the tree of 0x0055dd78) and then a second copy of the tree's _Copy at 0x005ce0a0; the exe's
 // other copy is 0x0055fcb2, which keeps the library's name.
 struct fn_005cdd09_map
 {
@@ -477,10 +478,10 @@ struct fn_005cdd09_map
 		fn_005ce0a0(_X); }
 	void fn_005ce0a0(const fn_005cdd09_map& _X);
 
-	char m00[sizeof (std::map<int, int>)];
+	char m00[sizeof (fn_0055dd78_tree)];
 };
 
-// HYPOTHESIS: the library allocator construct() instantiation for std::map<int, int>.
+// HYPOTHESIS: the library allocator construct() instantiation for that map.
 // FUNCTION: STARFLEETOP 0x005cdd09
 void fn_005cdd09( fn_005cdd09_map* _P, const fn_005cdd09_map& _V )
 {

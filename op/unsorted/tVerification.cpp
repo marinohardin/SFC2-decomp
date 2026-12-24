@@ -4,7 +4,7 @@
 
 #include "unsorted/tVerification.h"
 
-template<> void std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >::_Init();
+template<> void fn_0055dd78_tree::_Init();
 
 // HYPOTHESIS: the original may have left this copy constructor to the compiler; it copies the
 // base, the map and the CRC table member by member.
@@ -22,10 +22,10 @@ tVerification::~tVerification()
 {
 }
 
-// HYPOTHESIS: the table's std::map<int, int>, which the callers of this address are written
-// against; the original allocates 0x24-byte nodes (a 0x14-byte value), so its value type differs.
+// The set-up of the tree whose one-node erase is 0x0055dd78: 0x24-byte nodes (a 0x14-byte value).
+
 // FUNCTION: STARFLEETOP 0x0055fd14
-template<> void std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >::_Init()
+template<> void fn_0055dd78_tree::_Init()
 {
 	_Nil = _Buynode( 0, _Black );
 	_Isnil( _Nil ) = true;
