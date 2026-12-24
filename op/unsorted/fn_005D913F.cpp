@@ -44,16 +44,16 @@ fn_005d913f_object::fn_005d913f_object(const fn_005d913f_object &other)
     m10 = p ? (::InterlockedIncrement(&p->m04), p) : 0;
 }
 
-// HYPOTHESIS: a counted pointer to an fn_0046de63_object held at +0x00; this assigns a
-// raw pointer, taking a reference on the new one and releasing the old.
-class fn_005d91cc_object
-{
-public:
-    fn_005d91cc_object() : m00(0) {}
-    fn_0046de63_object *operator=(fn_0046de63_object *p);
+#include "unsorted/fn_005d91cc_object.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-    fn_0046de63_object *m00;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d91cc
 fn_0046de63_object *fn_005d91cc_object::operator=(fn_0046de63_object *p)
