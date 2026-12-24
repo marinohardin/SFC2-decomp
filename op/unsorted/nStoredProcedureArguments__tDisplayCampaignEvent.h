@@ -10,6 +10,7 @@
 namespace nStoredProcedureArguments { class tDisplayCampaignEvent : public nDataStore::tStreamable
 	{
 	public:
+		tDisplayCampaignEvent();
 		tDisplayCampaignEvent( long field0C, long field10 );
 		virtual ~tDisplayCampaignEvent();
 

@@ -5,6 +5,14 @@
 
 #include "unsorted/nStoredProcedureArguments__tDisplayCampaignEvent.h"
 
+// FUNCTION: STARFLEETOP 0x00550721
+nStoredProcedureArguments::tDisplayCampaignEvent::tDisplayCampaignEvent()
+	: nDataStore::tStreamable( 0 )
+{
+	fField0C = 0;
+	fField10 = -1;
+}
+
 // FUNCTION: STARFLEETOP 0x00550759
 nStoredProcedureArguments::tDisplayCampaignEvent::tDisplayCampaignEvent( long field0C, long field10 )
 	: nDataStore::tStreamable( 0 )
