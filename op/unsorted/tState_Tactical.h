@@ -220,6 +220,11 @@ public:
 	void fn_005d80e0();
 	// HYPOTHESIS: the class, from its use of the float at +0x494 of this.
 	void fn_004bb497();
+	// HYPOTHESIS: selects the player's next (aDirection above zero) or previous target of a kind:
+	// 0 anything, 1 any ship, 2 a ship with the relation 1 to 3, 3 one with the relation 5 or 6.
+	void fn_004bbed7(int aDirection, int aKind);
+	// HYPOTHESIS: 0x004bbed7 calls it on its own object.
+	void fn_004bc197();
 
 	fn_004b05f8_owner field_0c;
 	unsigned char field_28[0x1ac - 0x28];

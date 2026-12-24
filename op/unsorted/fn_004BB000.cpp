@@ -18,6 +18,7 @@
 #include "unsorted/tObject_00918888.h"
 #include "unsorted/tNetMsg_kHoldPosition.h"
 #include "unsorted/tNetMsg_kOrbit.h"
+#include "unsorted/tHexPoint.h"
 
 extern tEntityMgr g_008e1060;
 
@@ -33,6 +34,7 @@ public:
 extern int gValue_0090b670;
 extern double g_00c7c150;	// HYPOTHESIS: the game clock
 extern char g_00917e74;
+extern char g_0090bf20;
 extern tScrollText_Base* g_0096908c;
 extern float g_00795bf0;
 extern const unsigned char g_007a1738[4];	// HYPOTHESIS: the text's colour
@@ -476,4 +478,218 @@ void fn_004bbd5e()
 			break;
 		}
 	}
+}
+
+// Selects the entity nearest to the player's: of kind 3 a ship with the relation 5 or 6 to the
+// player's team, of kinds 4 and 5 an entity whose owner has the relation 1 to 3.
+// HYPOTHESIS: a free __stdcall function; it pops its argument and does not read ecx.
+// FUNCTION: STARFLEETOP 0x004bbda1
+void __stdcall fn_004bbda1(int param_1)
+{
+	int nearestID = -1;
+	float nearest = 100000.0f;
+	tEntity *player = g_008e1060.mGetPlayersControledEntity();
+	if (player)
+	{
+		int team = player->fTeam;
+		for (tEntity *entity = g_008e1060.fn_0055f269(); entity; entity = entity->fPrev)
+		{
+			if (entity != player)
+			{
+				switch (param_1)
+				{
+				case 4:
+				case 5:
+					if ((entity->fClassification & 4) && (entity->fProperties & 2))
+					{
+						tEntity *owner = g_008e1060.mFindID(entity->vfunction12());
+						if (owner)
+						{
+							int ownerTeam = owner->fTeam;
+							int relation = gObject_0090be60->fn_00427581(ownerTeam, team);
+							if (relation == 2 || relation == 3 || relation == 1)
+							{
+								float distance = g_008e1060.mGetDistanceFromEntities(player, entity);
+								if (nearest > distance)
+								{
+									nearest = distance;
+									nearestID = entity->fID;
+								}
+							}
+						}
+					}
+					break;
+				case 3:
+					tEntity *ship = g_008e1060.fn_004249c0(entity);
+					if (ship)
+					{
+						int shipTeam = ship->fTeam;
+						int relation = gObject_0090be60->fn_00427581(shipTeam, team);
+						if (relation == 5 || relation == 6)
+						{
+							float distance = g_008e1060.mGetDistanceFromEntities(player, entity);
+							if (nearest > distance)
+							{
+								nearest = distance;
+								nearestID = entity->fID;
+							}
+						}
+					}
+					break;
+				}
+			}
+		}
+		if (nearestID > 0)
+		{
+			switch (param_1)
+			{
+			case 3:
+			case 4:
+				tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_004249c0(player);
+				if (ship)
+					ship->fn_004168ff(nearestID);
+				break;
+			}
+		}
+	}
+}
+
+namespace tState_Namespace_Tactical
+{
+// FUNCTION: STARFLEETOP 0x004bbed7
+void tState_Tactical::fn_004bbed7(int aDirection, int aKind)
+{
+	int id = -1;
+	bool found = false;
+	tEntity *player = g_008e1060.mGetPlayersControledEntity();
+	tEntity *entity = player;
+	int playerID = ((tObject_00525081 *)&g_008e1060)->fn_00525081();
+	if (aDirection == 0)
+	{
+		if (player)
+			((tObject_0042496f *)player)->fn_004168ff(-1);
+		return;
+	}
+	if (player)
+	{
+		if (player->fn_0041045f())
+		{
+			fn_004bc197();
+			return;
+		}
+		tEntity *target = g_008e1060.mFindID(player->vfunction12());
+		if (target)
+			entity = aDirection > 0 ? target->fPrev : (tEntity *)target->fField0C;
+		while (entity && !found)
+		{
+			id = entity->fID;
+			if (id != playerID && (entity->fProperties & 2))
+			{
+				tEntityShip *ship = (tEntityShip *)g_008e1060.fn_004249c0(entity);
+				switch (aKind)
+				{
+				case 1:
+					if (ship && ship->vfunction70() < 13)
+					{
+						found = true;
+						continue;
+					}
+					break;
+				case 2:
+					if (ship && ship->vfunction70() < 13)
+					{
+						int shipTeam = ship->fTeam;
+						int relation = gObject_0090be60->fn_00427581(shipTeam, player->fTeam);
+						if (relation == 2 || relation == 3 || relation == 1)
+						{
+							found = true;
+							continue;
+						}
+					}
+					break;
+				case 3:
+					if (ship && ship->vfunction70() < 13)
+					{
+						int shipTeam = ship->fTeam;
+						int relation = gObject_0090be60->fn_00427581(shipTeam, player->fTeam);
+						if (relation == 5 || relation == 6)
+						{
+							found = true;
+							continue;
+						}
+					}
+					break;
+				case 0:
+					if (!ship || ship->vfunction70() < 13)
+					{
+						found = true;
+						continue;
+					}
+					break;
+				}
+			}
+			entity = aDirection > 0 ? entity->fPrev : (tEntity *)entity->fField0C;
+		}
+		if (!found)
+		{
+			// MATCH-ONLY: the cast to tHexPoint; 0x005e8f21 is claimed as its accessor. Here it
+			// returns the last entity of the list.
+			entity = aDirection > 0 ? g_008e1060.fn_0055f269() : (tEntity *)((tHexPoint *)&g_008e1060)->fn_005e8f21();
+			while (entity && !found)
+			{
+				id = entity->fID;
+				if (id != playerID && (entity->fProperties & 2))
+				{
+					tEntityShip *ship = (tEntityShip *)g_008e1060.fn_004249c0(entity);
+					switch (aKind)
+					{
+					case 1:
+						if (ship && ship->vfunction70() < 13)
+						{
+							found = true;
+							continue;
+						}
+						break;
+					case 2:
+						if (ship && ship->vfunction70() < 13)
+						{
+							int shipTeam = ship->fTeam;
+							int relation = gObject_0090be60->fn_00427581(shipTeam, player->fTeam);
+							if (relation == 2 || relation == 3 || relation == 1)
+							{
+								found = true;
+								continue;
+							}
+						}
+						break;
+					case 3:
+						if (ship && ship->vfunction70() < 13)
+						{
+							int shipTeam = ship->fTeam;
+							int relation = gObject_0090be60->fn_00427581(shipTeam, player->fTeam);
+							if (relation == 5 || relation == 6)
+							{
+								found = true;
+								continue;
+							}
+						}
+						break;
+					case 0:
+						if (!ship || ship->vfunction70() < 13)
+						{
+							found = true;
+							continue;
+						}
+						break;
+					}
+				}
+				entity = aDirection > 0 ? entity->fPrev : (tEntity *)entity->fField0C;
+			}
+		}
+		if (entity)
+			((tObject_0042496f *)player)->fn_004168ff(id);
+	}
+	else if (g_0090bf20)
+		fn_004bc197();
+}
 }
