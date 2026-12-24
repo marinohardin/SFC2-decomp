@@ -27,6 +27,26 @@ void tValueIntStat::fn_004cf32d( float param_1 )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004cf3fa
+void tValueWeaponStat::fn_004cf3fa( char param_1 )
+{
+	if ( param_1 != m18.m08 )
+	{
+		m18.m08 = param_1;
+		fn_006712c0( 3, 0 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004cf412
+void tValueWeaponStat::fn_004cf412( char param_1 )
+{
+	if ( param_1 != *(char *)&m18.m09 )
+	{
+		*(char *)&m18.m09 = param_1;
+		fn_006712c0( 3, 0 );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004cf42a
 void tValueWeaponStat::fn_004cf42a( long param_1 )
 {

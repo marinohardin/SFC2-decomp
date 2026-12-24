@@ -69,6 +69,30 @@ void tCaptureGauge::vfunction1( long param_1 )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004ca4b3
+void tCaptureGauge::fn_004ca4b3( long param_1 )
+{
+	if ( param_1 != field_188 )
+	{
+		field_188 = param_1;
+		if ( param_1 == 0x1a )
+			vfunction21( 0 );
+		else
+			vfunction21( param_1 + 1 );
+		fn_0045f4c2();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004ca4e7
+void tCaptureGauge::fn_004ca4e7( long param_1 )
+{
+	if ( param_1 != field_18c )
+	{
+		field_18c = param_1;
+		fn_0045f4c2();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004ca4ff
 void tCaptureGauge::fn_004ca4ff( float param_1 )
 {

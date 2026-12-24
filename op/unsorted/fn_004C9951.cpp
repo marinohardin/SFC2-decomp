@@ -11,6 +11,10 @@
 
 extern tUIStage g_0092e4a0;
 
+// Defined in unsorted/fn_004CAB61.cpp.
+template<>
+std::vector< void * >& std::vector< void * >::operator=( const std::vector< void * >& _X );
+
 
 // FUNCTION: STARFLEETOP 0x004c9951
 int fn_004c9951_owner::fn_004c9951(int a1)
@@ -40,6 +44,17 @@ int fn_004c9951_owner::fn_004c9962( int a1, const char *name )
 	}
 }
 #pragma warning( default : 4716 )
+
+// FUNCTION: STARFLEETOP 0x004c99f4
+tSpriteCntl *tSpriteCntl::fn_004c99f4( tSpriteCntl *other )
+{
+	field_04_0 = other->field_04_0;
+	field_04_1 = other->field_04_1;
+	*(std::vector< void * > *)&field_08 = *(std::vector< void * > *)&other->field_08;
+	*(std::vector< void * > *)&field_18 = *(std::vector< void * > *)&other->field_18;
+	*(std::vector< void * > *)&field_28 = *(std::vector< void * > *)&other->field_28;
+	return this;
+}
 
 // FUNCTION: STARFLEETOP 0x004c9a43
 tA3WpPnlBtn* fn_004c9a43()
