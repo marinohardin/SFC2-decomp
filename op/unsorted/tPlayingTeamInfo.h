@@ -44,4 +44,8 @@ public:
 template<>
 std::vector< tPlayingTeamInfo >::~vector();
 
+// Written out in unsorted/fn_00427382.cpp (0x004277e3).
+template<>
+std::vector< tPlayingTeamInfo >::vector( const std::vector< tPlayingTeamInfo >& _X );
+
 #endif

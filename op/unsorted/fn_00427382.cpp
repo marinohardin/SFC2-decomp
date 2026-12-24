@@ -307,6 +307,32 @@ std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension
 	_First = 0, _Last = 0, _End = 0;
 }
 
+// tPlayingTeamInfo is declared in unsorted/tPlayingTeamInfo.h.
+#include "unsorted/tPlayingTeamInfo.h"
+
+// MATCH-ONLY: declared here so that the library's _Construct stays a call (0x00427a8a, below).
+namespace std
+{
+void _Construct( tPlayingTeamInfo *_P, const tPlayingTeamInfo& _V );
+}
+
+// MATCH-ONLY: the library's copy constructor of the vector of tPlayingTeamInfo, written out as the
+// one at 0x00427740 is, so that it has source lines here. tPlayingTeamInfo.h declares it.
+// FUNCTION: STARFLEETOP 0x004277e3
+template<>
+std::vector< tPlayingTeamInfo >::vector( const std::vector< tPlayingTeamInfo >& _X )
+	: allocator( _X.allocator )
+{
+	_First = allocator.allocate( _X.size(), (void*)0 );
+	_Last = _Ucopy( _X.begin(), _X.end(), _First );
+	_End = _Last;
+}
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+std::vector< tPlayingTeamInfo >* fn_004277e3_use( const std::vector< tPlayingTeamInfo >& v )
+{
+	return new std::vector< tPlayingTeamInfo >( v );
+}
+
 // The library's vector::insert( iterator, size_type, const T& ), which the push_back above calls
 // under the name of a member of tObject_0042772f.
 // HYPOTHESIS: the element's type is not known; it is four bytes.

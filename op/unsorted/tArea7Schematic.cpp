@@ -61,6 +61,12 @@ void fn_004a6670( const char *name, const char *empty )
 	strncpy( g_0084fcc0, empty, sizeof(g_0084fcc0) );
 }
 
+// FUNCTION: STARFLEETOP 0x004a6654
+// FUNCTION: STARFLEETOP 0x004a66d6
+tArea7Schematic::~tArea7Schematic()
+{
+}
+
 // HYPOTHESIS: the panel's periodic update: once per interval (rescheduled from the 0x0090be9c
 // rate, as tEngineeringPanel's update does) it refreshes the shadow ship and, when what the panel
 // shows has changed, the panel.

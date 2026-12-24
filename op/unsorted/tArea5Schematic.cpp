@@ -55,6 +55,12 @@ tArea5Schematic::tArea5Schematic( long param_1 )
 	vfunction4();
 }
 
+// FUNCTION: STARFLEETOP 0x004a6325
+// FUNCTION: STARFLEETOP 0x004a6341
+tArea5Schematic::~tArea5Schematic()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x004a6360
 void tArea5Schematic::vfunction2( c_0046aa10_message *msg )
 {
