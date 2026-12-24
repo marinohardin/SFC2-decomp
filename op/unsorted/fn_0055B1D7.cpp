@@ -181,3 +181,30 @@ void fn_0055b36d_tree::fn_0055bb82( node* root )
 		} while( next != m_nil );
 	}
 }
+
+#include <new>
+
+// HYPOTHESIS: the library's _Construct for the two trees' node values; the classes are unknown.
+// The symbol table names their copy constructors (0x0055beb5, 0x0055bf23) nDatabase::tID::tID,
+// but they are not tID's own copy constructor.
+struct fn_0055beb5_elem
+{
+	fn_0055beb5_elem( const fn_0055beb5_elem& );
+};
+
+struct fn_0055bf23_elem
+{
+	fn_0055bf23_elem( const fn_0055bf23_elem& );
+};
+
+// FUNCTION: STARFLEETOP 0x0055be5b
+void fn_0055be5b( fn_0055beb5_elem* _P, const fn_0055beb5_elem& _V )
+{
+	new ( (void*)_P ) fn_0055beb5_elem( _V );
+}
+
+// FUNCTION: STARFLEETOP 0x0055be88
+void fn_0055be88( fn_0055bf23_elem* _P, const fn_0055bf23_elem& _V )
+{
+	new ( (void*)_P ) fn_0055bf23_elem( _V );
+}

@@ -6,7 +6,7 @@
 // mGetIndexFromRealIndex of tSafeArray, and mAddChannelGroup of the part.
 #ifndef tChannelGroupManagerPart_h
 #define tChannelGroupManagerPart_h 1
-#include "Tiger/tpart.h"
+#include "Tiger/tsay.h"	// GenAbstractBinding, tpart.h
 
 class tChannelGroup;
 class tBasicAudioFile;
@@ -87,6 +87,8 @@ class tChannelGroupManagerPart : public tPart
 public:
     tChannelGroupManagerPart();
     virtual ~tChannelGroupManagerPart();
+    // FUNCTION: STARFLEETOP 0x0066bba0
+    GenAbstractBinding( tChannelGroupManagerPart );
     virtual iTruth mIsValid();
     virtual iTruth mIsReady();
     virtual void mActivate();

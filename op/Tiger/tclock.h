@@ -10,6 +10,7 @@ class	tClockPart : public tPart
 {
 	public:
 		// GenAbstractBinding( tClockPart ) written out: Test_tClockPart has its own address in the exe.
+		// FUNCTION: STARFLEETOP 0x004c466a
 		static tClockPart *Search_tClockPart( void )
 		{
 			static	tClockPart	*partCachePtr = (tClockPart*) NULL;

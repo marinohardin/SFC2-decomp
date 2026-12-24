@@ -8,6 +8,8 @@
 #include <vector>
 #include "unsorted/tClientCharacter.h"
 #include "unsorted/tSpecEntry.h"
+#include "Common/DynamicAllocator.h"
+#include "unsorted/tCampaignInfo.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a068_owner
@@ -295,4 +297,13 @@ std::string fn_0054a890_owner::fn_0054a890()
 int tObject_00543551::fn_0054a8c8() const
 {
 	return *(const int *)((const char *)this + 0x138);
+}
+
+// MATCH-ONLY: the SDK's template constructor, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x0054a8db
+template<>
+tClassAllocator<tCampaignInfo>::tClassAllocator()
+{
+	tDynamicAllocator::Instance()->mAddToAllocList( typeid( tCampaignInfo ), this );
 }
