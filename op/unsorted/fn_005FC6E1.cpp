@@ -54,3 +54,38 @@ int fn_005fc7bc_owner::fn_005fc7bc()
 {
 	return m_f8;
 }
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. The original sets no unwind state before
+// the guard's release below, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+#include "unsorted/tMetaClientChatPanelCreator.h"
+#include "unsorted/nAsyncChatPanelProcedures__tInitialize.h"
+
+// FUNCTION: STARFLEETOP 0x005fc7c3
+void tMetaClientChatPanel::fn_005fc7c3( nSwitch::tAsyncProcedure** result )
+{
+	tOptex::tGuard guard( &field_b8 );
+	*result = new nAsyncChatPanelProcedures::tInitialize( this, field_d8 );
+}
