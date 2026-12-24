@@ -1,3 +1,14 @@
+#include "unsorted/c_auto_ptr.h"
+
+// HYPOTHESIS: only the size (0x3c) is known.
+class tClientSettings
+{
+public:
+	tClientSettings();
+
+	char m_00[0x3c];
+};
+
 // HYPOTHESIS: a flag and a dword that its inline constructor clears; its class is unnamed
 class fn_00c3a498_Object
 {
@@ -20,4 +31,15 @@ void fn_00607286();
 void fn_0060727a()
 {
 	atexit(fn_00607286);
+}
+
+// MATCH-ONLY: the exe calls the assignment at 0x0060a84f and the destructor at 0x00607364 for this
+// global; other types' instances are folded there.
+// FUNCTION: STARFLEETOP 0x006072a1
+tClientSettings *fn_006072a1()
+{
+	c_auto_ptr<tClientSettings> &owner = reinterpret_cast<c_auto_ptr<tClientSettings> &>( g_00c3a498 );
+	if ( owner.get() == 0 )
+		owner = c_auto_ptr<tClientSettings>( new tClientSettings );
+	return owner.get();
 }

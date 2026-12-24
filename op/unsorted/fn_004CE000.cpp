@@ -43,3 +43,12 @@ void t_004ce434::fn_004ce434()
         field_00 = 0;
     }
 }
+
+#include "unsorted/t2DMapControl.h"
+
+// HYPOTHESIS: a factory for t2DMapControl; the symbol table gives it no name.
+// FUNCTION: STARFLEETOP 0x004ce58e
+t2DMapControl *fn_004ce58e()
+{
+	return new t2DMapControl;
+}

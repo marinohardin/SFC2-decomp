@@ -22,16 +22,16 @@ char fn_005fa6c4_owner::fn_005fa6c4()
 	return m_fc;
 }
 
-// HYPOTHESIS: the owner is unknown; 0x005f93c4 builds a string from the member at +0xdc.
-class fn_005fa6cb_owner
-{
-public:
-	std::string fn_005fa6cb();
-	std::string fn_005f93c4(const std::string & a1);
+#include "unsorted/fn_005fa6cb_owner.h"
 
-	char	pad00[0xdc];
-	std::string	m_dc;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005fa6cb
 std::string fn_005fa6cb_owner::fn_005fa6cb()

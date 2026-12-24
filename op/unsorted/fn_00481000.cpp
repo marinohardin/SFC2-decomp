@@ -54,3 +54,22 @@ bool __stdcall fn_00481a1c( int a, int b )
 	delete [] buffer;
 	return found;
 }
+
+// HYPOTHESIS: __stdcall (the callee pops its argument and reads no this).
+// FUNCTION: STARFLEETOP 0x00481bf2
+int __stdcall fn_00481bf2( int id )
+{
+	switch (id)
+	{
+	case 0x1001c:
+		return 4;
+	case 0x1001d:
+		return 3;
+	case 0x1001e:
+		return 2;
+	case 0x1001f:
+		return 0;
+	default:
+		return -1;
+	}
+}

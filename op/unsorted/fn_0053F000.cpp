@@ -96,24 +96,23 @@ nDatabase::tID tPreparedMissions::GetCharacterID() const
 
 
 
-// HYPOTHESIS: the element type of the container below is not known; elements are
-// 0x74 bytes with a virtual destructor in slot 0, streamed out one by one as tStreamable
-// by 0x0053fe75. The names are placeholders.
-// HYPOTHESIS: the element is tMissionProfile; 0x0053ff43 default-constructs one through
-// 0x0053d35e and destroys it through 0x0053d423, both known by that name.
-class fn_0053f491_elem : public nDataStore::tStreamable
-{
-public:
-	fn_0053f491_elem();
-	virtual ~fn_0053f491_elem();
-	fn_0053f491_elem( const fn_0053f491_elem &other );
-	fn_0053f491_elem &operator=( const fn_0053f491_elem &other );
+#include "unsorted/fn_0053f491_elem.h"
 
-	virtual void StreamOut( nDataStore::tOutput& output ) const;
-	virtual void StreamIn( nDataStore::tInput& input );
 
-	char m_0c[0x68];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the member at 0x58 of the owner below is this compiler's std::vector of the
 // 0x74-byte elements above: its assign (0x0053f4c6), range insert (0x0053f834) and range erase
@@ -444,20 +443,24 @@ void std::vector< fn_0053f491_elem >::assign( const_iterator _F, const_iterator 
 	insert( begin(), _F, _L );
 }
 
-// Not claimed: 0x0053f4ea destroys every element, frees the block and clears the three
-// pointers. AsyncDBSingle calls it as std::vector<tServCharacter>'s destructor, and this
-// compiler emits that member only in a unit that uses it; this unit's use is not known.
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+// MATCH-ONLY: the library's destructor of this vector, written out so that the claim has a line of
+// its own; inline, so that other units may emit their own copy.
+// FUNCTION: STARFLEETOP 0x0053f4ea
+template<>
+inline std::vector<tServCharacter>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes this unit emit the destructor above.
+#pragma inline_depth( 0 )
+void fn_0053f4ea_use( std::vector<tServCharacter> *v )
+{
+	v->~vector();
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: the vector at 0x6c above; its assign erases its own range, then inserts the
 // two arguments at its first.

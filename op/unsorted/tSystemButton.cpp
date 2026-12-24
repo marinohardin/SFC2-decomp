@@ -26,3 +26,17 @@ void tSystemButton::vfunction1( long param_1 )
 		break;
 	}
 }
+
+// HYPOTHESIS: the return type; the object pointer is left in eax on both paths.
+// FUNCTION: STARFLEETOP 0x004d4fcb
+tVariableBtn *fn_004d4fcb()
+{
+	return new tVariableBtn;
+}
+
+// FUNCTION: STARFLEETOP 0x004d503e
+tSystemButton::tSystemButton()
+{
+	field_180 = 0;
+	field_184 = 0;
+}

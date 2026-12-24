@@ -8,6 +8,7 @@
 #define nStoredProcedureArguments__tMetaMapHexTerrainRequest_h
 
 #include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "Common/Database/DatabaseID.h"
 
 // Constructors 0x0054da5f and 0x0054dae7 and destructor 0x0054dab2 (symbol table rows); their
 // arguments are not recovered.
@@ -19,6 +20,7 @@ namespace nStoredProcedureArguments { class tMetaMapHexTerrainRequest : public n
 	public:
 		class tResponse;
 
+		tMetaMapHexTerrainRequest();
 		virtual ~tMetaMapHexTerrainRequest();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
@@ -26,6 +28,8 @@ namespace nStoredProcedureArguments { class tMetaMapHexTerrainRequest : public n
 
 		long field_18;
 		long field_1c;
+		// HYPOTHESIS: the constructor (0x0054da5f) builds a tID here.
+		nDatabase::tID field_20;
 	};
 };
 

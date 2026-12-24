@@ -17,3 +17,11 @@ fn_0074d8ad_Object g_00c3a6a0;
 // FUNCTION: STARFLEETOP 0x0060b5f5
 // FUNCTION: STARFLEETOP 0x0060b5e6
 fn_0060b5e6_Object g_00c3a6b0;
+
+// FUNCTION: STARFLEETOP 0x0060b666
+fn_0060b61c_Object *fn_0060b666()
+{
+	if ( g_00c3a6b0.field_4 == 0 )
+		g_00c3a6b0 = fn_0060b5e6_Object( new fn_0060b61c_Object );
+	return (fn_0060b61c_Object *)g_00c3a6b0.field_4;
+}

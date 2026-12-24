@@ -259,6 +259,8 @@ public:
     void fn_00449bfd( tSFCStream& buf, int param_2 );
     // 0x00449c3a: called for the record whose system ID is 1.
     void fn_00449c3a( tSFCStream& buf, int param_2 );
+    // 0x0044acb5: as tShipSystemsFighter::fn_004447ce, on m78c and m7b0.
+    float fn_0044acb5( float param_1, float param_2 );
     // Also slot 39: the vftable holds this body (0x0044a910) twice.
     virtual void vfunction16();
     virtual bool vfunction17();

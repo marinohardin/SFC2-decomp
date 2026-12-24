@@ -17,24 +17,24 @@
 
 
 
-// HYPOTHESIS: the RTTI puts tMultiStateText between tPushToggle and tCaptureGauge. It is declared
-// only inside tFleetEntry.cpp, so tCaptureGauge is declared on tPushToggle and holds the member at
-// +0x184 itself, though tMultiStateText's inline constructor may be what clears it.
-class tCaptureGauge : public tPushToggle
-{
-public:
-	tCaptureGauge();
-	virtual void vfunction1( long param_1 );
-	virtual void vfunction8( const tRect *area );
-	// HYPOTHESIS: three setters for the stat's values, not yet rebuilt.
-	void fn_004ca4b3( long param_1 );
-	void fn_004ca4e7( long param_1 );
-	void fn_004ca4ff( float param_1 );
-	c_tScrollBar_FieldA8 *field_184;
-	int field_188;
-	int field_18c;
-	float field_190;
-};
+#include "unsorted/tCaptureGauge.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004ca3da
 tCaptureGauge::tCaptureGauge()
@@ -66,6 +66,16 @@ void tCaptureGauge::vfunction1( long param_1 )
 			}
 		}
 		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004ca4ff
+void tCaptureGauge::fn_004ca4ff( float param_1 )
+{
+	if ( param_1 != field_190 )
+	{
+		field_190 = param_1;
+		fn_0045f4c2();
 	}
 }
 

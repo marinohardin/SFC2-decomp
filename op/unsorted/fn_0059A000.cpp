@@ -24,6 +24,47 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+// HYPOTHESIS: a red-black tree node with a 0x5c-byte value and its iterator; not identified.
+struct fn_0059a137_Node
+{
+	fn_0059a137_Node	*m00_left;
+	fn_0059a137_Node	*m04_parent;
+	fn_0059a137_Node	*m08_right;
+	char	m0c_value[0x5c];
+	char	m68_color;
+	char	m69_isnil;
+};
+
+class fn_0059a137_Iterator
+{
+public:
+	void fn_0059a137();
+
+	fn_0059a137_Node	*m00_node;
+};
+
+// HYPOTHESIS: the iterator's decrement (_Dec).
+// FUNCTION: STARFLEETOP 0x0059a137
+void fn_0059a137_Iterator::fn_0059a137()
+{
+	if( m00_node->m68_color == 0 && m00_node->m04_parent->m04_parent == m00_node )
+		m00_node = m00_node->m08_right;
+	else if( !m00_node->m00_left->m69_isnil )
+	{
+		fn_0059a137_Node *p = m00_node->m00_left;
+		while( !p->m08_right->m69_isnil )
+			p = p->m08_right;
+		m00_node = p;
+	}
+	else
+	{
+		fn_0059a137_Node *p;
+		while( m00_node == ( p = m00_node->m04_parent )->m00_left )
+			m00_node = p;
+		m00_node = p;
+	}
+}
+
 // HYPOTHESIS: the class is not named by the exe; only its first member, an unsigned value, is known.
 class fn_0059a172_Object
 {

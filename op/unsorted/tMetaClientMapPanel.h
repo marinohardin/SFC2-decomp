@@ -20,6 +20,10 @@ class tMovementArrow;
 namespace nAsyncClientMapProcedures
 {
 	class tTurnBreak;
+	class tMapChange;
+	class tMoveResponse;
+	class tPlayerChange;
+	class tGetEmpireInfo;
 }
 // HYPOTHESIS: only the members read here are placed; the class at 0x1b8 and its argument are not recovered. The member at 0xfc is some container; only its 0x54b6cf method is placed. Its +0x24 takes the panel's new value (0x005e8e55); that object's size is unknown. The wrapper at +0x78 (0x174 in the panel) holds an object of unknown type whose 0x005e907e takes the panel's argument (0x005e6469).
 class fn_00717950_object
@@ -113,6 +117,10 @@ public:
 	virtual void vfunction19();
 	virtual void vfunction20();
 	void fn_005e5430( nAsyncClientMapProcedures::tTurnBreak** out );
+	void fn_005e555f( nAsyncClientMapProcedures::tMapChange** out );
+	void fn_005e55be( nAsyncClientMapProcedures::tMoveResponse** out );
+	void fn_005e56ea( nAsyncClientMapProcedures::tPlayerChange** out );
+	void fn_005e574e( nAsyncClientMapProcedures::tGetEmpireInfo** out );
 	int fn_005e5957( unsigned long flag );
 	bool fn_005e5a8f();
 	void fn_005e5abe();

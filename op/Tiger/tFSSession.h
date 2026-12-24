@@ -370,6 +370,10 @@ public:
 	// HYPOTHESIS: the first virtual, as tPath::mGetName (STARFLEETOP 0x0061e6d0) calls it through
 	// the vtable's first slot on the resolved path.
 	virtual tString	&mGetName( void );
+	// HYPOTHESIS: the second and third virtuals, in twPath's slot order; mGetParentDir is named by
+	// the table for STARFLEETOP 0x006214b0.
+	virtual tString	mGetSortName( void ) = 0;
+	virtual tDir	mGetParentDir( void );
 	tgPath() {}
 	// Named by the exe's symbol, STARFLEETOP 0x006351e0.
 	tgPath( const tString &name, tDir dir );

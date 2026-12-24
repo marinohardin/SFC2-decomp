@@ -14,6 +14,8 @@ class tFlashWeaponButton : public tWeaponButton, public tFlasher
 {
 public:
 	tFlashWeaponButton();
+	// 0x004c9de1: tFlashPToggle's slot 29 (0x004c92bf), with the tFlasher part at +0x208.
+	virtual void vfunction30();
 };
 
 typedef char tFlashWeaponButton_size_is_0x220[ sizeof( tFlashWeaponButton ) == 0x220 ? 1 : -1 ];

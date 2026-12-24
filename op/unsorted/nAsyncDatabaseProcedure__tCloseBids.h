@@ -15,6 +15,9 @@ namespace nAsyncDatabaseProcedure { class tCloseBids : public tAsyncDatabaseProc
 	public:
 		tCloseBids( tAsyncDatabase* pAsyncDatabase );
 		virtual ~tCloseBids();
+
+	protected:
+		void fn_0056a9d5( const nDataStore::tBuffer* pBuffer );
 	};
 }
 

@@ -13,3 +13,9 @@ tString &tgPath::mGetName( void )
 {
 	return f_14;
 }
+
+// FUNCTION: STARFLEETOP 0x006214b0
+tDir tgPath::mGetParentDir( void )
+{
+	return f_04;
+}

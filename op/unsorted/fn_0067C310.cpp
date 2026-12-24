@@ -40,6 +40,30 @@ fn_0067c580_Record& fn_0067c580_Record::fn_0067c580( const fn_0067c580_Record& x
 	return *this;
 }
 
+// HYPOTHESIS: 0x14-byte elements of a container that is not identified; this is the copy of a
+// range into raw storage.
+struct fn_0067c740_vector
+{
+	struct entry
+	{
+		char	m_pad[0x14];
+	};
+
+	entry* fn_0067c740( entry* first, entry* last, entry* dest );
+};
+
+// The element copy 0x0067ca90, which the symbol table takes for tGroupCell's constructor; it is
+// called as a plain function of two pointers.
+void fn_0067ca90( fn_0067c740_vector::entry* dest, fn_0067c740_vector::entry* src );
+
+// FUNCTION: STARFLEETOP 0x0067c740
+fn_0067c740_vector::entry* fn_0067c740_vector::fn_0067c740( entry* first, entry* last, entry* dest )
+{
+	for( ; first != last; ++first, ++dest )
+		fn_0067ca90( dest, first );
+	return dest;
+}
+
 // FUNCTION: STARFLEETOP 0x0067caf0
 fn_0067caf0_Object& fn_0067caf0_Object::fn_0067caf0( const fn_0067caf0_Object& x )
 {

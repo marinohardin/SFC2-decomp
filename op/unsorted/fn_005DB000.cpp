@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <vector>
+
 #include "Common/Thread/Optex.h"
 
 // HYPOTHESIS: free function on one pointer; its type is unknown.
@@ -99,6 +101,37 @@ unsigned long fn_005db910_owner::fn_005db910()
 {
 	return fn_006cc900( m_00 );
 }
+
+// HYPOTHESIS: a vector element of 0x16c bytes, copied by the _Construct at 0x005dc089; its class
+// is not known.
+struct fn_005dc089_elem
+{
+	fn_005dc089_elem( const fn_005dc089_elem& source );
+	char field_00[0x16c];
+};
+
+// The element's copy into place is called out of line.
+namespace std { template<> void _Construct( fn_005dc089_elem* _P, const fn_005dc089_elem& _V ); }
+
+// MATCH-ONLY: the library's copy constructor of this vector, written out so that it has a
+// definition to carry its address.
+// FUNCTION: STARFLEETOP 0x005dbc24
+template<>
+std::vector< fn_005dc089_elem >::vector( const std::vector< fn_005dc089_elem >& _X )
+	: allocator( _X.allocator )
+{
+	_First = allocator.allocate( _X.size(), (void*)0 );
+	_Last = _Ucopy( _X.begin(), _X.end(), _First );
+	_End = _Last;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+#pragma inline_depth(0)
+void fn_005dbc24_use( const std::vector< fn_005dc089_elem >& v )
+{
+	std::vector< fn_005dc089_elem > copy( v );
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005dbd01_owner

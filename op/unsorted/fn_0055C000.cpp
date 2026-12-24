@@ -15,6 +15,10 @@ struct fn_0055c1a4_tree
 		node *_Parent;
 		node *_Right;
 		nDatabase::tID _Value;
+		// HYPOTHESIS: the rest of the value, up to the colour and is-nil bytes.
+		char _Rest[0x2c - 0x0c - sizeof(nDatabase::tID)];
+		char _Color;
+		char _Isnil;
 	};
 	class iterator
 	{
@@ -79,6 +83,10 @@ struct fn_0055c249_tree
 		node *_Parent;
 		node *_Right;
 		nDatabase::tID _Value;
+		// HYPOTHESIS: the rest of the value, up to the colour and is-nil bytes.
+		char _Rest[0x228 - 0x0c - sizeof(nDatabase::tID)];
+		char _Color;
+		char _Isnil;
 	};
 	class iterator
 	{
@@ -131,4 +139,48 @@ fn_0055c249_tree::_Pairib fn_0055c249_tree::fn_0055c249(const nDatabase::tID &_V
 	if (_P._Ptr->_Value < _V)
 		return (_Pairib(fn_0055c438(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
+}
+
+// HYPOTHESIS: the iterator's decrement (_Dec).
+// FUNCTION: STARFLEETOP 0x0055c5b0
+void fn_0055c1a4_tree::iterator::fn_0055c5b0()
+{
+	if (_Ptr->_Color == 0 && _Ptr->_Parent->_Parent == _Ptr)
+		_Ptr = _Ptr->_Right;
+	else if (!_Ptr->_Left->_Isnil)
+	{
+		fn_0055c1a4_tree::node* p = _Ptr->_Left;
+		while (!p->_Right->_Isnil)
+			p = p->_Right;
+		_Ptr = p;
+	}
+	else
+	{
+		fn_0055c1a4_tree::node* p;
+		while (_Ptr == (p = _Ptr->_Parent)->_Left)
+			_Ptr = p;
+		_Ptr = p;
+	}
+}
+
+// HYPOTHESIS: the iterator's decrement (_Dec).
+// FUNCTION: STARFLEETOP 0x0055c5eb
+void fn_0055c249_tree::iterator::fn_0055c5eb()
+{
+	if (_Ptr->_Color == 0 && _Ptr->_Parent->_Parent == _Ptr)
+		_Ptr = _Ptr->_Right;
+	else if (!_Ptr->_Left->_Isnil)
+	{
+		fn_0055c249_tree::node* p = _Ptr->_Left;
+		while (!p->_Right->_Isnil)
+			p = p->_Right;
+		_Ptr = p;
+	}
+	else
+	{
+		fn_0055c249_tree::node* p;
+		while (_Ptr == (p = _Ptr->_Parent)->_Left)
+			_Ptr = p;
+		_Ptr = p;
+	}
 }

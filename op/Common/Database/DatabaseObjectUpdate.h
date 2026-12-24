@@ -27,6 +27,8 @@ public:
 	// constructor (0x0054d61d).
 	tDatabaseObjectUpdate( const tDatabaseObjectUpdate& update );
 	virtual ~tDatabaseObjectUpdate();
+	// HYPOTHESIS: 0x005986fe assigns elements through an out-of-line operator (0x0054d5da).
+	tDatabaseObjectUpdate& operator=( const tDatabaseObjectUpdate& update );
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );

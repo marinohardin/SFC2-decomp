@@ -4,6 +4,15 @@
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tSFCStatic.h"
 
+#include "unsorted/tSFCPushBtn.h"
+
+// HYPOTHESIS: a factory for tSFCPushBtn; the symbol table gives it no name.
+// FUNCTION: STARFLEETOP 0x004ccb2d
+tSFCPushBtn *fn_004ccb2d()
+{
+	return new tSFCPushBtn;
+}
+
 // HYPOTHESIS: a free function that makes a tSFCStatic; the type it returns is a guess (no
 // caller's use of the result has been read).
 // FUNCTION: STARFLEETOP 0x004ccb62

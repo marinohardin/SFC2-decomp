@@ -34,6 +34,11 @@ private:
 	tStatTracker();	// 0x0070f440
 	virtual ~tStatTracker();	// 0x0070f480
 
+	friend std::auto_ptr<tStatTracker>;
+
+	// The SDK library's symbol; the object is at 0x00c7fcb8.
+	static std::auto_ptr<tStatTracker> fStatTracker;
+
 	// HYPOTHESIS: members not recovered.
 	char field_04[ 0x8 ];
 };

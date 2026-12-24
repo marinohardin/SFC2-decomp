@@ -19,6 +19,7 @@ class tMetaClientShipPanel : public tMetaClientPanel
 public:
     tMetaClientShipPanel();
     virtual ~tMetaClientShipPanel();
+    virtual void fn_slot4(void);
     // HYPOTHESIS: the argument is never read; only the four bytes it pops show it.
     void fn_005f2a58(long unused);
 

@@ -48,6 +48,52 @@ template<> fn_00450b29_Tree::iterator fn_00450b29_Tree::erase( iterator _F, iter
 
 template class std::set<fn_004832b3_elem>;	// MATCH-ONLY: makes VC6 emit the range erase above out of line
 
+// HYPOTHESIS: a hand-written tree as fn_0053a6cc_map's, with a four-byte value (the node's flag is
+// at +0x11); owner unknown. This copies another tree's nodes.
+struct fn_00450b9d_tree
+{
+	struct node
+	{
+		node*	left;
+		node*	parent;
+		node*	right;
+		int	value;
+		char	color;
+		char	isnil;
+	};
+
+	void fn_00450b9d( const fn_00450b9d_tree& other );
+	node* fn_00450c37( node* root, node* parent );
+
+	static node* _Min( node* p ) { while( !p->left->isnil ) p = p->left; return p; }
+	static node* _Max( node* p ) { while( !p->right->isnil ) p = p->right; return p; }
+	node*& _Root() const { return m_head->parent; }
+	node*& _Lmost() const { return m_head->left; }
+	node*& _Rmost() const { return m_head->right; }
+
+	int	m_00;
+	node*	m_head;
+	node*	m_nil;
+	int	m_0c;
+	int	m_size;
+};
+
+// FUNCTION: STARFLEETOP 0x00450b9d
+void fn_00450b9d_tree::fn_00450b9d( const fn_00450b9d_tree& other )
+{
+	_Root() = fn_00450c37( other._Root(), m_head );
+	m_size = other.m_size;
+	if( _Root() != m_nil )
+	{
+		_Lmost() = _Min( _Root() );
+		_Rmost() = _Max( _Root() );
+	}
+	else
+	{
+		_Lmost() = m_head, _Rmost() = m_head;
+	}
+}
+
 // HYPOTHESIS: the element type is int; the list destructor 0x005d6a72 calls this range erase.
 // FUNCTION: STARFLEETOP 0x00450bff
 template<> std::list<int>::iterator std::list<int>::erase( iterator _F, iterator _L )

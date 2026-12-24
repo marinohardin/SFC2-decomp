@@ -36,6 +36,31 @@ public:
 	std::string	m474;
 };
 
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. The out-of-line copy is claimed in
+// unsorted/tClientCharacter.cpp. With the body seen, the compiler knows Leave cannot throw.
+inline void tOptex::Leave()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
 inline tOptex::tGuard::~tGuard()
 {
 	if( fNeedToLeave )

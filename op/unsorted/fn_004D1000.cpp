@@ -1,4 +1,7 @@
 #include <new>
+#include <vector>
+#include "Common/Thread/SingleAccessWrapper.h"
+#include "unsorted/tObject_0092deb4.h"
 
 // HYPOTHESIS: tree links and sentinel inferred from the cleanup routine.
 struct fn_004d1fcf_node {
@@ -25,6 +28,30 @@ struct fn_004d1fcf_owner {
     bool m0c;
     unsigned int mSize;
 };
+
+// HYPOTHESIS: the character sits behind a single-access wrapper at +0x85a4.
+// FUNCTION: STARFLEETOP 0x004d16b2
+tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > > tObject_0092deb4::fn_004d16b2()
+{
+	return ((tSingleAccessWrapper< fn_0042a480_object > *)((char *)this + 0x85a4))->Lock();
+}
+
+// HYPOTHESIS: the owner is unknown; a second single-access wrapper at +0x85bc, whose element type is
+// not recovered (its Lock is 0x0042c709).
+class fn_004d16cf_owner
+{
+public:
+	tSingleAccessWrapper< std::vector< int > >::iPtr fn_004d16cf();
+
+	char	pad00[0x85bc];
+	tSingleAccessWrapper< std::vector< int > >	m_85bc;
+};
+
+// FUNCTION: STARFLEETOP 0x004d16cf
+tSingleAccessWrapper< std::vector< int > >::iPtr fn_004d16cf_owner::fn_004d16cf()
+{
+	return m_85bc.Lock();
+}
 
 // FUNCTION: STARFLEETOP 0x004d1b97
 void fn_004d1fcf_owner::fn_004d1b97()

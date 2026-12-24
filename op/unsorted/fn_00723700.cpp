@@ -11,6 +11,45 @@
 
 extern "C" int atexit(void (*func)(void));
 
+// HYPOTHESIS: a tree iterator step (_Inc); the owner is unknown, the shape is the only evidence.
+struct fn_00723b90_node
+{
+	fn_00723b90_node* _Left;
+	fn_00723b90_node* _Parent;
+	fn_00723b90_node* _Right;
+	char value[0x4c];
+	char _Color;
+	char _Isnil;
+};
+
+class fn_00723b90_owner
+{
+public:
+	void fn_00723b90();
+
+	fn_00723b90_node* _Ptr;
+};
+
+// FUNCTION: STARFLEETOP 0x00723b90
+void fn_00723b90_owner::fn_00723b90()
+{
+	if (!_Ptr->_Right->_Isnil)
+	{
+		fn_00723b90_node* x = _Ptr->_Right;
+		while (!x->_Left->_Isnil)
+			x = x->_Left;
+		_Ptr = x;
+	}
+	else
+	{
+		fn_00723b90_node* y;
+		while (_Ptr == (y = _Ptr->_Parent)->_Right)
+			_Ptr = y;
+		if (_Ptr->_Right != y)
+			_Ptr = y;
+	}
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00723c10 is not defined in a unit yet.
 void fn_00723c10();
 

@@ -7,14 +7,15 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/Streamable.h"
 
-// The implicit destructor, emitted with the vtable that the constructor below refers to.
-// FUNCTION: STARFLEETOP 0x005763b8 ??1tSFCDatabaseInfo@tSFCFileDatabaseMgr@@UAE@XZ
-
-// MATCH-ONLY: the original's constructor (0x0057631b, not claimed here; op/UNITS.tsv puts it in
-// unsorted/fn_0057627F.cpp). It is defined here so that this unit emits the destructor.
+// The constructor (op/UNITS.tsv puts it in unsorted/fn_0057627F.cpp); it also makes this unit
+// emit the destructor.
+// FUNCTION: STARFLEETOP 0x0057631b
 tSFCFileDatabaseMgr::tSFCDatabaseInfo::tSFCDatabaseInfo() : field_002c(false)
 {
 }
+
+// The implicit destructor, emitted with the vtable that the constructor above refers to.
+// FUNCTION: STARFLEETOP 0x005763b8 ??1tSFCDatabaseInfo@tSFCFileDatabaseMgr@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x005763ed
 void tSFCFileDatabaseMgr::tSFCDatabaseInfo::StreamOut( nDataStore::tOutput& output ) const

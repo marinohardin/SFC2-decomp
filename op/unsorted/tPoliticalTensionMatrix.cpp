@@ -12,6 +12,9 @@ tPoliticalTensionMatrix::tPoliticalTensionMatrix()
 	fObjectVersion = 1;
 }
 
+// The implicit destructor: the original's stores no vftable, so the class declares none.
+// FUNCTION: STARFLEETOP 0x0053aeac ??1tPoliticalTensionMatrix@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x0053aee1
 void tPoliticalTensionMatrix::StreamOut( nDataStore::tOutput& output ) const
 {

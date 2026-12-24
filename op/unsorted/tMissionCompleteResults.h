@@ -55,4 +55,9 @@ nDataStore::tInput& fn_0053cdcb( nDataStore::tInput& input, std::vector< tObject
 template<>
 std::vector< tObject_0053d20b >& std::vector< tObject_0053d20b >::operator=( const std::vector< tObject_0053d20b >& _X );
 
+// MATCH-ONLY: the single-element erase of the same vector; unsorted/fn_00551857.cpp writes it
+// out, so every unit that calls it needs this declaration.
+template<>
+std::vector< tObject_0053d20b >::iterator std::vector< tObject_0053d20b >::erase( iterator _P );
+
 #endif

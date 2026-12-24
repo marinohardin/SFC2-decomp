@@ -12,6 +12,7 @@
 namespace nAsyncClientMapProcedures { class tMapChange : public nSwitch::tAsyncProcedure
 	{
 	public:
+		tMapChange();
 		virtual ~tMapChange();
 
 		// HYPOTHESIS: the callback registered for the map change message (the RTTI names a

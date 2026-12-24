@@ -58,6 +58,7 @@ public:
 	tPushToggle();	// 0x004c8f4e
 	virtual ~tPushToggle();	// 0x004c8fcd
 	virtual void vfunction8( const tRect *area );	// 0x004c91b0
+	virtual void vfunction37( tAsset *asset );	// 0x004c90c9
 	virtual void vfunction42();	// 0x004c9015
 	// 0x004c9095 (slot 42 of 0x007a4084); tFlashPToggle's override (0x004c928c) calls it directly.
 	virtual void vfunction43( tPoint pt );

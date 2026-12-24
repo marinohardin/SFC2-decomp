@@ -27,8 +27,11 @@ typedef char tReconnector_size_is_0x40[ sizeof( tReconnector ) == 0x40 ? 1 : -1 
 
 // The original inlines this into its owners' destructors (0x0049640b); 0x0047f906 is the
 // out-of-line copy.
+// MATCH-ONLY: unsorted/fn_0047F906.cpp, which claims that copy, leaves this one out.
+#ifndef TRECONNECTOR_DESTRUCTOR_IN_UNIT
 inline tReconnector::~tReconnector()
 {
 }
+#endif
 
 #endif

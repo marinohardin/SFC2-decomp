@@ -17,6 +17,7 @@
 namespace nAsyncClientNewsProcedure { class tNewsFlash : public nSwitch::tAsyncProcedure
 	{
 	public:
+		tNewsFlash();
 		virtual ~tNewsFlash();
 
 		// HYPOTHESIS: the callback registered for the news flash message (the RTTI names a

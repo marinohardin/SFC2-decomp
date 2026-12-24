@@ -134,7 +134,7 @@ void tState_Skirmish::vfunction20()
 
 // HYPOTHESIS: the data at 0x0084a8a0 is a table the helper takes by address.
 extern char g_0084a8a0[];
-int fn_00481bf2( int id );
+int __stdcall fn_00481bf2( int id );
 // HYPOTHESIS: __stdcall; the original leaves its two arguments to the callee (no cleanup after the call).
 bool __stdcall fn_00481a1c( int a, int b );
 

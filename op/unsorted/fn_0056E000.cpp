@@ -10,6 +10,8 @@
 #include "Common/Database/DatabaseObject.h"
 #include "unsorted/fn_00571a58_owner.h"
 #include "unsorted/tTurn.h"
+#include "unsorted/tAuctionItem.h"
+#include <vector>
 
 using nDatabase::tDatabaseObject;
 
@@ -53,6 +55,30 @@ inline tOptex::tGuard::~tGuard()
 
 
 
+// HYPOTHESIS: the library's single erase for this element, as for 0x0053f546.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0056ee4b
+template<>
+std::vector< tAuctionItem >::iterator std::vector< tAuctionItem >::erase( iterator _P )
+{
+	tAuctionItem *last = _Last;
+	tAuctionItem *dest = _P;
+	for ( tAuctionItem *src = _P + 1; src != last; ++dest, ++src )
+		*dest = *src;
+	tAuctionItem *e = _Last;
+	for ( tAuctionItem *p = e - 1; p != e; ++p )
+		p->~tAuctionItem();
+	--_Last;
+	return _P;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0056ee4b_use( std::vector< tAuctionItem >& v )
+{
+	tAuctionItem* (std::vector< tAuctionItem >::*single_erase)( tAuctionItem* ) = &std::vector< tAuctionItem >::erase;
+	(v.*single_erase)( v.begin() );
+}
+
 // HYPOTHESIS: the LockingQueryDB member template of 0x0056f05f, instantiated for tTurn; this
 // stand-in for tDatabase mirrors that unit's. The result's push_back is 0x00571a58.
 class fn_0056ef05_owner {
@@ -82,7 +108,7 @@ void fn_0056ef05_owner::fn_0056ef05(const nDatabase::tQuery<tTurn> &query, fn_00
 	// member template); the named #line gives __FILE__ that header until it is rebuilt there.
 #line 210 "../Common/Database/Database.h"
 	validate(allocID != kInvalidAllocatorID);
-#line 86 "fn_0056E000.cpp"
+#line 112 "fn_0056E000.cpp"
 	fn_00571a7a_vector &objects = fTypeIndex.fn_005719df(allocID);
 	bool lockFailed = false;
 	fn_00571a7a_vector holdResult;

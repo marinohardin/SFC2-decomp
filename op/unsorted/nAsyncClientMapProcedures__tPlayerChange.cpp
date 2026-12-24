@@ -1,16 +1,16 @@
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncClientMapProcedures__tPlayerChange.h"
+// The class is in that header; empty lines keep the line numbers.
 
-namespace nAsyncClientMapProcedures
-{
 
-	// Name from the exe's RTTI (.?AVtPlayerChange@nAsyncClientMapProcedures@@).
-	class tPlayerChange : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tPlayerChange();
-	};
 
-};
+
+
+
+
+
+
+
+
 
 using namespace nAsyncClientMapProcedures;
 

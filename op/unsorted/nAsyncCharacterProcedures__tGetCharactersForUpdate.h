@@ -24,6 +24,8 @@ class nAsyncCharacterProcedures::tGetCharactersForUpdate : public nSwitch::tAsyn
 	{
 	public:
 		virtual ~tGetCharactersForUpdate();
+		// HYPOTHESIS: the callback for the characters' answer (0x005957e5).
+		void fn_005957e5( const nDataStore::tBuffer* pBuffer );
 
 	protected:
 		int8u field_44[0x4c - 0x44];

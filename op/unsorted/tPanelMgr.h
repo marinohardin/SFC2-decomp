@@ -209,6 +209,7 @@ void fn_00469d7b(const std::string &s);
 // HYPOTHESIS: only members the code touches or the destructor destroys are laid out.
 class tPanelMgr : public tGameState {
 public:
+    tPanelMgr();
     virtual ~tPanelMgr();
     class tClearOnNextClickScene;
     // The vtable at 0x007b62a8 overrides slots 1, 2, 3, 12 and 14 of tGameState's, named as the

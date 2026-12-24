@@ -13,6 +13,63 @@ typedef std::map<long, tShip>::_Imp fn_005a1a83_tree;
 // MATCH-ONLY: the destructor below calls the range erase specialized after it.
 template<> fn_005a1a83_tree::iterator fn_005a1a83_tree::erase( iterator _F, iterator _L );
 
+#include "unsorted/fn_0048350d_Elem.h"
+
+// HYPOTHESIS: the range insert of the ship vector of unsorted/fn_00483000.cpp.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005a176e
+template<>
+void std::vector< fn_0048350d_Elem >::insert( iterator pos, const_iterator first, const_iterator last )
+{
+	unsigned int m = 0;
+	std::_Distance( first, last, m );
+	if( (unsigned int)( _End - _Last ) < m )
+	{
+		unsigned int n = size() + ( m < size() ? size() : m );
+		fn_0048350d_Elem *s = allocator.allocate( n, (void *)0 );
+		fn_0048350d_Elem *q = _Ucopy( _First, pos, s );
+		q = _Ucopy( first, last, q );
+		_Ucopy( pos, _Last, q );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = s + n;
+		_Last = s + size() + m;
+		_First = s;
+	}
+	else if( (unsigned int)( _Last - pos ) < m )
+	{
+		_Ucopy( pos, _Last, pos + m );
+		_Ucopy( first + ( _Last - pos ), last, _Last );
+		std::copy( first, first + ( _Last - pos ), pos );
+		_Last += m;
+	}
+	else if( 0 < m )
+	{
+		_Ucopy( _Last - m, _Last, _Last );
+		std::copy_backward( pos, _Last - m, _Last );
+		std::copy( first, last, pos );
+		_Last += m;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_005a176e_use( std::vector< fn_0048350d_Elem >& v, const fn_0048350d_Elem* first, const fn_0048350d_Elem* last )
+{
+	void (std::vector< fn_0048350d_Elem >::*range_insert)( fn_0048350d_Elem*, const fn_0048350d_Elem*, const fn_0048350d_Elem* ) = &std::vector< fn_0048350d_Elem >::insert;
+	(v.*range_insert)( v.end(), first, last );
+}
+
+// MATCH-ONLY: the explicit specialization carries the library template's body so the claim
+// has a line of its own.
+// FUNCTION: STARFLEETOP 0x005a1a01
+template<>
+tShip& std::map<long, tShip>::operator[]( const long& _Kv )
+{
+	_Imp::_Pairib _Ans = _Tr.insert( value_type( _Kv, tShip() ) );
+	iterator _P = _Pairib( _Ans.first, _Ans.second ).first;
+	return ( (*_P).second );
+}
+
 // The game's out-of-line copies of the tree's members.
 // MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
 // FUNCTION: STARFLEETOP 0x005a1a83

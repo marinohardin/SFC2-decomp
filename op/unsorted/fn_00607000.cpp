@@ -1,3 +1,5 @@
+#include "unsorted/c_auto_ptr.h"
+
 class fn_0060a54d_class;
 fn_0060a54d_class* fn_00607d61();
 
@@ -21,7 +23,20 @@ public:
 	fn_006071ba_Object();
 
 	fn_0060a54d_class* field_0;
+	// HYPOTHESIS: 0x00607150 allocates 8 bytes; nothing seen uses the last four.
+	long field_4;
 };
+
+// MATCH-ONLY: the exe calls the assignment at 0x006071f6 and the destructor at 0x004bdccf for this
+// global; other types' instances are folded there.
+// FUNCTION: STARFLEETOP 0x00607150
+fn_006071ba_Object *fn_00607150()
+{
+	c_auto_ptr<fn_006071ba_Object> &owner = reinterpret_cast<c_auto_ptr<fn_006071ba_Object> &>( g_00c3a440 );
+	if ( owner.get() == 0 )
+		owner = c_auto_ptr<fn_006071ba_Object>( new fn_006071ba_Object );
+	return owner.get();
+}
 
 // FUNCTION: STARFLEETOP 0x006071ba
 fn_006071ba_Object::fn_006071ba_Object()

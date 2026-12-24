@@ -135,6 +135,19 @@ template<> void tSingleAccessWrapper< std::vector< fn_00544725_elem > >::Delete(
 	fPointerOptex.Leave();
 }
 
+// MATCH-ONLY: the SDK's template mAllocate, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x0054486c
+template<>
+tAllocatedClass* tClassAllocator<tServCharacter>::mAllocate()
+{
+	tServCharacter* pClass = new tServCharacter( 0 );
+
+	pClass->mSetAllocatorID( fAllocID );
+
+	return pClass;
+}
+
 // MATCH-ONLY: the casts below name the folded Done (0x005f4352) by its one symbol, declared in
 // unsorted/tAccessPointer_0060422e.h; empty lines keep the line numbers.
 #include "unsorted/tAccessPointer_0060422e.h"

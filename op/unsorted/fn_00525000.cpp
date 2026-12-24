@@ -414,3 +414,24 @@ void fn_005253d7_owner::fn_005253d7(int a1, int a2)
 	m_28 = a1;
 	m_2c = a2;
 }
+
+// HYPOTHESIS: a list-node allocator (both links default to the node itself); the rest of the
+// 0x24-byte node is left unset. Pointer-sized words stand in for the node type.
+// FUNCTION: STARFLEETOP 0x00525bac
+int* __stdcall fn_00525bac(int* a, int* b)
+{
+	int* node = (int*)operator new(0x24);
+	node[0] = (int)(a ? a : node);
+	node[1] = (int)(b ? b : node);
+	return node;
+}
+
+// HYPOTHESIS: as 0x00525bac, for a 0x20-byte node.
+// FUNCTION: STARFLEETOP 0x00525c0b
+int* __stdcall fn_00525c0b(int* a, int* b)
+{
+	int* node = (int*)operator new(0x20);
+	node[0] = (int)(a ? a : node);
+	node[1] = (int)(b ? b : node);
+	return node;
+}

@@ -39,3 +39,47 @@ tPhotonPanel::tPhotonPanel( tBaseWeapon *weapon )
 	else
 		fn_004d3564( "A6_PHOTON", "PhotonRadio", 1 );
 }
+
+#include "unsorted/tObject_0040ce21.h"
+
+long fn_004d3551( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x00491563
+void tPhotonPanel::vfunction5( int *p )
+{
+	if( *p != 0x100a8 )
+		return;
+	switch( fn_004d3551( (long)"A6_PHOTON", (long)"PhotonRadio" ) )
+	{
+	case 1:
+	{
+		field_04->vfunction63();
+		static tObject_0040ce21 marker( "A6 photon offline" );
+		break;
+	}
+	case 2:
+	{
+		vfunction2( 2 );
+		field_04->vfunction62();
+		field_04->vfunction65( 0 );
+		static tObject_0040ce21 marker( "A6 photon online" );
+		break;
+	}
+	case 3:
+	{
+		vfunction2( 2 );
+		field_04->vfunction62();
+		field_04->vfunction65( 1 );
+		static tObject_0040ce21 marker( "A6 photon overload" );
+		break;
+	}
+	case 4:
+	{
+		vfunction2( 2 );
+		field_04->vfunction62();
+		field_04->vfunction65( 3 );
+		static tObject_0040ce21 marker( "A6 photon proximity" );
+		break;
+	}
+	}
+}

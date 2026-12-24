@@ -11,22 +11,22 @@
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
-// One line, so tools/manifest.py qualifies the class with its namespace.
-namespace nStoredProcedureArguments { class tRequestAssignShip : public nSwitch::tRequestWithResponse
-	{
-	public:
-		tRequestAssignShip();
-		virtual ~tRequestAssignShip();
+#include "unsorted/nStoredProcedureArguments__tRequestAssignShip.h"
 
-		virtual	void StreamOut( nDataStore::tOutput& output ) const;
-		virtual	void StreamIn( nDataStore::tInput& input );
 
-	protected:
-		// HYPOTHESIS: an identifier, from the nDatabase::tID constructed at +0x18.
-		nDatabase::tID field_18;
-	};
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00559af2
 nStoredProcedureArguments::tRequestAssignShip::tRequestAssignShip()

@@ -17,6 +17,7 @@ class tFusionPanel : public tArea6Panel
 {
 public:
 	tFusionPanel( tBaseWeapon *weapon );				// 0x004902ed
+	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 };
 
@@ -53,5 +54,49 @@ void tFusionPanel::vfunction7()
 		fn_004d3340( "fusiongauge3" );
 	case 2:
 		fn_004d3340( "fusiongauge4" );
+	}
+}
+
+#include "unsorted/tObject_0040ce21.h"
+
+long fn_004d3551( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x004903b3
+void tFusionPanel::vfunction5( int *p )
+{
+	if( *p != 0x100a3 )
+		return;
+	switch( fn_004d3551( (long)"A6_FUSION", (long)"FusionRadio" ) )
+	{
+	case 1:
+	{
+		field_04->vfunction63();
+		static tObject_0040ce21 marker( "A6 fusion offline" );
+		break;
+	}
+	case 2:
+	{
+		vfunction2( 2 );
+		field_04->vfunction62();
+		field_04->vfunction65( 0 );
+		static tObject_0040ce21 marker( "A6 fusion online" );
+		break;
+	}
+	case 3:
+	{
+		vfunction2( 2 );
+		field_04->vfunction62();
+		field_04->vfunction65( 1 );
+		static tObject_0040ce21 marker( "A6 fusion overload" );
+		break;
+	}
+	case 4:
+	{
+		vfunction2( 2 );
+		field_04->vfunction62();
+		field_04->vfunction65( 7 );
+		static tObject_0040ce21 marker( "A6 fusion suicide overload" );
+		break;
+	}
 	}
 }

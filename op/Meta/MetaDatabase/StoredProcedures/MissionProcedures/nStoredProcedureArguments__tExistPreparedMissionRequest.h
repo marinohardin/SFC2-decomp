@@ -31,6 +31,8 @@ public:
 	// The constructor 0x0055089d copy-constructs this member from a tID argument.
 	nDatabase::tID fKey;
 	bool fFlag;
+
+	class tExistPreparedMissionResponse;
 }; }
 
 typedef char nStoredProcedureArguments_tExistPreparedMissionRequest_size_is_0x2c[ sizeof( nStoredProcedureArguments::tExistPreparedMissionRequest ) == 0x2c ? 1 : -1 ];

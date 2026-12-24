@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/nStoredProcedureArguments__tMetaMapHexTerrainRequest.cpp
 // Functions: 0x0054d9f9 to 0x0054dae7, 6 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/nStoredProcedureArguments__tMetaMapHexTerrainRequest.h"
+
+// FUNCTION: STARFLEETOP 0x0054da5f
+nStoredProcedureArguments::tMetaMapHexTerrainRequest::tMetaMapHexTerrainRequest()
+{
+}

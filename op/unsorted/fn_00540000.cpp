@@ -41,6 +41,63 @@ tMissionProfile::tMissionInfo& tMissionProfile::tMissionInfo::operator=( const t
 	return *this;
 }
 
+// The element's copy into place is called out of line.
+namespace std { template<> void _Construct( tTeamInfo* _P, const tTeamInfo& _V ); }
+
+// MATCH-ONLY: the library's copy constructor of this vector, written out so that it has a
+// definition to carry its address.
+// FUNCTION: STARFLEETOP 0x005402b2
+template<>
+std::vector< tTeamInfo >::vector( const std::vector< tTeamInfo >& _X )
+	: allocator( _X.allocator )
+{
+	_First = allocator.allocate( _X.size(), (void*)0 );
+	_Last = _Ucopy( _X.begin(), _X.end(), _First );
+	_End = _Last;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+#pragma inline_depth(0)
+void fn_005402b2_use( const std::vector< tTeamInfo >& v )
+{
+	std::vector< tTeamInfo > copy( v );
+}
+#pragma inline_depth()
+
+#include "unsorted/fn_0053f491_elem.h"
+
+// MATCH-ONLY: the original's construct() for this element is the mission profile's (0x0054008d).
+// HYPOTHESIS: fn_0053f491_elem and tMissionProfile are one class under two names.
+namespace std { template<> inline void _Construct( fn_0053f491_elem* _P, const fn_0053f491_elem& _V )
+{
+	_Construct( (tMissionProfile*)_P, (const tMissionProfile&)_V );
+} }
+
+// The library's vector::reserve for this element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0054052b
+template<> void std::vector< fn_0053f491_elem >::reserve( size_type _N )
+{
+	if (capacity() < _N)
+		{iterator _S = allocator.allocate(_N, (void *)0);
+		_Ucopy(_First, _Last, _S);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S; }
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0054052b_use( std::vector< fn_0053f491_elem >& v, unsigned int n )
+{
+	v.reserve( n );
+}
+
+// Defined at their addresses below; the push_backs call them.
+template<> void std::vector< tMissionProfile >::insert( iterator _P, size_type _M, const tMissionProfile& _X );
+template<> void std::vector< tServCharacter >::insert( iterator _P, size_type _M, const tServCharacter& _X );
+
 // The game's out-of-line copy of the library's vector::push_back (<vector>) for mission profiles;
 // insert( end(), _X ) is inlined down to the call of insert( _P, 1, _X ) (0x005406e8).
 // HYPOTHESIS: the element type, from the _Construct at 0x0054008d beside it.
@@ -51,6 +108,36 @@ template<> void std::vector< tMissionProfile >::push_back( const tMissionProfile
 	insert(end(), _X);
 }
 
+#include "unsorted/fn_0054340c_owner.h"
+
+// MATCH-ONLY: the original's construct() for this element is the character's (0x005400ba).
+// HYPOTHESIS: fn_0054340c_owner and tServCharacter are one class under two names.
+namespace std { template<> inline void _Construct( fn_0054340c_owner* _P, const fn_0054340c_owner& _V )
+{
+	_Construct( (tServCharacter*)_P, (const tServCharacter&)_V );
+} }
+
+// The library's vector::reserve for the 0x160-byte element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005405fc
+template<> void std::vector< fn_0054340c_owner >::reserve( size_type _N )
+{
+	if (capacity() < _N)
+		{iterator _S = allocator.allocate(_N, (void *)0);
+		_Ucopy(_First, _Last, _S);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S; }
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_005405fc_use( std::vector< fn_0054340c_owner >& v, unsigned int n )
+{
+	v.reserve( n );
+}
+
 // The game's out-of-line copy of the library's vector::push_back (<vector>) for characters;
 // insert( end(), _X ) is inlined down to the call of insert( _P, 1, _X ) (0x0054091e).
 // HYPOTHESIS: the element type, from the _Construct at 0x005400ba.
@@ -59,6 +146,74 @@ template<> void std::vector< tMissionProfile >::push_back( const tMissionProfile
 template<> void std::vector< tServCharacter >::push_back( const tServCharacter& _X )
 {
 	insert(end(), _X);
+}
+
+// The library's vector::insert( iterator, size_type, const T& ) for mission profiles.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005406e8
+template<> void std::vector< tMissionProfile >::insert( iterator _P, size_type _M, const tMissionProfile& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// The library's vector::insert( iterator, size_type, const T& ) for characters.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0054091e
+template<> void std::vector< tServCharacter >::insert( iterator _P, size_type _M, const tServCharacter& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
 }
 
 // The game's instantiation of the SDK's vector write for character scores (tTeamInfo::StreamOut,
@@ -92,6 +247,27 @@ tOutput& (*g_fn_00540da2)( tOutput&, const std::vector< tCharacterScore >& ) = &
 // Defined at its address below; the push_back calls it.
 template<> void std::vector< tCharacterScore >::insert( iterator _P, size_type _M, const tCharacterScore& _X );
 
+// The library's vector::reserve for this element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00540eb3
+template<> void std::vector< tCharacterScore >::reserve( size_type _N )
+{
+	if (capacity() < _N)
+		{iterator _S = allocator.allocate(_N, (void *)0);
+		_Ucopy(_First, _Last, _S);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S; }
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_00540eb3_use( std::vector< tCharacterScore >& v, unsigned int n )
+{
+	v.reserve( n );
+}
+
 // The game's out-of-line copy of the library's vector::push_back (<vector>) for character scores;
 // insert( end(), _X ) is inlined down to the call of insert( _P, 1, _X ) (0x00540fd5).
 // HYPOTHESIS: the element type, from the reader of vector< tCharacterScore > (0x00540df8) before
@@ -101,6 +277,25 @@ template<> void std::vector< tCharacterScore >::insert( iterator _P, size_type _
 template<> void std::vector< tCharacterScore >::push_back( const tCharacterScore& _X )
 {
 	insert(end(), _X);
+}
+
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00540f7e
+template<>
+std::vector< tCharacterScore >::iterator std::vector< tCharacterScore >::erase( iterator first, iterator last )
+{
+	tCharacterScore *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_00540f7e_use( std::vector< tCharacterScore >& v )
+{
+	tCharacterScore* (std::vector< tCharacterScore >::*range_erase)( tCharacterScore*, tCharacterScore* ) = &std::vector< tCharacterScore >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
 }
 
 // The library's vector::insert( iterator, size_type, const T& ) for the same element.

@@ -8,6 +8,9 @@
 
 class tServCharacter;
 
+// Specialized in unsorted/fn_00544000.cpp.
+template<> tAllocatedClass* tClassAllocator<tServCharacter>::mAllocate();
+
 extern "C" int atexit(void (*func)(void));
 
 // FUNCTION: STARFLEETOP 0x005416e2

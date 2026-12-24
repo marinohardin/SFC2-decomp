@@ -120,6 +120,7 @@ class tAIECMOfficer : public tAIOfficer, public tExtraEnergyRequest
 public:
 	tAIECMOfficer(int aShipID);
 	virtual void vfunction2(int *param_1, int param_2); // 0x005156d8
+	virtual void vfunction2(); // 0x0051593b: overrides tEnergyRequest's slot 2.
 	// HYPOTHESIS: slot 3 (0x0051536e): whether the ship has the system at slot 84 (0x150) of
 	// its object at 0xad4.
 	virtual bool vfunction3();
