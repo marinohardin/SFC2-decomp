@@ -149,3 +149,51 @@ void tEntity_ShipPiece::fn_0041b386()
 		vfunction19(trait);
 	}
 }
+
+#include "unsorted/tETrait_PlasmaVent.h"
+
+// HYPOTHESIS: gives the piece a plasma vent at one of the points of its visual.
+// FUNCTION: STARFLEETOP 0x0041b528
+void tEntity_ShipPiece::fn_0041b528()
+{
+	tMesh_0041b386 **meshes = 0;
+	int unused = 0;
+	unsigned int count = 0;
+	tPoint3 *points = 0;
+	float shortest = 1000000.0f;
+	tPoint3 *nearest = 0;
+	if (field_0x9c->vfunction24(field_0xa0, &meshes, &count, &points, &unused))
+	{
+		for (unsigned int i = 0; i < count; i++)
+		{
+			tCorner_0041b386 *corners = meshes[i]->mCorners;
+			unsigned int cornerCount = meshes[i]->mCount;
+			for (unsigned int j = 0; j < cornerCount; j++)
+			{
+				tPoint3 *point = &points[corners[j].mPoint];
+				// The original subtracts the point from itself, so the first one always wins; kept.
+				tPoint3 delta = *point - *point;
+				float length = delta * delta;
+				if (length < shortest)
+				{
+					shortest = length;
+					nearest = point;
+				}
+			}
+		}
+		if (nearest)
+		{
+			tETrait_PlasmaVent *trait = (tETrait_PlasmaVent *)fn_0040fe6c("tETrait_PlasmaVent");
+			if (trait)
+			{
+				float size = fRadius * 0.075f;
+				tPoint3 ends[2];
+				ends[0] = *nearest;
+				ends[1].mSet(0.0f, 0.0f, 0.0f);
+				trait->vfunction5(1, ends, &size);
+				trait->vfunction5(0x1000, (tPoint3 *)fn_0041b51e, (float *)this);
+				vfunction19(trait);
+			}
+		}
+	}
+}
