@@ -16,10 +16,13 @@ class tSpecEntry : public nDataStore::tStreamable
 {
 public:
 	tSpecEntry();
+	// HYPOTHESIS: the parameter's type; the constructor (0x0059037f) only hands it to 0x00590400.
+	tSpecEntry( const void* param_1 );
 	virtual ~tSpecEntry();
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
 
+	void fn_00590400( const void* param_1 );
 	const std::string& fn_0055d2b3();
 	int fn_00559cb4();	// field_0x30
 	long fn_0054deec();
@@ -33,7 +36,25 @@ public:
 	int				field_0x30;
 	long			field_0x34;
 	int				field_0x38;
-	int				field_0x3c[19];	// +0x54 is a float
+	int32s			field_0x3c;
+	int32s			field_0x40;
+	int32s			field_0x44;
+	int32s			field_0x48;
+	int32s			field_0x4c;
+	int32s			field_0x50;
+	float			field_0x54;
+	int32s			field_0x58;
+	int32s			field_0x5c;
+	int32s			field_0x60;
+	int32s			field_0x64;
+	int32s			field_0x68;
+	int32s			field_0x6c;
+	int32s			field_0x70;
+	int32s			field_0x74;
+	int32s			field_0x78;
+	int32s			field_0x7c;
+	int32s			field_0x80;
+	int32s			field_0x84;
 	tDamageState	field_0x88;
 	tStoresState	field_0xf8;
 };
