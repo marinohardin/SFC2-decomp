@@ -24,6 +24,9 @@ struct fn_00424ea9_map
 		bool operator!=(const iterator& other) const { return fNode != other.fNode; }
 		node* fNode;
 	};
+	// HYPOTHESIS: an inline destructor; ~tState_SingleCampaignScreen (0x0047c336) calls 0x00424ea9 on
+	// its member at +0xd9c as one step of the members' destruction.
+	~fn_00424ea9_map() { fn_00424ea9(); }
 	iterator fn_00424f9b(iterator first, iterator last);
 	void fn_00424ea9();
 	void fn_004250ee(node* n);

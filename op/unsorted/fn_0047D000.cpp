@@ -109,40 +109,40 @@ public:
 	virtual void vfunction38(int a);
 };
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0047936e_map
-{
-public:
-	struct node
-	{
-		node * left;
-		node * parent;
-		node * right;
-	};
-	class iterator
-	{
-	public:
-		iterator(node * n) : m_node(n) {}
-		node * m_node;
-	};
-	iterator fn_0047936e(const int & key);
+#include "unsorted/fn_0047d982_owner.h" // empty lines keep the line numbers
 
-	char	pad00[0x4];
-	node *	m_4;
-};
 
-class fn_0047d982_owner
-{
-public:
-	int fn_0047d982(int a1);
-	void fn_0047da06(int);
 
-	char	pad00[0xd24];
-	tValue<int>	m_d24;
-	int	m_d40;
-	char	padd44[0xd9c - 0xd44];
-	fn_0047936e_map	m_d9c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0047d982
 int fn_0047d982_owner::fn_0047d982(int a1)
@@ -213,25 +213,25 @@ void fn_0047d982_owner::fn_0047da06(int a1)
 extern const char * g_0084a0e0;
 void fn_004d3564(const char *, const char *, int);
 
-class fn_0047da92_owner
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	virtual void vfunction11();
-	virtual const char * vfunction12();
-	void fn_0047da61(int a1);
-	void fn_0047da92(int a1);
-};
+#include "unsorted/fn_0047da92_owner.h" // empty lines keep the line numbers
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 extern const char * g_0084a0dc;
 
