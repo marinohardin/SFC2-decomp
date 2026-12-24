@@ -44,6 +44,39 @@ public:
 	long m_size;
 };
 
+// The destructor 0x005d5482 is named for this instance of the template by the exe's RTTI.
+#include "Common/Thread/Thread.h"
+
+namespace WONAPI { enum WONStatus {}; }
+
+// HYPOTHESIS: an owning pointer behind a flag, as 0x005d978b's object.
+class fn_005d6b1f_object
+{
+public:
+	~fn_005d6b1f_object();
+
+	char m_flag;
+	tInterlockedType< WONAPI::WONStatus >* m_value;
+};
+
+// MATCH-ONLY: with inlining off the template's inline destructor is called, not expanded.
+#pragma inline_depth(0)
+// FUNCTION: STARFLEETOP 0x005d6b1f
+fn_005d6b1f_object::~fn_005d6b1f_object()
+{
+	if( m_flag )
+	{
+		tInterlockedType< WONAPI::WONStatus >* value = m_value;
+		if( value )
+		{
+			// MATCH-ONLY: a direct call, then the delete; `delete` would go through the vtable.
+			value->tInterlockedType< WONAPI::WONStatus >::~tInterlockedType();
+			operator delete( value );
+		}
+	}
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x005d6b60
 fn_005d6b60_tree::iterator fn_005d6b60_tree::fn_005d6b60(iterator first, iterator last)
 {
