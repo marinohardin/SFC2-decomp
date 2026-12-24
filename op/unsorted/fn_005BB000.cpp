@@ -9,12 +9,42 @@
 
 #include <map>
 #include <vector>
+#include "unsorted/tAICharacterParameters.h"
+
+// The copies claimed in unsorted/fn_00552000.cpp.
+template<> std::vector<tAICharacterParameters>& std::vector<tAICharacterParameters>::operator=( const std::vector<tAICharacterParameters>& _X );
+template<> void std::vector<tAICharacterParameters>::insert( iterator _P, const_iterator _F, const_iterator _L );
 
 inline tOptex::tGuard::~tGuard()
 {
 	if( fNeedToLeave )
 	{
 		fOptex->Leave();
+	}
+}
+
+// MATCH-ONLY: as in unsorted/fn_005B7000.cpp, the SDK's inline Leave with throw(): the original sets
+// no unwind state before the guard's release.
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
 	}
 }
 
@@ -33,11 +63,15 @@ public:
 	int fn_005bb7d9( unsigned long mask );
 	// HYPOTHESIS: taken to be this class's: same optex at +0x18, same member at +0x7e0.
 	void fn_005bbc61( int value );
+	// HYPOTHESIS: taken to be this class's: same optex at +0x18.
+	void fn_005bb802( const std::vector<tAICharacterParameters>& parameters, bool replace );
 	int *fn_005bbcab();
 
 	char	pad00[0x18];
 	tOptex	m_18;
-	char	pad2c[0x7b4];
+	char	pad2c[0x5e8];
+	std::vector<tAICharacterParameters>	m_614;
+	char	pad624[0x1bc];
 	int	m_7e0;
 };
 
@@ -56,6 +90,21 @@ int fn_005bbcab_owner::fn_005bb7d9( unsigned long mask )
 	m_18.Leave();
 
 	return count;
+}
+
+// FUNCTION: STARFLEETOP 0x005bb802
+void fn_005bbcab_owner::fn_005bb802( const std::vector<tAICharacterParameters>& parameters, bool replace )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	if( replace )
+	{
+		m_614 = parameters;
+	}
+	else
+	{
+		m_614.insert( m_614.end(), parameters.begin(), parameters.end() );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005bbc61

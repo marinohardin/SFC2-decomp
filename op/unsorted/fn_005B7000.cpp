@@ -99,6 +99,27 @@ tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b74b8_owner::fn_005b752d(
 	return m_5f4.Lock();
 }
 
+#include "unsorted/fn_005b76c9_class.h"
+
+// FUNCTION: STARFLEETOP 0x005b75d2
+void fn_005b76c9_class::fn_005b75d2( int32 a, int32 b )
+{
+	m_18.Enter();
+	m_40 = a;
+	m_44 = b;
+	m_18.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005b76c9
+void fn_005b76c9_class::fn_005b76c9()
+{
+	tOptex::tGuard guard( &m_18 );
+
+	m_2c = true;
+	m_a8->vfunction7();
+	m_5ec->vfunction1( 1000, 1000, m_5f0, 0 );
+}
+
 // HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the bool at +0x2c.
 class fn_005b7740_owner
 {
@@ -228,4 +249,13 @@ int fn_005b78b9_owner::fn_005b78b9()
 	tOptex::tGuard guard( &m_18 );
 
 	return m_44;
+}
+
+// FUNCTION: STARFLEETOP 0x005b78d6
+bool fn_005b76c9_class::fn_005b78d6( std::string name )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	m_48 = name;
+	return true;
 }
