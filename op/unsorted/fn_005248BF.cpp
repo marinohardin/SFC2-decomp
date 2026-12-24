@@ -158,3 +158,55 @@ long fn_00524933::fn_00524a9c(float *range)
 	}
 	return field_0x30;
 }
+
+// HYPOTHESIS: the angle from one heading up to another, on a circle of 0x2000 steps.
+inline short fn_00524c17_up(short from, short to)
+{
+	if (from > to)
+		return to - from + 0x2000;
+	return to - from;
+}
+
+// HYPOTHESIS: the angle from one heading down to another.
+inline short fn_00524c17_down(short from, short to)
+{
+	if (from > to)
+		return from - to;
+	return from - to + 0x2000;
+}
+
+// HYPOTHESIS: the signed turn between two headings. The last argument is the address of the way to
+// turn (0 for the shorter one, which is then stored; 1 down, 2 up), or 0; its callers pass an int.
+// FUNCTION: STARFLEETOP 0x00524c17
+short fn_00524c17(int a, int b, int c)
+{
+	int *way = (int *)c;
+	short result;
+	a &= 0x1fff;
+	b &= 0x1fff;
+	if ((short)a < 0)
+		a += 0x2000;
+	if ((short)b < 0)
+		b += 0x2000;
+	if (way && *way) {
+		if (*way == 2)
+			return fn_00524c17_up(a, b);
+		else if (*way == 1)
+			return -fn_00524c17_down(a, b);
+		else
+			return 0;
+	} else {
+		short up = fn_00524c17_up(a, b);
+		short down = fn_00524c17_down(a, b);
+		if (up < down) {
+			if (way)
+				*way = 2;
+			result = up;
+		} else {
+			if (way)
+				*way = 1;
+			result = -down;
+		}
+	}
+	return result;
+}
