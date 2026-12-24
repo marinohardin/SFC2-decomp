@@ -24,37 +24,9 @@ fn_0045a3c1_owner::~fn_0045a3c1_owner()
 	// The body is empty in the original: the compiler destroys the two members.
 }
 
-struct fn_0045a7c2_Object;
-
-// MATCH-ONLY: access declarations, so that a free function reaches tPart's protected list.
-struct fn_0045a7c2_access : public tPart
+// MATCH-ONLY: exists only to make this unit emit tCoopThreadPart::Search_tCoopThreadPart
+// (0x0045a7c2, claimed in Tiger/tgthread.h) out of line; not a function of the original.
+tCoopThreadPart *fn_emit_0045a7c2()
 {
-	tPart::fStaticPartActivateCount;
-	tPart::fStaticPartActivateList;
-};
-
-// HYPOTHESIS: the body is GenAbstractBinding's Search_ for tCoopThreadPart (the type descriptor
-// at 0x0083f288); the callers know it as a free function. Short of exact only in the name of the
-// cached pointer: the symbol table knows 0x0090bf7c as the static of
-// tCoopThreadPart::Search_tCoopThreadPart.
-// FUNCTION: STARFLEETOP 0x0045a7c2
-fn_0045a7c2_Object* fn_0045a7c2()
-{
-	static	tCoopThreadPart	*partCachePtr = (tCoopThreadPart*) NULL;
-	if (partCachePtr)	return	(fn_0045a7c2_Object*)partCachePtr;
-	else
-	{
-		for( int idx = 0; idx<fn_0045a7c2_access::fStaticPartActivateCount; idx++)
-		{
-			tCoopThreadPart	*bindResult = dynamic_cast< tCoopThreadPart *>(fn_0045a7c2_access::fStaticPartActivateList[idx] );
-			if (bindResult)
-			{
-				tPart::mAddToPartCachePtrList( (tPart**)&partCachePtr );
-				partCachePtr = bindResult;
-				return (fn_0045a7c2_Object*)bindResult;
-			}
-		}
-		throw	tPart::tPartBindingException();
-		return (kFalse);
-	}
+	return BindPart( tCoopThreadPart );
 }
