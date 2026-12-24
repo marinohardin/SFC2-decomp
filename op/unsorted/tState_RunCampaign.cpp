@@ -3,14 +3,18 @@
 #include "unsorted/tState_ContCampaign.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_00427145_Owner.h"
+#include "unsorted/fn_00432f3b_owner.h"
 #include "unsorted/fn_005ee1f6_owner.h"
 #include "unsorted/tApplication.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tMatchedMission.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tWinClockGlobal.h"
 #include "unsorted/s_00844ed0_entry.h"
 
-class tMatchedMission;
 tMatchedMission *fn_005edc3b();
 bool fn_0046a62d(char *name);
 char fn_0046a713();
@@ -138,6 +142,70 @@ void tState_RunCampaign::fn_0047a506()
 {
 	field_11fd = true;
 	fn_0047a6de();
+}
+
+// MATCH-ONLY: 0x00427145 returns a copy of the mission by value. Its claimed declaration spells the
+// hidden result pointer out as a parameter, so the call goes through the by-value type.
+typedef tMatchedMission (fn_00427145_Owner::*fn_00427145_byValue)();
+#define fn_missionCopy() \
+	((reinterpret_cast<fn_00427145_Owner *>( fn_005edc3b() )->*reinterpret_cast<fn_00427145_byValue>( &fn_00427145_Owner::fn_00427145 ))())
+
+// FUNCTION: STARFLEETOP 0x0047a512
+void tState_RunCampaign::fn_0047a512()
+{
+	if (!field_11fc)
+		return;
+	if (!(tWinClockGlobal::Instance()->GetCurrentSystemTimeInSeconds() > field_1218))
+		return;
+
+	int flags = gNetControl.fn_004317bd();
+	if ((flags & 1) && !(flags & 2))
+	{
+		gNetControl.fn_0043257a();
+		gNetControl.fn_004325a9( 2 );
+		flags = gNetControl.fn_004317bd();
+	}
+	if (!(flags & 2))
+	{
+		field_1218 = tWinClockGlobal::Instance()->GetCurrentSystemTimeInSeconds() + 5.0;
+		return;
+	}
+
+	gNetControl.fn_0043290e( tString( fn_missionCopy().field_fc ) );
+	bool ready = true;
+	int result = gNetControl.fn_00432cce( &ready, 0 );
+	if (!ready)
+	{
+		gNetControl.fn_00433c46();
+		field_1218 = tWinClockGlobal::Instance()->GetCurrentSystemTimeInSeconds() + 5.0;
+		return;
+	}
+	if (!result)
+	{
+		field_1218 = tWinClockGlobal::Instance()->GetCurrentSystemTimeInSeconds() + 5.0;
+		return;
+	}
+
+	((fn_00432f3b_owner &) gNetControl).fn_00432f3b( fn_missionCopy().field_10c.c_str(), fn_missionCopy().field_11c.c_str() );
+	int status = gNetControl.fn_00431c7f();
+	if (status == 1)
+	{
+		gNetControl.fn_00433c46();
+		gNetControl.fn_00431bf8();
+		field_1218 = tWinClockGlobal::Instance()->GetCurrentSystemTimeInSeconds() + 5.0;
+		return;
+	}
+	if (status == 2)
+	{
+		gNetControl.fn_00433c46();
+		gNetControl.fn_00431bf8();
+		field_1218 = tWinClockGlobal::Instance()->GetCurrentSystemTimeInSeconds() + 5.0;
+		return;
+	}
+	((tEntityMgr &) gObject_008e1060).mSetPlayerNumber( gNetControl.fn_00431c79() );
+	gObject_008e1060.fField00[0x14] = 0;
+	field_11fc = false;
+	field_1218 = tWinClockGlobal::Instance()->GetCurrentSystemTimeInSeconds() + 5.0;
 }
 
 // HYPOTHESIS: the object 0x005edc3b returns is the one 0x005ee289 is called on; how the two

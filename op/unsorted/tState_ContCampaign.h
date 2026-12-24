@@ -70,6 +70,8 @@ public:
 	bool field_11fe;
 	char m_11ff[0x1204 - 0x11ff];
 	std::string field_1204;
+	// HYPOTHESIS: the time, in seconds, after which 0x0047a512 looks at the network again.
+	double field_1218;
 };
 
 // The constructor (0x0047b2e1) calls tState_RunCampaign's and stores its own vtable.
