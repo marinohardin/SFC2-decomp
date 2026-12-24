@@ -239,6 +239,22 @@ template<> void std::_Tree<unsigned long, std::pair<const unsigned long, long>, 
 	}
 }
 
+#include <new>
+
+// HYPOTHESIS: only the copy constructor (0x0060b30e) is declared.
+class tPanelMgr::tClearOnNextClickScene
+{
+public:
+	tClearOnNextClickScene( const tClearOnNextClickScene& other );
+};
+
+// HYPOTHESIS: the library's _Construct for that class.
+// FUNCTION: STARFLEETOP 0x0060b2e1
+void fn_0060b2e1( tPanelMgr::tClearOnNextClickScene* _P, const tPanelMgr::tClearOnNextClickScene& _V )
+{
+	new ((void*)_P) tPanelMgr::tClearOnNextClickScene( _V );
+}
+
 // MATCH-ONLY: the callers of 0x0060a9f6, 0x0060aa8d, 0x0060ab15 and 0x0060ab9d are not written yet; VC6
 // emits the specializations only once the class is instantiated. Drop these lines when the callers land.
 // The first is a use of its own, not the class's instantiation, which would also emit the tree

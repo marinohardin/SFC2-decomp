@@ -5,6 +5,34 @@
 
 extern "C" int atexit(void (*func)(void));
 
+#include "unsorted/nAsyncMapProcedures__tCreateBaseAIs.h"
+#include "unsorted/fn_005bc938_elem.h"
+
+// HYPOTHESIS: the vector's members: an allocator byte, then first, last and end.
+struct fn_005aae14_layout
+{
+	char allocator[4];
+	fn_005bc938_elem* first;
+	fn_005bc938_elem* last;
+	fn_005bc938_elem* end;
+};
+
+// MATCH-ONLY: stands for the library's inline _Destroy; 0x005aae47 is the element's destructor.
+inline void fn_005aae14_destroy(fn_005bc938_elem* f, fn_005bc938_elem* l)
+{
+	for (; f != l; ++f)
+		f->FUN_005aae47();
+}
+
+// FUNCTION: STARFLEETOP 0x005aae14
+fn_005aae14_vector::~fn_005aae14_vector()
+{
+	fn_005aae14_layout* v = (fn_005aae14_layout*)this;
+	fn_005aae14_destroy(v->first, v->last);
+	operator delete(v->first);
+	v->first = 0, v->last = 0, v->end = 0;
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 

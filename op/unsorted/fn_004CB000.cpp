@@ -140,3 +140,14 @@ void fn_004cb90a_tree::fn_004cb9f2( node* n )
 		} while ( next != mNil );
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x004cbb73
+void fn_004cb97e_tree::fn_004cbb73( node* n )
+{
+	for ( node* y = n; n != mNil; n = y )
+	{
+		fn_004cbb73( y->right );
+		y = y->left;
+		::operator delete( n );
+	}
+}

@@ -166,6 +166,25 @@ fn_0042b76c_Tree::tPairib fn_0042b76c_Tree::fn_0042b76c(const tValue& v)
 	return tPairib(p, false);
 }
 
+// HYPOTHESIS: the links of the tree's nodes; the nil node is at +8.
+struct fn_0042ba7f_node
+{
+	fn_0042ba7f_node* left;
+	fn_0042ba7f_node* parent;
+	fn_0042ba7f_node* right;
+};
+
+// FUNCTION: STARFLEETOP 0x0042ba7f
+void tObject_0042ade3::fn_0042ba7f( void* node )
+{
+	for ( fn_0042ba7f_node* y = (fn_0042ba7f_node*) node; node != m_08; node = y )
+	{
+		fn_0042ba7f( y->right );
+		y = y->left;
+		operator delete( node );
+	}
+}
+
 // HYPOTHESIS: a map insert of the same shape as 0x005ea14b, keyed on std::pair<int, int>; the tree
 // keeps its head at +4, a nil node at +8 and a multi flag at +0xc, which is not this compiler's
 // std::map, so it is written as its own class. The callees are the tree's other members,

@@ -122,6 +122,17 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+#include "unsorted/fn_005c75f8_Object.h"
+
+// MATCH-ONLY: exists only to make this unit emit the header's inline destructor (0x005c753e);
+// not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_005c753e(fn_005c75f8_Object* p)
+{
+	p->~fn_005c75f8_Object();
+}
+#pragma inline_depth()
+
 // MATCH-ONLY: the cast below names the folded Done (0x005f4352) by its one symbol, declared in
 // unsorted/tAccessPointer_0060422e.h; empty lines keep the line numbers.
 #include "unsorted/tAccessPointer_0060422e.h"

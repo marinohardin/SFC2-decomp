@@ -61,6 +61,23 @@ public:
 	int	m_8;
 };
 
+#include "unsorted/tObject_00479331.h"
+
+// HYPOTHESIS: a map<long,long>::operator[], as 0x00479331; the owner is not known.
+class fn_0045cade_object
+{
+public:
+	int *fn_0045cade(char *key);
+};
+
+// FUNCTION: STARFLEETOP 0x0045cade
+int *fn_0045cade_object::fn_0045cade(char *key)
+{
+	// MATCH-ONLY: the cast names the tree insert 0x0057f946 by its one declaration.
+	fn_00479331_result r = reinterpret_cast<tObject_00479331*>(this)->fn_0057f946(fn_00479331_value(*(const long*)key, long()));
+	return (int*)&(*r.first).second;
+}
+
 // FUNCTION: STARFLEETOP 0x0045cb75
 int fn_0045cb75_owner::fn_0045cb75(int a1)
 {

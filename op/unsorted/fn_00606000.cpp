@@ -11,9 +11,40 @@ void __fastcall fn_006060eb(void* object);
 
 struct fn_006060ba_owner
 {
+	~fn_006060ba_owner();
+
 	void* m_00;
 	tOptex m_04;
 };
+
+// The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
+// copy (0x004296c8). The original sets no unwind state before calling it.
+// MATCH-ONLY: the SDK declares no throw(); the build otherwise keeps the unwind state store
+// (as in unsorted/fn_005C8700.cpp).
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+void __fastcall fn_006060ba(fn_006060ba_owner* owner);
+
+// HYPOTHESIS: the destructor of the class 0x006060ba empties.
+// FUNCTION: STARFLEETOP 0x0060608b
+fn_006060ba_owner::~fn_006060ba_owner()
+{
+	fn_006060ba(this);
+}
 
 // FUNCTION: STARFLEETOP 0x006060ba
 void __fastcall fn_006060ba(fn_006060ba_owner* owner)
@@ -106,4 +137,15 @@ fn_0060611f_iterator fn_0060611f_tree::fn_00606157(fn_0060611f_iterator first, f
 	m_head->m_parent = m_nil, m_size = 0;
 	m_head->m_left = m_head, m_head->m_right = m_head;
 	return begin();
+}
+
+// FUNCTION: STARFLEETOP 0x006061df
+void fn_0060611f_tree::fn_006061df(fn_0060611f_node* root)
+{
+	for (fn_0060611f_node* y = root; root != m_nil; root = y)
+	{
+		fn_006061df(y->m_right);
+		y = y->m_left;
+		::operator delete(root);
+	}
 }

@@ -126,6 +126,15 @@ void fn_0057f946_use( std::map<int, long>* tree, const std::map<int, long>::valu
 	tree->insert( value );
 }
 
+// FUNCTION: STARFLEETOP 0x0057f9e1
+void fn_0057f8d2_tree::fn_0057f9e1(node *_X)
+{
+	for (node *_Y = _X; _Y != _Nil; _X = _Y)
+		{fn_0057f9e1(_Y->_Right);
+		_Y = _Y->_Left;
+		::operator delete(_X); }
+}
+
 // MATCH-ONLY: the cast below names the folded Done (0x005f4352) by its one symbol, declared in
 // unsorted/tAccessPointer_0060422e.h; empty lines keep the line numbers.
 #include "unsorted/tAccessPointer_0060422e.h"

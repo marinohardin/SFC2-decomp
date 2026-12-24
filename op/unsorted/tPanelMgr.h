@@ -205,6 +205,7 @@ void fn_00469d7b(const std::string &s);
 class tPanelMgr : public tGameState {
 public:
     virtual ~tPanelMgr();
+    class tClearOnNextClickScene;
     // The vtable at 0x007b62a8 overrides slots 1, 2, 3, 12 and 14 of tGameState's, named as the
     // vtable export names them (slot N is vfunctionN+1), and adds slots 19 and 20, which
     // 0x00608bc7 calls.
