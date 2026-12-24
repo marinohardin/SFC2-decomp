@@ -15,6 +15,8 @@ struct fn_0055a821_Node
 	char pad[0x78 - 0x0c];
 	char _Color;
 	char _Isnil;
+	// HYPOTHESIS: the padding of an 8-byte-aligned value; the node is 0x80 bytes.
+	char m7a[0x80 - 0x7a];
 };
 
 class fn_0055a821_Iterator
@@ -54,6 +56,8 @@ struct fn_0055a62f_tree
 	unsigned int _Size;
 
 	iterator begin() { return (iterator(_Head->_Left)); }
+	void fn_00556fd0(node *_X);
+	void fn_00558526(node *_X);
 	iterator fn_0055a6d4(node *_X, node *_Y, const nDatabase::tID &_V);
 	_Pairib fn_0055a62f(const nDatabase::tID &_V);
 };
@@ -80,6 +84,88 @@ fn_0055a62f_tree::_Pairib fn_0055a62f_tree::fn_0055a62f(const nDatabase::tID &_V
 	if (_Key(_P._Ptr) < _V)
 		return (_Pairib(fn_0055a6d4(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
+}
+
+// HYPOTHESIS: constructs a node value in place from another; declared as unsorted/fn_00559000.cpp
+// defines it, though what this tree passes second is the value's address.
+void fn_005590fc(nDatabase::tID* _P, int32u _V);
+
+// HYPOTHESIS: the tree's _Insert.
+// FUNCTION: STARFLEETOP 0x0055a6d4
+fn_0055a62f_tree::iterator fn_0055a62f_tree::fn_0055a6d4(node *_X, node *_Y, const nDatabase::tID &_V)
+{
+	node *_Z = (node *)operator new(sizeof(node));
+	_Z->_Color = 0;
+	_Z->_Isnil = 0;
+	_Z->_Parent = _Y;
+	_Z->_Left = _Nil;
+	_Z->_Right = _Nil;
+	fn_005590fc(const_cast<nDatabase::tID *>(&_Key(_Z)), (int32u)&_V);
+	++_Size;
+	if (_Y == _Head || _X != _Nil || _V < _Key(_Y))
+	{
+		_Y->_Left = _Z;
+		if (_Y == _Head)
+		{
+			_Head->_Parent = _Z;
+			_Head->_Right = _Z;
+		}
+		else if (_Y == _Head->_Left)
+			_Head->_Left = _Z;
+	}
+	else
+	{
+		_Y->_Right = _Z;
+		if (_Y == _Head->_Right)
+			_Head->_Right = _Z;
+	}
+	for (_X = _Z; _X != _Head->_Parent && _X->_Parent->_Color == 0; )
+		if (_X->_Parent == _X->_Parent->_Parent->_Left)
+		{
+			_Y = _X->_Parent->_Parent->_Right;
+			if (_Y->_Color == 0)
+			{
+				_X->_Parent->_Color = 1;
+				_Y->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				_X = _X->_Parent->_Parent;
+			}
+			else
+			{
+				if (_X == _X->_Parent->_Right)
+				{
+					_X = _X->_Parent;
+					fn_00556fd0(_X);
+				}
+				_X->_Parent->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				fn_00558526(_X->_Parent->_Parent);
+			}
+		}
+		else
+		{
+			_Y = _X->_Parent->_Parent->_Left;
+			if (_Y->_Color == 0)
+			{
+				_X->_Parent->_Color = 1;
+				_Y->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				_X = _X->_Parent->_Parent;
+			}
+			else
+			{
+				if (_X == _X->_Parent->_Left)
+				{
+					_X = _X->_Parent;
+					fn_00558526(_X);
+				}
+				_X->_Parent->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				fn_00556fd0(_X->_Parent->_Parent);
+			}
+		}
+	_Head->_Parent->_Color = 1;
+	return (iterator(_Z));
 }
 
 // HYPOTHESIS: the iterator's decrement.
