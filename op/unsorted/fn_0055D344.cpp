@@ -50,6 +50,33 @@ template<> tInput& operator>>( tInput& input, std::vector< tChatChannel >& value
 
 };
 
+// HYPOTHESIS: the channel's copy construction 0x0055d609, declared on the stand-in element below.
+struct fn_0055d86e_elem;
+void fn_0055d609(fn_0055d86e_elem*, const fn_0055d86e_elem&);
+
+namespace std
+{
+// MATCH-ONLY: names the out-of-line copy 0x0055d609 as this element's _Construct.
+template<> inline void _Construct( tChatChannel* _P, const tChatChannel& _V )
+{
+	fn_0055d609( (fn_0055d86e_elem*)_P, *(const fn_0055d86e_elem*)&_V );
+}
+};
+
+// MATCH-ONLY: the library's reserve, written out as a specialization so the copy's body sits here.
+// FUNCTION: STARFLEETOP 0x0055d746
+template<> void std::vector< tChatChannel >::reserve( size_type _N )
+{
+	if (capacity() < _N)
+		{iterator _S = allocator.allocate(_N, (void *)0);
+		_Ucopy(_First, _Last, _S);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S; }
+}
+
 // FUNCTION: STARFLEETOP 0x0055d806
 int fn_0055d806_owner::fn_0055d806(int a1)
 {
@@ -66,6 +93,25 @@ struct fn_0055d86e_elem
 };
 
 void fn_0055d609(fn_0055d86e_elem*, const fn_0055d86e_elem&);
+
+// MATCH-ONLY: the library's copy, inlined into the erase below, with the element's assignment
+// called as 0x0055d656 is declared here.
+inline fn_0055d86e_elem* fn_0055d817_copy(fn_0055d86e_elem* _F, fn_0055d86e_elem* _L, fn_0055d86e_elem* _X)
+{
+	for (; _F != _L; ++_X, ++_F)
+		_X->fn_0055d656(*_F);
+	return (_X);
+}
+
+// MATCH-ONLY: the library's erase, written out as a specialization so the copy's body sits here.
+// FUNCTION: STARFLEETOP 0x0055d817
+template<> std::vector< tChatChannel >::iterator std::vector< tChatChannel >::erase( iterator _F, iterator _L )
+{
+	iterator _S = (iterator)fn_0055d817_copy((fn_0055d86e_elem*)_L, (fn_0055d86e_elem*)end(), (fn_0055d86e_elem*)_F);
+	_Destroy( _S, end() );
+	_Last = _S;
+	return (_F);
+}
 
 // HYPOTHESIS: an STL vector (an allocator byte, then first, last and end) with the library's
 // helpers inline.
