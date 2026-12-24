@@ -3,6 +3,12 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <string>
+
+// MATCH-ONLY: declared only, so that this unit calls the game's copy of the string's destructor
+// (0x005f762d, defined in unsorted/fn_005F745F.cpp) and emits none of its own.
+template<> std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string();
+
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseID.h"
