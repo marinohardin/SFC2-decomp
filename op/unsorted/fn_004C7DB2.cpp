@@ -5,8 +5,11 @@
 
 #include "unsorted/tPushBtnBase.h"
 
-// HYPOTHESIS: the body is empty; the original also stores a base vftable (0x007a2fc4) and makes one
-// more call, so a base destructor inlined there is not declared as such yet.
+// MATCH-ONLY: the destructor expands tButton's (0x004c1847), which unsorted/tButton.cpp defines.
+inline tButton::~tButton()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x004c7e19
 // FUNCTION: STARFLEETOP 0x004c7db7
 tPushBtnBase::~tPushBtnBase()
