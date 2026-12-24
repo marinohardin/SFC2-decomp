@@ -29,9 +29,9 @@ public:
 // HYPOTHESIS: the 0x1b4-byte object 0x005d4ee3 constructs; its name is not settled.
 #include "unsorted/fn_005d4ee3_class.h"
 // The class is in unsorted/fn_005d4ee3_class.h; empty lines keep the line numbers.
-// MATCH-ONLY: the specialization of the assignment below is defined in unsorted/fn_005D6000.cpp.
-template<> std::auto_ptr<fn_005d4ee3_class>& std::auto_ptr<fn_005d4ee3_class>::operator=(
-	const std::auto_ptr<fn_005d4ee3_class>& _Y ) throw();
+// MATCH-ONLY: the library member claimed at 0x005d6ad5, by a name of its own: named as the library's, VC6 would emit a second copy here.
+struct fn_005d6ad5_owner { std::auto_ptr<fn_005d4ee3_class>& fn_005d6ad5(
+	const std::auto_ptr<fn_005d4ee3_class>& _Y ) throw(); };
 
 
 
@@ -45,7 +45,7 @@ extern std::auto_ptr<fn_005d4ee3_class> g_00c38958;
 fn_005d4ee3_class *fn_005d5643()
 {
 	if ( g_00c38958.get() == 0 )
-		g_00c38958 = std::auto_ptr<fn_005d4ee3_class>( new fn_005d4ee3_class );
+		( (fn_005d6ad5_owner*)&g_00c38958 )->fn_005d6ad5( std::auto_ptr<fn_005d4ee3_class>( new fn_005d4ee3_class ) );
 	return g_00c38958.get();
 }
 

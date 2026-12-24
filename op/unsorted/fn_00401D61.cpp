@@ -10,7 +10,7 @@
 #include "unsorted/fn_00402bb6_Istream.h"
 #include "unsorted/fn_00402d31_Obj.h"
 #include "unsorted/tFighterSpecMgr.h"
-#include <fstream>
+#include "unsorted/fn_00404230_open.h"
 #include <sstream>
 
 std::ostream& __cdecl fn_00404e8a(std::ostream& os, const std::string& str);

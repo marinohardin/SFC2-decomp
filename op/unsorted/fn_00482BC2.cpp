@@ -13,8 +13,8 @@
 
 class tEventAction;
 
-// Defined in unsorted/fn_00483000.cpp (0x004832eb).
-template<> tEventAction * & std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::operator[]( const tString & _Kv );
+// MATCH-ONLY: the library member claimed at 0x004832eb, by a name of its own: named as the library's, VC6 would emit a second copy here.
+struct fn_004832eb_owner { tEventAction * & fn_004832eb( const tString & _Kv ); };
 
 // HYPOTHESIS: a connector with two sets of three values; its original class is not known.
 class fn_00482bc2_object : public tConnector
@@ -46,7 +46,7 @@ void fn_00482bc2_object::fn_00482bc2()
 void tConnector::fn_00482c00( tValueBase *aValue, const char *aName )
 {
 	tString name( aName );
-	(*(std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > > *)m04)[name] = (tEventAction *)aValue;
+	((fn_004832eb_owner *)m04)->fn_004832eb( name ) = (tEventAction *)aValue;
 }
 
 // HYPOTHESIS: sets the default ships: one per player ship for team 0, one for team 1, none elsewhere.

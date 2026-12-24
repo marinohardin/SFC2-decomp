@@ -30,6 +30,8 @@
 #include <string.h>
 #include "unsorted/fn_00524daa_Class.h"
 #include "unsorted/fn_00525b71_elem.h"
+// MATCH-ONLY: the library member claimed at 0x00525b71, by a name of its own: named as the library's, VC6 would emit a second copy here.
+struct fn_00525b71_owner { std::list<fn_00525b71_elem>::iterator fn_00525b71( std::list<fn_00525b71_elem>::iterator _P, const fn_00525b71_elem& _X ); };
 #include "unsorted/fn_00525085_owner.h"
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tAICaptain.h"
@@ -74,7 +76,7 @@ short fn_00524daa_Class::fn_00524dfa(int aID)
 		entry.field_14 = -1;
 		entry.field_18 = false;
 		entry.field_19 = false;
-		((std::list<fn_00525b71_elem> *)&m00)->push_back(entry);
+		((fn_00525b71_owner *)&m00)->fn_00525b71(((std::list<fn_00525b71_elem> *)&m00)->end(), entry);
 		((tObject_004274f4 *)this)->fn_0052524a(aID, 1);
 		((fn_00525085_owner *)this)->fn_00525085(aID, 1, true);
 		((tObject_004274f4 *)this)->fn_005250f1(aID, m40);

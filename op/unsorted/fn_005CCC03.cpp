@@ -252,6 +252,13 @@ void fn_005ccd8e_elem::fn_005cce00()
 }
 #pragma auto_inline()
 
+// MATCH-ONLY: the library member claimed at 0x005cd208 and 0x005cd45b, by a name of its own: named as the library's, VC6 would emit a second copy here.
+struct fn_005cd208_owner
+{
+	void fn_005cd208( fn_005cd45b_elem* _P, unsigned int _M, const fn_005cd45b_elem& _X );
+	fn_005cd45b_elem* fn_005cd45b( fn_005cd45b_elem* first, fn_005cd45b_elem* last );
+};
+
 // HYPOTHESIS: the element is a vector of 0x14-byte maps, and this is its resize().
 // MATCH-ONLY: auto_inline off keeps the call in 0x005ccc03, as the original has it.
 #pragma auto_inline( off )
@@ -260,9 +267,9 @@ void fn_005ccd8e_elem::fn_005cce33( unsigned int count, const fn_005cd4b1_tree& 
 {
 	std::vector<fn_005cd45b_elem>& v = *(std::vector<fn_005cd45b_elem>*)this;
 	if( v.size() < count )
-		v.insert( v.end(), count - v.size(), *(const fn_005cd45b_elem*)&value );
+		( (fn_005cd208_owner*)&v )->fn_005cd208( v.end(), count - v.size(), *(const fn_005cd45b_elem*)&value );
 	else if( count < v.size() )
-		v.erase( v.begin() + count, v.end() );
+		( (fn_005cd208_owner*)&v )->fn_005cd45b( v.begin() + count, v.end() );
 }
 #pragma auto_inline()
 

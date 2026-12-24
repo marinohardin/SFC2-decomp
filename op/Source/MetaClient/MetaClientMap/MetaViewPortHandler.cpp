@@ -40,6 +40,7 @@ inline tOptex::~tOptex() throw()
 	}
 }
 #include "unsorted/fn_005e92ef_erase.h"
+#include "unsorted/fn_005e9002_owner.h"
 #include "unsorted/tDynamicMemoryFreeList.h"
 #include "unsorted/tObject_005ea7f8.h"
 #include "unsorted/tObject_005ea858.h"
@@ -345,7 +346,7 @@ void tMetaClientMapPanel::fn_005e5ef4()
 			( *values.insert( fn_0053a6cc_map::value_type( 0, 0 ) ).first ).second = 23;
 			( *values.insert( fn_0053a6cc_map::value_type( 1, 0 ) ).first ).second = 23;
 			tMetaMapNormalHex hex( nDatabase::tID( -1 ), 0x18, tHexPoint( -1, -1 ), tPoint( -1, -1 ), values, tPoint( -1, -1 ) );
-			( *hexes ).push_back( hex );
+			( (fn_005e9002_owner*) &*hexes )->fn_005e9002( hex );
 		}
 	}
 	hexes.Done();
@@ -605,7 +606,7 @@ void tMetaClientMapPanel::fn_005e6aeb( int param_1, std::vector<tMetaMapNormalHe
 {
 	tOptex::tGuard guard( &field_dc );
 
-	list.erase( list.begin(), list.end() );
+	( (fn_005e9002_owner*) &list )->fn_005e95d1( list.begin(), list.end() );
 	std::map< std::pair< int, int >, tHexPoint > known = ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042ac56();
 	tSingleAccessWrapper< std::vector< tMetaMapNormalHex > >::iPtr hexes = field_fc.field_48.Lock();
 
@@ -654,7 +655,7 @@ void tMetaClientMapPanel::fn_005e6aeb( int param_1, std::vector<tMetaMapNormalHe
 				} mark;
 				mark.plain = fn_005e8be0;
 				( this->*mark.member )( (std::map< std::pair< int, int >, bool >*) &known, (char*) &hex );
-				list.push_back( hex );
+				( (fn_005e9002_owner*) &list )->fn_005e9002( hex );
 				index++;
 				if( index >= count )
 					break;

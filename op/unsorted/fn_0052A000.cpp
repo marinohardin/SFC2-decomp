@@ -260,8 +260,8 @@ void fn_0052a966_tree::fn_0052a5e8( const fn_0052a966_tree& other )
 	}
 }
 
-
-
+// MATCH-ONLY: the library member claimed at 0x0060ba35, by a name of its own: named as the library's, VC6 would emit a second copy here.
+struct fn_0060ba35_owner { std::set<fn_0052a30b_elem>::iterator fn_0060ba35( std::set<fn_0052a30b_elem>::iterator _P ); };
 // The game's out-of-line copy of the library's tree range erase; 0x0052aa9b is that tree's _Erase.
 // FUNCTION: STARFLEETOP 0x0052a64a
 template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::iterator std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::erase( iterator _F, iterator _L )
@@ -269,7 +269,7 @@ template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_e
 	if ( size() == 0 || _F != begin() || _L != end() )
 	{
 		while ( _F != _L )
-			erase( _F++ );
+			( (fn_0060ba35_owner*)this )->fn_0060ba35( _F++ );
 		return ( _F );
 	}
 	else
@@ -281,7 +281,8 @@ template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_e
 	}
 }
 
-template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+typedef std::set<fn_0052a30b_elem>::_Imp fn_0052a30b_imp;
+void fn_emit_0052a30b( fn_0052a30b_imp* tree ) { tree->~fn_0052a30b_imp(); }	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
 template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 

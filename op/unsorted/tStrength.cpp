@@ -18,10 +18,17 @@ template<> tOutput& operator<<( tOutput& output, const std::vector< tShipStrengt
 
 nDataStore::tInput& fn_00535d1b( nDataStore::tInput& input, std::vector< tShipStrength >& value );
 
+// MATCH-ONLY: the library member claimed at 0x00535c7d, by a name of its own: named as the library's, VC6 would emit a second copy here.
+struct fn_00535c7d_owner : public std::vector<tShipStrength>
+{
+	iterator fn_00535c7d( iterator _F, iterator _L );
+	void clear() { fn_00535c7d( begin(), end() ); }
+};
+
 // FUNCTION: STARFLEETOP 0x005355b0
 tStrength::tStrength()
 {
-	field_0x14.clear();
+	( (fn_00535c7d_owner*)&field_0x14 )->clear();
 
 	field_0xc = 0;
 	field_0x10 = 0;
@@ -40,6 +47,9 @@ tStrength& tStrength::operator=(const tStrength &other)
 
 	return *this;
 }
+
+// MATCH-ONLY: the library member claimed at 0x005359b6, by a name of its own: named as the library's, VC6 would emit a second copy here.
+struct fn_005359b6_owner { void fn_005359b6( unsigned int count, const tShipStrength& value ); };
 
 // FUNCTION: STARFLEETOP 0x00535635
 tStrength::tStrength(std::vector<tShipStrength> ships)
@@ -60,7 +70,7 @@ tStrength::tStrength(std::vector<tShipStrength> ships)
 		field_0xc = 1;
 		if (ships.size() > 3)
 		{
-			ships.resize(3);
+			((fn_005359b6_owner*)&ships)->fn_005359b6( 3, tShipStrength() );
 			field_0x10 = 3;
 		}
 		else
@@ -73,7 +83,7 @@ tStrength::tStrength(std::vector<tShipStrength> ships)
 // FUNCTION: STARFLEETOP 0x00535701
 tStrength::~tStrength()
 {
-	field_0x14.clear();
+	( (fn_00535c7d_owner*)&field_0x14 )->clear();
 }
 
 // HYPOTHESIS: the two longs are written through the long operator, which the linker folded

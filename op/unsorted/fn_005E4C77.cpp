@@ -32,8 +32,8 @@ void fn_005e4d1c_use( tMetaMapSprite* p, const tMetaMapSprite& sprite )
 // HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
 tThreadState *fn_005d4c97();
 
-// Specialized in unsorted/fn_005E8000.cpp (0x005e8f2d).
-template<> tHexPoint& std::map<int, tHexPoint>::operator[]( const int& _Kv );
+// MATCH-ONLY: the library member claimed at 0x005e8f2d, by a name of its own: named as the library's, VC6 would emit a second copy here.
+struct fn_005e8f2d_owner { tHexPoint& fn_005e8f2d( const int& _Kv ); };
 
 // The SDK's template constructor, which Common/MemberCallback.h leaves to the units that
 // instantiate it.
@@ -67,9 +67,9 @@ tMetaClientMapPanel::tMetaClientMapPanel() :
 	field_f4 = field_d8->fn_00717bf0( field_f0, true );
 
 	tHexPoint origin( 0, 0 );
-	std::map< int, tHexPoint >& points = *(std::map< int, tHexPoint >*) &field_1a4;
-	points[ 0 ] = origin;
-	points[ 1 ] = origin;
-	points[ 2 ] = origin;
+	fn_005e8f2d_owner& points = *(fn_005e8f2d_owner*) &field_1a4;
+	points.fn_005e8f2d( 0 ) = origin;
+	points.fn_005e8f2d( 1 ) = origin;
+	points.fn_005e8f2d( 2 ) = origin;
 	fn_005e6091();
 }

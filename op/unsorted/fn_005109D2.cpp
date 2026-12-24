@@ -24,7 +24,8 @@ bool fn_005109d2_Value::fn_005109d2(const fn_005109d2_Value* other) const
 #include <list>
 #include "unsorted/tObject_0051c280_arg.h"
 
-template<> std::list<tObject_0051c280_arg>::iterator std::list<tObject_0051c280_arg>::insert( iterator _P, const tObject_0051c280_arg& _X );
+// MATCH-ONLY: the library member claimed at 0x0051cf6d, by a name of its own: named as the library's, VC6 would emit a second copy here.
+struct fn_0051cf6d_owner { std::list<tObject_0051c280_arg>::iterator fn_0051cf6d( std::list<tObject_0051c280_arg>::iterator _P, const tObject_0051c280_arg& _X ); };
 
 // HYPOTHESIS: the list's node allocator, as in unsorted/fn_0051C000.cpp.
 int* __stdcall fn_005d6b3c(int* a, int* b);
@@ -122,7 +123,7 @@ void fn_00510a85_object::fn_00510aa6(int param)
         entry.field_0x8 = 3;
         entry.field_0xc = 0;
         entry.field_0x10 = 2;
-        ((std::list<tObject_0051c280_arg>*)this)->push_back(entry);
+        ((fn_0051cf6d_owner*)this)->fn_0051cf6d(((std::list<tObject_0051c280_arg>*)this)->end(), entry);
         ((fn_00510f8a_object*)this)->fn_00510fad();
     }
 }

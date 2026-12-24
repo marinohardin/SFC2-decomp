@@ -260,7 +260,7 @@ char * fn_0058efab_owner::fn_0058efab()
 	return m_0 + 0xc;
 }
 
-template class std::set<fn_0058ef73_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+void fn_emit_0058ef73( fn_0058ef73_tree* tree ) { tree->~fn_0058ef73_tree(); }	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0058efb1_owner
@@ -279,6 +279,9 @@ int fn_0058efb1_owner::fn_0058efb1(int a1)
 	return fn_0058f3a6(m_8, 1, a1);
 }
 
+// MATCH-ONLY: the library member claimed at 0x0058f103, by a name of its own: named as the library's, VC6 would emit a second copy here.
+struct fn_0058f103_owner { fn_0058ef73_tree::iterator fn_0058f103( fn_0058ef73_tree::iterator _P ); };
+
 // MATCH-ONLY: the library's range erase of the tree above, which its destructor calls; written
 // as a specialization so the copy's body sits here.
 // FUNCTION: STARFLEETOP 0x0058eff4
@@ -287,7 +290,7 @@ template<> fn_0058ef73_tree::iterator fn_0058ef73_tree::erase( iterator _F, iter
 	if ( size() == 0 || _F != begin() || _L != end() )
 	{
 		while ( _F != _L )
-			erase( _F++ );
+			( (fn_0058f103_owner*)this )->fn_0058f103( _F++ );
 		return ( _F );
 	}
 	else
