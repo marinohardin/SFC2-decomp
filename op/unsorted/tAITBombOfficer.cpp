@@ -21,6 +21,13 @@ float fn_00412f28();
 // before the call, so it is probably a member of the object there.
 float __stdcall fn_00528fbc(const tID a, const tID b);
 
+// FUNCTION: STARFLEETOP 0x0051b1b8
+tAITBombOfficer::tAITBombOfficer(int aShipID)
+	: tAITransportOfficer(aShipID), field_0x2c(0.0f), field_0x30(0.0f), field_0x34(0.0f),
+	  field_0x3c(0.0f, 0.0f, 0.0f), field_0x48(0)
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0051b226
 void tAITBombOfficer::vfunction5(tObject_00525081 *param_1)
 {

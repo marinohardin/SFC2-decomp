@@ -251,12 +251,13 @@ public:
 	virtual void vfunction2(int *param_1, int param_2); // 0x0051a1ed
 	virtual bool vfunction3(); // 0x0051a361
 };
-class tAIShuttleOfficer : public tAIOfficer
+class tAIShuttleOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
 public:
 	tAIShuttleOfficer(int aShipID);
 	virtual void vfunction2(int *param_1, int param_2); // 0x0051ae87
 	virtual bool vfunction3(); // 0x0051b152
+	float field_0x1c;                       // +0x1c HYPOTHESIS: zeroed by the constructor
 };
 // HYPOTHESIS: layout unknown beyond the constructor; filled from the disassembly. The four arguments: a float kept at 0x3a30 and given to every officer, a value passed on to 0x0054814e, one the constructor does not use, and the ship ID.
 class tAICaptain : public tEntity

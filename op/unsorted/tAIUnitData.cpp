@@ -2,7 +2,7 @@
 
 #include "unsorted/tAIUnitData.h"
 // The class is in unsorted/tAIUnitData.h; empty lines keep the line numbers.
-
+#include "unsorted/tAIDesignateTargetsCalc.h"
 
 
 
@@ -42,4 +42,10 @@ tAIUnitData::tAIUnitData(const tAIUnitData& source) : tCalculationInitData(sourc
 		field_c8c[i] = source.field_c8c[i];
 		field_e24[i] = source.field_e24[i];
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00520e90
+tAIDesignateTargetsCalc* tAIUnitData::fn_00520e90(char param_1)
+{
+	return new tAIDesignateTargetsCalc(*this, param_1);
 }

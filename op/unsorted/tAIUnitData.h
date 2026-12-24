@@ -12,6 +12,8 @@
 // +0x1468 (stride 0x324), and stores 0x32 at +0x146c. The members 0x00520cba to 0x00520e5d read
 // the same offsets, and 0x00522da1 calls 0x00520d69 on the object at +0x218 of its owner.
 // HYPOTHESIS: size 0x1470, the end of the last member the constructor writes.
+class tAIDesignateTargetsCalc;
+
 class tAIUnitData : public tCalculationInitData
 {
 public:
@@ -127,6 +129,8 @@ public:
 	void fn_00520dad(int a, int b, int c, int d);
 	void fn_00520e30();
 	char fn_00520e5d();
+	// HYPOTHESIS: makes the calculation over this data; the parameter is the constructor's.
+	tAIDesignateTargetsCalc* fn_00520e90(char param_1);
 };
 
 typedef char tAIUnitData_Entry_size_check[ sizeof( tAIUnitData::Entry ) == 0x40 ? 1 : -1 ];

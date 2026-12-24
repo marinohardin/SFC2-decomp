@@ -181,6 +181,13 @@ bool fn_0051b112(tObject_0042496f *aShip);
 
 // HYPOTHESIS: converts a plain shuttle into a sensor decoy (kind 3) when the target has drones or
 // a weapon of type 0 to 7, and into a scatter pack (kind 2) when the ship has six drones to load.
+// FUNCTION: STARFLEETOP 0x0051ae36
+tAIShuttleOfficer::tAIShuttleOfficer(int aShipID)
+	: tAIOfficer(aShipID)
+{
+	field_0x1c = 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x0051ae87
 void tAIShuttleOfficer::vfunction2(int *param_1, int param_2)
 {
