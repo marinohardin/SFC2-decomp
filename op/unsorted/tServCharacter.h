@@ -9,10 +9,14 @@
 #include "Common/BaseTypes.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseID.h"
+#include "Common/Thread/SingleAccessWrapper.h"
 
 #include "unsorted/tHexPoint.h"
 
 #include <string>
+#include <vector>
+
+class fn_00544725_elem;
 
 // HYPOTHESIS: the 0x434-byte element of the vector 0x0042a7bf copies ship caches from; the
 // tShipCache constructor 0x0054185f takes it by reference. Its class is not known yet.
@@ -63,6 +67,7 @@ public:
 	tServCharacter( const tServCharacter& other );	// body at 0x00541e73
 	// HYPOTHESIS: the exe holds the destructor out of line (0x00541d4f); 0x0056e006 calls it.
 	virtual ~tServCharacter();
+	tServCharacter& operator=( const tServCharacter& other );	// body at 0x00541f81
 
 	// The overrides in the vtable at 0x007b0b54 (0x00543c70, 0x00544150, 0x00544719,
 	// 0x0054471f) and in tStreamable's at 0x007b0b44 (0x0054258b is StreamIn, 0x0054231a
@@ -87,29 +92,27 @@ public:
 	// The record is 0x160 bytes (the stride 0x0056c95c walks a vector with, and the last member
 	// the constructor 0x00541e73 builds ends there). That constructor is the copy constructor: it
 	// builds a default object and calls 0x00541f81, the assignment operator, which copies the
-	// other record's members (the operator is not declared here). Members are placed by
+	// other record's members. Members are placed by
 	// the constructor and the destructor (0x00541d4f). The vtables are 0x007b0b54 (+0) and
 	// 0x007b0b44 (+8, tStreamable's); slots 5 to 8 (0x00543c70, 0x00544150, 0x00544719,
 	// 0x0054471f) are the SQL stream and name functions tDatabaseObject declares, slots 1 and 2
 	// of the second table (0x0054231a, 0x0054258b) its StreamOut and StreamIn.
 	std::string field_48;
 	long field_58;
-	// HYPOTHESIS: a tSingleAccessWrapper of a vector (constructed by 0x005447ff, with the lock
-	// at +4 destroyed by 0x004296c8); the member at +0xf0 is the same kind over the ship caches.
-	char field_5c[0x18];
+	// HYPOTHESIS: the element type is the one the wrapper's Delete (0x005447ff) is claimed with;
+	// StreamOut writes the vector as one of strings.
+	tSingleAccessWrapper< std::vector< fn_00544725_elem > > field_5c;
 	std::string field_74;
 	std::string field_84;
 	int field_94;
 	tHexPoint field_98;
 	tHexPoint field_ac;
 	db::tID field_c0;
-	// HYPOTHESIS: a vector of tIDs (the destructor 0x0053d691): its begin and end are at +0xd4
-	// and +0xd8.
-	char field_d0[0x10];
+	std::vector< db::tID > field_d0;
 	std::string field_e0;
-	// A tSingleAccessWrapper of the ship caches vector (destroyed by 0x0042cc05, and 0x0042aaeb
-	// locks it).
-	char field_f0[0x18];
+	// HYPOTHESIS: the vector holds ship caches (StreamOut writes it as such); the element type
+	// here is the one the wrapper's Delete (0x0042cc05) and Lock (0x0042c709) are claimed with.
+	tSingleAccessWrapper< std::vector< int > > field_f0;
 	unsigned int field_108;
 	unsigned int field_10c;
 	unsigned int field_110;
