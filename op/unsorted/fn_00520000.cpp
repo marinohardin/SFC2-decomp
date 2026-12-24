@@ -1,3 +1,5 @@
+#include <list>
+
 // HYPOTHESIS: the symbol table gives std::vector<tObject_0051e3ac_entry>::erase(first, last);
 // that element type is declared only inside tAICaptain.cpp, so a reduced layout stands in here
 // (16-byte elements, first at +4, last at +8) until it has a shared header.
@@ -39,15 +41,21 @@ fn_005208d2_Elem* fn_005208d2_Vec::fn_005208d2(fn_005208d2_Elem* dest, fn_005208
     return dest;
 }
 
-// HYPOTHESIS: a tree-node allocator (first two links default to the node itself); the
-// node's third word is left unset. Pointer-sized words stand in for the node type.
+// The library's std::list<int>::_Buynode: a 0xc-byte node, linked to itself where no link is given.
+// MATCH-ONLY: the library's body written as an inline specialization, so that it has source lines.
 // FUNCTION: STARFLEETOP 0x0052090a
-int* __stdcall fn_0052090a(int* a, int* b)
+template<> inline std::list<int>::_Nodeptr std::list<int>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
 {
-    int* node = (int*)operator new(0xc);
-    node[0] = (int)(a ? a : node);
-    node[1] = (int)(b ? b : node);
-    return node;
+    _Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+    _Acc::_Next( _S ) = _Narg != 0 ? _Narg : _S;
+    _Acc::_Prev( _S ) = _Parg != 0 ? _Parg : _S;
+    return _S;
+}
+
+// MATCH-ONLY: never called; constructing the list makes VC6 emit the function above.
+void fn_0052090a_use()
+{
+    new std::list<int>;
 }
 
 #include "unsorted/tAIData.h"

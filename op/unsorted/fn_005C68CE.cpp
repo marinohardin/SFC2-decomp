@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncTimeProcedures__tInitialize.h"
 #include "unsorted/nAsyncTimeProcedures__tTurnBreak.h"
 #include "unsorted/nAsyncTimeProcedures__tCauseTurnBreak.h"
 #include "unsorted/nAsyncTimeProcedures__tToggleTime.h"
@@ -15,14 +15,14 @@
 namespace nAsyncTimeProcedures
 {
 
-	// Unit-local stand-in for the RTTI class nAsyncTimeProcedures::tInitialize (ctor 0x005c5935). HYPOTHESIS: as below.
-	class tAsyncTimeProcedure_tInitialize : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tAsyncTimeProcedure_tInitialize( void* relay );
 
-		unsigned char field_44[ 0x4c - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
+
+
+
+
+
+
+
 
 
 
@@ -110,10 +110,10 @@ inline void tOptex::Leave() throw()
 
 
 // FUNCTION: STARFLEETOP 0x005c68ce
-void fn_005c6932_owner::fn_005c68ce( nAsyncTimeProcedures::tAsyncTimeProcedure_tInitialize** out )
+void fn_005c6932_owner::fn_005c68ce( nAsyncTimeProcedures::tInitialize** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncTimeProcedures::tAsyncTimeProcedure_tInitialize( this );
+	*out = new nAsyncTimeProcedures::tInitialize( this );
 }
 
 // FUNCTION: STARFLEETOP 0x005c6932

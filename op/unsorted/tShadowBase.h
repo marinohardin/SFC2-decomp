@@ -86,7 +86,6 @@ public:
 	// HYPOTHESIS: two setters of the stat, the second shared with tValueIntStat's and
 	// tValueCaptureStat's (0x004cf5ac stores the second value).
 	void fn_004cf42a( long param_1 );
-	void fn_004cf5ac( long param_1 );
 	// HYPOTHESIS: another setter 0x004a9b0d calls, with a count (a slot's result plus one). The one
 	// for the weapon's kind is 0x004cf594, declared on tValueIntStat.
 	void fn_004cf4e0( long param_1 );

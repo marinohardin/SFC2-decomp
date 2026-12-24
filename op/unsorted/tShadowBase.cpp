@@ -293,7 +293,7 @@ void tShadowPlayer::vfunction10( long param_1 )
 								object->vfunction15( 1 );
 							}
 							else if ( !mfd0 )
-								m60[i].fn_004cf5ac( 0 );
+								((tValueIntStat *)&m60[i])->fn_004cf5ac( 0 );
 							vfunction28( i, 0 );
 						}
 					}
@@ -719,7 +719,7 @@ void tShadowPlayer::fn_004a851c()
 					fn_004a9d1b_Object *object = m30->fn_004bec6b( name );
 					if ( object )
 					{
-						m60[mfd4].fn_004cf5ac( 0 );
+						((tValueIntStat *)&m60[mfd4])->fn_004cf5ac( 0 );
 						object->vfunction53();
 						tFormatStr format;
 						tString text;
@@ -1146,7 +1146,7 @@ tShadowTarget::tShadowTarget()
 	mf9c.vfunction3( 0.0f );
 	mfe8 = 0;
 	((tValueIntStat *)&m1004)->fn_004cf594( 0x1a );
-	m1004.fn_004cf5ac( 0x1a );
+	((tValueIntStat *)&m1004)->fn_004cf5ac( 0x1a );
 	m1004.fn_004cf5c4( 0.0f );
 	m3c = -1;
 	m1060.fn_004a68e2( &m1028 );

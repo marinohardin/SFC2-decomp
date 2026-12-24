@@ -327,3 +327,6 @@ address	base symbol	new symbol
 0x004fc1d7	?fn_004fa662@?$tHypermass@$0CE@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0CE@@@QAE?AUtPoint3@@MD@Z
 # 0x004bcf06: its only caller (0x004bc7d7) ignores eax, and the setter it calls (0x004cf594) returns nothing.
 0x004bcf06	?fn_004bcf06@fn_004bcf06_owner@@QAEHH@Z	?fn_004bcf06@fn_004bcf06_owner@@QAEXH@Z
+# The library's list node allocator for a 0xc-byte node (two links and a dword): tShuttleBaySystem's
+# constructor (0x0044e236) builds its std::list<int> with it.
+0x0052090a	?fn_0052090a@@YGPAHPAH0@Z	?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@12@PAU312@0@Z
