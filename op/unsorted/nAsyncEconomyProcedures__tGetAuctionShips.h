@@ -15,6 +15,9 @@ namespace nAsyncEconomyProcedures { class tGetAuctionShips : public nSwitch::tAs
 		// HYPOTHESIS: the parameter follows the sibling procedures of this namespace.
 		tGetAuctionShips( void* relay );
 		virtual ~tGetAuctionShips();
+		// HYPOTHESIS: the callbacks for the two messages the constructor registers, 2 and 3.
+		void fn_005a68dc( const nDataStore::tBuffer* buffer );
+		void fn_005a69cb( const nDataStore::tBuffer* buffer );
 
 	protected:
 		// HYPOTHESIS: the relay the procedure belongs to (the constructor stores its argument).

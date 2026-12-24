@@ -43,6 +43,7 @@ public:
 		std::string field_38;
 	};
 
+	tMetaMapMoveRequest();
 	virtual ~tMetaMapMoveRequest();
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );

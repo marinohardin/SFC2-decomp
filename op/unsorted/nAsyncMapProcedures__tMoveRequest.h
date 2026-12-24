@@ -15,6 +15,9 @@ namespace nAsyncMapProcedures { class tMoveRequest : public nSwitch::tAsyncProce
 		// HYPOTHESIS: the parameter follows the sibling procedures of this namespace.
 		tMoveRequest( void* relay );
 		virtual ~tMoveRequest();
+		// HYPOTHESIS: the callbacks for the two messages the constructor registers, 6 and 7.
+		void fn_005b0571( const nDataStore::tBuffer* buffer );
+		void fn_005b064c( const nDataStore::tBuffer* buffer );
 
 	protected:
 		// HYPOTHESIS: the relay the procedure belongs to (the constructor stores its argument).
