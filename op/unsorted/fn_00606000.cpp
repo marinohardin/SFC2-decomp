@@ -28,17 +28,22 @@ void __fastcall fn_006060ba(fn_006060ba_owner* owner)
 	owner->m_04.Leave();
 }
 
-// HYPOTHESIS: a tree destructor, as 0x005fb0e4, of a tree whose types are not known; its range
-// erase (0x00606157) is not written, so the tree stands alone here with only what this touches.
+// HYPOTHESIS: a tree destructor, as 0x005fb0e4, of a tree whose types are not known, so the tree
+// stands alone here with only what it and its range erase (0x00606157) touch.
 struct fn_0060611f_node
 {
 	fn_0060611f_node* m_left;
+	fn_0060611f_node* m_parent;
+	fn_0060611f_node* m_right;
 };
 
 struct fn_0060611f_iterator
 {
 	fn_0060611f_iterator() {}
 	fn_0060611f_iterator(fn_0060611f_node* p) : m_ptr(p) {}
+	void fn_0052e144();
+	fn_0060611f_iterator operator++(int) { fn_0060611f_iterator tmp = *this; fn_0052e144(); return tmp; }
+	bool operator!=(const fn_0060611f_iterator& other) const { return m_ptr != other.m_ptr; }
 	fn_0060611f_node* m_ptr;
 };
 
@@ -47,6 +52,8 @@ class fn_0060611f_tree
 public:
 	~fn_0060611f_tree();
 	fn_0060611f_iterator fn_00606157(fn_0060611f_iterator first, fn_0060611f_iterator last);
+	fn_0060611f_iterator fn_0060ac82(fn_0060611f_iterator where);
+	void fn_006061df(fn_0060611f_node* root);
 	fn_0060611f_iterator begin() { return fn_0060611f_iterator(m_head->m_left); }
 	fn_0060611f_iterator end() { return fn_0060611f_iterator(m_head); }
 
@@ -65,4 +72,21 @@ fn_0060611f_tree::~fn_0060611f_tree()
 	m_head = 0, m_size = 0;
 	::operator delete(m_nil);
 	m_nil = 0;
+}
+
+// HYPOTHESIS: the library's tree range erase for the same tree; 0x006061df erases a subtree and
+// 0x0060ac82 one element.
+// FUNCTION: STARFLEETOP 0x00606157
+fn_0060611f_iterator fn_0060611f_tree::fn_00606157(fn_0060611f_iterator first, fn_0060611f_iterator last)
+{
+	if (m_size == 0 || first != begin() || last != end())
+	{
+		while (first != last)
+			fn_0060ac82(first++);
+		return first;
+	}
+	fn_006061df(m_head->m_parent);
+	m_head->m_parent = m_nil, m_size = 0;
+	m_head->m_left = m_head, m_head->m_right = m_head;
+	return begin();
 }

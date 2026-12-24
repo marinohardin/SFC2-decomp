@@ -28,7 +28,7 @@ template<> std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, 
 // HYPOTHESIS: key and element are int; the value's copy constructor (0x0046180d) and destructor
 // (0x00402d42) are the vector's, out of line, and do not tell 4-byte element types apart.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb00a.
-// Unclaimed: 0x005fb06b calls 0x00402d42 under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005fb06b
 template<> std::vector<int>& std::map<int, std::vector<int> >::operator[]( const int& _Kv )
 {
 	iterator _P = insert( value_type( _Kv, std::vector<int>() ) ).first;

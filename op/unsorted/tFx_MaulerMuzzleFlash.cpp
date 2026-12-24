@@ -5,11 +5,13 @@
 
 #include "unsorted/tFx_Base.h"
 #include "unsorted/tApp3dBase.h"
+#include "unsorted/fn_008cc620_object.h"
 
 // Slot 2 reads the members after the base; tFx_DisruptorMuzzleFlash has the same layout.
 class tFx_MaulerMuzzleFlash : public tFx_Base
 {
 public:
+	tFx_MaulerMuzzleFlash(float duration);
 	virtual ~tFx_MaulerMuzzleFlash();
 	virtual void vfunction2(void *a);
 
@@ -20,12 +22,6 @@ public:
 	bool		field_38;	// HYPOTHESIS: the type (slot 2 draws only when it is set)
 };
 
-// FUNCTION: STARFLEETOP 0x004fd8e7
-// FUNCTION: STARFLEETOP 0x004fd903
-tFx_MaulerMuzzleFlash::~tFx_MaulerMuzzleFlash()
-{
-}
-
 extern const float g_007aa6ac;	// 3.5f
 extern float g_0092f61c;
 extern long g_0094622c;
@@ -33,6 +29,27 @@ extern tMatrix gMatrix_0092f5b8;
 extern tMatrix gMatrix_00946250;
 // HYPOTHESIS: 16 sets of texture coordinates. Frame times 16 selects four floats.
 extern float g_00946298[16][4];
+extern bool g_00946398;
+
+// FUNCTION: STARFLEETOP 0x004fd86e
+tFx_MaulerMuzzleFlash::tFx_MaulerMuzzleFlash(float duration)
+{
+	field_34 = g_0092f61c;
+	field_30 = duration;
+	field_0e = 0;
+	field_10 = g_007aa6ac;
+	if (!g_00946398)
+	{
+		g_0094622c = g_008cc620->vfunction2( "assets/textures/mauler-flash_2.bmp", 1, 0, 0 );
+		g_00946398 = 1;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004fd8e7
+// FUNCTION: STARFLEETOP 0x004fd903
+tFx_MaulerMuzzleFlash::~tFx_MaulerMuzzleFlash()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x004fd90e
 void tFx_MaulerMuzzleFlash::vfunction2(void *a)

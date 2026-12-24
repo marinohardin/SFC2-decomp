@@ -11,8 +11,16 @@
 namespace nStoredProcedureArguments { class tSellShipRequest::tSellShipResponse : public nSwitch::tResponse
 	{
 	public:
+		tSellShipResponse( int32 param_1 );
+
 		nDatabase::tID field_10;
 	};
+}
+
+// FUNCTION: STARFLEETOP 0x00559cd9
+nStoredProcedureArguments::tSellShipRequest::tSellShipResponse::tSellShipResponse( int32 param_1 )
+	: tResponse( param_1 )
+{
 }
 
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.

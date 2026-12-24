@@ -66,6 +66,8 @@ public:
 // the destructor only.
 class tClientCharacter : public nDataStore::tStreamable {
 public:
+	// 0x004292ab
+	tClientCharacter();
 	tClientCharacter(const tClientCharacter &other);
 	tClientCharacter(const tObject_00543551 *source);
 	virtual ~tClientCharacter();
