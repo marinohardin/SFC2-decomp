@@ -12,6 +12,9 @@ tFileSystemCookieManager<twVolume,twDir,twPath>::tFileSystemCookieManager()
 	f_04 = 0;
 }
 
+// The cookie managers' destructors are the compiler's own, with the count maps' expanded in them.
+// FUNCTION: STARFLEETOP 0x00435de7 ??1?$tCookieManager@VtVolume@@VtwVolume@@@@QAE@XZ
+
 // HYPOTHESIS: the count maps of the volumes, directories and paths, as the sessions' below.
 // FUNCTION: STARFLEETOP 0x00436123
 // FUNCTION: STARFLEETOP 0x00435e04
@@ -26,6 +29,8 @@ tCountMap<tVolume,twVolume,std::less<tVolume> >::~tCountMap()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x00435e27 ??1?$tCookieManager@VtDir@@VtwDir@@@@QAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00436177
 // FUNCTION: STARFLEETOP 0x00435e44
 template <>
@@ -39,6 +44,8 @@ tCountMap<tDir,twDir,std::less<tDir> >::~tCountMap()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x00435e67 ??1?$tCookieManager@VtPath@@VtwPath@@@@QAE@XZ
+
 // FUNCTION: STARFLEETOP 0x004361cb
 // FUNCTION: STARFLEETOP 0x00435e84
 template <>
@@ -51,6 +58,8 @@ tCountMap<tPath,twPath,std::less<tPath> >::~tCountMap()
 		delete pair;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00435ea7 ??1?$tCookieManager@VtSession@@VtFSSession@@@@QAE@XZ
 
 // HYPOTHESIS: the count map deletes the pairs of its list from the head, through their virtual
 // destructor.
@@ -70,10 +79,12 @@ tCountMap<tSession,tFSSession,std::less<tSession> >::~tCountMap()
 // MATCH-ONLY: the original's destructor body is empty; it only destroys the 256 maps.
 // FUNCTION: STARFLEETOP 0x00435ee4
 // FUNCTION: STARFLEETOP 0x00435f00
-template <>
+template <> inline
 tValueCountMap<tSession,tFSSession,std::less<tSession> >::~tValueCountMap()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x00435f38 ??1?$tCookieManager@VtVolIterator@@VtVolIterParent@@@@QAE@XZ
 
 // FUNCTION: STARFLEETOP 0x00435fad
 // FUNCTION: STARFLEETOP 0x00435f55
@@ -91,7 +102,9 @@ tCountMap<tVolIterator,tVolIterParent,std::less<tVolIterator> >::~tCountMap()
 // MATCH-ONLY: the original's destructor body is empty; it only destroys the 256 maps.
 // FUNCTION: STARFLEETOP 0x00435f75
 // FUNCTION: STARFLEETOP 0x00435f91
-template <>
+template <> inline
 tValueCountMap<tVolIterator,tVolIterParent,std::less<tVolIterator> >::~tValueCountMap()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x00435fc9 ??1?$tCookieManager@VtDirIterator@@VtDirIterParent@@@@QAE@XZ
