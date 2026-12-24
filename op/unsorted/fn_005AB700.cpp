@@ -32,6 +32,15 @@ class tAccessPointer_005ab93f
 {
 public:
 	tOptex	field_00;
+	// HYPOTHESIS: +0x14 is nonzero while an access is held; +0x18 is the object whose tOptex at
+	// +4 was entered for it.
+	long	field_14;
+	struct tTarget_005ab96a
+	{
+		long	field_00;
+		tOptex	field_04;
+		void Leave() { field_04.Leave(); }
+	}* field_18;
 	~tAccessPointer_005ab93f();
 	void fn_005ab96a();
 };
@@ -40,6 +49,24 @@ public:
 tAccessPointer_005ab93f::~tAccessPointer_005ab93f()
 {
 	fn_005ab96a();
+}
+
+// Inline in the SDK; Optex.h declares it only.
+inline tOptex::tGuard::~tGuard()
+{
+	if (fNeedToLeave) {
+		fOptex->Leave();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005ab96a
+void tAccessPointer_005ab93f::fn_005ab96a()
+{
+	tOptex::tGuard guard(&field_00);
+	if (field_14 != 0) {
+		field_18->Leave();
+		field_14 = 0;
+	}
 }
 
 extern "C" int atexit(void (*func)(void));

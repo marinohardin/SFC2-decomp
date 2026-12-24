@@ -1,6 +1,35 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_005B5000.cpp
 // Functions: 0x005b5096 to 0x005b5190, 7 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <string>
+
+char fn_0040503b(const std::string& param_1, char* param_2);
+
+// HYPOTHESIS: two tables of names, of two and of four entries; 0x005b56d5 passes the first entry
+// of the first as a const char*.
+extern const char* g_0086fe9c[2];
+extern const char* g_0086fea4[4];
+
+// HYPOTHESIS: the index of the name in the table, 0 when it is not there.
+// FUNCTION: STARFLEETOP 0x005b50e0
+int __stdcall fn_005b50e0(std::string name)
+{
+	for (int i = 0; i < 2; i++) {
+		if (fn_0040503b(name, (char*)g_0086fe9c[i]))
+			return i;
+	}
+	return 0;
+}
+
+// HYPOTHESIS: the index of the name in the table, -1 when it is not there.
+// FUNCTION: STARFLEETOP 0x005b5136
+int __stdcall fn_005b5136(std::string name)
+{
+	for (int i = 0; i < 4; i++) {
+		if (fn_0040503b(name, (char*)g_0086fea4[i]))
+			return i;
+	}
+	return -1;
+}
