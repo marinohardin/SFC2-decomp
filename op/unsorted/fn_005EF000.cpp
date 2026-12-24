@@ -97,6 +97,39 @@ void fn_005ee1f6_owner::fn_005ef01b()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x005ef0ad
+void fn_005ee1f6_owner::fn_005ef0ad( long milliseconds )
+{
+	tOptex::tGuard guard( &f_19c );
+	f_180 = milliseconds / 1000 + 5;
+}
+
+// FUNCTION: STARFLEETOP 0x005ef0df
+void fn_005ee1f6_owner::fn_005ef0df( long milliseconds )
+{
+	tOptex::tGuard guard( &f_19c );
+	f_184 = milliseconds / 1000 + 5;
+}
+
+#include "unsorted/fn_005ef71a_object.h"
+
+class tMatchedMission;
+tMatchedMission* fn_005edc3b();
+
+// FUNCTION: STARFLEETOP 0x005ef71a
+void fn_005ef71a_object::fn_005ef71a()
+{
+	// HYPOTHESIS: the object is the one of fn_005ee1f6_owner; tPanelMgr names it separately.
+	fn_005ee1f6_owner* self = reinterpret_cast<fn_005ee1f6_owner*>( this );
+	tOptex::tGuard guard( &self->f_19c );
+	self->fn_005ef462();
+	if ( reinterpret_cast<fn_005ee1f6_owner*>( fn_005edc3b() )->fn_005ee1f6() && self->f_17c == 3 )
+	{
+		reinterpret_cast<fn_005ee1f6_owner*>( fn_005edc3b() )->fn_005edf1d();
+		self->fn_005ef111( 0 );
+	}
+}
+
 // The library's vector destructor for those elements.
 // FUNCTION: STARFLEETOP 0x005ef78c
 template<> std::vector<fn_005ef78c_elem>::~vector()
@@ -181,6 +214,17 @@ void fn_005ef8a9()
 	atexit(fn_004bd431);
 }
 
+// FUNCTION: STARFLEETOP 0x005ef8cc
+fn_005ef938_object::fn_005ef938_object()
+{
+	m_0 = true;
+	for (int i = 0; i < 7; i++)
+	{
+		m_names[i] = "";
+		m_flags[i] = false;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005ef938
 void fn_005ef938_object::fn_005ef938(std::string& name, int index)
 {
@@ -191,6 +235,17 @@ void fn_005ef938_object::fn_005ef938(std::string& name, int index)
 void fn_005ef938_object::fn_005ef958(bool& flag, int index)
 {
 	flag = m_flags[index];
+}
+
+// FUNCTION: STARFLEETOP 0x005ef969
+void fn_005ef938_object::fn_005ef969()
+{
+	m_0 = true;
+	for (int i = 0; i < 7; i++)
+	{
+		m_names[i] = "";
+		m_flags[i] = false;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005efa59

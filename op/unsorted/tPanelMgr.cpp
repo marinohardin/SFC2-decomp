@@ -511,10 +511,10 @@ extern void *g_0087b6bc;
 extern const char g_0087bac8[];
 extern const char g_008443c0[];
 extern const char g_0087baa0[];
-class fn_005ef71a_object {
-public:
-    void fn_005ef71a();
-};
+#include "unsorted/fn_005ef71a_object.h"
+
+
+
 fn_005ef71a_object *fn_005edc3b();
 class fn_00600bd5_object {
 public:
