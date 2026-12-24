@@ -69,6 +69,9 @@ public:
 	~fn_0045df74_Object() { ( (fn_005d97a8_object *)this )->~fn_005d97a8_object(); }
 	c_0045dece_iterator mBegin() { return c_0045dece_iterator( m_0c, (c_0045dece *)this ); }
 	c_0045dece_iterator mEnd() { return c_0045dece_iterator( m_10 + m_0c, (c_0045dece *)this ); }
+	// HYPOTHESIS: the library container's size and empty, inline (0x00462c0f).
+	int mSize() const { return m_10; }
+	bool mEmpty() const { return mSize() == 0; }
 	c_0045dece_iterator fn_0045df74( const c_0045dece_iterator &first, const c_0045dece_iterator &last )
 		{ return ( (c_0045dece *)this )->fn_0045df74( first, last ); }
 	std::allocator<int>	fAllocator;
@@ -95,11 +98,11 @@ void fn_007364c0( char *aDest, const char *aSource );
 C_0060e11e *fn_0060e11e();
 const char *fn_0060e173( const tString &aName, int aKind );
 
-// HYPOTHESIS: the 0x50-byte element of the list 0x004629b7 builds, a name in a character array.
-struct fn_00463381_elem
-{
-	char m_00[0x50];
-};
+void fn_0060de93( char *aRecord );
+void *fn_0060df6e();
+
+#include "unsorted/fn_0052a2ae_owner.h"
+#include "unsorted/fn_00463381_elem.h"
 
 // HYPOTHESIS: the library's _Sort_0 over those names; the last argument only carries the type.
 void fn_00463381( fn_00463381_elem *first, fn_00463381_elem *last, fn_00463381_elem *type );
@@ -434,6 +437,42 @@ void tState_CustomizeMultiplayer::fn_00462b0d( int param_1 )
 		field_0x114->vfunction68( true, 0 );
 	}
 	fn_004d350f( 0x10008, 0 );
+}
+
+// HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).
+// It selects a script by its name in the queue at +0x18c and shows the string at the script's +0x24.
+// MATCH-ONLY: the script's getter is reached through a cast to the class its folded body is named on.
+// FUNCTION: STARFLEETOP 0x00462c0f
+void tState_CustomizeMultiplayer::fn_00462c0f( int param_1 )
+{
+	if (!field_0x18c.mEmpty())
+	{
+		{
+			tString text( "" );
+			field_0xcc = text;
+		}
+		field_0x180 = param_1;
+		field_0x110->vfunction70( param_1 );
+		tString name( *(field_0x18c.mBegin() + field_0x180) );
+		fn_0060de93( (char *)&name );
+		if (fn_0060df6e())
+		{
+			int count = 2;
+			C_0060e11e *script = fn_0060e11e();
+			if (script)
+				count = ((fn_0052a2ae_owner *)script)->fn_0052a2ae();
+			if (gNetControl.fn_004326a4() != 3 && gNetControl.fn_004326a4() != 4)
+				fn_004620cf( count );
+			fn_00462b0d( param_1 );
+			fn_00462da4( 0 );
+			tString title;
+			{
+				tString text( *(const std::string *)((char *)script + 0x24) );
+				title = text;
+			}
+			fn_004d3179( g_00844688[4], title );
+		}
+	}
 }
 
 // HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).

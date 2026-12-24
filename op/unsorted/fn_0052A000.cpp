@@ -25,15 +25,15 @@ int fn_0052a2a7_owner::fn_0052a2a7()
 	return m_128;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052a2ae_owner
-{
-public:
-	int fn_0052a2ae();
+#include "unsorted/fn_0052a2ae_owner.h"
+// The declaration that stood here is in that header; the blank lines keep this unit's
+// line numbers.
 
-	char	pad00[0x12c];
-	int	m_12c;
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052a2ae
 int fn_0052a2ae_owner::fn_0052a2ae()
