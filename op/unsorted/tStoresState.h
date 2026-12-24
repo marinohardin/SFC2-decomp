@@ -119,9 +119,30 @@ public:
 #pragma pack( pop )
 
 	tMissileInfo m0c;
-	char mf0[0xc];
+	// HYPOTHESIS: signed, as tMissileInfo's bytes are; the stream functions pass them as int8u.
+	char mf0;
+	char mf1;
+	char mf2;
+	char mf3;
+	char mf4;
+	char mf5;
+	char mf6;
+	char mf7;
+	char mf8;
+	char mf9;
+	char mfa;
+	char mfb;
 	std::vector<tHexPoint> mfc;
-	char m10c[0x80];
+	// The constructor (0x00451e1f) and the stream functions walk the arrays below in three loops.
+	char m10c[3];
+	char m10f[3];
+	char m112[3];
+	short m116[25];
+	short m148[25];
+	char m17a[4];
+	char m17e[4];
+	char m182[4];
+	char m186[4];
 	std::string m18c[4];
 	std::string m1cc[4];
 };
