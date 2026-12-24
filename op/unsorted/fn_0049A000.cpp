@@ -7,23 +7,9 @@
 #include "unsorted/tEntityMgr.h"
 #include "Source/entity/entity_physical.h"
 #include "unsorted/tApp3dBase.h"
+#include "unsorted/tTargetRedicle.h"
 
 // The class names and their bases come from RTTI.
-// HYPOTHESIS: the layout, from the two functions below only; which of the bases holds the members
-// and 0x004bcaa7 is not known.
-class tTargetRedicle
-{
-public:
-	virtual void vfunction1( tEntity *aEntity, tView3D *aView, int param_3 );
-
-	// HYPOTHESIS: returns the brightness of one colour component.
-	float fn_004bcaa7();
-
-	float field_4;	// the largest radius on the screen
-	int field_8;
-	tPoint3 field_c;	// the target's position on the screen
-};
-
 class tHydranBaseRedicle : public tTargetRedicle
 {
 };
@@ -31,7 +17,7 @@ class tHydranBaseRedicle : public tTargetRedicle
 class tHydranOutlinedRedicle : public tHydranBaseRedicle
 {
 public:
-	virtual void vfunction1( tEntity *aEntity, tView3D *aView, int param_3 );
+	virtual void fn_00498ebf( tEntity *aEntity, tView3D *aView, int param_3 );
 	virtual void vfunction2( tView3D *aView );
 };
 
@@ -76,7 +62,7 @@ void tHydranOutlinedRedicle::vfunction2( tView3D *aView )
 }
 
 // FUNCTION: STARFLEETOP 0x0049a2fa
-void tHydranOutlinedRedicle::vfunction1( tEntity *aEntity, tView3D *aView, int param_3 )
+void tHydranOutlinedRedicle::fn_00498ebf( tEntity *aEntity, tView3D *aView, int param_3 )
 {
 	g_0091a234 = param_3;
 	fn_00499529();
@@ -94,17 +80,17 @@ void tHydranOutlinedRedicle::vfunction1( tEntity *aEntity, tView3D *aView, int p
 	tPoint4 screen;
 	gMatrix_0092f528.mTransform( screen, pos );
 	float inv = 1.0f / screen.w;
-	field_c.x = screen.x * inv;
-	field_c.y = screen.y * inv;
-	field_c.z = 0.0f;
+	field_0c.x = screen.x * inv;
+	field_0c.y = screen.y * inv;
+	field_0c.z = 0.0f;
 
 	tPoint3 edge = pos + tPoint3( aEntity->vfunction14(), 0.0f, 0.0f );
 	gMatrix_0092f528.mTransform( screen, edge );
-	g_0084ee64 = fabs( screen.x / screen.w - field_c.x );
+	g_0084ee64 = fabs( screen.x / screen.w - field_0c.x );
 	if( g_0084ee64 < g_007a0a64 )
 		g_0084ee64 = g_007a0a64;
-	else if( g_0084ee64 > field_4 )
-		g_0084ee64 = field_4;
+	else if( g_0084ee64 > field_04 )
+		g_0084ee64 = field_04;
 	if( g_0084ee64 < g_007a0a60 )
 		g_00917624 = g_0084ee64;
 	else
@@ -112,7 +98,7 @@ void tHydranOutlinedRedicle::vfunction1( tEntity *aEntity, tView3D *aView, int p
 
 	tMatrix model;
 	model.mIdentity();
-	model.mTranslate( field_c.x, field_c.y, field_c.z );
+	model.mTranslate( field_0c.x, field_0c.y, field_0c.z );
 	aView->mSetModelMtx( model );
 	unsigned char ztest = aView->mEnableZTest( 0 );
 
