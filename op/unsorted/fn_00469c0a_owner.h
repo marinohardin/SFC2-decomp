@@ -12,7 +12,7 @@ class fn_00469c0a_owner
 {
 public:
 	bool fn_00469c0a(int *ev);
-	bool fn_00469c84(struct c_0046aa10_message *msg);
+	bool fn_00469c84(c_0046aa10_message *msg);
 
 	// HYPOTHESIS: a ring of 32 messages, its read and write positions and the number held.
 	c_0046aa10_message m_queue[32];

@@ -3,8 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// MATCH-ONLY: the stream's inline destructor, for the message 0x0045c2be destroys (sfcstreams.h).
-#define SFCSTREAM_INLINE_DESTRUCTOR
+// MATCH-ONLY: the message's inline destructor, which 0x0045c2be has expanded.
+
 #define CREATE_SHIP_INLINE_DTOR
 #include <string>
 #include <vector>

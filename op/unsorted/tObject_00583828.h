@@ -10,7 +10,7 @@
 class tObject_00583828
 {
 	public:
-		tObject_00583828(void *object);
+		tObject_00583828( void* object );
 		~tObject_00583828();
 		void Delete();
 
