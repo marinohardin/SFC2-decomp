@@ -18,6 +18,15 @@ void __cdecl fn_007364c0( char *aDest, const char *aSource );
 // HYPOTHESIS: an unclaimed function of the unit at 0x004a6cd1; takes the player's ship.
 long fn_004a6cd1( void *aShip );
 
+// The vftable is stored before the value's members, so they are set in the body.
+// FUNCTION: STARFLEETOP 0x004a95bb
+tValueCaptureStat::tValueCaptureStat()
+{
+	m18.m00 = 0x1a;
+	m18.m04 = 0x1a;
+	m18.m08 = 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x004a9695
 void tShadowTarget::vfunction8()
 {

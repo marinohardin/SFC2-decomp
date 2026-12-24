@@ -4,6 +4,39 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_004addff_owner.h"
+#include "unsorted/tState_Tactical.h"
+
+// HYPOTHESIS: pi, as unsorted/tState_Namespace_Tactical__tCameraMgrEx.cpp declares it.
+extern const double g_007a1398;
+
+namespace tState_Namespace_Tactical
+{
+
+// FUNCTION: STARFLEETOP 0x004addaf
+fn_004adde5_Object::fn_004adde5_Object()
+{
+	field_00 = 0.0f;
+	field_04 = 0.0f;
+	field_08 = g_007a1398 * 0.25;
+	field_0c = field_08 * 4.0f;
+	field_10 = 1.25f;
+	field_14 = 0;
+	field_18 = 0;
+	field_1c = false;
+}
+
+// FUNCTION: STARFLEETOP 0x004adde5
+void fn_004adde5_Object::fn_004adde5( int arg1 )
+{
+	if ( arg1 > 0 )
+		field_14++;
+	else if ( arg1 < 0 )
+		field_14--;
+	else
+		field_14 = 0;
+}
+
+}	// namespace tState_Namespace_Tactical
 
 
 

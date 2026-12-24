@@ -189,6 +189,7 @@ public:
 	// HYPOTHESIS: members, as slot 1 (0x004ab0f1) loads this before calling them.
 	void fn_004af80d();
 	void fn_004bc7d7(c_0046aa10_message *msg);
+	void fn_004ad814( int param_1 );
 	int *fn_004ad878();
 	int *fn_004ad89d();
 	void fn_004ada57();
@@ -478,13 +479,14 @@ inline tCamera_TopDownOrthographic::~tCamera_TopDownOrthographic()
 class fn_004adde5_Object
 {
 public:
-	fn_004adde5_Object() { fn_004addaf(); }
-	void fn_004addaf();
+	fn_004adde5_Object();	// 0x004addaf
 	void fn_004adde5( int arg1 );
 	void Reset();
 	float field_00;
 	float field_04;
-	unsigned char field_08[0x14 - 0x08];
+	float field_08;
+	float field_0c;
+	float field_10;
 	int field_14;
 	int field_18;
 	bool field_1c;

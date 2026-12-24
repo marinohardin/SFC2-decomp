@@ -79,6 +79,16 @@ void tFighterRearmEntry::fn_0048ecde( int x, int y )
 		field_f4->vfunction7( (short)x, (short)y );
 }
 
+// FUNCTION: STARFLEETOP 0x0048ed0a
+void tFighterRearmEntry::fn_0048ed0a( const float *param_1 )
+{
+	if ( param_1[0] > param_1[2] )
+		field_f8->vfunction41( param_1[1] );
+	else
+		field_f8->vfunction41( param_1[3] );
+	field_f8->vfunction42();
+}
+
 // FUNCTION: STARFLEETOP 0x0048ed47
 // FUNCTION: STARFLEETOP 0x0048ed63
 tFighterRearmEntry::~tFighterRearmEntry()
