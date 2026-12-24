@@ -1,4 +1,5 @@
 #include "Tiger/tvectormath.h"
+#include "unsorted/tApp3dBase.h"
 
 // HYPOTHESIS: the insertion sort of the standard library's sort, instantiated for unsigned int.
 // FUNCTION: STARFLEETOP 0x004260a4
@@ -141,6 +142,7 @@ public:
 	fn_00426141_Cell* fn_0042636b(fn_00426141_Cell* out, int i, int j);
 	void fn_0042630b();
 	void fn_00426469(int index, tPoint3* p, fn_00426469_Vertex* v);
+	void fn_00426563(tView3D* view);
 	void fn_00426886(unsigned int mask);
 
 	fn_00426141_Game* m00;
@@ -312,6 +314,77 @@ float fn_0042653f(float x)
 	else if (x < 0.0f)
 		x = 0.0f;
 	return x;
+}
+
+// HYPOTHESIS: draws the sphere grid once per active entry; the eight bytes at +0x18 of a vertex
+// are its texture coordinates.
+// FUNCTION: STARFLEETOP 0x00426563
+void fn_00426141_Class::fn_00426563(tView3D* view)
+{
+	for (int n = 0; n < 6; n++)
+	{
+		if (m98[n])
+		{
+			unsigned char blend = view->mEnableGlobalBlend(1);
+			unsigned int cull = view->mSetCullMode(0);
+			unsigned int shade = view->mSetShadeMode(5);
+			tPoint3 dir = *(tPoint3*)&m50[n];
+			float t = dir.y;
+			dir.y = dir.z;
+			dir.z = t;
+			dir.mNormalize();
+			if (view->mGetCaps() & 0x20)
+				view->mPrimitiveTexID(g_008f522c);
+			else
+				view->mPrimitiveTexID(0);
+			view->mSetPolygonMode(10);
+			view->mBeginPrimitive((ePrimitiveType)4);
+			view->mEnableZWrite(0);
+			for (int i = 0; i < 16; i++)
+			{
+				for (int j = 0; j < 32; j++)
+				{
+					fn_00426469_Vertex v[4];
+					((fn_00426141_Cell*)&v[0])->fn_0042642c(mb0[i][j]);
+					((fn_00426141_Cell*)&v[1])->fn_0042642c(mb0[i][j + 1]);
+					((fn_00426141_Cell*)&v[2])->fn_0042642c(mb0[i + 1][j]);
+					((fn_00426141_Cell*)&v[3])->fn_0042642c(mb0[i + 1][j + 1]);
+					fn_00426469(n, &dir, &v[0]);
+					fn_00426469(n, &dir, &v[1]);
+					fn_00426469(n, &dir, &v[2]);
+					fn_00426469(n, &dir, &v[3]);
+					if (v[0].r + v[0].g + v[0].b + v[1].r + v[1].g + v[1].b
+						+ v[2].r + v[2].g + v[2].b + v[3].r + v[3].g + v[3].b != 0)
+					{
+						view->mVtxColor(*(tGLRgbQuad*)&v[0].b);
+						view->mVtxTexCoord(*(tPoint2*)v[0].pad18);
+						view->mVtxCoord(v[0].pos);
+						view->mVtxColor(*(tGLRgbQuad*)&v[1].b);
+						view->mVtxTexCoord(*(tPoint2*)v[1].pad18);
+						view->mVtxCoord(v[1].pos);
+						view->mVtxColor(*(tGLRgbQuad*)&v[2].b);
+						view->mVtxTexCoord(*(tPoint2*)v[2].pad18);
+						view->mVtxCoord(v[2].pos);
+						view->mVtxColor(*(tGLRgbQuad*)&v[1].b);
+						view->mVtxTexCoord(*(tPoint2*)v[1].pad18);
+						view->mVtxCoord(v[1].pos);
+						view->mVtxColor(*(tGLRgbQuad*)&v[3].b);
+						view->mVtxTexCoord(*(tPoint2*)v[3].pad18);
+						view->mVtxCoord(v[3].pos);
+						view->mVtxColor(*(tGLRgbQuad*)&v[2].b);
+						view->mVtxTexCoord(*(tPoint2*)v[2].pad18);
+						view->mVtxCoord(v[2].pos);
+					}
+				}
+			}
+			view->mEndPrimitive();
+			view->mEnableZWrite(1);
+			view->mSetShadeMode(shade);
+			view->mSetPolygonMode(10);
+			view->mSetCullMode(cull);
+			view->mEnableGlobalBlend(blend);
+		}
+	}
 }
 
 #include "unsorted/fn_0040ce21_type.h"
