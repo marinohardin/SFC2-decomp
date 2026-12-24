@@ -17,19 +17,18 @@
 
 
 
-// Name from the exe's RTTI; only the virtual destructor and the members it destroys are
-// recovered.
-namespace nAsyncMapProcedures { class tGetNearestBase : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tGetNearestBase();
+#include "unsorted/nAsyncMapProcedures__tGetNearestBase.h"
+// The class is in unsorted/nAsyncMapProcedures__tGetNearestBase.h; empty lines keep the line numbers.
 
-	protected:
-		// HYPOTHESIS: member names are not recovered.
-		int field_44;
-		nStoredProcedureArguments::tGetNearestBaseRequest field_48;
-	};
-}
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005ac10c
 // FUNCTION: STARFLEETOP 0x005ac128

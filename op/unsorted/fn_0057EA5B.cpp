@@ -13,6 +13,15 @@
 #include "unsorted/tMissionProfile.h"
 #include "unsorted/tServCharacter.h"
 
+// FUNCTION: STARFLEETOP 0x0057ea5b
+void tTaskAssignTeams::fn_0057ea5b()
+{
+	std::vector< nDatabase::tID > ids;
+	fn_0057eab3();
+	fn_0057eb36( ids );
+	fn_0057ecda( ids );
+}
+
 // HYPOTHESIS: gives the first team whose slot is of kind 3 to the character with the best score,
 // if that reaches the server's minimum; a slot left without one goes on the list at +0x4e8 of
 // the object at +0x0c. The casts name the classes the members' functions are claimed on.
