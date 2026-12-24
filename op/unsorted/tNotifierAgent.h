@@ -21,6 +21,8 @@ namespace nSwitch
 	class tUniqueName;
 };
 
+class tNotify;
+
 class tNotifierAgent
 {
 public:
@@ -51,6 +53,18 @@ public:
 	void fn_005cbc97( const nDatabase::tID& id );
 	// HYPOTHESIS: the parameter type is taken from the callers, which pass a local tNotifyEvent.
 	void fn_005cc7a9( const nStoredProcedureArguments::tNotifyEvent& event );
+	// HYPOTHESIS: the parameter type is taken from the callers, which pass a local tNotify.
+	void fn_005cc7bd( const tNotify& notify );
+	// HYPOTHESIS: members of this class, as their neighbours are. Each builds a tNotify from its
+	// own event constant, the ID, the name and param_2, and hands it to 0x005cc7bd.
+	void fn_005cc16d( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc1e2( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc257( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc2cc( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc341( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc3b6( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc42b( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc4a0( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
 
 protected:
 	// HYPOTHESIS: the destructor 0x005cba09 releases a reference count 0xc into the object held

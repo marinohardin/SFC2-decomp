@@ -14,8 +14,11 @@ class tNotify : public nDatabase::tDatabaseObject
 {
 public:
 	tNotify();												// STARFLEETOP 0x005475ba
-	// The copy constructor: it copies the base and each member from its argument. The symbol
-	// table also names a constructor at 0x00547616, whose arguments are not recovered.
+	// HYPOTHESIS: the parameters are named after SQLFieldNames and their types are guesses. The
+	// callers from 0x005cc16d on pass 0, a constant, an object ID, a name by value and a word.
+	tNotify( int32 category, int32 notifyEvent, int32 extraID, nSwitch::tUniqueName nameToNotify,
+		int32 dataID );										// STARFLEETOP 0x00547616
+	// The copy constructor: it copies the base and each member from its argument.
 	tNotify( const tNotify& copy );							// STARFLEETOP 0x0055ed0f
 	virtual ~tNotify();										// STARFLEETOP 0x00547687
 

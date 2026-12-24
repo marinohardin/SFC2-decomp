@@ -1,6 +1,78 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_005CC000.cpp
 // Functions: 0x005cc050 to 0x005cc7bd, 19 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "Common/BaseTypes.h"
+#include <exception>
+
+// MATCH-ONLY: every function here reads id.GetObjectID(). The linker shares that body with
+// tBaseException::GetFile (0x006fd600, both return the field at +0x0c), and the symbol table
+// has only the second name, so the calls are written with it. GetFile is declared throw() and
+// GetObjectID is not: with the throw() VC6 drops the unwind state that 0x005cc16d and the others
+// set for the name already copied to the stack. The class is therefore read here without its
+// throw() specifications, which are no part of a decorated name.
+#define throw()
+#include "Common/Exceptions/BaseException.h"
+#undef throw
+
+#include "unsorted/tNotifierAgent.h"
+#include "unsorted/tNotify.h"
+
+using nException::tBaseException;
+
+// FUNCTION: STARFLEETOP 0x005cc16d
+void tNotifierAgent::fn_005cc16d( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id )
+{
+	tNotify notify( 0, 4, (int32)( (tBaseException&)id ).tBaseException::GetFile(), name, param_2 );
+	fn_005cc7bd( notify );
+}
+
+// FUNCTION: STARFLEETOP 0x005cc1e2
+void tNotifierAgent::fn_005cc1e2( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id )
+{
+	tNotify notify( 0, 5, (int32)( (tBaseException&)id ).tBaseException::GetFile(), name, param_2 );
+	fn_005cc7bd( notify );
+}
+
+// FUNCTION: STARFLEETOP 0x005cc257
+void tNotifierAgent::fn_005cc257( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id )
+{
+	tNotify notify( 0, 6, (int32)( (tBaseException&)id ).tBaseException::GetFile(), name, param_2 );
+	fn_005cc7bd( notify );
+}
+
+// FUNCTION: STARFLEETOP 0x005cc2cc
+void tNotifierAgent::fn_005cc2cc( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id )
+{
+	tNotify notify( 0, 7, (int32)( (tBaseException&)id ).tBaseException::GetFile(), name, param_2 );
+	fn_005cc7bd( notify );
+}
+
+// FUNCTION: STARFLEETOP 0x005cc341
+void tNotifierAgent::fn_005cc341( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id )
+{
+	tNotify notify( 0, 8, (int32)( (tBaseException&)id ).tBaseException::GetFile(), name, param_2 );
+	fn_005cc7bd( notify );
+}
+
+// FUNCTION: STARFLEETOP 0x005cc3b6
+void tNotifierAgent::fn_005cc3b6( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id )
+{
+	tNotify notify( 0, 2, (int32)( (tBaseException&)id ).tBaseException::GetFile(), name, param_2 );
+	fn_005cc7bd( notify );
+}
+
+// FUNCTION: STARFLEETOP 0x005cc42b
+void tNotifierAgent::fn_005cc42b( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id )
+{
+	tNotify notify( 0, 3, (int32)( (tBaseException&)id ).tBaseException::GetFile(), name, param_2 );
+	fn_005cc7bd( notify );
+}
+
+// FUNCTION: STARFLEETOP 0x005cc4a0
+void tNotifierAgent::fn_005cc4a0( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id )
+{
+	tNotify notify( 0, 11, (int32)( (tBaseException&)id ).tBaseException::GetFile(), name, param_2 );
+	fn_005cc7bd( notify );
+}
