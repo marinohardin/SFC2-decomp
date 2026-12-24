@@ -12,9 +12,6 @@
 #include <vector>
 
 // HYPOTHESIS: the SDK defines tOptex's destructor and Leave inline; the unit expands both.
-// MATCH-ONLY: optimized for size, so that the copies VC6 emits here are the exe's own
-// (0x004296c8, 0x00429785, 0x004297fa). The functions that expand them keep the unit's flags.
-#pragma optimize( "s", on )
 inline tOptex::~tOptex()
 {
 	if (fUse != tThreadState::kIgnoreThreadObject) {
@@ -48,7 +45,6 @@ inline void tOptex::Leave()
 		}
 	}
 }
-#pragma optimize( "", on )
 
 // MATCH-ONLY: the wrapper destructors below expand the SDK's inline tOptex::Enter, while the owners'
 // destructors after them (0x0072c840 and on) call its out-of-line copy. With the body on tOptex
