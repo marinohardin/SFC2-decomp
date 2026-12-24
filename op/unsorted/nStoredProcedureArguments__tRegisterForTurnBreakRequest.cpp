@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nStoredProcedureArguments__tRegisterForTurnBreakRequest.h"
 
 using namespace nStoredProcedureArguments;
@@ -18,6 +19,19 @@ tRegisterForTurnBreakRequest::tRegisterForTurnBreakRequest()
 
 namespace nStoredProcedureArguments
 {
+
+// FUNCTION: STARFLEETOP 0x0054f224
+tRegisterForTurnBreakRequest::tRegisterForTurnBreakRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2, const nSwitch::tUniqueName& name, int32 param_4 )
+	: tRequestWithResponse( replyAddress, param_2 ), field_18( name ), field_48( param_4 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0054f291
+void tRegisterForTurnBreakRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+	output << field_18 << field_48;
+}
 
 // FUNCTION: STARFLEETOP 0x0054f2ba
 void tRegisterForTurnBreakRequest::StreamIn( nDataStore::tInput& input )
