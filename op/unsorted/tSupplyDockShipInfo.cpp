@@ -10,7 +10,9 @@ long fn_004d33a8( long arg1, long arg2 );
 // HYPOTHESIS: per-ship names indexed by the ship index, as in the constructor (0x00487784).
 extern const char *g_0084bb1c[3];
 
-// FUNCTION: STARFLEETOP 0x00487be4
+// Unclaimed: 0x00487be4. The code below compiles to its bytes, but its call at 0x00487c5c reaches
+// 0x0045275f, the body the linker shares between vectors, under the name of the fighter list's
+// destructor, and nothing the harness can check on its own shows that name there.
 tSupplyDockShipInfo::~tSupplyDockShipInfo()
 {
 	fn_00487d9b( 0 );
