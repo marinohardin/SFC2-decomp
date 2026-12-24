@@ -28,6 +28,8 @@ class tRealitiveFlightPath : public tShipFlightPath
 {
 public:
     tRealitiveFlightPath(const tShipFlightPath* a, const tShipFlightPath* b, float c);
+    // HYPOTHESIS: 0x00526214; the point is passed by value.
+    tRealitiveFlightPath(const tShipFlightPath* a, tPoint3 p, float c);
     ~tRealitiveFlightPath() {}
     virtual void vfunction1();
     short fn_0052628e(float a);

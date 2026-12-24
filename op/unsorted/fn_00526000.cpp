@@ -29,16 +29,22 @@ tRealitiveFlightPath::tRealitiveFlightPath(const tShipFlightPath* a, const tShip
     }
 }
 
-// HYPOTHESIS: class unknown; layout taken from the loads
-class fn_0052635d_Type {
-public:
-    char pad0[0x34];
-    long m34;
-    char pad38[0x89c - 0x38];
-    short m89c[1][8];
-    char fn_00527b1f(float a, float* b, long c);
-    bool fn_0052635d(float a);
-};
+#include "unsorted/fn_0052635d_Type.h"
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x00526214
+tRealitiveFlightPath::tRealitiveFlightPath(const tShipFlightPath* a, tPoint3 p, float c)
+    : tShipFlightPath(a->field_10, a->field_14, a->field_18, c), m878(true), m87c(-1), m889(p), m896(0)
+{
+    ma18 = 0.0f;
+}
 
 // HYPOTHESIS: declared as in unsorted/tRealitiveFlightPath.cpp. The words 0x0052628e pushes say that
 // the first two parameters are shorts and the third is a pointer to an int, hence the cast type.
