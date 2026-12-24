@@ -1,6 +1,7 @@
 #include "unsorted/nStoredProcedureArguments__tCreateAICharactersRequest__tCreateAICharactersResponse.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DateAndTime.h"
 
 using namespace nStoredProcedureArguments;
 
@@ -24,7 +25,8 @@ void tCreateAICharactersRequest::tCreateAICharactersResponse::StreamIn( nDataSto
 // FUNCTION: STARFLEETOP 0x00552cab
 void tCreateAICharactersRequest::tCreateAICharactersResponse::StreamOut( nDataStore::tOutput& output ) const
 {
-	tResponse::StreamOut( output );
+	// MATCH-ONLY: the linker shares tDateAndTime::StreamOut with nSwitch::tResponse::StreamOut.
+	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
 	// MATCH-ONLY: the cast; the stream operator is declared over a stand-in element type (see the header).
 	output<< (const std::vector< fn_0054340c_owner >&)m_10;
 }

@@ -522,6 +522,20 @@ inline tRef_006e38a0::~tRef_006e38a0()
 		mPtr->fn_release();
 }
 
+// The linker shares _Buynode (0x00613bc0), _Construct (0x00692790) and the iterator's _Dec
+// (0x006d40d0) between the trees with 4-byte keys and values; map<long, long>'s names for them
+// are the ones used here.
+typedef std::_Tree<long, std::pair<const long, long>, std::map<long, long>::_Kfn, std::less<long>, std::allocator<long> > tTree_00613bc0;
+template<> tTree_00613bc0::_Nodeptr tTree_00613bc0::_Buynode(_Nodeptr _Parg, char _Carg);
+template<> void tTree_00613bc0::iterator::_Dec();
+namespace std { template<> void _Construct(std::pair<const long, long>* _P, const std::pair<const long, long>& _V); }
+
+// MATCH-ONLY: reaches the library tree's protected _Buynode.
+struct tTree_00613bc0_access : public tTree_00613bc0
+{
+	void *fn_00613bc0(void *_Parg, char _Carg) { return (_Buynode((_Nodeptr)_Parg, _Carg)); }
+};
+
 // HYPOTHESIS: a balanced tree of the game's STL, with a nil node per tree and
 // the nil flag in each node, keyed by a 4-byte value.
 struct fn_0060ac82_tree
@@ -559,8 +573,8 @@ struct fn_0060ac82_tree
 			return (*this); }
 		iterator operator++(int) { iterator _Tmp = *this; ++*this; return (_Tmp); }
 		iterator &operator--() { _Dec(); return (*this); }
-		// HYPOTHESIS: the shared out-of-line copy of _Dec.
-		void FUN_006d40d0();
+		// MATCH-ONLY: the shared out-of-line copy of _Dec, by map<long, long>'s name.
+		void FUN_006d40d0() { ((tTree_00613bc0::iterator *)this)->_Dec(); }
 		void _Dec()
 			{if (_Ptr->_Color == 0
 				&& _Ptr->_Parent->_Parent == _Ptr)
@@ -634,8 +648,9 @@ struct fn_0060ac82_tree
 	iterator FUN_006e3cf0(iterator _P, const node::value& _X);
 	// HYPOTHESIS: insert(const value_type&), out of line.
 	_Pairib FUN_006e4150(const node::value& _V);
-	// HYPOTHESIS: _Buynode(parent, colour); the code is shared with other trees.
-	node *FUN_00613bc0(node *_Parg, char _Carg);
+	// MATCH-ONLY: _Buynode(parent, colour), by map<long, long>'s name.
+	node *FUN_00613bc0(node *_Parg, char _Carg)
+		{return ((node *)((tTree_00613bc0_access *)this)->fn_00613bc0(_Parg, _Carg)); }
 	// HYPOTHESIS: _Lrotate(node); the code is shared with other trees.
 	void FUN_00556fd0(node *_X);
 	// HYPOTHESIS: _Rrotate(node); the code is shared with other trees.
@@ -645,9 +660,11 @@ struct fn_0060ac82_tree
 	static char &_Color(node *_P) { return (_P->_Color); }
 };
 
-// HYPOTHESIS: the STL's _Construct(pointer, value); the code is shared with
-// other trees.
-void FUN_00692790(fn_0060ac82_tree::node::value *_P, const fn_0060ac82_tree::node::value& _V);
+// MATCH-ONLY: the STL's _Construct(pointer, value), by map<long, long>'s name.
+inline void FUN_00692790(fn_0060ac82_tree::node::value *_P, const fn_0060ac82_tree::node::value& _V)
+{
+	std::_Construct((std::pair<const long, long> *)_P, (const std::pair<const long, long>&)_V);
+}
 
 struct fn_005d9441_tree::value_type
 {
