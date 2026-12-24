@@ -25,6 +25,9 @@ class nAsyncClientHelpListProcedures::tGetEmpireInfo : public nSwitch::tAsyncPro
 		tGetEmpireInfo( void* relay );
 		virtual ~tGetEmpireInfo();
 
+		void fn_00604644( const nDataStore::tBuffer* buffer );
+		void fn_00604764( const nDataStore::tBuffer* buffer );
+
 	protected:
 		void* fRelay;
 		int32 field_48;

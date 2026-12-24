@@ -1,12 +1,11 @@
 #include "Switch/AsyncProcedure.h"
 
-// Name from the exe's RTTI (.?AVtRegisterForTurnBreak@nAsyncTimeProcedures@@).
-namespace nAsyncTimeProcedures { class tRegisterForTurnBreak : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tRegisterForTurnBreak();
-	};
-}
+#include "unsorted/nAsyncTimeProcedures__tRegisterForTurnBreak.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c5c48
 // FUNCTION: STARFLEETOP 0x005c5c64

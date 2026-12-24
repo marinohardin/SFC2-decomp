@@ -1,6 +1,24 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      Meta/Servers/Time/AsyncTimeProcedures/AsyncTimeProcedures_RegisterForTurnBreak.cpp
-// Functions: 0x005c5bb4 to 0x005c5bb4, 1 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   game-release (harness/units.json)
+
+#include "Switch/AsyncProcedure.h"
+#include "Common/MemberCallback.h"
+#include "Common/Exceptions/Validate.h"
+
+#include "unsorted/nAsyncTimeProcedures__tRegisterForTurnBreak.h"
+
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// FUNCTION: STARFLEETOP 0x005c5bb4
+nAsyncTimeProcedures::tRegisterForTurnBreak::tRegisterForTurnBreak( void* relay ) :
+	fRelay( relay )
+{
+#line 34
+	validate( relay );
+#line 21
+	fn_00718f10( 2, new tMemberCallback<tRegisterForTurnBreak, const nDataStore::tBuffer*>( this, fn_005c5c6f ) );
+	fn_00719050();
+}
