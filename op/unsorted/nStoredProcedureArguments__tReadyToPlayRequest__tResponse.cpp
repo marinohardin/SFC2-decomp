@@ -59,6 +59,9 @@ nStoredProcedureArguments::tReadyToPlayRequest::tResponse* nStoredProcedureArgum
 	return this;
 }
 
+// The implicit destructor.
+// FUNCTION: STARFLEETOP 0x00551494 ??1tResponse@tReadyToPlayRequest@nStoredProcedureArguments@@UAE@XZ
+
 }	// tMissionCompleteResults is not in the namespace.
 
 // MATCH-ONLY: the compiler's own copy constructor of the response's mission results, written

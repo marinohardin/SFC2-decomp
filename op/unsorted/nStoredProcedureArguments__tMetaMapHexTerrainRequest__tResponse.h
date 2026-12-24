@@ -33,6 +33,7 @@ namespace nStoredProcedureArguments { class tMetaMapHexTerrainRequest::tResponse
 		int8u		field_0c[0x4];
 		tMetaMapHex	m_10;
 		int8u		field_e0[0x60];
+		int8u		field_140[0xc];	// HYPOTHESIS: the std::list described above.
 	};
 };
 

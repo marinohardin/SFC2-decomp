@@ -72,6 +72,9 @@ tPushMatchedMission::tResponse* nStoredProcedureArguments::tPushMatchedMission::
 	return this;
 }
 
+// The implicit destructor.
+// FUNCTION: STARFLEETOP 0x005511e6 ??1tResponse@tPushMatchedMission@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x005512c0
 void nStoredProcedureArguments::tPushMatchedMission::tResponse::StreamOut( nDataStore::tOutput& output ) const
 {

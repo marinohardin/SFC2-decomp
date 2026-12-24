@@ -24,6 +24,7 @@ class nStoredProcedureArguments::tBidRequest::tBidResponse : public nSwitch::tRe
 	{
 	public:
 		tBidResponse();
+		tBidResponse* scalar_deleting_destructor( unsigned char flags );
 		// HYPOTHESIS: 0x00556063 takes the item by pointer (copied into +0x10 through the
 		// item's assignment, 0x005560f7, when it is not null), the ID by value (destroyed by
 		// the callee), and the two longs for +0xc8 and +0xcc. The first argument is read as
