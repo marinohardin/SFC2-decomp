@@ -91,6 +91,40 @@ void fn_0053c444_use( std::vector< fn_0053bf12_elem >* elements )
 	elements->reserve( 1 );
 }
 
+#include "unsorted/fn_0045cf63_owner.h"
+
+// HYPOTHESIS: the element of the vector below: 0x18 bytes with a virtual destructor, assigned by
+// 0x0045cf63; its real type is not known.
+struct fn_0053c4fe_elem
+{
+	virtual ~fn_0053c4fe_elem();
+	fn_0053c4fe_elem& operator=( const fn_0053c4fe_elem& other )
+	{
+		((fn_0045cf63_owner*)this)->fn_0045cf63( *(const fn_0045cf63_owner*)&other );
+		return *this;
+	}
+
+	char	pad04[0x14];
+};
+
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0053c4fe
+template<> std::vector< fn_0053c4fe_elem >::iterator std::vector< fn_0053c4fe_elem >::erase( iterator first, iterator last )
+{
+	fn_0053c4fe_elem *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0053c4fe_use( std::vector< fn_0053c4fe_elem >& v )
+{
+	fn_0053c4fe_elem* (std::vector< fn_0053c4fe_elem >::*range_erase)( fn_0053c4fe_elem*, fn_0053c4fe_elem* ) = &std::vector< fn_0053c4fe_elem >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 

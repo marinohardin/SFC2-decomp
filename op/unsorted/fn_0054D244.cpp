@@ -5,6 +5,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Database/DatabaseObjectUpdate.h"
 #include <vector>
 #include <new>
@@ -131,6 +132,23 @@ template<> tInput& operator>>( tInput& input, std::vector< nDatabase::tDatabaseO
 }
 
 };
+
+// HYPOTHESIS: the vector's stream output, under the name its caller declares.
+// FUNCTION: STARFLEETOP 0x0054d554
+nDataStore::tOutput& fn_0054d554( nDataStore::tOutput& output, const std::vector< nDatabase::tDatabaseObjectUpdate >& updates )
+{
+	int32u size = updates.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< nDatabase::tDatabaseObjectUpdate >::const_iterator i = updates.begin();
+		 i != updates.end();
+		 i++ )
+	{
+		output << *i;
+	}
+
+	return output;
+}
 
 // HYPOTHESIS: the library allocator's construct() instantiation for tDatabaseObjectUpdate.
 // FUNCTION: STARFLEETOP 0x0054d5ad

@@ -111,6 +111,24 @@ void fn_00452a58_use( std::vector< tTransporterHoldItem >* elements )
 	elements->reserve( 1 );
 }
 
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00452b18
+template<> std::vector< fn_00452b6f_elem >::iterator std::vector< fn_00452b6f_elem >::erase( iterator first, iterator last )
+{
+	fn_00452b6f_elem *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_00452b18_use( std::vector< fn_00452b6f_elem >& v )
+{
+	fn_00452b6f_elem* (std::vector< fn_00452b6f_elem >::*range_erase)( fn_00452b6f_elem*, fn_00452b6f_elem* ) = &std::vector< fn_00452b6f_elem >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
 // The library's vector::insert( iterator, size_type, const T& ), which the push_back above calls.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x00452b6f

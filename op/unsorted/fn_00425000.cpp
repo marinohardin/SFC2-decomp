@@ -9,25 +9,25 @@
 #include "unsorted/fn_00425066_tree.h"
 
 
+#include <vector>
 
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0042500f
+template<> std::vector< tString >::iterator std::vector< tString >::erase( iterator first, iterator last )
+{
+	tString *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0042500f_use( std::vector< tString >& v )
+{
+	tString* (std::vector< tString >::*range_erase)( tString*, tString* ) = &std::vector< tString >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
 
 
 

@@ -46,19 +46,19 @@ public:
 	int		m_10;
 };
 
-// HYPOTHESIS: an assignment operator; the word at +0 is not copied.
-class fn_0045cf63_owner
-{
-public:
-	fn_0045cf63_owner& fn_0045cf63(const fn_0045cf63_owner& other);
+#include "unsorted/fn_0045cf63_owner.h"
 
-	long	m_0;
-	long	m_4;
-	char	m_8;
-	long	m_c;
-	long	m_10;
-	long	m_14;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0045cb75_owner

@@ -4,7 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include <map>
-
+#include <vector>
+#include "unsorted/tServCharacter.h"
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tObject_0042ade3.h"
 
@@ -70,6 +71,24 @@ tObject_0042ade3::iterator tObject_0042ade3::fn_0042b15f( iterator first, iterat
 		}
 	}
 	return first;
+}
+
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0042b219
+template<> std::vector< tServCharacter::tShipCache >::iterator std::vector< tServCharacter::tShipCache >::erase( iterator first, iterator last )
+{
+	tServCharacter::tShipCache *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0042b219_use( std::vector< tServCharacter::tShipCache >& v )
+{
+	tServCharacter::tShipCache* (std::vector< tServCharacter::tShipCache >::*range_erase)( tServCharacter::tShipCache*, tServCharacter::tShipCache* ) = &std::vector< tServCharacter::tShipCache >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
 }
 
 // FUNCTION: STARFLEETOP 0x0042b270
@@ -203,7 +222,7 @@ void tObject_0042ade3::fn_0042ba7f( void *node )
 	}
 }
 
-#include "unsorted/tServCharacter.h"
+
 
 // The element's construction is claimed at 0x0042c91b.
 namespace std

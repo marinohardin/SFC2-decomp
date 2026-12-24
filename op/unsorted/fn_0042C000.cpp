@@ -655,7 +655,7 @@ template<> inline tAccessPointer<const tObject_005391b0, tSingleAccessWrapper<tO
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/tServCharacter.h"
-template<> void std::vector< tServCharacter::tShipCache >::reserve( size_type _N );
+template<> void std::vector< tServCharacter::tShipCache >::reserve( size_type _N ); template<> std::vector< tServCharacter::tShipCache >::iterator std::vector< tServCharacter::tShipCache >::erase( iterator _F, iterator _L );
 namespace nDataStore
 {
 // The SDK's stream operator for a vector, declared as a friend of tOutput in its header and

@@ -348,7 +348,7 @@ void fn_0042a480_object::FUN_0042a7b2( unsigned long flags )
 {
 	field_98 = flags;
 }
-
+template<> std::vector< tServCharacter::tShipCache >::iterator std::vector< tServCharacter::tShipCache >::erase( iterator _F, iterator _L );
 // FUNCTION: STARFLEETOP 0x0042a7bf
 void fn_0042a480_object::FUN_0042a7bf( const std::vector< fn_0054185f_ship >& ships )
 {
