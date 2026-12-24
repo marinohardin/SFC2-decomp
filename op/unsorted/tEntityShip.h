@@ -335,7 +335,9 @@ public:
 	virtual void vfunction145(); virtual void vfunction146();
 	// HYPOTHESIS: returns the system at an index (0x004157ee passes 0x31 to 0x49), or 0.
 	virtual void *vfunction147(int aIndex);
-	virtual void vfunction148(); virtual void vfunction149(); virtual void vfunction150();
+	virtual void vfunction148();
+	// HYPOTHESIS: takes a float (0x004432c7 passes its argument on).
+	virtual void vfunction149(float aValue); virtual void vfunction150();
 	virtual void vfunction151(); virtual void vfunction152(); virtual void vfunction153();
 	virtual int vfunction154();
 	virtual int vfunction155();
