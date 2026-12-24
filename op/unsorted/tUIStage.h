@@ -16,6 +16,7 @@
 #include "unsorted/tStageBase.h"
 
 class fn_004d3ef7_object;
+class tVisGroup;
 class tVisGroupAsset;
 
 // HYPOTHESIS: the library's tree layout, of which tMainStage's constructor (0x004d3b9f) builds two:
@@ -74,6 +75,9 @@ public:
 	virtual void vfunction47();
 	void fn_006749a0( long arg1 );
 	void fn_00673a20();
+	// HYPOTHESIS: makes the object of an asset's id in a group, at a position; tUIStage's
+	// 0x004d40b1 and 0x004d42e6 call it on themselves.
+	tVisObject* fn_00674840( int id, tVisGroup* group, int x, int y, int arg5 );
 
 	bool m488;
 	c_tMainStage_Field48C m48c;

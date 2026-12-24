@@ -16,35 +16,150 @@ public:
 	tVisObject* fn_00685ac0( long id );
 };
 
-// fn_004d4d08_tree is in unsorted/fn_004d4d08_tree.h; empty lines keep the line numbers.
 #include "unsorted/fn_004d4d08_tree.h"
+#include "unsorted/tListBox_Base.h"	// g_00c69100
+#include "unsorted/tVisGroupAsset.h"
 
+void fn_0046abd1( int *param_1, int *param_2 );
 
+// FUNCTION: STARFLEETOP 0x004d40b1
+fn_004d3ef7_object* tUIStage::fn_004d40b1( long arg1, long arg2, long arg3, long arg4, long arg5, long arg6 )
+{
+	tString name( "t%" );
+	if ( !arg2 )
+		name += (const char*)arg1;
+	else
+		name += (const char*)arg2;
+	// HYPOTHESIS: 0x004d4687 returns the asset's id; tUIStage.h declares a pointer.
+	unsigned long id = (unsigned long)fn_004d4687( arg1 );
+	if ( id > 0 )
+	{
+		tAsset* asset = (tAsset*)g_00c69100.fn_00677060( id );
+		if ( asset && asset->fn_00675bf0() )
+		{
+			tVisGroupAsset* scene;
+			if ( arg4 )
+			{
+				unsigned long sceneId = (unsigned long)fn_004d4687( arg4 );
+				scene = (tVisGroupAsset*)g_00c69100.fn_00677060( sceneId );
+				if ( !scene )
+					return 0;
+				if ( !arg3 )
+					arg3 = (long)( g_p00c690d0 ? g_p00c690d0->fn_00674750( sceneId ) : 0 );
+			}
+			else
+				scene = fn_004d3fd6();
+			if ( !arg3 )
+				arg3 = (long)g_p00c690d0;
+			tVisObject* object = fn_00674840( id, (tVisGroup*)arg3, 0, 0, -1 );
+			tVisGroup* group = dynamic_cast< tVisGroup* >( object );
+			if ( group )
+			{
+				bool found = false;
+				int x = 0;
+				int y = 0;
+				for ( std::vector< c_0067b2b0 >::iterator it = scene->field_5C.begin(); it != scene->field_5C.end(); ++it )
+				{
+					// HYPOTHESIS: the element's words after its vftable: the asset's id, left and top.
+					tAsset* child = (tAsset*)g_00c69100.fn_00677060( *(int*) &it->field_04[0] );
+					if ( child->field_08 == name )
+					{
+						found = true;
+						x = *(int*) &it->field_04[4];
+						y = *(int*) &it->field_04[8];
+						group->vfunction7( x, y );
+						break;
+					}
+				}
+				int width, height;
+				fn_0046abd1( &width, &height );
+				int dx = ( width - arg5 ) / 2;
+				int dy = ( height - arg6 ) / 2;
+				if ( dx || dy )
+					group->fn_0067cd70( dx, dy );
+				if ( arg3 != (long)g_p00c690d0 )
+				{
+					( (tVisGroup*)arg3 )->field_34.mSet( 0, 0, 0, 0 );
+					( (tVisGroup*)arg3 )->fn_0067d6a0( 0 );
+				}
+				group->vfunction40();
+				if ( found )
+				{
+					group->vfunction7( x, y );
+					fn_0046abd1( &width, &height );
+					dx = ( width - arg5 ) / 2;
+					dy = ( height - arg6 ) / 2;
+					if ( dx || dy )
+						group->fn_0067cd70( dx, dy );
+				}
+				return (fn_004d3ef7_object*)object;
+			}
+		}
+	}
+	return 0;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x004d42e6
+fn_004d3ef7_object* tUIStage::fn_004d42e6( long arg1, long arg2, long arg3, long arg4 )
+{
+	tString name( "t%" );
+	if ( !arg2 )
+		name += (const char*)arg1;
+	else
+		name += (const char*)arg2;
+	unsigned long id = (unsigned long)fn_004d4687( arg1 );
+	if ( id > 0 )
+	{
+		tAsset* asset = (tAsset*)g_00c69100.fn_00677060( id );
+		if ( asset && asset->fn_00675bf0() )
+		{
+			tVisGroupAsset* scene;
+			if ( arg4 )
+			{
+				unsigned long sceneId = (unsigned long)fn_004d4687( arg4 );
+				scene = (tVisGroupAsset*)g_00c69100.fn_00677060( sceneId );
+				if ( !scene )
+					return 0;
+				if ( !arg3 )
+					arg3 = (long)( g_p00c690d0 ? g_p00c690d0->fn_00674750( sceneId ) : 0 );
+			}
+			else
+				scene = fn_004d3fd6();
+			if ( !arg3 )
+				arg3 = (long)g_p00c690d0;
+			tVisObject* object = fn_00674840( id, (tVisGroup*)arg3, 0, 0, -1 );
+			tVisGroup* group = dynamic_cast< tVisGroup* >( object );
+			if ( group )
+			{
+				bool found = false;
+				int x = 0;
+				int y = 0;
+				for ( std::vector< c_0067b2b0 >::iterator it = scene->field_5C.begin(); it != scene->field_5C.end(); ++it )
+				{
+					tAsset* child = (tAsset*)g_00c69100.fn_00677060( *(int*) &it->field_04[0] );
+					if ( child->field_08 == name )
+					{
+						found = true;
+						x = *(int*) &it->field_04[4];
+						y = *(int*) &it->field_04[8];
+						group->vfunction7( x, y );
+						break;
+					}
+				}
+				if ( arg3 != (long)g_p00c690d0 )
+				{
+					( (tVisGroup*)arg3 )->field_34.mSet( 0, 0, 0, 0 );
+					( (tVisGroup*)arg3 )->fn_0067d6a0( 0 );
+				}
+				group->vfunction40();
+				if ( found )
+					group->vfunction7( x, y );
+				return (fn_004d3ef7_object*)object;
+			}
+		}
+	}
+	return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x004d459c
 void tUIStage::fn_004d459c( long arg1 )
