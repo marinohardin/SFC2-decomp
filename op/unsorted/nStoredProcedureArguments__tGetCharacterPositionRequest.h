@@ -13,6 +13,8 @@
 namespace nStoredProcedureArguments { class tGetCharacterPositionRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		class tGetCharacterPositionResponse;
+
 		tGetCharacterPositionRequest();
 		// HYPOTHESIS: the parameter names, and the types, as
 		// tGetCharacterOpenBidShipIDsRequest takes them.

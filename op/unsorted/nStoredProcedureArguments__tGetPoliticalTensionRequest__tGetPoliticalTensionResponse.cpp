@@ -21,11 +21,18 @@ namespace nStoredProcedureArguments { class tGetPoliticalTensionRequest
 namespace nStoredProcedureArguments { class tGetPoliticalTensionRequest::tGetPoliticalTensionResponse : public nSwitch::tResponse
 	{
 	public:
+		virtual ~tGetPoliticalTensionResponse();
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
 
 		std::string field_10;
 	};
+}
+
+// FUNCTION: STARFLEETOP 0x0054b8b0
+// FUNCTION: STARFLEETOP 0x0054b99c
+nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse::~tGetPoliticalTensionResponse()
+{
 }
 
 // FUNCTION: STARFLEETOP 0x0054b9d9
