@@ -67,6 +67,31 @@ int * fn_0057e167_owner::fn_0057e167()
 	return &m_1ac;
 }
 
+#include <vector>
+#include "unsorted/tServCharacter.h"
+
+// The library's vector::insert( iterator, size_type, const T& ) for characters (0x0054091e).
+template<> void std::vector< tServCharacter >::insert( iterator _P, size_type _M, const tServCharacter& _X );
+
+// The game's out-of-line copy of the library's single-element vector::insert (<vector>) for
+// characters.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; inline, as other
+// units instantiate the same member, and the function below emits it out of line.
+// FUNCTION: STARFLEETOP 0x0057e4e5
+template<> inline std::vector< tServCharacter >::iterator std::vector< tServCharacter >::insert( iterator _P, const tServCharacter& _X )
+{
+	size_type _O = _P - begin();
+	insert( _P, 1, _X );
+	return ( begin() + _O );
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit 0x0057e4e5 out of line.
+void fn_0057e4e5_user( std::vector< tServCharacter >* characters, const tServCharacter& character )
+{
+	std::vector< tServCharacter >::iterator (std::vector< tServCharacter >::*add)( std::vector< tServCharacter >::iterator, const tServCharacter& ) = &std::vector< tServCharacter >::insert;
+	(characters->*add)( characters->begin(), character );
+}
+
 // HYPOTHESIS: the analysis names 0x0057e517 and 0x0057e577 slots of
 // tMemberCallback<nAsyncMissionProcedures::tMatchCharacter,nSwitch::tAddress::tStatusChangeInfo>;
 // fn_0057e517_owner stands in for tMatchCharacter and fn_0057a96e_info for tStatusChangeInfo.
