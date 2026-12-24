@@ -57,3 +57,23 @@ void fn_004bcf06_owner::fn_004bcf06(int a1)
 {
 	((tValueIntStat *)&m_58)->fn_004cf594(a1);
 }
+
+// FUNCTION: STARFLEETOP 0x004bcf15
+void fn_004bcf06_owner::fn_004bcf15(int a1)
+{
+	if (a1 != m_00.m18.field_00)
+	{
+		((tValueIntStat *)&m_00)->fn_004cf594(a1);
+		fn_004bce26();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004bcf32
+void fn_004bcf06_owner::fn_004bcf32(int a1)
+{
+	if (a1 != m_2c.m18.field_00)
+	{
+		((tValueIntStat *)&m_2c)->fn_004cf594(a1);
+		fn_004bce26();
+	}
+}

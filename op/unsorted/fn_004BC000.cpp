@@ -11,8 +11,11 @@
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/fn_0069B000.h"
 #include "unsorted/fn_004bc3e1_owner.h"
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_004bcf06_owner.h"
 
 extern tEntityMgr g_008e1060;
+extern fn_004bcf06_owner g_0091a0d0;
 
 short ArcTangent(float x, float y);
 
@@ -149,6 +152,22 @@ void tState_Tactical::fn_004bc5fc(int param_1)
 		msg.field_0x4 = heading;
 		msg.field_0x6 = 0;
 		((tEntityShip *)ship)->fn_00414bfa(&msg);
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004bc7d7
+void tState_Tactical::fn_004bc7d7(c_0046aa10_message *msg)
+{
+	if (msg->id == 0x10126)
+		g_0091a0d0.fn_004bcf06(msg->m_04);
+	else if (msg->id == 0x10127)
+		g_0091a0d0.fn_004bcf15(msg->m_04);
+	else if (msg->id == 0x10128)
+		g_0091a0d0.fn_004bcf32(msg->m_04);
+	else if (msg->id == 0x10129)
+	{
+		g_0091a0d0.fn_004bcf32(0);
+		g_0091a0d0.fn_004bcf15(0);
 	}
 }
 

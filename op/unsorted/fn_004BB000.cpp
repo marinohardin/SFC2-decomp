@@ -12,8 +12,20 @@
 #include "unsorted/tShuttleBaySystem.h"
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tObject_00918888.h"
+#include "unsorted/tNetMsg_kHoldPosition.h"
+#include "unsorted/tNetMsg_kOrbit.h"
 
 extern tEntityMgr g_008e1060;
+
+// HYPOTHESIS: what tEntity slot 7 returns; only its slot 3, which takes one int, is called here.
+class fn_004bb583_object
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4(int aValue);
+};
 extern int gValue_0090b670;
 extern double g_00c7c150;	// HYPOTHESIS: the game clock
 extern char g_00917e74;
@@ -127,6 +139,36 @@ void fn_004bb511()
 	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
 	if (ship && ship->field_0x86c >= 8 && ship->field_0x86c <= 0xf)
 		ship->field_0xad4->vfunction77()->fn_0043b7fe();
+}
+
+// FUNCTION: STARFLEETOP 0x004bb583
+void fn_004bb583()
+{
+	tNetMsg_kHoldPosition msg;
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
+	if (ship)
+	{
+		fn_004bb583_object *object = (fn_004bb583_object *)ship->vfunction8();
+		if (object)
+			object->vfunction4(2);
+		msg.field_4 = ship->vfunction12();
+		ship->fn_00414d2f(&msg);
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004bb5d6
+void fn_004bb5d6()
+{
+	tNetMsg_kOrbit msg;
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
+	if (ship)
+	{
+		fn_004bb583_object *object = (fn_004bb583_object *)ship->vfunction8();
+		if (object)
+			object->vfunction4(1);
+		msg.field_4 = ship->vfunction12();
+		ship->fn_00414cf5(&msg);
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004bb629
