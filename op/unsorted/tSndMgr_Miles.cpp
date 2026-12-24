@@ -15,7 +15,7 @@
 
 // The object at 0x00918888, whose slot 8 returns an int.
 #include "unsorted/tObject_00918888.h"
-
+#include "unsorted/tAIHelmOfficer.h"
 
 
 
@@ -515,7 +515,7 @@ char tSndMgr_Miles::vfunction6()
 	return field_10[0].field_10;
 }
 
-// Unclaimed: 0x0050f2fc calls 0x00424946 under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x0050f2fc
 long tSndMgr_Miles::vfunction29( long param_1, long param_2, char param_3, unsigned long param_4 )
 {
 	if ( !field_2414 )
@@ -536,15 +536,15 @@ long tSndMgr_Miles::vfunction29( long param_1, long param_2, char param_3, unsig
 		volume = -1;
 		if ( gObject_00918888->vfunction8() == 3 || gObject_00918888->vfunction8() == 4 )
 		{
-			if ( gObject_008e1060.fn_00424946() )
+			if ( ( (tEntityMgr *)&gObject_008e1060 )->mGetPlayersControledEntity() )
 			{
-				volume = gObject_008e1060.fn_00424946()->vfunction12();
-				if ( !gObject_008e1060.fn_lookup( volume ) )
-					volume = gObject_008e1060.fn_00525081();
+				volume = ( (tEntityMgr *)&gObject_008e1060 )->mGetPlayersControledEntity()->vfunction12();
+				if ( !( (tEntityMgr *)&gObject_008e1060 )->mFindID( volume ) )
+					volume = ( (tObject_00525081 *)&gObject_008e1060 )->fn_00525081();
 			}
 		}
 		else
-			volume = gObject_008e1060.fn_00525081();
+			volume = ( (tObject_00525081 *)&gObject_008e1060 )->fn_00525081();
 
 		long level = fn_0050f9ea( param_2, volume );
 		if ( level < 0 )
