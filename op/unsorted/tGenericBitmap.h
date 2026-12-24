@@ -11,6 +11,10 @@
 class tGenericBitmap : public tVisObject
 {
 public:
+#ifdef TVISOBJECT_OUT_OF_LINE_DESTRUCTOR
+	// MATCH-ONLY: declared for the unit that only calls it (0x006877d0), so that no copy is made there.
+	virtual ~tGenericBitmap();
+#endif
 	// MATCH-ONLY: the name the deleting destructor (0x006877b0) calls the destructor by.
 	void fn_006877d0()
 	{

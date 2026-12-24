@@ -341,12 +341,16 @@ public:
 inline tObjBase::~tObjBase() {
 }
 
+// A unit that only calls a derived class's destructor defines TVISOBJECT_OUT_OF_LINE_DESTRUCTOR and
+// emits no copy of this one.
+#ifndef TVISOBJECT_OUT_OF_LINE_DESTRUCTOR
 // FUNCTION: STARFLEETOP 0x004c00b5
 // FUNCTION: STARFLEETOP 0x004c00d1
 inline tVisObject::~tVisObject() {
 	if ( field_60 )
 		fn_006849d0( 0 );
 }
+#endif
 
 typedef char tVisObject_size_check[ sizeof( tVisObject ) == 0x64 ? 1 : -1 ];
 

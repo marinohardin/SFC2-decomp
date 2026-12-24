@@ -3,8 +3,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TVISOBJECT_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: this unit only calls the destructor
 #include "unsorted/tGenericBitmap.h"
-
 
 
 
