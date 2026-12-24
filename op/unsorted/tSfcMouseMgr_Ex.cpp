@@ -5,7 +5,7 @@
 
 // The class is in unsorted/tSfcMouseMgr_Ex.h; empty lines keep the line numbers.
 #include "unsorted/tSfcMouseMgr_Ex.h"
-
+#include <windows.h>
 
 
 

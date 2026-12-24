@@ -956,7 +956,3 @@ void fn_00460b73_class::insert(fn_0045e63a_record *_P, unsigned int _M, const fn
         _Last += _M;
     }
 }
-
-// HYPOTHESIS: the record's implicit copy constructor, which the vector's construction above makes
-// this unit emit. The symbol table names it after the tDateAndTime member it expands.
-// FUNCTION: STARFLEETOP 0x004614d3 ??0fn_0045e63a_record@@QAE@ABV0@@Z

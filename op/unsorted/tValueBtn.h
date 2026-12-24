@@ -22,14 +22,13 @@ class tButton : public tControl
 public:
 	tButton();	// 0x004c1806
 	virtual ~tButton();	// 0x004c1847
-	// HYPOTHESIS: 0x00686220, tButton's slot 37; t2DMapControl's override (0x004ce80a) calls it.
-	void fn_00686220( tAsset *asset );
 
 	tString field_e4;
 	int field_10c;	// HYPOTHESIS: the constructor clears it; its type is not known
-#ifdef fn_tSystemButton_cpp
-	// HYPOTHESIS: tButton's override of slot 37; 0x004d4ea2 calls it with the asset.
-	// MATCH-ONLY: only tSystemButton.cpp sees it: with it declared everywhere, VC6 compiles
+#if defined( fn_tSystemButton_cpp ) || defined( fn_t2DMapControl_cpp )
+	// HYPOTHESIS: tButton's override of slot 37; 0x004d4ea2 and t2DMapControl's
+	// override (0x004ce80a) call it with the asset.
+	// MATCH-ONLY: only those two units see it: with it declared everywhere, VC6 compiles
 	// 0x0048e7be differently.
 	void fn_00686220( tAsset *asset );
 #endif

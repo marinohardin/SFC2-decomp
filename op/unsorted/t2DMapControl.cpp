@@ -1,6 +1,6 @@
 // t2DMapControl: a button showing a map.
 // Evidence:  class (RTTI: t2DMapControl is a tButton, a tControl; size 0x548; original file unknown)
-
+#define fn_t2DMapControl_cpp 1	// MATCH-ONLY: tValueBtn.h declares tButton's 0x00686220 for this unit
 #include "Tiger/tstring.h"
 #include "unsorted/tValueBtn.h"	// tButton
 #include "unsorted/tSpriteCntl.h"

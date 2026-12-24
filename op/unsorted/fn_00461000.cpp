@@ -184,3 +184,7 @@ void fn_00461319( const std::pair< fn_00461875_Element*, fn_00461875_Element* >&
 	typedef tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& > tFunction;
 	((fn_00461875_Iterator (*)( fn_00461875_Element*, fn_00461875_Element*, tFunction ))&fn_00461875)( range.first, range.second, function );
 }
+
+// HYPOTHESIS: the record's implicit copy constructor, which _Construct (0x00461406) above makes
+// this unit emit. The symbol table names it after the tDateAndTime member it expands.
+// FUNCTION: STARFLEETOP 0x004614d3 ??0fn_0045e63a_record@@QAE@ABV0@@Z

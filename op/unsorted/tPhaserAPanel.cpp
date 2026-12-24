@@ -21,14 +21,14 @@ public:
 };
 
 // The panel's name, a pointer to a string.
-extern const char *g_0084d19c;
+extern const char *g_0084d1a0;
 // HYPOTHESIS: the player object (tActualPlayer, through its base's slot 18).
 extern tPlayerShadow *g_00917cdc;
 
 // FUNCTION: STARFLEETOP 0x00491032
 tPhaserAPanel::tPhaserAPanel( tBaseWeapon *weapon )
 {
-	field_08 = g_0084d19c;
+	field_08 = g_0084d1a0;
 	g_00917cdc->vfunction18( weapon );
 	if( weapon->vfunction64() )
 		fn_004d3564( "A6_PHASERA", "PhaserARadio", 2 );
