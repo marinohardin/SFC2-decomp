@@ -115,3 +115,14 @@ void fn_005fa6cb_owner::fn_005f94ca( const nChat::tServerInfo & a1 )
 
 	guard.Leave();
 }
+
+// HYPOTHESIS: the owner is the class of 0x005f94ca, which takes the optex at the same +0x16c.
+// FUNCTION: STARFLEETOP 0x005f9514
+void fn_005fa6cb_owner::fn_005f9514( const std::string & a1 )
+{
+	tOptex::tGuard guard( &m_16c );
+
+	*(std::string*)( pad00 + 0xbc ) = a1;
+
+	guard.Leave();
+}

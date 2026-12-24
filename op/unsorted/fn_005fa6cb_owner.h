@@ -17,6 +17,8 @@ public:
 	std::string fn_005f93c4(const std::string & a1);
 	// HYPOTHESIS: stores the server description at +0x08 under the optex at +0x16c.
 	void fn_005f94ca(const nChat::tServerInfo & a1);
+	// HYPOTHESIS: stores the string at +0xbc under the same optex.
+	void fn_005f9514(const std::string & a1);
 
 	char	pad00[0xdc];
 	std::string	m_dc;

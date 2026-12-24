@@ -7,6 +7,9 @@
 
 class tServCharacter;
 
+// Specialized in unsorted/fn_00544000.cpp.
+template<> tAllocatedClass* tClassAllocator<tServCharacter>::mAllocate();
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.

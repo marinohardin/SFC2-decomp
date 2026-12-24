@@ -106,3 +106,25 @@ void fn_00582ccb_owner::fn_00582ccb(const tCampaignInfo & a1)
 	tOptex::tGuard guard( &m_08 );
 	(tCampaignInfo &)*(tAccessPointer< int, int > &)m_224.Lock() = a1;
 }
+
+#include "unsorted/tCurrentTime.h"
+
+// HYPOTHESIS: the owner is unknown; it returns a copy of the clock position at +0x1f4, guarded by
+// the optex at +0x08.
+class fn_00582dab_owner
+{
+public:
+	tCurrentTime fn_00582dab();
+
+	char	pad00[0x08];
+	tOptex	m_08;
+	char	pad_1c[0x1f4 - 0x08 - 0x14];
+	tCurrentTime	m_1f4;
+};
+
+// FUNCTION: STARFLEETOP 0x00582dab
+tCurrentTime fn_00582dab_owner::fn_00582dab()
+{
+	tOptex::tGuard guard( &m_08 );
+	return m_1f4;
+}
