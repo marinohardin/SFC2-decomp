@@ -4,11 +4,13 @@
 #define tWinClockGlobal_h
 
 #include "Common/AutoPtr.h"
+#include "unsorted/tWinClock.h"
 
 // HYPOTHESIS: the original header is not known. The static auto_ptr's symbol is
 // ?fpAutoWinClockGlobalPtr@tWinClockGlobal@@0V?$auto_ptr@VtWinClockGlobal@@@std@@A, so the class
-// holds it as a private static member; the rest of the class is not declared yet.
-class tWinClockGlobal
+// holds it as a private static member. The base is read from 0x00498b1f, which calls vtable slot 2
+// of the instance and uses the floating-point value it returns.
+class tWinClockGlobal : public tWinClock
 {
 public:
 	static tWinClockGlobal* Instance();
