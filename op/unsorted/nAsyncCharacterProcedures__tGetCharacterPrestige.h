@@ -21,6 +21,9 @@ namespace nAsyncCharacterProcedures { class tGetCharacterPrestige : public nSwit
 
 	public:
 		tGetCharacterPrestige();
+		// HYPOTHESIS: the callback for the request: reads it and sends its own to the address
+		// 0x005d2d7e returns.
+		void fn_00594e0c( const nDataStore::tBuffer* pBuffer );
 	};
 }
 

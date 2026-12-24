@@ -21,6 +21,9 @@ namespace nAsyncCharacterProcedures { class tGetCharacterPosition : public nSwit
 
 	public:
 		tGetCharacterPosition();
+		// HYPOTHESIS: the callback for the request: reads it and sends its own to the address
+		// 0x005d2d7e returns.
+		void fn_00594b3b( const nDataStore::tBuffer* pBuffer );
 	};
 }
 
