@@ -7,6 +7,7 @@
 #define tEntityShip_h 1
 
 #include "Source/entity/entity_physical.h"
+#include "unsorted/fn_004288d1_Data.h"
 #include "unsorted/tShipSpecs.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tValueBase.h"
@@ -353,11 +354,12 @@ public:
 
 // HYPOTHESIS: the object of 0x20e0 bytes at 0xa44 of the ship, built by 0x004287d9; its class
 // is not known. 0x004156e3 calls 0x004288d1 on it before returning it.
-class fn_004288d1_Object
+class fn_004288d1_Object : public fn_004288d1_Data
 {
 public:
 	~fn_004288d1_Object();	// 0x00428888
 	void fn_004288d1();
+	void fn_00428b63();
 	// HYPOTHESIS: takes two entity IDs and returns a kind; 0x00517f6e tests it for 0, 1, 2, 8, 9.
 	int fn_00428bda(int aID, int aTargetID);
 };

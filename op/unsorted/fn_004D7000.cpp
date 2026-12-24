@@ -1,16 +1,16 @@
-// HYPOTHESIS: the object is a counted array of 16-byte records at +4; the two callees
-// are cdecl range helpers (sort, then compact) whose real names are unknown.
-struct fn_004d703f_Array
-{
-    unsigned char m_count;
-    unsigned char m_pad[3];
-    char m_items[1][16];
+#include "unsorted/fn_004d703f_Array.h"
 
-    void fn_004d703f();
-    float fn_004d707c(unsigned char index);
-    unsigned char fn_004d7099(float value);
-    float fn_004d70ce(unsigned char index);
-};
+
+
+
+
+
+
+
+
+
+
+
 
 void fn_004d8999(void* first, void* last, int arg);
 void* fn_004d8967(void* first, void* last);

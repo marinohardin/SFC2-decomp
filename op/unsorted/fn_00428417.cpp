@@ -5,6 +5,10 @@
 
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tTransporterHoldItem.h"
+#include "unsorted/tState_Tactical.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tAIWeaponOfficer.h"
 
 void __stdcall fn_005248bf(float, float);
 
@@ -164,6 +168,50 @@ fn_004287c3_Holder::fn_004287c3_Holder()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00428888
+fn_004288d1_Object::~fn_004288d1_Object()
+{
+	if( field_20dc )
+	{
+		delete field_20dc;
+	}
+	for( int i = 0; i < 25; i++ )
+	{
+		if( field_6c[i] )
+		{
+			delete field_6c[i];
+		}
+		if( field_d0[i] )
+		{
+			delete field_d0[i];
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00428b63
+void fn_004288d1_Object::fn_00428b63()
+{
+	if( !field_04 )
+	{
+		fn_004288d1();
+	}
+	else
+	{
+		fn_00419a83_Object **entries = field_00->field_ad4->vfunction57();
+		for( int i = 0; i < 25; i++ )
+		{
+			if( entries[i] )
+			{
+				((tBaseWeapon *)entries[i])->vfunction123( (float *)field_08[i] );
+				if( field_6c[i] )
+				{
+					((tBaseWeapon *)entries[i])->vfunction122( (fn_004d77ec_type *)&field_6c[i]->field_24, 0, 0 );
+				}
+			}
+		}
+	}
+}
+
 // HYPOTHESIS: 8-byte entries; the element type is unknown.
 extern short g_008f5280[][4];
 
@@ -203,4 +251,10 @@ public:
 char fn_00428cbc_owner::fn_00428cbc()
 {
 	return m_168;
+}
+
+// FUNCTION: STARFLEETOP 0x00428ce4
+int8u tObject_00429103::fn_00428ce4( int param_1, int param_2, int8u param_3 )
+{
+	return field_6c[param_1]->field_24.fn_004d7099( ((fn_004d703f_Array *)field_174[param_2])->fn_004d707c( param_3 ) );
 }

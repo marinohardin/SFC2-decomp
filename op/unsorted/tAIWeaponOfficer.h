@@ -9,6 +9,7 @@
 #include "port/types.h"
 #include "unsorted/tAIOfficer.h"
 #include "unsorted/tPriorityPowerRequest.h"
+#include "unsorted/fn_004288d1_Data.h"
 
 class tObject_00429103;
 
@@ -266,7 +267,7 @@ public:
 
 // HYPOTHESIS: the object 0x005142b3 takes from the ship's 0x004156e3 and passes on to slot 15;
 // only its test at 0x00429103 is known.
-class tObject_00429103
+class tObject_00429103 : public fn_004288d1_Data
 {
 public:
 	bool fn_00429103(float param_1, int param_2, int param_3);
