@@ -12,6 +12,8 @@ typedef std::map<long, tShip>::_Imp fn_005a1a83_tree;
 
 // MATCH-ONLY: the destructor below calls the range erase specialized after it.
 template<> fn_005a1a83_tree::iterator fn_005a1a83_tree::erase( iterator _F, iterator _L );
+// MATCH-ONLY: the constructor below calls the _Init specialized at the end of the unit.
+template<> void fn_005a1a83_tree::_Init();
 
 #include "unsorted/fn_0048350d_Elem.h"
 
@@ -266,6 +268,18 @@ template<> void fn_005a1a83_tree::_Erase( _Nodeptr _X )
 		_Destval( &_Value( _X ) );
 		_Freenode( _X );
 	}
+}
+
+// MATCH-ONLY: the library's _Init, written as a specialization so the copy's body sits here.
+// FUNCTION: STARFLEETOP 0x005a1f4a
+template<> void fn_005a1a83_tree::_Init()
+{
+	_Nil = _Buynode( 0, _Black );
+	_Isnil( _Nil ) = true;
+	_Left( _Nil ) = 0, _Right( _Nil ) = 0;
+	_Head = _Buynode( _Nil, _Red );
+	_Lmost() = _Head, _Rmost() = _Head;
+	_Size = 0;
 }
 
 template class std::map<long, tShip>;

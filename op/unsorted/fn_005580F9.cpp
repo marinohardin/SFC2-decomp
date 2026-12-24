@@ -41,10 +41,28 @@ public:
 	};
 
 	iterator erase( iterator first, iterator last );
+	void fn_005581aa();
 	iterator fn_0055820c( iterator where );
 	// The left and the right rotation.
 	void fn_00556fd0( node* x );
 	void fn_00558526( node* x );
+
+	// The library's node accessors and _Buynode.
+	static node*& _Left( node* p ) { return p->left; }
+	static node*& _Parent( node* p ) { return p->parent; }
+	static node*& _Right( node* p ) { return p->right; }
+	static char& _Color( node* p ) { return p->color; }
+	static char& _Isnil( node* p ) { return p->isnil; }
+	node*& _Lmost() { return _Left( m_head ); }
+	node*& _Rmost() { return _Right( m_head ); }
+	node* _Buynode( node* parent, char color )
+	{
+		node* s = (node*)::operator new( sizeof( node ) );
+		_Parent( s ) = parent;
+		_Color( s ) = color;
+		_Isnil( s ) = false;
+		return s;
+	}
 
 	static node* _Min( node* p )
 	{
@@ -84,6 +102,18 @@ fn_00558136_tree::iterator fn_00558136_tree::erase( iterator first, iterator las
 		m_head->right = m_head;
 		return iterator( m_head->left );
 	}
+}
+
+// HYPOTHESIS: the library's tree _Init, as 0x005a1f4a, for another value.
+// FUNCTION: STARFLEETOP 0x005581aa
+void fn_00558136_tree::fn_005581aa()
+{
+	m_nil = _Buynode( 0, 1 );
+	_Isnil( m_nil ) = true;
+	_Left( m_nil ) = 0, _Right( m_nil ) = 0;
+	m_head = _Buynode( m_nil, 0 );
+	_Lmost() = m_head, _Rmost() = m_head;
+	m_size = 0;
 }
 
 // HYPOTHESIS: the library's single-element tree erase, as 0x005a1c30, for another value.
