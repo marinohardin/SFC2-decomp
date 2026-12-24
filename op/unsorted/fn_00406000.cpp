@@ -336,17 +336,17 @@ fn_00402b90_Obj* fn_0040678d(fn_00402b90_Obj* p)
 
 // HYPOTHESIS: the library's string::compare(pos, n, const char*, m) instance, written on a
 // stand-in class of the string's layout (allocator byte, pointer, length, reserve).
-class fn_004067db_String
-{
-public:
-    int fn_004067db(size_t _P0, size_t _N0, const char* _S, size_t _M) const;
-    char _A;
-    char* _Ptr;
-    size_t _Len;
-    size_t _Res;
-    static const char* _Psum(const char* _P, size_t _N)
-        {return (_P == 0 ? 0 : _P + _N); }
-};
+#include "unsorted/fn_004067db_String.h"
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004067db
 int fn_004067db_String::fn_004067db(size_t _P0, size_t _N0, const char* _S, size_t _M) const
