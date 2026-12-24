@@ -11,6 +11,28 @@
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/tState_Tactical.h"
 #include "Common/DynamicAllocator.h"
+#include "unsorted/fn_00573a8a_Object.h"
+#include "unsorted/fn_0053f5ad_owner.h"
+
+#include <sstream>
+
+// The SDK's inline destructors of the buffer and its writer, expanded into the SQL functions
+// below as in the original.
+inline nDataStore::tOutput::~tOutput()
+{
+	Close( fCleanUpBuffer );
+}
+
+inline nDataStore::tBuffer::~tBuffer()
+{
+}
+
+// MATCH-ONLY: the vector's clear (0x0053f461) is claimed on a placeholder class of the same
+// layout; the cast reaches it under that name, for 0x005477b6 and 0x005478ba.
+inline void nDataStore::tBuffer::Clear()
+{
+	((fn_0053f5ad_owner*)&fBuffer)->fn_0053f461();
+}
 
 // FUNCTION: STARFLEETOP 0x005475ba
 tNotify::tNotify()
@@ -42,6 +64,48 @@ void tNotify::StreamIn( nDataStore::tInput& input )
 	// HYPOTHESIS: the int32u members are read through the long operator (0x00535998).
 	input >> (int32s&)field_48 >> field_4c >> (int32s&)field_50 >> field_54
 		>> *(int32s*)( (byte*)&field_54 + 0x30 );
+}
+
+// HYPOTHESIS: not exact by one name only. The instructions are the original's; the buffer's vector
+// is destroyed by std::vector<byte>'s destructor, whose folded body 0x00571a7a is claimed as
+// fn_005717f7_vector's. An inline specialization that calls it under that name keeps the compiler
+// from expanding ~tBuffer here. The same holds for SQLFillUpdateStream below.
+// FUNCTION: STARFLEETOP 0x005477b6
+void tNotify::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
+{
+	nDataStore::tBuffer buffer;
+	nDataStore::tOutput output( &buffer );
+
+	tDatabaseObject::SQLFillInsertStream( SQL );
+
+	// HYPOTHESIS: the casts; the exe writes the category and the event as ints, the extra ID as
+	// a long.
+	*SQL << (int)field_48 << ", " << (int)field_4c << ", " << (int32s)field_50 << ", ";
+
+	output << field_54;
+	fn_00573882()->fn_00573978( SQL, &buffer, 0 );
+	buffer.Clear();
+
+	*SQL << field_84 << " )";
+}
+
+// HYPOTHESIS: not exact by one name only, the vector's destructor (0x00571a7a), as above.
+// FUNCTION: STARFLEETOP 0x005478ba
+void tNotify::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
+{
+	nDataStore::tBuffer buffer;
+	nDataStore::tOutput output( &buffer );
+
+	tDatabaseObject::SQLFillUpdateStream( SQL, lastOne );
+
+	*SQL << "Category=" << (int)field_48 << ", NotifyEvent=" << (int)field_4c
+		 << ", ExtraID=" << (int32s)field_50 << ", ";
+
+	output << field_54;
+	fn_00573882()->fn_00573a8a( SQL, "NameToNotifySize", "NameToNotify", buffer, 0 );
+	buffer.Clear();
+
+	*SQL << "DataID=" << field_84;
 }
 
 // FUNCTION: STARFLEETOP 0x00547a10
