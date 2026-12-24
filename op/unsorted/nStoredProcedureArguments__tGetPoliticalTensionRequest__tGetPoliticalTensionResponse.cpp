@@ -1,3 +1,5 @@
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in fn_0042A000.cpp (0x0042a31c)
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy in fn_00428313.cpp (0x00428313)
 // Unit:      unsorted/nStoredProcedureArguments__tGetPoliticalTensionRequest__tGetPoliticalTensionResponse.cpp
 // Functions: 0x0054b855 to 0x0054b9f6, 6 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
