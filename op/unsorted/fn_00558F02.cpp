@@ -34,17 +34,6 @@ public:
 
 	char m00_pad[0x8];
 	fn_00558fc6_Node* m08_head;
-	// The fields the copy below reads; +0x08 above is the tree's nil node.
-	char m0c_multi;
-	int m10_size;
-
-	void fn_00558f02(const fn_00558fc6_Tree& other);
-	fn_00558fc6_Node*& head() const { return *(fn_00558fc6_Node**)(m00_pad + 4); }
-	// MATCH-ONLY: the library's inline accessor of the head node's parent.
-	fn_00558fc6_Node*& root_node() const { return head()->m04_parent; }
-	// MATCH-ONLY: the library's inline _Min and _Max, inlined into the copy.
-	static fn_00558fc6_Node* min_node(fn_00558fc6_Node* p) { while (!p->m00_left->m29_isnil) p = p->m00_left; return p; }
-	static fn_00558fc6_Node* max_node(fn_00558fc6_Node* p) { while (!p->m08_right->m29_isnil) p = p->m08_right; return p; }
 };
 
 #include "unsorted/fn_00559047_Tree.h"
@@ -75,22 +64,32 @@ public:
 
 
 
-// HYPOTHESIS: the library's tree copy of another tree's nodes, as 0x0053aab4.
+#include <map>
+#include <string>
+#include "unsorted/fn_0053aab4_copy.h"
+
+// HYPOTHESIS: the library's copy of another tree for std::map<std::string, double>, the map whose
+// copy constructor and assignment call it (0x0055956e, 0x00559f6e).
+// MATCH-ONLY: written as a specialization, as 0x0055fcb2 in unsorted/fn_0055FAE0.cpp.
 // FUNCTION: STARFLEETOP 0x00558f02
-void fn_00558fc6_Tree::fn_00558f02(const fn_00558fc6_Tree& other)
+template<> void std::_Tree<std::string, std::pair<const std::string, double>, std::map<std::string, double>::_Kfn, std::less<std::string>, std::allocator<double> >::_Copy( const _Myt& _X )
 {
-	root_node() = fn_00558fc6(other.root_node(), head());
-	m10_size = other.m10_size;
-	if (root_node() != m08_head)
-	{
-		head()->m00_left = min_node(root_node());
-		head()->m08_right = max_node(root_node());
-	}
-	else
-	{
-		head()->m00_left = head(), head()->m08_right = head();
-	}
+#define FN_COPY( x, p ) ((fn_00558fc6_Tree*)this)->fn_00558fc6((fn_00558fc6_Node*)(x), (fn_00558fc6_Node*)(p))
+	FN_0053AAB4_COPY_BODY( 0x29, _X, FN_COPY )
+#undef FN_COPY
 }
+
+// MATCH-ONLY: never called; makes VC6 emit the copy above, which it would otherwise hold inline.
+struct fn_00558f02_use : std::_Tree<std::string, std::pair<const std::string, double>, std::map<std::string, double>::_Kfn, std::less<std::string>, std::allocator<double> >
+{
+	void fn_use( const fn_00558f02_use& other ) { _Copy( other ); }
+};
+#pragma inline_depth( 0 )
+void fn_00558f02_emit( fn_00558f02_use* a, const fn_00558f02_use* b )
+{
+	a->fn_use( *b );
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: the same copy for the second tree.
 // FUNCTION: STARFLEETOP 0x00558f64
