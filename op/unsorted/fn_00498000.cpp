@@ -10,22 +10,22 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tWinClockGlobal.h"
 
-// HYPOTHESIS: the members are read from 0x00498b1f and 0x00498ebf only. The vftables of tGornRedicle and
-// tGornOutlinedRedicle have three slots and share the second (0x004985c1); tTargetRedicle's
-// has one.
-class tTargetRedicle
-{
-public:
-	// Slot 0: the entity marked, the view and a value kept at 0x0091a234.
-	virtual void fn_00498ebf(tEntity *entity, tView3D *view, int value);
+#include "unsorted/tTargetRedicle.h"
 
-	// 0x004bcaa7, called on the reticle; it scales the three colour values.
-	float fn_004bcaa7();
 
-	float	field_04;	// the largest radius on the screen
-	int	field_08;	// the ID of the entity last marked
-	tPoint3	field_0c;	// the entity's position on the screen
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 class tGornBaseRedicle : public tTargetRedicle
 {
