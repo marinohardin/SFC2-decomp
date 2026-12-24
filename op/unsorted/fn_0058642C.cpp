@@ -39,13 +39,13 @@ inline void tOptex::Leave() throw()
 	}
 }
 
-// HYPOTHESIS: the 0x54-byte object built at the call site; the symbol table calls its constructor
-// (0x0057bbb4) the tMemberCallback of nAsyncMissionProcedures::tInitialize. Real name and header unknown.
-class fn_0057bbb4_callback {
-public:
-	fn_0057bbb4_callback( void* a, void* owner );
-	char pad00[0x54];
-};
+#include "unsorted/nAsyncMissionProcedures__tInitialize.h"
+// The class is in unsorted/nAsyncMissionProcedures__tInitialize.h; empty lines keep the line numbers.
+
+
+
+
+
 
 #include "unsorted/nAsyncMissionProcedures__tTurnBreak.h"
 // The class is in unsorted/nAsyncMissionProcedures__tTurnBreak.h; empty lines keep the line numbers.
@@ -71,13 +71,13 @@ public:
 	char pad00[0x620];
 };
 
-// HYPOTHESIS: the 0x9c-byte object built at the call site; the symbol table calls its constructor
-// (0x0057aec6) the tMemberCallback of nAsyncMissionProcedures::tForfeitCharacter. Real name and header unknown.
-class fn_0057aec6_callback {
-public:
-	fn_0057aec6_callback( void* a, void* owner );
-	char pad00[0x9c];
-};
+#include "unsorted/nAsyncMissionProcedures__tForfeitCharacter.h"
+// The class is in unsorted/nAsyncMissionProcedures__tForfeitCharacter.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // HYPOTHESIS: the 0x4c-byte object built at the call site; the symbol table calls its constructor
 // (0x0057ac8a) the tMemberCallback of nAsyncMissionProcedures::tClearMissionSetting. Real name and header unknown.
