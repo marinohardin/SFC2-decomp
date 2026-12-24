@@ -231,6 +231,132 @@ void tObject_0096ed60::fn_0052c995()
 	g_0084b47c->vfunction19(music);
 }
 
+#include "Common/Thread/SingleAccessWrapper.h"
+#include "unsorted/C_0052a2b5.h"
+#include "unsorted/C_0060e11e.h"
+#include "unsorted/fn_00427145_Owner.h"
+#include "unsorted/fn_0058b434_owner.h"
+#include "unsorted/fn_0058b4b8_owner.h"
+#include "unsorted/tMatchedMission.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tShip.h"
+
+C_0060e11e *fn_0060e11e();
+int fn_0060e124();
+tMatchedMission *fn_005edc3b();
+long __fastcall fn_005c7fb3(char* param_1);
+extern int g_0087bfe4[];
+extern fn_0058b434_owner* g_0096f0d4;
+
+// MATCH-ONLY: 0x00427145 returns a copy of the mission by value. Its claimed declaration spells the
+// hidden result pointer out as a parameter, and VC6 copies the result once more when the call goes
+// through a by-value member pointer; this object is the local the original builds in place.
+class fn_0052ca57_mission
+{
+public:
+	fn_0052ca57_mission(tMatchedMission *aMission)
+	{
+		reinterpret_cast<fn_00427145_Owner *>(aMission)->fn_00427145(reinterpret_cast<fn_00427145_Owner *>(this));
+	}
+	~fn_0052ca57_mission()
+	{
+		reinterpret_cast<tMatchedMission *>(this)->tMatchedMission::~tMatchedMission();
+	}
+
+	int32u		m_00[sizeof(tMatchedMission) / 4];
+};
+
+// HYPOTHESIS: a request for a ship as 0x0052ca57 reads it: three values for the ship's parameters,
+// flag bits from 0x8000 to 0x800000 and the value 0x0058be95 takes second.
+struct fn_0052ca57_request
+{
+	char		m_00[8];
+	int32u		m_08;
+	char		m_0c[0x3c - 0x0c];
+	int32u		m_3c;
+	char		m_40[0x48 - 0x40];
+	int32u		m_48;
+	int32u		m_4c;
+	char		m_50[0x54 - 0x50];
+	int32u		m_54;
+};
+
+// HYPOTHESIS: builds a ship for the request, with the clock set to the date of the kind of game for
+// the time of the build, and hands back a string of the ship. It reads no object of its own, so it
+// could also be a member of a class that is not known.
+// HYPOTHESIS: not exact: the original keeps the constant 1 in esi and the value from +0x4c in edi,
+// this build the other way round; every other instruction agrees.
+// FUNCTION: STARFLEETOP 0x0052ca57
+void __stdcall fn_0052ca57(fn_0052ca57_request *aRequest, std::string &aResult)
+{
+	tMetaSpecLoader::tCreateShipParams params;
+	tShip ship;
+	int32u value48 = 0;		// MATCH-ONLY: the first value here sets the order of the stack slots
+	int32u value54 = aRequest->m_54;
+	value48 = aRequest->m_48;
+	int32u value08 = aRequest->m_08;
+	int32u flags = 0;
+
+	if (aRequest->m_3c & 0x8000)
+		flags |= 1;
+	if (aRequest->m_3c & 0x10000)
+		flags |= 2;
+	if (aRequest->m_3c & 0x20000)
+		flags |= 4;
+	if (aRequest->m_3c & 0x40000)
+		flags |= 0x10;
+	if (aRequest->m_3c & 0x80000)
+		flags |= 0x20;
+	if (aRequest->m_3c & 0x100000)
+		flags |= 0x40;
+	if (aRequest->m_3c & 0x200000)
+		flags |= 0x100;
+	if (aRequest->m_3c & 0x400000)
+		flags |= 0x200;
+	if (aRequest->m_3c & 0x800000)
+		flags |= 0x400;
+	int32u value4c = aRequest->m_4c;
+
+	tCurrentTime saved = ((fn_0058b4b8_owner *)g_0096f0d4)->fn_0058b4b8();
+	C_0060e11e *script = fn_0060e11e();
+	if (script)
+	{
+		switch (fn_0060e124())
+		{
+		case 0:
+		case 1:
+			{
+				tMatchedMission *current = fn_005edc3b();
+				if (current)
+				{
+					fn_0052ca57_mission mission(current);
+					((fn_0058b4b8_owner *)g_0096f0d4)->fn_0058b484(((tMatchedMission *)&mission)->field_30);
+				}
+			}
+			break;
+		case 5:
+			{
+				int turn = g_0087bfe4[gObject_0090b730.fn_0060ca9e()];
+				tCurrentTime time(turn, 1, 1, 0, 0, 7, 25, 100);
+				((fn_0058b4b8_owner *)g_0096f0d4)->fn_0058b484(time);
+			}
+			break;
+		case 2:
+		case 6:
+		case 7:
+			{
+				tCurrentTime time(fn_005c7fb3((char *)&gObject_0090b730), 1, 1, 0, 0, 7, 25, 100);
+				((fn_0058b4b8_owner *)g_0096f0d4)->fn_0058b484(time);
+			}
+			break;
+		}
+	}
+	params.fn_0058b394(0, value54, value48, value08, 0, flags);
+	((fn_0058b4b8_owner *)g_0096f0d4)->fn_0058be95(ship, value4c, params, 1);
+	((fn_0058b4b8_owner *)g_0096f0d4)->fn_0058b484(saved);
+	aResult = ship.fn_00546296();
+}
+
 // FUNCTION: STARFLEETOP 0x0052ccf9
 C_0052ccf9 *tObject_0096ed60::fn_0052ccf9()
 {
@@ -270,6 +396,49 @@ int fn_0052cd0f_owner::fn_0052cd0f(int a1)
 		return m_48->fn_005310b7(a1);
 	}
 	return 0;
+}
+
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/tCharacterCtlrS.cpp does.
+template<> inline tAccessPointer<fn_0042a480_object, tSingleAccessWrapper<fn_0042a480_object> >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// HYPOTHESIS: the mission's title: for the kinds 0 and 1 the string of the player's own team record,
+// otherwise the string at +0x14 of the script.
+// FUNCTION: STARFLEETOP 0x0052cd2f
+tString &tObject_0096ed60::fn_0052cd2f()
+{
+	C_0060e11e *script = fn_0060e11e();
+	tString title;
+
+	if (script)
+	{
+		int team;
+		C_0052a2b5 *record;
+		switch (fn_0060e124())
+		{
+		case 0:
+		case 1:
+			team = (*gObject_0092deb4->fn_004d16b2()).FUN_0042ada1();
+			record = script->fn_0052a2b5(team);
+			if (record)
+			{
+				title = record->m_54.c_str();
+			}
+			break;
+		default:
+			tString name(*(std::string *)script->m_14);
+			title = name;
+			break;
+		}
+	}
+	return *fn_0052ce67(&title);
 }
 
 // FUNCTION: STARFLEETOP 0x0052ce1a

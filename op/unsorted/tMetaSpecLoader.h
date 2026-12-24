@@ -25,6 +25,8 @@ public:
 		tCreateShipParams();
 		tCreateShipParams(int param_1);
 		tCreateShipParams(int32u a1, int32u a2, int32u a3, int32u a4, int32u a5, int32u a6);
+		// HYPOTHESIS: 0x0052ca57 passes it six values on its own object and uses no result.
+		void fn_0058b394(int32u a1, int32u a2, int32u a3, int32u a4, int32u a5, int32u a6);
 
 		virtual void StreamOut(nDataStore::tOutput& output) const;
 		virtual void StreamIn(nDataStore::tInput& input);
