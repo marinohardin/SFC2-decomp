@@ -48,7 +48,7 @@ public:
 	virtual void vfunction23();
 	virtual void vfunction24();
 	virtual void vfunction25();
-	virtual void vfunction26();
+	virtual void vfunction26(int n);	// HYPOTHESIS: 0x0047bdde passes a radio's value less one.
 	// HYPOTHESIS: returns an int that tPhaserXBank's 0x004e5958 tests for zero.
 	virtual int vfunction27();
 	virtual void vfunction28();
