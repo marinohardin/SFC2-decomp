@@ -16,6 +16,8 @@ namespace nAsyncClientPlayerProcedures { class tTurnBreak : public nSwitch::tAsy
 		tTurnBreak( void* relay );
 		virtual ~tTurnBreak();
 		virtual void vfunction5();
+		// HYPOTHESIS: the callback for the message the constructor registers, 1.
+		void fn_005fe654( const nDataStore::tBuffer* buffer );
 
 	protected:
 		// HYPOTHESIS: the relay the procedure belongs to (the constructor stores its argument).
