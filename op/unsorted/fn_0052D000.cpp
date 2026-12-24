@@ -9,6 +9,44 @@
 #include "Tiger/tstringtag.h"
 
 extern char* g_0083d2a0[];
+extern char* g_0083e354[];
+
+// HYPOTHESIS: the plural name of a race; the cartels (8 to 15) have their own. A __stdcall free
+// function; it could also be a member of a class that is not known, since no object is read.
+// FUNCTION: STARFLEETOP 0x0052d0f5
+tString __stdcall fn_0052d0f5(int aRace)
+{
+	tString text(g_0083e354[aRace]);
+
+	switch (aRace)
+	{
+	case 8:
+		text = "Orions";
+		break;
+	case 9:
+		text = "Korgaths";
+		break;
+	case 10:
+		text = "Primes";
+		break;
+	case 11:
+		text = "Tiger Hearts";
+		break;
+	case 12:
+		text = "Beast Raiders";
+		break;
+	case 13:
+		text = "Syndicates";
+		break;
+	case 14:
+		text = "Wylde Fires";
+		break;
+	case 15:
+		text = "Camboros";
+		break;
+	}
+	return tString(text.mCharStr(0));
+}
 
 // HYPOTHESIS: the class is unknown. Neither function reads its object, but 0x0052d1c2 leaves ecx
 // alone up to its call, as a member does that calls another on itself.

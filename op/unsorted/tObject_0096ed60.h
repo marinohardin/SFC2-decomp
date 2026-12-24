@@ -90,6 +90,8 @@ public:
 	// HYPOTHESIS: 0x0053080e passes a tString's address and assigns a tString from the result, so
 	// the form above, used by 0x0060c1c7, is likely the same with pointers and waits for that unit.
 	tString *fn_0052ce67(tString *aText);
+	// HYPOTHESIS: the text that stands for a tag of a mission text (0x0052ce67).
+	tString fn_0052d40e(const tString &aTag);
 	// HYPOTHESIS: 0x00522e1b loads this object into ecx before the call; the code returns ret 8.
 	int fn_0052dab9(int param_1, int param_2);
 	// HYPOTHESIS: reports an event of a kind (one bit, 0x8000 for the speed bar, 0x004c010b); six

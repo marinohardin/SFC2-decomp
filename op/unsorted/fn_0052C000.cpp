@@ -479,3 +479,87 @@ bool fn_0052cd0f_owner::fn_0052ce47(int a1)
 	}
 	return false;
 }
+
+// HYPOTHESIS: copies the text into the string at +0x58, with each tag between square brackets
+// replaced by the text 0x0052d40e gives for it.
+// FUNCTION: STARFLEETOP 0x0052ce67
+tString *tObject_0096ed60::fn_0052ce67(tString *aText)
+{
+	tString &result = *(tString *)((char *)this + 0x58);
+	result = "";
+
+	int length = aText->mStrLen();
+	int pos = 0;
+	while (pos < length)
+	{
+		int start = aText->find("[", pos);
+		int end = aText->find("]", pos);
+		if (start >= end)
+		{
+			result += aText->substr(pos, length - pos);
+			break;
+		}
+		if (pos < start)
+		{
+			result += aText->substr(pos, start - pos);
+		}
+		start++;
+		result += fn_0052d40e(aText->substr(start, end - start));
+		pos = end + 1;
+	}
+	return &result;
+}
+
+#include "Common/Settings.h"
+#include "unsorted/c_00692f60_Error.h"	// g_0083b344
+
+tSettings *fn_0040c868();
+extern char* g_0083e2ec[];
+
+// HYPOTHESIS: the name of a race as an adjective; the cartels (8 to 15) have their own. A __stdcall
+// free function; it could also be a member of a class that is not known, since no object is read.
+// FUNCTION: STARFLEETOP 0x0052cf9c
+tString __stdcall fn_0052cf9c(int aRace)
+{
+	tString text;
+	std::vector<std::string> names;
+
+	fn_0040c868()->GetList("RaceNames/FullEmpireNames", &names, 0);
+	if (names.size() > aRace)
+	{
+		text = g_0083e2ec[aRace];
+	}
+	else
+	{
+		text = g_0083b344;
+	}
+
+	switch (aRace)
+	{
+	case 8:
+		text = "Orion";
+		break;
+	case 9:
+		text = "Korgath";
+		break;
+	case 10:
+		text = "Prime";
+		break;
+	case 11:
+		text = "Tiger Heart";
+		break;
+	case 12:
+		text = "Beast Raiders";
+		break;
+	case 13:
+		text = "Syndicate";
+		break;
+	case 14:
+		text = "Wylde Fire";
+		break;
+	case 15:
+		text = "Camboro";
+		break;
+	}
+	return tString(text.mCharStr(0));
+}
