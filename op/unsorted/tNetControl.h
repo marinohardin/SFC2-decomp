@@ -62,13 +62,16 @@ public:
 	virtual int fn_vtbl_38( std::vector< c_0043127f_src * > *list, int a, int b );
 	virtual int fn_vtbl_3C();
 	virtual bool fn_vtbl_40();	// HYPOTHESIS: 0x00468c49 tests the result in al
-	virtual void fn_vtbl_44();
+	// HYPOTHESIS: argument types from fn_00433f5c's pushes only.
+	virtual int fn_vtbl_44( fn_0060f640_str *a, fn_0060f640_str *b );
 	// HYPOTHESIS: argument type unknown; passed through from fn_00433fca.
 	virtual void fn_vtbl_48( int a );
-	virtual void fn_vtbl_4C();
+	// HYPOTHESIS: argument types from fn_00433fdc's pushes only.
+	virtual void fn_vtbl_4C( int a, fn_0060f640_str *b );
 	virtual void fn_vtbl_50();
-	virtual void fn_vtbl_54();
-	virtual void fn_vtbl_58();
+	virtual void fn_vtbl_54( int a );	// HYPOTHESIS: fn_00434042 passes the local player's id
+	// HYPOTHESIS: argument types from fn_00433e51's pushes only.
+	virtual int fn_vtbl_58( fn_0060f640_str *a, fn_0060f640_str *b, fn_0060f640_str *c, bool *d, int e );
 	virtual void fn_vtbl_5C();
 	virtual int fn_vtbl_60( int a );	// HYPOTHESIS: fn_00433eb7 passes 0 or 1 and tests the result
 	virtual void fn_vtbl_64();
@@ -199,6 +202,9 @@ public:
 	int fn_00431c7f();	// HYPOTHESIS: 0x0047685b tests the result against zero
 	int fn_00431c79();	// HYPOTHESIS: 0x0047685b passes the result as the player number
 	bool fn_00433e51();	// HYPOTHESIS: returns a flag (0x0047ba63 tests al)
+	int fn_00433f5c( const char *a );	// HYPOTHESIS: argument and return types
+	void fn_00433fdc( int a, const char *b );	// HYPOTHESIS: argument types
+	void fn_00434042();
 	bool fn_00433eb7();	// HYPOTHESIS: returns a flag (0x00473e87 tests al)
 	// HYPOTHESIS: (message, command, destination, time); 0x00413541 passes 0.0 as the time.
 	void mQueueMsg(tNetMsg *aMsg, int aCommand, int aDestination, double aTime);

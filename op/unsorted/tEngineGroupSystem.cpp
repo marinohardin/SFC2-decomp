@@ -57,6 +57,20 @@ tEngineGroupSystem::~tEngineGroupSystem()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00439555
+tRepairableShipSystem* tEngineGroupSystem::fn_00439555(int param_1)
+{
+    switch (param_1)
+    {
+    default: return 0;
+    case 4: return field_64;
+    case 3: return field_68;
+    case 2: return field_60;
+    case 1: return field_5c;
+    case 0: return field_58;
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x00439588
 int tEngineGroupSystem::vfunction17()
 {

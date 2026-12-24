@@ -18,6 +18,10 @@ extern char g_008f5b88;
 extern bool g_008f5b89;	// HYPOTHESIS: set when a player's node changes; fn_00432470 clears it
 extern fn_0060f640_str g_008f5b2c;
 extern tOptex g_008fe8d8;
+// HYPOTHESIS: 0x0c apart, as g_008f5b2c, so taken to be the same string class.
+extern fn_0060f640_str g_008f5b08;
+extern fn_0060f640_str g_008f5b20;
+extern bool g_008f5b91;
 
 // FUNCTION: STARFLEETOP 0x00433b8b
 void tNetControl::fn_00433b8b( int aPlayer, tString aLine, bool aNoName, int aValue, tString *aText )
@@ -146,6 +150,25 @@ bool tNetControl::fn_00433dde()
 	return result;
 }
 
+// FUNCTION: STARFLEETOP 0x00433e51
+bool tNetControl::fn_00433e51()
+{
+	fn_00431917();
+	bool flag;
+	if( !field_8D00->fn_vtbl_58( &g_008f5b20, &g_008f5b2c, &g_008f5b08, &flag, 6 ) )
+	{
+		g_008f5b3c = 5;
+		if( flag )
+			g_008f5b80 |= 8;
+		else
+			g_008f5b80 |= 0x10;
+		g_008f5b80 |= 4;
+		g_008f5b91 = true;
+		return true;
+	}
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x00433eb7
 bool tNetControl::fn_00433eb7()
 {
@@ -175,8 +198,28 @@ void tNetControl::fn_00433f49( unsigned int n )
 		field_8CD4 = n;
 }
 
+// FUNCTION: STARFLEETOP 0x00433f5c
+int tNetControl::fn_00433f5c( const char *a )
+{
+	fn_0060f640_str first( "" );
+	fn_0060f640_str second( a );
+	return field_8D00->fn_vtbl_44( &second, &first );
+}
+
 // FUNCTION: STARFLEETOP 0x00433fca
 void tNetControl::fn_00433fca( int a )
 {
 	field_8D00->fn_vtbl_48( a );
+}
+
+// FUNCTION: STARFLEETOP 0x00433fdc
+void tNetControl::fn_00433fdc( int a, const char *b )
+{
+	{
+		fn_0060f640_str name( b );
+		field_8D00->fn_vtbl_4C( a, &name );
+	}
+	g_008fe8d8.Enter();
+	g_008f5b89 = true;
+	g_008fe8d8.Leave();
 }
