@@ -148,35 +148,34 @@ void fn_00424ea9_map::fn_00424ea9()
 	fNil = 0;
 }
 
-// HYPOTHESIS: the symbol table names this std::vector<tString>::~vector (elements of 0x28 bytes with a
-// virtual destructor); VC6 emits no out-of-line copy from a plain definition, so the layout is written out.
-struct fn_00424ee1_element
+// MATCH-ONLY: the library's destructor of std::vector<tString>, written out here so that it has
+// source lines in this unit.
+// FUNCTION: STARFLEETOP 0x00424ee1
+template<>
+std::vector<tString>::~vector()
 {
-	virtual ~fn_00424ee1_element();
-	char fPad[0x24];
-};
-
-struct fn_00424ee1_vector
-{
-	void fn_00424ee1();
-
-	char fPad[4];
-	fn_00424ee1_element* fFirst;
-	fn_00424ee1_element* fLast;
-	fn_00424ee1_element* fEnd;
-};
-
-// Unclaimed: the symbol is std::vector<tString>::~vector, which this reduced layout does not produce
-void fn_00424ee1_vector::fn_00424ee1()
-{
-	fn_00424ee1_element* last = fLast;
-	for (fn_00424ee1_element* p = fFirst; p != last; ++p)
-		p->~fn_00424ee1_element();
-	operator delete(fFirst);
-	fFirst = 0;
-	fLast = 0;
-	fEnd = 0;
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The tree of unsorted/fn_00425000.cpp, for its fn_004250ee; empty lines keep the line numbers.
 #include "unsorted/fn_00425066_tree.h"
@@ -203,3 +202,12 @@ fn_00424ea9_map::iterator fn_00424ea9_map::fn_00424f9b(iterator first, iterator 
 		return iterator(fHead->left);
 	}
 }
+
+// MATCH-ONLY: exists only to make this unit emit the destructor of 0x00424ee1 out of line; not a
+// function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_00424ee1( std::vector<tString> *v )
+{
+	v->~vector();
+}
+#pragma inline_depth()
