@@ -212,3 +212,43 @@ void tInfoCtlrS::fn_005d1ca5( char* buffer, int length )
 	}
 	guard.Leave();
 }
+
+#include "unsorted/fn_0043bb8a_owner.h"
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_0053f25c_owner.h"
+#include "unsorted/fn_0054a6d1_owner.h"
+#include "unsorted/fn_0054a771_owner.h"
+#include "unsorted/fn_0054a7d1_owner.h"
+#include "unsorted/tClientCharacter.h"
+#include "unsorted/tShip.h"
+#include "unsorted/tSpecEntry.h"
+
+// Answers a server query: writes the info keys into the buffer.
+// HYPOTHESIS: the casts. Every getter is called on the campaign info at +0x30; one whose code is
+// shared with another class's getter is claimed under that class, and three of those return a
+// text member by its address.
+// FUNCTION: STARFLEETOP 0x005d1ea0
+void tInfoCtlrS::fn_005d1ea0( char* buffer, int length )
+{
+	tOptex::tGuard guard( &m198 );
+
+	{
+		std::stringstream stream;
+		fn_00404e8a( fn_00404e8a( fn_00404e8a( fn_00404e8a( fn_00404e8a( fn_00404e8a(
+			stream << "\\hostname\\", (const std::string&)( (tShip*)&m30 )->fn_0055658b() )
+			<< "\\hostport\\" << m24
+			<< "\\mapname\\", ( (fn_0054a6d1_owner*)&m30 )->fn_0054a6d1() )
+			<< "\\gametype\\", *(std::string*)( (fn_0053f25c_owner*)&m30 )->fn_0053f25c() )
+			<< "\\maxnumplayers\\" << (long)( (tObject_00543551*)&m30 )->fn_0054a61d()
+			<< "\\numplayers\\" << (long)( (tObject_00543551*)&m30 )->fn_0054a8c8()
+			<< "\\maxnumloggedonplayers\\" << (long)( (fn_005430ad_owner*)&m30 )->fn_00543514()
+			<< "\\numloggedonplayers\\" << (long)( (fn_0043bb8a_owner*)&m30 )->fn_0043bb8a()
+			<< "\\gamemode\\", ( (fn_0054a771_owner*)&m30 )->fn_0054a771() )
+			<< "\\racelist\\", ( (fn_0054a7d1_owner*)&m30 )->fn_0054a7d1() )
+			<< "\\password\\", *(std::string*)( (tSpecEntry*)&m30 )->fn_0054a889() )
+			<< "\\maxloggedonplayers\\" << (long)( (fn_005430ad_owner*)&m30 )->fn_00543514();
+
+		strncpy( buffer, stream.str().c_str(), min( length, stream.str().size() + 1 ) );
+	}
+	guard.Leave();
+}

@@ -220,17 +220,17 @@ template<> inline std::string& std::string::append( const char* _S, size_type _M
 	return (*this);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a6d1_owner
-{
-public:
-	std::string fn_0054a6d1();
+// The class is in the header below; empty lines keep the line numbers.
+#include "unsorted/fn_0054a6d1_owner.h"
 
-	char	pad00[0x68];
-	std::string	m_68;
-	std::string	m_78;
-	std::string	m_88;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054a6d1
 std::string fn_0054a6d1_owner::fn_0054a6d1()
@@ -238,12 +238,12 @@ std::string fn_0054a6d1_owner::fn_0054a6d1()
 	return m_68 + " " + m_78 + " " + m_88;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a771_owner
-{
-public:
-	const std::string & fn_0054a771();
-};
+// The class is in the header below; empty lines keep the line numbers.
+#include "unsorted/fn_0054a771_owner.h"
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054a771
 const std::string & fn_0054a771_owner::fn_0054a771()
@@ -252,15 +252,15 @@ const std::string & fn_0054a771_owner::fn_0054a771()
 	return s;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a7d1_owner
-{
-public:
-	std::string fn_0054a7d1();
+// The class is in the header below; empty lines keep the line numbers.
+#include "unsorted/fn_0054a7d1_owner.h"
 
-	char	pad00[0xa8];
-	std::vector<int>	m_a8;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054a7d1
 std::string fn_0054a7d1_owner::fn_0054a7d1()
