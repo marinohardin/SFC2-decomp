@@ -174,20 +174,19 @@ fn_006d3b10_tree::_Pairib fn_006d3b10_tree::fn_006d2bf0(const value_type& _V)
 
 // HYPOTHESIS: the library's single-element tree erase, for a set of the element above; the
 // original's key and compare are not shown by the erase.
-typedef std::set<tElement_006dbc40>::_Imp fn_006d2e00_tree;
+#include "unsorted/fn_006d2e00_tree.h"
 
-// MATCH-ONLY: its iterator's _Inc, by the shared copy the original calls.
-template<> inline void fn_006d2e00_tree::iterator::_Inc()
-{
-	( (fn_006dc680_tree::iterator *)this )->_Inc();
-}
 
-// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+
+
+
+
+
 // HYPOTHESIS: not exact in the rebalancing loop only: after the test of the right sibling's two
 // children the original falls into the rotation (0x006d2fd1) and jumps to the recolouring it shares
 // with the other side (0x006d307c); VC6 places the rotation after the loop here.
 // FUNCTION: STARFLEETOP 0x006d2e00
-template<> fn_006d2e00_tree::iterator fn_006d2e00_tree::erase( iterator _P )
+fn_006d2e00_Tree::iterator fn_006d2e00_Tree::fn_006d2e00( iterator _P )
 {
 	_Nodeptr _X;
 	_Nodeptr _Y = ( _P++ )._Mynode();

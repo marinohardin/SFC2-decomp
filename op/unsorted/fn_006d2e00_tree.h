@@ -27,7 +27,13 @@ template<> inline void fn_006d2e00_tree::iterator::_Inc()
 {
 	( (fn_006dc680_tree::iterator *)this )->_Inc();
 }
-template<> fn_006d2e00_tree::iterator fn_006d2e00_tree::erase( iterator _P );
+// MATCH-ONLY: the library's single-element erase, a member of a derived class so that only the unit
+// that claims it emits a copy.
+class fn_006d2e00_Tree : public fn_006d2e00_tree
+{
+public:
+	iterator fn_006d2e00( iterator _P );
+};
 
 // HYPOTHESIS: the tree 0x006d34a0 erases one element of, as above.
 // MATCH-ONLY: its iterator's _Inc, by the shared copy the original calls.
