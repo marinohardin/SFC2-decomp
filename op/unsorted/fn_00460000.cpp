@@ -773,27 +773,27 @@ void fn_00460b73_class::push_back(const fn_0045e63a_record &_X)
     insert(end(), 1, _X);
 }
 
-// HYPOTHESIS: 0x00460c1d is the library's vector destructor for 364-byte elements whose
-// destructor is 0x005db882; the element type is not identified.
-class fn_005db882_object
-{
-public:
-    ~fn_005db882_object();
+// The class of 0x00460c1d and its element; empty lines keep the line numbers.
+#include "unsorted/fn_00460c1d_class.h"
 
-    char pad_000[0x16c];
-};
 
-class fn_00460c1d_class
-{
-public:
-    ~fn_00460c1d_class();
-    void _Destroy(fn_005db882_object *_F, fn_005db882_object *_L);
 
-    std::allocator<fn_005db882_object> allocator;
-    fn_005db882_object *_First;
-    fn_005db882_object *_Last;
-    fn_005db882_object *_End;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 inline void fn_00460c1d_class::_Destroy(fn_005db882_object *_F, fn_005db882_object *_L)
 {

@@ -11,15 +11,15 @@
 #include "Common/DynamicAllocator.h"
 #include "unsorted/tCampaignInfo.h"
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a068_owner
-{
-public:
-	void fn_0054a068(int a1);
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_0054a068_owner.h"
 
-	char	pad00[0x138];
-	int	m_138;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054a068
 void fn_0054a068_owner::fn_0054a068(int a1)
@@ -70,15 +70,15 @@ bool fn_0054a637_owner::fn_0054a637()
 	return m_138 < m_13c;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a64b_owner
-{
-public:
-	void fn_0054a64b(int a1);
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_0054a64b_owner.h"
 
-	char	pad00[0x144];
-	int	m_144;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054a64b
 void fn_0054a64b_owner::fn_0054a64b(int a1)
@@ -86,15 +86,15 @@ void fn_0054a64b_owner::fn_0054a64b(int a1)
 	m_144 = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a658_owner
-{
-public:
-	void fn_0054a658(const std::string & a1);
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_0054a658_owner.h"
 
-	char	pad00[0x148];
-	std::string	m_148;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054a658
 void fn_0054a658_owner::fn_0054a658(const std::string & a1)
@@ -102,15 +102,15 @@ void fn_0054a658_owner::fn_0054a658(const std::string & a1)
 	m_148 = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a672_owner
-{
-public:
-	void fn_0054a672(const std::string & a1);
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_0054a672_owner.h"
 
-	char	pad00[0x158];
-	std::string	m_158;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054a672
 void fn_0054a672_owner::fn_0054a672(const std::string & a1)

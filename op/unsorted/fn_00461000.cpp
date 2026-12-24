@@ -51,12 +51,12 @@ tAccessPointer_004612c8::~tAccessPointer_004612c8()
 
 #include "Common/Callback.h"
 
-// Names from RTTI (the vftable at 0x0079e91c). Only a reference to tServerInfo is needed here.
-class tServerListAquisition
-{
-public:
-	class tServerInfo;
-};
+// Only a reference to tServerInfo is needed here; empty lines keep the line numbers.
+#include "unsorted/tServerListAquisition.h"
+
+
+
+
 
 #include "Common/MemberCallback.h"
 

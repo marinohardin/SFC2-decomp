@@ -3,9 +3,73 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <new>
+
 #include "unsorted/fn_005ea9ce_pred.h"
+#include "unsorted/tMetaMapControl.h"
 
 // FUNCTION: STARFLEETOP 0x005e4cc3
 fn_005ea9ce_pred::fn_005ea9ce_pred( const fn_005ea9ce_elem& elem ) : m_00( elem )
 {
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit tMetaMapSprite's implicit copy constructor
+// (0x005e4d1c).
+void fn_005e4d1c_use( tMetaMapSprite* p, const tMetaMapSprite& sprite )
+{
+	new ((void*)p) tMetaMapSprite( sprite );
+}
+
+// The copy constructor is implicit: it stores the vftable after the members.
+// FUNCTION: STARFLEETOP 0x005e4d1c ??0tMetaMapSprite@@QAE@ABV0@@Z
+
+#include <map>
+#include "Common/MemberCallback.h"
+#include "unsorted/tAddressMgr.h"
+#include "unsorted/tMetaClientMapPanel.h"
+#include "unsorted/tMetaClientMapPanel_Delete.h"
+
+// HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
+tThreadState *fn_005d4c97();
+
+// Specialized in unsorted/fn_005E8000.cpp (0x005e8f2d).
+template<> tHexPoint& std::map<int, tHexPoint>::operator[]( const int& _Kv );
+
+// The SDK's template constructor, which Common/MemberCallback.h leaves to the units that
+// instantiate it.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// HYPOTHESIS: the third wrapper holds the same kind of vector as the second; 0x005e6469 calls the
+// folded push_back on it.
+// FUNCTION: STARFLEETOP 0x005e4dec
+tMetaClientMapPanel::tMetaClientMapPanel() :
+	field_d8( tAddressMgr::Instance()->GetMapRelayAddress() ),
+	field_dc( fn_005d4c97()->DefaultThreadObjectUse() ),
+	field_144( new std::vector< tMetaMapNormalHex > ),
+	field_15c( new std::vector< fn_005ea9ce_elem > ),
+	field_174( (fn_005e907e_object*) new std::vector< fn_005ea9ce_elem > ),
+	field_18c( true ),
+	fField_18d( false ),
+	field_190( 0 ),
+	field_194( 0 ),
+	field_1a0( 1 ),
+	field_1cc( false )
+{
+	typedef tMemberCallback< tMetaClientMapPanel, nSwitch::tAddress::tStatusChangeInfo > tStatusCallback;
+
+	field_fc.field_24.fn_005e8e55( field_1a0 );
+	fn_005e8c29( tRect( 0, 0, 522, 342 ) );
+	field_f0 = new tStatusCallback( this, reinterpret_cast< tStatusCallback::iMemberFunction >( &tMetaClientMapPanel::fn_005e78c6 ) );
+	field_f4 = field_d8->fn_00717bf0( field_f0, true );
+
+	tHexPoint origin( 0, 0 );
+	std::map< int, tHexPoint >& points = *(std::map< int, tHexPoint >*) &field_1a4;
+	points[ 0 ] = origin;
+	points[ 1 ] = origin;
+	points[ 2 ] = origin;
+	fn_005e6091();
 }

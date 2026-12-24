@@ -170,10 +170,13 @@ struct fn_0060abb1_vector {
     fn_0060b3b0_element *m_end;
 };
 
-// HYPOTHESIS: the object tPanelMgr::fn_0060a500 returns; only its test 0x005ed4ad is known.
+// HYPOTHESIS: the object tPanelMgr::fn_0060a500 returns; only its tests 0x005ed4ad and 0x005ed4b8
+// and 0x005ed50e, to which the map panel (0x005e7d80) passes -1 and 0, are known.
 class fn_005ed4ad_object {
 public:
     bool fn_005ed4ad();
+    bool fn_005ed4b8();
+    void fn_005ed50e(int param_1, int param_2);
 };
 
 // HYPOTHESIS: a 32-byte message that fn_0046aa10 fills in: an id, one parameter, and six more

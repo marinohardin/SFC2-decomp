@@ -43,10 +43,10 @@ inline tOptex::~tOptex() throw()
 #include "unsorted/tDynamicMemoryFreeList.h"
 #include "unsorted/tObject_005ea7f8.h"
 #include "unsorted/tObject_005ea858.h"
-// MATCH-ONLY: the wrappers' Delete is claimed on the classes of unsorted/fn_005EA000.cpp; the linker folded the last two instances into one.
-template<> inline void tSingleAccessWrapper< std::vector< tMetaMapNormalHex > >::Delete() { ( (tObject_005ea7f8*) this )->fn_005ea827(); }
-template<> inline void tSingleAccessWrapper< std::vector< fn_005ea9ce_elem > >::Delete() { ( (tObject_005ea858*) this )->fn_005ea887(); }
-template<> inline void tSingleAccessWrapper< fn_005e907e_object >::Delete() { ( (tObject_005ea858*) this )->fn_005ea887(); }
+#include "unsorted/tMetaClientMapPanel_Delete.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+// MATCH-ONLY: the wrappers' Delete is in the first header; the cast below names the folded Done (0x005f4352) by its one symbol, as unsorted/fn_0042C000.cpp does.
+template<> inline tAccessPointer< std::vector< fn_005ea9ce_elem >, tSingleAccessWrapper< std::vector< fn_005ea9ce_elem > > >::~tAccessPointer() { reinterpret_cast<tAccessPointer_0060422e*>( this )->Done(); } template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer() { reinterpret_cast<tAccessPointer_0060422e*>( this )->Done(); }
 void fn_004d3306( long arg1 );
 extern const char* g_00876330;
 // MATCH-ONLY: 0x005e6091 below calls the base's slots 16 and 17 by these names.
@@ -410,6 +410,25 @@ void tMetaClientMapPanel::fn_005e62c4( const fn_005ea9ce_elem& entry )
 	list.Done();
 }
 
+#line 414
+// HYPOTHESIS: removes the entries of the vector at +0x15c that have the position, the word at +0x4c
+// and the type (+0x14) of the one given.
+// FUNCTION: STARFLEETOP 0x005e63bd
+void tMetaClientMapPanel::fn_005e63bd( const fn_005ea9ce_elem& entry )
+{
+	tSingleAccessWrapper< std::vector< fn_005ea9ce_elem > >::iPtr list = field_fc.field_60.Lock();
+
+	std::vector< fn_005ea9ce_elem >::iterator it = ( *list ).begin();
+	while( it != ( *list ).end() )
+	{
+		if( ( (const tHexPoint*) ( entry.m_14 + 0x18 - 0x14 ) )->fn_005b69e9( *(const tHexPoint*) ( it->m_14 + 0x18 - 0x14 ) )
+			&& entry.m_4c == it->m_4c && *(const int*) entry.m_14 == *(const int*) it->m_14 )
+			it = ( *list ).erase( it );
+		else
+			++it;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005e6469
 void tMetaClientMapPanel::fn_005e6469( long arg )
 {
@@ -568,6 +587,86 @@ void tMetaClientMapPanel::fn_005e6a41()
 	list.Done();
 }
 
+#include "unsorted/fn_004232aa_List.h"
+#include "unsorted/fn_0042b270_tree.h"
+#include "unsorted/fn_005e89fd_panel.h"
+#include "unsorted/fn_005e8fd2_vector.h"
+long __fastcall fn_005e8efa( void* self );
+void __stdcall fn_005e8be0( std::map< std::pair< int, int >, bool >* known, char* record );
+// MATCH-ONLY: the destructor of the map 0x0042ac56 returns is claimed as a member of fn_0042b270_tree.
+typedef std::map< std::pair< int, int >, tHexPoint >::_Imp fn_005e6aeb_tree;
+template<> inline fn_005e6aeb_tree::~_Tree() { ( (fn_0042b270_tree*) this )->fn_0042b077(); }
+
+// HYPOTHESIS: fills the list with the hexes the viewport shows, one more on each side where the map
+// goes on; param_1 is the address of the area to draw in. The results of the two calls on the
+// layout at +0x120 are not used.
+// FUNCTION: STARFLEETOP 0x005e6aeb
+void tMetaClientMapPanel::fn_005e6aeb( int param_1, std::vector<tMetaMapNormalHex>& list )
+{
+	tOptex::tGuard guard( &field_dc );
+
+	list.erase( list.begin(), list.end() );
+	std::map< std::pair< int, int >, tHexPoint > known = ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042ac56();
+	tSingleAccessWrapper< std::vector< tMetaMapNormalHex > >::iPtr hexes = field_fc.field_48.Lock();
+
+	( (fn_004232aa_List*) &field_fc.field_24 )->fn_00423402();
+	::fn_005e8efa( &field_fc.field_24 );
+	fn_005e8c29( *(const tRect*) param_1 );
+
+	int count = ( *hexes ).size();
+	int left = field_fc.fn_005e8efe();
+	int right = left + (int) ( (fn_004232aa_List*) &field_fc )->fn_00423402();
+	int top = field_fc.fn_0055f269();
+	int bottom = top + ::fn_005e8efa( &field_fc );
+	if( left > 0 )
+	{
+		left--;
+		right++;
+	}
+	if( right < field_190 )
+		right++;
+	if( top > 0 )
+	{
+		top--;
+		bottom++;
+	}
+	if( bottom < field_194 )
+		bottom++;
+
+	int index = top * field_190 + left;
+	if( ( *hexes ).size() > 0 )
+	{
+		for( int y = top; y < bottom; y++ )
+		{
+			for( int x = left; x < right; x++ )
+			{
+				tMetaMapNormalHex hex( *(const tMetaMapNormalHex*) ( (fn_005e8fd2_vector*) &*hexes )->fn_005e8fd2( index ) );
+				tPoint point = ( (fn_005e89fd_panel*) this )->fn_005e89fd( hex.field_18 );
+				hex.fn_005e4882( point );
+				*(tPoint*) &hex.field_2c = point;
+				if( hex.field_18.fn_005b69e9( field_1d0 ) )
+					hex.field_40 = true;
+				// MATCH-ONLY: the original loads this into ecx for the call to 0x005e8be0, which ignores it.
+				union
+				{
+					void (__stdcall *plain)( std::map< std::pair< int, int >, bool >*, char* );
+					void (tMetaClientMapPanel::*member)( std::map< std::pair< int, int >, bool >*, char* );
+				} mark;
+				mark.plain = fn_005e8be0;
+				( this->*mark.member )( (std::map< std::pair< int, int >, bool >*) &known, (char*) &hex );
+				list.push_back( hex );
+				index++;
+				if( index >= count )
+					break;
+			}
+			index += field_190 - right + left;
+			if( index >= count )
+				break;
+		}
+	}
+	hexes.Done();
+}
+
 #include "unsorted/tMetaMapNormalHex.h"
 
 // FUNCTION: STARFLEETOP 0x005e6d7c
@@ -590,6 +689,74 @@ public:
 	float y;
 };
 
+#include "unsorted/fn_005eae60_owner.h"
+#include "unsorted/fn_005eae6a_owner.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
+
+// HYPOTHESIS: places the movement arrow: at the screen position of its first hex (+0x18), moved
+// towards the edge of the cell that faces its second (+0x2c), with the number of that edge.
+// MATCH-ONLY: the casts reach the folded or unnamed getters under the symbols the table has.
+// FUNCTION: STARFLEETOP 0x005e7539
+void tMetaClientMapPanel::fn_005e7539( const tRect* area, tMovementArrow* object )
+{
+	tOptex::tGuard guard( &field_dc );
+
+	int width = (int) ( (fn_004232aa_List*) &field_fc.field_24 )->fn_00423402();
+	int height = ::fn_005e8efa( &field_fc.field_24 );
+	fn_005e8c29( *area );
+
+	tPoint start = ( (fn_005e89fd_panel*) this )->fn_005e89fd( (const tHexPoint&) ( (const nStoredProcedureArguments::tGetCharactersRequest*) object )->fn_0055e877() );
+	object->fn_005eae72( start );
+	tPoint from = object->fn_005eae6e();
+	tPoint to = ( (fn_005e89fd_panel*) this )->fn_005e89fd( *(const tHexPoint*) ( (fn_005eae6a_owner*) object )->fn_005eae6a() );
+
+	fn_005e7744_vector direction;
+	direction.x = (float)( from.x - to.x );
+	direction.y = (float)( from.y - to.y );
+	direction.fn_005e7744();
+
+	int edge;
+	int dx = 0;
+	int dy = 0;
+	if( direction.x == 0.0f && direction.y == 1.0f )
+	{
+		edge = 0;
+		dy = height / -2;
+	}
+	else if( direction.x == 0.0f && direction.y == -1.0f )
+	{
+		edge = 3;
+		dy = height / 2;
+	}
+	else if( direction.x < 0.0f && direction.y > 0.0f )
+	{
+		edge = 1;
+		dy = height / -4;
+		dx = width / 2;
+	}
+	else if( direction.x < 0.0f && direction.y < 0.0f )
+	{
+		edge = 2;
+		dy = height / 4;
+		dx = width / 2;
+	}
+	else if( direction.x > 0.0f && direction.y < 0.0f )
+	{
+		edge = 4;
+		dy = height / 4;
+		dx = width / -2;
+	}
+	else if( direction.x > 0.0f && direction.y > 0.0f )
+	{
+		edge = 5;
+		dy = height / -4;
+		dx = width / -2;
+	}
+
+	object->fn_005eae72( tPoint( object->fn_005eae6e().x + dx, object->fn_005eae6e().y + dy ) );
+	( (fn_005eae60_owner*) object )->fn_005eae60( edge );
+}
+
 // FUNCTION: STARFLEETOP 0x005e7744
 void fn_005e7744_vector::fn_005e7744()
 {
@@ -597,6 +764,35 @@ void fn_005e7744_vector::fn_005e7744()
 	length = sqrt( length );
 	x = (float)( x / length );
 	y = (float)( y / length );
+}
+
+// HYPOTHESIS: scrolls the viewport one hex in the direction given; the four shorts at +0x198 are
+// read as the limits of its corner.
+// FUNCTION: STARFLEETOP 0x005e7778
+void tMetaClientMapPanel::fn_005e7778( int param_1, const tRect* area )
+{
+	tOptex::tGuard guard( &field_dc );
+
+	fn_005e8c29( *area );
+	tHexPoint corner( field_fc.fn_0058c2e1() );
+	corner = fn_005e8acc( corner );
+	const tRect* limits = (const tRect*) field_198;
+	switch( param_1 )
+	{
+	case 2:
+		corner.fn_005b6b81( corner.fn_005e8f21() + 1 < limits->bottom ? corner.fn_005e8f21() + 1 : limits->bottom );
+		break;
+	case 1:
+		corner.fn_005b6b75( corner.fn_0055f269() - 1 > limits->left ? corner.fn_0055f269() - 1 : limits->left );
+		break;
+	case 0:
+		corner.fn_005b6b75( corner.fn_0055f269() + 1 < limits->right ? corner.fn_0055f269() + 1 : limits->right );
+		break;
+	case 3:
+		corner.fn_005b6b81( corner.fn_005e8f21() - 1 > limits->top ? corner.fn_005e8f21() - 1 : limits->top );
+		break;
+	}
+	field_fc.fn_0054b6cf( (long) &corner );
 }
 
 // HYPOTHESIS: the object the smart pointer holds; a 0xc byte base, then its reference count.
@@ -617,4 +813,170 @@ void tMetaClientMapPanel::fn_005e78c6( tSmartPtr< fn_005e78c6_object > object, i
 	{
 		field_18d[ 0 ] = 0;
 	}
+}
+
+#include "unsorted/fn_005e89fd_layout.h"
+long __fastcall fn_005c7fb7( class tCurrentTime* param_1 );
+int fn_005e4a3c();
+int fn_005e4a4d();
+
+// HYPOTHESIS: the hex under a point of the screen, or (-1, -1): x is the address of the point, y is
+// not used and arg is the address of a hex that receives the one found, or 0.
+// FUNCTION: STARFLEETOP 0x005e7925
+tHexPoint tMetaClientMapPanel::fn_005e7925( long x, long y, int arg )
+{
+	tOptex::tGuard guard( &field_dc );
+	tHexPoint result;
+	const tPoint* point = (const tPoint*) x;
+
+	// MATCH-ONLY: the original loads the queue into ecx for these two calls; both are claimed as free
+	// functions, which ignore it.
+	union tOrigin
+	{
+		int (*plain)();
+		int (tMetaClientMapQueue::*member)();
+	};
+	tOrigin left;
+	tOrigin top;
+	left.plain = fn_005e4a3c;
+	top.plain = fn_005e4a4d;
+	if( point->x < ( field_fc.*left.member )() || point->y < ( field_fc.*top.member )()
+		|| point->x > ( field_fc.*left.member )() + 521 || point->y > ( field_fc.*top.member )() + 341 )
+		return result;
+
+	// MATCH-ONLY: the casts reach the layout's folded getters under the symbols the table has.
+	tMetaClientMapQueue* layout = (tMetaClientMapQueue*) &field_fc.field_24;
+	int height = ::fn_005e8efa( layout );
+	int width = layout->fn_005e8efe();
+	int half = layout->fn_0055f269();
+	int side = ( (const tHexPoint*) layout )->fn_005e8f21();
+	int columns = fn_005e5dde();
+	int rows = fn_005e5e01();
+	tHexPoint corner( field_fc.fn_0058c2e1() );
+	tPoint cell;
+	cell.x = corner.fn_0055f269() * width + point->x - fn_005c7fb7( (tCurrentTime*) layout );
+	cell.y = corner.fn_005e8f21() * height + point->y - ( (fn_005e89fd_layout*) layout )->fn_005e8f29();
+	if( cell.x < 0 || cell.y < 0 || cell.x > columns * width + side * 2 || cell.y > rows * height + half )
+		return result;
+
+	result.fn_005b6b75( ( cell.x - side ) / width );
+	bool odd = ( result.fn_0055f269() & 1 ) != 0;
+	if( odd )
+		cell.y -= half;
+	if( cell.y >= 0 && cell.y <= rows * height )
+	{
+		result.fn_005b6b81( cell.y / height );
+		int dx = cell.x - result.fn_0055f269() * width;
+		int dy = cell.y - result.fn_005e8f21() * height;
+		int edge = side * 2;
+		float slope = (float) half / (float) edge;
+		if( dx < edge )
+		{
+			if( dy < half - dx * slope )
+			{
+				result.fn_005b6b75( result.fn_0055f269() - 1 );
+				if( !odd )
+					result.fn_005b6b81( result.fn_005e8f21() - 1 );
+			}
+			else if( dy > half + dx * slope )
+			{
+				result.fn_005b6b75( result.fn_0055f269() - 1 );
+				if( odd )
+					result.fn_005b6b81( result.fn_005e8f21() + 1 );
+			}
+		}
+		else if( dx > edge * 3 )
+		{
+			if( dy < half + ( dx - edge * 4 ) * slope )
+			{
+				result.fn_005b6b75( result.fn_0055f269() + 1 );
+				if( !odd )
+					result.fn_005b6b81( result.fn_005e8f21() - 1 );
+			}
+			else if( dy > half - ( dx - edge * 4 ) * slope )
+			{
+				result.fn_005b6b75( result.fn_0055f269() + 1 );
+				if( odd )
+					result.fn_005b6b81( result.fn_005e8f21() + 1 );
+			}
+		}
+
+		if( arg != 0 )
+		{
+			tSingleAccessWrapper< std::vector< tMetaMapNormalHex > >::iPtr hexes = field_144.Lock();
+			int index = result.fn_005e8f21() * field_190 + result.fn_0055f269();
+			if( index > -1 && index < ( *hexes ).size() )
+				( (tMetaMapNormalHex*) arg )->fn_005e7cf6( *(const tMetaMapNormalHex*) ( (fn_005e8fd2_vector*) &*hexes )->fn_005e8fd2( index ) );
+			hexes.Done();
+		}
+	}
+	else
+		result.fn_005b6b62( -1, -1 );
+	return result;
+}
+
+#line 919 "MetaViewPortHandler.cpp"
+// HYPOTHESIS: the assignment operator, written out: the point at +0x2c is copied as one dword,
+// which the class's two shorts do not give in an implicit one.
+// FUNCTION: STARFLEETOP 0x005e7d1d
+tMetaMapSprite& tMetaMapSprite::operator=( const tMetaMapSprite& other )
+{
+	field_4 = other.field_4;
+	field_14 = other.field_14;
+	field_18 = other.field_18;
+	*(long*)&field_2c = *(const long*)&other.field_2c;
+	field_30 = other.field_30;
+	field_34 = other.field_34;
+	field_38 = other.field_38;
+	field_3c = other.field_3c;
+	field_40 = other.field_40;
+	field_44 = other.field_44;
+	field_48 = other.field_48;
+	return *this;
+}
+
+// MATCH-ONLY: only 0x005e6091 above needs these names; tPanelMgr.h declares slots of its own.
+#undef vfunction16
+#undef vfunction17
+#include "unsorted/fn_0042a3f3_object.h"
+#include "unsorted/fn_005eb3c5_class.h"
+#include "unsorted/fn_005ed4c3_owner.h"
+#include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/tPanelMgr.h"
+#include "Switch/Switch.h"
+
+// MATCH-ONLY: inline as in unsorted/tMetaMapControl.cpp, which claims its out-of-line copy (0x005e41b6).
+inline fn_005eb3c5_class::~fn_005eb3c5_class()
+{
+}
+
+// HYPOTHESIS: shows the move to the hex and asks the map server for it, unless the mission panel or
+// the character refuses one now or the character is there already.
+// FUNCTION: STARFLEETOP 0x005e7d80
+void tMetaClientMapPanel::fn_005e7d80( const tHexPoint& position )
+{
+	// MATCH-ONLY: 0x0042a3f3 is claimed as void, but this caller tests what it leaves in al.
+	bool (fn_0042a3f3_object::*test)() = (bool (fn_0042a3f3_object::*)()) &fn_0042a3f3_object::FUN_0042a3f3;
+	fn_0042a480_object& character = *gObject_0092deb4->fn_004d16b2();
+
+	if( ( (fn_005ed4c3_owner*) ( (tPanelMgr*) fn_00607d61() )->fn_0060a500() )->fn_005ed4c3() )
+		return;
+	if( ( ( (fn_0042a3f3_object*) &character )->*test )() )
+		return;
+	bool same = character.FUN_0042abe4().fn_005b69e9( position );
+	if( same )
+		return;
+
+	fn_005eb3c5_class move( 0, fn_005e5d7a(), position, 120000 );
+	fn_005e5ae0( (long) &move );
+	if( !( (tPanelMgr*) fn_00607d61() )->fn_0060a500()->fn_005ed4b8() )
+		( (tPanelMgr*) fn_00607d61() )->fn_0060a500()->fn_005ed50e( -1, 0 );
+
+	nStoredProcedureArguments::tMetaMapMoveRequest request( fMyAddress, 0, character.FUN_0042a9ba(), position, 0 );
+	// The member's name is from the validate text; the class still declares it as field_d8.
+	tSmartPtr< nSwitch::tAddress >& fMapRelayID = field_d8;
+#line 1833
+	validate( fMapRelayID );
+#line 981 "MetaViewPortHandler.cpp"
+	( (nSwitch::tSwitch*) field_cc )->fn_00714020( fMapRelayID, 6, &request );
 }

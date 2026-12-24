@@ -19,6 +19,7 @@ public:
 	// +0x8) and pushes "Empires View" and "Cartels View" (push_back 0x00424f16).
 	std::vector<tString> *fn_0055e60f();
 	void fn_0060a672();
+	void fn_0060a4b8( const std::string& message, long param_2 );
 };
 
 fn_0060a54d_class *fn_00607d61();

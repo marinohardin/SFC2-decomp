@@ -10,6 +10,8 @@
 #include "Common/DataStore/Streamable.h"
 #include "Common/SmartPtr.h"
 
+template< typename tnResult > class tCallback;
+
 namespace nSwitch
 {
 
@@ -41,6 +43,11 @@ namespace nSwitch
 		// HYPOTHESIS: 0x00717d90, called with the number a procedure keeps for the callback it
 		// registered with the address (-1 for none), when the procedure is destroyed.
 		void fn_00717d90( int32 param_1 );
+		// HYPOTHESIS: 0x00717950, tested by the map panel (0x005e64ea).
+		bool fn_00717950();
+		// HYPOTHESIS: 0x00717bf0 registers a callback for the address's status changes and
+		// returns its number; the map panel's constructor (0x005e4dec) passes true.
+		int32 fn_00717bf0( tCallback< tStatusChangeInfo >* callback, bool param_2 );
 
 	protected:
 		// HYPOTHESIS: the object is 0x48 bytes (the push matched mission response allocates that

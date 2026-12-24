@@ -3,28 +3,73 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: a second copy of basic_string<char>::_Grow, calling its own _Copy (0x005da242). A
-// reduced stand-in of the standard class keeps the call to _Tidy (0x005da20a) under its name.
+// HYPOTHESIS: a second copy of the basic_string<char> members, whose traits copy character by
+// character and whose _Grow calls its own _Copy (0x005da242). A reduced stand-in of the standard
+// class keeps the call to _Tidy (0x005da20a) under its name.
+void operator delete(void*);
+
 namespace std
 {
 	void _Xlen();
-	template <class T> struct char_traits;
-	template <class T> class allocator;
+	template <class T> struct char_traits
+	{
+		static void copy(T* _X, const T* _Y, unsigned int _N)
+		{
+			for (; 0 < _N; --_N, ++_X, ++_Y)
+				*_X = *_Y;
+		}
+	};
+	template <class T> class allocator
+	{
+	public:
+		void deallocate(void* _P, unsigned int) { operator delete(_P); }
+	};
 	template <class C, class Tr, class A> class basic_string
 	{
 	public:
+		basic_string& fn_005da0ed(const C* _S, unsigned int _M);
+		basic_string& fn_005da143(const C* _S, unsigned int _N);
 		bool fn_005da180(unsigned int _N, bool _Trim);
 	private:
-		void fn_005da242(unsigned int _N);
 		void _Tidy(bool _Built);
+		void fn_005da242(unsigned int _N);
 		unsigned int max_size() const { return (unsigned int)-3; }
 		void _Eos(unsigned int _N) { _Ptr[_Len = _N] = 0; }
+		unsigned char& _Refcnt(const C* _U) { return (((unsigned char*)_U)[-1]); }
 
-		char _Al;
-		char* _Ptr;
+		A _Al;
+		C* _Ptr;
 		unsigned int _Len;
 		unsigned int _Res;
 	};
+}
+
+// HYPOTHESIS: this copy's npos; it is not the one of std::string (0x00795648).
+extern const unsigned int g_007b4be8;
+
+// FUNCTION: STARFLEETOP 0x005da0ed
+std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_005da0ed(const char* _S, unsigned int _M)
+{
+	if (g_007b4be8 - _Len <= _M)
+		_Xlen();
+	unsigned int _N;
+	if (0 < _M && fn_005da180(_N = _Len + _M, false))
+	{
+		std::char_traits<char>::copy(_Ptr + _Len, _S, _M);
+		_Eos(_N);
+	}
+	return (*this);
+}
+
+// FUNCTION: STARFLEETOP 0x005da143
+std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_005da143(const char* _S, unsigned int _N)
+{
+	if (fn_005da180(_N, true))
+	{
+		std::char_traits<char>::copy(_Ptr, _S, _N);
+		_Eos(_N);
+	}
+	return (*this);
 }
 
 // FUNCTION: STARFLEETOP 0x005da180
@@ -66,4 +111,17 @@ bool std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_
 		return (false);
 	}
 	return (fn_005da242(_N), true);
+}
+
+// FUNCTION: STARFLEETOP 0x005da20a
+template <class C, class Tr, class A>
+void std::basic_string<C, Tr, A>::_Tidy(bool _Built)
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt(_Ptr) != 0)
+		--_Refcnt(_Ptr);
+	else
+		_Al.deallocate(_Ptr - 1, _Res + 2);
+	_Ptr = 0, _Len = 0, _Res = 0;
 }

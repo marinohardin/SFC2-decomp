@@ -5,6 +5,8 @@
 #define tTree_005ea14b_h 1
 
 #include <utility>
+#include <vector>
+#include "unsorted/fn_005eaa12_elem.h"
 
 // HYPOTHESIS: a red-black tree keyed on std::pair<int, int>. Its layout differs from the
 // compiler's own std::map (head at +4, nil node per instance at +8, multi flag at +0xc),
@@ -43,6 +45,7 @@ public:
 		bool second;
 	};
 
+	std::vector< fn_005eaa12_elem >& fn_005e9343(const std::pair<int, int> &kv);
 	tPairib fn_005ea14b(const std::pair<int, int> &v);
 	iterator fn_005ea63f(tNode *x, tNode *y, const std::pair<int, int> &v);
 	iterator fn_005e9797(iterator first, iterator last);

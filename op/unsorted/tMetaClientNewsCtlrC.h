@@ -59,7 +59,7 @@ public:
 	// HYPOTHESIS: a member of this class: it lies between fn_005dd45c and fn_005dd92c, and
 	// tMetaClientNewsPanel's slot 15 (0x005df479) jumps to it with the controller at +0xd8 of
 	// the panel in ecx and no argument.
-	void fn_005dd4bb();
+	bool fn_005dd4bb();
 	// tMetaClientNewsPanel's slot 14 (0x005df3bc) calls each with the controller in ecx and one
 	// pointer. HYPOTHESIS: the pointer's type.
 	void fn_005ddcbb( long* param_1 );
@@ -68,14 +68,37 @@ public:
 	void fn_005ddd3f( long* param_1 );
 	void fn_005ddd7e( long* param_1 );
 	void fn_005ddda0( long* param_1 );
+	// HYPOTHESIS: members of this class by their use of its subscriptions at +0x4c; the
+	// parameters' meanings are not known.
+	void fn_005ddb4f( int param_1 );
+	bool fn_005ddbac( tNewsStory* story );
 
 	// tMetaClientNewsPanel's slot 19 (0x005df35f) calls the protected fn_005dd92c on its
 	// controller at +0xd8.
 	friend class tMetaClientNewsPanel;
+	// HYPOTHESIS: 0x005dd5a9 is claimed on the placeholder its caller declares.
+	friend class fn_005dd5a9_class;
+	// HYPOTHESIS: 0x005dda37 is claimed on the placeholder 0x005dda1c is claimed on.
+	friend class fn_005dda1c_owner;
 
 protected:
 	void fn_005dd45c( fn_005717f7_vector& stories );
 	void fn_005dd92c();
+	void fn_005dd538();
+	// HYPOTHESIS: a member of this class: it fills the subscriptions at +0x4c with the sort items
+	// and the news subscriptions, then calls fn_005dd991.
+	void fn_005dd61e();
+	void fn_005dd991();
+	void fn_005ddc0c();
+	void fn_005dddf4( tNewsStory* story );
+	// HYPOTHESIS: a member of this class: 0x005dddf4 calls it on itself with the story's dword at
+	// +0x7c and passes the result on as the text's value.
+	int fn_005ddf18( long param_1 );
+	// The callbacks fn_005dd991 applies to the menu items and to the menu item types.
+	void fn_005dde77( tMenuItem* item );
+	void fn_005ddef3( tMenuItem::eType type );
+	// HYPOTHESIS: queues a copy of the story, which fn_005dd4bb later moves to the stories.
+	void fn_005dd3e8( const tNewsStory& story );
 
 	// HYPOTHESIS: member types follow the constructor (+0x04 checked non-null, +0x08 receives
 	// two menu item types, +0x18 an optex). The four vectors are all destroyed through

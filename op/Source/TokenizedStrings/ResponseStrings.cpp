@@ -9,20 +9,20 @@ enum
 	kOnePastLastKey = 4
 };
 
-// HYPOTHESIS: the class owning 0x0060b6d0 and 0x0060b7f4 is unnamed in the exe; both are
-// thiscall members that share this. 0x0060b7f4 returns the text stored for a key (it is
-// assigned through std::string::assign at 0x0040428e).
-class c_0060b6d0
-{
-public:
-	void fn_0060b6d0( int key );
-	std::string& fn_0060b7f4( int* key );
-	void fn_0060b715();
+#include "unsorted/c_0060b6d0.h"
+// The class is in unsorted/c_0060b6d0.h; empty lines keep the line numbers.
 
-	// HYPOTHESIS: the key and value types; the validate text names the member, and its
-	// size() is read at +0x10.
-	std::map< int, std::string > fStringMap;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the English response texts are an array of pointers starting at 0x0087bd6c.
 extern const char* g_0087bd6c[];

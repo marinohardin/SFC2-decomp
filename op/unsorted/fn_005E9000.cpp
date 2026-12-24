@@ -29,6 +29,16 @@ inline int fn_005e907e_owner::body_005e907e(int a1)
 // Defined in unsorted/fn_005EA000.cpp (0x005eaa12).
 namespace std { template<> void _Construct( fn_005eaa12_elem* _P, const fn_005eaa12_elem& _V ); }
 
+// Defined at its address below (0x005e9f16); push_back and the one-element insert call it.
+template<> void std::vector< fn_005eaa12_elem >::insert( iterator _P, size_type _M, const fn_005eaa12_elem& _X );
+
+// MATCH-ONLY: gives the two callers the library's name for 0x005e9f16; neither uses the result.
+inline int fn_005e907e_owner::fn_005e9f16( int a1, int a2, int a3 )
+{
+	((std::vector< fn_005eaa12_elem >*)this)->insert( (fn_005eaa12_elem*)a1, (unsigned int)a2, *(const fn_005eaa12_elem*)a3 );
+	return 0;
+}
+
 // HYPOTHESIS: the library's vector copy constructor for that element.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x005e9013
@@ -55,6 +65,69 @@ void fn_005e907e_object::fn_005e907e( long arg )
 #include <vector>
 #include "unsorted/fn_005e92ef_erase.h"
 #include "unsorted/fn_005e4942_owner.h"
+
+// MATCH-ONLY: the library's copy(), copy_backward() and _Destroy(), calling the element's assignment
+// and destructor by the names their addresses have.
+inline fn_005eaa12_elem* fn_005e908f_copy( const fn_005eaa12_elem* _F, const fn_005eaa12_elem* _L, fn_005eaa12_elem* _X )
+{
+	for ( ; _F != _L; ++_X, ++_F )
+		((fn_005e4942_owner*)_X)->fn_005e4942( (const fn_005e4942_owner*)_F );
+	return _X;
+}
+
+inline fn_005eaa12_elem* fn_005e908f_copy_backward( fn_005eaa12_elem* _F, fn_005eaa12_elem* _L, fn_005eaa12_elem* _X )
+{
+	while ( _F != _L )
+		((fn_005e4942_owner*)--_X)->fn_005e4942( (const fn_005e4942_owner*)--_L );
+	return _X;
+}
+
+inline void fn_005e908f_destroy( fn_005eaa12_elem* _F, fn_005eaa12_elem* _L )
+{
+	for ( ; _F != _L; ++_F )
+		((fn_005e0d50_owner*)_F)->fn_005e0d50();
+}
+
+// HYPOTHESIS: the library's vector range insert for that element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005e908f
+template<> void std::vector< fn_005eaa12_elem >::insert( iterator _P, const_iterator _F, const_iterator _L )
+{
+	size_type _M = _L - _F;
+	if ( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void*)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Q = _Ucopy( _F, _L, _Q );
+		_Ucopy( _P, _Last, _Q );
+		fn_005e908f_destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if ( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ucopy( _F + ( _Last - _P ), _L, _Last );
+		fn_005e908f_copy( _F, _F + ( _Last - _P ), _P );
+		_Last += _M;
+	}
+	else if ( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		fn_005e908f_copy_backward( _P, _Last - _M, _Last );
+		fn_005e908f_copy( _F, _L, _P );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_005e908f_use( std::vector< fn_005eaa12_elem >& v, const std::vector< fn_005eaa12_elem >& other )
+{
+	v.insert( v.begin(), other.begin(), other.end() );
+}
 
 // The erase (0x005e92ef) is in unsorted/fn_005e92ef_erase.h; empty lines keep the line numbers.
 
@@ -117,6 +190,29 @@ void fn_005e92ef_use( std::vector< fn_005ea9ce_elem >& v )
 
 
 
+// MATCH-ONLY: the exe folds this vector's destructor with the icon vector's (0x005e45d3); the cast
+// calls it under that name.
+typedef std::vector< tMetaMapNormalIcon > fn_005e45d3_vector;
+template<> inline std::vector< fn_005eaa12_elem >::~vector() { reinterpret_cast< fn_005e45d3_vector* >( this )->~fn_005e45d3_vector(); }
+
+// MATCH-ONLY: the map's value_type written out: std::pair's implicit destructor stays out of line
+// here, and the original expands it.
+struct fn_005e9343_value
+{
+	fn_005e9343_value(const std::pair<int, int> &k, const std::vector< fn_005eaa12_elem > &v) : first(k), second(v) {}
+	__forceinline ~fn_005e9343_value() {}
+	std::pair<int, int> first;
+	std::vector< fn_005eaa12_elem > second;
+};
+
+// HYPOTHESIS: that tree's operator[], as the library's std::map writes it.
+// FUNCTION: STARFLEETOP 0x005e9343
+std::vector< fn_005eaa12_elem >& tTree_005ea14b::fn_005e9343(const std::pair<int, int> &kv)
+{
+	tPairib ans = fn_005ea14b(fn_005e9343_value(kv, std::vector< fn_005eaa12_elem >()).first);
+	return *(std::vector< fn_005eaa12_elem >*) &ans.first.m_node->m_value.m_08;
+}
+
 // HYPOTHESIS: that tree's destructor body: the range erase of everything, then the head and the
 // nil node are freed.
 // FUNCTION: STARFLEETOP 0x005e93c2
@@ -173,6 +269,63 @@ fn_005e9425_tree::iterator fn_005e9425_tree::fn_005e9425(iterator first, iterato
 		m_head->m_left = m_head;
 		m_head->m_right = m_head;
 		return begin();
+	}
+}
+
+#include "unsorted/fn_005eb3c5_class.h"
+
+// HYPOTHESIS: the library's deque pop_front of the queue of moves: the block map at +4, its size at
+// +8, the first element's offset at +0xc and the count at +0x10; 85 elements to a block.
+// FUNCTION: STARFLEETOP 0x005e9499
+void tMetaClientMapSub::fn_005e9499()
+{
+	if (field_10 != 0)
+	{
+		unsigned int off = (unsigned int) field_c;
+		fn_005eb3c5_class **map = *(fn_005eb3c5_class***) (field_0 + 4);
+		(map[off / 85] + off % 85)->~fn_005eb3c5_class();
+		field_c = (char*) field_c + 1;
+		if (*(unsigned int*) (field_0 + 8) * 85 <= (unsigned int) field_c)
+			field_c = 0;
+		if (--field_10 == 0)
+			field_c = 0;
+	}
+}
+
+#include "unsorted/fn_005eab05_value.h"
+
+// HYPOTHESIS: the queue's members by type: the block map, its size, the first element's offset and
+// the count, as the library's deque keeps them.
+struct fn_005e94ef_layout
+{
+	char m_00[4];
+	fn_005eab05_value** m_04;
+	unsigned int m_08;
+	unsigned int m_0c;
+	unsigned int m_10;
+};
+
+// HYPOTHESIS: the library's deque push_back of that queue; the argument is the address of the move.
+// FUNCTION: STARFLEETOP 0x005e94ef
+void tMetaClientMapSub::fn_005e94ef( long arg )
+{
+	if ( ((unsigned int) field_c + field_10) % 85 == 0 && ((fn_005e94ef_layout*) this)->m_08 <= ((unsigned int) field_10 + 85) / 85 )
+		fn_005e9b99( 1 );
+	unsigned int off = (unsigned int) field_c + field_10;
+	unsigned int block = off / 85;
+	if ( ((fn_005e94ef_layout*) this)->m_08 <= block )
+		block -= ((fn_005e94ef_layout*) this)->m_08;
+	if ( ((fn_005e94ef_layout*) this)->m_04[block] == 0 )
+		((fn_005e94ef_layout*) this)->m_04[block] = (fn_005eab05_value*) operator new( 85 * sizeof( fn_005eab05_value ) );
+	try
+	{
+		++field_10;
+		std::_Construct( ((fn_005e94ef_layout*) this)->m_04[block] + off % 85, *(const fn_005eab05_value*) arg );
+	}
+	catch ( ... )
+	{
+		((fn_005e95b8_object*) this)->fn_005e9b49();
+		throw;
 	}
 }
 
@@ -572,5 +725,182 @@ void fn_005e9425_tree::fn_005e9b11(tTree_005ea14b::tNode *x)
 		y = y->m_left;
 		((fn_005e98a6_tree::tValue *)&x->m_value)->fn_005bb6fc();
 		operator delete(x);
+	}
+}
+
+// HYPOTHESIS: the library's deque pop_back of that queue, as 0x005e9499.
+// FUNCTION: STARFLEETOP 0x005e9b49
+void fn_005e95b8_object::fn_005e9b49()
+{
+	if (m_10 != 0)
+	{
+		unsigned int i = m_10 + *(unsigned int*) (m_00 + 0xc) - 1;
+		unsigned int block = i / 85;
+		if (*(unsigned int*) (m_00 + 8) <= block)
+			block -= *(unsigned int*) (m_00 + 8);
+		((*(fn_005eb3c5_class***) (m_00 + 4))[block] + i % 85)->~fn_005eb3c5_class();
+		if (--m_10 == 0)
+			*(unsigned int*) (m_00 + 0xc) = 0;
+	}
+}
+
+// MATCH-ONLY: the library's uninitialized copy and fill, which the original inlined.
+inline fn_005eab05_value** fn_005e9b99_copy( fn_005eab05_value** first, fn_005eab05_value** last, fn_005eab05_value** dest )
+{
+	for ( ; first != last; ++dest, ++first )
+		*dest = *first;
+	return dest;
+}
+
+// MATCH-ONLY: as fn_005e9b99_copy.
+inline void fn_005e9b99_fill( fn_005eab05_value** dest, unsigned int n, fn_005eab05_value* value )
+{
+	for ( ; 0 < n; --n, ++dest )
+		*dest = value;
+}
+
+// HYPOTHESIS: the library's deque _Growmap of that queue, as 0x005f7c9d; 0x005ea5e5 throws the
+// library's length error.
+// FUNCTION: STARFLEETOP 0x005e9b99
+void tMetaClientMapSub::fn_005e9b99( unsigned int count )
+{
+	unsigned int& mapsize = *(unsigned int*) (field_0 + 8);
+	fn_005eab05_value**& map = *(fn_005eab05_value***) (field_0 + 4);
+	if ( 0x101010 - mapsize < count )
+		fn_005ea5e5();
+	unsigned int inc = mapsize / 2;
+	if ( inc < 8 )
+		inc = 8;
+	if ( count < inc && mapsize <= 0x101010 - inc )
+		count = inc;
+	unsigned int boff = (unsigned int) field_c / 85;
+	int bytes = ( mapsize + count ) * sizeof( fn_005eab05_value* );
+	if ( bytes < 0 )
+		bytes = 0;
+	fn_005eab05_value** newmap = (fn_005eab05_value**) operator new( bytes );
+	fn_005eab05_value** p = fn_005e9b99_copy( map + boff, map + mapsize, newmap + boff );
+	if ( boff <= count )
+	{
+		p = fn_005e9b99_copy( map, map + boff, p );
+		fn_005e9b99_fill( p, count - boff, 0 );
+		fn_005e9b99_fill( newmap, boff, 0 );
+	}
+	else
+	{
+		fn_005e9b99_copy( map, map + count, p );
+		p = fn_005e9b99_copy( map + count, map + boff, newmap );
+		fn_005e9b99_fill( p, count, 0 );
+	}
+	operator delete( map );
+	mapsize += count;
+	map = newmap;
+}
+
+// HYPOTHESIS: the library's deque iterator dereference: the address of the move at the cursor.
+// FUNCTION: STARFLEETOP 0x005e9cb0
+long tMetaClientMapCursor::fn_005e9cb0()
+{
+	unsigned int off = (unsigned int) fNode;
+	unsigned int block = off / 85;
+	unsigned int i = off - block * 85;
+	if (*(unsigned int*) (fList->field_0 + 8) <= block)
+		block -= *(unsigned int*) (fList->field_0 + 8);
+	return (long) ((*(fn_005eb3c5_class***) (fList->field_0 + 4))[block] + i);
+}
+
+// MATCH-ONLY: the library's fill() and copy_backward(), calling the element's assignment by the
+// name its address has, as fn_005e95d1_copy.
+inline void fn_005e9ce1_fill( tMetaMapNormalHex* _F, tMetaMapNormalHex* _L, const tMetaMapNormalHex& _X )
+{
+	for ( ; _F != _L; ++_F )
+		_F->fn_005e7cf6( _X );
+}
+
+inline tMetaMapNormalHex* fn_005e9ce1_copy_backward( tMetaMapNormalHex* _F, tMetaMapNormalHex* _L, tMetaMapNormalHex* _X )
+{
+	while ( _F != _L )
+		( --_X )->fn_005e7cf6( *--_L );
+	return _X;
+}
+
+// The library's vector::insert( iterator, size_type, const T& ) for tMetaMapNormalHex.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005e9ce1
+template<> void std::vector< tMetaMapNormalHex >::insert( iterator _P, size_type _M, const tMetaMapNormalHex& _X )
+{
+	if ( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void*)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if ( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fn_005e9ce1_fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if ( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		fn_005e9ce1_copy_backward( _P, _Last - _M, _Last );
+		fn_005e9ce1_fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_005e9ce1_use( std::vector< tMetaMapNormalHex >& v, const tMetaMapNormalHex& value )
+{
+	void (std::vector< tMetaMapNormalHex >::*fill_insert)( tMetaMapNormalHex*, unsigned int, const tMetaMapNormalHex& ) = &std::vector< tMetaMapNormalHex >::insert;
+	(v.*fill_insert)( v.end(), 1, value );
+}
+
+// MATCH-ONLY: the library's fill(), calling the element's assignment by the name its address has.
+inline void fn_005e9f16_fill( fn_005eaa12_elem* _F, fn_005eaa12_elem* _L, const fn_005eaa12_elem& _X )
+{
+	for ( ; _F != _L; ++_F )
+		((fn_005e4942_owner*)_F)->fn_005e4942( (const fn_005e4942_owner*)&_X );
+}
+
+// The library's vector::insert( iterator, size_type, const T& ) for the 100-byte element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005e9f16
+template<> void std::vector< fn_005eaa12_elem >::insert( iterator _P, size_type _M, const fn_005eaa12_elem& _X )
+{
+	if ( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void*)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		fn_005e908f_destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if ( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fn_005e9f16_fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if ( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		fn_005e908f_copy_backward( _P, _Last - _M, _Last );
+		fn_005e9f16_fill( _P, _P + _M, _X );
+		_Last += _M;
 	}
 }

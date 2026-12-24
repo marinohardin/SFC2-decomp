@@ -2,46 +2,46 @@
 
 extern char g_b00c38458;    // "ASCIICharacterSet"
 
-// HYPOTHESIS: an ordering predicate on news stories: by detail time, then by text. It pops
-// its two arguments and ignores this; std::sort (0x005de905) calls it as a function object.
-struct fn_005de0cf_Pred
-{
-	bool operator()( tNewsStory* a, tNewsStory* b ) const;
-};
-// Unclaimed: 0x005de0cf calls 0x0040651e under another name than the claim there; claimed again once the two are one.
+#include "unsorted/fn_005de0cf_Pred.h"
+
+#include "unsorted/fn_0054695e_owner.h"
+
+// MATCH-ONLY: the two tests and the text's compare are called by the names they are claimed under.
+// FUNCTION: STARFLEETOP 0x005de0cf
 bool fn_005de0cf_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 {
 	bool less;
-	if ( a->fn_0054745f().fn_00546986( b->fn_0054745f() ) )
+	char same = (char)((const fn_0054695e_owner*)&a->fn_0054745f())->fn_00546986( (const fn_0054695e_owner*)&b->fn_0054745f() );
+	if ( same )
 	{
 		int ascii = g_b00c38458 != 0;
-		fn_0040651e_type* text = b->fn_00547450( ascii );
-		less = text->fn_0040651e( a->fn_00547450( ascii ) ) < 0;
+		const std::string* text = (const std::string*)b->fn_00547450( ascii );
+		less = text->compare( *(const std::string*)a->fn_00547450( ascii ) ) < 0;
 	}
 	else
 	{
-		char earlier = a->fn_0054745f().fn_0054695e( b->fn_0054745f() );
+		bool earlier = ((const fn_0054695e_owner*)&a->fn_0054745f())->fn_0054695e( (const fn_0054695e_owner*)&b->fn_0054745f() );
 		return earlier ? true : false;
 	}
 	return less;
 }
 
-// HYPOTHESIS: a second ordering predicate on news stories: by the byte fn_0054744c returns
-// (higher first), then by text. Like 0x005de0cf it ignores this; std::sort (0x005de987)
-// calls it as a function object.
-struct fn_005de1b8_Pred
-{
-	bool operator()( tNewsStory* a, tNewsStory* b ) const;
-};
-// Unclaimed: 0x005de1b8 calls 0x0040651e under another name than the claim there; claimed again once the two are one.
+#include "unsorted/fn_005de1b8_Pred.h"
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x005de1b8
 bool fn_005de1b8_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 {
 	bool less;
 	int ascii = g_b00c38458 != 0;
 	if ( a->fn_0054744c() == b->fn_0054744c() )
 	{
-		fn_0040651e_type* text = b->fn_00547450( ascii );
-		less = text->fn_0040651e( a->fn_00547450( ascii ) ) < 0;
+		const std::string* text = (const std::string*)b->fn_00547450( ascii );
+		less = text->compare( *(const std::string*)a->fn_00547450( ascii ) ) < 0;
 	}
 	else
 	{
@@ -50,22 +50,22 @@ bool fn_005de1b8_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 	return less;
 }
 
-// HYPOTHESIS: a third ordering predicate on news stories: by the byte fn_00547448 returns
-// (higher first), then by text. Like 0x005de0cf it ignores this; std::sort (0x005dea09)
-// calls it as a function object.
-struct fn_005de222_Pred
-{
-	bool operator()( tNewsStory* a, tNewsStory* b ) const;
-};
-// Unclaimed: 0x005de222 calls 0x0040651e under another name than the claim there; claimed again once the two are one.
+#include "unsorted/fn_005de222_Pred.h"
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x005de222
 bool fn_005de222_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 {
 	bool less;
 	int ascii = g_b00c38458 != 0;
 	if ( a->fn_00547448() == b->fn_00547448() )
 	{
-		fn_0040651e_type* text = b->fn_00547450( ascii );
-		less = text->fn_0040651e( a->fn_00547450( ascii ) ) < 0;
+		const std::string* text = (const std::string*)b->fn_00547450( ascii );
+		less = text->compare( *(const std::string*)a->fn_00547450( ascii ) ) < 0;
 	}
 	else
 	{
@@ -76,23 +76,23 @@ bool fn_005de222_Pred::operator()( tNewsStory* a, tNewsStory* b ) const
 
 #include <new>
 
-// HYPOTHESIS: a library vector of pointers (allocator byte, then first, last, end); the element
-// type is taken as the news stories the predicates above order. The game's std::vector insert
-// is defined in the class and so cannot be claimed here; the class is declared by hand.
-class fn_005de28c_Vector
-{
-public:
-	void fn_005de28c(tNewsStory** p, tNewsStory* const* f, tNewsStory* const* l);
-	unsigned int size() const;
-	void _Destroy(tNewsStory** f, tNewsStory** l);
-	tNewsStory** _Ucopy(tNewsStory* const* f, tNewsStory* const* l, tNewsStory** p);
-	void _Ufill(tNewsStory** f, unsigned int n, tNewsStory* const& x);
+#include "unsorted/fn_005de28c_Vector.h"
 
-	char m00_allocator[0x4];
-	tNewsStory** m04_first;
-	tNewsStory** m08_last;
-	tNewsStory** m0c_end;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's inline helpers, written out for this hand-declared vector.
 inline unsigned int fn_005de28c_Vector::size() const

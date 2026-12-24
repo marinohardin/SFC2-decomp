@@ -3,6 +3,7 @@
 #include <string>
 #include "Common/Thread/Optex.h"
 #include "Common/Callback.h"
+#include "unsorted/tPresence.h"
 
 // HYPOTHESIS: free functions on the object at +0x04 of tPresence; their names and its type are
 // not recovered.
@@ -35,26 +36,6 @@ inline tOptex::~tOptex() throw()
 		}
 	}
 }
-
-// HYPOTHESIS: the layout follows the destructor; the member names and the types at +0x04, +0x50,
-// +0x64 and +0x68 are not recovered. The two owned objects are taken to be callbacks from the
-// exe's tMemberCallback<tPresence, unsigned long>.
-class tPresence
-{
-public:
-	virtual ~tPresence();
-
-protected:
-	char m04[8];
-	std::string m0c;
-	std::string m1c;
-	std::string m2c;
-	tOptex m3c;
-	long m50;
-	std::string m54;
-	tCallback<unsigned long>* m64;
-	tCallback<unsigned long>* m68;
-};
 
 // FUNCTION: STARFLEETOP 0x005da6d2
 // FUNCTION: STARFLEETOP 0x005da6ee

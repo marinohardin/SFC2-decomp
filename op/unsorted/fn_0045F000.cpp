@@ -6,6 +6,7 @@
 #include "unsorted/tValueI.h"
 #include "Tiger/tstring.h"
 #include "unsorted/tState_CampaignSelector.h"
+#include "unsorted/tServerListAquisition.h"
 #include "unsorted/tSecurityRelayCreator.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_0046018d_class.h"

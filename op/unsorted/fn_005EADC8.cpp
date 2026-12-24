@@ -26,15 +26,15 @@ void tMovementArrow::fn_005eae4a()
 	fn_004d3340( g_00c391e8.c_str() );
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005eae60_owner
-{
-public:
-	void fn_005eae60(int a1);
+#include "unsorted/fn_005eae60_owner.h"
+// The class is in unsorted/fn_005eae60_owner.h; empty lines keep the line numbers.
 
-	char	pad00[0x14];
-	int	m_14;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005eae60
 void fn_005eae60_owner::fn_005eae60(int a1)
@@ -42,15 +42,15 @@ void fn_005eae60_owner::fn_005eae60(int a1)
 	m_14 = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005eae6a_owner
-{
-public:
-	int * fn_005eae6a();
+#include "unsorted/fn_005eae6a_owner.h"
+// The class is in unsorted/fn_005eae6a_owner.h; empty lines keep the line numbers.
 
-	char	pad00[0x2c];
-	int	m_2c;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005eae6a
 int * fn_005eae6a_owner::fn_005eae6a()

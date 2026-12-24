@@ -35,6 +35,8 @@ public:
 	// HYPOTHESIS: 0x005e3935 calls vtable slot 0 on an entry with the control's +0x1c8 and uses
 	// the answer as an index.
 	virtual int vfunction0( int param_1 );
+	// 0x005e7d1d.
+	tMetaMapSprite& operator=( const tMetaMapSprite& other );
 	// 0x005e4777: clears field_40 and sets field_44 to 2.
 	void fn_005e4777();
 
@@ -44,9 +46,9 @@ public:
 	// HYPOTHESIS: the point 0x005e374b draws at when it is given none.
 	short field_2c;
 	short field_2e;
-	unsigned char field_30[ 0x40 - 0x30 ];
+	// HYPOTHESIS: four words; the copy constructor copies each on its own.
+	int field_30, field_34, field_38, field_3c;
 	bool field_40;
-	unsigned char field_41[ 0x44 - 0x41 ];
 	// HYPOTHESIS: 0x005e3a37 scales the colour when this is 2.
 	int field_44;
 	int field_48;
@@ -142,6 +144,10 @@ namespace std { template<> void _Construct( tMetaMapNormalHex*, const tMetaMapNo
 template<> std::vector<tMetaMapNormalHex>::~vector();
 template<> std::vector<tMetaMapNormalIcon>::~vector();
 
+// MATCH-ONLY: the hex vector's fill insert (0x005e9ce1) is an explicit specialization in
+// unsorted/fn_005E9000.cpp; declared here so that every unit that adds a record calls it.
+template<> void std::vector<tMetaMapNormalHex>::insert( iterator, size_type, const tMetaMapNormalHex& );
+
 // The class named by the RTTI string .?AVtMovementArrow@@ (constructor 0x005eac36, destructor
 // 0x005ead53, scalar deleting destructor 0x005eac1a; 0x6c bytes): the object at +0x17c;
 // 0x005e3148 calls 0x005eadc8 on it when it is set.
@@ -158,6 +164,8 @@ public:
 	// 0x005eae6e returns, and calls 0x005e36a3 when 0x005eae11 answers false.
 	c_tScrollBar_FieldA8 *fn_005eaddc();
 	const tPoint &fn_005eae6e();
+	// HYPOTHESIS: sets the point 0x005eae6e returns (0x005e7539).
+	void fn_005eae72( const tPoint &point );
 	bool fn_005eae11();
 	void fn_005eacad();
 	void fn_005eaf85();
