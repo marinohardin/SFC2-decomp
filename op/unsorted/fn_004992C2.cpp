@@ -1,6 +1,63 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_004992C2.cpp
 // Functions: 0x004992c2 to 0x00499b2d, 8 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tApp3dBase.h"
+
+// HYPOTHESIS: the class named in RTTI (vtable 0x007a0ac4, four slots); its bases there,
+// tHydranBaseRedicle and tTargetRedicle, are left out, and only the members used here are declared.
+class tHydranRedicle {
+public:
+	virtual void fn_00499b2d();    // +0x00; HYPOTHESIS: the signature
+	virtual void fn_00499661( tView3D *view );    // +0x04
+	virtual void fn_00499887( tView3D *view, bool large, int sign, float x, float y );    // +0x08
+	virtual void fn_004999da( tView3D *view, bool large, int sign, float x, float y );    // +0x0c
+
+	float fn_004bcaa7();
+};
+
+extern float g_0092f61c;	// HYPOTHESIS: the effects' clock
+extern int g_0091a234;
+extern bool g_0091a230;
+// HYPOTHESIS: the Hydran reticle's texture handles: plain, then two with noise.
+extern long g_0084ee74[3];
+extern float g_0084ee64;	// HYPOTHESIS: the ring's outer radius
+extern float g_00917624;
+extern float g_00917520[32][2];	// HYPOTHESIS: the ring's unit circle
+
+// FUNCTION: STARFLEETOP 0x00499661
+void tHydranRedicle::fn_00499661( tView3D *view )
+{
+	float now = g_0092f61c;
+	float phase = now - (int)now;
+
+	if( g_0091a234 )
+		view->mPrimitiveTexID( g_0084ee74[g_0091a230 ? 1 : 2] );
+	else
+		view->mPrimitiveTexID( g_0084ee74[0] );
+	view->mVtxColor( fn_004bcaa7() * 0.6f, fn_004bcaa7() * 0.6f, fn_004bcaa7() * 0.6f );
+	view->mBeginPrimitive( (ePrimitiveType)7 );
+	for( int i = 0; i < 32; i++ )
+	{
+		int next = i + 1;
+		if( next >= 32 )
+			next = 0;
+		float outer = g_0084ee64;
+		float inner = outer - g_00917624 * 0.15f;
+		float t0 = i / 32.0f;
+		float t1 = ( i + 1 ) / 32.0f;
+		float u0 = t0 * 4.0f + phase;
+		float u1 = t1 * 4.0f + phase;
+
+		view->mVtxTexCoord( u0, 1.0f );
+		view->mVtxCoord( outer * g_00917520[i][0], outer * g_00917520[i][1], 0.0f );
+		view->mVtxTexCoord( u1, 1.0f );
+		view->mVtxCoord( outer * g_00917520[next][0], outer * g_00917520[next][1], 0.0f );
+		view->mVtxTexCoord( u1, 0.5f );
+		view->mVtxCoord( inner * g_00917520[next][0], inner * g_00917520[next][1], 0.0f );
+		view->mVtxTexCoord( u0, 0.5f );
+		view->mVtxCoord( inner * g_00917520[i][0], inner * g_00917520[i][1], 0.0f );
+	}
+	view->mEndPrimitive();
+}
