@@ -10,6 +10,28 @@
 #include "unsorted/tState_SingleCampaignScreen.h"
 #include <new>
 
+// MATCH-ONLY: never called; a use of the string destructor ahead of the two bodies below, so that
+// the compiler has seen _Tidy when it compiles them and sets no unwind state before the call.
+void fn_0047e08b_use()
+{
+	std::string name;
+}
+
+// The template's bodies, which the explicit instantiation below emits for this callback.
+// FUNCTION: STARFLEETOP 0x0047e08b
+template< typename tnMemberClass, typename tnResult >
+void tMemberCallback<tnMemberClass,tnResult>::Callback( tnResult result )
+{
+	(fpMemberClass->*fpMemberFunction)( result );
+}
+
+// FUNCTION: STARFLEETOP 0x0047e0cd
+template< typename tnMemberClass, typename tnResult >
+void tMemberCallback<tnMemberClass,tnResult>::operator()( tnResult result )
+{
+	(fpMemberClass->*fpMemberFunction)( result );
+}
+
 // HYPOTHESIS: the library's _Construct for a tCampaignInfo element.
 namespace std {
 // FUNCTION: STARFLEETOP 0x0047e10f
@@ -43,6 +65,9 @@ template class tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_Sin
 
 // MATCH-ONLY: serves the function above, which VC6 emits with the class's vftable.
 template class tCallback< tServerManager::tServerInitInfo >;
+
+// The implicit copy constructor, which the two calls above emit out of line.
+// FUNCTION: STARFLEETOP 0x0047e17c ??0tServerInitInfo@tServerManager@@QAE@ABV01@@Z
 
 extern "C" int atexit(void (*func)(void));
 
