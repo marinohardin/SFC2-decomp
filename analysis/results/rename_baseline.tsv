@@ -339,3 +339,16 @@ address	base symbol	new symbol
 0x005f222a	?fn_005f222a@fn_005f222a_owner@@QAEXPAPAVtMemberCallback_tGetShipsResponse@@@Z	?fn_005f222a@fn_005f222a_owner@@QAEXPAPAVtGetShipsResponse@nAsyncClientShipProcedures@@@Z
 0x005f228e	?fn_005f228e@fn_005f222a_owner@@QAEXPAPAVtMemberCallback_tBidResponse@@@Z	?fn_005f228e@fn_005f222a_owner@@QAEXPAPAVtBidResponse@nAsyncClientShipProcedures@@@Z
 0x005f22f2	?fn_005f22f2@fn_005f222a_owner@@QAEXPAPAVtMemberCallback_tCharacterChanged@@@Z	?fn_005f22f2@fn_005f222a_owner@@QAEXPAPAVtCharacterChanged@nAsyncClientShipProcedures@@@Z
+# 0x0058642c and 0x005865dd build nAsyncMissionProcedures' tInitialize and tForfeitCharacter, the RTTI classes whose
+# constructors (0x0057bbb4, 0x0057aec6) they call.
+0x0058642c	?fn_0058642c@fn_0058642c_owner@@QAEXPAPAVfn_0057bbb4_callback@@@Z	?fn_0058642c@fn_0058642c_owner@@QAEXPAPAVtInitialize@nAsyncMissionProcedures@@@Z
+0x005865dd	?fn_005865dd@fn_0058642c_owner@@QAEXPAPAVfn_0057aec6_callback@@@Z	?fn_005865dd@fn_0058642c_owner@@QAEXPAPAVtForfeitCharacter@nAsyncMissionProcedures@@@Z
+# ParseTabData's slot 1 (0x0050dfa3), which this one overrides, returns the byte slot 2 answered.
+0x0050e6a6	?vfunction1@ParseSFCSoundTable@@UAEXPBD@Z	?vfunction1@ParseSFCSoundTable@@UAEDPBD@Z
+# The parameter is the class whose copy constructor (0x006cf290) builds the member; the second constructor
+# (0x005d77d2) builds the same member with it.
+0x005d7616	??0tWONInterSwitchConnection@@QAE@ABUfn_005d7616_param@@@Z	??0tWONInterSwitchConnection@@QAE@ABVfn_006cf290_object@@@Z
+# Their caller 0x005df3bc loads the news controller into ecx and pushes a pointer.
+0x005ddcbb	?fn_005ddcbb@@YGXH@Z	?fn_005ddcbb@tMetaClientNewsCtlrC@@QAEXPAJ@Z
+0x005ddd1d	?fn_005ddd1d@@YGXH@Z	?fn_005ddd1d@tMetaClientNewsCtlrC@@QAEXPAJ@Z
+0x005ddd7e	?fn_005ddd7e@@YGXH@Z	?fn_005ddd7e@tMetaClientNewsCtlrC@@QAEXPAJ@Z
